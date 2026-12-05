@@ -62,6 +62,21 @@ runtime-colours ov00 bg_main  0-15 13-15
 runtime-colours ov00 bg_sub   0-15 13-15
 runtime-colours ov00 bg_main  0-0  0-15
 runtime-colours ov00 bg_main  13-15 0-15
+#
+# Other direct writes whose source is computed at run time:
+#   ov01_func_021DA05C  heap buffer obj+0x1e0, 0x60 bytes to sub BG 0x1a0
+#                       (slots 13-15) with func_02005388
+#   ov01_func_021D93D4  0x14 bytes from a frame table to OBJ main 0x60
+#                       (slot 3, colours 0-9) with func_020053E0
+#   ov03_func_021D889C  a whole 0x200-byte palette built from ov03's own
+#                       loader (ov03_func_021EC49C), slots 6-7 copied over 2-3
+#                       on one branch, to main BG with func_02005334
+#   func_0209CD94       chat: colours 13-15 of BG slot r1 from chat_bg.icl or
+#                       chat_bg_light.icl (picked at run time) to sub BG
+runtime-colours ov01 bg_sub   13-15 0-15
+runtime-colours ov01 obj_main 3-3  0-9
+runtime-colours ov03 bg_main  0-15 0-15
+runtime-colours arm9 bg_sub   0-15 13-15
 
 # A path with a printf format names every file it can produce.
 #
@@ -93,3 +108,24 @@ obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021CF09C main
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D354C main
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D4380 sub
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D78F0 sub
+
+# obj-palette <sprite.knce> <cell palette> <palette.icl> <offset>[,<offset>...]
+# The code loads <palette.icl>[offset:+0x20] into the OBJ slot that cell
+# palette <cell palette> (attr2 >> 12, plus the context's +0x12) selects.
+# Pixels using any other palette count as unknown. With several offsets, the
+# code picks one at run time and each is drawn (pal_<offset>/).
+#
+# Casino entrance (ov00). ov00_func_022088E0(obj, flag, logo) reads
+# casi_maku.icl[0:0x20] to obj+0x7c and casi_logo.icl[r6:+0x20] to obj+0xc4,
+# where r6 = 0 when flag != 0 (with casi_mark_mario.isc) and 0x20 when
+# flag == 0 (with casi_mark_dq.isc); logo 0-3 picks v64_casi_logo/2/3/4.
+# ov00_func_0220905C(obj, slot, ...) copies obj+0x7c to OBJ main slot `slot`
+# and obj+0xc4 to slot+1, loads the .knch to engine 1 (func_02030570), and
+# writes `slot` to +0x12 of the six curtain contexts (obj+0x2f4, stride
+# 0x3c) and the two logo contexts (obj+0, obj+0x38). The curtain cells use
+# palette 0, the logo cells palette 1, all 4bpp.
+obj-palette /casino/v64_casi_maku.knce  0 /casino/casi_maku.icl 0
+obj-palette /casino/v64_casi_logo.knce  1 /casino/casi_logo.icl 0,0x20
+obj-palette /casino/v64_casi_logo2.knce 1 /casino/casi_logo.icl 0,0x20
+obj-palette /casino/v64_casi_logo3.knce 1 /casino/casi_logo.icl 0,0x20
+obj-palette /casino/v64_casi_logo4.knce 1 /casino/casi_logo.icl 0,0x20

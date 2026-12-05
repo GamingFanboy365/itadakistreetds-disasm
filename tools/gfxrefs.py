@@ -68,8 +68,67 @@ def resolve(body, i, k, words, fr):
         return getter_arg(body, i, 'r%d' % k)
     return None
 
+# Functions that sprintf a graphics path into a caller's buffer:
+# name -> (module, buffer arg, function(images, args) -> path or None).
+def _shop_path(images, a):
+    """ov01_func_021CA368(obj, buf, kind, num, ext): sprintf(buf,
+    "%s/shop_%s_%02d%s", "/Other_scene/shop", kinds[kind], num, exts[ext])
+    with the format at 0x0223C3F4, the folder at 0x0223C408 and the string
+    tables kinds at 0x0223C3B0 and exts at 0x0223C3B8."""
+    if not all(x and x[0] == 'const' for x in (a[2], a[3], a[4])):
+        return None
+    fmt_, folder = any_cstring(images, 0x0223C3F4), any_cstring(images, 0x0223C408)
+    kind = any_cstring(images, word_at(images, 0x0223C3B0 + 4 * a[2][1]) or 0)
+    ext = any_cstring(images, word_at(images, 0x0223C3B8 + 4 * a[4][1]) or 0)
+    if fmt_ != '%s/shop_%s_%02d%s' or not (folder and kind and ext):
+        return None
+    return fmt_ % (folder, kind, a[3][1], ext)
+
+PATH_BUILDERS = {'ov01_func_021CA368': ('ov01', 1, _shop_path)}
+
+# Thin wrappers, reported as the call they make:
+# name -> (module, callee, path arg, function(args) -> callee's args or None)
+def _const(a):
+    return a[1] if a and a[0] == 'const' else None
+
+WRAPPERS = {
+    # bx to func_02030494 (load a .knce)
+    'ov01_func_021D112C': ('ov01', 'func_02030494', 0, lambda a: [None, None, None, None, None]),
+    # func_02030534(path, engine, func_02030E24(engine), 0)
+    'ov01_func_021D1138': ('ov01', 'func_02030534', 1, lambda a: [None, a[0], None, ('const', 0), None]),
+    # buf = func_020325BC(path); copy 0x200 bytes to OBJ palette RAM, main
+    # (func_020053E0) if engine == 1, else sub (func_02005438)
+    'ov01_func_021D10D4': ('ov01', 'func_020326B4', 1, lambda a: None if _const(a[0]) is None else
+                           [None, ('const', 0x05000200 if _const(a[0]) == 1 else 0x05000600), None, None, None]),
+}
+
+def _stack_buf(body, i, reg):
+    """N if reg at body[i] was last set by 'add reg, sp, #N' (same block)."""
+    j = i - 1
+    while j >= 0 and body[j] != 'LABEL':
+        if msgrefs.writes(body[j], reg) or re.match(r'(bl|blx)\b', body[j]):
+            mm = re.match(r'add\s+%s, sp, #(0x[0-9a-f]+|\d+)$' % reg, body[j])
+            return int(mm.group(1), 0) if mm else None
+        j -= 1
+    return None
+
 def refs(mods=None):
-    """[(module, caller, index, callee, path_arg, path, [arg0..arg3])]"""
+    out = []
+    for r in _refs(mods):
+        w = WRAPPERS.get(r[3])
+        if w and w[0] == r[0] and r[4] == w[2]:
+            a = w[3](r[6])
+            if a is None:
+                continue
+            a[0] = ('const', 0)            # the path argument (shown as path=)
+            r = (r[0], r[1], r[2], w[1], 0, r[5], a)
+        out.append(r)
+    return out
+
+def _refs(mods=None):
+    """[(module, caller, index, callee, path_arg, path, [arg0..arg3])]
+    A path built by a PATH_BUILDERS call into a stack buffer counts as
+    constant for the calls after it in the same straight-line block."""
     allm = sorted(m for m in os.listdir(os.path.join(ROOT, 'asm')) if os.path.isdir(os.path.join(ROOT, 'asm', m)))
     out = []
     for m in mods or allm:
@@ -77,16 +136,35 @@ def refs(mods=None):
         images = images_for(m)
         for name, body in funcs:
             fr = msgrefs.frame(body)
+            built = {}                       # stack offset -> path
             for i, ins in enumerate(body):
+                if ins == 'LABEL':
+                    built = {}
+                    continue
                 c = re.match(r'(?:bl|blx)\s+(\w+)$', ins)
                 if not c:
                     continue
                 args = [resolve(body, i, k, words, fr) for k in range(5)]
+                pb = PATH_BUILDERS.get(c.group(1))
+                if pb and pb[0] == m:
+                    raw = [msgrefs.argval(body, i, k, words, fr) for k in range(5)]
+                    off = _stack_buf(body, i, 'r%d' % pb[1])
+                    if off is not None:
+                        built[off] = pb[2](images, raw)
+                    continue
+                hit = False
                 for k, a in enumerate(args[:4]):
                     if a and a[0] == 'const':
                         s = cstring(images, a[1])
                         if s:
                             out.append((m, name, i, c.group(1), k, s, args))
+                            hit = True
+                            break
+                if not hit and built:
+                    for k in range(4):
+                        off = _stack_buf(body, i, 'r%d' % k)
+                        if off is not None and built.get(off):
+                            out.append((m, name, i, c.group(1), k, built[off], args))
                             break
     return out
 

@@ -42,7 +42,19 @@ computed path to one constant engine and reference a string naming it:
 * a printf format, or
 * a table of path pointers.
 
-Every file matching the prefix or format counts as loaded there. It resolves constants and the VRAM pointers that the SDK
+Every file matching the prefix or format counts as loaded there.
+
+Two more cases are resolved in the code listing itself:
+
+* **Path builders** (`PATH_BUILDERS`): a function that sprintfs a path into
+  the caller's stack buffer from constant arguments. The shop scene builds
+  every path with `ov01_func_021CA368(obj, buf, kind, num, ext)` →
+  `/Other_scene/shop/shop_{obj,bg}_NN{.icl,.isc,.icg,.knce,.knch}`. A load in
+  the same straight-line block that is passed that buffer counts as a load
+  of the built path. The format and string tables are read from the ROM.
+* **Wrappers** (`WRAPPERS`): thin functions reported as the call they make,
+  e.g. `ov01_func_021D10D4(engine, path)` = the whole file to OBJ palette RAM
+  of that engine. It resolves constants and the VRAM pointers that the SDK
 getters return (`G2_GetBG1CharPtr` = main engine BG1, `G2S_…` = sub engine).
 From that, `assets.py` rebuilds, for each scene function, the palette RAM its
 loads produce:
@@ -77,7 +89,9 @@ from the same folder give the same colours. Otherwise the palette is
 
 Palette choices made at run time (an index computed from game state), the
 scene and engine of sprites whose engine comes from a struct field
-(`obj-scene`), and the board's run-time colour writes (`runtime-colours`) are
+(`obj-scene`), palettes the code loads into one slot for a sprite
+(`obj-palette`, e.g. the casino entrance logos, drawn once per palette the
+code can pick), and run-time colour writes (`runtime-colours`) are
 listed in `config/asset_rules.txt`, one rule per case, each with the code that
 proves it.
 
@@ -128,12 +142,12 @@ else the largest that fits. It accepts that choice as evidence only if:
 
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
-| sprites (`.knce`, 241) | 181 | 30 | 30 | 0 |
-| maps (`.isc`, 290) | 26 | 77 | 121 | 66 (no tile set) |
+| sprites (`.knce`, 241) | 186 | 31 | 24 | 0 |
+| maps (`.isc`, 290) | 23 | 82 | 119 | 66 (no tile set) |
 
 The counts went down when run-time colour writes were added: files that use
 those colours were verified before and are not any more. The remaining
 sprites include embedded-tile sprites whose VRAM is reserved through a
-struct or table (`trans_help`, `trans_winner`, …), the casino logos, the
-chat and wifi icons. An `obj-scene` rule may give a printf-style path
+struct or table (`trans_help`, `trans_winner`, …), the shop sprites (traced,
+but their palettes do not fit yet), the chat and wifi icons. An `obj-scene` rule may give a printf-style path
 (`trans_casi4_obj_c%02d.knce`); it covers every file that path can name.

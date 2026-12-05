@@ -57,7 +57,8 @@ four helpers that take `(src, offset, size)`:
 | `func_02005438` | sub OBJ palette |
 
 They copy with the CPU when `size` is 0x1C or less, else with DMA
-(`func_02009E80`). `ov00_func_021D6D48` copies `sys_bg.icl` to main BG and
+(`func_02009E80`). The chat (`func_0209C19C`) and the shop
+(`ov01_func_021D10D4`) use them too. `ov00_func_021D6D48` copies `sys_bg.icl` to main BG and
 `sys_m_obj.icl` to main OBJ; `ov00_func_021D6F1C` copies `sys_bg.icl` to sub
 BG and `sys_s_obj.icl` to sub OBJ.
 

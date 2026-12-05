@@ -617,12 +617,15 @@ def write_sprite(od, cells, anims, tiles, unit, pal):
 def load_rules(root):
     """config/asset_rules.txt -> (anim-palette rules, obj-scene rules)."""
     rules, scenes = {}, collections.defaultdict(list)
+    fixed = {}
     p = os.path.join(root, 'config', 'asset_rules.txt')
     for line in open(p, encoding='utf-8') if os.path.exists(p) else []:
         f = line.split('#')[0].split()
         if len(f) == 5 and f[0] == 'anim-palette':
             lo, hi = (int(x) for x in f[4].split('-'))
             rules[f[1]] = (f[2], int(f[3], 0), range(lo, hi + 1))
+        elif len(f) == 5 and f[0] == 'obj-palette':
+            fixed[f[1].lower()] = (int(f[2]), f[3], [int(x, 0) for x in f[4].split(',')])
         elif len(f) == 4 and f[0] == 'obj-scene' and f[3] in ('main', 'sub'):
             mod, fn = f[2].split(':')
             # a printf-style path (the code builds it with sprintf) names
@@ -635,11 +638,11 @@ def load_rules(root):
                 paths = [f[1]]
             for x in paths:
                 scenes[x.lower()].append(((mod, fn), 'obj_' + f[3], 'rule obj-scene (config/asset_rules.txt)'))
-    return rules, scenes
+    return rules, scenes, fixed
 
 def do_obj(src, out, man, trace):
     uses = trace.obj_uses()
-    rules, scenes = load_rules(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    rules, scenes, fixed = load_rules(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     for path in sorted(glob.glob(os.path.join(src, '**', '*.knce'), recursive=True)):
         rel = os.path.relpath(path, src)
         d = open(path, 'rb').read()
@@ -660,6 +663,27 @@ def do_obj(src, out, man, trace):
         uev = unit_evidence(path, cells, len(tiles), unit, tsrc == 'embedded')
         info = '%d cells, %d anims; tiles=%s unit=%d (%s)' % (len(cells), len(anims), tsrc, unit,
                                                               uev or 'largest unit that fits; unproven')
+        # 0a. obj-palette rule: the code loads icl[off:+0x20] into the one
+        # slot the cells select; one variant per offset the code can pick
+        if ('/' + rel).lower() in fixed:
+            slot, icl, offs = fixed[('/' + rel).lower()]
+            raw = open(trace.path(icl), 'rb').read()
+            miss, eight = 0, any(a0 >> 13 & 1 for cell in cells for a0, _, _ in cell)
+            od = os.path.join(out, 'verified', 'obj', os.path.splitext(rel)[0])
+            for off in offs:
+                pal = [None] * 256
+                pal[slot * 16:slot * 16 + 16] = (read_palette(raw[off:off + 32]) + [None] * 16)[:16]
+                d = od if len(offs) == 1 else os.path.join(od, 'pal_%#04x' % off)
+                miss += write_sprite(d, cells, anims, tiles, unit, pal)
+            ok = not miss and uev and not eight
+            if not ok:
+                ud = os.path.join(out, 'unverified', 'obj', os.path.splitext(rel)[0])
+                os.makedirs(os.path.dirname(ud), exist_ok=True)
+                os.replace(od, ud)
+            man.add('verif' if ok else 'unver', rel, '%s; rule obj-palette: palette %d = %s[%s +0x20] (config/asset_rules.txt)%s' % (
+                info, slot, os.path.basename(icl), '|'.join('%#x' % o for o in offs),
+                '' if not miss else ', %d px use colours never loaded' % miss))
+            continue
         # 0. a rule in config/asset_rules.txt
         if '/' + rel in rules:
             icl, stride, span = rules['/' + rel]
