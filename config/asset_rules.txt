@@ -1,0 +1,15 @@
+# Palette rules for graphics whose palette the game picks at run time, so the
+# loader calls in the code (tools/gfxrefs.py) cannot show it on their own.
+# Used by tools/assets.py. Each rule cites the code that proves it.
+#
+# anim-palette <sprite.knce> <palette.icl> <stride> <first>-<last>
+#   Animations first..last: animation N is drawn with the 16 colours at byte
+#   N*stride of the .icl, standing in for palette slot 0 of its cells. Other
+#   animations use the palette RAM traced from the code as usual.
+
+# ov23_func_022536E0 (Monster Colosseum) loads casi3_obj.icl[N*0x20:+0x20] into
+# OBJ palette slot 11+player, stores that slot in the sprite context (+0x12),
+# then plays animation N. func_02030A20 adds context+0x12 to every cell's
+# palette number when it builds OAM, and all cells use slot 0. N is the first
+# word of the 12 monster records at 0x02255E40: 0-11.
+anim-palette /casino/casino3/v64_casi3_obj_0.knce /casino/casino3/casi3_obj.icl 0x20 0-11

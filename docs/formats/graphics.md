@@ -1,0 +1,106 @@
+# Graphics: how the pieces fit, and the extractor
+
+The 2D graphics are split over several headerless files:
+
+| file | holds | page |
+|---|---|---|
+| `.icg` | BG tiles | [icg.md](icg.md) |
+| `.isc` | BG map (screen or fragment) | [isc.md](isc.md) |
+| `.icl` | palette (BGR555) | [icl.md](icl.md) |
+| `.knce` | sprite cells (metasprites) and animations | [knce.md](knce.md) |
+| `.knch` | sprite tiles | [knch.md](knch.md) |
+
+No file says which tiles, map and palette belong together. Each is loaded by
+its own call in the scene code. The pairing, the palette slot and even the
+colour depth live only in the code. The fonts are on [font.md](font.md).
+The 3D models (`.nsbmd` etc.) are standard Nitro formats, and the
+`chara/*.arc`, `AvaMotion/*.arc` and `dl/*.ca` containers (`.ca` =
+Huffman-compressed, header byte 0x28) are not decoded yet.
+
+## Extractor: `make assets`
+
+Bring your own ROM: `make extract` first. `make assets` then runs
+`tools/assets.py build/extract build/assets`. Everything is written under
+`build/assets/`, which git ignores; nothing extracted is committed.
+
+```
+build/assets/verified/     colours, and the layout they are drawn in, proven from the code
+build/assets/unverified/   anything else (see the manifest for why)
+build/assets/arc/          container entries, split but not decoded
+build/assets/font/         the 10x10 fixed font and the 12px variable-width font
+build/assets/manifest.txt  one line per file: tier, and where each piece came from
+```
+
+### Palettes come from the code
+
+`tools/gfxrefs.py` finds every call that passes a constant graphics path, with
+its other arguments. It resolves constants and the VRAM pointers that the SDK
+getters return (`G2_GetBG1CharPtr` = main engine BG1, `G2S_…` = sub engine).
+From that, `assets.py` rebuilds, for each scene function, the palette RAM its
+loads produce:
+
+* `func_020326B4` / `func_020327A4` / `func_02032724` into `0x05000000–0x050007FF`
+  (main BG, main OBJ, sub BG, sub OBJ).
+* The extended palettes uploaded through the heap (see [icl.md](icl.md)).
+  8bpp sprites in those scenes use extended slot `attr2 >> 12`.
+
+A sprite is drawn with the palette RAM of the engine its `.knch` is loaded to
+(`func_02030534` engine argument: 1 = main, 2 = sub). A BG map is drawn with
+the palette RAM of the engine its tile set is loaded to.
+
+When the loading function does not load that palette itself, the extractor
+uses another function of the same module that does. It does so only when
+exactly one function qualifies, or when all candidates loading files from the
+same folder give the same colours. Otherwise the palette is "unknown".
+
+Palette choices made at run time (an index computed from game state) are
+listed in `config/asset_rules.txt`, one rule per case, each with the code that
+proves it. The first rule covers the Monster Colosseum monsters
+(`ov23_func_022536E0` loads `casi3_obj.icl[N*0x20:+0x20]` into OBJ palette slot
+11+player and plays animation N).
+
+### What "verified" requires
+
+A sprite is verified when:
+
+* its palette comes from the code (traced as above, or by a rule),
+* every pixel uses a colour the code actually loads,
+* 8bpp parts have a traced extended palette (otherwise it cannot be told
+  whether ext-palette mode is on), and
+* its tile unit has evidence (below).
+
+A map is verified when:
+
+* its palette comes from the code, and every pixel uses a loaded colour,
+* its tile set is the only one the function loads, or a tile set whose name
+  the map's name extends (`casi4_bg_u` → `casi4_bg_u0_0.isc`),
+* it is a 32-wide screen (row-major, so the layout is certain), and
+* the maps do not look 8bpp (4bpp is assumed; 8bpp BGs are not handled yet).
+
+Everything else goes to `unverified/`, with the reason in the manifest.
+Colours the code never loads are drawn magenta (255, 0, 255). Note that some
+of the game's own palettes also contain that colour in unused entries
+(`casi2_bg_s.icl`). Tile sheets (`*.tiles.png`) show raw colour indices in
+grey.
+
+### Sprite tile unit
+
+A cell's tile number counts in units of 32 << the OBJ mapping mode (see
+[knce.md](knce.md)), which the scene sets. The extractor does not trace that
+yet. It picks the unit whose cells end exactly at the end of the tile data,
+else the largest that fits. It accepts that choice as evidence only if:
+
+* the cells use only tile 0 (the unit does not matter),
+* the unit matches the `v64_`/`v128_` file name, or
+* the cells end exactly at the end of the tile data.
+
+### Coverage (first version)
+
+| | verified | unverified | palette guessed from file names | skipped |
+|---|---:|---:|---:|---:|
+| sprites (`.knce`, 241) | 77 | 0 | 164 | 0 |
+| maps (`.isc`, 290) | 36 | 67 | 121 | 66 (no tile set) |
+
+Most guessed sprites are loaded through path tables or sprintf names, e.g.
+`/casino/casino4/trans_casi4_obj_c%02d.knce`, which `gfxrefs.py` cannot see
+yet.

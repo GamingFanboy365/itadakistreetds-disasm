@@ -2,6 +2,7 @@
 #   make            build itadaki.nds from asm/ and check it matches baserom.nds
 #   make extract    split baserom.nds into build/extract (needed once)
 #   make disasm     regenerate asm/ from the ROM (overwrites asm/)
+#   make assets     extract graphics to build/assets (never committed)
 
 BASEROM := baserom.nds
 BUILD   := build
@@ -11,7 +12,7 @@ PYTHON  ?= python3
 
 ASM_FILES := $(shell find asm -name '*.s' -o -name '*.inc' -o -name '*.ld' -o -name files.txt 2>/dev/null)
 
-.PHONY: all extract disasm compare clean progress
+.PHONY: all extract disasm compare clean progress assets
 all: compare
 
 $(EXTRACT)/layout.json: $(BASEROM)
@@ -30,6 +31,9 @@ disasm: $(EXTRACT)/layout.json
 
 progress: $(EXTRACT)/layout.json
 	$(PYTHON) tools/progress.py $(EXTRACT) asm --readme README.md
+
+assets: $(EXTRACT)/layout.json
+	$(PYTHON) tools/assets.py $(EXTRACT) $(BUILD)/assets
 
 clean:
 	rm -rf $(BUILD)/obj $(TARGET)
