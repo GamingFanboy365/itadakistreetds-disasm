@@ -2743,34 +2743,47 @@ ov01_func_021D4614: @ 0x021D4614
 	popge {r3, pc}
 	cmp r2, #8
 	addls pc, pc, r2, lsl #2
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA000007
-	.word 0xE8BD8008
-	.word 0xEA00000A
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA00000B
+.L_021D4648:
+	pop {r3, pc}
+.L_021D464C:
+	pop {r3, pc}
+.L_021D4650:
+	pop {r3, pc}
+.L_021D4654:
+	b .L_021D4678
+.L_021D4658:
+	pop {r3, pc}
+.L_021D465C:
+	b .L_021D468C
+.L_021D4660:
+	pop {r3, pc}
+.L_021D4664:
+	pop {r3, pc}
+.L_021D4668:
+	pop {r3, pc}
+.L_021D466C:
+	b .L_021D46A0
 .L_021D4670:
 	cmp r2, #0x80
 	pop {r3, pc}
-	.word 0xE1A00003
-	.word 0xE2811002
-	.word 0xE3A02002
-	.word 0xEBF8D81E
-	.word 0xE8BD8008
-	.word 0xE1A00003
-	.word 0xE2811004
-	.word 0xE3A02002
-	.word 0xEBF8D819
-	.word 0xE8BD8008
-	.word 0xE1A00003
-	.word 0xE2811006
-	.word 0xE3A0200A
-	.word 0xEBF8D814
-	.word 0xE8BD8008
+.L_021D4678:
+	mov r0, r3
+	add r1, r1, #2
+	mov r2, #2
+	bl MI_CpuCopy8
+	pop {r3, pc}
+.L_021D468C:
+	mov r0, r3
+	add r1, r1, #4
+	mov r2, #2
+	bl MI_CpuCopy8
+	pop {r3, pc}
+.L_021D46A0:
+	mov r0, r3
+	add r1, r1, #6
+	mov r2, #0xa
+	bl MI_CpuCopy8
+	pop {r3, pc}
 
 	arm_func_start ov01_func_021D46B4
 ov01_func_021D46B4: @ 0x021D46B4
@@ -5645,7 +5658,7 @@ ov01_func_021D6B6C: @ 0x021D6B6C
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
-	bl ext_arm_02004518
+	bl func_02004518
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
@@ -8449,11 +8462,11 @@ ov01_func_021D9174: @ 0x021D9174
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
-	bl ext_arm_02004518
+	bl func_02004518
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
-	bl ext_arm_020045B0
+	bl func_020045B0
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4

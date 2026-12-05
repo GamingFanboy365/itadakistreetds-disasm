@@ -38,6 +38,8 @@
 	.type func_0203DC80, %function
 	.set func_0203F3C8, 0x0203F3C8
 	.type func_0203F3C8, %function
+	.set func_0203F8F8, 0x0203F8F8
+	.type func_0203F8F8, %function
 	.set func_02042D18, 0x02042D18
 	.type func_02042D18, %function
 	.set func_02042D38, 0x02042D38

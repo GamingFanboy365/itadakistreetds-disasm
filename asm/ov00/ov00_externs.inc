@@ -196,8 +196,8 @@
 	.type func_02030284, %function
 	.set func_020303A0, 0x020303A0
 	.type func_020303A0, %function
-	.set ext_arm_02030454, 0x02030454
-	.type ext_arm_02030454, %function
+	.set func_02030454, 0x02030454
+	.type func_02030454, %function
 	.set func_02030494, 0x02030494
 	.type func_02030494, %function
 	.set func_02030534, 0x02030534
@@ -246,8 +246,8 @@
 	.type func_020315D0, %function
 	.set func_02031714, 0x02031714
 	.type func_02031714, %function
-	.set ext_arm_02031784, 0x02031784
-	.type ext_arm_02031784, %function
+	.set func_02031784, 0x02031784
+	.type func_02031784, %function
 	.set func_020317F4, 0x020317F4
 	.type func_020317F4, %function
 	.set func_020319A0, 0x020319A0
@@ -618,6 +618,8 @@
 	.type func_0203BBE8, %function
 	.set func_0203BD84, 0x0203BD84
 	.type func_0203BD84, %function
+	.set func_0203BDD4, 0x0203BDD4
+	.type func_0203BDD4, %function
 	.set func_0203BE98, 0x0203BE98
 	.type func_0203BE98, %function
 	.set func_0203BEFC, 0x0203BEFC
@@ -716,6 +718,8 @@
 	.type func_02040680, %function
 	.set func_020409A0, 0x020409A0
 	.type func_020409A0, %function
+	.set func_02040C54, 0x02040C54
+	.type func_02040C54, %function
 	.set func_02040EB4, 0x02040EB4
 	.type func_02040EB4, %function
 	.set func_020417A4, 0x020417A4
@@ -814,6 +818,8 @@
 	.type func_020460B8, %function
 	.set func_02046110, 0x02046110
 	.type func_02046110, %function
+	.set func_020461B0, 0x020461B0
+	.type func_020461B0, %function
 	.set func_02046224, 0x02046224
 	.type func_02046224, %function
 	.set func_02046298, 0x02046298
@@ -1046,6 +1052,8 @@
 	.type func_020AF0C4, %function
 	.set func_020AF0E4, 0x020AF0E4
 	.type func_020AF0E4, %function
+	.set ext_arm_02251120, 0x02251120
+	.type ext_arm_02251120, %function
 	.set ext_arm_02253EB0, 0x02253EB0
 	.type ext_arm_02253EB0, %function
 	.set ext_arm_02253EBC, 0x02253EBC

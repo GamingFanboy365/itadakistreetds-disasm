@@ -9494,203 +9494,232 @@ ov03_func_021E9528: @ 0x021E9528
 	b .L_021E984C
 .L_021E9540:
 	b .L_021E984C
-	.word 0xE8BD8070
-	.word 0xEA00000B
-	.word 0xEA00002C
-	.word 0xE8BD8070
-	.word 0xE8BD8070
-	.word 0xE8BD8070
-	.word 0xEA000077
-	.word 0xE8BD8070
-	.word 0xEA000081
-	.word 0xEA000048
-	.word 0xE8BD8070
-	.word 0xEA00008B
-	.word 0xEA0000A1
-	.word 0xEA00005F
-	.word 0xEBFFFFDF
-	.word 0xE3500002
-	.word 0x18BD8070
-	.word 0xE59F02C4
-	.word 0xE5906000
-	.word 0xEBF880DF
-	.word 0xE1D620B2
-	.word 0xE3A01001
-	.word 0xE1821511
-	.word 0xE1C610B2
-	.word 0xEBF880DF
-	.word 0xE59F12A4
-	.word 0xE2453001
-	.word 0xE3A0001E
-	.word 0xE0000093
-	.word 0xE5912000
-	.word 0xE2823024
-	.word 0xE5D4200A
-	.word 0xE083C000
-	.word 0xE7C32000
-	.word 0xE5D4200B
-	.word 0xE5CC2001
-	.word 0xE5D4200C
-	.word 0xE5CC2002
-	.word 0xE5D4200D
-	.word 0xE5CC2003
-	.word 0xE5D4200E
-	.word 0xE5CC2004
-	.word 0xE5D4200F
-	.word 0xE5CC2005
-	.word 0xE5911000
-	.word 0xE0810000
-	.word 0xE1C052BA
-	.word 0xE8BD8070
-	.word 0xEBFFFF73
-	.word 0xE3500006
-	.word 0x08BD8070
-	.word 0xE3A00001
-	.word 0xE1E00510
-	.word 0xE1A04800
-	.word 0xEBF880BC
-	.word 0xE59F122C
-	.word 0xE5913000
-	.word 0xE1D320B2
-	.word 0xE0022824
-	.word 0xE1C320B2
-	.word 0xE5913000
-	.word 0xE1D320B4
-	.word 0xE0022824
-	.word 0xE1C320B4
-	.word 0xE5913000
-	.word 0xE1D320B6
-	.word 0xE0022824
-	.word 0xE1C320B6
-	.word 0xE5913000
-	.word 0xE1D320B8
-	.word 0xE0022824
-	.word 0xE1C320B8
-	.word 0xE5913000
-	.word 0xE1D320BA
-	.word 0xE0022824
-	.word 0xE1C320BA
-	.word 0xE5912000
-	.word 0xE1D210BC
-	.word 0xE0011824
-	.word 0xE1C210BC
-	.word 0xEBF880A7
-	.word 0xEB000072
-	.word 0xE8BD8070
-	.word 0xEBFFFF9A
-	.word 0xE3500002
-	.word 0x0A000002
-	.word 0xE1A00005
-	.word 0xEB000155
-	.word 0xE8BD8070
-	.word 0xE59F01A4
-	.word 0xE3A01001
-	.word 0xE5903000
-	.word 0xE1A00005
-	.word 0xE1D320B4
-	.word 0xE1821511
-	.word 0xE1C310B4
-	.word 0xEB000185
-	.word 0xE1A00005
-	.word 0xEBF8BE74
-	.word 0xE3500000
-	.word 0x08BD8070
-	.word 0xE59F1174
-	.word 0xE2452001
-	.word 0xE5913000
-	.word 0xE3A0101E
-	.word 0xE283300E
-	.word 0xE0213192
-	.word 0xE3A02016
-	.word 0xEBF88402
-	.word 0xE8BD8070
-	.word 0xE59F0150
-	.word 0xE3A04001
-	.word 0xE5903000
-	.word 0xE1E01514
-	.word 0xE1D320B4
-	.word 0xE0021001
-	.word 0xE1C310B4
-	.word 0xE5901000
-	.word 0xE1D100B6
-	.word 0xE1800514
-	.word 0xE1C100B6
-	.word 0xEBFFFF74
-	.word 0xE3500003
-	.word 0x18BD8070
-	.word 0xE1A00005
-	.word 0xEB0000F6
-	.word 0xE8BD8070
-	.word 0xE59F010C
-	.word 0xE3A04001
-	.word 0xE5903000
-	.word 0xE1E01514
-	.word 0xE1D320B8
-	.word 0xE0021001
-	.word 0xE1C310B8
-	.word 0xE5901000
-	.word 0xE1D100BA
-	.word 0xE1800514
-	.word 0xE1C100BA
-	.word 0xE8BD8070
-	.word 0xE59F00DC
-	.word 0xE3A04001
-	.word 0xE5903000
-	.word 0xE1E01514
-	.word 0xE1D320BA
-	.word 0xE0021001
-	.word 0xE1C310BA
-	.word 0xE5901000
-	.word 0xE1D100BC
-	.word 0xE1800514
-	.word 0xE1C100BC
-	.word 0xEB00002D
-	.word 0xE8BD8070
-	.word 0xEBFFFF55
-	.word 0xE3500004
-	.word 0x1A000002
-	.word 0xE3A00005
-	.word 0xEBFFFF56
-	.word 0xEA000001
-	.word 0xE3A00000
-	.word 0xEBFFFF53
-	.word 0xE59F0088
-	.word 0xE5900000
-	.word 0xE2800A1B
-	.word 0xE5901144
-	.word 0xE3510000
-	.word 0x13A01000
-	.word 0x15801144
-	.word 0xE59F006C
-	.word 0xE5900000
-	.word 0xE2800A1B
-	.word 0xE5901140
-	.word 0xE3510000
-	.word 0x13A01000
-	.word 0x15801140
-	.word 0xE8BD8070
-	.word 0xE1D400B0
-	.word 0xE3500008
-	.word 0xCA00000A
-	.word 0xE3500008
-	.word 0xA8BD8070
-	.word 0xE3500002
-	.word 0xC8BD8070
-	.word 0xE3500001
-	.word 0xB8BD8070
-	.word 0xE3500001
-	.word 0x0A000004
-	.word 0xE3500002
-	.word 0x0A000002
-	.word 0xE8BD8070
-	.word 0xE3500009
-	.word 0x18BD8070
-	.word 0xE3A00007
-	.word 0xEBFFFF32
-	.word 0xE8BD8070
+.L_021E9544:
+	pop {r4, r5, r6, pc}
+.L_021E9548:
+	b .L_021E957C
+.L_021E954C:
+	b .L_021E9604
+.L_021E9550:
+	pop {r4, r5, r6, pc}
+.L_021E9554:
+	pop {r4, r5, r6, pc}
+.L_021E9558:
+	pop {r4, r5, r6, pc}
+.L_021E955C:
+	b .L_021E9740
+.L_021E9560:
+	pop {r4, r5, r6, pc}
+.L_021E9564:
+	b .L_021E9770
+.L_021E9568:
+	b .L_021E9690
+.L_021E956C:
+	pop {r4, r5, r6, pc}
+.L_021E9570:
+	b .L_021E97A4
+.L_021E9574:
+	b .L_021E9800
+.L_021E9578:
+	b .L_021E96FC
+.L_021E957C:
+	bl ov03_func_021E9500
+	cmp r0, #2
+	popne {r4, r5, r6, pc}
+	ldr r0, ov03_data_021E9854
+	ldr r6, [r0]
+	bl OS_DisableInterrupts
+	ldrh r2, [r6, #2]
+	mov r1, #1
+	orr r1, r2, r1, lsl r5
+	strh r1, [r6, #2]
+	bl OS_RestoreInterrupts
+	ldr r1, ov03_data_021E9854
+	sub r3, r5, #1
+	mov r0, #0x1e
+	mul r0, r3, r0
+	ldr r2, [r1]
+	add r3, r2, #0x24
+	ldrb r2, [r4, #0xa]
+	add ip, r3, r0
+	strb r2, [r3, r0]
+	ldrb r2, [r4, #0xb]
+	strb r2, [ip, #1]
+	ldrb r2, [r4, #0xc]
+	strb r2, [ip, #2]
+	ldrb r2, [r4, #0xd]
+	strb r2, [ip, #3]
+	ldrb r2, [r4, #0xe]
+	strb r2, [ip, #4]
+	ldrb r2, [r4, #0xf]
+	strb r2, [ip, #5]
+	ldr r1, [r1]
+	add r0, r1, r0
+	strh r5, [r0, #0x2a]
+	pop {r4, r5, r6, pc}
+.L_021E9604:
+	bl ov03_func_021E93D8
+	cmp r0, #6
+	popeq {r4, r5, r6, pc}
+	mov r0, #1
+	mvn r0, r0, lsl r5
+	lsl r4, r0, #0x10
+	bl OS_DisableInterrupts
+	ldr r1, ov03_data_021E9854
+	ldr r3, [r1]
+	ldrh r2, [r3, #2]
+	and r2, r2, r4, lsr #16
+	strh r2, [r3, #2]
+	ldr r3, [r1]
+	ldrh r2, [r3, #4]
+	and r2, r2, r4, lsr #16
+	strh r2, [r3, #4]
+	ldr r3, [r1]
+	ldrh r2, [r3, #6]
+	and r2, r2, r4, lsr #16
+	strh r2, [r3, #6]
+	ldr r3, [r1]
+	ldrh r2, [r3, #8]
+	and r2, r2, r4, lsr #16
+	strh r2, [r3, #8]
+	ldr r3, [r1]
+	ldrh r2, [r3, #0xa]
+	and r2, r2, r4, lsr #16
+	strh r2, [r3, #0xa]
+	ldr r2, [r1]
+	ldrh r1, [r2, #0xc]
+	and r1, r1, r4, lsr #16
+	strh r1, [r2, #0xc]
+	bl OS_RestoreInterrupts
+	bl ov03_func_021E9858
+	pop {r4, r5, r6, pc}
+.L_021E9690:
+	bl ov03_func_021E9500
+	cmp r0, #2
+	beq .L_021E96A8
+	mov r0, r5
+	bl ov03_func_021E9BFC
+	pop {r4, r5, r6, pc}
+.L_021E96A8:
+	ldr r0, ov03_data_021E9854
+	mov r1, #1
+	ldr r3, [r0]
+	mov r0, r5
+	ldrh r2, [r3, #4]
+	orr r1, r2, r1, lsl r5
+	strh r1, [r3, #4]
+	bl ov03_func_021E9CE0
+	mov r0, r5
+	bl func_020190A4
+	cmp r0, #0
+	popeq {r4, r5, r6, pc}
+	ldr r1, ov03_data_021E9854
+	sub r2, r5, #1
+	ldr r3, [r1]
+	mov r1, #0x1e
+	add r3, r3, #0xe
+	mla r1, r2, r1, r3
+	mov r2, #0x16
+	bl MI_CpuCopy8
+	pop {r4, r5, r6, pc}
+.L_021E96FC:
+	ldr r0, ov03_data_021E9854
+	mov r4, #1
+	ldr r3, [r0]
+	mvn r1, r4, lsl r5
+	ldrh r2, [r3, #4]
+	and r1, r2, r1
+	strh r1, [r3, #4]
+	ldr r1, [r0]
+	ldrh r0, [r1, #6]
+	orr r0, r0, r4, lsl r5
+	strh r0, [r1, #6]
+	bl ov03_func_021E9500
+	cmp r0, #3
+	popne {r4, r5, r6, pc}
+	mov r0, r5
+	bl ov03_func_021E9B18
+	pop {r4, r5, r6, pc}
+.L_021E9740:
+	ldr r0, ov03_data_021E9854
+	mov r4, #1
+	ldr r3, [r0]
+	mvn r1, r4, lsl r5
+	ldrh r2, [r3, #8]
+	and r1, r2, r1
+	strh r1, [r3, #8]
+	ldr r1, [r0]
+	ldrh r0, [r1, #0xa]
+	orr r0, r0, r4, lsl r5
+	strh r0, [r1, #0xa]
+	pop {r4, r5, r6, pc}
+.L_021E9770:
+	ldr r0, ov03_data_021E9854
+	mov r4, #1
+	ldr r3, [r0]
+	mvn r1, r4, lsl r5
+	ldrh r2, [r3, #0xa]
+	and r1, r2, r1
+	strh r1, [r3, #0xa]
+	ldr r1, [r0]
+	ldrh r0, [r1, #0xc]
+	orr r0, r0, r4, lsl r5
+	strh r0, [r1, #0xc]
+	bl ov03_func_021E9858
+	pop {r4, r5, r6, pc}
+.L_021E97A4:
+	bl ov03_func_021E9500
+	cmp r0, #4
+	bne .L_021E97BC
+	mov r0, #5
+	bl ov03_func_021E9514
+	b .L_021E97C4
+.L_021E97BC:
+	mov r0, #0
+	bl ov03_func_021E9514
+.L_021E97C4:
+	ldr r0, ov03_data_021E9854
+	ldr r0, [r0]
+	add r0, r0, #0x1b000
+	ldr r1, [r0, #0x144]
+	cmp r1, #0
+	movne r1, #0
+	strne r1, [r0, #0x144]
+	ldr r0, ov03_data_021E9854
+	ldr r0, [r0]
+	add r0, r0, #0x1b000
+	ldr r1, [r0, #0x140]
+	cmp r1, #0
+	movne r1, #0
+	strne r1, [r0, #0x140]
+	pop {r4, r5, r6, pc}
+.L_021E9800:
+	ldrh r0, [r4]
+	cmp r0, #8
+	bgt .L_021E9838
+	cmp r0, #8
+	popge {r4, r5, r6, pc}
+	cmp r0, #2
+	popgt {r4, r5, r6, pc}
+	cmp r0, #1
+	poplt {r4, r5, r6, pc}
+	cmp r0, #1
+	beq .L_021E9840
+	cmp r0, #2
+	beq .L_021E9840
+	pop {r4, r5, r6, pc}
+.L_021E9838:
+	cmp r0, #9
+	popne {r4, r5, r6, pc}
+.L_021E9840:
+	mov r0, #7
+	bl ov03_func_021E9514
+	pop {r4, r5, r6, pc}
 .L_021E984C:
 	bl OS_Terminate
 	pop {r4, r5, r6, pc}
+	.global ov03_data_021E9854
+ov03_data_021E9854: @ 0x021E9854
 	.word 0x021F6168
 
 	arm_func_start ov03_func_021E9858

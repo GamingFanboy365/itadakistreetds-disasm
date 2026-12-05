@@ -301,40 +301,54 @@ ov15_func_0224EB3C: @ 0x0224EB3C
 	ldr r0, [r4, #0x640]
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
-	.word 0xE8BD8010
-	.word 0xE8BD8010
-	.word 0xEA000001
-	.word 0xEA00000C
-	.word 0xEA000014
-	.word 0xE59F0064
-	.word 0xE59F1064
-	.word 0xE3A02000
-	.word 0xEBF82C2B
-	.word 0xE594201C
-	.word 0xE5941014
-	.word 0xE59F004C
-	.word 0xE2422A0A
-	.word 0xEBF82C41
-	.word 0xE3A00002
-	.word 0xE5840640
-	.word 0xE8BD8010
-	.word 0xE59F003C
-	.word 0xE5900130
-	.word 0xE3500000
-	.word 0x08BD8010
-	.word 0xE1A00004
-	.word 0xEB0002EA
-	.word 0xE3A00003
-	.word 0xE5840640
-	.word 0xE8BD8010
-	.word 0xE1A00004
-	.word 0xEB0002EC
-	.word 0xE3500000
-	.word 0x03A00000
-	.word 0x05840640
-	.word 0xE8BD8010
+.L_0224EB8C:
+	pop {r4, pc}
+.L_0224EB90:
+	pop {r4, pc}
+.L_0224EB94:
+	b .L_0224EBA0
+.L_0224EB98:
+	b .L_0224EBD0
+.L_0224EB9C:
+	b .L_0224EBF4
+.L_0224EBA0:
+	ldr r0, ov15_data_0224EC0C
+	ldr r1, ov15_data_0224EC10
+	mov r2, #0
+	bl func_02059C60
+	ldr r2, [r4, #0x1c]
+	ldr r1, [r4, #0x14]
+	ldr r0, ov15_data_0224EC0C
+	sub r2, r2, #0xa000
+	bl func_02059CCC
+	mov r0, #2
+	str r0, [r4, #0x640]
+	pop {r4, pc}
+.L_0224EBD0:
+	ldr r0, ov15_data_0224EC14
+	ldr r0, [r0, #0x130]
+	cmp r0, #0
+	popeq {r4, pc}
+	mov r0, r4
+	bl ov15_func_0224F794
+	mov r0, #3
+	str r0, [r4, #0x640]
+	pop {r4, pc}
+.L_0224EBF4:
+	mov r0, r4
+	bl ov15_func_0224F7B0
+	cmp r0, #0
+	moveq r0, #0
+	streq r0, [r4, #0x640]
+	pop {r4, pc}
+	.global ov15_data_0224EC0C
+ov15_data_0224EC0C: @ 0x0224EC0C
 	.word 0x02228D88
+	.global ov15_data_0224EC10
+ov15_data_0224EC10: @ 0x0224EC10
 	.word 0x020B9378
+	.global ov15_data_0224EC14
+ov15_data_0224EC14: @ 0x0224EC14
 	.word 0x02228CD8
 
 	arm_func_start ov15_func_0224EC18
@@ -1174,12 +1188,19 @@ ov15_func_0224F690: @ 0x0224F690
 	.global ov15_data_0224F790
 ov15_data_0224F790: @ 0x0224F790
 	.word 0x45800000
-	.word 0xE59F100C
-	.word 0xE59FC00C
-	.word 0xE59111C0
-	.word 0xE2211001
-	.word 0xE12FFF1C
+
+	arm_func_start ov15_func_0224F794
+ov15_func_0224F794: @ 0x0224F794
+	ldr r1, ov15_data_0224F7A8
+	ldr ip, ov15_data_0224F7AC
+	ldr r1, [r1, #0x1c0]
+	eor r1, r1, #1
+	bx ip
+	.global ov15_data_0224F7A8
+ov15_data_0224F7A8: @ 0x0224F7A8
 	.word 0x021BA624
+	.global ov15_data_0224F7AC
+ov15_data_0224F7AC: @ 0x0224F7AC
 	.word 0x0204FCBC
 
 	arm_func_start ov15_func_0224F7B0

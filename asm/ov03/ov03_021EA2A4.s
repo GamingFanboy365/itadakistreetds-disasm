@@ -4678,94 +4678,115 @@ ov03_func_021EDCEC: @ 0x021EDCEC
 ov03_func_021EDCF8: @ 0x021EDCF8
 	cmp r1, #3
 	addls pc, pc, r1, lsl #2
-	.word 0xE12FFF1E
-	.word 0xEA000002
-	.word 0xEA000015
-	.word 0xEA000028
-	.word 0xEA00003B
-	.word 0xE3500001
-	.word 0x1A000008
-	.word 0xE59F0130
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C0003F
-	.word 0xE1801002
-	.word 0xE59F011C
-	.word 0x13811020
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
-	.word 0xE59F0110
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C0003F
-	.word 0xE1801002
-	.word 0xE59F00FC
-	.word 0x13811020
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
-	.word 0xE3500001
-	.word 0x1A000008
-	.word 0xE59F00E0
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C00C3F
-	.word 0xE1801402
-	.word 0xE59F00CC
-	.word 0x13811A02
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
-	.word 0xE59F00C0
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C00C3F
-	.word 0xE1801402
-	.word 0xE59F00AC
-	.word 0x13811A02
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
-	.word 0xE3500001
-	.word 0x1A000008
-	.word 0xE59F0098
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C00C3F
-	.word 0xE1801402
-	.word 0xE59F0084
-	.word 0x13811A02
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
-	.word 0xE59F0078
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C00C3F
-	.word 0xE1801402
-	.word 0xE59F0064
-	.word 0x13811A02
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
-	.word 0xE3500001
-	.word 0x1A000008
-	.word 0xE59F0048
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C0003F
-	.word 0xE1801002
-	.word 0xE59F0034
-	.word 0x13811020
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
-	.word 0xE59F0028
-	.word 0xE3530000
-	.word 0xE1D000B0
-	.word 0xE3C0003F
-	.word 0xE1801002
-	.word 0xE59F0014
-	.word 0x13811020
-	.word 0xE1C010B0
-	.word 0xE12FFF1E
+.L_021EDD00:
+	bx lr
+.L_021EDD04:
+	b .L_021EDD14
+.L_021EDD08:
+	b .L_021EDD64
+.L_021EDD0C:
+	b .L_021EDDB4
+.L_021EDD10:
+	b .L_021EDE04
+.L_021EDD14:
+	cmp r0, #1
+	bne .L_021EDD40
+	ldr r0, ov03_data_021EDE54
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f
+	orr r1, r0, r2
+	ldr r0, ov03_data_021EDE54
+	orrne r1, r1, #0x20
+	strh r1, [r0]
+	bx lr
+.L_021EDD40:
+	ldr r0, ov03_data_021EDE58
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f
+	orr r1, r0, r2
+	ldr r0, ov03_data_021EDE58
+	orrne r1, r1, #0x20
+	strh r1, [r0]
+	bx lr
+.L_021EDD64:
+	cmp r0, #1
+	bne .L_021EDD90
+	ldr r0, ov03_data_021EDE54
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f00
+	orr r1, r0, r2, lsl #8
+	ldr r0, ov03_data_021EDE54
+	orrne r1, r1, #0x2000
+	strh r1, [r0]
+	bx lr
+.L_021EDD90:
+	ldr r0, ov03_data_021EDE58
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f00
+	orr r1, r0, r2, lsl #8
+	ldr r0, ov03_data_021EDE58
+	orrne r1, r1, #0x2000
+	strh r1, [r0]
+	bx lr
+.L_021EDDB4:
+	cmp r0, #1
+	bne .L_021EDDE0
+	ldr r0, ov03_data_021EDE5C
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f00
+	orr r1, r0, r2, lsl #8
+	ldr r0, ov03_data_021EDE5C
+	orrne r1, r1, #0x2000
+	strh r1, [r0]
+	bx lr
+.L_021EDDE0:
+	ldr r0, ov03_data_021EDE60
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f00
+	orr r1, r0, r2, lsl #8
+	ldr r0, ov03_data_021EDE60
+	orrne r1, r1, #0x2000
+	strh r1, [r0]
+	bx lr
+.L_021EDE04:
+	cmp r0, #1
+	bne .L_021EDE30
+	ldr r0, ov03_data_021EDE5C
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f
+	orr r1, r0, r2
+	ldr r0, ov03_data_021EDE5C
+	orrne r1, r1, #0x20
+	strh r1, [r0]
+	bx lr
+.L_021EDE30:
+	ldr r0, ov03_data_021EDE60
+	cmp r3, #0
+	ldrh r0, [r0]
+	bic r0, r0, #0x3f
+	orr r1, r0, r2
+	ldr r0, ov03_data_021EDE60
+	orrne r1, r1, #0x20
+	strh r1, [r0]
+	bx lr
+	.global ov03_data_021EDE54
+ov03_data_021EDE54: @ 0x021EDE54
 	.word 0x04001048
+	.global ov03_data_021EDE58
+ov03_data_021EDE58: @ 0x021EDE58
 	.word 0x04000048
+	.global ov03_data_021EDE5C
+ov03_data_021EDE5C: @ 0x021EDE5C
 	.word 0x0400104A
+	.global ov03_data_021EDE60
+ov03_data_021EDE60: @ 0x021EDE60
 	.word 0x0400004A
 
 	arm_func_start ov03_func_021EDE64

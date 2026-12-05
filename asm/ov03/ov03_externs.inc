@@ -298,6 +298,8 @@
 	.type func_02018F4C, %function
 	.set func_02019048, 0x02019048
 	.type func_02019048, %function
+	.set func_020190A4, 0x020190A4
+	.type func_020190A4, %function
 	.set func_02019140, 0x02019140
 	.type func_02019140, %function
 	.set func_020197C4, 0x020197C4

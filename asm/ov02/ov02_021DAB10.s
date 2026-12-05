@@ -4087,38 +4087,55 @@ ov02_func_021DE118: @ 0x021DE118
 	ldr r0, [r0, #0xa7c]
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA000005
-	.word 0xEA000006
-	.word 0xEA000007
-	.word 0xEA00000B
-	.word 0xE8BD8008
-	.word 0xEA00000D
-	.word 0xEA00000E
-	.word 0xEBFFBDB3
-	.word 0xE8BD8008
-	.word 0xEBFFBDB6
-	.word 0xE8BD8008
-	.word 0xEBFFBDB4
-	.word 0xE3A0000F
-	.word 0xE2401019
-	.word 0xEBFFC45A
-	.word 0xE8BD8008
-	.word 0xE59F0020
-	.word 0xE1D007BC
-	.word 0xEBFFC55D
-	.word 0xE8BD8008
-	.word 0xEBFFC9F9
-	.word 0xE8BD8008
-	.word 0xEBFFCF01
-	.word 0xE8BD8008
+.L_021DE16C:
+	pop {r3, pc}
+.L_021DE170:
+	pop {r3, pc}
+.L_021DE174:
+	b .L_021DE190
+.L_021DE178:
+	b .L_021DE198
+.L_021DE17C:
+	b .L_021DE1A0
+.L_021DE180:
+	b .L_021DE1B4
+.L_021DE184:
+	pop {r3, pc}
+.L_021DE188:
+	b .L_021DE1C4
+.L_021DE18C:
+	b .L_021DE1CC
+.L_021DE190:
+	bl ov02_func_021CD864
+	pop {r3, pc}
+.L_021DE198:
+	bl ov02_func_021CD878
+	pop {r3, pc}
+.L_021DE1A0:
+	bl ov02_func_021CD878
+	mov r0, #0xf
+	sub r1, r0, #0x19
+	bl ov02_func_021CF31C
+	pop {r3, pc}
+.L_021DE1B4:
+	ldr r0, ov02_data_021DE1DC
+	ldrh r0, [r0, #0x7c]
+	bl ov02_func_021CF738
+	pop {r3, pc}
+.L_021DE1C4:
+	bl ov02_func_021D09B0
+	pop {r3, pc}
+.L_021DE1CC:
+	bl ov02_func_021D1DD8
+	pop {r3, pc}
 	.global ov02_data_021DE1D4
 ov02_data_021DE1D4: @ 0x021DE1D4
 	.word 0x00005780
 	.global ov02_data_021DE1D8
 ov02_data_021DE1D8: @ 0x021DE1D8
 	.word 0x021E7380
+	.global ov02_data_021DE1DC
+ov02_data_021DE1DC: @ 0x021DE1DC
 	.word 0x021E8380
 
 	arm_func_start ov02_func_021DE1E0

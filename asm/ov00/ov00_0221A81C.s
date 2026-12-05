@@ -8904,13 +8904,16 @@ ov00_func_02221EE0: @ 0x02221EE0
 	.global ov00_data_02221F64
 ov00_data_02221F64: @ 0x02221F64
 	.word 0x0222A434
-	.word 0xE5902BB0
-	.word 0xE2421001
-	.word 0xE5801BB0
-	.word 0xE3520000
-	.word 0xC3A00001
-	.word 0xD3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_02221F68
+ov00_func_02221F68: @ 0x02221F68
+	ldr r2, [r0, #0xbb0]
+	sub r1, r2, #1
+	str r1, [r0, #0xbb0]
+	cmp r2, #0
+	movgt r0, #1
+	movle r0, #0
+	bx lr
 
 	arm_func_start ov00_func_02221F84
 ov00_func_02221F84: @ 0x02221F84

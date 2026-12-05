@@ -5496,21 +5496,28 @@ func_020044C8: @ 0x020044C8
 .L_02004510:
 	mov r0, #0
 	bx lr
-	.word 0xE59F1034
-	.word 0xE5910000
-	.word 0xE1D110BC
-	.word 0xE2000007
-	.word 0xE3500005
-	.word 0xBA000001
-	.word 0xE3110080
-	.word 0x1A000004
-	.word 0xE201003C
-	.word 0xE1A00120
-	.word 0xE1A00700
-	.word 0xE2800662
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start func_02004518
+func_02004518: @ 0x02004518
+	ldr r1, data_02004554
+	ldr r0, [r1]
+	ldrh r1, [r1, #0xc]
+	and r0, r0, #7
+	cmp r0, #5
+	blt .L_02004538
+	tst r1, #0x80
+	bne .L_0200454C
+.L_02004538:
+	and r0, r1, #0x3c
+	lsr r0, r0, #2
+	lsl r0, r0, #0xe
+	add r0, r0, #0x6200000
+	bx lr
+.L_0200454C:
+	mov r0, #0
+	bx lr
+	.global data_02004554
+data_02004554: @ 0x02004554
 	.word 0x04001000
 
 	arm_func_start func_02004558
@@ -5539,23 +5546,30 @@ func_02004558: @ 0x02004558
 .L_020045A8:
 	mov r0, #0
 	bx lr
-	.word 0xE59F103C
-	.word 0xE5910000
-	.word 0xE1D110BE
-	.word 0xE2000007
-	.word 0xE3500003
-	.word 0xBA000003
-	.word 0xE3500006
-	.word 0xAA000006
-	.word 0xE3110080
-	.word 0x1A000004
-	.word 0xE201003C
-	.word 0xE1A00120
-	.word 0xE1A00700
-	.word 0xE2800662
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start func_020045B0
+func_020045B0: @ 0x020045B0
+	ldr r1, data_020045F4
+	ldr r0, [r1]
+	ldrh r1, [r1, #0xe]
+	and r0, r0, #7
+	cmp r0, #3
+	blt .L_020045D8
+	cmp r0, #6
+	bge .L_020045EC
+	tst r1, #0x80
+	bne .L_020045EC
+.L_020045D8:
+	and r0, r1, #0x3c
+	lsr r0, r0, #2
+	lsl r0, r0, #0xe
+	add r0, r0, #0x6200000
+	bx lr
+.L_020045EC:
+	mov r0, #0
+	bx lr
+	.global data_020045F4
+data_020045F4: @ 0x020045F4
 	.word 0x04001000
 	.word 0xE59DC000
 	.word 0xE3811040

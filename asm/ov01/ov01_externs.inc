@@ -50,12 +50,12 @@
 	.type G2S_GetBG1CharPtr, %function
 	.set func_020044C8, 0x020044C8
 	.type func_020044C8, %function
-	.set ext_arm_02004518, 0x02004518
-	.type ext_arm_02004518, %function
+	.set func_02004518, 0x02004518
+	.type func_02004518, %function
 	.set func_02004558, 0x02004558
 	.type func_02004558, %function
-	.set ext_arm_020045B0, 0x020045B0
-	.type ext_arm_020045B0, %function
+	.set func_020045B0, 0x020045B0
+	.type func_020045B0, %function
 	.set ext_arm_020045F8, 0x020045F8
 	.type ext_arm_020045F8, %function
 	.set func_0200463C, 0x0200463C

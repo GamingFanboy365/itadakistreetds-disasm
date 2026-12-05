@@ -248,45 +248,64 @@ ov10_func_0224EA98: @ 0x0224EA98
 	ldr r0, [r4, #0x9c]
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
-	.word 0xE8BD8010
-	.word 0xE8BD8010
-	.word 0xEA000001
-	.word 0xEA00000C
-	.word 0xEA000014
-	.word 0xE59F0064
-	.word 0xE59F1064
-	.word 0xE3A02000
-	.word 0xEBF82C5C
-	.word 0xE594201C
-	.word 0xE5941014
-	.word 0xE59F004C
-	.word 0xE2822A16
-	.word 0xEBF82C72
-	.word 0xE3A00002
-	.word 0xE584009C
-	.word 0xE8BD8010
-	.word 0xE59F003C
-	.word 0xE5900130
-	.word 0xE3500000
-	.word 0x08BD8010
-	.word 0xE1A00004
-	.word 0xEB000022
-	.word 0xE3A00003
-	.word 0xE584009C
-	.word 0xE8BD8010
-	.word 0xE1A00004
-	.word 0xEB000024
-	.word 0xE3500000
-	.word 0x03A00000
-	.word 0x0584009C
-	.word 0xE8BD8010
+.L_0224EAC8:
+	pop {r4, pc}
+.L_0224EACC:
+	pop {r4, pc}
+.L_0224EAD0:
+	b .L_0224EADC
+.L_0224EAD4:
+	b .L_0224EB0C
+.L_0224EAD8:
+	b .L_0224EB30
+.L_0224EADC:
+	ldr r0, ov10_data_0224EB48
+	ldr r1, ov10_data_0224EB4C
+	mov r2, #0
+	bl func_02059C60
+	ldr r2, [r4, #0x1c]
+	ldr r1, [r4, #0x14]
+	ldr r0, ov10_data_0224EB48
+	add r2, r2, #0x16000
+	bl func_02059CCC
+	mov r0, #2
+	str r0, [r4, #0x9c]
+	pop {r4, pc}
+.L_0224EB0C:
+	ldr r0, ov10_data_0224EB50
+	ldr r0, [r0, #0x130]
+	cmp r0, #0
+	popeq {r4, pc}
+	mov r0, r4
+	bl ov10_func_0224EBB0
+	mov r0, #3
+	str r0, [r4, #0x9c]
+	pop {r4, pc}
+.L_0224EB30:
+	mov r0, r4
+	bl ov10_func_0224EBCC
+	cmp r0, #0
+	moveq r0, #0
+	streq r0, [r4, #0x9c]
+	pop {r4, pc}
+	.global ov10_data_0224EB48
+ov10_data_0224EB48: @ 0x0224EB48
 	.word 0x02228D88
+	.global ov10_data_0224EB4C
+ov10_data_0224EB4C: @ 0x0224EB4C
 	.word 0x020B938C
+	.global ov10_data_0224EB50
+ov10_data_0224EB50: @ 0x0224EB50
 	.word 0x02228CD8
-	.word 0xE59FC008
-	.word 0xE2801034
-	.word 0xE2802014
-	.word 0xE12FFF1C
+
+	arm_func_start ov10_func_0224EB54
+ov10_func_0224EB54: @ 0x0224EB54
+	ldr ip, ov10_data_0224EB64
+	add r1, r0, #0x34
+	add r2, r0, #0x14
+	bx ip
+	.global ov10_data_0224EB64
+ov10_data_0224EB64: @ 0x0224EB64
 	.word 0x020500DC
 
 	arm_func_start ov10_func_0224EB68
@@ -312,12 +331,19 @@ ov10_func_0224EBA0: @ 0x0224EBA0
 	moveq r1, #1
 	streq r1, [r0, #0x9c]
 	bx lr
-	.word 0xE59F100C
-	.word 0xE59FC00C
-	.word 0xE59111C0
-	.word 0xE2211001
-	.word 0xE12FFF1C
+
+	arm_func_start ov10_func_0224EBB0
+ov10_func_0224EBB0: @ 0x0224EBB0
+	ldr r1, ov10_data_0224EBC4
+	ldr ip, ov10_data_0224EBC8
+	ldr r1, [r1, #0x1c0]
+	eor r1, r1, #1
+	bx ip
+	.global ov10_data_0224EBC4
+ov10_data_0224EBC4: @ 0x0224EBC4
 	.word 0x021BA624
+	.global ov10_data_0224EBC8
+ov10_data_0224EBC8: @ 0x0224EBC8
 	.word 0x0204FCBC
 
 	arm_func_start ov10_func_0224EBCC
@@ -1050,7 +1076,7 @@ ov10_func_0224EBEC: @ 0x0224EBEC
 	.word ov10_func_0224E91C
 	.word ov10_func_0224EA40
 	.word ov10_func_0224EA98
-	.word 0x0224EB54
+	.word ov10_func_0224EB54
 	.word ov10_func_0224E9F4
 	.word ov10_func_0224E814
 	.word 0x02050468

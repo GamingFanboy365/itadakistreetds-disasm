@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Recursive-descent disassembler for Itadaki Street DS (AEEJ).
 
@@ -274,6 +275,18 @@ class Analyzer:
                         break
                 elif k == 'switch':
                     # add pc, pc, rX, lsl #2  -> following words are branches
+                    # If it is guarded by `cmp rX, #N` + `addls`, the table has
+                    # exactly N+1 entries after the default slot; entries may be
+                    # any single instruction (often `ldm/pop {..., pc}`).
+                    prev = self.insns.get(a - 4)
+                    mreg = re.match(r'pc, pc, (\w+), lsl #2$', ins.ops)
+                    mcmp = re.match(r'(\w+), #(0x[0-9a-f]+|\d+)$', prev.ops) if prev is not None and prev.mn == 'cmp' else None
+                    if mreg and mcmp and mcmp.group(1) == mreg.group(1) and ins.cond == A.ARM_CC_LS:
+                        n = int(mcmp.group(2), 0) + 1
+                        for b in range(a + 4, a + 8 + 4 * n, 4):
+                            if self.decode(b, mode) is None: break
+                            work.append(b); self.labels.setdefault(b, 'local')
+                        break
                     b = a + 4
                     while True:
                         j = self.decode(b, mode)

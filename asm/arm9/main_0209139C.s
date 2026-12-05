@@ -5181,23 +5181,37 @@ func_02095B20: @ 0x02095B20
 	ldr r0, [r0, #0x1a0]
 	cmp r0, #0xb
 	addls pc, pc, r0, lsl #2
-	.word 0xE8BD8010
-	.word 0xE8BD8010
-	.word 0xEA000009
-	.word 0xEA000008
-	.word 0xEA000007
-	.word 0xEA000006
-	.word 0xE8BD8010
-	.word 0xEA000004
-	.word 0xE8BD8010
-	.word 0xE8BD8010
-	.word 0xE8BD8010
-	.word 0xE8BD8010
-	.word 0xEAFFFFFF
-	.word 0xEBFFE1FF
-	.word 0xE5900010
-	.word 0xEBFF9E9D
-	.word 0xE8BD8010
+.L_02095B70:
+	pop {r4, pc}
+.L_02095B74:
+	pop {r4, pc}
+.L_02095B78:
+	b .L_02095BA4
+.L_02095B7C:
+	b .L_02095BA4
+.L_02095B80:
+	b .L_02095BA4
+.L_02095B84:
+	b .L_02095BA4
+.L_02095B88:
+	pop {r4, pc}
+.L_02095B8C:
+	b .L_02095BA4
+.L_02095B90:
+	pop {r4, pc}
+.L_02095B94:
+	pop {r4, pc}
+.L_02095B98:
+	pop {r4, pc}
+.L_02095B9C:
+	pop {r4, pc}
+.L_02095BA0:
+	b .L_02095BA4
+.L_02095BA4:
+	bl func_0208E3A8
+	ldr r0, [r0, #0x10]
+	bl func_0207D628
+	pop {r4, pc}
 .L_02095BB4:
 	bl func_0208E3A8
 	ldr r0, [r0, #0x1a0]
