@@ -4565,7 +4565,10 @@ func_0209CD94: @ 0x0209CD94
 	bl func_02005388
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
-	.word 0xE12FFF1E
+
+	arm_func_start func_0209CE44
+func_0209CE44: @ 0x0209CE44
+	bx lr
 
 	arm_func_start func_0209CE48
 func_0209CE48: @ 0x0209CE48
@@ -8028,10 +8031,17 @@ func_0209F98C: @ 0x0209F98C
 	.global data_0209F9D4
 data_0209F9D4: @ 0x0209F9D4
 	.word func_01FF8000
-	.word 0xE59FC004
-	.word 0xE59F0004
-	.word 0xE12FFF1C
+
+	arm_func_start func_0209F9D8
+func_0209F9D8: @ 0x0209F9D8
+	ldr ip, data_0209F9E4
+	ldr r0, data_0209F9E8
+	bx ip
+	.global data_0209F9E4
+data_0209F9E4: @ 0x0209F9E4
 	.word func_0209F930
+	.global data_0209F9E8
+data_0209F9E8: @ 0x0209F9E8
 	.word 0x021C855C
 
 	arm_func_start func_0209F9EC
@@ -8303,7 +8313,7 @@ data_0209FD28: @ 0x0209FD28
 	.word 0x00002144
 	.global data_0209FD2C
 data_0209FD2C: @ 0x0209FD2C
-	.word 0x0209F9D8
+	.word func_0209F9D8
 
 	arm_func_start func_0209FD30
 func_0209FD30: @ 0x0209FD30

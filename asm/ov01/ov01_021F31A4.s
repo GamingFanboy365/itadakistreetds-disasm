@@ -3470,10 +3470,15 @@ ov01_data_021F5E4C: @ 0x021F5E4C
 	.global ov01_data_021F5E50
 ov01_data_021F5E50: @ 0x021F5E50
 	.word 0x021BA624
-	.word 0xE59FC008
-	.word 0xE1A00001
-	.word 0xE2621000
-	.word 0xE12FFF1C
+
+	arm_func_start ov01_func_021F5E54
+ov01_func_021F5E54: @ 0x021F5E54
+	ldr ip, ov01_data_021F5E64
+	mov r0, r1
+	rsb r1, r2, #0
+	bx ip
+	.global ov01_data_021F5E64
+ov01_data_021F5E64: @ 0x021F5E64
 	.word 0x02032324
 
 	arm_func_start ov01_func_021F5E68
@@ -3916,10 +3921,10 @@ ov01_data_021F6440: @ 0x021F6440
 	.word ov01_func_02201968
 	.global ov01_data_021F6444
 ov01_data_021F6444: @ 0x021F6444
-	.word 0x02201944
+	.word ov01_func_02201944
 	.global ov01_data_021F6448
 ov01_data_021F6448: @ 0x021F6448
-	.word 0x02201950
+	.word ov01_func_02201950
 	.global ov01_data_021F644C
 ov01_data_021F644C: @ 0x021F644C
 	.word 0x02248AA4
@@ -5258,7 +5263,7 @@ ov01_data_021F7514: @ 0x021F7514
 	.word 0x022470F8
 	.global ov01_data_021F7518
 ov01_data_021F7518: @ 0x021F7518
-	.word 0x021F96BC
+	.word ov01_func_021F96BC
 	.global ov01_data_021F751C
 ov01_data_021F751C: @ 0x021F751C
 	.word ov01_func_021F96C8
@@ -7812,8 +7817,13 @@ ov01_data_021F96B4: @ 0x021F96B4
 	.global ov01_data_021F96B8
 ov01_data_021F96B8: @ 0x021F96B8
 	.word 0x02247524
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov01_func_021F96BC
+ov01_func_021F96BC: @ 0x021F96BC
+	ldr ip, ov01_data_021F96C4
+	bx ip
+	.global ov01_data_021F96C4
+ov01_data_021F96C4: @ 0x021F96C4
 	.word ov01_func_021F9630
 
 	arm_func_start ov01_func_021F96C8
@@ -8808,10 +8818,10 @@ ov01_data_021FA450: @ 0x021FA450
 	.word ov01_func_02201968
 	.global ov01_data_021FA454
 ov01_data_021FA454: @ 0x021FA454
-	.word 0x02201944
+	.word ov01_func_02201944
 	.global ov01_data_021FA458
 ov01_data_021FA458: @ 0x021FA458
-	.word 0x02201950
+	.word ov01_func_02201950
 	.global ov01_data_021FA45C
 ov01_data_021FA45C: @ 0x021FA45C
 	.word 0x022487FC

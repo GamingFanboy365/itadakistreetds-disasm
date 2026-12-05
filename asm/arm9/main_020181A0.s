@@ -4507,9 +4507,14 @@ data_0201BCA0: @ 0x0201BCA0
 	.word 0x020D23C8
 	.global data_0201BCA4
 data_0201BCA4: @ 0x0201BCA4
-	.word 0x0201BCA8
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+	.word func_0201BCA8
+
+	arm_func_start func_0201BCA8
+func_0201BCA8: @ 0x0201BCA8
+	ldr ip, data_0201BCB0
+	bx ip
+	.global data_0201BCB0
+data_0201BCB0: @ 0x0201BCB0
 	.word func_0201BCB4
 
 	arm_func_start func_0201BCB4
@@ -7757,35 +7762,47 @@ func_0201E5C8: @ 0x0201E5C8
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
-	.word 0xE59F0010
-	.word 0xE3A01000
-	.word 0xE5900000
-	.word 0xE2800A05
-	.word 0xE5801F00
-	.word 0xE12FFF1E
+
+	arm_func_start func_0201E630
+func_0201E630: @ 0x0201E630
+	ldr r0, data_0201E648
+	mov r1, #0
+	ldr r0, [r0]
+	add r0, r0, #0x5000
+	str r1, [r0, #0xf00]
+	bx lr
+	.global data_0201E648
+data_0201E648: @ 0x0201E648
 	.word 0x020D2408
-	.word 0xE59F304C
-	.word 0xE3A0C001
-	.word 0xE5931000
-	.word 0xE59F2044
-	.word 0xE2811A05
-	.word 0xE581CF00
-	.word 0xE5D01000
-	.word 0xE5933000
-	.word 0xE5C31588
-	.word 0xE5D01001
-	.word 0xE0832002
-	.word 0xE5C21001
-	.word 0xE5D01002
-	.word 0xE5C21002
-	.word 0xE5D01003
-	.word 0xE5C21003
-	.word 0xE5D01004
-	.word 0xE5C21004
-	.word 0xE5D00005
-	.word 0xE5C20005
-	.word 0xE12FFF1E
+
+	arm_func_start func_0201E64C
+func_0201E64C: @ 0x0201E64C
+	ldr r3, data_0201E6A0
+	mov ip, #1
+	ldr r1, [r3]
+	ldr r2, data_0201E6A4
+	add r1, r1, #0x5000
+	str ip, [r1, #0xf00]
+	ldrb r1, [r0]
+	ldr r3, [r3]
+	strb r1, [r3, #0x588]
+	ldrb r1, [r0, #1]
+	add r2, r3, r2
+	strb r1, [r2, #1]
+	ldrb r1, [r0, #2]
+	strb r1, [r2, #2]
+	ldrb r1, [r0, #3]
+	strb r1, [r2, #3]
+	ldrb r1, [r0, #4]
+	strb r1, [r2, #4]
+	ldrb r0, [r0, #5]
+	strb r0, [r2, #5]
+	bx lr
+	.global data_0201E6A0
+data_0201E6A0: @ 0x0201E6A0
 	.word 0x020D2408
+	.global data_0201E6A4
+data_0201E6A4: @ 0x0201E6A4
 	.word 0x00000588
 
 	arm_func_start func_0201E6A8
@@ -8255,10 +8272,10 @@ data_0201EC48: @ 0x0201EC48
 	.word 0x000005E8
 	.global data_0201EC4C
 data_0201EC4C: @ 0x0201EC4C
-	.word 0x0201E64C
+	.word func_0201E64C
 	.global data_0201EC50
 data_0201EC50: @ 0x0201EC50
-	.word 0x0201E630
+	.word func_0201E630
 
 	arm_func_start func_0201EC54
 func_0201EC54: @ 0x0201EC54
@@ -9835,7 +9852,7 @@ data_02020010: @ 0x02020010
 	.word 0x020D2520
 	.global data_02020014
 data_02020014: @ 0x02020014
-	.word 0x020202A8
+	.word func_020202A8
 
 	arm_func_start func_02020018
 func_02020018: @ 0x02020018

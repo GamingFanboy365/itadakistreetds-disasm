@@ -873,7 +873,7 @@ func_02038D54: @ 0x02038D54
 	.word 0xE5812004
 	.word 0xE2811008
 	.word 0xE12FFF1C
-	.word 0x02039290
+	.word func_02039290
 
 	arm_func_start func_02038DF0
 func_02038DF0: @ 0x02038DF0
@@ -1253,17 +1253,20 @@ func_02039264: @ 0x02039264
 	ldr r1, [r1, #0x10]
 	str r1, [r0, #0x24]
 	bx lr
-	.word 0xE5902000
-	.word 0xE5812000
-	.word 0xE5902004
-	.word 0xE5812004
-	.word 0xE5902008
-	.word 0xE5812008
-	.word 0xE590200C
-	.word 0xE581200C
-	.word 0xE5900010
-	.word 0xE5810010
-	.word 0xE12FFF1E
+
+	arm_func_start func_02039290
+func_02039290: @ 0x02039290
+	ldr r2, [r0]
+	str r2, [r1]
+	ldr r2, [r0, #4]
+	str r2, [r1, #4]
+	ldr r2, [r0, #8]
+	str r2, [r1, #8]
+	ldr r2, [r0, #0xc]
+	str r2, [r1, #0xc]
+	ldr r0, [r0, #0x10]
+	str r0, [r1, #0x10]
+	bx lr
 
 	arm_func_start func_020392BC
 func_020392BC: @ 0x020392BC
@@ -1783,11 +1786,14 @@ data_02039930: @ 0x02039930
 	.global data_02039934
 data_02039934: @ 0x02039934
 	.word 0x040002A0
-	.word 0xE5D00001
-	.word 0xE350000C
-	.word 0x03A00001
-	.word 0x13A00000
-	.word 0xE12FFF1E
+
+	arm_func_start func_02039938
+func_02039938: @ 0x02039938
+	ldrb r0, [r0, #1]
+	cmp r0, #0xc
+	moveq r0, #1
+	movne r0, #0
+	bx lr
 
 	arm_func_start func_0203994C
 func_0203994C: @ 0x0203994C
@@ -2227,10 +2233,13 @@ func_02039E64: @ 0x02039E64
 	.global data_02039E80
 data_02039E80: @ 0x02039E80
 	.word 0x020BB34C
-	.word 0xE282007F
-	.word 0xE1A023A0
-	.word 0xE0203192
-	.word 0xE12FFF1E
+
+	arm_func_start func_02039E84
+func_02039E84: @ 0x02039E84
+	add r0, r2, #0x7f
+	lsr r2, r0, #7
+	mla r0, r2, r1, r3
+	bx lr
 
 	arm_func_start func_02039E94
 func_02039E94: @ 0x02039E94
@@ -2491,7 +2500,7 @@ func_0203A1E0: @ 0x0203A1E0
 	bx ip
 	.global data_0203A1F0
 data_0203A1F0: @ 0x0203A1F0
-	.word 0x02039E84
+	.word func_02039E84
 	.global data_0203A1F4
 data_0203A1F4: @ 0x0203A1F4
 	.word 0x0000211C
@@ -3056,7 +3065,7 @@ func_0203A978: @ 0x0203A978
 	bx ip
 	.global data_0203A988
 data_0203A988: @ 0x0203A988
-	.word 0x02039E84
+	.word func_02039E84
 	.global data_0203A98C
 data_0203A98C: @ 0x0203A98C
 	.word 0x00000CF8
@@ -3431,7 +3440,7 @@ func_0203AE1C: @ 0x0203AE1C
 	bx ip
 	.global data_0203AE2C
 data_0203AE2C: @ 0x0203AE2C
-	.word 0x02039E84
+	.word func_02039E84
 	.global data_0203AE30
 data_0203AE30: @ 0x0203AE30
 	.word 0x00000189
@@ -3617,7 +3626,7 @@ func_0203B07C: @ 0x0203B07C
 	bx ip
 	.global data_0203B08C
 data_0203B08C: @ 0x0203B08C
-	.word 0x02039E84
+	.word func_02039E84
 
 	arm_func_start func_0203B090
 func_0203B090: @ 0x0203B090
@@ -3785,7 +3794,7 @@ func_0203B29C: @ 0x0203B29C
 	bx ip
 	.global data_0203B2AC
 data_0203B2AC: @ 0x0203B2AC
-	.word 0x02039E84
+	.word func_02039E84
 	.global data_0203B2B0
 data_0203B2B0: @ 0x0203B2B0
 	.word 0x00000199

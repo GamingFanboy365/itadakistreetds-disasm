@@ -1,6 +1,6 @@
 main_02000000.s
 main_02008004.s
-main_0201001C.s
+main_02010008.s
 main_020181A0.s
 main_0202020C.s
 main_02028238.s
@@ -20,8 +20,7 @@ main_0209139C.s
 main_020993D0.s
 main_020A13E0.s
 main_020A93E4.s
-main_020BC01C.s
-main_020CAB2E.s
+main_020CAD98.s
 itcm_01FF8000.s
 dtcm_027E0000.s
 autoload_list_020CEB00.s

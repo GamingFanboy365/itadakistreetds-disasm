@@ -2520,14 +2520,24 @@ ov03_data_021E407C: @ 0x021E407C
 	.global ov03_data_021E4080
 ov03_data_021E4080: @ 0x021E4080
 	.word ov03_func_021E3E04
-	.word 0xE59FC004
-	.word 0xE1A00001
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E4084
+ov03_func_021E4084: @ 0x021E4084
+	ldr ip, ov03_data_021E4090
+	mov r0, r1
+	bx ip
+	.global ov03_data_021E4090
+ov03_data_021E4090: @ 0x021E4090
 	.word ov03_func_021EE074
-	.word 0xE59FC008
-	.word 0xE1A00001
-	.word 0xE3A01020
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E4094
+ov03_func_021E4094: @ 0x021E4094
+	ldr ip, ov03_data_021E40A4
+	mov r0, r1
+	mov r1, #0x20
+	bx ip
+	.global ov03_data_021E40A4
+ov03_data_021E40A4: @ 0x021E40A4
 	.word ov03_func_021EE130
 
 	arm_func_start ov03_func_021E40A8
@@ -6406,46 +6416,87 @@ ov03_data_021E6F3C: @ 0x021E6F3C
 	.global ov03_data_021E6F40
 ov03_data_021E6F40: @ 0x021E6F40
 	.word 0x0200A704
-	.word 0xE59F2010
-	.word 0xE59F1010
-	.word 0xE5922000
-	.word 0xE59FC00C
-	.word 0xE0821001
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E6F44
+ov03_func_021E6F44: @ 0x021E6F44
+	ldr r2, ov03_data_021E6F5C
+	ldr r1, ov03_data_021E6F60
+	ldr r2, [r2]
+	ldr ip, ov03_data_021E6F64
+	add r1, r2, r1
+	bx ip
+	.global ov03_data_021E6F5C
+ov03_data_021E6F5C: @ 0x021E6F5C
 	.word 0x021F6150
+	.global ov03_data_021E6F60
+ov03_data_021E6F60: @ 0x021E6F60
 	.word 0x000004CC
+	.global ov03_data_021E6F64
+ov03_data_021E6F64: @ 0x021E6F64
 	.word ov03_func_021E6698
-	.word 0xE59F2010
-	.word 0xE59F1010
-	.word 0xE5922000
-	.word 0xE59FC00C
-	.word 0xE0821001
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E6F68
+ov03_func_021E6F68: @ 0x021E6F68
+	ldr r2, ov03_data_021E6F80
+	ldr r1, ov03_data_021E6F84
+	ldr r2, [r2]
+	ldr ip, ov03_data_021E6F88
+	add r1, r2, r1
+	bx ip
+	.global ov03_data_021E6F80
+ov03_data_021E6F80: @ 0x021E6F80
 	.word 0x021F6150
+	.global ov03_data_021E6F84
+ov03_data_021E6F84: @ 0x021E6F84
 	.word 0x000004C8
+	.global ov03_data_021E6F88
+ov03_data_021E6F88: @ 0x021E6F88
 	.word ov03_func_021E6698
-	.word 0xE59F2010
-	.word 0xE59F1010
-	.word 0xE5922000
-	.word 0xE59FC00C
-	.word 0xE0821001
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E6F8C
+ov03_func_021E6F8C: @ 0x021E6F8C
+	ldr r2, ov03_data_021E6FA4
+	ldr r1, ov03_data_021E6FA8
+	ldr r2, [r2]
+	ldr ip, ov03_data_021E6FAC
+	add r1, r2, r1
+	bx ip
+	.global ov03_data_021E6FA4
+ov03_data_021E6FA4: @ 0x021E6FA4
 	.word 0x021F6150
+	.global ov03_data_021E6FA8
+ov03_data_021E6FA8: @ 0x021E6FA8
 	.word 0x000004C4
+	.global ov03_data_021E6FAC
+ov03_data_021E6FAC: @ 0x021E6FAC
 	.word ov03_func_021E6698
-	.word 0xE59F100C
-	.word 0xE59FC00C
-	.word 0xE5911000
-	.word 0xE2811E4F
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E6FB0
+ov03_func_021E6FB0: @ 0x021E6FB0
+	ldr r1, ov03_data_021E6FC4
+	ldr ip, ov03_data_021E6FC8
+	ldr r1, [r1]
+	add r1, r1, #0x4f0
+	bx ip
+	.global ov03_data_021E6FC4
+ov03_data_021E6FC4: @ 0x021E6FC4
 	.word 0x021F6150
+	.global ov03_data_021E6FC8
+ov03_data_021E6FC8: @ 0x021E6FC8
 	.word ov03_func_021E6698
-	.word 0xE59F100C
-	.word 0xE59FC00C
-	.word 0xE5911000
-	.word 0xE2811D13
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E6FCC
+ov03_func_021E6FCC: @ 0x021E6FCC
+	ldr r1, ov03_data_021E6FE0
+	ldr ip, ov03_data_021E6FE4
+	ldr r1, [r1]
+	add r1, r1, #0x4c0
+	bx ip
+	.global ov03_data_021E6FE0
+ov03_data_021E6FE0: @ 0x021E6FE0
 	.word 0x021F6150
+	.global ov03_data_021E6FE4
+ov03_data_021E6FE4: @ 0x021E6FE4
 	.word ov03_func_021E6698
 
 	arm_func_start ov03_func_021E6FE8
@@ -6663,8 +6714,13 @@ ov03_data_021E7264: @ 0x021E7264
 	.global ov03_data_021E7268
 ov03_data_021E7268: @ 0x021E7268
 	.word 0x0000A001
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov03_func_021E726C
+ov03_func_021E726C: @ 0x021E726C
+	ldr ip, ov03_data_021E7274
+	bx ip
+	.global ov03_data_021E7274
+ov03_data_021E7274: @ 0x021E7274
 	.word 0x02066C90
 
 	arm_func_start ov03_func_021E7278
@@ -6791,7 +6847,7 @@ ov03_data_021E73C0: @ 0x021E73C0
 	.word 0x021F36B8
 	.global ov03_data_021E73C4
 ov03_data_021E73C4: @ 0x021E73C4
-	.word 0x021E726C
+	.word ov03_func_021E726C
 
 	arm_func_start ov03_func_021E73C8
 ov03_func_021E73C8: @ 0x021E73C8

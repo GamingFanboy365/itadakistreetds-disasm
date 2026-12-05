@@ -5994,7 +5994,10 @@ ov00_data_021FF03C: @ 0x021FF03C
 	.global ov00_data_021FF040
 ov00_data_021FF040: @ 0x021FF040
 	.word 0x02222B8C
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_021FF044
+ov00_func_021FF044: @ 0x021FF044
+	bx lr
 
 	arm_func_start ov00_func_021FF048
 ov00_func_021FF048: @ 0x021FF048
@@ -6816,7 +6819,7 @@ ov00_func_021FFB44: @ 0x021FFB44
 	bx ip
 	.global ov00_data_021FFB58
 ov00_data_021FFB58: @ 0x021FFB58
-	.word 0x022010A8
+	.word ov00_func_022010A8
 
 	arm_func_start ov00_func_021FFB5C
 ov00_func_021FFB5C: @ 0x021FFB5C
@@ -7004,7 +7007,7 @@ ov00_func_021FFDBC: @ 0x021FFDBC
 	bx ip
 	.global ov00_data_021FFDD0
 ov00_data_021FFDD0: @ 0x021FFDD0
-	.word 0x022010A8
+	.word ov00_func_022010A8
 
 	arm_func_start ov00_func_021FFDD4
 ov00_func_021FFDD4: @ 0x021FFDD4
@@ -7731,7 +7734,7 @@ ov00_func_02200774: @ 0x02200774
 	bx ip
 	.global ov00_data_02200788
 ov00_data_02200788: @ 0x02200788
-	.word 0x022010A8
+	.word ov00_func_022010A8
 
 	arm_func_start ov00_func_0220078C
 ov00_func_0220078C: @ 0x0220078C
@@ -7800,7 +7803,7 @@ ov00_func_02200868: @ 0x02200868
 	bx ip
 	.global ov00_data_0220087C
 ov00_data_0220087C: @ 0x0220087C
-	.word 0x022010A8
+	.word ov00_func_022010A8
 
 	arm_func_start ov00_func_02200880
 ov00_func_02200880: @ 0x02200880
@@ -8023,7 +8026,7 @@ ov00_func_02200B50: @ 0x02200B50
 	bx ip
 	.global ov00_data_02200B64
 ov00_data_02200B64: @ 0x02200B64
-	.word 0x022010A8
+	.word ov00_func_022010A8
 
 	arm_func_start ov00_func_02200B68
 ov00_func_02200B68: @ 0x02200B68
@@ -8214,7 +8217,7 @@ ov00_func_02200DC4: @ 0x02200DC4
 	bx ip
 	.global ov00_data_02200DD8
 ov00_data_02200DD8: @ 0x02200DD8
-	.word 0x022010A8
+	.word ov00_func_022010A8
 
 	arm_func_start ov00_func_02200DDC
 ov00_func_02200DDC: @ 0x02200DDC
@@ -8417,13 +8420,16 @@ ov00_func_02200F40: @ 0x02200F40
 	.global ov00_data_022010A4
 ov00_data_022010A4: @ 0x022010A4
 	.word 0x021A3140
-	.word 0xE3A02001
-	.word 0xE580203C
-	.word 0xE3A02000
-	.word 0xE5802040
-	.word 0xE5801000
-	.word 0xE5802038
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_022010A8
+ov00_func_022010A8: @ 0x022010A8
+	mov r2, #1
+	str r2, [r0, #0x3c]
+	mov r2, #0
+	str r2, [r0, #0x40]
+	str r1, [r0]
+	str r2, [r0, #0x38]
+	bx lr
 
 	arm_func_start ov00_func_022010C4
 ov00_func_022010C4: @ 0x022010C4

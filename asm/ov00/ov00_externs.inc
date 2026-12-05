@@ -246,8 +246,8 @@
 	.type func_020315D0, %function
 	.set func_02031714, 0x02031714
 	.type func_02031714, %function
-	.set func_02031784, 0x02031784
-	.type func_02031784, %function
+	.set ext_arm_02031784, 0x02031784
+	.type ext_arm_02031784, %function
 	.set func_020317F4, 0x020317F4
 	.type func_020317F4, %function
 	.set func_020319A0, 0x020319A0

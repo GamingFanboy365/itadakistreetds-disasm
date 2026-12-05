@@ -1718,7 +1718,7 @@ ov23_data_0225275C: @ 0x0225275C
 	.word ov23_func_022522D0
 	.global ov23_data_02252760
 ov23_data_02252760: @ 0x02252760
-	.word 0x0225281C
+	.word ov23_func_0225281C
 	.global ov23_data_02252764
 ov23_data_02252764: @ 0x02252764
 	.word 0x00005048
@@ -1783,22 +1783,27 @@ ov23_data_02252814: @ 0x02252814
 	.global ov23_data_02252818
 ov23_data_02252818: @ 0x02252818
 	.word 0x02256500
-	.word 0xE59F0038
-	.word 0xE5902000
-	.word 0xE5921004
-	.word 0xE3510000
-	.word 0xC2410001
-	.word 0xC5820004
-	.word 0xC12FFF1E
-	.word 0xC12FFF1E
-	.word 0xE3A03000
-	.word 0xE58230BC
-	.word 0xE5902000
-	.word 0xE3A01003
-	.word 0xE58230C0
-	.word 0xE5900000
-	.word 0xE5801008
-	.word 0xE12FFF1E
+
+	arm_func_start ov23_func_0225281C
+ov23_func_0225281C: @ 0x0225281C
+	ldr r0, ov23_data_0225285C
+	ldr r2, [r0]
+	ldr r1, [r2, #4]
+	cmp r1, #0
+	subgt r0, r1, #1
+	strgt r0, [r2, #4]
+	bxgt lr
+	bxgt lr
+	mov r3, #0
+	str r3, [r2, #0xbc]
+	ldr r2, [r0]
+	mov r1, #3
+	str r3, [r2, #0xc0]
+	ldr r0, [r0]
+	str r1, [r0, #8]
+	bx lr
+	.global ov23_data_0225285C
+ov23_data_0225285C: @ 0x0225285C
 	.word 0x02256500
 
 	arm_func_start ov23_func_02252860

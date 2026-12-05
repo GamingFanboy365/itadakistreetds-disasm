@@ -150,10 +150,15 @@ ov18_func_0224E954: @ 0x0224E954
 	mov r2, #1
 	bl ext_arm_020502B4
 	pop {r4, pc}
-	.word 0xE59FC008
-	.word 0xE2801034
-	.word 0xE2802014
-	.word 0xE12FFF1C
+
+	arm_func_start ov18_func_0224E97C
+ov18_func_0224E97C: @ 0x0224E97C
+	ldr ip, ov18_data_0224E98C
+	add r1, r0, #0x34
+	add r2, r0, #0x14
+	bx ip
+	.global ov18_data_0224E98C
+ov18_data_0224E98C: @ 0x0224E98C
 	.word 0x020500DC
 
 	arm_func_start ov18_func_0224E990
@@ -448,7 +453,7 @@ ov18_func_0224E990: @ 0x0224E990
 	.word ov18_func_0224E7FC
 	.word ov18_func_0224E8FC
 	.word ov18_func_0224E954
-	.word 0x0224E97C
+	.word ov18_func_0224E97C
 	.word ov18_func_0224E8BC
 	.word 0x0205031C
 	.word 0x02050468

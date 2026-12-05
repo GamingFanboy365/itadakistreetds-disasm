@@ -1315,8 +1315,13 @@ arm7_data_027E10B4: @ 0x027E10B4
 	.global arm7_data_027E10B8
 arm7_data_027E10B8: @ 0x027E10B8
 	.word 0x027F9454
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start arm7_func_027E10BC
+arm7_func_027E10BC: @ 0x027E10BC
+	ldr ip, arm7_data_027E10C4
+	bx ip
+	.global arm7_data_027E10C4
+arm7_data_027E10C4: @ 0x027E10C4
 	.word arm7_func_027E102C
 
 	arm_func_start arm7_func_027E10C8
@@ -1500,7 +1505,7 @@ arm7_data_027E1330: @ 0x027E1330
 	.word 0x0380BD9C
 	.global arm7_data_027E1334
 arm7_data_027E1334: @ 0x027E1334
-	.word 0x027E10BC
+	.word arm7_func_027E10BC
 
 	arm_func_start arm7_func_027E1338
 arm7_func_027E1338: @ 0x027E1338
@@ -1862,10 +1867,15 @@ arm7_func_027E179C: @ 0x027E179C
 	.global arm7_data_027E1820
 arm7_data_027E1820: @ 0x027E1820
 	.word 0x027F8454
-	.word 0xE1A00800
-	.word 0xE1A00820
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start arm7_func_027E1824
+arm7_func_027E1824: @ 0x027E1824
+	lsl r0, r0, #0x10
+	lsr r0, r0, #0x10
+	ldr ip, arm7_data_027E1834
+	bx ip
+	.global arm7_data_027E1834
+arm7_data_027E1834: @ 0x027E1834
 	.word arm7_func_027E179C
 
 	arm_func_start arm7_func_027E1838
@@ -2151,7 +2161,7 @@ arm7_data_027E1C18: @ 0x027E1C18
 	.word 0x0380BD9C
 	.global arm7_data_027E1C1C
 arm7_data_027E1C1C: @ 0x027E1C1C
-	.word 0x027E1824
+	.word arm7_func_027E1824
 
 	arm_func_start arm7_func_027E1C20
 arm7_func_027E1C20: @ 0x027E1C20
@@ -2505,7 +2515,10 @@ arm7_func_027E1FAC: @ 0x027E1FAC
 	.global arm7_data_027E2044
 arm7_data_027E2044: @ 0x027E2044
 	.word 0x027F8454
-	.word 0xE12FFF1E
+
+	arm_func_start arm7_func_027E2048
+arm7_func_027E2048: @ 0x027E2048
+	bx lr
 
 	arm_func_start arm7_func_027E204C
 arm7_func_027E204C: @ 0x027E204C

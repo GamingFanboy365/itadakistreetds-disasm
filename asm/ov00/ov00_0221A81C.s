@@ -1300,33 +1300,69 @@ ov00_func_0221B920: @ 0x0221B920
 	mov r0, #0x6a
 	mla r0, r1, r0, r2
 	bx lr
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE3A00001
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221B930
+ov00_func_0221B930: @ 0x0221B930
+	bx lr
+
+	arm_func_start ov00_func_0221B934
+ov00_func_0221B934: @ 0x0221B934
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221B93C
+ov00_func_0221B93C: @ 0x0221B93C
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221B944
+ov00_func_0221B944: @ 0x0221B944
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221B94C
+ov00_func_0221B94C: @ 0x0221B94C
+	bx lr
+
+	arm_func_start ov00_func_0221B950
+ov00_func_0221B950: @ 0x0221B950
+	bx lr
+
+	arm_func_start ov00_func_0221B954
+ov00_func_0221B954: @ 0x0221B954
+	bx lr
+
+	arm_func_start ov00_func_0221B958
+ov00_func_0221B958: @ 0x0221B958
+	mov r0, #1
+	bx lr
 
 	arm_func_start ov00_func_0221B960
 ov00_func_0221B960: @ 0x0221B960
 	mov r1, #0
 	str r1, [r0, #0x5c]
 	bx lr
-	.word 0xE12FFF1E
-	.word 0xE3A00001
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE3510000
-	.word 0x13A01001
-	.word 0x1580105C
-	.word 0xE590005C
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221B96C
+ov00_func_0221B96C: @ 0x0221B96C
+	bx lr
+
+	arm_func_start ov00_func_0221B970
+ov00_func_0221B970: @ 0x0221B970
+	mov r0, #1
+	bx lr
+
+	arm_func_start ov00_func_0221B978
+ov00_func_0221B978: @ 0x0221B978
+	bx lr
+
+	arm_func_start ov00_func_0221B97C
+ov00_func_0221B97C: @ 0x0221B97C
+	cmp r1, #0
+	movne r1, #1
+	strne r1, [r0, #0x5c]
+	ldr r0, [r0, #0x5c]
+	bx lr
 
 	arm_func_start ov00_func_0221B990
 ov00_func_0221B990: @ 0x0221B990
@@ -1469,16 +1505,25 @@ ov00_data_0221BB30: @ 0x0221BB30
 	.global ov00_data_0221BB34
 ov00_data_0221BB34: @ 0x0221BB34
 	.word 0x02227574
-	.word 0xE3A00C01
-	.word 0xE12FFF1E
-	.word 0xE3A00C01
-	.word 0xE12FFF1E
-	.word 0xE2800B02
-	.word 0xE1D001D1
-	.word 0xE3500000
-	.word 0xA3A00001
-	.word 0xB3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221BB38
+ov00_func_0221BB38: @ 0x0221BB38
+	mov r0, #0x100
+	bx lr
+
+	arm_func_start ov00_func_0221BB40
+ov00_func_0221BB40: @ 0x0221BB40
+	mov r0, #0x100
+	bx lr
+
+	arm_func_start ov00_func_0221BB48
+ov00_func_0221BB48: @ 0x0221BB48
+	add r0, r0, #0x800
+	ldrsb r0, [r0, #0x11]
+	cmp r0, #0
+	movge r0, #1
+	movlt r0, #0
+	bx lr
 
 	arm_func_start ov00_func_0221BB60
 ov00_func_0221BB60: @ 0x0221BB60
@@ -1592,8 +1637,13 @@ ov00_data_0221BCE0: @ 0x0221BCE0
 	.global ov00_data_0221BCE4
 ov00_data_0221BCE4: @ 0x0221BCE4
 	.word 0x02227590
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov00_func_0221BCE8
+ov00_func_0221BCE8: @ 0x0221BCE8
+	ldr ip, ov00_data_0221BCF0
+	bx ip
+	.global ov00_data_0221BCF0
+ov00_data_0221BCF0: @ 0x0221BCF0
 	.word ov00_func_02215158
 
 	arm_func_start ov00_func_0221BCF4
@@ -2429,8 +2479,11 @@ ov00_data_0221C880: @ 0x0221C880
 	.global ov00_data_0221C884
 ov00_data_0221C884: @ 0x0221C884
 	.word 0x022276DC
-	.word 0xE3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221C888
+ov00_func_0221C888: @ 0x0221C888
+	mov r0, #0
+	bx lr
 
 	arm_func_start ov00_func_0221C890
 ov00_func_0221C890: @ 0x0221C890
@@ -3216,15 +3269,25 @@ ov00_data_0221D340: @ 0x0221D340
 	.global ov00_data_0221D344
 ov00_data_0221D344: @ 0x0221D344
 	.word 0x0222E120
-	.word 0xE59FC008
-	.word 0xE3A02003
-	.word 0xE5812000
-	.word 0xE12FFF1C
+
+	arm_func_start ov00_func_0221D348
+ov00_func_0221D348: @ 0x0221D348
+	ldr ip, ov00_data_0221D358
+	mov r2, #3
+	str r2, [r1]
+	bx ip
+	.global ov00_data_0221D358
+ov00_data_0221D358: @ 0x0221D358
 	.word ov00_func_0221AC80
-	.word 0xE59FC008
-	.word 0xE3A02003
-	.word 0xE5812000
-	.word 0xE12FFF1C
+
+	arm_func_start ov00_func_0221D35C
+ov00_func_0221D35C: @ 0x0221D35C
+	ldr ip, ov00_data_0221D36C
+	mov r2, #3
+	str r2, [r1]
+	bx ip
+	.global ov00_data_0221D36C
+ov00_data_0221D36C: @ 0x0221D36C
 	.word ov00_func_0221ADA0
 
 	arm_func_start ov00_func_0221D370
@@ -3289,14 +3352,29 @@ ov00_func_0221D370: @ 0x0221D370
 	str r0, [r5, #0x400]
 	ldr r0, [r4, #0x28]
 	pop {r3, r4, r5, pc}
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov00_func_0221D45C
+ov00_func_0221D45C: @ 0x0221D45C
+	ldr ip, ov00_data_0221D464
+	bx ip
+	.global ov00_data_0221D464
+ov00_data_0221D464: @ 0x0221D464
 	.word ov00_func_02219D9C
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov00_func_0221D468
+ov00_func_0221D468: @ 0x0221D468
+	ldr ip, ov00_data_0221D470
+	bx ip
+	.global ov00_data_0221D470
+ov00_data_0221D470: @ 0x0221D470
 	.word ov00_func_0221A50C
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov00_func_0221D474
+ov00_func_0221D474: @ 0x0221D474
+	ldr ip, ov00_data_0221D47C
+	bx ip
+	.global ov00_data_0221D47C
+ov00_data_0221D47C: @ 0x0221D47C
 	.word ov00_func_0221A81C
 
 	arm_func_start ov00_func_0221D480
@@ -3531,8 +3609,11 @@ ov00_func_0221D774: @ 0x0221D774
 	.global ov00_data_0221D79C
 ov00_data_0221D79C: @ 0x0221D79C
 	.word 0x022279E4
-	.word 0xE5900B64
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221D7A0
+ov00_func_0221D7A0: @ 0x0221D7A0
+	ldr r0, [r0, #0xb64]
+	bx lr
 
 	arm_func_start ov00_func_0221D7A8
 ov00_func_0221D7A8: @ 0x0221D7A8
@@ -3941,77 +4022,169 @@ ov00_func_0221DB78: @ 0x0221DB78
 	mov r0, r4
 	add sp, sp, #0x48
 	pop {r4, r5, r6, pc}
-	.word 0xE3A00001
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221DCDC
+ov00_func_0221DCDC: @ 0x0221DCDC
+	mov r0, #1
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DCE8
+ov00_func_0221DCE8: @ 0x0221DCE8
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DCF4
+ov00_func_0221DCF4: @ 0x0221DCF4
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DD00
+ov00_func_0221DD00: @ 0x0221DD00
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DD0C
+ov00_func_0221DD0C: @ 0x0221DD0C
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
 
 	arm_func_start ov00_func_0221DD18
 ov00_func_0221DD18: @ 0x0221DD18
 	mov r0, #0
 	bx lr
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE59F100C
-	.word 0xE1A0C000
-	.word 0xE891000F
-	.word 0xE88C000F
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221DD20
+ov00_func_0221DD20: @ 0x0221DD20
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD28
+ov00_func_0221DD28: @ 0x0221DD28
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD30
+ov00_func_0221DD30: @ 0x0221DD30
+	ldr r1, ov00_data_0221DD44
+	mov ip, r0
+	ldm r1, {r0, r1, r2, r3}
+	stm ip, {r0, r1, r2, r3}
+	bx lr
+	.global ov00_data_0221DD44
+ov00_data_0221DD44: @ 0x0221DD44
 	.word 0x022232A4
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE3E00000
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE5810028
-	.word 0xE12FFF1E
-	.word 0xE3E00000
-	.word 0xE581000C
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_0221DD48
+ov00_func_0221DD48: @ 0x0221DD48
+	bx lr
+
+	arm_func_start ov00_func_0221DD4C
+ov00_func_0221DD4C: @ 0x0221DD4C
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD54
+ov00_func_0221DD54: @ 0x0221DD54
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD5C
+ov00_func_0221DD5C: @ 0x0221DD5C
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD64
+ov00_func_0221DD64: @ 0x0221DD64
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD6C
+ov00_func_0221DD6C: @ 0x0221DD6C
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD74
+ov00_func_0221DD74: @ 0x0221DD74
+	bx lr
+
+	arm_func_start ov00_func_0221DD78
+ov00_func_0221DD78: @ 0x0221DD78
+	bx lr
+
+	arm_func_start ov00_func_0221DD7C
+ov00_func_0221DD7C: @ 0x0221DD7C
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD84
+ov00_func_0221DD84: @ 0x0221DD84
+	bx lr
+
+	arm_func_start ov00_func_0221DD88
+ov00_func_0221DD88: @ 0x0221DD88
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD90
+ov00_func_0221DD90: @ 0x0221DD90
+	mov r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DD98
+ov00_func_0221DD98: @ 0x0221DD98
+	bx lr
+
+	arm_func_start ov00_func_0221DD9C
+ov00_func_0221DD9C: @ 0x0221DD9C
+	bx lr
+
+	arm_func_start ov00_func_0221DDA0
+ov00_func_0221DDA0: @ 0x0221DDA0
+	mvn r0, #0
+	bx lr
+
+	arm_func_start ov00_func_0221DDA8
+ov00_func_0221DDA8: @ 0x0221DDA8
+	bx lr
+
+	arm_func_start ov00_func_0221DDAC
+ov00_func_0221DDAC: @ 0x0221DDAC
+	bx lr
+
+	arm_func_start ov00_func_0221DDB0
+ov00_func_0221DDB0: @ 0x0221DDB0
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DDBC
+ov00_func_0221DDBC: @ 0x0221DDBC
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DDC8
+ov00_func_0221DDC8: @ 0x0221DDC8
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DDD4
+ov00_func_0221DDD4: @ 0x0221DDD4
+	mov r0, #0
+	str r0, [r1, #0x28]
+	bx lr
+
+	arm_func_start ov00_func_0221DDE0
+ov00_func_0221DDE0: @ 0x0221DDE0
+	mvn r0, #0
+	str r0, [r1, #0xc]
+	bx lr
 
 	arm_func_start ov00_func_0221DDEC
 ov00_func_0221DDEC: @ 0x0221DDEC
@@ -5945,18 +6118,25 @@ ov00_data_0221F804: @ 0x0221F804
 	.word ov00_func_0221F870
 	.global ov00_data_0221F808
 ov00_data_0221F808: @ 0x0221F808
-	.word 0x0221F810
+	.word ov00_func_0221F810
 	.global ov00_data_0221F80C
 ov00_data_0221F80C: @ 0x0221F80C
 	.word 0x02227F90
-	.word 0xE3A01001
-	.word 0xE5801A98
-	.word 0xE3A01000
-	.word 0xE5801B6C
-	.word 0xE59FC004
-	.word 0xE59F0004
-	.word 0xE12FFF1C
+
+	arm_func_start ov00_func_0221F810
+ov00_func_0221F810: @ 0x0221F810
+	mov r1, #1
+	str r1, [r0, #0xa98]
+	mov r1, #0
+	str r1, [r0, #0xb6c]
+	ldr ip, ov00_data_0221F82C
+	ldr r0, ov00_data_0221F830
+	bx ip
+	.global ov00_data_0221F82C
+ov00_data_0221F82C: @ 0x0221F82C
 	.word 0x0204F660
+	.global ov00_data_0221F830
+ov00_data_0221F830: @ 0x0221F830
 	.word 0x02227FB8
 
 	arm_func_start ov00_func_0221F834

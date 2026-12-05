@@ -1655,10 +1655,10 @@ ov02_data_021CB670: @ 0x021CB670
 	.word ov02_func_021DC10C
 	.global ov02_data_021CB674
 ov02_data_021CB674: @ 0x021CB674
-	.word 0x021DC0E8
+	.word ov02_func_021DC0E8
 	.global ov02_data_021CB678
 ov02_data_021CB678: @ 0x021CB678
-	.word 0x021DC0F4
+	.word ov02_func_021DC0F4
 
 	arm_func_start ov02_func_021CB67C
 ov02_func_021CB67C: @ 0x021CB67C

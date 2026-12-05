@@ -7566,7 +7566,7 @@ ov01_data_02233F6C: @ 0x02233F6C
 	.word ov01_func_022341B8
 	.global ov01_data_02233F70
 ov01_data_02233F70: @ 0x02233F70
-	.word 0x022342E0
+	.word ov01_func_022342E0
 	.global ov01_data_02233F74
 ov01_data_02233F74: @ 0x02233F74
 	.word 0x0224BE24
@@ -7836,9 +7836,14 @@ ov01_data_022342D8: @ 0x022342D8
 	.global ov01_data_022342DC
 ov01_data_022342DC: @ 0x022342DC
 	.word 0x021A3140
-	.word 0xE59FC004
-	.word 0xE3A00014
-	.word 0xE12FFF1C
+
+	arm_func_start ov01_func_022342E0
+ov01_func_022342E0: @ 0x022342E0
+	ldr ip, ov01_data_022342EC
+	mov r0, #0x14
+	bx ip
+	.global ov01_data_022342EC
+ov01_data_022342EC: @ 0x022342EC
 	.word ov01_func_021EC79C
 
 	arm_func_start ov01_func_022342F0
@@ -8157,7 +8162,7 @@ ov01_data_022346AC: @ 0x022346AC
 	.word ov01_func_02234874
 	.global ov01_data_022346B0
 ov01_data_022346B0: @ 0x022346B0
-	.word 0x022348A4
+	.word ov01_func_022348A4
 
 	arm_func_start ov01_func_022346B4
 ov01_func_022346B4: @ 0x022346B4
@@ -8279,7 +8284,7 @@ ov01_data_02234850: @ 0x02234850
 	.word ov01_func_02234A60
 	.global ov01_data_02234854
 ov01_data_02234854: @ 0x02234854
-	.word 0x02234A48
+	.word ov01_func_02234A48
 	.global ov01_data_02234858
 ov01_data_02234858: @ 0x02234858
 	.word 0x0224E764
@@ -8320,7 +8325,10 @@ ov01_data_0223489C: @ 0x0223489C
 	.global ov01_data_022348A0
 ov01_data_022348A0: @ 0x022348A0
 	.word 0x021BA824
-	.word 0xE12FFF1E
+
+	arm_func_start ov01_func_022348A4
+ov01_func_022348A4: @ 0x022348A4
+	bx lr
 
 	arm_func_start ov01_func_022348A8
 ov01_func_022348A8: @ 0x022348A8
@@ -8464,11 +8472,16 @@ ov01_data_02234A40: @ 0x02234A40
 	.global ov01_data_02234A44
 ov01_data_02234A44: @ 0x02234A44
 	.word 0x0223A1C4
-	.word 0xE59FC00C
-	.word 0xE1A03001
-	.word 0xE3A01000
-	.word 0xE1A02001
-	.word 0xE12FFF1C
+
+	arm_func_start ov01_func_02234A48
+ov01_func_02234A48: @ 0x02234A48
+	ldr ip, ov01_data_02234A5C
+	mov r3, r1
+	mov r1, #0
+	mov r2, r1
+	bx ip
+	.global ov01_data_02234A5C
+ov01_data_02234A5C: @ 0x02234A5C
 	.word 0x02033980
 
 	arm_func_start ov01_func_02234A60

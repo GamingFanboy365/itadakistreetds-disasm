@@ -2361,7 +2361,7 @@ ov01_data_021ECDD8: @ 0x021ECDD8
 	.word 0x00002108
 	.global ov01_data_021ECDDC
 ov01_data_021ECDDC: @ 0x021ECDDC
-	.word 0x021F5E54
+	.word ov01_func_021F5E54
 	.global ov01_data_021ECDE0
 ov01_data_021ECDE0: @ 0x021ECDE0
 	.word ov01_func_021F5E68

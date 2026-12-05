@@ -3465,7 +3465,7 @@ ov22_data_02253EAC: @ 0x02253EAC
 	.word 0x02256200
 	.word 0xE59FC000
 	.word 0xE12FFF1C
-	.word 0x02253FB8
+	.word ov22_func_02253FB8
 
 	arm_func_start ov22_func_02253EBC
 ov22_func_02253EBC: @ 0x02253EBC
@@ -3542,18 +3542,24 @@ ov22_data_02253FB0: @ 0x02253FB0
 	.global ov22_data_02253FB4
 ov22_data_02253FB4: @ 0x02253FB4
 	.word 0x0219C6F4
-	.word 0xE3A02000
-	.word 0xE59FC024
-	.word 0xE1A03002
-	.word 0xE1DC10D1
-	.word 0xE2833001
-	.word 0xE28CC034
-	.word 0xE1500001
-	.word 0x02822001
-	.word 0xE353000D
-	.word 0x3AFFFFF8
-	.word 0xE1A00002
-	.word 0xE12FFF1E
+
+	arm_func_start ov22_func_02253FB8
+ov22_func_02253FB8: @ 0x02253FB8
+	mov r2, #0
+	ldr ip, ov22_data_02253FE8
+	mov r3, r2
+.L_02253FC4:
+	ldrsb r1, [ip, #1]
+	add r3, r3, #1
+	add ip, ip, #0x34
+	cmp r0, r1
+	addeq r2, r2, #1
+	cmp r3, #0xd
+	blo .L_02253FC4
+	mov r0, r2
+	bx lr
+	.global ov22_data_02253FE8
+ov22_data_02253FE8: @ 0x02253FE8
 	.word 0x02255BC0
 
 	arm_func_start ov22_func_02253FEC

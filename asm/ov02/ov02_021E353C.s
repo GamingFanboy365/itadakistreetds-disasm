@@ -580,11 +580,16 @@ ov02_data_021E3C80: @ 0x021E3C80
 	.global ov02_data_021E3C84
 ov02_data_021E3C84: @ 0x021E3C84
 	.word 0x05000600
-	.word 0xE59FC00C
-	.word 0xE1A03001
-	.word 0xE3A01000
-	.word 0xE1A02001
-	.word 0xE12FFF1C
+
+	arm_func_start ov02_func_021E3C88
+ov02_func_021E3C88: @ 0x021E3C88
+	ldr ip, ov02_data_021E3C9C
+	mov r3, r1
+	mov r1, #0
+	mov r2, r1
+	bx ip
+	.global ov02_data_021E3C9C
+ov02_data_021E3C9C: @ 0x021E3C9C
 	.word 0x02033980
 
 	arm_func_start ov02_func_021E3CA0
@@ -1842,7 +1847,7 @@ ov02_data_021E4FD0: @ 0x021E4FD0
 	.word 0x021E793C
 	.global ov02_data_021E4FD4
 ov02_data_021E4FD4: @ 0x021E4FD4
-	.word 0x021DE384
+	.word ov02_func_021DE384
 	.global ov02_data_021E4FD8
 ov02_data_021E4FD8: @ 0x021E4FD8
 	.word 0x021E77A8
@@ -1866,7 +1871,7 @@ ov02_data_021E4FF0: @ 0x021E4FF0
 	.word 0x021E741C
 	.global ov02_data_021E4FF4
 ov02_data_021E4FF4: @ 0x021E4FF4
-	.word 0x021DE378
+	.word ov02_func_021DE378
 	.global ov02_data_021E4FF8
 ov02_data_021E4FF8: @ 0x021E4FF8
 	.word 0x021E750C

@@ -365,10 +365,13 @@ ov15_func_0224EC38: @ 0x0224EC38
 	bl func_020628E0
 	add sp, sp, #4
 	pop {r3, r4, pc}
-	.word 0xE3510000
-	.word 0x03A01001
-	.word 0x05801640
-	.word 0xE12FFF1E
+
+	arm_func_start ov15_func_0224EC74
+ov15_func_0224EC74: @ 0x0224EC74
+	cmp r1, #0
+	moveq r1, #1
+	streq r1, [r0, #0x640]
+	bx lr
 
 	arm_func_start ov15_func_0224EC84
 ov15_func_0224EC84: @ 0x0224EC84
@@ -1189,11 +1192,14 @@ ov15_func_0224F7B0: @ 0x0224F7B0
 	movne r0, #1
 	moveq r0, #0
 	pop {r4, pc}
-	.word 0xE5900640
-	.word 0xE3500000
-	.word 0x13A00001
-	.word 0x03A00000
-	.word 0xE12FFF1E
+
+	arm_func_start ov15_func_0224F7D0
+ov15_func_0224F7D0: @ 0x0224F7D0
+	ldr r0, [r0, #0x640]
+	cmp r0, #0
+	movne r0, #1
+	moveq r0, #0
+	bx lr
 	.word 0x12001208
 	.word 0xFFFF0008
 	.word 0x000000FF
@@ -2788,8 +2794,8 @@ ov15_func_0224F7B0: @ 0x0224F7B0
 	.word ov15_func_0224EC38
 	.word 0x0203606C
 	.word 0x02035F84
-	.word 0x0224EC74
-	.word 0x0224F7D0
+	.word ov15_func_0224EC74
+	.word ov15_func_0224F7D0
 	.word ov15_func_0224E7A0
 	.word ov15_func_0224E91C
 	.word ov15_func_0224EAC0

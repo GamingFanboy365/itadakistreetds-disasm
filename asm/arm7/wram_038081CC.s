@@ -72,30 +72,30 @@ arm7_data_03808278: @ 0x03808278
 	.word 0x00060005
 	.word 0x00000000
 	.word arm7_func_037FBB4C
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBBD4
-	.word 0x037FBBC4
-	.word 0x037FBBB4
-	.word 0x037FBBA4
-	.word 0x037FBCB8
-	.word 0x037FBC14
-	.word 0x037FBC04
-	.word 0x037FBBF4
-	.word 0x037FBBE4
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
-	.word 0x037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBBD4
+	.word arm7_func_037FBBC4
+	.word arm7_func_037FBBB4
+	.word arm7_func_037FBBA4
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBC14
+	.word arm7_func_037FBC04
+	.word arm7_func_037FBBF4
+	.word arm7_func_037FBBE4
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
+	.word arm7_func_037FBCB8
 	.word 0xFFFFFFFF
 	.word 0x12345678
 	.word 0x027FFE00

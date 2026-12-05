@@ -5619,7 +5619,7 @@ data_020046DC: @ 0x020046DC
 	.word 0x04000400
 	.global data_020046E0
 data_020046E0: @ 0x020046E0
-	.word 0x02006104
+	.word func_02006104
 
 	arm_func_start func_020046E4
 func_020046E4: @ 0x020046E4
@@ -5633,7 +5633,7 @@ data_020046F8: @ 0x020046F8
 	.word 0x04000400
 	.global data_020046FC
 data_020046FC: @ 0x020046FC
-	.word 0x02006104
+	.word func_02006104
 
 	arm_func_start func_02004700
 func_02004700: @ 0x02004700
@@ -5951,7 +5951,7 @@ data_02004A98: @ 0x02004A98
 	.word 0xE59FC004
 	.word 0xE59F1004
 	.word 0xE12FFF1C
-	.word 0x0200A5E8
+	.word func_0200A5E8
 	.word 0x04000360
 	.word 0xE59FC008
 	.word 0xE59F1008
@@ -7712,15 +7712,18 @@ data_020060FC: @ 0x020060FC
 	.global data_02006100
 data_02006100: @ 0x02006100
 	.word 0x020CE41C
-	.word 0xE8B0100C
-	.word 0xE881100C
-	.word 0xE8B0100C
-	.word 0xE881100C
-	.word 0xE8B0100C
-	.word 0xE881100C
-	.word 0xE8B0100C
-	.word 0xE881100C
-	.word 0xE12FFF1E
+
+	arm_func_start func_02006104
+func_02006104: @ 0x02006104
+	ldm r0!, {r2, r3, ip}
+	stm r1, {r2, r3, ip}
+	ldm r0!, {r2, r3, ip}
+	stm r1, {r2, r3, ip}
+	ldm r0!, {r2, r3, ip}
+	stm r1, {r2, r3, ip}
+	ldm r0!, {r2, r3, ip}
+	stm r1, {r2, r3, ip}
+	bx lr
 
 	arm_func_start func_02006128
 func_02006128: @ 0x02006128
@@ -7764,37 +7767,77 @@ data_020061A0: @ 0x020061A0
 	.global data_020061A4
 data_020061A4: @ 0x020061A4
 	.word 0x027E0060
-	.word 0xE59FC004
-	.word 0xE3A00007
-	.word 0xE12FFF1C
+
+	arm_func_start func_020061A8
+func_020061A8: @ 0x020061A8
+	ldr ip, data_020061B4
+	mov r0, #7
+	bx ip
+	.global data_020061B4
+data_020061B4: @ 0x020061B4
 	.word func_02006228
-	.word 0xE59FC004
-	.word 0xE3A00006
-	.word 0xE12FFF1C
+
+	arm_func_start func_020061B8
+func_020061B8: @ 0x020061B8
+	ldr ip, data_020061C4
+	mov r0, #6
+	bx ip
+	.global data_020061C4
+data_020061C4: @ 0x020061C4
 	.word func_02006228
-	.word 0xE59FC004
-	.word 0xE3A00005
-	.word 0xE12FFF1C
+
+	arm_func_start func_020061C8
+func_020061C8: @ 0x020061C8
+	ldr ip, data_020061D4
+	mov r0, #5
+	bx ip
+	.global data_020061D4
+data_020061D4: @ 0x020061D4
 	.word func_02006228
-	.word 0xE59FC004
-	.word 0xE3A00004
-	.word 0xE12FFF1C
+
+	arm_func_start func_020061D8
+func_020061D8: @ 0x020061D8
+	ldr ip, data_020061E4
+	mov r0, #4
+	bx ip
+	.global data_020061E4
+data_020061E4: @ 0x020061E4
 	.word func_02006228
-	.word 0xE59FC004
-	.word 0xE3A00003
-	.word 0xE12FFF1C
+
+	arm_func_start func_020061E8
+func_020061E8: @ 0x020061E8
+	ldr ip, data_020061F4
+	mov r0, #3
+	bx ip
+	.global data_020061F4
+data_020061F4: @ 0x020061F4
 	.word func_02006228
-	.word 0xE59FC004
-	.word 0xE3A00002
-	.word 0xE12FFF1C
+
+	arm_func_start func_020061F8
+func_020061F8: @ 0x020061F8
+	ldr ip, data_02006204
+	mov r0, #2
+	bx ip
+	.global data_02006204
+data_02006204: @ 0x02006204
 	.word func_02006228
-	.word 0xE59FC004
-	.word 0xE3A00001
-	.word 0xE12FFF1C
+
+	arm_func_start func_02006208
+func_02006208: @ 0x02006208
+	ldr ip, data_02006214
+	mov r0, #1
+	bx ip
+	.global data_02006214
+data_02006214: @ 0x02006214
 	.word func_02006228
-	.word 0xE59FC004
-	.word 0xE3A00000
-	.word 0xE12FFF1C
+
+	arm_func_start func_02006218
+func_02006218: @ 0x02006218
+	ldr ip, data_02006224
+	mov r0, #0
+	bx ip
+	.global data_02006224
+data_02006224: @ 0x02006224
 	.word func_02006228
 
 	arm_func_start func_02006228
@@ -7849,7 +7892,10 @@ data_020062BC: @ 0x020062BC
 	.global data_020062C0
 data_020062C0: @ 0x020062C0
 	.word 0x020CE440
-	.word 0xE12FFF1E
+
+	arm_func_start func_020062C4
+func_020062C4: @ 0x020062C4
+	bx lr
 
 	arm_func_start func_020062C8
 func_020062C8: @ 0x020062C8
@@ -8128,7 +8174,7 @@ func_020065B0: @ 0x020065B0
 	bx r1
 	.global data_020065B8
 data_020065B8: @ 0x020065B8
-	.word 0x02006704
+	.word func_02006704
 
 	arm_func_start func_020065BC
 func_020065BC: @ 0x020065BC
@@ -8181,17 +8227,27 @@ data_02006640: @ 0x02006640
 func_02006644: @ 0x02006644
 	ldrh r0, [r0, #4]
 	bx lr
-	.word 0xE59F100C
-	.word 0xE1D100B0
-	.word 0xE3800B02
-	.word 0xE1C100B0
-	.word 0xE12FFF1E
+
+	arm_func_start func_0200664C
+func_0200664C: @ 0x0200664C
+	ldr r1, data_02006660
+	ldrh r0, [r1]
+	orr r0, r0, #0x800
+	strh r0, [r1]
+	bx lr
+	.global data_02006660
+data_02006660: @ 0x02006660
 	.word 0x04000204
-	.word 0xE59F100C
-	.word 0xE1D100B0
-	.word 0xE3C00B02
-	.word 0xE1C100B0
-	.word 0xE12FFF1E
+
+	arm_func_start func_02006664
+func_02006664: @ 0x02006664
+	ldr r1, data_02006678
+	ldrh r0, [r1]
+	bic r0, r0, #0x800
+	strh r0, [r1]
+	bx lr
+	.global data_02006678
+data_02006678: @ 0x02006678
 	.word 0x04000204
 
 	arm_func_start func_0200667C
@@ -8208,7 +8264,7 @@ data_02006690: @ 0x02006690
 	.word 0x027FFFE0
 	.global data_02006694
 data_02006694: @ 0x02006694
-	.word 0x0200664C
+	.word func_0200664C
 
 	arm_func_start func_02006698
 func_02006698: @ 0x02006698
@@ -8224,18 +8280,28 @@ data_020066AC: @ 0x020066AC
 	.word 0x027FFFE0
 	.global data_020066B0
 data_020066B0: @ 0x020066B0
-	.word 0x02006664
-	.word 0xE59F100C
-	.word 0xE1D100B0
-	.word 0xE3800080
-	.word 0xE1C100B0
-	.word 0xE12FFF1E
+	.word func_02006664
+
+	arm_func_start func_020066B4
+func_020066B4: @ 0x020066B4
+	ldr r1, data_020066C8
+	ldrh r0, [r1]
+	orr r0, r0, #0x80
+	strh r0, [r1]
+	bx lr
+	.global data_020066C8
+data_020066C8: @ 0x020066C8
 	.word 0x04000204
-	.word 0xE59F100C
-	.word 0xE1D100B0
-	.word 0xE3C00080
-	.word 0xE1C100B0
-	.word 0xE12FFF1E
+
+	arm_func_start func_020066CC
+func_020066CC: @ 0x020066CC
+	ldr r1, data_020066E0
+	ldrh r0, [r1]
+	bic r0, r0, #0x80
+	strh r0, [r1]
+	bx lr
+	.global data_020066E0
+data_020066E0: @ 0x020066E0
 	.word 0x04000204
 
 	arm_func_start func_020066E4
@@ -8253,15 +8319,24 @@ data_020066FC: @ 0x020066FC
 	.word 0x027FFFE8
 	.global data_02006700
 data_02006700: @ 0x02006700
-	.word 0x020066CC
-	.word 0xE59FC00C
-	.word 0xE59F100C
-	.word 0xE59F200C
-	.word 0xE3A03001
-	.word 0xE12FFF1C
+	.word func_020066CC
+
+	arm_func_start func_02006704
+func_02006704: @ 0x02006704
+	ldr ip, data_02006718
+	ldr r1, data_0200671C
+	ldr r2, data_02006720
+	mov r3, #1
+	bx ip
+	.global data_02006718
+data_02006718: @ 0x02006718
 	.word func_020067B4
+	.global data_0200671C
+data_0200671C: @ 0x0200671C
 	.word 0x027FFFE8
-	.word 0x020066B4
+	.global data_02006720
+data_02006720: @ 0x02006720
+	.word func_020066B4
 
 	arm_func_start func_02006724
 func_02006724: @ 0x02006724
@@ -9304,13 +9379,18 @@ func_02007468: @ 0x02007468
 	.global data_02007498
 data_02007498: @ 0x02007498
 	.word 0x020CE4B8
-	.word 0xE5902000
-	.word 0xE3A01000
-	.word 0xE5801000
-	.word 0xE59FC008
-	.word 0xE1A00002
-	.word 0xE58210B0
-	.word 0xE12FFF1C
+
+	arm_func_start func_0200749C
+func_0200749C: @ 0x0200749C
+	ldr r2, [r0]
+	mov r1, #0
+	str r1, [r0]
+	ldr ip, data_020074B8
+	mov r0, r2
+	str r1, [r2, #0xb0]
+	bx ip
+	.global data_020074B8
+data_020074B8: @ 0x020074B8
 	.word func_020077A8
 
 	arm_func_start func_020074BC
@@ -9365,7 +9445,7 @@ data_02007560: @ 0x02007560
 	.word 0x000082EA
 	.global data_02007564
 data_02007564: @ 0x02007564
-	.word 0x0200749C
+	.word func_0200749C
 
 	arm_func_start func_02007568
 func_02007568: @ 0x02007568

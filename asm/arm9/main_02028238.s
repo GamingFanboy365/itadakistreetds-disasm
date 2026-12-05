@@ -850,10 +850,10 @@ func_02028CF0: @ 0x02028CF0
 	movne r0, #0
 	subeq r0, r0, #2
 	bx lr
-	.word 0xE92D000F
 
-	arm_func_start func_02028D28
-func_02028D28: @ 0x02028D28
+	arm_func_start func_02028D24
+func_02028D24: @ 0x02028D24
+	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x80
 	ldr r8, [sp, #0xb4]
@@ -2395,7 +2395,7 @@ func_0202A1FC: @ 0x0202A1FC
 	bx ip
 	.global data_0202A204
 data_0202A204: @ 0x0202A204
-	.word 0x02028D24
+	.word func_02028D24
 
 	arm_func_start func_0202A208
 func_0202A208: @ 0x0202A208
@@ -7053,10 +7053,13 @@ func_0202E098: @ 0x0202E098
 	mov r0, #7
 	svc #0x123456
 	pop {pc}
-	.word 0xE3A01000
-	.word 0xE3A00018
-	.word 0xEF123456
-	.word 0xE1A0F00E
+
+	arm_func_start func_0202E0AC
+func_0202E0AC: @ 0x0202E0AC
+	mov r1, #0
+	mov r0, #0x18
+	svc #0x123456
+	mov pc, lr
 
 	arm_func_start func_0202E0BC
 func_0202E0BC: @ 0x0202E0BC
@@ -7100,8 +7103,11 @@ func_0202E10C: @ 0x0202E10C
 .L_0202E138:
 	mov r0, #0
 	pop {r4, r5, r6, pc}
-	.word 0xE3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start func_0202E140
+func_0202E140: @ 0x0202E140
+	mov r0, #0
+	bx lr
 
 	arm_func_start func_0202E148
 func_0202E148: @ 0x0202E148
@@ -8884,11 +8890,21 @@ func_0202F8C4: @ 0x0202F8C4
 	sub r0, r5, r4
 	bl func_02032404
 	pop {r3, r4, r5, pc}
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start func_0202F8F8
+func_0202F8F8: @ 0x0202F8F8
+	ldr ip, data_0202F900
+	bx ip
+	.global data_0202F900
+data_0202F900: @ 0x0202F900
 	.word func_02020880
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start func_0202F904
+func_0202F904: @ 0x0202F904
+	ldr ip, data_0202F90C
+	bx ip
+	.global data_0202F90C
+data_0202F90C: @ 0x0202F90C
 	.word func_0202F910
 
 	arm_func_start func_0202F910
@@ -9122,10 +9138,10 @@ func_0202FBF4: @ 0x0202FBF4
 	bx lr
 	.global data_0202FC0C
 data_0202FC0C: @ 0x0202FC0C
-	.word 0x020AF13C
+	.word func_020AF13C
 	.global data_0202FC10
 data_0202FC10: @ 0x0202FC10
-	.word 0x020AF13C
+	.word func_020AF13C
 
 	arm_func_start func_0202FC14
 func_0202FC14: @ 0x0202FC14
@@ -9182,7 +9198,7 @@ func_0202FCC0: @ 0x0202FCC0
 	bx ip
 	.global data_0202FCC8
 data_0202FCC8: @ 0x0202FCC8
-	.word 0x0202E0AC
+	.word func_0202E0AC
 
 	arm_func_start func_0202FCCC
 func_0202FCCC: @ 0x0202FCCC

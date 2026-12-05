@@ -833,8 +833,14 @@ ov00_func_021EADE0: @ 0x021EADE0
 	.global ov00_data_021EAE0C
 ov00_data_021EAE0C: @ 0x021EAE0C
 	.word 0x0222CDFC
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_021EAE10
+ov00_func_021EAE10: @ 0x021EAE10
+	bx lr
+
+	arm_func_start ov00_func_021EAE14
+ov00_func_021EAE14: @ 0x021EAE14
+	bx lr
 
 	arm_func_start ov00_func_021EAE18
 ov00_func_021EAE18: @ 0x021EAE18
@@ -2823,7 +2829,10 @@ ov00_func_021EC798: @ 0x021EC798
 	.global ov00_data_021EC7C4
 ov00_data_021EC7C4: @ 0x021EC7C4
 	.word 0x0222CDFC
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_021EC7C8
+ov00_func_021EC7C8: @ 0x021EC7C8
+	bx lr
 
 	arm_func_start ov00_func_021EC7CC
 ov00_func_021EC7CC: @ 0x021EC7CC
@@ -7768,7 +7777,7 @@ ov00_func_021F074C: @ 0x021F074C
 	bx ip
 	.global ov00_data_021F0774
 ov00_data_021F0774: @ 0x021F0774
-	.word 0x02208754
+	.word ov00_func_02208754
 	.global ov00_data_021F0778
 ov00_data_021F0778: @ 0x021F0778
 	.word 0x0222CDFC
@@ -8070,7 +8079,7 @@ ov00_func_021F0B20: @ 0x021F0B20
 	bx ip
 	.global ov00_data_021F0B48
 ov00_data_021F0B48: @ 0x021F0B48
-	.word 0x02208754
+	.word ov00_func_02208754
 	.global ov00_data_021F0B4C
 ov00_data_021F0B4C: @ 0x021F0B4C
 	.word 0x0222CDFC

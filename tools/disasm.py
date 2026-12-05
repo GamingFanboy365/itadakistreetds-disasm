@@ -123,6 +123,16 @@ def valid_v5(ins, mode, raw):
             if (h & 0xF800) != 0xF000 or (h2 & 0xE800) != 0xE800: return False   # only BL/BLX pairs
     return True
 
+_PC_OK = re.compile(r'^(ldr\w*|add\w*|sub\w*|mov\w*|bx\w*|blx\w*|pop\w*|ldm\w*|push\w*|stm\w*)$')
+
+def plausible(ins):
+    """Stricter checks used when trial-walking a guessed function."""
+    if ins.raw in (b'\0\0\0\0', b'\0\0', b'\xff\xff\xff\xff', b'\xff\xff'): return False
+    if ins.mode == ARM and (ins.raw[3] >> 4) == 0xF and ins.kind != 'blx': return False   # NV condition
+    if 'pc' in ins.ops.replace('[pc', '') and not _PC_OK.match(ins.mn): return False
+    if 'pc' in ins.ops and ins.mn.startswith(('push', 'stm')): return False
+    return True
+
 def i_is_32(h): return (h & 0xE000) == 0xE000 and (h & 0x1800) != 0
 
 CS = {ARM: Cs(CS_ARCH_ARM, CS_MODE_ARM), THUMB: Cs(CS_ARCH_ARM, CS_MODE_THUMB)}
@@ -204,14 +214,16 @@ class Analyzer:
             return None  # no Thumb-2 on these CPUs
         return ins
 
-    def trial(self, start, mode):
+    def trial(self, start, mode, min_insns=1):
         """Walk a candidate function without committing; return False if it
         runs into an invalid instruction or overlaps known code mid-insn."""
         saved = (self.insns, self.pool, self.labels, self.ext_refs, self.funcs, self.todo)
         self.insns, self.pool, self.labels = dict(saved[0]), set(saved[1]), dict(saved[2])
         self.ext_refs, self.funcs, self.todo = dict(saved[3]), dict(saved[4]), []
         self.funcs[start] = mode
+        before = len(self.insns)
         okay = self.walk(start, mode, strict=True)
+        if len(self.insns) - before < min_insns: okay = False
         new = (self.insns, self.pool, self.labels, self.ext_refs, self.funcs, self.todo)
         self.insns, self.pool, self.labels, self.ext_refs, self.funcs, self.todo = saved
         if not okay: return False
@@ -237,6 +249,7 @@ class Analyzer:
                     if strict: return False
                     break
                 if strict:
+                    if not plausible(ins): return False
                     # overlapping an existing instruction of other size/mode
                     if (a - 2) in self.insns and self.insns[a - 2].size == 4: return False
                     if any((a + k) in self.insns for k in range(1, ins.size)): return False
@@ -293,6 +306,8 @@ class Analyzer:
             rounds += 1
             new = self.scan_pointers()
             if not new:
+                new = self.scan_gap_pointers()
+            if not new:
                 new = self.scan_gaps()
             if not new: break
         self.labels = {a: k for a, k in self.labels.items() if a not in self.funcs}
@@ -313,6 +328,38 @@ class Analyzer:
                     n += 1
         return n
 
+    def gap_starts(self):
+        """Addresses where unclassified bytes begin right after code/pool."""
+        starts = set()
+        for s in self.m.sections:
+            a = s.vma; prev = True
+            while a < s.end:
+                if a in self.insns:
+                    a += self.insns[a].size; prev = True; continue
+                if a in self.pool:
+                    a += 4; prev = True; continue
+                if prev: starts.add(a)
+                prev = False
+                a += 2
+        return starts
+
+    def scan_gap_pointers(self):
+        """Pointers (in data or pools) to the first byte of a gap that follows
+        known code are almost always functions without a push prologue
+        (leaf handlers in jump tables, vtable thunks)."""
+        gs = self.gap_starts()
+        n = 0
+        for s in self.m.sections:
+            for p in range(s.vma, s.end - 3, 4):
+                if p in self.insns: continue
+                v = u32(s.data, p - s.vma)
+                mode = v & 1; t = v & ~1
+                if t not in gs or t in self.funcs: continue
+                if mode == ARM and t & 3: continue
+                if self.trial(t, mode):
+                    n += 1; gs.discard(t)
+        return n
+
     def covered_any(self, t):
         return t in self.insns or (t & ~3) in self.pool
 
@@ -326,7 +373,7 @@ class Analyzer:
                 # inside an instruction?
                 if a - 2 in self.insns and self.insns[a - 2].size == 4: a += 2; continue
                 for mode in (ARM, THUMB):
-                    if is_prologue(self.m, a, mode, strict=True) and a not in self.funcs and self.trial(a, mode):
+                    if is_prologue(self.m, a, mode, strict=True) and a not in self.funcs and self.trial(a, mode, min_insns=4):
                         n += 1; break
                 a += 2
         return n
@@ -479,7 +526,7 @@ class Emitter:
             a = s.vma
             while a < s.end:
                 if a in an.funcs:
-                    if a - cur['start'] >= self.CHUNK and a not in bad:
+                    if a - cur['start'] >= self.CHUNK and a not in bad and not a & 3:
                         open_chunk(s, a)
                     fm = an.funcs[a]
                     name = self.nm.func(m, a, fm)

@@ -140,15 +140,25 @@ ov11_func_0224E904: @ 0x0224E904
 	cmp r5, #1
 	blo .L_0224E924
 	pop {r4, r5, r6, pc}
-	.word 0xE59FC008
-	.word 0xE5901088
-	.word 0xE3A02001
-	.word 0xE12FFF1C
+
+	arm_func_start ov11_func_0224E948
+ov11_func_0224E948: @ 0x0224E948
+	ldr ip, ov11_data_0224E958
+	ldr r1, [r0, #0x88]
+	mov r2, #1
+	bx ip
+	.global ov11_data_0224E958
+ov11_data_0224E958: @ 0x0224E958
 	.word 0x020502B4
-	.word 0xE59FC008
-	.word 0xE2801034
-	.word 0xE2802014
-	.word 0xE12FFF1C
+
+	arm_func_start ov11_func_0224E95C
+ov11_func_0224E95C: @ 0x0224E95C
+	ldr ip, ov11_data_0224E96C
+	add r1, r0, #0x34
+	add r2, r0, #0x14
+	bx ip
+	.global ov11_data_0224E96C
+ov11_data_0224E96C: @ 0x0224E96C
 	.word 0x020500DC
 
 	arm_func_start ov11_func_0224E970
@@ -506,8 +516,8 @@ ov11_func_0224E970: @ 0x0224E970
 	.word ov11_func_0224E7A0
 	.word ov11_func_0224E7FC
 	.word ov11_func_0224E904
-	.word 0x0224E948
-	.word 0x0224E95C
+	.word ov11_func_0224E948
+	.word ov11_func_0224E95C
 	.word ov11_func_0224E8C0
 	.word 0x0205031C
 	.word 0x02050468

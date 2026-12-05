@@ -646,15 +646,19 @@ ov06_func_0224F0A8: @ 0x0224F0A8
 	blt .L_0224F0D4
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
-	.word 0xE3510003
-	.word 0x0A000003
-	.word 0xE3510004
-	.word 0x03A01008
-	.word 0x0580138C
-	.word 0xE12FFF1E
-	.word 0xE3A01002
-	.word 0xE580138C
-	.word 0xE12FFF1E
+
+	arm_func_start ov06_func_0224F0F8
+ov06_func_0224F0F8: @ 0x0224F0F8
+	cmp r1, #3
+	beq .L_0224F110
+	cmp r1, #4
+	moveq r1, #8
+	streq r1, [r0, #0x38c]
+	bx lr
+.L_0224F110:
+	mov r1, #2
+	str r1, [r0, #0x38c]
+	bx lr
 
 	arm_func_start ov06_func_0224F11C
 ov06_func_0224F11C: @ 0x0224F11C
@@ -1434,11 +1438,14 @@ ov06_func_0224FB10: @ 0x0224FB10
 	str ip, [sp]
 	bl func_0203DBD0
 	pop {r3, r4, r5, pc}
-	.word 0xE590038C
-	.word 0xE3500000
-	.word 0x13A00001
-	.word 0x03A00000
-	.word 0xE12FFF1E
+
+	arm_func_start ov06_func_0224FB54
+ov06_func_0224FB54: @ 0x0224FB54
+	ldr r0, [r0, #0x38c]
+	cmp r0, #0
+	movne r0, #1
+	moveq r0, #0
+	bx lr
 	.word 0x127F2C06
 	.word 0x2C247F2C
 	.word 0x7F002C7F
@@ -1970,8 +1977,8 @@ ov06_func_0224FB10: @ 0x0224FB10
 	.word ov06_func_0224F0A8
 	.word 0x0203606C
 	.word 0x02035F84
-	.word 0x0224F0F8
-	.word 0x0224FB54
+	.word ov06_func_0224F0F8
+	.word ov06_func_0224FB54
 	.word ov06_func_0224E7A0
 	.word ov06_func_0224E7FC
 	.word ov06_func_0224EBC0

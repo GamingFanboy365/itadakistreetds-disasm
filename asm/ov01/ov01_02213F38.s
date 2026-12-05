@@ -4461,7 +4461,7 @@ ov01_func_02217B70: @ 0x02217B70
 	pop {r3, r4, r5, pc}
 	.global ov01_data_02217BF0
 ov01_data_02217BF0: @ 0x02217BF0
-	.word 0x021D2D8C
+	.word ov01_func_021D2D8C
 
 	arm_func_start ov01_func_02217BF4
 ov01_func_02217BF4: @ 0x02217BF4

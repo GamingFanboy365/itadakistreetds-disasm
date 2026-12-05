@@ -1,11 +1,11 @@
 # Manually tracked milestones for the translation side of the project.
 # Format: [x] or [ ] followed by a description.  Used by tools/progress.py.
 [x] ROM extractor / byte-identical ROM packer
-[ ] Message container format (.itms) fully documented
+[x] Message container format (.itms) documented (control codes still TODO)
 [ ] Text encoding table (glyph index -> character) recovered
 [ ] Text dumper (itms -> editable script)
 [ ] Text inserter (script -> itms) with re-pointering
-[ ] In-game font located and documented
+[x] In-game font located and documented (ARM9 0x020C4180, 10x10 2bpp)
 [ ] English (Latin) font drawn and inserted
 [ ] Variable-width text rendering hack (if needed)
 [ ] Graphics with baked-in Japanese text catalogued

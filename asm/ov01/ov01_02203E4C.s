@@ -301,7 +301,7 @@ ov01_data_02204258: @ 0x02204258
 	.word 0x02248E98
 	.global ov01_data_0220425C
 ov01_data_0220425C: @ 0x0220425C
-	.word 0x02206348
+	.word ov01_func_02206348
 	.global ov01_data_02204260
 ov01_data_02204260: @ 0x02204260
 	.word ov01_func_02206354
@@ -2881,8 +2881,13 @@ ov01_data_02206340: @ 0x02206340
 	.global ov01_data_02206344
 ov01_data_02206344: @ 0x02206344
 	.word 0x02248EF4
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov01_func_02206348
+ov01_func_02206348: @ 0x02206348
+	ldr ip, ov01_data_02206350
+	bx ip
+	.global ov01_data_02206350
+ov01_data_02206350: @ 0x02206350
 	.word ov01_func_022062E8
 
 	arm_func_start ov01_func_02206354
@@ -2900,9 +2905,12 @@ ov01_func_02206354: @ 0x02206354
 	.global ov01_data_0220637C
 ov01_data_0220637C: @ 0x0220637C
 	.word 0x00005780
-	.word 0xE3A01000
-	.word 0xE5801050
-	.word 0xE12FFF1E
+
+	arm_func_start ov01_func_02206380
+ov01_func_02206380: @ 0x02206380
+	mov r1, #0
+	str r1, [r0, #0x50]
+	bx lr
 
 	arm_func_start ov01_func_0220638C
 ov01_func_0220638C: @ 0x0220638C
@@ -3150,10 +3158,10 @@ ov01_data_022066D8: @ 0x022066D8
 	.word ov01_func_02201968
 	.global ov01_data_022066DC
 ov01_data_022066DC: @ 0x022066DC
-	.word 0x02201944
+	.word ov01_func_02201944
 	.global ov01_data_022066E0
 ov01_data_022066E0: @ 0x022066E0
-	.word 0x02201950
+	.word ov01_func_02201950
 	.global ov01_data_022066E4
 ov01_data_022066E4: @ 0x022066E4
 	.word 0x02249468
@@ -5615,7 +5623,7 @@ ov01_data_02208844: @ 0x02208844
 	.word 0x02249468
 	.global ov01_data_02208848
 ov01_data_02208848: @ 0x02208848
-	.word 0x0220B928
+	.word ov01_func_0220B928
 	.global ov01_data_0220884C
 ov01_data_0220884C: @ 0x0220884C
 	.word ov01_func_0220B934
@@ -9297,8 +9305,13 @@ ov01_data_0220B920: @ 0x0220B920
 	.global ov01_data_0220B924
 ov01_data_0220B924: @ 0x0220B924
 	.word 0x02249934
-	.word 0xE59FC000
-	.word 0xE12FFF1C
+
+	arm_func_start ov01_func_0220B928
+ov01_func_0220B928: @ 0x0220B928
+	ldr ip, ov01_data_0220B930
+	bx ip
+	.global ov01_data_0220B930
+ov01_data_0220B930: @ 0x0220B930
 	.word ov01_func_0220B89C
 
 	arm_func_start ov01_func_0220B934

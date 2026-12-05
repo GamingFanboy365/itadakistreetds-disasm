@@ -5612,12 +5612,12 @@ ov00_func_021E6894: @ 0x021E6894
 	.word 0xE59F1018
 	.word 0xE5801050
 	.word 0xE12FFF1E
-	.word 0x021E6A18
-	.word 0x021E6A2C
+	.word ov00_func_021E6A18
+	.word ov00_func_021E6A2C
 	.word ov00_func_021E6A44
-	.word 0x021E6A6C
-	.word 0x021E6AA0
-	.word 0x021E6ABC
+	.word ov00_func_021E6A6C
+	.word ov00_func_021E6AA0
+	.word ov00_func_021E6ABC
 
 	arm_func_start ov00_func_021E6920
 ov00_func_021E6920: @ 0x021E6920
@@ -5694,17 +5694,23 @@ ov00_func_021E6944: @ 0x021E6944
 	.global ov00_data_021E6A14
 ov00_data_021E6A14: @ 0x021E6A14
 	.word 0x0219CEF0
-	.word 0xE5D0001D
-	.word 0xE1500001
-	.word 0x03A00001
-	.word 0x13A00000
-	.word 0xE12FFF1E
-	.word 0xE5D0201D
-	.word 0xE3A00000
-	.word 0xE352007F
-	.word 0x11520001
-	.word 0x13A00001
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_021E6A18
+ov00_func_021E6A18: @ 0x021E6A18
+	ldrb r0, [r0, #0x1d]
+	cmp r0, r1
+	moveq r0, #1
+	movne r0, #0
+	bx lr
+
+	arm_func_start ov00_func_021E6A2C
+ov00_func_021E6A2C: @ 0x021E6A2C
+	ldrb r2, [r0, #0x1d]
+	mov r0, #0
+	cmp r2, #0x7f
+	cmpne r2, r1
+	movne r0, #1
+	bx lr
 
 	arm_func_start ov00_func_021E6A44
 ov00_func_021E6A44: @ 0x021E6A44
@@ -5719,44 +5725,56 @@ ov00_func_021E6A44: @ 0x021E6A44
 .L_021E6A64:
 	mov r0, #0
 	pop {r3, pc}
-	.word 0xE5D01001
-	.word 0xE3A02000
-	.word 0xE3A03001
-	.word 0xE351000B
-	.word 0x1351000C
-	.word 0x11A03002
-	.word 0xE3530000
-	.word 0x0A000002
-	.word 0xE5D0001D
-	.word 0xE350007F
-	.word 0x03A02001
-	.word 0xE1A00002
-	.word 0xE12FFF1E
-	.word 0xE5D0201D
-	.word 0xE1520001
-	.word 0x05D00001
-	.word 0x0350000C
-	.word 0x03A00001
-	.word 0x13A00000
-	.word 0xE12FFF1E
-	.word 0xE5D0201D
-	.word 0xE3A03000
-	.word 0xE1520001
-	.word 0x0A00000B
-	.word 0xE5D02001
-	.word 0xE3A00001
-	.word 0xE1A01000
-	.word 0xE352000B
-	.word 0x1352000C
-	.word 0x11A01003
-	.word 0xE3510000
-	.word 0x1A000001
-	.word 0xE352000C
-	.word 0x13A00000
-	.word 0xE3500000
-	.word 0x13A03001
-	.word 0xE1A00003
-	.word 0xE12FFF1E
+
+	arm_func_start ov00_func_021E6A6C
+ov00_func_021E6A6C: @ 0x021E6A6C
+	ldrb r1, [r0, #1]
+	mov r2, #0
+	mov r3, #1
+	cmp r1, #0xb
+	cmpne r1, #0xc
+	movne r3, r2
+	cmp r3, #0
+	beq .L_021E6A98
+	ldrb r0, [r0, #0x1d]
+	cmp r0, #0x7f
+	moveq r2, #1
+.L_021E6A98:
+	mov r0, r2
+	bx lr
+
+	arm_func_start ov00_func_021E6AA0
+ov00_func_021E6AA0: @ 0x021E6AA0
+	ldrb r2, [r0, #0x1d]
+	cmp r2, r1
+	ldrbeq r0, [r0, #1]
+	cmpeq r0, #0xc
+	moveq r0, #1
+	movne r0, #0
+	bx lr
+
+	arm_func_start ov00_func_021E6ABC
+ov00_func_021E6ABC: @ 0x021E6ABC
+	ldrb r2, [r0, #0x1d]
+	mov r3, #0
+	cmp r2, r1
+	beq .L_021E6AFC
+	ldrb r2, [r0, #1]
+	mov r0, #1
+	mov r1, r0
+	cmp r2, #0xb
+	cmpne r2, #0xc
+	movne r1, r3
+	cmp r1, #0
+	bne .L_021E6AF4
+	cmp r2, #0xc
+	movne r0, #0
+.L_021E6AF4:
+	cmp r0, #0
+	movne r3, #1
+.L_021E6AFC:
+	mov r0, r3
+	bx lr
 
 	arm_func_start ov00_func_021E6B04
 ov00_func_021E6B04: @ 0x021E6B04
@@ -6840,7 +6858,7 @@ ov00_func_021E77F8: @ 0x021E77F8
 	bl func_020325BC
 	str r0, [r5, #0x308]
 	mov r0, #7
-	bl func_02031784
+	bl ext_arm_02031784
 	mov r1, r0
 	ldr r0, ov00_data_021E7910
 	bl func_020326B4

@@ -4,27 +4,27 @@
 
 	.section .dtcm, "ax"
 
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020061D8
-	.word 0x020061C8
-	.word 0x020061B8
-	.word 0x020061A8
-	.word 0x020062C4
-	.word 0x02006218
-	.word 0x02006208
-	.word 0x020061F8
-	.word 0x020061E8
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
-	.word 0x020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020061D8
+	.word func_020061C8
+	.word func_020061B8
+	.word func_020061A8
+	.word func_020062C4
+	.word func_02006218
+	.word func_02006208
+	.word func_020061F8
+	.word func_020061E8
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
+	.word func_020062C4
 	.word 0x00000000
 	.word 0x00000000
