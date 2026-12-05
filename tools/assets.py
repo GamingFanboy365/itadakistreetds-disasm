@@ -212,6 +212,10 @@ class CodeTrace:
             if km & 0xE080 == 0xE080:
                 self.cnt[((m, c), eng, bg)].add(v & 0xE0BC)
         # modules that ever map a VRAM bank as a BG extended palette
+        self.cbw = collections.defaultdict(list)       # BGxCNT char-base stores
+        for m, c, eng, bg, v in gfxrefs.char_bases():
+            self.cbw[(m, c)].append((eng, bg, v))
+        self._reach = {}
         self.bg_ext_mods = {m for f in ('GX_SetBankForBGExtPltt', 'GX_SetBankForSubBGExtPltt')
                             for m, _ in self.callers.get(f, ())}
         self.callees = collections.defaultdict(set)     # callee -> {callers}
@@ -227,7 +231,7 @@ class CodeTrace:
         uses = self.frag.get(path)
         if not uses:
             return None
-        ws = {w for w, _, _ in uses}
+        ws = {u[0] for u in uses}
         if len(ws) != 1 or None in ws:
             return None
         w = ws.pop()
@@ -245,6 +249,141 @@ class CodeTrace:
         vals = set().union(*[self.cnt[(c, eng, bg)] for c in up]) if up else set()
         if len(vals) == 1:
             return vals.pop(), '%s:%s (calls %s)' % (up[0][0], up[0][1], fn[1])
+        if up:
+            return None
+        # else the stores in the scene set-up around fn (see near)
+        names = self.near(fn)
+        hits = [k for k in self.cnt if k[1] == eng and k[2] == bg and k[0][1] in names]
+        vals = set().union(*[self.cnt[k] for k in hits]) if hits else set()
+        if len(vals) == 1:
+            return vals.pop(), '%s:%s (near %s)' % (hits[0][0][0], hits[0][0][1], fn[1])
+        if hits:
+            return None
+        # else the one value every store in the module (and the arm9 code it
+        # reaches) gives
+        fs = {f for f in self.cbw if f[0] == fn[0]} | self._arm9_reach(fn[0])
+        hits = [k for k in self.cnt if k[1] == eng and k[2] == bg and (k[0][0] == fn[0] or k[0] in fs)]
+        vals = set().union(*[self.cnt[k] for k in hits]) if hits else set()
+        if len(vals) == 1:
+            return vals.pop(), 'every store in %s' % fn[0]
+        return None
+
+    def near(self, fn):
+        """Names of fn, the functions that call it (two levels up), and the
+        functions those call: the scene set-up fn runs in."""
+        anc, todo = set(), [(fn, 0)]
+        while todo:
+            f, d = todo.pop()
+            if f in anc:
+                continue
+            anc.add(f)
+            if d < 2:
+                todo += [(c, d + 1) for c in self.callers.get(f[1], ())]
+        return {f[1] for f in anc} | {callee for callee, cs in self.callees.items() if cs & anc}
+
+    def _arm9_reach(self, mod):
+        """arm9 functions reached from mod's code (up to 4 calls deep)."""
+        if mod not in self._reach:
+            out = set()
+            for f in {f for f, _ in self.cbw.items() if f[0] == 'arm9'}:
+                seen, todo = set(), [(f[1], 0)]
+                while todo:
+                    g, d = todo.pop()
+                    if g in seen or d > 4:
+                        continue
+                    seen.add(g)
+                    for m, c in self.callers.get(g, ()):
+                        if m == mod:
+                            out.add(f)
+                        todo.append((c, d + 1))
+            self._reach[mod] = out
+        return self._reach[mod]
+
+    def reaches(self, fn, mod):
+        """Can code of module mod run arm9 function fn? Through direct
+        calls (up to 8 deep), or fn or a caller has its address in a data
+        word that can be loaded with mod (a pointer call)."""
+        import gfxrefs
+        key = (fn, mod)
+        if key not in self._reach:
+            seen, todo, hit = set(), [(fn[1], 0)], False
+            while todo and not hit:
+                g, d = todo.pop()
+                if g in seen or d > 8:
+                    continue
+                seen.add(g)
+                if gfxrefs.address_taken(g):
+                    hit = True
+                for m, c in self.callers.get(g, ()):
+                    if m == mod:
+                        hit = True
+                    todo.append((c, d + 1))
+            self._reach[key] = hit
+        return self._reach[key]
+
+    def char_base(self, fns, eng, bg):
+        """(char base, note) of BGn on eng in the scene of fns (functions
+        of one scene): the one value the BGxCNT stores near them (see near)
+        give, else the one value every store in their module and the arm9
+        code it reaches gives."""
+        names = set().union(*[self.near(f) for f in fns])
+        vals = {v for f, ws in self.cbw.items() if f[1] in names
+                for e, b, v in ws if e == eng and b == bg}
+        how = 'stores near %s' % '/'.join(sorted({f[1] for f in fns}))
+        mods = {f[0] for f in fns}
+        if not vals and len(mods) == 1:
+            mod = mods.pop()
+            fs = [f for f in self.cbw if f[0] == mod] + sorted(self._arm9_reach(mod))
+            vals = {v for f in fs for e, b, v in self.cbw[f] if e == eng and b == bg}
+            how = 'every store in %s' % mod
+        if len(vals) == 1 and None not in vals:
+            return vals.pop(), how
+        return None
+
+    # BG mode setters: func_02003068(r0 << 16 | r1 | r2 << 3 into DISPCNT,
+    # bits 0-3 and 16-19 cleared first) for the main engine, and
+    # GXS_SetGraphicsMode(mode) for the sub engine (DISPCNT bits 0-2)
+    MODE_SET = {'main': ('func_02003068', 1), 'sub': ('GXS_SetGraphicsMode', 0)}
+    # BGs that are text BGs in each BG mode (GBATEK, DS Video BG Modes)
+    TEXT_BGS = {0: (0, 1, 2, 3), 1: (0, 1, 2), 2: (0, 1), 3: (0, 1, 2), 4: (0, 1), 5: (0, 1)}
+
+    def bg_mode(self, fns, eng):
+        """(BG mode, note) set in the scene of fns (near them, else the one
+        value every call in their module gives), or None."""
+        import gfxrefs
+        setter, k = self.MODE_SET[eng]
+        sites = gfxrefs.args_at_callers(setter, k, self.callers, depth=1)
+        names = set().union(*[self.near(f) for f in fns])
+        vals = {a[1] if a else None for m, c, a in sites if c in names}
+        how = 'set near %s' % '/'.join(sorted({f[1] for f in fns}))
+        mods = {f[0] for f in fns}
+        if not vals and len(mods) == 1:
+            mod = mods.pop()
+            vals = {a[1] if a else None for m, c, a in sites if m == mod}
+            how = 'every call in %s' % mod
+        if len(vals) == 1 and None not in vals:
+            return vals.pop() & 7, how
+        return None
+
+    def text_bg(self, fn, eng, bg):
+        """Note if BG bg of eng is a text BG in scene fn (BG0/BG1 always are
+        in 2D; BG2/BG3 by the traced BG mode), else None."""
+        if bg in (0, 1):
+            return 'text BG'
+        md = self.bg_mode({fn}, eng)
+        if md and bg in self.TEXT_BGS.get(md[0], ()):
+            return 'BG mode %d (%s): BG%d is a text BG' % (md[0], md[1], bg)
+        return None
+
+    def same_chars(self, fl, eng, bgl, fc, bgd):
+        """Note if BG bgd shows the char base BG bgl had when the tile set
+        was loaded: the scene is that of fl (tile set and map loads) and fc
+        (the copy), taken together."""
+        if bgl == bgd:
+            return 'same BG'
+        a, b = self.char_base({fl, fc}, eng, bgl), self.char_base({fl, fc}, eng, bgd)
+        if a and b and a[0] == b[0]:
+            return 'BG%d and BG%d share char base %d (%s)' % (bgl, bgd, a[0], a[1])
         return None
 
     def bg_ext_on(self, fn, eng):
@@ -541,10 +680,13 @@ def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok
     if not os.path.exists(mp):
         return False
     e = struct.unpack('<%dH' % (os.path.getsize(mp) // 2), open(mp, 'rb').read())
-    # BG0/BG1 are always text BGs in 2D; BG2/BG3 can be affine depending on
-    # the DISPCNT mode (not traced), where the size bits mean other things
-    cnt = trace.bgcnt(fn, region[3:], bg) if bg in (0, 1) else None
+    # BG0/BG1 are always text BGs in 2D; BG2/BG3 only in some BG modes
+    # (traced, see text_bg); elsewhere the size bits mean other things
+    tx = trace.text_bg(fn, region[3:], bg)
+    cnt = trace.bgcnt(fn, region[3:], bg) if tx else None
     notes, ext8 = [], False
+    if cnt and bg > 1:
+        notes.append(tx)
     if cnt:
         # BGxCNT traced: bit 7 gives the colour depth, bits 14-15 the size
         bpp, bpp_ok = (8 if cnt[0] & 0x80 else 4), True
@@ -556,7 +698,7 @@ def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok
                 notes.append(off)
             elif on and not off:
                 # 8bpp BG0/BG1 take extended slot bg, or bg + 2 with bit 13
-                slot = bg + (2 if cnt[0] & 0x2000 else 0)
+                slot = bg + (2 if bg < 2 and cnt[0] & 0x2000 else 0)
                 e8 = trace._lookup(trace.ext, fn, 'ext_bg_' + region[3:], icg)
                 notes.append(on)
                 if e8:
@@ -593,6 +735,95 @@ def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok
         ('' if layout_ok else ', palette traced but map layout not proven')))
     return True
 
+def dest_check(trace, m, fn, eng, bg, loads):
+    """Do the traced copies of map m (MAP_COPIERS) all land on a BG that
+    shows a char base the tile set was loaded to? loads: [(scene fn,
+    engine, BG)] of every load of the tile set. The map is drawn for
+    engine eng, so at least one copy must land there.
+    -> (ok, note, BG the map is shown on). No traced copy: (True, None, bg)."""
+    uses = trace.frag.get(m) or trace.frag.get(m.lower())
+    if not uses:
+        return True, None, bg
+    notes, shown = set(), set()
+    for w, mod, cf, d in uses:
+        if d is None:
+            return False, 'a copy in %s:%s goes to an untraced destination' % (mod, cf), bg
+        n = None
+        for lf, le, lb in loads:
+            if le == d[0]:
+                n = trace.same_chars(lf, le, lb, (mod, cf), int(d[1][2:]))
+                if n:
+                    break
+        if not n:
+            return False, 'copied to %s %s in %s:%s; no load of the tile set proven to share its char base' % (
+                d[0], d[1], mod, cf), bg
+        notes.add('copied to %s %s: %s' % (d[0], d[1], n))
+        if d[0] == eng:
+            shown.add(int(d[1][2:]))
+    if not shown:
+        return False, 'never copied to a %s BG' % eng, bg
+    return True, '; '.join(sorted(notes)), shown.pop() if len(shown) == 1 else bg
+
+def pair_by_char_base(out, man, trace, done):
+    """Maps no tile-set load pairs with: every traced copy lands on a BG of
+    one engine; the tile sets loaded (in the copy's module or arm9) to a BG
+    proven to share that BG's char base are the candidates; the map is
+    drawn when exactly one of them holds every tile it uses and no other
+    candidate's tiles overlap those."""
+    import gfxrefs
+    loads = [(fn, region[3:], bg, base, icg) for icg, uses in trace.bg_uses().items()
+             for fn, region, _, bg, base in uses]
+    loads += [((m, c), e, int(b[2:]), o, p) for m, c, p, e, b, o in gfxrefs.char_copies(found=trace.refs)]
+    for m, uses in sorted(trace.frag.items()):
+        if m in done or not os.path.exists(trace.path(m)) or not uses:
+            continue
+        if any(d is None for _, _, _, d in uses) or len({d[0] for _, _, _, d in uses}) != 1:
+            continue
+        eng = uses[0][3][0]
+        shown = {int(d[1][2:]) for _, _, _, d in uses}
+        cmods = {mod for _, mod, _, _ in uses}
+        # depth of the BG it is shown on (a text BG with a traced BGxCNT)
+        cf = (uses[0][1], uses[0][2])
+        cnts = set()
+        for _, mod, c, d in uses:
+            b = int(d[1][2:])
+            cnt = trace.bgcnt((mod, c), eng, b) if trace.text_bg((mod, c), eng, b) else None
+            cnts.add(cnt[0] & 0x80 if cnt else None)
+        if cnts != {0}:
+            continue                    # only proven 4bpp BGs for now
+        tsz = 32
+        e = struct.unpack('<%dH' % (os.path.getsize(trace.path(m)) // 2), open(trace.path(m), 'rb').read())
+        used = {x & 0x3FF for x in e}
+        cands = []
+        for fn, le, lb, base, icg in loads:
+            if le != eng or not (fn[0] in cmods or (fn[0] == 'arm9' and any(trace.reaches(fn, x) for x in cmods))):
+                continue
+            notes = [trace.same_chars(fn, eng, lb, (mod, c), int(d[1][2:])) for _, mod, c, d in uses]
+            if all(notes) and os.path.exists(trace.path(icg)):
+                lo = base // tsz
+                cands.append((fn, lb, base, icg, lo, lo + os.path.getsize(trace.path(icg)) // tsz, notes[0]))
+        cover = [c for c in cands if all(c[4] <= t < c[5] for t in used)]
+        if len({(c[3], c[2]) for c in cover}) != 1:
+            continue
+        c = cover[0]
+        # other tile sets loaded to that char base whose tiles overlap the
+        # ones it uses: which one is in VRAM when it is shown is not proven
+        clash = sorted({'%s:%s %s' % (o[0][0], o[0][1], os.path.basename(o[3])) for o in cands
+                        if (o[3], o[2]) != (c[3], c[2]) and any(o[4] <= t < o[5] for t in used)})
+        fn, lb, base, icg = c[:4]
+        region = 'bg_' + eng
+        got = trace.palette_for(fn, region, icg)
+        if got is None:
+            continue
+        pair = ('the only tile set loaded to that char base holding all of tiles %d-%d (loaded by %s:%s); copied to %s BG%s: %s'
+                % (min(used), max(used), fn[0], fn[1], eng, '/'.join(map(str, sorted(shown))), c[6]))
+        bshow = shown.pop() if len(shown) == 1 else lb
+        if clash:
+            pair += '; also loaded there with overlapping tiles: ' + ', '.join(clash)
+        if draw_traced_map(out, man, trace, m, icg, open(trace.path(icg), 'rb').read(), fn, region, bshow,
+                           got, not clash, pair, base):
+            done.add(m)
+
 def do_bg(src, out, man, trace):
     done = set()
     for icg, uses in sorted(trace.bg_uses().items()):
@@ -616,8 +847,14 @@ def do_bg(src, out, man, trace):
                 else:
                     pair_ok = stem(m).startswith(stem(icg))
                     pair = 'name match among %d tile sets%s' % (len(fn_icgs), '' if pair_ok else ' (weak)')
-                if draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok, pair, base):
+                ok, note, shown = dest_check(trace, m, fn, region[3:], bg,
+                                             [(f, r[3:], b) for f, r, _, b, _ in uses])
+                if note:
+                    pair += '; ' + note
+                pair_ok = pair_ok and ok
+                if draw_traced_map(out, man, trace, m, icg, tiles, fn, region, shown, got, pair_ok, pair, base):
                     done.add(m)
+    pair_by_char_base(out, man, trace, done)
     for m, icg, fn, region, bg in bg_scene_rules(trace):
         if m in done or not os.path.exists(trace.path(icg)):
             continue
