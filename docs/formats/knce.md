@@ -1,0 +1,107 @@
+# `.knce` — sprite cells and animations ("KnCE")
+
+241 files. A `.knce` describes metasprites: each **cell** is a list of OAM
+entries, and each **animation** is a list of (duration, cell) frames. Pixel
+data is in the matching [`.knch`](knch.md), or (in a few files) in a third
+block inside the `.knce` itself.
+
+Loaded with `func_02030494(path)` (to the heap). `func_02030110(ctx, knce)`
+sets up a sprite context from it. The layout below is read off that function
+and the accessors next to it (`asm/arm9/main_02000000.s` … `main_02030254.s`).
+
+All values are little-endian.
+
+## Layout
+
+```
+0x00  char[4]  "KnCE"
+0x04  block    animations
+      block    cells
+      block    tiles (optional)
+```
+
+Each block starts with its own `u32` size (the size word is included), so the
+next block starts at `block + size`. `func_02030110` stores
+`ctx+0x04 = file+4` (animations), `ctx+0x00 = that + size` (cells) and
+`ctx+0x08 = that + size` (tiles). `ctx+0x30` is cleared when the tile block's
+size is 4 or less, meaning "no embedded tiles".
+
+### Offset tables (animations and cells)
+
+```
++0x00  u32  block size
++0x04  u16  offset[count]   relative to the start of the block
+```
+
+`count = (offset[0] - 4) / 2`, because the first entry starts right after the
+table (`func_0203034C` for cells; a block of size 4 has none).
+Entry `i` is at `block + offset[i]`
+(`func_020301DC` animations, `func_020301F0` cells).
+
+### Animation
+
+```
++0x00  u8   end mode      (ctx+0x18, read by func_02030478)
++0x01  u8   loop frame    (used by end mode 1)
++0x02  u16  frame count
++0x04  frames[count]:
+       u16  duration
+       u16  cell index
+```
+
+`func_0203036C` starts frame `i`: it stores the cell index (`ctx+0x20`) and
+`duration << 12` (`ctx+0x24`). `func_020303A0(ctx, step)` adds `step` to a
+timer (`ctx+0x28`) and moves to the next frame once the timer reaches the
+duration. After the last frame the end mode decides:
+
+| mode | effect (`func_020303A0`) |
+|---|---|
+| 0 | stop: clears the playing flag (`func_02030468`) |
+| 1 | jump to the loop frame (`func_02030454`) |
+| 2, 3 | nothing (the last frame stays) |
+
+The duration unit therefore depends on the `step` the caller passes. The
+extractor's GIFs assume one unit = 1/60 s.
+
+### Cell
+
+```
++0x00  u16  part count
++0x02  parts[count]:
+       u16  attr0, u16 attr1, u16 attr2     (OAM attributes)
+```
+
+The attributes are standard NDS OAM: attr0 y (signed 8-bit), 8bpp flag
+(bit 13), shape (bits 14–15); attr1 x (signed 9-bit), flips (bits 12–13),
+size (bits 14–15); attr2 tile number (bits 0–9) and palette (bits 12–15).
+Part 0 is drawn on top.
+
+When the game builds OAM (`func_02030A20`), it adds per-sprite values to
+attr2:
+
+* priority `ctx+0x13 << 10`
+* palette `ctx+0x12 << 12`
+* tile `vram_offset >> shift`
+
+`vram_offset` is where the tiles were loaded (`ctx+0x2c`, see
+[`.knch`](knch.md)). `shift` is the global halfword at `0x020D4220+0x7c`, set
+by `func_0203068C` through `func_02031814` from the OBJ VRAM mapping mode in
+DISPCNT. So one tile number is **32 << mode bytes** (32, 64, 128 or 256),
+whatever the scene set.
+
+### Embedded tiles (optional third block)
+
+The same header as a `.knch` after its magic: `u32 size, u16 8, u16 byte
+count`, then the data.
+
+## Notes
+
+* The `v64_` and `v128_` file-name prefixes look like the tile unit
+  (64 or 128 bytes). 181 such files have cells that use tile numbers other
+  than 0. With the prefix's unit, the cells of all 181 fit their tile data,
+  and in 175 they end exactly at its end (the other 6 have 32–96 spare bytes).
+  For files without a prefix the unit is not known from the file. How the
+  extractor picks one, and what it counts as evidence, is in
+  [graphics.md](graphics.md).
+* Some sprites change palette slot at run time through `ctx+0x12`, e.g. the
+  Monster Colosseum monsters (see `config/asset_rules.txt`).
