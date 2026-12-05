@@ -128,11 +128,12 @@ else the largest that fits. It accepts that choice as evidence only if:
 
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
-| sprites (`.knce`, 241) | 156 | 30 | 55 | 0 |
+| sprites (`.knce`, 241) | 181 | 30 | 30 | 0 |
 | maps (`.isc`, 290) | 26 | 77 | 121 | 66 (no tile set) |
 
 The counts went down when run-time colour writes were added: files that use
 those colours were verified before and are not any more. The remaining
 sprites include embedded-tile sprites whose VRAM is reserved through a
-struct or table (`trans_help`, `trans_winner`, …), the shop avatars
-(`%s/Ava_%d_%02da%s`) and the tarot cards (`trans_casi4_obj_c%02d`).
+struct or table (`trans_help`, `trans_winner`, …), the casino logos, the
+chat and wifi icons. An `obj-scene` rule may give a printf-style path
+(`trans_casi4_obj_c%02d.knce`); it covers every file that path can name.

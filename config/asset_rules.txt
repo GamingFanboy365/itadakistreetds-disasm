@@ -62,3 +62,34 @@ runtime-colours ov00 bg_main  0-15 13-15
 runtime-colours ov00 bg_sub   0-15 13-15
 runtime-colours ov00 bg_main  0-0  0-15
 runtime-colours ov00 bg_main  13-15 0-15
+
+# A path with a printf format names every file it can produce.
+#
+# Tarot cards (ov22). ov22_func_022516BC sprintf-loads
+# /casino/casino4/trans_casi4_obj_c%02d.knce for 0-12 into the table at
+# 0x02256204 and reserves their VRAM with func_02030254 on engine 1 (offsets
+# +0x34, +0x38) and engine 2 (+0x3c). ov22_func_02254060 sets up the card
+# contexts with func_02030110 (which zeroes them): two at 0x022562EC+i*0x38
+# take the engine-1 offsets, the one at 0x022562B4 the engine-2 offset. No
+# code writes their palette byte (+0x12), so the 8bpp parts (all of them)
+# use extended slot 0. ov22_func_02251B94, the palette set-up ov22 passes to
+# ext_arm_0220923C, uploads casi4_obj_c.icl[0:0x200] as extended slot 0 of
+# both main and sub OBJ; it is ov22's only extended-palette upload.
+obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 main
+obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 sub
+
+# Shop avatars (ov01). ov01_func_021D002C sprintf-loads
+# /Other_scene/shop/Ava_%d_%02d{a,b,c}.knce (d = 0-3, %02d = 0) into the
+# tables at 0x02244D70/80/90. ov01_func_021D0134(engine, slot, count) uploads
+# Ava.icl as OBJ extended slot `slot` of that engine, stores `slot` in the
+# halfword 0x02244D64 + 2*(engine != 1) and reserves the avatars' VRAM on that
+# engine (gfxrefs EXT_WRAPPERS). ov01_func_021CFD64 / ov01_func_021CFEB8 set
+# up an avatar context with func_02030110, take the VRAM offset reserved on
+# the context's engine and write that halfword to +0x12 (palette). Every part
+# of every avatar is 8bpp with palette 0, so it uses extended slot `slot`.
+# All five callers pass slot 0 (count 4); engines as traced:
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021CA9B4 sub
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021CF09C main
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D354C main
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D4380 sub
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D78F0 sub

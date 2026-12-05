@@ -136,7 +136,25 @@ def ext_loads(mods=None, found=None):
                     j -= 1
                 if path:
                     out.append((m, name, EXT_UPLOAD[c.group(1)], path, off[1], size[1]))
+    # wrappers whose path is built with sprintf: each call site with constant
+    # arguments counts as an upload in the caller
+    cm = None
+    for fn, (fm, path, eng_k, slot_k) in EXT_WRAPPERS.items():
+        if mods and fm not in mods:
+            continue
+        cm = cm or callers()
+        engs = {(x[0], x[1]): x[2] for x in args_at_callers(fn, eng_k, cm, depth=0)}
+        for (m, c), slot in {(x[0], x[1]): x[2] for x in args_at_callers(fn, slot_k, cm, depth=0)}.items():
+            eng = engs.get((m, c))
+            if eng and slot and eng[1] in (1, 2):
+                out.append((m, c, 'ext_obj_main' if eng[1] == 1 else 'ext_obj_sub', path, slot[1] << 9, 0x200))
     return out
+
+# ov01_func_021D0134(engine, slot, count): sprintf("%s/%s", "/Other_scene/shop",
+# "Ava.icl"), heap-load it, upload 0x200 bytes at slot << 9 as the main
+# (engine 1, func_02005CCC) or sub (engine 2, func_02005D94) OBJ extended
+# palette, then reserve VRAM for `count` shop avatars on that engine.
+EXT_WRAPPERS = {'ov01_func_021D0134': ('ov01', '/Other_scene/shop/Ava.icl', 0, 1)}
 
 _parsed = {}
 

@@ -625,7 +625,16 @@ def load_rules(root):
             rules[f[1]] = (f[2], int(f[3], 0), range(lo, hi + 1))
         elif len(f) == 4 and f[0] == 'obj-scene' and f[3] in ('main', 'sub'):
             mod, fn = f[2].split(':')
-            scenes[f[1].lower()].append(((mod, fn), 'obj_' + f[3], 'rule obj-scene (config/asset_rules.txt)'))
+            # a printf-style path (the code builds it with sprintf) names
+            # every file it can produce
+            if "%" in f[1]:
+                import gfxrefs
+                rx = gfxrefs.fmt_regex(f[1])
+                paths = [x for x in gfxrefs.all_files() if rx.match(x)]
+            else:
+                paths = [f[1]]
+            for x in paths:
+                scenes[x.lower()].append(((mod, fn), 'obj_' + f[3], 'rule obj-scene (config/asset_rules.txt)'))
     return rules, scenes
 
 def do_obj(src, out, man, trace):
