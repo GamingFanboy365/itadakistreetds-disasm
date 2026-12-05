@@ -82,7 +82,7 @@ func_02060A1C: @ 0x02060A1C
 	add sl, sp, #0x88
 .L_02060B30:
 	mov r0, sl
-	bl func_02004A3C
+	bl G3X_GetClipMtx
 	cmp r0, #0
 	bne .L_02060B30
 	ldr r0, data_02060D08
@@ -314,7 +314,7 @@ func_02060D24: @ 0x02060D24
 	add r4, sp, #0x88
 .L_02060E3C:
 	mov r0, r4
-	bl func_02004A3C
+	bl G3X_GetClipMtx
 	cmp r0, #0
 	bne .L_02060E3C
 	ldr r0, data_02061070
@@ -699,7 +699,7 @@ func_02061088: @ 0x02061088
 	bne .L_020613D8
 .L_020613A8:
 	mov r0, r7
-	bl func_02004A3C
+	bl G3X_GetClipMtx
 	cmp r0, #0
 	bne .L_020613A8
 	ldr r0, [sp, #0x14]
@@ -709,7 +709,7 @@ func_02061088: @ 0x02061088
 	mov r2, #2
 	add r0, r0, #0x30
 	str r2, [r1]
-	bl func_02004700
+	bl G3_MultMtx33
 .L_020613D8:
 	ldrb r0, [r6, #2]
 	ldr r2, [r7]
@@ -1483,7 +1483,7 @@ func_02061C44: @ 0x02061C44
 	add r4, sp, #0x10
 .L_02061EE4:
 	mov r0, r4
-	bl func_02004A3C
+	bl G3X_GetClipMtx
 	cmp r0, #0
 	bne .L_02061EE4
 	ldr r2, data_02061FC0
@@ -1750,7 +1750,7 @@ func_020621DC: @ 0x020621DC
 	add r4, sp, #0
 .L_02062210:
 	mov r0, r4
-	bl func_02004A3C
+	bl G3X_GetClipMtx
 	cmp r0, #0
 	bne .L_02062210
 	add r0, sp, #0
@@ -5194,7 +5194,7 @@ func_02064FEC: @ 0x02064FEC
 	lsl fp, r1, #0xc
 	mov r0, fp
 	mov r1, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r5, [sb, #0x22]
 	ldr r3, [sb, #0x18]
 	ldrsh r0, [sb, #0x20]
@@ -5213,14 +5213,14 @@ func_02064FEC: @ 0x02064FEC
 	orr r4, r4, r0, lsl #20
 	str r6, [sl]
 	str r4, [sl, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	mov r1, fp
 	rsb r2, r5, #0
 	mul r0, r2, r0
 	asr r0, r0, #0xc
 	str r0, [sl, #4]
 	mov r0, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	sub r0, r5, r4
 	add r1, r7, r6
 	ldr r5, [sb, #0x18]
@@ -5246,7 +5246,7 @@ func_02064FEC: @ 0x02064FEC
 	mul r0, r3, r1
 	add r0, r0, r2, lsl #3
 	str r0, [sl, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	mul r0, r7, r0
 	asr r0, r0, #0xc
 	str r0, [sl, #0x10]
@@ -5263,11 +5263,11 @@ func_020650F4: @ 0x020650F4
 	lsl r7, r1, #0xc
 	mov r0, r7
 	mov r1, r4
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [r5, #0x22]
 	str r0, [r6]
 	str r0, [r6, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r2, [r5, #0x20]
 	mov r1, r7
 	rsb r2, r2, #0
@@ -5275,7 +5275,7 @@ func_020650F4: @ 0x020650F4
 	asr r2, r0, #0xc
 	mov r0, r4
 	str r2, [r6, #4]
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r2, [r5, #0x20]
 	ldrsh r1, [r5, #0x22]
 	ldrh r4, [r5, #0x2c]
@@ -5297,7 +5297,7 @@ func_020650F4: @ 0x020650F4
 	lsl r0, r1, #4
 	add r0, r0, r2, lsl #3
 	str r0, [r6, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r1, [r5, #0x20]
 	mul r0, r1, r0
 	asr r0, r0, #0xc
@@ -5368,7 +5368,7 @@ func_02065274: @ 0x02065274
 	lsl fp, r1, #0xc
 	mov r0, fp
 	mov r1, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r5, [sb, #0x22]
 	ldr r3, [sb, #0x18]
 	ldrsh r0, [sb, #0x20]
@@ -5387,14 +5387,14 @@ func_02065274: @ 0x02065274
 	orr r4, r4, r0, lsl #20
 	str r6, [sl]
 	str r4, [sl, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	mov r1, fp
 	rsb r2, r5, #0
 	mul r0, r2, r0
 	asr r0, r0, #0xc
 	str r0, [sl, #4]
 	mov r0, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	sub r1, r5, r4
 	add r0, r7, r6
 	ldrh r3, [sb, #0x2c]
@@ -5410,7 +5410,7 @@ func_02065274: @ 0x02065274
 	mul r0, r2, r0
 	lsl r0, r0, #3
 	str r0, [sl, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	mul r0, r7, r0
 	asr r0, r0, #0xc
 	str r0, [sl, #0x10]
@@ -5427,11 +5427,11 @@ func_02065354: @ 0x02065354
 	lsl r7, r1, #0xc
 	mov r0, r7
 	mov r1, r4
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [r5, #0x22]
 	str r0, [r6]
 	str r0, [r6, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r2, [r5, #0x20]
 	mov r1, r7
 	rsb r2, r2, #0
@@ -5439,7 +5439,7 @@ func_02065354: @ 0x02065354
 	asr r2, r0, #0xc
 	mov r0, r4
 	str r2, [r6, #4]
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r1, [r5, #0x20]
 	ldrsh r0, [r5, #0x22]
 	ldrh r3, [r5, #0x2c]
@@ -5455,7 +5455,7 @@ func_02065354: @ 0x02065354
 	mul r0, r1, r0
 	lsl r0, r0, #3
 	str r0, [r6, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r1, [r5, #0x20]
 	mul r0, r1, r0
 	asr r0, r0, #0xc
@@ -5952,7 +5952,7 @@ func_02065A90: @ 0x02065A90
 	lsl fp, r1, #0xc
 	mov r0, fp
 	mov r1, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [sb, #0x22]
 	ldr r3, [sb, #0x18]
 	ldrsh r5, [sb, #0x20]
@@ -5971,13 +5971,13 @@ func_02065A90: @ 0x02065A90
 	orr r4, r4, r0, lsl #20
 	str r7, [sl]
 	str r5, [sl, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	mov r1, fp
 	mul r0, r4, r0
 	asr r0, r0, #0xc
 	str r0, [sl, #4]
 	mov r0, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrh r1, [sb, #0x2c]
 	ldrh r0, [sb, #0x2e]
 	ldr r3, [sb, #0x28]
@@ -6002,7 +6002,7 @@ func_02065A90: @ 0x02065A90
 	orr r1, r1, r2, lsl #24
 	add r0, r1, r0, lsl #15
 	str r0, [sl, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	rsb r1, r6, #0
 	mul r0, r1, r0
 	asr r0, r0, #0xc
@@ -6020,18 +6020,18 @@ func_02065B94: @ 0x02065B94
 	lsl r7, r1, #0xc
 	mov r0, r7
 	mov r1, r4
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [r5, #0x22]
 	str r0, [r6]
 	str r0, [r6, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r2, [r5, #0x20]
 	mov r1, r7
 	mul r0, r2, r0
 	asr r2, r0, #0xc
 	mov r0, r4
 	str r2, [r6, #4]
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrh r1, [r5, #0x2e]
 	ldr r0, [r5, #0x28]
 	ldrh r2, [r5, #0x2c]
@@ -6058,7 +6058,7 @@ func_02065B94: @ 0x02065B94
 	orr r0, r0, r3, lsl #24
 	add r0, r0, r1, lsl #15
 	str r0, [r6, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r1, [r5, #0x20]
 	rsb r1, r1, #0
 	mul r0, r1, r0
@@ -6130,7 +6130,7 @@ func_02065D28: @ 0x02065D28
 	lsl fp, r1, #0xc
 	mov r0, fp
 	mov r1, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [sb, #0x22]
 	ldr r3, [sb, #0x18]
 	ldrsh r5, [sb, #0x20]
@@ -6149,13 +6149,13 @@ func_02065D28: @ 0x02065D28
 	orr r4, r4, r0, lsl #20
 	str r7, [sl]
 	str r5, [sl, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	mov r1, fp
 	mul r0, r4, r0
 	asr r0, r0, #0xc
 	str r0, [sl, #4]
 	mov r0, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrh r8, [sb, #0x2c]
 	ldrh r2, [sb, #0x2e]
 	rsb r0, r8, #0
@@ -6176,7 +6176,7 @@ func_02065D28: @ 0x02065D28
 	add r0, r1, r8, lsl #15
 	str r0, [sl, #0x30]
 	str r2, [sl, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	rsb r1, r6, #0
 	mul r0, r1, r0
 	asr r0, r0, #0xc
@@ -6194,18 +6194,18 @@ func_02065E1C: @ 0x02065E1C
 	lsl r7, r1, #0xc
 	mov r0, r7
 	mov r1, r4
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [r5, #0x22]
 	str r0, [r6]
 	str r0, [r6, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r2, [r5, #0x20]
 	mov r1, r7
 	mul r0, r2, r0
 	asr r2, r0, #0xc
 	mov r0, r4
 	str r2, [r6, #4]
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrh r0, [r5, #0x2e]
 	ldrh r1, [r5, #0x2c]
 	ldrsh ip, [r5, #0x22]
@@ -6228,7 +6228,7 @@ func_02065E1C: @ 0x02065E1C
 	orr r1, r1, r2, lsl #24
 	add r0, r1, r0, lsl #15
 	str r0, [r6, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r1, [r5, #0x20]
 	rsb r1, r1, #0
 	mul r0, r1, r0
@@ -6370,7 +6370,7 @@ func_0206608C: @ 0x0206608C
 	lsl fp, r1, #0xc
 	mov r0, fp
 	mov r1, sl
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r3, [r6, #0x22]
 	ldr r0, [r6, #0x18]
 	ldrsh sb, [r6, #0x20]
@@ -6386,7 +6386,7 @@ func_0206608C: @ 0x0206608C
 	lsr r5, r2, #0xc
 	orr r5, r5, r1, lsl #20
 	str r4, [r7, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	smull r2, r1, r8, sb
 	lsr r2, r2, #0xc
 	orr r2, r2, r1, lsl #20
@@ -6395,7 +6395,7 @@ func_0206608C: @ 0x0206608C
 	str r0, [r7, #4]
 	mov r0, sl
 	mov r1, fp
-	bl func_020023E0
+	bl FX_DivAsync
 	ldr lr, [r6, #0x1c]
 	ldrsh r2, [r6, #0x20]
 	ldr r8, [r6, #0x24]
@@ -6440,7 +6440,7 @@ func_0206608C: @ 0x0206608C
 	mul r1, r0, r2
 	lsl r0, r1, #4
 	str r0, [r7, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	rsb r1, r5, #0
 	mul r0, r1, r0
 	asr r0, r0, #0xc
@@ -6458,18 +6458,18 @@ func_020661E0: @ 0x020661E0
 	lsl r7, r1, #0xc
 	mov r0, r7
 	mov r1, r4
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [r5, #0x22]
 	str r0, [r6]
 	str r0, [r6, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r2, [r5, #0x20]
 	mov r1, r7
 	mul r0, r2, r0
 	asr r2, r0, #0xc
 	mov r0, r4
 	str r2, [r6, #4]
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh ip, [r5, #0x20]
 	ldr r1, [r5, #0x28]
 	ldrsh r2, [r5, #0x22]
@@ -6496,7 +6496,7 @@ func_020661E0: @ 0x020661E0
 	mul r1, r0, r1
 	lsl r0, r1, #4
 	str r0, [r6, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r1, [r5, #0x20]
 	rsb r1, r1, #0
 	mul r0, r1, r0
@@ -6572,7 +6572,7 @@ func_02066384: @ 0x02066384
 	lsl fp, r1, #0xc
 	mov r0, fp
 	mov r1, r8
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r3, [sb, #0x22]
 	ldr r0, [sb, #0x18]
 	ldrsh r7, [sb, #0x20]
@@ -6588,7 +6588,7 @@ func_02066384: @ 0x02066384
 	lsr r6, r2, #0xc
 	orr r6, r6, r1, lsl #20
 	str r4, [sl, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	smull r2, r1, r5, r7
 	lsr r2, r2, #0xc
 	orr r2, r2, r1, lsl #20
@@ -6597,7 +6597,7 @@ func_02066384: @ 0x02066384
 	str r0, [sl, #4]
 	mov r0, r8
 	mov r1, fp
-	bl func_020023E0
+	bl FX_DivAsync
 	sub r0, r4, #0x1000
 	ldrh r1, [sb, #0x2c]
 	mul r2, r1, r6
@@ -6608,7 +6608,7 @@ func_02066384: @ 0x02066384
 	mul r0, r1, r0
 	lsl r0, r0, #4
 	str r0, [sl, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	rsb r1, r6, #0
 	mul r0, r1, r0
 	asr r0, r0, #0xc
@@ -6626,18 +6626,18 @@ func_02066450: @ 0x02066450
 	lsl r7, r1, #0xc
 	mov r0, r7
 	mov r1, r4
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrsh r0, [r5, #0x22]
 	str r0, [r6]
 	str r0, [r6, #0x14]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r2, [r5, #0x20]
 	mov r1, r7
 	mul r0, r2, r0
 	asr r2, r0, #0xc
 	mov r0, r4
 	str r2, [r6, #4]
-	bl func_020023E0
+	bl FX_DivAsync
 	ldrh r1, [r5, #0x2c]
 	ldrsh r0, [r5, #0x20]
 	mul r0, r1, r0
@@ -6650,7 +6650,7 @@ func_02066450: @ 0x02066450
 	mul r0, r1, r0
 	lsl r0, r0, #4
 	str r0, [r6, #0x34]
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldrsh r1, [r5, #0x20]
 	rsb r1, r1, #0
 	mul r0, r1, r0

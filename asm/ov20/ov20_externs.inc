@@ -1,7 +1,7 @@
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
-	.set func_020030D0, 0x020030D0
-	.type func_020030D0, %function
+	.set GXS_SetGraphicsMode, 0x020030D0
+	.type GXS_SetGraphicsMode, %function
 	.set func_0200322C, 0x0200322C
 	.type func_0200322C, %function
 	.set func_020034BC, 0x020034BC
@@ -10,10 +10,10 @@
 	.type func_02003C78, %function
 	.set func_02003D20, 0x02003D20
 	.type func_02003D20, %function
-	.set func_02004454, 0x02004454
-	.type func_02004454, %function
-	.set func_02004474, 0x02004474
-	.type func_02004474, %function
+	.set G2S_GetBG0CharPtr, 0x02004454
+	.type G2S_GetBG0CharPtr, %function
+	.set G2_GetBG1CharPtr, 0x02004474
+	.type G2_GetBG1CharPtr, %function
 	.set ext_arm_020045F8, 0x020045F8
 	.type ext_arm_020045F8, %function
 	.set func_020055EC, 0x020055EC

@@ -9754,7 +9754,7 @@ func_0201FECC: @ 0x0201FECC
 	mov r1, r7
 	mov r0, #0xd
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r6, #1
@@ -9766,7 +9766,7 @@ func_0201FECC: @ 0x0201FECC
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	bne .L_0201FEF8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -9871,7 +9871,7 @@ func_02020018: @ 0x02020018
 	addeq sp, sp, #0x10
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, #0x40000
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	ldr r3, data_020201E8
 	mov r2, #1
 	ldrh r5, [r3]
@@ -9973,7 +9973,7 @@ func_02020018: @ 0x02020018
 	mov r0, r4
 	ldrh r1, [r2]
 	strh r5, [r2]
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_020201E0

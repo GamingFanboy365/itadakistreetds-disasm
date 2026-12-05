@@ -1509,8 +1509,8 @@ func_020091F4: @ 0x020091F4
 data_0200920C: @ 0x0200920C
 	.word 0x020CE7C8
 
-	arm_func_start func_02009210
-func_02009210: @ 0x02009210
+	arm_func_start OS_GetTickLo
+OS_GetTickLo: @ 0x02009210
 	ldr r0, data_0200921C
 	ldrh r0, [r0]
 	bx lr
@@ -1659,7 +1659,7 @@ func_02009368: @ 0x02009368
 	strh r2, [r3]
 	bl func_02006508
 	mov r0, #8
-	bl func_02006378
+	bl OS_EnableIrqMask
 	ldr r0, data_02009400
 	mov r1, #0
 	str r1, [r0]
@@ -1700,7 +1700,7 @@ func_02009414: @ 0x02009414
 	mov r2, #0
 	mov r0, #0x10
 	strh r2, [r1]
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r0, data_02009524
 	add r0, r0, #0x3000
 	ldr r1, [r0, #0xff8]
@@ -1977,7 +1977,7 @@ func_0200979C: @ 0x0200979C
 	mov r0, #0x10
 	str r2, [r1]
 	str r2, [r1, #4]
-	bl func_02006330
+	bl OS_DisableIrqMask
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -2022,7 +2022,7 @@ func_020097F4: @ 0x020097F4
 	mov r2, #0xc1
 	mov r0, #0x10
 	strh r2, [r1]
-	bl func_02006378
+	bl OS_EnableIrqMask
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -2056,7 +2056,7 @@ func_02009890: @ 0x02009890
 	strh ip, [r2]
 	str r3, [r1]
 	str r3, [r1, #4]
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r1, data_020098F8
 	mov r2, #0
 	ldr r0, data_020098FC
@@ -2174,9 +2174,9 @@ func_020099B8: @ 0x020099B8
 	mov r0, #3
 	bl func_0200A0B0
 	mov r0, #0x40000
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	mvn r0, #0
-	bl func_020062FC
+	bl OS_SetIrqMask
 	ldr r1, data_02009A34
 	mov r0, #0x10
 	str r4, [r1]
@@ -2201,7 +2201,7 @@ func_02009A38: @ 0x02009A38
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	bne .L_02009A48
 	pop {r4, r5, r6, lr}
@@ -2394,7 +2394,7 @@ func_02009C70: @ 0x02009C70
 	add r4, r2, #0x80
 	mov r6, r0
 	add r5, r4, #0x74
-	bl func_02009210
+	bl OS_GetTickLo
 	orr r0, r0, r7, lsl #16
 	str r0, [r6]
 	ldr r1, data_02009D50
@@ -2474,8 +2474,8 @@ OS_Terminate: @ 0x02009D6C
 	bl func_02009D60
 	b .L_02009D74
 
-	arm_func_start func_02009D80
-func_02009D80: @ 0x02009D80
+	arm_func_start MI_SetWramBank
+MI_SetWramBank: @ 0x02009D80
 	ldr r1, data_02009D8C
 	strb r0, [r1]
 	bx lr
@@ -2878,7 +2878,7 @@ func_0200A204: @ 0x0200A204
 	str r3, [r2]
 	bl func_02006508
 	mov r0, #0x200000
-	bl func_02006378
+	bl OS_EnableIrqMask
 	bl func_0200A2FC
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -2923,7 +2923,7 @@ func_0200A2FC: @ 0x0200A2FC
 	orr r3, r3, r5, lsr #2
 	bl func_01FF84E4
 	mov r0, #0x200000
-	bl func_020062FC
+	bl OS_SetIrqMask
 	pop {r3, r4, r5, pc}
 .L_0200A374:
 	ldr r3, data_0200A3A4
@@ -2933,7 +2933,7 @@ func_0200A2FC: @ 0x0200A2FC
 	orr r3, r3, r5, lsr #2
 	bl func_01FF84E4
 	mov r0, #0x200000
-	bl func_020062FC
+	bl OS_SetIrqMask
 	pop {r3, r4, r5, pc}
 	.global data_0200A398
 data_0200A398: @ 0x0200A398
@@ -2952,7 +2952,7 @@ data_0200A3A4: @ 0x0200A3A4
 func_0200A3A8: @ 0x0200A3A8
 	push {r3, lr}
 	mov r0, #0x200000
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r2, data_0200A400
 	ldr r0, data_0200A404
 	ldr r1, [r2]
@@ -3426,7 +3426,7 @@ data_0200A950: @ 0x0200A950
 func_0200A954: @ 0x0200A954
 	push {r3, lr}
 	mov r0, #3
-	bl func_02009D80
+	bl MI_SetWramBank
 	mov r0, #0
 	bl func_0200A0B0
 	pop {r3, pc}
@@ -4061,7 +4061,7 @@ func_0200B068: @ 0x0200B068
 	mov r0, #7
 	ldr r1, [r1, #8]
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	bge .L_0200B150
 	tst r5, #1
@@ -4087,7 +4087,7 @@ func_0200B068: @ 0x0200B068
 	ldr r1, [r6, #8]
 	mov r0, r8
 	mov r2, r7
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	blt .L_0200B120
 .L_0200B150:
@@ -4309,7 +4309,7 @@ func_0200B3C8: @ 0x0200B3C8
 	mov r0, r5
 	mov r1, r4
 	mov r2, r4
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	blt .L_0200B3D4
 	pop {r3, r4, r5, pc}
@@ -4876,12 +4876,12 @@ func_0200BA7C: @ 0x0200BA7C
 	ldr r1, data_0200BB70
 	mov r0, #0x40000
 	strh r2, [r1]
-	bl func_020062FC
+	bl OS_SetIrqMask
 	ldr r1, data_0200BB74
 	mov r0, #0x40000
 	bl func_02006508
 	mov r0, #0x40000
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r5, #0
 	ldr r3, data_0200BB78
 	mov r1, r5
@@ -4978,8 +4978,8 @@ func_0200BBC8: @ 0x0200BBC8
 data_0200BBE8: @ 0x0200BBE8
 	.word 0x027FFC00
 
-	arm_func_start func_0200BBEC
-func_0200BBEC: @ 0x0200BBEC
+	arm_func_start Ipc_SendFifoWord
+Ipc_SendFifoWord: @ 0x0200BBEC
 	push {r3, lr}
 	ldr ip, [sp]
 	ldr r3, data_0200BC70
@@ -9428,7 +9428,7 @@ func_0200F6F0: @ 0x0200F6F0
 	ldr r1, data_0200F78C
 	mov r0, #6
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movge r0, #1
 	movlt r0, #0
@@ -9498,7 +9498,7 @@ func_0200F794: @ 0x0200F794
 	orr r1, r1, r0
 	mov r0, #6
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movlt r0, #0
 	blt .L_0200F828
@@ -9506,7 +9506,7 @@ func_0200F794: @ 0x0200F794
 	mov r0, #6
 	orr r1, r6, r1
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movlt r0, #0
 	movge r0, #1
@@ -9586,7 +9586,7 @@ func_0200F900: @ 0x0200F900
 	mov r0, #6
 	mov r1, #0x3000000
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movge r0, #1
 	movlt r0, #0

@@ -343,7 +343,7 @@ ov02_func_021E3914: @ 0x021E3914
 	mov r0, #0x100
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r2, ov02_data_021E3990
 	ldr r0, ov02_data_021E398C
 	ldr r1, [r2]
@@ -393,7 +393,7 @@ ov02_func_021E3994: @ 0x021E3994
 	orr r3, r3, #0x500
 	strh r3, [r2, #0xe]
 	bl func_020326B4
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E3C34
 	bl func_020326B4

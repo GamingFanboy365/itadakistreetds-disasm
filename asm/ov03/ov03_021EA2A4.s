@@ -3358,7 +3358,7 @@ ov03_func_021ECC38: @ 0x021ECC38
 	bl ov03_func_021ED030
 	mov r4, r0
 	mov r0, #1
-	bl func_02006330
+	bl OS_DisableIrqMask
 	mov r8, r0
 	cmp r6, #0
 	beq .L_021ECD08
@@ -3439,7 +3439,7 @@ ov03_func_021ECC38: @ 0x021ECC38
 	bl OS_Terminate
 .L_021ECD90:
 	mov r0, r8
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, r4
 	strb r5, [r4, #0xc]
 	add sp, sp, #4
@@ -3651,7 +3651,7 @@ ov03_func_021ED030: @ 0x021ED030
 	mov r6, r0
 	mov r0, #1
 	mov r5, #0
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldrb r2, [r6, #3]
 	ldrb r1, [r6, #2]
 	mov r4, r0
@@ -3667,7 +3667,7 @@ ov03_func_021ED030: @ 0x021ED030
 	ldr r5, [r0, #4]
 .L_021ED078:
 	mov r0, r4
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, r5
 	pop {r4, r5, r6, pc}
 
@@ -3678,7 +3678,7 @@ ov03_func_021ED088: @ 0x021ED088
 	mov r5, r0
 	mov r0, #1
 	mov r4, r1
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldrb r2, [r5, #3]
 	mov r7, r0
 	ldrh r1, [r5]
@@ -3695,7 +3695,7 @@ ov03_func_021ED088: @ 0x021ED088
 	add r1, r5, r1, lsl #2
 	str r4, [r1, #4]
 	strb r6, [r5, #3]
-	bl func_02006378
+	bl OS_EnableIrqMask
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 
@@ -4233,7 +4233,7 @@ ov03_func_021ED740: @ 0x021ED740
 	add r0, r1, r0
 	cmp r4, r0
 	bne .L_021ED794
-	bl func_02004420
+	bl G2_GetBG0CharPtr
 	ldr r2, ov03_data_021ED7CC
 	mov r1, r0
 	ldrh r3, [r2]
@@ -4244,7 +4244,7 @@ ov03_func_021ED740: @ 0x021ED740
 	bl func_0200A4EC
 	b .L_021ED7B8
 .L_021ED794:
-	bl func_02004420
+	bl G2_GetBG0CharPtr
 	ldr r2, ov03_data_021ED7CC
 	mov r1, r0
 	ldrh r3, [r2, #4]
@@ -4395,10 +4395,10 @@ ov03_func_021ED8A8: @ 0x021ED8A8
 	str r1, [r6, #0x2c]
 	cmp r8, #1
 	bne .L_021ED994
-	bl func_020041BC
+	bl G2S_GetBG0ScrPtr
 	b .L_021ED998
 .L_021ED994:
-	bl func_02004188
+	bl G2_GetBG0ScrPtr
 .L_021ED998:
 	mov r3, #0
 	str r3, [sp]
@@ -4940,7 +4940,7 @@ ov03_func_021EE074: @ 0x021EE074
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #1
-	bl func_02006330
+	bl OS_DisableIrqMask
 	cmp r5, #0
 	mov r4, r0
 	addeq sp, sp, #4
@@ -4950,7 +4950,7 @@ ov03_func_021EE074: @ 0x021EE074
 	ldr r0, [r0]
 	bl Heap_Free
 	mov r0, r4
-	bl func_02006378
+	bl OS_EnableIrqMask
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021EE0B8
@@ -4963,7 +4963,7 @@ ov03_func_021EE0BC: @ 0x021EE0BC
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #1
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
@@ -4973,7 +4973,7 @@ ov03_func_021EE0BC: @ 0x021EE0BC
 	ldr r0, [r0]
 	bl Heap_Free
 	mov r0, r4
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, #0
 	str r0, [r5]
 	add sp, sp, #4
@@ -5000,7 +5000,7 @@ ov03_func_021EE130: @ 0x021EE130
 	mov r6, r0
 	mov r0, #1
 	mov r5, r1
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r1, ov03_data_021EE178
 	mov r4, r0
 	ldr r0, [r1]
@@ -5012,7 +5012,7 @@ ov03_func_021EE130: @ 0x021EE130
 	bl OS_Terminate
 .L_021EE168:
 	mov r0, r4
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, r5
 	pop {r4, r5, r6, pc}
 	.global ov03_data_021EE178
@@ -5604,7 +5604,7 @@ ov03_func_021EE8CC: @ 0x021EE8CC
 	ldr r0, ov03_data_021EE90C
 	strh r1, [r2]
 	ldr r0, [r0]
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	ldr r1, ov03_data_021EE910
 	mov r0, #1
 	ldr r1, [r1]
@@ -5630,9 +5630,9 @@ ov03_func_021EE914: @ 0x021EE914
 	ldr r2, [r0]
 	ldr r0, ov03_data_021EE984
 	str r2, [r1]
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	mov r0, #1
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, #1
 	bl func_0200647C
 	ldr r2, ov03_data_021EE988
@@ -5641,7 +5641,7 @@ ov03_func_021EE914: @ 0x021EE914
 	mov r0, #1
 	bl func_02006508
 	mov r0, #1
-	bl func_020062FC
+	bl OS_SetIrqMask
 	ldr r2, ov03_data_021EE990
 	mov r0, #1
 	ldrh r1, [r2]
@@ -5693,14 +5693,14 @@ ov03_func_021EE9B4: @ 0x021EE9B4
 	mov r5, r0
 	mov r0, #1
 	mov r4, r1
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r1, [r5]
 	str r4, [r1, #4]
 	ldr r1, [r5]
 	str r1, [r4]
 	str r5, [r4, #4]
 	str r4, [r5]
-	bl func_02006378
+	bl OS_EnableIrqMask
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
@@ -5709,7 +5709,7 @@ ov03_func_021EE9F0: @ 0x021EE9F0
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #1
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r3, [r4, #4]
 	ldr r2, [r4]
 	mov r1, #0
@@ -5720,7 +5720,7 @@ ov03_func_021EE9F0: @ 0x021EE9F0
 	str r1, [r4, #4]
 	ldr r1, [r4, #4]
 	str r1, [r4]
-	bl func_02006378
+	bl OS_EnableIrqMask
 	pop {r4, pc}
 
 	arm_func_start ov03_func_021EEA30
@@ -5939,7 +5939,7 @@ ov03_func_021EEC70: @ 0x021EEC70
 	asr r8, r1, #2
 	mov r0, #1
 	strh r8, [r4, #0xa]
-	bl func_02006330
+	bl OS_DisableIrqMask
 	mov sb, r0
 	cmp sl, #0
 	beq .L_021EED4C
@@ -6020,7 +6020,7 @@ ov03_func_021EEC70: @ 0x021EEC70
 	ldrh r1, [r4, #8]
 	mov r0, sb
 	str r1, [r5]
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, r4
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global ov03_data_021EEDE8
@@ -6408,7 +6408,7 @@ ov03_func_021EF240: @ 0x021EF240
 	strb r6, [r5, #0x10]
 	mov r0, #1
 	strb r1, [r5, #0x11]
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r1, ov03_data_021EF2C8
 	mov r4, r0
 	ldr r0, [r1]
@@ -6426,7 +6426,7 @@ ov03_func_021EF240: @ 0x021EF240
 	b .L_021EF298
 .L_021EF2B8:
 	mov r0, r4
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, r5
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov03_data_021EF2C8

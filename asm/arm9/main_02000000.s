@@ -893,7 +893,7 @@ func_02000C30: @ 0x02000C30
 	str r0, [r1]
 	bl func_02030FE8
 	mov r0, #1
-	bl func_02006378
+	bl OS_EnableIrqMask
 	ldr r2, data_02000E2C
 	mov r0, #1
 	ldrh r1, [r2]
@@ -1232,7 +1232,7 @@ func_02000FA4: @ 0x02000FA4
 	addeq sp, sp, #0x50
 	subeq r0, r1, #1
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	bl func_02002384
+	bl FX_InvAsync
 	ldr r1, [sl, #8]
 	ldr r2, [sl, #0x1c]
 	ldr fp, [sl, #0x10]
@@ -1279,7 +1279,7 @@ func_02000FA4: @ 0x02000FA4
 	lsr r0, r1, #0xc
 	orr r0, r0, r3, lsl #20
 	str r0, [sp, #0x24]
-	bl func_0200234C
+	bl FX_GetDivResult
 	smull r2, r1, r0, r5
 	lsr r2, r2, #0xc
 	orr r2, r2, r1, lsl #20
@@ -1642,7 +1642,7 @@ func_020015C0: @ 0x020015C0
 	addeq sp, sp, #0x5c
 	subeq r0, r1, #1
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	bl func_02002384
+	bl FX_InvAsync
 	ldr r1, [sl, #8]
 	ldr r2, [sl, #0x1c]
 	ldr fp, [sl, #0x10]
@@ -1689,7 +1689,7 @@ func_020015C0: @ 0x020015C0
 	lsr r0, r1, #0xc
 	orr r0, r0, r3, lsl #20
 	str r0, [sp, #0x24]
-	bl func_0200234C
+	bl FX_GetDivResult
 	smull r2, r1, r0, r5
 	lsr r2, r2, #0xc
 	orr r2, r2, r1, lsl #20
@@ -2441,12 +2441,12 @@ func_02001C80: @ 0x02001C80
 	arm_func_start func_020022E4
 func_020022E4: @ 0x020022E4
 	push {r3, lr}
-	bl func_020023E0
-	bl func_0200234C
+	bl FX_DivAsync
+	bl FX_GetDivResult
 	pop {r3, pc}
 
-	arm_func_start func_020022F4
-func_020022F4: @ 0x020022F4
+	arm_func_start FX_Sqrt
+FX_Sqrt: @ 0x020022F4
 	push {r3, lr}
 	cmp r0, #0
 	movle r0, #0
@@ -2457,14 +2457,14 @@ func_020022F4: @ 0x020022F4
 	mov r1, #0
 	str r1, [r2, #8]
 	str r0, [r2, #0xc]
-	bl func_020023B4
+	bl FX_GetSqrtResult
 	pop {r3, pc}
 	.global data_02002324
 data_02002324: @ 0x02002324
 	.word 0x040002B0
 
-	arm_func_start func_02002328
-func_02002328: @ 0x02002328
+	arm_func_start FX_GetDivResultFx64c
+FX_GetDivResultFx64c: @ 0x02002328
 	ldr r1, data_02002344
 .L_0200232C:
 	ldrh r0, [r1]
@@ -2480,8 +2480,8 @@ data_02002344: @ 0x02002344
 data_02002348: @ 0x02002348
 	.word 0x040002A0
 
-	arm_func_start func_0200234C
-func_0200234C: @ 0x0200234C
+	arm_func_start FX_GetDivResult
+FX_GetDivResult: @ 0x0200234C
 	ldr r1, data_0200237C
 .L_02002350:
 	ldrh r0, [r1]
@@ -2502,8 +2502,8 @@ data_0200237C: @ 0x0200237C
 data_02002380: @ 0x02002380
 	.word 0x040002A0
 
-	arm_func_start func_02002384
-func_02002384: @ 0x02002384
+	arm_func_start FX_InvAsync
+FX_InvAsync: @ 0x02002384
 	ldr r2, data_020023B0
 	mov r1, #1
 	strh r1, [r2]
@@ -2519,8 +2519,8 @@ func_02002384: @ 0x02002384
 data_020023B0: @ 0x020023B0
 	.word 0x04000280
 
-	arm_func_start func_020023B4
-func_020023B4: @ 0x020023B4
+	arm_func_start FX_GetSqrtResult
+FX_GetSqrtResult: @ 0x020023B4
 	ldr r1, data_020023D8
 .L_020023B8:
 	ldrh r0, [r1]
@@ -2538,8 +2538,8 @@ data_020023D8: @ 0x020023D8
 data_020023DC: @ 0x020023DC
 	.word 0x040002B4
 
-	arm_func_start func_020023E0
-func_020023E0: @ 0x020023E0
+	arm_func_start FX_DivAsync
+FX_DivAsync: @ 0x020023E0
 	ldr r3, data_02002404
 	mov r2, #1
 	strh r2, [r3]
@@ -3369,7 +3369,7 @@ func_02002E3C: @ 0x02002E3C
 	ldrh r0, [r2]
 	orr r0, r0, #1
 	strh r0, [r2]
-	bl func_02003114
+	bl Vram_ResetAllBanks
 	ldr r5, data_02002F6C
 	ldrh r0, [r5, #2]
 	cmp r0, #0
@@ -3572,8 +3572,8 @@ data_020030C8: @ 0x020030C8
 data_020030CC: @ 0x020030CC
 	.word 0xFFF0FFF0
 
-	arm_func_start func_020030D0
-func_020030D0: @ 0x020030D0
+	arm_func_start GXS_SetGraphicsMode
+GXS_SetGraphicsMode: @ 0x020030D0
 	ldr r2, data_020030E8
 	ldr r1, [r2]
 	bic r1, r1, #7
@@ -3597,8 +3597,8 @@ func_020030EC: @ 0x020030EC
 	strhle r1, [r0]
 	bx lr
 
-	arm_func_start func_02003114
-func_02003114: @ 0x02003114
+	arm_func_start Vram_ResetAllBanks
+Vram_ResetAllBanks: @ 0x02003114
 	ldr r0, data_0200316C
 	mov r2, #0
 	strh r2, [r0]
@@ -3628,8 +3628,8 @@ data_0200316C: @ 0x0200316C
 data_02003170: @ 0x02003170
 	.word 0x04000240
 
-	arm_func_start func_02003174
-func_02003174: @ 0x02003174
+	arm_func_start Vram_MapBanksToLcdc
+Vram_MapBanksToLcdc: @ 0x02003174
 	tst r0, #1
 	ldrne r1, data_02003208
 	movne r2, #0x80
@@ -3911,7 +3911,7 @@ func_0200322C: @ 0x0200322C
 .L_0200348C:
 	ldr r0, data_0200349C
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_0200349C
 data_0200349C: @ 0x0200349C
@@ -4035,7 +4035,7 @@ func_020034BC: @ 0x020034BC
 .L_020035E4:
 	ldr r0, data_020035F4
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_020035F4
 data_020035F4: @ 0x020035F4
@@ -4126,7 +4126,7 @@ func_0200360C: @ 0x0200360C
 .L_020036F0:
 	ldr r0, data_02003700
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003700
 data_02003700: @ 0x02003700
@@ -4182,7 +4182,7 @@ func_0200370C: @ 0x0200370C
 .L_0200379C:
 	ldr r0, data_020037AC
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_020037AC
 data_020037AC: @ 0x020037AC
@@ -4339,7 +4339,7 @@ func_020037B8: @ 0x020037B8
 .L_02003964:
 	ldr r0, data_02003974
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003974
 data_02003974: @ 0x02003974
@@ -4427,7 +4427,7 @@ func_02003990: @ 0x02003990
 .L_02003A58:
 	ldr r0, data_02003A68
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003A68
 data_02003A68: @ 0x02003A68
@@ -4535,7 +4535,7 @@ func_02003A78: @ 0x02003A78
 .L_02003B84:
 	ldr r0, data_02003B94
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003B94
 data_02003B94: @ 0x02003B94
@@ -4600,7 +4600,7 @@ func_02003BAC: @ 0x02003BAC
 .L_02003C3C:
 	ldr r0, data_02003C4C
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003C4C
 data_02003C4C: @ 0x02003C4C
@@ -4625,7 +4625,7 @@ data_02003C70: @ 0x02003C70
 	.word 0x020CE3E4
 	.global data_02003C74
 data_02003C74: @ 0x02003C74
-	.word func_02003174
+	.word Vram_MapBanksToLcdc
 
 	arm_func_start func_02003C78
 func_02003C78: @ 0x02003C78
@@ -4670,7 +4670,7 @@ func_02003C78: @ 0x02003C78
 .L_02003D00:
 	ldr r0, data_02003D10
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003D10
 data_02003D10: @ 0x02003D10
@@ -4712,7 +4712,7 @@ func_02003D20: @ 0x02003D20
 .L_02003D74:
 	ldr r0, data_02003D84
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003D84
 data_02003D84: @ 0x02003D84
@@ -4755,7 +4755,7 @@ func_02003D90: @ 0x02003D90
 .L_02003DF4:
 	ldr r0, data_02003E04
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003E04
 data_02003E04: @ 0x02003E04
@@ -4798,7 +4798,7 @@ func_02003E10: @ 0x02003E10
 .L_02003E74:
 	ldr r0, data_02003E84
 	ldrh r0, [r0]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	pop {r3, pc}
 	.global data_02003E84
 data_02003E84: @ 0x02003E84
@@ -4821,7 +4821,7 @@ func_02003E90: @ 0x02003E90
 	mov r0, r4
 	orr r2, r2, r4
 	strh r2, [r1]
-	bl func_02003174
+	bl Vram_MapBanksToLcdc
 	mov r0, r4
 	pop {r4, pc}
 	.global data_02003EC0
@@ -5153,8 +5153,8 @@ data_02004180: @ 0x02004180
 data_02004184: @ 0x02004184
 	.word 0x020CE3FC
 
-	arm_func_start func_02004188
-func_02004188: @ 0x02004188
+	arm_func_start G2_GetBG0ScrPtr
+G2_GetBG0ScrPtr: @ 0x02004188
 	ldr r1, data_020041B8
 	mov r0, #0x4000000
 	ldrh r1, [r1]
@@ -5171,8 +5171,8 @@ func_02004188: @ 0x02004188
 data_020041B8: @ 0x020041B8
 	.word 0x04000008
 
-	arm_func_start func_020041BC
-func_020041BC: @ 0x020041BC
+	arm_func_start G2S_GetBG0ScrPtr
+G2S_GetBG0ScrPtr: @ 0x020041BC
 	ldr r0, data_020041D8
 	ldrh r0, [r0]
 	and r0, r0, #0x1f00
@@ -5184,8 +5184,8 @@ func_020041BC: @ 0x020041BC
 data_020041D8: @ 0x020041D8
 	.word 0x04001008
 
-	arm_func_start func_020041DC
-func_020041DC: @ 0x020041DC
+	arm_func_start G2_GetBG1ScrPtr
+G2_GetBG1ScrPtr: @ 0x020041DC
 	ldr r1, data_0200420C
 	mov r0, #0x4000000
 	ldrh r1, [r1]
@@ -5202,8 +5202,8 @@ func_020041DC: @ 0x020041DC
 data_0200420C: @ 0x0200420C
 	.word 0x0400000A
 
-	arm_func_start func_02004210
-func_02004210: @ 0x02004210
+	arm_func_start G2S_GetBG1ScrPtr
+G2S_GetBG1ScrPtr: @ 0x02004210
 	ldr r0, data_0200422C
 	ldrh r0, [r0]
 	and r0, r0, #0x1f00
@@ -5403,8 +5403,8 @@ func_020043AC: @ 0x020043AC
 data_0200441C: @ 0x0200441C
 	.word 0x04001000
 
-	arm_func_start func_02004420
-func_02004420: @ 0x02004420
+	arm_func_start G2_GetBG0CharPtr
+G2_GetBG0CharPtr: @ 0x02004420
 	ldr r1, data_02004450
 	mov r0, #0x4000000
 	ldrh r1, [r1]
@@ -5421,8 +5421,8 @@ func_02004420: @ 0x02004420
 data_02004450: @ 0x02004450
 	.word 0x04000008
 
-	arm_func_start func_02004454
-func_02004454: @ 0x02004454
+	arm_func_start G2S_GetBG0CharPtr
+G2S_GetBG0CharPtr: @ 0x02004454
 	ldr r0, data_02004470
 	ldrh r0, [r0]
 	and r0, r0, #0x3c
@@ -5434,8 +5434,8 @@ func_02004454: @ 0x02004454
 data_02004470: @ 0x02004470
 	.word 0x04001008
 
-	arm_func_start func_02004474
-func_02004474: @ 0x02004474
+	arm_func_start G2_GetBG1CharPtr
+G2_GetBG1CharPtr: @ 0x02004474
 	ldr r1, data_020044A4
 	mov r0, #0x4000000
 	ldrh r1, [r1]
@@ -5452,8 +5452,8 @@ func_02004474: @ 0x02004474
 data_020044A4: @ 0x020044A4
 	.word 0x0400000A
 
-	arm_func_start func_020044A8
-func_020044A8: @ 0x020044A8
+	arm_func_start G2S_GetBG1CharPtr
+G2S_GetBG1CharPtr: @ 0x020044A8
 	ldr r0, data_020044C4
 	ldrh r0, [r0]
 	and r0, r0, #0x3c
@@ -5635,8 +5635,8 @@ data_020046F8: @ 0x020046F8
 data_020046FC: @ 0x020046FC
 	.word func_02006104
 
-	arm_func_start func_02004700
-func_02004700: @ 0x02004700
+	arm_func_start G3_MultMtx33
+G3_MultMtx33: @ 0x02004700
 	ldr r1, data_02004714
 	mov r2, #0x1a
 	ldr ip, data_02004718
@@ -5909,8 +5909,8 @@ data_020049E0: @ 0x020049E0
 	.word 0x04000060
 	.word 0x0000CF7F
 
-	arm_func_start func_02004A3C
-func_02004A3C: @ 0x02004A3C
+	arm_func_start G3X_GetClipMtx
+G3X_GetClipMtx: @ 0x02004A3C
 	push {r3, lr}
 	ldr r2, data_02004A68
 	mov r1, r0
@@ -6148,7 +6148,7 @@ func_02004C9C: @ 0x02004C9C
 	str r1, [r6, #0x34]
 	str r1, [r6, #0x3c]
 .L_02004D40:
-	bl func_0200234C
+	bl FX_GetDivResult
 	ldr r2, [sp, #0x20]
 	ldr r1, [sp, #0x28]
 	ldr r3, data_02004E68
@@ -6176,7 +6176,7 @@ func_02004C9C: @ 0x02004C9C
 	cmp r6, #0
 	strne r0, [r6]
 	strne r4, [r6, #0x14]
-	bl func_02002328
+	bl FX_GetDivResultFx64c
 	cmp r7, #0x1000
 	beq .L_02004DDC
 	asr r2, r7, #0x1f
@@ -6243,7 +6243,7 @@ func_02004E6C: @ 0x02004E6C
 	str r1, [sp, #4]
 	ldr sl, [sp, #0x48]
 	ldr r8, [sp, #0x50]
-	bl func_02002384
+	bl FX_InvAsync
 	cmp sb, #0
 	beq .L_02004EB8
 	ldr r0, data_02005128
@@ -6265,7 +6265,7 @@ func_02004E6C: @ 0x02004E6C
 	str r0, [r8, #0x2c]
 	str sl, [r8, #0x3c]
 .L_02004EEC:
-	bl func_02002328
+	bl FX_GetDivResultFx64c
 	mov r4, r0
 	mov fp, r1
 	ldr r5, data_0200512C
@@ -6305,7 +6305,7 @@ func_02004E6C: @ 0x02004E6C
 .L_02004F7C:
 	cmp r8, #0
 	strne r1, [r8]
-	bl func_02002328
+	bl FX_GetDivResultFx64c
 	mov r5, r0
 	mov r7, r1
 	mov r3, #0
@@ -6345,7 +6345,7 @@ func_02004E6C: @ 0x02004E6C
 .L_02005014:
 	cmp r8, #0
 	strne r1, [r8, #0x14]
-	bl func_02002328
+	bl FX_GetDivResultFx64c
 	cmp sl, #0x1000
 	beq .L_02005058
 	umull ip, lr, r0, sl
@@ -6794,7 +6794,7 @@ func_020055EC: @ 0x020055EC
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004188
+	bl G2_GetBG0ScrPtr
 	ldr r1, data_02005648
 	mov ip, r0
 	ldr r0, [r1]
@@ -6824,7 +6824,7 @@ func_0200564C: @ 0x0200564C
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_020041BC
+	bl G2S_GetBG0ScrPtr
 	ldr r1, data_020056A8
 	mov ip, r0
 	ldr r0, [r1]
@@ -6854,7 +6854,7 @@ func_020056AC: @ 0x020056AC
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_020041DC
+	bl G2_GetBG1ScrPtr
 	ldr r1, data_02005708
 	mov ip, r0
 	ldr r0, [r1]
@@ -6884,7 +6884,7 @@ func_0200570C: @ 0x0200570C
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004210
+	bl G2S_GetBG1ScrPtr
 	ldr r1, data_02005768
 	mov ip, r0
 	ldr r0, [r1]
@@ -7034,7 +7034,7 @@ func_020058EC: @ 0x020058EC
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004420
+	bl G2_GetBG0CharPtr
 	ldr r1, data_02005948
 	mov ip, r0
 	ldr r0, [r1]
@@ -7064,7 +7064,7 @@ func_0200594C: @ 0x0200594C
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	ldr r1, data_020059A8
 	mov ip, r0
 	ldr r0, [r1]
@@ -7094,7 +7094,7 @@ func_020059AC: @ 0x020059AC
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	ldr r1, data_02005A08
 	mov ip, r0
 	ldr r0, [r1]
@@ -7124,7 +7124,7 @@ func_02005A0C: @ 0x02005A0C
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	ldr r1, data_02005A68
 	mov ip, r0
 	ldr r0, [r1]
@@ -7873,7 +7873,7 @@ func_02006228: @ 0x02006228
 	popne {r4, r5, lr}
 	bxne lr
 	mov r0, r5
-	bl func_02006330
+	bl OS_DisableIrqMask
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -7921,8 +7921,8 @@ data_020062F4: @ 0x020062F4
 data_020062F8: @ 0x020062F8
 	.word 0x00000800
 
-	arm_func_start func_020062FC
-func_020062FC: @ 0x020062FC
+	arm_func_start OS_SetIrqMask
+OS_SetIrqMask: @ 0x020062FC
 	ldr ip, data_02006328
 	mov r1, #0
 	ldrh r3, [ip]
@@ -7941,8 +7941,8 @@ data_02006328: @ 0x02006328
 data_0200632C: @ 0x0200632C
 	.word 0x04000214
 
-	arm_func_start func_02006330
-func_02006330: @ 0x02006330
+	arm_func_start OS_DisableIrqMask
+OS_DisableIrqMask: @ 0x02006330
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr lr, data_02006370
@@ -7966,8 +7966,8 @@ data_02006370: @ 0x02006370
 data_02006374: @ 0x02006374
 	.word 0x04000210
 
-	arm_func_start func_02006378
-func_02006378: @ 0x02006378
+	arm_func_start OS_EnableIrqMask
+OS_EnableIrqMask: @ 0x02006378
 	ldr ip, data_020063A8
 	mov r1, #0
 	ldrh r3, [ip]
@@ -7987,8 +7987,8 @@ data_020063A8: @ 0x020063A8
 data_020063AC: @ 0x020063AC
 	.word 0x04000210
 
-	arm_func_start func_020063B0
-func_020063B0: @ 0x020063B0
+	arm_func_start OS_ResetRequestIrqMask
+OS_ResetRequestIrqMask: @ 0x020063B0
 	ldr ip, data_020063DC
 	mov r1, #0
 	ldrh r3, [ip]
@@ -8019,7 +8019,7 @@ func_020063E4: @ 0x020063E4
 	ldr r3, data_02006428
 	str r1, [ip, r4]
 	str r2, [r3, r4]
-	bl func_02006378
+	bl OS_EnableIrqMask
 	ldr r0, data_0200642C
 	mov r1, #1
 	str r1, [r0, r4]
@@ -8047,7 +8047,7 @@ func_02006430: @ 0x02006430
 	ldr r3, data_02006474
 	str r1, [ip, r6]
 	str r2, [r3, r6]
-	bl func_02006378
+	bl OS_EnableIrqMask
 	and r1, r0, r5, lsl r4
 	ldr r0, data_02006478
 	str r1, [r0, r6]

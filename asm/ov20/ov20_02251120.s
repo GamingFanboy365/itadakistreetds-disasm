@@ -136,7 +136,7 @@ ov20_func_022511DC: @ 0x022511DC
 	mov r0, #8
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr ip, ov20_data_022519BC
 	ldr r0, ov20_data_022519B8
 	ldr r1, [ip]
@@ -292,11 +292,11 @@ ov20_func_022511DC: @ 0x022511DC
 	ldr r0, ov20_data_022519E4
 	bl func_020326B4
 .L_02251510:
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov20_data_022519E8
 	bl func_020326B4
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov20_data_022519EC
 	bl func_020326B4

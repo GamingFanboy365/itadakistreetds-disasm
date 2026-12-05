@@ -12,8 +12,8 @@
 	.type func_02003020, %function
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
-	.set func_020030D0, 0x020030D0
-	.type func_020030D0, %function
+	.set GXS_SetGraphicsMode, 0x020030D0
+	.type GXS_SetGraphicsMode, %function
 	.set func_020030EC, 0x020030EC
 	.type func_020030EC, %function
 	.set func_0200322C, 0x0200322C
@@ -68,12 +68,12 @@
 	.type func_02004138, %function
 	.set func_02004160, 0x02004160
 	.type func_02004160, %function
-	.set func_02004188, 0x02004188
-	.type func_02004188, %function
-	.set func_020041BC, 0x020041BC
-	.type func_020041BC, %function
-	.set func_02004420, 0x02004420
-	.type func_02004420, %function
+	.set G2_GetBG0ScrPtr, 0x02004188
+	.type G2_GetBG0ScrPtr, %function
+	.set G2S_GetBG0ScrPtr, 0x020041BC
+	.type G2S_GetBG0ScrPtr, %function
+	.set G2_GetBG0CharPtr, 0x02004420
+	.type G2_GetBG0CharPtr, %function
 	.set ext_arm_02004614, 0x02004614
 	.type ext_arm_02004614, %function
 	.set ext_arm_02004684, 0x02004684
@@ -94,14 +94,14 @@
 	.type func_020058EC, %function
 	.set func_0200594C, 0x0200594C
 	.type func_0200594C, %function
-	.set func_020062FC, 0x020062FC
-	.type func_020062FC, %function
-	.set func_02006330, 0x02006330
-	.type func_02006330, %function
-	.set func_02006378, 0x02006378
-	.type func_02006378, %function
-	.set func_020063B0, 0x020063B0
-	.type func_020063B0, %function
+	.set OS_SetIrqMask, 0x020062FC
+	.type OS_SetIrqMask, %function
+	.set OS_DisableIrqMask, 0x02006330
+	.type OS_DisableIrqMask, %function
+	.set OS_EnableIrqMask, 0x02006378
+	.type OS_EnableIrqMask, %function
+	.set OS_ResetRequestIrqMask, 0x020063B0
+	.type OS_ResetRequestIrqMask, %function
 	.set func_0200647C, 0x0200647C
 	.type func_0200647C, %function
 	.set func_02006508, 0x02006508

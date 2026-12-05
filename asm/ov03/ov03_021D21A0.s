@@ -5162,7 +5162,7 @@ ov03_func_021D6098: @ 0x021D6098
 	mov r0, #0x100
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r1, ov03_data_021D6380
 	ldr r0, [r1]
 	bic r0, r0, #0x1f00

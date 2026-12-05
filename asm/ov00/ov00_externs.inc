@@ -14,8 +14,8 @@
 	.type func_020014B4, %function
 	.set func_020022E4, 0x020022E4
 	.type func_020022E4, %function
-	.set func_020022F4, 0x020022F4
-	.type func_020022F4, %function
+	.set FX_Sqrt, 0x020022F4
+	.type FX_Sqrt, %function
 	.set func_02002480, 0x02002480
 	.type func_02002480, %function
 	.set func_020025A8, 0x020025A8
@@ -30,8 +30,8 @@
 	.type ext_arm_02002F88, %function
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
-	.set func_020030D0, 0x020030D0
-	.type func_020030D0, %function
+	.set GXS_SetGraphicsMode, 0x020030D0
+	.type GXS_SetGraphicsMode, %function
 	.set func_0200322C, 0x0200322C
 	.type func_0200322C, %function
 	.set func_020034BC, 0x020034BC
@@ -92,10 +92,10 @@
 	.type func_020059AC, %function
 	.set func_02005A6C, 0x02005A6C
 	.type func_02005A6C, %function
-	.set func_02006330, 0x02006330
-	.type func_02006330, %function
-	.set func_02006378, 0x02006378
-	.type func_02006378, %function
+	.set OS_DisableIrqMask, 0x02006330
+	.type OS_DisableIrqMask, %function
+	.set OS_EnableIrqMask, 0x02006378
+	.type OS_EnableIrqMask, %function
 	.set func_0200647C, 0x0200647C
 	.type func_0200647C, %function
 	.set func_02006508, 0x02006508
@@ -120,8 +120,8 @@
 	.type DC_FlushRange, %function
 	.set func_020087D8, 0x020087D8
 	.type func_020087D8, %function
-	.set func_02009210, 0x02009210
-	.type func_02009210, %function
+	.set OS_GetTickLo, 0x02009210
+	.type OS_GetTickLo, %function
 	.set func_02009990, 0x02009990
 	.type func_02009990, %function
 	.set func_02009D90, 0x02009D90

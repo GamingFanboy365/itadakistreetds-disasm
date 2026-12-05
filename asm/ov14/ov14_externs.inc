@@ -1,7 +1,7 @@
 	.set func_020022E4, 0x020022E4
 	.type func_020022E4, %function
-	.set func_020022F4, 0x020022F4
-	.type func_020022F4, %function
+	.set FX_Sqrt, 0x020022F4
+	.type FX_Sqrt, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
 	.set MemCopy32, 0x0200A534

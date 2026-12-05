@@ -317,7 +317,7 @@ ov21_func_022514B4: @ 0x022514B4
 	mov r0, #8
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r3, ov21_data_022516FC
 	ldr r0, ov21_data_022516F8
 	ldr r1, [r3]
@@ -460,7 +460,7 @@ ov21_func_02251708: @ 0x02251708
 	ldr r1, ov21_data_02251970
 	bl func_020326B4
 .L_0225173C:
-	bl func_02004420
+	bl G2_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov21_data_02251974
 	bl func_020326B4
@@ -469,7 +469,7 @@ ov21_func_02251708: @ 0x02251708
 	ldr r0, [r0, #0x128]
 	cmp r0, #0
 	bne .L_02251770
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov21_data_02251978
 	bl func_020326B4

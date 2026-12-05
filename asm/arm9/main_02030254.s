@@ -3855,7 +3855,7 @@ func_02033038: @ 0x02033038
 	orr r3, r3, r2, lsl #20
 	orr r1, r1, r0, lsl #20
 	add r0, r3, r1
-	bl func_020022F4
+	bl FX_Sqrt
 	pop {r3, pc}
 
 	arm_func_start func_02033078
@@ -3929,7 +3929,7 @@ func_02033140: @ 0x02033140
 	ldr r2, [sp, #8]
 	add r0, r0, r1, lsl #12
 	add r4, r2, r0
-	bl func_02009210
+	bl OS_GetTickLo
 	mla r0, r4, r0, r4
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
@@ -4160,9 +4160,9 @@ func_02033404: @ 0x02033404
 	strh r2, [r3]
 	bl func_02006508
 	mov r0, #6
-	bl func_02006330
+	bl OS_DisableIrqMask
 	mov r0, #6
-	bl func_020062FC
+	bl OS_SetIrqMask
 	bl func_02003020
 	ldr r1, data_020336B4
 	ldr r0, [r1]
@@ -4201,7 +4201,7 @@ func_02033404: @ 0x02033404
 	strh r2, [r1]
 	bl func_02003C78
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r3, data_020336B4
 	mov r1, #0
 	ldr r2, [r3]
@@ -4577,7 +4577,7 @@ func_02033980: @ 0x02033980
 	mov r1, #0x5000000
 	mov r8, #0
 	bl func_020326B4
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, data_02034020
 	bl func_020326B4
@@ -4599,7 +4599,7 @@ func_02033980: @ 0x02033980
 	ldr r1, data_02034038
 	ldr r0, data_0203403C
 	bl func_020326B4
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, data_02034040
 	bl func_020326B4
@@ -8492,7 +8492,7 @@ func_02036384: @ 0x02036384
 	add r1, r5, #0x6000
 	add r0, r0, #0x3c
 	str r1, [r2, #0x28]
-	bl func_02004700
+	bl G3_MultMtx33
 	ldr r3, data_02036F18
 	mov r0, #0x400000
 	str r0, [r3]
@@ -8560,7 +8560,7 @@ func_02036384: @ 0x02036384
 	sub r1, r5, #0x800
 	add r0, r0, #0x3c
 	str r1, [r2, #0x28]
-	bl func_02004700
+	bl G3_MultMtx33
 	ldr r3, data_02036F18
 	mov r0, #0x400000
 	str r0, [r3]
@@ -8631,7 +8631,7 @@ func_02036384: @ 0x02036384
 	ldr r0, [sp, #4]
 	str r5, [r1, #0x2c]
 	add r0, r0, #0x3c
-	bl func_02004700
+	bl G3_MultMtx33
 	ldr r3, data_02036F18
 	mov r0, #0x400000
 	str r0, [r3]
@@ -9230,7 +9230,7 @@ func_02037508: @ 0x02037508
 	add r0, r1, #0x3c
 	mov r5, r3
 	str r2, [r6]
-	bl func_02004700
+	bl G3_MultMtx33
 	ldr r3, data_020377C8
 	mov r0, #0x400000
 	str r0, [r3]
@@ -9477,7 +9477,7 @@ func_020377F0: @ 0x020377F0
 	lsl r1, r1, #0xa
 	add r0, r0, #0x3c
 	str r1, [r3]
-	bl func_02004700
+	bl G3_MultMtx33
 	ldr r1, data_020379FC
 	mov r0, #0x400000
 	str r0, [r1]
@@ -9640,7 +9640,7 @@ func_02037A0C: @ 0x02037A0C
 	rsb r1, r1, r2, lsl #10
 	add r0, r0, #0x3c
 	str r1, [r3, #0x2c]
-	bl func_02004700
+	bl G3_MultMtx33
 	ldr r1, data_02037B64
 	mov r2, #0x400000
 	str r2, [r1]

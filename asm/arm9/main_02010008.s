@@ -226,10 +226,10 @@ func_02010264: @ 0x02010264
 	bl OS_DisableInterrupts
 	str r0, [sp]
 	ldr r0, data_02010488
-	bl func_02006330
+	bl OS_DisableIrqMask
 	str r0, [sp, #4]
 	mov r0, #0x40000
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	ldr r0, [sp]
 	bl OS_RestoreInterrupts
 	ldr r2, data_02010484
@@ -340,7 +340,7 @@ func_02010264: @ 0x02010264
 .L_0201043C:
 	bl OS_DisableInterrupts
 	ldr r0, [sp, #4]
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	ldr r0, [sp]
 	bl OS_RestoreInterrupts
 	ldr r1, data_02010484
@@ -394,7 +394,7 @@ func_020104A4: @ 0x020104A4
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	bne .L_020104B4
 	pop {r4, r5, r6, lr}
@@ -1738,7 +1738,7 @@ func_02011518: @ 0x02011518
 	and r1, r0, #0x7f00
 	mov r0, #5
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movge r0, #1
 	movlt r0, #0
@@ -2867,9 +2867,9 @@ func_020122A0: @ 0x020122A0
 	cmp r0, #0
 	bne .L_02012364
 	mov r0, #0x80000
-	bl func_02006330
+	bl OS_DisableIrqMask
 	mov r0, #0x80000
-	bl func_020062FC
+	bl OS_SetIrqMask
 	ldr r4, data_0201236C
 	bl func_020125BC
 	bl func_02012B10
@@ -2990,9 +2990,9 @@ func_02012370: @ 0x02012370
 	mov r0, #0x80000
 	bl func_02006508
 	mov r0, #0x80000
-	bl func_020062FC
+	bl OS_SetIrqMask
 	mov r0, #0x80000
-	bl func_02006378
+	bl OS_EnableIrqMask
 	mov r0, r6
 	bl OS_RestoreInterrupts
 	bl func_0201224C
@@ -3396,7 +3396,7 @@ func_020128B0: @ 0x020128B0
 	mov r0, r7
 	mov r1, sb
 	mov r2, r6
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	blt .L_02012958
 	cmp sb, #0
@@ -3406,7 +3406,7 @@ func_020128B0: @ 0x020128B0
 	mov r0, r5
 	mov r1, r8
 	mov r2, r4
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	blt .L_0201297C
 .L_02012994:
@@ -3581,7 +3581,7 @@ func_02012B70: @ 0x02012B70
 	mov r1, r7
 	mov r0, #0xe
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r5, #0xe
@@ -3592,7 +3592,7 @@ func_02012B70: @ 0x02012B70
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	bne .L_02012B9C
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3862,7 +3862,7 @@ func_02012EB0: @ 0x02012EB0
 	mov r1, r4
 	mov r0, #0xa
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	mov r5, r0
 	ldr r0, data_02012F58
 	mov r1, r4
@@ -3897,7 +3897,7 @@ func_02012F5C: @ 0x02012F5C
 	mov r1, r5
 	mov r0, #0xa
 	mov r2, #0
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	mov r4, r0
 	ldr r0, data_02012FC8
 	mov r1, r5

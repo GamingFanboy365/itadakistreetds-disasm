@@ -6951,42 +6951,42 @@ func_020970BC: @ 0x020970BC
 	ldr r1, [sp, #8]
 	mov r0, r5
 	mov r2, r6
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x34]
 	blt .L_02097214
 	ldr r2, [sp, #0x38]
 	mov r0, r5
 	mov r1, r7
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x3c]
 	blt .L_02097214
 	ldr r1, [sp, #0x40]
 	ldr r2, [sp, #0x44]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x48]
 	blt .L_02097214
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x4c]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x50]
 	blt .L_02097214
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x54]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x58]
 	blt .L_02097214
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x5c]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x60]
 	movge r8, r4
@@ -6995,7 +6995,7 @@ func_020970BC: @ 0x020970BC
 	ldr r1, data_02097594
 	mov r0, r5
 	mov r2, r6
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movge r8, r4
 	ldrlt r8, [sp, #0x64]
@@ -7004,35 +7004,35 @@ func_020970BC: @ 0x020970BC
 	ldr r1, [sp, #0x18]
 	mov r0, r5
 	mov r2, r6
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x68]
 	blt .L_020973A8
 	ldr r2, [sp, #0x6c]
 	mov r0, r5
 	mov r1, r7
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x70]
 	blt .L_020973A8
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x74]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x78]
 	blt .L_020973A8
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x7c]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x80]
 	blt .L_020973A8
 	ldr r1, [sp, #0x24]
 	ldr r2, [sp, #0x84]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x88]
 	movge r8, r4
@@ -7045,21 +7045,21 @@ func_020970BC: @ 0x020970BC
 	ldr r1, [sp, #0x28]
 	mov r0, r5
 	mov r2, r6
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x8c]
 	blt .L_02097214
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x90]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x94]
 	blt .L_02097214
 	ldr r1, [sp, #0x30]
 	ldr r2, [sp, #0x98]
 	mov r0, r5
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	ldrlt r8, [sp, #0x9c]
 	movge r8, r4
@@ -7068,7 +7068,7 @@ func_020970BC: @ 0x020970BC
 	ldr r1, data_02097598
 	mov r0, r5
 	mov r2, r6
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movge r8, r4
 	ldrlt r8, [sp, #0xa0]
@@ -7077,7 +7077,7 @@ func_020970BC: @ 0x020970BC
 	ldr r1, data_0209759C
 	mov r0, r5
 	mov r2, r6
-	bl func_0200BBEC
+	bl Ipc_SendFifoWord
 	cmp r0, #0
 	movge r8, r4
 	ldrlt r8, [sp, #0xa4]

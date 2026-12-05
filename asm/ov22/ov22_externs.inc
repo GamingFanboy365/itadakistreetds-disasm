@@ -1,7 +1,7 @@
 	.set func_020022E4, 0x020022E4
 	.type func_020022E4, %function
-	.set func_020022F4, 0x020022F4
-	.type func_020022F4, %function
+	.set FX_Sqrt, 0x020022F4
+	.type FX_Sqrt, %function
 	.set func_020029AC, 0x020029AC
 	.type func_020029AC, %function
 	.set func_02002A44, 0x02002A44
@@ -10,8 +10,8 @@
 	.type func_02002AD8, %function
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
-	.set func_020030D0, 0x020030D0
-	.type func_020030D0, %function
+	.set GXS_SetGraphicsMode, 0x020030D0
+	.type GXS_SetGraphicsMode, %function
 	.set func_0200322C, 0x0200322C
 	.type func_0200322C, %function
 	.set func_020034BC, 0x020034BC
@@ -24,12 +24,12 @@
 	.type func_02003D20, %function
 	.set func_02003E10, 0x02003E10
 	.type func_02003E10, %function
-	.set func_02004420, 0x02004420
-	.type func_02004420, %function
-	.set func_02004454, 0x02004454
-	.type func_02004454, %function
-	.set func_02004474, 0x02004474
-	.type func_02004474, %function
+	.set G2_GetBG0CharPtr, 0x02004420
+	.type G2_GetBG0CharPtr, %function
+	.set G2S_GetBG0CharPtr, 0x02004454
+	.type G2S_GetBG0CharPtr, %function
+	.set G2_GetBG1CharPtr, 0x02004474
+	.type G2_GetBG1CharPtr, %function
 	.set ext_arm_020045F8, 0x020045F8
 	.type ext_arm_020045F8, %function
 	.set ext_arm_02004614, 0x02004614

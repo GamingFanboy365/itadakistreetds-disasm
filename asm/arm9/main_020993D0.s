@@ -3556,7 +3556,7 @@ data_0209C130: @ 0x0209C130
 func_0209C134: @ 0x0209C134
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r4, r0
 	mov r0, #0x8000
 	bl Mem_Alloc
@@ -3571,7 +3571,7 @@ func_0209C134: @ 0x0209C134
 func_0209C164: @ 0x0209C164
 	push {r4, lr}
 	mov r4, r0
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, [r4, #0x168]
 	mov r2, #0x8000
@@ -3606,7 +3606,7 @@ func_0209C19C: @ 0x0209C19C
 	ldr r2, [sl, #0x64]
 	mov r1, #0
 	bl func_02005438
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	mov r0, #3
 	mov r2, #0

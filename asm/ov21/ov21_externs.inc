@@ -6,8 +6,8 @@
 	.type func_02002AD8, %function
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
-	.set func_020030D0, 0x020030D0
-	.type func_020030D0, %function
+	.set GXS_SetGraphicsMode, 0x020030D0
+	.type GXS_SetGraphicsMode, %function
 	.set func_0200322C, 0x0200322C
 	.type func_0200322C, %function
 	.set func_020034BC, 0x020034BC
@@ -16,10 +16,10 @@
 	.type func_02003C78, %function
 	.set func_02003D20, 0x02003D20
 	.type func_02003D20, %function
-	.set func_02004420, 0x02004420
-	.type func_02004420, %function
-	.set func_020044A8, 0x020044A8
-	.type func_020044A8, %function
+	.set G2_GetBG0CharPtr, 0x02004420
+	.type G2_GetBG0CharPtr, %function
+	.set G2S_GetBG1CharPtr, 0x020044A8
+	.type G2S_GetBG1CharPtr, %function
 	.set func_020055EC, 0x020055EC
 	.type func_020055EC, %function
 	.set func_0200564C, 0x0200564C

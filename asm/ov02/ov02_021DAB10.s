@@ -44,7 +44,7 @@ ov02_func_021DAB10: @ 0x021DAB10
 	orr r2, r2, #0xe00
 	strh r2, [r3, #0xe]
 	bl func_020326B4
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021DAC80
 	bl func_020326B4
@@ -5562,7 +5562,7 @@ ov02_func_021DF398: @ 0x021DF398
 	mov r0, #0x100
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r2, ov02_data_021DF424
 	ldr r0, ov02_data_021DF420
 	ldr r1, [r2]
@@ -5629,7 +5629,7 @@ ov02_func_021DF428: @ 0x021DF428
 	ldr r0, ov02_data_021DF6C0
 	mov r1, #0x5000000
 	bl func_020326B4
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021DF6C4
 	bl func_020326B4
@@ -7503,7 +7503,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	ldr r0, ov02_data_021E1400
 	mov r1, #0x5000000
 	bl func_020326B4
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1404
 	bl func_020326B4
@@ -7705,7 +7705,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	strh r1, [r4, #0x64]
 	mov r0, #1
 	strh r0, [r4, #0x66]
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1414
 	bl func_020326B4
@@ -7724,7 +7724,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	strh r1, [r4, #0x64]
 	mov r0, #2
 	strh r0, [r4, #0x66]
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1418
 	bl func_020326B4
@@ -7743,7 +7743,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	strh r1, [r4, #0x64]
 	mov r0, #3
 	strh r0, [r4, #0x66]
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E141C
 	bl func_020326B4
@@ -7762,7 +7762,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	strh r1, [r4, #0x64]
 	mov r0, #4
 	strh r0, [r4, #0x66]
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1420
 	bl func_020326B4
@@ -7781,7 +7781,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	strh r1, [r4, #0x64]
 	mov r0, #5
 	strh r0, [r4, #0x66]
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1424
 	bl func_020326B4
@@ -7802,7 +7802,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	ldrheq r0, [r4, #0x64]
 	cmpeq r0, #4
 	bne .L_021E1200
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1428
 	bl func_020326B4
@@ -7813,7 +7813,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	ldrheq r0, [r0, #0x64]
 	cmpeq r0, #7
 	bne .L_021E1228
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E142C
 	bl func_020326B4
@@ -7824,7 +7824,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	ldrheq r0, [r0, #0x64]
 	cmpeq r0, #7
 	bne .L_021E1250
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1430
 	bl func_020326B4
@@ -7835,7 +7835,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	ldrheq r0, [r0, #0x64]
 	cmpeq r0, #6
 	bne .L_021E1278
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1434
 	bl func_020326B4
@@ -7846,7 +7846,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	ldrheq r0, [r0, #0x64]
 	cmpeq r0, #6
 	bne .L_021E129C
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1438
 	bl func_020326B4
@@ -8498,7 +8498,7 @@ ov02_func_021E1A04: @ 0x021E1A04
 	mov r0, #0x100
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r2, ov02_data_021E1A90
 	ldr r0, ov02_data_021E1A8C
 	ldr r1, [r2]
@@ -8579,11 +8579,11 @@ ov02_func_021E1B04: @ 0x021E1B04
 	orr r3, ip, r3
 	strh r3, [r2, #0xa]
 	bl func_020326B4
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1BB0
 	bl func_020326B4
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E1BB4
 	bl func_020326B4
@@ -8979,7 +8979,7 @@ ov02_func_021E1FE0: @ 0x021E1FE0
 	ldr r1, ov02_data_021E20F8
 	add r0, sp, #0x88
 	bl func_02024CD4
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #0x88
 	bl func_020326B4

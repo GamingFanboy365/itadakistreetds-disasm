@@ -103,7 +103,7 @@ ov01_func_021D226C: @ 0x021D226C
 	mov r0, #0x100
 	bl func_02003E10
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_021D22FC
 	ldr r0, ov01_data_021D22F8
 	ldr r1, [r2]
@@ -253,11 +253,11 @@ ov01_func_021D2440: @ 0x021D2440
 	mov r3, #0
 	str ip, [sp]
 	bl ov01_func_021D23F4
-	bl func_02004420
+	bl G2_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
@@ -368,7 +368,7 @@ ov01_func_021D261C: @ 0x021D261C
 	mov r3, r2
 	str ip, [sp]
 	bl ov01_func_021D23F4
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
@@ -5446,7 +5446,7 @@ ov01_func_021D68F0: @ 0x021D68F0
 	mov r0, #0x100
 	bl func_02003E10
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_021D6990
 	ldr r0, ov01_data_021D698C
 	ldr r1, [r2]
@@ -5630,7 +5630,7 @@ ov01_func_021D6B6C: @ 0x021D6B6C
 	mov r3, #0
 	str ip, [sp]
 	bl ov01_func_021D6B20
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
@@ -5641,7 +5641,7 @@ ov01_func_021D6B6C: @ 0x021D6B6C
 	add r1, sp, #4
 	mov r3, r2
 	bl ov01_func_021D6B20
-	bl func_020044A8
+	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
@@ -5746,7 +5746,7 @@ ov01_func_021D6D18: @ 0x021D6D18
 	mov r3, #0
 	str ip, [sp]
 	bl ov01_func_021D6B20
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
@@ -8025,7 +8025,7 @@ ov01_func_021D8BC4: @ 0x021D8BC4
 	mov r0, #0x100
 	bl func_02003E10
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_021D8C64
 	ldr r0, ov01_data_021D8C60
 	ldr r1, [r2]
@@ -8320,7 +8320,7 @@ ov01_func_021D8FCC: @ 0x021D8FCC
 	sub r3, r2, #2
 	str ip, [sp]
 	bl ov01_func_021D9308
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4
@@ -8445,7 +8445,7 @@ ov01_func_021D9174: @ 0x021D9174
 	sub r3, r2, #2
 	str ip, [sp]
 	bl ov01_func_021D9308
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
 	bl func_020326B4

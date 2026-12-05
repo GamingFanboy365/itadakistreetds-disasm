@@ -445,7 +445,7 @@ ov00_func_021FAA3C: @ 0x021FAA3C
 	cmp r0, #0x16
 	bge .L_021FAA68
 	mov r0, #4
-	bl func_02006378
+	bl OS_EnableIrqMask
 	ldr r1, ov00_data_021FAA98
 	ldrh r0, [r1]
 	orr r0, r0, #0x20
@@ -470,7 +470,7 @@ ov00_func_021FAA9C: @ 0x021FAA9C
 	mov r0, #4
 	bic r1, r1, #0x20
 	strh r1, [r2]
-	bl func_02006330
+	bl OS_DisableIrqMask
 	ldr r1, [r4, #0xa4]
 	mov r0, #4
 	bl func_02006508
@@ -1203,7 +1203,7 @@ ov00_func_021FB24C: @ 0x021FB24C
 	orr r2, r2, r1, lsl #20
 	strh r0, [r5, #0x40]
 	add r0, r4, r2
-	bl func_020022F4
+	bl FX_Sqrt
 	str r0, [r5, #0x58]
 	mov r2, #0
 	str r2, [r5, #0x44]

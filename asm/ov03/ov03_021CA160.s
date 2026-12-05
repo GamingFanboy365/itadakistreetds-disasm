@@ -134,7 +134,7 @@ ov03_func_021CA27C: @ 0x021CA27C
 	bl Mem_Free
 .L_021CA2B0:
 	mov r0, r5
-	bl func_020063B0
+	bl OS_ResetRequestIrqMask
 	ldr r3, ov03_data_021CA300
 	mov r2, #1
 	ldrh r0, [r3]

@@ -289,7 +289,7 @@ ov22_func_02251440: @ 0x02251440
 	mov r0, #0x100
 	bl func_02003E10
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r3, ov22_data_022516B0
 	ldr r0, ov22_data_022516AC
 	ldr r1, [r3]
@@ -426,15 +426,15 @@ ov22_data_022516B8: @ 0x022516B8
 ov22_func_022516BC: @ 0x022516BC
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x48
-	bl func_02004420
+	bl G2_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov22_data_02251B48
 	bl func_020326B4
-	bl func_02004474
+	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov22_data_02251B4C
 	bl func_020326B4
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov22_data_02251B50
 	bl func_020326B4
@@ -4267,7 +4267,7 @@ ov22_func_022547D0: @ 0x022547D0
 	orr ip, ip, r3, lsl #20
 	orr r1, r1, r0, lsl #20
 	add r0, ip, r1
-	bl func_020022F4
+	bl FX_Sqrt
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov22_func_02254890
@@ -5311,7 +5311,7 @@ ov22_func_02255570: @ 0x02255570
 	bl func_0202D294
 .L_022555B0:
 	bl func_0202D02C
-	bl func_020022F4
+	bl FX_Sqrt
 	ldr r1, ov22_data_022555F0
 	add r0, r0, #0x800
 	and r0, r0, r1
@@ -5444,7 +5444,7 @@ ov22_func_02255738: @ 0x02255738
 	bl func_0202D294
 .L_02255778:
 	bl func_0202D02C
-	bl func_020022F4
+	bl FX_Sqrt
 	ldr r1, ov22_data_022557B8
 	add r0, r0, #0x800
 	and r0, r0, r1

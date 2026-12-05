@@ -297,7 +297,7 @@ ov14_func_0224EA30: @ 0x0224EA30
 	ldr r0, [r4, #0x170]
 	lsl r0, r0, #1
 	bl func_020022E4
-	bl func_020022F4
+	bl FX_Sqrt
 	add r0, r0, #6
 	add r1, r0, #0x6400
 	str r1, [r4, #0x178]

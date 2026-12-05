@@ -4808,7 +4808,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	str r1, [sp, #0x24]
 	mla r1, r3, r2, r4
 	str r1, [r0]
-	bl func_02009210
+	bl OS_GetTickLo
 	ldr r1, ov00_data_021DE030
 	ldr r1, [r1]
 	add r0, r1, r0
@@ -7902,7 +7902,7 @@ ov00_func_021DFE20: @ 0x021DFE20
 	mov r0, #0x100
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r3, ov00_data_021DFF10
 	ldr r0, ov00_data_021DFF04
 	ldr r2, [r3]

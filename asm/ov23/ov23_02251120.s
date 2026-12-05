@@ -339,7 +339,7 @@ ov23_func_022514E0: @ 0x022514E0
 	mov r0, #8
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r3, ov23_data_022516DC
 	ldr r0, ov23_data_022516D8
 	ldr r1, [r3]
@@ -456,11 +456,11 @@ ov23_func_022516E8: @ 0x022516E8
 	ldr r0, ov23_data_02251844
 	ldr r1, ov23_data_02251848
 	bl func_020326B4
-	bl func_02004420
+	bl G2_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov23_data_0225184C
 	bl func_020326B4
-	bl func_02004454
+	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov23_data_02251850
 	bl func_020326B4

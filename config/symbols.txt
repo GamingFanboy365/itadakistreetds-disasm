@@ -86,3 +86,37 @@ arm9 0205C794 Heap_Free                  # (heap, ptr); block header at ptr-0x10
 # --- local wireless (WH-style helper) --------------------------------------
 arm9 0204CC40 Wireless_SetSysState       # logs "%s -> %s" via a debug callback
 arm9 0204CCA4 Wireless_SetError
+
+# --- SDK: FX divider / square-root (confirmed in NITRO-SDK FX reference) -----
+arm9 020023E0 FX_DivAsync                # DIVCNT=1 (64/32), numer<<32 / denom
+arm9 02002384 FX_InvAsync                # DIVCNT=1, (0x1000<<32) / denom
+arm9 0200234C FX_GetDivResult            # waits on DIVCNT busy, rounds 64-bit quotient to fx32
+arm9 02002328 FX_GetDivResultFx64c       # waits, returns raw 64-bit quotient
+arm9 020022F4 FX_Sqrt                    # x<=0 -> 0; SQRTCNT=1, x<<32, then FX_GetSqrtResult
+arm9 020023B4 FX_GetSqrtResult           # waits on SQRTCNT busy, (result+0x200)>>10
+
+# --- SDK: OS IRQ / tick (confirmed in NITRO-SDK OS reference) ----------------
+arm9 020062FC OS_SetIrqMask              # IE = mask with IME off; returns old IE
+arm9 02006378 OS_EnableIrqMask           # IE |= mask; returns old IE
+arm9 02006330 OS_DisableIrqMask          # IE &= ~mask; returns old IE
+arm9 020063B0 OS_ResetRequestIrqMask     # writes IF; returns old IF
+arm9 02009210 OS_GetTickLo               # reads TM0CNT_L
+
+# --- SDK: GX / G2 / G3 (confirmed in NITRO-SDK GX reference) ------------------
+arm9 02004188 G2_GetBG0ScrPtr            # BG0CNT screen base + DISPCNT screen offset
+arm9 020041DC G2_GetBG1ScrPtr
+arm9 02004420 G2_GetBG0CharPtr           # BG0CNT char base + DISPCNT char offset
+arm9 02004474 G2_GetBG1CharPtr
+arm9 020041BC G2S_GetBG0ScrPtr           # sub engine (0x06200000)
+arm9 02004210 G2S_GetBG1ScrPtr
+arm9 02004454 G2S_GetBG0CharPtr
+arm9 020044A8 G2S_GetBG1CharPtr
+arm9 020030D0 GXS_SetGraphicsMode        # DB_DISPCNT bits 0-2
+arm9 02004700 G3_MultMtx33               # GXFIFO <- 0x1A (MTX_MULT_3x3), then 9 words
+arm9 02004A3C G3X_GetClipMtx             # GXSTAT busy -> -1, else copy CLIPMTX_RESULT; 0
+arm9 02009D80 MI_SetWramBank             # byte write to WRAMCNT (0x04000247)
+
+# --- hardware helpers without a documented SDK name ----------------------------
+arm9 02003174 Vram_MapBanksToLcdc        # for each bit 0-8 set, VRAMCNT_A..I = 0x80 (LCDC, enabled)
+arm9 02003114 Vram_ResetAllBanks         # zeroes bank-owner table at 0x020CE3E4 and VRAMCNT_A..I
+arm9 0200BBEC Ipc_SendFifoWord           # (tag, data, err) -> IPCFIFOSEND; -1 FIFO error, -2 full, 0 ok

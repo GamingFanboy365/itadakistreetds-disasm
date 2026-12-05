@@ -9694,7 +9694,7 @@ ov02_func_021DA71C: @ 0x021DA71C
 	mov r0, #0x100
 	bl func_02003D20
 	mov r0, #0
-	bl func_020030D0
+	bl GXS_SetGraphicsMode
 	ldr r3, ov02_data_021DAB04
 	ldr r1, ov02_data_021DAB00
 	ldr r2, [r3]
