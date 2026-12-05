@@ -158,15 +158,21 @@ A map is verified when:
 
 * its palette comes from the code, and every pixel uses a loaded colour,
 * its tile set is the only one the function loads, or a tile set whose name
-  the map's name extends (`casi4_bg_u` → `casi4_bg_u0_0.isc`),
+  the map's name extends (`casi4_bg_u` → `casi4_bg_u0_0.isc`), or the only
+  tile set loaded to the char base it is shown with (below),
+* every traced copy of it lands on a BG of that engine that shows the char
+  base the tile set was loaded to: the same BG, or a BG whose BGxCNT char
+  base is proven equal (below); a copy to an untraced destination leaves
+  this unproven,
 * every map cell names a tile inside that tile set, counted from the
   offset it was loaded at (cells outside it are left blank and reported),
 * it is a 32-wide screen (row-major, so the layout is certain), a screen
   whose shape the traced BGxCNT size gives, or a fragment whose width a
   copy routine in the code gives (below), and
-* its colour depth comes from the traced BGxCNT (for 8bpp, with the
-  extended-palette evidence above), or, without one, the map does not look
-  8bpp (4bpp is assumed).
+* its colour depth comes from the traced BGxCNT of the BG it is shown on
+  (for 8bpp, with the extended-palette evidence above), or, without one,
+  the map does not look 8bpp (4bpp is assumed). BG2/BG3 control values
+  are used only where the traced BG mode makes them text BGs (below).
 
 Everything else goes to `unverified/`, with the reason in the manifest.
 Colours the code never loads are drawn magenta (255, 0, 255). Note that some
@@ -191,6 +197,51 @@ When every traced copy of a heap map passes the same constant width, and
 that width divides the map's entry count, the map is drawn at that width.
 Otherwise the width stays a guess and the map stays unverified.
 
+### Where a map is shown: char bases and BG modes
+
+A tile set is loaded through one BG's char pointer, but other BGs show it
+too when their BGxCNT char base (bits 2–5) is the same. The extractor
+collects every BGxCNT store that can change those bits
+(`gfxrefs.char_bases`); stores that read the register, change only the
+priority bits and write it back are left out. The char base of a BG in a
+scene is the one value the stores near the scene's functions give (the
+function, its callers two levels up, and what those call). If there are
+none, it is the one value every store in the module, and in the arm9 code
+it reaches, gives. Any disagreement leaves it unknown.
+
+The BG mode (DISPCNT bits 0–2) decides whether BG2/BG3 are text BGs. The
+main engine's is set by `func_02003068(display mode, BG mode, BG0 3D)`.
+That function is unnamed in the symbols; it writes
+`(DISPCNT & 0xFFF0FFF0) | a0 << 16 | a1 | a2 << 3`. The sub engine's is set
+by `GXS_SetGraphicsMode(mode)`. BG2 is a text BG in modes 0, 1 and 3, and
+BG3 only in mode 0 ([GBATEK, DS BG modes](https://problemkaputt.de/gbatek-ds-video-bg-modes-control.htm)).
+An 8bpp text BG2/BG3 uses extended palette slot 2/3. Bit 13 of BGxCNT
+changes the slot only for BG0/BG1
+([GBATEK, extended palettes](https://problemkaputt.de/gbatek-ds-video-extended-palettes.htm)).
+
+Maps that no tile-set load pairs with are matched by char base. Every
+traced copy must land on one engine. The candidates are the tile sets
+loaded (in the copying module, or by arm9 code that module can run) to a
+BG proven to share the destination's char base. Each candidate is placed
+at its load offset. The map is drawn with the one candidate that holds
+every tile it uses. If another candidate's tiles overlap those, the map
+stays unverified and the manifest names the other loads. Example:
+`func_02033980`, a full-screen arm9 scene that ov00 jumps to
+(`ov00_func_02206E2C`), loads `lobby_bg_u.icg` to main BG1, where the
+board keeps `sys_m_bg.icg`. Which one is in VRAM when a board window is
+shown is not proven from the code, so those windows are not paired.
+
+### Object fields
+
+Many scenes keep a heap copy in a field of an object (`str r0, [obj,
+#0x2e4]`). The object is a global passed as the first argument
+(`ov00_func_021E77F8(0x02229D04, …)`). A field has a fixed address when
+every direct call site of the function passes a known constant, or passes
+on its own first argument, up the call chain. A function whose address is
+in a data word that can be loaded with it (a pointer call) counts as
+unresolved. Overlays sharing its address range are never loaded with it,
+so their words are ignored.
+
 ### Sprite tile unit
 
 A cell's tile number counts in units of 32 << the OBJ mapping mode (see
@@ -209,11 +260,17 @@ else the largest that fits. It accepts that choice as evidence only if:
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
 | sprites (`.knce`, 241) | 186 | 31 | 24 | 0 |
-| maps (`.isc`, 290) | 57 | 84 | 83 | 66 (no tile set) |
+| maps (`.isc`, 290) | 51 | 94 | 82 | 63 (no tile set) |
 
 The 14 ending pictures (8bpp) are traced but stay unverified: they use
 colours 64–67, which ov02's result-screen message windows rewrite, and the
 module-wide marking cannot tell the ending apart from those screens.
+
+Six maps were verified before the destination check and are not any
+more. `kaiin_bg_2`, `score_bg_2_4_3u`, `shoki_sub_1` and `shoki_sub_2` are
+copied to a BG whose char base is not proven equal to the tile set's.
+`result_info_all` and `result_info_all2` are also copied to a computed
+destination.
 
 The counts went down when run-time colour writes were added: files that use
 those colours were verified before and are not any more. The remaining

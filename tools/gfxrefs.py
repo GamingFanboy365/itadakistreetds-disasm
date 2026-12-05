@@ -12,7 +12,7 @@ SDK BG getters (e.g. G2S_GetBG0CharPtr: sub engine), or '-' when it is
 computed at run time. tools/assets.py imports refs() to pair tiles,
 palettes and maps the way the game does.
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import msgrefs  # noqa: E402  (asm parser and constant tracer)
 
@@ -328,6 +328,176 @@ def _base_reg_const(body, i, reg, words, fr):
     a = msgrefs.trace(body, i, reg, words, fr)
     return a[1] if a and a[0] == 'const' else None
 
+# --- object fields -------------------------------------------------------
+# Many scenes keep their heap copies in fields of an object (`str r0,
+# [obj, #0x2e4]`) whose address is a global passed as the first argument
+# (`ldr r0, =0x02229D04; bl ...`). A field then has a fixed address when
+# every call site of the function passes a known constant, directly or as
+# its own first argument. Functions whose address appears as a data word
+# (function-pointer tables, tasks) can be called from anywhere, so they
+# count as unresolved.
+
+_SAVED = ('r4', 'r5', 'r6', 'r7', 'r8', 'sb', 'sl', 'fp')
+_addr_cache = {}
+
+def _fn_addresses():
+    """(name -> {(module, address)}, module -> set of .word values,
+    module -> (lowest, highest) label address)."""
+    if not _addr_cache:
+        names, words, span = {}, {}, {}
+        for f in glob.glob(os.path.join(ROOT, 'asm', '*', '*.s')):
+            mod = os.path.basename(os.path.dirname(f))
+            ws = words.setdefault(mod, set())
+            for line in open(f):
+                m = re.match(r'(\w+): @ 0x([0-9A-F]+)', line)
+                if m:
+                    a = int(m.group(2), 16)
+                    lo, hi = span.get(mod, (a, a))
+                    span[mod] = (min(lo, a), max(hi, a))
+                    if 'data_' not in m.group(1):
+                        names.setdefault(m.group(1), set()).add((mod, a))
+                    continue
+                w = re.match(r'\s*\.word 0x([0-9A-F]+)', line)
+                if w:
+                    ws.add(int(w.group(1), 16))
+        _addr_cache.update(n=names, w=words, s=span)
+    return _addr_cache['n'], _addr_cache['w'], _addr_cache['s']
+
+def address_taken(fn):
+    """Does a data word anywhere that can be loaded with fn's module hold
+    fn's address? Modules whose address ranges overlap fn's (other
+    overlays in the same slot) are never loaded with it."""
+    names, words, span = _fn_addresses()
+    for mod, a in names.get(fn, ()):
+        lo, hi = span[mod]
+        for other, ws in words.items():
+            olo, ohi = span.get(other, (None, None))
+            if other != mod and olo is not None and olo <= hi and lo <= ohi:
+                continue
+            if a in ws or (a | 1) in ws:
+                return True
+    return False
+
+def this_regs(body):
+    """Callee-saved registers that hold the incoming r0 everywhere after
+    their single `mov reg, r0`, made in the entry block while r0 is still
+    the argument."""
+    out = set()
+    for reg in _SAVED:
+        defs = [k for k, q in enumerate(body) if _writes_any(q, reg)]
+        if len(defs) != 1 or body[defs[0]] != 'mov %s, r0' % reg:
+            continue
+        k = defs[0]
+        if any(q == 'LABEL' or re.match(r'(b|bl|blx|bx)\b', q) or msgrefs.writes(q, 'r0') for q in body[:k]):
+            continue
+        out.add(reg)
+    return out
+
+def _writes_any(q, reg):
+    """Like msgrefs.writes, plus base write-back; pop/ldm (returns) ignored."""
+    if q.startswith(('pop', 'ldm')) and not re.match(r'ldm\w*\s+%s!' % reg, q):
+        return False
+    if re.search(r'\[%s(?:, [^\]]*)?\]!|\[%s\], ' % (reg, reg), q):
+        return True
+    return msgrefs.writes(q, reg)
+
+def _single_const(body, i, reg, words):
+    """Constant a callee-saved reg holds at body[i] when its only write in
+    the function is an earlier `ldr reg, =const` or `mov reg, #const`."""
+    if reg not in _SAVED:
+        return None
+    defs = [k for k, q in enumerate(body) if _writes_any(q, reg)]
+    if len(defs) != 1 or defs[0] >= i:
+        return None
+    q = body[defs[0]]
+    m = re.match(r'ldr\s+%s, (\w*data_[0-9A-F]+)$' % reg, q)
+    if m and m.group(1) in words:
+        return words[m.group(1)]
+    m = re.match(r'mov\s+%s, #(0x[0-9a-f]+|\d+)$' % reg, q)
+    return int(m.group(1), 0) if m else None
+
+def obj_val(body, i, reg, words, fr, tregs, depth=0):
+    """reg at body[i]: ('const', v), ('this', off) or None."""
+    a = msgrefs.trace(body, i, reg, words, fr)
+    if a and a[0] == 'const':
+        return a
+    if a == ('arg', 0):
+        return ('this', 0)
+    if depth > 6:
+        return None
+    j = i - 1
+    while j >= 0:
+        q = body[j]
+        if q == 'LABEL' or re.match(r'(b|bx)\b', q) or (re.match(r'(bl|blx)\b', q) and reg in ('r0', 'r1', 'r2', 'r3', 'ip', 'lr')):
+            break
+        if _writes_any(q, reg):
+            m = re.match(r'mov\s+%s, (\w+)$' % reg, q)
+            if m:
+                return obj_val(body, j, m.group(1), words, fr, tregs, depth + 1)
+            m = re.match(r'add\s+%s, (\w+), #(0x[0-9a-f]+|\d+)$' % reg, q)
+            if m:
+                v = obj_val(body, j, m.group(1), words, fr, tregs, depth + 1)
+                return (v[0], v[1] + int(m.group(2), 0)) if v else None
+            return None
+        j -= 1
+    if reg in tregs:
+        return ('this', 0)
+    c = _single_const(body, i, reg, words)
+    return ('const', c) if c is not None else None
+
+_this_cache = {}
+
+def this_consts(fn, callmap, depth=4):
+    """Set of constant first arguments fn is called with, or None if any
+    call site is unresolved (or fn is called through a pointer)."""
+    if fn in _this_cache:
+        return _this_cache[fn]
+    _this_cache[fn] = None               # recursion guard
+    sites = callmap.get(fn, ())
+    if not sites or address_taken(fn) or depth == 0:
+        return None
+    out = set()
+    for m, c in sites:
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            if name != c:
+                continue
+            fr, tregs = msgrefs.frame(body), this_regs(body)
+            for i, ins in enumerate(body):
+                if not re.match(r'(?:bl|blx)\s+%s$' % re.escape(fn), ins):
+                    continue
+                v = obj_val(body, i, 'r0', words, fr, tregs)
+                if v and v[0] == 'const':
+                    out.add(v[1])
+                elif v and v[0] == 'this':
+                    up = this_consts(c, callmap, depth - 1)
+                    if up is None:
+                        return None
+                    out |= {x + v[1] for x in up}
+                else:
+                    return None
+    _this_cache[fn] = out
+    return out
+
+_callmap = {}
+
+def callmap():
+    if not _callmap:
+        _callmap.update(callers())
+    return _callmap
+
+def field_addrs(m, name, body, j, reg, words, fr, tregs, off):
+    """Addresses [reg + off] can name at body[j] (constant base, or a
+    field of this with every this resolved), or None."""
+    v = obj_val(body, j, reg, words, fr, tregs)
+    if v and v[0] == 'const':
+        return {v[1] + off}
+    if v and v[0] == 'this':
+        t = this_consts(name, callmap())
+        if t:
+            return {x + v[1] + off for x in t}
+    return None
+
 def heap_fields(mods=None, found=None):
     """{address: path}: a global field that receives the heap copy of a
     constant-path file (buf = func_020325BC(path); str r0, [base, #off])."""
@@ -345,9 +515,9 @@ def heap_fields(mods=None, found=None):
                 for j in range(i + 1, min(i + 6, len(body))):
                     mm = re.match(r'str\s+r0, \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$', body[j])
                     if mm:
-                        b = _base_reg_const(body, j, mm.group(1), words, fr)
-                        if b is not None:
-                            out.setdefault(b + int(mm.group(2) or '0', 0), set()).add(path)
+                        for b in field_addrs(m, name, body, j, mm.group(1), words, fr,
+                                             this_regs(body), int(mm.group(2) or '0', 0)) or ():
+                            out.setdefault(b, set()).add(path)
                         break
                     if body[j] == 'LABEL' or re.match(r'(bl|blx|b|bx)\b', body[j]) or msgrefs.writes(body[j], 'r0'):
                         break
@@ -661,6 +831,74 @@ def _bits(body, j, reg, words, fr, depth=0):
     keep = km & om & ~ov
     return (zeros | keep) & full, (kv & keep) & full
 
+def _changed(body, j, reg, load, words, fr, depth=0):
+    """Mask of bits of reg just before body[j] that may differ from the
+    halfword `load` ('ldrh rX, [base, #off]' operands) read earlier; 0xFFFF
+    when the chain does not start from that read."""
+    full = 0xFFFF
+    if depth > 12:
+        return full
+    k = j - 1
+    while k >= 0 and body[k] != 'LABEL':
+        p = body[k]
+        if re.match(r'(bl|blx)\b', p) and reg in ('r0', 'r1', 'r2', 'r3', 'ip'):
+            return full
+        if msgrefs.writes(p, reg):
+            break
+        k -= 1
+    else:
+        return full
+    if k < 0 or body[k] == 'LABEL':
+        return full
+    p = body[k]
+    m = re.match(r'ldrh\s+%s, \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$' % reg, p)
+    if m:
+        b = msgrefs.trace(body, k, m.group(1), words, fr)
+        a = b[1] + int(m.group(2) or '0', 0) if b and b[0] == 'const' else None
+        return 0 if a is not None and a == load else full
+    m = re.match(r'(and|bic|orr)\s+%s, (\w+), (.+)$' % reg, p)
+    if not m:
+        return full
+    op, src, rhs = m.groups()
+    ch = _changed(body, k, src, load, words, fr, depth + 1)
+    im = re.match(_IMM + '$', rhs)
+    if im:
+        v = int(im.group(1), 0) & full
+        return ch | ((~v & full) if op == 'and' else v)
+    r2 = re.match(r'(\w+)(?:, lsl #(\d+))?$', rhs)
+    if not r2 or op != 'orr':
+        return full
+    om, ov = _bits(body, k, r2.group(1), words, fr, depth + 1)
+    sh = int(r2.group(2) or 0)
+    om, ov = (om << sh | ((1 << sh) - 1)) & full, (ov << sh) & full
+    return ch | (full & ~(om & ~ov))       # bits that may be set by the operand
+
+def char_bases(mods=None):
+    """[(module, fn, engine, bg, char base or None)] for every BGxCNT store
+    that may change the char base bits (2-5); None when the new value is
+    not known. Stores that keep those bits (priority updates read the
+    register, change bits 0-1 and write it back) are left out."""
+    out = []
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                mm = re.match(r'strh\s+(\w+), \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$', ins)
+                if not mm:
+                    continue
+                b = msgrefs.trace(body, i, mm.group(2), words, fr)
+                if not b or b[0] != 'const':
+                    continue
+                a = b[1] + int(mm.group(3) or '0', 0)
+                if a not in BGCNT:
+                    continue
+                if not _changed(body, i, mm.group(1), a, words, fr) & 0x3C:
+                    continue
+                km, v = _bits(body, i, mm.group(1), words, fr)
+                out.append((m, name) + BGCNT[a] + ((v >> 2) & 15 if km & 0x3C == 0x3C else None,))
+    return out
+
 def bg_controls(mods=None):
     """[(module, fn, index, engine, bg, known mask, value)] for every halfword
     store to a BGxCNT register (0x04000008-0E main, 0x04001008-0E sub)."""
@@ -691,6 +929,44 @@ def bg_controls(mods=None):
 #   func_02045BFC(src, srcw, dst, w, h)        source step srcw
 #   func_02045C48(src, pal, srcw, dst, w, h)   source step srcw, palette set
 MAP_COPIERS = {'func_02045B4C': 2, 'func_02045B94': 3, 'func_02045BFC': 1, 'func_02045C48': 2}
+# argument holding the destination (a BG map shadow buffer, below)
+MAP_COPY_DST = {'func_02045B4C': 1, 'func_02045B94': 2, 'func_02045BFC': 2, 'func_02045C48': 3}
+# BG map shadow buffers: 0x021A0140 + 0x1000 * i, i = 0-3 main BG0-3 and
+# 4-7 sub BG0-3 (func_02051A10 and func_020549C4 copy them to the BGs)
+SHADOW_MAPS = 0x021A0140
+
+def shadow_bg(v):
+    """('main'|'sub', 'BGn') of an address inside a BG map shadow buffer."""
+    if v is None or not SHADOW_MAPS <= v < SHADOW_MAPS + 0x8000:
+        return None
+    i = (v - SHADOW_MAPS) // 0x1000
+    return ('main' if i < 4 else 'sub', 'BG%d' % (i % 4))
+
+# heap tile sets copied into a BG's char base: (src, byte offset, size)
+CHAR_COPIERS = {'func_020058EC': ('main', 'BG0'), 'func_0200594C': ('sub', 'BG0'),
+                'func_020059AC': ('main', 'BG1'), 'func_02005A0C': ('sub', 'BG1'),
+                'func_02005A6C': ('main', 'BG2'), 'func_02005ACC': ('main', 'BG3')}
+
+def char_copies(mods=None, found=None):
+    """[(module, fn, icg path, engine, 'BGn', byte offset)] for heap tile
+    sets copied with CHAR_COPIERS, offset constant."""
+    found = found if found is not None else refs(mods)
+    at = {(r[0], r[1], r[2]): r[5] for r in found if r[3] in HEAP_LOADS and r[4] == 0 and r[5].endswith('.icg')}
+    fields = {a: p for a, p in heap_fields(mods, found).items() if p.endswith('.icg')}
+    out = []
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                c = re.match(r'(?:bl|blx)\s+(\w+)$', ins)
+                if not c or c.group(1) not in CHAR_COPIERS:
+                    continue
+                p = _heap_src(m, name, body, i, 'r0', words, fr, at, fields)
+                off = msgrefs.argval(body, i, 1, words, fr)
+                if p and off and off[0] == 'const':
+                    out.append((m, name, p) + CHAR_COPIERS[c.group(1)] + (off[1],))
+    return out
 HEAP_LOADS = ('func_020325BC', 'func_02032634')
 
 def _heap_src(m, name, body, i, reg, words, fr, at, fields, depth=0):
@@ -714,16 +990,19 @@ def _heap_src(m, name, body, i, reg, words, fr, at, fields, depth=0):
                 return _heap_src(m, name, body, j, mm.group(1), words, fr, at, fields, depth + 1)
             mm = re.match(r'ldr\s+%s, \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$' % reg, p)
             if mm:
-                b = msgrefs.trace(body, j, mm.group(1), words, fr)
-                if b and b[0] == 'const':
-                    return fields.get(b[1] + int(mm.group(2) or '0', 0))
+                a = field_addrs(m, name, body, j, mm.group(1), words, fr,
+                                this_regs(body), int(mm.group(2) or '0', 0))
+                ps = {fields.get(x) for x in a or ()}
+                if len(ps) == 1:
+                    return ps.pop()
             return None
         j -= 1
     return None
 
 def fragment_widths(mods=None, found=None):
-    """{isc path: [(width or None, module, fn)]} for every MAP_COPIERS call
-    whose source traces back to a heap-loaded .isc."""
+    """{isc path: [(width or None, module, fn, (engine, 'BGn') or None)]}
+    for every MAP_COPIERS call whose source traces back to a heap-loaded
+    .isc; the last item is the BG whose shadow map is the destination."""
     found = found if found is not None else refs(mods)
     at = {(r[0], r[1], r[2]): r[5] for r in found if r[3] in HEAP_LOADS and r[4] == 0 and r[5].endswith('.isc')}
     fields = {a: p for a, p in heap_fields(mods, found).items() if p.endswith('.isc')}
@@ -739,5 +1018,8 @@ def fragment_widths(mods=None, found=None):
                 p = _heap_src(m, name, body, i, 'r0', words, fr, at, fields)
                 if p:
                     w = msgrefs.argval(body, i, MAP_COPIERS[c.group(1)], words, fr)
-                    out.setdefault(p, []).append((w[1] if w and w[0] == 'const' else None, m, name))
+                    k = MAP_COPY_DST[c.group(1)]
+                    d = obj_val(body, i, 'r%d' % k, words, fr, this_regs(body)) if k < 4 else None
+                    out.setdefault(p, []).append((w[1] if w and w[0] == 'const' else None, m, name,
+                                                  shadow_bg(d[1]) if d and d[0] == 'const' else None))
     return out
