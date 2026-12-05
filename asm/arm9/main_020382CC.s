@@ -4281,30 +4281,30 @@ func_0203B740: @ 0x0203B740
 	cmp sl, #0
 	lsl r0, sl, #0xc
 	ble .L_0203B8C8
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_0203B8D4
 .L_0203B8C8:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_0203B8D4:
 	bl _ffix
 	str r0, [r7, #0x74]
 	cmp fp, #0
 	lsl r0, fp, #0xc
 	ble .L_0203B8FC
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_0203B908
 .L_0203B8FC:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_0203B908:
 	bl _ffix
 	ldr ip, [sp, #0x40]
@@ -4520,15 +4520,15 @@ func_0203BBE8: @ 0x0203BBE8
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_0203BC2C
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_0203BC38
 .L_0203BC2C:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_0203BC38:
 	add r0, r4, #0x370
 	add r0, r0, #0x1000

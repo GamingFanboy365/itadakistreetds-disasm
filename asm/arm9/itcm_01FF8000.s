@@ -139,8 +139,8 @@ data_01FF81AC: @ 0x01FF81AC
 data_01FF81B0: @ 0x01FF81B0
 	.word CPi_RestoreContext
 
-	arm_func_start OSi_DoBoot
-OSi_DoBoot: @ 0x01FF81B4
+	arm_func_start func_01FF81B4
+func_01FF81B4: @ 0x01FF81B4
 	mov ip, #0x4000000
 	str ip, [ip, #0x208]
 	ldr r1, data_01FF8260
@@ -419,7 +419,7 @@ func_01FF84A4: @ 0x01FF84A4
 	mov r1, #0
 	strh r1, [r0]
 	bl func_01FF83C4
-	bl OSi_DoBoot
+	bl func_01FF81B4
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr

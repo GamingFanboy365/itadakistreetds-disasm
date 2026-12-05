@@ -3215,7 +3215,7 @@ arm7_func_03802964: @ 0x03802964
 	cmp r0, #0
 	beq .L_03802998
 	add r0, r4, #0x14
-	bl arm7_func_037FDA98
+	bl OS_CancelAlarm
 	ldrb r0, [r4, #1]
 	add r0, r0, #1
 	strb r0, [r4, #1]
@@ -3239,7 +3239,7 @@ arm7_func_038029A4: @ 0x038029A4
 	cmp r0, #0
 	beq .L_038029D4
 	add r0, r5, #0x14
-	bl arm7_func_037FDA98
+	bl OS_CancelAlarm
 	mov r0, #0
 	strb r0, [r5]
 .L_038029D4:
@@ -3301,7 +3301,7 @@ arm7_func_03802A6C: @ 0x03802A6C
 	cmp r0, #0
 	beq .L_03802AA4
 	add r0, r4, #0x14
-	bl arm7_func_037FDA98
+	bl OS_CancelAlarm
 	mov r0, #0
 	strb r0, [r4]
 .L_03802AA4:
@@ -3614,7 +3614,7 @@ arm7_func_03802E18: @ 0x03802E18
 	ldr r0, arm7_data_03802E68
 	mov r1, r5
 	mov r2, #0
-	bl OS_SendMessage
+	bl arm7_func_037FCD6C
 	b .L_03802E54
 .L_03802E48:
 	cmp r5, #0
@@ -3982,7 +3982,7 @@ arm7_func_03802E6C: @ 0x03802E6C
 	mov r0, sb
 	mov r1, r8
 	mov r2, r4
-	bl OS_ReceiveMessage
+	bl arm7_func_037FCCCC
 	cmp r0, #0
 	bne .L_03802E90
 	add sp, sp, #0x34
@@ -4101,7 +4101,7 @@ arm7_func_03803394: @ 0x03803394
 	ldr r3, arm7_data_03803438
 	bl arm7_func_037FC68C
 	ldr r0, arm7_data_03803430
-	bl OS_WakeupThreadDirect
+	bl arm7_func_037FC44C
 	mov r0, #0xb
 	ldr r1, arm7_data_0380343C
 	bl arm7_func_037FEBB8
@@ -4930,12 +4930,12 @@ arm7_func_03803D5C: @ 0x03803D5C
 	bic r0, r0, #0x4c
 	str r0, [r7, #0xfc]
 	add r0, r7, #0xf4
-	bl OS_WakeupThread
+	bl arm7_func_037FC480
 	ldr r0, [r7, #0xfc]
 	ands r0, r0, #0x10
 	beq .L_03803DF8
 	add r0, r7, #0x48
-	bl OS_WakeupThreadDirect
+	bl arm7_func_037FC44C
 .L_03803DF8:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -5204,12 +5204,12 @@ arm7_func_03803F30: @ 0x03803F30
 	bic r0, r0, #0x4c
 	str r0, [sb, #0xfc]
 	add r0, sb, #0xf4
-	bl OS_WakeupThread
+	bl arm7_func_037FC480
 	ldr r0, [sb, #0xfc]
 	ands r0, r0, #0x10
 	beq .L_03804118
 	mov r0, r5
-	bl OS_WakeupThreadDirect
+	bl arm7_func_037FC44C
 .L_03804118:
 	mov r0, sl
 	bl OS_RestoreInterrupts
@@ -5294,7 +5294,7 @@ arm7_func_0380413C: @ 0x0380413C
 	ands r1, r1, #4
 	ldrne r0, [r0, #0xec]
 	addeq r0, r0, #0x48
-	bl OS_WakeupThreadDirect
+	bl arm7_func_037FC44C
 .L_0380420C:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -5334,7 +5334,7 @@ arm7_func_03804264: @ 0x03804264
 	bl arm7_func_038073E0
 	bl arm7_func_037FEEB8
 	bl arm7_func_0380620C
-	bl OS_Terminate
+	bl arm7_func_037FE638
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -5506,7 +5506,7 @@ arm7_func_03804458: @ 0x03804458
 	bl arm7_func_03804264
 	b .L_03804478
 .L_03804474:
-	bl OS_Terminate
+	bl arm7_func_037FE638
 .L_03804478:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -5639,7 +5639,7 @@ arm7_func_038045A4: @ 0x038045A4
 	b .L_03804608
 .L_03804600:
 	mov r0, r1
-	bl arm7_func_027F5EB4
+	bl NVRAM_AnalyzeCommand
 .L_03804608:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -5656,7 +5656,7 @@ arm7_func_03804614: @ 0x03804614
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl OS_ReceiveMessage
+	bl arm7_func_037FCCCC
 	ldr r0, [sp]
 	ldr r1, [r0]
 	cmp r1, #3
@@ -5694,7 +5694,7 @@ arm7_func_03804680: @ 0x03804680
 	ldr r0, arm7_data_038046A4
 	add r1, sp, #0
 	mov r2, #0
-	bl OS_ReadMessage
+	bl arm7_func_037FCC54
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -5751,7 +5751,7 @@ arm7_func_038046A8: @ 0x038046A8
 	mov r1, #0x18
 	mla r1, r4, r1, r2
 	mov r2, #0
-	bl OS_SendMessage
+	bl arm7_func_037FCD6C
 .L_03804760:
 	pop {r4, r5, r6, lr}
 	add sp, sp, #0x10
@@ -5782,7 +5782,7 @@ arm7_func_0380477C: @ 0x0380477C
 	mov r0, #0
 	str r0, [r1]
 	ldr r0, arm7_data_038047BC
-	bl OS_WakeupThread
+	bl arm7_func_037FC480
 .L_038047AC:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -5906,7 +5906,7 @@ arm7_func_038048C8: @ 0x038048C8
 	str r2, [r1, #0x498]
 	bl OS_RestoreInterrupts
 	ldr r0, arm7_data_03804930
-	bl OS_WakeupThread
+	bl arm7_func_037FC480
 .L_03804920:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -5969,7 +5969,7 @@ arm7_func_03804998: @ 0x03804998
 	mov r1, #5
 	str r1, [r0, #4]
 	bl arm7_func_0380505C
-	bl arm7_func_027F6058
+	bl NVRAM_Init
 	bl arm7_func_03806A10
 	bl arm7_func_03805A6C
 	bl arm7_func_037FE9C0
@@ -6014,7 +6014,7 @@ arm7_func_03804998: @ 0x03804998
 	ldr r3, arm7_data_03804AA0
 	bl arm7_func_037FC68C
 	ldr r0, arm7_data_03804AAC
-	bl OS_WakeupThreadDirect
+	bl arm7_func_037FC44C
 .L_03804A88:
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, lr}
@@ -6209,7 +6209,7 @@ arm7_func_03804B74: @ 0x03804B74
 	ldrsh r1, [r2, #0xcc]
 	mov r2, r5
 	mov r3, r4
-	bl arm7_func_037FE1D0
+	bl OS_SetPeriodicVAlarm
 	add sb, sb, #1
 .L_03804CF0:
 	ldr r1, [sl, #8]
@@ -6236,7 +6236,7 @@ arm7_func_03804B74: @ 0x03804B74
 	cmp r0, #3
 	bne .L_03804D70
 	ldr r0, arm7_data_03804DA4
-	bl arm7_func_037FE078
+	bl OS_CancelVAlarms
 	ldr r0, [sl, #4]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
@@ -6506,7 +6506,7 @@ arm7_func_0380505C: @ 0x0380505C
 	bl arm7_func_037FE418
 	cmp r0, #0
 	bne .L_038050A0
-	bl arm7_func_037FE428
+	bl OS_InitVAlarm
 .L_038050A0:
 	mov r7, #0
 	ldr r6, arm7_data_03805154
@@ -6726,7 +6726,7 @@ arm7_func_0380516C: @ 0x0380516C
 	strh r1, [r0]
 	b .L_03805394
 .L_03805390:
-	bl OS_Terminate
+	bl arm7_func_037FE638
 .L_03805394:
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, lr}
@@ -7509,7 +7509,7 @@ arm7_func_03805C90: @ 0x03805C90
 	bl arm7_func_03805B30
 	b .L_03805CE4
 .L_03805CE0:
-	bl OS_Terminate
+	bl arm7_func_037FE638
 .L_03805CE4:
 	ldr r0, arm7_data_03805CF4
 	str r4, [r0]
@@ -7926,7 +7926,7 @@ arm7_func_03806168: @ 0x03806168
 	str r0, [sp, #0x40]
 	add r0, sp, #0
 	add r1, sp, #0x34
-	bl arm7_func_027E0718
+	bl WMSP_Init
 	add sp, sp, #0x54
 	ldm sp!, {lr}
 	bx lr
@@ -9162,7 +9162,7 @@ arm7_func_0380710C: @ 0x0380710C
 	ldr r1, arm7_data_03807144
 	ldr r2, arm7_data_03807148
 	bl arm7_func_0380714C
-	bl arm7_func_037FBEBC
+	bl OS_GetLockID
 	ldr r1, arm7_data_03807144
 	strh r0, [r1, #2]
 	add sp, sp, #4
@@ -9215,7 +9215,7 @@ arm7_func_03807158: @ 0x03807158
 	bne .L_038071A0
 	b .L_038071C8
 .L_038071C4:
-	bl OS_Terminate
+	bl arm7_func_037FE638
 .L_038071C8:
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
@@ -9235,7 +9235,7 @@ arm7_func_038071DC: @ 0x038071DC
 	bl arm7_func_038073E0
 	bl arm7_func_037FEEB8
 	bl arm7_func_0380620C
-	bl OS_Terminate
+	bl arm7_func_037FE638
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -9333,7 +9333,7 @@ arm7_func_03807318: @ 0x03807318
 	mov r0, #0x8000000
 	add r6, r0, #4
 	mov r4, #1
-	bl arm7_func_037FBEBC
+	bl OS_GetLockID
 	lsl r0, r0, #0x10
 	lsr r5, r0, #0x10
 	mov r0, r5
@@ -9370,7 +9370,7 @@ arm7_func_03807318: @ 0x03807318
 	mov r0, r5
 	bl arm7_func_037FBEB0
 	mov r0, r5
-	bl arm7_func_037FBF54
+	bl OS_ReleaseLockID
 	mov r0, r4
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -9450,13 +9450,13 @@ arm7_func_038073E0: @ 0x038073E0
 	b .L_038074B0
 .L_038074A8:
 	mov r0, fp
-	bl OS_SpinWait
+	bl arm7_func_037FE508
 .L_038074B0:
 	cmp r8, #0
 	beq .L_03807468
 .L_038074B8:
 	ldr r0, arm7_data_038075FC
-	bl arm7_func_037FDA98
+	bl OS_CancelAlarm
 	mov r0, sb
 	bl OS_RestoreInterrupts
 	b .L_038075E0
@@ -9580,7 +9580,7 @@ arm7_func_03807618: @ 0x03807618
 	bl arm7_func_038071DC
 	b .L_03807638
 .L_03807634:
-	bl OS_Terminate
+	bl arm7_func_037FE638
 .L_03807638:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -9597,7 +9597,7 @@ arm7_func_03807644: @ 0x03807644
 	moveq r1, #1
 	streq r1, [r0, #0x10]
 	beq .L_0380766C
-	bl OS_Terminate
+	bl arm7_func_037FE638
 .L_0380766C:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -9687,7 +9687,7 @@ arm7_func_03807764: @ 0x03807764
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_037FD8F4
-	bl arm7_func_037FDD68
+	bl OS_InitAlarm
 	ldr r0, arm7_data_038077F4
 	bl OS_CreateAlarm
 	ldr r0, arm7_data_038077F8
@@ -9697,7 +9697,7 @@ arm7_func_03807764: @ 0x03807764
 	mov r1, #1
 	str r1, [r0]
 	bl arm7_func_0380710C
-	bl arm7_func_037FBEBC
+	bl OS_GetLockID
 	mvn r1, #2
 	cmp r0, r1
 	beq .L_038077E8
@@ -10323,8 +10323,8 @@ _u32_div_not_0_f: @ 0x03807C2C
 	.word 0x04000180
 	.word 0x027FFE00
 
-	arm_func_start arm7_func_03808084
-arm7_func_03808084: @ 0x03808084
+	arm_func_start OSi_DoResetSystem
+OSi_DoResetSystem: @ 0x03808084
 	mov r1, #0
 	ldr r0, arm7_data_03808098
 	strh r1, [r0]
@@ -10337,8 +10337,8 @@ arm7_data_03808098: @ 0x03808098
 arm7_data_0380809C: @ 0x0380809C
 	.word 0x03808010
 
-	arm_func_start arm7_func_038080A0
-arm7_func_038080A0: @ 0x038080A0
+	arm_func_start WMSP_GetAllowedChannel
+WMSP_GetAllowedChannel: @ 0x038080A0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_038081C8

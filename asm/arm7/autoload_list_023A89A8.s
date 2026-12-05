@@ -7,6 +7,6 @@
 	.word arm7_func_037F8000
 	.word 0x000103A4
 	.word 0x00003A4C
-	.word arm7_func_027E0000
+	.word WMSP_SetChildSize
 	.word 0x00018454
 	.word 0x00001968

@@ -9992,15 +9992,15 @@ ov00_func_021E1914: @ 0x021E1914
 	cmp r4, #0
 	lsl r0, r4, #0xc
 	ble .L_021E195C
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021E1968
 .L_021E195C:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021E1968:
 	bl _ffix
 	str r0, [r5, #0x14]

@@ -6288,7 +6288,7 @@ func_02024EF4: @ 0x02024EF4
 	ldr r1, data_02025EE4
 	mov r0, #0
 	ldr r1, [r1]
-	bl _fsub
+	bl func_0202D294
 	bl _f2d
 	b .L_020252A8
 .L_0202529C:
@@ -6426,7 +6426,7 @@ func_02024EF4: @ 0x02024EF4
 	mov r0, #0
 	mov r3, r1
 	mov r1, r0
-	bl _dsub
+	bl func_0202C264
 	b .L_02025470
 .L_0202546C:
 	bl func_02020A18
@@ -7169,7 +7169,7 @@ func_02024EF4: @ 0x02024EF4
 	mov r0, #0
 	ldm r1, {r2, r3}
 	mov r1, r0
-	bl _dsub
+	bl func_0202C264
 	add sp, sp, #0xa8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02025E7C:
@@ -7248,7 +7248,7 @@ data_02025EF8: @ 0x02025EF8
 	mov r1, r0
 	mov r2, r4
 	mov r3, r6
-	bl _dsub
+	bl func_0202C264
 	mov r4, r0
 	mov r6, r1
 .L_02025F5C:

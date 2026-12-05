@@ -6463,7 +6463,7 @@ ov00_func_021E7314: @ 0x021E7314
 	bl func_02002480
 	add r0, r5, #0x54
 	mov r1, r0
-	bl VEC_Normalize
+	bl func_02002608
 	ldr r1, [r5, #0x54]
 	ldr r0, [r5, #0x14]
 	smull r2, r0, r1, r0
@@ -6496,10 +6496,10 @@ ov00_func_021E7314: @ 0x021E7314
 	bl func_02002480
 	add r0, r5, #0x60
 	add r1, r5, #0x2c
-	bl VEC_Distance
+	bl func_0200277C
 	mov r4, r0
 	add r0, r5, #0x54
-	bl VEC_Mag
+	bl func_020025A8
 	ldr r2, ov00_data_021E74A0
 	cmp r0, r2
 	blt .L_021E748C
@@ -7432,15 +7432,15 @@ ov00_func_021E7C7C: @ 0x021E7C7C
 	cmp r4, #0
 	lsl r0, r4, #0xc
 	ble .L_021E8078
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021E8084
 .L_021E8078:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021E8084:
 	bl _ffix
 	ldr r1, [r5, #0x24]

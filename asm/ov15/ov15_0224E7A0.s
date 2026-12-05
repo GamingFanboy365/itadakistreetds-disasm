@@ -1055,12 +1055,12 @@ ov15_func_0224F578: @ 0x0224F578
 	bl ext_arm_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_0224F614
 .L_0224F608:
 	bl ext_arm_0202D0A8
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_0224F614:
 	bl _ffix
 	ldr r2, [r8, #0x14]
@@ -1077,12 +1077,12 @@ ov15_func_0224F578: @ 0x0224F578
 	bl ext_arm_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_0224F664
 .L_0224F658:
 	bl ext_arm_0202D0A8
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_0224F664:
 	bl _ffix
 	ldr r2, [r8, #0x1c]
@@ -1137,12 +1137,12 @@ ov15_func_0224F690: @ 0x0224F690
 	bl ext_arm_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_0224F72C
 .L_0224F720:
 	bl ext_arm_0202D0A8
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_0224F72C:
 	bl _ffix
 	ldr r2, [r7, #0x14]
@@ -1159,12 +1159,12 @@ ov15_func_0224F690: @ 0x0224F690
 	bl ext_arm_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_0224F77C
 .L_0224F770:
 	bl ext_arm_0202D0A8
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_0224F77C:
 	bl _ffix
 	ldr r1, [r7, #0x1c]

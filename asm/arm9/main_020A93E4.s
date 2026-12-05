@@ -6014,15 +6014,15 @@ func_020AE548: @ 0x020AE548
 	cmp r7, #0
 	lsl r0, r7, #0xc
 	ble .L_020AE640
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_020AE64C
 .L_020AE640:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_020AE64C:
 	bl _ffix
 	ldr r1, [sp, #0x18]
@@ -6030,15 +6030,15 @@ func_020AE548: @ 0x020AE548
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_020AE678
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_020AE684
 .L_020AE678:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_020AE684:
 	bl _ffix
 	str r0, [r5, #0x84]

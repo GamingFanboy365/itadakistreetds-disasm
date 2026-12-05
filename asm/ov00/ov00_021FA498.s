@@ -6403,15 +6403,15 @@ ov00_func_021FF50C: @ 0x021FF50C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021FF598
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021FF5A4
 .L_021FF598:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021FF5A4:
 	bl _ffix
 	ldr r2, [r5, #0x10]
@@ -6423,15 +6423,15 @@ ov00_func_021FF50C: @ 0x021FF50C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021FF5E0
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021FF5EC
 .L_021FF5E0:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021FF5EC:
 	bl _ffix
 	b .L_021FF780

@@ -407,10 +407,10 @@ ov00_func_021CA600: @ 0x021CA600
 	add r0, r0, #0x64
 	lsl r0, r0, #0xc
 	str r1, [r4]
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021CA6A8
 .L_021CA67C:
 	lsr r0, r1, #0x10
@@ -421,9 +421,9 @@ ov00_func_021CA600: @ 0x021CA600
 	add r0, r0, #0x64
 	lsl r0, r0, #0xc
 	str r1, [r4]
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021CA6A8:
 	bl _ffix
 	str r0, [r4, #0x14]
@@ -756,10 +756,10 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r4, [sb]
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021CAB68
 .L_021CAB44:
 	lsr r0, r4, #0x10
@@ -768,9 +768,9 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r4, [sb]
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021CAB68:
 	bl _ffix
 	ldr r1, [sb, #8]
@@ -793,10 +793,10 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r3, [sb]
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021CABF4
 .L_021CABD0:
 	lsr r0, r3, #0x10
@@ -805,9 +805,9 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r3, [sb]
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021CABF4:
 	bl _ffix
 	ldr r1, [sb, #0x18]
@@ -967,15 +967,15 @@ ov00_func_021CADCC: @ 0x021CADCC
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_021CAE00
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021CAE0C
 .L_021CAE00:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021CAE0C:
 	bl _ffix
 	add r1, r4, #0x30
@@ -983,15 +983,15 @@ ov00_func_021CADCC: @ 0x021CADCC
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_021CAE38
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021CAE44
 .L_021CAE38:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021CAE44:
 	bl _ffix
 	str r0, [r5, #0x2c]

@@ -94,7 +94,7 @@ arm7_data_023800F0: @ 0x023800F0
 	.word 0x0380FFFC
 	.global arm7_data_023800F4
 arm7_data_023800F4: @ 0x023800F4
-	.word arm7_func_037FB9D4
+	.word OS_IrqHandler
 	.global arm7_data_023800F8
 arm7_data_023800F8: @ 0x023800F8
 	.word arm7_func_037F8468

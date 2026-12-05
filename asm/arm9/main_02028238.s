@@ -887,7 +887,7 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0xac]
 	ldr r2, [sp, #0xb0]
 	ldr r3, [sp, #0xb4]
-	bl _dadd
+	bl func_0202B7DC
 	add sp, sp, #0x80
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
@@ -934,7 +934,7 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0xb4]
 	mov r2, r0
 	mov r3, r1
-	bl _dsub
+	bl func_0202C264
 	add sp, sp, #0x80
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
@@ -963,7 +963,7 @@ func_02028D24: @ 0x02028D24
 	ldr r2, [sp, #0xb0]
 	ldr r3, [sp, #0xb4]
 	mov r1, r0
-	bl _dsub
+	bl func_0202C264
 	add sp, sp, #0x80
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
@@ -1049,14 +1049,14 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0x7c]
 	mov r2, r0
 	mov r3, r1
-	bl _dsub
+	bl func_0202C264
 	mov r4, r0
 	mov r5, r1
 	ldr r0, [sp, #0x78]
 	ldr r1, [sp, #0x7c]
 	mov r2, r0
 	mov r3, r1
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1072,7 +1072,7 @@ func_02028D24: @ 0x02028D24
 	ldr r2, [sp, #0x78]
 	ldr r3, [sp, #0x7c]
 	mov r1, r0
-	bl _dsub
+	bl func_0202C264
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
 .L_02029068:
@@ -1156,7 +1156,7 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0xac]
 	add r3, r2, #1
 	mov r2, #0
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	str r0, [sp, #0x50]
@@ -1173,7 +1173,7 @@ func_02028D24: @ 0x02028D24
 	mov r3, r1
 	ldr r0, data_020292F8
 	sub r1, r0, #0x15800000
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -1183,7 +1183,7 @@ func_02028D24: @ 0x02028D24
 	mov r3, r1
 	mov r0, #0
 	ldr r1, data_020292E0
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r0, r4
 	mov r3, r1
@@ -1214,25 +1214,25 @@ func_02028D24: @ 0x02028D24
 	mov r3, r1
 	mov r0, fp
 	mov r1, sl
-	bl _dsub
+	bl func_0202C264
 	mov r6, r0
 	mov r8, r1
 	mov r0, r4
 	mov r1, sb
 	mov r2, r6
 	mov r3, r8
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r4
 	mov r3, sb
 	str r1, [sp, #0x5c]
 	mov r0, #0
 	str r0, [sp, #0x58]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r0, r6
 	mov r3, r1
 	mov r1, r8
-	bl _dsub
+	bl func_0202C264
 	mov r4, r0
 	mov r8, r1
 	b .L_02029918
@@ -1451,7 +1451,7 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [r2, r8, lsl #3]
 	mov r1, sb
 	str sb, [sp, #0x74]
-	bl _dsub
+	bl func_0202C264
 	ldr r2, data_02029314
 	mov sl, r0
 	add r3, r2, r8, lsl #3
@@ -1460,7 +1460,7 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]
 	mov r1, sb
-	bl _dadd
+	bl func_0202B7DC
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_020292D0
@@ -1488,12 +1488,12 @@ data_020293B8: @ 0x020293B8
 	str r1, [sp, #0x44]
 	str r0, [sp, #0x48]
 	str r0, [sp, #0x40]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x70]
 	ldr r1, [sp, #0x74]
-	bl _dsub
+	bl func_0202C264
 	str r0, [sp, #0x2c]
 	str r1, [sp, #0x1c]
 	ldr r0, [sp, #0x48]
@@ -1505,7 +1505,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, sl
 	mov r1, r4
-	bl _dsub
+	bl func_0202C264
 	mov sl, r0
 	mov r4, r1
 	ldr r2, [sp, #0x2c]
@@ -1517,7 +1517,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, sl
 	mov r1, r4
-	bl _dsub
+	bl func_0202C264
 	mov r3, r1
 	mov r2, r0
 	ldr r1, [sp, #0x24]
@@ -1546,7 +1546,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029320
 	ldr r1, data_02029324
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1556,7 +1556,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029328
 	ldr r1, data_0202932C
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1566,7 +1566,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029330
 	ldr r1, data_02029334
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1576,7 +1576,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029338
 	ldr r1, data_0202933C
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1586,7 +1586,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029340
 	ldr r1, data_02029344
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x34]
@@ -1598,7 +1598,7 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [sp, #0x28]
 	mov r1, sb
 	mov r3, sb
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x30]
@@ -1608,7 +1608,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, r4
 	mov r1, sl
-	bl _dadd
+	bl func_0202B7DC
 	mov r4, r0
 	ldr r0, [sp, #0x48]
 	mov sl, r1
@@ -1622,24 +1622,24 @@ data_020293B8: @ 0x020293B8
 	ldr r3, [sp, #0xc]
 	mov r0, #0
 	mov r2, fp
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r4
 	mov r3, sl
-	bl _dadd
+	bl func_0202B7DC
 	mov r0, #0
 	ldr r3, data_02029348
 	mov r2, r0
 	str r1, [sp, #0x44]
 	str r0, [sp, #0x40]
-	bl _dsub
+	bl func_0202C264
 	ldr r3, [sp, #0xc]
 	mov r2, fp
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
 	mov r1, sl
-	bl _dsub
+	bl func_0202C264
 	str r0, [sp, #0x38]
 	str r1, [sp, #4]
 	ldr r0, [sp, #0x48]
@@ -1665,25 +1665,25 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, [sp, #0x3c]
 	mov r1, fp
-	bl _dadd
+	bl func_0202B7DC
 	mov sb, r0
 	mov fp, r1
 	mov r0, r4
 	mov r1, sl
 	mov r2, sb
 	mov r3, fp
-	bl _dadd
+	bl func_0202B7DC
 	mov r0, #0
 	mov r2, r4
 	mov r3, sl
 	str r1, [sp, #0x6c]
 	str r0, [sp, #0x68]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	mov r0, sb
 	mov r1, fp
-	bl _dsub
+	bl func_0202C264
 	mov sl, r1
 	mov fp, r0
 	ldr r1, data_0202934C
@@ -1709,54 +1709,54 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, fp
 	mov r1, sl
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0202935C
 	add r1, r0, r8, lsl #3
 	ldr r0, [r0, r8, lsl #3]
 	ldr r1, [r1, #4]
-	bl _dadd
+	bl func_0202B7DC
 	mov fp, r0
 	mov sl, r1
 	mov r0, r6
-	bl _dflt
+	bl func_0202BCD0
 	str r0, [sp, #0x50]
 	str r1, [sp, #0x54]
 	mov r0, r4
 	mov r1, sb
 	mov r2, fp
 	mov r3, sl
-	bl _dadd
+	bl func_0202B7DC
 	ldr r2, data_02029360
 	add r3, r2, r8, lsl #3
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
 	ldr r1, [sp, #0x54]
-	bl _dadd
+	bl func_0202B7DC
 	str r1, [sp, #0x5c]
 	mov r0, #0
 	str r0, [sp, #0x58]
 	ldr r2, [sp, #0x50]
 	ldr r3, [sp, #0x54]
-	bl _dsub
+	bl func_0202C264
 	ldr r2, data_02029360
 	add r3, r2, r8, lsl #3
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r4
 	mov r3, sb
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r0, fp
 	mov r3, r1
 	mov r1, sl
-	bl _dsub
+	bl func_0202C264
 	mov r4, r0
 	mov r8, r1
 .L_02029918:
@@ -1771,7 +1771,7 @@ data_020293B8: @ 0x020293B8
 	subeq r5, r5, #0x80000000
 	str r1, [sp, #0x64]
 	str r2, [sp, #0x60]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x58]
@@ -1788,7 +1788,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, r7
 	mov r1, sb
-	bl _dadd
+	bl func_0202B7DC
 	mov r7, r0
 	mov r8, r1
 	ldr r0, [sp, #0x60]
@@ -1802,7 +1802,7 @@ data_020293B8: @ 0x020293B8
 	mov r1, r8
 	str r2, [sp, #0x68]
 	str r3, [sp, #0x6c]
-	bl _dadd
+	bl func_0202B7DC
 	mov sb, r1
 	ldr r2, data_02029364
 	str r0, [sp, #0x78]
@@ -1832,14 +1832,14 @@ data_020293B8: @ 0x020293B8
 	ldr r1, data_02029370
 	mov r2, r7
 	mov r3, r8
-	bl _dadd
+	bl func_0202B7DC
 	mov r4, r0
 	mov sl, r1
 	ldr r0, [sp, #0x78]
 	ldr r2, [sp, #0x68]
 	ldr r3, [sp, #0x6c]
 	mov r1, sb
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1886,7 +1886,7 @@ data_020293B8: @ 0x020293B8
 .L_02029AFC:
 	ldr r2, [sp, #0x68]
 	ldr r3, [sp, #0x6c]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	mov r0, r7
@@ -1936,7 +1936,7 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [sp, #0x50]
 	ldr r3, [sp, #0x54]
 	rsblt r4, r4, #0
-	bl _dsub
+	bl func_0202C264
 	str r0, [sp, #0x68]
 	str r1, [sp, #0x6c]
 .L_02029BD4:
@@ -1944,7 +1944,7 @@ data_020293B8: @ 0x020293B8
 	ldr r3, [sp, #0x6c]
 	mov r0, r7
 	mov r1, r8
-	bl _dadd
+	bl func_0202B7DC
 	mov r3, r1
 	mov r0, #0
 	ldr r1, data_02029380
@@ -1958,12 +1958,12 @@ data_020293B8: @ 0x020293B8
 	ldr r1, [sp, #0x54]
 	ldr r2, [sp, #0x68]
 	ldr r3, [sp, #0x6c]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r0, r7
 	mov r3, r1
 	mov r1, r8
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_02029384
@@ -1980,24 +1980,24 @@ data_020293B8: @ 0x020293B8
 	mov r0, r7
 	mov r3, r1
 	mov r1, r8
-	bl _dadd
+	bl func_0202B7DC
 	mov r7, r0
 	mov r8, r1
 	mov r0, sb
 	mov r1, sl
 	mov r2, r7
 	mov r3, r8
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, sb
 	mov r3, sl
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r3, r1
 	mov r0, r7
 	mov r1, r8
-	bl _dsub
+	bl func_0202C264
 	mov r8, r0
 	mov sb, r1
 	ldr r0, [sp, #0x78]
@@ -2016,7 +2016,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_0202939C
 	ldr r1, data_020293A0
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2026,7 +2026,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_020293A4
 	ldr r1, data_020293A8
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2036,7 +2036,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_020293AC
 	ldr r1, data_020293B0
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2046,7 +2046,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_020293B4
 	ldr r1, data_020293B8
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2056,7 +2056,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, [sp, #0x78]
 	ldr r1, [sp, #0x7c]
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	str r2, [sp, #0x58]
 	mov r3, r1
@@ -2070,7 +2070,7 @@ data_020293B8: @ 0x020293B8
 	ldr r1, [sp, #0x5c]
 	mov r2, #0
 	mov r3, #0x40000000
-	bl _dsub
+	bl func_0202C264
 	mov r2, r0
 	mov r0, r7
 	mov r3, r1
@@ -2087,20 +2087,20 @@ data_020293B8: @ 0x020293B8
 	mov r0, r8
 	mov r3, r1
 	mov r1, sb
-	bl _dadd
+	bl func_0202B7DC
 	mov r2, r0
 	mov r0, r7
 	mov r3, r1
 	mov r1, sl
-	bl _dsub
+	bl func_0202C264
 	ldr r2, [sp, #0x78]
 	ldr r3, [sp, #0x7c]
-	bl _dsub
+	bl func_0202C264
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_020292D0
 	mov r0, #0
-	bl _dsub
+	bl func_0202C264
 	add r3, r1, r4, lsl #20
 	asr r2, r3, #0x14
 	str r0, [sp, #0x78]
@@ -2275,7 +2275,7 @@ func_02029FB0: @ 0x02029FB0
 	ldr r1, [sp, #0xc]
 	mov r2, r0
 	mov r3, r1
-	bl _dadd
+	bl func_0202B7DC
 	pop {r4, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -3413,7 +3413,7 @@ func_0202ADD8: @ 0x0202ADD8
 	mov r1, r0
 	mov r2, r8
 	mov r3, r6
-	bl _dsub
+	bl func_0202C264
 	mov r8, r0
 	mov r6, r1
 .L_0202AEB4:
@@ -3638,7 +3638,7 @@ func_0202B000: @ 0x0202B000
 	add r1, sp, #0xdb
 	ldrb r0, [r1]
 	add r8, r1, #1
-	bl _dfltu
+	bl func_0202BD10
 	str r0, [sp, #8]
 	str r1, [sp, #0xc]
 	cmp r8, r5
@@ -3671,12 +3671,12 @@ func_0202B000: @ 0x0202B000
 	mov r4, r0
 	mov sb, r1
 	mov r0, r6
-	bl _dfltu
+	bl func_0202BD10
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
 	mov r1, sb
-	bl _dadd
+	bl func_0202B7DC
 	cmp r6, #0
 	mov r6, r0
 	mov sl, r1
@@ -3697,7 +3697,7 @@ func_0202B000: @ 0x0202B000
 	cmp fp, #0
 	bge .L_0202B2EC
 	rsb r0, fp, #0
-	bl _dflt
+	bl func_0202BCD0
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_0202B61C
@@ -3713,7 +3713,7 @@ func_0202B000: @ 0x0202B000
 	b .L_0202B324
 .L_0202B2EC:
 	mov r0, fp
-	bl _dflt
+	bl func_0202BCD0
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_0202B61C
@@ -3917,7 +3917,7 @@ func_0202B000: @ 0x0202B000
 	ldr r2, [sp, #8]
 	ldr r3, [sp, #0xc]
 	mov r1, r0
-	bl _dsub
+	bl func_0202C264
 	str r0, [sp, #8]
 	str r1, [sp, #0xc]
 .L_0202B5F4:
@@ -4097,8 +4097,8 @@ func_0202B7D0: @ 0x0202B7D0
 data_0202B7D8: @ 0x0202B7D8
 	.word func_0202B768
 
-	arm_func_start _dadd
-_dadd: @ 0x0202B7DC
+	arm_func_start func_0202B7DC
+func_0202B7DC: @ 0x0202B7DC
 	push {r4, lr}
 	eors ip, r1, r3
 	eormi r3, r3, #0x80000000
@@ -4458,8 +4458,8 @@ _ll_ufrom_d: @ 0x0202BC44
 data_0202BCCC: @ 0x0202BCCC
 	.word 0x0000043E
 
-	arm_func_start _dflt
-_dflt: @ 0x0202BCD0
+	arm_func_start func_0202BCD0
+func_0202BCD0: @ 0x0202BCD0
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
@@ -4477,8 +4477,8 @@ _dflt: @ 0x0202BCD0
 	orr r1, r1, r3, lsl #20
 	bx lr
 
-	arm_func_start _dfltu
-_dfltu: @ 0x0202BD10
+	arm_func_start func_0202BD10
+func_0202BD10: @ 0x0202BD10
 	cmp r0, #0
 	mov r1, #0
 	bxeq lr
@@ -4867,8 +4867,8 @@ data_0202C248: @ 0x0202C248
 	.word 0xE0202002
 	.word 0xE0200002
 
-	arm_func_start _dsub
-_dsub: @ 0x0202C264
+	arm_func_start func_0202C264
+func_0202C264: @ 0x0202C264
 	push {r4, lr}
 	eors ip, r1, r3
 	eormi r3, r3, #0x80000000
@@ -5135,8 +5135,8 @@ _dsub: @ 0x0202C264
 data_0202C614: @ 0x0202C614
 	.word 0x7FF00000
 
-	arm_func_start _fadd
-_fadd: @ 0x0202C618
+	arm_func_start func_0202C618
+func_0202C618: @ 0x0202C618
 	eors r2, r0, r1
 	eormi r1, r1, #0x80000000
 	bmi .L_0202D2A0
@@ -5549,8 +5549,8 @@ _fgr: @ 0x0202CB2C
 	msr apsr_nzcvq, ip
 	bx lr
 
-	arm_func_start _fls
-_fls: @ 0x0202CB88
+	arm_func_start func_0202CB88
+func_0202CB88: @ 0x0202CB88
 	mov r3, #0xff000000
 	cmp r3, r0, lsl #1
 	cmphs r3, r1, lsl #1
@@ -5900,8 +5900,8 @@ _ffix: @ 0x0202D02C
 	add r0, r0, #0x80000000
 	bx lr
 
-	arm_func_start _fflt
-_fflt: @ 0x0202D060
+	arm_func_start func_0202D060
+func_0202D060: @ 0x0202D060
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
@@ -6044,8 +6044,8 @@ _fflt: @ 0x0202D060
 	.word 0xE0201001
 	.word 0xE0200001
 
-	arm_func_start _fsub
-_fsub: @ 0x0202D294
+	arm_func_start func_0202D294
+func_0202D294: @ 0x0202D294
 	eors r2, r0, r1
 	eormi r1, r1, #0x80000000
 	bmi .L_0202C624

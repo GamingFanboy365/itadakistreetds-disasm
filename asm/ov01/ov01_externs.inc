@@ -10,12 +10,12 @@
 	.type func_020022E4, %function
 	.set func_020024B4, 0x020024B4
 	.type func_020024B4, %function
-	.set VEC_Normalize, 0x02002608
-	.type VEC_Normalize, %function
-	.set VEC_MultAdd, 0x02002720
-	.type VEC_MultAdd, %function
-	.set VEC_Distance, 0x0200277C
-	.type VEC_Distance, %function
+	.set func_02002608, 0x02002608
+	.type func_02002608, %function
+	.set func_02002720, 0x02002720
+	.type func_02002720, %function
+	.set func_0200277C, 0x0200277C
+	.type func_0200277C, %function
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
@@ -158,18 +158,18 @@
 	.type func_02028B68, %function
 	.set func_02028C00, 0x02028C00
 	.type func_02028C00, %function
-	.set _dadd, 0x0202B7DC
-	.type _dadd, %function
+	.set func_0202B7DC, 0x0202B7DC
+	.type func_0202B7DC, %function
 	.set ext_arm_0202BBF8, 0x0202BBF8
 	.type ext_arm_0202BBF8, %function
-	.set _dflt, 0x0202BCD0
-	.type _dflt, %function
+	.set func_0202BCD0, 0x0202BCD0
+	.type func_0202BCD0, %function
 	.set _dmul, 0x0202BD4C
 	.type _dmul, %function
-	.set _dsub, 0x0202C264
-	.type _dsub, %function
-	.set _fadd, 0x0202C618
-	.type _fadd, %function
+	.set func_0202C264, 0x0202C264
+	.type func_0202C264, %function
+	.set func_0202C618, 0x0202C618
+	.type func_0202C618, %function
 	.set _dgr, 0x0202C83C
 	.type _dgr, %function
 	.set _fgr, 0x0202CB2C
@@ -178,12 +178,12 @@
 	.type func_0202CBF0, %function
 	.set _ffix, 0x0202D02C
 	.type _ffix, %function
-	.set _fflt, 0x0202D060
-	.type _fflt, %function
+	.set func_0202D060, 0x0202D060
+	.type func_0202D060, %function
 	.set ext_arm_0202D0A8, 0x0202D0A8
 	.type ext_arm_0202D0A8, %function
-	.set _fsub, 0x0202D294
-	.type _fsub, %function
+	.set func_0202D294, 0x0202D294
+	.type func_0202D294, %function
 	.set _ll_udiv, 0x0202D6CC
 	.type _ll_udiv, %function
 	.set _ull_mod, 0x0202D6D8

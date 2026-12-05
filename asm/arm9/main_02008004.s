@@ -86,8 +86,8 @@ func_0200808C: @ 0x0200808C
 	str r1, [ip, #0x7c]
 	bx lr
 
-	arm_func_start func_02008104
-func_02008104: @ 0x02008104
+	arm_func_start OSi_GetUnusedThreadId
+OSi_GetUnusedThreadId: @ 0x02008104
 	ldr r1, data_02008118
 	ldr r0, [r1]
 	add r0, r0, #1
@@ -1104,7 +1104,7 @@ func_02008CFC: @ 0x02008CFC
 	sub r4, r4, #0x20
 	ldr r0, [r7, #8]
 	mov r1, r4
-	bl DLExtract
+	bl func_02008F64
 	str r0, [r7, #8]
 	ldr r0, [r7, #4]
 	mov r1, r4
@@ -1172,7 +1172,7 @@ func_02008D70: @ 0x02008D70
 	cmp r1, #0x40
 	bhs .L_02008E38
 	mov r1, r5
-	bl DLExtract
+	bl func_02008F64
 	str r0, [r6, #4]
 	b .L_02008E70
 .L_02008E38:
@@ -1193,7 +1193,7 @@ func_02008D70: @ 0x02008D70
 .L_02008E70:
 	ldr r0, [r6, #8]
 	mov r1, r5
-	bl DLAddFront
+	bl func_02008F8C
 	str r0, [r6, #8]
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -1262,8 +1262,8 @@ func_02008E9C: @ 0x02008E9C
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start DLExtract
-DLExtract: @ 0x02008F64
+	arm_func_start func_02008F64
+func_02008F64: @ 0x02008F64
 	ldr r3, [r1, #4]
 	cmp r3, #0
 	ldrne r2, [r1]
@@ -1275,8 +1275,8 @@ DLExtract: @ 0x02008F64
 	strne r1, [r2, #4]
 	bx lr
 
-	arm_func_start DLAddFront
-DLAddFront: @ 0x02008F8C
+	arm_func_start func_02008F8C
+func_02008F8C: @ 0x02008F8C
 	str r0, [r1, #4]
 	mov r2, #0
 	str r2, [r1]
@@ -2600,7 +2600,7 @@ func_02009EEC: @ 0x02009EEC
 	blx r8
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02009F1C:
-	bl MI_WaitDma
+	bl func_0200A048
 	cmp r8, #0
 	beq .L_02009F74
 	ldr r2, [sp, #0x1c]
@@ -2659,7 +2659,7 @@ func_02009FB0: @ 0x02009FB0
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02009FF0:
 	mov r0, r8
-	bl MI_WaitDma
+	bl func_0200A048
 	cmp r4, #0
 	beq .L_0200A02C
 	ldr r2, [sp, #0x1c]
@@ -2682,8 +2682,8 @@ func_02009FB0: @ 0x02009FB0
 	bl func_01FF84E4
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start MI_WaitDma
-MI_WaitDma: @ 0x0200A048
+	arm_func_start func_0200A048
+func_0200A048: @ 0x0200A048
 	push {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -2856,7 +2856,7 @@ func_0200A204: @ 0x0200A204
 	str lr, [ip, #0x14]
 	bl func_0200A1B0
 	mov r0, r4
-	bl MI_WaitDma
+	bl func_0200A048
 	bl OS_DisableInterrupts
 	ldr r1, data_0200A2F4
 	mov r4, r0
@@ -3013,7 +3013,7 @@ func_0200A408: @ 0x0200A408
 	mov r3, #0
 	bl func_0200A1B0
 	mov r0, r6
-	bl MI_WaitDma
+	bl func_0200A048
 	mov r0, r6
 	ldr r1, data_0200A4B8
 	mov r2, #0
@@ -3031,13 +3031,13 @@ data_0200A4B4: @ 0x0200A4B4
 	.word 0x020CE81C
 	.global data_0200A4B8
 data_0200A4B8: @ 0x0200A4B8
-	.word MIi_FIFOCallback
+	.word func_0200A4C0
 	.global data_0200A4BC
 data_0200A4BC: @ 0x0200A4BC
 	.word 0x04000400
 
-	arm_func_start MIi_FIFOCallback
-MIi_FIFOCallback: @ 0x0200A4C0
+	arm_func_start func_0200A4C0
+func_0200A4C0: @ 0x0200A4C0
 	push {r3, lr}
 	ldr r0, data_0200A4E8
 	mov r1, #0

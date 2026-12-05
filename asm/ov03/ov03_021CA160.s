@@ -162,15 +162,15 @@ ov03_data_021CA300: @ 0x021CA300
 ov03_data_021CA304: @ 0x021CA304
 	.word 0x04001000
 
-	thumb_func_start AOSS_FD_SET
-AOSS_FD_SET: @ 0x021CA308
+	thumb_func_start ov03_func_021CA308
+ov03_func_021CA308: @ 0x021CA308
 	str r0, [r1]
 	movs r0, #1
 	strh r0, [r1, #4]
 	bx lr
 
-	thumb_func_start AOSS_FD_ZERO
-AOSS_FD_ZERO: @ 0x021CA310
+	thumb_func_start ov03_func_021CA310
+ov03_func_021CA310: @ 0x021CA310
 	movs r1, #0
 	str r1, [r0]
 	strh r1, [r0, #4]
@@ -629,8 +629,8 @@ ov03_func_021CA5D8: @ 0x021CA5D8
 ov03_data_021CA5F8: @ 0x021CA5F8
 	.word 0x021F48F0
 
-	thumb_func_start Rotate
-Rotate: @ 0x021CA5FC
+	thumb_func_start ov03_func_021CA5FC
+ov03_func_021CA5FC: @ 0x021CA5FC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -778,7 +778,7 @@ ov03_func_021CA6B0: @ 0x021CA6B0
 	adds r0, r7, #0
 	adds r1, r5, #0
 	ldr r2, [sp, #0xc]
-	bl Rotate
+	bl ov03_func_021CA5FC
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
 	cmp r4, #2
 	blt .L_021CA6FA
@@ -1208,8 +1208,8 @@ ov03_data_021CAA40: @ 0x021CAA40
 ov03_data_021CAA44: @ 0x021CAA44
 	.word 0x021F3B50
 
-	thumb_func_start SetPacketHeader
-SetPacketHeader: @ 0x021CAA48
+	thumb_func_start ov03_func_021CAA48
+ov03_func_021CAA48: @ 0x021CAA48
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1401,7 +1401,7 @@ ov03_func_021CAB90: @ 0x021CAB90
 	adds r0, r4, #0
 	ldr r1, ov03_data_021CABFC
 	adds r3, r2, #0
-	bl SetPacketHeader
+	bl ov03_func_021CAA48
 	adds r0, r4, #0
 	movs r1, #0x18
 	movs r2, #0
@@ -1512,7 +1512,7 @@ ov03_func_021CAC00: @ 0x021CAC00
 	ldrsh r2, [r3, r2]
 	movs r5, #4
 	ldrsh r3, [r3, r5]
-	bl SetPacketHeader
+	bl ov03_func_021CAA48
 	add r2, sp, #0xc
 	movs r1, #2
 	ldrsh r0, [r2, r1]
@@ -1676,7 +1676,7 @@ ov03_func_021CACF4: @ 0x021CACF4
 	ldrsh r2, [r3, r2]
 	movs r6, #4
 	ldrsh r3, [r3, r6]
-	bl SetPacketHeader
+	bl ov03_func_021CAA48
 	add r2, sp, #0x10
 	movs r1, #2
 	ldrsh r0, [r2, r1]
@@ -1717,8 +1717,8 @@ ov03_data_021CAE44: @ 0x021CAE44
 ov03_data_021CAE48: @ 0x021CAE48
 	.word 0x00001000
 
-	thumb_func_start SendMessage
-SendMessage: @ 0x021CAE4C
+	thumb_func_start ov03_func_021CAE4C
+ov03_func_021CAE4C: @ 0x021CAE4C
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -1768,8 +1768,8 @@ SendMessage: @ 0x021CAE4C
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start GetSecurityType
-GetSecurityType: @ 0x021CAEB0
+	thumb_func_start ov03_func_021CAEB0
+ov03_func_021CAEB0: @ 0x021CAEB0
 	movs r2, #0
 	movs r1, #0x10
 	ands r0, r1
@@ -1909,8 +1909,8 @@ ov03_data_021CAFD0: @ 0x021CAFD0
 ov03_data_021CAFE0: @ 0x021CAFE0
 	.word 0x021F3B50
 
-	thumb_func_start GetBssidData
-GetBssidData: @ 0x021CAFE4
+	thumb_func_start ov03_func_021CAFE4
+ov03_func_021CAFE4: @ 0x021CAFE4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -1946,8 +1946,8 @@ GetBssidData: @ 0x021CAFE4
 	pop {r3}
 	bx r3
 
-	thumb_func_start GetWPAData
-GetWPAData: @ 0x021CB028
+	thumb_func_start ov03_func_021CB028
+ov03_func_021CB028: @ 0x021CB028
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -2917,7 +2917,7 @@ ov03_func_021CB6D0: @ 0x021CB6D0
 .L_021CB7BA:
 	ldrh r0, [r7, #0xc]
 	bl ov03_func_021CA3AC
-	bl GetSecurityType
+	bl ov03_func_021CAEB0
 	ldr r1, ov03_data_021CB7DC
 	str r0, [r1]
 	movs r0, #0
@@ -3593,8 +3593,8 @@ ov03_data_021CBCB0: @ 0x021CBCB0
 ov03_data_021CBCB4: @ 0x021CBCB4
 	.word 0x021F3B28
 
-	thumb_func_start aoss_IP_sta
-aoss_IP_sta: @ 0x021CBCB8
+	thumb_func_start ov03_func_021CBCB8
+ov03_func_021CBCB8: @ 0x021CBCB8
 	adds r3, r0, #0
 	ands r3, r1
 	mvns r2, r1
@@ -4319,7 +4319,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r0, [r0, #0x10]
 	ldr r1, ov03_data_021CC448
 	ldr r1, [r1, #0x14]
-	bl aoss_IP_sta
+	bl ov03_func_021CBCB8
 	str r0, [sp, #0x1c]
 	ldr r1, ov03_data_021CC448
 	ldr r1, [r1, #0x14]
@@ -4425,7 +4425,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	add r2, sp, #0x64
 	ldr r3, ov03_data_021CC44C
 	ldr r3, [r3]
-	bl SendMessage
+	bl ov03_func_021CAE4C
 	mvns r1, r5
 	cmp r0, r1
 	bne .L_021CC36C
@@ -4450,11 +4450,11 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r2, ov03_data_021CC45C
 	bl ov03_func_021CA4EC
 	add r0, sp, #0x4c
-	bl AOSS_FD_ZERO
+	bl ov03_func_021CA310
 	ldr r0, ov03_data_021CC44C
 	ldr r0, [r0]
 	add r1, sp, #0x4c
-	bl AOSS_FD_SET
+	bl ov03_func_021CA308
 	ldr r0, [sp, #0x24]
 	str r0, [sp, #0x54]
 	ldr r0, [sp, #0xc]
@@ -5858,8 +5858,8 @@ ov03_func_021CCE9C: @ 0x021CCE9C
 ov03_data_021CCEA8: @ 0x021CCEA8
 	.word ov03_func_021CCEE0
 
-	thumb_func_start Get_WLLA_SSID_PARAM
-Get_WLLA_SSID_PARAM: @ 0x021CCEAC
+	thumb_func_start ov03_func_021CCEAC
+ov03_func_021CCEAC: @ 0x021CCEAC
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7288,8 +7288,8 @@ ov03_func_021CDABC: @ 0x021CDABC
 ov03_data_021CDADC: @ 0x021CDADC
 	.word 0x000082EA
 
-	thumb_func_start MD5Encode
-MD5Encode: @ 0x021CDAE0
+	thumb_func_start ov03_func_021CDAE0
+ov03_func_021CDAE0: @ 0x021CDAE0
 	push {r4, r5, r6, lr}
 	sub sp, #0x58
 	adds r5, r0, #0
@@ -10398,8 +10398,8 @@ ov03_data_021CF1F0: @ 0x021CF1F0
 ov03_data_021CF1F4: @ 0x021CF1F4
 	.word 0x00000100
 
-	thumb_func_start aeskw_xor64
-aeskw_xor64: @ 0x021CF1F8
+	thumb_func_start ov03_func_021CF1F8
+ov03_func_021CF1F8: @ 0x021CF1F8
 	push {r4}
 	sub sp, #4
 	ldrb r4, [r0]
@@ -10629,7 +10629,7 @@ ov03_func_021CF244: @ 0x021CF244
 	add r0, sp, #0x60
 	add r1, sp, #0x50
 	movs r2, r0
-	bl aeskw_xor64
+	bl ov03_func_021CF1F8
 	ldr r0, [sp, #0xc]
 	.inst.n 0x1E40 @ subs r0, r0, #1 (imm3 form)
 	lsls r1, r0, #3
@@ -10919,7 +10919,7 @@ ov03_func_021CF438: @ 0x021CF438
 	add r0, sp, #0x80
 	add r1, sp, #0x70
 	movs r2, r0
-	bl aeskw_xor64
+	bl ov03_func_021CF1F8
 	add r3, sp, #0x88
 	movs r2, #8
 .L_021CF5E6:
@@ -12129,8 +12129,8 @@ ov03_func_021D0100: @ 0x021D0100
 ov03_data_021D01DC: @ 0x021D01DC
 	.word 0x0000FF00
 
-	thumb_func_start SetSingleElement
-SetSingleElement: @ 0x021D01E0
+	thumb_func_start ov03_func_021D01E0
+ov03_func_021D01E0: @ 0x021D01E0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0

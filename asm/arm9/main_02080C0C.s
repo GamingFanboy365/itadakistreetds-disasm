@@ -1268,7 +1268,7 @@ func_02081BF4: @ 0x02081BF4
 	mov r3, r1
 	mov r0, r4
 	mov r1, r6
-	bl _dsub
+	bl func_0202C264
 	ldr r2, data_02081CD0
 	mov r4, r0
 	ldr r0, [r2]
@@ -1280,7 +1280,7 @@ func_02081BF4: @ 0x02081BF4
 	mov r1, r0
 	mov r2, r4
 	mov r3, r5
-	bl _dsub
+	bl func_0202C264
 	mov r4, r0
 	mov r5, r1
 .L_02081C88:
@@ -1296,7 +1296,7 @@ func_02081BF4: @ 0x02081BF4
 	mov r1, r5
 	bl _d2f
 	mov r1, #0
-	bl _fls
+	bl func_0202CB88
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0

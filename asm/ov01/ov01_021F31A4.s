@@ -6761,15 +6761,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8904
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8910
 .L_021F8904:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8910:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -6786,15 +6786,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8960
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F896C
 .L_021F8960:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F896C:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -6834,15 +6834,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8A10
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8A1C
 .L_021F8A10:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8A1C:
 	mov sl, r0
 	ldr r0, ov01_data_021F9280
@@ -6860,15 +6860,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r8, #0
 	mov r0, sb
 	ble .L_021F8A70
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8A7C
 .L_021F8A70:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8A7C:
 	bl _ffix
 	mov fp, r0
@@ -6894,29 +6894,29 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8AF0
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8AFC
 .L_021F8AF0:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8AFC:
 	mov sl, r0
 	cmp r8, #0
 	mov r0, sb
 	ble .L_021F8B20
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8B2C
 .L_021F8B20:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8B2C:
 	bl _ffix
 	mov r5, r0
@@ -6936,29 +6936,29 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8B84
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8B90
 .L_021F8B84:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8B90:
 	mov sl, r0
 	cmp r8, #0
 	mov r0, sb
 	ble .L_021F8BB4
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8BC0
 .L_021F8BB4:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8BC0:
 	bl _ffix
 	mov r5, r0
@@ -7012,15 +7012,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8C9C
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8CA8
 .L_021F8C9C:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8CA8:
 	ldr r2, ov01_data_021F9280
 	mov r5, r0
@@ -7037,15 +7037,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8CF8
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8D04
 .L_021F8CF8:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8D04:
 	bl _ffix
 	mov r4, r0
@@ -7074,15 +7074,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8D84
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8D90
 .L_021F8D84:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8D90:
 	ldr r2, ov01_data_021F9280
 	mov r5, r0
@@ -7099,15 +7099,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8DE0
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8DEC
 .L_021F8DE0:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8DEC:
 	bl _ffix
 	mov r4, r0
@@ -7151,15 +7151,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8EA4
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8EB0
 .L_021F8EA4:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8EB0:
 	mov r5, r0
 	ldr r0, ov01_data_021F926C
@@ -7168,15 +7168,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8EE0
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8EEC
 .L_021F8EE0:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8EEC:
 	bl _ffix
 	mov r4, r0
@@ -7209,15 +7209,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8F7C
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8F88
 .L_021F8F7C:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8F88:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7227,15 +7227,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F8FBC
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F8FC8
 .L_021F8FBC:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F8FC8:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7252,15 +7252,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F9018
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F9024
 .L_021F9018:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F9024:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7270,15 +7270,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F9058
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F9064
 .L_021F9058:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F9064:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7297,15 +7297,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F90B8
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F90C4
 .L_021F90B8:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F90C4:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7315,15 +7315,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F90F8
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F9104
 .L_021F90F8:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F9104:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7341,15 +7341,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F9154
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F9160
 .L_021F9154:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F9160:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7359,15 +7359,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F9194
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F91A0
 .L_021F9194:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F91A0:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7384,15 +7384,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F91F0
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F91FC
 .L_021F91F0:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F91FC:
 	bl _ffix
 	ldr r1, ov01_data_021F926C
@@ -7402,15 +7402,15 @@ ov01_func_021F8858: @ 0x021F8858
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F9230
-	bl _fflt
+	bl func_0202D060
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl _fadd
+	bl func_0202C618
 	b .L_021F923C
 .L_021F9230:
-	bl _fflt
+	bl func_0202D060
 	mov r1, #0x3f000000
-	bl _fsub
+	bl func_0202D294
 .L_021F923C:
 	bl _ffix
 	ldr r1, ov01_data_021F926C

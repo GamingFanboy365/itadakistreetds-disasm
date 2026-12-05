@@ -2,16 +2,16 @@
 	.type MemFill32, %function
 	.set MIi_CpuCopy32, 0x0200A534
 	.type MIi_CpuCopy32, %function
-	.set _fadd, 0x0202C618
-	.type _fadd, %function
+	.set func_0202C618, 0x0202C618
+	.type func_0202C618, %function
 	.set _fgr, 0x0202CB2C
 	.type _fgr, %function
 	.set _ffix, 0x0202D02C
 	.type _ffix, %function
 	.set ext_arm_0202D0A8, 0x0202D0A8
 	.type ext_arm_0202D0A8, %function
-	.set _fsub, 0x0202D294
-	.type _fsub, %function
+	.set func_0202D294, 0x0202D294
+	.type func_0202D294, %function
 	.set func_02032FE4, 0x02032FE4
 	.type func_02032FE4, %function
 	.set ext_arm_02033000, 0x02033000

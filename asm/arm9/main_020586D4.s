@@ -8655,7 +8655,7 @@ func_0205F55C: @ 0x0205F55C
 	str r2, [sp]
 	ldr r2, [r3, #0xec]
 	ldr r3, [r3, #0xf0]
-	bl MTX_ScaleApply43
+	bl func_0200158C
 	ldr r0, data_0205F5A8
 	ldr r1, data_0205F5B0
 	bl func_020015C0
@@ -8961,17 +8961,17 @@ func_0205F6E4: @ 0x0205F6E4
 	add r0, sl, #0x28
 	add r1, sl, #0x34
 	add r2, sl, #0x40
-	bl VEC_CrossProduct
+	bl func_02002524
 	add r0, sl, #0x28
 	mov r1, r0
-	bl VEC_Normalize
+	bl func_02002608
 	add r0, sl, #0x40
 	mov r1, r0
-	bl VEC_Normalize
+	bl func_02002608
 	add r0, sl, #0x40
 	add r1, sl, #0x28
 	add r2, sl, #0x34
-	bl VEC_CrossProduct
+	bl func_02002524
 	mov r0, #1
 	add sp, sp, #0x58
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}

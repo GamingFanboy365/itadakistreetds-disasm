@@ -5,8 +5,8 @@
 	.section .wram, "ax"
 
 
-	arm_func_start arm7_func_038081CC
-arm7_func_038081CC: @ 0x038081CC
+	arm_func_start WMSP_GetBuffer4Callback2Wm9
+WMSP_GetBuffer4Callback2Wm9: @ 0x038081CC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_0380821C
@@ -39,8 +39,8 @@ arm7_data_03808220: @ 0x03808220
 arm7_data_03808224: @ 0x03808224
 	.word 0x027F9454
 
-	arm_func_start arm7_func_03808228
-arm7_func_03808228: @ 0x03808228
+	arm_func_start WMSP_ReturnResult2Wm9
+WMSP_ReturnResult2Wm9: @ 0x03808228
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
