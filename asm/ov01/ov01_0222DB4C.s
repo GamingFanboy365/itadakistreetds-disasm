@@ -965,7 +965,7 @@ ov01_func_0222E7A4: @ 0x0222E7A4
 	bl func_0204EEE8
 	bl ov01_func_0222EE08
 	bl ov01_func_0222E8F4
-	bl ov01_func_0222EB70
+	bl Park_AskName
 	pop {r3, pc}
 	.global ov01_data_0222E84C
 ov01_data_0222E84C: @ 0x0222E84C
@@ -1215,8 +1215,8 @@ ov01_data_0222EB68: @ 0x0222EB68
 ov01_data_0222EB6C: @ 0x0222EB6C
 	.word 0x0224E470
 
-	arm_func_start ov01_func_0222EB70
-ov01_func_0222EB70: @ 0x0222EB70
+	arm_func_start Park_AskName
+Park_AskName: @ 0x0222EB70
 	push {r4, lr}
 	sub sp, sp, #0x28
 	ldr r2, ov01_data_0222EDD8
@@ -1733,8 +1733,8 @@ ov01_data_0222F234: @ 0x0222F234
 ov01_data_0222F238: @ 0x0222F238
 	.word 0x0224E1B8
 
-	arm_func_start ov01_func_0222F23C
-ov01_func_0222F23C: @ 0x0222F23C
+	arm_func_start Park_ConfirmFace
+Park_ConfirmFace: @ 0x0222F23C
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r2, ov01_data_0222F460

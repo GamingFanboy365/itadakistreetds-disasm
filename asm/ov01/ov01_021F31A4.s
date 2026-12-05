@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_021F31A4
-ov01_func_021F31A4: @ 0x021F31A4
+	arm_func_start Friend_RosterFull
+Friend_RosterFull: @ 0x021F31A4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021F354C
@@ -1298,8 +1298,8 @@ ov01_data_021F4268: @ 0x021F4268
 ov01_data_021F426C: @ 0x021F426C
 	.word 0x02246B3C
 
-	arm_func_start ov01_func_021F4270
-ov01_func_021F4270: @ 0x021F4270
+	arm_func_start Park_SaveAndAskContinue
+Park_SaveAndAskContinue: @ 0x021F4270
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021F48B8
@@ -1892,8 +1892,8 @@ ov01_data_021F4A74: @ 0x021F4A74
 ov01_data_021F4A78: @ 0x021F4A78
 	.word 0x02246B3C
 
-	arm_func_start ov01_func_021F4A7C
-ov01_func_021F4A7C: @ 0x021F4A7C
+	arm_func_start Friend_ShowOwnFriendCode
+Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	push {r4, r5, lr}
 	sub sp, sp, #0x1c
 	ldr r1, ov01_data_021F53A4
@@ -5239,7 +5239,7 @@ ov01_func_021F7444: @ 0x021F7444
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl ov01_func_021F82DC
-	bl ov01_func_021F75B0
+	bl Comm_PickMap
 	bl ov01_func_021F8004
 	mov r0, #5
 	bl func_0209A220
@@ -5311,8 +5311,8 @@ ov01_data_021F75A8: @ 0x021F75A8
 ov01_data_021F75AC: @ 0x021F75AC
 	.word 0x04001000
 
-	arm_func_start ov01_func_021F75B0
-ov01_func_021F75B0: @ 0x021F75B0
+	arm_func_start Comm_PickMap
+Comm_PickMap: @ 0x021F75B0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x28
 	mov ip, #0x4000000
@@ -8394,7 +8394,7 @@ ov01_data_021F9E84: @ 0x021F9E84
 	.word ov01_func_021FB730
 	.global ov01_data_021F9E88
 ov01_data_021F9E88: @ 0x021F9E88
-	.word ov01_func_021F9E94
+	.word Comm_PickRemainingOpponents
 	.global ov01_data_021F9E8C
 ov01_data_021F9E8C: @ 0x021F9E8C
 	.word ov01_func_021FA490
@@ -8402,8 +8402,8 @@ ov01_data_021F9E8C: @ 0x021F9E8C
 ov01_data_021F9E90: @ 0x021F9E90
 	.word ov01_func_021FB6F0
 
-	arm_func_start ov01_func_021F9E94
-ov01_func_021F9E94: @ 0x021F9E94
+	arm_func_start Comm_PickRemainingOpponents
+Comm_PickRemainingOpponents: @ 0x021F9E94
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	ldr r1, ov01_data_021FA434
@@ -9661,7 +9661,7 @@ ov01_func_021FA490: @ 0x021FA490
 	bl func_02031A5C
 	cmp r0, #0
 	bne .L_021FB648
-	bl ov01_func_021FE5A0
+	bl FreePlay_PickThreeOpponents
 	bl ov01_func_021FEC30
 	ldr r0, ov01_data_021FB3F8
 	bl func_020529D0
@@ -9711,7 +9711,7 @@ ov01_func_021FA490: @ 0x021FA490
 	ldrne r0, ov01_data_021FB3BC
 	movne r1, #0x28
 	strh r1, [r0, #0xa8]
-	bl ov01_func_021FF990
+	bl Comm_ConfirmMembers
 	bl ov01_func_022000D4
 	ldr r0, ov01_data_021FB3FC
 	bl func_020529D0

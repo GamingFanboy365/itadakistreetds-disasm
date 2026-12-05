@@ -1648,7 +1648,7 @@ ov01_data_021E38AC: @ 0x021E38AC
 	.word ov01_func_021E38BC
 	.global ov01_data_021E38B0
 ov01_data_021E38B0: @ 0x021E38B0
-	.word ov01_func_021E3A3C
+	.word Comm_JoinOrCreateGroup
 	.global ov01_data_021E38B4
 ov01_data_021E38B4: @ 0x021E38B4
 	.word ov01_func_021E51C4
@@ -1776,8 +1776,8 @@ ov01_data_021E3A34: @ 0x021E3A34
 ov01_data_021E3A38: @ 0x021E3A38
 	.word ov01_func_021E383C
 
-	arm_func_start ov01_func_021E3A3C
-ov01_func_021E3A3C: @ 0x021E3A3C
+	arm_func_start Comm_JoinOrCreateGroup
+Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x18
 	ldr r0, ov01_data_021E4800
@@ -5495,7 +5495,7 @@ ov01_func_021E6928: @ 0x021E6928
 	ldr r0, ov01_data_021E6B40
 	ldr r1, ov01_data_021E6B44
 	mov r2, #0
-	bl ov01_func_021DCFB8
+	bl Comm_PickItemTradePartner
 	mov r2, #0
 	ldr r1, ov01_data_021E6B20
 	mov r0, r2
@@ -5765,7 +5765,7 @@ ov01_func_021E6B48: @ 0x021E6B48
 	b .L_021E7468
 .L_021E6E04:
 	ldr r0, ov01_data_021E74B8
-	bl ov01_func_021DC338
+	bl Comm_ExchangeMemberCards
 	cmp r0, #0
 	beq .L_021E7468
 	mov r0, #9
@@ -5778,13 +5778,13 @@ ov01_func_021E6B48: @ 0x021E6B48
 	moveq r2, #1
 	ldr r0, ov01_data_021E74BC
 	movne r2, #0
-	bl ov01_func_021DCFB8
+	bl Comm_PickItemTradePartner
 	mov r0, #0xa
 	bl ov01_func_021E6404
 	b .L_021E7468
 .L_021E6E48:
 	ldr r0, ov01_data_021E74BC
-	bl ov01_func_021DD084
+	bl Comm_ItemTradeChoice
 	cmp r0, #0
 	beq .L_021E6EB0
 	ldr r0, ov01_data_021E74BC
@@ -9217,7 +9217,7 @@ ov01_data_021E9AC8: @ 0x021E9AC8
 	.word ov01_func_021E9AD8
 	.global ov01_data_021E9ACC
 ov01_data_021E9ACC: @ 0x021E9ACC
-	.word ov01_func_021E9BFC
+	.word Wfc_ShowUserInfoWarnings
 	.global ov01_data_021E9AD0
 ov01_data_021E9AD0: @ 0x021E9AD0
 	.word ov01_func_021EB534
@@ -9321,8 +9321,8 @@ ov01_data_021E9BF4: @ 0x021E9BF4
 ov01_data_021E9BF8: @ 0x021E9BF8
 	.word 0x0224654C
 
-	arm_func_start ov01_func_021E9BFC
-ov01_func_021E9BFC: @ 0x021E9BFC
+	arm_func_start Wfc_ShowUserInfoWarnings
+Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	ldr r0, ov01_data_021EAB94

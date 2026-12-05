@@ -1282,16 +1282,16 @@ ov01_data_0221DC0C: @ 0x0221DC0C
 	.word ov01_func_0221F790
 	.global ov01_data_0221DC10
 ov01_data_0221DC10: @ 0x0221DC10
-	.word ov01_func_0221DC1C
+	.word Friend_EnterFriendCode
 	.global ov01_data_0221DC14
 ov01_data_0221DC14: @ 0x0221DC14
-	.word ov01_func_0221E0A0
+	.word Friend_RegisterNameAndCode
 	.global ov01_data_0221DC18
 ov01_data_0221DC18: @ 0x0221DC18
 	.word ov01_func_0221F6D4
 
-	arm_func_start ov01_func_0221DC1C
-ov01_func_0221DC1C: @ 0x0221DC1C
+	arm_func_start Friend_EnterFriendCode
+Friend_EnterFriendCode: @ 0x0221DC1C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_0221E048
@@ -1638,8 +1638,8 @@ ov01_data_0221E098: @ 0x0221E098
 ov01_data_0221E09C: @ 0x0221E09C
 	.word 0x02241DDC
 
-	arm_func_start ov01_func_0221E0A0
-ov01_func_0221E0A0: @ 0x0221E0A0
+	arm_func_start Friend_RegisterNameAndCode
+Friend_RegisterNameAndCode: @ 0x0221E0A0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	ldr r0, ov01_data_0221F020
@@ -8862,7 +8862,7 @@ ov01_func_0222415C: @ 0x0222415C
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl ov01_func_02224E7C
-	bl ov01_func_022242A0
+	bl Tour_Welcome
 	bl ov01_func_02224A04
 	pop {r3, pc}
 	.global ov01_data_02224204
@@ -8918,8 +8918,8 @@ ov01_data_02224298: @ 0x02224298
 ov01_data_0222429C: @ 0x0222429C
 	.word 0x04001000
 
-	arm_func_start ov01_func_022242A0
-ov01_func_022242A0: @ 0x022242A0
+	arm_func_start Tour_Welcome
+Tour_Welcome: @ 0x022242A0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x28
 	mov r4, #0x4000000

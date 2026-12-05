@@ -923,3 +923,57 @@ ov00 021ECD68 Auction_PutShopUp              # G58 "put this shop up for sale?",
 ov00 021ED3D0 Auction_PickOwnShop            # G57
 ov00 021EDFD0 Auction_ShowResult             # G63 winning bid, G64 bought by the bank
 ov00 021EF494 Trade_ExchangeShops            # G79/83/87/88 shop exchange
+
+# --- ov01 / ov02: named from the messages each function shows (tools/msgrefs.py).
+#     W = WiFiMsg, P = ThemeParkSysMsg, C = ThemeParkCharaMsg, S = shopMsg, T = TourMsg.
+ov01 021DC338 Comm_ExchangeMemberCards       # W72/74/75/76 member-card exchange, became friends
+ov01 021DCFB8 Comm_PickItemTradePartner      # W80
+ov01 021DD084 Comm_ItemTradeChoice           # W78/79/93/134
+ov01 021DD82C Comm_ItemTradeRequest          # W134/144/151 request sent / received
+ov01 021E3A3C Comm_JoinOrCreateGroup         # W131/132/133/117
+ov01 021E9BFC Wfc_ShowUserInfoWarnings       # W4/7/8/10 DS / DS-card Wi-Fi user info
+ov01 021ECDF4 Shop_Welcome                   # S0/1/3 dress-up shop greeting, C1
+ov01 021F1784 Park_NoSuspendData             # C70 tour mode / C71 free play suspend data missing
+ov01 021F31A4 Friend_RosterFull              # C30/31 cannot register more friends
+ov01 021F4270 Park_SaveAndAskContinue        # C60/61/62/65
+ov01 021F4A7C Friend_ShowOwnFriendCode       # W97/99/100
+ov01 021F75B0 Comm_PickMap                   # W107/108, P26
+ov01 021F9E94 Comm_PickRemainingOpponents    # W103/104
+ov01 021FE5A0 FreePlay_PickThreeOpponents    # P2 "choose 3 people to play with"
+ov01 021FF990 Comm_ConfirmMembers            # W105/106
+ov01 0221DC1C Friend_EnterFriendCode         # C47
+ov01 0221E0A0 Friend_RegisterNameAndCode     # P183/201/112/119
+ov01 022242A0 Tour_Welcome                   # T0 "welcome to tour mode"
+ov01 02226424 Park_AskPlayerName             # P173/175/176
+ov01 02229C48 Park_PickNameToErase           # P179
+ov01 02229F9C Park_ExplainMemberCard         # P186/187/189/190
+ov01 0222C4D0 Park_RegisterNameAndGender     # P183/201/176/192
+ov01 0222EB70 Park_AskName                   # P191
+ov01 0222F23C Park_ConfirmFace               # P196
+ov02 021D6830 Comm_AskRematch                # W128 "play again?"
+ov02 021D814C Comm_EndSession                # W115/118/156
+# --- ov00: more scenes named from their messages (G = GameSysMsg, C = chanceEventMsg).
+ov00 021D0688 ChanceEvt_Income27GPerShop     # C47 "{n} shops x 27G = {total}G income", C12 no shops
+ov00 021D0740 ChanceEvt_PickOtherPlayerSquare # C48 "pick a square where another player is"
+ov00 021D1144 ChanceEvt_Pay20GPerShop        # C74 "{n} shops x 20G = {total}G payment", C12
+ov00 021D1A28 ChanceEvt_Get10AreaStock       # C96 "got 10 shares of {area} stock"
+ov00 021D1C88 ChanceEvt_Income20GPerShop     # C104 "{n} shops x 20G = {total}G income", C12
+ov00 021D5984 Board_ConfirmFlyToPlayer       # G132 "fly to {name}'s location, OK?"
+ov00 021E3A98 Square_ShowLandingEvent        # G23 holiday, G25 roll again, G24 stock shop, G38 balloon, G39, G41 own bar
+ov00 021F0498 Trade_PickOwnShopsToExchange   # G80/81/82 "pick your shop to exchange", G108
+ov00 021F0834 Trade_PickOtherShopsToExchange # G84/86 "pick another player's shop to exchange", G108
+ov00 021F7558 Player_NotEnoughMoney          # G48-51 "not enough money; sell stock/shops"
+ov00 021F8514 Square_AskBuyShop              # G11/12/13 buy this shop (5x price), G97 build on vacant lot
+ov00 021F9094 Bank_AskSellShop               # G52 "sell this shop to the bank for {n}G?"
+ov00 021F9270 Bank_PickShopToSell            # G65 "pick your shop to sell", G108
+ov00 021F960C Invest_Begin                   # G7 all shops at max, G32 cannot grow, C61/C62 cannot pay 100G
+ov00 021F9D34 Invest_AskInvest               # C17/C60/C136, G5 "landed on own shop, may invest"
+ov00 021FA2E4 Invest_PickShop                # G9 "pick a shop to invest in", G108
+ov00 021FAE84 Board_AskMoveAnywhere          # G34 "may move to any square", G36 balloon
+ov00 021FB050 Board_PickDestinationSquare    # G35 "pick the square to go to", G108
+ov00 021FBD84 Board_OfferBuyUnownedShop      # G43 "may buy an unowned shop", G45 none available
+ov00 021FC024 Board_PickUnownedShopToBuy     # G44, G46 not enough assets, G108
+ov00 021FC598 Build_PickShopType             # G26 "which shop to build?", G100 rebuild, G161
+ov00 021FC938 Build_PickVacantLot            # G98 "pick the vacant lot to rebuild", G108
+ov00 021FD104 Menu_AskComputerTakeover       # G109 "let the computer take over?"
+ov00 021FDBD8 Options_ShowSetOrCancelled     # G115 "options set", G116 "cancelled"

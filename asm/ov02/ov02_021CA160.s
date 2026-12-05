@@ -1991,7 +1991,7 @@ ov02_func_021CB8F0: @ 0x021CB8F0
 	cmp r0, #0
 	pop {r3, pc}
 .L_021CBA18:
-	bl ov02_func_021D6830
+	bl Comm_AskRematch
 	add sp, sp, #0x10
 	cmp r0, #0
 	pop {r3, pc}
@@ -2046,7 +2046,7 @@ ov02_func_021CB8F0: @ 0x021CB8F0
 	cmp r0, #0
 	pop {r3, pc}
 .L_021CBAC8:
-	bl ov02_func_021D814C
+	bl Comm_EndSession
 	add sp, sp, #0x10
 	pop {r3, pc}
 .L_021CBAD4:

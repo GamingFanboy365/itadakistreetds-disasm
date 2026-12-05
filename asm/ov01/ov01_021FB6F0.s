@@ -2178,7 +2178,7 @@ ov01_func_021FD0D4: @ 0x021FD0D4
 	cmp r8, #4
 	add sb, sb, #0x14
 	blt .L_021FD328
-	bl ov01_func_021FE5A0
+	bl FreePlay_PickThreeOpponents
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global ov01_data_021FD368
@@ -3599,8 +3599,8 @@ ov01_data_021FE598: @ 0x021FE598
 ov01_data_021FE59C: @ 0x021FE59C
 	.word 0x02248864
 
-	arm_func_start ov01_func_021FE5A0
-ov01_func_021FE5A0: @ 0x021FE5A0
+	arm_func_start FreePlay_PickThreeOpponents
+FreePlay_PickThreeOpponents: @ 0x021FE5A0
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x28
 	bl ov01_func_021FD7A8
@@ -5062,8 +5062,8 @@ ov01_data_021FF988: @ 0x021FF988
 ov01_data_021FF98C: @ 0x021FF98C
 	.word 0x022487FC
 
-	arm_func_start ov01_func_021FF990
-ov01_func_021FF990: @ 0x021FF990
+	arm_func_start Comm_ConfirmMembers
+Comm_ConfirmMembers: @ 0x021FF990
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x40
 	bl ov01_func_021FE13C

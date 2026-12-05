@@ -4671,8 +4671,8 @@ ov02_data_021D6828: @ 0x021D6828
 ov02_data_021D682C: @ 0x021D682C
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D6830
-ov02_func_021D6830: @ 0x021D6830
+	arm_func_start Comm_AskRematch
+Comm_AskRematch: @ 0x021D6830
 	push {r3, lr}
 	sub sp, sp, #0x28
 	ldr r1, ov02_data_021D6A58
@@ -6640,8 +6640,8 @@ ov02_data_021D8144: @ 0x021D8144
 ov02_data_021D8148: @ 0x021D8148
 	.word 0x00003052
 
-	arm_func_start ov02_func_021D814C
-ov02_func_021D814C: @ 0x021D814C
+	arm_func_start Comm_EndSession
+Comm_EndSession: @ 0x021D814C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x3cc
 	ldr r0, ov02_data_021D9090

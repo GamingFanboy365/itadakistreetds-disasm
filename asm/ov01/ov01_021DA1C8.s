@@ -2544,8 +2544,8 @@ ov01_func_021DC2C8: @ 0x021DC2C8
 ov01_data_021DC334: @ 0x021DC334
 	.word 0x021BF238
 
-	arm_func_start ov01_func_021DC338
-ov01_func_021DC338: @ 0x021DC338
+	arm_func_start Comm_ExchangeMemberCards
+Comm_ExchangeMemberCards: @ 0x021DC338
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x28
 	ldr r1, ov01_data_021DCAB8
@@ -3496,8 +3496,8 @@ ov01_func_021DCFA4: @ 0x021DCFA4
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021DCFB8
-ov01_func_021DCFB8: @ 0x021DCFB8
+	arm_func_start Comm_PickItemTradePartner
+Comm_PickItemTradePartner: @ 0x021DCFB8
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -3556,8 +3556,8 @@ ov01_data_021DD07C: @ 0x021DD07C
 ov01_data_021DD080: @ 0x021DD080
 	.word 0x021BF238
 
-	arm_func_start ov01_func_021DD084
-ov01_func_021DD084: @ 0x021DD084
+	arm_func_start Comm_ItemTradeChoice
+Comm_ItemTradeChoice: @ 0x021DD084
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x14
 	ldr r1, ov01_data_021DD674
@@ -3662,7 +3662,7 @@ ov01_func_021DD084: @ 0x021DD084
 	b .L_021DD668
 .L_021DD1D4:
 	mov r0, r6
-	bl ov01_func_021DD82C
+	bl Comm_ItemTradeRequest
 	b .L_021DD668
 .L_021DD1E0:
 	mov r0, #4
@@ -3766,7 +3766,7 @@ ov01_func_021DD084: @ 0x021DD084
 	b .L_021DD668
 .L_021DD358:
 	mov r0, r6
-	bl ov01_func_021DD82C
+	bl Comm_ItemTradeRequest
 	add r0, r6, #0xc
 	bl ov01_func_021DDC84
 	mov r4, r0
@@ -3869,7 +3869,7 @@ ov01_func_021DD084: @ 0x021DD084
 	b .L_021DD668
 .L_021DD4E0:
 	mov r0, r6
-	bl ov01_func_021DD82C
+	bl Comm_ItemTradeRequest
 	mov r0, r5
 	ldr r1, [r0]
 	ldr r4, [r6, #0x1c]
@@ -3899,7 +3899,7 @@ ov01_func_021DD084: @ 0x021DD084
 	b .L_021DD668
 .L_021DD554:
 	mov r0, r6
-	bl ov01_func_021DD82C
+	bl Comm_ItemTradeRequest
 	mov r0, r5
 	ldr r2, [r0]
 	add r1, sp, #0x10
@@ -4139,8 +4139,8 @@ ov01_func_021DD7AC: @ 0x021DD7AC
 ov01_data_021DD828: @ 0x021DD828
 	.word 0x021BF238
 
-	arm_func_start ov01_func_021DD82C
-ov01_func_021DD82C: @ 0x021DD82C
+	arm_func_start Comm_ItemTradeRequest
+Comm_ItemTradeRequest: @ 0x021DD82C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x10
 	ldr r1, ov01_data_021DDBDC
@@ -5458,7 +5458,7 @@ ov01_func_021DE664: @ 0x021DE664
 	ldr r0, ov01_data_021DE9E0
 	ldr r1, ov01_data_021DE9E4
 	mov r2, #0
-	bl ov01_func_021DCFB8
+	bl Comm_PickItemTradePartner
 .L_021DE978:
 	mov r0, #0
 	bl ov01_func_021DE524
@@ -7200,7 +7200,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	b .L_021E0894
 .L_021E0064:
 	ldr r0, ov01_data_021E08C0
-	bl ov01_func_021DC338
+	bl Comm_ExchangeMemberCards
 	cmp r0, #0
 	beq .L_021E0894
 	mov r0, #9
@@ -7213,13 +7213,13 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	moveq r2, #1
 	ldr r0, ov01_data_021E08C4
 	movne r2, #0
-	bl ov01_func_021DCFB8
+	bl Comm_PickItemTradePartner
 	mov r0, #0xa
 	bl ov01_func_021DE524
 	b .L_021E0894
 .L_021E00A8:
 	ldr r0, ov01_data_021E08C4
-	bl ov01_func_021DD084
+	bl Comm_ItemTradeChoice
 	cmp r0, #0
 	beq .L_021E0110
 	ldr r0, ov01_data_021E08C4

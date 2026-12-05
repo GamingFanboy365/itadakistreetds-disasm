@@ -1665,7 +1665,7 @@ ov01_data_02226414: @ 0x02226414
 	.word ov01_func_02228458
 	.global ov01_data_02226418
 ov01_data_02226418: @ 0x02226418
-	.word ov01_func_02226424
+	.word Park_AskPlayerName
 	.global ov01_data_0222641C
 ov01_data_0222641C: @ 0x0222641C
 	.word ov01_func_02226BBC
@@ -1673,8 +1673,8 @@ ov01_data_0222641C: @ 0x0222641C
 ov01_data_02226420: @ 0x02226420
 	.word ov01_func_02228380
 
-	arm_func_start ov01_func_02226424
-ov01_func_02226424: @ 0x02226424
+	arm_func_start Park_AskPlayerName
+Park_AskPlayerName: @ 0x02226424
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	ldr r1, ov01_data_02226B30
@@ -2910,7 +2910,7 @@ ov01_func_02226BBC: @ 0x02226BBC
 	bl ov01_func_0221CDC0
 	b .L_0222833C
 .L_022274D4:
-	bl ov01_func_02229C48
+	bl Park_PickNameToErase
 	b .L_0222833C
 .L_022274DC:
 	ldr r1, ov01_data_02227BF4
@@ -3641,7 +3641,7 @@ ov01_data_02227C10: @ 0x02227C10
 	str r0, [r1]
 	b .L_0222833C
 .L_02227E84:
-	bl ov01_func_02229F9C
+	bl Park_ExplainMemberCard
 	b .L_0222833C
 .L_02227E8C:
 	ldr r1, ov01_data_0222835C
@@ -5803,8 +5803,8 @@ ov01_data_022297C4: @ 0x022297C4
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov01_func_02229C48
-ov01_func_02229C48: @ 0x02229C48
+	arm_func_start Park_PickNameToErase
+Park_PickNameToErase: @ 0x02229C48
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_02229F68
@@ -6057,8 +6057,8 @@ ov01_data_02229F94: @ 0x02229F94
 ov01_data_02229F98: @ 0x02229F98
 	.word 0x000030B3
 
-	arm_func_start ov01_func_02229F9C
-ov01_func_02229F9C: @ 0x02229F9C
+	arm_func_start Park_ExplainMemberCard
+Park_ExplainMemberCard: @ 0x02229F9C
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_0222A3D8
@@ -8813,7 +8813,7 @@ ov01_data_0222C324: @ 0x0222C324
 	.word ov01_func_0222C330
 	.global ov01_data_0222C328
 ov01_data_0222C328: @ 0x0222C328
-	.word ov01_func_0222C4D0
+	.word Park_RegisterNameAndGender
 	.global ov01_data_0222C32C
 ov01_data_0222C32C: @ 0x0222C32C
 	.word ov01_func_0222DB4C
@@ -8949,8 +8949,8 @@ ov01_data_0222C4C8: @ 0x0222C4C8
 ov01_data_0222C4CC: @ 0x0222C4CC
 	.word 0x022433BC
 
-	arm_func_start ov01_func_0222C4D0
-ov01_func_0222C4D0: @ 0x0222C4D0
+	arm_func_start Park_RegisterNameAndGender
+Park_RegisterNameAndGender: @ 0x0222C4D0
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x40
 	ldr r0, ov01_data_0222D400
@@ -9630,7 +9630,7 @@ ov01_func_0222C4D0: @ 0x0222C4D0
 	bl func_020319FC
 	b .L_0222DA78
 .L_0222CE24:
-	bl ov01_func_0222F23C
+	bl Park_ConfirmFace
 	b .L_0222DA78
 .L_0222CE2C:
 	ldr r0, ov01_data_0222D410

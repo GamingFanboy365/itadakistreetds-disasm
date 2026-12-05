@@ -1931,7 +1931,7 @@ ov01_data_021EC7F8: @ 0x021EC7F8
 	.word ov01_func_021EC804
 	.global ov01_data_021EC7FC
 ov01_data_021EC7FC: @ 0x021EC7FC
-	.word ov01_func_021ECDF4
+	.word Shop_Welcome
 	.global ov01_data_021EC800
 ov01_data_021EC800: @ 0x021EC800
 	.word ov01_func_021EE5D0
@@ -2378,8 +2378,8 @@ ov01_data_021ECDEC: @ 0x021ECDEC
 ov01_data_021ECDF0: @ 0x021ECDF0
 	.word 0x0223E008
 
-	arm_func_start ov01_func_021ECDF4
-ov01_func_021ECDF4: @ 0x021ECDF4
+	arm_func_start Shop_Welcome
+Shop_Welcome: @ 0x021ECDF4
 	push {r4, lr}
 	sub sp, sp, #0x40
 	ldr r0, ov01_data_021EDDB0
@@ -2693,7 +2693,7 @@ ov01_func_021ECDF4: @ 0x021ECDF4
 	bl func_0205254C
 	b .L_021EE518
 .L_021ED104:
-	bl ov01_func_021F1784
+	bl Park_NoSuspendData
 	b .L_021EE518
 .L_021ED10C:
 	bl ov01_func_021F216C
@@ -3763,7 +3763,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	bl ov01_func_0221DBDC
 	b .L_021EE518
 .L_021EDF98:
-	bl ov01_func_021F31A4
+	bl Friend_RosterFull
 	b .L_021EE518
 .L_021EDFA0:
 	bl ov01_func_021F3578
@@ -3801,7 +3801,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	str r1, [r0, #8]
 	b .L_021EE518
 .L_021EE01C:
-	bl ov01_func_021F4A7C
+	bl Friend_ShowOwnFriendCode
 	b .L_021EE518
 .L_021EE024:
 	ldr r0, [r3, #0x418]
@@ -4056,7 +4056,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	bl func_020525CC
 	b .L_021EE518
 .L_021EE3C4:
-	bl ov01_func_021F4270
+	bl Park_SaveAndAskContinue
 	b .L_021EE518
 .L_021EE3CC:
 	mov r0, #3
@@ -7816,8 +7816,8 @@ ov01_data_021F177C: @ 0x021F177C
 ov01_data_021F1780: @ 0x021F1780
 	.word 0x020D3420
 
-	arm_func_start ov01_func_021F1784
-ov01_func_021F1784: @ 0x021F1784
+	arm_func_start Park_NoSuspendData
+Park_NoSuspendData: @ 0x021F1784
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x138
 	ldr r1, ov01_data_021F2090
