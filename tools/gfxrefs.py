@@ -44,18 +44,51 @@ def cstring(images, addr):
                 return s if EXT.search(s) else None
     return None
 
-def getter_arg(body, i, reg):
-    """reg at body[i] holds the result of a G2(S)_Get*Ptr call?"""
+# Char-base getters not named in the symbols, identified by the register
+# they read (BGxCNT char base bits, like the named SDK getters):
+#   func_020044C8 main BG2CNT, func_02004558 main BG3CNT,
+#   func_02004518 sub BG2CNT, func_020045B0 sub BG3CNT
+CHAR_GETTERS = {'func_020044C8': ('main', 'BG2'), 'func_02004558': ('main', 'BG3'),
+                'func_02004518': ('sub', 'BG2'), 'func_020045B0': ('sub', 'BG3')}
+# func_02031714(i): char base of BG i (0-3 main BG0-3, 4-7 sub BG0-3)
+CHAR_BY_INDEX = 'func_02031714'
+
+def _getter_at(body, j):
+    """('vram', engine, 'BGn', 'char'|'scr') if body[j] calls a getter."""
+    g = GETTER.match(body[j])
+    if g:
+        return ('vram', 'main' if g.group(1) == 'G2' else 'sub', g.group(2), g.group(3).lower())
+    c = re.match(r'(?:bl|blx)\s+(\w+)$', body[j])
+    if c and c.group(1) in CHAR_GETTERS:
+        return ('vram',) + CHAR_GETTERS[c.group(1)] + ('char',)
+    if c and c.group(1) == CHAR_BY_INDEX:
+        k = j - 1                            # r0 = constant index just before
+        while k >= 0 and body[k] != 'LABEL':
+            if msgrefs.writes(body[k], 'r0') or re.match(r'(bl|blx)\b', body[k]):
+                mm = re.match(r'mov\s+r0, #(\d+|0x[0-9a-f]+)$', body[k])
+                if mm and int(mm.group(1), 0) < 8:
+                    n = int(mm.group(1), 0)
+                    return ('vram', 'main' if n < 4 else 'sub', 'BG%d' % (n % 4), 'char')
+                return None
+            k -= 1
+    return None
+
+def getter_arg(body, i, reg, off=0):
+    """reg at body[i] holds the result of a char/screen base getter (plus
+    a constant offset, returned as a 5th element when it is not 0)?"""
     j = i - 1
     while j >= 0 and body[j] != 'LABEL':
         p = body[j]
         if msgrefs.writes(p, reg) or re.match(r'(bl|blx)\b', p):
             m = re.match(r'mov\s+%s, r0$' % reg, p)
+            a = re.match(r'add\s+%s, (\w+), #(0x[0-9a-f]+|\d+)$' % reg, p)
+            if a and off == 0:
+                return getter_arg(body, j, a.group(1), int(a.group(2), 0))
             src = j - 1 if m else (j if reg == 'r0' else None)
             if src is not None and src >= 0:
-                g = GETTER.match(body[src])
+                g = _getter_at(body, src)
                 if g:
-                    return ('vram', 'main' if g.group(1) == 'G2' else 'sub', g.group(2), g.group(3).lower())
+                    return g + ((off,) if off else ())
             return None
         j -= 1
     return None
@@ -647,4 +680,64 @@ def bg_controls(mods=None):
                 if a in BGCNT:
                     km, v = _bits(body, i, mm.group(1), words, fr)
                     out.append((m, name, i) + BGCNT[a] + (km, v))
+    return out
+
+# ---- map fragments: width from the code that copies them -------------------
+
+# Rectangle copiers into a 32-wide BG map (destination row step 0x40 bytes).
+# name -> index of the argument that is the SOURCE row length in entries:
+#   func_02045B4C(src, dst, w, h)              rows of w, source step w
+#   func_02045B94(src, pal, dst, w, h)         the same, palette bits set
+#   func_02045BFC(src, srcw, dst, w, h)        source step srcw
+#   func_02045C48(src, pal, srcw, dst, w, h)   source step srcw, palette set
+MAP_COPIERS = {'func_02045B4C': 2, 'func_02045B94': 3, 'func_02045BFC': 1, 'func_02045C48': 2}
+HEAP_LOADS = ('func_020325BC', 'func_02032634')
+
+def _heap_src(m, name, body, i, reg, words, fr, at, fields, depth=0):
+    """Path of the heap-loaded file reg points into at body[i]: through
+    mov/add back to a heap load in this block, or to a global field that
+    holds one (heap_fields)."""
+    j = i - 1
+    while j >= 0 and body[j] != 'LABEL' and depth < 8:
+        p = body[j]
+        if re.match(r'(bl|blx)\b', p):
+            if reg == 'r0':
+                return at.get((m, name, j))
+            if reg in ('r1', 'r2', 'r3', 'ip'):
+                return None
+        if msgrefs.writes(p, reg):
+            mm = re.match(r'mov\s+%s, (\w+)$' % reg, p)
+            if mm:
+                return _heap_src(m, name, body, j, mm.group(1), words, fr, at, fields, depth + 1)
+            mm = re.match(r'add\s+%s, (\w+), (?:#\S+|\w+(?:, lsl #\d+)?)$' % reg, p)
+            if mm:
+                return _heap_src(m, name, body, j, mm.group(1), words, fr, at, fields, depth + 1)
+            mm = re.match(r'ldr\s+%s, \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$' % reg, p)
+            if mm:
+                b = msgrefs.trace(body, j, mm.group(1), words, fr)
+                if b and b[0] == 'const':
+                    return fields.get(b[1] + int(mm.group(2) or '0', 0))
+            return None
+        j -= 1
+    return None
+
+def fragment_widths(mods=None, found=None):
+    """{isc path: [(width or None, module, fn)]} for every MAP_COPIERS call
+    whose source traces back to a heap-loaded .isc."""
+    found = found if found is not None else refs(mods)
+    at = {(r[0], r[1], r[2]): r[5] for r in found if r[3] in HEAP_LOADS and r[4] == 0 and r[5].endswith('.isc')}
+    fields = {a: p for a, p in heap_fields(mods, found).items() if p.endswith('.isc')}
+    out = {}
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                c = re.match(r'(?:bl|blx)\s+(\w+)$', ins)
+                if not c or c.group(1) not in MAP_COPIERS:
+                    continue
+                p = _heap_src(m, name, body, i, 'r0', words, fr, at, fields)
+                if p:
+                    w = msgrefs.argval(body, i, MAP_COPIERS[c.group(1)], words, fr)
+                    out.setdefault(p, []).append((w[1] if w and w[0] == 'const' else None, m, name))
     return out

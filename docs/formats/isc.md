@@ -21,8 +21,15 @@ width or height. Two kinds exist:
   where it can (see [graphics.md](graphics.md)).
 * **Fragments**: any other size (e.g. 448 bytes), copied into part of a
   map by code that knows the width. Their width is not in the file. The
-  extractor guesses it from the tile numbers: in a tile sheet 32 tiles wide,
-  the tile below is usually +0x20. Such guesses are marked as unproven.
+  extractor takes it from the code when a rectangle copier is passed the
+  heap copy with a constant width (see [graphics.md](graphics.md)).
+  Otherwise it guesses from the tile numbers: in a tile sheet 32 tiles
+  wide, the tile below is usually +0x20. Such guesses are marked as
+  unproven.
+
+Tile numbers count from the BG's char base, not from the start of the
+`.icg`. When the code loads a tile set at an offset (main BG1 +0x6000 on
+the board), the map's first tile of that set is offset / tile size.
 
 Tile numbers count 32-byte tiles on a 16-colour BG and 64-byte tiles on a
 256-colour BG (BGxCNT bit 7). The ending pictures (`end_u_*.isc`, main BG1
