@@ -3,10 +3,13 @@
 
 usage: msgtool.py dump <file.itms> [<out.txt>]
        msgtool.py dumpall <files_dir> <out_dir>
+       msgtool.py build <in.txt> <template.itms> <out.itms>
+       msgtool.py roundtrip <files_dir>          (self-test)
 
 Text format: one message per block, "#### <index>" header line, then the text.
 Control codes are written {XX} (hex) or {XX:YYYY} for codes with an argument;
-{01} is shown as a line break after it.
+{01} is shown as a line break after it.  Glyphs that have no unique
+character (ligatures, duplicate or unidentified glyphs) are written [XXX].
 """
 import os, struct, sys
 
@@ -42,6 +45,60 @@ def parse(d):
     base = 6 + w * (n + 1)
     return [struct.unpack_from('<%dH' % ((t[i + 1] - t[i]) // 2), d, base + t[i]) for i in range(n)]
 
+_CANON = {}
+def _canon(cm):
+    """char -> code, only for characters that are a single, unique glyph."""
+    k = id(cm)
+    if k not in _CANON:
+        inv = {}
+        for c, ch in sorted(cm.items()):
+            if len(ch) != 1 or ch in ('_', '〓', '{', '}', '[', ']', '#', '\n'): continue
+            inv.setdefault(ch, c)
+        _CANON[k] = inv
+    return _CANON[k]
+
+def encode(text, cm):
+    inv = _canon(cm)
+    out, i = [], 0
+    while i < len(text):
+        ch = text[i]
+        if ch == '{':
+            j = text.index('}', i); tok = text[i + 1:j]; i = j + 1
+            if tok.startswith('TRAIL:'):
+                out.append(0); out += [int(x, 16) for x in tok[6:].split()]; return out
+            if ':' in tok:
+                a, b = tok.split(':'); out += [int(a, 16), int(b, 16)]
+            else:
+                out.append(int(tok, 16))
+                if tok == '01' and text[i:i + 1] == '\n': i += 1
+        elif ch == '[':
+            j = text.index(']', i); out.append(int(text[i + 1:j], 16)); i = j + 1
+        else:
+            if ch not in inv: raise ValueError('no glyph for %r in %r' % (ch, text))
+            out.append(inv[ch]); i += 1
+    out.append(0)
+    return out
+
+def read_script(path):
+    """Parse a dump back into {index: text}."""
+    msgs, cur, buf = {}, None, []
+    for line in open(path, encoding='utf-8').read().split('\n'):
+        if line.startswith('#### '):
+            if cur is not None: msgs[cur] = '\n'.join(buf)
+            cur, buf = int(line[5:]), []
+        else:
+            buf.append(line)
+    if cur is not None: msgs[cur] = '\n'.join(buf)
+    return {k: (v[:-2] if v.endswith('\n\n') else v.rstrip('\n')) for k, v in msgs.items()}
+
+def build(msgs_codes, width):
+    n = len(msgs_codes)
+    offs, data = [0], bytearray()
+    for m in msgs_codes:
+        data += struct.pack('<%dH' % len(m), *m); offs.append(len(data))
+    if width == 2 and offs[-1] > 0xFFFF: width = 4
+    return b'itms' + struct.pack('<H', n) + struct.pack('<%d%s' % (n + 1, 'I' if width == 4 else 'H'), *offs) + bytes(data)
+
 def decode(codes, cm):
     s, i = [], 0
     while i < len(codes):
@@ -56,7 +113,7 @@ def decode(codes, cm):
                 s.append('{%02X}' % c)
         else:
             ch = cm.get(c)
-            s.append(ch if ch and ch not in ('_', '〓') else '[%03X]' % c)
+            s.append(ch if ch and _canon(cm).get(ch) == c else '[%03X]' % c)
     if i < len(codes): s.append('{TRAIL:%s}' % ' '.join('%04X' % x for x in codes[i:]))
     return ''.join(s)
 
@@ -70,6 +127,26 @@ if __name__ == '__main__':
         t = dump(sys.argv[2], cm)
         if len(sys.argv) > 3: open(sys.argv[3], 'w', encoding='utf-8').write(t)
         else: sys.stdout.write(t)
+    elif sys.argv[1] == 'build':
+        msgs = read_script(sys.argv[2])
+        tmpl = open(sys.argv[3], 'rb').read()
+        orig = parse(tmpl)
+        codes = [encode(msgs[k], cm) if k in msgs else list(orig[k]) for k in range(len(orig))]
+        open(sys.argv[4], 'wb').write(build(codes, table_width(tmpl)))
+    elif sys.argv[1] == 'roundtrip':
+        import tempfile
+        bad = 0
+        for dp, dn, fns in os.walk(sys.argv[2]):
+            for f in fns:
+                if not f.endswith('.itms'): continue
+                d = open(os.path.join(dp, f), 'rb').read()
+                with tempfile.NamedTemporaryFile('w', encoding='utf-8', suffix='.txt', delete=False) as t:
+                    t.write(dump(os.path.join(dp, f), cm)); tn = t.name
+                msgs = read_script(tn); os.remove(tn)
+                out = build([encode(msgs[k], cm) for k in range(len(msgs))], table_width(d))
+                if out != d: bad += 1; print('MISMATCH', f)
+        print('round trip:', 'OK' if not bad else '%d files differ' % bad)
+        sys.exit(1 if bad else 0)
     elif sys.argv[1] == 'dumpall':
         for dp, dn, fns in os.walk(sys.argv[2]):
             for f in fns:

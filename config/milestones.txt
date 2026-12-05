@@ -4,7 +4,7 @@
 [x] Message container format (.itms) documented (control codes still TODO)
 [x] Text encoding table (glyph index -> character) recovered (config/charmap.txt)
 [x] Text dumper (itms -> editable script): tools/msgtool.py
-[ ] Text inserter (script -> itms) with re-pointering
+[x] Text inserter (script -> itms) with re-pointering: msgtool.py build (round-trips all files)
 [x] In-game font located and documented (ARM9 0x020C4180, 10x10 2bpp)
 [ ] English (Latin) font drawn and inserted
 [ ] Variable-width text rendering hack (if needed)
