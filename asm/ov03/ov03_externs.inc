@@ -16,58 +16,58 @@
 	.type GXS_SetGraphicsMode, %function
 	.set func_020030EC, 0x020030EC
 	.type func_020030EC, %function
-	.set func_0200322C, 0x0200322C
-	.type func_0200322C, %function
-	.set func_020034BC, 0x020034BC
-	.type func_020034BC, %function
-	.set func_0200360C, 0x0200360C
-	.type func_0200360C, %function
-	.set func_0200370C, 0x0200370C
-	.type func_0200370C, %function
-	.set func_020037B8, 0x020037B8
-	.type func_020037B8, %function
-	.set func_02003990, 0x02003990
-	.type func_02003990, %function
-	.set func_02003A78, 0x02003A78
-	.type func_02003A78, %function
-	.set func_02003BAC, 0x02003BAC
-	.type func_02003BAC, %function
-	.set func_02003C58, 0x02003C58
-	.type func_02003C58, %function
-	.set func_02003C78, 0x02003C78
-	.type func_02003C78, %function
-	.set func_02003D20, 0x02003D20
-	.type func_02003D20, %function
-	.set func_02003D90, 0x02003D90
-	.type func_02003D90, %function
-	.set func_02003E10, 0x02003E10
-	.type func_02003E10, %function
-	.set func_0200403C, 0x0200403C
-	.type func_0200403C, %function
-	.set func_02004050, 0x02004050
-	.type func_02004050, %function
-	.set func_02004064, 0x02004064
-	.type func_02004064, %function
-	.set func_02004088, 0x02004088
-	.type func_02004088, %function
-	.set func_020040AC, 0x020040AC
-	.type func_020040AC, %function
-	.set func_020040C0, 0x020040C0
-	.type func_020040C0, %function
-	.set func_020040D4, 0x020040D4
-	.type func_020040D4, %function
-	.set ext_arm_020040E8, 0x020040E8
-	.type ext_arm_020040E8, %function
-	.set func_020040FC, 0x020040FC
-	.type func_020040FC, %function
-	.set func_02004110, 0x02004110
-	.type func_02004110, %function
-	.set func_02004124, 0x02004124
-	.type func_02004124, %function
-	.set func_02004138, 0x02004138
-	.type func_02004138, %function
-	.set func_02004160, 0x02004160
-	.type func_02004160, %function
+	.set GX_SetBankForBG, 0x0200322C
+	.type GX_SetBankForBG, %function
+	.set GX_SetBankForOBJ, 0x020034BC
+	.type GX_SetBankForOBJ, %function
+	.set GX_SetBankForBGExtPltt, 0x0200360C
+	.type GX_SetBankForBGExtPltt, %function
+	.set GX_SetBankForOBJExtPltt, 0x0200370C
+	.type GX_SetBankForOBJExtPltt, %function
+	.set GX_SetBankForTex, 0x020037B8
+	.type GX_SetBankForTex, %function
+	.set GX_SetBankForTexPltt, 0x02003990
+	.type GX_SetBankForTexPltt, %function
+	.set GX_SetBankForClearImage, 0x02003A78
+	.type GX_SetBankForClearImage, %function
+	.set GX_SetBankForARM7, 0x02003BAC
+	.type GX_SetBankForARM7, %function
+	.set GX_SetBankForLCDC, 0x02003C58
+	.type GX_SetBankForLCDC, %function
+	.set GX_SetBankForSubBG, 0x02003C78
+	.type GX_SetBankForSubBG, %function
+	.set GX_SetBankForSubOBJ, 0x02003D20
+	.type GX_SetBankForSubOBJ, %function
+	.set GX_SetBankForSubBGExtPltt, 0x02003D90
+	.type GX_SetBankForSubBGExtPltt, %function
+	.set GX_SetBankForSubOBJExtPltt, 0x02003E10
+	.type GX_SetBankForSubOBJExtPltt, %function
+	.set GX_DisableBankForBG, 0x0200403C
+	.type GX_DisableBankForBG, %function
+	.set GX_DisableBankForOBJ, 0x02004050
+	.type GX_DisableBankForOBJ, %function
+	.set GX_DisableBankForBGExtPltt, 0x02004064
+	.type GX_DisableBankForBGExtPltt, %function
+	.set GX_DisableBankForOBJExtPltt, 0x02004088
+	.type GX_DisableBankForOBJExtPltt, %function
+	.set GX_DisableBankForTex, 0x020040AC
+	.type GX_DisableBankForTex, %function
+	.set GX_DisableBankForTexPltt, 0x020040C0
+	.type GX_DisableBankForTexPltt, %function
+	.set GX_DisableBankForClearImage, 0x020040D4
+	.type GX_DisableBankForClearImage, %function
+	.set GX_DisableBankForARM7, 0x020040E8
+	.type GX_DisableBankForARM7, %function
+	.set GX_DisableBankForLCDC, 0x020040FC
+	.type GX_DisableBankForLCDC, %function
+	.set GX_DisableBankForSubBG, 0x02004110
+	.type GX_DisableBankForSubBG, %function
+	.set GX_DisableBankForSubOBJ, 0x02004124
+	.type GX_DisableBankForSubOBJ, %function
+	.set GX_DisableBankForSubBGExtPltt, 0x02004138
+	.type GX_DisableBankForSubBGExtPltt, %function
+	.set GX_DisableBankForSubOBJExtPltt, 0x02004160
+	.type GX_DisableBankForSubOBJExtPltt, %function
 	.set G2_GetBG0ScrPtr, 0x02004188
 	.type G2_GetBG0ScrPtr, %function
 	.set G2S_GetBG0ScrPtr, 0x020041BC
@@ -104,8 +104,8 @@
 	.type OS_ResetRequestIrqMask, %function
 	.set func_0200647C, 0x0200647C
 	.type func_0200647C, %function
-	.set func_02006508, 0x02006508
-	.type func_02006508, %function
+	.set OS_SetIrqFunction, 0x02006508
+	.type OS_SetIrqFunction, %function
 	.set func_020065BC, 0x020065BC
 	.type func_020065BC, %function
 	.set func_02006614, 0x02006614

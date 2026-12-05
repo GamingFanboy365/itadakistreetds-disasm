@@ -5608,7 +5608,7 @@ ov03_func_021EE8CC: @ 0x021EE8CC
 	ldr r1, ov03_data_021EE910
 	mov r0, #1
 	ldr r1, [r1]
-	bl func_02006508
+	bl OS_SetIrqFunction
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021EE908
@@ -5639,7 +5639,7 @@ ov03_func_021EE914: @ 0x021EE914
 	ldr r1, ov03_data_021EE98C
 	str r0, [r2]
 	mov r0, #1
-	bl func_02006508
+	bl OS_SetIrqFunction
 	mov r0, #1
 	bl OS_SetIrqMask
 	ldr r2, ov03_data_021EE990
@@ -6129,7 +6129,7 @@ ov03_func_021EEF24: @ 0x021EEF24
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021EEFA0
-	bl func_02003C58
+	bl GX_SetBankForLCDC
 	mov r0, #0
 	mov r1, #0x6800000
 	mov r2, #0x40000
@@ -6138,7 +6138,7 @@ ov03_func_021EEF24: @ 0x021EEF24
 	mov r0, #0
 	mov r2, #0x24000
 	bl MemFill32Fast
-	bl func_020040FC
+	bl GX_DisableBankForLCDC
 	mov r0, #0x200
 	mov r1, #0x7000000
 	mov r2, #0x400
@@ -6174,47 +6174,47 @@ ov03_data_021EEFAC: @ 0x021EEFAC
 ov03_func_021EEFB0: @ 0x021EEFB0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_0200403C
-	bl func_02004050
-	bl func_02004110
-	bl func_02004124
+	bl GX_DisableBankForBG
+	bl GX_DisableBankForOBJ
+	bl GX_DisableBankForSubBG
+	bl GX_DisableBankForSubOBJ
 	bl ov03_func_021EEF24
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0]
-	bl func_0200322C
+	bl GX_SetBankForBG
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #4]
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #8]
-	bl func_0200360C
+	bl GX_SetBankForBGExtPltt
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0xc]
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x10]
-	bl func_020037B8
+	bl GX_SetBankForTex
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x14]
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x18]
-	bl func_02003A78
+	bl GX_SetBankForClearImage
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x1c]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x20]
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x24]
-	bl func_02003D90
+	bl GX_SetBankForSubBGExtPltt
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x28]
-	bl func_02003E10
+	bl GX_SetBankForSubOBJExtPltt
 	ldr r0, ov03_data_021EF0C0
 	ldr r0, [r0, #0x30]
-	bl func_02003C58
+	bl GX_SetBankForLCDC
 	mov r2, #0
 	ldr r1, ov03_data_021EF0C4
 	ldr r0, ov03_data_021EF0C8
@@ -6278,47 +6278,47 @@ ov03_data_021EF0E8: @ 0x021EF0E8
 ov03_func_021EF0EC: @ 0x021EF0EC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_0200403C
+	bl GX_DisableBankForBG
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1]
-	bl func_02004050
+	bl GX_DisableBankForOBJ
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #4]
-	bl func_02004064
+	bl GX_DisableBankForBGExtPltt
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #8]
-	bl func_02004088
+	bl GX_DisableBankForOBJExtPltt
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0xc]
-	bl func_020040AC
+	bl GX_DisableBankForTex
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x10]
-	bl func_020040C0
+	bl GX_DisableBankForTexPltt
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x14]
-	bl func_020040D4
+	bl GX_DisableBankForClearImage
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x18]
-	bl func_02004110
+	bl GX_DisableBankForSubBG
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x1c]
-	bl func_02004124
+	bl GX_DisableBankForSubOBJ
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x20]
-	bl func_02004138
+	bl GX_DisableBankForSubBGExtPltt
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x24]
-	bl func_02004160
+	bl GX_DisableBankForSubOBJExtPltt
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x28]
-	bl ext_arm_020040E8
+	bl GX_DisableBankForARM7
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x2c]
-	bl func_020040FC
+	bl GX_DisableBankForLCDC
 	ldr r1, ov03_data_021EF1A4
 	str r0, [r1, #0x30]
 	ldr r0, [r1, #0x2c]
-	bl func_02003BAC
+	bl GX_SetBankForARM7
 	bl ov03_func_021EEF24
 	add sp, sp, #4
 	ldm sp!, {pc}

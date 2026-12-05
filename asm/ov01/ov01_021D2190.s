@@ -80,11 +80,11 @@ ov01_func_021D226C: @ 0x021D226C
 	push {r3, lr}
 	bl func_0203159C
 	mov r0, #1
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #2
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #0x20
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
@@ -97,11 +97,11 @@ ov01_func_021D226C: @ 0x021D226C
 	orr r1, r1, #0x10
 	orr r1, r1, #0x200000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0x100
-	bl func_02003E10
+	bl GX_SetBankForSubOBJExtPltt
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_021D22FC
@@ -5419,15 +5419,15 @@ ov01_func_021D68F0: @ 0x021D68F0
 	push {r3, lr}
 	bl func_0203159C
 	mov r0, #1
-	bl func_020037B8
+	bl GX_SetBankForTex
 	mov r0, #0x40
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	mov r0, #2
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #0x10
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #0x20
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	mov r0, #1
 	mov r1, #0
 	mov r2, r0
@@ -5440,11 +5440,11 @@ ov01_func_021D68F0: @ 0x021D68F0
 	orr r1, r1, #0x10
 	orr r1, r1, #0x200000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0x100
-	bl func_02003E10
+	bl GX_SetBankForSubOBJExtPltt
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_021D6990
@@ -7998,15 +7998,15 @@ ov01_func_021D8BC4: @ 0x021D8BC4
 	push {r3, lr}
 	bl func_0203159C
 	mov r0, #1
-	bl func_020037B8
+	bl GX_SetBankForTex
 	mov r0, #0x40
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	mov r0, #2
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #0x10
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #0x20
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	mov r0, #1
 	mov r1, #0
 	mov r2, r0
@@ -8019,11 +8019,11 @@ ov01_func_021D8BC4: @ 0x021D8BC4
 	orr r1, r1, #0x10
 	orr r1, r1, #0x200000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0x100
-	bl func_02003E10
+	bl GX_SetBankForSubOBJExtPltt
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_021D8C64

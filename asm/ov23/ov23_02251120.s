@@ -314,9 +314,9 @@ ov23_func_022514E0: @ 0x022514E0
 	push {r3, r4, r5, lr}
 	bl func_0203159C
 	mov r0, #4
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #0x30
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
@@ -335,9 +335,9 @@ ov23_func_022514E0: @ 0x022514E0
 	ldr r1, [r3]
 	bic r1, r1, #0x7000000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r3, ov23_data_022516DC

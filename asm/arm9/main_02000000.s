@@ -879,7 +879,7 @@ func_02000C30: @ 0x02000C30
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bl func_0200885C
 	bl func_0200880C
-	bl func_02009368
+	bl OS_InitTick
 	bl func_0200979C
 	bl func_02002E38
 	ldr r0, data_02000E24
@@ -939,7 +939,7 @@ func_02000C30: @ 0x02000C30
 	ldr r1, data_02000E50
 	mov r0, #1
 	strh r3, [r2]
-	bl func_02006508
+	bl OS_SetIrqFunction
 	ldr r0, data_02000E54
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3695,8 +3695,8 @@ data_02003224: @ 0x02003224
 data_02003228: @ 0x02003228
 	.word 0x04000249
 
-	arm_func_start func_0200322C
-func_0200322C: @ 0x0200322C
+	arm_func_start GX_SetBankForBG
+GX_SetBankForBG: @ 0x0200322C
 	push {r3, lr}
 	ldr r1, data_0200349C
 	mvn ip, r0
@@ -3938,8 +3938,8 @@ data_020034B4: @ 0x020034B4
 data_020034B8: @ 0x020034B8
 	.word 0x04000244
 
-	arm_func_start func_020034BC
-func_020034BC: @ 0x020034BC
+	arm_func_start GX_SetBankForOBJ
+GX_SetBankForOBJ: @ 0x020034BC
 	push {r3, lr}
 	ldr r1, data_020035F4
 	mvn ip, r0
@@ -4056,8 +4056,8 @@ data_02003604: @ 0x02003604
 data_02003608: @ 0x02003608
 	.word 0x04000244
 
-	arm_func_start func_0200360C
-func_0200360C: @ 0x0200360C
+	arm_func_start GX_SetBankForBGExtPltt
+GX_SetBankForBGExtPltt: @ 0x0200360C
 	push {r3, lr}
 	ldr r1, data_02003700
 	mvn ip, r0
@@ -4138,8 +4138,8 @@ data_02003704: @ 0x02003704
 data_02003708: @ 0x02003708
 	.word 0x04000245
 
-	arm_func_start func_0200370C
-func_0200370C: @ 0x0200370C
+	arm_func_start GX_SetBankForOBJExtPltt
+GX_SetBankForOBJExtPltt: @ 0x0200370C
 	push {r3, lr}
 	ldr r1, data_020037AC
 	mvn ip, r0
@@ -4194,8 +4194,8 @@ data_020037B0: @ 0x020037B0
 data_020037B4: @ 0x020037B4
 	.word 0x04000246
 
-	arm_func_start func_020037B8
-func_020037B8: @ 0x020037B8
+	arm_func_start GX_SetBankForTex
+GX_SetBankForTex: @ 0x020037B8
 	push {r3, lr}
 	ldr r1, data_02003974
 	mvn ip, r0
@@ -4363,8 +4363,8 @@ data_02003988: @ 0x02003988
 data_0200398C: @ 0x0200398C
 	.word 0x04000240
 
-	arm_func_start func_02003990
-func_02003990: @ 0x02003990
+	arm_func_start GX_SetBankForTexPltt
+GX_SetBankForTexPltt: @ 0x02003990
 	push {r3, lr}
 	ldr r1, data_02003A68
 	mvn ip, r0
@@ -4442,8 +4442,8 @@ data_02003A70: @ 0x02003A70
 data_02003A74: @ 0x02003A74
 	.word 0x04000244
 
-	arm_func_start func_02003A78
-func_02003A78: @ 0x02003A78
+	arm_func_start GX_SetBankForClearImage
+GX_SetBankForClearImage: @ 0x02003A78
 	push {r3, lr}
 	ldr r1, data_02003B94
 	mvn ip, r0
@@ -4556,8 +4556,8 @@ data_02003BA4: @ 0x02003BA4
 data_02003BA8: @ 0x02003BA8
 	.word 0x04000243
 
-	arm_func_start func_02003BAC
-func_02003BAC: @ 0x02003BAC
+	arm_func_start GX_SetBankForARM7
+GX_SetBankForARM7: @ 0x02003BAC
 	push {r3, lr}
 	ldr r1, data_02003C4C
 	mvn ip, r0
@@ -4612,8 +4612,8 @@ data_02003C50: @ 0x02003C50
 data_02003C54: @ 0x02003C54
 	.word 0x04000242
 
-	arm_func_start func_02003C58
-func_02003C58: @ 0x02003C58
+	arm_func_start GX_SetBankForLCDC
+GX_SetBankForLCDC: @ 0x02003C58
 	ldr r1, data_02003C70
 	ldr ip, data_02003C74
 	ldrh r2, [r1]
@@ -4627,8 +4627,8 @@ data_02003C70: @ 0x02003C70
 data_02003C74: @ 0x02003C74
 	.word Vram_MapBanksToLcdc
 
-	arm_func_start func_02003C78
-func_02003C78: @ 0x02003C78
+	arm_func_start GX_SetBankForSubBG
+GX_SetBankForSubBG: @ 0x02003C78
 	push {r3, lr}
 	ldr r1, data_02003D10
 	mvn ip, r0
@@ -4685,8 +4685,8 @@ data_02003D18: @ 0x02003D18
 data_02003D1C: @ 0x02003D1C
 	.word 0x04000248
 
-	arm_func_start func_02003D20
-func_02003D20: @ 0x02003D20
+	arm_func_start GX_SetBankForSubOBJ
+GX_SetBankForSubOBJ: @ 0x02003D20
 	push {r3, lr}
 	ldr r1, data_02003D84
 	mvn ip, r0
@@ -4724,8 +4724,8 @@ data_02003D88: @ 0x02003D88
 data_02003D8C: @ 0x02003D8C
 	.word 0x04000243
 
-	arm_func_start func_02003D90
-func_02003D90: @ 0x02003D90
+	arm_func_start GX_SetBankForSubBGExtPltt
+GX_SetBankForSubBGExtPltt: @ 0x02003D90
 	push {r3, lr}
 	ldr r1, data_02003E04
 	mvn ip, r0
@@ -4767,8 +4767,8 @@ data_02003E08: @ 0x02003E08
 data_02003E0C: @ 0x02003E0C
 	.word 0x04000248
 
-	arm_func_start func_02003E10
-func_02003E10: @ 0x02003E10
+	arm_func_start GX_SetBankForSubOBJExtPltt
+GX_SetBankForSubOBJExtPltt: @ 0x02003E10
 	push {r3, lr}
 	ldr r1, data_02003E84
 	mvn ip, r0
@@ -4810,8 +4810,8 @@ data_02003E88: @ 0x02003E88
 data_02003E8C: @ 0x02003E8C
 	.word 0x04000249
 
-	arm_func_start func_02003E90
-func_02003E90: @ 0x02003E90
+	arm_func_start Vram_ResetBankEntry
+Vram_ResetBankEntry: @ 0x02003E90
 	push {r4, lr}
 	ldrh r4, [r0]
 	mov r2, #0
@@ -4828,8 +4828,8 @@ func_02003E90: @ 0x02003E90
 data_02003EC0: @ 0x02003EC0
 	.word 0x020CE3E4
 
-	arm_func_start func_02003EC4
-func_02003EC4: @ 0x02003EC4
+	arm_func_start GX_ResetBankForBGExtPltt
+GX_ResetBankForBGExtPltt: @ 0x02003EC4
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	ldr ip, data_02003EE0
@@ -4839,13 +4839,13 @@ func_02003EC4: @ 0x02003EC4
 	bx ip
 	.global data_02003EE0
 data_02003EE0: @ 0x02003EE0
-	.word func_02003E90
+	.word Vram_ResetBankEntry
 	.global data_02003EE4
 data_02003EE4: @ 0x02003EE4
 	.word 0x020CE3F2
 
-	arm_func_start func_02003EE8
-func_02003EE8: @ 0x02003EE8
+	arm_func_start GX_ResetBankForOBJExtPltt
+GX_ResetBankForOBJExtPltt: @ 0x02003EE8
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	ldr ip, data_02003F04
@@ -4855,37 +4855,37 @@ func_02003EE8: @ 0x02003EE8
 	bx ip
 	.global data_02003F04
 data_02003F04: @ 0x02003F04
-	.word func_02003E90
+	.word Vram_ResetBankEntry
 	.global data_02003F08
 data_02003F08: @ 0x02003F08
 	.word 0x020CE3F4
 
-	arm_func_start func_02003F0C
-func_02003F0C: @ 0x02003F0C
+	arm_func_start GX_ResetBankForTex
+GX_ResetBankForTex: @ 0x02003F0C
 	ldr ip, data_02003F18
 	ldr r0, data_02003F1C
 	bx ip
 	.global data_02003F18
 data_02003F18: @ 0x02003F18
-	.word func_02003E90
+	.word Vram_ResetBankEntry
 	.global data_02003F1C
 data_02003F1C: @ 0x02003F1C
 	.word 0x020CE3EC
 
-	arm_func_start func_02003F20
-func_02003F20: @ 0x02003F20
+	arm_func_start GX_ResetBankForTexPltt
+GX_ResetBankForTexPltt: @ 0x02003F20
 	ldr ip, data_02003F2C
 	ldr r0, data_02003F30
 	bx ip
 	.global data_02003F2C
 data_02003F2C: @ 0x02003F2C
-	.word func_02003E90
+	.word Vram_ResetBankEntry
 	.global data_02003F30
 data_02003F30: @ 0x02003F30
 	.word 0x020CE3EE
 
-	arm_func_start func_02003F34
-func_02003F34: @ 0x02003F34
+	arm_func_start GX_ResetBankForSubOBJExtPltt
+GX_ResetBankForSubOBJExtPltt: @ 0x02003F34
 	ldr r2, data_02003F50
 	ldr ip, data_02003F54
 	ldr r1, [r2]
@@ -4898,13 +4898,13 @@ data_02003F50: @ 0x02003F50
 	.word 0x04001000
 	.global data_02003F54
 data_02003F54: @ 0x02003F54
-	.word func_02003E90
+	.word Vram_ResetBankEntry
 	.global data_02003F58
 data_02003F58: @ 0x02003F58
 	.word 0x020CE3FC
 
-	arm_func_start func_02003F5C
-func_02003F5C: @ 0x02003F5C
+	arm_func_start Vram_DisableBankEntry
+Vram_DisableBankEntry: @ 0x02003F5C
 	push {r4, lr}
 	ldrh r4, [r0]
 	mov r1, #0
@@ -4982,32 +4982,32 @@ data_02004034: @ 0x02004034
 data_02004038: @ 0x02004038
 	.word 0x020CE3E2
 
-	arm_func_start func_0200403C
-func_0200403C: @ 0x0200403C
+	arm_func_start GX_DisableBankForBG
+GX_DisableBankForBG: @ 0x0200403C
 	ldr ip, data_02004048
 	ldr r0, data_0200404C
 	bx ip
 	.global data_02004048
 data_02004048: @ 0x02004048
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_0200404C
 data_0200404C: @ 0x0200404C
 	.word 0x020CE3E6
 
-	arm_func_start func_02004050
-func_02004050: @ 0x02004050
+	arm_func_start GX_DisableBankForOBJ
+GX_DisableBankForOBJ: @ 0x02004050
 	ldr ip, data_0200405C
 	ldr r0, data_02004060
 	bx ip
 	.global data_0200405C
 data_0200405C: @ 0x0200405C
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_02004060
 data_02004060: @ 0x02004060
 	.word 0x020CE3E8
 
-	arm_func_start func_02004064
-func_02004064: @ 0x02004064
+	arm_func_start GX_DisableBankForBGExtPltt
+GX_DisableBankForBGExtPltt: @ 0x02004064
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	ldr ip, data_02004080
@@ -5017,13 +5017,13 @@ func_02004064: @ 0x02004064
 	bx ip
 	.global data_02004080
 data_02004080: @ 0x02004080
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_02004084
 data_02004084: @ 0x02004084
 	.word 0x020CE3F2
 
-	arm_func_start func_02004088
-func_02004088: @ 0x02004088
+	arm_func_start GX_DisableBankForOBJExtPltt
+GX_DisableBankForOBJExtPltt: @ 0x02004088
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	ldr ip, data_020040A4
@@ -5033,90 +5033,97 @@ func_02004088: @ 0x02004088
 	bx ip
 	.global data_020040A4
 data_020040A4: @ 0x020040A4
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_020040A8
 data_020040A8: @ 0x020040A8
 	.word 0x020CE3F4
 
-	arm_func_start func_020040AC
-func_020040AC: @ 0x020040AC
+	arm_func_start GX_DisableBankForTex
+GX_DisableBankForTex: @ 0x020040AC
 	ldr ip, data_020040B8
 	ldr r0, data_020040BC
 	bx ip
 	.global data_020040B8
 data_020040B8: @ 0x020040B8
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_020040BC
 data_020040BC: @ 0x020040BC
 	.word 0x020CE3EC
 
-	arm_func_start func_020040C0
-func_020040C0: @ 0x020040C0
+	arm_func_start GX_DisableBankForTexPltt
+GX_DisableBankForTexPltt: @ 0x020040C0
 	ldr ip, data_020040CC
 	ldr r0, data_020040D0
 	bx ip
 	.global data_020040CC
 data_020040CC: @ 0x020040CC
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_020040D0
 data_020040D0: @ 0x020040D0
 	.word 0x020CE3EE
 
-	arm_func_start func_020040D4
-func_020040D4: @ 0x020040D4
+	arm_func_start GX_DisableBankForClearImage
+GX_DisableBankForClearImage: @ 0x020040D4
 	ldr ip, data_020040E0
 	ldr r0, data_020040E4
 	bx ip
 	.global data_020040E0
 data_020040E0: @ 0x020040E0
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_020040E4
 data_020040E4: @ 0x020040E4
 	.word 0x020CE3F0
-	.word 0xE59FC004
-	.word 0xE59F0004
-	.word 0xE12FFF1C
-	.word func_02003F5C
+
+	arm_func_start GX_DisableBankForARM7
+GX_DisableBankForARM7: @ 0x020040E8
+	ldr ip, data_020040F4
+	ldr r0, data_020040F8
+	bx ip
+	.global data_020040F4
+data_020040F4: @ 0x020040F4
+	.word Vram_DisableBankEntry
+	.global data_020040F8
+data_020040F8: @ 0x020040F8
 	.word 0x020CE3EA
 
-	arm_func_start func_020040FC
-func_020040FC: @ 0x020040FC
+	arm_func_start GX_DisableBankForLCDC
+GX_DisableBankForLCDC: @ 0x020040FC
 	ldr ip, data_02004108
 	ldr r0, data_0200410C
 	bx ip
 	.global data_02004108
 data_02004108: @ 0x02004108
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_0200410C
 data_0200410C: @ 0x0200410C
 	.word 0x020CE3E4
 
-	arm_func_start func_02004110
-func_02004110: @ 0x02004110
+	arm_func_start GX_DisableBankForSubBG
+GX_DisableBankForSubBG: @ 0x02004110
 	ldr ip, data_0200411C
 	ldr r0, data_02004120
 	bx ip
 	.global data_0200411C
 data_0200411C: @ 0x0200411C
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_02004120
 data_02004120: @ 0x02004120
 	.word 0x020CE3F6
 
-	arm_func_start func_02004124
-func_02004124: @ 0x02004124
+	arm_func_start GX_DisableBankForSubOBJ
+GX_DisableBankForSubOBJ: @ 0x02004124
 	ldr ip, data_02004130
 	ldr r0, data_02004134
 	bx ip
 	.global data_02004130
 data_02004130: @ 0x02004130
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_02004134
 data_02004134: @ 0x02004134
 	.word 0x020CE3F8
 
-	arm_func_start func_02004138
-func_02004138: @ 0x02004138
+	arm_func_start GX_DisableBankForSubBGExtPltt
+GX_DisableBankForSubBGExtPltt: @ 0x02004138
 	ldr r2, data_02004154
 	ldr ip, data_02004158
 	ldr r1, [r2]
@@ -5129,13 +5136,13 @@ data_02004154: @ 0x02004154
 	.word 0x04001000
 	.global data_02004158
 data_02004158: @ 0x02004158
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_0200415C
 data_0200415C: @ 0x0200415C
 	.word 0x020CE3FA
 
-	arm_func_start func_02004160
-func_02004160: @ 0x02004160
+	arm_func_start GX_DisableBankForSubOBJExtPltt
+GX_DisableBankForSubOBJExtPltt: @ 0x02004160
 	ldr r2, data_0200417C
 	ldr ip, data_02004180
 	ldr r1, [r2]
@@ -5148,7 +5155,7 @@ data_0200417C: @ 0x0200417C
 	.word 0x04001000
 	.global data_02004180
 data_02004180: @ 0x02004180
-	.word func_02003F5C
+	.word Vram_DisableBankEntry
 	.global data_02004184
 data_02004184: @ 0x02004184
 	.word 0x020CE3FC
@@ -7211,7 +7218,7 @@ data_02005B28: @ 0x02005B28
 	arm_func_start func_02005B2C
 func_02005B2C: @ 0x02005B2C
 	push {r3, lr}
-	bl func_02003EC4
+	bl GX_ResetBankForBGExtPltt
 	ldr r1, data_02005BBC
 	cmp r0, #0x20
 	str r0, [r1, #0x14]
@@ -7312,7 +7319,7 @@ func_02005C3C: @ 0x02005C3C
 .L_02005C58:
 	ldr r0, data_02005C80
 	ldr r0, [r0, #0x14]
-	bl func_0200360C
+	bl GX_SetBankForBGExtPltt
 	ldr r0, data_02005C80
 	mov r1, #0
 	str r1, [r0, #0x14]
@@ -7329,7 +7336,7 @@ data_02005C80: @ 0x02005C80
 	arm_func_start func_02005C84
 func_02005C84: @ 0x02005C84
 	push {r3, lr}
-	bl func_02003EE8
+	bl GX_ResetBankForOBJExtPltt
 	ldr r1, data_02005CC0
 	cmp r0, #0
 	str r0, [r1, #8]
@@ -7401,7 +7408,7 @@ func_02005D38: @ 0x02005D38
 .L_02005D54:
 	ldr r0, data_02005D78
 	ldr r0, [r0, #8]
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	ldr r0, data_02005D78
 	mov r1, #0
 	str r1, [r0, #8]
@@ -7417,7 +7424,7 @@ data_02005D78: @ 0x02005D78
 	arm_func_start func_02005D7C
 func_02005D7C: @ 0x02005D7C
 	push {r3, lr}
-	bl func_02003F34
+	bl GX_ResetBankForSubOBJExtPltt
 	ldr r1, data_02005D90
 	str r0, [r1, #0x18]
 	pop {r3, pc}
@@ -7468,7 +7475,7 @@ func_02005DF8: @ 0x02005DF8
 .L_02005E14:
 	ldr r0, data_02005E34
 	ldr r0, [r0, #0x18]
-	bl func_02003E10
+	bl GX_SetBankForSubOBJExtPltt
 	ldr r0, data_02005E34
 	mov r1, #0
 	str r1, [r0, #0x18]
@@ -7483,7 +7490,7 @@ data_02005E34: @ 0x02005E34
 	arm_func_start func_02005E38
 func_02005E38: @ 0x02005E38
 	push {r3, lr}
-	bl func_02003F0C
+	bl GX_ResetBankForTex
 	mov r1, #6
 	mul lr, r0, r1
 	ldr r2, data_02005E84
@@ -7618,7 +7625,7 @@ func_02005FD4: @ 0x02005FD4
 .L_02005FF0:
 	ldr r0, data_0200601C
 	ldr r0, [r0, #0x14]
-	bl func_020037B8
+	bl GX_SetBankForTex
 	ldr r0, data_0200601C
 	mov r1, #0
 	str r1, [r0, #0x1c]
@@ -7636,7 +7643,7 @@ data_0200601C: @ 0x0200601C
 	arm_func_start func_02006020
 func_02006020: @ 0x02006020
 	push {r3, lr}
-	bl func_02003F20
+	bl GX_ResetBankForTexPltt
 	asr r3, r0, #4
 	ldr r1, data_0200604C
 	ldr r2, data_02006050
@@ -7700,7 +7707,7 @@ func_020060C0: @ 0x020060C0
 .L_020060DC:
 	ldr r0, data_02006100
 	ldr r0, [r0, #0xc]
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	ldr r0, data_02006100
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -8007,8 +8014,8 @@ data_020063DC: @ 0x020063DC
 data_020063E0: @ 0x020063E0
 	.word 0x04000210
 
-	arm_func_start func_020063E4
-func_020063E4: @ 0x020063E4
+	arm_func_start Irq_SetTimerCallback
+Irq_SetTimerCallback: @ 0x020063E4
 	push {r4, lr}
 	mov r3, #0xc
 	mul r4, r0, r3
@@ -8109,8 +8116,8 @@ data_02006500: @ 0x02006500
 data_02006504: @ 0x02006504
 	.word 0x020CE43C
 
-	arm_func_start func_02006508
-func_02006508: @ 0x02006508
+	arm_func_start OS_SetIrqFunction
+OS_SetIrqFunction: @ 0x02006508
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, #0
 	ldr lr, data_02006590

@@ -5104,9 +5104,9 @@ ov03_func_021D6098: @ 0x021D6098
 	mov r0, #0
 	bl func_02002FB0
 	mov r0, #1
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #2
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
@@ -5158,9 +5158,9 @@ ov03_func_021D6098: @ 0x021D6098
 	mov r2, #0x10
 	bl ext_arm_02004614
 	mov r0, #0x80
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #0x100
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r1, ov03_data_021D6380

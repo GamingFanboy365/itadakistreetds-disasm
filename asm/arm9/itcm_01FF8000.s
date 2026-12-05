@@ -449,8 +449,8 @@ func_01FF84E4: @ 0x01FF84E4
 	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_01FF8524
-func_01FF8524: @ 0x01FF8524
+	arm_func_start Dma_SetParams
+Dma_SetParams: @ 0x01FF8524
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -497,8 +497,8 @@ func_01FF8594: @ 0x01FF8594
 	str r3, [r0, #8]
 	bx lr
 
-	arm_func_start func_01FF85B8
-func_01FF85B8: @ 0x01FF85B8
+	arm_func_start Dma_SetParamsNoIrqGuard
+Dma_SetParamsNoIrqGuard: @ 0x01FF85B8
 	push {r3, lr}
 	mov ip, #0xc
 	mul lr, r0, ip

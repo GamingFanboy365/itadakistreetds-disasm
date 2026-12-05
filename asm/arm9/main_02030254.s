@@ -1554,17 +1554,17 @@ func_02031560: @ 0x02031560
 	arm_func_start func_0203159C
 func_0203159C: @ 0x0203159C
 	push {r3, lr}
-	bl func_0200403C
-	bl func_02004064
-	bl func_02004050
-	bl func_02004088
-	bl func_02004110
-	bl func_02004138
-	bl func_02004124
-	bl func_02004160
-	bl func_020040AC
-	bl func_020040C0
-	bl func_020040D4
+	bl GX_DisableBankForBG
+	bl GX_DisableBankForBGExtPltt
+	bl GX_DisableBankForOBJ
+	bl GX_DisableBankForOBJExtPltt
+	bl GX_DisableBankForSubBG
+	bl GX_DisableBankForSubBGExtPltt
+	bl GX_DisableBankForSubOBJ
+	bl GX_DisableBankForSubOBJExtPltt
+	bl GX_DisableBankForTex
+	bl GX_DisableBankForTexPltt
+	bl GX_DisableBankForClearImage
 	pop {r3, pc}
 
 	arm_func_start func_020315D0
@@ -1572,12 +1572,12 @@ func_020315D0: @ 0x020315D0
 	push {r3, lr}
 	bl func_0203159C
 	ldr r0, data_02031638
-	bl func_02003C58
+	bl GX_SetBankForLCDC
 	mov r0, #0
 	mov r1, #0x6800000
 	mov r2, #0xa4000
 	bl MemFill32Fast
-	bl func_020040FC
+	bl GX_DisableBankForLCDC
 	mov r0, #0xc0
 	mov r1, #0x7000000
 	mov r2, #0x400
@@ -4158,7 +4158,7 @@ func_02033404: @ 0x02033404
 	mov r2, #0
 	mov r0, #1
 	strh r2, [r3]
-	bl func_02006508
+	bl OS_SetIrqFunction
 	mov r0, #6
 	bl OS_DisableIrqMask
 	mov r0, #6
@@ -4180,7 +4180,7 @@ func_02033404: @ 0x02033404
 	ldrh r1, [r2]
 	orr r1, r1, #0x8000
 	strh r1, [r2]
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #1
 	mov r1, #0
 	mov r2, r1
@@ -4199,7 +4199,7 @@ func_02033404: @ 0x02033404
 	ldr r1, data_020336BC
 	mov r0, #0x80
 	strh r2, [r1]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r3, data_020336B4
@@ -5389,7 +5389,7 @@ func_02034340: @ 0x02034340
 	ldr r0, [r0]
 	tst r0, #4
 	beq .L_02034418
-	bl func_02010138
+	bl PM_GetLCDPower
 	cmp r0, #0
 	bne .L_020343F4
 	mov r0, #1

@@ -292,9 +292,9 @@ ov21_func_022514B4: @ 0x022514B4
 	add r1, r0, #0x1000
 	mov r0, #4
 	strh r2, [r1]
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #0x30
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
@@ -313,9 +313,9 @@ ov21_func_022514B4: @ 0x022514B4
 	ldr r1, [r3]
 	bic r1, r1, #0x7000000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r3, ov21_data_022516FC

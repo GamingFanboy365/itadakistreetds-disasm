@@ -436,7 +436,7 @@ ov00_func_021FAA3C: @ 0x021FAA3C
 	str r0, [r4, #0xa4]
 	ldr r1, ov00_data_021FAA90
 	mov r0, #4
-	bl func_02006508
+	bl OS_SetIrqFunction
 	mov r0, #0x18
 	bl ext_arm_02002F88
 	ldr r1, ov00_data_021FAA94
@@ -473,7 +473,7 @@ ov00_func_021FAA9C: @ 0x021FAA9C
 	bl OS_DisableIrqMask
 	ldr r1, [r4, #0xa4]
 	mov r0, #4
-	bl func_02006508
+	bl OS_SetIrqFunction
 	ldr r2, ov00_data_021FAAEC
 	mov r0, #0
 	ldrh r1, [r2]

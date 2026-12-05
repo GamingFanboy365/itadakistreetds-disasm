@@ -7873,13 +7873,13 @@ ov00_func_021DFE20: @ 0x021DFE20
 	ldr r1, [r2]
 	bic r1, r1, #0x7000000
 	str r1, [r2]
-	bl func_020037B8
+	bl GX_SetBankForTex
 	mov r0, #0x60
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	mov r0, #8
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #0x10
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #1
 	mov r2, r0
 	mov r1, #0
@@ -7898,9 +7898,9 @@ ov00_func_021DFE20: @ 0x021DFE20
 	strh r2, [r1]
 	bl ov00_func_021D6C44
 	mov r0, #0x80
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #0x100
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r3, ov00_data_021DFF10

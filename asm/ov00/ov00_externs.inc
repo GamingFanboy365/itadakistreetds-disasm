@@ -32,18 +32,18 @@
 	.type func_02003068, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
 	.type GXS_SetGraphicsMode, %function
-	.set func_0200322C, 0x0200322C
-	.type func_0200322C, %function
-	.set func_020034BC, 0x020034BC
-	.type func_020034BC, %function
-	.set func_020037B8, 0x020037B8
-	.type func_020037B8, %function
-	.set func_02003990, 0x02003990
-	.type func_02003990, %function
-	.set func_02003C78, 0x02003C78
-	.type func_02003C78, %function
-	.set func_02003D20, 0x02003D20
-	.type func_02003D20, %function
+	.set GX_SetBankForBG, 0x0200322C
+	.type GX_SetBankForBG, %function
+	.set GX_SetBankForOBJ, 0x020034BC
+	.type GX_SetBankForOBJ, %function
+	.set GX_SetBankForTex, 0x020037B8
+	.type GX_SetBankForTex, %function
+	.set GX_SetBankForTexPltt, 0x02003990
+	.type GX_SetBankForTexPltt, %function
+	.set GX_SetBankForSubBG, 0x02003C78
+	.type GX_SetBankForSubBG, %function
+	.set GX_SetBankForSubOBJ, 0x02003D20
+	.type GX_SetBankForSubOBJ, %function
 	.set func_02004558, 0x02004558
 	.type func_02004558, %function
 	.set ext_arm_020045F8, 0x020045F8
@@ -98,8 +98,8 @@
 	.type OS_EnableIrqMask, %function
 	.set func_0200647C, 0x0200647C
 	.type func_0200647C, %function
-	.set func_02006508, 0x02006508
-	.type func_02006508, %function
+	.set OS_SetIrqFunction, 0x02006508
+	.type OS_SetIrqFunction, %function
 	.set ext_arm_020073CC, 0x020073CC
 	.type ext_arm_020073CC, %function
 	.set func_020073DC, 0x020073DC

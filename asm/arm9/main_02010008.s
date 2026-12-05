@@ -108,8 +108,8 @@ data_02010130: @ 0x02010130
 data_02010134: @ 0x02010134
 	.word 0x020D0508
 
-	arm_func_start func_02010138
-func_02010138: @ 0x02010138
+	arm_func_start PM_GetLCDPower
+PM_GetLCDPower: @ 0x02010138
 	ldr r0, data_02010150
 	ldrh r0, [r0]
 	ands r0, r0, #1
@@ -131,10 +131,10 @@ func_02010154: @ 0x02010154
 	bx ip
 	.global data_02010170
 data_02010170: @ 0x02010170
-	.word func_02010174
+	.word Pm_SetLcdPowerCore
 
-	arm_func_start func_02010174
-func_02010174: @ 0x02010174
+	arm_func_start Pm_SetLcdPowerCore
+Pm_SetLcdPowerCore: @ 0x02010174
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -253,7 +253,7 @@ func_02010264: @ 0x02010264
 	mov r1, #0x4000000
 	ldr r7, [r1]
 	ldr r6, [r0]
-	bl func_02010138
+	bl PM_GetLCDPower
 	str r0, [sp, #8]
 	add r0, sp, #0xc
 	add r1, sp, #0x10
@@ -327,7 +327,7 @@ func_02010264: @ 0x02010264
 	mov r1, r0
 	mov r2, r0
 	mov r3, #0
-	bl func_02010174
+	bl Pm_SetLcdPowerCore
 	b .L_0201042C
 .L_02010424:
 	mov r0, #1
@@ -487,7 +487,7 @@ func_020105E0: @ 0x020105E0
 	ldr r0, data_0201068C
 	mov r6, r1
 	bl func_02009984
-	bl func_02010138
+	bl PM_GetLCDPower
 	cmp r0, #1
 	beq .L_02010670
 	add r0, sp, #0
@@ -782,7 +782,7 @@ func_02010928: @ 0x02010928
 	mov r3, r0
 	mov r1, #2
 	str r0, [ip]
-	bl func_02010174
+	bl Pm_SetLcdPowerCore
 	ldr r0, data_020109D4
 	and r1, r5, #0xff
 	orr r0, r1, r0
@@ -1001,7 +1001,7 @@ func_02010BEC: @ 0x02010BEC
 	bl func_0200996C
 	cmp r0, #0x80
 	bne .L_02010C14
-	bl func_0200BC74
+	bl Ipc_FifoRecvIrqHandler
 .L_02010C14:
 	ldr r0, [r4]
 	cmp r0, #0
@@ -2988,7 +2988,7 @@ func_02012370: @ 0x02012370
 	bl func_020087D8
 	ldr r1, data_020124D0
 	mov r0, #0x80000
-	bl func_02006508
+	bl OS_SetIrqFunction
 	mov r0, #0x80000
 	bl OS_SetIrqMask
 	mov r0, #0x80000

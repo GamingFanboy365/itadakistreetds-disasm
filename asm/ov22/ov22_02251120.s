@@ -260,11 +260,11 @@ ov22_func_02251440: @ 0x02251440
 	add r1, r0, #0x1000
 	mov r0, #1
 	strh r2, [r1]
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #2
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #0x40
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	mov r0, #1
 	mov r1, #0
 	mov r2, r1
@@ -283,11 +283,11 @@ ov22_func_02251440: @ 0x02251440
 	ldr r1, [r3]
 	bic r1, r1, #0x7000000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0x100
-	bl func_02003E10
+	bl GX_SetBankForSubOBJExtPltt
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r3, ov22_data_022516B0

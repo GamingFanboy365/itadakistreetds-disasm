@@ -1497,8 +1497,8 @@ data_020091EC: @ 0x020091EC
 data_020091F0: @ 0x020091F0
 	.word 0x020CE73C
 
-	arm_func_start func_020091F4
-func_020091F4: @ 0x020091F4
+	arm_func_start Timer_MarkReserved
+Timer_MarkReserved: @ 0x020091F4
 	ldr r1, data_0200920C
 	mov r2, #1
 	ldrh r3, [r1]
@@ -1574,8 +1574,8 @@ data_020092C8: @ 0x020092C8
 data_020092CC: @ 0x020092CC
 	.word 0x04000214
 
-	arm_func_start func_020092D0
-func_020092D0: @ 0x020092D0
+	arm_func_start Tick_Timer0IrqHandler
+Tick_Timer0IrqHandler: @ 0x020092D0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, data_02009344
@@ -1602,7 +1602,7 @@ func_020092D0: @ 0x020092D0
 	mov r0, #0
 	ldr r1, data_02009354
 	mov r2, r0
-	bl func_020063E4
+	bl Irq_SetTimerCallback
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -1620,7 +1620,7 @@ data_02009350: @ 0x02009350
 	.word 0x04000100
 	.global data_02009354
 data_02009354: @ 0x02009354
-	.word func_020092D0
+	.word Tick_Timer0IrqHandler
 
 	arm_func_start func_02009358
 func_02009358: @ 0x02009358
@@ -1631,8 +1631,8 @@ func_02009358: @ 0x02009358
 data_02009364: @ 0x02009364
 	.word 0x020CE7CC
 
-	arm_func_start func_02009368
-func_02009368: @ 0x02009368
+	arm_func_start OS_InitTick
+OS_InitTick: @ 0x02009368
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_020093EC
@@ -1644,7 +1644,7 @@ func_02009368: @ 0x02009368
 	mov r2, #1
 	mov r0, #0
 	strh r2, [r1]
-	bl func_020091F4
+	bl Timer_MarkReserved
 	ldr r0, data_020093F0
 	mov r2, #0
 	str r2, [r0]
@@ -1657,7 +1657,7 @@ func_02009368: @ 0x02009368
 	mov r2, #0xc1
 	mov r0, #8
 	strh r2, [r3]
-	bl func_02006508
+	bl OS_SetIrqFunction
 	mov r0, #8
 	bl OS_EnableIrqMask
 	ldr r0, data_02009400
@@ -1680,7 +1680,7 @@ data_020093F8: @ 0x020093F8
 	.word 0x04000100
 	.global data_020093FC
 data_020093FC: @ 0x020093FC
-	.word func_020092D0
+	.word Tick_Timer0IrqHandler
 	.global data_02009400
 data_02009400: @ 0x02009400
 	.word 0x020CE7D0
@@ -1688,12 +1688,12 @@ data_02009400: @ 0x02009400
 	arm_func_start func_02009404
 func_02009404: @ 0x02009404
 	push {r0, lr}
-	bl func_02009414
+	bl Alarm_Timer1IrqHandler
 	pop {r0, lr}
 	bx lr
 
-	arm_func_start func_02009414
-func_02009414: @ 0x02009414
+	arm_func_start Alarm_Timer1IrqHandler
+Alarm_Timer1IrqHandler: @ 0x02009414
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r1, data_02009520
@@ -1719,7 +1719,7 @@ func_02009414: @ 0x02009414
 	cmpeq r0, ip
 	bhs .L_02009488
 	mov r0, r4
-	bl func_020097F4
+	bl Alarm_ProgramTimer1
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -1760,7 +1760,7 @@ func_02009414: @ 0x02009414
 	addeq sp, sp, #4
 	popeq {r4, r5, lr}
 	bxeq lr
-	bl func_020097F4
+	bl Alarm_ProgramTimer1
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -1804,7 +1804,7 @@ func_0200952C: @ 0x0200952C
 	cmp r0, #0
 	str r0, [r1]
 	beq .L_0200959C
-	bl func_020097F4
+	bl Alarm_ProgramTimer1
 .L_0200959C:
 	mov r1, #0
 	str r1, [r5]
@@ -1915,7 +1915,7 @@ func_0200963C: @ 0x0200963C
 	ldr r1, data_02009778
 	mov r0, r8
 	str r8, [r1]
-	bl func_020097F4
+	bl Alarm_ProgramTimer1
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 .L_0200972C:
@@ -1936,7 +1936,7 @@ func_0200963C: @ 0x0200963C
 	mov r0, r8
 	str r8, [r1, #4]
 	str r8, [r1]
-	bl func_020097F4
+	bl Alarm_ProgramTimer1
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.global data_02009778
@@ -1971,7 +1971,7 @@ func_0200979C: @ 0x0200979C
 	bxne lr
 	mov r0, #1
 	strh r0, [r1]
-	bl func_020091F4
+	bl Timer_MarkReserved
 	ldr r1, data_020097F0
 	mov r2, #0
 	mov r0, #0x10
@@ -1988,8 +1988,8 @@ data_020097EC: @ 0x020097EC
 data_020097F0: @ 0x020097F0
 	.word 0x020CE7E0
 
-	arm_func_start func_020097F4
-func_020097F4: @ 0x020097F4
+	arm_func_start Alarm_ProgramTimer1
+Alarm_ProgramTimer1: @ 0x020097F4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -2003,7 +2003,7 @@ func_020097F4: @ 0x020097F4
 	sbc r4, r3, r1
 	ldr r1, data_02009884
 	mov r0, #1
-	bl func_020063E4
+	bl Irq_SetTimerCallback
 	mov r2, #0
 	subs r0, r5, r2
 	sbcs r0, r4, r2
@@ -2511,7 +2511,7 @@ func_02009D90: @ 0x02009D90
 	add r1, r1, #0x4000000
 	orr r3, r3, #0x85000000
 	str r6, [ip, #0xe0]
-	bl func_01FF85B8
+	bl Dma_SetParamsNoIrqGuard
 	mov r0, r4
 	bl OS_RestoreInterrupts
 .L_02009E00:
@@ -2546,7 +2546,7 @@ func_02009E10: @ 0x02009E10
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0x84000000
-	bl func_01FF8524
+	bl Dma_SetParams
 .L_02009E70:
 	ldr r0, [r4]
 	tst r0, #0x80000000
@@ -2578,7 +2578,7 @@ func_02009E80: @ 0x02009E80
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0x80000000
-	bl func_01FF8524
+	bl Dma_SetParams
 .L_02009EDC:
 	ldr r0, [r4]
 	tst r0, #0x80000000
@@ -2752,8 +2752,8 @@ func_0200A0B0: @ 0x0200A0B0
 data_0200A128: @ 0x0200A128
 	.word 0x81400001
 
-	arm_func_start func_0200A12C
-func_0200A12C: @ 0x0200A12C
+	arm_func_start Dma_CheckAutoModeConflict
+Dma_CheckAutoModeConflict: @ 0x0200A12C
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, data_0200A1AC
 	mov r7, r0
@@ -2876,7 +2876,7 @@ func_0200A204: @ 0x0200A204
 	orr r3, r0, #0x40000000
 	mov r0, #0x200000
 	str r3, [r2]
-	bl func_02006508
+	bl OS_SetIrqFunction
 	mov r0, #0x200000
 	bl OS_EnableIrqMask
 	bl func_0200A2FC
@@ -2962,7 +2962,7 @@ func_0200A3A8: @ 0x0200A3A8
 	str r1, [r2]
 	ldr r1, [r0, #0x1c]
 	mov r0, #0x200000
-	bl func_02006508
+	bl OS_SetIrqFunction
 	ldr r0, data_0200A404
 	mov r1, #0
 	str r1, [r0]
@@ -3006,7 +3006,7 @@ func_0200A408: @ 0x0200A408
 	mov r0, r6
 	mov r1, #0x38000000
 	str ip, [r2, #0x14]
-	bl func_0200A12C
+	bl Dma_CheckAutoModeConflict
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
@@ -3395,7 +3395,7 @@ func_0200A8E0: @ 0x0200A8E0
 	mov r7, r3
 	mvn r1, #0
 	mov r4, r2
-	bl func_0200A12C
+	bl Dma_CheckAutoModeConflict
 	mov r0, r6
 	mov r1, r5
 	mov r2, r7
@@ -4849,10 +4849,10 @@ func_0200BA70: @ 0x0200BA70
 	bx ip
 	.global data_0200BA78
 data_0200BA78: @ 0x0200BA78
-	.word func_0200BA7C
+	.word Ipc_InitFifo
 
-	arm_func_start func_0200BA7C
-func_0200BA7C: @ 0x0200BA7C
+	arm_func_start Ipc_InitFifo
+Ipc_InitFifo: @ 0x0200BA7C
 	push {r3, r4, r5, lr}
 	bl OS_DisableInterrupts
 	ldr r1, data_0200BB60
@@ -4879,7 +4879,7 @@ func_0200BA7C: @ 0x0200BA7C
 	bl OS_SetIrqMask
 	ldr r1, data_0200BB74
 	mov r0, #0x40000
-	bl func_02006508
+	bl OS_SetIrqFunction
 	mov r0, #0x40000
 	bl OS_EnableIrqMask
 	mov r5, #0
@@ -4933,7 +4933,7 @@ data_0200BB70: @ 0x0200BB70
 	.word 0x04000184
 	.global data_0200BB74
 data_0200BB74: @ 0x0200BB74
-	.word func_0200BC74
+	.word Ipc_FifoRecvIrqHandler
 	.global data_0200BB78
 data_0200BB78: @ 0x0200BB78
 	.word 0x04000180
@@ -5019,8 +5019,8 @@ Ipc_SendFifoWord: @ 0x0200BBEC
 data_0200BC70: @ 0x0200BC70
 	.word 0x04000184
 
-	arm_func_start func_0200BC74
-func_0200BC74: @ 0x0200BC74
+	arm_func_start Ipc_FifoRecvIrqHandler
+Ipc_FifoRecvIrqHandler: @ 0x0200BC74
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mvn r8, #3

@@ -1,0 +1,1 @@
+arm9 020040E8 arm   # GX_DisableBankForARM7 (unreferenced)

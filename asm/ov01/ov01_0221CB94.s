@@ -4197,13 +4197,13 @@ ov01_data_02220344: @ 0x02220344
 ov01_func_02220348: @ 0x02220348
 	push {r3, lr}
 	mov r0, #1
-	bl func_020037B8
+	bl GX_SetBankForTex
 	mov r0, #0x40
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	mov r0, #0x10
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #2
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #1
 	mov r2, r0
 	mov r1, #0
@@ -4216,9 +4216,9 @@ ov01_func_02220348: @ 0x02220348
 	orr r1, r1, #0x10
 	orr r1, r1, #0x100000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_022203D4
@@ -8879,13 +8879,13 @@ ov01_data_0222420C: @ 0x0222420C
 ov01_func_02224210: @ 0x02224210
 	push {r3, lr}
 	mov r0, #5
-	bl func_020037B8
+	bl GX_SetBankForTex
 	mov r0, #0x40
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	mov r0, #0x10
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #2
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #1
 	mov r2, r0
 	mov r1, #0
@@ -8898,9 +8898,9 @@ ov01_func_02224210: @ 0x02224210
 	orr r1, r1, #0x10
 	orr r1, r1, #0x200000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_0222429C
@@ -8968,7 +8968,7 @@ ov01_func_022242A0: @ 0x022242A0
 	str r6, [sp]
 	bl ext_arm_020045F8
 	mov r0, #0x20
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	ldr r0, ov01_data_022249A0
 	bl func_020325BC
 	mov r4, r0

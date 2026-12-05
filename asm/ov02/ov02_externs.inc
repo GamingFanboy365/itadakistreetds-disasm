@@ -6,20 +6,20 @@
 	.type func_02003068, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
 	.type GXS_SetGraphicsMode, %function
-	.set func_0200322C, 0x0200322C
-	.type func_0200322C, %function
-	.set func_020034BC, 0x020034BC
-	.type func_020034BC, %function
-	.set func_0200370C, 0x0200370C
-	.type func_0200370C, %function
-	.set func_020037B8, 0x020037B8
-	.type func_020037B8, %function
-	.set func_02003990, 0x02003990
-	.type func_02003990, %function
-	.set func_02003C78, 0x02003C78
-	.type func_02003C78, %function
-	.set func_02003D20, 0x02003D20
-	.type func_02003D20, %function
+	.set GX_SetBankForBG, 0x0200322C
+	.type GX_SetBankForBG, %function
+	.set GX_SetBankForOBJ, 0x020034BC
+	.type GX_SetBankForOBJ, %function
+	.set GX_SetBankForOBJExtPltt, 0x0200370C
+	.type GX_SetBankForOBJExtPltt, %function
+	.set GX_SetBankForTex, 0x020037B8
+	.type GX_SetBankForTex, %function
+	.set GX_SetBankForTexPltt, 0x02003990
+	.type GX_SetBankForTexPltt, %function
+	.set GX_SetBankForSubBG, 0x02003C78
+	.type GX_SetBankForSubBG, %function
+	.set GX_SetBankForSubOBJ, 0x02003D20
+	.type GX_SetBankForSubOBJ, %function
 	.set G2S_GetBG0CharPtr, 0x02004454
 	.type G2S_GetBG0CharPtr, %function
 	.set G2_GetBG1CharPtr, 0x02004474

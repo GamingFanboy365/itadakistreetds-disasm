@@ -120,3 +120,61 @@ arm9 02009D80 MI_SetWramBank             # byte write to WRAMCNT (0x04000247)
 arm9 02003174 Vram_MapBanksToLcdc        # for each bit 0-8 set, VRAMCNT_A..I = 0x80 (LCDC, enabled)
 arm9 02003114 Vram_ResetAllBanks         # zeroes bank-owner table at 0x020CE3E4 and VRAMCNT_A..I
 arm9 0200BBEC Ipc_SendFifoWord           # (tag, data, err) -> IPCFIFOSEND; -1 FIFO error, -2 full, 0 ok
+
+# --- SDK: VRAM bank control (GX_SetBankFor*/ResetBankFor*/DisableBankFor* exist in the
+#     NITRO-SDK GX reference). Bank-owner table at 0x020CE3E4 (13 u16 bank masks):
+#     +0 LCDC +2 BG +4 OBJ +6 ARM7 +8 Tex +A TexPltt +C ClearImage +E BGExtPltt
+#     +10 OBJExtPltt +12 SubBG +14 SubOBJ +16 SubBGExtPltt +18 SubOBJExtPltt.
+#     The purpose of each field was checked against the banks each setter accepts
+#     (e.g. ARM7 only C/D, SubBG only C/H, SubOBJExtPltt only I).
+arm9 0200322C GX_SetBankForBG
+arm9 020034BC GX_SetBankForOBJ
+arm9 0200360C GX_SetBankForBGExtPltt
+arm9 0200370C GX_SetBankForOBJExtPltt      # also sets DISPCNT bit 31
+arm9 020037B8 GX_SetBankForTex
+arm9 02003990 GX_SetBankForTexPltt
+arm9 02003A78 GX_SetBankForClearImage
+arm9 02003BAC GX_SetBankForARM7
+arm9 02003C58 GX_SetBankForLCDC
+arm9 02003C78 GX_SetBankForSubBG
+arm9 02003D20 GX_SetBankForSubOBJ
+arm9 02003D90 GX_SetBankForSubBGExtPltt
+arm9 02003E10 GX_SetBankForSubOBJExtPltt
+arm9 02003E90 Vram_ResetBankEntry          # (u16 *entry): moves its banks to LCDC; returns old mask
+arm9 02003EC4 GX_ResetBankForBGExtPltt     # clears DISPCNT bit 30 first
+arm9 02003EE8 GX_ResetBankForOBJExtPltt
+arm9 02003F0C GX_ResetBankForTex
+arm9 02003F20 GX_ResetBankForTexPltt
+arm9 02003F34 GX_ResetBankForSubOBJExtPltt
+arm9 02003F5C Vram_DisableBankEntry        # (u16 *entry): VRAMCNT=0 for its banks; returns old mask
+arm9 0200403C GX_DisableBankForBG
+arm9 02004050 GX_DisableBankForOBJ
+arm9 02004064 GX_DisableBankForBGExtPltt
+arm9 02004088 GX_DisableBankForOBJExtPltt
+arm9 020040AC GX_DisableBankForTex
+arm9 020040C0 GX_DisableBankForTexPltt
+arm9 020040D4 GX_DisableBankForClearImage
+arm9 020040E8 GX_DisableBankForARM7
+arm9 020040FC GX_DisableBankForLCDC
+arm9 02004110 GX_DisableBankForSubBG
+arm9 02004124 GX_DisableBankForSubOBJ
+arm9 02004138 GX_DisableBankForSubBGExtPltt
+arm9 02004160 GX_DisableBankForSubOBJExtPltt
+
+# --- SDK: OS tick / IRQ setup (confirmed in NITRO-SDK OS reference) ------------
+arm9 02009368 OS_InitTick                  # timer 0, 0xC1 (enable|IRQ|/1024), IRQ bit 3
+arm9 02006508 OS_SetIrqFunction            # (mask, func); timer/DMA slots go to a 12-byte table
+arm9 020092D0 Tick_Timer0IrqHandler        # 64-bit tick += 1 (overflow count)
+arm9 020091F4 Timer_MarkReserved           # (timer no) sets bit in reserved-timer mask
+arm9 020063E4 Irq_SetTimerCallback         # (timer, func, arg); enables IRQ bit timer+3
+arm9 020097F4 Alarm_ProgramTimer1          # loads TM1 from the next alarm's fire tick
+arm9 02009414 Alarm_Timer1IrqHandler
+arm9 02010138 PM_GetLCDPower               # POWCNT bit 0
+arm9 02010174 Pm_SetLcdPowerCore           # (sw, ...) PM_SetLCDPower body; 7-tick guard for ON
+
+# --- DMA / IPC internals (no documented SDK name) -------------------------------
+arm9 01FF8524 Dma_SetParams                # (ch, src, dst, ctrl) IRQs off; ch 0 gets a dummy re-trigger
+arm9 01FF85B8 Dma_SetParamsNoIrqGuard      # same, without disabling IRQs
+arm9 0200A12C Dma_CheckAutoModeConflict    # OS_Terminate if another channel uses a clashing auto mode
+arm9 0200BA7C Ipc_InitFifo                 # IPC FIFO init, recv IRQ (bit 18) handler
+arm9 0200BC74 Ipc_FifoRecvIrqHandler

@@ -3899,11 +3899,11 @@ ov01_func_02217494: @ 0x02217494
 	mov r2, #0
 	mov r0, #1
 	strh r2, [r1]
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #2
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #0x40
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
@@ -3957,9 +3957,9 @@ ov01_func_02217494: @ 0x02217494
 	orr ip, ip, #0x204
 	strh ip, [r2, #0xe]
 	strh r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r1, ov01_data_0221767C
@@ -8363,7 +8363,7 @@ ov01_func_0221B0E4: @ 0x0221B0E4
 	mov r2, #8
 	bl MemFill32
 	mov r0, #0x20
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	ldr r0, ov01_data_0221B720
 	bl func_020325BC
 	mov r5, r0

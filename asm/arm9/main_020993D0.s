@@ -7550,7 +7550,7 @@ func_0209F27C: @ 0x0209F27C
 	bl func_02009358
 	cmp r0, #0
 	bne .L_0209F36C
-	bl func_02009368
+	bl OS_InitTick
 .L_0209F36C:
 	bl func_0200978C
 	cmp r0, #0

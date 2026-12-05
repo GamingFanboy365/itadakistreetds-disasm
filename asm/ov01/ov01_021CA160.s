@@ -252,15 +252,15 @@ ov01_func_021CA414: @ 0x021CA414
 	push {r3, lr}
 	bl func_0203159C
 	mov r0, #1
-	bl func_020037B8
+	bl GX_SetBankForTex
 	mov r0, #0x40
-	bl func_02003990
+	bl GX_SetBankForTexPltt
 	mov r0, #2
-	bl func_0200322C
+	bl GX_SetBankForBG
 	mov r0, #0x10
-	bl func_020034BC
+	bl GX_SetBankForOBJ
 	mov r0, #0x20
-	bl func_0200370C
+	bl GX_SetBankForOBJExtPltt
 	mov r0, #1
 	mov r1, #0
 	mov r2, r0
@@ -273,11 +273,11 @@ ov01_func_021CA414: @ 0x021CA414
 	orr r1, r1, #0x10
 	orr r1, r1, #0x200000
 	str r1, [r3]
-	bl func_02003C78
+	bl GX_SetBankForSubBG
 	mov r0, #8
-	bl func_02003D20
+	bl GX_SetBankForSubOBJ
 	mov r0, #0x100
-	bl func_02003E10
+	bl GX_SetBankForSubOBJExtPltt
 	mov r0, #0
 	bl GXS_SetGraphicsMode
 	ldr r2, ov01_data_021CA4B0
