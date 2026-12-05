@@ -570,3 +570,81 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# ---- BG control registers ---------------------------------------------------
+
+BGCNT = {0x04000008 + 2 * n: ('main', n) for n in range(4)}
+BGCNT.update({0x04001008 + 2 * n: ('sub', n) for n in range(4)})
+_IMM = r'#(-?0x[0-9a-f]+|-?\d+)'
+
+def _bits(body, j, reg, words, fr, depth=0):
+    """(known mask, value) of reg just before body[j], following the
+    straight-line ops that build it (mov/ldr const, and, bic, orr; an ldrh of
+    the old value leaves every bit unknown). Bits outside 16 are ignored."""
+    full = 0xFFFF
+    if depth > 12:
+        return 0, 0
+    c = msgrefs.trace(body, j, reg, words, fr)
+    if c and c[0] == 'const':
+        return full, c[1] & full
+    k = j - 1
+    while k >= 0 and body[k] != 'LABEL':
+        p = body[k]
+        if re.match(r'(bl|blx)\b', p) and reg in ('r0', 'r1', 'r2', 'r3', 'ip'):
+            return 0, 0
+        if msgrefs.writes(p, reg):
+            break
+        k -= 1
+    else:
+        return 0, 0
+    if k < 0 or body[k] == 'LABEL':
+        return 0, 0
+    p = body[k]
+    m = re.match(r'(and|bic|orr)\s+%s, (\w+), (.+)$' % reg, p)
+    if not m:
+        return 0, 0                        # ldrh of the old value, or unknown
+    op, src, rhs = m.groups()
+    km, kv = _bits(body, k, src, words, fr, depth + 1)
+    im = re.match(_IMM + '$', rhs)
+    if im:
+        om, ov = full, int(im.group(1), 0) & full
+    else:
+        r2 = re.match(r'(\w+)(?:, lsl #(\d+))?$', rhs)
+        if not r2:
+            return 0, 0
+        om, ov = _bits(body, k, r2.group(1), words, fr, depth + 1)
+        sh = int(r2.group(2) or 0)
+        om, ov = (om << sh | ((1 << sh) - 1)) & full, (ov << sh) & full
+    if op == 'orr':
+        ones = ov & om                     # known 1s from the operand
+        zeros = (~ov) & om & km & ~kv      # known 0 in both
+        return (ones | zeros | (km & kv)) & full, (kv | ones) & full
+    if op == 'and':
+        zeros = (~ov) & om                 # cleared by a known 0
+        both = km & om
+        return (zeros | both) & full, (kv & ov & both) & full
+    # bic
+    zeros = ov & om
+    keep = km & om & ~ov
+    return (zeros | keep) & full, (kv & keep) & full
+
+def bg_controls(mods=None):
+    """[(module, fn, index, engine, bg, known mask, value)] for every halfword
+    store to a BGxCNT register (0x04000008-0E main, 0x04001008-0E sub)."""
+    out = []
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                mm = re.match(r'strh\s+(\w+), \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$', ins)
+                if not mm:
+                    continue
+                b = msgrefs.trace(body, i, mm.group(2), words, fr)
+                if not b or b[0] != 'const':
+                    continue
+                a = b[1] + int(mm.group(3) or '0', 0)
+                if a in BGCNT:
+                    km, v = _bits(body, i, mm.group(1), words, fr)
+                    out.append((m, name, i) + BGCNT[a] + (km, v))
+    return out

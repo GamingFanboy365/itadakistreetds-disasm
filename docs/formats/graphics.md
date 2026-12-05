@@ -68,8 +68,41 @@ loads produce:
 
 Entries the code changes at run time (message windows, palette animations,
 the board's player colours; see [icl.md](icl.md)) are then marked unknown in
-every function of that module. This is coarser than the scene, so it can
-only leave a file unverified, never colour it wrongly.
+every function of the writer's module and of every module whose code calls
+the writer (directly or through other functions: the arm9 message box runs
+inside ov00/ov01/ov02 scenes). This is coarser than the scene, so it can only
+leave a file unverified, never colour it wrongly.
+
+### BG control
+
+`tools/gfxrefs.py` (`bg_controls`) evaluates every halfword store to a
+BGxCNT register (`0x04000008`–`0E` main, `0x04001008`–`0E` sub) bit by bit
+through the `ldrh`/`and`/`bic`/`orr` chain that builds it (the SDK macros
+compile to `(reg & 0x43) | size << 14 | screen << 8 | colour << 7 | char << 2`).
+A store whose colour and size bits are known gives, for BG0 and BG1 (always
+text BGs in 2D):
+
+* the colour depth (bit 7: 256 colours), and
+* the BG size (bits 14–15), so the shape of a 2048-entry map (64×32 in
+  32×32 blocks, or 32×64 row major).
+
+BG2 and BG3 can be affine depending on the DISPCNT mode, which is not
+traced, so their control values are not used. The value is taken from the
+scene function, or from its callers when they all agree.
+
+An 8bpp BG uses normal palette RAM (256 colours) unless BG extended
+palettes are on (DISPCNT bit 30, set by `GX_SetBankForBGExtPltt` with a
+non-zero bank, cleared by bank 0 and by `func_0203159C`, which disables
+every bank). The extractor accepts:
+
+* **off**: the module never maps a BG extended-palette bank, and the scene
+  or a function up to two levels above it calls `func_020315D0`/
+  `func_0203159C` (e.g. the ending set-up `ov02_func_021E1950`);
+* **on**: the scene, a caller up to two levels up, or a function one of those
+  calls maps a non-zero bank (the title set-up `ov01_func_022327B8` maps
+  bank `0x10`). BG0/BG1 then use extended slot `bg` (`bg + 2` with BGxCNT
+  bit 13), and a map entry's palette bits pick one of that slot's 16
+  palettes of 256 colours.
 
 A sprite is drawn with the palette RAM of the engine its `.knch` is loaded to
 (`func_02030534` engine argument: 1 = main, 2 = sub). When a function gets
@@ -91,7 +124,8 @@ Palette choices made at run time (an index computed from game state), the
 scene and engine of sprites whose engine comes from a struct field
 (`obj-scene`), palettes the code loads into one slot for a sprite
 (`obj-palette`, e.g. the casino entrance logos, drawn once per palette the
-code can pick), and run-time colour writes (`runtime-colours`) are
+code can pick), maps whose scene the call graph cannot show (`bg-scene`,
+e.g. the ending pictures), and run-time colour writes (`runtime-colours`) are
 listed in `config/asset_rules.txt`, one rule per case, each with the code that
 proves it.
 
@@ -116,8 +150,11 @@ A map is verified when:
 * its palette comes from the code, and every pixel uses a loaded colour,
 * its tile set is the only one the function loads, or a tile set whose name
   the map's name extends (`casi4_bg_u` → `casi4_bg_u0_0.isc`),
-* it is a 32-wide screen (row-major, so the layout is certain), and
-* the maps do not look 8bpp (4bpp is assumed; 8bpp BGs are not handled yet).
+* it is a 32-wide screen (row-major, so the layout is certain), or a screen
+  whose shape the traced BGxCNT size gives, and
+* its colour depth comes from the traced BGxCNT (for 8bpp, with the
+  extended-palette evidence above), or, without one, the map does not look
+  8bpp (4bpp is assumed).
 
 Everything else goes to `unverified/`, with the reason in the manifest.
 Colours the code never loads are drawn magenta (255, 0, 255). Note that some
@@ -143,7 +180,11 @@ else the largest that fits. It accepts that choice as evidence only if:
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
 | sprites (`.knce`, 241) | 186 | 31 | 24 | 0 |
-| maps (`.isc`, 290) | 23 | 82 | 119 | 66 (no tile set) |
+| maps (`.isc`, 290) | 24 | 95 | 105 | 66 (no tile set) |
+
+The 14 ending pictures (8bpp) are traced but stay unverified: they use
+colours 64–67, which ov02's result-screen message windows rewrite, and the
+module-wide marking cannot tell the ending apart from those screens.
 
 The counts went down when run-time colour writes were added: files that use
 those colours were verified before and are not any more. The remaining

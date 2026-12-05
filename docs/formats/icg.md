@@ -2,7 +2,8 @@
 
 77 files. Raw 8×8 tile data, no header. 4bpp tiles are 32 bytes
 (two pixels per byte, low nibble first) and 8bpp tiles are 64 bytes.
-The file does not say which depth it uses.
+The file does not say which depth it uses; the BG's control register does
+(BGxCNT bit 7, see [graphics.md](graphics.md)).
 
 Usually loaded whole with `func_020326B4(path, dest)`. `dest` is a BG
 character base from the SDK getters (`G2_GetBGnCharPtr` = main engine,
