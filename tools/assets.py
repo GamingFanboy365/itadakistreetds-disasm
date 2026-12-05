@@ -191,6 +191,7 @@ class CodeTrace:
             self.byfn[(r[0], r[1])].append(r)
         self.pal = {fn: self._palram(rs) for fn, rs in self.byfn.items()}
         self.ext = self._extram(gfxrefs.ext_loads(found=self.refs))
+        self.callers = gfxrefs.callers()
 
     def path(self, p):
         return os.path.join(self.src, p.lstrip('/'))
@@ -264,6 +265,12 @@ class CodeTrace:
         pr = table.get(fn)
         if pr and pr.get(region):
             return pr[region], '%s:%s' % fn
+        # the scene set-up that calls fn (palette RAM is shown once set-up ends)
+        up = [c for c in self.callers.get(fn[1], ()) if table.get(c) and table[c].get(region)]
+        if up and len({tuple(table[c][region]) for c in up}) == 1:
+            return table[up[0]][region], '%s:%s (calls %s)' % (up[0][0], up[0][1], fn[1])
+        if up:
+            return None                     # callers disagree
         cands = [f for f, pr in table.items() if f[0] == fn[0] and f != fn and pr and pr.get(region)]
         if len(cands) > 1:
             folder = os.path.dirname(path)
@@ -279,24 +286,48 @@ class CodeTrace:
         OBJ regions also carry that engine's extended palettes, found the
         same way (they colour 8bpp sprites while ext-palette mode is on)."""
         got = self._lookup(self.pal, fn, region, path)
-        if got is None:
+        e = self._lookup(self.ext, fn, 'ext_' + region, path) if region.startswith('obj_') else None
+        if got is None and e is None:
             return None
-        pal, note = Pal(got[0]), got[1]
-        if region.startswith('obj_'):
-            e = self._lookup(self.ext, fn, 'ext_' + region, path)
-            if e is not None:
-                pal.ext = e[0]
-                note += '; ext palette %s' % e[1]
+        if got is None:
+            pal, note = Pal([None] * 256), 'no normal palette load found'
+        else:
+            pal, note = Pal(got[0]), got[1]
+        if e is not None:
+            pal.ext = e[0]
+            note += '; ext palette %s' % e[1]
         return pal, note
 
     def obj_uses(self):
-        """knch path -> [(scene fn, region)] from func_02030534(knch, engine, ...)."""
+        """knch path -> [(scene fn, region, how)] from func_02030534(knch,
+        engine, ...): constant paths first, then paths the function builds
+        at run time from a prefix, format or table it references."""
+        import gfxrefs
         res = collections.defaultdict(list)
         for m, c, i, callee, k, p, args in self.refs:
+            if callee != 'func_02030534' or k != 0:
+                continue
             e = self.const(args[1])
-            if callee == 'func_02030534' and k == 0 and e is not None:
-                res[p].append(((m, c), 'obj_main' if e == 1 else 'obj_sub'))
-        return res
+            if e is not None:
+                res[p].append(((m, c), 'obj_main' if e == 1 else 'obj_sub', 'constant path'))
+                continue
+            # engine passed in by the caller: one use per call site, with
+            # the caller as the scene
+            a = gfxrefs.raw_args(m, c, i)[1]
+            if a and a[0] == 'arg':
+                for cm, cc, v in gfxrefs.args_at_callers(c, a[1], self.callers):
+                    if v is not None and v[1] in (1, 2):
+                        res[p].append(((cm, cc), 'obj_main' if v[1] == 1 else 'obj_sub',
+                                       'constant path, engine %d from caller %s' % (v[1], cc)))
+        known = {'/' + p.lstrip('/').lower() for p in res}
+        for m, c, e, p, how in gfxrefs.dyn_obj_loads():
+            if p.lower() not in known:
+                res[p].append(((m, c), 'obj_main' if e == 1 else 'obj_sub', 'path built from ' + how))
+        # the file system ignores case, and some paths lack the leading '/'
+        norm = collections.defaultdict(list)
+        for p, v in res.items():
+            norm['/' + p.lstrip('/').lower()] += v
+        return norm
 
     def bg_uses(self):
         """icg path -> [(scene fn, region, [isc paths loaded by the same fn])]."""
@@ -454,10 +485,13 @@ def tile_unit(cells, n):
     exact = [u for u in fits if oam_end(cells, u) == n]
     return (exact or fits or [32])[-1]
 
-def unit_evidence(path, cells, n, unit):
-    """Why the tile unit can be trusted, or None. The real unit is 32 << the
-    OBJ mapping mode in DISPCNT when the sprite is drawn (func_02031814),
-    which is not traced per scene yet."""
+def unit_evidence(path, cells, n, unit, embedded=False):
+    """Why the tile unit can be trusted, or None. For a .knch the unit is
+    32 << the OBJ mapping mode in DISPCNT when the sprite is drawn
+    (func_02031814), which is not traced per scene yet. Embedded tiles are
+    copied to VRAM by the OAM builder, which reads them in 32-byte units."""
+    if embedded:
+        return 'embedded tiles: func_02030A20 reads them in 32-byte units' if unit == 32 else None
     if not any(a2 & 0x3FF for c in cells for _, _, a2 in c):
         return 'only tile 0 used'
     m = re.match(r'v(\d+)_', os.path.basename(path))
@@ -562,8 +596,8 @@ def do_obj(src, out, man, trace):
         if tiles is None:
             man.add('skip', rel, '%d cells, no tile data (no .knch, none embedded)' % len(cells))
             continue
-        unit = tile_unit(cells, len(tiles))
-        uev = unit_evidence(path, cells, len(tiles), unit)
+        unit = 32 if tsrc == 'embedded' else tile_unit(cells, len(tiles))
+        uev = unit_evidence(path, cells, len(tiles), unit, tsrc == 'embedded')
         info = '%d cells, %d anims; tiles=%s unit=%d (%s)' % (len(cells), len(anims), tsrc, unit,
                                                               uev or 'largest unit that fits; unproven')
         # 0. a rule in config/asset_rules.txt
@@ -578,7 +612,7 @@ def do_obj(src, out, man, trace):
                     pal = (pal + [None] * 16)[:16] + [None] * 240
                 else:
                     got = None
-                    for fn, region in uses.get('/' + rel[:-1] + 'h', []):
+                    for fn, region, _ in uses.get(('/' + rel[:-1] + 'h').lower(), []):
                         got = got or trace.palette_for(fn, region, '/' + rel)
                     pal = got[0] if got else [None] * 256
                 pal = (pal + [None] * 16)[:16] + [None] * 240
@@ -594,11 +628,13 @@ def do_obj(src, out, man, trace):
             continue
         # 1. palette RAM of the function that loads this sprite's tiles
         best = None
-        for fn, region in uses.get('/' + rel[:-1] + 'h', []):
+        for fn, region, how in uses.get(('/' + rel[:-1] + 'h').lower(), []):
             got = trace.palette_for(fn, region, '/' + rel)
             if got is None:
                 continue
             pal, src_note = got
+            if how != 'constant path':
+                src_note += ' [%s]' % how
             Missing.n = Missing.ext = 0
             for c in cells:
                 draw_cell(c, tiles, unit, pal)
@@ -627,7 +663,7 @@ def do_obj(src, out, man, trace):
         eight = any(a0 & 0x2000 for c in cells for a0, _, _ in c)
         pal = read_palette(open(lp, 'rb').read()) if lp else (GREY256 if eight else GREY16 * 16)
         write_sprite(os.path.join(out, 'unverified', 'obj', os.path.splitext(rel)[0]), cells, anims, tiles, unit, pal)
-        why = 'tiles loaded by traced code, but no palette load beside it' if uses.get('/' + rel[:-1] + 'h') \
+        why = 'tiles loaded by traced code, but no palette load beside it' if uses.get(('/' + rel[:-1] + 'h').lower()) \
             else 'not loaded through a constant path in the code'
         man.add('guess', rel, '%s; palette=%s (file names only; %s)' % (
             info, os.path.basename(lp) if lp else 'none (grey)', why))

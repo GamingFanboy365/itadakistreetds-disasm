@@ -94,6 +94,22 @@ whatever the scene set.
 The same header as a `.knch` after its magic: `u32 size, u16 8, u16 byte
 count`, then the data.
 
+These tiles are not loaded up front. `func_02030A20` builds OAM for a sprite
+with embedded tiles (`ctx+0x30` = 1). Whenever the sprite's dirty flag
+(`ctx+0x34`, set when the cell changes) is set, it copies each part's tiles
+to VRAM with `func_020332A8`:
+
+* source: the embedded data + `(attr2 & 0x3FF) * 32`
+* size: the part's count of 32-byte units × 32. The count comes from the
+  table at `0x020B46B4`, indexed by shape, 8bpp flag and size, so an 8bpp
+  part counts double.
+* destination: the OBJ VRAM base stored at `0x020D4020+0x274` (main
+  `0x06400000` or sub `0x06600000`, set by `func_0203068C`) plus the
+  sprite's running offset
+
+Only the tiles of the cell on screen are in VRAM. The tile numbers in
+these cells always count **32-byte** units, whatever the mapping mode.
+
 ## Notes
 
 * The `v64_` and `v128_` file-name prefixes look like the tile unit

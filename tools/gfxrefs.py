@@ -4,6 +4,7 @@ arguments, grouped by the calling function.
 
 usage: tools/gfxrefs.py [module ...]        (default: every module)
        tools/gfxrefs.py --ext [module ...]  ext palette uploads only
+       tools/gfxrefs.py --dyn [module ...]  sprite tiles loaded through built paths
 
 Output (tab separated): module  caller  callee  path-arg=path  other args...
 An argument is a constant (0x...), a VRAM pointer returned by one of the
@@ -137,6 +138,166 @@ def ext_loads(mods=None, found=None):
                     out.append((m, name, EXT_UPLOAD[c.group(1)], path, off[1], size[1]))
     return out
 
+_parsed = {}
+
+def parsed(m):
+    if m not in _parsed:
+        _parsed[m] = msgrefs.parse_asm(m)
+    return _parsed[m]
+
+def all_modules():
+    return sorted(m for m in os.listdir(os.path.join(ROOT, 'asm')) if os.path.isdir(os.path.join(ROOT, 'asm', m)))
+
+def raw_args(mod, fn, idx, n=5):
+    """msgrefs argument values (('const', v) / ('arg', k) / None) at the
+    call at body index idx of fn."""
+    words, funcs = parsed(mod)
+    for name, body in funcs:
+        if name == fn:
+            fr = msgrefs.frame(body)
+            return [msgrefs.argval(body, idx, k, words, fr) for k in range(n)]
+    return [None] * n
+
+def args_at_callers(fn, k, callmap, depth=2):
+    """[(module, caller, ('const', v) | None)] for argument k of fn at every
+    direct call site, following pass-through arguments up to depth levels."""
+    out = []
+    for m, c in callmap.get(fn, ()):
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            if name != c:
+                continue
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                if re.match(r'(?:bl|blx)\s+%s$' % re.escape(fn), ins):
+                    a = msgrefs.argval(body, i, k, words, fr)
+                    if a and a[0] == 'arg' and depth > 0:
+                        out += args_at_callers(c, a[1], callmap, depth - 1)
+                    else:
+                        out.append((m, c, a if a and a[0] == 'const' else None))
+    return out
+
+def callers(mods=None):
+    """callee name -> sorted [(module, caller)] for every direct bl/blx."""
+    allm = sorted(m for m in os.listdir(os.path.join(ROOT, 'asm')) if os.path.isdir(os.path.join(ROOT, 'asm', m)))
+    res = {}
+    for m in mods or allm:
+        _, funcs = msgrefs.parse_asm(m)
+        for name, body in funcs:
+            for ins in body:
+                c = re.match(r'(?:bl|blx)\s+(\w+)$', ins)
+                if c:
+                    res.setdefault(c.group(1), set()).add((m, name))
+    return {k: sorted(v) for k, v in res.items()}
+
+# ---- sprites whose path is built at run time -------------------------------
+
+KNCH_LOAD = 'func_02030534'   # (knch path, engine 1=main/2=sub, vram offset, ctx)
+
+def any_cstring(images, addr):
+    for base, data in images:
+        if base <= addr < base + len(data):
+            o = addr - base
+            e = data.find(b'\0', o)
+            if 0 < e - o < 160:
+                try:
+                    return data[o:e].decode('ascii')
+                except UnicodeDecodeError:
+                    return None
+    return None
+
+def word_at(images, addr):
+    for base, data in images:
+        if base <= addr and addr + 4 <= base + len(data):
+            return int.from_bytes(data[addr - base:addr - base + 4], 'little')
+    return None
+
+def all_files():
+    root = os.path.join(msgrefs.EXTRACT, 'files')
+    out = []
+    for dp, _, fns in os.walk(root):
+        for f in fns:
+            out.append('/' + os.path.relpath(os.path.join(dp, f), root).replace(os.sep, '/'))
+    return sorted(out)
+
+def fmt_regex(s):
+    """printf format -> regex over file paths (case-insensitive, as FS is)."""
+    out, i = '', 0
+    while i < len(s):
+        m = re.match(r'%(0?)(\d*)([dsc])', s[i:])
+        if m:
+            w = int(m.group(2)) if m.group(2) else None
+            out += {'d': r'\d{%d}' % w if w and m.group(1) else r'\d+',
+                    's': r'.*', 'c': r'.'}[m.group(3)]
+            i += len(m.group(0))
+        else:
+            out += re.escape(s[i]); i += 1
+    return re.compile(out + '$', re.I)
+
+def path_candidates(s, files, ext):
+    """Files of type ext that string s (referenced by the loading function)
+    can name: the path itself, a path prefix, or a printf format."""
+    if '%' in s:
+        rx = fmt_regex(s)
+        return [f for f in files if f.lower().endswith(ext) and rx.match(f)], 'format "%s"' % s
+    if not s.startswith('/'):
+        return [], None
+    low = s.lower()
+    if low.endswith(ext):
+        return [f for f in files if f.lower() == low], 'path'
+    if len(s.rsplit('/', 1)[-1]) >= 3:     # a file-name prefix, not just a folder
+        return [f for f in files if f.lower().startswith(low) and f.lower().endswith(ext)], 'prefix "%s"' % s
+    return [], None
+
+def dyn_obj_loads(mods=None):
+    """[(module, fn, engine, knch path, how)] for functions that load a .knch
+    whose path is built at run time, to one constant engine, and reference
+    strings (directly or through a table of string pointers) that name it."""
+    allm = sorted(m for m in os.listdir(os.path.join(ROOT, 'asm')) if os.path.isdir(os.path.join(ROOT, 'asm', m)))
+    files = all_files()
+    out = []
+    for m in mods or allm:
+        words, funcs = msgrefs.parse_asm(m)
+        images = images_for(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            engines = set()
+            for i, ins in enumerate(body):
+                if re.match(r'(?:bl|blx)\s+%s$' % KNCH_LOAD, ins):
+                    p = msgrefs.argval(body, i, 0, words, fr)
+                    e = msgrefs.argval(body, i, 1, words, fr)
+                    if p and p[0] == 'const' and any_cstring(images, p[1]):
+                        continue            # constant path: refs() has it
+                    engines.add(e[1] if e and e[0] == 'const' else None)
+            if len(engines) != 1 or None in engines:
+                continue                    # none, or engine unknown/mixed
+            eng = engines.pop()
+            strs = []
+            for ins in body:
+                mm = re.match(r'ldr\s+\w+, (\w*data_[0-9A-F]+)$', ins)
+                if not mm or mm.group(1) not in words:
+                    continue
+                a = words[mm.group(1)]
+                st = any_cstring(images, a)
+                if st:
+                    strs.append(st)
+                    continue
+                k = 0                       # a table of string pointers?
+                while k < 256:
+                    w = word_at(images, a + 4 * k)
+                    st = any_cstring(images, w) if w else None
+                    if not st or not st.startswith('/'):
+                        break
+                    strs.append(st); k += 1
+            seen = set()
+            for st in strs:
+                cands, how = path_candidates(st, files, '.knch')
+                for c in cands:
+                    if c not in seen:
+                        seen.add(c)
+                        out.append((m, name, eng, c, how))
+    return out
+
 def fmt(a):
     if a is None:
         return '-'
@@ -145,6 +306,10 @@ def fmt(a):
     return '%s:%s%s' % (a[1], a[2], a[3])
 
 def main():
+    if sys.argv[1:2] == ['--dyn']:
+        for r in dyn_obj_loads(sys.argv[2:] or None):
+            print('%s\t%s\tengine=%d\t%s\t%s' % r)
+        return
     if sys.argv[1:2] == ['--ext']:
         for r in ext_loads(sys.argv[2:] or None):
             print('%s\t%s\t%s\t%s\toff=%#x size=%#x' % r)

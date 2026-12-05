@@ -34,7 +34,15 @@ build/assets/manifest.txt  one line per file: tier, and where each piece came fr
 ### Palettes come from the code
 
 `tools/gfxrefs.py` finds every call that passes a constant graphics path, with
-its other arguments. It resolves constants and the VRAM pointers that the SDK
+its other arguments. With `--dyn` it also lists sprite tiles whose path the
+code builds at run time. Those come from functions that load a `.knch` with a
+computed path to one constant engine and reference a string naming it:
+* a path prefix (`/Other_scene/score/v128_score_tro_big_`, then
+  `func_02024CD4` appends the rest),
+* a printf format, or
+* a table of path pointers.
+
+Every file matching the prefix or format counts as loaded there. It resolves constants and the VRAM pointers that the SDK
 getters return (`G2_GetBG1CharPtr` = main engine BG1, `G2S_…` = sub engine).
 From that, `assets.py` rebuilds, for each scene function, the palette RAM its
 loads produce:
@@ -45,13 +53,20 @@ loads produce:
   8bpp sprites in those scenes use extended slot `attr2 >> 12`.
 
 A sprite is drawn with the palette RAM of the engine its `.knch` is loaded to
-(`func_02030534` engine argument: 1 = main, 2 = sub). A BG map is drawn with
+(`func_02030534` engine argument: 1 = main, 2 = sub). When a function gets
+the engine as a parameter, each call site that passes a constant counts
+separately, with the caller as the scene. A BG map is drawn with
 the palette RAM of the engine its tile set is loaded to.
 
 When the loading function does not load that palette itself, the extractor
-uses another function of the same module that does. It does so only when
-exactly one function qualifies, or when all candidates loading files from the
-same folder give the same colours. Otherwise the palette is "unknown".
+looks at the functions that call it. Palette RAM is shown once the scene's
+set-up ends, so a caller's loads apply (e.g. `ov02_func_021D9AD8` calls the
+result-avatar loader, then uploads `result_ava.icl` as the OBJ extended
+palette). It uses them only if all callers that load that region agree. Only
+when no caller loads it, it falls back to another function of the same module
+that does, and only if exactly one qualifies or all candidates loading files
+from the same folder give the same colours. Otherwise the palette is
+"unknown".
 
 Palette choices made at run time (an index computed from game state) are
 listed in `config/asset_rules.txt`, one rule per case, each with the code that
@@ -90,17 +105,20 @@ A cell's tile number counts in units of 32 << the OBJ mapping mode (see
 yet. It picks the unit whose cells end exactly at the end of the tile data,
 else the largest that fits. It accepts that choice as evidence only if:
 
+* the tiles are embedded in the `.knce` (always 32-byte units, see
+  [knce.md](knce.md)),
 * the cells use only tile 0 (the unit does not matter),
 * the unit matches the `v64_`/`v128_` file name, or
 * the cells end exactly at the end of the tile data.
 
-### Coverage (first version)
+### Coverage
 
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
-| sprites (`.knce`, 241) | 77 | 0 | 164 | 0 |
+| sprites (`.knce`, 241) | 177 | 0 | 64 | 0 |
 | maps (`.isc`, 290) | 36 | 67 | 121 | 66 (no tile set) |
 
-Most guessed sprites are loaded through path tables or sprintf names, e.g.
-`/casino/casino4/trans_casi4_obj_c%02d.knce`, which `gfxrefs.py` cannot see
-yet.
+Most of the remaining sprites have embedded tiles (`trans_*`, icons). Their
+engine is whatever `func_0203068C` last set when they are drawn, which is
+not traced yet. Others take their engine from a struct field (the board UI
+in `sys/obj`), or are the shop avatars (`%s/Ava_%d_%02da%s`).
