@@ -1236,10 +1236,10 @@ func_020310BC: @ 0x020310BC
 	add r0, sp, #0
 	add r1, r4, #0x18
 	add r2, r4, #0x24
-	bl func_02002524
+	bl VEC_CrossProduct
 	add r0, r4, #0x24
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	mov r0, r4
 	add r1, r4, #0x3c
 	bl func_02031234
@@ -1279,21 +1279,21 @@ func_02031234: @ 0x02031234
 	bl func_020024B4
 	add r0, sp, #0x18
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, sp, #0x18
 	add r1, sp, #0
 	add r2, sp, #0xc
-	bl func_02002524
+	bl VEC_CrossProduct
 	add r0, sp, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, sp, #0xc
 	add r1, sp, #0x18
 	add r2, sp, #0
-	bl func_02002524
+	bl VEC_CrossProduct
 	add r0, sp, #0
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	ldr r0, [sp, #0xc]
 	str r0, [r4]
 	ldr r0, [sp, #0x10]

@@ -909,7 +909,7 @@ WL_InitDriver: @ 0x027E8B54
 	ldr r0, arm7_data_027E8D18
 	ldr r0, [r0]
 	add r0, r0, #0x18
-	bl arm7_func_037FC44C
+	bl OS_WakeupThreadDirect
 	bl InitializeIntr
 	ldr r0, arm7_data_027E8D18
 	ldr r0, [r0]
@@ -5975,7 +5975,7 @@ SendMessageToWmTask: @ 0x027ECA80
 	ldr r0, [r0, #0x304]
 	mov r1, r7
 	mov r2, r5
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	cmp r0, #0
 	beq .L_027ECAD8
 	ldr r0, [r6]

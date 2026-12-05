@@ -8121,7 +8121,7 @@ RtcThread: @ 0x027F6C04
 	mov r0, sb
 	add r1, sp, #0x48
 	mov r2, r8
-	bl arm7_func_037FCCCC
+	bl OS_ReceiveMessage
 	ldr r0, arm7_data_027F70BC
 	ldrh r0, [r0, #0xd8]
 	cmp r0, #0x29
@@ -8586,7 +8586,7 @@ RtcPxiCallback: @ 0x027F7100
 	strh r4, [r1, #0xd8]
 	mov r1, #0
 	mov r2, r1
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	cmp r0, #0
 	bne .L_027F722C
 	mov r0, r4
@@ -8641,7 +8641,7 @@ RTC_Init: @ 0x027F723C
 	ldr r3, arm7_data_027F7328
 	bl arm7_func_037FC68C
 	ldr r0, arm7_data_027F7320
-	bl arm7_func_037FC44C
+	bl OS_WakeupThreadDirect
 	mov r0, #0x8000
 	bl arm7_func_037FED00
 	mov r0, #0x40

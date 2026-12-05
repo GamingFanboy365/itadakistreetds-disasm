@@ -1086,8 +1086,8 @@ func_02000E88: @ 0x02000E88
 	stm r0!, {r1, r3}
 	bx lr
 
-	arm_func_start func_02000EAC
-func_02000EAC: @ 0x02000EAC
+	arm_func_start MTX_ScaleApply33
+MTX_ScaleApply33: @ 0x02000EAC
 	push {r4, lr}
 	ldr r4, [r0]
 	ldr ip, [sp, #8]
@@ -1502,8 +1502,8 @@ func_02001294: @ 0x02001294
 	add sp, sp, #0x40
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_020014B4
-func_020014B4: @ 0x020014B4
+	arm_func_start MTX_MultVec33
+MTX_MultVec33: @ 0x020014B4
 	push {r4, r5, r6, lr}
 	ldr r4, [r1, #0xc]
 	ldm r0, {r3, ip}
@@ -1565,14 +1565,14 @@ MTX_Copy43To44_: @ 0x02001558
 	ldm sp!, {r4}
 	bx lr
 
-	arm_func_start func_0200158C
-func_0200158C: @ 0x0200158C
+	arm_func_start MTX_ScaleApply43
+MTX_ScaleApply43: @ 0x0200158C
 	push {r3, r4, r5, lr}
 	ldr ip, [sp, #0x10]
 	mov r5, r0
 	str ip, [sp]
 	mov r4, r1
-	bl func_02000EAC
+	bl MTX_ScaleApply33
 	ldr r0, [r5, #0x24]
 	str r0, [r4, #0x24]
 	ldr r0, [r5, #0x28]
@@ -2615,8 +2615,8 @@ func_020024B4: @ 0x020024B4
 	str r0, [r2, #8]
 	bx lr
 
-	arm_func_start func_020024E8
-func_020024E8: @ 0x020024E8
+	arm_func_start VEC_DotProduct
+VEC_DotProduct: @ 0x020024E8
 	push {r4, lr}
 	ldr r3, [r0, #4]
 	ldr r2, [r1, #4]
@@ -2633,8 +2633,8 @@ func_020024E8: @ 0x020024E8
 	orr r0, r0, r1, lsl #20
 	pop {r4, pc}
 
-	arm_func_start func_02002524
-func_02002524: @ 0x02002524
+	arm_func_start VEC_CrossProduct
+VEC_CrossProduct: @ 0x02002524
 	push {r4, r5, r6, r7, r8, lr}
 	ldm r0, {r5, lr}
 	ldr r6, [r1, #8]
@@ -2669,8 +2669,8 @@ func_02002524: @ 0x02002524
 	str r1, [r2, #8]
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_020025A8
-func_020025A8: @ 0x020025A8
+	arm_func_start VEC_Mag
+VEC_Mag: @ 0x020025A8
 	ldr r1, [r0, #4]
 	ldr r2, [r0]
 	smull ip, r3, r1, r1
@@ -2701,8 +2701,8 @@ data_02002600: @ 0x02002600
 data_02002604: @ 0x02002604
 	.word 0x040002B4
 
-	arm_func_start func_02002608
-func_02002608: @ 0x02002608
+	arm_func_start VEC_Normalize
+VEC_Normalize: @ 0x02002608
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
@@ -2782,8 +2782,8 @@ data_02002718: @ 0x02002718
 data_0200271C: @ 0x0200271C
 	.word 0x040002A0
 
-	arm_func_start func_02002720
-func_02002720: @ 0x02002720
+	arm_func_start VEC_MultAdd
+VEC_MultAdd: @ 0x02002720
 	push {r4, lr}
 	ldr r4, [r1]
 	ldr lr, [r2]
@@ -2808,8 +2808,8 @@ func_02002720: @ 0x02002720
 	str r0, [r3, #8]
 	pop {r4, pc}
 
-	arm_func_start func_0200277C
-func_0200277C: @ 0x0200277C
+	arm_func_start VEC_Distance
+VEC_Distance: @ 0x0200277C
 	push {r4, lr}
 	ldr r3, [r0, #4]
 	ldr r2, [r1, #4]
@@ -5222,8 +5222,8 @@ G2S_GetBG1ScrPtr: @ 0x02004210
 data_0200422C: @ 0x0200422C
 	.word 0x0400100A
 
-	arm_func_start func_02004230
-func_02004230: @ 0x02004230
+	arm_func_start G2_GetBG2ScrPtr
+G2_GetBG2ScrPtr: @ 0x02004230
 	mov r0, #0x4000000
 	ldr r1, [r0]
 	ldrh r3, [r0, #0xc]
@@ -5316,8 +5316,8 @@ func_020042B4: @ 0x020042B4
 data_02004324: @ 0x02004324
 	.word 0x04001000
 
-	arm_func_start func_02004328
-func_02004328: @ 0x02004328
+	arm_func_start G2_GetBG3ScrPtr
+G2_GetBG3ScrPtr: @ 0x02004328
 	mov r0, #0x4000000
 	ldr r1, [r0]
 	ldrh r3, [r0, #0xe]
@@ -6450,18 +6450,18 @@ func_02005130: @ 0x02005130
 	mov r8, r3
 	str r2, [sp, #0x20]
 	ldr r7, [sp, #0x40]
-	bl func_02002608
+	bl VEC_Normalize
 	add r1, sp, #0x18
 	add r2, sp, #0xc
 	mov r0, r4
-	bl func_02002524
+	bl VEC_CrossProduct
 	add r0, sp, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, sp, #0x18
 	add r1, sp, #0xc
 	add r2, sp, #0
-	bl func_02002524
+	bl VEC_CrossProduct
 	cmp r8, #0
 	beq .L_02005210
 	ldr r1, data_020052B8
@@ -6489,15 +6489,15 @@ func_02005130: @ 0x02005130
 .L_02005210:
 	add r1, sp, #0xc
 	mov r0, sb
-	bl func_020024E8
+	bl VEC_DotProduct
 	rsb r4, r0, #0
 	add r1, sp, #0
 	mov r0, sb
-	bl func_020024E8
+	bl VEC_DotProduct
 	rsb r5, r0, #0
 	add r1, sp, #0x18
 	mov r0, sb
-	bl func_020024E8
+	bl VEC_DotProduct
 	cmp r8, #0
 	strne r4, [r6]
 	rsb r0, r0, #0
@@ -6921,7 +6921,7 @@ func_0200576C: @ 0x0200576C
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004230
+	bl G2_GetBG2ScrPtr
 	ldr r1, data_020057C8
 	mov ip, r0
 	ldr r0, [r1]
@@ -6981,7 +6981,7 @@ func_0200582C: @ 0x0200582C
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004328
+	bl G2_GetBG3ScrPtr
 	ldr r1, data_02005888
 	mov ip, r0
 	ldr r0, [r1]
@@ -7315,7 +7315,7 @@ func_02005C3C: @ 0x02005C3C
 	ldr r0, [r0]
 	cmp r0, r1
 	beq .L_02005C58
-	bl func_0200A048
+	bl MI_WaitDma
 .L_02005C58:
 	ldr r0, data_02005C80
 	ldr r0, [r0, #0x14]
@@ -7404,7 +7404,7 @@ func_02005D38: @ 0x02005D38
 	ldr r0, [r0]
 	cmp r0, r1
 	beq .L_02005D54
-	bl func_0200A048
+	bl MI_WaitDma
 .L_02005D54:
 	ldr r0, data_02005D78
 	ldr r0, [r0, #8]
@@ -7471,7 +7471,7 @@ func_02005DF8: @ 0x02005DF8
 	ldr r0, [r0]
 	cmp r0, r1
 	beq .L_02005E14
-	bl func_0200A048
+	bl MI_WaitDma
 .L_02005E14:
 	ldr r0, data_02005E34
 	ldr r0, [r0, #0x18]
@@ -7621,7 +7621,7 @@ func_02005FD4: @ 0x02005FD4
 	ldr r0, [r0]
 	cmp r0, r1
 	beq .L_02005FF0
-	bl func_0200A048
+	bl MI_WaitDma
 .L_02005FF0:
 	ldr r0, data_0200601C
 	ldr r0, [r0, #0x14]
@@ -7703,7 +7703,7 @@ func_020060C0: @ 0x020060C0
 	ldr r0, [r0]
 	cmp r0, r1
 	beq .L_020060DC
-	bl func_0200A048
+	bl MI_WaitDma
 .L_020060DC:
 	ldr r0, data_02006100
 	ldr r0, [r0, #0xc]

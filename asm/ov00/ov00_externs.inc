@@ -10,20 +10,20 @@
 	.type MTX_RotY33_, %function
 	.set func_02001294, 0x02001294
 	.type func_02001294, %function
-	.set func_020014B4, 0x020014B4
-	.type func_020014B4, %function
+	.set MTX_MultVec33, 0x020014B4
+	.type MTX_MultVec33, %function
 	.set func_020022E4, 0x020022E4
 	.type func_020022E4, %function
 	.set FX_Sqrt, 0x020022F4
 	.type FX_Sqrt, %function
 	.set func_02002480, 0x02002480
 	.type func_02002480, %function
-	.set func_020025A8, 0x020025A8
-	.type func_020025A8, %function
-	.set func_02002608, 0x02002608
-	.type func_02002608, %function
-	.set func_0200277C, 0x0200277C
-	.type func_0200277C, %function
+	.set VEC_Mag, 0x020025A8
+	.type VEC_Mag, %function
+	.set VEC_Normalize, 0x02002608
+	.type VEC_Normalize, %function
+	.set VEC_Distance, 0x0200277C
+	.type VEC_Distance, %function
 	.set func_02002C90, 0x02002C90
 	.type func_02002C90, %function
 	.set ext_arm_02002F88, 0x02002F88

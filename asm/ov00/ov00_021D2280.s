@@ -4913,7 +4913,7 @@ ov00_func_021D5E58: @ 0x021D5E58
 	rsb r3, r3, #0
 	str r3, [r4, #0xec]
 	str ip, [r4, #0xe8]
-	bl func_020014B4
+	bl MTX_MultVec33
 	ldr r0, [r4, #0xe4]
 	mov r2, #0
 	add r0, r0, r7
@@ -6648,7 +6648,7 @@ ov00_func_021D74D4: @ 0x021D74D4
 	bl func_02059B10
 	ldr r0, ov00_data_021D76C8
 	ldr r1, ov00_data_021D76CC
-	bl func_0200277C
+	bl VEC_Distance
 	cmp r0, #0x20000
 	bgt .L_021D76B0
 	ldr r0, ov00_data_021D76BC

@@ -10,12 +10,12 @@
 	.type func_020022E4, %function
 	.set func_020024B4, 0x020024B4
 	.type func_020024B4, %function
-	.set func_02002608, 0x02002608
-	.type func_02002608, %function
-	.set func_02002720, 0x02002720
-	.type func_02002720, %function
-	.set func_0200277C, 0x0200277C
-	.type func_0200277C, %function
+	.set VEC_Normalize, 0x02002608
+	.type VEC_Normalize, %function
+	.set VEC_MultAdd, 0x02002720
+	.type VEC_MultAdd, %function
+	.set VEC_Distance, 0x0200277C
+	.type VEC_Distance, %function
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
 	.set GXS_SetGraphicsMode, 0x020030D0

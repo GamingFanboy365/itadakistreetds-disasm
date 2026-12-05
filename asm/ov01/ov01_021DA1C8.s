@@ -1921,17 +1921,17 @@ ov01_func_021DBB08: @ 0x021DBB08
 	bl func_020024B4
 	add r0, sp, #0
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	add r3, r6, #0x228
 	add r2, r3, #0x800
 	mov r0, #0x3000
 	add r1, sp, #0
 	add r3, r3, #0x800
-	bl func_02002720
+	bl VEC_MultAdd
 	add r1, r6, #0x228
 	mov r0, r5
 	add r1, r1, #0x800
-	bl func_0200277C
+	bl VEC_Distance
 	cmp r0, #0x3000
 	bge .L_021DBB88
 	ldr r0, [r5]

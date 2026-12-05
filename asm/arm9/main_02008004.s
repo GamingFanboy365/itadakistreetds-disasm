@@ -2600,7 +2600,7 @@ func_02009EEC: @ 0x02009EEC
 	blx r8
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02009F1C:
-	bl func_0200A048
+	bl MI_WaitDma
 	cmp r8, #0
 	beq .L_02009F74
 	ldr r2, [sp, #0x1c]
@@ -2659,7 +2659,7 @@ func_02009FB0: @ 0x02009FB0
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02009FF0:
 	mov r0, r8
-	bl func_0200A048
+	bl MI_WaitDma
 	cmp r4, #0
 	beq .L_0200A02C
 	ldr r2, [sp, #0x1c]
@@ -2682,8 +2682,8 @@ func_02009FB0: @ 0x02009FB0
 	bl func_01FF84E4
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0200A048
-func_0200A048: @ 0x0200A048
+	arm_func_start MI_WaitDma
+MI_WaitDma: @ 0x0200A048
 	push {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -2856,7 +2856,7 @@ func_0200A204: @ 0x0200A204
 	str lr, [ip, #0x14]
 	bl func_0200A1B0
 	mov r0, r4
-	bl func_0200A048
+	bl MI_WaitDma
 	bl OS_DisableInterrupts
 	ldr r1, data_0200A2F4
 	mov r4, r0
@@ -3013,7 +3013,7 @@ func_0200A408: @ 0x0200A408
 	mov r3, #0
 	bl func_0200A1B0
 	mov r0, r6
-	bl func_0200A048
+	bl MI_WaitDma
 	mov r0, r6
 	ldr r1, data_0200A4B8
 	mov r2, #0

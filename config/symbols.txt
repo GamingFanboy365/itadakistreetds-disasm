@@ -842,3 +842,28 @@ arm7 03808084 OSi_DoResetSystem              # match, 5 insns
 arm7 038080A0 WMSP_GetAllowedChannel         # match, 74 insns
 arm7 038081CC WMSP_GetBuffer4Callback2Wm9    # match, 20 insns
 arm7 03808228 WMSP_ReturnResult2Wm9          # match, 20 insns
+
+# --- Re-confirmed after the provenance check: each is documented in the NITRO-SDK
+#     reference, the code does what the doc says (argument order checked), and the
+#     function is also instruction-identical to the same-named one elsewhere.
+arm9 02000EAC MTX_ScaleApply33             # (src, dst, x, y, z): rows scaled by x / y / z(stack)
+arm9 020014B4 MTX_MultVec33                # (vec, m, dst): row vector * 3x3
+arm9 0200158C MTX_ScaleApply43             # ScaleApply33 + copies translation row
+arm9 020024E8 VEC_DotProduct               # (a, b) -> rounded fx32
+arm9 02002524 VEC_CrossProduct             # (a, b, axb)
+arm9 020025A8 VEC_Mag                      # (v): 64-bit sqrt unit
+arm9 02002608 VEC_Normalize                # (src, dst): divider + sqrt unit
+arm9 02002720 VEC_MultAdd                  # (a, v1, v2, dst): dst = a*v1 + v2
+arm9 0200277C VEC_Distance                 # (v1, v2): sqrt unit
+arm9 02004230 G2_GetBG2ScrPtr              # BG2CNT; handles BG modes / bitmap BGs
+arm9 02004328 G2_GetBG3ScrPtr              # BG3CNT
+arm9 0200A048 MI_WaitDma                   # (dmaNo): spins on DMAxCNT busy bit
+arm7 037FC44C OS_WakeupThreadDirect        # (thread): state = ready, reschedule
+arm7 037FC480 OS_WakeupThread              # (queue): wakes every thread in it
+arm7 037FCC54 OS_ReadMessage               # (mq, *msg, flags): peek
+arm7 037FCCCC OS_ReceiveMessage            # (mq, *msg, flag): remove
+arm7 037FCD6C OS_SendMessage               # (mq, msg, flag): append
+arm7 037FCFCC OS_Init                      # calls the subsystem inits incl. OS_InitAlarm
+arm7 037FE508 OS_SpinWait                  # (cycles)
+arm7 037FE528 OS_ResetSystem               # ARM7 side: sends reset to PXI, OSi_DoResetSystem
+arm7 037FE638 OS_Terminate                 # IRQs off + halt forever

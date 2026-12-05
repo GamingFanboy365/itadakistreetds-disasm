@@ -115,13 +115,13 @@ func_02060A1C: @ 0x02060A1C
 	str r3, [r5]
 	str r2, [r5, #4]
 	str r1, [r5, #8]
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6]
 	add r0, sp, #0x98
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6, #4]
 	add r0, sp, #0xa8
-	bl func_020025A8
+	bl VEC_Mag
 	ldr r1, data_02060D08
 	str r0, [r6, #8]
 	ldr r0, [r1, #0xfc]
@@ -347,13 +347,13 @@ func_02060D24: @ 0x02060D24
 	str r3, [fp]
 	str r2, [fp, #4]
 	str r1, [fp, #8]
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6]
 	add r0, sp, #0x98
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6, #4]
 	add r0, sp, #0xa8
-	bl func_020025A8
+	bl VEC_Mag
 	ldr r1, [sp, #0x9c]
 	str r0, [r6, #8]
 	cmp r1, #0
@@ -362,7 +362,7 @@ func_02060D24: @ 0x02060D24
 	beq .L_02060F14
 	add r0, sp, #0x98
 	add r1, r7, #0xc
-	bl func_02002608
+	bl VEC_Normalize
 	ldr r1, [r7, #0x14]
 	ldr r0, [r7, #0x10]
 	rsb r1, r1, #0
@@ -372,7 +372,7 @@ func_02060D24: @ 0x02060D24
 .L_02060F14:
 	add r0, sp, #0xa8
 	add r1, r7, #0x18
-	bl func_02002608
+	bl VEC_Normalize
 	ldr r1, [r7, #0x1c]
 	ldr r0, [r7, #0x20]
 	rsb r1, r1, #0
@@ -3712,10 +3712,10 @@ func_02063A40: @ 0x02063A40
 	mov r0, r5
 	mov r1, r5
 	str r2, [r5, #0x14]
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, r5, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	cmp sl, #0
 	bne .L_02063C00
 	ldr r0, [r5, #0x18]
@@ -3735,7 +3735,7 @@ func_02063A40: @ 0x02063A40
 	add r0, r5, #0x18
 	mov r1, r0
 	str r2, [r5, #0x20]
-	bl func_02002608
+	bl VEC_Normalize
 	add sp, sp, #0x48
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02063C00:
@@ -3809,10 +3809,10 @@ func_02063A40: @ 0x02063A40
 	ldr r2, [sp, #0x14]
 	add r2, r3, r2
 	str r2, [r5, #0x14]
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, r5, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	cmp r8, #0
 	bne .L_02063D68
 	ldr r2, [r5, #0x18]
@@ -3829,7 +3829,7 @@ func_02063A40: @ 0x02063A40
 	ldr r2, [sp, #0x20]
 	add r2, r3, r2
 	str r2, [r5, #0x20]
-	bl func_02002608
+	bl VEC_Normalize
 	add sp, sp, #0x48
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02063D68:
@@ -4049,10 +4049,10 @@ func_02063E48: @ 0x02063E48
 	mov r0, sl
 	mov r1, sl
 	str r2, [sl, #0x14]
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, sl, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	cmp r5, #0
 	bne .L_02064114
 	ldr r2, [sp, #0x3c]
@@ -4078,7 +4078,7 @@ func_02063E48: @ 0x02063E48
 	add r0, sl, #0x18
 	mov r1, r0
 	str r2, [sl, #0x20]
-	bl func_02002608
+	bl VEC_Normalize
 	add sp, sp, #0x48
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02064114:

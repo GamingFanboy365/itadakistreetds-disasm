@@ -517,7 +517,7 @@ WmspPxiCallback: @ 0x027E0630
 	bne .L_027E0688
 	ldr r0, arm7_data_027E0690
 	mov r2, #0
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	cmp r0, #0
 	bne .L_027E0688
 	ldr r0, arm7_data_027E0694
@@ -550,11 +550,11 @@ WMSP_WlRequest: @ 0x027E0698
 	mov r1, r0
 	ldr r0, arm7_data_027E0710
 	mov r2, #1
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	ldr r0, arm7_data_027E0714
 	add r1, sp, #0
 	mov r2, #1
-	bl arm7_func_037FCCCC
+	bl OS_ReceiveMessage
 	ldr r1, [sp]
 	ldrh r0, [r1, #0xe]
 	add r0, r1, r0, lsl #1
@@ -570,7 +570,7 @@ WMSP_WlRequest: @ 0x027E0698
 	strh r1, [r0, #4]
 	bl WMSP_ReturnResult2Wm9
 	bl arm7_func_037FEEB8
-	bl arm7_func_037FE638
+	bl OS_Terminate
 .L_027E0700:
 	ldr r0, [sp]
 	add sp, sp, #4
@@ -644,7 +644,7 @@ WMSP_Init: @ 0x027E0718
 	ldr r3, arm7_data_027E08C8
 	bl arm7_func_037FC68C
 	ldr r0, arm7_data_027E08CC
-	bl arm7_func_037FC44C
+	bl OS_WakeupThreadDirect
 	mov r0, #0x1000
 	str r0, [sp]
 	ldr r0, [r4, #0xc]
@@ -655,7 +655,7 @@ WMSP_Init: @ 0x027E0718
 	ldr r3, arm7_data_027E08DC
 	bl arm7_func_037FC68C
 	ldr r0, arm7_data_027E08D4
-	bl arm7_func_037FC44C
+	bl OS_WakeupThreadDirect
 	mov r3, #0
 	mov r2, r3
 	ldr r1, arm7_data_027E08A8
@@ -991,7 +991,7 @@ arm7_func_027E0C0C: @ 0x027E0C0C
 	ldr r0, arm7_data_027E0D90
 	mov r1, r4
 	mov r2, #0
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E0C78:
 	cmp r0, #0
 	bne .L_027E0D80
@@ -1167,7 +1167,7 @@ arm7_func_027E0DFC: @ 0x027E0DFC
 .L_027E0ED8:
 	ldr r0, arm7_data_027E0F30
 	mov r2, #0
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E0EE4:
 	cmp r0, #0
 	bne .L_027E0F14
@@ -1287,7 +1287,7 @@ arm7_func_027E102C: @ 0x027E102C
 	mov r0, #0x2c
 	str r0, [r1]
 	add r0, r4, #0x88
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	mov r2, r0
 .L_027E106C:
 	cmp r2, #0
@@ -1524,7 +1524,7 @@ arm7_func_027E1338: @ 0x027E1338
 	strh r2, [r4, #0xe]
 	ldr r0, arm7_data_027E13D4
 	mov r1, r4
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	cmp r0, #0
 	bne .L_027E13BC
 	mov r0, r4
@@ -1842,7 +1842,7 @@ arm7_func_027E179C: @ 0x027E179C
 	str r5, [r1, #4]
 	add r0, r4, #0x88
 	mov r2, #0
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E17D4:
 	cmp r0, #0
 	bne .L_027E1814
@@ -1893,7 +1893,7 @@ WMSP_RequestResumeMP: @ 0x027E1838
 	str r0, [r1, #4]
 	ldr r0, arm7_data_027E18B4
 	mov r2, #0
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E1870:
 	cmp r0, #0
 	movne r0, #1
@@ -2057,7 +2057,7 @@ arm7_func_027E18B8: @ 0x027E18B8
 	str r0, [r1, #8]
 	ldr r0, arm7_data_027E1C14
 	ldr r2, [sp, #0x14]
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E1ACC:
 	cmp r0, #0
 	bne .L_027E1AFC
@@ -2230,7 +2230,7 @@ arm7_func_027E1C6C: @ 0x027E1C6C
 	str r0, [r1, #8]
 	ldr r0, arm7_data_027E1DCC
 	mov r2, #0
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E1D0C:
 	cmp r0, #0
 	bne .L_027E1DB4
@@ -2480,7 +2480,7 @@ arm7_func_027E1FAC: @ 0x027E1FAC
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl arm7_func_037FCCCC
+	bl OS_ReceiveMessage
 	ldr r1, [sp]
 	cmp r1, #0
 	bne .L_027E1FEC
@@ -2506,7 +2506,7 @@ arm7_func_027E1FAC: @ 0x027E1FAC
 .L_027E2028:
 	mov r0, r7
 	mov r2, r4
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	b .L_027E1FC8
 .L_027E2038:
 	add sp, sp, #4
@@ -2536,7 +2536,7 @@ WMSP_RequestThread: @ 0x027E204C
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
-	bl arm7_func_037FCCCC
+	bl OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0
 	bne .L_027E2098
@@ -7478,7 +7478,7 @@ arm7_func_027E6238: @ 0x027E6238
 	str r0, [r1]
 	add r0, r5, #0x88
 	mov r2, #0
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E6294:
 	cmp r0, #0
 	bne .L_027E62DC
@@ -7619,7 +7619,7 @@ arm7_func_027E63A0: @ 0x027E63A0
 	ldr r0, arm7_data_027E64A0
 	str r0, [r1, #8]
 	ldr r0, arm7_data_027E64A4
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 .L_027E6458:
 	cmp r0, #0
 	bne .L_027E6490
