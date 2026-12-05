@@ -16419,23 +16419,25 @@ data_020AF36C: @ 0x020AF36C
 	.word 0x020BE408
 	.word 0x020BE412
 	.word 0x020BE41A
-	.word func_02050F0C
-	.word func_02050F18
-	.word func_02051944
-	.word func_02051944
-	.word func_02051944
-	.word func_02051944
-	.word func_02051944
-	.word func_02051944
-	.word func_02051944
-	.word func_02051944
-	.word func_02051944
-	.word func_02050F24
-	.word func_02050F3C
-	.word func_02050F7C
-	.word func_02050FA0
-	.word func_02050FB8
-	.word func_02050FF4
+	.global gMsgControlCodeHandlers
+gMsgControlCodeHandlers: @ 0x020B84A4
+	.word MsgCC00_End
+	.word MsgCC01_Newline
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC_Nop
+	.word MsgCC0B_InsertGlobalString
+	.word MsgCC0C_InsertPlayerName
+	.word MsgCC0D_InsertCurrentPlayerName
+	.word MsgCC0E_InsertConstString
+	.word MsgCC0F_InsertDistrictName
+	.word MsgCC10_InsertSquareName
 	.word func_02051064
 	.word func_02051080
 	.word func_020510AC
@@ -16455,7 +16457,7 @@ data_020AF36C: @ 0x020AF36C
 	.word func_020512A8
 	.word func_02051304
 	.word func_02051360
-	.word func_02051388
+	.word MsgCC24_InsertTableString
 	.word func_020513BC
 	.word func_020513E4
 	.word func_0205140C
@@ -16474,32 +16476,34 @@ data_020AF36C: @ 0x020AF36C
 	.word func_020514E4
 	.word func_020515A8
 	.word func_020515C0
-	.word func_020515D8
+	.word MsgCC37_InsertTargetAmount
 	.word func_020515F4
 	.word func_02051610
-	.word func_02051628
-	.word func_0205162C
-	.word func_02051630
-	.word func_02051634
+	.word MsgCC3A_Param
+	.word MsgCC3B_Param
+	.word MsgCC3C_Param
+	.word MsgCC3D_Param
 	.word func_02051638
 	.word func_0205163C
 	.word func_02051664
-	.word func_0205168C
+	.word MsgCC41_InsertTableString
 	.word func_020516C0
 	.word func_020516E8
 	.word func_02051744
 	.word func_02051794
 	.word func_020517CC
 	.word func_020517F4
-	.word func_0205181C
+	.word MsgCC48_PageBreak
 	.word func_0205185C
 	.word func_02051828
-	.word func_02051944
+	.word MsgCC_Nop
 	.word func_02051834
 	.word func_02051834
 	.word func_02051834
 	.word func_02051834
 	.word func_02051834
+	.global gMsgFilePaths
+gMsgFilePaths: @ 0x020B85E8
 	.word 0x020BE528
 	.word 0x020BE53C
 	.word 0x020BE558
@@ -28506,6 +28510,8 @@ data_020AF36C: @ 0x020AF36C
 	.word 0x00003330
 	.word 0x00003130
 	.word 0x00003330
+	.global gFontGlyphs10x10
+gFontGlyphs10x10: @ 0x020C4180
 	.word 0xF603FC03
 	.word 0xC35535FC
 	.word 0x5639FFF6

@@ -1,0 +1,34 @@
+# User-assigned symbol names:  <module> <hex address> <name>
+# Regenerate asm with `make disasm` after editing.
+
+# --- text / messages -------------------------------------------------------
+arm9 02050BFC Msg_LoadString            # (ctx, msg_id = file<<12|index, va_args)
+arm9 02050E88 Msg_ExpandControlCodes    # (ctx, src, va_args) -> new buffer
+arm9 020B84A4 gMsgControlCodeHandlers   # void *(*[0x51])(u16 *out)
+arm9 020B85E8 gMsgFilePaths             # const char *[], indexed by msg_id >> 12
+arm9 02050F0C MsgCC00_End
+arm9 02050F18 MsgCC01_Newline
+arm9 02050F24 MsgCC0B_InsertGlobalString
+arm9 02050F3C MsgCC0C_InsertPlayerName
+arm9 02050F7C MsgCC0D_InsertCurrentPlayerName
+arm9 02050FA0 MsgCC0E_InsertConstString
+arm9 02050FB8 MsgCC0F_InsertDistrictName
+arm9 02050FF4 MsgCC10_InsertSquareName
+arm9 02051388 MsgCC24_InsertTableString
+arm9 020515D8 MsgCC37_InsertTargetAmount
+arm9 0205168C MsgCC41_InsertTableString
+arm9 0205181C MsgCC48_PageBreak
+arm9 02051628 MsgCC3A_Param
+arm9 0205162C MsgCC3B_Param
+arm9 02051630 MsgCC3C_Param
+arm9 02051634 MsgCC3D_Param
+arm9 02051944 MsgCC_Nop
+arm9 020449C0 Msg_AppendUtf16String     # (const u16 *utf16, u16 *out) -> end of out
+arm9 02042FC8 Font_Utf16ToGlyph          # UTF-16 code unit -> glyph index (code - 0x80)
+
+# --- font ------------------------------------------------------------------
+arm9 02042F78 Font_Init                  # sets gFontGlyphs = 0x020C4180
+arm9 020C4180 gFontGlyphs10x10           # 743 glyphs, 25 bytes each (2bpp)
+arm9 02044A8C TextCanvas_Begin
+arm9 02044B14 TextCanvas_PutGlyph        # (canvas, glyph, unused, narrow) -> advance
+arm9 02044EF0 TextCanvas_BlitGlyph       # (glyph, canvas)

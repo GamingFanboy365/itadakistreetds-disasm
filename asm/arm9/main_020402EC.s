@@ -3646,8 +3646,8 @@ func_02042F58: @ 0x02042F58
 	bl func_020332B8
 	pop {r3, pc}
 
-	arm_func_start func_02042F78
-func_02042F78: @ 0x02042F78
+	arm_func_start Font_Init
+Font_Init: @ 0x02042F78
 	ldr r1, data_02042FB0
 	ldr r0, data_02042FB4
 	ldr r2, data_02042FB8
@@ -3664,7 +3664,7 @@ func_02042F78: @ 0x02042F78
 	bx lr
 	.global data_02042FB0
 data_02042FB0: @ 0x02042FB0
-	.word 0x020C4180
+	.word gFontGlyphs10x10
 	.global data_02042FB4
 data_02042FB4: @ 0x02042FB4
 	.word 0x0219F90C
@@ -3681,8 +3681,8 @@ data_02042FC0: @ 0x02042FC0
 data_02042FC4: @ 0x02042FC4
 	.word 0x020C3E00
 
-	arm_func_start func_02042FC8
-func_02042FC8: @ 0x02042FC8
+	arm_func_start Font_Utf16ToGlyph
+Font_Utf16ToGlyph: @ 0x02042FC8
 	push {r3, lr}
 	cmp r0, #0x7f
 	mov r1, #0xd9
@@ -4099,7 +4099,7 @@ func_020434F8: @ 0x020434F8
 	str r4, [sp]
 	str r2, [sp, #4]
 	ldr sb, [sp, #0x30]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	ldrh r0, [sl]
 	mov r8, #0
 	cmp r0, #0x20
@@ -4108,7 +4108,7 @@ func_020434F8: @ 0x020434F8
 	mov r6, r4
 	mov fp, r8
 .L_0204353C:
-	bl func_02042FC8
+	bl Font_Utf16ToGlyph
 	ldrh r2, [sl, #2]!
 	mov r1, r0
 	cmp r2, #0x20
@@ -4120,7 +4120,7 @@ func_020434F8: @ 0x020434F8
 	moveq r3, fp
 	mov r0, r7
 	mov r2, #0
-	bl func_02044B14
+	bl TextCanvas_PutGlyph
 	add r8, r8, r0
 	ldrh r0, [sl]
 	cmp r0, #0x20
@@ -4145,7 +4145,7 @@ func_02043594: @ 0x02043594
 	str r4, [sp]
 	str r2, [sp, #4]
 	ldr sb, [sp, #0x30]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	ldrh r2, [sl]
 	mov r8, #0
 	cmp r2, #0x80
@@ -4167,7 +4167,7 @@ func_02043594: @ 0x02043594
 	moveq r3, fp
 	mov r0, r7
 	mov r2, #0
-	bl func_02044B14
+	bl TextCanvas_PutGlyph
 	ldrh r2, [sl]
 	add r8, r8, r0
 	cmp r2, #0x80
@@ -4191,7 +4191,7 @@ func_02043634: @ 0x02043634
 	str r4, [sp]
 	mov fp, r2
 	ldr sb, [sp, #0x28]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	ldrh r0, [sl]
 	mov r8, #0
 	cmp r0, #0x20
@@ -4200,7 +4200,7 @@ func_02043634: @ 0x02043634
 	mov r5, r8
 	mov r4, r8
 .L_02043674:
-	bl func_02042FC8
+	bl Font_Utf16ToGlyph
 	mov r1, r0
 	cmp sb, #0
 	beq .L_02043694
@@ -4234,7 +4234,7 @@ func_020436BC: @ 0x020436BC
 	str r4, [sp]
 	mov fp, r2
 	ldr sb, [sp, #0x28]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	ldrh r0, [sl]
 	mov r8, r4
 	cmp r0, #0x20
@@ -4242,7 +4242,7 @@ func_020436BC: @ 0x020436BC
 	mov r5, r4
 	mov r6, #1
 .L_020436F8:
-	bl func_02042FC8
+	bl Font_Utf16ToGlyph
 	mov r1, r0
 	cmp sb, #0
 	beq .L_02043718
@@ -4276,7 +4276,7 @@ func_02043740: @ 0x02043740
 	str r4, [sp]
 	mov fp, r2
 	ldr sb, [sp, #0x28]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	ldrh r1, [sl]
 	mov r8, #0
 	cmp r1, #0x80
@@ -4320,7 +4320,7 @@ func_020437CC: @ 0x020437CC
 	str r4, [sp]
 	mov fp, r2
 	ldr sb, [sp, #0x28]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	ldrh r1, [sl]
 	mov r8, r4
 	cmp r1, #0x80
@@ -4358,7 +4358,7 @@ func_02043854: @ 0x02043854
 	push {r3, lr}
 	ldr ip, [sp, #0xc]
 	str ip, [sp]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	ldr r0, [sp, #8]
 	mov r1, #0
 	str r1, [r0]
@@ -4502,7 +4502,7 @@ func_020438D4: @ 0x020438D4
 	mov r2, r7
 	movne r5, #0
 	str sl, [sp]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	tst r4, #1
 	movne sl, #4
 	mov r7, #0
@@ -4655,7 +4655,7 @@ func_02043ADC: @ 0x02043ADC
 	mov r2, r8
 	movne r6, #0
 	str sl, [sp]
-	bl func_02044A8C
+	bl TextCanvas_Begin
 	tst r5, #1
 	movne sl, #3
 	mov r8, #0
@@ -5596,7 +5596,7 @@ func_02044864: @ 0x02044864
 	cmp r0, #7
 	addeq r4, r4, #8
 	beq .L_020448D4
-	bl func_02042FC8
+	bl Font_Utf16ToGlyph
 	cmp r6, #0
 	beq .L_020448CC
 	cmp r4, #0
@@ -5678,8 +5678,8 @@ func_02044960: @ 0x02044960
 	.word 0x1AFFFFF9
 	.word 0xE12FFF1E
 
-	arm_func_start func_020449C0
-func_020449C0: @ 0x020449C0
+	arm_func_start Msg_AppendUtf16String
+Msg_AppendUtf16String: @ 0x020449C0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrh r0, [r6]
@@ -5690,7 +5690,7 @@ func_020449C0: @ 0x020449C0
 .L_020449DC:
 	lsl r0, r4, #1
 	ldrh r0, [r6, r0]
-	bl func_02042FC8
+	bl Font_Utf16ToGlyph
 	lsl r1, r4, #1
 	add r0, r0, #0x80
 	add r4, r4, #1
@@ -5741,8 +5741,8 @@ func_02044A10: @ 0x02044A10
 data_02044A88: @ 0x02044A88
 	.word 0x00000159
 
-	arm_func_start func_02044A8C
-func_02044A8C: @ 0x02044A8C
+	arm_func_start TextCanvas_Begin
+TextCanvas_Begin: @ 0x02044A8C
 	push {r3, lr}
 	mov ip, r0
 	cmp r2, #8
@@ -5784,8 +5784,8 @@ func_02044A8C: @ 0x02044A8C
 data_02044B10: @ 0x02044B10
 	.word 0x33333333
 
-	arm_func_start func_02044B14
-func_02044B14: @ 0x02044B14
+	arm_func_start TextCanvas_PutGlyph
+TextCanvas_PutGlyph: @ 0x02044B14
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, #0xa
 	cmp r3, #0
@@ -5832,7 +5832,7 @@ func_02044B14: @ 0x02044B14
 .L_02044BB8:
 	mov r0, r7
 	mov r1, r8
-	bl func_02044EF0
+	bl TextCanvas_BlitGlyph
 	ldr r0, [r8, #0x108]
 	add r0, r0, r6
 	str r0, [r8, #0x108]
@@ -6066,8 +6066,8 @@ func_02044E2C: @ 0x02044E2C
 	mov r0, r6
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02044EF0
-func_02044EF0: @ 0x02044EF0
+	arm_func_start TextCanvas_BlitGlyph
+TextCanvas_BlitGlyph: @ 0x02044EF0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r3, data_02045034
 	mov r2, #0

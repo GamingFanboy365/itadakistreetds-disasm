@@ -416,7 +416,7 @@ func_02050B2C: @ 0x02050B2C
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_02050BFC
+	bl Msg_LoadString
 	mov r0, r6
 	pop {r4, r5, r6, pc}
 
@@ -462,8 +462,8 @@ func_02050BC4: @ 0x02050BC4
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_02050BFC
-func_02050BFC: @ 0x02050BFC
+	arm_func_start Msg_LoadString
+Msg_LoadString: @ 0x02050BFC
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x4c
 	mov r6, r0
@@ -530,7 +530,7 @@ func_02050BFC: @ 0x02050BFC
 	mov r2, r5
 	mov r0, r6
 	mov r1, r4
-	bl func_02050E88
+	bl Msg_ExpandControlCodes
 	str r0, [r6, #0x20]
 	cmp r4, #0
 	beq .L_02050D18
@@ -548,7 +548,7 @@ data_02050D30: @ 0x02050D30
 	.word 0x020BE520
 	.global data_02050D34
 data_02050D34: @ 0x02050D34
-	.word 0x020B85E8
+	.word gMsgFilePaths
 	.global data_02050D38
 data_02050D38: @ 0x02050D38
 	.word 0x00000FFF
@@ -631,7 +631,7 @@ func_02050D64: @ 0x02050D64
 	mov r2, r4
 	mov r0, r6
 	mov r1, r7
-	bl func_02050E88
+	bl Msg_ExpandControlCodes
 	str r0, [r6, #0x20]
 	cmp r7, #0
 	beq .L_02050E68
@@ -651,8 +651,8 @@ data_02050E80: @ 0x02050E80
 data_02050E84: @ 0x02050E84
 	.word 0x020BE440
 
-	arm_func_start func_02050E88
-func_02050E88: @ 0x02050E88
+	arm_func_start Msg_ExpandControlCodes
+Msg_ExpandControlCodes: @ 0x02050E88
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r0
 	mov r5, r1
@@ -693,35 +693,35 @@ data_02050F04: @ 0x02050F04
 	.word 0x021BA070
 	.global data_02050F08
 data_02050F08: @ 0x02050F08
-	.word 0x020B84A4
+	.word gMsgControlCodeHandlers
 
-	arm_func_start func_02050F0C
-func_02050F0C: @ 0x02050F0C
+	arm_func_start MsgCC00_End
+MsgCC00_End: @ 0x02050F0C
 	mov r1, #0
 	strh r1, [r0], #2
 	bx lr
 
-	arm_func_start func_02050F18
-func_02050F18: @ 0x02050F18
+	arm_func_start MsgCC01_Newline
+MsgCC01_Newline: @ 0x02050F18
 	mov r1, #1
 	strh r1, [r0], #2
 	bx lr
 
-	arm_func_start func_02050F24
-func_02050F24: @ 0x02050F24
+	arm_func_start MsgCC0B_InsertGlobalString
+MsgCC0B_InsertGlobalString: @ 0x02050F24
 	ldr ip, data_02050F34
 	mov r1, r0
 	ldr r0, data_02050F38
 	bx ip
 	.global data_02050F34
 data_02050F34: @ 0x02050F34
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 	.global data_02050F38
 data_02050F38: @ 0x02050F38
 	.word 0x021BBC94
 
-	arm_func_start func_02050F3C
-func_02050F3C: @ 0x02050F3C
+	arm_func_start MsgCC0C_InsertPlayerName
+MsgCC0C_InsertPlayerName: @ 0x02050F3C
 	push {r4, lr}
 	ldr r1, data_02050F74
 	mov r4, r0
@@ -734,7 +734,7 @@ func_02050F3C: @ 0x02050F3C
 	add r0, r0, #0x6e
 	mov r1, r4
 	add r0, r0, #0x100
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r4, pc}
 	.global data_02050F74
 data_02050F74: @ 0x02050F74
@@ -743,8 +743,8 @@ data_02050F74: @ 0x02050F74
 data_02050F78: @ 0x02050F78
 	.word 0x02228CD8
 
-	arm_func_start func_02050F7C
-func_02050F7C: @ 0x02050F7C
+	arm_func_start MsgCC0D_InsertCurrentPlayerName
+MsgCC0D_InsertCurrentPlayerName: @ 0x02050F7C
 	ldr r2, data_02050F98
 	mov r1, r0
 	ldr r0, [r2, #0x38]
@@ -757,23 +757,23 @@ data_02050F98: @ 0x02050F98
 	.word 0x02228CD8
 	.global data_02050F9C
 data_02050F9C: @ 0x02050F9C
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 
-	arm_func_start func_02050FA0
-func_02050FA0: @ 0x02050FA0
+	arm_func_start MsgCC0E_InsertConstString
+MsgCC0E_InsertConstString: @ 0x02050FA0
 	ldr ip, data_02050FB0
 	mov r1, r0
 	ldr r0, data_02050FB4
 	bx ip
 	.global data_02050FB0
 data_02050FB0: @ 0x02050FB0
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 	.global data_02050FB4
 data_02050FB4: @ 0x02050FB4
 	.word 0x020BD818
 
-	arm_func_start func_02050FB8
-func_02050FB8: @ 0x02050FB8
+	arm_func_start MsgCC0F_InsertDistrictName
+MsgCC0F_InsertDistrictName: @ 0x02050FB8
 	push {r3, lr}
 	ldr r2, data_02050FEC
 	ldr r1, data_02050FF0
@@ -785,7 +785,7 @@ func_02050FB8: @ 0x02050FB8
 	mov r2, #0x38
 	mov r1, r0
 	mla r0, r3, r2, ip
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r3, pc}
 	.global data_02050FEC
 data_02050FEC: @ 0x02050FEC
@@ -794,8 +794,8 @@ data_02050FEC: @ 0x02050FEC
 data_02050FF0: @ 0x02050FF0
 	.word 0x021BA624
 
-	arm_func_start func_02050FF4
-func_02050FF4: @ 0x02050FF4
+	arm_func_start MsgCC10_InsertSquareName
+MsgCC10_InsertSquareName: @ 0x02050FF4
 	ldr r2, data_02051054
 	mov r1, r0
 	ldr r0, [r2]
@@ -833,7 +833,7 @@ data_0205105C: @ 0x0205105C
 	.word 0x021BA624
 	.global data_02051060
 data_02051060: @ 0x02051060
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 
 	arm_func_start func_02051064
 func_02051064: @ 0x02051064
@@ -1140,8 +1140,8 @@ data_02051380: @ 0x02051380
 data_02051384: @ 0x02051384
 	.word func_02044A10
 
-	arm_func_start func_02051388
-func_02051388: @ 0x02051388
+	arm_func_start MsgCC24_InsertTableString
+MsgCC24_InsertTableString: @ 0x02051388
 	push {r3, lr}
 	ldr r2, data_020513B4
 	ldr r3, data_020513B8
@@ -1151,7 +1151,7 @@ func_02051388: @ 0x02051388
 	str r0, [r2]
 	ldr r0, [r0, #-4]
 	ldr r0, [r3, r0, lsl #2]
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r3, pc}
 	.global data_020513B4
 data_020513B4: @ 0x020513B4
@@ -1309,7 +1309,7 @@ func_0205150C: @ 0x0205150C
 	str r0, [r2]
 	ldr r0, [r0, #-4]
 	ldr r0, [r3, r0, lsl #2]
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r3, pc}
 	.global data_02051538
 data_02051538: @ 0x02051538
@@ -1326,7 +1326,7 @@ func_02051540: @ 0x02051540
 	bx ip
 	.global data_02051550
 data_02051550: @ 0x02051550
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 	.global data_02051554
 data_02051554: @ 0x02051554
 	.word 0x020BD822
@@ -1373,7 +1373,7 @@ func_020515A8: @ 0x020515A8
 	bx ip
 	.global data_020515B8
 data_020515B8: @ 0x020515B8
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 	.global data_020515BC
 data_020515BC: @ 0x020515BC
 	.word 0x020BD82A
@@ -1386,13 +1386,13 @@ func_020515C0: @ 0x020515C0
 	bx ip
 	.global data_020515D0
 data_020515D0: @ 0x020515D0
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 	.global data_020515D4
 data_020515D4: @ 0x020515D4
 	.word 0x021BA780
 
-	arm_func_start func_020515D8
-func_020515D8: @ 0x020515D8
+	arm_func_start MsgCC37_InsertTargetAmount
+MsgCC37_InsertTargetAmount: @ 0x020515D8
 	ldr r2, data_020515EC
 	ldr ip, data_020515F0
 	mov r1, r0
@@ -1427,25 +1427,25 @@ func_02051610: @ 0x02051610
 	bx ip
 	.global data_02051620
 data_02051620: @ 0x02051620
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 	.global data_02051624
 data_02051624: @ 0x02051624
 	.word 0x021BBC94
 
-	arm_func_start func_02051628
-func_02051628: @ 0x02051628
+	arm_func_start MsgCC3A_Param
+MsgCC3A_Param: @ 0x02051628
 	bx lr
 
-	arm_func_start func_0205162C
-func_0205162C: @ 0x0205162C
+	arm_func_start MsgCC3B_Param
+MsgCC3B_Param: @ 0x0205162C
 	bx lr
 
-	arm_func_start func_02051630
-func_02051630: @ 0x02051630
+	arm_func_start MsgCC3C_Param
+MsgCC3C_Param: @ 0x02051630
 	bx lr
 
-	arm_func_start func_02051634
-func_02051634: @ 0x02051634
+	arm_func_start MsgCC3D_Param
+MsgCC3D_Param: @ 0x02051634
 	bx lr
 
 	arm_func_start func_02051638
@@ -1486,8 +1486,8 @@ data_02051684: @ 0x02051684
 data_02051688: @ 0x02051688
 	.word func_02044A10
 
-	arm_func_start func_0205168C
-func_0205168C: @ 0x0205168C
+	arm_func_start MsgCC41_InsertTableString
+MsgCC41_InsertTableString: @ 0x0205168C
 	push {r3, lr}
 	ldr r2, data_020516B8
 	ldr r3, data_020516BC
@@ -1497,7 +1497,7 @@ func_0205168C: @ 0x0205168C
 	str r0, [r2]
 	ldr r0, [r0, #-4]
 	ldr r0, [r3, r0, lsl #2]
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r3, pc}
 	.global data_020516B8
 data_020516B8: @ 0x020516B8
@@ -1534,7 +1534,7 @@ func_020516E8: @ 0x020516E8
 	str r0, [r2]
 	ldr r0, [r0, #-4]
 	ldr r0, [r3, r0, lsl #2]
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r3, pc}
 	.global data_02051714
 data_02051714: @ 0x02051714
@@ -1579,7 +1579,7 @@ func_02051744: @ 0x02051744
 	mla r0, r2, r0, r3
 .L_0205177C:
 	add r0, r0, #0x164
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r3, pc}
 	.global data_02051788
 data_02051788: @ 0x02051788
@@ -1603,7 +1603,7 @@ func_02051794: @ 0x02051794
 	ldr r0, [r0, #-4]
 	bic r0, r0, #0x8000
 	ldr r0, [r3, r0, lsl #2]
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	pop {r3, pc}
 	.global data_020517C4
 data_020517C4: @ 0x020517C4
@@ -1644,10 +1644,10 @@ data_02051814: @ 0x02051814
 	.word 0x021BA070
 	.global data_02051818
 data_02051818: @ 0x02051818
-	.word func_020449C0
+	.word Msg_AppendUtf16String
 
-	arm_func_start func_0205181C
-func_0205181C: @ 0x0205181C
+	arm_func_start MsgCC48_PageBreak
+MsgCC48_PageBreak: @ 0x0205181C
 	mov r1, #0x48
 	strh r1, [r0], #2
 	bx lr
@@ -1732,7 +1732,7 @@ func_0205185C: @ 0x0205185C
 	blt .L_020518CC
 	ldr r1, [sp, #4]
 	add r0, sp, #0x58
-	bl func_020449C0
+	bl Msg_AppendUtf16String
 	add sp, sp, #0xa8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_02051938
@@ -1745,8 +1745,8 @@ data_0205193C: @ 0x0205193C
 data_02051940: @ 0x02051940
 	.word 0x020BE43A
 
-	arm_func_start func_02051944
-func_02051944: @ 0x02051944
+	arm_func_start MsgCC_Nop
+MsgCC_Nop: @ 0x02051944
 	bx lr
 
 	arm_func_start func_02051948

@@ -908,7 +908,7 @@ func_02000C30: @ 0x02000C30
 	mov r0, #3
 	str r2, [r1, #8]
 	bl func_02033290
-	bl func_02042F78
+	bl Font_Init
 	bl func_02032294
 	mvn r0, #0
 	bl func_02032578

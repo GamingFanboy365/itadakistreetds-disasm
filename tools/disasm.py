@@ -622,6 +622,9 @@ def main():
     for m in mods:
         an = Analyzer(m, extra.get(m.name, ()))
         an.run()
+        for (mn, addr), nm in user.items():
+            if mn == m.name and m.contains(addr) and addr not in an.funcs:
+                an.labels.setdefault(addr, 'data')
         ans[m.name] = an
     byname = {m.name: m for m in mods}
 
