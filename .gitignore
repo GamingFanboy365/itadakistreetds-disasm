@@ -1,0 +1,6 @@
+*.nds
+!itadaki.sha1
+build/
+__pycache__/
+*.pyc
+*.zip

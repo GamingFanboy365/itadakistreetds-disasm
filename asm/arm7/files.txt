@@ -1,0 +1,8 @@
+main_02380000.s
+wram_037F8000.s
+wram_038000DC.s
+wram_038081CC.s
+mainram_027E0000.s
+mainram_027E8104.s
+mainram_027F0210.s
+autoload_list_023A89A8.s
