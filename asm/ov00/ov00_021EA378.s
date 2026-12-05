@@ -865,7 +865,7 @@ ov00_func_021EAE28: @ 0x021EAE28
 	add r1, r5, #0x14
 	mov r0, #0
 	mov r2, #0x8c
-	bl func_0200A520
+	bl MemFill32
 	str r4, [r5, #0x24]
 	ldr r0, [r4, #0x2c4]
 	mov r1, #0x7f
@@ -2842,7 +2842,7 @@ ov00_func_021EC7CC: @ 0x021EC7CC
 	add r1, r4, #0x2e4
 	mov r0, #0
 	mov r2, #0x18
-	bl func_0200A520
+	bl MemFill32
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021EC7EC
@@ -2860,42 +2860,42 @@ ov00_func_021EC7F8: @ 0x021EC7F8
 	ldr r0, [r4, #0x2e4]
 	cmp r0, #0
 	beq .L_021EC818
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2e4]
 .L_021EC818:
 	ldr r0, [r4, #0x2e8]
 	cmp r0, #0
 	beq .L_021EC830
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2e8]
 .L_021EC830:
 	ldr r0, [r4, #0x2ec]
 	cmp r0, #0
 	beq .L_021EC848
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2ec]
 .L_021EC848:
 	ldr r0, [r4, #0x2f0]
 	cmp r0, #0
 	beq .L_021EC860
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2f0]
 .L_021EC860:
 	ldr r0, [r4, #0x2f4]
 	cmp r0, #0
 	beq .L_021EC878
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2f4]
 .L_021EC878:
 	ldr r0, [r4, #0x2f8]
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2f8]
 	pop {r4, pc}
@@ -2911,7 +2911,7 @@ ov00_func_021EC894: @ 0x021EC894
 	mov r0, #0
 	mov r2, #0x2d0
 	mov r4, r3
-	bl func_0200A520
+	bl MemFill32
 	str r6, [r8, #0x28]
 	str r5, [r8, #0x2c]
 	mov r0, #0xc
@@ -5623,7 +5623,7 @@ ov00_func_021EEBDC: @ 0x021EEBDC
 	add r1, r4, #0x2d8
 	mov r0, #0
 	mov r2, #0x38
-	bl func_0200A520
+	bl MemFill32
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021EEBFC
@@ -5641,98 +5641,98 @@ ov00_func_021EEC08: @ 0x021EEC08
 	ldr r0, [r4, #0x2d8]
 	cmp r0, #0
 	beq .L_021EEC28
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2d8]
 .L_021EEC28:
 	ldr r0, [r4, #0x2dc]
 	cmp r0, #0
 	beq .L_021EEC40
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2dc]
 .L_021EEC40:
 	ldr r0, [r4, #0x2e0]
 	cmp r0, #0
 	beq .L_021EEC58
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2e0]
 .L_021EEC58:
 	ldr r0, [r4, #0x2e4]
 	cmp r0, #0
 	beq .L_021EEC70
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2e4]
 .L_021EEC70:
 	ldr r0, [r4, #0x2e8]
 	cmp r0, #0
 	beq .L_021EEC88
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2e8]
 .L_021EEC88:
 	ldr r0, [r4, #0x2ec]
 	cmp r0, #0
 	beq .L_021EECA0
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2ec]
 .L_021EECA0:
 	ldr r0, [r4, #0x2f0]
 	cmp r0, #0
 	beq .L_021EECB8
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2f0]
 .L_021EECB8:
 	ldr r0, [r4, #0x2f4]
 	cmp r0, #0
 	beq .L_021EECD0
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2f4]
 .L_021EECD0:
 	ldr r0, [r4, #0x2f8]
 	cmp r0, #0
 	beq .L_021EECE8
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2f8]
 .L_021EECE8:
 	ldr r0, [r4, #0x2fc]
 	cmp r0, #0
 	beq .L_021EED00
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x2fc]
 .L_021EED00:
 	ldr r0, [r4, #0x300]
 	cmp r0, #0
 	beq .L_021EED18
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x300]
 .L_021EED18:
 	ldr r0, [r4, #0x304]
 	cmp r0, #0
 	beq .L_021EED30
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x304]
 .L_021EED30:
 	ldr r0, [r4, #0x308]
 	cmp r0, #0
 	beq .L_021EED48
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x308]
 .L_021EED48:
 	ldr r0, [r4, #0x30c]
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x30c]
 	pop {r4, pc}
@@ -5745,7 +5745,7 @@ ov00_func_021EED64: @ 0x021EED64
 	add r1, r4, #0x14
 	mov r0, #0
 	mov r2, #0x2c4
-	bl func_0200A520
+	bl MemFill32
 	str r5, [r4, #0x24]
 	ldr r1, [r4, #0x124]
 	ldr r0, ov00_data_021EEEE0

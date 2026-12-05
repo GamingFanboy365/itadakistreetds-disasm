@@ -511,7 +511,7 @@ func_02061088: @ 0x02061088
 	mov r4, r5
 	str r3, [sp, #0x14]
 	add r6, r6, #3
-	bl func_0200A564
+	bl MemFill32Fast
 	bl func_02061FC4
 	mov r0, r5
 	ldr r1, data_020617D4
@@ -5702,11 +5702,11 @@ func_020656C8: @ 0x020656C8
 	mul r6, r7, r2
 	mla r1, r4, r2, r8
 	add r0, r8, r6
-	bl func_0200A534
+	bl MemCopy32
 	add r0, r8, r6
 	add r1, r5, #0x10
 	mov r2, #0x18
-	bl func_0200A534
+	bl MemCopy32
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02065764:
 	ldr sl, [r1]
@@ -5728,7 +5728,7 @@ func_020656C8: @ 0x020656C8
 	ldr r3, data_020658C0
 	mov r0, r1
 	mla r1, r4, r2, r3
-	bl func_0200A534
+	bl MemCopy32
 	ldr r0, data_020658BC
 	lsr r2, r4, #5
 	ldr r1, [r0]
@@ -5794,7 +5794,7 @@ func_020656C8: @ 0x020656C8
 	orr r6, r6, r1, lsl #20
 	add r1, r5, #0x10
 	str r6, [r4, r3]
-	bl func_0200A534
+	bl MemCopy32
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_020658BC
 data_020658BC: @ 0x020658BC
@@ -8410,7 +8410,7 @@ func_020678A0: @ 0x020678A0
 	bic r0, r0, #1
 	orr r0, r0, #1
 	str r0, [sl, #0x24]
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r2, #1
 	mov r0, sl
@@ -8419,7 +8419,7 @@ func_020678A0: @ 0x020678A0
 	bl func_02067C00
 	mov r0, r4
 	str fp, [sl, #0x2c]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	add sp, sp, #0x1c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8662,13 +8662,13 @@ func_02067CFC: @ 0x02067CFC
 	beq .L_02067D4C
 	mov r5, #1
 .L_02067D24:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r6, r0
 	mov r0, r4
 	mov r1, r5
 	bl func_02067C00
 	mov r0, r6
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldr r0, [r4, #0x38]
 	cmp r0, #0
 	bne .L_02067D24
@@ -8853,17 +8853,17 @@ func_02067F5C: @ 0x02067F5C
 	mov r0, #0
 	ldr r2, [r4, #0x14]
 	str r0, [r4, #0x1c]
-	bl func_0200A520
+	bl MemFill32
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
 	mov r0, #0
-	bl func_0200A520
+	bl MemFill32
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #0x14]
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r0, [r4, #0x10]
 	ldr r1, [r4, #0x14]
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r1, [r4, #0x2c]
 	mov r3, #0
 	cmp r1, #0
@@ -8892,15 +8892,15 @@ func_02067FE0: @ 0x02067FE0
 	mov r5, r2
 	mov r4, r3
 	str ip, [r6, #0x88]
-	bl func_0200D698
+	bl FS_ConvertPathToFileID
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	add r0, r6, #0x34
-	bl func_0200D4B0
+	bl FS_InitFile
 	add r1, r6, #0x7c
 	add r0, r6, #0x34
 	ldm r1, {r1, r2}
-	bl func_0200D720
+	bl FS_OpenFileFast
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r3, #1
@@ -8927,7 +8927,7 @@ func_0206805C: @ 0x0206805C
 	mov r6, r2
 	mov r2, r1
 	add r0, r5, #0x34
-	bl func_0200D93C
+	bl FS_SeekFile
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -8935,7 +8935,7 @@ func_0206805C: @ 0x0206805C
 	mov r1, r5
 	add r0, r5, #0x34
 	mov r2, #0x30
-	bl func_0200D92C
+	bl FS_ReadFile
 	cmp r0, #0x30
 	addne sp, sp, #4
 	movne r0, #0
@@ -8957,7 +8957,7 @@ func_0206805C: @ 0x0206805C
 	ldr r1, [r5, #0x18]
 	add r0, r5, #0x34
 	mov r2, #0
-	bl func_0200D93C
+	bl FS_SeekFile
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -8965,7 +8965,7 @@ func_0206805C: @ 0x0206805C
 	ldr r1, [r5, #0x8c]
 	ldr r2, [r5, #0x1c]
 	add r0, r5, #0x34
-	bl func_0200D92C
+	bl FS_ReadFile
 	ldr r1, [r5, #0x1c]
 	cmp r0, r1
 	addne sp, sp, #4
@@ -8985,7 +8985,7 @@ func_0206805C: @ 0x0206805C
 	ldr r1, [r5, #0x20]
 	add r0, r5, #0x34
 	mov r2, #0
-	bl func_0200D93C
+	bl FS_SeekFile
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -8993,7 +8993,7 @@ func_0206805C: @ 0x0206805C
 	ldr r1, [r5, #0x84]
 	ldr r2, [r5, #0x24]
 	add r0, r5, #0x34
-	bl func_0200D92C
+	bl FS_ReadFile
 	ldr r1, [r5, #0x24]
 	cmp r0, r1
 	addne sp, sp, #4
@@ -9017,7 +9017,7 @@ func_0206805C: @ 0x0206805C
 	ldr r1, [r5, #0x10]
 	add r0, r5, #0x34
 	mov r2, #0
-	bl func_0200D93C
+	bl FS_SeekFile
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -9025,7 +9025,7 @@ func_0206805C: @ 0x0206805C
 	ldr r1, [r5, #0x88]
 	ldr r2, [r5, #0x14]
 	add r0, r5, #0x34
-	bl func_0200D92C
+	bl FS_ReadFile
 	ldr r1, [r5, #0x14]
 	cmp r0, r1
 	addne sp, sp, #4
@@ -9053,7 +9053,7 @@ func_02068234: @ 0x02068234
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x30
-	bl func_0200A534
+	bl MemCopy32
 	ldr r0, [r5, #0x18]
 	mov r3, #0
 	cmp r0, #0
@@ -9412,14 +9412,14 @@ func_0206868C: @ 0x0206868C
 	add r0, r4, #0x34
 	add r1, r1, r3
 	mov r2, #0
-	bl func_0200D93C
+	bl FS_SeekFile
 	cmp r0, #0
 	mvneq r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r1, r6
 	mov r2, r5
 	add r0, r4, #0x34
-	bl func_0200D92C
+	bl FS_ReadFile
 	pop {r4, r5, r6, pc}
 	.global data_02068700
 data_02068700: @ 0x02068700

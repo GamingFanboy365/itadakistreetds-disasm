@@ -37,7 +37,7 @@ func_02089324: @ 0x02089324
 	ldr r0, data_020893A8
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_020077A8
+	bl OS_WakeupThreadDirect
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global data_020893A4
@@ -233,7 +233,7 @@ func_0208958C: @ 0x0208958C
 	popeq {r4, r5, pc}
 	ldr r2, data_02089680
 	mov r1, #0
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r1, data_02089678
 	ldr r2, data_02089684
 	ldr r0, [r1]
@@ -307,10 +307,10 @@ func_020896A0: @ 0x020896A0
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x40
 	mov r6, r0
-	bl func_02024BA0
+	bl strlen
 	mov r4, r0
 	ldr r0, data_020898D0
-	bl func_02024BA0
+	bl strlen
 	cmp r4, r0
 	bne .L_020898C4
 	ldrsb r0, [r6, #7]
@@ -630,11 +630,11 @@ func_02089A74: @ 0x02089A74
 	mov r1, r5
 	mov r2, fp
 	add r8, r3, r8
-	bl func_0200A670
+	bl MI_CpuFill8
 	mov r0, sl
 	add r1, sp, #8
 	mov r2, sb
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, data_02089C24
 	cmp r8, #2
 	ldr r1, [r0]
@@ -896,7 +896,7 @@ func_02089DC8: @ 0x02089DC8
 	mov r0, r5
 	mov r1, r6
 	mov r2, r7
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r1, data_02089E38
 	mov r0, r8
 	ldr r3, [r1]
@@ -1242,7 +1242,7 @@ func_0208A200: @ 0x0208A200
 	add r0, sp, #0
 	mov r1, #0
 	mov r2, #0xc
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, data_0208A2A4
 	ldr r3, data_0208A2A8
 	ldr lr, [r0]
@@ -1330,7 +1330,7 @@ func_0208A314: @ 0x0208A314
 	popne {r4, r5, r6, pc}
 	mov r1, #0
 	mov r2, #0xc
-	bl func_0200A670
+	bl MI_CpuFill8
 	strh r5, [r6, #8]
 	mov r0, #1
 	strh r0, [r6, #0xa]
@@ -1396,7 +1396,7 @@ func_0208A3B0: @ 0x0208A3B0
 	bne .L_0208A474
 	add r0, sp, #0
 	bl func_02009B90
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, [sp]
 	ldr r3, [sp, #4]
 	lsr lr, r2, #0x18
@@ -1478,7 +1478,7 @@ func_0208A4DC: @ 0x0208A4DC
 	popeq {r4, r5, r6, r7, pc}
 .L_0208A518:
 	mov r0, r7
-	bl func_02024BA0
+	bl strlen
 	mov r2, r0
 	mov r1, r7
 	add r0, r5, #1
@@ -1486,7 +1486,7 @@ func_0208A4DC: @ 0x0208A4DC
 	cmp r0, #0
 	bne .L_0208A550
 	mov r0, r7
-	bl func_02024BA0
+	bl strlen
 	add r0, r0, r5
 	ldrsb r0, [r0, #1]
 	cmp r6, r0
@@ -1523,7 +1523,7 @@ func_0208A4DC: @ 0x0208A4DC
 	subne r6, r0, r1
 	bne .L_0208A5D0
 	add r0, r5, #1
-	bl func_02024BA0
+	bl strlen
 	mov r6, r0
 .L_0208A5D0:
 	mov r0, r4
@@ -1553,7 +1553,7 @@ func_0208A5F4: @ 0x0208A5F4
 	mov r3, r4
 	bl func_0208A63C
 	mov r0, r5
-	bl func_02024BA0
+	bl strlen
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 
@@ -1570,7 +1570,7 @@ func_0208A63C: @ 0x0208A63C
 	mov r1, #0x1000
 	bl func_02007260
 	mov r0, r4
-	bl func_02024BA0
+	bl strlen
 	add sp, sp, #0x10
 	pop {r4, pc}
 	.global data_0208A674
@@ -1907,7 +1907,7 @@ func_0208AA54: @ 0x0208AA54
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
 	ldr r0, data_0208ABB0
-	bl func_02024BA0
+	bl strlen
 	mov r2, r0
 	ldr r1, data_0208ABB0
 	mov r0, r4
@@ -1916,7 +1916,7 @@ func_0208AA54: @ 0x0208AA54
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
 	ldr r0, data_0208ABB0
-	bl func_02024BA0
+	bl strlen
 	add r4, r4, r0
 	mov r0, r4
 	mov r1, #0x76
@@ -1939,7 +1939,7 @@ func_0208AA54: @ 0x0208AA54
 	ldr r0, data_0208ABB4
 	add r1, r7, #1
 	add r4, r4, r1
-	bl func_02024BA0
+	bl strlen
 	mov r2, r0
 	ldr r1, data_0208ABB4
 	mov r0, r4
@@ -1964,7 +1964,7 @@ func_0208AA54: @ 0x0208AA54
 	popne {r4, r5, r6, r7, pc}
 .L_0208AB90:
 	ldr r0, data_0208ABB4
-	bl func_02024BA0
+	bl strlen
 	add r2, r4, r0
 	ldr r1, [r5]
 	mov r0, r6
@@ -2507,11 +2507,11 @@ func_0208B1B4: @ 0x0208B1B4
 	ldr r1, data_0208B1E4
 	mov r0, #0
 	mov r2, #0x80
-	bl func_0200A520
+	bl MemFill32
 	ldr r1, data_0208B1E8
 	mov r0, #0
 	mov r2, #0x100
-	bl func_0200A520
+	bl MemFill32
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_0208B1E4
@@ -3187,7 +3187,7 @@ func_0208B98C: @ 0x0208B98C
 	ldr r1, [r1]
 	lsl r2, r5, #1
 	add r1, r1, #0x2e
-	bl func_0200A504
+	bl MemCopy16
 .L_0208BA40:
 	ldr r0, data_0208BA94
 	mov r1, #0
@@ -3645,34 +3645,34 @@ func_0208BE9C: @ 0x0208BE9C
 	add r0, r1, r0
 	bl func_020968F4
 	mov r0, r4
-	bl func_02024BA0
+	bl strlen
 	cmp r0, #0x100
 	movhs r5, #0xff
 	bhs .L_0208C0A0
 	mov r0, r4
-	bl func_02024BA0
+	bl strlen
 	mov r5, r0
 .L_0208C0A0:
 	ldr r1, data_0208C114
 	mov r0, r4
 	mov r2, r5
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, [sp, #0x20]
 	ldr r1, data_0208C114
 	mov r2, #0
 	strb r2, [r1, r5]
-	bl func_02024BA0
+	bl strlen
 	cmp r0, #0x100
 	movhs r4, #0xff
 	bhs .L_0208C0DC
 	ldr r0, [sp, #0x20]
-	bl func_02024BA0
+	bl strlen
 	mov r4, r0
 .L_0208C0DC:
 	ldr r0, [sp, #0x20]
 	ldr r1, data_0208C118
 	mov r2, r4
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, data_0208C118
 	mov r1, #0
 	strb r1, [r0, r4]
@@ -3914,7 +3914,7 @@ func_0208C30C: @ 0x0208C30C
 	cmp r0, #0
 	addeq sp, sp, #0x3d4
 	ldmeq sp!, {pc}
-	bl func_02009220
+	bl OS_GetTick
 	ldr r3, data_0208C504
 	ldr r2, data_0208C514
 	ldr ip, [r3]
@@ -3954,7 +3954,7 @@ func_0208C30C: @ 0x0208C30C
 	add r0, sp, #0x388
 	mov r1, #0
 	mov r2, #0x48
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, data_0208C504
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
@@ -3965,7 +3965,7 @@ func_0208C30C: @ 0x0208C30C
 	add r2, r2, #2
 	ldr r0, [r1, #0x10]
 	add r1, sp, #0x388
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, data_0208C504
 	ldr r1, data_0208C51C
 	ldr r2, [r0]
@@ -4020,7 +4020,7 @@ func_0208C528: @ 0x0208C528
 	add r0, sp, #0
 	mov r1, #0
 	mov r2, #0x48
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, data_0208C6E0
 	ldr r2, data_0208C6E4
 	ldr r1, data_0208C6E8
@@ -4068,7 +4068,7 @@ func_0208C528: @ 0x0208C528
 	bl func_020853FC
 	b .L_0208C62C
 .L_0208C5F8:
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208C6EC
 	ldr r3, data_0208C6F0
 	umull ip, r4, r0, r2
@@ -4099,7 +4099,7 @@ func_0208C528: @ 0x0208C528
 	add r2, r2, #2
 	ldr r0, [r1, #0x10]
 	add r1, sp, #0
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, data_0208C6E0
 	ldr r1, data_0208C6F8
 	ldr r2, [r0]
@@ -4118,7 +4118,7 @@ func_0208C528: @ 0x0208C528
 	mov r4, r0
 	ldr r0, [r1]
 	str r4, [r0, #0x24]
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208C6E0
 	ldr r2, [r2]
 	str r0, [r2, #0x28]
@@ -4178,7 +4178,7 @@ func_0208C708: @ 0x0208C708
 	bl func_02024BBC
 	ldr r0, data_0208C7A4
 	ldr r6, [r0]
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r6, #0x34]
 	str r1, [r6, #0x38]
 	mov r3, #1
@@ -4481,7 +4481,7 @@ func_0208CA44: @ 0x0208CA44
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl func_02009220
+	bl OS_GetTick
 	ldr r3, data_0208CB4C
 	ldr r2, data_0208CB50
 	ldr ip, [r3]
@@ -4555,7 +4555,7 @@ func_0208CB9C: @ 0x0208CB9C
 	mov r2, #0x260
 	mov r4, r3
 	str r0, [ip]
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, data_0208CC1C
 	mov r2, #0
 	ldr r1, [r0]
@@ -5283,7 +5283,7 @@ func_0208D544: @ 0x0208D544
 	mov r2, #0xc
 	mla r0, r5, r2, r0
 	mov r1, #0
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, data_0208D5A8
 	ldr r0, [r0]
 	ldr r3, [r0, #0x3c]
@@ -5517,7 +5517,7 @@ func_0208D888: @ 0x0208D888
 	ldr r0, data_0208D914
 	mov r5, #0
 	ldr r4, [r0]
-	bl func_02009220
+	bl OS_GetTick
 	ldr r3, [r4, #0xc]
 	ldr r2, [r4, #0x10]
 	subs r3, r0, r3
@@ -5539,7 +5539,7 @@ func_0208D888: @ 0x0208D888
 	ldr r0, [r0, #4]
 	bl func_0206C20C
 	mov r5, r0
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208D914
 	ldr r2, [r2]
 	str r0, [r2, #0xc]
@@ -5665,7 +5665,7 @@ func_0208DA60: @ 0x0208DA60
 	ldmeq sp!, {pc}
 	mov r0, #0
 	str r0, [r1, #8]
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208DAA0
 	ldr r2, [r2]
 	str r0, [r2, #0xc]
@@ -6118,7 +6118,7 @@ func_0208DFF0: @ 0x0208DFF0
 	mov r0, r4
 	mov r1, #0
 	mov r2, #0xc
-	bl func_0200A670
+	bl MI_CpuFill8
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global data_0208E08C
@@ -6145,7 +6145,7 @@ func_0208E090: @ 0x0208E090
 	ldr r0, [r0, #4]
 	ldr r5, [r0]
 	add r0, r5, #0x318
-	bl func_02024BA0
+	bl strlen
 	mov r2, #0
 	mov r1, r0
 	mov r3, r2
@@ -6166,7 +6166,7 @@ func_0208E090: @ 0x0208E090
 	ldr r0, [r0, #4]
 	ldr r5, [r0]
 	add r0, r5, #0x318
-	bl func_02024BA0
+	bl strlen
 	mov r1, r0
 	mov r2, r4
 	mov r3, r6
@@ -6233,7 +6233,7 @@ func_0208E1C8: @ 0x0208E1C8
 	streq r1, [r4]
 	popeq {r4, r5, r6, pc}
 	add r0, sp, #0
-	bl func_02024BA0
+	bl strlen
 	mov r2, #0
 	mov r1, r0
 	add r0, sp, #0
@@ -6252,7 +6252,7 @@ func_0208E1C8: @ 0x0208E1C8
 	pop {r4, r5, r6, pc}
 .L_0208E238:
 	add r0, sp, #0
-	bl func_02024BA0
+	bl strlen
 	mov r1, r0
 	add r0, sp, #0
 	mov r2, r6
@@ -6566,7 +6566,7 @@ func_0208E448: @ 0x0208E448
 .L_0208E658:
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0x18c]
 	mov r0, #7
 	str r1, [r4, #0x190]
@@ -6627,7 +6627,7 @@ func_0208E448: @ 0x0208E448
 .L_0208E738:
 	bl func_0208E3A8
 	mov r5, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r5, #0x184]
 	str r1, [r5, #0x188]
 	cmp r6, #1
@@ -6733,7 +6733,7 @@ func_0208E828: @ 0x0208E828
 	mov r0, sl
 	mov r1, fp
 	mov r2, r7
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r1, data_0208E938
 	mov r0, fp
 	mov r2, r6
@@ -6748,7 +6748,7 @@ func_0208E828: @ 0x0208E828
 	ldrb r2, [sp, #0x11]
 	mov r0, r5
 	mov r1, r4
-	bl func_0200A704
+	bl MI_CpuCopy8
 	str r4, [sp]
 	ldrb r0, [sp, #0x11]
 	asr r0, r0, #2
@@ -7291,7 +7291,7 @@ func_0208EFA8: @ 0x0208EFA8
 	bl func_0208EFA4
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208F3C4
 	add sp, sp, #4
 	adds r0, r0, r2
@@ -7398,7 +7398,7 @@ func_0208EFA8: @ 0x0208EFA8
 	str r1, [r0, #0xe8]
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0xec]
 	add sp, sp, #4
 	str r1, [r4, #0xf0]
@@ -7431,7 +7431,7 @@ func_0208EFA8: @ 0x0208EFA8
 	str r1, [r0, #0xe8]
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0xec]
 	add sp, sp, #4
 	str r1, [r4, #0xf0]
@@ -7543,7 +7543,7 @@ func_0208EFA8: @ 0x0208EFA8
 	str r1, [r0, #0xe8]
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0xec]
 	add sp, sp, #4
 	str r1, [r4, #0xf0]
@@ -7551,7 +7551,7 @@ func_0208EFA8: @ 0x0208EFA8
 .L_0208F39C:
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208F3C4
 	adds r0, r0, r2
 	str r0, [r4, #0x174]
@@ -7929,7 +7929,7 @@ func_0208F70C: @ 0x0208F70C
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_0208F7D4:
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r5, #0x18]
 	str r1, [r5, #0x1c]
 	mov r0, #0
@@ -7945,7 +7945,7 @@ func_0208F70C: @ 0x0208F70C
 	str r1, [r0, #0xe8]
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0xec]
 	add sp, sp, #8
 	str r1, [r4, #0xf0]
@@ -7961,7 +7961,7 @@ func_0208F70C: @ 0x0208F70C
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_0208F848:
 	ldrb r4, [r5, #2]
-	bl func_02009220
+	bl OS_GetTick
 	ldr r3, [r5, #0x18]
 	ldr r2, [r5, #0x1c]
 	subs r3, r0, r3
@@ -8064,7 +8064,7 @@ func_0208F70C: @ 0x0208F70C
 	bne .L_0208FA0C
 	ldr r0, data_0208FB38
 	ldr r4, [r0]
-	bl func_02009220
+	bl OS_GetTick
 	ldr r3, [r4, #0x10]
 	ldr r2, [r4, #0x14]
 	subs r3, r0, r3
@@ -8086,7 +8086,7 @@ func_0208F70C: @ 0x0208F70C
 	popeq {r4, r5, r6, r7, r8, sb, sl, pc}
 	ldr r0, data_0208FB38
 	ldr r4, [r0]
-	bl func_02009220
+	bl OS_GetTick
 	ldr r3, [r4, #0x18]
 	ldr r2, [r4, #0x1c]
 	subs r3, r0, r3
@@ -8152,7 +8152,7 @@ func_0208F70C: @ 0x0208F70C
 .L_0208FB14:
 	ldr r0, data_0208FB38
 	ldr r4, [r0]
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0x18]
 	str r1, [r4, #0x1c]
 	mov r0, #1
@@ -8186,14 +8186,14 @@ func_0208FB44: @ 0x0208FB44
 	str r2, [r0, #0xc]
 	ldr r0, [r1]
 	strb r2, [r0, #2]
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208FBB4
 	cmp r4, #0
 	ldr r2, [r2]
 	str r0, [r2, #0x18]
 	str r1, [r2, #0x1c]
 	popne {r4, pc}
-	bl func_02009220
+	bl OS_GetTick
 	ldr r2, data_0208FBB4
 	ldr r2, [r2]
 	str r0, [r2, #0x10]
@@ -8211,7 +8211,7 @@ func_0208FBB8: @ 0x0208FBB8
 	strb r1, [r0, #0x1ad]
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0x1f8]
 	str r1, [r4, #0x1fc]
 	pop {r4, pc}
@@ -8448,7 +8448,7 @@ func_0208FE80: @ 0x0208FE80
 	ldr r1, data_0208FED8
 	ldr r2, data_0208FEDC
 	mov r0, #0
-	bl func_0200A520
+	bl MemFill32
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 	.global data_0208FED8
@@ -8475,7 +8475,7 @@ func_0208FEE0: @ 0x0208FEE0
 	cmp r0, #0xf
 	bne .L_0208FF5C
 .L_0208FF18:
-	bl func_02009220
+	bl OS_GetTick
 	mov r4, r0
 	mov r5, r1
 	bl func_0208E3A8
@@ -8549,7 +8549,7 @@ func_0208FEE0: @ 0x0208FEE0
 	strb r1, [r0, #0x1ac]
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0x1e8]
 	str r1, [r4, #0x1ec]
 	b .L_020900E8
@@ -8650,7 +8650,7 @@ func_020900FC: @ 0x020900FC
 	ldr r0, [r0, #0x1a0]
 	cmp r0, #0xe
 	bne .L_020902E0
-	bl func_02009220
+	bl OS_GetTick
 	mov r4, r0
 	mov r5, r1
 	bl func_0208E3A8
@@ -8792,7 +8792,7 @@ func_02090320: @ 0x02090320
 	popne {r4, r5, r6, pc}
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0x1e8]
 	str r1, [r4, #0x1ec]
 	mov r0, #1
@@ -8816,7 +8816,7 @@ func_020903A0: @ 0x020903A0
 	cmp r0, #0x11
 	bne .L_0209041C
 .L_020903D8:
-	bl func_02009220
+	bl OS_GetTick
 	mov r4, r0
 	mov r5, r1
 	bl func_0208E3A8
@@ -8920,7 +8920,7 @@ func_020903A0: @ 0x020903A0
 	strb r1, [r0, #0x1ab]
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0x1e0]
 	str r1, [r4, #0x1e4]
 	b .L_02090618
@@ -9044,7 +9044,7 @@ func_0209062C: @ 0x0209062C
 	bl func_02096B44
 	bl func_0208E3A8
 	mov r4, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r4, #0x1e0]
 	str r1, [r4, #0x1e4]
 	add sp, sp, #8
@@ -9675,7 +9675,7 @@ func_02090D38: @ 0x02090D38
 	str r1, [r0, #0xe8]
 	bl func_0208E3A8
 	mov r6, r0
-	bl func_02009220
+	bl OS_GetTick
 	str r0, [r6, #0xec]
 	str r1, [r6, #0xf0]
 	b .L_02091064

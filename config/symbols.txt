@@ -1,5 +1,13 @@
 # User-assigned symbol names:  <module> <hex address> <name>
 # Regenerate asm with `make disasm` after editing.
+#
+# Naming rules:
+#  * Nintendo SDK names (OS_, MI_, FS_, DC_ ...) are used ONLY when the name
+#    and its argument order were confirmed in the SDK function reference and
+#    the code matches that behaviour.
+#  * Everything else gets a descriptive Module_Action name. Rename freely as
+#    understanding improves.
+#  * Leave a short comment with the evidence.
 
 # --- text / messages -------------------------------------------------------
 arm9 02050BFC Msg_LoadString            # (ctx, msg_id = file<<12|index, va_args)
@@ -32,3 +40,49 @@ arm9 020C4180 gFontGlyphs10x10           # 743 glyphs, 25 bytes each (2bpp)
 arm9 02044A8C TextCanvas_Begin
 arm9 02044B14 TextCanvas_PutGlyph        # (canvas, glyph, unused, narrow) -> advance
 arm9 02044EF0 TextCanvas_BlitGlyph       # (glyph, canvas)
+
+# --- Nitro SDK (confirmed against the NITRO-SDK function reference) ----------
+arm9 02009914 OS_DisableInterrupts       # sets CPSR I bit, returns old state
+arm9 02009928 OS_RestoreInterrupts       # (state)
+arm9 02009220 OS_GetTick                 # timer 0 (0x04000100) + overflow count, IF check
+arm9 02009D6C OS_Terminate               # disable IRQ + halt loop, never returns
+arm9 0200A704 MI_CpuCopy8                # (src, dest, size)
+arm9 0200A670 MI_CpuFill8                # (dest, data, size)
+arm9 0200877C DC_InvalidateRange         # (start, size): mcr p15 c7,c6,1 per 32-byte line
+arm9 0200D4B0 FS_InitFile                # (FSFile *)
+arm9 0200D790 FS_OpenFile                # (FSFile *, const char *path) -> BOOL
+arm9 0200D698 FS_ConvertPathToFileID     # called by FS_OpenFile
+arm9 0200D720 FS_OpenFileFast            # (FSFile *, FSFileID by value), called by FS_OpenFile
+arm9 0200D92C FS_ReadFile                # (FSFile *, void *dst, s32 len) -> read core, sync
+arm9 0200D93C FS_SeekFile                # (FSFile *, s32 offset, origin 0=SET 1=CUR 2=END)
+arm9 0200D7D8 FS_CloseFile               # (FSFile *)
+arm9 020087B4 DC_FlushRange              # (start, size): drain WB + clean&invalidate lines
+arm9 0200785C OS_SleepThread             # (OSThreadQueue *queue): state=WAITING, enqueue, reschedule
+arm9 020077A8 OS_WakeupThreadDirect      # (OSThread *): state=READY, reschedule
+arm9 02007E38 OS_RescheduleThread        # (void)
+
+# --- SDK-internal helpers (names descriptive: not in the public reference) ---
+arm9 0200A504 MemCopy16                  # (src, dest, size) halfword loop
+arm9 0200A534 MemCopy32                  # (src, dest, size) ldm/stm loop
+arm9 0200A520 MemFill32                  # (data, dest, size) stm loop
+arm9 0200A564 MemFill32Fast              # (data, dest, size) 8-register stm loop
+arm9 0200A604 MemCopy36                  # (src, dest) copies exactly 36 bytes
+arm9 0200D61C FS_ReadFileCore            # (file, dst, len, async)
+
+# --- C library -------------------------------------------------------------
+arm9 02024BA0 strlen
+arm9 02020AA4 AssertionFailed            # prints "Assertion (%s) failed in ..." then aborts
+
+# --- game memory manager ---------------------------------------------------
+arm9 020322E8 Mem_Alloc                  # (size) from heap at [0x0219C6D0], IRQs off, align 4
+arm9 020323D0 Mem_AllocRounded           # (size) rounds size up to 4, then Mem_Alloc
+arm9 020323E4 Mem_AllocRounded2          # identical to Mem_AllocRounded (separate entry point)
+arm9 02032364 Mem_Free                   # (ptr), NULL-safe, IRQs off
+arm9 020323F8 Mem_FreeThunk              # tail-calls Mem_Free
+arm9 02032324 Mem_AllocAligned           # (size, align) from heap at [0x0219C6D0], IRQs off
+arm9 0205C604 Heap_AllocAligned          # (heap, size, align)
+arm9 0205C794 Heap_Free                  # (heap, ptr); block header at ptr-0x10
+
+# --- local wireless (WH-style helper) --------------------------------------
+arm9 0204CC40 Wireless_SetSysState       # logs "%s -> %s" via a debug callback
+arm9 0204CCA4 Wireless_SetError

@@ -23,7 +23,7 @@ ov13_func_0224E7A0: @ 0x0224E7A0
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
-	bl func_0200A534
+	bl MemCopy32
 	mov r0, r6
 	mov r1, #1
 	bl func_02037C14
@@ -47,11 +47,11 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	add r1, sl, #0x34
 	mov r0, #0
 	str r3, [sl, #8]
-	bl func_0200A520
+	bl MemFill32
 	add r1, sl, #0x5a0
 	mov r0, #0
 	mov r2, #0x10
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #0xfa000
 	rsb r0, r0, #0
 	str r0, [sl, #0x428]

@@ -23,7 +23,7 @@ ov11_func_0224E7A0: @ 0x0224E7A0
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
-	bl func_0200A534
+	bl MemCopy32
 	mov r0, r6
 	mov r1, #1
 	bl func_02037C14
@@ -47,11 +47,11 @@ ov11_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #0
 	mov r2, #0x64
 	str r3, [r4, #8]
-	bl func_0200A520
+	bl MemFill32
 	add r1, r4, #0x98
 	mov r0, #0
 	mov r2, #8
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #1
 	ldr r1, ov11_data_0224E8B8
 	ldr r2, ov11_data_0224E8BC

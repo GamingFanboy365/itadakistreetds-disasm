@@ -202,7 +202,7 @@ func_020486F4: @ 0x020486F4
 	ldr r1, data_02048840
 	mov r2, #0xa
 	strb ip, [r3, #0xf61]
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r1, data_02048838
 	ldr r0, data_0204882C
 	ldrb r2, [r1, #0xf60]
@@ -212,14 +212,14 @@ func_020486F4: @ 0x020486F4
 	strb r2, [r1, #0xf60]
 	cmp r0, #0
 	beq .L_020487C8
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, data_0204882C
 	mov r1, #0
 	str r1, [r0, #0xc]
 .L_020487C8:
 	bl func_0201EA2C
 	mov r1, #0x20
-	bl func_02032324
+	bl Mem_AllocAligned
 	ldr r2, data_0204882C
 	ldr r1, data_02048844
 	str r0, [r2, #0xc]
@@ -1259,25 +1259,25 @@ func_02049424: @ 0x02049424
 	add r1, r1, #8
 	mov r2, #0x4c0
 	strh r7, [r3, #0xea]
-	bl func_0200A704
+	bl MI_CpuCopy8
 	add r1, sp, #0xa00
 	ldr r0, data_02049CEC
 	add r1, r1, #0xc8
 	mov r2, #0xc0
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, data_02049CF0
 	ldr r2, data_02049CF4
 	mov r1, sb
-	bl func_0200A670
+	bl MI_CpuFill8
 	add r1, sp, #0x500
 	ldr r0, data_02049CF8
 	add r1, r1, #0x44
 	mov r2, #0xc0
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, data_02049CF8
 	mov r1, sb
 	mov r2, #0xc0
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r1, data_02049CE0
 	tst r5, #1
 	ldrh r0, [r1]
@@ -1295,7 +1295,7 @@ func_02049424: @ 0x02049424
 	ldr r0, data_02049CFC
 	mov r1, sb
 	mov r2, #6
-	bl func_0200A670
+	bl MI_CpuFill8
 .L_020495A0:
 	bl func_02049D08
 .L_020495A4:
@@ -1405,7 +1405,7 @@ func_02049424: @ 0x02049424
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq .L_02049734
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, data_02049CDC
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -1700,7 +1700,7 @@ func_02049424: @ 0x02049424
 	str r2, [r1, #4]
 	ldr r1, [r1, #8]
 	mov r2, #0xc0
-	bl func_0200A704
+	bl MI_CpuCopy8
 	add sp, sp, #0x388
 	add sp, sp, #0x800
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -1901,7 +1901,7 @@ func_02049D94: @ 0x02049D94
 	mov r4, r0
 	bl func_02046B30
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 
@@ -2059,7 +2059,7 @@ func_02049F4C: @ 0x02049F4C
 	cmp r0, #1
 	bne .L_02049FEC
 	add r0, sp, #0xc
-	bl func_0200D4B0
+	bl FS_InitFile
 	ldr r0, data_0204A02C
 	ldr r0, [r0]
 	cmp r0, #1
@@ -2067,10 +2067,10 @@ func_02049F4C: @ 0x02049F4C
 	ldr r1, data_0204A030
 	add r0, sp, #0xc
 	ldr r1, [r1]
-	bl func_0200D790
+	bl FS_OpenFile
 	cmp r0, #0
 	bne .L_02049F9C
-	bl func_02009D6C
+	bl OS_Terminate
 .L_02049F9C:
 	ldr r0, data_0204A02C
 	ldr r1, data_0204A034
@@ -2091,7 +2091,7 @@ func_02049F4C: @ 0x02049F4C
 	mov r0, #1
 	bl func_0204BF44
 	add r0, sp, #0xc
-	bl func_0200D7D8
+	bl FS_CloseFile
 .L_02049FEC:
 	add r0, r4, #0x100
 	ldrh r0, [r0, #0x60]
@@ -2134,7 +2134,7 @@ func_0204A03C: @ 0x0204A03C
 	mov r2, #0x18
 	mov r0, r1
 	mla r1, r3, r2, ip
-	bl func_0200A704
+	bl MI_CpuCopy8
 .L_0204A064:
 	ldr r0, data_0204A088
 	ldr r0, [r0]
@@ -2160,7 +2160,7 @@ func_0204A08C: @ 0x0204A08C
 	mov r2, #0x18
 	mla r0, r1, r2, r0
 	mov r1, #0
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, data_0204A0D0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2360,7 +2360,7 @@ func_0204A2C8: @ 0x0204A2C8
 	bx ip
 	.global data_0204A2D4
 data_0204A2D4: @ 0x0204A2D4
-	.word func_020077A8
+	.word OS_WakeupThreadDirect
 	.global data_0204A2D8
 data_0204A2D8: @ 0x0204A2D8
 	.word 0x021B5628
@@ -2372,7 +2372,7 @@ func_0204A2DC: @ 0x0204A2DC
 	ldr r0, [r0]
 	add r4, r0, #0x440
 .L_0204A2EC:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	add r7, r4, #0x8000
 	ldr r5, [r7, #0x408]
 	mov r6, r0
@@ -2386,17 +2386,17 @@ func_0204A2DC: @ 0x0204A2DC
 	cmp r0, #0
 	bne .L_0204A328
 	mov r0, r6
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L_0204A328:
 	mov r0, sb
-	bl func_0200785C
+	bl OS_SleepThread
 	ldr r5, [r7, #0x408]
 	cmp r5, #0
 	beq .L_0204A30C
 .L_0204A33C:
 	mov r0, r6
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldr r0, [r5, #0x80]
 	cmp r0, #1
 	bne .L_0204A3D8
@@ -2414,7 +2414,7 @@ func_0204A2DC: @ 0x0204A2DC
 	mov r2, r6
 	add r0, r5, #0x38
 	str r8, [r3, #0xa4]
-	bl func_0200D92C
+	bl FS_ReadFile
 	add r7, r7, #1
 	cmp r7, #2
 	add r8, r8, #0x400
@@ -2426,25 +2426,25 @@ func_0204A2DC: @ 0x0204A2DC
 	str r0, [r5, #0xa0]
 	mov r0, #2
 	str r0, [r5, #0x9c]
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r6, r0
 	mov r0, r4
 	mov r1, r5
 	mov r2, #1
 	bl func_0204AC6C
 	mov r0, r6
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	b .L_0204A2EC
 .L_0204A3D8:
 	add r0, r5, #0x38
-	bl func_0200D7D8
-	bl func_02009914
+	bl FS_CloseFile
+	bl OS_DisableInterrupts
 	mov r6, r0
 	mov r0, r4
 	mov r1, r5
 	bl func_0204AF48
 	mov r0, r6
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	b .L_0204A2EC
 	.word 0xE8BD83F8
 	.global data_0204A404
@@ -2469,7 +2469,7 @@ func_0204A408: @ 0x0204A408
 	str ip, [sp, #4]
 	bl func_02007BD4
 	add r0, r4, #0x400
-	bl func_020077A8
+	bl OS_WakeupThreadDirect
 	add sp, sp, #8
 	pop {r4, pc}
 	.global data_0204A454
@@ -2486,7 +2486,7 @@ func_0204A45C: @ 0x0204A45C
 	b .L_0204A478
 .L_0204A468:
 	add r0, r4, #0x400
-	bl func_020077A8
+	bl OS_WakeupThreadDirect
 	add r0, r4, #0x400
 	bl func_020078C4
 .L_0204A478:
@@ -2504,7 +2504,7 @@ func_0204A490: @ 0x0204A490
 	push {r3, lr}
 	mov r0, r2
 	mov r2, r3
-	bl func_0200A704
+	bl MI_CpuCopy8
 	mov r0, #0
 	pop {r3, pc}
 
@@ -2561,7 +2561,7 @@ func_0204A510: @ 0x0204A510
 	movne fp, #1
 .L_0204A540:
 	add r0, sp, #0x4c
-	bl func_0200D4B0
+	bl FS_InitFile
 	mov r1, #0
 	add r0, sp, #0x4c
 	sub r2, r1, #0x80000001
@@ -2583,11 +2583,11 @@ func_0204A510: @ 0x0204A510
 	mov r1, r8
 	mov r2, #0x60
 	mov r7, r4
-	bl func_0200D92C
+	bl FS_ReadFile
 	mov r0, r5
 	mov r1, r6
 	mov r2, #0
-	bl func_0200D93C
+	bl FS_SeekFile
 .L_0204A5AC:
 	cmp fp, #0
 	bne .L_0204A5F8
@@ -2671,7 +2671,7 @@ func_0204A510: @ 0x0204A510
 	str r1, [sp, #4]
 	blt .L_0204A6A4
 .L_0204A6E0:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204A888
 	mov r5, r0
 	ldr r2, [r1]
@@ -2682,7 +2682,7 @@ func_0204A510: @ 0x0204A510
 	blx r3
 	str r0, [sp, #8]
 	mov r0, r5
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldr r0, [sp, #8]
 	mov sl, #0
 	str r7, [r0]
@@ -2699,11 +2699,11 @@ func_0204A510: @ 0x0204A510
 	mov r0, r5
 	mov r2, #0
 	add r1, r7, r1
-	bl func_0200D93C
+	bl FS_SeekFile
 	ldr r2, [sb]
 	mov r0, r5
 	add r1, sb, #4
-	bl func_0200D92C
+	bl FS_ReadFile
 	add r0, sp, #0x1c
 	ldr r0, [r0, sl, lsl #2]
 	add sl, sl, #1
@@ -2738,11 +2738,11 @@ func_0204A510: @ 0x0204A510
 	add r0, sp, #0x4c
 	mov r2, #0
 	add r1, fp, r1, lsl #3
-	bl func_0200D93C
+	bl FS_SeekFile
 	add r0, sp, #0x4c
 	mov r1, sl
 	mov r2, #8
-	bl func_0200D92C
+	bl FS_ReadFile
 	ldr r2, [r5, r6, lsl #3]
 	add r1, r7, sb, lsl #5
 	add r2, r2, r4
@@ -2769,10 +2769,10 @@ func_0204A510: @ 0x0204A510
 .L_0204A84C:
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #4]
-	bl func_020087B4
+	bl DC_FlushRange
 	bl func_020087D8
 	add r0, sp, #0x4c
-	bl func_0200D7D8
+	bl FS_CloseFile
 	ldr r1, data_0204A888
 	ldr r0, [sp, #8]
 	ldr r2, [r1]
@@ -3078,7 +3078,7 @@ func_0204AC6C: @ 0x0204AC6C
 	sub sp, sp, #8
 	mov r7, r0
 	mov r6, r1
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204AD48
 	mov r4, r0
 	ldr r0, [r1, #4]
@@ -3130,7 +3130,7 @@ func_0204AC6C: @ 0x0204AC6C
 	b .L_0204AD04
 .L_0204AD38:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0204AD48
@@ -3217,7 +3217,7 @@ func_0204AE34: @ 0x0204AE34
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r2, [r6]
 	cmp r2, r4
 	bne .L_0204AE6C
@@ -3245,7 +3245,7 @@ func_0204AE34: @ 0x0204AE34
 	cmp r1, #0
 	bne .L_0204AE74
 .L_0204AEA4:
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, pc}
 
 	arm_func_start func_0204AEAC
@@ -3335,7 +3335,7 @@ func_0204AF84: @ 0x0204AF84
 	bl func_0204A9A0
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r3, r4, r5, pc}
 	.global data_0204AFD8
 data_0204AFD8: @ 0x0204AFD8
@@ -3627,7 +3627,7 @@ func_0204B1C4: @ 0x0204B1C4
 .L_0204B3C4:
 	ldr r0, [r0, #4]
 	add r6, r0, #0x440
-	bl func_02009914
+	bl OS_DisableInterrupts
 	add r1, r6, #0x8000
 	ldr r3, [r1, #0x40c]
 	mov r2, #1
@@ -3654,7 +3654,7 @@ func_0204B1C4: @ 0x0204B1C4
 	bl func_0204A2C8
 .L_0204B430:
 	mov r0, r7
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0204B440:
@@ -3746,7 +3746,7 @@ func_0204B1C4: @ 0x0204B1C4
 	add r0, r5, #0x38
 	mov r2, #0
 	str r1, [r3, #0xa4]
-	bl func_0200D93C
+	bl FS_SeekFile
 	add r1, r5, #0xc0
 	add r0, r5, #0x38
 	add r1, r1, r4, lsl #10
@@ -3773,7 +3773,7 @@ func_0204B5A4: @ 0x0204B5A4
 	ldr r6, [r4, #0xb00]
 	cmp r6, #0
 	beq .L_0204B604
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204B66C
 	mov r5, r0
 	ldr r1, [r1, #4]
@@ -3783,7 +3783,7 @@ func_0204B5A4: @ 0x0204B5A4
 	mov r1, #0
 	blx r3
 	mov r0, r5
-	bl func_02009928
+	bl OS_RestoreInterrupts
 .L_0204B604:
 	ldr r0, data_0204B66C
 	ldr r2, [r4, #0xb08]
@@ -3796,7 +3796,7 @@ func_0204B5A4: @ 0x0204B5A4
 	add r0, r0, #0x1f
 	lsr r0, r0, #2
 	lsl r5, r0, #4
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204B66C
 	mov r6, r0
 	ldr r2, [r1, #4]
@@ -3807,7 +3807,7 @@ func_0204B5A4: @ 0x0204B5A4
 	blx r3
 	mov r5, r0
 	mov r0, r6
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	str r5, [r4, #0xb00]
 	str r5, [r4, #0x80]
 	pop {r4, r5, r6, pc}
@@ -3887,7 +3887,7 @@ func_0204B670: @ 0x0204B670
 	str r0, [r2, #0x24]
 	ldr r0, [r1, #4]
 	ldr r6, [r0, #0x24]
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204B9A8
 	mov r7, r0
 	ldr r2, [r1, #4]
@@ -3898,7 +3898,7 @@ func_0204B670: @ 0x0204B670
 	blx r3
 	mov r6, r0
 	mov r0, r7
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldr r1, data_0204B9A8
 	mov r0, r5
 	ldr r2, [r1, #4]
@@ -3933,7 +3933,7 @@ func_0204B670: @ 0x0204B670
 	beq .L_0204B878
 	ldr r0, [r2, #0x20]
 	ldr r1, [r2, #0x24]
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r0, data_0204B9A8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x20]
@@ -3961,7 +3961,7 @@ func_0204B670: @ 0x0204B670
 	cmp r0, #0
 	addne sp, sp, #0x10
 	popne {r3, r4, r5, r6, r7, pc}
-	bl func_02009D6C
+	bl OS_Terminate
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_0204B8A4:
@@ -4053,7 +4053,7 @@ func_0204B9B0: @ 0x0204B9B0
 	blx r6
 	movs r4, r0
 	bne .L_0204B9E0
-	bl func_02009D6C
+	bl OS_Terminate
 .L_0204B9E0:
 	ldr r3, data_0204BA4C
 	lsl r0, r8, #0x10
@@ -4079,7 +4079,7 @@ func_0204B9B0: @ 0x0204B9B0
 	bl func_020135AC
 	cmp r0, #0
 	popeq {r4, r5, r6, r7, r8, pc}
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_0204BA48
 data_0204BA48: @ 0x0204BA48
@@ -4099,7 +4099,7 @@ func_0204BA54: @ 0x0204BA54
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr sb, data_0204BC34
 	mov r4, r0
 	ldr r1, [sb, #8]
@@ -4113,7 +4113,7 @@ func_0204BA54: @ 0x0204BA54
 	str sl, [sb, #8]
 	bl func_0204B9B0
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, sb
 	ldr r8, [r0, #4]
 	mov r2, sl
@@ -4121,7 +4121,7 @@ func_0204BA54: @ 0x0204BA54
 	ldr r1, data_0204BC38
 	mov r0, sb
 	str r2, [r8]
-	bl func_020087B4
+	bl DC_FlushRange
 	bl func_020087D8
 	add sl, sb, #0xc0
 	add r0, sb, #0x8000
@@ -4137,7 +4137,7 @@ func_0204BA54: @ 0x0204BA54
 	add r1, sl, #0x8c0
 	add r0, sl, #0x38
 	str r1, [sl]
-	bl func_0200D4B0
+	bl FS_InitFile
 	add r0, sl, #0x8c0
 	add r0, r0, #0x8c00000
 	sub r1, r0, r5
@@ -4174,7 +4174,7 @@ func_0204BA54: @ 0x0204BA54
 	ldr r1, data_0204BC38
 	mov r0, sb
 	str r3, [r2, #0x42c]
-	bl func_020087B4
+	bl DC_FlushRange
 	bl func_020087D8
 	ldr r0, [r8, #0x28]
 	ldr r1, [r8, #0x2c]
@@ -4195,7 +4195,7 @@ func_0204BA54: @ 0x0204BA54
 	str r5, [r2, #0x404]
 	mov r2, #0x8c0
 	str r3, [r5, #0x84]
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r1, data_0204BC34
 	mov r3, #0
 	ldr r2, [r1, #4]
@@ -4213,7 +4213,7 @@ func_0204BA54: @ 0x0204BA54
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_0204BC28:
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global data_0204BC34
@@ -4239,7 +4239,7 @@ func_0204BC48: @ 0x0204BC48
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr ip, data_0204BD20
 	mov r4, r0
 	ldr r1, [ip, #8]
@@ -4253,7 +4253,7 @@ func_0204BC48: @ 0x0204BC48
 	str lr, [ip, #8]
 	bl func_0204B9B0
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldr r0, data_0204BD20
 	mov r2, #0
 	ldr r4, [r0, #4]
@@ -4261,7 +4261,7 @@ func_0204BC48: @ 0x0204BC48
 	add r5, r4, #0x440
 	mov r0, r5
 	str r2, [r4]
-	bl func_020087B4
+	bl DC_FlushRange
 	bl func_020087D8
 	mov r1, #0
 	add r3, r5, #0xc0
@@ -4280,7 +4280,7 @@ func_0204BC48: @ 0x0204BC48
 	mov r0, r5
 	mov r1, #0xb10
 	str r2, [r5, #0xb0c]
-	bl func_020087B4
+	bl DC_FlushRange
 	bl func_020087D8
 	ldr r0, data_0204BD24
 	bl func_02017578
@@ -4288,7 +4288,7 @@ func_0204BC48: @ 0x0204BC48
 	str r0, [r4, #0xc]
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0204BD18:
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_0204BD20
 data_0204BD20: @ 0x0204BD20
@@ -4341,7 +4341,7 @@ func_0204BDA0: @ 0x0204BDA0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_0204BEF8
 	ldr r4, [r0, #4]
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204BEF8
 	mov r5, r0
 	ldr r0, [r1, #8]
@@ -4351,7 +4351,7 @@ func_0204BDA0: @ 0x0204BDA0
 	cmp r7, #0
 	beq .L_0204BE0C
 	beq .L_0204BE00
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204BEF8
 	mov r6, r0
 	ldr r1, [r1, #4]
@@ -4361,7 +4361,7 @@ func_0204BDA0: @ 0x0204BDA0
 	mov r1, #0
 	blx r3
 	mov r0, r6
-	bl func_02009928
+	bl OS_RestoreInterrupts
 .L_0204BE00:
 	mov r0, #0
 	str r0, [r4, #0x20]
@@ -4385,7 +4385,7 @@ func_0204BDA0: @ 0x0204BDA0
 	ldr r6, [r4, #0xf40]
 	cmp r6, #0
 	beq .L_0204BE84
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204BEF8
 	mov r4, r0
 	ldr r1, [r1, #4]
@@ -4395,7 +4395,7 @@ func_0204BDA0: @ 0x0204BDA0
 	mov r1, #0
 	blx r3
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	b .L_0204BE84
 .L_0204BE80:
 	bl func_0204A45C
@@ -4411,7 +4411,7 @@ func_0204BDA0: @ 0x0204BDA0
 	ldr r6, [r0, #4]
 	cmp r6, #0
 	beq .L_0204BEDC
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204BEF8
 	mov r4, r0
 	ldr r1, [r1, #4]
@@ -4421,7 +4421,7 @@ func_0204BDA0: @ 0x0204BDA0
 	mov r1, #0
 	blx r3
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 .L_0204BEDC:
 	ldr r0, data_0204BEF8
 	mov r1, #0
@@ -4429,7 +4429,7 @@ func_0204BDA0: @ 0x0204BDA0
 	str r1, [r0, #8]
 .L_0204BEEC:
 	mov r0, r5
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0204BEF8
 data_0204BEF8: @ 0x0204BEF8
@@ -4451,13 +4451,13 @@ data_0204BF14: @ 0x0204BF14
 func_0204BF18: @ 0x0204BF18
 	push {r4, lr}
 	mov r4, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204BF40
 	bic r2, r4, #1
 	ldr r1, [r1, #4]
 	add r1, r1, #0x8000
 	str r2, [r1, #0x850]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, pc}
 	.global data_0204BF40
 data_0204BF40: @ 0x0204BF40
@@ -4493,7 +4493,7 @@ func_0204BF54: @ 0x0204BF54
 	strb r3, [sp, #0x14]
 	add r2, r2, #1
 	strb r4, [sp, #0x15]
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldrb r1, [sp, #0x14]
 	mov r4, #0
 	ldr r0, data_0204C0C8
@@ -4508,7 +4508,7 @@ func_0204BF54: @ 0x0204BF54
 	mov r0, sb
 	mov r1, r8
 	mov r2, r5
-	bl func_0200A670
+	bl MI_CpuFill8
 	add r4, r4, #1
 	cmp r4, #3
 	add sb, sb, #0x1e
@@ -4546,7 +4546,7 @@ func_0204BF54: @ 0x0204BF54
 	strh r3, [r2, #0x24]
 	ldrh r3, [sp, #0x12]
 	strh r3, [r2, #0x26]
-	bl func_02032324
+	bl Mem_AllocAligned
 	ldr r1, data_0204C0C8
 	mov r2, #3
 	str r0, [r1, #0xc]
@@ -4558,7 +4558,7 @@ func_0204BF54: @ 0x0204BF54
 	bl func_0201C13C
 	cmp r0, #0
 	beq .L_0204C0A4
-	bl func_02009D6C
+	bl OS_Terminate
 .L_0204C0A4:
 	mov r0, #0x100
 	mov r1, #3
@@ -4598,7 +4598,7 @@ func_0204C0D4: @ 0x0204C0D4
 	bl func_0204C11C
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_0204C11C
@@ -4612,10 +4612,10 @@ func_0204C11C: @ 0x0204C11C
 	moveq r6, r4
 	beq .L_0204C164
 	add r0, sp, #0
-	bl func_0200D4B0
+	bl FS_InitFile
 	ldr r1, [r5]
 	add r0, sp, #0
-	bl func_0200D790
+	bl FS_OpenFile
 	cmp r0, #0
 	addeq sp, sp, #0x48
 	moveq r0, r4
@@ -4632,7 +4632,7 @@ func_0204C11C: @ 0x0204C11C
 	movhi r7, r0
 	mov r0, r7
 	mov r1, #0x20
-	bl func_02032324
+	bl Mem_AllocAligned
 	movs r1, r0
 	ldr r0, data_0204C1FC
 	str r1, [r0, #8]
@@ -4653,12 +4653,12 @@ func_0204C11C: @ 0x0204C11C
 	bne .L_0204C1E0
 	ldr r0, data_0204C1FC
 	ldr r0, [r0, #8]
-	bl func_02032364
+	bl Mem_Free
 .L_0204C1E0:
 	add r0, sp, #0
 	cmp r6, r0
 	bne .L_0204C1F0
-	bl func_0200D7D8
+	bl FS_CloseFile
 .L_0204C1F0:
 	mov r0, r4
 	add sp, sp, #0x48
@@ -4691,7 +4691,7 @@ func_0204C224: @ 0x0204C224
 	bl func_0204C928
 	pop {r4, pc}
 .L_0204C248:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204C278
 	mov r3, #1
 	ldrh r2, [r1, #0x1c]
@@ -4701,7 +4701,7 @@ func_0204C224: @ 0x0204C224
 	ldrh r2, [r1, #0x1a]
 	and r2, r2, r3
 	strh r2, [r1, #0x1a]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, pc}
 	.global data_0204C278
 data_0204C278: @ 0x0204C278
@@ -4719,7 +4719,7 @@ func_0204C27C: @ 0x0204C27C
 	bl func_0204C928
 	pop {r4, pc}
 .L_0204C2A0:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204C2D0
 	mov ip, #1
 	ldrh r3, [r1, #0x1e]
@@ -4729,7 +4729,7 @@ func_0204C27C: @ 0x0204C27C
 	ldrh r2, [r1, #0x20]
 	orr r2, r2, ip, lsl r4
 	strh r2, [r1, #0x20]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, pc}
 	.global data_0204C2D0
 data_0204C2D0: @ 0x0204C2D0
@@ -5055,7 +5055,7 @@ func_0204C434: @ 0x0204C434
 	.word 0xE12FFF30
 	.word 0xE8BD8038
 .L_0204C758:
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r3, r4, r5, pc}
 	.word 0x021B5722
 	.word 0x021B5716
@@ -5102,7 +5102,7 @@ func_0204C7C0: @ 0x0204C7C0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204C880
 	mov r2, #1
 	lsl r2, r2, r4
@@ -5111,7 +5111,7 @@ func_0204C7C0: @ 0x0204C7C0
 	mov r5, r0
 	tst r1, r4, lsr #16
 	bne .L_0204C800
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x10
 	mov r0, #0
 	pop {r3, r4, r5, pc}
@@ -5119,9 +5119,9 @@ func_0204C7C0: @ 0x0204C7C0
 	ldr r0, data_0204C884
 	add r1, sp, #0
 	mov r2, #0x10
-	bl func_0200A704
+	bl MI_CpuCopy8
 	mov r0, r5
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldrh r0, [sp, #4]
 	tst r0, r4, lsr #16
 	addne sp, sp, #0x10
@@ -5160,12 +5160,12 @@ func_0204C888: @ 0x0204C888
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldrh r2, [r5]
 	mov r1, #1
 	orr r1, r2, r1, lsl r4
 	strh r1, [r5]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_0204C8B0
@@ -5174,7 +5174,7 @@ func_0204C8B0: @ 0x0204C8B0
 	mov r1, #1
 	mvn r0, r1, lsl r0
 	lsl r4, r0, #0x10
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204C924
 	ldrh r2, [r1, #0x1a]
 	and r2, r2, r4, lsr #16
@@ -5197,7 +5197,7 @@ func_0204C8B0: @ 0x0204C8B0
 	ldrh r2, [r1, #0x26]
 	and r2, r2, r4, lsr #16
 	strh r2, [r1, #0x26]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, pc}
 	.global data_0204C924
 data_0204C924: @ 0x0204C924
@@ -5210,7 +5210,7 @@ func_0204C928: @ 0x0204C928
 	mov r0, #1
 	mvn r0, r0, lsl r4
 	lsl r5, r0, #0x10
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204C9A8
 	ldrh r2, [r1, #0x1a]
 	and r2, r2, r5, lsr #16
@@ -5233,7 +5233,7 @@ func_0204C928: @ 0x0204C928
 	ldrh r2, [r1, #0x26]
 	and r2, r2, r5, lsr #16
 	strh r2, [r1, #0x26]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	bl func_0201BA34
 	pop {r3, r4, r5, pc}
@@ -5414,7 +5414,7 @@ func_0204CB78: @ 0x0204CB78
 	add r0, r0, #0x16
 	mov r1, #0
 	mov r2, #6
-	bl func_0200A670
+	bl MI_CpuFill8
 	pop {r4, pc}
 	.global data_0204CC08
 data_0204CC08: @ 0x0204CC08
@@ -5452,8 +5452,8 @@ data_0204CC38: @ 0x0204CC38
 data_0204CC3C: @ 0x0204CC3C
 	.word 0x020BCCC8
 
-	arm_func_start func_0204CC40
-func_0204CC40: @ 0x0204CC40
+	arm_func_start Wireless_SetSysState
+Wireless_SetSysState: @ 0x0204CC40
 	push {r4, lr}
 	ldr r1, data_0204CC94
 	mov r4, r0
@@ -5489,8 +5489,8 @@ data_0204CC9C: @ 0x0204CC9C
 data_0204CCA0: @ 0x0204CCA0
 	.word 0x020BD1B8
 
-	arm_func_start func_0204CCA4
-func_0204CCA4: @ 0x0204CCA4
+	arm_func_start Wireless_SetError
+Wireless_SetError: @ 0x0204CCA4
 	ldr r1, data_0204CCBC
 	ldr r2, [r1, #0x34]
 	sub r2, r2, #9
@@ -5505,16 +5505,16 @@ data_0204CCBC: @ 0x0204CCBC
 func_0204CCC0: @ 0x0204CCC0
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204CCF8
 	ldr r1, data_0204CCFC
 	bl func_02013E78
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204CCF8
@@ -5530,9 +5530,9 @@ func_0204CD00: @ 0x0204CD00
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204CD20
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204CD20:
 	ldr r0, data_0204CD60
@@ -5543,14 +5543,14 @@ func_0204CD00: @ 0x0204CD00
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204CD48:
 	bl func_0204CDFC
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 	.global data_0204CD60
 data_0204CD60: @ 0x0204CD60
@@ -5560,7 +5560,7 @@ data_0204CD60: @ 0x0204CD60
 func_0204CD64: @ 0x0204CD64
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r1, data_0204CDB4
 	ldr r0, data_0204CDB8
 	ldr r2, [r1, #0x5c]
@@ -5573,9 +5573,9 @@ func_0204CD64: @ 0x0204CD64
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204CDB4
@@ -5597,16 +5597,16 @@ func_0204CDC4: @ 0x0204CDC4
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204CDE4
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204CDE4:
 	bl func_0204CDFC
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 
 	arm_func_start func_0204CDFC
@@ -5622,7 +5622,7 @@ func_0204CDFC: @ 0x0204CDFC
 	bl func_02014000
 	cmp r0, #2
 	beq .L_0204CE34
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 .L_0204CE34:
@@ -5650,9 +5650,9 @@ func_0204CE54: @ 0x0204CE54
 	cmp r0, #0
 	lsl r5, r2, #0x10
 	beq .L_0204CE88
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, r4, r5, pc}
 .L_0204CE88:
 	ldrh r0, [r4, #8]
@@ -5679,7 +5679,7 @@ func_0204CE54: @ 0x0204CE54
 .L_0204CED4:
 	ldr r0, data_0204D04C
 	mov r1, #0xc0
-	bl func_0200877C
+	bl DC_InvalidateRange
 	ldr r0, data_0204D050
 	ldr r2, [r0, #0x30]
 	cmp r2, #0
@@ -5701,9 +5701,9 @@ func_0204CE54: @ 0x0204CE54
 	bl func_02014398
 	cmp r0, #2
 	popeq {r3, r4, r5, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, r4, r5, pc}
 .L_0204CF40:
 	ldrh r2, [r4, #0x10]
@@ -5767,7 +5767,7 @@ func_0204CE54: @ 0x0204CE54
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, r4, r5, pc}
 .L_0204D02C:
 	ldr r0, data_0204D050
@@ -5813,7 +5813,7 @@ func_0204D068: @ 0x0204D068
 	moveq r0, #1
 	popeq {r3, pc}
 	mov r0, #4
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r2, data_0204D0EC
 	mov r3, #1
 	ldr r1, [r2, #0x20]
@@ -5831,7 +5831,7 @@ func_0204D068: @ 0x0204D068
 	addeq sp, sp, #8
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	add sp, sp, #8
 	pop {r3, pc}
@@ -5856,9 +5856,9 @@ func_0204D0FC: @ 0x0204D0FC
 	ldrh r0, [r4, #2]
 	cmp r0, #0
 	beq .L_0204D128
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204D128:
@@ -5906,7 +5906,7 @@ func_0204D0FC: @ 0x0204D0FC
 	blx r1
 .L_0204D1B8:
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204D1C8:
@@ -5926,9 +5926,9 @@ func_0204D0FC: @ 0x0204D0FC
 	bl func_02014B24
 	cmp r0, #0
 	beq .L_0204D218
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204D218:
@@ -5940,12 +5940,12 @@ func_0204D0FC: @ 0x0204D0FC
 	blx r1
 .L_0204D230:
 	mov r0, #5
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204D240:
 	mov r0, #4
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204D250:
@@ -5977,14 +5977,14 @@ data_0204D284: @ 0x0204D284
 func_0204D288: @ 0x0204D288
 	push {r3, lr}
 	mov r0, #6
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204D2B8
 	mov r1, #0xd
 	bl func_020156A4
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204D2B8
@@ -5998,7 +5998,7 @@ func_0204D2BC: @ 0x0204D2BC
 	bl func_020156C0
 	cmp r0, #0
 	beq .L_0204D2DC
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 .L_0204D2DC:
@@ -6032,13 +6032,13 @@ data_0204D31C: @ 0x0204D31C
 func_0204D320: @ 0x0204D320
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204D34C
 	bl func_020148DC
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204D34C
@@ -6051,7 +6051,7 @@ func_0204D350: @ 0x0204D350
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204D36C
-	bl func_0204CCA4
+	bl Wireless_SetError
 	bl func_0204E9C8
 	pop {r3, pc}
 .L_0204D36C:
@@ -6082,7 +6082,7 @@ func_0204D3A0: @ 0x0204D3A0
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204D3C4
@@ -6095,11 +6095,11 @@ func_0204D3C8: @ 0x0204D3C8
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204D3E0
-	bl func_0204CCA4
+	bl Wireless_SetError
 	pop {r3, pc}
 .L_0204D3E0:
 	mov r0, #1
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 
 	arm_func_start func_0204D3EC
@@ -6112,11 +6112,11 @@ func_0204D3EC: @ 0x0204D3EC
 	mov r6, r2
 	cmp r0, #1
 	beq .L_0204D414
-	bl func_02009D6C
+	bl OS_Terminate
 	movs r0, #0
 .L_0204D414:
 	mov r0, #2
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204D46C
 	mov r1, #0
 	str r5, [r0, #0x44]
@@ -6134,7 +6134,7 @@ func_0204D3EC: @ 0x0204D3EC
 	movne r0, #1
 	popne {r4, r5, r6, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0
 	pop {r4, r5, r6, pc}
 	.global data_0204D46C
@@ -6148,21 +6148,21 @@ func_0204D470: @ 0x0204D470
 	ldr r0, [r0, #0x34]
 	cmp r0, #2
 	beq .L_0204D48C
-	bl func_02009D6C
+	bl OS_Terminate
 	movs r0, #0
 .L_0204D48C:
 	bl func_020138E4
 	cmp r0, #0x8000
 	bne .L_0204D4A8
 	mov r0, #3
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 .L_0204D4A8:
 	cmp r0, #0
 	bne .L_0204D4C0
 	mov r0, #0x16
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 .L_0204D4C0:
@@ -6198,7 +6198,7 @@ func_0204D470: @ 0x0204D470
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204D540
@@ -6221,9 +6221,9 @@ func_0204D550: @ 0x0204D550
 	ldrh r0, [r4, #2]
 	cmp r0, #0
 	beq .L_0204D574
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204D574:
 	ldr r0, data_0204D704
@@ -6234,7 +6234,7 @@ func_0204D550: @ 0x0204D550
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204D59C:
 	ldrh r0, [r4, #8]
@@ -6246,7 +6246,7 @@ func_0204D550: @ 0x0204D550
 	bne .L_0204D6EC
 	ldr r0, data_0204D708
 	mov r1, #0xc0
-	bl func_0200877C
+	bl DC_InvalidateRange
 	ldr r0, data_0204D704
 	ldr r0, [r0, #0x50]
 	cmp r0, #0
@@ -6326,14 +6326,14 @@ func_0204D550: @ 0x0204D550
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204D6EC:
 	bl func_0204D470
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 	.global data_0204D704
 data_0204D704: @ 0x0204D704
@@ -6363,7 +6363,7 @@ func_0204D71C: @ 0x0204D71C
 	movne r0, #0
 	popne {r3, pc}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #1
 	pop {r3, pc}
 	.global data_0204D744
@@ -6378,7 +6378,7 @@ func_0204D748: @ 0x0204D748
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204D76C
@@ -6391,11 +6391,11 @@ func_0204D770: @ 0x0204D770
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204D788
-	bl func_0204CCA4
+	bl Wireless_SetError
 	pop {r3, pc}
 .L_0204D788:
 	mov r0, #1
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204D7F4
 	ldrh r1, [r0, #0xc]
 	cmp r1, #0
@@ -6407,7 +6407,7 @@ func_0204D770: @ 0x0204D770
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204D7C4:
 	bl func_0204D8B4
@@ -6421,7 +6421,7 @@ func_0204D770: @ 0x0204D770
 	blx r1
 .L_0204D7E8:
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 	.global data_0204D7F4
 data_0204D7F4: @ 0x0204D7F4
@@ -6434,7 +6434,7 @@ data_0204D7F8: @ 0x0204D7F8
 func_0204D7FC: @ 0x0204D7FC
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r1, data_0204D84C
 	ldr r0, data_0204D850
 	ldr r2, [r1, #0x4c]
@@ -6447,9 +6447,9 @@ func_0204D7FC: @ 0x0204D7FC
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204D84C
@@ -6471,9 +6471,9 @@ func_0204D85C: @ 0x0204D85C
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204D87C
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204D87C:
 	bl func_0204D8B4
@@ -6487,7 +6487,7 @@ func_0204D85C: @ 0x0204D85C
 	blx r1
 .L_0204D8A0:
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 	.global data_0204D8AC
 data_0204D8AC: @ 0x0204D8AC
@@ -6518,14 +6518,14 @@ func_0204D8B4: @ 0x0204D8B4
 	ldm sp!, {pc}
 .L_0204D8F8:
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add r0, sp, #4
 	bl func_02009B14
 	ldrh r2, [sp, #0x1c]
 	ldr r1, data_0204D9B0
 	add r0, sp, #8
 	lsl r2, r2, #1
-	bl func_0200A504
+	bl MemCopy16
 	ldrh r2, [sp, #0x1c]
 	ldr r0, data_0204D9B4
 	ldr r1, data_0204D9B8
@@ -6557,7 +6557,7 @@ func_0204D8B4: @ 0x0204D8B4
 	addeq sp, sp, #0x54
 	moveq r0, #1
 	ldmeq sp!, {pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	add sp, sp, #0x54
 	ldm sp!, {pc}
@@ -6593,28 +6593,28 @@ func_0204D9C8: @ 0x0204D9C8
 	ldrh r0, [r4, #2]
 	cmp r0, #0
 	beq .L_0204DA2C
-	bl func_0204CCA4
+	bl Wireless_SetError
 	ldrh r0, [r4, #2]
 	cmp r0, #0xc
 	bne .L_0204D9F8
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204D9F8:
 	cmp r0, #0xb
 	bne .L_0204DA0C
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204DA0C:
 	cmp r0, #1
 	bne .L_0204DA20
 	mov r0, #8
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204DA20:
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204DA2C:
 	ldrh r0, [r4, #8]
@@ -6630,7 +6630,7 @@ func_0204D9C8: @ 0x0204D9C8
 	blx r1
 .L_0204DA58:
 	mov r0, #4
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	bl func_0204DB80
 	cmp r0, #0
 	bne .L_0204DA90
@@ -6642,7 +6642,7 @@ func_0204D9C8: @ 0x0204D9C8
 	blx r1
 .L_0204DA84:
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204DA90:
 	ldr r0, data_0204DB6C
@@ -6670,9 +6670,9 @@ func_0204D9C8: @ 0x0204D9C8
 	blx r2
 .L_0204DAE4:
 	mov r0, #0x14
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204DB6C
 	ldr r1, [r0, #0x24]
 	cmp r1, #0
@@ -6704,7 +6704,7 @@ func_0204D9C8: @ 0x0204D9C8
 	blx r3
 .L_0204DB60:
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 	.global data_0204DB6C
 data_0204DB6C: @ 0x0204DB6C
@@ -6743,7 +6743,7 @@ func_0204DB80: @ 0x0204DB80
 	addeq sp, sp, #8
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	add sp, sp, #8
 	pop {r3, pc}
@@ -6779,7 +6779,7 @@ func_0204DBEC: @ 0x0204DBEC
 	cmpne r1, #0xa
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	bl func_0204E9C8
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -6845,7 +6845,7 @@ func_0204DBEC: @ 0x0204DBEC
 	bl func_02014B24
 	cmp r0, #0
 	beq .L_0204DD24
-	bl func_0204CCA4
+	bl Wireless_SetError
 	bl func_0204E9E4
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -6865,12 +6865,12 @@ func_0204DBEC: @ 0x0204DBEC
 	blx r1
 .L_0204DD54:
 	mov r0, #5
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204DD64:
 	mov r0, #4
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204DD74:
@@ -6913,14 +6913,14 @@ func_0204DDB0: @ 0x0204DDB0
 	movne r0, #0
 	popne {r3, pc}
 	mov r0, #6
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204DE04
 	mov r1, #0xd
 	bl func_020156A4
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204DE00
@@ -6939,12 +6939,12 @@ func_0204DE08: @ 0x0204DE08
 	movne r0, #0
 	popne {r3, pc}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204DE5C
 	bl func_020156C0
 	cmp r0, #0
 	beq .L_0204DE44
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 .L_0204DE44:
@@ -6964,13 +6964,13 @@ data_0204DE5C: @ 0x0204DE5C
 func_0204DE60: @ 0x0204DE60
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204DE8C
 	bl func_020148DC
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204DE8C
@@ -6983,7 +6983,7 @@ func_0204DE90: @ 0x0204DE90
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204DEAC
-	bl func_0204CCA4
+	bl Wireless_SetError
 	bl func_0204E9E4
 	pop {r3, pc}
 .L_0204DEAC:
@@ -6991,21 +6991,21 @@ func_0204DE90: @ 0x0204DE90
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 
 	arm_func_start func_0204DEC4
 func_0204DEC4: @ 0x0204DEC4
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204DEF8
 	mov r1, #0
 	bl func_02014398
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	bl func_0204E9C8
 	mov r0, #0
 	pop {r3, pc}
@@ -7019,24 +7019,24 @@ func_0204DEFC: @ 0x0204DEFC
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204DF14
-	bl func_0204CCA4
+	bl Wireless_SetError
 	pop {r3, pc}
 .L_0204DF14:
 	mov r0, #1
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 
 	arm_func_start func_0204DF20
 func_0204DF20: @ 0x0204DF20
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204DF4C
 	bl func_02013E00
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204DF4C
@@ -7051,13 +7051,13 @@ func_0204DF50: @ 0x0204DF50
 	cmp r0, #0
 	beq .L_0204DF78
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldrh r0, [r4, #2]
-	bl func_0204CCA4
+	bl Wireless_SetError
 	pop {r4, pc}
 .L_0204DF78:
 	mov r0, #1
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 
 	arm_func_start func_0204DF84
@@ -7067,7 +7067,7 @@ func_0204DF84: @ 0x0204DF84
 	ldrh r0, [r1, #2]
 	cmp r0, #0
 	beq .L_0204DFA0
-	bl func_0204CCA4
+	bl Wireless_SetError
 	pop {r3, pc}
 .L_0204DFA0:
 	ldr r0, data_0204DFEC
@@ -7101,11 +7101,11 @@ func_0204DFF0: @ 0x0204DFF0
 	cmp r0, #0
 	beq .L_0204E00C
 	mov r0, #0xa
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204E00C:
 	mov r0, #0
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 
 	arm_func_start func_0204E018
@@ -7121,10 +7121,10 @@ data_0204E024: @ 0x0204E024
 func_0204E028: @ 0x0204E028
 	push {r4, lr}
 	mov r4, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_0204E044
 	str r4, [r1, #0x30]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, pc}
 	.global data_0204E044
 data_0204E044: @ 0x0204E044
@@ -7194,15 +7194,15 @@ func_0204E088: @ 0x0204E088
 	mov r2, #0x65
 	mov r0, #3
 	strh r2, [r1, #4]
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #1
 	bl func_0204E148
 	cmp r0, #0x18
 	bne .L_0204E114
 	mov r0, #0x18
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	add sp, sp, #8
 	mov r0, #0
 	pop {r3, pc}
@@ -7211,9 +7211,9 @@ func_0204E088: @ 0x0204E088
 	addeq sp, sp, #8
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0
 	add sp, sp, #8
 	pop {r3, pc}
@@ -7235,18 +7235,18 @@ func_0204E148: @ 0x0204E148
 	cmp r0, #0x8000
 	bne .L_0204E174
 	mov r0, #3
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #3
 	pop {r4, pc}
 .L_0204E174:
 	cmp r0, #0
 	bne .L_0204E194
 	mov r0, #0x16
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0x18
 	pop {r4, pc}
 .L_0204E194:
@@ -7282,9 +7282,9 @@ func_0204E1E4: @ 0x0204E1E4
 	ldrh r0, [r4, #2]
 	cmp r0, #0
 	beq .L_0204E208
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204E208:
 	ldr r0, data_0204E2A8
@@ -7323,13 +7323,13 @@ func_0204E1E4: @ 0x0204E1E4
 	cmp r0, #0x18
 	bne .L_0204E294
 	mov r0, #7
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204E294:
 	cmp r0, #2
 	popeq {r4, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 	.global data_0204E2A8
 data_0204E2A8: @ 0x0204E2A8
@@ -7356,10 +7356,10 @@ func_0204E2D0: @ 0x0204E2D0
 	ldr r0, [r0, #0x34]
 	cmp r0, #7
 	beq .L_0204E2E8
-	bl func_02009D6C
+	bl OS_Terminate
 .L_0204E2E8:
 	mov r0, #1
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204E328
 	ldrh r0, [r0, #0xe]
 	bl func_0204E330
@@ -7464,7 +7464,7 @@ func_0204E40C: @ 0x0204E40C
 	ldr r1, data_0204E4C8
 	mov r2, #0xa
 	str r4, [r3, #0x2c]
-	bl func_0200A504
+	bl MemCopy16
 	mov r6, #6
 	ldr r1, data_0204E4C0
 	mov r0, #0xa
@@ -7485,7 +7485,7 @@ func_0204E40C: @ 0x0204E40C
 	mla r0, r4, r5, r8
 	mov r1, r7
 	mov r2, r6
-	bl func_0200A670
+	bl MI_CpuFill8
 	add r4, r4, #1
 .L_0204E498:
 	cmp r4, #4
@@ -7521,15 +7521,15 @@ func_0204E4D4: @ 0x0204E4D4
 	cmp r0, #8
 	popne {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
-	bl func_02009D6C
+	bl Wireless_SetSysState
+	bl OS_Terminate
 	pop {r3, pc}
 
 	arm_func_start func_0204E4F4
 func_0204E4F4: @ 0x0204E4F4
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204E530
 	ldr r1, data_0204E534
 	mov r2, #1
@@ -7537,9 +7537,9 @@ func_0204E4F4: @ 0x0204E4F4
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0xa
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204E530
@@ -7555,9 +7555,9 @@ func_0204E538: @ 0x0204E538
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204E558
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0xa
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204E558:
 	ldr r0, data_0204E590
@@ -7567,13 +7567,13 @@ func_0204E538: @ 0x0204E538
 	bl func_02013568
 	cmp r0, #0
 	beq .L_0204E584
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0xa
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204E584:
 	mov r0, #1
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 	.global data_0204E590
 data_0204E590: @ 0x0204E590
@@ -7592,7 +7592,7 @@ func_0204E598: @ 0x0204E598
 	mov r4, r2
 	cmp r0, #1
 	beq .L_0204E5C0
-	bl func_02009D6C
+	bl OS_Terminate
 	movs r0, #0
 .L_0204E5C0:
 	ldr r0, data_0204E718
@@ -7650,7 +7650,7 @@ func_0204E598: @ 0x0204E598
 	ldr r1, data_0204E718
 	mov r0, #3
 	str r6, [r1, #0x64]
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204E73C
 	strh r5, [r0, #0xc]
 	strh r4, [r0, #0x32]
@@ -7732,7 +7732,7 @@ func_0204E744: @ 0x0204E744
 	mov r4, r1
 	cmp r0, #1
 	beq .L_0204E768
-	bl func_02009D6C
+	bl OS_Terminate
 	movs r0, #0
 .L_0204E768:
 	ldr r0, data_0204E8A8
@@ -7791,7 +7791,7 @@ func_0204E744: @ 0x0204E744
 	strh r0, [r1, #6]
 	mov r0, #3
 	str r5, [r1, #0x64]
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	cmp r5, #1
 	cmpne r5, #3
 	cmpne r5, #5
@@ -7799,10 +7799,10 @@ func_0204E744: @ 0x0204E744
 	ldr r1, data_0204E8CC
 	mov r0, r4
 	mov r2, #0xc0
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, data_0204E8CC
 	mov r1, #0xc0
-	bl func_020087B4
+	bl DC_FlushRange
 	bl func_020087D8
 	ldr r0, data_0204E8A8
 	ldr r0, [r0, #0x4c]
@@ -7879,7 +7879,7 @@ func_0204E8E4: @ 0x0204E8E4
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204E92C
 	ldr r1, [r0, #0x30]
 	cmp r1, #0
@@ -7939,7 +7939,7 @@ func_0204E958: @ 0x0204E958
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204E9B8
@@ -7962,7 +7962,7 @@ func_0204E9C8: @ 0x0204E9C8
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #0xa
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 
 	arm_func_start func_0204E9E4
@@ -7992,11 +7992,11 @@ func_0204E9E4: @ 0x0204E9E4
 	cmpne r0, #4
 	mov r0, #3
 	beq .L_0204EA4C
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	bl func_0204E9C8
 	pop {r3, pc}
 .L_0204EA4C:
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204EACC
 	ldr r0, [r0, #0x64]
 	cmp r0, #5
@@ -8045,17 +8045,17 @@ func_0204EAD8: @ 0x0204EAD8
 	ldr r0, [r0, #0x34]
 	cmp r0, #1
 	beq .L_0204EAF0
-	bl func_02009D6C
+	bl OS_Terminate
 .L_0204EAF0:
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldr r0, data_0204EB20
 	bl func_02013E38
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204EB1C
@@ -8204,9 +8204,9 @@ func_0204EC34: @ 0x0204EC34
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204EC54
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204EC54:
 	ldr r1, data_0204EC68
@@ -8233,7 +8233,7 @@ func_0204EC70: @ 0x0204EC70
 	strheq r4, [r0, #2]
 	popeq {r4, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 	.global data_0204ECA0
 data_0204ECA0: @ 0x0204ECA0
@@ -8371,7 +8371,7 @@ func_0204EE28: @ 0x0204EE28
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #1
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	ldrh r0, [r4]
 	cmp r0, #0x1d
 	popne {r4, pc}
@@ -8383,14 +8383,14 @@ func_0204EE28: @ 0x0204EE28
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204EE6C:
 	bl func_0204D8B4
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	pop {r4, pc}
 	.global data_0204EE84
 data_0204EE84: @ 0x0204EE84
@@ -8400,7 +8400,7 @@ data_0204EE84: @ 0x0204EE84
 func_0204EE88: @ 0x0204EE88
 	push {r3, lr}
 	mov r0, #3
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r2, #0x64
 	ldr r0, data_0204EEC4
 	ldr r1, data_0204EEC8
@@ -8410,7 +8410,7 @@ func_0204EE88: @ 0x0204EE88
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
-	bl func_0204CCA4
+	bl Wireless_SetError
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204EEC4
@@ -8425,9 +8425,9 @@ func_0204EECC: @ 0x0204EECC
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0xa
-	bl func_0204CC40
+	bl Wireless_SetSysState
 	mov r0, r4
-	bl func_0204CCA4
+	bl Wireless_SetError
 	pop {r4, pc}
 
 	arm_func_start func_0204EEE8
@@ -8441,7 +8441,7 @@ func_0204EEE8: @ 0x0204EEE8
 	ldr r1, data_0204EF7C
 	ldr r2, data_0204EF80
 	mov r0, #0
-	bl func_0200A520
+	bl MemFill32
 	ldr r4, data_0204EF84
 	mov r0, #1
 	bl func_02030E24
@@ -8458,7 +8458,7 @@ func_0204EEE8: @ 0x0204EEE8
 	ldr r1, data_0204EF8C
 	mov r0, #0
 	mov r2, #0xbc0
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #2
 	bl func_02030E24
 	ldr r2, data_0204EF90
@@ -8865,7 +8865,7 @@ func_0204F3A8: @ 0x0204F3A8
 	add r1, r4, #0x2c8
 	mov r0, #0
 	mov r2, #8
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #1
 	str r0, [r4, #0x180]
 	str r0, [r4, #0x184]
@@ -8885,7 +8885,7 @@ func_0204F3DC: @ 0x0204F3DC
 	add r0, r4, #4
 	bl func_0203D140
 	mov r0, #0xe00
-	bl func_020323D0
+	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0204F418
 	mov r1, r4
@@ -9260,105 +9260,105 @@ func_0204F864: @ 0x0204F864
 	b .L_0204FA04
 .L_0204F8B4:
 	mov r0, #0x2b0
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA2C
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F8CC:
 	mov r0, #0x274
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA30
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F8E4:
 	mov r0, #0x3f0
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA34
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F8FC:
 	mov r0, #0x114
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA38
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F914:
 	mov r0, #0x1b4
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA3C
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F92C:
 	mov r0, #0x230
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA40
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F944:
 	mov r0, #0xac
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA44
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F95C:
 	mov r0, #0xa0
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA48
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F974:
 	mov r0, #0x5a0
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA4C
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F98C:
 	mov r0, #0x5b0
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA50
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F9A4:
 	mov r0, #0x1a8
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA54
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F9BC:
 	ldr r0, data_0204FA58
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA5C
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F9D4:
 	mov r0, #0x1bc
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA60
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204F9EC:
 	mov r0, #0x174
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA64
 	strne r0, [r1]
 	b .L_0204FA18
 .L_0204FA04:
 	mov r0, #0xa8
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	ldrne r0, data_0204FA68
 	strne r0, [r1]
@@ -9428,16 +9428,16 @@ func_0204FA6C: @ 0x0204FA6C
 	str r0, [r5, #0x30]
 	ldr r0, [r4, #0x4c]
 	lsl r0, r0, #4
-	bl func_020323E4
+	bl Mem_AllocRounded2
 	str r0, [r5, #0x28]
 	ldr r0, [r4, #0x4c]
 	lsl r0, r0, #4
-	bl func_020323E4
+	bl Mem_AllocRounded2
 	str r0, [r5, #0x2c]
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x30]
 	mov r0, #0
-	bl func_0200A520
+	bl MemFill32
 	mov r1, r4
 	mov r0, r5
 	ldr r2, [r5, #0x28]
@@ -9459,7 +9459,7 @@ func_0204FAE8: @ 0x0204FAE8
 	add r1, r4, #0x10
 	mov r0, #0
 	mov r2, #0x18
-	bl func_0200A520
+	bl MemFill32
 	mov r1, #0
 	sub r2, r1, #0x1000
 	mov r3, r2
@@ -9526,12 +9526,12 @@ func_0204FBAC: @ 0x0204FBAC
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
 	beq .L_0204FBE8
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x20]
 .L_0204FBE8:
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 	pop {r4, pc}
 
 	arm_func_start func_0204FBF4
@@ -9577,7 +9577,7 @@ func_0204FC10: @ 0x0204FC10
 	stm r3, {r0, r1, r2}
 	ldr r1, data_0204FCB0
 	mov r0, ip
-	bl func_0200A604
+	bl MemCopy36
 	ldr r1, data_0204FCB4
 	add r0, sp, #0xc
 	ldr r2, [r1, #0xfc]
@@ -9625,7 +9625,7 @@ func_0204FCBC: @ 0x0204FCBC
 	sub r1, r2, #0x18
 	ldr r3, [r0, #0x4c]
 	mul r0, r3, r2
-	bl func_02032324
+	bl Mem_AllocAligned
 	str r0, [r4, #0x20]
 	ldr r1, [r4, #0xc]
 	mov lr, #0
@@ -9782,7 +9782,7 @@ func_0204FDC8: @ 0x0204FDC8
 	ldr r0, [sl, #0x20]
 	cmp r0, #0
 	beq .L_0204FF4C
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [sl, #0x20]
 .L_0204FF4C:
@@ -9869,7 +9869,7 @@ func_0205001C: @ 0x0205001C
 	mov r1, r7
 	mov r2, r4
 	add r0, r8, #4
-	bl func_0200A534
+	bl MemCopy32
 	add r5, r5, #1
 	cmp r5, r6
 	add r8, r8, #0xc
@@ -9928,7 +9928,7 @@ func_020500DC: @ 0x020500DC
 	bl func_02000E88
 	ldr r1, data_02050144
 	add r0, sp, #0xc
-	bl func_0200A604
+	bl MemCopy36
 	ldr r1, data_02050148
 	mov r0, r4
 	ldr r2, [r1, #0xfc]
@@ -9964,7 +9964,7 @@ func_02050150: @ 0x02050150
 	ldr r1, data_020501B0
 	mov r0, r2
 	mov r4, r3
-	bl func_0200A604
+	bl MemCopy36
 	ldr r1, data_020501B4
 	mov r0, r4
 	ldr r2, [r1, #0xfc]
@@ -10179,7 +10179,7 @@ func_0205031C: @ 0x0205031C
 	ldr r0, [sl, #0x28]
 	ldr r1, [sl, #0x2c]
 	ldr r2, [sl, #0x30]
-	bl func_0200A534
+	bl MemCopy32
 	add sp, sp, #0x20
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0205045C

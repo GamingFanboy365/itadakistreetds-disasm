@@ -13,7 +13,7 @@ ov00_func_021CA160: @ 0x021CA160
 	mov r1, r5
 	mov r0, #0
 	mov r2, #0x820
-	bl func_0200A520
+	bl MemFill32
 	add r1, r5, #0xc8
 	mov r0, #1
 	bl func_0203DC40
@@ -173,7 +173,7 @@ ov00_func_021CA334: @ 0x021CA334
 	bl func_02000E88
 	ldr r1, ov00_data_021CA3E0
 	add r0, sp, #0x18
-	bl func_0200A604
+	bl MemCopy36
 	ldr r1, ov00_data_021CA3E4
 	add r0, sp, #0xc
 	ldr r2, [r1, #0xfc]
@@ -1355,7 +1355,7 @@ ov00_func_021CB2C0: @ 0x021CB2C0
 	bl func_02000E88
 	ldr r1, ov00_data_021CB358
 	add r0, sp, #0x18
-	bl func_0200A604
+	bl MemCopy36
 	ldr r1, ov00_data_021CB35C
 	add r0, sp, #0xc
 	ldr r3, [r1, #0xfc]
@@ -1579,7 +1579,7 @@ ov00_func_021CB5A4: @ 0x021CB5A4
 	bl func_02000E88
 	ldr r1, ov00_data_021CB660
 	mov r0, r6
-	bl func_0200A604
+	bl MemCopy36
 	ldr r1, [r4, #0xfc]
 	add r0, sp, #0xc
 	bic r1, r1, #0xa4
@@ -1684,27 +1684,27 @@ ov00_func_021CB748: @ 0x021CB748
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x20
-	bl func_0200A520
+	bl MemFill32
 	add r1, r4, #0x20
 	mov r0, #0
 	mov r2, #8
-	bl func_0200A520
+	bl MemFill32
 	add r1, r4, #0x28
 	mov r0, #0
 	mov r2, #0x14
-	bl func_0200A520
+	bl MemFill32
 	add r1, r4, #0x3c
 	mov r0, #0
 	mov r2, #0x40
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #0
 	add r1, r4, #0x7c
 	mov r2, #0x14
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #0
 	str r0, [r4, #0x90]
 	mov r0, #0x28
-	bl func_020323D0
+	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021CB7BC
 	bl ov00_func_021D4A9C
@@ -1721,7 +1721,7 @@ ov00_func_021CB7C4: @ 0x021CB7C4
 	mov r0, r4
 	bl ov00_func_021D4AB0
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021CB7E8
@@ -1734,7 +1734,7 @@ ov00_func_021CB7E8: @ 0x021CB7E8
 	mov r1, r7
 	mov r0, #0
 	mov r2, #0x20
-	bl func_0200A520
+	bl MemFill32
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
@@ -3240,7 +3240,7 @@ ov00_func_021CCB88: @ 0x021CCB88
 	add r1, r4, #0x28
 	mov r0, #0
 	mov r2, #0x14
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #0
 	str r0, [r4, #0x2c]
 	pop {r4, pc}
@@ -3747,7 +3747,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	mov r0, #0
 	mov r2, #0xf4
 	mov r4, r3
-	bl func_0200A520
+	bl MemFill32
 	str r7, [r5, #0x28]
 	str r6, [r5, #0x2c]
 	mov r0, #0
@@ -3861,7 +3861,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	add sb, sb, #0x14
 	blt .L_021CD368
 	mov r0, #0x118
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r4, r0
 	beq .L_021CD3CC
 	mov r0, #1
@@ -3954,21 +3954,21 @@ ov00_func_021CD464: @ 0x021CD464
 	ldr r0, [r4, #0x58]
 	cmp r0, #0
 	beq .L_021CD4A8
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x58]
 .L_021CD4A8:
 	ldr r0, [r4, #0x1c8]
 	cmp r0, #0
 	beq .L_021CD4C0
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x1c8]
 .L_021CD4C0:
 	ldr r0, [r4, #0x1cc]
 	cmp r0, #0
 	beq .L_021CD4D8
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x1cc]
 .L_021CD4D8:
@@ -3979,7 +3979,7 @@ ov00_func_021CD464: @ 0x021CD464
 	mov r0, r5
 	bl ov00_func_021D4CD4
 	mov r0, r5
-	bl func_020323F8
+	bl Mem_FreeThunk
 .L_021CD4F8:
 	mov r0, #0
 	str r0, [r4, #0x1d0]
@@ -5577,39 +5577,39 @@ ov00_func_021CE938: @ 0x021CE938
 	str r0, [r6, #0x58]
 	mov r0, #0xd8
 	sub r1, r0, #0xdc
-	bl func_02032324
+	bl Mem_AllocAligned
 	mov r1, #0xd8
 	mov r4, r0
-	bl func_020087B4
+	bl DC_FlushRange
 	bl func_020087D8
 	ldr r1, ov00_data_021CEAC4
 	add r0, sp, #0xb8
 	str r1, [sp, #0xb4]
-	bl func_0200D4B0
+	bl FS_InitFile
 	ldr r1, ov00_data_021CEAC8
 	add r0, sp, #0xb8
-	bl func_0200D790
+	bl FS_OpenFile
 	ldr r1, ov00_data_021CEACC
 	sub r3, r5, #1
 	mul r1, r3, r1
 	add r0, sp, #0xb8
 	mov r2, #0
-	bl func_0200D93C
+	bl FS_SeekFile
 	ldr r1, ov00_data_021CEAD0
 	add r0, sp, #0xb8
 	mov r2, #0x60
-	bl func_0200D92C
+	bl FS_ReadFile
 	mov r0, #2
 	bl func_02031714
 	add r0, r0, #0x3280
 	add r1, r0, #0x4000
 	add r0, sp, #0xb8
 	mov r2, #0xd80
-	bl func_0200D92C
+	bl FS_ReadFile
 	add r0, sp, #0xb8
 	mov r1, r4
 	mov r2, #0xd8
-	bl func_0200D92C
+	bl FS_ReadFile
 	ldr r0, [r6, #0x58]
 	mov r7, #0
 	mov ip, r4
@@ -5633,11 +5633,11 @@ ov00_func_021CE938: @ 0x021CE938
 	sub lr, lr, #0x14
 	blt .L_021CE9FC
 	mov r0, r4
-	bl func_02032364
+	bl Mem_Free
 	ldr r1, ov00_data_021CEAC4
 	add r0, sp, #0xb8
 	str r1, [sp, #0xb4]
-	bl func_0200D7D8
+	bl FS_CloseFile
 	mov r2, r5
 	add r0, r6, #0x60
 	mov r1, #0x8000
@@ -5739,7 +5739,7 @@ ov00_func_021CEB78: @ 0x021CEB78
 	ldr r1, ov00_data_021CEC7C
 	mov r0, #0
 	mov r2, #0x108
-	bl func_0200A520
+	bl MemFill32
 	ldr r4, ov00_data_021CEC7C
 	ldr r8, ov00_data_021CEC80
 	mov r5, #0
@@ -5974,7 +5974,7 @@ ov00_func_021CEE80: @ 0x021CEE80
 	ldr r1, ov00_data_021CEF54
 	mov r0, #0
 	mov r2, #0x108
-	bl func_0200A520
+	bl MemFill32
 	mov r6, #0
 	ldr r5, ov00_data_021CEF54
 	ldr r4, ov00_data_021CEF58
@@ -6112,7 +6112,7 @@ ov00_func_021CF038: @ 0x021CF038
 	push {r3, lr}
 	ldr r0, ov00_data_021CF0A0
 	mov r1, #0x4000
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r0, ov00_data_021CF0A4
 	mov r1, #0
 	mov r2, #0x1000

@@ -112,38 +112,38 @@
 	.type func_02005D94, %function
 	.set func_02005DF8, 0x02005DF8
 	.type func_02005DF8, %function
-	.set func_0200877C, 0x0200877C
-	.type func_0200877C, %function
-	.set func_020087B4, 0x020087B4
-	.type func_020087B4, %function
+	.set DC_InvalidateRange, 0x0200877C
+	.type DC_InvalidateRange, %function
+	.set DC_FlushRange, 0x020087B4
+	.type DC_FlushRange, %function
 	.set func_02009B90, 0x02009B90
 	.type func_02009B90, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
 	.set func_0200A4EC, 0x0200A4EC
 	.type func_0200A4EC, %function
-	.set func_0200A504, 0x0200A504
-	.type func_0200A504, %function
-	.set func_0200A520, 0x0200A520
-	.type func_0200A520, %function
-	.set func_0200A534, 0x0200A534
-	.type func_0200A534, %function
-	.set func_0200A604, 0x0200A604
-	.type func_0200A604, %function
-	.set func_0200A670, 0x0200A670
-	.type func_0200A670, %function
-	.set func_0200A704, 0x0200A704
-	.type func_0200A704, %function
-	.set func_0200D4B0, 0x0200D4B0
-	.type func_0200D4B0, %function
-	.set func_0200D790, 0x0200D790
-	.type func_0200D790, %function
-	.set func_0200D7D8, 0x0200D7D8
-	.type func_0200D7D8, %function
-	.set func_0200D92C, 0x0200D92C
-	.type func_0200D92C, %function
-	.set func_0200D93C, 0x0200D93C
-	.type func_0200D93C, %function
+	.set MemCopy16, 0x0200A504
+	.type MemCopy16, %function
+	.set MemFill32, 0x0200A520
+	.type MemFill32, %function
+	.set MemCopy32, 0x0200A534
+	.type MemCopy32, %function
+	.set MemCopy36, 0x0200A604
+	.type MemCopy36, %function
+	.set MI_CpuFill8, 0x0200A670
+	.type MI_CpuFill8, %function
+	.set MI_CpuCopy8, 0x0200A704
+	.type MI_CpuCopy8, %function
+	.set FS_InitFile, 0x0200D4B0
+	.type FS_InitFile, %function
+	.set FS_OpenFile, 0x0200D790
+	.type FS_OpenFile, %function
+	.set FS_CloseFile, 0x0200D7D8
+	.type FS_CloseFile, %function
+	.set FS_ReadFile, 0x0200D92C
+	.type FS_ReadFile, %function
+	.set FS_SeekFile, 0x0200D93C
+	.type FS_SeekFile, %function
 	.set func_02010C7C, 0x02010C7C
 	.type func_02010C7C, %function
 	.set func_02010D58, 0x02010D58
@@ -290,18 +290,18 @@
 	.type func_02032200, %function
 	.set func_02032228, 0x02032228
 	.type func_02032228, %function
-	.set func_020322E8, 0x020322E8
-	.type func_020322E8, %function
-	.set func_02032324, 0x02032324
-	.type func_02032324, %function
-	.set func_02032364, 0x02032364
-	.type func_02032364, %function
-	.set func_020323D0, 0x020323D0
-	.type func_020323D0, %function
-	.set func_020323E4, 0x020323E4
-	.type func_020323E4, %function
-	.set func_020323F8, 0x020323F8
-	.type func_020323F8, %function
+	.set Mem_Alloc, 0x020322E8
+	.type Mem_Alloc, %function
+	.set Mem_AllocAligned, 0x02032324
+	.type Mem_AllocAligned, %function
+	.set Mem_Free, 0x02032364
+	.type Mem_Free, %function
+	.set Mem_AllocRounded, 0x020323D0
+	.type Mem_AllocRounded, %function
+	.set Mem_AllocRounded2, 0x020323E4
+	.type Mem_AllocRounded2, %function
+	.set Mem_FreeThunk, 0x020323F8
+	.type Mem_FreeThunk, %function
 	.set func_02032404, 0x02032404
 	.type func_02032404, %function
 	.set func_020324C8, 0x020324C8

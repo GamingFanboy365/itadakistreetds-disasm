@@ -1,15 +1,15 @@
 	.thumb_set func_02000F6C, 0x02000F6D
 	.type func_02000F6C, %function
-	.set func_0200A520, 0x0200A520
-	.type func_0200A520, %function
-	.set func_0200A534, 0x0200A534
-	.type func_0200A534, %function
-	.set func_0200A604, 0x0200A604
-	.type func_0200A604, %function
-	.set func_020323D0, 0x020323D0
-	.type func_020323D0, %function
-	.set func_020323F8, 0x020323F8
-	.type func_020323F8, %function
+	.set MemFill32, 0x0200A520
+	.type MemFill32, %function
+	.set MemCopy32, 0x0200A534
+	.type MemCopy32, %function
+	.set MemCopy36, 0x0200A604
+	.type MemCopy36, %function
+	.set Mem_AllocRounded, 0x020323D0
+	.type Mem_AllocRounded, %function
+	.set Mem_FreeThunk, 0x020323F8
+	.type Mem_FreeThunk, %function
 	.set func_02032FE4, 0x02032FE4
 	.type func_02032FE4, %function
 	.set func_02037C14, 0x02037C14

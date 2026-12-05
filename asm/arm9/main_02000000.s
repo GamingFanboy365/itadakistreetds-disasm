@@ -1357,7 +1357,7 @@ func_02000FA4: @ 0x02000FA4
 	cmp sb, r0
 	bne .L_02001288
 	ldr r1, [sp]
-	bl func_0200A604
+	bl MemCopy36
 .L_02001288:
 	mov r0, #0
 	add sp, sp, #0x50
@@ -3380,7 +3380,7 @@ func_02002E3C: @ 0x02002E3C
 	mov r6, r0
 	cmp r6, r4
 	bne .L_02002EA0
-	bl func_02009D6C
+	bl OS_Terminate
 .L_02002EA0:
 	strh r6, [r5, #2]
 	ldrh r0, [r5, #2]
@@ -3413,13 +3413,13 @@ func_02002E3C: @ 0x02002E3C
 	mov r0, r2
 	add r1, r3, #8
 	mov r2, #0x60
-	bl func_0200A520
+	bl MemFill32
 	ldr r3, data_02002F78
 	mov r0, #0
 	ldr r1, data_02002F7C
 	mov r2, #0x70
 	strh r0, [r3]
-	bl func_0200A520
+	bl MemFill32
 .L_02002F30:
 	ldr r0, data_02002F80
 	mov r2, #0x100
@@ -5647,7 +5647,7 @@ data_02004714: @ 0x02004714
 	.word 0x04000400
 	.global data_02004718
 data_02004718: @ 0x02004718
-	.word func_0200A604
+	.word MemCopy36
 
 	arm_func_start func_0200471C
 func_0200471C: @ 0x0200471C
@@ -5936,7 +5936,7 @@ func_02004A6C: @ 0x02004A6C
 	mvnne r0, #0
 	popne {r3, pc}
 	add r0, r2, #0x80
-	bl func_0200A604
+	bl MemCopy36
 	mov r0, #0
 	pop {r3, pc}
 	.global data_02004A98
@@ -5946,7 +5946,7 @@ data_02004A98: @ 0x02004A98
 	.word 0xE59F1008
 	.word 0xE3A02010
 	.word 0xE12FFF1C
-	.word func_0200A504
+	.word MemCopy16
 	.word 0x04000330
 	.word 0xE59FC004
 	.word 0xE59F1004
@@ -5957,7 +5957,7 @@ data_02004A98: @ 0x02004A98
 	.word 0xE59F1008
 	.word 0xE3A02040
 	.word 0xE12FFF1C
-	.word func_0200A504
+	.word MemCopy16
 	.word 0x04000380
 
 	arm_func_start func_02004AE0
@@ -6000,11 +6000,11 @@ func_02004B08: @ 0x02004B08
 .L_02004B58:
 	mov r0, #0
 	mov r2, #0x10
-	bl func_0200A520
+	bl MemFill32
 	ldr r1, data_02004BA0
 	mov r0, #0
 	mov r2, #0x60
-	bl func_0200A520
+	bl MemFill32
 .L_02004B74:
 	mov r2, #0
 	ldr r0, data_02004BA4
@@ -6587,7 +6587,7 @@ func_02005334: @ 0x02005334
 	mov r0, r4
 	mov r2, r3
 	add r1, lr, #0x5000000
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, pc}
 	.global data_02005384
 data_02005384: @ 0x02005384
@@ -6615,7 +6615,7 @@ func_02005388: @ 0x02005388
 	mov r0, lr
 	mov r2, r3
 	add r1, r1, #0x5000000
-	bl func_0200A504
+	bl MemCopy16
 	pop {r3, pc}
 	.global data_020053DC
 data_020053DC: @ 0x020053DC
@@ -6643,7 +6643,7 @@ func_020053E0: @ 0x020053E0
 	mov r0, lr
 	mov r2, r3
 	add r1, r1, #0x5000000
-	bl func_0200A504
+	bl MemCopy16
 	pop {r3, pc}
 	.global data_02005434
 data_02005434: @ 0x02005434
@@ -6671,7 +6671,7 @@ func_02005438: @ 0x02005438
 	mov r0, lr
 	mov r2, r3
 	add r1, r1, #0x5000000
-	bl func_0200A504
+	bl MemCopy16
 	pop {r3, pc}
 	.global data_0200548C
 data_0200548C: @ 0x0200548C
@@ -6698,7 +6698,7 @@ func_02005490: @ 0x02005490
 	mov r0, r4
 	mov r2, r3
 	add r1, lr, #0x7000000
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, pc}
 	.global data_020054E0
 data_020054E0: @ 0x020054E0
@@ -6726,7 +6726,7 @@ func_020054E4: @ 0x020054E4
 	mov r0, lr
 	mov r2, r3
 	add r1, r1, #0x7000000
-	bl func_0200A534
+	bl MemCopy32
 	pop {r3, pc}
 	.global data_02005538
 data_02005538: @ 0x02005538
@@ -6754,7 +6754,7 @@ func_0200553C: @ 0x0200553C
 	mov r0, r4
 	mov r2, r3
 	add r1, ip, lr
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, pc}
 	.global data_02005590
 data_02005590: @ 0x02005590
@@ -6782,7 +6782,7 @@ func_02005594: @ 0x02005594
 	mov r0, r4
 	mov r2, r3
 	add r1, ip, lr
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, pc}
 	.global data_020055E8
 data_020055E8: @ 0x020055E8
@@ -6812,7 +6812,7 @@ func_020055EC: @ 0x020055EC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_02005648
 data_02005648: @ 0x02005648
@@ -6842,7 +6842,7 @@ func_0200564C: @ 0x0200564C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_020056A8
 data_020056A8: @ 0x020056A8
@@ -6872,7 +6872,7 @@ func_020056AC: @ 0x020056AC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_02005708
 data_02005708: @ 0x02005708
@@ -6902,7 +6902,7 @@ func_0200570C: @ 0x0200570C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_02005768
 data_02005768: @ 0x02005768
@@ -6932,7 +6932,7 @@ func_0200576C: @ 0x0200576C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_020057C8
 data_020057C8: @ 0x020057C8
@@ -6962,7 +6962,7 @@ func_020057CC: @ 0x020057CC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_02005828
 data_02005828: @ 0x02005828
@@ -6992,7 +6992,7 @@ func_0200582C: @ 0x0200582C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_02005888
 data_02005888: @ 0x02005888
@@ -7022,7 +7022,7 @@ func_0200588C: @ 0x0200588C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A504
+	bl MemCopy16
 	pop {r4, r5, r6, pc}
 	.global data_020058E8
 data_020058E8: @ 0x020058E8
@@ -7052,7 +7052,7 @@ func_020058EC: @ 0x020058EC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005948
 data_02005948: @ 0x02005948
@@ -7082,7 +7082,7 @@ func_0200594C: @ 0x0200594C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, r5, r6, pc}
 	.global data_020059A8
 data_020059A8: @ 0x020059A8
@@ -7112,7 +7112,7 @@ func_020059AC: @ 0x020059AC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005A08
 data_02005A08: @ 0x02005A08
@@ -7142,7 +7142,7 @@ func_02005A0C: @ 0x02005A0C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005A68
 data_02005A68: @ 0x02005A68
@@ -7172,7 +7172,7 @@ func_02005A6C: @ 0x02005A6C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005AC8
 data_02005AC8: @ 0x02005AC8
@@ -7202,7 +7202,7 @@ func_02005ACC: @ 0x02005ACC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl func_0200A534
+	bl MemCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005B28
 data_02005B28: @ 0x02005B28
@@ -7290,7 +7290,7 @@ func_02005BCC: @ 0x02005BCC
 	pop {r3, r4, r5, pc}
 .L_02005C24:
 	mov r1, r4
-	bl func_0200A534
+	bl MemCopy32
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 	.global data_02005C34
@@ -7379,7 +7379,7 @@ func_02005CCC: @ 0x02005CCC
 	pop {r4, r5, r6, pc}
 .L_02005D20:
 	add r1, lr, r5
-	bl func_0200A534
+	bl MemCopy32
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 	.global data_02005D30
@@ -7449,7 +7449,7 @@ func_02005D94: @ 0x02005D94
 .L_02005DE0:
 	add r1, r1, #0x8a0000
 	add r1, r1, #0x6000000
-	bl func_0200A534
+	bl MemCopy32
 	add sp, sp, #8
 	pop {r4, pc}
 	.global data_02005DF4
@@ -7555,7 +7555,7 @@ func_02005E94: @ 0x02005E94
 	mov r0, r7
 	mov r2, r5
 	add r1, lr, ip
-	bl func_0200A534
+	bl MemCopy32
 .L_02005F30:
 	ldr r0, data_02005FD0
 	mvn r1, #0
@@ -7575,7 +7575,7 @@ func_02005E94: @ 0x02005E94
 	mov r1, r4
 	add r0, r7, r5
 	sub r2, r6, r5
-	bl func_0200A534
+	bl MemCopy32
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02005F80:
@@ -7596,7 +7596,7 @@ func_02005E94: @ 0x02005E94
 	mov r1, r2
 	mov r0, r7
 	mov r2, r6
-	bl func_0200A534
+	bl MemCopy32
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_02005FCC
@@ -7678,7 +7678,7 @@ func_02006054: @ 0x02006054
 	pop {r4, r5, r6, pc}
 .L_020060A8:
 	add r1, lr, r5
-	bl func_0200A534
+	bl MemCopy32
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 	.global data_020060B8
@@ -7730,7 +7730,7 @@ func_02006128: @ 0x02006128
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02009914
+	bl OS_DisableInterrupts
 	cmp r5, #0
 	beq .L_02006158
 	ldr r1, data_0200619C
@@ -7740,7 +7740,7 @@ func_02006128: @ 0x02006128
 	and r2, r3, r2
 	str r2, [r1, #0xff8]
 .L_02006158:
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldr r1, data_0200619C
 	add r0, r1, #0x3000
 	ldr r0, [r0, #0xff8]
@@ -7752,7 +7752,7 @@ func_02006128: @ 0x02006128
 	ldr r5, data_020061A4
 .L_02006180:
 	mov r0, r5
-	bl func_0200785C
+	bl OS_SleepThread
 	ldr r0, [r6]
 	ands r0, r4, r0
 	beq .L_02006180
@@ -8351,7 +8351,7 @@ func_02006724: @ 0x02006724
 	mov r5, r0
 	b .L_02006754
 .L_0200674C:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r5, r0
 .L_02006754:
 	mov r0, sb
@@ -8372,7 +8372,7 @@ func_02006724: @ 0x02006724
 	b .L_02006794
 .L_0200678C:
 	mov r0, r5
-	bl func_02009928
+	bl OS_RestoreInterrupts
 .L_02006794:
 	mov r0, r4
 	add sp, sp, #4
@@ -8407,7 +8407,7 @@ func_020067B4: @ 0x020067B4
 	mov r4, r0
 	b .L_020067FC
 .L_020067F4:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r4, r0
 .L_020067FC:
 	mov r0, #0
@@ -8425,7 +8425,7 @@ func_020067B4: @ 0x020067B4
 	b .L_02006834
 .L_0200682C:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 .L_02006834:
 	mov r0, #0
 	add sp, sp, #4
@@ -8505,7 +8505,7 @@ func_020068A8: @ 0x020068A8
 	mov r0, #0
 	mov r2, #0x28
 	str ip, [r3]
-	bl func_0200A520
+	bl MemFill32
 	ldr ip, data_02006994
 	ldr r1, data_02006984
 	ldrh r3, [ip]
@@ -9318,7 +9318,7 @@ func_020073DC: @ 0x020073DC
 	arm_func_start func_020073E4
 func_020073E4: @ 0x020073E4
 	push {r4, lr}
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_02007418
 	mov r4, #0
 	ldr r3, [r1]
@@ -9326,7 +9326,7 @@ func_020073E4: @ 0x020073E4
 	subne r2, r3, #1
 	movne r4, r3
 	strne r2, [r1]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
@@ -9337,7 +9337,7 @@ data_02007418: @ 0x02007418
 	arm_func_start func_0200741C
 func_0200741C: @ 0x0200741C
 	push {r4, lr}
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r2, data_02007450
 	mvn r1, #0
 	ldr r3, [r2]
@@ -9345,7 +9345,7 @@ func_0200741C: @ 0x0200741C
 	addlo r1, r3, #1
 	movlo r4, r3
 	strlo r1, [r2]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
@@ -9367,11 +9367,11 @@ func_02007468: @ 0x02007468
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_02007498
 	ldr r4, [r1, #0xc]
 	str r5, [r1, #0xc]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -9391,7 +9391,7 @@ func_0200749C: @ 0x0200749C
 	bx ip
 	.global data_020074B8
 data_020074B8: @ 0x020074B8
-	.word func_020077A8
+	.word OS_WakeupThreadDirect
 
 	arm_func_start func_020074BC
 func_020074BC: @ 0x020074BC
@@ -9404,7 +9404,7 @@ func_020074BC: @ 0x020074BC
 	ldr r0, [r0]
 	ldr r0, [r0]
 	str r0, [sp, #4]
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_02007560
 	mov r2, #0
 	umull r5, r3, r4, r1
@@ -9427,13 +9427,13 @@ func_020074BC: @ 0x020074BC
 	mov r5, #0
 .L_02007534:
 	mov r0, r5
-	bl func_0200785C
+	bl OS_SleepThread
 	ldr r0, [sp, #4]
 	cmp r0, #0
 	bne .L_02007534
 .L_02007548:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #0x34
 	pop {r4, r5, lr}
 	bx lr
@@ -9460,7 +9460,7 @@ func_02007570: @ 0x02007570
 	mov r5, r1
 	ldr r8, [r2, #8]
 	mov r7, #0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r4, r0
 	b .L_0200759C
 .L_02007594:
@@ -9479,7 +9479,7 @@ func_02007570: @ 0x02007570
 	bne .L_020075D4
 .L_020075C0:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -9496,10 +9496,10 @@ func_02007570: @ 0x02007570
 	mov r0, r6
 	str r5, [r6, #0x70]
 	bl func_02007F6C
-	bl func_02007E38
+	bl OS_RescheduleThread
 .L_02007608:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -9549,7 +9549,7 @@ func_020076A0: @ 0x020076A0
 	mov r6, r7
 	mov r5, r7
 	ldr r8, [r0, #4]
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_02007758
 	mov r4, r0
 	ldr r2, [r1, #8]
@@ -9575,7 +9575,7 @@ func_020076A0: @ 0x020076A0
 	bne .L_02007720
 .L_02007710:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 .L_02007720:
@@ -9588,9 +9588,9 @@ func_020076A0: @ 0x020076A0
 	ldr r0, [r6, #0x68]
 	str r0, [r8, #0x68]
 	str r8, [r6, #0x68]
-	bl func_02007E38
+	bl OS_RescheduleThread
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.global data_02007758
@@ -9600,11 +9600,11 @@ data_02007758: @ 0x02007758
 	arm_func_start func_0200775C
 func_0200775C: @ 0x0200775C
 	push {r4, lr}
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r4, r0
-	bl func_02007E38
+	bl OS_RescheduleThread
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, lr}
 	bx lr
 
@@ -9626,18 +9626,18 @@ func_0200777C: @ 0x0200777C
 data_020077A4: @ 0x020077A4
 	.word 0x020CE4B8
 
-	arm_func_start func_020077A8
-func_020077A8: @ 0x020077A8
+	arm_func_start OS_WakeupThreadDirect
+OS_WakeupThreadDirect: @ 0x020077A8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r1, #1
 	mov r4, r0
 	str r1, [r5, #0x64]
-	bl func_02007E38
+	bl OS_RescheduleThread
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -9647,7 +9647,7 @@ func_020077DC: @ 0x020077DC
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
@@ -9672,19 +9672,19 @@ func_020077DC: @ 0x020077DC
 	str r0, [r5, #4]
 	ldr r0, [r5, #4]
 	str r0, [r5]
-	bl func_02007E38
+	bl OS_RescheduleThread
 .L_02007848:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_0200785C
-func_0200785C: @ 0x0200785C
+	arm_func_start OS_SleepThread
+OS_SleepThread: @ 0x0200785C
 	push {r4, r5, r6, lr}
 	mov r6, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_020078AC
 	mov r5, r0
 	ldr r0, [r1]
@@ -9698,9 +9698,9 @@ func_0200785C: @ 0x0200785C
 .L_02007890:
 	mov r0, #0
 	str r0, [r4, #0x64]
-	bl func_02007E38
+	bl OS_RescheduleThread
 	mov r0, r5
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, lr}
 	bx lr
 	.global data_020078AC
@@ -9720,16 +9720,16 @@ func_020078C4: @ 0x020078C4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, [r5, #0x64]
 	mov r4, r0
 	cmp r1, #2
 	beq .L_020078EC
 	add r0, r5, #0x9c
-	bl func_0200785C
+	bl OS_SleepThread
 .L_020078EC:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -9755,7 +9755,7 @@ func_0200792C: @ 0x0200792C
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_020079D0
 	mov r4, r0
 	ldr r0, [r1, #4]
@@ -9786,9 +9786,9 @@ func_0200792C: @ 0x0200792C
 	mov r1, r5
 	bl func_02007570
 	bl func_020073E4
-	bl func_02007E38
+	bl OS_RescheduleThread
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -9822,7 +9822,7 @@ func_02007A0C: @ 0x02007A0C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_02007A90
 	mov r4, r0
 	ldr r0, [r1, #4]
@@ -9849,7 +9849,7 @@ func_02007A0C: @ 0x02007A0C
 	bl func_020077DC
 	bl func_020073E4
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	bl func_0200775C
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -9881,7 +9881,7 @@ func_02007A94: @ 0x02007A94
 	bl func_020077DC
 	bl func_020073E4
 	bl func_0200775C
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r4, lr}
 	bx lr
 	.global data_02007AF0
@@ -9901,7 +9901,7 @@ func_02007AF4: @ 0x02007AF4
 	mov r1, #0
 	str r1, [r3, #0xb4]
 	blx r2
-	bl func_02009914
+	bl OS_DisableInterrupts
 .L_02007B24:
 	bl func_02007A94
 	add sp, sp, #4
@@ -9951,7 +9951,7 @@ data_02007BA4: @ 0x02007BA4
 func_02007BA8: @ 0x02007BA8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r0, data_02007BD0
 	mov r1, #0
 	ldr r0, [r0, #4]
@@ -9970,7 +9970,7 @@ func_02007BD4: @ 0x02007BD4
 	mov r5, r1
 	mov r7, r2
 	mov r6, r3
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r4, r0
 	bl func_02008104
 	ldr r2, [sp, #0x1c]
@@ -10007,7 +10007,7 @@ func_02007BD4: @ 0x02007BD4
 	str r2, [r8, #0x3c]
 	ldr r2, [sp, #0x18]
 	sub r2, r2, #8
-	bl func_0200A520
+	bl MemFill32
 	mov r1, #0
 	str r1, [r8, #0x84]
 	str r1, [r8, #0x88]
@@ -10021,11 +10021,11 @@ func_02007BD4: @ 0x02007BD4
 	add r1, r8, #0xa4
 	str r2, [r8, #0x7c]
 	mov r2, #0xc
-	bl func_0200A520
+	bl MemFill32
 	mov r0, r4
 	mov r1, #0
 	str r1, [r8, #0xb0]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 	.global data_02007CD0
@@ -10158,8 +10158,8 @@ data_02007E30: @ 0x02007E30
 data_02007E34: @ 0x02007E34
 	.word 0x020CE710
 
-	arm_func_start func_02007E38
-func_02007E38: @ 0x02007E38
+	arm_func_start OS_RescheduleThread
+OS_RescheduleThread: @ 0x02007E38
 	push {r4, r5, r6, lr}
 	ldr r0, data_02007F14
 	ldr r0, [r0]

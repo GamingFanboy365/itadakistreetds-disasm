@@ -23,7 +23,7 @@ ov12_func_0224E7A0: @ 0x0224E7A0
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
-	bl func_0200A534
+	bl MemCopy32
 	mov r0, r7
 	mov r2, r4
 	ldr r1, ov12_data_0224E810
@@ -175,12 +175,12 @@ ov12_func_0224E9B0: @ 0x0224E9B0
 	add r1, r4, #0x34
 	mov r0, #0
 	str r3, [r4, #8]
-	bl func_0200A520
+	bl MemFill32
 	add r0, r4, #0x188
 	add r1, r0, #0x400
 	mov r0, #0
 	mov r2, #0x18
-	bl func_0200A520
+	bl MemFill32
 	ldr r1, ov12_data_0224EC84
 	mov r2, #0x1000
 	rsb r2, r2, #0
@@ -1376,7 +1376,7 @@ ov12_func_0224FA9C: @ 0x0224FA9C
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x7c
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	beq .L_0224FAC0
 	mov r1, r4
@@ -1401,7 +1401,7 @@ ov12_func_0224FAD0: @ 0x0224FAD0
 	mov r0, #0
 	mov r2, #0x6c
 	str r3, [r5]
-	bl func_0200A520
+	bl MemFill32
 	ldr r0, ov12_data_0224FB7C
 	ldr r1, ov12_data_0224FB80
 	mov r2, #0x3e
@@ -1496,7 +1496,7 @@ ov12_func_0224FBDC: @ 0x0224FBDC
 	mov r2, #1
 	bl func_0203D860
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 	.global ov12_data_0224FC2C
@@ -1533,7 +1533,7 @@ ov12_func_0224FC64: @ 0x0224FC64
 	blx func_02000F6C
 	ldr r1, ov12_data_0224FCD0
 	add r0, sp, #0
-	bl func_0200A604
+	bl MemCopy36
 	ldr r0, ov12_data_0224FCD4
 	ldr r1, [r0, #0xfc]
 	bic r1, r1, #0xa4
@@ -1567,7 +1567,7 @@ ov12_func_0224FCDC: @ 0x0224FCDC
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x84
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r1, r0
 	beq .L_0224FD00
 	mov r1, r4
@@ -1592,7 +1592,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	mov r0, #0
 	mov r2, #0x74
 	str r3, [r4]
-	bl func_0200A520
+	bl MemFill32
 	ldr r0, ov12_data_0224FDE0
 	ldr r1, ov12_data_0224FDE4
 	mov r2, #0x41
@@ -1707,7 +1707,7 @@ ov12_func_0224FE54: @ 0x0224FE54
 	mov r2, #1
 	bl func_0203D860
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 	.global ov12_data_0224FEB4
@@ -1747,7 +1747,7 @@ ov12_func_0224FEF8: @ 0x0224FEF8
 	blx func_02000F6C
 	ldr r1, ov12_data_0224FF64
 	add r0, sp, #0
-	bl func_0200A604
+	bl MemCopy36
 	ldr r0, ov12_data_0224FF68
 	ldr r1, [r0, #0xfc]
 	bic r1, r1, #0xa4

@@ -23,7 +23,7 @@ ov15_func_0224E7A0: @ 0x0224E7A0
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
-	bl func_0200A534
+	bl MemCopy32
 	mov r0, r7
 	mov r2, r4
 	ldr r1, ov15_data_0224E810
@@ -128,12 +128,12 @@ ov15_func_0224E91C: @ 0x0224E91C
 	mov r0, #0
 	mov r2, #0x610
 	str r3, [r4, #8]
-	bl func_0200A520
+	bl MemFill32
 	add r0, r4, #0x244
 	add r1, r0, #0x400
 	mov r0, #0
 	mov r2, #0x28
-	bl func_0200A520
+	bl MemFill32
 	ldr r1, ov15_data_0224EA6C
 	ldr r2, ov15_data_0224EA70
 	ldr r3, ov15_data_0224EA74

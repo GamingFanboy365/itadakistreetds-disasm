@@ -2,10 +2,10 @@
 	.type func_020022E4, %function
 	.set func_020022F4, 0x020022F4
 	.type func_020022F4, %function
-	.set func_0200A520, 0x0200A520
-	.type func_0200A520, %function
-	.set func_0200A534, 0x0200A534
-	.type func_0200A534, %function
+	.set MemFill32, 0x0200A520
+	.type MemFill32, %function
+	.set MemCopy32, 0x0200A534
+	.type MemCopy32, %function
 	.set func_02031210, 0x02031210
 	.type func_02031210, %function
 	.set func_0203215C, 0x0203215C

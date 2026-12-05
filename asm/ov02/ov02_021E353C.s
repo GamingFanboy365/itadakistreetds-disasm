@@ -235,7 +235,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	ldr r1, ov02_data_021E38F8
 	mov r0, #0
 	mov r2, #0x1e0
-	bl func_0200A520
+	bl MemFill32
 	bl func_020315D0
 	ldr r1, ov02_data_021E38FC
 	mov r2, #0
@@ -281,7 +281,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	mov r3, #0xf
 	bl func_02052910
 	mov r0, #0x54
-	bl func_020323D0
+	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021E38E0
 	mov r1, #0xae000

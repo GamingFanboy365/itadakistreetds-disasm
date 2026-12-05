@@ -462,7 +462,7 @@ func_02028238: @ 0x02028238
 	b .L_0202885C
 .L_02028850:
 	mov r0, r5
-	bl func_02024BA0
+	bl strlen
 	mov r6, r0
 .L_0202885C:
 	add r0, sp, #0x30
@@ -8715,7 +8715,7 @@ func_0202F670: @ 0x0202F670
 	mov r6, r2
 	mla r0, r8, r7, r6
 	mov r5, r3
-	bl func_020323E4
+	bl Mem_AllocRounded2
 	movs sb, r0
 	addeq sp, fp, #0x18
 	moveq r0, #0
@@ -9541,7 +9541,7 @@ func_02030110: @ 0x02030110
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x38
-	bl func_0200A520
+	bl MemFill32
 	ldr r1, [r5, #4]
 	add r2, r5, #4
 	ldr r0, [r2, r1]

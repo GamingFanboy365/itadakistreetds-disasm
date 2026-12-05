@@ -63,10 +63,10 @@ ov23_func_02251154: @ 0x02251154
 	mov r1, #0
 	str r1, [r0]
 	ldr r0, [r0, #4]
-	bl func_02032364
+	bl Mem_Free
 .L_022511D8:
 	mov r0, #0x10000
-	bl func_020322E8
+	bl Mem_Alloc
 	ldr r3, ov23_data_0225142C
 	mov r1, #0x10000
 	mov r2, #0
@@ -77,12 +77,12 @@ ov23_func_02251154: @ 0x02251154
 	mov r0, #3
 	bl func_02033290
 	mov r0, #0xcc
-	bl func_020323D0
+	bl Mem_AllocRounded
 	ldr r2, ov23_data_02251430
 	mov r1, #0
 	str r0, [r2]
 	mov r2, #0xcc
-	bl func_0200A670
+	bl MI_CpuFill8
 	mov r3, #0
 	ldr r0, ov23_data_02251430
 	ldr r2, ov23_data_02251434
@@ -142,7 +142,7 @@ ov23_func_02251154: @ 0x02251154
 	cmp r0, #2
 	bne .L_02251348
 	mov r0, #0x54
-	bl func_020323D0
+	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02251338
 	mov r1, #0xb0000
@@ -162,7 +162,7 @@ ov23_func_02251154: @ 0x02251154
 	cmp r0, #3
 	bne .L_02251388
 	mov r0, #0x54
-	bl func_020323D0
+	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0225137C
 	mov r1, #0xb0000
@@ -183,7 +183,7 @@ ov23_func_02251154: @ 0x02251154
 	cmp r0, #0
 	beq .L_022513F0
 	mov r0, #0x94
-	bl func_020323D0
+	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_022513C4
 	mov r1, #1
@@ -664,7 +664,7 @@ ov23_func_02251974: @ 0x02251974
 	bl func_0203093C
 	ldr r0, ov23_data_02252008
 	mov r1, #0x4000
-	bl func_0200877C
+	bl DC_InvalidateRange
 	ldr r1, ov23_data_02252008
 	mov r0, #3
 	mov r2, #0
@@ -672,7 +672,7 @@ ov23_func_02251974: @ 0x02251974
 	bl func_02009D90
 	ldr r0, ov23_data_0225200C
 	mov r1, #0x4000
-	bl func_0200877C
+	bl DC_InvalidateRange
 	mov r0, #3
 	ldr r1, ov23_data_0225200C
 	mov r2, #0
@@ -2700,7 +2700,7 @@ ov23_func_022533EC: @ 0x022533EC
 .L_0225344C:
 	ldr r0, ov23_data_022534D0
 	mov r1, #0x4000
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r0, ov23_data_022534D0
 	mov r1, #0
 	mov r2, #0x800
@@ -2719,7 +2719,7 @@ ov23_func_022533EC: @ 0x022533EC
 	bl func_0200582C
 	ldr r0, ov23_data_022534E0
 	mov r1, #0x4000
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r0, ov23_data_022534E0
 	mov r1, #0
 	mov r2, #0x600
@@ -2768,7 +2768,7 @@ ov23_func_022534E8: @ 0x022534E8
 	mov r0, r4
 	bl func_020AE7B4
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 .L_0225351C:
 	ldr r0, ov23_data_0225368C
 	ldr r0, [r0]
@@ -2778,7 +2778,7 @@ ov23_func_022534E8: @ 0x022534E8
 	mov r0, r4
 	bl func_020AE44C
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 .L_02253540:
 	ldr r0, ov23_data_0225368C
 	ldr r0, [r0]
@@ -2793,7 +2793,7 @@ ov23_func_022534E8: @ 0x022534E8
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	beq .L_02253588
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, ov23_data_0225368C
 	mov r1, #0
 	ldr r0, [r0]
@@ -2804,7 +2804,7 @@ ov23_func_022534E8: @ 0x022534E8
 	ldr r0, [r0, #0x2c]
 	cmp r0, #0
 	beq .L_022535B0
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, ov23_data_0225368C
 	mov r1, #0
 	ldr r0, [r0]
@@ -2815,7 +2815,7 @@ ov23_func_022534E8: @ 0x022534E8
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
 	beq .L_022535D8
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, ov23_data_0225368C
 	mov r1, #0
 	ldr r0, [r0]
@@ -2826,7 +2826,7 @@ ov23_func_022534E8: @ 0x022534E8
 	ldr r0, [r0, #0x24]
 	cmp r0, #0
 	beq .L_02253600
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, ov23_data_0225368C
 	mov r1, #0
 	ldr r0, [r0]
@@ -2837,7 +2837,7 @@ ov23_func_022534E8: @ 0x022534E8
 	ldr r0, [r0, #0x20]
 	cmp r0, #0
 	beq .L_02253628
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, ov23_data_0225368C
 	mov r1, #0
 	ldr r0, [r0]
@@ -2848,7 +2848,7 @@ ov23_func_022534E8: @ 0x022534E8
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
 	beq .L_02253650
-	bl func_02032364
+	bl Mem_Free
 	ldr r0, ov23_data_0225368C
 	mov r1, #0
 	ldr r0, [r0]
@@ -2856,7 +2856,7 @@ ov23_func_022534E8: @ 0x022534E8
 .L_02253650:
 	ldr r0, ov23_data_0225368C
 	ldr r0, [r0]
-	bl func_020323F8
+	bl Mem_FreeThunk
 	ldr r0, ov23_data_02253698
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2866,7 +2866,7 @@ ov23_func_022534E8: @ 0x022534E8
 	mov r1, #0
 	str r1, [r0]
 	ldr r0, [r0, #4]
-	bl func_02032364
+	bl Mem_Free
 	pop {r4, pc}
 	.global ov23_data_02253688
 ov23_data_02253688: @ 0x02253688
@@ -2916,7 +2916,7 @@ ov23_func_022536E0: @ 0x022536E0
 	mov r6, r1
 	mov r5, r2
 	mov r8, r3
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r4, r0
 	beq .L_02253718
 	mov r0, #0
@@ -2927,7 +2927,7 @@ ov23_func_022536E0: @ 0x022536E0
 	mov r0, r4
 	mov r1, #0
 	mov r2, #0xac
-	bl func_0200A670
+	bl MI_CpuFill8
 	mov r1, r8
 	add r0, r4, #0x24
 	str r7, [r4]
@@ -4886,14 +4886,14 @@ ov23_func_022550E4: @ 0x022550E4
 	mov sb, r1
 	mov r8, r2
 	mov r7, r3
-	bl func_020323D0
+	bl Mem_AllocRounded
 	movs r6, r0
 	movne r0, #0
 	strne r0, [r6, #0x60]
 	mov r0, r6
 	mov r1, #0
 	mov r2, #0x6c
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r1, ov23_data_02255238
 	ldr fp, ov23_data_0225523C
 	ldm r1, {r0, r2, r3}
@@ -5581,7 +5581,7 @@ ov23_func_022559B8: @ 0x022559B8
 	subs r4, r4, #1
 	bpl .L_022559C4
 	mov r0, r5
-	bl func_020323F8
+	bl Mem_FreeThunk
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov23_func_022559E0

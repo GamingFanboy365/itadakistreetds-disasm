@@ -355,12 +355,12 @@ func_01FF83C4: @ 0x01FF83C4
 	ldr r6, [r2]
 	ldr r5, [r1]
 	ldr r4, [r0]
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov fp, r0
 	bl func_0200871C
 	bl func_02008710
 	mov r0, fp
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	bl func_020087E4
 	bl func_020087D8
 	add sb, sb, sl
@@ -437,7 +437,7 @@ func_01FF84E4: @ 0x01FF84E4
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r1, #0xc
 	mul r2, r7, r1
 	add r1, r2, #0xb0
@@ -446,7 +446,7 @@ func_01FF84E4: @ 0x01FF84E4
 	add r1, r1, #0x4000000
 	str r5, [r1, #4]
 	str r4, [r1, #8]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start func_01FF8524
@@ -456,7 +456,7 @@ func_01FF8524: @ 0x01FF8524
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r1, #0xc
 	mul r2, r7, r1
 	add r1, r2, #0xb0
@@ -476,7 +476,7 @@ func_01FF8524: @ 0x01FF8524
 	str r2, [r3, #4]
 	str r1, [r3, #8]
 .L_01FF8584:
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_01FF858C
 data_01FF858C: @ 0x01FF858C

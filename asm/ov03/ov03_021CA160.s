@@ -34,14 +34,14 @@ ov03_func_021CA194: @ 0x021CA194
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	mov r4, r2
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, r6
 	mov r1, r4
-	bl func_02032324
+	bl Mem_AllocAligned
 	mov r4, r0
 	mov r0, r5
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 
@@ -49,15 +49,15 @@ ov03_func_021CA194: @ 0x021CA194
 ov03_func_021CA1C8: @ 0x021CA1C8
 	push {r3, r4, r5, lr}
 	mov r5, r1
-	bl func_02009914
+	bl OS_DisableInterrupts
 	mov r4, r0
 	cmp r5, #0
 	beq .L_021CA1E8
 	mov r0, r5
-	bl func_02032364
+	bl Mem_Free
 .L_021CA1E8:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov03_func_021CA1F4
@@ -66,13 +66,13 @@ ov03_func_021CA1F4: @ 0x021CA1F4
 	bl func_02031DF4
 	mov r0, #0x700
 	mov r1, #0x20
-	bl func_02032324
+	bl Mem_AllocAligned
 	mov r4, r0
 	bl func_02084D94
 	cmp r4, #0
 	beq .L_021CA220
 	mov r0, r4
-	bl func_02032364
+	bl Mem_Free
 .L_021CA220:
 	ldr r0, ov03_data_021CA23C
 	ldr r1, ov03_data_021CA240
@@ -123,7 +123,7 @@ ov03_func_021CA27C: @ 0x021CA27C
 	ldr r1, ov03_data_021CA2FC
 	mov r0, #0x40000
 	ldr r5, [r1]
-	bl func_020322E8
+	bl Mem_Alloc
 	mov r4, r0
 	mov r1, #0
 	mov r2, #0x10
@@ -131,7 +131,7 @@ ov03_func_021CA27C: @ 0x021CA27C
 	cmp r4, #0
 	beq .L_021CA2B0
 	mov r0, r4
-	bl func_02032364
+	bl Mem_Free
 .L_021CA2B0:
 	mov r0, r5
 	bl func_020063B0
@@ -5219,7 +5219,7 @@ ov03_func_021CC918: @ 0x021CC918
 	ldr r0, ov03_data_021CCADC
 	movs r1, #0
 	movs r2, #0x60
-	blx func_0200A670
+	blx MI_CpuFill8
 	ldr r0, [sp, #4]
 	ldr r0, [r0, #0x28]
 	cmp r0, #5
@@ -5258,7 +5258,7 @@ ov03_func_021CC918: @ 0x021CC918
 	ldr r1, ov03_data_021CCAE0
 	ldr r2, [sp, #4]
 	ldr r2, [r2, #0x28]
-	blx func_0200A704
+	blx MI_CpuCopy8
 	blx func_0209F8D4
 	movs r0, #0
 	ldr r1, [sp, #4]
@@ -5670,13 +5670,13 @@ ov03_func_021CCCC8: @ 0x021CCCC8
 	movs r4, #0
 	cmp r4, #0
 	bne .L_021CCCF8
-	blx func_02009914
+	blx OS_DisableInterrupts
 	movs r2, #0
 	ldr r1, ov03_data_021CCD80
 	str r2, [r1]
 	ldr r1, ov03_data_021CCD74
 	str r2, [r1]
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	adds r0, r5, #0
 	add sp, #4
 	pop {r4, r5}
@@ -5717,12 +5717,12 @@ ov03_func_021CCD84: @ 0x021CCD84
 	pop {r3}
 	bx r3
 .L_021CCDAC:
-	blx func_02009914
+	blx OS_DisableInterrupts
 	ldr r1, ov03_data_021CCE60
 	str r5, [r1]
 	ldr r1, ov03_data_021CCE64
 	str r6, [r1]
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	ldr r0, ov03_data_021CCE68
 	ldr r1, ov03_data_021CCE60
 	ldr r1, [r1]
@@ -5878,7 +5878,7 @@ ov03_func_021CCEAC: @ 0x021CCEAC
 	adds r1, r4, #0
 	adds r1, #0xc
 	ldrh r2, [r4, #0xa]
-	blx func_0200A704
+	blx MI_CpuCopy8
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -5897,14 +5897,14 @@ ov03_func_021CCEE0: @ 0x021CCEE0
 	adds r0, #0xc
 	adds r1, r4, #4
 	movs r2, #0x20
-	blx func_0200A504
+	blx MemCopy16
 	ldrh r0, [r5, #0x36]
 	str r0, [r4, #0x24]
 	adds r0, r5, #4
 	adds r1, r4, #0
 	adds r1, #0x30
 	movs r2, #6
-	blx func_0200A504
+	blx MemCopy16
 	movs r2, #0
 	adds r3, r2, #0
 	ldr r1, ov03_data_021CCF7C
@@ -5979,7 +5979,7 @@ ov03_func_021CCF80: @ 0x021CCF80
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r7, r2, #0
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CD054
 	str r5, [r0]
@@ -6029,7 +6029,7 @@ ov03_func_021CCF80: @ 0x021CCF80
 	cmp r0, #0
 	beq .L_021CD000
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6051,7 +6051,7 @@ ov03_func_021CCF80: @ 0x021CCF80
 	cmp r0, #3
 	beq .L_021CD02C
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6062,7 +6062,7 @@ ov03_func_021CCF80: @ 0x021CCF80
 	ldr r0, ov03_data_021CD06C
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6070,7 +6070,7 @@ ov03_func_021CCF80: @ 0x021CCF80
 	bx r3
 .L_021CD042:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6112,7 +6112,7 @@ ov03_func_021CD078: @ 0x021CD078
 	adds r7, r0, #0
 	adds r5, r1, #0
 	adds r6, r2, #0
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CD118
 	str r6, [r0]
@@ -6122,20 +6122,20 @@ ov03_func_021CD078: @ 0x021CD078
 	ldr r1, ov03_data_021CD11C
 	ldr r1, [r1]
 	movs r2, #0x50
-	blx func_0200A704
+	blx MI_CpuCopy8
 	b .L_021CD0AA
 .L_021CD09E:
 	ldr r0, ov03_data_021CD11C
 	ldr r0, [r0]
 	movs r1, #0
 	movs r2, #0x50
-	blx func_0200A670
+	blx MI_CpuFill8
 .L_021CD0AA:
 	adds r0, r7, #0
 	ldr r1, ov03_data_021CD120
 	ldr r1, [r1]
 	movs r2, #0xc0
-	blx func_0200A534
+	blx MemCopy32
 	bl ov03_func_021CD374
 	cmp r0, #1
 	bne .L_021CD0D4
@@ -6143,7 +6143,7 @@ ov03_func_021CD078: @ 0x021CD078
 	ldr r0, ov03_data_021CD124
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6167,7 +6167,7 @@ ov03_func_021CD078: @ 0x021CD078
 	ldr r0, ov03_data_021CD124
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6175,7 +6175,7 @@ ov03_func_021CD078: @ 0x021CD078
 	bx r3
 .L_021CD106:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6198,7 +6198,7 @@ ov03_data_021CD124: @ 0x021CD124
 	thumb_func_start ov03_func_021CD128
 ov03_func_021CD128: @ 0x021CD128
 	push {r4, lr}
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CD18C
 	ldr r0, [r0]
@@ -6208,7 +6208,7 @@ ov03_func_021CD128: @ 0x021CD128
 	cmp r0, #3
 	beq .L_021CD14E
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -6218,7 +6218,7 @@ ov03_func_021CD128: @ 0x021CD128
 	ldr r0, ov03_data_021CD18C
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	pop {r4}
 	pop {r3}
@@ -6231,14 +6231,14 @@ ov03_func_021CD128: @ 0x021CD128
 	ldr r0, ov03_data_021CD18C
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	pop {r4}
 	pop {r3}
 	bx r3
 .L_021CD17E:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -6250,7 +6250,7 @@ ov03_data_021CD18C: @ 0x021CD18C
 	thumb_func_start ov03_func_021CD190
 ov03_func_021CD190: @ 0x021CD190
 	push {r4, lr}
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CD1CC
 	ldr r0, [r0]
@@ -6263,14 +6263,14 @@ ov03_func_021CD190: @ 0x021CD190
 	ldr r0, ov03_data_021CD1CC
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	pop {r4}
 	pop {r3}
 	bx r3
 .L_021CD1BC:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -6283,7 +6283,7 @@ ov03_data_021CD1CC: @ 0x021CD1CC
 	thumb_func_start ov03_func_021CD1D0
 ov03_func_021CD1D0: @ 0x021CD1D0
 	push {r4, lr}
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CD210
 	ldr r0, [r0]
@@ -6299,14 +6299,14 @@ ov03_func_021CD1D0: @ 0x021CD1D0
 	ldr r0, ov03_data_021CD210
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	pop {r4}
 	pop {r3}
 	bx r3
 .L_021CD202:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -6323,7 +6323,7 @@ ov03_func_021CD214: @ 0x021CD214
 	adds r4, r1, #0
 	adds r6, r2, #0
 	str r3, [sp]
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r7, r0, #0
 	ldr r1, ov03_data_021CD308
 	ldr r0, [sp]
@@ -6348,7 +6348,7 @@ ov03_func_021CD214: @ 0x021CD214
 	ldr r0, ov03_data_021CD30C
 	movs r1, #0xff
 	movs r2, #6
-	blx func_0200A670
+	blx MI_CpuFill8
 	ldr r1, ov03_data_021CD314
 	ldr r0, ov03_data_021CD310
 	str r1, [r0]
@@ -6392,7 +6392,7 @@ ov03_func_021CD214: @ 0x021CD214
 	ldr r0, ov03_data_021CD318
 	movs r1, #0xff
 	movs r2, #0x20
-	blx func_0200A670
+	blx MI_CpuFill8
 	ldr r1, ov03_data_021CD320
 	ldr r0, ov03_data_021CD31C
 	str r1, [r0]
@@ -6414,7 +6414,7 @@ ov03_func_021CD214: @ 0x021CD214
 	ldr r0, ov03_data_021CD324
 	str r1, [r0]
 	adds r0, r7, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6428,7 +6428,7 @@ ov03_func_021CD214: @ 0x021CD214
 	ldr r0, ov03_data_021CD324
 	str r1, [r0]
 	adds r0, r7, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6436,7 +6436,7 @@ ov03_func_021CD214: @ 0x021CD214
 	bx r3
 .L_021CD2F8:
 	adds r0, r7, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6490,7 +6490,7 @@ ov03_func_021CD328: @ 0x021CD328
 	blx func_0209F754
 	adds r1, r5, #0
 	movs r2, #0xc0
-	blx func_0200A534
+	blx MemCopy32
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
 	adds r5, #0xc0
 	cmp r4, r6
@@ -6916,7 +6916,7 @@ ov03_func_021CD818: @ 0x021CD818
 	ldr r4, ov03_data_021CD8C0
 .L_021CD852:
 	adds r0, r4, #0
-	blx func_020077A8
+	blx OS_WakeupThreadDirect
 	adds r0, r4, #0
 	blx func_020078C4
 	adds r0, r4, #0
@@ -7100,7 +7100,7 @@ ov03_func_021CD8D0: @ 0x021CD8D0
 	stm r5!, {r0, r1}
 	bl ov03_func_021CD7A4
 	ldr r0, ov03_data_021CD9E8
-	blx func_020077A8
+	blx OS_WakeupThreadDirect
 	movs r0, #1
 	ldr r1, ov03_data_021CDA00
 	str r0, [r1]
@@ -7272,7 +7272,7 @@ ov03_data_021CDAB8: @ 0x021CDAB8
 ov03_func_021CDABC: @ 0x021CDABC
 	push {lr}
 	sub sp, #4
-	blx func_02009220
+	blx OS_GetTick
 	lsrs r2, r0, #0x1a
 	lsls r1, r1, #6
 	orrs r1, r2
@@ -12942,7 +12942,7 @@ ov03_func_021D0790: @ 0x021D0790
 	beq .L_021D0842
 .L_021D0800:
 	add r0, sp, #0x30
-	blx func_02024BA0
+	blx strlen
 	adds r2, r0, #0
 	add r0, sp, #0x30
 	adds r1, r4, #4
@@ -13023,7 +13023,7 @@ ov03_func_021D0790: @ 0x021D0790
 	ldr r0, [sp, #0x14]
 	strb r0, [r7, r1]
 	ldr r0, ov03_data_021D0960
-	blx func_02024BA0
+	blx strlen
 	adds r2, r0, #0
 	adds r0, r7, #0
 	ldr r1, ov03_data_021D0960
@@ -13064,14 +13064,14 @@ ov03_func_021D0790: @ 0x021D0790
 	ldr r0, [sp, #0x2c]
 	strb r0, [r4, r1]
 	adds r0, r4, #0
-	blx func_02024BA0
+	blx strlen
 	adds r6, r0, #0
 	adds r0, r7, #0
-	blx func_02024BA0
+	blx strlen
 	cmp r6, r0
 	bne .L_021D0924
 	adds r0, r7, #0
-	blx func_02024BA0
+	blx strlen
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r7, #0
@@ -13589,7 +13589,7 @@ ov03_data_021D0C8C: @ 0x021D0C8C
 	thumb_func_start ov03_func_021D0C90
 ov03_func_021D0C90: @ 0x021D0C90
 	push {r4, lr}
-	blx func_02009914
+	blx OS_DisableInterrupts
 	ldr r3, ov03_data_021D0CC4
 	ldr r1, [r3]
 	ldr r2, ov03_data_021D0CC8
@@ -13609,7 +13609,7 @@ ov03_func_021D0C90: @ 0x021D0C90
 	movs r1, #0
 	str r1, [r3]
 .L_021D0CB8:
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	adds r0, r4, #0
 	pop {r4}
 	pop {r3}
@@ -13628,7 +13628,7 @@ ov03_data_021D0CCC: @ 0x021D0CCC
 ov03_func_021D0CD0: @ 0x021D0CD0
 	push {lr}
 	sub sp, #4
-	blx func_02009914
+	blx OS_DisableInterrupts
 	movs r3, #0
 	ldr r1, ov03_data_021D0CF8
 	str r3, [r1]
@@ -13641,7 +13641,7 @@ ov03_func_021D0CD0: @ 0x021D0CD0
 	.inst.n 0x1C5B @ adds r3, r3, #1 (imm3 form)
 	cmp r3, #4
 	blt .L_021D0CE6
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -13725,7 +13725,7 @@ ov03_func_021D0D78: @ 0x021D0D78
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r7, r2, #0
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021D0E4C
 	str r5, [r0]
@@ -13775,7 +13775,7 @@ ov03_func_021D0D78: @ 0x021D0D78
 	cmp r0, #0
 	beq .L_021D0DF8
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -13797,7 +13797,7 @@ ov03_func_021D0D78: @ 0x021D0D78
 	cmp r0, #3
 	beq .L_021D0E24
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -13808,7 +13808,7 @@ ov03_func_021D0D78: @ 0x021D0D78
 	ldr r0, ov03_data_021D0E64
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -13816,7 +13816,7 @@ ov03_func_021D0D78: @ 0x021D0D78
 	bx r3
 .L_021D0E3A:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -13858,7 +13858,7 @@ ov03_func_021D0E70: @ 0x021D0E70
 	adds r7, r0, #0
 	adds r5, r1, #0
 	adds r6, r2, #0
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021D0F10
 	str r6, [r0]
@@ -13868,20 +13868,20 @@ ov03_func_021D0E70: @ 0x021D0E70
 	ldr r1, ov03_data_021D0F14
 	ldr r1, [r1]
 	movs r2, #0x60
-	blx func_0200A704
+	blx MI_CpuCopy8
 	b .L_021D0EA2
 .L_021D0E96:
 	ldr r0, ov03_data_021D0F14
 	ldr r0, [r0]
 	movs r1, #0
 	movs r2, #0x60
-	blx func_0200A670
+	blx MI_CpuFill8
 .L_021D0EA2:
 	adds r0, r7, #0
 	ldr r1, ov03_data_021D0F18
 	ldr r1, [r1]
 	movs r2, #0xc0
-	blx func_0200A534
+	blx MemCopy32
 	bl ov03_func_021D1120
 	cmp r0, #1
 	bne .L_021D0ECC
@@ -13889,7 +13889,7 @@ ov03_func_021D0E70: @ 0x021D0E70
 	ldr r0, ov03_data_021D0F1C
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -13913,7 +13913,7 @@ ov03_func_021D0E70: @ 0x021D0E70
 	ldr r0, ov03_data_021D0F1C
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -13921,7 +13921,7 @@ ov03_func_021D0E70: @ 0x021D0E70
 	bx r3
 .L_021D0EFE:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -13944,7 +13944,7 @@ ov03_data_021D0F1C: @ 0x021D0F1C
 	thumb_func_start ov03_func_021D0F20
 ov03_func_021D0F20: @ 0x021D0F20
 	push {r4, lr}
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021D0F84
 	ldr r0, [r0]
@@ -13954,7 +13954,7 @@ ov03_func_021D0F20: @ 0x021D0F20
 	cmp r0, #3
 	beq .L_021D0F46
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -13964,7 +13964,7 @@ ov03_func_021D0F20: @ 0x021D0F20
 	ldr r0, ov03_data_021D0F84
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	pop {r4}
 	pop {r3}
@@ -13977,14 +13977,14 @@ ov03_func_021D0F20: @ 0x021D0F20
 	ldr r0, ov03_data_021D0F84
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	pop {r4}
 	pop {r3}
 	bx r3
 .L_021D0F76:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -13996,7 +13996,7 @@ ov03_data_021D0F84: @ 0x021D0F84
 	thumb_func_start ov03_func_021D0F88
 ov03_func_021D0F88: @ 0x021D0F88
 	push {r4, lr}
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, ov03_data_021D0FC4
 	ldr r0, [r0]
@@ -14009,14 +14009,14 @@ ov03_func_021D0F88: @ 0x021D0F88
 	ldr r0, ov03_data_021D0FC4
 	str r1, [r0]
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	pop {r4}
 	pop {r3}
 	bx r3
 .L_021D0FB4:
 	adds r0, r4, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -14034,7 +14034,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 	adds r4, r1, #0
 	adds r6, r2, #0
 	str r3, [sp]
-	blx func_02009914
+	blx OS_DisableInterrupts
 	adds r7, r0, #0
 	ldr r1, ov03_data_021D10B4
 	ldr r0, [sp]
@@ -14057,7 +14057,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 .L_021D0FFC:
 	movs r1, #0xff
 	movs r2, #6
-	blx func_0200A670
+	blx MI_CpuFill8
 	ldr r1, ov03_data_021D10C0
 	ldr r0, ov03_data_021D10BC
 	str r1, [r0]
@@ -14099,7 +14099,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 	ldr r0, ov03_data_021D10C4
 	movs r1, #0xff
 	movs r2, #0x20
-	blx func_0200A670
+	blx MI_CpuFill8
 	ldr r1, ov03_data_021D10CC
 	ldr r0, ov03_data_021D10C8
 	str r1, [r0]
@@ -14120,7 +14120,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 	ldr r0, ov03_data_021D10D0
 	str r1, [r0]
 	adds r0, r7, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -14134,7 +14134,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 	ldr r0, ov03_data_021D10D0
 	str r1, [r0]
 	adds r0, r7, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -14142,7 +14142,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 	bx r3
 .L_021D10A4:
 	adds r0, r7, #0
-	blx func_02009928
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -14196,7 +14196,7 @@ ov03_func_021D10D4: @ 0x021D10D4
 	blx func_0209F754
 	adds r1, r5, #0
 	movs r2, #0xc0
-	blx func_0200A534
+	blx MemCopy32
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
 	adds r5, #0xc0
 	cmp r4, r6

@@ -3816,7 +3816,7 @@ ov00_func_0220D44C: @ 0x0220D44C
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x7c
-	bl func_0200A520
+	bl MemFill32
 	mov r0, r4
 	pop {r4, pc}
 
@@ -3885,23 +3885,23 @@ ov00_func_0220D500: @ 0x0220D500
 	mov r4, r0
 	add r0, sp, #8
 	str r1, [sp, #4]
-	bl func_0200D4B0
+	bl FS_InitFile
 	add r0, sp, #8
 	mov r1, r5
-	bl func_0200D790
+	bl FS_OpenFile
 	add r0, sp, #8
 	mov r1, r4
 	mov r2, #1
-	bl func_0200D93C
+	bl FS_SeekFile
 	add r0, sp, #8
 	add r1, sp, #0
 	mov r2, #1
-	bl func_0200D92C
+	bl FS_ReadFile
 	ldr r1, ov00_data_0220D584
 	ldrb r4, [sp]
 	add r0, sp, #8
 	str r1, [sp, #4]
-	bl func_0200D7D8
+	bl FS_CloseFile
 	mov r0, r4
 	add sp, sp, #0x50
 	pop {r3, r4, r5, pc}
@@ -4636,21 +4636,21 @@ ov00_func_0220DF3C: @ 0x0220DF3C
 	movge r2, #3
 	ldr r4, [r1, r2, lsl #2]
 	add r0, sp, #0
-	bl func_0200D4B0
+	bl FS_InitFile
 	add r0, sp, #0
 	mov r1, r4
-	bl func_0200D790
+	bl FS_OpenFile
 	lsl r1, r5, #1
 	add r0, sp, #0
 	add r1, r1, #4
 	mov r2, #1
-	bl func_0200D93C
+	bl FS_SeekFile
 	ldr r1, ov00_data_0220DFB8
 	add r0, sp, #0
 	mov r2, #2
-	bl func_0200D92C
+	bl FS_ReadFile
 	add r0, sp, #0
-	bl func_0200D7D8
+	bl FS_CloseFile
 	ldr r0, ov00_data_0220DFBC
 	ldrh r0, [r0]
 	add sp, sp, #0x48

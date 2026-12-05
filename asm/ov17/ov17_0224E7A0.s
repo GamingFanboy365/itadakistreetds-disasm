@@ -23,7 +23,7 @@ ov17_func_0224E7A0: @ 0x0224E7A0
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
-	bl func_0200A534
+	bl MemCopy32
 	mov r0, r6
 	mov r1, #1
 	bl func_02037C14
@@ -46,11 +46,11 @@ ov17_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #0
 	mov r2, #0x128
 	str r3, [r4, #8]
-	bl func_0200A520
+	bl MemFill32
 	add r1, r4, #0x15c
 	mov r0, #0
 	mov r2, #0x18
-	bl func_0200A520
+	bl MemFill32
 	ldr r3, ov17_data_0224E97C
 	mov r0, #1
 	mov r1, #0
@@ -252,7 +252,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	bl func_02000E88
 	ldr r1, ov17_data_0224EBE4
 	add r0, sp, #0x14
-	bl func_0200A604
+	bl MemCopy36
 	ldr r1, ov17_data_0224EBE8
 	add r0, r4, #0x14
 	ldr r2, [r1, #0xfc]

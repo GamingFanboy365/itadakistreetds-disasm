@@ -16,7 +16,7 @@ ov03_func_021D21A0: @ 0x021D21A0
 	bl ov03_func_021EC49C
 	ldr r1, [sp]
 	mov r4, r0
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r2, [sp]
 	mov r0, r4
 	mov r1, #0
@@ -236,7 +236,7 @@ ov03_func_021D2478: @ 0x021D2478
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, #0xc0
-	bl func_020087B4
+	bl DC_FlushRange
 	ldr r0, ov03_data_021D24B4
 	mov r1, #0
 	ldr r0, [r0]
@@ -4881,7 +4881,7 @@ ov03_func_021D5E04: @ 0x021D5E04
 	add r1, sp, #4
 	strb r3, [sp]
 	strh r2, [sp, #2]
-	bl func_0200A704
+	bl MI_CpuCopy8
 	ldr r0, ov03_data_021D5F00
 	mov r2, #3
 	ldr r1, [r0]
@@ -4923,7 +4923,7 @@ ov03_func_021D5E04: @ 0x021D5E04
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	ldmeq sp!, {pc}
-	bl func_02009D6C
+	bl OS_Terminate
 	add sp, sp, #0x104
 	ldm sp!, {pc}
 	.global ov03_data_021D5F00
@@ -5365,12 +5365,12 @@ ov03_func_021D63B4: @ 0x021D63B4
 	bl func_02009358
 	cmp r0, #0
 	bne .L_021D63F0
-	bl func_02009D6C
+	bl OS_Terminate
 .L_021D63F0:
 	bl func_0200978C
 	cmp r0, #0
 	bne .L_021D6400
-	bl func_02009D6C
+	bl OS_Terminate
 .L_021D6400:
 	mov r0, #0
 	bl func_02002FB0
@@ -5737,7 +5737,7 @@ ov03_func_021D6704: @ 0x021D6704
 	bl ov03_func_021EBC4C
 	mov r1, r4
 	mov r2, #0x16
-	bl func_0200A504
+	bl MemCopy16
 	ldr r0, ov03_data_021D69A8
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
@@ -5963,7 +5963,7 @@ ov03_func_021D6A68: @ 0x021D6A68
 	bl ov03_func_021EC100
 	cmp r0, #0
 	bne .L_021D6B14
-	bl func_02009D6C
+	bl OS_Terminate
 .L_021D6B14:
 	mov r0, #0
 	ldr r1, ov03_data_021D6B50
@@ -6028,7 +6028,7 @@ ov03_func_021D6B88: @ 0x021D6B88
 	blx ov03_func_021CD7C0
 	cmp r0, #1
 	beq .L_021D6BA4
-	bl func_02009D6C
+	bl OS_Terminate
 .L_021D6BA4:
 	add r0, sp, #0
 	bl ov03_func_021E6AB4
@@ -6079,7 +6079,7 @@ ov03_func_021D6BB4: @ 0x021D6BB4
 	blx ov03_func_021CD7C0
 	cmp r0, #1
 	beq .L_021D6C2C
-	bl func_02009D6C
+	bl OS_Terminate
 .L_021D6C2C:
 	ldr r0, [sp, #0x20]
 	cmp r0, #0
@@ -6111,7 +6111,7 @@ ov03_func_021D6C70: @ 0x021D6C70
 	blx ov03_func_021CD818
 	cmp r0, #1
 	beq .L_021D6C88
-	bl func_02009D6C
+	bl OS_Terminate
 .L_021D6C88:
 	ldr r0, ov03_data_021D6C98
 	bl ov03_func_021EE0BC
@@ -6141,7 +6141,7 @@ ov03_func_021D6C9C: @ 0x021D6C9C
 	blx ov03_func_021CD8D0
 	cmp r0, #1
 	beq .L_021D6CE8
-	bl func_02009D6C
+	bl OS_Terminate
 .L_021D6CE8:
 	mov r0, #0xa
 	bl func_020074BC
@@ -8572,7 +8572,7 @@ ov03_func_021D889C: @ 0x021D889C
 	mov r0, r8
 	mov r1, r7
 	mov r2, r4
-	bl func_0200A704
+	bl MI_CpuCopy8
 	add r6, r6, #1
 	cmp r6, #2
 	add r8, r8, #0x20
@@ -8581,7 +8581,7 @@ ov03_func_021D889C: @ 0x021D889C
 .L_021D8990:
 	mov r0, r5
 	mov r1, #0x200
-	bl func_020087B4
+	bl DC_FlushRange
 	mov r0, r5
 	mov r1, #0
 	mov r2, #0x200
@@ -10665,7 +10665,7 @@ ov03_func_021DA11C: @ 0x021DA11C
 	add r0, r5, #2
 	add r1, sp, #0x10
 	lsl r2, r2, #1
-	bl func_0200A504
+	bl MemCopy16
 	ldr r0, ov03_data_021DA1F8
 	mov lr, #2
 	ldrh r2, [r0, #2]

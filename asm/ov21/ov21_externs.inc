@@ -36,18 +36,18 @@
 	.type func_0200582C, %function
 	.set func_0200588C, 0x0200588C
 	.type func_0200588C, %function
-	.set func_0200877C, 0x0200877C
-	.type func_0200877C, %function
-	.set func_020087B4, 0x020087B4
-	.type func_020087B4, %function
+	.set DC_InvalidateRange, 0x0200877C
+	.type DC_InvalidateRange, %function
+	.set DC_FlushRange, 0x020087B4
+	.type DC_FlushRange, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
 	.set func_0200A4EC, 0x0200A4EC
 	.type func_0200A4EC, %function
-	.set func_0200A504, 0x0200A504
-	.type func_0200A504, %function
-	.set func_0200A670, 0x0200A670
-	.type func_0200A670, %function
+	.set MemCopy16, 0x0200A504
+	.type MemCopy16, %function
+	.set MI_CpuFill8, 0x0200A670
+	.type MI_CpuFill8, %function
 	.set func_0202C618, 0x0202C618
 	.type func_0202C618, %function
 	.set func_0202D02C, 0x0202D02C
@@ -112,14 +112,14 @@
 	.type func_0203215C, %function
 	.set func_02032200, 0x02032200
 	.type func_02032200, %function
-	.set func_020322E8, 0x020322E8
-	.type func_020322E8, %function
-	.set func_02032364, 0x02032364
-	.type func_02032364, %function
-	.set func_020323D0, 0x020323D0
-	.type func_020323D0, %function
-	.set func_020323F8, 0x020323F8
-	.type func_020323F8, %function
+	.set Mem_Alloc, 0x020322E8
+	.type Mem_Alloc, %function
+	.set Mem_Free, 0x02032364
+	.type Mem_Free, %function
+	.set Mem_AllocRounded, 0x020323D0
+	.type Mem_AllocRounded, %function
+	.set Mem_FreeThunk, 0x020323F8
+	.type Mem_FreeThunk, %function
 	.set func_020325BC, 0x020325BC
 	.type func_020325BC, %function
 	.set func_020326B4, 0x020326B4

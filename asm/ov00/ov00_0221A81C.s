@@ -1397,7 +1397,7 @@ ov00_func_0221B9D8: @ 0x0221B9D8
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L_0221BA08
-	bl func_020323F8
+	bl Mem_FreeThunk
 	ldr r0, ov00_data_0221BA1C
 	mov r1, #0
 	str r1, [r0, #4]
@@ -1423,7 +1423,7 @@ ov00_func_0221BA20: @ 0x0221BA20
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L_0221BA50
-	bl func_020323F8
+	bl Mem_FreeThunk
 	ldr r0, ov00_data_0221BA6C
 	mov r1, #0
 	str r1, [r0, #4]
@@ -1431,7 +1431,7 @@ ov00_func_0221BA20: @ 0x0221BA20
 	mov r0, r4
 	bl ov00_func_022178D0
 	mov r0, r4
-	bl func_020323F8
+	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_0221BA68
@@ -1456,7 +1456,7 @@ ov00_func_0221BA70: @ 0x0221BA70
 	cmp r0, #0
 	bne .L_0221BABC
 	ldr r0, ov00_data_0221BB30
-	bl func_020323D0
+	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0221BAB4
 	bl ov00_func_02216768
@@ -3510,10 +3510,10 @@ ov00_func_0221D644: @ 0x0221D644
 	add r1, r4, #0xaa0
 	mov r0, #0
 	mov r2, #0xcc
-	bl func_0200A520
+	bl MemFill32
 	mov r0, #0x1000
 	mvn r1, #3
-	bl func_02032324
+	bl Mem_AllocAligned
 	str r0, [r4, #0xb68]
 	mov r0, #1
 	str r0, [r4, #0xb60]
@@ -3533,7 +3533,7 @@ ov00_func_0221D644: @ 0x0221D644
 	mov r1, #0x100
 	bl ext_arm_02007624
 	add r0, r4, #0xaa0
-	bl func_020077A8
+	bl OS_WakeupThreadDirect
 	ldr r0, ov00_data_0221D6D8
 	bl func_0204F660
 	mov r0, #1
@@ -3599,7 +3599,7 @@ ov00_func_0221D774: @ 0x0221D774
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xb68]
-	bl func_02032364
+	bl Mem_Free
 	mov r1, #0
 	str r1, [r4, #0xb68]
 	ldr r0, ov00_data_0221D79C
@@ -6078,11 +6078,11 @@ ov00_func_0221F73C: @ 0x0221F73C
 	add r1, r0, #0x800
 	mov r0, #0
 	mov r2, #0xcc
-	bl func_0200A520
+	bl MemFill32
 	str r5, [r4, #0xbb8]
 	mov r0, #0x1000
 	mvn r1, #3
-	bl func_02032324
+	bl Mem_AllocAligned
 	str r0, [r4, #0xa9c]
 	mov r1, #0x1000
 	add r0, r4, #0x1d4
@@ -6108,7 +6108,7 @@ ov00_func_0221F73C: @ 0x0221F73C
 	str r0, [r4, #0xb6c]
 	add r0, r4, #0x1d4
 	add r0, r0, #0x800
-	bl func_020077A8
+	bl OS_WakeupThreadDirect
 	ldr r0, ov00_data_0221F80C
 	bl func_0204F660
 	add sp, sp, #8
@@ -6149,7 +6149,7 @@ ov00_func_0221F834: @ 0x0221F834
 	ldr r0, [r4, #0xa9c]
 	cmp r0, #0
 	beq .L_0221F860
-	bl func_02032364
+	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0xa9c]
 .L_0221F860:

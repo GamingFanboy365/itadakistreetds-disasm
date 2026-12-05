@@ -1756,7 +1756,7 @@ ov03_func_021DB66C: @ 0x021DB66C
 	mov r1, #0
 	mov r2, #0x22
 	addle r5, r5, #6
-	bl func_0200A670
+	bl MI_CpuFill8
 	cmp r6, #0x10
 	movle ip, r6
 	movgt ip, #0x10
@@ -1794,7 +1794,7 @@ ov03_func_021DB66C: @ 0x021DB66C
 	add r0, sp, #0xc
 	mov r1, #0
 	mov r2, #0x22
-	bl func_0200A670
+	bl MI_CpuFill8
 	sub r6, r6, #0x10
 	cmp r6, #0
 	mov r3, #0
@@ -4575,7 +4575,7 @@ ov03_func_021DD9E4: @ 0x021DD9E4
 .L_021DDA28:
 	add r1, sp, #0
 	mov r2, #3
-	bl func_0200A704
+	bl MI_CpuCopy8
 	mov r3, #0
 	add r2, sp, #0
 	strb r3, [sp, #3]
@@ -4658,7 +4658,7 @@ ov03_func_021DDA80: @ 0x021DDA80
 	ldrb r3, [r0, #0x14]
 	add r0, r0, #8
 	mla r0, r3, r2, r0
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, ov03_data_021DDDB8
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x14]
@@ -5073,7 +5073,7 @@ ov03_func_021DDFD8: @ 0x021DDFD8
 	add r0, r4, #8
 	mov r1, #0
 	mov r2, #0xc
-	bl func_0200A670
+	bl MI_CpuFill8
 	ldr r0, ov03_data_021DE140
 	mov r1, #0
 	ldr r0, [r0]
@@ -6988,7 +6988,7 @@ ov03_func_021DF818: @ 0x021DF818
 	add r0, sp, #0xc
 	mov r1, #0
 	mov r2, #0x22
-	bl func_0200A670
+	bl MI_CpuFill8
 	mov r0, r6
 	mov r1, #0x20
 	bl ov03_func_021EEEAC
@@ -7036,7 +7036,7 @@ ov03_func_021DF818: @ 0x021DF818
 	add r0, sp, #0xc
 	mov r1, #0
 	mov r2, #0x22
-	bl func_0200A670
+	bl MI_CpuFill8
 	sub ip, r5, #0x10
 	cmp ip, #0
 	mov r5, #0
@@ -7406,7 +7406,7 @@ ov03_func_021DFC80: @ 0x021DFC80
 	addeq r0, r4, r4, lsr #31
 	asreq r4, r0, #1
 	add r0, sp, #0
-	bl func_0200A670
+	bl MI_CpuFill8
 	add r0, sp, #0
 	mov r2, r4
 	mov r1, #0x2a
@@ -7682,15 +7682,15 @@ ov03_func_021DFEE0: @ 0x021DFEE0
 	add r0, r4, #0xc0
 	mov r1, #0
 	mov r2, #4
-	bl func_0200A670
+	bl MI_CpuFill8
 	add r0, r4, #0xc4
 	mov r1, #0
 	mov r2, #4
-	bl func_0200A670
+	bl MI_CpuFill8
 	add r0, r4, #0xf0
 	mov r1, #0
 	mov r2, #4
-	bl func_0200A670
+	bl MI_CpuFill8
 	mov r0, #0
 	strb r0, [r4, #0xd0]
 .L_021E0114:
@@ -7700,7 +7700,7 @@ ov03_func_021DFEE0: @ 0x021DFEE0
 	add r0, r4, #0xc8
 	mov r1, #0
 	mov r2, #8
-	bl func_0200A670
+	bl MI_CpuFill8
 .L_021E0130:
 	mov r0, #2
 	mov r1, #0

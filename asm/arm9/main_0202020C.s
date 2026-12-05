@@ -16,7 +16,7 @@ func_0202020C: @ 0x0202020C
 	strh r1, [r0]
 	pop {r3, pc}
 .L_0202022C:
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r3, pc}
 	.global data_02020234
 data_02020234: @ 0x02020234
@@ -47,7 +47,7 @@ func_02020238: @ 0x02020238
 	str r1, [r0, #0xc]
 	pop {r3, pc}
 .L_02020288:
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r3, pc}
 	.global data_02020290
 data_02020290: @ 0x02020290
@@ -58,7 +58,7 @@ func_02020294: @ 0x02020294
 	push {r3, lr}
 	mov r0, #2
 	bl func_0201FECC
-	bl func_02009D6C
+	bl OS_Terminate
 	pop {r3, pc}
 
 	arm_func_start func_020202A8
@@ -76,7 +76,7 @@ func_020202BC: @ 0x020202BC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r1, data_02020338
 	mov r4, r0
 	ldr r0, [r1]
@@ -99,10 +99,10 @@ func_020202BC: @ 0x020202BC
 	mov r2, r5
 	bl func_02007BD4
 	mov r0, r5
-	bl func_020077A8
+	bl OS_WakeupThreadDirect
 .L_02020328:
 	mov r0, r4
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 	.global data_02020338
@@ -126,7 +126,7 @@ func_02020348: @ 0x02020348
 	bx ip
 	.global data_02020358
 data_02020358: @ 0x02020358
-	.word func_0200A670
+	.word MI_CpuFill8
 
 	arm_func_start func_0202035C
 func_0202035C: @ 0x0202035C
@@ -143,15 +143,15 @@ func_0202035C: @ 0x0202035C
 	mov r0, r6
 	mov r1, r5
 	mov r2, fp
-	bl func_0200A670
-	bl func_02009914
+	bl MI_CpuFill8
+	bl OS_DisableInterrupts
 	ldr r1, [r8, #0xc0]
 	mov r7, r0
 	cmp r1, #0
 	bne .L_020203B8
 .L_020203A4:
 	mov r0, r4
-	bl func_0200785C
+	bl OS_SleepThread
 	ldr r0, [r8, #0xc0]
 	cmp r0, #0
 	beq .L_020203A4
@@ -165,7 +165,7 @@ func_0202035C: @ 0x0202035C
 	ldr r1, [lr]
 	mov r0, r7
 	str r1, [ip]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	ldr r1, [sp]
 	cmp r1, #0
 	beq .L_020203F8
@@ -173,7 +173,7 @@ func_0202035C: @ 0x0202035C
 	blx r1
 	str r0, [sp, #8]
 .L_020203F8:
-	bl func_02009914
+	bl OS_DisableInterrupts
 	ldr r2, [sp, #4]
 	ldr r1, data_02020448
 	mov r7, r0
@@ -189,7 +189,7 @@ func_0202035C: @ 0x0202035C
 	beq .L_0202043C
 	mov r0, r7
 	str sb, [r8, #0xc0]
-	bl func_02009928
+	bl OS_RestoreInterrupts
 	b .L_02020380
 .L_0202043C:
 	bl func_02007BA8
@@ -467,7 +467,7 @@ func_02020750: @ 0x02020750
 	add r1, sp, #0
 	add r0, r4, #0x50
 	mov r2, #8
-	bl func_0200A704
+	bl MI_CpuCopy8
 	add r0, sp, #0
 	mov r1, #8
 	bl func_02008798
@@ -733,8 +733,8 @@ func_02020A98: @ 0x02020A98
 	rsblt r0, r0, #0
 	bx lr
 
-	arm_func_start func_02020AA4
-func_02020AA4: @ 0x02020AA4
+	arm_func_start AssertionFailed
+AssertionFailed: @ 0x02020AA4
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -1153,7 +1153,7 @@ func_0202102C: @ 0x0202102C
 	mov r8, r0
 	mov r0, r7
 	mov r6, r2
-	bl func_02024BA0
+	bl strlen
 	mov r5, r0
 	cmp r8, #0
 	mov r4, #0
@@ -3208,7 +3208,7 @@ func_02022B14: @ 0x02022B14
 	cmp r0, #0
 	bne .L_02022B98
 	mov r0, fp
-	bl func_02024BA0
+	bl strlen
 	movs r2, r0
 	add sl, sl, r2
 	beq .L_0202331C
@@ -3611,7 +3611,7 @@ func_02022B14: @ 0x02022B14
 	b .L_020231CC
 .L_020230B0:
 	mov r0, r7
-	bl func_02024BA0
+	bl strlen
 	mov r6, r0
 	b .L_020231CC
 .L_020230C0:
@@ -3684,7 +3684,7 @@ func_02022B14: @ 0x02022B14
 	b .L_020231CC
 .L_02023180:
 	ldr r0, [sp, #0xc]
-	bl func_02024BA0
+	bl strlen
 	movs r4, r0
 	beq .L_020231B8
 	ldr r1, [sp, #0xc]
@@ -5739,8 +5739,8 @@ data_02024B98: @ 0x02024B98
 data_02024B9C: @ 0x02024B9C
 	.word 0x020D2F64
 
-	arm_func_start func_02024BA0
-func_02024BA0: @ 0x02024BA0
+	arm_func_start strlen
+strlen: @ 0x02024BA0
 	mvn r2, #0
 .L_02024BA4:
 	ldrsb r1, [r0], #1
@@ -9870,11 +9870,11 @@ func_02027BEC: @ 0x02027BEC
 	strbeq r0, [r8, #-1]!
 .L_020281D0:
 	mov r0, r8
-	bl func_02024BA0
+	bl strlen
 	sub r1, sb, r0, lsl #1
 	mov r0, r8
 	sub r4, r1, #2
-	bl func_02024BA0
+	bl strlen
 	mov r2, r0
 	mov r0, r4
 	mov r1, r8

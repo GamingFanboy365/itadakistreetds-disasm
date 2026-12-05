@@ -584,7 +584,7 @@ func_020711A4: @ 0x020711A4
 	ldr r1, data_02071940
 	ldr r3, data_02071944
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_0207128C:
 	add r2, sp, #8
 	mov r0, sl
@@ -1308,7 +1308,7 @@ func_02071BC0: @ 0x02071BC0
 	ldr r1, data_02071C68
 	mov r2, #0
 	mov r3, #0xb7
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02071C18:
 	mov r0, r7
 	mov r1, r6
@@ -1540,7 +1540,7 @@ func_02071E38: @ 0x02071E38
 	ldr r1, data_02071ED8
 	ldr r3, data_02071EDC
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02071EBC:
 	cmp r4, #0
 	strne r4, [r5, #0x1c]
@@ -1656,7 +1656,7 @@ func_02071FCC: @ 0x02071FCC
 	ldr r1, data_02072070
 	mov r2, #0
 	mov r3, #0xb6
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072018:
 	ldr r0, [r4, #4]
 	mov r1, #2
@@ -1752,7 +1752,7 @@ func_0207212C: @ 0x0207212C
 	ldr r1, data_02072454
 	mov r2, #0
 	mov r3, #0x22
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072158:
 	ldr r0, [r7]
 	cmp r0, #0
@@ -1761,7 +1761,7 @@ func_0207212C: @ 0x0207212C
 	ldr r1, data_02072454
 	mov r2, #0
 	mov r3, #0x23
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072178:
 	cmp r6, #0
 	bne .L_02072194
@@ -1769,7 +1769,7 @@ func_0207212C: @ 0x0207212C
 	ldr r1, data_02072454
 	mov r2, #0
 	mov r3, #0x24
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072194:
 	ldr r1, [r6, #0xc]
 	ldr r0, [r6, #0x10]
@@ -1960,7 +1960,7 @@ func_0207212C: @ 0x0207212C
 	ldr r1, data_02072454
 	mov r2, #0
 	mov r3, #0x6b
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072444:
 	mov r0, #0
 	add sp, sp, #0x14
@@ -2000,7 +2000,7 @@ func_0207246C: @ 0x0207246C
 	ldr r1, data_02072544
 	ldr r3, data_02072548
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_0207249C:
 	mvn r0, #0
 	cmp r5, #0
@@ -2008,7 +2008,7 @@ func_0207246C: @ 0x0207246C
 	cmp r4, r0
 	bne .L_020724BC
 	mov r0, r5
-	bl func_02024BA0
+	bl strlen
 	mov r4, r0
 .L_020724BC:
 	ldr r1, data_02072550
@@ -2076,7 +2076,7 @@ func_02072554: @ 0x02072554
 	ldr r1, data_020725C8
 	ldr r3, data_020725CC
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072590:
 	ldr r1, data_020725D0
 	str r6, [sp]
@@ -2117,7 +2117,7 @@ func_020725D4: @ 0x020725D4
 	ldr r1, data_02072748
 	mov r2, #0
 	mov r3, #0x340
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072604:
 	cmp r5, #0
 	bne .L_02072620
@@ -2125,10 +2125,10 @@ func_020725D4: @ 0x020725D4
 	ldr r1, data_02072748
 	ldr r3, data_02072750
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072620:
 	mov r0, r5
-	bl func_02024BA0
+	bl strlen
 	add r1, sp, #0
 	mov r2, #0
 	str r2, [r1]
@@ -2554,7 +2554,7 @@ func_02072BB4: @ 0x02072BB4
 	ldr r1, data_02072CB4
 	ldr r3, data_02072CB8
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072BDC:
 	ldr r1, [r6, #0x434]
 	cmp r1, r4
@@ -2571,7 +2571,7 @@ func_02072BB4: @ 0x02072BB4
 	ldr r1, data_02072CB4
 	ldr r3, data_02072CC0
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 	ldr r1, data_02072CC4
 	mov r0, r5
 	bl func_020766B8
@@ -2676,7 +2676,7 @@ func_02072D28: @ 0x02072D28
 	ldr r1, data_02072DC4
 	ldr r3, data_02072DC8
 	mov r2, r4
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02072D58:
 	ldr r0, [r5]
 	cmp r0, #0x69
@@ -2984,7 +2984,7 @@ func_02073124: @ 0x02073124
 	ldr r1, data_02073344
 	mov r2, #0
 	mov r3, #0xc1
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02073158:
 	add r1, sp, #0xc
 	ldr r0, data_02073348
@@ -3063,7 +3063,7 @@ func_02073124: @ 0x02073124
 	add r2, r4, r2
 	bl func_02023550
 	add r0, sp, #0x81
-	bl func_02024BA0
+	bl strlen
 	mov r1, r0
 	add r0, sp, #0x81
 	add r2, sp, #0x60
@@ -3350,7 +3350,7 @@ func_02073370: @ 0x02073370
 	ldr r1, data_020736D0
 	mov r2, #0
 	mov r3, #0x9f
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02073648:
 	ldr r0, [r6, #0x30]
 	cmp r0, #0
@@ -3614,7 +3614,7 @@ func_0207390C: @ 0x0207390C
 	ldr r1, data_020739F0
 	ldr r3, data_020739F4
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02073944:
 	cmp r4, #0
 	addle sp, sp, #0x20
@@ -3902,7 +3902,7 @@ func_02073C5C: @ 0x02073C5C
 	ldr r3, data_02073DB4
 	mov r0, fp
 	mov r2, r5
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02073D04:
 	str r7, [r8, r6, lsl #2]
 	ldr r0, [r7, #4]
@@ -4392,7 +4392,7 @@ func_02073DB8: @ 0x02073DB8
 	ldr r1, data_02074D0C
 	ldr r3, data_02074D10
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_0207441C:
 	ldr r2, data_02074D14
 	mov r0, sl
@@ -5923,7 +5923,7 @@ data_02074D58: @ 0x02074D58
 	ldr r1, data_02074D0C
 	ldr r2, [sp, #0x84]
 	ldr r3, data_02075A50
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02075950:
 	str r8, [r7, #4]
 	ldr r6, [sp, #0x88]
@@ -5963,7 +5963,7 @@ data_02074D58: @ 0x02074D58
 	ldr r1, data_02074D0C
 	ldr r3, data_02075A54
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020759E0:
 	mov r0, #1
 	str r0, [sb, #0x140]
@@ -6358,7 +6358,7 @@ func_02075D9C: @ 0x02075D9C
 	ldr r0, data_02075F98
 	ldr r1, data_02075F9C
 	mov r3, #0x59
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02075EF4:
 	ldr r0, data_02075FA0
 	add r1, sp, #0
@@ -6627,7 +6627,7 @@ func_02076214: @ 0x02076214
 	ldr r1, data_020763C4
 	ldr r3, data_020763C8
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02076244:
 	cmp r5, #0
 	bne .L_02076260
@@ -6635,7 +6635,7 @@ func_02076214: @ 0x02076214
 	ldr r1, data_020763C4
 	ldr r3, data_020763D0
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02076260:
 	cmp r4, #0
 	bne .L_0207627C
@@ -6643,7 +6643,7 @@ func_02076214: @ 0x02076214
 	ldr r1, data_020763C4
 	ldr r3, data_020763D8
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_0207627C:
 	ldr r1, [r6]
 	ldrsb r0, [r7, r1]
@@ -6850,7 +6850,7 @@ func_020764D8: @ 0x020764D8
 	ldr r1, data_020765C4
 	ldr r3, data_020765C8
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02076504:
 	cmp r8, #0
 	bne .L_02076520
@@ -6858,7 +6858,7 @@ func_020764D8: @ 0x020764D8
 	ldr r1, data_020765C4
 	ldr r3, data_020765D0
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02076520:
 	cmp r4, #0
 	bne .L_0207653C
@@ -6866,7 +6866,7 @@ func_020764D8: @ 0x020764D8
 	ldr r1, data_020765C4
 	ldr r3, data_020765D8
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_0207653C:
 	cmp r7, #0
 	bgt .L_02076558
@@ -6874,7 +6874,7 @@ func_020764D8: @ 0x020764D8
 	ldr r1, data_020765C4
 	mov r2, #0
 	mov r3, #0x110
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02076558:
 	ldrsb r6, [r8]
 	mov r0, r5
@@ -6884,7 +6884,7 @@ func_020764D8: @ 0x020764D8
 	moveq r0, #0
 	popeq {r4, r5, r6, r7, r8, pc}
 	mov r0, r8
-	bl func_02024BA0
+	bl strlen
 	add r3, r5, r0
 	sub r0, r7, #1
 	mov r2, #0
@@ -7015,7 +7015,7 @@ func_020766C4: @ 0x020766C4
 	ldr r1, data_0207672C
 	mov r2, #0
 	mov r3, #0x2f
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020766EC:
 	cmp r5, #0
 	bne .L_02076708
@@ -7023,7 +7023,7 @@ func_020766C4: @ 0x020766C4
 	ldr r1, data_0207672C
 	mov r2, #0
 	mov r3, #0x30
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02076708:
 	mov r0, r6
 	mov r1, r5
@@ -7689,7 +7689,7 @@ func_02076ED0: @ 0x02076ED0
 	moveq r0, #0
 	popeq {r4, pc}
 	add r0, sp, #0
-	bl func_02024BA0
+	bl strlen
 	ldr r1, data_02076F94
 	ldr r2, data_02076F9C
 	ldr r1, [r1]
@@ -7940,7 +7940,7 @@ func_0207722C: @ 0x0207722C
 	mov r5, r0
 	ldr r0, data_02077354
 	mov r4, r1
-	bl func_02024BA0
+	bl strlen
 	mov r8, r0
 	mov r0, r4
 	bl func_020774A4
@@ -8039,7 +8039,7 @@ func_02077364: @ 0x02077364
 	ldr r1, data_02077498
 	mov r2, #0
 	mov r3, #0x2b
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077388:
 	bl func_0209A198
 	bl func_02023714
@@ -8192,7 +8192,7 @@ func_02077550: @ 0x02077550
 	ldr r1, data_020775E4
 	mov r2, #0
 	mov r3, #0x4f
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077590:
 	ldr r0, [r6, #8]
 	sub r0, r0, r5
@@ -8202,7 +8202,7 @@ func_02077550: @ 0x02077550
 	ldr r1, data_020775E4
 	mov r2, #0
 	mov r3, #0x50
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020775B4:
 	ldr r0, [r6]
 	ldr r1, [r6, #8]
@@ -8238,7 +8238,7 @@ func_020775EC: @ 0x020775EC
 	cmp r4, r0
 	bne .L_02077620
 	mov r0, r5
-	bl func_02024BA0
+	bl strlen
 	mov r4, r0
 .L_02077620:
 	ldr r1, [r6, #8]
@@ -8250,7 +8250,7 @@ func_020775EC: @ 0x020775EC
 	ldr r1, data_02077674
 	mov r2, #0
 	mov r3, #0x40
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077648:
 	ldr r3, [r6]
 	ldr r0, [r6, #8]
@@ -8284,7 +8284,7 @@ func_02077678: @ 0x02077678
 	ldr r1, data_020776E8
 	mov r2, #0
 	mov r3, #0x2e
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020776B0:
 	ldr r2, [r5, #8]
 	asr r1, r4, #8
@@ -8320,7 +8320,7 @@ func_020776EC: @ 0x020776EC
 	ldr r1, data_02077740
 	mov r2, #0
 	mov r3, #0x23
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077720:
 	ldr r1, [r5, #8]
 	add r0, r1, #1
@@ -8375,7 +8375,7 @@ func_0207778C: @ 0x0207778C
 	ldr r0, data_02077878
 	ldr r1, data_0207787C
 	ldr r3, data_02077880
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020777C4:
 	cmp r8, #0
 	addeq sp, sp, #8
@@ -8448,7 +8448,7 @@ func_02077884: @ 0x02077884
 	ldr r1, data_020779A8
 	mov r2, #0
 	mov r3, #0x160
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020778B4:
 	cmp r7, #0
 	addeq sp, sp, #0xc
@@ -8533,7 +8533,7 @@ func_020779AC: @ 0x020779AC
 	ldr r1, data_02077AB4
 	ldr r3, data_02077AB8
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020779DC:
 	cmp r7, #0
 	addeq sp, sp, #4
@@ -8614,7 +8614,7 @@ func_02077ABC: @ 0x02077ABC
 	ldr r1, data_02077BC4
 	ldr r3, data_02077BC8
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077AEC:
 	cmp r7, #0
 	addeq sp, sp, #4
@@ -8693,7 +8693,7 @@ func_02077BCC: @ 0x02077BCC
 	ldr r1, data_02077C9C
 	mov r2, #0
 	mov r3, #0xd9
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077BF4:
 	cmp r4, #0
 	addeq sp, sp, #4
@@ -8755,7 +8755,7 @@ func_02077CA0: @ 0x02077CA0
 	ldr r1, data_02077D70
 	mov r2, #0
 	mov r3, #0xba
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077CC8:
 	cmp r4, #0
 	addeq sp, sp, #4
@@ -8819,7 +8819,7 @@ func_02077D74: @ 0x02077D74
 	ldr r1, data_02077E6C
 	mov r2, #0
 	mov r3, #0x94
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077DA4:
 	cmp r7, #0
 	addeq sp, sp, #4
@@ -8893,7 +8893,7 @@ func_02077E70: @ 0x02077E70
 	ldr r1, data_02077F6C
 	mov r2, #0
 	mov r3, #0x69
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077EA0:
 	cmp r7, #0
 	addeq sp, sp, #4
@@ -8971,7 +8971,7 @@ func_02077F70: @ 0x02077F70
 	ldr r1, data_02078098
 	mov r2, #0
 	mov r3, #0x3d
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02077FA8:
 	cmp r7, #0
 	beq .L_02077FB8
@@ -9053,7 +9053,7 @@ func_0207809C: @ 0x0207809C
 	ldr r1, data_02078130
 	mov r2, #0
 	mov r3, #0x1b
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020780BC:
 	cmp r4, #0
 	moveq r0, #1
@@ -9513,7 +9513,7 @@ func_020786AC: @ 0x020786AC
 	ldr r1, data_020786D8
 	ldr r3, data_020786DC
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_020786CC:
 	ldr r0, [r4, #0x40]
 	pop {r4, pc}
@@ -9538,7 +9538,7 @@ func_020786E0: @ 0x020786E0
 	ldr r1, data_02078718
 	ldr r3, data_0207871C
 	mov r2, #0
-	bl func_02020AA4
+	bl AssertionFailed
 .L_02078708:
 	str r4, [r5, #0x40]
 	add sp, sp, #4
