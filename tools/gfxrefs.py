@@ -190,6 +190,160 @@ def callers(mods=None):
                     res.setdefault(c.group(1), set()).add((m, name))
     return {k: sorted(v) for k, v in res.items()}
 
+# palette copiers (src, byte offset, size) -> palette RAM region + offset;
+# a CPU copy for small sizes, DMA otherwise (asm/arm9/main_02000000.s)
+PLTT_COPY = {'func_02005334': 0x05000000, 'func_020053E0': 0x05000200,
+             'func_02005388': 0x05000400, 'func_02005438': 0x05000600}
+
+def _base_reg_const(body, i, reg, words, fr):
+    a = msgrefs.trace(body, i, reg, words, fr)
+    return a[1] if a and a[0] == 'const' else None
+
+def heap_fields(mods=None, found=None):
+    """{address: path}: a global field that receives the heap copy of a
+    constant-path file (buf = func_020325BC(path); str r0, [base, #off])."""
+    found = found if found is not None else refs(mods)
+    at = {(r[0], r[1], r[2]): r[5] for r in found if r[3] == HEAP_LOAD and r[4] == 0}
+    out = {}
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                path = at.get((m, name, i))
+                if not path:
+                    continue
+                for j in range(i + 1, min(i + 6, len(body))):
+                    mm = re.match(r'str\s+r0, \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$', body[j])
+                    if mm:
+                        b = _base_reg_const(body, j, mm.group(1), words, fr)
+                        if b is not None:
+                            out.setdefault(b + int(mm.group(2) or '0', 0), set()).add(path)
+                        break
+                    if body[j] == 'LABEL' or re.match(r'(bl|blx|b|bx)\b', body[j]) or msgrefs.writes(body[j], 'r0'):
+                        break
+    return {a: p.pop() for a, p in out.items() if len(p) == 1}   # one file per field only
+
+def heap_palette_copies(mods=None, found=None):
+    """[(module, fn, index, dest, path, size|None)] for palette copies whose
+    source is a global field holding a heap-loaded file (heap_fields)."""
+    fields = heap_fields(mods, found)
+    out = []
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                c = re.match(r'(?:bl|blx)\s+(\w+)$', ins)
+                if not c or c.group(1) not in PLTT_COPY:
+                    continue
+                off = msgrefs.argval(body, i, 1, words, fr)
+                if not (off and off[0] == 'const'):
+                    continue
+                size = msgrefs.argval(body, i, 2, words, fr)
+                src = None
+                j = i - 1
+                while j >= 0 and body[j] != 'LABEL':
+                    q = body[j]
+                    mm = re.match(r'ldr\s+r0, \[(\w+)(?:, #(0x[0-9a-f]+|\d+))?\]$', q)
+                    mm2 = re.match(r'ldm(?:ia)?\s+(\w+), \{r0[,}]', q)
+                    if mm or mm2:
+                        reg = (mm or mm2).group(1)
+                        b = _base_reg_const(body, j, reg, words, fr)
+                        if b is not None:
+                            src = fields.get(b + (int(mm.group(2) or '0', 0) if mm else 0))
+                        break
+                    if re.match(r'(bl|blx|b|bx)\b', q) or msgrefs.writes(q, 'r0'):
+                        break
+                    j -= 1
+                if src:
+                    out.append((m, name, i, PLTT_COPY[c.group(1)] + off[1], src,
+                                size[1] if size and size[0] == 'const' else None))
+    return out
+
+def _arg_values(m, name, body, i, k, words, fr, callmap):
+    """Constant values argument k can have at body[i] (through callers)."""
+    a = msgrefs.argval(body, i, k, words, fr)
+    if a and a[0] == 'const':
+        return [a[1]]
+    if a and a[0] == 'arg' and callmap is not None:
+        vals = [v for _, _, v in args_at_callers(name, a[1], callmap)]
+        if vals and all(v is not None for v in vals):
+            return sorted({v[1] for v in vals})
+    return None
+
+def runtime_writes(mods=None, callmap=None):
+    """[(module, fn, region, first entry, count, why)] for palette RAM the
+    code rewrites at run time through shared routines:
+      func_02051A10(win, bg, tile, slot, ...)  message window: colours 0-3
+          of BG slot `slot` (func_02051CBC copies the 4-colour text scheme
+          there), main engine for bg 0-3, sub for 4-7
+      func_02052910(state, icl, mode, first, slot, count, main)  palette
+          animation: `count` OBJ colours from slot*16+first, main OBJ if
+          main != 0 else sub OBJ (func_02042E0C task)
+    Calls whose arguments are not constant are skipped."""
+    callmap = callmap if callmap is not None else callers(mods)
+    out = []
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                c = re.match(r'(?:bl|blx)\s+(func_02051A10|func_02052910)$', ins)
+                if not c:
+                    continue
+                if c.group(1) == 'func_02051A10':
+                    bgs = _arg_values(m, name, body, i, 1, words, fr, callmap)
+                    slots = _arg_values(m, name, body, i, 3, words, fr, callmap)
+                    for bg in bgs or []:
+                        for sl in slots or []:
+                            if 0 <= bg <= 7 and 0 <= sl <= 15:
+                                out.append((m, name, 'bg_main' if bg < 4 else 'bg_sub', sl * 16, 4,
+                                            'message window (func_02051A10)'))
+                else:
+                    first = _arg_values(m, name, body, i, 3, words, fr, callmap)
+                    slots = _arg_values(m, name, body, i, 4, words, fr, callmap)
+                    count = _arg_values(m, name, body, i, 5, words, fr, callmap)
+                    main = _arg_values(m, name, body, i, 6, words, fr, callmap)
+                    for f0 in first or []:
+                        for sl in slots or []:
+                            for n in count or []:
+                                for mn in main or []:
+                                    out.append((m, name, 'obj_main' if mn else 'obj_sub', sl * 16 + f0, n,
+                                                'palette animation (func_02052910)'))
+    return out
+
+KNCE_LOAD = 'func_02030494'    # knce path -> heap copy
+VRAM_NEED = 'func_02030254'    # (knce, engine) -> OBJ VRAM bytes its cells need
+
+def embedded_reserves(mods=None, found=None):
+    """[(module, fn, knce path, engine arg)] where a .knce loaded from a
+    constant path goes straight into func_02030254(knce, engine), which
+    sizes its OBJ VRAM on that engine (r0 untouched since the load).
+    engine arg is ('const', v), ('arg', k) or None."""
+    found = found if found is not None else refs(mods)
+    at = {(r[0], r[1], r[2]): r[5] for r in found if r[3] == KNCE_LOAD and r[4] == 0}
+    out = []
+    for m in mods or all_modules():
+        words, funcs = parsed(m)
+        for name, body in funcs:
+            fr = msgrefs.frame(body)
+            for i, ins in enumerate(body):
+                if not re.match(r'(?:bl|blx)\s+%s$' % VRAM_NEED, ins):
+                    continue
+                j = i - 1
+                while j >= 0 and body[j] != 'LABEL':
+                    p = body[j]
+                    if re.match(r'(?:bl|blx)\s+%s$' % KNCE_LOAD, p):
+                        path = at.get((m, name, j))
+                        if path:
+                            out.append((m, name, path, msgrefs.argval(body, i, 1, words, fr)))
+                        break
+                    if re.match(r'(bl|blx|b|bx)\b', p) or msgrefs.writes(p, 'r0'):
+                        break
+                    j -= 1
+    return out
+
 # ---- sprites whose path is built at run time -------------------------------
 
 KNCH_LOAD = 'func_02030534'   # (knch path, engine 1=main/2=sub, vram offset, ctx)

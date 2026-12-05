@@ -189,9 +189,38 @@ class CodeTrace:
         self.byfn = collections.defaultdict(list)
         for r in self.refs:
             self.byfn[(r[0], r[1])].append(r)
-        self.pal = {fn: self._palram(rs) for fn, rs in self.byfn.items()}
-        self.ext = self._extram(gfxrefs.ext_loads(found=self.refs))
+        # palette copies from heap buffers kept in global fields (the board)
+        self.heap = collections.defaultdict(list)
+        for m, c, i, dest, p, size in gfxrefs.heap_palette_copies(found=self.refs):
+            self.heap[(m, c)].append((i, dest, p, 0, size))
+        fns = set(self.byfn) | set(self.heap)
+        self.pal = {fn: self._palram(self.byfn.get(fn, []), self.heap.get(fn, [])) for fn in fns}
         self.callers = gfxrefs.callers()
+        self._runtime_colours(gfxrefs.runtime_writes(callmap=self.callers))
+        self.ext = self._extram(gfxrefs.ext_loads(found=self.refs))
+
+    def _runtime_colours(self, traced):
+        """Palette entries the code rewrites at run time become unknown in
+        every function of that module: the traced shared writers
+        (gfxrefs.runtime_writes) and config/asset_rules.txt runtime-colours.
+        Module-wide is coarser than the scene, so it can only make output
+        unverified, never colour it wrongly."""
+        marks = [(m, region, first, n) for m, _, region, first, n, _ in traced]
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        p = os.path.join(root, 'config', 'asset_rules.txt')
+        for line in open(p, encoding='utf-8') if os.path.exists(p) else []:
+            f = line.split('#')[0].split()
+            if len(f) != 5 or f[0] != 'runtime-colours':
+                continue
+            s0, s1 = (int(x) for x in f[3].split('-'))
+            c0, c1 = (int(x) for x in f[4].split('-'))
+            for slot in range(s0, s1 + 1):
+                marks.append((f[1], f[2], slot * 16 + c0, c1 - c0 + 1))
+        for mod, region, first, n in marks:
+            for fn, pr in self.pal.items():
+                if fn[0] == mod and pr and pr.get(region):
+                    for e in range(first, min(first + n, 256)):
+                        pr[region][e] = None
 
     def path(self, p):
         return os.path.join(self.src, p.lstrip('/'))
@@ -200,18 +229,23 @@ class CodeTrace:
     def const(a):
         return a[1] if a and a[0] == 'const' else None
 
-    def _palram(self, rs):
+    def _palram(self, rs, extra=()):
+        """Palette RAM after a function's loads, in code order. rs: gfxrefs
+        refs of the function; extra: (index, dest, path, offset, size|None)."""
         ram, mask, loads = bytearray(0x800), bytearray(0x800), []
-        for m, c, i, callee, k, p, args in sorted(rs, key=lambda r: r[2]):
+        items = list(extra)
+        for m, c, i, callee, k, p, args in rs:
             spec = self.LOADERS.get(callee)
             if not spec or k != spec[0]:
                 continue
             d = self.const(args[spec[1]])
-            if d is None or not 0x05000000 <= d < 0x05000800:
-                continue
             off = 0 if spec[2] is None else self.const(args[spec[2]])
             size = None if spec[3] is None else self.const(args[spec[3]])
             if off is None or (spec[3] is not None and size is None):
+                continue
+            items.append((i, d, p, off, size))
+        for i, d, p, off, size in sorted(items, key=lambda t: t[0]):
+            if d is None or not 0x05000000 <= d < 0x05000800:
                 continue
             try:
                 data = open(self.path(p), 'rb').read()
@@ -319,6 +353,15 @@ class CodeTrace:
                     if v is not None and v[1] in (1, 2):
                         res[p].append(((cm, cc), 'obj_main' if v[1] == 1 else 'obj_sub',
                                        'constant path, engine %d from caller %s' % (v[1], cc)))
+        # embedded-tile sprites: VRAM sized on an engine right after loading
+        for m, c, p, a in gfxrefs.embedded_reserves(found=self.refs):
+            if a and a[0] == 'const' and a[1] in (1, 2):
+                res[p].append(((m, c), 'obj_main' if a[1] == 1 else 'obj_sub', 'embedded tiles sized on engine %d' % a[1]))
+            elif a and a[0] == 'arg':
+                for cm, cc, v in gfxrefs.args_at_callers(c, a[1], self.callers):
+                    if v is not None and v[1] in (1, 2):
+                        res[p].append(((cm, cc), 'obj_main' if v[1] == 1 else 'obj_sub',
+                                       'embedded tiles sized on engine %d from caller %s' % (v[1], cc)))
         known = {'/' + p.lstrip('/').lower() for p in res}
         for m, c, e, p, how in gfxrefs.dyn_obj_loads():
             if p.lower() not in known:
@@ -572,18 +615,22 @@ def write_sprite(od, cells, anims, tiles, unit, pal):
     return miss
 
 def load_rules(root):
-    rules = {}
+    """config/asset_rules.txt -> (anim-palette rules, obj-scene rules)."""
+    rules, scenes = {}, collections.defaultdict(list)
     p = os.path.join(root, 'config', 'asset_rules.txt')
     for line in open(p, encoding='utf-8') if os.path.exists(p) else []:
         f = line.split('#')[0].split()
         if len(f) == 5 and f[0] == 'anim-palette':
             lo, hi = (int(x) for x in f[4].split('-'))
             rules[f[1]] = (f[2], int(f[3], 0), range(lo, hi + 1))
-    return rules
+        elif len(f) == 4 and f[0] == 'obj-scene' and f[3] in ('main', 'sub'):
+            mod, fn = f[2].split(':')
+            scenes[f[1].lower()].append(((mod, fn), 'obj_' + f[3], 'rule obj-scene (config/asset_rules.txt)'))
+    return rules, scenes
 
 def do_obj(src, out, man, trace):
     uses = trace.obj_uses()
-    rules = load_rules(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    rules, scenes = load_rules(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     for path in sorted(glob.glob(os.path.join(src, '**', '*.knce'), recursive=True)):
         rel = os.path.relpath(path, src)
         d = open(path, 'rb').read()
@@ -596,6 +643,10 @@ def do_obj(src, out, man, trace):
         if tiles is None:
             man.add('skip', rel, '%d cells, no tile data (no .knch, none embedded)' % len(cells))
             continue
+        # where the tiles go: a .knch is keyed by its own path; embedded tiles
+        # by the .knce (see CodeTrace.obj_uses), plus obj-scene rules
+        key = ('/' + rel if tsrc == 'embedded' else '/' + rel[:-1] + 'h').lower()
+        my_uses = uses.get(key, []) + scenes.get(('/' + rel).lower(), [])
         unit = 32 if tsrc == 'embedded' else tile_unit(cells, len(tiles))
         uev = unit_evidence(path, cells, len(tiles), unit, tsrc == 'embedded')
         info = '%d cells, %d anims; tiles=%s unit=%d (%s)' % (len(cells), len(anims), tsrc, unit,
@@ -612,7 +663,7 @@ def do_obj(src, out, man, trace):
                     pal = (pal + [None] * 16)[:16] + [None] * 240
                 else:
                     got = None
-                    for fn, region, _ in uses.get(('/' + rel[:-1] + 'h').lower(), []):
+                    for fn, region, _ in my_uses:
                         got = got or trace.palette_for(fn, region, '/' + rel)
                     pal = got[0] if got else [None] * 256
                 pal = (pal + [None] * 16)[:16] + [None] * 240
@@ -628,7 +679,7 @@ def do_obj(src, out, man, trace):
             continue
         # 1. palette RAM of the function that loads this sprite's tiles
         best = None
-        for fn, region, how in uses.get(('/' + rel[:-1] + 'h').lower(), []):
+        for fn, region, how in my_uses:
             got = trace.palette_for(fn, region, '/' + rel)
             if got is None:
                 continue
@@ -663,7 +714,7 @@ def do_obj(src, out, man, trace):
         eight = any(a0 & 0x2000 for c in cells for a0, _, _ in c)
         pal = read_palette(open(lp, 'rb').read()) if lp else (GREY256 if eight else GREY16 * 16)
         write_sprite(os.path.join(out, 'unverified', 'obj', os.path.splitext(rel)[0]), cells, anims, tiles, unit, pal)
-        why = 'tiles loaded by traced code, but no palette load beside it' if uses.get(('/' + rel[:-1] + 'h').lower()) \
+        why = 'tiles loaded by traced code, but no palette load beside it' if my_uses \
             else 'not loaded through a constant path in the code'
         man.add('guess', rel, '%s; palette=%s (file names only; %s)' % (
             info, os.path.basename(lp) if lp else 'none (grey)', why))
