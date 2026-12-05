@@ -129,3 +129,21 @@ obj-palette /casino/v64_casi_logo.knce  1 /casino/casi_logo.icl 0,0x20
 obj-palette /casino/v64_casi_logo2.knce 1 /casino/casi_logo.icl 0,0x20
 obj-palette /casino/v64_casi_logo3.knce 1 /casino/casi_logo.icl 0,0x20
 obj-palette /casino/v64_casi_logo4.knce 1 /casino/casi_logo.icl 0,0x20
+
+# bg-scene <map.isc> <tiles.icg> <module:scene function> <main|sub> <BGn>
+# The map is shown on that BG with that scene's palette RAM and BGxCNT
+# (found as for traced loads). A printf-style map path names every file it
+# can produce; {} in the tile path stands for the map's own path minus .isc.
+#
+# Ending pictures (ov02). ov02_func_021E1950 (the ending set-up) calls
+# func_020315D0 (every VRAM bank disabled, palette RAM cleared), then
+# ov02_func_021E1A94 sets main BG1CNT = (BG1CNT & 0x43) | 0x784 (256 colours,
+# char base 1, screen base 7, 256x256), loads end_u_256.icl to 0x05000000 and
+# calls ov02_func_021E1FE0(0). ov02_func_021E1FE0(i) builds
+# "/Other_scene/ending/end_u_" + names[i] (the 14 names at 0x021E4C08:
+# m04 m09 m10 m01 m08 m07 m05 d01 d10 d07 d02 d09 d08 d03), loads the .icg
+# to G2_GetBG1CharPtr and the .isc to the heap. The ending state machine
+# (ov02_func_021DFD6C) calls it for the next picture; only its last state
+# switches BG1 to 16 colours ((BG1CNT & 0x43) | 0x704) and loads
+# end_u_logo.icl/.icg/.isc instead.
+bg-scene /Other_scene/ending/end_u_%c%02d.isc {}.icg ov02:ov02_func_021E1A94 main BG1

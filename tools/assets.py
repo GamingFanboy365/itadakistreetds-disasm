@@ -132,7 +132,7 @@ def screen_blocks(entries, w, h):
         out[(by * 32 + y) * w + bx * 32 + x] = e
     return out
 
-def draw_map(entries, w, h, tiles, pal, bpp):
+def draw_map(entries, w, h, tiles, pal, bpp, ext8=False):
     img = Image.new('RGBA', (w * 8, h * 8), (0, 0, 0, 0))
     px = img.load()
     tsz = 32 if bpp == 4 else 64
@@ -144,7 +144,7 @@ def draw_map(entries, w, h, tiles, pal, bpp):
             for x in range(8):
                 v = pix[y * 8 + x]
                 if v:
-                    c = colour(pal, (p * 16 + v) if bpp == 4 else v)
+                    c = colour(pal, (p * 16 + v) if bpp == 4 else (p * 256 + v) if ext8 else v)
                     px[ox + (7 - x if hf else x), oy + (7 - y if vf else y)] = c + (255,)
     return img
 
@@ -198,14 +198,100 @@ class CodeTrace:
         self.callers = gfxrefs.callers()
         self._runtime_colours(gfxrefs.runtime_writes(callmap=self.callers))
         self.ext = self._extram(gfxrefs.ext_loads(found=self.refs))
+        # BGxCNT values that set the colour mode and size bits
+        self.cnt = collections.defaultdict(set)
+        for m, c, i, eng, bg, km, v in gfxrefs.bg_controls():
+            if km & 0xE080 == 0xE080:
+                self.cnt[((m, c), eng, bg)].add(v & 0xE0BC)
+        # modules that ever map a VRAM bank as a BG extended palette
+        self.bg_ext_mods = {m for f in ('GX_SetBankForBGExtPltt', 'GX_SetBankForSubBGExtPltt')
+                            for m, _ in self.callers.get(f, ())}
+        self.callees = collections.defaultdict(set)     # callee -> {callers}
+        for callee, cs in self.callers.items():
+            for c in cs:
+                self.callees[callee].add(c)
+
+    BANKS_OFF = ('func_020315D0', 'func_0203159C')   # all VRAM banks disabled
+
+    def bgcnt(self, fn, eng, bg):
+        """(BGxCNT value, note) the scene fn sets for that BG (its own write,
+        else the one value all its callers that write it agree on), or None."""
+        v = self.cnt.get((fn, eng, bg))
+        if v:
+            return (v.copy().pop(), '%s:%s' % fn) if len(v) == 1 else None
+        up = [c for c in self.callers.get(fn[1], ()) if self.cnt.get((c, eng, bg))]
+        vals = set().union(*[self.cnt[(c, eng, bg)] for c in up]) if up else set()
+        if len(vals) == 1:
+            return vals.pop(), '%s:%s (calls %s)' % (up[0][0], up[0][1], fn[1])
+        return None
+
+    def bg_ext_on(self, fn, eng):
+        """Evidence that BG extended palettes are on in scene fn: fn or a
+        function that calls it (two levels up), or a function one of those
+        calls, maps a bank with GX_SetBankFor(Sub)BGExtPltt(non-zero
+        constant), which sets the DISPCNT ext-palette bit (bit 30), and none
+        of them maps bank 0."""
+        import gfxrefs
+        setter = 'GX_SetBankForBGExtPltt' if eng == 'main' else 'GX_SetBankForSubBGExtPltt'
+        anc, todo = set(), [(fn, 0)]
+        while todo:
+            f, d = todo.pop()
+            if f in anc:
+                continue
+            anc.add(f)
+            if d < 2:
+                todo += [(c, d + 1) for c in self.callers.get(f[1], ())]
+        near = {f[1] for f in anc} | {callee for callee, cs in self.callees.items() if cs & anc}
+        # func_02005C3C / func_02005D38 / func_02005DF8 only map back the bank
+        # GX_ResetBankFor*ExtPltt returned before an upload: no change
+        restore = ('func_02005C3C', 'func_02005D38', 'func_02005DF8')
+        vals = [(m, c, a) for m, c, a in gfxrefs.args_at_callers(setter, 0, self.callers, depth=0)
+                if c in near and c not in restore]
+        if vals and all(a and a[1] for _, _, a in vals):
+            return '%s:%s maps bank %#x as the %s BG ext palette' % (vals[0][0], vals[0][1], vals[0][2][1], eng)
+        return None
+
+    def bg_ext_off(self, fn):
+        """Evidence that 8bpp BGs in scene fn use normal palette RAM: its
+        module never maps a BG extended palette bank, and fn or a function
+        that calls it (two levels up) disables every VRAM bank first."""
+        if fn[0] in self.bg_ext_mods:
+            return None
+        todo, seen = [(fn, 0)], set()
+        while todo:
+            f, d = todo.pop()
+            if f in seen:
+                continue
+            seen.add(f)
+            for m, c in self.callers.get(self.BANKS_OFF[0], ()) + self.callers.get(self.BANKS_OFF[1], ()):
+                if (m, c) == f:
+                    return '%s:%s disables all VRAM banks; %s never maps a BG ext palette' % (m, c, fn[0])
+            if d < 2:
+                todo += [(c, d + 1) for c in self.callers.get(f[1], ())]
+        return None
 
     def _runtime_colours(self, traced):
         """Palette entries the code rewrites at run time become unknown in
-        every function of that module: the traced shared writers
+        every function of the modules that can run the writer: the traced
+        shared writers
         (gfxrefs.runtime_writes) and config/asset_rules.txt runtime-colours.
         Module-wide is coarser than the scene, so it can only make output
         unverified, never colour it wrongly."""
-        marks = [(m, region, first, n) for m, _, region, first, n, _ in traced]
+        # a writer counts against its own module and every module whose code
+        # calls it, directly or through other functions (shared arm9 helpers
+        # such as the message box run inside any scene)
+        marks = []
+        for m, fn, region, first, n, _ in traced:
+            mods, todo, seen = {m}, [fn], set()
+            while todo:
+                f = todo.pop()
+                if f in seen:
+                    continue
+                seen.add(f)
+                for cm_, c in self.callers.get(f, ()):
+                    mods.add(cm_)
+                    todo.append(c)
+            marks += [(x, region, first, n) for x in sorted(mods)]
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         p = os.path.join(root, 'config', 'asset_rules.txt')
         for line in open(p, encoding='utf-8') if os.path.exists(p) else []:
@@ -381,15 +467,102 @@ class CodeTrace:
             v = [a for a in args if a and a[0] == 'vram' and a[3] == 'char']
             if v:
                 maps = sorted({r[5] for r in self.byfn[(m, c)] if r[5].endswith('.isc')})
-                res[p].append(((m, c), 'bg_' + v[0][1], maps))
+                res[p].append(((m, c), 'bg_' + v[0][1], maps, int(v[0][2][2:])))
         return res
 
-def render_map(path, tiles, pal, bpp):
+def bg_shape(n, cnt):
+    """(w, h, how) of an n-entry map shown on a text BG whose BGxCNT is cnt:
+    size 0/2 is 32 tiles wide (row major), 1/3 is 64 wide (32x32 blocks)."""
+    if cnt is None or n not in (512, 768, 1024, 2048, 4096):
+        return None
+    if cnt >> 14 in (0, 2):
+        return 32, n // 32, 'screen, BG %dx%d' % (32, 32 if cnt >> 14 == 0 else 64)
+    if n == 2048 and cnt >> 14 == 1:
+        return 64, 32, 'screen, BG 64x32'
+    if n == 4096 and cnt >> 14 == 3:
+        return 64, 64, 'screen, BG 64x64'
+    return None
+
+def render_map(path, tiles, pal, bpp, shape=None, ext8=False):
     e = list(struct.unpack('<%dH' % (os.path.getsize(path) // 2), open(path, 'rb').read()))
-    w, h, how = map_size(e, path)
+    w, h, how = shape or map_size(e, path)
     Missing.n = 0
-    img = draw_map(screen_blocks(e, w, h) if how == 'screen' else e, w, h, tiles, pal, bpp)
+    img = draw_map(screen_blocks(e, w, h) if how.startswith('screen') else e, w, h, tiles, pal, bpp, ext8)
     return img, Missing.n, '%dx%d %s' % (w, h, how)
+
+def bg_scene_rules(trace):
+    """config/asset_rules.txt bg-scene <isc> <icg> <module:fn> <main|sub> <BGn>;
+    a printf-style <isc> names every file it can produce, and <icg> then may
+    use {} for the part the format filled in (the map's own stem)."""
+    import gfxrefs
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    p = os.path.join(root, 'config', 'asset_rules.txt')
+    out = []
+    for line in open(p, encoding='utf-8') if os.path.exists(p) else []:
+        f = line.split('#')[0].split()
+        if len(f) != 6 or f[0] != 'bg-scene' or f[4] not in ('main', 'sub') or not f[5].startswith('BG'):
+            continue
+        mod, fn = f[3].split(':')
+        maps = [f[1]]
+        if '%' in f[1]:
+            rx = gfxrefs.fmt_regex(f[1])
+            maps = [x for x in gfxrefs.all_files() if rx.match(x)]
+        for x in maps:
+            icg = f[2].replace('{}', os.path.splitext(x)[0]) if '{}' in f[2] else f[2]
+            out.append((x, icg, (mod, fn), 'bg_' + f[4], int(f[5][2:])))
+    return out
+
+def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok, pair):
+    pal, src_note = got
+    mp = trace.path(m)
+    if not os.path.exists(mp):
+        return False
+    e = struct.unpack('<%dH' % (os.path.getsize(mp) // 2), open(mp, 'rb').read())
+    # BG0/BG1 are always text BGs in 2D; BG2/BG3 can be affine depending on
+    # the DISPCNT mode (not traced), where the size bits mean other things
+    cnt = trace.bgcnt(fn, region[3:], bg) if bg in (0, 1) else None
+    notes, ext8 = [], False
+    if cnt:
+        # BGxCNT traced: bit 7 gives the colour depth, bits 14-15 the size
+        bpp, bpp_ok = (8 if cnt[0] & 0x80 else 4), True
+        notes.append('BG%d CNT %#06x from %s' % (bg, cnt[0], cnt[1]))
+        shape = bg_shape(len(e), cnt[0])
+        if bpp == 8:
+            off, on = trace.bg_ext_off(fn), trace.bg_ext_on(fn, region[3:])
+            if off and not on:
+                notes.append(off)
+            elif on and not off:
+                # 8bpp BG0/BG1 take extended slot bg, or bg + 2 with bit 13
+                slot = bg + (2 if cnt[0] & 0x2000 else 0)
+                e8 = trace._lookup(trace.ext, fn, 'ext_bg_' + region[3:], icg)
+                notes.append(on)
+                if e8:
+                    ext8, pal = True, e8[0][slot * 4096:(slot + 1) * 4096]
+                    src_note = 'ext slot %d of %s' % (slot, e8[1])
+                else:
+                    bpp_ok = False
+                    notes.append('no ext palette upload traced')
+            else:
+                bpp_ok = False
+                notes.append('8bpp, but whether BG extended palettes are on is not proven')
+    else:
+        bpp, shape = 4, None
+        bpp_ok = guess_bpp([e], tiles)[1].startswith('4bpp')
+    img, miss, size = render_map(mp, tiles, pal, bpp, shape, ext8)
+    # a 32-wide screen is row major whatever its height; a 64-wide map's
+    # shape needs BGxCNT, and an inferred fragment width is only a guess
+    layout_ok = shape is not None or (size.endswith('screen') and size.startswith('32x'))
+    tier = 'verified' if miss == 0 and bpp_ok and layout_ok and pair_ok else 'unverified'
+    od = os.path.join(out, tier, 'bg', os.path.dirname(m.lstrip('/')))
+    os.makedirs(od, exist_ok=True)
+    img.save(os.path.join(od, os.path.splitext(os.path.basename(m))[0] + '.png'))
+    man.add(tier[:5], m.lstrip('/'), 'tiles=%s (%s), palette RAM %s of %s (%s, %dbpp)%s' % (
+        os.path.basename(icg), pair, region, src_note, size, bpp,
+        ''.join('; ' + n for n in notes) +
+        ('' if not miss else ', %d px use colours never loaded' % miss) +
+        ('' if bpp_ok else ', depth not proven') +
+        ('' if layout_ok else ', palette traced but map layout not proven')))
+    return True
 
 def do_bg(src, out, man, trace):
     done = set()
@@ -398,11 +571,10 @@ def do_bg(src, out, man, trace):
         if not os.path.exists(gp):
             continue
         tiles = open(gp, 'rb').read()
-        for fn, region, maps in uses:
+        for fn, region, maps, bg in uses:
             got = trace.palette_for(fn, region, icg)
             if got is None:
                 continue
-            pal, src_note = got
             fn_icgs = sorted({r[5] for r in trace.byfn[fn] if r[5].endswith('.icg')})
             for m in maps:
                 if m in done or best_match(m, fn_icgs) != icg:
@@ -415,26 +587,15 @@ def do_bg(src, out, man, trace):
                 else:
                     pair_ok = stem(m).startswith(stem(icg))
                     pair = 'name match among %d tile sets%s' % (len(fn_icgs), '' if pair_ok else ' (weak)')
-                mp = trace.path(m)
-                if not os.path.exists(mp):
-                    continue
-                img, miss, size = render_map(mp, tiles, pal, 4)
-                e = struct.unpack('<%dH' % (os.path.getsize(mp) // 2), open(mp, 'rb').read())
-                bpp_ok = guess_bpp([e], tiles)[1].startswith('4bpp')
-                # a 32-wide screen is row major whatever its height; a 64-wide
-                # map's shape (64x32 or 32x64) is set by BGxCNT, which is not
-                # traced, and an inferred fragment width is only a guess
-                layout_ok = size.endswith('screen') and size.startswith('32x')
-                tier = 'verified' if miss == 0 and bpp_ok and layout_ok and pair_ok else 'unverified'
-                od = os.path.join(out, tier, 'bg', os.path.dirname(m.lstrip('/')))
-                os.makedirs(od, exist_ok=True)
-                img.save(os.path.join(od, os.path.splitext(os.path.basename(m))[0] + '.png'))
-                done.add(m)
-                man.add(tier[:5], m.lstrip('/'), 'tiles=%s (%s), palette RAM %s of %s (%s)%s' % (
-                    os.path.basename(icg), pair, region, src_note, size,
-                    ('' if not miss else ', %d px use colours never loaded' % miss) +
-                    ('' if bpp_ok else ', 4bpp assumed') +
-                    ('' if layout_ok else ', palette traced but map layout not proven')))
+                if draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok, pair):
+                    done.add(m)
+    for m, icg, fn, region, bg in bg_scene_rules(trace):
+        if m in done or not os.path.exists(trace.path(icg)):
+            continue
+        got = trace.palette_for(fn, region, icg)
+        if got and draw_traced_map(out, man, trace, m, icg, open(trace.path(icg), 'rb').read(), fn, region, bg,
+                                   got, True, 'rule bg-scene (config/asset_rules.txt)'):
+            done.add(m)
     # everything else: guessed from file names
     for d in sorted({os.path.dirname(p) for p in glob.glob(os.path.join(src, '**', '*.icg'), recursive=True)}):
         icgs = sorted(glob.glob(os.path.join(d, '*.icg')))

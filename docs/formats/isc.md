@@ -7,7 +7,7 @@
 | 0–9 | tile number in the BG's tile set ([`.icg`](icg.md)) |
 | 10 | horizontal flip |
 | 11 | vertical flip |
-| 12–15 | 16-colour palette row (4bpp) |
+| 12–15 | 16-colour palette row (4bpp); on an 8bpp BG with extended palettes on, the 256-colour palette within the BG's extended slot (otherwise unused) |
 
 Every `.isc` the code names directly is loaded to the heap
 (`func_020325BC`, or `func_02032634` for 5 of them, which uses an aligned
@@ -17,8 +17,14 @@ width or height. Two kinds exist:
 * **Screens**: 512, 768, 1024, 2048 or 4096 entries. Those that are
   32 tiles wide (32×16, 32×24, 32×32) are row-major. A 64-wide map is stored
   as 32×32 blocks, and whether 2048 entries means 64×32 or 32×64 depends on
-  the BG's size setting (BGxCNT), which the extractor does not trace yet.
+  the BG's size setting (BGxCNT), which the extractor reads from the code
+  where it can (see [graphics.md](graphics.md)).
 * **Fragments**: any other size (e.g. 448 bytes), copied into part of a
   map by code that knows the width. Their width is not in the file. The
   extractor guesses it from the tile numbers: in a tile sheet 32 tiles wide,
   the tile below is usually +0x20. Such guesses are marked as unproven.
+
+Tile numbers count 32-byte tiles on a 16-colour BG and 64-byte tiles on a
+256-colour BG (BGxCNT bit 7). The ending pictures (`end_u_*.isc`, main BG1
+`0x784`) and the title castle (`title_bg_main01_*.isc`, main BG0 `0x2088`)
+are 256-colour.
