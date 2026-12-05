@@ -4439,7 +4439,7 @@ func_02053C88: @ 0x02053C88
 	add r0, sp, #0
 	mov r1, r3
 	mov sb, r2
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	mov r6, #0
 	mov r7, r6
 	mov r8, r6

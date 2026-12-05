@@ -990,3 +990,15 @@ arm9 02044864 Text_MeasureWidth          # (text, gap, is_text_codes) -> widest 
 arm9 02044960 Text_CountLines            # (text, is_text_codes) -> newline count + 1
 arm9 02051998 Msg_GetText                # returns the expanded text the loaders store at ctx+0x20
 arm9 02052268 MsgWin_DrawNextChar        # draws the character at win+0x14C, pen at win+0x144
+# --- Number fonts and number printing (docs/formats/font.md)
+arm9 020C3940 gFontDigitsTiny            # 5x6 digits, two per 8x16 4bpp tile (0/1, 2/3, ... 8/9)
+arm9 020C3A80 gFontNumbers7              # 14 8x16 4bpp tiles: 0-9 - + G . (7 px wide)
+arm9 020C3E00 gFontNumbers8              # same 14 symbols, 8 px wide
+arm9 02032F00 Num_ToDecimalDigits        # (u16 out[n], value, n) via the hardware divider; all 9s on overflow
+arm9 020438D0 TextCanvas_DrawNumber8     # (flags | ndigits<<16, value, ...) with gFontNumbers8
+arm9 02043AD8 TextCanvas_DrawNumber7     # same, with gFontNumbers7
+arm9 020451A0 TextCanvas_BlitNumGlyph8   # (mode, glyph, canvas) -> width; mode 2 = 2 px blank
+arm9 020452E4 TextCanvas_BlitNumGlyph7   # (glyph, canvas); 7 columns
+arm9 02044D8C TextCanvas_PutNumGlyph8    # (canvas, mode, glyph) -> advance
+arm9 02044E2C TextCanvas_PutBlank        # (canvas, width) -> width; blank columns
+arm9 02045414 TextCanvas_BlitBlank       # (canvas, width <= 8)

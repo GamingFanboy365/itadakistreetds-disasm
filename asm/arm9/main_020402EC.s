@@ -3673,13 +3673,13 @@ data_02042FB8: @ 0x02042FB8
 	.word gFontGlyphs12
 	.global data_02042FBC
 data_02042FBC: @ 0x02042FBC
-	.word 0x020C3940
+	.word gFontDigitsTiny
 	.global data_02042FC0
 data_02042FC0: @ 0x02042FC0
-	.word 0x020C3A80
+	.word gFontNumbers7
 	.global data_02042FC4
 data_02042FC4: @ 0x02042FC4
-	.word 0x020C3E00
+	.word gFontNumbers8
 
 	arm_func_start Font_Utf16ToGlyph
 Font_Utf16ToGlyph: @ 0x02042FC8
@@ -4392,8 +4392,8 @@ TextCanvas_PutNextChar: @ 0x02043874
 	add r0, r5, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020438D0
-func_020438D0: @ 0x020438D0
+	arm_func_start TextCanvas_DrawNumber8
+TextCanvas_DrawNumber8: @ 0x020438D0
 	push {r0, r1, r2, r3}
 
 	arm_func_start func_020438D4
@@ -4407,7 +4407,7 @@ func_020438D4: @ 0x020438D4
 	add r0, sp, #4
 	mov r2, sb
 	mov r7, r3
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	ldrh r4, [sp, #0x48]
 	sub r0, sb, #1
 	mov r5, r0
@@ -4527,12 +4527,12 @@ func_020438D4: @ 0x020438D4
 .L_02043A9C:
 	mov r0, r6
 	mov r1, fp
-	bl func_02044D8C
+	bl TextCanvas_PutNumGlyph8
 	b .L_02043AB8
 .L_02043AAC:
 	mov r0, r6
 	mov r1, sl
-	bl func_02044E2C
+	bl TextCanvas_PutBlank
 .L_02043AB8:
 	add r8, r8, #1
 	cmp r8, sb
@@ -4545,8 +4545,8 @@ func_020438D4: @ 0x020438D4
 data_02043AD4: @ 0x02043AD4
 	.word 0x021A0020
 
-	arm_func_start func_02043AD8
-func_02043AD8: @ 0x02043AD8
+	arm_func_start TextCanvas_DrawNumber7
+TextCanvas_DrawNumber7: @ 0x02043AD8
 	push {r0, r1, r2, r3}
 
 	arm_func_start func_02043ADC
@@ -4560,7 +4560,7 @@ func_02043ADC: @ 0x02043ADC
 	add r0, sp, #4
 	mov r2, r4
 	mov r8, r3
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	ldrh r5, [sp, #0x48]
 	sub r0, r4, #1
 	mov r6, r0
@@ -4675,7 +4675,7 @@ func_02043ADC: @ 0x02043ADC
 	bgt .L_02043CAC
 .L_02043C94:
 	mov r1, r7
-	bl func_020452E4
+	bl TextCanvas_BlitNumGlyph7
 	ldr r0, [r7, #0x108]
 	add r0, r0, #6
 	str r0, [r7, #0x108]
@@ -4683,7 +4683,7 @@ func_02043ADC: @ 0x02043ADC
 .L_02043CAC:
 	mov r0, r7
 	mov r1, sl
-	bl func_02045414
+	bl TextCanvas_BlitBlank
 	ldr r0, [r7, #0x108]
 	add r0, r0, sl
 	str r0, [r7, #0x108]
@@ -4775,7 +4775,7 @@ func_02043D6C: @ 0x02043D6C
 	ldr r0, [r2]
 	ldr r2, data_02043ED4
 	mov r1, r4
-	bl func_02043AD8
+	bl TextCanvas_DrawNumber7
 	ldr r0, data_02043ED8
 	cmp r6, #1
 	moveq r2, #0x6400000
@@ -4886,7 +4886,7 @@ func_02043EE4: @ 0x02043EE4
 	ldr r0, [r2]
 	ldr r2, data_02044030
 	mov r1, r5
-	bl func_02043AD8
+	bl TextCanvas_DrawNumber7
 	ldr r0, data_02044034
 	cmp r7, #1
 	moveq r2, #0x6400000
@@ -4989,7 +4989,7 @@ func_02044040: @ 0x02044040
 	ldr r0, [r2]
 	ldr r2, data_020441AC
 	mov r3, #0
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 	ldr r0, data_020441B0
 	cmp r6, #1
 	moveq r2, #0x6400000
@@ -5101,7 +5101,7 @@ func_020441BC: @ 0x020441BC
 	ldr r0, [r2]
 	ldr r2, data_0204430C
 	mov r3, #0
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 	ldr r0, data_02044310
 	cmp r7, #1
 	moveq r2, #0x6400000
@@ -5717,7 +5717,7 @@ func_02044A10: @ 0x02044A10
 	add r0, sp, #0
 	mov r1, r6
 	mov r2, r5
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	cmp r7, #0
 	ldrlt r0, data_02044A88
 	mov r2, #0
@@ -5963,15 +5963,15 @@ TextCanvas_PutGlyphProp: @ 0x02044C44
 data_02044D88: @ 0x02044D88
 	.word 0x33333333
 
-	arm_func_start func_02044D8C
-func_02044D8C: @ 0x02044D8C
+	arm_func_start TextCanvas_PutNumGlyph8
+TextCanvas_PutNumGlyph8: @ 0x02044D8C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r0, r1
 	mov r1, r2
 	mov r2, r7
 	mov r6, #0
-	bl func_020451A0
+	bl TextCanvas_BlitNumGlyph8
 	ldr r1, [r7, #0x108]
 	mov r5, r0
 	add r0, r1, r5
@@ -6009,8 +6009,8 @@ func_02044D8C: @ 0x02044D8C
 	add r0, r6, r5
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02044E2C
-func_02044E2C: @ 0x02044E2C
+	arm_func_start TextCanvas_PutBlank
+TextCanvas_PutBlank: @ 0x02044E2C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r1
 	mov r8, r0
@@ -6025,7 +6025,7 @@ func_02044E2C: @ 0x02044E2C
 	movle sb, r7
 	mov r0, r8
 	mov r1, sb
-	bl func_02045414
+	bl TextCanvas_BlitBlank
 	ldr r0, [r8, #0x108]
 	sub r7, r7, sb
 	add r0, r0, sb
@@ -6270,8 +6270,8 @@ data_02045198: @ 0x02045198
 data_0204519C: @ 0x0204519C
 	.word gFontGlyphWidths
 
-	arm_func_start func_020451A0
-func_020451A0: @ 0x020451A0
+	arm_func_start TextCanvas_BlitNumGlyph8
+TextCanvas_BlitNumGlyph8: @ 0x020451A0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	cmp r0, #2
 	mov r3, #0
@@ -6367,8 +6367,8 @@ func_020451A0: @ 0x020451A0
 data_020452E0: @ 0x020452E0
 	.word 0x0219F90C
 
-	arm_func_start func_020452E4
-func_020452E4: @ 0x020452E4
+	arm_func_start TextCanvas_BlitNumGlyph7
+TextCanvas_BlitNumGlyph7: @ 0x020452E4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r3, data_02045410
 	mov r2, #0
@@ -6458,8 +6458,8 @@ func_020452E4: @ 0x020452E4
 data_02045410: @ 0x02045410
 	.word 0x0219F90C
 
-	arm_func_start func_02045414
-func_02045414: @ 0x02045414
+	arm_func_start TextCanvas_BlitBlank
+TextCanvas_BlitBlank: @ 0x02045414
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r2, #0
 	mov r6, r2

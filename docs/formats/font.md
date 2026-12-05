@@ -10,9 +10,37 @@ use the same code numbers and `config/charmap.txt`.
 |---|---|---|
 | +0x00 | `0x020C4180` | `gFontGlyphs10x10`: fixed-width font |
 | +0x04 | `0x020C8A10` | `gFontGlyphs12`: variable-width font |
-| +0x08 | `0x020C3940` | not yet identified |
-| +0x0C | `0x020C3A80` | read by `func_020452E4` (64-byte entries after a 0x18-byte header); not yet identified |
-| +0x10 | `0x020C3E00` | read by `func_020451A0` (same layout); not yet identified |
+| +0x08 | `0x020C3940` | `gFontDigitsTiny`: 5×6 digits (no reader found yet) |
+| +0x0C | `0x020C3A80` | `gFontNumbers7`: 7-pixel number glyphs |
+| +0x10 | `0x020C3E00` | `gFontNumbers8`: 8-pixel number glyphs |
+
+## Number fonts
+
+The three tables after the two main pointers are plain 8×16 4bpp tiles
+(64 bytes each, row = 4 bytes, low nibble first).
+
+* `gFontNumbers7` / `gFontNumbers8`: 14 tiles each, glyph rows 6–15:
+  `0`–`9`, `-` (10), `+` (11), `G` (12, the gold sign), `.` (13). Drawn by
+  `TextCanvas_BlitNumGlyph7` (`func_020452E4`, 7 columns from `+0x18` of the
+  tile) and `TextCanvas_BlitNumGlyph8` (`func_020451A0`, 8 columns; its
+  mode 2 draws a 2-pixel blank instead).
+* `gFontDigitsTiny`: 5 tiles holding 5×6 digits two to a tile (0 above 1,
+  2 above 3 …). No code reading it through the font table has been found.
+
+`TextCanvas_DrawNumber8` (`func_020438D0`) and `TextCanvas_DrawNumber7`
+(`func_02043AD8`) print a number. The first argument is
+`flags | (digits << 16)`, the second the signed value. `Num_ToDecimalDigits`
+(`func_02032F00`) splits the value with the hardware divider (all 9s if it
+does not fit). Then the flags apply:
+
+| Flag | Effect |
+|---|---|
+| `0x0001` | suppressed leading zeros take 4 px instead of 8 |
+| `0x0200` | put `-` or `+` in front of the first non-zero digit |
+| `0x0400` | print every position as `-` |
+| `0x2000` | drop the first position, put `.` before the last digit |
+| `0x4000` | drop the first position, append `G` |
+| `0x8000` | do not suppress leading zeros |
 
 ## Fixed-width 10×10 font (`gFontGlyphs10x10`)
 

@@ -27986,6 +27986,8 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x05412E68
 	.word 0x7FBD0000
 	.word 0x28067172
+	.global gFontDigitsTiny
+gFontDigitsTiny: @ 0x020C3940
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00001110
@@ -28066,6 +28068,8 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00011110
 	.word 0x00011000
 	.word 0x00001110
+	.global gFontNumbers7
+gFontNumbers7: @ 0x020C3A80
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -28290,6 +28294,8 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00003330
 	.word 0x00003130
 	.word 0x00003330
+	.global gFontNumbers8
+gFontNumbers8: @ 0x020C3E00
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000

@@ -3811,8 +3811,8 @@ data_02032EF8: @ 0x02032EF8
 data_02032EFC: @ 0x02032EFC
 	.word 0x0219C710
 
-	arm_func_start func_02032F00
-func_02032F00: @ 0x02032F00
+	arm_func_start Num_ToDecimalDigits
+Num_ToDecimalDigits: @ 0x02032F00
 	push {r3, r4, r5, lr}
 	ldr lr, data_02032F88
 	mov r5, r2
@@ -9351,7 +9351,7 @@ func_02037508: @ 0x02037508
 	add r0, sp, #0x1e
 	mov r1, r5
 	mov r2, #5
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r4, #0x28]
 	lsl r0, r0, #0x1a
@@ -9513,7 +9513,7 @@ func_020377F0: @ 0x020377F0
 	add r0, sp, #0x1e
 	mov r1, r4
 	mov r2, #5
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	ldr r0, [r7, #0x1c]
 	ldr r1, [r7, #0x28]
 	lsl r0, r0, #0x1a

@@ -342,8 +342,8 @@
 	.type ext_arm_02032A80, %function
 	.set func_02032ACC, 0x02032ACC
 	.type func_02032ACC, %function
-	.set func_02032F00, 0x02032F00
-	.type func_02032F00, %function
+	.set Num_ToDecimalDigits, 0x02032F00
+	.type Num_ToDecimalDigits, %function
 	.set func_02032F8C, 0x02032F8C
 	.type func_02032F8C, %function
 	.set ext_arm_02032FD0, 0x02032FD0
@@ -760,8 +760,8 @@
 	.type func_020436BC, %function
 	.set func_020437CC, 0x020437CC
 	.type func_020437CC, %function
-	.set func_020438D0, 0x020438D0
-	.type func_020438D0, %function
+	.set TextCanvas_DrawNumber8, 0x020438D0
+	.type TextCanvas_DrawNumber8, %function
 	.set Text_MeasureWidth, 0x02044864
 	.type Text_MeasureWidth, %function
 	.set Text_CountLines, 0x02044960

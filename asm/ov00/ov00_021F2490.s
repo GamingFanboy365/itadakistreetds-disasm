@@ -4639,7 +4639,7 @@ ov00_func_021F602C: @ 0x021F602C
 	ldr r0, [r3]
 	ldrh r1, [r5, #0x22]
 	mov r3, #6
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 	ldrh r0, [sp, #0x1e]
 	add r6, r4, #0x340
 	ldrh fp, [sp, #0x1c]
@@ -4671,7 +4671,7 @@ ov00_func_021F602C: @ 0x021F602C
 	ldr r0, [r4]
 	mov r2, r6
 	mov r3, #4
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 .L_021F6238:
 	add r6, r6, #0x100
 	add r7, r7, #1

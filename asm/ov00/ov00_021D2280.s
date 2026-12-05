@@ -10150,7 +10150,7 @@ ov00_func_021D9F64: @ 0x021D9F64
 	mov r1, r5
 	mov r2, sb
 	add sl, sl, #2
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	cmp sb, #0
 	mov r7, #0
 	ble .L_021DA018
@@ -10215,7 +10215,7 @@ ov00_func_021DA050: @ 0x021DA050
 	mov r1, r6
 	mov r2, sb
 	add sl, sl, #2
-	bl func_02032F00
+	bl Num_ToDecimalDigits
 	cmp sb, #0
 	mov r7, #0
 	ble .L_021DA0FC

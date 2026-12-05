@@ -10052,7 +10052,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 	ldr r0, [r3]
 	ldrh r1, [r4, #0x22]
 	mov r3, #6
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 	ldr r0, [sp, #4]
 	add r8, r6, #0x340
 	add sl, r0, #0x288
@@ -10079,7 +10079,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 	ldrh r1, [r1, #0xa0]
 	ldr r0, [r4]
 	mov r3, #4
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 	cmp fp, #0
 	add r8, r8, #0x100
 	bne .L_021F2334
@@ -10141,7 +10141,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 	ldr r0, [r3]
 	ldrh r1, [r4, #0x22]
 	mov r3, #6
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 	mov sl, r5
 	ldrh r5, [sp, #0x14]
 	ldrh r4, [sp, #0x16]
@@ -10161,7 +10161,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 	ldr r0, [r7]
 	mov r2, sb
 	mov r3, #4
-	bl func_020438D0
+	bl TextCanvas_DrawNumber8
 	add sl, sl, #1
 	add sb, sb, #0x100
 	cmp sl, #4
