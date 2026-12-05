@@ -13,3 +13,52 @@
 # palette number when it builds OAM, and all cells use slot 0. N is the first
 # word of the 12 monster records at 0x02255E40: 0-11.
 anim-palette /casino/casino3/v64_casi3_obj_0.knce /casino/casino3/casi3_obj.icl 0x20 0-11
+
+# obj-scene <sprite.knce> <module:scene function> <main|sub>
+# The sprite is drawn on that engine in that scene, so it takes that scene's
+# palette RAM (found as for traced loads: the function, then its callers).
+#
+# System menu object. func_0203B4BC(obj, engine, size, x) stores the engine in
+# obj+0, and func_0203B52C(obj, flags) loads the parts the flags select,
+# sizing their VRAM with func_02030254(knce, obj+0) or loading the .knch to
+# func_02030534(knch, obj+0):
+#   1 trans_info_memu   2 v64_menu_1   4 trans_short_cut   8 trans_menu_2
+# Every caller passes the object 0x0219CEF0 with engine 1 (main):
+#   ov00_func_021DC3F8  flags 0xF   (board; the second object 0x0219E26C,
+#                                    engine 2, is given flags 0 = no parts)
+#   ov20/ov21/ov22/ov23 _func_022511DC / _02251154  flags 8
+obj-scene /sys/obj/trans_info_memu.knce ov00:ov00_func_021DC3F8 main
+obj-scene /sys/obj/v64_menu_1.knce      ov00:ov00_func_021DC3F8 main
+obj-scene /sys/obj/trans_short_cut.knce ov00:ov00_func_021DC3F8 main
+obj-scene /sys/obj/trans_menu_2.knce    ov00:ov00_func_021DC3F8 main
+obj-scene /sys/obj/trans_menu_2.knce    ov20:ov20_func_022511DC main
+obj-scene /sys/obj/trans_menu_2.knce    ov21:ov21_func_02251154 main
+obj-scene /sys/obj/trans_menu_2.knce    ov22:ov22_func_02251154 main
+obj-scene /sys/obj/trans_menu_2.knce    ov23:ov23_func_02251154 main
+
+# runtime-colours <module> <bg_main|obj_main|bg_sub|obj_sub> <slots a-b> <colours c-d>
+# Palette entries the module's code rewrites while it runs (player colours,
+# blinking, fades). They count as unknown in every function of the module, so
+# no sprite or map drawn with them is verified. Message-window colours and
+# palette-animation tasks are traced by tools/gfxrefs.py runtime_writes; these
+# are the direct writes found by reading the board code (ov00):
+#   ov00_func_021D9128   0x20 bytes into OBJ slot 7+player (main and sub)
+#   ov00_func_0220905C / ov00_func_02209244   OBJ main slots 14-15 (caller passes 14)
+#   ov00_func_021D98BC   4 bytes at 0x05000282 (menu_1_4.icl + r4*4),
+#                        6 bytes at 0x050002A2
+#   ov00_func_021E188C   palette task, OBJ main slot 5, 6 colours from 1
+#   ov00_func_021E83D0   6 colours at 0x05000622, 10 bytes at 0x050004B6
+#   ov00_func_021D9854 / ov00_func_021D9740   colours 13-15 of BG slot p
+#                        (0x05000000+p*32+0x1A, 0x0500041A+p*32, 0x050005BA)
+#   ov00_func_0220905C   BG main slot 0
+#   ov00_func_021CE938   FS_ReadFile of 0x60 bytes to 0x050001A0 (BG main 13-15)
+runtime-colours ov00 obj_main 7-15 0-15
+runtime-colours ov00 obj_sub  7-15 0-15
+runtime-colours ov00 obj_main 4-4  1-2
+runtime-colours ov00 obj_main 5-5  1-6
+runtime-colours ov00 obj_sub  1-1  1-6
+runtime-colours ov00 bg_sub   5-5  11-15
+runtime-colours ov00 bg_main  0-15 13-15
+runtime-colours ov00 bg_sub   0-15 13-15
+runtime-colours ov00 bg_main  0-0  0-15
+runtime-colours ov00 bg_main  13-15 0-15

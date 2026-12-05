@@ -11,8 +11,8 @@ The game loads them in several ways (see `tools/gfxrefs.py`):
 | `func_020326B4(path, dest)` | whole file to `dest`, usually palette RAM (`0x05000000` main BG, `0x05000200` main OBJ, `0x05000400` sub BG, `0x05000600` sub OBJ) |
 | `func_020327A4(path, offset, dest, size)` | `size` bytes from `offset`; used to pick one 16-colour row at run time, e.g. Monster Colosseum `casi3_obj.icl` |
 | `func_02032724(path, dest, size)` | the first `size` bytes |
-| `func_020325BC(path)` | to the heap. The heap copy then goes elsewhere: OBJ/BG **extended palettes** (below), or code that changes colours at run time |
-| `func_02052910` | palette set-up with its own handling; the extractor does not model it |
+| `func_020325BC(path)` | to the heap. The heap copy then goes elsewhere: OBJ/BG **extended palettes** (below), palette RAM through the copiers below, or code that changes colours at run time |
+| `func_02052910` | palette animation: starts a task (`func_02042E0C`) that rewrites `count` colours of one OBJ slot (main or sub) over time |
 
 ## Extended palettes
 
@@ -39,3 +39,30 @@ character portraits (`fr_cha.icl`), trophies (`score_trophy.icl`), player
 faces (`shoki_avatar.icl`) and others are coloured.
 `tools/gfxrefs.py --ext` lists the call sites it can trace. One more site,
 `ov01_func_021D0134`, builds its path with sprintf and is not traced.
+
+## Copying a heap palette into palette RAM
+
+The board (ov00) loads its palettes to the heap (`ov00_func_021D80BC` keeps
+pointer + size pairs in the struct at `0x02228F6C`) and copies them with
+four helpers that take `(src, offset, size)`:
+
+| helper | target |
+|---|---|
+| `func_02005334` | main BG palette |
+| `func_020053E0` | main OBJ palette |
+| `func_02005388` | sub BG palette |
+| `func_02005438` | sub OBJ palette |
+
+They copy with the CPU when `size` is 0x1C or less, else with DMA
+(`func_02009E80`). `ov00_func_021D6D48` copies `sys_bg.icl` to main BG and
+`sys_m_obj.icl` to main OBJ; `ov00_func_021D6F1C` copies `sys_bg.icl` to sub
+BG and `sys_s_obj.icl` to sub OBJ.
+
+## Colours changed at run time
+
+Some code rewrites part of palette RAM while a scene runs: message windows
+(`func_02051CBC` copies colours 0–3 of a window's slot from the table at
+`data_02051D24`), palette animations (`func_02052910`) and direct writes in
+the board code (player colours and others, listed in
+`config/asset_rules.txt`). The extractor counts those entries as unknown in
+every function of the module, so nothing drawn with them is verified.

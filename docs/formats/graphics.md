@@ -51,6 +51,13 @@ loads produce:
   (main BG, main OBJ, sub BG, sub OBJ).
 * The extended palettes uploaded through the heap (see [icl.md](icl.md)).
   8bpp sprites in those scenes use extended slot `attr2 >> 12`.
+* Heap palettes copied into palette RAM with `func_02005334` & co. (the
+  board, see [icl.md](icl.md)).
+
+Entries the code changes at run time (message windows, palette animations,
+the board's player colours; see [icl.md](icl.md)) are then marked unknown in
+every function of that module. This is coarser than the scene, so it can
+only leave a file unverified, never colour it wrongly.
 
 A sprite is drawn with the palette RAM of the engine its `.knch` is loaded to
 (`func_02030534` engine argument: 1 = main, 2 = sub). When a function gets
@@ -68,9 +75,15 @@ that does, and only if exactly one qualifies or all candidates loading files
 from the same folder give the same colours. Otherwise the palette is
 "unknown".
 
-Palette choices made at run time (an index computed from game state) are
+Palette choices made at run time (an index computed from game state), the
+scene and engine of sprites whose engine comes from a struct field
+(`obj-scene`), and the board's run-time colour writes (`runtime-colours`) are
 listed in `config/asset_rules.txt`, one rule per case, each with the code that
-proves it. The first rule covers the Monster Colosseum monsters
+proves it.
+
+Sprites with embedded tiles never load a `.knch`. Their engine is the one
+their VRAM is reserved on: `func_02030254(knce, engine)` called with the
+`.knce` just loaded from a constant path (`gfxrefs.embedded_reserves`). The first rule covers the Monster Colosseum monsters
 (`ov23_func_022536E0` loads `casi3_obj.icl[N*0x20:+0x20]` into OBJ palette slot
 11+player and plays animation N).
 
@@ -115,10 +128,11 @@ else the largest that fits. It accepts that choice as evidence only if:
 
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
-| sprites (`.knce`, 241) | 177 | 0 | 64 | 0 |
-| maps (`.isc`, 290) | 36 | 67 | 121 | 66 (no tile set) |
+| sprites (`.knce`, 241) | 156 | 30 | 55 | 0 |
+| maps (`.isc`, 290) | 26 | 77 | 121 | 66 (no tile set) |
 
-Most of the remaining sprites have embedded tiles (`trans_*`, icons). Their
-engine is whatever `func_0203068C` last set when they are drawn, which is
-not traced yet. Others take their engine from a struct field (the board UI
-in `sys/obj`), or are the shop avatars (`%s/Ava_%d_%02da%s`).
+The counts went down when run-time colour writes were added: files that use
+those colours were verified before and are not any more. The remaining
+sprites include embedded-tile sprites whose VRAM is reserved through a
+struct or table (`trans_help`, `trans_winner`, …), the shop avatars
+(`%s/Ava_%d_%02da%s`) and the tarot cards (`trans_casi4_obj_c%02d`).
