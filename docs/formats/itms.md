@@ -46,3 +46,5 @@ index selects a path from the pointer table at `0x020B85E8`.
 | 44 | 150 | insert a character's name |
 | 48 | 451 | page break: wait for a button press |
 | others ≤ 0x50 | few | insert numbers / names; see the handlers in `asm/arm9` |
+
+How the character-talk slots are grouped and chosen is in [talk.md](talk.md).

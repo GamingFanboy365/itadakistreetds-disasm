@@ -3983,8 +3983,8 @@ ov00_data_0220D4F8: @ 0x0220D4F8
 ov00_data_0220D4FC: @ 0x0220D4FC
 	.word 0x040002A8
 
-	arm_func_start ov00_func_0220D500
-ov00_func_0220D500: @ 0x0220D500
+	arm_func_start AITalk_GetBranchMessageCount
+AITalk_GetBranchMessageCount: @ 0x0220D500
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x50
 	ldr r3, [r0]
@@ -4735,8 +4735,8 @@ ov00_func_0220DF20: @ 0x0220DF20
 	blt .L_0220DF24
 	bx lr
 
-	arm_func_start ov00_func_0220DF3C
-ov00_func_0220DF3C: @ 0x0220DF3C
+	arm_func_start AITalk_GetMessageBranch
+AITalk_GetMessageBranch: @ 0x0220DF3C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x48
 	ldr r0, [r0, #0x60]

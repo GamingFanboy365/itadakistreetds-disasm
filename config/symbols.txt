@@ -977,3 +977,6 @@ ov00 021FC598 Build_PickShopType             # G26 "which shop to build?", G100 
 ov00 021FC938 Build_PickVacantLot            # G98 "pick the vacant lot to rebuild", G108
 ov00 021FD104 Menu_AskComputerTakeover       # G109 "let the computer take over?"
 ov00 021FDBD8 Options_ShowSetOrCancelled     # G115 "options set", G116 "cancelled"
+# --- ov00: character talk tables (docs/formats/talk.md). Both sit in the vtable at 0x02227B28.
+ov00 0220DF3C AITalk_GetMessageBranch        # reads u16 at 4+2*slot of msgBranchOfsData(.Oja).bin
+ov00 0220D500 AITalk_GetBranchMessageCount   # reads .ena[character][AITalk_GetMessageBranch(slot)]

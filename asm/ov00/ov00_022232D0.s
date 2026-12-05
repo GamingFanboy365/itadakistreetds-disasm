@@ -5117,7 +5117,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_0221C324
 	.word ov00_func_0221C654
 	.word ov00_func_0221B97C
-	.word ov00_func_0220D500
+	.word AITalk_GetBranchMessageCount
 	.word ov00_func_0220D474
 	.word ov00_func_022120CC
 	.word ov00_func_02212170
@@ -5132,7 +5132,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_0220DC00
 	.word ov00_func_0220DF14
 	.word ov00_func_0220DF20
-	.word ov00_func_0220DF3C
+	.word AITalk_GetMessageBranch
 	.word ov00_func_0220DFC0
 	.word ov00_func_0220D590
 	.word ov00_func_0220D46C
