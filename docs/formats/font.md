@@ -24,7 +24,11 @@ Layout (`tools/font.py png build/extract/arm9.bin out.png` renders it):
 | 0x16F–0x188 | a–z (already present!) |
 | 0x18F–0x366 | kanji, a few kana ligatures (0x271–0x278), Wi-Fi, Roman numerals I–VIII (0x320–0x327), dice faces (0x35B–0x360) |
 
-A full code→character table (`config/charmap.txt`) is the next step.
+The code→character table is `config/charmap.txt` (entries marked `?` are not yet
+confirmed). Codes `0x189`–`0x18E` (術 星 月 皇 吊 審, tarot card names) are
+blank in the ARM9 font and must be supplied at runtime from elsewhere — TODO.
+`0x271`–`0x278` and `0x318`–`0x31A` are two-kana ligatures (e.g. `コネ クシ ョン`
+for "Wi-Fiコネクション").
 
 ## Other fonts in the file system
 

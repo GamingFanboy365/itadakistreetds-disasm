@@ -2,8 +2,8 @@
 # Format: [x] or [ ] followed by a description.  Used by tools/progress.py.
 [x] ROM extractor / byte-identical ROM packer
 [x] Message container format (.itms) documented (control codes still TODO)
-[ ] Text encoding table (glyph index -> character) recovered
-[ ] Text dumper (itms -> editable script)
+[x] Text encoding table (glyph index -> character) recovered (config/charmap.txt)
+[x] Text dumper (itms -> editable script): tools/msgtool.py
 [ ] Text inserter (script -> itms) with re-pointering
 [x] In-game font located and documented (ARM9 0x020C4180, 10x10 2bpp)
 [ ] English (Latin) font drawn and inserted

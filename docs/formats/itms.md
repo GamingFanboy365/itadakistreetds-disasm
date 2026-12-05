@@ -3,13 +3,14 @@
 | Offset | Type | Meaning |
 |---|---|---|
 | 0x00 | char[4] | magic `itms` |
-| 0x04 | u32 | `count` – number of strings |
-| 0x08 | u16[count] | **end** offset of each string, relative to the data start |
-| 8+2·count | u16[] | string data |
+| 0x04 | u16 | `count` – number of strings |
+| 0x06 | u16/u32 [count+1] | start offset of each string (first is 0, last = data size), relative to the end of this table |
+| … | u16[] | string data |
 
-String *i* spans `[end[i-1], end[i])` (with `end[-1] = 0`) from the data start
-`8 + 2*count`. The loader (`func_02050BFC`) reads 6 bytes (magic + low half of
-`count`), then `count+1` u16s, so its table is `{0, end[0], end[1], …}`.
+The offset table is **u16** in the system message files (`msg/*.itms`, loaded
+by `func_02050BFC`) and **u32** in the character-talk files
+(`msg/chara/AITalk*.itms`, `OjamaTalk*.itms`, 1245 / 43 slots, many empty).
+`tools/msgtool.py` detects the width automatically.
 
 A message id used by the code is `(file_index << 12) | string_index`; the file
 index selects a path from the pointer table at `0x020B85E8`.
