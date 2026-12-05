@@ -1,0 +1,50 @@
+# Notes for a future "unused content" page
+
+Working notes only: these are **candidates**, not confirmed unused content.
+Each one needs checking (code references, other files, in-game testing) before
+it goes into a proper `docs/unused_content.md`.
+
+"Unused in text" below means: never appears in any of the 39 `.itms` message
+files. The code or other data files may still use it.
+
+## Font (ARM9 `0x020C4180`, codes 0x80–0x366)
+
+* **Name ligature glyphs 0x271–0x278.** Two kana squeezed into one 10 px cell
+  (they look like りゅ, ゅう, ん/, じゃ, イー, ーシ, ャイ, ザ). None appear in
+  the message text. They may have been used for long character names in a
+  fixed-width field. Check the name-display code.
+* **Dice faces 0x35B–0x360** (1–6 pips). Not used in message text; check
+  whether the dice UI draws them from the font.
+* **Roman numeral Ⅰ at 0x320** is unused in text, while Ⅱ–Ⅷ are used
+  (Dragon Quest game titles). DQ I may be written differently, or just not mentioned.
+* **Blank cells 0x16E** (used 83 times before "saving" messages, probably a
+  runtime icon) and **0x189–0x18E** (used for tarot kanji, so filled in at
+  runtime). Not unused, but worth explaining on the page.
+* About 90 other codes are never used in text (full list: run the glyph usage
+  scan in the session log / rewrite it as a tool), including several kanji,
+  lower-case letters and symbols. Lower-case letters may only be used for
+  player names.
+* Duplicate glyphs: ザ (0x103/0x278), W (0x136/0x315), 作 (0x1C3/0x263),
+  続 (0x26E/0x2F9), 竜 (0x342/0x363). Some may be misreadings, or leftovers.
+
+## Message control codes
+
+* Codes with handlers but **zero uses** in the shipped text: 0x07–0x0A,
+  0x0B (insert string at 0x021BBC94), 0x0E (insert constant string at
+  0x020BD818), 0x2A, 0x3E. What would they have printed?
+
+## Messages
+
+* Many empty slots in the character-talk files (`AITalk*.itms` have 1245
+  slots each, `OjamaTalk*.itms` 43). Check for slots that have text but are
+  never selected by `msgBranchData.bin` / `msgBranchOfsData.bin`.
+
+## Code / files
+
+* Overlay 19 (0x420 bytes): the analyser found **no functions** in it. It may be
+  data-only or unreferenced. Check who loads it.
+* `files.narc` duplicates several files that also exist loose in the file
+  system (message files, `sys/msg_win.bin`, backgrounds). Which copy is used?
+  The other one may be a leftover.
+* Overlay 3 references `msg/*.bmg.l` (8 languages) and `NFTR` fonts. This is
+  Nintendo Wi-Fi Connection library data, so probably not game content, but note it.

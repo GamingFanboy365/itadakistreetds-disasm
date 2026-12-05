@@ -77,7 +77,8 @@ tools/disasm.py        recursive-descent disassembler / asm generator
 tools/verify.py        assemble+link each module and diff it against the original
 tools/build.py         build all modules and pack the ROM
 tools/progress.py      progress tracker
-docs/                  notes on the code and file formats
+docs/                  notes on the code and file formats (docs/notes/ = rough working notes)
+english/               English translation patch, kept separate from the disassembly (see english/README.md)
 ```
 
 ## How the disassembler works
