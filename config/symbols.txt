@@ -65,15 +65,15 @@ arm9 0200D7D8 FS_CloseFile               # (FSFile *)
 arm9 020087B4 DC_FlushRange              # (start, size): drain WB + clean&invalidate lines
 arm9 0200785C OS_SleepThread             # (OSThreadQueue *queue): state=WAITING, enqueue, reschedule
 arm9 020077A8 OS_WakeupThreadDirect      # (OSThread *): state=READY, reschedule
-arm9 02007E38 OS_RescheduleThread        # (void)
+arm9 02007E38 OSi_RescheduleThread       # internal core; OS_RescheduleThread (0200775C) wraps it with IRQs off
 
 # --- SDK-internal helpers (names descriptive: not in the public reference) ---
 arm9 0200A504 MIi_CpuCopy16              # (src, dst, size) 16-bit copy loop
-arm9 0200A534 MemCopy32                  # (src, dest, size) ldm/stm loop
+arm9 0200A534 MIi_CpuCopy32              # (src, dst, size) 32-bit copy loop
 arm9 0200A520 MemFill32                  # (data, dest, size) stm loop
 arm9 0200A564 MIi_CpuClearFast           # (value, dst, size) 32-byte stm fill
 arm9 0200A604 MI_Copy36B                 # 9-word copy (used by G3_MultMtx33)
-arm9 0200D61C FS_ReadFileCore            # (file, dst, len, async)
+arm9 0200D61C File_ReadCore              # (file, dst, len, async)
 
 # --- C library -------------------------------------------------------------
 arm9 02024BA0 strlen
@@ -219,7 +219,7 @@ arm9 020994EC TableFree                    # hashtable.c:81
 arm9 02099568 TableNew2                    # hashtable.c:56-65
 arm9 020996A8 TableNew                     # TableNew2 with nChains = 4
 arm9 0209A198 current_time                 # NITRO branch: assert(OS_IsTickAvailable()), ticks->ms
-arm9 02099A04 GS_TimeFromTick              # nonport.c:1639; same tick->ms, stores to *out if non-NULL
+arm9 02099A04 time                       # GameSpy NITRO time(): nonport.c:1639, ticks->ms, stores to *out if non-NULL
 arm9 02009358 OS_IsTickAvailable           # matches the assert text in current_time
 arm9 0202D6CC _ll_udiv                   # 64-bit unsigned divide; shares its body with _ull_mod
 
@@ -492,3 +492,77 @@ ov03 021CCEAC Get_WLLA_SSID_PARAM            # match, 23 insns
 ov03 021CDAE0 MD5Encode                      # match, 18 insns
 ov03 021CF1F8 aeskw_xor64                    # match, 37 insns
 ov03 021D01E0 SetSingleElement               # match, 21 insns
+
+# arm9, second matching pass (whole reference tree)
+arm9 0200775C OS_RescheduleThread            # match, 8 insns
+arm9 02007FD4 OSi_RemoveMutexLinkFromQueue   # match, 12 insns
+arm9 020084C4 OS_InitMessageQueue            # match, 12 insns
+arm9 020086F4 OS_InitMutex                   # match, 7 insns
+arm9 020088F8 OS_SetArenaLo                  # match, 5 insns
+arm9 0200890C OS_SetArenaHi                  # match, 5 insns
+arm9 02008B3C OS_GetArenaLo                  # match, 5 insns
+arm9 02008B50 OS_GetArenaHi                  # match, 5 insns
+arm9 02008F64 DLExtract                      # match, 10 insns
+arm9 02008F8C DLAddFront                     # match, 7 insns
+arm9 02009404 OSi_AlarmHandler               # match, 4 insns
+arm9 0200977C OS_CreateAlarm                 # match, 4 insns
+arm9 02009A38 OSi_SendToPxi                  # match, 12 insns
+
+# --- GameSpy GP / GT2 / server browsing: assert(cond, file, line) matched to the
+#     public GameSpy source. Only functions whose assert conditions occur in exactly
+#     one source function are named; ambiguous ones (bare "connection", "0", ...)
+#     are left for later. Each name below was also cross-checked: the same-named
+#     function in another DS game (same GameSpy build, named from __FUNCTION__)
+#     asserts at the same source lines.
+arm9 0206CA98 gpiDeleteBuddy               # gpiBuddy.c: index >= 0, numBuddies >= 0
+arm9 0206DB94 gpiSendFromBuffer            # gpiBuffer.c: outputBuffer, len, pos asserts
+arm9 0206DD14 gpiRecvToBuffer              # gpiBuffer.c: sock != INVALID_SOCKET ...
+arm9 0206E2B4 gpiAppendStringToBufferLen   # gpiBuffer.c: string, stringLen, outputBuffer
+arm9 0206E548 gpiCallCallback              # gpiCallback.c:110
+arm9 0206E7E8 gpiCallErrorCallback         # gpiCallback.c:35-37
+arm9 0206EB68 gpiCheckConnect              # gpiConnect.c: state == GPI_CONNECTED
+arm9 0206FBB0 gpiStartConnect              # gpiConnect.c: address.sin_addr.s_addr != 0
+arm9 020711A4 gpiProcessGetInfo            # gpiInfo.c: profileid > 0
+arm9 02071BC0 gpiIntToDate                 # gpiInfo.c: gpiIsValidDate(d, m, y)
+arm9 02071FCC gpiDestroyOperation          # gpiOperation.c: numSearches >= 0
+arm9 0207212C gpiFailedOpCallback          # gpiOperation.c:34-36
+arm9 02072554 gpiPeerStartTransferMessage  # gpiPeer.c: transferID
+arm9 020725D4 gpiPeerAddMessage            # gpiPeer.c: peer, message != NULL
+arm9 02072D28 gpiProcessPeer               # gpiPeer.c: peer->state != GPI_PEER_NOT_CONNECTED
+arm9 02073124 gpiProcessPeerAcceptingConnection  # gpiPeer.c: state == GPI_PEER_WAITING
+arm9 0207390C gpiProfileListAdd            # gpiProfile.c: id > 0
+arm9 02075D9C gpiStartProfileSearch        # gpiSearch.c: address.sin_addr.s_addr != 0
+arm9 020766C4 strzcpy                      # gpiUtility.c:47-48 (dest, src, size)
+arm9 020761D4 Gs_StrCopy256                # strzcpy(dst, *src, 0x100) wrapper
+arm9 02077550 gti2BufferShorten            # gt2Buffer.c:79-80
+arm9 020775EC gti2BufferWriteData          # gt2Buffer.c:64
+arm9 02077678 gti2BufferWriteUShort        # gt2Buffer.c:46
+arm9 020776EC gti2BufferWriteByte          # gt2Buffer.c:35
+arm9 020790B8 gti2EndReliableMessage       # gt2Message.c
+arm9 0207B048 gt2StringToAddress           # gt2Utility.c
+arm9 0207ED00 SBServerGetStringValueA      # sb_server.c
+arm9 0208014C ProcessMainListData          # sb_serverlist.c
+arm9 02080A38 AllKeysPresent               # sb_serverlist.c
+arm9 02080E10 SBServerListConnectAndQuery  # sb_serverlist.c
+arm9 020815A4 SBServerListInit             # sb_serverlist.c
+arm9 02081704 SBReleaseStr                 # sb_serverlist.c
+
+# --- GameSpy, named from the other game's matching assert sites: same file, same
+#     line and same condition text in every assert, and that function also loads
+#     its own __FUNCTION__ name string.
+arm9 0206B9D8 gpGetBuddyStatus             # gp.c:1487
+arm9 0206DF70 gpiSendOrBufferStringLen     # gpiBuffer.c:251
+arm9 0206E074 gpiSendOrBufferChar          # gpiBuffer.c:222
+arm9 0206E3BC gpiAppendCharToBuffer        # gpiBuffer.c:37
+arm9 0207246C gpiPeerFinishTransferMessage # gpiPeer.c:905
+arm9 02076214 gpiReadKeyAndValue           # gpiUtility.c:409-411
+arm9 02077364 gti2GetChallenge             # gt2Auth.c:43
+arm9 0207778C gti2UnrecognizedMessageCallback  # gt2Callback.c:407
+arm9 020779AC gti2ReceiveFilterCallback    # gt2Callback.c:301
+arm9 02077ABC gti2SendFilterCallback       # gt2Callback.c:257
+arm9 02077BCC gti2PingCallback             # gt2Callback.c:217
+arm9 02077CA0 gti2ClosedCallback           # gt2Callback.c:186
+arm9 02077D74 gti2ReceivedCallback         # gt2Callback.c:148
+arm9 02077E70 gti2ConnectedCallback        # gt2Callback.c:105
+arm9 02077F70 gti2ConnectAttemptCallback   # gt2Callback.c:61
+arm9 0207809C gti2SocketErrorCallback      # gt2Callback.c:27

@@ -4595,22 +4595,22 @@ ov01_func_021D5E4C: @ 0x021D5E4C
 	ldr r1, [r1, #8]
 	mov r0, r4
 	mov r2, #0x190
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, r4, #0x64
 	ldr r1, ov01_data_021D5EE4
 	mov r2, #0x190
 	ldr r1, [r1, #0xc]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, r4, #0xc8
 	ldr r1, ov01_data_021D5EE4
 	mov r2, #0x190
 	ldr r1, [r1, #0x10]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, r4, #0x12c
 	ldr r1, ov01_data_021D5EE4
 	mov r2, #0x190
 	ldr r1, [r1, #0x14]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, pc}
 	.global ov01_data_021D5EE4
 ov01_data_021D5EE4: @ 0x021D5EE4
@@ -4627,22 +4627,22 @@ ov01_func_021D5EEC: @ 0x021D5EEC
 	ldr r0, [r0, #8]
 	mov r1, r4
 	mov r2, #0x190
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021D5F48
 	add r1, r4, #0x64
 	ldr r0, [r0, #0xc]
 	mov r2, #0x190
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021D5F48
 	add r1, r4, #0xc8
 	ldr r0, [r0, #0x10]
 	mov r2, #0x190
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021D5F48
 	add r1, r4, #0x12c
 	ldr r0, [r0, #0x14]
 	mov r2, #0x190
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, pc}
 	.global ov01_data_021D5F48
 ov01_data_021D5F48: @ 0x021D5F48

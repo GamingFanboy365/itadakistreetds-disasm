@@ -5274,7 +5274,7 @@ ov03_func_021CC918: @ 0x021CC918
 	movs r0, #0
 	str r0, [sp, #0x10]
 	add r0, sp, #0x1c
-	blx func_0200977C
+	blx OS_CreateAlarm
 	movs r0, #0x12
 	str r0, [sp]
 	add r0, sp, #0x1c
@@ -5460,7 +5460,7 @@ ov03_func_021CCAFC: @ 0x021CCAFC
 	b .L_021CCC5C
 .L_021CCB56:
 	add r0, sp, #0x18
-	blx func_0200977C
+	blx OS_CreateAlarm
 	movs r0, #0x13
 	str r0, [sp]
 	add r0, sp, #0x18
@@ -5704,7 +5704,7 @@ ov03_func_021CCD84: @ 0x021CCD84
 	ldr r0, ov03_data_021CCE58
 	ldr r1, ov03_data_021CCE5C
 	movs r2, #4
-	blx func_020084C4
+	blx OS_InitMessageQueue
 	cmp r5, #0
 	beq .L_021CCDA0
 	cmp r6, #0
@@ -6135,7 +6135,7 @@ ov03_func_021CD078: @ 0x021CD078
 	ldr r1, ov03_data_021CD120
 	ldr r1, [r1]
 	movs r2, #0xc0
-	blx MemCopy32
+	blx MIi_CpuCopy32
 	bl ov03_func_021CD374
 	cmp r0, #1
 	bne .L_021CD0D4
@@ -6490,7 +6490,7 @@ ov03_func_021CD328: @ 0x021CD328
 	blx func_0209F754
 	adds r1, r5, #0
 	movs r2, #0xc0
-	blx MemCopy32
+	blx MIi_CpuCopy32
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
 	adds r5, #0xc0
 	cmp r4, r6
@@ -12574,7 +12574,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	b .L_021D0744
 .L_021D051E:
 	adds r0, r6, #0
-	blx func_0200977C
+	blx OS_CreateAlarm
 	movs r0, #0x13
 	str r0, [sp]
 	adds r0, r6, #0
@@ -13217,7 +13217,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	bx r3
 .L_021D0A0A:
 	add r0, sp, #8
-	blx func_0200977C
+	blx OS_CreateAlarm
 	movs r0, #0x12
 	str r0, [sp]
 	add r0, sp, #8
@@ -13881,7 +13881,7 @@ ov03_func_021D0E70: @ 0x021D0E70
 	ldr r1, ov03_data_021D0F18
 	ldr r1, [r1]
 	movs r2, #0xc0
-	blx MemCopy32
+	blx MIi_CpuCopy32
 	bl ov03_func_021D1120
 	cmp r0, #1
 	bne .L_021D0ECC
@@ -14196,7 +14196,7 @@ ov03_func_021D10D4: @ 0x021D10D4
 	blx func_0209F754
 	adds r1, r5, #0
 	movs r2, #0xc0
-	blx MemCopy32
+	blx MIi_CpuCopy32
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
 	adds r5, #0xc0
 	cmp r4, r6

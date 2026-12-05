@@ -2750,7 +2750,7 @@ ov03_func_021E42FC: @ 0x021E42FC
 	ldr r0, ov03_data_021E438C
 	add r1, sp, #4
 	mov r2, #0xc
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r1, sp, #0
 	mov r0, #0
 	bl ov03_func_021D5FB8

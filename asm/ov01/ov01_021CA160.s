@@ -7041,7 +7041,7 @@ ov01_func_021D002C: @ 0x021D002C
 	ldr r0, ov01_data_021D012C
 	ldr r1, ov01_data_021D0130
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #0x48
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_021D00FC
@@ -7384,7 +7384,7 @@ ov01_func_021D04B8: @ 0x021D04B8
 	ldr r0, ov01_data_021D04DC
 	ldr r1, ov01_data_021D04E0
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021D04E4
 	mov r1, #0
 	bl func_02059468
@@ -7457,7 +7457,7 @@ ov01_func_021D0530: @ 0x021D0530
 	add r1, r4, #0x20
 	str r0, [r4, #0x1c]
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r1, [r4, #0x1c]
 	ldr r0, [r4, #4]
 	ldr r1, [r1]
@@ -7627,7 +7627,7 @@ ov01_func_021D0784: @ 0x021D0784
 	ldr r0, [r4, #0x1c]
 	add r1, r4, #0x20
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, pc}
 
 	arm_func_start ov01_func_021D0804

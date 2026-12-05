@@ -6705,7 +6705,7 @@ func_02005490: @ 0x02005490
 	mov r0, r4
 	mov r2, r3
 	add r1, lr, #0x7000000
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, pc}
 	.global data_020054E0
 data_020054E0: @ 0x020054E0
@@ -6733,7 +6733,7 @@ func_020054E4: @ 0x020054E4
 	mov r0, lr
 	mov r2, r3
 	add r1, r1, #0x7000000
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r3, pc}
 	.global data_02005538
 data_02005538: @ 0x02005538
@@ -6761,7 +6761,7 @@ func_0200553C: @ 0x0200553C
 	mov r0, r4
 	mov r2, r3
 	add r1, ip, lr
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, pc}
 	.global data_02005590
 data_02005590: @ 0x02005590
@@ -6789,7 +6789,7 @@ func_02005594: @ 0x02005594
 	mov r0, r4
 	mov r2, r3
 	add r1, ip, lr
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, pc}
 	.global data_020055E8
 data_020055E8: @ 0x020055E8
@@ -7059,7 +7059,7 @@ func_020058EC: @ 0x020058EC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005948
 data_02005948: @ 0x02005948
@@ -7089,7 +7089,7 @@ func_0200594C: @ 0x0200594C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, r5, r6, pc}
 	.global data_020059A8
 data_020059A8: @ 0x020059A8
@@ -7119,7 +7119,7 @@ func_020059AC: @ 0x020059AC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005A08
 data_02005A08: @ 0x02005A08
@@ -7149,7 +7149,7 @@ func_02005A0C: @ 0x02005A0C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005A68
 data_02005A68: @ 0x02005A68
@@ -7179,7 +7179,7 @@ func_02005A6C: @ 0x02005A6C
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005AC8
 data_02005AC8: @ 0x02005AC8
@@ -7209,7 +7209,7 @@ func_02005ACC: @ 0x02005ACC
 	mov r0, r6
 	mov r2, r4
 	add r1, ip, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	pop {r4, r5, r6, pc}
 	.global data_02005B28
 data_02005B28: @ 0x02005B28
@@ -7297,7 +7297,7 @@ func_02005BCC: @ 0x02005BCC
 	pop {r3, r4, r5, pc}
 .L_02005C24:
 	mov r1, r4
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 	.global data_02005C34
@@ -7386,7 +7386,7 @@ func_02005CCC: @ 0x02005CCC
 	pop {r4, r5, r6, pc}
 .L_02005D20:
 	add r1, lr, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 	.global data_02005D30
@@ -7456,7 +7456,7 @@ func_02005D94: @ 0x02005D94
 .L_02005DE0:
 	add r1, r1, #0x8a0000
 	add r1, r1, #0x6000000
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #8
 	pop {r4, pc}
 	.global data_02005DF4
@@ -7562,7 +7562,7 @@ func_02005E94: @ 0x02005E94
 	mov r0, r7
 	mov r2, r5
 	add r1, lr, ip
-	bl MemCopy32
+	bl MIi_CpuCopy32
 .L_02005F30:
 	ldr r0, data_02005FD0
 	mvn r1, #0
@@ -7582,7 +7582,7 @@ func_02005E94: @ 0x02005E94
 	mov r1, r4
 	add r0, r7, r5
 	sub r2, r6, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02005F80:
@@ -7603,7 +7603,7 @@ func_02005E94: @ 0x02005E94
 	mov r1, r2
 	mov r0, r7
 	mov r2, r6
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_02005FCC
@@ -7685,7 +7685,7 @@ func_02006054: @ 0x02006054
 	pop {r4, r5, r6, pc}
 .L_020060A8:
 	add r1, lr, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 	.global data_020060B8
@@ -9406,7 +9406,7 @@ func_020074BC: @ 0x020074BC
 	sub sp, sp, #0x34
 	mov r4, r0
 	add r0, sp, #8
-	bl func_0200977C
+	bl OS_CreateAlarm
 	ldr r0, data_0200755C
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -9503,7 +9503,7 @@ func_02007570: @ 0x02007570
 	mov r0, r6
 	str r5, [r6, #0x70]
 	bl func_02007F6C
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 .L_02007608:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -9595,7 +9595,7 @@ func_020076A0: @ 0x020076A0
 	ldr r0, [r6, #0x68]
 	str r0, [r8, #0x68]
 	str r8, [r6, #0x68]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, lr}
@@ -9604,12 +9604,12 @@ func_020076A0: @ 0x020076A0
 data_02007758: @ 0x02007758
 	.word 0x020CE4B8
 
-	arm_func_start func_0200775C
-func_0200775C: @ 0x0200775C
+	arm_func_start OS_RescheduleThread
+OS_RescheduleThread: @ 0x0200775C
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r4, lr}
@@ -9642,7 +9642,7 @@ OS_WakeupThreadDirect: @ 0x020077A8
 	mov r1, #1
 	mov r4, r0
 	str r1, [r5, #0x64]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	add sp, sp, #4
@@ -9679,7 +9679,7 @@ func_020077DC: @ 0x020077DC
 	str r0, [r5, #4]
 	ldr r0, [r5, #4]
 	str r0, [r5]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 .L_02007848:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -9705,7 +9705,7 @@ OS_SleepThread: @ 0x0200785C
 .L_02007890:
 	mov r0, #0
 	str r0, [r4, #0x64]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, lr}
@@ -9793,7 +9793,7 @@ func_0200792C: @ 0x0200792C
 	mov r1, r5
 	bl func_02007570
 	bl func_020073E4
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	add sp, sp, #4
@@ -9857,7 +9857,7 @@ func_02007A0C: @ 0x02007A0C
 	bl func_020073E4
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	bl func_0200775C
+	bl OS_RescheduleThread
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -9887,7 +9887,7 @@ func_02007A94: @ 0x02007A94
 	str r1, [r4, #0x64]
 	bl func_020077DC
 	bl func_020073E4
-	bl func_0200775C
+	bl OS_RescheduleThread
 	bl OS_Terminate
 	pop {r4, lr}
 	bx lr
@@ -10165,8 +10165,8 @@ data_02007E30: @ 0x02007E30
 data_02007E34: @ 0x02007E34
 	.word 0x020CE710
 
-	arm_func_start OS_RescheduleThread
-OS_RescheduleThread: @ 0x02007E38
+	arm_func_start OSi_RescheduleThread
+OSi_RescheduleThread: @ 0x02007E38
 	push {r4, r5, r6, lr}
 	ldr r0, data_02007F14
 	ldr r0, [r0]
@@ -10300,8 +10300,8 @@ func_02007F6C: @ 0x02007F6C
 data_02007FD0: @ 0x02007FD0
 	.word 0x020CE4B8
 
-	arm_func_start func_02007FD4
-func_02007FD4: @ 0x02007FD4
+	arm_func_start OSi_RemoveMutexLinkFromQueue
+OSi_RemoveMutexLinkFromQueue: @ 0x02007FD4
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L_02007FFC

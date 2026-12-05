@@ -126,8 +126,8 @@
 	.type func_02007BD4, %function
 	.set func_02008370, 0x02008370
 	.type func_02008370, %function
-	.set func_020084C4, 0x020084C4
-	.type func_020084C4, %function
+	.set OS_InitMessageQueue, 0x020084C4
+	.type OS_InitMessageQueue, %function
 	.set func_020085F8, 0x020085F8
 	.type func_020085F8, %function
 	.set func_02008668, 0x02008668
@@ -144,8 +144,8 @@
 	.type func_0200952C, %function
 	.set func_020095C4, 0x020095C4
 	.type func_020095C4, %function
-	.set func_0200977C, 0x0200977C
-	.type func_0200977C, %function
+	.set OS_CreateAlarm, 0x0200977C
+	.type OS_CreateAlarm, %function
 	.set func_0200978C, 0x0200978C
 	.type func_0200978C, %function
 	.set OS_EnableInterrupts, 0x02009900
@@ -170,8 +170,8 @@
 	.type MIi_CpuCopy16, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
-	.set MemCopy32, 0x0200A534
-	.type MemCopy32, %function
+	.set MIi_CpuCopy32, 0x0200A534
+	.type MIi_CpuCopy32, %function
 	.set MIi_CpuClearFast, 0x0200A564
 	.type MIi_CpuClearFast, %function
 	.set MIi_CpuCopyFast, 0x0200A5B0

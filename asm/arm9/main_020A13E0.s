@@ -5439,7 +5439,7 @@ func_020A5A28: @ 0x020A5A28
 	add r0, sp, #8
 	add r1, sp, #4
 	mov r2, #1
-	bl func_020084C4
+	bl OS_InitMessageQueue
 	add r2, sp, #8
 	mov r0, r5
 	mov r1, r4
@@ -5622,7 +5622,7 @@ func_020A5C38: @ 0x020A5C38
 	ldr r0, data_020A5CCC
 	mov r1, r6
 	mov r2, r4
-	bl func_020084C4
+	bl OS_InitMessageQueue
 	cmp r4, #0
 	add r5, r6, r5
 	ble .L_020A5CB4
@@ -5662,9 +5662,9 @@ func_020A5CD4: @ 0x020A5CD4
 	ldrb r2, [r5, #3]
 	mov r0, r6
 	mov r1, r7
-	bl func_020084C4
+	bl OS_InitMessageQueue
 	add r0, r6, #0xe0
-	bl func_020086F4
+	bl OS_InitMutex
 	ldrh r2, [r5]
 	add r0, r6, #0x20
 	ldr r1, data_020A5D48
@@ -7695,7 +7695,7 @@ func_020A77C8: @ 0x020A77C8
 	bne .L_020A7818
 .L_020A785C:
 	bl func_020073E4
-	bl func_0200775C
+	bl OS_RescheduleThread
 	mov r0, r7
 	bl OS_RestoreInterrupts
 	add sp, sp, #8

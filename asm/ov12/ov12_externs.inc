@@ -2,8 +2,8 @@
 	.type MTX_RotX33_, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
-	.set MemCopy32, 0x0200A534
-	.type MemCopy32, %function
+	.set MIi_CpuCopy32, 0x0200A534
+	.type MIi_CpuCopy32, %function
 	.set MI_Copy36B, 0x0200A604
 	.type MI_Copy36B, %function
 	.set Mem_AllocRounded, 0x020323D0

@@ -515,7 +515,7 @@ func_020918A8: @ 0x020918A8
 	ldr r0, [r0]
 	ldr r1, [sp, #0x18]
 	add r2, sp, #0x28
-	bl func_0206B9D8
+	bl gpGetBuddyStatus
 	orrs r0, r6, r0
 	bne .L_0209192C
 	ldr r0, [sp, #0x2c]
@@ -732,7 +732,7 @@ func_02091D94: @ 0x02091D94
 	add r1, r0, #0x350
 	add r0, r5, #4
 	lsl r2, r2, #2
-	bl MemCopy32
+	bl MIi_CpuCopy32
 .L_02091DC8:
 	bl func_0208E3A8
 	sub r1, r4, #1
@@ -2254,7 +2254,7 @@ func_020932E4: @ 0x020932E4
 	add r1, sp, #0x18
 	mov r0, r3
 	lsl r2, r4, #2
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	b .L_02093324
 .L_02093320:
 	mov r4, #0
@@ -2432,7 +2432,7 @@ func_020933FC: @ 0x020933FC
 	add r1, r0, #0x3d4
 	mov r0, sl
 	lsl r2, sb, #2
-	bl MemCopy32
+	bl MIi_CpuCopy32
 .L_020935A8:
 	mov r0, r4
 	add sp, sp, #0x224

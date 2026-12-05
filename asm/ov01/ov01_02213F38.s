@@ -8926,7 +8926,7 @@ ov01_func_0221B7EC: @ 0x0221B7EC
 	ldr r1, ov01_data_0221BD24
 	add r0, r0, #0x64
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	bl func_020667B8
 	bl func_02066BEC
 	ldrh r0, [sl, #0x18]

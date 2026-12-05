@@ -2876,7 +2876,7 @@ ov01_func_021F5608: @ 0x021F5608
 	add r0, r5, #0x40
 	mov r2, #0x1c
 	str r5, [r3, #0x104]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r4, ov01_data_021F5884
 	add r3, sp, #0
 	mov r2, #7

@@ -6767,7 +6767,7 @@ ov01_func_02233358: @ 0x02233358
 	ldr r1, ov01_data_0223368C
 	mov r0, r5
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r0, #0
 	ldr r3, ov01_data_02233650
 	ldr r2, ov01_data_02233674

@@ -126,8 +126,8 @@
 	.type MIi_CpuCopy16, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
-	.set MemCopy32, 0x0200A534
-	.type MemCopy32, %function
+	.set MIi_CpuCopy32, 0x0200A534
+	.type MIi_CpuCopy32, %function
 	.set MI_Copy36B, 0x0200A604
 	.type MI_Copy36B, %function
 	.set MI_CpuFill8, 0x0200A670

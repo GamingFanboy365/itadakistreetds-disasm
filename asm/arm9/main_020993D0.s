@@ -519,8 +519,8 @@ data_020999FC: @ 0x020999FC
 data_02099A00: @ 0x02099A00
 	.word 0x00007FFF
 
-	arm_func_start GS_TimeFromTick
-GS_TimeFromTick: @ 0x02099A04
+	arm_func_start time
+time: @ 0x02099A04
 	push {r4, lr}
 	mov r4, r0
 	bl OS_IsTickAvailable
@@ -7561,7 +7561,7 @@ func_0209F27C: @ 0x0209F27C
 	ldr r0, data_0209F3A8
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_0200977C
+	bl OS_CreateAlarm
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, #0
@@ -8355,7 +8355,7 @@ func_0209FD78: @ 0x0209FD78
 	str r2, [r1, #0x24]
 	str r2, [r1, #8]
 	str r2, [r1, #4]
-	bl func_020086F4
+	bl OS_InitMutex
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr

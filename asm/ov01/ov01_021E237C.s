@@ -3007,11 +3007,11 @@ ov01_func_021E490C: @ 0x021E490C
 	bne .L_021E4B74
 	ldr r0, ov01_data_021E517C
 	add r0, r0, r4, lsl #5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021E5180
 	ldr r1, ov01_data_021E5184
 	mov r2, #0x20
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021E5150
 	mov r1, #0
 	ldr r0, [r0, #0x5ec]
@@ -3038,13 +3038,13 @@ ov01_func_021E490C: @ 0x021E490C
 	b .L_021E50A8
 .L_021E4B74:
 	ldr r0, ov01_data_021E517C
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r2, ov01_data_021E517C
 	add r0, r4, #5
 	add r0, r2, r0, lsl #5
 	ldr r1, ov01_data_021E5184
 	mov r2, #0x20
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021E5150
 	mov r1, #0
 	ldr r0, [r0, #0x5ec]

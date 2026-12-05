@@ -1071,17 +1071,17 @@ func_020594BC: @ 0x020594BC
 	add r8, r6, #0x1ec
 	add r1, sp, #0
 	add r0, r8, r7
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r2, #0x34
 	mul r5, r4, r2
 	add r6, r6, #0x1ec
 	add r0, r6, r5
 	add r1, r8, r7
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, sp, #0
 	add r1, r6, r5
 	mov r2, #0x34
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r8, r7]
 	cmp r0, #0x19
 	blt .L_02059528

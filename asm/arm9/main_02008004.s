@@ -378,8 +378,8 @@ func_0200841C: @ 0x0200841C
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020084C4
-func_020084C4: @ 0x020084C4
+	arm_func_start OS_InitMessageQueue
+OS_InitMessageQueue: @ 0x020084C4
 	mov ip, #0
 	str ip, [r0, #4]
 	ldr r3, [r0, #4]
@@ -465,7 +465,7 @@ func_020085B0: @ 0x020085B0
 	mov r4, #0
 .L_020085D0:
 	mov r0, r5
-	bl func_02007FD4
+	bl OSi_RemoveMutexLinkFromQueue
 	str r4, [r0, #0xc]
 	str r4, [r0, #8]
 	bl func_020077DC
@@ -552,8 +552,8 @@ func_02008668: @ 0x02008668
 data_020086F0: @ 0x020086F0
 	.word 0x020CE4B8
 
-	arm_func_start func_020086F4
-func_020086F4: @ 0x020086F4
+	arm_func_start OS_InitMutex
+OS_InitMutex: @ 0x020086F4
 	mov r2, #0
 	str r2, [r0, #4]
 	ldr r1, [r0, #4]
@@ -700,7 +700,7 @@ func_02008870: @ 0x02008870
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl func_02008B3C
+	bl OS_GetArenaLo
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -716,7 +716,7 @@ func_02008870: @ 0x02008870
 	sub r1, r0, #1
 	mov r0, r7
 	and r5, r2, r1
-	bl func_02008B50
+	bl OS_GetArenaHi
 	cmp r5, r0
 	addhi sp, sp, #4
 	movhi r0, #0
@@ -724,22 +724,22 @@ func_02008870: @ 0x02008870
 	bxhi lr
 	mov r0, r7
 	mov r1, r5
-	bl func_020088F8
+	bl OS_SetArenaLo
 	mov r0, r4
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020088F8
-func_020088F8: @ 0x020088F8
+	arm_func_start OS_SetArenaLo
+OS_SetArenaLo: @ 0x020088F8
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
 	str r1, [r0, #0xda0]
 	bx lr
 
-	arm_func_start func_0200890C
-func_0200890C: @ 0x0200890C
+	arm_func_start OS_SetArenaHi
+OS_SetArenaHi: @ 0x0200890C
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
@@ -952,16 +952,16 @@ data_02008B34: @ 0x02008B34
 data_02008B38: @ 0x02008B38
 	.word 0x037F8000
 
-	arm_func_start func_02008B3C
-func_02008B3C: @ 0x02008B3C
+	arm_func_start OS_GetArenaLo
+OS_GetArenaLo: @ 0x02008B3C
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
 	ldr r0, [r0, #0xda0]
 	bx lr
 
-	arm_func_start func_02008B50
-func_02008B50: @ 0x02008B50
+	arm_func_start OS_GetArenaHi
+OS_GetArenaHi: @ 0x02008B50
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
@@ -976,12 +976,12 @@ func_02008B64: @ 0x02008B64
 	bl func_02008A0C
 	mov r1, r0
 	mov r0, #2
-	bl func_0200890C
+	bl OS_SetArenaHi
 	mov r0, #2
 	bl func_02008920
 	mov r1, r0
 	mov r0, #2
-	bl func_020088F8
+	bl OS_SetArenaLo
 	ldr r0, data_02008BD8
 	ldr r0, [r0]
 	cmp r0, #0
@@ -1026,58 +1026,58 @@ func_02008BE4: @ 0x02008BE4
 	bl func_02008A0C
 	mov r1, r0
 	mov r0, #0
-	bl func_0200890C
+	bl OS_SetArenaHi
 	mov r0, #0
 	bl func_02008920
 	mov r1, r0
 	mov r0, #0
-	bl func_020088F8
+	bl OS_SetArenaLo
 	mov r0, #2
 	mov r1, #0
-	bl func_020088F8
+	bl OS_SetArenaLo
 	mov r0, #2
 	mov r1, #0
-	bl func_0200890C
+	bl OS_SetArenaHi
 	mov r0, #3
 	bl func_02008A0C
 	mov r1, r0
 	mov r0, #3
-	bl func_0200890C
+	bl OS_SetArenaHi
 	mov r0, #3
 	bl func_02008920
 	mov r1, r0
 	mov r0, #3
-	bl func_020088F8
+	bl OS_SetArenaLo
 	mov r0, #4
 	bl func_02008A0C
 	mov r1, r0
 	mov r0, #4
-	bl func_0200890C
+	bl OS_SetArenaHi
 	mov r0, #4
 	bl func_02008920
 	mov r1, r0
 	mov r0, #4
-	bl func_020088F8
+	bl OS_SetArenaLo
 	mov r0, #5
 	bl func_02008A0C
 	mov r1, r0
 	mov r0, #5
-	bl func_0200890C
+	bl OS_SetArenaHi
 	mov r0, #5
 	bl func_02008920
 	mov r1, r0
 	mov r0, #5
-	bl func_020088F8
+	bl OS_SetArenaLo
 	mov r0, #6
 	bl func_02008A0C
 	mov r1, r0
 	mov r0, #6
-	bl func_0200890C
+	bl OS_SetArenaHi
 	mov r0, #6
 	bl func_02008920
 	mov r1, r0
 	mov r0, #6
-	bl func_020088F8
+	bl OS_SetArenaLo
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -1104,7 +1104,7 @@ func_02008CFC: @ 0x02008CFC
 	sub r4, r4, #0x20
 	ldr r0, [r7, #8]
 	mov r1, r4
-	bl func_02008F64
+	bl DLExtract
 	str r0, [r7, #8]
 	ldr r0, [r7, #4]
 	mov r1, r4
@@ -1172,7 +1172,7 @@ func_02008D70: @ 0x02008D70
 	cmp r1, #0x40
 	bhs .L_02008E38
 	mov r1, r5
-	bl func_02008F64
+	bl DLExtract
 	str r0, [r6, #4]
 	b .L_02008E70
 .L_02008E38:
@@ -1193,7 +1193,7 @@ func_02008D70: @ 0x02008D70
 .L_02008E70:
 	ldr r0, [r6, #8]
 	mov r1, r5
-	bl func_02008F8C
+	bl DLAddFront
 	str r0, [r6, #8]
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -1262,8 +1262,8 @@ func_02008E9C: @ 0x02008E9C
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start func_02008F64
-func_02008F64: @ 0x02008F64
+	arm_func_start DLExtract
+DLExtract: @ 0x02008F64
 	ldr r3, [r1, #4]
 	cmp r3, #0
 	ldrne r2, [r1]
@@ -1275,8 +1275,8 @@ func_02008F64: @ 0x02008F64
 	strne r1, [r2, #4]
 	bx lr
 
-	arm_func_start func_02008F8C
-func_02008F8C: @ 0x02008F8C
+	arm_func_start DLAddFront
+DLAddFront: @ 0x02008F8C
 	str r0, [r1, #4]
 	mov r2, #0
 	str r2, [r1]
@@ -1685,8 +1685,8 @@ data_020093FC: @ 0x020093FC
 data_02009400: @ 0x02009400
 	.word 0x020CE7D0
 
-	arm_func_start func_02009404
-func_02009404: @ 0x02009404
+	arm_func_start OSi_AlarmHandler
+OSi_AlarmHandler: @ 0x02009404
 	push {r0, lr}
 	bl Alarm_Timer1IrqHandler
 	pop {r0, lr}
@@ -1943,8 +1943,8 @@ func_0200963C: @ 0x0200963C
 data_02009778: @ 0x02009778
 	.word 0x020CE7E0
 
-	arm_func_start func_0200977C
-func_0200977C: @ 0x0200977C
+	arm_func_start OS_CreateAlarm
+OS_CreateAlarm: @ 0x0200977C
 	mov r1, #0
 	str r1, [r0]
 	str r1, [r0, #8]
@@ -2031,7 +2031,7 @@ data_02009880: @ 0x02009880
 	.word 0x04000106
 	.global data_02009884
 data_02009884: @ 0x02009884
-	.word func_02009404
+	.word OSi_AlarmHandler
 	.global data_02009888
 data_02009888: @ 0x02009888
 	.word 0x0000FFFE
@@ -2180,7 +2180,7 @@ func_020099B8: @ 0x020099B8
 	ldr r1, data_02009A34
 	mov r0, #0x10
 	str r4, [r1]
-	bl func_02009A38
+	bl OSi_SendToPxi
 	bl func_01FF84A4
 	pop {r4, lr}
 	bx lr
@@ -2191,8 +2191,8 @@ data_02009A30: @ 0x02009A30
 data_02009A34: @ 0x02009A34
 	.word 0x027FFC20
 
-	arm_func_start func_02009A38
-func_02009A38: @ 0x02009A38
+	arm_func_start OSi_SendToPxi
+OSi_SendToPxi: @ 0x02009A38
 	push {r4, r5, r6, lr}
 	lsl r6, r0, #8
 	mov r5, #0xc
@@ -3082,8 +3082,8 @@ MemFill32: @ 0x0200A520
 	blt .L_0200A524
 	bx lr
 
-	arm_func_start MemCopy32
-MemCopy32: @ 0x0200A534
+	arm_func_start MIi_CpuCopy32
+MIi_CpuCopy32: @ 0x0200A534
 	add ip, r1, r2
 .L_0200A538:
 	cmp r1, ip
@@ -3778,7 +3778,7 @@ func_0200AD64: @ 0x0200AD64
 	ldr r0, data_0200AD98
 	mov r2, #1
 	str r2, [r1]
-	bl func_020086F4
+	bl OS_InitMutex
 	bl func_0200ADC4
 	bl func_0200B478
 	pop {r3, pc}
@@ -6928,8 +6928,8 @@ func_0200D4D8: @ 0x0200D4D8
 data_0200D618: @ 0x0200D618
 	.word 0x020D042C
 
-	arm_func_start FS_ReadFileCore
-FS_ReadFileCore: @ 0x0200D61C
+	arm_func_start File_ReadCore
+File_ReadCore: @ 0x0200D61C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r4, [r7, #0x2c]
@@ -7159,7 +7159,7 @@ func_0200D91C: @ 0x0200D91C
 	bx ip
 	.global data_0200D928
 data_0200D928: @ 0x0200D928
-	.word FS_ReadFileCore
+	.word File_ReadCore
 
 	arm_func_start FS_ReadFile
 FS_ReadFile: @ 0x0200D92C
@@ -7168,7 +7168,7 @@ FS_ReadFile: @ 0x0200D92C
 	bx ip
 	.global data_0200D938
 data_0200D938: @ 0x0200D938
-	.word FS_ReadFileCore
+	.word File_ReadCore
 
 	arm_func_start FS_SeekFile
 FS_SeekFile: @ 0x0200D93C

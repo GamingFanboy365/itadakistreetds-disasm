@@ -122,7 +122,7 @@ func_02080D54: @ 0x02080D54
 	bl ArrayNth
 	ldr r1, [r0]
 	mov r0, r5
-	bl func_02081704
+	bl SBReleaseStr
 	ldr r0, [r5, #8]
 	add r4, r4, #1
 	bl ArrayLength
@@ -149,7 +149,7 @@ func_02080DC4: @ 0x02080DC4
 	add r0, r5, r4, lsl #2
 	ldr r1, [r0, #0x84]
 	mov r0, r5
-	bl func_02081704
+	bl SBReleaseStr
 	ldr r0, [r5, #0x480]
 	add r4, r4, #1
 	cmp r4, r0
@@ -160,8 +160,8 @@ func_02080DC4: @ 0x02080DC4
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02080E10
-func_02080E10: @ 0x02080E10
+	arm_func_start SBServerListConnectAndQuery
+SBServerListConnectAndQuery: @ 0x02080E10
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x30c
 	mov r5, r0
@@ -362,7 +362,7 @@ func_02081084: @ 0x02081084
 	mov r2, r5
 	mov r3, r4
 	str r5, [sp]
-	bl func_02080E10
+	bl SBServerListConnectAndQuery
 	movs fp, r0
 	beq .L_0208110C
 	mov r0, sl
@@ -723,8 +723,8 @@ data_0208159C: @ 0x0208159C
 data_020815A0: @ 0x020815A0
 	.word 0x021C6DB4
 
-	arm_func_start func_020815A4
-func_020815A4: @ 0x020815A4
+	arm_func_start SBServerListInit
+SBServerListInit: @ 0x020815A4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r7, r0
@@ -834,8 +834,8 @@ func_020816D4: @ 0x020816D4
 	mvn r0, #0
 	bx lr
 
-	arm_func_start func_02081704
-func_02081704: @ 0x02081704
+	arm_func_start SBReleaseStr
+SBReleaseStr: @ 0x02081704
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	mov r5, r0
@@ -1184,14 +1184,14 @@ func_02081B14: @ 0x02081B14
 	ldr r0, [r0]
 	ldr r1, [r1, #0x498]
 	ldr r2, data_02081B80
-	bl func_0207ED00
+	bl SBServerGetStringValueA
 	ldr r1, data_02081B7C
 	mov r4, r0
 	ldr r1, [r1]
 	ldr r0, [r5]
 	ldr r1, [r1, #0x498]
 	ldr r2, data_02081B80
-	bl func_0207ED00
+	bl SBServerGetStringValueA
 	mov r1, r0
 	mov r0, r4
 	bl func_0202B7D0
@@ -1219,14 +1219,14 @@ func_02081B84: @ 0x02081B84
 	ldr r0, [r0]
 	ldr r1, [r1, #0x498]
 	ldr r2, data_02081BF0
-	bl func_0207ED00
+	bl SBServerGetStringValueA
 	ldr r1, data_02081BEC
 	mov r4, r0
 	ldr r1, [r1]
 	ldr r0, [r5]
 	ldr r1, [r1, #0x498]
 	ldr r2, data_02081BF0
-	bl func_0207ED00
+	bl SBServerGetStringValueA
 	mov r1, r0
 	mov r0, r4
 	bl func_02024D04
@@ -1666,7 +1666,7 @@ func_02082114: @ 0x02082114
 	mov r0, r4
 	add r1, r1, r5, lsl #8
 	mov r2, #0xf0
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
@@ -1979,31 +1979,31 @@ func_02082514: @ 0x02082514
 	mov r0, r7
 	add r1, sp, #4
 	mov r2, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add fp, r8, sl, lsl #2
 	mov r0, fp
 	mov r1, r7
 	mov r2, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r1, fp
 	add r0, sp, #4
 	mov r2, r5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r0, r6
 	add r1, sp, #8
 	mov r2, r4
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [sp]
 	mov r1, #0xc0
 	mla fp, sl, r1, r0
 	mov r0, fp
 	mov r1, r6
 	mov r2, r4
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r1, fp
 	add r0, sp, #8
 	mov r2, r4
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov sl, sb
 	sub r7, r7, #4
 	sub r6, r6, #0xc0
@@ -2056,7 +2056,7 @@ func_02082614: @ 0x02082614
 	mov r0, r1
 	mov r1, ip
 	mov r2, #0xc0
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global data_02082690
@@ -2087,7 +2087,7 @@ func_02082694: @ 0x02082694
 	mov r1, ip
 	mov r2, #0xc0
 	strb lr, [r3, #3]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_020826F8
@@ -7137,7 +7137,7 @@ func_0208660C: @ 0x0208660C
 	ldr r0, data_020866B4
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_020086F4
+	bl OS_InitMutex
 	ldr r1, data_020866B0
 	mov r2, #0
 	ldr r0, [r1]
@@ -9184,10 +9184,10 @@ func_020880A0: @ 0x020880A0
 	add r0, r5, r3
 	mov r4, r1
 	str ip, [r2, #0xc10]
-	bl func_020086F4
+	bl OS_InitMutex
 	ldr r0, data_0208815C
 	add r0, r5, r0
-	bl func_020086F4
+	bl OS_InitMutex
 	add r0, r5, #0x1000
 	ldr r0, [r0, #0x18]
 	cmp r0, #1

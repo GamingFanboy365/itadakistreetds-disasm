@@ -23,7 +23,7 @@ ov16_func_0224E7A0: @ 0x0224E7A0
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r0, r6
 	mov r1, #1
 	bl func_02037C14

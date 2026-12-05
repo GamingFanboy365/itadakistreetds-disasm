@@ -5441,7 +5441,7 @@ ov00_func_021D65E8: @ 0x021D65E8
 	str r3, [sl, #0x1a0]
 	ldr r3, [sb, #0x10]
 	str r3, [sl, #0x1ac]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r7, #0x2d8
 	mov r8, #0x2c8
 	ldr r0, ov00_data_021D6744
@@ -5524,7 +5524,7 @@ ov00_func_021D674C: @ 0x021D674C
 	str r3, [r4, #0xc]
 	ldr r3, [r5, #0x1ac]
 	str r3, [r4, #0x10]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r3, ov00_data_021D6828
 	mov r6, #0
 .L_021D67E8:
@@ -9099,7 +9099,7 @@ ov00_func_021D91B4: @ 0x021D91B4
 	add r0, sb, r0
 	ldrh r2, [sp]
 	lsl r2, r2, #5
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, r7, r4
 	ldrh r1, [sp]
 	lsl r1, r1, #5

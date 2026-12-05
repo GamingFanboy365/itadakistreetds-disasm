@@ -70,7 +70,7 @@ func_02070B88: @ 0x02070B88
 	cmp r2, #0
 	bge .L_02070C28
 	ldr r1, data_02070FF4
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x10
 	mov r0, #2
 	pop {r4, pc}
@@ -122,7 +122,7 @@ func_02070B88: @ 0x02070B88
 	pop {r4, pc}
 .L_02070CCC:
 	ldr r1, data_02071018
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x10
 	mov r0, #2
 	pop {r4, pc}
@@ -332,7 +332,7 @@ func_02070B88: @ 0x02070B88
 .L_02070FCC:
 	ldr r1, data_0207105C
 	mov r0, r4
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x10
 	mov r0, #2
 	pop {r4, pc}
@@ -523,8 +523,8 @@ data_0207119C: @ 0x0207119C
 data_020711A0: @ 0x020711A0
 	.word 0x020C08A4
 
-	arm_func_start func_020711A4
-func_020711A4: @ 0x020711A4
+	arm_func_start gpiProcessGetInfo
+gpiProcessGetInfo: @ 0x020711A4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x26c
 	mov r4, r2
@@ -551,7 +551,7 @@ func_020711A4: @ 0x020711A4
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0x26c
 	mov r0, #3
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -570,7 +570,7 @@ func_020711A4: @ 0x020711A4
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0x26c
 	mov r0, #3
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -754,7 +754,7 @@ func_020711A4: @ 0x020711A4
 	add r3, sp, #0x1e4
 	mov r0, sl
 	str r5, [sp]
-	bl func_02071BC0
+	bl gpiIntToDate
 	cmp r0, #0
 	addne sp, sp, #0x26c
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -932,7 +932,7 @@ func_020711A4: @ 0x020711A4
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0x26c
 	mov r0, #3
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -955,7 +955,7 @@ func_020711A4: @ 0x020711A4
 	bne .L_02071810
 	mov r0, sl
 	mov r1, sb
-	bl func_0207390C
+	bl gpiProfileListAdd
 	str r0, [sp, #8]
 .L_02071810:
 	mov r6, r4
@@ -973,7 +973,7 @@ func_020711A4: @ 0x020711A4
 	beq .L_0207184C
 	mov r0, sl
 	mov r1, sb
-	bl func_0207390C
+	bl gpiProfileListAdd
 	str r0, [sp, #8]
 .L_0207184C:
 	cmp r6, #0
@@ -1009,7 +1009,7 @@ func_020711A4: @ 0x020711A4
 	bne .L_020718D8
 	ldr r1, data_020719B8
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x26c
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -1156,7 +1156,7 @@ func_020719BC: @ 0x020719BC
 	beq .L_020719EC
 	add r0, r4, #8
 	mov r2, #0x1f
-	bl func_020766C4
+	bl strzcpy
 .L_020719EC:
 	ldr r1, [r5, #4]
 	cmp r1, #0
@@ -1165,7 +1165,7 @@ func_020719BC: @ 0x020719BC
 	beq .L_02071A0C
 	add r0, r4, #0x27
 	mov r2, #0x15
-	bl func_020766C4
+	bl strzcpy
 .L_02071A0C:
 	ldr r1, [r5, #8]
 	cmp r1, #0
@@ -1174,7 +1174,7 @@ func_020719BC: @ 0x020719BC
 	beq .L_02071A2C
 	add r0, r4, #0x3c
 	mov r2, #0x33
-	bl func_020766C4
+	bl strzcpy
 .L_02071A2C:
 	ldr r1, [r5, #0xc]
 	cmp r1, #0
@@ -1183,7 +1183,7 @@ func_020719BC: @ 0x020719BC
 	beq .L_02071A4C
 	add r0, r4, #0x6f
 	mov r2, #0x1f
-	bl func_020766C4
+	bl strzcpy
 .L_02071A4C:
 	ldr r1, [r5, #0x10]
 	cmp r1, #0
@@ -1192,7 +1192,7 @@ func_020719BC: @ 0x020719BC
 	beq .L_02071A6C
 	add r0, r4, #0x8e
 	mov r2, #0x1f
-	bl func_020766C4
+	bl strzcpy
 .L_02071A6C:
 	ldr r1, [r5, #0x14]
 	cmp r1, #0
@@ -1201,19 +1201,19 @@ func_020719BC: @ 0x020719BC
 	beq .L_02071A8C
 	add r0, r4, #0xad
 	mov r2, #0x4c
-	bl func_020766C4
+	bl strzcpy
 .L_02071A8C:
 	ldr r3, [r5, #0x18]
 	add r0, r4, #0x100
 	add r1, r5, #0x1c
 	mov r2, #0xb
 	str r3, [r4, #0xfc]
-	bl func_020766C4
+	bl strzcpy
 	ldr r0, data_02071BBC
 	add r1, r5, #0x27
 	add r0, r4, r0
 	mov r2, #3
-	bl func_020766C4
+	bl strzcpy
 	ldr r0, [r5, #0x2c]
 	adds r1, r5, #0x34
 	str r0, [r4, #0x110]
@@ -1224,7 +1224,7 @@ func_020719BC: @ 0x020719BC
 	beq .L_02071AE4
 	add r0, r4, #0x118
 	mov r2, #0x80
-	bl func_020766C4
+	bl strzcpy
 .L_02071AE4:
 	ldr r0, [r5, #0xb4]
 	str r0, [r4, #0x198]
@@ -1243,7 +1243,7 @@ func_020719BC: @ 0x020719BC
 	beq .L_02071B2C
 	add r0, r4, #0x1ac
 	mov r2, #0x33
-	bl func_020766C4
+	bl strzcpy
 .L_02071B2C:
 	ldr r0, [r5, #0x18]
 	str r0, [r4, #0xfc]
@@ -1285,8 +1285,8 @@ func_020719BC: @ 0x020719BC
 data_02071BBC: @ 0x02071BBC
 	.word 0x0000010B
 
-	arm_func_start func_02071BC0
-func_02071BC0: @ 0x02071BC0
+	arm_func_start gpiIntToDate
+gpiIntToDate: @ 0x02071BC0
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	ldr ip, data_02071C60
@@ -1324,7 +1324,7 @@ func_02071BC0: @ 0x02071BC0
 	popne {r4, r5, r6, r7, r8, sb, pc}
 	ldr r1, data_02071C6C
 	mov r0, r4
-	bl func_020761D4
+	bl Gs_StrCopy256
 	mov r0, #2
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, pc}
@@ -1525,7 +1525,7 @@ func_02071E38: @ 0x02071E38
 	mov r4, r0
 	b .L_02071EBC
 .L_02071E84:
-	bl func_020711A4
+	bl gpiProcessGetInfo
 	mov r4, r0
 	b .L_02071EBC
 .L_02071E90:
@@ -1625,7 +1625,7 @@ func_02071F6C: @ 0x02071F6C
 	streq r2, [ip, #0x424]
 	ldrne r2, [r1, #0x20]
 	strne r2, [r3, #0x20]
-	bl func_02071FCC
+	bl gpiDestroyOperation
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_02071FB4:
@@ -1636,8 +1636,8 @@ func_02071F6C: @ 0x02071F6C
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02071FCC
-func_02071FCC: @ 0x02071FCC
+	arm_func_start gpiDestroyOperation
+gpiDestroyOperation: @ 0x02071FCC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r1
@@ -1701,7 +1701,7 @@ func_02072074: @ 0x02072074
 	bne .L_020720B0
 	ldr r1, data_02072128
 	mov r0, r8
-	bl func_020761D4
+	bl Gs_StrCopy256
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, pc}
 .L_020720B0:
@@ -1740,8 +1740,8 @@ func_02072074: @ 0x02072074
 data_02072128: @ 0x02072128
 	.word 0x020C09E8
 
-	arm_func_start func_0207212C
-func_0207212C: @ 0x0207212C
+	arm_func_start gpiFailedOpCallback
+gpiFailedOpCallback: @ 0x0207212C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	movs r7, r0
@@ -1799,7 +1799,7 @@ func_0207212C: @ 0x0207212C
 	bne .L_020721F8
 	ldr r1, data_02072460
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x14
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -1835,7 +1835,7 @@ func_0207212C: @ 0x0207212C
 	bne .L_02072280
 	ldr r1, data_02072460
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x14
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -1868,7 +1868,7 @@ func_0207212C: @ 0x0207212C
 	bne .L_020722FC
 	ldr r1, data_02072460
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x14
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -1897,7 +1897,7 @@ func_0207212C: @ 0x0207212C
 	bne .L_02072368
 	ldr r1, data_02072460
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x14
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -1933,7 +1933,7 @@ func_0207212C: @ 0x0207212C
 	bne .L_020723EC
 	ldr r1, data_02072460
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x14
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -1987,8 +1987,8 @@ data_02072464: @ 0x02072464
 data_02072468: @ 0x02072468
 	.word 0x020C09B4
 
-	arm_func_start func_0207246C
-func_0207246C: @ 0x0207246C
+	arm_func_start gpiPeerFinishTransferMessage
+gpiPeerFinishTransferMessage: @ 0x0207246C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x24
 	movs r6, r1
@@ -2026,19 +2026,19 @@ func_0207246C: @ 0x0207246C
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_0206DF70
+	bl gpiSendOrBufferStringLen
 	cmp r0, #0
 	addne sp, sp, #0x24
 	popne {r4, r5, r6, r7, pc}
 	mov r0, r7
 	mov r1, r6
 	mov r2, #0
-	bl func_0206E074
+	bl gpiSendOrBufferChar
 	cmp r0, #0
 	addne sp, sp, #0x24
 	popne {r4, r5, r6, r7, pc}
 	mov r0, #0
-	bl GS_TimeFromTick
+	bl time
 	add r0, r0, #0x12c
 	str r0, [r6, #0x10]
 	mov r0, #0
@@ -2060,8 +2060,8 @@ data_0207254C: @ 0x0207254C
 data_02072550: @ 0x02072550
 	.word 0x020C0A54
 
-	arm_func_start func_02072554
-func_02072554: @ 0x02072554
+	arm_func_start gpiPeerStartTransferMessage
+gpiPeerStartTransferMessage: @ 0x02072554
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x4c
 	mov sb, r0
@@ -2104,8 +2104,8 @@ data_020725CC: @ 0x020725CC
 data_020725D0: @ 0x020725D0
 	.word 0x020C0A70
 
-	arm_func_start func_020725D4
-func_020725D4: @ 0x020725D4
+	arm_func_start gpiPeerAddMessage
+gpiPeerAddMessage: @ 0x020725D4
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x18
 	movs r7, r1
@@ -2179,14 +2179,14 @@ func_020725D4: @ 0x020725D4
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp, #0x14]
-	bl func_0206E2B4
+	bl gpiAppendStringToBufferLen
 	cmp r0, #0
 	addne sp, sp, #0x18
 	popne {r4, r5, r6, r7, r8, pc}
 	add r1, sp, #0
 	mov r0, r8
 	mov r2, #0
-	bl func_0206E3BC
+	bl gpiAppendCharToBuffer
 	cmp r0, #0
 	addne sp, sp, #0x18
 	popne {r4, r5, r6, r7, r8, pc}
@@ -2194,7 +2194,7 @@ func_020725D4: @ 0x020725D4
 	add r1, sp, #0
 	bl ArrayAppend
 	mov r0, #0
-	bl GS_TimeFromTick
+	bl time
 	add r0, r0, #0x12c
 	str r0, [r7, #0x10]
 	mov r0, #0
@@ -2235,7 +2235,7 @@ func_02072760: @ 0x02072760
 	bne .L_0207279C
 	ldr r1, data_020728E8
 	mov r0, r5
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0xc
 	mov r0, #3
 	pop {r4, r5, pc}
@@ -2256,7 +2256,7 @@ func_02072760: @ 0x02072760
 	mov r0, r5
 	mov r1, #3
 	mov r2, #0
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0xc
 	mov r0, #3
 	pop {r4, r5, pc}
@@ -2272,7 +2272,7 @@ func_02072760: @ 0x02072760
 	mov r0, r5
 	mov r1, #3
 	mov r2, #0
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0xc
 	mov r0, #3
 	pop {r4, r5, pc}
@@ -2316,7 +2316,7 @@ func_02072760: @ 0x02072760
 	mov r0, r5
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0xc
 	mov r0, #3
 	pop {r4, r5, pc}
@@ -2390,7 +2390,7 @@ func_0207295C: @ 0x0207295C
 	str r0, [r4, #8]
 	mov r0, #0
 	str r7, [r4, #0xc]
-	bl GS_TimeFromTick
+	bl time
 	add r0, r0, #0x12c
 	str r0, [r4, #0x10]
 	ldr r3, [r5, #0x434]
@@ -2486,14 +2486,14 @@ func_02072A44: @ 0x02072A44
 	mov r0, r4
 	mov r1, r6
 	ldr r7, [r6, #0x3c]
-	bl func_02072D28
+	bl gpiProcessPeer
 	ldr r1, [r6]
 	cmp r1, #0x6a
 	beq .L_02072B18
 	cmp r0, #0
 	bne .L_02072B18
 	mov r0, r5
-	bl GS_TimeFromTick
+	bl time
 	ldr r1, [r6, #0x10]
 	cmp r0, r1
 	ble .L_02072B24
@@ -2663,8 +2663,8 @@ func_02072CC8: @ 0x02072CC8
 	bl func_02089D80
 	pop {r4, pc}
 
-	arm_func_start func_02072D28
-func_02072D28: @ 0x02072D28
+	arm_func_start gpiProcessPeer
+gpiProcessPeer: @ 0x02072D28
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	ldr r1, [r5]
@@ -2692,7 +2692,7 @@ func_02072D28: @ 0x02072D28
 .L_02072D84:
 	mov r0, r6
 	mov r1, r5
-	bl func_02073124
+	bl gpiProcessPeerAcceptingConnection
 	mov r4, r0
 .L_02072D94:
 	cmp r4, #0
@@ -2734,7 +2734,7 @@ func_02072DCC: @ 0x02072DCC
 	str r1, [sp, #4]
 	ldr r1, [r6, #8]
 	add r2, r6, #0x28
-	bl func_0206DB94
+	bl gpiSendFromBuffer
 	ldr r1, [sp, #0xc]
 	cmp r1, #0
 	bne .L_02072E20
@@ -2770,7 +2770,7 @@ func_02072DCC: @ 0x02072DCC
 	add r3, sp, #8
 	mov r0, r7
 	add r2, r6, #0x18
-	bl func_0206DD14
+	bl gpiRecvToBuffer
 	cmp r0, #0
 	movne r0, #0x6a
 	strne r0, [r6]
@@ -2781,7 +2781,7 @@ func_02072DCC: @ 0x02072DCC
 	cmp r0, #0
 	ble .L_02072EC4
 	mov r0, #0
-	bl GS_TimeFromTick
+	bl time
 	add r0, r0, #0x12c
 	str r0, [r6, #0x10]
 .L_02072EC4:
@@ -2843,7 +2843,7 @@ func_02072DCC: @ 0x02072DCC
 	bne .L_02072F8C
 	ldr r1, data_0207304C
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x24
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -2854,7 +2854,7 @@ func_02072DCC: @ 0x02072DCC
 	bl func_0209A144
 	str r0, [r4, #8]
 	mov r0, #0
-	bl GS_TimeFromTick
+	bl time
 	str r0, [r4, #4]
 	mov r0, #0
 	str r0, [sp]
@@ -2938,7 +2938,7 @@ func_02073054: @ 0x02073054
 	mov r0, sb
 	mov r2, r6
 	mov r3, r4
-	bl func_0206DB94
+	bl gpiSendFromBuffer
 	ldr r1, [sp, #8]
 	cmp r1, #0
 	bne .L_020730D4
@@ -2970,8 +2970,8 @@ func_02073054: @ 0x02073054
 data_02073120: @ 0x02073120
 	.word 0x020C0B98
 
-	arm_func_start func_02073124
-func_02073124: @ 0x02073124
+	arm_func_start gpiProcessPeerAcceptingConnection
+gpiProcessPeerAcceptingConnection: @ 0x02073124
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x184
 	mov r5, r1
@@ -2994,7 +2994,7 @@ func_02073124: @ 0x02073124
 	add r3, sp, #8
 	mov r0, r6
 	add r2, r5, #0x18
-	bl func_0206DD14
+	bl gpiRecvToBuffer
 	cmp r0, #0
 	addne sp, sp, #0x184
 	popne {r4, r5, r6, r7, pc}
@@ -3188,7 +3188,7 @@ func_02073370: @ 0x02073370
 	bne .L_020733F8
 	ldr r1, data_020736A0
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x1c
 	mov r0, #3
 	pop {r4, r5, r6, r7, pc}
@@ -3204,7 +3204,7 @@ func_02073370: @ 0x02073370
 	bne .L_02073434
 	ldr r1, data_020736A0
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x1c
 	mov r0, #3
 	pop {r4, r5, r6, r7, pc}
@@ -3288,7 +3288,7 @@ func_02073370: @ 0x02073370
 	str r1, [sp, #4]
 	ldr r1, [r6, #8]
 	add r2, r6, #0x18
-	bl func_0206DD14
+	bl gpiRecvToBuffer
 	cmp r0, #0
 	addne sp, sp, #0x1c
 	popne {r4, r5, r6, r7, pc}
@@ -3314,7 +3314,7 @@ func_02073370: @ 0x02073370
 	ble .L_020735D4
 	ldr r1, data_020736C0
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x1c
 	mov r0, #3
 	pop {r4, r5, r6, r7, pc}
@@ -3335,7 +3335,7 @@ func_02073370: @ 0x02073370
 	beq .L_02073620
 	ldr r1, data_020736C8
 	mov r0, r7
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x1c
 	mov r0, #3
 	pop {r4, r5, r6, r7, pc}
@@ -3363,7 +3363,7 @@ func_02073370: @ 0x02073370
 	add r3, sp, #0x10
 	mov r0, r7
 	add r2, r6, #0x28
-	bl func_0206DB94
+	bl gpiSendFromBuffer
 	ldr r1, [sp, #0x10]
 	cmp r1, #0
 	bne .L_0207368C
@@ -3599,8 +3599,8 @@ func_020738D0: @ 0x020738D0
 	add sp, sp, #0x20
 	pop {r4, pc}
 
-	arm_func_start func_0207390C
-func_0207390C: @ 0x0207390C
+	arm_func_start gpiProfileListAdd
+gpiProfileListAdd: @ 0x0207390C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x20
 	mov r5, r0
@@ -3697,7 +3697,7 @@ func_020739F8: @ 0x020739F8
 	mov r0, r5
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0x20
 	mov r0, #3
 	pop {r4, r5, r6, pc}
@@ -3716,7 +3716,7 @@ func_020739F8: @ 0x020739F8
 	mov r0, r5
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0x20
 	mov r0, #3
 	pop {r4, r5, r6, pc}
@@ -3736,7 +3736,7 @@ func_020739F8: @ 0x020739F8
 	bne .L_02073B00
 	ldr r1, data_02073B54
 	mov r0, r5
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x20
 	mov r0, #1
 	pop {r4, r5, r6, pc}
@@ -3873,7 +3873,7 @@ func_02073C5C: @ 0x02073C5C
 	bne .L_02073CA4
 	ldr r1, data_02073DA8
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #4
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3990,7 +3990,7 @@ func_02073DB8: @ 0x02073DB8
 	add r3, sp, #0xa0
 	mov r0, sl
 	add r2, sb, #0x18
-	bl func_0206DB94
+	bl gpiSendFromBuffer
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -4017,7 +4017,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	mov r1, #4
 	mov r2, #0
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #4
 	add sp, sp, ip
@@ -4421,7 +4421,7 @@ func_02073DB8: @ 0x02073DB8
 	add r3, sp, #0x9c
 	mov r0, sl
 	add r2, sb, #8
-	bl func_0206DD14
+	bl gpiRecvToBuffer
 	cmp r0, #0
 	beq .L_020744D0
 	cmp r0, #3
@@ -4435,7 +4435,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	mov r1, #3
 	mov r2, #0
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -4495,7 +4495,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	add r2, sp, #0x90
 	mov r3, r5
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -4510,7 +4510,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	add r2, sp, #0x90
 	mov r3, r5
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -4548,7 +4548,7 @@ func_02073DB8: @ 0x02073DB8
 	bne .L_02074684
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -4574,7 +4574,7 @@ func_02073DB8: @ 0x02073DB8
 	ldr r1, [sb, #8]
 	add r2, sp, #0x90
 	mov r3, r5
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -4587,7 +4587,7 @@ func_02073DB8: @ 0x02073DB8
 	add r0, r7, #4
 	mov r1, r6
 	mov r2, r4
-	bl func_020766C4
+	bl strzcpy
 	b .L_020747DC
 .L_0207470C:
 	ldr r1, data_02074D3C
@@ -4598,7 +4598,7 @@ func_02073DB8: @ 0x02073DB8
 	ldr r2, [sp, #0x4c]
 	add r0, r7, #0x23
 	mov r1, r6
-	bl func_020766C4
+	bl strzcpy
 	b .L_020747DC
 .L_02074734:
 	ldr r1, data_02074D40
@@ -4609,7 +4609,7 @@ func_02073DB8: @ 0x02073DB8
 	add r0, r7, #0x38
 	mov r1, r6
 	mov r2, r4
-	bl func_020766C4
+	bl strzcpy
 	b .L_020747DC
 .L_0207475C:
 	ldr r1, data_02074D44
@@ -4620,7 +4620,7 @@ func_02073DB8: @ 0x02073DB8
 	add r0, r7, #0x57
 	mov r1, r6
 	mov r2, r4
-	bl func_020766C4
+	bl strzcpy
 	b .L_020747DC
 .L_02074784:
 	ldr r1, data_02074D48
@@ -4631,7 +4631,7 @@ func_02073DB8: @ 0x02073DB8
 	ldr r2, [sp, #0x50]
 	add r0, r7, #0x76
 	mov r1, r6
-	bl func_020766C4
+	bl strzcpy
 	b .L_020747DC
 .L_020747AC:
 	ldr r1, data_02074D30
@@ -4659,7 +4659,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -4735,7 +4735,7 @@ func_02073DB8: @ 0x02073DB8
 	add r2, sp, #0x90
 	add r3, sp, #0xec
 	mov r0, sl
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -4752,7 +4752,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -4764,7 +4764,7 @@ func_02073DB8: @ 0x02073DB8
 	bne .L_020749A8
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -4775,7 +4775,7 @@ func_02073DB8: @ 0x02073DB8
 	add r0, r4, #4
 	add r1, sb, #0x5c
 	mov r2, #0x33
-	bl func_020766C4
+	bl strzcpy
 	add r0, sp, #0x28c
 	ldrsb r0, [r0, #0x60]
 	add r1, sp, #0xd4
@@ -4813,7 +4813,7 @@ func_02073DB8: @ 0x02073DB8
 	bne .L_02074A64
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -4834,7 +4834,7 @@ func_02073DB8: @ 0x02073DB8
 	add r2, sp, #0x90
 	add r3, sp, #0xec
 	mov r0, sl
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -4851,7 +4851,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -4870,7 +4870,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r0, sl
 	add r2, sp, #0x90
 	mov r3, r6
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -4889,7 +4889,7 @@ func_02073DB8: @ 0x02073DB8
 	bne .L_02074B88
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -4902,7 +4902,7 @@ func_02073DB8: @ 0x02073DB8
 	bne .L_02074BB8
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -4916,7 +4916,7 @@ func_02073DB8: @ 0x02073DB8
 	ldr r0, [r8, #0x38]
 	mov r2, r5
 	ldr r0, [r3, r0, lsl #2]
-	bl func_020766C4
+	bl strzcpy
 	ldr r0, [r8, #0x38]
 	add r0, r0, #1
 	str r0, [r8, #0x38]
@@ -4937,7 +4937,7 @@ func_02073DB8: @ 0x02073DB8
 	bne .L_02074C3C
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -4950,7 +4950,7 @@ func_02073DB8: @ 0x02073DB8
 	bne .L_02074C6C
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -4966,7 +4966,7 @@ func_02073DB8: @ 0x02073DB8
 	mov r2, r4
 	sub r0, r0, #1
 	ldr r0, [r3, r0, lsl #2]
-	bl func_020766C4
+	bl strzcpy
 	b .L_02074DA4
 	.global data_02074C9C
 data_02074C9C: @ 0x02074C9C
@@ -5126,7 +5126,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5165,7 +5165,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_02074E38
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5199,7 +5199,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	add r2, sp, #0x90
 	mov r3, r4
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5234,7 +5234,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_02074F44
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5261,7 +5261,7 @@ data_02074D58: @ 0x02074D58
 	ldr r1, [sb, #8]
 	add r2, sp, #0x90
 	mov r3, r4
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5274,7 +5274,7 @@ data_02074D58: @ 0x02074D58
 	ldr r2, [sp, #0x64]
 	add r0, r8, #0x28
 	mov r1, r5
-	bl func_020766C4
+	bl strzcpy
 	b .L_02074FF4
 .L_02074FD0:
 	ldr r1, data_02074D38
@@ -5285,7 +5285,7 @@ data_02074D58: @ 0x02074D58
 	ldr r2, [sp, #0x68]
 	add r0, r8, #4
 	mov r1, r5
-	bl func_020766C4
+	bl strzcpy
 .L_02074FF4:
 	ldr r1, data_02075A20
 	mov r0, r4
@@ -5322,7 +5322,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5361,7 +5361,7 @@ data_02074D58: @ 0x02074D58
 	add r2, sp, #0x90
 	add r3, sp, #0xec
 	mov r0, sl
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5378,7 +5378,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5405,7 +5405,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5421,7 +5421,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_020751FC
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5458,7 +5458,7 @@ data_02074D58: @ 0x02074D58
 	add r2, sp, #0x90
 	add r3, sp, #0xec
 	mov r0, sl
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5475,7 +5475,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5502,7 +5502,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5521,7 +5521,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_02075374
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5559,7 +5559,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_02075404
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5575,7 +5575,7 @@ data_02074D58: @ 0x02074D58
 	add r2, sp, #0x90
 	add r3, sp, #0xec
 	mov r0, sl
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5592,7 +5592,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5621,7 +5621,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	add r2, sp, #0x90
 	mov r3, r5
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5650,7 +5650,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_02075564
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5684,7 +5684,7 @@ data_02074D58: @ 0x02074D58
 	ldr r1, [sb, #8]
 	add r2, sp, #0x90
 	mov r3, r5
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5697,7 +5697,7 @@ data_02074D58: @ 0x02074D58
 	add r0, r8, #4
 	mov r1, r6
 	mov r2, r4
-	bl func_020766C4
+	bl strzcpy
 	b .L_020756DC
 .L_0207560C:
 	ldr r1, data_02074D3C
@@ -5708,7 +5708,7 @@ data_02074D58: @ 0x02074D58
 	ldr r2, [sp, #0x7c]
 	add r0, r8, #0x23
 	mov r1, r6
-	bl func_020766C4
+	bl strzcpy
 	b .L_020756DC
 .L_02075634:
 	ldr r1, data_02075A3C
@@ -5719,7 +5719,7 @@ data_02074D58: @ 0x02074D58
 	add r0, r8, #0x38
 	mov r1, r6
 	mov r2, r4
-	bl func_020766C4
+	bl strzcpy
 	b .L_020756DC
 .L_0207565C:
 	ldr r1, data_02075A40
@@ -5730,7 +5730,7 @@ data_02074D58: @ 0x02074D58
 	add r0, r8, #0x57
 	mov r1, r6
 	mov r2, r4
-	bl func_020766C4
+	bl strzcpy
 	b .L_020756DC
 .L_02075684:
 	ldr r1, data_02074D48
@@ -5741,7 +5741,7 @@ data_02074D58: @ 0x02074D58
 	ldr r2, [sp, #0x80]
 	add r0, r8, #0x76
 	mov r1, r6
-	bl func_020766C4
+	bl strzcpy
 	b .L_020756DC
 .L_020756AC:
 	ldr r1, data_02075A38
@@ -5769,7 +5769,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5809,7 +5809,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_020757B0
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5825,7 +5825,7 @@ data_02074D58: @ 0x02074D58
 	add r2, sp, #0x90
 	add r3, sp, #0xec
 	mov r0, sl
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5842,7 +5842,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -5860,7 +5860,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_02075874
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5879,7 +5879,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	add r2, sp, #0x90
 	mov r3, r5
-	bl func_02076214
+	bl gpiReadKeyAndValue
 	cmp r0, #0
 	ldrne ip, data_02074C9C
 	addne sp, sp, ip
@@ -5899,7 +5899,7 @@ data_02074D58: @ 0x02074D58
 	bne .L_02075908
 	ldr r1, data_02074D34
 	mov r0, sl
-	bl func_020761D4
+	bl Gs_StrCopy256
 	ldr ip, data_02074C9C
 	mov r0, #1
 	add sp, sp, ip
@@ -5907,7 +5907,7 @@ data_02074D58: @ 0x02074D58
 .L_02075908:
 	mov r1, fp
 	mov r2, r4
-	bl func_020766C4
+	bl strzcpy
 	add r8, r8, #1
 	b .L_0207598C
 .L_0207591C:
@@ -5936,7 +5936,7 @@ data_02074D58: @ 0x02074D58
 	mov r0, sl
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	ldr ip, data_02074C9C
 	mov r0, #3
 	add sp, sp, ip
@@ -6076,7 +6076,7 @@ func_02075A58: @ 0x02075A58
 .L_02075AE4:
 	ldr r1, data_02075C40
 	mov r0, sb
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0xc
 	mov r0, #2
 	pop {r4, r5, r6, r7, r8, sb, pc}
@@ -6097,7 +6097,7 @@ func_02075A58: @ 0x02075A58
 	mov r1, r8
 	add r0, r0, #0x28
 	mov r2, #0x1f
-	bl func_020766C4
+	bl strzcpy
 .L_02075B40:
 	cmp r7, #0
 	ldreq r0, [sp, #4]
@@ -6108,7 +6108,7 @@ func_02075A58: @ 0x02075A58
 	mov r1, r7
 	add r0, r0, #0x47
 	mov r2, #0x15
-	bl func_020766C4
+	bl strzcpy
 .L_02075B68:
 	cmp r6, #0
 	ldreq r0, [sp, #4]
@@ -6119,7 +6119,7 @@ func_02075A58: @ 0x02075A58
 	mov r1, r6
 	add r0, r0, #0x5c
 	mov r2, #0x33
-	bl func_020766C4
+	bl strzcpy
 .L_02075B90:
 	ldr r0, [sp, #4]
 	add r0, r0, #0x5c
@@ -6133,7 +6133,7 @@ func_02075A58: @ 0x02075A58
 	mov r1, r5
 	add r0, r0, #0x8f
 	mov r2, #0x1f
-	bl func_020766C4
+	bl strzcpy
 .L_02075BC4:
 	cmp r4, #0
 	ldreq r0, [sp, #4]
@@ -6144,7 +6144,7 @@ func_02075A58: @ 0x02075A58
 	mov r1, r4
 	add r0, r0, #0xae
 	mov r2, #0x1f
-	bl func_020766C4
+	bl strzcpy
 .L_02075BEC:
 	ldr r0, [sp, #0x34]
 	ldr r2, [sp, #0x30]
@@ -6193,7 +6193,7 @@ func_02075C44: @ 0x02075C44
 	popne {r4, r5, pc}
 	ldr r1, [sp, #0xc]
 	mov r0, r5
-	bl func_02075D9C
+	bl gpiStartProfileSearch
 	cmp r0, #0
 	addne sp, sp, #0x14
 	popne {r4, r5, pc}
@@ -6225,7 +6225,7 @@ func_02075CD8: @ 0x02075CD8
 	bne .L_02075D14
 	ldr r1, data_02075D98
 	mov r0, r6
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #4
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -6259,7 +6259,7 @@ func_02075CD8: @ 0x02075CD8
 	popne {r4, r5, r6, r7, pc}
 	ldr r1, data_02075D98
 	mov r0, r6
-	bl func_020761D4
+	bl Gs_StrCopy256
 	mov r0, #1
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
@@ -6267,8 +6267,8 @@ func_02075CD8: @ 0x02075CD8
 data_02075D98: @ 0x02075D98
 	.word 0x020C0D00
 
-	arm_func_start func_02075D9C
-func_02075D9C: @ 0x02075D9C
+	arm_func_start gpiStartProfileSearch
+gpiStartProfileSearch: @ 0x02075D9C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r5, r1
@@ -6285,7 +6285,7 @@ func_02075D9C: @ 0x02075D9C
 	bne .L_02075DEC
 	ldr r1, data_02075F84
 	mov r0, r6
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #8
 	mov r0, #1
 	pop {r4, r5, r6, pc}
@@ -6306,7 +6306,7 @@ func_02075D9C: @ 0x02075D9C
 	mov r0, r6
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #8
 	mov r0, #3
 	pop {r4, r5, r6, pc}
@@ -6322,7 +6322,7 @@ func_02075D9C: @ 0x02075D9C
 	mov r0, r6
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #8
 	mov r0, #3
 	pop {r4, r5, r6, pc}
@@ -6338,7 +6338,7 @@ func_02075D9C: @ 0x02075D9C
 	mov r0, r6
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #8
 	mov r0, #3
 	pop {r4, r5, r6, pc}
@@ -6387,7 +6387,7 @@ func_02075D9C: @ 0x02075D9C
 	mov r0, r6
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #8
 	mov r0, #3
 	pop {r4, r5, r6, pc}
@@ -6481,7 +6481,7 @@ func_0207602C: @ 0x0207602C
 	mov r1, r5
 	mov r3, lr
 	mov r2, #0xc9
-	bl func_02072554
+	bl gpiPeerStartTransferMessage
 	cmp r0, #0
 	addne sp, sp, #0x20
 	popne {r4, r5, r6, pc}
@@ -6501,7 +6501,7 @@ func_0207602C: @ 0x0207602C
 	mov r0, r6
 	mov r1, r5
 	mvn r3, #0
-	bl func_0207246C
+	bl gpiPeerFinishTransferMessage
 	cmp r0, #0
 	moveq r0, #0
 	add sp, sp, #0x20
@@ -6540,7 +6540,7 @@ func_020760D0: @ 0x020760D0
 	mov r0, r6
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0x10
 	mov r0, #3
 	pop {r4, r5, r6, pc}
@@ -6557,7 +6557,7 @@ func_020760D0: @ 0x020760D0
 	bne .L_02076184
 	ldr r1, data_020761D0
 	mov r0, r6
-	bl func_020761D4
+	bl Gs_StrCopy256
 	add sp, sp, #0x10
 	mov r0, #1
 	pop {r4, r5, r6, pc}
@@ -6590,15 +6590,15 @@ data_020761CC: @ 0x020761CC
 data_020761D0: @ 0x020761D0
 	.word 0x020C1104
 
-	arm_func_start func_020761D4
-func_020761D4: @ 0x020761D4
+	arm_func_start Gs_StrCopy256
+Gs_StrCopy256: @ 0x020761D4
 	ldr ip, data_020761E4
 	ldr r0, [r0]
 	mov r2, #0x100
 	bx ip
 	.global data_020761E4
 data_020761E4: @ 0x020761E4
-	.word func_020766C4
+	.word strzcpy
 
 	arm_func_start func_020761E8
 func_020761E8: @ 0x020761E8
@@ -6609,13 +6609,13 @@ func_020761E8: @ 0x020761E8
 	mov r1, r2
 	mov r0, r4
 	mov r2, #0x100
-	bl func_020766C4
+	bl strzcpy
 	str r5, [r4, #0x418]
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02076214
-func_02076214: @ 0x02076214
+	arm_func_start gpiReadKeyAndValue
+gpiReadKeyAndValue: @ 0x02076214
 	push {r4, r5, r6, r7, r8, lr}
 	movs r7, r1
 	mov r8, r0
@@ -6657,7 +6657,7 @@ func_02076214: @ 0x02076214
 	mov r0, r8
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	mov r0, #3
 	pop {r4, r5, r6, r7, r8, pc}
 .L_020762B8:
@@ -6677,7 +6677,7 @@ func_02076214: @ 0x02076214
 	mov r0, r8
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	mov r0, #3
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02076300:
@@ -6690,7 +6690,7 @@ func_02076214: @ 0x02076214
 	mov r0, r8
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	mov r0, #3
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02076330:
@@ -6714,7 +6714,7 @@ func_02076214: @ 0x02076214
 	mov r0, r8
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	mov r0, #3
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02076384:
@@ -6790,7 +6790,7 @@ func_020763E4: @ 0x020763E4
 	mov r0, r5
 	mov r1, #3
 	mov r2, #1
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 	add sp, sp, #0xc
 	mov r0, #3
 	pop {r4, r5, pc}
@@ -6976,7 +6976,7 @@ func_020765E0: @ 0x020765E0
 	moveq r2, #0
 	mov r0, r7
 	mov r1, #4
-	bl func_0206E7E8
+	bl gpiCallErrorCallback
 .L_02076690:
 	add sp, sp, #0x14
 	mov r0, #1
@@ -7004,8 +7004,8 @@ func_020766B8: @ 0x020766B8
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_020766C4
-func_020766C4: @ 0x020766C4
+	arm_func_start strzcpy
+strzcpy: @ 0x020766C4
 	push {r4, r5, r6, lr}
 	movs r6, r0
 	mov r5, r1
@@ -8029,8 +8029,8 @@ data_0207735C: @ 0x0207735C
 data_02077360: @ 0x02077360
 	.word 0x00004647
 
-	arm_func_start func_02077364
-func_02077364: @ 0x02077364
+	arm_func_start gti2GetChallenge
+gti2GetChallenge: @ 0x02077364
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	movs sl, r0
@@ -8175,8 +8175,8 @@ func_020774A4: @ 0x020774A4
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02077550
-func_02077550: @ 0x02077550
+	arm_func_start gti2BufferShorten
+gti2BufferShorten: @ 0x02077550
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	mvn r1, #0
@@ -8225,8 +8225,8 @@ data_020775E4: @ 0x020775E4
 data_020775E8: @ 0x020775E8
 	.word 0x020C1334
 
-	arm_func_start func_020775EC
-func_020775EC: @ 0x020775EC
+	arm_func_start gti2BufferWriteData
+gti2BufferWriteData: @ 0x020775EC
 	push {r4, r5, r6, lr}
 	movs r5, r1
 	mov r6, r0
@@ -8269,8 +8269,8 @@ data_02077670: @ 0x02077670
 data_02077674: @ 0x02077674
 	.word 0x020C1328
 
-	arm_func_start func_02077678
-func_02077678: @ 0x02077678
+	arm_func_start gti2BufferWriteUShort
+gti2BufferWriteUShort: @ 0x02077678
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -8306,8 +8306,8 @@ data_020776E4: @ 0x020776E4
 data_020776E8: @ 0x020776E8
 	.word 0x020C1328
 
-	arm_func_start func_020776EC
-func_020776EC: @ 0x020776EC
+	arm_func_start gti2BufferWriteByte
+gti2BufferWriteByte: @ 0x020776EC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -8360,8 +8360,8 @@ func_02077754: @ 0x02077754
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_0207778C
-func_0207778C: @ 0x0207778C
+	arm_func_start gti2UnrecognizedMessageCallback
+gti2UnrecognizedMessageCallback: @ 0x0207778C
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r4, [sp, #0x24]
@@ -8520,8 +8520,8 @@ data_020779A4: @ 0x020779A4
 data_020779A8: @ 0x020779A8
 	.word 0x020C13C4
 
-	arm_func_start func_020779AC
-func_020779AC: @ 0x020779AC
+	arm_func_start gti2ReceiveFilterCallback
+gti2ReceiveFilterCallback: @ 0x020779AC
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r7, r0
@@ -8601,8 +8601,8 @@ data_02077AB4: @ 0x02077AB4
 data_02077AB8: @ 0x02077AB8
 	.word 0x0000012D
 
-	arm_func_start func_02077ABC
-func_02077ABC: @ 0x02077ABC
+	arm_func_start gti2SendFilterCallback
+gti2SendFilterCallback: @ 0x02077ABC
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r7, r0
@@ -8682,8 +8682,8 @@ data_02077BC4: @ 0x02077BC4
 data_02077BC8: @ 0x02077BC8
 	.word 0x00000101
 
-	arm_func_start func_02077BCC
-func_02077BCC: @ 0x02077BCC
+	arm_func_start gti2PingCallback
+gti2PingCallback: @ 0x02077BCC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r4, r0
@@ -8744,8 +8744,8 @@ data_02077C98: @ 0x02077C98
 data_02077C9C: @ 0x02077C9C
 	.word 0x020C13C4
 
-	arm_func_start func_02077CA0
-func_02077CA0: @ 0x02077CA0
+	arm_func_start gti2ClosedCallback
+gti2ClosedCallback: @ 0x02077CA0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r4, r0
@@ -8806,8 +8806,8 @@ data_02077D6C: @ 0x02077D6C
 data_02077D70: @ 0x02077D70
 	.word 0x020C13C4
 
-	arm_func_start func_02077D74
-func_02077D74: @ 0x02077D74
+	arm_func_start gti2ReceivedCallback
+gti2ReceivedCallback: @ 0x02077D74
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r7, r0
@@ -8880,8 +8880,8 @@ data_02077E68: @ 0x02077E68
 data_02077E6C: @ 0x02077E6C
 	.word 0x020C13C4
 
-	arm_func_start func_02077E70
-func_02077E70: @ 0x02077E70
+	arm_func_start gti2ConnectedCallback
+gti2ConnectedCallback: @ 0x02077E70
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r7, r0
@@ -8955,8 +8955,8 @@ data_02077F68: @ 0x02077F68
 data_02077F6C: @ 0x02077F6C
 	.word 0x020C13C4
 
-	arm_func_start func_02077F70
-func_02077F70: @ 0x02077F70
+	arm_func_start gti2ConnectAttemptCallback
+gti2ConnectAttemptCallback: @ 0x02077F70
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	movs r7, r0
@@ -9044,8 +9044,8 @@ data_02078094: @ 0x02078094
 data_02078098: @ 0x02078098
 	.word 0x020C13C4
 
-	arm_func_start func_0207809C
-func_0207809C: @ 0x0207809C
+	arm_func_start gti2SocketErrorCallback
+gti2SocketErrorCallback: @ 0x0207809C
 	push {r4, lr}
 	movs r4, r0
 	bne .L_020780BC
@@ -9177,7 +9177,7 @@ func_02078220: @ 0x02078220
 	bl func_02078B48
 	mov r0, r4
 	mov r1, #0
-	bl func_02077CA0
+	bl gti2ClosedCallback
 	mov r0, r4
 	bl func_0207A9DC
 	pop {r4, pc}
@@ -9340,7 +9340,7 @@ func_020783F0: @ 0x020783F0
 	mov r0, r4
 	mov r3, r2
 	mov r1, #6
-	bl func_02077E70
+	bl gti2ConnectedCallback
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -9460,7 +9460,7 @@ func_020785A0: @ 0x020785A0
 	ldmne r4, {r0, r1, r2, r3}
 	stmne ip, {r0, r1, r2, r3}
 	add r0, sp, #0
-	bl func_02077364
+	bl gti2GetChallenge
 	add r1, sp, #0
 	add r0, r5, #0x68
 	bl func_0207722C
@@ -9645,7 +9645,7 @@ func_020787B8: @ 0x020787B8
 	ldr r3, [sp, #0x18]
 	mov r0, r5
 	mov r1, #0
-	bl func_02077ABC
+	bl gti2SendFilterCallback
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	add sp, sp, #0x10
@@ -9671,7 +9671,7 @@ func_0207884C: @ 0x0207884C
 	add r1, sp, #8
 	add r2, sp, #0
 	mov r4, r3
-	bl func_0207B048
+	bl gt2StringToAddress
 	cmp r0, #0
 	beq .L_02078890
 	ldr r2, [sp, #8]

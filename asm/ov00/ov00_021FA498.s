@@ -145,13 +145,13 @@ ov00_func_021FA63C: @ 0x021FA63C
 	mov r0, r5
 	add r1, r6, #4
 	mov r2, #0x28
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldrh r2, [r4, #0x22]
 	mov r0, r5
 	add r1, r6, #0x30
 	str r2, [r6]
 	mov r2, #0x28
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r6]
 	str r0, [r6, #0x2c]
 	pop {r4, r5, r6, pc}

@@ -2,8 +2,8 @@
 	.type MTX_RotY33_, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
-	.set MemCopy32, 0x0200A534
-	.type MemCopy32, %function
+	.set MIi_CpuCopy32, 0x0200A534
+	.type MIi_CpuCopy32, %function
 	.set func_02032FE4, 0x02032FE4
 	.type func_02032FE4, %function
 	.set ext_arm_02033000, 0x02033000

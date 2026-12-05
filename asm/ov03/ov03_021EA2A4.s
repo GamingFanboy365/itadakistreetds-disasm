@@ -3601,7 +3601,7 @@ ov03_func_021ECF44: @ 0x021ECF44
 	mov r0, r8
 	mov r1, r5
 	mov r2, r6
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sb, sb, #1
 	cmp sb, r4
 	add sl, sl, #6

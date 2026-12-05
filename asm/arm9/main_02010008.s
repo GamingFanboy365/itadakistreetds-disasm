@@ -928,7 +928,7 @@ func_02010ACC: @ 0x02010ACC
 	cmp r3, #5
 	blt .L_02010B3C
 	ldr r0, data_02010B84
-	bl func_020086F4
+	bl OS_InitMutex
 	ldr r1, data_02010B88
 	ldr r0, data_02010B8C
 	ldr r1, [r1]
@@ -3708,7 +3708,7 @@ func_02012BEC: @ 0x02012BEC
 	ldr r0, data_02012DC0
 	ldr r1, data_02012DC4
 	mov r2, #0xa
-	bl func_020084C4
+	bl OS_InitMessageQueue
 	mov r6, #0
 	mov r4, #0x8000
 	ldr sl, data_02012DC8
@@ -5537,7 +5537,7 @@ func_02014480: @ 0x02014480
 	str r4, [sp, #8]
 	str r5, [sp, #0xc]
 	str r3, [sp, #0x10]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, sp, #0
 	mov r1, #0x30
 	bl func_02012F5C
@@ -5643,7 +5643,7 @@ func_020146E8: @ 0x020146E8
 	mov r0, r4
 	mov r2, #0x1c
 	strh r3, [sp]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, sp, #0
 	mov r1, #0x20
 	bl func_02012F5C
@@ -8267,7 +8267,7 @@ func_020169D4: @ 0x020169D4
 	mov r1, r6
 	add r0, r6, #0x9c
 	mov r2, #0x9c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	strb r7, [r6, #0xc]
 	bl func_02017B44
 	mov r4, r0
@@ -8284,7 +8284,7 @@ func_020169D4: @ 0x020169D4
 	mov r1, r6
 	add r0, r6, #0x9c
 	mov r2, #0x9c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	strb r7, [r6, #0xc]
 	add r7, r6, #0x1f8
 .L_02016AA4:
@@ -8327,7 +8327,7 @@ func_020169D4: @ 0x020169D4
 	mov r1, r6
 	add r0, r6, #0x9c
 	mov r2, #0x9c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	strb r7, [r6, #0xc]
 	add r4, r6, #0x1f8
 	mov r7, #0
@@ -8371,7 +8371,7 @@ func_020169D4: @ 0x020169D4
 	mov r1, r6
 	add r0, r6, #0x9c
 	mov r2, #0x9c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	strb r7, [r6, #0xc]
 	ldrb r1, [r6, #0x1d]
 	mov r0, r5
@@ -9425,7 +9425,7 @@ func_02017A00: @ 0x02017A00
 	str lr, [sp]
 	str r3, [sp, #0x10]
 	str ip, [sp, #0x18]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, sp, #0
 	bl func_02017B8C
 	add sp, sp, #0x9c
@@ -9445,11 +9445,11 @@ func_02017A44: @ 0x02017A44
 	str lr, [sp]
 	str ip, [sp, #0x10]
 	str r3, [sp, #0x18]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [sp, #0xa0]
 	add r1, sp, #0x5c
 	mov r2, #0x40
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r0, sp, #0
 	bl func_02017B8C
 	add sp, sp, #0x9c
@@ -9595,7 +9595,7 @@ func_02017B8C: @ 0x02017B8C
 	ldr r1, data_02017C04
 	mov r0, r5
 	mov r2, #0x9c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, #1

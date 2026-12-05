@@ -2013,7 +2013,7 @@ ov01_func_02226424: @ 0x02226424
 	ldr r1, ov01_data_02226B8C
 	mla r0, r2, r0, r3
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02226B4C
 	mov r1, #0
 	bl func_02059468
@@ -2061,7 +2061,7 @@ ov01_func_02226424: @ 0x02226424
 	ldr r1, ov01_data_02226B8C
 	mla r0, r2, r0, r3
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02226B4C
 	mov r1, #0
 	bl func_02059468
@@ -2731,7 +2731,7 @@ ov01_func_02226BBC: @ 0x02226BBC
 	ldr r1, ov01_data_02227BEC
 	mla r0, r2, r0, r3
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02227BA8
 	mov r1, #0
 	bl func_02059468
@@ -2979,7 +2979,7 @@ ov01_func_02226BBC: @ 0x02226BBC
 	ldr r1, ov01_data_02227BEC
 	mla r0, r2, r0, r3
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02227BA8
 	mov r1, #0
 	bl func_02059468
@@ -5871,7 +5871,7 @@ ov01_func_02229C48: @ 0x02229C48
 	ldr r1, ov01_data_02229F84
 	mla r0, r2, r0, r3
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02229F88
 	mov r1, #0
 	bl func_02059468
@@ -5998,7 +5998,7 @@ ov01_func_02229C48: @ 0x02229C48
 	ldr r1, ov01_data_02229F84
 	mla r0, r2, r0, r3
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02229F88
 	mov r1, #0
 	bl func_02059468

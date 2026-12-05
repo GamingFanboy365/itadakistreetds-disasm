@@ -9951,7 +9951,7 @@ func_02020018: @ 0x02020018
 	ldr r0, data_02020204
 	ldr r1, data_02020208
 	mov r2, #0x9c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	bl DC_FlushAll
 	ldr r0, data_020201F4
 	add r0, r0, #0xfe000000

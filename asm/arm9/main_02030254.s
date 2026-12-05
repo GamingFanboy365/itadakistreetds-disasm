@@ -2730,10 +2730,10 @@ func_02032264: @ 0x02032264
 func_02032294: @ 0x02032294
 	push {r4, lr}
 	mov r0, #0
-	bl func_02008B3C
+	bl OS_GetArenaLo
 	mov r4, r0
 	mov r0, #0
-	bl func_02008B50
+	bl OS_GetArenaHi
 	add r1, r4, #0xf
 	bic r2, r0, #0xf
 	bic r0, r1, #0xf
@@ -4072,7 +4072,7 @@ func_02033304: @ 0x02033304
 	b .L_02033348
 .L_02033334:
 	ldm r5, {r0, r1, r2}
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	b .L_02033348
 .L_02033340:
 	ldm r5, {r0, r1, r2}

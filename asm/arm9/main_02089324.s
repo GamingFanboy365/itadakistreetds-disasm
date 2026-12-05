@@ -266,7 +266,7 @@ func_0208958C: @ 0x0208958C
 	mov r3, #0
 	add r0, r2, r0
 	str r3, [r1]
-	bl func_020086F4
+	bl OS_InitMutex
 	bl func_02089324
 	mov r0, #0
 	add sp, sp, #4
@@ -2947,7 +2947,7 @@ func_0208B648: @ 0x0208B648
 	ldr r0, [r0]
 	add r2, sp, #0x10
 	add r0, r0, #0x1c
-	bl func_0206B9D8
+	bl gpGetBuddyStatus
 	ldr r0, [sp, #0x14]
 	cmp r0, #6
 	movne r5, #0xb
@@ -5103,7 +5103,7 @@ func_0208D278: @ 0x0208D278
 	mov r2, r4
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_0206B9D8
+	bl gpGetBuddyStatus
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #1
@@ -5349,7 +5349,7 @@ func_0208D5EC: @ 0x0208D5EC
 	ldr r1, [sp, #0x1c]
 	ldr r0, [r0, #4]
 	add r2, sp, #0x38
-	bl func_0206B9D8
+	bl gpGetBuddyStatus
 	bl func_0208D204
 	mov r4, fp
 	cmp r5, #0
@@ -5764,7 +5764,7 @@ func_0208DB70: @ 0x0208DB70
 	ldr r1, [r5, #8]
 	add r2, sp, #0
 	mov r0, r6
-	bl func_0206B9D8
+	bl gpGetBuddyStatus
 	ldr r0, data_0208DBF0
 	ldr r1, [sp, #4]
 	ldr r0, [r0]

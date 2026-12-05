@@ -9869,7 +9869,7 @@ func_0205001C: @ 0x0205001C
 	mov r1, r7
 	mov r2, r4
 	add r0, r8, #4
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add r5, r5, #1
 	cmp r5, r6
 	add r8, r8, #0xc
@@ -10179,7 +10179,7 @@ func_0205031C: @ 0x0205031C
 	ldr r0, [sl, #0x28]
 	ldr r1, [sl, #0x2c]
 	ldr r2, [sl, #0x30]
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	add sp, sp, #0x20
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0205045C

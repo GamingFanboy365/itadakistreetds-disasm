@@ -2623,12 +2623,12 @@ func_0203A30C: @ 0x0203A30C
 	ldr r1, data_0203A584
 	add r0, r0, #0x78
 	mov r2, #0x1c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r4, #0xc]
 	ldr r1, data_0203A588
 	add r0, r0, #0x94
 	mov r2, #0x1fc
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov fp, #0
 	ldr r7, data_0203A58C
 	mov r6, fp
@@ -2806,7 +2806,7 @@ func_0203A598: @ 0x0203A598
 	ldr r0, data_0203A8F4
 	add r1, r4, #0x1c
 	mov r2, #8
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r6, data_0203A8F8
 	ldr r1, data_0203A8FC
 	ldr r2, [r6, #0x67c]
@@ -2839,12 +2839,12 @@ func_0203A598: @ 0x0203A598
 	ldr r0, data_0203A910
 	mov r2, #0x1c
 	add r1, r1, #0x78
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r1, [fp, #0xc]
 	mov r0, r5
 	mov r2, #0x1fc
 	add r1, r1, #0x94
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r5, #0
 	ldr r6, data_0203A914
 	str r5, [sp, #8]
@@ -3280,7 +3280,7 @@ func_0203AB5C: @ 0x0203AB5C
 	ldr r0, data_0203AD8C
 	add r1, r1, #0x40
 	mov r2, #0x1c
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r2, [r4, #0xc]
 	ldr r0, data_0203AD90
 	ldr r1, data_0203AD94
@@ -3508,12 +3508,12 @@ func_0203AE8C: @ 0x0203AE8C
 	add r0, r0, #0x10
 	mov r1, r5
 	mov r2, #4
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r4, #0xc]
 	add r1, r5, #4
 	add r0, r0, #0x14
 	mov r2, #0x40
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r4, #0xc]
 	bl Mem_Free
 	mov r0, #0
@@ -3561,12 +3561,12 @@ func_0203AF58: @ 0x0203AF58
 	mov r0, r4
 	add r1, r1, #0x10
 	mov r2, #4
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r1, [r6, #0xc]
 	add r0, r4, #4
 	mov r2, #0x40
 	add r1, r1, #0x14
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r1, r5
 	mov r0, r6
 	bl func_0203AE1C
@@ -3690,7 +3690,7 @@ func_0203B0E8: @ 0x0203B0E8
 	ldr r1, data_0203B198
 	add r0, r0, #0x10
 	mov r2, #0x180
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r4, #0xc]
 	bl Mem_Free
 	mov r0, #0
@@ -3735,7 +3735,7 @@ func_0203B19C: @ 0x0203B19C
 	ldr r0, data_0203B238
 	mov r2, #0x180
 	add r1, r1, #0x10
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r1, r4
 	mov r0, r5
 	bl func_0203B07C
@@ -3861,7 +3861,7 @@ func_0203B30C: @ 0x0203B30C
 	ldr r1, data_0203B3BC
 	add r0, r0, #0x10
 	mov r2, #0xe00
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	ldr r0, [r4, #0xc]
 	bl Mem_Free
 	mov r0, #0
@@ -3906,7 +3906,7 @@ func_0203B3C0: @ 0x0203B3C0
 	ldr r0, data_0203B458
 	mov r2, #0xe00
 	add r1, r1, #0x10
-	bl MemCopy32
+	bl MIi_CpuCopy32
 	mov r1, r4
 	mov r0, r5
 	bl func_0203B29C
