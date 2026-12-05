@@ -2398,7 +2398,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	ldr r1, [r5, #0xc]
 	ldr r0, ov00_data_021CC1C0
 	mov r3, r2
-	bl ov00_func_021F960C
+	bl Invest_Begin
 	pop {r3, r4, r5, pc}
 .L_021CBFC4:
 	cmp r2, #0x26
@@ -8110,8 +8110,8 @@ ov00_data_021D0680: @ 0x021D0680
 ov00_data_021D0684: @ 0x021D0684
 	.word 0x0000109C
 
-	arm_func_start ov00_func_021D0688
-ov00_func_021D0688: @ 0x021D0688
+	arm_func_start ChanceEvt_Income27GPerShop
+ChanceEvt_Income27GPerShop: @ 0x021D0688
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -8173,8 +8173,8 @@ ov00_func_021D072C: @ 0x021D072C
 ov00_data_021D073C: @ 0x021D073C
 	.word ov00_func_021D4660
 
-	arm_func_start ov00_func_021D0740
-ov00_func_021D0740: @ 0x021D0740
+	arm_func_start ChanceEvt_PickOtherPlayerSquare
+ChanceEvt_PickOtherPlayerSquare: @ 0x021D0740
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -9000,8 +9000,8 @@ ov00_data_021D113C: @ 0x021D113C
 ov00_data_021D1140: @ 0x021D1140
 	.word 0x00001082
 
-	arm_func_start ov00_func_021D1144
-ov00_func_021D1144: @ 0x021D1144
+	arm_func_start ChanceEvt_Pay20GPerShop
+ChanceEvt_Pay20GPerShop: @ 0x021D1144
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r2, [r5, #0x28]
@@ -9724,8 +9724,8 @@ ov00_data_021D1A20: @ 0x021D1A20
 ov00_data_021D1A24: @ 0x021D1A24
 	.word 0x0222BA2C
 
-	arm_func_start ov00_func_021D1A28
-ov00_func_021D1A28: @ 0x021D1A28
+	arm_func_start ChanceEvt_Get10AreaStock
+ChanceEvt_Get10AreaStock: @ 0x021D1A28
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -9914,8 +9914,8 @@ ov00_data_021D1C80: @ 0x021D1C80
 ov00_data_021D1C84: @ 0x021D1C84
 	.word 0x00001067
 
-	arm_func_start ov00_func_021D1C88
-ov00_func_021D1C88: @ 0x021D1C88
+	arm_func_start ChanceEvt_Income20GPerShop
+ChanceEvt_Income20GPerShop: @ 0x021D1C88
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0

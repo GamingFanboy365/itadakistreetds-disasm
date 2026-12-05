@@ -1403,7 +1403,7 @@ ov00_func_021E33F8: @ 0x021E33F8
 	bl ov00_func_021E4224
 	mov r1, r0
 	mov r0, r4
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021E34BC
 ov00_data_021E34BC: @ 0x021E34BC
@@ -1595,7 +1595,7 @@ ov00_func_021E3634: @ 0x021E3634
 	movgt r1, #2
 	movle r1, #3
 	mov r0, r7
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3700:
 	bl ov00_func_021E5058
@@ -1607,7 +1607,7 @@ ov00_func_021E3634: @ 0x021E3634
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #6
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3728:
 	ldr r0, [r1]
@@ -1641,7 +1641,7 @@ ov00_func_021E3634: @ 0x021E3634
 	blt .L_021E3744
 	mov r0, r7
 	mov r1, #6
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E37A8:
 	ldr r2, [sp, #0x20]
@@ -1655,7 +1655,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E37D8:
 	ldr r2, [r1]
@@ -1664,7 +1664,7 @@ ov00_func_021E3634: @ 0x021E3634
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E37F8:
 	ldr r2, [r1]
@@ -1673,7 +1673,7 @@ ov00_func_021E3634: @ 0x021E3634
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #0xb
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3818:
 	bl func_02032228
@@ -1684,7 +1684,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bl func_02032088
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3840:
 	bl ov00_func_021E4AAC
@@ -1692,7 +1692,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E385C:
 	bl ov00_func_021E4B70
@@ -1700,7 +1700,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3878:
 	ldr r0, ov00_data_021E3A88
@@ -1712,7 +1712,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E38A4:
 	ldr r0, ov00_data_021E3A88
@@ -1724,7 +1724,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E38D0:
 	ldr r0, ov00_data_021E3A88
@@ -1736,7 +1736,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E38FC:
 	ldr r0, ov00_data_021E3A8C
@@ -1748,7 +1748,7 @@ ov00_func_021E3634: @ 0x021E3634
 	mov r0, r7
 	mov r1, #0x1c
 	str r2, [r7, #0x20]
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3928:
 	ldr r2, [r1]
@@ -1759,7 +1759,7 @@ ov00_func_021E3634: @ 0x021E3634
 	ldr r2, ov00_data_021E3A80
 	mov r1, #0x1c
 	str r3, [r2, #0x58]
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3950:
 	ldr r2, [sp, #0x20]
@@ -1779,7 +1779,7 @@ ov00_func_021E3634: @ 0x021E3634
 	moveq r0, #0x19
 	streq r0, [r7, #0x20]
 	mov r0, r7
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3998:
 	ldr r2, [r1]
@@ -1788,7 +1788,7 @@ ov00_func_021E3634: @ 0x021E3634
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E39B8:
 	ldr r2, [r1]
@@ -1797,7 +1797,7 @@ ov00_func_021E3634: @ 0x021E3634
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E39D8:
 	bl ov00_func_021E482C
@@ -1805,7 +1805,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E39F4:
 	ldr r2, [sp, #0x20]
@@ -1815,7 +1815,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bne .L_021E3A70
 	mov r0, r7
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3A18:
 	ldr r2, [r1]
@@ -1824,7 +1824,7 @@ ov00_func_021E3634: @ 0x021E3634
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #0x1b
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3A38:
 	bl func_02032228
@@ -1835,7 +1835,7 @@ ov00_func_021E3634: @ 0x021E3634
 	bl func_02032088
 	mov r0, r7
 	mov r1, #6
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3A60:
 	mov r0, #0
@@ -1866,8 +1866,8 @@ ov00_data_021E3A90: @ 0x021E3A90
 ov00_data_021E3A94: @ 0x021E3A94
 	.word 0x0222BD84
 
-	arm_func_start ov00_func_021E3A98
-ov00_func_021E3A98: @ 0x021E3A98
+	arm_func_start Square_ShowLandingEvent
+Square_ShowLandingEvent: @ 0x021E3A98
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, [r7]
@@ -2217,7 +2217,7 @@ ov00_func_021E3A98: @ 0x021E3A98
 	moveq r5, #2
 	ldr r0, ov00_data_021E41DC
 	mov r2, r5
-	bl ov00_func_021F960C
+	bl Invest_Begin
 	b .L_021E41A4
 .L_021E3EB8:
 	mov r0, r5
@@ -2902,7 +2902,7 @@ ov00_func_021E4628: @ 0x021E4628
 	cmp r1, #0x16
 	bne .L_021E4678
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021E4678:
@@ -2941,7 +2941,7 @@ ov00_func_021E4628: @ 0x021E4628
 	popne {r3, r4, pc}
 	mov r0, r4
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov00_data_021E4708
@@ -3614,7 +3614,7 @@ ov00_func_021E4F10: @ 0x021E4F10
 .L_021E4F7C:
 	mov r0, r4
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021E4F90:
@@ -3638,7 +3638,7 @@ ov00_func_021E4F10: @ 0x021E4F10
 	popne {r3, r4, pc}
 	mov r0, r4
 	mov r1, #0x1c
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov00_data_021E4FE8
@@ -3724,7 +3724,7 @@ ov00_func_021E5058: @ 0x021E5058
 	moveq r1, #6
 	movne r1, #5
 	mov r0, r4
-	bl ov00_func_021E3A98
+	bl Square_ShowLandingEvent
 	pop {r4, pc}
 	.global ov00_data_021E50F8
 ov00_data_021E50F8: @ 0x021E50F8

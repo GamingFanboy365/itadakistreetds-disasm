@@ -1381,11 +1381,11 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_ShopFeeModifier
 	.word 0x00000000
-	.word ov00_func_021D0688
+	.word ChanceEvt_Income27GPerShop
 	.word 0x00000000
 	.word ov00_func_021D072C
 	.word 0x00000000
-	.word ov00_func_021D0740
+	.word ChanceEvt_PickOtherPlayerSquare
 	.word 0x00000000
 	.word ov00_func_021CF118
 	.word 0x00000000
@@ -1417,7 +1417,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021D0E60
 	.word 0x00000000
-	.word ov00_func_021D1144
+	.word ChanceEvt_Pay20GPerShop
 	.word 0x00000000
 	.word ChanceEvt_Pay150G
 	.word 0x00000000
@@ -1459,7 +1459,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
-	.word ov00_func_021D1A28
+	.word ChanceEvt_Get10AreaStock
 	.word 0x00000000
 	.word ChanceEvt_BuyStock
 	.word 0x00000000
@@ -1471,7 +1471,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_Income
 	.word 0x00000000
-	.word ov00_func_021D1C88
+	.word ChanceEvt_Income20GPerShop
 	.word 0x00000000
 	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000

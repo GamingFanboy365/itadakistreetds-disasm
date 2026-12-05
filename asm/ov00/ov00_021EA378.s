@@ -6234,7 +6234,7 @@ ov00_func_021EF0E8: @ 0x021EF0E8
 	beq .L_021EF22C
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021F0498
+	bl Trade_PickOwnShopsToExchange
 	b .L_021EF22C
 .L_021EF1B8:
 	bl ov00_func_021F0798
@@ -6250,7 +6250,7 @@ ov00_func_021EF0E8: @ 0x021EF0E8
 	beq .L_021EF22C
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021F0834
+	bl Trade_PickOtherShopsToExchange
 	b .L_021EF22C
 .L_021EF1F0:
 	bl ov00_func_021F0C84
@@ -7701,8 +7701,8 @@ ov00_func_021F044C: @ 0x021F044C
 	bl ov00_func_021D7954
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021F0498
-ov00_func_021F0498: @ 0x021F0498
+	arm_func_start Trade_PickOwnShopsToExchange
+Trade_PickOwnShopsToExchange: @ 0x021F0498
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldrsh r0, [r4, #0x18]
@@ -7999,8 +7999,8 @@ ov00_func_021F07E8: @ 0x021F07E8
 	bl ov00_func_021D7954
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021F0834
-ov00_func_021F0834: @ 0x021F0834
+	arm_func_start Trade_PickOtherShopsToExchange
+Trade_PickOtherShopsToExchange: @ 0x021F0834
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldrsh r0, [r4, #0x18]

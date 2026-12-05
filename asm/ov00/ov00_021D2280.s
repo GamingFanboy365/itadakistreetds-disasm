@@ -4300,7 +4300,7 @@ ov00_func_021D57AC: @ 0x021D57AC
 	bl ov00_func_0220639C
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021D5984
+	bl Board_ConfirmFlyToPlayer
 	add sp, sp, #0x48
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D5874
@@ -4382,12 +4382,12 @@ ov00_func_021D58D8: @ 0x021D58D8
 .L_021D5928:
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021D5984
+	bl Board_ConfirmFlyToPlayer
 	b .L_021D5958
 .L_021D5938:
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021D5984
+	bl Board_ConfirmFlyToPlayer
 	b .L_021D5958
 .L_021D5948:
 	bl ov00_func_021D5C08
@@ -4415,8 +4415,8 @@ ov00_func_021D5964: @ 0x021D5964
 ov00_data_021D5980: @ 0x021D5980
 	.word 0x0222CBB8
 
-	arm_func_start ov00_func_021D5984
-ov00_func_021D5984: @ 0x021D5984
+	arm_func_start Board_ConfirmFlyToPlayer
+Board_ConfirmFlyToPlayer: @ 0x021D5984
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5]
@@ -4547,7 +4547,7 @@ ov00_func_021D5AA8: @ 0x021D5AA8
 	bl func_0203215C
 	mov r0, r5
 	mov r1, #2
-	bl ov00_func_021D5984
+	bl Board_ConfirmFlyToPlayer
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D5B00
 ov00_data_021D5B00: @ 0x021D5B00
@@ -4660,7 +4660,7 @@ ov00_func_021D5C08: @ 0x021D5C08
 	bl func_0203804C
 	mov r0, r4
 	mov r1, #4
-	bl ov00_func_021D5984
+	bl Board_ConfirmFlyToPlayer
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021D5C4C

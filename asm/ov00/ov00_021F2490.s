@@ -5870,12 +5870,12 @@ ov00_func_021F716C: @ 0x021F716C
 .L_021F720C:
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r3, r4, r5, pc}
 .L_021F721C:
 	mov r0, r4
 	mov r1, #6
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021F722C
 ov00_data_021F722C: @ 0x021F722C
@@ -6006,7 +6006,7 @@ ov00_func_021F72FC: @ 0x021F72FC
 	bl ov00_func_021E0054
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	b .L_021F74B4
 .L_021F7374:
 	ldr r2, [sp, #0x10]
@@ -6030,7 +6030,7 @@ ov00_func_021F72FC: @ 0x021F72FC
 .L_021F73BC:
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	b .L_021F74B4
 .L_021F73CC:
 	add r2, sp, #0x10
@@ -6046,7 +6046,7 @@ ov00_func_021F72FC: @ 0x021F72FC
 	bl ov00_func_021E0054
 	mov r0, r4
 	mov r1, #6
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	b .L_021F74B4
 .L_021F7404:
 	mov r0, r1
@@ -6055,7 +6055,7 @@ ov00_func_021F72FC: @ 0x021F72FC
 	beq .L_021F74B4
 	mov r0, r4
 	mov r1, #7
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	b .L_021F74B4
 .L_021F7424:
 	bl ov00_func_021F7E08
@@ -6078,17 +6078,17 @@ ov00_func_021F72FC: @ 0x021F72FC
 	beq .L_021F7478
 	mov r0, r4
 	mov r1, #8
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	b .L_021F74B4
 .L_021F7478:
 	mov r0, r4
 	mov r1, #9
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	b .L_021F74B4
 .L_021F7488:
 	mov r0, r4
 	mov r1, #9
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	b .L_021F74B4
 .L_021F7498:
 	bl ov00_func_021F7FB4
@@ -6168,8 +6168,8 @@ ov00_data_021F7550: @ 0x021F7550
 ov00_data_021F7554: @ 0x021F7554
 	.word 0x0222C8A0
 
-	arm_func_start ov00_func_021F7558
-ov00_func_021F7558: @ 0x021F7558
+	arm_func_start Player_NotEnoughMoney
+Player_NotEnoughMoney: @ 0x021F7558
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r2, [r7, #0x1c]
@@ -6518,7 +6518,7 @@ ov00_func_021F796C: @ 0x021F796C
 	movne r1, #5
 	moveq r1, #6
 	mov r0, r4
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r4, pc}
 .L_021F79B4:
 	ldr r0, ov00_data_021F7A4C
@@ -6529,12 +6529,12 @@ ov00_func_021F796C: @ 0x021F796C
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r4, pc}
 .L_021F79DC:
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r4, pc}
 .L_021F79EC:
 	ldr r0, ov00_data_021F7A4C
@@ -6543,7 +6543,7 @@ ov00_func_021F796C: @ 0x021F796C
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r4, pc}
 .L_021F7A0C:
 	ldr r0, ov00_data_021F7A4C
@@ -6552,7 +6552,7 @@ ov00_func_021F796C: @ 0x021F796C
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r4, pc}
 .L_021F7A2C:
 	ldr r2, [r1]
@@ -6561,7 +6561,7 @@ ov00_func_021F796C: @ 0x021F796C
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #4
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r4, pc}
 	.global ov00_data_021F7A4C
 ov00_data_021F7A4C: @ 0x021F7A4C
@@ -6774,7 +6774,7 @@ ov00_func_021F7ACC: @ 0x021F7ACC
 	moveq r1, #6
 .L_021F7D24:
 	mov r0, r4
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r4, pc}
 	.global ov00_data_021F7D30
 ov00_data_021F7D30: @ 0x021F7D30
@@ -7015,7 +7015,7 @@ ov00_func_021F7FB4: @ 0x021F7FB4
 	bic r2, r2, #1
 	orr r2, r2, #1
 	str r2, [r3, #0x1cc]
-	bl ov00_func_021F7558
+	bl Player_NotEnoughMoney
 	pop {r3, pc}
 
 	arm_func_start ov00_func_021F7FEC
@@ -7103,7 +7103,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	bne .L_021F8120
 	mov r0, r5
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F8120:
 	ldr r3, [r5, #0x40]
@@ -7120,7 +7120,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	bne .L_021F8160
 	mov r0, r5
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F8160:
 	ldr r2, [r5, #0x2c]
@@ -7135,11 +7135,11 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	mov r0, r5
 	ble .L_021F8198
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F8198:
 	mov r1, #5
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F81A4:
 	cmp r3, #0
@@ -7153,11 +7153,11 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	mov r0, r5
 	ble .L_021F81D8
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F81D8:
 	mov r1, #2
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F81E4:
 	ldr r4, [r5, #0x30]
@@ -7166,7 +7166,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	ble .L_021F8204
 	mov r0, r5
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F8204:
 	ldr r0, [r5, #0x28]
@@ -7174,11 +7174,11 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	mov r0, r5
 	ble .L_021F8220
 	mov r1, #1
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F8220:
 	mov r1, #2
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_021F822C
 ov00_data_021F822C: @ 0x021F822C
@@ -7309,12 +7309,12 @@ ov00_func_021F8318: @ 0x021F8318
 .L_021F8374:
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F8384:
 	mov r0, r4
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F8394:
 	ldr r0, ov00_data_021F8490
@@ -7327,18 +7327,18 @@ ov00_func_021F8318: @ 0x021F8318
 .L_021F83B0:
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F83C0:
 	mov r0, r4
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F83D0:
 	bl ov00_func_021F8A04
 	mov r0, r4
 	mov r1, #4
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F83E4:
 	ldr r0, ov00_data_021F8490
@@ -7351,12 +7351,12 @@ ov00_func_021F8318: @ 0x021F8318
 .L_021F8400:
 	mov r0, r4
 	mov r1, #6
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F8410:
 	mov r0, r4
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F8420:
 	bl ov00_func_021F88EC
@@ -7372,18 +7372,18 @@ ov00_func_021F8318: @ 0x021F8318
 .L_021F8444:
 	mov r0, r4
 	mov r1, #8
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F8454:
 	mov r0, r4
 	mov r1, #6
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F8464:
 	bl ov00_func_021F8B38
 	mov r0, r4
 	mov r1, #4
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	b .L_021F8488
 .L_021F8478:
 	bl ov00_func_021F8C14
@@ -7452,8 +7452,8 @@ ov00_data_021F850C: @ 0x021F850C
 ov00_data_021F8510: @ 0x021F8510
 	.word 0x0222C5CC
 
-	arm_func_start ov00_func_021F8514
-ov00_func_021F8514: @ 0x021F8514
+	arm_func_start Square_AskBuyShop
+Square_AskBuyShop: @ 0x021F8514
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	mov r5, r0
@@ -7832,7 +7832,7 @@ ov00_func_021F88EC: @ 0x021F88EC
 	str r0, [r5, #0x30]
 	mov r0, r5
 	mov r1, #7
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, pc}
 .L_021F89D8:
 	mov r0, #0x94
@@ -7843,7 +7843,7 @@ ov00_func_021F88EC: @ 0x021F88EC
 	mov r0, r5
 	mov r1, #5
 	str r2, [r4]
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021F89FC
 ov00_data_021F89FC: @ 0x021F89FC
@@ -8111,7 +8111,7 @@ ov00_func_021F8C14: @ 0x021F8C14
 	pop {r4, pc}
 .L_021F8D48:
 	mov r1, #9
-	bl ov00_func_021F8514
+	bl Square_AskBuyShop
 	pop {r4, pc}
 	.global ov00_data_021F8D54
 ov00_data_021F8D54: @ 0x021F8D54
@@ -8233,7 +8233,7 @@ ov00_func_021F8E40: @ 0x021F8E40
 	bl ov00_func_021D69F0
 	mov r0, r6
 	mov r1, #1
-	bl ov00_func_021F9094
+	bl Bank_AskSellShop
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 	.global ov00_data_021F8EF0
@@ -8323,7 +8323,7 @@ ov00_func_021F8F84: @ 0x021F8F84
 	beq .L_021F9030
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021F9270
+	bl Bank_PickShopToSell
 	b .L_021F9030
 .L_021F8FE4:
 	ldr r0, ov00_data_021F9040
@@ -8336,12 +8336,12 @@ ov00_func_021F8F84: @ 0x021F8F84
 .L_021F9000:
 	mov r0, r5
 	mov r1, #3
-	bl ov00_func_021F9094
+	bl Bank_AskSellShop
 	b .L_021F9030
 .L_021F9010:
 	mov r0, r5
 	mov r1, #1
-	bl ov00_func_021F9094
+	bl Bank_AskSellShop
 	b .L_021F9030
 .L_021F9020:
 	bl ov00_func_021F9468
@@ -8390,8 +8390,8 @@ ov00_data_021F908C: @ 0x021F908C
 ov00_data_021F9090: @ 0x021F9090
 	.word 0x0222BFD4
 
-	arm_func_start ov00_func_021F9094
-ov00_func_021F9094: @ 0x021F9094
+	arm_func_start Bank_AskSellShop
+Bank_AskSellShop: @ 0x021F9094
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x18]
@@ -8544,8 +8544,8 @@ ov00_func_021F9224: @ 0x021F9224
 	bl ov00_func_021D7954
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021F9270
-ov00_func_021F9270: @ 0x021F9270
+	arm_func_start Bank_PickShopToSell
+Bank_PickShopToSell: @ 0x021F9270
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrsh r0, [r6, #0x1c]
@@ -8638,12 +8638,12 @@ ov00_func_021F9270: @ 0x021F9270
 .L_021F93BC:
 	mov r0, r6
 	mov r1, #2
-	bl ov00_func_021F9094
+	bl Bank_AskSellShop
 	pop {r4, r5, r6, pc}
 .L_021F93CC:
 	mov r0, r6
 	mov r1, #4
-	bl ov00_func_021F9094
+	bl Bank_AskSellShop
 	pop {r4, r5, r6, pc}
 .L_021F93DC:
 	mov r0, r1
@@ -8743,7 +8743,7 @@ ov00_func_021F9468: @ 0x021F9468
 	pop {r4, pc}
 .L_021F94E4:
 	mov r1, #4
-	bl ov00_func_021F9094
+	bl Bank_AskSellShop
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021F94F0
@@ -8840,8 +8840,8 @@ ov00_func_021F95D0: @ 0x021F95D0
 	str r0, [r4, #0xec]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021F960C
-ov00_func_021F960C: @ 0x021F960C
+	arm_func_start Invest_Begin
+Invest_Begin: @ 0x021F960C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r5, r1
@@ -8951,7 +8951,7 @@ ov00_func_021F960C: @ 0x021F960C
 	mov r0, r6
 	mov r1, #1
 	str r3, [r2, #0x18]
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F97B8:
 	ldr r0, [r6, #0xa0]
@@ -8967,7 +8967,7 @@ ov00_func_021F960C: @ 0x021F960C
 	mov r0, r6
 	mov r1, #1
 	str r3, [r2, #0x18]
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F97F4:
 	ldr r1, [r6, #0x94]
@@ -8982,7 +8982,7 @@ ov00_func_021F960C: @ 0x021F960C
 	bl ov00_func_021FF12C
 	mov r0, r6
 	mov r1, #1
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F982C:
 	cmp r4, #1
@@ -8999,7 +8999,7 @@ ov00_func_021F960C: @ 0x021F960C
 	bl ov00_func_021FF12C
 	mov r0, r6
 	mov r1, #1
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F986C:
 	bne .L_021F9894
@@ -9010,12 +9010,12 @@ ov00_func_021F960C: @ 0x021F960C
 	bl ov00_func_021FF12C
 	mov r0, r6
 	mov r1, #1
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F9894:
 	mov r0, r6
 	mov r1, #2
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F98A4:
 	ldr r0, [r6, #0x20]
@@ -9034,12 +9034,12 @@ ov00_func_021F960C: @ 0x021F960C
 	bne .L_021F98EC
 	mov r0, r6
 	mov r1, #7
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F98EC:
 	mov r0, r6
 	mov r1, #2
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F98FC:
 	ldr r0, [r6, #0x24]
@@ -9056,7 +9056,7 @@ ov00_func_021F960C: @ 0x021F960C
 	mov r0, r6
 	mov r1, #1
 	str r3, [r2, #0x18]
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F993C:
 	ldr r0, [r6, #0x94]
@@ -9069,7 +9069,7 @@ ov00_func_021F960C: @ 0x021F960C
 	bl ov00_func_021FF12C
 	mov r0, r6
 	mov r1, #1
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9988
 .L_021F996C:
 	ldr r0, [r6, #0x20]
@@ -9078,7 +9078,7 @@ ov00_func_021F960C: @ 0x021F960C
 	bl ov00_func_0221DB78
 	mov r0, r6
 	mov r1, #5
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 .L_021F9988:
 	ldr r0, ov00_data_021F99D4
 	mov r1, #0xe
@@ -9226,7 +9226,7 @@ ov00_func_021F9AC0: @ 0x021F9AC0
 	mov r2, #1
 	mov r1, #7
 	str r2, [r4]
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9C4C
 .L_021F9B20:
 	ldr r0, ov00_data_021F9C5C
@@ -9249,7 +9249,7 @@ ov00_func_021F9AC0: @ 0x021F9AC0
 .L_021F9B60:
 	mov r0, r5
 	mov r1, #3
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9C4C
 .L_021F9B70:
 	ldr r0, [r5, #0x18]
@@ -9257,11 +9257,11 @@ ov00_func_021F9AC0: @ 0x021F9AC0
 	mov r0, r5
 	bne .L_021F9B8C
 	mov r1, #7
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9C4C
 .L_021F9B8C:
 	mov r1, #1
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	ldr r0, ov00_data_021F9C64
 	mov r1, #0
 	str r1, [r0, #0x18]
@@ -9282,7 +9282,7 @@ ov00_func_021F9AC0: @ 0x021F9AC0
 	beq .L_021F9C4C
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021FA2E4
+	bl Invest_PickShop
 	b .L_021F9C4C
 .L_021F9BE8:
 	ldr r2, [sp, #0x18]
@@ -9299,12 +9299,12 @@ ov00_func_021F9AC0: @ 0x021F9AC0
 .L_021F9C10:
 	mov r0, r5
 	mov r1, #6
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9C4C
 .L_021F9C20:
 	mov r0, r5
 	mov r1, #7
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	b .L_021F9C4C
 .L_021F9C30:
 	add r2, sp, #0x18
@@ -9407,8 +9407,8 @@ ov00_data_021F9D2C: @ 0x021F9D2C
 ov00_data_021F9D30: @ 0x021F9D30
 	.word 0x0222C078
 
-	arm_func_start ov00_func_021F9D34
-ov00_func_021F9D34: @ 0x021F9D34
+	arm_func_start Invest_AskInvest
+Invest_AskInvest: @ 0x021F9D34
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x14]
@@ -9858,8 +9858,8 @@ ov00_func_021FA298: @ 0x021FA298
 	bl ov00_func_021D7954
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021FA2E4
-ov00_func_021FA2E4: @ 0x021FA2E4
+	arm_func_start Invest_PickShop
+Invest_PickShop: @ 0x021FA2E4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrsh r0, [r6, #0x1c]
@@ -9960,12 +9960,12 @@ ov00_func_021FA2E4: @ 0x021FA2E4
 .L_021FA448:
 	mov r0, r6
 	mov r1, #4
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	pop {r4, r5, r6, pc}
 .L_021FA458:
 	mov r0, r6
 	mov r1, #2
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	pop {r4, r5, r6, pc}
 .L_021FA468:
 	mov r0, r1

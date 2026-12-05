@@ -104,7 +104,7 @@ ov00_func_021FA51C: @ 0x021FA51C
 	mov r0, r4
 	str r7, [r4, #0x2c]
 	mov r1, #6
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	ldr r2, [r4, #0x20]
 	ldr r0, [r2, #0x180]
 	cmp r0, #0
@@ -123,7 +123,7 @@ ov00_func_021FA51C: @ 0x021FA51C
 	bl func_0203215C
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_021FA634
 ov00_data_021FA634: @ 0x021FA634
@@ -436,7 +436,7 @@ ov00_func_021FA8DC: @ 0x021FA8DC
 	pop {r4, pc}
 .L_021FAA24:
 	mov r1, #7
-	bl ov00_func_021F9D34
+	bl Invest_AskInvest
 	pop {r4, pc}
 	.global ov00_data_021FAA30
 ov00_data_021FAA30: @ 0x021FAA30
@@ -675,7 +675,7 @@ ov00_func_021FAC94: @ 0x021FAC94
 	mov r0, r5
 	mov r1, #1
 	str r3, [r2, #0x18]
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FACE4
 ov00_data_021FACE4: @ 0x021FACE4
@@ -773,12 +773,12 @@ ov00_func_021FAD84: @ 0x021FAD84
 .L_021FADD4:
 	mov r0, r5
 	mov r1, #2
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	b .L_021FAE70
 .L_021FADE4:
 	mov r0, r5
 	mov r1, #5
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	b .L_021FAE70
 .L_021FADF4:
 	ldr r0, ov00_data_021FAE7C
@@ -791,7 +791,7 @@ ov00_func_021FAD84: @ 0x021FAD84
 	beq .L_021FAE70
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021FB050
+	bl Board_PickDestinationSquare
 	b .L_021FAE70
 .L_021FAE24:
 	ldr r0, ov00_data_021FAE78
@@ -804,12 +804,12 @@ ov00_func_021FAD84: @ 0x021FAD84
 .L_021FAE40:
 	mov r0, r5
 	mov r1, #4
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	b .L_021FAE70
 .L_021FAE50:
 	mov r0, r5
 	mov r1, #2
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	b .L_021FAE70
 .L_021FAE60:
 	bl ov00_func_021FB1CC
@@ -830,8 +830,8 @@ ov00_data_021FAE7C: @ 0x021FAE7C
 ov00_data_021FAE80: @ 0x021FAE80
 	.word 0x6D42616C
 
-	arm_func_start ov00_func_021FAE84
-ov00_func_021FAE84: @ 0x021FAE84
+	arm_func_start Board_AskMoveAnywhere
+Board_AskMoveAnywhere: @ 0x021FAE84
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r4, [r6]
@@ -982,8 +982,8 @@ ov00_func_021FB004: @ 0x021FB004
 	bl ov00_func_021D7954
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021FB050
-ov00_func_021FB050: @ 0x021FB050
+	arm_func_start Board_PickDestinationSquare
+Board_PickDestinationSquare: @ 0x021FB050
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldrsh r0, [r4, #4]
@@ -1045,7 +1045,7 @@ ov00_func_021FB050: @ 0x021FB050
 	beq .L_021FB13C
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	pop {r4, r5, r6, pc}
 .L_021FB13C:
 	ldr r1, [r4, #8]
@@ -1062,7 +1062,7 @@ ov00_func_021FB050: @ 0x021FB050
 .L_021FB168:
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	pop {r4, r5, r6, pc}
 .L_021FB178:
 	mov r0, r1
@@ -1126,7 +1126,7 @@ ov00_func_021FB1CC: @ 0x021FB1CC
 	bl func_0203804C
 	mov r0, r4
 	mov r1, #5
-	bl ov00_func_021FAE84
+	bl Board_AskMoveAnywhere
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021FB210
@@ -1800,11 +1800,11 @@ ov00_func_021FBABC: @ 0x021FBABC
 	mov r0, r5
 	beq .L_021FBB24
 	mov r1, #2
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	pop {r3, r4, r5, pc}
 .L_021FBB24:
 	mov r1, #1
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov00_func_021FBB30
@@ -1889,7 +1889,7 @@ ov00_func_021FBBF8: @ 0x021FBBF8
 	mov r2, #1
 	mov r1, #5
 	str r2, [r4]
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	b .L_021FBD18
 .L_021FBC4C:
 	ldr r0, ov00_data_021FBD20
@@ -1902,12 +1902,12 @@ ov00_func_021FBBF8: @ 0x021FBBF8
 .L_021FBC68:
 	mov r0, r5
 	mov r1, #3
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	b .L_021FBD18
 .L_021FBC78:
 	mov r0, r5
 	mov r1, #5
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	b .L_021FBD18
 .L_021FBC88:
 	ldr r0, ov00_data_021FBD24
@@ -1920,7 +1920,7 @@ ov00_func_021FBBF8: @ 0x021FBBF8
 	beq .L_021FBD18
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021FC024
+	bl Board_PickUnownedShopToBuy
 	b .L_021FBD18
 .L_021FBCB8:
 	ldr r0, ov00_data_021FBD2C
@@ -1943,7 +1943,7 @@ ov00_func_021FBBF8: @ 0x021FBBF8
 	movne r1, #5
 	moveq r1, #3
 	mov r0, r5
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	b .L_021FBD18
 .L_021FBD10:
 	mov r0, #0
@@ -2001,8 +2001,8 @@ ov00_data_021FBD7C: @ 0x021FBD7C
 ov00_data_021FBD80: @ 0x021FBD80
 	.word 0x0222BFD4
 
-	arm_func_start ov00_func_021FBD84
-ov00_func_021FBD84: @ 0x021FBD84
+	arm_func_start Board_OfferBuyUnownedShop
+Board_OfferBuyUnownedShop: @ 0x021FBD84
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -2223,8 +2223,8 @@ ov00_func_021FBFD8: @ 0x021FBFD8
 	bl ov00_func_021D7954
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021FC024
-ov00_func_021FC024: @ 0x021FC024
+	arm_func_start Board_PickUnownedShopToBuy
+Board_PickUnownedShopToBuy: @ 0x021FC024
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldrsh r0, [r4, #0x18]
@@ -2315,7 +2315,7 @@ ov00_func_021FC024: @ 0x021FC024
 	bgt .L_021FC17C
 	mov r0, r4
 	mov r1, #4
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	pop {r4, r5, r6, pc}
 .L_021FC17C:
 	ldr r1, [r4, #0x1c]
@@ -2332,7 +2332,7 @@ ov00_func_021FC024: @ 0x021FC024
 .L_021FC1A8:
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021FBD84
+	bl Board_OfferBuyUnownedShop
 	pop {r4, r5, r6, pc}
 .L_021FC1B8:
 	mov r0, r1
@@ -2472,7 +2472,7 @@ ov00_func_021FC27C: @ 0x021FC27C
 	bl ov00_func_021D69F0
 	mov r0, r5
 	mov r1, #1
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FC34C
 ov00_data_021FC34C: @ 0x021FC34C
@@ -2577,7 +2577,7 @@ ov00_func_021FC424: @ 0x021FC424
 	beq .L_021FC514
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021FC938
+	bl Build_PickVacantLot
 	b .L_021FC514
 .L_021FC48C:
 	bl ov00_func_021FCB60
@@ -2595,18 +2595,18 @@ ov00_func_021FC424: @ 0x021FC424
 .L_021FC4B8:
 	mov r0, r5
 	mov r1, #4
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	b .L_021FC514
 .L_021FC4C8:
 	mov r0, r5
 	mov r1, #2
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	b .L_021FC514
 .L_021FC4D8:
 	bl ov00_func_021FCCCC
 	mov r0, r5
 	mov r1, #5
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	b .L_021FC514
 .L_021FC4EC:
 	ldr r1, [r4]
@@ -2615,7 +2615,7 @@ ov00_func_021FC424: @ 0x021FC424
 	mov r2, #1
 	mov r1, #6
 	str r2, [r4]
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	b .L_021FC514
 .L_021FC50C:
 	mov r0, #0
@@ -2679,8 +2679,8 @@ ov00_data_021FC590: @ 0x021FC590
 ov00_data_021FC594: @ 0x021FC594
 	.word 0x0222C5CC
 
-	arm_func_start ov00_func_021FC598
-ov00_func_021FC598: @ 0x021FC598
+	arm_func_start Build_PickShopType
+Build_PickShopType: @ 0x021FC598
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	mov r6, r0
@@ -2962,8 +2962,8 @@ ov00_func_021FC8DC: @ 0x021FC8DC
 ov00_data_021FC934: @ 0x021FC934
 	.word 0x022297D4
 
-	arm_func_start ov00_func_021FC938
-ov00_func_021FC938: @ 0x021FC938
+	arm_func_start Build_PickVacantLot
+Build_PickVacantLot: @ 0x021FC938
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrsh r0, [r6, #0x30]
@@ -3050,14 +3050,14 @@ ov00_func_021FC938: @ 0x021FC938
 	bl func_0203215C
 	mov r0, r6
 	mov r1, #2
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	pop {r4, r5, r6, pc}
 .L_021FCA80:
 	mov r0, #0x90
 	bl func_0203215C
 	mov r0, r6
 	mov r1, #6
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	pop {r4, r5, r6, pc}
 .L_021FCA98:
 	mov r0, r1
@@ -3192,7 +3192,7 @@ ov00_func_021FCB60: @ 0x021FCB60
 	bl func_0203215C
 	mov r0, r5
 	mov r1, #3
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	pop {r3, r4, r5, pc}
 .L_021FCC34:
 	mov r0, #0x94
@@ -3203,7 +3203,7 @@ ov00_func_021FCB60: @ 0x021FCB60
 	bl func_0203215C
 	mov r0, r5
 	mov r1, #1
-	bl ov00_func_021FC598
+	bl Build_PickShopType
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FCC58
 ov00_data_021FCC58: @ 0x021FCC58
@@ -3475,7 +3475,7 @@ ov00_func_021FCED0: @ 0x021FCED0
 	bl func_020424C0
 	mov r0, r5
 	mov r1, #1
-	bl ov00_func_021FD104
+	bl Menu_AskComputerTakeover
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FCF64
@@ -3552,7 +3552,7 @@ ov00_func_021FCFE0: @ 0x021FCFE0
 	beq .L_021FD0BC
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021FD104
+	bl Menu_AskComputerTakeover
 	b .L_021FD0BC
 .L_021FD030:
 	ldr r0, ov00_data_021FD0C8
@@ -3565,12 +3565,12 @@ ov00_func_021FCFE0: @ 0x021FCFE0
 .L_021FD04C:
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021FD104
+	bl Menu_AskComputerTakeover
 	b .L_021FD0BC
 .L_021FD05C:
 	mov r0, r4
 	mov r1, #4
-	bl ov00_func_021FD104
+	bl Menu_AskComputerTakeover
 	b .L_021FD0BC
 .L_021FD06C:
 	ldr r0, [r1]
@@ -3589,7 +3589,7 @@ ov00_func_021FCFE0: @ 0x021FCFE0
 	bl ov00_func_021FD208
 	mov r0, r4
 	mov r1, #4
-	bl ov00_func_021FD104
+	bl Menu_AskComputerTakeover
 	b .L_021FD0BC
 .L_021FD0B4:
 	mov r0, #0
@@ -3622,8 +3622,8 @@ ov00_func_021FD0CC: @ 0x021FD0CC
 	bl func_02030724
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021FD104
-ov00_func_021FD104: @ 0x021FD104
+	arm_func_start Menu_AskComputerTakeover
+Menu_AskComputerTakeover: @ 0x021FD104
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x14]
@@ -4378,7 +4378,7 @@ ov00_func_021FD954: @ 0x021FD954
 	bl func_020424C0
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021FDBD8
+	bl Options_ShowSetOrCancelled
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FDAAC
@@ -4463,7 +4463,7 @@ ov00_func_021FDB28: @ 0x021FDB28
 	beq .L_021FDBA8
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021FDBD8
+	bl Options_ShowSetOrCancelled
 	b .L_021FDBA8
 .L_021FDB78:
 	bl ov00_func_021FDDDC
@@ -4475,7 +4475,7 @@ ov00_func_021FDB28: @ 0x021FDB28
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #4
-	bl ov00_func_021FDBD8
+	bl Options_ShowSetOrCancelled
 	b .L_021FDBA8
 .L_021FDBA0:
 	mov r0, #0
@@ -4500,8 +4500,8 @@ ov00_func_021FDBB4: @ 0x021FDBB4
 	bl ov00_func_021FE068
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021FDBD8
-ov00_func_021FDBD8: @ 0x021FDBD8
+	arm_func_start Options_ShowSetOrCancelled
+Options_ShowSetOrCancelled: @ 0x021FDBD8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x14]
@@ -4770,7 +4770,7 @@ ov00_func_021FDDDC: @ 0x021FDDDC
 .L_021FDF40:
 	mov r0, r5
 	mov r1, #3
-	bl ov00_func_021FDBD8
+	bl Options_ShowSetOrCancelled
 	b .L_021FDFD4
 .L_021FDF50:
 	ldr r2, [r5, #0x30]
