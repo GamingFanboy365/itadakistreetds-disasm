@@ -3670,7 +3670,7 @@ data_02042FB4: @ 0x02042FB4
 	.word 0x0219F90C
 	.global data_02042FB8
 data_02042FB8: @ 0x02042FB8
-	.word 0x020C8A10
+	.word gFontGlyphs12
 	.global data_02042FBC
 data_02042FBC: @ 0x02042FBC
 	.word 0x020C3940
@@ -4212,7 +4212,7 @@ func_02043634: @ 0x02043634
 	mov r2, r4
 .L_02043698:
 	mov r0, r7
-	bl func_02044C44
+	bl TextCanvas_PutGlyphProp
 	add r8, r8, r0
 	ldrh r0, [sl, #2]!
 	cmp r0, #0x20
@@ -4254,7 +4254,7 @@ func_020436BC: @ 0x020436BC
 	mov r2, r4
 .L_0204371C:
 	mov r0, r7
-	bl func_02044C44
+	bl TextCanvas_PutGlyphProp
 	add r8, r8, r0
 	ldrh r0, [sl, #2]!
 	cmp r0, #0x20
@@ -4298,7 +4298,7 @@ func_02043740: @ 0x02043740
 	mov r2, r4
 .L_020437A8:
 	mov r0, r7
-	bl func_02044C44
+	bl TextCanvas_PutGlyphProp
 	ldrh r1, [sl, #2]!
 	add r8, r8, r0
 	cmp r1, #0x80
@@ -4341,7 +4341,7 @@ func_020437CC: @ 0x020437CC
 	mov r2, r4
 .L_02043830:
 	mov r0, r7
-	bl func_02044C44
+	bl TextCanvas_PutGlyphProp
 	ldrh r1, [sl, #2]!
 	add r8, r8, r0
 	cmp r1, #0x80
@@ -4364,8 +4364,8 @@ func_02043854: @ 0x02043854
 	str r1, [r0]
 	pop {r3, pc}
 
-	arm_func_start func_02043874
-func_02043874: @ 0x02043874
+	arm_func_start TextCanvas_PutNextChar
+TextCanvas_PutNextChar: @ 0x02043874
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrh r0, [r5]
@@ -4385,7 +4385,7 @@ func_02043874: @ 0x02043874
 .L_020438B0:
 	mov r0, r1
 	mov r1, r3
-	bl func_02044C44
+	bl TextCanvas_PutGlyphProp
 	ldr r1, [r4]
 	add r0, r1, r0
 	str r0, [r4]
@@ -5571,8 +5571,8 @@ data_0204485C: @ 0x0204485C
 data_02044860: @ 0x02044860
 	.word MIi_CpuCopyFast
 
-	arm_func_start func_02044864
-func_02044864: @ 0x02044864
+	arm_func_start Text_MeasureWidth
+Text_MeasureWidth: @ 0x02044864
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r4, #0
 	mov r7, r0
@@ -5647,10 +5647,10 @@ func_02044864: @ 0x02044864
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global data_0204495C
 data_0204495C: @ 0x0204495C
-	.word 0x020B75B0
+	.word gFontGlyphWidths
 
-	arm_func_start func_02044960
-func_02044960: @ 0x02044960
+	arm_func_start Text_CountLines
+Text_CountLines: @ 0x02044960
 	ldrh r2, [r0]
 	cmp r1, #0
 	moveq r3, #0xa
@@ -5869,8 +5869,8 @@ TextCanvas_PutGlyph: @ 0x02044B14
 	add r0, r5, r6
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02044C44
-func_02044C44: @ 0x02044C44
+	arm_func_start TextCanvas_PutGlyphProp
+TextCanvas_PutGlyphProp: @ 0x02044C44
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r5, r1
@@ -5922,7 +5922,7 @@ func_02044C44: @ 0x02044C44
 .L_02044CF8:
 	mov r0, r5
 	mov r1, r7
-	bl func_02045038
+	bl TextCanvas_BlitGlyphProp
 	ldr r1, [r7, #0x108]
 	mov r5, r0
 	add r0, r1, r5
@@ -6163,8 +6163,8 @@ TextCanvas_BlitGlyph: @ 0x02044EF0
 data_02045034: @ 0x02045034
 	.word 0x0219F90C
 
-	arm_func_start func_02045038
-func_02045038: @ 0x02045038
+	arm_func_start TextCanvas_BlitGlyphProp
+TextCanvas_BlitGlyphProp: @ 0x02045038
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r2, data_02045198
 	ldr r3, [r1, #0x110]
@@ -6268,7 +6268,7 @@ data_02045198: @ 0x02045198
 	.word 0x0219F90C
 	.global data_0204519C
 data_0204519C: @ 0x0204519C
-	.word 0x020B75B0
+	.word gFontGlyphWidths
 
 	arm_func_start func_020451A0
 func_020451A0: @ 0x020451A0

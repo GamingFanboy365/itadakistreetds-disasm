@@ -552,7 +552,7 @@ ov01_func_0220C5C0: @ 0x0220C5C0
 	mov r2, r5
 	bl Msg_InitAndLoadString
 	mov r0, r6
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, sb
 	mov r2, fp

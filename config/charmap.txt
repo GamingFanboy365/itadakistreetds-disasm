@@ -1,5 +1,5 @@
 # Itadaki Street DS message font: text code -> character
-# Format: <hex code> <char> [?]   ("?" = reading of the 10x10 glyph not yet confirmed)
+# Format: <hex code> <char> [?]   ("?" = reading not yet confirmed from text use or the 12px glyph, see docs/formats/font.md)
 # Codes 0x00-0x7F are control codes (see docs/formats/itms.md).
 080 あ
 081 い
@@ -239,7 +239,7 @@
 16B ’
 16C ：
 16D ；
-16E _ ?  # blank glyph, shown before "saving" messages (animated icon?)
+16E _ ?  # blank, 2 px wide in gFontGlyphWidths: a narrow spacer used to fine-tune centred text
 16F a
 170 b
 171 c
@@ -321,14 +321,14 @@
 1BD 所
 1BE 対
 1BF 選
-1C0 〓 ?
+1C0 象 ?  # 12px glyph looks like 象; not used in any message
 1C1 断
 1C2 操
 1C3 作
 1C4 切
 1C5 止
 1C6 替
-1C7 布 ?
+1C7 布    # 12px glyph; next codes are 木 石
 1C8 木
 1C9 石
 1CA 賞
@@ -354,7 +354,7 @@
 1DE 様
 1DF 家
 1E0 森
-1E1 統 ?
+1E1 鉱    # 12px glyph (金+広); next code is 山 (鉱山)
 1E2 山
 1E3 国
 1E4 民
@@ -434,7 +434,7 @@
 22E 化
 22F 大
 230 土
-231 欲
+231 飲    # 12px glyph (食+欠); all 8 uses: 飲食代, 飲みもの, 飲んで ...
 232 加
 233 可
 234 御
@@ -475,7 +475,7 @@
 257 炎
 258 聖
 259 精
-25A 沼 ?
+25A 沼    # 12px glyph
 25B 村
 25C 勇
 25D 者
@@ -484,7 +484,7 @@
 260 水
 261 板
 262 製
-263 作 ?
+263 作    # 12px glyph; duplicate of 1C3, follows 製 (製作)
 264 泉
 265 杖
 266 爪
@@ -521,7 +521,7 @@
 285 号
 286 白
 287 編
-288 携 ?
+288 獲    # 12px glyph (犭+艹+隹+又); next code is 得 (獲得)
 289 得
 28A 各
 28B 覧
@@ -592,7 +592,7 @@
 2CC 意
 2CD 異
 2CE 花
-2CF 談
+2CF 該 ?  # 12px glyph looks like 該 (言+亥), not 談; not used in any message
 2D0 感
 2D1 顔
 2D2 基
@@ -631,7 +631,7 @@
 2F3 千
 2F4 川
 2F5 線
-2F6 阻 ?
+2F6 阻    # 12px glyph
 2F7 早
 2F8 速
 2F9 続
@@ -711,25 +711,25 @@
 343 巨
 344 彼
 345 血
-346 系 ?
+346 系    # 12px glyph
 347 活
 348 性
 349 長
 34A 娘
 34B 兄
 34C 師
-34D 志 ?
+34D 志    # 12px glyph
 34E 院
 34F 堂
 350 騎
 351 短
-352 姿 ?
+352 姿    # 12px glyph
 353 由
 354 帝
 355 輪
 356 塔
 357 誰
-358 還 ?
+358 渡    # 12px glyph (氵+度)
 359 起
 35A 翼
 35B ⚀
@@ -740,7 +740,7 @@
 360 ⚅
 361 車
 362 砲
-363 竜 ?
+363 電    # 12px glyph (雨+电); 竜 is 342
 364 形
-365 扉 ?
+365 扉    # 12px glyph
 366 旅

@@ -170,8 +170,8 @@
 	.type func_02042BF4, %function
 	.set func_02042C50, 0x02042C50
 	.type func_02042C50, %function
-	.set func_02044864, 0x02044864
-	.type func_02044864, %function
+	.set Text_MeasureWidth, 0x02044864
+	.type Text_MeasureWidth, %function
 	.set func_02045B4C, 0x02045B4C
 	.type func_02045B4C, %function
 	.set func_0204EEE8, 0x0204EEE8

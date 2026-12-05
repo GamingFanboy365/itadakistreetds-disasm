@@ -28,8 +28,14 @@ into the main disassembly**:
 * `files.narc` (Huffman-compressed NARC) holds second copies of
   `CardMsg`, `chanceEventMsg`, `DLChildMsg` and `GameSysMsg`. Check which copy
   the game reads, and patch both if needed.
-* The font is fixed 10 px advance (`TextCanvas_PutGlyph`, 0x02044B14), so
-  English needs a variable-width hack.
-* Font codes 0x189–0x18E are blank in the ARM9 font (filled in at runtime from
-  somewhere still unknown).
-* Lower-case a–z already exist in the font (0x16F–0x188).
+* Message windows already draw proportionally from the 12-pixel font
+  `gFontGlyphs12` with per-glyph widths in `gFontGlyphWidths`
+  (`docs/formats/font.md`). Latin letters there are all 8 px wide, so
+  proportional English needs new glyph pixels and width bytes, not a new
+  renderer.
+* Text drawn into sprites uses the fixed 10 px renderer (`TextCanvas_PutGlyph`)
+  and the 10×10 font; that path would still need a variable-width change if
+  it shows English text.
+* Font codes 0x189–0x18E are blank in the 10×10 font but present in the
+  12-pixel one.
+* Lower-case a–z already exist in both fonts (0x16F–0x188).

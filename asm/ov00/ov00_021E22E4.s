@@ -8750,7 +8750,7 @@ ov00_func_021E8F8C: @ 0x021E8F8C
 	add r1, r1, #0xc100
 	bl Msg_InitAndLoadString
 	add r0, sp, #4
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	add r0, sl, #0x78
 	mov r2, #1

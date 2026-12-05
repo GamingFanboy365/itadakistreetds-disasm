@@ -5809,7 +5809,7 @@ ov00_func_021CE938: @ 0x021CE938
 	mov r2, #0
 	bl Msg_InitAndLoadString
 	add r0, sp, #0
-	bl func_02051998
+	bl Msg_GetText
 	add r7, r6, #0x74
 	mov r6, #0
 	mov r5, r0

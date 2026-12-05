@@ -6094,7 +6094,7 @@ ov00_func_021FF080: @ 0x021FF080
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r6, [r7, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r3, #1
 	str r3, [sp, #4]
@@ -6142,7 +6142,7 @@ ov00_func_021FF12C: @ 0x021FF12C
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r5, [r6, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r1, #1
 	str r1, [sp, #4]
@@ -6175,7 +6175,7 @@ ov00_func_021FF1A4: @ 0x021FF1A4
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r5, [r6, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #2
 	str r0, [sp, #4]
@@ -6208,9 +6208,9 @@ ov00_func_021FF220: @ 0x021FF220
 	add r2, r3, #4
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, #1
-	bl func_02044960
+	bl Text_CountLines
 	mov r1, r0
 	mov r0, r4
 	mov r2, r5
@@ -6221,7 +6221,7 @@ ov00_func_021FF220: @ 0x021FF220
 	add r0, sp, #0xc
 	moveq r6, #1
 	str r7, [r4, #4]
-	bl func_02051998
+	bl Msg_GetText
 	mov ip, #1
 	str r0, [sp]
 	mov r0, r4
@@ -6252,9 +6252,9 @@ ov00_func_021FF2C4: @ 0x021FF2C4
 	add r2, r3, #4
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, #1
-	bl func_02044960
+	bl Text_CountLines
 	mov r1, r0
 	mov r2, r6
 	mov r0, r5
@@ -6262,7 +6262,7 @@ ov00_func_021FF2C4: @ 0x021FF2C4
 	mov r6, r0
 	str r4, [r5, #4]
 	add r0, sp, #0xc
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #3
 	str r0, [sp, #4]
@@ -6898,7 +6898,7 @@ ov00_func_021FFA90: @ 0x021FFA90
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #3
 	str r0, [sp, #4]
@@ -7081,7 +7081,7 @@ ov00_func_021FFCF4: @ 0x021FFCF4
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #4
 	str r0, [sp, #4]
@@ -7269,7 +7269,7 @@ ov00_func_021FFF70: @ 0x021FFF70
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #5
 	str r0, [sp, #4]
@@ -7317,7 +7317,7 @@ ov00_func_02200024: @ 0x02200024
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r5, [r6, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #6
 	str r0, [sp, #4]
@@ -7360,7 +7360,7 @@ ov00_func_022000C4: @ 0x022000C4
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r5, [r6, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #7
 	str r0, [sp, #4]
@@ -7658,7 +7658,7 @@ ov00_func_022004A4: @ 0x022004A4
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #8
 	str r0, [sp, #4]
@@ -7803,7 +7803,7 @@ ov00_func_02200698: @ 0x02200698
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #9
 	str r0, [sp, #4]
@@ -7872,7 +7872,7 @@ ov00_func_0220078C: @ 0x0220078C
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #9
 	str r0, [sp, #4]
@@ -8100,7 +8100,7 @@ ov00_func_02200A88: @ 0x02200A88
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #0xa
 	str r0, [sp, #4]
@@ -8301,7 +8301,7 @@ ov00_func_02200D24: @ 0x02200D24
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r5, [r6, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #0xb
 	str r0, [sp, #4]
@@ -8414,7 +8414,7 @@ ov00_func_02200E94: @ 0x02200E94
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	str r4, [r5, #4]
-	bl func_02051998
+	bl Msg_GetText
 	str r0, [sp]
 	mov r0, #0xc
 	str r0, [sp, #4]
@@ -8456,7 +8456,7 @@ ov00_func_02200F40: @ 0x02200F40
 	mov r1, #1
 	mov r5, r3
 	ldr r4, [sp, #0x2c]
-	bl func_02044864
+	bl Text_MeasureWidth
 	mov sb, r0
 	add r0, sb, #7
 	cmp r5, r0, asr #3
@@ -8472,7 +8472,7 @@ ov00_func_02200F40: @ 0x02200F40
 .L_02200F9C:
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x30]
-	bl func_02044960
+	bl Text_CountLines
 	lsl r2, r0, #1
 	cmp r4, #1
 	mov ip, #0

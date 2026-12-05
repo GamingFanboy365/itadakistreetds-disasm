@@ -1121,7 +1121,7 @@ ov00_func_02203400: @ 0x02203400
 	mov r2, #0
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
-	bl func_02051998
+	bl Msg_GetText
 	add r7, r5, #0x12c
 	mov r5, #0
 	mov r6, r0
@@ -8677,7 +8677,7 @@ ov00_func_02209718: @ 0x02209718
 	str r1, [sp, #4]
 	bl func_02053360
 	add r0, sp, #8
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	ldr r0, ov00_data_022097FC
 	mov r2, #1

@@ -762,10 +762,10 @@
 	.type func_020437CC, %function
 	.set func_020438D0, 0x020438D0
 	.type func_020438D0, %function
-	.set func_02044864, 0x02044864
-	.type func_02044864, %function
-	.set func_02044960, 0x02044960
-	.type func_02044960, %function
+	.set Text_MeasureWidth, 0x02044864
+	.type Text_MeasureWidth, %function
+	.set Text_CountLines, 0x02044960
+	.type Text_CountLines, %function
 	.set ext_arm_02044998, 0x02044998
 	.type ext_arm_02044998, %function
 	.set func_020454C0, 0x020454C0
@@ -886,8 +886,8 @@
 	.type Msg_InitAndLoadString, %function
 	.set Msg_FreeContext, 0x02050BC4
 	.type Msg_FreeContext, %function
-	.set func_02051998, 0x02051998
-	.type func_02051998, %function
+	.set Msg_GetText, 0x02051998
+	.type Msg_GetText, %function
 	.set func_02051A10, 0x02051A10
 	.type func_02051A10, %function
 	.set func_02051B38, 0x02051B38

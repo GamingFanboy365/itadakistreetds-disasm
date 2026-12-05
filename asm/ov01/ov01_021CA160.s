@@ -1136,7 +1136,7 @@ ov01_func_021CAF78: @ 0x021CAF78
 	strb fp, [r1, #0x13]
 	ldr r1, [sb, #0x54]
 	strb fp, [r1, #0x12]
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, r8
 	mov r2, #0
@@ -2596,7 +2596,7 @@ ov01_func_021CC210: @ 0x021CC210
 	mov r2, #0
 	bl Msg_InitAndLoadString
 	add r0, sp, #0x10
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, sb
 	mov r2, #0
@@ -3977,7 +3977,7 @@ ov01_func_021CD4D4: @ 0x021CD4D4
 	mov r2, #0
 	bl Msg_InitAndLoadString
 	mov r0, r5
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, sb
 	mov r2, #0
@@ -5834,7 +5834,7 @@ ov01_func_021CEE0C: @ 0x021CEE0C
 	mov r2, #0
 	bl Msg_InitAndLoadString
 	add r0, sp, #0x14
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, r8
 	mov r2, #0

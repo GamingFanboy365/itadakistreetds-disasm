@@ -8074,7 +8074,7 @@ Park_NoSuspendData: @ 0x021F1784
 	add r1, r1, #0xc100
 	bl Msg_InitAndLoadString
 	add r0, sp, #0x84
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	ldr r0, ov01_data_021F20DC
 	mov r2, #1

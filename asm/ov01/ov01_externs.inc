@@ -524,8 +524,8 @@
 	.type Msg_InitAndLoadString, %function
 	.set Msg_FreeContext, 0x02050BC4
 	.type Msg_FreeContext, %function
-	.set func_02051998, 0x02051998
-	.type func_02051998, %function
+	.set Msg_GetText, 0x02051998
+	.type Msg_GetText, %function
 	.set func_020519CC, 0x020519CC
 	.type func_020519CC, %function
 	.set func_020519F8, 0x020519F8

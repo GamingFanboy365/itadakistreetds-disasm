@@ -4904,7 +4904,7 @@ ov22_func_02255074: @ 0x02255074
 	add r0, r0, #0x44
 	mov r1, #1
 	mov r2, #0
-	bl func_02044864
+	bl Text_MeasureWidth
 	pop {r3, pc}
 
 	arm_func_start ov22_func_0225509C
@@ -4917,7 +4917,7 @@ ov22_func_0225509C: @ 0x0225509C
 	add r0, r0, #0x14
 	mov r1, #1
 	mov r2, #0
-	bl func_02044864
+	bl Text_MeasureWidth
 	pop {r3, pc}
 
 	arm_func_start ov22_func_022550C4

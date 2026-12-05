@@ -15462,6 +15462,8 @@ data_020AF36C: @ 0x020AF36C
 	.word 0x00001000
 	.word 0x00001000
 	.word 0x00001000
+	.global gFontGlyphWidths
+gFontGlyphWidths: @ 0x020B75B0
 	.word 0x08080808
 	.word 0x08080808
 	.word 0x08080808
@@ -33158,6 +33160,8 @@ gFontGlyphs10x10: @ 0x020C4180
 	.word 0xC999DD9B
 	.word 0xDE7DE7DD
 	.word 0x00FF3F7F
+	.global gFontGlyphs12
+gFontGlyphs12: @ 0x020C8A10
 	.word 0xFFF6FFFF
 	.word 0xABA65B55
 	.word 0x5BD56FF6

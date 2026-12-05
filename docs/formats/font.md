@@ -1,14 +1,69 @@
 # Message font
 
-The dialogue/menu font is **not** a file: it is static ARM9 data.
+The dialogue/menu font is **not** a file: it is static ARM9 data. There are
+two renderings of the same 743 glyphs (text codes `0x0080`–`0x0366`), and both
+use the same code numbers and `config/charmap.txt`.
 
-* Pointer set up by `func_02042F78`: `[0x0219F90C] = 0x020C4180`.
-* 743 glyphs (`0x020C4180`–`0x020C8A10`), text codes `0x0080`–`0x0366`.
-* Each glyph: 25 bytes = 10×10 pixels, 2 bpp, row-major, MSB-first
+`Font_Init` (`func_02042F78`) fills a pointer table at `0x0219F90C`:
+
+| Offset | Value | Contents |
+|---|---|---|
+| +0x00 | `0x020C4180` | `gFontGlyphs10x10`: fixed-width font |
+| +0x04 | `0x020C8A10` | `gFontGlyphs12`: variable-width font |
+| +0x08 | `0x020C3940` | not yet identified |
+| +0x0C | `0x020C3A80` | read by `func_020452E4` (64-byte entries after a 0x18-byte header); not yet identified |
+| +0x10 | `0x020C3E00` | read by `func_020451A0` (same layout); not yet identified |
+
+## Fixed-width 10×10 font (`gFontGlyphs10x10`)
+
+* 743 glyphs, 25 bytes each = 10×10 pixels, 2 bpp, row-major, MSB-first
   (4 pixels per byte). Colour 0 = background.
-* Drawn by `func_02044EF0` (glyph blit into 8×16 4bpp tile columns) from
-  `func_02044B14`, which advances the pen a **fixed 10 px** (9 px when its
-  4th argument is set). A variable-width hack will be needed for English.
+* Drawn by `TextCanvas_BlitGlyph` (`func_02044EF0`, glyph blit into 8×16 4bpp
+  tile columns) from `TextCanvas_PutGlyph` (`func_02044B14`), which advances the
+  pen a **fixed 10 px** (9 px when its 4th argument is set).
+* Its only string drawers, `func_020434F8` (UTF-16) and `func_02043594` (text
+  codes), are called from `func_02044318` / `func_02044478`. Those clear a
+  0x180-byte buffer, draw into it and copy the result to OBJ VRAM (`0x06400000`
+  main / `0x06600000` sub). So this font is used for text drawn into sprites.
+
+## Variable-width 12-pixel font (`gFontGlyphs12`, `gFontGlyphWidths`)
+
+* Glyph `g` (= code − 0x80) is a 30-byte slot at `0x020C8A10 + 30·g`.
+* Its width in pixels is the byte `gFontGlyphWidths[g]` (`0x020B75B0`, 743
+  bytes). Only four widths occur:
+
+  | Width | Codes |
+  |---|---|
+  | 8 | `0x080`–`0x14A` (kana, A–Z, symbols, digits, full-width space), most punctuation, a–z, the `Wi-Fi` glyphs `0x315`–`0x317` |
+  | 4 | `0x14B` (half-width space), `0x150`–`0x151` (。、) |
+  | 2 | `0x16E` (blank: a 2-pixel spacer, used in front of text to centre it) |
+  | 10 | everything else (kanji, `…`, ligatures, dice …) |
+
+* Pixels are 2 bpp, MSB-first, packed **continuously** at `width` pixels per
+  row for 12 rows (so a width-8 glyph uses 24 of its 30 bytes). Value 3 is
+  the background colour; 1 and 2 are the letter and its shadow.
+* `TextCanvas_BlitGlyphProp` (`func_02045038`, `(glyph, canvas)`) draws a glyph
+  into the canvas' 16-pixel-tall tile column, filling the rows outside the
+  12-pixel band with background, and returns the glyph's width.
+* `TextCanvas_PutGlyphProp` (`func_02044C44`, `(canvas, glyph, gap)`) adds one
+  blank column first when `gap` is set, calls the blit, advances the pen by
+  the width and flushes finished 8-pixel tile columns. It returns
+  `gap + width`.
+* `TextCanvas_PutNextChar` (`func_02043874`, `(text, canvas, gap, &x)`) draws one
+  text code with it, adds the advance to `*x` and returns a pointer to the next code.
+  `MsgWin_DrawNextChar` (`func_02052268`) calls it with the window's current
+  text pointer (`+0x14C`) and pen (`+0x144`). **Message windows therefore
+  already draw proportionally**; the gap flag comes from the window's `+0x0C`.
+* `Text_MeasureWidth` (`func_02044864`, `(text, gap, is_text_codes)`) returns the
+  widest line in pixels using the same table (control codes `0x48`/`0x4A`, or
+  `0x07` in UTF-16 mode, count 8 px). `Text_CountLines` (`func_02044960`)
+  counts lines (newline is `0x01` in text codes, `0x0A` in UTF-16).
+
+Consequence for an English patch: Latin letters (`0x120`–`0x139`,
+`0x16F`–`0x188`) are all 8 px wide in the table and drawn 8 px wide in the
+font. Proportional Latin text in message windows needs only new glyph pixels
+and new width bytes, not a new renderer. Text drawn into sprites still goes
+through the fixed 10-pixel renderer.
 
 Layout (`tools/font.py png build/extract/arm9.bin out.png` renders it):
 
@@ -25,8 +80,13 @@ Layout (`tools/font.py png build/extract/arm9.bin out.png` renders it):
 | 0x18F–0x366 | kanji, a few kana ligatures (0x271–0x278), Wi-Fi, Roman numerals I–VIII (0x320–0x327), dice faces (0x35B–0x360) |
 
 The code→character table is `config/charmap.txt` (entries marked `?` are not yet
-confirmed). Codes `0x189`–`0x18E` (術 星 月 皇 吊 審, tarot card names) are
-blank in the ARM9 font and must be supplied at runtime from elsewhere — TODO.
+confirmed). Codes `0x189`–`0x18E` (術 星 月 皇 吊 審) are blank in the 10×10
+font but present in the 12-pixel font.
+
+The 12-pixel glyphs are big enough to read reliably, and were used to check the
+whole charmap (glyph sheet vs. charmap, every code). Kanji codes are assigned in
+order of first use, so neighbouring codes often form words (`価格`, `販売`,
+`鉱山`, `獲得`); this was used as a second check for codes no message uses.
 `0x271`–`0x278` and `0x318`–`0x31A` are two-kana ligatures (e.g. `コネ クシ ョン`
 for "Wi-Fiコネクション").
 

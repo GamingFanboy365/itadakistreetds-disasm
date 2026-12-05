@@ -3,7 +3,7 @@
 Ordered roughly by when they come up. Nothing here is in progress yet.
 
 1. Finish the disassembly (names, formats, docs) — the current work.
-2. English IPS patch, built only from `english/` (Latin font, VWF hack, graphics, text).
+2. English IPS patch, built only from `english/` (Latin glyphs and widths for the 12-pixel font, a VWF change for sprite text, graphics, text).
 3. `docs/unused_content.md`, written up from `docs/notes/unused_content_notes.md`.
 4. **Wiki pages on in-game subjects**: one page per subject, wiki-style, e.g. one per
    character (Slime, ...), one per board, plus topics picked as they come up (the

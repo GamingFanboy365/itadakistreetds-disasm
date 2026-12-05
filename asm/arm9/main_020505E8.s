@@ -1777,8 +1777,8 @@ func_02051948: @ 0x02051948
 data_02051994: @ 0x02051994
 	.word 0x020B7F80
 
-	arm_func_start func_02051998
-func_02051998: @ 0x02051998
+	arm_func_start Msg_GetText
+Msg_GetText: @ 0x02051998
 	ldr r0, [r0, #0x20]
 	bx lr
 
@@ -1978,7 +1978,7 @@ func_02051B80: @ 0x02051B80
 	mov r5, r3
 	bl Msg_InitAndLoadString
 	add r0, sp, #8
-	bl func_02051998
+	bl Msg_GetText
 	mov r3, r5
 	mov r5, r0
 	str r5, [sp]
@@ -2019,7 +2019,7 @@ func_02051C04: @ 0x02051C04
 	add r0, sp, #8
 	bl Msg_InitAndLoadTalkString
 	add r0, sp, #8
-	bl func_02051998
+	bl Msg_GetText
 	mov r3, r5
 	mov r5, r0
 	str r5, [sp]
@@ -2062,7 +2062,7 @@ func_02051CBC: @ 0x02051CBC
 	ldr r2, [sp, #0x1c]
 	mov r1, #1
 	mov r4, r3
-	bl func_02044864
+	bl Text_MeasureWidth
 	ldr r0, [r7, #0x14]
 	cmp r4, #0x7f
 	add r0, r0, r5, lsl #6
@@ -2313,7 +2313,7 @@ func_02052008: @ 0x02052008
 	bl Msg_InitAndLoadString
 .L_0205204C:
 	str r0, [r8, #0x148]
-	bl func_02051998
+	bl Msg_GetText
 	mov r4, r0
 	str r4, [sp]
 	mov ip, #1
@@ -2378,7 +2378,7 @@ func_020520F4: @ 0x020520F4
 .L_0205212C:
 	mov r0, r7
 	str r5, [r7, #0x15c]
-	bl func_02052268
+	bl MsgWin_DrawNextChar
 	mov r0, r4
 	bl func_0203215C
 	ldr r0, [r7, #0x14c]
@@ -2464,8 +2464,8 @@ func_02052204: @ 0x02052204
 	add sp, sp, #8
 	pop {r3, pc}
 
-	arm_func_start func_02052268
-func_02052268: @ 0x02052268
+	arm_func_start MsgWin_DrawNextChar
+MsgWin_DrawNextChar: @ 0x02052268
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -2475,13 +2475,13 @@ func_02052268: @ 0x02052268
 	beq .L_02052298
 	add r3, r4, #0x144
 	mov r2, #1
-	bl func_02043874
+	bl TextCanvas_PutNextChar
 	str r0, [r4, #0x14c]
 	pop {r4, pc}
 .L_02052298:
 	add r3, r4, #0x144
 	mov r2, #0
-	bl func_02043874
+	bl TextCanvas_PutNextChar
 	str r0, [r4, #0x14c]
 	pop {r4, pc}
 
@@ -3750,7 +3750,7 @@ func_02053360: @ 0x02053360
 	ldr r0, [sp, #0x18]
 	mov r2, r1
 	mov r1, #1
-	bl func_02044864
+	bl Text_MeasureWidth
 	mov r3, r0
 .L_020533D0:
 	strh r3, [r5, #0xe]
@@ -3995,7 +3995,7 @@ func_020535F8: @ 0x020535F8
 	ldrb r2, [r6, #0x10]
 	mov r0, r5
 	mov r1, #1
-	bl func_02044864
+	bl Text_MeasureWidth
 	ldrsh r1, [r6, #0xe]
 	sub r2, r1, r0
 .L_02053714:
@@ -4165,7 +4165,7 @@ func_02053774: @ 0x02053774
 	add r0, sp, #0xc
 	mov r1, #1
 	mov r2, #0
-	bl func_02044864
+	bl Text_MeasureWidth
 	ldrsh r1, [r5, #0xe]
 	tst r6, #1
 	add r3, sp, #0xc
@@ -5697,7 +5697,7 @@ func_02054BE4: @ 0x02054BE4
 	mov r1, #1
 	ldr r0, [sp, #0x28]
 	mov r2, r1
-	bl func_02044864
+	bl Text_MeasureWidth
 	mov r4, r0
 	ldr r0, [sp, #0x20]
 	add r1, r4, #7
@@ -5708,7 +5708,7 @@ func_02054BE4: @ 0x02054BE4
 	ldr r0, [sp, #0x28]
 	mov r1, #1
 	bic r5, r2, #1
-	bl func_02044960
+	bl Text_CountLines
 	ldr r1, [sp, #0x24]
 	lsl r2, r0, #1
 	cmp r1, #0
@@ -5905,7 +5905,7 @@ func_02054EA8: @ 0x02054EA8
 	mov r2, r7
 	mov r3, r6
 	add r1, sl, #0x50
-	bl func_02043874
+	bl TextCanvas_PutNextChar
 	str r0, [sl, #0x174]
 	mov r0, r5
 	bl func_0203215C
@@ -6094,7 +6094,7 @@ func_02055154: @ 0x02055154
 	mov r5, r3
 	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
-	bl func_02051998
+	bl Msg_GetText
 	mov ip, #0
 	str ip, [sp]
 	str ip, [sp, #4]
@@ -6196,7 +6196,7 @@ func_020552D0: @ 0x020552D0
 	cmp r8, #0
 	mov r0, sb
 	bne .L_0205532C
-	bl func_02051998
+	bl Msg_GetText
 	ldr r2, [sp, #0x30]
 	ldr r1, [sp, #0x34]
 	str r2, [sp]
@@ -6209,10 +6209,10 @@ func_020552D0: @ 0x020552D0
 	bl func_02054C9C
 	b .L_02055370
 .L_0205532C:
-	bl func_02051998
+	bl Msg_GetText
 	mov r8, r0
 	mov r0, sb
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, sb
 	bl func_02051948
@@ -6315,7 +6315,7 @@ func_02055480: @ 0x02055480
 	cmp r8, #0
 	mov r0, sb
 	bne .L_020554DC
-	bl func_02051998
+	bl Msg_GetText
 	ldr r2, [sp, #0x30]
 	ldr r1, [sp, #0x34]
 	str r2, [sp]
@@ -6328,10 +6328,10 @@ func_02055480: @ 0x02055480
 	bl func_02054C9C
 	b .L_02055520
 .L_020554DC:
-	bl func_02051998
+	bl Msg_GetText
 	mov r8, r0
 	mov r0, sb
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, sb
 	bl func_02051948
@@ -6537,7 +6537,7 @@ func_02055780: @ 0x02055780
 	cmp r8, #0
 	mov r0, sb
 	bne .L_020557DC
-	bl func_02051998
+	bl Msg_GetText
 	ldr r2, [sp, #0x30]
 	ldr r1, [sp, #0x34]
 	str r2, [sp]
@@ -6550,10 +6550,10 @@ func_02055780: @ 0x02055780
 	bl func_02054C9C
 	b .L_02055820
 .L_020557DC:
-	bl func_02051998
+	bl Msg_GetText
 	mov r8, r0
 	mov r0, sb
-	bl func_02051998
+	bl Msg_GetText
 	mov r1, r0
 	mov r0, sb
 	bl func_02051948

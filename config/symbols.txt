@@ -41,7 +41,7 @@ arm9 020449C0 Msg_AppendUtf16String     # (const u16 *utf16, u16 *out) -> end of
 arm9 02042FC8 Font_Utf16ToGlyph          # UTF-16 code unit -> glyph index (code - 0x80)
 
 # --- font ------------------------------------------------------------------
-arm9 02042F78 Font_Init                  # sets gFontGlyphs = 0x020C4180
+arm9 02042F78 Font_Init                  # fills the font pointer table at 0x0219F90C (docs/formats/font.md)
 arm9 020C4180 gFontGlyphs10x10           # 743 glyphs, 25 bytes each (2bpp)
 arm9 02044A8C TextCanvas_Begin
 arm9 02044B14 TextCanvas_PutGlyph        # (canvas, glyph, unused, narrow) -> advance
@@ -980,3 +980,13 @@ ov00 021FDBD8 Options_ShowSetOrCancelled     # G115 "options set", G116 "cancell
 # --- ov00: character talk tables (docs/formats/talk.md). Both sit in the vtable at 0x02227B28.
 ov00 0220DF3C AITalk_GetMessageBranch        # reads u16 at 4+2*slot of msgBranchOfsData(.Oja).bin
 ov00 0220D500 AITalk_GetBranchMessageCount   # reads .ena[character][AITalk_GetMessageBranch(slot)]
+# --- Text rendering (docs/formats/font.md)
+arm9 020C8A10 gFontGlyphs12              # 743 glyphs, 30-byte slots, 12 rows packed at gFontGlyphWidths[g] px/row
+arm9 020B75B0 gFontGlyphWidths           # u8[743] glyph widths in px (2/4/8/10)
+arm9 02045038 TextCanvas_BlitGlyphProp   # (glyph, canvas) -> width; draws from gFontGlyphs12
+arm9 02044C44 TextCanvas_PutGlyphProp    # (canvas, glyph, gap) -> gap + width; advances pen, flushes tile columns
+arm9 02043874 TextCanvas_PutNextChar     # (text, canvas, gap, &x) -> next text pointer
+arm9 02044864 Text_MeasureWidth          # (text, gap, is_text_codes) -> widest line in px
+arm9 02044960 Text_CountLines            # (text, is_text_codes) -> newline count + 1
+arm9 02051998 Msg_GetText                # returns the expanded text the loaders store at ctx+0x20
+arm9 02052268 MsgWin_DrawNextChar        # draws the character at win+0x14C, pen at win+0x144
