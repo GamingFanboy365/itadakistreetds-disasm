@@ -2759,7 +2759,7 @@ ov00_func_0220C70C: @ 0x0220C70C
 	add r1, r0, #0x800
 	mov r0, #0
 	mov r2, #4
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov r0, #0
 	pop {r4, pc}
 	.global ov00_data_0220C750

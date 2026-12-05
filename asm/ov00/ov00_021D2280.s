@@ -3811,19 +3811,19 @@ ov00_func_021D51C0: @ 0x021D51C0
 	add r1, sp, #8
 	add r0, r6, #0x26
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, sp, #0xa
 	add r0, r6, #0x28
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, sp, #0xc
 	add r0, r6, #0x4a
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, sp, #0xe
 	add r0, r6, #0x4c
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	b .L_021D52D4
 .L_021D5224:
 	ldr r7, ov00_data_021D53D4
@@ -3859,19 +3859,19 @@ ov00_func_021D51C0: @ 0x021D51C0
 	add r1, sp, #8
 	mov r0, r6
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, sp, #0xa
 	add r0, r6, #2
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, sp, #0xc
 	add r0, r6, #0x28
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, sp, #0xe
 	add r0, r6, #0x2a
 	mov r2, #2
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_021D52D4:
 	ldr sl, ov00_data_021D53E0
 	add sb, sp, #0x10
@@ -4721,7 +4721,7 @@ ov00_func_021D5C88: @ 0x021D5C88
 	add r0, r4, #0x24
 	str ip, [r4, #0x1c]
 	str r3, [r4, #0x20]
-	blx func_02000F6C
+	blx MTX_RotX33_
 	ldr r0, [r4, #0x10]
 	mov ip, #1
 	str ip, [r0, #0x10]
@@ -4913,7 +4913,7 @@ ov00_func_021D5E58: @ 0x021D5E58
 	rsb r3, r3, #0
 	str r3, [r4, #0xec]
 	str ip, [r4, #0xe8]
-	bl func_020014B4
+	bl MTX_MultVec33
 	ldr r0, [r4, #0xe4]
 	mov r2, #0
 	add r0, r0, r7
@@ -5240,14 +5240,14 @@ ov00_func_021D63DC: @ 0x021D63DC
 	lsl r2, r1, #1
 	ldrsh r1, [r3, ip]
 	ldrsh r2, [r3, r2]
-	blx func_02000F88
+	blx MTX_RotY33_
 	add r0, sp, #0xc
 	add r1, r4, #0x24
 	mov r2, r0
 	bl func_02001294
 	ldr r1, ov00_data_021D6480
 	add r0, sp, #0xc
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov00_data_021D6484
 	add r0, r4, #0x14
 	ldr r2, [r1, #0xfc]
@@ -6648,7 +6648,7 @@ ov00_func_021D74D4: @ 0x021D74D4
 	bl func_02059B10
 	ldr r0, ov00_data_021D76C8
 	ldr r1, ov00_data_021D76CC
-	bl func_0200277C
+	bl VEC_Distance
 	cmp r0, #0x20000
 	bgt .L_021D76B0
 	ldr r0, ov00_data_021D76BC
@@ -9032,7 +9032,7 @@ ov00_func_021D9128: @ 0x021D9128
 	mov r0, r5
 	add r1, r1, #0x5000000
 	mov r2, #0x20
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_021D9184:
 	tst r6, #2
 	beq .L_021D91A0
@@ -9040,7 +9040,7 @@ ov00_func_021D9128: @ 0x021D9128
 	mov r0, r5
 	add r1, r1, #0x5000000
 	mov r2, #0x20
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_021D91A0:
 	cmp r5, #0
 	popeq {r4, r5, r6, pc}
@@ -9547,7 +9547,7 @@ ov00_func_021D9740: @ 0x021D9740
 	add r1, r6, #0x1a
 	add r1, r1, #0x5000000
 	mov r2, #6
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_021D97C0:
 	cmp sb, #0
 	beq .L_021D97E0
@@ -9556,7 +9556,7 @@ ov00_func_021D9740: @ 0x021D9740
 	ldr r1, ov00_data_021D9844
 	mov r2, #6
 	add r1, r6, r1
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_021D97E0:
 	mov r0, fp
 	mov r1, r8
@@ -9578,7 +9578,7 @@ ov00_func_021D9740: @ 0x021D9740
 	ldr r1, ov00_data_021D9850
 	mla r0, r3, r0, r2
 	mov r2, #6
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov00_data_021D9838
 ov00_data_021D9838: @ 0x021D9838

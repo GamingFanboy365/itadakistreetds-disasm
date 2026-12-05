@@ -399,7 +399,7 @@ func_02068EF0: @ 0x02068EF0
 	popne {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r4
 	mov r1, r5
-	bl func_02008798
+	bl DC_StoreRange
 	mov r0, r4
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
@@ -598,7 +598,7 @@ func_02069140: @ 0x02069140
 	bl MI_CpuFill8
 	mov r0, r5
 	add r1, r4, #0x3c
-	bl func_02008798
+	bl DC_StoreRange
 	cmp r7, #0
 	beq .L_02069234
 	mov r0, sb
@@ -763,7 +763,7 @@ func_02069390: @ 0x02069390
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r5
 	mov r1, sb
-	bl func_02008798
+	bl DC_StoreRange
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
@@ -2920,7 +2920,7 @@ func_0206B080: @ 0x0206B080
 	ldr r0, [r0, #4]
 	sub r0, r0, r4
 	mul r0, r2, r0
-	bl func_0202D734
+	bl _s32_div_f
 	add r0, r4, r0
 	pop {r4, pc}
 
@@ -3267,7 +3267,7 @@ func_0206B4A4: @ 0x0206B4A4
 	ldr r0, [r6, #0x140]
 	cmp r0, #0
 	beq .L_0206B4F8
-	bl func_02098FA8
+	bl ArrayLength
 	mov r4, r0
 	cmp r4, #0
 	mov r5, #0
@@ -3275,14 +3275,14 @@ func_0206B4A4: @ 0x0206B4A4
 .L_0206B4CC:
 	ldr r0, [r6, #0x140]
 	mov r1, r5
-	bl func_02098F38
+	bl ArrayNth
 	bl func_0206B520
 	add r5, r5, #1
 	cmp r5, r4
 	blt .L_0206B4CC
 .L_0206B4E8:
 	ldr r0, [r6, #0x140]
-	bl func_02098FB0
+	bl ArrayFree
 	mov r0, #0
 	str r0, [r6, #0x140]
 .L_0206B4F8:
@@ -3339,7 +3339,7 @@ func_0206B588: @ 0x0206B588
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
-	bl func_02098FB0
+	bl ArrayFree
 	mov r0, r4
 	bl func_02089D80
 	pop {r4, pc}
@@ -4877,7 +4877,7 @@ func_0206C908: @ 0x0206C908
 	mov r0, #0
 	str r0, [r4, #0x460]
 	ldr r0, [r4, #0x428]
-	bl func_020994EC
+	bl TableFree
 	mov r0, r4
 	bl func_02089D80
 	mov r0, #0
@@ -4964,7 +4964,7 @@ func_0206C950: @ 0x0206C950
 	pop {r4, r5, r6, pc}
 .L_0206CA74:
 	bl func_0209A188
-	bl func_0209A198
+	bl current_time
 	bl func_02023714
 	ldr r1, [sp]
 	mov r0, #0
@@ -5400,7 +5400,7 @@ func_0206CF30: @ 0x0206CF30
 	b .L_0206D030
 .L_0206D024:
 	mov r0, #0
-	bl func_02099A04
+	bl GS_TimeFromTick
 	mov sb, r0
 .L_0206D030:
 	cmp r5, #0x64
@@ -6570,7 +6570,7 @@ func_0206DF70: @ 0x0206DF70
 	subs r0, r1, r0
 	bne .L_0206E034
 	ldr r0, [sb, #0x38]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	bne .L_0206E034
 	ldr fp, data_0206E070
@@ -6642,7 +6642,7 @@ func_0206E074: @ 0x0206E074
 	subs r0, r1, r0
 	bne .L_0206E124
 	ldr r0, [r4, #0x38]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	bne .L_0206E124
 	add r0, sp, #0xc

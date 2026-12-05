@@ -516,7 +516,7 @@ ov00_func_021DA898: @ 0x021DA898
 	ldrsh r2, [r5, #0x3a]
 	add r1, r5, #0x3c
 	lsl r2, r2, #1
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r0, [r5, #0x5c]
 	add r0, r4, r0, lsl #1
 	str r0, [r5, #0x54]
@@ -3717,7 +3717,7 @@ ov00_func_021DC910: @ 0x021DC910
 	ldr r1, ov00_data_021DCEE4
 	mov r0, lr
 	str r3, [r5]
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov00_data_021DCEC8
 	add r0, sp, #0x28
 	ldr r2, [r1, #0xfc]
@@ -9992,17 +9992,17 @@ ov00_func_021E1914: @ 0x021E1914
 	cmp r4, #0
 	lsl r0, r4, #0xc
 	ble .L_021E195C
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E1968
 .L_021E195C:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E1968:
-	bl func_0202D02C
+	bl _ffix
 	str r0, [r5, #0x14]
 	str r6, [r5, #0x10]
 	ldr r0, [r6, #0x20]

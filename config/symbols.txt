@@ -4,7 +4,13 @@
 # Naming rules:
 #  * Nintendo SDK names (OS_, MI_, FS_, DC_ ...) are used ONLY when the name
 #    and its argument order were confirmed in the SDK function reference and
-#    the code matches that behaviour.
+#    the code matches that behaviour, OR when the function is instruction-for-
+#    instruction identical to the same library function (NitroSDK, ARM7
+#    component, MSL runtime, GameSpy/DWC) in another public disassembly. Only the
+#    standard library name is taken in that case; never code or game-specific
+#    names.
+#  * GameSpy names come from the file/line in their assert() strings, matched to
+#    the public GameSpy source.
 #  * Everything else gets a descriptive Module_Action name. Rename freely as
 #    understanding improves.
 #  * Leave a short comment with the evidence.
@@ -62,11 +68,11 @@ arm9 020077A8 OS_WakeupThreadDirect      # (OSThread *): state=READY, reschedule
 arm9 02007E38 OS_RescheduleThread        # (void)
 
 # --- SDK-internal helpers (names descriptive: not in the public reference) ---
-arm9 0200A504 MemCopy16                  # (src, dest, size) halfword loop
+arm9 0200A504 MIi_CpuCopy16              # (src, dst, size) 16-bit copy loop
 arm9 0200A534 MemCopy32                  # (src, dest, size) ldm/stm loop
 arm9 0200A520 MemFill32                  # (data, dest, size) stm loop
-arm9 0200A564 MemFill32Fast              # (data, dest, size) 8-register stm loop
-arm9 0200A604 MemCopy36                  # (src, dest) copies exactly 36 bytes
+arm9 0200A564 MIi_CpuClearFast           # (value, dst, size) 32-byte stm fill
+arm9 0200A604 MI_Copy36B                 # 9-word copy (used by G3_MultMtx33)
 arm9 0200D61C FS_ReadFileCore            # (file, dst, len, async)
 
 # --- C library -------------------------------------------------------------
@@ -178,3 +184,311 @@ arm9 01FF85B8 Dma_SetParamsNoIrqGuard      # same, without disabling IRQs
 arm9 0200A12C Dma_CheckAutoModeConflict    # OS_Terminate if another channel uses a clashing auto mode
 arm9 0200BA7C Ipc_InitFifo                 # IPC FIFO init, recv IRQ (bit 18) handler
 arm9 0200BC74 Ipc_FifoRecvIrqHandler
+
+# --- GameSpy SDK (bundled with Nintendo Wi-Fi Connection). Identified from the
+#     assert(file, line) strings, matched to GameSpy's darray.c / hashtable.c /
+#     gsPlatformUtil.c (public copy: openmohaa code/gamespy). Functions not linked
+#     into this ROM (ArrayMap, ArrayMap2, TableMap, TableClear ...) are absent.
+arm9 020989A0 mybsearch                    # darray.c static; binary search with *found
+arm9 02098A0C mylsearch                    # darray.c static; linear search
+arm9 02098A64 ArrayClear
+arm9 02098A9C ArrayMapBackwards2           # darray.c:289 assert(fn)
+arm9 02098B10 ArrayMapBackwards            # darray.c:260 assert(fn)
+arm9 02098B78 ArraySearch
+arm9 02098C44 ArraySort                    # tail-calls qsort(list, count, elemsize, cmp)
+arm9 02098C64 ArrayReplaceAt               # darray.c:211
+arm9 02098CC0 ArrayDeleteAt                # darray.c:202
+arm9 02098D1C ArrayRemoveAt                # darray.c:192
+arm9 02098DB0 ArrayInsertSorted            # darray.c:183 assert(comparator)
+arm9 02098E2C ArrayInsertAt                # darray.c:167 (n <= count)
+arm9 02098EE4 ArrayAppend                  # darray.c:160
+arm9 02098F38 ArrayNth                     # darray.c:148, returns NULL when out of range
+arm9 02098FA8 ArrayLength
+arm9 02098FB0 ArrayFree                    # darray.c:105
+arm9 02099020 ArrayNew                     # darray.c:82/83/94
+arm9 020990F4 SetElement                   # darray.c static
+arm9 02099120 ArrayGrow                    # darray.c static, :65
+arm9 0209917C FreeElement                  # darray.c static, calls elemfreefn
+arm9 020991A0 TableMapSafe2                # hashtable.c:211
+arm9 02099220 TableMapSafe                 # hashtable.c:182
+arm9 02099294 TableLookup                  # hashtable.c:148
+arm9 02099330 TableRemove                  # hashtable.c:130
+arm9 020993D0 TableEnter                   # hashtable.c:113
+arm9 0209947C TableCount                   # hashtable.c:97
+arm9 020994EC TableFree                    # hashtable.c:81
+arm9 02099568 TableNew2                    # hashtable.c:56-65
+arm9 020996A8 TableNew                     # TableNew2 with nChains = 4
+arm9 0209A198 current_time                 # NITRO branch: assert(OS_IsTickAvailable()), ticks->ms
+arm9 02099A04 GS_TimeFromTick              # nonport.c:1639; same tick->ms, stores to *out if non-NULL
+arm9 02009358 OS_IsTickAvailable           # matches the assert text in current_time
+arm9 0202D6CC _ll_udiv                   # 64-bit unsigned divide; shares its body with _ull_mod
+
+# --- Library functions matched instruction-for-instruction (branch targets and
+#     literal-pool labels masked, >= 4 instructions, unique on both sides) to the
+#     same NitroSDK / ARM7 component / MSL runtime / DWC-AOSS library code in another
+#     game's public disassembly. Only these standard library names are used; no code
+#     or game-specific names are taken from it. Number = matched instruction count.
+# arm9
+arm9 01FF81B4 OSi_DoBoot                     # match, 43 insns
+arm9 02000950 MIi_UncompressBackward         # match, 43 insns
+arm9 020009FC do_autoload                    # match, 30 insns
+arm9 02000A78 init_cp15                      # match, 46 insns
+arm9 02000EAC MTX_ScaleApply33               # match, 48 insns
+arm9 02000F6C MTX_RotX33_                    # match, 14 insns
+arm9 02000F88 MTX_RotY33_                    # match, 14 insns
+arm9 020014B4 MTX_MultVec33                  # match, 31 insns
+arm9 02001530 MTX_Identity43_                # match, 10 insns
+arm9 02001558 MTX_Copy43To44_                # match, 13 insns
+arm9 0200158C MTX_ScaleApply43               # match, 13 insns
+arm9 02001C20 MTX_Identity44_                # match, 11 insns
+arm9 020024E8 VEC_DotProduct                 # match, 15 insns
+arm9 02002524 VEC_CrossProduct               # match, 33 insns
+arm9 020025A8 VEC_Mag                        # match, 22 insns
+arm9 02002608 VEC_Normalize                  # match, 67 insns
+arm9 02002720 VEC_MultAdd                    # match, 23 insns
+arm9 0200277C VEC_Distance                   # match, 29 insns
+arm9 02004230 G2_GetBG2ScrPtr                # match, 33 insns
+arm9 02004328 G2_GetBG3ScrPtr                # match, 33 insns
+arm9 02004C08 GXi_NopClearFifo128_           # match, 37 insns
+arm9 020065BC OS_GetLockID                   # match, 20 insns
+arm9 02006614 OS_ReleaseLockID               # match, 11 insns
+arm9 0200811C OS_InitContext                 # match, 27 insns
+arm9 020081D4 OS_LoadContext                 # match, 16 insns
+arm9 0200871C DC_StoreAll                    # match, 11 insns
+arm9 02008748 DC_FlushAll                    # match, 13 insns
+arm9 02008798 DC_StoreRange                  # match, 7 insns
+arm9 020087F0 IC_InvalidateRange             # match, 7 insns
+arm9 02008FA8 OS_GetDTCMAddress              # match, 4 insns
+arm9 02008FBC OS_EnableProtectionUnit        # match, 4 insns
+arm9 02008FCC OS_DisableProtectionUnit       # match, 4 insns
+arm9 02008FDC OS_SetDPermissionsForProtectionRegion # match, 5 insns
+arm9 02009000 OSi_ExceptionHandler           # match, 24 insns
+arm9 02009074 OSi_GetAndDisplayContext       # match, 5 insns
+arm9 02009088 OSi_SetExContext               # match, 35 insns
+arm9 02009900 OS_EnableInterrupts            # match, 5 insns
+arm9 02009940 OS_DisableInterrupts_IrqAndFiq # match, 5 insns
+arm9 02009954 OS_RestoreInterrupts_IrqAndFiq # match, 6 insns
+arm9 0200A048 MI_WaitDma                     # match, 25 insns
+arm9 0200A4C0 MIi_FIFOCallback               # match, 10 insns
+arm9 0200A4EC MIi_CpuClear16                 # match, 6 insns
+arm9 0200A5B0 MIi_CpuCopyFast                # match, 14 insns
+arm9 0200A5E8 MI_Copy16B                     # match, 7 insns
+arm9 0200A620 MI_Copy48B                     # match, 9 insns
+arm9 0200A644 MI_Copy64B                     # match, 11 insns
+arm9 0200A84C MI_UncompressLZ8               # match, 37 insns
+arm9 0200F018 DGTi_hash2_arm4_small          # match, 160 insns
+arm9 0200F298 CP_SaveContext                 # match, 15 insns
+arm9 0200F2D8 CPi_RestoreContext             # match, 14 insns
+arm9 0202B7DC _dadd                          # match, 193 insns
+arm9 0202BAF4 _d2f                           # match, 65 insns
+arm9 0202BC44 _ll_ufrom_d                    # match, 34 insns
+arm9 0202BCD0 _dflt                          # match, 16 insns
+arm9 0202BD10 _dfltu                         # match, 15 insns
+arm9 0202BD4C _dmul                          # match, 216 insns
+arm9 0202C0B0 _dsqrt                         # match, 100 insns
+arm9 0202C264 _dsub                          # match, 236 insns
+arm9 0202C618 _fadd                          # match, 135 insns
+arm9 0202C83C _dgr                           # match, 38 insns
+arm9 0202C8D4 _dleq                          # match, 41 insns
+arm9 0202C978 _dls                           # match, 39 insns
+arm9 0202CA14 _deq                           # match, 35 insns
+arm9 0202CAA0 _dneq                          # match, 35 insns
+arm9 0202CB2C _fgr                           # match, 23 insns
+arm9 0202CB88 _fls                           # match, 23 insns
+arm9 0202CFA8 _f2d                           # match, 32 insns
+arm9 0202D02C _ffix                          # match, 13 insns
+arm9 0202D060 _fflt                          # match, 18 insns
+arm9 0202D294 _fsub                          # match, 152 insns
+arm9 0202D50C _ll_mod                        # match, 4 insns
+arm9 0202D51C _ll_sdiv                       # match, 106 insns
+arm9 0202D6D8 _ull_mod                       # match, 15 insns
+arm9 0202D714 _ll_mul                        # match, 8 insns
+arm9 0202D734 _s32_div_f                     # match, 33 insns
+arm9 0202D948 _u32_div_not_0_f               # match, 20 insns
+arm9 0209CE48 WcmCountBits                   # match, 9 insns
+# arm7
+arm7 02380100 do_autoload                    # match, 21 insns
+arm7 0238015C detect_main_memory_size        # match, 14 insns
+arm7 027E01A4 wmsp_system_WmspError          # match, 13 insns
+arm7 027E0504 WMSP_CopyParentParam           # match, 44 insns
+arm7 027E0910 WmspIndicateMlmeAuthenticate   # match, 13 insns
+arm7 027E0D94 WmspIndicateMlmeReAssociate    # match, 13 insns
+arm7 027E0DC8 WmspIndicateMlmeDisAssociate   # match, 13 insns
+arm7 027E20F8 WMSPi_WL_NoArg                 # match, 20 insns
+arm7 027E26D4 WMSP_WL_ParamSetAll            # match, 23 insns
+arm7 027E2730 WMSP_WL_MaClearData            # match, 23 insns
+arm7 027E2894 WMSP_WL_MaData                 # match, 46 insns
+arm7 027E294C WMSP_WL_MlmeMeasureChannel     # match, 35 insns
+arm7 027E29D8 WMSP_WL_MlmeStart              # match, 53 insns
+arm7 027E2AAC WMSP_WL_MlmeAssociate          # match, 32 insns
+arm7 027E2B2C WMSP_WL_MlmeDeAuthenticate     # match, 33 insns
+arm7 027E2BB0 WMSP_WL_MlmeAuthenticate       # match, 33 insns
+arm7 027E2C34 WMSP_WL_MlmeJoin               # match, 33 insns
+arm7 027E2CB8 WMSP_WL_MlmeScan               # match, 47 insns
+arm7 027E2D74 WMSP_WL_MlmePowerManagement    # match, 25 insns
+arm7 027E2DD8 WMSP_WL_MlmeReset              # match, 22 insns
+arm7 027E2EE0 req_Reset_WmspError            # match, 14 insns
+arm7 027E3324 req_End_WmspError              # match, 15 insns
+arm7 027E33F8 req_SetParentParam_WmspError   # match, 15 insns
+arm7 027E34DC req_StartParent_WmspError      # match, 17 insns
+arm7 027E37A4 req_EndParent_WmspError        # match, 15 insns
+arm7 027E39B4 req_StartScan_WmspError        # match, 19 insns
+arm7 027E3A00 WmspGetScanExBufSize4WL        # match, 9 insns
+arm7 027E3A24 IsIncludeValidSSID             # match, 19 insns
+arm7 027E4344 req_EndScan_WmspError          # match, 15 insns
+arm7 027E4454 req_StartConnect_WmspError     # match, 15 insns
+arm7 027E4A78 WmspIndError                   # match, 19 insns
+arm7 027E4AC4 req_Disconnect_WmspError       # match, 19 insns
+arm7 027E51DC WMSP_Disconnect                # match, 22 insns
+arm7 027E5640 req_EndMP_WmspError            # match, 15 insns
+arm7 027E5920 req_EndDCF_WmspError           # match, 15 insns
+arm7 027E59FC req_SetWEPKey_WmspError        # match, 15 insns
+arm7 027E5CC4 req_SetBeaconTxRxInd_WmspError # match, 15 insns
+arm7 027E5D60 WMSP_StartTestMode             # match, 11 insns
+arm7 027E5D8C WMSP_StopTestMode              # match, 11 insns
+arm7 027E5DB8 req_SetLifeTime_WmspError      # match, 15 insns
+arm7 027E5F14 req_MeasureChannel_WmspError   # match, 15 insns
+arm7 027E6104 req_InitWirelessCounter_WmspError # match, 15 insns
+arm7 027E6190 req_GetWirelessCounter_WmspError # match, 15 insns
+arm7 027E7EF8 WMSP_AutoDeAuth                # match, 44 insns
+arm7 027E8858 WMSP_SetMPParameter            # match, 23 insns
+arm7 027E88B4 req_SetBeaconPeriod_WmspError  # match, 15 insns
+arm7 027E8AE8 WMSP_StartTestRxMode           # match, 11 insns
+arm7 027E8B14 WMSP_StopTestRxMode            # match, 11 insns
+arm7 027E8E10 ReleaseAllHeapBuf              # match, 21 insns
+arm7 027E8FA4 InitHeapBufMan                 # match, 7 insns
+arm7 027E94A4 WL_ReadByte                    # match, 8 insns
+arm7 027E94C4 WL_WriteByte                   # match, 11 insns
+arm7 027E94F0 DMA_WepWriteHeaderData         # match, 15 insns
+arm7 027E952C DMA_WriteHeaderData            # match, 15 insns
+arm7 027E9BBC CalcBbpCRC                     # match, 28 insns
+arm7 027E9DF0 MatchMacAdrs                   # match, 15 insns
+arm7 027EA13C WSetMacAdrs3                   # match, 19 insns
+arm7 027EA188 WSetMacAdrs2                   # match, 13 insns
+arm7 027EA1BC WSetMacAdrs1                   # match, 7 insns
+arm7 027EAF74 WSetCCA_ED                     # match, 18 insns
+arm7 027EBBB4 ReleaseIntr                    # match, 10 insns
+arm7 027EC2B0 CAM_GetFrameCount              # match, 7 insns
+arm7 027EC2CC CAM_GetAID                     # match, 7 insns
+arm7 027EC2E8 CAM_GetTxRate                  # match, 10 insns
+arm7 027EC310 CAM_GetLastSeqCtrl             # match, 7 insns
+arm7 027EC32C CAM_GetAuthSeed                # match, 7 insns
+arm7 027EC348 CAM_GetMacAdrs                 # match, 7 insns
+arm7 027EC3A4 CAM_GetStaState                # match, 7 insns
+arm7 027EC508 CAM_SetAuthSeed                # match, 6 insns
+arm7 027EC520 CAM_SetLastSeqCtrl             # match, 6 insns
+arm7 027EC538 CAM_SetSupRate                 # match, 6 insns
+arm7 027EC550 CAM_SetCapaInfo                # match, 6 insns
+arm7 027EC630 CAM_SetRSSI                    # match, 6 insns
+arm7 027EE574 MLME_ResetReqCmd               # match, 16 insns
+arm7 027EE8D4 PARAMGET_CCAModeEDThReqCmd     # match, 16 insns
+arm7 027EF0C8 PARAMSET_CCAModeEDThReqCmd     # match, 21 insns
+arm7 027EFC68 MA_ClrDataReqCmd               # match, 19 insns
+arm7 027F171C TxManCtrlFrame                 # match, 8 insns
+arm7 027F2F9C CheckChallengeText             # match, 34 insns
+arm7 027F5A88 FLASH_Wait                     # match, 16 insns
+arm7 027F5B74 NvramCheckReadyToWrite         # match, 14 insns
+arm7 027F5BAC NvramCheckReadyToRead          # match, 11 insns
+arm7 027F5BD8 NVRAM_ExecuteProcess           # match, 183 insns
+arm7 027F694C RtcBCD2HEX                     # match, 30 insns
+arm7 027F69C4 RtcGetDayOfWeek                # match, 31 insns
+arm7 027F6B74 RtcAlarmIntr                   # match, 36 insns
+arm7 027F70C0 RtcReturnResult                # match, 16 insns
+arm7 027F7330 RtcGpioTransfer                # match, 25 insns
+arm7 027F7394 RtcChangeAlarmFormat12to24     # match, 70 insns
+arm7 027F74AC RtcChangeAlarmFormat24to12     # match, 74 insns
+arm7 027F75D4 RTC_WriteFree                  # match, 11 insns
+arm7 027F7600 RTC_ReadFree                   # match, 11 insns
+arm7 027F762C RTC_WriteAdjust                # match, 11 insns
+arm7 027F7658 RTC_ReadAdjust                 # match, 11 insns
+arm7 027F7684 RTC_WriteStatus2               # match, 11 insns
+arm7 027F76B0 RTC_ReadStatus2                # match, 11 insns
+arm7 027F76DC RTC_WriteStatus1               # match, 11 insns
+arm7 027F7708 RTC_ReadStatus1                # match, 11 insns
+arm7 027F7734 RTC_WriteAlarm2                # match, 19 insns
+arm7 027F7780 RTC_ReadAlarm2                 # match, 19 insns
+arm7 027F77CC RTC_WriteAlarm1                # match, 20 insns
+arm7 027F781C RTC_ReadAlarm1                 # match, 20 insns
+arm7 027F786C RTC_WritePulse                 # match, 21 insns
+arm7 027F78C0 RTC_ReadPulse                  # match, 21 insns
+arm7 027F7914 RTC_WriteTime                  # match, 11 insns
+arm7 027F7940 RTC_ReadTime                   # match, 11 insns
+arm7 027F796C RTC_ReadDate                   # match, 11 insns
+arm7 027F7998 RTC_WriteDateTime              # match, 11 insns
+arm7 027F79C4 RTC_ReadDateTime               # match, 11 insns
+arm7 027F79F0 RTC_SetHourFormat              # match, 64 insns
+arm7 027F7AF0 RTC_Reset                      # match, 16 insns
+arm7 027F7B30 RTCi_GpioStart                 # match, 16 insns
+arm7 027F7B70 RTCi_GpioEnd                   # match, 13 insns
+arm7 027F7BA4 RTCi_GpioSendCommand           # match, 28 insns
+arm7 027F7C14 RTCi_GpioSendData              # match, 36 insns
+arm7 027F7CA4 RTCi_GpioReceiveData           # match, 46 insns
+arm7 037FBFF4 OSi_DoTryLockByWord            # match, 33 insns
+arm7 037FC078 OSi_DoUnlockByWord             # match, 35 insns
+arm7 037FC104 OSi_DoLockByWord               # match, 18 insns
+arm7 037FC400 OS_RescheduleThread            # match, 8 insns
+arm7 037FC44C OS_WakeupThreadDirect          # match, 13 insns
+arm7 037FC480 OS_WakeupThread                # match, 31 insns
+arm7 037FCA34 OSi_RemoveMutexLinkFromQueue   # match, 12 insns
+arm7 037FCA64 OSi_RemoveSpecifiedLinkFromQueue # match, 24 insns
+arm7 037FCAC4 OSi_RemoveLinkFromQueue        # match, 13 insns
+arm7 037FCAF8 OSi_InsertLinkToQueue          # match, 30 insns
+arm7 037FCB88 OS_InitContext                 # match, 27 insns
+arm7 037FCC28 OS_LoadContext                 # match, 11 insns
+arm7 037FCC54 OS_ReadMessage                 # match, 30 insns
+arm7 037FCCCC OS_ReceiveMessage              # match, 40 insns
+arm7 037FCD6C OS_SendMessage                 # match, 37 insns
+arm7 037FCE00 OS_InitMessageQueue            # match, 12 insns
+arm7 037FCE30 OSi_DequeueItem                # match, 9 insns
+arm7 037FCE54 OSi_EnqueueTail                # match, 9 insns
+arm7 037FCE78 OSi_UnlockAllMutex             # match, 15 insns
+arm7 037FCFB0 OS_InitMutex                   # match, 7 insns
+arm7 037FCFCC OS_Init                        # match, 14 insns
+arm7 037FD004 OS_SetArenaLo                  # match, 5 insns
+arm7 037FD018 OS_SetArenaHi                  # match, 5 insns
+arm7 037FD104 OS_GetArenaLo                  # match, 5 insns
+arm7 037FD118 OS_GetArenaHi                  # match, 5 insns
+arm7 037FD698 DLInsert                       # match, 45 insns
+arm7 037FD74C DLExtract                      # match, 10 insns
+arm7 037FD774 DLAddFront                     # match, 7 insns
+arm7 037FD988 OSi_AlarmHandler               # match, 4 insns
+arm7 037FDB28 OS_SetPeriodicAlarm            # match, 31 insns
+arm7 037FDBA4 OS_SetAlarm                    # match, 29 insns
+arm7 037FDD48 OS_CreateAlarm                 # match, 4 insns
+arm7 037FE0F4 OS_CancelVAlarm                # match, 21 insns
+arm7 037FE148 OS_SetVAlarmTag                # match, 11 insns
+arm7 037FE300 OS_CreateVAlarm                # match, 5 insns
+arm7 037FE490 OS_EnableInterrupts            # match, 5 insns
+arm7 037FE4A4 OS_DisableInterrupts           # match, 5 insns
+arm7 037FE4B8 OS_RestoreInterrupts           # match, 6 insns
+arm7 037FE4D0 OS_DisableInterrupts_IrqAndFiq # match, 5 insns
+arm7 037FE4E4 OS_RestoreInterrupts_IrqAndFiq # match, 6 insns
+arm7 037FE508 OS_SpinWait                    # match, 8 insns
+arm7 037FE528 OS_ResetSystem                 # match, 21 insns
+arm7 037FE57C OSi_SendToPxi                  # match, 12 insns
+arm7 037FE638 OS_Terminate                   # match, 7 insns
+arm7 037FE748 MIi_CpuClear16                 # match, 6 insns
+arm7 037FE760 MIi_CpuCopy16                  # match, 7 insns
+arm7 037FE77C WLLIB_DmaClear32               # match, 5 insns
+arm7 037FE790 MIi_CpuCopy32                  # match, 6 insns
+arm7 037FE7A8 MIi_CpuClearFast               # match, 19 insns
+arm7 037FE7F4 MI_CpuFill8                    # match, 37 insns
+arm7 037FE888 MI_CpuCopy8                    # match, 76 insns
+arm7 03807858 _ll_mod                        # match, 4 insns
+arm7 03807868 _ll_sdiv                       # match, 106 insns
+arm7 03807A18 _s32_div_f                     # match, 33 insns
+arm7 03807C2C _u32_div_not_0_f               # match, 20 insns
+# overlays
+ov03 021CA308 AOSS_FD_SET                    # match, 4 insns
+ov03 021CA310 AOSS_FD_ZERO                   # match, 5 insns
+ov03 021CA5FC Rotate                         # match, 25 insns
+ov03 021CAA48 SetPacketHeader                # match, 42 insns
+ov03 021CAE4C SendMessage                    # match, 43 insns
+ov03 021CAEB0 GetSecurityType                # match, 8 insns
+ov03 021CAFE4 GetBssidData                   # match, 32 insns
+ov03 021CB028 GetWPAData                     # match, 99 insns
+ov03 021CBCB8 aoss_IP_sta                    # match, 15 insns
+ov03 021CCEAC Get_WLLA_SSID_PARAM            # match, 23 insns
+ov03 021CDAE0 MD5Encode                      # match, 18 insns
+ov03 021CF1F8 aeskw_xor64                    # match, 37 insns
+ov03 021D01E0 SetSingleElement               # match, 21 insns

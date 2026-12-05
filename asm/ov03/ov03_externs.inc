@@ -106,10 +106,10 @@
 	.type func_0200647C, %function
 	.set OS_SetIrqFunction, 0x02006508
 	.type OS_SetIrqFunction, %function
-	.set func_020065BC, 0x020065BC
-	.type func_020065BC, %function
-	.set func_02006614, 0x02006614
-	.type func_02006614, %function
+	.set OS_GetLockID, 0x020065BC
+	.type OS_GetLockID, %function
+	.set OS_ReleaseLockID, 0x02006614
+	.type OS_ReleaseLockID, %function
 	.set func_020072A8, 0x020072A8
 	.type func_020072A8, %function
 	.set ext_arm_020073CC, 0x020073CC
@@ -138,8 +138,8 @@
 	.type DC_FlushRange, %function
 	.set OS_GetTick, 0x02009220
 	.type OS_GetTick, %function
-	.set func_02009358, 0x02009358
-	.type func_02009358, %function
+	.set OS_IsTickAvailable, 0x02009358
+	.type OS_IsTickAvailable, %function
 	.set func_0200952C, 0x0200952C
 	.type func_0200952C, %function
 	.set func_020095C4, 0x020095C4
@@ -148,8 +148,8 @@
 	.type func_0200977C, %function
 	.set func_0200978C, 0x0200978C
 	.type func_0200978C, %function
-	.set func_02009900, 0x02009900
-	.type func_02009900, %function
+	.set OS_EnableInterrupts, 0x02009900
+	.type OS_EnableInterrupts, %function
 	.set OS_DisableInterrupts, 0x02009914
 	.type OS_DisableInterrupts, %function
 	.set OS_RestoreInterrupts, 0x02009928
@@ -164,24 +164,24 @@
 	.type func_02009B90, %function
 	.set OS_Terminate, 0x02009D6C
 	.type OS_Terminate, %function
-	.set func_0200A4EC, 0x0200A4EC
-	.type func_0200A4EC, %function
-	.set MemCopy16, 0x0200A504
-	.type MemCopy16, %function
+	.set MIi_CpuClear16, 0x0200A4EC
+	.type MIi_CpuClear16, %function
+	.set MIi_CpuCopy16, 0x0200A504
+	.type MIi_CpuCopy16, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
 	.set MemCopy32, 0x0200A534
 	.type MemCopy32, %function
-	.set MemFill32Fast, 0x0200A564
-	.type MemFill32Fast, %function
-	.set func_0200A5B0, 0x0200A5B0
-	.type func_0200A5B0, %function
+	.set MIi_CpuClearFast, 0x0200A564
+	.type MIi_CpuClearFast, %function
+	.set MIi_CpuCopyFast, 0x0200A5B0
+	.type MIi_CpuCopyFast, %function
 	.set MI_CpuFill8, 0x0200A670
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x0200A704
 	.type MI_CpuCopy8, %function
-	.set func_0200A84C, 0x0200A84C
-	.type func_0200A84C, %function
+	.set MI_UncompressLZ8, 0x0200A84C
+	.type MI_UncompressLZ8, %function
 	.set func_0200CE54, 0x0200CE54
 	.type func_0200CE54, %function
 	.set func_0200CEC0, 0x0200CEC0
@@ -336,14 +336,14 @@
 	.type func_02026BC4, %function
 	.set func_02028B68, 0x02028B68
 	.type func_02028B68, %function
-	.set func_0202D6CC, 0x0202D6CC
-	.type func_0202D6CC, %function
-	.set func_0202D6D8, 0x0202D6D8
-	.type func_0202D6D8, %function
-	.set func_0202D714, 0x0202D714
-	.type func_0202D714, %function
-	.set func_0202D734, 0x0202D734
-	.type func_0202D734, %function
+	.set _ll_udiv, 0x0202D6CC
+	.type _ll_udiv, %function
+	.set _ull_mod, 0x0202D6D8
+	.type _ull_mod, %function
+	.set _ll_mul, 0x0202D714
+	.type _ll_mul, %function
+	.set _s32_div_f, 0x0202D734
+	.type _s32_div_f, %function
 	.set func_0202D940, 0x0202D940
 	.type func_0202D940, %function
 	.set func_020317F4, 0x020317F4

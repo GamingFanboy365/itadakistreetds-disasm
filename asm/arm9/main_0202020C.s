@@ -470,7 +470,7 @@ func_02020750: @ 0x02020750
 	bl MI_CpuCopy8
 	add r0, sp, #0
 	mov r1, #8
-	bl func_02008798
+	bl DC_StoreRange
 	ldr r0, [r4, #0x44]
 	cmp r0, #0
 	bne .L_020207E4
@@ -691,7 +691,7 @@ data_02020A28: @ 0x02020A28
 	.word 0x020B9DD4
 	.global data_02020A2C
 data_02020A2C: @ 0x02020A2C
-	.word func_0202CFA8
+	.word _f2d
 
 	arm_func_start func_02020A30
 func_02020A30: @ 0x02020A30
@@ -2088,13 +2088,13 @@ func_02021AD0: @ 0x02021AD0
 	mov r1, sb
 	mov r2, fp
 	mov r3, r5
-	bl func_0202D6D8
+	bl _ull_mod
 	mov r4, r0
 	mov r0, sl
 	mov r1, sb
 	mov r2, fp
 	mov r3, r5
-	bl func_0202D6CC
+	bl _ll_udiv
 	mov sl, r0
 	cmp r4, #0xa
 	mov sb, r1
@@ -2229,7 +2229,7 @@ func_02021DB0: @ 0x02021DB0
 	mov r0, sl
 	mov r3, r1
 	mov r1, r0
-	bl func_0202CA14
+	bl _deq
 	bne .L_02021E7C
 	ldr r3, data_02022264
 	sub r0, r8, #6
@@ -2699,7 +2699,7 @@ func_020223B0: @ 0x020223B0
 	mov r0, sl
 	mov r1, r8
 	mov r3, r2
-	bl func_0202C978
+	bl _dls
 	bhs .L_02022548
 	cmp r6, #0
 	sub r0, sb, #5
@@ -5075,7 +5075,7 @@ func_02023C1C: @ 0x02023C1C
 	beq .L_02024310
 	ldr r0, data_0202496C
 	ldr r0, [r0]
-	bl func_0202CFA8
+	bl _f2d
 	b .L_0202435C
 .L_02024310:
 	add r0, sp, #0x54
@@ -5094,7 +5094,7 @@ func_02023C1C: @ 0x02023C1C
 	str r0, [sp, #0x30]
 	ldr r0, data_0202496C
 	ldr r0, [r0]
-	bl func_0202CFA8
+	bl _f2d
 	b .L_0202435C
 .L_02024358:
 	add r4, r4, r2
@@ -5110,7 +5110,7 @@ func_02023C1C: @ 0x02023C1C
 	stmeq r5, {r0, r1}
 	b .L_02024394
 .L_02024384:
-	bl func_0202BAF4
+	bl _d2f
 	str r0, [r5]
 	b .L_02024394
 .L_02024390:
@@ -6288,13 +6288,13 @@ func_02024EF4: @ 0x02024EF4
 	ldr r1, data_02025EE4
 	mov r0, #0
 	ldr r1, [r1]
-	bl func_0202D294
-	bl func_0202CFA8
+	bl _fsub
+	bl _f2d
 	b .L_020252A8
 .L_0202529C:
 	ldr r0, data_02025EE4
 	ldr r0, [r0]
-	bl func_0202CFA8
+	bl _f2d
 .L_020252A8:
 	ldr r2, [sp, #0x2c]
 	add r3, r2, r5
@@ -6426,7 +6426,7 @@ func_02024EF4: @ 0x02024EF4
 	mov r0, #0
 	mov r3, r1
 	mov r1, r0
-	bl func_0202C264
+	bl _dsub
 	b .L_02025470
 .L_0202546C:
 	bl func_02020A18
@@ -7169,7 +7169,7 @@ func_02024EF4: @ 0x02024EF4
 	mov r0, #0
 	ldm r1, {r2, r3}
 	mov r1, r0
-	bl func_0202C264
+	bl _dsub
 	add sp, sp, #0xa8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02025E7C:
@@ -7183,13 +7183,13 @@ func_02024EF4: @ 0x02024EF4
 	mov r1, r0
 	mov r2, r4
 	mov r3, r6
-	bl func_0202CAA0
+	bl _dneq
 	beq .L_02025EFC
 	mov r0, r4
 	mov r1, r6
 	mov r2, #0
 	mov r3, #0x100000
-	bl func_0202C978
+	bl _dls
 	bhs .L_02025EFC
 	ldr r0, [sp, #0xd0]
 	mov r1, #1
@@ -7230,7 +7230,7 @@ data_02025EF8: @ 0x02025EF8
 	mov r0, r4
 	mov r1, r6
 	mvn r2, #0
-	bl func_0202C83C
+	bl _dgr
 	bls .L_02025F28
 	ldr r0, [sp, #0xd0]
 	mov r2, #1
@@ -7248,7 +7248,7 @@ data_02025EF8: @ 0x02025EF8
 	mov r1, r0
 	mov r2, r4
 	mov r3, r6
-	bl func_0202C264
+	bl _dsub
 	mov r4, r0
 	mov r6, r1
 .L_02025F5C:
@@ -7417,19 +7417,19 @@ func_02026140: @ 0x02026140
 	mov r1, r0
 	mov r2, r4
 	mov r3, r5
-	bl func_0202CAA0
+	bl _dneq
 	beq .L_02026204
 	mov r0, r6
 	mov r1, r7
 	mov r2, #0
 	mov r3, #0x100000
-	bl func_0202C978
+	bl _dls
 	blo .L_020261F8
 	ldr r3, data_02026218
 	mov r0, r6
 	mov r1, r7
 	mvn r2, #0
-	bl func_0202C83C
+	bl _dgr
 	bls .L_02026204
 .L_020261F8:
 	ldr r0, data_0202621C
@@ -7816,7 +7816,7 @@ func_02026618: @ 0x02026618
 	mov r1, r0
 	asr r3, sb, #0x1f
 	mov r2, sb
-	bl func_0202D6CC
+	bl _ll_udiv
 	str r0, [sp, #0xc]
 	str r1, [sp, #8]
 .L_020266E4:
@@ -7950,7 +7950,7 @@ func_02026618: @ 0x02026618
 	asr r3, sb, #0x1f
 	mov r1, r0
 	mov r2, sb
-	bl func_0202D6CC
+	bl _ll_udiv
 	str r0, [sp, #0xc]
 	str r1, [sp, #8]
 .L_02026898:
@@ -8974,13 +8974,13 @@ func_0202744C: @ 0x0202744C
 	mov r1, sb
 	mov r2, fp
 	mov r3, r5
-	bl func_0202D6D8
+	bl _ull_mod
 	mov r4, r0
 	mov r0, sl
 	mov r1, sb
 	mov r2, fp
 	mov r3, r5
-	bl func_0202D6CC
+	bl _ll_udiv
 	mov sl, r0
 	cmp r4, #0xa
 	mov sb, r1
@@ -9116,7 +9116,7 @@ func_02027730: @ 0x02027730
 	mov r0, sl
 	mov r3, r1
 	mov r1, r0
-	bl func_0202CA14
+	bl _deq
 	bne .L_020277D8
 	sub r4, r8, #0xc
 	ldr r1, data_02027AA0
@@ -9508,7 +9508,7 @@ func_02027BEC: @ 0x02027BEC
 	mov r0, sl
 	mov r1, r8
 	mov r3, r2
-	bl func_0202C978
+	bl _dls
 	bhs .L_02027D24
 	cmp r6, #0x80
 	sub r4, sb, #0xa

@@ -1530,10 +1530,10 @@ ov12_func_0224FC64: @ 0x0224FC64
 	ldr r2, ov12_data_0224FCCC
 	add r0, sp, #0
 	rsb r1, r1, #0
-	blx func_02000F6C
+	blx MTX_RotX33_
 	ldr r1, ov12_data_0224FCD0
 	add r0, sp, #0
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r0, ov12_data_0224FCD4
 	ldr r1, [r0, #0xfc]
 	bic r1, r1, #0xa4
@@ -1744,10 +1744,10 @@ ov12_func_0224FEF8: @ 0x0224FEF8
 	ldr r2, ov12_data_0224FF60
 	add r0, sp, #0
 	rsb r1, r1, #0
-	blx func_02000F6C
+	blx MTX_RotX33_
 	ldr r1, ov12_data_0224FF64
 	add r0, sp, #0
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r0, ov12_data_0224FF68
 	ldr r1, [r0, #0xfc]
 	bic r1, r1, #0xa4

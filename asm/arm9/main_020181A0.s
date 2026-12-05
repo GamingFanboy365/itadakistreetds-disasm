@@ -978,7 +978,7 @@ func_020189F8: @ 0x020189F8
 	mov r2, #0x7d00
 	add r3, r1, #0x1000
 	ldr r4, [r3, #0x4e4]
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	ldr r1, data_02018EB0
 	mov r0, #0
 	str r0, [r1]
@@ -2404,7 +2404,7 @@ func_0201A0D4: @ 0x0201A0D4
 	ldr r3, [ip]
 	add r3, r3, #0x10
 	add r1, r3, r1
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	pop {r4, lr}
 	bx lr
 	.global data_0201A164
@@ -2431,7 +2431,7 @@ func_0201A168: @ 0x0201A168
 	ldr r1, [r1]
 	add r1, r1, #0x10
 	mla r1, r3, r2, r1
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	pop {r4, lr}
 	bx lr
 	.global data_0201A1BC
@@ -2544,7 +2544,7 @@ func_0201A2B8: @ 0x0201A2B8
 	ldr r0, [r0]
 	add r1, r4, #0x510
 	mov r2, #0x70
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r5, data_0201A4E4
 	ldrb r0, [r4, #0x4b4]
 	ldr r2, [r5]
@@ -2570,7 +2570,7 @@ func_0201A2B8: @ 0x0201A2B8
 	mov r0, r7
 	mov r1, sl
 	mov r2, r6
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 .L_0201A374:
 	add sb, sb, #1
 	cmp sb, #0xf
@@ -2597,7 +2597,7 @@ func_0201A2B8: @ 0x0201A2B8
 	ldr r2, data_0201A4EC
 	add r1, r4, r0
 	mov r0, #0
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov r2, #1
 	add r0, r4, #0x500
 	mov r3, #0
@@ -2657,7 +2657,7 @@ func_0201A2B8: @ 0x0201A2B8
 	sub r2, sl, #1
 	mla r1, r2, r5, r6
 	mov r2, r5
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldrh r0, [r7]
 	orr r0, r0, r4, lsl sl
 	strh r0, [r7]
@@ -2724,7 +2724,7 @@ func_0201A4F4: @ 0x0201A4F4
 	pophi {r4, lr}
 	bxhi lr
 	add r0, r3, #0xe
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r0, data_0201A5D8
 	mov r2, #1
 	ldr r1, [r0]
@@ -2897,7 +2897,7 @@ func_0201A768: @ 0x0201A768
 	mov r2, #0xc0
 	add r1, r1, #0x4d0
 	add r1, r1, r4
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	mov r0, r5
 	bl func_0201A230
 	pop {r4, r5, r6, lr}
@@ -3264,7 +3264,7 @@ func_0201ABB4: @ 0x0201ABB4
 	add r1, ip, #0x4d0
 	add r1, r1, r6
 	mov r2, #0xc0
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r1, data_0201AD60
 	ldr r0, data_0201AD5C
 	ldr r2, [r1]
@@ -3351,7 +3351,7 @@ func_0201ADB8: @ 0x0201ADB8
 	ldr r1, data_0201AE74
 	mov r0, r5
 	mov r2, #0xc0
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r3, data_0201AE78
 	ldr r2, data_0201AE7C
 	add r0, r3, #8
@@ -3401,7 +3401,7 @@ func_0201AE80: @ 0x0201AE80
 	ldr r2, data_0201AEBC
 	ldr r1, [r0]
 	mov r0, #0
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	ldr r0, data_0201AEB8
 	mov r1, #1
 	ldr r0, [r0]
@@ -3487,7 +3487,7 @@ func_0201AEC0: @ 0x0201AEC0
 	ldr r1, data_0201B158
 	mov r0, #0
 	mov r2, #0x58
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldr r0, data_0201B148
 	mov sl, #0
 	ldr r1, [r0, #4]
@@ -3514,7 +3514,7 @@ func_0201AEC0: @ 0x0201AEC0
 	add r0, r2, r0
 	add r0, r0, r8
 	mov r2, fp
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r0, data_0201B148
 	add sl, sl, #1
 	ldr r0, [r0, #4]
@@ -3651,14 +3651,14 @@ func_0201B194: @ 0x0201B194
 	mov r0, #0
 	add r1, r1, r2
 	rsb r2, r2, #0x62
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 .L_0201B1F4:
 	ldr r0, data_0201B300
 	ldr r1, data_0201B2FC
 	ldrb r2, [r0, #0xc]
 	ldr r0, [r1, #8]
 	ldr r1, data_0201B304
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r3, data_0201B2FC
 	ldr r2, data_0201B300
 	ldrb r8, [r3, #0xf]
@@ -3957,7 +3957,7 @@ func_0201B570: @ 0x0201B570
 	add r1, r6, r4
 	mov r4, r3
 	mov r7, #1
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	mov r2, #0
 	mov r1, #2
 .L_0201B5A4:
@@ -4045,7 +4045,7 @@ func_0201B6A8: @ 0x0201B6A8
 	mov r1, r6
 	mov r0, #0
 	mov r2, #0x4c0
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov r0, #0
 	strb r0, [r6, #0x4b2]
 	ldr r0, [r5, #0xc]
@@ -4069,7 +4069,7 @@ func_0201B6A8: @ 0x0201B6A8
 	mov r0, #0
 	mov r2, #0x220
 	strb r3, [r6, #0x4b2]
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 .L_0201B72C:
 	ldr r0, [r5, #0x14]
 	cmp r4, #0
@@ -4078,7 +4078,7 @@ func_0201B6A8: @ 0x0201B6A8
 	mov r0, r4
 	add r1, r6, #0x220
 	mov r2, #0x16
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_0201B74C:
 	ldrb r0, [r5, #0x18]
 	strb r0, [r6, #0x236]
@@ -4088,11 +4088,11 @@ func_0201B6A8: @ 0x0201B6A8
 	ldr r0, [r5, #4]
 	add r1, r6, #0x238
 	lsr r2, r2, #0x10
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r0, [r5, #8]
 	add r1, r6, #0x298
 	mov r2, #0xc0
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	mov r1, #1
 	strb r1, [r6, #0x358]
 	add r0, r6, #0x300
@@ -4575,7 +4575,7 @@ func_0201BD14: @ 0x0201BD14
 	ldr r2, data_0201BF0C
 	add r1, r3, #0x1340
 	mov r0, #0
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov r0, r5
 	bl func_02019140
 	ldr r1, data_0201BEFC
@@ -4619,7 +4619,7 @@ func_0201BD14: @ 0x0201BD14
 	ldr r1, [r2]
 	ldr r2, data_0201BF18
 	add r1, r1, r3
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldr r1, data_0201BF00
 	ldr r0, data_0201BF1C
 	ldr r2, [r1]
@@ -4937,7 +4937,7 @@ func_0201C13C: @ 0x0201C13C
 	mov r1, r5
 	mov r0, #0
 	mov r2, #0x1340
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldrb r0, [sb, #1]
 	add r1, r6, #0x530
 	mov r2, #0
@@ -5329,7 +5329,7 @@ func_0201C3EC: @ 0x0201C3EC
 	add r1, r1, #0xc0
 	mov r2, #0xb8
 	strh ip, [r3, #0xe0]
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r0, r5, #0x600
 	add r7, r0, r7
 	mov r0, r7
@@ -9148,7 +9148,7 @@ func_0201F770: @ 0x0201F770
 	ldr r1, [r2, #4]
 	mov r5, r0
 	add r0, r3, #1
-	bl func_0202D734
+	bl _s32_div_f
 	ldr r2, data_0201F7CC
 	ldr r0, data_0201F7D0
 	strb r1, [r2]
@@ -9524,7 +9524,7 @@ func_0201FC10: @ 0x0201FC10
 	sub r1, r0, #2
 	mov r0, #0x1e
 	str r1, [r2]
-	bl func_0202D734
+	bl _s32_div_f
 	ldr r1, data_0201FC48
 	mov r2, #0x1e
 	str r0, [r1, #4]
@@ -9545,7 +9545,7 @@ func_0201FC4C: @ 0x0201FC4C
 	add r0, sp, #0
 	str r3, [sp]
 	blx func_020006D6
-	bl func_020065BC
+	bl OS_GetLockID
 	ldr r1, data_0201FC80
 	strh r0, [r1, #6]
 	pop {r3, pc}
@@ -9786,7 +9786,7 @@ func_0201FF1C: @ 0x0201FF1C
 	movne r1, #0x1000
 	moveq r1, #0x5000
 	mov r0, #0xf000
-	bl func_02008FDC
+	bl OS_SetDPermissionsForProtectionRegion
 .L_0201FF54:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -9952,7 +9952,7 @@ func_02020018: @ 0x02020018
 	ldr r1, data_02020208
 	mov r2, #0x9c
 	bl MemCopy32
-	bl func_02008748
+	bl DC_FlushAll
 	ldr r0, data_020201F4
 	add r0, r0, #0xfe000000
 	lsr r0, r0, #5

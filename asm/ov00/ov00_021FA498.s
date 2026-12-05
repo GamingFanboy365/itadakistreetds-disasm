@@ -1696,10 +1696,10 @@ ov00_func_021FBA38: @ 0x021FBA38
 	ldr r1, ov00_data_021FBA9C
 	ldr r2, ov00_data_021FBAA0
 	add r0, sp, #0
-	blx func_02000F6C
+	blx MTX_RotX33_
 	ldr r1, ov00_data_021FBAA4
 	add r0, sp, #0
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov00_data_021FBAA8
 	add r0, r4, #0x64
 	ldr r2, [r1, #0xfc]
@@ -4116,7 +4116,7 @@ ov00_func_021FD69C: @ 0x021FD69C
 	bl func_02000E88
 	ldr r1, ov00_data_021FD910
 	add r0, sp, #0x20
-	bl MemCopy36
+	bl MI_Copy36B
 	mov r3, r5
 	ldr r1, [r3, #0xfc]
 	ldr r0, ov00_data_021FD914
@@ -4140,7 +4140,7 @@ ov00_func_021FD69C: @ 0x021FD69C
 	ldr r1, ov00_data_021FD8F0
 	add r0, sp, #0x8c
 	mov r2, #0x40
-	bl func_0200A5B0
+	bl MIi_CpuCopyFast
 	ldr r4, ov00_data_021FD908
 	ldr r0, [sp, #0x80]
 	ldr r1, [r4, #0xfc]
@@ -5606,7 +5606,7 @@ ov00_func_021FEA18: @ 0x021FEA18
 	bl func_02000E88
 	ldr r1, ov00_data_021FED1C
 	add r0, sp, #0x68
-	bl MemCopy36
+	bl MI_Copy36B
 	mov r3, r5
 	ldr r1, [r3, #0xfc]
 	ldr r0, ov00_data_021FED20
@@ -5629,7 +5629,7 @@ ov00_func_021FEA18: @ 0x021FEA18
 	ldr r1, ov00_data_021FECFC
 	add r0, sp, #0xd4
 	mov r2, #0x40
-	bl func_0200A5B0
+	bl MIi_CpuCopyFast
 	ldr r4, ov00_data_021FED14
 	ldr r0, [sp, #0xc8]
 	ldr r1, [r4, #0xfc]
@@ -5683,7 +5683,7 @@ ov00_func_021FEA18: @ 0x021FEA18
 	ldr r1, ov00_data_021FED1C
 	mov r0, r6
 	str r3, [r7]
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov00_data_021FED14
 	add r0, sp, #0x20
 	ldr r2, [r1, #0xfc]
@@ -6403,17 +6403,17 @@ ov00_func_021FF50C: @ 0x021FF50C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021FF598
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021FF5A4
 .L_021FF598:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021FF5A4:
-	bl func_0202D02C
+	bl _ffix
 	ldr r2, [r5, #0x10]
 	ldr r1, [r5, #0x18]
 	mov r4, r0
@@ -6423,17 +6423,17 @@ ov00_func_021FF50C: @ 0x021FF50C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021FF5E0
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021FF5EC
 .L_021FF5E0:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021FF5EC:
-	bl func_0202D02C
+	bl _ffix
 	b .L_021FF780
 .L_021FF5F4:
 	ldr r0, [r5, #0x38]
@@ -8455,7 +8455,7 @@ ov00_func_022010C4: @ 0x022010C4
 	ldr r0, ov00_data_02201248
 	mov r2, r5
 	mov r1, r4
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	rsb r0, sb, r6, lsl #3
 	asr r2, r0, #1
 	ldr r0, [sp, #0x2c]

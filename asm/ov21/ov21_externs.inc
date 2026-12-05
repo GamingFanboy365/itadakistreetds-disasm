@@ -42,20 +42,20 @@
 	.type DC_FlushRange, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
-	.set func_0200A4EC, 0x0200A4EC
-	.type func_0200A4EC, %function
-	.set MemCopy16, 0x0200A504
-	.type MemCopy16, %function
+	.set MIi_CpuClear16, 0x0200A4EC
+	.type MIi_CpuClear16, %function
+	.set MIi_CpuCopy16, 0x0200A504
+	.type MIi_CpuCopy16, %function
 	.set MI_CpuFill8, 0x0200A670
 	.type MI_CpuFill8, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
-	.set func_0202D02C, 0x0202D02C
-	.type func_0202D02C, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
+	.set _ffix, 0x0202D02C
+	.type _ffix, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
 	.set func_02030110, 0x02030110
 	.type func_02030110, %function
 	.set func_02030178, 0x02030178

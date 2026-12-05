@@ -5261,7 +5261,7 @@ func_020ADB30: @ 0x020ADB30
 	bl func_020AD3DC
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x10]
-	bl func_0202D6CC
+	bl _ll_udiv
 	mov r7, r0
 	ldr r0, data_020ADD24
 	cmp r7, r0
@@ -6014,33 +6014,33 @@ func_020AE548: @ 0x020AE548
 	cmp r7, #0
 	lsl r0, r7, #0xc
 	ble .L_020AE640
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_020AE64C
 .L_020AE640:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_020AE64C:
-	bl func_0202D02C
+	bl _ffix
 	ldr r1, [sp, #0x18]
 	str r0, [r5, #0x80]
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_020AE678
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_020AE684
 .L_020AE678:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_020AE684:
-	bl func_0202D02C
+	bl _ffix
 	str r0, [r5, #0x84]
 	str r4, [r5, #0x88]
 	mov r1, #0
@@ -17922,7 +17922,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0xBD3AF235
 	.word 0x2AD7D2BB
 	.word 0xEB86D391
-	.word func_0200F018
+	.word DGTi_hash2_arm4_small
 	.word 0x00000014
 	.word 0x00000040
 	.word 0x00000000

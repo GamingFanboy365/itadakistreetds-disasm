@@ -195,10 +195,10 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	lsr r0, r0, #0x10
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224EA9C
 .L_0224EA7C:
 	lsr r0, r1, #0x10
@@ -206,11 +206,11 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	lsr r0, r0, #0x10
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224EA9C:
-	bl func_0202D02C
+	bl _ffix
 	ldr r2, [r7, #8]
 	cmp r5, #0
 	add r0, r2, r0

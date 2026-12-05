@@ -1236,10 +1236,10 @@ func_020310BC: @ 0x020310BC
 	add r0, sp, #0
 	add r1, r4, #0x18
 	add r2, r4, #0x24
-	bl func_02002524
+	bl VEC_CrossProduct
 	add r0, r4, #0x24
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	mov r0, r4
 	add r1, r4, #0x3c
 	bl func_02031234
@@ -1279,21 +1279,21 @@ func_02031234: @ 0x02031234
 	bl func_020024B4
 	add r0, sp, #0x18
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, sp, #0x18
 	add r1, sp, #0
 	add r2, sp, #0xc
-	bl func_02002524
+	bl VEC_CrossProduct
 	add r0, sp, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, sp, #0xc
 	add r1, sp, #0x18
 	add r2, sp, #0
-	bl func_02002524
+	bl VEC_CrossProduct
 	add r0, sp, #0
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	ldr r0, [sp, #0xc]
 	str r0, [r4]
 	ldr r0, [sp, #0x10]
@@ -1576,24 +1576,24 @@ func_020315D0: @ 0x020315D0
 	mov r0, #0
 	mov r1, #0x6800000
 	mov r2, #0xa4000
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	bl GX_DisableBankForLCDC
 	mov r0, #0xc0
 	mov r1, #0x7000000
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	mov r0, #0xc0
 	ldr r1, data_0203163C
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	mov r1, #0x5000000
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	ldr r1, data_02031640
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	pop {r3, pc}
 	.global data_02031638
 data_02031638: @ 0x02031638
@@ -4076,7 +4076,7 @@ func_02033304: @ 0x02033304
 	b .L_02033348
 .L_02033340:
 	ldm r5, {r0, r1, r2}
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_02033348:
 	ldr r0, [r4, #0x500]
 	add r5, r5, #0x10
@@ -4308,7 +4308,7 @@ func_02033404: @ 0x02033404
 	bl func_0205C9B8
 	ldr r1, data_020336C4
 	str r0, [r1, #0xc]
-	bl func_02008748
+	bl DC_FlushAll
 	ldr r1, data_020336C8
 	mov r0, #3
 	mov r2, #0
@@ -4432,7 +4432,7 @@ func_02033738: @ 0x02033738
 	bl func_02051E8C
 	ldr r0, data_02033838
 	bl func_02051B38
-	bl func_02008748
+	bl DC_FlushAll
 	bl func_02033304
 	ldr r1, data_02033844
 	mov r0, #1
@@ -4527,7 +4527,7 @@ func_02033850: @ 0x02033850
 	bl func_02051E8C
 	ldr r0, data_0203396C
 	bl func_02051B38
-	bl func_02008748
+	bl DC_FlushAll
 	bl func_02033304
 	ldr r1, data_02033978
 	mov r0, #1
@@ -4989,7 +4989,7 @@ func_02033980: @ 0x02033980
 	mov r0, r6
 	mov r3, #1
 	bl func_0205264C
-	bl func_02008748
+	bl DC_FlushAll
 	bl func_02033304
 	ldr r0, data_02034030
 	mov r1, #0
@@ -6962,7 +6962,7 @@ func_02035764: @ 0x02035764
 	add r0, r5, #4
 	add r1, r4, #4
 	mov r2, #0x1a
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldrb r0, [r5, #0x1e]
 	mov r2, #0
 	mov r3, r2

@@ -7091,7 +7091,7 @@ func_020A6FC8: @ 0x020A6FC8
 	ble .L_020A706C
 	mov r0, r4
 	mov r1, r5
-	bl func_0202D734
+	bl _s32_div_f
 	cmp r0, #0
 	mulgt r0, r5, r0
 	addgt sp, sp, #4

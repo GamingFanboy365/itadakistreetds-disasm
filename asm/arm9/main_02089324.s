@@ -3172,7 +3172,7 @@ func_0208B98C: @ 0x0208B98C
 	mov r0, #0
 	add r1, r1, #0x2e
 	mov r2, #0x34
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov r0, r4
 	bl func_0208A384
 	cmp r0, #0x19
@@ -3187,7 +3187,7 @@ func_0208B98C: @ 0x0208B98C
 	ldr r1, [r1]
 	lsl r2, r5, #1
 	add r1, r1, #0x2e
-	bl MemCopy16
+	bl MIi_CpuCopy16
 .L_0208BA40:
 	ldr r0, data_0208BA94
 	mov r1, #0
@@ -3926,7 +3926,7 @@ func_0208C30C: @ 0x0208C30C
 	lsl r1, r0, #6
 	orr r1, r1, lr, lsr #26
 	lsl r0, lr, #6
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_0208C518
 	cmp r1, #0
 	cmpeq r0, r2
@@ -4493,7 +4493,7 @@ func_0208CA44: @ 0x0208CA44
 	lsl r1, r0, #6
 	orr r1, r1, lr, lsr #26
 	lsl r0, lr, #6
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_0208CB54
 	cmp r1, #0
 	cmpeq r0, r2
@@ -5527,7 +5527,7 @@ func_0208D888: @ 0x0208D888
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, r5
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, #0x12c
 	blo .L_0208D908
@@ -7084,7 +7084,7 @@ func_0208EC2C: @ 0x0208EC2C
 	ldr r2, [r0, r6, lsl #2]
 	mov r1, r7
 	mul r0, r2, r4
-	bl func_0202D734
+	bl _s32_div_f
 	add r0, r0, sl
 	str r0, [r5, r6, lsl #2]
 	ldr r0, [r5, r6, lsl #2]
@@ -7971,7 +7971,7 @@ func_0208F70C: @ 0x0208F70C
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_0208FB40
 	mul r2, r4, r2
 	cmp r1, r2, asr #31
@@ -8074,7 +8074,7 @@ func_0208F70C: @ 0x0208F70C
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, [r4, #4]
 	cmp r1, #0
 	cmpeq r0, r2
@@ -8096,7 +8096,7 @@ func_0208F70C: @ 0x0208F70C
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, [r4, #4]
 	cmp r1, #0
 	cmpeq r0, r2, lsr #2
@@ -8488,7 +8488,7 @@ func_0208FEE0: @ 0x0208FEE0
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	mov r4, r0
 	mov r5, r1
 	b .L_0208FF68
@@ -8663,7 +8663,7 @@ func_020900FC: @ 0x020900FC
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	lsr r2, r0, #1
 	lsr r0, r1, #1
 	cmp r0, #0
@@ -8680,7 +8680,7 @@ func_020900FC: @ 0x020900FC
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	lsr r3, r0, #1
 	mov r0, #0x12c
 	orr r3, r3, r1, lsl #31
@@ -8829,7 +8829,7 @@ func_020903A0: @ 0x020903A0
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	mov r4, r0
 	mov r5, r1
 	b .L_02090428

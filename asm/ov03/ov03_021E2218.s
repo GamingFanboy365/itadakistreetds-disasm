@@ -4496,12 +4496,12 @@ ov03_func_021E572C: @ 0x021E572C
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x16
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldrh r2, [sp, #0x2e]
 	add r0, sp, #0x1a
 	add r1, sp, #0
 	lsl r2, r2, #1
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r0, sp, #0
 	mov r1, #0x28
 	bl ov03_func_021D1FD4
@@ -4546,7 +4546,7 @@ ov03_func_021E57E0: @ 0x021E57E0
 	ldr r0, [r1]
 	mov r1, #0x5000000
 	mov r2, #0x200
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
 	bl ov03_func_021EF218
@@ -4583,7 +4583,7 @@ ov03_func_021E583C: @ 0x021E583C
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
 	mov r2, #0x20
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	mov r1, r4
 	mov r0, #1
 	bl ov03_func_021EF218
@@ -4660,7 +4660,7 @@ ov03_func_021E5908: @ 0x021E5908
 	mov r0, r8
 	mov r1, r6
 	mov r2, r4
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r5, r5, #1
 	cmp r5, r7
 	add r8, r8, #0x40
@@ -4712,7 +4712,7 @@ ov03_func_021E59A8: @ 0x021E59A8
 	add r1, ip, #4
 	mov r2, #0x600
 	str ip, [r3]
-	bl func_0200A5B0
+	bl MIi_CpuCopyFast
 	ldr r1, ov03_data_021E5A04
 	mov r0, #1
 	mov r2, #0
@@ -5620,7 +5620,7 @@ ov03_func_021E651C: @ 0x021E651C
 	ldr r1, [r1]
 	mov r2, #0x348
 	add r1, r1, #0x1300
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldr r0, ov03_data_021E65EC
 	ldr r1, ov03_data_021E65F0
 	ldr r0, [r0]
@@ -5890,7 +5890,7 @@ ov03_func_021E6898: @ 0x021E6898
 	mov r0, #0
 	ldr r1, [r1]
 	mov r2, #0x400
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov r3, #0
 	ldr r0, ov03_data_021E6944
 	mov r2, #0xff

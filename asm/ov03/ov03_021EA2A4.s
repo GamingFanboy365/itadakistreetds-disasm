@@ -2801,7 +2801,7 @@ ov03_func_021EC49C: @ 0x021EC49C
 	mov r4, r0
 	ldr r0, [sp]
 	mov r1, r4
-	bl func_0200A84C
+	bl MI_UncompressLZ8
 	add r0, sp, #0
 	bl ov03_func_021EE0BC
 	mov r0, r4
@@ -2910,7 +2910,7 @@ ov03_func_021EC664: @ 0x021EC664
 	ldr r0, ov03_data_021EC6EC
 	ldr r0, [r0]
 	ldrh r0, [r0, #0xe4]
-	bl func_02006614
+	bl OS_ReleaseLockID
 	ldr r0, ov03_data_021EC6EC
 	mov r2, #0
 	ldr r1, [r0]
@@ -2949,7 +2949,7 @@ ov03_func_021EC6F0: @ 0x021EC6F0
 	bne .L_021EC72C
 	bl OS_Terminate
 .L_021EC72C:
-	bl func_020065BC
+	bl OS_GetLockID
 	ldr r2, ov03_data_021EC880
 	add r1, sp, #0x10
 	ldr r3, [r2]
@@ -3597,7 +3597,7 @@ ov03_func_021ECF44: @ 0x021ECF44
 	mov r0, sl
 	mov r1, r8
 	mov r2, r7
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	mov r0, r8
 	mov r1, r5
 	mov r2, r6
@@ -4241,7 +4241,7 @@ ov03_func_021ED740: @ 0x021ED740
 	mov r0, #0
 	mul r2, r3, r2
 	lsl r2, r2, #5
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	b .L_021ED7B8
 .L_021ED794:
 	bl G2_GetBG0CharPtr
@@ -4252,7 +4252,7 @@ ov03_func_021ED740: @ 0x021ED740
 	mov r0, #0
 	mul r2, r3, r2
 	lsl r2, r2, #5
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 .L_021ED7B8:
 	add r0, r4, #0x30
 	bl ov03_func_021EE0BC
@@ -5646,7 +5646,7 @@ ov03_func_021EE914: @ 0x021EE914
 	mov r0, #1
 	ldrh r1, [r2]
 	strh r0, [r2]
-	bl func_02009900
+	bl OS_EnableInterrupts
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021EE97C
@@ -5858,7 +5858,7 @@ ov03_func_021EEB8C: @ 0x021EEB8C
 	mov r0, #0x200
 	mov r2, #0x800
 	str r1, [r3]
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	mov r6, #0
 	mov r5, r6
 	ldr r7, ov03_data_021EEC20
@@ -6133,28 +6133,28 @@ ov03_func_021EEF24: @ 0x021EEF24
 	mov r0, #0
 	mov r1, #0x6800000
 	mov r2, #0x40000
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	ldr r1, ov03_data_021EEFA4
 	mov r0, #0
 	mov r2, #0x24000
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	bl GX_DisableBankForLCDC
 	mov r0, #0x200
 	mov r1, #0x7000000
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	mov r1, #0x5000000
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	mov r0, #0x200
 	ldr r1, ov03_data_021EEFA8
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	mov r0, #0
 	ldr r1, ov03_data_021EEFAC
 	mov r2, #0x400
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021EEFA0

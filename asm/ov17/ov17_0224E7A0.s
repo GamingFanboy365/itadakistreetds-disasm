@@ -252,7 +252,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	bl func_02000E88
 	ldr r1, ov17_data_0224EBE4
 	add r0, sp, #0x14
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov17_data_0224EBE8
 	add r0, r4, #0x14
 	ldr r2, [r1, #0xfc]
@@ -275,7 +275,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	ldrsh r0, [r1, r0]
 	add r0, r0, #0x1000
 	asr r0, r0, #1
-	bl func_0202D060
+	bl _fflt
 	ldr r1, ov17_data_0224EBF4
 	bl func_0202CBF0
 	mov r1, r0
@@ -382,23 +382,23 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	mov r4, r6
 .L_0224EC94:
 	mov r0, r6
-	bl func_0202D060
+	bl _fflt
 	mov sb, r0
 	mov r0, r5
 	mov r1, r8
-	bl func_0202C618
+	bl _fadd
 	mov r1, r0
 	mov r0, sb
 	bl ext_arm_0202D0A8
 	mov r1, r4
-	bl func_0202CB2C
+	bl _fgr
 	mov r0, r6
 	bls .L_0224ED04
-	bl func_0202D060
+	bl _fflt
 	mov sb, r0
 	mov r0, fp
 	mov r1, r8
-	bl func_0202C618
+	bl _fadd
 	mov r1, r0
 	mov r0, sb
 	bl ext_arm_0202D0A8
@@ -407,14 +407,14 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	bl ext_arm_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224ED38
 .L_0224ED04:
-	bl func_0202D060
+	bl _fflt
 	mov sb, r0
 	mov r0, #0x3f800000
 	mov r1, r8
-	bl func_0202C618
+	bl _fadd
 	mov r1, r0
 	mov r0, sb
 	bl ext_arm_0202D0A8
@@ -422,9 +422,9 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	mov r0, sl
 	bl ext_arm_0202D0A8
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224ED38:
-	bl func_0202D02C
+	bl _ffix
 	asr r0, r0, #0xc
 	add r6, r6, #1
 	cmp r6, #0x20

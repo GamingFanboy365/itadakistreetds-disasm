@@ -2,14 +2,14 @@
 	.type MemFill32, %function
 	.set MemCopy32, 0x0200A534
 	.type MemCopy32, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
-	.set func_0202D02C, 0x0202D02C
-	.type func_0202D02C, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
+	.set _ffix, 0x0202D02C
+	.type _ffix, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
 	.set func_02037C14, 0x02037C14
 	.type func_02037C14, %function
 	.set func_02046538, 0x02046538

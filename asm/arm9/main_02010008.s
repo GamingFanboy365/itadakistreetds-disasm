@@ -2006,7 +2006,7 @@ func_02011858: @ 0x02011858
 	str r0, [r4, #0xc]
 	str r0, [r4, #0x18]
 	str r1, [r4]
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	ldr r0, data_02011944
 	mov r1, #0x60
 	bl DC_FlushRange
@@ -2924,7 +2924,7 @@ func_02012370: @ 0x02012370
 .L_020123A8:
 	cmp r1, #0
 	beq .L_020123FC
-	bl func_02008FA8
+	bl OS_GetDTCMAddress
 	ldr r1, data_020124C4
 	add r3, r8, r4
 	cmp r3, r1
@@ -2970,16 +2970,16 @@ func_02012370: @ 0x02012370
 	mov r6, r0
 	mov r0, r8
 	mov r1, r4
-	bl func_020087F0
+	bl IC_InvalidateRange
 	cmp sb, #0
 	beq .L_02012480
 	sub r8, r8, sb
 	mov r0, r8
 	mov r1, #0x20
-	bl func_02008798
+	bl DC_StoreRange
 	add r0, r8, r4
 	mov r1, #0x20
-	bl func_02008798
+	bl DC_StoreRange
 	add r4, r4, #0x20
 .L_02012480:
 	mov r0, r8
@@ -3721,7 +3721,7 @@ func_02012BEC: @ 0x02012BEC
 	mov r1, sb
 	add r0, sl, r6, lsl #8
 	strh r4, [sl, r2]
-	bl func_02008798
+	bl DC_StoreRange
 	mov r0, r8
 	mov r2, r7
 	add r1, sl, r6, lsl #8
@@ -3858,7 +3858,7 @@ func_02012EB0: @ 0x02012EB0
 .L_02012F10:
 	mov r0, r4
 	mov r1, #0x100
-	bl func_02008798
+	bl DC_StoreRange
 	mov r1, r4
 	mov r0, #0xa
 	mov r2, #0
@@ -3893,7 +3893,7 @@ func_02012F5C: @ 0x02012F5C
 	bl MI_CpuCopy8
 	mov r0, r5
 	mov r1, r4
-	bl func_02008798
+	bl DC_StoreRange
 	mov r1, r5
 	mov r0, #0xa
 	mov r2, #0
@@ -4194,12 +4194,12 @@ func_020130D4: @ 0x020130D4
 	beq .L_020133B8
 	ldr r1, data_0201347C
 	mov r0, fp
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	b .L_020133C4
 .L_020133B8:
 	ldr r1, data_0201347C
 	mov r0, #0
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 .L_020133C4:
 	cmp r7, #0
 	moveq r1, r8
@@ -4243,7 +4243,7 @@ func_020130D4: @ 0x020130D4
 	mov r1, #0x100
 	orr r2, r2, #0x8000
 	strh r2, [sl]
-	bl func_02008798
+	bl DC_StoreRange
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0201346C
@@ -4447,7 +4447,7 @@ func_02013684: @ 0x02013684
 	ldr r0, [r4, #4]
 	mov r1, r5
 	mov r2, #0x7c0
-	bl func_0200A5B0
+	bl MIi_CpuCopyFast
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
@@ -5066,12 +5066,12 @@ func_02013E78: @ 0x02013E78
 	bl func_02012E40
 	mov r0, r4
 	mov r1, #0x40
-	bl func_02008798
+	bl DC_StoreRange
 	ldrh r1, [r4, #4]
 	cmp r1, #0
 	beq .L_02013F38
 	ldr r0, [r4]
-	bl func_02008798
+	bl DC_StoreRange
 .L_02013F38:
 	mov r2, r4
 	mov r0, #7
@@ -5354,7 +5354,7 @@ func_020142CC: @ 0x020142CC
 	ldrh r1, [r6]
 	mov r0, r6
 	lsl r1, r1, #1
-	bl func_02008798
+	bl DC_StoreRange
 	bl func_02012FCC
 	add r1, r0, #0x100
 	mov r2, #0
@@ -5736,7 +5736,7 @@ func_020147A0: @ 0x020147A0
 	popeq {r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r7
 	mov r1, r6
-	bl func_02008798
+	bl DC_StoreRange
 	ldrh r2, [sp, #0x30]
 	ldrh r1, [sp, #0x34]
 	ldrh r0, [sp, #0x38]
@@ -5816,7 +5816,7 @@ func_0201494C: @ 0x0201494C
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
 	mov r1, r5
-	bl func_02008798
+	bl DC_StoreRange
 	mov r1, r7
 	mov r0, #0x11
 	bl func_02012E40
@@ -5862,7 +5862,7 @@ func_020149EC: @ 0x020149EC
 	pophi {r4, r5, r6, r7, r8, pc}
 	mov r0, r5
 	mov r1, r4
-	bl func_02008798
+	bl DC_StoreRange
 	mov r1, r7
 	mov r0, #0x12
 	bl func_02012E40
@@ -5952,7 +5952,7 @@ func_02014B24: @ 0x02014B24
 	mov r1, sl
 	mov r0, #0
 	mov r2, #0x820
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	add r0, sl, #0x800
 	mov r2, #0
 	strh r2, [r0, #8]
@@ -6210,7 +6210,7 @@ func_02014DC0: @ 0x02014DC0
 	strh r3, [sl, r5]
 	ldrh r0, [r0, #0xc]
 	add r0, sl, r0, lsl #9
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, sl, #0x800
 	ldrh r0, [r1, #0xc]
 	mov r5, #1
@@ -6274,7 +6274,7 @@ func_02014DC0: @ 0x02014DC0
 	mov r1, r8
 	add r0, sl, r2
 	mov r2, #0x200
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r2, sl, #0x800
 	ldrh r1, [r2, #0xc]
 	mov r0, #1
@@ -6296,7 +6296,7 @@ func_02014DC0: @ 0x02014DC0
 	mov r0, sb
 	add r6, sl, r1, lsl #9
 	add r1, r6, #0x20
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r3, sl, #0x800
 	ldrh r1, [r3, #0xe]
 	mov r4, #1
@@ -6527,7 +6527,7 @@ func_0201530C: @ 0x0201530C
 	mov r0, r7
 	mov r2, r5
 	add r1, r4, r1, lsl #9
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r1, r4, #0x800
 	ldrh r0, [r1, #8]
 	ldrh r2, [r8, #0x1a]
@@ -6584,11 +6584,11 @@ func_02015400: @ 0x02015400
 	ldrh r2, [r0, #0x10]
 	beq .L_02015494
 	mov r0, r5
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	b .L_0201549C
 .L_02015494:
 	mov r0, #0
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 .L_0201549C:
 	bl OS_DisableInterrupts
 	lsl r4, r4, #9
@@ -6631,7 +6631,7 @@ func_020154CC: @ 0x020154CC
 	add r1, sl, r8, lsl #9
 	mov r0, #0
 	mov r2, #0x200
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	add r0, sl, #0x800
 	ldrh r3, [r0, #0xe]
 	orr r2, r7, #1
@@ -6773,7 +6773,7 @@ func_020156CC: @ 0x020156CC
 	popeq {r4, r5, r6, pc}
 	mov r0, r4
 	mov r1, #0x50
-	bl func_02008798
+	bl DC_StoreRange
 .L_02015714:
 	mov r1, r6
 	mov r0, #0x14
@@ -6807,7 +6807,7 @@ func_02015740: @ 0x02015740
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
 	mov r1, #0x50
-	bl func_02008798
+	bl DC_StoreRange
 .L_0201578C:
 	mov r1, r7
 	mov r0, #0x27
@@ -6848,10 +6848,10 @@ func_020157BC: @ 0x020157BC
 	ldr r1, data_02015870
 	mov r0, r6
 	mov r2, r5
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r0, data_02015870
 	mov r1, r5
-	bl func_02008798
+	bl DC_StoreRange
 	mov r1, r7
 	mov r0, #0x18
 	bl func_02012E40
@@ -7010,7 +7010,7 @@ func_020159E8: @ 0x020159E8
 	mov r1, r0
 	add r0, r2, r5
 	sub r0, r0, #1
-	bl func_0202D734
+	bl _s32_div_f
 	sub r0, r0, #1
 	cmp r8, r0
 	add r6, r6, #1
@@ -7102,13 +7102,13 @@ func_02015B44: @ 0x02015B44
 	mov r0, r6
 	mov r1, r8
 	str r2, [r7, #0x10]
-	bl func_0202D734
+	bl _s32_div_f
 	cmp r1, #0
 	movne sb, #1
 	moveq sb, #0
 	mov r0, r6
 	mov r1, r8
-	bl func_0202D734
+	bl _s32_div_f
 	add r0, r0, sb
 	str r0, [r7, #4]
 	str r5, [r7, #0x14]
@@ -7208,7 +7208,7 @@ func_02015CA4: @ 0x02015CA4
 	bne .L_02015D08
 	ldr r0, [r8]
 	mov r1, r4
-	bl func_0202D734
+	bl _s32_div_f
 	movs r2, r1
 	mla r1, r7, r4, r5
 	mov r0, r6
@@ -9245,13 +9245,13 @@ func_020177C4: @ 0x020177C4
 	mov r4, r0
 	mov r0, r6
 	mov r1, r4
-	bl func_0202D734
+	bl _s32_div_f
 	cmp r1, #0
 	movne r5, #1
 	moveq r5, #0
 	mov r0, r6
 	mov r1, r4
-	bl func_0202D734
+	bl _s32_div_f
 	add r0, r0, r5
 	tst r0, #0x1f
 	movne r1, #1
@@ -9741,7 +9741,7 @@ func_02017D50: @ 0x02017D50
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0xa
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov ip, #1
 	ldr r0, data_02017ED4
 	mov r4, ip

@@ -1,5 +1,5 @@
-	.thumb_set func_02000F88, 0x02000F89
-	.type func_02000F88, %function
+	.thumb_set MTX_RotY33_, 0x02000F89
+	.type MTX_RotY33_, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
 	.set MemCopy32, 0x0200A534

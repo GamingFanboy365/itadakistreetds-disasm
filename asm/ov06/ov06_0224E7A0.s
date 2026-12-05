@@ -1369,10 +1369,10 @@ ov06_func_0224FA60: @ 0x0224FA60
 	ldr r1, ov06_data_0224FACC
 	ldr r2, ov06_data_0224FAD0
 	add r0, sp, #0
-	blx func_02000F6C
+	blx MTX_RotX33_
 	ldr r1, ov06_data_0224FAD4
 	add r0, sp, #0
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov06_data_0224FAD8
 	add r0, r4, #0x10
 	ldr r2, [r1, #0xfc]

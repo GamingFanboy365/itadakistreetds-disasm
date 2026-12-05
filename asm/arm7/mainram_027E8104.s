@@ -175,7 +175,7 @@ arm7_func_027E8204: @ 0x027E8204
 	add r0, r4, #6
 	add r1, r5, #0x20
 	mov r2, #8
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 	ldrh r0, [r4, #0xe]
 	strh r0, [r5, #0x28]
 	ldrh r0, [r4, #0x10]
@@ -199,7 +199,7 @@ arm7_func_027E8204: @ 0x027E8204
 	add r0, r0, #6
 	add r1, r5, #0xe0
 	mov r2, #6
-	bl arm7_func_037FE888
+	bl MI_CpuCopy8
 	add r0, sp, #0
 	mov r1, #1
 	bl arm7_func_027E2408
@@ -366,7 +366,7 @@ arm7_func_027E854C: @ 0x027E854C
 	movne r6, #3
 	bicne r5, r5, #0x2c00
 .L_027E8594:
-	bl arm7_func_037FE4A4
+	bl OS_DisableInterrupts
 	mov r7, r0
 	cmp r8, #0
 	beq .L_027E861C
@@ -546,7 +546,7 @@ arm7_func_027E854C: @ 0x027E854C
 	ldrbne r0, [sb, #0x1b]
 	strhne r0, [r4, #0x9c]
 	mov r0, r7
-	bl arm7_func_037FE4B8
+	bl OS_RestoreInterrupts
 	mov r0, r6
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, lr}
@@ -570,8 +570,8 @@ arm7_data_027E8850: @ 0x027E8850
 arm7_data_027E8854: @ 0x027E8854
 	.word 0x00000106
 
-	arm_func_start arm7_func_027E8858
-arm7_func_027E8858: @ 0x027E8858
+	arm_func_start WMSP_SetMPParameter
+WMSP_SetMPParameter: @ 0x027E8858
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x20
 	mov r6, r0
@@ -589,15 +589,15 @@ arm7_func_027E8858: @ 0x027E8858
 	add r0, sp, #0
 	add r1, r4, #8
 	mov r2, #0x1c
-	bl arm7_func_037FE888
+	bl MI_CpuCopy8
 	mov r0, r4
 	bl arm7_func_03808228
 	add sp, sp, #0x20
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_027E88B4
-arm7_func_027E88B4: @ 0x027E88B4
+	arm_func_start req_SetBeaconPeriod_WmspError
+req_SetBeaconPeriod_WmspError: @ 0x027E88B4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -628,7 +628,7 @@ arm7_func_027E88F0: @ 0x027E88F0
 	cmp r1, #0
 	beq .L_027E8928
 	ldr r0, arm7_data_027E894C
-	bl arm7_func_027E88B4
+	bl req_SetBeaconPeriod_WmspError
 	b .L_027E8940
 .L_027E8928:
 	bl arm7_func_038081CC
@@ -684,7 +684,7 @@ arm7_func_027E8964: @ 0x027E8964
 	lsr r1, r1, #0x10
 	mov r2, #0
 	mov r3, #1
-	bl arm7_func_027E2D74
+	bl WMSP_WL_MlmePowerManagement
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq .L_027E89FC
@@ -703,7 +703,7 @@ arm7_func_027E8964: @ 0x027E8964
 	add r0, r4, r0
 	add r1, r4, #0xa2
 	mov r2, #6
-	bl arm7_func_037FE888
+	bl MI_CpuCopy8
 	add r0, sp, #0x30
 	str r0, [r4, #0xa8]
 	mov r0, #0
@@ -712,7 +712,7 @@ arm7_func_027E8964: @ 0x027E8964
 	str r1, [r4, #0x18]
 	add r1, sp, #0
 	mov r2, #0x30
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	mov r0, #0
 	strh r0, [sp]
 	strh r0, [sp, #6]
@@ -726,15 +726,15 @@ arm7_func_027E8964: @ 0x027E8964
 	add r0, r4, r0
 	add r1, sp, #0x18
 	mov r2, #6
-	bl arm7_func_037FE888
+	bl MI_CpuCopy8
 	add r0, r4, #0xe0
 	add r1, sp, #0x1e
 	mov r2, #6
-	bl arm7_func_037FE888
+	bl MI_CpuCopy8
 	add r0, sp, #0x30
 	str r0, [sp, #0x2c]
 	add r1, sp, #0
-	bl arm7_func_027E2894
+	bl WMSP_WL_MaData
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq .L_027E8AC4
@@ -763,8 +763,8 @@ arm7_data_027E8AE0: @ 0x027E8AE0
 arm7_data_027E8AE4: @ 0x027E8AE4
 	.word 0x0000018A
 
-	arm_func_start arm7_func_027E8AE8
-arm7_func_027E8AE8: @ 0x027E8AE8
+	arm_func_start WMSP_StartTestRxMode
+WMSP_StartTestRxMode: @ 0x027E8AE8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_038081CC
@@ -777,8 +777,8 @@ arm7_func_027E8AE8: @ 0x027E8AE8
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027E8B14
-arm7_func_027E8B14: @ 0x027E8B14
+	arm_func_start WMSP_StopTestRxMode
+WMSP_StopTestRxMode: @ 0x027E8B14
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_038081CC
@@ -811,7 +811,7 @@ arm7_func_027E8B54: @ 0x027E8B54
 	str r1, [r0]
 	mov r0, #0
 	ldr r2, arm7_data_027E8D1C
-	bl arm7_func_037FE7A8
+	bl MIi_CpuClearFast
 	bl arm7_func_037FBEBC
 	ldr r2, arm7_data_027E8D18
 	ldr r1, [r2]
@@ -909,7 +909,7 @@ arm7_func_027E8B54: @ 0x027E8B54
 	ldr r0, arm7_data_027E8D18
 	ldr r0, [r0]
 	add r0, r0, #0x18
-	bl arm7_func_037FC44C
+	bl OS_WakeupThreadDirect
 	bl arm7_func_027EBBDC
 	ldr r0, arm7_data_027E8D18
 	ldr r0, [r0]
@@ -1009,8 +1009,8 @@ arm7_data_027E8E08: @ 0x027E8E08
 arm7_data_027E8E0C: @ 0x027E8E0C
 	.word 0x027F7E14
 
-	arm_func_start arm7_func_027E8E10
-arm7_func_027E8E10: @ 0x027E8E10
+	arm_func_start ReleaseAllHeapBuf
+ReleaseAllHeapBuf: @ 0x027E8E10
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -1043,21 +1043,21 @@ arm7_func_027E8E64: @ 0x027E8E64
 	ldr r0, [r0]
 	add r4, r0, #0x17c
 	add r0, r4, #0x18
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	add r0, r4, #0x24
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	add r0, r4, #0x30
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	add r0, r4, #0x3c
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	add r0, r4, #0x48
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	add r0, r4, #0x54
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	add r0, r4, #0x60
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	add r0, r4, #0x6c
-	bl arm7_func_027E8E10
+	bl ReleaseAllHeapBuf
 	pop {r4, lr}
 	bx lr
 	.global arm7_data_027E8EBC
@@ -1080,37 +1080,37 @@ arm7_func_027E8EC0: @ 0x027E8EC0
 	str r0, [r5, #8]
 	add r0, r5, #0xc
 	mov r1, #2
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x18
 	mov r1, #3
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x24
 	mov r1, #4
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x30
 	mov r1, #5
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x3c
 	mov r1, #6
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x48
 	mov r1, #7
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x54
 	mov r1, #8
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x60
 	mov r1, #9
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x6c
 	mov r1, #0xa
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x78
 	mov r1, #0xb
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0x84
 	mov r1, #0xc
-	bl arm7_func_027E8FA4
+	bl InitHeapBufMan
 	add r0, r5, #0xc
 	mov r1, #0x81
 	bl arm7_func_037F8910
@@ -1126,8 +1126,8 @@ arm7_func_027E8EC0: @ 0x027E8EC0
 arm7_data_027E8FA0: @ 0x027E8FA0
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027E8FA4
-arm7_func_027E8FA4: @ 0x027E8FA4
+	arm_func_start InitHeapBufMan
+InitHeapBufMan: @ 0x027E8FA4
 	mvn r2, #0
 	str r2, [r0]
 	str r2, [r0, #4]
@@ -1142,7 +1142,7 @@ arm7_func_027E8FC0: @ 0x027E8FC0
 	ldr r0, arm7_data_027E9010
 	ldr r0, [r0]
 	add r4, r0, #0x17c
-	bl arm7_func_027EBBB4
+	bl ReleaseIntr
 	add r0, r4, #0xc
 	ldr r1, arm7_data_027E9010
 	ldr r1, [r1]
@@ -1543,8 +1543,8 @@ arm7_data_027E949C: @ 0x027E949C
 arm7_data_027E94A0: @ 0x027E94A0
 	.word 0x0000FFF8
 
-	arm_func_start arm7_func_027E94A4
-arm7_func_027E94A4: @ 0x027E94A4
+	arm_func_start WL_ReadByte
+WL_ReadByte: @ 0x027E94A4
 	ands r1, r0, #1
 	ldrhne r0, [r0, #-1]
 	asrne r0, r0, #8
@@ -1554,8 +1554,8 @@ arm7_func_027E94A4: @ 0x027E94A4
 	and r0, r0, #0xff
 	bx lr
 
-	arm_func_start arm7_func_027E94C4
-arm7_func_027E94C4: @ 0x027E94C4
+	arm_func_start WL_WriteByte
+WL_WriteByte: @ 0x027E94C4
 	ands r2, r0, #1
 	ldrhne r2, [r0, #-1]
 	andne r2, r2, #0xff
@@ -1568,8 +1568,8 @@ arm7_func_027E94C4: @ 0x027E94C4
 	strheq r1, [r0]
 	bx lr
 
-	arm_func_start arm7_func_027E94F0
-arm7_func_027E94F0: @ 0x027E94F0
+	arm_func_start DMA_WepWriteHeaderData
+DMA_WepWriteHeaderData: @ 0x027E94F0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r2
@@ -1587,8 +1587,8 @@ arm7_func_027E94F0: @ 0x027E94F0
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_027E952C
-arm7_func_027E952C: @ 0x027E952C
+	arm_func_start DMA_WriteHeaderData
+DMA_WriteHeaderData: @ 0x027E952C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r2
@@ -1626,7 +1626,7 @@ arm7_func_027E957C: @ 0x027E957C
 	bx ip
 	.global arm7_data_027E9594
 arm7_data_027E9594: @ 0x027E9594
-	.word arm7_func_037FE760
+	.word MIi_CpuCopy16
 
 	arm_func_start arm7_func_027E9598
 arm7_func_027E9598: @ 0x027E9598
@@ -1646,7 +1646,7 @@ arm7_func_027E9598: @ 0x027E9598
 	mov r0, r6
 	mov r1, r7
 	mov r2, r5
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 	cmp r4, #0
 	beq .L_027E9608
 	add r1, r6, r5
@@ -1657,7 +1657,7 @@ arm7_func_027E9598: @ 0x027E9598
 	sub r0, r1, r0
 	add r1, r7, r5
 	mov r2, r4
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 .L_027E9608:
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
@@ -1718,7 +1718,7 @@ arm7_func_027E9640: @ 0x027E9640
 	add r0, r1, r0
 	mov r1, r3
 	mov r3, r4
-	bl arm7_func_037FDBA4
+	bl OS_SetAlarm
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -1757,7 +1757,7 @@ arm7_func_027E96D0: @ 0x027E96D0
 	lsr r1, ip, #6
 	orr r1, r1, r3, lsl #26
 	mov r3, r4
-	bl arm7_func_037FDBA4
+	bl OS_SetAlarm
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -1859,7 +1859,7 @@ arm7_func_027E97EC: @ 0x027E97EC
 	ldr r0, arm7_data_027E9874
 	add r0, r1, r0
 	mov r1, ip
-	bl arm7_func_037FDB28
+	bl OS_SetPeriodicAlarm
 	add sp, sp, #0x10
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -1916,12 +1916,12 @@ arm7_func_027E98B4: @ 0x027E98B4
 	beq .L_027E98FC
 	ldr r0, arm7_data_027E9908
 	add r0, r4, r0
-	bl arm7_func_037FDD48
+	bl OS_CreateAlarm
 	ldr r0, arm7_data_027E990C
 	add r0, r4, r0
-	bl arm7_func_037FDD48
+	bl OS_CreateAlarm
 	add r0, r4, #0x660
-	bl arm7_func_037FDD48
+	bl OS_CreateAlarm
 .L_027E98FC:
 	pop {r4, lr}
 	bx lr
@@ -1978,7 +1978,7 @@ arm7_func_027E9910: @ 0x027E9910
 	and r0, r0, #0x7f
 	add r0, r0, #7
 	mov r1, #8
-	bl arm7_func_03807A18
+	bl _s32_div_f
 	mov r8, r0
 	ldrh r4, [r7, #4]
 	ldrh r0, [r7]
@@ -2118,7 +2118,7 @@ arm7_func_027E9B48: @ 0x027E9B48
 	mov r0, #0
 	mov r1, r4
 	mov r2, #0x10
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	mov r0, #0x40
 	mov r1, #1
 	mov r2, r4
@@ -2144,8 +2144,8 @@ arm7_data_027E9BB4: @ 0x027E9BB4
 arm7_data_027E9BB8: @ 0x027E9BB8
 	.word 0x000005F8
 
-	arm_func_start arm7_func_027E9BBC
-arm7_func_027E9BBC: @ 0x027E9BBC
+	arm_func_start CalcBbpCRC
+CalcBbpCRC: @ 0x027E9BBC
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r8, #0x64
@@ -2274,7 +2274,7 @@ arm7_func_027E9D14: @ 0x027E9D14
 	strh r0, [sl]
 	strh r0, [sl, #2]
 	add r0, r4, #1
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r8, r0
 	mov sb, #0
 	ldr r6, arm7_data_027E9DCC
@@ -2284,7 +2284,7 @@ arm7_func_027E9D14: @ 0x027E9D14
 	b .L_027E9DBC
 .L_027E9D50:
 	add r0, r7, sb
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	and r1, r0, #0x7f
 	sub r1, r1, #1
 	cmp r1, #0x78
@@ -2334,8 +2334,8 @@ arm7_func_027E9DD0: @ 0x027E9DD0
 arm7_data_027E9DEC: @ 0x027E9DEC
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027E9DF0
-arm7_func_027E9DF0: @ 0x027E9DF0
+	arm_func_start MatchMacAdrs
+MatchMacAdrs: @ 0x027E9DF0
 	ldrh r3, [r0, #4]
 	ldrh r2, [r1, #4]
 	cmp r3, r2
@@ -2388,15 +2388,15 @@ arm7_func_027E9E2C: @ 0x027E9E2C
 	b .L_027E9EE4
 .L_027E9EA0:
 	mov r0, r6
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r4, r0
 	add r6, r6, #1
 	mov r0, r8
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov sl, r0
 	add r8, r8, #1
 	mov r0, r7
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	add r7, r7, #1
 	orr r1, sl, r4
 	orr r0, r0, r4
@@ -2564,7 +2564,7 @@ arm7_func_027EA100: @ 0x027EA100
 	ldr r1, arm7_data_027EA138
 	add r1, r2, r1
 	mov r2, #0xb4
-	bl arm7_func_037FE77C
+	bl WLLIB_DmaClear32
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -2575,8 +2575,8 @@ arm7_data_027EA134: @ 0x027EA134
 arm7_data_027EA138: @ 0x027EA138
 	.word 0x0000053C
 
-	arm_func_start arm7_func_027EA13C
-arm7_func_027EA13C: @ 0x027EA13C
+	arm_func_start WSetMacAdrs3
+WSetMacAdrs3: @ 0x027EA13C
 	ldrh ip, [r1]
 	strh ip, [r0]
 	ldrh ip, [r1, #2]
@@ -2597,8 +2597,8 @@ arm7_func_027EA13C: @ 0x027EA13C
 	strh r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start arm7_func_027EA188
-arm7_func_027EA188: @ 0x027EA188
+	arm_func_start WSetMacAdrs2
+WSetMacAdrs2: @ 0x027EA188
 	ldrh r3, [r1]
 	strh r3, [r0]
 	ldrh r3, [r1, #2]
@@ -2613,8 +2613,8 @@ arm7_func_027EA188: @ 0x027EA188
 	strh r1, [r0, #0xa]
 	bx lr
 
-	arm_func_start arm7_func_027EA1BC
-arm7_func_027EA1BC: @ 0x027EA1BC
+	arm_func_start WSetMacAdrs1
+WSetMacAdrs1: @ 0x027EA1BC
 	ldrh r2, [r1]
 	strh r2, [r0]
 	ldrh r2, [r1, #2]
@@ -2732,16 +2732,16 @@ arm7_func_027EA2C8: @ 0x027EA2C8
 	ldr r8, [r4, #0x9c]
 	mov r0, r8
 	mov r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r8, r8, #1
 	mov r7, #0
 	b .L_027EA33C
 .L_027EA31C:
 	mov r0, r5
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r8
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r8, r8, #1
 	add r5, r5, #1
 	add r7, r7, #1
@@ -2753,7 +2753,7 @@ arm7_func_027EA2C8: @ 0x027EA2C8
 	mov r0, r5
 	ldr r1, [r4, #0x9c]
 	add r2, r6, #1
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 .L_027EA358:
 	strh r6, [r4, #0xa0]
 	mov r0, #1
@@ -2780,7 +2780,7 @@ arm7_func_027EA374: @ 0x027EA374
 	mov r0, r1
 	ldr r1, [r4, #0x9c]
 	add r2, r5, #1
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 	strh r5, [r4, #0xa0]
 	mov r0, #0
 .L_027EA3B0:
@@ -3358,7 +3358,7 @@ arm7_func_027EA9E0: @ 0x027EA9E0
 	bl arm7_func_027EA6FC
 	mov r0, #0
 	mov r1, #0x1f
-	bl arm7_func_027EAF74
+	bl WSetCCA_ED
 	mov r0, #5
 	bl arm7_func_027EA444
 	mov r0, #0
@@ -3523,10 +3523,10 @@ arm7_func_027EAC10: @ 0x027EAC10
 	b .L_027EAC9C
 .L_027EAC80:
 	mov r0, r7
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, sb, r5
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r7, r7, #1
 	add r5, r5, #1
 .L_027EAC9C:
@@ -3538,7 +3538,7 @@ arm7_func_027EAC10: @ 0x027EAC10
 .L_027EACB0:
 	add r0, sb, r5
 	mov r1, r7
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r5, r5, #1
 .L_027EACC0:
 	cmp r5, #0x20
@@ -3557,10 +3557,10 @@ arm7_func_027EAC10: @ 0x027EAC10
 	b .L_027EAD10
 .L_027EACF8:
 	add r0, r4, r5
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r7, r5
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r5, r5, #1
 .L_027EAD10:
 	cmp r5, r8
@@ -3583,10 +3583,10 @@ arm7_func_027EAD2C: @ 0x027EAD2C
 	ldr r0, [r0]
 	add r0, r0, #0x3a8
 	mov r1, r4
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldr r0, arm7_data_027EAD8C
 	mov r1, r4
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldrh r0, [r4]
 	ands r0, r0, #1
 	ldrne r1, arm7_data_027EAD90
@@ -3763,8 +3763,8 @@ arm7_data_027EAF6C: @ 0x027EAF6C
 arm7_data_027EAF70: @ 0x027EAF70
 	.word 0x04808290
 
-	arm_func_start arm7_func_027EAF74
-arm7_func_027EAF74: @ 0x027EAF74
+	arm_func_start WSetCCA_ED
+WSetCCA_ED: @ 0x027EAF74
 	push {r4, lr}
 	mov r2, r0
 	mov r4, r1
@@ -3906,19 +3906,19 @@ arm7_func_027EB0D0: @ 0x027EB0D0
 	bne .L_027EB160
 	mov r0, r5
 	and r1, r4, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r0, r5, #1
 	asr r1, r4, #8
 	and r1, r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	b .L_027EB178
 .L_027EB160:
 	mov r0, r5
 	mov r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r0, r5, #1
 	mov r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 .L_027EB178:
 	mov r0, #0
 .L_027EB17C:
@@ -4216,10 +4216,10 @@ arm7_func_027EB4AC: @ 0x027EB4AC
 	ldr r0, [r0]
 	add r0, r0, #0x324
 	mov r1, r4
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldr r0, arm7_data_027EB508
 	mov r1, r4
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldr r0, arm7_data_027EB504
 	ldr r1, [r0]
 	ldr r0, [r1, #0x340]
@@ -4247,13 +4247,13 @@ arm7_func_027EB50C: @ 0x027EB50C
 	mov r0, #0
 	add r1, r1, #0x31c
 	mov r2, #0x28
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	mov r0, #0
 	ldr r1, arm7_data_027EB588
 	ldr r1, [r1]
 	add r1, r1, #0x344
 	mov r2, #0xc0
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	ldr r2, arm7_data_027EB588
 	ldr r0, [r2]
 	str r6, [r0, #0x31c]
@@ -4752,8 +4752,8 @@ arm7_data_027EBBAC: @ 0x027EBBAC
 arm7_data_027EBBB0: @ 0x027EBBB0
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027EBBB4
-arm7_func_027EBBB4: @ 0x027EBBB4
+	arm_func_start ReleaseIntr
+ReleaseIntr: @ 0x027EBBB4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0x1000000
@@ -4887,7 +4887,7 @@ arm7_func_027EBCF0: @ 0x027EBCF0
 	mov r0, #0
 	mov r1, r4
 	mov r2, #0x1a
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	ldr r0, arm7_data_027EBDBC
 	ldr r0, [r0]
 	add r0, r0, #0x500
@@ -4904,7 +4904,7 @@ arm7_func_027EBCF0: @ 0x027EBCF0
 	bl arm7_func_027EC568
 	add r0, r4, #4
 	mov r1, r5
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldr r0, arm7_data_027EBDC0
 	strh r0, [r4, #0x14]
 	ldr r0, arm7_data_027EBDBC
@@ -4946,7 +4946,7 @@ arm7_func_027EBDC4: @ 0x027EBDC4
 	mov r0, r8
 	mla r1, sl, r6, r5
 	mov r2, r7
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	add sl, sl, #1
 .L_027EBE0C:
 	cmp sl, sb
@@ -4986,14 +4986,14 @@ arm7_func_027EBE50: @ 0x027EBE50
 	mov r1, r5
 	mov r2, #0x1c
 	mul r2, r4, r2
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	mov r0, #0
 	ldr r1, arm7_data_027EBEE8
 	ldr r2, [r1]
 	ldr r1, arm7_data_027EBEEC
 	add r1, r2, r1
 	mov r2, #0x10
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	ldr r2, arm7_data_027EBEF0
 	strh r2, [r5, #0x1a]
 	mov r3, #1
@@ -5095,7 +5095,7 @@ arm7_func_027EBF40: @ 0x027EBF40
 	cmp r0, #0x20
 	blo .L_027EC0D8
 	mov r0, r8
-	bl arm7_func_027EC3A4
+	bl CAM_GetStaState
 	mov r5, r0
 	lsl r0, r8, #0x10
 	lsr r0, r0, #0x10
@@ -5129,7 +5129,7 @@ arm7_func_027EBF40: @ 0x027EBF40
 	beq .L_027EC078
 	ldr r1, [sp, #0xc]
 	strh r1, [r0]
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 	add r7, r7, #1
 	b .L_027EC0FC
 .L_027EC078:
@@ -5149,7 +5149,7 @@ arm7_func_027EBF40: @ 0x027EBF40
 	beq .L_027EC0C0
 	ldr r1, [sp, #0x1c]
 	strh r1, [r0]
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 	add r7, r7, #1
 	b .L_027EC0FC
 .L_027EC0C0:
@@ -5194,7 +5194,7 @@ arm7_data_027EC124: @ 0x027EC124
 arm7_func_027EC128: @ 0x027EC128
 	push {r4, r5, r6, lr}
 	mov r5, r0
-	bl arm7_func_027EC3A4
+	bl CAM_GetStaState
 	cmp r0, #0x40
 	bne .L_027EC1C4
 	ldr r0, arm7_data_027EC1CC
@@ -5209,27 +5209,27 @@ arm7_func_027EC128: @ 0x027EC128
 	cmp r5, #0
 	bne .L_027EC184
 	add r0, r6, #4
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	and r1, r0, #0xfe
 	add r0, r6, #4
 	and r1, r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	b .L_027EC1BC
 .L_027EC184:
 	mov r0, r5
-	bl arm7_func_027EC2CC
+	bl CAM_GetAID
 	mov r5, r0
 	add r0, r6, #5
 	add r6, r0, r5, lsr #3
 	mov r0, r6
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r2, #1
 	and r1, r5, #7
 	mvn r1, r2, lsl r1
 	and r1, r1, r0
 	mov r0, r6
 	and r1, r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 .L_027EC1BC:
 	mov r0, r4
 	bl arm7_func_037FBD2C
@@ -5247,7 +5247,7 @@ arm7_data_027EC1D0: @ 0x027EC1D0
 arm7_func_027EC1D4: @ 0x027EC1D4
 	push {r4, r5, r6, lr}
 	mov r5, r0
-	bl arm7_func_027EC3A4
+	bl CAM_GetStaState
 	cmp r0, #0x40
 	bne .L_027EC284
 	ldr r0, arm7_data_027EC28C
@@ -5268,26 +5268,26 @@ arm7_func_027EC1D4: @ 0x027EC1D4
 	cmp r5, #0
 	bne .L_027EC248
 	add r0, r6, #4
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	orr r1, r0, #1
 	add r0, r6, #4
 	and r1, r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	b .L_027EC27C
 .L_027EC248:
 	mov r0, r5
-	bl arm7_func_027EC2CC
+	bl CAM_GetAID
 	mov r5, r0
 	add r0, r6, #5
 	add r6, r0, r5, lsr #3
 	mov r0, r6
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r2, #1
 	and r1, r5, #7
 	orr r1, r0, r2, lsl r1
 	mov r0, r6
 	and r1, r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 .L_027EC27C:
 	mov r0, r4
 	bl arm7_func_037FBD2C
@@ -5313,8 +5313,8 @@ arm7_func_027EC294: @ 0x027EC294
 arm7_data_027EC2AC: @ 0x027EC2AC
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027EC2B0
-arm7_func_027EC2B0: @ 0x027EC2B0
+	arm_func_start CAM_GetFrameCount
+CAM_GetFrameCount: @ 0x027EC2B0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_027EC294
@@ -5323,8 +5323,8 @@ arm7_func_027EC2B0: @ 0x027EC2B0
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC2CC
-arm7_func_027EC2CC: @ 0x027EC2CC
+	arm_func_start CAM_GetAID
+CAM_GetAID: @ 0x027EC2CC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_027EC294
@@ -5333,8 +5333,8 @@ arm7_func_027EC2CC: @ 0x027EC2CC
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC2E8
-arm7_func_027EC2E8: @ 0x027EC2E8
+	arm_func_start CAM_GetTxRate
+CAM_GetTxRate: @ 0x027EC2E8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_027EC294
@@ -5346,8 +5346,8 @@ arm7_func_027EC2E8: @ 0x027EC2E8
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC310
-arm7_func_027EC310: @ 0x027EC310
+	arm_func_start CAM_GetLastSeqCtrl
+CAM_GetLastSeqCtrl: @ 0x027EC310
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_027EC294
@@ -5356,8 +5356,8 @@ arm7_func_027EC310: @ 0x027EC310
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC32C
-arm7_func_027EC32C: @ 0x027EC32C
+	arm_func_start CAM_GetAuthSeed
+CAM_GetAuthSeed: @ 0x027EC32C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_027EC294
@@ -5366,8 +5366,8 @@ arm7_func_027EC32C: @ 0x027EC32C
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC348
-arm7_func_027EC348: @ 0x027EC348
+	arm_func_start CAM_GetMacAdrs
+CAM_GetMacAdrs: @ 0x027EC348
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_027EC294
@@ -5402,8 +5402,8 @@ arm7_func_027EC384: @ 0x027EC384
 arm7_data_027EC3A0: @ 0x027EC3A0
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027EC3A4
-arm7_func_027EC3A4: @ 0x027EC3A4
+	arm_func_start CAM_GetStaState
+CAM_GetStaState: @ 0x027EC3A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl arm7_func_027EC294
@@ -5420,7 +5420,7 @@ arm7_func_027EC3C0: @ 0x027EC3C0
 	ldr r5, [r1]
 	bl arm7_func_027EC128
 	mov r0, r6
-	bl arm7_func_027EC2CC
+	bl CAM_GetAID
 	movs r4, r0
 	beq .L_027EC428
 	mov r0, r6
@@ -5517,8 +5517,8 @@ arm7_func_027EC4E4: @ 0x027EC4E4
 arm7_data_027EC504: @ 0x027EC504
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027EC508
-arm7_func_027EC508: @ 0x027EC508
+	arm_func_start CAM_SetAuthSeed
+CAM_SetAuthSeed: @ 0x027EC508
 	push {r4, lr}
 	mov r4, r1
 	bl arm7_func_027EC294
@@ -5526,8 +5526,8 @@ arm7_func_027EC508: @ 0x027EC508
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC520
-arm7_func_027EC520: @ 0x027EC520
+	arm_func_start CAM_SetLastSeqCtrl
+CAM_SetLastSeqCtrl: @ 0x027EC520
 	push {r4, lr}
 	mov r4, r1
 	bl arm7_func_027EC294
@@ -5535,8 +5535,8 @@ arm7_func_027EC520: @ 0x027EC520
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC538
-arm7_func_027EC538: @ 0x027EC538
+	arm_func_start CAM_SetSupRate
+CAM_SetSupRate: @ 0x027EC538
 	push {r4, lr}
 	mov r4, r1
 	bl arm7_func_027EC294
@@ -5544,8 +5544,8 @@ arm7_func_027EC538: @ 0x027EC538
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_027EC550
-arm7_func_027EC550: @ 0x027EC550
+	arm_func_start CAM_SetCapaInfo
+CAM_SetCapaInfo: @ 0x027EC550
 	push {r4, lr}
 	mov r4, r1
 	bl arm7_func_027EC294
@@ -5571,7 +5571,7 @@ arm7_data_027EC588: @ 0x027EC588
 arm7_func_027EC58C: @ 0x027EC58C
 	push {r4, lr}
 	mov r4, r0
-	bl arm7_func_027EC3A4
+	bl CAM_GetStaState
 	cmp r0, #0x40
 	bne .L_027EC5C0
 	ldr r0, arm7_data_027EC5C8
@@ -5625,8 +5625,8 @@ arm7_data_027EC628: @ 0x027EC628
 arm7_data_027EC62C: @ 0x027EC62C
 	.word 0x048080AE
 
-	arm_func_start arm7_func_027EC630
-arm7_func_027EC630: @ 0x027EC630
+	arm_func_start CAM_SetRSSI
+CAM_SetRSSI: @ 0x027EC630
 	push {r4, lr}
 	mov r4, r1
 	bl arm7_func_027EC294
@@ -5659,7 +5659,7 @@ arm7_func_027EC648: @ 0x027EC648
 	cmp r0, #1
 	bne .L_027EC6F4
 	mov r0, r6
-	bl arm7_func_027EC2CC
+	bl CAM_GetAID
 	cmp r0, #0
 	beq .L_027EC6F4
 	mov r0, r6
@@ -5825,7 +5825,7 @@ arm7_func_027EC874: @ 0x027EC874
 	beq .L_027EC900
 	add r0, r7, #4
 	mov r1, sb
-	bl arm7_func_027E9DF0
+	bl MatchMacAdrs
 	cmp r0, #0
 	movne r0, r6
 	bne .L_027EC9B0
@@ -5922,7 +5922,7 @@ arm7_func_027EC9BC: @ 0x027EC9BC
 	beq .L_027ECA3C
 	add r0, r7, #4
 	mov r1, r8
-	bl arm7_func_027E9DF0
+	bl MatchMacAdrs
 	cmp r0, #0
 	movne r0, r6
 	bne .L_027ECA58
@@ -5975,7 +5975,7 @@ arm7_func_027ECA80: @ 0x027ECA80
 	ldr r0, [r0, #0x304]
 	mov r1, r7
 	mov r2, r5
-	bl arm7_func_037FCD6C
+	bl OS_SendMessage
 	cmp r0, #0
 	beq .L_027ECAD8
 	ldr r0, [r6]
@@ -6018,7 +6018,7 @@ arm7_data_027ECB14: @ 0x027ECB14
 	.word 0x00000404
 	.global arm7_data_027ECB18
 arm7_data_027ECB18: @ 0x027ECB18
-	.word arm7_func_037FE748
+	.word MIi_CpuClear16
 
 	arm_func_start arm7_func_027ECB1C
 arm7_func_027ECB1C: @ 0x027ECB1C
@@ -6045,20 +6045,20 @@ arm7_func_027ECB1C: @ 0x027ECB1C
 	ldrh r0, [r5, #0xa0]
 	add r0, r0, #1
 	mov r1, #2
-	bl arm7_func_03807A18
+	bl _s32_div_f
 	add r0, r0, #0x16
 	strh r0, [r4, #0xe]
 	add r0, r4, #0x1f
 	ldrh r1, [r6, #0x12]
 	and r1, r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r0, r4, #0x1e
 	ldrh r1, [r6, #0xe]
 	and r1, r1, #0xff
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r0, r4, #0x2e
 	add r1, r6, #0x1e
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldrh r0, [r5, #0xa0]
 	strh r0, [r4, #0x16]
 	ldrh r2, [r4, #0x16]
@@ -6074,10 +6074,10 @@ arm7_func_027ECB1C: @ 0x027ECB1C
 	b .L_027ECC00
 .L_027ECBE0:
 	mov r0, r6
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r5
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r6, r6, #1
 	add r5, r5, #1
 	add r7, r7, #1
@@ -6090,7 +6090,7 @@ arm7_func_027ECB1C: @ 0x027ECB1C
 	ldr r0, [r5, #0x9c]
 	add r1, r4, #0x3c
 	add r2, r2, #1
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 .L_027ECC20:
 	ldr r0, arm7_data_027ECC44
 	ldr r0, [r0]
@@ -6162,7 +6162,7 @@ arm7_func_027ECCB0: @ 0x027ECCB0
 	strh r0, [r4, #0xe]
 	add r0, r4, #0x10
 	mov r1, r5
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldr r0, arm7_data_027ECD28
 	ldr r0, [r0]
 	add r0, r0, #0x188
@@ -6200,7 +6200,7 @@ arm7_func_027ECD2C: @ 0x027ECD2C
 	strh r0, [r4, #0xe]
 	add r0, r4, #0x10
 	mov r1, r6
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	strh r5, [r4, #0x16]
 	ldr r0, arm7_data_027ECDA4
 	ldr r0, [r0]
@@ -6240,10 +6240,10 @@ arm7_func_027ECDA8: @ 0x027ECDA8
 	strh r0, [r4, #0xe]
 	add r0, r4, #0x10
 	mov r1, r7
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	strh r6, [r4, #0x16]
 	add r0, r5, #1
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	strh r0, [r4, #0x18]
 	mov r7, #0
 	add r6, r5, #2
@@ -6253,10 +6253,10 @@ arm7_func_027ECDA8: @ 0x027ECDA8
 	cmp r7, #0x20
 	bhs .L_027ECE68
 	add r0, r6, r7
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r5, r7
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r7, r7, #1
 .L_027ECE44:
 	ldrh r0, [r4, #0x18]
@@ -6267,7 +6267,7 @@ arm7_func_027ECDA8: @ 0x027ECDA8
 	add r0, r4, #0x1a
 	add r0, r0, r7
 	mov r1, #0
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r7, r7, #1
 .L_027ECE68:
 	cmp r7, #0x20
@@ -6311,12 +6311,12 @@ arm7_func_027ECE98: @ 0x027ECE98
 	strh r0, [r4, #0xe]
 	add r0, r4, #0x10
 	mov r1, r7
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldr r0, arm7_data_027ECF90
 	and r0, r6, r0
 	strh r0, [r4, #0x16]
 	add r0, r5, #1
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	strh r0, [r4, #0x18]
 	mov r7, #0
 	add r6, r5, #2
@@ -6326,10 +6326,10 @@ arm7_func_027ECE98: @ 0x027ECE98
 	cmp r7, #0x20
 	bhs .L_027ECF60
 	add r0, r6, r7
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r1, r0
 	add r0, r5, r7
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r7, r7, #1
 .L_027ECF3C:
 	ldrh r0, [r4, #0x18]
@@ -6340,7 +6340,7 @@ arm7_func_027ECE98: @ 0x027ECE98
 	add r0, r4, #0x1a
 	add r0, r0, r7
 	mov r1, #0
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r7, r7, #1
 .L_027ECF60:
 	cmp r7, #0x20
@@ -6385,7 +6385,7 @@ arm7_func_027ECF94: @ 0x027ECF94
 	strh r0, [r4, #0xe]
 	add r0, r4, #0x10
 	mov r1, r6
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	strh r5, [r4, #0x16]
 	ldr r0, arm7_data_027ED00C
 	ldr r0, [r0]
@@ -6423,7 +6423,7 @@ arm7_func_027ED010: @ 0x027ED010
 	strh r0, [r4, #0xe]
 	add r0, r4, #0x10
 	mov r1, r6
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	strh r5, [r4, #0x16]
 	ldr r0, arm7_data_027ED088
 	ldr r0, [r0]
@@ -6542,7 +6542,7 @@ arm7_func_027ED134: @ 0x027ED134
 	ldr r1, [r4, #0x18]
 	ldrh r0, [r1, #0x12]
 	ldrh r1, [r1, #0x14]
-	bl arm7_func_027EAF74
+	bl WSetCCA_ED
 	mov r0, #4
 	strh r0, [r5, #0xc]
 	mov r0, #0
@@ -6555,7 +6555,7 @@ arm7_func_027ED134: @ 0x027ED134
 	add r1, r0, #0x18
 	ldrh r0, [r4, #0x14]
 	add r0, r1, r0
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	movs r5, r0
 	beq .L_027ED1F0
 	ldrh r0, [r4, #0x14]
@@ -6616,7 +6616,7 @@ arm7_func_027ED134: @ 0x027ED134
 	add r1, r0, #0x18
 	ldrh r0, [r4, #0x14]
 	add r0, r1, r0
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r5, r0
 	mov r2, #0
 	ldr r1, [r4, #4]
@@ -6757,7 +6757,7 @@ arm7_func_027ED400: @ 0x027ED400
 .L_027ED468:
 	mov r1, #0x61
 	strh r1, [r4]
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 	ldr r0, [r4, #0x18]
 	ldrh r0, [r0, #0x18]
 	ldr r1, arm7_data_027ED4B8
@@ -6843,7 +6843,7 @@ arm7_func_027ED500: @ 0x027ED500
 .L_027ED568:
 	mov r1, #0x51
 	strh r1, [r4]
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 	ldr r0, [r4, #0x18]
 	ldrh r0, [r0, #0x18]
 	ldr r1, arm7_data_027ED5C0
@@ -6940,7 +6940,7 @@ arm7_func_027ED608: @ 0x027ED608
 	strh r1, [r0, #0x30]
 	mov r1, #0x31
 	strh r1, [r4]
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 	ldr r0, [r4, #0x18]
 	ldrh r0, [r0, #0x18]
 	ldr r1, arm7_data_027ED6EC
@@ -7132,7 +7132,7 @@ arm7_func_027ED83C: @ 0x027ED83C
 	ldrh r0, [r1, #0x4a]
 	add r0, r0, #3
 	mov r1, #4
-	bl arm7_func_03807A18
+	bl _s32_div_f
 	strh r0, [r6, #0xc]
 	ldrh r0, [r6, #0xc]
 	cmp r0, #0xa
@@ -7151,7 +7151,7 @@ arm7_func_027ED83C: @ 0x027ED83C
 	add r1, r0, #0x3a
 	ldrh r0, [r6, #6]
 	add r0, r1, r0
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	movs r5, r0
 	moveq r0, #0x15
 	strheq r0, [r6]
@@ -7207,7 +7207,7 @@ arm7_func_027ED83C: @ 0x027ED83C
 	mov r4, #1
 	b .L_027EDA10
 .L_027ED9DC:
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 .L_027ED9E0:
 	ldrh r0, [r6, #0xc]
 	ldr r1, arm7_data_027EDA34
@@ -7278,7 +7278,7 @@ arm7_func_027EDA38: @ 0x027EDA38
 	b .L_027EDAE0
 .L_027EDABC:
 	add r0, r7, r8
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	cmp r0, #0
 	beq .L_027EDAE8
 	bl arm7_func_027E9DD0
@@ -7495,7 +7495,7 @@ arm7_func_027EDCC4: @ 0x027EDCC4
 	add r0, r7, #0x10
 	bl arm7_func_027F18C4
 	mov r0, r4
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 .L_027EDDC4:
 	mov r0, #0x80
 .L_027EDDC8:
@@ -7678,7 +7678,7 @@ arm7_func_027EDF94: @ 0x027EDF94
 .L_027EE020:
 	add r0, r6, #6
 	add r1, r7, #0x10
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	add r0, r6, #6
 	ldrh r1, [r7, #0x16]
 	mov r2, #0
@@ -7717,7 +7717,7 @@ arm7_func_027EDF94: @ 0x027EDF94
 	add r0, r7, #0x10
 	bl arm7_func_027F18C4
 	mov r0, r4
-	bl arm7_func_027F171C
+	bl TxManCtrlFrame
 .L_027EE0C4:
 	mov r0, #0x80
 .L_027EE0C8:
@@ -7785,7 +7785,7 @@ arm7_func_027EE0E0: @ 0x027EE0E0
 	add r0, r5, #8
 	ldr r1, [r4, #0x18]
 	add r1, r1, #0x10
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	bl arm7_func_027ED608
 	mov r0, #0x80
 .L_027EE1AC:
@@ -7963,7 +7963,7 @@ arm7_func_027EE37C: @ 0x027EE37C
 	movhi r0, #5
 	bhi .L_027EE4B8
 	add r0, r6, #0x3a
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	cmp r0, #0
 	moveq r0, #5
 	beq .L_027EE4B8
@@ -7983,7 +7983,7 @@ arm7_func_027EE37C: @ 0x027EE37C
 	b .L_027EE47C
 .L_027EE458:
 	add r0, r7, r8
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	cmp r0, #0
 	beq .L_027EE484
 	bl arm7_func_027E9DD0
@@ -8073,8 +8073,8 @@ arm7_data_027EE56C: @ 0x027EE56C
 arm7_data_027EE570: @ 0x027EE570
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027EE574
-arm7_func_027EE574: @ 0x027EE574
+	arm_func_start MLME_ResetReqCmd
+MLME_ResetReqCmd: @ 0x027EE574
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #1
@@ -8128,10 +8128,10 @@ arm7_func_027EE5B4: @ 0x027EE5B4
 	b .L_027EE64C
 .L_027EE62C:
 	mov r0, r7
-	bl arm7_func_027E94A4
+	bl WL_ReadByte
 	mov r1, r0
 	mov r0, r6
-	bl arm7_func_027E94C4
+	bl WL_WriteByte
 	add r6, r6, #1
 	add r7, r7, #1
 	add r5, r5, #1
@@ -8144,12 +8144,12 @@ arm7_func_027EE5B4: @ 0x027EE5B4
 	ldr r0, [r3, #0x3e0]
 	add r1, r4, #8
 	add r2, r2, #1
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 .L_027EE66C:
 	ldrh r0, [r4, #6]
 	add r0, r0, #1
 	mov r1, #2
-	bl arm7_func_03807A18
+	bl _s32_div_f
 	add r0, r0, #2
 	strh r0, [r4, #2]
 	mov r0, #0
@@ -8241,7 +8241,7 @@ arm7_func_027EE75C: @ 0x027EE75C
 	ldr r1, arm7_data_027EE790
 	ldr r1, [r1]
 	add r1, r1, #0x3a8
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	mov r0, #0
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -8355,8 +8355,8 @@ arm7_func_027EE8A8: @ 0x027EE8A8
 arm7_data_027EE8D0: @ 0x027EE8D0
 	.word 0x0380FFF4
 
-	arm_func_start arm7_func_027EE8D4
-arm7_func_027EE8D4: @ 0x027EE8D4
+	arm_func_start PARAMGET_CCAModeEDThReqCmd
+PARAMGET_CCAModeEDThReqCmd: @ 0x027EE8D4
 	push {r4, lr}
 	mov r4, r1
 	mov r0, #4
@@ -8595,7 +8595,7 @@ arm7_func_027EEB58: @ 0x027EEB58
 	ldr r1, arm7_data_027EEB8C
 	ldr r1, [r1]
 	add r1, r1, #0x324
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	mov r0, #0
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -8614,7 +8614,7 @@ arm7_func_027EEB90: @ 0x027EEB90
 	ldr r1, arm7_data_027EECC4
 	ldr r1, [r1]
 	add r1, r1, #0x324
-	bl arm7_func_027EA1BC
+	bl WSetMacAdrs1
 	ldr r0, arm7_data_027EECC4
 	ldr r1, [r0]
 	add r1, r1, #0x300
@@ -8668,7 +8668,7 @@ arm7_func_027EEB90: @ 0x027EEB90
 	add r0, r0, #0x384
 	add r1, r4, #0x22
 	mov r2, #0x20
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 	ldr r1, arm7_data_027EECC4
 	ldr r0, [r1]
 	add r0, r0, #0x300
@@ -8704,7 +8704,7 @@ arm7_func_027EECC8: @ 0x027EECC8
 	ldrh r5, [r4, #0x10]
 	add r0, r5, #1
 	mov r1, #2
-	bl arm7_func_03807A18
+	bl _s32_div_f
 	ldrh r1, [r4, #0xe]
 	add r0, r0, #1
 	cmp r1, r0
@@ -9022,8 +9022,8 @@ arm7_data_027EF0C0: @ 0x027EF0C0
 arm7_data_027EF0C4: @ 0x027EF0C4
 	.word 0x0000FFFF
 
-	arm_func_start arm7_func_027EF0C8
-arm7_func_027EF0C8: @ 0x027EF0C8
+	arm_func_start PARAMSET_CCAModeEDThReqCmd
+PARAMSET_CCAModeEDThReqCmd: @ 0x027EF0C8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -9035,7 +9035,7 @@ arm7_func_027EF0C8: @ 0x027EF0C8
 	bhi .L_027EF110
 	ldrh r0, [r5, #0x10]
 	ldrh r1, [r5, #0x12]
-	bl arm7_func_027EAF74
+	bl WSetCCA_ED
 	movs r4, r0
 	bne .L_027EF10C
 	mov r0, #0x2e
@@ -9482,7 +9482,7 @@ arm7_func_027EF5A8: @ 0x027EF5A8
 	mov r0, #0
 	ldr r1, arm7_data_027EF6C4
 	mov r2, #0xc
-	bl arm7_func_037FE748
+	bl MIi_CpuClear16
 	mov r0, #0x14
 	ldr r1, arm7_data_027EF6C4
 	strh r0, [r1, #8]
@@ -9801,7 +9801,7 @@ arm7_func_027EF98C: @ 0x027EF98C
 	add r0, r1, r0
 	add r1, r4, #8
 	mov r2, #0xb4
-	bl arm7_func_037FE790
+	bl MIi_CpuCopy32
 	mov r0, #0
 .L_027EF9DC:
 	pop {r4, lr}
@@ -9822,7 +9822,7 @@ arm7_func_027EF9EC: @ 0x027EF9EC
 	ldr r0, arm7_data_027EFA88
 	add r1, r4, #6
 	mov r2, #8
-	bl arm7_func_037FE760
+	bl MIi_CpuCopy16
 	ldr r0, arm7_data_027EFA8C
 	ldrh r0, [r0]
 	strh r0, [r4, #0xe]
@@ -9839,7 +9839,7 @@ arm7_func_027EF9EC: @ 0x027EF9EC
 	mov r0, #0
 	bl arm7_func_027E9C94
 	strh r0, [r4, #0x10]
-	bl arm7_func_027E9BBC
+	bl CalcBbpCRC
 	strh r0, [r4, #0x12]
 .L_027EFA54:
 	ldr r0, arm7_data_027EFA90
@@ -10022,8 +10022,8 @@ arm7_func_027EFC30: @ 0x027EFC30
 arm7_data_027EFC64: @ 0x027EFC64
 	.word arm7_func_037F8E64
 
-	arm_func_start arm7_func_027EFC68
-arm7_func_027EFC68: @ 0x027EFC68
+	arm_func_start MA_ClrDataReqCmd
+MA_ClrDataReqCmd: @ 0x027EFC68
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #1
@@ -10230,7 +10230,7 @@ arm7_func_027EFD18: @ 0x027EFD18
 	ldr r2, [sp]
 	add r2, r2, #0x64
 	add r3, r7, #8
-	bl arm7_func_027EA13C
+	bl WSetMacAdrs3
 	ldrh r0, [r5, #0x10]
 	ands r0, r0, #0x8000
 	beq .L_027EFF7C
@@ -10340,7 +10340,7 @@ arm7_func_027EFD18: @ 0x027EFD18
 	mov r1, #0xa
 	bl arm7_func_03807C24
 	mov r5, r0
-	bl arm7_func_037FE4A4
+	bl OS_DisableInterrupts
 	ldr r1, arm7_data_027F0200
 	strh r5, [r1]
 	ldr r1, arm7_data_027F0204
@@ -10350,10 +10350,10 @@ arm7_func_027EFD18: @ 0x027EFD18
 	orr r2, r1, r7
 	ldr r1, arm7_data_027F0208
 	strh r2, [r1]
-	bl arm7_func_037FE4B8
+	bl OS_RestoreInterrupts
 	b .L_027F01C4
 .L_027F0128:
-	bl arm7_func_037FE4A4
+	bl OS_DisableInterrupts
 	mov r6, r0
 	ldr r0, arm7_data_027F020C
 	ldrh r0, [r0]
@@ -10378,11 +10378,11 @@ arm7_func_027EFD18: @ 0x027EFD18
 	ldr r0, arm7_data_027F0208
 	strh r1, [r0]
 	mov r0, r6
-	bl arm7_func_037FE4B8
+	bl OS_RestoreInterrupts
 	b .L_027F01C4
 .L_027F0194:
 	mov r0, r6
-	bl arm7_func_037FE4B8
+	bl OS_RestoreInterrupts
 	add r0, sl, #0xc
 	ldr r1, [sb, #0x90]
 	bl arm7_func_037F89B8

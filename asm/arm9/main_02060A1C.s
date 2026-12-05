@@ -91,7 +91,7 @@ func_02060A1C: @ 0x02060A1C
 	beq .L_02060B70
 	bl func_0205F5B4
 	add r1, sp, #0x48
-	bl func_02001558
+	bl MTX_Copy43To44_
 	add r0, sp, #0x88
 	add r1, sp, #0x48
 	mov r2, r0
@@ -102,7 +102,7 @@ func_02060A1C: @ 0x02060A1C
 	beq .L_02060B94
 	ldr r0, data_02060D0C
 	add r1, sp, #8
-	bl func_02001558
+	bl MTX_Copy43To44_
 	add r0, sp, #0x88
 	add r1, sp, #8
 	mov r2, r0
@@ -115,13 +115,13 @@ func_02060A1C: @ 0x02060A1C
 	str r3, [r5]
 	str r2, [r5, #4]
 	str r1, [r5, #8]
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6]
 	add r0, sp, #0x98
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6, #4]
 	add r0, sp, #0xa8
-	bl func_020025A8
+	bl VEC_Mag
 	ldr r1, data_02060D08
 	str r0, [r6, #8]
 	ldr r0, [r1, #0xfc]
@@ -323,7 +323,7 @@ func_02060D24: @ 0x02060D24
 	beq .L_02060E7C
 	bl func_0205F5B4
 	add r1, sp, #0x48
-	bl func_02001558
+	bl MTX_Copy43To44_
 	add r0, sp, #0x88
 	add r1, sp, #0x48
 	mov r2, r0
@@ -334,7 +334,7 @@ func_02060D24: @ 0x02060D24
 	beq .L_02060EA0
 	ldr r0, data_02061074
 	add r1, sp, #8
-	bl func_02001558
+	bl MTX_Copy43To44_
 	add r0, sp, #0x88
 	add r1, sp, #8
 	mov r2, r0
@@ -347,13 +347,13 @@ func_02060D24: @ 0x02060D24
 	str r3, [fp]
 	str r2, [fp, #4]
 	str r1, [fp, #8]
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6]
 	add r0, sp, #0x98
-	bl func_020025A8
+	bl VEC_Mag
 	str r0, [r6, #4]
 	add r0, sp, #0xa8
-	bl func_020025A8
+	bl VEC_Mag
 	ldr r1, [sp, #0x9c]
 	str r0, [r6, #8]
 	cmp r1, #0
@@ -362,7 +362,7 @@ func_02060D24: @ 0x02060D24
 	beq .L_02060F14
 	add r0, sp, #0x98
 	add r1, r7, #0xc
-	bl func_02002608
+	bl VEC_Normalize
 	ldr r1, [r7, #0x14]
 	ldr r0, [r7, #0x10]
 	rsb r1, r1, #0
@@ -372,7 +372,7 @@ func_02060D24: @ 0x02060D24
 .L_02060F14:
 	add r0, sp, #0xa8
 	add r1, r7, #0x18
-	bl func_02002608
+	bl VEC_Normalize
 	ldr r1, [r7, #0x1c]
 	ldr r0, [r7, #0x20]
 	rsb r1, r1, #0
@@ -511,7 +511,7 @@ func_02061088: @ 0x02061088
 	mov r4, r5
 	str r3, [sp, #0x14]
 	add r6, r6, #3
-	bl MemFill32Fast
+	bl MIi_CpuClearFast
 	bl func_02061FC4
 	mov r0, r5
 	ldr r1, data_020617D4
@@ -1694,7 +1694,7 @@ func_020620F8: @ 0x020620F8
 	ldr r1, [r2], #4
 	add r1, r2, r1, lsl #2
 	lsl r2, r4, #2
-	bl func_0200A5B0
+	bl MIi_CpuCopyFast
 	ldr r0, data_020621D4
 	ldr r1, [r0]
 	ldr r0, [r1]
@@ -2670,7 +2670,7 @@ func_02062D74: @ 0x02062D74
 	mov r0, #0
 	strb r2, [r5, #0x19]
 	lsl r2, r2, #1
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldrh r0, [r4, #6]
 	add r3, r4, #0x14
 	mov r2, #0
@@ -3712,10 +3712,10 @@ func_02063A40: @ 0x02063A40
 	mov r0, r5
 	mov r1, r5
 	str r2, [r5, #0x14]
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, r5, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	cmp sl, #0
 	bne .L_02063C00
 	ldr r0, [r5, #0x18]
@@ -3735,7 +3735,7 @@ func_02063A40: @ 0x02063A40
 	add r0, r5, #0x18
 	mov r1, r0
 	str r2, [r5, #0x20]
-	bl func_02002608
+	bl VEC_Normalize
 	add sp, sp, #0x48
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02063C00:
@@ -3809,10 +3809,10 @@ func_02063A40: @ 0x02063A40
 	ldr r2, [sp, #0x14]
 	add r2, r3, r2
 	str r2, [r5, #0x14]
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, r5, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	cmp r8, #0
 	bne .L_02063D68
 	ldr r2, [r5, #0x18]
@@ -3829,7 +3829,7 @@ func_02063A40: @ 0x02063A40
 	ldr r2, [sp, #0x20]
 	add r2, r3, r2
 	str r2, [r5, #0x20]
-	bl func_02002608
+	bl VEC_Normalize
 	add sp, sp, #0x48
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02063D68:
@@ -4049,10 +4049,10 @@ func_02063E48: @ 0x02063E48
 	mov r0, sl
 	mov r1, sl
 	str r2, [sl, #0x14]
-	bl func_02002608
+	bl VEC_Normalize
 	add r0, sl, #0xc
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	cmp r5, #0
 	bne .L_02064114
 	ldr r2, [sp, #0x3c]
@@ -4078,7 +4078,7 @@ func_02063E48: @ 0x02063E48
 	add r0, sl, #0x18
 	mov r1, r0
 	str r2, [sl, #0x20]
-	bl func_02002608
+	bl VEC_Normalize
 	add sp, sp, #0x48
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02064114:
@@ -4407,7 +4407,7 @@ func_0206453C: @ 0x0206453C
 	lsl r2, r0, #1
 	add r1, sb, #0x1a
 	mov r0, #0
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldrb r0, [r8, #9]
 	mov r5, #0
 	cmp r0, #0
@@ -4717,7 +4717,7 @@ func_02064990: @ 0x02064990
 	lsl r2, r0, #1
 	add r1, sb, #0x1a
 	mov r0, #0
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldrb r0, [r8, #9]
 	mov r5, #0
 	cmp r0, #0
@@ -4783,7 +4783,7 @@ func_02064A6C: @ 0x02064A6C
 	add r1, sb, #0x1a
 	mov r0, #0
 	lsl r2, r2, #1
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	ldrb r0, [r8, #0xd]
 	mov r5, #0
 	cmp r0, #0

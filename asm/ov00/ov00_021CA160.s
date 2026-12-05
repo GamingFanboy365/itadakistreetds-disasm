@@ -173,7 +173,7 @@ ov00_func_021CA334: @ 0x021CA334
 	bl func_02000E88
 	ldr r1, ov00_data_021CA3E0
 	add r0, sp, #0x18
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov00_data_021CA3E4
 	add r0, sp, #0xc
 	ldr r2, [r1, #0xfc]
@@ -407,10 +407,10 @@ ov00_func_021CA600: @ 0x021CA600
 	add r0, r0, #0x64
 	lsl r0, r0, #0xc
 	str r1, [r4]
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021CA6A8
 .L_021CA67C:
 	lsr r0, r1, #0x10
@@ -421,11 +421,11 @@ ov00_func_021CA600: @ 0x021CA600
 	add r0, r0, #0x64
 	lsl r0, r0, #0xc
 	str r1, [r4]
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021CA6A8:
-	bl func_0202D02C
+	bl _ffix
 	str r0, [r4, #0x14]
 	ldm r4, {r0, r1, r2}
 	mla r2, r1, r0, r2
@@ -632,7 +632,7 @@ ov00_func_021CA908: @ 0x021CA908
 	add r1, r1, #1
 	strh r1, [sb, #0x10]
 	ldrsh r1, [sb, #0x10]
-	bl func_0202D734
+	bl _s32_div_f
 	str r0, [sb, #0x3c]
 	cmp r0, #0x1000
 	movlt r0, #0
@@ -756,10 +756,10 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r4, [sb]
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021CAB68
 .L_021CAB44:
 	lsr r0, r4, #0x10
@@ -768,11 +768,11 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r4, [sb]
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021CAB68:
-	bl func_0202D02C
+	bl _ffix
 	ldr r1, [sb, #8]
 	ldr r3, [sb, #4]
 	mov r2, #0x18
@@ -793,10 +793,10 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r3, [sb]
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021CABF4
 .L_021CABD0:
 	lsr r0, r3, #0x10
@@ -805,11 +805,11 @@ ov00_func_021CA908: @ 0x021CA908
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
 	str r3, [sb]
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021CABF4:
-	bl func_0202D02C
+	bl _ffix
 	ldr r1, [sb, #0x18]
 	mov r5, r0
 	and r0, r1, #3
@@ -967,33 +967,33 @@ ov00_func_021CADCC: @ 0x021CADCC
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_021CAE00
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021CAE0C
 .L_021CAE00:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021CAE0C:
-	bl func_0202D02C
+	bl _ffix
 	add r1, r4, #0x30
 	str r0, [r5, #0x28]
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_021CAE38
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021CAE44
 .L_021CAE38:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021CAE44:
-	bl func_0202D02C
+	bl _ffix
 	str r0, [r5, #0x2c]
 	pop {r3, r4, r5, lr}
 	add sp, sp, #0x10
@@ -1355,7 +1355,7 @@ ov00_func_021CB2C0: @ 0x021CB2C0
 	bl func_02000E88
 	ldr r1, ov00_data_021CB358
 	add r0, sp, #0x18
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov00_data_021CB35C
 	add r0, sp, #0xc
 	ldr r3, [r1, #0xfc]
@@ -1579,7 +1579,7 @@ ov00_func_021CB5A4: @ 0x021CB5A4
 	bl func_02000E88
 	ldr r1, ov00_data_021CB660
 	mov r0, r6
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, [r4, #0xfc]
 	add r0, sp, #0xc
 	bic r1, r1, #0xa4

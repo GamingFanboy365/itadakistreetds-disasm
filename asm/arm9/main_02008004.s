@@ -97,8 +97,8 @@ func_02008104: @ 0x02008104
 data_02008118: @ 0x02008118
 	.word 0x020CE4A8
 
-	arm_func_start func_0200811C
-func_0200811C: @ 0x0200811C
+	arm_func_start OS_InitContext
+OS_InitContext: @ 0x0200811C
 	add r1, r1, #4
 	str r1, [r0, #0x40]
 	str r2, [r0, #0x44]
@@ -149,10 +149,10 @@ func_02008188: @ 0x02008188
 	bx lr
 	.global data_020081D0
 data_020081D0: @ 0x020081D0
-	.word func_0200F298
+	.word CP_SaveContext
 
-	arm_func_start func_020081D4
-func_020081D4: @ 0x020081D4
+	arm_func_start OS_LoadContext
+OS_LoadContext: @ 0x020081D4
 	push {r0, lr}
 	add r0, r0, #0x48
 	ldr r1, data_02008214
@@ -171,7 +171,7 @@ func_020081D4: @ 0x020081D4
 	subs pc, lr, #4
 	.global data_02008214
 data_02008214: @ 0x02008214
-	.word func_0200F2D8
+	.word CPi_RestoreContext
 
 	arm_func_start func_02008218
 func_02008218: @ 0x02008218
@@ -264,7 +264,7 @@ func_020082BC: @ 0x020082BC
 	ldr r0, [r6, #0x18]
 	add r0, r0, r1
 	sub r0, r0, #1
-	bl func_0202D734
+	bl _s32_div_f
 	str r1, [r6, #0x18]
 	ldr r2, [r6, #0x10]
 	ldr r1, [r6, #0x18]
@@ -317,7 +317,7 @@ func_02008370: @ 0x02008370
 	ldr r0, [r6, #0x18]
 	ldr r1, [r6, #0x14]
 	add r0, r0, #1
-	bl func_0202D734
+	bl _s32_div_f
 	str r1, [r6, #0x18]
 	ldr r1, [r6, #0x1c]
 	mov r0, r6
@@ -363,7 +363,7 @@ func_0200841C: @ 0x0200841C
 .L_02008484:
 	ldr r0, [r6, #0x18]
 	add r0, r0, r2
-	bl func_0202D734
+	bl _s32_div_f
 	ldr r2, [r6, #0x10]
 	add r0, r6, #8
 	str r5, [r2, r1, lsl #2]
@@ -568,8 +568,8 @@ func_02008710: @ 0x02008710
 	mcr p15, #0, r0, c7, c6, #0
 	bx lr
 
-	arm_func_start func_0200871C
-func_0200871C: @ 0x0200871C
+	arm_func_start DC_StoreAll
+DC_StoreAll: @ 0x0200871C
 	mov r1, #0
 .L_02008720:
 	mov r0, #0
@@ -584,8 +584,8 @@ func_0200871C: @ 0x0200871C
 	bne .L_02008720
 	bx lr
 
-	arm_func_start func_02008748
-func_02008748: @ 0x02008748
+	arm_func_start DC_FlushAll
+DC_FlushAll: @ 0x02008748
 	mov ip, #0
 	mov r1, #0
 .L_02008750:
@@ -613,8 +613,8 @@ DC_InvalidateRange: @ 0x0200877C
 	blt .L_02008784
 	bx lr
 
-	arm_func_start func_02008798
-func_02008798: @ 0x02008798
+	arm_func_start DC_StoreRange
+DC_StoreRange: @ 0x02008798
 	add r1, r1, r0
 	bic r0, r0, #0x1f
 .L_020087A0:
@@ -649,8 +649,8 @@ func_020087E4: @ 0x020087E4
 	mcr p15, #0, r0, c7, c5, #0
 	bx lr
 
-	arm_func_start func_020087F0
-func_020087F0: @ 0x020087F0
+	arm_func_start IC_InvalidateRange
+IC_InvalidateRange: @ 0x020087F0
 	add r1, r1, r0
 	bic r0, r0, #0x1f
 .L_020087F8:
@@ -1285,8 +1285,8 @@ func_02008F8C: @ 0x02008F8C
 	mov r0, r1
 	bx lr
 
-	arm_func_start func_02008FA8
-func_02008FA8: @ 0x02008FA8
+	arm_func_start OS_GetDTCMAddress
+OS_GetDTCMAddress: @ 0x02008FA8
 	mrc p15, #0, r0, c9, c1, #0
 	ldr r1, data_02008FB8
 	and r0, r0, r1
@@ -1295,22 +1295,22 @@ func_02008FA8: @ 0x02008FA8
 data_02008FB8: @ 0x02008FB8
 	.word 0xFFFFF000
 
-	arm_func_start func_02008FBC
-func_02008FBC: @ 0x02008FBC
+	arm_func_start OS_EnableProtectionUnit
+OS_EnableProtectionUnit: @ 0x02008FBC
 	mrc p15, #0, r0, c1, c0, #0
 	orr r0, r0, #1
 	mcr p15, #0, r0, c1, c0, #0
 	bx lr
 
-	arm_func_start func_02008FCC
-func_02008FCC: @ 0x02008FCC
+	arm_func_start OS_DisableProtectionUnit
+OS_DisableProtectionUnit: @ 0x02008FCC
 	mrc p15, #0, r0, c1, c0, #0
 	bic r0, r0, #1
 	mcr p15, #0, r0, c1, c0, #0
 	bx lr
 
-	arm_func_start func_02008FDC
-func_02008FDC: @ 0x02008FDC
+	arm_func_start OS_SetDPermissionsForProtectionRegion
+OS_SetDPermissionsForProtectionRegion: @ 0x02008FDC
 	mrc p15, #0, r2, c5, c0, #2
 	bic r2, r2, r0
 	orr r2, r2, r1
@@ -1327,8 +1327,8 @@ func_02008FF8: @ 0x02008FF8
 	mcr p15, #0, r0, c6, c2, #0
 	bx lr
 
-	arm_func_start func_02009000
-func_02009000: @ 0x02009000
+	arm_func_start OSi_ExceptionHandler
+OSi_ExceptionHandler: @ 0x02009000
 	ldr ip, data_0200906C
 	ldr ip, [ip]
 	cmp ip, #0
@@ -1342,12 +1342,12 @@ func_02009000: @ 0x02009000
 	and r1, r1, #0x1f
 	teq r1, #0x17
 	bne .L_0200903C
-	bl func_02009074
+	bl OSi_GetAndDisplayContext
 	b .L_02009048
 .L_0200903C:
 	teq r1, #0x1b
 	bne .L_02009048
-	bl func_02009074
+	bl OSi_GetAndDisplayContext
 .L_02009048:
 	ldr ip, data_0200906C
 	ldr ip, [ip]
@@ -1367,16 +1367,16 @@ data_0200906C: @ 0x0200906C
 data_02009070: @ 0x02009070
 	.word 0x02000000
 
-	arm_func_start func_02009074
-func_02009074: @ 0x02009074
+	arm_func_start OSi_GetAndDisplayContext
+OSi_GetAndDisplayContext: @ 0x02009074
 	push {r0, lr}
-	bl func_02009088
+	bl OSi_SetExContext
 	bl func_02009118
 	pop {r0, lr}
 	bx lr
 
-	arm_func_start func_02009088
-func_02009088: @ 0x02009088
+	arm_func_start OSi_SetExContext
+OSi_SetExContext: @ 0x02009088
 	ldr r1, data_02009114
 	mrs r2, apsr
 	str r2, [r1, #0x74]
@@ -1430,14 +1430,14 @@ func_02009118: @ 0x02009118
 	ldr r1, data_02009178
 	msr cpsr_fsxc, r1
 	mov sp, r0
-	bl func_02008FBC
+	bl OS_EnableProtectionUnit
 	ldr r1, data_0200917C
 	ldr r0, data_02009174
 	ldr r1, [r1]
 	ldr r2, [r0]
 	ldr r0, data_02009180
 	blx r2
-	bl func_02008FCC
+	bl OS_DisableProtectionUnit
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -1489,7 +1489,7 @@ data_020091E4: @ 0x020091E4
 	.word 0x020CE744
 	.global data_020091E8
 data_020091E8: @ 0x020091E8
-	.word func_02009000
+	.word OSi_ExceptionHandler
 	.global data_020091EC
 data_020091EC: @ 0x020091EC
 	.word 0x027E3000
@@ -1622,8 +1622,8 @@ data_02009350: @ 0x02009350
 data_02009354: @ 0x02009354
 	.word Tick_Timer0IrqHandler
 
-	arm_func_start func_02009358
-func_02009358: @ 0x02009358
+	arm_func_start OS_IsTickAvailable
+OS_IsTickAvailable: @ 0x02009358
 	ldr r0, data_02009364
 	ldrh r0, [r0]
 	bx lr
@@ -1878,7 +1878,7 @@ func_0200963C: @ 0x0200963C
 	mov r2, r5
 	mov r3, r4
 	sbc r1, r1, r6
-	bl func_0202D6CC
+	bl _ll_udiv
 	mov r2, #1
 	adds r2, r0, r2
 	adc r0, r1, #0
@@ -2078,8 +2078,8 @@ data_020098F8: @ 0x020098F8
 data_020098FC: @ 0x020098FC
 	.word 0x020CE7EC
 
-	arm_func_start func_02009900
-func_02009900: @ 0x02009900
+	arm_func_start OS_EnableInterrupts
+OS_EnableInterrupts: @ 0x02009900
 	mrs r0, apsr
 	bic r1, r0, #0x80
 	msr cpsr_c, r1
@@ -2103,16 +2103,16 @@ OS_RestoreInterrupts: @ 0x02009928
 	and r0, r1, #0x80
 	bx lr
 
-	arm_func_start func_02009940
-func_02009940: @ 0x02009940
+	arm_func_start OS_DisableInterrupts_IrqAndFiq
+OS_DisableInterrupts_IrqAndFiq: @ 0x02009940
 	mrs r0, apsr
 	orr r1, r0, #0xc0
 	msr cpsr_c, r1
 	and r0, r0, #0xc0
 	bx lr
 
-	arm_func_start func_02009954
-func_02009954: @ 0x02009954
+	arm_func_start OS_RestoreInterrupts_IrqAndFiq
+OS_RestoreInterrupts_IrqAndFiq: @ 0x02009954
 	mrs r1, apsr
 	bic r2, r1, #0xc0
 	orr r2, r2, r0
@@ -2161,7 +2161,7 @@ func_020099B8: @ 0x020099B8
 	bne .L_020099D4
 	bl OS_Terminate
 .L_020099D4:
-	bl func_020065BC
+	bl OS_GetLockID
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	bl func_02011A4C
@@ -2287,12 +2287,12 @@ func_02009B14: @ 0x02009B14
 	strh r3, [r4, #0x18]
 	ldrb r3, [ip, #0x50]
 	strh r3, [r4, #0x4e]
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldr r0, data_02009B8C
 	add r1, r4, #0x1a
 	add r0, r0, #0x1c
 	mov r2, #0x34
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	pop {r4, lr}
 	bx lr
 	.global data_02009B8C
@@ -2600,7 +2600,7 @@ func_02009EEC: @ 0x02009EEC
 	blx r8
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02009F1C:
-	bl func_0200A048
+	bl MI_WaitDma
 	cmp r8, #0
 	beq .L_02009F74
 	ldr r2, [sp, #0x1c]
@@ -2659,7 +2659,7 @@ func_02009FB0: @ 0x02009FB0
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02009FF0:
 	mov r0, r8
-	bl func_0200A048
+	bl MI_WaitDma
 	cmp r4, #0
 	beq .L_0200A02C
 	ldr r2, [sp, #0x1c]
@@ -2682,8 +2682,8 @@ func_02009FB0: @ 0x02009FB0
 	bl func_01FF84E4
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0200A048
-func_0200A048: @ 0x0200A048
+	arm_func_start MI_WaitDma
+MI_WaitDma: @ 0x0200A048
 	push {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -2856,7 +2856,7 @@ func_0200A204: @ 0x0200A204
 	str lr, [ip, #0x14]
 	bl func_0200A1B0
 	mov r0, r4
-	bl func_0200A048
+	bl MI_WaitDma
 	bl OS_DisableInterrupts
 	ldr r1, data_0200A2F4
 	mov r4, r0
@@ -3013,7 +3013,7 @@ func_0200A408: @ 0x0200A408
 	mov r3, #0
 	bl func_0200A1B0
 	mov r0, r6
-	bl func_0200A048
+	bl MI_WaitDma
 	mov r0, r6
 	ldr r1, data_0200A4B8
 	mov r2, #0
@@ -3031,13 +3031,13 @@ data_0200A4B4: @ 0x0200A4B4
 	.word 0x020CE81C
 	.global data_0200A4B8
 data_0200A4B8: @ 0x0200A4B8
-	.word func_0200A4C0
+	.word MIi_FIFOCallback
 	.global data_0200A4BC
 data_0200A4BC: @ 0x0200A4BC
 	.word 0x04000400
 
-	arm_func_start func_0200A4C0
-func_0200A4C0: @ 0x0200A4C0
+	arm_func_start MIi_FIFOCallback
+MIi_FIFOCallback: @ 0x0200A4C0
 	push {r3, lr}
 	ldr r0, data_0200A4E8
 	mov r1, #0
@@ -3052,8 +3052,8 @@ func_0200A4C0: @ 0x0200A4C0
 data_0200A4E8: @ 0x0200A4E8
 	.word 0x020CE81C
 
-	arm_func_start func_0200A4EC
-func_0200A4EC: @ 0x0200A4EC
+	arm_func_start MIi_CpuClear16
+MIi_CpuClear16: @ 0x0200A4EC
 	mov r3, #0
 .L_0200A4F0:
 	cmp r3, r2
@@ -3062,8 +3062,8 @@ func_0200A4EC: @ 0x0200A4EC
 	blt .L_0200A4F0
 	bx lr
 
-	arm_func_start MemCopy16
-MemCopy16: @ 0x0200A504
+	arm_func_start MIi_CpuCopy16
+MIi_CpuCopy16: @ 0x0200A504
 	mov ip, #0
 .L_0200A508:
 	cmp ip, r2
@@ -3102,8 +3102,8 @@ func_0200A54C: @ 0x0200A54C
 	blt .L_0200A550
 	bx lr
 
-	arm_func_start MemFill32Fast
-MemFill32Fast: @ 0x0200A564
+	arm_func_start MIi_CpuClearFast
+MIi_CpuClearFast: @ 0x0200A564
 	push {r4, r5, r6, r7, r8, sb}
 	add sb, r1, r2
 	lsr ip, r2, #5
@@ -3126,8 +3126,8 @@ MemFill32Fast: @ 0x0200A564
 	pop {r4, r5, r6, r7, r8, sb}
 	bx lr
 
-	arm_func_start func_0200A5B0
-func_0200A5B0: @ 0x0200A5B0
+	arm_func_start MIi_CpuCopyFast
+MIi_CpuCopyFast: @ 0x0200A5B0
 	push {r4, r5, r6, r7, r8, sb, sl}
 	add sl, r1, r2
 	lsr ip, r2, #5
@@ -3145,8 +3145,8 @@ func_0200A5B0: @ 0x0200A5B0
 	pop {r4, r5, r6, r7, r8, sb, sl}
 	bx lr
 
-	arm_func_start func_0200A5E8
-func_0200A5E8: @ 0x0200A5E8
+	arm_func_start MI_Copy16B
+MI_Copy16B: @ 0x0200A5E8
 	ldm r0!, {r2, r3, ip}
 	stm r1!, {r2, r3, ip}
 	ldm r0!, {r2, r3, ip}
@@ -3155,8 +3155,8 @@ func_0200A5E8: @ 0x0200A5E8
 	stm r1!, {r2, r3}
 	bx lr
 
-	arm_func_start MemCopy36
-MemCopy36: @ 0x0200A604
+	arm_func_start MI_Copy36B
+MI_Copy36B: @ 0x0200A604
 	ldm r0!, {r2, r3, ip}
 	stm r1!, {r2, r3, ip}
 	ldm r0!, {r2, r3, ip}
@@ -3165,8 +3165,8 @@ MemCopy36: @ 0x0200A604
 	stm r1!, {r2, r3, ip}
 	bx lr
 
-	arm_func_start func_0200A620
-func_0200A620: @ 0x0200A620
+	arm_func_start MI_Copy48B
+MI_Copy48B: @ 0x0200A620
 	ldm r0!, {r2, r3, ip}
 	stm r1!, {r2, r3, ip}
 	ldm r0!, {r2, r3, ip}
@@ -3177,8 +3177,8 @@ func_0200A620: @ 0x0200A620
 	stm r1!, {r2, r3, ip}
 	bx lr
 
-	arm_func_start func_0200A644
-func_0200A644: @ 0x0200A644
+	arm_func_start MI_Copy64B
+MI_Copy64B: @ 0x0200A644
 	ldm r0!, {r2, r3, ip}
 	stm r1!, {r2, r3, ip}
 	ldm r0!, {r2, r3, ip}
@@ -3341,8 +3341,8 @@ func_0200A844: @ 0x0200A844
 	swp r0, r0, [r1]
 	bx lr
 
-	arm_func_start func_0200A84C
-func_0200A84C: @ 0x0200A84C
+	arm_func_start MI_UncompressLZ8
+MI_UncompressLZ8: @ 0x0200A84C
 	push {r4, r5, r6, lr}
 	ldr r5, [r0], #4
 	lsr r2, r5, #8
@@ -4559,7 +4559,7 @@ func_0200B67C: @ 0x0200B67C
 	mov r1, #0x3c
 	str r0, [r2, #0x18]
 	ldr r0, [r3, #0x18]
-	bl func_02008798
+	bl DC_StoreRange
 	b .L_0200B70C
 .L_0200B6DC:
 	cmp r0, #0
@@ -4575,7 +4575,7 @@ func_0200B67C: @ 0x0200B67C
 	ldr r2, [r1, #0x1c]
 	mov r1, #8
 	str r2, [r0, #4]
-	bl func_02008798
+	bl DC_StoreRange
 .L_0200B70C:
 	add r0, r6, #0x18
 	ldr r1, [r4, #0x18]
@@ -4587,10 +4587,10 @@ func_0200B67C: @ 0x0200B67C
 	bl func_0200ADB0
 	mov r0, r6
 	mov r1, #0x3c
-	bl func_02008798
+	bl DC_StoreRange
 	mov r0, r4
 	mov r1, #0x3c
-	bl func_02008798
+	bl DC_StoreRange
 	pop {r4, r5, r6, pc}
 
 	arm_func_start func_0200B748
@@ -4613,7 +4613,7 @@ func_0200B748: @ 0x0200B748
 	ldr r2, [r1, #0x1c]
 	mov r1, r4
 	str r2, [r0, #0x18]
-	bl func_02008798
+	bl DC_StoreRange
 	b .L_0200B7C8
 .L_0200B794:
 	cmp r3, #0
@@ -4630,7 +4630,7 @@ func_0200B748: @ 0x0200B748
 	mov r0, r3
 	mov r1, r8
 	str r2, [r3, #4]
-	bl func_02008798
+	bl DC_StoreRange
 .L_0200B7C8:
 	add r6, r6, #1
 	cmp r6, #4
@@ -4654,7 +4654,7 @@ func_0200B7E0: @ 0x0200B7E0
 	mov r1, r4
 	str r5, [r0]
 	str r5, [r0, #4]
-	bl func_02008798
+	bl DC_StoreRange
 	mov r0, r6
 	cmp r6, #0
 	bne .L_0200B800
@@ -4819,7 +4819,7 @@ func_0200BA00: @ 0x0200BA00
 	add r0, r0, r5, lsl #2
 	mov r1, #4
 	str r4, [r2, #0x3c]
-	bl func_02008798
+	bl DC_StoreRange
 	bl func_0200ADB0
 	pop {r4, r5, r6, pc}
 
@@ -7326,7 +7326,7 @@ func_0200DAF0: @ 0x0200DAF0
 	sub sp, sp, #0x10
 	ldr r1, data_0200DC10
 	str r0, [r1, #4]
-	bl func_020065BC
+	bl OS_GetLockID
 	ldr r1, data_0200DC10
 	mov r2, #0
 	str r0, [r1]
@@ -7478,7 +7478,7 @@ func_0200DCA4: @ 0x0200DCA4
 	add r6, r5, r1
 	mov r0, r4
 	mov r1, r6
-	bl func_020087F0
+	bl IC_InvalidateRange
 	mov r0, r4
 	mov r1, r6
 	bl DC_InvalidateRange
@@ -7774,7 +7774,7 @@ func_0200E020: @ 0x0200E020
 	beq .L_0200E0CC
 	ldr r0, [r5, #4]
 	add r0, r0, r4
-	bl func_02000950
+	bl MIi_UncompressBackward
 .L_0200E0CC:
 	ldmib r5, {r0, r1}
 	bl DC_FlushRange
@@ -8461,7 +8461,7 @@ func_0200E9A4: @ 0x0200E9A4
 	mov r1, sl
 	mov r2, r4
 	str r5, [sl, #0x38]
-	bl func_0200F018
+	bl DGTi_hash2_arm4_small
 	str sb, [sl, #0x18]
 	add r7, r7, #1
 	str r8, [sl, #0x38]
@@ -8765,7 +8765,7 @@ data_0200EE00: @ 0x0200EE00
 	.word 0x020B9C10
 	.global data_0200EE04
 data_0200EE04: @ 0x0200EE04
-	.word func_0200F018
+	.word DGTi_hash2_arm4_small
 
 	arm_func_start func_0200EE08
 func_0200EE08: @ 0x0200EE08
@@ -8921,8 +8921,8 @@ data_0200F010: @ 0x0200F010
 data_0200F014: @ 0x0200F014
 	.word 0xCA62C1D6
 
-	arm_func_start func_0200F018
-func_0200F018: @ 0x0200F018
+	arm_func_start DGTi_hash2_arm4_small
+DGTi_hash2_arm4_small: @ 0x0200F018
 	push {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	ldm r0, {r3, sb, sl, fp, ip}
 	sub sp, sp, #0x84
@@ -9090,8 +9090,8 @@ func_0200F018: @ 0x0200F018
 	add sp, sp, #0x84
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, ip, pc}
 
-	arm_func_start func_0200F298
-func_0200F298: @ 0x0200F298
+	arm_func_start CP_SaveContext
+CP_SaveContext: @ 0x0200F298
 	ldr r1, data_0200F2D4
 	stmdb sp!, {r4}
 	ldm r1, {r2, r3, r4, ip}
@@ -9111,8 +9111,8 @@ func_0200F298: @ 0x0200F298
 data_0200F2D4: @ 0x0200F2D4
 	.word 0x04000290
 
-	arm_func_start func_0200F2D8
-func_0200F2D8: @ 0x0200F2D8
+	arm_func_start CPi_RestoreContext
+CPi_RestoreContext: @ 0x0200F2D8
 	stmdb sp!, {r4}
 	ldr r1, data_0200F310
 	ldm r0, {r2, r3, r4, ip}

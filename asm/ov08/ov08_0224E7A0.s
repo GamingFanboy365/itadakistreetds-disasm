@@ -271,7 +271,7 @@ ov08_func_0224EB04: @ 0x0224EB04
 	lsl r2, r1, #1
 	ldrsh r1, [r3, ip]
 	ldrsh r2, [r3, r2]
-	blx func_02000F88
+	blx MTX_RotY33_
 	add r2, sp, #0
 	mov r0, r4
 	add r1, r4, #0xdc

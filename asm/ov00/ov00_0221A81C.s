@@ -3021,7 +3021,7 @@ ov00_func_0221C934: @ 0x0221C934
 	ldr r0, [r0, #0x8c]
 	mla r0, r3, r0, r1
 	sub r0, r0, #1
-	bl func_0202D734
+	bl _s32_div_f
 	cmp r4, r0
 	movgt r4, r0
 .L_0221D06C:
@@ -4401,7 +4401,7 @@ ov00_func_0221DFAC: @ 0x0221DFAC
 	mov r7, r0
 	lsl r0, sl, #8
 	mov r1, sb
-	bl func_0202D734
+	bl _s32_div_f
 	cmp r0, r7
 	bgt .L_0221E0F4
 	mul r0, r7, sb
@@ -4650,7 +4650,7 @@ ov00_func_0221E394: @ 0x0221E394
 	beq .L_0221E44C
 	ldr r0, [sp, #0x7c]
 	mov r1, sb
-	bl func_0202D734
+	bl _s32_div_f
 	str r0, [r6, r7, lsl #2]
 .L_0221E44C:
 	ldr r1, [r5, #0x60]
@@ -5099,7 +5099,7 @@ ov00_func_0221E394: @ 0x0221E394
 	ldr r0, [r0, #0x19c]
 	sub r0, r0, r6
 	sub r0, r0, r8
-	bl func_0202D734
+	bl _s32_div_f
 	cmp r0, #0
 	ldr r1, [fp, r7, lsl #3]
 	movlt r0, r8
@@ -5415,7 +5415,7 @@ ov00_func_0221E394: @ 0x0221E394
 	str r0, [sp, #0x90]
 	ldr r1, [sp, #0x40]
 	mov r0, sl
-	bl func_0202D734
+	bl _s32_div_f
 	add r2, fp, r7, lsl #3
 	ldrsh r2, [r2, #6]
 	ldr r1, [r6, r8, lsl #3]

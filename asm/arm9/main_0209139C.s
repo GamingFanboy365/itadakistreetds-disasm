@@ -1970,7 +1970,7 @@ func_020922A8: @ 0x020922A8
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, [r4, #4]
 	cmp r1, #0
 	cmpeq r0, r2
@@ -3165,7 +3165,7 @@ func_02093D14: @ 0x02093D14
 	add r1, r0, #0xa4
 	mov r0, #0
 	mov r2, #0x40
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	bl func_0208E3A8
 	add r1, r0, #0xf4
 	mov r0, #0
@@ -3185,7 +3185,7 @@ func_02093D14: @ 0x02093D14
 	add r1, r0, #0x290
 	mov r0, #0
 	mov r2, #0x40
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	bl func_0208E3A8
 	add r0, r0, #0x2d0
 	mov r1, #0
@@ -4543,7 +4543,7 @@ func_02095108: @ 0x02095108
 	lsl r0, r2, #6
 	ldr r2, data_02095AF8
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	ldr r1, [r4, #0x1c8]
 	cmpeq r0, r1
@@ -4606,7 +4606,7 @@ func_02095108: @ 0x02095108
 	lsl r0, r2, #6
 	ldr r2, data_02095AF8
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, r5
 	blo .L_020958A4
@@ -4653,7 +4653,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, r5
 	bls .L_020958A4
@@ -4689,7 +4689,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B04
 	cmp r1, #0
 	cmpeq r0, r2
@@ -4723,7 +4723,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B08
 	cmp r1, #0
 	cmpeq r0, r2
@@ -4791,7 +4791,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B08
 	cmp r1, #0
 	cmpeq r0, r2
@@ -4814,7 +4814,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B0C
 	cmp r1, #0
 	cmpeq r0, r2
@@ -4851,7 +4851,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B10
 	cmp r1, #0
 	cmpeq r0, r2
@@ -4925,7 +4925,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B10
 	cmp r1, #0
 	cmpeq r0, r2
@@ -5002,7 +5002,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B18
 	cmp r1, #0
 	cmpeq r0, r2
@@ -5076,7 +5076,7 @@ func_02095108: @ 0x02095108
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, data_02095B00
 	cmp r1, #0
 	cmpeq r0, r2
@@ -6088,7 +6088,7 @@ func_020966A4: @ 0x020966A4
 	orr r1, r1, r2, lsr #26
 	ldr r2, data_02096858
 	ldr r3, [sp]
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r1, [r6, #0x2c]
 	cmp r0, r1
 	bls .L_02096784
@@ -6769,7 +6769,7 @@ func_02096FA8: @ 0x02096FA8
 	bl func_0200BB7C
 	mov r0, r6
 	mov r1, r7
-	bl func_02008798
+	bl DC_StoreRange
 	mov r4, #0x40000
 	mov r5, #2
 .L_02096FF4:
@@ -7152,7 +7152,7 @@ func_020970BC: @ 0x020970BC
 	orr r1, r1, r2, lsr #26
 	lsl r0, r2, #6
 	ldr r2, data_020975A4
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, #0xfa0
 	bls .L_02097544
@@ -7626,7 +7626,7 @@ func_02097AA4: @ 0x02097AA4
 	add r1, r5, r4, lsl #8
 	mov r0, #0
 	mov r2, #0x100
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	add r0, r5, r4, lsl #8
 	mov r1, #0xff
 	strb r1, [r0, #0xe7]
@@ -7641,7 +7641,7 @@ func_02097AD8: @ 0x02097AD8
 	mov r1, r7
 	mov r0, #0
 	mov r2, #0x400
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 	mov r2, #0
 	mov r1, #0xff
 .L_02097AFC:
@@ -7921,7 +7921,7 @@ func_02097C58: @ 0x02097C58
 	add r1, sl, #0x300
 	mov r0, #0
 	mov r2, #0x100
-	bl func_0200A4EC
+	bl MIi_CpuClear16
 .L_02097EF8:
 	mov r4, #0
 	mov r1, r4
@@ -8059,7 +8059,7 @@ func_02098038: @ 0x02098038
 	sbcs r2, r1, r0
 	addlt sp, sp, #0x28
 	poplt {r4, r5, r6, r7, r8, sb, sl, pc}
-	bl func_02009358
+	bl OS_IsTickAvailable
 	cmp r0, #0
 	beq .L_020980D4
 	ldr r0, data_020981C8
@@ -8214,7 +8214,7 @@ func_0209826C: @ 0x0209826C
 	sbcs r2, r1, r0
 	addlt sp, sp, #0x28
 	poplt {r4, r5, r6, r7, r8, sb, sl, pc}
-	bl func_02009358
+	bl OS_IsTickAvailable
 	cmp r0, #0
 	beq .L_020982E8
 	ldr r0, data_02098440
@@ -8494,7 +8494,7 @@ func_020985DC: @ 0x020985DC
 	ldr r0, [r0]
 	ldm sp!, {pc}
 .L_020986B0:
-	bl func_0209A198
+	bl current_time
 	ldr r1, data_02098710
 	ldr r2, [r1, #0x50]
 	add r2, r2, #0x7d0
@@ -8677,7 +8677,7 @@ func_020988CC: @ 0x020988CC
 	ldr r1, data_02098918
 	mov r3, #0
 	bl func_02099B10
-	bl func_0209A198
+	bl current_time
 	ldr r1, data_02098914
 	str r0, [r1, #0x50]
 	add sp, sp, #0xc
@@ -8729,8 +8729,8 @@ func_0209891C: @ 0x0209891C
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_020989A0
-func_020989A0: @ 0x020989A0
+	arm_func_start mybsearch
+mybsearch: @ 0x020989A0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr r7, [sp, #0x2c]
@@ -8761,8 +8761,8 @@ func_020989A0: @ 0x020989A0
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_02098A0C
-func_02098A0C: @ 0x02098A0C
+	arm_func_start mylsearch
+mylsearch: @ 0x02098A0C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r8, r2
 	mov sl, r0
@@ -8788,26 +8788,26 @@ func_02098A0C: @ 0x02098A0C
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_02098A64
-func_02098A64: @ 0x02098A64
+	arm_func_start ArrayClear
+ArrayClear: @ 0x02098A64
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02098FA8
+	bl ArrayLength
 	subs r4, r0, #1
 	addmi sp, sp, #4
 	popmi {r4, r5, pc}
 .L_02098A80:
 	mov r0, r5
 	mov r1, r4
-	bl func_02098CC0
+	bl ArrayDeleteAt
 	subs r4, r4, #1
 	bpl .L_02098A80
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02098A9C
-func_02098A9C: @ 0x02098A9C
+	arm_func_start ArrayMapBackwards2
+ArrayMapBackwards2: @ 0x02098A9C
 	push {r4, r5, r6, r7, r8, lr}
 	movs r7, r1
 	mov r8, r0
@@ -8825,7 +8825,7 @@ func_02098A9C: @ 0x02098A9C
 .L_02098AD0:
 	mov r0, r8
 	mov r1, r5
-	bl func_02098F38
+	bl ArrayNth
 	mov r1, r6
 	mov r4, r0
 	blx r7
@@ -8847,8 +8847,8 @@ data_02098B08: @ 0x02098B08
 data_02098B0C: @ 0x02098B0C
 	.word 0x00000121
 
-	arm_func_start func_02098B10
-func_02098B10: @ 0x02098B10
+	arm_func_start ArrayMapBackwards
+ArrayMapBackwards: @ 0x02098B10
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r6, r1
@@ -8868,7 +8868,7 @@ func_02098B10: @ 0x02098B10
 .L_02098B4C:
 	mov r0, r7
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	mov r1, r5
 	blx r6
 	subs r4, r4, #1
@@ -8882,8 +8882,8 @@ data_02098B70: @ 0x02098B70
 data_02098B74: @ 0x02098B74
 	.word 0x020C336C
 
-	arm_func_start func_02098B78
-func_02098B78: @ 0x02098B78
+	arm_func_start ArraySearch
+ArraySearch: @ 0x02098B78
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov ip, #1
@@ -8905,7 +8905,7 @@ func_02098B78: @ 0x02098B78
 	cmp r1, #0
 	beq .L_02098BEC
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	add r1, sp, #8
 	str r5, [sp]
 	str r1, [sp, #4]
@@ -8913,17 +8913,17 @@ func_02098B78: @ 0x02098B78
 	ldr r3, [r7, #8]
 	mov r0, r6
 	sub r2, r8, r4
-	bl func_020989A0
+	bl mybsearch
 	b .L_02098C0C
 .L_02098BEC:
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	str r5, [sp]
 	mov r1, r0
 	ldr r3, [r7, #8]
 	mov r0, r6
 	sub r2, r8, r4
-	bl func_02098A0C
+	bl mylsearch
 .L_02098C0C:
 	cmp r0, #0
 	beq .L_02098C38
@@ -8933,7 +8933,7 @@ func_02098B78: @ 0x02098B78
 	ldr r2, [r7, #0x14]
 	ldr r1, [r7, #8]
 	sub r0, r0, r2
-	bl func_0202D734
+	bl _s32_div_f
 	add sp, sp, #0x10
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02098C38:
@@ -8941,8 +8941,8 @@ func_02098B78: @ 0x02098B78
 	add sp, sp, #0x10
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02098C44
-func_02098C44: @ 0x02098C44
+	arm_func_start ArraySort
+ArraySort: @ 0x02098C44
 	ldr ip, data_02098C60
 	mov r2, r0
 	mov r3, r1
@@ -8954,8 +8954,8 @@ func_02098C44: @ 0x02098C44
 data_02098C60: @ 0x02098C60
 	.word func_0202357C
 
-	arm_func_start func_02098C64
-func_02098C64: @ 0x02098C64
+	arm_func_start ArrayReplaceAt
+ArrayReplaceAt: @ 0x02098C64
 	push {r4, r5, r6, lr}
 	movs r4, r2
 	mov r6, r0
@@ -8973,11 +8973,11 @@ func_02098C64: @ 0x02098C64
 .L_02098C98:
 	mov r0, r6
 	mov r1, r4
-	bl func_0209917C
+	bl FreeElement
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_020990F4
+	bl SetElement
 	pop {r4, r5, r6, pc}
 	.global data_02098CB8
 data_02098CB8: @ 0x02098CB8
@@ -8986,8 +8986,8 @@ data_02098CB8: @ 0x02098CB8
 data_02098CBC: @ 0x02098CBC
 	.word 0x020C336C
 
-	arm_func_start func_02098CC0
-func_02098CC0: @ 0x02098CC0
+	arm_func_start ArrayDeleteAt
+ArrayDeleteAt: @ 0x02098CC0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r4, r1
@@ -9005,10 +9005,10 @@ func_02098CC0: @ 0x02098CC0
 .L_02098CF4:
 	mov r0, r5
 	mov r1, r4
-	bl func_0209917C
+	bl FreeElement
 	mov r0, r5
 	mov r1, r4
-	bl func_02098D1C
+	bl ArrayRemoveAt
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global data_02098D14
@@ -9018,8 +9018,8 @@ data_02098D14: @ 0x02098D14
 data_02098D18: @ 0x02098D18
 	.word 0x020C336C
 
-	arm_func_start func_02098D1C
-func_02098D1C: @ 0x02098D1C
+	arm_func_start ArrayRemoveAt
+ArrayRemoveAt: @ 0x02098D1C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r7, r1
@@ -9041,11 +9041,11 @@ func_02098D1C: @ 0x02098D1C
 	bge .L_02098D94
 	mov r0, r4
 	mov r1, r7
-	bl func_02098F38
+	bl ArrayNth
 	mov r5, r0
 	mov r0, r4
 	add r1, r7, #1
-	bl func_02098F38
+	bl ArrayNth
 	mov r1, r0
 	ldr r3, [r4, #8]
 	sub r0, r6, r7
@@ -9065,8 +9065,8 @@ data_02098DA8: @ 0x02098DA8
 data_02098DAC: @ 0x02098DAC
 	.word 0x020C336C
 
-	arm_func_start func_02098DB0
-func_02098DB0: @ 0x02098DB0
+	arm_func_start ArrayInsertSorted
+ArrayInsertSorted: @ 0x02098DB0
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	movs r4, r2
@@ -9086,15 +9086,15 @@ func_02098DB0: @ 0x02098DB0
 	ldr r2, [r6]
 	ldr r3, [r6, #8]
 	mov r0, r5
-	bl func_020989A0
+	bl mybsearch
 	ldr r2, [r6, #0x14]
 	ldr r1, [r6, #8]
 	sub r0, r0, r2
-	bl func_0202D734
+	bl _s32_div_f
 	mov r2, r0
 	mov r0, r6
 	mov r1, r5
-	bl func_02098E2C
+	bl ArrayInsertAt
 	add sp, sp, #0x10
 	pop {r4, r5, r6, pc}
 	.global data_02098E24
@@ -9104,8 +9104,8 @@ data_02098E24: @ 0x02098E24
 data_02098E28: @ 0x02098E28
 	.word 0x020C336C
 
-	arm_func_start func_02098E2C
-func_02098E2C: @ 0x02098E2C
+	arm_func_start ArrayInsertAt
+ArrayInsertAt: @ 0x02098E2C
 	push {r4, r5, r6, r7, r8, lr}
 	movs r4, r2
 	mov r6, r0
@@ -9126,7 +9126,7 @@ func_02098E2C: @ 0x02098E2C
 	cmp r1, r0
 	bne .L_02098E78
 	mov r0, r6
-	bl func_02099120
+	bl ArrayGrow
 .L_02098E78:
 	ldr r0, [r6]
 	add r0, r0, #1
@@ -9137,11 +9137,11 @@ func_02098E2C: @ 0x02098E2C
 	bge .L_02098EC8
 	mov r0, r6
 	add r1, r4, #1
-	bl func_02098F38
+	bl ArrayNth
 	mov r7, r0
 	mov r0, r6
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	mov r1, r0
 	ldr r3, [r6, #8]
 	sub r0, r8, r4
@@ -9152,7 +9152,7 @@ func_02098E2C: @ 0x02098E2C
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_020990F4
+	bl SetElement
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_02098EDC
 data_02098EDC: @ 0x02098EDC
@@ -9161,8 +9161,8 @@ data_02098EDC: @ 0x02098EDC
 data_02098EE0: @ 0x02098EE0
 	.word 0x020C336C
 
-	arm_func_start func_02098EE4
-func_02098EE4: @ 0x02098EE4
+	arm_func_start ArrayAppend
+ArrayAppend: @ 0x02098EE4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r5, r0
@@ -9180,7 +9180,7 @@ func_02098EE4: @ 0x02098EE4
 	ldr r2, [r5]
 	mov r0, r5
 	mov r1, r4
-	bl func_02098E2C
+	bl ArrayInsertAt
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global data_02098F30
@@ -9190,8 +9190,8 @@ data_02098F30: @ 0x02098F30
 data_02098F34: @ 0x02098F34
 	.word 0x020C336C
 
-	arm_func_start func_02098F38
-func_02098F38: @ 0x02098F38
+	arm_func_start ArrayNth
+ArrayNth: @ 0x02098F38
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r4, r1
@@ -9229,13 +9229,13 @@ data_02098FA0: @ 0x02098FA0
 data_02098FA4: @ 0x02098FA4
 	.word 0x020C336C
 
-	arm_func_start func_02098FA8
-func_02098FA8: @ 0x02098FA8
+	arm_func_start ArrayLength
+ArrayLength: @ 0x02098FA8
 	ldr r0, [r0]
 	bx lr
 
-	arm_func_start func_02098FB0
-func_02098FB0: @ 0x02098FB0
+	arm_func_start ArrayFree
+ArrayFree: @ 0x02098FB0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r5, r0
@@ -9253,7 +9253,7 @@ func_02098FB0: @ 0x02098FB0
 .L_02098FE4:
 	mov r0, r5
 	mov r1, r4
-	bl func_0209917C
+	bl FreeElement
 	ldr r0, [r5]
 	add r4, r4, #1
 	cmp r4, r0
@@ -9272,8 +9272,8 @@ data_02099018: @ 0x02099018
 data_0209901C: @ 0x0209901C
 	.word 0x020C336C
 
-	arm_func_start func_02099020
-func_02099020: @ 0x02099020
+	arm_func_start ArrayNew
+ArrayNew: @ 0x02099020
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -9340,22 +9340,22 @@ data_020990EC: @ 0x020990EC
 data_020990F0: @ 0x020990F0
 	.word 0x020C33D8
 
-	arm_func_start func_020990F4
-func_020990F4: @ 0x020990F4
+	arm_func_start SetElement
+SetElement: @ 0x020990F4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r1
 	mov r5, r0
 	mov r1, r2
-	bl func_02098F38
+	bl ArrayNth
 	ldr r2, [r5, #8]
 	mov r1, r4
 	bl func_0202112C
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02099120
-func_02099120: @ 0x02099120
+	arm_func_start ArrayGrow
+ArrayGrow: @ 0x02099120
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #4]
@@ -9384,20 +9384,20 @@ data_02099174: @ 0x02099174
 data_02099178: @ 0x02099178
 	.word 0x020C336C
 
-	arm_func_start func_0209917C
-func_0209917C: @ 0x0209917C
+	arm_func_start FreeElement
+FreeElement: @ 0x0209917C
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x10]
 	cmp r2, #0
 	popeq {r4, pc}
-	bl func_02098F38
+	bl ArrayNth
 	ldr r1, [r4, #0x10]
 	blx r1
 	pop {r4, pc}
 
-	arm_func_start func_020991A0
-func_020991A0: @ 0x020991A0
+	arm_func_start TableMapSafe2
+TableMapSafe2: @ 0x020991A0
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r6, r1
@@ -9419,7 +9419,7 @@ func_020991A0: @ 0x020991A0
 	mov r1, r6
 	ldr r0, [r0, r4, lsl #2]
 	mov r2, r5
-	bl func_02098A9C
+	bl ArrayMapBackwards2
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r4, r5, r6, r7, pc}
@@ -9438,8 +9438,8 @@ data_02099218: @ 0x02099218
 data_0209921C: @ 0x0209921C
 	.word 0x020C33E8
 
-	arm_func_start func_02099220
-func_02099220: @ 0x02099220
+	arm_func_start TableMapSafe
+TableMapSafe: @ 0x02099220
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	movs r6, r1
@@ -9462,7 +9462,7 @@ func_02099220: @ 0x02099220
 	mov r1, r6
 	ldr r0, [r0, r4, lsl #2]
 	mov r2, r5
-	bl func_02098B10
+	bl ArrayMapBackwards
 	ldr r0, [r7, #4]
 	add r4, r4, #1
 	cmp r4, r0
@@ -9476,8 +9476,8 @@ data_0209928C: @ 0x0209928C
 data_02099290: @ 0x02099290
 	.word 0x020C33E8
 
-	arm_func_start func_02099294
-func_02099294: @ 0x02099294
+	arm_func_start TableLookup
+TableLookup: @ 0x02099294
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	movs r6, r0
@@ -9504,7 +9504,7 @@ func_02099294: @ 0x02099294
 	ldr r0, [r1, r4, lsl #2]
 	ldr r2, [r6, #0x10]
 	mov r1, r5
-	bl func_02098B78
+	bl ArraySearch
 	mov r1, r0
 	mvn r0, #0
 	cmp r1, r0
@@ -9513,7 +9513,7 @@ func_02099294: @ 0x02099294
 	popeq {r4, r5, r6, pc}
 	ldr r0, [r6]
 	ldr r0, [r0, r4, lsl #2]
-	bl func_02098F38
+	bl ArrayNth
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 	.global data_02099328
@@ -9523,8 +9523,8 @@ data_02099328: @ 0x02099328
 data_0209932C: @ 0x0209932C
 	.word 0x020C33E8
 
-	arm_func_start func_02099330
-func_02099330: @ 0x02099330
+	arm_func_start TableRemove
+TableRemove: @ 0x02099330
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	movs r6, r0
@@ -9551,7 +9551,7 @@ func_02099330: @ 0x02099330
 	ldr r0, [r1, r4, lsl #2]
 	ldr r2, [r6, #0x10]
 	mov r1, r5
-	bl func_02098B78
+	bl ArraySearch
 	mov r1, r0
 	mvn r0, #0
 	cmp r1, r0
@@ -9560,7 +9560,7 @@ func_02099330: @ 0x02099330
 	popeq {r4, r5, r6, pc}
 	ldr r0, [r6]
 	ldr r0, [r0, r4, lsl #2]
-	bl func_02098CC0
+	bl ArrayDeleteAt
 	mov r0, #1
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}

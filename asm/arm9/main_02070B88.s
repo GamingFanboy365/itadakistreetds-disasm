@@ -710,7 +710,7 @@ func_020711A4: @ 0x020711A4
 	beq .L_0207147C
 	add r0, sp, #0x14
 	bl func_02026220
-	bl func_0202BAF4
+	bl _d2f
 	str r0, [sp, #0x158]
 .L_0207147C:
 	ldr r1, data_02071970
@@ -724,7 +724,7 @@ func_020711A4: @ 0x020711A4
 	beq .L_020714B0
 	add r0, sp, #0x14
 	bl func_02026220
-	bl func_0202BAF4
+	bl _d2f
 	str r0, [sp, #0x15c]
 .L_020714B0:
 	ldr r1, data_02071974
@@ -2038,7 +2038,7 @@ func_0207246C: @ 0x0207246C
 	addne sp, sp, #0x24
 	popne {r4, r5, r6, r7, pc}
 	mov r0, #0
-	bl func_02099A04
+	bl GS_TimeFromTick
 	add r0, r0, #0x12c
 	str r0, [r6, #0x10]
 	mov r0, #0
@@ -2192,9 +2192,9 @@ func_020725D4: @ 0x020725D4
 	popne {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r7, #0x38]
 	add r1, sp, #0
-	bl func_02098EE4
+	bl ArrayAppend
 	mov r0, #0
-	bl func_02099A04
+	bl GS_TimeFromTick
 	add r0, r0, #0x12c
 	str r0, [r7, #0x10]
 	mov r0, #0
@@ -2390,7 +2390,7 @@ func_0207295C: @ 0x0207295C
 	str r0, [r4, #8]
 	mov r0, #0
 	str r7, [r4, #0xc]
-	bl func_02099A04
+	bl GS_TimeFromTick
 	add r0, r0, #0x12c
 	str r0, [r4, #0x10]
 	ldr r3, [r5, #0x434]
@@ -2398,7 +2398,7 @@ func_0207295C: @ 0x0207295C
 	mov r0, #0x18
 	mov r1, #0
 	str r3, [r4, #0x3c]
-	bl func_02099020
+	bl ArrayNew
 	str r0, [r4, #0x38]
 	mov r0, r4
 	str r4, [r5, #0x434]
@@ -2493,7 +2493,7 @@ func_02072A44: @ 0x02072A44
 	cmp r0, #0
 	bne .L_02072B18
 	mov r0, r5
-	bl func_02099A04
+	bl GS_TimeFromTick
 	ldr r1, [r6, #0x10]
 	cmp r0, r1
 	ble .L_02072B24
@@ -2586,14 +2586,14 @@ func_02072BB4: @ 0x02072BB4
 	str r0, [r1, #0x3c]
 .L_02072C40:
 	ldr r0, [r4, #0x38]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	beq .L_02072CA0
 	mov r6, #0
 .L_02072C54:
 	ldr r0, [r4, #0x38]
 	mov r1, r6
-	bl func_02098F38
+	bl ArrayNth
 	ldr r2, [r0, #0x10]
 	cmp r2, #0x64
 	bge .L_02072C84
@@ -2606,9 +2606,9 @@ func_02072BB4: @ 0x02072BB4
 .L_02072C84:
 	ldr r0, [r4, #0x38]
 	mov r1, r6
-	bl func_02098CC0
+	bl ArrayDeleteAt
 	ldr r0, [r4, #0x38]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	bne .L_02072C54
 .L_02072CA0:
@@ -2655,7 +2655,7 @@ func_02072CC8: @ 0x02072CC8
 	ldr r0, [r4, #0x38]
 	cmp r0, #0
 	beq .L_02072D1C
-	bl func_02098FB0
+	bl ArrayFree
 	mov r0, #0
 	str r0, [r4, #0x38]
 .L_02072D1C:
@@ -2781,7 +2781,7 @@ func_02072DCC: @ 0x02072DCC
 	cmp r0, #0
 	ble .L_02072EC4
 	mov r0, #0
-	bl func_02099A04
+	bl GS_TimeFromTick
 	add r0, r0, #0x12c
 	str r0, [r6, #0x10]
 .L_02072EC4:
@@ -2854,7 +2854,7 @@ func_02072DCC: @ 0x02072DCC
 	bl func_0209A144
 	str r0, [r4, #8]
 	mov r0, #0
-	bl func_02099A04
+	bl GS_TimeFromTick
 	str r0, [r4, #4]
 	mov r0, #0
 	str r0, [sp]
@@ -2921,7 +2921,7 @@ func_02073054: @ 0x02073054
 	movne r0, #0
 	popne {r4, r5, r6, r7, r8, sb, pc}
 	ldr r0, [r8, #0x38]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	beq .L_02073114
 	ldr r5, data_02073120
@@ -2930,7 +2930,7 @@ func_02073054: @ 0x02073054
 .L_02073094:
 	ldr r0, [r8, #0x38]
 	mov r1, r7
-	bl func_02098F38
+	bl ArrayNth
 	mov r6, r0
 	str r7, [sp]
 	str r5, [sp, #4]
@@ -2957,9 +2957,9 @@ func_02073054: @ 0x02073054
 	bne .L_02073114
 	ldr r0, [r8, #0x38]
 	mov r1, r7
-	bl func_02098CC0
+	bl ArrayDeleteAt
 	ldr r0, [r8, #0x38]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	bne .L_02073094
 .L_02073114:
@@ -3480,7 +3480,7 @@ func_02073774: @ 0x02073774
 	ldr r0, [r3, #0x428]
 	ldr r1, data_020737B0
 	add r2, sp, #0
-	bl func_020991A0
+	bl TableMapSafe2
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -3563,7 +3563,7 @@ func_02073888: @ 0x02073888
 	bx ip
 	.global data_02073898
 data_02073898: @ 0x02073898
-	.word func_02099330
+	.word TableRemove
 
 	arm_func_start func_0207389C
 func_0207389C: @ 0x0207389C
@@ -3577,7 +3577,7 @@ func_0207389C: @ 0x0207389C
 	popeq {r4, pc}
 	ldr r0, [r4, #0x428]
 	ldr r1, [sp]
-	bl func_02099330
+	bl TableRemove
 	add sp, sp, #8
 	pop {r4, pc}
 
@@ -3590,7 +3590,7 @@ func_020738D0: @ 0x020738D0
 	str r1, [sp]
 	ldr r0, [r0, #0x428]
 	add r1, sp, #0
-	bl func_02099294
+	bl TableLookup
 	cmp r4, #0
 	strne r0, [r4]
 	cmp r0, #0
@@ -3644,7 +3644,7 @@ func_0207390C: @ 0x0207390C
 	str r0, [sp, #0x1c]
 	str r0, [sp, #0x18]
 	ldr r0, [r6]
-	bl func_020993D0
+	bl TableEnter
 	ldr r0, [r6, #4]
 	add r2, sp, #0
 	add r3, r0, #1
@@ -3787,7 +3787,7 @@ func_02073B58: @ 0x02073B58
 	ldr r3, data_02073BB0
 	mov r0, #0x1c
 	mov r1, #4
-	bl func_020996A8
+	bl TableNew
 	str r0, [r4, #0x428]
 	ldr r0, [r4, #0x428]
 	cmp r0, #0
@@ -3852,7 +3852,7 @@ func_02073C40: @ 0x02073C40
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, [r0]
-	bl func_0202D734
+	bl _s32_div_f
 	mov r0, r1
 	add sp, sp, #4
 	ldm sp!, {pc}
@@ -7052,7 +7052,7 @@ func_02076734: @ 0x02076734
 	cmp r0, #0
 	addeq sp, sp, #0x24
 	popeq {r4, r5, r6, r7, r8, sb, pc}
-	bl func_02098FA8
+	bl ArrayLength
 	subs r4, r0, #1
 	bmi .L_020767E8
 	ldr r5, data_0207680C
@@ -7096,7 +7096,7 @@ func_02076734: @ 0x02076734
 .L_020767E8:
 	ldr r0, data_02076808
 	ldr r0, [r0]
-	bl func_02098FB0
+	bl ArrayFree
 	ldr r0, data_02076808
 	mov r1, #0
 	str r1, [r0]
@@ -7127,14 +7127,14 @@ func_02076818: @ 0x02076818
 	popmi {r4, r5, r6, r7, pc}
 	ldr r0, data_02076938
 	ldr r0, [r0]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r7, r0
 	addge sp, sp, #0x14
 	popge {r4, r5, r6, r7, pc}
 	ldr r0, data_02076938
 	mov r1, r7
 	ldr r0, [r0]
-	bl func_02098F38
+	bl ArrayNth
 	mov r3, r0
 	ldr ip, [r3, #0x18]
 	cmp ip, #0
@@ -7196,7 +7196,7 @@ func_02076818: @ 0x02076818
 	ldr r0, data_02076938
 	mov r1, r7
 	ldr r0, [r0]
-	bl func_02098CC0
+	bl ArrayDeleteAt
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 	.global data_02076938
@@ -7478,7 +7478,7 @@ func_02076C50: @ 0x02076C50
 	ldr r0, data_02076CE4
 	mov r1, r5
 	ldr r0, [r0]
-	bl func_02098F38
+	bl ArrayNth
 	cmp r4, #0
 	movgt r1, #1
 	mov r2, #0
@@ -7530,7 +7530,7 @@ func_02076CE8: @ 0x02076CE8
 	ldr r0, data_02076D94
 	mov r1, r6
 	ldr r0, [r0]
-	bl func_02098F38
+	bl ArrayNth
 	cmp r5, #0
 	movgt r1, #1
 	str r5, [r0, #8]
@@ -7567,14 +7567,14 @@ func_02076D98: @ 0x02076D98
 	mvneq r0, #0
 	popeq {r4, r5, r6, r7, r8, pc}
 	mov r4, #0
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	ble .L_02076E18
 	ldr r8, data_02076E20
 .L_02076DD0:
 	ldr r0, [r8]
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	ldr r1, [r0]
 	cmp r1, r7
 	bne .L_02076E04
@@ -7588,7 +7588,7 @@ func_02076D98: @ 0x02076D98
 .L_02076E04:
 	ldr r0, [r8]
 	add r4, r4, #1
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r4, r0
 	blt .L_02076DD0
 .L_02076E18:
@@ -7982,11 +7982,11 @@ func_0207722C: @ 0x0207722C
 	ldrb r6, [r4, sl]
 	mov r1, r8
 	add r0, sl, r6
-	bl func_0202D734
+	bl _s32_div_f
 	mul r0, sb, r7
 	mov sb, r1
 	mov r1, r8
-	bl func_0202D734
+	bl _s32_div_f
 	ldr r0, data_02077354
 	ldrsb r3, [r0, sb]
 	ldrsb r2, [r0, r1]
@@ -8041,7 +8041,7 @@ func_02077364: @ 0x02077364
 	mov r3, #0x2b
 	bl AssertionFailed
 .L_02077388:
-	bl func_0209A198
+	bl current_time
 	bl func_02023714
 	bl func_020236E0
 	ldr r1, data_0207749C
@@ -8541,7 +8541,7 @@ func_020779AC: @ 0x020779AC
 	popeq {r4, r5, r6, r7, pc}
 	ldr r0, [r7, #0x9c]
 	mov r1, r6
-	bl func_02098F38
+	bl ArrayNth
 	movs lr, r0
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -8622,7 +8622,7 @@ func_02077ABC: @ 0x02077ABC
 	popeq {r4, r5, r6, r7, pc}
 	ldr r0, [r7, #0x98]
 	mov r1, r6
-	bl func_02098F38
+	bl ArrayNth
 	movs lr, r0
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -9113,22 +9113,22 @@ func_02078134: @ 0x02078134
 	ldr r0, [r4, #0x5c]
 	cmp r0, #0
 	beq .L_0207817C
-	bl func_02098FB0
+	bl ArrayFree
 .L_0207817C:
 	ldr r0, [r4, #0x60]
 	cmp r0, #0
 	beq .L_0207818C
-	bl func_02098FB0
+	bl ArrayFree
 .L_0207818C:
 	ldr r0, [r4, #0x98]
 	cmp r0, #0
 	beq .L_0207819C
-	bl func_02098FB0
+	bl ArrayFree
 .L_0207819C:
 	ldr r0, [r4, #0x9c]
 	cmp r0, #0
 	beq .L_020781AC
-	bl func_02098FB0
+	bl ArrayFree
 .L_020781AC:
 	mov r0, r4
 	bl func_02089D80
@@ -9152,12 +9152,12 @@ func_020781B8: @ 0x020781B8
 	add r1, sp, #8
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0xc]
-	bl func_02099330
+	bl TableRemove
 	ldr r0, [sp, #8]
 	add r1, sp, #8
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0x10]
-	bl func_02098EE4
+	bl ArrayAppend
 	add sp, sp, #4
 	ldm sp!, {lr}
 	add sp, sp, #0x10
@@ -9273,7 +9273,7 @@ func_02078378: @ 0x02078378
 	mov r7, r0
 	ldr r0, [r7, #0x60]
 	mov r6, r1
-	bl func_02098FA8
+	bl ArrayLength
 	mov r4, r0
 	cmp r4, #0
 	mov r5, #0
@@ -9281,7 +9281,7 @@ func_02078378: @ 0x02078378
 .L_020783A0:
 	ldr r0, [r7, #0x60]
 	mov r1, r5
-	bl func_02098F38
+	bl ArrayNth
 	mov r1, r0
 	ldr r0, [r1, #0xc]
 	sub r0, r6, r0
@@ -9366,7 +9366,7 @@ func_02078494: @ 0x02078494
 	addeq sp, sp, #8
 	moveq r0, #0
 	popeq {r4, pc}
-	bl func_0209A198
+	bl current_time
 	str r0, [r4, #0x88]
 	mov r0, #1
 	add sp, sp, #8
@@ -9589,7 +9589,7 @@ func_02078748: @ 0x02078748
 	ldr r0, [r0, #0xc]
 	ldr r1, data_02078794
 	mov r2, #0
-	bl func_02099220
+	bl TableMapSafe
 	ldr r0, data_02078790
 	mov r1, #0
 	str r1, [r0]
@@ -9637,7 +9637,7 @@ func_020787B8: @ 0x020787B8
 	add r1, sp, #0x18
 	bl func_0207AFFC
 	ldr r0, [r5, #0x98]
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	beq .L_02078828
 	str r4, [sp]

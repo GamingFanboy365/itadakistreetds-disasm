@@ -6525,7 +6525,7 @@ func_0204D8B4: @ 0x0204D8B4
 	ldr r1, data_0204D9B0
 	add r0, sp, #8
 	lsl r2, r2, #1
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	ldrh r2, [sp, #0x1c]
 	ldr r0, data_0204D9B4
 	ldr r1, data_0204D9B8
@@ -7464,7 +7464,7 @@ func_0204E40C: @ 0x0204E40C
 	ldr r1, data_0204E4C8
 	mov r2, #0xa
 	str r4, [r3, #0x2c]
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	mov r6, #6
 	ldr r1, data_0204E4C0
 	mov r0, #0xa
@@ -9577,7 +9577,7 @@ func_0204FC10: @ 0x0204FC10
 	stm r3, {r0, r1, r2}
 	ldr r1, data_0204FCB0
 	mov r0, ip
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, data_0204FCB4
 	add r0, sp, #0xc
 	ldr r2, [r1, #0xfc]
@@ -9928,7 +9928,7 @@ func_020500DC: @ 0x020500DC
 	bl func_02000E88
 	ldr r1, data_02050144
 	add r0, sp, #0xc
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, data_02050148
 	mov r0, r4
 	ldr r2, [r1, #0xfc]
@@ -9964,7 +9964,7 @@ func_02050150: @ 0x02050150
 	ldr r1, data_020501B0
 	mov r0, r2
 	mov r4, r3
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, data_020501B4
 	mov r0, r4
 	ldr r2, [r1, #0xfc]

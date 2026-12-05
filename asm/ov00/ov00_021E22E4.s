@@ -5983,7 +5983,7 @@ ov00_func_021E6D28: @ 0x021E6D28
 	bl func_02000E88
 	ldr r1, ov00_data_021E6DB8
 	add r0, sp, #8
-	bl MemCopy36
+	bl MI_Copy36B
 	ldr r1, ov00_data_021E6DBC
 	add r0, sp, #0x2c
 	ldr r2, [r1, #0xfc]
@@ -6463,7 +6463,7 @@ ov00_func_021E7314: @ 0x021E7314
 	bl func_02002480
 	add r0, r5, #0x54
 	mov r1, r0
-	bl func_02002608
+	bl VEC_Normalize
 	ldr r1, [r5, #0x54]
 	ldr r0, [r5, #0x14]
 	smull r2, r0, r1, r0
@@ -6496,10 +6496,10 @@ ov00_func_021E7314: @ 0x021E7314
 	bl func_02002480
 	add r0, r5, #0x60
 	add r1, r5, #0x2c
-	bl func_0200277C
+	bl VEC_Distance
 	mov r4, r0
 	add r0, r5, #0x54
-	bl func_020025A8
+	bl VEC_Mag
 	ldr r2, ov00_data_021E74A0
 	cmp r0, r2
 	blt .L_021E748C
@@ -7432,17 +7432,17 @@ ov00_func_021E7C7C: @ 0x021E7C7C
 	cmp r4, #0
 	lsl r0, r4, #0xc
 	ble .L_021E8078
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E8084
 .L_021E8078:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E8084:
-	bl func_0202D02C
+	bl _ffix
 	ldr r1, [r5, #0x24]
 	mov r3, r0
 	str r1, [sp]
@@ -7605,11 +7605,11 @@ ov00_func_021E8218: @ 0x021E8218
 	mov r0, r5
 	mov r1, r4
 	mov r2, #0xa
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	add r0, r5, #0xa
 	add r1, r4, #0x40
 	mov r2, #0xa
-	bl MemCopy16
+	bl MIi_CpuCopy16
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov00_func_021E82AC

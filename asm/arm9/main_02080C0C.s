@@ -22,7 +22,7 @@ func_02080C0C: @ 0x02080C0C
 .L_02080C3C:
 	mov r0, r6
 	mov r1, r5
-	bl func_0202D734
+	bl _s32_div_f
 	ldrsb r1, [r4, r1]
 	lsr r2, r6, #0x1f
 	rsb r0, r2, r6, lsl #29
@@ -67,7 +67,7 @@ func_02080CB8: @ 0x02080CB8
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq .L_02080CE4
-	bl func_02098FB0
+	bl ArrayFree
 .L_02080CE4:
 	mov r0, #0
 	str r0, [r4, #4]
@@ -113,24 +113,24 @@ func_02080D54: @ 0x02080D54
 	addeq sp, sp, #4
 	popeq {r4, r5, pc}
 	mov r4, #0
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r0, #0
 	ble .L_02080DAC
 .L_02080D80:
 	ldr r0, [r5, #8]
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	ldr r1, [r0]
 	mov r0, r5
 	bl func_02081704
 	ldr r0, [r5, #8]
 	add r4, r4, #1
-	bl func_02098FA8
+	bl ArrayLength
 	cmp r4, r0
 	blt .L_02080D80
 .L_02080DAC:
 	ldr r0, [r5, #8]
-	bl func_02098FB0
+	bl ArrayFree
 	mov r0, #0
 	str r0, [r5, #8]
 	add sp, sp, #4
@@ -793,7 +793,7 @@ func_020815A4: @ 0x020815A4
 	bl func_0208059C
 	mov r0, #0
 	str r0, [r7, #0x5cc]
-	bl func_0209A198
+	bl current_time
 	bl func_02023714
 	bl func_0209A188
 	add sp, sp, #4
@@ -842,7 +842,7 @@ func_02081704: @ 0x02081704
 	str r1, [sp]
 	bl func_0207EE54
 	add r1, sp, #0
-	bl func_02099294
+	bl TableLookup
 	movs r4, r0
 	bne .L_0208173C
 	ldr r0, data_0208177C
@@ -864,7 +864,7 @@ func_02081704: @ 0x02081704
 	mov r0, r5
 	bl func_0207EE54
 	add r1, sp, #0
-	bl func_02099330
+	bl TableRemove
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 	.global data_0208177C
@@ -883,7 +883,7 @@ func_02081784: @ 0x02081784
 	str r4, [sp]
 	bl func_0207EE54
 	add r1, sp, #0
-	bl func_02099294
+	bl TableLookup
 	cmp r0, #0
 	ldrne r1, [r0, #4]
 	addne sp, sp, #0xc
@@ -899,7 +899,7 @@ func_02081784: @ 0x02081784
 	str r1, [sp, #4]
 	bl func_0207EE54
 	add r1, sp, #0
-	bl func_020993D0
+	bl TableEnter
 	ldr r0, [sp]
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
@@ -911,7 +911,7 @@ func_020817F0: @ 0x020817F0
 	mov r0, #4
 	mov r1, #0x64
 	mov r2, #0
-	bl func_02099020
+	bl ArrayNew
 	str r0, [r4, #4]
 	mov r0, #0
 	str r0, [r4, #0x5d0]
@@ -922,7 +922,7 @@ func_02081818: @ 0x02081818
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, [r6, #4]
-	bl func_02098FA8
+	bl ArrayLength
 	mov r4, r0
 	cmp r4, #0
 	mov r5, #0
@@ -930,7 +930,7 @@ func_02081818: @ 0x02081818
 .L_02081838:
 	ldr r0, [r6, #4]
 	mov r1, r5
-	bl func_02098F38
+	bl ArrayNth
 	ldr r1, [r0]
 	mov r0, r6
 	bl func_02081944
@@ -939,7 +939,7 @@ func_02081818: @ 0x02081818
 	blt .L_02081838
 .L_0208185C:
 	ldr r0, [r6, #4]
-	bl func_02098A64
+	bl ArrayClear
 	mov r0, r6
 	bl func_02081870
 	pop {r4, r5, r6, pc}
@@ -977,7 +977,7 @@ func_020818CC: @ 0x020818CC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, [r0, #4]
-	bl func_02098F38
+	bl ArrayNth
 	ldr r0, [r0]
 	add sp, sp, #4
 	ldm sp!, {pc}
@@ -989,7 +989,7 @@ func_020818E8: @ 0x020818E8
 	bx ip
 	.global data_020818F4
 data_020818F4: @ 0x020818F4
-	.word func_02098FA8
+	.word ArrayLength
 
 	arm_func_start func_020818F8
 func_020818F8: @ 0x020818F8
@@ -997,7 +997,7 @@ func_020818F8: @ 0x020818F8
 	mov r6, r0
 	ldr r0, [r6, #4]
 	mov r5, r1
-	bl func_02098F38
+	bl ArrayNth
 	ldr r4, [r0]
 	ldr r3, [r6, #0x494]
 	ldr ip, [r6, #0x488]
@@ -1007,7 +1007,7 @@ func_020818F8: @ 0x020818F8
 	blx ip
 	ldr r0, [r6, #4]
 	mov r1, r5
-	bl func_02098CC0
+	bl ArrayDeleteAt
 	mov r0, r6
 	mov r1, r4
 	bl func_02081944
@@ -1042,7 +1042,7 @@ func_02081984: @ 0x02081984
 	ldr r0, [sb, #4]
 	mov r8, r1
 	mov r7, r2
-	bl func_02098FA8
+	bl ArrayLength
 	mov r6, r0
 	cmp r6, #0
 	mov r4, #0
@@ -1050,7 +1050,7 @@ func_02081984: @ 0x02081984
 .L_020819B0:
 	ldr r0, [sb, #4]
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	ldr r5, [r0]
 	mov r0, r5
 	bl func_0207EC28
@@ -1078,7 +1078,7 @@ func_02081A00: @ 0x02081A00
 	mov r7, r0
 	ldr r0, [r7, #4]
 	mov r6, r1
-	bl func_02098FA8
+	bl ArrayLength
 	mov r5, r0
 	cmp r5, #0
 	mov r4, #0
@@ -1086,7 +1086,7 @@ func_02081A00: @ 0x02081A00
 .L_02081A28:
 	ldr r0, [r7, #4]
 	mov r1, r4
-	bl func_02098F38
+	bl ArrayNth
 	ldr r0, [r0]
 	cmp r6, r0
 	addeq sp, sp, #4
@@ -1107,7 +1107,7 @@ func_02081A60: @ 0x02081A60
 	mov r4, r0
 	ldr r0, [r4, #4]
 	add r1, sp, #0xc
-	bl func_02098EE4
+	bl ArrayAppend
 	ldr r2, [sp, #0xc]
 	ldr r3, [r4, #0x494]
 	ldr ip, [r4, #0x488]
@@ -1172,7 +1172,7 @@ data_02081B0C: @ 0x02081B0C
 	.word 0x021C6DBC
 	.global data_02081B10
 data_02081B10: @ 0x02081B10
-	.word func_02098C44
+	.word ArraySort
 
 	arm_func_start func_02081B14
 func_02081B14: @ 0x02081B14
@@ -1268,7 +1268,7 @@ func_02081BF4: @ 0x02081BF4
 	mov r3, r1
 	mov r0, r4
 	mov r1, r6
-	bl func_0202C264
+	bl _dsub
 	ldr r2, data_02081CD0
 	mov r4, r0
 	ldr r0, [r2]
@@ -1280,23 +1280,23 @@ func_02081BF4: @ 0x02081BF4
 	mov r1, r0
 	mov r2, r4
 	mov r3, r5
-	bl func_0202C264
+	bl _dsub
 	mov r4, r0
 	mov r5, r1
 .L_02081C88:
 	mov r0, r4
 	mov r1, r5
-	bl func_0202BAF4
+	bl _d2f
 	mov r1, #0
-	bl func_0202CB2C
+	bl _fgr
 	cmp r0, #0
 	movne r0, #1
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r1, r5
-	bl func_0202BAF4
+	bl _d2f
 	mov r1, #0
-	bl func_0202CB88
+	bl _fls
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -3793,7 +3793,7 @@ func_02083C2C: @ 0x02083C2C
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, #0x96
 	bhs .L_02083C8C
@@ -3876,7 +3876,7 @@ func_02083D4C: @ 0x02083D4C
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, #0x96
 	bhs .L_02083DA8
@@ -3995,7 +3995,7 @@ func_02083ED4: @ 0x02083ED4
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, #0x12c
 	blo .L_02083F64
@@ -4540,7 +4540,7 @@ func_020845BC: @ 0x020845BC
 	orr r1, r1, r3, lsr #26
 	lsl r0, r3, #6
 	mov r3, #0
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, #0xa
 	movlo r0, #0xc
@@ -6769,7 +6769,7 @@ func_0208600C: @ 0x0208600C
 	orr r1, r1, r2, lsr #26
 	lsl r0, r2, #6
 	mov r2, fp
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, r7
 	bhs .L_02086250
@@ -6805,7 +6805,7 @@ func_0208600C: @ 0x0208600C
 	lsl r0, r2, #6
 	mov r2, fp
 	mov r3, r6
-	bl func_0202D6CC
+	bl _ll_udiv
 	cmp r1, #0
 	cmpeq r0, r7
 	blo .L_020861C8
@@ -8918,7 +8918,7 @@ func_02087B0C: @ 0x02087B0C
 	lsl r0, r2, #6
 	ldr r2, data_02087E40
 	mov r3, r4
-	bl func_0202D6CC
+	bl _ll_udiv
 	ldr r2, [sp, #4]
 	cmp r1, r2
 	cmpeq r0, fp

@@ -4,26 +4,26 @@
 	.type func_02000E7C, %function
 	.set func_02000E88, 0x02000E88
 	.type func_02000E88, %function
-	.thumb_set func_02000F6C, 0x02000F6D
-	.type func_02000F6C, %function
-	.thumb_set func_02000F88, 0x02000F89
-	.type func_02000F88, %function
+	.thumb_set MTX_RotX33_, 0x02000F6D
+	.type MTX_RotX33_, %function
+	.thumb_set MTX_RotY33_, 0x02000F89
+	.type MTX_RotY33_, %function
 	.set func_02001294, 0x02001294
 	.type func_02001294, %function
-	.set func_020014B4, 0x020014B4
-	.type func_020014B4, %function
+	.set MTX_MultVec33, 0x020014B4
+	.type MTX_MultVec33, %function
 	.set func_020022E4, 0x020022E4
 	.type func_020022E4, %function
 	.set FX_Sqrt, 0x020022F4
 	.type FX_Sqrt, %function
 	.set func_02002480, 0x02002480
 	.type func_02002480, %function
-	.set func_020025A8, 0x020025A8
-	.type func_020025A8, %function
-	.set func_02002608, 0x02002608
-	.type func_02002608, %function
-	.set func_0200277C, 0x0200277C
-	.type func_0200277C, %function
+	.set VEC_Mag, 0x020025A8
+	.type VEC_Mag, %function
+	.set VEC_Normalize, 0x02002608
+	.type VEC_Normalize, %function
+	.set VEC_Distance, 0x0200277C
+	.type VEC_Distance, %function
 	.set func_02002C90, 0x02002C90
 	.type func_02002C90, %function
 	.set ext_arm_02002F88, 0x02002F88
@@ -128,20 +128,20 @@
 	.type func_02009D90, %function
 	.set func_02009E10, 0x02009E10
 	.type func_02009E10, %function
-	.set func_0200A4EC, 0x0200A4EC
-	.type func_0200A4EC, %function
-	.set MemCopy16, 0x0200A504
-	.type MemCopy16, %function
+	.set MIi_CpuClear16, 0x0200A4EC
+	.type MIi_CpuClear16, %function
+	.set MIi_CpuCopy16, 0x0200A504
+	.type MIi_CpuCopy16, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
 	.set MemCopy32, 0x0200A534
 	.type MemCopy32, %function
-	.set MemFill32Fast, 0x0200A564
-	.type MemFill32Fast, %function
-	.set func_0200A5B0, 0x0200A5B0
-	.type func_0200A5B0, %function
-	.set MemCopy36, 0x0200A604
-	.type MemCopy36, %function
+	.set MIi_CpuClearFast, 0x0200A564
+	.type MIi_CpuClearFast, %function
+	.set MIi_CpuCopyFast, 0x0200A5B0
+	.type MIi_CpuCopyFast, %function
+	.set MI_Copy36B, 0x0200A604
+	.type MI_Copy36B, %function
 	.set MI_CpuFill8, 0x0200A670
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x0200A704
@@ -166,18 +166,18 @@
 	.type func_02028B68, %function
 	.set func_02028C00, 0x02028C00
 	.type func_02028C00, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
-	.set func_0202D02C, 0x0202D02C
-	.type func_0202D02C, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
+	.set _ffix, 0x0202D02C
+	.type _ffix, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
 	.set ext_arm_0202D0A8, 0x0202D0A8
 	.type ext_arm_0202D0A8, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
-	.set func_0202D734, 0x0202D734
-	.type func_0202D734, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
+	.set _s32_div_f, 0x0202D734
+	.type _s32_div_f, %function
 	.set func_0202D940, 0x0202D940
 	.type func_0202D940, %function
 	.set func_0202F928, 0x0202F928

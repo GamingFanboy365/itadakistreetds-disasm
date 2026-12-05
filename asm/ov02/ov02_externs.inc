@@ -1,7 +1,7 @@
 	.set func_02000E88, 0x02000E88
 	.type func_02000E88, %function
-	.thumb_set func_02000F88, 0x02000F89
-	.type func_02000F88, %function
+	.thumb_set MTX_RotY33_, 0x02000F89
+	.type MTX_RotY33_, %function
 	.set func_02003068, 0x02003068
 	.type func_02003068, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
@@ -68,12 +68,12 @@
 	.type DC_FlushRange, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
-	.set MemCopy16, 0x0200A504
-	.type MemCopy16, %function
+	.set MIi_CpuCopy16, 0x0200A504
+	.type MIi_CpuCopy16, %function
 	.set MemFill32, 0x0200A520
 	.type MemFill32, %function
-	.set MemCopy36, 0x0200A604
-	.type MemCopy36, %function
+	.set MI_Copy36B, 0x0200A604
+	.type MI_Copy36B, %function
 	.set func_02021204, 0x02021204
 	.type func_02021204, %function
 	.set func_02024CD4, 0x02024CD4
@@ -82,16 +82,16 @@
 	.type func_02028B68, %function
 	.set func_02028C00, 0x02028C00
 	.type func_02028C00, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
-	.set func_0202D02C, 0x0202D02C
-	.type func_0202D02C, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
-	.set func_0202D734, 0x0202D734
-	.type func_0202D734, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
+	.set _ffix, 0x0202D02C
+	.type _ffix, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
+	.set _s32_div_f, 0x0202D734
+	.type _s32_div_f, %function
 	.set func_0202F728, 0x0202F728
 	.type func_0202F728, %function
 	.set func_0202F928, 0x0202F928
