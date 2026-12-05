@@ -62,6 +62,7 @@ class Missing:
     8bpp OBJ pixels whose extended palette could not be traced."""
     n = 0
     ext = 0
+    outside = 0     # map cells whose tile is not in the tile set drawn
 
 class Pal(list):
     """256 colours of a palette region, plus the engine's OBJ extended
@@ -132,12 +133,18 @@ def screen_blocks(entries, w, h):
         out[(by * 32 + y) * w + bx * 32 + x] = e
     return out
 
-def draw_map(entries, w, h, tiles, pal, bpp, ext8=False):
+def draw_map(entries, w, h, tiles, pal, bpp, ext8=False, base=0):
+    """base: byte offset from the BG's char base where the tile set was
+    copied; cells naming a tile outside the set are left blank and counted."""
     img = Image.new('RGBA', (w * 8, h * 8), (0, 0, 0, 0))
     px = img.load()
     tsz = 32 if bpp == 4 else 64
     for i, e in enumerate(entries[:w * h]):
         t, hf, vf, p = e & 0x3FF, e >> 10 & 1, e >> 11 & 1, e >> 12
+        t -= base // tsz
+        if t < 0 or (t + 1) * tsz > len(tiles):
+            Missing.outside += 1
+            continue
         pix = tile_pixels(tiles, t * tsz, bpp)
         ox, oy = (i % w) * 8, (i // w) * 8
         for y in range(8):
@@ -198,6 +205,7 @@ class CodeTrace:
         self.callers = gfxrefs.callers()
         self._runtime_colours(gfxrefs.runtime_writes(callmap=self.callers))
         self.ext = self._extram(gfxrefs.ext_loads(found=self.refs))
+        self.frag = gfxrefs.fragment_widths(found=self.refs)
         # BGxCNT values that set the colour mode and size bits
         self.cnt = collections.defaultdict(set)
         for m, c, i, eng, bg, km, v in gfxrefs.bg_controls():
@@ -212,6 +220,20 @@ class CodeTrace:
                 self.callees[callee].add(c)
 
     BANKS_OFF = ('func_020315D0', 'func_0203159C')   # all VRAM banks disabled
+
+    def map_shape(self, path, n):
+        """(w, h, how) when every traced copy of this map (MAP_COPIERS)
+        reads it in rows of one constant width that divides its size."""
+        uses = self.frag.get(path)
+        if not uses:
+            return None
+        ws = {w for w, _, _ in uses}
+        if len(ws) != 1 or None in ws:
+            return None
+        w = ws.pop()
+        if not w or n % w:
+            return None
+        return w, n // w, 'width %d from the copy in %s:%s' % (w, uses[0][1], uses[0][2])
 
     def bgcnt(self, fn, eng, bg):
         """(BGxCNT value, note) the scene fn sets for that BG (its own write,
@@ -467,7 +489,8 @@ class CodeTrace:
             v = [a for a in args if a and a[0] == 'vram' and a[3] == 'char']
             if v:
                 maps = sorted({r[5] for r in self.byfn[(m, c)] if r[5].endswith('.isc')})
-                res[p].append(((m, c), 'bg_' + v[0][1], maps, int(v[0][2][2:])))
+                res[p].append(((m, c), 'bg_' + v[0][1], maps, int(v[0][2][2:]),
+                               v[0][4] if len(v[0]) > 4 else 0))
         return res
 
 def bg_shape(n, cnt):
@@ -483,11 +506,11 @@ def bg_shape(n, cnt):
         return 64, 64, 'screen, BG 64x64'
     return None
 
-def render_map(path, tiles, pal, bpp, shape=None, ext8=False):
+def render_map(path, tiles, pal, bpp, shape=None, ext8=False, base=0):
     e = list(struct.unpack('<%dH' % (os.path.getsize(path) // 2), open(path, 'rb').read()))
     w, h, how = shape or map_size(e, path)
-    Missing.n = 0
-    img = draw_map(screen_blocks(e, w, h) if how.startswith('screen') else e, w, h, tiles, pal, bpp, ext8)
+    Missing.n = Missing.outside = 0
+    img = draw_map(screen_blocks(e, w, h) if how.startswith('screen') else e, w, h, tiles, pal, bpp, ext8, base)
     return img, Missing.n, '%dx%d %s' % (w, h, how)
 
 def bg_scene_rules(trace):
@@ -512,7 +535,7 @@ def bg_scene_rules(trace):
             out.append((x, icg, (mod, fn), 'bg_' + f[4], int(f[5][2:])))
     return out
 
-def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok, pair):
+def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok, pair, base=0):
     pal, src_note = got
     mp = trace.path(m)
     if not os.path.exists(mp):
@@ -548,11 +571,16 @@ def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok
     else:
         bpp, shape = 4, None
         bpp_ok = guess_bpp([e], tiles)[1].startswith('4bpp')
-    img, miss, size = render_map(mp, tiles, pal, bpp, shape, ext8)
+    fshape = trace.map_shape(m, len(e))
+    shape = fshape or shape
+    img, miss, size = render_map(mp, tiles, pal, bpp, shape, ext8, base)
+    outside = Missing.outside
+    if base:
+        notes.append('tile set at char base +%#x' % base)
     # a 32-wide screen is row major whatever its height; a 64-wide map's
     # shape needs BGxCNT, and an inferred fragment width is only a guess
     layout_ok = shape is not None or (size.endswith('screen') and size.startswith('32x'))
-    tier = 'verified' if miss == 0 and bpp_ok and layout_ok and pair_ok else 'unverified'
+    tier = 'verified' if miss == 0 and not outside and bpp_ok and layout_ok and pair_ok else 'unverified'
     od = os.path.join(out, tier, 'bg', os.path.dirname(m.lstrip('/')))
     os.makedirs(od, exist_ok=True)
     img.save(os.path.join(od, os.path.splitext(os.path.basename(m))[0] + '.png'))
@@ -560,6 +588,7 @@ def draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok
         os.path.basename(icg), pair, region, src_note, size, bpp,
         ''.join('; ' + n for n in notes) +
         ('' if not miss else ', %d px use colours never loaded' % miss) +
+        ('' if not outside else ', %d cells use tiles outside this tile set (left blank)' % outside) +
         ('' if bpp_ok else ', depth not proven') +
         ('' if layout_ok else ', palette traced but map layout not proven')))
     return True
@@ -571,7 +600,7 @@ def do_bg(src, out, man, trace):
         if not os.path.exists(gp):
             continue
         tiles = open(gp, 'rb').read()
-        for fn, region, maps, bg in uses:
+        for fn, region, maps, bg, base in uses:
             got = trace.palette_for(fn, region, icg)
             if got is None:
                 continue
@@ -587,7 +616,7 @@ def do_bg(src, out, man, trace):
                 else:
                     pair_ok = stem(m).startswith(stem(icg))
                     pair = 'name match among %d tile sets%s' % (len(fn_icgs), '' if pair_ok else ' (weak)')
-                if draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok, pair):
+                if draw_traced_map(out, man, trace, m, icg, tiles, fn, region, bg, got, pair_ok, pair, base):
                     done.add(m)
     for m, icg, fn, region, bg in bg_scene_rules(trace):
         if m in done or not os.path.exists(trace.path(icg)):
@@ -617,7 +646,8 @@ def do_bg(src, out, man, trace):
                 continue
             lp = best_match(m, icls)
             pal = read_palette(open(lp, 'rb').read()) if lp else GREY256
-            img, miss, size = render_map(m, open(g, 'rb').read(), pal, 4)
+            n = os.path.getsize(m) // 2
+            img, miss, size = render_map(m, open(g, 'rb').read(), pal, 4, trace.map_shape('/' + r, n))
             img.save(os.path.join(od, os.path.splitext(os.path.basename(m))[0] + '.png'))
             man.add('guess', r, 'tiles=%s palette=%s (file names only) %s' % (
                 os.path.basename(g), os.path.basename(lp) if lp else 'none', size))

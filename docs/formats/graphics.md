@@ -56,6 +56,15 @@ Two more cases are resolved in the code listing itself:
   e.g. `ov01_func_021D10D4(engine, path)` = the whole file to OBJ palette RAM
   of that engine. It resolves constants and the VRAM pointers that the SDK
 getters return (`G2_GetBG1CharPtr` = main engine BG1, `G2S_…` = sub engine).
+The BG2/BG3 char-base getters have no names in the symbols. They are
+recognised by the register they read: `func_020044C8` (main BG2CNT),
+`func_02004558` (main BG3CNT), `func_02004518` (sub BG2CNT) and
+`func_020045B0` (sub BG3CNT). `func_02031714(i)` dispatches to all eight
+(0–3 main BG0–3, 4–7 sub BG0–3) and is resolved when `i` is a constant. A
+constant added to a getter's result is kept as the tile set's byte offset
+from the char base. For example, `chance.icg`, `info_my.icg` and `mark.icg` go
+to main BG1 +0x6000, after the 0x6000-byte `sys_m_bg.icg`, so their maps
+number tiles from 768.
 From that, `assets.py` rebuilds, for each scene function, the palette RAM its
 loads produce:
 
@@ -150,8 +159,11 @@ A map is verified when:
 * its palette comes from the code, and every pixel uses a loaded colour,
 * its tile set is the only one the function loads, or a tile set whose name
   the map's name extends (`casi4_bg_u` → `casi4_bg_u0_0.isc`),
-* it is a 32-wide screen (row-major, so the layout is certain), or a screen
-  whose shape the traced BGxCNT size gives, and
+* every map cell names a tile inside that tile set, counted from the
+  offset it was loaded at (cells outside it are left blank and reported),
+* it is a 32-wide screen (row-major, so the layout is certain), a screen
+  whose shape the traced BGxCNT size gives, or a fragment whose width a
+  copy routine in the code gives (below), and
 * its colour depth comes from the traced BGxCNT (for 8bpp, with the
   extended-palette evidence above), or, without one, the map does not look
   8bpp (4bpp is assumed).
@@ -161,6 +173,23 @@ Colours the code never loads are drawn magenta (255, 0, 255). Note that some
 of the game's own palettes also contain that colour in unused entries
 (`casi2_bg_s.icl`). Tile sheets (`*.tiles.png`) show raw colour indices in
 grey.
+
+### Fragment widths
+
+The rectangle copiers copy a heap map into a BG map's shadow buffer
+(`0x021A0140 + 0x1000 * i`, i = 0–3 main BG0–3, 4–7 sub BG0–3), one row
+of 0x40 bytes (32 entries) per tile row:
+
+| function | arguments | width argument |
+|---|---|---|
+| `func_02045B4C` | src, dst, w, h | w |
+| `func_02045B94` | src, palette, dst, w, h | w |
+| `func_02045BFC` | src, src width, dst, w, h | src width |
+| `func_02045C48` | src, palette, src width, dst, w, h | src width |
+
+When every traced copy of a heap map passes the same constant width, and
+that width divides the map's entry count, the map is drawn at that width.
+Otherwise the width stays a guess and the map stays unverified.
 
 ### Sprite tile unit
 
@@ -180,7 +209,7 @@ else the largest that fits. It accepts that choice as evidence only if:
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
 | sprites (`.knce`, 241) | 186 | 31 | 24 | 0 |
-| maps (`.isc`, 290) | 24 | 95 | 105 | 66 (no tile set) |
+| maps (`.isc`, 290) | 57 | 84 | 83 | 66 (no tile set) |
 
 The 14 ending pictures (8bpp) are traced but stay unverified: they use
 colours 64–67, which ov02's result-screen message windows rewrite, and the
