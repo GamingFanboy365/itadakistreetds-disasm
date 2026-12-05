@@ -6728,9 +6728,9 @@ ov01_func_02219918: @ 0x02219918
 	str r0, [r4, #0x68]
 .L_02219A28:
 	ldr r0, [r4, #8]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	ldr r0, [r4, #0x6c]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	pop {r4, pc}
 
 	arm_func_start ov01_func_02219A3C

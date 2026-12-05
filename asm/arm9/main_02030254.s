@@ -2927,8 +2927,8 @@ Mem_FreeThunk: @ 0x020323F8
 data_02032400: @ 0x02032400
 	.word Mem_Free
 
-	arm_func_start func_02032404
-func_02032404: @ 0x02032404
+	arm_func_start Mem_FreeThunk2
+Mem_FreeThunk2: @ 0x02032404
 	ldr ip, data_0203240C
 	bx ip
 	.global data_0203240C
@@ -7302,14 +7302,14 @@ func_02035B10: @ 0x02035B10
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L_02035B34
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x48]
 .L_02035B34:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq .L_02035B4C
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x50]
 .L_02035B4C:

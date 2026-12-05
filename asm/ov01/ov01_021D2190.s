@@ -1177,7 +1177,7 @@ ov01_func_021D3028: @ 0x021D3028
 	add r1, r7, r0
 	mov r0, r6
 	mov r2, #0
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	mov r0, r6
 	bl func_02051998
 	mov r1, r0
@@ -1200,7 +1200,7 @@ ov01_func_021D3028: @ 0x021D3028
 	add r0, r0, sb
 	bl func_02053774
 	mov r0, r6
-	bl func_02050BC4
+	bl Msg_FreeContext
 .L_021D31A4:
 	add r8, r8, #2
 	add sl, sl, #1
@@ -1227,9 +1227,9 @@ ov01_func_021D31D8: @ 0x021D31D8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x6c]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	ldr r0, [r4, #0x70]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	ldr r0, [r4, #0x68]
 	ldr r3, ov01_data_021D3208
 	mov r1, #0x4c
@@ -1427,7 +1427,7 @@ ov01_func_021D33DC: @ 0x021D33DC
 	add r1, r4, r0
 	mov r0, sl
 	mov r2, #0
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	ldr r1, [sb, #0x78]
 	mov r0, sl
 	add r1, r1, r8
@@ -1445,7 +1445,7 @@ ov01_func_021D33DC: @ 0x021D33DC
 	add r0, r0, r8
 	bl func_020535F8
 	mov r0, sl
-	bl func_02050BC4
+	bl Msg_FreeContext
 .L_021D34CC:
 	add r6, r6, #2
 	add r7, r7, #2
@@ -1482,7 +1482,7 @@ ov01_func_021D3530: @ 0x021D3530
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x78]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	ldr r0, [r4, #0x7c]
 	bl Mem_FreeThunk
 	pop {r4, pc}
@@ -6423,7 +6423,7 @@ ov01_func_021D753C: @ 0x021D753C
 	mov r2, #0
 	add r1, r1, r0
 	mov r0, fp
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	mov r0, fp
 	bl func_02051998
 	mov r1, r0
@@ -6440,7 +6440,7 @@ ov01_func_021D753C: @ 0x021D753C
 	add r2, sl, #1
 	bl func_02053774
 	mov r0, fp
-	bl func_02050BC4
+	bl Msg_FreeContext
 .L_021D76A8:
 	add r6, r6, #2
 	add sl, sl, #1
@@ -9538,7 +9538,7 @@ ov01_func_021D9ED0: @ 0x021D9ED0
 	add r0, sp, #0
 	mov r1, r5
 	mov r2, #0
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	add r0, sp, #0
 	bl func_02051998
 	add r7, r6, #0x17c
@@ -9558,7 +9558,7 @@ ov01_func_021D9ED0: @ 0x021D9ED0
 	add r7, r7, #0x14
 	blt .L_021DA014
 	add r0, sp, #0
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xfc
 	pop {r3, r4, r5, r6, r7, r8, pc}
 	.global ov01_data_021DA050

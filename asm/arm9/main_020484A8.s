@@ -9609,9 +9609,9 @@ func_0204FBAC: @ 0x0204FBAC
 	ldr r1, [r1, #0x1c]
 	blx r1
 	ldr r0, [r4, #0x28]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	ldr r0, [r4, #0x2c]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
 	beq .L_0204FBE8

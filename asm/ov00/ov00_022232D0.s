@@ -1329,19 +1329,19 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x006E6962
 	.word ov00_func_021CF0BC
 	.word 0x00000000
-	.word ov00_func_021CF0C4
+	.word ChanceEvt_FreeDirection
 	.word 0x00000000
 	.word ov00_func_021CF118
 	.word 0x00000000
-	.word ov00_func_021CF310
+	.word ChanceEvt_Warp
 	.word 0x00000000
 	.word ov00_func_021CF6B0
 	.word 0x00000000
-	.word ov00_func_021CF310
+	.word ChanceEvt_Warp
 	.word 0x00000000
-	.word ov00_func_021CF310
+	.word ChanceEvt_Warp
 	.word 0x00000000
-	.word ov00_func_021CF7C4
+	.word ChanceEvt_ChangeOwnShopPrices
 	.word 0x00000000
 	.word ov00_func_021CF118
 	.word 0x00000000
@@ -1353,33 +1353,33 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021CFA6C
 	.word 0x00000000
-	.word ov00_func_021CF7C4
+	.word ChanceEvt_ChangeOwnShopPrices
 	.word 0x00000000
-	.word ov00_func_021CFA88
+	.word ChanceEvt_Pay30GPerPlayer
 	.word 0x00000000
 	.word ov00_func_021CF978
 	.word 0x00000000
-	.word ov00_func_021CFB0C
+	.word ChanceEvt_AreaSlotRaise10
 	.word 0x00000000
-	.word ov00_func_021CFCA4
+	.word ChanceEvt_Income
 	.word 0x00000000
-	.word ov00_func_021CFD1C
-	.word 0x00000000
-	.word ov00_func_021D00E8
-	.word 0x00000000
-	.word ov00_func_021D01F4
-	.word 0x00000000
-	.word ov00_func_021D0508
-	.word 0x00000000
-	.word ov00_func_021CFD1C
-	.word 0x00000000
-	.word ov00_func_021D01F4
-	.word 0x00000000
-	.word ov00_func_021CFD1C
+	.word ChanceEvt_SellShop
 	.word 0x00000000
 	.word ov00_func_021D00E8
 	.word 0x00000000
-	.word ov00_func_021D0624
+	.word ChanceEvt_RaiseShopPrice
+	.word 0x00000000
+	.word ChanceEvt_GetAreaStock
+	.word 0x00000000
+	.word ChanceEvt_SellShop
+	.word 0x00000000
+	.word ChanceEvt_RaiseShopPrice
+	.word 0x00000000
+	.word ChanceEvt_SellShop
+	.word 0x00000000
+	.word ov00_func_021D00E8
+	.word 0x00000000
+	.word ChanceEvt_ShopFeeModifier
 	.word 0x00000000
 	.word ov00_func_021D0688
 	.word 0x00000000
@@ -1393,17 +1393,17 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021D0824
 	.word 0x00000000
-	.word ov00_func_021CFD1C
+	.word ChanceEvt_SellShop
 	.word 0x00000000
 	.word ov00_func_021D00E8
 	.word 0x00000000
-	.word ov00_func_021D0A54
+	.word ChanceEvt_SellStock
 	.word 0x00000000
 	.word ov00_func_021CFA6C
 	.word 0x00000000
 	.word ov00_func_021D0824
 	.word 0x00000000
-	.word ov00_func_021D1AA4
+	.word ChanceEvt_BuyStock
 	.word 0x00000000
 	.word ov00_func_021CF6B0
 	.word 0x00000000
@@ -1413,13 +1413,13 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021D0BAC
 	.word 0x00000000
-	.word ov00_func_021D0DC8
+	.word ChanceEvt_PayPerShare
 	.word 0x00000000
 	.word ov00_func_021D0E60
 	.word 0x00000000
 	.word ov00_func_021D1144
 	.word 0x00000000
-	.word ov00_func_021D11EC
+	.word ChanceEvt_Pay150G
 	.word 0x00000000
 	.word ov00_func_021D123C
 	.word 0x00000000
@@ -1433,19 +1433,19 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021D138C
 	.word 0x00000000
-	.word ov00_func_021D13D8
+	.word ChanceEvt_PayToGoToBank
 	.word 0x00000000
-	.word ov00_func_021D13D8
-	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_PayToGoToBank
 	.word 0x00000000
 	.word ov00_func_021CF118
 	.word 0x00000000
-	.word ov00_func_021CF310
+	.word ov00_func_021CF118
 	.word 0x00000000
-	.word ov00_func_021CF310
+	.word ChanceEvt_Warp
 	.word 0x00000000
-	.word ov00_func_021D1AA4
+	.word ChanceEvt_Warp
+	.word 0x00000000
+	.word ChanceEvt_BuyStock
 	.word 0x00000000
 	.word ov00_func_021D0BAC
 	.word 0x00000000
@@ -1457,81 +1457,81 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021D0BAC
 	.word 0x00000000
-	.word ov00_func_021D1664
+	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
 	.word ov00_func_021D1A28
 	.word 0x00000000
-	.word ov00_func_021D1AA4
+	.word ChanceEvt_BuyStock
 	.word 0x00000000
 	.word ov00_func_021D00E8
 	.word 0x00000000
-	.word ov00_func_021D0A54
+	.word ChanceEvt_SellStock
 	.word 0x00000000
-	.word ov00_func_021D1BF8
+	.word ChanceEvt_PrizeMoney
 	.word 0x00000000
-	.word ov00_func_021CFCA4
+	.word ChanceEvt_Income
 	.word 0x00000000
 	.word ov00_func_021D1C88
 	.word 0x00000000
-	.word ov00_func_021D1664
+	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
-	.word ov00_func_021CFD1C
+	.word ChanceEvt_SellShop
 	.word 0x00000000
-	.word ov00_func_021D1664
+	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
-	.word ov00_func_021D1D24
+	.word ChanceEvt_Income500Or50
 	.word 0x00000000
-	.word ov00_func_021D1E90
+	.word ChanceEvt_Get5StockEveryArea
 	.word 0x00000000
-	.word ov00_func_021D1664
+	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
-	.word ov00_func_021D1664
+	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
 	.word ov00_func_021D1EF0
 	.word 0x00000000
-	.word ov00_func_021D1FF8
+	.word ChanceEvt_OthersMoveOnly1
 	.word 0x00000000
 	.word ov00_func_021D0E60
 	.word 0x00000000
-	.word ov00_func_021D2974
+	.word ChanceEvt_MovePlayers
 	.word 0x00000000
 	.word ov00_func_021D20A4
 	.word 0x00000000
 	.word ov00_func_021CF978
 	.word 0x00000000
-	.word ov00_func_021D2280
+	.word ChanceEvt_Pay100GPerPlayer
 	.word 0x00000000
-	.word ov00_func_021D1D24
+	.word ChanceEvt_Income500Or50
 	.word 0x00000000
-	.word ov00_func_021D2308
+	.word ChanceEvt_SwapPositions
 	.word 0x00000000
-	.word ov00_func_021D2644
+	.word ChanceEvt_AllGetDokodemoCard
 	.word 0x00000000
-	.word ov00_func_021D2778
+	.word ChanceEvt_AllShopFees30
 	.word 0x00000000
 	.word ov00_func_021D27C4
 	.word 0x00000000
 	.word ov00_func_021D27D8
 	.word 0x00000000
-	.word ov00_func_021CF7C4
+	.word ChanceEvt_ChangeOwnShopPrices
 	.word 0x00000000
-	.word ov00_func_021D27EC
+	.word ChanceEvt_Get10PctOfShopValue
 	.word 0x00000000
-	.word ov00_func_021D2974
+	.word ChanceEvt_MovePlayers
 	.word 0x00000000
-	.word ov00_func_021D2974
+	.word ChanceEvt_MovePlayers
 	.word 0x00000000
 	.word ov00_func_021D0BAC
 	.word 0x00000000
-	.word ov00_func_021D1664
+	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
-	.word ov00_func_021D2C18
+	.word ChanceEvt_Present
 	.word 0x00000000
-	.word ov00_func_021D2D3C
+	.word Player_GiveDokodemoCard
 	.word 0x00000000
-	.word ov00_func_021CF310
+	.word ChanceEvt_Warp
 	.word 0x00000000
-	.word ov00_func_021D01F4
+	.word ChanceEvt_RaiseShopPrice
 	.word 0x00000000
 	.word ov00_func_021D00E8
 	.word 0x00000000

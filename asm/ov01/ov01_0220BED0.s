@@ -550,7 +550,7 @@ ov01_func_0220C5C0: @ 0x0220C5C0
 	beq .L_0220C628
 	mov r0, r6
 	mov r2, r5
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	mov r0, r6
 	bl func_02051998
 	mov r1, r0
@@ -558,7 +558,7 @@ ov01_func_0220C5C0: @ 0x0220C5C0
 	mov r2, fp
 	bl func_020535F8
 	mov r0, r6
-	bl func_02050BC4
+	bl Msg_FreeContext
 .L_0220C628:
 	add r8, r8, #1
 	cmp r8, #2

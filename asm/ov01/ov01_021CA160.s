@@ -1130,7 +1130,7 @@ ov01_func_021CAF78: @ 0x021CAF78
 	add r1, r6, r0
 	mov r0, r4
 	mov r2, #0
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	ldr r1, [sb, #0x54]
 	mov r0, r4
 	strb fp, [r1, #0x13]
@@ -1142,7 +1142,7 @@ ov01_func_021CAF78: @ 0x021CAF78
 	mov r2, #0
 	bl func_020535F8
 	mov r0, r4
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add r7, r7, #1
 	add sb, sb, #0x14
 	add r8, r8, #0x14
@@ -2594,7 +2594,7 @@ ov01_func_021CC210: @ 0x021CC210
 	add r0, sp, #0x10
 	add r1, r1, fp
 	mov r2, #0
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	add r0, sp, #0x10
 	bl func_02051998
 	mov r1, r0
@@ -2621,7 +2621,7 @@ ov01_func_021CC210: @ 0x021CC210
 	mov r1, #0x10
 	bl func_02053774
 	add r0, sp, #0x10
-	bl func_02050BC4
+	bl Msg_FreeContext
 .L_021CC360:
 	add r7, r7, #0x14
 	add r8, r8, #2
@@ -3975,7 +3975,7 @@ ov01_func_021CD4D4: @ 0x021CD4D4
 	add r1, r6, r0
 	mov r0, r5
 	mov r2, #0
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	mov r0, r5
 	bl func_02051998
 	mov r1, r0
@@ -3983,7 +3983,7 @@ ov01_func_021CD4D4: @ 0x021CD4D4
 	mov r2, #0
 	bl func_020535F8
 	mov r0, r5
-	bl func_02050BC4
+	bl Msg_FreeContext
 .L_021CD5C8:
 	ldr r0, [r4, #8]
 	add sl, sl, #1
@@ -5832,7 +5832,7 @@ ov01_func_021CEE0C: @ 0x021CEE0C
 	add r0, sp, #0x14
 	add r1, r1, fp
 	mov r2, #0
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	add r0, sp, #0x14
 	bl func_02051998
 	mov r1, r0
@@ -5859,7 +5859,7 @@ ov01_func_021CEE0C: @ 0x021CEE0C
 	mov r1, #0x10
 	bl func_02053774
 	add r0, sp, #0x14
-	bl func_02050BC4
+	bl Msg_FreeContext
 .L_021CEF70:
 	ldr r0, [sp, #0xc]
 	add sl, sl, #1

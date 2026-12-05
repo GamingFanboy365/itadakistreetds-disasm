@@ -8072,7 +8072,7 @@ ov01_func_021F1784: @ 0x021F1784
 	asr r1, r1, #1
 	add r1, r1, #0xb
 	add r1, r1, #0xc100
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	add r0, sp, #0x84
 	bl func_02051998
 	mov r1, r0
@@ -8117,7 +8117,7 @@ ov01_func_021F1784: @ 0x021F1784
 	ldr r0, ov01_data_021F20E4
 	bl ov01_func_021EF7D8
 	add r0, sp, #0x84
-	bl func_02050BC4
+	bl Msg_FreeContext
 	b .L_021F1C4C
 .L_021F1BC0:
 	cmp r0, #4

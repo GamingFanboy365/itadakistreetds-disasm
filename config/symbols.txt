@@ -867,3 +867,59 @@ arm7 037FCFCC OS_Init                      # calls the subsystem inits incl. OS_
 arm7 037FE508 OS_SpinWait                  # (cycles)
 arm7 037FE528 OS_ResetSystem               # ARM7 side: sends reset to PXI, OSi_DoResetSystem
 arm7 037FE638 OS_Terminate                 # IRQs off + halt forever
+
+# --- message contexts (struct at r0: 0x34 bytes + 0x80-byte buffer at +0x34;
+#     +0x18 offset table, +0x20 expanded string) -----------------------------------
+arm9 02050B2C Msg_InitAndLoadString        # (ctx, msg_id, args): zero ctx, then Msg_LoadString
+arm9 02050B74 Msg_InitAndLoadTalkString    # (ctx, file_idx, msg_idx, args): zero ctx, then Msg_LoadTalkString
+arm9 02050D64 Msg_LoadTalkString           # (ctx, file_idx, msg_idx, args): gTalkMsgFilePaths[file_idx], u32 offset table
+arm9 02050BC4 Msg_FreeContext              # frees ctx +0x08, +0x18, +0x20
+arm9 020BE440 gTalkMsgFilePaths            # const char *[54]: 22 AITalk*.itms, 3 OjamaTalk*.itms, the matching .ena, msgBranch*.bin
+arm9 02032404 Mem_FreeThunk2               # tail-calls Mem_Free
+
+# --- ov00 board game: named from the messages each function shows (found with
+#     tools/msgrefs.py). File: C = chanceEventMsg.itms, G = GameSysMsg.itms.
+#     Names describe what those messages say; they may be refined later.
+ov00 021CD710 Chance_PromptPickCard          # G15 "choose a chance card"
+ov00 021CDF10 Chance_SpecialBonus            # G16 "chance card special! {n}G bonus"
+ov00 021CF0C4 ChanceEvt_FreeDirection        # C3 "may move in either direction next"
+ov00 021CF310 ChanceEvt_Warp                 # C82/83/6/2/5/84: pay 100G to warp, pick a non-chance square
+ov00 021CF7C4 ChanceEvt_ChangeOwnShopPrices  # C11 +7%, C21 -13%, C159 +10G on all own shops
+ov00 021CFA88 ChanceEvt_Pay30GPerPlayer      # C22 "30G x {n} = {total}G payment"
+ov00 021CFB0C ChanceEvt_AreaSlotRaise10      # C24 stop the area slot, C25 area shops +10%
+ov00 021CFCA4 ChanceEvt_Income               # C26 "{name} receives {n}G"
+ov00 021CFD1C ChanceEvt_SellShop             # C39 "stopped selling the shop", C12 no shops
+ov00 021D01F4 ChanceEvt_RaiseShopPrice       # C34 "raise this shop's price?", C35
+ov00 021D0508 ChanceEvt_GetAreaStock         # C155 "{name} gets {area} stock"
+ov00 021D0624 ChanceEvt_ShopFeeModifier      # C156 one-turn change to {name}'s shop fees
+ov00 021D0A54 ChanceEvt_SellStock            # C58 "stopped selling stock", C59 no stock
+ov00 021D0DC8 ChanceEvt_PayPerShare          # C70 "{n} shares x 2G = {total}G payment"
+ov00 021D11EC ChanceEvt_Pay150G              # C75
+ov00 021D13D8 ChanceEvt_PayToGoToBank        # C80 "pay 100G to go to the bank?", C61
+ov00 021D1664 ChanceEvt_BuyVacantShop        # C110/111/112/162
+ov00 021D1AA4 ChanceEvt_BuyStock             # C98 "stopped buying stock", C99
+ov00 021D1BF8 ChanceEvt_PrizeMoney           # C103 "received {n}G as prize money"
+ov00 021D1D24 ChanceEvt_Income500Or50        # C118 500G, C158 50G
+ov00 021D1E90 ChanceEvt_Get5StockEveryArea   # C119
+ov00 021D1FF8 ChanceEvt_OthersMoveOnly1      # C126 others can only move 1 for a turn
+ov00 021D2280 ChanceEvt_Pay100GPerPlayer     # C135 "100G x {n} = {total}G"
+ov00 021D2308 ChanceEvt_SwapPositions        # C138/139/140/141
+ov00 021D2644 ChanceEvt_AllGetDokodemoCard   # C142 everyone gets one "dokodemo" (anywhere) card
+ov00 021D2778 ChanceEvt_AllShopFees30        # C143 one turn: everyone's shop fees ... 30
+ov00 021D27EC ChanceEvt_Get10PctOfShopValue  # C160/161
+ov00 021D2974 ChanceEvt_MovePlayers          # C131 others blown away, C146 everyone gathers at {name}
+ov00 021D2C18 ChanceEvt_Present              # C150-153 present contents
+ov00 021D2D3C Player_GiveDokodemoCard        # C151 got a card, C154 cannot hold more
+ov00 021D7784 Board_ShowAreaMonopoly         # G158 "{name} monopolised {area}"
+ov00 021DEDA8 Turn_ShowStartMessage          # G2 "{name}'s turn", G3 "victory near, hurry to the bank"
+ov00 021E57F0 Bank_OfferStockPurchase        # G17 "stocks can be bought at the bank", G18
+ov00 021E5AC0 Bank_LevelUpPrize              # G21 "level up! prize from the bank"
+ov00 021E8908 Game_SuspendSave               # G121/123/124/129 save and suspend
+ov00 021E9924 Trade_SellShopNegotiate        # G66 to whom, G67 for how much, G68/G70 negotiating
+ov00 021EA0CC Trade_PickOwnShopToSell        # G65
+ov00 021EB2D4 Trade_BuyShopNegotiate         # G75 for how much, G76 "will you sell?"
+ov00 021EBB30 Trade_PickShopToBuy            # G74
+ov00 021ECD68 Auction_PutShopUp              # G58 "put this shop up for sale?", G59/G60
+ov00 021ED3D0 Auction_PickOwnShop            # G57
+ov00 021EDFD0 Auction_ShowResult             # G63 winning bid, G64 bought by the bank
+ov00 021EF494 Trade_ExchangeShops            # G79/83/87/88 shop exchange

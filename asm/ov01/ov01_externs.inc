@@ -302,8 +302,8 @@
 	.type Mem_AllocRounded2, %function
 	.set Mem_FreeThunk, 0x020323F8
 	.type Mem_FreeThunk, %function
-	.set func_02032404, 0x02032404
-	.type func_02032404, %function
+	.set Mem_FreeThunk2, 0x02032404
+	.type Mem_FreeThunk2, %function
 	.set func_020324C8, 0x020324C8
 	.type func_020324C8, %function
 	.set func_020325BC, 0x020325BC
@@ -520,10 +520,10 @@
 	.type func_0204F178, %function
 	.set func_0204F298, 0x0204F298
 	.type func_0204F298, %function
-	.set func_02050B2C, 0x02050B2C
-	.type func_02050B2C, %function
-	.set func_02050BC4, 0x02050BC4
-	.type func_02050BC4, %function
+	.set Msg_InitAndLoadString, 0x02050B2C
+	.type Msg_InitAndLoadString, %function
+	.set Msg_FreeContext, 0x02050BC4
+	.type Msg_FreeContext, %function
 	.set func_02051998, 0x02051998
 	.type func_02051998, %function
 	.set func_020519CC, 0x020519CC

@@ -5,8 +5,8 @@
 	.section .ov00, "ax"
 
 
-	arm_func_start ov00_func_021D2280
-ov00_func_021D2280: @ 0x021D2280
+	arm_func_start ChanceEvt_Pay100GPerPlayer
+ChanceEvt_Pay100GPerPlayer: @ 0x021D2280
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -47,8 +47,8 @@ ov00_data_021D2300: @ 0x021D2300
 ov00_data_021D2304: @ 0x021D2304
 	.word 0x00001087
 
-	arm_func_start ov00_func_021D2308
-ov00_func_021D2308: @ 0x021D2308
+	arm_func_start ChanceEvt_SwapPositions
+ChanceEvt_SwapPositions: @ 0x021D2308
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r4, ov00_data_021D262C
@@ -290,8 +290,8 @@ ov00_data_021D263C: @ 0x021D263C
 ov00_data_021D2640: @ 0x021D2640
 	.word 0x0000108A
 
-	arm_func_start ov00_func_021D2644
-ov00_func_021D2644: @ 0x021D2644
+	arm_func_start ChanceEvt_AllGetDokodemoCard
+ChanceEvt_AllGetDokodemoCard: @ 0x021D2644
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	cmp r1, #0
@@ -388,8 +388,8 @@ ov00_data_021D2770: @ 0x021D2770
 ov00_data_021D2774: @ 0x021D2774
 	.word 0x0000108E
 
-	arm_func_start ov00_func_021D2778
-ov00_func_021D2778: @ 0x021D2778
+	arm_func_start ChanceEvt_AllShopFees30
+ChanceEvt_AllShopFees30: @ 0x021D2778
 	push {r3, lr}
 	cmp r1, #0
 	bne .L_021D27A0
@@ -435,8 +435,8 @@ ov00_func_021D27D8: @ 0x021D27D8
 ov00_data_021D27E8: @ 0x021D27E8
 	.word ov00_func_021D4660
 
-	arm_func_start ov00_func_021D27EC
-ov00_func_021D27EC: @ 0x021D27EC
+	arm_func_start ChanceEvt_Get10PctOfShopValue
+ChanceEvt_Get10PctOfShopValue: @ 0x021D27EC
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -568,8 +568,8 @@ ov00_data_021D296C: @ 0x021D296C
 ov00_data_021D2970: @ 0x021D2970
 	.word 0x0000100C
 
-	arm_func_start ov00_func_021D2974
-ov00_func_021D2974: @ 0x021D2974
+	arm_func_start ChanceEvt_MovePlayers
+ChanceEvt_MovePlayers: @ 0x021D2974
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, ov00_data_021D2C00
 	mov r6, r0
@@ -776,8 +776,8 @@ ov00_data_021D2C10: @ 0x021D2C10
 ov00_data_021D2C14: @ 0x021D2C14
 	.word 0x00001092
 
-	arm_func_start ov00_func_021D2C18
-ov00_func_021D2C18: @ 0x021D2C18
+	arm_func_start ChanceEvt_Present
+ChanceEvt_Present: @ 0x021D2C18
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -873,8 +873,8 @@ ov00_data_021D2D34: @ 0x021D2D34
 ov00_data_021D2D38: @ 0x021D2D38
 	.word 0x0000109A
 
-	arm_func_start ov00_func_021D2D3C
-ov00_func_021D2D3C: @ 0x021D2D3C
+	arm_func_start Player_GiveDokodemoCard
+Player_GiveDokodemoCard: @ 0x021D2D3C
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -6816,8 +6816,8 @@ ov00_func_021D76DC: @ 0x021D76DC
 ov00_data_021D7780: @ 0x021D7780
 	.word 0x02228F44
 
-	arm_func_start ov00_func_021D7784
-ov00_func_021D7784: @ 0x021D7784
+	arm_func_start Board_ShowAreaMonopoly
+Board_ShowAreaMonopoly: @ 0x021D7784
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	movs r4, r0

@@ -3234,7 +3234,7 @@ ov00_func_021DC3F8: @ 0x021DC3F8
 	bl ov00_func_021DD4B8
 	mov r0, #0
 	bl ov00_func_021DED4C
-	bl ov00_func_021DEDA8
+	bl Turn_ShowStartMessage
 	b .L_021DC7D0
 .L_021DC7C0:
 	bl ov00_func_021DD560
@@ -3528,7 +3528,7 @@ ov00_func_021DC910: @ 0x021DC910
 	str r1, [r0]
 	b .L_021DCB88
 .L_021DCAEC:
-	bl ov00_func_021DEDA8
+	bl Turn_ShowStartMessage
 	bl ov00_func_021DD8BC
 	bl ov00_func_021DE094
 	b .L_021DCB88
@@ -6399,8 +6399,8 @@ ov00_data_021DEDA0: @ 0x021DEDA0
 ov00_data_021DEDA4: @ 0x021DEDA4
 	.word 0x022297D4
 
-	arm_func_start ov00_func_021DEDA8
-ov00_func_021DEDA8: @ 0x021DEDA8
+	arm_func_start Turn_ShowStartMessage
+Turn_ShowStartMessage: @ 0x021DEDA8
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r4, ov00_data_021DF854

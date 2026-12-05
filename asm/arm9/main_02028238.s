@@ -8888,7 +8888,7 @@ func_0202F8C4: @ 0x0202F8C4
 	bl func_0202F7D8
 .L_0202F8EC:
 	sub r0, r5, r4
-	bl func_02032404
+	bl Mem_FreeThunk2
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_0202F8F8

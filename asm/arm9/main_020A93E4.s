@@ -22542,6 +22542,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x0064006C
 	.word 0xFF0D0000
 	.word 0x00000000
+	.global gTalkMsgFilePaths
+gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x020BE658
 	.word 0x020BE674
 	.word 0x020BE690

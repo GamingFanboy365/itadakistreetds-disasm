@@ -340,42 +340,42 @@ ov00_func_02212B2C: @ 0x02212B2C
 	ldr r0, [r4, #0x44]
 	cmp r0, #0
 	beq .L_02212B90
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x44]
 .L_02212B90:
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L_02212BA8
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x48]
 .L_02212BA8:
 	ldr r0, [r4, #0x80]
 	cmp r0, #0
 	beq .L_02212BC0
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x80]
 .L_02212BC0:
 	ldr r0, [r4, #0x8c]
 	cmp r0, #0
 	beq .L_02212BD8
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x8c]
 .L_02212BD8:
 	ldr r0, [r4, #0x58]
 	cmp r0, #0
 	beq .L_02212BF0
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x58]
 .L_02212BF0:
 	ldr r0, [r4, #0x60]
 	cmp r0, #0
 	beq .L_02212C08
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, #0
 	str r0, [r4, #0x60]
 .L_02212C08:

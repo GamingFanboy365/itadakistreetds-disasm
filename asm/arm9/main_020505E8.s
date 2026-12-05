@@ -399,8 +399,8 @@ func_02050B24: @ 0x02050B24
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02050B2C
-func_02050B2C: @ 0x02050B2C
+	arm_func_start Msg_InitAndLoadString
+Msg_InitAndLoadString: @ 0x02050B2C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -420,8 +420,8 @@ func_02050B2C: @ 0x02050B2C
 	mov r0, r6
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02050B74
-func_02050B74: @ 0x02050B74
+	arm_func_start Msg_InitAndLoadTalkString
+Msg_InitAndLoadTalkString: @ 0x02050B74
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -439,26 +439,26 @@ func_02050B74: @ 0x02050B74
 	mov r2, r5
 	mov r3, r4
 	mov r0, r7
-	bl func_02050D64
+	bl Msg_LoadTalkString
 	mov r0, r7
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02050BC4
-func_02050BC4: @ 0x02050BC4
+	arm_func_start Msg_FreeContext
+Msg_FreeContext: @ 0x02050BC4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L_02050BDC
-	bl func_02032404
+	bl Mem_FreeThunk2
 .L_02050BDC:
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	beq .L_02050BEC
-	bl func_02032404
+	bl Mem_FreeThunk2
 .L_02050BEC:
 	ldr r0, [r4, #0x20]
-	bl func_02032404
+	bl Mem_FreeThunk2
 	mov r0, r4
 	pop {r4, pc}
 
@@ -570,8 +570,8 @@ func_02050D40: @ 0x02050D40
 data_02050D60: @ 0x02050D60
 	.word 0x020BE520
 
-	arm_func_start func_02050D64
-func_02050D64: @ 0x02050D64
+	arm_func_start Msg_LoadTalkString
+Msg_LoadTalkString: @ 0x02050D64
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x4c
 	ldr r7, data_02050E80
@@ -649,7 +649,7 @@ data_02050E80: @ 0x02050E80
 	.word 0x020BE520
 	.global data_02050E84
 data_02050E84: @ 0x02050E84
-	.word 0x020BE440
+	.word gTalkMsgFilePaths
 
 	arm_func_start Msg_ExpandControlCodes
 Msg_ExpandControlCodes: @ 0x02050E88
@@ -1976,7 +1976,7 @@ func_02051B80: @ 0x02051B80
 	ldr r1, [sp, #0xe0]
 	add r0, sp, #8
 	mov r5, r3
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	add r0, sp, #8
 	bl func_02051998
 	mov r3, r5
@@ -1992,7 +1992,7 @@ func_02051B80: @ 0x02051B80
 	mov r1, r5
 	bl func_02051D28
 	add r0, sp, #8
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xbc
 	pop {r4, r5, r6, r7, lr}
 	add sp, sp, #0x10
@@ -2017,7 +2017,7 @@ func_02051C04: @ 0x02051C04
 	ldr r1, [sp, #0xe4]
 	ldr r2, [sp, #0xe0]
 	add r0, sp, #8
-	bl func_02050B74
+	bl Msg_InitAndLoadTalkString
 	add r0, sp, #8
 	bl func_02051998
 	mov r3, r5
@@ -2043,7 +2043,7 @@ func_02051C04: @ 0x02051C04
 	strh r2, [r1, #0x68]
 	cmp r3, #4
 	blt .L_02051C88
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xbc
 	pop {r4, r5, r6, r7, lr}
 	add sp, sp, #0x10
@@ -2310,7 +2310,7 @@ func_02052008: @ 0x02052008
 	beq .L_0205204C
 	ldr r1, [sp, #0x30]
 	add r2, r4, #4
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 .L_0205204C:
 	str r0, [r8, #0x148]
 	bl func_02051998
@@ -2494,7 +2494,7 @@ func_020522AC: @ 0x020522AC
 	popeq {r3, r4, r5, pc}
 	beq .L_020522D4
 	mov r0, r4
-	bl func_02050BC4
+	bl Msg_FreeContext
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_020522D4:
@@ -6092,7 +6092,7 @@ func_02055154: @ 0x02055154
 	add r0, sp, #0xc
 	add r2, ip, #4
 	mov r5, r3
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	add r0, sp, #0xc
 	bl func_02051998
 	mov ip, #0
@@ -6107,7 +6107,7 @@ func_02055154: @ 0x02055154
 	mov r0, #1
 	str r0, [r4, #0x28]
 	add r0, sp, #0xc
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xc0
 	pop {r3, r4, r5, r6, r7, lr}
 	add sp, sp, #0x10
@@ -6127,7 +6127,7 @@ func_020551D4: @ 0x020551D4
 	ldr r1, [sp, #0xec]
 	add r0, sp, #0x10
 	mov r4, r3
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r1, #4
@@ -6142,7 +6142,7 @@ func_020551D4: @ 0x020551D4
 	str ip, [sp, #0xc]
 	bl func_020552D0
 	add r0, sp, #0x10
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xc4
 	pop {r4, r5, r6, r7, lr}
 	add sp, sp, #0x10
@@ -6162,7 +6162,7 @@ func_02055254: @ 0x02055254
 	ldr r1, [sp, #0xf4]
 	add r0, sp, #0x10
 	mov r4, r3
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	ldr r0, [sp, #0xe8]
 	ldr r1, [sp, #0xec]
 	str r0, [sp]
@@ -6177,7 +6177,7 @@ func_02055254: @ 0x02055254
 	str ip, [sp, #0xc]
 	bl func_020552D0
 	add r0, sp, #0x10
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xc4
 	pop {r4, r5, r6, r7, lr}
 	add sp, sp, #0x10
@@ -6246,7 +6246,7 @@ func_02055384: @ 0x02055384
 	ldr r1, [sp, #0xec]
 	add r0, sp, #0x10
 	mov r4, r3
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r1, #4
@@ -6261,7 +6261,7 @@ func_02055384: @ 0x02055384
 	str ip, [sp, #0xc]
 	bl func_02055480
 	add r0, sp, #0x10
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xc4
 	pop {r4, r5, r6, r7, lr}
 	add sp, sp, #0x10
@@ -6281,7 +6281,7 @@ func_02055404: @ 0x02055404
 	ldr r1, [sp, #0xf4]
 	add r0, sp, #0x10
 	mov r4, r3
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	ldr r0, [sp, #0xe8]
 	ldr r1, [sp, #0xec]
 	str r0, [sp]
@@ -6296,7 +6296,7 @@ func_02055404: @ 0x02055404
 	str ip, [sp, #0xc]
 	bl func_02055480
 	add r0, sp, #0x10
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xc4
 	pop {r4, r5, r6, r7, lr}
 	add sp, sp, #0x10
@@ -6503,7 +6503,7 @@ func_02055704: @ 0x02055704
 	ldr r1, [sp, #0xf4]
 	add r0, sp, #0x10
 	mov r4, r3
-	bl func_02050B2C
+	bl Msg_InitAndLoadString
 	ldr r0, [sp, #0xe8]
 	ldr r1, [sp, #0xec]
 	str r0, [sp]
@@ -6518,7 +6518,7 @@ func_02055704: @ 0x02055704
 	str ip, [sp, #0xc]
 	bl func_02055780
 	add r0, sp, #0x10
-	bl func_02050BC4
+	bl Msg_FreeContext
 	add sp, sp, #0xc4
 	pop {r4, r5, r6, r7, lr}
 	add sp, sp, #0x10

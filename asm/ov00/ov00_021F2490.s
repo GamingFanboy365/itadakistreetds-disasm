@@ -8081,7 +8081,7 @@ ov00_func_021F8C14: @ 0x021F8C14
 .L_021F8CDC:
 	ldr r0, [r4, #0x2c]
 	ldr r1, [r4, #0x40]
-	bl ov00_func_021D7784
+	bl Board_ShowAreaMonopoly
 	cmp r0, #0
 	popne {r4, pc}
 	ldr r0, [r4, #0x40]
