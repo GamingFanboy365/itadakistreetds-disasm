@@ -357,11 +357,58 @@ def _fn_addresses():
                     if 'data_' not in m.group(1):
                         names.setdefault(m.group(1), set()).add((mod, a))
                     continue
-                w = re.match(r'\s*\.word 0x([0-9A-F]+)', line)
-                if w:
+                w = re.match(r'\s*\.word (?:0x([0-9A-F]+)|(\w+))', line)
+                if w and w.group(1):
                     ws.add(int(w.group(1), 16))
+                elif w:
+                    ws.add(w.group(2))          # a pointer written as a symbol
         _addr_cache.update(n=names, w=words, s=span)
     return _addr_cache['n'], _addr_cache['w'], _addr_cache['s']
+
+_ptr_cache = {}
+
+def pointer_users(fn):
+    """Functions that load (ldr rX, label) the address of a data block
+    holding a word that names fn, in modules that can be loaded with fn's.
+    None when some such block is not loaded by any function (its use is
+    unknown). A function that takes the block's address may call fn or
+    pass it on (e.g. register it as a scene callback)."""
+    if not _ptr_cache:
+        blocks, loads = {}, {}
+        for f in glob.glob(os.path.join(ROOT, 'asm', '*', '*.s')):
+            mod = os.path.basename(os.path.dirname(f))
+            label, cur = None, None
+            for line in open(f):
+                m = re.match(r'(\w+): @ 0x([0-9A-F]+)', line)
+                if m:
+                    if 'data_' in m.group(1):
+                        label = m.group(1)
+                    else:
+                        label, cur = None, m.group(1)
+                    continue
+                w = re.match(r'\s*\.word (?:0x([0-9A-F]+)|(\w+))', line)
+                if w:
+                    v = int(w.group(1), 16) if w.group(1) else w.group(2)
+                    blocks.setdefault(v, set()).add((mod, label))
+                    continue
+                l = re.match(r'\s+ldr\w*\s+\w+, (\w*data_[0-9A-F]+)$', line)
+                if l and cur:
+                    loads.setdefault((mod, l.group(1)), set()).add((mod, cur))
+        _ptr_cache.update(b=blocks, l=loads)
+    names, words, span = _fn_addresses()
+    out = set()
+    for mod, a in names.get(fn, ()):
+        lo, hi = span[mod]
+        for key in (fn, a, a | 1):
+            for omod, label in _ptr_cache['b'].get(key, ()):
+                olo, ohi = span.get(omod, (None, None))
+                if omod != mod and olo is not None and olo <= hi and lo <= ohi:
+                    continue
+                users = _ptr_cache['l'].get((omod, label)) if label else None
+                if not users:
+                    return None
+                out |= users
+    return out
 
 def address_taken(fn):
     """Does a data word anywhere that can be loaded with fn's module hold
@@ -374,7 +421,7 @@ def address_taken(fn):
             olo, ohi = span.get(other, (None, None))
             if other != mod and olo is not None and olo <= hi and lo <= ohi:
                 continue
-            if a in ws or (a | 1) in ws:
+            if a in ws or (a | 1) in ws or fn in ws:
                 return True
     return False
 
@@ -444,6 +491,66 @@ def obj_val(body, i, reg, words, fr, tregs, depth=0):
         return ('this', 0)
     c = _single_const(body, i, reg, words)
     return ('const', c) if c is not None else None
+
+_raw_cache = {}
+
+def _raw_body(mod, fn):
+    """fn's lines with label names kept (msgrefs.parse_asm drops them)."""
+    if mod not in _raw_cache:
+        d, cur = {}, None
+        for f in sorted(glob.glob(os.path.join(ROOT, 'asm', mod, '*.s'))):
+            for line in open(f):
+                m = re.match(r'(\w+): @ 0x[0-9A-F]+', line)
+                if m and 'data_' not in m.group(1):
+                    cur = d.setdefault(m.group(1), [])
+                elif m:
+                    cur = None
+                elif cur is not None and line.startswith('.L'):
+                    cur.append(line.split(':')[0])
+                elif cur is not None and line.startswith('\t') and not line.startswith('\t.'):
+                    cur.append(line.strip())
+        _raw_cache[mod] = d
+    return _raw_cache[mod].get(fn)
+
+def never_returns(mod, fn):
+    """True when control that enters fn can never leave it: no pop/ldm of
+    pc, no bx, no other write to pc except an `add pc, pc, rX` jump table,
+    every branch goes to one of fn's own labels, and the last instruction
+    is an unconditional branch (it does not run on into the next
+    function). It loops until the system is reset or powered off."""
+    body = _raw_body(mod, fn)
+    if not body:
+        return False
+    own = {q for q in body if q.startswith('.L')}
+    code = [q for q in body if not q.startswith('.L')]
+    for q in code:
+        if re.match(r'(pop|ldm)\w*\s.*\bpc\b', q) or re.match(r'bx\w*\s', q):
+            return False
+        if re.match(r'(mov|sub|ldr)\w*\s+pc\b', q) or \
+           (re.match(r'add\w*\s+pc\b', q) and not re.match(r'add\w*\s+pc, pc, \w+', q)):
+            return False
+        m = re.match(r'b(?:eq|ne|cs|cc|hs|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le|al)?\s+(\S+)$', q)
+        if m and m.group(1) not in own:
+            return False
+    return bool(code) and re.match(r'b\s+\.L\w+$', code[-1]) is not None
+
+def callee_closure(fn, limit=20000):
+    """Every function fn can call directly or indirectly through bl/blx
+    (names; pointer calls not followed)."""
+    if not hasattr(callee_closure, 'fwd'):
+        fwd = {}
+        for callee, cs in callmap().items():
+            for m, c in cs:
+                fwd.setdefault(c, set()).add(callee)
+        callee_closure.fwd = fwd
+    seen, todo = set(), [fn]
+    while todo and len(seen) < limit:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        todo += callee_closure.fwd.get(f, ())
+    return seen
 
 _this_cache = {}
 
