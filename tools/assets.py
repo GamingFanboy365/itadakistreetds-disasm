@@ -301,8 +301,9 @@ class CodeTrace:
 
     def reaches(self, fn, mod):
         """Can code of module mod run arm9 function fn? Through direct
-        calls (up to 8 deep), or fn or a caller has its address in a data
-        word that can be loaded with mod (a pointer call)."""
+        calls, or through functions that take the address of a data block
+        naming fn or a caller (gfxrefs.pointer_users), up to 8 deep; a
+        pointer whose block no function loads counts as reachable."""
         import gfxrefs
         key = (fn, mod)
         if key not in self._reach:
@@ -312,9 +313,10 @@ class CodeTrace:
                 if g in seen or d > 8:
                     continue
                 seen.add(g)
-                if gfxrefs.address_taken(g):
+                users = gfxrefs.pointer_users(g)     # pointer calls
+                if users is None:
                     hit = True
-                for m, c in self.callers.get(g, ()):
+                for m, c in sorted(set(self.callers.get(g, ())) | (users or set())):
                     if m == mod:
                         hit = True
                     todo.append((c, d + 1))
@@ -552,14 +554,38 @@ class CodeTrace:
             return table[up[0]][region], '%s:%s (calls %s)' % (up[0][0], up[0][1], fn[1])
         if up:
             return None                     # callers disagree
+        # a function fn calls as part of its own set-up
+        down = [f for f in table if table[f] and table[f].get(region) and f != fn and
+                fn in self.callers.get(f[1], ())]
+        if down:
+            if len({tuple(table[f][region]) for f in down}) == 1:
+                return table[down[0]][region], '%s:%s (called by %s)' % (down[0][0], down[0][1], fn[1])
+            return None
+        # another function of the same scene set-up (see near: fn's callers
+        # two levels up and what they call); all such loads must agree
+        names = self.near(fn)
+        cands = [f for f, pr in table.items() if f[0] in (fn[0], 'arm9') and f != fn and pr and
+                 pr.get(region) and f[1] in names]
+        if cands and len({tuple(table[f][region]) for f in cands}) == 1:
+            return table[cands[0]][region], '%s:%s (same scene set-up as %s)' % (cands[0][0], cands[0][1], fn[1])
+        if cands:
+            return None
+        # else the functions of fn's module that load this region and also
+        # load files from the folder of the file being drawn (the scene's
+        # own folder); they must all agree
+        folder = os.path.dirname(path)
+        cands = [f for f, pr in table.items() if f[0] == fn[0] and f != fn and pr and pr.get(region) and
+                 any(os.path.dirname(r[5]) == folder for r in self.byfn[f])]
+        if cands and len({tuple(table[f][region]) for f in cands}) == 1:
+            return table[cands[0]][region], '%s:%s (also loads files from %s/, for %s)' % (
+                cands[0][0], cands[0][1], folder.lstrip('/'), fn[1])
+        if cands:
+            return None
+        # else the one function in the whole module that loads this region
         cands = [f for f, pr in table.items() if f[0] == fn[0] and f != fn and pr and pr.get(region)]
-        if len(cands) > 1:
-            folder = os.path.dirname(path)
-            near = [f for f in cands if any(os.path.dirname(r[5]) == folder for r in self.byfn[f])]
-            distinct = {tuple(table[f][region]) for f in near}
-            cands = near[:1] if len(distinct) == 1 else []
         if len(cands) == 1:
-            return table[cands[0]][region], '%s:%s (loads it for %s)' % (cands[0][0], cands[0][1], fn[1])
+            return table[cands[0]][region], '%s:%s (the only load of it in %s, for %s)' % (
+                cands[0][0], cands[0][1], fn[0], fn[1])
         return None
 
     def palette_for(self, fn, region, path):
@@ -797,6 +823,10 @@ def pair_by_char_base(out, man, trace, done):
         cands = []
         for fn, le, lb, base, icg in loads:
             if le != eng or not (fn[0] in cmods or (fn[0] == 'arm9' and any(trace.reaches(fn, x) for x in cmods))):
+                continue
+            # a load inside a function that never returns cannot be in VRAM
+            # while code outside it shows the map
+            if gfxrefs.never_returns(*fn) and not any(c in gfxrefs.callee_closure(fn[1]) for _, _, c, _ in uses):
                 continue
             notes = [trace.same_chars(fn, eng, lb, (mod, c), int(d[1][2:])) for _, mod, c, d in uses]
             if all(notes) and os.path.exists(trace.path(icg)):

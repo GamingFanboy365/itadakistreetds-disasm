@@ -82,6 +82,24 @@ the writer (directly or through other functions: the arm9 message box runs
 inside ov00/ov01/ov02 scenes). This is coarser than the scene, so it can only
 leave a file unverified, never colour it wrongly.
 
+A file is drawn with the palette RAM of the function that loads it. When
+that function loads none for the region, the first of these that applies is
+used, and the manifest names it:
+
+1. the one value its callers' loads give (`calls …`),
+2. the one value the functions it calls give (`called by …`; the board's
+   `ov00_func_021D6CE8` copies `sys_m_bg.icg` and calls
+   `ov00_func_021D6D48`, which copies `sys_bg.icl`),
+3. the one value the other functions of its scene set-up give (`same scene
+   set-up as …`: its callers two levels up and what those call),
+4. the one value the functions of its module give that also load files
+   from the drawn file's folder (`also loads files from …`),
+5. the only function of its module that loads that region at all (`the
+   only load of it in …`).
+
+Any disagreement at a step stops the search, and the file is drawn with the
+palette guessed from file names.
+
 ### BG control
 
 `tools/gfxrefs.py` (`bg_controls`) evaluates every halfword store to a
@@ -226,10 +244,36 @@ BG proven to share the destination's char base. Each candidate is placed
 at its load offset. The map is drawn with the one candidate that holds
 every tile it uses. If another candidate's tiles overlap those, the map
 stays unverified and the manifest names the other loads. Example:
-`func_02033980`, a full-screen arm9 scene that ov00 jumps to
-(`ov00_func_02206E2C`), loads `lobby_bg_u.icg` to main BG1, where the
+`func_02033980`, a full-screen arm9 scene, loads `lobby_bg_u.icg` to main BG1, where the
 board keeps `sys_m_bg.icg`. Which one is in VRAM when a board window is
-shown is not proven from the code, so those windows are not paired.
+shown was not provable until `func_02033980` was found never to return
+(below). Board windows are now paired with `sys_m_bg.icg`/`sys_s_bg.icg`.
+They stay unverified: `info_all.icg` (the info screen) is also loaded over
+the first 256 tiles, and most of their colours are ones the board rewrites
+(player colours).
+
+### Code that never returns, and pointer calls
+
+`gfxrefs.never_returns` finds functions that control cannot leave. They
+have no `pop`/`ldm` of pc, no `bx`, and no other write to pc except an
+`add pc, pc, rX` jump table. Every branch goes to one of their own labels,
+and the last instruction is an unconditional branch. Seven functions
+qualify. One is `func_02033980`. ov00 passes `ov00_func_02206E2C`/`E38`,
+jumps to it, to a method (vtable +0x64) of the object at `0x021BF238`.
+The scene loads
+`lobby_bg_u.icg` and `atrade_bg_s.icg`, then loops forever. Its frame loop
+only waits, reads input, and copies its own maps; no task runner runs board
+code there. A tile set loaded inside such a function is therefore not a
+candidate for a map that code outside it shows, when that function cannot
+reach the map's copy routine.
+
+Pointers in data are written as hex addresses or as symbols
+(`.word ov00_func_021D6CE8`); both count. `gfxrefs.pointer_users(fn)`
+lists the functions that load the address of a data block naming fn. A
+function that takes that address can call fn or pass it on, for example to
+register a scene with `func_02031C68`. So "module M can run arm9 function
+F" follows direct calls and those users, up to 8 levels. A block that no
+function loads makes F count as reachable from anywhere.
 
 ### Object fields
 
@@ -260,7 +304,7 @@ else the largest that fits. It accepts that choice as evidence only if:
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
 | sprites (`.knce`, 241) | 186 | 31 | 24 | 0 |
-| maps (`.isc`, 290) | 51 | 94 | 82 | 63 (no tile set) |
+| maps (`.isc`, 290) | 51 | 102 | 86 | 51 (no tile set) |
 
 The 14 ending pictures (8bpp) are traced but stay unverified: they use
 colours 64–67, which ov02's result-screen message windows rewrite, and the
