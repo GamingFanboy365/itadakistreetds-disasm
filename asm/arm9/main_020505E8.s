@@ -1834,7 +1834,7 @@ func_02051A10: @ 0x02051A10
 	mov r5, r2
 	mov r0, r6
 	mov r4, r3
-	bl func_02031714
+	bl Bg_GetCharPtrByIndex
 	add r0, r0, r5, lsl #5
 	str r0, [r7, #4]
 	ldr r1, [sp, #0x18]
@@ -2980,7 +2980,7 @@ func_02052910: @ 0x02052910
 	cmp r0, #0
 	bne .L_0205293C
 	mov r0, r1
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r5, #4]
 .L_0205293C:
 	ldr r0, [r5]
@@ -5505,7 +5505,7 @@ func_020549C4: @ 0x020549C4
 	sub r1, r6, #7
 	mov r0, r4
 	str r1, [r5, #0x48]
-	bl func_02031714
+	bl Bg_GetCharPtrByIndex
 	ldr r1, [r5, #0x44]
 	cmp r4, #7
 	add r0, r0, r1, lsl #5
@@ -6657,11 +6657,11 @@ func_0205592C: @ 0x0205592C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
-	bl func_02031714
+	bl Bg_GetCharPtrByIndex
 	ldr r1, [r4, #8]
 	add r1, r0, r1, lsl #5
 	ldr r0, data_02055950
-	bl func_020326B4
+	bl File_LoadTo
 	pop {r4, pc}
 	.global data_02055950
 data_02055950: @ 0x02055950
@@ -6703,14 +6703,14 @@ func_020559A8: @ 0x020559A8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
-	bl func_02031714
+	bl Bg_GetCharPtrByIndex
 	ldrsh r2, [r4, #8]
 	ldr r1, data_02055A18
 	ldr r3, data_02055A1C
 	add r2, r0, r2, lsl #5
 	sub r3, r3, r1
 	mov r0, #3
-	bl func_02009E10
+	bl MI_DmaCopy32
 	ldr r0, [r4, #4]
 	ldrsh r1, [r4, #0xa]
 	cmp r0, #4
@@ -6726,7 +6726,7 @@ func_020559A8: @ 0x020559A8
 	add r2, r2, r3
 	sub r3, r0, r1
 	mov r0, #3
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, pc}
 	.global data_02055A18
 data_02055A18: @ 0x02055A18

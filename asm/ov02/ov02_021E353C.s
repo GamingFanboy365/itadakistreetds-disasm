@@ -236,7 +236,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	mov r0, #0
 	mov r2, #0x1e0
 	bl MemFill32
-	bl func_020315D0
+	bl Vram_DisableAndClearAll
 	ldr r1, ov02_data_021E38FC
 	mov r2, #0
 	strh r2, [r1]
@@ -330,7 +330,7 @@ ov02_func_021E3914: @ 0x021E3914
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r2, [r3]
 	ldr r1, ov02_data_021E398C
@@ -392,16 +392,16 @@ ov02_func_021E3994: @ 0x021E3994
 	and r3, r3, #0x43
 	orr r3, r3, #0x500
 	strh r3, [r2, #0xe]
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov02_data_021E3C34
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov02_data_021E3C38
 	ldr r1, ov02_data_021E3C3C
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov02_data_021E3C40
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov02_data_021E3C44
 	str r0, [r1, #0x10]
 	ldr r0, ov02_data_021E3C48

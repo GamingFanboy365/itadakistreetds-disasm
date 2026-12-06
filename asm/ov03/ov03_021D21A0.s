@@ -241,7 +241,7 @@ ov03_func_021D2478: @ 0x021D2478
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, #0xc0
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	mov r1, r4
 	mov r0, #1
 	bl ov03_func_021EF218
@@ -5110,7 +5110,7 @@ ov03_func_021D6098: @ 0x021D6098
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r1, [r3]
 	ldr r0, ov03_data_021D6350
@@ -8585,7 +8585,7 @@ ov03_func_021D889C: @ 0x021D889C
 	mov r0, r5
 	mov r1, #0
 	mov r2, #0x200
-	bl func_02005334
+	bl GX_LoadBGPltt
 	mov r0, r5
 	bl ov03_func_021EC460
 	ldr ip, ov03_data_021D8A28

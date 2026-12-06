@@ -952,7 +952,7 @@ func_02000C30: @ 0x02000C30
 	ldr r0, data_02000E5C
 	bl func_02046224
 .L_02000D54:
-	bl func_020315D0
+	bl Vram_DisableAndClearAll
 	ldr r1, data_02000E60
 	mov r0, #3
 	bl func_020317F4
@@ -3537,8 +3537,8 @@ data_02003060: @ 0x02003060
 data_02003064: @ 0x02003064
 	.word 0x020B9A20
 
-	arm_func_start func_02003068
-func_02003068: @ 0x02003068
+	arm_func_start GX_SetGraphicsMode
+GX_SetGraphicsMode: @ 0x02003068
 	push {r3, lr}
 	ldr r3, data_020030C4
 	mov lr, #0x4000000
@@ -5270,8 +5270,8 @@ G2_GetBG2ScrPtr: @ 0x02004230
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_020042B4
-func_020042B4: @ 0x020042B4
+	arm_func_start G2S_GetBG2ScrPtr
+G2S_GetBG2ScrPtr: @ 0x020042B4
 	ldr r1, data_02004324
 	ldr r0, [r1]
 	ldrh r1, [r1, #0xc]
@@ -5364,8 +5364,8 @@ G2_GetBG3ScrPtr: @ 0x02004328
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_020043AC
-func_020043AC: @ 0x020043AC
+	arm_func_start G2S_GetBG3ScrPtr
+G2S_GetBG3ScrPtr: @ 0x020043AC
 	ldr r1, data_0200441C
 	ldr r0, [r1]
 	ldrh r1, [r1, #0xe]
@@ -5472,8 +5472,8 @@ G2S_GetBG1CharPtr: @ 0x020044A8
 data_020044C4: @ 0x020044C4
 	.word 0x0400100A
 
-	arm_func_start func_020044C8
-func_020044C8: @ 0x020044C8
+	arm_func_start G2_GetBG2CharPtr
+G2_GetBG2CharPtr: @ 0x020044C8
 	mov r1, #0x4000000
 	ldr r0, [r1]
 	ldrh r2, [r1, #0xc]
@@ -5497,8 +5497,8 @@ func_020044C8: @ 0x020044C8
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02004518
-func_02004518: @ 0x02004518
+	arm_func_start G2S_GetBG2CharPtr
+G2S_GetBG2CharPtr: @ 0x02004518
 	ldr r1, data_02004554
 	ldr r0, [r1]
 	ldrh r1, [r1, #0xc]
@@ -5520,8 +5520,8 @@ func_02004518: @ 0x02004518
 data_02004554: @ 0x02004554
 	.word 0x04001000
 
-	arm_func_start func_02004558
-func_02004558: @ 0x02004558
+	arm_func_start G2_GetBG3CharPtr
+G2_GetBG3CharPtr: @ 0x02004558
 	mov r1, #0x4000000
 	ldr r0, [r1]
 	ldrh r2, [r1, #0xe]
@@ -5547,8 +5547,8 @@ func_02004558: @ 0x02004558
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_020045B0
-func_020045B0: @ 0x020045B0
+	arm_func_start G2S_GetBG3CharPtr
+G2S_GetBG3CharPtr: @ 0x020045B0
 	ldr r1, data_020045F4
 	ldr r0, [r1]
 	ldrh r1, [r1, #0xe]
@@ -6587,8 +6587,8 @@ func_020052F8: @ 0x020052F8
 data_02005330: @ 0x02005330
 	.word 0x04000468
 
-	arm_func_start func_02005334
-func_02005334: @ 0x02005334
+	arm_func_start GX_LoadBGPltt
+GX_LoadBGPltt: @ 0x02005334
 	push {r4, lr}
 	ldr r3, data_02005384
 	mov r4, r0
@@ -6602,7 +6602,7 @@ func_02005334: @ 0x02005334
 	bls .L_02005370
 	mov r1, r4
 	add r2, lr, #0x5000000
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, pc}
 .L_02005370:
 	mov r0, r4
@@ -6614,8 +6614,8 @@ func_02005334: @ 0x02005334
 data_02005384: @ 0x02005384
 	.word 0x020B9A24
 
-	arm_func_start func_02005388
-func_02005388: @ 0x02005388
+	arm_func_start GXS_LoadBGPltt
+GXS_LoadBGPltt: @ 0x02005388
 	push {r3, lr}
 	ldr r3, data_020053DC
 	mov lr, r0
@@ -6629,7 +6629,7 @@ func_02005388: @ 0x02005388
 	add r2, r1, #0x400
 	mov r1, lr
 	add r2, r2, #0x5000000
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r3, pc}
 .L_020053C4:
 	add r1, r1, #0x400
@@ -6642,8 +6642,8 @@ func_02005388: @ 0x02005388
 data_020053DC: @ 0x020053DC
 	.word 0x020B9A24
 
-	arm_func_start func_020053E0
-func_020053E0: @ 0x020053E0
+	arm_func_start GX_LoadOBJPltt
+GX_LoadOBJPltt: @ 0x020053E0
 	push {r3, lr}
 	ldr r3, data_02005434
 	mov lr, r0
@@ -6657,7 +6657,7 @@ func_020053E0: @ 0x020053E0
 	add r2, r1, #0x200
 	mov r1, lr
 	add r2, r2, #0x5000000
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r3, pc}
 .L_0200541C:
 	add r1, r1, #0x200
@@ -6670,8 +6670,8 @@ func_020053E0: @ 0x020053E0
 data_02005434: @ 0x02005434
 	.word 0x020B9A24
 
-	arm_func_start func_02005438
-func_02005438: @ 0x02005438
+	arm_func_start GXS_LoadOBJPltt
+GXS_LoadOBJPltt: @ 0x02005438
 	push {r3, lr}
 	ldr r3, data_0200548C
 	mov lr, r0
@@ -6685,7 +6685,7 @@ func_02005438: @ 0x02005438
 	add r2, r1, #0x600
 	mov r1, lr
 	add r2, r2, #0x5000000
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r3, pc}
 .L_02005474:
 	add r1, r1, #0x600
@@ -6698,8 +6698,8 @@ func_02005438: @ 0x02005438
 data_0200548C: @ 0x0200548C
 	.word 0x020B9A24
 
-	arm_func_start func_02005490
-func_02005490: @ 0x02005490
+	arm_func_start GX_LoadOAM
+GX_LoadOAM: @ 0x02005490
 	push {r4, lr}
 	ldr r3, data_020054E0
 	mov r4, r0
@@ -6713,7 +6713,7 @@ func_02005490: @ 0x02005490
 	bls .L_020054CC
 	mov r1, r4
 	add r2, lr, #0x7000000
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, pc}
 .L_020054CC:
 	mov r0, r4
@@ -6725,8 +6725,8 @@ func_02005490: @ 0x02005490
 data_020054E0: @ 0x020054E0
 	.word 0x020B9A24
 
-	arm_func_start func_020054E4
-func_020054E4: @ 0x020054E4
+	arm_func_start GXS_LoadOAM
+GXS_LoadOAM: @ 0x020054E4
 	push {r3, lr}
 	ldr r3, data_02005538
 	mov lr, r0
@@ -6740,7 +6740,7 @@ func_020054E4: @ 0x020054E4
 	add r2, r1, #0x400
 	mov r1, lr
 	add r2, r2, #0x7000000
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r3, pc}
 .L_02005520:
 	add r1, r1, #0x400
@@ -6753,8 +6753,8 @@ func_020054E4: @ 0x020054E4
 data_02005538: @ 0x02005538
 	.word 0x020B9A24
 
-	arm_func_start func_0200553C
-func_0200553C: @ 0x0200553C
+	arm_func_start GX_LoadOBJ
+GX_LoadOBJ: @ 0x0200553C
 	push {r4, lr}
 	ldr r3, data_02005590
 	mov r4, r0
@@ -6769,7 +6769,7 @@ func_0200553C: @ 0x0200553C
 	bls .L_0200557C
 	mov r1, r4
 	add r2, ip, lr
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, pc}
 .L_0200557C:
 	mov r0, r4
@@ -6781,8 +6781,8 @@ func_0200553C: @ 0x0200553C
 data_02005590: @ 0x02005590
 	.word 0x020B9A24
 
-	arm_func_start func_02005594
-func_02005594: @ 0x02005594
+	arm_func_start GXS_LoadOBJ
+GXS_LoadOBJ: @ 0x02005594
 	push {r4, lr}
 	ldr r3, data_020055E8
 	mov r4, r0
@@ -6797,7 +6797,7 @@ func_02005594: @ 0x02005594
 	bls .L_020055D4
 	mov r1, r4
 	add r2, ip, lr
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, pc}
 .L_020055D4:
 	mov r0, r4
@@ -6809,8 +6809,8 @@ func_02005594: @ 0x02005594
 data_020055E8: @ 0x020055E8
 	.word 0x020B9A24
 
-	arm_func_start func_020055EC
-func_020055EC: @ 0x020055EC
+	arm_func_start GX_LoadBG0Scr
+GX_LoadBG0Scr: @ 0x020055EC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6827,7 +6827,7 @@ func_020055EC: @ 0x020055EC
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_02005634:
 	mov r0, r6
@@ -6839,8 +6839,8 @@ func_020055EC: @ 0x020055EC
 data_02005648: @ 0x02005648
 	.word 0x020B9A24
 
-	arm_func_start func_0200564C
-func_0200564C: @ 0x0200564C
+	arm_func_start GXS_LoadBG0Scr
+GXS_LoadBG0Scr: @ 0x0200564C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6857,7 +6857,7 @@ func_0200564C: @ 0x0200564C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_02005694:
 	mov r0, r6
@@ -6869,8 +6869,8 @@ func_0200564C: @ 0x0200564C
 data_020056A8: @ 0x020056A8
 	.word 0x020B9A24
 
-	arm_func_start func_020056AC
-func_020056AC: @ 0x020056AC
+	arm_func_start GX_LoadBG1Scr
+GX_LoadBG1Scr: @ 0x020056AC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6887,7 +6887,7 @@ func_020056AC: @ 0x020056AC
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_020056F4:
 	mov r0, r6
@@ -6899,8 +6899,8 @@ func_020056AC: @ 0x020056AC
 data_02005708: @ 0x02005708
 	.word 0x020B9A24
 
-	arm_func_start func_0200570C
-func_0200570C: @ 0x0200570C
+	arm_func_start GXS_LoadBG1Scr
+GXS_LoadBG1Scr: @ 0x0200570C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6917,7 +6917,7 @@ func_0200570C: @ 0x0200570C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_02005754:
 	mov r0, r6
@@ -6929,8 +6929,8 @@ func_0200570C: @ 0x0200570C
 data_02005768: @ 0x02005768
 	.word 0x020B9A24
 
-	arm_func_start func_0200576C
-func_0200576C: @ 0x0200576C
+	arm_func_start GX_LoadBG2Scr
+GX_LoadBG2Scr: @ 0x0200576C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6947,7 +6947,7 @@ func_0200576C: @ 0x0200576C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_020057B4:
 	mov r0, r6
@@ -6959,13 +6959,13 @@ func_0200576C: @ 0x0200576C
 data_020057C8: @ 0x020057C8
 	.word 0x020B9A24
 
-	arm_func_start func_020057CC
-func_020057CC: @ 0x020057CC
+	arm_func_start GXS_LoadBG2Scr
+GXS_LoadBG2Scr: @ 0x020057CC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_020042B4
+	bl G2S_GetBG2ScrPtr
 	ldr r1, data_02005828
 	mov ip, r0
 	ldr r0, [r1]
@@ -6977,7 +6977,7 @@ func_020057CC: @ 0x020057CC
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_02005814:
 	mov r0, r6
@@ -6989,8 +6989,8 @@ func_020057CC: @ 0x020057CC
 data_02005828: @ 0x02005828
 	.word 0x020B9A24
 
-	arm_func_start func_0200582C
-func_0200582C: @ 0x0200582C
+	arm_func_start GX_LoadBG3Scr
+GX_LoadBG3Scr: @ 0x0200582C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -7007,7 +7007,7 @@ func_0200582C: @ 0x0200582C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_02005874:
 	mov r0, r6
@@ -7019,13 +7019,13 @@ func_0200582C: @ 0x0200582C
 data_02005888: @ 0x02005888
 	.word 0x020B9A24
 
-	arm_func_start func_0200588C
-func_0200588C: @ 0x0200588C
+	arm_func_start GXS_LoadBG3Scr
+GXS_LoadBG3Scr: @ 0x0200588C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_020043AC
+	bl G2S_GetBG3ScrPtr
 	ldr r1, data_020058E8
 	mov ip, r0
 	ldr r0, [r1]
@@ -7037,7 +7037,7 @@ func_0200588C: @ 0x0200588C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E80
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L_020058D4:
 	mov r0, r6
@@ -7049,8 +7049,8 @@ func_0200588C: @ 0x0200588C
 data_020058E8: @ 0x020058E8
 	.word 0x020B9A24
 
-	arm_func_start func_020058EC
-func_020058EC: @ 0x020058EC
+	arm_func_start GX_LoadBG0Char
+GX_LoadBG0Char: @ 0x020058EC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -7067,7 +7067,7 @@ func_020058EC: @ 0x020058EC
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L_02005934:
 	mov r0, r6
@@ -7079,8 +7079,8 @@ func_020058EC: @ 0x020058EC
 data_02005948: @ 0x02005948
 	.word 0x020B9A24
 
-	arm_func_start func_0200594C
-func_0200594C: @ 0x0200594C
+	arm_func_start GXS_LoadBG0Char
+GXS_LoadBG0Char: @ 0x0200594C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -7097,7 +7097,7 @@ func_0200594C: @ 0x0200594C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L_02005994:
 	mov r0, r6
@@ -7109,8 +7109,8 @@ func_0200594C: @ 0x0200594C
 data_020059A8: @ 0x020059A8
 	.word 0x020B9A24
 
-	arm_func_start func_020059AC
-func_020059AC: @ 0x020059AC
+	arm_func_start GX_LoadBG1Char
+GX_LoadBG1Char: @ 0x020059AC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -7127,7 +7127,7 @@ func_020059AC: @ 0x020059AC
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L_020059F4:
 	mov r0, r6
@@ -7139,8 +7139,8 @@ func_020059AC: @ 0x020059AC
 data_02005A08: @ 0x02005A08
 	.word 0x020B9A24
 
-	arm_func_start func_02005A0C
-func_02005A0C: @ 0x02005A0C
+	arm_func_start GXS_LoadBG1Char
+GXS_LoadBG1Char: @ 0x02005A0C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -7157,7 +7157,7 @@ func_02005A0C: @ 0x02005A0C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L_02005A54:
 	mov r0, r6
@@ -7169,13 +7169,13 @@ func_02005A0C: @ 0x02005A0C
 data_02005A68: @ 0x02005A68
 	.word 0x020B9A24
 
-	arm_func_start func_02005A6C
-func_02005A6C: @ 0x02005A6C
+	arm_func_start GX_LoadBG2Char
+GX_LoadBG2Char: @ 0x02005A6C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_020044C8
+	bl G2_GetBG2CharPtr
 	ldr r1, data_02005AC8
 	mov ip, r0
 	ldr r0, [r1]
@@ -7187,7 +7187,7 @@ func_02005A6C: @ 0x02005A6C
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L_02005AB4:
 	mov r0, r6
@@ -7199,13 +7199,13 @@ func_02005A6C: @ 0x02005A6C
 data_02005AC8: @ 0x02005AC8
 	.word 0x020B9A24
 
-	arm_func_start func_02005ACC
-func_02005ACC: @ 0x02005ACC
+	arm_func_start GX_LoadBG3Char
+GX_LoadBG3Char: @ 0x02005ACC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02004558
+	bl G2_GetBG3CharPtr
 	ldr r1, data_02005B28
 	mov ip, r0
 	ldr r0, [r1]
@@ -7217,7 +7217,7 @@ func_02005ACC: @ 0x02005ACC
 	mov r1, r6
 	mov r3, r4
 	add r2, ip, r5
-	bl func_02009E10
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L_02005B14:
 	mov r0, r6
@@ -7229,8 +7229,8 @@ func_02005ACC: @ 0x02005ACC
 data_02005B28: @ 0x02005B28
 	.word 0x020B9A24
 
-	arm_func_start func_02005B2C
-func_02005B2C: @ 0x02005B2C
+	arm_func_start GX_BeginLoadBGExtPltt
+GX_BeginLoadBGExtPltt: @ 0x02005B2C
 	push {r3, lr}
 	bl GX_ResetBankForBGExtPltt
 	ldr r1, data_02005BBC
@@ -7285,8 +7285,8 @@ data_02005BC4: @ 0x02005BC4
 data_02005BC8: @ 0x02005BC8
 	.word 0x06890000
 
-	arm_func_start func_02005BCC
-func_02005BCC: @ 0x02005BCC
+	arm_func_start GX_LoadBGExtPltt
+GX_LoadBGExtPltt: @ 0x02005BCC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	ldr ip, data_02005C34
@@ -7306,7 +7306,7 @@ func_02005BCC: @ 0x02005BCC
 	mov r0, lr
 	mov r2, r4
 	str ip, [sp, #4]
-	bl func_02009FB0
+	bl MI_DmaCopy32Async
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 .L_02005C24:
@@ -7321,8 +7321,8 @@ data_02005C34: @ 0x02005C34
 data_02005C38: @ 0x02005C38
 	.word 0x020B9A24
 
-	arm_func_start func_02005C3C
-func_02005C3C: @ 0x02005C3C
+	arm_func_start GX_EndLoadBGExtPltt
+GX_EndLoadBGExtPltt: @ 0x02005C3C
 	push {r3, lr}
 	ldr r0, data_02005C7C
 	mvn r1, #0
@@ -7347,8 +7347,8 @@ data_02005C7C: @ 0x02005C7C
 data_02005C80: @ 0x02005C80
 	.word 0x020CE400
 
-	arm_func_start func_02005C84
-func_02005C84: @ 0x02005C84
+	arm_func_start GX_BeginLoadOBJExtPltt
+GX_BeginLoadOBJExtPltt: @ 0x02005C84
 	push {r3, lr}
 	bl GX_ResetBankForOBJExtPltt
 	ldr r1, data_02005CC0
@@ -7375,8 +7375,8 @@ data_02005CC4: @ 0x02005CC4
 data_02005CC8: @ 0x02005CC8
 	.word 0x06890000
 
-	arm_func_start func_02005CCC
-func_02005CCC: @ 0x02005CCC
+	arm_func_start GX_LoadOBJExtPltt
+GX_LoadOBJExtPltt: @ 0x02005CCC
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	ldr r3, data_02005D30
@@ -7395,7 +7395,7 @@ func_02005CCC: @ 0x02005CCC
 	mov r1, r6
 	add r2, lr, r5
 	str ip, [sp, #4]
-	bl func_02009FB0
+	bl MI_DmaCopy32Async
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 .L_02005D20:
@@ -7410,8 +7410,8 @@ data_02005D30: @ 0x02005D30
 data_02005D34: @ 0x02005D34
 	.word 0x020CE400
 
-	arm_func_start func_02005D38
-func_02005D38: @ 0x02005D38
+	arm_func_start GX_EndLoadOBJExtPltt
+GX_EndLoadOBJExtPltt: @ 0x02005D38
 	push {r3, lr}
 	ldr r0, data_02005D74
 	mvn r1, #0
@@ -7435,8 +7435,8 @@ data_02005D74: @ 0x02005D74
 data_02005D78: @ 0x02005D78
 	.word 0x020CE400
 
-	arm_func_start func_02005D7C
-func_02005D7C: @ 0x02005D7C
+	arm_func_start GXS_BeginLoadOBJExtPltt
+GXS_BeginLoadOBJExtPltt: @ 0x02005D7C
 	push {r3, lr}
 	bl GX_ResetBankForSubOBJExtPltt
 	ldr r1, data_02005D90
@@ -7446,8 +7446,8 @@ func_02005D7C: @ 0x02005D7C
 data_02005D90: @ 0x02005D90
 	.word 0x020CE400
 
-	arm_func_start func_02005D94
-func_02005D94: @ 0x02005D94
+	arm_func_start GXS_LoadOBJExtPltt
+GXS_LoadOBJExtPltt: @ 0x02005D94
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r3, data_02005DF4
@@ -7464,7 +7464,7 @@ func_02005D94: @ 0x02005D94
 	mov r1, r4
 	add r2, r2, #0x6000000
 	str ip, [sp, #4]
-	bl func_02009FB0
+	bl MI_DmaCopy32Async
 	add sp, sp, #8
 	pop {r4, pc}
 .L_02005DE0:
@@ -7477,8 +7477,8 @@ func_02005D94: @ 0x02005D94
 data_02005DF4: @ 0x02005DF4
 	.word 0x020B9A24
 
-	arm_func_start func_02005DF8
-func_02005DF8: @ 0x02005DF8
+	arm_func_start GXS_EndLoadOBJExtPltt
+GXS_EndLoadOBJExtPltt: @ 0x02005DF8
 	push {r3, lr}
 	ldr r0, data_02005E30
 	mvn r1, #0
@@ -7570,7 +7570,7 @@ func_02005E94: @ 0x02005E94
 	mov r1, r7
 	mov r3, r5
 	add r2, lr, ip
-	bl func_02009E10
+	bl MI_DmaCopy32
 	b .L_02005F30
 .L_02005F20:
 	mov r0, r7
@@ -7589,7 +7589,7 @@ func_02005E94: @ 0x02005E94
 	add r1, r7, r5
 	sub r3, r6, r5
 	str ip, [sp, #4]
-	bl func_02009FB0
+	bl MI_DmaCopy32Async
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02005F68:
@@ -7610,7 +7610,7 @@ func_02005E94: @ 0x02005E94
 	mov r1, r7
 	mov r3, r6
 	str r4, [sp, #4]
-	bl func_02009FB0
+	bl MI_DmaCopy32Async
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02005FB4:
@@ -7694,7 +7694,7 @@ func_02006054: @ 0x02006054
 	mov r1, r6
 	add r2, lr, r5
 	str ip, [sp, #4]
-	bl func_02009FB0
+	bl MI_DmaCopy32Async
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 .L_020060A8:

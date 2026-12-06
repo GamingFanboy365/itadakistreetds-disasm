@@ -1886,7 +1886,7 @@ ov01_data_021FCF30: @ 0x021FCF30
 ov01_func_021FCF34: @ 0x021FCF34
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
-	bl func_020315D0
+	bl Vram_DisableAndClearAll
 	ldr r1, ov01_data_021FD024
 	mov r2, #0
 	strh r2, [r1]
@@ -1983,7 +1983,7 @@ ov01_func_021FD044: @ 0x021FD044
 	mov r0, #1
 	mov r2, r0
 	mov r1, #0
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r2, [r3]
 	ldr r1, ov01_data_021FD0CC
@@ -2056,14 +2056,14 @@ ov01_func_021FD0D4: @ 0x021FD0D4
 	mov r0, #0x20
 	bl GX_SetBankForOBJExtPltt
 	ldr r0, ov01_data_021FD368
-	bl func_020325BC
+	bl File_LoadToHeap
 	mov r4, r0
-	bl func_02005C84
+	bl GX_BeginLoadOBJExtPltt
 	mov r0, r4
 	mov r1, #0
 	mov r2, #0x200
-	bl func_02005CCC
-	bl func_02005D38
+	bl GX_LoadOBJExtPltt
+	bl GX_EndLoadOBJExtPltt
 	cmp r4, #0
 	beq .L_021FD1AC
 	mov r0, r4
@@ -2071,22 +2071,22 @@ ov01_func_021FD0D4: @ 0x021FD0D4
 .L_021FD1AC:
 	ldr r0, ov01_data_021FD36C
 	mov r1, #0x5000000
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov01_data_021FD370
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov01_data_021FD374
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r2, ov01_data_021FD378
 	ldr r1, ov01_data_021FD37C
 	str r0, [r2, #0x160]
 	ldr r0, ov01_data_021FD380
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov01_data_021FD384
 	ldr r1, ov01_data_021FD388
 	mov r2, #0x20
-	bl func_02032724
+	bl File_LoadToMax
 	ldr r0, ov01_data_021FD38C
 	bl func_02030494
 	ldr r1, ov01_data_021FD378
@@ -2291,34 +2291,34 @@ ov01_func_021FD3B8: @ 0x021FD3B8
 	and r3, r3, #0x43
 	orr r3, r3, #0x214
 	strh r3, [r4, #0xe]
-	bl func_02032724
+	bl File_LoadToMax
 	ldr r0, ov01_data_021FD754
 	ldr r1, ov01_data_021FD758
 	mov r2, #0x40
-	bl func_02032724
+	bl File_LoadToMax
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov01_data_021FD75C
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov01_data_021FD760
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov01_data_021FD764
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov01_data_021FD768
 	str r0, [r1, #0x164]
 	ldr r0, ov01_data_021FD76C
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov01_data_021FD768
 	str r0, [r1, #0x168]
 	ldr r0, ov01_data_021FD770
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r2, ov01_data_021FD768
 	ldr r1, ov01_data_021FD774
 	str r0, [r2, #0x16c]
 	ldr r0, ov01_data_021FD778
-	bl func_020326B4
+	bl File_LoadTo
 	mov sb, #0
 	ldr sl, ov01_data_021FD77C
 	mov r6, #5
@@ -4882,7 +4882,7 @@ ov01_func_021FF72C: @ 0x021FF72C
 	ldr r0, [r0, #0x164]
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov01_data_021FF934
 	ldrsh r0, [r0, #0xa8]
 	cmp r0, #2
@@ -4892,7 +4892,7 @@ ov01_func_021FF72C: @ 0x021FF72C
 	ldr r0, [r0, #0x168]
 	mov r2, #0x18
 	mov r3, #0x16
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov01_data_021FF93C
 	bl func_02051B38
 .L_021FF77C:
@@ -6059,7 +6059,7 @@ ov01_func_0220070C: @ 0x0220070C
 	ldr r0, [r0, #0x164]
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov01_data_02200CE0
 	mov r4, #0
 	ldrsh r0, [r0, #0x10]
@@ -6075,7 +6075,7 @@ ov01_func_0220070C: @ 0x0220070C
 	add r0, r0, #0x300
 	add r1, r5, r1, lsl #1
 	mov r3, #6
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov01_data_02200CD8
 	add r1, r4, #7
 	lsl r1, r1, #5
@@ -6085,7 +6085,7 @@ ov01_func_0220070C: @ 0x0220070C
 	add r1, r5, r1, lsl #1
 	mov r2, #0x18
 	mov r3, #6
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov01_data_02200CD8
 	add r1, r4, #0xd
 	lsl r1, r1, #5
@@ -6095,7 +6095,7 @@ ov01_func_0220070C: @ 0x0220070C
 	add r1, r5, r1, lsl #1
 	mov r2, #0x18
 	mov r3, #6
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov01_data_02200CE8
 	mov r1, #0x80
 	mov r2, #2
@@ -6518,11 +6518,11 @@ ov01_func_02200D3C: @ 0x02200D3C
 	ldr r0, ov01_data_02200D74
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	ldr r0, ov01_data_02200D78
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200582C
+	bl GX_LoadBG3Scr
 	pop {r3, pc}
 	.global ov01_data_02200D70
 ov01_data_02200D70: @ 0x02200D70
@@ -6543,19 +6543,19 @@ ov01_func_02200D7C: @ 0x02200D7C
 	ldr r0, ov01_data_02200DD0
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	ldr r0, ov01_data_02200DD4
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	ldr r0, ov01_data_02200DD8
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020057CC
+	bl GXS_LoadBG2Scr
 	ldr r0, ov01_data_02200DDC
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200588C
+	bl GXS_LoadBG3Scr
 	pop {r3, pc}
 	.global ov01_data_02200DD0
 ov01_data_02200DD0: @ 0x02200DD0

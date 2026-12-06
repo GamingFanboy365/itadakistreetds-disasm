@@ -28,8 +28,8 @@
 	.type func_02002C90, %function
 	.set ext_arm_02002F88, 0x02002F88
 	.type ext_arm_02002F88, %function
-	.set func_02003068, 0x02003068
-	.type func_02003068, %function
+	.set GX_SetGraphicsMode, 0x02003068
+	.type GX_SetGraphicsMode, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
 	.type GXS_SetGraphicsMode, %function
 	.set GX_SetBankForBG, 0x0200322C
@@ -44,8 +44,8 @@
 	.type GX_SetBankForSubBG, %function
 	.set GX_SetBankForSubOBJ, 0x02003D20
 	.type GX_SetBankForSubOBJ, %function
-	.set func_02004558, 0x02004558
-	.type func_02004558, %function
+	.set G2_GetBG3CharPtr, 0x02004558
+	.type G2_GetBG3CharPtr, %function
 	.set ext_arm_020045F8, 0x020045F8
 	.type ext_arm_020045F8, %function
 	.set ext_arm_02004614, 0x02004614
@@ -64,34 +64,34 @@
 	.type func_02004E6C, %function
 	.set func_02005130, 0x02005130
 	.type func_02005130, %function
-	.set func_02005334, 0x02005334
-	.type func_02005334, %function
-	.set func_02005388, 0x02005388
-	.type func_02005388, %function
-	.set func_020053E0, 0x020053E0
-	.type func_020053E0, %function
-	.set func_02005438, 0x02005438
-	.type func_02005438, %function
-	.set func_0200553C, 0x0200553C
-	.type func_0200553C, %function
-	.set func_0200564C, 0x0200564C
-	.type func_0200564C, %function
-	.set func_020056AC, 0x020056AC
-	.type func_020056AC, %function
-	.set func_0200570C, 0x0200570C
-	.type func_0200570C, %function
-	.set func_0200576C, 0x0200576C
-	.type func_0200576C, %function
-	.set func_020057CC, 0x020057CC
-	.type func_020057CC, %function
-	.set func_0200582C, 0x0200582C
-	.type func_0200582C, %function
-	.set func_0200594C, 0x0200594C
-	.type func_0200594C, %function
-	.set func_020059AC, 0x020059AC
-	.type func_020059AC, %function
-	.set func_02005A6C, 0x02005A6C
-	.type func_02005A6C, %function
+	.set GX_LoadBGPltt, 0x02005334
+	.type GX_LoadBGPltt, %function
+	.set GXS_LoadBGPltt, 0x02005388
+	.type GXS_LoadBGPltt, %function
+	.set GX_LoadOBJPltt, 0x020053E0
+	.type GX_LoadOBJPltt, %function
+	.set GXS_LoadOBJPltt, 0x02005438
+	.type GXS_LoadOBJPltt, %function
+	.set GX_LoadOBJ, 0x0200553C
+	.type GX_LoadOBJ, %function
+	.set GXS_LoadBG0Scr, 0x0200564C
+	.type GXS_LoadBG0Scr, %function
+	.set GX_LoadBG1Scr, 0x020056AC
+	.type GX_LoadBG1Scr, %function
+	.set GXS_LoadBG1Scr, 0x0200570C
+	.type GXS_LoadBG1Scr, %function
+	.set GX_LoadBG2Scr, 0x0200576C
+	.type GX_LoadBG2Scr, %function
+	.set GXS_LoadBG2Scr, 0x020057CC
+	.type GXS_LoadBG2Scr, %function
+	.set GX_LoadBG3Scr, 0x0200582C
+	.type GX_LoadBG3Scr, %function
+	.set GXS_LoadBG0Char, 0x0200594C
+	.type GXS_LoadBG0Char, %function
+	.set GX_LoadBG1Char, 0x020059AC
+	.type GX_LoadBG1Char, %function
+	.set GX_LoadBG2Char, 0x02005A6C
+	.type GX_LoadBG2Char, %function
 	.set OS_DisableIrqMask, 0x02006330
 	.type OS_DisableIrqMask, %function
 	.set OS_EnableIrqMask, 0x02006378
@@ -126,8 +126,8 @@
 	.type func_02009990, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
-	.set func_02009E10, 0x02009E10
-	.type func_02009E10, %function
+	.set MI_DmaCopy32, 0x02009E10
+	.type MI_DmaCopy32, %function
 	.set MIi_CpuClear16, 0x0200A4EC
 	.type MIi_CpuClear16, %function
 	.set MIi_CpuCopy16, 0x0200A504
@@ -240,14 +240,14 @@
 	.type func_02030F60, %function
 	.set func_02030FE8, 0x02030FE8
 	.type func_02030FE8, %function
-	.set func_0203159C, 0x0203159C
-	.type func_0203159C, %function
-	.set func_020315D0, 0x020315D0
-	.type func_020315D0, %function
-	.set func_02031714, 0x02031714
-	.type func_02031714, %function
-	.set func_02031784, 0x02031784
-	.type func_02031784, %function
+	.set Vram_DisableAllBanks, 0x0203159C
+	.type Vram_DisableAllBanks, %function
+	.set Vram_DisableAndClearAll, 0x020315D0
+	.type Vram_DisableAndClearAll, %function
+	.set Bg_GetCharPtrByIndex, 0x02031714
+	.type Bg_GetCharPtrByIndex, %function
+	.set Bg_GetScrPtrByIndex, 0x02031784
+	.type Bg_GetScrPtrByIndex, %function
 	.set func_020317F4, 0x020317F4
 	.type func_020317F4, %function
 	.set func_020319A0, 0x020319A0
@@ -322,16 +322,16 @@
 	.type func_020324C8, %function
 	.set func_020324D8, 0x020324D8
 	.type func_020324D8, %function
-	.set func_020325BC, 0x020325BC
-	.type func_020325BC, %function
-	.set func_02032634, 0x02032634
-	.type func_02032634, %function
-	.set func_020326B4, 0x020326B4
-	.type func_020326B4, %function
-	.set func_02032724, 0x02032724
-	.type func_02032724, %function
-	.set func_020327A4, 0x020327A4
-	.type func_020327A4, %function
+	.set File_LoadToHeap, 0x020325BC
+	.type File_LoadToHeap, %function
+	.set File_LoadToHeapAligned, 0x02032634
+	.type File_LoadToHeapAligned, %function
+	.set File_LoadTo, 0x020326B4
+	.type File_LoadTo, %function
+	.set File_LoadToMax, 0x02032724
+	.type File_LoadToMax, %function
+	.set File_LoadRangeTo, 0x020327A4
+	.type File_LoadRangeTo, %function
 	.set func_0203288C, 0x0203288C
 	.type func_0203288C, %function
 	.set ext_arm_02032974, 0x02032974
@@ -792,14 +792,14 @@
 	.type ext_arm_02045AE8, %function
 	.set ext_arm_02045B20, 0x02045B20
 	.type ext_arm_02045B20, %function
-	.set func_02045B4C, 0x02045B4C
-	.type func_02045B4C, %function
-	.set func_02045B94, 0x02045B94
-	.type func_02045B94, %function
-	.set func_02045BFC, 0x02045BFC
-	.type func_02045BFC, %function
-	.set func_02045C48, 0x02045C48
-	.type func_02045C48, %function
+	.set BgMap_CopyRect, 0x02045B4C
+	.type BgMap_CopyRect, %function
+	.set BgMap_CopyRectWithPalette, 0x02045B94
+	.type BgMap_CopyRectWithPalette, %function
+	.set BgMap_CopyRectStride, 0x02045BFC
+	.type BgMap_CopyRectStride, %function
+	.set BgMap_CopyRectStrideWithPalette, 0x02045C48
+	.type BgMap_CopyRectStrideWithPalette, %function
 	.set func_02045CB4, 0x02045CB4
 	.type func_02045CB4, %function
 	.set func_02045CF8, 0x02045CF8

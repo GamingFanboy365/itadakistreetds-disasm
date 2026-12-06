@@ -285,7 +285,7 @@ ov21_data_022514B0: @ 0x022514B0
 	arm_func_start ov21_func_022514B4
 ov21_func_022514B4: @ 0x022514B4
 	push {r3, r4, r5, lr}
-	bl func_0203159C
+	bl Vram_DisableAllBanks
 	ldr r0, ov21_data_022516F4
 	mov r2, #0
 	strh r2, [r0]
@@ -298,7 +298,7 @@ ov21_func_022514B4: @ 0x022514B4
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r2, [r3]
 	ldr r1, ov21_data_022516F8
@@ -455,15 +455,15 @@ ov21_func_02251708: @ 0x02251708
 	bne .L_0225173C
 	ldr r0, ov21_data_02251964
 	ldr r1, ov21_data_02251968
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov21_data_0225196C
 	ldr r1, ov21_data_02251970
-	bl func_020326B4
+	bl File_LoadTo
 .L_0225173C:
 	bl G2_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov21_data_02251974
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov21_data_02251960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x128]
@@ -472,28 +472,28 @@ ov21_func_02251708: @ 0x02251708
 	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov21_data_02251978
-	bl func_020326B4
+	bl File_LoadTo
 .L_02251770:
 	ldr r0, ov21_data_0225197C
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r8]
 	ldr r0, ov21_data_02251980
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r8, #4]
 	ldr r0, ov21_data_02251984
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r8, #8]
 	ldr r0, ov21_data_02251988
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r8, #0x14]
 	ldr r0, ov21_data_0225198C
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r8, #0x18]
 	ldr r0, ov21_data_02251990
-	bl func_020325BC
+	bl File_LoadToHeap
 	mov r4, r0
 	ldr r0, ov21_data_02251994
-	bl func_020325BC
+	bl File_LoadToHeap
 	mov r5, r0
 	mov r0, #0xb00
 	bl Mem_Alloc
@@ -671,10 +671,10 @@ ov21_func_022519B4: @ 0x022519B4
 	push {r3, lr}
 	ldr r0, ov21_data_022519D4
 	ldr r1, ov21_data_022519D8
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov21_data_022519DC
 	mov r1, #0x5000000
-	bl func_020326B4
+	bl File_LoadTo
 	pop {r3, pc}
 	.global ov21_data_022519D4
 ov21_data_022519D4: @ 0x022519D4
@@ -1774,21 +1774,21 @@ ov21_func_0225234C: @ 0x0225234C
 	mov r2, #0x20
 	ldr r0, [r0, #0x40]
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov21_data_02252960
 	ldr r1, ov21_data_02252980
 	ldr r0, [r0]
 	mov r2, #0x20
 	ldr r0, [r0, #0x44]
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov21_data_02252960
 	ldr r1, ov21_data_02252984
 	ldr r0, [r0]
 	mov r2, #0x20
 	ldr r0, [r0, #0x48]
 	mov r3, #0x2c
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x4c]
@@ -1797,7 +1797,7 @@ ov21_func_0225234C: @ 0x0225234C
 	ldr r1, ov21_data_02252988
 	mov r2, #0x20
 	mov r3, #0x2c
-	bl func_02045B4C
+	bl BgMap_CopyRect
 .L_022528EC:
 	ldr r0, ov21_data_02252960
 	ldr r1, ov21_data_02252958
@@ -1805,14 +1805,14 @@ ov21_func_0225234C: @ 0x0225234C
 	mov r2, #0x20
 	ldr r0, [r0, #0x50]
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov21_data_02252960
 	ldr r1, ov21_data_0225298C
 	ldr r0, [r0]
 	mov r2, #0x20
 	ldr r0, [r0, #0x54]
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov21_data_02252968
 	bl func_02054AE8
 	ldr r0, ov21_data_02252960
@@ -2936,38 +2936,38 @@ ov21_func_022536B8: @ 0x022536B8
 	ldr r0, ov21_data_022537F8
 	mov r1, #0
 	mov r2, #0x1000
-	bl func_020055EC
+	bl GX_LoadBG0Scr
 	ldr r0, ov21_data_022537FC
 	mov r1, #0
 	mov r2, #0x1000
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	ldr r0, ov21_data_02253800
 	mov r1, #0
 	mov r2, #0x1000
-	bl func_0200576C
+	bl GX_LoadBG2Scr
 	ldr r0, ov21_data_02253804
 	mov r1, #0
 	mov r2, #0x1000
-	bl func_0200582C
+	bl GX_LoadBG3Scr
 	ldr r0, ov21_data_02253808
 	mov r1, #0x4000
 	bl DC_FlushRange
 	ldr r0, ov21_data_02253808
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	ldr r0, ov21_data_0225380C
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	ldr r0, ov21_data_02253810
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020057CC
+	bl GXS_LoadBG2Scr
 	ldr r0, ov21_data_02253814
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200588C
+	bl GXS_LoadBG3Scr
 	pop {r3, pc}
 	.global ov21_data_022537E8
 ov21_data_022537E8: @ 0x022537E8

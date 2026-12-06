@@ -6613,7 +6613,7 @@ func_0203D7B0: @ 0x0203D7B0
 	bx ip
 	.global data_0203D7C0
 data_0203D7C0: @ 0x0203D7C0
-	.word func_02032634
+	.word File_LoadToHeapAligned
 
 	arm_func_start func_0203D7C4
 func_0203D7C4: @ 0x0203D7C4

@@ -4297,7 +4297,7 @@ ov03_func_021ED7D0: @ 0x021ED7D0
 	ldr r0, [r2, #0x748]
 	mov r2, r5
 	lsl r1, r1, #5
-	bl func_020058EC
+	bl GX_LoadBG0Char
 	b .L_021ED888
 .L_021ED848:
 	ldr r1, ov03_data_021ED8A0
@@ -4315,7 +4315,7 @@ ov03_func_021ED7D0: @ 0x021ED7D0
 	ldr r0, [r2, #0x780]
 	mov r2, r5
 	lsl r1, r1, #5
-	bl func_0200594C
+	bl GXS_LoadBG0Char
 .L_021ED888:
 	mov r0, #0
 	strb r0, [r4]
@@ -5855,13 +5855,13 @@ ov03_func_021EEB3C: @ 0x021EEB3C
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, #0x400
-	bl func_02005490
+	bl GX_LoadOAM
 	ldr r0, ov03_data_021EEB88
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, #0x400
 	add r0, r0, #0x400
-	bl func_020054E4
+	bl GXS_LoadOAM
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021EEB88

@@ -44,14 +44,8 @@ def cstring(images, addr):
                 return s if EXT.search(s) else None
     return None
 
-# Char-base getters not named in the symbols, identified by the register
-# they read (BGxCNT char base bits, like the named SDK getters):
-#   func_020044C8 main BG2CNT, func_02004558 main BG3CNT,
-#   func_02004518 sub BG2CNT, func_020045B0 sub BG3CNT
-CHAR_GETTERS = {'func_020044C8': ('main', 'BG2'), 'func_02004558': ('main', 'BG3'),
-                'func_02004518': ('sub', 'BG2'), 'func_020045B0': ('sub', 'BG3')}
-# func_02031714(i): char base of BG i (0-3 main BG0-3, 4-7 sub BG0-3)
-CHAR_BY_INDEX = 'func_02031714'
+# Bg_GetCharPtrByIndex(i): char base of BG i (0-3 main BG0-3, 4-7 sub BG0-3)
+CHAR_BY_INDEX = 'Bg_GetCharPtrByIndex'
 
 def _getter_at(body, j):
     """('vram', engine, 'BGn', 'char'|'scr') if body[j] calls a getter."""
@@ -59,8 +53,6 @@ def _getter_at(body, j):
     if g:
         return ('vram', 'main' if g.group(1) == 'G2' else 'sub', g.group(2), g.group(3).lower())
     c = re.match(r'(?:bl|blx)\s+(\w+)$', body[j])
-    if c and c.group(1) in CHAR_GETTERS:
-        return ('vram',) + CHAR_GETTERS[c.group(1)] + ('char',)
     if c and c.group(1) == CHAR_BY_INDEX:
         k = j - 1                            # r0 = constant index just before
         while k >= 0 and body[k] != 'LABEL':
@@ -129,9 +121,9 @@ WRAPPERS = {
     'ov01_func_021D112C': ('ov01', 'func_02030494', 0, lambda a: [None, None, None, None, None]),
     # func_02030534(path, engine, func_02030E24(engine), 0)
     'ov01_func_021D1138': ('ov01', 'func_02030534', 1, lambda a: [None, a[0], None, ('const', 0), None]),
-    # buf = func_020325BC(path); copy 0x200 bytes to OBJ palette RAM, main
-    # (func_020053E0) if engine == 1, else sub (func_02005438)
-    'ov01_func_021D10D4': ('ov01', 'func_020326B4', 1, lambda a: None if _const(a[0]) is None else
+    # buf = File_LoadToHeap(path); copy 0x200 bytes to OBJ palette RAM, main
+    # (GX_LoadOBJPltt) if engine == 1, else sub (GXS_LoadOBJPltt)
+    'ov01_func_021D10D4': ('ov01', 'File_LoadTo', 1, lambda a: None if _const(a[0]) is None else
                            [None, ('const', 0x05000200 if _const(a[0]) == 1 else 0x05000600), None, None, None]),
 }
 
@@ -204,14 +196,14 @@ def _refs(mods=None):
 # ext palette uploaders (src, byte offset into the engine's ext palette, size).
 # They copy to the ext-palette VRAM bank after the matching GX_ResetBankFor*,
 # and the GX_SetBankFor* that follows also turns the DISPCNT ext-palette bit on.
-EXT_UPLOAD = {'func_02005BCC': 'ext_bg_main', 'func_02005CCC': 'ext_obj_main',
-              'func_02005D94': 'ext_obj_sub'}
-HEAP_LOAD = 'func_020325BC'   # path -> heap buffer
+EXT_UPLOAD = {'GX_LoadBGExtPltt': 'ext_bg_main', 'GX_LoadOBJExtPltt': 'ext_obj_main',
+              'GXS_LoadOBJExtPltt': 'ext_obj_sub'}
+HEAP_LOAD = 'File_LoadToHeap'   # path -> heap buffer
 
 def ext_loads(mods=None, found=None):
     """[(module, caller, region, path, offset, size)] for every ext palette
     upload whose source is the heap copy of a constant-path file, loaded in
-    the same straight-line run: buf = func_020325BC(path); ...; upload(buf, off, size)."""
+    the same straight-line run: buf = File_LoadToHeap(path); ...; upload(buf, off, size)."""
     allm = sorted(m for m in os.listdir(os.path.join(ROOT, 'asm')) if os.path.isdir(os.path.join(ROOT, 'asm', m)))
     found = found if found is not None else refs(mods)
     at = {(r[0], r[1], r[2]): r[5] for r in found if r[3] == HEAP_LOAD and r[4] == 0}
@@ -263,7 +255,7 @@ def ext_loads(mods=None, found=None):
 
 # ov01_func_021D0134(engine, slot, count): sprintf("%s/%s", "/Other_scene/shop",
 # "Ava.icl"), heap-load it, upload 0x200 bytes at slot << 9 as the main
-# (engine 1, func_02005CCC) or sub (engine 2, func_02005D94) OBJ extended
+# (engine 1, GX_LoadOBJExtPltt) or sub (engine 2, GXS_LoadOBJExtPltt) OBJ extended
 # palette, then reserve VRAM for `count` shop avatars on that engine.
 EXT_WRAPPERS = {'ov01_func_021D0134': ('ov01', '/Other_scene/shop/Ava.icl', 0, 1)}
 
@@ -321,8 +313,8 @@ def callers(mods=None):
 
 # palette copiers (src, byte offset, size) -> palette RAM region + offset;
 # a CPU copy for small sizes, DMA otherwise (asm/arm9/main_02000000.s)
-PLTT_COPY = {'func_02005334': 0x05000000, 'func_020053E0': 0x05000200,
-             'func_02005388': 0x05000400, 'func_02005438': 0x05000600}
+PLTT_COPY = {'GX_LoadBGPltt': 0x05000000, 'GX_LoadOBJPltt': 0x05000200,
+             'GXS_LoadBGPltt': 0x05000400, 'GXS_LoadOBJPltt': 0x05000600}
 
 def _base_reg_const(body, i, reg, words, fr):
     a = msgrefs.trace(body, i, reg, words, fr)
@@ -611,7 +603,7 @@ def field_addrs(m, name, body, j, reg, words, fr, tregs, off):
 
 def heap_fields(mods=None, found=None):
     """{address: path}: a global field that receives the heap copy of a
-    constant-path file (buf = func_020325BC(path); str r0, [base, #off])."""
+    constant-path file (buf = File_LoadToHeap(path); str r0, [base, #off])."""
     found = found if found is not None else refs(mods)
     at = {(r[0], r[1], r[2]): r[5] for r in found if r[3] == HEAP_LOAD and r[4] == 0}
     out = {}
@@ -1035,13 +1027,13 @@ def bg_controls(mods=None):
 
 # Rectangle copiers into a 32-wide BG map (destination row step 0x40 bytes).
 # name -> index of the argument that is the SOURCE row length in entries:
-#   func_02045B4C(src, dst, w, h)              rows of w, source step w
-#   func_02045B94(src, pal, dst, w, h)         the same, palette bits set
-#   func_02045BFC(src, srcw, dst, w, h)        source step srcw
-#   func_02045C48(src, pal, srcw, dst, w, h)   source step srcw, palette set
-MAP_COPIERS = {'func_02045B4C': 2, 'func_02045B94': 3, 'func_02045BFC': 1, 'func_02045C48': 2}
+#   BgMap_CopyRect(src, dst, w, h)              rows of w, source step w
+#   BgMap_CopyRectWithPalette(src, pal, dst, w, h)         the same, palette bits set
+#   BgMap_CopyRectStride(src, srcw, dst, w, h)        source step srcw
+#   BgMap_CopyRectStrideWithPalette(src, pal, srcw, dst, w, h)   source step srcw, palette set
+MAP_COPIERS = {'BgMap_CopyRect': 2, 'BgMap_CopyRectWithPalette': 3, 'BgMap_CopyRectStride': 1, 'BgMap_CopyRectStrideWithPalette': 2}
 # argument holding the destination (a BG map shadow buffer, below)
-MAP_COPY_DST = {'func_02045B4C': 1, 'func_02045B94': 2, 'func_02045BFC': 2, 'func_02045C48': 3}
+MAP_COPY_DST = {'BgMap_CopyRect': 1, 'BgMap_CopyRectWithPalette': 2, 'BgMap_CopyRectStride': 2, 'BgMap_CopyRectStrideWithPalette': 3}
 # BG map shadow buffers: 0x021A0140 + 0x1000 * i, i = 0-3 main BG0-3 and
 # 4-7 sub BG0-3 (func_02051A10 and func_020549C4 copy them to the BGs)
 SHADOW_MAPS = 0x021A0140
@@ -1054,9 +1046,9 @@ def shadow_bg(v):
     return ('main' if i < 4 else 'sub', 'BG%d' % (i % 4))
 
 # heap tile sets copied into a BG's char base: (src, byte offset, size)
-CHAR_COPIERS = {'func_020058EC': ('main', 'BG0'), 'func_0200594C': ('sub', 'BG0'),
-                'func_020059AC': ('main', 'BG1'), 'func_02005A0C': ('sub', 'BG1'),
-                'func_02005A6C': ('main', 'BG2'), 'func_02005ACC': ('main', 'BG3')}
+CHAR_COPIERS = {'GX_LoadBG0Char': ('main', 'BG0'), 'GXS_LoadBG0Char': ('sub', 'BG0'),
+                'GX_LoadBG1Char': ('main', 'BG1'), 'GXS_LoadBG1Char': ('sub', 'BG1'),
+                'GX_LoadBG2Char': ('main', 'BG2'), 'GX_LoadBG3Char': ('main', 'BG3')}
 
 def char_copies(mods=None, found=None):
     """[(module, fn, icg path, engine, 'BGn', byte offset)] for heap tile
@@ -1078,7 +1070,7 @@ def char_copies(mods=None, found=None):
                 if p and off and off[0] == 'const':
                     out.append((m, name, p) + CHAR_COPIERS[c.group(1)] + (off[1],))
     return out
-HEAP_LOADS = ('func_020325BC', 'func_02032634')
+HEAP_LOADS = ('File_LoadToHeap', 'File_LoadToHeapAligned')
 
 def _heap_src(m, name, body, i, reg, words, fr, at, fields, depth=0):
     """Path of the heap-loaded file reg points into at body[i]: through

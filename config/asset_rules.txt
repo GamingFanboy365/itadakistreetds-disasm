@@ -65,12 +65,12 @@ runtime-colours ov00 bg_main  13-15 0-15
 #
 # Other direct writes whose source is computed at run time:
 #   ov01_func_021DA05C  heap buffer obj+0x1e0, 0x60 bytes to sub BG 0x1a0
-#                       (slots 13-15) with func_02005388
+#                       (slots 13-15) with GXS_LoadBGPltt
 #   ov01_func_021D93D4  0x14 bytes from a frame table to OBJ main 0x60
-#                       (slot 3, colours 0-9) with func_020053E0
+#                       (slot 3, colours 0-9) with GX_LoadOBJPltt
 #   ov03_func_021D889C  a whole 0x200-byte palette built from ov03's own
 #                       loader (ov03_func_021EC49C), slots 6-7 copied over 2-3
-#                       on one branch, to main BG with func_02005334
+#                       on one branch, to main BG with GX_LoadBGPltt
 #   func_0209CD94       chat: colours 13-15 of BG slot r1 from chat_bg.icl or
 #                       chat_bg_light.icl (picked at run time) to sub BG
 runtime-colours ov01 bg_sub   13-15 0-15
@@ -136,7 +136,7 @@ obj-palette /casino/v64_casi_logo4.knce 1 /casino/casi_logo.icl 0,0x20
 # can produce; {} in the tile path stands for the map's own path minus .isc.
 #
 # Ending pictures (ov02). ov02_func_021E1950 (the ending set-up) calls
-# func_020315D0 (every VRAM bank disabled, palette RAM cleared), then
+# Vram_DisableAndClearAll (every VRAM bank disabled, palette RAM cleared), then
 # ov02_func_021E1A94 sets main BG1CNT = (BG1CNT & 0x43) | 0x784 (256 colours,
 # char base 1, screen base 7, 256x256), loads end_u_256.icl to 0x05000000 and
 # calls ov02_func_021E1FE0(0). ov02_func_021E1FE0(i) builds

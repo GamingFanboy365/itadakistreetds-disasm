@@ -319,7 +319,7 @@ ov00_func_021DA65C: @ 0x021DA65C
 	str r0, [r5, #0x4c]
 	mov r1, r0
 	mov r0, r4
-	bl func_020326B4
+	bl File_LoadTo
 	str r0, [r5, #0x58]
 	ldr r0, [r5, #0x4c]
 	str r0, [r5, #0x50]
@@ -3031,7 +3031,7 @@ ov00_func_021DC3F8: @ 0x021DC3F8
 	mov r0, #0
 	mov r2, #0xc
 	bl MemFill32
-	bl func_020315D0
+	bl Vram_DisableAndClearAll
 	b .L_021DC4D8
 .L_021DC4BC:
 	mov r0, #1
@@ -3040,7 +3040,7 @@ ov00_func_021DC3F8: @ 0x021DC3F8
 	ldr r0, ov00_data_021DC8B4
 	ldr r0, [r0]
 	bl ov00_func_022091C4
-	bl func_0203159C
+	bl Vram_DisableAllBanks
 .L_021DC4D8:
 	bl ov00_func_021DFE20
 	cmp r4, #0
@@ -7899,7 +7899,7 @@ ov00_func_021DFE20: @ 0x021DFE20
 	mov r0, #1
 	mov r2, r0
 	mov r1, #0
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	ldr r0, ov00_data_021DFF04

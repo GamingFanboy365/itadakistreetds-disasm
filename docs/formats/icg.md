@@ -5,10 +5,10 @@
 The file does not say which depth it uses; the BG's control register does
 (BGxCNT bit 7, see [graphics.md](graphics.md)).
 
-Usually loaded whole with `func_020326B4(path, dest)`. `dest` is a BG
+Usually loaded whole with `File_LoadTo(path, dest)`. `dest` is a BG
 character base from the SDK getters (`G2_GetBGnCharPtr` = main engine,
 `G2S_GetBGnCharPtr` = sub engine), so the code shows which engine and BG a
-tile set goes to. A few are loaded to the heap (`func_020325BC`) instead.
+tile set goes to. A few are loaded to the heap (`File_LoadToHeap`) instead.
 
 The palette and maps that go with a tile set are separate files
 ([`.icl`](icl.md), [`.isc`](isc.md)), paired only by the scene code.

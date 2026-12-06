@@ -185,9 +185,9 @@ class CodeTrace:
     """Palette RAM per scene function, rebuilt from the loader calls."""
     REGIONS = ['bg_main', 'obj_main', 'bg_sub', 'obj_sub']   # 0x05000000 + 0x200 * i
     # callee: (path arg, destination arg, file-offset arg, size arg)
-    LOADERS = {'func_020326B4': (0, 1, None, None),   # whole file -> dest
-               'func_020327A4': (0, 2, 1, 3),         # file[off:off+size] -> dest
-               'func_02032724': (0, 1, None, 2)}      # file[:size] -> dest
+    LOADERS = {'File_LoadTo': (0, 1, None, None),   # whole file -> dest
+               'File_LoadRangeTo': (0, 2, 1, 3),         # file[off:off+size] -> dest
+               'File_LoadToMax': (0, 1, None, 2)}      # file[:size] -> dest
 
     def __init__(self, src):
         import gfxrefs
@@ -223,7 +223,7 @@ class CodeTrace:
             for c in cs:
                 self.callees[callee].add(c)
 
-    BANKS_OFF = ('func_020315D0', 'func_0203159C')   # all VRAM banks disabled
+    BANKS_OFF = ('Vram_DisableAndClearAll', 'Vram_DisableAllBanks')   # all VRAM banks disabled
 
     def map_shape(self, path, n):
         """(w, h, how) when every traced copy of this map (MAP_COPIERS)
@@ -342,10 +342,10 @@ class CodeTrace:
             return vals.pop(), how
         return None
 
-    # BG mode setters: func_02003068(r0 << 16 | r1 | r2 << 3 into DISPCNT,
+    # BG mode setters: GX_SetGraphicsMode(r0 << 16 | r1 | r2 << 3 into DISPCNT,
     # bits 0-3 and 16-19 cleared first) for the main engine, and
     # GXS_SetGraphicsMode(mode) for the sub engine (DISPCNT bits 0-2)
-    MODE_SET = {'main': ('func_02003068', 1), 'sub': ('GXS_SetGraphicsMode', 0)}
+    MODE_SET = {'main': ('GX_SetGraphicsMode', 1), 'sub': ('GXS_SetGraphicsMode', 0)}
     # BGs that are text BGs in each BG mode (GBATEK, DS Video BG Modes)
     TEXT_BGS = {0: (0, 1, 2, 3), 1: (0, 1, 2), 2: (0, 1), 3: (0, 1, 2), 4: (0, 1), 5: (0, 1)}
 
@@ -405,9 +405,9 @@ class CodeTrace:
             if d < 2:
                 todo += [(c, d + 1) for c in self.callers.get(f[1], ())]
         near = {f[1] for f in anc} | {callee for callee, cs in self.callees.items() if cs & anc}
-        # func_02005C3C / func_02005D38 / func_02005DF8 only map back the bank
+        # GX_EndLoadBGExtPltt / GX_EndLoadOBJExtPltt / GXS_EndLoadOBJExtPltt only map back the bank
         # GX_ResetBankFor*ExtPltt returned before an upload: no change
-        restore = ('func_02005C3C', 'func_02005D38', 'func_02005DF8')
+        restore = ('GX_EndLoadBGExtPltt', 'GX_EndLoadOBJExtPltt', 'GXS_EndLoadOBJExtPltt')
         vals = [(m, c, a) for m, c, a in gfxrefs.args_at_callers(setter, 0, self.callers, depth=0)
                 if c in near and c not in restore]
         if vals and all(a and a[1] for _, _, a in vals):

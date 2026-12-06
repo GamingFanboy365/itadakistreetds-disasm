@@ -4632,7 +4632,7 @@ ov03_func_021E58A8: @ 0x021E58A8
 	ldr r0, [r0]
 	mov r2, #0x600
 	add r0, r0, #4
-	bl func_0200576C
+	bl GX_LoadBG2Scr
 	ldr r0, ov03_data_021E5904
 	mov r1, #0
 	ldr r0, [r0]
@@ -6861,7 +6861,7 @@ ov03_func_021E73C8: @ 0x021E73C8
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, #0x600
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	ldr r0, ov03_data_021E7410
 	ldr r0, [r0]
 	bl ov03_func_021EC460

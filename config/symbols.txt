@@ -118,6 +118,58 @@ arm9 02004210 G2S_GetBG1ScrPtr
 arm9 02004454 G2S_GetBG0CharPtr
 arm9 020044A8 G2S_GetBG1CharPtr
 arm9 020030D0 GXS_SetGraphicsMode        # DB_DISPCNT bits 0-2
+arm9 02003068 GX_SetGraphicsMode         # (dispMode, bgMode, bg0_2d3d): DISPCNT bits 16-19 / 0-2 / 3
+arm9 020044C8 G2_GetBG2CharPtr           # BG2CNT char base + DISPCNT char offset; NULL if bitmap (mode>=5, bit 7)
+arm9 02004558 G2_GetBG3CharPtr           # BG3CNT; NULL in mode 6, or modes 3-5 with bit 7 (bitmap)
+arm9 02004518 G2S_GetBG2CharPtr          # DB_BG2CNT char base (0x06200000); NULL if bitmap
+arm9 020045B0 G2S_GetBG3CharPtr          # DB_BG3CNT; NULL if bitmap
+arm9 020042B4 G2S_GetBG2ScrPtr           # DB_BG2CNT screen base (x0x800, or x0x4000 for bitmap)
+arm9 020043AC G2S_GetBG3ScrPtr           # DB_BG3CNT
+
+# --- SDK: GX load functions (GX reference: pSrc, offset, szByte). Each uses DMA
+#     channel GXi_DmaId (word at 0x020B9A24) when it is not -1 and the size is
+#     above a small limit (0x1C bytes for 16-bit copies, 0x30 for 32-bit), else
+#     MIi_CpuCopy16/32.
+arm9 02005334 GX_LoadBGPltt              # 0x05000000 + offset
+arm9 020053E0 GX_LoadOBJPltt             # 0x05000200 + offset
+arm9 02005388 GXS_LoadBGPltt             # 0x05000400 + offset
+arm9 02005438 GXS_LoadOBJPltt            # 0x05000600 + offset
+arm9 02005490 GX_LoadOAM                 # 0x07000000 + offset
+arm9 020054E4 GXS_LoadOAM                # 0x07000400 + offset
+arm9 0200553C GX_LoadOBJ                 # 0x06400000 + offset
+arm9 02005594 GXS_LoadOBJ                # 0x06600000 + offset
+arm9 020055EC GX_LoadBG0Scr              # G2_GetBG0ScrPtr() + offset
+arm9 0200564C GXS_LoadBG0Scr             # G2S_GetBG0ScrPtr() + offset
+arm9 020056AC GX_LoadBG1Scr
+arm9 0200570C GXS_LoadBG1Scr
+arm9 0200576C GX_LoadBG2Scr
+arm9 020057CC GXS_LoadBG2Scr
+arm9 0200582C GX_LoadBG3Scr
+arm9 0200588C GXS_LoadBG3Scr
+arm9 020058EC GX_LoadBG0Char             # G2_GetBG0CharPtr() + offset
+arm9 0200594C GXS_LoadBG0Char
+arm9 020059AC GX_LoadBG1Char
+arm9 02005A0C GXS_LoadBG1Char
+arm9 02005A6C GX_LoadBG2Char
+arm9 02005ACC GX_LoadBG3Char
+#     Ext palettes: Begin maps the ext-palette banks to LCDC (GX_ResetBankFor*),
+#     Load(pSrc, destSlotAddr, szByte) copies to that LCDC address with
+#     MI_DmaCopy32Async or MIi_CpuCopy32, End waits for the DMA and gives the
+#     banks back (GX_SetBankFor*). State at 0x020CE400.
+arm9 02005B2C GX_BeginLoadBGExtPltt
+arm9 02005BCC GX_LoadBGExtPltt
+arm9 02005C3C GX_EndLoadBGExtPltt
+arm9 02005C84 GX_BeginLoadOBJExtPltt
+arm9 02005CCC GX_LoadOBJExtPltt
+arm9 02005D38 GX_EndLoadOBJExtPltt
+arm9 02005D7C GXS_BeginLoadOBJExtPltt
+arm9 02005D94 GXS_LoadOBJExtPltt         # LCDC bank I, 0x068A0000 + destSlotAddr
+arm9 02005DF8 GXS_EndLoadOBJExtPltt
+
+# --- SDK: MI DMA copies (MI reference: dmaNo, src, dest, size)
+arm9 02009E10 MI_DmaCopy32               # DMAxCNT 0x84000000 | size/4, waits for the busy bit
+arm9 02009E80 MI_DmaCopy16               # 0x80000000 | size/2, waits
+arm9 02009FB0 MI_DmaCopy32Async          # (+ callback, arg on stack): 0xC4000000 with a callback
 arm9 02004700 G3_MultMtx33               # GXFIFO <- 0x1A (MTX_MULT_3x3), then 9 words
 arm9 02004A3C G3X_GetClipMtx             # GXSTAT busy -> -1, else copy CLIPMTX_RESULT; 0
 arm9 02009D80 MI_SetWramBank             # byte write to WRAMCNT (0x04000247)
@@ -1002,3 +1054,23 @@ arm9 020452E4 TextCanvas_BlitNumGlyph7   # (glyph, canvas); 7 columns
 arm9 02044D8C TextCanvas_PutNumGlyph8    # (canvas, mode, glyph) -> advance
 arm9 02044E2C TextCanvas_PutBlank        # (canvas, width) -> width; blank columns
 arm9 02045414 TextCanvas_BlitBlank       # (canvas, width <= 8)
+
+# --- files, VRAM and BG helpers (game code, not SDK) ---------------------------
+#     The file loaders all FS_OpenFile the path, read, DC_FlushRange the
+#     buffer, FS_CloseFile, and store the byte count read at 0x0219C6D4.
+arm9 020325BC File_LoadToHeap            # (path) -> Mem_Alloc(file size) buffer holding the whole file
+arm9 02032634 File_LoadToHeapAligned     # (path, align) -> Mem_AllocAligned(file size, align) buffer
+arm9 020326B4 File_LoadTo                # (path, dst) whole file -> dst; returns bytes read
+arm9 02032724 File_LoadToMax             # (path, dst, max) first min(max, file size) bytes -> dst
+arm9 020327A4 File_LoadRangeTo           # (path, offset, dst, max): seek to offset, read up to max bytes
+arm9 02031714 Bg_GetCharPtrByIndex       # (i): i 0-3 G2_GetBG0-3CharPtr, 4-7 G2S_GetBG0-3CharPtr
+arm9 02031784 Bg_GetScrPtrByIndex        # (i): i 0-3 G2_GetBG0-3ScrPtr, 4-7 G2S_GetBG0-3ScrPtr
+arm9 0203159C Vram_DisableAllBanks       # GX_DisableBankFor* for BG, OBJ, ext palettes, sub, Tex, TexPltt, ClearImage
+#     Vram_DisableAndClearAll: Vram_DisableAllBanks, then banks A-I zeroed through
+#     LCDC (0xA4000 bytes), both OAMs filled with 0xC0, both palette RAMs zeroed.
+arm9 020315D0 Vram_DisableAndClearAll
+#     BG map rectangles: dst rows are 0x40 bytes apart (32 cells); w, h in cells
+arm9 02045B4C BgMap_CopyRect             # (src, dst, w, h): src rows w cells apart
+arm9 02045B94 BgMap_CopyRectWithPalette  # (src, pal, dst, w, h): cell & 0xFFF | pal << 12
+arm9 02045BFC BgMap_CopyRectStride       # (src, srcw, dst, w, h): src rows srcw cells apart
+arm9 02045C48 BgMap_CopyRectStrideWithPalette  # (src, pal, srcw, dst, w, h)

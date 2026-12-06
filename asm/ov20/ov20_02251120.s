@@ -44,19 +44,19 @@ ov20_func_02251154: @ 0x02251154
 	bl func_020549C4
 	ldr r0, ov20_data_022511C8
 	mov r1, #0x5000000
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov20_data_022511CC
 	ldr r1, ov20_data_022511D0
 	ldrsh r0, [r0, #0xce]
 	cmp r0, #0
 	bne .L_022511B0
 	ldr r0, ov20_data_022511D4
-	bl func_020326B4
+	bl File_LoadTo
 	add sp, sp, #8
 	pop {r3, pc}
 .L_022511B0:
 	ldr r0, ov20_data_022511D8
-	bl func_020326B4
+	bl File_LoadTo
 	add sp, sp, #8
 	pop {r3, pc}
 	.global ov20_data_022511C0
@@ -110,7 +110,7 @@ ov20_func_022511DC: @ 0x022511DC
 	ldr r4, [r0]
 	mov r0, r4
 	bl ext_arm_022091C4
-	bl func_0203159C
+	bl Vram_DisableAllBanks
 	ldr r0, ov20_data_022519B4
 	mov r2, #0
 	strh r2, [r0]
@@ -123,7 +123,7 @@ ov20_func_022511DC: @ 0x022511DC
 	mov r1, #0
 	mov r0, #1
 	mov r2, r1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r2, [r3]
 	ldr r1, ov20_data_022519B8
@@ -286,20 +286,20 @@ ov20_func_022511DC: @ 0x022511DC
 	cmp r0, #0
 	bne .L_02251508
 	ldr r0, ov20_data_022519E0
-	bl func_020326B4
+	bl File_LoadTo
 	b .L_02251510
 .L_02251508:
 	ldr r0, ov20_data_022519E4
-	bl func_020326B4
+	bl File_LoadTo
 .L_02251510:
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov20_data_022519E8
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov20_data_022519EC
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov20_data_022519A8
 	ldrsh r0, [r0, #0xce]
 	cmp r0, #0
@@ -307,15 +307,15 @@ ov20_func_022511DC: @ 0x022511DC
 	ldreq r4, ov20_data_022519F4
 	ldrne r0, ov20_data_022519F8
 	ldrne r4, ov20_data_022519FC
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #4]
 	ldr r0, ov20_data_02251A00
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #8]
 	mov r0, r4
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0xc]
 	ldr r0, ov20_data_02251A04
@@ -794,33 +794,33 @@ ov20_func_02251A1C: @ 0x02251A1C
 	ldr r0, [r0, #4]
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov20_data_02251C40
 	ldr r1, ov20_data_02251C54
 	ldr r0, [r0, #4]
 	mov r2, #0x20
 	add r0, r0, #0x600
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov20_data_02251C40
 	ldr r1, ov20_data_02251C58
 	ldr r0, [r0, #8]
 	mov r2, #0xe
 	mov r3, #0xc
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov20_data_02251C40
 	ldr r1, ov20_data_02251C3C
 	ldr r0, [r0, #0xc]
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov20_data_02251C40
 	ldr r1, ov20_data_02251C5C
 	ldr r0, [r0, #0xc]
 	mov r2, #0x20
 	add r0, r0, #0x600
 	mov r3, #0xe
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov20_data_02251C40
 	ldrsh r0, [r0, #0x86]
 	cmp r0, #5
@@ -892,30 +892,30 @@ ov20_func_02251C64: @ 0x02251C64
 	ldr r0, ov20_data_02251CF0
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020055EC
+	bl GX_LoadBG0Scr
 	ldr r0, ov20_data_02251CF4
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	ldr r0, ov20_data_02251CF8
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200576C
+	bl GX_LoadBG2Scr
 	ldr r0, ov20_data_02251CFC
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200582C
+	bl GX_LoadBG3Scr
 	ldr r0, ov20_data_02251D00
 	mov r1, #0x4000
 	bl DC_FlushRange
 	ldr r0, ov20_data_02251D00
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	ldr r0, ov20_data_02251D04
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	pop {r3, pc}
 	.global ov20_data_02251CF0
 ov20_data_02251CF0: @ 0x02251CF0
@@ -3678,7 +3678,7 @@ ov20_func_022541E8: @ 0x022541E8
 	add r0, r0, sl, lsl #1
 	mov r2, #0x20
 	add r3, r3, sl, lsl #1
-	bl func_02045C48
+	bl BgMap_CopyRectStrideWithPalette
 	mov r0, #9
 	str r0, [sp]
 	mov r0, #3
@@ -3692,7 +3692,7 @@ ov20_func_022541E8: @ 0x022541E8
 	add r1, sp, #0x24
 	ldrsh r1, [r1, r2]
 	mov r2, #0x20
-	bl func_02045C48
+	bl BgMap_CopyRectStrideWithPalette
 	add r0, r6, #9
 	add r2, r0, sl, lsl #5
 	add r0, r0, r7, lsl #5
@@ -3705,7 +3705,7 @@ ov20_func_022541E8: @ 0x022541E8
 	mov r1, #0xc
 	add r0, r0, r2, lsl #1
 	mov r2, #0x20
-	bl func_02045C48
+	bl BgMap_CopyRectStrideWithPalette
 .L_02254348:
 	add r5, r5, #1
 	cmp r5, #7
@@ -3720,7 +3720,7 @@ ov20_func_022541E8: @ 0x022541E8
 	add r0, r0, #0x2a0
 	mov r1, #0xd
 	mov r2, #0x20
-	bl func_02045C48
+	bl BgMap_CopyRectStrideWithPalette
 	add sp, sp, #0x34
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov20_data_02254388

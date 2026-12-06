@@ -1278,13 +1278,13 @@ ov00_func_0221B8B4: @ 0x0221B8B4
 	add r2, sp, #0
 	mov r1, #0
 	mov r3, #0xc
-	bl func_020327A4
+	bl File_LoadRangeTo
 	ldr r3, [sp, #8]
 	ldr r0, ov00_data_0221B91C
 	mul r1, r4, r3
 	add r1, r1, #0xc
 	add r2, r5, #0x64
-	bl func_020327A4
+	bl File_LoadRangeTo
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 	.global ov00_data_0221B918

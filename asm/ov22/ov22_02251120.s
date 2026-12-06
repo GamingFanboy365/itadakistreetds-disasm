@@ -253,7 +253,7 @@ ov22_data_0225143C: @ 0x0225143C
 	arm_func_start ov22_func_02251440
 ov22_func_02251440: @ 0x02251440
 	push {r3, lr}
-	bl func_0203159C
+	bl Vram_DisableAllBanks
 	ldr r0, ov22_data_022516A8
 	mov r2, #0
 	strh r2, [r0]
@@ -268,7 +268,7 @@ ov22_func_02251440: @ 0x02251440
 	mov r0, #1
 	mov r1, #0
 	mov r2, r1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r2, [r3]
 	ldr r1, ov22_data_022516AC
@@ -429,27 +429,27 @@ ov22_func_022516BC: @ 0x022516BC
 	bl G2_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov22_data_02251B48
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, ov22_data_02251B4C
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, ov22_data_02251B50
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov22_data_02251B54
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov22_data_02251B58
 	ldr r1, [r1]
 	str r0, [r1, #0x68]
 	ldr r0, ov22_data_02251B5C
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov22_data_02251B58
 	ldr r1, [r1]
 	str r0, [r1, #0x6c]
 	ldr r0, ov22_data_02251B60
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, ov22_data_02251B58
 	ldr r1, [r1]
 	str r0, [r1, #0x70]
@@ -783,36 +783,36 @@ ov22_func_02251B94: @ 0x02251B94
 	ldr r2, ov22_data_02251C4C
 	mov r1, #0
 	mov r3, #0xc0
-	bl func_020327A4
+	bl File_LoadRangeTo
 	ldr r0, ov22_data_02251C50
 	ldr r2, ov22_data_02251C54
 	mov r1, #0x1a0
 	mov r3, #0x60
-	bl func_020327A4
+	bl File_LoadRangeTo
 	ldr r0, ov22_data_02251C58
 	mov r1, #0x5000000
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov22_data_02251C5C
-	bl func_020325BC
+	bl File_LoadToHeap
 	mov r4, r0
-	bl func_02005D7C
+	bl GXS_BeginLoadOBJExtPltt
 	mov r0, r4
 	mov r1, #0
 	mov r2, #0x200
-	bl func_02005D94
-	bl func_02005DF8
+	bl GXS_LoadOBJExtPltt
+	bl GXS_EndLoadOBJExtPltt
 	ldr r0, ov22_data_02251C60
 	ldr r1, ov22_data_02251C64
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, ov22_data_02251C68
 	ldr r1, ov22_data_02251C6C
-	bl func_020326B4
-	bl func_02005C84
+	bl File_LoadTo
+	bl GX_BeginLoadOBJExtPltt
 	mov r0, r4
 	mov r1, #0
 	mov r2, #0x200
-	bl func_02005CCC
-	bl func_02005D38
+	bl GX_LoadOBJExtPltt
+	bl GX_EndLoadOBJExtPltt
 	cmp r4, #0
 	beq .L_02251C30
 	mov r0, r4
@@ -1622,28 +1622,28 @@ ov22_func_02251FB0: @ 0x02251FB0
 	mov r2, #0x20
 	ldr r0, [r0, #0x68]
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov22_data_02252768
 	ldr r1, ov22_data_0225278C
 	ldr r0, [r0]
 	mov r2, #0x20
 	ldr r0, [r0, #0x6c]
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov22_data_02252768
 	ldr r1, ov22_data_02252790
 	ldr r0, [r0]
 	mov r2, #0x20
 	ldr r0, [r0, #0x70]
 	mov r3, #4
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov22_data_02252768
 	ldr r1, ov22_data_02252760
 	ldr r0, [r0]
 	mov r2, #0x20
 	ldr r0, [r0, #0x68]
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, ov22_data_02252778
 	bl func_02054AE8
 	bl ov22_func_0225343C
@@ -2955,19 +2955,19 @@ ov22_func_02253814: @ 0x02253814
 	ldr r0, ov22_data_022538D8
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020055EC
+	bl GX_LoadBG0Scr
 	ldr r0, ov22_data_022538DC
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	ldr r0, ov22_data_022538E0
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200576C
+	bl GX_LoadBG2Scr
 	ldr r0, ov22_data_022538E4
 	mov r1, #0
 	mov r2, #0x800
-	bl func_0200582C
+	bl GX_LoadBG3Scr
 	mov r2, #0
 	ldr r1, ov22_data_022538E8
 	ldr r0, ov22_data_022538EC
@@ -2980,19 +2980,19 @@ ov22_func_02253814: @ 0x02253814
 	ldr r0, ov22_data_022538EC
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	ldr r0, ov22_data_022538F0
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	ldr r0, ov22_data_022538F4
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020057CC
+	bl GXS_LoadBG2Scr
 	ldr r0, ov22_data_022538F8
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200588C
+	bl GXS_LoadBG3Scr
 	pop {r3, pc}
 	.global ov22_data_022538D8
 ov22_data_022538D8: @ 0x022538D8

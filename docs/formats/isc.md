@@ -10,7 +10,7 @@
 | 12–15 | 16-colour palette row (4bpp); on an 8bpp BG with extended palettes on, the 256-colour palette within the BG's extended slot (otherwise unused) |
 
 Every `.isc` the code names directly is loaded to the heap
-(`func_020325BC`, or `func_02032634` for 5 of them, which uses an aligned
+(`File_LoadToHeap`, or `File_LoadToHeapAligned` for 5 of them, which uses an aligned
 allocation) and copied into BG map VRAM later. So the file has no
 width or height. Two kinds exist:
 

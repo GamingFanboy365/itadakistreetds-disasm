@@ -14,7 +14,7 @@ ov00_func_021FA498: @ 0x021FA498
 	ldr r1, ov00_data_021FA4DC
 	mov r2, #6
 	mov r3, #4
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr ip, [r4, #0xb0]
 	mov r0, #1
 	mov r1, #0
@@ -241,7 +241,7 @@ ov00_func_021FA790: @ 0x021FA790
 	ldr r1, ov00_data_021FA800
 	mov r2, #0xa
 	mov r3, #6
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r1, [r4, #0xc4]
 	mov r0, #1
 	str r1, [sp]
@@ -3222,7 +3222,7 @@ ov00_func_021FCC60: @ 0x021FCC60
 	ldr r0, [r1, #0x38]
 	ldr r1, ov00_data_021FCCC8
 	mov r3, r2
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r1, [r4, #0x3c]
 	mov r0, #1
 	str r1, [sp]
@@ -4317,7 +4317,7 @@ ov00_func_021FD954: @ 0x021FD954
 	movne r1, #0
 	ldr r0, ov00_data_021FDAB0
 	str r1, [r4, #0x24]
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0x88]
 	mov r0, r4
 	mov r1, #1
@@ -4866,7 +4866,7 @@ ov00_func_021FE068: @ 0x021FE068
 	ldr r1, ov00_data_021FE100
 	mov r2, #0x20
 	mov r3, #0x12
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r1, [r4, #0x40]
 	mov r0, #1
 	str r1, [sp]
@@ -8738,7 +8738,7 @@ ov00_func_022012FC: @ 0x022012FC
 	mov r2, #4
 	bl MemFill32
 	ldr r0, ov00_data_02201338
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0xa0]
 	pop {r4, pc}
 	.global ov00_data_02201338
@@ -8865,7 +8865,7 @@ ov00_func_02201448: @ 0x02201448
 	str r3, [sp]
 	ldr r0, [r0, #0x30]
 	mov r3, #0xa
-	bl func_02045B94
+	bl BgMap_CopyRectWithPalette
 	ldr r0, [r6, #0x34]
 	add r2, r4, #0x3000
 	str r0, [sp]
@@ -8886,7 +8886,7 @@ ov00_func_02201448: @ 0x02201448
 	str r0, [sp]
 	ldr r0, [r6, #0xa0]
 	mov r3, #0xc
-	bl func_02045B94
+	bl BgMap_CopyRectWithPalette
 	ldr r0, [r6, #0x28]
 	add r2, r4, #0x6000
 	str r0, [sp]
@@ -9180,7 +9180,7 @@ ov00_func_02201914: @ 0x02201914
 	ldr r0, [r3, #0x30]
 	add r2, ip, r2, lsl #1
 	mov r3, #0xa
-	bl func_02045B94
+	bl BgMap_CopyRectWithPalette
 	ldr r0, [r6, #0x28]
 	lsl r4, r4, #0xf
 	lsl r5, r5, #0xf
@@ -10012,7 +10012,7 @@ ov00_func_02202438: @ 0x02202438
 	cmp r0, #0
 	ldreq r0, ov00_data_02202630
 	ldrne r0, ov00_data_02202634
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0x74]
 	mov r0, r4
 	mov r1, #1

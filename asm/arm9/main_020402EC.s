@@ -6971,8 +6971,8 @@ func_02045A5C: @ 0x02045A5C
 	.word 0xE5C02082
 	.word 0xE12FFF1E
 
-	arm_func_start func_02045B4C
-func_02045B4C: @ 0x02045B4C
+	arm_func_start BgMap_CopyRect
+BgMap_CopyRect: @ 0x02045B4C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r3
 	mov r8, r0
@@ -6993,8 +6993,8 @@ func_02045B4C: @ 0x02045B4C
 	blt .L_02045B6C
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02045B94
-func_02045B94: @ 0x02045B94
+	arm_func_start BgMap_CopyRectWithPalette
+BgMap_CopyRectWithPalette: @ 0x02045B94
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r8, [sp, #0x18]
 	mov r6, #0
@@ -7027,8 +7027,8 @@ func_02045B94: @ 0x02045B94
 data_02045BF8: @ 0x02045BF8
 	.word 0x00000FFF
 
-	arm_func_start func_02045BFC
-func_02045BFC: @ 0x02045BFC
+	arm_func_start BgMap_CopyRectStride
+BgMap_CopyRectStride: @ 0x02045BFC
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r6, [sp, #0x20]
 	mov sb, r0
@@ -7050,8 +7050,8 @@ func_02045BFC: @ 0x02045BFC
 	blt .L_02045C20
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02045C48
-func_02045C48: @ 0x02045C48
+	arm_func_start BgMap_CopyRectStrideWithPalette
+BgMap_CopyRectStrideWithPalette: @ 0x02045C48
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr ip, [sp, #0x24]
 	ldr sb, [sp, #0x20]
@@ -7746,7 +7746,7 @@ data_02046494: @ 0x02046494
 func_02046498: @ 0x02046498
 	push {r4, lr}
 	mov r1, #0x10
-	bl func_02032634
+	bl File_LoadToHeapAligned
 	mov r4, r0
 	bl func_02062290
 	mov r0, r4
@@ -7787,7 +7787,7 @@ func_02046518: @ 0x02046518
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	mov r1, #0x10
-	bl func_02032634
+	bl File_LoadToHeapAligned
 	mov r4, r0
 	blx r5
 	mov r0, r4
@@ -7854,7 +7854,7 @@ func_020465E0: @ 0x020465E0
 	bx ip
 	.global data_020465EC
 data_020465EC: @ 0x020465EC
-	.word func_02032634
+	.word File_LoadToHeapAligned
 
 	arm_func_start func_020465F0
 func_020465F0: @ 0x020465F0

@@ -10,8 +10,8 @@
 	.type func_02002FE4, %function
 	.set func_02003020, 0x02003020
 	.type func_02003020, %function
-	.set func_02003068, 0x02003068
-	.type func_02003068, %function
+	.set GX_SetGraphicsMode, 0x02003068
+	.type GX_SetGraphicsMode, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
 	.type GXS_SetGraphicsMode, %function
 	.set func_020030EC, 0x020030EC
@@ -78,22 +78,22 @@
 	.type ext_arm_02004614, %function
 	.set ext_arm_02004684, 0x02004684
 	.type ext_arm_02004684, %function
-	.set func_02005334, 0x02005334
-	.type func_02005334, %function
-	.set func_02005490, 0x02005490
-	.type func_02005490, %function
-	.set func_020054E4, 0x020054E4
-	.type func_020054E4, %function
-	.set func_020056AC, 0x020056AC
-	.type func_020056AC, %function
-	.set func_0200570C, 0x0200570C
-	.type func_0200570C, %function
-	.set func_0200576C, 0x0200576C
-	.type func_0200576C, %function
-	.set func_020058EC, 0x020058EC
-	.type func_020058EC, %function
-	.set func_0200594C, 0x0200594C
-	.type func_0200594C, %function
+	.set GX_LoadBGPltt, 0x02005334
+	.type GX_LoadBGPltt, %function
+	.set GX_LoadOAM, 0x02005490
+	.type GX_LoadOAM, %function
+	.set GXS_LoadOAM, 0x020054E4
+	.type GXS_LoadOAM, %function
+	.set GX_LoadBG1Scr, 0x020056AC
+	.type GX_LoadBG1Scr, %function
+	.set GXS_LoadBG1Scr, 0x0200570C
+	.type GXS_LoadBG1Scr, %function
+	.set GX_LoadBG2Scr, 0x0200576C
+	.type GX_LoadBG2Scr, %function
+	.set GX_LoadBG0Char, 0x020058EC
+	.type GX_LoadBG0Char, %function
+	.set GXS_LoadBG0Char, 0x0200594C
+	.type GXS_LoadBG0Char, %function
 	.set OS_SetIrqMask, 0x020062FC
 	.type OS_SetIrqMask, %function
 	.set OS_DisableIrqMask, 0x02006330

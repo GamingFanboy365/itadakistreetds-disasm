@@ -3513,23 +3513,23 @@ func_0209BFFC: @ 0x0209BFFC
 	sub sp, sp, #0x40
 	mov r4, r0
 	ldr r0, data_0209C108
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0x1c]
 	bl func_020324C8
 	str r0, [r4, #0x24]
 	ldr r0, data_0209C10C
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0x20]
 	ldr r0, data_0209C110
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0x14]
 	bl func_020324C8
 	str r0, [r4, #0x18]
 	ldr r0, data_0209C114
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0x4c]
 	ldr r0, data_0209C118
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r6, data_0209C11C
 	ldr r5, data_0209C120
 	str r0, [r4, #0x50]
@@ -3541,7 +3541,7 @@ func_0209BFFC: @ 0x0209BFFC
 	add r2, r8, #1
 	bl func_02023550
 	mov r0, r7
-	bl func_020325BC
+	bl File_LoadToHeap
 	add r1, r4, r8, lsl #2
 	str r0, [r1, #0x2c]
 	mov r0, r7
@@ -3549,7 +3549,7 @@ func_0209BFFC: @ 0x0209BFFC
 	add r2, r8, #1
 	bl func_02023550
 	mov r0, r7
-	bl func_020325BC
+	bl File_LoadToHeap
 	add r1, r4, r8, lsl #2
 	str r0, [r1, #0x3c]
 	add r8, r8, #1
@@ -3561,9 +3561,9 @@ func_0209BFFC: @ 0x0209BFFC
 	str r0, [r4, #0x28]
 	ldr r0, data_0209C124
 	add r1, r1, #0x500
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, data_0209C128
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [r4, #0x60]
 	bl func_020324C8
 	str r0, [r4, #0x64]
@@ -3660,11 +3660,11 @@ func_0209C19C: @ 0x0209C19C
 	ldr r0, [sl, #0x1c]
 	ldr r2, [sl, #0x24]
 	mov r1, #0
-	bl func_02005388
+	bl GXS_LoadBGPltt
 	ldr r0, [sl, #0x60]
 	ldr r2, [sl, #0x64]
 	mov r1, #0
-	bl func_02005438
+	bl GXS_LoadOBJPltt
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	mov r0, #3
@@ -3674,7 +3674,7 @@ func_0209C19C: @ 0x0209C19C
 	ldr r0, [sl, #0x14]
 	ldr r2, [sl, #0x18]
 	mov r1, #0
-	bl func_0200594C
+	bl GXS_LoadBG0Char
 	mov r0, sl
 	bl func_0209C3FC
 	mov r0, sl
@@ -3696,7 +3696,7 @@ func_0209C19C: @ 0x0209C19C
 	bl func_020305C4
 	ldr r2, [sl, #0x5c]
 	mov r1, r4
-	bl func_02005594
+	bl GXS_LoadOBJ
 	mov r0, #2
 	mov r1, #1
 	bl func_0204F298
@@ -3848,7 +3848,7 @@ func_0209C3FC: @ 0x0209C3FC
 	ldr r0, [r0, #0x3c]
 	mov r2, r6
 	mov r3, r5
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	b .L_0209C4C4
 .L_0209C490:
 	asr r1, r1, #0x18
@@ -3863,7 +3863,7 @@ func_0209C3FC: @ 0x0209C3FC
 	ldr r0, [r0, #0x2c]
 	mov r2, fp
 	mov r3, #0xa
-	bl func_02045B4C
+	bl BgMap_CopyRect
 .L_0209C4C4:
 	add sb, sb, #1
 	cmp sb, #4
@@ -4283,14 +4283,14 @@ func_0209C9DC: @ 0x0209C9DC
 	ldr r1, data_0209CB08
 	asr r2, lr, #3
 	asr r3, ip, #3
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	cmp r7, #0
 	beq .L_0209CA34
 	ldr r0, [r4, #0x4c]
 	ldr r1, data_0209CB0C
 	mov r2, #8
 	mov r3, #3
-	bl func_02045B4C
+	bl BgMap_CopyRect
 .L_0209CA34:
 	cmp r6, #0
 	beq .L_0209CA50
@@ -4298,7 +4298,7 @@ func_0209C9DC: @ 0x0209C9DC
 	ldr r1, data_0209CB10
 	mov r2, #8
 	mov r3, #3
-	bl func_02045B4C
+	bl BgMap_CopyRect
 .L_0209CA50:
 	ldr r1, data_0209CB14
 	ldr r0, data_0209CB18
@@ -4387,7 +4387,7 @@ func_0209CB20: @ 0x0209CB20
 	lsl r1, r1, #1
 	mul r2, r3, r1
 	mov r1, #0
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	ldr r0, data_0209CB98
 	ldr r1, data_0209CB9C
 	ldrsh r2, [r0]
@@ -4398,7 +4398,7 @@ func_0209CB20: @ 0x0209CB20
 	lsl r1, r1, #1
 	mul r2, r3, r1
 	mov r1, #0
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	pop {r3, pc}
 	.global data_0209CB8C
 data_0209CB8C: @ 0x0209CB8C
@@ -4621,7 +4621,7 @@ func_0209CD94: @ 0x0209CD94
 	add r0, sp, #0
 	add r1, r1, #0x1a
 	mov r2, #6
-	bl func_02005388
+	bl GXS_LoadBGPltt
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 

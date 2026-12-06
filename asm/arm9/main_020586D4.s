@@ -2682,7 +2682,7 @@ data_0205A910: @ 0x0205A910
 	arm_func_start func_0205A914
 func_0205A914: @ 0x0205A914
 	push {r3, lr}
-	bl func_020315D0
+	bl Vram_DisableAndClearAll
 	mov r0, #1
 	bl GX_SetBankForBG
 	mov r0, #4
@@ -2694,7 +2694,7 @@ func_0205A914: @ 0x0205A914
 	mov r0, #1
 	orr r3, r3, #0x8000
 	strh r3, [ip]
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	mov r0, #0
@@ -3226,19 +3226,19 @@ func_0205AFE4: @ 0x0205AFE4
 	ldr r0, [r0, #0x3c]
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, data_0205B04C
 	ldr r1, data_0205B05C
 	ldr r0, [r0, #0x40]
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, data_0205B04C
 	ldr r1, data_0205B060
 	ldr r0, [r0, #0x60]
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	pop {r3, pc}
 	.global data_0205B04C
 data_0205B04C: @ 0x0205B04C
@@ -3271,30 +3271,30 @@ func_0205B064: @ 0x0205B064
 	ldr r0, data_0205B0F0
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020055EC
+	bl GX_LoadBG0Scr
 	ldr r0, data_0205B0F4
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	ldr r0, data_0205B0F8
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200576C
+	bl GX_LoadBG2Scr
 	ldr r0, data_0205B0FC
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200582C
+	bl GX_LoadBG3Scr
 	ldr r0, data_0205B100
 	mov r1, #0x4000
 	bl DC_FlushRange
 	ldr r0, data_0205B100
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	ldr r0, data_0205B104
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	pop {r3, pc}
 	.global data_0205B0F0
 data_0205B0F0: @ 0x0205B0F0
@@ -3413,7 +3413,7 @@ func_0205B220: @ 0x0205B220
 	mov r0, #0
 	mov r2, #0x3c
 	bl MemFill32
-	bl func_020315D0
+	bl Vram_DisableAndClearAll
 	ldr r1, data_0205B354
 	mov r2, #0
 	strh r2, [r1]
@@ -3437,7 +3437,7 @@ func_0205B220: @ 0x0205B220
 	mov r0, #1
 	mov r1, #0
 	mov r2, r1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r2, [r3]
 	ldr r1, data_0205B358
@@ -3548,21 +3548,21 @@ func_0205B364: @ 0x0205B364
 	and r2, r2, #0x43
 	orr r2, r2, #0x20c
 	strh r2, [r3, #0xe]
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, data_0205B4E4
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, data_0205B4E8
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_0205B4EC
 	str r0, [r1, #0x38]
 	ldr r0, data_0205B4F0
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_0205B4EC
 	str r0, [r1, #0x3c]
 	ldr r0, data_0205B4F4
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_0205B4EC
 	mov r2, #0x1c
 	str r0, [r1, #0x40]
@@ -3652,13 +3652,13 @@ func_0205B500: @ 0x0205B500
 	orr r3, r3, #0x204
 	orr r3, r3, #0x400
 	strh r3, [r2, #0xa]
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, data_0205B5A4
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, data_0205B5A8
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_0205B5AC
 	str r0, [r1, #0x60]
 	pop {r3, pc}
@@ -4027,16 +4027,16 @@ func_0205B944: @ 0x0205B944
 	bl func_02052A24
 	ldr r0, data_0205BADC
 	mov r1, #0x5000000
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, data_0205BAE0
 	ldr r1, data_0205BAE4
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, data_0205BAE8
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, data_0205BAEC
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_0205BAF0
 	mov r2, #0x1c
 	str r0, [r1, #0x1a4]
@@ -4214,7 +4214,7 @@ func_0205BC20: @ 0x0205BC20
 	ldr r0, data_0205BC48
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020055EC
+	bl GX_LoadBG0Scr
 	bl func_02033304
 	pop {r3, pc}
 	.global data_0205BC48
@@ -4255,13 +4255,13 @@ data_0205BCA4: @ 0x0205BCA4
 	arm_func_start func_0205BCA8
 func_0205BCA8: @ 0x0205BCA8
 	push {r3, lr}
-	bl func_0203159C
+	bl Vram_DisableAllBanks
 	mov r0, #1
 	bl GX_SetBankForBG
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	pop {r3, pc}
 
 	arm_func_start func_0205BCCC

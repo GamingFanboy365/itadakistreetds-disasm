@@ -16,8 +16,8 @@
 	.type VEC_MultAdd, %function
 	.set VEC_Distance, 0x0200277C
 	.type VEC_Distance, %function
-	.set func_02003068, 0x02003068
-	.type func_02003068, %function
+	.set GX_SetGraphicsMode, 0x02003068
+	.type GX_SetGraphicsMode, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
 	.type GXS_SetGraphicsMode, %function
 	.set GX_SetBankForBG, 0x0200322C
@@ -48,14 +48,14 @@
 	.type G2_GetBG1CharPtr, %function
 	.set G2S_GetBG1CharPtr, 0x020044A8
 	.type G2S_GetBG1CharPtr, %function
-	.set func_020044C8, 0x020044C8
-	.type func_020044C8, %function
-	.set func_02004518, 0x02004518
-	.type func_02004518, %function
-	.set func_02004558, 0x02004558
-	.type func_02004558, %function
-	.set func_020045B0, 0x020045B0
-	.type func_020045B0, %function
+	.set G2_GetBG2CharPtr, 0x020044C8
+	.type G2_GetBG2CharPtr, %function
+	.set G2S_GetBG2CharPtr, 0x02004518
+	.type G2S_GetBG2CharPtr, %function
+	.set G2_GetBG3CharPtr, 0x02004558
+	.type G2_GetBG3CharPtr, %function
+	.set G2S_GetBG3CharPtr, 0x020045B0
+	.type G2S_GetBG3CharPtr, %function
 	.set ext_arm_020045F8, 0x020045F8
 	.type ext_arm_020045F8, %function
 	.set func_0200463C, 0x0200463C
@@ -70,48 +70,48 @@
 	.type func_02004E6C, %function
 	.set func_02005130, 0x02005130
 	.type func_02005130, %function
-	.set func_02005388, 0x02005388
-	.type func_02005388, %function
-	.set func_020053E0, 0x020053E0
-	.type func_020053E0, %function
-	.set func_02005438, 0x02005438
-	.type func_02005438, %function
-	.set func_020055EC, 0x020055EC
-	.type func_020055EC, %function
-	.set func_0200564C, 0x0200564C
-	.type func_0200564C, %function
-	.set func_020056AC, 0x020056AC
-	.type func_020056AC, %function
-	.set func_0200570C, 0x0200570C
-	.type func_0200570C, %function
-	.set func_0200576C, 0x0200576C
-	.type func_0200576C, %function
-	.set func_020057CC, 0x020057CC
-	.type func_020057CC, %function
-	.set func_0200582C, 0x0200582C
-	.type func_0200582C, %function
-	.set func_0200588C, 0x0200588C
-	.type func_0200588C, %function
-	.set func_02005A0C, 0x02005A0C
-	.type func_02005A0C, %function
-	.set func_02005B2C, 0x02005B2C
-	.type func_02005B2C, %function
-	.set func_02005BCC, 0x02005BCC
-	.type func_02005BCC, %function
-	.set func_02005C3C, 0x02005C3C
-	.type func_02005C3C, %function
-	.set func_02005C84, 0x02005C84
-	.type func_02005C84, %function
-	.set func_02005CCC, 0x02005CCC
-	.type func_02005CCC, %function
-	.set func_02005D38, 0x02005D38
-	.type func_02005D38, %function
-	.set func_02005D7C, 0x02005D7C
-	.type func_02005D7C, %function
-	.set func_02005D94, 0x02005D94
-	.type func_02005D94, %function
-	.set func_02005DF8, 0x02005DF8
-	.type func_02005DF8, %function
+	.set GXS_LoadBGPltt, 0x02005388
+	.type GXS_LoadBGPltt, %function
+	.set GX_LoadOBJPltt, 0x020053E0
+	.type GX_LoadOBJPltt, %function
+	.set GXS_LoadOBJPltt, 0x02005438
+	.type GXS_LoadOBJPltt, %function
+	.set GX_LoadBG0Scr, 0x020055EC
+	.type GX_LoadBG0Scr, %function
+	.set GXS_LoadBG0Scr, 0x0200564C
+	.type GXS_LoadBG0Scr, %function
+	.set GX_LoadBG1Scr, 0x020056AC
+	.type GX_LoadBG1Scr, %function
+	.set GXS_LoadBG1Scr, 0x0200570C
+	.type GXS_LoadBG1Scr, %function
+	.set GX_LoadBG2Scr, 0x0200576C
+	.type GX_LoadBG2Scr, %function
+	.set GXS_LoadBG2Scr, 0x020057CC
+	.type GXS_LoadBG2Scr, %function
+	.set GX_LoadBG3Scr, 0x0200582C
+	.type GX_LoadBG3Scr, %function
+	.set GXS_LoadBG3Scr, 0x0200588C
+	.type GXS_LoadBG3Scr, %function
+	.set GXS_LoadBG1Char, 0x02005A0C
+	.type GXS_LoadBG1Char, %function
+	.set GX_BeginLoadBGExtPltt, 0x02005B2C
+	.type GX_BeginLoadBGExtPltt, %function
+	.set GX_LoadBGExtPltt, 0x02005BCC
+	.type GX_LoadBGExtPltt, %function
+	.set GX_EndLoadBGExtPltt, 0x02005C3C
+	.type GX_EndLoadBGExtPltt, %function
+	.set GX_BeginLoadOBJExtPltt, 0x02005C84
+	.type GX_BeginLoadOBJExtPltt, %function
+	.set GX_LoadOBJExtPltt, 0x02005CCC
+	.type GX_LoadOBJExtPltt, %function
+	.set GX_EndLoadOBJExtPltt, 0x02005D38
+	.type GX_EndLoadOBJExtPltt, %function
+	.set GXS_BeginLoadOBJExtPltt, 0x02005D7C
+	.type GXS_BeginLoadOBJExtPltt, %function
+	.set GXS_LoadOBJExtPltt, 0x02005D94
+	.type GXS_LoadOBJExtPltt, %function
+	.set GXS_EndLoadOBJExtPltt, 0x02005DF8
+	.type GXS_EndLoadOBJExtPltt, %function
 	.set DC_InvalidateRange, 0x0200877C
 	.type DC_InvalidateRange, %function
 	.set DC_FlushRange, 0x020087B4
@@ -250,10 +250,10 @@
 	.type func_02031390, %function
 	.set func_020313F4, 0x020313F4
 	.type func_020313F4, %function
-	.set func_0203159C, 0x0203159C
-	.type func_0203159C, %function
-	.set func_020315D0, 0x020315D0
-	.type func_020315D0, %function
+	.set Vram_DisableAllBanks, 0x0203159C
+	.type Vram_DisableAllBanks, %function
+	.set Vram_DisableAndClearAll, 0x020315D0
+	.type Vram_DisableAndClearAll, %function
 	.set func_020317F4, 0x020317F4
 	.type func_020317F4, %function
 	.set func_020318B0, 0x020318B0
@@ -306,16 +306,16 @@
 	.type Mem_FreeThunk2, %function
 	.set func_020324C8, 0x020324C8
 	.type func_020324C8, %function
-	.set func_020325BC, 0x020325BC
-	.type func_020325BC, %function
-	.set func_02032634, 0x02032634
-	.type func_02032634, %function
-	.set func_020326B4, 0x020326B4
-	.type func_020326B4, %function
-	.set func_02032724, 0x02032724
-	.type func_02032724, %function
-	.set func_020327A4, 0x020327A4
-	.type func_020327A4, %function
+	.set File_LoadToHeap, 0x020325BC
+	.type File_LoadToHeap, %function
+	.set File_LoadToHeapAligned, 0x02032634
+	.type File_LoadToHeapAligned, %function
+	.set File_LoadTo, 0x020326B4
+	.type File_LoadTo, %function
+	.set File_LoadToMax, 0x02032724
+	.type File_LoadToMax, %function
+	.set File_LoadRangeTo, 0x020327A4
+	.type File_LoadRangeTo, %function
 	.set func_02032848, 0x02032848
 	.type func_02032848, %function
 	.set func_0203288C, 0x0203288C
@@ -410,10 +410,10 @@
 	.type func_02042CD8, %function
 	.set ext_arm_02044998, 0x02044998
 	.type ext_arm_02044998, %function
-	.set func_02045B4C, 0x02045B4C
-	.type func_02045B4C, %function
-	.set func_02045BFC, 0x02045BFC
-	.type func_02045BFC, %function
+	.set BgMap_CopyRect, 0x02045B4C
+	.type BgMap_CopyRect, %function
+	.set BgMap_CopyRectStride, 0x02045BFC
+	.type BgMap_CopyRectStride, %function
 	.set func_02046014, 0x02046014
 	.type func_02046014, %function
 	.set func_020461B0, 0x020461B0

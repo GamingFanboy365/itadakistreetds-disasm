@@ -204,7 +204,7 @@ func_02030494: @ 0x02030494
 	bx ip
 	.global data_0203049C
 data_0203049C: @ 0x0203049C
-	.word func_020325BC
+	.word File_LoadToHeap
 
 	arm_func_start func_020304A0
 func_020304A0: @ 0x020304A0
@@ -281,11 +281,11 @@ func_02030570: @ 0x02030570
 	mov r2, r4
 	bne .L_020305A4
 	add r0, ip, r0
-	bl func_0200553C
+	bl GX_LoadOBJ
 	b .L_020305AC
 .L_020305A4:
 	add r0, ip, r0
-	bl func_02005594
+	bl GXS_LoadOBJ
 .L_020305AC:
 	cmp r5, #0
 	strne r6, [r5, #0x2c]
@@ -311,7 +311,7 @@ func_020305D8: @ 0x020305D8
 	bx ip
 	.global data_020305E0
 data_020305E0: @ 0x020305E0
-	.word func_020325BC
+	.word File_LoadToHeap
 
 	arm_func_start func_020305E4
 func_020305E4: @ 0x020305E4
@@ -575,7 +575,7 @@ func_020308E0: @ 0x020308E0
 	ldr r0, data_02030934
 	mov r1, #0
 	mov r2, #0x400
-	bl func_02005490
+	bl GX_LoadOAM
 .L_0203090C:
 	tst r4, #2
 	popeq {r4, pc}
@@ -585,7 +585,7 @@ func_020308E0: @ 0x020308E0
 	ldr r0, data_02030938
 	mov r1, #0
 	mov r2, #0x400
-	bl func_020054E4
+	bl GXS_LoadOAM
 	pop {r4, pc}
 	.global data_02030934
 data_02030934: @ 0x02030934
@@ -1493,7 +1493,7 @@ func_020314AC: @ 0x020314AC
 	bx ip
 	.global data_020314B4
 data_020314B4: @ 0x020314B4
-	.word func_020325BC
+	.word File_LoadToHeap
 
 	arm_func_start func_020314B8
 func_020314B8: @ 0x020314B8
@@ -1501,7 +1501,7 @@ func_020314B8: @ 0x020314B8
 	bx ip
 	.global data_020314C0
 data_020314C0: @ 0x020314C0
-	.word func_020325BC
+	.word File_LoadToHeap
 
 	arm_func_start func_020314C4
 func_020314C4: @ 0x020314C4
@@ -1566,8 +1566,8 @@ func_02031560: @ 0x02031560
 	ldr r0, [r5]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203159C
-func_0203159C: @ 0x0203159C
+	arm_func_start Vram_DisableAllBanks
+Vram_DisableAllBanks: @ 0x0203159C
 	push {r3, lr}
 	bl GX_DisableBankForBG
 	bl GX_DisableBankForBGExtPltt
@@ -1582,10 +1582,10 @@ func_0203159C: @ 0x0203159C
 	bl GX_DisableBankForClearImage
 	pop {r3, pc}
 
-	arm_func_start func_020315D0
-func_020315D0: @ 0x020315D0
+	arm_func_start Vram_DisableAndClearAll
+Vram_DisableAndClearAll: @ 0x020315D0
 	push {r3, lr}
-	bl func_0203159C
+	bl Vram_DisableAllBanks
 	ldr r0, data_02031638
 	bl GX_SetBankForLCDC
 	mov r0, #0
@@ -1647,53 +1647,53 @@ func_02031644: @ 0x02031644
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_020055EC
+	bl GX_LoadBG0Scr
 	pop {r3, pc}
 .L_02031688:
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	pop {r3, pc}
 .L_0203169C:
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_0200576C
+	bl GX_LoadBG2Scr
 	pop {r3, pc}
 .L_020316B0:
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_0200582C
+	bl GX_LoadBG3Scr
 	pop {r3, pc}
 .L_020316C4:
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	pop {r3, pc}
 .L_020316D8:
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_0200570C
+	bl GXS_LoadBG1Scr
 	pop {r3, pc}
 .L_020316EC:
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_020057CC
+	bl GXS_LoadBG2Scr
 	pop {r3, pc}
 .L_02031700:
 	mov r0, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_0200588C
+	bl GXS_LoadBG3Scr
 	pop {r3, pc}
 
-	arm_func_start func_02031714
-func_02031714: @ 0x02031714
+	arm_func_start Bg_GetCharPtrByIndex
+Bg_GetCharPtrByIndex: @ 0x02031714
 	push {r3, lr}
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
@@ -1722,10 +1722,10 @@ func_02031714: @ 0x02031714
 	bl G2_GetBG1CharPtr
 	pop {r3, pc}
 .L_02031754:
-	bl func_020044C8
+	bl G2_GetBG2CharPtr
 	pop {r3, pc}
 .L_0203175C:
-	bl func_02004558
+	bl G2_GetBG3CharPtr
 	pop {r3, pc}
 .L_02031764:
 	bl G2S_GetBG0CharPtr
@@ -1734,14 +1734,14 @@ func_02031714: @ 0x02031714
 	bl G2S_GetBG1CharPtr
 	pop {r3, pc}
 .L_02031774:
-	bl func_02004518
+	bl G2S_GetBG2CharPtr
 	pop {r3, pc}
 .L_0203177C:
-	bl func_020045B0
+	bl G2S_GetBG3CharPtr
 	pop {r3, pc}
 
-	arm_func_start func_02031784
-func_02031784: @ 0x02031784
+	arm_func_start Bg_GetScrPtrByIndex
+Bg_GetScrPtrByIndex: @ 0x02031784
 	push {r3, lr}
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
@@ -1782,10 +1782,10 @@ func_02031784: @ 0x02031784
 	bl G2S_GetBG1ScrPtr
 	pop {r3, pc}
 .L_020317E4:
-	bl func_020042B4
+	bl G2S_GetBG2ScrPtr
 	pop {r3, pc}
 .L_020317EC:
-	bl func_020043AC
+	bl G2S_GetBG3ScrPtr
 	pop {r3, pc}
 
 	arm_func_start func_020317F4
@@ -3090,8 +3090,8 @@ func_02032598: @ 0x02032598
 	bl func_0200DC38
 	pop {r4, pc}
 
-	arm_func_start func_020325BC
-func_020325BC: @ 0x020325BC
+	arm_func_start File_LoadToHeap
+File_LoadToHeap: @ 0x020325BC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x48
 	mov r4, r0
@@ -3125,8 +3125,8 @@ func_020325BC: @ 0x020325BC
 data_02032630: @ 0x02032630
 	.word 0x0219C6D4
 
-	arm_func_start func_02032634
-func_02032634: @ 0x02032634
+	arm_func_start File_LoadToHeapAligned
+File_LoadToHeapAligned: @ 0x02032634
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x48
 	mov r5, r0
@@ -3162,8 +3162,8 @@ func_02032634: @ 0x02032634
 data_020326B0: @ 0x020326B0
 	.word 0x0219C6D4
 
-	arm_func_start func_020326B4
-func_020326B4: @ 0x020326B4
+	arm_func_start File_LoadTo
+File_LoadTo: @ 0x020326B4
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x48
 	mov r4, r0
@@ -3195,8 +3195,8 @@ func_020326B4: @ 0x020326B4
 data_02032720: @ 0x02032720
 	.word 0x0219C6D4
 
-	arm_func_start func_02032724
-func_02032724: @ 0x02032724
+	arm_func_start File_LoadToMax
+File_LoadToMax: @ 0x02032724
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x48
 	mov r6, r0
@@ -3232,8 +3232,8 @@ func_02032724: @ 0x02032724
 data_020327A0: @ 0x020327A0
 	.word 0x0219C6D4
 
-	arm_func_start func_020327A4
-func_020327A4: @ 0x020327A4
+	arm_func_start File_LoadRangeTo
+File_LoadRangeTo: @ 0x020327A4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x48
 	mov r7, r0
@@ -4243,7 +4243,7 @@ func_02033404: @ 0x02033404
 	mov r0, #3
 	mov r1, #0
 	bl func_020317F4
-	bl func_020315D0
+	bl Vram_DisableAndClearAll
 	ldr r2, data_020336B8
 	mov r0, #1
 	ldrh r1, [r2]
@@ -4253,7 +4253,7 @@ func_02033404: @ 0x02033404
 	mov r0, #1
 	mov r1, #0
 	mov r2, r1
-	bl func_02003068
+	bl GX_SetGraphicsMode
 	mov r3, #0x4000000
 	ldr r1, [r3]
 	add r0, r3, #0x6c
@@ -4645,39 +4645,39 @@ func_02033980: @ 0x02033980
 	ldr r0, data_0203401C
 	mov r1, #0x5000000
 	mov r8, #0
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	ldr r0, data_02034020
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, data_02034024
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_02034028
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, data_0203402C
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_02034030
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	ldr r0, data_02034034
-	bl func_020325BC
+	bl File_LoadToHeap
 	str r0, [sp, #0x2c]
 	ldr r1, data_02034038
 	ldr r0, data_0203403C
-	bl func_020326B4
+	bl File_LoadTo
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	ldr r0, data_02034040
-	bl func_020326B4
+	bl File_LoadTo
 	ldr r0, data_02034044
-	bl func_020325BC
+	bl File_LoadToHeap
 	ldr r1, data_02034048
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_02045B4C
+	bl BgMap_CopyRect
 	mov r1, #0x1c
 	str r1, [sp]
 	mov r0, #6
@@ -5063,23 +5063,23 @@ func_02033980: @ 0x02033980
 	ldr r0, data_02034030
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020055EC
+	bl GX_LoadBG0Scr
 	ldr r0, data_02034028
 	mov r1, #0
 	mov r2, #0x600
-	bl func_020056AC
+	bl GX_LoadBG1Scr
 	ldr r0, data_02034088
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200576C
+	bl GX_LoadBG2Scr
 	ldr r0, data_0203408C
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200582C
+	bl GX_LoadBG3Scr
 	ldr r0, data_02034048
 	mov r1, #0
 	mov r2, #0x600
-	bl func_0200564C
+	bl GXS_LoadBG0Scr
 	mov r0, #0x4000000
 	ldr r0, [r0]
 	bic r0, r0, #0x1f00

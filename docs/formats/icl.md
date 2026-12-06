@@ -8,10 +8,10 @@ The game loads them in several ways (see `tools/gfxrefs.py`):
 
 | call | what |
 |---|---|
-| `func_020326B4(path, dest)` | whole file to `dest`, usually palette RAM (`0x05000000` main BG, `0x05000200` main OBJ, `0x05000400` sub BG, `0x05000600` sub OBJ) |
-| `func_020327A4(path, offset, dest, size)` | `size` bytes from `offset`; used to pick one 16-colour row at run time, e.g. Monster Colosseum `casi3_obj.icl` |
-| `func_02032724(path, dest, size)` | the first `size` bytes |
-| `func_020325BC(path)` | to the heap. The heap copy then goes elsewhere: OBJ/BG **extended palettes** (below), palette RAM through the copiers below, or code that changes colours at run time |
+| `File_LoadTo(path, dest)` | whole file to `dest`, usually palette RAM (`0x05000000` main BG, `0x05000200` main OBJ, `0x05000400` sub BG, `0x05000600` sub OBJ) |
+| `File_LoadRangeTo(path, offset, dest, size)` | `size` bytes from `offset`; used to pick one 16-colour row at run time, e.g. Monster Colosseum `casi3_obj.icl` |
+| `File_LoadToMax(path, dest, size)` | the first `size` bytes |
+| `File_LoadToHeap(path)` | to the heap. The heap copy then goes elsewhere: OBJ/BG **extended palettes** (below), palette RAM through the copiers below, or code that changes colours at run time |
 | `func_02052910` | palette animation: starts a task (`func_02042E0C`) that rewrites `count` colours of one OBJ slot (main or sub) over time |
 
 ## Extended palettes
@@ -20,7 +20,7 @@ Some scenes put a 256-colour palette into an extended-palette slot. Each
 call site has the same shape:
 
 ```
-buf = func_020325BC(path)
+buf = File_LoadToHeap(path)
 GX_ResetBankFor…ExtPltt (wrapped)     ; map the bank to the CPU
 upload(buf, offset, 0x200)
 GX_SetBankFor…ExtPltt (wrapped)       ; give it back to the engine
@@ -28,9 +28,9 @@ GX_SetBankFor…ExtPltt (wrapped)       ; give it back to the engine
 
 | upload | target |
 |---|---|
-| `func_02005CCC` | main OBJ extended palette (`func_02005C84` / `func_02005D38`) |
-| `func_02005D94` | sub OBJ extended palette, `0x068A0000 + offset` (`func_02005D7C` / `func_02005DF8`) |
-| `func_02005BCC` | main BG extended palette (`func_02005B2C` / `func_02005C3C`) |
+| `GX_LoadOBJExtPltt` | main OBJ extended palette (`GX_BeginLoadOBJExtPltt` / `GX_EndLoadOBJExtPltt`) |
+| `GXS_LoadOBJExtPltt` | sub OBJ extended palette, `0x068A0000 + offset` (`GXS_BeginLoadOBJExtPltt` / `GXS_EndLoadOBJExtPltt`) |
+| `GX_LoadBGExtPltt` | main BG extended palette (`GX_BeginLoadBGExtPltt` / `GX_EndLoadBGExtPltt`) |
 
 The SDK's `GX_SetBankFor(Sub)OBJExtPltt` also sets the ext-palette bit in
 DISPCNT, so 8bpp sprites then take their colours from extended slot
@@ -51,13 +51,13 @@ four helpers that take `(src, offset, size)`:
 
 | helper | target |
 |---|---|
-| `func_02005334` | main BG palette |
-| `func_020053E0` | main OBJ palette |
-| `func_02005388` | sub BG palette |
-| `func_02005438` | sub OBJ palette |
+| `GX_LoadBGPltt` | main BG palette |
+| `GX_LoadOBJPltt` | main OBJ palette |
+| `GXS_LoadBGPltt` | sub BG palette |
+| `GXS_LoadOBJPltt` | sub OBJ palette |
 
 They copy with the CPU when `size` is 0x1C or less, else with DMA
-(`func_02009E80`). The chat (`func_0209C19C`) and the shop
+(`MI_DmaCopy16`). The chat (`func_0209C19C`) and the shop
 (`ov01_func_021D10D4`) use them too. `ov00_func_021D6D48` copies `sys_bg.icl` to main BG and
 `sys_m_obj.icl` to main OBJ; `ov00_func_021D6F1C` copies `sys_bg.icl` to sub
 BG and `sys_s_obj.icl` to sub OBJ.

@@ -5309,7 +5309,7 @@ func_0201C3EC: @ 0x0201C3EC
 	ldrh r0, [r0]
 	add r1, r5, #0x440
 	mov r3, #0xc0
-	bl func_02009E80
+	bl MI_DmaCopy16
 	str r4, [r5, #0x5ec]
 	b .L_0201C740
 .L_0201C6D0:
@@ -5340,7 +5340,7 @@ func_0201C3EC: @ 0x0201C3EC
 	ldrh r0, [r0]
 	add r1, r5, #0x440
 	mov r3, #0xc0
-	bl func_02009E80
+	bl MI_DmaCopy16
 	str r4, [r5, #0x5ec]
 .L_0201C740:
 	ldr r2, [r5, #0x51c]
@@ -9900,7 +9900,7 @@ func_02020018: @ 0x02020018
 	mov r0, #1
 	mov r3, #0x40
 	add r2, r2, #0x80
-	bl func_02009E80
+	bl MI_DmaCopy16
 	ldr r2, data_020201F0
 	add r0, sp, #0
 	ldrh r1, [r2]

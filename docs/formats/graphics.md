@@ -56,10 +56,8 @@ Two more cases are resolved in the code listing itself:
   e.g. `ov01_func_021D10D4(engine, path)` = the whole file to OBJ palette RAM
   of that engine. It resolves constants and the VRAM pointers that the SDK
 getters return (`G2_GetBG1CharPtr` = main engine BG1, `G2S_…` = sub engine).
-The BG2/BG3 char-base getters have no names in the symbols. They are
-recognised by the register they read: `func_020044C8` (main BG2CNT),
-`func_02004558` (main BG3CNT), `func_02004518` (sub BG2CNT) and
-`func_020045B0` (sub BG3CNT). `func_02031714(i)` dispatches to all eight
+This covers all eight char-base getters, `G2_GetBG0CharPtr`–`G2_GetBG3CharPtr`
+and `G2S_GetBG0CharPtr`–`G2S_GetBG3CharPtr`. `Bg_GetCharPtrByIndex(i)` dispatches to all eight
 (0–3 main BG0–3, 4–7 sub BG0–3) and is resolved when `i` is a constant. A
 constant added to a getter's result is kept as the tile set's byte offset
 from the char base. For example, `chance.icg`, `info_my.icg` and `mark.icg` go
@@ -68,11 +66,11 @@ number tiles from 768.
 From that, `assets.py` rebuilds, for each scene function, the palette RAM its
 loads produce:
 
-* `func_020326B4` / `func_020327A4` / `func_02032724` into `0x05000000–0x050007FF`
+* `File_LoadTo` / `File_LoadRangeTo` / `File_LoadToMax` into `0x05000000–0x050007FF`
   (main BG, main OBJ, sub BG, sub OBJ).
 * The extended palettes uploaded through the heap (see [icl.md](icl.md)).
   8bpp sprites in those scenes use extended slot `attr2 >> 12`.
-* Heap palettes copied into palette RAM with `func_02005334` & co. (the
+* Heap palettes copied into palette RAM with `GX_LoadBGPltt` & co. (the
   board, see [icl.md](icl.md)).
 
 Entries the code changes at run time (message windows, palette animations,
@@ -119,12 +117,12 @@ scene function, or from its callers when they all agree.
 
 An 8bpp BG uses normal palette RAM (256 colours) unless BG extended
 palettes are on (DISPCNT bit 30, set by `GX_SetBankForBGExtPltt` with a
-non-zero bank, cleared by bank 0 and by `func_0203159C`, which disables
+non-zero bank, cleared by bank 0 and by `Vram_DisableAllBanks`, which disables
 every bank). The extractor accepts:
 
 * **off**: the module never maps a BG extended-palette bank, and the scene
-  or a function up to two levels above it calls `func_020315D0`/
-  `func_0203159C` (e.g. the ending set-up `ov02_func_021E1950`);
+  or a function up to two levels above it calls `Vram_DisableAndClearAll`/
+  `Vram_DisableAllBanks` (e.g. the ending set-up `ov02_func_021E1950`);
 * **on**: the scene, a caller up to two levels up, or a function one of those
   calls maps a non-zero bank (the title set-up `ov01_func_022327B8` maps
   bank `0x10`). BG0/BG1 then use extended slot `bg` (`bg + 2` with BGxCNT
@@ -206,10 +204,10 @@ of 0x40 bytes (32 entries) per tile row:
 
 | function | arguments | width argument |
 |---|---|---|
-| `func_02045B4C` | src, dst, w, h | w |
-| `func_02045B94` | src, palette, dst, w, h | w |
-| `func_02045BFC` | src, src width, dst, w, h | src width |
-| `func_02045C48` | src, palette, src width, dst, w, h | src width |
+| `BgMap_CopyRect` | src, dst, w, h | w |
+| `BgMap_CopyRectWithPalette` | src, palette, dst, w, h | w |
+| `BgMap_CopyRectStride` | src, src width, dst, w, h | src width |
+| `BgMap_CopyRectStrideWithPalette` | src, palette, src width, dst, w, h | src width |
 
 When every traced copy of a heap map passes the same constant width, and
 that width divides the map's entry count, the map is drawn at that width.
@@ -244,9 +242,8 @@ none, it is the one value every store in the module, and in the arm9 code
 it reaches, gives. Any disagreement leaves it unknown.
 
 The BG mode (DISPCNT bits 0–2) decides whether BG2/BG3 are text BGs. The
-main engine's is set by `func_02003068(display mode, BG mode, BG0 3D)`.
-That function is unnamed in the symbols; it writes
-`(DISPCNT & 0xFFF0FFF0) | a0 << 16 | a1 | a2 << 3`. The sub engine's is set
+main engine's is set by `GX_SetGraphicsMode(dispMode, bgMode, bg0_2d3d)`,
+which writes `(DISPCNT & 0xFFF0FFF0) | dispMode << 16 | bgMode | bg0_2d3d << 3`. The sub engine's is set
 by `GXS_SetGraphicsMode(mode)`. BG2 is a text BG in modes 0, 1 and 3, and
 BG3 only in mode 0 ([GBATEK, DS BG modes](https://problemkaputt.de/gbatek-ds-video-bg-modes-control.htm)).
 An 8bpp text BG2/BG3 uses extended palette slot 2/3. Bit 13 of BGxCNT

@@ -2520,8 +2520,8 @@ func_02009D90: @ 0x02009D90
 	bne .L_02009E00
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02009E10
-func_02009E10: @ 0x02009E10
+	arm_func_start MI_DmaCopy32
+MI_DmaCopy32: @ 0x02009E10
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, r3
 	mov r6, r2
@@ -2553,8 +2553,8 @@ func_02009E10: @ 0x02009E10
 	bne .L_02009E70
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02009E80
-func_02009E80: @ 0x02009E80
+	arm_func_start MI_DmaCopy16
+MI_DmaCopy16: @ 0x02009E80
 	push {r4, r5, r6, r7, r8, lr}
 	movs r5, r3
 	mov r8, r0
@@ -2639,8 +2639,8 @@ func_02009EEC: @ 0x02009EEC
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02009FB0
-func_02009FB0: @ 0x02009FB0
+	arm_func_start MI_DmaCopy32Async
+MI_DmaCopy32Async: @ 0x02009FB0
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, r3
 	mov r6, r2
