@@ -500,11 +500,14 @@ def _raw_body(mod, fn):
         d, cur = {}, None
         for f in sorted(glob.glob(os.path.join(ROOT, 'asm', mod, '*.s'))):
             for line in open(f):
+                # the same lines, in the same order, as msgrefs.parse_asm
+                # keeps (so indices match); code after a mid-function
+                # literal pool stays in the function
                 m = re.match(r'(\w+): @ 0x[0-9A-F]+', line)
                 if m and 'data_' not in m.group(1):
                     cur = d.setdefault(m.group(1), [])
                 elif m:
-                    cur = None
+                    pass
                 elif cur is not None and line.startswith('.L'):
                     cur.append(line.split(':')[0])
                 elif cur is not None and line.startswith('\t') and not line.startswith('\t.'):
@@ -522,7 +525,8 @@ def never_returns(mod, fn):
     if not body:
         return False
     own = {q for q in body if q.startswith('.L')}
-    code = [q for q in body if not q.startswith('.L')]
+    code = [q for q in body if not q.startswith('.L') and not q.endswith(('func_start', 'func_end')) and
+            not re.match(r'\w+_func_start\b', q)]
     for q in code:
         if re.match(r'(pop|ldm)\w*\s.*\bpc\b', q) or re.match(r'bx\w*\s', q):
             return False
@@ -1106,6 +1110,176 @@ def _heap_src(m, name, body, i, reg, words, fr, at, fields, depth=0):
         j -= 1
     return None
 
+def _dst_val(body, i, reg, words, fr, tregs, depth=0):
+    """reg at body[i] as ('const', v), ('based', v) = v plus a register
+    offset, ('arg', k), or None."""
+    v = obj_val(body, i, reg, words, fr, tregs)
+    if v and v[0] == 'const':
+        return v
+    a = msgrefs.trace(body, i, reg, words, fr)
+    if a and a[0] == 'arg' and not (a[1] == 0 and reg in tregs):
+        return a
+    if depth > 6:
+        return None
+    j = i - 1
+    while j >= 0:
+        q = body[j]
+        if q == 'LABEL' or re.match(r'(b|bx)\b', q) or (re.match(r'(bl|blx)\b', q) and reg in ('r0', 'r1', 'r2', 'r3', 'ip', 'lr')):
+            break
+        if _writes_any(q, reg):
+            m = re.match(r'mov\s+%s, (\w+)$' % reg, q)
+            if m:
+                return _dst_val(body, j, m.group(1), words, fr, tregs, depth + 1)
+            m = re.match(r'add\s+%s, (\w+), #(0x[0-9a-f]+|\d+)$' % reg, q)
+            if m:
+                b = _dst_val(body, j, m.group(1), words, fr, tregs, depth + 1)
+                return (b[0], b[1] + int(m.group(2), 0)) if b and b[0] in ('const', 'based') else None
+            m = re.match(r'add\s+%s, (\w+), (\w+)(?:, lsl #\d+)?$' % reg, q)
+            if m:
+                for base in (m.group(1), m.group(2)):
+                    b = _dst_val(body, j, base, words, fr, tregs, depth + 1)
+                    if b and b[0] in ('const', 'based'):
+                        return ('based', b[1])
+            return None
+        j -= 1
+    c = _single_const(body, i, reg, words)
+    if c is not None:
+        return ('const', c)
+    if a and a[0] == 'arg':
+        return a
+    return None
+
+_COND = r'(?:eq|ne|cs|cc|hs|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)'
+_preds_cache = {}
+
+def _preds(mod, fn):
+    """index -> instruction indices control can come from (fall-through,
+    branches to a label, entries of an `add pc, pc, rX` jump table)."""
+    key = (mod, fn)
+    if key in _preds_cache:
+        return _preds_cache[key]
+    raw = _raw_body(mod, fn) or []
+    at = {q: k for k, q in enumerate(raw) if q.startswith('.L')}
+    preds = {k: [] for k in range(len(raw))}
+    table = None
+    for k, q in enumerate(raw):
+        if re.match(r'add\w*\s+pc, pc, ', q):
+            table = k
+            continue
+        if table is not None and re.match(r'b\s+\.L', q):
+            preds[k].append(table)           # a jump-table entry
+        elif not q.startswith('.L'):
+            table = None
+        nxt = k + 1
+        uncond = (re.match(r'b\s+\S+$', q) or re.match(r'bx\s', q) or
+                  re.match(r'(pop|ldm\w*)\s.*\bpc\b', q) and not re.match(r'(pop|ldm)' + _COND, q) or
+                  re.match(r'(mov|ldr)\s+pc\b', q))
+        if nxt < len(raw) and not uncond:
+            preds[nxt].append(k)
+        m = re.match(r'b' + _COND + r'?\s+(\.L\w+)$', q)
+        if m and m.group(1) in at:
+            preds[at[m.group(1)]].append(k)
+    _preds_cache[key] = preds
+    return preds
+
+def reach_vals(mod, fn, i, reg, depth=0, seen=None):
+    """Set of values reg can hold just before instruction i, over every
+    path through fn: ('const', v), ('based', v) (v plus a register offset),
+    ('arg', k) for an argument register untouched since entry, or None for
+    anything else."""
+    raw = _raw_body(mod, fn) or []
+    words, _ = parsed(mod)
+    preds = _preds(mod, fn)
+    seen = set() if seen is None else seen
+    out, todo = set(), [(i, reg)]
+    while todo:
+        k, r = todo.pop()
+        if (k, r) in seen:
+            continue
+        seen.add((k, r))
+        ps = preds.get(k, [])
+        if not ps:
+            out.add(('arg', int(r[1])) if r in ('r0', 'r1', 'r2', 'r3') and k == 0 else None)
+            continue
+        for j in ps:
+            q = raw[j]
+            if re.match(r'(bl|blx)\b', q) and r in ('r0', 'r1', 'r2', 'r3', 'ip', 'lr'):
+                out.add(None)
+                continue
+            if q.startswith('.L') or not _writes_any(q, r):
+                todo.append((j, r))
+                continue
+            op = q.split()[0]
+            if re.match(r'(mov|add|ldr|mvn|sub|orr|and|bic|lsl|lsr|asr|mul|mla|ldrh|ldrb|ldrsh|ldrsb)' + _COND + r'$', op):
+                todo.append((j, r))             # conditional: the old value may survive
+            out |= _def_val(mod, fn, raw, j, r, words, depth)
+    return out
+
+def _def_val(mod, fn, raw, j, r, words, depth):
+    q = raw[j]
+    if depth > 8:
+        return {None}
+    m = re.match(r'mov\w*\s+%s, #(0x[0-9a-f]+|\d+)$' % r, q)
+    if m:
+        return {('const', int(m.group(1), 0))}
+    m = re.match(r'ldr\w*\s+%s, (\w*data_[0-9A-F]+)$' % r, q)
+    if m and m.group(1) in words:
+        return {('const', words[m.group(1)])}
+    m = re.match(r'mov\w*\s+%s, (\w+)$' % r, q)
+    if m:
+        return reach_vals(mod, fn, j, m.group(1), depth + 1)
+    m = re.match(r'add\w*\s+%s, (\w+), #(0x[0-9a-f]+|\d+)$' % r, q)
+    if m:
+        return {(v[0], v[1] + int(m.group(2), 0)) if v and v[0] in ('const', 'based') else None
+                for v in reach_vals(mod, fn, j, m.group(1), depth + 1)}
+    m = re.match(r'add\w*\s+%s, (\w+), (\w+)(?:, lsl #\d+)?$' % r, q)
+    if m:
+        a = reach_vals(mod, fn, j, m.group(1), depth + 1)
+        b = reach_vals(mod, fn, j, m.group(2), depth + 1)
+        for x, y in ((a, b), (b, a)):
+            if x and all(v and v[0] in ('const', 'based') for v in x):
+                return {('based', v[1]) for v in x}
+        return {None}
+    return {None}
+
+def dest_bg(m, name, body, i, reg, words, fr, depth=0):
+    """(engine, 'BGn') of the shadow buffer a copy at body[i] writes to
+    (reg is its destination), or None. A constant base plus a register
+    offset names the buffer holding the base: a buffer is 0x1000 bytes,
+    the largest map it holds, so a position in that map stays inside it.
+    A destination passed in as an argument is resolved at every call site,
+    which must all agree."""
+    v = _dst_val(body, i, reg, words, fr, this_regs(body))
+    if v and v[0] in ('const', 'based'):
+        return shadow_bg(v[1])
+    if not v:
+        # every definition that can reach the copy, over all paths
+        vals = reach_vals(m, name, i, reg)
+        bgs = {shadow_bg(x[1]) if x and x[0] in ('const', 'based') else None for x in vals}
+        if len(bgs) == 1 and None not in bgs:
+            return bgs.pop()
+        args = {x for x in vals if x and x[0] == 'arg'}
+        if len(args) != 1 or len(vals) != 1:
+            return None
+        v = args.pop()
+    if v[0] != 'arg' or depth >= 2 or address_taken(name):
+        return None
+    got = set()
+    for cm, c in callmap().get(name, ()):
+        cw, cfuncs = parsed(cm)
+        for cn, cb in cfuncs:
+            if cn != c:
+                continue
+            cfr = msgrefs.frame(cb)
+            for j, ins in enumerate(cb):
+                if re.match(r'(?:bl|blx)\s+%s$' % re.escape(name), ins):
+                    if v[1] < 4:
+                        got.add(dest_bg(cm, cn, cb, j, 'r%d' % v[1], cw, cfr, depth + 1))
+                    else:
+                        a = msgrefs.stack_arg(cb, j, v[1], cw)
+                        got.add(shadow_bg(a[1]) if a and a[0] == 'const' else None)
+    return got.pop() if len(got) == 1 else None
+
 def fragment_widths(mods=None, found=None):
     """{isc path: [(width or None, module, fn, (engine, 'BGn') or None)]}
     for every MAP_COPIERS call whose source traces back to a heap-loaded
@@ -1126,7 +1300,6 @@ def fragment_widths(mods=None, found=None):
                 if p:
                     w = msgrefs.argval(body, i, MAP_COPIERS[c.group(1)], words, fr)
                     k = MAP_COPY_DST[c.group(1)]
-                    d = obj_val(body, i, 'r%d' % k, words, fr, this_regs(body)) if k < 4 else None
                     out.setdefault(p, []).append((w[1] if w and w[0] == 'const' else None, m, name,
-                                                  shadow_bg(d[1]) if d and d[0] == 'const' else None))
+                                                  dest_bg(m, name, body, i, 'r%d' % k, words, fr) if k < 4 else None))
     return out

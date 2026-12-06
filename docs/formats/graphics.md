@@ -215,6 +215,22 @@ When every traced copy of a heap map passes the same constant width, and
 that width divides the map's entry count, the map is drawn at that width.
 Otherwise the width stays a guess and the map stays unverified.
 
+The destination decides the BG the map is shown on (`gfxrefs.dest_bg`).
+It is resolved in three ways:
+
+* **Constant**: a constant address.
+* **Base plus offset**: a constant base plus a register offset
+  (`add r1, r8, r1, lsl #1` with `r8` = a buffer address). The buffer that
+  holds the base counts. A buffer is 0x1000 bytes, the largest map it holds,
+  so a position in that map stays inside it.
+* **Argument**: a destination passed in as an argument. It is resolved at
+  every call site, and they must all agree.
+
+When the straight-line trace fails, every definition of the register that
+can reach the copy is followed back over the function's control flow
+(`gfxrefs.reach_vals`: fall-through, branches to labels, conditional
+writes, jump-table entries). All of them must name the same buffer.
+
 ### Where a map is shown: char bases and BG modes
 
 A tile set is loaded through one BG's char pointer, but other BGs show it
@@ -304,17 +320,15 @@ else the largest that fits. It accepts that choice as evidence only if:
 | | verified | unverified | palette guessed from file names | skipped |
 |---|---:|---:|---:|---:|
 | sprites (`.knce`, 241) | 186 | 31 | 24 | 0 |
-| maps (`.isc`, 290) | 51 | 102 | 86 | 51 (no tile set) |
+| maps (`.isc`, 290) | 54 | 106 | 86 | 44 (no tile set) |
 
 The 14 ending pictures (8bpp) are traced but stay unverified: they use
 colours 64–67, which ov02's result-screen message windows rewrite, and the
 module-wide marking cannot tell the ending apart from those screens.
 
-Six maps were verified before the destination check and are not any
+Four maps were verified before the destination check and are not any
 more. `kaiin_bg_2`, `score_bg_2_4_3u`, `shoki_sub_1` and `shoki_sub_2` are
 copied to a BG whose char base is not proven equal to the tile set's.
-`result_info_all` and `result_info_all2` are also copied to a computed
-destination.
 
 The counts went down when run-time colour writes were added: files that use
 those colours were verified before and are not any more. The remaining
