@@ -4763,54 +4763,66 @@ ov03_func_021E5A44: @ 0x021E5A44
 	add r3, r3, #0xc
 	strh r3, [r1, #4]
 	addls pc, pc, r0, lsl #2
-	.word 0xE12FFF1E
-	.word 0xE12FFF1E
-	.word 0xEA000002
-	.word 0xEA00000E
-	.word 0xEA000015
-	.word 0xEA00001D
-	.word 0xE5923000
-	.word 0xE59F0094
-	.word 0xE1D3C1B2
-	.word 0xE5D3301A
-	.word 0xE08C3003
-	.word 0xE1C130B2
-	.word 0xE5922000
-	.word 0xE1D130B2
-	.word 0xE5D2201B
-	.word 0xE7D00002
-	.word 0xE0830000
-	.word 0xE1C100B6
-	.word 0xE12FFF1E
-	.word 0xE5920000
-	.word 0xE1D001B2
-	.word 0xE240000D
-	.word 0xE1C100B2
-	.word 0xE5920000
-	.word 0xE1D001B2
-	.word 0xE1C100B6
-	.word 0xE12FFF1E
-	.word 0xE5920000
-	.word 0xE1D021B2
-	.word 0xE5D00019
-	.word 0xE0820000
-	.word 0xE1C100B2
-	.word 0xE1D100B2
-	.word 0xE280000D
-	.word 0xE1C100B6
-	.word 0xE12FFF1E
-	.word 0xE5920000
-	.word 0xE1D001B2
-	.word 0xE1C100B2
-	.word 0xE5920000
-	.word 0xE1D120B2
-	.word 0xE5D00019
-	.word 0xE0820000
-	.word 0xE1C100B6
-	.word 0xE12FFF1E
+.L_021E5A68:
+	bx lr
+.L_021E5A6C:
+	bx lr
+.L_021E5A70:
+	b .L_021E5A80
+.L_021E5A74:
+	b .L_021E5AB4
+.L_021E5A78:
+	b .L_021E5AD4
+.L_021E5A7C:
+	b .L_021E5AF8
+.L_021E5A80:
+	ldr r3, [r2]
+	ldr r0, ov03_data_021E5B20
+	ldrh ip, [r3, #0x12]
+	ldrb r3, [r3, #0x1a]
+	add r3, ip, r3
+	strh r3, [r1, #2]
+	ldr r2, [r2]
+	ldrh r3, [r1, #2]
+	ldrb r2, [r2, #0x1b]
+	ldrb r0, [r0, r2]
+	add r0, r3, r0
+	strh r0, [r1, #6]
+	bx lr
+.L_021E5AB4:
+	ldr r0, [r2]
+	ldrh r0, [r0, #0x12]
+	sub r0, r0, #0xd
+	strh r0, [r1, #2]
+	ldr r0, [r2]
+	ldrh r0, [r0, #0x12]
+	strh r0, [r1, #6]
+	bx lr
+.L_021E5AD4:
+	ldr r0, [r2]
+	ldrh r2, [r0, #0x12]
+	ldrb r0, [r0, #0x19]
+	add r0, r2, r0
+	strh r0, [r1, #2]
+	ldrh r0, [r1, #2]
+	add r0, r0, #0xd
+	strh r0, [r1, #6]
+	bx lr
+.L_021E5AF8:
+	ldr r0, [r2]
+	ldrh r0, [r0, #0x12]
+	strh r0, [r1, #2]
+	ldr r0, [r2]
+	ldrh r2, [r1, #2]
+	ldrb r0, [r0, #0x19]
+	add r0, r2, r0
+	strh r0, [r1, #6]
+	bx lr
 	.global ov03_data_021E5B1C
 ov03_data_021E5B1C: @ 0x021E5B1C
 	.word 0x021F6148
+	.global ov03_data_021E5B20
+ov03_data_021E5B20: @ 0x021E5B20
 	.word 0x021F2688
 
 	arm_func_start ov03_func_021E5B24

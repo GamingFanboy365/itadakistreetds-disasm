@@ -12,40 +12,65 @@ func_020484A8: @ 0x020484A8
 	cmp r0, #0x14
 	str r0, [r1, #0x20]
 	addls pc, pc, r0, lsl #2
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA000014
-	.word 0xEA000013
-	.word 0xE8BD8008
-	.word 0xEA000011
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA000008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA000009
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA000004
-	.word 0xEA000007
-	.word 0xE5910018
-	.word 0xE3800040
-	.word 0xE5810018
-	.word 0xE8BD8008
-	.word 0xE3A00001
-	.word 0xE5810008
-	.word 0xEB000600
-	.word 0xE8BD8008
-	.word 0xE5910018
-	.word 0xE3800020
-	.word 0xE5810018
-	.word 0xE8BD8008
+.L_020484BC:
+	pop {r3, pc}
+.L_020484C0:
+	pop {r3, pc}
+.L_020484C4:
+	pop {r3, pc}
+.L_020484C8:
+	pop {r3, pc}
+.L_020484CC:
+	b .L_02048524
+.L_020484D0:
+	b .L_02048524
+.L_020484D4:
+	pop {r3, pc}
+.L_020484D8:
+	b .L_02048524
+.L_020484DC:
+	pop {r3, pc}
+.L_020484E0:
+	pop {r3, pc}
+.L_020484E4:
+	pop {r3, pc}
+.L_020484E8:
+	pop {r3, pc}
+.L_020484EC:
+	b .L_02048514
+.L_020484F0:
+	pop {r3, pc}
+.L_020484F4:
+	pop {r3, pc}
+.L_020484F8:
+	b .L_02048524
+.L_020484FC:
+	pop {r3, pc}
+.L_02048500:
+	pop {r3, pc}
+.L_02048504:
+	pop {r3, pc}
+.L_02048508:
+	pop {r3, pc}
+.L_0204850C:
+	b .L_02048524
+.L_02048510:
+	b .L_02048534
+.L_02048514:
+	ldr r0, [r1, #0x18]
+	orr r0, r0, #0x40
+	str r0, [r1, #0x18]
+	pop {r3, pc}
+.L_02048524:
+	mov r0, #1
+	str r0, [r1, #8]
+	bl func_02049D34
+	pop {r3, pc}
+.L_02048534:
+	ldr r0, [r1, #0x18]
+	orr r0, r0, #0x20
+	str r0, [r1, #0x18]
+	pop {r3, pc}
 	.global data_02048544
 data_02048544: @ 0x02048544
 	.word 0x021A8240

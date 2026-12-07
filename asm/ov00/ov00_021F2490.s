@@ -6461,36 +6461,50 @@ ov00_func_021F78D4: @ 0x021F78D4
 	cmp r0, #4
 	add r1, r3, #0x14c
 	addls pc, pc, r0, lsl #2
-	.word 0xE8BD8008
-	.word 0xE8BD8008
-	.word 0xEA000002
-	.word 0xEA000005
-	.word 0xEA000008
-	.word 0xEA00000B
-	.word 0xE59F0054
-	.word 0xE1A01003
-	.word 0xEB002213
-	.word 0xE8BD8008
-	.word 0xE59F0044
-	.word 0xE1A01003
-	.word 0xEB00225F
-	.word 0xE8BD8008
-	.word 0xE59F0034
-	.word 0xE1A01003
-	.word 0xEB00229B
-	.word 0xE8BD8008
-	.word 0xE1D100B2
-	.word 0xE3100001
-	.word 0x13A00017
-	.word 0x15820000
-	.word 0x18BD8008
-	.word 0xE3A01005
-	.word 0xE5932160
-	.word 0xE59F000C
-	.word 0xE2413006
-	.word 0xEBFF7C2C
-	.word 0xE8BD8008
+.L_021F78F0:
+	pop {r3, pc}
+.L_021F78F4:
+	pop {r3, pc}
+.L_021F78F8:
+	b .L_021F7908
+.L_021F78FC:
+	b .L_021F7918
+.L_021F7900:
+	b .L_021F7928
+.L_021F7904:
+	b .L_021F7938
+.L_021F7908:
+	ldr r0, ov00_data_021F7964
+	mov r1, r3
+	bl BoardMsg_ReadKeysKind5
+	pop {r3, pc}
+.L_021F7918:
+	ldr r0, ov00_data_021F7964
+	mov r1, r3
+	bl BoardMsg_ReadKeysKind6
+	pop {r3, pc}
+.L_021F7928:
+	ldr r0, ov00_data_021F7964
+	mov r1, r3
+	bl BoardMsg_ReadKeysKind7
+	pop {r3, pc}
+.L_021F7938:
+	ldrh r0, [r1, #2]
+	tst r0, #1
+	movne r0, #0x17
+	strne r0, [r2]
+	popne {r3, pc}
+	mov r1, #5
+	ldr r2, [r3, #0x160]
+	ldr r0, ov00_data_021F7968
+	sub r3, r1, #6
+	bl Game_SetPlayerSubmode
+	pop {r3, pc}
+	.global ov00_data_021F7964
+ov00_data_021F7964: @ 0x021F7964
 	.word 0x0222BF7C
+	.global ov00_data_021F7968
+ov00_data_021F7968: @ 0x021F7968
 	.word 0x02228CD8
 
 	arm_func_start ov00_func_021F796C
@@ -9141,55 +9155,75 @@ ov00_func_021F99D8: @ 0x021F99D8
 	cmp r3, #6
 	add ip, lr, #0x14c
 	addls pc, pc, r3, lsl #2
-	.word 0xE8BD8038
-	.word 0xE8BD8038
-	.word 0xEA000004
-	.word 0xEA00000E
-	.word 0xEA000013
-	.word 0xEA00001E
-	.word 0xEA00001F
-	.word 0xEA000024
-	.word 0xE1DC00B2
-	.word 0xE3100001
-	.word 0x13A00017
-	.word 0x15840000
-	.word 0x18BD8038
-	.word 0xE3A01005
-	.word 0xE59E2160
-	.word 0xE59F0078
-	.word 0xE2413006
-	.word 0xEBFF73F4
-	.word 0xE8BD8038
-	.word 0xE59F006C
-	.word 0xE1A0100E
-	.word 0xE1A02004
-	.word 0xE3E03000
-	.word 0xEB001840
-	.word 0xE8BD8038
-	.word 0xE59F0050
-	.word 0xE59F1054
-	.word 0xE590014C
-	.word 0xE5902000
-	.word 0xE5922010
-	.word 0xE12FFF32
-	.word 0xE3500000
-	.word 0x08BD8038
-	.word 0xE1A00005
-	.word 0xE1A01004
-	.word 0xEB000203
-	.word 0xE8BD8038
-	.word 0xEB000293
-	.word 0xE8BD8038
-	.word 0xE59F001C
-	.word 0xE1A0100E
-	.word 0xE1A02004
-	.word 0xE3E03000
-	.word 0xEB00182C
-	.word 0xE8BD8038
-	.word 0xEB000381
-	.word 0xE8BD8038
+.L_021F99F8:
+	pop {r3, r4, r5, pc}
+.L_021F99FC:
+	pop {r3, r4, r5, pc}
+.L_021F9A00:
+	b .L_021F9A18
+.L_021F9A04:
+	b .L_021F9A44
+.L_021F9A08:
+	b .L_021F9A5C
+.L_021F9A0C:
+	b .L_021F9A8C
+.L_021F9A10:
+	b .L_021F9A94
+.L_021F9A14:
+	b .L_021F9AAC
+.L_021F9A18:
+	ldrh r0, [ip, #2]
+	tst r0, #1
+	movne r0, #0x17
+	strne r0, [r4]
+	popne {r3, r4, r5, pc}
+	mov r1, #5
+	ldr r2, [lr, #0x160]
+	ldr r0, ov00_data_021F9AB4
+	sub r3, r1, #6
+	bl Game_SetPlayerSubmode
+	pop {r3, r4, r5, pc}
+.L_021F9A44:
+	ldr r0, ov00_data_021F9AB8
+	mov r1, lr
+	mov r2, r4
+	mvn r3, #0
+	bl BoardMsg_ReadKeysKind3
+	pop {r3, r4, r5, pc}
+.L_021F9A5C:
+	ldr r0, ov00_data_021F9AB4
+	ldr r1, ov00_data_021F9ABC
+	ldr r0, [r0, #0x14c]
+	ldr r2, [r0]
+	ldr r2, [r2, #0x10]
+	blx r2
+	cmp r0, #0
+	popeq {r3, r4, r5, pc}
+	mov r0, r5
+	mov r1, r4
+	bl ov00_func_021FA298
+	pop {r3, r4, r5, pc}
+.L_021F9A8C:
+	bl Invest_ReadAmountKeys
+	pop {r3, r4, r5, pc}
+.L_021F9A94:
+	ldr r0, ov00_data_021F9AB8
+	mov r1, lr
+	mov r2, r4
+	mvn r3, #0
+	bl BoardMsg_ReadKeysKind3
+	pop {r3, r4, r5, pc}
+.L_021F9AAC:
+	bl ov00_func_021FA8B8
+	pop {r3, r4, r5, pc}
+	.global ov00_data_021F9AB4
+ov00_data_021F9AB4: @ 0x021F9AB4
 	.word 0x02228CD8
+	.global ov00_data_021F9AB8
+ov00_data_021F9AB8: @ 0x021F9AB8
 	.word 0x0222BF7C
+	.global ov00_data_021F9ABC
+ov00_data_021F9ABC: @ 0x021F9ABC
 	.word 0x6D5A6F75
 
 	arm_func_start Invest_Update

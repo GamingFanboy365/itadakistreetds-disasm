@@ -1817,47 +1817,65 @@ BuyUnowned_ReadKeys: @ 0x021FBB30
 	cmp r0, #4
 	add r3, ip, #0x14c
 	addls pc, pc, r0, lsl #2
-	.word 0xE8BD8038
-	.word 0xE8BD8038
-	.word 0xEA000002
-	.word 0xEA00000C
-	.word 0xEA000011
-	.word 0xEA00001C
-	.word 0xE1D300B2
-	.word 0xE3100001
-	.word 0x13A00017
-	.word 0x15840000
-	.word 0x18BD8038
-	.word 0xE3A01005
-	.word 0xE59C2160
-	.word 0xE59F005C
-	.word 0xE2413006
-	.word 0xEBFF6BA0
-	.word 0xE8BD8038
-	.word 0xE59F0050
-	.word 0xE1A0100C
-	.word 0xE1A02004
-	.word 0xE3E03000
-	.word 0xEB000FEC
-	.word 0xE8BD8038
-	.word 0xE59F0034
-	.word 0xE59F1038
-	.word 0xE590014C
-	.word 0xE5902000
-	.word 0xE5922010
-	.word 0xE12FFF32
-	.word 0xE3500000
-	.word 0x08BD8038
-	.word 0xE1A00005
-	.word 0xE1A01004
-	.word 0xEB0000FF
-	.word 0xE8BD8038
-	.word 0xE59F0010
-	.word 0xEBFFF194
-	.word 0xE8BD8038
+.L_021FBB50:
+	pop {r3, r4, r5, pc}
+.L_021FBB54:
+	pop {r3, r4, r5, pc}
+.L_021FBB58:
+	b .L_021FBB68
+.L_021FBB5C:
+	b .L_021FBB94
+.L_021FBB60:
+	b .L_021FBBAC
+.L_021FBB64:
+	b .L_021FBBDC
+.L_021FBB68:
+	ldrh r0, [r3, #2]
+	tst r0, #1
+	movne r0, #0x17
+	strne r0, [r4]
+	popne {r3, r4, r5, pc}
+	mov r1, #5
+	ldr r2, [ip, #0x160]
+	ldr r0, ov00_data_021FBBE8
+	sub r3, r1, #6
+	bl Game_SetPlayerSubmode
+	pop {r3, r4, r5, pc}
+.L_021FBB94:
+	ldr r0, ov00_data_021FBBEC
+	mov r1, ip
+	mov r2, r4
+	mvn r3, #0
+	bl BoardMsg_ReadKeysKind3
+	pop {r3, r4, r5, pc}
+.L_021FBBAC:
+	ldr r0, ov00_data_021FBBE8
+	ldr r1, ov00_data_021FBBF0
+	ldr r0, [r0, #0x14c]
+	ldr r2, [r0]
+	ldr r2, [r2, #0x10]
+	blx r2
+	cmp r0, #0
+	popeq {r3, r4, r5, pc}
+	mov r0, r5
+	mov r1, r4
+	bl BuyUnowned_ReadPickKeys
+	pop {r3, r4, r5, pc}
+.L_021FBBDC:
+	ldr r0, ov00_data_021FBBF4
+	bl ov00_func_021F8238
+	pop {r3, r4, r5, pc}
+	.global ov00_data_021FBBE8
+ov00_data_021FBBE8: @ 0x021FBBE8
 	.word 0x02228CD8
+	.global ov00_data_021FBBEC
+ov00_data_021FBBEC: @ 0x021FBBEC
 	.word 0x0222BF7C
+	.global ov00_data_021FBBF0
+ov00_data_021FBBF0: @ 0x021FBBF0
 	.word 0x6D446576
+	.global ov00_data_021FBBF4
+ov00_data_021FBBF4: @ 0x021FBBF4
 	.word 0x0222BA2C
 
 	arm_func_start BuyUnowned_Update
@@ -2500,46 +2518,63 @@ BuildPhase_ReadKeys: @ 0x021FC360
 	cmp r3, #5
 	add ip, lr, #0x14c
 	addls pc, pc, r3, lsl #2
-	.word 0xE8BD8038
-	.word 0xE8BD8038
-	.word 0xEA000003
-	.word 0xEA00000E
-	.word 0xEA00000F
-	.word 0xE8BD8038
-	.word 0xEA000013
-	.word 0xE59F0074
-	.word 0xE59F1074
-	.word 0xE590014C
-	.word 0xE5902000
-	.word 0xE5922010
-	.word 0xE12FFF32
-	.word 0xE3500000
-	.word 0x08BD8038
-	.word 0xE1A00005
-	.word 0xE1A01004
-	.word 0xEB000144
-	.word 0xE8BD8038
-	.word 0xEB0001C3
-	.word 0xE8BD8038
-	.word 0xE59F0044
-	.word 0xE1A0100E
-	.word 0xE1A02004
-	.word 0xE3E03000
-	.word 0xEB000DDC
-	.word 0xE8BD8038
-	.word 0xE1DC00B2
-	.word 0xE3100003
-	.word 0x13A00017
-	.word 0x15840000
-	.word 0x18BD8038
-	.word 0xE3A01005
-	.word 0xE59E2160
-	.word 0xE59F0008
-	.word 0xE2413006
-	.word 0xEBFF697F
-	.word 0xE8BD8038
+.L_021FC380:
+	pop {r3, r4, r5, pc}
+.L_021FC384:
+	pop {r3, r4, r5, pc}
+.L_021FC388:
+	b .L_021FC39C
+.L_021FC38C:
+	b .L_021FC3CC
+.L_021FC390:
+	b .L_021FC3D4
+.L_021FC394:
+	pop {r3, r4, r5, pc}
+.L_021FC398:
+	b .L_021FC3EC
+.L_021FC39C:
+	ldr r0, ov00_data_021FC418
+	ldr r1, ov00_data_021FC41C
+	ldr r0, [r0, #0x14c]
+	ldr r2, [r0]
+	ldr r2, [r2, #0x10]
+	blx r2
+	cmp r0, #0
+	popeq {r3, r4, r5, pc}
+	mov r0, r5
+	mov r1, r4
+	bl BuildPhase_ReadPickKeys
+	pop {r3, r4, r5, pc}
+.L_021FC3CC:
+	bl BuildPhase_ReadShopTypeKeys
+	pop {r3, r4, r5, pc}
+.L_021FC3D4:
+	ldr r0, ov00_data_021FC420
+	mov r1, lr
+	mov r2, r4
+	mvn r3, #0
+	bl BoardMsg_ReadKeysKind3
+	pop {r3, r4, r5, pc}
+.L_021FC3EC:
+	ldrh r0, [ip, #2]
+	tst r0, #3
+	movne r0, #0x17
+	strne r0, [r4]
+	popne {r3, r4, r5, pc}
+	mov r1, #5
+	ldr r2, [lr, #0x160]
+	ldr r0, ov00_data_021FC418
+	sub r3, r1, #6
+	bl Game_SetPlayerSubmode
+	pop {r3, r4, r5, pc}
+	.global ov00_data_021FC418
+ov00_data_021FC418: @ 0x021FC418
 	.word 0x02228CD8
+	.global ov00_data_021FC41C
+ov00_data_021FC41C: @ 0x021FC41C
 	.word 0x6D526562
+	.global ov00_data_021FC420
+ov00_data_021FC420: @ 0x021FC420
 	.word 0x0222BF7C
 
 	arm_func_start BuildPhase_Update

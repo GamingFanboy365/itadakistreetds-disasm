@@ -280,9 +280,20 @@ class Analyzer:
                     # If it is guarded by `cmp rX, #N` + `addls`, the table has
                     # exactly N+1 entries after the default slot; entries may be
                     # any single instruction (often `ldm/pop {..., pc}`).
-                    prev = self.insns.get(a - 4)
+                    # The compiler may schedule a few instructions between the
+                    # cmp and the addls; skip back over ones that leave rX alone.
                     mreg = re.match(r'pc, pc, (\w+), lsl #2$', ins.ops)
-                    mcmp = re.match(r'(\w+), #(0x[0-9a-f]+|\d+)$', prev.ops) if prev is not None and prev.mn == 'cmp' else None
+                    mcmp = None
+                    for back in range(1, 11):
+                        prev = self.insns.get(a - 4 * back)
+                        if prev is None or mreg is None: break
+                        if prev.mn == 'cmp':
+                            mcmp = re.match(r'(\w+), #(0x[0-9a-f]+|\d+)$', prev.ops)
+                            break
+                        reads_only = prev.mn.startswith(('str', 'stm', 'push', 'cmn', 'tst', 'teq'))
+                        if prev.kind is not None: break
+                        if not reads_only and prev.ops.split(',')[0].strip() == mreg.group(1): break
+                        if '{' in prev.ops and not prev.mn.startswith(('stm', 'push')): break
                     if mreg and mcmp and mcmp.group(1) == mreg.group(1) and ins.cond == A.ARM_CC_LS:
                         n = int(mcmp.group(2), 0) + 1
                         for b in range(a + 4, a + 8 + 4 * n, 4):

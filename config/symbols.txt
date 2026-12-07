@@ -4343,7 +4343,7 @@ ov00 021FCF70 TakeoverMenu_ReadKeys          # BoardMsg_ReadKeysKind3, Game_SetP
 ov00 021FCFE0 TakeoverMenu_Update            # Menu_AskComputerTakeover, BoardMsg_HandleCmdKind3, ReliefFx_Create; caller ov00_func_021DE094
 ov00 021FD0CC TakeoverMenu_Draw              # func_02030724; caller ov00_func_021DF910
 # --- invest helpers (object passed by Invest_Begin / Invest_AskInvest / Invest_PickShop; +0x20 player, +0x28 square, +0x98 unit)
-ov00 021FA4E0 Invest_ReadAmountKeys          # NumInput_ReadKeys(0x0222C078); if no cmd and pad +0x14C+2 bit 0x400 -> cmd 0x27; no reference found
+ov00 021FA4E0 Invest_ReadAmountKeys          # NumInput_ReadKeys(0x0222C078); if no cmd and pad +0x14C+2 bit 0x400 -> cmd 0x27; called from Invest_ReadKeys (ov00_func_021F99D8) jump table
 ov00 021FA51C Invest_HandleAmountCmd         # NumInput_HandleCmd, NumInput_SetValue, ButtonList_FindById/Button_Press, Invest_PreviewSquareValue, MisePanel_SetSquare, Invest_AskInvest; caller Invest_Update
 ov00 021FA63C Invest_CopySquareState         # copies the 0x28-byte square to +4 and +0x30, district (+3) word +0x22 to +0 and +0x2C; caller Invest_AskInvest
 ov00 021FA694 Invest_PreviewSquareValue      # (obj, copy, n): Square_AddValueInto(copy +4, n * +0x98, copy +0x30), district value -> copy +0x2C; callers Invest_AskInvest, Invest_HandleAmountCmd
@@ -4355,12 +4355,12 @@ ov00 021FAAF0 Invest_VCountIrqHandler        # installed by Invest_EnableVCountI
 ov00 021FAB44 Invest_SelectSquare            # Square_GetInvestRoom, TextSprite_SetValue, ov00_func_02208800 / ov00_func_022086BC on 0x0222CDFC; callers Invest_AskInvest, Invest_PickShop
 ov00 021FABCC Invest_CountInvestableShops    # squares owned by player +0x160 of type 0xB, or type 0xC with kind 7: count -> +0x9C, Square_GetInvestRoom total -> +0xA0; caller Invest_Begin
 # --- more buy-unowned / build helpers
-ov00 021FBB30 BuyUnowned_ReadKeys            # switch on +0x14 (pad of player +0x1C): A -> cmd 0x17 else Game_SetPlayerSubmode 5; BoardMsg_ReadKeysKind3; BuyUnowned_ReadPickKeys; ov00_func_021F8238; no reference found
+ov00 021FBB30 BuyUnowned_ReadKeys            # switch on +0x14 (pad of player +0x1C): A -> cmd 0x17 else Game_SetPlayerSubmode 5; BoardMsg_ReadKeysKind3; BuyUnowned_ReadPickKeys; ov00_func_021F8238; called from ov00_func_021E34D0 jump table
 ov00 021FBFD8 BuyUnowned_ReadPickKeys        # ov00_func_021D7F40 / ov00_func_021D7954 square-pick key helpers; called from BuyUnowned_ReadKeys
 ov00 021FC1E8 BuyUnowned_SetSmapSquare       # +0x20 = square, tail-calls ov00_func_022086BC on 0x0222CDFC; callers Board_OfferBuyUnownedShop, Board_PickUnownedShopToBuy
-ov00 021FC8DC BuildPhase_ReadPickKeys        # ov00_func_021E1B54, ov00_func_021D7F40 / ov00_func_021D7954; no reference found
+ov00 021FC8DC BuildPhase_ReadPickKeys        # ov00_func_021E1B54, ov00_func_021D7F40 / ov00_func_021D7954; called from BuildPhase_ReadKeys jump table
 ov00 021FCAC8 BuildPhase_SetSmapSquare       # +0x18 = square, tail-calls ov00_func_022086BC on 0x0222CDFC; callers Build_PickShopType, Build_PickVacantLot
-ov00 021FCAE0 BuildPhase_ReadShopTypeKeys    # EtcFreeWinPanel_ReadKeys(0x0222C5CC); pad bit 0x800 -> 0x2D, A -> 0x15, B -> 0x16, else Game_SetPlayerSubmode(.., 0x12, player, -1); no reference found
+ov00 021FCAE0 BuildPhase_ReadShopTypeKeys    # EtcFreeWinPanel_ReadKeys(0x0222C5CC); pad bit 0x800 -> 0x2D, A -> 0x15, B -> 0x16, else Game_SetPlayerSubmode(.., 0x12, player, -1); called from BuildPhase_ReadKeys jump table
 ov00 021FCB60 BuildPhase_HandleShopTypeCmd   # 0x0222C5CC panel cmd helpers, ov00_func_021D9908, ButtonList_FindById/Button_Press, Snd_PlaySe, Build_PickShopType; caller BuildPhase_Update
 ov00 021FCCCC BuildPhase_ApplyBuild          # Player_AddCash, Player_SubCash, Square_BuildOnLot, MisePanel_SetSquare; caller BuildPhase_Update
 # --- relief model effect (vtable 0x02225B44, /sys/relief_%d%c.nsbmd)
