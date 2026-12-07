@@ -5,8 +5,8 @@
 	.section .ov00, "ax"
 
 
-	arm_func_start ov00_func_02202644
-ov00_func_02202644: @ 0x02202644
+	arm_func_start EtcItadakiPanel_Draw
+EtcItadakiPanel_Draw: @ 0x02202644
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -182,11 +182,11 @@ EtcItadakiPanel_Close: @ 0x022028C0
 	mov r4, r0
 	bl func_0204F378
 	mov r0, r4
-	bl ov00_func_02202414
+	bl EtcItadakiPanel_FreeFile
 	pop {r4, pc}
 
-	arm_func_start ov00_func_022028D8
-ov00_func_022028D8: @ 0x022028D8
+	arm_func_start MisePanel_Init
+MisePanel_Init: @ 0x022028D8
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -232,8 +232,8 @@ ov00_data_02202958: @ 0x02202958
 ov00_data_0220295C: @ 0x0220295C
 	.word 0x02225E04
 
-	arm_func_start ov00_func_02202960
-ov00_func_02202960: @ 0x02202960
+	arm_func_start MisePanel_FreeFiles
+MisePanel_FreeFiles: @ 0x02202960
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x190]
@@ -272,17 +272,17 @@ ov00_func_02202960: @ 0x02202960
 	str r0, [r4, #0x1a0]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_022029E4
-ov00_func_022029E4: @ 0x022029E4
+	arm_func_start MisePanel_SetViewer
+MisePanel_SetViewer: @ 0x022029E4
 	ldr ip, ov00_data_022029F0
 	str r1, [r0, #0x24]
 	bx ip
 	.global ov00_data_022029F0
 ov00_data_022029F0: @ 0x022029F0
-	.word ov00_func_022037E0
+	.word MisePanel_CheckCanAfford5x
 
-	arm_func_start ov00_func_022029F4
-ov00_func_022029F4: @ 0x022029F4
+	arm_func_start MisePanel_SetSquare
+MisePanel_SetSquare: @ 0x022029F4
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -303,9 +303,9 @@ ov00_func_022029F4: @ 0x022029F4
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #0x18]
-	bl ov00_func_022030BC
+	bl MisePanel_BuildSprites
 	mov r0, r4
-	bl ov00_func_02203854
+	bl MisePanel_Refresh
 	pop {r4, pc}
 .L_02202A54:
 	mov r0, #0
@@ -316,8 +316,8 @@ ov00_func_022029F4: @ 0x022029F4
 ov00_data_02202A64: @ 0x02202A64
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02202A68
-ov00_func_02202A68: @ 0x02202A68
+	arm_func_start MisePanel_Draw
+MisePanel_Draw: @ 0x02202A68
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r1, [sl, #0x1c]
@@ -326,9 +326,9 @@ ov00_func_02202A68: @ 0x02202A68
 	ldr r1, [sl, #8]
 	cmp r1, #0
 	bne .L_02202A94
-	bl ov00_func_022030BC
+	bl MisePanel_BuildSprites
 	mov r0, sl
-	bl ov00_func_02203854
+	bl MisePanel_Refresh
 .L_02202A94:
 	ldr r3, [sl, #0x48]
 	cmp r3, #1
@@ -632,7 +632,7 @@ ov00_func_02202A68: @ 0x02202A68
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, ov00_data_02203090
-	bl ov00_func_022052A8
+	bl MiseAreaKabuPanel_Draw
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02202F10:
 	ldr r6, [sl, #0x14]
@@ -752,8 +752,8 @@ ov00_data_0220308C: @ 0x0220308C
 ov00_data_02203090: @ 0x02203090
 	.word 0x0222C7FC
 
-	arm_func_start ov00_func_02203094
-ov00_func_02203094: @ 0x02203094
+	arm_func_start MisePanel_Close
+MisePanel_Close: @ 0x02203094
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F378
@@ -767,8 +767,8 @@ ov00_func_02203094: @ 0x02203094
 ov00_data_022030B8: @ 0x022030B8
 	.word 0x0222C7FC
 
-	arm_func_start ov00_func_022030BC
-ov00_func_022030BC: @ 0x022030BC
+	arm_func_start MisePanel_BuildSprites
+MisePanel_BuildSprites: @ 0x022030BC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -845,7 +845,7 @@ ov00_func_022030BC: @ 0x022030BC
 	mov r1, #0xc
 	strb r1, [r0, #0x12]
 	mov r0, #1
-	bl ov00_func_021D94F4
+	bl BoardRes_AllocMiseNormalSprite
 	str r0, [r5, #0x4c]
 	mov r0, #1
 	ldr r2, [r5, #0x4c]
@@ -854,13 +854,13 @@ ov00_func_022030BC: @ 0x022030BC
 	bl SpritePool_Alloc
 	str r0, [r5, #0x8c]
 	ldr r0, ov00_data_022033FC
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [r5, #0x8c]
 	bl Sprite_InitFromKnce
 	mov r0, #1
 	ldr r1, ov00_data_022033FC
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r1, [r5, #0x8c]
 	str r0, [r1, #0x2c]
 	ldr r0, [r5, #0x8c]
@@ -908,7 +908,7 @@ ov00_func_022030BC: @ 0x022030BC
 	add r0, r0, #0x38
 	bl Sprite_SetCell
 	mov r0, #1
-	bl ov00_func_021D8F24
+	bl BoardRes_AllocFaceSprite
 	str r0, [r5, #0x94]
 	cmp r4, #1
 	bne .L_02203328
@@ -993,8 +993,8 @@ ov00_data_022033F8: @ 0x022033F8
 ov00_data_022033FC: @ 0x022033FC
 	.word 0x49434F4E
 
-	arm_func_start ov00_func_02203400
-ov00_func_02203400: @ 0x02203400
+	arm_func_start MisePanel_UpdateTexts
+MisePanel_UpdateTexts: @ 0x02203400
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc0
 	mov r5, r0
@@ -1028,7 +1028,7 @@ ov00_func_02203400: @ 0x02203400
 	bl TextSprite_SetString
 	ldr r0, [r5, #0x4c]
 	ldr r1, [r5, #0x1c]
-	bl ov00_func_021D953C
+	bl BoardRes_SetSquareIconCell
 	ldr r0, [r5, #0x4c]
 	mov r1, #1
 	strb r1, [r0, #0x13]
@@ -1092,7 +1092,7 @@ ov00_func_02203400: @ 0x02203400
 	ldr r0, ov00_data_02203644
 	bl ov00_func_02205380
 	ldr r0, ov00_data_02203644
-	bl ov00_func_0220520C
+	bl MiseAreaKabuPanel_UpdateValues
 	ldr r0, [r5, #0x1c]
 	ldrb r1, [r0, #0x1d]
 	cmp r1, #0x7f
@@ -1102,7 +1102,7 @@ ov00_func_02203400: @ 0x02203400
 	add r0, r0, #0x100
 	ldrsh r1, [r0, #0x8e]
 	ldr r0, [r5, #0x94]
-	bl ov00_func_021D8F80
+	bl BoardRes_SetFaceCell
 	ldr r0, [r5, #0x94]
 	mov r1, #1
 	strb r1, [r0, #0x13]
@@ -1284,8 +1284,8 @@ ov00_data_022037D8: @ 0x022037D8
 ov00_data_022037DC: @ 0x022037DC
 	.word 0x020BAD6C
 
-	arm_func_start ov00_func_022037E0
-ov00_func_022037E0: @ 0x022037E0
+	arm_func_start MisePanel_CheckCanAfford5x
+MisePanel_CheckCanAfford5x: @ 0x022037E0
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	mov r2, #0
@@ -1316,17 +1316,17 @@ ov00_func_022037E0: @ 0x022037E0
 	strb r1, [r0, #0x12]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_02203854
-ov00_func_02203854: @ 0x02203854
+	arm_func_start MisePanel_Refresh
+MisePanel_Refresh: @ 0x02203854
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_02203400
+	bl MisePanel_UpdateTexts
 	mov r0, r4
-	bl ov00_func_022037E0
+	bl MisePanel_CheckCanAfford5x
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220386C
-ov00_func_0220386C: @ 0x0220386C
+	arm_func_start EtcHaitouPanel_Init
+EtcHaitouPanel_Init: @ 0x0220386C
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -1336,8 +1336,8 @@ ov00_func_0220386C: @ 0x0220386C
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220388C
-ov00_func_0220388C: @ 0x0220388C
+	arm_func_start EtcHaitouPanel_FreeFile
+EtcHaitouPanel_FreeFile: @ 0x0220388C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x104]
@@ -1380,7 +1380,7 @@ EtcHaitouPanel_Open: @ 0x022038B0
 	bl TextSprite_InitString
 	ldr r0, ov00_data_022039B4
 	mov r1, r5
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	add r1, r0, #0x164
 	mov r0, r6
 	mov r2, #1
@@ -1424,8 +1424,8 @@ ov00_data_022039B0: @ 0x022039B0
 ov00_data_022039B4: @ 0x022039B4
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_022039B8
-ov00_func_022039B8: @ 0x022039B8
+	arm_func_start EtcHaitouPanel_Draw
+EtcHaitouPanel_Draw: @ 0x022039B8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r0, [sl, #8]
@@ -1496,11 +1496,11 @@ EtcHaitouPanel_Close: @ 0x02203AA0
 	mov r4, r0
 	bl func_0204F378
 	mov r0, r4
-	bl ov00_func_0220388C
+	bl EtcHaitouPanel_FreeFile
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02203AB8
-ov00_func_02203AB8: @ 0x02203AB8
+	arm_func_start EtcLevelPanel_Init
+EtcLevelPanel_Init: @ 0x02203AB8
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -1510,8 +1510,8 @@ ov00_func_02203AB8: @ 0x02203AB8
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02203AD8
-ov00_func_02203AD8: @ 0x02203AD8
+	arm_func_start EtcLevelPanel_FreeFiles
+EtcLevelPanel_FreeFiles: @ 0x02203AD8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x114]
@@ -1529,8 +1529,8 @@ ov00_func_02203AD8: @ 0x02203AD8
 	str r0, [r4, #0x118]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02203B14
-ov00_func_02203B14: @ 0x02203B14
+	arm_func_start EtcLevelPanel_Open
+EtcLevelPanel_Open: @ 0x02203B14
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r7, r0
@@ -1731,8 +1731,8 @@ ov00_data_02203DE0: @ 0x02203DE0
 ov00_data_02203DE4: @ 0x02203DE4
 	.word 0x02225EC0
 
-	arm_func_start ov00_func_02203DE8
-ov00_func_02203DE8: @ 0x02203DE8
+	arm_func_start EtcLevelPanel_Draw
+EtcLevelPanel_Draw: @ 0x02203DE8
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r5, r0
@@ -1872,15 +1872,15 @@ ov00_data_02203FF8: @ 0x02203FF8
 ov00_data_02203FFC: @ 0x02203FFC
 	.word 0x021A134A
 
-	arm_func_start ov00_func_02204000
-ov00_func_02204000: @ 0x02204000
+	arm_func_start EtcLevelPanel_Close
+EtcLevelPanel_Close: @ 0x02204000
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
 	str r1, [r4, #0x18]
 	bl func_0204F378
 	mov r0, r4
-	bl ov00_func_02203AD8
+	bl EtcLevelPanel_FreeFiles
 	pop {r4, pc}
 
 	arm_func_start ov00_func_02204020
@@ -2206,8 +2206,8 @@ ov00_func_02204444: @ 0x02204444
 ov00_data_02204460: @ 0x02204460
 	.word 0x02229030
 
-	arm_func_start ov00_func_02204464
-ov00_func_02204464: @ 0x02204464
+	arm_func_start EtcFreeWinPanel_Init
+EtcFreeWinPanel_Init: @ 0x02204464
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -2217,16 +2217,16 @@ ov00_func_02204464: @ 0x02204464
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02204484
-ov00_func_02204484: @ 0x02204484
+	arm_func_start EtcFreeWinPanel_Free
+EtcFreeWinPanel_Free: @ 0x02204484
 	ldr ip, ov00_data_0220448C
 	bx ip
 	.global ov00_data_0220448C
 ov00_data_0220448C: @ 0x0220448C
-	.word ov00_func_02204490
+	.word EtcFreeWinPanel_FreeFiles
 
-	arm_func_start ov00_func_02204490
-ov00_func_02204490: @ 0x02204490
+	arm_func_start EtcFreeWinPanel_FreeFiles
+EtcFreeWinPanel_FreeFiles: @ 0x02204490
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x224]
@@ -2251,8 +2251,8 @@ ov00_func_02204490: @ 0x02204490
 	str r0, [r4, #0x22c]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_022044E4
-ov00_func_022044E4: @ 0x022044E4
+	arm_func_start EtcFreeWinPanel_Open
+EtcFreeWinPanel_Open: @ 0x022044E4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	mov r7, r1
@@ -2309,8 +2309,8 @@ ov00_data_02204598: @ 0x02204598
 ov00_data_0220459C: @ 0x0220459C
 	.word 0x02225F7C
 
-	arm_func_start ov00_func_022045A0
-ov00_func_022045A0: @ 0x022045A0
+	arm_func_start EtcFreeWinPanel_ReadKeys
+EtcFreeWinPanel_ReadKeys: @ 0x022045A0
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr ip, [r0, #0x14]
@@ -2358,8 +2358,8 @@ ov00_func_022045A0: @ 0x022045A0
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov00_func_0220463C
-ov00_func_0220463C: @ 0x0220463C
+	arm_func_start EtcFreeWinPanel_HandleCmd
+EtcFreeWinPanel_HandleCmd: @ 0x0220463C
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x14]
@@ -2392,8 +2392,8 @@ ov00_func_0220463C: @ 0x0220463C
 	str r0, [r4, #0x28]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_0220469C
-ov00_func_0220469C: @ 0x0220469C
+	arm_func_start EtcFreeWinPanel_Draw
+EtcFreeWinPanel_Draw: @ 0x0220469C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r4, r0
 	ldrsh r7, [r4, #0x1e]
@@ -2593,13 +2593,13 @@ ov00_func_0220469C: @ 0x0220469C
 ov00_data_022049A8: @ 0x022049A8
 	.word 0x021A2140
 
-	arm_func_start ov00_func_022049AC
-ov00_func_022049AC: @ 0x022049AC
+	arm_func_start EtcFreeWinPanel_Close
+EtcFreeWinPanel_Close: @ 0x022049AC
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F378
 	mov r0, r4
-	bl ov00_func_02204490
+	bl EtcFreeWinPanel_FreeFiles
 	pop {r4, pc}
 
 	arm_func_start ov00_func_022049C4
@@ -2670,13 +2670,13 @@ ov00_func_022049C4: @ 0x022049C4
 	bl SpritePool_Alloc
 	str r0, [r4, #0x38]
 	ldr r0, ov00_data_02204BD8
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [r4, #0x38]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_02204BD8
 	mov r0, #1
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r1, [r4, #0x38]
 	mov r2, #1
 	str r0, [r1, #0x2c]
@@ -2878,13 +2878,13 @@ ov00_func_02204D54: @ 0x02204D54
 	bl SpritePool_Alloc
 	str r0, [r4]
 	ldr r0, ov00_data_02204EE8
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [r4]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_02204EE8
 	mov r0, #1
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r2, [r4]
 	mov r1, #1
 	str r0, [r2, #0x2c]
@@ -3039,8 +3039,8 @@ ov00_func_02204F40: @ 0x02204F40
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov00_func_02204FC4
-ov00_func_02204FC4: @ 0x02204FC4
+	arm_func_start EtcFreeWinPanel_SetKind
+EtcFreeWinPanel_SetKind: @ 0x02204FC4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -3084,8 +3084,8 @@ ov00_func_02204FEC: @ 0x02204FEC
 ov00_data_02205050: @ 0x02205050
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02205054
-ov00_func_02205054: @ 0x02205054
+	arm_func_start EtcFreeWinPanel_GetChoice
+EtcFreeWinPanel_GetChoice: @ 0x02205054
 	push {r3, lr}
 	ldr r2, [r0, #0x14]
 	mov r1, #0
@@ -3125,8 +3125,8 @@ ov00_func_022050A0: @ 0x022050A0
 	movne r0, #0
 	bx lr
 
-	arm_func_start ov00_func_022050C0
-ov00_func_022050C0: @ 0x022050C0
+	arm_func_start MiseAreaKabuPanel_Init
+MiseAreaKabuPanel_Init: @ 0x022050C0
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -3136,8 +3136,8 @@ ov00_func_022050C0: @ 0x022050C0
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_022050E0
-ov00_func_022050E0: @ 0x022050E0
+	arm_func_start MiseAreaKabuPanel_FreeFile
+MiseAreaKabuPanel_FreeFile: @ 0x022050E0
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xa0]
@@ -3181,7 +3181,7 @@ MiseAreaKabuPanel_Open: @ 0x02205104
 	mov r4, r1
 .L_02205178:
 	mov r0, r6
-	bl ov00_func_021D8F24
+	bl BoardRes_AllocFaceSprite
 	str r0, [r8, #0x30]
 	mov r2, #3
 	strb r5, [r0, #0x13]
@@ -3204,10 +3204,10 @@ MiseAreaKabuPanel_Open: @ 0x02205104
 .L_022051CC:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	ldr r0, [r7, #0x30]
 	mov r1, r6
-	bl ov00_func_021D8F80
+	bl BoardRes_SetFaceCell
 	add r6, r6, #1
 	strh r5, [r7, #0x48]
 	cmp r6, #4
@@ -3223,8 +3223,8 @@ ov00_data_02205204: @ 0x02205204
 ov00_data_02205208: @ 0x02205208
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_0220520C
-ov00_func_0220520C: @ 0x0220520C
+	arm_func_start MiseAreaKabuPanel_UpdateValues
+MiseAreaKabuPanel_UpdateValues: @ 0x0220520C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
 	ldr r1, [r8, #0x14]
@@ -3245,7 +3245,7 @@ ov00_func_0220520C: @ 0x0220520C
 .L_0220524C:
 	mov r0, r4
 	mov r1, r5
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	ldr r2, [r8, #0x14]
 	ldrsh r1, [r6, #0x48]
 	ldrh r2, [r2, #0x20]
@@ -3270,8 +3270,8 @@ ov00_func_0220520C: @ 0x0220520C
 ov00_data_022052A4: @ 0x022052A4
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_022052A8
-ov00_func_022052A8: @ 0x022052A8
+	arm_func_start MiseAreaKabuPanel_Draw
+MiseAreaKabuPanel_Draw: @ 0x022052A8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r0, [sl, #0x14]
@@ -3330,7 +3330,7 @@ MiseAreaKabuPanel_Close: @ 0x02205360
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #0x14]
-	bl ov00_func_022050E0
+	bl MiseAreaKabuPanel_FreeFile
 	pop {r4, pc}
 
 	arm_func_start ov00_func_02205380
@@ -3340,8 +3340,8 @@ ov00_func_02205380: @ 0x02205380
 	strne r1, [r0, #0x14]
 	bx lr
 
-	arm_func_start ov00_func_02205390
-ov00_func_02205390: @ 0x02205390
+	arm_func_start EtcKabukaPanel_Init
+EtcKabukaPanel_Init: @ 0x02205390
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -3355,8 +3355,8 @@ ov00_func_02205390: @ 0x02205390
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_022053C0
-ov00_func_022053C0: @ 0x022053C0
+	arm_func_start EtcKabukaPanel_FreeFiles
+EtcKabukaPanel_FreeFiles: @ 0x022053C0
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x190]
@@ -3381,8 +3381,8 @@ ov00_func_022053C0: @ 0x022053C0
 	str r0, [r4, #0x198]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02205414
-ov00_func_02205414: @ 0x02205414
+	arm_func_start EtcKabukaPanel_Open
+EtcKabukaPanel_Open: @ 0x02205414
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -3469,13 +3469,13 @@ ov00_func_02205414: @ 0x02205414
 	bl SpritePool_Alloc
 	str r0, [sl, #0x8c]
 	ldr r0, ov00_data_022055C0
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [sl, #0x8c]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_022055C0
 	mov r0, #1
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r2, [sl, #0x8c]
 	mov r1, #1
 	str r0, [r2, #0x2c]
@@ -3503,8 +3503,8 @@ ov00_data_022055BC: @ 0x022055BC
 ov00_data_022055C0: @ 0x022055C0
 	.word 0x49434F4E
 
-	arm_func_start ov00_func_022055C4
-ov00_func_022055C4: @ 0x022055C4
+	arm_func_start EtcKabukaPanel_ReadKeys
+EtcKabukaPanel_ReadKeys: @ 0x022055C4
 	push {r3, lr}
 	ldr ip, ov00_data_0220560C
 	ldr r0, [r0, #0x40]
@@ -3521,14 +3521,14 @@ ov00_func_022055C4: @ 0x022055C4
 	ldr r2, [lr, #0x160]
 	mov r0, ip
 	mov r1, #5
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_0220560C
 ov00_data_0220560C: @ 0x0220560C
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02205610
-ov00_func_02205610: @ 0x02205610
+	arm_func_start EtcKabukaPanel_Update
+EtcKabukaPanel_Update: @ 0x02205610
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x40]
@@ -3551,7 +3551,7 @@ ov00_func_02205610: @ 0x02205610
 .L_02205640:
 	ldr r1, [r4, #0x3c]
 	ldr r0, ov00_data_02205768
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	ldr r0, [r4, #0x3c]
 	mov r1, #1
 	mov r2, #0x14
@@ -3582,7 +3582,7 @@ ov00_func_02205610: @ 0x02205610
 	str r1, [r4, #0x4c]
 	ldr r1, [r4, #0x3c]
 	add r2, r4, #0x14
-	bl ov00_func_022059C8
+	bl EtcKabukaPanel_UpdateTexts
 	bl ov00_func_0220D444
 	lsl r0, r0, #1
 	strh r0, [r4, #0x44]
@@ -3604,7 +3604,7 @@ ov00_func_02205610: @ 0x02205610
 	bne .L_02205754
 	mov r2, #1
 	str r2, [r1]
-	bl ov00_func_02205998
+	bl EtcKabukaPanel_Close
 	ldr r0, [r4, #0x3c]
 	mov r1, #0
 	mov r2, #8
@@ -3638,8 +3638,8 @@ ov00_data_0220576C: @ 0x0220576C
 ov00_data_02205770: @ 0x02205770
 	.word 0x020B9404
 
-	arm_func_start ov00_func_02205774
-ov00_func_02205774: @ 0x02205774
+	arm_func_start EtcKabukaPanel_Draw
+EtcKabukaPanel_Draw: @ 0x02205774
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sl, r0
@@ -3785,25 +3785,25 @@ ov00_data_02205990: @ 0x02205990
 ov00_data_02205994: @ 0x02205994
 	.word 0x021A1140
 
-	arm_func_start ov00_func_02205998
-ov00_func_02205998: @ 0x02205998
+	arm_func_start EtcKabukaPanel_Close
+EtcKabukaPanel_Close: @ 0x02205998
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
 	ldr r0, ov00_data_022059C4
 	str r1, [r4, #0x4c]
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	mov r0, r4
 	bl func_0204F378
 	mov r0, r4
-	bl ov00_func_022053C0
+	bl EtcKabukaPanel_FreeFiles
 	pop {r4, pc}
 	.global ov00_data_022059C4
 ov00_data_022059C4: @ 0x022059C4
 	.word 0x0222CDFC
 
-	arm_func_start ov00_func_022059C8
-ov00_func_022059C8: @ 0x022059C8
+	arm_func_start EtcKabukaPanel_UpdateTexts
+EtcKabukaPanel_UpdateTexts: @ 0x022059C8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	mov r4, r1
@@ -3837,7 +3837,7 @@ ov00_func_022059C8: @ 0x022059C8
 .L_02205A40:
 	mov r0, r4
 	mov r1, r5
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	add r1, r0, #0x164
 	mov r0, r6
 	mov r2, fp
@@ -4026,8 +4026,8 @@ ov00_data_02205C88: @ 0x02205C88
 ov00_func_02205C8C: @ 0x02205C8C
 	bx lr
 
-	arm_func_start ov00_func_02205C90
-ov00_func_02205C90: @ 0x02205C90
+	arm_func_start EtcAreaSlotPanel_Init
+EtcAreaSlotPanel_Init: @ 0x02205C90
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -4037,16 +4037,16 @@ ov00_func_02205C90: @ 0x02205C90
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02205CB0
-ov00_func_02205CB0: @ 0x02205CB0
+	arm_func_start EtcAreaSlotPanel_Free
+EtcAreaSlotPanel_Free: @ 0x02205CB0
 	ldr ip, ov00_data_02205CB8
 	bx ip
 	.global ov00_data_02205CB8
 ov00_data_02205CB8: @ 0x02205CB8
-	.word ov00_func_02205CBC
+	.word EtcAreaSlotPanel_FreeFiles
 
-	arm_func_start ov00_func_02205CBC
-ov00_func_02205CBC: @ 0x02205CBC
+	arm_func_start EtcAreaSlotPanel_FreeFiles
+EtcAreaSlotPanel_FreeFiles: @ 0x02205CBC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x120]
@@ -4074,8 +4074,8 @@ ov00_func_02205CBC: @ 0x02205CBC
 	str r0, [r4, #0x124]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02205D18
-ov00_func_02205D18: @ 0x02205D18
+	arm_func_start EtcAreaSlotPanel_Open
+EtcAreaSlotPanel_Open: @ 0x02205D18
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -4157,7 +4157,7 @@ ov00_func_02205D18: @ 0x02205D18
 	bl GX_LoadBG2Char
 	mov r0, sl
 	mov r1, #1
-	bl ov00_func_02206210
+	bl EtcAreaSlotPanel_SetBlend
 	ldr r2, ov00_data_02205EA4
 	mov r3, #0x9000
 	ldm r2, {r1, r4, r5}
@@ -4191,8 +4191,8 @@ ov00_data_02205EA0: @ 0x02205EA0
 ov00_data_02205EA4: @ 0x02205EA4
 	.word 0x0219C980
 
-	arm_func_start ov00_func_02205EA8
-ov00_func_02205EA8: @ 0x02205EA8
+	arm_func_start EtcAreaSlotPanel_ReadKeys
+EtcAreaSlotPanel_ReadKeys: @ 0x02205EA8
 	push {r3, lr}
 	ldr ip, [r0, #0x18]
 	ldr r3, [r0, #0x14]
@@ -4228,14 +4228,14 @@ ov00_func_02205EA8: @ 0x02205EA8
 	ldr r2, [r0, #0x160]
 	ldr r0, ov00_data_02205F34
 	sub r3, r1, #0x18
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_02205F34
 ov00_data_02205F34: @ 0x02205F34
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02205F38
-ov00_func_02205F38: @ 0x02205F38
+	arm_func_start EtcAreaSlotPanel_Update
+EtcAreaSlotPanel_Update: @ 0x02205F38
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, [r6, #0x14]
@@ -4290,8 +4290,8 @@ ov00_func_02205F38: @ 0x02205F38
 	mov r0, #1
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_02205FF8
-ov00_func_02205FF8: @ 0x02205FF8
+	arm_func_start EtcAreaSlotPanel_Draw
+EtcAreaSlotPanel_Draw: @ 0x02205FF8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -4381,16 +4381,16 @@ ov00_data_02206128: @ 0x02206128
 ov00_data_0220612C: @ 0x0220612C
 	.word 0x040002A8
 
-	arm_func_start ov00_func_02206130
-ov00_func_02206130: @ 0x02206130
+	arm_func_start EtcAreaSlotPanel_Close
+EtcAreaSlotPanel_Close: @ 0x02206130
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F378
 	mov r0, r4
 	mov r1, #0
-	bl ov00_func_02206210
+	bl EtcAreaSlotPanel_SetBlend
 	mov r0, r4
-	bl ov00_func_02205CBC
+	bl EtcAreaSlotPanel_FreeFiles
 	pop {r4, pc}
 
 	arm_func_start ov00_func_02206154
@@ -4450,8 +4450,8 @@ ov00_data_02206208: @ 0x02206208
 ov00_data_0220620C: @ 0x0220620C
 	.word 0x02222D6C
 
-	arm_func_start ov00_func_02206210
-ov00_func_02206210: @ 0x02206210
+	arm_func_start EtcAreaSlotPanel_SetBlend
+EtcAreaSlotPanel_SetBlend: @ 0x02206210
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldrsh r2, [r0, #0x1c]
@@ -4540,8 +4540,8 @@ ov00_data_02206350: @ 0x02206350
 ov00_data_02206354: @ 0x02206354
 	.word 0x04000040
 
-	arm_func_start ov00_func_02206358
-ov00_func_02206358: @ 0x02206358
+	arm_func_start KyoubaiNameplatePanel_Init
+KyoubaiNameplatePanel_Init: @ 0x02206358
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -4551,8 +4551,8 @@ ov00_func_02206358: @ 0x02206358
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02206378
-ov00_func_02206378: @ 0x02206378
+	arm_func_start KyoubaiNameplatePanel_FreeFile
+KyoubaiNameplatePanel_FreeFile: @ 0x02206378
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x78]
@@ -4563,8 +4563,8 @@ ov00_func_02206378: @ 0x02206378
 	str r0, [r4, #0x78]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220639C
-ov00_func_0220639C: @ 0x0220639C
+	arm_func_start KyoubaiNameplatePanel_Open
+KyoubaiNameplatePanel_Open: @ 0x0220639C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	mov sl, r0
@@ -4660,13 +4660,13 @@ ov00_func_0220639C: @ 0x0220639C
 	bl SpritePool_Alloc
 	str r0, [sl, #0x34]
 	ldr r0, ov00_data_022065D4
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [sl, #0x34]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_022065D4
 	mov r0, #1
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r1, [sl, #0x34]
 	str r0, [r1, #0x2c]
 	ldr r0, [sl, #0x18]
@@ -4725,8 +4725,8 @@ ov00_data_022065D4: @ 0x022065D4
 ov00_data_022065D8: @ 0x022065D8
 	.word 0x32303234
 
-	arm_func_start ov00_func_022065DC
-ov00_func_022065DC: @ 0x022065DC
+	arm_func_start KyoubaiNameplatePanel_ReadKeys
+KyoubaiNameplatePanel_ReadKeys: @ 0x022065DC
 	push {r3, lr}
 	ldr lr, [r0, #0x14]
 	mov r3, r2
@@ -4760,14 +4760,14 @@ ov00_func_022065DC: @ 0x022065DC
 	ldr r2, [lr, #0x160]
 	ldr r0, ov00_data_02206660
 	mov r1, #0x14
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_02206660
 ov00_data_02206660: @ 0x02206660
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02206664
-ov00_func_02206664: @ 0x02206664
+	arm_func_start KyoubaiNameplatePanel_Update
+KyoubaiNameplatePanel_Update: @ 0x02206664
 	push {r4, r5, r6, lr}
 	ldr r2, [r1]
 	mov r5, r0
@@ -4855,8 +4855,8 @@ ov00_func_02206664: @ 0x02206664
 ov00_data_02206788: @ 0x02206788
 	.word 0x02228D88
 
-	arm_func_start ov00_func_0220678C
-ov00_func_0220678C: @ 0x0220678C
+	arm_func_start KyoubaiNameplatePanel_Draw
+KyoubaiNameplatePanel_Draw: @ 0x0220678C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	mov sl, r0
@@ -5002,8 +5002,8 @@ ov00_data_02206994: @ 0x02206994
 ov00_data_02206998: @ 0x02206998
 	.word 0x021A1140
 
-	arm_func_start ov00_func_0220699C
-ov00_func_0220699C: @ 0x0220699C
+	arm_func_start KyoubaiNameplatePanel_Close
+KyoubaiNameplatePanel_Close: @ 0x0220699C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, [r6, #0x18]
@@ -5022,7 +5022,7 @@ ov00_func_0220699C: @ 0x0220699C
 	mov r0, r6
 	bl func_0204F378
 	mov r0, r6
-	bl ov00_func_02206378
+	bl KyoubaiNameplatePanel_FreeFile
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov00_func_022069E4
@@ -5047,16 +5047,16 @@ ov00_func_022069E4: @ 0x022069E4
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02206A28
-ov00_func_02206A28: @ 0x02206A28
+	arm_func_start MarkPanel_Init
+MarkPanel_Init: @ 0x02206A28
 	ldr ip, ov00_data_02206A30
 	bx ip
 	.global ov00_data_02206A30
 ov00_data_02206A30: @ 0x02206A30
 	.word 0x0204F324
 
-	arm_func_start ov00_func_02206A34
-ov00_func_02206A34: @ 0x02206A34
+	arm_func_start MarkPanel_FreeFiles
+MarkPanel_FreeFiles: @ 0x02206A34
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x24]
@@ -5168,8 +5168,8 @@ ov00_data_02206B88: @ 0x02206B88
 ov00_data_02206B8C: @ 0x02206B8C
 	.word 0x00002089
 
-	arm_func_start ov00_func_02206B90
-ov00_func_02206B90: @ 0x02206B90
+	arm_func_start MarkPanel_ReadKeys
+MarkPanel_ReadKeys: @ 0x02206B90
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r0, [r6, #0x14]
@@ -5209,14 +5209,14 @@ ov00_func_02206B90: @ 0x02206B90
 	ldr r2, [r0, #0x160]
 	ldr r0, ov00_data_02206C34
 	sub r3, r1, #0x1b
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_02206C34
 ov00_data_02206C34: @ 0x02206C34
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02206C38
-ov00_func_02206C38: @ 0x02206C38
+	arm_func_start MarkPanel_Update
+MarkPanel_Update: @ 0x02206C38
 	push {r3, r4, r5, lr}
 	ldr r3, [r1]
 	mov r5, r0
@@ -5258,8 +5258,8 @@ ov00_func_02206C38: @ 0x02206C38
 ov00_data_02206CBC: @ 0x02206CBC
 	.word 0x0222BF7C
 
-	arm_func_start ov00_func_02206CC0
-ov00_func_02206CC0: @ 0x02206CC0
+	arm_func_start MarkPanel_Draw
+MarkPanel_Draw: @ 0x02206CC0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r0, [sl, #8]
@@ -5314,13 +5314,13 @@ ov00_data_02206D78: @ 0x02206D78
 ov00_data_02206D7C: @ 0x02206D7C
 	.word 0x021A2140
 
-	arm_func_start ov00_func_02206D80
-ov00_func_02206D80: @ 0x02206D80
+	arm_func_start MarkPanel_Close
+MarkPanel_Close: @ 0x02206D80
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F378
 	mov r0, r4
-	bl ov00_func_02206A34
+	bl MarkPanel_FreeFiles
 	pop {r4, pc}
 
 	arm_func_start ov00_func_02206D98
@@ -5920,7 +5920,7 @@ ov00_func_0220744C: @ 0x0220744C
 	ldr r0, ov00_data_02207540
 	mov r1, #5
 	mov r3, #0xd
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, r4, r5, pc}
 .L_022074E4:
 	ldr r1, ov00_data_0220753C
@@ -6759,8 +6759,8 @@ ov00_func_02207F2C: @ 0x02207F2C
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02207F48
-ov00_func_02207F48: @ 0x02207F48
+	arm_func_start Smap_Init
+Smap_Init: @ 0x02207F48
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, ov00_data_02207F7C
@@ -6772,7 +6772,7 @@ ov00_func_02207F48: @ 0x02207F48
 	add r1, r4, #0x1000
 	str r0, [r1, #0x274]
 	mov r0, r4
-	bl ov00_func_02207F84
+	bl Smap_LoadKnch
 	pop {r4, pc}
 	.global ov00_data_02207F7C
 ov00_data_02207F7C: @ 0x02207F7C
@@ -6781,8 +6781,8 @@ ov00_data_02207F7C: @ 0x02207F7C
 ov00_data_02207F80: @ 0x02207F80
 	.word 0x02226258
 
-	arm_func_start ov00_func_02207F84
-ov00_func_02207F84: @ 0x02207F84
+	arm_func_start Smap_LoadKnch
+Smap_LoadKnch: @ 0x02207F84
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #2
@@ -6946,7 +6946,7 @@ ov00_data_022081B8: @ 0x022081B8
 ov00_func_022081BC: @ 0x022081BC
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_02207F84
+	bl Smap_LoadKnch
 	add r0, r4, #0x1000
 	ldr r1, [r0, #0x74]
 	mov r2, #0
@@ -6981,8 +6981,8 @@ ov00_func_022081BC: @ 0x022081BC
 	str r1, [r0, #0x238]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02208240
-ov00_func_02208240: @ 0x02208240
+	arm_func_start Smap_Free
+Smap_Free: @ 0x02208240
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -6995,8 +6995,8 @@ ov00_func_02208240: @ 0x02208240
 	str r1, [r0, #0x274]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220826C
-ov00_func_0220826C: @ 0x0220826C
+	arm_func_start Smap_Draw
+Smap_Draw: @ 0x0220826C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r1, ov00_data_02208688
@@ -7241,7 +7241,7 @@ ov00_func_0220826C: @ 0x0220826C
 	beq .L_0220866C
 	mov r0, sb
 	mov r1, r8
-	bl ov00_func_02208860
+	bl Smap_GetPlayerSquareDir
 	lsl r1, r0, #1
 	ldr r0, ov00_data_022086A8
 	ldrh r1, [r0, r1]
@@ -7333,8 +7333,8 @@ ov00_func_022086B0: @ 0x022086B0
 	str r1, [r0, #0x208]
 	bx lr
 
-	arm_func_start ov00_func_022086BC
-ov00_func_022086BC: @ 0x022086BC
+	arm_func_start Smap_SetCurrentSquare
+Smap_SetCurrentSquare: @ 0x022086BC
 	add r2, r0, #0x1000
 	ldr r2, [r2, #0x244]
 	cmp r2, #0
@@ -7351,8 +7351,8 @@ ov00_func_022086BC: @ 0x022086BC
 	str r1, [r0, #0x244]
 	bx lr
 
-	arm_func_start ov00_func_022086F4
-ov00_func_022086F4: @ 0x022086F4
+	arm_func_start Smap_AddMarkedSquare
+Smap_AddMarkedSquare: @ 0x022086F4
 	push {r3, lr}
 	cmp r1, #0
 	popeq {r3, pc}
@@ -7380,8 +7380,8 @@ ov00_func_022086F4: @ 0x022086F4
 	blo .L_02208728
 	pop {r3, pc}
 
-	arm_func_start ov00_func_02208754
-ov00_func_02208754: @ 0x02208754
+	arm_func_start Smap_RemoveMarkedSquare
+Smap_RemoveMarkedSquare: @ 0x02208754
 	cmp r1, #0
 	bxeq lr
 	mov ip, #0
@@ -7407,8 +7407,8 @@ ov00_func_02208754: @ 0x02208754
 	blo .L_02208760
 	bx lr
 
-	arm_func_start ov00_func_022087AC
-ov00_func_022087AC: @ 0x022087AC
+	arm_func_start Smap_ClearMarkedSquares
+Smap_ClearMarkedSquares: @ 0x022087AC
 	push {r4, lr}
 	mov r4, #0
 	mov r3, r4
@@ -7433,8 +7433,8 @@ ov00_func_022087AC: @ 0x022087AC
 	blo .L_022087BC
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02208800
-ov00_func_02208800: @ 0x02208800
+	arm_func_start Smap_SetCurrentDistrict
+Smap_SetCurrentDistrict: @ 0x02208800
 	push {r4, lr}
 	add r3, r0, #0x1000
 	ldr lr, [r3, #0x248]
@@ -7462,8 +7462,8 @@ ov00_func_02208800: @ 0x02208800
 	str r1, [r0, #0x248]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02208860
-ov00_func_02208860: @ 0x02208860
+	arm_func_start Smap_GetPlayerSquareDir
+Smap_GetPlayerSquareDir: @ 0x02208860
 	push {r3, lr}
 	add r1, r1, #0x100
 	ldrsh r3, [r1, #0xc0]
@@ -7478,8 +7478,8 @@ ov00_func_02208860: @ 0x02208860
 	bl Square_GetDirTo
 	pop {r3, pc}
 
-	arm_func_start ov00_func_02208894
-ov00_func_02208894: @ 0x02208894
+	arm_func_start CasinoGfx_Create
+CasinoGfx_Create: @ 0x02208894
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, ov00_data_022088D8
@@ -7490,7 +7490,7 @@ ov00_func_02208894: @ 0x02208894
 	mov r1, r6
 	mov r2, r5
 	str r0, [r3]
-	bl ov00_func_022088E0
+	bl CasinoGfx_LoadFiles
 	ldr r0, ov00_data_022088DC
 	mov r1, r4
 	ldr r0, [r0]
@@ -7504,8 +7504,8 @@ ov00_data_022088D8: @ 0x022088D8
 ov00_data_022088DC: @ 0x022088DC
 	.word 0x0222E078
 
-	arm_func_start ov00_func_022088E0
-ov00_func_022088E0: @ 0x022088E0
+	arm_func_start CasinoGfx_LoadFiles
+CasinoGfx_LoadFiles: @ 0x022088E0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	cmp r1, #0
 	mov r5, r0
@@ -8052,8 +8052,8 @@ ov00_func_02208EC8: @ 0x02208EC8
 ov00_data_02208FB8: @ 0x02208FB8
 	.word 0x021A3250
 
-	arm_func_start ov00_func_02208FBC
-ov00_func_02208FBC: @ 0x02208FBC
+	arm_func_start CasinoGfx_Delete
+CasinoGfx_Delete: @ 0x02208FBC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x74]
@@ -8689,7 +8689,7 @@ BoardBanner_Open: @ 0x02209718
 	ldr r1, ov00_data_02209800
 	ldr r0, ov00_data_02209804
 	str r4, [r1, #0x2c]
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	mov r0, r4
 	bl Sprite_InitFromKnce
@@ -8807,7 +8807,7 @@ BoardSprite_Show: @ 0x022098AC
 	ldr r1, ov00_data_02209964
 	ldr r0, ov00_data_0220996C
 	str r8, [r1, #0x34]
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	mov r0, r8
 	bl Sprite_InitFromKnce
@@ -9059,8 +9059,8 @@ ov00_func_02209BE0: @ 0x02209BE0
 ov00_data_02209BF8: @ 0x02209BF8
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02209BFC
-ov00_func_02209BFC: @ 0x02209BFC
+	arm_func_start AiPad_Construct
+AiPad_Construct: @ 0x02209BFC
 	push {r4, lr}
 	ldr r1, ov00_data_02209C50
 	mov r4, r0
@@ -9079,27 +9079,27 @@ ov00_func_02209BFC: @ 0x02209BFC
 	str r2, [r4, #0xd0]
 	mov r1, #1
 	str r1, [r4, #0xc0]
-	bl ov00_func_02209C6C
+	bl AiPad_Reset
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_02209C50
 ov00_data_02209C50: @ 0x02209C50
 	.word 0x0222653C
 
-	arm_func_start ov00_func_02209C54
-ov00_func_02209C54: @ 0x02209C54
+	arm_func_start AiPad_Destruct
+AiPad_Destruct: @ 0x02209C54
 	bx lr
 
-	arm_func_start ov00_func_02209C58
-ov00_func_02209C58: @ 0x02209C58
+	arm_func_start AiPad_Delete
+AiPad_Delete: @ 0x02209C58
 	push {r4, lr}
 	mov r4, r0
 	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02209C6C
-ov00_func_02209C6C: @ 0x02209C6C
+	arm_func_start AiPad_Reset
+AiPad_Reset: @ 0x02209C6C
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #4
@@ -9116,13 +9116,13 @@ ov00_func_02209C6C: @ 0x02209C6C
 	str r1, [r4, #0xe4]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02209CA8
-ov00_func_02209CA8: @ 0x02209CA8
+	arm_func_start AiPad_SetOwner
+AiPad_SetOwner: @ 0x02209CA8
 	str r1, [r0, #0xf0]
 	bx lr
 
-	arm_func_start ov00_func_02209CB0
-ov00_func_02209CB0: @ 0x02209CB0
+	arm_func_start AiPad_ResetForTurn
+AiPad_ResetForTurn: @ 0x02209CB0
 	mov r2, #0
 	str r2, [r0, #0x94]
 	sub r1, r2, #1
@@ -9130,8 +9130,8 @@ ov00_func_02209CB0: @ 0x02209CB0
 	str r2, [r0, #0xec]
 	bx lr
 
-	arm_func_start ov00_func_02209CC8
-ov00_func_02209CC8: @ 0x02209CC8
+	arm_func_start AiPad_Run
+AiPad_Run: @ 0x02209CC8
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r4, #0
@@ -9158,7 +9158,7 @@ ov00_func_02209CC8: @ 0x02209CC8
 	ldr r2, [r7, #0xe4]
 	mov r1, r6
 	mov r3, r4
-	bl ov00_func_0220A300
+	bl AiPad_RunTakeOver
 	cmp r0, #0
 	bne .L_02209D4C
 	pop {r3, r4, r5, r6, r7, pc}
@@ -9172,7 +9172,7 @@ ov00_func_02209CC8: @ 0x02209CC8
 	mov r0, r7
 	mov r1, r6
 	mov r3, r4
-	bl ov00_func_0220A1E8
+	bl AiPad_DispatchEnd
 	mov r0, #0
 	str r0, [r7, #0x8c]
 	strh r0, [r7, #0x84]
@@ -9183,7 +9183,7 @@ ov00_func_02209CC8: @ 0x02209CC8
 	mov r0, r7
 	mov r1, r6
 	mov r3, r4
-	bl ov00_func_02209DD4
+	bl AiPad_DispatchStart
 	ldr r0, [r7, #4]
 	str r0, [r7, #8]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -9202,11 +9202,11 @@ ov00_func_02209CC8: @ 0x02209CC8
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp]
-	bl ov00_func_02209FB8
+	bl AiPad_DispatchUpdate
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_02209DD4
-ov00_func_02209DD4: @ 0x02209DD4
+	arm_func_start AiPad_DispatchStart
+AiPad_DispatchStart: @ 0x02209DD4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -9266,17 +9266,17 @@ ov00_func_02209DD4: @ 0x02209DD4
 .L_02209E58:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A58C
+	bl AiPadStart00
 	pop {r4, r5, r6, pc}
 .L_02209E68:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A5B4
+	bl AiPadStart01
 	pop {r4, r5, r6, pc}
 .L_02209E78:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A5F4
+	bl AiPadStart02_Menu
 	pop {r4, r5, r6, pc}
 .L_02209E88:
 	mov r0, r6
@@ -9374,8 +9374,8 @@ ov00_func_02209DD4: @ 0x02209DD4
 	bl AiPadStart15
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_02209FB8
-ov00_func_02209FB8: @ 0x02209FB8
+	arm_func_start AiPad_DispatchUpdate
+AiPad_DispatchUpdate: @ 0x02209FB8
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	ldr r1, [r5, #0x60]
@@ -9456,17 +9456,17 @@ ov00_func_02209FB8: @ 0x02209FB8
 .L_0220A088:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A59C
+	bl AiPadUpdate00
 	pop {r4, r5, r6, pc}
 .L_0220A098:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A5BC
+	bl AiPadUpdate01
 	pop {r4, r5, r6, pc}
 .L_0220A0A8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A620
+	bl AiPadUpdate02_Menu
 	pop {r4, r5, r6, pc}
 .L_0220A0B8:
 	mov r0, r6
@@ -9564,8 +9564,8 @@ ov00_func_02209FB8: @ 0x02209FB8
 	bl AiPadUpdate15
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_0220A1E8
-ov00_func_0220A1E8: @ 0x0220A1E8
+	arm_func_start AiPad_DispatchEnd
+AiPad_DispatchEnd: @ 0x0220A1E8
 	push {r3, lr}
 	cmp r2, #0x15
 	addls pc, pc, r2, lsl #2
@@ -9616,10 +9616,10 @@ ov00_func_0220A1E8: @ 0x0220A1E8
 .L_0220A24C:
 	b .L_0220A2F8
 .L_0220A250:
-	bl ov00_func_0220A5A4
+	bl AiPadEnd00
 	pop {r3, pc}
 .L_0220A258:
-	bl ov00_func_0220A5DC
+	bl AiPadEnd01
 	pop {r3, pc}
 .L_0220A260:
 	bl AiPadEnd02
@@ -9682,8 +9682,8 @@ ov00_func_0220A1E8: @ 0x0220A1E8
 	bl AiPadEnd15
 	pop {r3, pc}
 
-	arm_func_start ov00_func_0220A300
-ov00_func_0220A300: @ 0x0220A300
+	arm_func_start AiPad_RunTakeOver
+AiPad_RunTakeOver: @ 0x0220A300
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrh ip, [r5, #0xe0]
@@ -9709,7 +9709,7 @@ ov00_func_0220A300: @ 0x0220A300
 	ldr r1, [r0, #0x14]
 	cmp r1, #4
 	blt .L_0220A3BC
-	bl ov00_func_021D4658
+	bl Chance_GetAiThreadFlag
 	cmp r0, #0
 	bne .L_0220A3BC
 	ldr r1, ov00_data_0220A3C8
@@ -9720,7 +9720,7 @@ ov00_func_0220A300: @ 0x0220A300
 .L_0220A380:
 	ldr r4, [sp, #0x10]
 	str r4, [sp]
-	bl ov00_func_0220A40C
+	bl AiPad_DispatchTakeOver
 	cmp r0, #0
 	movne r0, #3
 	strhne r0, [r5, #0xe0]
@@ -9747,8 +9747,8 @@ ov00_data_0220A3C8: @ 0x0220A3C8
 ov00_data_0220A3CC: @ 0x0220A3CC
 	.word 0x02226544
 
-	arm_func_start ov00_func_0220A3D0
-ov00_func_0220A3D0: @ 0x0220A3D0
+	arm_func_start AiPad_BeginTakeOver
+AiPad_BeginTakeOver: @ 0x0220A3D0
 	push {r4, lr}
 	mov r4, r0
 	mov r2, #1
@@ -9769,8 +9769,8 @@ ov00_data_0220A404: @ 0x0220A404
 ov00_data_0220A408: @ 0x0220A408
 	.word 0x02226568
 
-	arm_func_start ov00_func_0220A40C
-ov00_func_0220A40C: @ 0x0220A40C
+	arm_func_start AiPad_DispatchTakeOver
+AiPad_DispatchTakeOver: @ 0x0220A40C
 	push {r3, lr}
 	ldr r3, [sp, #8]
 	cmp r2, #0x15
@@ -9824,11 +9824,11 @@ ov00_func_0220A40C: @ 0x0220A40C
 .L_0220A47C:
 	b .L_0220A57C
 .L_0220A480:
-	bl ov00_func_0220A5AC
+	bl AiPadTakeOver00
 	mov r3, r0
 	b .L_0220A584
 .L_0220A48C:
-	bl ov00_func_0220A5EC
+	bl AiPadTakeOver01
 	mov r3, r0
 	b .L_0220A584
 .L_0220A498:
@@ -9914,35 +9914,35 @@ ov00_func_0220A40C: @ 0x0220A40C
 	mov r0, r3
 	pop {r3, pc}
 
-	arm_func_start ov00_func_0220A58C
-ov00_func_0220A58C: @ 0x0220A58C
+	arm_func_start AiPadStart00
+AiPadStart00: @ 0x0220A58C
 	push {r3, lr}
 	bl AiPad_ClearQueue
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_0220A59C
-ov00_func_0220A59C: @ 0x0220A59C
+	arm_func_start AiPadUpdate00
+AiPadUpdate00: @ 0x0220A59C
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0220A5A4
-ov00_func_0220A5A4: @ 0x0220A5A4
+	arm_func_start AiPadEnd00
+AiPadEnd00: @ 0x0220A5A4
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0220A5AC
-ov00_func_0220A5AC: @ 0x0220A5AC
+	arm_func_start AiPadTakeOver00
+AiPadTakeOver00: @ 0x0220A5AC
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_0220A5B4
-ov00_func_0220A5B4: @ 0x0220A5B4
+	arm_func_start AiPadStart01
+AiPadStart01: @ 0x0220A5B4
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0220A5BC
-ov00_func_0220A5BC: @ 0x0220A5BC
+	arm_func_start AiPadUpdate01
+AiPadUpdate01: @ 0x0220A5BC
 	push {r3, lr}
 	ldr r1, [r0, #0xc]
 	cmp r1, #5
@@ -9953,20 +9953,20 @@ ov00_func_0220A5BC: @ 0x0220A5BC
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_0220A5DC
-ov00_func_0220A5DC: @ 0x0220A5DC
+	arm_func_start AiPadEnd01
+AiPadEnd01: @ 0x0220A5DC
 	push {r3, lr}
 	bl AiPad_ClearQueue
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_0220A5EC
-ov00_func_0220A5EC: @ 0x0220A5EC
+	arm_func_start AiPadTakeOver01
+AiPadTakeOver01: @ 0x0220A5EC
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_0220A5F4
-ov00_func_0220A5F4: @ 0x0220A5F4
+	arm_func_start AiPadStart02_Menu
+AiPadStart02_Menu: @ 0x0220A5F4
 	push {r4, lr}
 	mov r4, r1
 	mov r0, r4
@@ -9979,8 +9979,8 @@ ov00_func_0220A5F4: @ 0x0220A5F4
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220A620
-ov00_func_0220A620: @ 0x0220A620
+	arm_func_start AiPadUpdate02_Menu
+AiPadUpdate02_Menu: @ 0x0220A620
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #0xc]

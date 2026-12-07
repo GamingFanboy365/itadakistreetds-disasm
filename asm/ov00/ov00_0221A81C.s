@@ -2063,7 +2063,7 @@ PlayerCtl_TurnStartReset: @ 0x0221C274
 	beq .L_0221C2A8
 	add r0, r4, #0x124
 	add r0, r0, #0x400
-	bl ov00_func_02209CB0
+	bl AiPad_ResetForTurn
 	ldr r0, [r4, #0x60]
 	ldr r0, [r0, #0x160]
 	cmp r0, #4
@@ -5672,7 +5672,7 @@ Ai_ChooseDestSquare: @ 0x0221E394
 	add r2, r2, #0x100
 	ldrsh r2, [r2, #0x8c]
 	ldr r1, [sp, #8]
-	bl ov00_func_021D40F4
+	bl Square_MatchesPickFilter
 	cmp r0, #0
 	moveq sb, sl
 	ldreq r8, [r7, sl, lsl #3]
@@ -5737,7 +5737,7 @@ ov00_data_0221F2B0: @ 0x0221F2B0
 	add r1, r1, #0x100
 	ldrsh r2, [r1, #0x8c]
 	ldr r1, [sp, #8]
-	bl ov00_func_021D40F4
+	bl Square_MatchesPickFilter
 	cmp r0, #0
 	beq .L_0221F318
 	ldr r0, ov00_data_0221F2AC
@@ -5761,7 +5761,7 @@ ov00_data_0221F2B0: @ 0x0221F2B0
 	add r1, r2, #0x100
 	ldrsh r2, [r1, #0x8c]
 	ldr r1, [sp, #8]
-	bl ov00_func_021D40F4
+	bl Square_MatchesPickFilter
 	cmp r0, #0
 	beq .L_0221F378
 	ldr r0, ov00_data_0221F2B0
@@ -5790,7 +5790,7 @@ ov00_data_0221F2B0: @ 0x0221F2B0
 	ldrsh r2, [r0, #0x8c]
 	ldr r1, [sp, #8]
 	add r0, r3, r8
-	bl ov00_func_021D40F4
+	bl Square_MatchesPickFilter
 	cmp r0, #0
 	beq .L_0221F3E4
 	cmp sl, r4
@@ -6179,7 +6179,7 @@ Ai_ChanceCardThread: @ 0x0221F870
 	bl ov00_func_02215754
 	ldr r0, ov00_data_022207F4
 	mov r1, #1
-	bl ov00_func_021D4650
+	bl Chance_SetAiThreadFlag
 	add r0, sl, #0x1d4
 	mov r1, sl
 	add r0, r0, #0x800
@@ -8197,7 +8197,7 @@ ov00_data_02220808: @ 0x02220808
 	bl ov00_func_02215754
 	ldr r0, ov00_data_022207F4
 	mov r1, #1
-	bl ov00_func_021D4650
+	bl Chance_SetAiThreadFlag
 	add r0, sl, #0x1d4
 	mov r1, sl
 	add r0, r0, #0x800

@@ -1466,7 +1466,7 @@ ov00_func_0220B7AC: @ 0x0220B7AC
 	mov r5, r0
 	ldr r0, ov00_data_0220B894
 	mov r4, r1
-	bl ov00_func_021FFA6C
+	bl BoardMsg_GetChoice
 	cmp r4, #1
 	beq .L_0220B7DC
 	cmp r4, #2
@@ -3611,7 +3611,7 @@ AiPad_PopKeys: @ 0x0220CFC4
 	ldr r0, ov00_data_0220D094
 	ldr r2, [r2, #0x160]
 	sub r3, r1, #1
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 .L_0220D088:
 	mov r0, r4
 	pop {r4, pc}

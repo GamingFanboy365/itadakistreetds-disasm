@@ -781,7 +781,7 @@ ov00_func_02223A78: @ 0x02223A78
 	bx ip
 	.global ov00_data_02223A84
 ov00_data_02223A84: @ 0x02223A84
-	.word ov00_func_021FE46C
+	.word Mode14Obj_Init
 	.global ov00_data_02223A88
 ov00_data_02223A88: @ 0x02223A88
 	.word 0x0222BEE0
@@ -1509,9 +1509,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_AllShopFees30
 	.word 0x00000000
-	.word ov00_func_021D27C4
+	.word ChanceEvt_PlaceExtraChara5
 	.word 0x00000000
-	.word ov00_func_021D27D8
+	.word ChanceEvt_PlaceExtraChara6
 	.word 0x00000000
 	.word ChanceEvt_ChangeOwnShopPrices
 	.word 0x00000000
@@ -1535,21 +1535,21 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021D00E8
 	.word 0x00000000
-	.word ov00_func_021D2E98
+	.word CasinoEvt_OneTurnEffect
 	.word 0x00000000
-	.word ov00_func_021D2E98
+	.word CasinoEvt_OneTurnEffect
 	.word 0x00000000
-	.word ov00_func_021D2F58
+	.word CasinoEvt_Cards6A6B6D
 	.word 0x00000000
-	.word ov00_func_021D2F58
+	.word CasinoEvt_Cards6A6B6D
 	.word 0x00000000
-	.word ov00_func_021D2E98
+	.word CasinoEvt_OneTurnEffect
 	.word 0x00000000
-	.word ov00_func_021D2F58
+	.word CasinoEvt_Cards6A6B6D
 	.word 0x00000000
 	.word CasinoEvt_PaperShopsToStraw
 	.word 0x00000000
-	.word ov00_func_021D3220
+	.word CasinoEvt_MovePlayersAway
 	.word 0x00000000
 	.word 0x000050A2
 	.word 0x0000C12B
@@ -1628,10 +1628,10 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021D5DD0
-	.word ov00_func_021D5E10
-	.word ov00_func_021D5E58
-	.word ov00_func_021D63DC
+	.word FlyToPlayerFx_Destruct
+	.word FlyToPlayerFx_Delete
+	.word FlyToPlayerFx_Update
+	.word FlyToPlayerFx_Draw
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02042BAC
@@ -1646,12 +1646,12 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x02042BC4
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021D6F1C
-	.word ov00_func_021D6F98
+	.word SubBg_Setup
+	.word SubBg_LoadScreens
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021D6CE8
-	.word ov00_func_021D6D9C
+	.word MainBg_Setup
+	.word MainBg_LoadScreens
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02042BAC
@@ -3024,10 +3024,10 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x0209CE44
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021FB3E4
-	.word ov00_func_021FB424
-	.word ov00_func_021FB46C
-	.word ov00_func_021FBA38
+	.word MoveAnywhereFx_Destruct
+	.word MoveAnywhereFx_Delete
+	.word MoveAnywhereFx_Update
+	.word MoveAnywhereFx_Draw
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02042BAC
@@ -3061,10 +3061,10 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021FD430
-	.word ov00_func_021FD498
-	.word ov00_func_021FD574
-	.word ov00_func_021FD69C
+	.word ReliefFx_Destruct
+	.word ReliefFx_Delete
+	.word ReliefFx_Update
+	.word ReliefFx_Draw
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02042BAC
@@ -3699,8 +3699,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_02209C54
-	.word ov00_func_02209C58
+	.word AiPad_Destruct
+	.word AiPad_Delete
 	.word 0x4D90CA92
 	.word 0x9E89CE91
 	.word 0xB997AE8A

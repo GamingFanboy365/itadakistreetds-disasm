@@ -20,7 +20,7 @@ ov00_func_021EA378: @ 0x021EA378
 	strne r0, [r1]
 	popne {r3, pc}
 	ldr r0, ov00_data_021EA3B4
-	bl ov00_func_02201E14
+	bl NumInput_ReadKeys
 	pop {r3, pc}
 	.global ov00_data_021EA3B4
 ov00_data_021EA3B4: @ 0x021EA3B4
@@ -45,7 +45,7 @@ ov00_func_021EA3B8: @ 0x021EA3B8
 	bl Num_NextMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EA4CC
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r6, #0x18]
 	cmp r0, #1
 	bne .L_021EA46C
@@ -66,7 +66,7 @@ ov00_func_021EA3B8: @ 0x021EA3B8
 	bl Num_PrevMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EA4CC
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r6, #0x18]
 	cmp r0, #1
 	bne .L_021EA46C
@@ -78,7 +78,7 @@ ov00_func_021EA3B8: @ 0x021EA3B8
 	ldr r0, ov00_data_021EA4CC
 	mov r1, r5
 	mov r2, r4
-	bl ov00_func_02201F1C
+	bl NumInput_HandleCmd
 	cmp r0, #1
 	beq .L_021EA490
 	cmp r0, #2
@@ -159,11 +159,11 @@ ov00_func_021EA54C: @ 0x021EA54C
 	add r2, sp, #0
 	bne .L_021EA580
 	add r0, r4, #0xa4
-	bl ov00_func_021FFDD4
+	bl BoardMsg_ReadKeysKind4
 	b .L_021EA588
 .L_021EA580:
 	ldr r0, ov00_data_021EA5AC
-	bl ov00_func_021FFDD4
+	bl BoardMsg_ReadKeysKind4
 .L_021EA588:
 	ldr r1, [r4, #0x38]
 	ldr r0, ov00_data_021EA5B0
@@ -198,11 +198,11 @@ ov00_func_021EA5B4: @ 0x021EA5B4
 	cmp r0, #1
 	bne .L_021EA5F8
 	add r0, r4, #0xa4
-	bl ov00_func_021FFE5C
+	bl BoardMsg_HandleCmdKind4
 	b .L_021EA600
 .L_021EA5F8:
 	ldr r0, ov00_data_021EA668
-	bl ov00_func_021FFE5C
+	bl BoardMsg_HandleCmdKind4
 .L_021EA600:
 	cmp r0, #1
 	beq .L_021EA620
@@ -332,7 +332,7 @@ ov00_func_021EA760: @ 0x021EA760
 	ldr r0, ov00_data_021EA7D4
 	add r1, sp, #4
 	add r2, sp, #0
-	bl ov00_func_02201E14
+	bl NumInput_ReadKeys
 .L_021EA7B0:
 	ldr r1, [r4, #0x38]
 	ldr r0, ov00_data_021EA7D8
@@ -378,7 +378,7 @@ ov00_func_021EA7DC: @ 0x021EA7DC
 	bl Num_NextMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EA910
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r5, #0x18]
 	cmp r0, #2
 	bne .L_021EA8AC
@@ -397,7 +397,7 @@ ov00_func_021EA7DC: @ 0x021EA7DC
 	bl Num_PrevMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EA910
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r5, #0x18]
 	cmp r0, #2
 	bne .L_021EA8AC
@@ -409,7 +409,7 @@ ov00_func_021EA7DC: @ 0x021EA7DC
 	ldr r0, ov00_data_021EA910
 	add r1, sp, #0
 	mov r2, r4
-	bl ov00_func_02201F1C
+	bl NumInput_HandleCmd
 	cmp r0, #1
 	beq .L_021EA8D0
 	cmp r0, #2
@@ -453,12 +453,12 @@ ov00_func_021EA918: @ 0x021EA918
 	bne .L_021EA940
 	add r0, r0, #0xa4
 	mvn r3, #0
-	bl ov00_func_021FFB5C
+	bl BoardMsg_ReadKeysKind3
 	pop {r3, pc}
 .L_021EA940:
 	ldr r0, ov00_data_021EA950
 	mvn r3, #0
-	bl ov00_func_021FFB5C
+	bl BoardMsg_ReadKeysKind3
 	pop {r3, pc}
 	.global ov00_data_021EA950
 ov00_data_021EA950: @ 0x021EA950
@@ -472,11 +472,11 @@ ov00_func_021EA954: @ 0x021EA954
 	cmp r0, #2
 	bne .L_021EA974
 	add r0, r4, #0xa4
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 	b .L_021EA97C
 .L_021EA974:
 	ldr r0, ov00_data_021EA9B8
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 .L_021EA97C:
 	cmp r0, #1
 	beq .L_021EA990
@@ -570,7 +570,7 @@ ov00_func_021EAA50: @ 0x021EAA50
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021EAAB4
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021EAAB4
 ov00_data_021EAAB4: @ 0x021EAAB4
@@ -682,7 +682,7 @@ ov00_func_021EABD4: @ 0x021EABD4
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021EAC0C
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_021EAC0C
 ov00_data_021EAC0C: @ 0x021EAC0C
@@ -838,12 +838,12 @@ ov00_func_021EADE0: @ 0x021EADE0
 	cmp r1, #0
 	beq .L_021EADFC
 	ldr r0, ov00_data_021EAE0C
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	pop {r3, pc}
 .L_021EADFC:
 	ldr r0, ov00_data_021EAE0C
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	pop {r3, pc}
 	.global ov00_data_021EAE0C
 ov00_data_021EAE0C: @ 0x021EAE0C
@@ -876,7 +876,7 @@ ov00_func_021EAE28: @ 0x021EAE28
 	mov r5, r0
 	ldr r0, ov00_data_021EAF60
 	mov r4, r1
-	bl ov00_func_02201610
+	bl WinMoneyPanel_Close
 	add r1, r5, #0x14
 	mov r0, #0
 	mov r2, #0x8c
@@ -888,7 +888,7 @@ ov00_func_021EAE28: @ 0x021EAE28
 	mov r0, #0xb
 	bl ov00_func_021E0054
 	mov r0, #1
-	bl ov00_func_021D944C
+	bl BoardRes_LoadMiseIcon
 	mov r0, r5
 	mov r1, #1
 	bl func_0204F33C
@@ -896,8 +896,8 @@ ov00_func_021EAE28: @ 0x021EAE28
 	add r1, r5, #0x28
 	bl Player_GetCashAndStock
 	add r0, r5, #0x128
-	bl ov00_func_021FF048
-	bl ov00_func_021D94B0
+	bl BoardMsg_Init
+	bl BoardRes_AllocMiseIconSprite
 	str r0, [r5, #0x48]
 	add r0, r5, #0x4c
 	mov r1, #1
@@ -943,7 +943,7 @@ ov00_func_021EAE28: @ 0x021EAE28
 	moveq r0, #1
 	streq r0, [r5, #0x18]
 	ldr r0, ov00_data_021EAF74
-	bl ov00_func_021D69F0
+	bl Game_SetMode
 	mov r0, r5
 	mov r1, #1
 	bl Trade_BuyShopNegotiate
@@ -976,7 +976,7 @@ ov00_func_021EAF78: @ 0x021EAF78
 	ldr r0, ov00_data_021EB0B8
 	mov r1, #0
 	mov r6, r2
-	bl ov00_func_021D6A84
+	bl Game_SetAllPlayersSubmode
 	ldr r0, ov00_data_021EB0B8
 	ldr r1, [r5, #0x24]
 	ldr r0, [r0, #0x14c]
@@ -1153,7 +1153,7 @@ ov00_func_021EB184: @ 0x021EB184
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021EB2C8
-	bl ov00_func_02202A68
+	bl MisePanel_Draw
 	ldr r0, [r4, #0x14]
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
@@ -1180,11 +1180,11 @@ ov00_func_021EB184: @ 0x021EB184
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, ov00_data_021EB2CC
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	pop {r4, pc}
 .L_021EB1DC:
 	ldr r0, ov00_data_021EB2CC
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	ldr r1, [r4, #0xb8]
 	ldr r2, [r4, #0xbc]
 	add r0, r4, #0xa0
@@ -1200,11 +1200,11 @@ ov00_func_021EB184: @ 0x021EB184
 	popne {r4, pc}
 .L_021EB218:
 	ldr r0, ov00_data_021EB2D0
-	bl ov00_func_022020B4
+	bl NumInput_Draw
 	pop {r4, pc}
 .L_021EB224:
 	ldr r0, ov00_data_021EB2CC
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	ldr r1, [r4, #0xb8]
 	ldr r2, [r4, #0xbc]
 	add r0, r4, #0xa0
@@ -1215,7 +1215,7 @@ ov00_func_021EB184: @ 0x021EB184
 	pop {r4, pc}
 .L_021EB24C:
 	ldr r0, ov00_data_021EB2CC
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	ldr r1, [r4, #0xb8]
 	ldr r2, [r4, #0xbc]
 	add r0, r4, #0xa0
@@ -1230,7 +1230,7 @@ ov00_func_021EB184: @ 0x021EB184
 	mov r1, #3
 	bl ov00_func_021EC000
 	ldr r0, ov00_data_021EB2D0
-	bl ov00_func_022020B4
+	bl NumInput_Draw
 	pop {r4, pc}
 .L_021EB294:
 	mov r0, r4
@@ -1239,7 +1239,7 @@ ov00_func_021EB184: @ 0x021EB184
 	pop {r4, pc}
 .L_021EB2A4:
 	ldr r0, ov00_data_021EB2CC
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	ldr r1, [r4, #0xb8]
 	ldr r2, [r4, #0xbc]
 	add r0, r4, #0xa0
@@ -1285,14 +1285,14 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	mov r1, #8
 	bl ov00_func_021E67DC
 	ldr r0, ov00_data_021EBA64
-	bl ov00_func_02201610
+	bl WinMoneyPanel_Close
 	b .L_021EB3A0
 .L_021EB324:
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021EBA68
-	bl ov00_func_02202258
+	bl NumInput_Close
 	cmp r4, #1
 	bne .L_021EB3A0
 	ldr r1, ov00_data_021EBA6C
@@ -1304,7 +1304,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	add r0, r5, #0xa0
 	bl ov00_func_02201A38
 	ldr r0, ov00_data_021EBA64
-	bl ov00_func_02201610
+	bl WinMoneyPanel_Close
 	b .L_021EB3A0
 .L_021EB36C:
 	ldr r0, ov00_data_021EBA70
@@ -1316,7 +1316,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	mov r1, #1
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021EBA68
-	bl ov00_func_02202258
+	bl NumInput_Close
 	b .L_021EB3A0
 .L_021EB394:
 	ldr r0, ov00_data_021EBA70
@@ -1366,7 +1366,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	mov r1, #0
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021EBA78
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	mov r2, #1
 	ldr r1, ov00_data_021EBA78
 	ldr r0, ov00_data_021EBA64
@@ -1374,7 +1374,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r1, [r5, #0x24]
 	add r2, r5, #0x28
 	mov r3, #0
-	bl ov00_func_02201360
+	bl WinMoneyPanel_Open
 	mov r2, #0x14
 	ldr r0, ov00_data_021EBA64
 	mov r1, #0xc
@@ -1451,7 +1451,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r0, ov00_data_021EBA70
 	mov r2, #8
 	mov r3, #0x14
-	bl ov00_func_021FF080
+	bl BoardMsg_ShowMsgAt
 	b .L_021EB5C4
 .L_021EB568:
 	mov r0, #0
@@ -1477,7 +1477,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	mov r2, #8
 	mov r3, #0x14
 	stm sp, {r1, ip}
-	bl ov00_func_021FF080
+	bl BoardMsg_ShowMsgAt
 .L_021EB5C4:
 	ldr r0, ov00_data_021EBA78
 	mov r1, #0
@@ -1488,7 +1488,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r0, ov00_data_021EBA64
 	add r2, r5, #0x28
 	mov r3, #1
-	bl ov00_func_02201360
+	bl WinMoneyPanel_Open
 	ldr r0, ov00_data_021EBA64
 	mov r2, #0
 	strh r2, [r0, #0x1c]
@@ -1508,7 +1508,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	str r1, [r0, #0xd8]
 	ldr r0, [r5, #0x48]
 	ldr r1, [r5, #0x1c]
-	bl ov00_func_021D953C
+	bl BoardRes_SetSquareIconCell
 	ldr r1, [r5, #0x1c]
 	add r0, r5, #0x4c
 	ldrh r2, [r1, #0x14]
@@ -1523,7 +1523,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r0, ov00_data_021EBA68
 	ldr r1, [r5, #0x24]
 	mov r2, #6
-	bl ov00_func_02201C0C
+	bl NumInput_Open
 	mov r2, #9
 	ldr r0, ov00_data_021EBA68
 	mov r1, #0x10
@@ -1531,13 +1531,13 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	strh r1, [r0, #0x1a]
 	ldr r1, [r5, #0x1c]
 	ldrh r1, [r1, #0x14]
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021EBA68
 	ldr r2, [r1, #0x190]
 	ldr r1, [r1, #0x198]
 	add r1, r2, r1
-	bl ov00_func_0220229C
+	bl NumInput_SetMax
 	b .L_021EBA54
 .L_021EB6B4:
 	mov r0, #0
@@ -1561,10 +1561,10 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r1, [r5, #0x24]
 	bl BoardMsg_ShowMsg
 	add r0, r5, #0x128
-	bl ov00_func_021FFDBC
+	bl BoardMsg_InitHiddenKind4
 	add r0, r5, #0x128
 	mov r1, #3
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021EBA70
 	add r1, r5, #0x128
 	str r1, [r0, #0x48]
@@ -1577,12 +1577,12 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r3, ov00_data_021EBA9C
 	mov r2, #0x12
 	str ip, [sp]
-	bl ov00_func_021FFCF4
+	bl BoardMsg_ShowKind4
 	ldr r0, ov00_data_021EBA70
 	mov r1, #3
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021EBA70
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 .L_021EB758:
 	ldr r2, [r5, #0x34]
 	add r0, r5, #0x4c
@@ -1624,7 +1624,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r0, ov00_data_021EBA70
 	mov r2, #8
 	mov r3, #0x12
-	bl ov00_func_021FF080
+	bl BoardMsg_ShowMsgAt
 	b .L_021EB81C
 .L_021EB7F4:
 	mov r0, #0
@@ -1636,27 +1636,27 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	mov r2, #8
 	mov r3, #0x12
 	stm sp, {r1, ip}
-	bl ov00_func_021FF080
+	bl BoardMsg_ShowMsgAt
 .L_021EB81C:
 	mov r3, #0
 	str r3, [sp]
 	ldr r1, [r5, #0x38]
 	ldr r0, ov00_data_021EBA68
 	mov r2, #6
-	bl ov00_func_02201C0C
+	bl NumInput_Open
 	ldr r0, ov00_data_021EBA68
 	mov r1, #9
 	strh r1, [r0, #0x18]
 	mov r1, #0xe
 	strh r1, [r0, #0x1a]
 	ldr r1, [r5, #0x34]
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021EBA68
 	ldr r2, [r1, #0x190]
 	ldr r1, [r1, #0x198]
 	add r1, r2, r1
-	bl ov00_func_0220229C
+	bl NumInput_SetMax
 	b .L_021EBA54
 .L_021EB86C:
 	mov r0, #0
@@ -1674,12 +1674,12 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	ldr r0, ov00_data_021EBA70
 	ldr r3, ov00_data_021EBAA4
 	mov r2, #0x12
-	bl ov00_func_021FFA90
+	bl BoardMsg_ShowKind3
 	ldr r0, ov00_data_021EBA70
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021EBA70
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021EB900
 .L_021EB8C0:
 	ldr r1, [r5, #0x24]
@@ -1691,10 +1691,10 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	str ip, [sp]
 	bl BoardMsg_ShowMsg
 	add r0, r5, #0x128
-	bl ov00_func_021FFB44
+	bl BoardMsg_InitHiddenKind3
 	add r0, r5, #0x128
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021EBA70
 	add r1, r5, #0x128
 	str r1, [r0, #0x48]
@@ -1719,7 +1719,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	mov r2, #0
 	ldr r0, ov00_data_021EBA78
 	str r2, [r1, #4]
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	ldr r0, ov00_data_021EBA60
 	mov r1, #8
 	bl ov00_func_021E67DC
@@ -1741,7 +1741,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	mov r2, #0
 	ldr r0, ov00_data_021EBA78
 	str r2, [r1, #4]
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	ldr r0, ov00_data_021EBA60
 	mov r1, #8
 	bl ov00_func_021E67DC
@@ -1758,26 +1758,26 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021EBAB0
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	ldr r0, ov00_data_021EBA60
 	mov r1, #0
 	bl ov00_func_021E636C
 	add r0, r5, #0xa0
 	bl ov00_func_02201A38
 	ldr r0, ov00_data_021EBA78
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	mov r2, #0
 	ldr r1, ov00_data_021EBA78
 	ldr r0, ov00_data_021EBA64
 	str r2, [r1, #0x114]
-	bl ov00_func_02201610
+	bl WinMoneyPanel_Close
 	ldr r0, ov00_data_021EBA70
 	bl BoardMsg_Close
 	mov r2, #0
 	ldr r1, ov00_data_021EBA70
 	add r0, r5, #0x128
 	str r2, [r1, #0x48]
-	bl ov00_func_021FF07C
+	bl BoardMsg_Free
 	mov r0, #0x180
 	ldr r1, ov00_data_021EBA6C
 	mov r2, #8
@@ -1786,7 +1786,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	bl ov00_func_021D6FE8
 	mov r0, r5
 	bl func_0204F378
-	bl ov00_func_021D9484
+	bl BoardRes_FreeMiseIcon
 .L_021EBA54:
 	str r4, [r5, #0x14]
 	add sp, sp, #0x14
@@ -1940,7 +1940,7 @@ Trade_PickShopToBuy: @ 0x021EBB30
 	ldr r0, ov00_data_021EBCD0
 	mov r1, r5
 	mov r2, #0
-	bl ov00_func_022029F4
+	bl MisePanel_SetSquare
 	cmp r5, #0
 	beq .L_021EBBE0
 	ldrb r0, [r5, #0x1d]
@@ -2045,7 +2045,7 @@ ov00_func_021EBCD8: @ 0x021EBCD8
 	strne r0, [r1]
 	popne {r3, pc}
 	ldr r0, ov00_data_021EBD28
-	bl ov00_func_02201E14
+	bl NumInput_ReadKeys
 	pop {r3, pc}
 	.global ov00_data_021EBD24
 ov00_data_021EBD24: @ 0x021EBD24
@@ -2073,7 +2073,7 @@ ov00_func_021EBD2C: @ 0x021EBD2C
 	bl Num_NextMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EBE40
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r6, #0x18]
 	cmp r0, #1
 	bne .L_021EBDE0
@@ -2094,7 +2094,7 @@ ov00_func_021EBD2C: @ 0x021EBD2C
 	bl Num_PrevMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EBE40
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r6, #0x18]
 	cmp r0, #1
 	bne .L_021EBDE0
@@ -2106,7 +2106,7 @@ ov00_func_021EBD2C: @ 0x021EBD2C
 	ldr r0, ov00_data_021EBE40
 	mov r1, r5
 	mov r2, r4
-	bl ov00_func_02201F1C
+	bl NumInput_HandleCmd
 	cmp r0, #1
 	beq .L_021EBE04
 	cmp r0, #2
@@ -2192,13 +2192,13 @@ ov00_func_021EBEC0: @ 0x021EBEC0
 	ldr r1, [r4, #0x38]
 	add r2, sp, #0
 	add r0, r4, #0x128
-	bl ov00_func_021FFDD4
+	bl BoardMsg_ReadKeysKind4
 	b .L_021EBF14
 .L_021EBF04:
 	ldr r1, [r4, #0x38]
 	ldr r0, ov00_data_021EBF38
 	add r2, sp, #0
-	bl ov00_func_021FFDD4
+	bl BoardMsg_ReadKeysKind4
 .L_021EBF14:
 	ldr r1, [r4, #0x38]
 	ldr r0, ov00_data_021EBF3C
@@ -2237,13 +2237,13 @@ ov00_func_021EBF40: @ 0x021EBF40
 .L_021EBF80:
 	add r1, sp, #0
 	add r0, r5, #0x128
-	bl ov00_func_021FFE5C
+	bl BoardMsg_HandleCmdKind4
 	mov r4, r0
 	b .L_021EBFA4
 .L_021EBF94:
 	ldr r0, ov00_data_021EBFFC
 	add r1, sp, #0
-	bl ov00_func_021FFE5C
+	bl BoardMsg_HandleCmdKind4
 	mov r4, r0
 .L_021EBFA4:
 	cmp r4, #1
@@ -2370,7 +2370,7 @@ ov00_func_021EC0F4: @ 0x021EC0F4
 	ldr r0, ov00_data_021EC168
 	add r1, sp, #4
 	add r2, sp, #0
-	bl ov00_func_02201E14
+	bl NumInput_ReadKeys
 .L_021EC144:
 	ldr r1, [r4, #0x38]
 	ldr r0, ov00_data_021EC16C
@@ -2416,7 +2416,7 @@ ov00_func_021EC170: @ 0x021EC170
 	bl Num_NextMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EC2A4
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r5, #0x18]
 	cmp r0, #2
 	bne .L_021EC240
@@ -2435,7 +2435,7 @@ ov00_func_021EC170: @ 0x021EC170
 	bl Num_PrevMultiple
 	mov r1, r0
 	ldr r0, ov00_data_021EC2A4
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, [r5, #0x18]
 	cmp r0, #2
 	bne .L_021EC240
@@ -2447,7 +2447,7 @@ ov00_func_021EC170: @ 0x021EC170
 	ldr r0, ov00_data_021EC2A4
 	add r1, sp, #0
 	mov r2, r4
-	bl ov00_func_02201F1C
+	bl NumInput_HandleCmd
 	cmp r0, #1
 	beq .L_021EC264
 	cmp r0, #2
@@ -2496,13 +2496,13 @@ ov00_func_021EC2AC: @ 0x021EC2AC
 	ldr r1, [r0, #0x24]
 	ldr r0, ov00_data_021EC2F8
 	mvn r3, #0
-	bl ov00_func_021FFB5C
+	bl BoardMsg_ReadKeysKind3
 	pop {r3, pc}
 .L_021EC2E4:
 	ldr r1, [r0, #0x24]
 	add r0, r0, #0x128
 	mvn r3, #0
-	bl ov00_func_021FFB5C
+	bl BoardMsg_ReadKeysKind3
 	pop {r3, pc}
 	.global ov00_data_021EC2F8
 ov00_data_021EC2F8: @ 0x021EC2F8
@@ -2521,11 +2521,11 @@ ov00_func_021EC2FC: @ 0x021EC2FC
 	bne .L_021EC334
 .L_021EC320:
 	ldr r0, ov00_data_021EC370
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 	b .L_021EC334
 .L_021EC32C:
 	add r0, r4, #0x128
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 .L_021EC334:
 	cmp r0, #1
 	beq .L_021EC348
@@ -2619,7 +2619,7 @@ ov00_func_021EC408: @ 0x021EC408
 	ldr r2, [r0, #0x160]
 	ldr r0, ov00_data_021EC46C
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021EC46C
 ov00_data_021EC46C: @ 0x021EC46C
@@ -2731,7 +2731,7 @@ ov00_func_021EC58C: @ 0x021EC58C
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021EC5C4
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_021EC5C4
 ov00_data_021EC5C4: @ 0x021EC5C4
@@ -2887,12 +2887,12 @@ ov00_func_021EC798: @ 0x021EC798
 	cmp r1, #0
 	beq .L_021EC7B4
 	ldr r0, ov00_data_021EC7C4
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	pop {r3, pc}
 .L_021EC7B4:
 	ldr r0, ov00_data_021EC7C4
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	pop {r3, pc}
 	.global ov00_data_021EC7C4
 ov00_data_021EC7C4: @ 0x021EC7C4
@@ -2986,7 +2986,7 @@ ov00_func_021EC894: @ 0x021EC894
 	str r4, [r8, #0x14]
 	bl ov00_func_021E0054
 	mov r0, #1
-	bl ov00_func_021D944C
+	bl BoardRes_LoadMiseIcon
 	ldr r0, ov00_data_021ECA64
 	bl File_LoadToHeap
 	str r0, [r8, #0x2e4]
@@ -3021,7 +3021,7 @@ ov00_func_021EC894: @ 0x021EC894
 	ldr r0, ov00_data_021ECA7C
 	add r2, sp, #0
 	mov r3, #0
-	bl ov00_func_02201360
+	bl WinMoneyPanel_Open
 .L_021EC964:
 	mvn r0, #0
 	mov r5, #0
@@ -3070,7 +3070,7 @@ ov00_func_021EC894: @ 0x021EC894
 	ldr r0, ov00_data_021ECA80
 	mov r1, #0xd
 	mov r2, #0
-	bl ov00_func_021D69F0
+	bl Game_SetMode
 	ldr r0, [r8, #0x14]
 	cmp r0, #0
 	beq .L_021ECA3C
@@ -3133,7 +3133,7 @@ ov00_func_021ECA90: @ 0x021ECA90
 	ldr r0, ov00_data_021ECB9C
 	mov r1, #0
 	mov r5, r3
-	bl ov00_func_021D6A84
+	bl Game_SetAllPlayersSubmode
 	ldr r0, [r4, #0x18]
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
@@ -3328,16 +3328,16 @@ ov00_func_021ECC74: @ 0x021ECC74
 	pop {r4, pc}
 .L_021ECCB0:
 	ldr r0, ov00_data_021ECD5C
-	bl ov00_func_02202A68
+	bl MisePanel_Draw
 	ldr r0, [r4, #0x24]
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, ov00_data_021ECD60
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	pop {r4, pc}
 .L_021ECCD0:
 	ldr r0, ov00_data_021ECD5C
-	bl ov00_func_02202A68
+	bl MisePanel_Draw
 	pop {r4, pc}
 .L_021ECCDC:
 	bl ov00_func_021ED798
@@ -3362,7 +3362,7 @@ ov00_func_021ECC74: @ 0x021ECC74
 	mov r0, r4
 	bl ov00_func_021EE394
 	ldr r0, ov00_data_021ECD64
-	bl ov00_func_022020B4
+	bl NumInput_Draw
 	ldr r1, [r4, #0x200]
 	mov r0, r4
 	mov r2, #0xa
@@ -3444,7 +3444,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	add r3, r3, #0x90
 	blt .L_021ECDF8
 	ldr r0, ov00_data_021ED330
-	bl ov00_func_02202258
+	bl NumInput_Close
 	b .L_021ECE5C
 .L_021ECE1C:
 	ldr r1, [r6, #0x34]
@@ -3492,7 +3492,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	b .L_021ED2B4
 .L_021ECE98:
 	ldr r0, ov00_data_021ED33C
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	ldr r2, ov00_data_021ED33C
 	mov r3, #1
 	mov r0, r6
@@ -3527,16 +3527,16 @@ Auction_PutShopUp: @ 0x021ECD68
 	ldr r0, ov00_data_021ED338
 	ldr r3, ov00_data_021ED348
 	mov r2, #0x12
-	bl ov00_func_021FFA90
+	bl BoardMsg_ShowKind3
 	ldr r0, ov00_data_021ED338
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021ED338
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021ED324
 .L_021ECF40:
 	ldr r0, ov00_data_021ED33C
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	ldr r0, ov00_data_021ED33C
 	mov r1, #1
 	str r1, [r0, #0x114]
@@ -3563,7 +3563,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021ED33C
 	mov r2, #1
-	bl ov00_func_022029F4
+	bl MisePanel_SetSquare
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021ED32C
 	bl ov00_func_021E6B04
@@ -3604,7 +3604,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	ldr r0, ov00_data_021ED338
 	ldr r3, ov00_data_021ED358
 	mov r2, #0x13
-	bl ov00_func_021FF1A4
+	bl BoardMsg_ShowMsgKind2
 	ldr r3, ov00_data_021ED32C
 	mov r4, #0
 	ldr r1, ov00_data_021ED35C
@@ -3720,22 +3720,22 @@ Auction_PutShopUp: @ 0x021ECD68
 	ldr r1, [r6, #0x200]
 	ldr r0, ov00_data_021ED330
 	mov r2, #6
-	bl ov00_func_02201C0C
+	bl NumInput_Open
 	ldr r0, ov00_data_021ED330
 	mov r2, #9
 	mov r1, #0x10
 	strh r2, [r0, #0x18]
 	strh r1, [r0, #0x1a]
 	ldr r1, [r6, #0x1f8]
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r0, ov00_data_021ED330
 	ldr r1, [r6, #0x1f8]
-	bl ov00_func_02202280
+	bl NumInput_SetMin
 	mov r1, #0x90
 	mla r1, r4, r1, r6
 	ldr r0, ov00_data_021ED330
 	ldr r1, [r1, #0xc4]
-	bl ov00_func_0220229C
+	bl NumInput_SetMax
 	ldr r0, ov00_data_021ED338
 	ldr r1, [r6, #0x200]
 	ldr r3, ov00_data_021ED368
@@ -3776,12 +3776,12 @@ Auction_PutShopUp: @ 0x021ECD68
 	bl ov00_func_021E0054
 	ldr r0, ov00_data_021ED36C
 	mov r1, r4
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	ldr r0, ov00_data_021ED32C
 	mov r1, r4
 	bl ov00_func_021E636C
 	ldr r0, ov00_data_021ED33C
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	ldr r1, ov00_data_021ED33C
 	mov r2, r4
 	ldr r0, ov00_data_021ED370
@@ -3797,7 +3797,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	bl ov00_func_021D6FE8
 	mov r0, r6
 	bl func_0204F378
-	bl ov00_func_021D9484
+	bl BoardRes_FreeMiseIcon
 	mov r0, r6
 	bl ov00_func_021EC7F8
 .L_021ED324:
@@ -3932,7 +3932,7 @@ Auction_PickOwnShop: @ 0x021ED3D0
 	ldr r0, ov00_data_021ED554
 	mov r1, r7
 	mov r2, #0
-	bl ov00_func_022029F4
+	bl MisePanel_SetSquare
 	mov r0, r5
 	mov r1, r7
 	bl ov00_func_021EEAD0
@@ -4017,7 +4017,7 @@ ov00_func_021ED55C: @ 0x021ED55C
 	bx ip
 	.global ov00_data_021ED574
 ov00_data_021ED574: @ 0x021ED574
-	.word ov00_func_021FFB5C
+	.word BoardMsg_ReadKeysKind3
 	.global ov00_data_021ED578
 ov00_data_021ED578: @ 0x021ED578
 	.word 0x0222BF7C
@@ -4027,7 +4027,7 @@ ov00_func_021ED57C: @ 0x021ED57C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021ED5C0
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 	cmp r0, #1
 	beq .L_021ED5A0
 	cmp r0, #2
@@ -4357,14 +4357,14 @@ ov00_func_021ED8B4: @ 0x021ED8B4
 	mov r0, r5
 	str r1, [sl, #0x1f0]
 	mov r1, #0
-	bl ov00_func_021D6A84
+	bl Game_SetAllPlayersSubmode
 	b .L_021ED9EC
 .L_021ED9D8:
 	ldr r2, [r7, #0x160]
 	mov r0, r5
 	mov r1, #0x10
 	mov r3, r4
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 .L_021ED9EC:
 	add r8, r8, #0x90
 	add r6, r6, #1
@@ -4714,7 +4714,7 @@ ov00_func_021EDE48: @ 0x021EDE48
 	add r1, sp, #4
 	add r2, sp, #0
 	str r3, [sp, #4]
-	bl ov00_func_02201E14
+	bl NumInput_ReadKeys
 	ldr r1, [r4, #0x200]
 	ldr r0, ov00_data_021EDEAC
 	ldr r1, [r1, #0x160]
@@ -4751,7 +4751,7 @@ ov00_func_021EDEB4: @ 0x021EDEB4
 	mov r2, r0
 	ldr r0, ov00_data_021EDFA4
 	add r1, sp, #0
-	bl ov00_func_02201F1C
+	bl NumInput_HandleCmd
 	cmp r0, #1
 	beq .L_021EDF18
 	cmp r0, #2
@@ -5052,7 +5052,7 @@ ov00_func_021EE2D4: @ 0x021EE2D4
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
-	bl ov00_func_021D94B0
+	bl BoardRes_AllocMiseIconSprite
 	str r0, [r4, #0x254]
 	mov r2, #0
 	str r2, [sp]
@@ -5081,7 +5081,7 @@ ov00_func_021EE334: @ 0x021EE334
 	ldr r0, [r6, #0x254]
 	mov r5, r1
 	mov r4, r2
-	bl ov00_func_021D953C
+	bl BoardRes_SetSquareIconCell
 	ldr r0, ov00_data_021EE390
 	ldrb r2, [r5, #3]
 	ldr r1, [r0, #0x1a0]
@@ -5474,13 +5474,13 @@ ov00_func_021EE844: @ 0x021EE844
 	bl SpritePool_Alloc
 	str r0, [r4, #0x2cc]
 	ldr r0, ov00_data_021EE93C
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [r4, #0x2cc]
 	bl Sprite_InitFromKnce
 	mov r0, #1
 	ldr r1, ov00_data_021EE93C
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r2, [r4, #0x2cc]
 	mov r1, #2
 	str r0, [r2, #0x2c]
@@ -5653,12 +5653,12 @@ ov00_func_021EEAD0: @ 0x021EEAD0
 	cmp r1, #0
 	beq .L_021EEAEC
 	ldr r0, ov00_data_021EEAFC
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	pop {r3, pc}
 .L_021EEAEC:
 	ldr r0, ov00_data_021EEAFC
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	pop {r3, pc}
 	.global ov00_data_021EEAFC
 ov00_data_021EEAFC: @ 0x021EEAFC
@@ -5885,7 +5885,7 @@ ov00_func_021EED64: @ 0x021EED64
 	mov r0, #0xd
 	bl ov00_func_021E0054
 	mov r0, #1
-	bl ov00_func_021D944C
+	bl BoardRes_LoadMiseIcon
 	ldr r0, ov00_data_021EEEE4
 	bl File_LoadToHeap
 	str r0, [r4, #0x2d8]
@@ -5929,9 +5929,9 @@ ov00_func_021EED64: @ 0x021EED64
 	bl File_LoadToHeap
 	str r0, [r4, #0x30c]
 	add r0, r4, #0x60
-	bl ov00_func_022012FC
+	bl WinMoneyPanel_Init
 	add r0, r4, #0x310
-	bl ov00_func_021FF048
+	bl BoardMsg_Init
 	mov r0, r4
 	mov r1, #1
 	bl func_0204F33C
@@ -5946,7 +5946,7 @@ ov00_func_021EED64: @ 0x021EED64
 	ldr r0, ov00_data_021EEF20
 	str r2, [r1]
 	mov r1, #8
-	bl ov00_func_021D69F0
+	bl Game_SetMode
 	mov r0, r4
 	mov r1, #1
 	bl Trade_ExchangeShops
@@ -6011,7 +6011,7 @@ ov00_func_021EEF24: @ 0x021EEF24
 	ldr r0, ov00_data_021EF0DC
 	mov r1, #0
 	mov r6, r2
-	bl ov00_func_021D6A84
+	bl Game_SetAllPlayersSubmode
 	ldr r0, ov00_data_021EF0DC
 	ldr r1, [r5, #0x24]
 	ldr r0, [r0, #0x14c]
@@ -6342,11 +6342,11 @@ ov00_func_021EF244: @ 0x021EF244
 	b .L_021EF41C
 .L_021EF2B0:
 	ldr r0, ov00_data_021EF48C
-	bl ov00_func_02202A68
+	bl MisePanel_Draw
 	b .L_021EF41C
 .L_021EF2BC:
 	ldr r0, ov00_data_021EF48C
-	bl ov00_func_02202A68
+	bl MisePanel_Draw
 	b .L_021EF41C
 .L_021EF2C8:
 	mov r0, r4
@@ -6388,7 +6388,7 @@ ov00_func_021EF244: @ 0x021EF244
 	mov r1, #3
 	bl ov00_func_021F2064
 	ldr r0, ov00_data_021EF490
-	bl ov00_func_022020B4
+	bl NumInput_Draw
 	b .L_021EF41C
 .L_021EF360:
 	mov r0, r4
@@ -6433,7 +6433,7 @@ ov00_func_021EF244: @ 0x021EF244
 	mov r1, #3
 	bl ov00_func_021F2064
 	ldr r0, ov00_data_021EF490
-	bl ov00_func_022020B4
+	bl NumInput_Draw
 	b .L_021EF41C
 .L_021EF404:
 	bl ov00_func_021F1E44
@@ -6574,7 +6574,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	b .L_021EF604
 .L_021EF598:
 	ldr r0, ov00_data_021F0358
-	bl ov00_func_02202258
+	bl NumInput_Close
 .L_021EF5A0:
 	mov r0, #0
 	mov r1, #1
@@ -6591,7 +6591,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	b .L_021EF604
 .L_021EF5D0:
 	ldr r0, ov00_data_021F0358
-	bl ov00_func_02202258
+	bl NumInput_Close
 .L_021EF5D8:
 	mov r0, #0
 	mov r1, #1
@@ -6661,12 +6661,12 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r0, ov00_data_021F0350
 	ldr r3, ov00_data_021F035C
 	mov r2, #0x10
-	bl ov00_func_022004A4
+	bl BoardMsg_ShowKind8
 	ldr r0, ov00_data_021F0350
 	mov r1, #6
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EF69C:
 	ldr r0, [r5, #0x14]
@@ -6695,19 +6695,19 @@ Trade_ExchangeShops: @ 0x021EF494
 	mov r3, #0
 	bl ov00_func_021E687C
 	ldr r0, ov00_data_021F0364
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	b .L_021F0344
 .L_021EF708:
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021F0350
 	ldr r3, ov00_data_021F0368
 	mov r2, #0x10
-	bl ov00_func_022004A4
+	bl BoardMsg_ShowKind8
 	ldr r0, ov00_data_021F0350
 	mov r1, #6
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EF734:
 	ldr r0, [r5, #0x14]
@@ -6733,7 +6733,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	mov r3, #1
 	bl ov00_func_021E687C
 	ldr r0, ov00_data_021F0364
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	b .L_021F0344
 .L_021EF794:
 	ldr r0, [r5, #0x14]
@@ -6824,7 +6824,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x24]
 	add r2, sp, #4
 	mov r3, #0
-	bl ov00_func_02201360
+	bl WinMoneyPanel_Open
 	ldr r0, [r5, #0x48]
 	add r1, sp, #4
 	bl Player_GetCashAndStock
@@ -6832,7 +6832,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	add r0, r5, #0x60
 	add r2, sp, #4
 	mov r3, #0
-	bl ov00_func_02201360
+	bl WinMoneyPanel_Open
 	ldr r0, [r5, #0x48]
 	ldr r1, [r5, #0x24]
 	add r0, r0, #0x100
@@ -6864,12 +6864,12 @@ Trade_ExchangeShops: @ 0x021EF494
 	mov r2, #0x12
 	str r1, [sp]
 	ldr r1, [r5, #0x24]
-	bl ov00_func_02200698
+	bl BoardMsg_ShowKind9
 	ldr r1, [r5, #0x110]
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EF994:
 	ldr r1, [r5, #0x48]
@@ -6878,14 +6878,14 @@ Trade_ExchangeShops: @ 0x021EF494
 	mov r2, #0x13
 	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	ldr r1, ov00_data_021F0350
 	add r0, r5, #0x310
 	str r0, [r1, #0x48]
-	bl ov00_func_02200774
+	bl BoardMsg_InitHiddenKind9
 	ldr r1, [r5, #0x110]
 	add r0, r5, #0x310
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	b .L_021F0344
 .L_021EF9D0:
 	ldr r0, [r5, #0x1c]
@@ -6900,12 +6900,12 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r0, ov00_data_021F0350
 	ldr r3, ov00_data_021F0384
 	mov r2, #0x12
-	bl ov00_func_02200D24
+	bl BoardMsg_ShowKindB
 	ldr r0, ov00_data_021F0350
 	mov r1, #0xc
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EFA18:
 	ldr r1, [r5, #0x48]
@@ -6914,14 +6914,14 @@ Trade_ExchangeShops: @ 0x021EF494
 	mov r2, #0x13
 	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	ldr r1, ov00_data_021F0350
 	add r0, r5, #0x310
 	str r0, [r1, #0x48]
-	bl ov00_func_02200DC4
+	bl BoardMsg_InitHiddenKindB
 	add r0, r5, #0x310
 	mov r1, #0xc
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	b .L_021F0344
 .L_021EFA54:
 	ldr r0, [r5, #0x1c]
@@ -6944,12 +6944,12 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r0, ov00_data_021F0350
 	ldr r3, ov00_data_021F0388
 	mov r2, #0x12
-	bl ov00_func_02200A88
+	bl BoardMsg_ShowKindA
 	ldr r0, ov00_data_021F0350
 	mov r1, #0xa
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EFABC:
 	ldr r1, [r5, #0x24]
@@ -6962,31 +6962,31 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x48]
 	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	ldr r1, ov00_data_021F0350
 	add r0, r5, #0x310
 	str r0, [r1, #0x48]
-	bl ov00_func_02200B50
+	bl BoardMsg_InitHiddenKindA
 	add r0, r5, #0x310
 	mov r1, #0xa
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	b .L_021F0344
 .L_021EFB08:
 	str r3, [sp]
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021F0358
 	mov r2, #6
-	bl ov00_func_02201C0C
+	bl NumInput_Open
 	ldr r0, ov00_data_021F0358
 	mov r1, #9
 	strh r1, [r0, #0x18]
 	mov r1, #0x10
 	strh r1, [r0, #0x1a]
 	ldr r1, [r5, #0x104]
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r1, [r5, #0x4c]
 	ldr r0, ov00_data_021F0358
-	bl ov00_func_0220229C
+	bl NumInput_SetMax
 	ldr r0, [r5, #0x1c]
 	cmp r0, #1
 	beq .L_021EFB60
@@ -7027,17 +7027,17 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021F0358
 	mov r2, #6
-	bl ov00_func_02201C0C
+	bl NumInput_Open
 	ldr r0, ov00_data_021F0358
 	mov r1, #9
 	strh r1, [r0, #0x18]
 	mov r1, #0x10
 	strh r1, [r0, #0x1a]
 	ldr r1, [r5, #0x3c]
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r1, [r5, #0x28]
 	ldr r0, ov00_data_021F0358
-	bl ov00_func_0220229C
+	bl NumInput_SetMax
 	ldr r0, [r5, #0x1c]
 	cmp r0, #1
 	beq .L_021EFC20
@@ -7172,14 +7172,14 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x24]
 	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	ldr r1, ov00_data_021F0350
 	add r0, r5, #0x310
 	str r0, [r1, #0x48]
-	bl ov00_func_02200868
+	bl BoardMsg_InitHiddenKind9Alt
 	ldr r1, [r5, #0x110]
 	add r0, r5, #0x310
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	b .L_021F0344
 .L_021EFE18:
 	ldr r1, [r5, #0x48]
@@ -7189,12 +7189,12 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r3, ov00_data_021F03A4
 	mov r2, #0x12
 	str ip, [sp]
-	bl ov00_func_0220078C
+	bl BoardMsg_ShowKind9Alt
 	ldr r1, [r5, #0x110]
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EFE50:
 	ldr r0, [r5, #0x1c]
@@ -7215,26 +7215,26 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x24]
 	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	ldr r1, ov00_data_021F0350
 	add r0, r5, #0x310
 	str r0, [r1, #0x48]
-	bl ov00_func_02200DC4
+	bl BoardMsg_InitHiddenKindB
 	add r0, r5, #0x310
 	mov r1, #0xc
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	b .L_021F0344
 .L_021EFEB8:
 	ldr r1, [r5, #0x48]
 	ldr r0, ov00_data_021F0350
 	ldr r3, ov00_data_021F0384
 	mov r2, #0x12
-	bl ov00_func_02200D24
+	bl BoardMsg_ShowKindB
 	ldr r0, ov00_data_021F0350
 	mov r1, #0xc
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EFEE4:
 	ldr r0, [r5, #0x1c]
@@ -7255,14 +7255,14 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x24]
 	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	ldr r1, ov00_data_021F0350
 	add r0, r5, #0x310
 	str r0, [r1, #0x48]
-	bl ov00_func_02200B50
+	bl BoardMsg_InitHiddenKindA
 	add r0, r5, #0x310
 	mov r1, #0xa
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	b .L_021F0344
 .L_021EFF4C:
 	ldr r0, ov00_data_021F0378
@@ -7277,29 +7277,29 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r0, ov00_data_021F0350
 	ldr r3, ov00_data_021F03A8
 	mov r2, #0x10
-	bl ov00_func_02200A88
+	bl BoardMsg_ShowKindA
 	ldr r0, ov00_data_021F0350
 	mov r1, #0xa
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021EFF98:
 	str r3, [sp]
 	ldr r1, [r5, #0x48]
 	ldr r0, ov00_data_021F0358
 	mov r2, #6
-	bl ov00_func_02201C0C
+	bl NumInput_Open
 	ldr r0, ov00_data_021F0358
 	mov r1, #9
 	strh r1, [r0, #0x18]
 	mov r1, #0x10
 	strh r1, [r0, #0x1a]
 	ldr r1, [r5, #0x3c]
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r1, [r5, #0x28]
 	ldr r0, ov00_data_021F0358
-	bl ov00_func_0220229C
+	bl NumInput_SetMax
 	ldr r0, [r5, #0x1c]
 	cmp r0, #1
 	beq .L_021EFFF0
@@ -7333,17 +7333,17 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x48]
 	ldr r0, ov00_data_021F0358
 	mov r2, #6
-	bl ov00_func_02201C0C
+	bl NumInput_Open
 	ldr r0, ov00_data_021F0358
 	mov r1, #9
 	strh r1, [r0, #0x18]
 	mov r1, #0x10
 	strh r1, [r0, #0x1a]
 	ldr r1, [r5, #0x104]
-	bl ov00_func_02202264
+	bl NumInput_SetValue
 	ldr r1, [r5, #0x4c]
 	ldr r0, ov00_data_021F0358
-	bl ov00_func_0220229C
+	bl NumInput_SetMax
 	ldr r0, [r5, #0x1c]
 	cmp r0, #1
 	beq .L_021F0094
@@ -7439,12 +7439,12 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r0, ov00_data_021F0350
 	ldr r3, ov00_data_021F03AC
 	mov r2, #0x12
-	bl ov00_func_021FFA90
+	bl BoardMsg_ShowKind3
 	ldr r0, ov00_data_021F0350
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021F0344
 .L_021F01EC:
 	ldr r1, [r5, #0x24]
@@ -7457,14 +7457,14 @@ Trade_ExchangeShops: @ 0x021EF494
 	ldr r1, [r5, #0x48]
 	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021F0350
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	ldr r1, ov00_data_021F0350
 	add r0, r5, #0x310
 	str r0, [r1, #0x48]
-	bl ov00_func_021FFB44
+	bl BoardMsg_InitHiddenKind3
 	add r0, r5, #0x310
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	b .L_021F0344
 .L_021F0238:
 	ldr r0, [r5, #0x1c]
@@ -7512,24 +7512,24 @@ Trade_ExchangeShops: @ 0x021EF494
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021F03BC
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	ldr r0, ov00_data_021F03BC
-	bl ov00_func_022087AC
+	bl Smap_ClearMarkedSquares
 	add r0, r5, #0x60
-	bl ov00_func_0220133C
+	bl WinMoneyPanel_Free
 	mov r0, r5
 	bl ov00_func_021EEC08
 	ldr r0, ov00_data_021F0364
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	mov r2, #0
 	ldr r1, ov00_data_021F0364
 	ldr r0, ov00_data_021F0378
 	str r2, [r1, #0x114]
-	bl ov00_func_02201610
+	bl WinMoneyPanel_Close
 	ldr r0, ov00_data_021F0350
 	bl BoardMsg_Close
 	add r0, r5, #0x310
-	bl ov00_func_021FF07C
+	bl BoardMsg_Free
 	mov r0, #0x180
 	ldr r1, ov00_data_021F03B4
 	mov r2, #8
@@ -7538,7 +7538,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	bl ov00_func_021D6FE8
 	mov r0, r5
 	bl func_0204F378
-	bl ov00_func_021D9484
+	bl BoardRes_FreeMiseIcon
 .L_021F0344:
 	str r4, [r5, #0x14]
 	add sp, sp, #0x10
@@ -7641,7 +7641,7 @@ ov00_func_021F03C0: @ 0x021F03C0
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021F03F8
 	mov r2, r4
-	bl ov00_func_02200558
+	bl BoardMsg_ReadKeysKind8
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021F03F4
 ov00_data_021F03F4: @ 0x021F03F4
@@ -7655,7 +7655,7 @@ ov00_func_021F03FC: @ 0x021F03FC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021F0448
-	bl ov00_func_022005E0
+	bl BoardMsg_HandleCmdKind8
 	cmp r0, #6
 	cmpne r0, #7
 	beq .L_021F0424
@@ -7764,7 +7764,7 @@ Trade_PickOwnShopsToExchange: @ 0x021F0498
 	ldr r0, ov00_data_021F06A4
 	mov r1, r6
 	mov r2, #0
-	bl ov00_func_022029F4
+	bl MisePanel_SetSquare
 	mov r0, r4
 	mov r1, r6
 	bl ov00_func_021F06B4
@@ -7772,7 +7772,7 @@ Trade_PickOwnShopsToExchange: @ 0x021F0498
 	moveq r6, #0
 	ldr r0, ov00_data_021F06A8
 	mov r1, r6
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	cmp r5, #0x15
 	beq .L_021F05AC
 	cmp r5, #0x16
@@ -7817,7 +7817,7 @@ Trade_PickOwnShopsToExchange: @ 0x021F0498
 	ldr r0, ov00_data_021F06B0
 	mov r1, #8
 	mov r2, #1
-	bl ov00_func_021D69F0
+	bl Game_SetMode
 	pop {r4, r5, r6, pc}
 .L_021F0644:
 	mov r0, #0x90
@@ -7903,7 +7903,7 @@ ov00_func_021F0714: @ 0x021F0714
 	ldr r0, ov00_data_021F0748
 	mov r2, #1
 	mov r4, r1
-	bl ov00_func_022086F4
+	bl Smap_AddMarkedSquare
 	ldr r0, [r5, #0x38]
 	add r0, r5, r0, lsl #2
 	str r4, [r0, #0x30]
@@ -7929,7 +7929,7 @@ ov00_func_021F074C: @ 0x021F074C
 	bx ip
 	.global ov00_data_021F0774
 ov00_data_021F0774: @ 0x021F0774
-	.word ov00_func_02208754
+	.word Smap_RemoveMarkedSquare
 	.global ov00_data_021F0778
 ov00_data_021F0778: @ 0x021F0778
 	.word 0x0222CDFC
@@ -7943,7 +7943,7 @@ ov00_func_021F077C: @ 0x021F077C
 	bx ip
 	.global ov00_data_021F0790
 ov00_data_021F0790: @ 0x021F0790
-	.word ov00_func_02200558
+	.word BoardMsg_ReadKeysKind8
 	.global ov00_data_021F0794
 ov00_data_021F0794: @ 0x021F0794
 	.word 0x0222BF7C
@@ -7953,7 +7953,7 @@ ov00_func_021F0798: @ 0x021F0798
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021F07E4
-	bl ov00_func_022005E0
+	bl BoardMsg_HandleCmdKind8
 	cmp r0, #6
 	cmpne r0, #7
 	beq .L_021F07C0
@@ -8073,7 +8073,7 @@ Trade_PickOtherShopsToExchange: @ 0x021F0834
 	ldr r0, ov00_data_021F0A58
 	mov r1, r6
 	mov r2, #0
-	bl ov00_func_022029F4
+	bl MisePanel_SetSquare
 	mov r0, r4
 	mov r1, r6
 	bl ov00_func_021F0A64
@@ -8081,7 +8081,7 @@ Trade_PickOtherShopsToExchange: @ 0x021F0834
 	moveq r6, #0
 	ldr r0, ov00_data_021F0A5C
 	mov r1, r6
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	cmp r5, #0x15
 	beq .L_021F0974
 	cmp r5, #0x16
@@ -8212,7 +8212,7 @@ ov00_func_021F0AE8: @ 0x021F0AE8
 	ldr r0, ov00_data_021F0B1C
 	mov r2, #0
 	mov r4, r1
-	bl ov00_func_022086F4
+	bl Smap_AddMarkedSquare
 	ldr r0, [r5, #0x5c]
 	add r0, r5, r0, lsl #2
 	str r4, [r0, #0x54]
@@ -8238,7 +8238,7 @@ ov00_func_021F0B20: @ 0x021F0B20
 	bx ip
 	.global ov00_data_021F0B48
 ov00_data_021F0B48: @ 0x021F0B48
-	.word ov00_func_02208754
+	.word Smap_RemoveMarkedSquare
 	.global ov00_data_021F0B4C
 ov00_data_021F0B4C: @ 0x021F0B4C
 	.word 0x0222CDFC
@@ -8287,12 +8287,12 @@ ov00_func_021F0B50: @ 0x021F0B50
 	beq .L_021F0BC8
 	ldr r0, ov00_data_021F0C7C
 	mov r2, r3
-	bl ov00_func_02200880
+	bl BoardMsg_ReadKeysKind9
 	pop {r3, pc}
 .L_021F0BC8:
 	mov r2, r3
 	add r0, r0, #0x310
-	bl ov00_func_02200880
+	bl BoardMsg_ReadKeysKind9
 	pop {r3, pc}
 .L_021F0BD8:
 	ldr r1, [r0, #0x1c]
@@ -8301,12 +8301,12 @@ ov00_func_021F0B50: @ 0x021F0B50
 	beq .L_021F0BF8
 	ldr r0, ov00_data_021F0C7C
 	mov r2, r3
-	bl ov00_func_02200DDC
+	bl BoardMsg_ReadKeysKindB
 	pop {r3, pc}
 .L_021F0BF8:
 	mov r2, r3
 	add r0, r0, #0x310
-	bl ov00_func_02200DDC
+	bl BoardMsg_ReadKeysKindB
 	pop {r3, pc}
 .L_021F0C08:
 	ldr r1, [r0, #0x1c]
@@ -8315,16 +8315,16 @@ ov00_func_021F0B50: @ 0x021F0B50
 	beq .L_021F0C28
 	ldr r0, ov00_data_021F0C7C
 	mov r2, r3
-	bl ov00_func_02200B68
+	bl BoardMsg_ReadKeysKindA
 	pop {r3, pc}
 .L_021F0C28:
 	mov r2, r3
 	add r0, r0, #0x310
-	bl ov00_func_02200B68
+	bl BoardMsg_ReadKeysKindA
 	pop {r3, pc}
 .L_021F0C38:
 	ldr r0, ov00_data_021F0C80
-	bl ov00_func_02201E14
+	bl NumInput_ReadKeys
 	pop {r3, pc}
 .L_021F0C44:
 	ldr r2, [r0, #0x24]
@@ -8338,7 +8338,7 @@ ov00_func_021F0B50: @ 0x021F0B50
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021F0C78
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_021F0C78
 ov00_data_021F0C78: @ 0x021F0C78
@@ -8388,11 +8388,11 @@ ov00_func_021F0C84: @ 0x021F0C84
 	cmp r0, #2
 	beq .L_021F0CE4
 	ldr r0, ov00_data_021F0ED4
-	bl ov00_func_02200910
+	bl BoardMsg_HandleCmdKind9
 	b .L_021F0CEC
 .L_021F0CE4:
 	add r0, r4, #0x310
-	bl ov00_func_02200910
+	bl BoardMsg_HandleCmdKind9
 .L_021F0CEC:
 	str r0, [r4, #0x110]
 	cmp r0, #9
@@ -8444,11 +8444,11 @@ ov00_func_021F0C84: @ 0x021F0C84
 	cmp r0, #2
 	beq .L_021F0D7C
 	ldr r0, ov00_data_021F0ED4
-	bl ov00_func_02200E28
+	bl BoardMsg_HandleCmdKindB
 	b .L_021F0D84
 .L_021F0D7C:
 	add r0, r4, #0x310
-	bl ov00_func_02200E28
+	bl BoardMsg_HandleCmdKindB
 .L_021F0D84:
 	cmp r0, #0xc
 	popne {r4, pc}
@@ -8461,11 +8461,11 @@ ov00_func_021F0C84: @ 0x021F0C84
 	cmp r0, #2
 	beq .L_021F0DB4
 	ldr r0, ov00_data_021F0ED4
-	bl ov00_func_02200BF0
+	bl BoardMsg_HandleCmdKindA
 	b .L_021F0DBC
 .L_021F0DB4:
 	add r0, r4, #0x310
-	bl ov00_func_02200BF0
+	bl BoardMsg_HandleCmdKindA
 .L_021F0DBC:
 	sub r0, r0, #9
 	cmp r0, #6
@@ -8508,7 +8508,7 @@ ov00_func_021F0C84: @ 0x021F0C84
 	pop {r4, pc}
 .L_021F0E28:
 	ldr r0, ov00_data_021F0ED8
-	bl ov00_func_02201F1C
+	bl NumInput_HandleCmd
 	cmp r0, #1
 	beq .L_021F0E44
 	cmp r0, #2
@@ -8594,11 +8594,11 @@ ov00_func_021F0EDC: @ 0x021F0EDC
 	add r2, sp, #4
 	bne .L_021F0F3C
 	add r0, r4, #0x310
-	bl ov00_func_02200880
+	bl BoardMsg_ReadKeysKind9
 	b .L_021F0FE4
 .L_021F0F3C:
 	ldr r0, ov00_data_021F1008
-	bl ov00_func_02200880
+	bl BoardMsg_ReadKeysKind9
 	b .L_021F0FE4
 .L_021F0F48:
 	ldr r0, [r4, #0x1c]
@@ -8607,11 +8607,11 @@ ov00_func_021F0EDC: @ 0x021F0EDC
 	add r2, sp, #4
 	bne .L_021F0F68
 	add r0, r4, #0x310
-	bl ov00_func_02200DDC
+	bl BoardMsg_ReadKeysKindB
 	b .L_021F0FE4
 .L_021F0F68:
 	ldr r0, ov00_data_021F1008
-	bl ov00_func_02200DDC
+	bl BoardMsg_ReadKeysKindB
 	b .L_021F0FE4
 .L_021F0F74:
 	ldr r0, [r4, #0x1c]
@@ -8620,17 +8620,17 @@ ov00_func_021F0EDC: @ 0x021F0EDC
 	add r2, sp, #4
 	bne .L_021F0F94
 	add r0, r4, #0x310
-	bl ov00_func_02200B68
+	bl BoardMsg_ReadKeysKindA
 	b .L_021F0FE4
 .L_021F0F94:
 	ldr r0, ov00_data_021F1008
-	bl ov00_func_02200B68
+	bl BoardMsg_ReadKeysKindA
 	b .L_021F0FE4
 .L_021F0FA0:
 	ldr r0, ov00_data_021F100C
 	add r1, sp, #4
 	add r2, sp, #0
-	bl ov00_func_02201E14
+	bl NumInput_ReadKeys
 	b .L_021F0FE4
 .L_021F0FB4:
 	ldr r2, [r4, #0x48]
@@ -8644,7 +8644,7 @@ ov00_func_021F0EDC: @ 0x021F0EDC
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021F1010
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 .L_021F0FE4:
 	ldr r1, [r4, #0x48]
 	ldr r0, ov00_data_021F1010
@@ -8707,11 +8707,11 @@ ov00_func_021F1014: @ 0x021F1014
 	cmp r0, #1
 	bne .L_021F109C
 	add r0, r4, #0x310
-	bl ov00_func_02200910
+	bl BoardMsg_HandleCmdKind9
 	b .L_021F10A4
 .L_021F109C:
 	ldr r0, ov00_data_021F12E8
-	bl ov00_func_02200910
+	bl BoardMsg_HandleCmdKind9
 .L_021F10A4:
 	str r0, [r4, #0x110]
 	cmp r0, #9
@@ -8772,11 +8772,11 @@ ov00_func_021F1014: @ 0x021F1014
 	cmp r0, #1
 	bne .L_021F1158
 	add r0, r4, #0x310
-	bl ov00_func_02200E28
+	bl BoardMsg_HandleCmdKindB
 	b .L_021F1160
 .L_021F1158:
 	ldr r0, ov00_data_021F12E8
-	bl ov00_func_02200E28
+	bl BoardMsg_HandleCmdKindB
 .L_021F1160:
 	cmp r0, #0xc
 	addne sp, sp, #4
@@ -8792,11 +8792,11 @@ ov00_func_021F1014: @ 0x021F1014
 	cmp r0, #1
 	bne .L_021F119C
 	add r0, r4, #0x310
-	bl ov00_func_02200BF0
+	bl BoardMsg_HandleCmdKindA
 	b .L_021F11A4
 .L_021F119C:
 	ldr r0, ov00_data_021F12E8
-	bl ov00_func_02200BF0
+	bl BoardMsg_HandleCmdKindA
 .L_021F11A4:
 	sub r0, r0, #9
 	cmp r0, #6
@@ -8844,7 +8844,7 @@ ov00_func_021F1014: @ 0x021F1014
 .L_021F1220:
 	ldr r0, ov00_data_021F12EC
 	add r1, sp, #0
-	bl ov00_func_02201F1C
+	bl NumInput_HandleCmd
 	cmp r0, #1
 	beq .L_021F1244
 	cmp r0, #2
@@ -8918,12 +8918,12 @@ ov00_func_021F12F0: @ 0x021F12F0
 	beq .L_021F1318
 	ldr r0, ov00_data_021F1328
 	mvn r3, #0
-	bl ov00_func_021FFB5C
+	bl BoardMsg_ReadKeysKind3
 	pop {r3, pc}
 .L_021F1318:
 	add r0, r0, #0x310
 	mvn r3, #0
-	bl ov00_func_021FFB5C
+	bl BoardMsg_ReadKeysKind3
 	pop {r3, pc}
 	.global ov00_data_021F1328
 ov00_data_021F1328: @ 0x021F1328
@@ -8937,11 +8937,11 @@ ov00_func_021F132C: @ 0x021F132C
 	cmp r0, #2
 	beq .L_021F134C
 	ldr r0, ov00_data_021F1388
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 	b .L_021F1354
 .L_021F134C:
 	add r0, r4, #0x310
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 .L_021F1354:
 	cmp r0, #1
 	beq .L_021F1368
@@ -8989,7 +8989,7 @@ ov00_func_021F138C: @ 0x021F138C
 	ldr r2, [r0, #0x160]
 	ldr r0, ov00_data_021F13F0
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021F13F0
 ov00_data_021F13F0: @ 0x021F13F0
@@ -9188,7 +9188,7 @@ ov00_func_021F1648: @ 0x021F1648
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021F1680
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_021F1680
 ov00_data_021F1680: @ 0x021F1680
@@ -9215,13 +9215,13 @@ ov00_func_021F16A8: @ 0x021F16A8
 	bl SpritePool_Alloc
 	str r0, [r4, #0x128]
 	ldr r0, ov00_data_021F18A8
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [r4, #0x128]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_021F18A8
 	mov r0, #1
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r2, [r4, #0x128]
 	mov r1, #1
 	str r0, [r2, #0x2c]
@@ -9245,18 +9245,18 @@ ov00_func_021F16A8: @ 0x021F16A8
 	mov r1, r0
 	bl SpritePool_Alloc
 	str r0, [r7, #0x34]
-	bl ov00_func_021D94B0
+	bl BoardRes_AllocMiseIconSprite
 	str r0, [r7]
-	bl ov00_func_021D94B0
+	bl BoardRes_AllocMiseIconSprite
 	str r0, [r7, #0x30]
 	mov r0, r5
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [r7, #4]
 	bl Sprite_InitFromKnce
 	mov r0, r4
 	mov r1, r5
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r2, [r7, #4]
 	mov r1, sb
 	str r0, [r2, #0x2c]
@@ -9361,7 +9361,7 @@ ov00_func_021F18AC: @ 0x021F18AC
 	beq .L_021F195C
 	ldr r0, [sl]
 	mov r1, r8
-	bl ov00_func_021D953C
+	bl BoardRes_SetSquareIconCell
 	ldr r0, [sl, #4]
 	mov r1, r5
 	bl Sprite_SetCell
@@ -9755,7 +9755,7 @@ ov00_func_021F1E44: @ 0x021F1E44
 	str ip, [sp, #4]
 	bl ov00_func_021F1C9C
 	ldr r0, ov00_data_021F1EA0
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov00_data_021F1EA0
@@ -9784,7 +9784,7 @@ ov00_func_021F1EA4: @ 0x021F1EA4
 	str ip, [sp, #4]
 	bl ov00_func_021F1DBC
 	ldr r0, ov00_data_021F1F00
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov00_data_021F1F00
@@ -9837,7 +9837,7 @@ ov00_func_021F1F58: @ 0x021F1F58
 	str ip, [sp, #4]
 	bl ov00_func_021F1C9C
 	add r0, r4, #0x60
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	add sp, sp, #8
 	pop {r4, pc}
 
@@ -9863,7 +9863,7 @@ ov00_func_021F1FB4: @ 0x021F1FB4
 	str ip, [sp, #4]
 	bl ov00_func_021F1DBC
 	add r0, r4, #0x60
-	bl ov00_func_02201448
+	bl WinMoneyPanel_Draw
 	add sp, sp, #8
 	pop {r4, pc}
 
@@ -9980,13 +9980,13 @@ ov00_func_021F216C: @ 0x021F216C
 	mov r4, r6
 .L_021F2190:
 	mov r0, r6
-	bl ov00_func_021D8F24
+	bl BoardRes_AllocFaceSprite
 	add r1, sl, r7, lsl #2
 	str r0, [r1, #0x278]
 	strb r5, [r0, #0x13]
 	ldr r0, [r1, #0x278]
 	mov r1, r7
-	bl ov00_func_021D8F80
+	bl BoardRes_SetFaceCell
 	mov r2, #3
 	mov r0, r8
 	mov r1, fp
@@ -10065,7 +10065,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 .L_021F22CC:
 	ldr r0, ov00_data_021F248C
 	mov r1, sb
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	mov r1, #3
 	str r1, [sp]
 	ldr r1, [sp, #0xc]
@@ -10151,7 +10151,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 .L_021F2414:
 	ldr r0, ov00_data_021F248C
 	mov r1, sl
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	str fp, [sp]
 	strh r5, [r7]
 	add r0, r0, r8, lsl #1

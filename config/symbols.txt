@@ -1326,7 +1326,7 @@ ov00 021D20A4 ChanceEvt_ShopPriceDown50      # C132 "{area} {shop} price -50%", 
 ov00 021D30DC CasinoEvt_PaperShopsToStraw    # casinoMsg 187 "every paper shop became a straw shop"
 ov00 021D36A4 CasinoEvt_IncomeAndFeeShare    # casinoMsg 172 "{n} x 10G = {total}G income", 194 fee share for 1 turn
 ov00 021F52D8 Bank_NoMoneyForStock           # G18 "{name} has no money to buy stock"
-ov00 021F9AC0 Invest_Cancelled               # C18 "stopped the capital increase"
+ov00 021F9AC0 Invest_Update                  # invest phase state machine: Invest_AskInvest states, Invest_PickShop, Invest_HandleAmountCmd, Player_SubCash; C18 on the cancel branch
 ov00 02206A88 Board_AskWhichMark             # G137 "which mark will you pick?"
 ov01 021E2D34 Comm_ConfirmCardExchangeMembers # W71 "exchange member cards with the members here", W102
 ov01 021E9004 Comm_GatherMembers             # W23 "up to 4 members; A closes entry", W71, W102
@@ -4103,3 +4103,405 @@ ov01 02234A48 WlBoardStart_OnCommError       # comm vtable +0x64 (SceneWlBoardSt
 ov01 0220A658 RuleSettings_EditRulesCustomTarget # state 3 handler; rule list from msg-base table 0x02236FC0 (P42/P43/P46/P47/P50/P52/P54/P57/P60/P64), P46 target line instead of P45
 ov01 0220ACCC RuleSettings_EnterTargetAmount # state 4 handler; digit entry with 100000/10000 constants, TextSprite_SetValue, stores +0xBC/+0xC0, returns state 3 or 2
 ov01 02209F64 RuleSettings_EditRules         # state 2 handler; rule list from msg-base table 0x02236F84 (P42/P43/P45/P47/P50/P52/P54/P57/P60/P64)
+
+# ===== ov00: board modes and turn order, message boxes, chance/casino helpers, phase objects, panels, board graphics =====
+# --- AiPad object and mode dispatch (object at PlayerCtl +0x524; vtable 0x0222653C). The dispatch index is
+#     board state +0x6C (set by Game_SetMode); +0xC is the player's submode (board state +0x78[owner id]).
+ov00 02209BFC AiPad_Construct                # vtable 0x0222653C, +0x98 = 0xC, +0xC4 = -1, +0xC0 = 1, then AiPad_Reset; caller PlayerCtlBase_Construct (ctl +0x524)
+ov00 02209C54 AiPad_Destruct                 # vtable 0x0222653C [0]: bx lr; called by PlayerCtlBase_Destruct/Delete/DestructBase
+ov00 02209C58 AiPad_Delete                   # vtable 0x0222653C [1]: Mem_FreeThunk(this)
+ov00 02209C6C AiPad_Reset                    # clears +4..+0xF0, +0x88 = -1
+ov00 02209CA8 AiPad_SetOwner                 # +0xF0 = r1; PlayerCtlBase_Construct passes (ctl +0x524, ctl)
+ov00 02209CB0 AiPad_ResetForTurn             # +0x94 = 0, +0x88 = -1, +0xEC = 0; caller PlayerCtl_TurnStartReset
+ov00 02209CC8 AiPad_Run                      # (pad, ctl, mode, submode, arg) from PlayerCtl_RunPad: take-over state +0xE0 -> AiPad_RunTakeOver; mode change -> AiPad_DispatchEnd/Start; else AiPad_PopKeys or AiPad_DispatchUpdate
+ov00 02209DD4 AiPad_DispatchStart            # clears the key queue (+0x18, 0x6C bytes), 22-entry jump table on the mode: AiPadStart00..AiPadStart15
+ov00 02209FB8 AiPad_DispatchUpdate           # returns unless player +0x184; resets the queue when the submode changes; jump table on the mode: AiPadUpdate00..AiPadUpdate15
+ov00 0220A1E8 AiPad_DispatchEnd              # 22-entry jump table on the old mode: AiPadEnd00..AiPadEnd15
+ov00 0220A300 AiPad_RunTakeOver              # +0xE0 1 -> 2 (Ai_StartChanceCardThread when board state +0x18 is 0x1C/0x1F); 2: AiPad_DispatchTakeOver, nonzero -> 3; 3: debug print 0x02226544, +0xE0 = 0, returns 1
+ov00 0220A3D0 AiPad_BeginTakeOver            # +0xE0 = 1, +0xE4 = board state +0x6C, +0xEC = 1, AiPad_ClearQueue; debug print 0x02226568 with the mode
+ov00 0220A40C AiPad_DispatchTakeOver         # 22-entry jump table on the mode: AiPadTakeOver00..AiPadTakeOver15; +0x14 = arg
+ov00 0220A58C AiPadStart00                   # start (mode 0): AiPad_ClearQueue, returns 0
+ov00 0220A59C AiPadUpdate00                  # update (mode 0): returns 0
+ov00 0220A5A4 AiPadEnd00                     # end (mode 0): returns 0
+ov00 0220A5AC AiPadTakeOver00                # take-over (mode 0): returns 1
+ov00 0220A5B4 AiPadStart01                   # start (mode 1): returns 0
+ov00 0220A5BC AiPadUpdate01                  # update (mode 1): submode 5 -> AiPad_QueueA(pad, 0xC)
+ov00 0220A5DC AiPadEnd01                     # end (mode 1): AiPad_ClearQueue, returns 0
+ov00 0220A5EC AiPadTakeOver01                # take-over (mode 1): returns 1
+ov00 0220A5F4 AiPadStart02_Menu              # start (mode 2): Ai_ChooseMenuItem when PlayerCtl_IsCurrentPlayer
+ov00 0220A620 AiPadUpdate02_Menu             # update (mode 2): submode 1: vt+0x30 (PlayerCtl_TurnStartPlan) until nonzero, then Ai_MoveMenuCursor and AiPad_QueueA; submode 0x13: AiPad_QueueB
+# --- board state (0x02228CD8) mode and per-player submode
+ov00 021D69F0 Game_SetMode                   # (game, mode, arg): +0x70 = old +0x6C when it differs, +0x6C = mode, +0x74 = arg; +0x6C is the mode AiPad_Run dispatches on
+ov00 021D6A08 Game_RestorePrevMode           # +0x6C = +0x70; caller Menu_AskComputerTakeover
+ov00 021D6A14 Game_SetPlayerSubmode          # (game, submode, owner id, arg): +0x78[i] = submode, +0x94[i] = arg; both passed to PlayerCtl_RunPad by ov00_func_021DD714
+ov00 021D6A24 Game_SetCurrentPlayerSubmode   # Game_SetPlayerSubmode for the current player (+0x38) owner id +0x160
+ov00 021D6A3C Game_SetOtherPlayersSubmode    # Game_SetPlayerSubmode(submode, i, -1) for the 4 ids except the current player's
+ov00 021D6A84 Game_SetAllPlayersSubmode      # Game_SetPlayerSubmode(submode, i, -1) for ids 0-3
+# --- board message box (0x0222BF7C): kinds 3-0xC add choice buttons (ButtonList 0x0219CEF0 group 0x12); +0x38 choice,
+#     +0x3C set = box without display or SE; commands 0xA/0xB move the choice, 0x15 confirms, 0x16 cancels
+ov00 021FF048 BoardMsg_Init                  # clears 0x4C bytes, WinFrame_Init(+0x4C, 3, 1), WinFrame_LoadTiles; SceneBoard init passes 0x0222BF7C
+ov00 021FF07C BoardMsg_Free                  # bx lr; called for 0x0222BF7C by ov00_func_021D89A8 (SceneBoard_Exit)
+ov00 021FF080 BoardMsg_ShowMsgAt             # (box, character, x, y, msg_id, ...): BoardMsg_Open at x/y, kind 1
+ov00 021FF0FC BoardMsg_ShowText              # (box, character, y, text): BoardMsg_Open centred, kind 1, no message load
+ov00 021FF1A4 BoardMsg_ShowMsgKind2          # as BoardMsg_ShowMsg with kind 2
+ov00 021FF2C4 BoardMsg_ShowKind3AtBottom     # as BoardMsg_ShowKind3 with y from BoardMsg_BottomRow
+ov00 021FF3B4 BoardMsg_Draw                  # unless +0 == 0 or +0x3C: WinFrame_Draw(+0x4C), text map func_02045D58; called from ov00_func_021DF910
+ov00 021FF50C BoardMsg_MoveCursorToChoice    # unless +0x3C: per kind (+0) and choice (+0x38) stores a target x/y to BoardCursor 0x02229030 +0xC/+0x10
+ov00 021FF794 BoardMsg_SetChoice             # (box, choice): +0x38 = choice; Button_SetHighlighted on the button of that choice (ids 0x2C-0x3A by kind), else unhighlights group 0x12
+ov00 021FFA6C BoardMsg_GetChoice             # +0x38, or that of the box linked at +0x48 (recursive)
+ov00 021FFA90 BoardMsg_ShowKind3             # (box, character, y, msg_id, ...): BoardMsg_Open kind 3 + buttons 0x2C/0x2D (BoardMsg_AddButton), MenuPal_StartAnim(0x9E)
+ov00 021FFB44 BoardMsg_InitHiddenKind3       # +4 = 0, BoardMsg_InitHidden(box, 3)
+ov00 021FFB5C BoardMsg_ReadKeysKind3         # (box, player, &cmd): player pad +0x14C+2: left 0xA, right 0xB, A 0x15 (submode 0), B 0x16; else Game_SetPlayerSubmode 6
+ov00 021FFBF8 BoardMsg_HandleCmdKind3        # (box, &cmd): 0xA/0xB -> BoardMsg_SetChoice 1/2 (SE 0x93); 0x15 -> SE 0x8F, returns the choice; 0x16 -> SE 0x90, choice 2, returns 0xF
+ov00 021FFCF4 BoardMsg_ShowKind4             # BoardMsg_Open kind 4 + buttons 0x2C/0x2E/0x2D, MenuPal_StartAnim(0x9E)
+ov00 021FFDBC BoardMsg_InitHiddenKind4       # +4 = 0, BoardMsg_InitHidden(box, 4)
+ov00 021FFDD4 BoardMsg_ReadKeysKind4         # as BoardMsg_ReadKeysKind3, waiting submode 7
+ov00 021FFE5C BoardMsg_HandleCmdKind4        # choices 1/2/3; 0x15 returns the choice, 0x16 returns 0xF
+ov00 021FFF70 BoardMsg_ShowKind5             # BoardMsg_Open kind 5 + buttons 0x39/0x3A; caller Player_NotEnoughMoney
+ov00 02200024 BoardMsg_ShowKind6             # BoardMsg_Open kind 6 + button 0x39; caller Player_NotEnoughMoney
+ov00 022000C4 BoardMsg_ShowKind7             # BoardMsg_Open kind 7 + button 0x3A; caller Player_NotEnoughMoney
+ov00 02200164 BoardMsg_ReadKeysKind5         # choices 5/4; waiting submode 9
+ov00 022001EC BoardMsg_HandleCmdKind5        # choices 5/4; 0x15 returns the choice, 0x16 returns 0xF
+ov00 022002A4 BoardMsg_ReadKeysKind6         # A 0x15, B 0x16; waiting submode 0xA
+ov00 02200310 BoardMsg_HandleCmdKind6        # choice 5; 0x15 returns the choice, 0x16 returns 0xF
+ov00 022003A4 BoardMsg_ReadKeysKind7         # A 0x15, B 0x16; waiting submode 0xB
+ov00 02200410 BoardMsg_HandleCmdKind7        # choice 4; 0x15 returns the choice, 0x16 returns 0xF
+ov00 022004A4 BoardMsg_ShowKind8             # BoardMsg_Open kind 8 + buttons 0x2F/0x30; caller Trade_ExchangeShops
+ov00 02200558 BoardMsg_ReadKeysKind8         # choices 6/7; waiting submode 8
+ov00 022005E0 BoardMsg_HandleCmdKind8        # choices 6/7; 0x15 returns the choice, 0x16 returns 0xF
+ov00 02200698 BoardMsg_ShowKind9             # BoardMsg_Open kind 9 + buttons 0x31-0x34 (button kinds 0x3F-0x42); caller Trade_ExchangeShops
+ov00 02200774 BoardMsg_InitHiddenKind9       # +4 = 0, BoardMsg_InitHidden(box, 9)
+ov00 0220078C BoardMsg_ShowKind9Alt          # as BoardMsg_ShowKind9 with button kinds 0x3A/0x3C/0x41/0x3B
+ov00 02200868 BoardMsg_InitHiddenKind9Alt    # +4 = 0, BoardMsg_InitHidden(box, 9); paired with BoardMsg_ShowKind9Alt in Trade_ExchangeShops
+ov00 02200880 BoardMsg_ReadKeysKind9         # choices 8/9/5/2; waiting submode 0xD
+ov00 02200910 BoardMsg_HandleCmdKind9        # choices 8/9/5/2; 0x15 returns the choice, 0x16 returns 0xF
+ov00 02200A88 BoardMsg_ShowKindA             # BoardMsg_Open kind 0xA + buttons 0x36/0x37/0x38; caller Trade_ExchangeShops
+ov00 02200B50 BoardMsg_InitHiddenKindA       # +4 = 0, BoardMsg_InitHidden(box, 0xA)
+ov00 02200B68 BoardMsg_ReadKeysKindA         # choices 0xA/0xB/9; waiting submode 0xE
+ov00 02200BF0 BoardMsg_HandleCmdKindA        # choices 0xA/0xB/9; 0x15 returns the choice, 0x16 returns 0xF
+ov00 02200D24 BoardMsg_ShowKindB             # BoardMsg_Open kind 0xB + button 0x35; caller Trade_ExchangeShops
+ov00 02200DC4 BoardMsg_InitHiddenKindB       # +4 = 0, BoardMsg_InitHidden(box, 0xB)
+ov00 02200DDC BoardMsg_ReadKeysKindB         # A 0x15, B 0x16; waiting submode 0x13
+ov00 02200E28 BoardMsg_HandleCmdKindB        # 0x15 / 0x16 only (SE 0x8F / 0x90)
+ov00 02200E94 BoardMsg_ShowKindC             # BoardMsg_Open kind 0xC + button 0x34, BoardMsg_SetChoice 0xD; callers ChanceEvt_AreaSlot*
+ov00 022010A8 BoardMsg_InitHidden            # (box, kind): +0x3C = 1, +0x40 = 0, +0 = kind, +0x38 = 0
+ov00 0220124C BoardMsg_StartBlinkMarker      # draws the 1-char string 0x02225D04 (0x51F9) with func_020436BC, +0x40 = 1 (blinked by BoardMsg_Draw), +0x44 = 0; BoardMsg_DrawText calls it at code 7 or 0x48
+ov00 02201288 BoardMsg_AddButton             # (box, x, button kind, id): ButtonList_Add(0x0219CEF0, x>>12 | (+0x34>>12)<<16, kind, 0, id, group 0x12)
+ov00 022012E0 BoardMsg_HighlightButton       # (box, id): Button_SetHighlighted(ButtonList_FindById(0x0219CEF0, id), 1)
+# --- chance / casino event helpers (chance object 0x02228AEC: +0x28 current player, +0x3C card id; the handler table
+#     at 0x0222402C holds 8-byte pointer-to-member entries indexed by card id)
+ov00 021D27C4 ChanceEvt_PlaceExtraChara5     # table entry 91: tail call ChanceEvt_PlaceExtraChara(this, step, +0x28 player, 5)
+ov00 021D27D8 ChanceEvt_PlaceExtraChara6     # table entry 92: tail call ChanceEvt_PlaceExtraChara(this, step, +0x28 player, 6)
+ov00 021D4660 ChanceEvt_PlaceExtraChara      # (this, step, player, id 4-6): character 0x021BB40C + (id-4)*0x2D8; Camera_FollowObject, func_0204F518(chara, player, player square), Player_PlaceOnSquare; timer +0xC4 0x78
+ov00 021D2E98 CasinoEvt_OneTurnEffect        # table entries 104/105/108 (cards 0x68/0x69/0x6C): CasinoEvt_ListFlaggedPlayers, CasinoEvt_ShowMsg lines 0/1, then CasinoEvt_ApplyOneTurnEffect; casinoMsg 162-166/167-171/177-180
+ov00 021D3480 CasinoEvt_ShowMsg              # (this, msg id or 0xC12B = none): BoardMsg_ShowMsgAtBottom with the names of the 1-3 listed players (+0xF0) by card
+ov00 021D3858 CasinoEvt_GetMsgId             # (this, line): card +0x3C found in the 5 ids at 0x0222444C (0x68/0x69/0x6C/0x6F/0x6E) -> u32 0x022243A4[row*8 + count(+0x100)*2 + line]; else 0xC12B
+ov00 021D38AC CasinoEvt_ApplyOneTurnEffect   # per listed player: card 0x68 Board_SetPlayerShopFlags(id, 2), 0x69 (id, 1), 0x6C player +0x1D2 = [0x022281C0+0x24], ctl +0x8D4 = 0
+ov00 021D3968 CasinoEvt_ListFlaggedPlayers   # +0xF0[] = players whose bit is set in byte 0x02228EE8+0xC, from the one after the current player; count at +0x100
+ov00 021D379C CasinoEvt_Card6DSetStatus      # card 0x6D only: Player_SetStatusBits(player, 0x300, 0); caller ov00_func_021D2F58
+ov00 021D3A10 Board_ChangeOwnerShopValues    # (owner id, n, percent flag): every shop of that owner: Square_ChangeValuePercent(n) or Square_AddValueWithFx(n); caller ChanceEvt_ChangeOwnShopPrices
+ov00 021D3ABC ChanceEvt_ListNeighbourShops   # (this, square): +0xDC[4] = distinct shop squares from Square_GetNeighbor dirs 0-3 (-1 = none); returns 1 if any; caller ChanceEvt_AreaPriceChange
+ov00 021D3B88 ChanceEvt_ChangeNextListedShop # (this, percent): first +0xDC entry != -1 -> Square_ChangeValuePercent, entry = -1; returns the square
+ov00 021D3BEC Square_ChangeValuePercent      # (square, percent): shops only (type 0xB, or 0xC kind 7): Square_AddValueWithFx(value*percent/100); returns 1 for a shop
+ov00 021D3C68 Square_AddValueWithFx          # (square, delta): Square_AddValue, BoardFx_ShopPriceUpDown(square, delta > 0)
+ov00 021D3C94 District_ChangeShopValuesPercent  # (district, percent): Square_ChangeValuePercent on each of its +0x1C squares (func_020AF0C4); callers ChanceEvt_AreaSlot*
+ov00 021D3CEC Game_GiveCashToOthers          # (index, n): Player_AddCash(n) to the other on-board players; returns the total; caller ChanceEvt_Pay30GPerPlayer
+ov00 021D3D48 Game_TakeCashFromOthers        # (index, n): Player_SubCash(n) from the other on-board players; returns the total; caller ChanceEvt_Pay100GPerPlayer
+ov00 021D3DA4 Board_SetPlayerShopFlags       # (index, flags): Board_SetFlagsOfOwnedSquares(owner id, 0x3F, flags); Player_SetStatusBits per value (2->1, 3->4, 5->8, 9->0x10, 0x20); 0 when off the board
+ov00 021D3E64 Board_SetAllPlayersShopFlags   # Board_SetPlayerShopFlags(i, flags) for i 0-3; callers ChanceEvt_AllShopFees30, ov00_func_021CF118
+ov00 021D3E8C Board_ChangeShopGrade          # (from grade, to grade, owner or NULL): owned shops with +0x1C == from get the value whose payment base is entry 0x022225B0[to]; callers ChanceEvt_ChangeAllOwnedShops*, CasinoEvt_PaperShopsToStraw
+ov00 021D3F84 Game_SetPlayerStatusBits       # (index, bits): Player_SetStatusBits(Game_GetPlayer(index), 0, bits)
+ov00 021D3FB0 Game_PickOtherOnBoardPlayer    # (index): start from a hardware-divider remainder of board state +0x20, skips index and players off the board (+0x1BE 0xFF); caller ChanceEvt_MovePlayers
+ov00 021D4040 Game_OthersShareSquare         # (index): 1 when every other on-board player is on the same square; caller ChanceEvt_SwapPositions
+ov00 021D40B0 Game_CountOnBoardPlayers       # players 0-3 whose +0x1BE != 0xFF
+ov00 021D40F4 Square_MatchesPickFilter       # (square, filter bit 2..0x10000, player index or -1 = current): 0 for types 0x12/0x14; callers Board_PickDestinationSquare, ChanceEvt_PickShopToBuy, Ai_ChooseDestSquare
+ov00 021D4384 ChanceEvt_SetSquarePickFilter  # per card +0x3C: ov00_func_021CCBBC(+0x108, 1) and ORs filter bits 2/4/8/0x10/0x20/0x40/0x80/0x10000 into +0x108+0x30
+ov00 021D4558 ChanceEvt_CalcShopSellPrice    # (this, square): value +0x14, x2 for cards 0x12/0x16/0x4A, +200 for 0x18, x3 for 0x21; caller ChanceEvt_SellShop
+ov00 021D45A8 ChanceEvt_SellShopToBank       # (this, square, price): Square_ResetToUnowned, Player_AddCash(+0x28 player), func_020417A4, SE 0x59; caller ChanceEvt_SellShop
+ov00 021D45E4 ChanceEvt_IsCard41_4F_62       # 1 for card +0x3C 0x41, 0x4F or 0x62; caller ChanceEvt_BuyVacantShop
+ov00 021D4650 Chance_SetAiThreadFlag         # +0x104 = r1; Ai_ChanceCardThread sets 1
+ov00 021D4658 Chance_GetAiThreadFlag         # +0x104; AiPad_RunTakeOver starts Ai_StartChanceCardThread only when 0
+ov00 021D47F4 ChanceEvt_CalcBuyPrice         # (square, mult): value +0x14 * mult, or value + 200 when mult is -1
+ov00 021D480C ChanceEvt_CanAffordAnyShop     # (player, mult, others flag): Player_CashStockPlusShops75 >= ChanceEvt_CalcBuyPrice for an unowned shop/lot (or one owned by another)
+ov00 021D48B4 ChanceEvt_GetBuyMultiplier     # (card): 0x41 -> 5, 0x4A -> 1, 0x4C -> 2, 0x4F -> -1, 0x62 -> 4, else 0
+ov00 021D4924 ChanceEvt_AnyShopAvailable     # (player, others flag): a shop/lot square that is unowned (flag 0) or owned by another player (flag 1)
+# --- camera helper (0x28 bytes: saved goal, +0x20 camera, +0x24 bit 0 active, +0x26 steps, +0x27 kind); used by the chance code
+ov00 021D4A9C ChanceCam_Construct            # ChanceCam_Init, returns this; caller ov00_func_021CB748
+ov00 021D4AB0 ChanceCam_Destruct             # ChanceCam_RestoreGoal(this, 0); caller ov00_func_021CB7C4
+ov00 021D4AC8 ChanceCam_Init                 # clears 0x28 bytes, +0x20 = board camera 0x02228D88, Camera_GetGoal into this
+ov00 021D4AF8 ChanceCam_RestoreGoal          # (this, flag): flag != 0 -> Camera_SetGoalAll(+0x20, saved goal)
+ov00 021D4B1C ChanceCam_SetPreset            # (this, preset): +0x24 |= 1, +0x26 = 0; unless 0x7F Camera_SetGoal with entry 0x020B9274 + preset*0x14
+ov00 021D4B58 ChanceCam_LookAtSquare         # (this, preset, square index): kind 2, Camera_LookAtSquare
+ov00 021D4B90 ChanceCam_LookAtDistrict       # (this, preset, district): kind 3, Camera_LookAtDistrict
+ov00 021D4BC8 ChanceCam_FollowObject         # (this, preset, object): kind 4, Camera_FollowObject
+ov00 021D4C00 ChanceCam_SetPresetOnly        # ChanceCam_SetPreset, kind 5
+ov00 021D4C18 ChanceCam_Stop                 # clears +0x24 bit 0 and the kind, tail func_02059CF8(camera)
+ov00 021D4C3C ChanceCam_Update               # while active: stops when 0x02229C9C+0x60 is set; else func_02059B10 x +0x26, stops when camera +0x80 != 0
+# --- chance card sprites (0x118 bytes; /sys/obj/chance.knce and .knch)
+ov00 021D4CB0 ChanceCardObj_Construct        # ChanceCardObj_Init, returns this; caller ov00_func_021CD1B8
+ov00 021D4CD4 ChanceCardObj_Destruct         # ChanceCardObj_Free, returns this; caller ov00_func_021CD464
+ov00 021D4CE8 ChanceCardObj_Init             # clears 0x118 bytes, +0x10 = Knce_LoadFile("/sys/obj/chance.knce"), 0x1C entries cleared, +0x108 |= 4
+ov00 021D4D70 ChanceCardObj_Free             # ChanceCardObj_FreeSprites, Mem_Free(+0x10)
+ov00 021D4D98 ChanceCardObj_LoadChar         # Knch_LoadFile("/sys/obj/chance.knch"), GX_LoadOBJ to func_0204F2EC space, frees the file; +0x108 |= 1
+ov00 021D5780 ChanceCardObj_FreeSprites      # Mem_Free(+0x20)
+# --- fly to a player (object 0x02228CC0; Board_ConfirmFlyToPlayer sets its state)
+ov00 021D57A4 FlyToPlayer_Init               # bx lr; called for 0x02228CC0 by ov00_func_021D80BC (SceneBoard_Init)
+ov00 021D57A8 FlyToPlayer_Free               # bx lr; called for 0x02228CC0 by ov00_func_021D89A8 (SceneBoard_Exit)
+ov00 021D57AC FlyToPlayer_Begin              # (obj, player): clears, sub-screen case 0xC (ov00_func_021E0054), MisePanel_Close, KyoubaiNameplatePanel_Open, Board_ConfirmFlyToPlayer(obj, 1); caller Square_ShowLandingEvent
+ov00 021D5894 FlyToPlayer_ReadKeys           # state 1: FlyToPlayer_ReadPickKeys; state 2: BoardMsg_ReadKeysKind3
+ov00 021D58D8 FlyToPlayer_Update             # state 1: FlyToPlayer_UpdatePick; 2: BoardMsg_HandleCmdKind3 -> Board_ConfirmFlyToPlayer 3 or 1; 4: FlyToPlayer_Finish; caller ov00_func_021E3634
+ov00 021D5964 FlyToPlayer_Draw               # state 1: KyoubaiNameplatePanel_Draw(0x0222CBB8); sub-screen case of ov00_func_021DF910
+ov00 021D5A90 FlyToPlayer_ReadPickKeys       # tail call KyoubaiNameplatePanel_ReadKeys(0x0222CBB8, cmd, -1)
+ov00 021D5AA8 FlyToPlayer_UpdatePick         # KyoubaiNameplatePanel_Update -> FlyToPlayer_SelectTarget, SE, Board_ConfirmFlyToPlayer
+ov00 021D5B08 FlyToPlayer_SelectTarget       # (obj, player): +8 player (+0xC4/+0xC8 0xE66, previous 0x666), +0xC square, ov00_func_022086BC(0x0222CDFC), Square_GetAngleBetween; BoardMsg_ShowMsg G 0x20A4 (0x20A2 for a mark square, 0x20A3 for type 9)
+ov00 021D5BD8 FlyToPlayer_StartFx            # player +0xC8 = 0x666; FlyToPlayerFx_Create(obj, Player_GetSquare(+4))
+ov00 021D5C08 FlyToPlayer_Finish             # unless +0x10: player +0x1C0 = 0xFF, Player_SetStatusBits(0, 0x4000), Board_ConfirmFlyToPlayer(obj, 4)
+ov00 021D5C4C FlyToPlayerFx_Create           # Mem_AllocRounded(0xF0), FlyToPlayerFx_Init, func_02042D18(0x0219F900, obj)
+ov00 021D5C88 FlyToPlayerFx_Init             # vtable 0x022244E0; ModelVram_LoadEffModel, ModelAnim_LoadEffEntry
+ov00 021D5DD0 FlyToPlayerFx_Destruct         # vtable 0x022244E0 [0]: ModelAnim_Free, ModelVram_ReleaseModel
+ov00 021D5E10 FlyToPlayerFx_Delete           # vtable [1]: as [0] + Mem_FreeThunk
+ov00 021D5E58 FlyToPlayerFx_Update           # vtable [2]: Chara_SetMotion, Util_AngleStepToward, SE, Player_SetSquare
+ov00 021D63DC FlyToPlayerFx_Draw             # vtable [3]: NNS_G3dDraw
+ov00 021D2F58 CasinoEvt_Cards6A6B6D          # table entries 106/107/109 (cards 0x6A/0x6B/0x6D): CasinoEvt_ListFlaggedPlayers, CasinoEvt_Card6DSetStatus, ov00_func_021D37C0, CasinoEvt_IncomeAndFeeShare
+ov00 021D3220 CasinoEvt_MovePlayersAway      # table entry 111 (card 0x6F, casinoMsg 190-193 by count): CasinoEvt_ListFlaggedPlayers, Player_PlaceOnSquare per listed player, CasinoEvt_ShowMsg
+ov00 021D7A70 Board_SetFlagsOfOwnedSquares   # (owner id, mask, flags): Square_SetFlags on every square whose owner byte +0x1D matches; returns 1 if one has a flag set
+# --- board state (0x02228CD8): turn order list at +8 (+0x14 next player), +0x250 set when the list wrapped
+ov00 021D6488 Game_Init                      # clears 0x26C bytes; +0x224[player +0x18C] = the 4 players; builds the list at +8 (func_0205BDC8); caller SceneBoard_Init
+ov00 021D65E8 Game_InitFromSuspendData       # SceneBoard_Init calls it after Game_Init when [0x021BA624 +0x104] is non-zero, passing that +0xBB0; rebuilds the list at +8 from saved bytes, +0x224/+0x240
+ov00 021D682C Game_StartNextTurn             # clears +0x18..+0x67, +0x1C = 0x7F, current +0x38 = +0x14, +0x60 = its total assets; after a wrap: +0x68 += 1, PlayerRecord_AddAssetSample for all; Game_AdvanceTurnOrder
+ov00 021D68F8 Game_AdvanceTurnOrder          # +0x14 = next list object after +0x14; at the end the first one and +0x250 = 1
+ov00 021D6934 Game_InsertIntoTurnOrder       # (game, before, player): func_0205BE6C on the list +8; fixes +0x14 / +0x250 around the insert point
+ov00 021D698C Game_RemoveFromTurnOrder       # (game, player): Game_AdvanceTurnOrder if it is +0x14, func_0205BED0 unlink
+ov00 021D69C4 Game_GetPlayerByOrder          # (game, i) -> +0x240[i]: Game_InitFromSuspendData fills it from the player +0x18C index onwards and sets player +0x18E = i
+# --- main / sub BG setup (objects 0x02228F44 / 0x02228F4C with 2-entry tables 0x02224538 / 0x02224528; +4 load flags)
+ov00 021D6C34 MainBg_Init                    # +4 = 0; SceneBoard_Init passes 0x02228F44
+ov00 021D6C40 MainBg_Exit                    # bx lr; caller SceneBoard_Exit
+ov00 021D6C44 MainBg_SetRegisters            # DISPCNT 0x04000000 bits 0x1F00 on, BG0-3 CNT (priorities, screen/char bases)
+ov00 021D6CE8 MainBg_Setup                   # table 0x02224538 [0]: MainBg_SetRegisters; once: GX_LoadBG1Char (0x02228F6C +8/+0xC), WinFrame_LoadTiles(0x0222BFC8); once MainBg_LoadPalettes
+ov00 021D6D48 MainBg_LoadPalettes            # (obj, flag): +4 |= 2, GX_LoadBGPltt, GX_LoadOBJPltt (0x1C0 bytes when flag), ov00_func_021D9740(1)
+ov00 021D6D9C MainBg_LoadScreens             # table 0x02224538 [1]: DC_FlushRange, GX_LoadBG1Scr/BG2Scr/BG3Scr
+ov00 021D6E5C SubBg_Exit                     # bx lr; caller SceneBoard_Exit
+ov00 021D6E60 SubBg_Init                     # +4 = 0; SceneBoard_Init passes 0x02228F4C
+ov00 021D6E6C SubBg_SetRegisters             # DISPCNT 0x04001000 bits 0x1F00 on, sub BG0-3 CNT
+ov00 021D6F1C SubBg_Setup                    # table 0x02224528 [0]: SubBg_SetRegisters, GXS_LoadBG0Char, GXS_LoadBGPltt, GXS_LoadOBJPltt, ov00_func_021D9740
+ov00 021D6F98 SubBg_LoadScreens              # table 0x02224528 [1]: DC_FlushRange, GXS_LoadBG0Scr/BG1Scr/BG2Scr
+# --- board sprite resources (0x02228F6C): knce +0x4C v64_sol_m, +0x50 v64_sol_s, +0x54 base_cha_icon, +0x58 v64_icon,
+#     +0x5C /tuto/trans_tut_sol, +0x60 trans_mise_normal, +0x64 trans_mise_icon, +0x70 trans_winner; tags 'CURM'/'CURS'/'FACE'/'ICON'/'TSOL'/'LSHP'
+ov00 021D88F0 BoardRes_LoadObjChars          # (flags): 1 -> v64_sol_m + v64_icon .knch to main OBJ VRAM (+0xB8/+0xBC), 2 -> v64_sol_s .knch to sub (+0xC0); Knch_LoadToObjVram
+ov00 021D8DF0 BoardRes_GetKnceByTag          # (tag) -> knce +0x4C..+0x60; 0x54534F4C loads /tuto/trans_tut_sol.knce into +0x5C on first use
+ov00 021D8ECC BoardRes_GetObjVramByTag       # (engine, tag): engine 1 'CURM' +0xB8 / 'ICON' +0xBC, else 'CURS' +0xC0
+ov00 021D8F24 BoardRes_AllocFaceSprite       # (engine): BoardRes_AllocSprite(engine, +0x54 base_cha_icon.knce)
+ov00 021D8F3C BoardRes_AllocSprite           # (engine, knce): SpritePool_Alloc(1), Sprite_InitFromKnce, +0x2C = func_0204F2EC(engine, Sprite_GetMaxCellObjBytes)
+ov00 021D8F80 BoardRes_SetFaceCell           # (sprite, n): Sprite_SetCell(n), palette byte +0x12 = n + 7; callers pass player +0x18E
+ov00 021D944C BoardRes_LoadMiseIcon          # (engine): +0x64 = Knce_LoadFile("/sys/obj/trans_mise_icon.knce"), +0x68 max cell bytes, +0x6C engine
+ov00 021D9484 BoardRes_FreeMiseIcon          # Mem_Free(+0x64)
+ov00 021D94B0 BoardRes_AllocMiseIconSprite   # sprite from +0x64 on engine +0x6C
+ov00 021D94F4 BoardRes_AllocMiseNormalSprite # (engine): sprite from +0x60 (trans_mise_normal.knce)
+ov00 021D953C BoardRes_SetSquareIconCell     # (sprite, square): cell grade (+0x1C) - 1, or lot kind (+2) + 7 for type 0xC kind != 7
+ov00 021D9570 BoardRes_SetLotKindCell        # (sprite, kind): Sprite_SetCell(kind + 7), or 2 when kind > 6; callers Build_PickShopType, Square_AskBuyShop
+ov00 021D959C BoardRes_LoadWinnerKnce        # +0x70 = Knce_LoadFile("/sys/obj/trans_winner.knce")
+ov00 021D95BC BoardRes_FreeWinnerKnce        # Mem_Free(+0x70)
+ov00 021D95E8 BoardRes_AllocWinnerSprite     # (engine, cell): sprite from +0x70, Sprite_SetCell(cell)
+# --- board cursor object 0x02229030 (+0 active, +4/+8 position, +0x14 screen); sprite 0x02228FE0 from 'CURM'/'CURS' knce
+ov00 021DA188 BoardCursor_Init               # clears +0, +0x14, +0x18; SceneBoard_Init passes 0x02229030
+ov00 021DA19C BoardCursor_Update             # if +0 set: twice ov00_func_021DA2E0 towards +0xC/+0x10, then ov00_func_021DA34C into +4/+8; caller SceneBoard_Update
+ov00 021DA1E4 BoardCursor_Draw               # if +0 set: screen from y +8 (>= 0xD9000 -> sub, -0xF2000), ov00_func_021DA368 switches sprite 0x02228FE0 to knce +0x4C/+0x50, func_02030724; caller ov00_func_021DF910
+# --- move-anywhere phase object 0x0222BD6C (Board_AskMoveAnywhere, Board_PickDestinationSquare)
+ov00 021FAC8C MoveAnywhere_Init              # called from the init list ov00_func_021D80BC with 0x0222BD6C
+ov00 021FAC90 MoveAnywhere_Free              # bx lr; called from the free list ov00_func_021D89A8
+ov00 021FAC94 MoveAnywhere_Begin             # clears the object, ov00_func_021E0054, MisePanel_Close, Board_AskMoveAnywhere; caller Square_ShowLandingEvent
+ov00 021FACEC MoveAnywhere_ReadKeys          # BoardMsg_ReadKeysKind3, else MoveAnywhere_ReadPickKeys
+ov00 021FAD84 MoveAnywhere_Update            # BoardMsg_HandleCmdKind3, Board_AskMoveAnywhere, Board_PickDestinationSquare, MoveAnywhere_Finish; caller ov00_func_021E3634
+ov00 021FB004 MoveAnywhere_ReadPickKeys      # ov00_func_021D7F40 / ov00_func_021D7954 square-pick key helpers
+ov00 021FB1A4 MoveAnywhere_SetSmapSquare     # +0xC = square, tail-calls ov00_func_022086BC on 0x0222CDFC; callers Board_AskMoveAnywhere, Board_PickDestinationSquare
+ov00 021FB1BC MoveAnywhere_StartFx           # MoveAnywhereFx_Create(obj, player +8); caller Board_AskMoveAnywhere
+ov00 021FB1CC MoveAnywhere_Finish            # unless +0x10: player +0x1C0 = 0xFF, Player_SetStatusBits(player, 0, 0x2000), Board_AskMoveAnywhere(obj, 5)
+ov00 021FB210 MoveAnywhereFx_Create          # Mem_AllocRounded(0xDC), MoveAnywhereFx_Init, func_02042D18 adds the task
+ov00 021FB24C MoveAnywhereFx_Init            # vtable 0x02225AB0; ModelVram_LoadEffModel, ModelAnim_LoadEffEntry, Camera_GetGoal
+ov00 021FB3E4 MoveAnywhereFx_Destruct        # vtable 0x02225AB0 [0]: ModelAnim_Free, ModelVram_ReleaseModel
+ov00 021FB424 MoveAnywhereFx_Delete          # vtable 0x02225AB0 [1]: as Destruct, then Mem_FreeThunk
+ov00 021FB46C MoveAnywhereFx_Update          # vtable 0x02225AB0 [2]: Chara_TurnAndMoveTo, Snd_PlaySe, Player_PlaceOnSquare, Camera_SetGoalAll
+ov00 021FBA38 MoveAnywhereFx_Draw            # vtable 0x02225AB0 [3]: NNS_G3dDraw
+# --- buy-unowned-shop phase object 0x0222BD84 (Board_OfferBuyUnownedShop, Board_PickUnownedShopToBuy)
+ov00 021FBAAC BuyUnowned_Init                # init list ov00_func_021D80BC, 0x0222BD84
+ov00 021FBAB8 BuyUnowned_Free                # free list ov00_func_021D89A8
+ov00 021FBABC BuyUnowned_Begin               # Player_GetCashAndStock, ov00_func_021E0054, Board_OfferBuyUnownedShop; caller Square_ShowLandingEvent
+ov00 021FBBF8 BuyUnowned_Update              # BoardMsg_HandleCmdKind3, Board_OfferBuyUnownedShop, Board_PickUnownedShopToBuy; caller ov00_func_021E3634
+ov00 021FBD34 BuyUnowned_Draw                # MisePanel_Draw, WinMoneyPanel_Draw; caller ov00_func_021DF910
+# --- build phase object 0x0222BDB4 (Build_PickVacantLot, Build_PickShopType)
+ov00 021FC26C BuildPhase_Init                # init list ov00_func_021D80BC, 0x0222BDB4
+ov00 021FC278 BuildPhase_Free                # free list ov00_func_021D89A8
+ov00 021FC27C BuildPhase_Begin               # BoardRes_LoadMiseIcon, BoardRes_AllocMiseIconSprite, Camera_FollowObject, WinMoneyPanel_Open; caller Turn_ShowStartMessage
+ov00 021FC360 BuildPhase_ReadKeys            # caller ov00_func_021DD8BC (key dispatcher)
+ov00 021FC424 BuildPhase_Update              # Build_PickVacantLot, Build_PickShopType, BoardMsg_HandleCmdKind3; caller ov00_func_021DE094
+ov00 021FC528 BuildPhase_Draw                # MisePanel_Draw, WinMoneyPanel_SetValues, WinMoneyPanel_Draw; caller ov00_func_021DF910
+# --- computer-takeover menu object 0x0222BE24 (Menu_AskComputerTakeover)
+ov00 021FCEC0 TakeoverMenu_Init              # init list ov00_func_021D80BC, 0x0222BE24
+ov00 021FCECC TakeoverMenu_Free              # free list ov00_func_021D89A8
+ov00 021FCED0 TakeoverMenu_Begin             # ov00_func_021E0054, TextSprite_InitString/SetString, Menu_AskComputerTakeover; caller Turn_ShowStartMessage
+ov00 021FCF70 TakeoverMenu_ReadKeys          # BoardMsg_ReadKeysKind3, Game_SetPlayerSubmode; caller ov00_func_021DD8BC
+ov00 021FCFE0 TakeoverMenu_Update            # Menu_AskComputerTakeover, BoardMsg_HandleCmdKind3, ReliefFx_Create; caller ov00_func_021DE094
+ov00 021FD0CC TakeoverMenu_Draw              # func_02030724; caller ov00_func_021DF910
+# --- invest helpers (object passed by Invest_Begin / Invest_AskInvest / Invest_PickShop; +0x20 player, +0x28 square, +0x98 unit)
+ov00 021FA4E0 Invest_ReadAmountKeys          # NumInput_ReadKeys(0x0222C078); if no cmd and pad +0x14C+2 bit 0x400 -> cmd 0x27; no reference found
+ov00 021FA51C Invest_HandleAmountCmd         # NumInput_HandleCmd, NumInput_SetValue, ButtonList_FindById/Button_Press, Invest_PreviewSquareValue, MisePanel_SetSquare, Invest_AskInvest; caller Invest_Update
+ov00 021FA63C Invest_CopySquareState         # copies the 0x28-byte square to +4 and +0x30, district (+3) word +0x22 to +0 and +0x2C; caller Invest_AskInvest
+ov00 021FA694 Invest_PreviewSquareValue      # (obj, copy, n): Square_AddValueInto(copy +4, n * +0x98, copy +0x30), district value -> copy +0x2C; callers Invest_AskInvest, Invest_HandleAmountCmd
+ov00 021FA804 Invest_ApplyAmount             # (obj, n): Square_AddValue(+0x28, n * +0x98), Player_SubCash(+0x20, n), updates other players +0x210 from the district
+ov00 021FA8DC Invest_UpdateApply             # Camera_LookAtSquare, Invest_ApplyAmount, BoardFx_ShopPriceUpDown, NotEnoughMoney_Begin/Update; caller Invest_Update
+ov00 021FAA3C Invest_EnableVCountIrq         # saves OS_GetIrqFunction(4) to +0xA4, installs Invest_VCountIrqHandler, OS_EnableIrqMask(4), DISPSTAT 0x04000004 |= 0x20; caller Invest_Begin
+ov00 021FAA9C Invest_DisableVCountIrq        # DISPSTAT &= ~0x20, OS_DisableIrqMask(4), restores +0xA4, resets BG2CNT 0x0400000E; caller Invest_AskInvest
+ov00 021FAAF0 Invest_VCountIrqHandler        # installed by Invest_EnableVCountIrq; rewrites BGxCNT at VCOUNT 0x70 via func_02002F88
+ov00 021FAB44 Invest_SelectSquare            # Square_GetInvestRoom, TextSprite_SetValue, ov00_func_02208800 / ov00_func_022086BC on 0x0222CDFC; callers Invest_AskInvest, Invest_PickShop
+ov00 021FABCC Invest_CountInvestableShops    # squares owned by player +0x160 of type 0xB, or type 0xC with kind 7: count -> +0x9C, Square_GetInvestRoom total -> +0xA0; caller Invest_Begin
+# --- more buy-unowned / build helpers
+ov00 021FBB30 BuyUnowned_ReadKeys            # switch on +0x14 (pad of player +0x1C): A -> cmd 0x17 else Game_SetPlayerSubmode 5; BoardMsg_ReadKeysKind3; BuyUnowned_ReadPickKeys; ov00_func_021F8238; no reference found
+ov00 021FBFD8 BuyUnowned_ReadPickKeys        # ov00_func_021D7F40 / ov00_func_021D7954 square-pick key helpers; called from BuyUnowned_ReadKeys
+ov00 021FC1E8 BuyUnowned_SetSmapSquare       # +0x20 = square, tail-calls ov00_func_022086BC on 0x0222CDFC; callers Board_OfferBuyUnownedShop, Board_PickUnownedShopToBuy
+ov00 021FC8DC BuildPhase_ReadPickKeys        # ov00_func_021E1B54, ov00_func_021D7F40 / ov00_func_021D7954; no reference found
+ov00 021FCAC8 BuildPhase_SetSmapSquare       # +0x18 = square, tail-calls ov00_func_022086BC on 0x0222CDFC; callers Build_PickShopType, Build_PickVacantLot
+ov00 021FCAE0 BuildPhase_ReadShopTypeKeys    # EtcFreeWinPanel_ReadKeys(0x0222C5CC); pad bit 0x800 -> 0x2D, A -> 0x15, B -> 0x16, else Game_SetPlayerSubmode(.., 0x12, player, -1); no reference found
+ov00 021FCB60 BuildPhase_HandleShopTypeCmd   # 0x0222C5CC panel cmd helpers, ov00_func_021D9908, ButtonList_FindById/Button_Press, Snd_PlaySe, Build_PickShopType; caller BuildPhase_Update
+ov00 021FCCCC BuildPhase_ApplyBuild          # Player_AddCash, Player_SubCash, Square_BuildOnLot, MisePanel_SetSquare; caller BuildPhase_Update
+# --- relief model effect (vtable 0x02225B44, /sys/relief_%d%c.nsbmd)
+ov00 021FD208 ReliefFx_Create                # Mem_AllocRounded, ReliefFx_Init, func_02042D18 adds the task; callers Turn_ShowStartMessage, TakeoverMenu_Update
+ov00 021FD288 ReliefFx_FormatPath            # sprintf of the relief_%d%c.nsbmd path; callers ReliefFx_Init, ReliefFx_Reload
+ov00 021FD2AC ReliefFx_Init                  # vtable 0x02225B44; ReliefFx_FormatPath, ModelVram_LoadModelFile, ModelAnim_LoadFile
+ov00 021FD430 ReliefFx_Destruct              # vtable 0x02225B44 [0]
+ov00 021FD498 ReliefFx_Delete                # vtable 0x02225B44 [1]
+ov00 021FD508 ReliefFx_Reload                # ModelVram_ReleaseModel, ReliefFx_FormatPath, ModelVram_LoadModelFile; caller ReliefFx_Update
+ov00 021FD574 ReliefFx_Update                # vtable 0x02225B44 [2]
+ov00 021FD69C ReliefFx_Draw                  # vtable 0x02225B44 [3]
+# --- options object 0x0222BE54 (Options_ShowSetOrCancelled; /sys/bg/haya_win.isc at +0x88)
+ov00 021FD918 Options_Init                   # init list ov00_func_021D80BC, 0x0222BE54
+ov00 021FD924 Options_Free                   # free list ov00_func_021D89A8; tail-calls Options_FreeFile
+ov00 021FD930 Options_FreeFile               # Mem_Free(+0x88), +0x88 = 0; callers Options_ShowSetOrCancelled, Options_Free
+ov00 021FD954 Options_Begin                  # File_LoadToHeap haya_win.isc -> +0x88, TextSprite_InitString/SetString, Options_ShowSetOrCancelled; caller Turn_ShowStartMessage
+ov00 021FDACC Options_ReadKeys               # Options_ReadMenuKeys, Game_SetPlayerSubmode; caller ov00_func_021DD8BC
+ov00 021FDB28 Options_Update                 # ov00_func_021E1B54, Options_ShowSetOrCancelled, Options_HandleCmd; caller ov00_func_021DE094
+ov00 021FDBB4 Options_Draw                   # Options_DrawWindow; caller ov00_func_021DF910
+ov00 021FDD2C Options_ReadMenuKeys           # pad of player +0x18: left 0xA / right 0xB (bounded by +0x30, +0x34), up 8, down 9, A 0x15, B 0x16, else Game_SetPlayerSubmode 1; caller Options_ReadKeys
+ov00 021FDDDC Options_HandleCmd              # Snd_PlaySe, Options_HighlightButton, Options_ApplySettings, Options_ShowSetOrCancelled, MenuPal_StartAnim/StopAnim/SetColour
+ov00 021FE018 Options_ApplySettings          # +0x1C/+0x20 -> 0x021BA624 +0x138/+0x13C and save bytes 0x021BB624 +0x868/+0x869; +0x24 clears/sets bit 0x8000 of +0x1D8
+ov00 021FE068 Options_DrawWindow             # BgMap_CopyRect, func_02030724; caller Options_Draw
+ov00 021FE104 Options_BuildButtons           # ButtonList_Reset, ButtonList_Add, Options_HighlightButton, MenuPal_SetColour; caller Options_ShowSetOrCancelled
+ov00 021FE3F8 Options_HighlightButton        # ButtonList_FindById, Button_SetHighlighted, ov00_func_021DA29C
+# --- phase object 0x0222BEE0 that sets board mode 0x14 (role not identified; named by mode)
+ov00 021FE46C Mode14Obj_Init                 # pointer from 0x02223A88 table; Mode14Obj_Clear
+ov00 021FE480 Mode14Obj_Clear                # MIi_CpuClear32 of the object; callers Mode14Obj_Init, Mode14Obj_Begin
+ov00 021FE4E0 Mode14Obj_Begin                # TextBox_Init, ov00_func_021FEDAC, Mode14Obj_PrintTalkMsg, Game_SetMode(0x14); callers Turn_ShowStartMessage, ov00_func_021E5F00
+ov00 021FE74C Mode14Obj_ReadKeys             # Game_SetPlayerSubmode, ov00_func_02207210 / ov00_func_022070C0; callers ov00_func_021DD8BC, ov00_func_021E5E08
+ov00 021FE83C Mode14Obj_Update               # Chara_SetMotion, Mode14Obj_PrintTalkMsg; callers ov00_func_021DE094, ov00_func_021E5F00
+ov00 021FEA18 Mode14Obj_Draw                 # Gfx_LookAt, NNS_G3dDraw; caller ov00_func_021DF910
+ov00 021FEEAC Mode14Obj_PrintTalkMsg         # TextBox_PrintTalkMsg, ModelVram_LoadModelEntry, Chara_SetMotion; callers Mode14Obj_Begin, Mode14Obj_Update
+# --- money panel 0x0222BFD4 (/sys/bg/win_money.isc at +0xA0)
+ov00 022012FC WinMoneyPanel_Init             # func_0204F324, clears +0x14..+0x9F, +0xA0 = File_LoadToHeap("/sys/bg/win_money.isc"); init list ov00_func_021D80BC
+ov00 0220133C WinMoneyPanel_Free             # Mem_Free(+0xA0); callers ov00_func_021D89A8, Trade_ExchangeShops
+ov00 02201360 WinMoneyPanel_Open             # WinMoneyPanel_CreateSprites, WinMoneyPanel_Refresh; callers Board_OfferBuyUnownedShop, Invest_Begin, Trade_*, BuildPhase_Begin
+ov00 022013A0 WinMoneyPanel_SetValues        # TextSprite_SetValue; callers BuildPhase_Draw and other phase draws
+ov00 02201448 WinMoneyPanel_Draw             # BgMap_CopyRectWithPalette from the isc, func_02030724; many phase draw callers
+ov00 02201610 WinMoneyPanel_Close            # func_0204F378(panel); callers Bank_AskSellShop, Invest_AskInvest, Square_AskBuyShop, Trade_*
+ov00 02201628 WinMoneyPanel_CreateSprites    # TextSprite_InitString/InitValue, BoardRes_AllocFaceSprite, BoardRes_GetKnceByTag, BoardRes_GetObjVramByTag
+ov00 02201830 WinMoneyPanel_Refresh          # TextSprite_SetString, BoardRes_SetFaceCell, WinMoneyPanel_SetValues
+# --- number entry widget 0x0222C078 (+0x24 digit count, +0x28 value, +0x2C digits, +0x4C max, +0x50 min, +0x54 limit)
+ov00 02201BFC NumInput_Init                  # init list ov00_func_021D80BC, 0x0222C078
+ov00 02201C08 NumInput_Free                  # bx lr; free list ov00_func_021D89A8
+ov00 02201C0C NumInput_Open                  # clears, SpritePool_Alloc + Sprite_InitFromKnce (BoardRes_GetKnceByTag), Sprite_StartAnim, NumInput_SetArrowCells; callers Auction_PutShopUp, Bank_NoMoneyForStock, Invest_AskInvest, Trade_*
+ov00 02201E14 NumInput_ReadKeys              # func_02032ACC / func_02032A80, Game_SetPlayerSubmode; callers include Invest_ReadAmountKeys
+ov00 02201F1C NumInput_HandleCmd             # cmds 0xA/0xB/2/3/0x15/0x16; digit change -> NumInput_GetValue into +0x28; clamps +0x28 into +0x50..+0x4C with NumInput_SetValue; NumInput_PlaySe(0x93)
+ov00 022020B4 NumInput_Draw                  # Sprite_AdvanceAnim, func_02030724, ov00_func_021D9F64 / ov00_func_021DA050
+ov00 02202258 NumInput_Close                 # tail-calls func_0204F378
+ov00 02202264 NumInput_SetValue              # +0x28 = min(value, +0x54), tail-calls NumInput_SplitDigits
+ov00 02202280 NumInput_SetMin                # +0x50 = value clamped to 0..+0x4C; NumInput_HandleCmd raises +0x28 below +0x50 to it; caller Auction_PutShopUp
+ov00 0220229C NumInput_SetMax                # +0x4C = value clamped to 0..+0x54; NumInput_HandleCmd lowers +0x28 above +0x4C to it
+ov00 022022B8 NumInput_SetArrowCells         # +0x5C/+0x60 state, Sprite_SetCell on +0x6C (cell 0x1C for state 1)
+ov00 02202308 NumInput_GetValue              # sum of +0x24 digits at +0x2C times powers of 10
+ov00 02202350 NumInput_SplitDigits           # divider 0x04000280: value -> +0x24 decimal digits at +0x2C
+ov00 022023D8 NumInput_PlaySe                # Snd_PlaySe(id) unless +0x68
+# --- shop info panel 0x0222C160 (/sys/bg/mise.isc, mise_owner, mise_mass, mise_area_moji, shop_free); +0x1C square, +0x24 viewing player
+ov00 022023F4 EtcItadakiPanel_Init           # func_0204F324, clears +0x74; init list ov00_func_021D80BC with 0x0222C0E8 (EtcItadakiPanel_Open object)
+ov00 02202414 EtcItadakiPanel_FreeFile       # Mem_Free(+0x74); callers EtcItadakiPanel_Close, ov00_func_021D89A8
+ov00 02202644 EtcItadakiPanel_Draw           # BgMap_CopyRectWithPalette, ov00_func_021DA3B0, func_02030724; ov00_func_021DBF2C tail-calls it with 0x0222C0E8; caller ov00_func_021DF910
+ov00 022028D8 MisePanel_Init                 # File_LoadToHeap mise.isc, mise_owner.isc, mise_mass.isc, mise_area_moji.isc, shop_free.isc; callers ov00_func_021D80BC, Invest_Begin
+ov00 02202960 MisePanel_FreeFiles            # Mem_Free of the loaded isc files; callers ov00_func_021D89A8, Invest_AskInvest
+ov00 022029E4 MisePanel_SetViewer            # +0x24 = player, tail-calls MisePanel_CheckCanAfford5x; callers Turn_ShowStartMessage, ov00_func_021E2DCC
+ov00 022029F4 MisePanel_SetSquare            # (panel, square, force): +0x1C = square, +0x20 = its district (+3), +0x14 = 0x14, MisePanel_BuildSprites, MisePanel_Refresh; NULL clears
+ov00 02202A68 MisePanel_Draw                 # BgMap_CopyRect(WithPalette), Sprite_AdvanceAnim, func_02030724, ov00_func_022052A8; many phase draw callers
+ov00 02203094 MisePanel_Close                # func_0204F378(panel), MiseAreaKabuPanel_Close; callers Board_AskMoveAnywhere, Invest_*, Square_* and others
+ov00 022030BC MisePanel_BuildSprites         # TextSprite_InitString, BoardRes_AllocMiseNormalSprite, BoardRes_GetKnceByTag, Sprite_InitFromKnce; callers MisePanel_SetSquare, MisePanel_Draw
+ov00 02203400 MisePanel_UpdateTexts          # TextSprite_SetString/SetValue, BoardRes_SetSquareIconCell, Square_GetInvestRoom, Square_GetOwner, BoardRes_SetFaceCell, SquareType_GetLabel
+ov00 022037E0 MisePanel_CheckCanAfford5x     # +0x90 = 1 when viewer +0x24 is not the owner (+0x1D) and 5 * value (+0x14) <= cash +0x190 + +0x198 - Square_CalcPayment; sprite +0x8C palette = viewer +0x188
+ov00 02203854 MisePanel_Refresh              # MisePanel_UpdateTexts, MisePanel_CheckCanAfford5x; callers Build_PickShopType, Square_AskBuyShop
+# --- other panels
+ov00 0220386C EtcHaitouPanel_Init            # func_0204F324, clears +0x104; init list ov00_func_021D80BC with 0x0222C304 (EtcHaitouPanel_Open object)
+ov00 0220388C EtcHaitouPanel_FreeFile        # Mem_Free(+0x104); callers EtcHaitouPanel_Close, ov00_func_021D89A8
+ov00 022039B8 EtcHaitouPanel_Draw            # BgMap_CopyRect, func_02030724; ov00_func_021DC004 tail-calls it with 0x0222C304; caller ov00_func_021DF910
+ov00 02203AB8 EtcLevelPanel_Init             # func_0204F324, clears +0x114..+0x11B; init list ov00_func_021D80BC with 0x0222C40C
+ov00 02203AD8 EtcLevelPanel_FreeFiles        # Mem_Free of +0x114 / +0x118; callers ov00_func_021D89A8, EtcLevelPanel_Close
+ov00 02203B14 EtcLevelPanel_Open             # File_LoadToHeap /sys/bg/etc_level_up.isc and etc_level_info.isc, TextSprite_* ; caller Bank_LevelUpPrize
+ov00 02203DE8 EtcLevelPanel_Draw             # BgMap_CopyRectWithPalette, ov00_func_021DA3B0, func_02030724; caller ov00_func_021DF910
+ov00 02204000 EtcLevelPanel_Close            # func_0204F378, EtcLevelPanel_FreeFiles; caller Bank_OfferStockPurchase
+ov00 02204464 EtcFreeWinPanel_Init           # func_0204F324, clears the file slots; init list ov00_func_021D80BC with 0x0222C5CC
+ov00 02204484 EtcFreeWinPanel_Free           # tail-calls EtcFreeWinPanel_FreeFiles; free list ov00_func_021D89A8
+ov00 02204490 EtcFreeWinPanel_FreeFiles      # Mem_Free of the loaded isc files; callers EtcFreeWinPanel_Free, EtcFreeWinPanel_Close
+ov00 022044E4 EtcFreeWinPanel_Open           # File_LoadToHeap /sys/bg/etc_free_win1.isc, etc_free_win2.isc, etc_free_win3.isc; callers Build_PickShopType, Square_AskBuyShop
+ov00 022045A0 EtcFreeWinPanel_ReadKeys       # func_02032A80 / func_02032ACC; callers BuildPhase_ReadShopTypeKeys, ov00_func_021F8860
+ov00 0220463C EtcFreeWinPanel_HandleCmd      # switch on +0x14: cmd 2/3 -> 1, Snd_PlaySe(0x93), +0x24 = arg; callers BuildPhase_HandleShopTypeCmd, ov00_func_021F88EC
+ov00 0220469C EtcFreeWinPanel_Draw           # switch on +0x14, BG map rect from +0x1C/+0x1E; callers BuildPhase_Draw, ov00_func_021F8494
+ov00 022049AC EtcFreeWinPanel_Close          # func_0204F378, EtcFreeWinPanel_FreeFiles; callers Build_PickShopType, Square_AskBuyShop
+ov00 02204FC4 EtcFreeWinPanel_SetKind        # func_0204F378, +0x14 = kind, ov00_func_022049C4, ov00_func_02204BE0; callers BuildPhase_HandleShopTypeCmd, ov00_func_021F88EC
+ov00 02205054 EtcFreeWinPanel_GetChoice      # ov00_func_022050A0 of +0x28 (minus 1 for kinds 0/1) by kind +0x14
+ov00 022050C0 MiseAreaKabuPanel_Init         # func_0204F324, clears +0xA0; init list ov00_func_021D80BC with 0x0222C7FC (MiseAreaKabuPanel_Open object)
+ov00 022050E0 MiseAreaKabuPanel_FreeFile     # Mem_Free(+0xA0); callers MiseAreaKabuPanel_Close, ov00_func_021D89A8
+ov00 0220520C MiseAreaKabuPanel_UpdateValues # TextSprite_SetValue per player from Game_GetPlayerByOrder; callers ov00_func_021DC208, MisePanel_UpdateTexts
+ov00 022052A8 MiseAreaKabuPanel_Draw         # BgMap_CopyRect, func_02030724; callers ov00_func_021DC208, MisePanel_Draw
+ov00 02205390 EtcKabukaPanel_Init            # func_0204F324, clears the file slots; init list ov00_func_021D80BC with 0x0222C8A0
+ov00 022053C0 EtcKabukaPanel_FreeFiles       # Mem_Free of the loaded isc files; callers ov00_func_021D89A8, EtcKabukaPanel_Close
+ov00 02205414 EtcKabukaPanel_Open            # File_LoadToHeap /sys/bg/etc_kabuka_up.isc, etc_kabuka_down.isc, etc_kabuka_player.isc; TextSprite_InitString/InitValue, sprites; callers ov00_func_021CBEA4, ov00_func_021F7E08
+ov00 022055C4 EtcKabukaPanel_ReadKeys        # Game_SetPlayerSubmode; caller ov00_func_021F7DE4
+ov00 02205610 EtcKabukaPanel_Update          # Camera_LookAtDistrict, EtcKabukaPanel_UpdateTexts, ov00_func_02208800, EtcKabukaPanel_Close; callers ov00_func_021CB9F4, ov00_func_021F7E08
+ov00 02205774 EtcKabukaPanel_Draw            # BgMap_CopyRectWithPalette, ov00_func_021DA3B0, func_02030724; callers ov00_func_021CBDE8, ov00_func_021F74D0
+ov00 02205998 EtcKabukaPanel_Close           # ov00_func_02208800, func_0204F378, EtcKabukaPanel_FreeFiles; caller EtcKabukaPanel_Update
+ov00 022059C8 EtcKabukaPanel_UpdateTexts     # Utf16_Snprintf, TextSprite_SetString/SetValue, Game_GetPlayerByOrder; caller EtcKabukaPanel_Update
+ov00 02205C90 EtcAreaSlotPanel_Init          # func_0204F324, clears the file slots; init list ov00_func_021D80BC with 0x0222CA80
+ov00 02205CB0 EtcAreaSlotPanel_Free          # tail-calls EtcAreaSlotPanel_FreeFiles; free list ov00_func_021D89A8
+ov00 02205CBC EtcAreaSlotPanel_FreeFiles     # Mem_Free of the loaded files; callers EtcAreaSlotPanel_Free, EtcAreaSlotPanel_Close
+ov00 02205D18 EtcAreaSlotPanel_Open          # File_LoadToHeap /sys/bg/sys_slot.icg, etc_areaslot.isc, etc_stopbtn.isc; GX_LoadBG2Char, EtcAreaSlotPanel_SetBlend; caller ov00_func_021CBEA4
+ov00 02205EA8 EtcAreaSlotPanel_ReadKeys      # Game_SetPlayerSubmode; caller ov00_func_021CD090
+ov00 02205F38 EtcAreaSlotPanel_Update        # Snd_StopSeqBySeqNo, Snd_PlaySe, ov00_func_02206154; caller ov00_func_021CD0F8
+ov00 02205FF8 EtcAreaSlotPanel_Draw          # BgMap_CopyRect, func_02030724, ov00_func_021D79D8; caller ov00_func_021CBDE8
+ov00 02206130 EtcAreaSlotPanel_Close         # func_0204F378, EtcAreaSlotPanel_SetBlend, EtcAreaSlotPanel_FreeFiles; caller ov00_func_021CD0F8
+ov00 02206210 EtcAreaSlotPanel_SetBlend      # G2x_SetBlendAlpha_; callers EtcAreaSlotPanel_Open, EtcAreaSlotPanel_Close
+ov00 02206358 KyoubaiNameplatePanel_Init     # func_0204F324, clears the file slot; init list ov00_func_021D80BC with 0x0222CBB8
+ov00 02206378 KyoubaiNameplatePanel_FreeFile # Mem_Free; callers ov00_func_021D89A8, KyoubaiNameplatePanel_Close
+ov00 0220639C KyoubaiNameplatePanel_Open     # File_LoadToHeap /sys/bg/kyoubai_nameplate.isc, Game_GetPlayer, Player_GetCashAndStock, ov00_func_02201894; callers FlyToPlayer_Begin, ov00_func_021CBEA4, ov00_func_021E93D4
+ov00 022065DC KyoubaiNameplatePanel_ReadKeys # Game_SetPlayerSubmode; pointer callers FlyToPlayer_ReadPickKeys, ov00_func_021EA27C
+ov00 02206664 KyoubaiNameplatePanel_Update   # Snd_PlaySe, Player_GetSquare, Camera_LookAtSquare; callers FlyToPlayer_UpdatePick, ov00_func_021CB9F4, ov00_func_021EA294
+ov00 0220678C KyoubaiNameplatePanel_Draw     # Sprite_AdvanceAnim, BgMap_CopyRectStrideWithPalette, ov00_func_02201914/02201A44/02201A74; callers FlyToPlayer_Draw, ov00_func_021CBDE8, ov00_func_021E977C
+ov00 0220699C KyoubaiNameplatePanel_Close    # ov00_func_02201A38, func_0204F378, KyoubaiNameplatePanel_FreeFile; callers Board_ConfirmFlyToPlayer, Trade_SellShopNegotiate, ov00_func_021CB9F4
+ov00 02206A28 MarkPanel_Init                 # init list ov00_func_021D80BC with 0x0222CDCC (object of Board_AskWhichMark)
+ov00 02206A34 MarkPanel_FreeFiles            # Mem_Free of the loaded files; callers ov00_func_021D89A8, MarkPanel_Close
+ov00 02206B90 MarkPanel_ReadKeys             # func_02032A80 / func_02032ACC, Game_SetPlayerSubmode; caller ov00_func_021E5E08
+ov00 02206C38 MarkPanel_Update               # Snd_PlaySe, BoardMsg_Close; caller ov00_func_021E5F00
+ov00 02206CC0 MarkPanel_Draw                 # BgMap_CopyRect / BgMap_CopyRectStride, Sprite_AdvanceAnim, func_02030724; caller ov00_func_021DF910
+ov00 02206D80 MarkPanel_Close                # func_0204F378, MarkPanel_FreeFiles; caller ov00_func_021E5F00
+# --- small board map object 0x0222CDFC (/sys/obj/v64_smap.knce at +0x1274); 0x38-byte square entries, +0x1D bit 0 = redraw
+ov00 02207F48 Smap_Init                      # clears 0x1274 bytes, +0x1274 = Knce_LoadFile("/sys/obj/v64_smap.knce"), Smap_LoadKnch; caller SceneBoard_Init
+ov00 02207F84 Smap_LoadKnch                  # ObjVram_GetNextOffset, Knch_LoadToObjVram (v64_smap.knch), ObjVram_SetNextOffset; callers Smap_Init, ov00_func_022081BC
+ov00 02208240 Smap_Free                      # Mem_Free(+0x1274), clears it; caller SceneBoard_Exit
+ov00 0220826C Smap_Draw                      # BgMap_CopyRect, Sprite_SetCell, func_02030724, Smap_GetPlayerSquareDir; caller ov00_func_021DFB9C
+ov00 022086BC Smap_SetCurrentSquare          # flags the old +0x1244 square entry (+0xC index) for redraw, +0x1244 = square; tail-called by MoveAnywhere/BuyUnowned/BuildPhase_SetSmapSquare
+ov00 022086F4 Smap_AddMarkedSquare           # (smap, square, b): unless present, puts it in a free slot of the 4 at +0x124C (byte b at +0x1250)
+ov00 02208754 Smap_RemoveMarkedSquare        # (smap, square): clears its +0x124C slot and flags its entry for redraw
+ov00 022087AC Smap_ClearMarkedSquares        # clears the 4 slots at +0x124C, flagging each entry for redraw; callers Board_ShowAreaMonopoly, Trade_ExchangeShops
+ov00 02208800 Smap_SetCurrentDistrict        # flags the squares (+0x1C count, list +0x10) of the old +0x1248 district, +0x1248 = district; callers ChanceEvt_AreaSlot*, ChanceEvt_GetAreaStock, Invest_SelectSquare
+ov00 02208860 Smap_GetPlayerSquareDir        # player square +0x1C0 == 0xFF -> 8, else Square_GetDirTo(square, +0x1BE); caller Smap_Draw
+# --- casino graphics object (allocated 0x45C bytes)
+ov00 02208894 CasinoGfx_Create               # Mem_AllocRounded(0x45C) into a global, CasinoGfx_LoadFiles, ov00_func_0220905C(obj, arg, 1); caller ov00_func_021E0084
+ov00 022088E0 CasinoGfx_LoadFiles            # /casino/casi_maku.icl, casi_logo.icl, casi_mark.icl/.icg, v64_casi_maku/logo/logo2/logo3/logo4 .knce/.knch; caller CasinoGfx_Create
+ov00 02208FBC CasinoGfx_Delete               # Mem_Free of the loaded files, Mem_FreeThunk(obj); caller ov00_func_021E0204
+# --- scene object lists (called from SceneBoard_Init / SceneBoard_Exit)
+ov00 021D80BC SceneBoard_InitObjects         # File_LoadToHeap / Knce_LoadFile of shared files, BoardRes_LoadObjChars, then every *_Init (MoveAnywhere, BuyUnowned, BuildPhase, panels ...); caller SceneBoard_Init
+ov00 021D89A8 SceneBoard_FreeObjects         # every *_Free / *_FreeFile(s), Mem_Free, BoardRes_FreeMiseIcon, BoardRes_FreeWinnerKnce; caller SceneBoard_Exit
+ov00 021D864C SceneBoard_LoadObjGfx          # (screens): BoardRes_LoadObjChars(screens), func_0205308C, for bit 1 calls vtable [0] of each loaded object; SceneBoard_Init passes 3
+ov00 021D84E8 SceneBoard_SaveObjGfxFlags      # (screens): bit 1 copies +8 to +0xC of each object (read back by SceneBoard_LoadObjGfx), ov00_func_021FCDD4, ov00_func_021E76E8; SceneBoard_Exit passes 3

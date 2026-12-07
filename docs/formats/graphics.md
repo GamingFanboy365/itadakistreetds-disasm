@@ -86,8 +86,8 @@ used, and the manifest names it:
 
 1. the one value its callers' loads give (`calls …`),
 2. the one value the functions it calls give (`called by …`; the board's
-   `ov00_func_021D6CE8` copies `sys_m_bg.icg` and calls
-   `ov00_func_021D6D48`, which copies `sys_bg.icl`),
+   `MainBg_Setup` copies `sys_m_bg.icg` and calls
+   `MainBg_LoadPalettes`, which copies `sys_bg.icl`),
 3. the one value the other functions of its scene set-up give (`same scene
    set-up as …`: its callers two levels up and what those call),
 4. the one value the functions of its module give that also load files
@@ -281,7 +281,7 @@ candidate for a map that code outside it shows, when that function cannot
 reach the map's copy routine.
 
 Pointers in data are written as hex addresses or as symbols
-(`.word ov00_func_021D6CE8`); both count. `gfxrefs.pointer_users(fn)`
+(`.word MainBg_Setup`); both count. `gfxrefs.pointer_users(fn)`
 lists the functions that load the address of a data block naming fn. A
 function that takes that address can call fn or pass it on, for example to
 register a scene with `Scene_SetNext`. So "module M can run arm9 function

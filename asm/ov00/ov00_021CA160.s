@@ -1728,7 +1728,7 @@ ov00_func_021CB748: @ 0x021CB748
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021CB7BC
-	bl ov00_func_021D4A9C
+	bl ChanceCam_Construct
 .L_021CB7BC:
 	str r0, [r4, #0x7c]
 	pop {r4, pc}
@@ -1740,7 +1740,7 @@ ov00_func_021CB7C4: @ 0x021CB7C4
 	cmp r4, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov00_func_021D4AB0
+	bl ChanceCam_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r4, pc}
@@ -1895,7 +1895,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	movle r0, #0
 	str r0, [r5, #8]
 	ldr r0, [r5, #0x7c]
-	bl ov00_func_021D4C3C
+	bl ChanceCam_Update
 	ldr r0, [r5]
 	cmp r0, #0x19
 	addls pc, pc, r0, lsl #2
@@ -1969,7 +1969,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 .L_021CBAC8:
 	ldr r0, ov00_data_021CBDC4
 	mov r1, r4
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 	sub r1, r0, #1
 	str r0, [r5, #0x10]
 	cmp r1, #1
@@ -1995,11 +1995,11 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 .L_021CBB28:
 	ldr r0, ov00_data_021CBDC8
 	mov r1, r4
-	bl ov00_func_02206664
+	bl KyoubaiNameplatePanel_Update
 	cmp r0, #1
 	bne .L_021CBDB4
 	ldr r0, ov00_data_021CBDC8
-	bl ov00_func_0220699C
+	bl KyoubaiNameplatePanel_Close
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
@@ -2027,7 +2027,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	ldr r2, [sp, #0x18]
 	ldr r0, ov00_data_021CBDCC
 	mov r1, r4
-	bl Invest_Cancelled
+	bl Invest_Update
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
@@ -2050,7 +2050,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 .L_021CBBF0:
 	ldr r0, ov00_data_021CBDD4
 	mov r1, r4
-	bl ov00_func_02205610
+	bl EtcKabukaPanel_Update
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
@@ -2167,7 +2167,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	ldr r0, ov00_data_021CBDE4
 	mov r1, #0x10
 	mov r2, #0
-	bl ov00_func_021D69F0
+	bl Game_SetMode
 	mov r0, #0
 	pop {r3, r4, r5, lr}
 	add sp, sp, #0x10
@@ -2268,18 +2268,18 @@ ov00_func_021CBDE8: @ 0x021CBDE8
 	pop {r3, pc}
 .L_021CBE68:
 	ldr r0, ov00_data_021CBE98
-	bl ov00_func_0220678C
+	bl KyoubaiNameplatePanel_Draw
 	pop {r3, pc}
 .L_021CBE74:
 	ldr r0, [r0, #0x1c]
 	cmp r0, #2
 	popeq {r3, pc}
 	ldr r0, ov00_data_021CBE9C
-	bl ov00_func_02205FF8
+	bl EtcAreaSlotPanel_Draw
 	pop {r3, pc}
 .L_021CBE8C:
 	ldr r0, ov00_data_021CBEA0
-	bl ov00_func_02205774
+	bl EtcKabukaPanel_Draw
 	pop {r3, pc}
 	.global ov00_data_021CBE98
 ov00_data_021CBE98: @ 0x021CBE98
@@ -2384,14 +2384,14 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	ldr r1, [r5, #0xc]
 	ldr r0, ov00_data_021CC1B8
 	mov r2, #0xd
-	bl ov00_func_0220639C
+	bl KyoubaiNameplatePanel_Open
 	pop {r3, r4, r5, pc}
 .L_021CBF94:
 	ldr r1, [r5, #0xc]
 	ldr r0, ov00_data_021CC1BC
 	mov r2, #0xa
 	mov r3, #6
-	bl ov00_func_02205D18
+	bl EtcAreaSlotPanel_Open
 	pop {r3, r4, r5, pc}
 .L_021CBFAC:
 	mov r2, #1
@@ -2462,7 +2462,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	ldr r2, [r5, #0xbc]
 	ldr r0, ov00_data_021CC1C8
 	add r1, r5, #0x94
-	bl ov00_func_02205414
+	bl EtcKabukaPanel_Open
 	pop {r3, r4, r5, pc}
 .L_021CC0A8:
 	ldr r0, [r5, #0xc]
@@ -2490,13 +2490,13 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	ldr r0, [r5, #0x7c]
 	ldr r1, [r5, #0x80]
 	ldr r2, [r5, #0x84]
-	bl ov00_func_021D4B58
+	bl ChanceCam_LookAtSquare
 	pop {r3, r4, r5, pc}
 .L_021CC10C:
 	ldr r0, [r5, #0x7c]
 	ldr r1, [r5, #0x80]
 	ldr r2, [r5, #0x88]
-	bl ov00_func_021D4B90
+	bl ChanceCam_LookAtDistrict
 	pop {r3, r4, r5, pc}
 .L_021CC120:
 	ldr r2, [r5, #0x8c]
@@ -2504,7 +2504,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	cmp r2, #0
 	ldr r1, [r5, #0x80]
 	addne r2, r2, #4
-	bl ov00_func_021D4BC8
+	bl ChanceCam_FollowObject
 	pop {r3, r4, r5, pc}
 .L_021CC13C:
 	ldr r1, ov00_data_021CC1D0
@@ -2517,7 +2517,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 .L_021CC158:
 	mov r0, r2
 	ldr r4, [r5, #0x28]
-	bl ov00_func_021D48B4
+	bl ChanceEvt_GetBuyMultiplier
 	mvn r1, #0
 	cmp r0, r1
 	addeq r3, r1, #0x334
@@ -2748,7 +2748,7 @@ ov00_func_021CC370: @ 0x021CC370
 	ldr r0, [r6, #0x7c]
 	mov r2, r5
 	mov r1, #0x15
-	bl ov00_func_021D4B58
+	bl ChanceCam_LookAtSquare
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021CC3C8
 ov00_data_021CC3C8: @ 0x021CC3C8
@@ -2766,7 +2766,7 @@ ov00_func_021CC3CC: @ 0x021CC3CC
 	ldr r0, [r2, #0x7c]
 	ldr r2, [r2, #0x4c]
 	mov r1, #0x15
-	bl ov00_func_021D4B58
+	bl ChanceCam_LookAtSquare
 	pop {r3, pc}
 
 	arm_func_start ov00_func_021CC3FC
@@ -2805,7 +2805,7 @@ ov00_func_021CC434: @ 0x021CC434
 	bx ip
 	.global ov00_data_021CC440
 ov00_data_021CC440: @ 0x021CC440
-	.word ov00_func_021D4C00
+	.word ChanceCam_SetPresetOnly
 
 	arm_func_start ov00_func_021CC444
 ov00_func_021CC444: @ 0x021CC444
@@ -2817,7 +2817,7 @@ ov00_func_021CC444: @ 0x021CC444
 	bx ip
 	.global ov00_data_021CC45C
 ov00_data_021CC45C: @ 0x021CC45C
-	.word ov00_func_021D4B58
+	.word ChanceCam_LookAtSquare
 
 	arm_func_start ov00_func_021CC460
 ov00_func_021CC460: @ 0x021CC460
@@ -2897,7 +2897,7 @@ ov00_func_021CC460: @ 0x021CC460
 	ldr r0, [r4, #0x7c]
 	mov r2, r5
 	mov r1, #0x15
-	bl ov00_func_021D4B58
+	bl ChanceCam_LookAtSquare
 	ldr r0, [r4, #0x3c]
 	mov r1, r5
 	mov r2, #1
@@ -2997,7 +2997,7 @@ ov00_func_021CC678: @ 0x021CC678
 	ldr r0, [r6, #0x7c]
 	mov r2, r5
 	mov r1, #0x16
-	bl ov00_func_021D4B58
+	bl ChanceCam_LookAtSquare
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021CC6D8
 ov00_data_021CC6D8: @ 0x021CC6D8
@@ -3063,7 +3063,7 @@ ov00_func_021CC6DC: @ 0x021CC6DC
 	cmp r2, #0
 	addne r2, r2, #4
 	mov r1, #0x16
-	bl ov00_func_021D4BC8
+	bl ChanceCam_FollowObject
 	ldr r1, [r4, #0x3c]
 	ldr r0, [r1, #0x1c]
 	sub r0, r0, #0x6000
@@ -3130,7 +3130,7 @@ ov00_func_021CC6DC: @ 0x021CC6DC
 	ldr r0, [r4, #0x7c]
 	mov r2, r5
 	mov r1, #0x16
-	bl ov00_func_021D4B58
+	bl ChanceCam_LookAtSquare
 	ldr r0, [r4, #0x3c]
 	mov r1, r5
 	mov r2, #1
@@ -3389,7 +3389,7 @@ ov00_func_021CCBC4: @ 0x021CCBC4
 	ldr r0, ov00_data_021CCC54
 	mov r4, r1
 	mov r5, r2
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	ldr r0, ov00_data_021CCC58
 	mov r1, #0
 	str r1, [r0, #0x18]
@@ -3485,7 +3485,7 @@ ov00_func_021CCC60: @ 0x021CCC60
 	ldr r2, [r0, #0x160]
 	ldr r0, ov00_data_021CCD88
 	mov r1, #3
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 .L_021CCD28:
 	add r1, sp, #8
 	str r1, [sp]
@@ -3509,7 +3509,7 @@ ov00_func_021CCC60: @ 0x021CCC60
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021CCD88
 	sub r3, r1, #0x14
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	add sp, sp, #0x18
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021CCD88
@@ -3587,7 +3587,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	ldr r0, ov00_data_021CD00C
 	mov r1, r6
 	mov r2, #0
-	bl ov00_func_022029F4
+	bl MisePanel_SetSquare
 	ldr r0, ov00_data_021CD00C
 	mov r1, #1
 	str r1, [r0, #0x114]
@@ -3603,7 +3603,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	ldr r1, [r7, #0x30]
 	mov r0, r6
 	mvn r2, #0
-	bl ov00_func_021D40F4
+	bl Square_MatchesPickFilter
 	cmp r0, #0
 	beq .L_021CCF48
 	str r6, [r7, #0x28]
@@ -3613,15 +3613,15 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	str r0, [r7, #0x2c]
 	ldr r0, [r7, #0x7c]
 	mov r1, #0x13
-	bl ov00_func_021D4C00
+	bl ChanceCam_SetPresetOnly
 	ldr r0, [r7, #0x1c]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
-	bl ov00_func_021D48B4
+	bl ChanceEvt_GetBuyMultiplier
 	movs r1, r0
 	beq .L_021CCFF4
 	mov r0, r6
-	bl ov00_func_021D47F4
+	bl ChanceEvt_CalcBuyPrice
 	mov r4, r0
 	ldr r0, [r7, #0xc]
 	bl Player_CashStockPlusShops75
@@ -3638,7 +3638,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	str r0, [r7, #0x2c]
 	ldr r0, [r7, #0x7c]
 	mov r1, #0xa
-	bl ov00_func_021D4C00
+	bl ChanceCam_SetPresetOnly
 	b .L_021CCFF4
 .L_021CCF48:
 	ldr r1, [r7, #0xc]
@@ -3683,7 +3683,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	mov r1, #0
 	bl ov00_func_021E636C
 	ldr r0, ov00_data_021CD00C
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	add sp, sp, #0x10
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3725,7 +3725,7 @@ ov00_func_021CD024: @ 0x021CD024
 	bx ip
 	.global ov00_data_021CD030
 ov00_data_021CD030: @ 0x021CD030
-	.word ov00_func_02202A68
+	.word MisePanel_Draw
 	.global ov00_data_021CD034
 ov00_data_021CD034: @ 0x021CD034
 	.word 0x0222C160
@@ -3738,7 +3738,7 @@ ov00_func_021CD038: @ 0x021CD038
 	bx ip
 	.global ov00_data_021CD048
 ov00_data_021CD048: @ 0x021CD048
-	.word ov00_func_022086BC
+	.word Smap_SetCurrentSquare
 	.global ov00_data_021CD04C
 ov00_data_021CD04C: @ 0x021CD04C
 	.word 0x0222CDFC
@@ -3782,7 +3782,7 @@ ov00_func_021CD090: @ 0x021CD090
 	pop {r3, pc}
 .L_021CD0B8:
 	ldr r0, ov00_data_021CD0F0
-	bl ov00_func_02205EA8
+	bl EtcAreaSlotPanel_ReadKeys
 	pop {r3, pc}
 .L_021CD0C4:
 	ldrh r0, [r3, #2]
@@ -3794,7 +3794,7 @@ ov00_func_021CD090: @ 0x021CD090
 	ldr r2, [ip, #0x160]
 	ldr r0, ov00_data_021CD0F4
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_021CD0F0
 ov00_data_021CD0F0: @ 0x021CD0F0
@@ -3817,7 +3817,7 @@ ov00_func_021CD0F8: @ 0x021CD0F8
 	b .L_021CD170
 .L_021CD120:
 	ldr r0, ov00_data_021CD178
-	bl ov00_func_02205F38
+	bl EtcAreaSlotPanel_Update
 	ldr r0, ov00_data_021CD178
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
@@ -3835,7 +3835,7 @@ ov00_func_021CD0F8: @ 0x021CD0F8
 	b .L_021CD170
 .L_021CD160:
 	ldr r0, ov00_data_021CD178
-	bl ov00_func_02206130
+	bl EtcAreaSlotPanel_Close
 	mov r0, #0
 	pop {r4, pc}
 .L_021CD170:
@@ -3904,7 +3904,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	ldr r0, ov00_data_021CD438
 	mov r1, #0x10
 	mov r2, #0
-	bl ov00_func_021D69F0
+	bl Game_SetMode
 	mov r0, r5
 	mov r1, #7
 	bl Chance_PromptPickCard
@@ -3955,13 +3955,13 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	bl SpritePool_Alloc
 	str r0, [r5, #0x5c]
 	ldr r0, ov00_data_021CD458
-	bl ov00_func_021D8DF0
+	bl BoardRes_GetKnceByTag
 	mov r1, r0
 	ldr r0, [r5, #0x5c]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_021CD458
 	mov r0, #1
-	bl ov00_func_021D8ECC
+	bl BoardRes_GetObjVramByTag
 	ldr r2, [r5, #0x5c]
 	mov r1, #0xa
 	str r0, [r2, #0x2c]
@@ -4004,7 +4004,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	ldr r1, [r5, #0x28]
 	ldr r3, [r5, #0x1c8]
 	mov r0, r4
-	bl ov00_func_021D4CB0
+	bl ChanceCardObj_Construct
 	mov r4, r0
 .L_021CD3CC:
 	mov r0, r5
@@ -4027,7 +4027,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	ldr r0, ov00_data_021CD438
 	mov r1, #0x10
 	mov r2, #0
-	bl ov00_func_021D69F0
+	bl Game_SetMode
 	mov r0, r5
 	mov r1, #1
 	bl Chance_PromptPickCard
@@ -4109,7 +4109,7 @@ ov00_func_021CD464: @ 0x021CD464
 	beq .L_021CD500
 	beq .L_021CD4F8
 	mov r0, r5
-	bl ov00_func_021D4CD4
+	bl ChanceCardObj_Destruct
 	mov r0, r5
 	bl Mem_FreeThunk
 .L_021CD4F8:
@@ -4125,10 +4125,10 @@ ov00_func_021CD464: @ 0x021CD464
 .L_021CD518:
 	ldr r0, ov00_data_021CD548
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	ldr r0, ov00_data_021CD548
 	mov r1, #0
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	add r0, r4, #0x108
 	bl ov00_func_021CB7C4
 	ldr r0, [r4, #0x24]
@@ -4774,7 +4774,7 @@ ov00_func_021CDBDC: @ 0x021CDBDC
 	ldr r2, [r0, #0x160]
 	ldr r0, ov00_data_021CDCE0
 	sub r3, r1, #0xd
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_021CDCE0
 ov00_data_021CDCE0: @ 0x021CDCE0
@@ -4939,14 +4939,14 @@ ov00_func_021CDE80: @ 0x021CDE80
 	ldr r0, ov00_data_021CDF0C
 	mov r1, #5
 	mov r3, #0
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 .L_021CDEF4:
 	mov r1, #0x16
 	ldr r2, [ip, #0x160]
 	ldr r0, ov00_data_021CDF0C
 	sub r3, r1, #0x17
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_021CDF0C
 ov00_data_021CDF0C: @ 0x021CDF0C
@@ -5478,7 +5478,7 @@ ov00_func_021CE568: @ 0x021CE568
 	add r8, r8, #8
 	blt .L_021CE5CC
 	ldr r0, [sl, #0x1d0]
-	bl ov00_func_021D4D98
+	bl ChanceCardObj_LoadChar
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov00_data_021CE648
 ov00_data_021CE648: @ 0x021CE648
@@ -5619,7 +5619,7 @@ ov00_func_021CE718: @ 0x021CE718
 	ldr r2, [r0, #0x160]
 	ldr r0, ov00_data_021CE800
 	sub r3, r1, #0x17
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	add sp, sp, #0x18
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021CE7FC
@@ -5648,7 +5648,7 @@ ov00_func_021CE804: @ 0x021CE804
 	ldr r0, ov00_data_021CE850
 	mov r1, #5
 	mov r3, #1
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021CE850
 ov00_data_021CE850: @ 0x021CE850
@@ -6451,33 +6451,33 @@ ov00_func_021CF118: @ 0x021CF118
 	b .L_021CF28C
 .L_021CF230:
 	mov r0, #2
-	bl ov00_func_021D3E64
+	bl Board_SetAllPlayersShopFlags
 	b .L_021CF28C
 .L_021CF23C:
 	mov r0, #1
-	bl ov00_func_021D3E64
+	bl Board_SetAllPlayersShopFlags
 	b .L_021CF28C
 .L_021CF248:
 	mov r0, #4
-	bl ov00_func_021D3E64
+	bl Board_SetAllPlayersShopFlags
 	b .L_021CF28C
 .L_021CF254:
 	mov r0, #8
-	bl ov00_func_021D3E64
+	bl Board_SetAllPlayersShopFlags
 	b .L_021CF28C
 .L_021CF260:
 	ldr r0, [r4, #0x28]
 	mov r1, #0x800
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl ov00_func_021D3F84
+	bl Game_SetPlayerStatusBits
 	b .L_021CF28C
 .L_021CF278:
 	ldr r0, [r4, #0x28]
 	mov r1, #0x400
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl ov00_func_021D3F84
+	bl Game_SetPlayerStatusBits
 .L_021CF28C:
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0xa
@@ -6542,7 +6542,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	add r0, r4, #0x108
 	bl ov00_func_021CCB88
 	mov r0, r4
-	bl ov00_func_021D4384
+	bl ChanceEvt_SetSquarePickFilter
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0x3a
 	bne .L_021CF3D0
@@ -6569,12 +6569,12 @@ ChanceEvt_Warp: @ 0x021CF310
 	ldr r0, ov00_data_021CF690
 	ldr r3, ov00_data_021CF694
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	ldr r0, ov00_data_021CF690
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021CF690
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	add r0, r4, #0x108
 	mov r1, #8
 	bl ov00_func_021CD058
@@ -6614,7 +6614,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	mov r1, #0
 	bl ov00_func_021CD050
 	mov r0, r4
-	bl ov00_func_021D4384
+	bl ChanceEvt_SetSquarePickFilter
 	mov r0, #1
 	str r0, [r4, #0xb8]
 	add sp, sp, #4
@@ -6628,7 +6628,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	ldr r0, ov00_data_021CF690
 	ldr r3, ov00_data_021CF698
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r4, #0x108
 	mov r1, #7
 	bl ov00_func_021CD058
@@ -6653,7 +6653,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	ldr r0, ov00_data_021CF690
 	ldr r3, ov00_data_021CF6A0
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r4, #0x108
 	mov r1, #8
 	bl ov00_func_021CD058
@@ -6662,9 +6662,9 @@ ChanceEvt_Warp: @ 0x021CF310
 .L_021CF4CC:
 	ldr r0, ov00_data_021CF690
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021CF690
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	add sp, sp, #4
 	mov r0, #2
 	pop {r3, r4, pc}
@@ -6944,7 +6944,7 @@ ChanceEvt_ChangeOwnShopPrices: @ 0x021CF7C4
 	mov r1, #7
 	ldr r0, [r0, #0x160]
 	mov r2, #1
-	bl ov00_func_021D3A10
+	bl Board_ChangeOwnerShopValues
 	b .L_021CF898
 .L_021CF85C:
 	cmp r0, #0xd
@@ -6953,7 +6953,7 @@ ChanceEvt_ChangeOwnShopPrices: @ 0x021CF7C4
 	mvn r1, #0xc
 	ldr r0, [r0, #0x160]
 	mov r2, #1
-	bl ov00_func_021D3A10
+	bl Board_ChangeOwnerShopValues
 	b .L_021CF898
 .L_021CF87C:
 	cmp r0, #0x5d
@@ -6962,7 +6962,7 @@ ChanceEvt_ChangeOwnShopPrices: @ 0x021CF7C4
 	mov r1, #0xa
 	ldr r0, [r0, #0x160]
 	mov r2, #0
-	bl ov00_func_021D3A10
+	bl Board_ChangeOwnerShopValues
 .L_021CF898:
 	ldr r0, [r4, #0x28]
 	mov r2, #1
@@ -7083,7 +7083,7 @@ ov00_func_021CF978: @ 0x021CF978
 	mul r1, r2, r0
 	add r0, r3, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl ov00_func_021D3D48
+	bl Game_TakeCashFromOthers
 	mov r5, r0
 	b .L_021CFA38
 .L_021CFA20:
@@ -7156,7 +7156,7 @@ ChanceEvt_Pay30GPerPlayer: @ 0x021CFA88
 	mov r1, #0x1e
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl ov00_func_021D3CEC
+	bl Game_GiveCashToOthers
 	mov r1, r0
 	ldr r0, [r4, #0x28]
 	bl Player_SubCash
@@ -7180,7 +7180,7 @@ ChanceEvt_AreaSlotRaise10: @ 0x021CFB0C
 	ldr r0, ov00_data_021CFC8C
 	ldr r3, ov00_data_021CFC90
 	mvn r2, #0x16
-	bl ov00_func_02200E94
+	bl BoardMsg_ShowKindC
 	mov r0, #0
 	str r0, [r4, #0xb8]
 	mov r1, #3
@@ -7235,14 +7235,14 @@ ChanceEvt_AreaSlotRaise10: @ 0x021CFB0C
 	add r2, r0, #1
 	ldr r0, ov00_data_021CFC9C
 	str r2, [r4, #0xb8]
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	mov r0, #0x14
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021CFBE8:
 	ldr r0, ov00_data_021CFC98
 	mov r1, #0xa
 	ldrsh r0, [r0, #0x16]
-	bl ov00_func_021D3C94
+	bl District_ChangeShopValuesPercent
 	ldr r1, [r4, #0xb8]
 	mov r0, #0xc
 	add r1, r1, #1
@@ -7390,7 +7390,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	ldrne r3, ov00_data_021D00BC
 	ldr r0, ov00_data_021D00B0
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r5, #0x108
 	mov r1, #2
 	bl ov00_func_021CD058
@@ -7398,9 +7398,9 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	ldr r0, ov00_data_021D00B0
 	mov r1, #1
 	str r2, [r5, #0xb8]
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D00B0
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	mov r0, #2
 	pop {r3, r4, r5, pc}
 .L_021CFDF8:
@@ -7451,7 +7451,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	mov r1, #1
 	bl ov00_func_021CD050
 	mov r0, r5
-	bl ov00_func_021D4384
+	bl ChanceEvt_SetSquarePickFilter
 	mov r0, #2
 	str r0, [r5, #0xb8]
 	mov r0, #4
@@ -7467,7 +7467,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	ldr r0, ov00_data_021D00B0
 	ldrne r3, ov00_data_021D00C8
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r5, #0x108
 	mov r1, #7
 	bl ov00_func_021CD058
@@ -7489,7 +7489,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	pop {r3, r4, r5, pc}
 .L_021CFF0C:
 	ldr r1, [r5, #0x130]
-	bl ov00_func_021D4558
+	bl ChanceEvt_CalcShopSellPrice
 	str r0, [r5, #0xd8]
 	add r0, r5, #0x108
 	mov r1, #0x11
@@ -7523,7 +7523,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	ldr r1, [r5, #0x28]
 	mov r3, r4
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r5, #0x108
 	mov r1, #8
 	bl ov00_func_021CD058
@@ -7532,9 +7532,9 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 .L_021CFFA0:
 	ldr r0, ov00_data_021D00B0
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D00B0
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	mov r0, #2
 	pop {r3, r4, r5, pc}
 .L_021CFFBC:
@@ -7548,7 +7548,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	cmp r2, #0x4a
 	beq .L_021D004C
 	ldr r2, [r5, #0xd8]
-	bl ov00_func_021D45A8
+	bl ChanceEvt_SellShopToBank
 	ldr r0, [r5, #0x3c]
 	cmp r0, #0x18
 	bhi .L_021D0010
@@ -7716,7 +7716,7 @@ ov00_func_021D00E8: @ 0x021D00E8
 	add r0, ip, #0x100
 	ldrsh r0, [r0, #0x8c]
 	mov r1, r2
-	bl ov00_func_021D3DA4
+	bl Board_SetPlayerShopFlags
 	cmp r0, #0
 	addne r0, r4, #0x600
 	movne r1, #1
@@ -7802,7 +7802,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 	mov r1, #1
 	bl ov00_func_021CCBBC
 	mov r0, r4
-	bl ov00_func_021D4384
+	bl ChanceEvt_SetSquarePickFilter
 	mov r0, #1
 	str r0, [r4, #0xb8]
 	add sp, sp, #8
@@ -7816,7 +7816,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 	ldr r0, ov00_data_021D04E8
 	ldr r3, ov00_data_021D04F0
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r4, #0x108
 	mov r1, #7
 	bl ov00_func_021CD058
@@ -7846,7 +7846,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 	ldr r0, ov00_data_021D04E8
 	ldr r3, ov00_data_021D04F4
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r4, #0x108
 	mov r1, #8
 	bl ov00_func_021CD058
@@ -7858,9 +7858,9 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 	bl ov00_func_021CC434
 	ldr r0, ov00_data_021D04E8
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D04E8
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	add sp, sp, #8
 	mov r0, #2
 	pop {r4, r5, r6, pc}
@@ -7886,7 +7886,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 	mov r1, #0x32
 .L_021D03DC:
 	ldr r0, [r4, #0x130]
-	bl ov00_func_021D3BEC
+	bl Square_ChangeValuePercent
 	mov r0, #3
 	str r0, [r4, #0xb8]
 	mov r0, #0xc
@@ -8025,7 +8025,7 @@ ChanceEvt_GetAreaStock: @ 0x021D0508
 	add r2, r1, #1
 	add r1, r6, r5
 	str r2, [r4, #0xb8]
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	add sp, sp, #8
 	mov r0, #0x14
 	pop {r4, r5, r6, pc}
@@ -8171,7 +8171,7 @@ ov00_func_021D072C: @ 0x021D072C
 	bx ip
 	.global ov00_data_021D073C
 ov00_data_021D073C: @ 0x021D073C
-	.word ov00_func_021D4660
+	.word ChanceEvt_PlaceExtraChara
 
 	arm_func_start ChanceEvt_PickOtherPlayerSquare
 ChanceEvt_PickOtherPlayerSquare: @ 0x021D0740
@@ -8256,7 +8256,7 @@ ChanceEvt_AreaSlot: @ 0x021D0824
 	ldr r0, ov00_data_021D0A28
 	ldr r3, ov00_data_021D0A2C
 	mvn r2, #0x16
-	bl ov00_func_02200E94
+	bl BoardMsg_ShowKindC
 	mov r2, #0
 	str r2, [r4, #0xb8]
 	ldr r1, [r4, #0x3c]
@@ -8365,7 +8365,7 @@ ChanceEvt_AreaSlot: @ 0x021D0824
 	bl ov00_func_021CC41C
 	ldr r0, ov00_data_021D0A50
 	add r1, r6, r5
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	mov r0, #1
 	str r0, [r4, #0xb8]
 	add sp, sp, #4
@@ -8373,7 +8373,7 @@ ChanceEvt_AreaSlot: @ 0x021D0824
 	pop {r3, r4, r5, r6, pc}
 .L_021D09A8:
 	ldr r1, [r4, #0xd8]
-	bl ov00_func_021D3C94
+	bl District_ChangeShopValuesPercent
 	mov r0, #2
 	str r0, [r4, #0xb8]
 	mov r0, #0xc
@@ -8477,12 +8477,12 @@ ChanceEvt_SellStock: @ 0x021D0A54
 	ldr r3, [r4, #0xbc]
 	ldr r0, ov00_data_021D0BA0
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	ldr r0, ov00_data_021D0BA0
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D0BA0
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	add r0, r4, #0x108
 	mov r1, #5
 	bl ov00_func_021CD058
@@ -8628,7 +8628,7 @@ ChanceEvt_AreaSlot2: @ 0x021D0BAC
 	ldr r0, ov00_data_021D0DB0
 	ldr r3, ov00_data_021D0DB4
 	mvn r2, #0x16
-	bl ov00_func_02200E94
+	bl BoardMsg_ShowKindC
 	add sp, sp, #4
 	mov r0, #8
 	pop {r3, r4, r5, r6, pc}
@@ -8660,7 +8660,7 @@ ChanceEvt_AreaSlot2: @ 0x021D0BAC
 	str r1, [r4, #0xb8]
 	ldr r0, ov00_data_021D0DC4
 	add r1, r6, r5
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	ldr r1, [r4, #0x28]
 	ldr r3, [r4, #0xd8]
 	add r0, r4, #0x108
@@ -8820,7 +8820,7 @@ ChanceEvt_AreaPriceChange: @ 0x021D0E60
 	b .L_021D1114
 .L_021D0EE0:
 	add r1, r2, ip
-	bl ov00_func_021D3ABC
+	bl ChanceEvt_ListNeighbourShops
 	cmp r0, #0
 	ldr r0, [r4, #0x3c]
 	beq .L_021D0F44
@@ -8909,7 +8909,7 @@ ChanceEvt_AreaPriceChange: @ 0x021D0E60
 	subeq r1, r1, #0x3c
 	movne r1, #0xa
 	mov r0, r4
-	bl ov00_func_021D3B88
+	bl ChanceEvt_ChangeNextListedShop
 	str r0, [r4, #0xec]
 	cmp r0, #0
 	moveq r0, #9
@@ -9112,12 +9112,12 @@ ChanceEvt_ChangeAllOwnedShops: @ 0x021D123C
 	beq .L_021D12B0
 	mov r0, #1
 	mov r1, #2
-	bl ov00_func_021D3E8C
+	bl Board_ChangeShopGrade
 	b .L_021D12BC
 .L_021D12B0:
 	mov r0, #2
 	mov r1, #1
-	bl ov00_func_021D3E8C
+	bl Board_ChangeShopGrade
 .L_021D12BC:
 	cmp r0, #0
 	movne r0, #1
@@ -9243,12 +9243,12 @@ ChanceEvt_PayToGoToBank: @ 0x021D13D8
 	ldr r1, [r4, #0x28]
 	ldr r0, ov00_data_021D1514
 	ldr r3, ov00_data_021D151C
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	ldr r0, ov00_data_021D1514
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D1514
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	add r0, r4, #0x108
 	mov r1, #0
 	bl ov00_func_021CD058
@@ -9423,7 +9423,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	cmp r1, #0
 	bne .L_021D1800
 	ldr r0, [r4, #0x3c]
-	bl ov00_func_021D48B4
+	bl ChanceEvt_GetBuyMultiplier
 	str r0, [r4, #0xd8]
 	ldr r1, [r4, #0x3c]
 	cmp r1, #0x4f
@@ -9473,12 +9473,12 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	str r0, [r4, #0xbc]
 .L_021D1700:
 	mov r0, r4
-	bl ov00_func_021D45E4
+	bl ChanceEvt_IsCard41_4F_62
 	cmp r0, #0
 	ldr r0, [r4, #0x28]
 	bne .L_021D1748
 	mov r1, #0
-	bl ov00_func_021D4924
+	bl ChanceEvt_AnyShopAvailable
 	cmp r0, #0
 	bne .L_021D177C
 	ldr r1, [r4, #0x28]
@@ -9492,7 +9492,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	pop {r3, r4, r5, pc}
 .L_021D1748:
 	mov r1, #1
-	bl ov00_func_021D4924
+	bl ChanceEvt_AnyShopAvailable
 	cmp r0, #0
 	bne .L_021D177C
 	ldr r1, [r4, #0x28]
@@ -9506,11 +9506,11 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	pop {r3, r4, r5, pc}
 .L_021D177C:
 	mov r0, r4
-	bl ov00_func_021D45E4
+	bl ChanceEvt_IsCard41_4F_62
 	mov r2, r0
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #0xd8]
-	bl ov00_func_021D480C
+	bl ChanceEvt_CanAffordAnyShop
 	cmp r0, #0
 	ldr r1, [r4, #0x28]
 	bne .L_021D17C0
@@ -9526,7 +9526,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	ldr r3, [r4, #0xbc]
 	ldr r0, ov00_data_021D1A0C
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r4, #0x108
 	mov r1, #3
 	bl ov00_func_021CD058
@@ -9534,9 +9534,9 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	ldr r0, ov00_data_021D1A0C
 	mov r1, #1
 	str r2, [r4, #0xb8]
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D1A0C
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	mov r0, #2
 	pop {r3, r4, r5, pc}
 .L_021D1800:
@@ -9585,7 +9585,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	mov r1, #2
 	bl ov00_func_021CD050
 	mov r0, r4
-	bl ov00_func_021D4384
+	bl ChanceEvt_SetSquarePickFilter
 	mov r0, #2
 	str r0, [r4, #0xb8]
 	ldr r0, [r4, #0x138]
@@ -9604,7 +9604,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	ldr r0, ov00_data_021D1A0C
 	ldr r3, ov00_data_021D1A20
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	add r0, r4, #0x108
 	mov r1, #7
 	bl ov00_func_021CD058
@@ -9612,9 +9612,9 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	ldr r0, ov00_data_021D1A0C
 	mov r1, #1
 	str r2, [r4, #0xb8]
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D1A0C
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	mov r0, #2
 	pop {r3, r4, r5, pc}
 .L_021D1904:
@@ -9633,7 +9633,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 .L_021D1934:
 	ldr r0, [r4, #0x130]
 	ldr r1, [r4, #0xd8]
-	bl ov00_func_021D47F4
+	bl ChanceEvt_CalcBuyPrice
 	mov r5, r0
 	ldr r0, [r4, #0x28]
 	bl Player_CashStockPlusShops75
@@ -9804,12 +9804,12 @@ ChanceEvt_BuyStock: @ 0x021D1AA4
 	ldr r3, [r4, #0xbc]
 	ldr r0, ov00_data_021D1BEC
 	mov r2, #0
-	bl ov00_func_021FF2C4
+	bl BoardMsg_ShowKind3AtBottom
 	ldr r0, ov00_data_021D1BEC
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D1BEC
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	add r0, r4, #0x108
 	mov r1, #4
 	bl ov00_func_021CD058
@@ -10135,7 +10135,7 @@ ChanceEvt_ChangeAllOwnedShops2: @ 0x021D1EF0
 	mov r0, #1
 	mov r1, #2
 	mov r2, #0
-	bl ov00_func_021D3E8C
+	bl Board_ChangeShopGrade
 	cmp r0, #0
 	beq .L_021D1F64
 	mov r0, #0x17
@@ -10344,7 +10344,7 @@ ChanceEvt_ShopPriceDown50: @ 0x021D20A4
 	b .L_021D2264
 .L_021D21E0:
 	mvn r1, #0x31
-	bl ov00_func_021D3BEC
+	bl Square_ChangeValuePercent
 	mov r0, #0xc
 	str r0, [r4, #0x110]
 	ldr r0, [r4, #0xb8]

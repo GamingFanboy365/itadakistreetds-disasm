@@ -115,7 +115,7 @@ obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D78F0 sub
 # Pixels using any other palette count as unknown. With several offsets, the
 # code picks one at run time and each is drawn (pal_<offset>/).
 #
-# Casino entrance (ov00). ov00_func_022088E0(obj, flag, logo) reads
+# Casino entrance (ov00). CasinoGfx_LoadFiles(obj, flag, logo) reads
 # casi_maku.icl[0:0x20] to obj+0x7c and casi_logo.icl[r6:+0x20] to obj+0xc4,
 # where r6 = 0 when flag != 0 (with casi_mark_mario.isc) and 0x20 when
 # flag == 0 (with casi_mark_dq.isc); logo 0-3 picks v64_casi_logo/2/3/4.

@@ -33,7 +33,7 @@ ChanceEvt_Pay100GPerPlayer: @ 0x021D2280
 	mov r1, #0x64
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl ov00_func_021D3D48
+	bl Game_TakeCashFromOthers
 	mov r1, r0
 	ldr r0, [r4, #0x28]
 	bl Player_AddCash
@@ -57,7 +57,7 @@ ChanceEvt_SwapPositions: @ 0x021D2308
 	ldr fp, [r4, #0x38]
 	bne .L_021D249C
 	mov r4, #1
-	bl ov00_func_021D40B0
+	bl Game_CountOnBoardPlayers
 	str r0, [sl, #0xc0]
 	cmp r0, #2
 	bne .L_021D2354
@@ -71,7 +71,7 @@ ChanceEvt_SwapPositions: @ 0x021D2308
 .L_021D2354:
 	add r0, fp, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl ov00_func_021D4040
+	bl Game_OthersShareSquare
 	cmp r0, #0
 	beq .L_021D2380
 	ldr r1, [sl, #0x28]
@@ -405,7 +405,7 @@ ChanceEvt_AllShopFees30: @ 0x021D2778
 	movne r0, #0
 	popne {r3, pc}
 	mov r0, #2
-	bl ov00_func_021D3E64
+	bl Board_SetAllPlayersShopFlags
 	mov r0, #0x19
 	pop {r3, pc}
 	.global ov00_data_021D27BC
@@ -415,25 +415,25 @@ ov00_data_021D27BC: @ 0x021D27BC
 ov00_data_021D27C0: @ 0x021D27C0
 	.word 0x0000108F
 
-	arm_func_start ov00_func_021D27C4
-ov00_func_021D27C4: @ 0x021D27C4
+	arm_func_start ChanceEvt_PlaceExtraChara5
+ChanceEvt_PlaceExtraChara5: @ 0x021D27C4
 	ldr ip, ov00_data_021D27D4
 	ldr r2, [r0, #0x28]
 	mov r3, #5
 	bx ip
 	.global ov00_data_021D27D4
 ov00_data_021D27D4: @ 0x021D27D4
-	.word ov00_func_021D4660
+	.word ChanceEvt_PlaceExtraChara
 
-	arm_func_start ov00_func_021D27D8
-ov00_func_021D27D8: @ 0x021D27D8
+	arm_func_start ChanceEvt_PlaceExtraChara6
+ChanceEvt_PlaceExtraChara6: @ 0x021D27D8
 	ldr ip, ov00_data_021D27E8
 	ldr r2, [r0, #0x28]
 	mov r3, #6
 	bx ip
 	.global ov00_data_021D27E8
 ov00_data_021D27E8: @ 0x021D27E8
-	.word ov00_func_021D4660
+	.word ChanceEvt_PlaceExtraChara
 
 	arm_func_start ChanceEvt_Get10PctOfShopValue
 ChanceEvt_Get10PctOfShopValue: @ 0x021D27EC
@@ -589,7 +589,7 @@ ChanceEvt_MovePlayers: @ 0x021D2974
 	b .L_021D29DC
 .L_021D29B8:
 	ldrsh r0, [r0, #0x8c]
-	bl ov00_func_021D3FB0
+	bl Game_PickOtherOnBoardPlayer
 	mov r1, r0
 	add r0, r6, #0x108
 	bl ov00_func_021CC408
@@ -982,13 +982,13 @@ ov00_data_021D2E90: @ 0x021D2E90
 ov00_data_021D2E94: @ 0x021D2E94
 	.word 0x00001097
 
-	arm_func_start ov00_func_021D2E98
-ov00_func_021D2E98: @ 0x021D2E98
+	arm_func_start CasinoEvt_OneTurnEffect
+CasinoEvt_OneTurnEffect: @ 0x021D2E98
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #0
 	bne .L_021D2EB8
-	bl ov00_func_021D3968
+	bl CasinoEvt_ListFlaggedPlayers
 	mov r0, #0
 	str r0, [r4, #0xb8]
 	pop {r4, pc}
@@ -1005,13 +1005,13 @@ ov00_func_021D2E98: @ 0x021D2E98
 	b .L_021D2F4C
 .L_021D2EE0:
 	mov r1, #0
-	bl ov00_func_021D3858
+	bl CasinoEvt_GetMsgId
 	mov r1, r0
 	mov r0, r4
-	bl ov00_func_021D3480
+	bl CasinoEvt_ShowMsg
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021D3858
+	bl CasinoEvt_GetMsgId
 	ldr r1, ov00_data_021D2F54
 	cmp r0, r1
 	moveq r0, #2
@@ -1021,16 +1021,16 @@ ov00_func_021D2E98: @ 0x021D2E98
 	pop {r4, pc}
 .L_021D2F1C:
 	mov r1, #1
-	bl ov00_func_021D3858
+	bl CasinoEvt_GetMsgId
 	mov r1, r0
 	mov r0, r4
-	bl ov00_func_021D3480
+	bl CasinoEvt_ShowMsg
 	mov r0, #2
 	str r0, [r4, #0xb8]
 	mov r0, #1
 	pop {r4, pc}
 .L_021D2F40:
-	bl ov00_func_021D38AC
+	bl CasinoEvt_ApplyOneTurnEffect
 	mov r0, #0x19
 	pop {r4, pc}
 .L_021D2F4C:
@@ -1040,13 +1040,13 @@ ov00_func_021D2E98: @ 0x021D2E98
 ov00_data_021D2F54: @ 0x021D2F54
 	.word 0x0000C12B
 
-	arm_func_start ov00_func_021D2F58
-ov00_func_021D2F58: @ 0x021D2F58
+	arm_func_start CasinoEvt_Cards6A6B6D
+CasinoEvt_Cards6A6B6D: @ 0x021D2F58
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	cmp r1, #0
 	bne .L_021D2F7C
-	bl ov00_func_021D3968
+	bl CasinoEvt_ListFlaggedPlayers
 	mov r0, #0
 	str r0, [r5, #0xbc]
 	str r0, [r5, #0xb8]
@@ -1082,7 +1082,7 @@ ov00_func_021D2F58: @ 0x021D2F58
 	b .L_021D30CC
 .L_021D2FD0:
 	mov r1, r4
-	bl ov00_func_021D379C
+	bl CasinoEvt_Card6DSetStatus
 	mov r0, #2
 	str r0, [r5, #0xb8]
 	mov r0, #0x15
@@ -1164,7 +1164,7 @@ CasinoEvt_PaperShopsToStraw: @ 0x021D30DC
 	mov r4, r0
 	cmp r1, #0
 	bne .L_021D30FC
-	bl ov00_func_021D3968
+	bl CasinoEvt_ListFlaggedPlayers
 	mov r0, #0
 	str r0, [r4, #0xb8]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -1197,7 +1197,7 @@ CasinoEvt_PaperShopsToStraw: @ 0x021D30DC
 	beq .L_021D315C
 	mov r0, r7
 	mov r1, r6
-	bl ov00_func_021D3E8C
+	bl Board_ChangeShopGrade
 	cmp r0, #1
 	moveq r8, r5
 .L_021D315C:
@@ -1213,10 +1213,10 @@ CasinoEvt_PaperShopsToStraw: @ 0x021D30DC
 	b .L_021D31A8
 .L_021D3184:
 	mov r0, r4
-	bl ov00_func_021D3858
+	bl CasinoEvt_GetMsgId
 	mov r1, r0
 	mov r0, r4
-	bl ov00_func_021D3480
+	bl CasinoEvt_ShowMsg
 	mov r0, #3
 	str r0, [r4, #0xb8]
 	mov r0, #1
@@ -1226,10 +1226,10 @@ CasinoEvt_PaperShopsToStraw: @ 0x021D30DC
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L_021D31B0:
 	mov r1, #0
-	bl ov00_func_021D3858
+	bl CasinoEvt_GetMsgId
 	mov r1, r0
 	mov r0, r4
-	bl ov00_func_021D3480
+	bl CasinoEvt_ShowMsg
 	ldr r0, [r4, #0x100]
 	sub r0, r0, #2
 	cmp r0, #1
@@ -1261,14 +1261,14 @@ ov00_data_021D3218: @ 0x021D3218
 ov00_data_021D321C: @ 0x021D321C
 	.word 0x000050BB
 
-	arm_func_start ov00_func_021D3220
-ov00_func_021D3220: @ 0x021D3220
+	arm_func_start CasinoEvt_MovePlayersAway
+CasinoEvt_MovePlayersAway: @ 0x021D3220
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r6, r0
 	cmp r1, #0
 	bne .L_021D32C0
-	bl ov00_func_021D3968
+	bl CasinoEvt_ListFlaggedPlayers
 	mov r5, #0
 	ldr r8, ov00_data_021D3478
 	mov r7, r5
@@ -1404,10 +1404,10 @@ ov00_func_021D3220: @ 0x021D3220
 	pop {r3, r4, r5, r6, r7, r8, pc}
 .L_021D3414:
 	mov r1, #0
-	bl ov00_func_021D3858
+	bl CasinoEvt_GetMsgId
 	mov r1, r0
 	mov r0, r6
-	bl ov00_func_021D3480
+	bl CasinoEvt_ShowMsg
 	mov r0, #3
 	str r0, [r6, #0xb8]
 	add sp, sp, #4
@@ -1437,8 +1437,8 @@ ov00_data_021D3478: @ 0x021D3478
 ov00_data_021D347C: @ 0x021D347C
 	.word 0x00000E66
 
-	arm_func_start ov00_func_021D3480
-ov00_func_021D3480: @ 0x021D3480
+	arm_func_start CasinoEvt_ShowMsg
+CasinoEvt_ShowMsg: @ 0x021D3480
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r2, ov00_data_021D3698
@@ -1671,8 +1671,8 @@ ov00_data_021D3794: @ 0x021D3794
 ov00_data_021D3798: @ 0x021D3798
 	.word 0x000050C2
 
-	arm_func_start ov00_func_021D379C
-ov00_func_021D379C: @ 0x021D379C
+	arm_func_start CasinoEvt_Card6DSetStatus
+CasinoEvt_Card6DSetStatus: @ 0x021D379C
 	push {r3, lr}
 	ldr r0, [r0, #0x3c]
 	cmp r0, #0x6d
@@ -1727,8 +1727,8 @@ ov00_func_021D37C0: @ 0x021D37C0
 	add sp, sp, #0x18
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D3858
-ov00_func_021D3858: @ 0x021D3858
+	arm_func_start CasinoEvt_GetMsgId
+CasinoEvt_GetMsgId: @ 0x021D3858
 	push {r3, lr}
 	ldr lr, [r0, #0x3c]
 	ldr r3, ov00_data_021D38A0
@@ -1759,8 +1759,8 @@ ov00_data_021D38A4: @ 0x021D38A4
 ov00_data_021D38A8: @ 0x021D38A8
 	.word 0x0000C12B
 
-	arm_func_start ov00_func_021D38AC
-ov00_func_021D38AC: @ 0x021D38AC
+	arm_func_start CasinoEvt_ApplyOneTurnEffect
+CasinoEvt_ApplyOneTurnEffect: @ 0x021D38AC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r8, #0
 	ldr sl, ov00_data_021D3960
@@ -1796,13 +1796,13 @@ ov00_func_021D38AC: @ 0x021D38AC
 	add r0, r1, #0x100
 	ldrsh r0, [r0, #0x8c]
 	mov r1, r7
-	bl ov00_func_021D3DA4
+	bl Board_SetPlayerShopFlags
 	b .L_021D3950
 .L_021D391C:
 	add r0, r1, #0x100
 	ldrsh r0, [r0, #0x8c]
 	mov r1, r6
-	bl ov00_func_021D3DA4
+	bl Board_SetPlayerShopFlags
 	b .L_021D3950
 .L_021D3930:
 	ldr r3, [r4, #0x24]
@@ -1825,8 +1825,8 @@ ov00_data_021D3960: @ 0x021D3960
 ov00_data_021D3964: @ 0x021D3964
 	.word 0x022281C0
 
-	arm_func_start ov00_func_021D3968
-ov00_func_021D3968: @ 0x021D3968
+	arm_func_start CasinoEvt_ListFlaggedPlayers
+CasinoEvt_ListFlaggedPlayers: @ 0x021D3968
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r2, #0
 	mov r8, r0
@@ -1877,8 +1877,8 @@ ov00_data_021D3A08: @ 0x021D3A08
 ov00_data_021D3A0C: @ 0x021D3A0C
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D3A10
-ov00_func_021D3A10: @ 0x021D3A10
+	arm_func_start Board_ChangeOwnerShopValues
+Board_ChangeOwnerShopValues: @ 0x021D3A10
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r5, ov00_data_021D3AB8
 	mov r3, #0
@@ -1912,10 +1912,10 @@ ov00_func_021D3A10: @ 0x021D3A10
 	cmp r8, #0
 	mov r1, sb
 	beq .L_021D3A94
-	bl ov00_func_021D3BEC
+	bl Square_ChangeValuePercent
 	b .L_021D3A98
 .L_021D3A94:
-	bl ov00_func_021D3C68
+	bl Square_AddValueWithFx
 .L_021D3A98:
 	mov r3, #1
 .L_021D3A9C:
@@ -1931,8 +1931,8 @@ ov00_func_021D3A10: @ 0x021D3A10
 ov00_data_021D3AB8: @ 0x021D3AB8
 	.word 0x021BA77C
 
-	arm_func_start ov00_func_021D3ABC
-ov00_func_021D3ABC: @ 0x021D3ABC
+	arm_func_start ChanceEvt_ListNeighbourShops
+ChanceEvt_ListNeighbourShops: @ 0x021D3ABC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r7, #0
 	mov sb, r1
@@ -1992,8 +1992,8 @@ ov00_func_021D3ABC: @ 0x021D3ABC
 ov00_data_021D3B84: @ 0x021D3B84
 	.word 0x021BA77C
 
-	arm_func_start ov00_func_021D3B88
-ov00_func_021D3B88: @ 0x021D3B88
+	arm_func_start ChanceEvt_ChangeNextListedShop
+ChanceEvt_ChangeNextListedShop: @ 0x021D3B88
 	push {r4, r5, r6, lr}
 	mov r4, #0
 	mov r6, r0
@@ -2009,7 +2009,7 @@ ov00_func_021D3B88: @ 0x021D3B88
 	mov r0, #0x28
 	mla r4, r3, r0, r2
 	mov r0, r4
-	bl ov00_func_021D3BEC
+	bl Square_ChangeValuePercent
 	add r0, r6, r5, lsl #2
 	mvn r1, #0
 	str r1, [r0, #0xdc]
@@ -2025,8 +2025,8 @@ ov00_func_021D3B88: @ 0x021D3B88
 ov00_data_021D3BE8: @ 0x021D3BE8
 	.word 0x021BA77C
 
-	arm_func_start ov00_func_021D3BEC
-ov00_func_021D3BEC: @ 0x021D3BEC
+	arm_func_start Square_ChangeValuePercent
+Square_ChangeValuePercent: @ 0x021D3BEC
 	push {r3, lr}
 	ldrb r2, [r0, #1]
 	mov r3, #1
@@ -2055,7 +2055,7 @@ ov00_func_021D3BEC: @ 0x021D3BEC
 	bne .L_021D3C40
 	ldr r1, ov00_data_021D3C64
 	ldr r1, [r1]
-	bl ov00_func_021D3C68
+	bl Square_AddValueWithFx
 	mov r0, #1
 	pop {r3, pc}
 	.global ov00_data_021D3C60
@@ -2065,8 +2065,8 @@ ov00_data_021D3C60: @ 0x021D3C60
 ov00_data_021D3C64: @ 0x021D3C64
 	.word 0x040002A0
 
-	arm_func_start ov00_func_021D3C68
-ov00_func_021D3C68: @ 0x021D3C68
+	arm_func_start Square_AddValueWithFx
+Square_AddValueWithFx: @ 0x021D3C68
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r2, #0
@@ -2079,8 +2079,8 @@ ov00_func_021D3C68: @ 0x021D3C68
 	bl BoardFx_ShopPriceUpDown
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021D3C94
-ov00_func_021D3C94: @ 0x021D3C94
+	arm_func_start District_ChangeShopValuesPercent
+District_ChangeShopValuesPercent: @ 0x021D3C94
 	push {r4, r5, r6, lr}
 	ldr r3, ov00_data_021D3CE8
 	mov r2, #0x38
@@ -2096,7 +2096,7 @@ ov00_func_021D3C94: @ 0x021D3C94
 	mov r1, r4
 	bl func_020AF0C4
 	mov r1, r6
-	bl ov00_func_021D3BEC
+	bl Square_ChangeValuePercent
 	ldrb r0, [r5, #0x1c]
 	add r4, r4, #1
 	cmp r4, r0
@@ -2108,8 +2108,8 @@ ov00_func_021D3C94: @ 0x021D3C94
 ov00_data_021D3CE8: @ 0x021D3CE8
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021D3CEC
-ov00_func_021D3CEC: @ 0x021D3CEC
+	arm_func_start Game_GiveCashToOthers
+Game_GiveCashToOthers: @ 0x021D3CEC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, #0
 	ldr r4, ov00_data_021D3D44
@@ -2138,8 +2138,8 @@ ov00_func_021D3CEC: @ 0x021D3CEC
 ov00_data_021D3D44: @ 0x021D3D44
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D3D48
-ov00_func_021D3D48: @ 0x021D3D48
+	arm_func_start Game_TakeCashFromOthers
+Game_TakeCashFromOthers: @ 0x021D3D48
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, #0
 	ldr r4, ov00_data_021D3DA0
@@ -2168,8 +2168,8 @@ ov00_func_021D3D48: @ 0x021D3D48
 ov00_data_021D3DA0: @ 0x021D3DA0
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D3DA4
-ov00_func_021D3DA4: @ 0x021D3DA4
+	arm_func_start Board_SetPlayerShopFlags
+Board_SetPlayerShopFlags: @ 0x021D3DA4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r2, r0
 	mov r7, r1
@@ -2185,7 +2185,7 @@ ov00_func_021D3DA4: @ 0x021D3DA4
 	ldr r0, [r4, #0x160]
 	mov r2, r7
 	mov r1, #0x3f
-	bl ov00_func_021D7A70
+	bl Board_SetFlagsOfOwnedSquares
 	mov r5, r0
 	cmp r7, #8
 	bgt .L_021D3E20
@@ -2237,22 +2237,22 @@ ov00_func_021D3DA4: @ 0x021D3DA4
 ov00_data_021D3E60: @ 0x021D3E60
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D3E64
-ov00_func_021D3E64: @ 0x021D3E64
+	arm_func_start Board_SetAllPlayersShopFlags
+Board_SetAllPlayersShopFlags: @ 0x021D3E64
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
 .L_021D3E70:
 	mov r0, r4
 	mov r1, r5
-	bl ov00_func_021D3DA4
+	bl Board_SetPlayerShopFlags
 	add r4, r4, #1
 	cmp r4, #4
 	blt .L_021D3E70
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021D3E8C
-ov00_func_021D3E8C: @ 0x021D3E8C
+	arm_func_start Board_ChangeShopGrade
+Board_ChangeShopGrade: @ 0x021D3E8C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 	ldr r7, ov00_data_021D3F7C
@@ -2323,8 +2323,8 @@ ov00_data_021D3F7C: @ 0x021D3F7C
 ov00_data_021D3F80: @ 0x021D3F80
 	.word 0x021BA77C
 
-	arm_func_start ov00_func_021D3F84
-ov00_func_021D3F84: @ 0x021D3F84
+	arm_func_start Game_SetPlayerStatusBits
+Game_SetPlayerStatusBits: @ 0x021D3F84
 	push {r4, lr}
 	mov r2, r0
 	mov r4, r1
@@ -2339,8 +2339,8 @@ ov00_func_021D3F84: @ 0x021D3F84
 ov00_data_021D3FAC: @ 0x021D3FAC
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D3FB0
-ov00_func_021D3FB0: @ 0x021D3FB0
+	arm_func_start Game_PickOtherOnBoardPlayer
+Game_PickOtherOnBoardPlayer: @ 0x021D3FB0
 	push {r4, r5, r6, lr}
 	ldr r1, ov00_data_021D4034
 	ldr r2, ov00_data_021D4038
@@ -2386,8 +2386,8 @@ ov00_data_021D4038: @ 0x021D4038
 ov00_data_021D403C: @ 0x021D403C
 	.word 0x040002A8
 
-	arm_func_start ov00_func_021D4040
-ov00_func_021D4040: @ 0x021D4040
+	arm_func_start Game_OthersShareSquare
+Game_OthersShareSquare: @ 0x021D4040
 	push {r4, r5, r6, r7, r8, lr}
 	mvn r5, #0
 	ldr r4, ov00_data_021D40AC
@@ -2421,8 +2421,8 @@ ov00_func_021D4040: @ 0x021D4040
 ov00_data_021D40AC: @ 0x021D40AC
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D40B0
-ov00_func_021D40B0: @ 0x021D40B0
+	arm_func_start Game_CountOnBoardPlayers
+Game_CountOnBoardPlayers: @ 0x021D40B0
 	push {r4, r5, r6, lr}
 	mov r5, #0
 	ldr r4, ov00_data_021D40F0
@@ -2444,8 +2444,8 @@ ov00_func_021D40B0: @ 0x021D40B0
 ov00_data_021D40F0: @ 0x021D40F0
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D40F4
-ov00_func_021D40F4: @ 0x021D40F4
+	arm_func_start Square_MatchesPickFilter
+Square_MatchesPickFilter: @ 0x021D40F4
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldrb r5, [r4, #1]
@@ -2634,8 +2634,8 @@ ov00_data_021D437C: @ 0x021D437C
 ov00_data_021D4380: @ 0x021D4380
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021D4384
-ov00_func_021D4384: @ 0x021D4384
+	arm_func_start ChanceEvt_SetSquarePickFilter
+ChanceEvt_SetSquarePickFilter: @ 0x021D4384
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x3c]
@@ -2776,8 +2776,8 @@ ov00_func_021D4384: @ 0x021D4384
 	bl ov00_func_021CCBAC
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D4558
-ov00_func_021D4558: @ 0x021D4558
+	arm_func_start ChanceEvt_CalcShopSellPrice
+ChanceEvt_CalcShopSellPrice: @ 0x021D4558
 	ldr r2, [r0, #0x3c]
 	ldrh r0, [r1, #0x14]
 	cmp r2, #0x21
@@ -2802,8 +2802,8 @@ ov00_func_021D4558: @ 0x021D4558
 	add r0, r0, r0, lsl #1
 	bx lr
 
-	arm_func_start ov00_func_021D45A8
-ov00_func_021D45A8: @ 0x021D45A8
+	arm_func_start ChanceEvt_SellShopToBank
+ChanceEvt_SellShopToBank: @ 0x021D45A8
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	ldr r4, [r0, #0x28]
@@ -2820,8 +2820,8 @@ ov00_func_021D45A8: @ 0x021D45A8
 	bl Snd_PlaySe
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_021D45E4
-ov00_func_021D45E4: @ 0x021D45E4
+	arm_func_start ChanceEvt_IsCard41_4F_62
+ChanceEvt_IsCard41_4F_62: @ 0x021D45E4
 	ldr r0, [r0, #0x3c]
 	cmp r0, #0x41
 	cmpne r0, #0x4f
@@ -2863,18 +2863,18 @@ ov00_func_021D4620: @ 0x021D4620
 	ldm sp!, {r3}
 	bx lr
 
-	arm_func_start ov00_func_021D4650
-ov00_func_021D4650: @ 0x021D4650
+	arm_func_start Chance_SetAiThreadFlag
+Chance_SetAiThreadFlag: @ 0x021D4650
 	str r1, [r0, #0x104]
 	bx lr
 
-	arm_func_start ov00_func_021D4658
-ov00_func_021D4658: @ 0x021D4658
+	arm_func_start Chance_GetAiThreadFlag
+Chance_GetAiThreadFlag: @ 0x021D4658
 	ldr r0, [r0, #0x104]
 	bx lr
 
-	arm_func_start ov00_func_021D4660
-ov00_func_021D4660: @ 0x021D4660
+	arm_func_start ChanceEvt_PlaceExtraChara
+ChanceEvt_PlaceExtraChara: @ 0x021D4660
 	push {r4, r5, r6, lr}
 	ldr r4, ov00_data_021D47E4
 	sub r5, r3, #4
@@ -2996,8 +2996,8 @@ ov00_data_021D47EC: @ 0x021D47EC
 ov00_data_021D47F0: @ 0x021D47F0
 	.word 0x00000E66
 
-	arm_func_start ov00_func_021D47F4
-ov00_func_021D47F4: @ 0x021D47F4
+	arm_func_start ChanceEvt_CalcBuyPrice
+ChanceEvt_CalcBuyPrice: @ 0x021D47F4
 	ldrh r0, [r0, #0x14]
 	mvn r2, #0
 	cmp r1, r2
@@ -3005,8 +3005,8 @@ ov00_func_021D47F4: @ 0x021D47F4
 	addeq r0, r0, #0xc8
 	bx lr
 
-	arm_func_start ov00_func_021D480C
-ov00_func_021D480C: @ 0x021D480C
+	arm_func_start ChanceEvt_CanAffordAnyShop
+ChanceEvt_CanAffordAnyShop: @ 0x021D480C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r4, ov00_data_021D48B0
 	mov sl, r0
@@ -3039,7 +3039,7 @@ ov00_func_021D480C: @ 0x021D480C
 	beq .L_021D4894
 .L_021D4880:
 	mov r1, sb
-	bl ov00_func_021D47F4
+	bl ChanceEvt_CalcBuyPrice
 	cmp r5, r0
 	movge r0, #1
 	popge {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3056,8 +3056,8 @@ ov00_func_021D480C: @ 0x021D480C
 ov00_data_021D48B0: @ 0x021D48B0
 	.word 0x021BA77C
 
-	arm_func_start ov00_func_021D48B4
-ov00_func_021D48B4: @ 0x021D48B4
+	arm_func_start ChanceEvt_GetBuyMultiplier
+ChanceEvt_GetBuyMultiplier: @ 0x021D48B4
 	cmp r0, #0x4f
 	mov r2, #0
 	bhi .L_021D48F4
@@ -3102,8 +3102,8 @@ ov00_func_021D48B4: @ 0x021D48B4
 	mov r0, r2
 	bx lr
 
-	arm_func_start ov00_func_021D4924
-ov00_func_021D4924: @ 0x021D4924
+	arm_func_start ChanceEvt_AnyShopAvailable
+ChanceEvt_AnyShopAvailable: @ 0x021D4924
 	push {r4, r5, r6, lr}
 	ldr r2, ov00_data_021D49A8
 	mov r4, #0
@@ -3225,25 +3225,25 @@ ov00_func_021D4A70: @ 0x021D4A70
 ov00_data_021D4A98: @ 0x021D4A98
 	.word 0x021BA724
 
-	arm_func_start ov00_func_021D4A9C
-ov00_func_021D4A9C: @ 0x021D4A9C
+	arm_func_start ChanceCam_Construct
+ChanceCam_Construct: @ 0x021D4A9C
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021D4AC8
+	bl ChanceCam_Init
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D4AB0
-ov00_func_021D4AB0: @ 0x021D4AB0
+	arm_func_start ChanceCam_Destruct
+ChanceCam_Destruct: @ 0x021D4AB0
 	push {r4, lr}
 	mov r1, #0
 	mov r4, r0
-	bl ov00_func_021D4AF8
+	bl ChanceCam_RestoreGoal
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D4AC8
-ov00_func_021D4AC8: @ 0x021D4AC8
+	arm_func_start ChanceCam_Init
+ChanceCam_Init: @ 0x021D4AC8
 	push {r4, lr}
 	mov r4, r0
 	mov r1, r4
@@ -3259,8 +3259,8 @@ ov00_func_021D4AC8: @ 0x021D4AC8
 ov00_data_021D4AF4: @ 0x021D4AF4
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021D4AF8
-ov00_func_021D4AF8: @ 0x021D4AF8
+	arm_func_start ChanceCam_RestoreGoal
+ChanceCam_RestoreGoal: @ 0x021D4AF8
 	push {r3, lr}
 	mov r2, r0
 	cmp r1, #0
@@ -3271,8 +3271,8 @@ ov00_func_021D4AF8: @ 0x021D4AF8
 	bl Camera_SetGoalAll
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021D4B1C
-ov00_func_021D4B1C: @ 0x021D4B1C
+	arm_func_start ChanceCam_SetPreset
+ChanceCam_SetPreset: @ 0x021D4B1C
 	push {r3, lr}
 	ldrh r3, [r0, #0x24]
 	mov r2, #0
@@ -3291,14 +3291,14 @@ ov00_func_021D4B1C: @ 0x021D4B1C
 ov00_data_021D4B54: @ 0x021D4B54
 	.word 0x020B9274
 
-	arm_func_start ov00_func_021D4B58
-ov00_func_021D4B58: @ 0x021D4B58
+	arm_func_start ChanceCam_LookAtSquare
+ChanceCam_LookAtSquare: @ 0x021D4B58
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r3, #2
 	mov r4, r2
 	strb r3, [r5, #0x27]
-	bl ov00_func_021D4B1C
+	bl ChanceCam_SetPreset
 	ldr r0, ov00_data_021D4B8C
 	mov r1, #0x28
 	ldr r2, [r0, #0x1a8]
@@ -3310,14 +3310,14 @@ ov00_func_021D4B58: @ 0x021D4B58
 ov00_data_021D4B8C: @ 0x021D4B8C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021D4B90
-ov00_func_021D4B90: @ 0x021D4B90
+	arm_func_start ChanceCam_LookAtDistrict
+ChanceCam_LookAtDistrict: @ 0x021D4B90
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r3, #3
 	mov r4, r2
 	strb r3, [r5, #0x27]
-	bl ov00_func_021D4B1C
+	bl ChanceCam_SetPreset
 	ldr r0, ov00_data_021D4BC4
 	mov r1, #0x38
 	ldr r2, [r0, #0x1a0]
@@ -3329,34 +3329,34 @@ ov00_func_021D4B90: @ 0x021D4B90
 ov00_data_021D4BC4: @ 0x021D4BC4
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021D4BC8
-ov00_func_021D4BC8: @ 0x021D4BC8
+	arm_func_start ChanceCam_FollowObject
+ChanceCam_FollowObject: @ 0x021D4BC8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl ov00_func_021D4B1C
+	bl ChanceCam_SetPreset
 	mov r2, #4
 	mov r0, r6
 	mov r1, r5
 	strb r2, [r6, #0x27]
-	bl ov00_func_021D4B1C
+	bl ChanceCam_SetPreset
 	ldr r0, [r6, #0x20]
 	mov r1, r4
 	bl Camera_FollowObject
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_021D4C00
-ov00_func_021D4C00: @ 0x021D4C00
+	arm_func_start ChanceCam_SetPresetOnly
+ChanceCam_SetPresetOnly: @ 0x021D4C00
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021D4B1C
+	bl ChanceCam_SetPreset
 	mov r0, #5
 	strb r0, [r4, #0x27]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D4C18
-ov00_func_021D4C18: @ 0x021D4C18
+	arm_func_start ChanceCam_Stop
+ChanceCam_Stop: @ 0x021D4C18
 	ldrh r2, [r0, #0x24]
 	ldr ip, ov00_data_021D4C38
 	mov r1, #0
@@ -3369,8 +3369,8 @@ ov00_func_021D4C18: @ 0x021D4C18
 ov00_data_021D4C38: @ 0x021D4C38
 	.word 0x02059CF8
 
-	arm_func_start ov00_func_021D4C3C
-ov00_func_021D4C3C: @ 0x021D4C3C
+	arm_func_start ChanceCam_Update
+ChanceCam_Update: @ 0x021D4C3C
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldrh r1, [r4, #0x24]
@@ -3380,7 +3380,7 @@ ov00_func_021D4C3C: @ 0x021D4C3C
 	ldr r1, [r1, #0x60]
 	cmp r1, #0
 	beq .L_021D4C68
-	bl ov00_func_021D4C18
+	bl ChanceCam_Stop
 	pop {r3, r4, r5, pc}
 .L_021D4C68:
 	ldrsb r0, [r4, #0x26]
@@ -3400,34 +3400,34 @@ ov00_func_021D4C3C: @ 0x021D4C3C
 	cmp r0, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, r4
-	bl ov00_func_021D4C18
+	bl ChanceCam_Stop
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D4CAC
 ov00_data_021D4CAC: @ 0x021D4CAC
 	.word 0x02229C9C
 
-	arm_func_start ov00_func_021D4CB0
-ov00_func_021D4CB0: @ 0x021D4CB0
+	arm_func_start ChanceCardObj_Construct
+ChanceCardObj_Construct: @ 0x021D4CB0
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr ip, [sp, #0x10]
 	mov r4, r0
 	str ip, [sp]
-	bl ov00_func_021D4CE8
+	bl ChanceCardObj_Init
 	mov r0, r4
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov00_func_021D4CD4
-ov00_func_021D4CD4: @ 0x021D4CD4
+	arm_func_start ChanceCardObj_Destruct
+ChanceCardObj_Destruct: @ 0x021D4CD4
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021D4D70
+	bl ChanceCardObj_Free
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D4CE8
-ov00_func_021D4CE8: @ 0x021D4CE8
+	arm_func_start ChanceCardObj_Init
+ChanceCardObj_Init: @ 0x021D4CE8
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	mov r7, r1
@@ -3466,11 +3466,11 @@ ov00_func_021D4CE8: @ 0x021D4CE8
 ov00_data_021D4D6C: @ 0x021D4D6C
 	.word 0x022244A8
 
-	arm_func_start ov00_func_021D4D70
-ov00_func_021D4D70: @ 0x021D4D70
+	arm_func_start ChanceCardObj_Free
+ChanceCardObj_Free: @ 0x021D4D70
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021D5780
+	bl ChanceCardObj_FreeSprites
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	popeq {r4, pc}
@@ -3479,8 +3479,8 @@ ov00_func_021D4D70: @ 0x021D4D70
 	str r0, [r4, #0x10]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D4D98
-ov00_func_021D4D98: @ 0x021D4D98
+	arm_func_start ChanceCardObj_LoadChar
+ChanceCardObj_LoadChar: @ 0x021D4D98
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, ov00_data_021D4E30
@@ -4231,8 +4231,8 @@ ov00_func_021D5760: @ 0x021D5760
 ov00_data_021D577C: @ 0x021D577C
 	.word 0x020305E4
 
-	arm_func_start ov00_func_021D5780
-ov00_func_021D5780: @ 0x021D5780
+	arm_func_start ChanceCardObj_FreeSprites
+ChanceCardObj_FreeSprites: @ 0x021D5780
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x20]
@@ -4243,16 +4243,16 @@ ov00_func_021D5780: @ 0x021D5780
 	str r0, [r4, #0x20]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D57A4
-ov00_func_021D57A4: @ 0x021D57A4
+	arm_func_start FlyToPlayer_Init
+FlyToPlayer_Init: @ 0x021D57A4
 	bx lr
 
-	arm_func_start ov00_func_021D57A8
-ov00_func_021D57A8: @ 0x021D57A8
+	arm_func_start FlyToPlayer_Free
+FlyToPlayer_Free: @ 0x021D57A8
 	bx lr
 
-	arm_func_start ov00_func_021D57AC
-ov00_func_021D57AC: @ 0x021D57AC
+	arm_func_start FlyToPlayer_Begin
+FlyToPlayer_Begin: @ 0x021D57AC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x48
 	mov r4, r0
@@ -4266,7 +4266,7 @@ ov00_func_021D57AC: @ 0x021D57AC
 	bl ov00_func_021E0054
 	str r0, [r4, #0x14]
 	ldr r0, ov00_data_021D5874
-	bl ov00_func_02203094
+	bl MisePanel_Close
 	mov r2, #0
 	ldr r0, ov00_data_021D5878
 	mov r1, #0xc
@@ -4297,7 +4297,7 @@ ov00_func_021D57AC: @ 0x021D57AC
 	ldr r1, [r4, #4]
 	mov r2, #0xf
 	mov r3, #1
-	bl ov00_func_0220639C
+	bl KyoubaiNameplatePanel_Open
 	mov r0, r4
 	mov r1, #1
 	bl Board_ConfirmFlyToPlayer
@@ -4325,8 +4325,8 @@ ov00_func_021D5888: @ 0x021D5888
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_021D5894
-ov00_func_021D5894: @ 0x021D5894
+	arm_func_start FlyToPlayer_ReadKeys
+FlyToPlayer_ReadKeys: @ 0x021D5894
 	push {r3, lr}
 	ldr r3, [r0]
 	mov r2, r1
@@ -4337,20 +4337,20 @@ ov00_func_021D5894: @ 0x021D5894
 	cmp r3, #3
 	pop {r3, pc}
 .L_021D58B8:
-	bl ov00_func_021D5A90
+	bl FlyToPlayer_ReadPickKeys
 	pop {r3, pc}
 .L_021D58C0:
 	ldr r1, [r0, #4]
 	ldr r0, ov00_data_021D58D4
 	mvn r3, #0
-	bl ov00_func_021FFB5C
+	bl BoardMsg_ReadKeysKind3
 	pop {r3, pc}
 	.global ov00_data_021D58D4
 ov00_data_021D58D4: @ 0x021D58D4
 	.word 0x0222BF7C
 
-	arm_func_start ov00_func_021D58D8
-ov00_func_021D58D8: @ 0x021D58D8
+	arm_func_start FlyToPlayer_Update
+FlyToPlayer_Update: @ 0x021D58D8
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -4369,11 +4369,11 @@ ov00_func_021D58D8: @ 0x021D58D8
 .L_021D5900:
 	b .L_021D5950
 .L_021D5904:
-	bl ov00_func_021D5AA8
+	bl FlyToPlayer_UpdatePick
 	b .L_021D5958
 .L_021D590C:
 	ldr r0, ov00_data_021D5960
-	bl ov00_func_021FFBF8
+	bl BoardMsg_HandleCmdKind3
 	cmp r0, #1
 	beq .L_021D5928
 	cmp r0, #2
@@ -4390,7 +4390,7 @@ ov00_func_021D58D8: @ 0x021D58D8
 	bl Board_ConfirmFlyToPlayer
 	b .L_021D5958
 .L_021D5948:
-	bl ov00_func_021D5C08
+	bl FlyToPlayer_Finish
 	b .L_021D5958
 .L_021D5950:
 	mov r0, #0
@@ -4402,14 +4402,14 @@ ov00_func_021D58D8: @ 0x021D58D8
 ov00_data_021D5960: @ 0x021D5960
 	.word 0x0222BF7C
 
-	arm_func_start ov00_func_021D5964
-ov00_func_021D5964: @ 0x021D5964
+	arm_func_start FlyToPlayer_Draw
+FlyToPlayer_Draw: @ 0x021D5964
 	push {r3, lr}
 	ldr r0, [r0]
 	cmp r0, #1
 	popne {r3, pc}
 	ldr r0, ov00_data_021D5980
-	bl ov00_func_0220678C
+	bl KyoubaiNameplatePanel_Draw
 	pop {r3, pc}
 	.global ov00_data_021D5980
 ov00_data_021D5980: @ 0x021D5980
@@ -4454,7 +4454,7 @@ Board_ConfirmFlyToPlayer: @ 0x021D5984
 	ldrsh r2, [r0, #0x24]
 	mov r0, r5
 	ldr r1, [r1, r2, lsl #2]
-	bl ov00_func_021D5B08
+	bl FlyToPlayer_SelectTarget
 	b .L_021D5A70
 .L_021D59F8:
 	ldr r1, [r5, #8]
@@ -4465,12 +4465,12 @@ Board_ConfirmFlyToPlayer: @ 0x021D5984
 	mvn r2, #0x16
 	str r1, [sp]
 	ldr r1, [r5, #4]
-	bl ov00_func_021FFA90
+	bl BoardMsg_ShowKind3
 	ldr r0, ov00_data_021D5A78
 	mov r1, #1
-	bl ov00_func_021FF794
+	bl BoardMsg_SetChoice
 	ldr r0, ov00_data_021D5A78
-	bl ov00_func_021FF50C
+	bl BoardMsg_MoveCursorToChoice
 	b .L_021D5A70
 .L_021D5A34:
 	ldr r1, [r5, #4]
@@ -4479,16 +4479,16 @@ Board_ConfirmFlyToPlayer: @ 0x021D5984
 	addne r1, r1, #4
 	bl Camera_FollowObject
 	mov r0, r5
-	bl ov00_func_021D5BD8
+	bl FlyToPlayer_StartFx
 	b .L_021D5A70
 .L_021D5A54:
 	ldr r0, ov00_data_021D5A7C
-	bl ov00_func_0220699C
+	bl KyoubaiNameplatePanel_Close
 	ldr r0, [r5, #0x14]
 	bl ov00_func_021E0054
 	ldr r0, ov00_data_021D5A8C
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 .L_021D5A70:
 	str r4, [r5]
 	pop {r3, r4, r5, pc}
@@ -4511,25 +4511,25 @@ ov00_data_021D5A88: @ 0x021D5A88
 ov00_data_021D5A8C: @ 0x021D5A8C
 	.word 0x0222CDFC
 
-	arm_func_start ov00_func_021D5A90
-ov00_func_021D5A90: @ 0x021D5A90
+	arm_func_start FlyToPlayer_ReadPickKeys
+FlyToPlayer_ReadPickKeys: @ 0x021D5A90
 	ldr ip, ov00_data_021D5AA0
 	ldr r0, ov00_data_021D5AA4
 	mvn r2, #0
 	bx ip
 	.global ov00_data_021D5AA0
 ov00_data_021D5AA0: @ 0x021D5AA0
-	.word ov00_func_022065DC
+	.word KyoubaiNameplatePanel_ReadKeys
 	.global ov00_data_021D5AA4
 ov00_data_021D5AA4: @ 0x021D5AA4
 	.word 0x0222CBB8
 
-	arm_func_start ov00_func_021D5AA8
-ov00_func_021D5AA8: @ 0x021D5AA8
+	arm_func_start FlyToPlayer_UpdatePick
+FlyToPlayer_UpdatePick: @ 0x021D5AA8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, ov00_data_021D5B00
-	bl ov00_func_02206664
+	bl KyoubaiNameplatePanel_Update
 	ldr r1, ov00_data_021D5B00
 	ldr r3, ov00_data_021D5B04
 	ldrsh r1, [r1, #0x24]
@@ -4539,7 +4539,7 @@ ov00_func_021D5AA8: @ 0x021D5AA8
 	cmp r2, r1
 	beq .L_021D5AE0
 	mov r0, r5
-	bl ov00_func_021D5B08
+	bl FlyToPlayer_SelectTarget
 .L_021D5AE0:
 	cmp r4, #1
 	popne {r3, r4, r5, pc}
@@ -4556,8 +4556,8 @@ ov00_data_021D5B00: @ 0x021D5B00
 ov00_data_021D5B04: @ 0x021D5B04
 	.word 0x0222CBE0
 
-	arm_func_start ov00_func_021D5B08
-ov00_func_021D5B08: @ 0x021D5B08
+	arm_func_start FlyToPlayer_SelectTarget
+FlyToPlayer_SelectTarget: @ 0x021D5B08
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r2, [r4, #8]
@@ -4575,7 +4575,7 @@ ov00_func_021D5B08: @ 0x021D5B08
 	str r0, [r4, #0xc]
 	mov r1, r0
 	ldr r0, ov00_data_021D5BC4
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	ldr r0, [r4, #4]
 	add r1, r5, #0x100
 	add r0, r0, #0x100
@@ -4626,8 +4626,8 @@ ov00_data_021D5BD0: @ 0x021D5BD0
 ov00_data_021D5BD4: @ 0x021D5BD4
 	.word 0x0222BF7C
 
-	arm_func_start ov00_func_021D5BD8
-ov00_func_021D5BD8: @ 0x021D5BD8
+	arm_func_start FlyToPlayer_StartFx
+FlyToPlayer_StartFx: @ 0x021D5BD8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
@@ -4637,14 +4637,14 @@ ov00_func_021D5BD8: @ 0x021D5BD8
 	bl Player_GetSquare
 	mov r1, r0
 	mov r0, r4
-	bl ov00_func_021D5C4C
+	bl FlyToPlayerFx_Create
 	pop {r4, pc}
 	.global ov00_data_021D5C04
 ov00_data_021D5C04: @ 0x021D5C04
 	.word 0x00000666
 
-	arm_func_start ov00_func_021D5C08
-ov00_func_021D5C08: @ 0x021D5C08
+	arm_func_start FlyToPlayer_Finish
+FlyToPlayer_Finish: @ 0x021D5C08
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x10]
@@ -4663,8 +4663,8 @@ ov00_func_021D5C08: @ 0x021D5C08
 	bl Board_ConfirmFlyToPlayer
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D5C4C
-ov00_func_021D5C4C: @ 0x021D5C4C
+	arm_func_start FlyToPlayerFx_Create
+FlyToPlayerFx_Create: @ 0x021D5C4C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0xf0
@@ -4674,7 +4674,7 @@ ov00_func_021D5C4C: @ 0x021D5C4C
 	beq .L_021D5C78
 	mov r1, r5
 	mov r2, r4
-	bl ov00_func_021D5C88
+	bl FlyToPlayerFx_Init
 	mov r1, r0
 .L_021D5C78:
 	ldr r0, ov00_data_021D5C84
@@ -4684,8 +4684,8 @@ ov00_func_021D5C4C: @ 0x021D5C4C
 ov00_data_021D5C84: @ 0x021D5C84
 	.word 0x0219F900
 
-	arm_func_start ov00_func_021D5C88
-ov00_func_021D5C88: @ 0x021D5C88
+	arm_func_start FlyToPlayerFx_Init
+FlyToPlayerFx_Init: @ 0x021D5C88
 	push {r4, r5, lr}
 	sub sp, sp, #0x14
 	ldr r2, ov00_data_021D5DB8
@@ -4782,8 +4782,8 @@ ov00_data_021D5DC8: @ 0x021D5DC8
 ov00_data_021D5DCC: @ 0x021D5DCC
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021D5DD0
-ov00_func_021D5DD0: @ 0x021D5DD0
+	arm_func_start FlyToPlayerFx_Destruct
+FlyToPlayerFx_Destruct: @ 0x021D5DD0
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov00_data_021D5E08
@@ -4805,8 +4805,8 @@ ov00_data_021D5E08: @ 0x021D5E08
 ov00_data_021D5E0C: @ 0x021D5E0C
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021D5E10
-ov00_func_021D5E10: @ 0x021D5E10
+	arm_func_start FlyToPlayerFx_Delete
+FlyToPlayerFx_Delete: @ 0x021D5E10
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov00_data_021D5E50
@@ -4830,8 +4830,8 @@ ov00_data_021D5E50: @ 0x021D5E50
 ov00_data_021D5E54: @ 0x021D5E54
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021D5E58
-ov00_func_021D5E58: @ 0x021D5E58
+	arm_func_start FlyToPlayerFx_Update
+FlyToPlayerFx_Update: @ 0x021D5E58
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -5225,8 +5225,8 @@ ov00_data_021D63D4: @ 0x021D63D4
 ov00_data_021D63D8: @ 0x021D63D8
 	.word 0x00000E66
 
-	arm_func_start ov00_func_021D63DC
-ov00_func_021D63DC: @ 0x021D63DC
+	arm_func_start FlyToPlayerFx_Draw
+FlyToPlayerFx_Draw: @ 0x021D63DC
 	push {r4, lr}
 	sub sp, sp, #0x30
 	mov r4, r0
@@ -5277,8 +5277,8 @@ ov00_data_021D6480: @ 0x021D6480
 ov00_data_021D6484: @ 0x021D6484
 	.word 0x021BF3F4
 
-	arm_func_start ov00_func_021D6488
-ov00_func_021D6488: @ 0x021D6488
+	arm_func_start Game_Init
+Game_Init: @ 0x021D6488
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	mov r1, r4
@@ -5381,8 +5381,8 @@ ov00_data_021D65E0: @ 0x021D65E0
 ov00_data_021D65E4: @ 0x021D65E4
 	.word 0x022225EC
 
-	arm_func_start ov00_func_021D65E8
-ov00_func_021D65E8: @ 0x021D65E8
+	arm_func_start Game_InitFromSuspendData
+Game_InitFromSuspendData: @ 0x021D65E8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r1
 	ldrb r2, [sb]
@@ -5548,8 +5548,8 @@ ov00_func_021D674C: @ 0x021D674C
 ov00_data_021D6828: @ 0x021D6828
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D682C
-ov00_func_021D682C: @ 0x021D682C
+	arm_func_start Game_StartNextTurn
+Game_StartNextTurn: @ 0x021D682C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, r0
 	add r1, r5, #0x18
@@ -5597,7 +5597,7 @@ ov00_func_021D682C: @ 0x021D682C
 	blt .L_021D68B0
 .L_021D68DC:
 	mov r0, r5
-	bl ov00_func_021D68F8
+	bl Game_AdvanceTurnOrder
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov00_data_021D68E8
 ov00_data_021D68E8: @ 0x021D68E8
@@ -5612,8 +5612,8 @@ ov00_data_021D68F0: @ 0x021D68F0
 ov00_data_021D68F4: @ 0x021D68F4
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021D68F8
-ov00_func_021D68F8: @ 0x021D68F8
+	arm_func_start Game_AdvanceTurnOrder
+Game_AdvanceTurnOrder: @ 0x021D68F8
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x14]
@@ -5630,8 +5630,8 @@ ov00_func_021D68F8: @ 0x021D68F8
 	str r0, [r4, #0x250]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021D6934
-ov00_func_021D6934: @ 0x021D6934
+	arm_func_start Game_InsertIntoTurnOrder
+Game_InsertIntoTurnOrder: @ 0x021D6934
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #8
@@ -5657,15 +5657,15 @@ ov00_func_021D6934: @ 0x021D6934
 	bl func_0205BE6C
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021D698C
-ov00_func_021D698C: @ 0x021D698C
+	arm_func_start Game_RemoveFromTurnOrder
+Game_RemoveFromTurnOrder: @ 0x021D698C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r2, [r5, #0x14]
 	mov r4, r1
 	cmp r2, r4
 	bne .L_021D69A8
-	bl ov00_func_021D68F8
+	bl Game_AdvanceTurnOrder
 .L_021D69A8:
 	mov r1, r4
 	add r0, r5, #8
@@ -5678,8 +5678,8 @@ Game_GetPlayer: @ 0x021D69B8
 	ldr r0, [r0, #0x224]
 	bx lr
 
-	arm_func_start ov00_func_021D69C4
-ov00_func_021D69C4: @ 0x021D69C4
+	arm_func_start Game_GetPlayerByOrder
+Game_GetPlayerByOrder: @ 0x021D69C4
 	add r0, r0, r1, lsl #2
 	ldr r0, [r0, #0x240]
 	bx lr
@@ -5697,8 +5697,8 @@ ov00_func_021D69D0: @ 0x021D69D0
 ov00_data_021D69EC: @ 0x021D69EC
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021D69F0
-ov00_func_021D69F0: @ 0x021D69F0
+	arm_func_start Game_SetMode
+Game_SetMode: @ 0x021D69F0
 	ldr r3, [r0, #0x6c]
 	cmp r3, r1
 	strne r3, [r0, #0x70]
@@ -5706,30 +5706,30 @@ ov00_func_021D69F0: @ 0x021D69F0
 	str r2, [r0, #0x74]
 	bx lr
 
-	arm_func_start ov00_func_021D6A08
-ov00_func_021D6A08: @ 0x021D6A08
+	arm_func_start Game_RestorePrevMode
+Game_RestorePrevMode: @ 0x021D6A08
 	ldr r1, [r0, #0x70]
 	str r1, [r0, #0x6c]
 	bx lr
 
-	arm_func_start ov00_func_021D6A14
-ov00_func_021D6A14: @ 0x021D6A14
+	arm_func_start Game_SetPlayerSubmode
+Game_SetPlayerSubmode: @ 0x021D6A14
 	add r0, r0, r2, lsl #2
 	str r1, [r0, #0x78]
 	str r3, [r0, #0x94]
 	bx lr
 
-	arm_func_start ov00_func_021D6A24
-ov00_func_021D6A24: @ 0x021D6A24
+	arm_func_start Game_SetCurrentPlayerSubmode
+Game_SetCurrentPlayerSubmode: @ 0x021D6A24
 	push {r3, lr}
 	ldr ip, [r0, #0x38]
 	mov r3, r2
 	ldr r2, [ip, #0x160]
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021D6A3C
-ov00_func_021D6A3C: @ 0x021D6A3C
+	arm_func_start Game_SetOtherPlayersSubmode
+Game_SetOtherPlayersSubmode: @ 0x021D6A3C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -5744,15 +5744,15 @@ ov00_func_021D6A3C: @ 0x021D6A3C
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 .L_021D6A74:
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_021D6A50
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_021D6A84
-ov00_func_021D6A84: @ 0x021D6A84
+	arm_func_start Game_SetAllPlayersSubmode
+Game_SetAllPlayersSubmode: @ 0x021D6A84
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -5763,7 +5763,7 @@ ov00_func_021D6A84: @ 0x021D6A84
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_021D6A98
@@ -5896,18 +5896,18 @@ ov00_func_021D6BB8: @ 0x021D6BB8
 ov00_data_021D6C30: @ 0x021D6C30
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021D6C34
-ov00_func_021D6C34: @ 0x021D6C34
+	arm_func_start MainBg_Init
+MainBg_Init: @ 0x021D6C34
 	mov r1, #0
 	strh r1, [r0, #4]
 	bx lr
 
-	arm_func_start ov00_func_021D6C40
-ov00_func_021D6C40: @ 0x021D6C40
+	arm_func_start MainBg_Exit
+MainBg_Exit: @ 0x021D6C40
 	bx lr
 
-	arm_func_start ov00_func_021D6C44
-ov00_func_021D6C44: @ 0x021D6C44
+	arm_func_start MainBg_SetRegisters
+MainBg_SetRegisters: @ 0x021D6C44
 	mov r1, #0x4000000
 	ldr r0, [r1]
 	ldr r2, ov00_data_021D6CE4
@@ -5952,11 +5952,11 @@ ov00_func_021D6C44: @ 0x021D6C44
 ov00_data_021D6CE4: @ 0x021D6CE4
 	.word 0x00000504
 
-	arm_func_start ov00_func_021D6CE8
-ov00_func_021D6CE8: @ 0x021D6CE8
+	arm_func_start MainBg_Setup
+MainBg_Setup: @ 0x021D6CE8
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021D6C44
+	bl MainBg_SetRegisters
 	ldrh r0, [r4, #4]
 	tst r0, #1
 	bne .L_021D6D24
@@ -5975,7 +5975,7 @@ ov00_func_021D6CE8: @ 0x021D6CE8
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #0
-	bl ov00_func_021D6D48
+	bl MainBg_LoadPalettes
 	pop {r4, pc}
 	.global ov00_data_021D6D40
 ov00_data_021D6D40: @ 0x021D6D40
@@ -5984,8 +5984,8 @@ ov00_data_021D6D40: @ 0x021D6D40
 ov00_data_021D6D44: @ 0x021D6D44
 	.word 0x0222BFC8
 
-	arm_func_start ov00_func_021D6D48
-ov00_func_021D6D48: @ 0x021D6D48
+	arm_func_start MainBg_LoadPalettes
+MainBg_LoadPalettes: @ 0x021D6D48
 	push {r4, lr}
 	ldrh r2, [r0, #4]
 	mov r4, r1
@@ -6010,8 +6010,8 @@ ov00_func_021D6D48: @ 0x021D6D48
 ov00_data_021D6D98: @ 0x021D6D98
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D6D9C
-ov00_func_021D6D9C: @ 0x021D6D9C
+	arm_func_start MainBg_LoadScreens
+MainBg_LoadScreens: @ 0x021D6D9C
 	push {r3, lr}
 	ldr r0, ov00_data_021D6E40
 	mov r1, #0x4000
@@ -6075,18 +6075,18 @@ ov00_data_021D6E54: @ 0x021D6E54
 ov00_data_021D6E58: @ 0x021D6E58
 	.word 0x04000014
 
-	arm_func_start ov00_func_021D6E5C
-ov00_func_021D6E5C: @ 0x021D6E5C
+	arm_func_start SubBg_Exit
+SubBg_Exit: @ 0x021D6E5C
 	bx lr
 
-	arm_func_start ov00_func_021D6E60
-ov00_func_021D6E60: @ 0x021D6E60
+	arm_func_start SubBg_Init
+SubBg_Init: @ 0x021D6E60
 	mov r1, #0
 	strh r1, [r0, #4]
 	bx lr
 
-	arm_func_start ov00_func_021D6E6C
-ov00_func_021D6E6C: @ 0x021D6E6C
+	arm_func_start SubBg_SetRegisters
+SubBg_SetRegisters: @ 0x021D6E6C
 	ldr r1, ov00_data_021D6F18
 	mov r0, #0
 	ldr r2, [r1]
@@ -6134,11 +6134,11 @@ ov00_func_021D6E6C: @ 0x021D6E6C
 ov00_data_021D6F18: @ 0x021D6F18
 	.word 0x04001000
 
-	arm_func_start ov00_func_021D6F1C
-ov00_func_021D6F1C: @ 0x021D6F1C
+	arm_func_start SubBg_Setup
+SubBg_Setup: @ 0x021D6F1C
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021D6E6C
+	bl SubBg_SetRegisters
 	ldrh r0, [r4, #4]
 	tst r0, #1
 	bne .L_021D6F50
@@ -6171,8 +6171,8 @@ ov00_func_021D6F1C: @ 0x021D6F1C
 ov00_data_021D6F94: @ 0x021D6F94
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D6F98
-ov00_func_021D6F98: @ 0x021D6F98
+	arm_func_start SubBg_LoadScreens
+SubBg_LoadScreens: @ 0x021D6F98
 	push {r3, lr}
 	ldr r0, ov00_data_021D6FDC
 	mov r1, #0x4000
@@ -6591,7 +6591,7 @@ ov00_func_021D7464: @ 0x021D7464
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021D74D0
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r4, pc}
 	.global ov00_data_021D74CC
 ov00_data_021D74CC: @ 0x021D74CC
@@ -6847,9 +6847,9 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	popeq {r4, r5, r6, pc}
 	ldr r0, ov00_data_021D7940
 	mov r1, #0
-	bl ov00_func_022086BC
+	bl Smap_SetCurrentSquare
 	ldr r0, ov00_data_021D7940
-	bl ov00_func_022087AC
+	bl Smap_ClearMarkedSquares
 	ldr r0, ov00_data_021D7944
 	ldr r1, ov00_data_021D7948
 	mov r2, #0
@@ -6874,7 +6874,7 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	bl func_02042A30
 	ldr r0, ov00_data_021D7940
 	mov r1, r5
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	mov r0, r4
 	bl Square_GetOwner
 	mov r1, r0
@@ -6914,7 +6914,7 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	bl func_02042A30
 	ldr r0, ov00_data_021D7940
 	mov r1, #0
-	bl ov00_func_02208800
+	bl Smap_SetCurrentDistrict
 	ldr r0, ov00_data_021D793C
 	mov r1, #8
 	strh r1, [r0, #0x26]
@@ -6969,7 +6969,7 @@ ov00_func_021D7954: @ 0x021D7954
 	ldr r2, [r2, #0x160]
 	ldr r0, ov00_data_021D798C
 	sub r3, r1, #6
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 	pop {r3, pc}
 	.global ov00_data_021D798C
 ov00_data_021D798C: @ 0x021D798C
@@ -7045,8 +7045,8 @@ ov00_func_021D79D8: @ 0x021D79D8
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_021D7A70
-ov00_func_021D7A70: @ 0x021D7A70
+	arm_func_start Board_SetFlagsOfOwnedSquares
+Board_SetFlagsOfOwnedSquares: @ 0x021D7A70
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r4, ov00_data_021D7AE4
 	mov r5, #0
@@ -7446,7 +7446,7 @@ ov00_func_021D7F40: @ 0x021D7F40
 	ldr r2, [r4, #0x160]
 	ldr r0, ov00_data_021D7FF8
 	sub r3, r1, #4
-	bl ov00_func_021D6A14
+	bl Game_SetPlayerSubmode
 .L_021D7FCC:
 	add r1, sp, #8
 	str r1, [sp]
@@ -7528,8 +7528,8 @@ ov00_func_021D8080: @ 0x021D8080
 ov00_data_021D80B8: @ 0x021D80B8
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D80BC
-ov00_func_021D80BC: @ 0x021D80BC
+	arm_func_start SceneBoard_InitObjects
+SceneBoard_InitObjects: @ 0x021D80BC
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021D83F8
@@ -7643,7 +7643,7 @@ ov00_func_021D80BC: @ 0x021D80BC
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x60]
 	mov r0, #3
-	bl ov00_func_021D88F0
+	bl BoardRes_LoadObjChars
 	bl func_02052A24
 	mov r0, #3
 	bl func_02052F64
@@ -7653,15 +7653,15 @@ ov00_func_021D80BC: @ 0x021D80BC
 	mov r1, #0
 	bl ov00_func_021FCD88
 	ldr r0, ov00_data_021D845C
-	bl ov00_func_021FAC8C
+	bl MoveAnywhere_Init
 	ldr r0, ov00_data_021D8460
-	bl ov00_func_021FBAAC
+	bl BuyUnowned_Init
 	ldr r0, ov00_data_021D8464
-	bl ov00_func_021FC26C
+	bl BuildPhase_Init
 	ldr r0, ov00_data_021D8468
-	bl ov00_func_021D57A4
+	bl FlyToPlayer_Init
 	ldr r0, ov00_data_021D846C
-	bl ov00_func_02204464
+	bl EtcFreeWinPanel_Init
 	ldr r0, ov00_data_021D8470
 	bl ov00_func_021E76B0
 	ldr r0, ov00_data_021D8474
@@ -7689,35 +7689,35 @@ ov00_func_021D80BC: @ 0x021D80BC
 	ldr r0, ov00_data_021D84A0
 	bl ov00_func_021F8DF0
 	ldr r0, ov00_data_021D84A4
-	bl ov00_func_021FD918
+	bl Options_Init
 	ldr r0, ov00_data_021D84A8
-	bl ov00_func_021FCEC0
+	bl TakeoverMenu_Init
 	ldr r0, ov00_data_021D84AC
-	bl ov00_func_022050C0
+	bl MiseAreaKabuPanel_Init
 	ldr r0, ov00_data_021D84B0
-	bl ov00_func_022028D8
+	bl MisePanel_Init
 	ldr r0, ov00_data_021D84B4
-	bl ov00_func_022012FC
+	bl WinMoneyPanel_Init
 	ldr r0, ov00_data_021D84B8
-	bl ov00_func_021FF048
+	bl BoardMsg_Init
 	ldr r0, ov00_data_021D84BC
-	bl ov00_func_02201BFC
+	bl NumInput_Init
 	ldr r0, ov00_data_021D84C0
-	bl ov00_func_022023F4
+	bl EtcItadakiPanel_Init
 	ldr r0, ov00_data_021D84C4
-	bl ov00_func_0220386C
+	bl EtcHaitouPanel_Init
 	ldr r0, ov00_data_021D84C8
-	bl ov00_func_02203AB8
+	bl EtcLevelPanel_Init
 	ldr r0, ov00_data_021D84CC
 	bl ov00_func_02204020
 	ldr r0, ov00_data_021D84D0
-	bl ov00_func_02205390
+	bl EtcKabukaPanel_Init
 	ldr r0, ov00_data_021D84D4
-	bl ov00_func_02205C90
+	bl EtcAreaSlotPanel_Init
 	ldr r0, ov00_data_021D84D8
-	bl ov00_func_02206358
+	bl KyoubaiNameplatePanel_Init
 	ldr r0, ov00_data_021D84DC
-	bl ov00_func_02206A28
+	bl MarkPanel_Init
 	ldr r0, ov00_data_021D84E0
 	bl ov00_func_021E62A4
 	cmp r4, #0
@@ -7733,7 +7733,7 @@ ov00_func_021D80BC: @ 0x021D80BC
 .L_021D83D0:
 	mov r0, r5
 	mov r1, r6
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	mov r1, r0
 	ldr r0, [r4, #0x54]
 	bl ov00_func_021D905C
@@ -7922,8 +7922,8 @@ ov00_data_021D84E0: @ 0x021D84E0
 ov00_data_021D84E4: @ 0x021D84E4
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021D84E8
-ov00_func_021D84E8: @ 0x021D84E8
+	arm_func_start SceneBoard_SaveObjGfxFlags
+SceneBoard_SaveObjGfxFlags: @ 0x021D84E8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	tst r0, #1
 	beq .L_021D85DC
@@ -8057,11 +8057,11 @@ ov00_data_021D8644: @ 0x021D8644
 ov00_data_021D8648: @ 0x021D8648
 	.word 0x02229D04
 
-	arm_func_start ov00_func_021D864C
-ov00_func_021D864C: @ 0x021D864C
+	arm_func_start SceneBoard_LoadObjGfx
+SceneBoard_LoadObjGfx: @ 0x021D864C
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021D88F0
+	bl BoardRes_LoadObjChars
 	mov r0, r4
 	bl func_0205308C
 	tst r4, #1
@@ -8290,8 +8290,8 @@ ov00_data_021D88E8: @ 0x021D88E8
 ov00_data_021D88EC: @ 0x021D88EC
 	.word 0x02229D04
 
-	arm_func_start ov00_func_021D88F0
-ov00_func_021D88F0: @ 0x021D88F0
+	arm_func_start BoardRes_LoadObjChars
+BoardRes_LoadObjChars: @ 0x021D88F0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	tst r6, #1
@@ -8348,23 +8348,23 @@ ov00_data_021D89A0: @ 0x021D89A0
 ov00_data_021D89A4: @ 0x021D89A4
 	.word 0x022247B4
 
-	arm_func_start ov00_func_021D89A8
-ov00_func_021D89A8: @ 0x021D89A8
+	arm_func_start SceneBoard_FreeObjects
+SceneBoard_FreeObjects: @ 0x021D89A8
 	push {r3, lr}
 	ldr r0, ov00_data_021D8D5C
 	bl ov00_func_021E84D0
 	ldr r0, ov00_data_021D8D60
 	bl ov00_func_021FCDD4
 	ldr r0, ov00_data_021D8D64
-	bl ov00_func_021FC278
+	bl BuildPhase_Free
 	ldr r0, ov00_data_021D8D68
-	bl ov00_func_021FAC90
+	bl MoveAnywhere_Free
 	ldr r0, ov00_data_021D8D6C
-	bl ov00_func_021FBAB8
+	bl BuyUnowned_Free
 	ldr r0, ov00_data_021D8D70
-	bl ov00_func_021D57A8
+	bl FlyToPlayer_Free
 	ldr r0, ov00_data_021D8D74
-	bl ov00_func_02204484
+	bl EtcFreeWinPanel_Free
 	ldr r0, ov00_data_021D8D78
 	bl ov00_func_021E76E8
 	ldr r0, ov00_data_021D8D7C
@@ -8392,35 +8392,35 @@ ov00_func_021D89A8: @ 0x021D89A8
 	ldr r0, ov00_data_021D8DA8
 	bl ov00_func_021F8E10
 	ldr r0, ov00_data_021D8DAC
-	bl ov00_func_021FD924
+	bl Options_Free
 	ldr r0, ov00_data_021D8DB0
-	bl ov00_func_021FCECC
+	bl TakeoverMenu_Free
 	ldr r0, ov00_data_021D8DB4
-	bl ov00_func_022050E0
+	bl MiseAreaKabuPanel_FreeFile
 	ldr r0, ov00_data_021D8DB8
-	bl ov00_func_02202960
+	bl MisePanel_FreeFiles
 	ldr r0, ov00_data_021D8DBC
-	bl ov00_func_0220133C
+	bl WinMoneyPanel_Free
 	ldr r0, ov00_data_021D8DC0
-	bl ov00_func_021FF07C
+	bl BoardMsg_Free
 	ldr r0, ov00_data_021D8DC4
-	bl ov00_func_02201C08
+	bl NumInput_Free
 	ldr r0, ov00_data_021D8DC8
-	bl ov00_func_02202414
+	bl EtcItadakiPanel_FreeFile
 	ldr r0, ov00_data_021D8DCC
-	bl ov00_func_0220388C
+	bl EtcHaitouPanel_FreeFile
 	ldr r0, ov00_data_021D8DD0
-	bl ov00_func_02203AD8
+	bl EtcLevelPanel_FreeFiles
 	ldr r0, ov00_data_021D8DD4
 	bl ov00_func_0220402C
 	ldr r0, ov00_data_021D8DD8
-	bl ov00_func_022053C0
+	bl EtcKabukaPanel_FreeFiles
 	ldr r0, ov00_data_021D8DDC
-	bl ov00_func_02205CB0
+	bl EtcAreaSlotPanel_Free
 	ldr r0, ov00_data_021D8DE0
-	bl ov00_func_02206378
+	bl KyoubaiNameplatePanel_FreeFile
 	ldr r0, ov00_data_021D8DE4
-	bl ov00_func_02206A34
+	bl MarkPanel_FreeFiles
 	ldr r0, ov00_data_021D8DE8
 	bl ov00_func_021E62C4
 	bl func_020530A4
@@ -8604,8 +8604,8 @@ ov00_func_021D89A8: @ 0x021D89A8
 	mov r1, #0
 	str r1, [r0, #0x5c]
 .L_021D8D50:
-	bl ov00_func_021D9484
-	bl ov00_func_021D95BC
+	bl BoardRes_FreeMiseIcon
+	bl BoardRes_FreeWinnerKnce
 	pop {r3, pc}
 	.global ov00_data_021D8D5C
 ov00_data_021D8D5C: @ 0x021D8D5C
@@ -8719,8 +8719,8 @@ ov00_data_021D8DE8: @ 0x021D8DE8
 ov00_data_021D8DEC: @ 0x021D8DEC
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D8DF0
-ov00_func_021D8DF0: @ 0x021D8DF0
+	arm_func_start BoardRes_GetKnceByTag
+BoardRes_GetKnceByTag: @ 0x021D8DF0
 	push {r3, lr}
 	ldr r1, ov00_data_021D8EB0
 	mov r2, #0
@@ -8799,8 +8799,8 @@ ov00_data_021D8EC4: @ 0x021D8EC4
 ov00_data_021D8EC8: @ 0x021D8EC8
 	.word 0x022247CC
 
-	arm_func_start ov00_func_021D8ECC
-ov00_func_021D8ECC: @ 0x021D8ECC
+	arm_func_start BoardRes_GetObjVramByTag
+BoardRes_GetObjVramByTag: @ 0x021D8ECC
 	cmp r0, #1
 	bne .L_021D8F00
 	ldr r2, ov00_data_021D8F14
@@ -8834,8 +8834,8 @@ ov00_data_021D8F1C: @ 0x021D8F1C
 ov00_data_021D8F20: @ 0x021D8F20
 	.word 0x43555253
 
-	arm_func_start ov00_func_021D8F24
-ov00_func_021D8F24: @ 0x021D8F24
+	arm_func_start BoardRes_AllocFaceSprite
+BoardRes_AllocFaceSprite: @ 0x021D8F24
 	ldr r1, ov00_data_021D8F34
 	ldr ip, ov00_data_021D8F38
 	ldr r1, [r1, #0x54]
@@ -8845,10 +8845,10 @@ ov00_data_021D8F34: @ 0x021D8F34
 	.word 0x02228F6C
 	.global ov00_data_021D8F38
 ov00_data_021D8F38: @ 0x021D8F38
-	.word ov00_func_021D8F3C
+	.word BoardRes_AllocSprite
 
-	arm_func_start ov00_func_021D8F3C
-ov00_func_021D8F3C: @ 0x021D8F3C
+	arm_func_start BoardRes_AllocSprite
+BoardRes_AllocSprite: @ 0x021D8F3C
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	mov r1, #1
@@ -8867,8 +8867,8 @@ ov00_func_021D8F3C: @ 0x021D8F3C
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_021D8F80
-ov00_func_021D8F80: @ 0x021D8F80
+	arm_func_start BoardRes_SetFaceCell
+BoardRes_SetFaceCell: @ 0x021D8F80
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	lsl r1, r4, #0x10
@@ -9235,8 +9235,8 @@ ov00_func_021D92C4: @ 0x021D92C4
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov00_func_021D944C
-ov00_func_021D944C: @ 0x021D944C
+	arm_func_start BoardRes_LoadMiseIcon
+BoardRes_LoadMiseIcon: @ 0x021D944C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021D947C
@@ -9256,8 +9256,8 @@ ov00_data_021D947C: @ 0x021D947C
 ov00_data_021D9480: @ 0x021D9480
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D9484
-ov00_func_021D9484: @ 0x021D9484
+	arm_func_start BoardRes_FreeMiseIcon
+BoardRes_FreeMiseIcon: @ 0x021D9484
 	push {r3, lr}
 	ldr r0, ov00_data_021D94AC
 	ldr r0, [r0, #0x64]
@@ -9272,8 +9272,8 @@ ov00_func_021D9484: @ 0x021D9484
 ov00_data_021D94AC: @ 0x021D94AC
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D94B0
-ov00_func_021D94B0: @ 0x021D94B0
+	arm_func_start BoardRes_AllocMiseIconSprite
+BoardRes_AllocMiseIconSprite: @ 0x021D94B0
 	push {r4, lr}
 	ldr r0, ov00_data_021D94F0
 	mov r1, #1
@@ -9294,8 +9294,8 @@ ov00_func_021D94B0: @ 0x021D94B0
 ov00_data_021D94F0: @ 0x021D94F0
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D94F4
-ov00_func_021D94F4: @ 0x021D94F4
+	arm_func_start BoardRes_AllocMiseNormalSprite
+BoardRes_AllocMiseNormalSprite: @ 0x021D94F4
 	push {r3, r4, r5, lr}
 	mov r1, #1
 	mov r5, r0
@@ -9317,8 +9317,8 @@ ov00_func_021D94F4: @ 0x021D94F4
 ov00_data_021D9538: @ 0x021D9538
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D953C
-ov00_func_021D953C: @ 0x021D953C
+	arm_func_start BoardRes_SetSquareIconCell
+BoardRes_SetSquareIconCell: @ 0x021D953C
 	ldrb r3, [r1, #0x1c]
 	ldrb r2, [r1, #1]
 	sub r3, r3, #1
@@ -9336,8 +9336,8 @@ ov00_func_021D953C: @ 0x021D953C
 ov00_data_021D956C: @ 0x021D956C
 	.word 0x020301BC
 
-	arm_func_start ov00_func_021D9570
-ov00_func_021D9570: @ 0x021D9570
+	arm_func_start BoardRes_SetLotKindCell
+BoardRes_SetLotKindCell: @ 0x021D9570
 	push {r3, lr}
 	cmp r1, #6
 	bgt .L_021D9590
@@ -9351,8 +9351,8 @@ ov00_func_021D9570: @ 0x021D9570
 	bl Sprite_SetCell
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021D959C
-ov00_func_021D959C: @ 0x021D959C
+	arm_func_start BoardRes_LoadWinnerKnce
+BoardRes_LoadWinnerKnce: @ 0x021D959C
 	push {r3, lr}
 	ldr r0, ov00_data_021D95B4
 	bl Knce_LoadFile
@@ -9366,8 +9366,8 @@ ov00_data_021D95B4: @ 0x021D95B4
 ov00_data_021D95B8: @ 0x021D95B8
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D95BC
-ov00_func_021D95BC: @ 0x021D95BC
+	arm_func_start BoardRes_FreeWinnerKnce
+BoardRes_FreeWinnerKnce: @ 0x021D95BC
 	push {r3, lr}
 	ldr r0, ov00_data_021D95E4
 	ldr r0, [r0, #0x70]
@@ -9382,8 +9382,8 @@ ov00_func_021D95BC: @ 0x021D95BC
 ov00_data_021D95E4: @ 0x021D95E4
 	.word 0x02228F6C
 
-	arm_func_start ov00_func_021D95E8
-ov00_func_021D95E8: @ 0x021D95E8
+	arm_func_start BoardRes_AllocWinnerSprite
+BoardRes_AllocWinnerSprite: @ 0x021D95E8
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	mov r1, #1
@@ -9529,7 +9529,7 @@ ov00_func_021D9740: @ 0x021D9740
 .L_021D9770:
 	mov r0, fp
 	mov r1, r8
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	add r1, r0, #0x100
 	ldrsh r1, [r1, #0xbe]
 	cmp r1, #0xff
@@ -9560,7 +9560,7 @@ ov00_func_021D9740: @ 0x021D9740
 .L_021D97E0:
 	mov r0, fp
 	mov r1, r8
-	bl ov00_func_021D69C4
+	bl Game_GetPlayerByOrder
 	mov r1, r0
 	mov r0, sl
 	bl ov00_func_021D90F0
@@ -10287,16 +10287,16 @@ ov00_data_021DA180: @ 0x021DA180
 ov00_data_021DA184: @ 0x021DA184
 	.word 0x02222610
 
-	arm_func_start ov00_func_021DA188
-ov00_func_021DA188: @ 0x021DA188
+	arm_func_start BoardCursor_Init
+BoardCursor_Init: @ 0x021DA188
 	mov r1, #0
 	str r1, [r0]
 	str r1, [r0, #0x18]
 	str r1, [r0, #0x14]
 	bx lr
 
-	arm_func_start ov00_func_021DA19C
-ov00_func_021DA19C: @ 0x021DA19C
+	arm_func_start BoardCursor_Update
+BoardCursor_Update: @ 0x021DA19C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, [r6]
@@ -10317,8 +10317,8 @@ ov00_func_021DA19C: @ 0x021DA19C
 	bl ov00_func_021DA34C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_021DA1E4
-ov00_func_021DA1E4: @ 0x021DA1E4
+	arm_func_start BoardCursor_Draw
+BoardCursor_Draw: @ 0x021DA1E4
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r0

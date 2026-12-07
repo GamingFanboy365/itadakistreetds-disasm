@@ -45,7 +45,7 @@ constant arguments as an upload in the caller.
 
 ## Copying a heap palette into palette RAM
 
-The board (ov00) loads its palettes to the heap (`ov00_func_021D80BC` keeps
+The board (ov00) loads its palettes to the heap (`SceneBoard_InitObjects` keeps
 pointer + size pairs in the struct at `0x02228F6C`) and copies them with
 four helpers that take `(src, offset, size)`:
 
@@ -58,8 +58,8 @@ four helpers that take `(src, offset, size)`:
 
 They copy with the CPU when `size` is 0x1C or less, else with DMA
 (`MI_DmaCopy16`). The chat (`func_0209C19C`) and the shop
-(`Gfx_LoadObjPaletteFile`) use them too. `ov00_func_021D6D48` copies `sys_bg.icl` to main BG and
-`sys_m_obj.icl` to main OBJ; `ov00_func_021D6F1C` copies `sys_bg.icl` to sub
+(`Gfx_LoadObjPaletteFile`) use them too. `MainBg_LoadPalettes` copies `sys_bg.icl` to main BG and
+`sys_m_obj.icl` to main OBJ; `SubBg_Setup` copies `sys_bg.icl` to sub
 BG and `sys_s_obj.icl` to sub OBJ.
 
 ## Colours changed at run time

@@ -6024,7 +6024,7 @@ PlayerCtlBase_Construct: @ 0x022175D4
 	str r2, [r4, #0x514]
 	add r0, r0, #0x400
 	str r1, [r4, #0x504]
-	bl ov00_func_02209BFC
+	bl AiPad_Construct
 	add r0, r4, #0xd00
 	bl AITalk_ClearState
 	mov r2, #0
@@ -6121,7 +6121,7 @@ PlayerCtlBase_Construct: @ 0x022175D4
 	add r0, r4, #0x124
 	add r0, r0, #0x400
 	mov r1, r4
-	bl ov00_func_02209CA8
+	bl AiPad_SetOwner
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_02217850
@@ -6144,7 +6144,7 @@ PlayerCtlBase_Destruct: @ 0x02217858
 	beq .L_02217868
 	add r0, r4, #0x124
 	add r0, r0, #0x400
-	bl ov00_func_02209C54
+	bl AiPad_Destruct
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_0221788C
@@ -6164,7 +6164,7 @@ PlayerCtlBase_Delete: @ 0x02217890
 	beq .L_022178A0
 	add r0, r4, #0x124
 	add r0, r0, #0x400
-	bl ov00_func_02209C54
+	bl AiPad_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -6186,7 +6186,7 @@ PlayerCtlBase_DestructBase: @ 0x022178D0
 	beq .L_022178E0
 	add r0, r4, #0x124
 	add r0, r0, #0x400
-	bl ov00_func_02209C54
+	bl AiPad_Destruct
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_02217904
@@ -6239,7 +6239,7 @@ PlayerCtl_RunPad: @ 0x02217974
 	mov r2, lr
 	mov r3, ip
 	add r0, r0, #0x400
-	bl ov00_func_02209CC8
+	bl AiPad_Run
 	ldr r2, [r4, #0x60]
 	ldr r0, [r2, #0x184]
 	cmp r0, #0
