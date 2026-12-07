@@ -61,6 +61,7 @@ files. The code or other data files may still use it.
   * `sys/chancecard.bin`: a single 0xEB8-byte card that matches none of the
     loose file's 100 cards in palette, characters or screen. `make assets`
     draws it (`unverified/chancecard/files_narc_card_000.png`).
-  Still to check: whether the 3 extra `eff_data.bin` entries are used.
+  `ModelAnim_LoadEffEntryTo` accepts entry indices below 0xA7 (167), the
+  loose file's count. Still to check: whether any call loads entries 164-166.
 * Overlay 3 references `msg/*.bmg.l` (8 languages) and `NFTR` fonts. This is
   Nintendo Wi-Fi Connection library data, so probably not game content, but note it.
