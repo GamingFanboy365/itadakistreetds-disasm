@@ -3012,7 +3012,7 @@ ov00_func_021D480C: @ 0x021D480C
 	mov sl, r0
 	mov sb, r1
 	mov r8, r2
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	ldr r1, [r4, #0x4c]
 	mov r5, r0
 	cmp r1, #0

@@ -36,8 +36,8 @@ func_020382CC: @ 0x020382CC
 data_020382E0: @ 0x020382E0
 	.word Player_UpdateTotalAssets
 
-	arm_func_start func_020382E4
-func_020382E4: @ 0x020382E4
+	arm_func_start Player_OwnsSquareType0C
+Player_OwnsSquareType0C: @ 0x020382E4
 	ldr r1, data_02038330
 	mov r2, #0
 	ldr ip, [r1, #0x1a4]
@@ -436,8 +436,8 @@ data_0203876C: @ 0x0203876C
 data_02038770: @ 0x02038770
 	.word 0x021BA624
 
-	arm_func_start func_02038774
-func_02038774: @ 0x02038774
+	arm_func_start Player_GetCashAndStock
+Player_GetCashAndStock: @ 0x02038774
 	ldr r2, [r0, #0x190]
 	str r2, [r1]
 	ldr r2, [r0, #0x198]
@@ -448,8 +448,8 @@ func_02038774: @ 0x02038774
 	str r0, [r1, #8]
 	bx lr
 
-	arm_func_start func_02038798
-func_02038798: @ 0x02038798
+	arm_func_start Player_CashStockPlusShops75
+Player_CashStockPlusShops75: @ 0x02038798
 	ldr r2, [r0, #0x194]
 	mov r1, #0x4b
 	mul r1, r2, r1

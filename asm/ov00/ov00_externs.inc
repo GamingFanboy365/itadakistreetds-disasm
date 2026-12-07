@@ -362,10 +362,10 @@
 	.type func_020331C0, %function
 	.set func_02033244, 0x02033244
 	.type func_02033244, %function
-	.set func_02033260, 0x02033260
-	.type func_02033260, %function
-	.set func_02033278, 0x02033278
-	.type func_02033278, %function
+	.set Util_DecWrap, 0x02033260
+	.type Util_DecWrap, %function
+	.set Util_IncWrap, 0x02033278
+	.type Util_IncWrap, %function
 	.set func_02033290, 0x02033290
 	.type func_02033290, %function
 	.set func_020332A8, 0x020332A8
@@ -492,8 +492,8 @@
 	.type func_0203829C, %function
 	.set func_020382BC, 0x020382BC
 	.type func_020382BC, %function
-	.set func_020382E4, 0x020382E4
-	.type func_020382E4, %function
+	.set Player_OwnsSquareType0C, 0x020382E4
+	.type Player_OwnsSquareType0C, %function
 	.set func_02038334, 0x02038334
 	.type func_02038334, %function
 	.set Player_AddCash, 0x0203833C
@@ -518,10 +518,10 @@
 	.type func_020386A0, %function
 	.set func_02038724, 0x02038724
 	.type func_02038724, %function
-	.set func_02038774, 0x02038774
-	.type func_02038774, %function
-	.set func_02038798, 0x02038798
-	.type func_02038798, %function
+	.set Player_GetCashAndStock, 0x02038774
+	.type Player_GetCashAndStock, %function
+	.set Player_CashStockPlusShops75, 0x02038798
+	.type Player_CashStockPlusShops75, %function
 	.set func_020387F0, 0x020387F0
 	.type func_020387F0, %function
 	.set func_02038980, 0x02038980

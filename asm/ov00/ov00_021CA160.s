@@ -3624,7 +3624,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	bl ov00_func_021D47F4
 	mov r4, r0
 	ldr r0, [r7, #0xc]
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	cmp r4, r0
 	ble .L_021CCFF4
 	ldr r1, [r7, #0xc]
@@ -8469,7 +8469,7 @@ ChanceEvt_SellStock: @ 0x021D0A54
 .L_021D0AA4:
 	ldr r0, [r4, #0x28]
 	add r1, sp, #0
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r0, [sp, #4]
 	ldr r1, [r4, #0x28]
 	cmp r0, #0
@@ -9225,7 +9225,7 @@ ChanceEvt_PayToGoToBank: @ 0x021D13D8
 	bne .L_021D1508
 	ldr r0, [r4, #0x28]
 	add r1, sp, #4
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r0, [sp, #0xc]
 	mov r2, #0
 	cmp r0, #0x64
@@ -9636,7 +9636,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	bl ov00_func_021D47F4
 	mov r5, r0
 	ldr r0, [r4, #0x28]
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	cmp r5, r0
 	ble .L_021D197C
 	mov r2, #1

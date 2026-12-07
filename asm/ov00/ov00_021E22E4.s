@@ -9086,7 +9086,7 @@ ov00_func_021E93D4: @ 0x021E93D4
 	bl func_0204F33C
 	mov r0, r4
 	add r1, r5, #0x28
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r0, ov00_data_021E9530
 	ldr r1, [r5, #0x24]
 	mov r2, #0xd

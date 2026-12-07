@@ -1685,7 +1685,7 @@ ov00_func_0220BA10: @ 0x0220BA10
 .L_0220BA48:
 	ldr r0, [r6, #0x60]
 	add r1, sp, #0
-	bl func_02038774
+	bl Player_GetCashAndStock
 	cmp r5, #7
 	addls pc, pc, r5, lsl #2
 .L_0220BA5C:
@@ -4824,7 +4824,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	add r2, r0, #0x100
 	ldrsh r2, [r2, #0xbe]
 	smlabb r6, r2, r3, r4
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r2, [sl, #0x60]
 	mov r0, sl
 	add r2, r2, #0x100
@@ -5879,7 +5879,7 @@ ov00_func_0220EEE8: @ 0x0220EEE8
 	add r1, sp, #0x38
 	str r0, [sb, #0xd78]
 	ldr r0, [sb, #0x60]
-	bl func_02038774
+	bl Player_GetCashAndStock
 	mov r0, #0
 	bl func_020355CC
 	ldr r8, [r0, #0x19c]

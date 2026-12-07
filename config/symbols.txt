@@ -1484,3 +1484,10 @@ ov00 021DB5A4 BoardCmdStart54_SetCamera        # cmd 84: distance arg0<<10, angl
 ov00 021DB634 BoardCmdStart55_CameraToOffset   # cmd 85: Camera_SetGoalXZ(board state +0x110 + arg0<<12, +0x118 + arg1<<12)
 ov00 021DB66C BoardCmdStart56_CameraToSquare   # cmd 86: Camera_LookAtSquare(board camera, square arg0)
 ov00 021DB69C BoardCmdStart57_CameraToDistrict # cmd 87: Camera_LookAtDistrict(board camera, district arg0)
+
+# --- found by the overlay-call seed pass ---
+arm9 02033260 Util_DecWrap               # (p, min, max): --*p; below min -> max
+arm9 02033278 Util_IncWrap               # (p, min, max): ++*p; above max -> min
+arm9 02038774 Player_GetCashAndStock     # (player, out[3]): cash, stock value, cash + stock value
+arm9 02038798 Player_CashStockPlusShops75  # cash + stock value + shop value * 75 / 100 (hardware divider)
+arm9 020382E4 Player_OwnsSquareType0C    # any square with owner == player +0x160 and type (+1) 0xC

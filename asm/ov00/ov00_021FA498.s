@@ -1786,7 +1786,7 @@ ov00_func_021FBABC: @ 0x021FBABC
 	mov r0, r4
 	add r1, r5, #0x24
 	str r4, [r5, #0x1c]
-	bl func_02038774
+	bl Player_GetCashAndStock
 	mov r0, #0x17
 	bl ov00_func_021E0054
 	mov r0, r5
@@ -2310,7 +2310,7 @@ Board_PickUnownedShopToBuy: @ 0x021FC024
 	bl func_02034F74
 	mov r5, r0
 	ldr r0, [r4, #0x1c]
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	cmp r5, r0
 	bgt .L_021FC17C
 	mov r0, r4
@@ -2456,7 +2456,7 @@ ov00_func_021FC27C: @ 0x021FC27C
 	bl TextSprite_InitValue
 	mov r0, r4
 	add r1, r5, #0x20
-	bl func_02038774
+	bl Player_GetCashAndStock
 	mov r1, r4
 	ldr r0, ov00_data_021FC354
 	add r2, r5, #0x20
@@ -2796,7 +2796,7 @@ Build_PickShopType: @ 0x021FC598
 	adc r1, ip, #0
 	lsr r7, r2, #0xc
 	orr r7, r7, r1, lsl #20
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	str r4, [sp]
 	str r0, [sp, #4]
 	mov r0, #0
@@ -2869,7 +2869,7 @@ Build_PickShopType: @ 0x021FC598
 .L_021FC834:
 	ldr r0, [r6, #0x1c]
 	add r1, r6, #0x20
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r0, ov00_data_021FC8C4
 	bl ov00_func_02203854
 	ldr r1, [r6, #0x1c]

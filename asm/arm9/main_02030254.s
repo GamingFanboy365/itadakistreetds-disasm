@@ -4125,8 +4125,8 @@ func_02033244: @ 0x02033244
 	str r0, [r1, #4]
 	bx lr
 
-	arm_func_start func_02033260
-func_02033260: @ 0x02033260
+	arm_func_start Util_DecWrap
+Util_DecWrap: @ 0x02033260
 	ldr r3, [r0]
 	sub r3, r3, #1
 	cmp r3, r1
@@ -4134,8 +4134,8 @@ func_02033260: @ 0x02033260
 	str r3, [r0]
 	bx lr
 
-	arm_func_start func_02033278
-func_02033278: @ 0x02033278
+	arm_func_start Util_IncWrap
+Util_IncWrap: @ 0x02033278
 	ldr r3, [r0]
 	add r3, r3, #1
 	cmp r3, r2

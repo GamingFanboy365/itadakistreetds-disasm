@@ -894,7 +894,7 @@ ov00_func_021EAE28: @ 0x021EAE28
 	bl func_0204F33C
 	mov r0, r4
 	add r1, r5, #0x28
-	bl func_02038774
+	bl Player_GetCashAndStock
 	add r0, r5, #0x128
 	bl ov00_func_021FF048
 	bl ov00_func_021D94B0
@@ -1417,7 +1417,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	bl ov00_func_021D6FE8
 	ldr r0, [r5, #0x38]
 	add r1, sp, #8
-	bl func_02038774
+	bl Player_GetCashAndStock
 	mov r0, #0xc
 	str r0, [sp]
 	ldr r1, [r5, #0x38]
@@ -3016,7 +3016,7 @@ ov00_func_021EC894: @ 0x021EC894
 	bne .L_021EC964
 	ldr r0, [r8, #0x28]
 	add r1, sp, #0
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r1, [r8, #0x28]
 	ldr r0, ov00_data_021ECA7C
 	add r2, sp, #0
@@ -4619,7 +4619,7 @@ ov00_func_021EDD18: @ 0x021EDD18
 	ldr sl, [r6, #0x38]
 	mov r1, r8
 	mov r0, sl
-	bl func_02038774
+	bl Player_GetCashAndStock
 	mov r0, r5
 	mov r1, sl
 	mov r2, r8
@@ -6819,7 +6819,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	bl func_020424C0
 	ldr r0, [r5, #0x24]
 	add r1, sp, #4
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r0, ov00_data_021F0378
 	ldr r1, [r5, #0x24]
 	add r2, sp, #4
@@ -6827,7 +6827,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	bl ov00_func_02201360
 	ldr r0, [r5, #0x48]
 	add r1, sp, #4
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r1, [r5, #0x48]
 	add r0, r5, #0x60
 	add r2, sp, #4

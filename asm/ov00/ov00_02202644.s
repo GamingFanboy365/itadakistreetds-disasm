@@ -4611,7 +4611,7 @@ ov00_func_0220639C: @ 0x0220639C
 	ldr r6, [r0, #0x28]
 	mov r1, r4
 	mov r0, r6
-	bl func_02038774
+	bl Player_GetCashAndStock
 	mov r0, r7
 	mov r1, r6
 	mov r2, r4

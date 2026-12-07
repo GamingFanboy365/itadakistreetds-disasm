@@ -8435,7 +8435,7 @@ ov00_func_021E0464: @ 0x021E0464
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl func_02033278
+	bl Util_IncWrap
 	b .L_021E0494
 .L_021E04C4:
 	ldr r0, [sp]
@@ -8732,7 +8732,7 @@ ov00_func_021E07F0: @ 0x021E07F0
 	mov r0, r5
 	mov r1, r4
 	sub r2, r2, #1
-	bl func_02033278
+	bl Util_IncWrap
 	ldr r0, [r7, #0x14]
 	ldr r1, [sp]
 	add r0, r0, #0x370
@@ -8812,7 +8812,7 @@ ov00_func_021E08AC: @ 0x021E08AC
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl func_02033260
+	bl Util_DecWrap
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370
@@ -8857,7 +8857,7 @@ ov00_func_021E08AC: @ 0x021E08AC
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl func_02033278
+	bl Util_IncWrap
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370
@@ -9167,13 +9167,13 @@ ov00_func_021E0D24: @ 0x021E0D24
 	cmp r7, #4
 	blt .L_021E0DEC
 	mov r0, r4
-	bl func_020382E4
+	bl Player_OwnsSquareType0C
 	movs fp, r0
 	beq .L_021E0E58
 	bl ov00_func_021D8080
 	mov r7, r0
 	mov r0, r4
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	ldr r1, ov00_data_021E0F88
 	lsl r2, r7, #1
 	ldrh r1, [r1, r2]
@@ -9414,7 +9414,7 @@ ov00_func_021E104C: @ 0x021E104C
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl func_02033260
+	bl Util_DecWrap
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370
@@ -9459,7 +9459,7 @@ ov00_func_021E104C: @ 0x021E104C
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl func_02033278
+	bl Util_IncWrap
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370

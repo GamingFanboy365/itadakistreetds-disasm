@@ -7058,7 +7058,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	str r1, [r5, #0x3c]
 	mov r0, r4
 	add r1, r5, #0x20
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldrsh r1, [r5, #0x34]
 	ldr r0, [r5, #0x2c]
 	bl func_02034F74
@@ -7129,7 +7129,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	ldrbeq r1, [r2, #2]
 	cmpeq r1, #0
 	bne .L_021F81A4
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	ldr r1, [r5, #0x30]
 	cmp r1, r0
 	mov r0, r5
@@ -7161,7 +7161,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F81E4:
 	ldr r4, [r5, #0x30]
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	cmp r4, r0
 	ble .L_021F8204
 	mov r0, r5
@@ -7625,7 +7625,7 @@ Square_AskBuyShop: @ 0x021F8514
 	mov r2, #0x12
 	bl BoardMsg_ShowMsg
 	ldr r0, [r5, #0x1c]
-	bl func_02038798
+	bl Player_CashStockPlusShops75
 	mov r1, #0
 	str r1, [sp]
 	stmib sp, {r0, r1}
@@ -7679,7 +7679,7 @@ Square_AskBuyShop: @ 0x021F8514
 .L_021F87F4:
 	ldr r0, [r5, #0x1c]
 	add r1, r5, #0x20
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r0, ov00_data_021F8838
 	bl ov00_func_02203854
 	b .L_021F8828
@@ -8211,7 +8211,7 @@ ov00_func_021F8E40: @ 0x021F8E40
 	bl func_0204F33C
 	mov r0, r5
 	add r1, sp, #0
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r0, ov00_data_021F8EF4
 	mov r1, r5
 	add r2, sp, #0
@@ -8917,7 +8917,7 @@ Invest_Begin: @ 0x021F960C
 	bl ov00_func_022028D8
 	mov r0, r5
 	add r1, r6, #0x8c
-	bl func_02038774
+	bl Player_GetCashAndStock
 	ldr r1, [r6, #0x20]
 	ldr r0, ov00_data_021F99A8
 	add r2, r6, #0x8c
@@ -9638,7 +9638,7 @@ Invest_AskInvest: @ 0x021F9D34
 	moveq r2, #0
 	str r2, [r0, #0x18]
 	ldr r0, [r5, #0x20]
-	bl func_02038774
+	bl Player_GetCashAndStock
 	b .L_021FA244
 .L_021FA040:
 	mov r0, #0xa
