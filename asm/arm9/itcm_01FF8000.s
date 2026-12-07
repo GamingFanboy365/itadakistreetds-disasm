@@ -406,8 +406,8 @@ data_01FF849C: @ 0x01FF849C
 data_01FF84A0: @ 0x01FF84A0
 	.word 0x027FFE3C
 
-	arm_func_start func_01FF84A4
-func_01FF84A4: @ 0x01FF84A4
+	arm_func_start OSi_DoResetSystem
+OSi_DoResetSystem: @ 0x01FF84A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_01FF84DC
@@ -430,8 +430,8 @@ data_01FF84DC: @ 0x01FF84DC
 data_01FF84E0: @ 0x01FF84E0
 	.word 0x04000208
 
-	arm_func_start func_01FF84E4
-func_01FF84E4: @ 0x01FF84E4
+	arm_func_start MIi_DmaSetParams
+MIi_DmaSetParams: @ 0x01FF84E4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -485,8 +485,8 @@ data_01FF858C: @ 0x01FF858C
 data_01FF8590: @ 0x01FF8590
 	.word 0x81400001
 
-	arm_func_start func_01FF8594
-func_01FF8594: @ 0x01FF8594
+	arm_func_start MIi_DmaSetParams_noInt
+MIi_DmaSetParams_noInt: @ 0x01FF8594
 	mov ip, #0xc
 	mul ip, r0, ip
 	add r0, ip, #0xb0
@@ -561,7 +561,7 @@ func_01FF861C: @ 0x01FF861C
 	mov r1, sb
 	mov r2, fp
 	orr r3, r4, r7, lsr #2
-	bl func_01FF84E4
+	bl MIi_DmaSetParams
 	subs r8, r8, r7
 	add sb, sb, r7
 	bne .L_01FF866C

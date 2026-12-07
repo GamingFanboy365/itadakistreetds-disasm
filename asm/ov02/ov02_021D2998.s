@@ -1861,7 +1861,7 @@ Result_BuildStageClearInfo: @ 0x021D4114
 	ldr r2, ov02_data_021D4508
 	add r0, sp, #8
 	mov r1, #0x14
-	bl Utf16_Snprintf
+	bl swprintf
 	b .L_021D4414
 .L_021D43F8:
 	add r0, r0, #1
@@ -1870,7 +1870,7 @@ Result_BuildStageClearInfo: @ 0x021D4114
 	ldr r2, ov02_data_021D450C
 	add r0, sp, #8
 	mov r1, #0x14
-	bl Utf16_Snprintf
+	bl swprintf
 .L_021D4414:
 	mov ip, #0
 	mov r1, #1

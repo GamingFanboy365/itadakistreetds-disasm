@@ -4032,7 +4032,7 @@ MapSelect_PrintMapValue: @ 0x021F64DC
 	add r0, sp, #0
 	mov r1, #0x14
 	str r3, [ip, #0x70]
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_021F6570
 	add r1, sp, #0
 	mov r2, #1

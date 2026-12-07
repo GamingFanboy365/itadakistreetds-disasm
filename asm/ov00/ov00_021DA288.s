@@ -8272,7 +8272,7 @@ BoardCasino_PickRandom: @ 0x021E026C
 	ldr r0, ov00_data_021E031C
 	ldr r0, [r0, #0x20]
 	lsr r0, r0, #8
-	bl func_0202D940
+	bl _u32_div_f
 	mov r3, #0
 	mov r5, r3
 	cmp r4, #0

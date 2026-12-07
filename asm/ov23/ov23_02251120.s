@@ -3122,7 +3122,7 @@ ov23_func_02253998: @ 0x02253998
 	add r0, sp, #4
 	lsr r3, ip, #0x10
 	str lr, [sp]
-	bl Utf16_Snprintf
+	bl swprintf
 	b .L_02253A38
 .L_022539FC:
 	smull r1, lr, r3, r0
@@ -3139,7 +3139,7 @@ ov23_func_02253998: @ 0x02253998
 	add r0, sp, #4
 	lsr r3, ip, #0x10
 	str lr, [sp]
-	bl Utf16_Snprintf
+	bl swprintf
 .L_02253A38:
 	ldr r1, [r4]
 	add r0, r4, #0x60

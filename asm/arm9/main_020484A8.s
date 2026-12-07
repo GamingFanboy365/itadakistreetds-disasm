@@ -3840,7 +3840,7 @@ func_0204B5A4: @ 0x0204B5A4
 	sub r1, r0, #0xe
 	add r0, r2, r1
 	sub r0, r0, #1
-	bl func_0202D940
+	bl _u32_div_f
 	add r0, r0, #0x1f
 	lsr r0, r0, #2
 	lsl r5, r0, #4
@@ -4603,16 +4603,16 @@ func_0204BF54: @ 0x0204BF54
 	add r1, sp, #0x14
 	mov r2, r7
 	mov r3, r6
-	bl func_0201C13C
+	bl MB_Init
 	cmp r0, #0
 	beq .L_0204C0A4
 	bl OS_Terminate
 .L_0204C0A4:
 	mov r0, #0x100
 	mov r1, #3
-	bl func_0201C028
+	bl MB_SetParentCommParam
 	ldr r0, data_0204C0D0
-	bl func_02019140
+	bl MB_CommSetParentStateCallback
 	mov r0, #1
 	bl func_0204C78C
 	add sp, sp, #0x7c
@@ -4635,7 +4635,7 @@ func_0204C0D4: @ 0x0204C0D4
 	mov r0, #2
 	bl func_0204C78C
 	mov r0, r4
-	bl func_0201BCF0
+	bl MB_StartParentFromIdle
 	cmp r0, #0
 	beq .L_0204C104
 	mov r0, #7
@@ -4671,7 +4671,7 @@ func_0204C11C: @ 0x0204C11C
 	add r6, sp, #0
 .L_0204C164:
 	mov r0, r6
-	bl func_02019F9C
+	bl MB_GetSegmentLength
 	movs r7, r0
 	beq .L_0204C1E0
 	bl Mem_GetAllocatableSize
@@ -4687,13 +4687,13 @@ func_0204C11C: @ 0x0204C11C
 	beq .L_0204C1E0
 	mov r0, r6
 	mov r2, r7
-	bl func_02019B30
+	bl MB_ReadSegment
 	cmp r0, #0
 	beq .L_0204C1CC
 	ldr r1, data_0204C1FC
 	mov r0, r5
 	ldr r1, [r1, #8]
-	bl func_020197C4
+	bl MB_RegisterFile
 	cmp r0, #0
 	movne r4, #1
 .L_0204C1CC:
@@ -4720,7 +4720,7 @@ func_0204C200: @ 0x0204C200
 	push {r4, lr}
 	mov r1, #1
 	mov r4, r0
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, r4
@@ -4732,7 +4732,7 @@ func_0204C224: @ 0x0204C224
 	push {r4, lr}
 	mov r1, #0
 	mov r4, r0
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L_0204C248
 	mov r0, r4
@@ -4760,7 +4760,7 @@ func_0204C27C: @ 0x0204C27C
 	push {r4, lr}
 	mov r1, #2
 	mov r4, r0
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L_0204C2A0
 	mov r0, r4
@@ -4832,7 +4832,7 @@ func_0204C33C: @ 0x0204C33C
 	tst r0, r5, lsl r6
 	beq .L_0204C37C
 	mov r0, r6
-	bl func_02019048
+	bl MB_CommIsBootable
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -4862,7 +4862,7 @@ func_0204C39C: @ 0x0204C39C
 	beq .L_0204C3E8
 	mov r0, r6
 	mov r1, r4
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	orrne r0, r7, r5, lsl r6
 	lslne r0, r0, #0x10
@@ -4894,7 +4894,7 @@ func_0204C420: @ 0x0204C420
 	push {r3, lr}
 	mov r0, #6
 	bl func_0204C78C
-	bl func_0201BBE0
+	bl MB_End
 	pop {r3, pc}
 
 	arm_func_start func_0204C434
@@ -4994,7 +4994,7 @@ func_0204C434: @ 0x0204C434
 	bl func_0204C7AC
 	cmp r0, #0
 	bne .L_0204C564
-	bl func_0201BBE0
+	bl MB_End
 .L_0204C564:
 	ldr r0, data_0204C77C
 	ldr r1, [r0, #0x10]
@@ -5019,7 +5019,7 @@ func_0204C434: @ 0x0204C434
 	strh r2, [r1, #0x1c]
 	bl func_0204C200
 	mov r0, r5
-	bl func_020190A4
+	bl MB_CommGetChildUser
 	cmp r0, #0
 	beq .L_0204C5DC
 	ldr r3, data_0204C788
@@ -5080,7 +5080,7 @@ func_0204C434: @ 0x0204C434
 	ldrh r0, [r0, #0x24]
 	cmp r1, r0
 	popne {r3, r4, r5, pc}
-	bl func_0201BBE0
+	bl MB_End
 	pop {r3, r4, r5, pc}
 .L_0204C6A0:
 	bl func_0204C79C
@@ -5338,7 +5338,7 @@ func_0204C928: @ 0x0204C928
 	strh r2, [r1, #0x26]
 	bl OS_RestoreInterrupts
 	mov r0, r4
-	bl func_0201BA34
+	bl MB_DisconnectChild
 	pop {r3, r4, r5, pc}
 	.global data_0204C9A8
 data_0204C9A8: @ 0x0204C9A8
@@ -6132,7 +6132,7 @@ data_0204D2B8: @ 0x0204D2B8
 func_0204D2BC: @ 0x0204D2BC
 	push {r3, lr}
 	ldr r0, data_0204D314
-	bl func_020156C0
+	bl WM_EndKeySharing
 	cmp r0, #0
 	beq .L_0204D2DC
 	bl Wireless_SetError
@@ -7078,7 +7078,7 @@ func_0204DE08: @ 0x0204DE08
 	mov r0, #3
 	bl Wireless_SetSysState
 	ldr r0, data_0204DE5C
-	bl func_020156C0
+	bl WM_EndKeySharing
 	cmp r0, #0
 	beq .L_0204DE44
 	bl Wireless_SetError

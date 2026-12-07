@@ -330,8 +330,8 @@
 	.word 0x6AAF9046
 	.word 0xD53CBB87
 
-	thumb_func_start func_02000514
-func_02000514: @ 0x02000514
+	thumb_func_start SVC_WaitByLoop
+SVC_WaitByLoop: @ 0x02000514
 	svc #3
 	bx lr
 	.word 0x9B1F41F2
@@ -447,8 +447,8 @@ func_02000514: @ 0x02000514
 	.word 0x58CA72C2
 	.byte 0x5C, 0x38
 
-	thumb_func_start func_020006D6
-func_020006D6: @ 0x020006D6
+	thumb_func_start SVC_CpuSet
+SVC_CpuSet: @ 0x020006D6
 	svc #0xb
 	bx lr
 	.byte 0xE6, 0xCC
@@ -593,8 +593,8 @@ _start: @ 0x02000800
 	add r1, r1, #0x3c
 	ldr r0, data_02000930
 	str r0, [r1]
-	bl func_0202E080
-	bl func_0203336C
+	bl _fp_init
+	bl NitroStartUp
 	bl __call_static_initializers
 	ldr r1, data_02000934
 	ldr lr, data_02000938
@@ -819,8 +819,8 @@ data_02000B58: @ 0x02000B58
 data_02000B5C: @ 0x02000B5C
 	.word 0x0005707D
 
-	arm_func_start func_02000B60
-func_02000B60: @ 0x02000B60
+	arm_func_start OSi_ReferSymbol
+OSi_ReferSymbol: @ 0x02000B60
 	bx lr
 	.word 0x020CEB00
 	.word 0x020CEB18
@@ -7976,8 +7976,8 @@ data_020062BC: @ 0x020062BC
 data_020062C0: @ 0x020062C0
 	.word 0x020CE440
 
-	arm_func_start func_020062C4
-func_020062C4: @ 0x020062C4
+	arm_func_start OS_IrqDummy
+OS_IrqDummy: @ 0x020062C4
 	bx lr
 
 	arm_func_start OS_SetIrqStackChecker
@@ -8538,7 +8538,7 @@ OSi_DoLockByWord: @ 0x02006854
 	mov r4, #0x400
 .L_0200687C:
 	mov r0, r4
-	blx func_02000514
+	blx SVC_WaitByLoop
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
@@ -8573,7 +8573,7 @@ OS_InitLock: @ 0x020068A8
 	mov r4, #0x400
 .L_020068F8:
 	mov r0, r4
-	blx func_02000514
+	blx SVC_WaitByLoop
 	ldrh r0, [r5, #6]
 	cmp r0, #0
 	bne .L_020068F8
@@ -9389,8 +9389,8 @@ string_put_char: @ 0x020073A0
 	str r1, [r0, #4]
 	bx lr
 
-	arm_func_start func_020073CC
-func_020073CC: @ 0x020073CC
+	arm_func_start OS_IsThreadAvailable
+OS_IsThreadAvailable: @ 0x020073CC
 	ldr r0, data_020073D8
 	ldr r0, [r0]
 	bx lr

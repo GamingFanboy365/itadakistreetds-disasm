@@ -48,7 +48,7 @@ InitCryptKey: @ 0x02080C0C
 	add r1, sb, #0x74
 	add r0, sb, r0
 	mov r2, #8
-	bl func_0207DBD0
+	bl GOACryptInit
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, pc}
 	.global data_02080CB4
@@ -59,11 +59,11 @@ data_02080CB4: @ 0x02080CB4
 SBServerListCleanup: @ 0x02080CB8
 	push {r4, lr}
 	mov r4, r0
-	bl func_02080CF0
+	bl SBServerListDisconnect
 	mov r0, r4
 	bl SBServerListClear
 	mov r0, r4
-	bl func_0207EE04
+	bl SBRefStrHashCleanup
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq .L_02080CE4
@@ -73,8 +73,8 @@ SBServerListCleanup: @ 0x02080CB8
 	str r0, [r4, #4]
 	pop {r4, pc}
 
-	arm_func_start func_02080CF0
-func_02080CF0: @ 0x02080CF0
+	arm_func_start SBServerListDisconnect
+SBServerListDisconnect: @ 0x02080CF0
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x7c]
@@ -89,22 +89,22 @@ func_02080CF0: @ 0x02080CF0
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_02080D28
-	bl func_02099CD8
+	bl closesocket
 .L_02080D28:
 	mvn r1, #0
 	mov r0, r4
 	str r1, [r4, #0x4b0]
 	mov r1, #1
 	str r1, [r4]
-	bl func_02080D54
+	bl FreeKeyList
 	mvn r1, #0
 	mov r0, r4
 	str r1, [r4, #0x484]
-	bl func_02080DC4
+	bl FreePopularValues
 	pop {r4, pc}
 
-	arm_func_start func_02080D54
-func_02080D54: @ 0x02080D54
+	arm_func_start FreeKeyList
+FreeKeyList: @ 0x02080D54
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -136,8 +136,8 @@ func_02080D54: @ 0x02080D54
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02080DC4
-func_02080DC4: @ 0x02080DC4
+	arm_func_start FreePopularValues
+FreePopularValues: @ 0x02080DC4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -290,11 +290,11 @@ SBServerListConnectAndQuery: @ 0x02080E10
 	strb r0, [r1, #1]
 	ldr r0, [r5, #0x4b0]
 	ldr r2, [sp, #4]
-	bl func_02099B60
+	bl send
 	cmp r0, #0
 	bgt .L_02081024
 	mov r0, r5
-	bl func_02080CF0
+	bl SBServerListDisconnect
 	add sp, sp, #0x30c
 	mov r0, #3
 	pop {r4, r5, r6, r7, pc}
@@ -349,14 +349,14 @@ SendWithRetry: @ 0x02081084
 	mov r2, r8
 	mov r3, r5
 	sub r6, r6, #1
-	bl func_02099B60
+	bl send
 	mov r7, r0
 	cmp r7, #0
 	bgt .L_02081114
 	cmp r6, #0
 	blt .L_02081114
 	mov r0, sl
-	bl func_02080CF0
+	bl SBServerListDisconnect
 	mov r0, sl
 	mov r1, r5
 	mov r2, r5
@@ -468,7 +468,7 @@ BufferAddData: @ 0x02081240
 	ldr r0, [r6]
 	mov r4, r3
 	mov r5, r2
-	bl func_0202112C
+	bl memcpy
 	ldr r0, [r4]
 	add r0, r0, r5
 	str r0, [r4]
@@ -529,7 +529,7 @@ BufferAddNTS: @ 0x020812F4
 	ldr r0, [r4]
 	mov r1, r7
 	mov r2, r5
-	bl func_0202112C
+	bl memcpy
 	ldr r0, [r6]
 	add r0, r0, r5
 	str r0, [r6]
@@ -569,7 +569,7 @@ ServerListConnect: @ 0x0208134C
 	add r0, sp, #8
 	strb r2, [sp, #1]
 	strh r1, [sp, #2]
-	bl func_02099A74
+	bl inet_addr
 	mvn r1, #0
 	str r0, [sp, #4]
 	cmp r0, r1
@@ -599,7 +599,7 @@ ServerListConnect: @ 0x0208134C
 	mov r0, #2
 	mov r1, #1
 	mov r2, #0
-	bl func_02099CF4
+	bl socket
 	str r0, [r4, #0x4b0]
 	ldr r0, [r4, #0x4b0]
 	mvn r1, #0
@@ -610,13 +610,13 @@ ServerListConnect: @ 0x0208134C
 .L_0208143C:
 	add r1, sp, #0
 	mov r2, #8
-	bl func_02099C20
+	bl connect
 	cmp r0, #0
 	addeq sp, sp, #0x88
 	moveq r0, #0
 	popeq {r4, pc}
 	ldr r0, [r4, #0x4b0]
-	bl func_02099CD8
+	bl closesocket
 	mvn r0, #0
 	str r0, [r4, #0x4b0]
 	mov r0, #3
@@ -655,7 +655,7 @@ sb_serverlist_StringHash: @ 0x02081480
 	bne .L_020814A0
 .L_020814C4:
 	mov r0, ip
-	bl func_0202D940
+	bl _u32_div_f
 	mov r0, r1
 	add sp, sp, #4
 	ldm sp!, {pc}
@@ -713,7 +713,7 @@ ErrorDisconnect: @ 0x020814E0
 	mov r1, #4
 	blx ip
 	mov r0, r4
-	bl func_02080CF0
+	bl SBServerListDisconnect
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 	.global data_0208159C
@@ -752,7 +752,7 @@ SBServerListInit: @ 0x020815A4
 	str r1, [r7]
 	bl SBAllocateServerList
 	mov r0, r7
-	bl func_0207EE54
+	bl SBRefStrHash
 	mov r1, r6
 	add r0, r7, #0xc
 	bl strcpy
@@ -794,7 +794,7 @@ SBServerListInit: @ 0x020815A4
 	mov r0, #0
 	str r0, [r7, #0x5cc]
 	bl current_time
-	bl func_02023714
+	bl srand
 	bl SocketStartUp
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
@@ -840,7 +840,7 @@ SBReleaseStr: @ 0x02081704
 	sub sp, sp, #0xc
 	mov r5, r0
 	str r1, [sp]
-	bl func_0207EE54
+	bl SBRefStrHash
 	add r1, sp, #0
 	bl TableLookup
 	movs r4, r0
@@ -862,7 +862,7 @@ SBReleaseStr: @ 0x02081704
 	addne sp, sp, #0xc
 	popne {r4, r5, pc}
 	mov r0, r5
-	bl func_0207EE54
+	bl SBRefStrHash
 	add r1, sp, #0
 	bl TableRemove
 	add sp, sp, #0xc
@@ -881,7 +881,7 @@ SBRefStr: @ 0x02081784
 	mov r4, r1
 	mov r5, r0
 	str r4, [sp]
-	bl func_0207EE54
+	bl SBRefStrHash
 	add r1, sp, #0
 	bl TableLookup
 	cmp r0, #0
@@ -897,7 +897,7 @@ SBRefStr: @ 0x02081784
 	mov r1, #1
 	mov r0, r5
 	str r1, [sp, #4]
-	bl func_0207EE54
+	bl SBRefStrHash
 	add r1, sp, #0
 	bl TableEnter
 	ldr r0, [sp]
@@ -1053,7 +1053,7 @@ SBServerListFindServerByIP: @ 0x02081984
 	bl ArrayNth
 	ldr r5, [r0]
 	mov r0, r5
-	bl func_0207EC28
+	bl SBServerGetPublicInetAddress
 	cmp r8, r0
 	bne .L_020819E8
 	mov r0, r5
@@ -1157,16 +1157,16 @@ SBServerListSort: @ 0x02081A9C
 	bx ip
 	.global data_02081AFC
 data_02081AFC: @ 0x02081AFC
-	.word func_02081CD4
+	.word IntKeyCompare
 	.global data_02081B00
 data_02081B00: @ 0x02081B00
-	.word func_02081BF4
+	.word FloatKeyCompare
 	.global data_02081B04
 data_02081B04: @ 0x02081B04
-	.word func_02081B84
+	.word StrCaseKeyCompare
 	.global data_02081B08
 data_02081B08: @ 0x02081B08
-	.word func_02081B14
+	.word StrNoCaseKeyCompare
 	.global data_02081B0C
 data_02081B0C: @ 0x02081B0C
 	.word 0x021C6DBC
@@ -1174,8 +1174,8 @@ data_02081B0C: @ 0x02081B0C
 data_02081B10: @ 0x02081B10
 	.word ArraySort
 
-	arm_func_start func_02081B14
-func_02081B14: @ 0x02081B14
+	arm_func_start StrNoCaseKeyCompare
+StrNoCaseKeyCompare: @ 0x02081B14
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r2, data_02081B7C
@@ -1194,7 +1194,7 @@ func_02081B14: @ 0x02081B14
 	bl SBServerGetStringValueA
 	mov r1, r0
 	mov r0, r4
-	bl func_0202B7D0
+	bl strcasecmp
 	ldr r1, data_02081B7C
 	ldr r1, [r1]
 	ldr r1, [r1, #0x49c]
@@ -1209,8 +1209,8 @@ data_02081B7C: @ 0x02081B7C
 data_02081B80: @ 0x02081B80
 	.word 0x020C1CD8
 
-	arm_func_start func_02081B84
-func_02081B84: @ 0x02081B84
+	arm_func_start StrCaseKeyCompare
+StrCaseKeyCompare: @ 0x02081B84
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r2, data_02081BEC
@@ -1244,8 +1244,8 @@ data_02081BEC: @ 0x02081BEC
 data_02081BF0: @ 0x02081BF0
 	.word 0x020C1CD8
 
-	arm_func_start func_02081BF4
-func_02081BF4: @ 0x02081BF4
+	arm_func_start FloatKeyCompare
+FloatKeyCompare: @ 0x02081BF4
 	push {r4, r5, r6, lr}
 	ldr r3, data_02081CD0
 	mov r2, #0
@@ -1254,7 +1254,7 @@ func_02081BF4: @ 0x02081BF4
 	ldr r0, [r0]
 	ldr r1, [r3, #0x498]
 	mov r3, r2
-	bl func_0207EC30
+	bl SBServerGetFloatValueA
 	ldr r3, data_02081CD0
 	mov r2, #0
 	mov r4, r0
@@ -1263,7 +1263,7 @@ func_02081BF4: @ 0x02081BF4
 	ldr r1, [r0, #0x498]
 	mov r0, r5
 	mov r3, r2
-	bl func_0207EC30
+	bl SBServerGetFloatValueA
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1306,8 +1306,8 @@ func_02081BF4: @ 0x02081BF4
 data_02081CD0: @ 0x02081CD0
 	.word 0x021C6DBC
 
-	arm_func_start func_02081CD4
-func_02081CD4: @ 0x02081CD4
+	arm_func_start IntKeyCompare
+IntKeyCompare: @ 0x02081CD4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r2, data_02081D34
@@ -1316,14 +1316,14 @@ func_02081CD4: @ 0x02081CD4
 	ldr r5, [r1]
 	ldr r1, [r2, #0x498]
 	mov r2, #0
-	bl func_0207EC6C
+	bl SBServerGetIntValueA
 	ldr r1, data_02081D34
 	mov r4, r0
 	ldr r1, [r1]
 	mov r0, r5
 	ldr r1, [r1, #0x498]
 	mov r2, #0
-	bl func_0207EC6C
+	bl SBServerGetIntValueA
 	ldr r1, data_02081D34
 	sub r0, r4, r0
 	ldr r1, [r1]
@@ -1336,8 +1336,8 @@ func_02081CD4: @ 0x02081CD4
 data_02081D34: @ 0x02081D34
 	.word 0x021C6DBC
 
-	arm_func_start func_02081D38
-func_02081D38: @ 0x02081D38
+	arm_func_start CheckDuplicate
+CheckDuplicate: @ 0x02081D38
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r1, data_02081DD0
 	ldr r0, data_02081DD4
@@ -1386,20 +1386,20 @@ data_02081DD0: @ 0x02081DD0
 data_02081DD4: @ 0x02081DD4
 	.word 0x00000474
 
-	arm_func_start func_02081DD8
-func_02081DD8: @ 0x02081DD8
+	arm_func_start Free_Disused
+Free_Disused: @ 0x02081DD8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_02081E10
 	mov r0, #8
 	ldr r1, [r1]
 	mov r2, #0xc
-	bl func_02082080
+	bl DWCi_AC_Free
 	ldr r0, data_02081E14
 	ldr r2, data_02081E18
 	ldr r1, [r0]
 	mov r0, #0x10
-	bl func_02082080
+	bl DWCi_AC_Free
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_02081E10
@@ -1412,18 +1412,18 @@ data_02081E14: @ 0x02081E14
 data_02081E18: @ 0x02081E18
 	.word 0x00000D18
 
-	arm_func_start func_02081E1C
-func_02081E1C: @ 0x02081E1C
+	arm_func_start DWCi_ConvConnectAPType
+DWCi_ConvConnectAPType: @ 0x02081E1C
 	cmp r0, #2
 	subhi r0, r0, #3
 	andhi r0, r0, #0xff
 	bx lr
 
-	arm_func_start func_02081E2C
-func_02081E2C: @ 0x02081E2C
+	arm_func_start DWCi_AC_SetApType
+DWCi_AC_SetApType: @ 0x02081E2C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_02081E1C
+	bl DWCi_ConvConnectAPType
 	ldr r1, data_02081E4C
 	ldr r1, [r1]
 	strb r0, [r1, #0x17]
@@ -1433,8 +1433,8 @@ func_02081E2C: @ 0x02081E2C
 data_02081E4C: @ 0x02081E4C
 	.word 0x021C6DD0
 
-	arm_func_start func_02081E50
-func_02081E50: @ 0x02081E50
+	arm_func_start DWCi_AC_GetError
+DWCi_AC_GetError: @ 0x02081E50
 	ldr r0, data_02081E60
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -1443,22 +1443,22 @@ func_02081E50: @ 0x02081E50
 data_02081E60: @ 0x02081E60
 	.word 0x021C6DD0
 
-	arm_func_start func_02081E64
-func_02081E64: @ 0x02081E64
+	arm_func_start DWCi_AC_SetError
+DWCi_AC_SetError: @ 0x02081E64
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	str r5, [r4, #0xc]
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	strb r0, [r4, #0xa]
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02081E90
-func_02081E90: @ 0x02081E90
+	arm_func_start DWCi_AC_GetPhase
+DWCi_AC_GetPhase: @ 0x02081E90
 	ldr r0, data_02081EA0
 	ldr r0, [r0]
 	ldrb r0, [r0, #9]
@@ -1467,15 +1467,15 @@ func_02081E90: @ 0x02081E90
 data_02081EA0: @ 0x02081EA0
 	.word 0x021C6DD0
 
-	arm_func_start func_02081EA4
-func_02081EA4: @ 0x02081EA4
+	arm_func_start DWCi_AC_SetPhase
+DWCi_AC_SetPhase: @ 0x02081EA4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r5, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	strb r6, [r5, #9]
 	cmp r6, #0x10
@@ -1487,7 +1487,7 @@ func_02081EA4: @ 0x02081EA4
 	cmp r6, #7
 	popls {r4, r5, r6, pc}
 	ldrb r0, [r4, #0xd0d]
-	bl func_02081E1C
+	bl DWCi_ConvConnectAPType
 	strb r0, [r5, #0x15]
 	ldrb r0, [r4, #0xd13]
 	add r0, r4, r0, lsl #2
@@ -1495,8 +1495,8 @@ func_02081EA4: @ 0x02081EA4
 	strb r0, [r5, #0x14]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02081F08
-func_02081F08: @ 0x02081F08
+	arm_func_start DWCi_AC_GetMemPtr
+DWCi_AC_GetMemPtr: @ 0x02081F08
 	ands r1, r0, #1
 	ldrne r0, data_02081F5C
 	ldrne r0, [r0]
@@ -1534,17 +1534,17 @@ data_02081F68: @ 0x02081F68
 data_02081F6C: @ 0x02081F6C
 	.word 0x021C6DC0
 
-	arm_func_start func_02081F70
-func_02081F70: @ 0x02081F70
+	arm_func_start DWCi_AC_FreeAll
+DWCi_AC_FreeAll: @ 0x02081F70
 	push {r4, lr}
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	ldrb r0, [r4, #8]
 	ands r0, r0, #0x10
 	beq .L_02081FB4
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrb r3, [r4, #8]
 	mov r1, r0
 	ldr r2, data_0208207C
@@ -1558,7 +1558,7 @@ func_02081F70: @ 0x02081F70
 	ands r0, r0, #8
 	beq .L_02081FE8
 	mov r0, #8
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrb r2, [r4, #8]
 	mov r1, r0
 	mov r0, #8
@@ -1572,7 +1572,7 @@ func_02081F70: @ 0x02081F70
 	ands r0, r0, #4
 	beq .L_0208201C
 	mov r0, #4
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrb r2, [r4, #8]
 	mov r1, r0
 	mov r0, #4
@@ -1586,7 +1586,7 @@ func_02081F70: @ 0x02081F70
 	ands r0, r0, #2
 	beq .L_02082050
 	mov r0, #2
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrb r2, [r4, #8]
 	mov r1, r0
 	mov r0, #2
@@ -1611,14 +1611,14 @@ func_02081F70: @ 0x02081F70
 data_0208207C: @ 0x0208207C
 	.word 0x00000D18
 
-	arm_func_start func_02082080
-func_02082080: @ 0x02082080
+	arm_func_start DWCi_AC_Free
+DWCi_AC_Free: @ 0x02082080
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #1
 	mov r5, r1
 	mov r4, r2
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrb r2, [r0, #8]
 	ands r1, r2, r6
 	popeq {r4, r5, r6, pc}
@@ -1632,14 +1632,14 @@ func_02082080: @ 0x02082080
 	blx r3
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020820C8
-func_020820C8: @ 0x020820C8
+	arm_func_start DWCi_AC_Alloc
+DWCi_AC_Alloc: @ 0x020820C8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #1
 	mov r4, r1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrb r1, [r0, #8]
 	ands r2, r1, r5
 	addne sp, sp, #4
@@ -1654,14 +1654,14 @@ func_020820C8: @ 0x020820C8
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02082114
-func_02082114: @ 0x02082114
+	arm_func_start DWCi_AC_InsertApInfo
+DWCi_AC_InsertApInfo: @ 0x02082114
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #0x10
 	mov r4, r1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r1, r0
 	mov r0, r4
 	add r1, r1, r5, lsl #8
@@ -1670,11 +1670,11 @@ func_02082114: @ 0x02082114
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02082148
-func_02082148: @ 0x02082148
+	arm_func_start DWC_AC_Destroy
+DWC_AC_Destroy: @ 0x02082148
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	strb r0, [sp]
 	ldrb r0, [sp]
 	cmp r0, #0
@@ -1682,21 +1682,21 @@ func_02082148: @ 0x02082148
 	cmp r0, #0x12
 	bne .L_0208217C
 .L_0208216C:
-	bl func_02081F70
+	bl DWCi_AC_FreeAll
 	add sp, sp, #4
 	mov r0, #1
 	ldm sp!, {pc}
 .L_0208217C:
 	add r0, sp, #0
-	bl func_0208322C
+	bl DWCi_AC_CloseNetwork
 	ldrb r0, [sp]
-	bl func_02081EA4
+	bl DWCi_AC_SetPhase
 	mov r0, #0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02082198
-func_02082198: @ 0x02082198
+	arm_func_start DWC_AC_GetApType
+DWC_AC_GetApType: @ 0x02082198
 	push {r4, lr}
 	ldr r0, data_020821D8
 	mov r4, #0xff
@@ -1704,7 +1704,7 @@ func_02082198: @ 0x02082198
 	cmp r0, #0
 	moveq r0, r4
 	popeq {r4, pc}
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	cmp r0, #0xa
 	blo .L_020821D0
 	cmp r0, #0x10
@@ -1718,11 +1718,11 @@ func_02082198: @ 0x02082198
 data_020821D8: @ 0x020821D8
 	.word 0x021C6DD0
 
-	arm_func_start func_020821DC
-func_020821DC: @ 0x020821DC
+	arm_func_start DWC_AC_GetStatus
+DWC_AC_GetStatus: @ 0x020821DC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	cmp r0, #1
 	addls sp, sp, #4
 	movls r0, #0
@@ -1755,15 +1755,15 @@ func_020821DC: @ 0x020821DC
 	addeq sp, sp, #4
 	moveq r0, #4
 	ldmeq sp!, {pc}
-	bl func_02083448
+	bl DWCi_AC_GetResult
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02082274
-func_02082274: @ 0x02082274
+	arm_func_start DWC_AC_Process
+DWC_AC_Process: @ 0x02082274
 	push {r4, r5, lr}
 	sub sp, sp, #4
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	mov r5, r0
 	cmp r5, #1
 	bne .L_02082298
@@ -1777,7 +1777,7 @@ func_02082274: @ 0x02082274
 	mov r4, r0
 	bl func_02084164
 	mov r5, r0
-	bl func_02081EA4
+	bl DWCi_AC_SetPhase
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	b .L_0208230C
@@ -1790,28 +1790,28 @@ func_02082274: @ 0x02082274
 .L_020822D4:
 	cmp r5, #0xa
 	bhs .L_020822E8
-	bl func_0208390C
+	bl DWCi_AC_ConnectRetryAP
 	mov r5, r0
 	b .L_0208230C
 .L_020822E8:
 	cmp r5, #0x10
 	bhs .L_020822FC
-	bl func_020846B0
+	bl DWCi_AC_ConnectTest
 	mov r5, r0
 	b .L_0208230C
 .L_020822FC:
 	cmp r5, #0x11
 	bne .L_0208230C
-	bl func_0208349C
+	bl DWCi_AC_Error
 	mov r5, r0
 .L_0208230C:
 	mov r0, r5
-	bl func_02081EA4
+	bl DWCi_AC_SetPhase
 	cmp r5, #0x10
 	bne .L_02082334
-	bl func_02081D38
+	bl CheckDuplicate
 	mov r4, r0
-	bl func_02081DD8
+	bl Free_Disused
 	add sp, sp, #4
 	mov r0, r4
 	pop {r4, r5, pc}
@@ -1820,13 +1820,13 @@ func_02082274: @ 0x02082274
 	addne sp, sp, #4
 	movne r0, #0
 	popne {r4, r5, pc}
-	bl func_02081DD8
+	bl Free_Disused
 	mvn r0, #0
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02082354
-func_02082354: @ 0x02082354
+	arm_func_start DWC_AC_Create
+DWC_AC_Create: @ 0x02082354
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -1851,22 +1851,22 @@ func_02082354: @ 0x02082354
 	strb r2, [r3, #0x16]
 	mov r0, #0x10
 	strb r2, [r3, #8]
-	bl func_020820C8
+	bl DWCi_AC_Alloc
 	ldr r2, data_02082504
 	mov r1, #0x2300
 	str r0, [r2]
 	mov r0, #2
-	bl func_020820C8
+	bl DWCi_AC_Alloc
 	ldr r2, data_02082508
 	mov r1, #0x58
 	str r0, [r2]
 	mov r0, #4
-	bl func_020820C8
+	bl DWCi_AC_Alloc
 	ldr r2, data_0208250C
 	mov r1, #0xc
 	str r0, [r2]
 	mov r0, #8
-	bl func_020820C8
+	bl DWCi_AC_Alloc
 	ldr r2, data_02082510
 	ldr r1, data_02082504
 	str r0, [r2]
@@ -1929,7 +1929,7 @@ func_02082354: @ 0x02082354
 	cmp r0, #4
 	blt .L_020824F4
 .L_020824E8:
-	bl func_02081F70
+	bl DWCi_AC_FreeAll
 	mov r0, #0
 	pop {r4, pc}
 .L_020824F4:
@@ -1954,8 +1954,8 @@ data_0208250C: @ 0x0208250C
 data_02082510: @ 0x02082510
 	.word 0x021C6DCC
 
-	arm_func_start func_02082514
-func_02082514: @ 0x02082514
+	arm_func_start SortList
+SortList: @ 0x02082514
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xcc
 	ldr r2, data_02082610
@@ -2025,8 +2025,8 @@ func_02082514: @ 0x02082514
 data_02082610: @ 0x02082610
 	.word 0x00000444
 
-	arm_func_start func_02082614
-func_02082614: @ 0x02082614
+	arm_func_start UpDateList
+UpDateList: @ 0x02082614
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldrh r4, [r1, #2]
@@ -2063,8 +2063,8 @@ func_02082614: @ 0x02082614
 data_02082690: @ 0x02082690
 	.word 0x00000444
 
-	arm_func_start func_02082694
-func_02082694: @ 0x02082694
+	arm_func_start SetDataListTail
+SetDataListTail: @ 0x02082694
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr lr, data_020826F8
@@ -2094,8 +2094,8 @@ func_02082694: @ 0x02082694
 data_020826F8: @ 0x020826F8
 	.word 0x0000046C
 
-	arm_func_start func_020826FC
-func_020826FC: @ 0x020826FC
+	arm_func_start AddList
+AddList: @ 0x020826FC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r3
 	ldrb r3, [r6, #0xd12]
@@ -2142,7 +2142,7 @@ func_020826FC: @ 0x020826FC
 	bne .L_020827C4
 	mov r3, r6
 	and r0, r0, #0xff
-	bl func_02082694
+	bl SetDataListTail
 	ldrb r0, [r6, #0xd12]
 	mov r4, #0xa
 	cmp r0, #0xa
@@ -2152,7 +2152,7 @@ func_020826FC: @ 0x020826FC
 .L_020827C4:
 	mov r0, r4
 	mov r3, r6
-	bl func_02082614
+	bl UpDateList
 .L_020827D0:
 	mov r0, r4
 	pop {r4, r5, r6, r7, r8, pc}
@@ -2160,15 +2160,15 @@ func_020826FC: @ 0x020826FC
 data_020827D8: @ 0x020827D8
 	.word 0x00000474
 
-	arm_func_start func_020827DC
-func_020827DC: @ 0x020827DC
+	arm_func_start CompareListDiff
+CompareListDiff: @ 0x020827DC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r4, r0
 	ldrh r2, [r4, #0xa]
 	mov sl, r1
 	cmp r2, #0x20
 	bne .L_02082800
-	bl func_02082904
+	bl DWCi_AC_CheckNintendoSSID
 	cmp r0, #0
 	popgt {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02082800:
@@ -2207,8 +2207,8 @@ func_020827DC: @ 0x020827DC
 data_02082870: @ 0x02082870
 	.word 0x0000047C
 
-	arm_func_start func_02082874
-func_02082874: @ 0x02082874
+	arm_func_start CompareList
+CompareList: @ 0x02082874
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -2217,7 +2217,7 @@ func_02082874: @ 0x02082874
 	mov r4, r2
 	cmp r3, #0x20
 	bne .L_020828A4
-	bl func_02082904
+	bl DWCi_AC_CheckNintendoSSID
 	cmp r0, #0
 	addgt sp, sp, #4
 	popgt {r4, r5, r6, r7, r8, sb, pc}
@@ -2250,13 +2250,13 @@ func_02082874: @ 0x02082874
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02082904
-func_02082904: @ 0x02082904
+	arm_func_start DWCi_AC_CheckNintendoSSID
+DWCi_AC_CheckNintendoSSID: @ 0x02082904
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	ldrb r0, [r4, #0xd0c]
 	lsl r0, r0, #0x1c
@@ -2272,7 +2272,7 @@ func_02082904: @ 0x02082904
 	cmp r0, #1
 	bne .L_02082964
 	add r0, r5, #0xc
-	bl func_02084CBC
+	bl DWCi_AC_CheckNintendoUsbAP
 	cmp r0, #1
 	addeq sp, sp, #4
 	moveq r0, #6
@@ -2292,7 +2292,7 @@ func_02082904: @ 0x02082904
 	cmp r0, #1
 	bne .L_020829AC
 	add r0, r5, #0xc
-	bl func_02084D5C
+	bl DWCi_AC_CheckNintendoShopAP
 	cmp r0, #1
 	addeq sp, sp, #4
 	moveq r0, #7
@@ -2302,20 +2302,20 @@ func_02082904: @ 0x02082904
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_020829B8
-func_020829B8: @ 0x020829B8
+	arm_func_start DWCi_AC_GetBeacon
+DWCi_AC_GetBeacon: @ 0x020829B8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
 	mov r0, #0x10
 	mvn r6, #0
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r1, #1
 	strb r1, [r0, #0xb]
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	cmp r0, #3
 	beq .L_02082A08
 	cmp r0, #4
@@ -2347,14 +2347,14 @@ func_020829B8: @ 0x020829B8
 	ldrb r1, [r4, #0xd10]
 	mov r0, r7
 	add r2, r4, #0x300
-	bl func_02082874
+	bl CompareList
 	mov r6, r0
 	b .L_02082B0C
 .L_02082A60:
 	ldrb r1, [r4, #0xd10]
 	mov r0, r7
 	add r2, r4, #0x300
-	bl func_02082874
+	bl CompareList
 	mov r6, r0
 	b .L_02082B0C
 .L_02082A78:
@@ -2367,7 +2367,7 @@ func_020829B8: @ 0x020829B8
 	mov r1, r4
 	sub r2, r2, #1
 	and r5, r2, #0xff
-	bl func_020827DC
+	bl CompareListDiff
 	movs r6, r0
 	bmi .L_02082B0C
 	ldr r0, data_02082B3C
@@ -2385,7 +2385,7 @@ func_020829B8: @ 0x020829B8
 	mov r0, r7
 	mov r1, #1
 	ldrb r5, [r4, #0xd11]
-	bl func_02082874
+	bl CompareList
 	movs r6, r0
 	bmi .L_02082B0C
 	ldrb r1, [r4, #0xd0f]
@@ -2404,9 +2404,9 @@ func_020829B8: @ 0x020829B8
 	mov r1, r7
 	mov r2, r5
 	mov r3, r4
-	bl func_020826FC
+	bl AddList
 	mov r1, r4
-	bl func_02082514
+	bl SortList
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 	.global data_02082B3C
@@ -2418,7 +2418,7 @@ DWCi_AC_CallBackWCM: @ 0x02082B40
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrsh r1, [r4]
 	cmp r1, #5
 	bne .L_02082BB8
@@ -2453,11 +2453,11 @@ DWCi_AC_CallBackWCM: @ 0x02082B40
 	cmp r1, #7
 	popne {r4, pc}
 	ldr r0, [r4, #4]
-	bl func_020829B8
+	bl DWCi_AC_GetBeacon
 	pop {r4, pc}
 
-	arm_func_start func_02082BCC
-func_02082BCC: @ 0x02082BCC
+	arm_func_start GetWepKey
+GetWepKey: @ 0x02082BCC
 	push {r4, lr}
 	mov r4, r2
 	cmp r1, #9
@@ -2521,7 +2521,7 @@ func_02082BCC: @ 0x02082BCC
 	mov r0, #0xc0
 	mla r0, r2, r0, r1
 	add r1, r4, #2
-	bl func_02084CAC
+	bl DWCi_AC_GetNintendoUSBWepKey
 	b .L_02082CAC
 .L_02082C88:
 	mov r1, #2
@@ -2563,8 +2563,8 @@ GetPowerMode: @ 0x02082CE0
 	movne r0, #0x20000
 	bx lr
 
-	arm_func_start func_02082CFC
-func_02082CFC: @ 0x02082CFC
+	arm_func_start GetConnectType
+GetConnectType: @ 0x02082CFC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -2583,7 +2583,7 @@ func_02082CFC: @ 0x02082CFC
 	cmp r0, #0x20
 	bne .L_02082D60
 	mov r0, sb
-	bl func_02082904
+	bl DWCi_AC_CheckNintendoSSID
 	cmp r0, #0
 	str r0, [sp]
 	movle r0, #0
@@ -2594,7 +2594,7 @@ func_02082CFC: @ 0x02082CFC
 	cmp r0, #8
 	bne .L_02082D84
 	mov r0, sb
-	bl func_02083820
+	bl DWCi_AC_CheckFreespot
 	cmp r0, #0
 	str r0, [sp]
 	moveq r0, #0
@@ -2684,8 +2684,8 @@ func_02082CFC: @ 0x02082CFC
 data_02082EA0: @ 0x02082EA0
 	.word 0x00000D0C
 
-	arm_func_start func_02082EA4
-func_02082EA4: @ 0x02082EA4
+	arm_func_start ConnectAP
+ConnectAP: @ 0x02082EA4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	bl WCM_GetPhase
@@ -2774,8 +2774,8 @@ func_02082EA4: @ 0x02082EA4
 data_02082FDC: @ 0x02082FDC
 	.word 0x00000CB8
 
-	arm_func_start func_02082FE0
-func_02082FE0: @ 0x02082FE0
+	arm_func_start ConnectStart
+ConnectStart: @ 0x02082FE0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -2783,7 +2783,7 @@ func_02082FE0: @ 0x02082FE0
 	add r3, r5, #0x470
 	mov r1, #0xc0
 	mla r4, r2, r1, r3
-	bl func_02082CFC
+	bl GetConnectType
 	ldr r1, data_020830F8
 	strb r0, [r5, #0xd0d]
 	add r0, r5, r1
@@ -2794,7 +2794,7 @@ func_02082FE0: @ 0x02082FE0
 	ldrb r1, [r5, #0xd0d]
 	mov r0, r5
 	add r2, r5, r2
-	bl func_02082BCC
+	bl GetWepKey
 	cmp r0, #0
 	beq .L_020830A4
 	ldrb r0, [r5, #0xd0b]
@@ -2856,28 +2856,28 @@ data_020830F8: @ 0x020830F8
 	arm_func_start DWCi_AC_ConnectAP
 DWCi_AC_ConnectAP: @ 0x020830FC
 	push {r4, lr}
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	mov r4, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	cmp r4, #7
 	beq .L_02083124
 	cmp r4, #8
 	beq .L_02083130
 	b .L_02083138
 .L_02083124:
-	bl func_02082FE0
+	bl ConnectStart
 	mov r4, r0
 	b .L_02083138
 .L_02083130:
-	bl func_02082EA4
+	bl ConnectAP
 	mov r4, r0
 .L_02083138:
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_02083140
-func_02083140: @ 0x02083140
+	arm_func_start CloseSocket
+CloseSocket: @ 0x02083140
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl SOCL_CalmDown
@@ -2900,8 +2900,8 @@ func_02083140: @ 0x02083140
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0208318C
-func_0208318C: @ 0x0208318C
+	arm_func_start DisConnectAP
+DisConnectAP: @ 0x0208318C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl WCM_GetPhase
@@ -2956,7 +2956,7 @@ func_0208318C: @ 0x0208318C
 	b .L_02083220
 .L_0208320C:
 	mov r0, #0
-	bl func_02081E64
+	bl DWCi_AC_SetError
 	add sp, sp, #4
 	mvn r0, #0
 	ldm sp!, {pc}
@@ -2965,14 +2965,14 @@ func_0208318C: @ 0x0208318C
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0208322C
-func_0208322C: @ 0x0208322C
+	arm_func_start DWCi_AC_CloseNetwork
+DWCi_AC_CloseNetwork: @ 0x0208322C
 	push {r4, lr}
 	mov r4, r0
 	ldrb r0, [r4]
 	cmp r0, #0xa
 	bhi .L_02083274
-	bl func_0208318C
+	bl DisConnectAP
 	cmp r0, #1
 	moveq r0, #0
 	strbeq r0, [r4]
@@ -2988,15 +2988,15 @@ func_0208322C: @ 0x0208322C
 .L_02083274:
 	cmp r0, #0xe
 	bne .L_02083290
-	bl func_0208940C
-	bl func_0208948C
+	bl DWC_Netcheck_Abort
+	bl DWC_Netcheck_Destroy
 	mov r0, #0xc
 	strb r0, [r4]
 	b .L_020832A8
 .L_02083290:
 	cmp r0, #0x12
 	bhs .L_020832A8
-	bl func_02083140
+	bl CloseSocket
 	cmp r0, #1
 	moveq r0, #0xa
 	strbeq r0, [r4]
@@ -3004,8 +3004,8 @@ func_0208322C: @ 0x0208322C
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_020832B0
-func_020832B0: @ 0x020832B0
+	arm_func_start GetNotFoundInet
+GetNotFoundInet: @ 0x020832B0
 	ldrb r1, [r0, #0x16]
 	cmp r1, #0xa
 	bhs .L_020832F8
@@ -3154,13 +3154,13 @@ GetProgramaError: @ 0x02083404
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02083448
-func_02083448: @ 0x02083448
+	arm_func_start DWCi_AC_GetResult
+DWCi_AC_GetResult: @ 0x02083448
 	push {r4, lr}
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
-	bl func_02081E50
+	bl DWCi_AC_GetError
 	cmp r0, #4
 	bge .L_0208346C
 	bl GetProgramaError
@@ -3178,25 +3178,25 @@ func_02083448: @ 0x02083448
 	pop {r4, pc}
 .L_02083490:
 	mov r0, r4
-	bl func_020832B0
+	bl GetNotFoundInet
 	pop {r4, pc}
 
-	arm_func_start func_0208349C
-func_0208349C: @ 0x0208349C
+	arm_func_start DWCi_AC_Error
+DWCi_AC_Error: @ 0x0208349C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	add r0, r0, #0xa
-	bl func_0208322C
+	bl DWCi_AC_CloseNetwork
 	cmp r0, #1
 	moveq r0, #0x12
 	movne r0, #0x11
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_020834C8
-func_020834C8: @ 0x020834C8
+	arm_func_start CheckDifferChannelStart
+CheckDifferChannelStart: @ 0x020834C8
 	ldrb r2, [r0, #0xd12]
 	mov r3, #0
 	mov ip, r3
@@ -3217,8 +3217,8 @@ func_020834C8: @ 0x020834C8
 	mov r0, r3
 	bx lr
 
-	arm_func_start func_0208350C
-func_0208350C: @ 0x0208350C
+	arm_func_start MakeDifferChannelList
+MakeDifferChannelList: @ 0x0208350C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldrb r1, [r0, #0xd12]
@@ -3264,8 +3264,8 @@ func_0208350C: @ 0x0208350C
 data_020835A0: @ 0x020835A0
 	.word 0x00000447
 
-	arm_func_start func_020835A4
-func_020835A4: @ 0x020835A4
+	arm_func_start MakeUserList
+MakeUserList: @ 0x020835A4
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r5, #0
 	mov r4, r0
@@ -3344,12 +3344,12 @@ func_020835A4: @ 0x020835A4
 	mov r0, r5
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_020836BC
-func_020836BC: @ 0x020836BC
+	arm_func_start MakeStealthList
+MakeStealthList: @ 0x020836BC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r4, r6, #0x300
-	bl func_020835A4
+	bl MakeUserList
 	ldrb r1, [r6, #0xd0c]
 	mov r5, r0
 	mov r0, #0x24
@@ -3421,13 +3421,13 @@ data_020837AC: @ 0x020837AC
 data_020837B0: @ 0x020837B0
 	.word 0x020B97C8
 
-	arm_func_start func_020837B4
-func_020837B4: @ 0x020837B4
+	arm_func_start MakeAroundList
+MakeAroundList: @ 0x020837B4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	add r4, r5, #0x300
-	bl func_020835A4
+	bl MakeUserList
 	ldrb r1, [r5, #0xd0c]
 	mov r5, r0
 	mov r0, #0x24
@@ -3455,12 +3455,12 @@ func_020837B4: @ 0x020837B4
 data_0208381C: @ 0x0208381C
 	.word 0x020B97C0
 
-	arm_func_start func_02083820
-func_02083820: @ 0x02083820
+	arm_func_start DWCi_AC_CheckFreespot
+DWCi_AC_CheckFreespot: @ 0x02083820
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	ldrb r0, [r0, #0xd0c]
 	lsl r0, r0, #0x1c
 	lsrs r0, r0, #0x1c
@@ -3482,13 +3482,13 @@ func_02083820: @ 0x02083820
 data_0208386C: @ 0x0208386C
 	.word 0x020B97C0
 
-	arm_func_start func_02083870
-func_02083870: @ 0x02083870
+	arm_func_start DWCi_AC_MakeSearchList
+DWCi_AC_MakeSearchList: @ 0x02083870
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	cmp r5, #0
 	beq .L_020838A4
@@ -3503,14 +3503,14 @@ func_02083870: @ 0x02083870
 	mov r2, #0x144
 	bl MIi_CpuClear32
 	mov r0, r4
-	bl func_020837B4
+	bl MakeAroundList
 	strb r0, [r4, #0xd10]
 	b .L_02083900
 .L_020838C4:
-	bl func_0208350C
+	bl MakeDifferChannelList
 	strb r0, [r4, #0xd10]
 	mov r0, r4
-	bl func_020834C8
+	bl CheckDifferChannelStart
 	strb r0, [r4, #0xd0f]
 	b .L_02083900
 .L_020838DC:
@@ -3521,19 +3521,19 @@ func_02083870: @ 0x02083870
 	mov r1, #0
 	mov r0, r4
 	strb r1, [r4, #0xd0f]
-	bl func_020836BC
+	bl MakeStealthList
 	strb r0, [r4, #0xd10]
 .L_02083900:
 	ldrb r0, [r4, #0xd10]
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_0208390C
-func_0208390C: @ 0x0208390C
+	arm_func_start DWCi_AC_ConnectRetryAP
+DWCi_AC_ConnectRetryAP: @ 0x0208390C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	mov r5, #9
 	bl WCM_GetPhase
@@ -3586,7 +3586,7 @@ func_0208390C: @ 0x0208390C
 	cmp r5, #5
 	bhi .L_020839E4
 	mov r0, r5
-	bl func_02083FC8
+	bl DWCi_AC_SearchReStart
 	b .L_020839E4
 .L_020839B4:
 	bl WCM_EndSearchAsync
@@ -3597,20 +3597,20 @@ func_0208390C: @ 0x0208390C
 .L_020839C4:
 	bl WCM_TerminateAsync
 	mov r0, #4
-	bl func_02081E64
+	bl DWCi_AC_SetError
 	mov r5, #0x11
 	b .L_020839E4
 .L_020839D8:
 	mov r0, #0
-	bl func_02081E64
+	bl DWCi_AC_SetError
 	mov r5, #0x11
 .L_020839E4:
 	mov r0, r5
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_020839F0
-func_020839F0: @ 0x020839F0
+	arm_func_start ScanStart
+ScanStart: @ 0x020839F0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr ip, data_02083A18
@@ -3634,11 +3634,11 @@ CheckStartStealthSearch: @ 0x02083A1C
 	cmp r0, #0
 	beq .L_02083A58
 	mov r0, #2
-	bl func_02083870
+	bl DWCi_AC_MakeSearchList
 	cmp r0, #0
 	beq .L_02083A58
 	mov r0, #0
-	bl func_020840C4
+	bl DWCi_AC_GetStealthChannel
 	strb r0, [r4, #0xd11]
 	mov r0, #5
 	pop {r4, pc}
@@ -3650,11 +3650,11 @@ CheckStartStealthSearch: @ 0x02083A1C
 	movhs r0, #6
 	pophs {r4, pc}
 	mov r0, r4
-	bl func_02083E8C
+	bl SearchAround2ndLap
 	pop {r4, pc}
 
-	arm_func_start func_02083A7C
-func_02083A7C: @ 0x02083A7C
+	arm_func_start SearchEndCheck
+SearchEndCheck: @ 0x02083A7C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r1
@@ -3684,11 +3684,11 @@ func_02083A7C: @ 0x02083A7C
 	cmp r2, #0
 	bne .L_02083AF0
 	mov r0, #5
-	bl func_02081E64
+	bl DWCi_AC_SetError
 	b .L_02083AF8
 .L_02083AF0:
 	mov r0, #6
-	bl func_02081E64
+	bl DWCi_AC_SetError
 .L_02083AF8:
 	add sp, sp, #4
 	mov r0, #0x11
@@ -3718,8 +3718,8 @@ func_02083A7C: @ 0x02083A7C
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02083B5C
-func_02083B5C: @ 0x02083B5C
+	arm_func_start NextSearchCheck
+NextSearchCheck: @ 0x02083B5C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r1
@@ -3741,7 +3741,7 @@ func_02083B5C: @ 0x02083B5C
 	beq .L_02083BC8
 .L_02083BA4:
 	mov r0, #1
-	bl func_02083870
+	bl DWCi_AC_MakeSearchList
 	cmp r0, #0
 	movne r4, #4
 	bne .L_02083C18
@@ -3756,7 +3756,7 @@ func_02083B5C: @ 0x02083B5C
 	cmp r1, #1
 	movhs r4, #6
 	bhs .L_02083C18
-	bl func_02083E8C
+	bl SearchAround2ndLap
 	mov r4, r0
 	b .L_02083C18
 .L_02083BEC:
@@ -3770,17 +3770,17 @@ func_02083B5C: @ 0x02083B5C
 	cmp r1, #1
 	movhs r4, #6
 	bhs .L_02083C18
-	bl func_02083E8C
+	bl SearchAround2ndLap
 	mov r4, r0
 .L_02083C18:
 	mov r0, r4
-	bl func_02083FC8
+	bl DWCi_AC_SearchReStart
 	mov r0, r4
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02083C2C
-func_02083C2C: @ 0x02083C2C
+	arm_func_start SearchStealth
+SearchStealth: @ 0x02083C2C
 	push {r4, lr}
 	mov r4, r0
 	bl OS_GetTick
@@ -3826,7 +3826,7 @@ func_02083C2C: @ 0x02083C2C
 	strb r1, [r4, #0xd15]
 	strb r0, [r4, #0xd0f]
 	ldrb r0, [r4, #0xd15]
-	bl func_020840C4
+	bl DWCi_AC_GetStealthChannel
 	strb r0, [r4, #0xd11]
 .L_02083CE4:
 	add r0, r4, #0xd00
@@ -3837,7 +3837,7 @@ func_02083C2C: @ 0x02083C2C
 	mov r0, r4
 	mov r1, #5
 	strb r2, [r4, #0xd15]
-	bl func_02083B5C
+	bl NextSearchCheck
 	pop {r4, pc}
 .L_02083D0C:
 	bl OS_GetTick
@@ -3851,7 +3851,7 @@ func_02083C2C: @ 0x02083C2C
 	ldrsb r2, [r2, #0x11]
 	ldr r0, data_02083D48
 	mov r3, #0x300000
-	bl func_020839F0
+	bl ScanStart
 .L_02083D3C:
 	mov r0, #5
 	pop {r4, pc}
@@ -3862,8 +3862,8 @@ data_02083D44: @ 0x02083D44
 data_02083D48: @ 0x02083D48
 	.word 0x020B99BC
 
-	arm_func_start func_02083D4C
-func_02083D4C: @ 0x02083D4C
+	arm_func_start SearchDifferChannel
+SearchDifferChannel: @ 0x02083D4C
 	push {r4, lr}
 	mov r4, r0
 	bl OS_GetTick
@@ -3920,7 +3920,7 @@ func_02083D4C: @ 0x02083D4C
 	mov r0, r4
 	mov r1, #4
 	strb r2, [r4, #0xd0f]
-	bl func_02083B5C
+	bl NextSearchCheck
 	pop {r4, pc}
 .L_02083E28:
 	bl OS_GetTick
@@ -3940,7 +3940,7 @@ func_02083D4C: @ 0x02083D4C
 	add r1, r1, ip
 	sub r2, r2, #1
 	mov r3, #0x300000
-	bl func_020839F0
+	bl ScanStart
 .L_02083E70:
 	mov r0, #4
 	pop {r4, pc}
@@ -3960,8 +3960,8 @@ data_02083E84: @ 0x02083E84
 data_02083E88: @ 0x02083E88
 	.word 0x0000047C
 
-	arm_func_start func_02083E8C
-func_02083E8C: @ 0x02083E8C
+	arm_func_start SearchAround2ndLap
+SearchAround2ndLap: @ 0x02083E8C
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0
@@ -3975,7 +3975,7 @@ func_02083E8C: @ 0x02083E8C
 	and r1, r1, #0xf
 	orr r1, r2, r1, lsl #4
 	strb r1, [r4, #0xd0b]
-	bl func_02083870
+	bl DWCi_AC_MakeSearchList
 	mov r0, #1
 	strb r0, [r4, #0xd11]
 	mov r0, #3
@@ -4008,7 +4008,7 @@ SearchAround: @ 0x02083ED4
 	blt .L_02083F40
 	mov r0, r4
 	mov r1, #3
-	bl func_02083B5C
+	bl NextSearchCheck
 	pop {r4, pc}
 .L_02083F40:
 	bl OS_GetTick
@@ -4019,7 +4019,7 @@ SearchAround: @ 0x02083ED4
 	ldr r0, data_02083F70
 	ldr r1, data_02083F74
 	mov r3, #0x200000
-	bl func_020839F0
+	bl ScanStart
 .L_02083F64:
 	mov r0, #3
 	pop {r4, pc}
@@ -4050,7 +4050,7 @@ SearchStart: @ 0x02083F78
 	ldr r0, data_02083FC0
 	ldr r1, data_02083FC4
 	mov r3, #0x200000
-	bl func_020839F0
+	bl ScanStart
 	mov r0, #3
 	pop {r4, pc}
 	.global data_02083FC0
@@ -4060,13 +4060,13 @@ data_02083FC0: @ 0x02083FC0
 data_02083FC4: @ 0x02083FC4
 	.word 0x020B99C4
 
-	arm_func_start func_02083FC8
-func_02083FC8: @ 0x02083FC8
+	arm_func_start DWCi_AC_SearchReStart
+DWCi_AC_SearchReStart: @ 0x02083FC8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	cmp r5, #3
 	beq .L_02084000
@@ -4085,7 +4085,7 @@ func_02083FC8: @ 0x02083FC8
 	ldr r0, data_020840B4
 	ldr r1, data_020840B8
 	mov r3, #0x200000
-	bl func_020839F0
+	bl ScanStart
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_0208402C:
@@ -4106,7 +4106,7 @@ func_02083FC8: @ 0x02083FC8
 	add r1, r1, ip
 	sub r2, r2, #1
 	mov r3, #0x300000
-	bl func_020839F0
+	bl ScanStart
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_0208407C:
@@ -4121,7 +4121,7 @@ func_02083FC8: @ 0x02083FC8
 	ldrsb r2, [r2, #0x11]
 	ldr r0, data_020840B4
 	mov r3, #0x300000
-	bl func_020839F0
+	bl ScanStart
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global data_020840B4
@@ -4137,12 +4137,12 @@ data_020840BC: @ 0x020840BC
 data_020840C0: @ 0x020840C0
 	.word 0x0000047C
 
-	arm_func_start func_020840C4
-func_020840C4: @ 0x020840C4
+	arm_func_start DWCi_AC_GetStealthChannel
+DWCi_AC_GetStealthChannel: @ 0x020840C4
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	add r0, r0, #0xd00
 	ldrh r2, [r0, #0x16]
 	cmp r2, #0
@@ -4174,7 +4174,7 @@ DWCi_AC_SetStealthChannel: @ 0x02084130
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	add r0, r0, #0xd00
 	cmp r4, #0xd
 	movhi r4, #0xd
@@ -4190,9 +4190,9 @@ func_02084164: @ 0x02084164
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r5, r0
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	mov r4, r0
 	bl WCM_GetPhase
 	cmp r4, #2
@@ -4208,7 +4208,7 @@ func_02084164: @ 0x02084164
 	bne .L_020841C0
 	mov r0, r5
 	mov r1, r4
-	bl func_02083A7C
+	bl SearchEndCheck
 	mov r4, r0
 	b .L_0208422C
 .L_020841C0:
@@ -4219,7 +4219,7 @@ func_02084164: @ 0x02084164
 .L_020841D0:
 	mov r0, r5
 	mov r1, r4
-	bl func_02083A7C
+	bl SearchEndCheck
 	mov r4, r0
 	cmp r4, #7
 	beq .L_0208422C
@@ -4233,14 +4233,14 @@ func_02084164: @ 0x02084164
 	cmp r4, #4
 	bne .L_02084218
 	mov r0, r5
-	bl func_02083D4C
+	bl SearchDifferChannel
 	mov r4, r0
 	b .L_0208422C
 .L_02084218:
 	cmp r4, #5
 	bne .L_0208422C
 	mov r0, r5
-	bl func_02083C2C
+	bl SearchStealth
 	mov r4, r0
 .L_0208422C:
 	mov r0, r4
@@ -4254,7 +4254,7 @@ DWCi_AC_Start: @ 0x02084238
 	bl WCM_GetPhase
 	mov r4, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	cmp r4, #1
 	bne .L_020842A4
 	ldrb r1, [r0, #0xd0a]
@@ -4263,7 +4263,7 @@ DWCi_AC_Start: @ 0x02084238
 	str r0, [sp, #4]
 	str r0, [sp, #8]
 	str r0, [sp, #0xc]
-	bl func_02083870
+	bl DWCi_AC_MakeSearchList
 	ldr r1, data_020842BC
 	add r0, sp, #0
 	bl WCM_StartupAsync
@@ -4273,7 +4273,7 @@ DWCi_AC_Start: @ 0x02084238
 	blt .L_020842B0
 .L_02084290:
 	mov r0, #1
-	bl func_02081E64
+	bl DWCi_AC_SetError
 	add sp, sp, #0x10
 	mov r0, #0x11
 	pop {r4, pc}
@@ -4289,8 +4289,8 @@ DWCi_AC_Start: @ 0x02084238
 data_020842BC: @ 0x020842BC
 	.word DWCi_AC_CallBackWCM
 
-	arm_func_start func_020842C0
-func_020842C0: @ 0x020842C0
+	arm_func_start CheckSetDNS
+CheckSetDNS: @ 0x020842C0
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -4298,7 +4298,7 @@ func_020842C0: @ 0x020842C0
 	cmp r0, #6
 	addhs sp, sp, #8
 	pophs {r4, pc}
-	bl func_02081E1C
+	bl DWCi_ConvConnectAPType
 	add r4, r4, r0, lsl #8
 	ldrb r0, [r4, #0xc0]
 	ldrb r2, [r4, #0xc8]
@@ -4326,8 +4326,8 @@ func_020842C0: @ 0x020842C0
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start func_02084348
-func_02084348: @ 0x02084348
+	arm_func_start ConvNetMask
+ConvNetMask: @ 0x02084348
 	rsb r0, r0, #0x20
 	cmp r0, #0
 	mvn r3, #0
@@ -4393,7 +4393,7 @@ MakeSOCConfig: @ 0x020843F0
 	ldrb r0, [r5, #0xd0d]
 	cmp r0, #6
 	pophs {r4, r5, r6, pc}
-	bl func_02081E1C
+	bl DWCi_ConvConnectAPType
 	add r5, r5, r0, lsl #8
 	ldrb r0, [r5, #0xc0]
 	cmp r0, #0
@@ -4404,7 +4404,7 @@ MakeSOCConfig: @ 0x020843F0
 	bl ConvAddress
 	str r0, [r4, #0x10]
 	ldrb r0, [r5, #0xd0]
-	bl func_02084348
+	bl ConvNetMask
 	str r0, [r4, #0x14]
 	add r0, r5, #0xc4
 	bl ConvAddress
@@ -4430,8 +4430,8 @@ MakeSOCConfig: @ 0x020843F0
 data_020844AC: @ 0x020844AC
 	.word 0x020B9808
 
-	arm_func_start func_020844B0
-func_020844B0: @ 0x020844B0
+	arm_func_start ConnectTestRetry
+ConnectTestRetry: @ 0x020844B0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl SOCL_CalmDown
@@ -4454,12 +4454,12 @@ func_020844B0: @ 0x020844B0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_020844FC
-func_020844FC: @ 0x020844FC
+	arm_func_start ConnectTestEnd
+ConnectTestEnd: @ 0x020844FC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldrb r0, [r0, #0xd0d]
-	bl func_02081E2C
+	bl DWCi_AC_SetApType
 	mov r0, #0x10
 	add sp, sp, #4
 	ldm sp!, {pc}
@@ -4469,20 +4469,20 @@ ConnectTestProcess: @ 0x02084518
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
-	bl func_020893C8
+	bl DWC_Netcheck_GetError
 	movs r5, r0
 	beq .L_0208457C
 	ldrb r0, [r6, #0xd0d]
-	bl func_02081E1C
+	bl DWCi_ConvConnectAPType
 	ldrb r1, [r4, #0x15]
 	cmp r1, r0
 	bne .L_02084554
 	bl DWC_Netcheck_GetReturnCode
 	str r0, [r4, #0x10]
 .L_02084554:
-	bl func_0208948C
+	bl DWC_Netcheck_Destroy
 	cmp r5, #0xb
 	moveq r0, #0xf
 	popeq {r4, r5, r6, pc}
@@ -4496,19 +4496,19 @@ ConnectTestProcess: @ 0x02084518
 	mov r0, #0xe
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02084584
-func_02084584: @ 0x02084584
+	arm_func_start ConnectTestCreate
+ConnectTestCreate: @ 0x02084584
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #8
-	bl func_02081F08
-	bl func_0208958C
+	bl DWCi_AC_GetMemPtr
+	bl DWC_Netcheck_Create
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0xe
 	ldmeq sp!, {pc}
 	mov r0, #3
-	bl func_02081E64
+	bl DWCi_AC_SetError
 	mov r0, #0x11
 	add sp, sp, #4
 	ldm sp!, {pc}
@@ -4521,7 +4521,7 @@ GetIPAddress: @ 0x020845BC
 	cmp r0, #0
 	beq .L_020845F4
 	mov r0, r4
-	bl func_020842C0
+	bl CheckSetDNS
 	ldrb r0, [r4, #0xd0c]
 	lsl r0, r0, #0x1a
 	lsr r0, r0, #0x1e
@@ -4560,10 +4560,10 @@ ConnectTestStart: @ 0x0208464C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #1
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r5, r0
 	mov r0, #4
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	mov r0, r5
 	mov r1, r6
@@ -4578,21 +4578,21 @@ ConnectTestStart: @ 0x0208464C
 	moveq r0, #0xc
 	popeq {r4, r5, r6, pc}
 	mov r0, #2
-	bl func_02081E64
+	bl DWCi_AC_SetError
 	mov r0, #0x11
 	pop {r4, r5, r6, pc}
 	.global data_020846AC
 data_020846AC: @ 0x020846AC
 	.word 0x021C9DE4
 
-	arm_func_start func_020846B0
-func_020846B0: @ 0x020846B0
+	arm_func_start DWCi_AC_ConnectTest
+DWCi_AC_ConnectTest: @ 0x020846B0
 	push {r4, r5, lr}
 	sub sp, sp, #4
-	bl func_02081E90
+	bl DWCi_AC_GetPhase
 	mov r5, r0
 	mov r0, #0x10
-	bl func_02081F08
+	bl DWCi_AC_GetMemPtr
 	mov r4, r0
 	bl WCM_GetPhase
 	cmp r0, #9
@@ -4625,7 +4625,7 @@ func_020846B0: @ 0x020846B0
 	mov r5, r0
 	b .L_020847A8
 .L_02084720:
-	bl func_02084584
+	bl ConnectTestCreate
 	mov r5, r0
 	b .L_020847A8
 .L_0208472C:
@@ -4635,11 +4635,11 @@ func_020846B0: @ 0x020846B0
 	b .L_020847A8
 .L_0208473C:
 	mov r0, r4
-	bl func_020844FC
+	bl ConnectTestEnd
 	mov r5, r0
 	b .L_020847A8
 .L_0208474C:
-	bl func_020844B0
+	bl ConnectTestRetry
 	mov r5, r0
 	b .L_020847A8
 .L_02084758:
@@ -4650,16 +4650,16 @@ func_020846B0: @ 0x020846B0
 	cmp r5, #0xf
 	bne .L_02084794
 	mov r0, r4
-	bl func_020844FC
+	bl ConnectTestEnd
 	mov r5, r0
 	b .L_020847A8
 .L_02084780:
-	bl func_020844B0
+	bl ConnectTestRetry
 	mov r5, r0
 	b .L_020847A8
 .L_0208478C:
-	bl func_0208940C
-	bl func_0208948C
+	bl DWC_Netcheck_Abort
+	bl DWC_Netcheck_Destroy
 .L_02084794:
 	ldrb r0, [r4, #0xd13]
 	mov r1, #2
@@ -4671,8 +4671,8 @@ func_020846B0: @ 0x020846B0
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_020847B4
-func_020847B4: @ 0x020847B4
+	arm_func_start db64
+db64: @ 0x020847B4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov r4, #3
@@ -4810,8 +4810,8 @@ codetovalue: @ 0x02084928
 	rsb r0, r0, #0
 	bx lr
 
-	arm_func_start func_02084998
-func_02084998: @ 0x02084998
+	arm_func_start makeUsbWepKey
+makeUsbWepKey: @ 0x02084998
 	push {r4, lr}
 	sub sp, sp, #0x10
 	mov r4, r1
@@ -4968,8 +4968,8 @@ makeShopWepKey: @ 0x02084B60
 	add sp, sp, #0x6c
 	pop {r4, r5, pc}
 
-	arm_func_start func_02084BAC
-func_02084BAC: @ 0x02084BAC
+	arm_func_start decodeSSID
+decodeSSID: @ 0x02084BAC
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x1c
 	ldr lr, data_02084CA0
@@ -4986,7 +4986,7 @@ func_02084BAC: @ 0x02084BAC
 	mov r1, r4
 	mov r2, #0x20
 	mov r3, #0x18
-	bl func_020847B4
+	bl db64
 	mov r3, #0
 	ldr r0, data_02084CA4
 .L_02084BF4:
@@ -5047,17 +5047,17 @@ data_02084CA4: @ 0x02084CA4
 data_02084CA8: @ 0x02084CA8
 	.word 0x020C1D40
 
-	arm_func_start func_02084CAC
-func_02084CAC: @ 0x02084CAC
+	arm_func_start DWCi_AC_GetNintendoUSBWepKey
+DWCi_AC_GetNintendoUSBWepKey: @ 0x02084CAC
 	ldr ip, data_02084CB8
 	add r0, r0, #0xc
 	bx ip
 	.global data_02084CB8
 data_02084CB8: @ 0x02084CB8
-	.word func_02084998
+	.word makeUsbWepKey
 
-	arm_func_start func_02084CBC
-func_02084CBC: @ 0x02084CBC
+	arm_func_start DWCi_AC_CheckNintendoUsbAP
+DWCi_AC_CheckNintendoUsbAP: @ 0x02084CBC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_02084CE4
@@ -5078,7 +5078,7 @@ DWCi_AC_GetPostalCode: @ 0x02084CE8
 	sub sp, sp, #0x18
 	mov r4, r1
 	add r1, sp, #0
-	bl func_02084BAC
+	bl decodeSSID
 	ldr r1, data_02084D30
 	add r0, sp, #0
 	mov r2, #8
@@ -5102,19 +5102,19 @@ DWCi_AC_GetNintendoShopWepKey: @ 0x02084D34
 	sub sp, sp, #0x18
 	mov r4, r1
 	add r1, sp, #0
-	bl func_02084BAC
+	bl decodeSSID
 	add r0, sp, #0
 	mov r1, r4
 	bl makeShopWepKey
 	add sp, sp, #0x18
 	pop {r4, pc}
 
-	arm_func_start func_02084D5C
-func_02084D5C: @ 0x02084D5C
+	arm_func_start DWCi_AC_CheckNintendoShopAP
+DWCi_AC_CheckNintendoShopAP: @ 0x02084D5C
 	stmdb sp!, {lr}
 	sub sp, sp, #0x1c
 	add r1, sp, #0
-	bl func_02084BAC
+	bl decodeSSID
 	ldr r1, data_02084D90
 	add r0, sp, #0
 	mov r2, #8
@@ -5134,7 +5134,7 @@ DWC_Init: @ 0x02084D94
 	mov r6, r0
 	ldr r0, data_02084DF4
 	mov r4, #0
-	bl func_02000B60
+	bl OSi_ReferSymbol
 	mov r0, r6
 	bl DWC_BM_Init
 	mov r5, r0
@@ -5165,14 +5165,14 @@ func_02084DF8: @ 0x02084DF8
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #4
-	bl func_02084E18
+	bl DWC_ReportFriendData
 	mov r0, r4
 	add r1, r4, #0x10
-	bl func_02084E18
+	bl DWC_ReportFriendData
 	pop {r4, pc}
 
-	arm_func_start func_02084E18
-func_02084E18: @ 0x02084E18
+	arm_func_start DWC_ReportFriendData
+DWC_ReportFriendData: @ 0x02084E18
 	push {r4, r5, lr}
 	sub sp, sp, #0x24
 	mov r4, r1
@@ -6085,8 +6085,8 @@ DWCi_Acc_SetMaskBits: @ 0x020858E0
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_0208590C
-func_0208590C: @ 0x0208590C
+	arm_func_start DWCi_Auth_SetError
+DWCi_Auth_SetError: @ 0x0208590C
 	push {r4, lr}
 	ldr r2, data_0208594C
 	ldr r1, data_02085950
@@ -6110,8 +6110,8 @@ data_0208594C: @ 0x0208594C
 data_02085950: @ 0x02085950
 	.word 0x000013D8
 
-	arm_func_start func_02085954
-func_02085954: @ 0x02085954
+	arm_func_start DWCi_Auth_Prepare_FirstPost
+DWCi_Auth_Prepare_FirstPost: @ 0x02085954
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x98
 	ldr r4, data_02085AD4
@@ -6130,7 +6130,7 @@ func_02085954: @ 0x02085954
 	ldr r1, data_02085ADC
 	ldr r2, data_02085AD8
 	mov r0, r5
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	beq .L_02085A0C
 	add sp, sp, #0x98
@@ -6143,7 +6143,7 @@ func_02085954: @ 0x02085954
 	ldr r1, data_02085ADC
 	ldr r2, data_02085AE0
 	mov r0, r5
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x98
 	movne r0, #8
@@ -6154,7 +6154,7 @@ func_02085954: @ 0x02085954
 	ldr r1, data_02085AE4
 	mov r0, r5
 	mov r2, r6
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x98
 	movne r0, #8
@@ -6162,7 +6162,7 @@ func_02085954: @ 0x02085954
 .L_02085A0C:
 	ldr r1, data_02085AD4
 	add r0, sp, #0
-	bl func_02086B6C
+	bl DWC_Auth_GetCalInfoFromWiFiInfo
 	cmp r0, #0
 	addeq sp, sp, #0x98
 	moveq r0, #5
@@ -6171,7 +6171,7 @@ func_02085954: @ 0x02085954
 	add r1, sp, #0
 	ldr r2, [r0]
 	mov r0, r5
-	bl func_02086820
+	bl DWC_Auth_SetCalInfoToHttp
 	cmp r0, #0
 	addeq sp, sp, #0x98
 	moveq r0, #8
@@ -6186,7 +6186,7 @@ func_02085954: @ 0x02085954
 	ldr r1, data_02085AF4
 	ldr r2, data_02085AF0
 	mov r0, r5
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x98
 	movne r0, #8
@@ -6203,7 +6203,7 @@ func_02085954: @ 0x02085954
 	mov r0, r5
 	mov r2, r4
 	lsl r3, r3, #1
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x98
 	movne r0, #8
@@ -6243,8 +6243,8 @@ data_02085AF4: @ 0x02085AF4
 data_02085AF8: @ 0x02085AF8
 	.word 0x020C1E70
 
-	arm_func_start func_02085AFC
-func_02085AFC: @ 0x02085AFC
+	arm_func_start DWCi_Auth_FillResult
+DWCi_Auth_FillResult: @ 0x02085AFC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, data_02085DB0
@@ -6254,7 +6254,7 @@ func_02085AFC: @ 0x02085AFC
 	add r0, r0, #0x1000
 	ldr r0, [r0, #0x314]
 	ldr r1, data_02085DB4
-	bl func_02086F7C
+	bl DWC_Http_GetResult
 	str r0, [sp]
 	cmp r0, #0
 	beq .L_02085B34
@@ -6269,7 +6269,7 @@ func_02085AFC: @ 0x02085AFC
 	add r0, r1, #0x1000
 	ldr r0, [r0, #0x314]
 	ldr r1, data_02085DBC
-	bl func_02086F7C
+	bl DWC_Http_GetResult
 	bl atol
 	ldr r1, data_02085DB8
 	ldr r1, [r1]
@@ -6487,8 +6487,8 @@ data_02085DFC: @ 0x02085DFC
 data_02085E00: @ 0x02085E00
 	.word 0x021C6DD8
 
-	arm_func_start func_02085E04
-func_02085E04: @ 0x02085E04
+	arm_func_start DWCi_Auth_ParseHttp
+DWCi_Auth_ParseHttp: @ 0x02085E04
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, data_02085FE8
@@ -6498,7 +6498,7 @@ func_02085E04: @ 0x02085E04
 	ldr r0, [r2, #0x314]
 	ldr r5, [r2, #0x20c]
 	ldr r4, [r2, #0x210]
-	bl func_02086FD0
+	bl DWC_Http_ParseResult
 	cmp r0, #1
 	beq .L_02085E54
 	ldr r0, data_02085FE8
@@ -6510,7 +6510,7 @@ func_02085E04: @ 0x02085E04
 	mov r0, #0xe
 	pop {r4, r5, pc}
 .L_02085E54:
-	bl func_02085AFC
+	bl DWCi_Auth_FillResult
 	cmp r0, #0
 	addne sp, sp, #4
 	movne r0, #0xe
@@ -6647,8 +6647,8 @@ data_02086004: @ 0x02086004
 data_02086008: @ 0x02086008
 	.word 0x00004E8C
 
-	arm_func_start func_0208600C
-func_0208600C: @ 0x0208600C
+	arm_func_start DWCi_Auth_Thread
+DWCi_Auth_Thread: @ 0x0208600C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	mov sb, #0
@@ -6690,7 +6690,7 @@ func_0208600C: @ 0x0208600C
 	cmp r0, #7
 	bne .L_020860B4
 	mov r0, #0x14
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_020860B4:
@@ -6699,19 +6699,19 @@ func_0208600C: @ 0x0208600C
 	cmp r0, #2
 	bne .L_020860D4
 	mov r0, #9
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_020860D4:
 	cmp r0, #3
 	bne .L_020860EC
 	mov r0, #0xb
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_020860EC:
 	mov r0, #0xd
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_020860FC:
@@ -6720,7 +6720,7 @@ func_0208600C: @ 0x0208600C
 	str r0, [sp]
 	b .L_0208618C
 .L_0208610C:
-	bl func_02085E04
+	bl DWCi_Auth_ParseHttp
 	cmp r0, #0x10
 	beq .L_02086138
 	cmp r0, #0x11
@@ -6728,14 +6728,14 @@ func_0208600C: @ 0x0208600C
 	cmp r0, #0x15
 	bne .L_0208616C
 	mov r0, #0x15
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02086138:
 	cmp sb, #2
 	ble .L_02086150
 	mov r0, #0x10
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02086150:
@@ -6744,13 +6744,13 @@ func_0208600C: @ 0x0208600C
 	str r0, [sp]
 	b .L_0208618C
 .L_02086160:
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0208616C:
 	cmp sb, #2
 	blt .L_02086180
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02086180:
@@ -6789,7 +6789,7 @@ func_0208600C: @ 0x0208600C
 	add r0, r1, r0
 	bl OS_UnlockMutex
 	mov r0, #0x14
-	bl func_0208590C
+	bl DWCi_Auth_SetError
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02086210:
@@ -6813,12 +6813,12 @@ func_0208600C: @ 0x0208600C
 	ldr r0, [r5]
 	add r0, r0, #0x1000
 	ldr r0, [r0, #0x314]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	ldr r0, [r5]
 	add r0, r0, r4
 	bl OS_LockMutex
 	ldr r0, [sp]
-	bl func_020862E0
+	bl DWCi_Auth_Start
 	ldr r1, [r5]
 	add r1, r1, #0x1000
 	str r0, [r1, #4]
@@ -6860,8 +6860,8 @@ data_020862D8: @ 0x020862D8
 data_020862DC: @ 0x020862DC
 	.word 0x00004E84
 
-	arm_func_start func_020862E0
-func_020862E0: @ 0x020862E0
+	arm_func_start DWCi_Auth_Start
+DWCi_Auth_Start: @ 0x020862E0
 	push {r4, lr}
 	ldr r1, data_020863D4
 	mov r4, r0
@@ -6881,7 +6881,7 @@ func_020862E0: @ 0x020862E0
 	ldr r2, [r0, #0x210]
 	str r2, [r1, #0x10]
 	ldr r0, [r0, #0x314]
-	bl func_02088204
+	bl DWC_Http_Create
 	cmp r0, #0
 	movne r0, #4
 	popne {r4, pc}
@@ -6897,7 +6897,7 @@ func_020862E0: @ 0x020862E0
 	ldr r0, [r0, #0x314]
 	add r1, r3, #0x1200
 	add r2, r3, r2
-	bl func_02085954
+	bl DWCi_Auth_Prepare_FirstPost
 	ldr r2, data_020863DC
 	ldr r1, [r2]
 	add r1, r1, #0x1000
@@ -6921,7 +6921,7 @@ func_020862E0: @ 0x020862E0
 	sub r1, r0, #1
 	add r0, r2, #0x1000
 	ldr r0, [r0, #0x314]
-	bl func_020880A0
+	bl DWC_Http_StartThread
 	mov r0, #0
 	pop {r4, pc}
 	.global data_020863D4
@@ -6943,8 +6943,8 @@ data_020863E4: @ 0x020863E4
 data_020863E8: @ 0x020863E8
 	.word 0x020CE4B8
 
-	arm_func_start func_020863EC
-func_020863EC: @ 0x020863EC
+	arm_func_start DWC_Auth_GetResult
+DWC_Auth_GetResult: @ 0x020863EC
 	push {r4, lr}
 	ldr r1, data_02086468
 	mov r4, r0
@@ -6998,8 +6998,8 @@ data_02086478: @ 0x02086478
 data_0208647C: @ 0x0208647C
 	.word 0x00004E84
 
-	arm_func_start func_02086480
-func_02086480: @ 0x02086480
+	arm_func_start DWC_Auth_GetError
+DWC_Auth_GetError: @ 0x02086480
 	push {r4, lr}
 	ldr r0, data_020864C8
 	ldr r1, [r0]
@@ -7048,8 +7048,8 @@ data_02086508: @ 0x02086508
 data_0208650C: @ 0x0208650C
 	.word 0x00001318
 
-	arm_func_start func_02086510
-func_02086510: @ 0x02086510
+	arm_func_start DWC_Auth_Destroy
+DWC_Auth_Destroy: @ 0x02086510
 	push {r4, lr}
 	ldr r0, data_02086560
 	ldr r0, [r0]
@@ -7060,7 +7060,7 @@ func_02086510: @ 0x02086510
 	ldr r4, [r1, #0x210]
 	cmp r0, #0
 	beq .L_0208653C
-	bl func_02087A40
+	bl DWC_Http_Destroy
 .L_0208653C:
 	ldr r1, data_02086560
 	ldr r0, data_02086564
@@ -7078,8 +7078,8 @@ data_02086560: @ 0x02086560
 data_02086564: @ 0x02086564
 	.word 0x020C1F0C
 
-	arm_func_start func_02086568
-func_02086568: @ 0x02086568
+	arm_func_start DWC_Auth_Abort
+DWC_Auth_Abort: @ 0x02086568
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_02086600
@@ -7105,7 +7105,7 @@ func_02086568: @ 0x02086568
 	ldr r0, [r0, #0x314]
 	cmp r0, #0
 	beq .L_020865D0
-	bl func_0208803C
+	bl DWC_Http_Abort
 .L_020865D0:
 	ldr r0, data_02086600
 	ldr r1, [r0]
@@ -7129,8 +7129,8 @@ data_02086604: @ 0x02086604
 data_02086608: @ 0x02086608
 	.word 0x00001318
 
-	arm_func_start func_0208660C
-func_0208660C: @ 0x0208660C
+	arm_func_start DWCi_Auth_StartThread
+DWCi_Auth_StartThread: @ 0x0208660C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, data_020866B0
@@ -7184,10 +7184,10 @@ data_020866B8: @ 0x020866B8
 	.word 0x00001318
 	.global data_020866BC
 data_020866BC: @ 0x020866BC
-	.word func_0208600C
+	.word DWCi_Auth_Thread
 
-	arm_func_start func_020866C0
-func_020866C0: @ 0x020866C0
+	arm_func_start DWC_Auth_Create
+DWC_Auth_Create: @ 0x020866C0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r2, data_020867F0
@@ -7247,7 +7247,7 @@ func_020866C0: @ 0x020866C0
 	ldr r1, [r1]
 	add r1, r1, #0x1000
 	strb r2, [r1, #0x20b]
-	bl func_020862E0
+	bl DWCi_Auth_Start
 	ldr r2, data_020867F0
 	ldr r1, [r2]
 	add r1, r1, #0x1000
@@ -7261,7 +7261,7 @@ func_020866C0: @ 0x020866C0
 	ldr r0, data_0208680C
 	mov r1, #0
 	str r1, [r0]
-	bl func_0208660C
+	bl DWCi_Auth_StartThread
 	mov r0, #0
 	add sp, sp, #4
 	pop {r4, r5, pc}
@@ -7299,8 +7299,8 @@ func_02086810: @ 0x02086810
 data_0208681C: @ 0x0208681C
 	.word 0x020C1DFC
 
-	arm_func_start func_02086820
-func_02086820: @ 0x02086820
+	arm_func_start DWC_Auth_SetCalInfoToHttp
+DWC_Auth_SetCalInfoToHttp: @ 0x02086820
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x28
 	mov r4, r2
@@ -7319,7 +7319,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B28
 	mov r0, r6
 	add r2, sp, #4
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7330,7 +7330,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B2C
 	mov r0, r6
 	mov r2, r5
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7341,7 +7341,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B30
 	mov r0, r6
 	add r2, r5, #0xe
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7352,7 +7352,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B34
 	mov r0, r6
 	add r2, r5, #0x41
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7363,7 +7363,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B38
 	mov r0, r6
 	add r2, r5, #0x6f
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7374,7 +7374,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B3C
 	mov r0, r6
 	add r2, r5, #0x15
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7385,7 +7385,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B40
 	mov r0, r6
 	add r2, r5, #0x1a
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7396,7 +7396,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B44
 	mov r0, r6
 	add r2, r5, #0x1d
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7407,7 +7407,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B48
 	mov r0, r6
 	add r2, r5, #0x1f
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7418,7 +7418,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B4C
 	mov r0, r6
 	add r2, r5, #0x2c
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7429,7 +7429,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B50
 	mov r0, r6
 	add r2, r5, #0x2f
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7440,7 +7440,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B54
 	mov r0, r6
 	add r2, r5, #0x34
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7452,7 +7452,7 @@ func_02086820: @ 0x02086820
 	mov r0, r6
 	add r2, r5, #0x7e
 	lsl r3, r3, #1
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7465,7 +7465,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B5C
 	mov r0, r6
 	add r2, r5, #0x4e
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7481,7 +7481,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B64
 	add r2, sp, #4
 	mov r0, r6
-	bl func_0208788C
+	bl DWC_Http_Add_HeaderItem
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
@@ -7489,7 +7489,7 @@ func_02086820: @ 0x02086820
 	ldr r1, data_02086B68
 	mov r0, r6
 	add r2, r5, #0x15
-	bl func_0208788C
+	bl DWC_Http_Add_HeaderItem
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -7550,8 +7550,8 @@ data_02086B64: @ 0x02086B64
 data_02086B68: @ 0x02086B68
 	.word 0x020C1FCC
 
-	arm_func_start func_02086B6C
-func_02086B6C: @ 0x02086B6C
+	arm_func_start DWC_Auth_GetCalInfoFromWiFiInfo
+DWC_Auth_GetCalInfoFromWiFiInfo: @ 0x02086B6C
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x8c
 	mov r6, r1
@@ -7699,7 +7699,7 @@ func_02086B6C: @ 0x02086B6C
 	cmp r6, #6
 	add r7, r7, #2
 	blt .L_02086D74
-	bl func_02082198
+	bl DWC_AC_GetApType
 	mov r3, r0
 	ldr r2, data_02086E28
 	add r0, r4, #0x6f
@@ -7764,12 +7764,12 @@ func_02086E2C: @ 0x02086E2C
 	bl DWCi_BM_GetWiFiInfo
 	add r1, sp, #0
 	mov r0, r4
-	bl func_02086B6C
+	bl DWC_Auth_GetCalInfoFromWiFiInfo
 	add sp, sp, #0x18
 	pop {r4, pc}
 
-	arm_func_start func_02086E54
-func_02086E54: @ 0x02086E54
+	arm_func_start DWCi_Http_DestroyResult
+DWCi_Http_DestroyResult: @ 0x02086E54
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	add r0, r0, #0x1000
@@ -7820,7 +7820,7 @@ DWC_Http_GetRawResult: @ 0x02086EE8
 	push {r4, r5, r6, lr}
 	mov r6, r2
 	mov r5, r3
-	bl func_02086F7C
+	bl DWC_Http_GetResult
 	movs r4, r0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -7839,7 +7839,7 @@ DWC_Http_GetBase64DecodedResult: @ 0x02086F28
 	push {r4, r5, r6, lr}
 	mov r6, r2
 	mov r5, r3
-	bl func_02086F7C
+	bl DWC_Http_GetResult
 	movs r4, r0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -7848,7 +7848,7 @@ DWC_Http_GetBase64DecodedResult: @ 0x02086F28
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
-	bl func_020898E4
+	bl DWC_Auth_Base64Decode
 	mvn r1, #0
 	cmp r0, r1
 	popeq {r4, r5, r6, pc}
@@ -7858,8 +7858,8 @@ DWC_Http_GetBase64DecodedResult: @ 0x02086F28
 	strb r1, [r6, r0]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02086F7C
-func_02086F7C: @ 0x02086F7C
+	arm_func_start DWC_Http_GetResult
+DWC_Http_GetResult: @ 0x02086F7C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -7884,8 +7884,8 @@ func_02086F7C: @ 0x02086F7C
 	mov r0, #0
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02086FD0
-func_02086FD0: @ 0x02086FD0
+	arm_func_start DWC_Http_ParseResult
+DWC_Http_ParseResult: @ 0x02086FD0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	ldr r2, data_0208725C
@@ -7930,7 +7930,7 @@ func_02086FD0: @ 0x02086FD0
 	mov r0, fp
 	mov r3, r8
 	strb r5, [r8, #3]
-	bl func_02087280
+	bl DWCi_Http_AddResult
 	cmp r0, #1
 	addne sp, sp, #0x14
 	strbne r7, [r8, #3]
@@ -7981,7 +7981,7 @@ func_02086FD0: @ 0x02086FD0
 	strb r6, [r5]
 	add r1, sp, #8
 	mov r3, r8
-	bl func_02087280
+	bl DWCi_Http_AddResult
 	cmp r0, #1
 	strbne sl, [r7]
 	addne sp, sp, #0x14
@@ -8034,7 +8034,7 @@ func_02086FD0: @ 0x02086FD0
 	add r1, sp, #8
 	mov r3, sb
 	strbne r5, [r6]
-	bl func_02087280
+	bl DWCi_Http_AddResult
 	cmp r0, #1
 	beq .L_02087228
 	strb r7, [sl]
@@ -8086,8 +8086,8 @@ data_02087278: @ 0x02087278
 data_0208727C: @ 0x0208727C
 	.word 0x020C20B8
 
-	arm_func_start func_02087280
-func_02087280: @ 0x02087280
+	arm_func_start DWCi_Http_AddResult
+DWCi_Http_AddResult: @ 0x02087280
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r1
 	ldr r4, [r8, #8]
@@ -8187,8 +8187,8 @@ data_020873D4: @ 0x020873D4
 data_020873D8: @ 0x020873D8
 	.word 0x020C2118
 
-	arm_func_start func_020873DC
-func_020873DC: @ 0x020873DC
+	arm_func_start DWCi_Http_SetHostinfo
+DWCi_Http_SetHostinfo: @ 0x020873DC
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, r0
@@ -8297,8 +8297,8 @@ data_0208753C: @ 0x0208753C
 data_02087540: @ 0x02087540
 	.word 0x020C214C
 
-	arm_func_start func_02087544
-func_02087544: @ 0x02087544
+	arm_func_start DWCi_Http_ReallocBuffer
+DWCi_Http_ReallocBuffer: @ 0x02087544
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	add r0, r0, #0x1000
@@ -8374,8 +8374,8 @@ DWCi_Http_FreeBuffer: @ 0x02087604
 data_02087640: @ 0x02087640
 	.word 0x020C2160
 
-	arm_func_start func_02087644
-func_02087644: @ 0x02087644
+	arm_func_start DWCi_Http_AllocBuffer
+DWCi_Http_AllocBuffer: @ 0x02087644
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r5, r2
@@ -8413,8 +8413,8 @@ func_020876B4: @ 0x020876B4
 	bicne r0, r0, #0x8000
 	bx lr
 
-	arm_func_start func_020876C0
-func_020876C0: @ 0x020876C0
+	arm_func_start DWC_Http_Add_Body
+DWC_Http_Add_Body: @ 0x020876C0
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr r2, data_02087754
@@ -8433,7 +8433,7 @@ func_020876C0: @ 0x020876C0
 	mov r0, r7
 	mov r1, r4
 	add r2, r2, #1
-	bl func_02087544
+	bl DWCi_Http_ReallocBuffer
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -8460,8 +8460,8 @@ data_02087754: @ 0x02087754
 data_02087758: @ 0x02087758
 	.word 0x020C2188
 
-	arm_func_start func_0208775C
-func_0208775C: @ 0x0208775C
+	arm_func_start DWC_Http_Add_PostBase64Item
+DWC_Http_Add_PostBase64Item: @ 0x0208775C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -8483,7 +8483,7 @@ func_0208775C: @ 0x0208775C
 	mov r1, r7
 	mov r3, r2
 	str fp, [r5, #0x9f4]
-	bl func_02089A74
+	bl DWC_Auth_Base64Encode
 	mov r5, r0
 	mov r0, r6
 	bl strlen
@@ -8502,7 +8502,7 @@ func_0208775C: @ 0x0208775C
 	mov r0, sl
 	mov r1, r4
 	add r2, r2, #1
-	bl func_02087544
+	bl DWCi_Http_ReallocBuffer
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -8523,7 +8523,7 @@ func_0208775C: @ 0x0208775C
 	mov r0, r8
 	sub r3, r3, r2
 	sub r3, r3, #1
-	bl func_02089A74
+	bl DWC_Auth_Base64Encode
 	cmp r0, #0
 	addlt sp, sp, #4
 	movlt r0, #1
@@ -8546,8 +8546,8 @@ data_02087884: @ 0x02087884
 data_02087888: @ 0x02087888
 	.word 0x020C2190
 
-	arm_func_start func_0208788C
-func_0208788C: @ 0x0208788C
+	arm_func_start DWC_Http_Add_HeaderItem
+DWC_Http_Add_HeaderItem: @ 0x0208788C
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r6, r2
@@ -8576,7 +8576,7 @@ func_0208788C: @ 0x0208788C
 	mov r0, r8
 	mov r1, r5
 	add r2, r2, #1
-	bl func_02087544
+	bl DWCi_Http_ReallocBuffer
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -8616,8 +8616,8 @@ data_02087974: @ 0x02087974
 data_02087978: @ 0x02087978
 	.word 0x020C2090
 
-	arm_func_start func_0208797C
-func_0208797C: @ 0x0208797C
+	arm_func_start DWCi_Http_WriteBasicHeader
+DWCi_Http_WriteBasicHeader: @ 0x0208797C
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r7, r0
@@ -8645,7 +8645,7 @@ func_0208797C: @ 0x0208797C
 	add r2, r1, #0x400
 	add r1, r7, r0
 	mov r0, r7
-	bl func_02087644
+	bl DWCi_Http_AllocBuffer
 	cmp r0, #1
 	addne sp, sp, #8
 	movne r0, #1
@@ -8674,8 +8674,8 @@ data_02087A38: @ 0x02087A38
 data_02087A3C: @ 0x02087A3C
 	.word 0x020C21F8
 
-	arm_func_start func_02087A40
-func_02087A40: @ 0x02087A40
+	arm_func_start DWC_Http_Destroy
+DWC_Http_Destroy: @ 0x02087A40
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r5, r0
@@ -8686,7 +8686,7 @@ func_02087A40: @ 0x02087A40
 	ldr r1, data_02087AF4
 	mov r2, #0x20
 	add r1, r5, r1
-	bl func_02086E54
+	bl DWCi_Http_DestroyResult
 	ldr r1, data_02087AF8
 	mov r0, r5
 	add r1, r5, r1
@@ -8759,7 +8759,7 @@ func_02087B0C: @ 0x02087B0C
 	add r7, sl, r2
 	mov r5, #0
 	ldrle fp, data_02087E2C
-	bl func_02087F58
+	bl DWCi_Http_InitCpsSocket
 	mov r0, sl
 	bl func_02087F44
 	movs r4, r0
@@ -8787,9 +8787,9 @@ func_02087B0C: @ 0x02087B0C
 	str r1, [r6, #0x800]
 	mov r1, #0xb
 	str r6, [r8, #0xc]
-	bl func_020ABF78
+	bl CPS_SetRootCa
 	mov r0, #1
-	bl func_020A8BDC
+	bl CPS_SetSsl
 .L_02087BC4:
 	add r0, sl, #0x1100
 	ldrh r1, [r0, #0x34]
@@ -8822,7 +8822,7 @@ func_02087B0C: @ 0x02087B0C
 	ble .L_02087E08
 	bl CPS_SocGetChar
 	mov r0, sl
-	bl func_02087FB4
+	bl DWCi_Http_Yield
 	cmp r0, #0
 	addeq r0, sl, #0x1000
 	moveq r1, #7
@@ -8927,7 +8927,7 @@ func_02087B0C: @ 0x02087B0C
 	strhi r1, [r0, #0x20]
 	bhi .L_02087E08
 	mov r0, sl
-	bl func_02087FB4
+	bl DWCi_Http_Yield
 	cmp r0, #0
 	bne .L_02087C84
 	add r0, sl, #0x1000
@@ -9066,8 +9066,8 @@ func_02087F44: @ 0x02087F44
 data_02087F54: @ 0x02087F54
 	.word CPS_Resolve
 
-	arm_func_start func_02087F58
-func_02087F58: @ 0x02087F58
+	arm_func_start DWCi_Http_InitCpsSocket
+DWCi_Http_InitCpsSocket: @ 0x02087F58
 	push {r4, lr}
 	ldr r1, data_02087FA8
 	mov r4, r0
@@ -9098,8 +9098,8 @@ data_02087FAC: @ 0x02087FAC
 data_02087FB0: @ 0x02087FB0
 	.word 0x000005EA
 
-	arm_func_start func_02087FB4
-func_02087FB4: @ 0x02087FB4
+	arm_func_start DWCi_Http_Yield
+DWCi_Http_Yield: @ 0x02087FB4
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -9112,7 +9112,7 @@ func_02087FB4: @ 0x02087FB4
 	ldr r0, data_02088034
 	mov r1, #0x20
 	add r0, r4, r0
-	bl func_020A9C5C
+	bl CPS_SslAddRandomSeed
 .L_02087FE8:
 	ldr r0, data_02088038
 	add r0, r4, r0
@@ -9141,8 +9141,8 @@ data_02088034: @ 0x02088034
 data_02088038: @ 0x02088038
 	.word 0x00001BF8
 
-	arm_func_start func_0208803C
-func_0208803C: @ 0x0208803C
+	arm_func_start DWC_Http_Abort
+DWC_Http_Abort: @ 0x0208803C
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -9173,8 +9173,8 @@ data_02088098: @ 0x02088098
 data_0208809C: @ 0x0208809C
 	.word 0x00001B38
 
-	arm_func_start func_020880A0
-func_020880A0: @ 0x020880A0
+	arm_func_start DWC_Http_StartThread
+DWC_Http_StartThread: @ 0x020880A0
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	ldr r3, data_02088158
@@ -9245,7 +9245,7 @@ DWC_Http_FinishHeader: @ 0x0208816C
 	ldr r1, data_020881F0
 	ldr r2, data_020881F4
 	mov r4, r0
-	bl func_0208788C
+	bl DWC_Http_Add_HeaderItem
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, #1
@@ -9265,7 +9265,7 @@ DWC_Http_FinishHeader: @ 0x0208816C
 	ldr r1, data_02088200
 	add r2, sp, #0
 	mov r0, r4
-	bl func_0208788C
+	bl DWC_Http_Add_HeaderItem
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, #1
@@ -9290,8 +9290,8 @@ data_020881FC: @ 0x020881FC
 data_02088200: @ 0x02088200
 	.word 0x020C2274
 
-	arm_func_start func_02088204
-func_02088204: @ 0x02088204
+	arm_func_start DWC_Http_Create
+DWC_Http_Create: @ 0x02088204
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	ldr r2, data_02088310
@@ -9334,7 +9334,7 @@ func_02088204: @ 0x02088204
 	ldr r2, [r2, #0xc]
 	mov r0, r6
 	add r1, r6, r1
-	bl func_02087644
+	bl DWCi_Http_AllocBuffer
 	cmp r0, #0
 	addeq r1, r6, #0x1000
 	moveq r0, #1
@@ -9342,14 +9342,14 @@ func_02088204: @ 0x02088204
 	popeq {r4, r5, r6, pc}
 	ldr r1, [r5]
 	mov r0, r6
-	bl func_020873DC
+	bl DWCi_Http_SetHostinfo
 	cmp r0, #0
 	addeq r1, r6, #0x1000
 	moveq r0, #1
 	streq r0, [r1, #0x20]
 	popeq {r4, r5, r6, pc}
 	mov r0, r6
-	bl func_0208797C
+	bl DWCi_Http_WriteBasicHeader
 	add r1, r6, #0x1000
 	str r0, [r1, #0x20]
 	ldr r0, [r1, #0x20]
@@ -9381,8 +9381,8 @@ data_02088324: @ 0x02088324
 data_02088328: @ 0x02088328
 	.word 0x00001A08
 
-	arm_func_start func_0208832C
-func_0208832C: @ 0x0208832C
+	arm_func_start DWCi_Netcheck_SetError
+DWCi_Netcheck_SetError: @ 0x0208832C
 	push {r4, lr}
 	ldr r2, data_0208836C
 	ldr r1, data_02088370
@@ -9473,14 +9473,14 @@ func_02088374: @ 0x02088374
 	str r0, [r1, #4]
 	ldr r0, [r4]
 	ldr r1, data_02089290
-	bl func_02088204
+	bl DWC_Http_Create
 	cmp r0, #0
 	beq .L_02088498
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088498:
 	ldr r0, [r4]
@@ -9489,9 +9489,9 @@ func_02088374: @ 0x02088374
 	beq .L_020884C0
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_020884C0:
 	ldr r0, data_0208929C
@@ -9499,7 +9499,7 @@ func_02088374: @ 0x02088374
 	bl OS_GetThreadPriority
 	sub r1, r0, #1
 	ldr r0, [r4]
-	bl func_020880A0
+	bl DWC_Http_StartThread
 	ldr r1, [r4]
 	add r0, r1, #0x1000
 	ldr r0, [r0, #0xba4]
@@ -9526,25 +9526,25 @@ func_02088374: @ 0x02088374
 .L_0208852C:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #3
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088544:
 	ldr r1, [sp, #0x1c]
-	bl func_02086FD0
+	bl DWC_Http_ParseResult
 	cmp r0, #1
 	beq .L_0208856C
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_0208856C:
 	ldr r0, [r4]
 	ldr r1, data_020892A4
-	bl func_02086F7C
+	bl DWC_Http_GetResult
 	bl atol
 	mov sl, r0
 	ldr r0, data_020892A8
@@ -9552,7 +9552,7 @@ func_02088374: @ 0x02088374
 	cmp r0, #0x22
 	bne .L_0208859C
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_0208859C:
 	cmp sl, #0xc8
@@ -9580,7 +9580,7 @@ func_02088374: @ 0x02088374
 	mvn r2, #5
 	str r2, [r0, #4]
 	ldr r0, [r1]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	ldr r2, data_02089290
 	ldr r0, data_020892B8
 	ldr r3, data_02089294
@@ -9602,14 +9602,14 @@ func_02088374: @ 0x02088374
 	ldr r0, data_0208928C
 	ldr r1, data_02089290
 	ldr r0, [r0]
-	bl func_02088204
+	bl DWC_Http_Create
 	cmp r0, #0
 	beq .L_02088674
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088674:
 	add r0, sp, #0x240
@@ -9620,15 +9620,15 @@ func_02088374: @ 0x02088374
 	add r1, sp, #0x240
 	ldr r0, [r0]
 	mov r2, #1
-	bl func_02086820
+	bl DWC_Auth_SetCalInfoToHttp
 	cmp r0, #0
 	bne .L_020886B8
 .L_020886A0:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #8
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_020886B8:
 	ldr r0, data_0208928C
@@ -9636,7 +9636,7 @@ func_02088374: @ 0x02088374
 	ldr r0, [r0]
 	ldr r2, data_020892C4
 	mov r3, #7
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	bne .L_02088710
 	ldr r0, data_02089288
@@ -9650,15 +9650,15 @@ func_02088374: @ 0x02088374
 	ldr r0, [r1]
 	ldr r1, data_020892C8
 	mov r2, r4
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	beq .L_02088728
 .L_02088710:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #8
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088728:
 	ldr r1, data_02089288
@@ -9680,9 +9680,9 @@ func_02088374: @ 0x02088374
 	beq .L_02088784
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088784:
 	ldr r0, data_0208929C
@@ -9691,7 +9691,7 @@ func_02088374: @ 0x02088374
 	ldr r2, data_0208928C
 	sub r1, r0, #1
 	ldr r0, [r2]
-	bl func_020880A0
+	bl DWC_Http_StartThread
 	ldr r0, data_0208928C
 	ldr r1, [r0]
 	add r0, r1, #0x1000
@@ -9720,14 +9720,14 @@ func_02088374: @ 0x02088374
 .L_020887FC:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #3
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088814:
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #7
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088824:
 	ldr r0, [r4]
@@ -9735,9 +9735,9 @@ func_02088374: @ 0x02088374
 	ldr fp, [r1, #0xa08]
 	cmp fp, #0
 	bne .L_02088848
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088848:
 	mov r0, fp
@@ -9756,9 +9756,9 @@ func_02088374: @ 0x02088374
 	bne .L_02088898
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #4
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088898:
 	mov r0, fp
@@ -9771,13 +9771,13 @@ func_02088374: @ 0x02088374
 .L_020888B4:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #0xa
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_020888CC:
 	ldr r0, [r4]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	add r0, sp, #0x68
 	bl DWCi_BM_GetWiFiInfo
 	ldr r2, [sp, #0x68]
@@ -9803,18 +9803,18 @@ func_02088374: @ 0x02088374
 	str fp, [r2, #0x40]
 	ldr r3, [r3, #0x10c]
 	str r3, [r2, #0x44]
-	bl func_020866C0
+	bl DWC_Auth_Create
 	cmp r0, #0
 	beq .L_02088950
 	mov r0, #5
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088950:
 	bl func_020864D0
-	bl func_02086480
+	bl DWC_Auth_GetError
 	cmp r0, #0x15
 	beq .L_02088A00
-	bl func_02086480
+	bl DWC_Auth_GetError
 	cmp r0, #9
 	bne .L_02088984
 	ldr r0, data_02089288
@@ -9825,7 +9825,7 @@ func_02088374: @ 0x02088374
 	b .L_020889F0
 .L_02088984:
 	add r0, sp, #0x7c
-	bl func_020863EC
+	bl DWC_Auth_GetResult
 	ldr r0, data_020892D8
 	ldr r0, [r0]
 	cmp r0, #1
@@ -9834,7 +9834,7 @@ func_02088374: @ 0x02088374
 	ldr r0, data_020892DC
 	cmp r1, r0
 	beq .L_020889B8
-	bl func_02086480
+	bl DWC_Auth_GetError
 	cmp r0, #0xb
 	bne .L_020889DC
 .L_020889B8:
@@ -9843,9 +9843,9 @@ func_02088374: @ 0x02088374
 	ldr r0, [r0]
 	add r0, r0, #0x1000
 	str r1, [r0, #4]
-	bl func_02086510
+	bl DWC_Auth_Destroy
 	mov r0, #0xb
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_020889DC:
 	ldr r0, data_02089288
@@ -9854,12 +9854,12 @@ func_02088374: @ 0x02088374
 	add r0, r0, #0x1000
 	str r1, [r0, #4]
 .L_020889F0:
-	bl func_02086510
+	bl DWC_Auth_Destroy
 	mov r0, #6
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088A00:
-	bl func_02086510
+	bl DWC_Auth_Destroy
 .L_02088A04:
 	cmp sl, #0xc8
 	bne .L_02088A2C
@@ -9869,7 +9869,7 @@ func_02088374: @ 0x02088374
 	mov r0, #0xb
 	add r1, r1, #0x1000
 	str r2, [r1, #4]
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088A2C:
 	ldr r0, [r5]
@@ -9896,14 +9896,14 @@ func_02088374: @ 0x02088374
 	ldr r1, data_02089290
 	strne r6, [r0, #0x14]
 	ldr r0, [r4]
-	bl func_02088204
+	bl DWC_Http_Create
 	cmp r0, #0
 	beq .L_02088AB0
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088AB0:
 	add r0, sp, #0x240
@@ -9913,22 +9913,22 @@ func_02088374: @ 0x02088374
 	ldr r0, [r4]
 	add r1, sp, #0x240
 	mov r2, r6
-	bl func_02086820
+	bl DWC_Auth_SetCalInfoToHttp
 	cmp r0, #0
 	bne .L_02088AF0
 .L_02088AD8:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #8
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088AF0:
 	ldr r0, [r4]
 	ldr r1, data_020892C0
 	ldr r2, data_020892E4
 	ldr r3, [sp, #0x30]
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	bne .L_02088B3C
 	ldr r0, [r5]
@@ -9940,15 +9940,15 @@ func_02088374: @ 0x02088374
 	ldr r0, [r4]
 	ldr r1, data_020892E8
 	mov r2, sl
-	bl func_0208775C
+	bl DWC_Http_Add_PostBase64Item
 	cmp r0, #0
 	beq .L_02088B54
 .L_02088B3C:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #8
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088B54:
 	ldr r1, [r5]
@@ -9967,9 +9967,9 @@ func_02088374: @ 0x02088374
 	beq .L_02088BA4
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088BA4:
 	ldr r0, data_0208929C
@@ -9977,7 +9977,7 @@ func_02088374: @ 0x02088374
 	bl OS_GetThreadPriority
 	sub r1, r0, #1
 	ldr r0, [r4]
-	bl func_020880A0
+	bl DWC_Http_StartThread
 	ldr r1, [r4]
 	add r0, r1, #0x1000
 	ldr r0, [r0, #0xba4]
@@ -9998,7 +9998,7 @@ func_02088374: @ 0x02088374
 	beq .L_02088C70
 	b .L_02088C58
 .L_02088C04:
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	ldr r0, data_020892D8
 	ldr r0, [r0]
 	cmp r0, #1
@@ -10009,11 +10009,11 @@ func_02088374: @ 0x02088374
 	mov r0, #0xb
 	add r1, r1, #0x1000
 	str r2, [r1, #4]
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088C38:
 	mov r0, #3
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088C44:
 	ldr r0, data_02089288
@@ -10024,25 +10024,25 @@ func_02088374: @ 0x02088374
 .L_02088C58:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #3
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088C70:
 	ldr r1, [sp, #0x3c]
-	bl func_02086FD0
+	bl DWC_Http_ParseResult
 	cmp r0, #1
 	beq .L_02088C98
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088C98:
 	ldr r0, [r4]
 	ldr r1, data_020892A4
-	bl func_02086F7C
+	bl DWC_Http_GetResult
 	bl atol
 	mov sl, r0
 	ldr r0, data_020892A8
@@ -10051,16 +10051,16 @@ func_02088374: @ 0x02088374
 	bne .L_02088CD4
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088CD4:
 	cmp sl, #0xc8
 	beq .L_02088D30
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	ldr r0, data_020892D8
 	ldr r0, [r0]
 	cmp r0, #1
@@ -10074,11 +10074,11 @@ func_02088374: @ 0x02088374
 	mov r0, #0xb
 	add r1, r1, #0x1000
 	str r2, [r1, #4]
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088D24:
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088D30:
 	ldr r0, [r4]
@@ -10090,9 +10090,9 @@ func_02088374: @ 0x02088374
 	bgt .L_02088D64
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088D64:
 	add r0, sp, #0x64
@@ -10103,9 +10103,9 @@ func_02088374: @ 0x02088374
 	bne .L_02088D94
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088D94:
 	ldr r1, data_020892D8
@@ -10120,16 +10120,16 @@ func_02088374: @ 0x02088374
 	mov r0, #0xb
 	add r1, r1, #0x1000
 	str r2, [r1, #4]
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088DCC:
 	cmp r0, #0x64
 	blt .L_02088DEC
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #6
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088DEC:
 	ldr r2, [sp, #0x44]
@@ -10142,9 +10142,9 @@ func_02088374: @ 0x02088374
 	bgt .L_02088E24
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088E24:
 	ldr r2, [sp, #0x48]
@@ -10157,9 +10157,9 @@ func_02088374: @ 0x02088374
 	bgt .L_02088E5C
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088E5C:
 	ldr r2, [sp, #0x4c]
@@ -10176,9 +10176,9 @@ func_02088374: @ 0x02088374
 	bne .L_02088EA4
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #4
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088EA4:
 	ldr r1, [sp, #4]
@@ -10189,9 +10189,9 @@ func_02088374: @ 0x02088374
 	bne .L_02088ED4
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #4
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088ED4:
 	cmp sl, #0
@@ -10204,9 +10204,9 @@ func_02088374: @ 0x02088374
 	bne .L_02088F0C
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #4
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088F0C:
 	ldr r0, [r4]
@@ -10218,9 +10218,9 @@ func_02088374: @ 0x02088374
 	bge .L_02088F40
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088F40:
 	ldr r1, [sp, #4]
@@ -10236,9 +10236,9 @@ func_02088374: @ 0x02088374
 	bge .L_02088F84
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088F84:
 	ldr r1, [sp, #0x54]
@@ -10255,9 +10255,9 @@ func_02088374: @ 0x02088374
 	bge .L_02088FCC
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02088FCC:
 	ldr r2, [sp, #0x58]
@@ -10271,9 +10271,9 @@ func_02088374: @ 0x02088374
 	bne .L_02089008
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #9
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02089008:
 	mov r1, #0x3e8
@@ -10283,7 +10283,7 @@ func_02088374: @ 0x02088374
 	movgt fp, r0
 .L_0208901C:
 	ldr r0, [r4]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	ldr r0, [r5]
 	ldr r1, data_02089290
 	add r2, r0, #0x1000
@@ -10301,26 +10301,26 @@ func_02088374: @ 0x02088374
 	ldr r2, data_02089310
 	str r2, [r0, #0x18]
 	ldr r0, [r4]
-	bl func_02088204
+	bl DWC_Http_Create
 	cmp r0, #0
 	beq .L_0208908C
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_0208908C:
 	ldr r0, [r4]
 	mov r1, r7
-	bl func_020876C0
+	bl DWC_Http_Add_Body
 	cmp r0, #0
 	beq .L_020890B8
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #8
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_020890B8:
 	ldr r0, [r4]
@@ -10329,9 +10329,9 @@ func_02088374: @ 0x02088374
 	beq .L_020890E0
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #1
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_020890E0:
 	ldr r0, data_0208929C
@@ -10339,7 +10339,7 @@ func_02088374: @ 0x02088374
 	bl OS_GetThreadPriority
 	sub r1, r0, #1
 	ldr r0, [r4]
-	bl func_020880A0
+	bl DWC_Http_StartThread
 	ldr r1, [r4]
 	add r0, r1, #0x1000
 	ldr r0, [r0, #0xba4]
@@ -10366,20 +10366,20 @@ func_02088374: @ 0x02088374
 .L_0208914C:
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #3
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02089164:
 	mov r1, r6
-	bl func_02086FD0
+	bl DWC_Http_ParseResult
 	cmp r0, #1
 	beq .L_0208918C
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_0208918C:
 	ldr r0, [r4]
@@ -10387,9 +10387,9 @@ func_02088374: @ 0x02088374
 	ldr sl, [r1, #0xa08]
 	cmp sl, #0
 	bne .L_020891B0
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #2
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_020891B0:
 	mov r0, sl
@@ -10408,9 +10408,9 @@ func_02088374: @ 0x02088374
 	bne .L_02089200
 	ldr r0, data_0208928C
 	ldr r0, [r0]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, #4
-	bl func_0208832C
+	bl DWCi_Netcheck_SetError
 	b .L_0208922C
 .L_02089200:
 	mov r0, sl
@@ -10420,7 +10420,7 @@ func_02088374: @ 0x02088374
 	mov r1, sl
 	bl strncpy
 	ldr r0, [r4]
-	bl func_02087A40
+	bl DWC_Http_Destroy
 	mov r0, fp
 	bl OS_Sleep
 	b .L_0208842C

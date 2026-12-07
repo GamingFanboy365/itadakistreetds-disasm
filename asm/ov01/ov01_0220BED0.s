@@ -821,7 +821,7 @@ ColleBgm_SetListNumbers: @ 0x0220C964
 	mov r1, r5
 	mov r2, r4
 	add r3, r3, #1
-	bl Utf16_Snprintf
+	bl swprintf
 	mov r0, r8
 	mov r1, r6
 	mov r2, sl

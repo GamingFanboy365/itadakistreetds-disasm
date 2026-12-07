@@ -2685,7 +2685,7 @@ AiRoute_StartSearch: @ 0x02214A5C
 	mov sb, r1
 	mov r8, r2
 	mov r7, r3
-	bl func_020073CC
+	bl OS_IsThreadAvailable
 	cmp r0, #0
 	addeq sp, sp, #8
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}

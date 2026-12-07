@@ -494,7 +494,7 @@ arm9 02073124 gpiProcessPeerAcceptingConnection  # gpiPeer.c: state == GPI_PEER_
 arm9 0207390C gpiProfileListAdd            # gpiProfile.c: id > 0
 arm9 02075D9C gpiStartProfileSearch        # gpiSearch.c: address.sin_addr.s_addr != 0
 arm9 020766C4 strzcpy                      # gpiUtility.c:47-48 (dest, src, size)
-arm9 020761D4 Gs_StrCopy256                # strzcpy(dst, *src, 0x100) wrapper
+arm9 020761D4 gpiSetErrorString            # [B] GameSpy gpiUtility.c: strzcpy((*connection)->errorString, s, GP_ERROR_STRING_LEN=0x100); errorString is the first field of GPIConnection
 arm9 02077550 gti2BufferShorten            # gt2Buffer.c:79-80
 arm9 020775EC gti2BufferWriteData          # gt2Buffer.c:64
 arm9 02077678 gti2BufferWriteUShort        # gt2Buffer.c:46
@@ -1157,9 +1157,9 @@ arm9 0205280C MsgPanel_CheckDone         # (panel, keys or NULL for the halfword
                                          # 1 when the timer runs out or key bit 0, 2 for key bit 1
 #     UTF-16 strings (format strings are u16, e.g. "%ld" at 0x020BED6A)
 arm9 02028C00 wcslen               # (str) -> number of u16 before the 0
-arm9 02028238 Utf16_FormatCore           # (output callback, state, fmt, va_list); handles % conversions
-arm9 02028B90 Utf16_Vsnprintf            # (buf, count, fmt, va_list) -> length, or -1 when it does not fit
-arm9 02028B68 Utf16_Snprintf             # (buf, count, fmt, ...)
+arm9 02028238 __wpformatter              # [B] MSL wprintf.c (output callback, state, fmt, va_list); handles % conversions; wprintf.o order __wpformatter, __wStringWrite, swprintf, vswprintf
+arm9 02028B90 vswprintf                  # [B] MSL wprintf.c (buf, count, fmt, va_list) -> length, or -1 when it does not fit
+arm9 02028B68 swprintf                   # [A] MSL wprintf.c, identical to the MSL_Common_wprintf.s reference (buf, count, fmt, ...)
 #     Sprite contexts for text: bump allocator per engine (main pool 0x021B8D5C,
 #     index at 0x021B9EDC; sub pool 0x021B819C, index at 0x021B8120+0xB6C)
 arm9 0204F298 SpritePool_Alloc           # (engine, count) -> count consecutive 0x38-byte contexts
@@ -1168,7 +1168,7 @@ arm9 0204F298 SpritePool_Alloc           # (engine, count) -> count consecutive 
 arm9 02053360 TextSprite_InitString      # (obj, engine, kind 0 digits 10 px each / 1 text, width or 0 = from the text, text, colour)
 arm9 02053430 TextSprite_InitValue       # (obj, engine, kind 3-8, digit count); kinds 5/6: one context per digit
 arm9 020535F8 TextSprite_SetString       # (obj, text, flags): bit 0 centre, bit 4 right-align, bit 6 digits 9 px apart
-arm9 02053774 TextSprite_SetValue        # (obj, value, flags): drawn per kind; kind 8 via Utf16_Snprintf("%ld")
+arm9 02053774 TextSprite_SetValue        # (obj, value, flags): drawn per kind; kind 8 via swprintf("%ld")
 
 arm9 02033980 Comm_DisconnectErrorScreen # never returns; WiFiMsg 49, 57/58
 # --- scenes: SceneX_Enter(id) passes the callbacks to Scene_SetNext. Init runs
@@ -2370,7 +2370,7 @@ arm9 02085838 DWCi_Acc_GetFlags                    # [A] pokediamond DWC_account
 arm9 02085868 DWCi_Acc_SetUserId                   # [A] pokediamond DWC_account.s, 13 insns
 arm9 020858C0 DWCi_Acc_GetUserId                   # [A] pokediamond DWC_account.s, 8 insns
 arm9 020858E0 DWCi_Acc_SetMaskBits                 # [A] pokediamond DWC_account.s, 11 insns
-arm9 020965EC NNSi_G2dGetCellTransferState         # [A] pokediamond NNS_G2D_g2d_celltransfe.s, 6 insns
+arm9 020965EC DWCs_GetTransConnection              # [B] NitroDWC dwc_transport.c: &sTransInfo->connections[aid] (stride 0x30); callers read +0x1C sendState, +0x1D recvState, +0x1E lastRecvState, +0x22 lastRecvType. The bytes also match NitroSystem DWCs_GetTransConnection, but no cell-transfer code is here
 arm9 02096DF8 DWCi_BACKUPlConvWifiInfo             # [A] pokediamond DWC_backup.s, 48 insns
 arm9 02096EB8 Callback_NVRAM                       # [A] pokediamond DWC_backup.s, 14 insns
 arm9 02096F5C verify                               # [A] pokediamond DWC_backup.s, 19 insns
@@ -3528,7 +3528,7 @@ ov02 021D32F8 Result_BuildPage9               # entering state 9 (from 8, 10)
 ov02 021D35FC Result_DrawPage9                # state 9 draw: result_info_all2 rects
 ov02 021D388C Result_BuildPage10              # func_0205B63C/func_0205B70C, Result_GetPlayerRank; entering state 10 (from 9)
 ov02 021D3E34 Result_DrawPage10               # draw for states 10 and 11
-ov02 021D4114 Result_BuildStageClearInfo      # Result_GetPlayerRank, Utf16_Snprintf of strings 0x021E5928/0x021E5944 with the stage; entering state 11
+ov02 021D4114 Result_BuildStageClearInfo      # Result_GetPlayerRank, swprintf of strings 0x021E5928/0x021E5944 with the stage; entering state 11
 ov02 021D451C Result_DrawTourJudge            # state 12 draw (Result_DrawBgFrame)
 ov02 021D45F0 Result_DrawAskContinue          # state 13 draw
 ov02 021D4758 Result_DrawNewChara             # state 14 draw
@@ -4461,7 +4461,7 @@ ov00 022055C4 EtcKabukaPanel_ReadKeys        # Game_SetPlayerSubmode; caller Not
 ov00 02205610 EtcKabukaPanel_Update          # Camera_LookAtDistrict, EtcKabukaPanel_UpdateTexts, Smap_SetCurrentDistrict, EtcKabukaPanel_Close; callers ChanceSub_Update, NotEnoughMoney_UpdateStockPrices
 ov00 02205774 EtcKabukaPanel_Draw            # BgMap_CopyRectWithPalette, BgMap_SetRectPalette, Sprite_AddToDrawList; callers ChanceSub_Draw, NotEnoughMoney_Draw
 ov00 02205998 EtcKabukaPanel_Close           # Smap_SetCurrentDistrict, SpriteMark_Pop, EtcKabukaPanel_FreeFiles; caller EtcKabukaPanel_Update
-ov00 022059C8 EtcKabukaPanel_UpdateTexts     # Utf16_Snprintf, TextSprite_SetString/SetValue, Game_GetPlayerByOrder; caller EtcKabukaPanel_Update
+ov00 022059C8 EtcKabukaPanel_UpdateTexts     # swprintf, TextSprite_SetString/SetValue, Game_GetPlayerByOrder; caller EtcKabukaPanel_Update
 ov00 02205C90 EtcAreaSlotPanel_Init          # SpriteMark_Init, clears the file slots; init list SceneBoard_InitObjects with 0x0222CA80
 ov00 02205CB0 EtcAreaSlotPanel_Free          # tail-calls EtcAreaSlotPanel_FreeFiles; free list SceneBoard_FreeObjects
 ov00 02205CBC EtcAreaSlotPanel_FreeFiles     # Mem_Free of the loaded files; callers EtcAreaSlotPanel_Free, EtcAreaSlotPanel_Close
@@ -6558,7 +6558,7 @@ ov03 021D7F84 sceneOptInfo_procScene   # [B] 3/3 calls match; 1 caller/pointer r
 ov03 021D7FA0 sceneOptInfo_procInit2   # [B] 3/3 calls match; 1 caller/pointer refs agree; 12 vs 9 insns; static; file order (reversed)
 ov03 021D7FD4 sceneOptInfo_procInit1   # [B] 4/4 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D8020 sceneOptInfo_procInit   # [B] 5/5 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021D807C sceneOptInfo_drawInfo   # [B] 11/11 calls match; 1 caller/pointer refs agree; Utf16_Snprintf=swprintf; static; file order (reversed)
+ov03 021D807C sceneOptInfo_drawInfo   # [B] 11/11 calls match; 1 caller/pointer refs agree; swprintf=swprintf; static; file order (reversed)
 ov03 021D8260 sceneOptInfo_initGraphics   # [B] 1/1 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D82FC DWCi_SceneOptInfo   # [B] 5/5 calls match; 1 caller/pointer refs agree; file order (reversed)
 # --- NitroDWC libdwcutil: sceneOptMenu.c
@@ -6780,7 +6780,7 @@ ov03 021DE314 sceneSetError_procScene   # [B] 3/3 calls match; 1 caller/pointer 
 ov03 021DE330 sceneSetError_procInit2   # [B] 3/3 calls match; 1 caller/pointer refs agree; 12 vs 9 insns; static; file order (reversed)
 ov03 021DE364 sceneSetError_procInit1   # [B] 4/4 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021DE3B0 sceneSetError_procInit   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021DE3EC sceneSetError_drawMessage   # [B] 11/11 calls match; 1 caller/pointer refs agree; Utf16_Snprintf=swprintf; static; file order (reversed)
+ov03 021DE3EC sceneSetError_drawMessage   # [B] 11/11 calls match; 1 caller/pointer refs agree; swprintf=swprintf; static; file order (reversed)
 ov03 021DE7C4 sceneSetError_initGraphics   # [B] 1/1 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021DE860 DWCi_SceneSetError   # [B] 3/3 calls match; 1 caller/pointer refs agree; 8 vs 6 insns; file order (reversed)
 # --- NitroDWC libdwcutil: sceneSetList.c
@@ -6802,7 +6802,7 @@ ov03 021DF260 sceneSetList_calcIdxColumn   # [B] 1/1 calls match; 1 caller/point
 ov03 021DF284 sceneSetList_calcColumnIdx   # [B] 1/1 calls match; 2 caller/pointer refs agree; static; file order (reversed)
 ov03 021DF2C8 sceneSetList_isPush   # [B] 10/10 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021DF558 sceneSetList_setOffset   # [B] 2/2 calls match; 4 caller/pointer refs agree; static; file order (reversed)
-ov03 021DF790 sceneSetList_drawAddress   # [B] 2/2 calls match; 5 caller/pointer refs agree; Utf16_Snprintf=swprintf; static; file order (reversed)
+ov03 021DF790 sceneSetList_drawAddress   # [B] 2/2 calls match; 5 caller/pointer refs agree; swprintf=swprintf; static; file order (reversed)
 ov03 021DF818 sceneSetList_drawString   # [B] 5/5 calls match; 2 caller/pointer refs agree; static; file order (reversed)
 ov03 021DF974 sceneSetList_dispObj   # [B] 2/2 calls match; 4 caller/pointer refs agree; static; file order (reversed)
 ov03 021DFA98 sceneSetList_isEnablePush   # [A] masked byte match, 1 hit (37 insns); static; file order (reversed)
@@ -7860,7 +7860,7 @@ arm9 02051948 Msg_CalcExpandedLength  # table 0x020B7F80; Msg_ExpandControlCodes
 # --- text box / message panel / palette anim
 arm9 020519FC TextBox_Delete  # vtable 0x020BECC0 [1]
 arm9 02051B38 TextBox_Draw  # callers include Result_DrawTourUnlock and ov00 panel draws
-arm9 02051E8C TextBox_PrintUtf16f  # varargs; Utf16_Vsnprintf, TextBox_SetPosAndColours, TextCanvas_DrawUtf16PropBg0
+arm9 02051E8C TextBox_PrintUtf16f  # varargs; vswprintf, TextBox_SetPosAndColours, TextCanvas_DrawUtf16PropBg0
 arm9 020520F4 TextBox_UpdateTyping  # 3 chars/frame, SE_MESSAGE (SEQ 0x92), codes 1/0x48/0x4A
 arm9 02052204 TextBox_BeginLine  # starts new line; caller TextBox_UpdateTyping
 arm9 020522E0 TextBox_Close  # caller BoardCmd_CloseTextBox
@@ -8193,7 +8193,7 @@ ov00 02204F40 EtcFreeWinPanel_DrawIconSprite # (panel, sprite, x, y): +0x2C set:
 ov00 02204FEC EtcFreeWinPanel_DisableRow     # (panel, row, kind, price): kind == +0x30, price > +0x34 or (+0x2C == 0 and !Board_LotKindHasRoom) -> row sprites +0x44/+0x58 palette byte +0x12 = 6
 ov00 022050A0 EtcFreeWinPanel_IsRowDisabled  # (panel, row): row sprite +0x44 palette byte +0x12 == 6; caller EtcFreeWinPanel_GetChoice
 # --- MisePanel / MiseAreaKabuPanel helpers
-ov00 02203648 MisePanel_GetSquareLabels      # (panel, square, out[3]): three strings from the tables at 0x020BAD58..0x020BAD78 (0x24 apart) by square +2, ownership against board state +0x38 player and square +0x1C; Utf16_Snprintf into +0x28; caller MisePanel_UpdateTexts
+ov00 02203648 MisePanel_GetSquareLabels      # (panel, square, out[3]): three strings from the tables at 0x020BAD58..0x020BAD78 (0x24 apart) by square +2, ownership against board state +0x38 player and square +0x1C; swprintf into +0x28; caller MisePanel_UpdateTexts
 ov00 02205380 MiseAreaKabuPanel_SetDistrict  # (panel, district): +0x14 = district only while it is nonzero (set by MiseAreaKabuPanel_Open, cleared by Close); caller MisePanel_UpdateTexts
 # --- board rules panel (labels 0x02225EFA..0x02225F18; board data 0x021BA624 +0x128 target amount, +0x12C, +0x10C)
 ov00 02204020 BoardRulesPanel_Init           # tail call SpriteMark_Init; caller SceneBoard_InitObjects
@@ -8355,7 +8355,7 @@ ov01 021CFEA8 PartIcon_SetDrawKey            # +0x44 (u16)
 ov01 021CFEB0 PartIcon_SetVisible            # +0x48
 ov01 021CFEB8 PartIcon_SetPart               # (icon, kind, list index): knce 0x02244D70 / 80 / 90 for index < 0x10 / < 0x20 / else, Sprite_SetCell(index & 0xF)
 # --- ov01 MsgWin (see MsgWin_Construct)
-ov01 021D16A0 MsgWin_PrintString             # (win, text, arg): TextBox_PrintUtf16f (Utf16_Vsnprintf + TextBox_SetPosAndColours) on +0x2F0 at (+0>>3, +4>>3), scheme 0x7F
+ov01 021D16A0 MsgWin_PrintString             # (win, text, arg): TextBox_PrintUtf16f (vswprintf + TextBox_SetPosAndColours) on +0x2F0 at (+0>>3, +4>>3), scheme 0x7F
 ov01 021D16FC MsgWin_DrawTextBox             # while +0x20: TextBox_Draw(+0x2F0)
 ov01 021D17BC MsgWin_InitChoiceSprites       # (win, engine, knce, VRAM offset, [sp] palette, anim): 4 SpriteObj_Init at +0x2C/+0x78/+0xC4/+0x110 (anims anim..anim+3), placed from the window rect
 ov01 021D1ADC MsgWin_DrawChoiceSprites       # when kind +0x1C and shown +0x20: positions the 4 sprites by the yes/no choice +0x24 and draws them
@@ -8651,7 +8651,7 @@ ov01 0220C648 ColleBgm_DrawSubSprites        # (obj, x, y): Sprite_AddToDrawList
 ov01 0220C804 ColleBgm_UpdateList            # ColleBgm_HandleInput: ColleBgm_MoveCursor; refreshes ColleBgm_SetTitleTexts (+0x49C bit 4) and ColleBgm_SetListNumbers (bit 2 or scrolled)
 ov01 0220C87C ColleBgm_DrawList              # ColleBgm_HandleInput: 5 rows, Sprite_AddToDrawList of the +0x380 sprites (stride 0x38), Sprite_AdvanceAnim
 ov01 0220C5C0 ColleBgm_SetTitleTexts         # 2 msg ids of the cursor track from table 0x022370AC (8 bytes each; 0xC12B skipped) -> TextSprites +0x348/+0x35C
-ov01 0220C964 ColleBgm_SetListNumbers        # 5 rows: Utf16_Snprintf("%02ld", +0x374 + i + 1) -> TextSprite +0x2E4 + i * 0x14, Sprite_SetCell(+0x380 + i * 0x38, +0x374 + i)
+ov01 0220C964 ColleBgm_SetListNumbers        # 5 rows: swprintf("%02ld", +0x374 + i + 1) -> TextSprite +0x2E4 + i * 0x14, Sprite_SetCell(+0x380 + i * 0x38, +0x374 + i)
 ov01 0220CA24 ColleBgm_MoveCursor            # pad repeat up/down (0x40/0x80): +0x370 within 0..0x1F, +0x37C row, +0x374 scroll; SE 0x93; returns 1 moved, 2 scrolled
 ov01 0220CB28 ColleBgm_GetScrollEnd          # +0x374 <= 0 -> 1, +0x374 + 5 >= 0x20 -> 2, else 0
 # --- ov01 score screen 1 (work 0x0224AC0C; SceneScore1_Update state +0x1F0)
@@ -8679,7 +8679,7 @@ ov01 02211624 Score2_DrawStates1_2           # SceneScore2_Update draw for state
 ov01 02212274 Score2_DrawStates3_4_7_8       # SceneScore2_Update draw for states 3, 4, 7 and 8: BgMap_CopyRect, sprites, Sprite_WriteOamAllLists
 ov01 02212674 Score2_DrawStates5_6           # SceneScore2_Update draw for states 5 and 6: BgMap_CopyRect, sprites, Sprite_WriteOamAllLists
 ov01 02212F1C Score2_DrawStates9_10          # SceneScore2_Update draw for states 9 and 10: BgMap_CopyRect, sprites, Sprite_WriteOamAllLists
-ov01 02214F54 Score2_RebuildScreen           # called by every Score2 update state: SpritePool_Alloc + Sprite_InitFromKnce, Sprite_SetCell, Oam copies (CopyQueue_Flush), Score2_BuildRanking, TextSprite_InitValue/InitString, Utf16_Snprintf
+ov01 02214F54 Score2_RebuildScreen           # called by every Score2 update state: SpritePool_Alloc + Sprite_InitFromKnce, Sprite_SetCell, Oam copies (CopyQueue_Flush), Score2_BuildRanking, TextSprite_InitValue/InitString, swprintf
 ov01 02216ED4 Score2_BuildRanking            # per chara of table 0x02237E38: Score2_CalcWeightedValue, sort, Score2_AssignRanks; results to 0x0224B3AC
 ov01 02217158 Score2_AssignRanks             # same code as Score1_AssignRanks
 ov01 022171D8 Score2_CalcWeightedValue       # (chara, n): record 0x021BBE90 + chara * 0x15C, entry n * 0xC: (+0xB4 * 10 + +0xB6 * 6 + +0xB8 * 3 + (+0xB2 ? 0xF : 0)) * 10 / (+0xB2 + 4)
@@ -8803,3 +8803,658 @@ ov01 0223B960 SceneFriendCode_StaticInit     # ov01 sinit[12]: Chara_GetInfo tab
 ov01 0223BB0C SceneTourMode_StaticInit       # ov01 sinit[13]: Chara_GetInfo table 0x0224234C, MsgPanel 0x0224C6B0, TextBox 0x0224C540
 ov01 0223BEA4 SceneParkWelcome_StaticInit    # ov01 sinit[14]: Chara_GetInfo table, BlockOp_Construct, ParkWelcomeWork_Destruct for 0x0224DF98, func_0202F728 array, MsgPanel
 ov01 0223C16C SceneNewMemberName_StaticInit  # ov01 sinit[15]: Chara_GetInfo table 0x022431A4, MsgPanel, NewMemberNameWork_Destruct for 0x0224E1D4
+
+# ===== ARM9 libraries: NitroSDK MB, NitroSystem, NitroWiFi SSL, NitroDWC, GameSpy, MSL (order, call and source alignment against SDK/DWC/GameSpy references) =====
+# --- NitroSDK
+arm9 01FF84A4 OSi_DoResetSystem   # [B] os_reset.c, callee of named OS_ResetSystem call #10, same call slot as the reference
+arm9 01FF84E4 MIi_DmaSetParams   # [B] mi_dma.c, callee of named MI_DmaCopy32Async call #3,MI_SendGXCommandAsyncFast call #4,MIi_CardDmaCopy32 call #2,MIi_FIFOCallback call #3, same call slot as the reference
+arm9 01FF8594 MIi_DmaSetParams_noInt   # [B] mi_dma.c, callee of named MI_DmaFill32Async call #6, same call slot as the reference
+arm9 02000514 SVC_WaitByLoop   # [B] svc (OS), callee of named CTRDGi_InitModuleInfo call #12,CTRDGi_LockByProcessor call #4,CTRDGi_SendtoPxi call #2,NVRAMm_ExecuteCommand call #21,OS_InitLock call #4,OS_Wait, same call slot as the reference
+arm9 020006D6 SVC_CpuSet   # [B] svc (OS), callee of named CTRDGi_InitCommon call #1, same call slot as the reference
+arm9 02000B60 OSi_ReferSymbol   # [B] crt0.c, callee of named CARD_IdentifyBackup call #11,CARD_IdentifyBackup call #12,CARD_IdentifyBackup call #6,CARD_IdentifyBackup call #8,CARDi_RequestStreamCommand, same call slot as the reference
+arm9 020062C4 OS_IrqDummy   # [B] os_irqTable.c, order gap between OSi_IrqCallback and OS_SetIrqStackChecker vs OS_arm9.o (masked sim 1.00, 0/0 calls agree)
+arm9 020073CC OS_IsThreadAvailable   # [B] os_thread.c, order gap between string_put_char and OS_SetThreadDestructor vs OS_arm9.o (masked sim 1.00, 0/0 calls agree)
+arm9 02008230 OS_IsRunOnEmulator   # [B] os_emulator.c, order gap between OS_GetConsoleType and OS_ReadMessage vs OS_arm9.o (masked sim 1.00, 0/0 calls agree)
+arm9 02009BAC OsCountZeroBits   # [B] os_vramExclusive.c, order gap between OS_GetMacAddress and OSi_UnlockVram vs OS_arm9.o (masked sim 1.00, 0/0 calls agree)
+arm9 0200A834 MI_Zero36B   # [B] mi_memory.c, callee of named NNSi_G3dFuncSbc_NODEDESC call #3,getMdlRot_ call #0, same call slot as the reference
+arm9 0200C910 FSi_CloseFileCommand   # [B] fs_command_default.c, order gap between FSi_OpenFileDirectCommand and FSi_GetPackedName vs asm_nitro.s (masked sim 1.00, 0/0 calls agree)
+arm9 02012148 CARD_WaitBackupAsync   # [B] card_backup.c, order gap between CARD_IdentifyBackup and CARD_IsPulledOut vs asm_nitro.s (masked sim 1.00, 0/0 calls agree)
+arm9 02012154 CARD_TryWaitBackupAsync   # [B] card_backup.c, order gap between CARD_IdentifyBackup and CARD_IsPulledOut vs asm_nitro.s (masked sim 1.00, 0/0 calls agree)
+arm9 0201280C CARD_WaitRomAsync   # [B] card_rom.c, order gap between CARD_Init and CARDi_OnFifoRecv vs asm_nitro.s (masked sim 1.00, 0/0 calls agree)
+arm9 02012818 CARDi_GetRomAccessor   # [B] lib_asm_nitro.s, order gap between CARD_Init and CARDi_OnFifoRecv vs asm_nitro.s (masked sim 1.00, 0/0 calls agree)
+arm9 02012B70 CARDi_SendtoPxi   # [B] card_pullOut.c, callee of named CARD_TerminateForPulledOut call #4, same call slot as the reference
+arm9 02013520 WMi_GetMPReadyAIDs   # [B] wm_system.c, follows WM_GetConnectedAIDs; OS_DisableInterrupts, wm9buf->status, DC_InvalidateRange(&status->mp_readyBitmap,2), ldrh, OS_RestoreInterrupts as source
+arm9 02013C84 WM_Enable   # [B] wm_standard.c, callee of named WCM_StartupAsync call #26, same call slot as the reference
+arm9 020156C0 WM_EndKeySharing   # [B] wm_ks.c, order gap between WM_StartKeySharing and WM_SetWEPKey vs asm_nitro.s (masked sim 1.00, 0/0 calls agree)
+arm9 02017C7C MBi_CommCallParentError   # [B] mb_parent.c, callee of named MBi_CommParentCallback call #15, same call slot as the reference
+arm9 02017CCC MBi_calc_sendblock   # [B] mb_parent.c, callee of named MBi_CommParentSendBlock call #2, same call slot as the reference
+arm9 02017D50 MBi_CommParentSendData   # [B] mb_parent.c, order gap between MBi_ReloadCache and MBi_calc_nextsendblock vs NitroSDK mb.s (masked sim 0.76, 1/8 calls agree)
+arm9 02017EDC MBi_CommParentSendBlock   # [B] mb_parent.c, order gap between MBi_ReloadCache and MBi_calc_nextsendblock vs NitroSDK mb.s (masked sim 0.53, 2/8 calls agree)
+arm9 020181A0 MBi_ReloadCache   # [B] mb_parent.c, order-aligned to source file function list (call-set score 10.0; calls FS_ReadFile,FS_CloseFile,FS_InitFile,FS_FindArchive,FS_OpenFileDirect)
+arm9 0201823C MBi_CommParentSendDLFileInfo   # [B] mb_parent.c, callee of named MBi_CommParentSendData call #2, same call slot as the reference
+arm9 020183EC MBi_CommParentSendMsg   # [B] mb_parent.c, callee of named MBi_CommParentSendData call #2, same call slot as the reference
+arm9 02018430 MBi_CommParentRecvData   # [B] mb_parent.c, mb_parent.c reversed order after MBi_CommParentSendMsg; calls WM_ReadMPData (sim 0.65 pret mb.s)
+arm9 020184E8 MBi_CommParentRecvDataPerChild   # [B] mb_parent.c, mb_parent.c order; calls MBi_calc_nextsendblock (pret mb.s same name, 12/12 calls)
+arm9 020189F8 MBi_CommParentCallback   # [B] mb_parent.c, mb_parent.c order; calls MBi_CommParentSendData,MBi_GetAttribute,MBi_GetTgid,MBi_ClearParentPieceBuffer,MBi_GetGgid (sim 0.69)
+arm9 02018EC0 MBi_CommChangeParentStateCallbackOnly   # [B] mb_parent.c, mb_parent.c order between MBi_CommParentCallback and MBi_CommChangeParentState
+arm9 02018EFC MBi_CommChangeParentState   # [B] mb_parent.c, mb_parent.c order; calls IsChildAidValid (sim 0.87 pret mb.s)
+arm9 02018F4C MB_CommResponseRequest   # [B] mb_parent.c, mb_parent.c order; calls IsChildAidValid (sim 0.64 pret mb.s, 5/5 calls)
+arm9 02019048 MB_CommIsBootable   # [B] mb_parent.c, mb_parent.c order; calls IsChildAidValid (sim 0.77 pret mb.s)
+arm9 020190A4 MB_CommGetChildUser   # [B] mb_parent.c, mb_parent.c order between MB_CommIsBootable and MB_CommSetParentStateCallback; calls IsChildAidValid
+arm9 02019140 MB_CommSetParentStateCallback   # [B] mb_parent.c, mb_parent.c order (sim 0.76 pret mb.s)
+arm9 02019214 IsAbleToLoad   # [B] mb_fileinfo.c, callee of named MBi_MakeBlockInfoTable call #1, same call slot as the reference
+arm9 02019328 MBi_IsAbleToRecv   # [B] mb_fileinfo.c, order gap between MBi_get_blockinfo and IsAbleToLoad vs NitroSDK mb.s (masked sim 0.94, 0/0 calls agree)
+arm9 020193D8 MBi_get_blockinfo   # [B] mb_fileinfo.c, callee of named MBi_CommParentSendBlock call #2, same call slot as the reference
+arm9 020194AC MBi_MakeBlockInfoTable   # [B] mb_fileinfo.c, order gap between MB_RegisterFile and MBi_get_blockinfo vs NitroSDK mb.s (masked sim 0.45, 1/2 calls agree)
+arm9 02019588 MBi_SetSegmentInfo   # [B] mb_fileinfo.c, order gap between MB_RegisterFile and MBi_get_blockinfo vs NitroSDK mb.s (masked sim 0.34, 2/2 calls agree)
+arm9 02019740 MBi_MakeDownloadFileInfo   # [B] mb_fileinfo.c, callee of named MB_RegisterFile call #12, same call slot as the reference
+arm9 020197C4 MB_RegisterFile   # [B] mb_fileinfo.c, source order between MBi_get_blockinfo and MBi_BlockHeaderEnd (call-set score 6.0; calls MBi_IsTaskAvailable,MBi_InitTaskInfo,MBi_InitTaskThread)
+arm9 02019A9C MBi_ReadSegmentHeader   # [B] mb_fileinfo.c, order gap between MB_ReadSegment and MB_RegisterFile vs NitroSDK mb.s (masked sim 0.78, 2/2 calls agree)
+arm9 02019B30 MB_ReadSegment   # [B] mb_fileinfo.c, source order between MBi_get_blockinfo and MBi_BlockHeaderEnd (call-set score 13.0; calls FS_OpenFileDirect,FS_ReadFile,FS_SeekFile,FS_CloseFile,DC_FlushRange,FS_InitFile,FS_FindArchive)
+arm9 02019F9C MB_GetSegmentLength   # [B] mb_fileinfo.c, source order between MBi_get_blockinfo and MBi_BlockHeaderEnd (call-set score 3.5; calls FS_SeekFile,FS_ReadFile)
+arm9 0201A020 MBi_calc_cksum   # [B] mb_common.c, callee of named MBi_SendFixedBeacon call #3,MBi_SendVolatBeacon call #4, same call slot as the reference
+arm9 0201A068 MBi_BlockHeaderEnd   # [B] mb_common.c, callee of named MBi_CommParentSendBlock call #2, same call slot as the reference
+arm9 0201AEC0 MBi_SendVolatBeacon   # [B] mb_gameinfo.c, callee of named MB_SendGameInfoBeacon call #1, same call slot as the reference
+arm9 0201B164 MBi_InitSendVolatBeacon   # [B] mb_gameinfo.c, callee of named MB_SendGameInfoBeacon call #1, same call slot as the reference
+arm9 0201B194 MBi_SendFixedBeacon   # [B] mb_gameinfo.c, callee of named MB_SendGameInfoBeacon call #1, same call slot as the reference
+arm9 0201B30C MBi_InitSendFixedBeacon   # [B] mb_gameinfo.c, callee of named MB_SendGameInfoBeacon call #1, same call slot as the reference
+arm9 0201B358 MBi_ReadyBeaconSendStatus   # [B] mb_gameinfo.c, source order between MBi_BlockHeaderEnd and MB_AddGameInfo (call-set score 6.0; calls MBi_GetGgid,WM_SetGameInfo,MBi_GetTgid)
+arm9 0201B404 MB_SendGameInfoBeacon   # [B] mb_gameinfo.c, order gap between MB_AddGameInfo and MBi_ReadyBeaconSendStatus vs NitroSDK mb.s (masked sim 0.75, 1/5 calls agree)
+arm9 0201B4AC MBi_ClearSendStatus   # [B] mb_gameinfo.c, callee of named MBi_ReadyBeaconSendStatus call #3, same call slot as the reference
+arm9 0201B4D0 MB_InitSendGameInfoStatus   # [B] mb_gameinfo.c, callee of named MBi_StartParentCore call #10, same call slot as the reference
+arm9 0201B504 MB_AddGameInfo   # [B] mb_gameinfo.c, callee of named MB_RegisterFile call #12, same call slot as the reference
+arm9 0201B570 MB_UpdateGameInfoMember   # [B] mb_gameinfo.c, order gap between MBi_ReadIconInfo and mystrlen vs NitroSDK mb.s (masked sim 0.72, 1/1 calls agree)
+arm9 0201B5F4 MBi_ReadIconInfo   # [B] mb_gameinfo.c, order-aligned to source file function list (call-set score 7.5; calls FS_CloseFile,FS_InitFile,FS_OpenFile,FS_ReadFile)
+arm9 0201B6A8 MBi_MakeGameInfo   # [B] mb_gameinfo.c, callee of named MB_RegisterFile call #12, same call slot as the reference
+arm9 0201B7D0 MBi_CheckWmErrcode   # [B] mb_wm_base.c, callee of named MBi_SetMPData call #1, same call slot as the reference
+arm9 0201B828 MBi_IsStarted   # [B] mb_wm_base.c, callee of named MB_RegisterFile call #12, same call slot as the reference
+arm9 0201B848 MBi_GetAttribute   # [B] mb_wm_base.c, order gap between MBi_SendMP and MBi_IsStarted vs NitroSDK mb.s (masked sim 0.96, 0/0 calls agree)
+arm9 0201B8A8 MBi_GetTgid   # [B] mb_wm_base.c, order gap between MBi_SendMP and MBi_IsStarted vs NitroSDK mb.s (masked sim 0.80, 0/0 calls agree)
+arm9 0201B8BC MBi_GetGgid   # [B] mb_wm_base.c, order gap between MBi_SendMP and MBi_IsStarted vs NitroSDK mb.s (masked sim 0.80, 0/0 calls agree)
+arm9 0201B8D0 MBi_SendMP   # [B] mb_wm_base.c, callee of named MBi_BlockHeaderEnd call #2, same call slot as the reference
+arm9 0201B9D4 MBi_SetMPData   # [B] mb_wm_base.c, callee of named MBi_SendMP call #0, same call slot as the reference
+arm9 0201BA24 MBi_SetMaxScanTime   # [B] mb_wm_base.c, order gap between MBi_CommEnd and MBi_SetMPData vs NitroSDK mb.s (masked sim 0.75, 0/0 calls agree)
+arm9 0201BA34 MB_DisconnectChild   # [B] mb_wm_base.c, order gap between MBi_CommEnd and MBi_SetMPData vs NitroSDK mb.s (masked sim 0.41, 3/4 calls agree)
+arm9 0201BBE0 MB_End   # [B] mb_wm_base.c, order gap between MBi_CommEnd and MBi_SetMPData vs NitroSDK mb.s (masked sim 0.77, 4/4 calls agree)
+arm9 0201BC20 MBi_CommEnd   # [B] mb_wm_base.c, source order between MBi_SetMPData and MBi_ReadFromCache (call-set score 4.4; calls MBi_EndTaskThread,MBi_IsTaskAvailable)
+arm9 0201BCA8 MBi_OnReset   # [B] mb_wm_base.c, order gap between MBi_CallReset and MBi_CommEnd vs NitroSDK mb.s (masked sim 1.00, 0/0 calls agree)
+arm9 0201BCB4 MBi_CallReset   # [B] mb_wm_base.c, source order between MBi_CommEnd and MBi_ReadFromCache (call-set score 3.9; calls WM_Reset,MBi_CheckWmErrcode)
+arm9 0201BCF0 MB_StartParentFromIdle   # [B] mb_wm_base.c, sets is_started_ex(+0x1320)=1 then tail-calls MBi_StartParentCore (sim 0.89 pret mb.s)
+arm9 0201BD14 MBi_StartParentCore   # [B] mb_wm_base.c, mb_wm_base.c order (pret mb.s same name, 11/11 calls, 6 agree)
+arm9 0201BF28 MBi_StartCommon   # [B] mb_wm_base.c, calls MBi_OnInitializeDone,WM_SetIndCallback,MBi_SetMaxScanTime (sim 0.58 pret mb.s)
+arm9 0201C028 MB_SetParentCommParam   # [B] mb_wm_base.c, mb_wm_base.c order (sim 0.73 pret mb.s, 5/5 calls)
+arm9 0201C0CC MBi_IsCommSizeValid   # [B] mb_wm_base.c, mb_wm_base.c order (sim 0.68 pret mb.s)
+arm9 0201C13C MB_Init   # [B] mb_wm_base.c, calls WM_GetNextTgid,MBi_GetBeaconPeriodDispersion (pret mb.s same name, 7/7 calls)
+arm9 0201C374 MBi_GetBeaconPeriodDispersion   # [B] mb_wm_base.c, mb_wm_base.c order; calls OS_GetMacAddress
+arm9 0201C3EC MBi_ChildCallback   # [B] mb_wm_base.c, calls WM_StartScan,WM_StartMPEx,WM_SetLifeTime,MBi_CommEnd,MBi_CheckWmErrcode (pret mb.s, 22 calls agree)
+arm9 0201CD60 MBi_ParentCallback   # [B] mb_wm_base.c, calls WM_SetParentParameter,WM_StartMPEx,WMi_StartParentEx,WM_SetBeaconIndication (sim 0.55 pret mb.s)
+arm9 0201D5D8 MBi_OnInitializeDone   # [B] mb_wm_base.c, source order between MBi_CommEnd and MBi_ReadFromCache (call-set score 6.0; calls WM_SetLifeTime,WM_SetIndCallback,MBi_CheckWmErrcode)
+arm9 0201D6B4 changeScanChannel   # [B] mb_wm_base.c, masked sim 0.47, calls 1/1 agree (ROM callees named), order mixed
+arm9 0201D730 MBi_ReadFromCache   # [B] mb_cache.c, callee of named MBi_CommParentSendBlock call #2, same call slot as the reference
+arm9 0201D7D4 MBi_AttachCacheBuffer   # [B] mb_cache.c, callee of named MB_ReadSegment call #23, same call slot as the reference
+arm9 0201D848 MBi_InitCache   # [B] mb_cache.c, callee of named MB_ReadSegment call #23, same call slot as the reference
+arm9 0201D85C MBi_EndTaskThread   # [B] mb_task.c, source order between MBi_ReadFromCache and MBi_SetTask (call-set score 4.6; calls MBi_SetTask,MBi_IsTaskAvailable)
+arm9 0201D8B0 MBi_SetTask   # [B] mb_task.c, callee of named MBi_CommParentSendBlock call #2, same call slot as the reference
+arm9 0201DA6C MBi_IsTaskAvailable   # [B] mb_task.c, order gap between MBi_InitTaskThread and MBi_InitTaskInfo vs NitroSDK mb.s (masked sim 1.00, 0/0 calls agree)
+arm9 0201DA88 MBi_InitTaskThread   # [B] mb_task.c, order-aligned to source file function list (call-set score 6.1; calls OS_WakeupThreadDirect,MBi_InitTaskInfo,OS_CreateThread)
+arm9 0201DB10 MBi_TaskThread   # [B] mb_task.c, order-aligned to source file function list (call-set score 8.4; calls OS_GetThreadPriority,OS_SetThreadPriority,OS_SleepThread,OS_ExitThread)
+arm9 0201DD04 MBi_CommChildSendData   # [B] mb_child.c, calls MBi_SendRequestDataPiece,MBi_MakeChildSendBuffer,MBi_MPSendToParent; precedes MBi_CommChildRecvData
+arm9 0201DED0 MBi_CommChildRecvData   # [B] mb_child.c, calls MBi_SetRecvBufferFromParent; between MBi_CommChildSendData and MBi_CommChildCallback
+arm9 0201E0A0 MBi_CommChildCallback   # [B] mb_child.c, calls MBi_ChildStartMP,MBi_CommChildSendData,MBi_CommChildRecvData
+arm9 0201EC54 MBi_WMClearCallback   # [B] mb_wm.c, WM_SetPortCallback(WM_PORT_BT,NULL,NULL) tail call; mb_wm.c reversed order ends before mb_block.c
+arm9 0201EC6C StateOutMPSendToParent   # [B] mb_wm.c, mpBusy=0 then MB callbacks 8/0x29/0x12 by errcode and 0x19 (MP_SEND_ENABLE); mb_wm.c order
+arm9 0201ED24 MBi_MPSendToParent   # [B] mb_wm.c, calls DC_FlushRange,DC_WaitWriteBufferEmpty,IsSendEnabled,WM_SetMPDataToPortEx; mb_wm.c order
+arm9 0201EDB8 ChildPortCallback   # [B] mb_wm.c, mb_wm.c order between MBi_MPSendToParent and IsSendEnabled; port recv callback (no direct calls)
+arm9 0201EEA0 IsSendEnabled   # [B] mb_wm.c, mpStarted==1 && mpBusy==0 && endReq==0; called by MBi_MPSendToParent
+arm9 0201EEE4 MBi_WMStateOutReset   # [B] mb_wm.c, mb_wm.c order between IsSendEnabled and MBi_WMReset; callback only
+arm9 0201EF74 MBi_WMReset   # [B] mb_wm.c, calls WM_Reset; mb_wm.c order
+arm9 0201EFE0 MBi_WMStateOutDisconnect   # [B] mb_wm.c, mb_wm.c order between MBi_WMReset and MBi_WMStateInDisconnect; endReq=0 then callback
+arm9 0201F074 MBi_WMStateInDisconnect   # [B] mb_wm.c, calls WM_Disconnect; mb_wm.c order
+arm9 0201F0F0 MBi_WMStateOutEndMP   # [B] mb_wm.c, calls MBi_WMStateInDisconnect; mb_wm.c order
+arm9 0201F17C MBi_WMDisconnect   # [B] mb_wm.c, calls WM_EndMP; mb_wm.c order
+arm9 0201F204 ChildStateOutStartMP   # [B] mb_wm.c, mb_wm.c order between MBi_WMDisconnect and MBi_ChildStartMP; callback only
+arm9 0201F36C MBi_ChildStartMP   # [B] mb_wm.c, calls WM_SetPortCallback,WM_StartMPEx; mb_wm.c order
+arm9 0201F490 MBi_WMStateOutStartConnect   # [B] mb_wm.c, mb_wm.c order between MBi_ChildStartMP and MBi_WMStartConnect; callback only
+arm9 0201F590 MBi_WMStartConnect   # [B] mb_wm.c, calls MBi_SetChildMPMaxSize,WM_StartConnectEx; mb_wm.c order
+arm9 0201F678 MBi_WMSetCallback   # [B] mb_wm.c, OS_DisableInterrupts; wmWork->mpCallback=arg; OS_RestoreInterrupts
+arm9 0201F6A0 MBi_WMSetBuffer   # [B] mb_wm.c, wmWork=buf, clears the +0x0..+0x20 fields as in source
+arm9 0201F6F0 MBi_SetRecvBufferFromParent   # [B] mb_block.c, mb_block.c reversed order, called by MBi_CommChildRecvData
+arm9 0201F770 MBi_SendRequestDataPiece   # [B] mb_block.c, mb_block.c order; calls _s32_div_f,MI_CpuCopy8
+arm9 0201F7D4 MBi_MakeChildSendBuffer   # [B] mb_block.c, mb_block.c order; calls MI_CpuCopy8
+arm9 0201F8D0 IsGetAllRequestData   # [B] mb_block.c, mb_block.c order; called by MBi_ReceiveRequestDataPiece,MBi_SetRecvBufferFromChild
+arm9 0201F930 MBi_ReceiveRequestDataPiece   # [B] mb_block.c, mb_block.c order; calls MI_CpuCopy8,IsGetAllRequestData
+arm9 0201F9E0 MBi_SetRecvBufferFromChild   # [B] mb_block.c, mb_block.c order before MBi_MakeParentSendBuffer; calls IsGetAllRequestData,MBi_ReceiveRequestDataPiece (sim 0.71 to pret mb.s)
+arm9 0201FB1C MBi_MakeParentSendBuffer   # [B] mb_block.c, callee of named MBi_CommParentSendBlock call #2, same call slot as the reference
+arm9 0201FBA4 MBi_ClearParentPieceBuffer   # [B] mb_block.c, callee of named MB_DisconnectChild call #3, same call slot as the reference
+arm9 0201FBF0 MBi_SetParentPieceBuffer   # [B] mb_block.c, mb_block.c order after MBi_ClearParentPieceBuffer (sim 0.88 to pret mb.s)
+arm9 0201FC10 MBi_SetChildMPMaxSize   # [B] mb_block.c, mb_block.c order, first function of file; calls _s32_div_f; called by MBi_WMStartConnect
+arm9 0201FC4C CTRDGi_InitCommon   # [B] ctrdg.c, callee of named CTRDG_Init call #9, same call slot as the reference
+arm9 020207FC STD_CopyLString   # [B] std_string.c, callee of named SOC_GetHostByName call #2, same call slot as the reference
+arm9 0203336C NitroStartUp   # [B] crt0.c, callee of named _start call #7, same call slot as the reference
+# --- NitroSystem
+arm9 0205C5F8 NNS_FndDestroyExpHeap   # [B] expheap.c, order gap between NNS_FndCreateExpHeapEx and NNS_FndAllocFromExpHeapEx vs NitroSystem fnd_expheap.s (masked sim 1.00, 0/0 calls agree)
+arm9 0205E7D4 NNSi_G2dSplitCharUTF16   # [B] g2di_SplitChar.c, order gap between NNSi_G2dBitReaderRead and NNS_G3dAnmObjCalcSizeRequired vs asm_nnsys.s (masked sim 1.00, 0/0 calls agree)
+arm9 0205F9CC NNSi_G3dAnmBlendVis   # [B] anm.c, order gap between NNSi_G3dAnmBlendJnt and G3dDrawInternal_Loop_ vs asm_nnsys.s (masked sim 0.84, 0/0 calls agree)
+arm9 02062290 NNS_G3dResDefaultSetup   # [B] util.c, order gap between NNS_G3dInit and NNS_G3dAllocAnmObj vs asm_nnsys.s (masked sim 0.59, 10/10 calls agree)
+arm9 020624B0 NNS_G3dResDefaultRelease   # [B] util.c, order-aligned to source file function list (call-set score 8.7; calls NNS_G3dGetTex,NNS_G3dGetMdlSet,NNS_G3dTexReleaseTexKey,NNS_G3dPlttReleasePlttKey,NNS_G3dReleaseMdlSet)
+arm9 0206453C NNSi_G3dAnmObjInitNsBma   # [B] nsbma.c, order gap between GetMatColAnmuAlphaValue_ and GetTexSRTAnmVectorVal_ vs asm_nnsys.s (masked sim 0.18, 2/2 calls agree)
+arm9 020645D4 NNSi_G3dAnmCalcNsBma   # [B] nsbma.c, order gap between GetMatColAnmuAlphaValue_ and GetTexSRTAnmVectorVal_ vs asm_nnsys.s (masked sim 0.16, 5/5 calls agree)
+arm9 02064990 NNSi_G3dAnmObjInitNsBta   # [B] nsbta.c, order gap between NNSi_G3dAnmCalcNsBta and GetTexSRTAnm_ vs NNS_G3D_nsbta.o (masked sim 0.54, 2/2 calls agree)
+arm9 02064A6C NNSi_G3dAnmObjInitNsBtp   # [B] nsbtp.c, order gap between NNSi_G3dAnmCalcNsBta and NNSi_G3dAnmCalcNsBtp vs asm_nnsys.s (masked sim 0.19, 2/2 calls agree)
+arm9 02064B0C SetTexParamaters_   # [B] nsbtp.c, order gap between NNSi_G3dAnmCalcNsBta and NNSi_G3dAnmCalcNsBtp vs asm_nnsys.s (masked sim 0.77, 3/3 calls agree)
+arm9 02064BD4 SetPlttParamaters_   # [B] nsbtp.c, order gap between NNSi_G3dAnmCalcNsBta and NNSi_G3dAnmCalcNsBtp vs asm_nnsys.s (masked sim 0.78, 1/1 calls agree)
+# --- NitroWiFi
+arm9 020A8AEC CPSi_SslPeriodical   # [B] ssl_stub.c, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.67, 3/3 calls agree)
+arm9 020A8BDC CPS_SetSsl   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.72, 0/1 calls agree)
+arm9 020A8C10 CPSi_SslClose   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.83, 0/0 calls agree)
+arm9 020A8C4C CPSi_SslShutdown   # [B] ssl_stub.c, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.95, 1/2 calls agree)
+arm9 020A8CD0 CPSi_SslWrite2   # [B] ssl_stub.c, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.21, 3/4 calls agree)
+arm9 020A8E28 CPSi_SslGetLength   # [B] ssl_stub.c, order gap between try_fill_record and CPSi_SslWrite2 vs asm_wifi.s (masked sim 0.57, 1/1 calls agree)
+arm9 020A8EC4 try_fill_record   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.74, 4/5 calls agree)
+arm9 020A9028 CPSi_SslConsume   # [B] ssl_stub.c, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.81, 0/0 calls agree)
+arm9 020A9080 CPSi_SslRead   # [B] ssl_stub.c, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.90, 0/3 calls agree)
+arm9 020A9164 CPSi_SslConnect   # [B] ssl_stub.c, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.77, 3/4 calls agree)
+arm9 020A91CC ssl_connect_try   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.83, 0/11 calls agree)
+arm9 020A92BC CPSi_SslListen   # [B] ssl_stub.c, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.25, 4/5 calls agree)
+arm9 020A9348 ssl_listen_try   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.79, 0/8 calls agree)
+arm9 020A93E4 mustget_change_cipher_spec_and_finished   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.77, 0/2 calls agree)
+arm9 020A941C send_client_key_exchange   # [B] ssl.c, prebuilt libssl ssl.o order send_client_hello..mustget_change_cipher_spec_and_finished; calls set_random x2,MI_CpuCopy8,CPSi_big_from_char x3,CPSi_big_power,CPSi_TcpWrite2Raw (ref has one extra leading CPSi_TcpWrite2Raw)
+arm9 020A96D4 send_client_hello   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.33, 3/7 calls agree)
+arm9 020A9884 send_change_cipher_spec_and_finished   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.90, 6/10 calls agree)
+arm9 020A99E4 send_server_hello   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.36, 5/9 calls agree)
+arm9 020A9C5C CPS_SslAddRandomSeed   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.74, 6/6 calls agree)
+arm9 020A9CD0 set_random   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.49, 5/6 calls agree)
+arm9 020A9E18 parse_record   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.75, 2/7 calls agree)
+arm9 020A9FD8 parse_record_in_buf   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.44, 1/8 calls agree)
+arm9 020AA234 update_digest   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.87, 2/2 calls agree)
+arm9 020AA264 tcp_read_raw_nbytes   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.81, 3/3 calls agree)
+arm9 020AA2E4 make_ciphertext   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.52, 30/30 calls agree)
+arm9 020AA4F8 make_plaintext   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.61, 30/31 calls agree)
+arm9 020AA734 decrypt   # [B] lib_asm_wifi.s, order gap between add1_be8 and CPSi_SslCleanup vs asm_wifi.s (masked sim 0.77, 1/1 calls agree)
+arm9 020AA774 rcv_finished   # [B] ssl.o, callee of named parse_record_in_buf call #3, same call slot as the reference
+arm9 020AA83C finished_sha1   # [B] ssl.o, callee of named send_change_cipher_spec_and_finished call #8, same call slot as the reference
+arm9 020AA924 finished_md5   # [B] ssl.o, callee of named send_change_cipher_spec_and_finished call #8, same call slot as the reference
+arm9 020AAA0C rcv_client_key_exchange   # [B] ssl.o, callee of named parse_record_in_buf call #3, same call slot as the reference
+arm9 020AAA4C create_key_block   # [B] ssl.o, callee of named ssl_connect_try call #7,ssl_listen_try call #7, same call slot as the reference
+arm9 020AAC54 create_master_secret   # [B] ssl.o, callee of named ssl_connect_try call #7, same call slot as the reference
+arm9 020AACB8 create_ms_sub   # [B] lib_asm_wifi.s, order gap between client_hello and create_master_secret vs asm_wifi.s (masked sim 0.47, 10/10 calls agree)
+arm9 020AAD60 decrypt_premaster_secret   # [B] lib_asm_wifi.s, order gap between client_hello and create_master_secret vs asm_wifi.s (masked sim 0.41, 20/22 calls agree)
+arm9 020AAFC0 client_hello   # [B] ssl.o, callee of named parse_record_in_buf call #3, same call slot as the reference
+arm9 020AB064 client_hello_v2   # [B] ssl.o, callee of named parse_record call #6, same call slot as the reference
+arm9 020AB13C version_ok   # [B] lib_asm_wifi.s, order gap between rcv_server_hello and client_hello_v2 vs asm_wifi.s (masked sim 1.00, 0/0 calls agree)
+arm9 020AB14C select_method   # [B] lib_asm_wifi.s, order gap between rcv_server_hello and client_hello_v2 vs asm_wifi.s (masked sim 0.69, 0/1 calls agree)
+arm9 020AB1B0 has_method   # [B] lib_asm_wifi.s, order gap between rcv_server_hello and client_hello_v2 vs asm_wifi.s (masked sim 0.85, 0/0 calls agree)
+arm9 020AB204 rcv_server_hello   # [B] ssl.o, callee of named parse_record_in_buf call #3, same call slot as the reference
+arm9 020AB2CC rcv_certificate   # [B] ssl.o, callee of named parse_record_in_buf call #3, same call slot as the reference
+arm9 020AB508 compare_fqdn   # [B] ssl.o, callee of named rcv_certificate call #1, same call slot as the reference
+arm9 020AB584 chars_till_end   # [B] lib_asm_wifi.s, order gap between auth_cert and compare_fqdn vs asm_wifi.s (masked sim 0.84, 0/0 calls agree)
+arm9 020AB5AC auth_cert   # [B] ssl.o, callee of named rcv_certificate call #1, same call slot as the reference
+arm9 020AB6AC validate_signature   # [B] ssl.o, callee of named rcv_certificate call #1, same call slot as the reference
+arm9 020AB888 cert_item   # [B] ssl.o, callee of named rcv_certificate call #1, same call slot as the reference
+arm9 020ABDB4 parse_time   # [B] lib_asm_wifi.s, order gap between exit_computebound and cert_item vs asm_wifi.s (masked sim 0.74, 0/0 calls agree)
+arm9 020ABE44 make_dn   # [B] lib_asm_wifi.s, order gap between exit_computebound and cert_item vs asm_wifi.s (masked sim 0.80, 0/0 calls agree)
+arm9 020ABEC8 cert_item_len   # [B] ssl.o, callee of named cert_item call #12, same call slot as the reference
+arm9 020ABF18 get_rootCA   # [B] ssl.o, callee of named auth_cert call #7, same call slot as the reference
+arm9 020ABF78 CPS_SetRootCa   # [B] ssl.o, stores args to ctx+0x814/+0x818 like prebuilt libssl ssl.o CPS_SetRootCa (get_rootCA reads the same fields); ROM version has an early return
+arm9 020ABFA4 exit_computebound   # [B] ssl.o, callee of named decrypt_premaster_secret call #20, same call slot as the reference
+arm9 020ABFDC enter_computebound   # [B] ssl.o, callee of named decrypt_premaster_secret call #20, same call slot as the reference
+arm9 020AC03C CPS_SetSslHandshakePriority   # [B] ssl.o, stores arg to the priority word read by enter_computebound (020C363C); prebuilt keeps it at +4 of a struct; called from DWC SSL init
+arm9 020AC04C date2sec   # [B] ssl.o, callee of named send_client_hello call #5,send_server_hello call #8, same call slot as the reference
+arm9 020AC088 purge_session   # [B] lib_asm_wifi.s, order gap between cache_session and date2sec vs asm_wifi.s (masked sim 0.48, 3/3 calls agree)
+arm9 020AC0F8 cache_session   # [B] ssl.o, callee of named ssl_connect_try call #7, same call slot as the reference
+arm9 020AC1F8 find_session_from_IP   # [B] ssl.o, callee of named send_client_hello call #5, same call slot as the reference
+arm9 020AC2A0 find_session_from_id   # [B] ssl.o, callee of named client_hello call #4, same call slot as the reference
+arm9 020AC91C md5_long_from_char   # [B] md5.o, callee of named CPSi_md5_block call #0, same call slot as the reference
+arm9 020AC934 md5_char_from_long   # [B] md5.o, callee of named CPSi_md5_result call #2, same call slot as the reference
+arm9 020AE33C MD5Final   # [B] dummy_md5.c, callee of named MD5Digest call #0, same call slot as the reference
+arm9 020AE348 MD5Update   # [B] dummy_md5.c, callee of named MD5Digest call #0, same call slot as the reference
+arm9 020AE354 MD5Init   # [B] dummy_md5.c, callee of named MD5Digest call #0, same call slot as the reference
+# --- NitroDWC
+arm9 02081D38 CheckDuplicate   # [B] dwc_ac.o, masked sim 0.47, calls 1/1 agree (ROM callees named), order ok
+arm9 02081DD8 Free_Disused   # [B] dwc_ac.o, calls DWCi_AC_Free twice as prebuilt libdwcac dwc_ac.o Free_Disused; follows CheckDuplicate as in prebuilt (idx 0,1)
+arm9 02081E1C DWCi_ConvConnectAPType   # [B] dwc_ac.o, callee of named ConnectTestProcess call #1,MakeSOCConfig call #5, same call slot as the reference
+arm9 02081E2C DWCi_AC_SetApType   # [B] dwc_ac.o, sole callee of ConnectTestEnd as in prebuilt; first call DWCi_ConvConnectAPType like prebuilt; ROM version shorter (no WCM_GetApEssid/DC_InvalidateRange) and placed after DWCi_ConvConnectAPType
+arm9 02081E50 DWCi_AC_GetError   # [B] dwc_ac.o, 5 insns, sim 0.80 to prebuilt DWCi_AC_GetError; between DWCi_AC_SetApType and DWCi_AC_SetError; called by DWCi_AC_GetResult in the slot where prebuilt calls DWCi_AC_GetError
+arm9 02081E64 DWCi_AC_SetError   # [B] dwc_ac.o, callee of named ConnectTestCreate call #0,ConnectTestStart call #2,DWCi_AC_Start call #2, same call slot as the reference
+arm9 02081E90 DWCi_AC_GetPhase   # [B] dwc_ac.o, callee of named DWCi_AC_ConnectAP call #0, same call slot as the reference
+arm9 02081EA4 DWCi_AC_SetPhase   # [B] dwc_ac.o, masked sim 0.9, calls 3/3 agree (ROM callees named), order mixed
+arm9 02081F08 DWCi_AC_GetMemPtr   # [B] dwc_ac.o, callee of named ConnectTestCreate call #0,ConnectTestProcess call #1,ConnectTestStart call #2,DWCi_AC_CallBackWCM call #0,DWCi_AC_ConnectAP call #0,DWCi_AC_SetSt, same call slot as the reference
+arm9 02081F70 DWCi_AC_FreeAll   # [B] dwc_ac.o, masked sim 0.85, calls 5/5 agree (ROM callees named), order ok
+arm9 02082080 DWCi_AC_Free   # [B] dwc_ac.o, masked sim 0.79, calls 1/1 agree (ROM callees named), order ok
+arm9 020820C8 DWCi_AC_Alloc   # [B] dwc_ac.o, masked sim 0.69, calls 1/1 agree (ROM callees named), order ok
+arm9 02082114 DWCi_AC_InsertApInfo   # [B] dwc_ac.o, calls DWCi_AC_GetMemPtr,MIi_CpuCopy32 as pret/prebuilt DWCi_AC_InsertApInfo (sim 0.75)
+arm9 02082148 DWC_AC_Destroy   # [B] dwc_ac.o, calls DWCi_AC_GetPhase,DWCi_AC_FreeAll,DWCi_AC_CloseNetwork,DWCi_AC_SetPhase in the same slots as pret DWC_AC_Destroy; called by DWC_CleanupInet
+arm9 02082198 DWC_AC_GetApType   # [B] dwc_ac.o, calls DWCi_AC_GetPhase as pret DWC_AC_GetApType (sim 0.76); dwc_ac.o block
+arm9 020821DC DWC_AC_GetStatus   # [B] dwc_ac.o, calls DWCi_AC_GetPhase,DWCi_AC_GetResult as pret DWC_AC_GetStatus (sim 0.52; ROM version longer)
+arm9 02082274 DWC_AC_Process   # [B] dwc_ac.o, 14/14 calls in pret DWC_AC_Process slots (DWCi_AC_GetPhase,DWCi_AC_Start,...,DWCi_AC_SetPhase,CheckDuplicate,Free_Disused), sim 0.89
+arm9 02082354 DWC_AC_Create   # [B] dwc_ac.o, 12/12 calls (MIi_CpuClear32,DWCi_AC_Alloc x4,...,DWCi_BM_GetApInfo,WCM_Init,DWCi_AC_FreeAll), sim 0.61; called by DWC_ConnectInetAsync
+arm9 02082514 SortList   # [B] beacon.o, callee of named DWCi_AC_GetBeacon call #5, same call slot as the reference
+arm9 02082614 UpDateList   # [B] beacon.o, callee of named AddList call #0, same call slot as the reference
+arm9 02082694 SetDataListTail   # [B] beacon.o, callee of named AddList call #0, same call slot as the reference
+arm9 020826FC AddList   # [B] beacon.o, callee of named DWCi_AC_GetBeacon call #5, same call slot as the reference
+arm9 020827DC CompareListDiff   # [B] beacon.o, callee of named DWCi_AC_GetBeacon call #5, same call slot as the reference
+arm9 02082874 CompareList   # [B] beacon.o, callee of named DWCi_AC_GetBeacon call #5, same call slot as the reference
+arm9 02082904 DWCi_AC_CheckNintendoSSID   # [B] beacon.o, callee of named CompareList call #1,CompareListDiff call #1,GetConnectType call #1, same call slot as the reference
+arm9 020829B8 DWCi_AC_GetBeacon   # [B] beacon.o, callee of named DWCi_AC_CallBackWCM call #0, same call slot as the reference
+arm9 02082BCC GetWepKey   # [B] connect.o, callee of named ConnectStart call #1, same call slot as the reference
+arm9 02082CFC GetConnectType   # [B] connect.o, callee of named ConnectStart call #1, same call slot as the reference
+arm9 02082EA4 ConnectAP   # [B] connect.o, callee of named DWCi_AC_ConnectAP call #0, same call slot as the reference
+arm9 02082FE0 ConnectStart   # [B] connect.o, callee of named DWCi_AC_ConnectAP call #0, same call slot as the reference
+arm9 02083140 CloseSocket   # [B] close.o, callee of named DWCi_AC_CloseNetwork call #3, same call slot as the reference
+arm9 0208318C DisConnectAP   # [B] close.o, masked sim 0.84, calls 7/7 agree (ROM callees named), order none
+arm9 0208322C DWCi_AC_CloseNetwork   # [B] close.o, masked sim 0.87, calls 2/4 agree (ROM callees named), order none
+arm9 020832B0 GetNotFoundInet   # [B] error.o, callee of named DWCi_AC_GetResult call #5, same call slot as the reference
+arm9 02083448 DWCi_AC_GetResult   # [B] error.o, masked sim 0.93, calls 4/6 agree (ROM callees named), order ok
+arm9 0208349C DWCi_AC_Error   # [B] error.o, masked sim 0.7, calls 1/2 agree (ROM callees named), order ok
+arm9 020834C8 CheckDifferChannelStart   # [B] makelist.o, callee of named DWCi_AC_MakeSearchList call #3, same call slot as the reference
+arm9 0208350C MakeDifferChannelList   # [B] makelist.o, callee of named DWCi_AC_MakeSearchList call #3, same call slot as the reference
+arm9 020835A4 MakeUserList   # [B] makelist.o, callee of named MakeAroundList call #1,MakeStealthList call #3, same call slot as the reference
+arm9 020836BC MakeStealthList   # [B] makelist.o, callee of named DWCi_AC_MakeSearchList call #3, same call slot as the reference
+arm9 020837B4 MakeAroundList   # [B] makelist.o, callee of named DWCi_AC_MakeSearchList call #3, same call slot as the reference
+arm9 02083820 DWCi_AC_CheckFreespot   # [B] makelist.o, callee of named GetConnectType call #1, same call slot as the reference
+arm9 02083870 DWCi_AC_MakeSearchList   # [B] makelist.o, callee of named CheckStartStealthSearch call #0,DWCi_AC_Start call #2,NextSearchCheck call #2, same call slot as the reference
+arm9 0208390C DWCi_AC_ConnectRetryAP   # [B] retry.o, masked sim 0.95, calls 8/8 agree (ROM callees named), order none
+arm9 020839F0 ScanStart   # [B] search.o, callee of named SearchAround call #4,SearchStart call #2, same call slot as the reference
+arm9 02083A7C SearchEndCheck   # [B] search.o, masked sim 0.53, calls 3/3 agree (ROM callees named), order mixed
+arm9 02083B5C NextSearchCheck   # [B] search.o, order gap between SearchAround and CheckStartStealthSearch vs search.o (masked sim 0.87, 2/6 calls agree)
+arm9 02083C2C SearchStealth   # [B] search.o, called by DWCi_AC_SearchAP for state 5; calls OS_GetTick,_ll_udiv,DWCi_AC_GetStealthChannel,NextSearchCheck,OS_GetTick,ScanStart as prebuilt libdwcac search.o
+arm9 02083D4C SearchDifferChannel   # [B] search.o, called by DWCi_AC_SearchAP for state 4; calls OS_GetTick,_ll_udiv,NextSearchCheck,OS_GetTick,ScanStart as prebuilt libdwcac search.o
+arm9 02083E8C SearchAround2ndLap   # [B] search.o, callee of named CheckStartStealthSearch call #0,NextSearchCheck call #2, same call slot as the reference
+arm9 02083FC8 DWCi_AC_SearchReStart   # [B] search.o, callee of named NextSearchCheck call #2, same call slot as the reference
+arm9 020840C4 DWCi_AC_GetStealthChannel   # [B] search.o, callee of named CheckStartStealthSearch call #0, same call slot as the reference
+arm9 020842C0 CheckSetDNS   # [B] test.o, callee of named GetIPAddress call #3, same call slot as the reference
+arm9 02084348 ConvNetMask   # [B] test.o, callee of named MakeSOCConfig call #5, same call slot as the reference
+arm9 020844B0 ConnectTestRetry   # [B] test.o, prebuilt libdwcac test.o order ConnectTestProcess..MakeSOCConfig; calls SOCL_CalmDown,SOC_Cleanup
+arm9 020844FC ConnectTestEnd   # [B] test.o, called twice by DWCi_AC_ConnectTest before ConnectTestRetry as in prebuilt libdwcac test.o; calls 02081E2C (prebuilt: DWCi_AC_SetApType); ROM returns 0x10
+arm9 02084584 ConnectTestCreate   # [B] test.o, order gap between GetIPAddress and ConnectTestProcess vs test.o (masked sim 0.64, 0/3 calls agree)
+arm9 020846B0 DWCi_AC_ConnectTest   # [B] test.o, masked sim 0.58, calls 13/13 agree (ROM callees named), order ok
+arm9 020847B4 db64   # [B] shop_usb.o, callee of named decodeSSID call #0, same call slot as the reference
+arm9 02084998 makeUsbWepKey   # [B] shop_usb.o, masked sim 0.56, calls 1/1 agree (ROM callees named), order mixed
+arm9 02084BAC decodeSSID   # [B] shop_usb.o, callee of named DWCi_AC_GetNintendoShopWepKey call #1,DWCi_AC_GetPostalCode call #2, same call slot as the reference
+arm9 02084CAC DWCi_AC_GetNintendoUSBWepKey   # [B] shop_usb.o, callee of named GetWepKey call #3, same call slot as the reference
+arm9 02084CBC DWCi_AC_CheckNintendoUsbAP   # [B] shop_usb.o, order gap between DWCi_AC_GetPostalCode and DWCi_AC_GetNintendoUSBWepKey vs shop_usb.o (masked sim 0.60, 1/1 calls agree)
+arm9 02084D5C DWCi_AC_CheckNintendoShopAP   # [B] shop_usb.o, callee of named DWCi_AC_CheckNintendoSSID call #2, same call slot as the reference
+arm9 02084E18 DWC_ReportFriendData   # [B] dwc_account.c, order-aligned to source file function list (call-set score 6.8; calls DWCi_Acc_GetFlag_DataType,DWCi_Acc_GetFriendKey,DWCi_Acc_LoginIdToUserName,DWC_IsBuddyFriendData)
+arm9 0208590C DWCi_Auth_SetError   # [B] dwc_auth.o, masked sim 0.57, calls 2/2 agree (ROM callees named), order none
+arm9 02085954 DWCi_Auth_Prepare_FirstPost   # [B] dwc_auth.o, masked sim 0.62, calls 11/13 agree (ROM callees named), order none
+arm9 02085AFC DWCi_Auth_FillResult   # [B] dwc_auth.o, callee of named DWCi_Auth_ParseHttp call #4, same call slot as the reference
+arm9 02085E04 DWCi_Auth_ParseHttp   # [B] dwc_auth.o, masked sim 0.43, calls 4/5 agree (ROM callees named), order none
+arm9 0208600C DWCi_Auth_Thread   # [B] dwc_auth.o, masked sim 0.5, calls 14/25 agree (ROM callees named), order none
+arm9 020862E0 DWCi_Auth_Start   # [B] dwc_auth.o, masked sim 0.7, calls 5/7 agree (ROM callees named), order none
+arm9 020863EC DWC_Auth_GetResult   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_auth.s, masked sim 0.77, calls 2/2 agree (ROM callees named), order ok
+arm9 02086480 DWC_Auth_GetError   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_auth.s, masked sim 0.56, calls 2/2 agree (ROM callees named), order ok
+arm9 02086510 DWC_Auth_Destroy   # [B] dwc_auth.o, callee of named DWC_Netcheck_Destroy call #1, same call slot as the reference
+arm9 02086568 DWC_Auth_Abort   # [B] dwc_auth.o, callee of named DWC_Netcheck_Abort call #2, same call slot as the reference
+arm9 0208660C DWCi_Auth_StartThread   # [B] dwc_auth.o, masked sim 0.47, calls 4/4 agree (ROM callees named), order ok
+arm9 020866C0 DWC_Auth_Create   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_auth.s, masked sim 0.5, calls 2/4 agree (ROM callees named), order ok
+arm9 02086820 DWC_Auth_SetCalInfoToHttp   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_cal.s, masked sim 0.9, calls 32/32 agree (ROM callees named), order none
+arm9 02086B6C DWC_Auth_GetCalInfoFromWiFiInfo   # [B] dwc_cal.o, callee of named DWCi_Auth_Prepare_FirstPost call #12, same call slot as the reference
+arm9 02086E54 DWCi_Http_DestroyResult   # [B] dwc_http.o, callee of named DWC_Http_Destroy call #3, same call slot as the reference
+arm9 02086F7C DWC_Http_GetResult   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_http.s, order gap between DWC_Http_FinishHeader and DWC_Http_GetBase64DecodedResult vs auth dwc_http.s (masked sim 0.79, 1/1 calls agree)
+arm9 02086FD0 DWC_Http_ParseResult   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_http.s, order gap between DWC_Http_FinishHeader and DWC_Http_GetBase64DecodedResult vs auth dwc_http.s (masked sim 0.36, 13/16 calls agree)
+arm9 02087280 DWCi_Http_AddResult   # [B] dwc_http.o, callee of named DWC_Http_ParseResult call #13, same call slot as the reference
+arm9 020873DC DWCi_Http_SetHostinfo   # [B] dwc_http.o, callee of named DWC_Http_Create call #3, same call slot as the reference
+arm9 02087544 DWCi_Http_ReallocBuffer   # [B] dwc_http.o, callee of named DWC_Http_Add_Body call #2,DWC_Http_Add_HeaderItem call #7,DWC_Http_Add_PostBase64Item call #3, same call slot as the reference
+arm9 02087644 DWCi_Http_AllocBuffer   # [B] dwc_http.o, callee of named DWCi_Http_WriteBasicHeader call #4, same call slot as the reference
+arm9 020876C0 DWC_Http_Add_Body   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_http.s, order gap between DWC_Http_FinishHeader and DWC_Http_GetBase64DecodedResult vs auth dwc_http.s (masked sim 0.41, 2/3 calls agree)
+arm9 0208775C DWC_Http_Add_PostBase64Item   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_http.s, order gap between DWC_Http_FinishHeader and DWC_Http_GetBase64DecodedResult vs auth dwc_http.s (masked sim 0.50, 3/6 calls agree)
+arm9 0208788C DWC_Http_Add_HeaderItem   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_http.s, order gap between DWC_Http_FinishHeader and DWC_Http_GetBase64DecodedResult vs auth dwc_http.s (masked sim 0.63, 7/8 calls agree)
+arm9 0208797C DWCi_Http_WriteBasicHeader   # [B] dwc_http.o, masked sim 0.7, calls 4/5 agree (ROM callees named), order mixed
+arm9 02087A40 DWC_Http_Destroy   # [B] dwc_http.c, prebuilt libdwcauth dwc_http.o: calls DWCi_Http_DestroyResult,DWCi_Http_FreeBuffer x2,MI_CpuFill8 (45 vs 51 insns); dwc_http order DWC_Http_Abort..DWC_Http_Add_HeaderItem
+arm9 02087F58 DWCi_Http_InitCpsSocket   # [B] dwc_http.o, masked sim 0.71, calls 2/2 agree (ROM callees named), order ok
+arm9 02087FB4 DWCi_Http_Yield   # [B] dwc_http.o, masked sim 0.69, calls 6/6 agree (ROM callees named), order ok
+arm9 0208803C DWC_Http_Abort   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_http.s, order gap between DWC_Http_FinishHeader and DWC_Http_GetBase64DecodedResult vs auth dwc_http.s (masked sim 0.71, 3/3 calls agree)
+arm9 020880A0 DWC_Http_StartThread   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_http.s, order gap between DWC_Http_FinishHeader and DWC_Http_GetBase64DecodedResult vs auth dwc_http.s (masked sim 0.51, 5/5 calls agree)
+arm9 02088204 DWC_Http_Create   # [B] dwc_http.o, callee of named DWCi_Auth_Start call #6, same call slot as the reference
+arm9 0208832C DWCi_Netcheck_SetError   # [B] dwc_netcheck.o, masked sim 0.57, calls 2/2 agree (ROM callees named), order none
+arm9 02089324 DWCi_Netcheck_StartThread   # [B] dwc_netcheck.o, masked sim 0.58, calls 3/3 agree (ROM callees named), order ok
+arm9 020893C8 DWC_Netcheck_GetError   # [B] dwc_netcheck.o, callee of named ConnectTestProcess call #1, same call slot as the reference
+arm9 0208940C DWC_Netcheck_Abort   # [B] subprojects_NitroDWC_libraries_auth_asm_dwc_netcheck.s, order gap between DWC_Netcheck_Destroy and DWC_Netcheck_GetError vs auth dwc_netcheck.s (masked sim 0.52, 2/3 calls agree)
+arm9 0208948C DWC_Netcheck_Destroy   # [B] dwc_netcheck.o, callee of named ConnectTestProcess call #1, same call slot as the reference
+arm9 0208958C DWC_Netcheck_Create   # [B] dwc_netcheck.o, callee of named ConnectTestCreate call #0, same call slot as the reference
+arm9 020898E4 DWC_Auth_Base64Decode   # [B] util_base64.o, callee of named DWC_Http_GetBase64DecodedResult call #2, same call slot as the reference
+arm9 02089A74 DWC_Auth_Base64Encode   # [B] util_base64.o, callee of named DWC_Http_Add_PostBase64Item call #3, same call slot as the reference
+arm9 02089C28 DWCi_SetError   # [B] dwc_error.c, callee of named DWCs_RecvDataBody call #2, same call slot as the reference
+arm9 02089C4C DWCi_IsError   # [B] dwc_error.c, callee of named DWCi_IsSendableReliable call #2, same call slot as the reference
+arm9 02089C68 DWC_ClearError   # [B] dwc_error.c, callee of named DWC_InitFriendsMatch call #6, same call slot as the reference
+arm9 02089C90 DWC_GetLastErrorEx   # [B] dwc_error.c, masked sim 0.89, calls 0/0 agree (ROM callees named), order ok
+arm9 02089EE4 DWC_UpdateConnection   # [B] dwc_connectinet.c, callee of named DWC_ProcessFriendsMatch call #0, same call slot as the reference
+arm9 02089F48 DWCi_CheckDisconnected   # [B] dwc_connectinet.c, masked sim 0.91, calls 0/0 agree (ROM callees named), order ok
+arm9 02089F74 DWC_CleanupInetAsync   # [B] dwc_connectinet.c, order gap between DWC_CleanupInet and DWCi_CheckDisconnected vs asm_overlay_00_arm.s (masked sim 0.41, 1/1 calls agree)
+arm9 02089FF0 DWC_CleanupInet   # [B] dwc_connectinet.c, masked sim 0.88, calls 1/3 agree (ROM callees named), order none
+arm9 0208A200 DWC_ConnectInetAsync   # [B] dwc_connectinet.c, masked sim 0.9, calls 1/4 agree (ROM callees named), order none
+arm9 0208A3B0 DWCi_GetMathRand32   # [B] dwc_common.c, order-aligned to source file function list (call-set score 3.7; calls OS_GetMacAddress,OS_GetTick)
+arm9 0208A4DC DWC_GetCommonValueString   # [B] dwc_common.c, order-aligned to source file function list (call-set score 7.8; calls strchr,strncmp,strncpy,strlen)
+arm9 0208A5F4 DWC_AddCommonKeyValueString   # [B] dwc_common.c, order-aligned to source file function list (call-set score 4.0; calls strchr,strlen)
+arm9 0208A63C DWC_SetCommonKeyValueString   # [B] dwc_common.c, order-aligned to source file function list (call-set score 3.9; calls strlen,OS_SNPrintf)
+arm9 0208A678 DWCi_GT2SocketErrorCallback   # [B] dwc_main.c, source order between DWC_SetCommonKeyValueString and DWCi_GPRecvBuddyMessageCallback (call-set score 5.8; calls GOAGetLastError,gt2GetSocketSOCKET,DWCi_SetError)
+arm9 0208AA54 DWCi_GPRecvBuddyMessageCallback   # [B] dwc_main.c, order-aligned to source file function list (call-set score 9.4; calls strchr,strncpy,strtoul,memcmp,strlen)
+arm9 0208B2AC DWCi_GT2Startup   # [B] dwc_main.c, source order between DWCi_GPRecvBuddyMessageCallback and DWC_GetState (call-set score 3.7; calls DWCi_GetMathRand32,gt2Listen)
+arm9 0208B648 DWC_ConnectToGameServerAsync   # [B] dwc_main.c, source order between DWC_GetMyAID and DWC_UpdateServersAsync (call-set score 4.7; calls DWC_GetCommonValueString,gpGetBuddyStatus,strtoul)
+arm9 0208BA9C DWC_ProcessFriendsMatch   # [B] dwc_main.c, source order between DWC_UpdateServersAsync and DWCi_CancelPreConnectedServerProcess (call-set score 3.9; calls qr2_shutdown,DWCi_MatchProcess)
+arm9 0208BE9C DWC_InitFriendsMatch   # [B] dwc_main.c, masked sim 0.93, calls 6/12 agree (ROM callees named), order ok
+arm9 0208C124 DWCi_CheckLogin   # [B] dwc_login.c, masked sim 0.91, calls 0/0 agree (ROM callees named), order ok
+arm9 0208C150 DWCi_GPGetInfoCallback   # [B] dwc_login.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 6.8; calls DWCi_Acc_SetLoginIdToUserData,DWCi_Acc_LoginIdToUserName,gpDisconnect,strcmp)
+arm9 0208C30C DWCi_RemoteLoginProcess   # [B] dwc_login.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 15.9; calls DWCi_WStrLen,DWC_Auth_Destroy,DWCi_Acc_IsAuthentic,OS_GetTick,DWC_Auth_Create,strcpy,DWC_Auth_GetResult,DWC_Au)
+arm9 0208C528 DWCi_RemoteLogin   # [B] dwc_login.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 18.8; calls DWCi_WStrLen,DWCi_Acc_LoginIdToUserName,DWCi_Acc_CreateTempLoginId,DWCi_Acc_IsAuthentic,OS_GetTick,DWCi_Acc_Ch)
+arm9 0208C970 DWCi_ShutdownLogin   # [B] dwc_login.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 4.0; calls DWC_Auth_Abort,DWC_Auth_Destroy)
+arm9 0208CA44 DWCi_LoginProcess   # [B] dwc_login.c, source order between DWCi_ShutdownLogin and DWCi_GPGetInfoCallback_RecvAuthMessage (call-set score 6.1; calls OS_GetTick,DWCi_RemoteLoginProcess,DWCi_IsError)
+arm9 0208CC34 DWCi_GPGetInfoCallback_RecvAuthMessage   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 12.8; calls DWC_LoginIdToUserName,DWC_GetFriendDataType,DWCi_SetBuddyFriendData,DWC_IsBuddyFriendData,DWC_GetGsProfileId,D)
+arm9 0208CDE0 DWCi_GPGetInfoCallback_RecvBuddyRequest   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 13.1; calls DWC_LoginIdToUserName,memcmp,DWC_GetFriendDataType,DWC_GetGsProfileId,OS_SNPrintf,DWC_SetGsProfileId,strcmp)
+arm9 0208CFA0 DWCi_GPProfileSearchCallback   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 7.5; calls gpGetBuddyIndex,DWC_GetFriendDataType,DWCi_SetBuddyFriendData,DWC_SetGsProfileId)
+arm9 0208D278 DWCi_GetFriendBuddyStatus   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 7.7; calls DWCi_CheckLogin,gpGetBuddyStatus,gpGetBuddyIndex,DWC_GetGsProfileId)
+arm9 0208D37C DWCi_RefreshFriendListAll   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 7.7; calls DWCi_SetBuddyFriendData,DWC_GetFriendDataType,DWC_IsBuddyFriendData,DWC_SetGsProfileId)
+arm9 0208D5EC DWCi_UpdateFriendReq   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 13.1; calls DWC_LoginIdToUserName,gpGetBuddyStatus,DWCi_SetBuddyFriendData,gpGetBuddyIndex,DWC_IsBuddyFriendData,DWC_GetGs)
+arm9 0208DDB4 DWCi_FriendProcess   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 3.5; calls IsStatsConnected,PersistThink)
+arm9 0208DFF0 DWC_DeleteBuddyFriendData   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 4.0; calls DWCi_CheckLogin,DWC_GetGsProfileId)
+arm9 0208E090 DWC_GetOwnStatusData   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 6.0; calls DWCi_CheckLogin,strlen,DWC_Auth_Base64Decode)
+arm9 0208E13C DWC_SetOwnStatusData   # [B] dwc_friend.c, source order between DWCi_CheckLogin and DWC_GetFriendStatusDataSC (call-set score 4.0; calls DWCi_CheckLogin,DWC_Auth_Base64Encode)
+arm9 0208E1C8 DWC_GetFriendStatusDataSC   # [B] dwc_friend.c, masked sim 0.65, calls 4/5 agree (ROM callees named), order none
+arm9 0208E260 DWC_GetFriendStatusSC   # [B] dwc_friend.c, masked sim 0.92, calls 5/6 agree (ROM callees named), order none
+arm9 0208E37C DWC_GetFriendStatus   # [B] dwc_friend.c, masked sim 1.0, calls 0/0 agree (ROM callees named), order none
+arm9 0208E448 DWCi_NNCompletedCallback   # [B] dwc_match.c, source order between DWC_UpdateServersAsync and DWCi_CancelPreConnectedServerProcess (call-set score 4.7; calls OS_GetTick,OS_SNPrintf,DWCi_CancelPreConnectedServerProcess,gt2Connect)
+arm9 0208E828 DWCi_QR2ClientMsgCallback   # [B] dwc_match.c, source order between DWC_UpdateServersAsync and DWCi_CancelPreConnectedServerProcess (call-set score 5.2; calls DWCi_ProcessRecvMatchCommand,strncmp,DWC_GetState)
+arm9 0208F51C DWCi_HandleQR2Error   # [B] dwc_match.c, source order between DWCi_QR2ClientMsgCallback and DWCi_ProcessMatchSynTimeout (call-set score 3.9; calls DWC_GetState,DWCi_SetError)
+arm9 020903A0 DWCi_ProcessMatchSynTimeout   # [B] dwc_match.c, source order between DWC_UpdateServersAsync and DWCi_CancelPreConnectedServerProcess (call-set score 5.5; calls OS_GetTick,DWCi_CancelPreConnectedServerProcess,DWC_GetState)
+arm9 0209154C DWCi_CancelPreConnectedServerProcess   # [B] dwc_match.c, order-aligned to source file function list (call-set score 5.8; calls OS_GetTick,qr2_send_statechanged,NNCancel)
+arm9 020917BC DWCi_RetryReserving   # [B] dwc_match.c, source order between DWCi_CancelPreConnectedServerProcess and DWCi_SendResvCommandToFriend (call-set score 4.0; calls DWCi_SendResvCommandToFriend,OS_GetTick)
+arm9 020918A8 DWCi_SendResvCommandToFriend   # [B] dwc_match.c, order-aligned to source file function list (call-set score 9.8; calls DWCi_Acc_IsValidFriendData,OS_GetTick,strtoul,gpGetBuddyStatus,DWC_GetGsProfileId)
+arm9 020922A8 DWCi_ProcessRecvMatchCommand   # [B] dwc_match.c, order-aligned to source file function list (call-set score 4.9; calls DWC_GetState,qr2_send_statechanged,gt2CloseAllConnectionsHard,OS_GetTick,NNCancel)
+arm9 02094174 DWCi_GPSetServerStatus   # [B] dwc_match.c, source order between DWCi_ProcessRecvMatchCommand and DWCi_ProcessMatchClosing (call-set score 6.0; calls DWC_SetCommonKeyValueString,DWC_AddCommonKeyValueString,OS_SNPrintf)
+arm9 02094614 DWCi_ProcessMatchClosing   # [B] dwc_match.c, order-aligned to source file function list (call-set score 7.1; calls OS_GetTick,DWC_GetState,gt2CloseAllConnectionsHard,NNCancel)
+arm9 02094A94 DWCi_MatchGPRecvBuddyMsgCallback   # [B] dwc_match.c, source order between DWCi_ProcessMatchClosing and DWCi_GT2ConnectAttemptCallback (call-set score 3.7; calls strtoul,DWCi_ProcessRecvMatchCommand)
+arm9 02094B20 DWCi_GT2ConnectedCallback   # [B] dwc_match.c, source order between DWCi_ProcessMatchClosing and DWCi_GT2ConnectAttemptCallback (call-set score 4.8; calls OS_SNPrintf,DWCi_CancelPreConnectedServerProcess,gt2Connect)
+arm9 02094DA4 DWCi_GT2ConnectAttemptCallback   # [B] dwc_match.c, order-aligned to source file function list (call-set score 4.0; calls strtoul,gt2Reject,gt2Accept)
+arm9 02095108 DWCi_MatchProcess   # [B] dwc_match.c, order-aligned to source file function list (call-set score 6.6; calls DWC_GetState,gt2Think,qr2_think,OS_GetTick,ServerBrowserThink)
+arm9 02095B20 DWCi_SendStateChanged   # [B] dwc_match.c, order-aligned to source file function list (call-set score 4.0; calls qr2_think,qr2_send_statechanged)
+arm9 02095D3C DWCi_SetupGameServer   # [B] dwc_match.c, source order between DWCi_SendStateChanged and DWCi_QR2Startup (call-set score 3.7; calls DWCi_QR2Startup,DWCi_GPSetServerStatus)
+arm9 02095DE4 DWCi_QR2Startup   # [B] dwc_match.c, order-aligned to source file function list (call-set score 9.4; calls qr2_register_natneg_callback,qr2_register_clientmessage_callback,qr2_send_statechanged,gt2GetLocalPort,qr2_reg)
+arm9 0209619C DWCs_GetOutgoingBufferFreeSize   # [B] dwc_transport.c, callee of named DWCi_IsSendableReliable call #2, same call slot as the reference
+arm9 02096218 DWCs_RecvDataBody   # [B] dwc_transport.c, masked sim 0.78, calls 2/4 agree (ROM callees named), order ok
+arm9 02096318 DWCs_RecvDataHeader   # [B] dwc_transport.c, masked sim 0.6, calls 2/3 agree (ROM callees named), order none
+arm9 02096498 DWCs_HandleReliableMessage   # [B] dwc_transport.c, source order between DWCs_RecvDataHeader and DWCs_GetTransConnection (call-set score 5.1; calls DWCs_RecvDataHeader,DWCs_DecodeHeader,DWCs_RecvDataBody)
+arm9 02096AD0 DWC_SendReliableBitmap   # [B] dwc_transport.c, masked sim 0.46, calls 1/2 agree (ROM callees named), order ok
+arm9 02096C68 DWC_SendReliable   # [B] dwc_transport.c, order gap between DWCi_IsSendableReliable and DWC_SendReliableBitmap vs asm_overlay_00_arm.s (masked sim 0.67, 0/1 calls agree)
+arm9 02096C90 DWCi_IsSendableReliable   # [B] dwc_transport.c, masked sim 0.82, calls 2/6 agree (ROM callees named), order none
+arm9 02098450 DWCi_Util_WiFiId_scrambleUid   # [B] util_wifiidtool.c, callee of named DWCi_AUTH_GetNewWiFiInfo call #7,DWCi_AUTH_RemakeWiFiID call #7, same call slot as the reference
+# --- GameSpy
+arm9 0206B0E4 ghiFreeBuffer   # [B] ghttpBuffer.c, assertWithLine(buffer,155) only assert of ghiFreeBuffer (ghttpBuffer.c line 146)
+arm9 0206B144 ghiUnlock   # [B] ghttpCommon.c, callee of named ghiFreeConnection call #18, same call slot as the reference
+arm9 0206B148 ghiLock   # [B] ghttpCommon.c, callee of named ghiFreeConnection call #18, same call slot as the reference
+arm9 0206B150 ghiCleanupConnections   # [B] ghttpConnection.c, source order between ghiLock and ghiEnumConnections (call-set score 4.0; calls ghiEnumConnections,DWCi_GsFree)
+arm9 0206B1DC ghiEnumConnections   # [B] ghttpConnection.c, source order between ghiLock and ghiFreeConnection (call-set score 3.9; calls ghiLock,ghiUnlock)
+arm9 0206B258 ghiFreeConnection   # [B] ghttpConnection.c, assertWithLine lines 179-182 (connection, request>=0, request<ghiConnectionsLen, inUse) in ghiFreeConnection
+arm9 0206B4A4 ghiPostCleanupState   # [B] ghttpPost.c, order-aligned to source file function list (call-set score 8.0; calls ArrayNth,ArrayLength,ArrayFree,ghiFreePost)
+arm9 0206B520 ghiPostStateCleanup   # [B] ghttpPost.c, callee of named ghiPostCleanupState call #4, same call slot as the reference
+arm9 0206B5A4 ghiIsPostAutoFree   # [A] ghttpPost.c, masked byte match, unique (2 insns); callee of named ghiFreeConnection call #18, same call slot as the reference
+arm9 0206B958 gpGetBuddyIndex   # [B] gp.c, masked sim 0.4, calls 1/1 agree (ROM callees named), order ok
+arm9 0206BB58 gpDenyBuddyRequest   # [B] gp.c, order gap between gpDisconnect and gpGetBuddyStatus vs gp gp.s (masked sim 0.73, 3/5 calls agree, 1 differ)
+arm9 0206BCA4 gpSendBuddyRequestA   # [B] gp.c, order gap between gpDisconnect and gpGetBuddyStatus vs gp gp.s (masked sim 0.68, 9/11 calls agree, 2 differ)
+arm9 0206BF78 gpProfileSearchA   # [B] gp.c, order gap between gpDisconnect and gpGetBuddyStatus vs gp gp.s (masked sim 0.67, 1/2 calls agree, 1 differ)
+arm9 0206C048 gpDisconnect   # [B] gp.c, masked sim 0.81, calls 2/2 agree (ROM callees named), order none
+arm9 0206C2C8 gpiProcess   # [B] gpi.c, order-aligned to source file function list (call-set score 11.2; calls msleep,gpiProcessPeers,gpiCheckConnect,gpiRemoveOperation,gpiFindOperationByID,gpiFailedOpCallback)
+arm9 0206C480 gpiProcessConnectionManager   # [B] gpi.c, callee of named gpiProcess call #9, same call slot as the reference
+arm9 0206C7A8 gpiReset   # [B] gpi.c, order-aligned to source file function list (call-set score 6.0; calls gpiProfileMap,gpiRemoveOperation,DWCi_GsFree)
+arm9 0206C908 gpiDestroy   # [B] gpi.c, order gap between gpiInitialize and gpiResetProfile vs gp gpi.s (masked sim 0.82, 4/4 calls agree)
+arm9 0206C950 gpiInitialize   # [B] gpi.c, order-aligned to source file function list (call-set score 15.4; calls srand,current_time,DWCi_GsFree,DWCi_GsMalloc,gpiDebug,memset,SocketStartUp,gpiInitProfiles)
+arm9 0206D9EC gpiClipBufferToPosition   # [B] gpiBuffer.c, masked sim 0.57, calls 1/1 agree (ROM callees named), order ok
+arm9 0206DA58 gpiReadMessageFromBuffer   # [B] gpiBuffer.c, order-aligned to source file function list (call-set score 7.8; calls strchr,gpiValueForKey,atol,strncmp)
+arm9 0206DF40 gpiSendOrBufferString   # [B] gpiBuffer.c, order gap between gpiSendOrBufferStringLen and gpiRecvToBuffer vs gp gpibuffer.s (masked sim 1.00, 2/2 calls agree)
+arm9 0206E150 gpiSendData   # [B] gpiBuffer.c, order gap between gpiAppendStringToBufferLen and gpiSendOrBufferChar vs gp gpibuffer.s (masked sim 0.85, 1/5 calls agree)
+arm9 0206E24C gpiAppendIntToBuffer   # [B] gpiBuffer.c, order gap between gpiAppendStringToBufferLen and gpiSendOrBufferChar vs gp gpibuffer.s (masked sim 0.71, 1/2 calls agree)
+arm9 0206E284 gpiAppendStringToBuffer   # [B] gpiBuffer.c, order gap between gpiAppendStringToBufferLen and gpiSendOrBufferChar vs gp gpibuffer.s (masked sim 1.00, 2/2 calls agree)
+arm9 0206E458 gpiProcessCallbacks   # [B] gpiCallback.c, callee of named gpiProcess call #9, same call slot as the reference
+arm9 0206E8DC gpiDisconnect   # [B] gpiConnect.c, order-aligned to source file function list (call-set score 18.0; calls closesocket,gpiRemoveOperation,gpiDestroyPeer,gpiAppendIntToBuffer,gpiAppendStringToBuffer,gpiSendFromBuffer,D)
+arm9 0206EAA0 gpiDisconnectCleanupProfile   # [B] gpiConnect.c, order-aligned to source file function list (call-set score 3.9; calls gpiRemoveProfile,DWCi_GsFree)
+arm9 0206EC1C gpiProcessConnect   # [B] gpiConnect.c, order gap between gpiStartConnect and gpiCheckConnect vs gp gpiconnect.s (masked sim 0.83, 27/63 calls agree, 7 differ)
+arm9 0206F304 gpiSendNewuser   # [B] gpiConnect.c, order gap between gpiStartConnect and gpiCheckConnect vs gp gpiconnect.s (masked sim 0.36, 4/27 calls agree)
+arm9 0206F5A0 gpiSendLogin   # [B] gpiConnect.c, order gap between gpiStartConnect and gpiCheckConnect vs gp gpiconnect.s (masked sim 0.80, 7/36 calls agree)
+arm9 0206F958 gpiConnect   # [B] subprojects_gamespy_libraries_gp_asm_gpiconnect.s, order gap between gpiStartConnect and gpiCheckConnect vs gp gpiconnect.s (masked sim 0.89, 12/19 calls agree, 3 differ)
+arm9 0206FF30 randomString   # [B] gpiConnect.c, callee of named gpiSendLogin call #35, same call slot as the reference
+arm9 02070070 gpiSetInfoCache   # [B] gpiInfo.c, order gap between gpiSendUserInfo and gpiFreeInfoCache vs gp gpiinfo.s (masked sim 0.97, 9/9 calls agree)
+arm9 0207014C gpiGetInfo   # [B] gpiInfo.c, gpiSendGetInfo..gpiSetInfoCache in pret gpiinfo.s, calls gpiInfoCacheToArg,gpiAddOperation,gpiAddCallback,gpiRemoveOperation (sim 0.59)
+arm9 02070300 gpiSendGetInfo   # [B] gpiInfo.c, order gap between gpiSendUserInfo and gpiFreeInfoCache vs gp gpiinfo.s (masked sim 0.82, 0/7 calls agree)
+arm9 020703A0 gpiSetInfos   # [B] gpiInfo.c, order gap between gpiSendUserInfo and gpiFreeInfoCache vs gp gpiinfo.s (masked sim 0.91, 49/68 calls agree, 13 differ)
+arm9 02070B88 gpiSetInfoi   # [B] gpiInfo.c, order gap between gpiSendUserInfo and gpiFreeInfoCache vs gp gpiinfo.s (masked sim 0.84, 37/40 calls agree, 3 differ)
+arm9 02071E38 gpiProcessOperation   # [B] gpiOperation.c, order-aligned to source file function list (call-set score 8.2; calls gpiProcessGetInfo,gpiProcessNewProfile,gpiDebug,gpiProcessConnect)
+arm9 02071EE0 gpiOperationsAreBlocking   # [B] gpiOperation.c, order gap between gpiFindOperationByID and gpiProcessOperation vs gp gpioperation.s (masked sim 0.84, 0/0 calls agree)
+arm9 02073370 gpiProcessPeerInitiatingConnection   # [B] gpiPeer.c, callee of named gpiProcessPeer call #3, same call slot as the reference
+arm9 02073718 gpiFindBuddy   # [B] gpiProfile.c, masked sim 0.67, calls 1/1 agree (ROM callees named), order ok
+arm9 0207389C gpiRemoveProfileByID   # [B] gpiProfile.c, order gap between gpiProfileListAdd and gpiRemoveProfile vs gp gpiprofile.s (masked sim 0.54, 1/2 calls agree)
+arm9 020738D0 gpiGetProfile   # [B] gpiProfile.c, order gap between gpiProfileListAdd and gpiRemoveProfile vs gp gpiprofile.s (masked sim 0.73, 1/1 calls agree)
+arm9 020739F8 gpiProcessNewProfile   # [B] gpiProfile.c, order gap between gpiProfilesTableFree and gpiProfileListAdd vs gp gpiprofile.s (masked sim 0.97, 6/12 calls agree, 2 differ)
+arm9 02073B58 gpiInitProfiles   # [B] gpiProfile.c, order gap between gpiProfilesTableFree and gpiProfileListAdd vs gp gpiprofile.s (masked sim 0.53, 1/1 calls agree)
+arm9 02073C40 gpiProfilesTableHash   # [B] gpiProfile.c, masked sim 0.5, calls 1/1 agree (ROM callees named), order ok
+arm9 02073C5C gpiProcessSearches   # [B] gpiSearch.c, callee of named gpiProcess call #9, same call slot as the reference
+arm9 02073DB8 gpiProcessSearch   # [B] gpiSearch.c, assertWithLine 629,1301,1322 all inside gpiProcessSearch (gpiSearch.c L442-1346); called by gpiProcessSearches
+arm9 02075A58 gpiProfileSearch   # [B] gpiSearch.c, order gap between gpiStartSearch and gpiProcessSearches vs gp gpisearch.s (masked sim 0.64, 7/9 calls agree, 1 differ)
+arm9 02075C44 gpiStartSearch   # [B] gpiSearch.c, order-aligned to source file function list (call-set score 3.5; calls gpiStartProfileSearch,gpiAddOperation)
+arm9 02075FA8 gpiHandleTransferMessage   # [B] gpiTransfer.c, order-aligned to source file function list (call-set score 3.8; calls gpiSendTransferReply,sscanf,gpiValueForKey)
+arm9 020760D0 gpiProcessRegisterUniqueNick   # [B] gpiUnique.c, callee of named gpiProcessOperation call #5, same call slot as the reference
+arm9 020761E8 gpiSetError   # [B] gpiUtility.c, callee of named gpiCheckConnect call #3,gpiCheckSocketConnect call #5,gpiReadKeyAndValue call #7,gpiSendData call #4,gpiStartConnect call #20, same call slot as the reference
+arm9 020763E4 gpiCheckSocketConnect   # [B] gpiUtility.c, order gap between strzcpy and gpiReadKeyAndValue vs gp gpiutility.s (masked sim 0.75, 1/6 calls agree)
+arm9 020764D8 gpiValueForKey   # [B] gpiUtility.c, order gap between strzcpy and gpiReadKeyAndValue vs gp gpiutility.s (masked sim 0.67, 6/6 calls agree)
+arm9 020765E0 gpiCheckForError   # [B] gpiUtility.c, order gap between strzcpy and gpiReadKeyAndValue vs gp gpiutility.s (masked sim 0.89, 3/6 calls agree, 1 differ)
+arm9 020766B8 gpiDebug   # [B] gpiUtility.c, order gap between strzcpy and gpiReadKeyAndValue vs gp gpiutility.s (masked sim 1.00, 0/0 calls agree)
+arm9 02076734 ClosePendingCallbacks   # [B] gstats.c, callee of named CloseStatsConnection call #3, same call slot as the reference
+arm9 02076818 CallReqCallback   # [B] gstats.c, order gap between IsStatsConnected and ClosePendingCallbacks vs gstats gstats.s (masked sim 0.81, 3/3 calls agree)
+arm9 0207693C ProcessInBuffer   # [B] gstats.c, order gap between IsStatsConnected and ClosePendingCallbacks vs gstats gstats.s (masked sim 0.74, 0/4 calls agree)
+arm9 020769C4 ProcessStatement   # [B] gstats.c, order gap between IsStatsConnected and ClosePendingCallbacks vs gstats gstats.s (masked sim 0.75, 5/10 calls agree)
+arm9 02076AC8 ProcessSetData   # [B] gstats.c, callee of named ProcessStatement call #5, same call slot as the reference
+arm9 02076B6C ProcessGetData   # [B] gstats.c, callee of named ProcessStatement call #5, same call slot as the reference
+arm9 02076C50 ProcessGetPid   # [B] gstats.c, callee of named ProcessStatement call #5, same call slot as the reference
+arm9 02076CE8 ProcessPlayerAuth   # [B] gstats.c, callee of named ProcessStatement call #5, same call slot as the reference
+arm9 02076D98 FindRequest   # [B] gstats.c, order gap between IsStatsConnected and ClosePendingCallbacks vs gstats gstats.s (masked sim 0.71, 3/3 calls agree)
+arm9 02076E24 FindFinal   # [B] gstats.c, callee of named ProcessInBuffer call #1, same call slot as the reference
+arm9 02076EA4 SocketReadable   # [B] gstats.c, order gap between IsStatsConnected and ClosePendingCallbacks vs gstats gstats.s (masked sim 1.00, 0/0 calls agree)
+arm9 02076EB0 value_for_key_safe   # [B] gstats.c, order gap between value_for_key and SocketReadable vs gstats gstats.s (masked sim 0.43, 1/1 calls agree)
+arm9 02076ED0 value_for_key   # [B] gstats.c, order gap between IsStatsConnected and ClosePendingCallbacks vs gstats gstats.s (masked sim 0.72, 4/4 calls agree)
+arm9 02076FA0 xcode_buf   # [B] gstats.c, callee of named ClosePendingCallbacks call #3,ProcessInBuffer call #1, same call slot as the reference
+arm9 02076FE8 PersistThink   # [B] gstats.c, order gap between IsStatsConnected and ClosePendingCallbacks vs gstats gstats.s (masked sim 0.53, 4/7 calls agree)
+arm9 02077164 CloseStatsConnection   # [B] gstats.c, order-aligned to source file function list (call-set score 6.0; calls shutdown,closesocket,DWCi_GsFree)
+arm9 020771F0 gti2CheckResponse   # [B] gt2Auth.c, callee of named gti2HandleClientResponse call #7,gti2HandleServerChallenge call #5, same call slot as the reference
+arm9 0207722C gti2GetResponse   # [B] gt2Auth.c, callee of named gti2HandleClientChallenge call #4,gti2HandleServerChallenge call #5,gti2StartConnectionAttempt call #3, same call slot as the reference
+arm9 020774A4 gti2VerifyChallenge   # [B] gt2Auth.c, callee of named gti2GetResponse call #4, same call slot as the reference
+arm9 02077754 gti2AllocateBuffer   # [B] gt2Buffer.c, callee of named gti2NewSocketConnection call #17, same call slot as the reference
+arm9 020786AC gt2GetConnectionData   # [B] gt2Main.c, assertWithLine(connection,426) in gt2GetConnectionData; returns connection->data
+arm9 020786E0 gt2SetConnectionData   # [B] gt2Main.c, assertWithLine(connection,419) in gt2SetConnectionData; stores connection->data
+arm9 02078720 gt2SetUnrecognizedMessageCallback   # [A] gt2Main.c, masked byte match, unique (2 insns); order gap between gt2GetOutgoingBufferFreeSpace and gt2SetConnectionData vs gt2 gt2main.s (masked sim 1.00, 0/0 calls agree)
+arm9 02078728 gt2GetSocketSOCKET   # [B] gt2Main.c, order gap between gt2GetOutgoingBufferFreeSpace and gt2SetConnectionData vs gt2 gt2main.s (masked sim 1.00, 0/0 calls agree)
+arm9 02078748 gt2CloseAllConnectionsHard   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 0.59, 1/1 calls agree)
+arm9 02078798 gti2CloseAllConnectionsHardMap   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 1.00, 0/0 calls agree)
+arm9 020787A8 gt2CloseConnectionHard   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 1.00, 0/0 calls agree)
+arm9 020787B8 gt2Send   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 0.83, 2/4 calls agree)
+arm9 0207884C gt2Connect   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 0.57, 6/6 calls agree)
+arm9 020789D0 gt2Reject   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 1.00, 0/0 calls agree)
+arm9 020789DC gt2Accept   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 1.00, 0/0 calls agree)
+arm9 020789E8 gt2Listen   # [B] gt2Main.c, order gap between gt2Think and gt2GetLocalPort vs gt2 gt2main.s (masked sim 1.00, 0/0 calls agree)
+arm9 02078A24 gt2CloseSocket   # [B] gt2Main.c, order-aligned to source file function list (call-set score 4.0; calls gt2CloseAllConnectionsHard,gti2CloseSocket)
+arm9 02078A58 gti2Send   # [B] gt2Message.c, callee of named gt2Send call #2, same call slot as the reference
+arm9 02078A80 gti2ResendMessage   # [B] gt2Message.c, callee of named gti2HandleNack call #7,gti2SendRetries call #2, same call slot as the reference
+arm9 02078AFC gti2SendClosedOnSocket   # [B] gt2Message.c, callee of named gti2HandleMessage call #11, same call slot as the reference
+arm9 02078B78 gti2SendNack   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.40, 3/3 calls agree)
+arm9 02078C04 gti2SendAck   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.86, 2/2 calls agree)
+arm9 02078C6C gti2SendAppUnreliable   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.42, 7/7 calls agree)
+arm9 02078D38 gti2SendKeepAlive   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.65, 2/2 calls agree)
+arm9 02078D94 gti2SendClose   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.65, 2/2 calls agree)
+arm9 02078DF0 gti2SendReject   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.72, 3/3 calls agree)
+arm9 02078E64 gti2SendAccept   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.65, 2/2 calls agree)
+arm9 02078EC0 gti2SendClientResponse   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.81, 4/4 calls agree)
+arm9 02078F48 gti2SendServerChallenge   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.77, 4/4 calls agree)
+arm9 02078FD4 gti2SendClientChallenge   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.77, 3/3 calls agree)
+arm9 02079044 gti2SendAppReliable   # [B] gt2Message.c, order gap between gti2EndReliableMessage and gti2SendPong vs gt2 gt2message.s (masked sim 0.72, 3/3 calls agree)
+arm9 02079C14 gti2DeliverHoldMessages   # [B] gt2Message.c, order gap between gti2HandleClose and gti2SetPendingAck vs gt2 gt2message.s (masked sim 0.95, 2/4 calls agree)
+arm9 02079C98 gti2RemoveHoldMessage   # [B] gt2Message.c, order gap between gti2HandleClose and gti2SetPendingAck vs gt2 gt2message.s (masked sim 0.57, 4/4 calls agree)
+arm9 02079D2C gti2BufferIncomingMessage   # [B] gt2Message.c, order gap between gti2HandleClose and gti2SetPendingAck vs gt2 gt2message.s (masked sim 0.95, 10/12 calls agree)
+arm9 02079EDC gti2IncomingBufferMessageCompare   # [B] gt2Message.c, order gap between gti2HandleClose and gti2SetPendingAck vs gt2 gt2message.s (masked sim 1.00, 0/0 calls agree)
+arm9 02079EF0 gti2DeliverReliableMessage   # [B] gt2Message.c, order gap between gti2HandleClose and gti2SetPendingAck vs gt2 gt2message.s (masked sim 0.80, 7/7 calls agree)
+arm9 0207AFFC gti2MessageCheck   # [B] gt2Utility.c, callee of named gt2Send call #2,gti2RejectConnection call #1,gti2SocketSend call #7,gti2StartConnectionAttempt call #3, same call slot as the reference
+arm9 0207B1D0 gt2AddressToString   # [B] gt2Utility.c, masked sim 0.53, calls 5/5 agree (ROM callees named), order ok
+arm9 0207B298 NNProcessData   # [B] natneg.c, callee of named NegotiateThink call #11, same call slot as the reference
+arm9 0207B3F4 ProcessInitPacket   # [B] natneg.c, order gap between NNThink and NNProcessData vs natneg natneg.s (masked sim 0.63, 2/2 calls agree)
+arm9 0207B504 ProcessPingPacket   # [B] natneg.c, order gap between NNThink and NNProcessData vs natneg natneg.s (masked sim 0.72, 4/4 calls agree)
+arm9 0207B5EC ProcessConnectPacket   # [B] natneg.c, order gap between NNThink and NNProcessData vs natneg natneg.s (masked sim 0.79, 2/3 calls agree)
+arm9 0207B6BC SendConnectAck   # [B] natneg.c, order gap between NNThink and NNProcessData vs natneg natneg.s (masked sim 0.57, 1/1 calls agree)
+arm9 0207B788 NNThink   # [B] natneg.c, order-aligned to source file function list (call-set score 4.0; calls ArrayNth,ArrayLength)
+arm9 0207B7DC NegotiateThink   # [B] natneg.c, order-aligned to source file function list (call-set score 12.5; calls SendInitPackets,CanReceiveOnSocket,SendPingPacket,current_time,RemoveNegotiator,recvfrom,NNCancel)
+arm9 0207BBF8 SendPingPacket   # [B] natneg.c, order gap between NegotiatorFree and NameToIp vs natneg natneg.s (masked sim 0.75, 1/2 calls agree)
+arm9 0207BD18 SendInitPackets   # [B] natneg.c, order gap between NegotiatorFree and NameToIp vs natneg natneg.s (masked sim 0.83, 3/12 calls agree)
+arm9 0207BF64 GetLocalPort   # [B] natneg.c, order gap between NegotiatorFree and NameToIp vs natneg natneg.s (masked sim 0.69, 0/1 calls agree)
+arm9 0207BF98 GetLocalIP   # [B] natneg.c, order gap between SendPacket and GetLocalPort vs natneg natneg.s (masked sim 0.44, 2/2 calls agree)
+arm9 0207C00C natneg_SendPacket   # [B] natneg.c, order gap between NegotiatorFree and NameToIp vs natneg natneg.s (masked sim 0.81, 0/1 calls agree)
+arm9 0207C060 CheckMagic   # [B] natneg.c, order gap between NegotiatorFree and NameToIp vs natneg natneg.s (masked sim 0.60, 1/1 calls agree)
+arm9 0207C08C NNFreeNegotiateList   # [B] natneg.c, natneg.c order RemoveNegotiator..CheckMagic; if(negotiateList) ArrayFree, clear global
+arm9 0207C0C4 RemoveNegotiator   # [B] natneg.c, order gap between NegotiatorFree and NameToIp vs natneg natneg.s (masked sim 0.85, 4/4 calls agree)
+arm9 0207C12C AddNegotiator   # [B] natneg.c, order gap between NegotiatorFree and NameToIp vs natneg natneg.s (masked sim 0.47, 4/4 calls agree)
+arm9 0207C1F4 FindNegotiatorForCookie   # [B] natneg.c, callee of named NNCancel call #1, same call slot as the reference
+arm9 0207C25C send_heartbeat   # [B] qr2.c, callee of named qr2_check_send_heartbeat call #1,qr2_send_statechanged call #1,qr2_shutdown call #3, same call slot as the reference
+arm9 0207C470 send_keepalive   # [B] qr2.c, callee of named qr2_check_send_heartbeat call #1, same call slot as the reference
+arm9 0207C4C8 qr2_parse_queryA   # [B] qr2.c, callee of named qr2_check_queries call #3, same call slot as the reference
+arm9 0207C82C qr_got_recent_message   # [B] qr2.c, order gap between compute_challenge_response and qr2_parse_queryA vs qr2 qr2.s (masked sim 0.75, 0/0 calls agree)
+arm9 0207C89C qr_process_client_message   # [B] qr2.c, callee of named qr2_parse_queryA call #7, same call slot as the reference
+arm9 0207C9C8 qr_process_old_query   # [B] qr2.c, order gap between compute_challenge_response and qr2_parse_queryA vs qr2 qr2.s (masked sim 0.85, 0/4 calls agree)
+arm9 0207CA34 qr_build_partial_old_query_reply   # [B] qr2.c, order gap between compute_challenge_response and qr2_parse_queryA vs qr2 qr2.s (masked sim 0.46, 1/5 calls agree)
+arm9 0207CC10 qr_process_query   # [B] qr2.c, callee of named qr2_parse_queryA call #7, same call slot as the reference
+arm9 0207CCD4 qr_build_query_reply   # [B] qr2.c, order gap between compute_challenge_response and qr2_parse_queryA vs qr2 qr2.s (masked sim 0.87, 0/3 calls agree)
+arm9 0207CD34 qr_build_partial_query_reply   # [B] qr2.c, order gap between compute_challenge_response and qr2_parse_queryA vs qr2 qr2.s (masked sim 0.78, 0/3 calls agree)
+arm9 0207CF90 handle_public_address   # [B] qr2.c, order gap between compute_challenge_response and qr2_parse_queryA vs qr2 qr2.s (masked sim 0.70, 1/1 calls agree)
+arm9 0207D04C compute_challenge_response   # [B] qr2.c, order-aligned to source file function list (call-set score 4.0; calls strcpy,strlen)
+arm9 0207D0EC qr_add_packet_header   # [B] qr2.c, callee of named qr2_parse_queryA call #7,send_heartbeat call #19,send_keepalive call #2, same call slot as the reference
+arm9 0207D12C gs_encrypt   # [B] qr2.c, order gap between qr2_keybuffer_add and compute_challenge_response vs qr2 qr2.s (masked sim 0.53, 1/3 calls agree)
+arm9 0207D270 gs_encode   # [B] qr2.c, callee of named compute_challenge_response call #4, same call slot as the reference
+arm9 0207D340 encode_ct   # [B] qr2.c, order gap between qr2_keybuffer_add and compute_challenge_response vs qr2 qr2.s (masked sim 0.97, 0/0 calls agree)
+arm9 0207D38C swap_byte   # [B] qr2.c, order gap between qr2_keybuffer_add and compute_challenge_response vs qr2 qr2.s (masked sim 1.00, 0/0 calls agree)
+arm9 0207D3A0 qr2_get_sockaddrin   # [B] qr2.c, order gap between qr2_keybuffer_add and compute_challenge_response vs qr2 qr2.s (masked sim 0.87, 3/3 calls agree)
+arm9 0207D454 enum_local_ips   # [B] qr2.c, order gap between qr2_keybuffer_add and compute_challenge_response vs qr2 qr2.s (masked sim 0.50, 1/1 calls agree)
+arm9 0207D4E0 qr2_buffer_addA   # [B] qr2.c, order gap between qr2_keybuffer_add and compute_challenge_response vs qr2 qr2.s (masked sim 0.98, 2/2 calls agree)
+arm9 0207D540 qr2_buffer_add_int   # [B] qr2.c, order gap between qr2_keybuffer_add and compute_challenge_response vs qr2 qr2.s (masked sim 0.69, 1/2 calls agree)
+arm9 0207D8D0 qr2_init_socketA   # [B] qr2.c, order-aligned to source file function list (call-set score 10.8; calls srand,sprintf,current_time,DWCi_GsMalloc,strcpy,rand)
+arm9 0207DABC GOADecrypt   # [B] sb_crypt.c, callee of named ProcessIncomingData call #5,ProcessMainListData call #15, same call slot as the reference
+arm9 0207DB04 GOADecryptByte   # [B] sb_crypt.c, order gap between GOACryptInit and GOADecrypt vs serverbrowsing sb_crypt.s (masked sim 0.90, 0/0 calls agree)
+arm9 0207DBD0 GOACryptInit   # [B] sb_crypt.c, callee of named InitCryptKey call #2, same call slot as the reference
+arm9 0207DC98 GOAHashInit   # [B] sb_crypt.c, callee of named GOACryptInit call #0, same call slot as the reference
+arm9 0207DCE0 keyrand   # [B] sb_crypt.c, callee of named GOACryptInit call #0, same call slot as the reference
+arm9 0207DDA0 SBQueryEngineRemoveServerFromFIFOs   # [B] sb_queryengine.c, callee of named ListCallback call #4, same call slot as the reference
+arm9 0207DDD8 SBQueryEngineAddQueryKey   # [B] sb_queryengine.c, callee of named ServerBrowserBeginUpdate2 call #5, same call slot as the reference
+arm9 0207DE54 QueueNextQueries   # [B] sb_queryengine.c, order gap between TimeoutOldQueries and SBQueryEngineThink vs serverbrowsing sb_queryengine.s (masked sim 0.33, 2/2 calls agree)
+arm9 0207DEA4 TimeoutOldQueries   # [B] sb_queryengine.c, order gap between SBEngineCleanup and SBQueryEngineThink vs serverbrowsing sb_queryengine.s (masked sim 0.75, 1/2 calls agree)
+arm9 0207DF34 ProcessIncomingReplies   # [B] sb_queryengine.c, order gap between ParseSingleICMPReply and TimeoutOldQueries vs serverbrowsing sb_queryengine.s (masked sim 0.38, 6/6 calls agree)
+arm9 0207E0D8 ParseSingleICMPReply   # [B] sb_queryengine.c, order gap between SBEngineCleanup and SBQueryEngineThink vs serverbrowsing sb_queryengine.s (masked sim 1.00, 0/0 calls agree)
+arm9 0207E0E0 ParseSingleGOAReply   # [B] sb_queryengine.c, order gap between SBEngineCleanup and SBQueryEngineThink vs serverbrowsing sb_queryengine.s (masked sim 0.80, 2/4 calls agree)
+arm9 0207E188 ParseSingleQR2Reply   # [B] sb_queryengine.c, order gap between SBEngineCleanup and SBQueryEngineThink vs serverbrowsing sb_queryengine.s (masked sim 0.98, 2/5 calls agree)
+arm9 0207E288 SBQueryEngineUpdateServer   # [B] sb_queryengine.c, order gap between SBEngineCleanup and SBQueryEngineThink vs serverbrowsing sb_queryengine.s (masked sim 0.45, 2/3 calls agree)
+arm9 0207E360 SBQueryEngineSetPublicIP   # [A] sb_queryengine.c, masked byte match, unique (2 insns); order gap between FIFOAddFront and SBEngineHaltUpdates vs serverbrowsing sb_queryengine.s (masked sim 1.00, 0/0 calls agree)
+arm9 0207E368 SBQueryEngineInit   # [B] sb_queryengine.c, order gap between FIFOAddFront and SBEngineHaltUpdates vs serverbrowsing sb_queryengine.s (masked sim 0.88, 1/4 calls agree)
+arm9 0207E3E0 QEStartQuery   # [B] sb_queryengine.c, order gap between FIFOAddFront and SBEngineHaltUpdates vs serverbrowsing sb_queryengine.s (masked sim 0.58, 2/3 calls agree)
+arm9 0207E5B4 FIFOClear   # [B] sb_queryengine.c, sb_queryengine.c order FIFORemove..QEStartQuery; first=last=NULL (+0,+4), count(+8)=0
+arm9 0207E5CC FIFORemove   # [B] sb_queryengine.c, sb_queryengine.c order FIFOGetFirst..FIFOClear; list walk via next(+0x20), fixes first/last, count-- , returns 1/0
+arm9 0207E638 FIFOGetFirst   # [B] sb_queryengine.c, order gap between FIFOAddFront and SBEngineHaltUpdates vs serverbrowsing sb_queryengine.s (masked sim 0.96, 0/0 calls agree)
+arm9 0207E6CC SBIsNullServer   # [B] sb_server.c, callee of named IncomingListParseServer call #8,ProcessLanData call #9,ProcessPushServer call #6, same call slot as the reference
+arm9 0207E6E8 SBServerGetState   # [A] sb_server.c, masked byte match, unique (2 insns); callee of named ParseServer call #12, same call slot as the reference
+arm9 0207E6F0 SBServerSetState   # [A] sb_server.c, masked byte match, unique (2 insns); callee of named ParseServer call #12, same call slot as the reference
+arm9 0207E6F8 SBServerSetICMPIP   # [B] sb_server.c, callee of named ParseServer call #12, same call slot as the reference
+arm9 0207E814 sb_server_StringHash   # [B] sb_server.c, order gap between CheckValidKey and KeyValFree vs serverbrowsing sb_server.s (masked sim 0.78, 0/1 calls agree)
+arm9 0207E874 SBServerParseQR2FullKeys   # [B] subprojects_gamespy_libraries_serverbrowsing_asm_sb_server.s, order gap between CheckValidKey and KeyValFree vs serverbrowsing sb_server.s (masked sim 0.64, 6/8 calls agree)
+arm9 0207EA58 SBServerParseKeyVals   # [B] sb_server.c, order gap between CheckValidKey and KeyValFree vs serverbrowsing sb_server.s (masked sim 0.46, 1/5 calls agree)
+arm9 0207EADC mytok   # [B] sb_server.c, order gap between CheckValidKey and KeyValFree vs serverbrowsing sb_server.s (masked sim 0.65, 0/0 calls agree)
+arm9 0207EBDC SBServerGetPrivateInetAddress   # [B] sb_server.c, order gap between SBServerHasPrivateAddress and SBServerGetPrivateQueryPort vs serverbrowsing sb_server.s (masked sim 1.00, 0/0 calls agree)
+arm9 0207EC28 SBServerGetPublicInetAddress   # [B] sb_server.c, order gap between SBServerGetStringValueA and SBServerGetPublicQueryPort vs serverbrowsing sb_server.s (masked sim 1.00, 0/0 calls agree)
+arm9 0207EC30 SBServerGetFloatValueA   # [B] sb_server.c, order gap between SBServerGetStringValueA and SBServerGetPublicQueryPort vs serverbrowsing sb_server.s (masked sim 0.79, 1/2 calls agree)
+arm9 0207EC6C SBServerGetIntValueA   # [B] sb_server.c, order gap between SBServerGetStringValueA and SBServerGetPublicQueryPort vs serverbrowsing sb_server.s (masked sim 0.90, 3/4 calls agree, 1 differ)
+arm9 0207ED68 SBServerAddIntKeyValue   # [B] sb_server.c, order gap between SBServerFree and SBServerGetStringValueA vs serverbrowsing sb_server.s (masked sim 1.00, 1/2 calls agree)
+arm9 0207EDA0 SBServerAddKeyValue   # [B] sb_server.c, order gap between SBServerFree and SBServerGetStringValueA vs serverbrowsing sb_server.s (masked sim 0.75, 3/3 calls agree)
+arm9 0207EE04 SBRefStrHashCleanup   # [B] sb_server.c, callee of named SBServerListCleanup call #3, same call slot as the reference
+arm9 0207EE54 SBRefStrHash   # [B] sb_server.c, callee of named SBRefStr call #3,SBReleaseStr call #3,SBServerListInit call #9, same call slot as the reference
+arm9 0207EF60 ServerBrowserClear   # [B] sb_serverbrowsing.c, order-aligned to source file function list (call-set score 4.0; calls ServerBrowserHalt,SBServerListClear)
+arm9 0207F020 ServerBrowserSendMessageToServerA   # [B] sb_serverbrowsing.c, order gap between ServerBrowserFree and ServerBrowserSendNatNegotiateCookieToServerA vs serverbrowsing sb_serverbrowsing.s (masked sim 0.82, 0/2 calls agree)
+arm9 0207F078 ServerBrowserLimitUpdateA   # [B] sb_serverbrowsing.c, order gap between ServerBrowserFree and ServerBrowserSendNatNegotiateCookieToServerA vs serverbrowsing sb_serverbrowsing.s (masked sim 0.69, 0/1 calls agree)
+arm9 0207F0AC ServerBrowserBeginUpdate2   # [B] sb_serverbrowsing.c, order gap between ServerBrowserFree and ServerBrowserSendNatNegotiateCookieToServerA vs serverbrowsing sb_serverbrowsing.s (masked sim 0.64, 5/6 calls agree)
+arm9 0207F2D4 EngineCallback   # [B] sb_serverbrowsing.c, order gap between ListCallback and ServerBrowserNewA vs serverbrowsing sb_serverbrowsing.s (masked sim 0.86, 0/0 calls agree)
+arm9 0207F384 ListCallback   # [B] sb_serverbrowsing.c, order-aligned to source file function list (call-set score 7.1; calls ArrayLength,SBServerListDisconnect,SBQueryEngineUpdateServer,SBQueryEngineSetPublicIP)
+arm9 0207F5A4 ProcessLanData   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.64, 5/10 calls agree)
+arm9 0207F6DC SBSendNatNegotiateCookieToServer   # [B] sb_serverlist.c, sb_serverlist.c order SBSendMessageToServer..ProcessLanData; magic bytes + cookie then SBSendMessageToServer
+arm9 0207F794 SBSendMessageToServer   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.62, 2/3 calls agree)
+arm9 0207F8BC ProcessIncomingData   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.80, 2/6 calls agree)
+arm9 0207F9A8 ProcessAdHocData   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.80, 3/9 calls agree)
+arm9 0207FB84 ProcessPushServer   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.63, 4/7 calls agree)
+arm9 0207FC7C ProcessDeleteServer   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.39, 2/2 calls agree)
+arm9 0207FD0C ProcessMaploop   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.57, 3/3 calls agree)
+arm9 0207FE9C ProcessPlayerSearch   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.37, 2/2 calls agree)
+arm9 0208006C ProcessPushKeyList   # [B] sb_serverlist.c, order gap between ProcessMainListData and SBListThink vs serverbrowsing sb_serverlist.s (masked sim 0.68, 4/5 calls agree)
+arm9 020805A4 IncomingListParseServer   # [B] sb_serverlist.c, order gap between AllKeysPresent and SBSetLastListErrorPtr vs serverbrowsing sb_serverlist.s (masked sim 0.66, 6/9 calls agree)
+arm9 020806D4 ParseServer   # [B] sb_serverlist.c, order gap between AllKeysPresent and SBSetLastListErrorPtr vs serverbrowsing sb_serverlist.s (masked sim 0.78, 7/17 calls agree)
+arm9 020809AC ParseServerIPPort   # [B] sb_serverlist.c, sb_serverlist.c order AllKeysPresent..ParseServer; len<5 check, flags&0x10 nonstandard port, 4-byte ip, 2-byte port else default port
+arm9 02080CF0 SBServerListDisconnect   # [B] sb_serverlist.c, order gap between SBServerListConnectAndQuery and SBServerListCleanup vs serverbrowsing sb_serverlist.s (masked sim 0.84, 1/4 calls agree)
+arm9 02080D54 FreeKeyList   # [B] sb_serverlist.c, order gap between SBServerListConnectAndQuery and SBServerListCleanup vs serverbrowsing sb_serverlist.s (masked sim 0.83, 5/5 calls agree)
+arm9 02080DC4 FreePopularValues   # [B] sb_serverlist.c, order gap between SBServerListConnectAndQuery and SBServerListCleanup vs serverbrowsing sb_serverlist.s (masked sim 0.83, 1/1 calls agree)
+arm9 02081B14 StrNoCaseKeyCompare   # [B] sb_serverlist.c, order gap between StrCaseKeyCompare and SBServerListSort vs serverbrowsing sb_serverlist.s (masked sim 0.70, 2/3 calls agree)
+arm9 02081B84 StrCaseKeyCompare   # [B] sb_serverlist.c, order-aligned to source file function list (call-set score 4.0; calls strcmp,SBServerGetStringValueA)
+arm9 02081BF4 FloatKeyCompare   # [B] sb_serverlist.c, sim 0.85, 8/8 calls (SBServerGetFloatValueA x2, double sub/compare); between StrCaseKeyCompare and IntKeyCompare in reversed sb_serverlist.c order
+arm9 02081CD4 IntKeyCompare   # [B] sb_serverlist.c, masked sim 0.75, calls 2/2 agree (ROM callees named), order ok
+arm9 020985DC GSIAvailableCheckThink   # [B] available.c, masked sim 0.44, calls 5/7 agree (ROM callees named), order none
+arm9 02098718 HandlePacket   # [B] available.c, masked sim 0.77, calls 2/2 agree (ROM callees named), order none
+arm9 020987D4 GSIStartAvailableCheckA   # [B] available.c, masked sim 0.74, calls 6/8 agree (ROM callees named), order none
+arm9 020988CC available_SendPacket   # [B] available.c, source order between GSIStartAvailableCheckA and mybsearch (call-set score 4.0; calls sendto,current_time)
+arm9 0209891C available_get_sockaddrin   # [B] available.c, calls inet_addr,SOC_GetHostByName (gethostbyname) as available.c get_sockaddrin; called by GSIStartAvailableCheckA in the get_sockaddrin slot; follows available_SendPacket
+arm9 0209971C MD5Print   # [B] md5c.c, callee of named MD5Digest call #0, same call slot as the reference
+arm9 0209975C B64Encode   # [B] nonport.c, callee of named gpiSendNewuser call #23, same call slot as the reference
+arm9 02099898 TripToQuart   # [B] nonport.c, callee of named B64Encode call #0, same call slot as the reference
+arm9 02099938 Util_RandInt   # [B] nonport.c, callee of named gpiSendNewuser call #23, same call slot as the reference
+arm9 02099A64 GOAGetLastError   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.75, 0/0 calls agree)
+arm9 02099A74 inet_addr   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.62, 1/1 calls agree)
+arm9 02099A98 getsockname   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.75, 1/2 calls agree)
+arm9 02099ACC setsockopt   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.80, 0/0 calls agree)
+arm9 02099AE0 getsockopt   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.64, 1/2 calls agree)
+arm9 02099B10 sendto   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.57, 1/2 calls agree)
+arm9 02099B60 send   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.50, 1/2 calls agree)
+arm9 02099B7C recvfrom   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.77, 1/2 calls agree)
+arm9 02099BB4 recv   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.50, 1/2 calls agree)
+arm9 02099BD0 accept   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.75, 1/2 calls agree)
+arm9 02099C04 listen   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.50, 1/2 calls agree)
+arm9 02099C20 connect   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.72, 1/2 calls agree)
+arm9 02099C64 bind   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.78, 1/2 calls agree)
+arm9 02099CBC shutdown   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.50, 1/2 calls agree)
+arm9 02099CD8 closesocket   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.50, 1/2 calls agree)
+arm9 02099CF4 socket   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.50, 1/2 calls agree)
+arm9 02099D10 CheckRcode   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.83, 0/0 calls agree)
+arm9 02099D28 IsPrivateIP   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.91, 0/0 calls agree)
+arm9 02099DAC getlocalhost   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.29, 2/2 calls agree)
+arm9 02099E38 CanSendOnSocket   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.73, 0/1 calls agree)
+arm9 02099E68 CanReceiveOnSocket   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.73, 0/1 calls agree)
+arm9 02099E98 GSISocketSelect   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.95, 1/1 calls agree)
+arm9 02099F90 GetSendBufferSize   # [B] nonport.c, order gap between GetReceiveBufferSize and GSISocketSelect vs common nonport.s (masked sim 0.57, 1/1 calls agree)
+arm9 02099FD8 GetReceiveBufferSize   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.78, 0/1 calls agree)
+arm9 0209A020 SetSendBufferSize   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.69, 0/1 calls agree)
+arm9 0209A06C SetReceiveBufferSize   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.72, 0/1 calls agree)
+arm9 0209A0B8 SetSockBlocking   # [B] nonport.c, order gap between _strlwr and time vs common nonport.s (masked sim 0.82, 2/2 calls agree)
+# --- MSL C/C++ runtime
+arm9 02020A98 abs   # [B] lib_msl_asm_MSL_C_arith.s__105892243.o, callee of named gti2GetResponse call #4, same call slot as the reference
+arm9 02020AE0 __convert_from_newlines   # [B] lib_msl_asm_MSL_C_buffer_io.s__618840e57.o, callee of named __flush_buffer call #1, same call slot as the reference
+arm9 0202112C memcpy   # [A] subprojects_msl_libraries_MSL_C_asm_mem_msl.s__9c796efb3.o, masked byte match, unique (8 insns); callee of named BufferAddData call #0,BufferAddNTS call #1,SetElement call #1,__StringWrite call #0,__fwrite call #7,gti2BufferWriteData call #2,gti2StartConnectionAt, same call slot as the reference
+arm9 02021198 memset   # [B] subprojects_msl_libraries_MSL_C_asm_mem_msl.s, order gap between memmove and memchr vs MSL_C mem_msl.s (masked sim 1.00, 1/1 calls agree)
+arm9 0202228C MSL_Common_printf_round_decimal   # [B] MSL_Common_printf.o, order gap between double2hex and float2str vs MSL_Common_printf.o (masked sim 1.00, 0/0 calls agree)
+arm9 02023528 snprintf   # [B] MSL_Common_printf.o, order gap between vsnprintf and sprintf vs MSL_Common_printf.o (masked sim 1.00, 1/1 calls agree)
+arm9 02023714 srand   # [B] subprojects_msl_libraries_MSL_C_asm_rand.s__9c796efb3.o, callee of named SBServerListInit call #9,gti2GetChallenge call #4, same call slot as the reference
+arm9 02026220 atof   # [B] MSL_Common_strtold.o, masked match to pret strtold.s atof (tail jump to strtod/strtold with r1=0); follows existing strtold, same file
+arm9 02026C84 MSL_Common_wprintf_parse_format   # [A] MSL_Common_wprintf.o, masked byte match, unique (347 insns); masked 1.00 to pret MSL wprintf.s parse_format (350 insns); first static of the wprintf block after wmemchr
+arm9 020271FC MSL_Common_wprintf_long2str   # [A] MSL_Common_wprintf.o, masked byte match, unique (147 insns); masked 1.00 to pret MSL wprintf.s long2str (148 insns); wprintf order
+arm9 0202744C MSL_Common_wprintf_longlong2str   # [B] MSL_Common_wprintf.o, wprintf order between long2str and double2hex; 0.92 to printf longlong2str, calls 2/2 (_ll_udiv,_ull_mod pattern)
+arm9 02027730 MSL_Common_wprintf_double2hex   # [A] MSL_Common_wprintf.o, masked byte match, unique (219 insns); masked 1.00 to pret MSL wprintf.s double2hex, 13/13 calls
+arm9 02027AC8 MSL_Common_wprintf_round_decimal   # [B] MSL_Common_wprintf.o, masked 1.00 to round_decimal (printf/wprintf identical, 73 insns); wprintf order
+arm9 02027BEC MSL_Common_wprintf_float2str   # [A] MSL_Common_wprintf.o, masked byte match, unique (392 insns); masked 1.00 to pret MSL wprintf.s float2str, 16/16 calls
+arm9 02028B28 __wStringWrite   # [A] MSL_Common_wprintf.o, masked byte match, unique (16 insns); masked 1.00 to pret MSL wprintf.s __wStringWrite (16 insns), calls 1/1; between __wpformatter and swprintf
+arm9 02028C3C wcsncpy   # [B] MSL_Common_wstring.o, no reference body; between wcscpy and wcschr; copies u16 chars up to n and zero-pads the rest (wcsncpy semantics)
+arm9 02028C8C wcscat   # [B] MSL_Common_wstring.o, no reference body; after wcsncpy; finds terminator of dst then copies src u16 chars (wcscat semantics)
+arm9 02028CBC wcscmp   # [B] MSL_Common_wstring.o, no reference body; before wcschr; compares u16 chars and returns difference (wcscmp semantics)
+arm9 0202A1FC pow   # [B] MSL_DPMath_w_pow.o, masked match to w_pow.o pow (ldr ip,=__ieee754_pow; bx ip); placed after __ieee754_pow
+arm9 0202B7D0 strcasecmp   # [B] MSL_string_extras.o, masked match to MSL extras strcasecmp (ldr ip,=stricmp; bx ip); follows stricmp as in extras.o
+arm9 0202D940 _u32_div_f   # [B] subprojects_msl_libraries_Mathlib_asm__u32_div_f.s__9c796efb3.o, callee of named StringHash call #0,WcmWmcbScanEx call #20,__fwrite call #7,__strtoul call #0,long2str call #0, same call slot as the reference
+arm9 0202E080 _fp_init   # [B] subprojects_msl_libraries_Mathlib_asm_ieee_status.s__9c796efb3.o, callee of named _start call #7, same call slot as the reference
+arm9 0202E140 __close_console   # [B] RUNTIME_ARM_semihosted_console_io.o, masked match (mov r0,#0; bx lr); follows __write_console as in console_io.o; FILE tables hold __read_console,__write_console,this
+arm9 0202F57C __end__catch   # [A] subprojects_msl_libraries_MSL_Runtime_asm_exceptionhandler.s__9c796efb3.o, masked byte match, unique (10 insns); masked 1.00 to pret MSL_Runtime exceptionhandler.s __end__catch (10 insns); last function of that file before __call_static_initializers
+arm9 0202F948 __throw_catch_compare   # [A] subprojects_msl_libraries_MSL_Runtime_asm_mwexception.s__9c796efb3.o, masked byte match, unique (108 insns); masked 1.00 to pret MSL_Runtime mwexception.s __throw_catch_compare (108 insns); called from the exception handler code
+arm9 0202FCC0 _ExitProcess   # [B] subprojects_msl_libraries_MSL_Runtime_asm___nitro_eabi_init.s__9c796efb3.o, callee of named __exit call #4, same call slot as the reference
+# --- NitroDWC dwc_transport.c statics, in reverse source order before DWCs_GetTransConnection
+arm9 0209658C DWCs_Send                      # [B] dwc_transport.c: gt2Send(GT2 connection of aid, buffer, size, reliable); first call looks up the connection
+arm9 020965B4 DWCs_GetRecvState              # [B] dwc_transport.c: sTransInfo->connections[aid].recvState (+0x1D)
+arm9 020965D0 DWCs_GetSendState              # [B] dwc_transport.c: sTransInfo->connections[aid].sendState (+0x1C)

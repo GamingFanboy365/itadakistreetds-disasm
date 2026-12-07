@@ -9185,7 +9185,7 @@ ColleChanceCard_HandleInput: @ 0x021D975C
 	ldr r2, ov01_data_021D9C20
 	add r0, sp, #4
 	mov r1, #0x10
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, [r5, #0x1c0]
 	mov r1, #2
 	strb r1, [r0, #0x13]

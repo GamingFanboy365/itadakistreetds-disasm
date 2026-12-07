@@ -186,8 +186,8 @@ data_02008228: @ 0x02008228
 data_0200822C: @ 0x0200822C
 	.word 0x020B9A38
 
-	arm_func_start func_02008230
-func_02008230: @ 0x02008230
+	arm_func_start OS_IsRunOnEmulator
+OS_IsRunOnEmulator: @ 0x02008230
 	mov r0, #0
 	bx lr
 
@@ -2143,7 +2143,7 @@ OS_WaitVBlankIntr: @ 0x02009990
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	blx func_02000514
+	blx SVC_WaitByLoop
 	mov r0, #1
 	mov r1, r0
 	bl OS_WaitIrq
@@ -2181,7 +2181,7 @@ OS_ResetSystem: @ 0x020099B8
 	mov r0, #0x10
 	str r4, [r1]
 	bl OSi_SendToPxi
-	bl func_01FF84A4
+	bl OSi_DoResetSystem
 	pop {r4, lr}
 	bx lr
 	.global data_02009A30
@@ -2313,8 +2313,8 @@ data_02009BA4: @ 0x02009BA4
 data_02009BA8: @ 0x02009BA8
 	.word 0x027FFCF4
 
-	arm_func_start func_02009BAC
-func_02009BAC: @ 0x02009BAC
+	arm_func_start OsCountZeroBits
+OsCountZeroBits: @ 0x02009BAC
 	clz r0, r0
 	bx lr
 
@@ -2335,7 +2335,7 @@ OSi_UnlockVram: @ 0x02009BB4
 	mov r5, #0
 .L_02009BE8:
 	mov r0, sb
-	bl func_02009BAC
+	bl OsCountZeroBits
 	rsbs r2, r0, #0x1f
 	bmi .L_02009C20
 	lsl r1, r2, #1
@@ -2618,7 +2618,7 @@ MI_DmaFill32Async: @ 0x02009EEC
 	mov r2, r6
 	add r1, r1, #0x4000000
 	orr r3, r3, #0xc5000000
-	bl func_01FF8594
+	bl MIi_DmaSetParams_noInt
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, pc}
@@ -2634,7 +2634,7 @@ MI_DmaFill32Async: @ 0x02009EEC
 	add r1, r1, #0x4000000
 	orr r3, r3, #0x85000000
 	str r5, [ip, #0xe0]
-	bl func_01FF8594
+	bl MIi_DmaSetParams_noInt
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, pc}
@@ -2671,7 +2671,7 @@ MI_DmaCopy32Async: @ 0x02009FB0
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0xc4000000
-	bl func_01FF84E4
+	bl MIi_DmaSetParams
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0200A02C:
 	lsr r3, r5, #2
@@ -2679,7 +2679,7 @@ MI_DmaCopy32Async: @ 0x02009FB0
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0x84000000
-	bl func_01FF84E4
+	bl MIi_DmaSetParams
 	pop {r4, r5, r6, r7, r8, pc}
 
 	arm_func_start MI_WaitDma
@@ -2921,7 +2921,7 @@ MIi_FIFOCallback: @ 0x0200A2FC
 	ldr r2, data_0200A3A0
 	mov r1, r4
 	orr r3, r3, r5, lsr #2
-	bl func_01FF84E4
+	bl MIi_DmaSetParams
 	mov r0, #0x200000
 	bl OS_ResetRequestIrqMask
 	pop {r3, r4, r5, pc}
@@ -2931,7 +2931,7 @@ MIi_FIFOCallback: @ 0x0200A2FC
 	ldr r2, data_0200A3A0
 	mov r1, r4
 	orr r3, r3, r5, lsr #2
-	bl func_01FF84E4
+	bl MIi_DmaSetParams
 	mov r0, #0x200000
 	bl OS_ResetRequestIrqMask
 	pop {r3, r4, r5, pc}
@@ -3024,7 +3024,7 @@ MI_SendGXCommandAsyncFast: @ 0x0200A408
 	mov r3, #0x3c00000
 	rsb r3, r3, #0
 	orr r3, r3, r4, lsr #2
-	bl func_01FF84E4
+	bl MIi_DmaSetParams
 	pop {r4, r5, r6, pc}
 	.global data_0200A4B4
 data_0200A4B4: @ 0x0200A4B4
@@ -3325,8 +3325,8 @@ MI_CpuCopy8: @ 0x0200A704
 	strh r0, [r1]
 	bx lr
 
-	thumb_func_start func_0200A834
-func_0200A834: @ 0x0200A834
+	thumb_func_start MI_Zero36B
+MI_Zero36B: @ 0x0200A834
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
@@ -3416,7 +3416,7 @@ MIi_CardDmaCopy32: @ 0x0200A8E0
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_01FF84E4
+	bl MIi_DmaSetParams
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0200A950
 data_0200A950: @ 0x0200A950
@@ -4341,7 +4341,7 @@ data_0200B434: @ 0x0200B434
 	arm_func_start IsCommandAvailable
 IsCommandAvailable: @ 0x0200B438
 	push {r4, lr}
-	bl func_02008230
+	bl OS_IsRunOnEmulator
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r4, pc}
@@ -5953,8 +5953,8 @@ FSi_OpenFileDirectCommand: @ 0x0200C8E8
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_0200C910
-func_0200C910: @ 0x0200C910
+	arm_func_start FSi_CloseFileCommand
+FSi_CloseFileCommand: @ 0x0200C910
 	mov r0, #0
 	bx lr
 

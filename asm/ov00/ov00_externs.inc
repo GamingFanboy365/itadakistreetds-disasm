@@ -100,8 +100,8 @@
 	.type OS_GetIrqFunction, %function
 	.set OS_SetIrqFunction, 0x02006508
 	.type OS_SetIrqFunction, %function
-	.set func_020073CC, 0x020073CC
-	.type func_020073CC, %function
+	.set OS_IsThreadAvailable, 0x020073CC
+	.type OS_IsThreadAvailable, %function
 	.set OS_SetThreadDestructor, 0x020073DC
 	.type OS_SetThreadDestructor, %function
 	.set func_02007624, 0x02007624
@@ -162,8 +162,8 @@
 	.type sprintf, %function
 	.set strcat, 0x02024CD4
 	.type strcat, %function
-	.set Utf16_Snprintf, 0x02028B68
-	.type Utf16_Snprintf, %function
+	.set swprintf, 0x02028B68
+	.type swprintf, %function
 	.set wcslen, 0x02028C00
 	.type wcslen, %function
 	.set _fadd, 0x0202C618
@@ -178,8 +178,8 @@
 	.type _fsub, %function
 	.set _s32_div_f, 0x0202D734
 	.type _s32_div_f, %function
-	.set func_0202D940, 0x0202D940
-	.type func_0202D940, %function
+	.set _u32_div_f, 0x0202D940
+	.type _u32_div_f, %function
 	.set func_0202F928, 0x0202F928
 	.type func_0202F928, %function
 	.set Sprite_InitFromKnce, 0x02030110

@@ -905,14 +905,14 @@ aoss_arcfour_byte: @ 0x021CA7E4
 	ldr r0, [r5]
 	.inst.n 0x1C40 @ adds r0, r0, #1 (imm3 form)
 	ldr r1, [sp]
-	blx func_0202D940
+	blx _u32_div_f
 	lsls r0, r1, #0x18
 	lsrs r6, r0, #0x18
 	ldrb r7, [r4, r6]
 	ldr r0, [r5, #4]
 	adds r0, r7, r0
 	ldr r1, [sp]
-	blx func_0202D940
+	blx _u32_div_f
 	lsls r0, r1, #0x18
 	lsrs r1, r0, #0x18
 	ldrb r0, [r4, r1]
@@ -922,7 +922,7 @@ aoss_arcfour_byte: @ 0x021CA7E4
 	strb r0, [r4, r6]
 	adds r0, r7, r0
 	ldr r1, [r5, #0xc]
-	blx func_0202D940
+	blx _u32_div_f
 	ldrb r0, [r4, r1]
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -999,7 +999,7 @@ aoss_RC4init: @ 0x021CA85C
 	adds r0, r7, r0
 	ldr r1, [sp]
 	ldr r1, [r1, #0xc]
-	blx func_0202D940
+	blx _u32_div_f
 	ldrb r0, [r5, r1]
 	strb r7, [r5, r1]
 	strb r0, [r5, r4]
@@ -6835,7 +6835,7 @@ ATERMi_ApConfigGetResult: @ 0x021CD7C0
 	sub sp, #4
 	ldr r1, ov03_data_021CD7D4
 	movs r2, #0xe8
-	blx func_0202112C
+	blx memcpy
 	movs r0, #1
 	add sp, #4
 	pop {r3}
@@ -7051,7 +7051,7 @@ ATERMi_ApConfigStart: @ 0x021CD8D0
 	pop {r3}
 	bx r3
 .L_021CD94A:
-	blx func_020073CC
+	blx OS_IsThreadAvailable
 	cmp r0, #1
 	beq .L_021CD962
 	movs r0, #8
@@ -7257,7 +7257,7 @@ atermset_Calloc: @ 0x021CDA90
 	beq .L_021CDAAE
 	movs r1, #0
 	adds r2, r4, #0
-	blx func_02021198
+	blx memset
 .L_021CDAAE:
 	adds r0, r5, #0
 	add sp, #4
@@ -10499,7 +10499,7 @@ atermset_keywrap_decrypt: @ 0x021CF244
 	adds r5, #8
 	adds r1, r5, #0
 	subs r2, r4, #1
-	blx func_0202112C
+	blx memcpy
 	movs r0, #5
 	str r0, [sp, #0x10]
 	ldr r0, [sp, #0x14]
@@ -10748,7 +10748,7 @@ atermset_keywrap_encrypt: @ 0x021CF438
 	adds r0, #8
 	adds r1, r5, #0
 	adds r2, r4, #0
-	blx func_0202112C
+	blx memcpy
 	add r3, sp, #0x80
 	add r2, sp, #0x78
 	movs r1, #8
@@ -11995,7 +11995,7 @@ atermset_GetCommandElement: @ 0x021D00A0
 .L_021D00EC:
 	adds r0, r6, #0
 	ldr r2, [sp, #8]
-	blx func_0202112C
+	blx memcpy
 .L_021D00F4:
 	ldr r0, [sp, #8]
 	add sp, #0x10
@@ -12192,11 +12192,11 @@ atermset_SetElementData: @ 0x021D020C
 	adds r0, r5, #0
 	movs r1, #0
 	adds r2, r6, #0
-	blx func_02021198
+	blx memset
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	blx func_0202112C
+	blx memcpy
 	adds r0, r5, r6
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -12250,7 +12250,7 @@ atermset_SetFrameData: @ 0x021D0274
 .L_021D02C2:
 	adds r0, r6, #6
 	adds r2, r7, #0
-	blx func_0202112C
+	blx memcpy
 .L_021D02CA:
 	movs r0, #0
 	strb r0, [r6]
@@ -12683,7 +12683,7 @@ atermset_ScanAP: @ 0x021D04A4
 	ldr r1, [sp, #0x1c]
 	adds r1, #0xc
 	movs r2, #0x20
-	blx func_0202112C
+	blx memcpy
 	ldr r0, [sp, #0x1c]
 	ldrh r1, [r0, #0xa]
 	ldr r0, [sp, #0x24]
@@ -12789,7 +12789,7 @@ atermset_ScanAP: @ 0x021D04A4
 	ldr r0, [sp, #0x18]
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
-	blx func_0202112C
+	blx memcpy
 	movs r1, #2
 	ldr r0, ov03_data_021D0780
 	str r1, [r0]
@@ -12916,7 +12916,7 @@ atermset_CheckAccessPoint: @ 0x021D0790
 	add r0, sp, #0x30
 	adds r1, r5, #4
 	movs r2, #0x20
-	blx func_0202112C
+	blx memcpy
 	ldr r2, [r5]
 	ldr r1, [sp, #0x28]
 	add r0, sp, #0x30
@@ -13018,7 +13018,7 @@ atermset_CheckAccessPoint: @ 0x021D0790
 	adds r0, r7, #0
 	adds r1, r4, #4
 	movs r2, #0x20
-	blx func_0202112C
+	blx memcpy
 	ldr r1, [r4]
 	ldr r0, [sp, #0x14]
 	strb r0, [r7, r1]
@@ -13059,7 +13059,7 @@ atermset_CheckAccessPoint: @ 0x021D0790
 	adds r0, r4, #0
 	adds r1, r5, #4
 	movs r2, #0x20
-	blx func_0202112C
+	blx memcpy
 	ldr r1, [r5]
 	ldr r0, [sp, #0x2c]
 	strb r0, [r4, r1]

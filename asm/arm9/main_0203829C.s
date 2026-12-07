@@ -2236,7 +2236,7 @@ Backup_WaitAndUnlock: @ 0x02039D80
 	bl Backup_IsLocked
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_02012148
+	bl CARD_WaitBackupAsync
 	ldr r0, data_02039DCC
 	ldr r0, [r0]
 	lsl r0, r0, #0x10
@@ -2395,7 +2395,7 @@ Backup_Checksum: @ 0x02039F44
 	arm_func_start BlockOp_IsBusy
 BlockOp_IsBusy: @ 0x02039F6C
 	push {r3, lr}
-	bl func_02012154
+	bl CARD_TryWaitBackupAsync
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -2407,7 +2407,7 @@ Backup_WaitAsync: @ 0x02039F84
 	bx ip
 	.global data_02039F8C
 data_02039F8C: @ 0x02039F8C
-	.word func_02012148
+	.word CARD_WaitBackupAsync
 
 	arm_func_start BlockOp_Begin
 BlockOp_Begin: @ 0x02039F90

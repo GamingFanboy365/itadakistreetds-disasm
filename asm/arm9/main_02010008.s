@@ -2411,7 +2411,7 @@ CARDi_RequestStreamCommandCore: @ 0x02011D28
 	ldr r4, [sb, #0x34]
 	ldr sl, [sb, #0x30]
 	mov r5, #0x100
-	bl func_02000B60
+	bl OSi_ReferSymbol
 	cmp r7, #0xb
 	bne .L_02011D58
 	bl CARD_GetBackupSectorSize
@@ -2550,7 +2550,7 @@ CARDi_RequestStreamCommand: @ 0x02011F00
 	mov r8, r1
 	mov r7, r2
 	mov r6, r3
-	bl func_02000B60
+	bl OSi_ReferSymbol
 	bl OS_DisableInterrupts
 	ldr r1, [r4, #0x114]
 	mov r5, r0
@@ -2639,7 +2639,7 @@ CARD_IdentifyBackup: @ 0x02012010
 	mov r6, r0
 	ldr r0, data_0201213C
 	ldr r4, data_02012140
-	bl func_02000B60
+	bl OSi_ReferSymbol
 	cmp r6, #0
 	bne .L_02012030
 	bl OS_Terminate
@@ -2725,16 +2725,16 @@ data_02012140: @ 0x02012140
 data_02012144: @ 0x02012144
 	.word 0x020CE4B8
 
-	arm_func_start func_02012148
-func_02012148: @ 0x02012148
+	arm_func_start CARD_WaitBackupAsync
+CARD_WaitBackupAsync: @ 0x02012148
 	ldr ip, data_02012150
 	bx ip
 	.global data_02012150
 data_02012150: @ 0x02012150
 	.word CARDi_WaitAsync
 
-	arm_func_start func_02012154
-func_02012154: @ 0x02012154
+	arm_func_start CARD_TryWaitBackupAsync
+CARD_TryWaitBackupAsync: @ 0x02012154
 	ldr ip, data_0201215C
 	bx ip
 	.global data_0201215C
@@ -3216,7 +3216,7 @@ CARDi_ReadRom: @ 0x020126B0
 	ldr r0, [sp, #0x28]
 	cmp r0, #0
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
-	bl func_0201280C
+	bl CARD_WaitRomAsync
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02012764:
 	ldr r0, [sp, #0x28]
@@ -3268,7 +3268,7 @@ CARD_Init: @ 0x020127A8
 	str r2, [ip, #0x3c]
 	str r2, [r0]
 	bl CARDi_InitCommon
-	bl func_02012818
+	bl CARDi_GetRomAccessor
 	ldr r1, data_02012808
 	str r0, [r1, #0x20]
 	bl CARD_InitPulledOutCallback
@@ -3280,16 +3280,16 @@ data_02012804: @ 0x02012804
 data_02012808: @ 0x02012808
 	.word 0x020D0C20
 
-	arm_func_start func_0201280C
-func_0201280C: @ 0x0201280C
+	arm_func_start CARD_WaitRomAsync
+CARD_WaitRomAsync: @ 0x0201280C
 	ldr ip, data_02012814
 	bx ip
 	.global data_02012814
 data_02012814: @ 0x02012814
 	.word CARDi_WaitAsync
 
-	arm_func_start func_02012818
-func_02012818: @ 0x02012818
+	arm_func_start CARDi_GetRomAccessor
+CARDi_GetRomAccessor: @ 0x02012818
 	ldr r0, data_02012820
 	bx lr
 	.global data_02012820
@@ -3533,7 +3533,7 @@ CARD_TerminateForPulledOut: @ 0x02012AA4
 	beq .L_02012B00
 	mov r0, #1
 	mov r1, r0
-	bl func_02012B70
+	bl CARDi_SendtoPxi
 .L_02012B00:
 	bl OS_Terminate
 	pop {r3, r4, r5, pc}
@@ -3573,8 +3573,8 @@ CARDi_CheckPulledOutCore: @ 0x02012B10
 data_02012B6C: @ 0x02012B6C
 	.word 0x027FFC10
 
-	arm_func_start func_02012B70
-func_02012B70: @ 0x02012B70
+	arm_func_start CARDi_SendtoPxi
+CARDi_SendtoPxi: @ 0x02012B70
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -3588,7 +3588,7 @@ func_02012B70: @ 0x02012B70
 	mov r4, #0
 .L_02012B9C:
 	mov r0, r6
-	blx func_02000514
+	blx SVC_WaitByLoop
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
@@ -4322,8 +4322,8 @@ WM_GetConnectedAIDs: @ 0x020134F0
 data_0201351C: @ 0x0201351C
 	.word 0x020D0E80
 
-	arm_func_start func_02013520
-func_02013520: @ 0x02013520
+	arm_func_start WMi_GetMPReadyAIDs
+WMi_GetMPReadyAIDs: @ 0x02013520
 	push {r3, r4, r5, lr}
 	bl OS_DisableInterrupts
 	ldr r1, data_02013564
@@ -4873,8 +4873,8 @@ WM_GetNextTgid: @ 0x02013C10
 data_02013C80: @ 0x02013C80
 	.word 0x020B9C64
 
-	arm_func_start func_02013C84
-func_02013C84: @ 0x02013C84
+	arm_func_start WM_Enable
+WM_Enable: @ 0x02013C84
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -5946,7 +5946,7 @@ WM_StartDataSharing: @ 0x02014B24
 	bl WM_GetAID
 	movs r4, r0
 	bne .L_02014BA0
-	bl func_02013520
+	bl WMi_GetMPReadyAIDs
 	mov r8, r0
 .L_02014BA0:
 	mov r1, sl
@@ -6134,7 +6134,7 @@ WM_StepDataSharing: @ 0x02014DC0
 	bl WM_GetAID
 	movs r5, r0
 	bne .L_02014E34
-	bl func_02013520
+	bl WMi_GetMPReadyAIDs
 	mov r4, r0
 .L_02014E34:
 	add r0, sl, #0x800
@@ -6617,7 +6617,7 @@ WmDataSharingSendDataSet: @ 0x020154CC
 	ldrh r1, [sl, r1]
 	cmp r1, #0
 	bne .L_0201560C
-	bl func_02013520
+	bl WMi_GetMPReadyAIDs
 	add r1, sl, #0x800
 	ldrh r6, [r1, #8]
 	ldrh r1, [r1, #0x18]
@@ -6746,8 +6746,8 @@ WM_StartKeySharing: @ 0x020156A4
 	bl WM_StartDataSharing
 	pop {r3, pc}
 
-	arm_func_start func_020156C0
-func_020156C0: @ 0x020156C0
+	arm_func_start WM_EndKeySharing
+WM_EndKeySharing: @ 0x020156C0
 	ldr ip, data_020156C8
 	bx ip
 	.global data_020156C8
@@ -9661,14 +9661,14 @@ func_02017C6C: @ 0x02017C6C
 data_02017C78: @ 0x02017C78
 	.word 0x020B9C78
 
-	arm_func_start func_02017C7C
-func_02017C7C: @ 0x02017C7C
+	arm_func_start MBi_CommCallParentError
+MBi_CommCallParentError: @ 0x02017C7C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	strh r1, [sp]
 	add r2, sp, #0
 	mov r1, #0xd
-	bl func_02018EC0
+	bl MBi_CommChangeParentStateCallbackOnly
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -9691,8 +9691,8 @@ MBi_calc_nextsendblock: @ 0x02017CBC
 	mov r0, r1
 	bx lr
 
-	arm_func_start func_02017CCC
-func_02017CCC: @ 0x02017CCC
+	arm_func_start MBi_calc_sendblock
+MBi_calc_sendblock: @ 0x02017CCC
 	ldr r1, data_02017D44
 	mov r2, #1
 	lsl r2, r2, r0
@@ -9734,8 +9734,8 @@ data_02017D48: @ 0x02017D48
 data_02017D4C: @ 0x02017D4C
 	.word 0x000005D4
 
-	arm_func_start func_02017D50
-func_02017D50: @ 0x02017D50
+	arm_func_start MBi_CommParentSendData
+MBi_CommParentSendData: @ 0x02017D50
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	add r1, sp, #0
@@ -9817,37 +9817,37 @@ func_02017D50: @ 0x02017D50
 	cmp r1, #0
 	beq .L_02017E4C
 	mov r0, #5
-	bl func_020183EC
+	bl MBi_CommParentSendMsg
 	b .L_02017EAC
 .L_02017E4C:
 	ldrh r1, [sp]
 	cmp r1, #0
 	beq .L_02017E64
 	mov r0, #1
-	bl func_020183EC
+	bl MBi_CommParentSendMsg
 	b .L_02017EAC
 .L_02017E64:
 	ldrh r1, [sp, #8]
 	cmp r1, #0
 	beq .L_02017E7C
 	mov r0, #6
-	bl func_020183EC
+	bl MBi_CommParentSendMsg
 	b .L_02017EAC
 .L_02017E7C:
 	ldrh r1, [sp, #4]
 	cmp r1, #0
 	beq .L_02017E94
 	mov r0, #2
-	bl func_020183EC
+	bl MBi_CommParentSendMsg
 	b .L_02017EAC
 .L_02017E94:
 	ldrh r0, [sp, #2]
 	cmp r0, #0
 	beq .L_02017EA8
-	bl func_0201823C
+	bl MBi_CommParentSendDLFileInfo
 	b .L_02017EAC
 .L_02017EA8:
-	bl func_02017EDC
+	bl MBi_CommParentSendBlock
 .L_02017EAC:
 	cmp r0, #0x15
 	addne sp, sp, #0xc
@@ -9855,7 +9855,7 @@ func_02017D50: @ 0x02017D50
 	bxne lr
 	ldr r1, data_02017ED8
 	mov r0, #0
-	bl func_020183EC
+	bl MBi_CommParentSendMsg
 	add sp, sp, #0xc
 	pop {r4, r5, lr}
 	bx lr
@@ -9866,8 +9866,8 @@ data_02017ED4: @ 0x02017ED4
 data_02017ED8: @ 0x02017ED8
 	.word 0x0000FFFF
 
-	arm_func_start func_02017EDC
-func_02017EDC: @ 0x02017EDC
+	arm_func_start MBi_CommParentSendBlock
+MBi_CommParentSendBlock: @ 0x02017EDC
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x1c
 	ldr r5, data_02018188
@@ -9913,7 +9913,7 @@ func_02017EDC: @ 0x02017EDC
 	moveq r0, #0x15
 	popeq {r4, r5, r6, r7, lr}
 	bxeq lr
-	bl func_02017CCC
+	bl MBi_calc_sendblock
 	ldr r0, data_02018188
 	ldr r1, data_0201818C
 	ldr r6, [r0]
@@ -9930,7 +9930,7 @@ func_02017EDC: @ 0x02017EDC
 	add r0, sp, #8
 	add r1, r4, r5
 	add r3, r3, r5
-	bl func_020193D8
+	bl MBi_get_blockinfo
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	moveq r0, #0x15
@@ -9950,7 +9950,7 @@ func_02017EDC: @ 0x02017EDC
 	add r2, r2, #0x1d00
 	ldrh r2, [r2, #0x48]
 	strh r2, [sp, #4]
-	bl func_0201FB1C
+	bl MBi_MakeParentSendBuffer
 	ldr r1, data_02018188
 	ldr r4, data_0201818C
 	ldr r5, [r1]
@@ -9972,7 +9972,7 @@ func_02017EDC: @ 0x02017EDC
 	mov r2, r0
 	mov r0, r6
 	mov r1, r7
-	bl func_0201D730
+	bl MBi_ReadFromCache
 	cmp r0, #0
 	bne .L_02018150
 	ldr r1, data_02018188
@@ -10027,7 +10027,7 @@ func_02017EDC: @ 0x02017EDC
 	mov r2, #0
 	mov r3, #4
 	str r6, [r5, #0x14]
-	bl func_0201D8B0
+	bl MBi_SetTask
 .L_02018140:
 	add sp, sp, #0x1c
 	mov r0, #0x15
@@ -10044,7 +10044,7 @@ func_02017EDC: @ 0x02017EDC
 	mla r1, r3, r1, r2
 	add r1, r1, #0x1d00
 	ldrh r1, [r1, #0x4c]
-	bl func_0201A068
+	bl MBi_BlockHeaderEnd
 	add sp, sp, #0x1c
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -10065,4 +10065,4 @@ data_02018198: @ 0x02018198
 	.word 0x00007CE0
 	.global data_0201819C
 data_0201819C: @ 0x0201819C
-	.word func_020181A0
+	.word MBi_ReloadCache

@@ -761,7 +761,7 @@ dwc_mov_wh_DWCi_MOV_WH_StateInEndChildKeyShare: @ 0x021EABA8
 	ldr r0, ov03_data_021EAC04
 	ldr r0, [r0]
 	add r0, r0, #0x1e00
-	bl func_020156C0
+	bl WM_EndKeySharing
 	cmp r0, #2
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -869,7 +869,7 @@ dwc_mov_wh_DWCi_MOV_WH_StateInEndParentKeyShare: @ 0x021EAD0C
 	ldr r0, ov03_data_021EAD44
 	ldr r0, [r0]
 	add r0, r0, #0x1e00
-	bl func_020156C0
+	bl WM_EndKeySharing
 	cmp r0, #2
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -2277,7 +2277,7 @@ DWCi_MOVFramework: @ 0x021EBCA4
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021EBE48:
-	bl func_0201BBE0
+	bl MB_End
 	ldr r0, ov03_data_021EC0B4
 	mov r3, #0
 	ldr r2, [r0]
@@ -2590,7 +2590,7 @@ DWCi_MOVFinalize: @ 0x021EC1E8
 	movlo r0, #0
 	ldmlo sp!, {pc}
 .L_021EC284:
-	bl func_0201BBE0
+	bl MB_End
 	ldr r0, ov03_data_021EC2FC
 	mov r3, #0x10
 	ldr r1, [r0]
@@ -5046,7 +5046,7 @@ DWCi_HEAPlEnd: @ 0x021EE17C
 	sub sp, sp, #4
 	ldr r0, ov03_data_021EE1A4
 	ldr r0, [r0]
-	bl func_0205C5F8
+	bl NNS_FndDestroyExpHeap
 	ldr r0, ov03_data_021EE1A4
 	mov r1, #0
 	str r1, [r0]

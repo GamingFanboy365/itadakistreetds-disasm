@@ -1203,7 +1203,7 @@ MisePanel_GetSquareLabels: @ 0x02203648
 	mov r1, #0x10
 	str r2, [r4, #8]
 	ldr r2, [r4, #4]
-	bl Utf16_Snprintf
+	bl swprintf
 	add r0, r5, #0x28
 	str r0, [r4, #4]
 	pop {r3, r4, r5, pc}
@@ -1223,7 +1223,7 @@ MisePanel_GetSquareLabels: @ 0x02203648
 	str r2, [r4, #8]
 	ldr r2, [r4, #4]
 	ldr r3, [r3, #0x18]
-	bl Utf16_Snprintf
+	bl swprintf
 	add r0, r5, #0x28
 	str r0, [r4, #4]
 	pop {r3, r4, r5, pc}
@@ -3825,7 +3825,7 @@ EtcKabukaPanel_UpdateTexts: @ 0x022059C8
 	add r0, sp, #0
 	mov r3, r4
 	mov r1, #0x11
-	bl Utf16_Snprintf
+	bl swprintf
 	add r1, sp, #0
 	add r0, sl, #0x50
 	mov r2, #1

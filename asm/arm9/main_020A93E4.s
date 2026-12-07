@@ -5,25 +5,25 @@
 	.section .main, "ax"
 
 
-	arm_func_start func_020A93E4
-func_020A93E4: @ 0x020A93E4
+	arm_func_start mustget_change_cipher_spec_and_finished
+mustget_change_cipher_spec_and_finished: @ 0x020A93E4
 	push {r4, lr}
 	mov r4, r0
-	bl func_020A9E18
+	bl parse_record
 	cmp r0, #7
 	movne r0, #1
 	popne {r4, lr}
 	bxne lr
 	mov r0, r4
-	bl func_020A9E18
+	bl parse_record
 	cmp r0, #6
 	movne r0, #1
 	moveq r0, #0
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020A941C
-func_020A941C: @ 0x020A941C
+	arm_func_start send_client_key_exchange
+send_client_key_exchange: @ 0x020A941C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov fp, r0
@@ -34,7 +34,7 @@ func_020A941C: @ 0x020A941C
 	strb r0, [sl, #1]
 	add r0, sl, #2
 	mov r1, #0x2e
-	bl func_020A9CD0
+	bl set_random
 	ldr r4, [sl, #0x594]
 	ldr r0, data_020A96C4
 	lsl r1, r4, #1
@@ -55,7 +55,7 @@ func_020A941C: @ 0x020A941C
 	add r0, r5, #2
 	sub r1, r4, #0x33
 	strb r2, [r5, #1]
-	bl func_020A9CD0
+	bl set_random
 	add r1, r5, r4
 	mov r0, sl
 	sub r3, r4, #0x31
@@ -100,7 +100,7 @@ func_020A941C: @ 0x020A941C
 	add r1, sl, r1
 	mov r3, r6
 	bl CPSi_big_from_char
-	bl func_020ABFDC
+	bl enter_computebound
 	mov r3, r6
 	mov r6, r0
 	ldr r1, [sp, #4]
@@ -109,7 +109,7 @@ func_020A941C: @ 0x020A941C
 	str r7, [sp]
 	bl CPSi_big_power
 	mov r0, r6
-	bl func_020ABFA4
+	bl exit_computebound
 	ldr r1, data_020A96C4
 	add r0, r4, #0x49
 	ldr r1, [r1]
@@ -183,7 +183,7 @@ func_020A941C: @ 0x020A941C
 	mov r0, sl
 	add r1, r6, #5
 	add r2, r4, #4
-	bl func_020AA234
+	bl update_digest
 	ldr r1, data_020A96C8
 	mov r0, r6
 	ldr r1, [r1]
@@ -212,8 +212,8 @@ data_020A96CC: @ 0x020A96CC
 data_020A96D0: @ 0x020A96D0
 	.word 0x00000494
 
-	arm_func_start func_020A96D4
-func_020A96D4: @ 0x020A96D4
+	arm_func_start send_client_hello
+send_client_hello: @ 0x020A96D4
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r1, data_020A9878
@@ -233,7 +233,7 @@ func_020A96D4: @ 0x020A96D4
 	add r5, r6, #9
 	mov r0, #0
 	strb r0, [r5, #1]
-	bl func_020AC04C
+	bl date2sec
 	lsr r1, r0, #0x18
 	strb r1, [r7, #0x34]
 	lsr r1, r0, #0x10
@@ -243,7 +243,7 @@ func_020A96D4: @ 0x020A96D4
 	strb r0, [r7, #0x37]
 	add r0, r7, #0x38
 	mov r1, #0x1c
-	bl func_020A9CD0
+	bl set_random
 	add r0, r7, #0x34
 	add r1, r5, #2
 	mov r2, #0x20
@@ -251,7 +251,7 @@ func_020A96D4: @ 0x020A96D4
 	ldrh r2, [r8, #0x18]
 	ldr r1, [r8, #0x1c]
 	mov r0, r7
-	bl func_020AC1F8
+	bl find_session_from_IP
 	ldrb r0, [r7, #0x30]
 	cmp r0, #0
 	moveq r0, #0
@@ -313,7 +313,7 @@ func_020A96D4: @ 0x020A96D4
 	mov r0, r7
 	mov r2, r4
 	add r1, r6, #5
-	bl func_020AA234
+	bl update_digest
 	ldr r1, data_020A9880
 	mov r0, r6
 	ldr r1, [r1]
@@ -331,8 +331,8 @@ data_020A987C: @ 0x020A987C
 data_020A9880: @ 0x020A9880
 	.word 0x021C85DC
 
-	arm_func_start func_020A9884
-func_020A9884: @ 0x020A9884
+	arm_func_start send_change_cipher_spec_and_finished
+send_change_cipher_spec_and_finished: @ 0x020A9884
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	ldr r1, data_020A99DC
@@ -382,7 +382,7 @@ func_020A9884: @ 0x020A9884
 	mov r0, r5
 	add r1, r4, #0xf
 	mov r2, #0
-	bl func_020AA924
+	bl finished_md5
 	add r0, r5, #0x3fc
 	add r1, r5, #0x3a4
 	mov r2, #0x58
@@ -394,7 +394,7 @@ func_020A9884: @ 0x020A9884
 	mov r0, r5
 	add r1, r4, #0x1f
 	mov r2, #0
-	bl func_020AA83C
+	bl finished_sha1
 	add r0, r5, #0x348
 	add r1, r5, #0x2ec
 	mov r2, #0x5c
@@ -402,10 +402,10 @@ func_020A9884: @ 0x020A9884
 	mov r0, r5
 	add r1, r4, #0xb
 	mov r2, #0x28
-	bl func_020AA234
+	bl update_digest
 	mov r0, r5
 	add r1, r4, #6
-	bl func_020AA2E4
+	bl make_ciphertext
 	mov r2, #0
 	add r1, r0, #6
 	mov r0, r4
@@ -426,8 +426,8 @@ data_020A99DC: @ 0x020A99DC
 data_020A99E0: @ 0x020A99E0
 	.word 0x021C85DC
 
-	arm_func_start func_020A99E4
-func_020A99E4: @ 0x020A99E4
+	arm_func_start send_server_hello
+send_server_hello: @ 0x020A99E4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov sb, r0
@@ -436,7 +436,7 @@ func_020A99E4: @ 0x020A99E4
 	cmp r4, #0
 	ldrne r8, [r4]
 	moveq r8, #0
-	bl func_020AC04C
+	bl date2sec
 	lsr r1, r0, #0x18
 	strb r1, [r7, #0x54]
 	lsr r1, r0, #0x10
@@ -446,7 +446,7 @@ func_020A99E4: @ 0x020A99E4
 	strb r0, [r7, #0x57]
 	add r0, r7, #0x58
 	mov r1, #0x1c
-	bl func_020A9CD0
+	bl set_random
 	ldr r1, data_020A9C50
 	add r0, r8, #0x9d
 	ldr r1, [r1]
@@ -488,7 +488,7 @@ func_020A99E4: @ 0x020A99E4
 .L_020A9AC8:
 	add r0, r5, #0x27
 	mov r1, #0x1c
-	bl func_020A9CD0
+	bl set_random
 	ldr r0, data_020A9C54
 	add r2, r5, #0x46
 	ldr r3, [r0]
@@ -572,7 +572,7 @@ func_020A99E4: @ 0x020A99E4
 	mov r2, r4
 	add r1, r6, #5
 	strb r4, [r6, #4]
-	bl func_020AA234
+	bl update_digest
 	mov r2, #0
 	mov r0, r6
 	mov r3, r2
@@ -597,8 +597,8 @@ data_020A9C54: @ 0x020A9C54
 data_020A9C58: @ 0x020A9C58
 	.word 0x021C85DC
 
-	arm_func_start func_020A9C5C
-func_020A9C5C: @ 0x020A9C5C
+	arm_func_start CPS_SslAddRandomSeed
+CPS_SslAddRandomSeed: @ 0x020A9C5C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x60
 	mov r6, r0
@@ -633,8 +633,8 @@ data_020A9CC8: @ 0x020A9CC8
 data_020A9CCC: @ 0x020A9CCC
 	.word 0x021C9FC8
 
-	arm_func_start func_020A9CD0
-func_020A9CD0: @ 0x020A9CD0
+	arm_func_start set_random
+set_random: @ 0x020A9CD0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x7c
 	ldr r2, data_020A9E08
@@ -660,7 +660,7 @@ func_020A9CD0: @ 0x020A9CD0
 	str r4, [r2]
 	str r3, [r2, #4]
 	str r3, [sp, #4]
-	bl func_020A9C5C
+	bl CPS_SslAddRandomSeed
 .L_020A9D38:
 	cmp sb, #0
 	mov r7, #0
@@ -730,8 +730,8 @@ data_020A9E10: @ 0x020A9E10
 data_020A9E14: @ 0x020A9E14
 	.word 0x021C9FE3
 
-	arm_func_start func_020A9E18
-func_020A9E18: @ 0x020A9E18
+	arm_func_start parse_record
+parse_record: @ 0x020A9E18
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -776,7 +776,7 @@ func_020A9E18: @ 0x020A9E18
 	bxeq lr
 	ldr r1, [sp]
 	mov r2, r5
-	bl func_020AA264
+	bl tcp_read_raw_nbytes
 	cmp r0, #0
 	bne .L_020A9EEC
 	ldrb r0, [r6]
@@ -784,7 +784,7 @@ func_020A9E18: @ 0x020A9E18
 	bne .L_020A9EEC
 	mov r0, r4
 	add r1, r6, #1
-	bl func_020AB064
+	bl client_hello_v2
 	b .L_020A9EF4
 .L_020A9EEC:
 	mov r0, #9
@@ -793,7 +793,7 @@ func_020A9E18: @ 0x020A9E18
 	ldr r2, [sp]
 	mov r0, r4
 	mov r1, r6
-	bl func_020AA234
+	bl update_digest
 	ldr r1, data_020A9FD0
 	mov r0, r6
 	ldr r1, [r1]
@@ -827,7 +827,7 @@ func_020A9E18: @ 0x020A9E18
 	bxeq lr
 	ldr r1, [sp]
 	mov r2, r5
-	bl func_020AA264
+	bl tcp_read_raw_nbytes
 	cmp r0, #0
 	beq .L_020A9FB0
 	ldr r1, data_020A9FD0
@@ -842,7 +842,7 @@ func_020A9E18: @ 0x020A9E18
 .L_020A9FB0:
 	mov r0, r4
 	mov r1, r6
-	bl func_020A9FD8
+	bl parse_record_in_buf
 .L_020A9FBC:
 	ldrb r0, [r4, #0x455]
 	add sp, sp, #8
@@ -858,8 +858,8 @@ data_020A9FD0: @ 0x020A9FD0
 data_020A9FD4: @ 0x020A9FD4
 	.word 0x00004805
 
-	arm_func_start func_020A9FD8
-func_020A9FD8: @ 0x020A9FD8
+	arm_func_start parse_record_in_buf
+parse_record_in_buf: @ 0x020A9FD8
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldrb r0, [r8, #0x455]
@@ -892,7 +892,7 @@ func_020A9FD8: @ 0x020A9FD8
 .L_020AA044:
 	mov r0, r8
 	mov r1, r7
-	bl func_020AA4F8
+	bl make_plaintext
 	mov r5, r0
 .L_020AA054:
 	sub r0, r4, #0x14
@@ -972,22 +972,22 @@ func_020A9FD8: @ 0x020A9FD8
 	bne .L_020AA1BC
 	mov r0, r8
 	mov r1, r6
-	bl func_020AAFC0
+	bl client_hello
 	b .L_020AA1BC
 .L_020AA168:
 	mov r0, r8
 	mov r1, r6
-	bl func_020AAA0C
+	bl rcv_client_key_exchange
 	b .L_020AA1BC
 .L_020AA178:
 	mov r0, r8
 	mov r1, r6
-	bl func_020AB204
+	bl rcv_server_hello
 	b .L_020AA1BC
 .L_020AA188:
 	mov r0, r8
 	mov r1, r6
-	bl func_020AB2CC
+	bl rcv_certificate
 	b .L_020AA1BC
 .L_020AA198:
 	mov r0, #4
@@ -996,7 +996,7 @@ func_020A9FD8: @ 0x020A9FD8
 .L_020AA1A4:
 	mov r0, r8
 	mov r1, r6
-	bl func_020AA774
+	bl rcv_finished
 	b .L_020AA1BC
 .L_020AA1B4:
 	mov r0, #9
@@ -1005,7 +1005,7 @@ func_020A9FD8: @ 0x020A9FD8
 	mov r0, r8
 	sub r1, r6, #4
 	add r2, r4, #4
-	bl func_020AA234
+	bl update_digest
 	add r0, r4, #4
 	add r6, r6, r4
 	subs r5, r5, r0
@@ -1038,8 +1038,8 @@ func_020A9FD8: @ 0x020A9FD8
 data_020AA230: @ 0x020AA230
 	.word 0x021C85DC
 
-	arm_func_start func_020AA234
-func_020AA234: @ 0x020AA234
+	arm_func_start update_digest
+update_digest: @ 0x020AA234
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -1053,8 +1053,8 @@ func_020AA234: @ 0x020AA234
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020AA264
-func_020AA264: @ 0x020AA264
+	arm_func_start tcp_read_raw_nbytes
+tcp_read_raw_nbytes: @ 0x020AA264
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -1089,8 +1089,8 @@ func_020AA264: @ 0x020AA264
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020AA2E4
-func_020AA2E4: @ 0x020AA2E4
+	arm_func_start make_ciphertext
+make_ciphertext: @ 0x020AA2E4
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x30
 	mov r5, r1
@@ -1228,8 +1228,8 @@ func_020AA2E4: @ 0x020AA2E4
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_020AA4F8
-func_020AA4F8: @ 0x020AA4F8
+	arm_func_start make_plaintext
+make_plaintext: @ 0x020AA4F8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x44
 	mov r6, r1
@@ -1238,7 +1238,7 @@ func_020AA4F8: @ 0x020AA4F8
 	mov r7, r0
 	add r1, r6, #5
 	add r2, r2, r3, lsl #8
-	bl func_020AA734
+	bl decrypt
 	ldrh r1, [r7, #0x32]
 	mov r5, r0
 	cmp r1, #4
@@ -1377,8 +1377,8 @@ func_020AA4F8: @ 0x020AA4F8
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020AA734
-func_020AA734: @ 0x020AA734
+	arm_func_start decrypt
+decrypt: @ 0x020AA734
 	push {r4, lr}
 	add r0, r0, #0x1e0
 	mov r4, r2
@@ -1400,8 +1400,8 @@ add1_be8: @ 0x020AA750
 	bne .L_020AA754
 	bx lr
 
-	arm_func_start func_020AA774
-func_020AA774: @ 0x020AA774
+	arm_func_start rcv_finished
+rcv_finished: @ 0x020AA774
 	push {r4, r5, lr}
 	sub sp, sp, #0x14
 	mov r5, r0
@@ -1413,7 +1413,7 @@ func_020AA774: @ 0x020AA774
 	add r1, sp, #0
 	mov r0, r5
 	mov r2, #1
-	bl func_020AA924
+	bl finished_md5
 	add r0, r5, #0x3fc
 	add r1, r5, #0x3a4
 	mov r2, #0x58
@@ -1435,7 +1435,7 @@ func_020AA774: @ 0x020AA774
 	add r1, sp, #0
 	mov r0, r5
 	mov r2, #1
-	bl func_020AA83C
+	bl finished_sha1
 	add r0, r5, #0x348
 	add r1, r5, #0x2ec
 	mov r2, #0x5c
@@ -1453,8 +1453,8 @@ func_020AA774: @ 0x020AA774
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start func_020AA83C
-func_020AA83C: @ 0x020AA83C
+	arm_func_start finished_sha1
+finished_sha1: @ 0x020AA83C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x28
 	mov r6, r0
@@ -1520,8 +1520,8 @@ data_020AA91C: @ 0x020AA91C
 data_020AA920: @ 0x020AA920
 	.word 0x020C3690
 
-	arm_func_start func_020AA924
-func_020AA924: @ 0x020AA924
+	arm_func_start finished_md5
+finished_md5: @ 0x020AA924
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x30
 	mov r6, r0
@@ -1587,27 +1587,27 @@ data_020AAA04: @ 0x020AAA04
 data_020AAA08: @ 0x020AAA08
 	.word 0x020C3690
 
-	arm_func_start func_020AAA0C
-func_020AAA0C: @ 0x020AAA0C
+	arm_func_start rcv_client_key_exchange
+rcv_client_key_exchange: @ 0x020AAA0C
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x81c]
-	bl func_020AAD60
+	bl decrypt_premaster_secret
 	mov r0, r4
-	bl func_020AAC54
+	bl create_master_secret
 	mov r1, #0
 	mov r0, r4
 	mov r2, r1
-	bl func_020AC0F8
+	bl cache_session
 	mov r0, r4
-	bl func_020AAA4C
+	bl create_key_block
 	mov r0, #5
 	strb r0, [r4, #0x455]
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020AAA4C
-func_020AAA4C: @ 0x020AAA4C
+	arm_func_start create_key_block
+create_key_block: @ 0x020AAA4C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	mov sl, r0
@@ -1747,23 +1747,23 @@ func_020AAA4C: @ 0x020AAA4C
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 
-	arm_func_start func_020AAC54
-func_020AAC54: @ 0x020AAC54
+	arm_func_start create_master_secret
+create_master_secret: @ 0x020AAC54
 	push {r4, lr}
 	sub sp, sp, #0x30
 	mov r4, r0
 	ldr r1, data_020AACAC
 	add r0, sp, #0
 	mov r2, r4
-	bl func_020AACB8
+	bl create_ms_sub
 	ldr r1, data_020AACB0
 	add r0, sp, #0x10
 	mov r2, r4
-	bl func_020AACB8
+	bl create_ms_sub
 	ldr r1, data_020AACB4
 	add r0, sp, #0x20
 	mov r2, r4
-	bl func_020AACB8
+	bl create_ms_sub
 	add r0, sp, #0
 	mov r1, r4
 	mov r2, #0x30
@@ -1781,8 +1781,8 @@ data_020AACB0: @ 0x020AACB0
 data_020AACB4: @ 0x020AACB4
 	.word 0x020C36A0
 
-	arm_func_start func_020AACB8
-func_020AACB8: @ 0x020AACB8
+	arm_func_start create_ms_sub
+create_ms_sub: @ 0x020AACB8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	mov r5, r2
@@ -1826,8 +1826,8 @@ func_020AACB8: @ 0x020AACB8
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020AAD60
-func_020AAD60: @ 0x020AAD60
+	arm_func_start decrypt_premaster_secret
+decrypt_premaster_secret: @ 0x020AAD60
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	movs sl, r2
@@ -1877,7 +1877,7 @@ func_020AAD60: @ 0x020AAD60
 	mov r0, r5
 	mov r3, sb
 	bl CPSi_big_from_char
-	bl func_020ABFDC
+	bl enter_computebound
 	str r0, [sp, #0x14]
 	ldr r0, [sp, #0xc]
 	str r5, [sp]
@@ -1902,7 +1902,7 @@ func_020AAD60: @ 0x020AAD60
 	str r5, [sp]
 	bl CPSi_big_montpower
 	ldr r0, [sp, #0x14]
-	bl func_020ABFA4
+	bl exit_computebound
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x10]
 	mov r0, r8
@@ -1987,14 +1987,14 @@ data_020AAFB8: @ 0x020AAFB8
 data_020AAFBC: @ 0x020AAFBC
 	.word 0x021C85DC
 
-	arm_func_start func_020AAFC0
-func_020AAFC0: @ 0x020AAFC0
+	arm_func_start client_hello
+client_hello: @ 0x020AAFC0
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	mov r4, r0
 	ldrb r0, [r6]
 	ldrb r1, [r6, #1]
-	bl func_020AB13C
+	bl version_ok
 	cmp r0, #0
 	popeq {r4, r5, r6, lr}
 	bxeq lr
@@ -2013,7 +2013,7 @@ func_020AAFC0: @ 0x020AAFC0
 	mov r2, #0x20
 	bl MI_CpuCopy8
 	mov r0, r4
-	bl func_020AC2A0
+	bl find_session_from_id
 .L_020AB024:
 	add r0, r6, r5
 	ldrb r1, [r0, #1]
@@ -2023,7 +2023,7 @@ func_020AAFC0: @ 0x020AAFC0
 	add r1, r1, r3, lsl #8
 	add r1, r1, r1, lsr #31
 	asr r1, r1, #1
-	bl func_020AB14C
+	bl select_method
 	lsl r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	strh r0, [r4, #0x32]
@@ -2032,14 +2032,14 @@ func_020AAFC0: @ 0x020AAFC0
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020AB064
-func_020AB064: @ 0x020AB064
+	arm_func_start client_hello_v2
+client_hello_v2: @ 0x020AB064
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	mov r6, r0
 	ldrb r0, [r5]
 	ldrb r1, [r5, #1]
-	bl func_020AB13C
+	bl version_ok
 	cmp r0, #0
 	popeq {r4, r5, r6, lr}
 	bxeq lr
@@ -2051,7 +2051,7 @@ func_020AB064: @ 0x020AB064
 	smull r2, r1, r3, r4
 	add r1, r1, r4, lsr #31
 	mov r2, #3
-	bl func_020AB14C
+	bl select_method
 	lsl r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	popeq {r4, r5, r6, lr}
@@ -2093,15 +2093,15 @@ func_020AB064: @ 0x020AB064
 data_020AB138: @ 0x020AB138
 	.word 0x55555556
 
-	arm_func_start func_020AB13C
-func_020AB13C: @ 0x020AB13C
+	arm_func_start version_ok
+version_ok: @ 0x020AB13C
 	cmp r0, #3
 	moveq r0, #1
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_020AB14C
-func_020AB14C: @ 0x020AB14C
+	arm_func_start select_method
+select_method: @ 0x020AB14C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -2114,7 +2114,7 @@ func_020AB14C: @ 0x020AB14C
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
-	bl func_020AB1B0
+	bl has_method
 	cmp r0, #0
 	ldrne r0, data_020AB1AC
 	lslne r1, r5, #1
@@ -2131,8 +2131,8 @@ func_020AB14C: @ 0x020AB14C
 data_020AB1AC: @ 0x020AB1AC
 	.word 0x020C3634
 
-	arm_func_start func_020AB1B0
-func_020AB1B0: @ 0x020AB1B0
+	arm_func_start has_method
+has_method: @ 0x020AB1B0
 	push {r4, lr}
 	cmp r1, #0
 	mov r4, #0
@@ -2157,8 +2157,8 @@ func_020AB1B0: @ 0x020AB1B0
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020AB204
-func_020AB204: @ 0x020AB204
+	arm_func_start rcv_server_hello
+rcv_server_hello: @ 0x020AB204
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -2187,7 +2187,7 @@ func_020AB204: @ 0x020AB204
 	cmp r7, #0
 	beq .L_020AB274
 	mov r0, r6
-	bl func_020AC088
+	bl purge_session
 .L_020AB274:
 	cmp r4, #0
 	moveq r0, #0
@@ -2214,8 +2214,8 @@ func_020AB204: @ 0x020AB204
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020AB2CC
-func_020AB2CC: @ 0x020AB2CC
+	arm_func_start rcv_certificate
+rcv_certificate: @ 0x020AB2CC
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
@@ -2280,7 +2280,7 @@ func_020AB2CC: @ 0x020AB2CC
 	mov r2, r4
 	mov r3, r4
 	str r8, [sp]
-	bl func_020AB888
+	bl cert_item
 	cmp r0, #0
 	bne .L_020AB3EC
 	ldr r0, [sl, #0x594]
@@ -2298,7 +2298,7 @@ func_020AB2CC: @ 0x020AB2CC
 	bx lr
 .L_020AB404:
 	mov r0, sl
-	bl func_020AB5AC
+	bl auth_cert
 	mov r8, r0
 	cmp r6, #0
 	bne .L_020AB434
@@ -2306,7 +2306,7 @@ func_020AB2CC: @ 0x020AB2CC
 	cmp r0, #0
 	beq .L_020AB434
 	ldr r1, [sp, #4]
-	bl func_020AB508
+	bl compare_fqdn
 	cmp r0, #0
 	orrne r8, r8, #0x4000
 .L_020AB434:
@@ -2325,7 +2325,7 @@ func_020AB2CC: @ 0x020AB2CC
 	add r1, sp, #0x10
 	mov r3, r2
 	str fp, [sp]
-	bl func_020AB888
+	bl cert_item
 	cmp r0, #0
 	movne r0, #9
 	addne sp, sp, #0x24
@@ -2335,7 +2335,7 @@ func_020AB2CC: @ 0x020AB2CC
 	bxne lr
 	mov r0, sl
 	add r1, sl, #0x480
-	bl func_020AB6AC
+	bl validate_signature
 	bic r1, r8, #0xff
 	orr r8, r1, r0
 .L_020AB4A4:
@@ -2367,8 +2367,8 @@ func_020AB2CC: @ 0x020AB2CC
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_020AB508
-func_020AB508: @ 0x020AB508
+	arm_func_start compare_fqdn
+compare_fqdn: @ 0x020AB508
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -2389,10 +2389,10 @@ func_020AB508: @ 0x020AB508
 	bxne lr
 	sub r6, r6, #1
 	mov r0, r6
-	bl func_020AB584
+	bl chars_till_end
 	mov r4, r0
 	mov r0, r5
-	bl func_020AB584
+	bl chars_till_end
 	cmp r0, r4
 	movgt r0, #1
 	popgt {r4, r5, r6, lr}
@@ -2403,8 +2403,8 @@ func_020AB508: @ 0x020AB508
 	.word 0xE8BD4070
 	.word 0xE12FFF1E
 
-	arm_func_start func_020AB584
-func_020AB584: @ 0x020AB584
+	arm_func_start chars_till_end
+chars_till_end: @ 0x020AB584
 	mov r2, r0
 	b .L_020AB590
 .L_020AB58C:
@@ -2419,8 +2419,8 @@ func_020AB584: @ 0x020AB584
 	sub r0, r0, r2
 	bx lr
 
-	arm_func_start func_020AB5AC
-func_020AB5AC: @ 0x020AB5AC
+	arm_func_start auth_cert
+auth_cert: @ 0x020AB5AC
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	ldrb r0, [r5, #0x5af]
@@ -2478,13 +2478,13 @@ func_020AB5AC: @ 0x020AB5AC
 .L_020AB678:
 	mov r0, r5
 	add r1, r5, #0x5b0
-	bl func_020ABF18
+	bl get_rootCA
 	movs r1, r0
 	orreq r0, r4, #1
 	popeq {r4, r5, r6, lr}
 	bxeq lr
 	mov r0, r5
-	bl func_020AB6AC
+	bl validate_signature
 	orr r0, r4, r0
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -2492,8 +2492,8 @@ func_020AB5AC: @ 0x020AB5AC
 data_020AB6A8: @ 0x020AB6A8
 	.word 0x00000468
 
-	arm_func_start func_020AB6AC
-func_020AB6AC: @ 0x020AB6AC
+	arm_func_start validate_signature
+validate_signature: @ 0x020AB6AC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	mov r8, r0
@@ -2552,7 +2552,7 @@ func_020AB6AC: @ 0x020AB6AC
 	ldr r2, [r7, #4]
 	mov r3, r4
 	bl CPSi_big_from_char
-	bl func_020ABFDC
+	bl enter_computebound
 	str sb, [sp]
 	mov r2, sl
 	mov sb, r0
@@ -2561,7 +2561,7 @@ func_020AB6AC: @ 0x020AB6AC
 	mov r3, r4
 	bl CPSi_big_power
 	mov r0, sb
-	bl func_020ABFA4
+	bl exit_computebound
 	mov r0, r5
 	mov r1, r6
 	ldr r2, [r7, #4]
@@ -2628,8 +2628,8 @@ data_020AB880: @ 0x020AB880
 data_020AB884: @ 0x020AB884
 	.word 0x021C85DC
 
-	arm_func_start func_020AB888
-func_020AB888: @ 0x020AB888
+	arm_func_start cert_item
+cert_item: @ 0x020AB888
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	str r1, [sp, #4]
@@ -2643,7 +2643,7 @@ func_020AB888: @ 0x020AB888
 	mov r4, r3
 	ldr r8, [sp, #0x30]
 	ldrb r6, [r1]
-	bl func_020ABEC8
+	bl cert_item_len
 	movs r7, r0
 	bmi .L_020AB8D0
 	cmp r7, #0x7d0
@@ -2801,7 +2801,7 @@ func_020AB888: @ 0x020AB888
 	mov r2, r5
 	mov r3, #0
 	str r8, [sp]
-	bl func_020AB888
+	bl cert_item
 	cmp r0, #0
 	addne sp, sp, #0xc
 	movne r0, #1
@@ -2876,7 +2876,7 @@ func_020AB888: @ 0x020AB888
 	ldr r1, [sp, #8]
 	mov r2, r7
 	add r0, sb, #0x6b0
-	bl func_020ABE44
+	bl make_dn
 	ldrb r0, [sb, #0x5ae]
 	cmp r0, #5
 	bne .L_020ABBCC
@@ -2894,7 +2894,7 @@ func_020AB888: @ 0x020AB888
 	ldr r1, [sp, #8]
 	mov r2, r7
 	add r0, sb, #0x5b0
-	bl func_020ABE44
+	bl make_dn
 .L_020ABBCC:
 	mov r0, #0
 	strb r0, [sb, #0x5ae]
@@ -2906,7 +2906,7 @@ func_020AB888: @ 0x020AB888
 	cmp r8, #2
 	beq .L_020ABC20
 	ldr r0, [sp, #8]
-	bl func_020ABDB4
+	bl parse_time
 	cmp r4, #0
 	bne .L_020ABC10
 	ldr r1, [sb, #0x80c]
@@ -2948,7 +2948,7 @@ func_020AB888: @ 0x020AB888
 	mov r2, r6
 	mov r3, sl
 	str r8, [sp]
-	bl func_020AB888
+	bl cert_item
 	cmp r0, #0
 	add sl, sl, #1
 	addne sp, sp, #0xc
@@ -2980,7 +2980,7 @@ func_020AB888: @ 0x020AB888
 	mov r2, r7
 	mov r3, r5
 	str r8, [sp]
-	bl func_020AB888
+	bl cert_item
 	cmp r0, #0
 	addne sp, sp, #0xc
 	movne r0, #1
@@ -3006,7 +3006,7 @@ func_020AB888: @ 0x020AB888
 	mov r2, r7
 	mov r3, r5
 	str r8, [sp]
-	bl func_020AB888
+	bl cert_item
 	cmp r0, #0
 	addne sp, sp, #0xc
 	movne r0, #1
@@ -3038,8 +3038,8 @@ data_020ABDAC: @ 0x020ABDAC
 data_020ABDB0: @ 0x020ABDB0
 	.word 0x020C3670
 
-	arm_func_start func_020ABDB4
-func_020ABDB4: @ 0x020ABDB4
+	arm_func_start parse_time
+parse_time: @ 0x020ABDB4
 	push {r4, lr}
 	ldrb ip, [r0, #1]
 	ldrb r3, [r0]
@@ -3081,8 +3081,8 @@ func_020ABDB4: @ 0x020ABDB4
 data_020ABE40: @ 0x020ABE40
 	.word 0x0000076C
 
-	arm_func_start func_020ABE44
-func_020ABE44: @ 0x020ABE44
+	arm_func_start make_dn
+make_dn: @ 0x020ABE44
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldrsb r3, [r0]
@@ -3121,8 +3121,8 @@ func_020ABE44: @ 0x020ABE44
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start func_020ABEC8
-func_020ABEC8: @ 0x020ABEC8
+	arm_func_start cert_item_len
+cert_item_len: @ 0x020ABEC8
 	ldr r1, [r0]
 	ldrb r3, [r1]
 	add ip, r1, #1
@@ -3146,8 +3146,8 @@ func_020ABEC8: @ 0x020ABEC8
 	mov r0, r3
 	bx lr
 
-	arm_func_start func_020ABF18
-func_020ABF18: @ 0x020ABF18
+	arm_func_start get_rootCA
+get_rootCA: @ 0x020ABF18
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr r4, [r0, #0x818]
@@ -3175,8 +3175,8 @@ func_020ABF18: @ 0x020ABF18
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020ABF78
-func_020ABF78: @ 0x020ABF78
+	arm_func_start CPS_SetRootCa
+CPS_SetRootCa: @ 0x020ABF78
 	ldr r2, data_020ABFA0
 	ldr r2, [r2, #4]
 	ldr r2, [r2, #0xa4]
@@ -3191,8 +3191,8 @@ func_020ABF78: @ 0x020ABF78
 data_020ABFA0: @ 0x020ABFA0
 	.word 0x020CE4B8
 
-	arm_func_start func_020ABFA4
-func_020ABFA4: @ 0x020ABFA4
+	arm_func_start exit_computebound
+exit_computebound: @ 0x020ABFA4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, r0
@@ -3210,8 +3210,8 @@ func_020ABFA4: @ 0x020ABFA4
 data_020ABFD8: @ 0x020ABFD8
 	.word 0x020CE4B8
 
-	arm_func_start func_020ABFDC
-func_020ABFDC: @ 0x020ABFDC
+	arm_func_start enter_computebound
+enter_computebound: @ 0x020ABFDC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, data_020AC034
@@ -3241,8 +3241,8 @@ data_020AC034: @ 0x020AC034
 data_020AC038: @ 0x020AC038
 	.word 0x020CE4B8
 
-	arm_func_start func_020AC03C
-func_020AC03C: @ 0x020AC03C
+	arm_func_start CPS_SetSslHandshakePriority
+CPS_SetSslHandshakePriority: @ 0x020AC03C
 	ldr r1, data_020AC048
 	str r0, [r1]
 	bx lr
@@ -3250,8 +3250,8 @@ func_020AC03C: @ 0x020AC03C
 data_020AC048: @ 0x020AC048
 	.word 0x020C363C
 
-	arm_func_start func_020AC04C
-func_020AC04C: @ 0x020AC04C
+	arm_func_start date2sec
+date2sec: @ 0x020AC04C
 	stmdb sp!, {lr}
 	sub sp, sp, #0x1c
 	add r0, sp, #0
@@ -3270,8 +3270,8 @@ func_020AC04C: @ 0x020AC04C
 data_020AC084: @ 0x020AC084
 	.word 0x386D4380
 
-	arm_func_start func_020AC088
-func_020AC088: @ 0x020AC088
+	arm_func_start purge_session
+purge_session: @ 0x020AC088
 	push {r4, r5, r6, r7, r8, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -3306,8 +3306,8 @@ func_020AC088: @ 0x020AC088
 data_020AC0F4: @ 0x020AC0F4
 	.word 0x021C9FE4
 
-	arm_func_start func_020AC0F8
-func_020AC0F8: @ 0x020AC0F8
+	arm_func_start cache_session
+cache_session: @ 0x020AC0F8
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov sb, r0
@@ -3379,8 +3379,8 @@ func_020AC0F8: @ 0x020AC0F8
 data_020AC1F4: @ 0x020AC1F4
 	.word 0x021C9FE4
 
-	arm_func_start func_020AC1F8
-func_020AC1F8: @ 0x020AC1F8
+	arm_func_start find_session_from_IP
+find_session_from_IP: @ 0x020AC1F8
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -3429,8 +3429,8 @@ func_020AC1F8: @ 0x020AC1F8
 data_020AC29C: @ 0x020AC29C
 	.word 0x021C9FE4
 
-	arm_func_start func_020AC2A0
-func_020AC2A0: @ 0x020AC2A0
+	arm_func_start find_session_from_id
+find_session_from_id: @ 0x020AC2A0
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -3488,7 +3488,7 @@ CPSi_md5_result: @ 0x020AC348
 	mov r0, r4
 	add r1, r5, #0x10
 	mov r2, #8
-	bl func_020AC934
+	bl md5_char_from_long
 	ldr r0, [r5, #0x10]
 	ldr r1, data_020AC3B8
 	lsr r0, r0, #3
@@ -3505,7 +3505,7 @@ CPSi_md5_result: @ 0x020AC348
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x10
-	bl func_020AC934
+	bl md5_char_from_long
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -3609,7 +3609,7 @@ CPSi_md5_block: @ 0x020AC4C8
 	ldr r6, [r3, #4]
 	ldr r5, [r3, #8]
 	ldr r4, [r3, #0xc]
-	bl func_020AC91C
+	bl md5_long_from_char
 	ldr r2, data_020AC914
 	mov r3, #0
 	ldr r1, data_020AC918
@@ -3885,8 +3885,8 @@ data_020AC914: @ 0x020AC914
 data_020AC918: @ 0x020AC918
 	.word 0x020C3724
 
-	arm_func_start func_020AC91C
-func_020AC91C: @ 0x020AC91C
+	arm_func_start md5_long_from_char
+md5_long_from_char: @ 0x020AC91C
 	ldr ip, data_020AC930
 	mov r3, r0
 	mov r0, r1
@@ -3896,8 +3896,8 @@ func_020AC91C: @ 0x020AC91C
 data_020AC930: @ 0x020AC930
 	.word MI_CpuCopy8
 
-	arm_func_start func_020AC934
-func_020AC934: @ 0x020AC934
+	arm_func_start md5_char_from_long
+md5_char_from_long: @ 0x020AC934
 	ldr ip, data_020AC948
 	mov r3, r0
 	mov r0, r1
@@ -5776,24 +5776,24 @@ count_digits: @ 0x020AE310
 	mov r0, r1
 	bx lr
 
-	arm_func_start func_020AE33C
-func_020AE33C: @ 0x020AE33C
+	arm_func_start MD5Final
+MD5Final: @ 0x020AE33C
 	ldr ip, data_020AE344
 	bx ip
 	.global data_020AE344
 data_020AE344: @ 0x020AE344
 	.word DGT_Hash1GetDigest_R
 
-	arm_func_start func_020AE348
-func_020AE348: @ 0x020AE348
+	arm_func_start MD5Update
+MD5Update: @ 0x020AE348
 	ldr ip, data_020AE350
 	bx ip
 	.global data_020AE350
 data_020AE350: @ 0x020AE350
 	.word DGT_Hash1SetSource
 
-	arm_func_start func_020AE354
-func_020AE354: @ 0x020AE354
+	arm_func_start MD5Init
+MD5Init: @ 0x020AE354
 	ldr ip, data_020AE35C
 	bx ip
 	.global data_020AE35C
@@ -12095,7 +12095,7 @@ data_020AF36C: @ 0x020AF36C
 	.word FSi_GetPathCommand
 	.word FSi_OpenFileFastCommand
 	.word FSi_OpenFileDirectCommand
-	.word func_0200C910
+	.word FSi_CloseFileCommand
 	.word 0xDEC00621
 	.word 0x3FCE98BA
 	.word 0x9DE392A6
@@ -17996,7 +17996,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word __read_console
 	.word __write_console
-	.word func_0202E140
+	.word __close_console
 	.word 0x00000000
 	.word 0x00000001
 	.word 0x00000128
@@ -18015,7 +18015,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word __read_console
 	.word __write_console
-	.word func_0202E140
+	.word __close_console
 	.word 0x00000000
 	.word 0x00000002
 	.word 0x00000108
@@ -18034,7 +18034,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word __read_console
 	.word __write_console
-	.word func_0202E140
+	.word __close_console
 	.word 0x00000000
 	.word 0x65737341
 	.word 0x6F697472
@@ -23777,16 +23777,16 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word NNSi_G3dAnmCalcNsBca
 	.word NNSi_G3dAnmCalcNsBta
 	.word NNSi_G3dAnmCalcNsBtp
-	.word func_020645D4
-	.word func_0205F9CC
+	.word NNSi_G3dAnmCalcNsBma
+	.word NNSi_G3dAnmBlendVis
 	.word NNSi_G3dAnmBlendJnt
 	.word NNSi_G3dAnmBlendMat
 	.word 0x4D41004D
-	.word func_0206453C
+	.word NNSi_G3dAnmObjInitNsBma
 	.word 0x5450004D
-	.word func_02064A6C
+	.word NNSi_G3dAnmObjInitNsBtp
 	.word 0x5441004D
-	.word func_02064990
+	.word NNSi_G3dAnmObjInitNsBta
 	.word 0x56410056
 	.word NNSi_G3dAnmObjInitNsBva
 	.word 0x4341004A

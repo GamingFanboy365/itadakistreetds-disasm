@@ -5525,7 +5525,7 @@ sceneSetError_drawMessage: @ 0x021DE3EC
 	rsb r3, r1, #0
 	add r0, sp, #0x14
 	mov r1, #8
-	bl Utf16_Snprintf
+	bl swprintf
 	bl DWCi_Language
 	lsl r1, r0, #2
 	ldr r0, ov03_data_021DE7B8
@@ -6954,7 +6954,7 @@ sceneSetList_drawAddress: @ 0x021DF790
 	ldrb r3, [ip, #3]
 	str r3, [sp, #8]
 	ldrb r3, [ip]
-	bl Utf16_Snprintf
+	bl swprintf
 	mov r2, #7
 	mov r0, #0x1d
 	mul r1, r4, r0
@@ -7410,7 +7410,7 @@ sceneSetList_drawColumnChar: @ 0x021DFC80
 	add r0, sp, #0
 	mov r2, r4
 	mov r1, #0x2a
-	bl func_02021198
+	bl memset
 	add r0, sp, #0
 	mov r1, r5
 	bl sceneSetList_drawString

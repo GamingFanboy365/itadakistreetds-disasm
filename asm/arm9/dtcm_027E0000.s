@@ -4,27 +4,27 @@
 
 	.section .dtcm, "ax"
 
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
 	.word OSi_IrqTimer0
 	.word OSi_IrqTimer1
 	.word OSi_IrqTimer2
 	.word OSi_IrqTimer3
-	.word func_020062C4
+	.word OS_IrqDummy
 	.word OSi_IrqDma0
 	.word OSi_IrqDma1
 	.word OSi_IrqDma2
 	.word OSi_IrqDma3
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
-	.word func_020062C4
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
 	.word 0x00000000
 	.word 0x00000000

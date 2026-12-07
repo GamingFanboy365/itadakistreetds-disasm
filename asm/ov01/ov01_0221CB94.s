@@ -1840,7 +1840,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	ldr r0, [r2, #4]
 	add r0, r0, #0x48
 	mla r0, r4, r1, r0
-	bl func_0208DFF0
+	bl DWC_DeleteBuddyFriendData
 	bl FriendCode_BuildFriendList
 	ldr r0, ov01_data_0221F02C
 	ldr r1, ov01_data_0221F040

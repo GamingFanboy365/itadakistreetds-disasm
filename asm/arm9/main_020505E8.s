@@ -1698,7 +1698,7 @@ MsgCC49_Insert12DigitNumber: @ 0x0205185C
 	mov r1, #0x28
 	ldm r4, {r3, r4}
 	str r4, [sp]
-	bl Utf16_Snprintf
+	bl swprintf
 	mov r6, #0
 	mov r7, r6
 	mov sb, r6
@@ -1713,7 +1713,7 @@ MsgCC49_Insert12DigitNumber: @ 0x0205185C
 	mov r0, sl
 	mov r2, r4
 	add r1, r5, r1, lsl #1
-	bl func_02028C3C
+	bl wcsncpy
 	add r8, r8, #1
 	cmp r8, #4
 	add sl, sl, #2
@@ -1723,7 +1723,7 @@ MsgCC49_Insert12DigitNumber: @ 0x0205185C
 	beq .L_02051910
 	ldr r1, data_02051940
 	add r0, fp, r6, lsl #1
-	bl func_02028C8C
+	bl wcscat
 .L_02051910:
 	add r7, r7, #1
 	cmp r7, #3
@@ -2204,7 +2204,7 @@ TextBox_PrintUtf16f: @ 0x02051E8C
 	ldr r2, [sp, #0x30]
 	mov r5, r0
 	mov r1, #0x100
-	bl Utf16_Vsnprintf
+	bl vswprintf
 	str r5, [sp, #0x30]
 	str r5, [sp]
 	mov r0, #0
@@ -4189,7 +4189,7 @@ TextSprite_SetValue: @ 0x02053774
 	ldreq r2, data_020539A4
 	mov r3, r4
 	mov r1, #0x10
-	bl Utf16_Snprintf
+	bl swprintf
 	add r0, sp, #0xc
 	mov r1, #1
 	mov r2, #0
@@ -8431,7 +8431,7 @@ func_02056FCC: @ 0x02056FCC
 	sub sp, sp, #8
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_02089C90
+	bl DWC_GetLastErrorEx
 	ldr r1, data_020570B8
 	movs r4, r0
 	ldr r5, [r1]
@@ -8445,7 +8445,7 @@ func_02056FCC: @ 0x02056FCC
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
 .L_02057010:
-	bl func_02089C68
+	bl DWC_ClearError
 	ldr r0, [sp]
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
@@ -8477,7 +8477,7 @@ func_02056FCC: @ 0x02056FCC
 	b .L_02057074
 .L_0205705C:
 	bl func_0208BD28
-	bl func_02089F74
+	bl DWC_CleanupInetAsync
 	mov r0, #0xa
 	bl func_02056FA0
 	mov r0, #0
@@ -9027,7 +9027,7 @@ func_0205768C: @ 0x0205768C
 	bl func_02058098
 	b .L_0205778C
 .L_02057744:
-	bl func_0208BA9C
+	bl DWC_ProcessFriendsMatch
 	b .L_0205778C
 .L_0205774C:
 	mov r0, r4
@@ -9113,7 +9113,7 @@ func_02057824: @ 0x02057824
 	bl func_0208A314
 	mov r0, #2
 	bl func_0208A2B0
-	bl func_0208A200
+	bl DWC_ConnectInetAsync
 	mov r0, #2
 	bl func_02056FA0
 	pop {r3, pc}
@@ -9193,7 +9193,7 @@ func_02057900: @ 0x02057900
 	add r0, r0, #0x2c
 	add r1, lr, #8
 	str ip, [sp, #0x10]
-	bl func_0208BE9C
+	bl DWC_InitFriendsMatch
 	mov r1, #0
 	ldr r0, data_02057984
 	ldr r2, data_02057988
@@ -9251,7 +9251,7 @@ func_020579A0: @ 0x020579A0
 	add r1, r1, r5, lsl #3
 	add r2, r2, r5, lsl #3
 	str ip, [sp]
-	bl func_0208E1C8
+	bl DWC_GetFriendStatusDataSC
 	add r1, r4, r5, lsl #3
 	strb r0, [r1, #0x1c8]
 	add r0, r4, #0x2c8
@@ -9351,7 +9351,7 @@ func_02057AC4: @ 0x02057AC4
 	add r0, sp, #0xc
 	mov r1, #0x10
 	str r2, [sp, #0xc]
-	bl func_0208E13C
+	bl DWC_SetOwnStatusData
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeq sp!, {pc}
@@ -9465,7 +9465,7 @@ func_02057C18: @ 0x02057C18
 	ldr r1, data_02057C98
 	ldr r3, data_02057C9C
 	str r2, [sp]
-	bl func_0208B648
+	bl DWC_ConnectToGameServerAsync
 	cmp r0, #0
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
@@ -9866,7 +9866,7 @@ func_02058150: @ 0x02058150
 	mov r0, #1
 	str r0, [r4, #0xe18]
 .L_02058170:
-	bl func_02089F74
+	bl DWC_CleanupInetAsync
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, #0xb
@@ -9953,11 +9953,11 @@ func_0205826C: @ 0x0205826C
 	sub sp, sp, #0x10
 	add r0, sp, #0
 	mov r4, r1
-	bl func_0208E090
+	bl DWC_GetOwnStatusData
 	add r0, sp, #0
 	mov r1, #0x10
 	str r4, [sp]
-	bl func_0208E13C
+	bl DWC_SetOwnStatusData
 	add sp, sp, #0x10
 	pop {r4, pc}
 
@@ -10199,7 +10199,7 @@ func_02058460: @ 0x02058460
 	bl DWC_GetAIDBitmap
 	ldr r1, [r4, #4]
 	mov r2, r7
-	bl func_02096AD0
+	bl DWC_SendReliableBitmap
 	mov r7, r0
 	bl DWC_GetAIDBitmap
 	cmp r7, r0
@@ -10211,7 +10211,7 @@ func_02058460: @ 0x02058460
 .L_020585D0:
 	ldr r1, [r4, #4]
 	mov r2, r7
-	bl func_02096C68
+	bl DWC_SendReliable
 	cmp r0, #0
 	bne .L_020585F4
 	mov r0, #0xe

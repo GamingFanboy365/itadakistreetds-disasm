@@ -2545,7 +2545,7 @@ sceneSetTest_taskAc: @ 0x021E40A8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02082274
+	bl DWC_AC_Process
 	movs r4, r0
 	addeq sp, sp, #4
 	popeq {r4, r5, pc}
@@ -2560,7 +2560,7 @@ sceneSetTest_taskAc: @ 0x021E40A8
 	bl DWCi_SNDlPlay
 	b .L_021E40FC
 .L_021E40EC:
-	bl func_020821DC
+	bl DWC_AC_GetStatus
 	bl DWCi_SetErrorCode
 	mov r0, #0x12
 	bl DWCi_SNDlPlay
@@ -2584,7 +2584,7 @@ sceneSetTest_endScene2: @ 0x021E4120
 	push {r4, lr}
 	bl DWCi_SETTINGlGetMemMap
 	mov r4, r0
-	bl func_02082148
+	bl DWC_AC_Destroy
 	cmp r0, #0
 	popeq {r4, pc}
 	bl func_02096DEC
@@ -2762,7 +2762,7 @@ sceneSetTest_initAc: @ 0x021E42FC
 	addne r0, r0, #1
 	strbne r0, [sp, #0xe]
 	add r0, sp, #4
-	bl func_02082354
+	bl DWC_AC_Create
 	cmp r0, #0
 	bne .L_021E4358
 	bl OS_Terminate
@@ -2772,7 +2772,7 @@ sceneSetTest_initAc: @ 0x021E42FC
 	bne .L_021E4370
 	ldrb r0, [r4, #0xf4]
 	mov r1, r4
-	bl func_02082114
+	bl DWCi_AC_InsertApInfo
 .L_021E4370:
 	mov r0, #0
 	ldr r1, ov03_data_021E4390
@@ -9622,7 +9622,7 @@ dwc_mov_mbp_ParentStateCallback: @ 0x021E9528
 	strh r1, [r3, #4]
 	bl DWCi_MOV_MBP_AcceptChild
 	mov r0, r5
-	bl func_020190A4
+	bl MB_CommGetChildUser
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	ldr r1, ov03_data_021E9854
@@ -9749,7 +9749,7 @@ dwc_mov_mbp_MBPi_CheckAllReboot: @ 0x021E9858
 	cmp r1, r0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl func_0201BBE0
+	bl MB_End
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021E9898
@@ -9762,7 +9762,7 @@ DWCi_MOV_MBP_Cancel: @ 0x021E989C
 	sub sp, sp, #4
 	mov r0, #6
 	bl dwc_mov_mbp_DWCi_MOV_MBP_ChangeState
-	bl func_0201BBE0
+	bl MB_End
 	add sp, sp, #4
 	ldm sp!, {pc}
 
@@ -9783,7 +9783,7 @@ DWCi_MOV_MBP_StartRebootAll: @ 0x021E98B8
 	beq .L_021E9980
 	mov r0, sb
 	mov r1, r5
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	orrne r0, r8, r7
 	lslne r0, r0, #0x10
@@ -9818,7 +9818,7 @@ DWCi_MOV_MBP_StartRebootAll: @ 0x021E98B8
 	strh r1, [r2, #0xc]
 	bl OS_RestoreInterrupts
 	mov r0, sb
-	bl func_0201BA34
+	bl MB_DisconnectChild
 .L_021E9980:
 	add r0, sb, #1
 	lsl r0, r0, #0x10
@@ -9858,7 +9858,7 @@ DWCi_MOV_MBP_IsBootableAll: @ 0x021E99C0
 	ands r0, r1, r0
 	beq .L_021E9A0C
 	mov r0, r6
-	bl func_02019048
+	bl MB_CommIsBootable
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -9924,7 +9924,7 @@ DWCi_MOV_MBP_StartDownloadAll: @ 0x021E9A2C
 	strh r1, [r2, #0xc]
 	bl OS_RestoreInterrupts
 	mov r0, r5
-	bl func_0201BA34
+	bl MB_DisconnectChild
 	b .L_021E9AF8
 .L_021E9AF0:
 	mov r0, r5
@@ -9947,7 +9947,7 @@ DWCi_MOV_MBP_StartDownload: @ 0x021E9B18
 	sub sp, sp, #4
 	mov r1, #2
 	mov r4, r0
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L_021E9BBC
 	mov r0, #1
@@ -9981,7 +9981,7 @@ DWCi_MOV_MBP_StartDownload: @ 0x021E9B18
 	strh r1, [r2, #0xc]
 	bl OS_RestoreInterrupts
 	mov r0, r4
-	bl func_0201BA34
+	bl MB_DisconnectChild
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021E9BBC:
@@ -10010,7 +10010,7 @@ DWCi_MOV_MBP_KickChild: @ 0x021E9BFC
 	sub sp, sp, #4
 	mov r1, #0
 	mov r4, r0
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L_021E9CA0
 	mov r0, #1
@@ -10044,7 +10044,7 @@ DWCi_MOV_MBP_KickChild: @ 0x021E9BFC
 	strh r1, [r2, #0xc]
 	bl OS_RestoreInterrupts
 	mov r0, r4
-	bl func_0201BA34
+	bl MB_DisconnectChild
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021E9CA0:
@@ -10073,7 +10073,7 @@ DWCi_MOV_MBP_AcceptChild: @ 0x021E9CE0
 	sub sp, sp, #4
 	mov r1, #1
 	mov r4, r0
-	bl func_02018F4C
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r4, r5, pc}
@@ -10108,7 +10108,7 @@ DWCi_MOV_MBP_AcceptChild: @ 0x021E9CE0
 	strh r1, [r2, #0xc]
 	bl OS_RestoreInterrupts
 	mov r0, r4
-	bl func_0201BA34
+	bl MB_DisconnectChild
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021E9D88
@@ -10137,7 +10137,7 @@ dwc_mov_mbp_DWCi_MOV_MBP_RegistFile: @ 0x021E9D8C
 	add r5, sp, #0
 .L_021E9DD4:
 	mov r0, r5
-	bl func_02019F9C
+	bl MB_GetSegmentLength
 	cmp r0, #0
 	beq .L_021E9E40
 	ldr r1, ov03_data_021E9E5C
@@ -10152,7 +10152,7 @@ dwc_mov_mbp_DWCi_MOV_MBP_RegistFile: @ 0x021E9D8C
 	beq .L_021E9E40
 	mov r0, r5
 	mov r2, #0x10000
-	bl func_02019B30
+	bl MB_ReadSegment
 	cmp r0, #0
 	beq .L_021E9E40
 	ldr r1, ov03_data_021E9E5C
@@ -10160,7 +10160,7 @@ dwc_mov_mbp_DWCi_MOV_MBP_RegistFile: @ 0x021E9D8C
 	ldr r1, [r1]
 	add r1, r1, #0x1b000
 	ldr r1, [r1, #0x144]
-	bl func_020197C4
+	bl MB_RegisterFile
 	cmp r0, #0
 	movne r4, #1
 .L_021E9E40:
@@ -10185,7 +10185,7 @@ DWCi_MOV_MBP_Start: @ 0x021E9E60
 	mov r0, #2
 	bl dwc_mov_mbp_DWCi_MOV_MBP_ChangeState
 	mov r0, r4
-	bl func_0201BCF0
+	bl MB_StartParentFromIdle
 	cmp r0, #0
 	beq .L_021E9E98
 	mov r0, #7
@@ -10260,16 +10260,16 @@ DWCi_MOV_MBP_Init: @ 0x021E9EB8
 	add r0, r0, #0x1b000
 	ldr r0, [r0, #0x140]
 	mov r3, r4
-	bl func_0201C13C
+	bl MB_Init
 	cmp r0, #0
 	beq .L_021E9FA4
 	bl OS_Terminate
 .L_021E9FA4:
 	mov r0, #0x100
 	mov r1, #1
-	bl func_0201C028
+	bl MB_SetParentCommParam
 	ldr r0, ov03_data_021E9FD0
-	bl func_02019140
+	bl MB_CommSetParentStateCallback
 	mov r0, #1
 	bl dwc_mov_mbp_DWCi_MOV_MBP_ChangeState
 	add sp, sp, #0x7c

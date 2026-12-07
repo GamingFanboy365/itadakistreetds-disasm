@@ -3194,7 +3194,7 @@ Board_PickRandomOwnedShop: @ 0x021D49AC
 	mvneq r0, #0
 	popeq {r4, r5, r6, r7, r8, sb, sl, pc}
 	mov r0, r5
-	bl func_0202D940
+	bl _u32_div_f
 	add sl, sl, #1
 	mov ip, r1
 	cmp sl, #2

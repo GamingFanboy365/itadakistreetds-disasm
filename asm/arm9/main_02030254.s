@@ -4231,8 +4231,8 @@ data_02033364: @ 0x02033364
 data_02033368: @ 0x02033368
 	.word 0x0219C98C
 
-	arm_func_start func_0203336C
-func_0203336C: @ 0x0203336C
+	arm_func_start NitroStartUp
+NitroStartUp: @ 0x0203336C
 	bx lr
 
 	arm_func_start VBlank_Handler

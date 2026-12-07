@@ -7860,7 +7860,7 @@ sceneOptInfo_drawInfo: @ 0x021D807C
 	ldrb r3, [sp, #0x19]
 	str r3, [sp, #0x10]
 	ldrb r3, [sp, #0x14]
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r3, ov03_data_021D824C
 	mov r2, #2
 	ldrh r4, [r3, #6]
@@ -7930,13 +7930,13 @@ sceneOptInfo_drawInfo: @ 0x021D807C
 	mov r1, #0x14
 	str r3, [sp, #8]
 	ldr r3, [sp, #0x30]
-	bl Utf16_Snprintf
+	bl swprintf
 	b .L_021D8200
 .L_021D81F0:
 	ldr r2, ov03_data_021D8258
 	add r0, sp, #0x40
 	mov r1, #0x14
-	bl Utf16_Snprintf
+	bl swprintf
 .L_021D8200:
 	ldr r0, ov03_data_021D825C
 	mov r3, #2

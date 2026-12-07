@@ -154,8 +154,8 @@
 	.type sprintf, %function
 	.set strcat, 0x02024CD4
 	.type strcat, %function
-	.set Utf16_Snprintf, 0x02028B68
-	.type Utf16_Snprintf, %function
+	.set swprintf, 0x02028B68
+	.type swprintf, %function
 	.set wcslen, 0x02028C00
 	.type wcslen, %function
 	.set _dadd, 0x0202B7DC
@@ -752,8 +752,8 @@
 	.type DWC_GetFriendDataType, %function
 	.set func_02089EC8, 0x02089EC8
 	.type func_02089EC8, %function
-	.set func_0208DFF0, 0x0208DFF0
-	.type func_0208DFF0, %function
+	.set DWC_DeleteBuddyFriendData, 0x0208DFF0
+	.type DWC_DeleteBuddyFriendData, %function
 	.set func_0209A1F4, 0x0209A1F4
 	.type func_0209A1F4, %function
 	.set func_0209A220, 0x0209A220

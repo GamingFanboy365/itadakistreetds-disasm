@@ -8016,7 +8016,7 @@ Park_NoSuspendData: @ 0x021F1784
 	lsl r2, r2, #0x19
 	lsr r3, r2, #0x19
 	ldr r2, ov01_data_021F20AC
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_021F20B0
 	add r1, sp, #0x48
 	mov r2, #0x10
@@ -8028,7 +8028,7 @@ Park_NoSuspendData: @ 0x021F1784
 	lsl r3, r3, #0x15
 	mov r1, #0x14
 	lsr r3, r3, #0x1c
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_021F20B8
 	add r1, sp, #0x48
 	mov r2, #0x10
@@ -8040,7 +8040,7 @@ Park_NoSuspendData: @ 0x021F1784
 	lsl r3, r3, #0x10
 	mov r1, #0x14
 	lsr r3, r3, #0x1b
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_021F20C0
 	add r1, sp, #0x48
 	mov r2, #0x10
@@ -8290,7 +8290,7 @@ Park_NoSuspendData: @ 0x021F1784
 	lsl r2, r2, #0x19
 	lsr r3, r2, #0x19
 	ldr r2, ov01_data_021F20F0
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_021F20B0
 	add r1, sp, #0xc
 	mov r2, #0x10
@@ -8302,7 +8302,7 @@ Park_NoSuspendData: @ 0x021F1784
 	lsl r3, r3, #0x15
 	mov r1, #0x14
 	lsr r3, r3, #0x1c
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_021F20B8
 	add r1, sp, #0xc
 	mov r2, #0x10
@@ -8314,7 +8314,7 @@ Park_NoSuspendData: @ 0x021F1784
 	lsl r3, r3, #0x10
 	mov r1, #0x14
 	lsr r3, r3, #0x1b
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_021F20C0
 	add r1, sp, #0xc
 	mov r2, #0x10

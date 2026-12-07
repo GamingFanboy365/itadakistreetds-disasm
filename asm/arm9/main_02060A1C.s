@@ -1794,8 +1794,8 @@ NNS_G3dInit: @ 0x02062268
 data_0206228C: @ 0x0206228C
 	.word 0x04000600
 
-	arm_func_start func_02062290
-func_02062290: @ 0x02062290
+	arm_func_start NNS_G3dResDefaultSetup
+NNS_G3dResDefaultSetup: @ 0x02062290
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -1962,8 +1962,8 @@ data_020624A8: @ 0x020624A8
 data_020624AC: @ 0x020624AC
 	.word 0x020BF9B0
 
-	arm_func_start func_020624B0
-func_020624B0: @ 0x020624B0
+	arm_func_start NNS_G3dResDefaultRelease
+NNS_G3dResDefaultRelease: @ 0x020624B0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -2803,7 +2803,7 @@ getMdlRot_: @ 0x02062EF8
 	asr r4, r2, #4
 	ldrsh r7, [r1]
 	ldrsh r6, [r1, #2]
-	blx func_0200A834
+	blx MI_Zero36B
 	ldrh r0, [r5]
 	ldr r1, data_02063038
 	mov r3, #0x1000
@@ -4392,8 +4392,8 @@ GetMatColAnmuAlphaValue_: @ 0x02064450
 data_02064538: @ 0x02064538
 	.word 0x1FFF0000
 
-	arm_func_start func_0206453C
-func_0206453C: @ 0x0206453C
+	arm_func_start NNSi_G3dAnmObjInitNsBma
+NNSi_G3dAnmObjInitNsBma: @ 0x0206453C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r3, data_020645D0
 	ldr r4, [r2, #8]
@@ -4436,8 +4436,8 @@ func_0206453C: @ 0x0206453C
 data_020645D0: @ 0x020645D0
 	.word 0x020BF744
 
-	arm_func_start func_020645D4
-func_020645D4: @ 0x020645D4
+	arm_func_start NNSi_G3dAnmCalcNsBma
+NNSi_G3dAnmCalcNsBma: @ 0x020645D4
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r5, [r1, #8]
 	lsl r2, r2, #0x10
@@ -4702,8 +4702,8 @@ GetTexSRTAnm_: @ 0x020648AC
 	str r8, [r4]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02064990
-func_02064990: @ 0x02064990
+	arm_func_start NNSi_G3dAnmObjInitNsBta
+NNSi_G3dAnmObjInitNsBta: @ 0x02064990
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r3, data_02064A24
 	ldr r4, [r2, #8]
@@ -4766,8 +4766,8 @@ NNSi_G3dAnmCalcNsBta: @ 0x02064A28
 	str r0, [r4]
 	pop {r4, pc}
 
-	arm_func_start func_02064A6C
-func_02064A6C: @ 0x02064A6C
+	arm_func_start NNSi_G3dAnmObjInitNsBtp
+NNSi_G3dAnmObjInitNsBtp: @ 0x02064A6C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r3, data_02064B08
 	ldr r4, [r2, #8]
@@ -4812,8 +4812,8 @@ func_02064A6C: @ 0x02064A6C
 data_02064B08: @ 0x02064B08
 	.word 0x020BF740
 
-	arm_func_start func_02064B0C
-func_02064B0C: @ 0x02064B0C
+	arm_func_start SetTexParamaters_
+SetTexParamaters_: @ 0x02064B0C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x3c
@@ -4871,8 +4871,8 @@ data_02064BCC: @ 0x02064BCC
 data_02064BD0: @ 0x02064BD0
 	.word 0xC00F0000
 
-	arm_func_start func_02064BD4
-func_02064BD4: @ 0x02064BD4
+	arm_func_start SetPlttParamaters_
+SetPlttParamaters_: @ 0x02064BD4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrh r0, [r5, #0x34]
@@ -4915,7 +4915,7 @@ NNSi_G3dAnmCalcNsBtp: @ 0x02064C24
 	mov r1, r0
 	ldr r0, [r6, #0x14]
 	mov r2, r7
-	bl func_02064B0C
+	bl SetTexParamaters_
 	ldrb r1, [r4, #3]
 	cmp r1, #0xff
 	popeq {r3, r4, r5, r6, r7, pc}
@@ -4924,7 +4924,7 @@ NNSi_G3dAnmCalcNsBtp: @ 0x02064C24
 	mov r1, r0
 	ldr r0, [r6, #0x14]
 	mov r2, r7
-	bl func_02064BD4
+	bl SetPlttParamaters_
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start NNSi_G3dAnmObjInitNsBva
@@ -8346,7 +8346,7 @@ NNS_SndStrmSetup: @ 0x020678A0
 	lsl r0, fp, #5
 	mul r1, r2, r0
 	mov r0, r4
-	bl func_0202D940
+	bl _u32_div_f
 	mul r1, r0, fp
 	lsl r0, r1, #5
 	ldr r2, [sp, #0x40]
@@ -8355,7 +8355,7 @@ NNS_SndStrmSetup: @ 0x020678A0
 	lsreq r0, r0, #1
 	mul r0, r2, r0
 	mov r1, fp
-	bl func_0202D940
+	bl _u32_div_f
 	str r0, [sp, #0x18]
 	bl NNS_SndAllocAlarm
 	cmp r0, #0
@@ -8592,7 +8592,7 @@ stream_StrmCallback: @ 0x02067C00
 	mov r4, r1
 	ldr r0, [r5, #0x28]
 	ldr r1, [r5, #0x2c]
-	bl func_0202D940
+	bl _u32_div_f
 	ldr r1, [r5, #0x48]
 	ldr r2, [r5, #0x38]
 	mov r3, r0

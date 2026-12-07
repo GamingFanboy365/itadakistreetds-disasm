@@ -7783,7 +7783,7 @@ G3dRes_LoadFile: @ 0x02046498
 	mov r1, #0x10
 	bl File_LoadToHeapAligned
 	mov r4, r0
-	bl func_02062290
+	bl NNS_G3dResDefaultSetup
 	mov r0, r4
 	pop {r4, pc}
 
@@ -7805,7 +7805,7 @@ G3dRes_LoadPackEntry: @ 0x020464B4
 	mov r2, #0x10
 	bl PackFile_LoadEntry
 	mov r4, r0
-	bl func_02062290
+	bl NNS_G3dResDefaultSetup
 	ldr r1, data_02046514
 	add r0, sp, #4
 	str r1, [sp]
@@ -7833,7 +7833,7 @@ G3dRes_Free: @ 0x02046538
 	push {r4, lr}
 	movs r4, r0
 	popeq {r4, pc}
-	bl func_020624B0
+	bl NNS_G3dResDefaultRelease
 	mov r0, r4
 	bl Mem_Free
 	pop {r4, pc}

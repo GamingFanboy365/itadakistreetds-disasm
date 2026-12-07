@@ -1586,7 +1586,7 @@ Score2_RebuildScreen: @ 0x02214F54
 	add ip, r3, ip, asr #2
 	lsl r3, ip, #0x10
 	lsr r3, r3, #0x10
-	bl Utf16_Snprintf
+	bl swprintf
 	add r1, sp, #0x92
 	mov r0, #0
 	strh r0, [r1]
@@ -1878,7 +1878,7 @@ Score2_RebuildScreen: @ 0x02214F54
 	ldr r2, ov01_data_02215F10
 	add r0, sp, #0x60
 	mov r1, #0x14
-	bl Utf16_Snprintf
+	bl swprintf
 	ldr r0, ov01_data_02215EE0
 	mov r1, #1
 	ldr r0, [r0]

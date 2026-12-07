@@ -78,8 +78,8 @@
 	.type memcmp, %function
 	.set strcat, 0x02024CD4
 	.type strcat, %function
-	.set Utf16_Snprintf, 0x02028B68
-	.type Utf16_Snprintf, %function
+	.set swprintf, 0x02028B68
+	.type swprintf, %function
 	.set wcslen, 0x02028C00
 	.type wcslen, %function
 	.set _fadd, 0x0202C618

@@ -1109,7 +1109,7 @@ func_0205954C: @ 0x0205954C
 	ldr r2, [sp, #0xc]
 	add r0, r0, #4
 	mov r1, #0x80
-	bl Utf16_Vsnprintf
+	bl vswprintf
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -1895,7 +1895,7 @@ func_02059FA8: @ 0x02059FA8
 	bx ip
 	.global data_02059FB8
 data_02059FB8: @ 0x02059FB8
-	.word func_02089C68
+	.word DWC_ClearError
 
 	arm_func_start func_02059FBC
 func_02059FBC: @ 0x02059FBC
@@ -5026,8 +5026,8 @@ NNS_FndCreateExpHeapEx: @ 0x0205C5C0
 	bl InitExpHeap
 	pop {r3, pc}
 
-	arm_func_start func_0205C5F8
-func_0205C5F8: @ 0x0205C5F8
+	arm_func_start NNS_FndDestroyExpHeap
+NNS_FndDestroyExpHeap: @ 0x0205C5F8
 	ldr ip, data_0205C600
 	bx ip
 	.global data_0205C600
@@ -5187,7 +5187,7 @@ func_0205C7F8: @ 0x0205C7F8
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	mov r0, r1
-	bl func_02020A98
+	bl abs
 	ldr lr, [r4, #0x24]
 	mov r3, #0
 	cmp lr, #0
@@ -5672,7 +5672,7 @@ NNS_G2dFontInitUTF16: @ 0x0205CD58
 	pop {r4, pc}
 	.global data_0205CD94
 data_0205CD94: @ 0x0205CD94
-	.word func_0205E7D4
+	.word NNSi_G2dSplitCharUTF16
 
 	arm_func_start NNS_G2dFontFindGlyphIndex
 NNS_G2dFontFindGlyphIndex: @ 0x0205CD98
@@ -7577,8 +7577,8 @@ NNSi_G2dBitReaderRead: @ 0x0205E774
 	and r0, r2, r1, asr r0
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0205E7D4
-func_0205E7D4: @ 0x0205E7D4
+	arm_func_start NNSi_G2dSplitCharUTF16
+NNSi_G2dSplitCharUTF16: @ 0x0205E7D4
 	ldr r1, [r0]
 	ldrh r2, [r1], #2
 	str r1, [r0]
@@ -9030,8 +9030,8 @@ NNSi_G3dAnmBlendJnt: @ 0x0205F6E4
 	add sp, sp, #0x58
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0205F9CC
-func_0205F9CC: @ 0x0205F9CC
+	arm_func_start NNSi_G3dAnmBlendVis
+NNSi_G3dAnmBlendVis: @ 0x0205F9CC
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -10074,7 +10074,7 @@ NNSi_G3dFuncSbc_NODEDESC: @ 0x020605EC
 	str r1, [sp]
 	ldrsh r1, [r6, #2]
 	str r1, [sp, #4]
-	blx func_0200A834
+	blx MI_Zero36B
 	ldrh r0, [r7]
 	ldr r2, data_02060A0C
 	ldr r1, data_02060A10

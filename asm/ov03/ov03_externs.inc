@@ -112,8 +112,8 @@
 	.type OS_ReleaseLockID, %function
 	.set OS_SPrintf, 0x020072A8
 	.type OS_SPrintf, %function
-	.set func_020073CC, 0x020073CC
-	.type func_020073CC, %function
+	.set OS_IsThreadAvailable, 0x020073CC
+	.type OS_IsThreadAvailable, %function
 	.set OS_Sleep, 0x020074BC
 	.type OS_Sleep, %function
 	.set OS_WakeupThreadDirect, 0x020077A8
@@ -288,44 +288,44 @@
 	.type WM_StepDataSharing, %function
 	.set WM_StartKeySharing, 0x020156A4
 	.type WM_StartKeySharing, %function
-	.set func_020156C0, 0x020156C0
-	.type func_020156C0, %function
+	.set WM_EndKeySharing, 0x020156C0
+	.type WM_EndKeySharing, %function
 	.set WM_SetWEPKey, 0x020156CC
 	.type WM_SetWEPKey, %function
 	.set WM_MeasureChannel, 0x02015924
 	.type WM_MeasureChannel, %function
-	.set func_02018F4C, 0x02018F4C
-	.type func_02018F4C, %function
-	.set func_02019048, 0x02019048
-	.type func_02019048, %function
-	.set func_020190A4, 0x020190A4
-	.type func_020190A4, %function
-	.set func_02019140, 0x02019140
-	.type func_02019140, %function
-	.set func_020197C4, 0x020197C4
-	.type func_020197C4, %function
-	.set func_02019B30, 0x02019B30
-	.type func_02019B30, %function
-	.set func_02019F9C, 0x02019F9C
-	.type func_02019F9C, %function
-	.set func_0201BA34, 0x0201BA34
-	.type func_0201BA34, %function
-	.set func_0201BBE0, 0x0201BBE0
-	.type func_0201BBE0, %function
-	.set func_0201BCF0, 0x0201BCF0
-	.type func_0201BCF0, %function
-	.set func_0201C028, 0x0201C028
-	.type func_0201C028, %function
-	.set func_0201C13C, 0x0201C13C
-	.type func_0201C13C, %function
+	.set MB_CommResponseRequest, 0x02018F4C
+	.type MB_CommResponseRequest, %function
+	.set MB_CommIsBootable, 0x02019048
+	.type MB_CommIsBootable, %function
+	.set MB_CommGetChildUser, 0x020190A4
+	.type MB_CommGetChildUser, %function
+	.set MB_CommSetParentStateCallback, 0x02019140
+	.type MB_CommSetParentStateCallback, %function
+	.set MB_RegisterFile, 0x020197C4
+	.type MB_RegisterFile, %function
+	.set MB_ReadSegment, 0x02019B30
+	.type MB_ReadSegment, %function
+	.set MB_GetSegmentLength, 0x02019F9C
+	.type MB_GetSegmentLength, %function
+	.set MB_DisconnectChild, 0x0201BA34
+	.type MB_DisconnectChild, %function
+	.set MB_End, 0x0201BBE0
+	.type MB_End, %function
+	.set MB_StartParentFromIdle, 0x0201BCF0
+	.type MB_StartParentFromIdle, %function
+	.set MB_SetParentCommParam, 0x0201C028
+	.type MB_SetParentCommParam, %function
+	.set MB_Init, 0x0201C13C
+	.type MB_Init, %function
 	.set MATHi_CRC16InitTableRev, 0x02020508
 	.type MATHi_CRC16InitTableRev, %function
 	.set MATH_CalcCRC16, 0x02020630
 	.type MATH_CalcCRC16, %function
-	.set func_0202112C, 0x0202112C
-	.type func_0202112C, %function
-	.set func_02021198, 0x02021198
-	.type func_02021198, %function
+	.set memcpy, 0x0202112C
+	.type memcpy, %function
+	.set memset, 0x02021198
+	.type memset, %function
 	.set memcmp, 0x02021204
 	.type memcmp, %function
 	.set strlen, 0x02024BA0
@@ -336,8 +336,8 @@
 	.type strncpy, %function
 	.set atol, 0x02026BC4
 	.type atol, %function
-	.set Utf16_Snprintf, 0x02028B68
-	.type Utf16_Snprintf, %function
+	.set swprintf, 0x02028B68
+	.type swprintf, %function
 	.set _ll_udiv, 0x0202D6CC
 	.type _ll_udiv, %function
 	.set _ull_mod, 0x0202D6D8
@@ -346,8 +346,8 @@
 	.type _ll_mul, %function
 	.set _s32_div_f, 0x0202D734
 	.type _s32_div_f, %function
-	.set func_0202D940, 0x0202D940
-	.type func_0202D940, %function
+	.set _u32_div_f, 0x0202D940
+	.type _u32_div_f, %function
 	.set Bg_SetBackdropColor, 0x020317F4
 	.type Bg_SetBackdropColor, %function
 	.set Bright_Set, 0x02031A8C
@@ -368,8 +368,8 @@
 	.type Scene_EnterOverlayEntry, %function
 	.set NNS_FndCreateExpHeapEx, 0x0205C5C0
 	.type NNS_FndCreateExpHeapEx, %function
-	.set func_0205C5F8, 0x0205C5F8
-	.type func_0205C5F8, %function
+	.set NNS_FndDestroyExpHeap, 0x0205C5F8
+	.type NNS_FndDestroyExpHeap, %function
 	.set NNS_FndAllocFromExpHeapEx, 0x0205C604
 	.type NNS_FndAllocFromExpHeapEx, %function
 	.set NNS_FndFreeToExpHeap, 0x0205C794
@@ -404,16 +404,16 @@
 	.type NNS_SndArcInitOnMemory, %function
 	.set NNS_SndArcPlayerSetup, 0x02069518
 	.type NNS_SndArcPlayerSetup, %function
-	.set func_02082114, 0x02082114
-	.type func_02082114, %function
-	.set func_02082148, 0x02082148
-	.type func_02082148, %function
-	.set func_020821DC, 0x020821DC
-	.type func_020821DC, %function
-	.set func_02082274, 0x02082274
-	.type func_02082274, %function
-	.set func_02082354, 0x02082354
-	.type func_02082354, %function
+	.set DWCi_AC_InsertApInfo, 0x02082114
+	.type DWCi_AC_InsertApInfo, %function
+	.set DWC_AC_Destroy, 0x02082148
+	.type DWC_AC_Destroy, %function
+	.set DWC_AC_GetStatus, 0x020821DC
+	.type DWC_AC_GetStatus, %function
+	.set DWC_AC_Process, 0x02082274
+	.type DWC_AC_Process, %function
+	.set DWC_AC_Create, 0x02082354
+	.type DWC_AC_Create, %function
 	.set DWC_Init, 0x02084D94
 	.type DWC_Init, %function
 	.set func_02089EC8, 0x02089EC8

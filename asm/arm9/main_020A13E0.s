@@ -42,7 +42,7 @@ CPS_SocGetLength: @ 0x020A1430
 	ldrb r1, [r0, #9]
 	cmp r1, #0
 	beq .L_020A1468
-	bl func_020A8E28
+	bl CPSi_SslGetLength
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -180,7 +180,7 @@ CPSi_SocWrite2: @ 0x020A157C
 	cmp ip, #0
 	beq .L_020A1630
 	str r4, [sp]
-	bl func_020A8CD0
+	bl CPSi_SslWrite2
 	b .L_020A1638
 .L_020A1630:
 	str r4, [sp]
@@ -459,7 +459,7 @@ CPS_SocConsume: @ 0x020A19C0
 	ldrb r2, [r1, #9]
 	cmp r2, #0
 	beq .L_020A1A00
-	bl func_020A9028
+	bl CPSi_SslConsume
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -546,7 +546,7 @@ CPS_SocRead: @ 0x020A1ACC
 	ldrb r2, [r1, #9]
 	cmp r2, #0
 	beq .L_020A1B28
-	bl func_020A9080
+	bl CPSi_SslRead
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -651,7 +651,7 @@ CPS_TcpClose: @ 0x020A1C40
 	cmp r0, #0
 	beq .L_020A1C70
 	mov r0, r4
-	bl func_020A8C10
+	bl CPSi_SslClose
 .L_020A1C70:
 	bl OS_GetTick
 	lsr r6, r0, #0x10
@@ -699,7 +699,7 @@ CPS_TcpShutdown: @ 0x020A1CD4
 	cmp r0, #0
 	beq .L_020A1D04
 	mov r0, r4
-	bl func_020A8C4C
+	bl CPSi_SslShutdown
 .L_020A1D04:
 	mov r0, r4
 	bl CPSi_TcpShutdownRaw
@@ -776,7 +776,7 @@ CPS_TcpConnect: @ 0x020A1DC8
 	ldrb r1, [r0, #9]
 	cmp r1, #0
 	beq .L_020A1E00
-	bl func_020A9164
+	bl CPSi_SslConnect
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -865,7 +865,7 @@ CPS_TcpListen: @ 0x020A1EE8
 	ldrb r1, [r0, #9]
 	cmp r1, #0
 	beq .L_020A1F28
-	bl func_020A92BC
+	bl CPSi_SslListen
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -4723,7 +4723,7 @@ CPS_Startup: @ 0x020A5228
 	sub sp, sp, #8
 	mov r4, r0
 	ldr r0, data_020A5468
-	bl func_02000B60
+	bl OSi_ReferSymbol
 	ldr ip, [r4, #0x14]
 	ldr r6, [r4, #0x18]
 	mov r1, #0
@@ -5330,7 +5330,7 @@ SOCL_Startup: @ 0x020A58F4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, data_020A5930
-	bl func_02000B60
+	bl OSi_ReferSymbol
 	ldr r0, data_020A5934
 	ldr r1, [r0]
 	cmp r1, #0
@@ -8935,7 +8935,7 @@ SOC_GetHostByName: @ 0x020A87AC
 	ldr r0, data_020A8864
 	ldr r2, data_020A8868
 	mov r1, r5
-	bl func_020207FC
+	bl STD_CopyLString
 	lsr r1, r4, #0x18
 	lsr r0, r4, #8
 	lsl r2, r4, #8
@@ -9184,8 +9184,8 @@ data_020A8AE4: @ 0x020A8AE4
 data_020A8AE8: @ 0x020A8AE8
 	.word 0x021C9FE4
 
-	arm_func_start func_020A8AEC
-func_020A8AEC: @ 0x020A8AEC
+	arm_func_start CPSi_SslPeriodical
+CPSi_SslPeriodical: @ 0x020A8AEC
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	bl OS_DisableInterrupts
@@ -9257,12 +9257,12 @@ data_020A8BD4: @ 0x020A8BD4
 data_020A8BD8: @ 0x020A8BD8
 	.word 0x020CE4B8
 
-	arm_func_start func_020A8BDC
-func_020A8BDC: @ 0x020A8BDC
+	arm_func_start CPS_SetSsl
+CPS_SetSsl: @ 0x020A8BDC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, data_020A8C08
-	bl func_02000B60
+	bl OSi_ReferSymbol
 	ldr r0, data_020A8C0C
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0xa4]
@@ -9277,8 +9277,8 @@ data_020A8C08: @ 0x020A8C08
 data_020A8C0C: @ 0x020A8C0C
 	.word 0x020CE4B8
 
-	arm_func_start func_020A8C10
-func_020A8C10: @ 0x020A8C10
+	arm_func_start CPSi_SslClose
+CPSi_SslClose: @ 0x020A8C10
 	push {r4, lr}
 	ldr r4, [r0, #0xc]
 	mov r0, #0
@@ -9298,8 +9298,8 @@ func_020A8C10: @ 0x020A8C10
 data_020A8C48: @ 0x020A8C48
 	.word 0x021C85DC
 
-	arm_func_start func_020A8C4C
-func_020A8C4C: @ 0x020A8C4C
+	arm_func_start CPSi_SslShutdown
+CPSi_SslShutdown: @ 0x020A8C4C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x20
 	mov r5, r0
@@ -9321,7 +9321,7 @@ func_020A8C4C: @ 0x020A8C4C
 	strb r3, [sp, #8]
 	strb r2, [sp, #9]
 	strb ip, [sp, #0xa]
-	bl func_020AA2E4
+	bl make_ciphertext
 	mov r2, #0
 	mov r1, r0
 	add r0, sp, #4
@@ -9335,8 +9335,8 @@ func_020A8C4C: @ 0x020A8C4C
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020A8CD0
-func_020A8CD0: @ 0x020A8CD0
+	arm_func_start CPSi_SslWrite2
+CPSi_SslWrite2: @ 0x020A8CD0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	ldr r4, [sp, #0x48]
@@ -9395,7 +9395,7 @@ func_020A8CD0: @ 0x020A8CD0
 	strb r0, [r7, #3]
 	ldr r0, [sp, #4]
 	strb r5, [r7, #4]
-	bl func_020AA2E4
+	bl make_ciphertext
 	ldr r1, [sp, #0x48]
 	ldr r2, [sp, #0x18]
 	mov r4, r0
@@ -9432,8 +9432,8 @@ data_020A8E20: @ 0x020A8E20
 data_020A8E24: @ 0x020A8E24
 	.word 0x021C85DC
 
-	arm_func_start func_020A8E28
-func_020A8E28: @ 0x020A8E28
+	arm_func_start CPSi_SslGetLength
+CPSi_SslGetLength: @ 0x020A8E28
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -9446,7 +9446,7 @@ func_020A8E28: @ 0x020A8E28
 	bne .L_020A8E58
 .L_020A8E50:
 	mov r0, r5
-	bl func_020A8EC4
+	bl try_fill_record
 .L_020A8E58:
 	ldr r1, [r4, #0x824]
 	cmp r1, #0
@@ -9479,8 +9479,8 @@ func_020A8E28: @ 0x020A8E28
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start func_020A8EC4
-func_020A8EC4: @ 0x020A8EC4
+	arm_func_start try_fill_record
+try_fill_record: @ 0x020A8EC4
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -9555,7 +9555,7 @@ func_020A8EC4: @ 0x020A8EC4
 	beq .L_020A9004
 	ldr r1, [r4, #0x824]
 	mov r0, r4
-	bl func_020A9FD8
+	bl parse_record_in_buf
 	ldrb r0, [r4, #0x456]
 	add sp, sp, #8
 	cmp r0, #0
@@ -9578,8 +9578,8 @@ data_020A9020: @ 0x020A9020
 data_020A9024: @ 0x020A9024
 	.word 0x021C85B0
 
-	arm_func_start func_020A9028
-func_020A9028: @ 0x020A9028
+	arm_func_start CPSi_SslConsume
+CPSi_SslConsume: @ 0x020A9028
 	push {r4, lr}
 	ldr r4, [r1, #0xc]
 	ldr r2, [r4, #0x828]
@@ -9607,8 +9607,8 @@ func_020A9028: @ 0x020A9028
 data_020A907C: @ 0x020A907C
 	.word 0x021C85DC
 
-	arm_func_start func_020A9080
-func_020A9080: @ 0x020A9080
+	arm_func_start CPSi_SslRead
+CPSi_SslRead: @ 0x020A9080
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	ldr r4, [r5, #0xc]
@@ -9624,7 +9624,7 @@ func_020A9080: @ 0x020A9080
 	mov r2, r5
 	add r0, ip, r3
 	sub r1, r1, r3
-	bl func_020AA264
+	bl tcp_read_raw_nbytes
 	cmp r0, #0
 	beq .L_020A90EC
 	ldr r1, data_020A9160
@@ -9639,7 +9639,7 @@ func_020A9080: @ 0x020A9080
 .L_020A90EC:
 	ldr r1, [r4, #0x824]
 	mov r0, r4
-	bl func_020A9FD8
+	bl parse_record_in_buf
 	ldrb r0, [r4, #0x456]
 	cmp r0, #0
 	moveq r0, #0
@@ -9650,7 +9650,7 @@ func_020A9080: @ 0x020A9080
 	bne .L_020A913C
 .L_020A9114:
 	mov r0, r5
-	bl func_020A9E18
+	bl parse_record
 	cmp r0, #9
 	moveq r0, #0
 	streq r0, [r6]
@@ -9673,8 +9673,8 @@ func_020A9080: @ 0x020A9080
 data_020A9160: @ 0x020A9160
 	.word 0x021C85DC
 
-	arm_func_start func_020A9164
-func_020A9164: @ 0x020A9164
+	arm_func_start CPSi_SslConnect
+CPSi_SslConnect: @ 0x020A9164
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -9698,21 +9698,21 @@ func_020A9164: @ 0x020A9164
 	add r0, r4, #0x3a4
 	bl CPSi_md5_init
 	mov r0, r5
-	bl func_020A91CC
+	bl ssl_connect_try
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start func_020A91CC
-func_020A91CC: @ 0x020A91CC
+	arm_func_start ssl_connect_try
+ssl_connect_try: @ 0x020A91CC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	ldr r4, [r5, #0xc]
-	bl func_020A96D4
+	bl send_client_hello
 .L_020A91E0:
 	mov r0, r5
-	bl func_020A9E18
+	bl parse_record
 	cmp r0, #9
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -9728,36 +9728,36 @@ func_020A91CC: @ 0x020A91CC
 	cmp r0, #0
 	beq .L_020A924C
 	mov r0, r4
-	bl func_020AAA4C
+	bl create_key_block
 	mov r0, r5
-	bl func_020A93E4
+	bl mustget_change_cipher_spec_and_finished
 	cmp r0, #0
 	addne sp, sp, #4
 	movne r0, #1
 	popne {r4, r5, lr}
 	bxne lr
 	mov r0, r5
-	bl func_020A9884
+	bl send_change_cipher_spec_and_finished
 	b .L_020A92A4
 .L_020A924C:
 	mov r0, r5
-	bl func_020A941C
+	bl send_client_key_exchange
 	mov r0, r4
-	bl func_020AAC54
+	bl create_master_secret
 	ldrb r0, [r4, #0x30]
 	cmp r0, #0
 	beq .L_020A9278
 	ldrh r2, [r5, #0x18]
 	ldr r1, [r5, #0x1c]
 	mov r0, r4
-	bl func_020AC0F8
+	bl cache_session
 .L_020A9278:
 	mov r0, r4
-	bl func_020AAA4C
+	bl create_key_block
 	mov r0, r5
-	bl func_020A9884
+	bl send_change_cipher_spec_and_finished
 	mov r0, r5
-	bl func_020A93E4
+	bl mustget_change_cipher_spec_and_finished
 	cmp r0, #0
 	addne sp, sp, #4
 	movne r0, #1
@@ -9771,8 +9771,8 @@ func_020A91CC: @ 0x020A91CC
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start func_020A92BC
-func_020A92BC: @ 0x020A92BC
+	arm_func_start CPSi_SslListen
+CPSi_SslListen: @ 0x020A92BC
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov sb, r0
@@ -9792,7 +9792,7 @@ func_020A92BC: @ 0x020A92BC
 	mov r0, r4
 	bl CPSi_md5_init
 	mov r0, sb
-	bl func_020A9348
+	bl ssl_listen_try
 	cmp r0, #0
 	moveq r0, #8
 	addeq sp, sp, #4
@@ -9810,25 +9810,25 @@ func_020A92BC: @ 0x020A92BC
 	.word 0xE8BD43F0
 	.word 0xE12FFF1E
 
-	arm_func_start func_020A9348
-func_020A9348: @ 0x020A9348
+	arm_func_start ssl_listen_try
+ssl_listen_try: @ 0x020A9348
 	push {r4, lr}
 	mov r4, r0
-	bl func_020A9E18
+	bl parse_record
 	cmp r0, #1
 	movne r0, #1
 	popne {r4, lr}
 	bxne lr
 	mov r0, r4
-	bl func_020A99E4
+	bl send_server_hello
 	cmp r0, #0
 	beq .L_020A93A0
 	ldr r0, [r4, #0xc]
-	bl func_020AAA4C
+	bl create_key_block
 	mov r0, r4
-	bl func_020A9884
+	bl send_change_cipher_spec_and_finished
 	mov r0, r4
-	bl func_020A93E4
+	bl mustget_change_cipher_spec_and_finished
 	cmp r0, #0
 	beq .L_020A93D8
 	mov r0, #1
@@ -9836,19 +9836,19 @@ func_020A9348: @ 0x020A9348
 	bx lr
 .L_020A93A0:
 	mov r0, r4
-	bl func_020A9E18
+	bl parse_record
 	cmp r0, #5
 	movne r0, #1
 	popne {r4, lr}
 	bxne lr
 	mov r0, r4
-	bl func_020A93E4
+	bl mustget_change_cipher_spec_and_finished
 	cmp r0, #0
 	movne r0, #1
 	popne {r4, lr}
 	bxne lr
 	mov r0, r4
-	bl func_020A9884
+	bl send_change_cipher_spec_and_finished
 .L_020A93D8:
 	mov r0, #0
 	pop {r4, lr}
