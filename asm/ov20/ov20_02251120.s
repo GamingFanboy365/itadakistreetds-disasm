@@ -522,7 +522,7 @@ SceneCasino1_Init: @ 0x022511DC
 	mov r2, #0
 	bl ext_arm_021D69F0
 	mov r0, #1
-	bl func_02031EA0
+	bl Snd_LoadGroupLevel1
 	ldr r0, ov20_data_022519A4
 	mov r1, #1
 	ldr r0, [r0, #0x158]
@@ -534,7 +534,7 @@ SceneCasino1_Init: @ 0x022511DC
 	cmp r1, #0
 	movne r0, #0x2d
 	moveq r0, #0x2c
-	bl func_02031F74
+	bl Snd_PlayBgm
 	ldr r0, ov20_data_02251A18
 	ldrh r0, [r0, #0xa]
 	cmp r0, #2
@@ -709,7 +709,7 @@ SceneCasino1_Update: @ 0x02251A1C
 	mov r2, #0
 	mov r3, #0x4000
 	bl func_02009D90
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_02251A9C
 	ldr r0, ov20_data_02251C40
@@ -717,7 +717,7 @@ SceneCasino1_Update: @ 0x02251A1C
 	cmp r0, #0
 	beq .L_02251A9C
 	mov r0, #0
-	bl func_02032070
+	bl Snd_PauseBgm
 .L_02251A9C:
 	ldr r0, ov20_data_02251C40
 	ldr r1, [r0]
@@ -1111,7 +1111,7 @@ ov20_func_02251E50: @ 0x02251E50
 	ldr r0, [r0, #0x114]
 	cmp r0, #0
 	beq .L_02251F6C
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -1362,7 +1362,7 @@ ov20_func_02252294: @ 0x02252294
 	ldr r0, [r0, #0x114]
 	cmp r0, #0
 	beq .L_02252364
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_02252364
 	ldr r0, ov20_data_02252A24
@@ -1543,7 +1543,7 @@ ov20_func_02252294: @ 0x02252294
 	cmp r1, #0xf
 	bne .L_02252574
 	mov r0, #0x96
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_022525A0
 .L_02252574:
 	cmp r1, #0x15
@@ -1669,7 +1669,7 @@ ov20_func_02252294: @ 0x02252294
 	addne r1, r1, #1
 	cmpne r0, r1
 	beq .L_0225285C
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	ldreq r1, ov20_data_02252A24
 	ldreq r0, [r1, #0x114]
@@ -2131,7 +2131,7 @@ ov20_func_02252CA4: @ 0x02252CA4
 	cmp sl, #0
 	bne .L_02252E4C
 	mov r0, #0x97
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_02252E4C
 .L_02252D90:
 	ldrsh r2, [r0, #0x20]
@@ -2180,10 +2180,10 @@ ov20_func_02252CA4: @ 0x02252CA4
 	bne .L_02252E44
 	mov r0, #0x97
 	mov r1, #0
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 .L_02252E44:
 	mov r0, #0x98
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_02252E4C:
 	add sl, sl, #1
 	cmp sl, #3
@@ -2327,7 +2327,7 @@ ov20_func_02252CA4: @ 0x02252CA4
 	cmp sl, #0
 	bne .L_022530D4
 	mov r0, fp
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_022530D4
 .L_02253070:
 	ldrsh r2, [r0, #0x20]
@@ -2462,7 +2462,7 @@ ov20_func_02252CA4: @ 0x02252CA4
 	cmp sl, #0
 	bne .L_02253328
 	mov r0, #0x97
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_02253328
 .L_0225326C:
 	ldrsh r2, [r0, #0x20]
@@ -2511,10 +2511,10 @@ ov20_func_02252CA4: @ 0x02252CA4
 	bne .L_02253320
 	mov r0, #0x97
 	mov r1, #0
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 .L_02253320:
 	mov r0, #0x98
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_02253328:
 	add sl, sl, #1
 	cmp sl, #3
@@ -3170,7 +3170,7 @@ ov20_func_022537BC: @ 0x022537BC
 	cmp r2, r0
 	bne .L_02253C64
 	mov r0, #1
-	bl func_02032070
+	bl Snd_PauseBgm
 	ldr r0, ov20_data_02253CD8
 	mov r1, #1
 	str r1, [r0, #0x30]
@@ -3178,11 +3178,11 @@ ov20_func_022537BC: @ 0x022537BC
 	cmp r0, #0
 	bne .L_02253C38
 	mov r0, #0x10
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_02253C40
 .L_02253C38:
 	mov r0, #0xc
-	bl func_02032200
+	bl Snd_PlayStrm
 .L_02253C40:
 	ldr r0, ov20_data_02253CD8
 	mov r1, #0xf
@@ -3199,7 +3199,7 @@ ov20_func_022537BC: @ 0x022537BC
 	addeq sp, sp, #0x3c
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, #1
-	bl func_02032070
+	bl Snd_PauseBgm
 	ldr r0, ov20_data_02253CD8
 	mov r1, #1
 	str r1, [r0, #0x30]
@@ -3207,11 +3207,11 @@ ov20_func_022537BC: @ 0x022537BC
 	cmp r0, #0
 	bne .L_02253CA0
 	mov r0, #0xf
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_02253CA8
 .L_02253CA0:
 	mov r0, #0xb
-	bl func_02032200
+	bl Snd_PlayStrm
 .L_02253CA8:
 	ldr r0, ov20_data_02253CD8
 	mov r1, #0xf

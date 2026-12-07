@@ -6,12 +6,12 @@
 	.type MIi_CpuCopy32, %function
 	.set MI_Copy36B, 0x0200A604
 	.type MI_Copy36B, %function
-	.set func_0203215C, 0x0203215C
-	.type func_0203215C, %function
-	.set func_020321F4, 0x020321F4
-	.type func_020321F4, %function
-	.set func_02032200, 0x02032200
-	.type func_02032200, %function
+	.set Snd_PlaySe, 0x0203215C
+	.type Snd_PlaySe, %function
+	.set Snd_StopSeqBySeqNo, 0x020321F4
+	.type Snd_StopSeqBySeqNo, %function
+	.set Snd_PlayStrm, 0x02032200
+	.type Snd_PlayStrm, %function
 	.set Mem_AllocRounded, 0x020323D0
 	.type Mem_AllocRounded, %function
 	.set Mem_FreeThunk, 0x020323F8

@@ -1162,7 +1162,7 @@ ov01_func_021DAE64: @ 0x021DAE64
 	orr r2, r2, #2
 	orr r2, r2, #0x100
 	strh r2, [r1, #0x48]
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021DB128:
 	ldr r0, ov01_data_021DB194
 	ldrh r0, [r0, #2]
@@ -1178,13 +1178,13 @@ ov01_func_021DAE64: @ 0x021DAE64
 	mov r0, #0x49
 	orr r2, r2, #0x174
 	strh r2, [r1, #0x48]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	bl ov01_func_021DB19C
 	b .L_021DB178
 .L_021DB170:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021DB178:
 	ldr r0, ov01_data_021DB194
 	ldrh r0, [r0, #2]
@@ -1292,7 +1292,7 @@ ov01_func_021DB1BC: @ 0x021DB1BC
 	strh r6, [r3, #0x48]
 	bl ov01_func_021D12B0
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DB35C
 .L_021DB2E4:
 	tst r0, #0x100
@@ -1325,7 +1325,7 @@ ov01_func_021DB1BC: @ 0x021DB1BC
 	strh ip, [r3, #0x48]
 	bl ov01_func_021D12B0
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021DB35C:
 	cmp r4, #0
 	beq .L_021DB374
@@ -1346,7 +1346,7 @@ ov01_func_021DB1BC: @ 0x021DB1BC
 	ldrh r2, [r1, #0x48]
 	bic r2, r2, #0x20
 	strh r2, [r1, #0x48]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r5
 	bl ov01_func_021DAE28
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1787,27 +1787,27 @@ ov01_func_021DB880: @ 0x021DB880
 	b .L_021DB9CC
 .L_021DB990:
 	mov r0, #0x5f
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DB9D4
 .L_021DB99C:
 	mov r0, #0x52
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DB9D4
 .L_021DB9A8:
 	mov r0, #0x53
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DB9D4
 .L_021DB9B4:
 	mov r0, #0x60
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DB9D4
 .L_021DB9C0:
 	mov r0, #0x5a
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DB9D4
 .L_021DB9CC:
 	mov r0, #0x64
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021DB9D4:
 	add r0, r5, #0xa00
 	ldrh r1, [r0, #0x48]
@@ -2364,7 +2364,7 @@ ov01_func_021DC0D0: @ 0x021DC0D0
 	mov r1, #1
 	bl func_0203EE18
 	mov r0, #0x14
-	bl func_02032200
+	bl Snd_PlayStrm
 	ldr r0, [r4, #4]
 	add sp, sp, #0x24
 	add r0, r0, #1
@@ -2717,7 +2717,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	cmp r0, #1
 	bne .L_021DCAAC
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -3639,7 +3639,7 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	cmp r0, #1
 	bne .L_021DD668
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	str r3, [sp]
 	mov r0, #1
@@ -3699,7 +3699,7 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	b .L_021DD668
 .L_021DD258:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -3718,7 +3718,7 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	b .L_021DD668
 .L_021DD2A0:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #7
 	mov r0, r6
 	mov r1, #0x24
@@ -3792,7 +3792,7 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	and r4, r0, #0xff
 	bne .L_021DD464
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r5
 	ldr r1, [r0]
 	ldr r1, [r1, #0x4c]
@@ -3861,11 +3861,11 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	b .L_021DD668
 .L_021DD4C8:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DD668
 .L_021DD4D4:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DD668
 .L_021DD4E0:
 	mov r0, r6
@@ -4271,7 +4271,7 @@ Comm_ItemTradeRequest: @ 0x021DD82C
 	bl ov01_func_021DDBF0
 	mov r0, #0x8f
 	strb r7, [r5, #0x34]
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L_021DDA0C:
@@ -4287,7 +4287,7 @@ Comm_ItemTradeRequest: @ 0x021DD82C
 	mov r1, #8
 	mov r0, #0x94
 	str r1, [r5, #4]
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L_021DDA48:
@@ -4316,7 +4316,7 @@ Comm_ItemTradeRequest: @ 0x021DD82C
 	mov r1, #8
 	mov r0, #0x94
 	str r1, [r5, #4]
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L_021DDAB8:
@@ -4490,21 +4490,21 @@ ov01_func_021DDC84: @ 0x021DDC84
 	add r1, r1, r0
 	mov r0, #0x93
 	str r1, [r6, #0x10]
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DDD28
 .L_021DDCF0:
 	ldr r1, [r6, #0x10]
 	mov r0, #0x93
 	sub r1, r1, #1
 	str r1, [r6, #0x10]
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DDD28
 .L_021DDD08:
 	bl _s32_div_f
 	cmp r1, #0
 	beq .L_021DDD28
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r6, #0x10]
 	sub r0, r0, #1
 	str r0, [r6, #0x10]
@@ -4530,14 +4530,14 @@ ov01_func_021DDC84: @ 0x021DDC84
 	mov r0, #0x93
 	sub r1, r1, r2
 	str r1, [r6, #0x10]
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DDDC0
 .L_021DDD84:
 	ldr r1, [r6, #0x10]
 	mov r0, #0x93
 	add r1, r1, #1
 	str r1, [r6, #0x10]
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021DDDC0
 .L_021DDD9C:
 	bl _s32_div_f
@@ -4545,7 +4545,7 @@ ov01_func_021DDC84: @ 0x021DDC84
 	cmp r0, r1
 	beq .L_021DDDC0
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r6, #0x10]
 	add r0, r0, #1
 	str r0, [r6, #0x10]
@@ -4558,7 +4558,7 @@ ov01_func_021DDC84: @ 0x021DDC84
 	subs r0, r0, r4
 	bmi .L_021DDDF0
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r6, #0x10]
 	sub r0, r0, r4
 	str r0, [r6, #0x10]
@@ -4573,7 +4573,7 @@ ov01_func_021DDC84: @ 0x021DDC84
 	cmp r1, r0
 	bge .L_021DDE28
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r6, #0x10]
 	add r0, r0, r4
 	str r0, [r6, #0x10]
@@ -4590,7 +4590,7 @@ ov01_func_021DDC84: @ 0x021DDC84
 	cmp r1, r0
 	popeq {r4, r5, r6, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r6, #0xc]
 	str r0, [r6, #0x10]
 .L_021DDE64:

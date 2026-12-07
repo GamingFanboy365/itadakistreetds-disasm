@@ -1209,7 +1209,7 @@ CasinoEvt_PaperShopsToStraw: @ 0x021D30DC
 	beq .L_021D3184
 	mov r0, #0x17
 	str r1, [r4, #0xb8]
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_021D31A8
 .L_021D3184:
 	mov r0, r4
@@ -2817,7 +2817,7 @@ ov00_func_021D45A8: @ 0x021D45A8
 	mov r0, r6
 	bl func_020417A4
 	mov r0, #0x59
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov00_func_021D45E4
@@ -4544,7 +4544,7 @@ ov00_func_021D5AA8: @ 0x021D5AA8
 	cmp r4, #1
 	popne {r3, r4, r5, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r5
 	mov r1, #2
 	bl Board_ConfirmFlyToPlayer
@@ -5096,10 +5096,10 @@ ov00_func_021D5E58: @ 0x021D5E58
 	cmp r1, #0
 	movne r0, #0x6d
 	moveq r0, #0x70
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x7a
 	mov r1, #0x28
-	bl func_0203218C
+	bl Snd_PlaySeFadeIn
 	ldr r0, [r4, #0xa8]
 	add r0, r0, #1
 	str r0, [r4, #0xa8]
@@ -5128,7 +5128,7 @@ ov00_func_021D5E58: @ 0x021D5E58
 	ldr r1, [r4, #0xb0]
 	ldr r1, [r1, #0x18]
 	asr r1, r1, #7
-	bl func_020321BC
+	bl Snd_SetSePitch
 	ldr r1, [r4, #0xd0]
 	ldr r0, [r4, #0xcc]
 	sub r0, r1, r0
@@ -5167,9 +5167,9 @@ ov00_func_021D5E58: @ 0x021D5E58
 	mov r0, #0x7a
 	mov r1, #0
 	str r2, [r3, #0x10]
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 	mov r0, #0x4b
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0xa8]
 	add r0, r0, #1
 	str r0, [r4, #0xa8]
@@ -6420,7 +6420,7 @@ ov00_func_021D71E0: @ 0x021D71E0
 	mov r3, #0
 	bl func_0203EE18
 	mov r0, #0x55
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x14]
 	add r0, r0, #1
 	str r0, [r4, #0x14]
@@ -6508,7 +6508,7 @@ ov00_func_021D71E0: @ 0x021D71E0
 	movne r1, #0x7f
 	bl func_0203EE18
 	mov r0, #0x55
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x14]
@@ -6861,13 +6861,13 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	mov r0, #0
 	mov r1, #0x10
 	beq .L_021D7834
-	bl func_020320AC
+	bl Snd_FadeSubBgmVolume
 	b .L_021D7838
 .L_021D7834:
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 .L_021D7838:
 	mov r0, #6
-	bl func_02032200
+	bl Snd_PlayStrm
 	mov r0, r5
 	mov r1, #1
 	mov r2, #0xa
@@ -6893,17 +6893,17 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	strh r1, [r0, #0x24]
 	b .L_021D7930
 .L_021D78A0:
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_021D7930
 	cmp r6, #0
 	mov r0, #1
 	mov r1, #0x10
 	beq .L_021D78C4
-	bl func_020320AC
+	bl Snd_FadeSubBgmVolume
 	b .L_021D78C8
 .L_021D78C4:
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 .L_021D78C8:
 	ldr r0, ov00_data_021D794C
 	bl BoardMsg_Close

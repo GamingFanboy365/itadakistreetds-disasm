@@ -914,7 +914,7 @@ func_02000C30: @ 0x02000C30
 	bl func_02032578
 	mov r0, #0
 	bl func_02032598
-	bl func_02031D04
+	bl Snd_Init
 	ldr r0, data_02000E3C
 	bl func_0203283C
 	ldr r0, data_02000E40
@@ -992,7 +992,7 @@ func_02000C30: @ 0x02000C30
 .L_02000DE4:
 	bl func_0209B234
 	bl Scene_Run
-	bl func_02031E40
+	bl Snd_Main
 	mov r0, fp
 	bl func_0203190C
 	strh r6, [r4]

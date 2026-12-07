@@ -1952,7 +1952,7 @@ func_0205A03C: @ 0x0205A03C
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	bl func_0205A118
 	movs r2, r0
@@ -3729,7 +3729,7 @@ func_0205B5B0: @ 0x0205B5B0
 	mov r1, #0
 	bl func_02059468
 	bl func_0209A1F4
-	bl func_02031E74
+	bl Snd_StopAll
 	pop {r3, pc}
 	.global data_0205B5CC
 data_0205B5CC: @ 0x0205B5CC
@@ -4351,7 +4351,7 @@ func_0205BD30: @ 0x0205BD30
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	cmp r4, #0
 	beq .L_0205BD54
 	cmp r4, #1

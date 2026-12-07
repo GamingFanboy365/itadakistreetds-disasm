@@ -63,7 +63,7 @@ ov03_func_021CA1C8: @ 0x021CA1C8
 	arm_func_start ov03_func_021CA1F4
 ov03_func_021CA1F4: @ 0x021CA1F4
 	push {r4, lr}
-	bl func_02031DF4
+	bl Snd_Shutdown
 	mov r0, #0x700
 	mov r1, #0x20
 	bl Mem_AllocAligned
@@ -150,7 +150,7 @@ ov03_func_021CA27C: @ 0x021CA27C
 	ldr r0, [r1]
 	orr r0, r0, #0x10000
 	str r0, [r1]
-	bl func_02031D04
+	bl Snd_Init
 	pop {r3, r4, r5, pc}
 	.global ov03_data_021CA2FC
 ov03_data_021CA2FC: @ 0x021CA2FC

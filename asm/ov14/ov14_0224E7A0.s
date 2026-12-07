@@ -324,7 +324,7 @@ ov14_func_0224EA30: @ 0x0224EA30
 	str r0, [r1, #0xc]
 	mov r0, #0x4a
 	str r2, [r1, #0x10]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #3
 	add sp, sp, #0x18
 	str r0, [r4, #0x154]
@@ -358,7 +358,7 @@ ov14_func_0224EA30: @ 0x0224EA30
 	mov r2, #1
 	bl func_02038E1C
 	mov r0, #0x4b
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #4
 	str r0, [r4, #0x154]
 .L_0224EC88:

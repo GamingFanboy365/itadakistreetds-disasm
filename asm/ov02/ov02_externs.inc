@@ -148,20 +148,20 @@
 	.type func_02031A5C, %function
 	.set Scene_SetNext, 0x02031C68
 	.type Scene_SetNext, %function
-	.set func_02031F74, 0x02031F74
-	.type func_02031F74, %function
-	.set func_020320D0, 0x020320D0
-	.type func_020320D0, %function
-	.set func_02032144, 0x02032144
-	.type func_02032144, %function
-	.set func_0203215C, 0x0203215C
-	.type func_0203215C, %function
-	.set func_020321F4, 0x020321F4
-	.type func_020321F4, %function
-	.set func_02032200, 0x02032200
-	.type func_02032200, %function
-	.set func_02032228, 0x02032228
-	.type func_02032228, %function
+	.set Snd_PlayBgm, 0x02031F74
+	.type Snd_PlayBgm, %function
+	.set Snd_FadeOutBgm, 0x020320D0
+	.type Snd_FadeOutBgm, %function
+	.set Snd_SetBgmVolume, 0x02032144
+	.type Snd_SetBgmVolume, %function
+	.set Snd_PlaySe, 0x0203215C
+	.type Snd_PlaySe, %function
+	.set Snd_StopSeqBySeqNo, 0x020321F4
+	.type Snd_StopSeqBySeqNo, %function
+	.set Snd_PlayStrm, 0x02032200
+	.type Snd_PlayStrm, %function
+	.set Snd_IsStrmPlaying, 0x02032228
+	.type Snd_IsStrmPlaying, %function
 	.set Mem_Alloc, 0x020322E8
 	.type Mem_Alloc, %function
 	.set Mem_Free, 0x02032364

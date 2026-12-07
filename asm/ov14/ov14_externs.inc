@@ -8,8 +8,8 @@
 	.type MIi_CpuCopy32, %function
 	.set func_02031210, 0x02031210
 	.type func_02031210, %function
-	.set func_0203215C, 0x0203215C
-	.type func_0203215C, %function
+	.set Snd_PlaySe, 0x0203215C
+	.type Snd_PlaySe, %function
 	.set func_02037C14, 0x02037C14
 	.type func_02037C14, %function
 	.set func_02038E1C, 0x02038E1C

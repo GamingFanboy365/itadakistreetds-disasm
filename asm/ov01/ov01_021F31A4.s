@@ -58,7 +58,7 @@ Friend_RosterFull: @ 0x021F31A4
 	cmp r0, r1
 	beq .L_021F3290
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -89,7 +89,7 @@ Friend_RosterFull: @ 0x021F31A4
 	pop {r4, r5, r6, r7, pc}
 .L_021F32CC:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_021F354C
 	mov r3, #0x3f
 	str r3, [r2, #0x3d8]
@@ -148,7 +148,7 @@ Friend_RosterFull: @ 0x021F31A4
 	cmp r1, #0x20
 	bhs .L_021F33B4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F3554
 	mov r2, #4
 	ldr r0, ov01_data_021F355C
@@ -158,7 +158,7 @@ Friend_RosterFull: @ 0x021F31A4
 	pop {r4, r5, r6, r7, pc}
 .L_021F33B4:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -182,7 +182,7 @@ Friend_RosterFull: @ 0x021F31A4
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F354C
 	mov r2, #0x37
 	str r2, [r1, #0x3d8]
@@ -225,7 +225,7 @@ Friend_RosterFull: @ 0x021F31A4
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F354C
 	mov r1, #2
 	str r1, [r0, #0x42c]
@@ -247,7 +247,7 @@ Friend_RosterFull: @ 0x021F31A4
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F354C
 	mov r1, #0
 	str r1, [r0, #0x42c]
@@ -323,7 +323,7 @@ Park_SaveGame: @ 0x021F3578
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F37E4
 	mov r3, #1
 	str r3, [r0, #0x42c]
@@ -344,7 +344,7 @@ Park_SaveGame: @ 0x021F3578
 	cmp r0, #1
 	bne .L_021F36AC
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F37F0
 	mov r3, #1
 	ldrh r0, [r1, #0x14]
@@ -392,7 +392,7 @@ Park_SaveGame: @ 0x021F3578
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F37E4
 	mov r2, #0x36
 	str r2, [r1, #0x3d8]
@@ -443,7 +443,7 @@ Park_SaveGame: @ 0x021F3578
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	mov r1, #0x7f
 	str r0, [sp]
@@ -525,7 +525,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F3BE4
 	mov r3, #1
 	str r3, [r0, #0x42c]
@@ -546,7 +546,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	cmp r0, #1
 	bne .L_021F3944
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F3BF0
 	mov r3, #1
 	ldrh r0, [r1, #0x14]
@@ -593,7 +593,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F3BE4
 	mov r2, #0x36
 	str r2, [r1, #0x3d8]
@@ -643,7 +643,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	mov r1, #0x7f
 	str r0, [sp]
@@ -673,7 +673,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F3BE4
 	mov r1, #5
 	str r1, [r0, #0x42c]
@@ -696,7 +696,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F3BE4
 	mov r1, #6
 	str r1, [r0, #0x42c]
@@ -719,7 +719,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F3BE4
 	mov r1, #7
 	str r1, [r0, #0x42c]
@@ -742,7 +742,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F3BE4
 	mov r2, #0x36
 	str r2, [r1, #0x3d8]
@@ -823,7 +823,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F3EBC
 	mov r3, #1
 	str r3, [r0, #0x42c]
@@ -844,7 +844,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	cmp r0, #1
 	bne .L_021F3D4C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F3EC8
 	mov r3, #1
 	ldrh r0, [r1, #0x14]
@@ -893,7 +893,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F3EBC
 	mov r2, #0x36
 	str r2, [r1, #0x3d8]
@@ -945,7 +945,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -968,7 +968,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F3EBC
 	mov r1, #0x3a
 	ldr r3, ov01_data_021F3EC8
@@ -1052,7 +1052,7 @@ ov01_func_021F3EE0: @ 0x021F3EE0
 	cmp r0, r1
 	beq .L_021F3FA4
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -1071,7 +1071,7 @@ ov01_func_021F3EE0: @ 0x021F3EE0
 	tst r0, #1
 	beq .L_021F403C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F4080
 	ldrh r0, [r1, #0x14]
 	cmp r0, #3
@@ -1121,7 +1121,7 @@ ov01_func_021F3EE0: @ 0x021F3EE0
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r2, #0x23
 	ldr r1, ov01_data_021F4088
 	ldr r0, ov01_data_021F4080
@@ -1185,7 +1185,7 @@ ov01_func_021F408C: @ 0x021F408C
 	cmp r0, r1
 	beq .L_021F4178
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F4260
 	mov r3, #1
 	ldrh r1, [r0, #0x14]
@@ -1215,7 +1215,7 @@ ov01_func_021F408C: @ 0x021F408C
 	tst r0, #1
 	beq .L_021F4228
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F426C
 	mov r2, #0x5d
 	ldr r0, ov01_data_021F4260
@@ -1272,7 +1272,7 @@ ov01_func_021F408C: @ 0x021F408C
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F4260
 	mvn r2, #0
 	ldr r0, ov01_data_021F426C
@@ -1338,7 +1338,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	cmp r0, #1
 	bne .L_021F436C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F48C0
 	mov r3, #1
 	ldrh r0, [r1, #0x14]
@@ -1385,7 +1385,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F48B8
 	mov r2, #2
 	str r2, [r1, #0x3d8]
@@ -1437,7 +1437,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -1463,7 +1463,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	cmp r0, #1
 	bne .L_021F4538
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F48C0
 	mov r3, #1
 	ldrh r0, [r1, #0x14]
@@ -1505,7 +1505,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F48B8
 	mov r2, #2
 	str r2, [r1, #0x3d8]
@@ -1532,7 +1532,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	mov r1, #0x7f
 	str r0, [sp]
@@ -1571,7 +1571,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	cmp r0, #1
 	bne .L_021F46E4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F48C0
 	mov r3, #1
 	ldrh r0, [r1, #0x14]
@@ -1616,7 +1616,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F48B8
 	mov r1, #0
 	str r1, [r0, #0x42c]
@@ -1638,7 +1638,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F48B8
 	mov r1, #7
 	str r1, [r0, #0x42c]
@@ -1660,7 +1660,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	cmp r0, #1
 	bne .L_021F482C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021F48C0
 	mov r3, #1
 	ldrh r0, [r1, #0x14]
@@ -1702,7 +1702,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F48B8
 	mov r1, #0
 	str r1, [r0, #0x42c]
@@ -1843,7 +1843,7 @@ ov01_func_021F4974: @ 0x021F4974
 	ldr r1, ov01_data_021F4A78
 	mov r0, #0x8f
 	str r4, [r1, #8]
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L_021F49E0:
@@ -1868,7 +1868,7 @@ ov01_func_021F4974: @ 0x021F4974
 	ldr r1, ov01_data_021F4A78
 	mov r0, #0x90
 	str r4, [r1, #8]
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L_021F4A40:
@@ -2085,7 +2085,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F53B0
 	bl WifiData_GetOwnFriendCode
 	str r0, [sp, #0x14]
@@ -2240,7 +2240,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	cmp r0, #1
 	bne .L_021F4F38
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F53E0
 	ldrh r0, [r0, #0x14]
 	cmp r0, #0
@@ -2268,7 +2268,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F53D4
 	mov r1, #8
 	mov r2, #1
@@ -2375,7 +2375,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	cmp r0, #0
 	bne .L_021F50F0
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F53A4
 	mov r1, #0x19
 	str r1, [r0, #8]
@@ -2448,7 +2448,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F53B0
 	bl WifiData_GetOwnFriendCode
 	str r0, [sp, #0xc]
@@ -2478,7 +2478,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F53A4
 	mov r1, #0x1e
 	str r1, [r0, #8]
@@ -4183,7 +4183,7 @@ ov01_func_021F6578: @ 0x021F6578
 	cmp r0, #1
 	bne .L_021F6704
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F6E20
 	mov r1, #1
 	str r1, [r0, #0xa4]
@@ -4198,7 +4198,7 @@ ov01_func_021F6578: @ 0x021F6578
 	cmp r0, #4
 	bge .L_021F6DC4
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r3, ov01_data_021F6E20
 	mov r4, #0xa
 	mov r0, #3
@@ -4955,7 +4955,7 @@ ov01_func_021F6F80: @ 0x021F6F80
 	cmp r1, r0
 	beq .L_021F72B8
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	bl ov01_func_021F85C0
 	ldr r0, ov01_data_021F739C
 	ldrh r0, [r0, #0xf8]
@@ -5058,14 +5058,14 @@ ov01_func_021F6F80: @ 0x021F6F80
 	cmp r0, #0
 	bne .L_021F72FC
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F739C
 	mov r1, #4
 	str r1, [r0, #0xa4]
 	pop {r3, r4, r5, pc}
 .L_021F72FC:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, pc}
 .L_021F7308:
 	tst r1, #2
@@ -5074,7 +5074,7 @@ ov01_func_021F6F80: @ 0x021F6F80
 	cmp r0, #4
 	popge {r3, r4, r5, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_021F7398
 	ldr r0, ov01_data_021F739C
 	ldrsh r1, [r2, #0x68]
@@ -7998,7 +7998,7 @@ ov01_func_021F976C: @ 0x021F976C
 	lsr r1, r1, #0x10
 	bne .L_021F9928
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021F9E30
 	mov r1, #1
 	str r1, [r0, #0xa4]
@@ -8015,7 +8015,7 @@ ov01_func_021F976C: @ 0x021F976C
 	addge sp, sp, #0xc
 	popge {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r3, ov01_data_021F9E30
 	mov r4, #0xa
 	mov r0, #3
@@ -9148,7 +9148,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	cmp r0, #1
 	bne .L_021FA868
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021FB3BC
 	mov r2, #1
 	ldr r0, ov01_data_021FB3C8
@@ -9170,7 +9170,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	cmpeq r0, #0
 	bne .L_021FB648
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r3, ov01_data_021FB3BC
 	mov r4, #6
 	mov r0, #3

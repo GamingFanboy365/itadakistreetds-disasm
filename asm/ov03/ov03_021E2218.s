@@ -6818,17 +6818,17 @@ ov03_func_021E7330: @ 0x021E7330
 	ldr r1, ov03_data_021E73BC
 	ldr r1, [r1]
 	str r0, [r1, #0x94]
-	bl func_02066C08
+	bl NNS_SndInit
 	ldr r0, ov03_data_021E73BC
 	ldr r0, [r0]
 	ldr r1, [r0, #0x94]
-	bl func_02068234
+	bl NNS_SndArcInitOnMemory
 	mov r0, #0
-	bl func_02069518
+	bl NNS_SndArcPlayerSetup
 	ldr r0, ov03_data_021E73BC
 	ldr r0, [r0]
 	add r0, r0, #0x90
-	bl func_02067000
+	bl NNS_SndHandleInit
 	mov r0, #0
 	ldr r1, ov03_data_021E73C4
 	mov r2, r0

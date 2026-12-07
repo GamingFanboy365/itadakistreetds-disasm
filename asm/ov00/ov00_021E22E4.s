@@ -596,7 +596,7 @@ ov00_func_021E2654: @ 0x021E2654
 	ldr r0, [r8, #0x374]
 	bl func_0203F8F8
 	mov r0, #0x49
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021E2AA0:
 	ldr r0, [r8, #0x36c]
 	cmp r0, #0
@@ -1676,12 +1676,12 @@ ov00_func_021E3634: @ 0x021E3634
 	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3818:
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_021E3A70
 	mov r0, #1
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r0, r7
 	mov r1, #0x1c
 	bl Square_ShowLandingEvent
@@ -1827,12 +1827,12 @@ ov00_func_021E3634: @ 0x021E3634
 	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3A38:
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_021E3A70
 	mov r0, #1
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r0, r7
 	mov r1, #6
 	bl Square_ShowLandingEvent
@@ -1949,7 +1949,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 .L_021E3B54:
 	mov r0, #1
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	ldr r0, ov00_data_021E41AC
 	bl BoardMsg_Close
 	b .L_021E3B74
@@ -2244,7 +2244,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	mov r3, #1
 	mov r1, r0
 	str r3, [r2, #8]
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	b .L_021E41A4
 .L_021E3F20:
 	ldr r1, [r7, #0x10]
@@ -2277,7 +2277,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	b .L_021E41A4
 .L_021E3F88:
 	mov r0, #0x51
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov00_data_021E41EC
 	mov r1, r5
 	ldr r0, [r0, #0x3c]
@@ -2860,9 +2860,9 @@ ov00_func_021E45B4: @ 0x021E45B4
 	bl ov00_func_021D7A70
 	mov r0, #0
 	mov r1, r0
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r0, #2
-	bl func_02032200
+	bl Snd_PlayStrm
 	ldr r0, [r4, #0x10]
 	mov r1, #1
 	ldr r0, [r0, #0x2c4]
@@ -3392,7 +3392,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	mov r0, #3
 	str r0, [r4, #4]
 	mov r0, #0x9b
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x10]
 	mov r1, #0xa0
 	str r1, [r0, #0xc0]
@@ -3473,7 +3473,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	mov r0, #0x9b
 	str r3, [r2, #0xc0]
 	str r1, [r4, #4]
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021E4E9C
 .L_021E4DD0:
 	ldr r1, [r4, #0x10]
@@ -4547,7 +4547,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 .L_021E5AF4:
 	mov r0, #0
 	mov r1, #0xa
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	ldr r0, [r4, #0x14]
 	mov r1, #0xc000
 	strh r1, [r0, #0x22]
@@ -4610,7 +4610,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	mov r2, #1
 	mov r0, #0x8f
 	str r2, [r1]
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov00_data_021E5C9C
 	mov r1, #1
 	str r1, [r0, #0x1c]
@@ -4619,7 +4619,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	strh r0, [r4, #0xc]
 	pop {r4, pc}
 .L_021E5C08:
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	popne {r4, pc}
 	ldrsh r0, [r4, #0xc]
@@ -4633,7 +4633,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	mov r0, #1
 	str r0, [r1]
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, [r4, #0x14]
 	mov r0, #0
 	str r0, [r1, #0xc]
@@ -4651,7 +4651,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	bl Bank_OfferStockPurchase
 	mov r0, #1
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	pop {r4, pc}
 	.global ov00_data_021E5C8C
 ov00_data_021E5C8C: @ 0x021E5C8C
@@ -10174,14 +10174,14 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 	mov r2, #0x10
 	bl BoardMsg_ShowMsg
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r6, #0x44]
 	add r0, r0, #1
 	str r0, [r6, #0x44]
 	pop {r4, r5, r6, pc}
 .L_021EA204:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov00_data_021EA278
 	mov r0, #0x180
 	mov r2, #8
@@ -10194,7 +10194,7 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 	pop {r4, r5, r6, pc}
 .L_021EA234:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r6
 	mov r1, #9
 	bl Trade_SellShopNegotiate
@@ -10251,7 +10251,7 @@ ov00_func_021EA294: @ 0x021EA294
 	pop {r4, pc}
 .L_021EA2B8:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov00_data_021EA368
 	ldr r1, ov00_data_021EA36C
 	ldrsh r0, [r0, #0x24]
@@ -10285,7 +10285,7 @@ ov00_func_021EA294: @ 0x021EA294
 	pop {r4, pc}
 .L_021EA338:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov00_data_021EA374
 	mov r0, #0x180
 	mov r2, #8

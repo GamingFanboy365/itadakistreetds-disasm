@@ -9345,12 +9345,12 @@ func_0204F810: @ 0x0204F810
 	ldrsh r0, [r1]
 	cmp r0, #0
 	bne .L_0204F858
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_0204F858
 	mov r0, #1
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r1, #0x28
 	mov r0, r4
 	str r1, [r4, #0xc0]

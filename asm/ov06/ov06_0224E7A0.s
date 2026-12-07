@@ -1290,7 +1290,7 @@ ov06_func_0224F858: @ 0x0224F858
 	str r2, [sp, #0x14]
 	bl func_0203F3C8
 	mov r0, #0x6e
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x18
 	str r0, [r4, #0x94]
 	mov r0, #2
@@ -1330,7 +1330,7 @@ ov06_func_0224F858: @ 0x0224F858
 	b .L_0224FA54
 .L_0224F990:
 	mov r0, #0x6f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #5
 	str r0, [r4, #0x7c]
 .L_0224F9A0:
@@ -1366,7 +1366,7 @@ ov06_func_0224F858: @ 0x0224F858
 	str r0, [r4, #0x90]
 	bne .L_0224FA1C
 	mov r0, #0x7b
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_0224FA1C:
 	ldr r2, [r4, #0x80]
 	ldr r0, [r4, #0x8c]

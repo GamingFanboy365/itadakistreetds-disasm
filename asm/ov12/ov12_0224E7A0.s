@@ -550,7 +550,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	cmp r0, #0x3c
 	poplt {r4, r5, r6, pc}
 	mov r0, #0x18
-	bl func_02032200
+	bl Snd_PlayStrm
 	mov r0, r4
 	bl ov12_func_0224FA9C
 	mov r0, r4
@@ -567,7 +567,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	cmp r0, #0x50
 	poplt {r4, r5, r6, pc}
 	mov r0, #0x69
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	bl ov12_func_0224F318
 	ldr r0, ov12_data_0224F14C
@@ -594,7 +594,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	popne {r4, r5, r6, pc}
 	mov r0, #0x69
 	mov r1, #0xa
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 	mov r0, #0
 	str r0, [r4, #0x580]
 	str r0, [r4, #0x530]

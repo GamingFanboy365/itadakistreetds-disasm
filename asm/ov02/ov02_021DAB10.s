@@ -4400,7 +4400,7 @@ SceneEdLogo_Init: @ 0x021DE42C
 	ldr r2, ov02_data_021DE518
 	bl func_02041C9C
 	mov r0, #0x27
-	bl func_02031F74
+	bl Snd_PlayBgm
 	mov r0, #1
 	mov r1, #0x800
 	bl func_020319A0
@@ -4873,7 +4873,7 @@ SceneEdLogo_Update: @ 0x021DE51C
 	str r4, [r3, #0x70]
 	bl func_020319FC
 	mov r0, #0x5a
-	bl func_020320D0
+	bl Snd_FadeOutBgm
 	b .L_021DEC70
 .L_021DEBA8:
 	mov r0, #0x178
@@ -6310,7 +6310,7 @@ SceneEnding_Init: @ 0x021DFC60
 	orr r2, r2, #2
 	strh r2, [r3, #2]
 	strh ip, [r1, #0x70]
-	bl func_02031F74
+	bl Snd_PlayBgm
 	ldr r1, ov02_data_021DFD68
 	mov r0, #2
 	bl func_020319A0
@@ -6470,7 +6470,7 @@ SceneEnding_Update: @ 0x021DFD6C
 	cmp r0, #0x32
 	bne .L_021E0DFC
 	mov r0, #0x5a
-	bl func_020320D0
+	bl Snd_FadeOutBgm
 	b .L_021E0DFC
 .L_021DFF4C:
 	ldr r0, ov02_data_021E0D14
@@ -6556,7 +6556,7 @@ SceneEnding_Update: @ 0x021DFD6C
 	mov r2, #1
 	mov r0, #0x25
 	str r2, [r1, #0x7c]
-	bl func_02031F74
+	bl Snd_PlayBgm
 	mov r0, r4
 	ldrh r0, [r0, #0x6c]
 	add r0, r0, #1
@@ -9874,7 +9874,7 @@ ov02_func_021E2634: @ 0x021E2634
 	cmp r0, #1
 	bne .L_021E2CE4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x18]

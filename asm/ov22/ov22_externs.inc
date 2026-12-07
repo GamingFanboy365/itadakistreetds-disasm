@@ -120,20 +120,20 @@
 	.type Vram_DisableAllBanks, %function
 	.set Scene_SetNext, 0x02031C68
 	.type Scene_SetNext, %function
-	.set func_02031EA0, 0x02031EA0
-	.type func_02031EA0, %function
-	.set func_02031F10, 0x02031F10
-	.type func_02031F10, %function
-	.set func_02031F74, 0x02031F74
-	.type func_02031F74, %function
-	.set func_02032088, 0x02032088
-	.type func_02032088, %function
-	.set func_0203215C, 0x0203215C
-	.type func_0203215C, %function
-	.set func_02032200, 0x02032200
-	.type func_02032200, %function
-	.set func_02032228, 0x02032228
-	.type func_02032228, %function
+	.set Snd_LoadGroupLevel1, 0x02031EA0
+	.type Snd_LoadGroupLevel1, %function
+	.set Snd_LoadGroupLevel2, 0x02031F10
+	.type Snd_LoadGroupLevel2, %function
+	.set Snd_PlayBgm, 0x02031F74
+	.type Snd_PlayBgm, %function
+	.set Snd_FadeBgmVolume, 0x02032088
+	.type Snd_FadeBgmVolume, %function
+	.set Snd_PlaySe, 0x0203215C
+	.type Snd_PlaySe, %function
+	.set Snd_PlayStrm, 0x02032200
+	.type Snd_PlayStrm, %function
+	.set Snd_IsStrmPlaying, 0x02032228
+	.type Snd_IsStrmPlaying, %function
 	.set Mem_Alloc, 0x020322E8
 	.type Mem_Alloc, %function
 	.set Mem_Free, 0x02032364

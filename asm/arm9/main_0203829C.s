@@ -7366,11 +7366,11 @@ func_0203DFA8: @ 0x0203DFA8
 	mov r4, r2
 	beq .L_0203DFC8
 	mov r0, #8
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_0203DFD0
 .L_0203DFC8:
 	mov r0, #0x58
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_0203DFD0:
 	mov r0, #0x84
 	bl Mem_AllocRounded
@@ -7593,21 +7593,21 @@ func_0203E238: @ 0x0203E238
 	bgt .L_0203E29C
 	mov r0, #0x4d
 	mov sl, r4
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_0203E2F4
 .L_0203E29C:
 	cmp sb, #0x64
 	bgt .L_0203E2B4
 	mov r0, #0x4e
 	mov sl, r5
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_0203E2F4
 .L_0203E2B4:
 	cmp sb, #0x3e8
 	bgt .L_0203E2CC
 	mov r0, #0x4f
 	mov sl, r6
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_0203E2F4
 .L_0203E2CC:
 	ldr r0, data_0203E388
@@ -7615,12 +7615,12 @@ func_0203E238: @ 0x0203E238
 	bgt .L_0203E2E8
 	mov r0, #0x4f
 	mov sl, r7
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_0203E2F4
 .L_0203E2E8:
 	mov r0, #0x50
 	mov sl, r8
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_0203E2F4:
 	ldr r0, [sl]
 	str r0, [sp, #8]
@@ -8262,7 +8262,7 @@ func_0203EB04: @ 0x0203EB04
 	cmp r4, #0
 	beq .L_0203EB88
 	mov r0, #0x52
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r6
 	mov r1, #0
 	bl func_0203EC7C
@@ -8775,7 +8775,7 @@ func_0203F100: @ 0x0203F100
 	str ip, [sp]
 	bl func_0203DB98
 	mov r0, #0x6e
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
@@ -9054,14 +9054,14 @@ func_0203F404: @ 0x0203F404
 	b .L_0203F5AC
 .L_0203F54C:
 	mov r0, #0x16
-	bl func_02032244
+	bl Snd_PlayStrmDuckSubBgm
 	ldr r0, [r6, #0x14]
 	add r0, r0, #0x4000
 	str r0, [r6, #0x14]
 	b .L_0203F5B4
 .L_0203F564:
 	mov r0, #0x15
-	bl func_02032200
+	bl Snd_PlayStrm
 	ldr r0, [r6, #0x18]
 	add r0, r0, #0x11000
 	str r0, [r6, #0x18]
@@ -9071,19 +9071,19 @@ func_0203F404: @ 0x0203F404
 	b .L_0203F5B4
 .L_0203F588:
 	mov r0, #0x13
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_0203F5B4
 .L_0203F594:
 	mov r0, #0x1a
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_0203F5B4
 .L_0203F5A0:
 	mov r0, #0x1b
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_0203F5B4
 .L_0203F5AC:
 	mov r0, #0x9a
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_0203F5B4:
 	mov r0, r6
 	add sp, sp, #4
@@ -9253,7 +9253,7 @@ func_0203F6D0: @ 0x0203F6D0
 	pophi {r3, r4, r5, r6, r7, r8, pc}
 	cmp r0, #0
 	bne .L_0203F7A8
-	bl func_02032264
+	bl Snd_UpdateStrmDuck
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -9612,7 +9612,7 @@ func_0203FBAC: @ 0x0203FBAC
 	mov r5, r0
 	movne r0, #0x5d
 	moveq r0, #0x5e
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x78
 	bl Mem_AllocRounded
 	movs r1, r0
@@ -9875,7 +9875,7 @@ func_0203FEB8: @ 0x0203FEB8
 	mov r5, r0
 	movne r0, #0x5f
 	moveq r0, #0x60
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x7c
 	bl Mem_AllocRounded
 	movs r1, r0
@@ -10214,7 +10214,7 @@ func_02040248: @ 0x02040248
 	mov r1, r5
 	bl func_02042D18
 	mov r0, #0x4c
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0x24
 	pop {r4, r5, pc}
 	.global data_020402E8

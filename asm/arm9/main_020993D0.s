@@ -2151,7 +2151,7 @@ func_0209AD20: @ 0x0209AD20
 	ldrsb r0, [r4]
 	bl func_0209B144
 	mov r0, #0x9c
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_0209AE0C:
 	mov r0, #8
 	pop {r4, pc}
@@ -2498,7 +2498,7 @@ func_0209B234: @ 0x0209B234
 	cmp r0, #0
 	beq .L_0209B2AC
 	mov r0, #0x95
-	bl func_0203215C
+	bl Snd_PlaySe
 	lsl r0, sl, #0x18
 	asr r0, r0, #0x18
 	bl func_0209B144

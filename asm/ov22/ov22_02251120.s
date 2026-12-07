@@ -202,11 +202,11 @@ SceneCasino4_Init: @ 0x02251154
 	bl func_020AE6B0
 .L_022513E0:
 	mov r0, #1
-	bl func_02031EA0
+	bl Snd_LoadGroupLevel1
 	mov r0, #0
-	bl func_02031F10
+	bl Snd_LoadGroupLevel2
 	mov r0, #0x31
-	bl func_02031F74
+	bl Snd_PlayBgm
 	ldr r0, ov22_data_02251410
 	mov r1, #0x11
 	mov r2, #0
@@ -1944,7 +1944,7 @@ ov22_func_022529EC: @ 0x022529EC
 	add r1, r2, r7, lsl #2
 	ldr r1, [r1, #0x28]
 	str r1, [r2, #0x64]
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov22_data_02252AF4
 	mov r1, #0
 	ldr r0, [r0]
@@ -2021,7 +2021,7 @@ ov22_func_02252AF8: @ 0x02252AF8
 	add r1, r2, r7, lsl #2
 	ldr r1, [r1, #0x28]
 	str r1, [r2, #0x64]
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov22_data_02252C00
 	mov r1, #0
 	ldr r0, [r0]
@@ -2128,7 +2128,7 @@ ov22_func_02252C94: @ 0x02252C94
 	strb r3, [r2, #0x1c]
 	ldr r1, [r1]
 	strb r4, [r1, #0x1d]
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, pc}
 	.global ov22_data_02252D4C
 ov22_data_02252D4C: @ 0x02252D4C
@@ -3774,7 +3774,7 @@ ov22_func_02254200: @ 0x02254200
 	str r4, [r5, #0x38]
 	bl ov22_func_0225412C
 	mov r0, #0x87
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov22_data_02254240
 	str r0, [r5, #0xc]
 	pop {r3, r4, r5, pc}
@@ -3875,7 +3875,7 @@ ov22_func_02254314: @ 0x02254314
 	cmp r1, #7
 	bne .L_02254360
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 .L_02254360:
 	ldr r0, ov22_data_02254370
 	str r0, [r4, #0xc]
@@ -3919,7 +3919,7 @@ ov22_func_022543C4: @ 0x022543C4
 	ldr r0, [r4, #0x20]
 	add r0, r0, #1
 	str r0, [r4, #0x20]
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	popne {r4, pc}
 	mov r1, #0x80
@@ -3929,7 +3929,7 @@ ov22_func_022543C4: @ 0x022543C4
 	str r3, [r4, #0x20]
 	bl ov22_func_0225412C
 	mov r0, #0x88
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov22_data_02254410
 	str r0, [r4, #0xc]
 	pop {r4, pc}
@@ -3957,7 +3957,7 @@ ov22_func_02254414: @ 0x02254414
 	bl ov22_func_0225412C
 	mov r0, #1
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	ldr r0, [r4]
 	ldr r3, ov22_data_022544BC
 	ldrsb r2, [r0, #1]
@@ -4050,7 +4050,7 @@ ov22_func_02254548: @ 0x02254548
 	mov r1, #0
 	mov r0, #0x89
 	strh r1, [r4, #0x30]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [r4, #0xc]
 	pop {r4, pc}
@@ -4281,7 +4281,7 @@ ov22_func_02254890: @ 0x02254890
 	cmp r0, #4
 	popne {r3, pc}
 	mov r0, #5
-	bl func_02032200
+	bl Snd_PlayStrm
 	pop {r3, pc}
 
 	arm_func_start ov22_func_022548BC
@@ -5272,7 +5272,7 @@ ov22_func_022554EC: @ 0x022554EC
 	add r1, r0, #8
 	mov r0, #0x9a
 	str r1, [r5, #0x48]
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov22_data_02255554
 	str r4, [r5, #0x4c]
 	str r0, [r5, #0x50]

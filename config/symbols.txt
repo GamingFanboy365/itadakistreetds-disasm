@@ -1508,11 +1508,11 @@ arm9 020549C4 CasinoWin_Init               # (win, bg, first tile, n, [sp] load 
 arm9 02054AD8 CasinoWin_LoadFrameTiles     # WinFrame_LoadTiles(win+0x18C)
 arm9 02054AE8 CasinoWin_Update             # while +0x28 != 0: CasinoWin_TypeStep, WinFrame_Draw, text tile map (func_02045D58), CasinoWin_BlinkMarker
 arm9 02054B58 CasinoWin_Close              # +0x28/+0x38/+0x3C = 0; func_0203BE98(+0x184, group 0x12); func_0203BF58
-arm9 02054B88 CasinoWin_SetChoice          # (win, 1/2): +0x2C; mode 2 highlights button 0x2C/0x2D (func_02055128), other values clear group 0x12
+arm9 02054B88 CasinoWin_SetChoice          # (win, 1/2): +0x2C; mode 2 highlights button 0x2C/0x2D (CasinoWin_HighlightButton), other values clear group 0x12
 arm9 02054BE4 CasinoWin_Layout             # (win, row, pal, style, w, h, text) -> text px width; w = max(ceil(px/8), w)+1 rounded to even, h = lines*2 or h, centred at column (30-w)/2
 arm9 02054C9C CasinoWin_DrawText           # (win, row, pal, style, w, h, text): lines into the 0x0219CEA0 scratch (colour 3), queued copy to +0x4C (func_020332A8)
 arm9 02054DF4 CasinoWin_StartTypedText     # (win, row, pal, style, w, h, text, len): clears tiles, Mem_Alloc text copy +0x170, timer +0x16C = 0x6000, +0x178 = 1
-arm9 02054EA8 CasinoWin_TypeStep           # +0x16C -= 0x1000; at <= 0 up to 3 TextCanvas_PutNextChar + func_0203215C(0x92); frees +0x170 at the end
+arm9 02054EA8 CasinoWin_TypeStep           # +0x16C -= 0x1000; at <= 0 up to 3 TextCanvas_PutNextChar + Snd_PlaySe(0x92); frees +0x170 at the end
 arm9 0205500C CasinoWin_SetPageBreakMarker # (win, dst, x, y): +0x17C/+0x180/+0x182, +0x38 = 1, +0x40 = 0; for text code 0x48
 arm9 02055030 CasinoWin_BlinkMarker        # if +0x38: +0x40 += 0x19A, bit 12 picks the string at 0x020BEDB4 or 0x020BEDB8, drawn by func_020436BC
 arm9 020550C4 CasinoWin_AddButton          # (win, x, kind, id): func_0203B73C(+0x184, x>>12 | (+0x34>>12)<<16, kind, 0, id, group 0x12)
@@ -1525,11 +1525,11 @@ arm9 02055380 CasinoWin_ShowChoiceMsg      # (win, row, pal, style, typed, msg_i
 arm9 02055400 CasinoWin_ShowChoiceMsgSized # (win, row, pal, style, w, h, typed, msg_id, ...): push {r0-r3}; CasinoWin_ShowChoiceText
 arm9 02055480 CasinoWin_ShowChoiceText     # as ShowText, then +0x28 = 2, +0x2C = 0, buttons kind 0x3A id 0x2C at x 84 / kind 0x3B id 0x2D at x 132, func_0203BEFC(pal, 0x9E)
 arm9 020555B0 CasinoWin_ReadChoiceKeys     # (win, scene, &cmd): keys at scene+0x14E -> 10/11 (left/right), 0x15, 0x16; ext_arm_021D6A14
-arm9 0205564C CasinoWin_HandleChoiceCmd    # (win, &cmd): 10/11 SetChoice 1/2 + func_0203215C(0x93); 0x15 -> returns +0x2C; 0x16 SetChoice 2, returns 0xF
+arm9 0205564C CasinoWin_HandleChoiceCmd    # (win, &cmd): 10/11 SetChoice 1/2 + Snd_PlaySe(0x93); 0x15 -> returns +0x2C; 0x16 SetChoice 2, returns 0xF
 arm9 02055700 CasinoWin_ShowOneButtonMsgSized  # (win, row, pal, style, w, h, typed, msg_id, ...): push {r0-r3}; CasinoWin_ShowOneButtonText
 arm9 02055780 CasinoWin_ShowOneButtonText  # as ShowText, then +0x28 = 3, button kind 0x49 id 0x3B at x 108, highlighted, func_0203BEFC(pal, 0x9E)
 arm9 020558A4 CasinoWin_ReadOneButtonKeys  # (win, scene, &cmd): scene+0x14E bit 0 -> 0x15; ext_arm_021D6A14(0x02228CD8, 0 or 5, scene+0x160, -1)
-arm9 020558F8 CasinoWin_HandleOneButtonCmd # (win, &cmd): 0x15 -> *cmd = 1, func_0203215C(0x8F), returns 1; else 0
+arm9 020558F8 CasinoWin_HandleOneButtonCmd # (win, &cmd): 0x15 -> *cmd = 1, Snd_PlaySe(0x8F), returns 1; else 0
 #     Window frame from /casino/casi_win.icg: +0 vtable 0x020BEDEC, +4 bg, +8 first tile (also used by the ov00 BoardMsg at +0x4C).
 arm9 020549A8 WinFrame_Destruct            # bx lr; vtable 0x020BEDEC[0]
 arm9 02055A6C WinFrame_Delete              # vtable 0x020BEDEC[1]: Mem_FreeThunk(this)
@@ -1628,3 +1628,156 @@ arm9 02059CF8 Camera_FollowObject               # (cam, obj): +0x7C = obj; goal 
 arm9 02059DC0 Camera_SnapToGoal                 # target, distance and angles = goal +0x60..+0x72
 ov00 021DB6CC BoardCmdStart58_CameraFollowPlayer  # cmd 88: Camera_FollowObject(board camera, player arg0 + 4)
 ov00 021DB714 BoardCmdStart59_CameraSnapToGoal  # cmd 89: Camera_SnapToGoal(board camera)
+
+# --- sound: game wrappers (main_02030254.s). gSound = 0x020D4610 (0xC80C0 bytes, cleared by Snd_Init) ---
+arm9 02031D04 Snd_Init                 # NNS_SndInit, NNS_SndHeapCreate(0x020D46B4, 0xC8000), NNS_SndArcInit(arc, "/sound_data.sdat", heap, 0), ArcPlayerSetup, ArcStrmInit(10), LoadGroup(2 = GROUP_SE_SYSTEM), 3 seq handles + strm handle init, heap level saved
+arm9 02031DF4 Snd_Shutdown             # Snd_StopAll, NNS_SndHandleReleaseSeq x3, NNS_SndStrmHandleRelease, NNS_SndHeapDestroy
+arm9 02031E40 Snd_Main                 # NNS_SndMain; starts the queued BGM (0x0219C6C8) once the BGM handle is free
+arm9 02031E74 Snd_StopAll              # NNS_SndStopSoundAll, clears current/queued BGM
+arm9 02031E94 Snd_SetMasterVolume      # tail call NNS_SndSetMasterVolume
+arm9 02031EA0 Snd_LoadGroupLevel1      # (groupNo | -1): heap back to post-init level, NNS_SndArcLoadGroup, save level; callers pass 0/1/4 (GROUP_SE_VS/CASINO/TP)
+arm9 02031F10 Snd_LoadGroupLevel2      # (groupNo | -1): same, one heap level higher
+arm9 02031F74 Snd_PlayBgm              # (seqNo): heap level 2, NNS_SndArcLoadSeq, NNS_SndArcPlayerStartSeq(BGM handle 0x020D46A0); ids 0x21-0x45 = BGM_001..037; stores current BGM
+arm9 02031FE4 Snd_PlaySubBgm           # (seqNo): loads above the BGM, starts it on handle 0x020D46A4; callers first mute + pause the BGM; ids 0x29-0x2B
+arm9 02032030 Snd_StopBgm              # NNS_SndPlayerStopSeq(BGM, 0), current BGM = 0
+arm9 02032058 Snd_StopSubBgm           # NNS_SndPlayerStopSeq(sub handle, 0)
+arm9 02032070 Snd_PauseBgm             # (flag): NNS_SndPlayerPause(BGM)
+arm9 02032088 Snd_FadeBgmVolume        # (on, frames): NNS_SndPlayerMoveVolume(BGM, on ? 127 : 0, frames)
+arm9 020320AC Snd_FadeSubBgmVolume     # (on, frames): same on the sub handle
+arm9 020320D0 Snd_FadeOutBgm           # (frames): NNS_SndPlayerStopSeq(BGM, frames), clears current + queued BGM
+arm9 020320FC Snd_FadeOutBgmThenPlay   # (frames, seqNo): Snd_FadeOutBgm, queues seqNo for Snd_Main
+arm9 02032118 Snd_GetCurrentBgm        # current BGM seqNo (0 = none)
+arm9 02032128 Snd_IsBgmStopped         # BGM handle has no seq player
+arm9 02032144 Snd_SetBgmVolume         # (vol): NNS_SndPlayerSetVolume(BGM)
+arm9 0203215C Snd_PlaySe               # (seqNo): NNS_SndArcPlayerStartSeq(SE handle 0x020D46A8); 775 calls, ids 0x47-0xA6 = SE_*
+arm9 02032174 Snd_PlaySeEx             # (seqNo, playerNo, bankNo, prio): NNS_SndArcPlayerStartSeqEx(SE handle)
+arm9 0203218C Snd_PlaySeFadeIn         # (seqNo, frames): Snd_PlaySe-like start, then MoveVolume(SE, 127, frames) (player fader starts at 0)
+arm9 020321BC Snd_SetSePitch           # (seqNo, pitch): if the SE handle plays seqNo, NNS_SndPlayerSetTrackPitch(0xFFFF, pitch)
+arm9 020321F4 Snd_StopSeqBySeqNo       # tail call NNS_SndPlayerStopSeqBySeqNo(seqNo, frames)
+arm9 02032200 Snd_PlayStrm             # (strmNo): NNS_SndArcStrmStart(strm handle 0x020D46AC, strmNo, 0); ids 2-0x1B (ME_*/SE_* streams)
+arm9 0203221C Snd_StopAllStrm          # tail call NNS_SndArcStrmStopAll(frames)
+arm9 02032228 Snd_IsStrmPlaying        # strm handle has a player
+arm9 02032244 Snd_PlayStrmDuckSubBgm   # (strmNo): Snd_FadeSubBgmVolume(0, 8), Snd_PlayStrm
+arm9 02032264 Snd_UpdateStrmDuck       # TRUE while the stream plays; else Snd_StopAllStrm(8), Snd_FadeSubBgmVolume(1, 8), FALSE
+
+# --- NitroSystem sound, [A] = byte-identical (relocs/branch offsets masked) to pret/pokediamond arm9/asm/NNS_SND_*.s ---
+arm9 02066C90 NNS_SndMain                      # [A] 12 insns
+arm9 02066D20 sndmain_BeginSleep               # [A] static BeginSleep (main.c); prefix keeps the label unique
+arm9 02066D58 sndmain_EndSleep                 # [A] static EndSleep (main.c), tail call NNSi_SndCaptureEndSleep
+arm9 02066DDC NNS_SndUnlockCapture             # [A]
+arm9 02066E7C NNS_SndPlayerSetPlayableSeqCount # [A]
+arm9 02066E9C NNS_SndPlayerSetAllocatableChannel # [A]
+arm9 02066F48 NNS_SndPlayerStopSeq             # [A] (handle, fade) -> NNSi_SndPlayerStopSeq (same bytes as ..Pause, told apart by target)
+arm9 02066FF0 NNS_SndPlayerPause               # [A] (handle, flag) -> NNSi_SndPlayerPause
+arm9 02067000 NNS_SndHandleInit                # [A]
+arm9 0206700C NNS_SndHandleReleaseSeq          # [A]
+arm9 02067024 NNS_SndPlayerSetVolume           # [A] extVolume (+0x41)
+arm9 02067034 NNS_SndPlayerSetInitialVolume    # [A] initVolume (+0x40)
+arm9 020670C4 NNS_SndPlayerSetSeqArcNo         # [A]
+arm9 020670EC NNS_SndPlayerGetSeqNo            # [A]
+arm9 020673C0 NNSi_SndPlayerFreeSeqPlayer      # [A]
+arm9 02067490 NNSi_SndPlayerAllocHeap          # [A]
+arm9 020674E4 InitPlayer                       # [A] static (player.c)
+arm9 020675D0 ForceStopSeq                     # [A] static (player.c)
+arm9 020676F4 PlayerHeapDisposeCallback        # [A] static (player.c)
+arm9 02067744 SetPlayerPriority                # [A] static (player.c)
+arm9 02067878 NNS_SndStrmFreeChannel           # [A]
+arm9 02067A40 NNS_SndStrmStart                 # [A]
+arm9 02067BC0 ShutdownStrm                     # [A] static (stream.c)
+arm9 02067BF0 sndstrm_AlarmCallback            # [A] static AlarmCallback (stream.c)
+arm9 02067CB0 sndstrm_BeginSleep               # [A] static BeginSleep (stream.c)
+arm9 02067CFC sndstrm_EndSleep                 # [A] static EndSleep (stream.c)
+arm9 02067FE0 NNS_SndArcInit                   # [A] (arc, path, heap, symbolLoadFlag)
+arm9 020682F4 NNS_SndArcSetCurrent             # [A]
+arm9 0206830C NNS_SndArcGetCurrent             # [A]
+arm9 0206831C NNS_SndArcGetSeqInfo             # [A]
+arm9 02068380 NNS_SndArcGetSeqArcInfo          # [A]
+arm9 020683E4 NNS_SndArcGetBankInfo            # [A]
+arm9 02068448 NNS_SndArcGetWaveArcInfo         # [A]
+arm9 02068510 NNS_SndArcGetPlayerInfo          # [A]
+arm9 020685D8 NNS_SndArcGetGroupInfo           # [A]
+arm9 02068664 NNS_SndArcGetFileSize            # [A]
+arm9 0206868C NNS_SndArcReadFile               # [A]
+arm9 02068724 NNS_SndArcGetFileAddress         # [A]
+arm9 0206874C NNS_SndArcSetFileAddress         # [A]
+arm9 02068768 InfoDisposeCallback              # [A] static (sndarc.c)
+arm9 02068774 FatDisposeCallback               # [A] static (sndarc.c)
+arm9 02068780 SymbolDisposeCallback            # [A] static (sndarc.c)
+arm9 020687FC NNS_SndHeapDestroy               # [A]
+arm9 020688D0 NNS_SndHeapAlloc                 # [A]
+arm9 02068938 NNS_SndHeapSaveState             # [A]
+arm9 02068A58 InitHeapSection                  # [A] static (heap.c)
+arm9 02068AD8 EraseSync                        # [A] static (heap.c)
+arm9 02069328 WaveArcTableDisposeCallback      # [A] static (sndarc_loader.c)
+arm9 020697E8 StartSeqArc                      # [A] static (sndarc_player.c)
+arm9 0206B080 NNSi_SndFaderGet                 # [A]
+arm9 0206B0B4 NNSi_SndFaderUpdate              # [A]
+arm9 0206B0CC NNSi_SndFaderIsFinished          # [A]
+
+# --- [B] = not byte-identical (newer compiler/library), but calls/logic match the function of that name in the public
+#     ntrtwl/NitroSystem (071126) source + headers, and the address order follows that source file's function order ---
+arm9 02066C08 NNS_SndInit                      # [B] once-flag, SND_Init, PM pre/post sleep callbacks, InitResourceMgr, CaptureInit, PlayerInit
+arm9 02066CC0 NNS_SndSetMasterVolume           # [B] tail call into the SND layer
+arm9 02066CCC NNS_SndStopSoundAll              # [B] StopSeqAll(0), ArcStrmStopAll(0), CaptureStop, StopTimer, flush + wait
+arm9 02066D64 NNS_SndLockChannel               # [B]
+arm9 02066DAC NNS_SndUnlockChannel             # [B]
+arm9 02066DF8 NNS_SndAllocAlarm                # [B] first free bit of 8
+arm9 02066E40 NNS_SndFreeAlarm                 # [B]
+arm9 02066E60 NNSi_SndInitResourceMgr          # [B]
+arm9 02066EB4 NNS_SndPlayerCreateHeap          # [B] (playerNo, heap, size)
+arm9 02066F58 NNS_SndPlayerStopSeqBySeqNo      # [B] 16 players, status!=0 && seqType==1 && seqNo==arg
+arm9 02066FB0 NNS_SndPlayerStopSeqAll          # [B]
+arm9 02067044 NNS_SndPlayerMoveVolume          # [B] (handle, vol, frames): FaderSet(&p->fader, vol<<8, frames) unless fading out
+arm9 0206706C NNS_SndPlayerSetChannelPriority  # [B]
+arm9 02067088 NNS_SndPlayerSetTrackPitch       # [B]
+arm9 020670A4 NNS_SndPlayerSetSeqNo            # [B] seqType = 1, seqNo
+arm9 02067110 NNSi_SndPlayerInit               # [B]
+arm9 020671C4 NNSi_SndPlayerMain               # [B]
+arm9 02067328 NNSi_SndPlayerAllocSeqPlayer     # [B]
+arm9 020673CC NNSi_SndPlayerStartSeq           # [B]
+arm9 0206741C NNSi_SndPlayerStopSeq            # [B] fade 0 -> ForceStopSeq, else fader to 0, prio 0, status 2
+arm9 02067468 NNSi_SndPlayerPause              # [B]
+arm9 020677A4 NNS_SndStrmInit                  # [B]
+arm9 0206781C NNS_SndStrmAllocChannel          # [B]
+arm9 020678A0 NNS_SndStrmSetup                 # [B]
+arm9 02067A94 NNS_SndStrmStop                  # [B]
+arm9 02067AB0 NNS_SndStrmSetVolume             # [B]
+arm9 02067B1C NNS_SndStrmSetChannelPan         # [B]
+arm9 02067D6C NNSi_SndCaptureInit              # [B]
+arm9 02067D84 NNSi_SndCaptureMain              # [B]
+arm9 02067E0C NNSi_SndCaptureStop              # [B]
+arm9 02067EFC NNSi_SndCaptureBeginSleep        # [B]
+arm9 02067F5C NNSi_SndCaptureEndSleep          # [B]
+arm9 0206805C NNS_SndArcSetup                  # [B] reads header/info/fat/symbol blocks into the heap
+arm9 02068234 NNS_SndArcInitOnMemory           # [B]
+arm9 020684AC NNS_SndArcGetStrmInfo            # [B]
+arm9 02068574 NNS_SndArcGetStrmPlayerInfo      # [B]
+arm9 0206863C NNS_SndArcGetFileOffset          # [B]
+arm9 02068704 NNS_SndArcGetFileID              # [B]
+arm9 0206878C NNS_SndHeapCreate                # [B] (buffer, size)
+arm9 02068814 NNS_SndHeapClear                 # [B]
+arm9 02068984 NNS_SndHeapLoadState             # [B] (heap, level)
+arm9 02068AF8 NNS_SndArcLoadGroup              # [B] (groupNo, heap)
+arm9 02068B10 NNS_SndArcLoadSeq                # [B] (seqNo, heap)
+arm9 02068B3C NNSi_SndArcLoadGroup             # [B]
+arm9 02068C40 NNSi_SndArcLoadSeq               # [B]
+arm9 02068CC4 NNSi_SndArcLoadSeqArc            # [B]
+arm9 02068D24 NNSi_SndArcLoadBank              # [B]
+arm9 02068E64 NNSi_SndArcLoadWaveArc           # [B]
+arm9 02068EF0 NNSi_SndArcLoadFile              # [B]
+arm9 02069518 NNS_SndArcPlayerSetup            # [B] (heap)
+arm9 020695B4 NNS_SndArcPlayerStartSeq         # [B] (handle, seqNo)
+arm9 020695FC NNS_SndArcPlayerStartSeqEx       # [B] (handle, playerNo, bankNo, prio, seqNo)
+arm9 0206966C NNS_SndArcPlayerStartSeqArc      # [B]
+arm9 020698AC NNS_SndArcStrmInit               # [B] (threadPrio, heap)
+arm9 020699B0 NNS_SndArcStrmSetupPlayer        # [B]
+arm9 02069A78 NNS_SndArcStrmPrepare            # [B]
+arm9 02069AD4 NNS_SndArcStrmStartPrepared      # [B]
+arm9 02069AEC NNS_SndArcStrmStart              # [B] (handle, strmNo, offset)
+arm9 02069B14 NNS_SndArcStrmStopAll            # [B] (fade), 4 strm players of 0x170
+arm9 02069B58 NNS_SndStrmHandleInit            # [B]
+arm9 02069B64 NNS_SndStrmHandleRelease         # [B]
+arm9 02069B7C NNSi_SndArcStrmMain              # [B]
+arm9 0206B000 NNSi_SndSeqArcGetSeqInfo         # [B]
+arm9 0206B040 NNSi_SndFaderInit                # [B]
+arm9 0206B058 NNSi_SndFaderSet                 # [B] (fader, target, frames)

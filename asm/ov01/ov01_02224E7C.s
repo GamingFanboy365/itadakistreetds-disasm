@@ -980,7 +980,7 @@ ov01_func_022259E8: @ 0x022259E8
 	cmp r0, r1
 	beq .L_02225D00
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02225E14
 	ldr r0, [r0, #0x3c]
 	cmp r0, #0
@@ -1109,7 +1109,7 @@ ov01_func_022259E8: @ 0x022259E8
 	cmp r0, #0
 	beq .L_02225DC0
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02225E0C
 	ldr r1, ov01_data_02225E38
 	ldrh r2, [r0, #0x48]
@@ -1150,7 +1150,7 @@ ov01_func_022259E8: @ 0x022259E8
 	pop {r3, r4, r5, r6, pc}
 .L_02225DC0:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L_02225DD0:
@@ -1158,7 +1158,7 @@ ov01_func_022259E8: @ 0x022259E8
 	addeq sp, sp, #0xc
 	popeq {r3, r4, r5, r6, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r3, ov01_data_02225E14
 	mov r4, #9
 	mov r0, #3
@@ -1720,7 +1720,7 @@ Park_AskPlayerName: @ 0x02226424
 	str r2, [r0, #0x4b8]
 	mov r0, #0x23
 	strh r2, [r1, #0xc4]
-	bl func_02031F74
+	bl Snd_PlayBgm
 	mov r3, #0
 	ldr r1, ov01_data_02226B30
 	mov r2, r3
@@ -2372,7 +2372,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, #1
 	bne .L_0222833C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02227B8C
 	mov r3, #0
 .L_02226D00:
@@ -2395,9 +2395,9 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	ldr r0, [r1, #0x47c]
 	cmp r0, #1
 	bne .L_02226D88
-	bl func_02032030
+	bl Snd_StopBgm
 	mov r0, #5
-	bl func_02032200
+	bl Snd_PlayStrm
 	ldr r1, ov01_data_02227B84
 	mov r3, #0
 	ldr r0, ov01_data_02227B90
@@ -2469,7 +2469,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	bl MsgPanel_ShowTypedMsg
 	b .L_0222833C
 .L_02226E5C:
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_0222833C
 	ldr r0, ov01_data_02227B88
@@ -2478,7 +2478,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, #1
 	bne .L_0222833C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02227BA8
 	add r0, sp, #0x104
 	ldr r2, [r1]
@@ -2622,7 +2622,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	mov r2, #0
 	mov r0, #5
 	str r2, [r1, #0x4b8]
-	bl func_02032200
+	bl Snd_PlayStrm
 	ldr r0, ov01_data_02227B90
 	mov r4, #1
 	ldrh r1, [r0, #0xbc]
@@ -2656,7 +2656,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	mov r2, #0
 	mov r0, #0x23
 	str r2, [r1, #0x4b8]
-	bl func_02031F74
+	bl Snd_PlayBgm
 	ldr sl, ov01_data_02227BCC
 	ldr r7, ov01_data_02227BC4
 	ldr r8, ov01_data_02227B8C
@@ -2852,7 +2852,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, #1
 	bne .L_0222833C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02227B90
 	ldrh r0, [r1, #0xc4]
 	cmp r0, #0
@@ -2951,7 +2951,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, r1
 	beq .L_022275F4
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_02227B90
 	mov r0, #0x84
 	ldrh r3, [r2, #0xc0]
@@ -3002,7 +3002,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, #1
 	bne .L_022276D0
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02227B84
 	mov r2, #5
 	ldr r0, ov01_data_02227B90
@@ -3045,7 +3045,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	b .L_022276D8
 .L_022276D0:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_022276D8:
 	ldr r0, ov01_data_02227B88
 	mov r1, #0
@@ -3053,7 +3053,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, #2
 	bne .L_0222833C
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_02227B84
 	mov r1, #3
 	str r1, [r2, #0x47c]
@@ -3105,7 +3105,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, #1
 	bne .L_0222833C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02227B90
 	mov r3, #1
 	strh r3, [r0, #0xc4]
@@ -3144,7 +3144,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	cmp r0, #1
 	bne .L_02227C60
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02227B90
 	ldrh r0, [r0, #0xc2]
 	cmp r0, #0
@@ -3504,7 +3504,7 @@ ov01_data_02227C10: @ 0x02227C10
 	cmp r0, #2
 	bne .L_0222833C
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02227B84
 	mov r1, #4
 	str r1, [r0, #0x47c]
@@ -3532,7 +3532,7 @@ ov01_data_02227C10: @ 0x02227C10
 	cmp r0, #1
 	bne .L_0222833C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02227B90
 	mov r3, #0
 	strh r3, [r0, #0xc4]
@@ -3562,7 +3562,7 @@ ov01_data_02227C10: @ 0x02227C10
 	cmp r0, #1
 	bne .L_0222833C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02227B84
 	mov r1, #3
 	str r1, [r0, #0x47c]
@@ -3604,7 +3604,7 @@ ov01_data_02227C10: @ 0x02227C10
 	cmp r0, #1
 	bne .L_02227E18
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02227B84
 	mov r2, #0x1e
 	ldr r0, ov01_data_02227B90
@@ -3619,7 +3619,7 @@ ov01_data_02227C10: @ 0x02227C10
 	cmp r0, #2
 	bne .L_0222833C
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02227B84
 	mov r1, #3
 	str r1, [r0, #0x47c]
@@ -3843,7 +3843,7 @@ ov01_data_02227C10: @ 0x02227C10
 	cmp r0, #1
 	bne .L_0222833C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	mov r1, #0x7f
 	str r0, [sp]
@@ -3861,7 +3861,7 @@ ov01_data_02227C10: @ 0x02227C10
 	mov r2, r1
 	bl ov01_func_0221D518
 	mov r0, #0xa3
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_0222833C
 .L_022281A8:
 	ldr r0, [r3]
@@ -3936,7 +3936,7 @@ ov01_data_02227C10: @ 0x02227C10
 	bl ov01_func_0221CDE8
 	mov r0, #0
 	mov r1, #0x1e
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	b .L_0222833C
 .L_022282CC:
 	ldr r0, [r3, #0x4b8]
@@ -4322,7 +4322,7 @@ ov01_func_022286D4: @ 0x022286D4
 	ldr r0, [r0, #0x47c]
 	cmp r0, #1
 	bne .L_02228764
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	bne .L_0222877C
 .L_02228764:
@@ -5845,7 +5845,7 @@ Park_PickNameToErase: @ 0x02229C48
 	cmp r0, r1
 	beq .L_02229D80
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02229F6C
 	ldrh r1, [r0, #0xbe]
 	cmp r1, #3
@@ -5900,7 +5900,7 @@ Park_PickNameToErase: @ 0x02229C48
 	cmp r0, #3
 	bhs .L_02229E54
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02229F6C
 	mov r0, #0x84
 	ldrh r3, [r1, #0xbe]
@@ -5961,7 +5961,7 @@ Park_PickNameToErase: @ 0x02229C48
 	cmp r1, #0
 	beq .L_02229F58
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02229F78
 	mov r1, #4
 	str r1, [r0, #0x47c]
@@ -6014,7 +6014,7 @@ Park_PickNameToErase: @ 0x02229C48
 	ldm sp!, {pc}
 .L_02229F58:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov01_data_02229F68
@@ -6135,7 +6135,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222A3F4
 	mov r3, #1
 	strh r3, [r0, #0xc4]
@@ -6156,7 +6156,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222A3F4
 	mov r1, #2
 	strh r1, [r0, #0xc4]
@@ -6196,7 +6196,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222A3F4
 	mov r2, #4
 	strh r2, [r0, #0xc4]
@@ -6219,7 +6219,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222A3F4
 	mov r1, #5
 	strh r1, [r0, #0xc4]
@@ -6242,7 +6242,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222A3F4
 	mov r1, #6
 	strh r1, [r0, #0xc4]
@@ -6265,7 +6265,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0222A3F4
 	mov r2, #7
 	strh r2, [r1, #0xc4]
@@ -9100,7 +9100,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222C694
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r4, #1
@@ -9129,7 +9129,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222C6CC
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #3
 	ldr r3, ov01_data_0222D40C
 	mov r4, #5
@@ -9158,7 +9158,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	beq .L_0222C758
 .L_0222C710:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222D40C
 	mov r3, #0
 	ldr r2, [r0]
@@ -9181,7 +9181,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	mov r4, #1
 	beq .L_0222C7AC
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222D40C
 	mov r3, #0
 	ldr r2, [r0]
@@ -9199,7 +9199,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	b .L_0222C808
 .L_0222C7AC:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222D40C
 	ldr r1, ov01_data_0222D424
 	ldr r0, [r0]
@@ -9228,7 +9228,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #0
 	beq .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #3
 	ldr r3, ov01_data_0222D40C
 	mov r4, #5
@@ -9244,7 +9244,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222C88C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r4, #1
@@ -9268,7 +9268,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222C8F8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -9292,7 +9292,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222C978
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r4, #1
@@ -9424,7 +9424,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222CB70
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0xb
@@ -9455,7 +9455,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222D40C
 	mov r4, #0xd
@@ -9474,7 +9474,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222CC10
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -9498,7 +9498,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0xb
@@ -9589,7 +9589,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222CDE8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0x15
@@ -9620,7 +9620,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222D40C
 	mov r4, #0x17
@@ -9639,7 +9639,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222CE88
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -9663,7 +9663,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0x15
@@ -9803,7 +9803,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222D124
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0x1f
@@ -9834,7 +9834,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222D40C
 	mov r4, #0x21
@@ -9853,7 +9853,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #1
 	bne .L_0222D1C4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -9877,7 +9877,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0x1f
@@ -10128,7 +10128,7 @@ ov01_data_0222D488: @ 0x0222D488
 	cmp r0, #1
 	bne .L_0222D504
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0x29
@@ -10159,7 +10159,7 @@ ov01_data_0222D488: @ 0x0222D488
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222D40C
 	mov r4, #0x2b
@@ -10178,7 +10178,7 @@ ov01_data_0222D488: @ 0x0222D488
 	cmp r0, #1
 	bne .L_0222D5A4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -10202,7 +10202,7 @@ ov01_data_0222D488: @ 0x0222D488
 	cmp r0, #2
 	bne .L_0222DA78
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0222D40C
 	mov r2, #0x29

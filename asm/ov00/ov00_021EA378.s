@@ -1984,21 +1984,21 @@ Trade_PickShopToBuy: @ 0x021EBB30
 	mov r2, #0x10
 	bl BoardMsg_ShowMsg
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r6, #0x40]
 	add r0, r0, #1
 	str r0, [r6, #0x40]
 	pop {r4, r5, r6, pc}
 .L_021EBC7C:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r6
 	mov r1, #2
 	bl Trade_BuyShopNegotiate
 	pop {r4, r5, r6, pc}
 .L_021EBC94:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r6
 	mov r1, #8
 	bl Trade_BuyShopNegotiate
@@ -3459,10 +3459,10 @@ Auction_PutShopUp: @ 0x021ECD68
 	ldr r0, ov00_data_021ED338
 	bl BoardMsg_Close
 	mov r0, #0
-	bl func_02032070
+	bl Snd_PauseBgm
 	mov r0, #1
 	mov r1, #0x28
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 .L_021ECE5C:
 	mov r4, #0
 	strh r4, [r6, #0x1c]
@@ -3579,11 +3579,11 @@ Auction_PutShopUp: @ 0x021ECD68
 .L_021ECFD8:
 	mov r0, r4
 	mov r1, #4
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r0, #1
-	bl func_02032070
+	bl Snd_PauseBgm
 	mov r0, #0x2b
-	bl func_02031FE4
+	bl Snd_PlaySubBgm
 	ldr r0, [r6, #0x24]
 	ldr r1, [r6, #0x2c]
 	ldrh r3, [r0, #0x14]
@@ -3756,9 +3756,9 @@ Auction_PutShopUp: @ 0x021ECD68
 	mov r0, r6
 	mov r1, #1
 	bl ov00_func_021EEB00
-	bl func_02032058
+	bl Snd_StopSubBgm
 	mov r0, #0x57
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r6
 	mov r1, #1
 	bl ov00_func_021EE4FC
@@ -3960,7 +3960,7 @@ Auction_PickOwnShop: @ 0x021ED3D0
 	cmp r0, r1
 	bne .L_021ED4EC
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r5
 	mov r1, #2
 	bl Auction_PutShopUp
@@ -3972,14 +3972,14 @@ Auction_PickOwnShop: @ 0x021ED3D0
 	mov r2, #0x10
 	bl BoardMsg_ShowMsg
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldrsh r0, [r5, #0x1c]
 	add r0, r0, #1
 	strh r0, [r5, #0x1c]
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021ED518:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r5
 	mov r1, #9
 	bl Auction_PutShopUp
@@ -4565,7 +4565,7 @@ ov00_func_021EDBBC: @ 0x021EDBBC
 	addeq sp, sp, #0x10
 	popeq {r3, r4, r5, pc}
 	mov r0, #0x4d
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #0
 	bl ov00_func_021EE4FC
@@ -4768,7 +4768,7 @@ ov00_func_021EDEB4: @ 0x021EDEB4
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
 	mov r0, #0x4d
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #0
 	bl ov00_func_021EE4FC
@@ -5273,7 +5273,7 @@ ov00_func_021EE570: @ 0x021EE570
 	cmp r5, #0
 	ble .L_021EE5C0
 	mov r0, #0x56
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021EE5C0:
 	lsl r1, r5, #0x10
 	ldr r0, [r4, #0x2c0]
@@ -7791,14 +7791,14 @@ Trade_PickOwnShopsToExchange: @ 0x021F0498
 	mov r2, #0x10
 	bl BoardMsg_ShowMsg
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldrsh r0, [r4, #0x18]
 	add r0, r0, #1
 	strh r0, [r4, #0x18]
 	pop {r4, r5, r6, pc}
 .L_021F05F0:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, r6
 	bl ov00_func_021F0714
@@ -7821,7 +7821,7 @@ Trade_PickOwnShopsToExchange: @ 0x021F0498
 	pop {r4, r5, r6, pc}
 .L_021F0644:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x38]
 	cmp r0, #0
 	mov r0, r4
@@ -8100,14 +8100,14 @@ Trade_PickOtherShopsToExchange: @ 0x021F0834
 	mov r2, #0x10
 	bl BoardMsg_ShowMsg
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldrsh r0, [r4, #0x18]
 	add r0, r0, #1
 	strh r0, [r4, #0x18]
 	pop {r4, r5, r6, pc}
 .L_021F09B8:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, r6
 	bl ov00_func_021F0AE8
@@ -8126,7 +8126,7 @@ Trade_PickOtherShopsToExchange: @ 0x021F0834
 	pop {r4, r5, r6, pc}
 .L_021F09FC:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x5c]
 	cmp r0, #0
 	mov r0, r4
@@ -8519,7 +8519,7 @@ ov00_func_021F0C84: @ 0x021F0C84
 	cmp r0, #2
 	beq .L_021F0E58
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021F0E58:
 	ldr r0, [r4, #0x14]
 	ldr r2, [r4, #0x20]
@@ -8540,7 +8540,7 @@ ov00_func_021F0C84: @ 0x021F0C84
 	cmp r0, #2
 	beq .L_021F0EA4
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021F0EA4:
 	mov r0, r4
 	mov r1, #8
@@ -8856,7 +8856,7 @@ ov00_func_021F1014: @ 0x021F1014
 	cmp r0, #1
 	beq .L_021F1258
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021F1258:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0xf
@@ -8880,7 +8880,7 @@ ov00_func_021F1014: @ 0x021F1014
 	cmp r0, #1
 	beq .L_021F12AC
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021F12AC:
 	mov r0, r4
 	mov r1, #0xe

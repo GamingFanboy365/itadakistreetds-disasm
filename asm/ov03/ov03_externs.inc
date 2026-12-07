@@ -354,10 +354,10 @@
 	.type func_02031A8C, %function
 	.set Scene_SetNext, 0x02031C68
 	.type Scene_SetNext, %function
-	.set func_02031D04, 0x02031D04
-	.type func_02031D04, %function
-	.set func_02031DF4, 0x02031DF4
-	.type func_02031DF4, %function
+	.set Snd_Init, 0x02031D04
+	.type Snd_Init, %function
+	.set Snd_Shutdown, 0x02031DF4
+	.type Snd_Shutdown, %function
 	.set Mem_Alloc, 0x020322E8
 	.type Mem_Alloc, %function
 	.set Mem_AllocAligned, 0x02032324
@@ -396,14 +396,14 @@
 	.type func_0205E3DC, %function
 	.set func_0205E494, 0x0205E494
 	.type func_0205E494, %function
-	.set func_02066C08, 0x02066C08
-	.type func_02066C08, %function
-	.set func_02067000, 0x02067000
-	.type func_02067000, %function
-	.set func_02068234, 0x02068234
-	.type func_02068234, %function
-	.set func_02069518, 0x02069518
-	.type func_02069518, %function
+	.set NNS_SndInit, 0x02066C08
+	.type NNS_SndInit, %function
+	.set NNS_SndHandleInit, 0x02067000
+	.type NNS_SndHandleInit, %function
+	.set NNS_SndArcInitOnMemory, 0x02068234
+	.type NNS_SndArcInitOnMemory, %function
+	.set NNS_SndArcPlayerSetup, 0x02069518
+	.type NNS_SndArcPlayerSetup, %function
 	.set func_02082114, 0x02082114
 	.type func_02082114, %function
 	.set func_02082148, 0x02082148

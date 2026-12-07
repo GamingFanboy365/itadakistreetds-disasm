@@ -23,7 +23,7 @@ func_020402EC: @ 0x020402EC
 	ldr r0, data_02040330
 	bl func_02042D18
 	mov r0, #0x4c
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, pc}
 	.global data_02040330
 data_02040330: @ 0x02040330
@@ -320,7 +320,7 @@ func_02040680: @ 0x02040680
 	ldr r0, data_020406C0
 	bl func_02042D18
 	mov r0, #0x4c
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, pc}
 	.global data_020406C0
 data_020406C0: @ 0x020406C0
@@ -635,16 +635,16 @@ func_020409DC: @ 0x020409DC
 	cmp r4, #0
 	bne .L_02040AB8
 	mov r0, #0x4c
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_02040AD4
 .L_02040AB8:
 	cmp r4, #2
 	bne .L_02040AD4
 	mov r0, #0
 	mov r1, #0xa
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r0, #7
-	bl func_02032200
+	bl Snd_PlayStrm
 .L_02040AD4:
 	mov r0, r5
 	add sp, sp, #4
@@ -782,7 +782,7 @@ func_02040C54: @ 0x02040C54
 	push {r4, lr}
 	mov r4, r0
 	bl ext_arm_021D7B9C
-	bl func_02032200
+	bl Snd_PlayStrm
 	mov r0, r4
 	bl func_02038A74
 	mov r4, r0
@@ -975,7 +975,7 @@ func_02040EB4: @ 0x02040EB4
 	mov r5, r0
 	movne r0, #0x5b
 	moveq r0, #0x5c
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, data_02040EF8
 	bl Mem_AllocRounded
 	movs r1, r0
@@ -1994,7 +1994,7 @@ func_02041BBC: @ 0x02041BBC
 	cmp r0, #0
 	bgt .L_02041C14
 	mov r0, #0x53
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_02041C14
 .L_02041BF0:
 	ldr r0, [r4, #0x70]

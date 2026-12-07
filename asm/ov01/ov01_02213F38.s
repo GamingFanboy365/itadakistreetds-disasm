@@ -94,7 +94,7 @@ ov01_func_02213F38: @ 0x02213F38
 	cmp r0, #0
 	ble .L_02214104
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221443C
 	mov r1, #0x27
 	ldr r0, [r0, #0xa0]
@@ -139,7 +139,7 @@ ov01_func_02213F38: @ 0x02213F38
 	cmp r0, #2
 	bge .L_02214354
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221443C
 	mov r1, #0x25
 	ldr r0, [r0, #0xa0]
@@ -296,7 +296,7 @@ ov01_func_02213F38: @ 0x02213F38
 	tst r0, #0x200
 	beq .L_02214398
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_02214440
 	mov r1, #1
 	strh r1, [r2, #0x40]
@@ -312,7 +312,7 @@ ov01_func_02213F38: @ 0x02213F38
 	tst r0, #0x100
 	beq .L_022143D8
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02214440
 	mov r2, #2
 	strh r2, [r1, #0x40]
@@ -330,7 +330,7 @@ ov01_func_02213F38: @ 0x02213F38
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0221443C
 	ldr r0, ov01_data_02214440
 	ldr r3, [r1, #0x30]
@@ -430,7 +430,7 @@ ov01_func_02214454: @ 0x02214454
 	tst r0, #0x200
 	beq .L_02214560
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_02214608
 	mov r1, #1
 	strh r1, [r2, #0x40]
@@ -446,7 +446,7 @@ ov01_func_02214454: @ 0x02214454
 	tst r0, #0x100
 	beq .L_022145A0
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02214608
 	mov r2, #2
 	strh r2, [r1, #0x40]
@@ -464,7 +464,7 @@ ov01_func_02214454: @ 0x02214454
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02214604
 	ldr r0, ov01_data_02214608
 	ldr r3, [r1, #0x30]
@@ -571,7 +571,7 @@ ov01_func_0221461C: @ 0x0221461C
 	cmp r0, #0
 	ble .L_02214794
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02214ACC
 	mov r1, #0x27
 	ldr r0, [r0, #0xa0]
@@ -615,7 +615,7 @@ ov01_func_0221461C: @ 0x0221461C
 	cmp r0, #2
 	bge .L_022149E4
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02214ACC
 	mov r1, #0x25
 	ldr r0, [r0, #0xa0]
@@ -772,7 +772,7 @@ ov01_func_0221461C: @ 0x0221461C
 	tst r0, #0x200
 	beq .L_02214A28
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_02214AD0
 	mov r1, #1
 	strh r1, [r2, #0x40]
@@ -788,7 +788,7 @@ ov01_func_0221461C: @ 0x0221461C
 	tst r0, #0x100
 	beq .L_02214A68
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02214AD0
 	mov r2, #2
 	strh r2, [r1, #0x40]
@@ -806,7 +806,7 @@ ov01_func_0221461C: @ 0x0221461C
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02214ACC
 	ldr r0, ov01_data_02214AD0
 	ldr r3, [r1, #0x30]
@@ -913,7 +913,7 @@ ov01_func_02214AE4: @ 0x02214AE4
 	cmp r0, #0
 	ble .L_02214C34
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02214F3C
 	mov r1, #0x27
 	ldr r0, [r0, #0xa0]
@@ -946,7 +946,7 @@ ov01_func_02214AE4: @ 0x02214AE4
 	cmp r0, #1
 	bge .L_02214E54
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02214F3C
 	mov r1, #0x25
 	ldr r0, [r0, #0xa0]
@@ -1090,7 +1090,7 @@ ov01_func_02214AE4: @ 0x02214AE4
 	tst r0, #0x200
 	beq .L_02214E98
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_02214F40
 	mov r1, #1
 	strh r1, [r2, #0x40]
@@ -1106,7 +1106,7 @@ ov01_func_02214AE4: @ 0x02214AE4
 	tst r0, #0x100
 	beq .L_02214ED8
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02214F40
 	mov r2, #2
 	strh r2, [r1, #0x40]
@@ -1124,7 +1124,7 @@ ov01_func_02214AE4: @ 0x02214AE4
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02214F3C
 	ldr r0, ov01_data_02214F40
 	ldr r3, [r1, #0x30]
@@ -5443,7 +5443,7 @@ ov01_func_022187B0: @ 0x022187B0
 	cmpeq r6, r0
 	beq .L_022188E8
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_022188E8:
 	ldrh r0, [r4, #2]
 	tst r0, #1
@@ -5455,7 +5455,7 @@ ov01_func_022187B0: @ 0x022187B0
 	tst r0, #2
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r7
 	bl ov01_func_02218D84
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5691,7 +5691,7 @@ ov01_func_02218BEC: @ 0x02218BEC
 	cmp r0, #0
 	beq .L_02218C3C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	str r0, [r4, #0x5c]
 	pop {r4, pc}
@@ -5701,7 +5701,7 @@ ov01_func_02218BEC: @ 0x02218BEC
 	cmpeq r0, #5
 	bne .L_02218C60
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	str r0, [r4, #0x60]
 	pop {r4, pc}
@@ -5744,28 +5744,28 @@ ov01_func_02218BEC: @ 0x02218BEC
 	b .L_02218D64
 .L_02218CE4:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #0
 	bl ov01_func_0221845C
 	pop {r4, pc}
 .L_02218CFC:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #1
 	bl ov01_func_0221845C
 	pop {r4, pc}
 .L_02218D14:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #2
 	bl ov01_func_0221845C
 	pop {r4, pc}
 .L_02218D2C:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #3
 	bl ov01_func_0221845C
@@ -5782,7 +5782,7 @@ ov01_func_02218BEC: @ 0x02218BEC
 	pop {r4, pc}
 .L_02218D64:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	bl ov01_func_02218E64
 	pop {r4, pc}
@@ -5846,7 +5846,7 @@ ov01_func_02218DFC: @ 0x02218DFC
 	cmp r1, #0
 	beq .L_02218E40
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	str r0, [r4, #0x5c]
 	pop {r4, pc}
@@ -5984,7 +5984,7 @@ ov01_func_02219000: @ 0x02219000
 	cmp r0, #0
 	bgt .L_02219020
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, pc}
 .L_02219020:
 	cmp r1, #1
@@ -5994,7 +5994,7 @@ ov01_func_02219000: @ 0x02219000
 	cmp r2, r0
 	beq .L_0221909C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldrh r3, [r4, #0xc]
 	ldr r2, [r4, #8]
 	ldr r1, [r4, #0x78]
@@ -6026,7 +6026,7 @@ ov01_func_02219000: @ 0x02219000
 	cmp r1, r0
 	beq .L_02219118
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldrh r3, [r4, #0xe]
 	ldr r2, [r4, #8]
 	ldr r1, [r4, #0x78]
@@ -6052,7 +6052,7 @@ ov01_func_02219000: @ 0x02219000
 	b .L_02219120
 .L_02219118:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_02219120:
 	ldr r1, [r4, #0x78]
 	ldr r0, [r4, #0x14]
@@ -7461,13 +7461,13 @@ ov01_func_0221A348: @ 0x0221A348
 	cmpeq r6, r0
 	beq .L_0221A46C
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_0221A46C:
 	ldrh r0, [r4, #2]
 	tst r0, #1
 	beq .L_0221A48C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r7
 	bl ov01_func_0221A68C
 	pop {r3, r4, r5, r6, r7, pc}
@@ -7475,7 +7475,7 @@ ov01_func_0221A348: @ 0x0221A348
 	tst r0, #2
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r7
 	bl ov01_func_0221A72C
 	pop {r3, r4, r5, r6, r7, pc}

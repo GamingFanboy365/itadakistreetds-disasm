@@ -6,8 +6,8 @@
 	.type MIi_CpuCopy32, %function
 	.set MI_Copy36B, 0x0200A604
 	.type MI_Copy36B, %function
-	.set func_0203215C, 0x0203215C
-	.type func_0203215C, %function
+	.set Snd_PlaySe, 0x0203215C
+	.type Snd_PlaySe, %function
 	.set Mem_AllocRounded, 0x020323D0
 	.type Mem_AllocRounded, %function
 	.set Mem_FreeThunk, 0x020323F8

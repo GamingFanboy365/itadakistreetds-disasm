@@ -284,7 +284,7 @@ ov00_func_021CA3E8: @ 0x021CA3E8
 	sub r1, r0, #0x47
 	mov r2, r1
 	mov r3, #0x7f
-	bl func_02032174
+	bl Snd_PlaySeEx
 	mov r0, r4
 	mov r1, #1
 	bl ov00_func_021CA8F8
@@ -335,7 +335,7 @@ ov00_func_021CA56C: @ 0x021CA56C
 	mov r4, r0
 	mov r0, #0x46
 	mov r1, #0x14
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 	mov r0, r4
 	mov r1, #0
 	bl ov00_func_021CA8F8
@@ -516,9 +516,9 @@ ov00_func_021CA7A8: @ 0x021CA7A8
 	popgt {r4, pc}
 	mov r0, #0x46
 	mov r1, #0
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 	mov r0, #0x47
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldrh r1, [r4, #0x12]
 	mov r0, r4
 	bl ov00_func_021CAD7C
@@ -677,7 +677,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mul r2, r1, r4
 	asr r1, r2, #0xc
 	str r1, [sb, #0x14]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, sl
 	b .L_021CAA48
 .L_021CAA14:
@@ -692,7 +692,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mul r2, r1, r4
 	asr r1, r2, #0xc
 	str r1, [sb, #0x14]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 .L_021CAA48:
 	ldr r1, [sb, #0x38]
@@ -711,7 +711,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mul r2, r1, r4
 	asr r1, r2, #0xc
 	str r1, [sb, #0x14]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	b .L_021CAAD4
 .L_021CAA94:
@@ -729,7 +729,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mul r2, r1, r4
 	asr r1, r2, #0xc
 	str r1, [sb, #0x14]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 .L_021CAAD4:
 	cmp r0, #0
@@ -2855,7 +2855,7 @@ ov00_func_021CC460: @ 0x021CC460
 	mov r3, #0
 	bl func_0203EE18
 	mov r0, #0x55
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x40]
 	add r0, r0, #1
 	str r0, [r4, #0x40]
@@ -2927,7 +2927,7 @@ ov00_func_021CC460: @ 0x021CC460
 	str r3, [sp, #0x10]
 	bl func_0203EE18
 	mov r0, #0x55
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [r4, #0x44]
 	ldr r0, [r4, #0x40]
@@ -3102,7 +3102,7 @@ ov00_func_021CC6DC: @ 0x021CC6DC
 	mov r0, #0x9b
 	add r1, r1, #1
 	str r1, [r4, #0x40]
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x3c]
 	mov r1, #0xa0
 	str r1, [r0, #0xc0]
@@ -3195,7 +3195,7 @@ ov00_func_021CC6DC: @ 0x021CC6DC
 	ldr r1, [r4, #0x40]
 	add r1, r1, #1
 	str r1, [r4, #0x40]
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CCA68
 .L_021CC990:
 	ldr r1, [r4, #0x3c]
@@ -3633,7 +3633,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	mov r2, #0x10
 	bl BoardMsg_ShowMsg
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	str r0, [r7, #0x2c]
 	ldr r0, [r7, #0x7c]
@@ -3647,7 +3647,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	mov r2, #0x10
 	bl BoardMsg_ShowMsg
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	str r0, [r7, #0x2c]
 	b .L_021CCFF4
@@ -4012,14 +4012,14 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	bl func_0204F36C
 	mov r0, #0x4c
 	mov r1, #0
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 	mov r0, #0
 	mov r1, r0
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r0, #1
-	bl func_02032070
+	bl Snd_PauseBgm
 	mov r0, #0x29
-	bl func_02031FE4
+	bl Snd_PlaySubBgm
 	ldr r0, ov00_data_021CD45C
 	ldr r1, ov00_data_021CD460
 	mov r2, #0x1e
@@ -4077,12 +4077,12 @@ ov00_func_021CD464: @ 0x021CD464
 	ldr r0, [r4, #0x2c]
 	cmp r0, #1
 	beq .L_021CD518
-	bl func_02032058
+	bl Snd_StopSubBgm
 	mov r0, #0
-	bl func_02032070
+	bl Snd_PauseBgm
 	mov r0, #1
 	mov r1, #0x28
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	ldr r0, [r4, #0x58]
 	cmp r0, #0
 	beq .L_021CD4A8
@@ -4357,7 +4357,7 @@ Chance_PromptPickCard: @ 0x021CD710
 	mov r0, r5
 	bl ov00_func_021CD8F8
 	mov r0, #0x61
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CD8D8
 .L_021CD794:
 	ldr r1, [r5, #0x28]
@@ -4379,7 +4379,7 @@ Chance_PromptPickCard: @ 0x021CD710
 .L_021CD7D4:
 	str r0, [r5, #0x1c]
 	mov r0, #0x63
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r5, #0x28]
 	ldr r1, [r5, #0x3c]
 	ldr r0, [r0, #0x2c4]
@@ -4397,18 +4397,18 @@ Chance_PromptPickCard: @ 0x021CD710
 	cmp r1, #0xd
 	bne .L_021CD82C
 	mov r1, #8
-	bl func_020320AC
+	bl Snd_FadeSubBgmVolume
 	mov r0, #5
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_021CD8D8
 .L_021CD82C:
 	cmp r1, #0x46
 	bne .L_021CD8D8
 	mov r1, #8
-	bl func_020320AC
+	bl Snd_FadeSubBgmVolume
 	ldr r0, [r5, #0x28]
 	bl ov00_func_021D7B9C
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_021CD8D8
 .L_021CD84C:
 	ldr r0, [r5, #0x2c]
@@ -4813,14 +4813,14 @@ ov00_func_021CDCE4: @ 0x021CDCE4
 .L_021CDD34:
 	str r2, [r4, #0x34]
 	mov r0, #0x62
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x5c]
 	bl Sprite_LoopAnim
 	pop {r4, r5, r6, pc}
 .L_021CDD4C:
 	str r2, [r4, #0x30]
 	mov r0, #0x62
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x5c]
 	bl Sprite_LoopAnim
 	pop {r4, r5, r6, pc}
@@ -5027,7 +5027,7 @@ Chance_SpecialBonus: @ 0x021CDF10
 	ldr r1, [r4, #0x40]
 	bl Player_AddCash
 	mov r0, #0x64
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #3
 	add sp, sp, #4
 	str r0, [r4, #0x18]
@@ -5048,7 +5048,7 @@ Chance_SpecialBonus: @ 0x021CDF10
 	mov r0, #0x64
 	mov r1, #8
 	str r2, [r4, #0x18]
-	bl func_020321F4
+	bl Snd_StopSeqBySeqNo
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 .L_021CE068:
@@ -5634,7 +5634,7 @@ ov00_func_021CE804: @ 0x021CE804
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	ldr r1, [r5, #0x28]
@@ -5669,7 +5669,7 @@ ov00_func_021CE854: @ 0x021CE854
 	bne .L_021CE88C
 	mov r0, #1
 	mov r1, #8
-	bl func_020320AC
+	bl Snd_FadeSubBgmVolume
 .L_021CE88C:
 	mov r0, r4
 	mov r1, #7
@@ -7484,7 +7484,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	add r3, r2, #0x1000
 	bl BoardMsg_ShowMsgAtBottom
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 .L_021CFF0C:
@@ -7837,7 +7837,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 	add r3, r2, #0x1000
 	bl BoardMsg_ShowMsgAtBottom
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #8
 	mov r0, #1
 	pop {r4, r5, r6, pc}
@@ -7908,7 +7908,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 .L_021D0428:
 	mov r0, #0x12
 	ldr r5, ov00_data_021D04F8
-	bl func_02032200
+	bl Snd_PlayStrm
 	b .L_021D043C
 .L_021D0438:
 	ldr r5, ov00_data_021D04FC
@@ -9282,7 +9282,7 @@ ChanceEvt_PayToGoToBank: @ 0x021D13D8
 	add r0, r4, #0x108
 	bl ov00_func_021CC370
 	mov r0, #0x14
-	bl func_02032200
+	bl Snd_PlayStrm
 	mov r0, #1
 	str r0, [r4, #0x20]
 	ldr r1, [r4, #0xb8]
@@ -9627,7 +9627,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	add r3, r2, #0x1000
 	bl BoardMsg_ShowMsgAtBottom
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 .L_021D1934:
@@ -9645,7 +9645,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	add r3, r2, #0x1000
 	bl BoardMsg_ShowMsgAtBottom
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	str r0, [r4, #0xb8]
 	pop {r3, r4, r5, pc}
@@ -10139,7 +10139,7 @@ ChanceEvt_ChangeAllOwnedShops2: @ 0x021D1EF0
 	cmp r0, #0
 	beq .L_021D1F64
 	mov r0, #0x17
-	bl func_02032200
+	bl Snd_PlayStrm
 	mov r0, #1
 	str r0, [r4, #0xb8]
 	b .L_021D1F90

@@ -635,7 +635,7 @@ ov01_func_021E2AD8: @ 0x021E2AD8
 	mov r0, r4
 	bl func_0204703C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #4
 	bl ov01_func_021DE524
 .L_021E2BC0:
@@ -662,7 +662,7 @@ ov01_func_021E2AD8: @ 0x021E2AD8
 	pop {r3, r4, r5, pc}
 .L_021E2C14:
 	mov r0, #0x14
-	bl func_02032200
+	bl Snd_PlayStrm
 	mov r0, #0x11
 	bl ov01_func_021DE524
 	ldr r0, ov01_data_021E2C48
@@ -1960,7 +1960,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	cmp r0, #1
 	bne .L_021E47E4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021E4810
 	mov r1, #3
 	str r1, [r0, #0x5c4]
@@ -1981,7 +1981,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	cmp r0, #1
 	bne .L_021E47E4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021E4810
 	mov r1, #4
 	str r1, [r0, #0x5c4]
@@ -2002,7 +2002,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	cmp r0, #1
 	bne .L_021E47E4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r4, ov01_data_021E4818
 	mov r1, #3
 	ldr r0, ov01_data_021E481C
@@ -2104,7 +2104,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	cmp r4, r0
 	bne .L_021E3F70
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -2143,7 +2143,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	b .L_021E47E4
 .L_021E3F70:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	cmp r4, #0
 	ldr r1, ov01_data_021E4810
 	mov r3, #0
@@ -2252,7 +2252,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	cmp r0, #1
 	bne .L_021E47E4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r4, #0
 	mov r2, #1
 	str r4, [sp]
@@ -2284,7 +2284,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	cmp r4, r0
 	bne .L_021E41F8
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r4, ov01_data_021E483C
 	mov r1, #3
 	ldr r0, ov01_data_021E481C
@@ -2315,7 +2315,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	b .L_021E47E4
 .L_021E41F8:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	cmp r4, #0
 	moveq r2, #7
 	ldr r0, ov01_data_021E4864
@@ -2616,7 +2616,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	b .L_021E47E4
 .L_021E4658:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021E4854
 	ldr r1, ov01_data_021E4810
 	ldr r2, [r0]
@@ -2628,7 +2628,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	b .L_021E47E4
 .L_021E4684:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -4712,7 +4712,7 @@ ov01_func_021E5F60: @ 0x021E5F60
 	tst r0, #0x20
 	beq .L_021E6108
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	cmp r4, #3
 	bgt .L_021E6108
 	cmp r4, #0
@@ -4736,7 +4736,7 @@ ov01_func_021E5F60: @ 0x021E5F60
 	tst r0, #0x10
 	beq .L_021E615C
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	cmp r4, #7
 	bgt .L_021E615C
 	cmp r4, #4
@@ -4763,7 +4763,7 @@ ov01_func_021E5F60: @ 0x021E5F60
 	adds r4, r0, r1, lsl #3
 	bne .L_021E61A8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021E63E4
 	mov r1, #0
 	str r1, [r0]
@@ -4782,7 +4782,7 @@ ov01_func_021E5F60: @ 0x021E5F60
 	cmp r0, #0
 	beq .L_021E6348
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021E63E8
 	mov r0, #0x18
 	ldr r2, [r1, r4, lsl #2]
@@ -4887,14 +4887,14 @@ ov01_func_021E5F60: @ 0x021E5F60
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_021E6348:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021E6350:
 	ldr r0, ov01_data_021E63E0
 	ldrh r0, [r0, #2]
 	tst r0, #2
 	beq .L_021E63B8
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r2, #1
 	mov r1, #2
 	ldr r0, ov01_data_021E63DC
@@ -8279,7 +8279,7 @@ ov01_func_021E8E34: @ 0x021E8E34
 	mov r0, #4
 	bl ov01_func_021E6404
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021E8EB4:
 	ldr r0, ov01_data_021E8F1C
 	ldr r1, [r0, #0x18]
@@ -8296,7 +8296,7 @@ ov01_func_021E8E34: @ 0x021E8E34
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #0x14
-	bl func_02032200
+	bl Snd_PlayStrm
 	mov r0, #0xd
 	bl ov01_func_021E6404
 	ldr r0, ov01_data_021E8F1C
@@ -9659,7 +9659,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021EABC8
 	ldr r1, ov01_data_021EABA4
 	mov r2, #0x1f
@@ -9679,7 +9679,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #9
 	bl ov01_func_021E99F0
 	mov r0, #0
@@ -9699,7 +9699,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r4, #0
 	mov r2, #1
 	str r4, [sp]
@@ -9727,7 +9727,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0xb
 	bl ov01_func_021E99F0
 	mov r0, #0
@@ -9747,7 +9747,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r4, #0
 	mov r2, #1
 	str r4, [sp]
@@ -9789,7 +9789,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021EA238:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9806,11 +9806,11 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r4, #1
 	bne .L_021EA284
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021EA28C
 .L_021EA284:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021EA28C:
 	mov r0, #0
 	str r0, [sp]
@@ -9831,7 +9831,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x25
 	bl ov01_func_021E99F0
 	mov r0, #0
@@ -9851,7 +9851,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x26
 	bl ov01_func_021E99F0
 	mov r0, #0
@@ -9871,7 +9871,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x27
 	bl ov01_func_021E99F0
 	mov r0, #0
@@ -9891,7 +9891,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0xe
 	bl ov01_func_021E99F0
 	mov r0, #0
@@ -9911,7 +9911,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r4, #0
 	mov r2, #1
 	str r4, [sp]
@@ -9953,7 +9953,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021EA4A0:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r4, ov01_data_021EABBC
 	mov r0, r4
 	bl WifiData_ResetUserData
@@ -9971,11 +9971,11 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r4, #1
 	bne .L_021EA4EC
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021EA4F4
 .L_021EA4EC:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021EA4F4:
 	mov r0, #0
 	str r0, [sp]
@@ -10010,7 +10010,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021EA56C:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x1c
 	bl ov01_func_021E99F0
 	b .L_021EAF34
@@ -10018,11 +10018,11 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r4, #1
 	bne .L_021EA594
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021EA59C
 .L_021EA594:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021EA59C:
 	mov r0, #0
 	str r0, [sp]
@@ -10097,7 +10097,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #6
 	bl ov01_func_021E99F0
 	mov r0, #0
@@ -10175,7 +10175,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10195,7 +10195,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10215,7 +10215,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10235,7 +10235,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10255,7 +10255,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10554,7 +10554,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	.word 0x00009042
 .L_021EAC3C:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10578,11 +10578,11 @@ ov01_data_021EAC38: @ 0x021EAC38
 	cmp r4, #1
 	bne .L_021EACA4
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021EACAC
 .L_021EACA4:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021EACAC:
 	ldr r0, ov01_data_021EABA4
 	mov r1, #0
@@ -10632,7 +10632,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_021EABA0
 	ldr r4, [r1]
 	cmp r4, #0
@@ -10701,7 +10701,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	cmp r0, #0
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_021EABA4
 	mov r1, #0x29
 	str r1, [r0, #0x188]
@@ -10722,7 +10722,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	cmp r0, #1
 	bne .L_021EAF34
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x21
 	bl ov01_func_021E99F0
 	b .L_021EAF34

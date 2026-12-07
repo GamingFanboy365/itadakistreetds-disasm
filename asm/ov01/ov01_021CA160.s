@@ -131,7 +131,7 @@ ov01_func_021CA248: @ 0x021CA248
 	bl SceneShop_Enter
 .L_021CA2C8:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, pc}
 .L_021CA2D4:
 	ldr r0, ov01_data_021CA2F8
@@ -1767,7 +1767,7 @@ ov01_func_021CB71C: @ 0x021CB71C
 	movlo r0, #3
 	poplo {r4, r5, r6, pc}
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	add sp, sp, #8
 	mov r0, #1
 	pop {r4, r5, r6, pc}
@@ -1954,7 +1954,7 @@ ov01_func_021CB940: @ 0x021CB940
 	mov r2, #1
 	mov r0, #0x94
 	str r2, [r1, #0x20]
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021CBA60:
 	cmp r0, #3
@@ -1972,7 +1972,7 @@ ov01_func_021CB940: @ 0x021CB940
 	mov r2, #1
 	mov r0, #0x94
 	str r2, [r1, #0x20]
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021CBAA4:
 	ldr r2, [r5, #0x598]
@@ -1986,7 +1986,7 @@ ov01_func_021CB940: @ 0x021CB940
 	str r1, [r5, #0x9c]
 	bl ov01_func_021CB808
 	mov r0, #0xa1
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r5, #0x284]
 	mov r1, #0xf
 	mov r2, #1
@@ -1996,7 +1996,7 @@ ov01_func_021CB940: @ 0x021CB940
 	mov r1, #0
 	mov r0, #0x90
 	str r1, [r5, #0x9c]
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021CBAF8:
 	ldr r0, [r5, #0x598]
 	mov r1, #0
@@ -2082,7 +2082,7 @@ ov01_func_021CB940: @ 0x021CB940
 	cmp r0, #0x1a
 	bne .L_021CBC3C
 	mov r0, #0x79
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CBC90
 .L_021CBC3C:
 	cmp r3, #3
@@ -2097,17 +2097,17 @@ ov01_func_021CB940: @ 0x021CB940
 	cmp r0, #0x26
 	bne .L_021CBC74
 	mov r0, #0x68
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CBC90
 .L_021CBC74:
 	mov r0, #0xa2
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CBC90
 .L_021CBC80:
 	mov r1, #0
 	mov r0, #0x90
 	str r1, [r5, #0x9c]
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021CBC90:
 	ldr r0, [r5, #0x598]
 	mov r1, #0
@@ -3628,7 +3628,7 @@ ov01_func_021CD0E0: @ 0x021CD0E0
 	cmp r0, #0
 	beq .L_021CD110
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CD1B8
 .L_021CD110:
 	ldr r2, [r4, #8]
@@ -3663,18 +3663,18 @@ ov01_func_021CD0E0: @ 0x021CD0E0
 	cmpeq r5, #0x1a
 	bne .L_021CD198
 	mov r0, #0x79
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CD1B8
 .L_021CD198:
 	cmp r0, #3
 	cmpeq r5, #0x26
 	bne .L_021CD1B0
 	mov r0, #0x68
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CD1B8
 .L_021CD1B0:
 	mov r0, #0xa2
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021CD1B8:
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0
@@ -3695,7 +3695,7 @@ ov01_func_021CD0E0: @ 0x021CD0E0
 	b .L_021CD1E8
 .L_021CD1E8:
 	mov r0, #0x60
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #8]
 	mov r1, #0x7f
 	ldr r0, [r0]
@@ -5039,7 +5039,7 @@ ov01_func_021CE440: @ 0x021CE440
 	cmp r0, #0
 	beq .L_021CE478
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	pop {r4, r5, r6, pc}
 .L_021CE478:
@@ -5081,7 +5081,7 @@ ov01_func_021CE440: @ 0x021CE440
 	pop {r4, r5, r6, pc}
 .L_021CE4EC:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	pop {r4, r5, r6, pc}
 
@@ -5250,7 +5250,7 @@ ov01_func_021CE630: @ 0x021CE630
 	mov r2, #1
 	mov r0, #0x94
 	str r2, [r1, #0x20]
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021CE748:
 	cmp r0, #3
@@ -5280,12 +5280,12 @@ ov01_func_021CE630: @ 0x021CE630
 	str r1, [r5, #0x9c]
 	bl ov01_func_021CE4FC
 	mov r0, #0xa1
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CE7C4
 .L_021CE7B8:
 	mov r0, #0x90
 	str r1, [r5, #0x9c]
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021CE7C4:
 	ldr r0, [r5, #0x794]
 	mov r1, #0
@@ -5340,12 +5340,12 @@ ov01_func_021CE630: @ 0x021CE630
 	str r1, [r5, #0x9c]
 	bl ov01_func_021CE4FC
 	mov r0, #0xa1
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_021CE89C
 .L_021CE890:
 	mov r0, #0x90
 	str r1, [r5, #0x9c]
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021CE89C:
 	ldr r0, [r5, #0x794]
 	mov r1, #0
@@ -7980,7 +7980,7 @@ ov01_func_021D0A7C: @ 0x021D0A7C
 	sub r1, r1, #1
 	str r1, [r0]
 	mov r0, #0x62
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	pop {r3, pc}
 .L_021D0ABC:
@@ -7993,7 +7993,7 @@ ov01_func_021D0A7C: @ 0x021D0A7C
 	bne .L_021D0AEC
 	str r1, [r0]
 	mov r0, #0x62
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	pop {r3, pc}
 .L_021D0AEC:
@@ -8008,7 +8008,7 @@ ov01_func_021D0A7C: @ 0x021D0A7C
 	strmi r2, [r0]
 	bmi .L_021D0B58
 	mov r0, #0x62
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #1
 	b .L_021D0B58
 .L_021D0B24:
@@ -8023,7 +8023,7 @@ ov01_func_021D0A7C: @ 0x021D0A7C
 	strge r2, [r0]
 	bge .L_021D0B58
 	mov r0, #0x62
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #1
 .L_021D0B58:
 	mov r0, r1
@@ -8082,7 +8082,7 @@ ov01_func_021D0B78: @ 0x021D0B78
 	str r0, [r5, #0xc]
 .L_021D0C0C:
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	pop {r3, r4, r5, pc}
 .L_021D0C1C:
@@ -8100,7 +8100,7 @@ ov01_func_021D0B78: @ 0x021D0B78
 	str r1, [r5, #4]
 	mov r0, #0x93
 	str r1, [r5, #0xc]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	pop {r3, r4, r5, pc}
 .L_021D0C60:
@@ -8121,7 +8121,7 @@ ov01_func_021D0B78: @ 0x021D0B78
 	strmi r4, [r5, #8]
 	bmi .L_021D0CA8
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021D0CA8:
 	ldr r1, [r5, #8]
 	ldr r0, [r5, #0xc]
@@ -8164,7 +8164,7 @@ ov01_func_021D0B78: @ 0x021D0B78
 	b .L_021D0D48
 .L_021D0D40:
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021D0D48:
 	ldr r1, [r5, #0xc]
 	ldr r0, [r5, #0x24]
@@ -9469,7 +9469,7 @@ ov01_func_021D1DC8: @ 0x021D1DC8
 	bl SceneAvatarTradeWl_Enter
 .L_021D1E34:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_021D1E3C:
 	ldr r0, ov01_data_021D1E4C
 	ldr r0, [r0, #4]

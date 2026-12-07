@@ -238,11 +238,11 @@ SceneCasino2_Init: @ 0x02251154
 	mov r2, #0
 	bl ext_arm_021D69F0
 	mov r0, #1
-	bl func_02031EA0
+	bl Snd_LoadGroupLevel1
 	mov r0, #0
-	bl func_02031F10
+	bl Snd_LoadGroupLevel2
 	mov r0, #0x30
-	bl func_02031F74
+	bl Snd_PlayBgm
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov21_data_02251484
@@ -2054,7 +2054,7 @@ ov21_func_02252BB4: @ 0x02252BB4
 	add r0, r0, #8
 	bl ov21_func_02253484
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov21_data_02252CB4
 	mov r1, #0xa
 	ldr r0, [r0]
@@ -2070,7 +2070,7 @@ ov21_func_02252BB4: @ 0x02252BB4
 	add r0, r0, #8
 	bl ov21_func_02253484
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov21_data_02252CB4
 	mov r1, #0xa
 	ldr r0, [r0]
@@ -2105,7 +2105,7 @@ ov21_func_02252BB4: @ 0x02252BB4
 	str r2, [r1, #8]
 	bl CasinoWin_Close
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, pc}
 	.global ov21_data_02252CB4
 ov21_data_02252CB4: @ 0x02252CB4
@@ -3601,9 +3601,9 @@ ov21_func_02253F84: @ 0x02253F84
 	ldr r0, ov21_data_02253FE8
 	strb r2, [r1, #0x13]
 	str r0, [r4]
-	bl func_02032030
+	bl Snd_StopBgm
 	mov r0, #0x8e
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, pc}
 	.global ov21_data_02253FE8
 ov21_data_02253FE8: @ 0x02253FE8
@@ -3627,7 +3627,7 @@ ov21_func_02253FF0: @ 0x02253FF0
 	strb r0, [r4, #0x30]
 	mov r0, #0x83
 	str r1, [r4]
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, pc}
 	.global ov21_data_0225402C
 ov21_data_0225402C: @ 0x0225402C
@@ -3656,9 +3656,9 @@ ov21_func_02254030: @ 0x02254030
 	ldr r0, ov21_data_02254094
 	strb r2, [r1, #0x13]
 	str r0, [r4]
-	bl func_02032030
+	bl Snd_StopBgm
 	mov r0, #0x8e
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r4, pc}
 	.global ov21_data_02254094
 ov21_data_02254094: @ 0x02254094
@@ -3983,7 +3983,7 @@ ov21_func_022543FC: @ 0x022543FC
 	strb r1, [r4, #0x97]
 	mov r0, #0x9b
 	str r1, [r4, #0x88]
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov21_data_0225449C
 	mov r0, #1
 	str r1, [r4]
@@ -4052,7 +4052,7 @@ ov21_func_02254518: @ 0x02254518
 	str r0, [r4, #0x5c]
 	str r0, [r4, #0x60]
 	mov r0, #0x9b
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, [r4, #0xc]
 	mov r0, r4
 	sub r2, r1, #0x10
@@ -4430,7 +4430,7 @@ ov21_func_022549A8: @ 0x022549A8
 	cmp r0, #8
 	bne .L_022549C4
 	mov r0, #0xd
-	bl func_02032200
+	bl Snd_PlayStrm
 .L_022549C4:
 	ldrsb r1, [r4, #4]
 	ldr r0, ov21_data_02254A04
@@ -4913,7 +4913,7 @@ ov21_func_02254FB4: @ 0x02254FB4
 	mov r1, #0x20
 	mov r0, #0x85
 	strb r1, [r4, #0x9f]
-	bl func_0203215C
+	bl Snd_PlaySe
 	b .L_022550B0
 .L_02255070:
 	cmp r0, #0
@@ -5246,7 +5246,7 @@ ov21_func_022552F8: @ 0x022552F8
 	mov r1, #0x70
 	strh r1, [r0, #0x9a]
 	mov r0, #0x84
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start ov21_func_02255560
@@ -6475,7 +6475,7 @@ ov21_func_02256548: @ 0x02256548
 	str r1, [r4, #8]
 	mov r0, #0x99
 	str r1, [r4, #0x24]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [r4, #0x38]
 	pop {r4, pc}
@@ -6498,7 +6498,7 @@ ov21_func_02256570: @ 0x02256570
 	strb r3, [ip, #8]
 	bl ov21_func_022563BC
 	mov r0, #0x99
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0
 	ldr r0, ov21_data_022565C8
 	str r1, [r4, #0x38]
@@ -6534,7 +6534,7 @@ ov21_func_022565CC: @ 0x022565CC
 	movle r1, #6
 	bl Sprite_SetCell
 	mov r0, #0x84
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	bne .L_02256644
@@ -6559,7 +6559,7 @@ ov21_func_0225665C: @ 0x0225665C
 	sub r2, r0, #0x20
 	mov r0, #0x88
 	str r2, [r1]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0
 	ldr r0, ov21_data_02256690
 	str r1, [r4, #0x38]
@@ -6577,7 +6577,7 @@ ov21_func_02256694: @ 0x02256694
 	str r1, [r4, #0x24]
 	mov r0, #0x52
 	str r1, [r4, #8]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	str r0, [r4, #0x38]
 	str r0, [r4, #0x3c]
@@ -6595,7 +6595,7 @@ ov21_func_022566C0: @ 0x022566C0
 	mov r0, #0x82
 	str r2, [r3, #8]
 	strb r1, [r3, #0x10]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0
 	str r1, [r4, #8]
 	ldr r0, ov21_data_02256704

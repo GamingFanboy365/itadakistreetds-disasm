@@ -2382,7 +2382,7 @@ func_020520F4: @ 0x020520F4
 	str r5, [r7, #0x15c]
 	bl TextBox_DrawNextChar
 	mov r0, r4
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r7, #0x14c]
 	ldrh r0, [r0]
 	cmp r0, #1
@@ -2947,7 +2947,7 @@ func_0205287C: @ 0x0205287C
 	cmp r0, #2
 	bne .L_020528BC
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_020528BC:
 	mov r0, #1
 	str r0, [r4, #0x1c]
@@ -2958,7 +2958,7 @@ func_0205287C: @ 0x0205287C
 	cmp r0, #1
 	bne .L_020528E0
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_020528E0:
 	mov r0, #2
 	str r0, [r4, #0x1c]
@@ -5959,7 +5959,7 @@ CasinoWin_TypeStep: @ 0x02054EA8
 	bl TextCanvas_PutNextChar
 	str r0, [sl, #0x174]
 	mov r0, r5
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [sl, #0x174]
 	ldrh r0, [r0]
 	cmp r0, #1
@@ -6509,26 +6509,26 @@ CasinoWin_HandleChoiceCmd: @ 0x0205564C
 	b .L_020556F4
 .L_02055698:
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #1
 	bl CasinoWin_SetChoice
 	b .L_020556F8
 .L_020556B0:
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #2
 	bl CasinoWin_SetChoice
 	b .L_020556F8
 .L_020556C8:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0x2c]
 	pop {r4, pc}
 .L_020556D8:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #2
 	bl CasinoWin_SetChoice
@@ -6694,7 +6694,7 @@ CasinoWin_HandleOneButtonCmd: @ 0x020558F8
 	mov r2, #1
 	mov r0, #0x8f
 	str r2, [r1]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #1
 	pop {r3, pc}
 
@@ -7143,13 +7143,13 @@ func_02055EB4: @ 0x02055EB4
 	cmp r0, #0x26
 	bne .L_02055ED0
 	mov r0, #0x68
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, pc}
 .L_02055ED0:
 	cmp r0, #0x1a
 	popne {r3, pc}
 	mov r0, #0x79
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, pc}
 
 	arm_func_start func_02055EE4

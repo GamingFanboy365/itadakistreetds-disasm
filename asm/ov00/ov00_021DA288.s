@@ -2060,7 +2060,7 @@ ov00_func_021DBA10: @ 0x021DBA10
 	ldrsh r0, [r0, #0x30]
 	add r1, r1, r1, lsr #31
 	asr r1, r1, #1
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	mov r0, #0
 	pop {r3, pc}
 
@@ -3251,12 +3251,12 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r0, #2
 	bl func_020317F4
 	mov r0, #0
-	bl func_02031EA0
+	bl Snd_LoadGroupLevel1
 	cmp r4, #0
 	beq .L_021DC878
 	ldr r0, ov00_data_021DC8AC
 	ldr r0, [r0, #0x204]
-	bl func_02031F74
+	bl Snd_PlayBgm
 	ldr r0, ov00_data_021DC8A8
 	ldr r0, [r0, #0x104]
 	cmp r0, #0
@@ -5634,7 +5634,7 @@ ov00_func_021DE094: @ 0x021DE094
 	b .L_021DE440
 .L_021DE430:
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #3
 	bl Board_RequestState
 .L_021DE440:
@@ -5697,7 +5697,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r5, #0x16
 	bne .L_021DEC5C
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #3
 	bl Board_RequestState
 	b .L_021DEC5C
@@ -5823,7 +5823,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r1, #1
 	mov r0, #0x90
 	str r1, [sp, #4]
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov00_data_021DED10
 	bl ov00_func_02204444
 	ldr r1, ov00_data_021DED14
@@ -6720,7 +6720,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r0, #0x1b
 	bl ov00_func_021E0054
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov00_data_021DF89C
 	bl ov00_func_02205ACC
 	ldr r0, ov00_data_021DF868
@@ -7769,7 +7769,7 @@ ov00_func_021DFCA0: @ 0x021DFCA0
 	add r8, r8, #0x2c8
 	blt .L_021DFCB8
 .L_021DFCE8:
-	bl func_02032118
+	bl Snd_GetCurrentBgm
 	ldr r2, ov00_data_021DFD30
 	ldr r1, [r2, #0x208]
 	cmp r1, r0
@@ -7777,14 +7777,14 @@ ov00_func_021DFCA0: @ 0x021DFCA0
 	cmp r6, #0
 	popeq {r4, r5, r6, r7, r8, pc}
 	mov r0, #0x28
-	bl func_020320FC
+	bl Snd_FadeOutBgmThenPlay
 	pop {r4, r5, r6, r7, r8, pc}
 .L_021DFD10:
 	cmp r6, #0
 	popne {r4, r5, r6, r7, r8, pc}
 	ldr r1, [r2, #0x204]
 	mov r0, #0x28
-	bl func_020320FC
+	bl Snd_FadeOutBgmThenPlay
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov00_data_021DFD28
 ov00_data_021DFD28: @ 0x021DFD28
@@ -8138,11 +8138,11 @@ ov00_func_021E0084: @ 0x021E0084
 	ldr r1, [r1, #0x210]
 	mov r2, #0xe
 	bl ov00_func_02208894
-	bl func_02032118
+	bl Snd_GetCurrentBgm
 	ldr r1, ov00_data_021E0158
 	str r0, [r1, #0x20c]
 	mov r0, #0x14
-	bl func_020320D0
+	bl Snd_FadeOutBgm
 	pop {r4, pc}
 	.global ov00_data_021E0158
 ov00_data_021E0158: @ 0x021E0158
@@ -8228,10 +8228,10 @@ ov00_func_021E0204: @ 0x021E0204
 	mov r1, #4
 	str r1, [r0]
 	ldr r0, [r0, #0x20c]
-	bl func_02031F74
+	bl Snd_PlayBgm
 	mov r0, #1
 	mov r1, #0x3c
-	bl func_02032088
+	bl Snd_FadeBgmVolume
 	pop {r4, pc}
 	.global ov00_data_021E0260
 ov00_data_021E0260: @ 0x021E0260
@@ -9035,7 +9035,7 @@ ov00_func_021E0B58: @ 0x021E0B58
 .L_021E0C4C:
 	mov r0, #0x93
 	str r5, [r4, #0xc]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0
 	bl ov00_func_021DAA90
 	mov r0, r7
@@ -9046,7 +9046,7 @@ ov00_func_021E0B58: @ 0x021E0B58
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0C78:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L_021E0CA0
@@ -9071,7 +9071,7 @@ ov00_func_021E0B58: @ 0x021E0B58
 	mov r1, #0
 	mov r0, #0x90
 	str r1, [r4, #0xc]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r7
 	bl ov00_func_021E05DC
 	mov r0, r7
@@ -9088,7 +9088,7 @@ ov00_func_021E0B58: @ 0x021E0B58
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0D04:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #7
 	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
@@ -9612,7 +9612,7 @@ ov00_func_021E1364: @ 0x021E1364
 	b .L_021E15F4
 .L_021E13F0:
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, [r4, #0xc]
 	mov r0, r7
 	mov r2, r5
@@ -9623,7 +9623,7 @@ ov00_func_021E1364: @ 0x021E1364
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1418:
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	str r5, [r4, #0xc]
 	ldr r1, [r7, #0x1c]
 	mov r0, #0x1c
@@ -9667,11 +9667,11 @@ ov00_func_021E1364: @ 0x021E1364
 	tst r0, #0x10
 	beq .L_021E14C0
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E14C0:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x10]
 	mov r0, r7
@@ -9759,7 +9759,7 @@ ov00_func_021E1364: @ 0x021E1364
 	mov r1, #0
 	mov r0, #0x90
 	str r1, [r4, #0xc]
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #3
 	bl Board_RequestState
 	ldr r0, ov00_data_021E1620
@@ -9778,7 +9778,7 @@ ov00_func_021E1364: @ 0x021E1364
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1600:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #7
 	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
@@ -10481,7 +10481,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	b .L_021E20DC
 .L_021E1E3C:
 	mov r0, #0x14
-	bl func_020320D0
+	bl Snd_FadeOutBgm
 	mov r1, #0
 	ldr r0, ov00_data_021E20F4
 	str r1, [r6, #0x1c]
@@ -10499,7 +10499,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	mov r1, #0
 	mov r0, #4
 	str r1, [r6, #0x1c]
-	bl func_02031F10
+	bl Snd_LoadGroupLevel2
 	ldr r0, ov00_data_021E20F8
 	mov r1, #1
 	ldr r0, [r0, #0x158]
@@ -10511,7 +10511,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	cmp r1, #0
 	movne r0, #0x28
 	moveq r0, #0x27
-	bl func_02031F74
+	bl Snd_PlayBgm
 	mov r0, #2
 	str r0, [r6, #0x18]
 	b .L_021E20E8

@@ -2250,47 +2250,47 @@ Scene_GetId: @ 0x02031CC8
 data_02031D00: @ 0x02031D00
 	.word 0x020D45E4
 
-	arm_func_start func_02031D04
-func_02031D04: @ 0x02031D04
+	arm_func_start Snd_Init
+Snd_Init: @ 0x02031D04
 	push {r4, lr}
 	ldr r1, data_02031DC0
 	ldr r2, data_02031DC4
 	mov r0, #0
 	bl MemFill32
-	bl func_02066C08
+	bl NNS_SndInit
 	ldr r0, data_02031DC8
 	mov r1, #0xc8000
-	bl func_0206878C
+	bl NNS_SndHeapCreate
 	mov r2, r0
 	ldr r1, data_02031DCC
 	ldr r0, data_02031DC0
 	str r2, [r1, #0xa0]
 	ldr r1, data_02031DD0
 	mov r3, #0
-	bl func_02067FE0
+	bl NNS_SndArcInit
 	ldr r0, data_02031DCC
 	ldr r0, [r0, #0xa0]
-	bl func_02069518
+	bl NNS_SndArcPlayerSetup
 	mov r0, #0xa
 	ldr r1, data_02031DCC
 	ldr r1, [r1, #0xa0]
-	bl func_020698AC
+	bl NNS_SndArcStrmInit
 	ldr r0, data_02031DD4
-	bl func_02069B58
+	bl NNS_SndStrmHandleInit
 	mov r0, #2
 	ldr r1, data_02031DCC
 	ldr r1, [r1, #0xa0]
-	bl func_02068AF8
+	bl NNS_SndArcLoadGroup
 	ldr r0, data_02031DD8
-	bl func_02067000
+	bl NNS_SndHandleInit
 	ldr r0, data_02031DDC
-	bl func_02067000
+	bl NNS_SndHandleInit
 	ldr r0, data_02031DE0
-	bl func_02067000
+	bl NNS_SndHandleInit
 	ldr r4, data_02031DE4
 	ldr r0, data_02031DCC
 	ldr r0, [r0, #0xa0]
-	bl func_02068938
+	bl NNS_SndHeapSaveState
 	str r0, [r4]
 	ldr r2, data_02031DE8
 	ldr r1, data_02031DEC
@@ -2339,21 +2339,21 @@ data_02031DEC: @ 0x02031DEC
 data_02031DF0: @ 0x02031DF0
 	.word 0x0219C610
 
-	arm_func_start func_02031DF4
-func_02031DF4: @ 0x02031DF4
+	arm_func_start Snd_Shutdown
+Snd_Shutdown: @ 0x02031DF4
 	push {r3, lr}
-	bl func_02031E74
+	bl Snd_StopAll
 	ldr r0, data_02031E2C
-	bl func_0206700C
+	bl NNS_SndHandleReleaseSeq
 	ldr r0, data_02031E30
-	bl func_0206700C
+	bl NNS_SndHandleReleaseSeq
 	ldr r0, data_02031E34
-	bl func_0206700C
+	bl NNS_SndHandleReleaseSeq
 	ldr r0, data_02031E38
-	bl func_02069B64
+	bl NNS_SndStrmHandleRelease
 	ldr r0, data_02031E3C
 	ldr r0, [r0, #0xa0]
-	bl func_020687FC
+	bl NNS_SndHeapDestroy
 	pop {r3, pc}
 	.global data_02031E2C
 data_02031E2C: @ 0x02031E2C
@@ -2371,28 +2371,28 @@ data_02031E38: @ 0x02031E38
 data_02031E3C: @ 0x02031E3C
 	.word 0x020D4610
 
-	arm_func_start func_02031E40
-func_02031E40: @ 0x02031E40
+	arm_func_start Snd_Main
+Snd_Main: @ 0x02031E40
 	push {r4, lr}
-	bl func_02066C90
+	bl NNS_SndMain
 	ldr r4, data_02031E70
 	ldr r0, [r4]
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_02032128
+	bl Snd_IsBgmStopped
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, [r4]
-	bl func_02031F74
+	bl Snd_PlayBgm
 	pop {r4, pc}
 	.global data_02031E70
 data_02031E70: @ 0x02031E70
 	.word 0x0219C6C8
 
-	arm_func_start func_02031E74
-func_02031E74: @ 0x02031E74
+	arm_func_start Snd_StopAll
+Snd_StopAll: @ 0x02031E74
 	push {r3, lr}
-	bl func_02066CCC
+	bl NNS_SndStopSoundAll
 	ldr r0, data_02031E90
 	mov r1, #0
 	str r1, [r0, #0xb4]
@@ -2402,35 +2402,35 @@ func_02031E74: @ 0x02031E74
 data_02031E90: @ 0x02031E90
 	.word 0x0219C610
 
-	arm_func_start func_02031E94
-func_02031E94: @ 0x02031E94
+	arm_func_start Snd_SetMasterVolume
+Snd_SetMasterVolume: @ 0x02031E94
 	ldr ip, data_02031E9C
 	bx ip
 	.global data_02031E9C
 data_02031E9C: @ 0x02031E9C
-	.word func_02066CC0
+	.word NNS_SndSetMasterVolume
 
-	arm_func_start func_02031EA0
-func_02031EA0: @ 0x02031EA0
+	arm_func_start Snd_LoadGroupLevel1
+Snd_LoadGroupLevel1: @ 0x02031EA0
 	push {r4, lr}
 	ldr r1, data_02031F00
 	ldr r2, data_02031F04
 	mov r4, r0
 	ldr r0, [r2, #0xa0]
 	ldr r1, [r1, #0xa4]
-	bl func_02068984
+	bl NNS_SndHeapLoadState
 	mvn r0, #0
 	cmp r4, r0
 	beq .L_02031ED8
 	ldr r1, data_02031F04
 	mov r0, r4
 	ldr r1, [r1, #0xa0]
-	bl func_02068AF8
+	bl NNS_SndArcLoadGroup
 .L_02031ED8:
 	ldr r0, data_02031F04
 	ldr r4, data_02031F08
 	ldr r0, [r0, #0xa0]
-	bl func_02068938
+	bl NNS_SndHeapSaveState
 	ldr r2, data_02031F0C
 	ldr r1, data_02031F00
 	str r0, [r4]
@@ -2450,27 +2450,27 @@ data_02031F08: @ 0x02031F08
 data_02031F0C: @ 0x02031F0C
 	.word 0x0219C6BC
 
-	arm_func_start func_02031F10
-func_02031F10: @ 0x02031F10
+	arm_func_start Snd_LoadGroupLevel2
+Snd_LoadGroupLevel2: @ 0x02031F10
 	push {r4, lr}
 	ldr r1, data_02031F68
 	ldr r2, data_02031F6C
 	mov r4, r0
 	ldr r0, [r2, #0xa0]
 	ldr r1, [r1, #0xa8]
-	bl func_02068984
+	bl NNS_SndHeapLoadState
 	mvn r0, #0
 	cmp r4, r0
 	beq .L_02031F48
 	ldr r1, data_02031F6C
 	mov r0, r4
 	ldr r1, [r1, #0xa0]
-	bl func_02068AF8
+	bl NNS_SndArcLoadGroup
 .L_02031F48:
 	ldr r0, data_02031F6C
 	ldr r4, data_02031F70
 	ldr r0, [r0, #0xa0]
-	bl func_02068938
+	bl NNS_SndHeapSaveState
 	ldr r1, data_02031F68
 	str r0, [r4]
 	str r0, [r1, #0xb0]
@@ -2485,8 +2485,8 @@ data_02031F6C: @ 0x02031F6C
 data_02031F70: @ 0x02031F70
 	.word 0x0219C6BC
 
-	arm_func_start func_02031F74
-func_02031F74: @ 0x02031F74
+	arm_func_start Snd_PlayBgm
+Snd_PlayBgm: @ 0x02031F74
 	push {r4, lr}
 	movs r4, r0
 	popeq {r4, pc}
@@ -2494,19 +2494,19 @@ func_02031F74: @ 0x02031F74
 	ldr r1, data_02031FDC
 	ldr r0, [r0, #0xa0]
 	ldr r1, [r1, #0xac]
-	bl func_02068984
+	bl NNS_SndHeapLoadState
 	ldr r1, data_02031FD8
 	mov r0, r4
 	ldr r1, [r1, #0xa0]
-	bl func_02068B10
+	bl NNS_SndArcLoadSeq
 	ldr r0, data_02031FD8
 	ldr r0, [r0, #0xa0]
-	bl func_02068938
+	bl NNS_SndHeapSaveState
 	ldr r2, data_02031FDC
 	mov r1, r4
 	str r0, [r2, #0xb0]
 	ldr r0, data_02031FE0
-	bl func_020695B4
+	bl NNS_SndArcPlayerStartSeq
 	ldr r0, data_02031FDC
 	mov r1, #0
 	str r4, [r0, #0xb4]
@@ -2522,8 +2522,8 @@ data_02031FDC: @ 0x02031FDC
 data_02031FE0: @ 0x02031FE0
 	.word 0x020D46A0
 
-	arm_func_start func_02031FE4
-func_02031FE4: @ 0x02031FE4
+	arm_func_start Snd_PlaySubBgm
+Snd_PlaySubBgm: @ 0x02031FE4
 	push {r4, lr}
 	movs r4, r0
 	popeq {r4, pc}
@@ -2531,14 +2531,14 @@ func_02031FE4: @ 0x02031FE4
 	ldr r1, data_02032028
 	ldr r0, [r0, #0xa0]
 	ldr r1, [r1, #0xb0]
-	bl func_02068984
+	bl NNS_SndHeapLoadState
 	ldr r1, data_02032024
 	mov r0, r4
 	ldr r1, [r1, #0xa0]
-	bl func_02068B10
+	bl NNS_SndArcLoadSeq
 	ldr r0, data_0203202C
 	mov r1, r4
-	bl func_020695B4
+	bl NNS_SndArcPlayerStartSeq
 	pop {r4, pc}
 	.global data_02032024
 data_02032024: @ 0x02032024
@@ -2550,12 +2550,12 @@ data_02032028: @ 0x02032028
 data_0203202C: @ 0x0203202C
 	.word 0x020D46A4
 
-	arm_func_start func_02032030
-func_02032030: @ 0x02032030
+	arm_func_start Snd_StopBgm
+Snd_StopBgm: @ 0x02032030
 	push {r3, lr}
 	ldr r0, data_02032050
 	mov r1, #0
-	bl func_02066F48
+	bl NNS_SndPlayerStopSeq
 	ldr r0, data_02032054
 	mov r1, #0
 	str r1, [r0, #0xb4]
@@ -2567,34 +2567,34 @@ data_02032050: @ 0x02032050
 data_02032054: @ 0x02032054
 	.word 0x0219C610
 
-	arm_func_start func_02032058
-func_02032058: @ 0x02032058
+	arm_func_start Snd_StopSubBgm
+Snd_StopSubBgm: @ 0x02032058
 	ldr ip, data_02032068
 	ldr r0, data_0203206C
 	mov r1, #0
 	bx ip
 	.global data_02032068
 data_02032068: @ 0x02032068
-	.word func_02066F48
+	.word NNS_SndPlayerStopSeq
 	.global data_0203206C
 data_0203206C: @ 0x0203206C
 	.word 0x020D46A4
 
-	arm_func_start func_02032070
-func_02032070: @ 0x02032070
+	arm_func_start Snd_PauseBgm
+Snd_PauseBgm: @ 0x02032070
 	ldr ip, data_02032080
 	mov r1, r0
 	ldr r0, data_02032084
 	bx ip
 	.global data_02032080
 data_02032080: @ 0x02032080
-	.word func_02066FF0
+	.word NNS_SndPlayerPause
 	.global data_02032084
 data_02032084: @ 0x02032084
 	.word 0x020D46A0
 
-	arm_func_start func_02032088
-func_02032088: @ 0x02032088
+	arm_func_start Snd_FadeBgmVolume
+Snd_FadeBgmVolume: @ 0x02032088
 	ldr ip, data_020320A4
 	cmp r0, #0
 	mov r2, r1
@@ -2604,13 +2604,13 @@ func_02032088: @ 0x02032088
 	bx ip
 	.global data_020320A4
 data_020320A4: @ 0x020320A4
-	.word func_02067044
+	.word NNS_SndPlayerMoveVolume
 	.global data_020320A8
 data_020320A8: @ 0x020320A8
 	.word 0x020D46A0
 
-	arm_func_start func_020320AC
-func_020320AC: @ 0x020320AC
+	arm_func_start Snd_FadeSubBgmVolume
+Snd_FadeSubBgmVolume: @ 0x020320AC
 	ldr ip, data_020320C8
 	cmp r0, #0
 	mov r2, r1
@@ -2620,17 +2620,17 @@ func_020320AC: @ 0x020320AC
 	bx ip
 	.global data_020320C8
 data_020320C8: @ 0x020320C8
-	.word func_02067044
+	.word NNS_SndPlayerMoveVolume
 	.global data_020320CC
 data_020320CC: @ 0x020320CC
 	.word 0x020D46A4
 
-	arm_func_start func_020320D0
-func_020320D0: @ 0x020320D0
+	arm_func_start Snd_FadeOutBgm
+Snd_FadeOutBgm: @ 0x020320D0
 	push {r3, lr}
 	mov r1, r0
 	ldr r0, data_020320F4
-	bl func_02066F48
+	bl NNS_SndPlayerStopSeq
 	ldr r0, data_020320F8
 	mov r1, #0
 	str r1, [r0, #0xb4]
@@ -2643,11 +2643,11 @@ data_020320F4: @ 0x020320F4
 data_020320F8: @ 0x020320F8
 	.word 0x0219C610
 
-	arm_func_start func_020320FC
-func_020320FC: @ 0x020320FC
+	arm_func_start Snd_FadeOutBgmThenPlay
+Snd_FadeOutBgmThenPlay: @ 0x020320FC
 	push {r4, lr}
 	mov r4, r1
-	bl func_020320D0
+	bl Snd_FadeOutBgm
 	ldr r0, data_02032114
 	str r4, [r0, #0xb8]
 	pop {r4, pc}
@@ -2655,8 +2655,8 @@ func_020320FC: @ 0x020320FC
 data_02032114: @ 0x02032114
 	.word 0x0219C610
 
-	arm_func_start func_02032118
-func_02032118: @ 0x02032118
+	arm_func_start Snd_GetCurrentBgm
+Snd_GetCurrentBgm: @ 0x02032118
 	ldr r0, data_02032124
 	ldr r0, [r0, #0xb4]
 	bx lr
@@ -2664,8 +2664,8 @@ func_02032118: @ 0x02032118
 data_02032124: @ 0x02032124
 	.word 0x0219C610
 
-	arm_func_start func_02032128
-func_02032128: @ 0x02032128
+	arm_func_start Snd_IsBgmStopped
+Snd_IsBgmStopped: @ 0x02032128
 	ldr r0, data_02032140
 	ldr r0, [r0, #0x90]
 	cmp r0, #0
@@ -2676,73 +2676,73 @@ func_02032128: @ 0x02032128
 data_02032140: @ 0x02032140
 	.word 0x020D4610
 
-	arm_func_start func_02032144
-func_02032144: @ 0x02032144
+	arm_func_start Snd_SetBgmVolume
+Snd_SetBgmVolume: @ 0x02032144
 	ldr ip, data_02032154
 	mov r1, r0
 	ldr r0, data_02032158
 	bx ip
 	.global data_02032154
 data_02032154: @ 0x02032154
-	.word func_02067024
+	.word NNS_SndPlayerSetVolume
 	.global data_02032158
 data_02032158: @ 0x02032158
 	.word 0x020D46A0
 
-	arm_func_start func_0203215C
-func_0203215C: @ 0x0203215C
+	arm_func_start Snd_PlaySe
+Snd_PlaySe: @ 0x0203215C
 	ldr ip, data_0203216C
 	mov r1, r0
 	ldr r0, data_02032170
 	bx ip
 	.global data_0203216C
 data_0203216C: @ 0x0203216C
-	.word func_020695B4
+	.word NNS_SndArcPlayerStartSeq
 	.global data_02032170
 data_02032170: @ 0x02032170
 	.word 0x020D46A8
 
-	arm_func_start func_02032174
-func_02032174: @ 0x02032174
+	arm_func_start Snd_PlaySeEx
+Snd_PlaySeEx: @ 0x02032174
 	push {r3, lr}
 	str r0, [sp]
 	ldr r0, data_02032188
-	bl func_020695FC
+	bl NNS_SndArcPlayerStartSeqEx
 	pop {r3, pc}
 	.global data_02032188
 data_02032188: @ 0x02032188
 	.word 0x020D46A8
 
-	arm_func_start func_0203218C
-func_0203218C: @ 0x0203218C
+	arm_func_start Snd_PlaySeFadeIn
+Snd_PlaySeFadeIn: @ 0x0203218C
 	push {r4, lr}
 	mov r2, r0
 	mov r4, r1
 	ldr r0, data_020321B8
 	mov r1, r2
-	bl func_020695B4
+	bl NNS_SndArcPlayerStartSeq
 	ldr r0, data_020321B8
 	mov r2, r4
 	mov r1, #0x7f
-	bl func_02067044
+	bl NNS_SndPlayerMoveVolume
 	pop {r4, pc}
 	.global data_020321B8
 data_020321B8: @ 0x020321B8
 	.word 0x020D46A8
 
-	arm_func_start func_020321BC
-func_020321BC: @ 0x020321BC
+	arm_func_start Snd_SetSePitch
+Snd_SetSePitch: @ 0x020321BC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, data_020321EC
 	mov r4, r1
-	bl func_020670EC
+	bl NNS_SndPlayerGetSeqNo
 	cmp r5, r0
 	popne {r3, r4, r5, pc}
 	ldr r0, data_020321EC
 	ldr r1, data_020321F0
 	mov r2, r4
-	bl func_02067088
+	bl NNS_SndPlayerSetTrackPitch
 	pop {r3, r4, r5, pc}
 	.global data_020321EC
 data_020321EC: @ 0x020321EC
@@ -2751,16 +2751,16 @@ data_020321EC: @ 0x020321EC
 data_020321F0: @ 0x020321F0
 	.word 0x0000FFFF
 
-	arm_func_start func_020321F4
-func_020321F4: @ 0x020321F4
+	arm_func_start Snd_StopSeqBySeqNo
+Snd_StopSeqBySeqNo: @ 0x020321F4
 	ldr ip, data_020321FC
 	bx ip
 	.global data_020321FC
 data_020321FC: @ 0x020321FC
-	.word func_02066F58
+	.word NNS_SndPlayerStopSeqBySeqNo
 
-	arm_func_start func_02032200
-func_02032200: @ 0x02032200
+	arm_func_start Snd_PlayStrm
+Snd_PlayStrm: @ 0x02032200
 	ldr ip, data_02032214
 	mov r1, r0
 	ldr r0, data_02032218
@@ -2768,21 +2768,21 @@ func_02032200: @ 0x02032200
 	bx ip
 	.global data_02032214
 data_02032214: @ 0x02032214
-	.word func_02069AEC
+	.word NNS_SndArcStrmStart
 	.global data_02032218
 data_02032218: @ 0x02032218
 	.word 0x020D46AC
 
-	arm_func_start func_0203221C
-func_0203221C: @ 0x0203221C
+	arm_func_start Snd_StopAllStrm
+Snd_StopAllStrm: @ 0x0203221C
 	ldr ip, data_02032224
 	bx ip
 	.global data_02032224
 data_02032224: @ 0x02032224
-	.word func_02069B14
+	.word NNS_SndArcStrmStopAll
 
-	arm_func_start func_02032228
-func_02032228: @ 0x02032228
+	arm_func_start Snd_IsStrmPlaying
+Snd_IsStrmPlaying: @ 0x02032228
 	ldr r0, data_02032240
 	ldr r0, [r0, #0x9c]
 	cmp r0, #0
@@ -2793,29 +2793,29 @@ func_02032228: @ 0x02032228
 data_02032240: @ 0x02032240
 	.word 0x020D4610
 
-	arm_func_start func_02032244
-func_02032244: @ 0x02032244
+	arm_func_start Snd_PlayStrmDuckSubBgm
+Snd_PlayStrmDuckSubBgm: @ 0x02032244
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0
 	mov r1, #8
-	bl func_020320AC
+	bl Snd_FadeSubBgmVolume
 	mov r0, r4
-	bl func_02032200
+	bl Snd_PlayStrm
 	pop {r4, pc}
 
-	arm_func_start func_02032264
-func_02032264: @ 0x02032264
+	arm_func_start Snd_UpdateStrmDuck
+Snd_UpdateStrmDuck: @ 0x02032264
 	push {r3, lr}
-	bl func_02032228
+	bl Snd_IsStrmPlaying
 	cmp r0, #0
 	movne r0, #1
 	popne {r3, pc}
 	mov r0, #8
-	bl func_0203221C
+	bl Snd_StopAllStrm
 	mov r0, #1
 	mov r1, #8
-	bl func_020320AC
+	bl Snd_FadeSubBgmVolume
 	mov r0, #0
 	pop {r3, pc}
 
@@ -4527,7 +4527,7 @@ func_02033738: @ 0x02033738
 	sub sp, sp, #0x1c
 	bl func_02033404
 	bl func_02034434
-	bl func_02031E74
+	bl Snd_StopAll
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	ldr r0, data_02033834
@@ -4616,7 +4616,7 @@ func_02033850: @ 0x02033850
 	mov r4, r0
 	bl func_02033404
 	bl func_02034434
-	bl func_02031E74
+	bl Snd_StopAll
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	ldr r0, data_02033968
@@ -4708,7 +4708,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	mov r6, r2
 	mov r5, r3
 	bl func_02033404
-	bl func_02031E74
+	bl Snd_StopAll
 	add r0, sp, #0x1a4
 	bl MsgPanel_Construct
 	bl func_02039D80
@@ -4966,8 +4966,8 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	bl func_02009990
 	bl func_02009990
 	mov r0, #0
-	bl func_02032144
-	bl func_02031E40
+	bl Snd_SetBgmVolume
+	bl Snd_Main
 	cmp r8, #4
 	addls pc, pc, r8, lsl #2
 .L_02033D6C:
@@ -5097,7 +5097,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	cmp r0, #1
 	bne .L_02033F7C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, [fp]
 	mov r8, #4
 	bic r0, r0, #0x1f00
@@ -5536,7 +5536,7 @@ func_02034340: @ 0x02034340
 	b .L_0203440C
 .L_020343F4:
 	mov r0, #0x7f
-	bl func_02031E94
+	bl Snd_SetMasterVolume
 	ldr r0, data_02034424
 	ldr r1, [r0]
 	bic r1, r1, #4

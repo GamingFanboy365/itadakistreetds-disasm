@@ -1598,7 +1598,7 @@ ov01_func_0222EFE4: @ 0x0222EFE4
 	cmp r1, r0
 	beq .L_0222F100
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222F21C
 	ldr r1, ov01_data_0222F220
 	ldrh r2, [r0, #0x52]
@@ -1639,7 +1639,7 @@ ov01_func_0222EFE4: @ 0x0222EFE4
 	tst r0, #1
 	beq .L_0222F1D8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222F220
 	mov r1, #0xc
 	str r1, [r0, #0x24]
@@ -1695,7 +1695,7 @@ ov01_func_0222EFE4: @ 0x0222EFE4
 	addeq sp, sp, #0xc
 	popeq {r4, r5, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222F220
 	mov ip, #0xd
@@ -1813,7 +1813,7 @@ Park_ConfirmFace: @ 0x0222F23C
 	cmp r1, r0
 	beq .L_0222F3CC
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0222F464
 	ldr r2, ov01_data_0222F468
 	ldrh r4, [r1, #0x52]
@@ -1849,7 +1849,7 @@ Park_ConfirmFace: @ 0x0222F23C
 	tst r0, #1
 	beq .L_0222F420
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222F478
 	mov r1, #0x16
 	str r1, [r0, #0x24]
@@ -1872,7 +1872,7 @@ Park_ConfirmFace: @ 0x0222F23C
 	addeq sp, sp, #0xc
 	popeq {r3, r4, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222F478
 	mov ip, #0x17
@@ -1966,7 +1966,7 @@ ov01_func_0222F488: @ 0x0222F488
 	cmp r1, r0
 	beq .L_0222F5F0
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0222F6A4
 	ldr r2, ov01_data_0222F6AC
 	ldrh ip, [r1, #0x52]
@@ -2015,7 +2015,7 @@ ov01_func_0222F488: @ 0x0222F488
 	tst r0, #1
 	beq .L_0222F660
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0222F6C4
 	mov r2, #0x20
 	ldr r0, ov01_data_0222F6A4
@@ -2045,7 +2045,7 @@ ov01_func_0222F488: @ 0x0222F488
 	addeq sp, sp, #0xc
 	popeq {r4, r5, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222F6C4
 	mov ip, #0x21
@@ -2151,7 +2151,7 @@ ov01_func_0222F6D8: @ 0x0222F6D8
 	cmp r1, r0
 	beq .L_0222F850
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0222F960
 	ldr r2, ov01_data_0222F968
 	ldrh lr, [r1, #0x52]
@@ -2204,7 +2204,7 @@ ov01_func_0222F6D8: @ 0x0222F6D8
 	tst r0, #1
 	beq .L_0222F91C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0222F980
 	mov r2, #0x2a
 	ldr r0, ov01_data_0222F960
@@ -2257,7 +2257,7 @@ ov01_func_0222F6D8: @ 0x0222F6D8
 	addeq sp, sp, #0xc
 	popeq {r4, r5, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222F980
 	mov ip, #0x2b
@@ -2342,14 +2342,14 @@ ov01_func_0222F99C: @ 0x0222F99C
 	cmp r0, r2
 	beq .L_0222F9F8
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_0222F9F8:
 	ldr r0, ov01_data_0222FB58
 	ldrh r0, [r0, #2]
 	tst r0, #1
 	beq .L_0222FB20
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222FB5C
 	ldrh r0, [r0, #0x5a]
 	cmp r0, #0
@@ -2425,7 +2425,7 @@ ov01_func_0222F99C: @ 0x0222F99C
 	tst r0, #2
 	popeq {r3, r4, r5, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #2
 	ldr r3, ov01_data_0222FB78
 	mov r4, #0x36
@@ -3979,10 +3979,10 @@ SceneTitle_Init: @ 0x02230F18
 	str r2, [r1, #4]
 	mov r0, #4
 	str r2, [r1, #0xe0]
-	bl func_02031EA0
+	bl Snd_LoadGroupLevel1
 	mov r0, #0
-	bl func_02031F10
-	bl func_02032030
+	bl Snd_LoadGroupLevel2
+	bl Snd_StopBgm
 	bl func_020318B0
 	mov r0, #1
 	mov r1, #0x800
@@ -4380,7 +4380,7 @@ SceneTitle_Update: @ 0x02230FC0
 	beq .L_02231510
 .L_022314C8:
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r3, ov01_data_02231534
 	mov r0, #0x1a
 	str r0, [r3, #4]
@@ -7432,7 +7432,7 @@ ov01_func_02233D88: @ 0x02233D88
 	beq .L_02233E44
 .L_02233DA8:
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02233F58
 	ldr r1, [r0]
 	ldr r0, [r1, #4]
@@ -7476,7 +7476,7 @@ ov01_func_02233D88: @ 0x02233D88
 	tst r0, #1
 	beq .L_02233EE0
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02233F58
 	ldr r2, [r0]
 	ldr r1, [r2, #4]
@@ -7518,7 +7518,7 @@ ov01_func_02233D88: @ 0x02233D88
 	tst r0, #2
 	beq .L_02233F24
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02233F58
 	ldr r2, ov01_data_02233F68
 	ldr r1, [r0]

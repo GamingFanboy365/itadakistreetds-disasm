@@ -1805,7 +1805,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #1
 	bne .L_0221E49C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F02C
 	ldrh r1, [r0, #0xa]
 	cmp r1, #0
@@ -1944,7 +1944,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #2
 	bne .L_0221E4E4
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r3, #0
 	ldr r1, [r0, #0x38]
@@ -1974,7 +1974,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #0
 	beq .L_0221E570
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r3, #0
 	ldr r2, [r0]
@@ -1998,7 +1998,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #0
 	beq .L_0221E5CC
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r3, #0
 	ldr r2, [r0]
@@ -2126,7 +2126,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #3
 	bne .L_0221E7B8
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r1, #0x1f
 	str r1, [r0, #0x34]
@@ -2152,7 +2152,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r4, r0
 	beq .L_0221E81C
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r1, #0x1f
 	str r1, [r0, #0x34]
@@ -2182,7 +2182,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmpeq r6, #0
 	beq .L_0221E890
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r1, #0x1f
 	str r1, [r0, #0x34]
@@ -2513,7 +2513,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #1
 	bne .L_0221ED84
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0221F034
 	mov r2, #0x2a
@@ -2572,7 +2572,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #3
 	bne .L_0221EE70
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #0x2b
 	str r1, [r0, #0x34]
@@ -2595,7 +2595,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmp r0, #1
 	bne .L_0221EEC8
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #0x2b
 	str r1, [r0, #0x34]
@@ -2628,7 +2628,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	cmpeq r3, #0
 	beq .L_0221EF48
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, r4
 	mov r1, #0x2b
 	str r1, [r0, #0x34]
@@ -2886,7 +2886,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #1
 	bne .L_0221F200
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r1, #0x7f
 	ldr r0, ov01_data_0221F034
 	mov r2, #0x2e
@@ -2934,7 +2934,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #0
 	beq .L_0221F2C0
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r3, #0
 	ldr r2, [r0]
@@ -2958,7 +2958,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #0
 	beq .L_0221F31C
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0221F034
 	mov r3, #0
 	ldr r2, [r0]
@@ -3087,7 +3087,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #1
 	bne .L_0221F624
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_0221F02C
 	ldrh r0, [r1, #0xc0]
 	cmp r0, #0
@@ -4760,7 +4760,7 @@ ov01_func_022209E8: @ 0x022209E8
 	cmp r0, r1
 	beq .L_02220C18
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02220D78
 	ldr r2, ov01_data_02220D7C
 	ldrh r3, [r0, #4]
@@ -4845,7 +4845,7 @@ ov01_func_022209E8: @ 0x022209E8
 	cmp r4, #0
 	blt .L_02220D2C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r0, #0x70
 	ldr r1, ov01_data_02220D84
 	mul r5, r4, r0
@@ -4906,7 +4906,7 @@ ov01_func_022209E8: @ 0x022209E8
 	b .L_02220D34
 .L_02220D2C:
 	mov r0, #0x94
-	bl func_0203215C
+	bl Snd_PlaySe
 .L_02220D34:
 	ldr r0, ov01_data_02220D74
 	ldrh r0, [r0, #2]
@@ -4914,7 +4914,7 @@ ov01_func_022209E8: @ 0x022209E8
 	addeq sp, sp, #0xc
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r3, ov01_data_02220D84
 	mov r4, #0x64
 	mov r0, #3
@@ -5044,7 +5044,7 @@ Park_AskDiscardCard: @ 0x02220DA8
 	cmp r0, r1
 	beq .L_02220EF4
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	str r3, [sp]
 	mov r1, #1
@@ -5063,7 +5063,7 @@ Park_AskDiscardCard: @ 0x02220DA8
 	tst r0, #1
 	beq .L_02221050
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_022210CC
 	ldrh r0, [r1, #8]
 	cmp r0, #3
@@ -5161,7 +5161,7 @@ Park_AskDiscardCard: @ 0x02220DA8
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_022210D4
 	mov r3, #0
 	str r3, [r0, #0x34]
@@ -5266,7 +5266,7 @@ Park_AskDiscardCard2: @ 0x022210F4
 	cmp r0, r1
 	beq .L_022211CC
 	mov r0, #0x93
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	str r3, [sp]
 	mov r1, #1
@@ -5285,7 +5285,7 @@ Park_AskDiscardCard2: @ 0x022210F4
 	tst r0, #1
 	beq .L_022212D8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02221354
 	ldrh r0, [r1, #8]
 	cmp r0, #0
@@ -5356,7 +5356,7 @@ Park_AskDiscardCard2: @ 0x022210F4
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_0222135C
 	mov r3, #0
 	str r3, [r0, #0x34]
@@ -5965,7 +5965,7 @@ SceneTourMode_Init: @ 0x02221914
 	cmp r0, #0x1e
 	bge .L_02221B14
 	mov r0, #0x24
-	bl func_02031F74
+	bl Snd_PlayBgm
 	ldr r0, ov01_data_02221E34
 	ldr r1, ov01_data_02221E30
 	ldr r2, [r0]
@@ -6343,7 +6343,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #1
 	bhi .L_02222CA8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02222CD8
 	ldrh r0, [r1, #0x44]
 	add r0, r0, #1
@@ -6514,7 +6514,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #1
 	bne .L_02222CA8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02222CD8
 	mov r1, #1
 	strh r1, [r0, #0x44]
@@ -6540,7 +6540,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #1
 	bne .L_022222C8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02222CD8
 	ldrh r0, [r1, #0x4a]
 	cmp r0, #0
@@ -6577,7 +6577,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #2
 	bne .L_02222CA8
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	str r3, [sp]
 	mov r1, #1
@@ -6605,7 +6605,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #1
 	bne .L_022223C0
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02222CD8
 	ldrh r0, [r1, #0x4a]
 	cmp r0, #0
@@ -6642,7 +6642,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #2
 	bne .L_02222CA8
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	mov r3, #0
 	str r3, [sp]
 	mov r1, #1
@@ -6857,7 +6857,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #1
 	bne .L_02222CA8
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r2, ov01_data_02222CD8
 	ldrh r0, [r2, #0x44]
 	cmp r0, #5
@@ -6943,7 +6943,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #1
 	bne .L_0222298C
 	mov r0, #0x8f
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r1, ov01_data_02222CD8
 	ldrh r0, [r1, #0x4a]
 	cmp r0, #0
@@ -6975,7 +6975,7 @@ SceneTourMode_Update: @ 0x02221E84
 	str r1, [r0, #0x864]
 .L_022228D4:
 	mov r0, #0x14
-	bl func_02032200
+	bl Snd_PlayStrm
 	ldr r0, ov01_data_02222D0C
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -7030,7 +7030,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #2
 	bne .L_02222CA8
 	mov r0, #0x90
-	bl func_0203215C
+	bl Snd_PlaySe
 	ldr r0, ov01_data_02222D18
 	mov r1, #0x10
 	ldr r0, [r0, #0x50]
