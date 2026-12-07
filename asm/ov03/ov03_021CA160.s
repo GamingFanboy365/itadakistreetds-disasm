@@ -5,8 +5,8 @@
 	.section .ov03, "ax"
 
 
-	arm_func_start ov03_func_021CA160
-ov03_func_021CA160: @ 0x021CA160
+	arm_func_start SceneWfcSettings_Enter
+SceneWfcSettings_Enter: @ 0x021CA160
 	push {r3, lr}
 	ldr ip, ov03_data_021CA184
 	ldr r1, ov03_data_021CA188
@@ -18,19 +18,19 @@ ov03_func_021CA160: @ 0x021CA160
 	pop {r3, pc}
 	.global ov03_data_021CA184
 ov03_data_021CA184: @ 0x021CA184
-	.word ov03_func_021CA278
+	.word SceneWfcSettings_Exit
 	.global ov03_data_021CA188
 ov03_data_021CA188: @ 0x021CA188
-	.word ov03_func_021CA1F4
+	.word SceneWfcSettings_Init
 	.global ov03_data_021CA18C
 ov03_data_021CA18C: @ 0x021CA18C
-	.word ov03_func_021CA248
+	.word SceneWfcSettings_Update
 	.global ov03_data_021CA190
 ov03_data_021CA190: @ 0x021CA190
-	.word ov03_func_021CA274
+	.word SceneWfcSettings_Callback8
 
-	arm_func_start ov03_func_021CA194
-ov03_func_021CA194: @ 0x021CA194
+	arm_func_start WfcSettings_DwcAlloc
+WfcSettings_DwcAlloc: @ 0x021CA194
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	mov r4, r2
@@ -45,8 +45,8 @@ ov03_func_021CA194: @ 0x021CA194
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov03_func_021CA1C8
-ov03_func_021CA1C8: @ 0x021CA1C8
+	arm_func_start WfcSettings_DwcFree
+WfcSettings_DwcFree: @ 0x021CA1C8
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	bl OS_DisableInterrupts
@@ -60,8 +60,8 @@ ov03_func_021CA1C8: @ 0x021CA1C8
 	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov03_func_021CA1F4
-ov03_func_021CA1F4: @ 0x021CA1F4
+	arm_func_start SceneWfcSettings_Init
+SceneWfcSettings_Init: @ 0x021CA1F4
 	push {r4, lr}
 	bl Snd_Shutdown
 	mov r0, #0x700
@@ -83,22 +83,22 @@ ov03_func_021CA1F4: @ 0x021CA1F4
 	pop {r4, pc}
 	.global ov03_data_021CA23C
 ov03_data_021CA23C: @ 0x021CA23C
-	.word ov03_func_021CA194
+	.word WfcSettings_DwcAlloc
 	.global ov03_data_021CA240
 ov03_data_021CA240: @ 0x021CA240
-	.word ov03_func_021CA1C8
+	.word WfcSettings_DwcFree
 	.global ov03_data_021CA244
 ov03_data_021CA244: @ 0x021CA244
 	.word 0x021F3B20
 
-	arm_func_start ov03_func_021CA248
-ov03_func_021CA248: @ 0x021CA248
+	arm_func_start SceneWfcSettings_Update
+SceneWfcSettings_Update: @ 0x021CA248
 	push {r3, lr}
 	ldr r0, ov03_data_021CA26C
 	ldr r0, [r0]
 	cmp r0, #0
 	popne {r3, pc}
-	bl ov03_func_021CA27C
+	bl WfcSettings_RunUtility
 	ldr r0, ov03_data_021CA270
 	bl func_02046224
 	pop {r3, pc}
@@ -109,16 +109,16 @@ ov03_data_021CA26C: @ 0x021CA26C
 ov03_data_021CA270: @ 0x021CA270
 	.word 0x021EF528
 
-	arm_func_start ov03_func_021CA274
-ov03_func_021CA274: @ 0x021CA274
+	arm_func_start SceneWfcSettings_Callback8
+SceneWfcSettings_Callback8: @ 0x021CA274
 	bx lr
 
-	arm_func_start ov03_func_021CA278
-ov03_func_021CA278: @ 0x021CA278
+	arm_func_start SceneWfcSettings_Exit
+SceneWfcSettings_Exit: @ 0x021CA278
 	bx lr
 
-	arm_func_start ov03_func_021CA27C
-ov03_func_021CA27C: @ 0x021CA27C
+	arm_func_start WfcSettings_RunUtility
+WfcSettings_RunUtility: @ 0x021CA27C
 	push {r3, r4, r5, lr}
 	ldr r1, ov03_data_021CA2FC
 	mov r0, #0x40000
@@ -127,7 +127,7 @@ ov03_func_021CA27C: @ 0x021CA27C
 	mov r4, r0
 	mov r1, #0
 	mov r2, #0x10
-	bl ov03_func_021D6528
+	bl DWC_StartUtility
 	cmp r4, #0
 	beq .L_021CA2B0
 	mov r0, r4
@@ -162,15 +162,15 @@ ov03_data_021CA300: @ 0x021CA300
 ov03_data_021CA304: @ 0x021CA304
 	.word 0x04001000
 
-	thumb_func_start ov03_func_021CA308
-ov03_func_021CA308: @ 0x021CA308
+	thumb_func_start aoss_AOSS_FD_SET
+aoss_AOSS_FD_SET: @ 0x021CA308
 	str r0, [r1]
 	movs r0, #1
 	strh r0, [r1, #4]
 	bx lr
 
-	thumb_func_start ov03_func_021CA310
-ov03_func_021CA310: @ 0x021CA310
+	thumb_func_start aoss_AOSS_FD_ZERO
+aoss_AOSS_FD_ZERO: @ 0x021CA310
 	movs r1, #0
 	str r1, [r0]
 	strh r1, [r0, #4]
@@ -178,8 +178,8 @@ ov03_func_021CA310: @ 0x021CA310
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA31C
-ov03_func_021CA31C: @ 0x021CA31C
+	thumb_func_start aoss_AOSS_Rand
+aoss_AOSS_Rand: @ 0x021CA31C
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r0, ov03_data_021CA384
@@ -190,7 +190,7 @@ ov03_func_021CA31C: @ 0x021CA31C
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0xc
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	add r0, sp, #0
 	blx RTC_GetTime
 	cmp r0, #0
@@ -248,8 +248,8 @@ ov03_data_021CA390: @ 0x021CA390
 ov03_data_021CA394: @ 0x021CA394
 	.word 0x00007FFF
 
-	thumb_func_start ov03_func_021CA398
-ov03_func_021CA398: @ 0x021CA398
+	thumb_func_start aoss_AOSS_Strlen
+aoss_AOSS_Strlen: @ 0x021CA398
 	movs r2, #0
 	ldrsb r1, [r0, r2]
 	cmp r1, #0
@@ -263,8 +263,8 @@ ov03_func_021CA398: @ 0x021CA398
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start ov03_func_021CA3AC
-ov03_func_021CA3AC: @ 0x021CA3AC
+	thumb_func_start aoss_AOSS_Ntohs
+aoss_AOSS_Ntohs: @ 0x021CA3AC
 	asrs r2, r0, #8
 	movs r1, #0xff
 	ands r2, r1
@@ -279,8 +279,8 @@ ov03_func_021CA3AC: @ 0x021CA3AC
 ov03_data_021CA3C0: @ 0x021CA3C0
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021CA3C4
-ov03_func_021CA3C4: @ 0x021CA3C4
+	thumb_func_start aoss_AOSS_Ntohl
+aoss_AOSS_Ntohl: @ 0x021CA3C4
 	push {r4}
 	sub sp, #4
 	lsls r1, r0, #0x18
@@ -313,8 +313,8 @@ ov03_data_021CA3F4: @ 0x021CA3F4
 ov03_data_021CA3F8: @ 0x021CA3F8
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021CA3FC
-ov03_func_021CA3FC: @ 0x021CA3FC
+	thumb_func_start aoss_AOSS_Htons
+aoss_AOSS_Htons: @ 0x021CA3FC
 	asrs r2, r0, #8
 	movs r1, #0xff
 	ands r2, r1
@@ -329,8 +329,8 @@ ov03_func_021CA3FC: @ 0x021CA3FC
 ov03_data_021CA410: @ 0x021CA410
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021CA414
-ov03_func_021CA414: @ 0x021CA414
+	thumb_func_start aoss_AOSS_Htonl
+aoss_AOSS_Htonl: @ 0x021CA414
 	push {r4}
 	sub sp, #4
 	lsls r1, r0, #0x18
@@ -363,16 +363,16 @@ ov03_data_021CA444: @ 0x021CA444
 ov03_data_021CA448: @ 0x021CA448
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021CA44C
-ov03_func_021CA44C: @ 0x021CA44C
+	thumb_func_start aoss_AOSS_Close
+aoss_AOSS_Close: @ 0x021CA44C
 	ldr r3, ov03_data_021CA450
 	bx r3
 	.global ov03_data_021CA450
 ov03_data_021CA450: @ 0x021CA450
 	.word 0x020A8878
 
-	thumb_func_start ov03_func_021CA454
-ov03_func_021CA454: @ 0x021CA454
+	thumb_func_start aoss_AOSS_Bind
+aoss_AOSS_Bind: @ 0x021CA454
 	strb r2, [r1]
 	ldr r3, ov03_data_021CA45C
 	bx r3
@@ -381,21 +381,21 @@ ov03_func_021CA454: @ 0x021CA454
 ov03_data_021CA45C: @ 0x021CA45C
 	.word 0x020A8A64
 
-	thumb_func_start ov03_func_021CA460
-ov03_func_021CA460: @ 0x021CA460
+	thumb_func_start aoss_AOSS_Socket
+aoss_AOSS_Socket: @ 0x021CA460
 	ldr r3, ov03_data_021CA464
 	bx r3
 	.global ov03_data_021CA464
 ov03_data_021CA464: @ 0x021CA464
 	.word 0x020A8A90
 
-	thumb_func_start ov03_func_021CA468
-ov03_func_021CA468: @ 0x021CA468
+	thumb_func_start aoss_AOSS_Setsockopt
+aoss_AOSS_Setsockopt: @ 0x021CA468
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA46C
-ov03_func_021CA46C: @ 0x021CA46C
+	thumb_func_start aoss_AOSS_Sendto
+aoss_AOSS_Sendto: @ 0x021CA46C
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, [sp, #0x14]
@@ -408,8 +408,8 @@ ov03_func_021CA46C: @ 0x021CA46C
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CA484
-ov03_func_021CA484: @ 0x021CA484
+	thumb_func_start aoss_AOSS_Select
+aoss_AOSS_Select: @ 0x021CA484
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r5, [sp, #0x18]
@@ -447,8 +447,8 @@ ov03_func_021CA484: @ 0x021CA484
 ov03_data_021CA4CC: @ 0x021CA4CC
 	.word 0x01FF6210
 
-	thumb_func_start ov03_func_021CA4D0
-ov03_func_021CA4D0: @ 0x021CA4D0
+	thumb_func_start aoss_AOSS_Recvfrom
+aoss_AOSS_Recvfrom: @ 0x021CA4D0
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x14]
@@ -463,8 +463,8 @@ ov03_func_021CA4D0: @ 0x021CA4D0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA4EC
-ov03_func_021CA4EC: @ 0x021CA4EC
+	thumb_func_start aoss_AOSS_Memset
+aoss_AOSS_Memset: @ 0x021CA4EC
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	ldr r3, ov03_data_021CA4F4
@@ -473,8 +473,8 @@ ov03_func_021CA4EC: @ 0x021CA4EC
 ov03_data_021CA4F4: @ 0x021CA4F4
 	.word 0x0200A670
 
-	thumb_func_start ov03_func_021CA4F8
-ov03_func_021CA4F8: @ 0x021CA4F8
+	thumb_func_start aoss_AOSS_Memcpy
+aoss_AOSS_Memcpy: @ 0x021CA4F8
 	adds r3, r0, #0
 	adds r0, r1, #0
 	adds r1, r3, #0
@@ -485,8 +485,8 @@ ov03_func_021CA4F8: @ 0x021CA4F8
 ov03_data_021CA504: @ 0x021CA504
 	.word 0x0200A704
 
-	thumb_func_start ov03_func_021CA508
-ov03_func_021CA508: @ 0x021CA508
+	thumb_func_start aoss_AOSS_Memcmp
+aoss_AOSS_Memcmp: @ 0x021CA508
 	push {r4}
 	sub sp, #4
 	movs r4, #0
@@ -511,8 +511,8 @@ ov03_func_021CA508: @ 0x021CA508
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA530
-ov03_func_021CA530: @ 0x021CA530
+	thumb_func_start aoss_AOSS_Disconnect
+aoss_AOSS_Disconnect: @ 0x021CA530
 	push {lr}
 	sub sp, #4
 	blx SOC_Cleanup
@@ -524,7 +524,7 @@ ov03_func_021CA530: @ 0x021CA530
 	pop {r3}
 	bx r3
 .L_021CA546:
-	bl ov03_func_021CCC8C
+	bl AOSSi_Disconnect
 	cmp r0, #0
 	beq .L_021CA552
 	movs r0, #1
@@ -537,21 +537,21 @@ ov03_func_021CA530: @ 0x021CA530
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CA55C
-ov03_func_021CA55C: @ 0x021CA55C
+	thumb_func_start aoss_AOSS_SetIPAddr
+aoss_AOSS_SetIPAddr: @ 0x021CA55C
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	ldr r1, ov03_data_021CA5B8
 	str r0, [r1, #0x10]
 	adds r0, r5, #0
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	ldr r1, ov03_data_021CA5B8
 	str r0, [r1, #0x14]
 	adds r0, r4, #0
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	ldr r1, ov03_data_021CA5B8
 	str r0, [r1, #0x18]
 	adds r0, r1, #0
@@ -590,8 +590,8 @@ ov03_data_021CA5B8: @ 0x021CA5B8
 ov03_data_021CA5BC: @ 0x021CA5BC
 	.word 0x021C85EC
 
-	thumb_func_start ov03_func_021CA5C0
-ov03_func_021CA5C0: @ 0x021CA5C0
+	thumb_func_start aoss_Free
+aoss_Free: @ 0x021CA5C0
 	push {lr}
 	sub sp, #4
 	adds r0, r1, #0
@@ -606,8 +606,8 @@ ov03_func_021CA5C0: @ 0x021CA5C0
 ov03_data_021CA5D4: @ 0x021CA5D4
 	.word 0x021F48FC
 
-	thumb_func_start ov03_func_021CA5D8
-ov03_func_021CA5D8: @ 0x021CA5D8
+	thumb_func_start aoss_Alloc
+aoss_Alloc: @ 0x021CA5D8
 	push {lr}
 	sub sp, #4
 	cmp r1, #0
@@ -629,8 +629,8 @@ ov03_func_021CA5D8: @ 0x021CA5D8
 ov03_data_021CA5F8: @ 0x021CA5F8
 	.word 0x021F48F0
 
-	thumb_func_start ov03_func_021CA5FC
-ov03_func_021CA5FC: @ 0x021CA5FC
+	thumb_func_start aoss_Rotate
+aoss_Rotate: @ 0x021CA5FC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -643,23 +643,23 @@ ov03_func_021CA5FC: @ 0x021CA5FC
 	adds r0, r4, #0
 	adds r1, r5, r7
 	adds r2, r7, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r4, r7
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA638
-ov03_func_021CA638: @ 0x021CA638
+	thumb_func_start aoss_AddKey
+aoss_AddKey: @ 0x021CA638
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -684,8 +684,8 @@ ov03_func_021CA638: @ 0x021CA638
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA664
-ov03_func_021CA664: @ 0x021CA664
+	thumb_func_start aoss_MakeKey
+aoss_MakeKey: @ 0x021CA664
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -726,8 +726,8 @@ ov03_func_021CA664: @ 0x021CA664
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA6B0
-ov03_func_021CA6B0: @ 0x021CA6B0
+	thumb_func_start aoss_CryptSeqNo
+aoss_CryptSeqNo: @ 0x021CA6B0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -737,7 +737,7 @@ ov03_func_021CA6B0: @ 0x021CA6B0
 	adds r0, r5, #0
 	movs r1, #2
 	blx _s32_div_f
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	adds r6, r0, #0
 	cmp r6, #0
 	bne .L_021CA6DA
@@ -749,12 +749,12 @@ ov03_func_021CA6B0: @ 0x021CA6B0
 	bx r3
 .L_021CA6DA:
 	adds r0, r5, #0
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	bne .L_021CA6F8
 	adds r0, r6, #0
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0x14
@@ -770,22 +770,22 @@ ov03_func_021CA6B0: @ 0x021CA6B0
 	adds r1, r6, #0
 	adds r2, r5, #0
 	ldr r3, [sp, #4]
-	bl ov03_func_021CA664
+	bl aoss_MakeKey
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl ov03_func_021CA638
+	bl aoss_AddKey
 	adds r0, r7, #0
 	adds r1, r5, #0
 	ldr r2, [sp, #0xc]
-	bl ov03_func_021CA5FC
+	bl aoss_Rotate
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
 	cmp r4, #2
 	blt .L_021CA6FA
 	adds r0, r6, #0
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	ldr r0, [sp, #0xc]
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r0, #0
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
@@ -793,8 +793,8 @@ ov03_func_021CA6B0: @ 0x021CA6B0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA73C
-ov03_func_021CA73C: @ 0x021CA73C
+	thumb_func_start aoss_make_crc_table
+aoss_make_crc_table: @ 0x021CA73C
 	push {r4, r5, r6, r7}
 	movs r6, #0
 	adds r4, r6, #0
@@ -832,8 +832,8 @@ ov03_data_021CA770: @ 0x021CA770
 ov03_data_021CA774: @ 0x021CA774
 	.word 0x00000100
 
-	thumb_func_start ov03_func_021CA778
-ov03_func_021CA778: @ 0x021CA778
+	thumb_func_start aoss_update_crc
+aoss_update_crc: @ 0x021CA778
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -844,7 +844,7 @@ ov03_func_021CA778: @ 0x021CA778
 	bne .L_021CA790
 	adds r0, r3, #0
 	adds r1, r6, #0
-	bl ov03_func_021CA73C
+	bl aoss_make_crc_table
 .L_021CA790:
 	movs r1, #0
 	cmp r4, #0
@@ -869,8 +869,8 @@ ov03_func_021CA778: @ 0x021CA778
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CA7B8
-ov03_func_021CA7B8: @ 0x021CA7B8
+	thumb_func_start aoss_crc
+aoss_crc: @ 0x021CA7B8
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -880,7 +880,7 @@ ov03_func_021CA7B8: @ 0x021CA7B8
 	movs r3, #0
 	mvns r0, r3
 	adds r1, r4, #0
-	bl ov03_func_021CA778
+	bl aoss_update_crc
 	movs r1, #0
 	mvns r1, r1
 	eors r0, r1
@@ -894,8 +894,8 @@ ov03_func_021CA7B8: @ 0x021CA7B8
 ov03_data_021CA7E0: @ 0x021CA7E0
 	.word 0x021F3E50
 
-	thumb_func_start ov03_func_021CA7E4
-ov03_func_021CA7E4: @ 0x021CA7E4
+	thumb_func_start aoss_arcfour_byte
+aoss_arcfour_byte: @ 0x021CA7E4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -930,8 +930,8 @@ ov03_func_021CA7E4: @ 0x021CA7E4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CA82C
-ov03_func_021CA82C: @ 0x021CA82C
+	thumb_func_start aoss_RC4encrypt
+aoss_RC4encrypt: @ 0x021CA82C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	str r0, [sp]
@@ -943,7 +943,7 @@ ov03_func_021CA82C: @ 0x021CA82C
 	bls .L_021CA854
 .L_021CA83E:
 	ldr r0, [sp]
-	bl ov03_func_021CA7E4
+	bl aoss_arcfour_byte
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldrb r0, [r6, r4]
@@ -958,8 +958,8 @@ ov03_func_021CA82C: @ 0x021CA82C
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CA85C
-ov03_func_021CA85C: @ 0x021CA85C
+	thumb_func_start aoss_RC4init
+aoss_RC4init: @ 0x021CA85C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -1019,8 +1019,8 @@ ov03_func_021CA85C: @ 0x021CA85C
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CA8C8
-ov03_func_021CA8C8: @ 0x021CA8C8
+	thumb_func_start aoss_DecodeRC4
+aoss_DecodeRC4: @ 0x021CA8C8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -1028,12 +1028,12 @@ ov03_func_021CA8C8: @ 0x021CA8C8
 	adds r4, r2, #0
 	adds r6, r3, #0
 	adds r0, r4, #0
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	str r0, [sp, #8]
 	cmp r0, #0
 	bne .L_021CA8F2
 	movs r0, #2
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0x14
@@ -1044,31 +1044,31 @@ ov03_func_021CA8C8: @ 0x021CA8C8
 	ldr r0, ov03_data_021CA954
 	ldr r1, [sp, #0x28]
 	movs r2, #2
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	ldr r0, ov03_data_021CA958
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x30]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	add r0, sp, #0
 	ldr r1, ov03_data_021CA954
 	ldr r2, [sp, #0x30]
 	.inst.n 0x1C92 @ adds r2, r2, #2 (imm3 form)
 	adds r3, r4, #0
-	bl ov03_func_021CA85C
+	bl aoss_RC4init
 	add r0, sp, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
 	adds r3, r4, #0
-	bl ov03_func_021CA82C
+	bl aoss_RC4encrypt
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov03_func_021CA7B8
+	bl aoss_crc
 	cmp r0, r6
 	beq .L_021CA944
 	movs r0, #0x12
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	ldr r0, [sp, #8]
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0x14
@@ -1077,7 +1077,7 @@ ov03_func_021CA8C8: @ 0x021CA8C8
 	bx r3
 .L_021CA944:
 	ldr r0, [sp, #8]
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r0, #0
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
@@ -1090,8 +1090,8 @@ ov03_data_021CA954: @ 0x021CA954
 ov03_data_021CA958: @ 0x021CA958
 	.word 0x021F3B6E
 
-	thumb_func_start ov03_func_021CA95C
-ov03_func_021CA95C: @ 0x021CA95C
+	thumb_func_start aoss_EncodeRC4
+aoss_EncodeRC4: @ 0x021CA95C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -1099,10 +1099,10 @@ ov03_func_021CA95C: @ 0x021CA95C
 	adds r5, r2, #0
 	adds r4, r3, #0
 	adds r1, r5, #0
-	bl ov03_func_021CA7B8
+	bl aoss_crc
 	strb r0, [r4]
 	adds r0, r5, #0
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	bne .L_021CA988
@@ -1113,34 +1113,34 @@ ov03_func_021CA95C: @ 0x021CA95C
 	pop {r3}
 	bx r3
 .L_021CA988:
-	bl ov03_func_021CA31C
+	bl aoss_AOSS_Rand
 	add r1, sp, #0
 	strh r0, [r1]
 	ldr r0, [sp, #0x28]
 	add r1, sp, #0
 	movs r2, #2
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	ldr r0, ov03_data_021CA9D8
 	ldr r1, [sp, #0x28]
 	movs r2, #2
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	ldr r0, ov03_data_021CA9DC
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x30]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	add r0, sp, #4
 	ldr r1, ov03_data_021CA9D8
 	ldr r2, [sp, #0x30]
 	.inst.n 0x1C92 @ adds r2, r2, #2 (imm3 form)
 	adds r3, r5, #0
-	bl ov03_func_021CA85C
+	bl aoss_RC4init
 	add r0, sp, #4
 	adds r1, r7, #0
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl ov03_func_021CA82C
+	bl aoss_RC4encrypt
 	ldr r0, [sp, #0xc]
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r0, #0
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
@@ -1153,8 +1153,8 @@ ov03_data_021CA9D8: @ 0x021CA9D8
 ov03_data_021CA9DC: @ 0x021CA9DC
 	.word 0x021F3B6E
 
-	thumb_func_start ov03_func_021CA9E0
-ov03_func_021CA9E0: @ 0x021CA9E0
+	thumb_func_start aoss_SendPacketUDP
+aoss_SendPacketUDP: @ 0x021CA9E0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -1164,17 +1164,17 @@ ov03_func_021CA9E0: @ 0x021CA9E0
 	add r0, sp, #8
 	movs r1, #0
 	movs r2, #8
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r1, #2
 	add r0, sp, #8
 	strb r1, [r0, #1]
 	ldr r0, ov03_data_021CAA40
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	add r1, sp, #8
 	strh r0, [r1, #2]
 	ldr r0, ov03_data_021CAA44
 	ldr r0, [r0, #0x10]
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	str r0, [sp, #0xc]
 	cmp r4, #0xff
 	beq .L_021CAA1E
@@ -1196,7 +1196,7 @@ ov03_func_021CA9E0: @ 0x021CA9E0
 	adds r1, r5, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl ov03_func_021CA46C
+	bl aoss_AOSS_Sendto
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -1208,8 +1208,8 @@ ov03_data_021CAA40: @ 0x021CAA40
 ov03_data_021CAA44: @ 0x021CAA44
 	.word 0x021F3B50
 
-	thumb_func_start ov03_func_021CAA48
-ov03_func_021CAA48: @ 0x021CAA48
+	thumb_func_start aoss_SetPacketHeader
+aoss_SetPacketHeader: @ 0x021CAA48
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1217,24 +1217,24 @@ ov03_func_021CAA48: @ 0x021CAA48
 	adds r6, r2, #0
 	adds r7, r3, #0
 	movs r0, #1
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5]
 	movs r0, #0
 	strh r0, [r5, #2]
 	strh r0, [r5, #4]
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5, #6]
 	movs r0, #0
 	strh r0, [r5, #8]
 	lsls r0, r6, #0x10
 	lsrs r0, r0, #0x10
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5, #0xa]
 	lsls r0, r7, #0x10
 	lsrs r0, r0, #0x10
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5, #0xc]
 	add r1, sp, #8
 	movs r0, #0x10
@@ -1247,15 +1247,15 @@ ov03_func_021CAA48: @ 0x021CAA48
 	adds r0, r5, #0
 	ldr r1, [sp, #0x20]
 	movs r2, #8
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CAAA8
-ov03_func_021CAAA8: @ 0x021CAAA8
+	thumb_func_start aoss_PacketDataSet
+aoss_PacketDataSet: @ 0x021CAAA8
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -1276,9 +1276,9 @@ ov03_func_021CAAA8: @ 0x021CAAA8
 	movs r2, #0
 	ldrsh r2, [r4, r2]
 	ldr r3, [sp, #0x1c]
-	bl ov03_func_021CA95C
+	bl aoss_EncodeRC4
 	ldrh r0, [r4]
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5]
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -1293,7 +1293,7 @@ ov03_func_021CAAA8: @ 0x021CAAA8
 	adds r1, r2, #0
 	movs r2, #0
 	ldrsh r2, [r4, r2]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	add sp, #0xc
 	pop {r4, r5}
 	pop {r3}
@@ -1302,8 +1302,8 @@ ov03_func_021CAAA8: @ 0x021CAAA8
 ov03_data_021CAB00: @ 0x021CAB00
 	.word 0x021F3B3C
 
-	thumb_func_start ov03_func_021CAB04
-ov03_func_021CAB04: @ 0x021CAB04
+	thumb_func_start aoss_SetStaData
+aoss_SetStaData: @ 0x021CAB04
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1320,10 +1320,10 @@ ov03_func_021CAB04: @ 0x021CAB04
 	adds r0, r5, #6
 	ldr r1, [r1]
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5, #2]
 	adds r0, r4, #6
 	lsls r0, r0, #0x10
@@ -1335,7 +1335,7 @@ ov03_func_021CAB04: @ 0x021CAB04
 	asrs r7, r0, #0x10
 	lsls r0, r7, #0x10
 	lsrs r0, r0, #0x10
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5, #4]
 	adds r0, r6, r7
 	lsls r0, r0, #0x10
@@ -1345,17 +1345,17 @@ ov03_func_021CAB04: @ 0x021CAB04
 	strb r0, [r5, r7]
 	movs r0, #0
 	strb r0, [r4, #1]
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r4, #4]
 	movs r0, #0xe
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	str r0, [sp]
 	adds r0, r4, #6
 	add r1, sp, #0
 	movs r2, #4
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	movs r0, #4
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r4, #2]
 	adds r6, #0xa
 	lsls r0, r6, #0x10
@@ -1368,8 +1368,8 @@ ov03_func_021CAB04: @ 0x021CAB04
 ov03_data_021CAB8C: @ 0x021CAB8C
 	.word 0x021F3B50
 
-	thumb_func_start ov03_func_021CAB90
-ov03_func_021CAB90: @ 0x021CAB90
+	thumb_func_start aoss_AstsRestartReq
+aoss_AstsRestartReq: @ 0x021CAB90
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r5, r1, #0
@@ -1379,19 +1379,19 @@ ov03_func_021CAB90: @ 0x021CAB90
 	adds r0, r4, #0
 	movs r1, #0
 	ldr r2, ov03_data_021CABF4
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	add r0, sp, #0xc
 	adds r5, #0x10
 	adds r1, r5, #0
 	movs r2, #8
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	ldr r0, ov03_data_021CABF8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r3, r0, #0
 	add r0, sp, #0xc
 	movs r1, #8
 	ldr r2, ov03_data_021CABF8
-	bl ov03_func_021CA6B0
+	bl aoss_CryptSeqNo
 	movs r2, #0
 	str r2, [sp]
 	movs r0, #0x11
@@ -1401,12 +1401,12 @@ ov03_func_021CAB90: @ 0x021CAB90
 	adds r0, r4, #0
 	ldr r1, ov03_data_021CABFC
 	adds r3, r2, #0
-	bl ov03_func_021CAA48
+	bl aoss_SetPacketHeader
 	adds r0, r4, #0
 	movs r1, #0x18
 	movs r2, #0
 	adds r3, r6, #0
-	bl ov03_func_021CA9E0
+	bl aoss_SendPacketUDP
 	movs r0, #0
 	add sp, #0x18
 	pop {r4, r5, r6}
@@ -1425,8 +1425,8 @@ ov03_data_021CABF8: @ 0x021CABF8
 ov03_data_021CABFC: @ 0x021CABFC
 	.word 0x00003000
 
-	thumb_func_start ov03_func_021CAC00
-ov03_func_021CAC00: @ 0x021CAC00
+	thumb_func_start aoss_AstsSetSecureReq
+aoss_AstsSetSecureReq: @ 0x021CAC00
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	adds r5, r1, #0
@@ -1440,24 +1440,24 @@ ov03_func_021CAC00: @ 0x021CAC00
 	ldr r4, [r0]
 	add r0, sp, #0x1c
 	movs r2, #8
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	adds r0, r4, #0
 	movs r1, #0
 	ldr r2, ov03_data_021CACE0
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r1, #2
 	add r0, sp, #0xc
 	strb r1, [r0, #0x10]
 	movs r1, #0
 	strb r1, [r0, #0x11]
 	movs r0, #4
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	add r1, sp, #0xc
 	strh r0, [r1, #0x12]
 	ldr r0, ov03_data_021CACE4
 	ldr r0, [r0, #8]
 	str r0, [sp, #0x20]
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	str r0, [sp, #0x20]
 	movs r1, #8
 	add r0, sp, #0xc
@@ -1473,23 +1473,23 @@ ov03_func_021CAC00: @ 0x021CAC00
 	add r2, sp, #0x1c
 	add r3, sp, #0xc
 	adds r3, #2
-	bl ov03_func_021CAAA8
+	bl aoss_PacketDataSet
 	add r0, sp, #0x10
 	adds r0, #2
 	adds r5, #8
 	adds r1, r5, #0
 	movs r2, #8
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	add r0, sp, #0x10
 	adds r0, #2
 	movs r1, #8
 	ldr r2, ov03_data_021CACEC
 	movs r3, #6
-	bl ov03_func_021CA6B0
+	bl aoss_CryptSeqNo
 	cmp r0, #0
 	beq .L_021CAC9A
 	movs r0, #2
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0x28
@@ -1512,7 +1512,7 @@ ov03_func_021CAC00: @ 0x021CAC00
 	ldrsh r2, [r3, r2]
 	movs r5, #4
 	ldrsh r3, [r3, r5]
-	bl ov03_func_021CAA48
+	bl aoss_SetPacketHeader
 	add r2, sp, #0xc
 	movs r1, #2
 	ldrsh r0, [r2, r1]
@@ -1522,7 +1522,7 @@ ov03_func_021CAC00: @ 0x021CAC00
 	ldrsh r1, [r2, r1]
 	movs r2, #0
 	adds r3, r6, #0
-	bl ov03_func_021CA9E0
+	bl aoss_SendPacketUDP
 	movs r0, #0
 	add sp, #0x28
 	pop {r4, r5, r6}
@@ -1547,8 +1547,8 @@ ov03_data_021CACEC: @ 0x021CACEC
 ov03_data_021CACF0: @ 0x021CACF0
 	.word 0x00002000
 
-	thumb_func_start ov03_func_021CACF4
-ov03_func_021CACF4: @ 0x021CACF4
+	thumb_func_start aoss_AstsSetInitReq
+aoss_AstsSetInitReq: @ 0x021CACF4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r7, r1, #0
@@ -1562,14 +1562,14 @@ ov03_func_021CACF4: @ 0x021CACF4
 	ldr r5, [r0]
 	adds r0, r5, #0
 	ldr r2, ov03_data_021CAE38
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	ldr r0, ov03_data_021CAE3C
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L_021CAD30
 	movs r0, #2
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0x24
@@ -1579,20 +1579,20 @@ ov03_func_021CACF4: @ 0x021CACF4
 .L_021CAD30:
 	movs r1, #0
 	ldr r2, ov03_data_021CAE3C
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	adds r6, r5, #0
 	adds r6, #0x18
 	ldr r0, ov03_data_021CAE40
 	adds r1, r7, #0
 	movs r2, #8
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	add r0, sp, #0x14
 	adds r0, #2
 	ldr r1, ov03_data_021CAE40
 	movs r2, #8
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r4, #4
-	bl ov03_func_021CAB04
+	bl aoss_SetStaData
 	add r1, sp, #0x10
 	strh r0, [r1, #2]
 	movs r0, #2
@@ -1600,11 +1600,11 @@ ov03_func_021CACF4: @ 0x021CACF4
 	cmp r0, #0
 	bge .L_021CAD80
 	movs r0, #3
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	cmp r4, #0
 	beq .L_021CAD74
 	adds r0, r4, #0
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 .L_021CAD74:
 	movs r0, #0
 	mvns r0, r0
@@ -1616,7 +1616,7 @@ ov03_func_021CACF4: @ 0x021CACF4
 	movs r0, #0
 	strb r0, [r4]
 	ldrh r0, [r1, #2]
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r4, #2]
 	add r1, sp, #0x10
 	movs r0, #2
@@ -1632,7 +1632,7 @@ ov03_func_021CACF4: @ 0x021CACF4
 	adds r2, r4, #0
 	add r3, sp, #0x10
 	adds r3, #2
-	bl ov03_func_021CAAA8
+	bl aoss_PacketDataSet
 	add r1, sp, #0x10
 	movs r0, #4
 	ldrsh r2, [r1, r0]
@@ -1644,15 +1644,15 @@ ov03_func_021CACF4: @ 0x021CACF4
 	movs r1, #8
 	ldr r2, ov03_data_021CAE44
 	movs r3, #6
-	bl ov03_func_021CA6B0
+	bl aoss_CryptSeqNo
 	cmp r0, #0
 	beq .L_021CADE6
 	movs r0, #2
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	cmp r4, #0
 	beq .L_021CADDA
 	adds r0, r4, #0
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 .L_021CADDA:
 	movs r0, #0
 	mvns r0, r0
@@ -1676,7 +1676,7 @@ ov03_func_021CACF4: @ 0x021CACF4
 	ldrsh r2, [r3, r2]
 	movs r6, #4
 	ldrsh r3, [r3, r6]
-	bl ov03_func_021CAA48
+	bl aoss_SetPacketHeader
 	add r2, sp, #0x10
 	movs r1, #2
 	ldrsh r0, [r2, r1]
@@ -1686,11 +1686,11 @@ ov03_func_021CACF4: @ 0x021CACF4
 	ldrsh r1, [r2, r1]
 	movs r2, #0xff
 	ldr r3, [sp, #0xc]
-	bl ov03_func_021CA9E0
+	bl aoss_SendPacketUDP
 	cmp r4, #0
 	beq .L_021CAE28
 	adds r0, r4, #0
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 .L_021CAE28:
 	movs r0, #0
 	add sp, #0x24
@@ -1717,8 +1717,8 @@ ov03_data_021CAE44: @ 0x021CAE44
 ov03_data_021CAE48: @ 0x021CAE48
 	.word 0x00001000
 
-	thumb_func_start ov03_func_021CAE4C
-ov03_func_021CAE4C: @ 0x021CAE4C
+	thumb_func_start aoss_SendMessage
+aoss_SendMessage: @ 0x021CAE4C
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -1732,31 +1732,31 @@ ov03_func_021CAE4C: @ 0x021CAE4C
 	b .L_021CAEA4
 .L_021CAE62:
 	movs r0, #2
-	bl ov03_func_021CB89C
+	bl aoss_AOSS_StatusExclusion
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl ov03_func_021CACF4
+	bl aoss_AstsSetInitReq
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 .L_021CAE78:
 	movs r0, #3
-	bl ov03_func_021CB89C
+	bl aoss_AOSS_StatusExclusion
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl ov03_func_021CAC00
+	bl aoss_AstsSetSecureReq
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 .L_021CAE8E:
 	movs r0, #5
-	bl ov03_func_021CB89C
+	bl aoss_AOSS_StatusExclusion
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl ov03_func_021CAB90
+	bl aoss_AstsRestartReq
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -1768,8 +1768,8 @@ ov03_func_021CAE4C: @ 0x021CAE4C
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CAEB0
-ov03_func_021CAEB0: @ 0x021CAEB0
+	thumb_func_start aoss_GetSecurityType
+aoss_GetSecurityType: @ 0x021CAEB0
 	movs r2, #0
 	movs r1, #0x10
 	ands r0, r1
@@ -1780,8 +1780,8 @@ ov03_func_021CAEB0: @ 0x021CAEB0
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start ov03_func_021CAEC0
-ov03_func_021CAEC0: @ 0x021CAEC0
+	thumb_func_start aoss_GetSecurityData
+aoss_GetSecurityData: @ 0x021CAEC0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -1807,7 +1807,7 @@ ov03_func_021CAEC0: @ 0x021CAEC0
 	cmp r1, r0
 	beq .L_021CAF08
 	ldrh r0, [r4, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	.inst.n 0x1D00 @ adds r0, r0, #4 (imm3 form)
 	adds r4, r4, r0
 	subs r6, r6, r0
@@ -1822,7 +1822,7 @@ ov03_func_021CAEC0: @ 0x021CAEC0
 .L_021CAF08:
 	.inst.n 0x1D24 @ adds r4, r4, #4 (imm3 form)
 	ldrh r0, [r2, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r7, r0, #0
 	ldr r0, ov03_data_021CAFD0
 	ldr r1, [sp]
@@ -1879,7 +1879,7 @@ ov03_func_021CAEC0: @ 0x021CAEC0
 	cmp r0, #0
 	bne .L_021CAFC2
 	ldrh r0, [r4, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	.inst.n 0x1D00 @ adds r0, r0, #4 (imm3 form)
 	adds r4, r4, r0
 	subs r7, r7, r0
@@ -1909,14 +1909,14 @@ ov03_data_021CAFD0: @ 0x021CAFD0
 ov03_data_021CAFE0: @ 0x021CAFE0
 	.word 0x021F3B50
 
-	thumb_func_start ov03_func_021CAFE4
-ov03_func_021CAFE4: @ 0x021CAFE4
+	thumb_func_start aoss_GetBssidData
+aoss_GetBssidData: @ 0x021CAFE4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
 	adds r4, r0, #6
 	ldrh r0, [r4, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r2, r0, #0
 	cmp r2, #0
 	bgt .L_021CB004
@@ -1939,15 +1939,15 @@ ov03_func_021CAFE4: @ 0x021CAFE4
 .L_021CB016:
 	adds r0, r5, #0
 	adds r1, r4, #6
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CB028
-ov03_func_021CB028: @ 0x021CB028
+	thumb_func_start aoss_GetWPAData
+aoss_GetWPAData: @ 0x021CB028
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -1955,7 +1955,7 @@ ov03_func_021CB028: @ 0x021CB028
 	adds r5, r7, #6
 .L_021CB032:
 	ldrh r0, [r5, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r4, r0, #0
 	ldrb r0, [r5]
 	cmp r0, #0x35
@@ -2016,7 +2016,7 @@ ov03_func_021CB028: @ 0x021CB028
 	adds r0, #0x30
 	adds r1, r5, #6
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	str r4, [r6, #4]
 	b .L_021CB0DC
 .L_021CB0A8:
@@ -2038,7 +2038,7 @@ ov03_func_021CB028: @ 0x021CB028
 	adds r0, #8
 	adds r1, r5, #6
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	b .L_021CB0DC
 .L_021CB0D0:
 	movs r0, #0
@@ -2051,7 +2051,7 @@ ov03_func_021CB028: @ 0x021CB028
 	ldrh r0, [r5, #4]
 	cmp r0, #0
 	beq .L_021CB0EC
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r1, r7, #6
 	adds r5, r1, r0
 	b .L_021CB032
@@ -2063,8 +2063,8 @@ ov03_func_021CB028: @ 0x021CB028
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CB0F8
-ov03_func_021CB0F8: @ 0x021CB0F8
+	thumb_func_start aoss_GetWEPData
+aoss_GetWEPData: @ 0x021CB0F8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -2072,7 +2072,7 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	adds r5, r7, #6
 .L_021CB102:
 	ldrh r0, [r5, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r4, r0, #0
 	ldrb r0, [r5]
 	cmp r0, #0x21
@@ -2177,7 +2177,7 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	adds r0, #0x30
 	adds r1, r5, #6
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	str r4, [r6, #4]
 	b .L_021CB240
 .L_021CB1DC:
@@ -2185,7 +2185,7 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	adds r0, #0x70
 	adds r1, r5, #6
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	str r4, [r6, #4]
 	b .L_021CB240
 .L_021CB1EC:
@@ -2193,7 +2193,7 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	adds r0, #0xb0
 	adds r1, r5, #6
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	str r4, [r6, #4]
 	b .L_021CB240
 .L_021CB1FC:
@@ -2201,7 +2201,7 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	adds r0, #0xf0
 	adds r1, r5, #6
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	str r4, [r6, #4]
 	b .L_021CB240
 .L_021CB20C:
@@ -2223,7 +2223,7 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	adds r0, #8
 	adds r1, r5, #6
 	adds r2, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	b .L_021CB240
 .L_021CB234:
 	movs r0, #0
@@ -2236,7 +2236,7 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	ldrh r0, [r5, #4]
 	cmp r0, #0
 	beq .L_021CB250
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r1, r7, #6
 	adds r5, r1, r0
 	b .L_021CB102
@@ -2257,8 +2257,8 @@ ov03_func_021CB0F8: @ 0x021CB0F8
 	.word 0xBC301C28
 	.word 0x00004770
 
-	thumb_func_start ov03_func_021CB280
-ov03_func_021CB280: @ 0x021CB280
+	thumb_func_start aoss_GetProductInfo
+aoss_GetProductInfo: @ 0x021CB280
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -2266,11 +2266,11 @@ ov03_func_021CB280: @ 0x021CB280
 	adds r0, r5, #0
 	movs r1, #0
 	ldr r2, ov03_data_021CB34C
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	adds r4, r6, #0
 	ldr r7, ov03_data_021CB350
 	ldrh r0, [r4, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r2, r0, #0
 	cmp r2, #0
 	bgt .L_021CB2AE
@@ -2338,23 +2338,23 @@ ov03_data_021CB350: @ 0x021CB350
 	.word 0x021F3B50
 	.word 0x00000100
 
-	thumb_func_start ov03_func_021CB358
-ov03_func_021CB358: @ 0x021CB358
+	thumb_func_start aoss_CheckRecvSeqID
+aoss_CheckRecvSeqID: @ 0x021CB358
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
 	movs r4, #0
 	ldr r0, ov03_data_021CB3A8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r3, r0, #0
 	adds r0, r5, #0
 	movs r1, #8
 	ldr r2, ov03_data_021CB3A8
-	bl ov03_func_021CA6B0
+	bl aoss_CryptSeqNo
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #6
-	bl ov03_func_021CA508
+	bl aoss_AOSS_Memcmp
 	cmp r0, #0
 	beq .L_021CB386
 	movs r0, r4
@@ -2362,10 +2362,10 @@ ov03_func_021CB358: @ 0x021CB358
 	b .L_021CB39E
 .L_021CB386:
 	ldrh r0, [r6, #6]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r6, r0, #0
 	ldrh r0, [r5, #6]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r1, r6, #1
 	cmp r1, r0
 	beq .L_021CB39E
@@ -2381,8 +2381,8 @@ ov03_func_021CB358: @ 0x021CB358
 ov03_data_021CB3A8: @ 0x021CB3A8
 	.word 0x021F28E8
 
-	thumb_func_start ov03_func_021CB3AC
-ov03_func_021CB3AC: @ 0x021CB3AC
+	thumb_func_start aoss_CheckSeqID
+aoss_CheckSeqID: @ 0x021CB3AC
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	adds r5, r4, #0
@@ -2404,7 +2404,7 @@ ov03_func_021CB3AC: @ 0x021CB3AC
 	beq .L_021CB3DC
 	ldr r0, ov03_data_021CB3EC
 	movs r2, #6
-	bl ov03_func_021CA508
+	bl aoss_AOSS_Memcmp
 	cmp r0, #0
 	beq .L_021CB3E4
 	movs r4, #1
@@ -2426,8 +2426,8 @@ ov03_data_021CB3EC: @ 0x021CB3EC
 ov03_data_021CB3F0: @ 0x021CB3F0
 	.word 0x00001000
 
-	thumb_func_start ov03_func_021CB3F4
-ov03_func_021CB3F4: @ 0x021CB3F4
+	thumb_func_start aoss_DecodePacket
+aoss_DecodePacket: @ 0x021CB3F4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -2437,20 +2437,20 @@ ov03_func_021CB3F4: @ 0x021CB3F4
 	adds r1, r5, #0
 	adds r1, #0x10
 	movs r2, #8
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	ldr r0, ov03_data_021CB4F8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r3, r0, #0
 	add r0, sp, #0xc
 	movs r1, #8
 	ldr r2, ov03_data_021CB4F8
-	bl ov03_func_021CA6B0
+	bl aoss_CryptSeqNo
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
 	bne .L_021CB436
 	movs r0, #2
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0x63
 	mvns r0, r0
 	add sp, #0x14
@@ -2459,23 +2459,23 @@ ov03_func_021CB3F4: @ 0x021CB3F4
 	bx r3
 .L_021CB436:
 	ldrh r0, [r5, #6]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	add r1, sp, #0xc
-	bl ov03_func_021CB3AC
+	bl aoss_CheckSeqID
 	cmp r0, #0
 	bne .L_021CB4F0
 	ldrh r0, [r5, #6]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	ldr r1, ov03_data_021CB4FC
 	cmp r0, r1
 	bne .L_021CB45C
 	ldr r0, ov03_data_021CB500
 	add r1, sp, #0xc
 	movs r2, #8
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 .L_021CB45C:
 	ldrh r0, [r5, #0xc]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	movs r1, #0xf
 	ands r0, r1
 	cmp r0, #0
@@ -2487,14 +2487,14 @@ ov03_func_021CB3F4: @ 0x021CB3F4
 	bx r3
 .L_021CB474:
 	ldrh r0, [r4]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r6, r0, #0
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	adds r7, r0, #0
 	cmp r7, #0
 	bne .L_021CB496
 	movs r0, #2
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0x64
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
@@ -2511,12 +2511,12 @@ ov03_func_021CB3F4: @ 0x021CB3F4
 	adds r1, r7, #0
 	adds r2, r6, #0
 	ldrb r3, [r5, #0xe]
-	bl ov03_func_021CA8C8
+	bl aoss_DecodeRC4
 	cmp r0, #0
 	bge .L_021CB4D4
 	adds r0, r7, #0
-	bl ov03_func_021CC8CC
-	bl ov03_func_021CBC14
+	bl aoss_AOSS_FREE
+	bl aoss_aoss_get_error
 	cmp r0, #2
 	bne .L_021CB4CA
 	movs r0, #0x64
@@ -2534,13 +2534,13 @@ ov03_func_021CB3F4: @ 0x021CB3F4
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r2, r6, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	lsls r0, r6, #0x10
 	lsrs r0, r0, #0x10
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5, #0xa]
 	adds r0, r7, #0
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r0, #0
 .L_021CB4F0:
 	add sp, #0x14
@@ -2557,8 +2557,8 @@ ov03_data_021CB4FC: @ 0x021CB4FC
 ov03_data_021CB500: @ 0x021CB500
 	.word 0x021F3B3C
 
-	thumb_func_start ov03_func_021CB504
-ov03_func_021CB504: @ 0x021CB504
+	thumb_func_start aoss_AstsRestartRes
+aoss_AstsRestartRes: @ 0x021CB504
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r2, #0
@@ -2577,7 +2577,7 @@ ov03_func_021CB504: @ 0x021CB504
 	adds r0, r3, #0
 	adds r1, #0xc
 	adds r1, #0x10
-	bl ov03_func_021CB358
+	bl aoss_CheckRecvSeqID
 	cmp r0, #0
 	bge .L_021CB53C
 	ldr r0, [r5]
@@ -2600,7 +2600,7 @@ ov03_func_021CB504: @ 0x021CB504
 	bx r3
 .L_021CB550:
 	ldrh r0, [r4, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	cmp r0, #0
 	bne .L_021CB568
 	ldr r0, [r5]
@@ -2612,7 +2612,7 @@ ov03_func_021CB504: @ 0x021CB504
 	bx r3
 .L_021CB568:
 	ldr r0, [r4, #4]
-	bl ov03_func_021CA3C4
+	bl aoss_AOSS_Ntohl
 	cmp r0, #0
 	bne .L_021CB57A
 	movs r0, #0x64
@@ -2621,13 +2621,13 @@ ov03_func_021CB504: @ 0x021CB504
 	bx r3
 .L_021CB57A:
 	ldr r0, [r4, #4]
-	bl ov03_func_021CA3C4
+	bl aoss_AOSS_Ntohl
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
 	bne .L_021CB598
 	movs r0, #0x14
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0
 	mvns r0, r0
 	pop {r4, r5, r6}
@@ -2635,13 +2635,13 @@ ov03_func_021CB504: @ 0x021CB504
 	bx r3
 .L_021CB598:
 	ldr r0, [r4, #4]
-	bl ov03_func_021CA3C4
+	bl aoss_AOSS_Ntohl
 	movs r1, #2
 	mvns r1, r1
 	cmp r0, r1
 	bne .L_021CB5B6
 	movs r0, #0x15
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0
 	mvns r0, r0
 	pop {r4, r5, r6}
@@ -2649,7 +2649,7 @@ ov03_func_021CB504: @ 0x021CB504
 	bx r3
 .L_021CB5B6:
 	movs r0, #0x18
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0
 	mvns r0, r0
 	pop {r4, r5, r6}
@@ -2657,8 +2657,8 @@ ov03_func_021CB504: @ 0x021CB504
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CB5C8
-ov03_func_021CB5C8: @ 0x021CB5C8
+	thumb_func_start aoss_AstsSetSecureRes
+aoss_AstsSetSecureRes: @ 0x021CB5C8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -2681,7 +2681,7 @@ ov03_func_021CB5C8: @ 0x021CB5C8
 	adds r0, r3, #0
 	adds r1, r7, #0
 	adds r1, #0x10
-	bl ov03_func_021CB358
+	bl aoss_CheckRecvSeqID
 	cmp r0, #0
 	bge .L_021CB60A
 	ldr r0, [r5]
@@ -2694,7 +2694,7 @@ ov03_func_021CB5C8: @ 0x021CB5C8
 	bx r3
 .L_021CB60A:
 	ldrh r0, [r4, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	cmp r0, #0
 	bne .L_021CB624
 	ldr r0, [r5]
@@ -2710,27 +2710,27 @@ ov03_func_021CB5C8: @ 0x021CB5C8
 	cmp r0, #7
 	bne .L_021CB668
 	ldr r0, [r4, #4]
-	bl ov03_func_021CA3C4
+	bl aoss_AOSS_Ntohl
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
 	bne .L_021CB640
 	movs r0, #0x14
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CB65C
 .L_021CB640:
 	ldr r0, [r4, #4]
-	bl ov03_func_021CA3C4
+	bl aoss_AOSS_Ntohl
 	movs r1, #2
 	mvns r1, r1
 	cmp r0, r1
 	bne .L_021CB656
 	movs r0, #0x15
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CB65C
 .L_021CB656:
 	movs r0, #0x18
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 .L_021CB65C:
 	movs r0, #0
 	mvns r0, r0
@@ -2742,16 +2742,16 @@ ov03_func_021CB5C8: @ 0x021CB5C8
 	ldr r0, ov03_data_021CB6C0
 	movs r1, #0
 	ldr r2, ov03_data_021CB6C4
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	ldrh r0, [r7, #0xa]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	adds r2, r0, #0
 	ldr r0, ov03_data_021CB6C8
 	str r0, [sp]
 	movs r0, #0
 	adds r1, r4, #0
 	ldr r3, ov03_data_021CB6C0
-	bl ov03_func_021CAEC0
+	bl aoss_GetSecurityData
 	cmp r0, #0
 	bge .L_021CB69C
 	ldr r0, [r5]
@@ -2795,8 +2795,8 @@ ov03_data_021CB6C8: @ 0x021CB6C8
 ov03_data_021CB6CC: @ 0x021CB6CC
 	.word 0x021F3B50
 
-	thumb_func_start ov03_func_021CB6D0
-ov03_func_021CB6D0: @ 0x021CB6D0
+	thumb_func_start aoss_AstsSetInitRes
+aoss_AstsSetInitRes: @ 0x021CB6D0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -2818,7 +2818,7 @@ ov03_func_021CB6D0: @ 0x021CB6D0
 	adds r0, r3, #0
 	adds r1, r7, #0
 	adds r1, #0x10
-	bl ov03_func_021CB358
+	bl aoss_CheckRecvSeqID
 	cmp r0, #0
 	bge .L_021CB710
 	ldr r0, [r5]
@@ -2831,7 +2831,7 @@ ov03_func_021CB6D0: @ 0x021CB6D0
 	bx r3
 .L_021CB710:
 	ldrh r0, [r4, #2]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	cmp r0, #0
 	bne .L_021CB72A
 	ldr r0, [r5]
@@ -2848,27 +2848,27 @@ ov03_func_021CB6D0: @ 0x021CB6D0
 	bne .L_021CB770
 	adds r5, r4, #4
 	ldr r0, [r4, #4]
-	bl ov03_func_021CA3C4
+	bl aoss_AOSS_Ntohl
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
 	bne .L_021CB748
 	movs r0, #0x14
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CB764
 .L_021CB748:
 	ldr r0, [r5]
-	bl ov03_func_021CA3C4
+	bl aoss_AOSS_Ntohl
 	movs r1, #2
 	mvns r1, r1
 	cmp r0, r1
 	bne .L_021CB75E
 	movs r0, #0x15
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CB764
 .L_021CB75E:
 	movs r0, #0x18
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 .L_021CB764:
 	movs r0, #0
 	mvns r0, r0
@@ -2890,7 +2890,7 @@ ov03_func_021CB6D0: @ 0x021CB6D0
 .L_021CB784:
 	adds r0, r4, #4
 	ldr r1, ov03_data_021CB7D8
-	bl ov03_func_021CB280
+	bl aoss_GetProductInfo
 	cmp r0, #0
 	bge .L_021CB7BA
 	movs r1, #1
@@ -2898,7 +2898,7 @@ ov03_func_021CB6D0: @ 0x021CB6D0
 	cmp r0, r1
 	bne .L_021CB7AA
 	movs r0, #0x16
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r0, #0
 	mvns r0, r0
 	add sp, #4
@@ -2916,8 +2916,8 @@ ov03_func_021CB6D0: @ 0x021CB6D0
 	bx r3
 .L_021CB7BA:
 	ldrh r0, [r7, #0xc]
-	bl ov03_func_021CA3AC
-	bl ov03_func_021CAEB0
+	bl aoss_AOSS_Ntohs
+	bl aoss_GetSecurityType
 	ldr r1, ov03_data_021CB7DC
 	str r0, [r1]
 	movs r0, #0
@@ -2935,8 +2935,8 @@ ov03_data_021CB7D8: @ 0x021CB7D8
 ov03_data_021CB7DC: @ 0x021CB7DC
 	.word 0x021F3B24
 
-	thumb_func_start ov03_func_021CB7E0
-ov03_func_021CB7E0: @ 0x021CB7E0
+	thumb_func_start aoss_RecvMessage
+aoss_RecvMessage: @ 0x021CB7E0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2946,7 +2946,7 @@ ov03_func_021CB7E0: @ 0x021CB7E0
 	adds r7, r6, #0
 	adds r7, #0xc
 	ldrh r0, [r6, #0xc]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	cmp r0, #1
 	bhs .L_021CB80A
 	ldr r0, [r4]
@@ -2972,7 +2972,7 @@ ov03_func_021CB7E0: @ 0x021CB7E0
 .L_021CB820:
 	adds r0, r6, #0
 	adds r0, #0xc
-	bl ov03_func_021CB3F4
+	bl aoss_DecodePacket
 	cmp r0, #0
 	ble .L_021CB83C
 	ldr r0, [r4]
@@ -2985,7 +2985,7 @@ ov03_func_021CB7E0: @ 0x021CB7E0
 	bx r3
 .L_021CB83C:
 	ldrh r0, [r7, #6]
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	ldr r1, ov03_data_021CB890
 	cmp r0, r1
 	beq .L_021CB856
@@ -3001,7 +3001,7 @@ ov03_func_021CB7E0: @ 0x021CB7E0
 	adds r1, r6, #0
 	adds r2, r4, #0
 	ldr r3, [sp]
-	bl ov03_func_021CB6D0
+	bl aoss_AstsSetInitRes
 	adds r5, r0, #0
 	b .L_021CB884
 .L_021CB866:
@@ -3009,7 +3009,7 @@ ov03_func_021CB7E0: @ 0x021CB7E0
 	adds r1, r6, #0
 	adds r2, r4, #0
 	ldr r3, [sp]
-	bl ov03_func_021CB5C8
+	bl aoss_AstsSetSecureRes
 	adds r5, r0, #0
 	b .L_021CB884
 .L_021CB876:
@@ -3017,7 +3017,7 @@ ov03_func_021CB7E0: @ 0x021CB7E0
 	adds r1, r6, #0
 	adds r2, r4, #0
 	ldr r3, [sp]
-	bl ov03_func_021CB504
+	bl aoss_AstsRestartRes
 	adds r5, r0, #0
 .L_021CB884:
 	adds r0, r5, #0
@@ -3036,8 +3036,8 @@ ov03_data_021CB894: @ 0x021CB894
 ov03_data_021CB898: @ 0x021CB898
 	.word 0x00003010
 
-	thumb_func_start ov03_func_021CB89C
-ov03_func_021CB89C: @ 0x021CB89C
+	thumb_func_start aoss_AOSS_StatusExclusion
+aoss_AOSS_StatusExclusion: @ 0x021CB89C
 	push {lr}
 	sub sp, #4
 	movs r3, #0
@@ -3056,7 +3056,7 @@ ov03_func_021CB89C: @ 0x021CB89C
 	cmp r2, r0
 	beq .L_021CB8C8
 	str r0, [r1]
-	bl ov03_func_021CC8F4
+	bl AOSSi_Status
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -3069,8 +3069,8 @@ ov03_func_021CB89C: @ 0x021CB89C
 ov03_data_021CB8D0: @ 0x021CB8D0
 	.word 0x021F288C
 
-	thumb_func_start ov03_func_021CB8D4
-ov03_func_021CB8D4: @ 0x021CB8D4
+	thumb_func_start aoss_MakeSendSeqID
+aoss_MakeSendSeqID: @ 0x021CB8D4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -3083,11 +3083,11 @@ ov03_func_021CB8D4: @ 0x021CB8D4
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #6
-	bl ov03_func_021CA4F8
-	bl ov03_func_021CA31C
+	bl aoss_AOSS_Memcpy
+	bl aoss_AOSS_Rand
 	strh r0, [r5, #6]
 	ldrh r0, [r5, #6]
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	strh r0, [r5, #6]
 	adds r5, #8
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
@@ -3099,21 +3099,21 @@ ov03_func_021CB8D4: @ 0x021CB8D4
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CB90C
-ov03_func_021CB90C: @ 0x021CB90C
+	thumb_func_start aoss_AOSS_set_APInfo
+aoss_AOSS_set_APInfo: @ 0x021CB90C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CB950
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	str r0, [r4]
 	adds r0, r4, #4
 	ldr r1, ov03_data_021CB950
 	ldr r2, [r4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	movs r0, #1
 	str r0, [r4, #0x24]
 	ldr r0, ov03_data_021CB954
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	str r0, [r4, #0x28]
 	ldr r2, [r4, #0x28]
 	cmp r2, #0xd
@@ -3127,7 +3127,7 @@ ov03_func_021CB90C: @ 0x021CB90C
 	adds r4, #0x2c
 	adds r0, r4, #0
 	ldr r1, ov03_data_021CB954
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	movs r0, #0
 	pop {r4}
 	pop {r3}
@@ -3139,8 +3139,8 @@ ov03_data_021CB950: @ 0x021CB950
 ov03_data_021CB954: @ 0x021CB954
 	.word 0x021F28E8
 
-	thumb_func_start ov03_func_021CB958
-ov03_func_021CB958: @ 0x021CB958
+	thumb_func_start aoss_checkAP
+aoss_checkAP: @ 0x021CB958
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3174,16 +3174,16 @@ ov03_func_021CB958: @ 0x021CB958
 	cmp r1, #0
 	beq .L_021CB9B4
 	ldr r0, ov03_data_021CB9DC
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	ldr r1, [r5, #4]
 	cmp r1, r0
 	bne .L_021CB9B4
 	ldr r0, ov03_data_021CB9DC
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r2, r0, #0
 	adds r0, r6, #0
 	ldr r1, ov03_data_021CB9DC
-	bl ov03_func_021CA508
+	bl aoss_AOSS_Memcmp
 	cmp r0, #0
 	bne .L_021CB9B4
 	.inst.n 0x1C64 @ adds r4, r4, #1 (imm3 form)
@@ -3215,8 +3215,8 @@ ov03_func_021CB958: @ 0x021CB958
 ov03_data_021CB9DC: @ 0x021CB9DC
 	.word 0x021F28F0
 
-	thumb_func_start ov03_func_021CB9E0
-ov03_func_021CB9E0: @ 0x021CB9E0
+	thumb_func_start aoss_aoss_check_str
+aoss_aoss_check_str: @ 0x021CB9E0
 	movs r3, #0
 	cmp r1, #0
 	ble .L_021CB9FE
@@ -3240,8 +3240,8 @@ ov03_func_021CB9E0: @ 0x021CB9E0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CBA04
-ov03_func_021CBA04: @ 0x021CBA04
+	thumb_func_start aoss_AOSS_seq_data_copy
+aoss_AOSS_seq_data_copy: @ 0x021CBA04
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -3270,7 +3270,7 @@ ov03_func_021CBA04: @ 0x021CBA04
 	adds r0, r5, #0
 	movs r1, #0
 	ldr r2, ov03_data_021CBC08
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	ldrh r1, [r7]
 	movs r0, #1
 	ands r1, r0
@@ -3280,44 +3280,44 @@ ov03_func_021CBA04: @ 0x021CBA04
 	adds r1, r4, #0
 	adds r1, #0x30
 	ldr r2, [r4, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r5, #6
 	adds r1, r4, #0
 	adds r1, #0x70
 	ldr r2, [r4, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r5, #0
 	adds r0, #0xc
 	adds r1, r4, #0
 	adds r1, #0xb0
 	ldr r2, [r4, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r5, #0
 	adds r0, #0x12
 	adds r1, r4, #0
 	adds r1, #0xf0
 	ldr r2, [r4, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r4, #0
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #8
-	bl ov03_func_021CB9E0
+	bl aoss_aoss_check_str
 	cmp r0, #0
 	beq .L_021CBA94
 	b .L_021CBBDA
 .L_021CBA94:
 	adds r0, r4, #0
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x18
 	adds r4, #8
 	adds r1, r4, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 .L_021CBAAA:
 	ldrh r1, [r7]
 	movs r0, #2
@@ -3329,43 +3329,43 @@ ov03_func_021CBA04: @ 0x021CBA04
 	adds r1, r6, #0
 	adds r1, #0x30
 	ldr r2, [r6, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r5, #0
 	adds r0, #0x47
 	adds r1, r6, #0
 	adds r1, #0x70
 	ldr r2, [r6, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r5, #0
 	adds r0, #0x55
 	adds r1, r6, #0
 	adds r1, #0xb0
 	ldr r2, [r6, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r5, #0
 	adds r0, #0x63
 	adds r1, r6, #0
 	adds r1, #0xf0
 	ldr r2, [r6, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	adds r0, r6, #0
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r1, r0, #0
 	adds r0, r6, #0
 	adds r0, #8
-	bl ov03_func_021CB9E0
+	bl aoss_aoss_check_str
 	cmp r0, #0
 	bne .L_021CBBDA
 	adds r0, r6, #0
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x71
 	adds r6, #8
 	adds r1, r6, #0
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 .L_021CBB18:
 	ldrh r1, [r7]
 	movs r0, #4
@@ -3377,7 +3377,7 @@ ov03_func_021CBA04: @ 0x021CBA04
 	ldr r1, [sp]
 	ldr r1, [r1, #4]
 	.inst.n 0x1E49 @ subs r1, r1, #1 (imm3 form)
-	bl ov03_func_021CB9E0
+	bl aoss_aoss_check_str
 	cmp r0, #0
 	bne .L_021CBBDA
 	adds r0, r5, #0
@@ -3386,26 +3386,26 @@ ov03_func_021CBA04: @ 0x021CBA04
 	adds r1, #0x30
 	ldr r2, [sp]
 	ldr r2, [r2, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	ldr r0, [sp]
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r1, r0, #0
 	ldr r0, [sp]
 	adds r0, #8
-	bl ov03_func_021CB9E0
+	bl aoss_aoss_check_str
 	cmp r0, #0
 	bne .L_021CBBDA
 	ldr r0, [sp]
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xd2
 	ldr r1, [sp]
 	adds r1, #8
 	str r1, [sp]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 .L_021CBB72:
 	ldrh r1, [r7]
 	movs r0, #8
@@ -3417,7 +3417,7 @@ ov03_func_021CBA04: @ 0x021CBA04
 	ldr r1, [sp, #4]
 	ldr r1, [r1, #4]
 	.inst.n 0x1E49 @ subs r1, r1, #1 (imm3 form)
-	bl ov03_func_021CB9E0
+	bl aoss_aoss_check_str
 	cmp r0, #0
 	bne .L_021CBBDA
 	adds r0, r5, #0
@@ -3426,26 +3426,26 @@ ov03_func_021CBA04: @ 0x021CBA04
 	adds r1, #0x30
 	ldr r2, [sp, #4]
 	ldr r2, [r2, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 	ldr r0, [sp, #4]
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r1, r0, #0
 	ldr r0, [sp, #4]
 	adds r0, #8
-	bl ov03_func_021CB9E0
+	bl aoss_aoss_check_str
 	cmp r0, #0
 	bne .L_021CBBDA
 	ldr r0, [sp, #4]
 	adds r0, #8
-	bl ov03_func_021CA398
+	bl aoss_AOSS_Strlen
 	adds r2, r0, #0
 	ldr r0, ov03_data_021CBC0C
 	adds r0, r5, r0
 	ldr r1, [sp, #4]
 	adds r1, #8
 	str r1, [sp, #4]
-	bl ov03_func_021CA4F8
+	bl aoss_AOSS_Memcpy
 .L_021CBBCC:
 	movs r0, #0
 	ldr r1, ov03_data_021CBC10
@@ -3458,7 +3458,7 @@ ov03_func_021CBA04: @ 0x021CBA04
 	adds r0, r5, #0
 	movs r1, #0
 	ldr r2, ov03_data_021CBC08
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xc
@@ -3493,8 +3493,8 @@ ov03_data_021CBC0C: @ 0x021CBC0C
 ov03_data_021CBC10: @ 0x021CBC10
 	.word 0x00000116
 
-	thumb_func_start ov03_func_021CBC14
-ov03_func_021CBC14: @ 0x021CBC14
+	thumb_func_start aoss_aoss_get_error
+aoss_aoss_get_error: @ 0x021CBC14
 	ldr r0, ov03_data_021CBC1C
 	ldr r0, [r0]
 	bx lr
@@ -3503,8 +3503,8 @@ ov03_func_021CBC14: @ 0x021CBC14
 ov03_data_021CBC1C: @ 0x021CBC1C
 	.word 0x021F3B34
 
-	thumb_func_start ov03_func_021CBC20
-ov03_func_021CBC20: @ 0x021CBC20
+	thumb_func_start aoss_aoss_set_error
+aoss_aoss_set_error: @ 0x021CBC20
 	ldr r1, ov03_data_021CBC28
 	str r0, [r1]
 	bx lr
@@ -3513,21 +3513,21 @@ ov03_func_021CBC20: @ 0x021CBC20
 ov03_data_021CBC28: @ 0x021CBC28
 	.word 0x021F3B34
 
-	thumb_func_start ov03_func_021CBC2C
-ov03_func_021CBC2C: @ 0x021CBC2C
+	thumb_func_start aoss_aoss_data_init
+aoss_aoss_data_init: @ 0x021CBC2C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CBC70
 	movs r1, #0
 	movs r2, #8
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r1, #1
 	ldr r0, ov03_data_021CBC74
 	str r1, [r0]
 	ldr r0, ov03_data_021CBC78
 	movs r1, #0
 	movs r2, #0x1c
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	adds r0, r4, #6
 	ldr r1, ov03_data_021CBC78
 	str r0, [r1]
@@ -3560,15 +3560,15 @@ ov03_data_021CBC78: @ 0x021CBC78
 ov03_data_021CBC7C: @ 0x021CBC7C
 	.word 0xC0A80B01
 
-	thumb_func_start ov03_func_021CBC80
-ov03_func_021CBC80: @ 0x021CBC80
+	thumb_func_start aoss_aoss_release
+aoss_aoss_release: @ 0x021CBC80
 	push {lr}
 	sub sp, #4
 	ldr r0, ov03_data_021CBCB0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021CBC96
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r1, #0
 	ldr r0, ov03_data_021CBCB0
 	str r1, [r0]
@@ -3577,7 +3577,7 @@ ov03_func_021CBC80: @ 0x021CBC80
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021CBCA8
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	movs r1, #0
 	ldr r0, ov03_data_021CBCB4
 	str r1, [r0]
@@ -3593,8 +3593,8 @@ ov03_data_021CBCB0: @ 0x021CBCB0
 ov03_data_021CBCB4: @ 0x021CBCB4
 	.word 0x021F3B28
 
-	thumb_func_start ov03_func_021CBCB8
-ov03_func_021CBCB8: @ 0x021CBCB8
+	thumb_func_start aoss_aoss_IP_sta
+aoss_aoss_IP_sta: @ 0x021CBCB8
 	adds r3, r0, #0
 	ands r3, r1
 	mvns r2, r1
@@ -3613,8 +3613,8 @@ ov03_func_021CBCB8: @ 0x021CBCB8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CBCD8
-ov03_func_021CBCD8: @ 0x021CBCD8
+	thumb_func_start aoss_AOSS_Init_old
+aoss_AOSS_Init_old: @ 0x021CBCD8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xcc
 	str r0, [sp, #8]
@@ -3637,7 +3637,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	add r0, sp, #0x64
 	ldr r1, [sp, #0x14]
 	movs r2, #0x18
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	ldr r1, ov03_data_021CC074
 	ldr r0, [sp, #8]
 	ldrsh r0, [r0, r1]
@@ -3706,7 +3706,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	str r0, [sp, #0x10]
 .L_021CBD84:
 	ldr r0, [sp, #8]
-	bl ov03_func_021CBC2C
+	bl aoss_aoss_data_init
 	ldr r0, ov03_data_021CC08C
 	ldr r1, [r0, #8]
 	movs r0, #1
@@ -3714,12 +3714,12 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	cmp r1, #1
 	beq .L_021CBDB4
 	movs r0, #0x13
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3729,7 +3729,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 .L_021CBDB4:
 	movs r4, #0
 	adds r0, r4, #0
-	bl ov03_func_021CB89C
+	bl aoss_AOSS_StatusExclusion
 	movs r1, #2
 	add r0, sp, #0x30
 	ldrsh r7, [r0, r1]
@@ -3739,11 +3739,11 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r0, [r5]
 	cmp r0, #0
 	beq .L_021CBDD2
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	str r6, [r5]
 .L_021CBDD2:
 	adds r0, r5, #0
-	bl ov03_func_021CCAFC
+	bl AOSSi_WLANGetBSSList
 	mvns r1, r6
 	cmp r0, r1
 	bne .L_021CBDF6
@@ -3751,7 +3751,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3760,14 +3760,14 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	bx r3
 .L_021CBDF6:
 	ldr r0, [r5]
-	bl ov03_func_021CB958
+	bl aoss_checkAP
 	cmp r0, #4
 	bne .L_021CBE18
 	movs r2, #2
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3785,7 +3785,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3794,27 +3794,27 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	bx r3
 .L_021CBE3C:
 	adds r0, r7, #0
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
 	b .L_021CBDC6
 .L_021CBE4A:
 	movs r0, #1
-	bl ov03_func_021CB89C
+	bl aoss_AOSS_StatusExclusion
 	add r0, sp, #0x7c
 	movs r1, #0
 	movs r2, #0x3c
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	add r0, sp, #0x7c
-	bl ov03_func_021CB90C
+	bl aoss_AOSS_set_APInfo
 	cmp r0, #0
 	beq .L_021CBE7C
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3823,7 +3823,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	bx r3
 .L_021CBE7C:
 	movs r0, #0x58
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	ldr r1, ov03_data_021CC098
 	str r0, [r1]
 	cmp r0, #0
@@ -3832,7 +3832,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3842,7 +3842,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 .L_021CBEA2:
 	movs r1, #0
 	movs r2, #0x58
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r4, #0
 	add r0, sp, #0x30
 	ldrsh r0, [r0, r4]
@@ -3854,7 +3854,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	add r0, sp, #0x7c
 	ldr r1, ov03_data_021CC098
 	ldr r1, [r1]
-	bl ov03_func_021CC918
+	bl AOSSi_WLANConnect
 	mvns r1, r5
 	cmp r0, r1
 	bne .L_021CBEE0
@@ -3862,7 +3862,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3881,7 +3881,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	beq .L_021CBF06
 .L_021CBEF2:
 	adds r0, r7, #0
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
@@ -3899,7 +3899,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3911,16 +3911,16 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	movs r1, #0xff
 	mvns r1, r1
 	adds r2, r0, #0
-	bl ov03_func_021CA55C
+	bl aoss_AOSS_SetIPAddr
 	cmp r0, #0
 	beq .L_021CBF56
 	movs r0, #0xc
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3928,17 +3928,17 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	pop {r3}
 	bx r3
 .L_021CBF56:
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #3
 	add r1, sp, #0x64
 	ldr r3, ov03_data_021CC0A0
 	ldr r2, [sp, #8]
 	adds r2, r2, r3
-	bl ov03_func_021CB8D4
+	bl aoss_MakeSendSeqID
 	movs r0, #2
 	adds r1, r0, #0
 	movs r2, #0
-	bl ov03_func_021CA460
+	bl aoss_AOSS_Socket
 	ldr r1, ov03_data_021CC0A4
 	str r0, [r1]
 	cmp r0, #0
@@ -3947,7 +3947,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3960,16 +3960,16 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	ldr r1, ov03_data_021CC0A8
 	movs r2, #1
 	add r3, sp, #0x38
-	bl ov03_func_021CA468
+	bl aoss_AOSS_Setsockopt
 	cmp r0, #0
 	bge .L_021CBFC2
 	movs r0, #0xb
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -3980,29 +3980,29 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	add r0, sp, #0x5c
 	movs r1, #0
 	movs r2, #8
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r1, #2
 	add r0, sp, #0x5c
 	strb r1, [r0, #1]
 	ldr r0, ov03_data_021CC09C
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	str r0, [sp, #0x60]
 	ldr r0, ov03_data_021CC0AC
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	add r1, sp, #0x30
 	strh r0, [r1, #0x2e]
 	ldr r0, ov03_data_021CC0A4
 	ldr r0, [r0]
 	add r1, sp, #0x5c
 	movs r2, #8
-	bl ov03_func_021CA454
+	bl aoss_AOSS_Bind
 	cmp r0, #0
 	bge .L_021CC00C
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC090
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4021,7 +4021,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	add r0, sp, #0xb8
 	adds r1, r5, #0
 	movs r2, #0x14
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	ldr r0, ov03_data_021CC09C
 	str r0, [sp, #0xc8]
 	ldr r0, ov03_data_021CC0B4
@@ -4055,7 +4055,7 @@ ov03_func_021CBCD8: @ 0x021CBCD8
 	mvns r1, r5
 	cmp r0, r1
 	beq .L_021CC068
-	bl ov03_func_021CA44C
+	bl aoss_AOSS_Close
 .L_021CC068:
 	ldr r1, [sp, #0x28]
 	ldr r0, ov03_data_021CC0A4
@@ -4120,14 +4120,14 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	.word 0x000003E8
 .L_021CC0BC:
 	str r1, [r0]
-	bl ov03_func_021CA530
+	bl aoss_AOSS_Disconnect
 	cmp r0, #0
 	beq .L_021CC0DE
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4136,7 +4136,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	bx r3
 .L_021CC0DE:
 	movs r0, #0x58
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	str r0, [r6]
 	cmp r0, #0
 	bne .L_021CC102
@@ -4144,7 +4144,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4155,11 +4155,11 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r0, [r6]
 	cmp r0, #0
 	beq .L_021CC10E
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	str r5, [r6]
 .L_021CC10E:
 	adds r0, r6, #0
-	bl ov03_func_021CCAFC
+	bl AOSSi_WLANGetBSSList
 	str r0, [sp, #0x2c]
 	mvns r1, r5
 	cmp r0, r1
@@ -4168,7 +4168,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4177,14 +4177,14 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	bx r3
 .L_021CC134:
 	ldr r0, [r6]
-	bl ov03_func_021CB958
+	bl aoss_checkAP
 	cmp r0, #4
 	bne .L_021CC156
 	movs r2, #2
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4202,7 +4202,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4211,7 +4211,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	bx r3
 .L_021CC17A:
 	adds r0, r7, #0
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
@@ -4225,7 +4225,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4234,7 +4234,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	bx r3
 .L_021CC1A8:
 	movs r0, #0x58
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	ldr r1, ov03_data_021CC444
 	str r0, [r1]
 	cmp r0, #0
@@ -4243,7 +4243,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4253,7 +4253,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 .L_021CC1CE:
 	adds r1, r5, #0
 	movs r2, #0x58
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	adds r4, r5, #0
 	add r0, sp, #0x30
 	ldrsh r0, [r0, r5]
@@ -4263,7 +4263,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	add r0, sp, #0x7c
 	ldr r1, ov03_data_021CC444
 	ldr r1, [r1]
-	bl ov03_func_021CC918
+	bl AOSSi_WLANConnect
 	mvns r1, r5
 	cmp r0, r1
 	bne .L_021CC208
@@ -4271,7 +4271,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4290,7 +4290,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	beq .L_021CC22E
 .L_021CC21A:
 	adds r0, r7, #0
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
@@ -4307,7 +4307,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4319,21 +4319,21 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r0, [r0, #0x10]
 	ldr r1, ov03_data_021CC448
 	ldr r1, [r1, #0x14]
-	bl ov03_func_021CBCB8
+	bl aoss_aoss_IP_sta
 	str r0, [sp, #0x1c]
 	ldr r1, ov03_data_021CC448
 	ldr r1, [r1, #0x14]
 	movs r2, r0
-	bl ov03_func_021CA55C
+	bl aoss_AOSS_SetIPAddr
 	cmp r0, #0
 	beq .L_021CC288
 	movs r0, #0xc
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4344,11 +4344,11 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	movs r1, #1
 	ldr r0, ov03_data_021CC448
 	strb r1, [r0, #0x18]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #2
 	movs r1, r0
 	adds r2, r5, #0
-	bl ov03_func_021CA460
+	bl aoss_AOSS_Socket
 	ldr r1, ov03_data_021CC44C
 	str r0, [r1]
 	cmp r0, #0
@@ -4357,7 +4357,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4370,16 +4370,16 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r1, ov03_data_021CC450
 	movs r2, #1
 	add r3, sp, #0x38
-	bl ov03_func_021CA468
+	bl aoss_AOSS_Setsockopt
 	cmp r0, #0
 	bge .L_021CC2EC
 	movs r0, #0xb
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4390,29 +4390,29 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	add r0, sp, #0x5c
 	adds r1, r5, #0
 	movs r2, #8
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r1, #2
 	add r0, sp, #0x5c
 	strb r1, [r0, #1]
 	ldr r0, [sp, #0x1c]
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	str r0, [sp, #0x60]
 	ldr r0, ov03_data_021CC454
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	add r1, sp, #0x30
 	strh r0, [r1, #0x2e]
 	ldr r0, ov03_data_021CC44C
 	ldr r0, [r0]
 	add r1, sp, #0x5c
 	movs r2, #8
-	bl ov03_func_021CA454
+	bl aoss_AOSS_Bind
 	cmp r0, #0
 	bge .L_021CC336
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4425,19 +4425,19 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	add r2, sp, #0x64
 	ldr r3, ov03_data_021CC44C
 	ldr r3, [r3]
-	bl ov03_func_021CAE4C
+	bl aoss_SendMessage
 	mvns r1, r5
 	cmp r0, r1
 	bne .L_021CC36C
 	ldr r1, ov03_data_021CC458
 	ldr r0, [sp, #0x14]
 	adds r0, r0, r1
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC440
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4448,13 +4448,13 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r0, [sp, #0x20]
 	adds r1, r5, #0
 	ldr r2, ov03_data_021CC45C
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	add r0, sp, #0x4c
-	bl ov03_func_021CA310
+	bl aoss_AOSS_FD_ZERO
 	ldr r0, ov03_data_021CC44C
 	ldr r0, [r0]
 	add r1, sp, #0x4c
-	bl ov03_func_021CA308
+	bl aoss_AOSS_FD_SET
 	ldr r0, [sp, #0x24]
 	str r0, [sp, #0x54]
 	ldr r0, [sp, #0xc]
@@ -4467,7 +4467,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	add r1, sp, #0x4c
 	adds r2, r5, #0
 	adds r3, r5, #0
-	bl ov03_func_021CA484
+	bl aoss_AOSS_Select
 	cmp r0, #0
 	bgt .L_021CC3E6
 	ldr r0, [sp, #0x3c]
@@ -4482,17 +4482,17 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	cmp r0, #0
 	bne .L_021CC3C4
 	movs r0, #0xf
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CC3D6
 .L_021CC3C4:
 	cmp r0, #1
 	bne .L_021CC3D0
 	movs r0, #0x10
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CC3D6
 .L_021CC3D0:
 	movs r0, #0x11
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 .L_021CC3D6:
 	movs r0, #0
 	mvns r4, r0
@@ -4500,7 +4500,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 .L_021CC3DC:
 	movs r0, #6
 	ldrsh r0, [r1, r0]
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	b .L_021CC046
 .L_021CC3E6:
 	movs r0, #8
@@ -4515,7 +4515,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	adds r1, #0xc
 	ldr r2, ov03_data_021CC460
 	adds r3, r5, #0
-	bl ov03_func_021CA4D0
+	bl aoss_AOSS_Recvfrom
 	adds r2, r0, #0
 	ldr r0, ov03_data_021CC44C
 	ldr r1, [r0]
@@ -4523,7 +4523,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	str r1, [r0]
 	lsls r0, r2, #0x10
 	lsrs r0, r0, #0x10
-	bl ov03_func_021CA3AC
+	bl aoss_AOSS_Ntohs
 	ldr r1, [sp, #0x20]
 	str r0, [r1, #4]
 	ldr r0, ov03_data_021CC44C
@@ -4532,7 +4532,7 @@ ov03_data_021CC0B8: @ 0x021CC0B8
 	ldr r0, [sp, #0x14]
 	add r2, sp, #0x3c
 	add r3, sp, #0x64
-	bl ov03_func_021CB7E0
+	bl aoss_RecvMessage
 	str r0, [sp, #0x18]
 	cmp r0, #0x64
 	bne .L_021CC432
@@ -4588,19 +4588,19 @@ ov03_data_021CC460: @ 0x021CC460
 	mvns r1, r5
 	cmp r0, r1
 	beq .L_021CC480
-	bl ov03_func_021CA44C
+	bl aoss_AOSS_Close
 .L_021CC480:
 	ldr r1, [sp, #0x28]
 	ldr r0, ov03_data_021CC7AC
 	str r1, [r0]
-	bl ov03_func_021CA530
+	bl aoss_AOSS_Disconnect
 	cmp r0, #0
 	beq .L_021CC4A6
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4610,16 +4610,16 @@ ov03_data_021CC460: @ 0x021CC460
 .L_021CC4A6:
 	adds r4, r5, #0
 	movs r0, #4
-	bl ov03_func_021CB89C
+	bl aoss_AOSS_StatusExclusion
 .L_021CC4AE:
 	ldr r0, [r6]
 	cmp r0, #0
 	beq .L_021CC4BA
-	bl ov03_func_021CC8CC
+	bl aoss_AOSS_FREE
 	str r5, [r6]
 .L_021CC4BA:
 	adds r0, r6, #0
-	bl ov03_func_021CCAFC
+	bl AOSSi_WLANGetBSSList
 	mvns r1, r5
 	cmp r0, r1
 	bne .L_021CC4DE
@@ -4627,7 +4627,7 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4636,14 +4636,14 @@ ov03_data_021CC460: @ 0x021CC460
 	bx r3
 .L_021CC4DE:
 	ldr r0, [r6]
-	bl ov03_func_021CB958
+	bl aoss_checkAP
 	cmp r0, #4
 	bne .L_021CC500
 	movs r2, #2
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4661,7 +4661,7 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4670,14 +4670,14 @@ ov03_data_021CC460: @ 0x021CC460
 	bx r3
 .L_021CC524:
 	adds r0, r7, #0
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
 	b .L_021CC4AE
 .L_021CC532:
 	movs r0, #0x58
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	ldr r1, ov03_data_021CC7B4
 	str r0, [r1]
 	cmp r0, #0
@@ -4686,7 +4686,7 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4696,7 +4696,7 @@ ov03_data_021CC460: @ 0x021CC460
 .L_021CC558:
 	adds r1, r5, #0
 	movs r2, #0x58
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	adds r4, r5, #0
 	add r0, sp, #0x30
 	ldrsh r0, [r0, r5]
@@ -4706,7 +4706,7 @@ ov03_data_021CC460: @ 0x021CC460
 	add r0, sp, #0x7c
 	ldr r1, ov03_data_021CC7B4
 	ldr r1, [r1]
-	bl ov03_func_021CC918
+	bl AOSSi_WLANConnect
 	mvns r1, r5
 	cmp r0, r1
 	bne .L_021CC592
@@ -4714,7 +4714,7 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4733,7 +4733,7 @@ ov03_data_021CC460: @ 0x021CC460
 	beq .L_021CC5B8
 .L_021CC5A4:
 	adds r0, r7, #0
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
@@ -4750,7 +4750,7 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4762,16 +4762,16 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B8
 	ldr r1, [r1, #0x14]
 	movs r2, r0
-	bl ov03_func_021CA55C
+	bl aoss_AOSS_SetIPAddr
 	cmp r0, #0
 	beq .L_021CC606
 	movs r0, #0xc
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4779,11 +4779,11 @@ ov03_data_021CC460: @ 0x021CC460
 	pop {r3}
 	bx r3
 .L_021CC606:
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #2
 	movs r1, r0
 	adds r2, r5, #0
-	bl ov03_func_021CA460
+	bl aoss_AOSS_Socket
 	ldr r1, ov03_data_021CC7AC
 	str r0, [r1]
 	cmp r0, #0
@@ -4792,7 +4792,7 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4805,16 +4805,16 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7BC
 	movs r2, #1
 	add r3, sp, #0x38
-	bl ov03_func_021CA468
+	bl aoss_AOSS_Setsockopt
 	cmp r0, #0
 	bge .L_021CC664
 	movs r0, #0xb
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4825,29 +4825,29 @@ ov03_data_021CC460: @ 0x021CC460
 	add r0, sp, #0x5c
 	adds r1, r5, #0
 	movs r2, #8
-	bl ov03_func_021CA4EC
+	bl aoss_AOSS_Memset
 	movs r1, #2
 	add r0, sp, #0x5c
 	strb r1, [r0, #1]
 	ldr r0, [sp, #0x1c]
-	bl ov03_func_021CA414
+	bl aoss_AOSS_Htonl
 	str r0, [sp, #0x60]
 	ldr r0, ov03_data_021CC7C0
-	bl ov03_func_021CA3FC
+	bl aoss_AOSS_Htons
 	add r1, sp, #0x30
 	strh r0, [r1, #0x2e]
 	ldr r0, ov03_data_021CC7AC
 	ldr r0, [r0]
 	add r1, sp, #0x5c
 	movs r2, #8
-	bl ov03_func_021CA454
+	bl aoss_AOSS_Bind
 	cmp r0, #0
 	bge .L_021CC6AE
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4870,17 +4870,17 @@ ov03_data_021CC460: @ 0x021CC460
 	cmp r0, #0
 	bne .L_021CC6D0
 	movs r0, #0xf
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CC6E2
 .L_021CC6D0:
 	cmp r0, #1
 	bne .L_021CC6DC
 	movs r0, #0x10
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 	b .L_021CC6E2
 .L_021CC6DC:
 	movs r0, #0x11
-	bl ov03_func_021CBC20
+	bl aoss_aoss_set_error
 .L_021CC6E2:
 	movs r0, #0
 	mvns r4, r0
@@ -4888,7 +4888,7 @@ ov03_data_021CC460: @ 0x021CC460
 .L_021CC6E8:
 	movs r0, #6
 	ldrsh r0, [r1, r0]
-	bl ov03_func_021CC910
+	bl AOSSi_Sleep
 	b .L_021CC014
 .L_021CC6F2:
 	ldr r0, ov03_data_021CC7AC
@@ -4897,20 +4897,20 @@ ov03_data_021CC460: @ 0x021CC460
 	mvns r1, r1
 	cmp r0, r1
 	beq .L_021CC702
-	bl ov03_func_021CA44C
+	bl aoss_AOSS_Close
 .L_021CC702:
 	movs r0, #0
 	mvns r1, r0
 	ldr r0, ov03_data_021CC7AC
 	str r1, [r0]
-	bl ov03_func_021CA530
+	bl aoss_AOSS_Disconnect
 	cmp r0, #0
 	beq .L_021CC72A
 	movs r2, #0xf
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4920,7 +4920,7 @@ ov03_data_021CC460: @ 0x021CC460
 .L_021CC72A:
 	cmp r4, #0
 	beq .L_021CC780
-	bl ov03_func_021CBC14
+	bl aoss_aoss_get_error
 	subs r0, #0xf
 	cmp r0, #6
 	bhi .L_021CC768
@@ -4945,7 +4945,7 @@ ov03_data_021CC460: @ 0x021CC460
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4954,14 +4954,14 @@ ov03_data_021CC460: @ 0x021CC460
 	bx r3
 .L_021CC780:
 	ldr r0, [sp, #8]
-	bl ov03_func_021CBA04
+	bl aoss_AOSS_seq_data_copy
 	cmp r0, #0
 	beq .L_021CC7A2
 	movs r2, #6
 	ldr r1, ov03_data_021CC7B0
 	ldr r0, [sp, #8]
 	strb r2, [r0, r1]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0xcc
@@ -4993,8 +4993,8 @@ ov03_data_021CC7BC: @ 0x021CC7BC
 ov03_data_021CC7C0: @ 0x021CC7C0
 	.word 0x00005790
 
-	thumb_func_start ov03_func_021CC7C4
-ov03_func_021CC7C4: @ 0x021CC7C4
+	thumb_func_start AOSSi_Init
+AOSSi_Init: @ 0x021CC7C4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CC89C
@@ -5057,7 +5057,7 @@ ov03_func_021CC7C4: @ 0x021CC7C4
 	movs r1, #0xf
 	ldr r0, ov03_data_021CC8BC
 	strb r1, [r4, r0]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	pop {r4}
@@ -5065,7 +5065,7 @@ ov03_func_021CC7C4: @ 0x021CC7C4
 	bx r3
 .L_021CC846:
 	ldr r0, ov03_data_021CC8C0
-	bl ov03_func_021CC8E0
+	bl aoss_AOSS_MALLOC
 	ldr r1, ov03_data_021CC8C4
 	str r0, [r1]
 	cmp r0, #0
@@ -5073,7 +5073,7 @@ ov03_func_021CC7C4: @ 0x021CC7C4
 	movs r1, #0xf
 	ldr r0, ov03_data_021CC8BC
 	strb r1, [r4, r0]
-	bl ov03_func_021CBC80
+	bl aoss_aoss_release
 	movs r0, #0
 	mvns r0, r0
 	pop {r4}
@@ -5082,21 +5082,21 @@ ov03_func_021CC7C4: @ 0x021CC7C4
 .L_021CC868:
 	movs r0, #0
 	mvns r0, r0
-	bl ov03_func_021CB89C
+	bl aoss_AOSS_StatusExclusion
 	adds r0, r4, #0
-	bl ov03_func_021CBCD8
+	bl aoss_AOSS_Init_old
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CC8C4
 	ldr r0, [r0]
-	bl ov03_func_021CC8CC
-	bl ov03_func_021CBC80
+	bl aoss_AOSS_FREE
+	bl aoss_aoss_release
 	ldr r0, ov03_data_021CC8C8
 	ldr r0, [r0]
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
 	beq .L_021CC894
-	bl ov03_func_021CA44C
+	bl aoss_AOSS_Close
 .L_021CC894:
 	adds r0, r4, #0
 	pop {r4}
@@ -5139,8 +5139,8 @@ ov03_data_021CC8C4: @ 0x021CC8C4
 ov03_data_021CC8C8: @ 0x021CC8C8
 	.word 0x021F2884
 
-	thumb_func_start ov03_func_021CC8CC
-ov03_func_021CC8CC: @ 0x021CC8CC
+	thumb_func_start aoss_AOSS_FREE
+aoss_AOSS_FREE: @ 0x021CC8CC
 	push {lr}
 	sub sp, #4
 	ldr r1, ov03_data_021CC8DC
@@ -5153,8 +5153,8 @@ ov03_func_021CC8CC: @ 0x021CC8CC
 ov03_data_021CC8DC: @ 0x021CC8DC
 	.word 0x021F48FC
 
-	thumb_func_start ov03_func_021CC8E0
-ov03_func_021CC8E0: @ 0x021CC8E0
+	thumb_func_start aoss_AOSS_MALLOC
+aoss_AOSS_MALLOC: @ 0x021CC8E0
 	push {lr}
 	sub sp, #4
 	ldr r1, ov03_data_021CC8F0
@@ -5167,8 +5167,8 @@ ov03_func_021CC8E0: @ 0x021CC8E0
 ov03_data_021CC8F0: @ 0x021CC8F0
 	.word 0x021F48F0
 
-	thumb_func_start ov03_func_021CC8F4
-ov03_func_021CC8F4: @ 0x021CC8F4
+	thumb_func_start AOSSi_Status
+AOSSi_Status: @ 0x021CC8F4
 	push {lr}
 	sub sp, #4
 	ldr r1, ov03_data_021CC90C
@@ -5186,16 +5186,16 @@ ov03_func_021CC8F4: @ 0x021CC8F4
 ov03_data_021CC90C: @ 0x021CC90C
 	.word 0x021F48F4
 
-	thumb_func_start ov03_func_021CC910
-ov03_func_021CC910: @ 0x021CC910
+	thumb_func_start AOSSi_Sleep
+AOSSi_Sleep: @ 0x021CC910
 	ldr r3, ov03_data_021CC914
 	bx r3
 	.global ov03_data_021CC914
 ov03_data_021CC914: @ 0x021CC914
 	.word 0x020074BC
 
-	thumb_func_start ov03_func_021CC918
-ov03_func_021CC918: @ 0x021CC918
+	thumb_func_start AOSSi_WLANConnect
+AOSSi_WLANConnect: @ 0x021CC918
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	str r0, [sp, #4]
@@ -5266,7 +5266,7 @@ ov03_func_021CC918: @ 0x021CC918
 	ldr r2, [sp, #4]
 	ldr r2, [r2]
 	ldr r3, ov03_data_021CCAE4
-	bl ov03_func_021CD214
+	bl APC_SearchStart
 	cmp r0, #0
 	bne .L_021CC9A8
 	b .L_021CCAB6
@@ -5372,7 +5372,7 @@ ov03_func_021CC918: @ 0x021CC918
 .L_021CCAC2:
 	ldr r0, [sp, #8]
 	ldr r1, ov03_data_021CCAF4
-	bl ov03_func_021CCE9C
+	bl aosslink_Set_WLLA_LINK_STAT
 	ldr r0, [sp, #0xc]
 	add sp, #0x4c
 	pop {r4, r5, r6, r7}
@@ -5398,7 +5398,7 @@ ov03_data_021CCAE8: @ 0x021CCAE8
 	.word 0x003FEC42
 	.global ov03_data_021CCAEC
 ov03_data_021CCAEC: @ 0x021CCAEC
-	.word ov03_func_021CCE74
+	.word aosslink_alarmCallback
 	.global ov03_data_021CCAF0
 ov03_data_021CCAF0: @ 0x021CCAF0
 	.word 0x00030000
@@ -5409,8 +5409,8 @@ ov03_data_021CCAF4: @ 0x021CCAF4
 ov03_data_021CCAF8: @ 0x021CCAF8
 	.word 0x021F4910
 
-	thumb_func_start ov03_func_021CCAFC
-ov03_func_021CCAFC: @ 0x021CCAFC
+	thumb_func_start AOSSi_WLANGetBSSList
+AOSSi_WLANGetBSSList: @ 0x021CCAFC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	str r0, [sp, #4]
@@ -5454,7 +5454,7 @@ ov03_func_021CCAFC: @ 0x021CCAFC
 	adds r1, r0, #0
 	adds r2, r0, #0
 	ldr r3, ov03_data_021CCC7C
-	bl ov03_func_021CD214
+	bl APC_SearchStart
 	cmp r0, #0
 	bne .L_021CCB56
 	b .L_021CCC5C
@@ -5570,18 +5570,18 @@ ov03_data_021CCC80: @ 0x021CCC80
 	.word 0x003FEC42
 	.global ov03_data_021CCC84
 ov03_data_021CCC84: @ 0x021CCC84
-	.word ov03_func_021CCE74
+	.word aosslink_alarmCallback
 	.global ov03_data_021CCC88
 ov03_data_021CCC88: @ 0x021CCC88
 	.word 0x021F4910
 
-	thumb_func_start ov03_func_021CCC8C
-ov03_func_021CCC8C: @ 0x021CCC8C
+	thumb_func_start AOSSi_Disconnect
+AOSSi_Disconnect: @ 0x021CCC8C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r0, #0
 	mvns r4, r0
-	bl ov03_func_021CD190
+	bl APC_Disconnect
 	cmp r0, #0
 	beq .L_021CCCB8
 	movs r5, #0
@@ -5610,8 +5610,8 @@ ov03_func_021CCC8C: @ 0x021CCC8C
 ov03_data_021CCCC4: @ 0x021CCCC4
 	.word 0x021F4910
 
-	thumb_func_start ov03_func_021CCCC8
-ov03_func_021CCCC8: @ 0x021CCCC8
+	thumb_func_start AOSSi_EndLocal
+AOSSi_EndLocal: @ 0x021CCCC8
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r4, #1
@@ -5627,7 +5627,7 @@ ov03_func_021CCCC8: @ 0x021CCCC8
 	pop {r3}
 	bx r3
 .L_021CCCE4:
-	bl ov03_func_021CD128
+	bl APC_End
 	cmp r0, #0
 	bne .L_021CCCF8
 	movs r0, #0
@@ -5694,8 +5694,8 @@ ov03_data_021CCD78: @ 0x021CCD78
 ov03_data_021CCD80: @ 0x021CCD80
 	.word 0x021F48F0
 
-	thumb_func_start ov03_func_021CCD84
-ov03_func_021CCD84: @ 0x021CCD84
+	thumb_func_start AOSSi_InitLocal
+AOSSi_InitLocal: @ 0x021CCD84
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5741,7 +5741,7 @@ ov03_func_021CCD84: @ 0x021CCD84
 .L_021CCDDA:
 	ldr r0, ov03_data_021CCE70
 	ldr r2, ov03_data_021CCE68
-	bl ov03_func_021CCF80
+	bl APC_Init
 	cmp r0, #0
 	bne .L_021CCDE8
 	movs r4, #0
@@ -5814,10 +5814,10 @@ ov03_data_021CCE6C: @ 0x021CCE6C
 	.word 0x021F48F8
 	.global ov03_data_021CCE70
 ov03_data_021CCE70: @ 0x021CCE70
-	.word ov03_func_021CCE88
+	.word aosslink_aoss_apc_callback
 
-	thumb_func_start ov03_func_021CCE74
-ov03_func_021CCE74: @ 0x021CCE74
+	thumb_func_start aosslink_alarmCallback
+aosslink_alarmCallback: @ 0x021CCE74
 	adds r1, r0, #0
 	ldr r0, ov03_data_021CCE80
 	movs r2, #0
@@ -5831,8 +5831,8 @@ ov03_data_021CCE80: @ 0x021CCE80
 ov03_data_021CCE84: @ 0x021CCE84
 	.word 0x0200841C
 
-	thumb_func_start ov03_func_021CCE88
-ov03_func_021CCE88: @ 0x021CCE88
+	thumb_func_start aosslink_aoss_apc_callback
+aosslink_aoss_apc_callback: @ 0x021CCE88
 	adds r1, r0, #0
 	ldr r0, ov03_data_021CCE94
 	movs r2, #0
@@ -5846,8 +5846,8 @@ ov03_data_021CCE94: @ 0x021CCE94
 ov03_data_021CCE98: @ 0x021CCE98
 	.word 0x0200841C
 
-	thumb_func_start ov03_func_021CCE9C
-ov03_func_021CCE9C: @ 0x021CCE9C
+	thumb_func_start aosslink_Set_WLLA_LINK_STAT
+aosslink_Set_WLLA_LINK_STAT: @ 0x021CCE9C
 	adds r3, r0, #0
 	str r2, [r3]
 	adds r0, r1, #0
@@ -5856,10 +5856,10 @@ ov03_func_021CCE9C: @ 0x021CCE9C
 	bx r3
 	.global ov03_data_021CCEA8
 ov03_data_021CCEA8: @ 0x021CCEA8
-	.word ov03_func_021CCEE0
+	.word aosslink_Set_WLLA_BSS_INFO
 
-	thumb_func_start ov03_func_021CCEAC
-ov03_func_021CCEAC: @ 0x021CCEAC
+	thumb_func_start aosslink_Get_WLLA_SSID_PARAM
+aosslink_Get_WLLA_SSID_PARAM: @ 0x021CCEAC
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5885,8 +5885,8 @@ ov03_func_021CCEAC: @ 0x021CCEAC
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CCEE0
-ov03_func_021CCEE0: @ 0x021CCEE0
+	thumb_func_start aosslink_Set_WLLA_BSS_INFO
+aosslink_Set_WLLA_BSS_INFO: @ 0x021CCEE0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5972,8 +5972,8 @@ ov03_func_021CCEE0: @ 0x021CCEE0
 ov03_data_021CCF7C: @ 0x021CCF7C
 	.word 0x021F28FC
 
-	thumb_func_start ov03_func_021CCF80
-ov03_func_021CCF80: @ 0x021CCF80
+	thumb_func_start APC_Init
+APC_Init: @ 0x021CCF80
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -6103,10 +6103,10 @@ ov03_data_021CD070: @ 0x021CD070
 	.word 0x00002300
 	.global ov03_data_021CD074
 ov03_data_021CD074: @ 0x021CD074
-	.word ov03_func_021CD3F8
+	.word apc_APCi_Notify
 
-	thumb_func_start ov03_func_021CD078
-ov03_func_021CD078: @ 0x021CD078
+	thumb_func_start APC_Connect
+APC_Connect: @ 0x021CD078
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -6136,7 +6136,7 @@ ov03_func_021CD078: @ 0x021CD078
 	ldr r1, [r1]
 	movs r2, #0xc0
 	blx MIi_CpuCopy32
-	bl ov03_func_021CD374
+	bl apc_APCi_MoveIdleState
 	cmp r0, #1
 	bne .L_021CD0D4
 	movs r1, #8
@@ -6195,8 +6195,8 @@ ov03_data_021CD120: @ 0x021CD120
 ov03_data_021CD124: @ 0x021CD124
 	.word 0x021F4A78
 
-	thumb_func_start ov03_func_021CD128
-ov03_func_021CD128: @ 0x021CD128
+	thumb_func_start APC_End
+APC_End: @ 0x021CD128
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -6224,7 +6224,7 @@ ov03_func_021CD128: @ 0x021CD128
 	pop {r3}
 	bx r3
 .L_021CD162:
-	bl ov03_func_021CD374
+	bl apc_APCi_MoveIdleState
 	cmp r0, #1
 	bne .L_021CD17E
 	movs r1, #2
@@ -6247,8 +6247,8 @@ ov03_func_021CD128: @ 0x021CD128
 ov03_data_021CD18C: @ 0x021CD18C
 	.word 0x021F4A78
 
-	thumb_func_start ov03_func_021CD190
-ov03_func_021CD190: @ 0x021CD190
+	thumb_func_start APC_Disconnect
+APC_Disconnect: @ 0x021CD190
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -6280,8 +6280,8 @@ ov03_func_021CD190: @ 0x021CD190
 ov03_data_021CD1CC: @ 0x021CD1CC
 	.word 0x021F4A78
 
-	thumb_func_start ov03_func_021CD1D0
-ov03_func_021CD1D0: @ 0x021CD1D0
+	thumb_func_start APC_SearchEnd
+APC_SearchEnd: @ 0x021CD1D0
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -6315,8 +6315,8 @@ ov03_func_021CD1D0: @ 0x021CD1D0
 ov03_data_021CD210: @ 0x021CD210
 	.word 0x021F4A78
 
-	thumb_func_start ov03_func_021CD214
-ov03_func_021CD214: @ 0x021CD214
+	thumb_func_start APC_SearchStart
+APC_SearchStart: @ 0x021CD214
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6421,7 +6421,7 @@ ov03_func_021CD214: @ 0x021CD214
 	pop {r3}
 	bx r3
 .L_021CD2DA:
-	bl ov03_func_021CD374
+	bl apc_APCi_MoveIdleState
 	cmp r0, #1
 	bne .L_021CD2F8
 	movs r1, #6
@@ -6467,8 +6467,8 @@ ov03_data_021CD320: @ 0x021CD320
 ov03_data_021CD324: @ 0x021CD324
 	.word 0x021F4A78
 
-	thumb_func_start ov03_func_021CD328
-ov03_func_021CD328: @ 0x021CD328
+	thumb_func_start APC_GetAPList
+APC_GetAPList: @ 0x021CD328
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6505,8 +6505,8 @@ ov03_func_021CD328: @ 0x021CD328
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CD374
-ov03_func_021CD374: @ 0x021CD374
+	thumb_func_start apc_APCi_MoveIdleState
+apc_APCi_MoveIdleState: @ 0x021CD374
 	push {lr}
 	sub sp, #4
 	ldr r0, ov03_data_021CD3EC
@@ -6551,10 +6551,10 @@ ov03_func_021CD374: @ 0x021CD374
 ov03_data_021CD3EC: @ 0x021CD3EC
 	.word 0x021F4A78
 	.word 0x021F4A68
-	.word ov03_func_021CD3F8
+	.word apc_APCi_Notify
 
-	thumb_func_start ov03_func_021CD3F8
-ov03_func_021CD3F8: @ 0x021CD3F8
+	thumb_func_start apc_APCi_Notify
+apc_APCi_Notify: @ 0x021CD3F8
 	push {lr}
 	sub sp, #4
 	cmp r0, #0
@@ -6812,12 +6812,12 @@ ov03_data_021CD788: @ 0x021CD788
 	.word 0x021F4A84
 	.word 0x021F4A6C
 
-	thumb_func_start ov03_func_021CD7A4
-ov03_func_021CD7A4: @ 0x021CD7A4
+	thumb_func_start atermset_SendNotify
+atermset_SendNotify: @ 0x021CD7A4
 	push {lr}
 	sub sp, #0xc
 	add r0, sp, #0
-	bl ov03_func_021CD7D8
+	bl ATERMi_ApConfigGetState
 	add r0, sp, #0
 	ldr r1, ov03_data_021CD7BC
 	ldr r1, [r1]
@@ -6829,8 +6829,8 @@ ov03_func_021CD7A4: @ 0x021CD7A4
 ov03_data_021CD7BC: @ 0x021CD7BC
 	.word 0x021F4B2C
 
-	thumb_func_start ov03_func_021CD7C0
-ov03_func_021CD7C0: @ 0x021CD7C0
+	thumb_func_start ATERMi_ApConfigGetResult
+ATERMi_ApConfigGetResult: @ 0x021CD7C0
 	push {lr}
 	sub sp, #4
 	ldr r1, ov03_data_021CD7D4
@@ -6844,8 +6844,8 @@ ov03_func_021CD7C0: @ 0x021CD7C0
 ov03_data_021CD7D4: @ 0x021CD7D4
 	.word 0x021F4CA8
 
-	thumb_func_start ov03_func_021CD7D8
-ov03_func_021CD7D8: @ 0x021CD7D8
+	thumb_func_start ATERMi_ApConfigGetState
+ATERMi_ApConfigGetState: @ 0x021CD7D8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CD80C
@@ -6860,7 +6860,7 @@ ov03_func_021CD7D8: @ 0x021CD7D8
 	str r0, [r4, #4]
 	b .L_021CD7FE
 .L_021CD7F2:
-	bl ov03_func_021CDABC
+	bl atermset_GetTickCount
 	ldr r1, ov03_data_021CD810
 	ldr r1, [r1]
 	subs r0, r1, r0
@@ -6883,8 +6883,8 @@ ov03_data_021CD810: @ 0x021CD810
 ov03_data_021CD814: @ 0x021CD814
 	.word 0x021F4B28
 
-	thumb_func_start ov03_func_021CD818
-ov03_func_021CD818: @ 0x021CD818
+	thumb_func_start ATERMi_ApConfigEnd
+ATERMi_ApConfigEnd: @ 0x021CD818
 	push {r4, r5, r6, lr}
 	ldr r0, ov03_data_021CD8B0
 	ldr r0, [r0]
@@ -6942,13 +6942,13 @@ ov03_func_021CD818: @ 0x021CD818
 	ldr r0, [r0]
 	cmp r6, r0
 	beq .L_021CD88E
-	bl ov03_func_021CD7A4
+	bl atermset_SendNotify
 .L_021CD88E:
 	ldr r0, ov03_data_021CD8CC
 	ldr r0, [r0]
 	cmp r0, #0
 	ble .L_021CD8A6
-	bl ov03_func_021D0B20
+	bl atermset_FreeAtermApcNetwork
 	movs r2, #0
 	ldr r1, ov03_data_021CD8CC
 	str r2, [r1]
@@ -6986,8 +6986,8 @@ ov03_data_021CD8C8: @ 0x021CD8C8
 ov03_data_021CD8CC: @ 0x021CD8CC
 	.word 0x021F4B24
 
-	thumb_func_start ov03_func_021CD8D0
-ov03_func_021CD8D0: @ 0x021CD8D0
+	thumb_func_start ATERMi_ApConfigStart
+ATERMi_ApConfigStart: @ 0x021CD8D0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -7020,7 +7020,7 @@ ov03_func_021CD8D0: @ 0x021CD8D0
 	ldr r0, ov03_data_021CD9D8
 	str r2, [r0]
 	adds r0, r1, #0
-	bl ov03_func_021D0B80
+	bl atermset_InitAtermApcNetwork
 	movs r2, #1
 	ldr r1, ov03_data_021CD9DC
 	str r2, [r1]
@@ -7079,7 +7079,7 @@ ov03_func_021CD8D0: @ 0x021CD8D0
 	movs r1, #1
 	ldr r0, ov03_data_021CD9C4
 	str r1, [r0]
-	bl ov03_func_021CDABC
+	bl atermset_GetTickCount
 	ldr r1, ov03_data_021CD9F0
 	adds r1, r0, r1
 	ldr r0, ov03_data_021CD9F4
@@ -7098,7 +7098,7 @@ ov03_func_021CD8D0: @ 0x021CD8D0
 	cmp r4, #0
 	bne .L_021CD99E
 	stm r5!, {r0, r1}
-	bl ov03_func_021CD7A4
+	bl atermset_SendNotify
 	ldr r0, ov03_data_021CD9E8
 	blx OS_WakeupThreadDirect
 	movs r0, #1
@@ -7141,7 +7141,7 @@ ov03_data_021CD9E8: @ 0x021CD9E8
 	.word 0x021F4BE8
 	.global ov03_data_021CD9EC
 ov03_data_021CD9EC: @ 0x021CD9EC
-	.word ov03_func_021CF644
+	.word atermset_AutoConfigThread
 	.global ov03_data_021CD9F0
 ov03_data_021CD9F0: @ 0x021CD9F0
 	.word 0x0000EA60
@@ -7158,8 +7158,8 @@ ov03_data_021CD9FC: @ 0x021CD9FC
 ov03_data_021CDA00: @ 0x021CDA00
 	.word 0x021F4B14
 
-	thumb_func_start ov03_func_021CDA04
-ov03_func_021CDA04: @ 0x021CDA04
+	thumb_func_start atermset_PutMac
+atermset_PutMac: @ 0x021CDA04
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	str r0, [sp]
@@ -7171,7 +7171,7 @@ ov03_func_021CDA04: @ 0x021CDA04
 	adds r0, r5, #0
 	ldrsb r1, [r6, r7]
 	.inst.n 0x1C76 @ adds r6, r6, #1 (imm3 form)
-	bl ov03_func_021CDA40
+	bl atermset_PutHex
 	adds r1, r5, r0
 	adds r5, r1, #0
 	cmp r4, #5
@@ -7192,8 +7192,8 @@ ov03_func_021CDA04: @ 0x021CDA04
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CDA40
-ov03_func_021CDA40: @ 0x021CDA40
+	thumb_func_start atermset_PutHex
+atermset_PutHex: @ 0x021CDA40
 	push {r4, r5}
 	adds r2, r0, #0
 	lsls r1, r1, #0x18
@@ -7228,8 +7228,8 @@ ov03_func_021CDA40: @ 0x021CDA40
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CDA7C
-ov03_func_021CDA7C: @ 0x021CDA7C
+	thumb_func_start atermset_Free
+atermset_Free: @ 0x021CDA7C
 	push {lr}
 	sub sp, #4
 	ldr r1, ov03_data_021CDA8C
@@ -7242,8 +7242,8 @@ ov03_func_021CDA7C: @ 0x021CDA7C
 ov03_data_021CDA8C: @ 0x021CDA8C
 	.word 0x021F4ABC
 
-	thumb_func_start ov03_func_021CDA90
-ov03_func_021CDA90: @ 0x021CDA90
+	thumb_func_start atermset_Calloc
+atermset_Calloc: @ 0x021CDA90
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7268,8 +7268,8 @@ ov03_func_021CDA90: @ 0x021CDA90
 ov03_data_021CDAB8: @ 0x021CDAB8
 	.word 0x021F4AB4
 
-	thumb_func_start ov03_func_021CDABC
-ov03_func_021CDABC: @ 0x021CDABC
+	thumb_func_start atermset_GetTickCount
+atermset_GetTickCount: @ 0x021CDABC
 	push {lr}
 	sub sp, #4
 	blx OS_GetTick
@@ -7288,30 +7288,30 @@ ov03_func_021CDABC: @ 0x021CDABC
 ov03_data_021CDADC: @ 0x021CDADC
 	.word 0x000082EA
 
-	thumb_func_start ov03_func_021CDAE0
-ov03_func_021CDAE0: @ 0x021CDAE0
+	thumb_func_start atermset_MD5Encode
+atermset_MD5Encode: @ 0x021CDAE0
 	push {r4, r5, r6, lr}
 	sub sp, #0x58
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
 	add r0, sp, #0
-	bl ov03_func_021CE4D8
+	bl atermset_MY_MD5Init
 	add r0, sp, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl ov03_func_021CE458
+	bl atermset_MY_MD5Update
 	adds r0, r5, #0
 	add r1, sp, #0
-	bl ov03_func_021CE3FC
+	bl atermset_MY_MD5Final
 	add sp, #0x58
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CDB0C
-ov03_func_021CDB0C: @ 0x021CDB0C
+	thumb_func_start atermset_MD5_memset
+atermset_MD5_memset: @ 0x021CDB0C
 	movs r3, #0
 	cmp r2, #0
 	bls .L_021CDB20
@@ -7327,8 +7327,8 @@ ov03_func_021CDB0C: @ 0x021CDB0C
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CDB24
-ov03_func_021CDB24: @ 0x021CDB24
+	thumb_func_start atermset_MD5_memcpy
+atermset_MD5_memcpy: @ 0x021CDB24
 	push {r4}
 	sub sp, #4
 	movs r4, #0
@@ -7346,8 +7346,8 @@ ov03_func_021CDB24: @ 0x021CDB24
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CDB40
-ov03_func_021CDB40: @ 0x021CDB40
+	thumb_func_start atermset_Decode
+atermset_Decode: @ 0x021CDB40
 	push {r4, r5, r6, r7}
 	movs r6, #0
 	cmp r2, #0
@@ -7375,8 +7375,8 @@ ov03_func_021CDB40: @ 0x021CDB40
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CDB70
-ov03_func_021CDB70: @ 0x021CDB70
+	thumb_func_start atermset_Encode
+atermset_Encode: @ 0x021CDB70
 	push {r4, r5}
 	movs r3, #0
 	cmp r2, #0
@@ -7404,8 +7404,8 @@ ov03_func_021CDB70: @ 0x021CDB70
 	pop {r4, r5}
 	bx lr
 
-	thumb_func_start ov03_func_021CDBA0
-ov03_func_021CDBA0: @ 0x021CDBA0
+	thumb_func_start atermset_MD5Transform
+atermset_MD5Transform: @ 0x021CDBA0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x84
 	adds r5, r0, #0
@@ -7416,7 +7416,7 @@ ov03_func_021CDBA0: @ 0x021CDBA0
 	ldr r7, [r5, #0xc]
 	add r0, sp, #0x40
 	movs r2, #0x40
-	bl ov03_func_021CDB40
+	bl atermset_Decode
 	ldr r0, [sp, #0x40]
 	str r0, [sp, #4]
 	adds r1, r4, #0
@@ -8447,7 +8447,7 @@ ov03_data_021CE040: @ 0x021CE040
 	add r0, sp, #0x40
 	movs r1, #0
 	movs r2, #0x40
-	bl ov03_func_021CDB0C
+	bl atermset_MD5_memset
 	add sp, #0x84
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -8540,8 +8540,8 @@ ov03_data_021CE3F4: @ 0x021CE3F4
 ov03_data_021CE3F8: @ 0x021CE3F8
 	.word 0x14792C6F
 
-	thumb_func_start ov03_func_021CE3FC
-ov03_func_021CE3FC: @ 0x021CE3FC
+	thumb_func_start atermset_MY_MD5Final
+atermset_MY_MD5Final: @ 0x021CE3FC
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -8549,7 +8549,7 @@ ov03_func_021CE3FC: @ 0x021CE3FC
 	add r0, sp, #0
 	adds r1, #0x10
 	movs r2, #8
-	bl ov03_func_021CDB70
+	bl atermset_Encode
 	ldr r0, [r4, #0x10]
 	lsrs r1, r0, #3
 	movs r0, #0x3f
@@ -8565,19 +8565,19 @@ ov03_func_021CE3FC: @ 0x021CE3FC
 .L_021CE424:
 	adds r0, r4, #0
 	ldr r1, ov03_data_021CE454
-	bl ov03_func_021CE458
+	bl atermset_MY_MD5Update
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #8
-	bl ov03_func_021CE458
+	bl atermset_MY_MD5Update
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0x10
-	bl ov03_func_021CDB70
+	bl atermset_Encode
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x58
-	bl ov03_func_021CDB0C
+	bl atermset_MD5_memset
 	add sp, #0xc
 	pop {r4, r5}
 	pop {r3}
@@ -8587,8 +8587,8 @@ ov03_func_021CE3FC: @ 0x021CE3FC
 ov03_data_021CE454: @ 0x021CE454
 	.word 0x021F295C
 
-	thumb_func_start ov03_func_021CE458
-ov03_func_021CE458: @ 0x021CE458
+	thumb_func_start atermset_MY_MD5Update
+atermset_MY_MD5Update: @ 0x021CE458
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -8621,11 +8621,11 @@ ov03_func_021CE458: @ 0x021CE458
 	adds r0, r1, r0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl ov03_func_021CDB24
+	bl atermset_MD5_memcpy
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r1, #0x18
-	bl ov03_func_021CDBA0
+	bl atermset_MD5Transform
 	adds r0, r4, #0
 	adds r0, #0x3f
 	cmp r0, r6
@@ -8633,7 +8633,7 @@ ov03_func_021CE458: @ 0x021CE458
 .L_021CE4AC:
 	adds r0, r5, #0
 	adds r1, r7, r4
-	bl ov03_func_021CDBA0
+	bl atermset_MD5Transform
 	adds r4, #0x40
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -8649,14 +8649,14 @@ ov03_func_021CE458: @ 0x021CE458
 	adds r0, r5, r0
 	adds r1, r7, r4
 	subs r2, r6, r4
-	bl ov03_func_021CDB24
+	bl atermset_MD5_memcpy
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CE4D8
-ov03_func_021CE4D8: @ 0x021CE4D8
+	thumb_func_start atermset_MY_MD5Init
+atermset_MY_MD5Init: @ 0x021CE4D8
 	movs r1, #0
 	str r1, [r0, #0x14]
 	ldr r1, [r0, #0x14]
@@ -8684,8 +8684,8 @@ ov03_data_021CE4FC: @ 0x021CE4FC
 ov03_data_021CE500: @ 0x021CE500
 	.word 0x10325476
 
-	thumb_func_start ov03_func_021CE504
-ov03_func_021CE504: @ 0x021CE504
+	thumb_func_start atermset_rijndaelDecrypt
+atermset_rijndaelDecrypt: @ 0x021CE504
 	push {r4, r5, r6, r7}
 	sub sp, #0x60
 	adds r4, r1, #0
@@ -9229,8 +9229,8 @@ ov03_data_021CE924: @ 0x021CE924
 ov03_data_021CE928: @ 0x021CE928
 	.word 0x00FF0000
 
-	thumb_func_start ov03_func_021CE92C
-ov03_func_021CE92C: @ 0x021CE92C
+	thumb_func_start atermset_rijndaelEncrypt
+atermset_rijndaelEncrypt: @ 0x021CE92C
 	push {r4, r5, r6, r7}
 	sub sp, #0x60
 	adds r4, r1, #0
@@ -9770,12 +9770,12 @@ ov03_data_021CED44: @ 0x021CED44
 ov03_data_021CED48: @ 0x021CED48
 	.word 0x00FF0000
 
-	thumb_func_start ov03_func_021CED4C
-ov03_func_021CED4C: @ 0x021CED4C
+	thumb_func_start atermset_rijndaelKeySetupDec
+atermset_rijndaelKeySetupDec: @ 0x021CED4C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl ov03_func_021CEF10
+	bl atermset_rijndaelKeySetupEnc
 	str r0, [sp]
 	movs r6, #0
 	lsls r5, r0, #2
@@ -10008,8 +10008,8 @@ ov03_data_021CEF08: @ 0x021CEF08
 ov03_data_021CEF0C: @ 0x021CEF0C
 	.word 0x021F1958
 
-	thumb_func_start ov03_func_021CEF10
-ov03_func_021CEF10: @ 0x021CEF10
+	thumb_func_start atermset_rijndaelKeySetupEnc
+atermset_rijndaelKeySetupEnc: @ 0x021CEF10
 	push {r4, r5, r6, r7}
 	sub sp, #0x20
 	adds r3, r1, #0
@@ -10398,8 +10398,8 @@ ov03_data_021CF1F0: @ 0x021CF1F0
 ov03_data_021CF1F4: @ 0x021CF1F4
 	.word 0x00000100
 
-	thumb_func_start ov03_func_021CF1F8
-ov03_func_021CF1F8: @ 0x021CF1F8
+	thumb_func_start atermset_aeskw_xor64
+atermset_aeskw_xor64: @ 0x021CF1F8
 	push {r4}
 	sub sp, #4
 	ldrb r4, [r0]
@@ -10439,8 +10439,8 @@ ov03_func_021CF1F8: @ 0x021CF1F8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021CF244
-ov03_func_021CF244: @ 0x021CF244
+	thumb_func_start atermset_keywrap_decrypt
+atermset_keywrap_decrypt: @ 0x021CF244
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1b4
 	str r0, [sp]
@@ -10482,7 +10482,7 @@ ov03_func_021CF244: @ 0x021CF244
 	add r0, sp, #0x70
 	adds r1, r3, #0
 	lsls r2, r2, #3
-	bl ov03_func_021CED4C
+	bl atermset_rijndaelKeySetupDec
 	str r0, [sp, #0x18]
 	add r3, sp, #0x60
 	adds r2, r5, #0
@@ -10629,7 +10629,7 @@ ov03_func_021CF244: @ 0x021CF244
 	add r0, sp, #0x60
 	add r1, sp, #0x50
 	movs r2, r0
-	bl ov03_func_021CF1F8
+	bl atermset_aeskw_xor64
 	ldr r0, [sp, #0xc]
 	.inst.n 0x1E40 @ subs r0, r0, #1 (imm3 form)
 	lsls r1, r0, #3
@@ -10650,7 +10650,7 @@ ov03_func_021CF244: @ 0x021CF244
 	ldr r1, [sp, #0x18]
 	add r2, sp, #0x60
 	movs r3, r2
-	bl ov03_func_021CE504
+	bl atermset_rijndaelDecrypt
 	add r2, sp, #0x68
 	movs r1, #8
 .L_021CF3E6:
@@ -10702,8 +10702,8 @@ ov03_data_021CF430: @ 0x021CF430
 ov03_data_021CF434: @ 0x021CF434
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021CF438
-ov03_func_021CF438: @ 0x021CF438
+	thumb_func_start atermset_keywrap_encrypt
+atermset_keywrap_encrypt: @ 0x021CF438
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1d4
 	str r0, [sp]
@@ -10742,7 +10742,7 @@ ov03_func_021CF438: @ 0x021CF438
 	add r0, sp, #0x90
 	adds r1, r3, #0
 	lsls r2, r2, #3
-	bl ov03_func_021CEF10
+	bl atermset_rijndaelKeySetupEnc
 	str r0, [sp, #0x18]
 	ldr r0, [sp]
 	adds r0, #8
@@ -10808,7 +10808,7 @@ ov03_func_021CF438: @ 0x021CF438
 	ldr r1, [sp, #0x18]
 	add r2, sp, #0x80
 	movs r3, r2
-	bl ov03_func_021CE92C
+	bl atermset_rijndaelEncrypt
 	ldr r0, [sp, #0xc]
 	asrs r1, r0, #0x1f
 	movs r2, r0
@@ -10919,7 +10919,7 @@ ov03_func_021CF438: @ 0x021CF438
 	add r0, sp, #0x80
 	add r1, sp, #0x70
 	movs r2, r0
-	bl ov03_func_021CF1F8
+	bl atermset_aeskw_xor64
 	add r3, sp, #0x88
 	movs r2, #8
 .L_021CF5E6:
@@ -10978,14 +10978,14 @@ ov03_data_021CF63C: @ 0x021CF63C
 ov03_data_021CF640: @ 0x021CF640
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021CF644
-ov03_func_021CF644: @ 0x021CF644
+	thumb_func_start atermset_AutoConfigThread
+atermset_AutoConfigThread: @ 0x021CF644
 	push {r4, lr}
-	bl ov03_func_021CF684
+	bl atermset_AutoConfigThreadEx
 	adds r4, r0, #0
 	ldr r0, ov03_data_021CF678
 	str r4, [r0]
-	bl ov03_func_021D0964
+	bl atermset_DisconnectAP
 	cmp r4, #1
 	bne .L_021CF660
 	movs r1, #6
@@ -11001,7 +11001,7 @@ ov03_func_021CF644: @ 0x021CF644
 	mvns r1, r0
 	ldr r0, ov03_data_021CF680
 	str r1, [r0]
-	bl ov03_func_021CD7A4
+	bl atermset_SendNotify
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -11015,8 +11015,8 @@ ov03_data_021CF67C: @ 0x021CF67C
 ov03_data_021CF680: @ 0x021CF680
 	.word 0x021F2938
 
-	thumb_func_start ov03_func_021CF684
-ov03_func_021CF684: @ 0x021CF684
+	thumb_func_start atermset_AutoConfigThreadEx
+atermset_AutoConfigThreadEx: @ 0x021CF684
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x64
 	movs r4, #0
@@ -11326,8 +11326,8 @@ ov03_data_021CFA10: @ 0x021CFA10
 ov03_data_021CFA9C: @ 0x021CFA9C
 	.word 0x021F4AC0
 
-	thumb_func_start ov03_func_021CFAA0
-ov03_func_021CFAA0: @ 0x021CFAA0
+	thumb_func_start atermset_StoreNetParam
+atermset_StoreNetParam: @ 0x021CFAA0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	movs r0, #1
@@ -11449,8 +11449,8 @@ ov03_data_021CFC20: @ 0x021CFC20
 	.word 0x021F4D50
 	.word 0x021F4F8C
 
-	thumb_func_start ov03_func_021CFC34
-ov03_func_021CFC34: @ 0x021CFC34
+	thumb_func_start atermset_AsciiToHex
+atermset_AsciiToHex: @ 0x021CFC34
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -11551,8 +11551,8 @@ ov03_func_021CFC34: @ 0x021CFC34
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CFD04
-ov03_func_021CFD04: @ 0x021CFD04
+	thumb_func_start atermset_GetWLanSetElement
+atermset_GetWLanSetElement: @ 0x021CFD04
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r1, r0, #0
@@ -11576,7 +11576,7 @@ ov03_func_021CFD04: @ 0x021CFD04
 	ldr r1, [sp]
 	add r2, sp, #0xc
 	add r3, sp, #0x10
-	bl ov03_func_021D0370
+	bl atermset_GetElementData
 	adds r5, r0, #0
 	cmp r5, #0
 	bne .L_021CFD3E
@@ -11681,7 +11681,7 @@ ov03_func_021CFD04: @ 0x021CFD04
 	ldr r1, [sp]
 	add r2, sp, #0xc
 	add r3, sp, #0x10
-	bl ov03_func_021D0370
+	bl atermset_GetElementData
 	adds r5, r0, #0
 	cmp r5, #0
 	beq .L_021CFEA2
@@ -11706,8 +11706,8 @@ ov03_data_021CFEB0: @ 0x021CFEB0
 	.word 0x021F4EF4
 	.word 0x021F4F8C
 
-	thumb_func_start ov03_func_021CFED0
-ov03_func_021CFED0: @ 0x021CFED0
+	thumb_func_start atermset_GetMacEncKey
+atermset_GetMacEncKey: @ 0x021CFED0
 	push {r4, lr}
 	sub sp, #0x50
 	adds r4, r0, #0
@@ -11743,7 +11743,7 @@ ov03_func_021CFED0: @ 0x021CFED0
 	strb r2, [r1]
 	add r0, sp, #4
 	adds r0, #2
-	bl ov03_func_021CFFEC
+	bl atermset_GetAdapterMac
 	ldr r0, ov03_data_021CFFE4
 	add r1, sp, #4
 	adds r1, #2
@@ -11830,10 +11830,10 @@ ov03_func_021CFED0: @ 0x021CFED0
 	add r0, sp, #0xc
 	add r1, sp, #4
 	adds r1, #2
-	bl ov03_func_021CDA04
+	bl atermset_PutMac
 	add r0, sp, #0x2c
 	add r1, sp, #0
-	bl ov03_func_021CDA04
+	bl atermset_PutMac
 .L_021CFFD0:
 	movs r0, #1
 	add sp, #0x50
@@ -11854,8 +11854,8 @@ ov03_data_021CFFE4: @ 0x021CFFE4
 ov03_data_021CFFE8: @ 0x021CFFE8
 	.word 0x021F2930
 
-	thumb_func_start ov03_func_021CFFEC
-ov03_func_021CFFEC: @ 0x021CFFEC
+	thumb_func_start atermset_GetAdapterMac
+atermset_GetAdapterMac: @ 0x021CFFEC
 	push {lr}
 	sub sp, #4
 	blx OS_GetMacAddress
@@ -11864,8 +11864,8 @@ ov03_func_021CFFEC: @ 0x021CFFEC
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021CFFFC
-ov03_func_021CFFFC: @ 0x021CFFFC
+	thumb_func_start atermset_SetSearchRes
+atermset_SetSearchRes: @ 0x021CFFFC
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -11889,11 +11889,11 @@ ov03_func_021CFFFC: @ 0x021CFFFC
 	movs r1, #1
 	add r2, sp, #4
 	movs r3, #2
-	bl ov03_func_021D020C
+	bl atermset_SetElementData
 	movs r1, #2
 	add r2, sp, #4
 	adds r3, r1, #0
-	bl ov03_func_021D020C
+	bl atermset_SetElementData
 	ldr r1, ov03_data_021D0094
 	ldr r1, [r1]
 	cmp r1, #0
@@ -11901,13 +11901,13 @@ ov03_func_021CFFFC: @ 0x021CFFFC
 	movs r1, #5
 	add r2, sp, #4
 	movs r3, #2
-	bl ov03_func_021D020C
+	bl atermset_SetElementData
 .L_021D0048:
 	movs r1, #3
 	add r2, sp, #4
 	adds r2, #2
 	movs r3, #7
-	bl ov03_func_021D020C
+	bl atermset_SetElementData
 	adds r3, r0, #0
 	ldr r1, ov03_data_021D0094
 	ldr r1, [r1]
@@ -11916,7 +11916,7 @@ ov03_func_021CFFFC: @ 0x021CFFFC
 	movs r1, #4
 	ldr r2, ov03_data_021D0098
 	movs r3, #6
-	bl ov03_func_021D020C
+	bl atermset_SetElementData
 	adds r3, r0, #0
 .L_021D006A:
 	movs r0, #0
@@ -11928,7 +11928,7 @@ ov03_func_021CFFFC: @ 0x021CFFFC
 	ldr r4, [r4]
 	subs r3, r3, r4
 	adds r3, #8
-	bl ov03_func_021D0274
+	bl atermset_SetFrameData
 	add sp, #0x10
 	pop {r4}
 	pop {r3}
@@ -11952,8 +11952,8 @@ ov03_data_021D0098: @ 0x021D0098
 ov03_data_021D009C: @ 0x021D009C
 	.word 0x021F4FE4
 
-	thumb_func_start ov03_func_021D00A0
-ov03_func_021D00A0: @ 0x021D00A0
+	thumb_func_start atermset_GetCommandElement
+atermset_GetCommandElement: @ 0x021D00A0
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r1, #0
@@ -11961,7 +11961,7 @@ ov03_func_021D00A0: @ 0x021D00A0
 	adds r4, r3, #0
 	add r1, sp, #4
 	add r2, sp, #8
-	bl ov03_func_021D03C4
+	bl atermset_GetFrameData
 	adds r1, r0, #0
 	cmp r1, #0
 	bne .L_021D00C2
@@ -11987,7 +11987,7 @@ ov03_func_021D00A0: @ 0x021D00A0
 	adds r0, r6, #0
 	ldr r2, [sp, #8]
 	adds r3, r4, #0
-	bl ov03_func_021CF244
+	bl atermset_keywrap_decrypt
 	ldr r0, [sp, #8]
 	subs r0, #8
 	str r0, [sp, #8]
@@ -12004,14 +12004,14 @@ ov03_func_021D00A0: @ 0x021D00A0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021D0100
-ov03_func_021D0100: @ 0x021D0100
+	thumb_func_start atermset_IsSearchCommand
+atermset_IsSearchCommand: @ 0x021D0100
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	str r1, [sp]
 	add r1, sp, #0xc
 	add r2, sp, #0x10
-	bl ov03_func_021D03C4
+	bl atermset_GetFrameData
 	str r0, [sp, #0x1c]
 	movs r7, #0
 	str r7, [sp, #4]
@@ -12041,7 +12041,7 @@ ov03_func_021D0100: @ 0x021D0100
 	adds r1, r6, #0
 	add r2, sp, #0x14
 	add r3, sp, #0x18
-	bl ov03_func_021D0370
+	bl atermset_GetElementData
 	cmp r0, #0
 	beq .L_021D01A8
 	movs r4, #0xff
@@ -12091,7 +12091,7 @@ ov03_func_021D0100: @ 0x021D0100
 	adds r1, r6, #0
 	add r2, sp, #0x14
 	add r3, sp, #0x18
-	bl ov03_func_021D0370
+	bl atermset_GetElementData
 	cmp r0, #0
 	bne .L_021D0150
 .L_021D01A8:
@@ -12129,8 +12129,8 @@ ov03_func_021D0100: @ 0x021D0100
 ov03_data_021D01DC: @ 0x021D01DC
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021D01E0
-ov03_func_021D01E0: @ 0x021D01E0
+	thumb_func_start atermset_SetSingleElement
+atermset_SetSingleElement: @ 0x021D01E0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -12144,7 +12144,7 @@ ov03_func_021D01E0: @ 0x021D01E0
 	strb r0, [r4, #7]
 	adds r0, r4, #0
 	adds r0, #8
-	bl ov03_func_021D020C
+	bl atermset_SetElementData
 	subs r0, r0, r4
 	adds r1, r0, #0
 	subs r1, #8
@@ -12153,8 +12153,8 @@ ov03_func_021D01E0: @ 0x021D01E0
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov03_func_021D020C
-ov03_func_021D020C: @ 0x021D020C
+	thumb_func_start atermset_SetElementData
+atermset_SetElementData: @ 0x021D020C
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -12207,8 +12207,8 @@ ov03_func_021D020C: @ 0x021D020C
 ov03_data_021D0270: @ 0x021D0270
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021D0274
-ov03_func_021D0274: @ 0x021D0274
+	thumb_func_start atermset_SetFrameData
+atermset_SetFrameData: @ 0x021D0274
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -12244,7 +12244,7 @@ ov03_func_021D0274: @ 0x021D0274
 	str r0, [sp]
 	adds r0, r6, #6
 	adds r2, r7, #0
-	bl ov03_func_021CF438
+	bl atermset_keywrap_encrypt
 	adds r7, #8
 	b .L_021D02CA
 .L_021D02C2:
@@ -12311,8 +12311,8 @@ ov03_func_021D0274: @ 0x021D0274
 ov03_data_021D0334: @ 0x021D0334
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021D0338
-ov03_func_021D0338: @ 0x021D0338
+	thumb_func_start atermset_GetFirstElement
+atermset_GetFirstElement: @ 0x021D0338
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -12333,7 +12333,7 @@ ov03_func_021D0338: @ 0x021D0338
 	lsrs r1, r1, #0x10
 	adds r1, r2, r1
 	adds r2, r4, #0
-	bl ov03_func_021D0370
+	bl atermset_GetElementData
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r3}
@@ -12342,8 +12342,8 @@ ov03_func_021D0338: @ 0x021D0338
 ov03_data_021D036C: @ 0x021D036C
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021D0370
-ov03_func_021D0370: @ 0x021D0370
+	thumb_func_start atermset_GetElementData
+atermset_GetElementData: @ 0x021D0370
 	push {r4, r5, r6, r7}
 	adds r5, r0, #0
 	adds r4, r2, #0
@@ -12389,8 +12389,8 @@ ov03_func_021D0370: @ 0x021D0370
 ov03_data_021D03C0: @ 0x021D03C0
 	.word 0x0000FF00
 
-	thumb_func_start ov03_func_021D03C4
-ov03_func_021D03C4: @ 0x021D03C4
+	thumb_func_start atermset_GetFrameData
+atermset_GetFrameData: @ 0x021D03C4
 	push {r4, r5, r6, r7}
 	movs r3, #0
 	ldrh r4, [r0]
@@ -12453,10 +12453,10 @@ ov03_data_021D0430: @ 0x021D0430
 	.word 0x0000FF00
 	.word 0x1C1A1C11
 	.word 0x47184B00
-	.word ov03_func_021D0440
+	.word atermset_SendBroadcast
 
-	thumb_func_start ov03_func_021D0440
-ov03_func_021D0440: @ 0x021D0440
+	thumb_func_start atermset_SendBroadcast
+atermset_SendBroadcast: @ 0x021D0440
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -12480,7 +12480,7 @@ ov03_func_021D0440: @ 0x021D0440
 	add r1, sp, #4
 	add r2, sp, #0xc
 	adds r3, r6, #0
-	bl ov03_func_021D0484
+	bl atermset_SendFrameViaInterface
 	add sp, #0x10
 	pop {r4, r5, r6}
 	pop {r3}
@@ -12490,8 +12490,8 @@ ov03_func_021D0440: @ 0x021D0440
 ov03_data_021D0480: @ 0x021D0480
 	.word 0x000001E6
 
-	thumb_func_start ov03_func_021D0484
-ov03_func_021D0484: @ 0x021D0484
+	thumb_func_start atermset_SendFrameViaInterface
+atermset_SendFrameViaInterface: @ 0x021D0484
 	push {lr}
 	sub sp, #4
 	str r1, [sp]
@@ -12509,8 +12509,8 @@ ov03_func_021D0484: @ 0x021D0484
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021D04A4
-ov03_func_021D04A4: @ 0x021D04A4
+	thumb_func_start atermset_ScanAP
+atermset_ScanAP: @ 0x021D04A4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x9c
 	movs r0, #0
@@ -12527,7 +12527,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	str r0, [sp, #0x10]
 	movs r0, #1
 	ldr r1, [sp, #0x10]
-	bl ov03_func_021CDA90
+	bl atermset_Calloc
 	str r0, [sp, #0x14]
 	cmp r0, #0
 	bne .L_021D04D0
@@ -12535,7 +12535,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 .L_021D04D0:
 	movs r0, #1
 	ldr r1, [sp, #0x10]
-	bl ov03_func_021CDA90
+	bl atermset_Calloc
 	str r0, [sp, #0x18]
 	cmp r0, #0
 	bne .L_021D04E0
@@ -12555,7 +12555,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	str r0, [sp, #0x40]
 	b .L_021D070C
 .L_021D04FA:
-	bl ov03_func_021CDABC
+	bl atermset_GetTickCount
 	ldr r1, ov03_data_021D0768
 	ldr r1, [r1]
 	cmp r0, r1
@@ -12566,7 +12566,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	movs r1, r0
 	movs r2, r0
 	ldr r3, ov03_data_021D076C
-	bl ov03_func_021D0FC8
+	bl atermset_APC_SearchStart
 	cmp r0, #0
 	bne .L_021D051E
 	movs r0, #1
@@ -12587,7 +12587,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 .L_021D0538:
 	movs r0, #0xa
 	blx OS_Sleep
-	bl ov03_func_021CDABC
+	bl atermset_GetTickCount
 	ldr r1, ov03_data_021D0768
 	ldr r1, [r1]
 	cmp r0, r1
@@ -12596,7 +12596,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D05D4
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	beq .L_021D05D0
 .L_021D055A:
@@ -12634,7 +12634,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	.byte 0x00, 0xE0
 .L_021D05C6:
 	ldr r5, [sp, #0x3c]
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	bne .L_021D055A
 .L_021D05D0:
@@ -12644,7 +12644,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	adds r0, r6, #0
 	blx OS_CancelAlarm
 .L_021D05DA:
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	bne .L_021D05DA
 	ldr r0, ov03_data_021D0778
@@ -12751,7 +12751,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0x18]
 	add r2, sp, #0x48
-	bl ov03_func_021D0790
+	bl atermset_CheckAccessPoint
 	cmp r0, #0
 	beq .L_021D06F2
 	ldr r3, [sp, #0x48]
@@ -12783,7 +12783,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	ldrb r0, [r0, #5]
 	strb r0, [r1, #5]
 	add r0, sp, #0x4c
-	bl ov03_func_021CDA04
+	bl atermset_PutMac
 	b .L_021D071C
 .L_021D06F2:
 	ldr r0, [sp, #0x18]
@@ -12793,7 +12793,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	movs r1, #2
 	ldr r0, ov03_data_021D0780
 	str r1, [r0]
-	bl ov03_func_021CD7A4
+	bl atermset_SendNotify
 	ldr r0, [sp, #4]
 	.inst.n 0x1C40 @ adds r0, r0, #1 (imm3 form)
 	str r0, [sp, #4]
@@ -12810,7 +12810,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	ldr r0, [sp, #4]
 	cmp r0, #0x1e
 	bge .L_021D072E
-	bl ov03_func_021CDABC
+	bl atermset_GetTickCount
 	ldr r1, ov03_data_021D0768
 	ldr r1, [r1]
 	cmp r0, r1
@@ -12833,12 +12833,12 @@ ov03_func_021D04A4: @ 0x021D04A4
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
 	beq .L_021D074E
-	bl ov03_func_021CDA7C
+	bl atermset_Free
 .L_021D074E:
 	ldr r0, [sp, #0x18]
 	cmp r0, #0
 	beq .L_021D0758
-	bl ov03_func_021CDA7C
+	bl atermset_Free
 .L_021D0758:
 	adds r0, r4, #0
 	add sp, #0x9c
@@ -12860,7 +12860,7 @@ ov03_data_021D0770: @ 0x021D0770
 	.word 0x000FFB10
 	.global ov03_data_021D0774
 ov03_data_021D0774: @ 0x021D0774
-	.word ov03_func_021D0C48
+	.word atermset_alarmCallback
 	.global ov03_data_021D0778
 ov03_data_021D0778: @ 0x021D0778
 	.word 0x021F4AC0
@@ -12880,8 +12880,8 @@ ov03_data_021D0788: @ 0x021D0788
 ov03_data_021D078C: @ 0x021D078C
 	.word 0x021F4B3C
 
-	thumb_func_start ov03_func_021D0790
-ov03_func_021D0790: @ 0x021D0790
+	thumb_func_start atermset_CheckAccessPoint
+atermset_CheckAccessPoint: @ 0x021D0790
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x74
 	str r0, [sp]
@@ -13122,15 +13122,15 @@ ov03_func_021D0790: @ 0x021D0790
 ov03_data_021D0960: @ 0x021D0960
 	.word 0x021F2940
 
-	thumb_func_start ov03_func_021D0964
-ov03_func_021D0964: @ 0x021D0964
+	thumb_func_start atermset_DisconnectAP
+atermset_DisconnectAP: @ 0x021D0964
 	push {r4, r5, r6, lr}
 	movs r5, #1
 	ldr r0, ov03_data_021D09C4
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021D09AE
-	bl ov03_func_021D0F88
+	bl atermset_APC_Disconnect
 	cmp r0, #0
 	beq .L_021D09A8
 	movs r4, #0
@@ -13138,7 +13138,7 @@ ov03_func_021D0964: @ 0x021D0964
 .L_021D097C:
 	adds r0, r6, #0
 	blx OS_Sleep
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	beq .L_021D09A4
 .L_021D098A:
@@ -13153,7 +13153,7 @@ ov03_func_021D0964: @ 0x021D0964
 .L_021D099A:
 	adds r5, r4, #0
 .L_021D099C:
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	bne .L_021D098A
 .L_021D09A4:
@@ -13182,8 +13182,8 @@ ov03_data_021D09C4: @ 0x021D09C4
 ov03_data_021D09C8: @ 0x021D09C8
 	.word 0x021F4AD4
 
-	thumb_func_start ov03_func_021D09CC
-ov03_func_021D09CC: @ 0x021D09CC
+	thumb_func_start atermset_ConnectAP
+atermset_ConnectAP: @ 0x021D09CC
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	movs r5, #1
@@ -13206,7 +13206,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	adds r0, r7, #0
 	movs r1, #0
 	ldr r2, ov03_data_021D0B00
-	bl ov03_func_021D0E70
+	bl atermset_APC_Connect
 	cmp r0, #0
 	bne .L_021D0A0A
 	movs r0, r5
@@ -13230,7 +13230,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	mvns r0, r0
 	str r0, [sp, #4]
 .L_021D0A28:
-	bl ov03_func_021CDABC
+	bl atermset_GetTickCount
 	ldr r1, ov03_data_021D0B0C
 	ldr r1, [r1]
 	cmp r0, r1
@@ -13249,7 +13249,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 .L_021D0A48:
 	movs r0, #0xa
 	blx OS_Sleep
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	beq .L_021D0ABC
 .L_021D0A56:
@@ -13294,7 +13294,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	adds r0, r7, #0
 	adds r1, r4, #0
 	ldr r2, ov03_data_021D0B00
-	bl ov03_func_021D0E70
+	bl atermset_APC_Connect
 	cmp r0, #0
 	bne .L_021D0AB4
 	adds r0, r6, #0
@@ -13305,7 +13305,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 .L_021D0AB2:
 	adds r5, r4, #0
 .L_021D0AB4:
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	bne .L_021D0A56
 .L_021D0ABC:
@@ -13315,7 +13315,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	add r0, sp, #8
 	blx OS_CancelAlarm
 .L_021D0AC6:
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	bne .L_021D0AC6
 	cmp r6, #0
@@ -13354,7 +13354,7 @@ ov03_data_021D0B04: @ 0x021D0B04
 	.word 0x003FEC42
 	.global ov03_data_021D0B08
 ov03_data_021D0B08: @ 0x021D0B08
-	.word ov03_func_021D0C48
+	.word atermset_alarmCallback
 	.global ov03_data_021D0B0C
 ov03_data_021D0B0C: @ 0x021D0B0C
 	.word 0x021F2938
@@ -13371,11 +13371,11 @@ ov03_data_021D0B18: @ 0x021D0B18
 ov03_data_021D0B1C: @ 0x021D0B1C
 	.word 0x021F4AD4
 
-	thumb_func_start ov03_func_021D0B20
-ov03_func_021D0B20: @ 0x021D0B20
+	thumb_func_start atermset_FreeAtermApcNetwork
+atermset_FreeAtermApcNetwork: @ 0x021D0B20
 	push {r4, r5, r6, lr}
 	movs r5, #1
-	bl ov03_func_021D0F20
+	bl atermset_APC_End
 	cmp r0, #0
 	beq .L_021D0B5C
 	movs r4, #0
@@ -13383,7 +13383,7 @@ ov03_func_021D0B20: @ 0x021D0B20
 .L_021D0B30:
 	adds r0, r6, #0
 	blx OS_Sleep
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	beq .L_021D0B58
 .L_021D0B3E:
@@ -13398,7 +13398,7 @@ ov03_func_021D0B20: @ 0x021D0B20
 .L_021D0B4E:
 	adds r5, r4, #0
 .L_021D0B50:
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	bne .L_021D0B3E
 .L_021D0B58:
@@ -13427,15 +13427,15 @@ ov03_data_021D0B78: @ 0x021D0B78
 ov03_data_021D0B7C: @ 0x021D0B7C
 	.word 0x021F4ABC
 
-	thumb_func_start ov03_func_021D0B80
-ov03_func_021D0B80: @ 0x021D0B80
+	thumb_func_start atermset_InitAtermApcNetwork
+atermset_InitAtermApcNetwork: @ 0x021D0B80
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
 	movs r5, #1
 	ldr r0, ov03_data_021D0C28
 	str r6, [r0]
-	bl ov03_func_021D0CD0
+	bl atermset_AtermApc_InitEventBuf
 	movs r0, #0xd0
 	adds r7, r6, #0
 	muls r7, r0, r7
@@ -13471,7 +13471,7 @@ ov03_func_021D0B80: @ 0x021D0B80
 	ldr r0, ov03_data_021D0C40
 	str r6, [r0]
 	ldr r0, ov03_data_021D0C44
-	bl ov03_func_021D0D78
+	bl atermset_APC_Init
 	cmp r0, #0
 	bne .L_021D0BE8
 	movs r0, r5
@@ -13483,7 +13483,7 @@ ov03_func_021D0B80: @ 0x021D0B80
 .L_021D0BE8:
 	movs r0, #0xa
 	blx OS_Sleep
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	beq .L_021D0C1A
 	movs r7, #0
@@ -13503,7 +13503,7 @@ ov03_func_021D0B80: @ 0x021D0B80
 	adds r5, r7, #0
 	adds r4, r6, #0
 .L_021D0C12:
-	bl ov03_func_021D0C90
+	bl atermset_AtermApc_GetEvent
 	cmp r0, #0
 	bne .L_021D0BFC
 .L_021D0C1A:
@@ -13537,20 +13537,20 @@ ov03_data_021D0C40: @ 0x021D0C40
 	.word 0x021F4B0C
 	.global ov03_data_021D0C44
 ov03_data_021D0C44: @ 0x021D0C44
-	.word ov03_func_021D0C54
+	.word atermset_AtermApc_callback
 
-	thumb_func_start ov03_func_021D0C48
-ov03_func_021D0C48: @ 0x021D0C48
+	thumb_func_start atermset_alarmCallback
+atermset_alarmCallback: @ 0x021D0C48
 	movs r1, #0
 	ldr r3, ov03_data_021D0C50
 	bx r3
 	.byte 0xC0, 0x46
 	.global ov03_data_021D0C50
 ov03_data_021D0C50: @ 0x021D0C50
-	.word ov03_func_021D0C54
+	.word atermset_AtermApc_callback
 
-	thumb_func_start ov03_func_021D0C54
-ov03_func_021D0C54: @ 0x021D0C54
+	thumb_func_start atermset_AtermApc_callback
+atermset_AtermApc_callback: @ 0x021D0C54
 	push {r4}
 	sub sp, #4
 	ldr r1, ov03_data_021D0C84
@@ -13586,8 +13586,8 @@ ov03_data_021D0C88: @ 0x021D0C88
 ov03_data_021D0C8C: @ 0x021D0C8C
 	.word 0x021F4B4C
 
-	thumb_func_start ov03_func_021D0C90
-ov03_func_021D0C90: @ 0x021D0C90
+	thumb_func_start atermset_AtermApc_GetEvent
+atermset_AtermApc_GetEvent: @ 0x021D0C90
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r3, ov03_data_021D0CC4
@@ -13624,8 +13624,8 @@ ov03_data_021D0CC8: @ 0x021D0CC8
 ov03_data_021D0CCC: @ 0x021D0CCC
 	.word 0x021F4B4C
 
-	thumb_func_start ov03_func_021D0CD0
-ov03_func_021D0CD0: @ 0x021D0CD0
+	thumb_func_start atermset_AtermApc_InitEventBuf
+atermset_AtermApc_InitEventBuf: @ 0x021D0CD0
 	push {lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -13655,8 +13655,8 @@ ov03_data_021D0CFC: @ 0x021D0CFC
 ov03_data_021D0D00: @ 0x021D0D00
 	.word 0x021F4B4C
 
-	thumb_func_start ov03_func_021D0D04
-ov03_func_021D0D04: @ 0x021D0D04
+	thumb_func_start atermset_soFree
+atermset_soFree: @ 0x021D0D04
 	push {r4, lr}
 	adds r4, r1, #0
 	cmp r4, #0
@@ -13683,8 +13683,8 @@ ov03_data_021D0D2C: @ 0x021D0D2C
 ov03_data_021D0D30: @ 0x021D0D30
 	.word 0x021F4ABC
 
-	thumb_func_start ov03_func_021D0D34
-ov03_func_021D0D34: @ 0x021D0D34
+	thumb_func_start atermset_soAlloc
+atermset_soAlloc: @ 0x021D0D34
 	push {r4, lr}
 	adds r4, r1, #0
 	cmp r4, #0
@@ -13718,8 +13718,8 @@ ov03_data_021D0D68: @ 0x021D0D68
 	.word 0x46C04770
 	.word 0x021F4ADC
 
-	thumb_func_start ov03_func_021D0D78
-ov03_func_021D0D78: @ 0x021D0D78
+	thumb_func_start atermset_APC_Init
+atermset_APC_Init: @ 0x021D0D78
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -13849,10 +13849,10 @@ ov03_data_021D0E68: @ 0x021D0E68
 	.word 0x00002300
 	.global ov03_data_021D0E6C
 ov03_data_021D0E6C: @ 0x021D0E6C
-	.word ov03_func_021D11A4
+	.word atermset_APCi_Notify
 
-	thumb_func_start ov03_func_021D0E70
-ov03_func_021D0E70: @ 0x021D0E70
+	thumb_func_start atermset_APC_Connect
+atermset_APC_Connect: @ 0x021D0E70
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -13882,7 +13882,7 @@ ov03_func_021D0E70: @ 0x021D0E70
 	ldr r1, [r1]
 	movs r2, #0xc0
 	blx MIi_CpuCopy32
-	bl ov03_func_021D1120
+	bl atermset_APCi_MoveIdleState
 	cmp r0, #1
 	bne .L_021D0ECC
 	movs r1, #8
@@ -13941,8 +13941,8 @@ ov03_data_021D0F18: @ 0x021D0F18
 ov03_data_021D0F1C: @ 0x021D0F1C
 	.word 0x021F4ADC
 
-	thumb_func_start ov03_func_021D0F20
-ov03_func_021D0F20: @ 0x021D0F20
+	thumb_func_start atermset_APC_End
+atermset_APC_End: @ 0x021D0F20
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -13970,7 +13970,7 @@ ov03_func_021D0F20: @ 0x021D0F20
 	pop {r3}
 	bx r3
 .L_021D0F5A:
-	bl ov03_func_021D1120
+	bl atermset_APCi_MoveIdleState
 	cmp r0, #1
 	bne .L_021D0F76
 	movs r1, #2
@@ -13993,8 +13993,8 @@ ov03_func_021D0F20: @ 0x021D0F20
 ov03_data_021D0F84: @ 0x021D0F84
 	.word 0x021F4ADC
 
-	thumb_func_start ov03_func_021D0F88
-ov03_func_021D0F88: @ 0x021D0F88
+	thumb_func_start atermset_APC_Disconnect
+atermset_APC_Disconnect: @ 0x021D0F88
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -14026,8 +14026,8 @@ ov03_func_021D0F88: @ 0x021D0F88
 ov03_data_021D0FC4: @ 0x021D0FC4
 	.word 0x021F4ADC
 
-	thumb_func_start ov03_func_021D0FC8
-ov03_func_021D0FC8: @ 0x021D0FC8
+	thumb_func_start atermset_APC_SearchStart
+atermset_APC_SearchStart: @ 0x021D0FC8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -14127,7 +14127,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 	pop {r3}
 	bx r3
 .L_021D1086:
-	bl ov03_func_021D1120
+	bl atermset_APCi_MoveIdleState
 	cmp r0, #1
 	bne .L_021D10A4
 	movs r1, #6
@@ -14173,8 +14173,8 @@ ov03_data_021D10CC: @ 0x021D10CC
 ov03_data_021D10D0: @ 0x021D10D0
 	.word 0x021F4ADC
 
-	thumb_func_start ov03_func_021D10D4
-ov03_func_021D10D4: @ 0x021D10D4
+	thumb_func_start atermset_APC_GetAPList
+atermset_APC_GetAPList: @ 0x021D10D4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -14211,8 +14211,8 @@ ov03_func_021D10D4: @ 0x021D10D4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_021D1120
-ov03_func_021D1120: @ 0x021D1120
+	thumb_func_start atermset_APCi_MoveIdleState
+atermset_APCi_MoveIdleState: @ 0x021D1120
 	push {lr}
 	sub sp, #4
 	ldr r0, ov03_data_021D1198
@@ -14257,10 +14257,10 @@ ov03_func_021D1120: @ 0x021D1120
 ov03_data_021D1198: @ 0x021D1198
 	.word 0x021F4ADC
 	.word 0x021F4AB8
-	.word ov03_func_021D11A4
+	.word atermset_APCi_Notify
 
-	thumb_func_start ov03_func_021D11A4
-ov03_func_021D11A4: @ 0x021D11A4
+	thumb_func_start atermset_APCi_Notify
+atermset_APCi_Notify: @ 0x021D11A4
 	push {lr}
 	sub sp, #4
 	cmp r0, #0
@@ -14532,8 +14532,8 @@ ov03_func_021D11A4: @ 0x021D11A4
 ov03_data_021D1588: @ 0x021D1588
 	.word 0x021F4B30
 
-	arm_func_start ov03_func_021D158C
-ov03_func_021D158C: @ 0x021D158C
+	arm_func_start anime_taskAnime
+anime_taskAnime: @ 0x021D158C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D166C
@@ -14554,7 +14554,7 @@ ov03_func_021D158C: @ 0x021D158C
 	ldr r2, [r2]
 	mov r0, #0
 	ldr r2, [r2, #4]
-	bl ov03_func_021ECF44
+	bl DWCi_CEINlSet
 	ldr r3, ov03_data_021D166C
 	ldr lr, ov03_data_021D1670
 	ldr r0, [r3]
@@ -14606,41 +14606,41 @@ ov03_data_021D1678: @ 0x021D1678
 ov03_data_021D167C: @ 0x021D167C
 	.word 0x000001FF
 
-	arm_func_start ov03_func_021D1680
-ov03_func_021D1680: @ 0x021D1680
+	arm_func_start DWCi_ANIMElEnd
+DWCi_ANIMElEnd: @ 0x021D1680
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, ov03_data_021D16BC
 	mov r0, #1
 	ldr r1, [r1]
 	ldr r1, [r1]
-	bl ov03_func_021EF20C
+	bl DWCi_TSKlDeleteEx
 	ldr r0, ov03_data_021D16BC
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl ov03_func_021EEAA0
+	bl DWCi_OBJlDelete
 	ldr r0, ov03_data_021D16BC
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D16BC
 ov03_data_021D16BC: @ 0x021D16BC
 	.word 0x021F5FE4
 
-	arm_func_start ov03_func_021D16C0
-ov03_func_021D16C0: @ 0x021D16C0
+	arm_func_start DWCi_ANIMElInitEx
+DWCi_ANIMElInitEx: @ 0x021D16C0
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r4, r0
 	mov r0, #0xc
 	mov r1, #4
-	bl ov03_func_021EE10C
+	bl DWCi_HEAPlAllocEx
 	ldr r2, ov03_data_021D17A0
 	mov r1, #0x47
 	str r0, [r2]
 	strb r4, [r0, #8]
 	mov r0, #0
-	bl ov03_func_021ECF18
+	bl DWCi_CEINlSetExObj
 	ldr r7, ov03_data_021D17A0
 	ldr r8, ov03_data_021D17A4
 	ldr r1, [r7]
@@ -14679,7 +14679,7 @@ ov03_func_021D16C0: @ 0x021D16C0
 	orr r4, r5, r4
 	orr r4, r4, r7, lsl #16
 	str r4, [ip]
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	ldr r1, ov03_data_021D17A0
 	ldr r1, [r1]
 	str r0, [r1]
@@ -14702,10 +14702,10 @@ ov03_data_021D17B0: @ 0x021D17B0
 	.word 0xFE00FF00
 	.global ov03_data_021D17B4
 ov03_data_021D17B4: @ 0x021D17B4
-	.word ov03_func_021D158C
+	.word anime_taskAnime
 
-	arm_func_start ov03_func_021D17B8
-ov03_func_021D17B8: @ 0x021D17B8
+	arm_func_start button_taskRelease
+button_taskRelease: @ 0x021D17B8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr r4, ov03_data_021D18B4
@@ -14737,23 +14737,23 @@ ov03_func_021D17B8: @ 0x021D17B8
 	mov r1, r7
 	add r2, r2, r3, lsl #1
 	ldrb r8, [sb, r2]
-	bl ov03_func_021ECBA0
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r1, r8
 	mov r0, fp
-	bl ov03_func_021ECF44
+	bl DWCi_CEINlSet
 	ldr r0, [r4]
 	mov r1, r6
 	ldr r0, [r0, sb, lsl #2]
 	mov r2, r5
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	add sb, sb, #1
 	cmp sb, sl
 	blt .L_021D1814
 .L_021D1864:
 	ldr r0, ov03_data_021D18C0
 	ldrh r0, [r0, #2]
-	bl ov03_func_021D1C04
+	bl button_disp
 	ldr r1, ov03_data_021D18B4
 	mov r0, #0
 	ldr r2, [r1]
@@ -14768,7 +14768,7 @@ ov03_func_021D17B8: @ 0x021D17B8
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r1, [sp]
 	str r0, [r2, #0x10]
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov03_data_021D18B4
@@ -14784,20 +14784,20 @@ ov03_data_021D18BC: @ 0x021D18BC
 ov03_data_021D18C0: @ 0x021D18C0
 	.word 0x021F1D60
 
-	arm_func_start ov03_func_021D18C4
-ov03_func_021D18C4: @ 0x021D18C4
+	arm_func_start button_taskEnd1
+button_taskEnd1: @ 0x021D18C4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r1, r0
 	mov r0, #0
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 	ldr r0, ov03_data_021D193C
 	ldr r0, [r0]
 	ldr r1, [r0, #0x10]
 	cmp r1, #0
 	beq .L_021D18F4
 	mov r0, #0
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 .L_021D18F4:
 	ldr r4, ov03_data_021D193C
 	mov r5, #0
@@ -14806,7 +14806,7 @@ ov03_func_021D18C4: @ 0x021D18C4
 	ldr r0, [r0, r5, lsl #2]
 	cmp r0, #0
 	beq .L_021D1910
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 .L_021D1910:
 	add r5, r5, #1
 	cmp r5, #2
@@ -14814,17 +14814,17 @@ ov03_func_021D18C4: @ 0x021D18C4
 	ldr r0, ov03_data_021D193C
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 	ldr r0, ov03_data_021D193C
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021D193C
 ov03_data_021D193C: @ 0x021D193C
 	.word 0x021F5FE8
 
-	arm_func_start ov03_func_021D1940
-ov03_func_021D1940: @ 0x021D1940
+	arm_func_start button_taskEnd
+button_taskEnd: @ 0x021D1940
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D199C
@@ -14834,18 +14834,18 @@ ov03_func_021D1940: @ 0x021D1940
 	ldr r0, [r0, #8]
 	add r3, sp, #4
 	mov r1, #0
-	bl ov03_func_021EC8A0
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	add r0, r0, #4
 	str r0, [sp, #4]
-	bl ov03_func_021D1C04
+	bl button_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D19A0
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D199C
@@ -14853,10 +14853,10 @@ ov03_data_021D199C: @ 0x021D199C
 	.word 0x021F5FE8
 	.global ov03_data_021D19A0
 ov03_data_021D19A0: @ 0x021D19A0
-	.word ov03_func_021D18C4
+	.word button_taskEnd1
 
-	arm_func_start ov03_func_021D19A4
-ov03_func_021D19A4: @ 0x021D19A4
+	arm_func_start button_taskMain
+button_taskMain: @ 0x021D19A4
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	ldr r8, ov03_data_021D1B14
@@ -14887,9 +14887,9 @@ ov03_func_021D19A4: @ 0x021D19A4
 	add r0, r4, r0, lsl #1
 	ldrb r0, [r6, r0]
 	add r0, r5, r0, lsl #2
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, sb
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D1AF0
 	ldr r0, ov03_data_021D1B14
@@ -14904,11 +14904,11 @@ ov03_func_021D19A4: @ 0x021D19A4
 	ldrb r2, [r6, r1]
 	mov r1, #0
 	add r4, r2, #1
-	bl ov03_func_021ECBA0
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r1, r4
 	mov r0, #0
-	bl ov03_func_021ECF44
+	bl DWCi_CEINlSet
 	ldr r0, ov03_data_021D1B14
 	ldr r1, ov03_data_021D1B20
 	ldr r0, [r0]
@@ -14922,18 +14922,18 @@ ov03_func_021D19A4: @ 0x021D19A4
 	lsl r4, r4, #2
 	ldrh r2, [r2, r4]
 	ldrh r3, [r3, r4]
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov03_data_021D1B14
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #1
 	ldr r0, [r0, r6, lsl #2]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	mov r0, #0
 	ldr r1, ov03_data_021D1B30
 	mov r2, r0
 	mov r3, #0x6e
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	ldr r1, ov03_data_021D1B14
 	add sp, sp, #8
 	ldr r2, [r1]
@@ -14975,10 +14975,10 @@ ov03_data_021D1B2C: @ 0x021D1B2C
 	.word 0x021F1D72
 	.global ov03_data_021D1B30
 ov03_data_021D1B30: @ 0x021D1B30
-	.word ov03_func_021D17B8
+	.word button_taskRelease
 
-	arm_func_start ov03_func_021D1B34
-ov03_func_021D1B34: @ 0x021D1B34
+	arm_func_start button_taskStart1
+button_taskStart1: @ 0x021D1B34
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, ov03_data_021D1B88
@@ -14997,7 +14997,7 @@ ov03_func_021D1B34: @ 0x021D1B34
 	ldr r1, ov03_data_021D1B8C
 	mov r2, #0
 	strh r2, [r3, #0x14]
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D1B88
@@ -15005,10 +15005,10 @@ ov03_data_021D1B88: @ 0x021D1B88
 	.word 0x021F5FE8
 	.global ov03_data_021D1B8C
 ov03_data_021D1B8C: @ 0x021D1B8C
-	.word ov03_func_021D19A4
+	.word button_taskMain
 
-	arm_func_start ov03_func_021D1B90
-ov03_func_021D1B90: @ 0x021D1B90
+	arm_func_start button_taskStart
+button_taskStart: @ 0x021D1B90
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D1BF8
@@ -15018,21 +15018,21 @@ ov03_func_021D1B90: @ 0x021D1B90
 	ldr r0, [r0, #8]
 	add r3, sp, #4
 	mov r1, #0
-	bl ov03_func_021EC8A0
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	sub r0, r0, #4
 	str r0, [sp, #4]
-	bl ov03_func_021D1C04
+	bl button_disp
 	ldr r0, ov03_data_021D1BFC
 	ldr r1, [sp, #4]
 	ldrh r0, [r0, #2]
 	cmp r1, r0
 	addgt sp, sp, #8
 	popgt {r4, pc}
-	bl ov03_func_021D1C04
+	bl button_disp
 	ldr r1, ov03_data_021D1C00
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D1BF8
@@ -15043,10 +15043,10 @@ ov03_data_021D1BFC: @ 0x021D1BFC
 	.word 0x021F1D60
 	.global ov03_data_021D1C00
 ov03_data_021D1C00: @ 0x021D1C00
-	.word ov03_func_021D1B34
+	.word button_taskStart1
 
-	arm_func_start ov03_func_021D1C04
-ov03_func_021D1C04: @ 0x021D1C04
+	arm_func_start button_disp
+button_disp: @ 0x021D1C04
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r2, ov03_data_021D1C9C
 	ldr r3, ov03_data_021D1CA0
@@ -15063,7 +15063,7 @@ ov03_func_021D1C04: @ 0x021D1C04
 	ldr r0, [r6, #8]
 	mvn r1, #0
 	sub r7, r5, r4
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	mov r6, #0
 	cmp r8, #0
 	pople {r4, r5, r6, r7, r8, sb, sl, pc}
@@ -15081,7 +15081,7 @@ ov03_func_021D1C04: @ 0x021D1C04
 	ldrb r2, [r6, r2]
 	lsl r2, r2, #2
 	ldrh r2, [sl, r2]
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	add r6, r6, #1
 	cmp r6, r8
 	blt .L_021D1C64
@@ -15102,8 +15102,8 @@ ov03_data_021D1CA8: @ 0x021D1CA8
 ov03_data_021D1CAC: @ 0x021D1CAC
 	.word 0x021F1D88
 
-	arm_func_start ov03_func_021D1CB0
-ov03_func_021D1CB0: @ 0x021D1CB0
+	arm_func_start DWCi_BTNlDisable
+DWCi_BTNlDisable: @ 0x021D1CB0
 	ldr r0, ov03_data_021D1CC4
 	mov r1, #1
 	ldr r0, [r0]
@@ -15113,8 +15113,8 @@ ov03_func_021D1CB0: @ 0x021D1CB0
 ov03_data_021D1CC4: @ 0x021D1CC4
 	.word 0x021F5FE8
 
-	arm_func_start ov03_func_021D1CC8
-ov03_func_021D1CC8: @ 0x021D1CC8
+	arm_func_start DWCi_BTNlEnable
+DWCi_BTNlEnable: @ 0x021D1CC8
 	ldr r0, ov03_data_021D1CDC
 	mov r1, #0
 	ldr r0, [r0]
@@ -15124,8 +15124,8 @@ ov03_func_021D1CC8: @ 0x021D1CC8
 ov03_data_021D1CDC: @ 0x021D1CDC
 	.word 0x021F5FE8
 
-	arm_func_start ov03_func_021D1CE0
-ov03_func_021D1CE0: @ 0x021D1CE0
+	arm_func_start DWCi_BTNlIsEnd
+DWCi_BTNlIsEnd: @ 0x021D1CE0
 	ldr r0, ov03_data_021D1D08
 	ldr r0, [r0]
 	cmp r0, #0
@@ -15140,8 +15140,8 @@ ov03_func_021D1CE0: @ 0x021D1CE0
 ov03_data_021D1D08: @ 0x021D1D08
 	.word 0x021F5FE8
 
-	arm_func_start ov03_func_021D1D0C
-ov03_func_021D1D0C: @ 0x021D1D0C
+	arm_func_start DWCi_BTNlSetForce
+DWCi_BTNlSetForce: @ 0x021D1D0C
 	ldr r1, ov03_data_021D1D1C
 	ldr r1, [r1]
 	strb r0, [r1, #0x16]
@@ -15150,8 +15150,8 @@ ov03_func_021D1D0C: @ 0x021D1D0C
 ov03_data_021D1D1C: @ 0x021D1D1C
 	.word 0x021F5FE8
 
-	arm_func_start ov03_func_021D1D20
-ov03_func_021D1D20: @ 0x021D1D20
+	arm_func_start DWCi_BTNlSet
+DWCi_BTNlSet: @ 0x021D1D20
 	ldr r2, ov03_data_021D1D3C
 	mvn r1, #0
 	ldr r3, [r2]
@@ -15163,8 +15163,8 @@ ov03_func_021D1D20: @ 0x021D1D20
 ov03_data_021D1D3C: @ 0x021D1D3C
 	.word 0x021F5FE8
 
-	arm_func_start ov03_func_021D1D40
-ov03_func_021D1D40: @ 0x021D1D40
+	arm_func_start DWCi_BTNlGet
+DWCi_BTNlGet: @ 0x021D1D40
 	ldr r0, ov03_data_021D1D50
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x16]
@@ -15173,8 +15173,8 @@ ov03_func_021D1D40: @ 0x021D1D40
 ov03_data_021D1D50: @ 0x021D1D50
 	.word 0x021F5FE8
 
-	arm_func_start ov03_func_021D1D54
-ov03_func_021D1D54: @ 0x021D1D54
+	arm_func_start DWCi_BTNlEnd
+DWCi_BTNlEnd: @ 0x021D1D54
 	ldr r0, ov03_data_021D1D78
 	mov r3, #1
 	ldr r2, [r0]
@@ -15189,20 +15189,20 @@ ov03_data_021D1D78: @ 0x021D1D78
 	.word 0x021F5FE8
 	.global ov03_data_021D1D7C
 ov03_data_021D1D7C: @ 0x021D1D7C
-	.word ov03_func_021EF238
+	.word DWCi_TSKlChangeFunc
 	.global ov03_data_021D1D80
 ov03_data_021D1D80: @ 0x021D1D80
-	.word ov03_func_021D1940
+	.word button_taskEnd
 
-	arm_func_start ov03_func_021D1D84
-ov03_func_021D1D84: @ 0x021D1D84
+	arm_func_start DWCi_BTNlInit
+DWCi_BTNlInit: @ 0x021D1D84
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r2, ov03_data_021D1E70
 	mov r4, r0
 	mov r0, #0x1c
 	mov r1, #4
 	ldrb r8, [r2, r4]
-	bl ov03_func_021EE10C
+	bl DWCi_HEAPlAllocEx
 	ldr sb, ov03_data_021D1E74
 	mvn r1, #1
 	str r0, [sb]
@@ -15221,14 +15221,14 @@ ov03_func_021D1D84: @ 0x021D1D84
 	ldrb r1, [r6]
 	mov r0, r5
 	mov r2, r4
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r2, [sb]
 	mov r1, sl
 	str r0, [r2, r7, lsl #2]
 	ldr r0, [sb]
 	mov r2, r4
 	ldr r0, [r0, r7, lsl #2]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	add r7, r7, #1
 	cmp r7, r8
 	add r6, r6, #1
@@ -15237,7 +15237,7 @@ ov03_func_021D1D84: @ 0x021D1D84
 	mov r1, #1
 	mov r2, r1
 	mov r0, #0
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r3, ov03_data_021D1E74
 	mvn r1, #0
 	ldr r4, [r3]
@@ -15245,14 +15245,14 @@ ov03_func_021D1D84: @ 0x021D1D84
 	str r0, [r4, #8]
 	ldr r0, [r3]
 	ldr r0, [r0, #8]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	mov r0, #0xc0
-	bl ov03_func_021D1C04
+	bl button_disp
 	mov r0, #0
 	ldr r1, ov03_data_021D1E7C
 	mov r2, r0
 	mov r3, #0x78
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	ldr r1, ov03_data_021D1E74
 	ldr r1, [r1]
 	str r0, [r1, #0xc]
@@ -15268,10 +15268,10 @@ ov03_data_021D1E78: @ 0x021D1E78
 	.word 0x021F1D78
 	.global ov03_data_021D1E7C
 ov03_data_021D1E7C: @ 0x021D1E7C
-	.word ov03_func_021D1B90
+	.word button_taskStart
 
-	arm_func_start ov03_func_021D1E80
-ov03_func_021D1E80: @ 0x021D1E80
+	arm_func_start DWCi_COMMENTlDelete
+DWCi_COMMENTlDelete: @ 0x021D1E80
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D1EC0
@@ -15281,7 +15281,7 @@ ov03_func_021D1E80: @ 0x021D1E80
 	moveq r0, #0
 	ldmeq sp!, {pc}
 	mov r0, #1
-	bl ov03_func_021ED714
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov03_data_021D1EC0
 	mov r1, #0
 	strb r1, [r0]
@@ -15292,8 +15292,8 @@ ov03_func_021D1E80: @ 0x021D1E80
 ov03_data_021D1EC0: @ 0x021D1EC0
 	.word 0x021F5FEC
 
-	arm_func_start ov03_func_021D1EC4
-ov03_func_021D1EC4: @ 0x021D1EC4
+	arm_func_start DWCi_COMMENTlDispEx
+DWCi_COMMENTlDispEx: @ 0x021D1EC4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	ldr r3, ov03_data_021D1F84
@@ -15307,22 +15307,22 @@ ov03_func_021D1EC4: @ 0x021D1EC4
 	popne {r4, r5, r6, r7, pc}
 	ldr r0, ov03_data_021D1F88
 	ldr r1, ov03_data_021D1F8C
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r3, ov03_data_021D1F90
 	ldr r2, ov03_data_021D1F94
 	mov r0, #1
 	mov r1, #0
 	str r3, [r2]
-	bl ov03_func_021ED8A8
+	bl DWCi_FNTlFormBgEx
 	ldr r1, ov03_data_021D1F98
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl ov03_func_021D65C0
+	bl DWCi_MSGlGetEx
 	mov r5, r0
-	bl ov03_func_021D1FB4
+	bl DWCi_CMNlFontFlag
 	ldr r3, ov03_data_021D1F9C
 	mov r1, #2
 	ldrh r2, [r3, #6]
@@ -15334,9 +15334,9 @@ ov03_func_021D1EC4: @ 0x021D1EC4
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov03_func_021ED5A8
+	bl DWCi_FNTlDrawRect
 	mov r0, r4
-	bl ov03_func_021ED4C8
+	bl DWCi_FNTlRenewBg
 	mov r0, #1
 	ldr r1, ov03_data_021D1F84
 	strb r0, [r1]
@@ -15364,8 +15364,8 @@ ov03_data_021D1F98: @ 0x021D1F98
 ov03_data_021D1F9C: @ 0x021D1F9C
 	.word 0x021F1D98
 
-	arm_func_start ov03_func_021D1FA0
-ov03_func_021D1FA0: @ 0x021D1FA0
+	arm_func_start DWCi_COMMENTlInit
+DWCi_COMMENTlInit: @ 0x021D1FA0
 	ldr r0, ov03_data_021D1FB0
 	mov r1, #0
 	strb r1, [r0]
@@ -15374,11 +15374,11 @@ ov03_func_021D1FA0: @ 0x021D1FA0
 ov03_data_021D1FB0: @ 0x021D1FB0
 	.word 0x021F5FEC
 
-	arm_func_start ov03_func_021D1FB4
-ov03_func_021D1FB4: @ 0x021D1FB4
+	arm_func_start DWCi_CMNlFontFlag
+DWCi_CMNlFontFlag: @ 0x021D1FB4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D5FA8
+	bl DWCi_Language
 	ldr r1, ov03_data_021D1FD0
 	ldr r0, [r1, r0, lsl #2]
 	add sp, sp, #4
@@ -15387,22 +15387,22 @@ ov03_func_021D1FB4: @ 0x021D1FB4
 ov03_data_021D1FD0: @ 0x021D1FD0
 	.word 0x021F1DB8
 
-	arm_func_start ov03_func_021D1FD4
-ov03_func_021D1FD4: @ 0x021D1FD4
+	arm_func_start DWCi_CMNlMsgNameDraw
+DWCi_CMNlMsgNameDraw: @ 0x021D1FD4
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r5, r0
 	mov r0, #0
 	mov r6, r1
 	mov r1, r0
-	bl ov03_func_021ED8A8
+	bl DWCi_FNTlFormBgEx
 	ldr r1, ov03_data_021D2088
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r6
-	bl ov03_func_021D65FC
+	bl DWCi_MSGlGet
 	mov r6, r0
-	bl ov03_func_021D1FB4
+	bl DWCi_CMNlFontFlag
 	ldr r3, ov03_data_021D208C
 	mov r1, #2
 	ldrh r2, [r3, #6]
@@ -15414,10 +15414,10 @@ ov03_func_021D1FD4: @ 0x021D1FD4
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
 	mov r0, r4
-	bl ov03_func_021ED5A8
-	bl ov03_func_021D5FA8
+	bl DWCi_FNTlDrawRect
+	bl DWCi_Language
 	mov r6, r0
-	bl ov03_func_021D5FA8
+	bl DWCi_Language
 	ldr r1, ov03_data_021D2090
 	lsl r3, r0, #2
 	str r1, [sp]
@@ -15429,9 +15429,9 @@ ov03_func_021D1FD4: @ 0x021D1FD4
 	ldrh r1, [r1, ip]
 	mov r0, r4
 	mov r3, #2
-	bl ov03_func_021ED6EC
+	bl DWCi_FNTlDraw
 	mov r0, r4
-	bl ov03_func_021ED4C8
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x10
 	pop {r4, r5, r6, pc}
 	.global ov03_data_021D2088
@@ -15450,21 +15450,21 @@ ov03_data_021D2094: @ 0x021D2094
 ov03_data_021D2098: @ 0x021D2098
 	.word 0x021F1DD6
 
-	arm_func_start ov03_func_021D209C
-ov03_func_021D209C: @ 0x021D209C
+	arm_func_start DWCi_CMNlMsgDraw
+DWCi_CMNlMsgDraw: @ 0x021D209C
 	push {r4, r5, lr}
 	sub sp, sp, #0x14
 	mov r4, r0
 	mov r0, #0
 	mov r1, r0
-	bl ov03_func_021ED8A8
+	bl DWCi_FNTlFormBgEx
 	ldr r1, ov03_data_021D2110
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, r4
-	bl ov03_func_021D65FC
+	bl DWCi_MSGlGet
 	mov r4, r0
-	bl ov03_func_021D1FB4
+	bl DWCi_CMNlFontFlag
 	ldr r3, ov03_data_021D2114
 	mov r1, #2
 	ldrh r2, [r3, #6]
@@ -15476,9 +15476,9 @@ ov03_func_021D209C: @ 0x021D209C
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov03_func_021ED5A8
+	bl DWCi_FNTlDrawRect
 	mov r0, r5
-	bl ov03_func_021ED4C8
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x14
 	pop {r4, r5, pc}
 	.global ov03_data_021D2110
@@ -15488,36 +15488,36 @@ ov03_data_021D2110: @ 0x021D2110
 ov03_data_021D2114: @ 0x021D2114
 	.word 0x021F1DA8
 
-	arm_func_start ov03_func_021D2118
-ov03_func_021D2118: @ 0x021D2118
+	arm_func_start DWCi_CMNlButton
+DWCi_CMNlButton: @ 0x021D2118
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
 	add r1, sp, #0
 	mov r0, #0
-	bl ov03_func_021D5FF4
+	bl DWCi_GetParam_
 	ldr r0, [sp]
 	cmp r0, #1
 	addne sp, sp, #8
 	popne {r4, pc}
 	mov r0, r4
-	bl ov03_func_021D1D84
+	bl DWCi_BTNlInit
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start ov03_func_021D2150
-ov03_func_021D2150: @ 0x021D2150
+	arm_func_start DWCi_CMNlStep
+DWCi_CMNlStep: @ 0x021D2150
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
 	add r0, sp, #0
 	mov r1, #0
-	bl ov03_func_021D5FF4
+	bl DWCi_GetParam_
 	ldr r0, [sp]
 	cmp r0, #1
 	bne .L_021D2184
 	mov r0, r4
-	bl ov03_func_021E7E50
+	bl DWCi_STEPlBegin
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D2184:
@@ -15525,6 +15525,6 @@ ov03_func_021D2150: @ 0x021D2150
 	addne sp, sp, #8
 	popne {r4, pc}
 	mov r0, r4
-	bl ov03_func_021E78B0
+	bl DWCi_STEPlChange
 	add sp, sp, #8
 	pop {r4, pc}

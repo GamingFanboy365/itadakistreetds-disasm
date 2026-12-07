@@ -175,7 +175,7 @@ ov00_data_02223468: @ 0x02223468
 	.word 0x0222A020
 	.global ov00_data_0222346C
 ov00_data_0222346C: @ 0x0222346C
-	.word ov00_func_021E935C
+	.word SuspendSave_StaticDestruct
 	.global ov00_data_02223470
 ov00_data_02223470: @ 0x02223470
 	.word 0x0222A014
@@ -212,7 +212,7 @@ ov00_data_022234C0: @ 0x022234C0
 	.word 0x0222A1AC
 	.global ov00_data_022234C4
 ov00_data_022234C4: @ 0x022234C4
-	.word ov00_func_021EAE14
+	.word TradeSell_StaticDestruct
 	.global ov00_data_022234C8
 ov00_data_022234C8: @ 0x022234C8
 	.word 0x0222A1A0
@@ -269,7 +269,7 @@ ov00_data_02223554: @ 0x02223554
 	.word 0x020BEDEC
 	.global ov00_data_02223558
 ov00_data_02223558: @ 0x02223558
-	.word ov00_func_021EC7C8
+	.word TradeBuy_StaticDestruct
 	.global ov00_data_0222355C
 ov00_data_0222355C: @ 0x0222355C
 	.word 0x0222A2A8
@@ -1327,15 +1327,15 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x6365636E
 	.word 0x2E647261
 	.word 0x006E6962
-	.word ov00_func_021CF0BC
+	.word ChanceEvt_None
 	.word 0x00000000
 	.word ChanceEvt_FreeDirection
 	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_MoveAgain
 	.word 0x00000000
 	.word ChanceEvt_Warp
 	.word 0x00000000
-	.word ov00_func_021CF6B0
+	.word ChanceEvt_GiveMoneyToPlayer
 	.word 0x00000000
 	.word ChanceEvt_Warp
 	.word 0x00000000
@@ -1343,21 +1343,21 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_ChangeOwnShopPrices
 	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_MoveAgain
 	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_MoveAgain
 	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_MoveAgain
 	.word 0x00000000
-	.word ov00_func_021CF978
+	.word ChanceEvt_DiceIncome
 	.word 0x00000000
-	.word ov00_func_021CFA6C
+	.word ChanceEvt_Invest
 	.word 0x00000000
 	.word ChanceEvt_ChangeOwnShopPrices
 	.word 0x00000000
 	.word ChanceEvt_Pay30GPerPlayer
 	.word 0x00000000
-	.word ov00_func_021CF978
+	.word ChanceEvt_DiceIncome
 	.word 0x00000000
 	.word ChanceEvt_AreaSlotRaise10
 	.word 0x00000000
@@ -1365,7 +1365,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_SellShop
 	.word 0x00000000
-	.word ov00_func_021D00E8
+	.word ChanceEvt_OwnShopsOneTurnFee
 	.word 0x00000000
 	.word ChanceEvt_RaiseShopPrice
 	.word 0x00000000
@@ -1377,17 +1377,17 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_SellShop
 	.word 0x00000000
-	.word ov00_func_021D00E8
+	.word ChanceEvt_OwnShopsOneTurnFee
 	.word 0x00000000
 	.word ChanceEvt_ShopFeeModifier
 	.word 0x00000000
 	.word ChanceEvt_Income27GPerShop
 	.word 0x00000000
-	.word ov00_func_021D072C
+	.word ChanceEvt_PlaceExtraChara4
 	.word 0x00000000
 	.word ChanceEvt_PickOtherPlayerSquare
 	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_MoveAgain
 	.word 0x00000000
 	.word ChanceEvt_AreaSlot
 	.word 0x00000000
@@ -1395,17 +1395,17 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_SellShop
 	.word 0x00000000
-	.word ov00_func_021D00E8
+	.word ChanceEvt_OwnShopsOneTurnFee
 	.word 0x00000000
 	.word ChanceEvt_SellStock
 	.word 0x00000000
-	.word ov00_func_021CFA6C
+	.word ChanceEvt_Invest
 	.word 0x00000000
 	.word ChanceEvt_AreaSlot
 	.word 0x00000000
 	.word ChanceEvt_BuyStock
 	.word 0x00000000
-	.word ov00_func_021CF6B0
+	.word ChanceEvt_GiveMoneyToPlayer
 	.word 0x00000000
 	.word ChanceEvt_AreaSlot
 	.word 0x00000000
@@ -1427,19 +1427,19 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_AreaSlot
 	.word 0x00000000
-	.word ov00_func_021D138C
+	.word ChanceEvt_MoveExtraSteps
 	.word 0x00000000
-	.word ov00_func_021D138C
+	.word ChanceEvt_MoveExtraSteps
 	.word 0x00000000
-	.word ov00_func_021D138C
-	.word 0x00000000
-	.word ChanceEvt_PayToGoToBank
+	.word ChanceEvt_MoveExtraSteps
 	.word 0x00000000
 	.word ChanceEvt_PayToGoToBank
 	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_PayToGoToBank
 	.word 0x00000000
-	.word ov00_func_021CF118
+	.word ChanceEvt_MoveAgain
+	.word 0x00000000
+	.word ChanceEvt_MoveAgain
 	.word 0x00000000
 	.word ChanceEvt_Warp
 	.word 0x00000000
@@ -1449,9 +1449,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
-	.word ov00_func_021D1520
+	.word ChanceEvt_StockDividend
 	.word 0x00000000
-	.word ov00_func_021D1520
+	.word ChanceEvt_StockDividend
 	.word 0x00000000
 	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
@@ -1463,7 +1463,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_BuyStock
 	.word 0x00000000
-	.word ov00_func_021D00E8
+	.word ChanceEvt_OwnShopsOneTurnFee
 	.word 0x00000000
 	.word ChanceEvt_SellStock
 	.word 0x00000000
@@ -1497,7 +1497,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_ShopPriceDown50
 	.word 0x00000000
-	.word ov00_func_021CF978
+	.word ChanceEvt_DiceIncome
 	.word 0x00000000
 	.word ChanceEvt_Pay100GPerPlayer
 	.word 0x00000000
@@ -1533,7 +1533,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_RaiseShopPrice
 	.word 0x00000000
-	.word ov00_func_021D00E8
+	.word ChanceEvt_OwnShopsOneTurnFee
 	.word 0x00000000
 	.word CasinoEvt_OneTurnEffect
 	.word 0x00000000
@@ -1598,8 +1598,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x0000006E
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021CEFE4
-	.word ov00_func_021CF038
+	.word ChanceBg_SetRegisters
+	.word ChanceBg_LoadScreens
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02050D40
@@ -1980,7 +1980,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAB64
+	.word BoardCmdUpdate50_WaitBoard130
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -2001,25 +2001,25 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAB80
-	.word ov00_func_021DAC3C
+	.word BoardCmdUpdate65_PulseSubWindow
+	.word BoardCmdUpdate66_WaitSubWindowPulseOff
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAC5C
+	.word BoardCmdUpdate69_WaitBrightnessFade
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DB234
+	.word BoardCmdUpdate6C_Nop
 	.word BoardCmdStart00_Nop
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DB244
+	.word BoardCmdStart06_ChangeCharaId
 	.word BoardCmdStart07_SlidePlayerBy
 	.word BoardCmdStart08_SlidePlayerTo
 	.word BoardCmdStart09_WaitPlayerSlide
-	.word ov00_func_021DB4D8
+	.word BoardCmdStart0A_RequestCharaMotion
 	.word 0x00000000
 	.word BoardCmdStart0C_Wait
 	.word BoardCmdStart0D_WaitOtherCmds
@@ -2027,8 +2027,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DBA10
-	.word ov00_func_021DBA30
+	.word BoardCmdStart12_FadeBgmVolume
+	.word BoardCmdStart13_SetDiceDrawZ
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -2043,12 +2043,12 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DBA48
+	.word BoardCmdStart22_SelectChara
 	.word BoardCmdStart23_OpenTextBox
 	.word BoardCmdStart24_CloseTextBox
 	.word BoardCmdStart25_PrintMsg
-	.word ov00_func_021DBB98
-	.word ov00_func_021DBBE8
+	.word BoardCmdStart26_SetCharaFixedCamera
+	.word BoardCmdStart27_SetCharaDrawMode
 	.word BoardCmdStart28_ShowBars
 	.word BoardCmdStart29_HideBars
 	.word BoardCmdStart2A_ShowBanner
@@ -2060,7 +2060,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word BoardCmdStart30_HideSprite
 	.word BoardCmdStart31_RequestBoardState
 	.word BoardCmdStart32_WaitBoardState
-	.word ov00_func_021DBD20
+	.word BoardCmdStart33_SetDiceValue
 	.word BoardCmdStart34_BuySquare
 	.word BoardCmdStart35_SetSquareOwner
 	.word BoardCmdStart36_InvestInSquare
@@ -2074,7 +2074,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word BoardCmdStart3E_ForceNotEnoughMoneyInput
 	.word BoardCmdStart3F_AdjustCash
 	.word BoardCmdStart40_HoldDpad
-	.word ov00_func_021DC1EC
+	.word BoardCmdStart41_SetPlayerTargetAngle
 	.word BoardCmdStart42_OpenMiseAreaKabuPanel
 	.word BoardCmdStart43_CloseMiseAreaKabuPanel
 	.word BoardCmdStart44_SetPlayerStatusBits
@@ -2089,7 +2089,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DB528
+	.word BoardCmdStart50_WaitBoard130
 	.word BoardCmdStart51_SaveCamera
 	.word BoardCmdStart52_RestoreCamera
 	.word BoardCmdStart53_CameraToSavedPoint
@@ -2105,19 +2105,19 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DB798
-	.word ov00_func_021DB7C8
-	.word ov00_func_021DB824
-	.word ov00_func_021DB72C
-	.word ov00_func_021DB744
-	.word ov00_func_021DB85C
-	.word ov00_func_021DB930
-	.word ov00_func_021DB96C
-	.word ov00_func_021DB988
-	.word ov00_func_021DB9A8
-	.word ov00_func_021DC2D4
-	.word ov00_func_021DC300
-	.word ov00_func_021DC330
+	.word BoardCmdStart60_SaveCursor
+	.word BoardCmdStart61_RestoreCursor
+	.word BoardCmdStart62_MoveCursorTo
+	.word BoardCmdStart63_SetCursorActive
+	.word BoardCmdStart64_PlaceCursor
+	.word BoardCmdStart65_PulseSubWindow
+	.word BoardCmdStart66_StopSubWindowPulse
+	.word BoardCmdStart67_FadeBrightnessToZero
+	.word BoardCmdStart68_FadeBrightnessTo
+	.word BoardCmdStart69_WaitBrightnessFade
+	.word BoardCmdStart6A_SetFlagBit
+	.word BoardCmdStart6B_ClearFlagBit
+	.word BoardCmdStart6C_Nop
 	.word 0x30EA30DE
 	.word 0x000030AA
 	.word 0x30E930C9
@@ -2136,8 +2136,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DC338
-	.word ov00_func_021DC374
+	.word Ov00BlockOp_Destruct
+	.word Ov00BlockOp_DeletingDestruct
 	.word 0xD78EA882
 	.word 0x4C838296
 	.word 0x89838383
@@ -2402,9 +2402,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000010
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021E1BA4
-	.word ov00_func_021E1B90
-	.word ov00_func_021E19C4
+	.word MenuSlideTask_Destruct
+	.word MenuSlideTask_Delete
+	.word MenuSlideTask_Update
 	.word 0x02042BC4
 	.word 0x00000000
 	.word 0x00000000
@@ -2435,10 +2435,10 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x0209CE44
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021E6C58
-	.word ov00_func_021E6C98
-	.word ov00_func_021E6CE0
-	.word ov00_func_021E6D28
+	.word SquareSelectCamFx_Destruct
+	.word SquareSelectCamFx_DeletingDestruct
+	.word SquareSelectCamFx_Update
+	.word SquareSelectCamFx_Draw
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02042BAC
@@ -2587,8 +2587,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x0209CE44
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DC338
-	.word ov00_func_021DC374
+	.word Ov00BlockOp_Destruct
+	.word Ov00BlockOp_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02034304
@@ -2963,8 +2963,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00006373
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021F4AC0
-	.word ov00_func_021F4B64
+	.word KabuList_BgSetRegisters
+	.word KabuList_BgLoadScreens
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x0209CE44
@@ -5207,8 +5207,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_02212558
 	.word ov00_func_02212550
 	.word ov00_func_02212548
-	.word ov00_func_021DF90C
-	.word ov00_func_021DF908
+	.word PlayerCtlBase_NopVt98
+	.word PlayerCtlBase_NopVt9C
 	.word ov00_func_0221DD98
 	.word ov00_func_0221DD9C
 	.word ov00_func_02212540

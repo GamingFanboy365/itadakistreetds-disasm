@@ -292,7 +292,7 @@ function loads makes F count as reachable from anywhere.
 
 Many scenes keep a heap copy in a field of an object (`str r0, [obj,
 #0x2e4]`). The object is a global passed as the first argument
-(`ov00_func_021E77F8(0x02229D04, …)`). A field has a fixed address when
+(`AssetPanel_Load(0x02229D04, …)`). A field has a fixed address when
 every direct call site of the function passes a known constant, or passes
 on its own first argument, up the call chain. A function whose address is
 in a data word that can be loaded with it (a pointer call) counts as

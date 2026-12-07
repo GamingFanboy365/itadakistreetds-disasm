@@ -5,8 +5,8 @@
 	.section .ov00, "ax"
 
 
-	arm_func_start ov00_func_021CA160
-ov00_func_021CA160: @ 0x021CA160
+	arm_func_start Dice_Init
+Dice_Init: @ 0x021CA160
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -38,14 +38,14 @@ ov00_func_021CA160: @ 0x021CA160
 	str r0, [r5, #0xac]
 	str r4, [r5, #0x24]
 	mov r0, r5
-	bl ov00_func_021CB360
+	bl Dice_LoadExtraEffect
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021CA1E4
 ov00_data_021CA1E4: @ 0x021CA1E4
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CA1E8
-ov00_func_021CA1E8: @ 0x021CA1E8
+	arm_func_start Dice_Free
+Dice_Free: @ 0x021CA1E8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r5, r6, #0xb0
@@ -68,7 +68,7 @@ ov00_func_021CA1E8: @ 0x021CA1E8
 	add r5, r5, #4
 	blt .L_021CA21C
 	mov r0, r6
-	bl ov00_func_021CB56C
+	bl Dice_FreeExtraEffect
 	ldr r0, ov00_data_021CA250
 	add r1, r6, #0xac
 	mov r2, #1
@@ -78,8 +78,8 @@ ov00_func_021CA1E8: @ 0x021CA1E8
 ov00_data_021CA250: @ 0x021CA250
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CA254
-ov00_func_021CA254: @ 0x021CA254
+	arm_func_start Dice_SeedRandom
+Dice_SeedRandom: @ 0x021CA254
 	ldr r2, ov00_data_021CA26C
 	str r1, [r0]
 	ldr r1, ov00_data_021CA270
@@ -93,8 +93,8 @@ ov00_data_021CA26C: @ 0x021CA26C
 ov00_data_021CA270: @ 0x021CA270
 	.word 0x00269EC3
 
-	arm_func_start ov00_func_021CA274
-ov00_func_021CA274: @ 0x021CA274
+	arm_func_start Dice_Update
+Dice_Update: @ 0x021CA274
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0xc]
@@ -118,13 +118,13 @@ ov00_func_021CA274: @ 0x021CA274
 	b .L_021CA2E8
 .L_021CA2A8:
 	mov r1, #0x10000
-	bl ov00_func_021CAD70
+	bl Dice_AdvanceAnims
 	b .L_021CA2E8
 .L_021CA2B4:
-	bl ov00_func_021CA7A8
+	bl Dice_UpdateCountdown
 	b .L_021CA2E8
 .L_021CA2BC:
-	bl ov00_func_021CA908
+	bl Dice_UpdateMoving
 	b .L_021CA2E8
 .L_021CA2C4:
 	ldrh r0, [r4, #0x40]
@@ -136,10 +136,10 @@ ov00_func_021CA274: @ 0x021CA274
 	strhi r0, [r4, #0xc]
 	b .L_021CA2E8
 .L_021CA2E4:
-	bl ov00_func_021CACE0
+	bl Dice_UpdateMoveToCorner
 .L_021CA2E8:
 	mov r0, r4
-	bl ov00_func_021CB278
+	bl Dice_AdvancePlayerEffect
 	ldr r1, [r4, #0x48]
 	cmp r1, #0
 	ble .L_021CA30C
@@ -154,14 +154,14 @@ ov00_func_021CA274: @ 0x021CA274
 	str r0, [r4, #0x50]
 .L_021CA31C:
 	mov r0, r4
-	bl ov00_func_021CB4F4
+	bl Dice_UpdateEffInstances
 	ldr r0, [r4, #0x18]
 	add r0, r0, #1
 	str r0, [r4, #0x18]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CA334
-ov00_func_021CA334: @ 0x021CA334
+	arm_func_start Dice_Draw
+Dice_Draw: @ 0x021CA334
 	push {r3, r4, lr}
 	sub sp, sp, #0x3c
 	mov r4, r0
@@ -200,9 +200,9 @@ ov00_func_021CA334: @ 0x021CA334
 	add r0, r4, #0x58
 	bl NNS_G3dDraw
 	mov r0, r4
-	bl ov00_func_021CB2C0
+	bl Dice_DrawPlayerEffect
 	mov r0, r4
-	bl ov00_func_021CB5A4
+	bl Dice_DrawEffInstances
 	add sp, sp, #0x3c
 	pop {r3, r4, pc}
 	.global ov00_data_021CA3E0
@@ -212,8 +212,8 @@ ov00_data_021CA3E0: @ 0x021CA3E0
 ov00_data_021CA3E4: @ 0x021CA3E4
 	.word 0x021BF3F4
 
-	arm_func_start ov00_func_021CA3E8
-ov00_func_021CA3E8: @ 0x021CA3E8
+	arm_func_start Dice_Start
+Dice_Start: @ 0x021CA3E8
 	push {r4, lr}
 	mov r4, r0
 	mov r2, #1
@@ -225,7 +225,7 @@ ov00_func_021CA3E8: @ 0x021CA3E8
 	strh r2, [r3]
 	strh r1, [r3, #2]
 	ldr r1, [r3]
-	bl ov00_func_021CADCC
+	bl Dice_SetScreenPos
 	mov r0, #0x30000
 	str r0, [r4, #0x30]
 	mov r1, #0
@@ -260,11 +260,11 @@ ov00_func_021CA3E8: @ 0x021CA3E8
 	bl ModelVram_RebindModel
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021CAE58
+	bl Dice_SetAnimKind
 	mov r0, r4
-	bl ov00_func_021CB0BC
+	bl Dice_LoadPlayerEffect
 	mov r0, r4
-	bl ov00_func_021CB184
+	bl Dice_CreatePlayerEffectAnims
 	ldr r1, ov00_data_021CA514
 	ldr r0, ov00_data_021CA510
 	str r1, [r4, #0x48]
@@ -287,7 +287,7 @@ ov00_func_021CA3E8: @ 0x021CA3E8
 	bl Snd_PlaySeEx
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021CA8F8
+	bl Dice_SetVisible
 	pop {r4, pc}
 	.global ov00_data_021CA508
 ov00_data_021CA508: @ 0x021CA508
@@ -305,8 +305,8 @@ ov00_data_021CA514: @ 0x021CA514
 ov00_data_021CA518: @ 0x021CA518
 	.word 0x02229030
 
-	arm_func_start ov00_func_021CA51C
-ov00_func_021CA51C: @ 0x021CA51C
+	arm_func_start Dice_SetValue
+Dice_SetValue: @ 0x021CA51C
 	cmp r1, #0
 	bne .L_021CA564
 	ldm r0, {r1, r2, r3}
@@ -329,8 +329,8 @@ ov00_func_021CA51C: @ 0x021CA51C
 	str r1, [r0, #0x20]
 	bx lr
 
-	arm_func_start ov00_func_021CA56C
-ov00_func_021CA56C: @ 0x021CA56C
+	arm_func_start Dice_End
+Dice_End: @ 0x021CA56C
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x46
@@ -338,15 +338,15 @@ ov00_func_021CA56C: @ 0x021CA56C
 	bl Snd_StopSeqBySeqNo
 	mov r0, r4
 	mov r1, #0
-	bl ov00_func_021CA8F8
+	bl Dice_SetVisible
 	mov r0, r4
-	bl ov00_func_021CB1E0
+	bl Dice_RemovePlayerEffectAnims
 	mov r0, r4
-	bl ov00_func_021CB204
+	bl Dice_FreePlayerEffect
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CA5A0
-ov00_func_021CA5A0: @ 0x021CA5A0
+	arm_func_start Dice_RebindModels
+Dice_RebindModels: @ 0x021CA5A0
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0xac]
@@ -362,8 +362,8 @@ ov00_func_021CA5A0: @ 0x021CA5A0
 ov00_data_021CA5CC: @ 0x021CA5CC
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CA5D0
-ov00_func_021CA5D0: @ 0x021CA5D0
+	arm_func_start Dice_ReleaseModels
+Dice_ReleaseModels: @ 0x021CA5D0
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021CA5FC
@@ -379,8 +379,8 @@ ov00_func_021CA5D0: @ 0x021CA5D0
 ov00_data_021CA5FC: @ 0x021CA5FC
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CA600
-ov00_func_021CA600: @ 0x021CA600
+	arm_func_start Dice_BeginThrow
+Dice_BeginThrow: @ 0x021CA600
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -456,17 +456,17 @@ ov00_func_021CA600: @ 0x021CA600
 .L_021CA714:
 	strh r0, [r4, #0x12]
 	mov r0, r4
-	bl ov00_func_021CB1E0
+	bl Dice_RemovePlayerEffectAnims
 	mov r0, r4
-	bl ov00_func_021CB204
+	bl Dice_FreePlayerEffect
 	mov r1, #2
 	mov r0, r4
 	str r1, [r4, #0xc]
-	bl ov00_func_021CA73C
+	bl Dice_SetCountdownByChara
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CA73C
-ov00_func_021CA73C: @ 0x021CA73C
+	arm_func_start Dice_SetCountdownByChara
+Dice_SetCountdownByChara: @ 0x021CA73C
 	ldr r1, ov00_data_021CA79C
 	ldr r1, [r1, #0x38]
 	ldr r3, [r1, #8]
@@ -502,12 +502,12 @@ ov00_data_021CA7A0: @ 0x021CA7A0
 ov00_data_021CA7A4: @ 0x021CA7A4
 	.word 0x021BA810
 
-	arm_func_start ov00_func_021CA7A8
-ov00_func_021CA7A8: @ 0x021CA7A8
+	arm_func_start Dice_UpdateCountdown
+Dice_UpdateCountdown: @ 0x021CA7A8
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
-	bl ov00_func_021CAD70
+	bl Dice_AdvanceAnims
 	ldrsh r0, [r4, #0x42]
 	sub r0, r0, #1
 	strh r0, [r4, #0x42]
@@ -521,16 +521,16 @@ ov00_func_021CA7A8: @ 0x021CA7A8
 	bl Snd_PlaySe
 	ldrh r1, [r4, #0x12]
 	mov r0, r4
-	bl ov00_func_021CAD7C
+	bl Dice_SetVelocityFromAngle
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021CAE58
+	bl Dice_SetAnimKind
 	mov r0, #3
 	str r0, [r4, #0xc]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CA808
-ov00_func_021CA808: @ 0x021CA808
+	arm_func_start Dice_ShowValueAnims
+Dice_ShowValueAnims: @ 0x021CA808
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -578,8 +578,8 @@ ov00_func_021CA808: @ 0x021CA808
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov00_func_021CA8B8
-ov00_func_021CA8B8: @ 0x021CA8B8
+	arm_func_start Dice_IncValue
+Dice_IncValue: @ 0x021CA8B8
 	ldr r1, [r0, #0x20]
 	ldr ip, ov00_data_021CA8CC
 	add r1, r1, #1
@@ -587,10 +587,10 @@ ov00_func_021CA8B8: @ 0x021CA8B8
 	bx ip
 	.global ov00_data_021CA8CC
 ov00_data_021CA8CC: @ 0x021CA8CC
-	.word ov00_func_021CA808
+	.word Dice_ShowValueAnims
 
-	arm_func_start ov00_func_021CA8D0
-ov00_func_021CA8D0: @ 0x021CA8D0
+	arm_func_start Dice_DecValue
+Dice_DecValue: @ 0x021CA8D0
 	push {r3, lr}
 	ldr r1, [r0, #0x20]
 	sub r1, r1, #1
@@ -599,18 +599,18 @@ ov00_func_021CA8D0: @ 0x021CA8D0
 	movle r1, #0
 	strle r1, [r0, #0x4c]
 	pople {r3, pc}
-	bl ov00_func_021CA808
+	bl Dice_ShowValueAnims
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021CA8F8
-ov00_func_021CA8F8: @ 0x021CA8F8
+	arm_func_start Dice_SetVisible
+Dice_SetVisible: @ 0x021CA8F8
 	ldr r2, [r0, #0x4c]
 	str r1, [r0, #0x4c]
 	mov r0, r2
 	bx lr
 
-	arm_func_start ov00_func_021CA908
-ov00_func_021CA908: @ 0x021CA908
+	arm_func_start Dice_UpdateMoving
+Dice_UpdateMoving: @ 0x021CA908
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r0
 	ldr r1, [sb, #0x30]
@@ -832,7 +832,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mov r0, sb
 	sub r1, r1, r4
 	sub r2, r3, r2
-	bl ov00_func_021CB3B4
+	bl Dice_CreateEffInstance
 	b .L_021CAC9C
 .L_021CAC40:
 	ldr r1, [sb, #0x28]
@@ -841,7 +841,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mov r0, sb
 	add r1, r1, r5
 	sub r2, r3, r2
-	bl ov00_func_021CB3B4
+	bl Dice_CreateEffInstance
 	b .L_021CAC9C
 .L_021CAC60:
 	ldr r1, [sb, #0x28]
@@ -850,7 +850,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mov r0, sb
 	sub r1, r1, r5
 	sub r2, r3, r2
-	bl ov00_func_021CB3B4
+	bl Dice_CreateEffInstance
 	b .L_021CAC9C
 .L_021CAC80:
 	ldr r1, [sb, #0x28]
@@ -859,7 +859,7 @@ ov00_func_021CA908: @ 0x021CA908
 	mov r0, sb
 	add r1, r1, r4
 	sub r2, r3, r2
-	bl ov00_func_021CB3B4
+	bl Dice_CreateEffInstance
 .L_021CAC9C:
 	ldr r0, [sb, #0x14]
 	cmp r0, #0x1000
@@ -867,10 +867,10 @@ ov00_func_021CA908: @ 0x021CA908
 	strle r0, [sb, #0x14]
 	ldrh r1, [sb, #0x12]
 	mov r0, sb
-	bl ov00_func_021CAD7C
+	bl Dice_SetVelocityFromAngle
 	mov r0, sb
 	mov r1, #0
-	bl ov00_func_021CAD70
+	bl Dice_AdvanceAnims
 	ldr r0, [sb, #0x818]
 	cmp r0, #0
 	movne r0, #4
@@ -883,8 +883,8 @@ ov00_data_021CACD8: @ 0x021CACD8
 ov00_data_021CACDC: @ 0x021CACDC
 	.word 0x00000B33
 
-	arm_func_start ov00_func_021CACE0
-ov00_func_021CACE0: @ 0x021CACE0
+	arm_func_start Dice_UpdateMoveToCorner
+Dice_UpdateMoveToCorner: @ 0x021CACE0
 	push {r3, lr}
 	ldr r1, [r0, #0x2c]
 	ldr r2, [r0, #0x28]
@@ -921,19 +921,19 @@ ov00_func_021CACE0: @ 0x021CACE0
 	mov r2, #6
 	mov r1, #4
 	str r2, [r0, #0xc]
-	bl ov00_func_021CAE58
+	bl Dice_SetAnimKind
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021CAD70
-ov00_func_021CAD70: @ 0x021CAD70
+	arm_func_start Dice_AdvanceAnims
+Dice_AdvanceAnims: @ 0x021CAD70
 	ldr ip, ov00_data_021CAD78
 	bx ip
 	.global ov00_data_021CAD78
 ov00_data_021CAD78: @ 0x021CAD78
 	.word ov00_func_021CB664
 
-	arm_func_start ov00_func_021CAD7C
-ov00_func_021CAD7C: @ 0x021CAD7C
+	arm_func_start Dice_SetVelocityFromAngle
+Dice_SetVelocityFromAngle: @ 0x021CAD7C
 	push {r3, lr}
 	asr r1, r1, #4
 	lsl lr, r1, #1
@@ -957,8 +957,8 @@ ov00_func_021CAD7C: @ 0x021CAD7C
 ov00_data_021CADC8: @ 0x021CADC8
 	.word 0x020AF370
 
-	arm_func_start ov00_func_021CADCC
-ov00_func_021CADCC: @ 0x021CADCC
+	arm_func_start Dice_SetScreenPos
+Dice_SetScreenPos: @ 0x021CADCC
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	ldrsh r1, [sp, #0x14]
@@ -999,8 +999,8 @@ ov00_func_021CADCC: @ 0x021CADCC
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start ov00_func_021CAE58
-ov00_func_021CAE58: @ 0x021CAE58
+	arm_func_start Dice_SetAnimKind
+Dice_SetAnimKind: @ 0x021CAE58
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x54]
@@ -1188,8 +1188,8 @@ ov00_func_021CAE58: @ 0x021CAE58
 	str r1, [r0]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021CB0BC
-ov00_func_021CB0BC: @ 0x021CB0BC
+	arm_func_start Dice_LoadPlayerEffect
+Dice_LoadPlayerEffect: @ 0x021CB0BC
 	push {r3, r4, r5, lr}
 	ldr r1, ov00_data_021CB17C
 	mov r5, r0
@@ -1257,8 +1257,8 @@ ov00_data_021CB17C: @ 0x021CB17C
 ov00_data_021CB180: @ 0x021CB180
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CB184
-ov00_func_021CB184: @ 0x021CB184
+	arm_func_start Dice_CreatePlayerEffectAnims
+Dice_CreatePlayerEffectAnims: @ 0x021CB184
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -1283,8 +1283,8 @@ ov00_func_021CB184: @ 0x021CB184
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov00_func_021CB1E0
-ov00_func_021CB1E0: @ 0x021CB1E0
+	arm_func_start Dice_RemovePlayerEffectAnims
+Dice_RemovePlayerEffectAnims: @ 0x021CB1E0
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0xec
@@ -1295,8 +1295,8 @@ ov00_func_021CB1E0: @ 0x021CB1E0
 	bl ModelAnim_Remove
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CB204
-ov00_func_021CB204: @ 0x021CB204
+	arm_func_start Dice_FreePlayerEffect
+Dice_FreePlayerEffect: @ 0x021CB204
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021CB274
@@ -1331,8 +1331,8 @@ ov00_func_021CB204: @ 0x021CB204
 ov00_data_021CB274: @ 0x021CB274
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CB278
-ov00_func_021CB278: @ 0x021CB278
+	arm_func_start Dice_AdvancePlayerEffect
+Dice_AdvancePlayerEffect: @ 0x021CB278
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r1, [r5, #0x44]
@@ -1352,8 +1352,8 @@ ov00_func_021CB278: @ 0x021CB278
 	moveq r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021CB2C0
-ov00_func_021CB2C0: @ 0x021CB2C0
+	arm_func_start Dice_DrawPlayerEffect
+Dice_DrawPlayerEffect: @ 0x021CB2C0
 	push {r3, r4, lr}
 	sub sp, sp, #0x3c
 	mov r4, r0
@@ -1399,8 +1399,8 @@ ov00_data_021CB358: @ 0x021CB358
 ov00_data_021CB35C: @ 0x021CB35C
 	.word 0x021BF3F4
 
-	arm_func_start ov00_func_021CB360
-ov00_func_021CB360: @ 0x021CB360
+	arm_func_start Dice_LoadExtraEffect
+Dice_LoadExtraEffect: @ 0x021CB360
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #0x14c
@@ -1425,8 +1425,8 @@ ov00_func_021CB360: @ 0x021CB360
 ov00_data_021CB3B0: @ 0x021CB3B0
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CB3B4
-ov00_func_021CB3B4: @ 0x021CB3B4
+	arm_func_start Dice_CreateEffInstance
+Dice_CreateEffInstance: @ 0x021CB3B4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -1481,8 +1481,8 @@ ov00_func_021CB3B4: @ 0x021CB3B4
 	blt .L_021CB3C8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov00_func_021CB480
-ov00_func_021CB480: @ 0x021CB480
+	arm_func_start Dice_RemoveEffInstance
+Dice_RemoveEffInstance: @ 0x021CB480
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -1513,8 +1513,8 @@ ov00_func_021CB480: @ 0x021CB480
 	str r1, [r0, #0x698]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_021CB4F4
-ov00_func_021CB4F4: @ 0x021CB4F4
+	arm_func_start Dice_UpdateEffInstances
+Dice_UpdateEffInstances: @ 0x021CB4F4
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, #0x1000
 	mov r5, r0
@@ -1541,15 +1541,15 @@ ov00_func_021CB4F4: @ 0x021CB4F4
 	beq .L_021CB55C
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021CB480
+	bl Dice_RemoveEffInstance
 .L_021CB55C:
 	add r4, r4, #1
 	cmp r4, #0x10
 	blt .L_021CB50C
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start ov00_func_021CB56C
-ov00_func_021CB56C: @ 0x021CB56C
+	arm_func_start Dice_FreeExtraEffect
+Dice_FreeExtraEffect: @ 0x021CB56C
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x14c
@@ -1567,8 +1567,8 @@ ov00_func_021CB56C: @ 0x021CB56C
 ov00_data_021CB5A0: @ 0x021CB5A0
 	.word 0x0219F5FC
 
-	arm_func_start ov00_func_021CB5A4
-ov00_func_021CB5A4: @ 0x021CB5A4
+	arm_func_start Dice_DrawEffInstances
+Dice_DrawEffInstances: @ 0x021CB5A4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x3c
 	mov sl, r0
@@ -1656,7 +1656,7 @@ ov00_func_021CB664: @ 0x021CB664
 	popeq {r3, r4, r5, pc}
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021CAE58
+	bl Dice_SetAnimKind
 	pop {r3, r4, r5, pc}
 .L_021CB6C8:
 	ldr r0, [r4, #0xb8]
@@ -1698,8 +1698,8 @@ ov00_func_021CB734: @ 0x021CB734
 	.word 0xE5810000
 	.word 0xE12FFF1E
 
-	arm_func_start ov00_func_021CB748
-ov00_func_021CB748: @ 0x021CB748
+	arm_func_start ChanceSub_Init
+ChanceSub_Init: @ 0x021CB748
 	push {r4, lr}
 	mov r4, r0
 	mov r1, r4
@@ -1733,8 +1733,8 @@ ov00_func_021CB748: @ 0x021CB748
 	str r0, [r4, #0x7c]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CB7C4
-ov00_func_021CB7C4: @ 0x021CB7C4
+	arm_func_start ChanceSub_Free
+ChanceSub_Free: @ 0x021CB7C4
 	push {r4, lr}
 	ldr r4, [r0, #0x7c]
 	cmp r4, #0
@@ -1745,8 +1745,8 @@ ov00_func_021CB7C4: @ 0x021CB7C4
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CB7E8
-ov00_func_021CB7E8: @ 0x021CB7E8
+	arm_func_start ChanceSub_Begin
+ChanceSub_Begin: @ 0x021CB7E8
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -1760,11 +1760,11 @@ ov00_func_021CB7E8: @ 0x021CB7E8
 	mov r1, r5
 	mov r2, r4
 	str r6, [r7, #0xc]
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_021CB824
-ov00_func_021CB824: @ 0x021CB824
+	arm_func_start ChanceSub_ReadKeys
+ChanceSub_ReadKeys: @ 0x021CB824
 	push {r4, lr}
 	ldr r4, [r0]
 	mov ip, r1
@@ -1851,7 +1851,7 @@ ov00_func_021CB824: @ 0x021CB824
 	pop {r4, pc}
 .L_021CB900:
 	mov r1, ip
-	bl ov00_func_021CCC60
+	bl ChanceSub_ReadPickSquareKeys
 	pop {r4, pc}
 .L_021CB90C:
 	ldr r2, [r0, #0x30]
@@ -1861,17 +1861,17 @@ ov00_func_021CB824: @ 0x021CB824
 	pop {r4, pc}
 .L_021CB920:
 	mov r1, ip
-	bl ov00_func_021CD090
+	bl ChanceSub_ReadAreaSlotKeys
 	pop {r4, pc}
 .L_021CB92C:
 	ldr r0, ov00_data_021CB9DC
 	mov r1, ip
-	bl ov00_func_021F99D8
+	bl Invest_ReadKeys
 	pop {r4, pc}
 .L_021CB93C:
 	ldr r0, ov00_data_021CB9E0
 	mov r1, ip
-	bl ov00_func_021F4EE4
+	bl KabuList_ReadKeys
 	pop {r4, pc}
 .L_021CB94C:
 	ldr r0, ov00_data_021CB9E4
@@ -1904,12 +1904,12 @@ ov00_func_021CB824: @ 0x021CB824
 .L_021CB9B0:
 	ldr r0, ov00_data_021CB9EC
 	mov r1, ip
-	bl ov00_func_021ECA90
+	bl Auction_ReadKeys
 	pop {r4, pc}
 .L_021CB9C0:
 	ldr r0, ov00_data_021CB9F0
 	mov r1, ip
-	bl ov00_func_021F8238
+	bl BuyShop_ReadKeys
 	pop {r4, pc}
 	.global ov00_data_021CB9D0
 ov00_data_021CB9D0: @ 0x021CB9D0
@@ -1939,8 +1939,8 @@ ov00_data_021CB9EC: @ 0x021CB9EC
 ov00_data_021CB9F0: @ 0x021CB9F0
 	.word 0x0222BA2C
 
-	arm_func_start ov00_func_021CB9F4
-ov00_func_021CB9F4: @ 0x021CB9F4
+	arm_func_start ChanceSub_Update
+ChanceSub_Update: @ 0x021CB9F4
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	mov r5, r0
@@ -2020,7 +2020,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBAC8:
 	ldr r0, ov00_data_021CBDC4
@@ -2033,7 +2033,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	ldr r0, ov00_data_021CBDC4
 	bl BoardMsg_Close
 	b .L_021CBDB4
@@ -2046,7 +2046,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBB28:
 	ldr r0, ov00_data_021CBDC8
@@ -2059,25 +2059,25 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBB58:
 	add r2, sp, #0x18
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021CD0F8
+	bl ChanceSub_UpdateAreaSlot
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBB84:
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBB98:
 	ldr r2, [sp, #0x18]
@@ -2089,19 +2089,19 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBBC4:
 	ldr r2, [sp, #0x18]
 	ldr r0, ov00_data_021CBDD0
 	mov r1, r4
-	bl ov00_func_021F4FD0
+	bl KabuList_Update
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBBF0:
 	ldr r0, ov00_data_021CBDD4
@@ -2112,27 +2112,27 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBC18:
 	mov r0, r5
-	bl ov00_func_021CC460
+	bl ChanceSub_UpdateLiftMove
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBC3C:
 	mov r0, r5
-	bl ov00_func_021CC6DC
+	bl ChanceSub_UpdateMove0F
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBC60:
 	mov r0, r4
@@ -2142,7 +2142,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBC84:
 	ldr r0, [r5, #0x14]
@@ -2154,7 +2154,7 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #1
 	ldr r0, ov00_data_021CBDD8
 	str r1, [r4]
-	bl ov00_func_021CA600
+	bl Dice_BeginThrow
 	ldr r1, [r5, #0xc]
 	mov r0, #3
 	str r0, [r1, #0xc]
@@ -2172,10 +2172,10 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 .L_021CBCF0:
 	ldr r0, ov00_data_021CBDD8
-	bl ov00_func_021CA274
+	bl Dice_Update
 	b .L_021CBDB4
 .L_021CBCFC:
 	ldr r0, [r5, #0x7c]
@@ -2187,37 +2187,37 @@ ov00_func_021CB9F4: @ 0x021CB9F4
 	mov r0, r5
 	sub r2, r1, #0x1a
 	str r3, [r5, #0x80]
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBD28:
 	ldr r2, [sp, #0x18]
 	ldr r0, ov00_data_021CBDDC
 	mov r1, r4
-	bl ov00_func_021ECBA4
+	bl Auction_Update
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBD54:
 	ldr r2, [sp, #0x18]
 	ldr r0, ov00_data_021CBDE0
 	mov r1, r4
-	bl ov00_func_021F8318
+	bl BuyShop_Update
 	cmp r0, #0
 	bne .L_021CBDB4
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBD80:
 	mov r1, #0x19
 	mov r0, r5
 	sub r2, r1, #0x1a
-	bl ov00_func_021CBEA4
+	bl ChanceSub_Start
 	b .L_021CBDB4
 .L_021CBD94:
 	ldr r0, ov00_data_021CBDE4
@@ -2261,8 +2261,8 @@ ov00_data_021CBDE0: @ 0x021CBDE0
 ov00_data_021CBDE4: @ 0x021CBDE4
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CBDE8
-ov00_func_021CBDE8: @ 0x021CBDE8
+	arm_func_start ChanceSub_Draw
+ChanceSub_Draw: @ 0x021CBDE8
 	push {r3, lr}
 	ldr r1, [r0]
 	cmp r1, #0x18
@@ -2320,7 +2320,7 @@ ov00_func_021CBDE8: @ 0x021CBDE8
 .L_021CBE5C:
 	pop {r3, pc}
 .L_021CBE60:
-	bl ov00_func_021CD024
+	bl ChanceSub_DrawMisePanel
 	pop {r3, pc}
 .L_021CBE68:
 	ldr r0, ov00_data_021CBE98
@@ -2347,8 +2347,8 @@ ov00_data_021CBE9C: @ 0x021CBE9C
 ov00_data_021CBEA0: @ 0x021CBEA0
 	.word 0x0222C8A0
 
-	arm_func_start ov00_func_021CBEA4
-ov00_func_021CBEA4: @ 0x021CBEA4
+	arm_func_start ChanceSub_Start
+ChanceSub_Start: @ 0x021CBEA4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	str r1, [r5]
@@ -2419,22 +2419,22 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 .L_021CBF40:
 	mov r1, r2
 	mov r2, #6
-	bl ov00_func_021CCBC4
+	bl ChanceSub_BeginPickSquare
 	pop {r3, r4, r5, pc}
 .L_021CBF50:
 	mov r1, r2
 	mov r2, r3
-	bl ov00_func_021CCBC4
+	bl ChanceSub_BeginPickSquare
 	pop {r3, r4, r5, pc}
 .L_021CBF60:
 	mov r1, r2
 	mov r2, #3
-	bl ov00_func_021CCBC4
+	bl ChanceSub_BeginPickSquare
 	pop {r3, r4, r5, pc}
 .L_021CBF70:
 	mov r1, r2
 	mov r2, #5
-	bl ov00_func_021CCBC4
+	bl ChanceSub_BeginPickSquare
 	pop {r3, r4, r5, pc}
 .L_021CBF80:
 	ldr r1, [r5, #0xc]
@@ -2465,7 +2465,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	str r0, [sp]
 	ldr r2, [r4, #0x20]
 	ldr r0, ov00_data_021CC1C4
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	pop {r3, r4, r5, pc}
 .L_021CBFEC:
 	cmp r2, #0x3b
@@ -2474,14 +2474,14 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	str r0, [sp]
 	ldr r2, [r4, #0x20]
 	ldr r0, ov00_data_021CC1C4
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	pop {r3, r4, r5, pc}
 .L_021CC00C:
 	mov r0, #0x64
 	str r0, [sp]
 	ldr r2, [r4, #0x20]
 	ldr r0, ov00_data_021CC1C4
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	pop {r3, r4, r5, pc}
 .L_021CC024:
 	cmp r2, #0x23
@@ -2492,7 +2492,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	mov r1, r3
 	ldr r0, ov00_data_021CC1C4
 	mov r3, #1
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	pop {r3, r4, r5, pc}
 .L_021CC04C:
 	cmp r2, #0x45
@@ -2503,7 +2503,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	mov r1, r3
 	ldr r0, ov00_data_021CC1C4
 	mov r3, #1
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	pop {r3, r4, r5, pc}
 .L_021CC074:
 	mov r0, #0x64
@@ -2512,7 +2512,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	mov r1, r3
 	ldr r0, ov00_data_021CC1C4
 	mov r3, #1
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	pop {r3, r4, r5, pc}
 .L_021CC094:
 	ldr r2, [r5, #0xbc]
@@ -2530,12 +2530,12 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	mov r2, #8
 	bl MIi_CpuClear32
 	ldr r0, ov00_data_021CC1CC
-	bl ov00_func_021CA3E8
+	bl Dice_Start
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021CC1CC
 	add r1, r1, #0x100
 	ldrsh r1, [r1, #0xd2]
-	bl ov00_func_021CA51C
+	bl Dice_SetValue
 	ldr r1, [r4, #0x20]
 	mov r0, #2
 	str r0, [r1, #0xc]
@@ -2568,7 +2568,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	ldr r1, [r1, #0x38]
 	mov r2, #0x2000
 	mov r3, #2
-	bl ov00_func_021EC894
+	bl Auction_Begin
 	pop {r3, r4, r5, pc}
 .L_021CC158:
 	mov r0, r2
@@ -2585,7 +2585,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	ldr r1, [r0, #0x38]
 	ldr r0, ov00_data_021CC1D8
 	mov r2, r4
-	bl ov00_func_021F7FFC
+	bl BuyShop_Begin
 	pop {r3, r4, r5, pc}
 .L_021CC198:
 	mov r0, #0x64
@@ -2593,7 +2593,7 @@ ov00_func_021CBEA4: @ 0x021CBEA4
 	ldr r2, [r4, #0x20]
 	ldr r0, ov00_data_021CC1C4
 	mov r1, #4
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021CC1B4
 ov00_data_021CC1B4: @ 0x021CC1B4
@@ -2626,8 +2626,8 @@ ov00_data_021CC1D4: @ 0x021CC1D4
 ov00_data_021CC1D8: @ 0x021CC1D8
 	.word 0x0222BA2C
 
-	arm_func_start ov00_func_021CC1DC
-ov00_func_021CC1DC: @ 0x021CC1DC
+	arm_func_start Chance_ShowPickSquarePrompt
+Chance_ShowPickSquarePrompt: @ 0x021CC1DC
 	cmp r1, #0x41
 	bgt .L_021CC274
 	bge .L_021CC30C
@@ -2782,8 +2782,8 @@ ov00_data_021CC368: @ 0x021CC368
 ov00_data_021CC36C: @ 0x021CC36C
 	.word 0x0222BF7C
 
-	arm_func_start ov00_func_021CC370
-ov00_func_021CC370: @ 0x021CC370
+	arm_func_start ChanceSub_InitLiftMove
+ChanceSub_InitLiftMove: @ 0x021CC370
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -2810,8 +2810,8 @@ ov00_func_021CC370: @ 0x021CC370
 ov00_data_021CC3C8: @ 0x021CC3C8
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CC3CC
-ov00_func_021CC3CC: @ 0x021CC3CC
+	arm_func_start ChanceSub_SetLiftMoveGo
+ChanceSub_SetLiftMoveGo: @ 0x021CC3CC
 	push {r3, lr}
 	mov r2, r0
 	str r1, [r2, #0x50]
@@ -2836,26 +2836,26 @@ ov00_func_021CC408: @ 0x021CC408
 	str r1, [r0, #0x68]
 	bx lr
 
-	arm_func_start ov00_func_021CC410
-ov00_func_021CC410: @ 0x021CC410
+	arm_func_start ChanceSub_SetCamSquare
+ChanceSub_SetCamSquare: @ 0x021CC410
 	str r1, [r0, #0x84]
 	str r2, [r0, #0x80]
 	bx lr
 
-	arm_func_start ov00_func_021CC41C
-ov00_func_021CC41C: @ 0x021CC41C
+	arm_func_start ChanceSub_SetCamDistrict
+ChanceSub_SetCamDistrict: @ 0x021CC41C
 	str r1, [r0, #0x88]
 	str r2, [r0, #0x80]
 	bx lr
 
-	arm_func_start ov00_func_021CC428
-ov00_func_021CC428: @ 0x021CC428
+	arm_func_start ChanceSub_SetCamObject
+ChanceSub_SetCamObject: @ 0x021CC428
 	str r1, [r0, #0x8c]
 	str r2, [r0, #0x80]
 	bx lr
 
-	arm_func_start ov00_func_021CC434
-ov00_func_021CC434: @ 0x021CC434
+	arm_func_start ChanceSub_CamSetPresetOnly
+ChanceSub_CamSetPresetOnly: @ 0x021CC434
 	ldr ip, ov00_data_021CC440
 	ldr r0, [r0, #0x7c]
 	bx ip
@@ -2863,8 +2863,8 @@ ov00_func_021CC434: @ 0x021CC434
 ov00_data_021CC440: @ 0x021CC440
 	.word ChanceCam_SetPresetOnly
 
-	arm_func_start ov00_func_021CC444
-ov00_func_021CC444: @ 0x021CC444
+	arm_func_start ChanceSub_CamLookAtSquare
+ChanceSub_CamLookAtSquare: @ 0x021CC444
 	ldr ip, ov00_data_021CC45C
 	mov r3, r1
 	mov r1, r2
@@ -2875,8 +2875,8 @@ ov00_func_021CC444: @ 0x021CC444
 ov00_data_021CC45C: @ 0x021CC45C
 	.word ChanceCam_LookAtSquare
 
-	arm_func_start ov00_func_021CC460
-ov00_func_021CC460: @ 0x021CC460
+	arm_func_start ChanceSub_UpdateLiftMove
+ChanceSub_UpdateLiftMove: @ 0x021CC460
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	mov r4, r0
@@ -3029,8 +3029,8 @@ ov00_func_021CC460: @ 0x021CC460
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021CC678
-ov00_func_021CC678: @ 0x021CC678
+	arm_func_start ChanceSub_InitMove0F
+ChanceSub_InitMove0F: @ 0x021CC678
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -3059,8 +3059,8 @@ ov00_func_021CC678: @ 0x021CC678
 ov00_data_021CC6D8: @ 0x021CC6D8
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CC6DC
-ov00_func_021CC6DC: @ 0x021CC6DC
+	arm_func_start ChanceSub_UpdateMove0F
+ChanceSub_UpdateMove0F: @ 0x021CC6DC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	mov r4, r0
@@ -3328,8 +3328,8 @@ ov00_data_021CCA7C: @ 0x021CCA7C
 ov00_data_021CCA80: @ 0x021CCA80
 	.word 0x00000E66
 
-	arm_func_start ov00_func_021CCA84
-ov00_func_021CCA84: @ 0x021CCA84
+	arm_func_start ChanceSub_PickRandomSquare
+ChanceSub_PickRandomSquare: @ 0x021CCA84
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r2, ov00_data_021CCB0C
 	ldr r3, ov00_data_021CCB10
@@ -3358,7 +3358,7 @@ ov00_func_021CCA84: @ 0x021CCA84
 	lsr r8, r0, #0x10
 	mov r0, r6
 	mov r1, r8
-	bl ov00_func_021CCB20
+	bl ChanceSub_IsSquareFree
 	cmp r0, #0
 	beq .L_021CCAC4
 	add r1, r6, r5, lsl #2
@@ -3381,8 +3381,8 @@ ov00_data_021CCB18: @ 0x021CCB18
 ov00_data_021CCB1C: @ 0x021CCB1C
 	.word 0x00269EC3
 
-	arm_func_start ov00_func_021CCB20
-ov00_func_021CCB20: @ 0x021CCB20
+	arm_func_start ChanceSub_IsSquareFree
+ChanceSub_IsSquareFree: @ 0x021CCB20
 	ldr r3, ov00_data_021CCB84
 	mov r2, #0x28
 	ldr r3, [r3, #0x1a8]
@@ -3414,8 +3414,8 @@ ov00_func_021CCB20: @ 0x021CCB20
 ov00_data_021CCB84: @ 0x021CCB84
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021CCB88
-ov00_func_021CCB88: @ 0x021CCB88
+	arm_func_start ChanceSub_ClearPickState
+ChanceSub_ClearPickState: @ 0x021CCB88
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #0x28
@@ -3426,8 +3426,8 @@ ov00_func_021CCB88: @ 0x021CCB88
 	str r0, [r4, #0x2c]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CCBAC
-ov00_func_021CCBAC: @ 0x021CCBAC
+	arm_func_start ChanceSub_AddPickFilter
+ChanceSub_AddPickFilter: @ 0x021CCBAC
 	ldr r2, [r0, #0x30]
 	orr r1, r2, r1
 	str r1, [r0, #0x30]
@@ -3438,8 +3438,8 @@ ov00_func_021CCBBC: @ 0x021CCBBC
 	str r1, [r0, #0x34]
 	bx lr
 
-	arm_func_start ov00_func_021CCBC4
-ov00_func_021CCBC4: @ 0x021CCBC4
+	arm_func_start ChanceSub_BeginPickSquare
+ChanceSub_BeginPickSquare: @ 0x021CCBC4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, ov00_data_021CCC54
@@ -3463,10 +3463,10 @@ ov00_func_021CCBC4: @ 0x021CCBC4
 	mov r0, r6
 	mov r1, r4
 	str r4, [r6, #0x1c]
-	bl ov00_func_021CC1DC
+	bl Chance_ShowPickSquarePrompt
 	ldr r0, ov00_data_021CCC5C
 	mov r1, #1
-	bl ov00_func_021E62D0
+	bl SquareSelectCam_Start
 	cmp r5, #6
 	popeq {r4, r5, r6, pc}
 	ldr r4, [r6, #0xc]
@@ -3476,7 +3476,7 @@ ov00_func_021CCBC4: @ 0x021CCBC4
 	ldr r2, [r4, #0x160]
 	ldr r0, ov00_data_021CCC5C
 	mov r3, r5
-	bl ov00_func_021E687C
+	bl SquareSelectCam_SetFilter
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021CCC54
 ov00_data_021CCC54: @ 0x021CCC54
@@ -3488,8 +3488,8 @@ ov00_data_021CCC58: @ 0x021CCC58
 ov00_data_021CCC5C: @ 0x021CCC5C
 	.word 0x02229C9C
 
-	arm_func_start ov00_func_021CCC60
-ov00_func_021CCC60: @ 0x021CCC60
+	arm_func_start ChanceSub_ReadPickSquareKeys
+ChanceSub_ReadPickSquareKeys: @ 0x021CCC60
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x18
 	mov r6, r0
@@ -3520,13 +3520,13 @@ ov00_func_021CCC60: @ 0x021CCC60
 	ldr r0, ov00_data_021CCD90
 	add r2, sp, #4
 	mov r1, r4
-	bl ov00_func_021E6920
+	bl SquareSelectCam_ReadLRKeys
 .L_021CCCD8:
 	ldr r0, ov00_data_021CCD90
 	add r2, sp, #4
 	add r3, sp, #8
 	mov r1, r4
-	bl ov00_func_021E667C
+	bl SquareSelectCam_ReadKeys
 	ldrh r0, [r4, #2]
 	tst r0, #1
 	movne r0, #0x15
@@ -3619,25 +3619,25 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	beq .L_021CCE40
 	ldr r0, ov00_data_021CD008
 	mov r1, r5
-	bl ov00_func_021E6944
+	bl SquareSelectCam_StepToMatchingSquare
 	cmp r0, #0
 	bne .L_021CCE50
 	ldr r0, ov00_data_021CD008
 	add r2, sp, #0
 	mov r1, r5
-	bl ov00_func_021E66EC
+	bl SquareSelectCam_Update
 	b .L_021CCE50
 .L_021CCE40:
 	ldr r0, ov00_data_021CD008
 	add r2, sp, #0
 	mov r1, r5
-	bl ov00_func_021E66EC
+	bl SquareSelectCam_Update
 .L_021CCE50:
 	ldr r1, ov00_data_021CD008
 	mov r0, r7
 	ldr r6, [r1, #0x1c]
 	mov r1, r6
-	bl ov00_func_021CD038
+	bl ChanceSub_SetPickSquare
 	cmp r6, #0
 	beq .L_021CCE94
 	ldr r0, ov00_data_021CD00C
@@ -3725,7 +3725,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	mov r2, #1
 	str r2, [r1]
 	ldr r1, [r7, #0x1c]
-	bl ov00_func_021CC1DC
+	bl Chance_ShowPickSquarePrompt
 	mov r0, #0
 	str r0, [r7, #0x2c]
 	b .L_021CCFF4
@@ -3737,7 +3737,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	bl BoardMsg_Close
 	ldr r0, ov00_data_021CD008
 	mov r1, #0
-	bl ov00_func_021E636C
+	bl SquareSelectCam_End
 	ldr r0, ov00_data_021CD00C
 	bl MisePanel_Close
 	add sp, sp, #0x10
@@ -3774,8 +3774,8 @@ ov00_func_021CD01C: @ 0x021CD01C
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_021CD024
-ov00_func_021CD024: @ 0x021CD024
+	arm_func_start ChanceSub_DrawMisePanel
+ChanceSub_DrawMisePanel: @ 0x021CD024
 	ldr ip, ov00_data_021CD030
 	ldr r0, ov00_data_021CD034
 	bx ip
@@ -3786,8 +3786,8 @@ ov00_data_021CD030: @ 0x021CD030
 ov00_data_021CD034: @ 0x021CD034
 	.word 0x0222C160
 
-	arm_func_start ov00_func_021CD038
-ov00_func_021CD038: @ 0x021CD038
+	arm_func_start ChanceSub_SetPickSquare
+ChanceSub_SetPickSquare: @ 0x021CD038
 	ldr ip, ov00_data_021CD048
 	str r1, [r0, #0x28]
 	ldr r0, ov00_data_021CD04C
@@ -3809,8 +3809,8 @@ ov00_func_021CD058: @ 0x021CD058
 	str r1, [r0, #0x24]
 	bx lr
 
-	arm_func_start ov00_func_021CD060
-ov00_func_021CD060: @ 0x021CD060
+	arm_func_start ChanceSub_CalcStockChange
+ChanceSub_CalcStockChange: @ 0x021CD060
 	push {r3, lr}
 	mov lr, r0
 	cmp r3, #0
@@ -3824,8 +3824,8 @@ ov00_func_021CD060: @ 0x021CD060
 	bl func_02035118
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021CD090
-ov00_func_021CD090: @ 0x021CD090
+	arm_func_start ChanceSub_ReadAreaSlotKeys
+ChanceSub_ReadAreaSlotKeys: @ 0x021CD090
 	push {r3, lr}
 	ldr ip, [r0, #0xc]
 	ldr r0, [r0, #0x1c]
@@ -3859,8 +3859,8 @@ ov00_data_021CD0F0: @ 0x021CD0F0
 ov00_data_021CD0F4: @ 0x021CD0F4
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CD0F8
-ov00_func_021CD0F8: @ 0x021CD0F8
+	arm_func_start ChanceSub_UpdateAreaSlot
+ChanceSub_UpdateAreaSlot: @ 0x021CD0F8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x1c]
@@ -3901,8 +3901,8 @@ ov00_func_021CD0F8: @ 0x021CD0F8
 ov00_data_021CD178: @ 0x021CD178
 	.word 0x0222CA80
 
-	arm_func_start ov00_func_021CD17C
-ov00_func_021CD17C: @ 0x021CD17C
+	arm_func_start Chance_Init
+Chance_Init: @ 0x021CD17C
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F324
@@ -3914,18 +3914,18 @@ ov00_func_021CD17C: @ 0x021CD17C
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
 	str ip, [r2]
-	bl ov00_func_021CEB78
+	bl ChanceDeck_Build
 	pop {r4, pc}
 	.global ov00_data_021CD1B0
 ov00_data_021CD1B0: @ 0x021CD1B0
 	.word 0x0219C980
 
-	arm_func_start ov00_func_021CD1B4
-ov00_func_021CD1B4: @ 0x021CD1B4
+	arm_func_start Chance_Free
+Chance_Free: @ 0x021CD1B4
 	bx lr
 
-	arm_func_start ov00_func_021CD1B8
-ov00_func_021CD1B8: @ 0x021CD1B8
+	arm_func_start Chance_Begin
+Chance_Begin: @ 0x021CD1B8
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -3941,7 +3941,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	mov r0, #0
 	str r0, [r5, #0x20]
 	add r0, r5, #0x108
-	bl ov00_func_021CB748
+	bl ChanceSub_Init
 	ldr r0, [r5, #0x28]
 	mov r2, #0
 	ldr r0, [r0, #0x2c4]
@@ -3996,7 +3996,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	bl File_LoadToHeapAligned
 	str r0, [r5, #0x1cc]
 	mov r0, #0x16
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	bl ov00_func_021D9F54
 	str r0, [r5, #0x24]
 	ldr r0, ov00_data_021CD450
@@ -4126,8 +4126,8 @@ ov00_data_021CD45C: @ 0x021CD45C
 ov00_data_021CD460: @ 0x021CD460
 	.word 0x0000294A
 
-	arm_func_start ov00_func_021CD464
-ov00_func_021CD464: @ 0x021CD464
+	arm_func_start Chance_End
+Chance_End: @ 0x021CD464
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x2c]
@@ -4186,7 +4186,7 @@ ov00_func_021CD464: @ 0x021CD464
 	mov r1, #0
 	bl Smap_SetCurrentDistrict
 	add r0, r4, #0x108
-	bl ov00_func_021CB7C4
+	bl ChanceSub_Free
 	ldr r0, [r4, #0x24]
 	mov r1, #1
 	bl ov00_func_021D9908
@@ -4195,8 +4195,8 @@ ov00_func_021CD464: @ 0x021CD464
 ov00_data_021CD548: @ 0x021CD548
 	.word 0x0222CDFC
 
-	arm_func_start ov00_func_021CD54C
-ov00_func_021CD54C: @ 0x021CD54C
+	arm_func_start Chance_ReadKeys
+Chance_ReadKeys: @ 0x021CD54C
 	push {r3, lr}
 	ldr ip, [r0, #0x14]
 	cmp ip, #7
@@ -4225,20 +4225,20 @@ ov00_func_021CD54C: @ 0x021CD54C
 .L_021CD58C:
 	b .L_021CD5A8
 .L_021CD590:
-	bl ov00_func_021CDBDC
+	bl Chance_ReadPickCardKeys
 	pop {r3, pc}
 .L_021CD598:
-	bl ov00_func_021CDE80
+	bl Chance_ReadBonusKeys
 	pop {r3, pc}
 .L_021CD5A0:
-	bl ov00_func_021CE804
+	bl Chance_ReadWaitKeys
 	pop {r3, pc}
 .L_021CD5A8:
-	bl ov00_func_021CE89C
+	bl Chance_ReadSubKeys
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021CD5B0
-ov00_func_021CD5B0: @ 0x021CD5B0
+	arm_func_start Chance_Update
+Chance_Update: @ 0x021CD5B0
 	push {r3, lr}
 	ldr r3, [r0, #0x14]
 	cmp r3, #8
@@ -4264,25 +4264,25 @@ ov00_func_021CD5B0: @ 0x021CD5B0
 .L_021CD5E4:
 	b .L_021CD620
 .L_021CD5E8:
-	bl ov00_func_021CD91C
+	bl Chance_UpdateScrollX
 	b .L_021CD638
 .L_021CD5F0:
-	bl ov00_func_021CDA0C
+	bl Chance_UpdateResetDeck
 	b .L_021CD638
 .L_021CD5F8:
-	bl ov00_func_021CDCE4
+	bl Chance_UpdatePickCard
 	b .L_021CD638
 .L_021CD600:
 	bl Chance_SpecialBonus
 	b .L_021CD638
 .L_021CD608:
-	bl ov00_func_021CE718
+	bl Chance_UpdateScrollY
 	b .L_021CD638
 .L_021CD610:
-	bl ov00_func_021CE854
+	bl Chance_UpdateWaitA
 	b .L_021CD638
 .L_021CD618:
-	bl ov00_func_021CE8AC
+	bl Chance_RunCardHandler
 	b .L_021CD638
 .L_021CD620:
 	ldr r0, [r0, #0x28]
@@ -4295,8 +4295,8 @@ ov00_func_021CD5B0: @ 0x021CD5B0
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021CD640
-ov00_func_021CD640: @ 0x021CD640
+	arm_func_start Chance_Draw
+Chance_Draw: @ 0x021CD640
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -4322,7 +4322,7 @@ ov00_func_021CD640: @ 0x021CD640
 .L_021CD678:
 	b .L_021CD700
 .L_021CD67C:
-	bl ov00_func_021CECB8
+	bl Chance_DrawBoard
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021CD688:
@@ -4340,28 +4340,28 @@ ov00_func_021CD640: @ 0x021CD640
 	mov r1, #0
 	bl func_02030724
 	mov r0, r4
-	bl ov00_func_021CECB8
+	bl Chance_DrawBoard
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021CD6CC:
-	bl ov00_func_021CECB8
+	bl Chance_DrawBoard
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021CD6D8:
-	bl ov00_func_021CEAD4
+	bl Chance_DrawCard
 	mov r0, r4
-	bl ov00_func_021CECB8
+	bl Chance_DrawBoard
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021CD6EC:
-	bl ov00_func_021CEAD4
+	bl Chance_DrawCard
 	mov r0, r4
-	bl ov00_func_021CECB8
+	bl Chance_DrawBoard
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021CD700:
 	add r0, r4, #0x108
-	bl ov00_func_021CBDE8
+	bl ChanceSub_Draw
 .L_021CD708:
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -4411,7 +4411,7 @@ Chance_PromptPickCard: @ 0x021CD710
 	b .L_021CD8D0
 .L_021CD780:
 	mov r0, r5
-	bl ov00_func_021CD8F8
+	bl Chance_InitScrollX
 	mov r0, #0x61
 	bl Snd_PlaySe
 	b .L_021CD8D8
@@ -4444,9 +4444,9 @@ Chance_PromptPickCard: @ 0x021CD710
 .L_021CD7F4:
 	ldr r1, [r5, #0x3c]
 	mov r0, r5
-	bl ov00_func_021CE938
+	bl Chance_LoadCardImage
 	mov r0, r5
-	bl ov00_func_021CE6F4
+	bl Chance_InitScrollY
 	b .L_021CD8D8
 .L_021CD80C:
 	ldr r1, [r5, #0x3c]
@@ -4500,11 +4500,11 @@ Chance_PromptPickCard: @ 0x021CD710
 	ldr r1, [r5, #0x28]
 	ldr r3, [r5, #0x3c]
 	add r0, r5, #0x108
-	bl ov00_func_021CB7E8
+	bl ChanceSub_Begin
 	b .L_021CD8D8
 .L_021CD8D0:
 	mov r0, r5
-	bl ov00_func_021CD464
+	bl Chance_End
 .L_021CD8D8:
 	str r4, [r5, #0x14]
 	pop {r3, r4, r5, pc}
@@ -4527,20 +4527,20 @@ ov00_data_021CD8F0: @ 0x021CD8F0
 ov00_data_021CD8F4: @ 0x021CD8F4
 	.word 0x0222402C
 
-	arm_func_start ov00_func_021CD8F8
-ov00_func_021CD8F8: @ 0x021CD8F8
+	arm_func_start Chance_InitScrollX
+Chance_InitScrollX: @ 0x021CD8F8
 	push {r4, lr}
 	mov r2, #0
 	mov r4, r0
 	sub r1, r2, #0xa0
 	str r2, [r4, #0x44]
 	str r1, [r4, #0x48]
-	bl ov00_func_021CEC8C
+	bl Chance_ScrollFromOffset
 	strh r0, [r4, #0x54]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CD91C
-ov00_func_021CD91C: @ 0x021CD91C
+	arm_func_start Chance_UpdateScrollX
+Chance_UpdateScrollX: @ 0x021CD91C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x28
 	ldr r4, ov00_data_021CDA04
@@ -4578,7 +4578,7 @@ ov00_func_021CD91C: @ 0x021CD91C
 	add r1, r1, #1
 	str r1, [r5, #0x44]
 	ldr r1, [r5, #0x48]
-	bl ov00_func_021CEC8C
+	bl Chance_ScrollFromOffset
 	strh r0, [r5, #0x54]
 	ldr r0, [r5, #0x44]
 	cmp r0, #0x13
@@ -4611,8 +4611,8 @@ ov00_data_021CDA04: @ 0x021CDA04
 ov00_data_021CDA08: @ 0x021CDA08
 	.word 0x022289E0
 
-	arm_func_start ov00_func_021CDA0C
-ov00_func_021CDA0C: @ 0x021CDA0C
+	arm_func_start Chance_UpdateResetDeck
+Chance_UpdateResetDeck: @ 0x021CDA0C
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x18]
@@ -4637,15 +4637,15 @@ ov00_func_021CDA0C: @ 0x021CDA0C
 	str r0, [r4, #0x18]
 	pop {r4, pc}
 .L_021CDA64:
-	bl ov00_func_021CDA98
+	bl Chance_ResetCellSpiralStep
 	mov r0, r4
-	bl ov00_func_021CDA98
+	bl Chance_ResetCellSpiralStep
 	pop {r4, pc}
 .L_021CDA74:
 	ldr r1, ov00_data_021CDA94
 	ldr r1, [r1, #0x20]
 	lsr r1, r1, #4
-	bl ov00_func_021CEB78
+	bl ChanceDeck_Build
 	mov r0, r4
 	mov r1, #3
 	bl Chance_PromptPickCard
@@ -4654,8 +4654,8 @@ ov00_func_021CDA0C: @ 0x021CDA0C
 ov00_data_021CDA94: @ 0x021CDA94
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CDA98
-ov00_func_021CDA98: @ 0x021CDA98
+	arm_func_start Chance_ResetCellSpiralStep
+Chance_ResetCellSpiralStep: @ 0x021CDA98
 	ldr r1, [r0, #0x18]
 	cmp r1, #1
 	bxne lr
@@ -4765,8 +4765,8 @@ ov00_func_021CDA98: @ 0x021CDA98
 ov00_data_021CDBD8: @ 0x021CDBD8
 	.word 0x022289E4
 
-	arm_func_start ov00_func_021CDBDC
-ov00_func_021CDBDC: @ 0x021CDBDC
+	arm_func_start Chance_ReadPickCardKeys
+Chance_ReadPickCardKeys: @ 0x021CDBDC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, [r7, #0x28]
@@ -4836,8 +4836,8 @@ ov00_func_021CDBDC: @ 0x021CDBDC
 ov00_data_021CDCE0: @ 0x021CDCE0
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CDCE4
-ov00_func_021CDCE4: @ 0x021CDCE4
+	arm_func_start Chance_UpdatePickCard
+Chance_UpdatePickCard: @ 0x021CDCE4
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	ldr r5, [r6]
@@ -4942,7 +4942,7 @@ ov00_func_021CDCE4: @ 0x021CDCE4
 	bl ov00_func_021CE0B0
 	str r0, [r4, #0x40]
 	mov r0, r4
-	bl ov00_func_021CE568
+	bl Chance_LoadCardSprites
 	pop {r4, r5, r6, pc}
 .L_021CDE5C:
 	ldr r0, [r4, #0x5c]
@@ -4963,8 +4963,8 @@ ov00_data_021CDE78: @ 0x021CDE78
 ov00_data_021CDE7C: @ 0x021CDE7C
 	.word 0x021BA7F4
 
-	arm_func_start ov00_func_021CDE80
-ov00_func_021CDE80: @ 0x021CDE80
+	arm_func_start Chance_ReadBonusKeys
+Chance_ReadBonusKeys: @ 0x021CDE80
 	push {r3, lr}
 	ldr ip, [r0, #0x28]
 	ldr r2, [r0, #0x18]
@@ -5119,7 +5119,7 @@ Chance_SpecialBonus: @ 0x021CDF10
 	pop {r3, r4, r5, r6, pc}
 .L_021CE08C:
 	mov r0, r4
-	bl ov00_func_021CE64C
+	bl ChanceDeck_ClearMarkBits
 	mov r0, r4
 	mov r1, #5
 	bl Chance_PromptPickCard
@@ -5138,7 +5138,7 @@ ov00_func_021CE0B0: @ 0x021CE0B0
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x14
 	mov r4, r0
-	bl ov00_func_021CE64C
+	bl ChanceDeck_ClearMarkBits
 	ldr r5, ov00_data_021CE560
 	add r3, sp, #0
 	mov r2, #4
@@ -5474,8 +5474,8 @@ ov00_data_021CE560: @ 0x021CE560
 ov00_data_021CE564: @ 0x021CE564
 	.word 0x022289E4
 
-	arm_func_start ov00_func_021CE568
-ov00_func_021CE568: @ 0x021CE568
+	arm_func_start Chance_LoadCardSprites
+Chance_LoadCardSprites: @ 0x021CE568
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r2, [sl, #0x34]
@@ -5540,8 +5540,8 @@ ov00_func_021CE568: @ 0x021CE568
 ov00_data_021CE648: @ 0x021CE648
 	.word 0x022289E4
 
-	arm_func_start ov00_func_021CE64C
-ov00_func_021CE64C: @ 0x021CE64C
+	arm_func_start ChanceDeck_ClearMarkBits
+ChanceDeck_ClearMarkBits: @ 0x021CE64C
 	ldr r3, ov00_data_021CE67C
 	mov r2, #0
 .L_021CE654:
@@ -5601,20 +5601,20 @@ ov00_func_021CE6B4: @ 0x021CE6B4
 ov00_data_021CE6F0: @ 0x021CE6F0
 	.word 0x022289E4
 
-	arm_func_start ov00_func_021CE6F4
-ov00_func_021CE6F4: @ 0x021CE6F4
+	arm_func_start Chance_InitScrollY
+Chance_InitScrollY: @ 0x021CE6F4
 	push {r4, lr}
 	mov r2, #0
 	mov r4, r0
 	sub r1, r2, #0xa0
 	str r2, [r4, #0x44]
 	str r1, [r4, #0x48]
-	bl ov00_func_021CEC8C
+	bl Chance_ScrollFromOffset
 	strh r0, [r4, #0x56]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CE718
-ov00_func_021CE718: @ 0x021CE718
+	arm_func_start Chance_UpdateScrollY
+Chance_UpdateScrollY: @ 0x021CE718
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x18
 	ldr r4, ov00_data_021CE7FC
@@ -5651,7 +5651,7 @@ ov00_func_021CE718: @ 0x021CE718
 	add r1, r1, #1
 	str r1, [r5, #0x44]
 	ldr r1, [r5, #0x48]
-	bl ov00_func_021CEC8C
+	bl Chance_ScrollFromOffset
 	strh r0, [r5, #0x56]
 	ldr r0, [r5, #0x44]
 	cmp r0, #0xb
@@ -5685,8 +5685,8 @@ ov00_data_021CE7FC: @ 0x021CE7FC
 ov00_data_021CE800: @ 0x021CE800
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CE804
-ov00_func_021CE804: @ 0x021CE804
+	arm_func_start Chance_ReadWaitKeys
+Chance_ReadWaitKeys: @ 0x021CE804
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -5710,8 +5710,8 @@ ov00_func_021CE804: @ 0x021CE804
 ov00_data_021CE850: @ 0x021CE850
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CE854
-ov00_func_021CE854: @ 0x021CE854
+	arm_func_start Chance_UpdateWaitA
+Chance_UpdateWaitA: @ 0x021CE854
 	push {r4, lr}
 	ldr r2, [r1]
 	mov r4, r0
@@ -5732,21 +5732,21 @@ ov00_func_021CE854: @ 0x021CE854
 	bl Chance_PromptPickCard
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021CE89C
-ov00_func_021CE89C: @ 0x021CE89C
+	arm_func_start Chance_ReadSubKeys
+Chance_ReadSubKeys: @ 0x021CE89C
 	ldr ip, ov00_data_021CE8A8
 	add r0, r0, #0x108
 	bx ip
 	.global ov00_data_021CE8A8
 ov00_data_021CE8A8: @ 0x021CE8A8
-	.word ov00_func_021CB824
+	.word ChanceSub_ReadKeys
 
-	arm_func_start ov00_func_021CE8AC
-ov00_func_021CE8AC: @ 0x021CE8AC
+	arm_func_start Chance_RunCardHandler
+Chance_RunCardHandler: @ 0x021CE8AC
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x108
-	bl ov00_func_021CB9F4
+	bl ChanceSub_Update
 	cmp r0, #0
 	popne {r4, pc}
 	ldr r0, [r4, #0x3c]
@@ -5777,14 +5777,14 @@ ov00_func_021CE8AC: @ 0x021CE8AC
 	ldr r1, [r4, #0x28]
 	ldr r3, [r4, #0x3c]
 	add r0, r4, #0x108
-	bl ov00_func_021CB7E8
+	bl ChanceSub_Begin
 	pop {r4, pc}
 	.global ov00_data_021CE934
 ov00_data_021CE934: @ 0x021CE934
 	.word 0x0222402C
 
-	arm_func_start ov00_func_021CE938
-ov00_func_021CE938: @ 0x021CE938
+	arm_func_start Chance_LoadCardImage
+Chance_LoadCardImage: @ 0x021CE938
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x100
 	mov r6, r0
@@ -5902,8 +5902,8 @@ ov00_data_021CEACC: @ 0x021CEACC
 ov00_data_021CEAD0: @ 0x021CEAD0
 	.word 0x050001A0
 
-	arm_func_start ov00_func_021CEAD4
-ov00_func_021CEAD4: @ 0x021CEAD4
+	arm_func_start Chance_DrawCard
+Chance_DrawCard: @ 0x021CEAD4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -5949,8 +5949,8 @@ ov00_func_021CEAD4: @ 0x021CEAD4
 ov00_data_021CEB74: @ 0x021CEB74
 	.word 0x021A21D0
 
-	arm_func_start ov00_func_021CEB78
-ov00_func_021CEB78: @ 0x021CEB78
+	arm_func_start ChanceDeck_Build
+ChanceDeck_Build: @ 0x021CEB78
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r1
 	mov r7, r0
@@ -6031,8 +6031,8 @@ ov00_data_021CEC84: @ 0x021CEC84
 ov00_data_021CEC88: @ 0x021CEC88
 	.word 0x00269EC3
 
-	arm_func_start ov00_func_021CEC8C
-ov00_func_021CEC8C: @ 0x021CEC8C
+	arm_func_start Chance_ScrollFromOffset
+Chance_ScrollFromOffset: @ 0x021CEC8C
 	mvn r0, #0xbf
 	cmp r1, r0
 	ble .L_021CECB0
@@ -6046,8 +6046,8 @@ ov00_func_021CEC8C: @ 0x021CEC8C
 	mov r0, #0xc0
 	bx lr
 
-	arm_func_start ov00_func_021CECB8
-ov00_func_021CECB8: @ 0x021CECB8
+	arm_func_start Chance_DrawBoard
+Chance_DrawBoard: @ 0x021CECB8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sl, r0
@@ -6149,8 +6149,8 @@ ov00_data_021CEE08: @ 0x021CEE08
 ov00_data_021CEE0C: @ 0x021CEE0C
 	.word 0x04000280
 
-	arm_func_start ov00_func_021CEE10
-ov00_func_021CEE10: @ 0x021CEE10
+	arm_func_start ChanceDeck_SaveTo
+ChanceDeck_SaveTo: @ 0x021CEE10
 	push {r3, lr}
 	ldr r0, ov00_data_021CEE78
 	mov r3, r1
@@ -6185,8 +6185,8 @@ ov00_data_021CEE78: @ 0x021CEE78
 ov00_data_021CEE7C: @ 0x021CEE7C
 	.word 0x022289E0
 
-	arm_func_start ov00_func_021CEE80
-ov00_func_021CEE80: @ 0x021CEE80
+	arm_func_start ChanceDeck_LoadFrom
+ChanceDeck_LoadFrom: @ 0x021CEE80
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r1
 	ldr r1, ov00_data_021CEF54
@@ -6252,8 +6252,8 @@ ov00_data_021CEF58: @ 0x021CEF58
 ov00_data_021CEF5C: @ 0x021CEF5C
 	.word 0x022289E0
 
-	arm_func_start ov00_func_021CEF60
-ov00_func_021CEF60: @ 0x021CEF60
+	arm_func_start ChanceDeck_GetCellOwner
+ChanceDeck_GetCellOwner: @ 0x021CEF60
 	push {r3, lr}
 	ldr r2, ov00_data_021CEFD4
 	mov r3, #0
@@ -6297,8 +6297,8 @@ ov00_data_021CEFDC: @ 0x021CEFDC
 ov00_data_021CEFE0: @ 0x021CEFE0
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021CEFE4
-ov00_func_021CEFE4: @ 0x021CEFE4
+	arm_func_start ChanceBg_SetRegisters
+ChanceBg_SetRegisters: @ 0x021CEFE4
 	push {r3, lr}
 	ldr ip, ov00_data_021CF030
 	mov lr, #0
@@ -6325,8 +6325,8 @@ ov00_data_021CF030: @ 0x021CF030
 ov00_data_021CF034: @ 0x021CF034
 	.word 0x00009804
 
-	arm_func_start ov00_func_021CF038
-ov00_func_021CF038: @ 0x021CF038
+	arm_func_start ChanceBg_LoadScreens
+ChanceBg_LoadScreens: @ 0x021CF038
 	push {r3, lr}
 	ldr r0, ov00_data_021CF0A0
 	mov r1, #0x4000
@@ -6375,8 +6375,8 @@ ov00_data_021CF0B4: @ 0x021CF0B4
 ov00_data_021CF0B8: @ 0x021CF0B8
 	.word 0x04000014
 
-	arm_func_start ov00_func_021CF0BC
-ov00_func_021CF0BC: @ 0x021CF0BC
+	arm_func_start ChanceEvt_None
+ChanceEvt_None: @ 0x021CF0BC
 	mov r0, #0x19
 	bx lr
 
@@ -6409,8 +6409,8 @@ ov00_data_021CF110: @ 0x021CF110
 ov00_data_021CF114: @ 0x021CF114
 	.word 0x00001003
 
-	arm_func_start ov00_func_021CF118
-ov00_func_021CF118: @ 0x021CF118
+	arm_func_start ChanceEvt_MoveAgain
+ChanceEvt_MoveAgain: @ 0x021CF118
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -6596,7 +6596,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	cmp r1, #0
 	bne .L_021CF3DC
 	add r0, r4, #0x108
-	bl ov00_func_021CCB88
+	bl ChanceSub_ClearPickState
 	mov r0, r4
 	bl ChanceEvt_SetSquarePickFilter
 	ldr r0, [r4, #0x3c]
@@ -6665,7 +6665,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	b .L_021CF648
 .L_021CF40C:
 	add r0, r4, #0x108
-	bl ov00_func_021CCB88
+	bl ChanceSub_ClearPickState
 	add r0, r4, #0x108
 	mov r1, #0
 	bl ov00_func_021CD050
@@ -6764,7 +6764,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	ldrsh r3, [r0, #0x8c]
 	ldrb r2, [r2, #0xc]
 	add r0, r4, #0x108
-	bl ov00_func_021CC678
+	bl ChanceSub_InitMove0F
 	add sp, sp, #4
 	mov r0, #0xf
 	pop {r3, r4, pc}
@@ -6775,7 +6775,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	ldrsh r3, [r0, #0x8c]
 	ldrb r2, [r2, #0xc]
 	add r0, r4, #0x108
-	bl ov00_func_021CC370
+	bl ChanceSub_InitLiftMove
 	add sp, sp, #4
 	mov r0, #0xe
 	pop {r3, r4, pc}
@@ -6789,7 +6789,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	ldrsh r3, [r0, #0x8c]
 	ldrb r2, [r2, #0xc]
 	add r0, r4, #0x108
-	bl ov00_func_021CC370
+	bl ChanceSub_InitLiftMove
 	add sp, sp, #4
 	mov r0, #0xe
 	pop {r3, r4, pc}
@@ -6865,8 +6865,8 @@ ov00_data_021CF6A8: @ 0x021CF6A8
 ov00_data_021CF6AC: @ 0x021CF6AC
 	.word 0x00001005
 
-	arm_func_start ov00_func_021CF6B0
-ov00_func_021CF6B0: @ 0x021CF6B0
+	arm_func_start ChanceEvt_GiveMoneyToPlayer
+ChanceEvt_GiveMoneyToPlayer: @ 0x021CF6B0
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -7094,8 +7094,8 @@ ov00_data_021CF970: @ 0x021CF970
 ov00_data_021CF974: @ 0x021CF974
 	.word 0x0000109F
 
-	arm_func_start ov00_func_021CF978
-ov00_func_021CF978: @ 0x021CF978
+	arm_func_start ChanceEvt_DiceIncome
+ChanceEvt_DiceIncome: @ 0x021CF978
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -7152,7 +7152,7 @@ ov00_func_021CF978: @ 0x021CF978
 .L_021CFA38:
 	ldr r0, ov00_data_021CFA68
 	mov r1, #0
-	bl ov00_func_021CA8F8
+	bl Dice_SetVisible
 	ldr r0, [r4, #0x28]
 	mov r1, r5
 	bl Player_AddCash
@@ -7175,8 +7175,8 @@ ov00_data_021CFA64: @ 0x021CFA64
 ov00_data_021CFA68: @ 0x021CFA68
 	.word 0x022281C0
 
-	arm_func_start ov00_func_021CFA6C
-ov00_func_021CFA6C: @ 0x021CFA6C
+	arm_func_start ChanceEvt_Invest
+ChanceEvt_Invest: @ 0x021CFA6C
 	cmp r1, #0
 	moveq r0, #0xa
 	bxeq lr
@@ -7285,7 +7285,7 @@ ChanceEvt_AreaSlotRaise10: @ 0x021CFB0C
 	add r0, r4, #0x108
 	ldrsh r1, [r1, #0x16]
 	mov r2, #0x14
-	bl ov00_func_021CC41C
+	bl ChanceSub_SetCamDistrict
 	ldr r0, [r4, #0xb8]
 	smlabb r1, r6, r5, r7
 	add r2, r0, #1
@@ -7502,7 +7502,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	b .L_021D00A8
 .L_021CFE6C:
 	add r0, r5, #0x108
-	bl ov00_func_021CCB88
+	bl ChanceSub_ClearPickState
 	add r0, r5, #0x108
 	mov r1, #1
 	bl ov00_func_021CD050
@@ -7549,7 +7549,7 @@ ChanceEvt_SellShop: @ 0x021CFD1C
 	str r0, [r5, #0xd8]
 	add r0, r5, #0x108
 	mov r1, #0x11
-	bl ov00_func_021CC434
+	bl ChanceSub_CamSetPresetOnly
 	ldr r0, [r5, #0x3c]
 	cmp r0, #0x21
 	bhi .L_021CFF58
@@ -7706,8 +7706,8 @@ ov00_data_021D00E0: @ 0x021D00E0
 ov00_data_021D00E4: @ 0x021D00E4
 	.word 0x0000101D
 
-	arm_func_start ov00_func_021D00E8
-ov00_func_021D00E8: @ 0x021D00E8
+	arm_func_start ChanceEvt_OwnShopsOneTurnFee
+ChanceEvt_OwnShopsOneTurnFee: @ 0x021D00E8
 	push {r4, lr}
 	ldr ip, [r0, #0x28]
 	cmp r1, #0
@@ -7850,7 +7850,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 	b .L_021D048C
 .L_021D028C:
 	add r0, r4, #0x108
-	bl ov00_func_021CCB88
+	bl ChanceSub_ClearPickState
 	add r0, r4, #0x108
 	mov r1, #3
 	bl ov00_func_021CD050
@@ -7911,7 +7911,7 @@ ChanceEvt_RaiseShopPrice: @ 0x021D01F4
 .L_021D036C:
 	add r0, r4, #0x108
 	mov r1, #0x13
-	bl ov00_func_021CC434
+	bl ChanceSub_CamSetPresetOnly
 	ldr r0, ov00_data_021D04E8
 	mov r1, #1
 	bl BoardMsg_SetChoice
@@ -8075,7 +8075,7 @@ ChanceEvt_GetAreaStock: @ 0x021D0508
 	mov r2, #0x14
 	smulbb r5, r1, r3
 	ldr r6, [ip, #0x1a0]
-	bl ov00_func_021CC41C
+	bl ChanceSub_SetCamDistrict
 	ldr r1, [r4, #0xb8]
 	ldr r0, ov00_data_021D0618
 	add r2, r1, #1
@@ -8219,8 +8219,8 @@ ov00_data_021D0724: @ 0x021D0724
 ov00_data_021D0728: @ 0x021D0728
 	.word 0x0000100C
 
-	arm_func_start ov00_func_021D072C
-ov00_func_021D072C: @ 0x021D072C
+	arm_func_start ChanceEvt_PlaceExtraChara4
+ChanceEvt_PlaceExtraChara4: @ 0x021D072C
 	ldr ip, ov00_data_021D073C
 	ldr r2, [r0, #0x28]
 	mov r3, #4
@@ -8271,7 +8271,7 @@ ChanceEvt_PickOtherPlayerSquare: @ 0x021D0740
 	add r0, r2, #0x100
 	ldrsh r2, [r0, #0xbe]
 	add r0, r4, #0x108
-	bl ov00_func_021CC370
+	bl ChanceSub_InitLiftMove
 	mov r0, #1
 	str r0, [r4, #0x20]
 	ldr r1, [r4, #0xb8]
@@ -8418,7 +8418,7 @@ ChanceEvt_AreaSlot: @ 0x021D0824
 	add r0, r4, #0x108
 	ldrsh r1, [r1, #0x16]
 	mov r2, #0x14
-	bl ov00_func_021CC41C
+	bl ChanceSub_SetCamDistrict
 	ldr r0, ov00_data_021D0A50
 	add r1, r6, r5
 	bl Smap_SetCurrentDistrict
@@ -8721,7 +8721,7 @@ ChanceEvt_AreaSlot2: @ 0x021D0BAC
 	ldr r3, [r4, #0xd8]
 	add r0, r4, #0x108
 	add r2, r6, r5
-	bl ov00_func_021CD060
+	bl ChanceSub_CalcStockChange
 	add sp, sp, #4
 	mov r0, #0xd
 	pop {r3, r4, r5, r6, pc}
@@ -8927,7 +8927,7 @@ ChanceEvt_AreaPriceChange: @ 0x021D0E60
 .L_021D0F94:
 	add r0, r4, #0x108
 	mov r1, #0x11
-	bl ov00_func_021CC434
+	bl ChanceSub_CamSetPresetOnly
 	ldr r0, [r4, #0x110]
 	cmp r0, #0
 	moveq r0, #5
@@ -8936,7 +8936,7 @@ ChanceEvt_AreaPriceChange: @ 0x021D0E60
 .L_021D0FB4:
 	add r0, r4, #0x108
 	mov r1, #0x12
-	bl ov00_func_021CC434
+	bl ChanceSub_CamSetPresetOnly
 	ldr r0, [r4, #0x110]
 	cmp r0, #0
 	bne .L_021D1120
@@ -8974,7 +8974,7 @@ ChanceEvt_AreaPriceChange: @ 0x021D0E60
 	ldrb r1, [r0, #0xc]
 	add r0, r4, #0x108
 	mov r2, #0x13
-	bl ov00_func_021CC444
+	bl ChanceSub_CamLookAtSquare
 	mov r0, #6
 	str r0, [r4, #0xb8]
 	mov r0, #0xc
@@ -9242,8 +9242,8 @@ ov00_data_021D1384: @ 0x021D1384
 ov00_data_021D1388: @ 0x021D1388
 	.word 0x0000104C
 
-	arm_func_start ov00_func_021D138C
-ov00_func_021D138C: @ 0x021D138C
+	arm_func_start ChanceEvt_MoveExtraSteps
+ChanceEvt_MoveExtraSteps: @ 0x021D138C
 	cmp r1, #0
 	moveq r0, #0
 	bxeq lr
@@ -9336,7 +9336,7 @@ ChanceEvt_PayToGoToBank: @ 0x021D13D8
 	ldrsh r1, [r0, #0xbe]
 	ldrsh r3, [r0, #0x8c]
 	add r0, r4, #0x108
-	bl ov00_func_021CC370
+	bl ChanceSub_InitLiftMove
 	mov r0, #0x14
 	bl Snd_PlayStrm
 	mov r0, #1
@@ -9365,8 +9365,8 @@ ov00_data_021D1518: @ 0x021D1518
 ov00_data_021D151C: @ 0x021D151C
 	.word 0x00001050
 
-	arm_func_start ov00_func_021D1520
-ov00_func_021D1520: @ 0x021D1520
+	arm_func_start ChanceEvt_StockDividend
+ChanceEvt_StockDividend: @ 0x021D1520
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -9636,7 +9636,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	b .L_021D19EC
 .L_021D1870:
 	add r0, r4, #0x108
-	bl ov00_func_021CCB88
+	bl ChanceSub_ClearPickState
 	add r0, r4, #0x108
 	mov r1, #2
 	bl ov00_func_021CD050
@@ -9652,7 +9652,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 .L_021D18A8:
 	add r0, r4, #0x108
 	mov r1, #0x11
-	bl ov00_func_021CC434
+	bl ChanceSub_CamSetPresetOnly
 	ldr r0, [r4, #0x140]
 	cmp r0, #1
 	bne .L_021D1904
@@ -10074,7 +10074,7 @@ ChanceEvt_Income500Or50: @ 0x021D1D24
 .L_021D1DC4:
 	add r0, r4, #0x108
 	mov r1, #0x17
-	bl ov00_func_021CC434
+	bl ChanceSub_CamSetPresetOnly
 	ldr r0, [r4, #0x110]
 	cmp r0, #0
 	bne .L_021D1E78
@@ -10324,7 +10324,7 @@ ChanceEvt_ShopPriceDown50: @ 0x021D20A4
 	ldr r1, [r4, #0xbc]
 	add r0, r4, #0x108
 	mov r2, #0x7f
-	bl ov00_func_021CC410
+	bl ChanceSub_SetCamSquare
 	add sp, sp, #0x20
 	mov r0, #0x13
 	pop {r4, pc}
@@ -10390,7 +10390,7 @@ ChanceEvt_ShopPriceDown50: @ 0x021D20A4
 .L_021D21B8:
 	add r0, r4, #0x108
 	mov r1, #0x11
-	bl ov00_func_021CC434
+	bl ChanceSub_CamSetPresetOnly
 	ldr r0, [r4, #0x110]
 	cmp r0, #0
 	bne .L_021D2264

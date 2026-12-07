@@ -5690,7 +5690,7 @@ ov00_func_02217228: @ 0x02217228
 	ldr r0, [r0, #0x890]
 	cmp r0, #0
 	blt .L_0221726C
-	bl ov00_func_021CEF60
+	bl ChanceDeck_GetCellOwner
 	cmp r0, #7
 	bne .L_0221726C
 	ldr r0, [sp, #8]
@@ -5712,7 +5712,7 @@ ov00_func_02217228: @ 0x02217228
 	add sl, r4, r8
 .L_02217290:
 	add r0, r7, sb
-	bl ov00_func_021CEF60
+	bl ChanceDeck_GetCellOwner
 	strb r0, [sl, r7, lsl #3]
 	add r7, r7, #1
 	cmp r7, #8

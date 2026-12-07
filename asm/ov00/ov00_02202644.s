@@ -37,7 +37,7 @@ EtcItadakiPanel_Draw: @ 0x02202644
 	ldr r1, ov00_data_022028B8
 	mov r3, r2
 	mov r0, #6
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	ldr r1, [r4, #0x28]
 	mov r0, #1
 	str r1, [sp]
@@ -81,7 +81,7 @@ EtcItadakiPanel_Draw: @ 0x02202644
 	ldr r1, ov00_data_022028B8
 	mov r3, r2
 	mov r0, #6
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	ldr r1, [r4, #0x28]
 	mov r0, #1
 	str r1, [sp]
@@ -129,7 +129,7 @@ EtcItadakiPanel_Draw: @ 0x02202644
 	ldr r1, ov00_data_022028B8
 	mov r3, r2
 	mov r0, #6
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	ldr r1, [r4, #0x28]
 	mov r0, #1
 	str r1, [sp]
@@ -359,7 +359,7 @@ MisePanel_Draw: @ 0x02202A68
 	mov r0, #3
 	mov r2, #9
 	mov r3, #4
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	ldr r0, [sl, #0x19c]
 	add r1, r4, #0x10
 	mov r2, #4
@@ -1755,7 +1755,7 @@ EtcLevelPanel_Draw: @ 0x02203DE8
 	mov r0, #6
 	mov r2, #0x10
 	mov r3, #3
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	ldr r1, [r5, #0x2c]
 	mov r0, #1
 	str r1, [sp]
@@ -2024,7 +2024,7 @@ ov00_func_02204030: @ 0x02204030
 	ldr r1, ov00_data_02204288
 	str r2, [r0, #0x10]
 	ldm r1, {r1, r2}
-	bl ov00_func_021DA29C
+	bl BoardCursor_ResetSmoothing
 	add sp, sp, #0x14
 	pop {r4, r5, pc}
 .L_02204234:
@@ -2036,7 +2036,7 @@ ov00_func_02204030: @ 0x02204030
 	ldr r1, ov00_data_02204288
 	str r2, [r0, #0x10]
 	ldm r1, {r1, r2}
-	bl ov00_func_021DA29C
+	bl BoardCursor_ResetSmoothing
 	add sp, sp, #0x14
 	pop {r4, r5, pc}
 	.global ov00_data_02204260
@@ -3675,12 +3675,12 @@ EtcKabukaPanel_Draw: @ 0x02205774
 	mov r0, #0xa
 	mov r2, #0xe
 	mov r3, #3
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	mov r2, #2
 	mov r3, r2
 	add r1, r4, #0x294
 	mov r0, #0xa
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	mov r5, #0x49000
 	b .L_02205830
 .L_022057F0:
@@ -3693,12 +3693,12 @@ EtcKabukaPanel_Draw: @ 0x02205774
 	mov r0, #9
 	mov r2, #0xe
 	mov r3, #3
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	mov r2, #2
 	mov r3, r2
 	add r1, r4, #0x214
 	mov r0, #9
-	bl ov00_func_021DA3B0
+	bl BgMap_SetRectPalette
 	mov r5, #0x38000
 .L_02205830:
 	ldr r4, [sl, #0x58]
@@ -3954,7 +3954,7 @@ ov00_func_02205ACC: @ 0x02205ACC
 	str r1, [r0, #0x10]
 	ldr r1, ov00_data_02205BEC
 	ldm r1, {r1, r2}
-	bl ov00_func_021DA29C
+	bl BoardCursor_ResetSmoothing
 	add sp, sp, #0x10
 	pop {r3, r4, r5, pc}
 	.global ov00_data_02205BD4

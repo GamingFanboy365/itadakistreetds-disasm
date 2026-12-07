@@ -8563,7 +8563,7 @@ ov00_func_02221AFC: @ 0x02221AFC
 	push {r4, lr}
 	mov r4, r0
 	str r1, [r4, #0x3b8]
-	bl ov00_func_021F7134
+	bl KabuList_GetCursorDistrict
 	ldr r1, [r4, #0x3b8]
 	ldr r1, [r1, #8]
 	subs r0, r1, r0
@@ -8970,7 +8970,7 @@ ov00_func_02222024: @ 0x02222024
 	mov r5, r1
 	mov r4, r2
 	mov r7, #0
-	bl ov00_func_021F7114
+	bl NumInput_GetCursorDigit
 	cmp r0, #0
 	beq .L_02222058
 	cmp r0, #1
@@ -9038,7 +9038,7 @@ ov00_func_02222024: @ 0x02222024
 .L_02222120:
 	cmp r4, #0
 	bne .L_02222130
-	bl ov00_func_021F7104
+	bl NumInput_GetEnteredValue
 	b .L_02222134
 .L_02222130:
 	bl ov00_func_021FAC6C
@@ -9056,11 +9056,11 @@ ov00_func_02222024: @ 0x02222024
 .L_0222215C:
 	cmp r4, #0
 	bne .L_02222170
-	bl ov00_func_021F7114
-	bl ov00_func_021F7124
+	bl NumInput_GetCursorDigit
+	bl NumInput_GetDigit
 	b .L_02222178
 .L_02222170:
-	bl ov00_func_021F7114
+	bl NumInput_GetCursorDigit
 	bl ov00_func_021FAC7C
 .L_02222178:
 	cmp r0, r7

@@ -330,7 +330,7 @@ ov00_func_021FA8B8: @ 0x021FA8B8
 	popne {r3, pc}
 	ldr r0, ov00_data_021FA8D8
 	mov r3, #1
-	bl ov00_func_021F7238
+	bl NotEnoughMoney_ReadKeys
 	pop {r3, pc}
 	.global ov00_data_021FA8D8
 ov00_data_021FA8D8: @ 0x021FA8D8
@@ -666,7 +666,7 @@ MoveAnywhere_Begin: @ 0x021FAC94
 	bl MIi_CpuClear32
 	str r4, [r5, #8]
 	mov r0, #1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	str r0, [r5, #0x14]
 	ldr r0, ov00_data_021FACE4
 	bl MisePanel_Close
@@ -861,7 +861,7 @@ Board_AskMoveAnywhere: @ 0x021FAE84
 	bl MisePanel_Close
 	ldr r0, ov00_data_021FAFF4
 	mov r1, #1
-	bl ov00_func_021E636C
+	bl SquareSelectCam_End
 .L_021FAEF4:
 	mov r0, #0
 	strh r0, [r6, #4]
@@ -900,7 +900,7 @@ Board_AskMoveAnywhere: @ 0x021FAE84
 	bl MisePanel_Close
 	ldr r0, ov00_data_021FAFF4
 	mov r1, #1
-	bl ov00_func_021E62D0
+	bl SquareSelectCam_Start
 .L_021FAF68:
 	mov r0, #4
 	mov r1, #1
@@ -926,13 +926,13 @@ Board_AskMoveAnywhere: @ 0x021FAE84
 	bl MisePanel_Close
 	ldr r0, ov00_data_021FAFF4
 	mov r1, #1
-	bl ov00_func_021E636C
+	bl SquareSelectCam_End
 	mov r0, r6
 	bl MoveAnywhere_StartFx
 	b .L_021FAFE4
 .L_021FAFD0:
 	ldr r0, [r6, #0x14]
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021FB000
 	mov r1, #0
 	bl Smap_SetCurrentSquare
@@ -1788,7 +1788,7 @@ BuyUnowned_Begin: @ 0x021FBABC
 	str r4, [r5, #0x1c]
 	bl Player_GetCashAndStock
 	mov r0, #0x17
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, r5
 	mov r1, #1
 	bl func_0204F33C
@@ -1863,7 +1863,7 @@ BuyUnowned_ReadKeys: @ 0x021FBB30
 	pop {r3, r4, r5, pc}
 .L_021FBBDC:
 	ldr r0, ov00_data_021FBBF4
-	bl ov00_func_021F8238
+	bl BuyShop_ReadKeys
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FBBE8
 ov00_data_021FBBE8: @ 0x021FBBE8
@@ -1950,11 +1950,11 @@ BuyUnowned_Update: @ 0x021FBBF8
 	movne ip, #0
 	ldr r0, ov00_data_021FBD2C
 	str ip, [r3, #0xc]
-	bl ov00_func_021F8318
+	bl BuyShop_Update
 	cmp r0, #0
 	bne .L_021FBD18
 	mov r0, #0x17
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021FBD2C
 	ldr r0, [r0, #0x38]
 	cmp r0, #0
@@ -2062,7 +2062,7 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 	cmp r4, #3
 	bne .L_021FBE10
 	ldr r0, ov00_data_021FBFB4
-	bl ov00_func_021E6810
+	bl SquareSelectCam_StopFollowZoomIn
 	ldr r0, ov00_data_021FBFB4
 	mov r1, #1
 	str r1, [r0, #0xc]
@@ -2112,7 +2112,7 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 	beq .L_021FBFA4
 	ldr r0, ov00_data_021FBFB4
 	mov r1, #1
-	bl ov00_func_021E636C
+	bl SquareSelectCam_End
 	mov r0, r5
 	mov r1, #0
 	bl BuyUnowned_SetSmapSquare
@@ -2128,7 +2128,7 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 	bl BuyUnowned_SetSmapSquare
 	ldr r0, ov00_data_021FBFB4
 	mov r1, #1
-	bl ov00_func_021E62D0
+	bl SquareSelectCam_Start
 	ldr r3, [r5, #0x1c]
 	ldr r1, ov00_data_021FBFC4
 	add r0, r3, #0x100
@@ -2139,7 +2139,7 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 	ldr r2, [r3, #0x160]
 	ldr r0, ov00_data_021FBFB4
 	mov r3, #3
-	bl ov00_func_021E687C
+	bl SquareSelectCam_SetFilter
 	ldr r0, ov00_data_021FBFC8
 	bl MisePanel_Close
 	ldr r0, ov00_data_021FBFC8
@@ -2160,21 +2160,21 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 .L_021FBF48:
 	ldr r0, ov00_data_021FBFB4
 	mov r1, #8
-	bl ov00_func_021E67DC
+	bl SquareSelectCam_SetPreset
 	mov r0, #0
 	str r0, [sp]
 	ldr r1, [r5, #0x1c]
 	ldr r2, [r5, #0x20]
 	ldr r0, ov00_data_021FBFD0
 	mov r3, #0x1000
-	bl ov00_func_021F7FFC
+	bl BuyShop_Begin
 	b .L_021FBFA4
 .L_021FBF74:
 	mov r0, r5
 	bl func_0204F378
 	ldr r0, ov00_data_021FBFB4
 	mov r1, #0
-	bl ov00_func_021E636C
+	bl SquareSelectCam_End
 	ldr r0, ov00_data_021FBFC8
 	bl MisePanel_Close
 	ldr r0, ov00_data_021FBFCC
@@ -2451,7 +2451,7 @@ BuildPhase_Begin: @ 0x021FC27C
 	mov r1, #1
 	mov r0, #0xe
 	str r1, [r5, #0x34]
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021FC34C
 	mov r1, #0
 	bl Camera_FollowObject
@@ -2731,7 +2731,7 @@ Build_PickShopType: @ 0x021FC598
 .L_021FC5C8:
 	ldr r0, ov00_data_021FC8B4
 	mov r1, #1
-	bl ov00_func_021E636C
+	bl SquareSelectCam_End
 	ldr r0, ov00_data_021FC8B8
 	bl BoardMsg_Close
 	b .L_021FC614
@@ -2788,13 +2788,13 @@ Build_PickShopType: @ 0x021FC598
 	bl BuildPhase_SetSmapSquare
 	ldr r0, ov00_data_021FC8B4
 	mov r1, #1
-	bl ov00_func_021E62D0
+	bl SquareSelectCam_Start
 	ldr r1, [r6, #0x1c]
 	ldr r0, ov00_data_021FC8B4
 	ldr r2, [r1, #0x160]
 	mov r1, r4
 	mov r3, #4
-	bl ov00_func_021E687C
+	bl SquareSelectCam_SetFilter
 	mov r0, #3
 	mov r1, #0
 	bl ov00_func_021D9908
@@ -2915,7 +2915,7 @@ Build_PickShopType: @ 0x021FC598
 	b .L_021FC8A8
 .L_021FC860:
 	mov r0, #1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
@@ -2982,7 +2982,7 @@ BuildPhase_ReadPickKeys: @ 0x021FC8DC
 .L_021FC904:
 	ldr r0, ov00_data_021FC934
 	mov r1, #0
-	bl ov00_func_021E1B54
+	bl BoardMenu_IsSlideDone
 	mov r1, r0
 	ldr r0, [r4, #0x1c]
 	mov r2, #1
@@ -3403,9 +3403,9 @@ ov00_data_021FCE18: @ 0x021FCE18
 ov00_func_021FCE1C: @ 0x021FCE1C
 	push {r3, lr}
 	ldr r0, ov00_data_021FCE44
-	bl ov00_func_021E7918
+	bl AssetPanel_Close
 	mov r0, #2
-	bl ov00_func_021E006C
+	bl Board_SetSubDrawMode
 	ldr r0, ov00_data_021FCE48
 	ldr r2, ov00_data_021FCE4C
 	mov r1, #2
@@ -3444,7 +3444,7 @@ ov00_func_021FCE50: @ 0x021FCE50
 	bl ov00_func_022081BC
 	ldr r0, ov00_data_021FCEBC
 	mov r1, #1
-	bl ov00_func_021E77F8
+	bl AssetPanel_Load
 	pop {r3, pc}
 	.global ov00_data_021FCEAC
 ov00_data_021FCEAC: @ 0x021FCEAC
@@ -3481,7 +3481,7 @@ TakeoverMenu_Begin: @ 0x021FCED0
 	mov r5, r0
 	mov r0, #0x13
 	mov r4, r1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	add r1, r5, #0x14
 	mov r0, #0
 	mov r2, #0x1c
@@ -3582,7 +3582,7 @@ TakeoverMenu_Update: @ 0x021FCFE0
 .L_021FD00C:
 	ldr r0, ov00_data_021FD0C4
 	mov r1, #0
-	bl ov00_func_021E1B54
+	bl BoardMenu_IsSlideDone
 	cmp r0, #0
 	beq .L_021FD0BC
 	mov r0, r4
@@ -3721,7 +3721,7 @@ Menu_AskComputerTakeover: @ 0x021FD104
 	ldr r0, ov00_data_021FD200
 	bl Game_RestorePrevMode
 	mov r0, #1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021FD1F4
 	bl ButtonList_Reset
 	mov r0, r5
@@ -4335,7 +4335,7 @@ Options_Begin: @ 0x021FD954
 	mov r4, r0
 	mov r0, #0x12
 	mov r5, r1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	add r1, r4, #0x14
 	mov r0, #0
 	mov r2, #0x78
@@ -4493,7 +4493,7 @@ Options_Update: @ 0x021FDB28
 .L_021FDB54:
 	ldr r0, ov00_data_021FDBB0
 	mov r1, #0
-	bl ov00_func_021E1B54
+	bl BoardMenu_IsSlideDone
 	cmp r0, #0
 	beq .L_021FDBA8
 	mov r0, r4
@@ -4615,7 +4615,7 @@ Options_ShowSetOrCancelled: @ 0x021FDBD8
 	b .L_021FDD0C
 .L_021FDCD8:
 	mov r0, #1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	bl MenuPal_StopAnim
 	ldr r0, ov00_data_021FDD24
 	bl ButtonList_Reset
@@ -5156,7 +5156,7 @@ Options_HighlightButton: @ 0x021FE3F8
 	ldr r1, ov00_data_021FE468
 	str r2, [r0, #0x10]
 	ldm r1, {r1, r2}
-	bl ov00_func_021DA29C
+	bl BoardCursor_ResetSmoothing
 	pop {r4, pc}
 	.global ov00_data_021FE45C
 ov00_data_021FE45C: @ 0x021FE45C
@@ -5253,7 +5253,7 @@ Mode14Obj_Begin: @ 0x021FE4E0
 	b .L_021FE6F8
 .L_021FE570:
 	mov r0, #2
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	str r0, [r7, #8]
 	ldr r1, [r7, #0x88]
 	mvn r0, #0
@@ -5588,7 +5588,7 @@ Mode14Obj_Update: @ 0x021FE83C
 	add r3, r3, #0xc
 	blo .L_021FE9D8
 	ldr r0, [r4, #8]
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 .L_021FEA04:
@@ -9009,7 +9009,7 @@ WinMoneyPanel_CreateSprites: @ 0x02201628
 	add r1, r4, #0x2c
 	add r2, r4, #0x40
 	mov r0, #1
-	bl ov00_func_021DA410
+	bl TextSprite_InitPair
 	ldr r0, [r4, #0x34]
 	mov r1, #2
 	strb r1, [r0, #0x13]
@@ -9140,7 +9140,7 @@ WinMoneyPanel_Refresh: @ 0x02201830
 	ldr r0, [r5, #0x20]
 	add r1, r5, #0x2c
 	add r2, r5, #0x40
-	bl ov00_func_021DA460
+	bl TextSprite_SetPlayerString164
 	b .L_02201884
 .L_0220185C:
 	ldr r1, [r5, #0x20]
@@ -9324,7 +9324,7 @@ ov00_func_02201AA4: @ 0x02201AA4
 	add r1, r4, #0x20
 	add r2, r4, #0x34
 	mov r0, #1
-	bl ov00_func_021DA410
+	bl TextSprite_InitPair
 	ldr r0, [r4, #0x28]
 	mov r2, #2
 	strb r2, [r0, #0x13]
@@ -9403,7 +9403,7 @@ ov00_func_02201BD0: @ 0x02201BD0
 	mov r4, r1
 	add r1, r5, #0x20
 	add r2, r5, #0x34
-	bl ov00_func_021DA460
+	bl TextSprite_SetPlayerString164
 	mov r0, r5
 	mov r1, r4
 	bl ov00_func_022018D4

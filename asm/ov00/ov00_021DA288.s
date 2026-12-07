@@ -5,16 +5,16 @@
 	.section .ov00, "ax"
 
 
-	arm_func_start ov00_func_021DA288
-ov00_func_021DA288: @ 0x021DA288
+	arm_func_start BoardCursor_SetTarget
+BoardCursor_SetTarget: @ 0x021DA288
 	cmp r1, #1
 	str r2, [r0, #0xc]
 	addne r3, r3, #0xf2000
 	str r3, [r0, #0x10]
 	bx lr
 
-	arm_func_start ov00_func_021DA29C
-ov00_func_021DA29C: @ 0x021DA29C
+	arm_func_start BoardCursor_ResetSmoothing
+BoardCursor_ResetSmoothing: @ 0x021DA29C
 	push {r0, r1, r2, r3}
 	ldr ip, [sp, #8]
 	ldr r2, [sp, #4]
@@ -34,8 +34,8 @@ ov00_func_021DA29C: @ 0x021DA29C
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start ov00_func_021DA2E0
-ov00_func_021DA2E0: @ 0x021DA2E0
+	arm_func_start BoardCursor_PushSample
+BoardCursor_PushSample: @ 0x021DA2E0
 	push {r0, r1, r2, r3}
 	ldr r1, [r0, #0x18]
 	ldr r2, [sp, #4]
@@ -64,8 +64,8 @@ ov00_func_021DA2E0: @ 0x021DA2E0
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start ov00_func_021DA34C
-ov00_func_021DA34C: @ 0x021DA34C
+	arm_func_start BoardCursor_GetAverage
+BoardCursor_GetAverage: @ 0x021DA34C
 	ldr r3, [r0, #0x5c]
 	asr r3, r3, #3
 	str r3, [r1]
@@ -74,8 +74,8 @@ ov00_func_021DA34C: @ 0x021DA34C
 	str r0, [r2]
 	bx lr
 
-	arm_func_start ov00_func_021DA368
-ov00_func_021DA368: @ 0x021DA368
+	arm_func_start BoardCursor_SetScreen
+BoardCursor_SetScreen: @ 0x021DA368
 	push {r4, lr}
 	cmp r1, #1
 	str r1, [r0, #0x14]
@@ -100,8 +100,8 @@ ov00_data_021DA3A8: @ 0x021DA3A8
 ov00_data_021DA3AC: @ 0x021DA3AC
 	.word 0x02228FE0
 
-	arm_func_start ov00_func_021DA3B0
-ov00_func_021DA3B0: @ 0x021DA3B0
+	arm_func_start BgMap_SetRectPalette
+BgMap_SetRectPalette: @ 0x021DA3B0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, #0
 	cmp r3, #0
@@ -132,8 +132,8 @@ ov00_func_021DA3B0: @ 0x021DA3B0
 ov00_data_021DA40C: @ 0x021DA40C
 	.word 0x00000FFF
 
-	arm_func_start ov00_func_021DA410
-ov00_func_021DA410: @ 0x021DA410
+	arm_func_start TextSprite_InitPair
+TextSprite_InitPair: @ 0x021DA410
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -155,8 +155,8 @@ ov00_func_021DA410: @ 0x021DA410
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DA460
-ov00_func_021DA460: @ 0x021DA460
+	arm_func_start TextSprite_SetPlayerString164
+TextSprite_SetPlayerString164: @ 0x021DA460
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r6, r0
@@ -203,8 +203,8 @@ ov00_func_021DA460: @ 0x021DA460
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_021DA508
-ov00_func_021DA508: @ 0x021DA508
+	arm_func_start BoardCmdQueue_Clear
+BoardCmdQueue_Clear: @ 0x021DA508
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #0x38
@@ -221,8 +221,8 @@ ov00_func_021DA508: @ 0x021DA508
 	bl MIi_CpuClear32
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021DA544
-ov00_func_021DA544: @ 0x021DA544
+	arm_func_start BoardCmdQueue_Free
+BoardCmdQueue_Free: @ 0x021DA544
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x4c]
@@ -233,11 +233,11 @@ ov00_func_021DA544: @ 0x021DA544
 	str r0, [r4, #0x4c]
 .L_021DA564:
 	mov r0, r4
-	bl ov00_func_021DA508
+	bl BoardCmdQueue_Clear
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021DA570
-ov00_func_021DA570: @ 0x021DA570
+	arm_func_start BoardCmdQueue_LoadScript
+BoardCmdQueue_LoadScript: @ 0x021DA570
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x50
 	mov r6, r1
@@ -245,7 +245,7 @@ ov00_func_021DA570: @ 0x021DA570
 	mov r1, #0
 	mov r5, r2
 	mov r4, r3
-	bl ov00_func_021DA694
+	bl BoardCmdQueue_Reset
 	str r6, [r7, #4]
 	str r5, [r7, #8]
 	ldr r3, [sp, #0x68]
@@ -254,20 +254,20 @@ ov00_func_021DA570: @ 0x021DA570
 	mov r1, #0
 	mov r2, #1
 	str r3, [r7, #0x34]
-	bl ov00_func_021DA808
+	bl BoardCmdQueue_SetStateBits
 	mov r2, r6
 	mov r3, r5
 	mov r0, r7
 	add r1, sp, #0
-	bl ov00_func_021DA5DC
+	bl BoardCmdQueue_FormatScriptPath
 	mov r0, r7
 	add r1, sp, #0
-	bl ov00_func_021DA65C
+	bl BoardCmdQueue_LoadScriptFile
 	add sp, sp, #0x50
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_021DA5DC
-ov00_func_021DA5DC: @ 0x021DA5DC
+	arm_func_start BoardCmdQueue_FormatScriptPath
+BoardCmdQueue_FormatScriptPath: @ 0x021DA5DC
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	mov r4, r3
@@ -309,8 +309,8 @@ ov00_data_021DA654: @ 0x021DA654
 ov00_data_021DA658: @ 0x021DA658
 	.word 0x02224914
 
-	arm_func_start ov00_func_021DA65C
-ov00_func_021DA65C: @ 0x021DA65C
+	arm_func_start BoardCmdQueue_LoadScriptFile
+BoardCmdQueue_LoadScriptFile: @ 0x021DA65C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x1000
@@ -326,12 +326,12 @@ ov00_func_021DA65C: @ 0x021DA65C
 	str r0, [r5, #0x54]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DA694
-ov00_func_021DA694: @ 0x021DA694
+	arm_func_start BoardCmdQueue_Reset
+BoardCmdQueue_Reset: @ 0x021DA694
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl ov00_func_021DA508
+	bl BoardCmdQueue_Clear
 	ldr r0, ov00_data_021DA6E8
 	add r1, r5, #0x10
 	str r4, [r5, #0xc]
@@ -357,8 +357,8 @@ ov00_data_021DA6E8: @ 0x021DA6E8
 ov00_data_021DA6EC: @ 0x021DA6EC
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DA6F0
-ov00_func_021DA6F0: @ 0x021DA6F0
+	arm_func_start BoardCmdQueue_Run
+BoardCmdQueue_Run: @ 0x021DA6F0
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r1, [r4]
@@ -385,20 +385,20 @@ ov00_func_021DA6F0: @ 0x021DA6F0
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DA74C
-ov00_func_021DA74C: @ 0x021DA74C
+	arm_func_start BoardCmdQueue_Finish
+BoardCmdQueue_Finish: @ 0x021DA74C
 	push {r4, lr}
 	ldr r1, ov00_data_021DA780
 	mov r2, #0
 	mov r4, r0
-	bl ov00_func_021DA808
+	bl BoardCmdQueue_SetStateBits
 	mov r0, #1
 	bl ov00_func_021D6FE8
 	ldr r0, ov00_data_021DA784
 	add r1, r4, #0x10
 	bl Camera_SetFollow
 	mov r0, r4
-	bl ov00_func_021DA544
+	bl BoardCmdQueue_Free
 	pop {r4, pc}
 	.global ov00_data_021DA780
 ov00_data_021DA780: @ 0x021DA780
@@ -449,8 +449,8 @@ BoardCmdQueue_CallHook5C: @ 0x021DA7C8
 	blt .L_021DA7E0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DA808
-ov00_func_021DA808: @ 0x021DA808
+	arm_func_start BoardCmdQueue_SetStateBits
+BoardCmdQueue_SetStateBits: @ 0x021DA808
 	ldr r3, [r0]
 	mvn r1, r1
 	and r1, r3, r1
@@ -558,8 +558,8 @@ BoardCmdQueue_FindFreeSlot: @ 0x021DA93C
 	mov r0, r2
 	bx lr
 
-	arm_func_start ov00_func_021DA96C
-ov00_func_021DA96C: @ 0x021DA96C
+	arm_func_start BoardScript_Start
+BoardScript_Start: @ 0x021DA96C
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -570,7 +570,7 @@ ov00_func_021DA96C: @ 0x021DA96C
 	mov r1, r4
 	mov r2, lr
 	mov r3, ip
-	bl ov00_func_021DA570
+	bl BoardCmdQueue_LoadScript
 	ldr r0, ov00_data_021DA9B0
 	mov r1, #0
 	str r1, [r0]
@@ -583,8 +583,8 @@ ov00_data_021DA9AC: @ 0x021DA9AC
 ov00_data_021DA9B0: @ 0x021DA9B0
 	.word 0x02229094
 
-	arm_func_start ov00_func_021DA9B4
-ov00_func_021DA9B4: @ 0x021DA9B4
+	arm_func_start BoardScript_Update
+BoardScript_Update: @ 0x021DA9B4
 	push {r4, lr}
 	ldr r0, ov00_data_021DA9FC
 	ldr r4, ov00_data_021DAA00
@@ -592,12 +592,12 @@ ov00_func_021DA9B4: @ 0x021DA9B4
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov00_func_021DA6F0
+	bl BoardCmdQueue_Run
 	cmp r0, #2
 	popne {r4, pc}
 	mov r0, r4
-	bl ov00_func_021DA74C
-	bl ov00_func_021DAA2C
+	bl BoardCmdQueue_Finish
+	bl BoardScript_IsRunning
 	cmp r0, #0
 	ldreq r0, ov00_data_021DA9FC
 	moveq r1, #1
@@ -610,8 +610,8 @@ ov00_data_021DA9FC: @ 0x021DA9FC
 ov00_data_021DAA00: @ 0x021DAA00
 	.word 0x02229098
 
-	arm_func_start ov00_func_021DAA04
-ov00_func_021DAA04: @ 0x021DAA04
+	arm_func_start BoardScript_CallHook58
+BoardScript_CallHook58: @ 0x021DAA04
 	ldr ip, ov00_data_021DAA10
 	ldr r0, ov00_data_021DAA14
 	bx ip
@@ -622,8 +622,8 @@ ov00_data_021DAA10: @ 0x021DAA10
 ov00_data_021DAA14: @ 0x021DAA14
 	.word 0x02229098
 
-	arm_func_start ov00_func_021DAA18
-ov00_func_021DAA18: @ 0x021DAA18
+	arm_func_start BoardScript_CallHook5C
+BoardScript_CallHook5C: @ 0x021DAA18
 	ldr ip, ov00_data_021DAA24
 	ldr r0, ov00_data_021DAA28
 	bx ip
@@ -634,8 +634,8 @@ ov00_data_021DAA24: @ 0x021DAA24
 ov00_data_021DAA28: @ 0x021DAA28
 	.word 0x02229098
 
-	arm_func_start ov00_func_021DAA2C
-ov00_func_021DAA2C: @ 0x021DAA2C
+	arm_func_start BoardScript_IsRunning
+BoardScript_IsRunning: @ 0x021DAA2C
 	ldr r0, ov00_data_021DAA44
 	ldr r0, [r0, #4]
 	tst r0, #1
@@ -673,8 +673,8 @@ ov00_data_021DAA88: @ 0x021DAA88
 ov00_data_021DAA8C: @ 0x021DAA8C
 	.word 0x00000724
 
-	arm_func_start ov00_func_021DAA90
-ov00_func_021DAA90: @ 0x021DAA90
+	arm_func_start BoardScript_SetEndFlag
+BoardScript_SetEndFlag: @ 0x021DAA90
 	ldr r1, ov00_data_021DAA9C
 	str r0, [r1]
 	bx lr
@@ -682,8 +682,8 @@ ov00_func_021DAA90: @ 0x021DAA90
 ov00_data_021DAA9C: @ 0x021DAA9C
 	.word 0x02229094
 
-	arm_func_start ov00_func_021DAAA0
-ov00_func_021DAAA0: @ 0x021DAAA0
+	arm_func_start BoardScript_GetEndFlag
+BoardScript_GetEndFlag: @ 0x021DAAA0
 	ldr r0, ov00_data_021DAAAC
 	ldr r0, [r0]
 	bx lr
@@ -759,8 +759,8 @@ BoardCmdUpdate09_WaitPlayerSlide: @ 0x021DAB44
 ov00_data_021DAB60: @ 0x021DAB60
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DAB64
-ov00_func_021DAB64: @ 0x021DAB64
+	arm_func_start BoardCmdUpdate50_WaitBoard130
+BoardCmdUpdate50_WaitBoard130: @ 0x021DAB64
 	ldr r0, ov00_data_021DAB7C
 	ldr r0, [r0, #0x130]
 	cmp r0, #0
@@ -771,8 +771,8 @@ ov00_func_021DAB64: @ 0x021DAB64
 ov00_data_021DAB7C: @ 0x021DAB7C
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DAB80
-ov00_func_021DAB80: @ 0x021DAB80
+	arm_func_start BoardCmdUpdate65_PulseSubWindow
+BoardCmdUpdate65_PulseSubWindow: @ 0x021DAB80
 	push {r3, lr}
 	ldr r1, ov00_data_021DAC30
 	ldr r2, [r1, #4]
@@ -830,8 +830,8 @@ ov00_data_021DAC34: @ 0x021DAC34
 ov00_data_021DAC38: @ 0x021DAC38
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DAC3C
-ov00_func_021DAC3C: @ 0x021DAC3C
+	arm_func_start BoardCmdUpdate66_WaitSubWindowPulseOff
+BoardCmdUpdate66_WaitSubWindowPulseOff: @ 0x021DAC3C
 	ldr r0, ov00_data_021DAC58
 	ldr r0, [r0, #4]
 	lsl r0, r0, #0x17
@@ -843,8 +843,8 @@ ov00_func_021DAC3C: @ 0x021DAC3C
 ov00_data_021DAC58: @ 0x021DAC58
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DAC5C
-ov00_func_021DAC5C: @ 0x021DAC5C
+	arm_func_start BoardCmdUpdate69_WaitBrightnessFade
+BoardCmdUpdate69_WaitBrightnessFade: @ 0x021DAC5C
 	push {r3, lr}
 	mov r0, #3
 	bl func_02031A5C
@@ -982,7 +982,7 @@ BoardCmdUpdate25_WaitKey: @ 0x021DAD94
 	str r1, [r0, #8]
 	str r1, [r0, #0x10]
 	ldm r2, {r1, r2}
-	bl ov00_func_021DA29C
+	bl BoardCursor_ResetSmoothing
 	mov r0, #1
 	pop {r3, pc}
 .L_021DAE10:
@@ -1224,7 +1224,7 @@ BoardCmdUpdate3D_RunNotEnoughMoney: @ 0x021DB088
 	mov r3, #1
 	str ip, [sp, #4]
 	str ip, [sp]
-	bl ov00_func_021F7238
+	bl NotEnoughMoney_ReadKeys
 	ldr r0, ov00_data_021DB10C
 	ldr r2, [sp]
 	ldr r0, [r0, #4]
@@ -1355,8 +1355,8 @@ BoardCmdUpdate2C_WaitTextBoxAndBarsClosed: @ 0x021DB200
 ov00_data_021DB230: @ 0x021DB230
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DB234
-ov00_func_021DB234: @ 0x021DB234
+	arm_func_start BoardCmdUpdate6C_Nop
+BoardCmdUpdate6C_Nop: @ 0x021DB234
 	mov r0, #1
 	bx lr
 
@@ -1365,8 +1365,8 @@ BoardCmdStart00_Nop: @ 0x021DB23C
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_021DB244
-ov00_func_021DB244: @ 0x021DB244
+	arm_func_start BoardCmdStart06_ChangeCharaId
+BoardCmdStart06_ChangeCharaId: @ 0x021DB244
 	push {r3, r4, r5, lr}
 	ldrsh lr, [r0, #0x30]
 	ldrsh r1, [r0, #0x32]
@@ -1573,8 +1573,8 @@ BoardCmdStart09_WaitPlayerSlide: @ 0x021DB4B8
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DB4D8
-ov00_func_021DB4D8: @ 0x021DB4D8
+	arm_func_start BoardCmdStart0A_RequestCharaMotion
+BoardCmdStart0A_RequestCharaMotion: @ 0x021DB4D8
 	push {r3, lr}
 	ldrsh r3, [r0, #0x30]
 	ldrsh ip, [r0, #0x32]
@@ -1602,8 +1602,8 @@ ov00_data_021DB520: @ 0x021DB520
 ov00_data_021DB524: @ 0x021DB524
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DB528
-ov00_func_021DB528: @ 0x021DB528
+	arm_func_start BoardCmdStart50_WaitBoard130
+BoardCmdStart50_WaitBoard130: @ 0x021DB528
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
@@ -1799,8 +1799,8 @@ BoardCmdStart59_CameraSnapToGoal: @ 0x021DB714
 ov00_data_021DB728: @ 0x021DB728
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021DB72C
-ov00_func_021DB72C: @ 0x021DB72C
+	arm_func_start BoardCmdStart63_SetCursorActive
+BoardCmdStart63_SetCursorActive: @ 0x021DB72C
 	ldrsh r2, [r0, #0x30]
 	ldr r1, ov00_data_021DB740
 	mov r0, #0
@@ -1810,8 +1810,8 @@ ov00_func_021DB72C: @ 0x021DB72C
 ov00_data_021DB740: @ 0x021DB740
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DB744
-ov00_func_021DB744: @ 0x021DB744
+	arm_func_start BoardCmdStart64_PlaceCursor
+BoardCmdStart64_PlaceCursor: @ 0x021DB744
 	push {r3, lr}
 	ldrsh r3, [r0, #0x34]
 	ldr r1, ov00_data_021DB78C
@@ -1827,7 +1827,7 @@ ov00_func_021DB744: @ 0x021DB744
 	str ip, [r0, #8]
 	str ip, [r0, #0x10]
 	ldm r2, {r1, r2}
-	bl ov00_func_021DA29C
+	bl BoardCursor_ResetSmoothing
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB78C
@@ -1840,8 +1840,8 @@ ov00_data_021DB790: @ 0x021DB790
 ov00_data_021DB794: @ 0x021DB794
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DB798
-ov00_func_021DB798: @ 0x021DB798
+	arm_func_start BoardCmdStart60_SaveCursor
+BoardCmdStart60_SaveCursor: @ 0x021DB798
 	ldr r2, ov00_data_021DB7C0
 	ldr r1, ov00_data_021DB7C4
 	ldr r3, [r2, #0x40]
@@ -1859,8 +1859,8 @@ ov00_data_021DB7C0: @ 0x021DB7C0
 ov00_data_021DB7C4: @ 0x021DB7C4
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DB7C8
-ov00_func_021DB7C8: @ 0x021DB7C8
+	arm_func_start BoardCmdStart61_RestoreCursor
+BoardCmdStart61_RestoreCursor: @ 0x021DB7C8
 	push {r3, lr}
 	ldr r1, ov00_data_021DB818
 	ldr r0, ov00_data_021DB81C
@@ -1874,7 +1874,7 @@ ov00_func_021DB7C8: @ 0x021DB7C8
 	str r3, [r0, #8]
 	str r3, [r0, #0x10]
 	ldm r2, {r1, r2}
-	bl ov00_func_021DA29C
+	bl BoardCursor_ResetSmoothing
 	ldr r0, ov00_data_021DB818
 	ldr r1, ov00_data_021DB81C
 	ldr r2, [r0, #0x3c]
@@ -1891,8 +1891,8 @@ ov00_data_021DB81C: @ 0x021DB81C
 ov00_data_021DB820: @ 0x021DB820
 	.word 0x02229034
 
-	arm_func_start ov00_func_021DB824
-ov00_func_021DB824: @ 0x021DB824
+	arm_func_start BoardCmdStart62_MoveCursorTo
+BoardCmdStart62_MoveCursorTo: @ 0x021DB824
 	ldrsh r3, [r0, #0x30]
 	ldr r2, ov00_data_021DB854
 	ldr r1, ov00_data_021DB858
@@ -1912,8 +1912,8 @@ ov00_data_021DB854: @ 0x021DB854
 ov00_data_021DB858: @ 0x021DB858
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DB85C
-ov00_func_021DB85C: @ 0x021DB85C
+	arm_func_start BoardCmdStart65_PulseSubWindow
+BoardCmdStart65_PulseSubWindow: @ 0x021DB85C
 	push {r4, r5, r6, r7, r8, lr}
 	mov ip, r0
 	ldrsh r8, [ip, #0x30]
@@ -1974,8 +1974,8 @@ ov00_data_021DB928: @ 0x021DB928
 ov00_data_021DB92C: @ 0x021DB92C
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DB930
-ov00_func_021DB930: @ 0x021DB930
+	arm_func_start BoardCmdStart66_StopSubWindowPulse
+BoardCmdStart66_StopSubWindowPulse: @ 0x021DB930
 	push {r3, lr}
 	ldr r3, ov00_data_021DB968
 	ldr r1, [r3, #4]
@@ -1994,8 +1994,8 @@ ov00_func_021DB930: @ 0x021DB930
 ov00_data_021DB968: @ 0x021DB968
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DB96C
-ov00_func_021DB96C: @ 0x021DB96C
+	arm_func_start BoardCmdStart67_FadeBrightnessToZero
+BoardCmdStart67_FadeBrightnessToZero: @ 0x021DB96C
 	push {r3, lr}
 	mov r1, r0
 	ldrsh r0, [r1, #0x30]
@@ -2004,8 +2004,8 @@ ov00_func_021DB96C: @ 0x021DB96C
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DB988
-ov00_func_021DB988: @ 0x021DB988
+	arm_func_start BoardCmdStart68_FadeBrightnessTo
+BoardCmdStart68_FadeBrightnessTo: @ 0x021DB988
 	push {r3, lr}
 	mov r2, r0
 	ldrsh r0, [r2, #0x30]
@@ -2015,8 +2015,8 @@ ov00_func_021DB988: @ 0x021DB988
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DB9A8
-ov00_func_021DB9A8: @ 0x021DB9A8
+	arm_func_start BoardCmdStart69_WaitBrightnessFade
+BoardCmdStart69_WaitBrightnessFade: @ 0x021DB9A8
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
@@ -2053,8 +2053,8 @@ BoardCmdStart0E_WaitKeys: @ 0x021DB9F8
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DBA10
-ov00_func_021DBA10: @ 0x021DBA10
+	arm_func_start BoardCmdStart12_FadeBgmVolume
+BoardCmdStart12_FadeBgmVolume: @ 0x021DBA10
 	push {r3, lr}
 	ldrsh r1, [r0, #0x32]
 	ldrsh r0, [r0, #0x30]
@@ -2064,8 +2064,8 @@ ov00_func_021DBA10: @ 0x021DBA10
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DBA30
-ov00_func_021DBA30: @ 0x021DBA30
+	arm_func_start BoardCmdStart13_SetDiceDrawZ
+BoardCmdStart13_SetDiceDrawZ: @ 0x021DBA30
 	ldrsh r2, [r0, #0x30]
 	ldr r1, ov00_data_021DBA44
 	mov r0, #0
@@ -2075,8 +2075,8 @@ ov00_func_021DBA30: @ 0x021DBA30
 ov00_data_021DBA44: @ 0x021DBA44
 	.word 0x022281C0
 
-	arm_func_start ov00_func_021DBA48
-ov00_func_021DBA48: @ 0x021DBA48
+	arm_func_start BoardCmdStart22_SelectChara
+BoardCmdStart22_SelectChara: @ 0x021DBA48
 	push {r4, lr}
 	ldr r1, ov00_data_021DBAE0
 	mov r4, r0
@@ -2187,8 +2187,8 @@ BoardCmdStart25_PrintMsg: @ 0x021DBB5C
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DBB98
-ov00_func_021DBB98: @ 0x021DBB98
+	arm_func_start BoardCmdStart26_SetCharaFixedCamera
+BoardCmdStart26_SetCharaFixedCamera: @ 0x021DBB98
 	push {r3, r4, r5, lr}
 	ldr r1, ov00_data_021DBBE4
 	ldrsh r5, [r0, #0x30]
@@ -2212,8 +2212,8 @@ ov00_func_021DBB98: @ 0x021DBB98
 ov00_data_021DBBE4: @ 0x021DBBE4
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBBE8
-ov00_func_021DBBE8: @ 0x021DBBE8
+	arm_func_start BoardCmdStart27_SetCharaDrawMode
+BoardCmdStart27_SetCharaDrawMode: @ 0x021DBBE8
 	ldr r1, ov00_data_021DBC00
 	ldrsh r2, [r0, #0x30]
 	ldr r1, [r1]
@@ -2332,12 +2332,12 @@ BoardCmdStart32_WaitBoardState: @ 0x021DBD08
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DBD20
-ov00_func_021DBD20: @ 0x021DBD20
+	arm_func_start BoardCmdStart33_SetDiceValue
+BoardCmdStart33_SetDiceValue: @ 0x021DBD20
 	push {r3, lr}
 	ldrsh r1, [r0, #0x30]
 	ldr r0, ov00_data_021DBD38
-	bl ov00_func_021CA51C
+	bl Dice_SetValue
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DBD38
@@ -2517,8 +2517,8 @@ ov00_data_021DBF24: @ 0x021DBF24
 ov00_data_021DBF28: @ 0x021DBF28
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DBF2C
-ov00_func_021DBF2C: @ 0x021DBF2C
+	arm_func_start BoardCmd_DrawEtcItadakiPanelHook
+BoardCmd_DrawEtcItadakiPanelHook: @ 0x021DBF2C
 	ldr ip, ov00_data_021DBF38
 	ldr r0, ov00_data_021DBF3C
 	bx ip
@@ -2584,7 +2584,7 @@ ov00_data_021DBFD8: @ 0x021DBFD8
 	.word 0x0222E07C
 	.global ov00_data_021DBFDC
 ov00_data_021DBFDC: @ 0x021DBFDC
-	.word ov00_func_021DBF2C
+	.word BoardCmd_DrawEtcItadakiPanelHook
 
 	arm_func_start BoardCmdStart3A_CloseEtcItadakiPanel
 BoardCmdStart3A_CloseEtcItadakiPanel: @ 0x021DBFE0
@@ -2600,8 +2600,8 @@ BoardCmdStart3A_CloseEtcItadakiPanel: @ 0x021DBFE0
 ov00_data_021DC000: @ 0x021DC000
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DC004
-ov00_func_021DC004: @ 0x021DC004
+	arm_func_start BoardCmd_DrawEtcHaitouPanelHook
+BoardCmd_DrawEtcHaitouPanelHook: @ 0x021DC004
 	ldr ip, ov00_data_021DC010
 	ldr r0, ov00_data_021DC014
 	bx ip
@@ -2653,7 +2653,7 @@ ov00_data_021DC098: @ 0x021DC098
 	.word 0x0222E07C
 	.global ov00_data_021DC09C
 ov00_data_021DC09C: @ 0x021DC09C
-	.word ov00_func_021DC004
+	.word BoardCmd_DrawEtcHaitouPanelHook
 
 	arm_func_start BoardCmdStart3C_CloseEtcHaitouPanel
 BoardCmdStart3C_CloseEtcHaitouPanel: @ 0x021DC0A0
@@ -2779,8 +2779,8 @@ BoardCmdStart40_HoldDpad: @ 0x021DC1D4
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DC1EC
-ov00_func_021DC1EC: @ 0x021DC1EC
+	arm_func_start BoardCmdStart41_SetPlayerTargetAngle
+BoardCmdStart41_SetPlayerTargetAngle: @ 0x021DC1EC
 	ldr r1, ov00_data_021DC204
 	ldrsh r2, [r0, #0x30]
 	ldr r1, [r1, #0x38]
@@ -2791,8 +2791,8 @@ ov00_func_021DC1EC: @ 0x021DC1EC
 ov00_data_021DC204: @ 0x021DC204
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DC208
-ov00_func_021DC208: @ 0x021DC208
+	arm_func_start BoardCmd_DrawMiseAreaKabuPanelHook
+BoardCmd_DrawMiseAreaKabuPanelHook: @ 0x021DC208
 	push {r3, lr}
 	ldr r0, ov00_data_021DC220
 	bl MiseAreaKabuPanel_UpdateValues
@@ -2833,7 +2833,7 @@ ov00_data_021DC270: @ 0x021DC270
 	.word 0x0222E07C
 	.global ov00_data_021DC274
 ov00_data_021DC274: @ 0x021DC274
-	.word ov00_func_021DC208
+	.word BoardCmd_DrawMiseAreaKabuPanelHook
 
 	arm_func_start BoardCmdStart43_CloseMiseAreaKabuPanel
 BoardCmdStart43_CloseMiseAreaKabuPanel: @ 0x021DC278
@@ -2870,8 +2870,8 @@ ov00_data_021DC2CC: @ 0x021DC2CC
 ov00_data_021DC2D0: @ 0x021DC2D0
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DC2D4
-ov00_func_021DC2D4: @ 0x021DC2D4
+	arm_func_start BoardCmdStart6A_SetFlagBit
+BoardCmdStart6A_SetFlagBit: @ 0x021DC2D4
 	ldrsh r0, [r0, #0x30]
 	ldr ip, ov00_data_021DC2FC
 	mov r1, #1
@@ -2886,8 +2886,8 @@ ov00_func_021DC2D4: @ 0x021DC2D4
 ov00_data_021DC2FC: @ 0x021DC2FC
 	.word 0x021BA7F4
 
-	arm_func_start ov00_func_021DC300
-ov00_func_021DC300: @ 0x021DC300
+	arm_func_start BoardCmdStart6B_ClearFlagBit
+BoardCmdStart6B_ClearFlagBit: @ 0x021DC300
 	ldrsh r0, [r0, #0x30]
 	ldr ip, ov00_data_021DC32C
 	mov r1, #1
@@ -2903,13 +2903,13 @@ ov00_func_021DC300: @ 0x021DC300
 ov00_data_021DC32C: @ 0x021DC32C
 	.word 0x021BA7F4
 
-	arm_func_start ov00_func_021DC330
-ov00_func_021DC330: @ 0x021DC330
+	arm_func_start BoardCmdStart6C_Nop
+BoardCmdStart6C_Nop: @ 0x021DC330
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_021DC338
-ov00_func_021DC338: @ 0x021DC338
+	arm_func_start Ov00BlockOp_Destruct
+Ov00BlockOp_Destruct: @ 0x021DC338
 	push {r4, lr}
 	ldr r1, ov00_data_021DC370
 	mov r4, r0
@@ -2929,8 +2929,8 @@ ov00_func_021DC338: @ 0x021DC338
 ov00_data_021DC370: @ 0x021DC370
 	.word 0x02224CD0
 
-	arm_func_start ov00_func_021DC374
-ov00_func_021DC374: @ 0x021DC374
+	arm_func_start Ov00BlockOp_DeletingDestruct
+Ov00BlockOp_DeletingDestruct: @ 0x021DC374
 	push {r4, lr}
 	ldr r1, ov00_data_021DC3B4
 	mov r4, r0
@@ -3042,7 +3042,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	bl ov00_func_022091C4
 	bl Vram_DisableAllBanks
 .L_021DC4D8:
-	bl ov00_func_021DFE20
+	bl SceneBoard_SetupGfx
 	cmp r4, #0
 	bne .L_021DC508
 	ldr r0, ov00_data_021DC8B4
@@ -3128,7 +3128,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r1, ov00_data_021DC8A8
 	ldr r0, ov00_data_021DC8E4
 	ldr r1, [r1, #0x1b8]
-	bl ov00_func_021CA160
+	bl Dice_Init
 	ldr r1, ov00_data_021DC898
 	ldr r0, ov00_data_021DC8E4
 	ldm r1, {r2, r3, ip}
@@ -3137,7 +3137,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	lsr r1, r2, #0x10
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl ov00_func_021CA254
+	bl Dice_SeedRandom
 	ldr r1, ov00_data_021DC8A8
 	ldr r0, ov00_data_021DC8E4
 	ldr r1, [r1, #0x104]
@@ -3150,7 +3150,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r0, ov00_data_021DC8D8
 	bl func_02035B68
 	ldr r0, ov00_data_021DC8E4
-	bl ov00_func_021CA5A0
+	bl Dice_RebindModels
 	ldr r0, ov00_data_021DC8E0
 	bl ov00_func_022081BC
 	mov r0, #3
@@ -3177,7 +3177,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	bl ButtonList_LoadParts
 	ldr r0, ov00_data_021DC8F4
 	ldr r1, ov00_data_021DC8EC
-	bl ov00_func_021E04D4
+	bl BoardMenu_Init
 	cmp r4, #0
 	beq .L_021DC738
 	ldr r0, ov00_data_021DC8F8
@@ -3195,7 +3195,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r0, ov00_data_021DC900
 	bl func_020460B8
 	ldr r0, ov00_data_021DC904
-	bl ov00_func_021E22E4
+	bl MovePhase_Init
 	ldr r0, ov00_data_021DC908
 	bl BoardCursor_Init
 	b .L_021DC788
@@ -3231,19 +3231,19 @@ SceneBoard_Init: @ 0x021DC3F8
 .L_021DC7A4:
 	cmp r4, #0
 	beq .L_021DC7C0
-	bl ov00_func_021DD4B8
+	bl Board_InitPlayers
 	mov r0, #0
 	bl Board_RequestState
 	bl Turn_ShowStartMessage
 	b .L_021DC7D0
 .L_021DC7C0:
-	bl ov00_func_021DD560
+	bl Board_LoadCharas
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
 .L_021DC7D0:
 	mov r0, r4
-	bl ov00_func_021DFC28
+	bl SceneBoard_OpenAssetPanel
 	mov r0, #1
 	mov r1, #0x294
 	bl func_020317F4
@@ -3284,7 +3284,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r1, #0x2000
 	str r3, [r2]
 	bl func_020319A0
-	bl ov00_func_021DD08C
+	bl BoardStartSeq_Begin
 	b .L_021DC88C
 .L_021DC878:
 	ldr r0, ov00_data_021DC8AC
@@ -3416,9 +3416,9 @@ SceneBoard_Update: @ 0x021DC910
 	mov r2, #0
 	mov r3, #0x4000
 	bl MI_DmaFill32
-	bl ov00_func_021DD714
+	bl Board_RunPads
 	mov r4, r0
-	bl ov00_func_021DA9B4
+	bl BoardScript_Update
 	ldr r0, ov00_data_021DCE80
 	ldr r1, [r0]
 	cmp r1, #7
@@ -3442,7 +3442,7 @@ SceneBoard_Update: @ 0x021DC910
 .L_021DC9B0:
 	b .L_021DCB0C
 .L_021DC9B4:
-	bl ov00_func_021DD1F8
+	bl BoardStartSeq_Update
 	mov r0, #3
 	bl func_02031A5C
 	cmp r0, #0
@@ -3483,7 +3483,7 @@ SceneBoard_Update: @ 0x021DC910
 	mov r1, #2
 	str r1, [r0]
 .L_021DCA4C:
-	bl ov00_func_021DD1F8
+	bl BoardStartSeq_Update
 	b .L_021DCB88
 .L_021DCA54:
 	ldr r0, [r0, #0x14c]
@@ -3514,29 +3514,29 @@ SceneBoard_Update: @ 0x021DC910
 	moveq r1, #3
 	streq r1, [r0]
 .L_021DCABC:
-	bl ov00_func_021DD1F8
+	bl BoardStartSeq_Update
 	b .L_021DCB88
 .L_021DCAC4:
 	mov r0, r4
-	bl ov00_func_021DD0E4
-	bl ov00_func_021DD1F8
+	bl BoardStartSeq_ReadKeys
+	bl BoardStartSeq_Update
 	cmp r0, #0
 	bne .L_021DCB88
-	bl ov00_func_021DD478
+	bl BoardStartSeq_End
 	ldr r0, ov00_data_021DCE80
 	mov r1, #4
 	str r1, [r0]
 	b .L_021DCB88
 .L_021DCAEC:
 	bl Turn_ShowStartMessage
-	bl ov00_func_021DD8BC
-	bl ov00_func_021DE094
+	bl Board_ReadStateKeys
+	bl Board_UpdateState
 	b .L_021DCB88
 .L_021DCAFC:
-	bl ov00_func_021E0160
+	bl BoardCasino_EnterScene
 	b .L_021DCB88
 .L_021DCB04:
-	bl ov00_func_021E0204
+	bl BoardCasino_Return
 	b .L_021DCB88
 .L_021DCB0C:
 	mov r0, #3
@@ -3674,8 +3674,8 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r0, ov00_data_021DCED0
 	bic r2, r2, #0xe8
 	str r2, [r1, #0xfc]
-	bl ov00_func_021CA334
-	bl ov00_func_021DAA18
+	bl Dice_Draw
+	bl BoardScript_CallHook5C
 	mov r0, #0x190000
 	str r0, [sp]
 	mov r3, #0x1000
@@ -3694,7 +3694,7 @@ SceneBoard_Update: @ 0x021DC910
 	bic r2, r2, #0x50
 	str r2, [r1, #0xfc]
 	bl Camera_Apply
-	bl ov00_func_021DD678
+	bl Board_DrawCharas
 	ldr r0, ov00_data_021DCEB8
 	bl func_02042CD8
 	ldr r6, ov00_data_021DCEDC
@@ -3743,8 +3743,8 @@ SceneBoard_Update: @ 0x021DC910
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
-	bl ov00_func_021DF910
-	bl ov00_func_021DAA04
+	bl SceneBoard_DrawMain
+	bl BoardScript_CallHook58
 	bl Sprite_WriteOamAllLists
 	ldr r0, ov00_data_021DCEF0
 	mov r1, #0x80
@@ -3753,7 +3753,7 @@ SceneBoard_Update: @ 0x021DC910
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
-	bl ov00_func_021DFB9C
+	bl SceneBoard_DrawSub
 	bl Sprite_WriteOamAllLists
 	ldr r0, ov00_data_021DCEB4
 	ldr r1, ov00_data_021DCEF4
@@ -3884,7 +3884,7 @@ SceneBoard_Callback8: @ 0x021DCF04
 .L_021DCF20:
 	ldr r0, ov00_data_021DCF58
 	bl func_02046110
-	bl ov00_func_021DD3D0
+	bl BoardStartSeq_SetBlend
 	mov r0, #3
 	bl func_020308E0
 	bl func_02033304
@@ -3911,7 +3911,7 @@ ov00_data_021DCF5C: @ 0x021DCF5C
 SceneBoard_Exit: @ 0x021DCF60
 	push {r3, lr}
 	ldr r0, ov00_data_021DD04C
-	bl ov00_func_021E051C
+	bl BoardMenu_Free
 	ldr r0, ov00_data_021DD050
 	bl func_02042BF4
 	mov r0, #2
@@ -3929,10 +3929,10 @@ SceneBoard_Exit: @ 0x021DCF60
 	ldr r0, ov00_data_021DD060
 	bl Smap_Free
 	mov r0, #1
-	bl ov00_func_021DD5E8
+	bl Board_FreeCharas
 	bl SceneBoard_FreeObjects
 	ldr r0, ov00_data_021DD064
-	bl ov00_func_021CA1E8
+	bl Dice_Free
 	ldr r0, ov00_data_021DD068
 	bl ModelVram_FreeEffResources
 	ldr r0, ov00_data_021DD06C
@@ -3952,9 +3952,9 @@ SceneBoard_Exit: @ 0x021DCF60
 	mov r0, #3
 	bl func_0204EF94
 	ldr r0, ov00_data_021DD064
-	bl ov00_func_021CA5D0
+	bl Dice_ReleaseModels
 	mov r0, #0
-	bl ov00_func_021DD5E8
+	bl Board_FreeCharas
 .L_021DD010:
 	ldr r0, ov00_data_021DD080
 	bl ButtonList_FreeParts
@@ -4020,8 +4020,8 @@ ov00_data_021DD084: @ 0x021DD084
 ov00_data_021DD088: @ 0x021DD088
 	.word 0x0219CEA0
 
-	arm_func_start ov00_func_021DD08C
-ov00_func_021DD08C: @ 0x021DD08C
+	arm_func_start BoardStartSeq_Begin
+BoardStartSeq_Begin: @ 0x021DD08C
 	push {r3, lr}
 	ldr r0, ov00_data_021DD0D8
 	ldr r0, [r0, #0x1b4]
@@ -4036,7 +4036,7 @@ ov00_func_021DD08C: @ 0x021DD08C
 	str r2, [r0, #0xc]
 	mov r1, #0x32
 	str r1, [r0, #0x10]
-	bl ov00_func_021E6DC4
+	bl StartCam_Create
 	ldr r0, ov00_data_021DD0E0
 	mov r1, #1
 	str r1, [r0, #8]
@@ -4051,8 +4051,8 @@ ov00_data_021DD0DC: @ 0x021DD0DC
 ov00_data_021DD0E0: @ 0x021DD0E0
 	.word 0x022297BC
 
-	arm_func_start ov00_func_021DD0E4
-ov00_func_021DD0E4: @ 0x021DD0E4
+	arm_func_start BoardStartSeq_ReadKeys
+BoardStartSeq_ReadKeys: @ 0x021DD0E4
 	push {r3, lr}
 	cmp r0, #0
 	popeq {r3, pc}
@@ -4117,7 +4117,7 @@ ov00_func_021DD0E4: @ 0x021DD0E4
 	ldrh r0, [r0, #2]
 	tst r0, #1
 	bne .L_021DD1C4
-	bl ov00_func_021E6E58
+	bl StartCam_IsState0C
 	cmp r0, #0
 	popeq {r3, pc}
 .L_021DD1C4:
@@ -4143,15 +4143,15 @@ ov00_data_021DD1F0: @ 0x021DD1F0
 ov00_data_021DD1F4: @ 0x021DD1F4
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021DD1F8
-ov00_func_021DD1F8: @ 0x021DD1F8
+	arm_func_start BoardStartSeq_Update
+BoardStartSeq_Update: @ 0x021DD1F8
 	push {r3, lr}
 	ldr r0, ov00_data_021DD384
 	ldr r0, [r0, #0x1b4]
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, pc}
-	bl ov00_func_021E6E0C
+	bl StartCam_Update
 	ldr r1, ov00_data_021DD388
 	ldr r0, [r1, #0xc]
 	cmp r0, #5
@@ -4177,20 +4177,20 @@ ov00_func_021DD1F8: @ 0x021DD1F8
 	cmp r0, #0
 	movle r0, #1
 	strle r0, [r1, #0xc]
-	bl ov00_func_021DD394
+	bl BoardStartSeq_IsCmd17
 	cmp r0, #0
 	beq .L_021DD37C
 	ldr r1, ov00_data_021DD388
 	mov r2, #4
 	mov r0, #0x11
 	str r2, [r1, #0xc]
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021DD38C
 	bl ov00_func_02204030
 	b .L_021DD37C
 .L_021DD284:
 	mov r0, #0x11
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021DD38C
 	bl ov00_func_02204030
 	ldr r1, ov00_data_021DD390
@@ -4200,7 +4200,7 @@ ov00_func_021DD1F8: @ 0x021DD1F8
 	str r2, [r0, #0x14]
 	mov r1, #2
 	str r1, [r0, #0xc]
-	bl ov00_func_021DD394
+	bl BoardStartSeq_IsCmd17
 	cmp r0, #0
 	beq .L_021DD37C
 	ldr r0, ov00_data_021DD388
@@ -4208,7 +4208,7 @@ ov00_func_021DD1F8: @ 0x021DD1F8
 	str r1, [r0, #0xc]
 	b .L_021DD37C
 .L_021DD2CC:
-	bl ov00_func_021DD394
+	bl BoardStartSeq_IsCmd17
 	cmp r0, #0
 	beq .L_021DD2E8
 	ldr r0, ov00_data_021DD388
@@ -4229,7 +4229,7 @@ ov00_func_021DD1F8: @ 0x021DD1F8
 	str r0, [r1, #0xc]
 	b .L_021DD37C
 .L_021DD318:
-	bl ov00_func_021DD394
+	bl BoardStartSeq_IsCmd17
 	cmp r0, #0
 	beq .L_021DD37C
 	ldr r0, ov00_data_021DD388
@@ -4242,7 +4242,7 @@ ov00_func_021DD1F8: @ 0x021DD1F8
 	str r2, [r0]
 	mov r0, #0xf000
 	str r0, [r1, #0x14]
-	bl ov00_func_021DD394
+	bl BoardStartSeq_IsCmd17
 	cmp r0, #0
 	beq .L_021DD37C
 	ldr r0, ov00_data_021DD388
@@ -4253,7 +4253,7 @@ ov00_func_021DD1F8: @ 0x021DD1F8
 	ldr r0, ov00_data_021DD38C
 	bl ov00_func_02204444
 	mov r0, #0
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #0
 	pop {r3, pc}
 .L_021DD37C:
@@ -4272,8 +4272,8 @@ ov00_data_021DD38C: @ 0x021DD38C
 ov00_data_021DD390: @ 0x021DD390
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DD394
-ov00_func_021DD394: @ 0x021DD394
+	arm_func_start BoardStartSeq_IsCmd17
+BoardStartSeq_IsCmd17: @ 0x021DD394
 	push {r3, lr}
 	ldr r0, ov00_data_021DD3CC
 	ldr r1, [r0]
@@ -4293,8 +4293,8 @@ ov00_func_021DD394: @ 0x021DD394
 ov00_data_021DD3CC: @ 0x021DD3CC
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DD3D0
-ov00_func_021DD3D0: @ 0x021DD3D0
+	arm_func_start BoardStartSeq_SetBlend
+BoardStartSeq_SetBlend: @ 0x021DD3D0
 	push {r3, lr}
 	ldr r1, ov00_data_021DD474
 	ldr r0, [r1, #8]
@@ -4342,15 +4342,15 @@ ov00_func_021DD3D0: @ 0x021DD3D0
 ov00_data_021DD474: @ 0x021DD474
 	.word 0x022297BC
 
-	arm_func_start ov00_func_021DD478
-ov00_func_021DD478: @ 0x021DD478
+	arm_func_start BoardStartSeq_End
+BoardStartSeq_End: @ 0x021DD478
 	push {r3, lr}
 	mov r0, #1
 	bl ov00_func_021D6FE8
 	ldr r0, ov00_data_021DD4AC
 	mov r1, #1
 	str r1, [r0, #0x38]
-	bl ov00_func_021E6E2C
+	bl StartCam_Delete
 	ldr r1, ov00_data_021DD4B0
 	mov r2, #0
 	ldr r0, ov00_data_021DD4B4
@@ -4367,8 +4367,8 @@ ov00_data_021DD4B0: @ 0x021DD4B0
 ov00_data_021DD4B4: @ 0x021DD4B4
 	.word 0x022297BC
 
-	arm_func_start ov00_func_021DD4B8
-ov00_func_021DD4B8: @ 0x021DD4B8
+	arm_func_start Board_InitPlayers
+Board_InitPlayers: @ 0x021DD4B8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r8, #0
 	ldr sb, ov00_data_021DD554
@@ -4421,8 +4421,8 @@ ov00_data_021DD558: @ 0x021DD558
 ov00_data_021DD55C: @ 0x021DD55C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021DD560
-ov00_func_021DD560: @ 0x021DD560
+	arm_func_start Board_LoadCharas
+Board_LoadCharas: @ 0x021DD560
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r5, #0
 	ldr r6, ov00_data_021DD5E0
@@ -4465,8 +4465,8 @@ ov00_data_021DD5E0: @ 0x021DD5E0
 ov00_data_021DD5E4: @ 0x021DD5E4
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DD5E8
-ov00_func_021DD5E8: @ 0x021DD5E8
+	arm_func_start Board_FreeCharas
+Board_FreeCharas: @ 0x021DD5E8
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r8, ov00_data_021DD670
 	ldr r6, ov00_data_021DD674
@@ -4514,8 +4514,8 @@ ov00_data_021DD670: @ 0x021DD670
 ov00_data_021DD674: @ 0x021DD674
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DD678
-ov00_func_021DD678: @ 0x021DD678
+	arm_func_start Board_DrawCharas
+Board_DrawCharas: @ 0x021DD678
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov00_data_021DD708
 	ldr r0, [r0, #0x5c]
@@ -4566,8 +4566,8 @@ ov00_data_021DD70C: @ 0x021DD70C
 ov00_data_021DD710: @ 0x021DD710
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DD714
-ov00_func_021DD714: @ 0x021DD714
+	arm_func_start Board_RunPads
+Board_RunPads: @ 0x021DD714
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov00_data_021DD8A4
 	ldr r0, [r0, #0x14c]
@@ -4693,8 +4693,8 @@ ov00_data_021DD8B4: @ 0x021DD8B4
 ov00_data_021DD8B8: @ 0x021DD8B8
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021DD8BC
-ov00_func_021DD8BC: @ 0x021DD8BC
+	arm_func_start Board_ReadStateKeys
+Board_ReadStateKeys: @ 0x021DD8BC
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x38
 	ldr r0, ov00_data_021DE020
@@ -4891,7 +4891,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE038
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021E08AC
+	bl BoardMenu_ReadKeys
 	b .L_021DDFFC
 .L_021DDB10:
 	cmp r4, #0
@@ -4931,7 +4931,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE040
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021F4EE4
+	bl KabuList_ReadKeys
 	b .L_021DDFFC
 .L_021DDBA0:
 	ldr r0, [r2, #0x14c]
@@ -4948,7 +4948,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	add r3, sp, #0x28
 	mov r1, r6
 	str r4, [sp, #0x18]
-	bl ov00_func_021E667C
+	bl SquareSelectCam_ReadKeys
 	ldrh r0, [r6, #2]
 	tst r0, #2
 	movne r0, #0x16
@@ -4975,7 +4975,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE038
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021E104C
+	bl BoardMenu_ReadSubMenuKeys
 	b .L_021DDFFC
 .L_021DDC44:
 	cmp r4, #0
@@ -4989,26 +4989,26 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE050
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021EEF24
+	bl Exchange_ReadKeys
 	b .L_021DDFFC
 .L_021DDC74:
 	ldr r0, ov00_data_021DE054
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021EAF78
+	bl TradeBuy_ReadKeys
 	b .L_021DDFFC
 .L_021DDC88:
 	ldr r0, ov00_data_021DE058
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021E9548
+	bl TradeSell_ReadKeys
 	b .L_021DDFFC
 .L_021DDC9C:
 	ldr r0, ov00_data_021DE05C
 	add r1, sp, #0x24
 	add r2, sp, #0x20
 	mov r3, r4
-	bl ov00_func_021ECA90
+	bl Auction_ReadKeys
 	b .L_021DDFFC
 .L_021DDCB4:
 	cmp r4, #0
@@ -5032,21 +5032,21 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE038
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021E104C
+	bl BoardMenu_ReadSubMenuKeys
 	b .L_021DDFFC
 .L_021DDD0C:
 	cmp r4, #0
 	beq .L_021DDFFC
 	ldr r0, ov00_data_021DE060
 	add r1, sp, #0x24
-	bl ov00_func_021F3D10
+	bl InfoMy_ReadKeys
 	b .L_021DDFFC
 .L_021DDD24:
 	cmp r4, #0
 	beq .L_021DDFFC
 	ldr r0, ov00_data_021DE064
 	add r1, sp, #0x24
-	bl ov00_func_021F2A18
+	bl InfoAll_ReadKeys
 	b .L_021DDFFC
 .L_021DDD3C:
 	cmp r4, #0
@@ -5067,7 +5067,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE038
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021E104C
+	bl BoardMenu_ReadSubMenuKeys
 	b .L_021DDFFC
 .L_021DDD88:
 	cmp r4, #0
@@ -5088,21 +5088,21 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	beq .L_021DDFFC
 	ldr r0, ov00_data_021DE070
 	add r1, sp, #0x24
-	bl ov00_func_021E85F4
+	bl SuspendSave_ReadKeys
 	b .L_021DDFFC
 .L_021DDDD0:
 	ldr r0, ov00_data_021DE074
 	add r2, sp, #0x24
 	add r3, sp, #0x20
 	mov r1, r4
-	bl ov00_func_021E23CC
+	bl MovePhase_ReadKeys
 	b .L_021DDFFC
 .L_021DDDE8:
 	ldr r0, ov00_data_021DE078
 	add r2, sp, #0x24
 	add r3, sp, #0x20
 	mov r1, r4
-	bl ov00_func_021E557C
+	bl BankPhase_ReadKeys
 	b .L_021DDFFC
 .L_021DDE00:
 	cmp r4, #0
@@ -5110,7 +5110,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE07C
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_021E34D0
+	bl Landing_ReadKeys
 	b .L_021DDFFC
 .L_021DDE1C:
 	cmp r4, #0
@@ -5139,7 +5139,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	add r1, sp, #0x24
 	add r2, sp, #0x20
 	mov r3, r4
-	bl ov00_func_021CD54C
+	bl Chance_ReadKeys
 	b .L_021DDFFC
 .L_021DDE84:
 	cmp r4, #0
@@ -5160,14 +5160,14 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	add r1, sp, #0x24
 	add r2, sp, #0x20
 	mov r3, r4
-	bl ov00_func_021CD54C
+	bl Chance_ReadKeys
 	b .L_021DDFFC
 .L_021DDED0:
 	ldr r0, ov00_data_021DE084
 	add r1, sp, #0x24
 	add r2, sp, #0x20
 	mov r3, r4
-	bl ov00_func_021F7238
+	bl NotEnoughMoney_ReadKeys
 	b .L_021DDFFC
 .L_021DDEE8:
 	cmp r4, #0
@@ -5244,7 +5244,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	b .L_021DDFFC
 .L_021DDFF4:
 	ldr r0, ov00_data_021DE090
-	bl ov00_func_021E1C8C
+	bl WinnerPhase_ReadKeys
 .L_021DDFFC:
 	ldr r1, [r5, #0x20]
 	ldr r0, ov00_data_021DE020
@@ -5343,8 +5343,8 @@ ov00_data_021DE08C: @ 0x021DE08C
 ov00_data_021DE090: @ 0x021DE090
 	.word 0x02229840
 
-	arm_func_start ov00_func_021DE094
-ov00_func_021DE094: @ 0x021DE094
+	arm_func_start Board_UpdateState
+Board_UpdateState: @ 0x021DE094
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x18
 	ldr r4, ov00_data_021DECA0
@@ -5488,7 +5488,7 @@ ov00_func_021DE094: @ 0x021DE094
 	blx r1
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DECC4
-	bl ov00_func_021E83C8
+	bl AssetPanel_SetPlayer
 	ldr r0, ov00_data_021DECC8
 	ldr r1, [r4, #0x20]
 	bl BoardMap_RefreshSquaresForPlayer
@@ -5500,7 +5500,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r0, ov00_data_021DECB4
 	add r1, r1, #0x100
 	ldrsh r1, [r1, #0xd2]
-	bl ov00_func_021CA51C
+	bl Dice_SetValue
 	ldr r0, ov00_data_021DECD0
 	ldrh r0, [r0, #0xa]
 	cmp r0, #4
@@ -5510,7 +5510,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r1, [r1, #0x200]
 	mov r2, r0
 	mov r3, r0
-	bl ov00_func_021DA96C
+	bl BoardScript_Start
 	mov r0, #0x28
 	bl Board_RequestState
 	b .L_021DEC5C
@@ -5569,7 +5569,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r1, #1
 	mov r0, #0
 	str r1, [sp, #4]
-	bl ov00_func_021DAA90
+	bl BoardScript_SetEndFlag
 	ldr r2, [sp]
 	ldr r1, ov00_data_021DECA4
 	mov r0, #0x22
@@ -5583,7 +5583,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r1, #1
 	mov r0, #0
 	str r1, [sp, #4]
-	bl ov00_func_021DAA90
+	bl BoardScript_SetEndFlag
 	mov r0, r5
 	bl Board_RequestState
 	b .L_021DEC5C
@@ -5610,18 +5610,18 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r0, ov00_data_021DECDC
 	bl ov00_func_02205C4C
 	mov r0, #1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #3
 	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE3F4:
 	ldr r0, ov00_data_021DECE0
 	add r1, sp, #4
-	bl ov00_func_021E0B58
+	bl BoardMenu_Update
 	b .L_021DEC5C
 .L_021DE404:
 	ldr r0, ov00_data_021DECB4
-	bl ov00_func_021CA274
+	bl Dice_Update
 	ldr r0, [sp, #4]
 	cmp r0, #0x15
 	beq .L_021DE424
@@ -5643,7 +5643,7 @@ ov00_func_021DE094: @ 0x021DE094
 	b .L_021DEC5C
 .L_021DE44C:
 	ldr r0, ov00_data_021DECB4
-	bl ov00_func_021CA274
+	bl Dice_Update
 	ldr r0, ov00_data_021DECB4
 	ldr r0, [r0, #0xc]
 	cmp r0, #6
@@ -5662,7 +5662,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE48C:
 	ldr r0, ov00_data_021DECE4
 	add r1, sp, #4
-	bl ov00_func_021F4FD0
+	bl KabuList_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #3
@@ -5688,7 +5688,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r0, ov00_data_021DECEC
 	add r2, sp, #8
 	mov r1, r5
-	bl ov00_func_021E66EC
+	bl SquareSelectCam_Update
 	ldr r1, ov00_data_021DECEC
 	ldr r0, ov00_data_021DECF0
 	ldr r1, [r1, #0x1c]
@@ -5704,7 +5704,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE52C:
 	ldr r0, ov00_data_021DECE0
 	add r1, sp, #4
-	bl ov00_func_021E1364
+	bl BoardMenu_UpdateSubMenu
 	b .L_021DEC5C
 .L_021DE53C:
 	ldr r0, ov00_data_021DECF4
@@ -5721,7 +5721,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE568:
 	ldr r0, ov00_data_021DECF8
 	add r1, sp, #4
-	bl ov00_func_021EF0E8
+	bl Exchange_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r1, ov00_data_021DECA4
@@ -5735,7 +5735,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE59C:
 	ldr r0, ov00_data_021DECFC
 	add r1, sp, #4
-	bl ov00_func_021EB0C0
+	bl TradeBuy_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r1, ov00_data_021DECA4
@@ -5749,7 +5749,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE5D0:
 	ldr r0, ov00_data_021DED00
 	add r1, sp, #4
-	bl ov00_func_021E96AC
+	bl TradeSell_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r1, ov00_data_021DECA4
@@ -5763,7 +5763,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE604:
 	ldr r0, ov00_data_021DED04
 	add r1, sp, #4
-	bl ov00_func_021ECBA4
+	bl Auction_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r1, ov00_data_021DECA4
@@ -5796,12 +5796,12 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE67C:
 	ldr r0, ov00_data_021DECE0
 	add r1, sp, #4
-	bl ov00_func_021E1364
+	bl BoardMenu_UpdateSubMenu
 	b .L_021DEC5C
 .L_021DE68C:
 	ldr r0, ov00_data_021DED08
 	add r1, sp, #4
-	bl ov00_func_021F3D30
+	bl InfoMy_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0xf
@@ -5810,7 +5810,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE6AC:
 	ldr r0, ov00_data_021DED0C
 	add r1, sp, #4
-	bl ov00_func_021F2A4C
+	bl InfoAll_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0xf
@@ -5830,14 +5830,14 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #0
 	mov r0, #1
 	strh r2, [r1]
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #0xf
 	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE710:
 	ldr r0, ov00_data_021DECE0
 	add r1, sp, #4
-	bl ov00_func_021E1364
+	bl BoardMenu_UpdateSubMenu
 	b .L_021DEC5C
 .L_021DE720:
 	ldr r0, ov00_data_021DED18
@@ -5861,7 +5861,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE764:
 	ldr r0, ov00_data_021DED20
 	add r1, sp, #4
-	bl ov00_func_021E86E4
+	bl SuspendSave_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r0, ov00_data_021DED20
@@ -5882,7 +5882,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE7B0:
 	ldr r0, ov00_data_021DED24
 	add r1, sp, #4
-	bl ov00_func_021E2654
+	bl MovePhase_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r0, ov00_data_021DECD0
@@ -5899,7 +5899,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE7EC:
 	ldr r0, ov00_data_021DED28
 	add r1, sp, #4
-	bl ov00_func_021E56E8
+	bl BankPhase_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r1, [r4, #0x20]
@@ -5914,7 +5914,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE824:
 	ldr r0, ov00_data_021DED2C
 	add r1, sp, #4
-	bl ov00_func_021E3634
+	bl Landing_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0x1b
@@ -5939,21 +5939,21 @@ ov00_func_021DE094: @ 0x021DE094
 	add r1, r1, #0x100
 	ldrsh r1, [r1, #0xd2]
 	mov r5, #4
-	bl ov00_func_021CA51C
+	bl Dice_SetValue
 	b .L_021DE8C8
 .L_021DE894:
 	ldr r0, [r4, #0x44]
 	cmp r0, #0
 	beq .L_021DE8C8
 	ldr r0, ov00_data_021DECB4
-	bl ov00_func_021CA5A0
+	bl Dice_RebindModels
 	ldr r1, [r4, #0x44]
 	ldr r0, ov00_data_021DECB4
 	str r1, [r0, #0x20]
-	bl ov00_func_021CA808
+	bl Dice_ShowValueAnims
 	ldr r0, ov00_data_021DECB4
 	mov r1, #1
-	bl ov00_func_021CA8F8
+	bl Dice_SetVisible
 	mov r5, #0x18
 .L_021DE8C8:
 	ldr r0, [sp, #4]
@@ -5973,7 +5973,7 @@ ov00_func_021DE094: @ 0x021DE094
 .L_021DE8FC:
 	ldr r0, ov00_data_021DED30
 	add r1, sp, #4
-	bl ov00_func_021CD5B0
+	bl Chance_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r0, [r4, #0x20]
@@ -6010,21 +6010,21 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r0, ov00_data_021DECB4
 	add r1, r1, #0x100
 	ldrsh r1, [r1, #0xd2]
-	bl ov00_func_021CA51C
+	bl Dice_SetValue
 	mov r0, #4
 	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE984:
 	ldr r0, ov00_data_021DECB4
-	bl ov00_func_021CA5A0
+	bl Dice_RebindModels
 	ldr r1, ov00_data_021DECA4
 	ldr r0, ov00_data_021DECB4
 	ldr r1, [r1, #0x5c]
 	str r1, [r0, #0x20]
-	bl ov00_func_021CA808
+	bl Dice_ShowValueAnims
 	ldr r0, ov00_data_021DECB4
 	mov r1, #1
-	bl ov00_func_021CA8F8
+	bl Dice_SetVisible
 	mov r0, #0x18
 	bl Board_RequestState
 	b .L_021DEC5C
@@ -6203,7 +6203,7 @@ ov00_func_021DE094: @ 0x021DE094
 	b .L_021DEC5C
 .L_021DEC20:
 	ldr r0, ov00_data_021DED48
-	bl ov00_func_021E1CA4
+	bl WinnerPhase_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r1, ov00_data_021DECA4
@@ -6213,7 +6213,7 @@ ov00_func_021DE094: @ 0x021DE094
 	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEC48:
-	bl ov00_func_021DAA2C
+	bl BoardScript_IsRunning
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0x29
@@ -6390,7 +6390,7 @@ Board_RequestState: @ 0x021DED4C
 	ldr r0, ov00_data_021DEDA4
 	mov r1, #0
 	str r1, [r0, #0x50]
-	bl ov00_func_021E18E8
+	bl BoardMenu_StopPalAnim
 	pop {r3, pc}
 	.global ov00_data_021DEDA0
 ov00_data_021DEDA0: @ 0x021DEDA0
@@ -6480,7 +6480,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	cmp r5, #5
 	beq .L_021DEF74
 	ldr r0, ov00_data_021DF864
-	bl ov00_func_021CA56C
+	bl Dice_End
 	b .L_021DEF74
 .L_021DEE7C:
 	ldr r0, ov00_data_021DF868
@@ -6494,7 +6494,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl func_020424C0
 	ldr r0, ov00_data_021DF86C
 	mov r1, #1
-	bl ov00_func_021E636C
+	bl SquareSelectCam_End
 	ldr r0, ov00_data_021DF870
 	bl MisePanel_Close
 	ldr r0, ov00_data_021DF870
@@ -6524,35 +6524,35 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r1, ov00_data_021DF874
 	mov r0, #1
 	str r0, [r1]
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	b .L_021DEF74
 .L_021DEF18:
 	ldr r1, ov00_data_021DF868
 	mov r2, #0
 	ldr r0, ov00_data_021DF864
 	str r2, [r1, #0x5c]
-	bl ov00_func_021CA5D0
+	bl Dice_ReleaseModels
 	b .L_021DEF74
 .L_021DEF30:
 	ldr r0, [r4, #0x20]
 	ldr r0, [r0, #0x2c4]
 	add r0, r0, #0xdc
 	add r0, r0, #0x400
-	bl ov00_func_021DFD34
+	bl AiCmd_InitDeclined
 	b .L_021DEF74
 .L_021DEF48:
 	ldr r0, [r4, #0x20]
 	ldr r0, [r0, #0x2c4]
 	add r0, r0, #0x4c
 	add r0, r0, #0x400
-	bl ov00_func_021DFD34
+	bl AiCmd_InitDeclined
 	b .L_021DEF74
 .L_021DEF60:
 	ldr r0, [r4, #0x20]
 	ldr r0, [r0, #0x2c4]
 	add r0, r0, #0x94
 	add r0, r0, #0x400
-	bl ov00_func_021DFD34
+	bl AiCmd_InitDeclined
 .L_021DEF74:
 	cmp r5, #0x29
 	addls pc, pc, r5, lsl #2
@@ -6648,14 +6648,14 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF870
 	bl MisePanel_Close
 	mov r0, #1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #1
 	bl func_0204EF94
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E0544
+	bl BoardMenu_SetItemTable
 	ldr r0, ov00_data_021DF878
-	bl ov00_func_021E0694
+	bl BoardMenu_ResetButtons
 	b .L_021DF83C
 .L_021DF060:
 	ldr r0, ov00_data_021DF868
@@ -6692,7 +6692,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bic r0, r0, #1
 .L_021DF0DC:
 	str r0, [r1, #0x1cc]
-	bl ov00_func_021DFCA0
+	bl Board_UpdateTargetBgm
 	ldr r2, ov00_data_021DF888
 	ldr r1, ov00_data_021DF88C
 	ldm r2, {r0, ip, lr}
@@ -6718,7 +6718,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	b .L_021DF83C
 .L_021DF140:
 	mov r0, #0x1b
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #0x94
 	bl Snd_PlaySe
 	ldr r0, ov00_data_021DF89C
@@ -6737,20 +6737,20 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r2, #0
 	bl Camera_SetGoal
 	mov r0, #1
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021DF878
-	bl ov00_func_021E05DC
+	bl BoardMenu_BuildButtons
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r1, #0x38]
 	ldr r1, [r1, #0x188]
-	bl ov00_func_021E188C
+	bl BoardMenu_StartPalAnim
 	ldr r0, ov00_data_021DF878
 	mov r1, #1
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r0, ov00_data_021DF878
 	add r1, r4, #0xc
-	bl ov00_func_021E07F0
+	bl BoardMenu_SelectItem
 	mov r2, #1
 	str r2, [r4, #0x38]
 	ldr r0, ov00_data_021DF874
@@ -6785,9 +6785,9 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl Game_SetMode
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r0, ov00_data_021DF864
-	bl ov00_func_021CA3E8
+	bl Dice_Start
 	ldr r0, [r4, #0x20]
 	mov r2, #0
 	add r0, r0, #0x100
@@ -6821,7 +6821,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	b .L_021DF83C
 .L_021DF2CC:
 	ldr r0, ov00_data_021DF864
-	bl ov00_func_021CA600
+	bl Dice_BeginThrow
 	ldr ip, [r4, #0x20]
 	mov r2, #3
 	ldr r0, ov00_data_021DF87C
@@ -6844,7 +6844,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r1, #0
 	ldr r0, ov00_data_021DF878
 	str r1, [r2]
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r0, ov00_data_021DF8B4
 	mov r3, #0
 	ldr r0, [r0, #0x384]
@@ -6855,7 +6855,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r2, [r4, #0x20]
 	ldr r0, ov00_data_021DF8B8
 	moveq r1, #0
-	bl ov00_func_021F4CF8
+	bl KabuList_Begin
 	b .L_021DF83C
 .L_021DF35C:
 	ldr r0, ov00_data_021DF868
@@ -6866,7 +6866,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r1, #0
 	ldr r0, ov00_data_021DF878
 	str r1, [r2]
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	mov r0, #4
 	mov r1, #0
 	bl ov00_func_021D9908
@@ -6883,7 +6883,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl func_020424C0
 	ldr r0, ov00_data_021DF86C
 	mov r1, #1
-	bl ov00_func_021E62D0
+	bl SquareSelectCam_Start
 	b .L_021DF83C
 .L_021DF3C8:
 	ldr r0, ov00_data_021DF868
@@ -6891,25 +6891,25 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r2, #0
 	bl Game_SetMode
 	ldr r0, ov00_data_021DF878
-	bl ov00_func_021E05DC
+	bl BoardMenu_BuildButtons
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r1, #0x38]
 	ldr r1, [r1, #0x188]
-	bl ov00_func_021E188C
+	bl BoardMenu_StartPalAnim
 	ldr r0, ov00_data_021DF878
 	mov r1, #1
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
-	bl ov00_func_021E07A4
+	bl BoardMenu_HighlightButton
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
-	bl ov00_func_021E07CC
+	bl BoardMenu_PressButton
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x10]
-	bl ov00_func_021E1014
+	bl BoardMenu_HighlightSubItem
 	ldr r1, ov00_data_021DF874
 	mov r2, #1
 	str r2, [r1]
@@ -6926,7 +6926,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 .L_021DF45C:
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8C0
 	ldr r1, [r1, #0x38]
@@ -6935,87 +6935,87 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 .L_021DF47C:
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8C4
 	ldr r1, [r1, #0x38]
-	bl ov00_func_021EED64
+	bl Exchange_Begin
 	b .L_021DF83C
 .L_021DF49C:
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8C8
 	ldr r1, [r1, #0x38]
-	bl ov00_func_021EAE28
+	bl TradeBuy_Begin
 	b .L_021DF83C
 .L_021DF4BC:
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8CC
 	ldr r1, [r1, #0x38]
-	bl ov00_func_021E93D4
+	bl TradeSell_Begin
 	b .L_021DF83C
 .L_021DF4DC:
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8D0
 	ldr r1, [r1, #0x38]
 	mov r2, #0x1000
 	mov r3, #0
-	bl ov00_func_021EC894
+	bl Auction_Begin
 	b .L_021DF83C
 .L_021DF504:
 	ldr r0, ov00_data_021DF878
-	bl ov00_func_021E05DC
+	bl BoardMenu_BuildButtons
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r1, #0x38]
 	ldr r1, [r1, #0x188]
-	bl ov00_func_021E188C
+	bl BoardMenu_StartPalAnim
 	ldr r0, ov00_data_021DF878
 	mov r1, #1
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, [r4, #0xc]
 	ldr r0, ov00_data_021DF878
-	bl ov00_func_021E07A4
+	bl BoardMenu_HighlightButton
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
-	bl ov00_func_021E07CC
+	bl BoardMenu_PressButton
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x10]
-	bl ov00_func_021E1014
+	bl BoardMenu_HighlightSubItem
 	b .L_021DF83C
 .L_021DF558:
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8D4
 	ldr r1, [r1, #0x38]
 	add r1, r1, #0x100
 	ldrsh r1, [r1, #0x8e]
-	bl ov00_func_021F3BDC
+	bl InfoMy_Begin
 	b .L_021DF83C
 .L_021DF580:
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r0, ov00_data_021DF8D8
-	bl ov00_func_021F2948
+	bl InfoAll_Begin
 	b .L_021DF83C
 .L_021DF598:
 	mov r0, #0x11
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	mov r0, #1
 	bl func_0204EF94
 	mov r0, #1
@@ -7030,25 +7030,25 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r2, #0
 	bl Game_SetMode
 	ldr r0, ov00_data_021DF878
-	bl ov00_func_021E05DC
+	bl BoardMenu_BuildButtons
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r1, #0x38]
 	ldr r1, [r1, #0x188]
-	bl ov00_func_021E188C
+	bl BoardMenu_StartPalAnim
 	ldr r0, ov00_data_021DF878
 	mov r1, #1
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
-	bl ov00_func_021E07A4
+	bl BoardMenu_HighlightButton
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
-	bl ov00_func_021E07CC
+	bl BoardMenu_PressButton
 	ldr r0, ov00_data_021DF878
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x10]
-	bl ov00_func_021E1014
+	bl BoardMenu_HighlightSubItem
 	b .L_021DF83C
 .L_021DF630:
 	ldr r0, ov00_data_021DF868
@@ -7057,7 +7057,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl Game_SetMode
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8E0
 	ldr r1, [r1, #0x38]
@@ -7072,7 +7072,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
 	str r2, [r4, #0x18]
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8E4
 	ldr r1, [r1, #0x38]
@@ -7085,11 +7085,11 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl Game_SetMode
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
-	bl ov00_func_021E1A88
+	bl BoardMenu_StartSlide
 	ldr r1, ov00_data_021DF868
 	ldr r0, ov00_data_021DF8E8
 	ldr r1, [r1, #0x38]
-	bl ov00_func_021E850C
+	bl SuspendSave_Begin
 	b .L_021DF83C
 .L_021DF6C8:
 	ldr r0, ov00_data_021DF868
@@ -7100,7 +7100,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r2, #0
 	ldr r0, ov00_data_021DF878
 	str r2, [r1]
-	bl ov00_func_021E0694
+	bl BoardMenu_ResetButtons
 	b .L_021DF83C
 .L_021DF6F0:
 	ldr r3, ov00_data_021DF874
@@ -7113,37 +7113,37 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r1, [r0, #0x384]
 	cmp r1, #0
 	bne .L_021DF720
-	bl ov00_func_021E22F0
+	bl MovePhase_Begin
 	b .L_021DF83C
 .L_021DF720:
-	bl ov00_func_021E2388
+	bl MovePhase_BeginAtState7
 	b .L_021DF83C
 .L_021DF728:
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DF8EC
-	bl ov00_func_021E50FC
+	bl BankPhase_PrepareForSquare
 	cmp r0, #0
 	beq .L_021DF83C
 	ldr r0, ov00_data_021DF8EC
-	bl ov00_func_021E5544
+	bl BankPhase_Begin
 	b .L_021DF83C
 .L_021DF748:
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DF8F0
-	bl ov00_func_021E33F8
+	bl Landing_Begin
 	b .L_021DF83C
 .L_021DF758:
 	mov r2, #0
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DF8F4
 	mov r3, r2
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	b .L_021DF83C
 .L_021DF770:
-	bl ov00_func_021E0084
+	bl BoardCasino_Begin
 	b .L_021DF83C
 .L_021DF778:
-	bl ov00_func_021E0320
+	bl BoardCasino_StartResultCard
 	b .L_021DF83C
 .L_021DF780:
 	ldr r0, ov00_data_021DF8F8
@@ -7194,7 +7194,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r1, #0
 	bl ov00_func_022086B0
 	ldr r0, ov00_data_021DF904
-	bl ov00_func_021E1BA8
+	bl WinnerPhase_Begin
 	b .L_021DF83C
 .L_021DF830:
 	ldr r0, ov00_data_021DF868
@@ -7343,16 +7343,16 @@ ov00_data_021DF900: @ 0x021DF900
 ov00_data_021DF904: @ 0x021DF904
 	.word 0x02229840
 
-	arm_func_start ov00_func_021DF908
-ov00_func_021DF908: @ 0x021DF908
+	arm_func_start PlayerCtlBase_NopVt9C
+PlayerCtlBase_NopVt9C: @ 0x021DF908
 	bx lr
 
-	arm_func_start ov00_func_021DF90C
-ov00_func_021DF90C: @ 0x021DF90C
+	arm_func_start PlayerCtlBase_NopVt98
+PlayerCtlBase_NopVt98: @ 0x021DF90C
 	bx lr
 
-	arm_func_start ov00_func_021DF910
-ov00_func_021DF910: @ 0x021DF910
+	arm_func_start SceneBoard_DrawMain
+SceneBoard_DrawMain: @ 0x021DF910
 	push {r3, lr}
 	ldr r0, ov00_data_021DFB1C
 	ldr r0, [r0, #0x1a4]
@@ -7424,7 +7424,7 @@ ov00_func_021DF910: @ 0x021DF910
 	ldr r0, ov00_data_021DFB24
 	bl WinMoneyPanel_Draw
 	ldr r0, ov00_data_021DFB28
-	bl ov00_func_021E06A4
+	bl BoardMenu_DrawHelpSprite
 	b .L_021DFAFC
 .L_021DF9B8:
 	ldr r0, ov00_data_021DFB2C
@@ -7434,11 +7434,11 @@ ov00_func_021DF910: @ 0x021DF910
 	ldr r0, ov00_data_021DFB20
 	bl MisePanel_Draw
 	ldr r0, ov00_data_021DFB28
-	bl ov00_func_021E06A4
+	bl BoardMenu_DrawHelpSprite
 	b .L_021DFAFC
 .L_021DF9D8:
 	ldr r0, ov00_data_021DFB30
-	bl ov00_func_021F8494
+	bl BuyShop_Draw
 	b .L_021DFAFC
 .L_021DF9E4:
 	ldr r0, ov00_data_021DFB34
@@ -7456,27 +7456,27 @@ ov00_func_021DF910: @ 0x021DF910
 	b .L_021DFAFC
 .L_021DFA10:
 	ldr r0, ov00_data_021DFB40
-	bl ov00_func_021F5238
+	bl KabuList_Draw
 	b .L_021DFAFC
 .L_021DFA1C:
 	ldr r0, ov00_data_021DFB44
-	bl ov00_func_021F9C74
+	bl Invest_Draw
 	b .L_021DFAFC
 .L_021DFA28:
 	ldr r0, ov00_data_021DFB48
-	bl ov00_func_021E977C
+	bl TradeSell_Draw
 	b .L_021DFAFC
 .L_021DFA34:
 	ldr r0, ov00_data_021DFB4C
-	bl ov00_func_021EB184
+	bl TradeBuy_Draw
 	b .L_021DFAFC
 .L_021DFA40:
 	ldr r0, ov00_data_021DFB50
-	bl ov00_func_021ECC74
+	bl Auction_Draw
 	b .L_021DFAFC
 .L_021DFA4C:
 	ldr r0, ov00_data_021DFB54
-	bl ov00_func_021EF244
+	bl Exchange_Draw
 	b .L_021DFAFC
 .L_021DFA58:
 	ldr r0, ov00_data_021DFB58
@@ -7484,11 +7484,11 @@ ov00_func_021DF910: @ 0x021DF910
 	b .L_021DFAFC
 .L_021DFA64:
 	ldr r0, ov00_data_021DFB5C
-	bl ov00_func_021F3DD0
+	bl InfoMy_Draw
 	b .L_021DFAFC
 .L_021DFA70:
 	ldr r0, ov00_data_021DFB60
-	bl ov00_func_021F2AC8
+	bl InfoAll_Draw
 	b .L_021DFAFC
 .L_021DFA7C:
 	ldr r0, ov00_data_021DFB64
@@ -7504,15 +7504,15 @@ ov00_func_021DF910: @ 0x021DF910
 	b .L_021DFAFC
 .L_021DFAA0:
 	ldr r0, ov00_data_021DFB70
-	bl ov00_func_021E887C
+	bl SuspendSave_Draw
 	b .L_021DFAFC
 .L_021DFAAC:
 	ldr r0, ov00_data_021DFB74
-	bl ov00_func_021F74D0
+	bl NotEnoughMoney_Draw
 	b .L_021DFAFC
 .L_021DFAB8:
 	ldr r0, ov00_data_021DFB78
-	bl ov00_func_021CD640
+	bl Chance_Draw
 	b .L_021DFAFC
 .L_021DFAC4:
 	ldr r0, ov00_data_021DFB7C
@@ -7528,7 +7528,7 @@ ov00_func_021DF910: @ 0x021DF910
 	b .L_021DFAFC
 .L_021DFAE8:
 	ldr r0, ov00_data_021DFB88
-	bl ov00_func_021E1D30
+	bl WinnerPhase_Draw
 	b .L_021DFAFC
 .L_021DFAF4:
 	ldr r0, ov00_data_021DFB8C
@@ -7639,8 +7639,8 @@ ov00_data_021DFB94: @ 0x021DFB94
 ov00_data_021DFB98: @ 0x021DFB98
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DFB9C
-ov00_func_021DFB9C: @ 0x021DFB9C
+	arm_func_start SceneBoard_DrawSub
+SceneBoard_DrawSub: @ 0x021DFB9C
 	push {r3, lr}
 	ldr r0, ov00_data_021DFC0C
 	ldr r0, [r0, #0x1a8]
@@ -7660,7 +7660,7 @@ ov00_func_021DFB9C: @ 0x021DFB9C
 	ldr r0, ov00_data_021DFC10
 	bl Smap_Draw
 	ldr r0, ov00_data_021DFC14
-	bl ov00_func_021E794C
+	bl AssetPanel_Draw
 	ldr r1, ov00_data_021DFC18
 	mov r2, #0
 	ldr r0, ov00_data_021DFC1C
@@ -7699,14 +7699,14 @@ ov00_data_021DFC20: @ 0x021DFC20
 ov00_data_021DFC24: @ 0x021DFC24
 	.word 0x02229030
 
-	arm_func_start ov00_func_021DFC28
-ov00_func_021DFC28: @ 0x021DFC28
+	arm_func_start SceneBoard_OpenAssetPanel
+SceneBoard_OpenAssetPanel: @ 0x021DFC28
 	push {r3, lr}
 	cmp r0, #0
 	beq .L_021DFC44
 	ldr r0, ov00_data_021DFC74
 	mov r1, #1
-	bl ov00_func_021E77F8
+	bl AssetPanel_Load
 	pop {r3, pc}
 .L_021DFC44:
 	ldr r0, ov00_data_021DFC78
@@ -7715,12 +7715,12 @@ ov00_func_021DFC28: @ 0x021DFC28
 	bne .L_021DFC60
 	ldr r0, ov00_data_021DFC74
 	mov r1, #0
-	bl ov00_func_021E77F8
+	bl AssetPanel_Load
 .L_021DFC60:
 	ldr r1, ov00_data_021DFC7C
 	ldr r0, ov00_data_021DFC74
 	ldr r1, [r1, #0x38]
-	bl ov00_func_021E83C8
+	bl AssetPanel_SetPlayer
 	pop {r3, pc}
 	.global ov00_data_021DFC74
 ov00_data_021DFC74: @ 0x021DFC74
@@ -7747,8 +7747,8 @@ ov00_data_021DFC98: @ 0x021DFC98
 ov00_data_021DFC9C: @ 0x021DFC9C
 	.word 0x0222BE0C
 
-	arm_func_start ov00_func_021DFCA0
-ov00_func_021DFCA0: @ 0x021DFCA0
+	arm_func_start Board_UpdateTargetBgm
+Board_UpdateTargetBgm: @ 0x021DFCA0
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, #0
 	ldr r8, ov00_data_021DFD28
@@ -7796,8 +7796,8 @@ ov00_data_021DFD2C: @ 0x021DFD2C
 ov00_data_021DFD30: @ 0x021DFD30
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DFD34
-ov00_func_021DFD34: @ 0x021DFD34
+	arm_func_start AiCmd_InitDeclined
+AiCmd_InitDeclined: @ 0x021DFD34
 	push {r4, lr}
 	ldr r1, ov00_data_021DFD90
 	mov r4, r0
@@ -7873,8 +7873,8 @@ ov00_func_021DFDEC: @ 0x021DFDEC
 ov00_data_021DFE1C: @ 0x021DFE1C
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DFE20
-ov00_func_021DFE20: @ 0x021DFE20
+	arm_func_start SceneBoard_SetupGfx
+SceneBoard_SetupGfx: @ 0x021DFE20
 	push {r3, lr}
 	ldr r3, ov00_data_021DFF00
 	mov r2, #0x4000000
@@ -7907,7 +7907,7 @@ ov00_func_021DFE20: @ 0x021DFE20
 	orr r0, r0, #0x10
 	orr r0, r0, #0x100000
 	str r0, [r2]
-	bl ov00_func_021DFF18
+	bl SceneBoard_Setup3D
 	mov r2, #0
 	ldr r1, ov00_data_021DFF08
 	ldr r0, ov00_data_021DFF0C
@@ -7950,8 +7950,8 @@ ov00_data_021DFF10: @ 0x021DFF10
 ov00_data_021DFF14: @ 0x021DFF14
 	.word 0x02228F4C
 
-	arm_func_start ov00_func_021DFF18
-ov00_func_021DFF18: @ 0x021DFF18
+	arm_func_start SceneBoard_Setup3D
+SceneBoard_Setup3D: @ 0x021DFF18
 	push {r3, lr}
 	sub sp, sp, #0x50
 	mov r0, #3
@@ -8056,8 +8056,8 @@ ov00_data_021E004C: @ 0x021E004C
 ov00_data_021E0050: @ 0x021E0050
 	.word 0xFFFFF0CD
 
-	arm_func_start ov00_func_021E0054
-ov00_func_021E0054: @ 0x021E0054
+	arm_func_start Board_SetMainDrawMode
+Board_SetMainDrawMode: @ 0x021E0054
 	ldr r1, ov00_data_021E0068
 	ldr r2, [r1, #0x1a4]
 	str r0, [r1, #0x1a4]
@@ -8067,8 +8067,8 @@ ov00_func_021E0054: @ 0x021E0054
 ov00_data_021E0068: @ 0x021E0068
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E006C
-ov00_func_021E006C: @ 0x021E006C
+	arm_func_start Board_SetSubDrawMode
+Board_SetSubDrawMode: @ 0x021E006C
 	ldr r1, ov00_data_021E0080
 	ldr r2, [r1, #0x1a8]
 	str r0, [r1, #0x1a8]
@@ -8078,8 +8078,8 @@ ov00_func_021E006C: @ 0x021E006C
 ov00_data_021E0080: @ 0x021E0080
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E0084
-ov00_func_021E0084: @ 0x021E0084
+	arm_func_start BoardCasino_Begin
+BoardCasino_Begin: @ 0x021E0084
 	push {r4, lr}
 	ldr r2, ov00_data_021E0158
 	mov r0, #5
@@ -8093,7 +8093,7 @@ ov00_func_021E0084: @ 0x021E0084
 	cmp r1, #0
 	beq .L_021E00BC
 	ldr r0, [r2, #0x210]
-	bl ov00_func_021E026C
+	bl BoardCasino_PickRandom
 .L_021E00BC:
 	ldr r2, ov00_data_021E0158
 	mov r1, #0
@@ -8151,8 +8151,8 @@ ov00_data_021E0158: @ 0x021E0158
 ov00_data_021E015C: @ 0x021E015C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021E0160
-ov00_func_021E0160: @ 0x021E0160
+	arm_func_start BoardCasino_EnterScene
+BoardCasino_EnterScene: @ 0x021E0160
 	push {r3, lr}
 	ldr r0, ov00_data_021E01EC
 	ldr r0, [r0]
@@ -8208,8 +8208,8 @@ ov00_data_021E01F0: @ 0x021E01F0
 	.word 0xE12FFF1C
 	.word SceneBoard_Enter
 
-	arm_func_start ov00_func_021E0204
-ov00_func_021E0204: @ 0x021E0204
+	arm_func_start BoardCasino_Return
+BoardCasino_Return: @ 0x021E0204
 	push {r4, lr}
 	ldr r0, ov00_data_021E0260
 	ldr r4, [r0]
@@ -8243,8 +8243,8 @@ ov00_data_021E0264: @ 0x021E0264
 ov00_data_021E0268: @ 0x021E0268
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E026C
-ov00_func_021E026C: @ 0x021E026C
+	arm_func_start BoardCasino_PickRandom
+BoardCasino_PickRandom: @ 0x021E026C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x20
 	mov r4, #0
@@ -8297,8 +8297,8 @@ ov00_func_021E026C: @ 0x021E026C
 ov00_data_021E031C: @ 0x021E031C
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E0320
-ov00_func_021E0320: @ 0x021E0320
+	arm_func_start BoardCasino_StartResultCard
+BoardCasino_StartResultCard: @ 0x021E0320
 	push {r3, lr}
 	ldr r0, ov00_data_021E045C
 	ldr r2, [r0, #0x218]
@@ -8335,73 +8335,73 @@ ov00_func_021E0320: @ 0x021E0320
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x65
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E0380:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x66
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E0394:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x67
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E03A8:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x68
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E03BC:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x6b
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E03D0:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x6c
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E03E4:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x6e
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E03F8:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x69
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E040C:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x6d
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E0420:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x6f
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E0434:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0x6a
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 .L_021E0448:
 	ldr r0, ov00_data_021E0460
 	mov r2, #1
 	mov r3, #0
-	bl ov00_func_021CD1B8
+	bl Chance_Begin
 	pop {r3, pc}
 	.global ov00_data_021E045C
 ov00_data_021E045C: @ 0x021E045C
@@ -8410,8 +8410,8 @@ ov00_data_021E045C: @ 0x021E045C
 ov00_data_021E0460: @ 0x021E0460
 	.word 0x02228AEC
 
-	arm_func_start ov00_func_021E0464
-ov00_func_021E0464: @ 0x021E0464
+	arm_func_start BoardMenu_SkipDisabledSubItem
+BoardMenu_SkipDisabledSubItem: @ 0x021E0464
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -8428,7 +8428,7 @@ ov00_func_021E0464: @ 0x021E0464
 	ldr r2, [sp]
 	mov r0, r4
 	mov r1, r8
-	bl ov00_func_021E0FDC
+	bl BoardMenu_GetSubItem
 	ldr r0, [r0, #8]
 	tst r0, #0x10
 	beq .L_021E04C4
@@ -8445,8 +8445,8 @@ ov00_func_021E0464: @ 0x021E0464
 ov00_data_021E04D0: @ 0x021E04D0
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E04D4
-ov00_func_021E04D4: @ 0x021E04D4
+	arm_func_start BoardMenu_Init
+BoardMenu_Init: @ 0x021E04D4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -8468,11 +8468,11 @@ ov00_func_021E04D4: @ 0x021E04D4
 ov00_data_021E0518: @ 0x021E0518
 	.word 0x02225138
 
-	arm_func_start ov00_func_021E051C
-ov00_func_021E051C: @ 0x021E051C
+	arm_func_start BoardMenu_Free
+BoardMenu_Free: @ 0x021E051C
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021E18E8
+	bl BoardMenu_StopPalAnim
 	ldr r0, [r4, #0x54]
 	cmp r0, #0
 	popeq {r4, pc}
@@ -8481,8 +8481,8 @@ ov00_func_021E051C: @ 0x021E051C
 	str r0, [r4, #0x54]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021E0544
-ov00_func_021E0544: @ 0x021E0544
+	arm_func_start BoardMenu_SetItemTable
+BoardMenu_SetItemTable: @ 0x021E0544
 	str r1, [r0, #0x18]
 	cmp r1, #0
 	beq .L_021E055C
@@ -8545,8 +8545,8 @@ ov00_data_021E05D4: @ 0x021E05D4
 ov00_data_021E05D8: @ 0x021E05D8
 	.word 0x02225048
 
-	arm_func_start ov00_func_021E05DC
-ov00_func_021E05DC: @ 0x021E05DC
+	arm_func_start BoardMenu_BuildButtons
+BoardMenu_BuildButtons: @ 0x021E05DC
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	mov r6, r0
@@ -8572,7 +8572,7 @@ ov00_func_021E05DC: @ 0x021E05DC
 	ldr r1, [r7]
 	mov r0, r6
 	ldmib r4, {r2, r3}
-	bl ov00_func_021E0738
+	bl BoardMenu_AddButton
 	ldr r0, [r6, #0x20]
 	add r5, r5, #1
 	cmp r5, r0
@@ -8587,7 +8587,7 @@ ov00_func_021E05DC: @ 0x021E05DC
 	ldr r2, [r1, #8]
 	mov r0, r6
 	and r2, r2, #0x10
-	bl ov00_func_021E0D24
+	bl BoardMenu_AddSubItemButtons
 	ldr r0, ov00_data_021E0690
 	ldr r0, [r0, #0x38]
 	ldr r0, [r0, #0x188]
@@ -8598,8 +8598,8 @@ ov00_func_021E05DC: @ 0x021E05DC
 ov00_data_021E0690: @ 0x021E0690
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E0694
-ov00_func_021E0694: @ 0x021E0694
+	arm_func_start BoardMenu_ResetButtons
+BoardMenu_ResetButtons: @ 0x021E0694
 	ldr ip, ov00_data_021E06A0
 	ldr r0, [r0, #0x14]
 	bx ip
@@ -8607,13 +8607,13 @@ ov00_func_021E0694: @ 0x021E0694
 ov00_data_021E06A0: @ 0x021E06A0
 	.word 0x0203B6F0
 
-	arm_func_start ov00_func_021E06A4
-ov00_func_021E06A4: @ 0x021E06A4
+	arm_func_start BoardMenu_DrawHelpSprite
+BoardMenu_DrawHelpSprite: @ 0x021E06A4
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r1, #1
 	mov r4, r0
-	bl ov00_func_021E1B54
+	bl BoardMenu_IsSlideDone
 	cmp r0, #0
 	ldrne r0, [r4, #0x50]
 	cmpne r0, #0
@@ -8649,8 +8649,8 @@ ov00_func_021E06A4: @ 0x021E06A4
 ov00_data_021E0734: @ 0x021E0734
 	.word 0x04000052
 
-	arm_func_start ov00_func_021E0738
-ov00_func_021E0738: @ 0x021E0738
+	arm_func_start BoardMenu_AddButton
+BoardMenu_AddButton: @ 0x021E0738
 	push {r0, r1, r2, r3}
 	push {r3, lr}
 	sub sp, sp, #8
@@ -8671,8 +8671,8 @@ ov00_func_021E0738: @ 0x021E0738
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start ov00_func_021E0784
-ov00_func_021E0784: @ 0x021E0784
+	arm_func_start BoardMenu_GetButton
+BoardMenu_GetButton: @ 0x021E0784
 	ldr r0, [r0, #0x14]
 	ldr ip, ov00_data_021E07A0
 	lsl r1, r1, #0x10
@@ -8684,8 +8684,8 @@ ov00_func_021E0784: @ 0x021E0784
 ov00_data_021E07A0: @ 0x021E07A0
 	.word 0x0205BF5C
 
-	arm_func_start ov00_func_021E07A4
-ov00_func_021E07A4: @ 0x021E07A4
+	arm_func_start BoardMenu_HighlightButton
+BoardMenu_HighlightButton: @ 0x021E07A4
 	push {r3, lr}
 	ldr r0, [r0, #0x14]
 	lsl r1, r1, #0x10
@@ -8697,8 +8697,8 @@ ov00_func_021E07A4: @ 0x021E07A4
 	bl Button_SetHighlighted
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021E07CC
-ov00_func_021E07CC: @ 0x021E07CC
+	arm_func_start BoardMenu_PressButton
+BoardMenu_PressButton: @ 0x021E07CC
 	push {r3, lr}
 	ldr r0, [r0, #0x14]
 	lsl r1, r1, #0x10
@@ -8709,8 +8709,8 @@ ov00_func_021E07CC: @ 0x021E07CC
 	bl Button_Press
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021E07F0
-ov00_func_021E07F0: @ 0x021E07F0
+	arm_func_start BoardMenu_SelectItem
+BoardMenu_SelectItem: @ 0x021E07F0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	ldr r1, [r6]
@@ -8747,22 +8747,22 @@ ov00_func_021E07F0: @ 0x021E07F0
 	ldr r1, [sp]
 	mov r0, r7
 	str r1, [r6]
-	bl ov00_func_021E07A4
+	bl BoardMenu_HighlightButton
 	ldr r1, [r6]
 	mov r0, r7
-	bl ov00_func_021E0784
+	bl BoardMenu_GetButton
 	mov r4, r0
 	mov r0, r7
 	mov r1, r4
 	mvn r2, #7
-	bl ov00_func_021E1624
+	bl BoardMenu_MoveCursorToButton
 	mov r0, r7
 	mov r1, r4
-	bl ov00_func_021E165C
+	bl BoardMenu_ShowHelpSprite
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_021E08AC
-ov00_func_021E08AC: @ 0x021E08AC
+	arm_func_start BoardMenu_ReadKeys
+BoardMenu_ReadKeys: @ 0x021E08AC
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r7, ov00_data_021E0B48
@@ -8773,7 +8773,7 @@ ov00_func_021E08AC: @ 0x021E08AC
 	mov r4, r2
 	str r3, [sp, #4]
 	add r8, r8, #0x14c
-	bl ov00_func_021E1B38
+	bl BoardMenu_IsSliding
 	cmp r0, #0
 	addne sp, sp, #8
 	popne {r4, r5, r6, r7, r8, pc}
@@ -8952,19 +8952,19 @@ ov00_data_021E0B50: @ 0x021E0B50
 ov00_data_021E0B54: @ 0x021E0B54
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E0B58
-ov00_func_021E0B58: @ 0x021E0B58
+	arm_func_start BoardMenu_Update
+BoardMenu_Update: @ 0x021E0B58
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, ov00_data_021E0D20
 	mov r6, r1
 	ldr r1, [r4, #0xc]
 	mov r7, r0
 	mov r5, r2
-	bl ov00_func_021E0784
+	bl BoardMenu_GetButton
 	mov r1, r0
 	mov r0, r7
 	mvn r2, #7
-	bl ov00_func_021E1624
+	bl BoardMenu_MoveCursorToButton
 	ldr r2, [r7, #0x1c]
 	ldr r1, [r4, #0xc]
 	mov r0, #0x1c
@@ -8974,7 +8974,7 @@ ov00_func_021E0B58: @ 0x021E0B58
 	ble .L_021E0BF4
 	ldr r1, [r4, #0x14]
 	mov r0, r7
-	bl ov00_func_021E0464
+	bl BoardMenu_SkipDisabledSubItem
 	ldr r1, [r4, #0xc]
 	str r0, [r4, #0x10]
 	cmp r1, #3
@@ -9037,12 +9037,12 @@ ov00_func_021E0B58: @ 0x021E0B58
 	str r5, [r4, #0xc]
 	bl Snd_PlaySe
 	mov r0, #0
-	bl ov00_func_021DAA90
+	bl BoardScript_SetEndFlag
 	mov r0, r7
-	bl ov00_func_021E05DC
+	bl BoardMenu_BuildButtons
 	mov r0, r7
 	add r1, r4, #0xc
-	bl ov00_func_021E07F0
+	bl BoardMenu_SelectItem
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0C78:
 	mov r0, #0x8f
@@ -9073,10 +9073,10 @@ ov00_func_021E0B58: @ 0x021E0B58
 	str r1, [r4, #0xc]
 	bl Snd_PlaySe
 	mov r0, r7
-	bl ov00_func_021E05DC
+	bl BoardMenu_BuildButtons
 	mov r0, r7
 	add r1, r4, #0xc
-	bl ov00_func_021E07F0
+	bl BoardMenu_SelectItem
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0CEC:
 	mov r0, #0x18
@@ -9099,8 +9099,8 @@ ov00_func_021E0B58: @ 0x021E0B58
 ov00_data_021E0D20: @ 0x021E0D20
 	.word 0x02228CF0
 
-	arm_func_start ov00_func_021E0D24
-ov00_func_021E0D24: @ 0x021E0D24
+	arm_func_start BoardMenu_AddSubItemButtons
+BoardMenu_AddSubItemButtons: @ 0x021E0D24
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	mov sl, r0
@@ -9267,8 +9267,8 @@ ov00_data_021E0F84: @ 0x021E0F84
 ov00_data_021E0F88: @ 0x021E0F88
 	.word 0x020B69F0
 
-	arm_func_start ov00_func_021E0F8C
-ov00_func_021E0F8C: @ 0x021E0F8C
+	arm_func_start BoardMenu_SetButtonFlags
+BoardMenu_SetButtonFlags: @ 0x021E0F8C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, [r7, #0x4c]
@@ -9291,8 +9291,8 @@ ov00_func_021E0F8C: @ 0x021E0F8C
 	blt .L_021E0FB4
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_021E0FDC
-ov00_func_021E0FDC: @ 0x021E0FDC
+	arm_func_start BoardMenu_GetSubItem
+BoardMenu_GetSubItem: @ 0x021E0FDC
 	ldr r3, [r0, #0x1c]
 	mov r0, #0x1c
 	mla r0, r1, r0, r3
@@ -9300,36 +9300,36 @@ ov00_func_021E0FDC: @ 0x021E0FDC
 	add r0, r0, r2, lsl #4
 	bx lr
 
-	arm_func_start ov00_func_021E0FF4
-ov00_func_021E0FF4: @ 0x021E0FF4
+	arm_func_start BoardMenu_FindSubItemButton
+BoardMenu_FindSubItemButton: @ 0x021E0FF4
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_021E0FDC
+	bl BoardMenu_GetSubItem
 	mov r1, r0
 	ldr r0, [r4, #0x14]
 	ldr r1, [r1, #0xc]
 	bl ButtonList_FindById
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021E1014
-ov00_func_021E1014: @ 0x021E1014
+	arm_func_start BoardMenu_HighlightSubItem
+BoardMenu_HighlightSubItem: @ 0x021E1014
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl ov00_func_021E0FF4
+	bl BoardMenu_FindSubItemButton
 	mov r4, r0
 	mov r1, #1
 	bl Button_SetHighlighted
 	mov r0, r5
 	mov r1, r4
 	mov r2, #0
-	bl ov00_func_021E1624
+	bl BoardMenu_MoveCursorToButton
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_021E165C
+	bl BoardMenu_ShowHelpSprite
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021E104C
-ov00_func_021E104C: @ 0x021E104C
+	arm_func_start BoardMenu_ReadSubMenuKeys
+BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	ldr r4, ov00_data_021E134C
@@ -9516,7 +9516,7 @@ ov00_func_021E104C: @ 0x021E104C
 	strne r0, [r5]
 	b .L_021E1320
 .L_021E12FC:
-	bl ov00_func_021DAAA0
+	bl BoardScript_GetEndFlag
 	cmp r0, #0
 	ldrne r0, [sp, #4]
 	cmpne r0, #0
@@ -9556,8 +9556,8 @@ ov00_data_021E135C: @ 0x021E135C
 ov00_data_021E1360: @ 0x021E1360
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E1364
-ov00_func_021E1364: @ 0x021E1364
+	arm_func_start BoardMenu_UpdateSubMenu
+BoardMenu_UpdateSubMenu: @ 0x021E1364
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, ov00_data_021E161C
 	mov r6, r1
@@ -9565,11 +9565,11 @@ ov00_func_021E1364: @ 0x021E1364
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x10]
 	mov r7, r0
-	bl ov00_func_021E0FF4
+	bl BoardMenu_FindSubItemButton
 	mov r1, r0
 	mov r0, r7
 	mov r2, #0
-	bl ov00_func_021E1624
+	bl BoardMenu_MoveCursorToButton
 	ldr r2, [r6]
 	mov r1, #1
 	sub r0, r2, #0x15
@@ -9617,7 +9617,7 @@ ov00_func_021E1364: @ 0x021E1364
 	mov r0, r7
 	mov r2, r5
 	str r5, [r4, #0x10]
-	bl ov00_func_021E1014
+	bl BoardMenu_HighlightSubItem
 	ldr r0, [r4, #0x10]
 	str r0, [r4, #0x14]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -9637,7 +9637,7 @@ ov00_func_021E1364: @ 0x021E1364
 .L_021E1448:
 	ldr r1, [r4, #0x14]
 	mov r0, r7
-	bl ov00_func_021E0464
+	bl BoardMenu_SkipDisabledSubItem
 	ldr r1, [r4, #0xc]
 	str r0, [r4, #0x10]
 	cmp r1, #3
@@ -9675,7 +9675,7 @@ ov00_func_021E1364: @ 0x021E1364
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x10]
 	mov r0, r7
-	bl ov00_func_021E0FDC
+	bl BoardMenu_GetSubItem
 	ldr r4, [r0, #0xc]
 	ldr r0, [r7, #0x14]
 	mov r1, r4
@@ -9766,7 +9766,7 @@ ov00_func_021E1364: @ 0x021E1364
 	cmp r5, r0
 	popne {r3, r4, r5, r6, r7, pc}
 	mov r0, #0
-	bl ov00_func_021DAA90
+	bl BoardScript_SetEndFlag
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E15E8:
 	mov r0, #0x18
@@ -9792,8 +9792,8 @@ ov00_data_021E161C: @ 0x021E161C
 ov00_data_021E1620: @ 0x021E1620
 	.word 0x53435250
 
-	arm_func_start ov00_func_021E1624
-ov00_func_021E1624: @ 0x021E1624
+	arm_func_start BoardMenu_MoveCursorToButton
+BoardMenu_MoveCursorToButton: @ 0x021E1624
 	push {r3, lr}
 	ldrh r0, [r1, #0x7c]
 	ldrh ip, [r1, #0x7e]
@@ -9811,8 +9811,8 @@ ov00_func_021E1624: @ 0x021E1624
 ov00_data_021E1658: @ 0x021E1658
 	.word 0x02229030
 
-	arm_func_start ov00_func_021E165C
-ov00_func_021E165C: @ 0x021E165C
+	arm_func_start BoardMenu_ShowHelpSprite
+BoardMenu_ShowHelpSprite: @ 0x021E165C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r8, r0
@@ -10004,8 +10004,8 @@ ov00_func_021E187C: @ 0x021E187C
 	str r1, [r0, #0x50]
 	bx lr
 
-	arm_func_start ov00_func_021E188C
-ov00_func_021E188C: @ 0x021E188C
+	arm_func_start BoardMenu_StartPalAnim
+BoardMenu_StartPalAnim: @ 0x021E188C
 	push {r4, lr}
 	sub sp, sp, #0x10
 	ldr r3, ov00_data_021E18DC
@@ -10019,7 +10019,7 @@ ov00_func_021E188C: @ 0x021E188C
 	str r3, [sp, #4]
 	str r2, [sp, #8]
 	str r1, [sp, #0xc]
-	bl ov00_func_021E18E8
+	bl BoardMenu_StopPalAnim
 	add r0, sp, #0
 	bl PalAnimTask_Create
 	str r0, [r4, #0x28]
@@ -10036,8 +10036,8 @@ ov00_data_021E18E0: @ 0x021E18E0
 ov00_data_021E18E4: @ 0x021E18E4
 	.word 0x02222740
 
-	arm_func_start ov00_func_021E18E8
-ov00_func_021E18E8: @ 0x021E18E8
+	arm_func_start BoardMenu_StopPalAnim
+BoardMenu_StopPalAnim: @ 0x021E18E8
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x28]
@@ -10052,8 +10052,8 @@ ov00_func_021E18E8: @ 0x021E18E8
 ov00_data_021E1910: @ 0x021E1910
 	.word 0x0219F900
 
-	arm_func_start ov00_func_021E1914
-ov00_func_021E1914: @ 0x021E1914
+	arm_func_start MenuSlideTask_Init
+MenuSlideTask_Init: @ 0x021E1914
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	ldr r3, ov00_data_021E19C0
@@ -10104,8 +10104,8 @@ ov00_func_021E1914: @ 0x021E1914
 ov00_data_021E19C0: @ 0x021E19C0
 	.word 0x022297D4
 
-	arm_func_start ov00_func_021E19C4
-ov00_func_021E19C4: @ 0x021E19C4
+	arm_func_start MenuSlideTask_Update
+MenuSlideTask_Update: @ 0x021E19C4
 	push {r3, lr}
 	ldr r1, [r0, #0x1c]
 	ldr r2, [r0, #0x14]
@@ -10151,7 +10151,7 @@ ov00_func_021E19C4: @ 0x021E19C4
 	ldr r0, [r0, #0x10]
 	mov r1, #1
 	mov r2, #0
-	bl ov00_func_021E0F8C
+	bl BoardMenu_SetButtonFlags
 .L_021E1A6C:
 	ldr r1, ov00_data_021E1A84
 	mov r0, #0
@@ -10164,8 +10164,8 @@ ov00_func_021E19C4: @ 0x021E19C4
 ov00_data_021E1A84: @ 0x021E1A84
 	.word 0x022297D4
 
-	arm_func_start ov00_func_021E1A88
-ov00_func_021E1A88: @ 0x021E1A88
+	arm_func_start BoardMenu_StartSlide
+BoardMenu_StartSlide: @ 0x021E1A88
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x14]
@@ -10191,7 +10191,7 @@ ov00_func_021E1A88: @ 0x021E1A88
 	mov r0, r4
 	mov r1, #0
 	mov r2, #1
-	bl ov00_func_021E0F8C
+	bl BoardMenu_SetButtonFlags
 .L_021E1AEC:
 	cmp r5, #1
 	moveq r6, #0xa0
@@ -10204,7 +10204,7 @@ ov00_func_021E1A88: @ 0x021E1A88
 	strne r0, [r5]
 	mov r0, r5
 	mov r2, r6
-	bl ov00_func_021E1914
+	bl MenuSlideTask_Init
 	ldr r0, ov00_data_021E1B30
 	mov r1, r5
 	bl func_02042D18
@@ -10219,8 +10219,8 @@ ov00_data_021E1B30: @ 0x021E1B30
 ov00_data_021E1B34: @ 0x021E1B34
 	.word 0x022250F8
 
-	arm_func_start ov00_func_021E1B38
-ov00_func_021E1B38: @ 0x021E1B38
+	arm_func_start BoardMenu_IsSliding
+BoardMenu_IsSliding: @ 0x021E1B38
 	ldr r0, ov00_data_021E1B50
 	ldr r0, [r0, #0x68]
 	cmp r0, #0
@@ -10231,12 +10231,12 @@ ov00_func_021E1B38: @ 0x021E1B38
 ov00_data_021E1B50: @ 0x021E1B50
 	.word 0x022297D4
 
-	arm_func_start ov00_func_021E1B54
-ov00_func_021E1B54: @ 0x021E1B54
+	arm_func_start BoardMenu_IsSlideDone
+BoardMenu_IsSlideDone: @ 0x021E1B54
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl ov00_func_021E1B38
+	bl BoardMenu_IsSliding
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, pc}
@@ -10249,32 +10249,32 @@ ov00_func_021E1B54: @ 0x021E1B54
 	movne r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021E1B90
-ov00_func_021E1B90: @ 0x021E1B90
+	arm_func_start MenuSlideTask_Delete
+MenuSlideTask_Delete: @ 0x021E1B90
 	push {r4, lr}
 	mov r4, r0
 	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021E1BA4
-ov00_func_021E1BA4: @ 0x021E1BA4
+	arm_func_start MenuSlideTask_Destruct
+MenuSlideTask_Destruct: @ 0x021E1BA4
 	bx lr
 
-	arm_func_start ov00_func_021E1BA8
-ov00_func_021E1BA8: @ 0x021E1BA8
+	arm_func_start WinnerPhase_Begin
+WinnerPhase_Begin: @ 0x021E1BA8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021E1C70
 	mov r1, #0
-	bl ov00_func_021CA8F8
+	bl Dice_SetVisible
 	ldr r0, ov00_data_021E1C74
 	bl BoardMsg_Close
 	ldr r1, ov00_data_021E1C78
 	mov r2, #0
 	mov r0, #0x1a
 	str r2, [r1, #0x50]
-	bl ov00_func_021E0054
+	bl Board_SetMainDrawMode
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
@@ -10312,7 +10312,7 @@ ov00_func_021E1BA8: @ 0x021E1BA8
 	bl func_0204F36C
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_021E1D4C
+	bl WinnerPhase_SetState
 	pop {r4, pc}
 	.global ov00_data_021E1C70
 ov00_data_021E1C70: @ 0x021E1C70
@@ -10327,25 +10327,25 @@ ov00_data_021E1C78: @ 0x021E1C78
 ov00_data_021E1C7C: @ 0x021E1C7C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021E1C80
-ov00_func_021E1C80: @ 0x021E1C80
+	arm_func_start WinnerPhase_FreeKnce
+WinnerPhase_FreeKnce: @ 0x021E1C80
 	ldr ip, ov00_data_021E1C88
 	bx ip
 	.global ov00_data_021E1C88
 ov00_data_021E1C88: @ 0x021E1C88
 	.word BoardRes_FreeWinnerKnce
 
-	arm_func_start ov00_func_021E1C8C
-ov00_func_021E1C8C: @ 0x021E1C8C
+	arm_func_start WinnerPhase_ReadKeys
+WinnerPhase_ReadKeys: @ 0x021E1C8C
 	push {r3, lr}
 	ldr r1, [r0, #0x14]
 	cmp r1, #1
 	popne {r3, pc}
-	bl ov00_func_021E1DA0
+	bl WinnerPhase_ReadAdvanceKeys
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021E1CA4
-ov00_func_021E1CA4: @ 0x021E1CA4
+	arm_func_start WinnerPhase_Update
+WinnerPhase_Update: @ 0x021E1CA4
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x14]
@@ -10357,12 +10357,12 @@ ov00_func_021E1CA4: @ 0x021E1CA4
 	beq .L_021E1D20
 	b .L_021E1D28
 .L_021E1CCC:
-	bl ov00_func_021E1E04
+	bl WinnerPhase_UpdateShow
 	cmp r0, #0
 	bne .L_021E1D28
 	mov r0, r4
 	mov r1, #2
-	bl ov00_func_021E1D4C
+	bl WinnerPhase_SetState
 	b .L_021E1D28
 .L_021E1CE8:
 	ldr r1, [r4, #0x1c]
@@ -10377,7 +10377,7 @@ ov00_func_021E1CA4: @ 0x021E1CA4
 	ble .L_021E1D28
 	mov r0, r4
 	mov r1, #3
-	bl ov00_func_021E1D4C
+	bl WinnerPhase_SetState
 	b .L_021E1D28
 .L_021E1D20:
 	mov r0, #0
@@ -10386,18 +10386,18 @@ ov00_func_021E1CA4: @ 0x021E1CA4
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021E1D30
-ov00_func_021E1D30: @ 0x021E1D30
+	arm_func_start WinnerPhase_Draw
+WinnerPhase_Draw: @ 0x021E1D30
 	push {r3, lr}
 	ldr r1, [r0, #0x14]
 	cmp r1, #1
 	cmpne r1, #2
 	popne {r3, pc}
-	bl ov00_func_021E2120
+	bl WinnerPhase_DrawSprite
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021E1D4C
-ov00_func_021E1D4C: @ 0x021E1D4C
+	arm_func_start WinnerPhase_SetState
+WinnerPhase_SetState: @ 0x021E1D4C
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -10414,17 +10414,17 @@ ov00_func_021E1D4C: @ 0x021E1D4C
 	str r1, [r5, #0x1c]
 	b .L_021E1D98
 .L_021E1D84:
-	bl ov00_func_021E2144
+	bl Board_RecordEndStats
 	mov r0, r5
 	bl func_0204F378
 	mov r0, r5
-	bl ov00_func_021E1C80
+	bl WinnerPhase_FreeKnce
 .L_021E1D98:
 	str r4, [r5, #0x14]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021E1DA0
-ov00_func_021E1DA0: @ 0x021E1DA0
+	arm_func_start WinnerPhase_ReadAdvanceKeys
+WinnerPhase_ReadAdvanceKeys: @ 0x021E1DA0
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x18]
@@ -10455,8 +10455,8 @@ ov00_data_021E1DFC: @ 0x021E1DFC
 ov00_data_021E1E00: @ 0x021E1E00
 	.word 0x0219C6E0
 
-	arm_func_start ov00_func_021E1E04
-ov00_func_021E1E04: @ 0x021E1E04
+	arm_func_start WinnerPhase_UpdateShow
+WinnerPhase_UpdateShow: @ 0x021E1E04
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	mov r6, r0
@@ -10623,7 +10623,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	bl func_02041C9C
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021E211C
-	bl ov00_func_021E83C8
+	bl AssetPanel_SetPlayer
 	mov r0, #4
 	str r0, [r6, #0x18]
 	b .L_021E20E8
@@ -10699,8 +10699,8 @@ ov00_data_021E2118: @ 0x021E2118
 ov00_data_021E211C: @ 0x021E211C
 	.word 0x02229D04
 
-	arm_func_start ov00_func_021E2120
-ov00_func_021E2120: @ 0x021E2120
+	arm_func_start WinnerPhase_DrawSprite
+WinnerPhase_DrawSprite: @ 0x021E2120
 	push {r3, lr}
 	ldr ip, [r0, #0x28]
 	mov r0, #1
@@ -10711,15 +10711,15 @@ ov00_func_021E2120: @ 0x021E2120
 	bl func_02030724
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021E2144
-ov00_func_021E2144: @ 0x021E2144
+	arm_func_start Board_RecordEndStats
+Board_RecordEndStats: @ 0x021E2144
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	ldr r2, ov00_data_021E2224
 	ldr r1, ov00_data_021E2228
 	ldrh r2, [r2, #0x68]
 	str r2, [r1, #0x2bc]
-	bl ov00_func_021E2234
+	bl Board_GetSoleShopOwner
 	ldr r2, ov00_data_021E2228
 	add r1, sp, #0
 	str r0, [r2, #0x2c0]
@@ -10786,8 +10786,8 @@ ov00_data_021E222C: @ 0x021E222C
 ov00_data_021E2230: @ 0x021E2230
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021E2234
-ov00_func_021E2234: @ 0x021E2234
+	arm_func_start Board_GetSoleShopOwner
+Board_GetSoleShopOwner: @ 0x021E2234
 	push {r3, r4, r5, lr}
 	ldr r0, ov00_data_021E22E0
 	mov lr, #0

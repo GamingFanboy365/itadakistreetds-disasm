@@ -5,15 +5,15 @@
 	.section .ov03, "ax"
 
 
-	arm_func_start ov03_func_021D21A0
-ov03_func_021D21A0: @ 0x021D21A0
+	arm_func_start DWCi_CMNlLoadResource
+DWCi_CMNlLoadResource: @ 0x021D21A0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r1
-	bl ov03_func_021D21E8
+	bl DWCi_Char
 	add r1, sp, #0
 	mov r2, #4
-	bl ov03_func_021EC49C
+	bl DWCi_ARClReadEx
 	ldr r1, [sp]
 	mov r4, r0
 	bl DC_FlushRange
@@ -22,12 +22,12 @@ ov03_func_021D21A0: @ 0x021D21A0
 	mov r1, #0
 	blx r5
 	mov r0, r4
-	bl ov03_func_021EC460
+	bl DWCi_ARClRelease
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start ov03_func_021D21E8
-ov03_func_021D21E8: @ 0x021D21E8
+	arm_func_start DWCi_Char
+DWCi_Char: @ 0x021D21E8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov03_data_021D2240
@@ -38,7 +38,7 @@ ov03_func_021D21E8: @ 0x021D21E8
 	cmp r0, #0x78
 	ldreq r0, ov03_data_021D2240
 	popeq {r4, pc}
-	bl ov03_func_021D5FA8
+	bl DWCi_Language
 	ldrb r1, [r4, #5]
 	cmp r1, #0x79
 	bne .L_021D222C
@@ -58,8 +58,8 @@ ov03_data_021D2240: @ 0x021D2240
 ov03_data_021D2244: @ 0x021D2244
 	.word 0x021F1DB0
 
-	arm_func_start ov03_func_021D2248
-ov03_func_021D2248: @ 0x021D2248
+	arm_func_start DWCi_FOCUSlDelete
+DWCi_FOCUSlDelete: @ 0x021D2248
 	push {r4, r5, r6, lr}
 	mov r6, #0
 	ldr r4, ov03_data_021D2284
@@ -69,7 +69,7 @@ ov03_func_021D2248: @ 0x021D2248
 	ldr r0, [r0, r6, lsl #2]
 	cmp r0, #0
 	beq .L_021D2274
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 	ldr r0, [r4]
 	str r5, [r0, r6, lsl #2]
 .L_021D2274:
@@ -81,8 +81,8 @@ ov03_func_021D2248: @ 0x021D2248
 ov03_data_021D2284: @ 0x021D2284
 	.word 0x021F6030
 
-	arm_func_start ov03_func_021D2288
-ov03_func_021D2288: @ 0x021D2288
+	arm_func_start DWCi_FOCUSlDisp4
+DWCi_FOCUSlDisp4: @ 0x021D2288
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sl, r0
@@ -90,7 +90,7 @@ ov03_func_021D2288: @ 0x021D2288
 	str r2, [sp]
 	str r3, [sp, #4]
 	mov sb, #6
-	bl ov03_func_021D2248
+	bl DWCi_FOCUSlDelete
 	mov r8, #0
 	ldr r4, ov03_data_021D2370
 	mov r7, r8
@@ -100,14 +100,14 @@ ov03_func_021D2288: @ 0x021D2288
 	mov r0, r7
 	mov r1, sb
 	mov r2, r6
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4]
 	mov r1, r5
 	str r0, [r2, r8, lsl #2]
 	ldr r0, [r4]
 	mov r2, r6
 	ldr r0, [r0, r8, lsl #2]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	add r8, r8, #1
 	cmp r8, #4
 	add sb, sb, #1
@@ -118,43 +118,43 @@ ov03_func_021D2288: @ 0x021D2288
 	mov r2, sl
 	ldr r0, [r0]
 	mvn r1, #0
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov03_data_021D2370
 	ldr r3, [sp]
 	ldr r0, [r0]
 	mov r2, fp
 	ldr r0, [r0, #4]
 	mvn r1, #0
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov03_data_021D2370
 	ldr r3, [sp, #4]
 	ldr r0, [r0]
 	mov r2, sl
 	ldr r0, [r0, #8]
 	mvn r1, #0
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov03_data_021D2370
 	ldr r3, [sp, #4]
 	ldr r0, [r0]
 	mov r2, fp
 	ldr r0, [r0, #0xc]
 	mvn r1, #0
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov03_data_021D2370
 ov03_data_021D2370: @ 0x021D2370
 	.word 0x021F6030
 
-	arm_func_start ov03_func_021D2374
-ov03_func_021D2374: @ 0x021D2374
+	arm_func_start DWCi_FOCUSlDisp
+DWCi_FOCUSlDisp: @ 0x021D2374
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov r4, r0
 	mov fp, r1
 	str r2, [sp]
 	mov sl, r3
-	bl ov03_func_021D2248
+	bl DWCi_FOCUSlDelete
 	ldr r0, ov03_data_021D2428
 	mov sb, #0
 	add r8, r0, r4, lsl #1
@@ -166,14 +166,14 @@ ov03_func_021D2374: @ 0x021D2374
 	ldrb r1, [r8]
 	mov r0, r7
 	mov r2, r6
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4]
 	mov r1, r5
 	str r0, [r2, sb, lsl #2]
 	ldr r0, [r4]
 	mov r2, r6
 	ldr r0, [r0, sb, lsl #2]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	add sb, sb, #1
 	cmp sb, #2
 	add r8, r8, #1
@@ -184,14 +184,14 @@ ov03_func_021D2374: @ 0x021D2374
 	mov r3, sl
 	ldr r0, [r0]
 	mvn r1, #0
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov03_data_021D242C
 	ldr r2, [sp]
 	ldr r0, [r0]
 	mov r3, sl
 	ldr r0, [r0, #4]
 	mvn r1, #0
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov03_data_021D2428
@@ -201,26 +201,26 @@ ov03_data_021D2428: @ 0x021D2428
 ov03_data_021D242C: @ 0x021D242C
 	.word 0x021F6030
 
-	arm_func_start ov03_func_021D2430
-ov03_func_021D2430: @ 0x021D2430
+	arm_func_start DWCi_FOCUSlEnd
+DWCi_FOCUSlEnd: @ 0x021D2430
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D2248
+	bl DWCi_FOCUSlDelete
 	ldr r0, ov03_data_021D244C
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D244C
 ov03_data_021D244C: @ 0x021D244C
 	.word 0x021F6030
 
-	arm_func_start ov03_func_021D2450
-ov03_func_021D2450: @ 0x021D2450
+	arm_func_start DWCi_FOCUSlInit
+DWCi_FOCUSlInit: @ 0x021D2450
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0x10
 	mov r1, #4
-	bl ov03_func_021EE10C
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov03_data_021D2474
 	str r0, [r1]
 	add sp, sp, #4
@@ -229,8 +229,8 @@ ov03_func_021D2450: @ 0x021D2450
 ov03_data_021D2474: @ 0x021D2474
 	.word 0x021F6030
 
-	arm_func_start ov03_func_021D2478
-ov03_func_021D2478: @ 0x021D2478
+	arm_func_start headline_taskLoad
+headline_taskLoad: @ 0x021D2478
 	push {r4, lr}
 	ldr r1, ov03_data_021D24B4
 	mov r4, r0
@@ -244,55 +244,55 @@ ov03_func_021D2478: @ 0x021D2478
 	bl GX_LoadBG1Scr
 	mov r1, r4
 	mov r0, #1
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 	pop {r4, pc}
 	.global ov03_data_021D24B4
 ov03_data_021D24B4: @ 0x021D24B4
 	.word 0x021F6034
 
-	arm_func_start ov03_func_021D24B8
-ov03_func_021D24B8: @ 0x021D24B8
+	arm_func_start DWCi_HLlLoadList
+DWCi_HLlLoadList: @ 0x021D24B8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E71F4
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
 	add r0, r0, #2
-	bl ov03_func_021D24F8
+	bl DWCi_HLlLoad
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D24D8
-ov03_func_021D24D8: @ 0x021D24D8
+	arm_func_start DWCi_HLlLoadSet
+DWCi_HLlLoadSet: @ 0x021D24D8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E71F4
+	bl DWCi_SETTIGNlGet
 	ldrb r0, [r0, #0xf4]
 	add r0, r0, #5
-	bl ov03_func_021D24F8
+	bl DWCi_HLlLoad
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D24F8
-ov03_func_021D24F8: @ 0x021D24F8
+	arm_func_start DWCi_HLlLoad
+DWCi_HLlLoad: @ 0x021D24F8
 	push {r4, lr}
 	ldr r1, ov03_data_021D2548
 	ldr r0, [r1, r0, lsl #2]
-	bl ov03_func_021D21E8
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl ov03_func_021EC49C
+	bl DWCi_ARClReadEx
 	ldr r1, ov03_data_021D254C
 	mov r4, r0
 	ldr r1, [r1]
 	mov r2, #0xc0
 	bl MIi_CpuCopyFast
 	mov r0, r4
-	bl ov03_func_021EC460
+	bl DWCi_ARClRelease
 	mov r0, #1
 	ldr r1, ov03_data_021D2550
 	mov r2, #0
 	mov r3, #0x78
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	pop {r4, pc}
 	.global ov03_data_021D2548
 ov03_data_021D2548: @ 0x021D2548
@@ -302,33 +302,33 @@ ov03_data_021D254C: @ 0x021D254C
 	.word 0x021F6034
 	.global ov03_data_021D2550
 ov03_data_021D2550: @ 0x021D2550
-	.word ov03_func_021D2478
+	.word headline_taskLoad
 
-	arm_func_start ov03_func_021D2554
-ov03_func_021D2554: @ 0x021D2554
+	arm_func_start DWCi_HLlEnd
+DWCi_HLlEnd: @ 0x021D2554
 	ldr ip, ov03_data_021D2560
 	ldr r0, ov03_data_021D2564
 	bx ip
 	.global ov03_data_021D2560
 ov03_data_021D2560: @ 0x021D2560
-	.word ov03_func_021EE0BC
+	.word DWCi_HEAPlFree_
 	.global ov03_data_021D2564
 ov03_data_021D2564: @ 0x021D2564
 	.word 0x021F6034
 
-	arm_func_start ov03_func_021D2568
-ov03_func_021D2568: @ 0x021D2568
+	arm_func_start DWCi_HLlInit
+DWCi_HLlInit: @ 0x021D2568
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0xc0
 	mov r1, #4
-	bl ov03_func_021EE130
+	bl DWCi_HEAPlAlloc
 	ldr r2, ov03_data_021D25DC
 	ldr r1, ov03_data_021D25E0
 	str r0, [r2]
 	ldr r0, ov03_data_021D25E4
-	bl ov03_func_021D21A0
-	bl ov03_func_021D5F90
+	bl DWCi_CMNlLoadResource
+	bl DWCi_Entry
 	cmp r0, #0
 	beq .L_021D25AC
 	cmp r0, #1
@@ -339,14 +339,14 @@ ov03_func_021D2568: @ 0x021D2568
 	ldr r0, ov03_data_021D25E8
 	ldr r1, ov03_data_021D25EC
 	ldr r0, [r0]
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D25C4:
 	ldr r0, ov03_data_021D25E8
 	ldr r1, ov03_data_021D25EC
 	ldr r0, [r0, #4]
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D25DC
@@ -365,8 +365,8 @@ ov03_data_021D25E8: @ 0x021D25E8
 ov03_data_021D25EC: @ 0x021D25EC
 	.word 0x020056AC
 
-	arm_func_start ov03_func_021D25F0
-ov03_func_021D25F0: @ 0x021D25F0
+	arm_func_start icon_taskRenew
+icon_taskRenew: @ 0x021D25F0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D26A8
@@ -390,7 +390,7 @@ ov03_func_021D25F0: @ 0x021D25F0
 	ldr r2, [r2]
 	add r1, r3, r1, lsl #2
 	ldrb r1, [r4, r1]
-	bl ov03_func_021ECF44
+	bl DWCi_CEINlSet
 	ldr r0, ov03_data_021D26B4
 	ldr r2, ov03_data_021D26AC
 	ldrh r3, [r0, #2]
@@ -433,8 +433,8 @@ ov03_data_021D26B8: @ 0x021D26B8
 ov03_data_021D26BC: @ 0x021D26BC
 	.word 0xFE00FF00
 
-	arm_func_start ov03_func_021D26C0
-ov03_func_021D26C0: @ 0x021D26C0
+	arm_func_start DWCi_ICONlEnd
+DWCi_ICONlEnd: @ 0x021D26C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D2708
@@ -444,21 +444,21 @@ ov03_func_021D26C0: @ 0x021D26C0
 	ldmeq sp!, {pc}
 	ldr r1, [r0, #4]
 	mov r0, #0
-	bl ov03_func_021EF20C
+	bl DWCi_TSKlDeleteEx
 	ldr r0, ov03_data_021D2708
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl ov03_func_021EEAA0
+	bl DWCi_OBJlDelete
 	ldr r0, ov03_data_021D2708
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D2708
 ov03_data_021D2708: @ 0x021D2708
 	.word 0x021F6038
 
-	arm_func_start ov03_func_021D270C
-ov03_func_021D270C: @ 0x021D270C
+	arm_func_start DWCi_ICONlInit
+DWCi_ICONlInit: @ 0x021D270C
 	push {r4, lr}
 	ldr r1, ov03_data_021D27CC
 	mov r4, r0
@@ -467,14 +467,14 @@ ov03_func_021D270C: @ 0x021D270C
 	popne {r4, pc}
 	mov r0, #0xc
 	mov r1, #4
-	bl ov03_func_021EE130
+	bl DWCi_HEAPlAlloc
 	ldr r1, ov03_data_021D27CC
 	ldr r2, ov03_data_021D27D0
 	str r0, [r1]
 	strb r4, [r0, #8]
 	ldrb r1, [r2, r4, lsl #2]
 	mov r0, #0
-	bl ov03_func_021ECF18
+	bl DWCi_CEINlSetExObj
 	ldr r3, ov03_data_021D27CC
 	ldr r2, ov03_data_021D27D4
 	ldr r4, [r3]
@@ -502,7 +502,7 @@ ov03_func_021D270C: @ 0x021D270C
 	bic ip, ip, #0xc00
 	orr ip, ip, #0x800
 	strh ip, [lr, #4]
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	ldr r1, ov03_data_021D27CC
 	ldr r1, [r1]
 	str r0, [r1, #4]
@@ -524,14 +524,14 @@ ov03_data_021D27DC: @ 0x021D27DC
 	.word 0x000001FF
 	.global ov03_data_021D27E0
 ov03_data_021D27E0: @ 0x021D27E0
-	.word ov03_func_021D25F0
+	.word icon_taskRenew
 
-	arm_func_start ov03_func_021D27E4
-ov03_func_021D27E4: @ 0x021D27E4
+	arm_func_start keyboard_taskEnd5
+keyboard_taskEnd5: @ 0x021D27E4
 	push {r4, r5, r6, r7, r8, lr}
 	mov r1, r0
 	mov r0, #0
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 	mov r7, #0
 	ldr r8, ov03_data_021D28C0
 	mov r5, r7
@@ -542,13 +542,13 @@ ov03_func_021D27E4: @ 0x021D27E4
 	ldr r0, [r8]
 	add r0, r4, r0
 	ldr r0, [r0, r6, lsl #2]
-	bl ov03_func_021EDA30
+	bl DWCi_FNTlDelete
 	cmp r7, #0
 	bne .L_021D2830
 	ldr r0, [r8]
 	add r0, r0, r6, lsl #2
 	ldr r0, [r0, #0x104]
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 .L_021D2830:
 	add r6, r6, #1
 	cmp r6, #4
@@ -562,7 +562,7 @@ ov03_func_021D27E4: @ 0x021D27E4
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0xfc]
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 	add r5, r5, #1
 	cmp r5, #2
 	blt .L_021D2850
@@ -572,7 +572,7 @@ ov03_func_021D27E4: @ 0x021D27E4
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0xec]
-	bl ov03_func_021EEAA0
+	bl DWCi_OBJlDelete
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_021D2874
@@ -582,19 +582,19 @@ ov03_func_021D27E4: @ 0x021D27E4
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x30]
-	bl ov03_func_021EEAA0
+	bl DWCi_OBJlDelete
 	add r5, r5, #1
 	cmp r5, #0x2f
 	blt .L_021D2898
 	ldr r0, ov03_data_021D28C0
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov03_data_021D28C0
 ov03_data_021D28C0: @ 0x021D28C0
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D28C4
-ov03_func_021D28C4: @ 0x021D28C4
+	arm_func_start keyboard_taskEnd4
+keyboard_taskEnd4: @ 0x021D28C4
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D2934
@@ -613,14 +613,14 @@ ov03_func_021D28C4: @ 0x021D28C4
 	add r2, r0, #0xc
 	str r2, [sp, #4]
 	ldrb r0, [ip, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D293C
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D2934
@@ -631,10 +631,10 @@ ov03_data_021D2938: @ 0x021D2938
 	.word 0x01FF0000
 	.global ov03_data_021D293C
 ov03_data_021D293C: @ 0x021D293C
-	.word ov03_func_021D27E4
+	.word keyboard_taskEnd5
 
-	arm_func_start ov03_func_021D2940
-ov03_func_021D2940: @ 0x021D2940
+	arm_func_start keyboard_taskEnd3
+keyboard_taskEnd3: @ 0x021D2940
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D29B0
@@ -653,14 +653,14 @@ ov03_func_021D2940: @ 0x021D2940
 	add r2, r0, #0xc
 	str r2, [sp, #4]
 	ldrb r0, [ip, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D29B8
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D29B0
@@ -671,10 +671,10 @@ ov03_data_021D29B4: @ 0x021D29B4
 	.word 0x01FF0000
 	.global ov03_data_021D29B8
 ov03_data_021D29B8: @ 0x021D29B8
-	.word ov03_func_021D28C4
+	.word keyboard_taskEnd4
 
-	arm_func_start ov03_func_021D29BC
-ov03_func_021D29BC: @ 0x021D29BC
+	arm_func_start keyboard_taskEnd2
+keyboard_taskEnd2: @ 0x021D29BC
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D2A2C
@@ -693,14 +693,14 @@ ov03_func_021D29BC: @ 0x021D29BC
 	add r2, r0, #0xc
 	str r2, [sp, #4]
 	ldrb r0, [ip, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D2A34
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D2A2C
@@ -711,10 +711,10 @@ ov03_data_021D2A30: @ 0x021D2A30
 	.word 0x01FF0000
 	.global ov03_data_021D2A34
 ov03_data_021D2A34: @ 0x021D2A34
-	.word ov03_func_021D2940
+	.word keyboard_taskEnd3
 
-	arm_func_start ov03_func_021D2A38
-ov03_func_021D2A38: @ 0x021D2A38
+	arm_func_start keyboard_taskEnd1
+keyboard_taskEnd1: @ 0x021D2A38
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D2AA8
@@ -733,14 +733,14 @@ ov03_func_021D2A38: @ 0x021D2A38
 	add r2, r0, #0xc
 	str r2, [sp, #4]
 	ldrb r0, [ip, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D2AB0
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D2AA8
@@ -751,10 +751,10 @@ ov03_data_021D2AAC: @ 0x021D2AAC
 	.word 0x01FF0000
 	.global ov03_data_021D2AB0
 ov03_data_021D2AB0: @ 0x021D2AB0
-	.word ov03_func_021D29BC
+	.word keyboard_taskEnd2
 
-	arm_func_start ov03_func_021D2AB4
-ov03_func_021D2AB4: @ 0x021D2AB4
+	arm_func_start keyboard_taskEnd0
+keyboard_taskEnd0: @ 0x021D2AB4
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D2B34
@@ -762,7 +762,7 @@ ov03_func_021D2AB4: @ 0x021D2AB4
 	ldr r0, [r1]
 	mov r1, #0
 	ldr r0, [r0, #0xfc]
-	bl ov03_func_021ECBA0
+	bl DWCi_CELLlGetObj
 	ldr r3, [r0]
 	ldr r1, ov03_data_021D2B38
 	ldr r2, ov03_data_021D2B34
@@ -777,14 +777,14 @@ ov03_func_021D2AB4: @ 0x021D2AB4
 	str r2, [sp, #4]
 	ldrb r0, [r0, #0x11d]
 	mov r1, #4
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D2B3C
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D2B34
@@ -795,10 +795,10 @@ ov03_data_021D2B38: @ 0x021D2B38
 	.word 0x01FF0000
 	.global ov03_data_021D2B3C
 ov03_data_021D2B3C: @ 0x021D2B3C
-	.word ov03_func_021D2A38
+	.word keyboard_taskEnd1
 
-	arm_func_start ov03_func_021D2B40
-ov03_func_021D2B40: @ 0x021D2B40
+	arm_func_start keyboard_moveFocus
+keyboard_moveFocus: @ 0x021D2B40
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, ov03_data_021D2FBC
@@ -1170,9 +1170,9 @@ ov03_func_021D2B40: @ 0x021D2B40
 	mov r0, #8
 	strb r0, [r1, #0x121]
 .L_021D2FA8:
-	bl ov03_func_021D2FC4
+	bl keyboard_dispFocus
 	mov r0, #8
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D2FBC
@@ -1182,8 +1182,8 @@ ov03_data_021D2FBC: @ 0x021D2FBC
 ov03_data_021D2FC0: @ 0x021D2FC0
 	.word 0x021F1FFC
 
-	arm_func_start ov03_func_021D2FC4
-ov03_func_021D2FC4: @ 0x021D2FC4
+	arm_func_start keyboard_dispFocus
+keyboard_dispFocus: @ 0x021D2FC4
 	push {r4, lr}
 	ldr r0, ov03_data_021D3094
 	ldr r1, [r0]
@@ -1226,17 +1226,17 @@ ov03_func_021D2FC4: @ 0x021D2FC4
 .L_021D302C:
 	ldr r0, [r1, #0x114]
 	mov r1, #0
-	bl ov03_func_021ECBA0
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r1, r4
 	mov r0, #0
-	bl ov03_func_021ECF44
+	bl DWCi_CEINlSet
 	ldr r0, ov03_data_021D3094
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #2
 	ldr r0, [r0, #0x114]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	ldr r0, ov03_data_021D3094
 	ldr r2, ov03_data_021D3098
 	ldr r3, [r0]
@@ -1248,7 +1248,7 @@ ov03_func_021D2FC4: @ 0x021D2FC4
 	lsl ip, ip, #2
 	ldrh r2, [r2, ip]
 	ldrh r3, [r3, ip]
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	pop {r4, pc}
 	.global ov03_data_021D3094
 ov03_data_021D3094: @ 0x021D3094
@@ -1260,8 +1260,8 @@ ov03_data_021D3098: @ 0x021D3098
 ov03_data_021D309C: @ 0x021D309C
 	.word 0x021F1F2A
 
-	arm_func_start ov03_func_021D30A0
-ov03_func_021D30A0: @ 0x021D30A0
+	arm_func_start keyboard_changeColor
+keyboard_changeColor: @ 0x021D30A0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -1313,7 +1313,7 @@ ov03_func_021D30A0: @ 0x021D30A0
 	ldr r0, [r0, #0xfc]
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021ECA58
+	bl DWCi_CELLlSetPalette
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D3170
@@ -1326,8 +1326,8 @@ ov03_data_021D3174: @ 0x021D3174
 ov03_data_021D3178: @ 0x021D3178
 	.word 0x021F1E08
 
-	arm_func_start ov03_func_021D317C
-ov03_func_021D317C: @ 0x021D317C
+	arm_func_start keyboard_changePage
+keyboard_changePage: @ 0x021D317C
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	ldr r1, ov03_data_021D3200
@@ -1344,7 +1344,7 @@ ov03_func_021D317C: @ 0x021D317C
 	ldrh r2, [r0, #2]
 	mov r0, r8
 	mov r1, r7
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	add r7, r7, #1
 	cmp r7, #4
 	add r4, r4, #0xc
@@ -1357,10 +1357,10 @@ ov03_func_021D317C: @ 0x021D317C
 .L_021D31E0:
 	mov r1, r6
 	mov r0, #0x2f
-	bl ov03_func_021D30A0
+	bl keyboard_changeColor
 	mov r1, r5
 	mov r0, #0x30
-	bl ov03_func_021D30A0
+	bl keyboard_changeColor
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, pc}
 	.global ov03_data_021D3200
@@ -1370,8 +1370,8 @@ ov03_data_021D3200: @ 0x021D3200
 ov03_data_021D3204: @ 0x021D3204
 	.word 0x021F1E6C
 
-	arm_func_start ov03_func_021D3208
-ov03_func_021D3208: @ 0x021D3208
+	arm_func_start keyboard_disp
+keyboard_disp: @ 0x021D3208
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	ldr r4, ov03_data_021D348C
@@ -1465,7 +1465,7 @@ ov03_func_021D3208: @ 0x021D3208
 	ldr r3, [r2, #0x104]
 	ldr r0, [r0, r5, lsl #2]
 	mov r2, r4
-	bl ov03_func_021ED4F8
+	bl DWCi_FNTlDisp
 .L_021D3378:
 	add r0, r5, #3
 	mov r1, #4
@@ -1524,7 +1524,7 @@ ov03_func_021D3208: @ 0x021D3208
 	ldr r0, [r0, #0xfc]
 	mov r2, r6
 	mov r3, r6
-	bl ov03_func_021ECAE0
+	bl DWCi_CELLlSetEffect
 	ldr r0, [sl]
 	lsl r1, r8, #2
 	add r0, r0, r8, lsl #2
@@ -1532,7 +1532,7 @@ ov03_func_021D3208: @ 0x021D3208
 	ldr r0, [r0, #0xfc]
 	mov r1, r7
 	mov r3, r4
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	ldrb r0, [sb]
 	add r8, r8, #1
 	cmp r8, r0
@@ -1570,39 +1570,39 @@ ov03_data_021D34AC: @ 0x021D34AC
 ov03_data_021D34B0: @ 0x021D34B0
 	.word 0x021F1E44
 
-	arm_func_start ov03_func_021D34B4
-ov03_func_021D34B4: @ 0x021D34B4
+	arm_func_start keyboard_key
+keyboard_key: @ 0x021D34B4
 	push {r4, lr}
 	mov r0, #0x20
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D34D0
 	mov r0, #0
-	bl ov03_func_021D2B40
+	bl keyboard_moveFocus
 .L_021D34D0:
 	mov r0, #0x40
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D34E8
 	mov r0, #1
-	bl ov03_func_021D2B40
+	bl keyboard_moveFocus
 .L_021D34E8:
 	mov r0, #0x10
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D3500
 	mov r0, #2
-	bl ov03_func_021D2B40
+	bl keyboard_moveFocus
 .L_021D3500:
 	mov r0, #0x80
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D3518
 	mov r0, #3
-	bl ov03_func_021D2B40
+	bl keyboard_moveFocus
 .L_021D3518:
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D3630
 	ldr r2, ov03_data_021D36D0
@@ -1615,7 +1615,7 @@ ov03_func_021D34B4: @ 0x021D34B4
 	cmp r1, #0
 	bne .L_021D3558
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	pop {r4, pc}
 .L_021D3558:
 	ldrb r3, [r0, #0x11d]
@@ -1628,7 +1628,7 @@ ov03_func_021D34B4: @ 0x021D34B4
 	cmp r0, #1
 	popne {r4, pc}
 	mov r0, #0
-	bl ov03_func_021D317C
+	bl keyboard_changePage
 	pop {r4, pc}
 .L_021D3588:
 	sub r1, r4, #0x2f
@@ -1647,31 +1647,31 @@ ov03_func_021D34B4: @ 0x021D34B4
 .L_021D35AC:
 	b .L_021D35D8
 .L_021D35B0:
-	bl ov03_func_021D3970
+	bl keyboard_pushCaps
 	pop {r4, pc}
 .L_021D35B8:
-	bl ov03_func_021D3938
+	bl keyboard_pushShift
 	pop {r4, pc}
 .L_021D35C0:
 	ldrb r1, [r0, #0x124]
 	cmp r1, #0
 	bne .L_021D35F0
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	pop {r4, pc}
 .L_021D35D8:
 	ldrb r1, [r0, #0x123]
 	cmp r1, #0
 	bne .L_021D35F0
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	pop {r4, pc}
 .L_021D35F0:
 	ldrb r0, [r0, #0x11d]
 	cmp r0, #1
 	bne .L_021D3604
 	mov r0, #0
-	bl ov03_func_021D317C
+	bl keyboard_changePage
 .L_021D3604:
 	ldr r1, ov03_data_021D36D8
 	sub r2, r4, #0x2f
@@ -1687,7 +1687,7 @@ ov03_func_021D34B4: @ 0x021D34B4
 	strb r1, [r0, #0x11c]
 .L_021D3630:
 	mov r0, #2
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D3688
 	ldr r0, ov03_data_021D36D0
@@ -1699,7 +1699,7 @@ ov03_func_021D34B4: @ 0x021D34B4
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D36D0
 	mov r1, #1
 	ldr r0, [r0]
@@ -1711,7 +1711,7 @@ ov03_func_021D34B4: @ 0x021D34B4
 	b .L_021D36A4
 .L_021D3688:
 	mov r0, #2
-	bl ov03_func_021EE4B8
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	ldrne r0, ov03_data_021D36D0
 	movne r1, #0
@@ -1719,16 +1719,16 @@ ov03_func_021D34B4: @ 0x021D34B4
 	strbne r1, [r0, #0x125]
 .L_021D36A4:
 	mov r0, #0x400
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D36B8
-	bl ov03_func_021D3970
+	bl keyboard_pushCaps
 .L_021D36B8:
 	mov r0, #0x800
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	popeq {r4, pc}
-	bl ov03_func_021D3938
+	bl keyboard_pushShift
 	pop {r4, pc}
 	.global ov03_data_021D36D0
 ov03_data_021D36D0: @ 0x021D36D0
@@ -1743,8 +1743,8 @@ ov03_data_021D36D8: @ 0x021D36D8
 ov03_data_021D36DC: @ 0x021D36DC
 	.word 0x021F1E10
 
-	arm_func_start ov03_func_021D36E0
-ov03_func_021D36E0: @ 0x021D36E0
+	arm_func_start keyboard_exchangeBack
+keyboard_exchangeBack: @ 0x021D36E0
 	push {r4, lr}
 	ldr r1, ov03_data_021D3730
 	mov r4, r0
@@ -1754,13 +1754,13 @@ ov03_func_021D36E0: @ 0x021D36E0
 	cmp r4, r1
 	popeq {r4, pc}
 	mov r1, #1
-	bl ov03_func_021D30A0
+	bl keyboard_changeColor
 	ldr r0, ov03_data_021D3730
 	mov r1, #0
 	ldr r0, [r0]
 	add r0, r0, #0x100
 	ldrsb r0, [r0, #0x1f]
-	bl ov03_func_021D30A0
+	bl keyboard_changeColor
 	ldr r0, ov03_data_021D3730
 	ldr r0, [r0]
 	strb r4, [r0, #0x11f]
@@ -1769,12 +1769,12 @@ ov03_func_021D36E0: @ 0x021D36E0
 ov03_data_021D3730: @ 0x021D3730
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D3734
-ov03_func_021D3734: @ 0x021D3734
+	arm_func_start keyboard_touch
+keyboard_touch: @ 0x021D3734
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov03_data_021D3918
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D38F8
 	ldr r7, ov03_data_021D391C
@@ -1785,9 +1785,9 @@ ov03_func_021D3734: @ 0x021D3734
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D37A0
 	ldr r0, ov03_data_021D3924
@@ -1797,7 +1797,7 @@ ov03_func_021D3734: @ 0x021D3734
 	cmp r0, r4
 	bne .L_021D38F8
 	mov r0, r4
-	bl ov03_func_021D36E0
+	bl keyboard_exchangeBack
 	b .L_021D3900
 .L_021D37A0:
 	add r4, r4, #1
@@ -1812,9 +1812,9 @@ ov03_func_021D3734: @ 0x021D3734
 	mov r0, r6
 	mov r1, r7
 	mov r2, r4
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D3880
 	ldr r1, ov03_data_021D3924
@@ -1824,7 +1824,7 @@ ov03_func_021D3734: @ 0x021D3734
 	ldrsb r1, [r1, #0x1e]
 	cmp r1, r0
 	bne .L_021D38F8
-	bl ov03_func_021D36E0
+	bl keyboard_exchangeBack
 	cmp r5, #3
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
@@ -1842,7 +1842,7 @@ ov03_func_021D3734: @ 0x021D3734
 	cmp r1, #0
 	bne .L_021D3860
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D3924
 	mvn r1, #0
 	ldr r0, [r0]
@@ -1872,9 +1872,9 @@ ov03_func_021D3734: @ 0x021D3734
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D38E8
 	ldr r1, ov03_data_021D3924
@@ -1884,7 +1884,7 @@ ov03_func_021D3734: @ 0x021D3734
 	ldrsb r1, [r1, #0x1e]
 	cmp r1, r0
 	bne .L_021D38F8
-	bl ov03_func_021D36E0
+	bl keyboard_exchangeBack
 	b .L_021D3900
 .L_021D38E8:
 	add r6, r6, #1
@@ -1893,7 +1893,7 @@ ov03_func_021D3734: @ 0x021D3734
 	blt .L_021D38A4
 .L_021D38F8:
 	mvn r0, #0
-	bl ov03_func_021D36E0
+	bl keyboard_exchangeBack
 .L_021D3900:
 	ldr r0, ov03_data_021D3924
 	mov r1, #0
@@ -1926,8 +1926,8 @@ ov03_data_021D3930: @ 0x021D3930
 ov03_data_021D3934: @ 0x021D3934
 	.word 0x021F1E1C
 
-	arm_func_start ov03_func_021D3938
-ov03_func_021D3938: @ 0x021D3938
+	arm_func_start keyboard_pushShift
+keyboard_pushShift: @ 0x021D3938
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D396C
@@ -1936,17 +1936,17 @@ ov03_func_021D3938: @ 0x021D3938
 	cmp r0, #1
 	movne r0, #1
 	moveq r0, #0
-	bl ov03_func_021D317C
+	bl keyboard_changePage
 	mov r0, #1
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D396C
 ov03_data_021D396C: @ 0x021D396C
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D3970
-ov03_func_021D3970: @ 0x021D3970
+	arm_func_start keyboard_pushCaps
+keyboard_pushCaps: @ 0x021D3970
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D39A4
@@ -1955,17 +1955,17 @@ ov03_func_021D3970: @ 0x021D3970
 	cmp r0, #2
 	moveq r0, #0
 	movne r0, #2
-	bl ov03_func_021D317C
+	bl keyboard_changePage
 	mov r0, #1
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D39A4
 ov03_data_021D39A4: @ 0x021D39A4
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D39A8
-ov03_func_021D39A8: @ 0x021D39A8
+	arm_func_start keyboard_touchRelease
+keyboard_touchRelease: @ 0x021D39A8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov03_data_021D3C54
@@ -1973,7 +1973,7 @@ ov03_func_021D39A8: @ 0x021D39A8
 	ldr r1, [r1]
 	mov r2, #0
 	strb r2, [r1, #0x11c]
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
@@ -1985,9 +1985,9 @@ ov03_func_021D39A8: @ 0x021D39A8
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .L_021D3A64
 	ldr r1, ov03_data_021D3C54
@@ -2007,12 +2007,12 @@ ov03_func_021D39A8: @ 0x021D39A8
 	cmp r0, #1
 	bne .L_021D3A4C
 	mov r0, #0
-	bl ov03_func_021D317C
+	bl keyboard_changePage
 .L_021D3A4C:
 	ldr r0, ov03_data_021D3C54
 	ldr r0, [r0]
 	strb r4, [r0, #0x121]
-	bl ov03_func_021D2FC4
+	bl keyboard_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D3A64:
@@ -2028,9 +2028,9 @@ ov03_func_021D39A8: @ 0x021D39A8
 	mov r0, r6
 	mov r1, r7
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .L_021D3B04
 	ldr r1, ov03_data_021D3C54
@@ -2049,13 +2049,13 @@ ov03_func_021D39A8: @ 0x021D39A8
 	cmp r0, #1
 	bne .L_021D3AE8
 	mov r0, #0
-	bl ov03_func_021D317C
+	bl keyboard_changePage
 .L_021D3AE8:
 	ldr r0, ov03_data_021D3C54
 	add r1, r4, #0x2f
 	ldr r0, [r0]
 	strb r1, [r0, #0x121]
-	bl ov03_func_021D2FC4
+	bl keyboard_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D3B04:
@@ -2072,9 +2072,9 @@ ov03_func_021D39A8: @ 0x021D39A8
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .L_021D3B88
 	ldr r1, ov03_data_021D3C54
@@ -2090,7 +2090,7 @@ ov03_func_021D39A8: @ 0x021D39A8
 	strb r0, [r3, #0x11c]
 	ldr r0, [r1]
 	strb r2, [r0, #0x121]
-	bl ov03_func_021D2FC4
+	bl keyboard_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D3B88:
@@ -2101,9 +2101,9 @@ ov03_func_021D39A8: @ 0x021D39A8
 	ldr r0, ov03_data_021D3C80
 	ldr r1, ov03_data_021D3C84
 	add r2, sp, #0
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	add r0, sp, #0
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .L_021D3BF4
 	ldr r0, ov03_data_021D3C54
@@ -2113,21 +2113,21 @@ ov03_func_021D39A8: @ 0x021D39A8
 	cmp r0, #0x2f
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
-	bl ov03_func_021D3970
+	bl keyboard_pushCaps
 	ldr r0, ov03_data_021D3C54
 	mov r1, #0x2f
 	ldr r0, [r0]
 	strb r1, [r0, #0x121]
-	bl ov03_func_021D2FC4
+	bl keyboard_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D3BF4:
 	ldr r0, ov03_data_021D3C88
 	ldr r1, ov03_data_021D3C8C
 	add r2, sp, #0
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	add r0, sp, #0
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
@@ -2138,12 +2138,12 @@ ov03_func_021D39A8: @ 0x021D39A8
 	cmp r0, #0x30
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
-	bl ov03_func_021D3938
+	bl keyboard_pushShift
 	ldr r0, ov03_data_021D3C54
 	mov r1, #0x30
 	ldr r0, [r0]
 	strb r1, [r0, #0x121]
-	bl ov03_func_021D2FC4
+	bl keyboard_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.global ov03_data_021D3C54
@@ -2192,12 +2192,12 @@ ov03_data_021D3C88: @ 0x021D3C88
 ov03_data_021D3C8C: @ 0x021D3C8C
 	.word 0x021F1E60
 
-	arm_func_start ov03_func_021D3C90
-ov03_func_021D3C90: @ 0x021D3C90
+	arm_func_start keyboard_touchTriger
+keyboard_touchTriger: @ 0x021D3C90
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov03_data_021D3E54
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
@@ -2213,9 +2213,9 @@ ov03_func_021D3C90: @ 0x021D3C90
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D3D2C
 	ldr r0, ov03_data_021D3E58
@@ -2224,12 +2224,12 @@ ov03_func_021D3C90: @ 0x021D3C90
 	cmp r0, #0
 	bne .L_021D3D10
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D3D10:
 	mov r0, #0
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D3E58
 	add sp, sp, #0xc
 	ldr r0, [r0]
@@ -2248,9 +2248,9 @@ ov03_func_021D3C90: @ 0x021D3C90
 	mov r0, r6
 	mov r1, r7
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D3DD8
 	cmp r4, #3
@@ -2270,13 +2270,13 @@ ov03_func_021D3C90: @ 0x021D3C90
 	bne .L_021D3DB4
 .L_021D3DA4:
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D3DB4:
 	ldr r0, ov03_data_021D3E6C
 	ldr r0, [r0, r4, lsl #2]
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D3E58
 	add r1, r4, #0x2f
 	ldr r0, [r0]
@@ -2297,13 +2297,13 @@ ov03_func_021D3C90: @ 0x021D3C90
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D3E3C
 	mov r0, #0
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D3E58
 	add r1, r6, #0x33
 	ldr r0, [r0]
@@ -2345,19 +2345,19 @@ ov03_data_021D3E70: @ 0x021D3E70
 ov03_data_021D3E74: @ 0x021D3E74
 	.word 0x021F1E1C
 
-	arm_func_start ov03_func_021D3E78
-ov03_func_021D3E78: @ 0x021D3E78
+	arm_func_start keyboard_taskMain
+keyboard_taskMain: @ 0x021D3E78
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D3C90
-	bl ov03_func_021D39A8
-	bl ov03_func_021D3734
-	bl ov03_func_021D34B4
+	bl keyboard_touchTriger
+	bl keyboard_touchRelease
+	bl keyboard_touch
+	bl keyboard_key
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D3E98
-ov03_func_021D3E98: @ 0x021D3E98
+	arm_func_start keyboard_taskStart4
+keyboard_taskStart4: @ 0x021D3E98
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D3F28
@@ -2367,7 +2367,7 @@ ov03_func_021D3E98: @ 0x021D3E98
 	ldr r0, [r0, #0xfc]
 	add r3, sp, #4
 	mov r1, #0
-	bl ov03_func_021EC8A0
+	bl DWCi_CELLlGetPosition
 	ldr r0, ov03_data_021D3F2C
 	ldr r2, [sp, #4]
 	ldrh r1, [r0, #2]
@@ -2379,7 +2379,7 @@ ov03_func_021D3E98: @ 0x021D3E98
 	mov r1, #4
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D3EF8:
@@ -2388,11 +2388,11 @@ ov03_func_021D3E98: @ 0x021D3E98
 	ldr r0, [r0]
 	mov r1, #4
 	ldrb r0, [r0, #0x11d]
-	bl ov03_func_021D3208
-	bl ov03_func_021D2FC4
+	bl keyboard_disp
+	bl keyboard_dispFocus
 	ldr r1, ov03_data_021D3F30
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D3F28
@@ -2403,10 +2403,10 @@ ov03_data_021D3F2C: @ 0x021D3F2C
 	.word 0x021F1E44
 	.global ov03_data_021D3F30
 ov03_data_021D3F30: @ 0x021D3F30
-	.word ov03_func_021D3E78
+	.word keyboard_taskMain
 
-	arm_func_start ov03_func_021D3F34
-ov03_func_021D3F34: @ 0x021D3F34
+	arm_func_start keyboard_taskStart3
+keyboard_taskStart3: @ 0x021D3F34
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D3FD4
@@ -2429,23 +2429,23 @@ ov03_func_021D3F34: @ 0x021D3F34
 	ble .L_021D3F98
 	ldrb r0, [lr, #0x11d]
 	mov r1, #3
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D3F98:
 	ldrb r0, [lr, #0x11d]
 	mov r2, r3
 	mov r1, #3
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, ov03_data_021D3FD4
 	mov r1, #4
 	ldr r0, [r0]
 	mov r2, #0xc0
 	ldrb r0, [r0, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r1, ov03_data_021D3FE0
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D3FD4
@@ -2459,10 +2459,10 @@ ov03_data_021D3FDC: @ 0x021D3FDC
 	.word 0x01FF0000
 	.global ov03_data_021D3FE0
 ov03_data_021D3FE0: @ 0x021D3FE0
-	.word ov03_func_021D3E98
+	.word keyboard_taskStart4
 
-	arm_func_start ov03_func_021D3FE4
-ov03_func_021D3FE4: @ 0x021D3FE4
+	arm_func_start keyboard_taskStart2
+keyboard_taskStart2: @ 0x021D3FE4
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D4084
@@ -2485,23 +2485,23 @@ ov03_func_021D3FE4: @ 0x021D3FE4
 	ble .L_021D4048
 	ldrb r0, [lr, #0x11d]
 	mov r1, #2
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D4048:
 	ldrb r0, [lr, #0x11d]
 	mov r2, r3
 	mov r1, #2
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, ov03_data_021D4084
 	mov r1, #3
 	ldr r0, [r0]
 	mov r2, #0xc0
 	ldrb r0, [r0, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r1, ov03_data_021D4090
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D4084
@@ -2515,10 +2515,10 @@ ov03_data_021D408C: @ 0x021D408C
 	.word 0x01FF0000
 	.global ov03_data_021D4090
 ov03_data_021D4090: @ 0x021D4090
-	.word ov03_func_021D3F34
+	.word keyboard_taskStart3
 
-	arm_func_start ov03_func_021D4094
-ov03_func_021D4094: @ 0x021D4094
+	arm_func_start keyboard_taskStart1
+keyboard_taskStart1: @ 0x021D4094
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D4134
@@ -2541,23 +2541,23 @@ ov03_func_021D4094: @ 0x021D4094
 	ble .L_021D40F8
 	ldrb r0, [lr, #0x11d]
 	mov r1, #1
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D40F8:
 	ldrb r0, [lr, #0x11d]
 	mov r2, r3
 	mov r1, #1
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, ov03_data_021D4134
 	mov r1, #2
 	ldr r0, [r0]
 	mov r2, #0xc0
 	ldrb r0, [r0, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r1, ov03_data_021D4140
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D4134
@@ -2571,10 +2571,10 @@ ov03_data_021D413C: @ 0x021D413C
 	.word 0x01FF0000
 	.global ov03_data_021D4140
 ov03_data_021D4140: @ 0x021D4140
-	.word ov03_func_021D3FE4
+	.word keyboard_taskStart2
 
-	arm_func_start ov03_func_021D4144
-ov03_func_021D4144: @ 0x021D4144
+	arm_func_start keyboard_taskStart0
+keyboard_taskStart0: @ 0x021D4144
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D41E4
@@ -2597,23 +2597,23 @@ ov03_func_021D4144: @ 0x021D4144
 	ble .L_021D41A8
 	ldrb r0, [lr, #0x11d]
 	mov r1, #0
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D41A8:
 	ldrb r0, [lr, #0x11d]
 	mov r2, r3
 	mov r1, #0
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r0, ov03_data_021D41E4
 	mov r1, #1
 	ldr r0, [r0]
 	mov r2, #0xc0
 	ldrb r0, [r0, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	ldr r1, ov03_data_021D41F0
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D41E4
@@ -2627,10 +2627,10 @@ ov03_data_021D41EC: @ 0x021D41EC
 	.word 0x01FF0000
 	.global ov03_data_021D41F0
 ov03_data_021D41F0: @ 0x021D41F0
-	.word ov03_func_021D4094
+	.word keyboard_taskStart1
 
-	arm_func_start ov03_func_021D41F4
-ov03_func_021D41F4: @ 0x021D41F4
+	arm_func_start DWCi_KBlIsInit
+DWCi_KBlIsInit: @ 0x021D41F4
 	ldr r0, ov03_data_021D420C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2641,8 +2641,8 @@ ov03_func_021D41F4: @ 0x021D41F4
 ov03_data_021D420C: @ 0x021D420C
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D4210
-ov03_func_021D4210: @ 0x021D4210
+	arm_func_start DWCi_KBlSetInput
+DWCi_KBlSetInput: @ 0x021D4210
 	ldr r1, ov03_data_021D4220
 	ldr r1, [r1]
 	strb r0, [r1, #0x124]
@@ -2651,8 +2651,8 @@ ov03_func_021D4210: @ 0x021D4210
 ov03_data_021D4220: @ 0x021D4220
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D4224
-ov03_func_021D4224: @ 0x021D4224
+	arm_func_start DWCi_KBlSetErase
+DWCi_KBlSetErase: @ 0x021D4224
 	ldr r1, ov03_data_021D4234
 	ldr r1, [r1]
 	strb r0, [r1, #0x123]
@@ -2661,8 +2661,8 @@ ov03_func_021D4224: @ 0x021D4224
 ov03_data_021D4234: @ 0x021D4234
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D4238
-ov03_func_021D4238: @ 0x021D4238
+	arm_func_start DWCi_KBlGet
+DWCi_KBlGet: @ 0x021D4238
 	ldr r0, ov03_data_021D4248
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x11c]
@@ -2671,19 +2671,19 @@ ov03_func_021D4238: @ 0x021D4238
 ov03_data_021D4248: @ 0x021D4248
 	.word 0x021F603C
 
-	arm_func_start ov03_func_021D424C
-ov03_func_021D424C: @ 0x021D424C
+	arm_func_start DWCi_KBlEnd
+DWCi_KBlEnd: @ 0x021D424C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D4280
 	ldr r0, [r0]
 	ldr r0, [r0, #0x114]
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 	ldr r0, ov03_data_021D4280
 	ldr r1, ov03_data_021D4284
 	ldr r0, [r0]
 	ldr r0, [r0, #0x118]
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D4280
@@ -2691,10 +2691,10 @@ ov03_data_021D4280: @ 0x021D4280
 	.word 0x021F603C
 	.global ov03_data_021D4284
 ov03_data_021D4284: @ 0x021D4284
-	.word ov03_func_021D2AB4
+	.word keyboard_taskEnd0
 
-	arm_func_start ov03_func_021D4288
-ov03_func_021D4288: @ 0x021D4288
+	arm_func_start DWCi_KBlInit
+DWCi_KBlInit: @ 0x021D4288
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x44
 	add r2, sp, #0x34
@@ -2710,7 +2710,7 @@ ov03_func_021D4288: @ 0x021D4288
 	mov r0, #0x128
 	strh r3, [sp, #0x38]
 	strh r2, [sp, #0x3a]
-	bl ov03_func_021EE10C
+	bl DWCi_HEAPlAllocEx
 	ldr r8, ov03_data_021D461C
 	mov r6, #0
 	mov r1, #0xff
@@ -2729,7 +2729,7 @@ ov03_func_021D4288: @ 0x021D4288
 .L_021D4304:
 	mov r0, r5
 	mov r1, r4
-	bl ov03_func_021ECF18
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r1, r1, r6, lsl #2
 	str r0, [r1, #0x30]
@@ -2758,7 +2758,7 @@ ov03_func_021D4288: @ 0x021D4288
 .L_021D4374:
 	ldrb r1, [r6]
 	mov r0, r4
-	bl ov03_func_021ECF18
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r6, r6, #1
 	add r1, r1, r5, lsl #2
@@ -2793,7 +2793,7 @@ ov03_func_021D4288: @ 0x021D4288
 	ldrb r1, [sl]
 	mov r0, fp
 	mov r2, r8
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4]
 	ldr r3, [sp, #0x1c]
 	add r2, r2, sb, lsl #2
@@ -2803,13 +2803,13 @@ ov03_func_021D4288: @ 0x021D4288
 	add r0, r0, sb, lsl #2
 	ldr r0, [r0, #0xfc]
 	mov r2, r6
-	bl ov03_func_021ECAE0
+	bl DWCi_CELLlSetEffect
 	ldr r0, [r4]
 	mov r1, r7
 	add r0, r0, sb, lsl #2
 	ldr r0, [r0, #0xfc]
 	mov r2, r5
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	add sb, sb, #1
 	add sl, sl, #1
 	cmp sb, #2
@@ -2843,7 +2843,7 @@ ov03_func_021D4288: @ 0x021D4288
 	ldr r2, [sp, #0x10]
 	str r0, [sp, #4]
 	mov r3, r0
-	bl ov03_func_021EDA5C
+	bl DWCi_FNTlFormEx
 	ldr r1, [r4]
 	ldr sl, [sp, #0x18]
 	add r1, r1, r7, lsl #4
@@ -2869,7 +2869,7 @@ ov03_func_021D4288: @ 0x021D4288
 	ldr r0, [r0, r2]
 	ldrh r2, [sp, #0x36]
 	ldrh r3, [sp, #0x38]
-	bl ov03_func_021ED5A8
+	bl DWCi_FNTlDrawRect
 	ldrh r0, [sp, #0x34]
 	add r8, r8, #1
 	cmp r8, #0xc
@@ -2882,7 +2882,7 @@ ov03_func_021D4288: @ 0x021D4288
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x3c]
 	ldr r2, [sp, #0x30]
-	bl ov03_func_021ECC38
+	bl DWCi_CELLlForm
 	ldr r1, [r4]
 	add r1, r1, sb, lsl #2
 	str r0, [r1, #0x104]
@@ -2899,7 +2899,7 @@ ov03_func_021D4288: @ 0x021D4288
 	mov r0, #0
 	mov r1, #0x40
 	mov r2, #1
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r3, ov03_data_021D461C
 	mvn r1, #0
 	ldr r4, [r3]
@@ -2908,18 +2908,18 @@ ov03_func_021D4288: @ 0x021D4288
 	ldr r0, [r3]
 	mov r3, #0
 	ldr r0, [r0, #0x114]
-	bl ov03_func_021ECAE0
+	bl DWCi_CELLlSetEffect
 	ldr r0, ov03_data_021D461C
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #2
 	ldr r0, [r0, #0x114]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	mov r0, #0
 	ldr r1, ov03_data_021D4634
 	mov r2, r0
 	mov r3, #0x78
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	ldr r3, ov03_data_021D461C
 	mov r1, #0
 	ldr r4, [r3]
@@ -2927,7 +2927,7 @@ ov03_func_021D4288: @ 0x021D4288
 	str r0, [r4, #0x118]
 	ldr r0, [r3]
 	ldrb r0, [r0, #0x11d]
-	bl ov03_func_021D3208
+	bl keyboard_disp
 	add sp, sp, #0x44
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov03_data_021D4618
@@ -2953,25 +2953,25 @@ ov03_data_021D4630: @ 0x021D4630
 	.word 0x021F2C50
 	.global ov03_data_021D4634
 ov03_data_021D4634: @ 0x021D4634
-	.word ov03_func_021D4144
+	.word keyboard_taskStart0
 
-	arm_func_start ov03_func_021D4638
-ov03_func_021D4638: @ 0x021D4638
+	arm_func_start keyboard10_taskEnd5
+keyboard10_taskEnd5: @ 0x021D4638
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r1, r0
 	mov r0, #0
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 	mov r5, #0
 	ldr r4, ov03_data_021D46F8
 .L_021D4654:
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x48]
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 	ldr r0, [r4]
 	ldr r0, [r0, r5, lsl #2]
-	bl ov03_func_021EDA30
+	bl DWCi_FNTlDelete
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_021D4654
@@ -2981,7 +2981,7 @@ ov03_func_021D4638: @ 0x021D4638
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x40]
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 	add r5, r5, #1
 	cmp r5, #2
 	blt .L_021D4684
@@ -2991,7 +2991,7 @@ ov03_func_021D4638: @ 0x021D4638
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x38]
-	bl ov03_func_021EEAA0
+	bl DWCi_OBJlDelete
 	add r5, r5, #1
 	cmp r5, #2
 	blt .L_021D46A8
@@ -3001,20 +3001,20 @@ ov03_func_021D4638: @ 0x021D4638
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x10]
-	bl ov03_func_021EEAA0
+	bl DWCi_OBJlDelete
 	add r5, r5, #1
 	cmp r5, #0xa
 	blt .L_021D46CC
 	ldr r0, ov03_data_021D46F8
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021D46F8
 ov03_data_021D46F8: @ 0x021D46F8
 	.word 0x021F6040
 
-	arm_func_start ov03_func_021D46FC
-ov03_func_021D46FC: @ 0x021D46FC
+	arm_func_start keyboard10_taskEnd4
+keyboard10_taskEnd4: @ 0x021D46FC
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D4768
@@ -3032,14 +3032,14 @@ ov03_func_021D46FC: @ 0x021D46FC
 	str r1, [sp, #4]
 	add r1, r1, #0xc
 	str r1, [sp, #4]
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D4770
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D4768
@@ -3050,10 +3050,10 @@ ov03_data_021D476C: @ 0x021D476C
 	.word 0x01FF0000
 	.global ov03_data_021D4770
 ov03_data_021D4770: @ 0x021D4770
-	.word ov03_func_021D4638
+	.word keyboard10_taskEnd5
 
-	arm_func_start ov03_func_021D4774
-ov03_func_021D4774: @ 0x021D4774
+	arm_func_start keyboard10_taskEnd3
+keyboard10_taskEnd3: @ 0x021D4774
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D47E0
@@ -3071,14 +3071,14 @@ ov03_func_021D4774: @ 0x021D4774
 	str r1, [sp, #4]
 	add r1, r1, #0xc
 	str r1, [sp, #4]
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D47E8
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D47E0
@@ -3089,10 +3089,10 @@ ov03_data_021D47E4: @ 0x021D47E4
 	.word 0x01FF0000
 	.global ov03_data_021D47E8
 ov03_data_021D47E8: @ 0x021D47E8
-	.word ov03_func_021D46FC
+	.word keyboard10_taskEnd4
 
-	arm_func_start ov03_func_021D47EC
-ov03_func_021D47EC: @ 0x021D47EC
+	arm_func_start keyboard10_taskEnd2
+keyboard10_taskEnd2: @ 0x021D47EC
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D4858
@@ -3110,14 +3110,14 @@ ov03_func_021D47EC: @ 0x021D47EC
 	str r1, [sp, #4]
 	add r1, r1, #0xc
 	str r1, [sp, #4]
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D4860
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D4858
@@ -3128,10 +3128,10 @@ ov03_data_021D485C: @ 0x021D485C
 	.word 0x01FF0000
 	.global ov03_data_021D4860
 ov03_data_021D4860: @ 0x021D4860
-	.word ov03_func_021D4774
+	.word keyboard10_taskEnd3
 
-	arm_func_start ov03_func_021D4864
-ov03_func_021D4864: @ 0x021D4864
+	arm_func_start keyboard10_taskEnd1
+keyboard10_taskEnd1: @ 0x021D4864
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D48D0
@@ -3149,14 +3149,14 @@ ov03_func_021D4864: @ 0x021D4864
 	str r1, [sp, #4]
 	add r1, r1, #0xc
 	str r1, [sp, #4]
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D48D8
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D48D0
@@ -3167,10 +3167,10 @@ ov03_data_021D48D4: @ 0x021D48D4
 	.word 0x01FF0000
 	.global ov03_data_021D48D8
 ov03_data_021D48D8: @ 0x021D48D8
-	.word ov03_func_021D47EC
+	.word keyboard10_taskEnd2
 
-	arm_func_start ov03_func_021D48DC
-ov03_func_021D48DC: @ 0x021D48DC
+	arm_func_start keyboard10_taskEnd0
+keyboard10_taskEnd0: @ 0x021D48DC
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D4950
@@ -3178,7 +3178,7 @@ ov03_func_021D48DC: @ 0x021D48DC
 	ldr r0, [r1]
 	mov r1, #0
 	ldr r0, [r0, #0x40]
-	bl ov03_func_021ECBA0
+	bl DWCi_CELLlGetObj
 	ldr r2, [r0]
 	ldr r1, ov03_data_021D4954
 	and r1, r2, r1
@@ -3190,14 +3190,14 @@ ov03_func_021D48DC: @ 0x021D48DC
 	str r1, [sp, #4]
 	add r1, r1, #0xc
 	str r1, [sp, #4]
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	addlt sp, sp, #8
 	poplt {r4, pc}
 	ldr r1, ov03_data_021D4958
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D4950
@@ -3208,10 +3208,10 @@ ov03_data_021D4954: @ 0x021D4954
 	.word 0x01FF0000
 	.global ov03_data_021D4958
 ov03_data_021D4958: @ 0x021D4958
-	.word ov03_func_021D4864
+	.word keyboard10_taskEnd1
 
-	arm_func_start ov03_func_021D495C
-ov03_func_021D495C: @ 0x021D495C
+	arm_func_start keyboard10_moveFocus
+keyboard10_moveFocus: @ 0x021D495C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, ov03_data_021D4A28
@@ -3266,9 +3266,9 @@ ov03_func_021D495C: @ 0x021D495C
 	mov r0, #2
 	strb r0, [r1, #0x63]
 .L_021D4A14:
-	bl ov03_func_021D4A30
+	bl keyboard10_dispFocus
 	mov r0, #8
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D4A28
@@ -3278,8 +3278,8 @@ ov03_data_021D4A28: @ 0x021D4A28
 ov03_data_021D4A2C: @ 0x021D4A2C
 	.word 0x021F21B0
 
-	arm_func_start ov03_func_021D4A30
-ov03_func_021D4A30: @ 0x021D4A30
+	arm_func_start keyboard10_dispFocus
+keyboard10_dispFocus: @ 0x021D4A30
 	push {r4, lr}
 	ldr r0, ov03_data_021D4AB0
 	ldr r1, [r0]
@@ -3289,17 +3289,17 @@ ov03_func_021D4A30: @ 0x021D4A30
 	ldr r0, [r1, #0x58]
 	movgt r4, #0x45
 	mov r1, #0
-	bl ov03_func_021ECBA0
+	bl DWCi_CELLlGetObj
 	mov r2, r0
 	mov r1, r4
 	mov r0, #0
-	bl ov03_func_021ECF44
+	bl DWCi_CEINlSet
 	ldr r0, ov03_data_021D4AB0
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #2
 	ldr r0, [r0, #0x58]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	ldr r0, ov03_data_021D4AB0
 	ldr r2, ov03_data_021D4AB4
 	ldr r0, [r0]
@@ -3310,7 +3310,7 @@ ov03_func_021D4A30: @ 0x021D4A30
 	lsl ip, ip, #2
 	ldrh r2, [r2, ip]
 	ldrh r3, [r3, ip]
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	pop {r4, pc}
 	.global ov03_data_021D4AB0
 ov03_data_021D4AB0: @ 0x021D4AB0
@@ -3322,8 +3322,8 @@ ov03_data_021D4AB4: @ 0x021D4AB4
 ov03_data_021D4AB8: @ 0x021D4AB8
 	.word 0x021F217A
 
-	arm_func_start ov03_func_021D4ABC
-ov03_func_021D4ABC: @ 0x021D4ABC
+	arm_func_start keyboard10_changeColor
+keyboard10_changeColor: @ 0x021D4ABC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -3375,7 +3375,7 @@ ov03_func_021D4ABC: @ 0x021D4ABC
 	ldr r0, [r0, #0x40]
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021ECA58
+	bl DWCi_CELLlSetPalette
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D4B8C
@@ -3388,8 +3388,8 @@ ov03_data_021D4B90: @ 0x021D4B90
 ov03_data_021D4B94: @ 0x021D4B94
 	.word 0x021F20D0
 
-	arm_func_start ov03_func_021D4B98
-ov03_func_021D4B98: @ 0x021D4B98
+	arm_func_start keyboard10_disp
+keyboard10_disp: @ 0x021D4B98
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	ldr r3, ov03_data_021D4E04
@@ -3481,7 +3481,7 @@ ov03_func_021D4B98: @ 0x021D4B98
 	ldr r0, [r3, r5, lsl #2]
 	ldr r3, [r2, #0x48]
 	mov r2, r4
-	bl ov03_func_021ED4F8
+	bl DWCi_FNTlDisp
 .L_021D4D00:
 	add r3, sp, #0xd
 	ldrb r1, [r3, r5]
@@ -3536,7 +3536,7 @@ ov03_func_021D4B98: @ 0x021D4B98
 	ldr r0, [r0, #0x40]
 	mov r2, r6
 	mov r3, r6
-	bl ov03_func_021ECAE0
+	bl DWCi_CELLlSetEffect
 	ldr r0, [sl]
 	lsl r1, r8, #2
 	add r0, r0, r8, lsl #2
@@ -3544,7 +3544,7 @@ ov03_func_021D4B98: @ 0x021D4B98
 	ldr r0, [r0, #0x40]
 	mov r1, r7
 	mov r3, r4
-	bl ov03_func_021EC94C
+	bl DWCi_CELLlSetPosition
 	ldrb r0, [sb]
 	add r8, r8, #1
 	cmp r8, r0
@@ -3582,40 +3582,40 @@ ov03_data_021D4E24: @ 0x021D4E24
 ov03_data_021D4E28: @ 0x021D4E28
 	.word 0x021F2120
 
-	arm_func_start ov03_func_021D4E2C
-ov03_func_021D4E2C: @ 0x021D4E2C
+	arm_func_start keyboard10_key
+keyboard10_key: @ 0x021D4E2C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0x20
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D4E4C
 	mov r0, #0
-	bl ov03_func_021D495C
+	bl keyboard10_moveFocus
 .L_021D4E4C:
 	mov r0, #0x40
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D4E64
 	mov r0, #1
-	bl ov03_func_021D495C
+	bl keyboard10_moveFocus
 .L_021D4E64:
 	mov r0, #0x10
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D4E7C
 	mov r0, #2
-	bl ov03_func_021D495C
+	bl keyboard10_moveFocus
 .L_021D4E7C:
 	mov r0, #0x80
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D4E94
 	mov r0, #3
-	bl ov03_func_021D495C
+	bl keyboard10_moveFocus
 .L_021D4E94:
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D4F54
 	ldr r0, ov03_data_021D4FDC
@@ -3631,7 +3631,7 @@ ov03_func_021D4E2C: @ 0x021D4E2C
 	strbne r1, [r0, #0x60]
 	ldmne sp!, {pc}
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D4EE4:
@@ -3652,7 +3652,7 @@ ov03_func_021D4E2C: @ 0x021D4E2C
 	bne .L_021D4F2C
 .L_021D4F1C:
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D4F2C:
@@ -3669,7 +3669,7 @@ ov03_func_021D4E2C: @ 0x021D4E2C
 	strb r1, [r0, #0x60]
 .L_021D4F54:
 	mov r0, #2
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D4FB8
 	ldr r0, ov03_data_021D4FDC
@@ -3682,7 +3682,7 @@ ov03_func_021D4E2C: @ 0x021D4E2C
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D4FDC
 	mov r1, #1
 	ldr r0, [r0]
@@ -3696,7 +3696,7 @@ ov03_func_021D4E2C: @ 0x021D4E2C
 	ldm sp!, {pc}
 .L_021D4FB8:
 	mov r0, #2
-	bl ov03_func_021EE4B8
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	ldrne r0, ov03_data_021D4FDC
 	movne r1, #0
@@ -3717,8 +3717,8 @@ ov03_data_021D4FE4: @ 0x021D4FE4
 ov03_data_021D4FE8: @ 0x021D4FE8
 	.word 0x021F20E0
 
-	arm_func_start ov03_func_021D4FEC
-ov03_func_021D4FEC: @ 0x021D4FEC
+	arm_func_start keyboard10_exchangeBack
+keyboard10_exchangeBack: @ 0x021D4FEC
 	push {r4, lr}
 	ldr r1, ov03_data_021D5034
 	mov r4, r0
@@ -3727,12 +3727,12 @@ ov03_func_021D4FEC: @ 0x021D4FEC
 	cmp r4, r1
 	popeq {r4, pc}
 	mov r1, #1
-	bl ov03_func_021D4ABC
+	bl keyboard10_changeColor
 	ldr r0, ov03_data_021D5034
 	mov r1, #0
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x62]
-	bl ov03_func_021D4ABC
+	bl keyboard10_changeColor
 	ldr r0, ov03_data_021D5034
 	ldr r0, [r0]
 	strb r4, [r0, #0x62]
@@ -3741,12 +3741,12 @@ ov03_func_021D4FEC: @ 0x021D4FEC
 ov03_data_021D5034: @ 0x021D5034
 	.word 0x021F6040
 
-	arm_func_start ov03_func_021D5038
-ov03_func_021D5038: @ 0x021D5038
+	arm_func_start keyboard10_touch
+keyboard10_touch: @ 0x021D5038
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov03_data_021D5208
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D51E8
 	ldr r6, ov03_data_021D520C
@@ -3757,9 +3757,9 @@ ov03_func_021D5038: @ 0x021D5038
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D50A0
 	ldr r0, ov03_data_021D5214
@@ -3768,7 +3768,7 @@ ov03_func_021D5038: @ 0x021D5038
 	cmp r0, r7
 	bne .L_021D51E8
 	mov r0, r7
-	bl ov03_func_021D4FEC
+	bl keyboard10_exchangeBack
 	b .L_021D51F0
 .L_021D50A0:
 	add r7, r7, #1
@@ -3783,9 +3783,9 @@ ov03_func_021D5038: @ 0x021D5038
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D5178
 	ldr r1, ov03_data_021D5214
@@ -3794,7 +3794,7 @@ ov03_func_021D5038: @ 0x021D5038
 	ldrsb r1, [r1, #0x61]
 	cmp r1, r0
 	bne .L_021D51E8
-	bl ov03_func_021D4FEC
+	bl keyboard10_exchangeBack
 	cmp r6, #0
 	bne .L_021D51F0
 	ldr r0, ov03_data_021D5214
@@ -3811,7 +3811,7 @@ ov03_func_021D5038: @ 0x021D5038
 	cmp r1, #0
 	bne .L_021D5158
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D5214
 	mvn r1, #0
 	ldr r0, [r0]
@@ -3840,9 +3840,9 @@ ov03_func_021D5038: @ 0x021D5038
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl ov03_func_021EE44C
+	bl DWCi_TPlCheck
 	cmp r0, #0
 	beq .L_021D51D8
 	ldr r1, ov03_data_021D5214
@@ -3851,7 +3851,7 @@ ov03_func_021D5038: @ 0x021D5038
 	ldrsb r1, [r1, #0x61]
 	cmp r1, r0
 	bne .L_021D51E8
-	bl ov03_func_021D4FEC
+	bl keyboard10_exchangeBack
 	b .L_021D51F0
 .L_021D51D8:
 	add r6, r6, #1
@@ -3860,7 +3860,7 @@ ov03_func_021D5038: @ 0x021D5038
 	blt .L_021D5198
 .L_021D51E8:
 	mvn r0, #0
-	bl ov03_func_021D4FEC
+	bl keyboard10_exchangeBack
 .L_021D51F0:
 	ldr r0, ov03_data_021D5214
 	mov r1, #0
@@ -3893,8 +3893,8 @@ ov03_data_021D5220: @ 0x021D5220
 ov03_data_021D5224: @ 0x021D5224
 	.word 0x021F20F4
 
-	arm_func_start ov03_func_021D5228
-ov03_func_021D5228: @ 0x021D5228
+	arm_func_start keyboard10_touchRelease
+keyboard10_touchRelease: @ 0x021D5228
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov03_data_021D53CC
@@ -3902,7 +3902,7 @@ ov03_func_021D5228: @ 0x021D5228
 	ldr r1, [r1]
 	mov r2, #0
 	strb r2, [r1, #0x60]
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
@@ -3914,9 +3914,9 @@ ov03_func_021D5228: @ 0x021D5228
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .L_021D52BC
 	ldr r0, ov03_data_021D53CC
@@ -3930,7 +3930,7 @@ ov03_func_021D5228: @ 0x021D5228
 	strb r1, [r2, #0x60]
 	ldr r0, [r0]
 	strb r4, [r0, #0x63]
-	bl ov03_func_021D4A30
+	bl keyboard10_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D52BC:
@@ -3946,9 +3946,9 @@ ov03_func_021D5228: @ 0x021D5228
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .L_021D5338
 	ldr r0, ov03_data_021D53CC
@@ -3963,7 +3963,7 @@ ov03_func_021D5228: @ 0x021D5228
 	strb r1, [r3, #0x60]
 	ldr r0, [r0]
 	strb r2, [r0, #0x63]
-	bl ov03_func_021D4A30
+	bl keyboard10_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D5338:
@@ -3979,9 +3979,9 @@ ov03_func_021D5228: @ 0x021D5228
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE308
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .L_021D53B4
 	ldr r0, ov03_data_021D53CC
@@ -3996,7 +3996,7 @@ ov03_func_021D5228: @ 0x021D5228
 	strb r1, [r3, #0x60]
 	ldr r0, [r0]
 	strb r2, [r0, #0x63]
-	bl ov03_func_021D4A30
+	bl keyboard10_dispFocus
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D53B4:
@@ -4040,12 +4040,12 @@ ov03_data_021D53F0: @ 0x021D53F0
 ov03_data_021D53F4: @ 0x021D53F4
 	.word 0x021F20E0
 
-	arm_func_start ov03_func_021D53F8
-ov03_func_021D53F8: @ 0x021D53F8
+	arm_func_start keyboard10_touchTriger
+keyboard10_touchTriger: @ 0x021D53F8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov03_data_021D55B4
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
@@ -4061,9 +4061,9 @@ ov03_func_021D53F8: @ 0x021D53F8
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D5494
 	ldr r0, ov03_data_021D55B8
@@ -4072,12 +4072,12 @@ ov03_func_021D53F8: @ 0x021D53F8
 	cmp r0, #0
 	bne .L_021D5478
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D5478:
 	mov r0, #0
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D55B8
 	add sp, sp, #0xc
 	ldr r0, [r0]
@@ -4096,9 +4096,9 @@ ov03_func_021D53F8: @ 0x021D53F8
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r5
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D553C
 	cmp r4, #0
@@ -4118,12 +4118,12 @@ ov03_func_021D53F8: @ 0x021D53F8
 	bne .L_021D551C
 .L_021D550C:
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021D551C:
 	mov r0, #0
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D55B8
 	add r1, r4, #0xa
 	ldr r0, [r0]
@@ -4143,13 +4143,13 @@ ov03_func_021D53F8: @ 0x021D53F8
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl ov03_func_021EDCA0
+	bl DWCi_Coord2Rect
 	mov r0, r4
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D559C
 	mov r0, #0
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D55B8
 	add r1, r6, #0xc
 	ldr r0, [r0]
@@ -4188,19 +4188,19 @@ ov03_data_021D55CC: @ 0x021D55CC
 ov03_data_021D55D0: @ 0x021D55D0
 	.word 0x021F20F4
 
-	arm_func_start ov03_func_021D55D4
-ov03_func_021D55D4: @ 0x021D55D4
+	arm_func_start keyboard10_taskMain
+keyboard10_taskMain: @ 0x021D55D4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D53F8
-	bl ov03_func_021D5228
-	bl ov03_func_021D5038
-	bl ov03_func_021D4E2C
+	bl keyboard10_touchTriger
+	bl keyboard10_touchRelease
+	bl keyboard10_touch
+	bl keyboard10_key
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D55F4
-ov03_func_021D55F4: @ 0x021D55F4
+	arm_func_start keyboard10_taskStart4
+keyboard10_taskStart4: @ 0x021D55F4
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D566C
@@ -4210,7 +4210,7 @@ ov03_func_021D55F4: @ 0x021D55F4
 	ldr r0, [r0, #0x40]
 	add r3, sp, #4
 	mov r1, #0
-	bl ov03_func_021EC8A0
+	bl DWCi_CELLlGetPosition
 	ldr r0, ov03_data_021D5670
 	ldr r1, [sp, #4]
 	ldrh r0, [r0, #2]
@@ -4219,17 +4219,17 @@ ov03_func_021D55F4: @ 0x021D55F4
 	cmp r1, r0
 	ble .L_021D5648
 	mov r0, #4
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D5648:
 	mov r1, r0
 	mov r0, #4
-	bl ov03_func_021D4B98
-	bl ov03_func_021D4A30
+	bl keyboard10_disp
+	bl keyboard10_dispFocus
 	ldr r1, ov03_data_021D5674
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D566C
@@ -4240,10 +4240,10 @@ ov03_data_021D5670: @ 0x021D5670
 	.word 0x021F2120
 	.global ov03_data_021D5674
 ov03_data_021D5674: @ 0x021D5674
-	.word ov03_func_021D55D4
+	.word keyboard10_taskMain
 
-	arm_func_start ov03_func_021D5678
-ov03_func_021D5678: @ 0x021D5678
+	arm_func_start keyboard10_taskStart3
+keyboard10_taskStart3: @ 0x021D5678
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D5704
@@ -4265,19 +4265,19 @@ ov03_func_021D5678: @ 0x021D5678
 	cmp r1, r2
 	ble .L_021D56D8
 	mov r0, #3
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D56D8:
 	mov r1, r2
 	mov r0, #3
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	mov r0, #4
 	mov r1, #0xc0
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r1, ov03_data_021D5710
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D5704
@@ -4291,10 +4291,10 @@ ov03_data_021D570C: @ 0x021D570C
 	.word 0x01FF0000
 	.global ov03_data_021D5710
 ov03_data_021D5710: @ 0x021D5710
-	.word ov03_func_021D55F4
+	.word keyboard10_taskStart4
 
-	arm_func_start ov03_func_021D5714
-ov03_func_021D5714: @ 0x021D5714
+	arm_func_start keyboard10_taskStart2
+keyboard10_taskStart2: @ 0x021D5714
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D57A0
@@ -4316,19 +4316,19 @@ ov03_func_021D5714: @ 0x021D5714
 	cmp r1, r2
 	ble .L_021D5774
 	mov r0, #2
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D5774:
 	mov r1, r2
 	mov r0, #2
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	mov r0, #3
 	mov r1, #0xc0
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r1, ov03_data_021D57AC
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D57A0
@@ -4342,10 +4342,10 @@ ov03_data_021D57A8: @ 0x021D57A8
 	.word 0x01FF0000
 	.global ov03_data_021D57AC
 ov03_data_021D57AC: @ 0x021D57AC
-	.word ov03_func_021D5678
+	.word keyboard10_taskStart3
 
-	arm_func_start ov03_func_021D57B0
-ov03_func_021D57B0: @ 0x021D57B0
+	arm_func_start keyboard10_taskStart1
+keyboard10_taskStart1: @ 0x021D57B0
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D583C
@@ -4367,19 +4367,19 @@ ov03_func_021D57B0: @ 0x021D57B0
 	cmp r1, r2
 	ble .L_021D5810
 	mov r0, #1
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D5810:
 	mov r1, r2
 	mov r0, #1
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	mov r0, #2
 	mov r1, #0xc0
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r1, ov03_data_021D5848
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D583C
@@ -4393,10 +4393,10 @@ ov03_data_021D5844: @ 0x021D5844
 	.word 0x01FF0000
 	.global ov03_data_021D5848
 ov03_data_021D5848: @ 0x021D5848
-	.word ov03_func_021D5714
+	.word keyboard10_taskStart2
 
-	arm_func_start ov03_func_021D584C
-ov03_func_021D584C: @ 0x021D584C
+	arm_func_start keyboard10_taskStart0
+keyboard10_taskStart0: @ 0x021D584C
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov03_data_021D58D8
@@ -4418,19 +4418,19 @@ ov03_func_021D584C: @ 0x021D584C
 	cmp r1, r2
 	ble .L_021D58AC
 	mov r0, #0
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D58AC:
 	mov r1, r2
 	mov r0, #0
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	mov r0, #1
 	mov r1, #0xc0
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	ldr r1, ov03_data_021D58E4
 	mov r0, r4
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov03_data_021D58D8
@@ -4444,10 +4444,10 @@ ov03_data_021D58E0: @ 0x021D58E0
 	.word 0x01FF0000
 	.global ov03_data_021D58E4
 ov03_data_021D58E4: @ 0x021D58E4
-	.word ov03_func_021D57B0
+	.word keyboard10_taskStart1
 
-	arm_func_start ov03_func_021D58E8
-ov03_func_021D58E8: @ 0x021D58E8
+	arm_func_start DWCi_KB10lIsInit
+DWCi_KB10lIsInit: @ 0x021D58E8
 	ldr r0, ov03_data_021D5900
 	ldr r0, [r0]
 	cmp r0, #0
@@ -4458,8 +4458,8 @@ ov03_func_021D58E8: @ 0x021D58E8
 ov03_data_021D5900: @ 0x021D5900
 	.word 0x021F6040
 
-	arm_func_start ov03_func_021D5904
-ov03_func_021D5904: @ 0x021D5904
+	arm_func_start DWCi_KB10lSetShift
+DWCi_KB10lSetShift: @ 0x021D5904
 	ldr r1, ov03_data_021D5914
 	ldr r1, [r1]
 	strb r0, [r1, #0x68]
@@ -4468,8 +4468,8 @@ ov03_func_021D5904: @ 0x021D5904
 ov03_data_021D5914: @ 0x021D5914
 	.word 0x021F6040
 
-	arm_func_start ov03_func_021D5918
-ov03_func_021D5918: @ 0x021D5918
+	arm_func_start DWCi_KB10lSetInput
+DWCi_KB10lSetInput: @ 0x021D5918
 	ldr r1, ov03_data_021D5928
 	ldr r1, [r1]
 	strb r0, [r1, #0x67]
@@ -4478,8 +4478,8 @@ ov03_func_021D5918: @ 0x021D5918
 ov03_data_021D5928: @ 0x021D5928
 	.word 0x021F6040
 
-	arm_func_start ov03_func_021D592C
-ov03_func_021D592C: @ 0x021D592C
+	arm_func_start DWCi_KB10lSetErase
+DWCi_KB10lSetErase: @ 0x021D592C
 	ldr r1, ov03_data_021D593C
 	ldr r1, [r1]
 	strb r0, [r1, #0x66]
@@ -4488,8 +4488,8 @@ ov03_func_021D592C: @ 0x021D592C
 ov03_data_021D593C: @ 0x021D593C
 	.word 0x021F6040
 
-	arm_func_start ov03_func_021D5940
-ov03_func_021D5940: @ 0x021D5940
+	arm_func_start DWCi_KB10lGet
+DWCi_KB10lGet: @ 0x021D5940
 	ldr r0, ov03_data_021D5950
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x60]
@@ -4498,19 +4498,19 @@ ov03_func_021D5940: @ 0x021D5940
 ov03_data_021D5950: @ 0x021D5950
 	.word 0x021F6040
 
-	arm_func_start ov03_func_021D5954
-ov03_func_021D5954: @ 0x021D5954
+	arm_func_start DWCi_KB10lEnd
+DWCi_KB10lEnd: @ 0x021D5954
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D5988
 	ldr r0, [r0]
 	ldr r0, [r0, #0x58]
-	bl ov03_func_021ECBAC
+	bl DWCi_CELLlDelete
 	ldr r0, ov03_data_021D5988
 	ldr r1, ov03_data_021D598C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
-	bl ov03_func_021EF238
+	bl DWCi_TSKlChangeFunc
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D5988
@@ -4518,10 +4518,10 @@ ov03_data_021D5988: @ 0x021D5988
 	.word 0x021F6040
 	.global ov03_data_021D598C
 ov03_data_021D598C: @ 0x021D598C
-	.word ov03_func_021D48DC
+	.word keyboard10_taskEnd0
 
-	arm_func_start ov03_func_021D5990
-ov03_func_021D5990: @ 0x021D5990
+	arm_func_start DWCi_KB10lInit
+DWCi_KB10lInit: @ 0x021D5990
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x3c
 	ldr r1, ov03_data_021D5CF8
@@ -4540,7 +4540,7 @@ ov03_func_021D5990: @ 0x021D5990
 	strh r5, [sp, #0x2e]
 	strh r3, [sp, #0x30]
 	strh r2, [sp, #0x32]
-	bl ov03_func_021EE10C
+	bl DWCi_HEAPlAllocEx
 	ldr r8, ov03_data_021D5D00
 	mov r1, #0x1f
 	str r0, [r8]
@@ -4561,7 +4561,7 @@ ov03_func_021D5990: @ 0x021D5990
 .L_021D5A20:
 	mov r0, r5
 	mov r1, r4
-	bl ov03_func_021ECF18
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r1, r1, r6, lsl #2
 	str r0, [r1, #0x10]
@@ -4590,7 +4590,7 @@ ov03_func_021D5990: @ 0x021D5990
 .L_021D5A90:
 	ldrb r1, [r6]
 	mov r0, r4
-	bl ov03_func_021ECF18
+	bl DWCi_CEINlSetExObj
 	ldr r1, [r8]
 	add r6, r6, #1
 	add r1, r1, r5, lsl #2
@@ -4625,7 +4625,7 @@ ov03_func_021D5990: @ 0x021D5990
 	ldrb r1, [sl]
 	mov r0, fp
 	mov r2, r8
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r2, [r4]
 	ldr r3, [sp, #0x1c]
 	add r2, r2, sb, lsl #2
@@ -4635,13 +4635,13 @@ ov03_func_021D5990: @ 0x021D5990
 	add r0, r0, sb, lsl #2
 	ldr r0, [r0, #0x40]
 	mov r2, r6
-	bl ov03_func_021ECAE0
+	bl DWCi_CELLlSetEffect
 	ldr r0, [r4]
 	mov r1, r7
 	add r0, r0, sb, lsl #2
 	ldr r0, [r0, #0x40]
 	mov r2, r5
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	add sb, sb, #1
 	add sl, sl, #1
 	cmp sb, #2
@@ -4671,7 +4671,7 @@ ov03_func_021D5990: @ 0x021D5990
 	str r1, [sp, #4]
 	ldr r1, [sp, #0x18]
 	mov r3, r0
-	bl ov03_func_021EDA5C
+	bl DWCi_FNTlFormEx
 	ldr r1, [r4]
 	ldr sl, [sp, #0x10]
 	str r0, [r1, r8, lsl #2]
@@ -4692,7 +4692,7 @@ ov03_func_021D5990: @ 0x021D5990
 	ldr r0, [r0, r8, lsl #2]
 	ldrh r2, [sp, #0x2e]
 	ldrh r3, [sp, #0x30]
-	bl ov03_func_021ED5A8
+	bl DWCi_FNTlDrawRect
 	add sb, sb, #1
 	cmp sb, #3
 	add sl, sl, #1
@@ -4703,7 +4703,7 @@ ov03_func_021D5990: @ 0x021D5990
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x34]
 	mov r2, r0
-	bl ov03_func_021ECC38
+	bl DWCi_CELLlForm
 	ldr r1, [sp, #0x10]
 	ldr r2, [r4]
 	add r1, r1, #3
@@ -4716,7 +4716,7 @@ ov03_func_021D5990: @ 0x021D5990
 	mov r0, #0
 	mov r1, #0x44
 	mov r2, #1
-	bl ov03_func_021ECED0
+	bl DWCi_CEINlSetExCell
 	ldr r3, ov03_data_021D5D00
 	mvn r1, #0
 	ldr r4, [r3]
@@ -4725,24 +4725,24 @@ ov03_func_021D5990: @ 0x021D5990
 	ldr r0, [r3]
 	mov r3, #0
 	ldr r0, [r0, #0x58]
-	bl ov03_func_021ECAE0
+	bl DWCi_CELLlSetEffect
 	ldr r0, ov03_data_021D5D00
 	mvn r1, #0
 	ldr r0, [r0]
 	mov r2, #2
 	ldr r0, [r0, #0x58]
-	bl ov03_func_021EC8D8
+	bl DWCi_CELLlSetPriority
 	mov r0, #0
 	ldr r1, ov03_data_021D5D18
 	mov r2, r0
 	mov r3, #0x78
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	ldr r2, ov03_data_021D5D00
 	mov r1, #0xc0
 	ldr r2, [r2]
 	str r0, [r2, #0x5c]
 	mov r0, #0
-	bl ov03_func_021D4B98
+	bl keyboard10_disp
 	add sp, sp, #0x3c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov03_data_021D5CF8
@@ -4771,32 +4771,32 @@ ov03_data_021D5D14: @ 0x021D5D14
 	.word 0x021F2134
 	.global ov03_data_021D5D18
 ov03_data_021D5D18: @ 0x021D5D18
-	.word ov03_func_021D584C
+	.word keyboard10_taskStart0
 
-	arm_func_start ov03_func_021D5D1C
-ov03_func_021D5D1C: @ 0x021D5D1C
+	arm_func_start libAoss_aossFree
+libAoss_aossFree: @ 0x021D5D1C
 	ldr ip, ov03_data_021D5D24
 	bx ip
 	.global ov03_data_021D5D24
 ov03_data_021D5D24: @ 0x021D5D24
-	.word ov03_func_021EE074
+	.word DWCi_HEAPlFree2
 
-	arm_func_start ov03_func_021D5D28
-ov03_func_021D5D28: @ 0x021D5D28
+	arm_func_start libAoss_aossAlloc
+libAoss_aossAlloc: @ 0x021D5D28
 	ldr ip, ov03_data_021D5D34
 	mov r1, #0x20
 	bx ip
 	.global ov03_data_021D5D34
 ov03_data_021D5D34: @ 0x021D5D34
-	.word ov03_func_021EE130
+	.word DWCi_HEAPlAlloc
 
-	arm_func_start ov03_func_021D5D38
-ov03_func_021D5D38: @ 0x021D5D38
+	arm_func_start DWCi_AOSSlStart
+DWCi_AOSSlStart: @ 0x021D5D38
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D5DA0
 	ldr r0, [r0]
-	blx ov03_func_021CC7C4
+	blx AOSSi_Init
 	cmp r0, #0
 	ldreq r1, ov03_data_021D5DA4
 	moveq r0, #1
@@ -4827,11 +4827,11 @@ ov03_data_021D5DA0: @ 0x021D5DA0
 ov03_data_021D5DA4: @ 0x021D5DA4
 	.word 0x021F6044
 
-	arm_func_start ov03_func_021D5DA8
-ov03_func_021D5DA8: @ 0x021D5DA8
+	arm_func_start DWCi_AOSSlEnd
+DWCi_AOSSlEnd: @ 0x021D5DA8
 	push {r4, lr}
 	mov r4, r0
-	blx ov03_func_021CCCC8
+	blx AOSSi_EndLocal
 	cmp r4, #0
 	beq .L_021D5DEC
 	ldr r0, ov03_data_021D5DF8
@@ -4845,10 +4845,10 @@ ov03_func_021D5DA8: @ 0x021D5DA8
 	bne .L_021D5DEC
 	ldr r0, ov03_data_021D5E00
 	add r0, r1, r0
-	bl ov03_func_021E699C
+	bl DWCi_SETTINGlSetAoss
 .L_021D5DEC:
 	ldr r0, ov03_data_021D5DF8
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	pop {r4, pc}
 	.global ov03_data_021D5DF8
 ov03_data_021D5DF8: @ 0x021D5DF8
@@ -4860,13 +4860,13 @@ ov03_data_021D5DFC: @ 0x021D5DFC
 ov03_data_021D5E00: @ 0x021D5E00
 	.word 0x00000117
 
-	arm_func_start ov03_func_021D5E04
-ov03_func_021D5E04: @ 0x021D5E04
+	arm_func_start DWCi_AOSSlInit
+DWCi_AOSSlInit: @ 0x021D5E04
 	stmdb sp!, {lr}
 	sub sp, sp, #0x104
 	mov r0, #0x26c
 	mov r1, #4
-	bl ov03_func_021EE10C
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov03_data_021D5F00
 	ldr r3, ov03_data_021D5F04
 	str r0, [r1]
@@ -4919,7 +4919,7 @@ ov03_func_021D5E04: @ 0x021D5E04
 	bl OS_GetMacAddress
 	ldr r0, ov03_data_021D5F0C
 	ldr r1, ov03_data_021D5F10
-	blx ov03_func_021CCD84
+	blx AOSSi_InitLocal
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	ldmeq sp!, {pc}
@@ -4937,13 +4937,13 @@ ov03_data_021D5F08: @ 0x021D5F08
 	.word 0x021F21E8
 	.global ov03_data_021D5F0C
 ov03_data_021D5F0C: @ 0x021D5F0C
-	.word ov03_func_021D5D28
+	.word libAoss_aossAlloc
 	.global ov03_data_021D5F10
 ov03_data_021D5F10: @ 0x021D5F10
-	.word ov03_func_021D5D1C
+	.word libAoss_aossFree
 
-	arm_func_start ov03_func_021D5F14
-ov03_func_021D5F14: @ 0x021D5F14
+	arm_func_start kDWCi_Language
+kDWCi_Language: @ 0x021D5F14
 	ldr r0, ov03_data_021D5F54
 	ldrb r1, [r0]
 	cmp r1, #6
@@ -4968,8 +4968,8 @@ ov03_data_021D5F54: @ 0x021D5F54
 ov03_data_021D5F58: @ 0x021D5F58
 	.word 0x021F6058
 
-	arm_func_start ov03_func_021D5F5C
-ov03_func_021D5F5C: @ 0x021D5F5C
+	arm_func_start DWCi_EndUtility
+DWCi_EndUtility: @ 0x021D5F5C
 	ldr r0, ov03_data_021D5F6C
 	mov r1, #1
 	strb r1, [r0]
@@ -4978,8 +4978,8 @@ ov03_func_021D5F5C: @ 0x021D5F5C
 ov03_data_021D5F6C: @ 0x021D5F6C
 	.word 0x021F6050
 
-	arm_func_start ov03_func_021D5F70
-ov03_func_021D5F70: @ 0x021D5F70
+	arm_func_start DWCi_Flag
+DWCi_Flag: @ 0x021D5F70
 	ldr r1, ov03_data_021D5F8C
 	ldr r1, [r1]
 	lsr r1, r1, #4
@@ -4991,8 +4991,8 @@ ov03_func_021D5F70: @ 0x021D5F70
 ov03_data_021D5F8C: @ 0x021D5F8C
 	.word 0x021F6058
 
-	arm_func_start ov03_func_021D5F90
-ov03_func_021D5F90: @ 0x021D5F90
+	arm_func_start DWCi_Entry
+DWCi_Entry: @ 0x021D5F90
 	ldr r0, ov03_data_021D5FA4
 	ldr r0, [r0]
 	lsl r0, r0, #0x1c
@@ -5002,8 +5002,8 @@ ov03_func_021D5F90: @ 0x021D5F90
 ov03_data_021D5FA4: @ 0x021D5FA4
 	.word 0x021F6058
 
-	arm_func_start ov03_func_021D5FA8
-ov03_func_021D5FA8: @ 0x021D5FA8
+	arm_func_start DWCi_Language
+DWCi_Language: @ 0x021D5FA8
 	ldr r0, ov03_data_021D5FB4
 	ldrb r0, [r0]
 	bx lr
@@ -5011,8 +5011,8 @@ ov03_func_021D5FA8: @ 0x021D5FA8
 ov03_data_021D5FB4: @ 0x021D5FB4
 	.word 0x021F604C
 
-	arm_func_start ov03_func_021D5FB8
-ov03_func_021D5FB8: @ 0x021D5FB8
+	arm_func_start DWCi_GetParam2_
+DWCi_GetParam2_: @ 0x021D5FB8
 	cmp r0, #0
 	ldrne r2, ov03_data_021D5FDC
 	ldrne r2, [r2, #8]
@@ -5026,8 +5026,8 @@ ov03_func_021D5FB8: @ 0x021D5FB8
 ov03_data_021D5FDC: @ 0x021D5FDC
 	.word 0x021F6060
 
-	arm_func_start ov03_func_021D5FE0
-ov03_func_021D5FE0: @ 0x021D5FE0
+	arm_func_start DWCi_SetParam2_
+DWCi_SetParam2_: @ 0x021D5FE0
 	ldr r2, ov03_data_021D5FF0
 	str r0, [r2, #8]
 	str r1, [r2, #0xc]
@@ -5036,8 +5036,8 @@ ov03_func_021D5FE0: @ 0x021D5FE0
 ov03_data_021D5FF0: @ 0x021D5FF0
 	.word 0x021F6060
 
-	arm_func_start ov03_func_021D5FF4
-ov03_func_021D5FF4: @ 0x021D5FF4
+	arm_func_start DWCi_GetParam_
+DWCi_GetParam_: @ 0x021D5FF4
 	cmp r0, #0
 	ldrne r2, ov03_data_021D6018
 	ldrne r2, [r2]
@@ -5051,8 +5051,8 @@ ov03_func_021D5FF4: @ 0x021D5FF4
 ov03_data_021D6018: @ 0x021D6018
 	.word 0x021F6060
 
-	arm_func_start ov03_func_021D601C
-ov03_func_021D601C: @ 0x021D601C
+	arm_func_start DWCi_SetParam_
+DWCi_SetParam_: @ 0x021D601C
 	ldr r2, ov03_data_021D602C
 	str r0, [r2]
 	str r1, [r2, #4]
@@ -5061,8 +5061,8 @@ ov03_func_021D601C: @ 0x021D601C
 ov03_data_021D602C: @ 0x021D602C
 	.word 0x021F6060
 
-	arm_func_start ov03_func_021D6030
-ov03_func_021D6030: @ 0x021D6030
+	arm_func_start DWCi_ChangeScene
+DWCi_ChangeScene: @ 0x021D6030
 	ldr r1, ov03_data_021D603C
 	str r0, [r1]
 	bx lr
@@ -5070,8 +5070,8 @@ ov03_func_021D6030: @ 0x021D6030
 ov03_data_021D603C: @ 0x021D603C
 	.word 0x021F605C
 
-	arm_func_start ov03_func_021D6040
-ov03_func_021D6040: @ 0x021D6040
+	arm_func_start main_procEnd
+main_procEnd: @ 0x021D6040
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl GX_DispOff
@@ -5079,26 +5079,26 @@ ov03_func_021D6040: @ 0x021D6040
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
 	str r0, [r1]
-	bl ov03_func_021EEED8
-	bl ov03_func_021EE7EC
-	bl ov03_func_021EE8CC
-	bl ov03_func_021E7300
-	bl ov03_func_021ECDAC
-	bl ov03_func_021EEB0C
-	bl ov03_func_021EDB38
-	bl ov03_func_021ED464
-	bl ov03_func_021EC664
-	bl ov03_func_021EF3B0
-	bl ov03_func_021EE17C
-	bl ov03_func_021EEFB0
+	bl DWCi_SetLedNormal
+	bl DWCi_IPTlEnd
+	bl DWCi_ITRlEnd
+	bl DWCi_SNDlEnd
+	bl DWCi_CELLlEnd
+	bl DWCi_OBJlEnd
+	bl DWCi_FNTlEnd
+	bl DWCi_EFFlEnd
+	bl DWCi_ARClEnd
+	bl DWCi_TSKlEnd
+	bl DWCi_HEAPlEnd
+	bl DWCi_RepairVram
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D6094
 ov03_data_021D6094: @ 0x021D6094
 	.word 0x04001000
 
-	arm_func_start ov03_func_021D6098
-ov03_func_021D6098: @ 0x021D6098
+	arm_func_start main_initGraph
+main_initGraph: @ 0x021D6098
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r0, #0
@@ -5260,10 +5260,10 @@ ov03_func_021D6098: @ 0x021D6098
 	ldrh r0, [r1]
 	bic r0, r0, #0x8000
 	strh r0, [r1]
-	bl ov03_func_021EDB88
-	bl ov03_func_021EEB8C
-	bl ov03_func_021EEDEC
-	bl ov03_func_021ECDFC
+	bl DWCi_FNTlInit
+	bl DWCi_OBJlInit
+	bl DWCi_OVRlInit
+	bl DWCi_CELLlInit
 	bl GX_DispOn
 	ldr r2, ov03_data_021D6380
 	mov r0, #1
@@ -5349,8 +5349,8 @@ ov03_data_021D63AC: @ 0x021D63AC
 ov03_data_021D63B0: @ 0x021D63B0
 	.word 0x04000304
 
-	arm_func_start ov03_func_021D63B4
-ov03_func_021D63B4: @ 0x021D63B4
+	arm_func_start main_initGame
+main_initGame: @ 0x021D63B4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, ov03_data_021D6478
@@ -5384,22 +5384,22 @@ ov03_func_021D63B4: @ 0x021D63B4
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
 	str r0, [r1]
-	bl ov03_func_021EF0EC
+	bl DWCi_ClearVram
 	ldr r0, ov03_data_021D6480
 	ldr r0, [r0]
-	bl ov03_func_021EE1A8
-	bl ov03_func_021EE914
-	bl ov03_func_021EF3FC
-	bl ov03_func_021EC6F0
-	bl ov03_func_021EE820
-	bl ov03_func_021ED478
+	bl DWCi_HEAPlInit
+	bl DWCi_ITRlIntr
+	bl DWCi_TSKlInit
+	bl DWCi_ARClInit
+	bl DWCi_IPTlInit
+	bl DWCi_EFFlInit
 	mov r0, #0x700
 	mov r1, #0x20
-	bl ov03_func_021EE130
+	bl DWCi_HEAPlAlloc
 	str r0, [sp]
 	bl DWC_BM_Init
 	add r0, sp, #0
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D6478
@@ -5412,8 +5412,8 @@ ov03_data_021D647C: @ 0x021D647C
 ov03_data_021D6480: @ 0x021D6480
 	.word 0x021F6054
 
-	arm_func_start ov03_func_021D6484
-ov03_func_021D6484: @ 0x021D6484
+	arm_func_start main_checkParam
+main_checkParam: @ 0x021D6484
 	ldr r3, ov03_data_021D6520
 	ldr r2, ov03_data_021D6524
 	strb r0, [r3]
@@ -5465,41 +5465,41 @@ ov03_data_021D6520: @ 0x021D6520
 ov03_data_021D6524: @ 0x021D6524
 	.word 0x021F6058
 
-	arm_func_start ov03_func_021D6528
-ov03_func_021D6528: @ 0x021D6528
+	arm_func_start DWC_StartUtility
+DWC_StartUtility: @ 0x021D6528
 	push {r4, r5, r6, lr}
 	ldr r3, ov03_data_021D65B0
 	str r0, [r3]
 	mov r0, r1
 	mov r1, r2
-	bl ov03_func_021D6484
+	bl main_checkParam
 	cmp r0, #0
 	mvneq r0, #0
 	popeq {r4, r5, r6, pc}
 	ldr r0, ov03_data_021D65B4
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021D63B4
-	bl ov03_func_021D6098
-	bl ov03_func_021E7330
+	bl main_initGame
+	bl main_initGraph
+	bl DWCi_SNDlInit
 	ldr r0, ov03_data_021D65B8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	ldr r5, ov03_data_021D65BC
 	ldr r4, ov03_data_021D65B4
 	mov r6, #0
 .L_021D6578:
-	bl ov03_func_021EE7D4
+	bl DWCi_IPTlRead
 	ldr r0, [r5]
 	blx r0
 	mov r0, r6
-	bl ov03_func_021EF2E8
-	bl ov03_func_021EE1E8
-	bl ov03_func_021EEEE8
+	bl DWCi_TSKlAct
+	bl DWCi_IPTlCheckFold
+	bl DWCi_SetLedWireless
 	bl OS_WaitVBlankIntr
 	ldrb r0, [r4]
 	cmp r0, #0
 	beq .L_021D6578
-	bl ov03_func_021D6040
+	bl main_procEnd
 	mov r0, #0
 	pop {r4, r5, r6, pc}
 	.global ov03_data_021D65B0
@@ -5510,13 +5510,13 @@ ov03_data_021D65B4: @ 0x021D65B4
 	.word 0x021F6050
 	.global ov03_data_021D65B8
 ov03_data_021D65B8: @ 0x021D65B8
-	.word ov03_func_021D6EA0
+	.word DWCi_SceneInit
 	.global ov03_data_021D65BC
 ov03_data_021D65BC: @ 0x021D65BC
 	.word 0x021F605C
 
-	arm_func_start ov03_func_021D65C0
-ov03_func_021D65C0: @ 0x021D65C0
+	arm_func_start DWCi_MSGlGetEx
+DWCi_MSGlGetEx: @ 0x021D65C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr ip, ov03_data_021D65F8
@@ -5535,8 +5535,8 @@ ov03_func_021D65C0: @ 0x021D65C0
 ov03_data_021D65F8: @ 0x021D65F8
 	.word 0x0000FFFF
 
-	arm_func_start ov03_func_021D65FC
-ov03_func_021D65FC: @ 0x021D65FC
+	arm_func_start DWCi_MSGlGet
+DWCi_MSGlGet: @ 0x021D65FC
 	ldr r2, ov03_data_021D6618
 	ldr r3, [r0]
 	and r1, r1, r2
@@ -5548,36 +5548,36 @@ ov03_func_021D65FC: @ 0x021D65FC
 ov03_data_021D6618: @ 0x021D6618
 	.word 0x0000FFFF
 
-	arm_func_start ov03_func_021D661C
-ov03_func_021D661C: @ 0x021D661C
+	arm_func_start DWCi_MSGlRelease
+DWCi_MSGlRelease: @ 0x021D661C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
-	bl ov03_func_021EC460
+	bl DWCi_ARClRelease
 	ldr r0, ov03_data_021D6644
 	mov r1, r4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x60]
-	bl ov03_func_021ED088
+	bl DWCi_QUElPushBack
 	pop {r4, pc}
 	.global ov03_data_021D6644
 ov03_data_021D6644: @ 0x021D6644
 	.word 0x021F6070
 
-	arm_func_start ov03_func_021D6648
-ov03_func_021D6648: @ 0x021D6648
+	arm_func_start DWCi_MSGlRead
+DWCi_MSGlRead: @ 0x021D6648
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r1, ov03_data_021D66A8
 	mov r5, r0
 	ldr r0, [r1]
 	ldr r0, [r0, #0x60]
-	bl ov03_func_021ED030
+	bl DWCi_QUElPopBack
 	mov r4, r0
 	add r1, sp, #0
 	mov r0, r5
 	mov r2, #4
-	bl ov03_func_021EC49C
+	bl DWCi_ARClReadEx
 	str r0, [r4, #8]
 	ldr r1, [r4, #8]
 	mov r0, r4
@@ -5594,31 +5594,31 @@ ov03_func_021D6648: @ 0x021D6648
 ov03_data_021D66A8: @ 0x021D66A8
 	.word 0x021F6070
 
-	arm_func_start ov03_func_021D66AC
-ov03_func_021D66AC: @ 0x021D66AC
+	arm_func_start DWCi_MSGlEnd
+DWCi_MSGlEnd: @ 0x021D66AC
 	ldr ip, ov03_data_021D66B8
 	ldr r0, ov03_data_021D66BC
 	bx ip
 	.global ov03_data_021D66B8
 ov03_data_021D66B8: @ 0x021D66B8
-	.word ov03_func_021EE0BC
+	.word DWCi_HEAPlFree_
 	.global ov03_data_021D66BC
 ov03_data_021D66BC: @ 0x021D66BC
 	.word 0x021F6070
 
-	arm_func_start ov03_func_021D66C0
-ov03_func_021D66C0: @ 0x021D66C0
+	arm_func_start DWCi_MSGlInit
+DWCi_MSGlInit: @ 0x021D66C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0x64
 	mov r1, #4
-	bl ov03_func_021EE130
+	bl DWCi_HEAPlAlloc
 	mov r1, r0
 	ldr r3, ov03_data_021D6700
 	mov r0, #8
 	mov r2, #0xc
 	str r1, [r3]
-	bl ov03_func_021ED10C
+	bl DWCi_QUElFormEx
 	ldr r1, ov03_data_021D6700
 	ldr r1, [r1]
 	str r0, [r1, #0x60]
@@ -5628,12 +5628,12 @@ ov03_func_021D66C0: @ 0x021D66C0
 ov03_data_021D6700: @ 0x021D6700
 	.word 0x021F6070
 
-	arm_func_start ov03_func_021D6704
-ov03_func_021D6704: @ 0x021D6704
+	arm_func_start move_taskFramework
+move_taskFramework: @ 0x021D6704
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
-	bl ov03_func_021EBCA4
+	bl DWCi_MOVFramework
 	ldr r0, ov03_data_021D69A8
 	ldr r0, [r0]
 	add r0, r0, #0x1e000
@@ -5654,7 +5654,7 @@ ov03_func_021D6704: @ 0x021D6704
 .L_021D6758:
 	add r0, sp, #0
 	add r1, sp, #1
-	bl ov03_func_021EBC5C
+	bl DWCi_MOVGetStatus
 	ldrb r0, [sp]
 	cmp r0, #0x1a
 	bgt .L_021D67F0
@@ -5734,7 +5734,7 @@ ov03_func_021D6704: @ 0x021D6704
 	ldr r0, ov03_data_021D69AC
 	ldr r1, [r1]
 	add r4, r1, r0
-	bl ov03_func_021EBC4C
+	bl DWCi_GetChildInfo
 	mov r1, r4
 	mov r2, #0x16
 	bl MIi_CpuCopy16
@@ -5826,9 +5826,9 @@ ov03_func_021D6704: @ 0x021D6704
 .L_021D698C:
 	mov r1, r4
 	mov r0, #0
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 	ldr r0, ov03_data_021D69A8
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 .L_021D69A0:
 	add sp, sp, #8
 	pop {r4, pc}
@@ -5839,8 +5839,8 @@ ov03_data_021D69A8: @ 0x021D69A8
 ov03_data_021D69AC: @ 0x021D69AC
 	.word 0x0001E280
 
-	arm_func_start ov03_func_021D69B0
-ov03_func_021D69B0: @ 0x021D69B0
+	arm_func_start DWCi_MOVlGetChild
+DWCi_MOVlGetChild: @ 0x021D69B0
 	ldr r1, ov03_data_021D69C4
 	ldr r0, ov03_data_021D69C8
 	ldr r1, [r1]
@@ -5853,16 +5853,16 @@ ov03_data_021D69C4: @ 0x021D69C4
 ov03_data_021D69C8: @ 0x021D69C8
 	.word 0x0001E280
 
-	arm_func_start ov03_func_021D69CC
-ov03_func_021D69CC: @ 0x021D69CC
+	arm_func_start DWCi_MOVlAdmitChild
+DWCi_MOVlAdmitChild: @ 0x021D69CC
 	ldr ip, ov03_data_021D69D4
 	bx ip
 	.global ov03_data_021D69D4
 ov03_data_021D69D4: @ 0x021D69D4
-	.word ov03_func_021EC0C0
+	.word DWCi_MOVStartDownloadandBootChild
 
-	arm_func_start ov03_func_021D69D8
-ov03_func_021D69D8: @ 0x021D69D8
+	arm_func_start DWCi_MOVlChangeCallback
+DWCi_MOVlChangeCallback: @ 0x021D69D8
 	ldr r1, ov03_data_021D69EC
 	ldr r1, [r1]
 	add r1, r1, #0x1e000
@@ -5872,8 +5872,8 @@ ov03_func_021D69D8: @ 0x021D69D8
 ov03_data_021D69EC: @ 0x021D69EC
 	.word 0x021F6074
 
-	arm_func_start ov03_func_021D69F0
-ov03_func_021D69F0: @ 0x021D69F0
+	arm_func_start DWCi_MOVlIsEnd
+DWCi_MOVlIsEnd: @ 0x021D69F0
 	ldr r0, ov03_data_021D6A08
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5884,11 +5884,11 @@ ov03_func_021D69F0: @ 0x021D69F0
 ov03_data_021D6A08: @ 0x021D6A08
 	.word 0x021F6074
 
-	arm_func_start ov03_func_021D6A0C
-ov03_func_021D6A0C: @ 0x021D6A0C
+	arm_func_start move_taskEnd
+move_taskEnd: @ 0x021D6A0C
 	push {r4, lr}
 	mov r4, r0
-	bl ov03_func_021EC1E8
+	bl DWCi_MOVFinalize
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, ov03_data_021D6A44
@@ -5898,14 +5898,14 @@ ov03_func_021D6A0C: @ 0x021D6A0C
 	add r2, r0, #0x1e000
 	mov r0, #0
 	strb r3, [r2, #0x2a1]
-	bl ov03_func_021EF218
+	bl DWCi_TSKlDelete
 	pop {r4, pc}
 	.global ov03_data_021D6A44
 ov03_data_021D6A44: @ 0x021D6A44
 	.word 0x021F6074
 
-	arm_func_start ov03_func_021D6A48
-ov03_func_021D6A48: @ 0x021D6A48
+	arm_func_start DWCi_MOVlEnd
+DWCi_MOVlEnd: @ 0x021D6A48
 	ldr ip, ov03_data_021D6A60
 	mov r0, #0
 	ldr r1, ov03_data_021D6A64
@@ -5914,19 +5914,19 @@ ov03_func_021D6A48: @ 0x021D6A48
 	bx ip
 	.global ov03_data_021D6A60
 ov03_data_021D6A60: @ 0x021D6A60
-	.word ov03_func_021EF2CC
+	.word DWCi_TSKlForm
 	.global ov03_data_021D6A64
 ov03_data_021D6A64: @ 0x021D6A64
-	.word ov03_func_021D6A0C
+	.word move_taskEnd
 
-	arm_func_start ov03_func_021D6A68
-ov03_func_021D6A68: @ 0x021D6A68
+	arm_func_start DWCi_MOVlInit
+DWCi_MOVlInit: @ 0x021D6A68
 	push {r4, lr}
 	sub sp, sp, #0x20
 	mov r4, r0
 	ldr r0, ov03_data_021D6B40
 	mov r1, #0x20
-	bl ov03_func_021EE130
+	bl DWCi_HEAPlAlloc
 	ldr r2, ov03_data_021D6B44
 	add r1, r0, #0x1e000
 	str r0, [r2]
@@ -5947,20 +5947,20 @@ ov03_func_021D6A68: @ 0x021D6A68
 	ldr r0, ov03_data_021D6B4C
 	mov r1, r4
 	ldr r0, [r0]
-	bl ov03_func_021D65FC
+	bl DWCi_MSGlGet
 	ldr r1, ov03_data_021D6B4C
 	str r0, [sp, #4]
 	ldr r0, [r1]
 	mov r1, #1
-	bl ov03_func_021D65FC
+	bl DWCi_MSGlGet
 	str r0, [sp, #8]
-	bl ov03_func_021D5F14
+	bl kDWCi_Language
 	strb r0, [sp, #0x18]
 	ldr r0, ov03_data_021D6B44
 	add r1, sp, #0
 	ldr r0, [r0]
-	bl ov03_func_021EC300
-	bl ov03_func_021EC100
+	bl DWCi_MOVInit
+	bl DWCi_MOVStartAdmitChild
 	cmp r0, #0
 	bne .L_021D6B14
 	bl OS_Terminate
@@ -5969,7 +5969,7 @@ ov03_func_021D6A68: @ 0x021D6A68
 	ldr r1, ov03_data_021D6B50
 	mov r2, r0
 	mov r3, #0x78
-	bl ov03_func_021EF2CC
+	bl DWCi_TSKlForm
 	ldr r1, ov03_data_021D6B44
 	ldr r1, [r1]
 	add r1, r1, #0x1e000
@@ -5990,27 +5990,27 @@ ov03_data_021D6B4C: @ 0x021D6B4C
 	.word 0x021F607C
 	.global ov03_data_021D6B50
 ov03_data_021D6B50: @ 0x021D6B50
-	.word ov03_func_021D6704
+	.word move_taskFramework
 
-	arm_func_start ov03_func_021D6B54
-ov03_func_021D6B54: @ 0x021D6B54
+	arm_func_start rakuraku_memFree
+rakuraku_memFree: @ 0x021D6B54
 	ldr ip, ov03_data_021D6B5C
 	bx ip
 	.global ov03_data_021D6B5C
 ov03_data_021D6B5C: @ 0x021D6B5C
-	.word ov03_func_021EE074
+	.word DWCi_HEAPlFree2
 
-	arm_func_start ov03_func_021D6B60
-ov03_func_021D6B60: @ 0x021D6B60
+	arm_func_start rakuraku_memAlloc
+rakuraku_memAlloc: @ 0x021D6B60
 	ldr ip, ov03_data_021D6B6C
 	mov r1, #0x20
 	bx ip
 	.global ov03_data_021D6B6C
 ov03_data_021D6B6C: @ 0x021D6B6C
-	.word ov03_func_021EE130
+	.word DWCi_HEAPlAlloc
 
-	arm_func_start ov03_func_021D6B70
-ov03_func_021D6B70: @ 0x021D6B70
+	arm_func_start rakuraku_cbConfig
+rakuraku_cbConfig: @ 0x021D6B70
 	ldr r3, ov03_data_021D6B84
 	ldm r0, {r0, r1, r2}
 	ldr r3, [r3]
@@ -6020,23 +6020,23 @@ ov03_func_021D6B70: @ 0x021D6B70
 ov03_data_021D6B84: @ 0x021D6B84
 	.word 0x021F6078
 
-	arm_func_start ov03_func_021D6B88
-ov03_func_021D6B88: @ 0x021D6B88
+	arm_func_start DWCi_RAKUlSetResult
+DWCi_RAKUlSetResult: @ 0x021D6B88
 	stmdb sp!, {lr}
 	sub sp, sp, #0xec
 	add r0, sp, #0
-	blx ov03_func_021CD7C0
+	blx ATERMi_ApConfigGetResult
 	cmp r0, #1
 	beq .L_021D6BA4
 	bl OS_Terminate
 .L_021D6BA4:
 	add r0, sp, #0
-	bl ov03_func_021E6AB4
+	bl DWCi_SETTINGlSetRaku
 	add sp, sp, #0xec
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D6BB4
-ov03_func_021D6BB4: @ 0x021D6BB4
+	arm_func_start DWCi_RAKUlGetState
+DWCi_RAKUlGetState: @ 0x021D6BB4
 	stmdb sp!, {lr}
 	sub sp, sp, #0xec
 	ldr r1, ov03_data_021D6C6C
@@ -6076,7 +6076,7 @@ ov03_func_021D6BB4: @ 0x021D6BB4
 	ldm sp!, {pc}
 .L_021D6C18:
 	add r0, sp, #0
-	blx ov03_func_021CD7C0
+	blx ATERMi_ApConfigGetResult
 	cmp r0, #1
 	beq .L_021D6C2C
 	bl OS_Terminate
@@ -6104,30 +6104,30 @@ ov03_func_021D6BB4: @ 0x021D6BB4
 ov03_data_021D6C6C: @ 0x021D6C6C
 	.word 0x021F6078
 
-	arm_func_start ov03_func_021D6C70
-ov03_func_021D6C70: @ 0x021D6C70
+	arm_func_start DWCi_RAKUlEnd
+DWCi_RAKUlEnd: @ 0x021D6C70
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	blx ov03_func_021CD818
+	blx ATERMi_ApConfigEnd
 	cmp r0, #1
 	beq .L_021D6C88
 	bl OS_Terminate
 .L_021D6C88:
 	ldr r0, ov03_data_021D6C98
-	bl ov03_func_021EE0BC
+	bl DWCi_HEAPlFree_
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D6C98
 ov03_data_021D6C98: @ 0x021D6C98
 	.word 0x021F6078
 
-	arm_func_start ov03_func_021D6C9C
-ov03_func_021D6C9C: @ 0x021D6C9C
+	arm_func_start DWCi_RAKUlInit
+DWCi_RAKUlInit: @ 0x021D6C9C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov r0, #0xc
 	mvn r1, #3
-	bl ov03_func_021EE10C
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov03_data_021D6CF8
 	ldr ip, ov03_data_021D6CFC
 	str r0, [r1]
@@ -6138,7 +6138,7 @@ ov03_func_021D6C9C: @ 0x021D6C9C
 	mov r0, #0xf
 	mov r1, #0x40
 	str ip, [sp, #4]
-	blx ov03_func_021CD8D0
+	blx ATERMi_ApConfigStart
 	cmp r0, #1
 	beq .L_021D6CE8
 	bl OS_Terminate
@@ -6152,89 +6152,89 @@ ov03_data_021D6CF8: @ 0x021D6CF8
 	.word 0x021F6078
 	.global ov03_data_021D6CFC
 ov03_data_021D6CFC: @ 0x021D6CFC
-	.word ov03_func_021D6B54
+	.word rakuraku_memFree
 	.global ov03_data_021D6D00
 ov03_data_021D6D00: @ 0x021D6D00
-	.word ov03_func_021D6B70
+	.word rakuraku_cbConfig
 	.global ov03_data_021D6D04
 ov03_data_021D6D04: @ 0x021D6D04
-	.word ov03_func_021D6B60
+	.word rakuraku_memAlloc
 
-	arm_func_start ov03_func_021D6D08
-ov03_func_021D6D08: @ 0x021D6D08
+	arm_func_start sceneEnd_endScene
+sceneEnd_endScene: @ 0x021D6D08
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
 	mov r1, r0
-	bl ov03_func_021EF1A8
+	bl DWCi_TSKlOperate
 	mov r0, #1
 	mov r1, #0
-	bl ov03_func_021EF1A8
+	bl DWCi_TSKlOperate
 	mov r0, #1
-	bl ov03_func_021ECFD8
+	bl DWCi_CEINlRelease
 	mov r0, #0
-	bl ov03_func_021ECFD8
-	bl ov03_func_021D2554
-	bl ov03_func_021D2430
+	bl DWCi_CEINlRelease
+	bl DWCi_HLlEnd
+	bl DWCi_FOCUSlEnd
 	ldr r0, ov03_data_021D6D88
 	ldr r0, [r0]
-	bl ov03_func_021D661C
-	bl ov03_func_021D66AC
-	bl ov03_func_021E7208
-	bl ov03_func_021D5F5C
+	bl DWCi_MSGlRelease
+	bl DWCi_MSGlEnd
+	bl DWCi_SETTIGNlEnd
+	bl DWCi_EndUtility
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D6D88
 ov03_data_021D6D88: @ 0x021D6D88
 	.word 0x021F607C
 
-	arm_func_start ov03_func_021D6D8C
-ov03_func_021D6D8C: @ 0x021D6D8C
+	arm_func_start DWCi_SceneEnd
+DWCi_SceneEnd: @ 0x021D6D8C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #3
 	mov r1, #1
 	mov r2, #0x3f
 	mov r3, #0x14
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x3f
 	mov r3, #0x14
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D6DCC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D6DCC
 ov03_data_021D6DCC: @ 0x021D6DCC
-	.word ov03_func_021D6D08
+	.word sceneEnd_endScene
 
-	arm_func_start ov03_func_021D6DD0
-ov03_func_021D6DD0: @ 0x021D6DD0
+	arm_func_start sceneInit_procWait
+sceneInit_procWait: @ 0x021D6DD0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D5F90
+	bl DWCi_Entry
 	cmp r0, #0
 	beq .L_021D6E1C
 	cmp r0, #1
@@ -6244,112 +6244,112 @@ ov03_func_021D6DD0: @ 0x021D6DD0
 .L_021D6E1C:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D6E54
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D6E38:
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D6E58
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D6E54
 ov03_data_021D6E54: @ 0x021D6E54
-	.word ov03_func_021D7644
+	.word DWCi_SceneMenu
 	.global ov03_data_021D6E58
 ov03_data_021D6E58: @ 0x021D6E58
-	.word ov03_func_021E37A4
+	.word DWCi_SceneSetSelectAp
 
-	arm_func_start ov03_func_021D6E5C
-ov03_func_021D6E5C: @ 0x021D6E5C
+	arm_func_start sceneInit_procFade
+sceneInit_procFade: @ 0x021D6E5C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	mov r2, r0
 	mov r1, #1
 	mov r3, #0x14
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r2, r0
 	mov r1, #0
 	mov r3, #0x14
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D6E9C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D6E9C
 ov03_data_021D6E9C: @ 0x021D6E9C
-	.word ov03_func_021D6DD0
+	.word sceneInit_procWait
 
-	arm_func_start ov03_func_021D6EA0
-ov03_func_021D6EA0: @ 0x021D6EA0
+	arm_func_start DWCi_SceneInit
+DWCi_SceneInit: @ 0x021D6EA0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E721C
-	bl ov03_func_021D66C0
-	bl ov03_func_021D2450
-	bl ov03_func_021D2568
-	bl ov03_func_021D1FA0
-	bl ov03_func_021D5FA8
+	bl DWCi_SETTIGNlInit
+	bl DWCi_MSGlInit
+	bl DWCi_FOCUSlInit
+	bl DWCi_HLlInit
+	bl DWCi_COMMENTlInit
+	bl DWCi_Language
 	cmp r0, #1
 	bne .L_021D6EEC
 	mov r0, #2
-	bl ov03_func_021D5F70
+	bl DWCi_Flag
 	cmp r0, #0
 	beq .L_021D6EEC
 	ldr r0, ov03_data_021D7020
-	bl ov03_func_021D6648
+	bl DWCi_MSGlRead
 	ldr r1, ov03_data_021D7024
 	str r0, [r1]
 	b .L_021D6F04
 .L_021D6EEC:
-	bl ov03_func_021D5FA8
+	bl DWCi_Language
 	ldr r1, ov03_data_021D7028
 	ldr r0, [r1, r0, lsl #2]
-	bl ov03_func_021D6648
+	bl DWCi_MSGlRead
 	ldr r1, ov03_data_021D7024
 	str r0, [r1]
 .L_021D6F04:
 	ldr r0, ov03_data_021D702C
-	bl ov03_func_021D21E8
+	bl DWCi_Char
 	mov r1, r0
 	mov r0, #1
-	bl ov03_func_021ED000
+	bl DWCi_CEINlRead
 	ldr r0, ov03_data_021D7030
-	bl ov03_func_021D21E8
+	bl DWCi_Char
 	mov r1, r0
 	mov r0, #0
-	bl ov03_func_021ED000
+	bl DWCi_CEINlRead
 	ldr r0, ov03_data_021D7034
 	ldr r1, ov03_data_021D7038
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D703C
 	ldr r1, ov03_data_021D7040
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D7044
 	ldr r1, ov03_data_021D7048
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D704C
 	ldr r1, ov03_data_021D7050
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D7054
 	ldr r1, ov03_data_021D7058
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D705C
 	ldr r1, ov03_data_021D7060
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D7064
 	ldr r1, ov03_data_021D7068
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D706C
 	ldr r1, ov03_data_021D7070
-	bl ov03_func_021D21A0
-	bl ov03_func_021D5F90
+	bl DWCi_CMNlLoadResource
+	bl DWCi_Entry
 	cmp r0, #0
 	beq .L_021D6FA4
 	cmp r0, #1
@@ -6358,12 +6358,12 @@ ov03_func_021D6EA0: @ 0x021D6EA0
 .L_021D6FA4:
 	ldr r0, ov03_data_021D7074
 	ldr r1, ov03_data_021D7078
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	b .L_021D6FC0
 .L_021D6FB4:
 	ldr r0, ov03_data_021D707C
 	ldr r1, ov03_data_021D7078
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 .L_021D6FC0:
 	ldr ip, ov03_data_021D7080
 	ldr r3, ov03_data_021D7084
@@ -6381,12 +6381,12 @@ ov03_func_021D6EA0: @ 0x021D6EA0
 	bic r2, r2, #3
 	orr r2, r2, #3
 	strh r2, [r3]
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #2
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D7088
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7020
@@ -6469,10 +6469,10 @@ ov03_data_021D7084: @ 0x021D7084
 	.word 0x0400000A
 	.global ov03_data_021D7088
 ov03_data_021D7088: @ 0x021D7088
-	.word ov03_func_021D6E5C
+	.word sceneInit_procFade
 
-	arm_func_start ov03_func_021D708C
-ov03_func_021D708C: @ 0x021D708C
+	arm_func_start sceneMenu_dispPushButton
+sceneMenu_dispPushButton: @ 0x021D708C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, ov03_data_021D70D0
@@ -6487,7 +6487,7 @@ ov03_func_021D708C: @ 0x021D708C
 	ldrb r1, [ip, r1]
 	ldr r0, [r0]
 	mov r2, r1
-	bl ov03_func_021E586C
+	bl DWCi_SCREENlCopyPalette
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D70D0
@@ -6500,8 +6500,8 @@ ov03_data_021D70D4: @ 0x021D70D4
 ov03_data_021D70D8: @ 0x021D70D8
 	.word 0x021F6084
 
-	arm_func_start ov03_func_021D70DC
-ov03_func_021D70DC: @ 0x021D70DC
+	arm_func_start sceneMenu_moveFocus
+sceneMenu_moveFocus: @ 0x021D70DC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #1
@@ -6515,7 +6515,7 @@ ov03_func_021D70DC: @ 0x021D70DC
 	ldrb r2, [r1]
 	eor r2, r2, #1
 	strb r2, [r1]
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D714C
 	ldr ip, ov03_data_021D7150
 	ldrb r0, [r0]
@@ -6527,7 +6527,7 @@ ov03_func_021D70DC: @ 0x021D70DC
 	ldrh r1, [r1, lr]
 	ldrh r2, [r2, lr]
 	ldrh r3, [r3, lr]
-	bl ov03_func_021D2288
+	bl DWCi_FOCUSlDisp4
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D714C
@@ -6546,31 +6546,31 @@ ov03_data_021D7158: @ 0x021D7158
 ov03_data_021D715C: @ 0x021D715C
 	.word 0x021F220E
 
-	arm_func_start ov03_func_021D7160
-ov03_func_021D7160: @ 0x021D7160
+	arm_func_start sceneMenu_endScene2
+sceneMenu_endScene2: @ 0x021D7160
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D2248
-	bl ov03_func_021D1E80
+	bl DWCi_FOCUSlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, ov03_data_021D7214
 	ldr r0, [r0]
-	bl ov03_func_021EC460
+	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x14
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	ldr r0, ov03_data_021D7218
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6582,17 +6582,17 @@ ov03_func_021D7160: @ 0x021D7160
 .L_021D71DC:
 	mov r0, #1
 	mov r1, #0
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D721C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D71F8:
 	mov r0, #0
 	mov r1, r0
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D7220
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7214
@@ -6603,17 +6603,17 @@ ov03_data_021D7218: @ 0x021D7218
 	.word 0x021F6080
 	.global ov03_data_021D721C
 ov03_data_021D721C: @ 0x021D721C
-	.word ov03_func_021E37A4
+	.word DWCi_SceneSetSelectAp
 	.global ov03_data_021D7220
 ov03_data_021D7220: @ 0x021D7220
-	.word ov03_func_021D8A38
+	.word DWCi_SceneOptMenu
 
-	arm_func_start ov03_func_021D7224
-ov03_func_021D7224: @ 0x021D7224
+	arm_func_start sceneMenu_endScene1
+sceneMenu_endScene1: @ 0x021D7224
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -6621,40 +6621,40 @@ ov03_func_021D7224: @ 0x021D7224
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x16
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D7278
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7278
 ov03_data_021D7278: @ 0x021D7278
-	.word ov03_func_021D7160
+	.word sceneMenu_endScene2
 
-	arm_func_start ov03_func_021D727C
-ov03_func_021D727C: @ 0x021D727C
+	arm_func_start sceneMenu_endScene
+sceneMenu_endScene: @ 0x021D727C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D72A0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D72A0
 ov03_data_021D72A0: @ 0x021D72A0
-	.word ov03_func_021D7224
+	.word sceneMenu_endScene1
 
-	arm_func_start ov03_func_021D72A4
-ov03_func_021D72A4: @ 0x021D72A4
+	arm_func_start sceneMenu_button
+sceneMenu_button: @ 0x021D72A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq .L_021D72C8
 	cmp r0, #1
@@ -6663,43 +6663,43 @@ ov03_func_021D72A4: @ 0x021D72A4
 	ldm sp!, {pc}
 .L_021D72C8:
 	mov r0, #7
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D72FC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D72E0:
 	mov r0, #6
-	bl ov03_func_021E72DC
-	bl ov03_func_021D708C
+	bl DWCi_SNDlPlay
+	bl sceneMenu_dispPushButton
 	ldr r0, ov03_data_021D7300
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D72FC
 ov03_data_021D72FC: @ 0x021D72FC
-	.word ov03_func_021D6D8C
+	.word DWCi_SceneEnd
 	.global ov03_data_021D7300
 ov03_data_021D7300: @ 0x021D7300
-	.word ov03_func_021D727C
+	.word sceneMenu_endScene
 
-	arm_func_start ov03_func_021D7304
-ov03_func_021D7304: @ 0x021D7304
+	arm_func_start sceneMenu_draw
+sceneMenu_draw: @ 0x021D7304
 	bx lr
 
-	arm_func_start ov03_func_021D7308
-ov03_func_021D7308: @ 0x021D7308
+	arm_func_start sceneMenu_input
+sceneMenu_input: @ 0x021D7308
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r4, ov03_data_021D7440
 	mov r5, #0
 .L_021D7318:
 	mov r0, r4
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D736C
 	mov r0, #1
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	ldr r0, ov03_data_021D7444
 	ldr ip, ov03_data_021D7448
 	strb r5, [r0]
@@ -6712,7 +6712,7 @@ ov03_func_021D7308: @ 0x021D7308
 	ldrh r1, [r1, lr]
 	ldrh r2, [r2, lr]
 	ldrh r3, [r3, lr]
-	bl ov03_func_021D2288
+	bl DWCi_FOCUSlDisp4
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D736C:
@@ -6721,57 +6721,57 @@ ov03_func_021D7308: @ 0x021D7308
 	add r4, r4, #8
 	blo .L_021D7318
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D739C
 	mov r0, #1
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D739C:
 	mov r0, #2
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D73BC
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D73BC:
 	mov r0, #0x40
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D73DC
 	mov r0, #1
-	bl ov03_func_021D70DC
+	bl sceneMenu_moveFocus
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D73DC:
 	mov r0, #0x80
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D73FC
 	mov r0, #3
-	bl ov03_func_021D70DC
+	bl sceneMenu_moveFocus
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D73FC:
 	mov r0, #0x20
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D741C
 	mov r0, #0
-	bl ov03_func_021D70DC
+	bl sceneMenu_moveFocus
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D741C:
 	mov r0, #0x10
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	addeq sp, sp, #4
 	popeq {r4, r5, pc}
 	mov r0, #2
-	bl ov03_func_021D70DC
+	bl sceneMenu_moveFocus
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021D7440
@@ -6793,88 +6793,88 @@ ov03_data_021D7450: @ 0x021D7450
 ov03_data_021D7454: @ 0x021D7454
 	.word 0x021F220E
 
-	arm_func_start ov03_func_021D7458
-ov03_func_021D7458: @ 0x021D7458
+	arm_func_start sceneMenu_procScene
+sceneMenu_procScene: @ 0x021D7458
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D7308
-	bl ov03_func_021D7304
-	bl ov03_func_021D72A4
+	bl sceneMenu_input
+	bl sceneMenu_draw
+	bl sceneMenu_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D7474
-ov03_func_021D7474: @ 0x021D7474
+	arm_func_start sceneMenu_procInit2
+sceneMenu_procInit2: @ 0x021D7474
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D74A4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D74A4
 ov03_data_021D74A4: @ 0x021D74A4
-	.word ov03_func_021D7458
+	.word sceneMenu_procScene
 
-	arm_func_start ov03_func_021D74A8
-ov03_func_021D74A8: @ 0x021D74A8
+	arm_func_start sceneMenu_procInit1
+sceneMenu_procInit1: @ 0x021D74A8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D74F0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D74F0
 ov03_data_021D74F0: @ 0x021D74F0
-	.word ov03_func_021D7474
+	.word sceneMenu_procInit2
 
-	arm_func_start ov03_func_021D74F4
-ov03_func_021D74F4: @ 0x021D74F4
+	arm_func_start sceneMenu_procInit
+sceneMenu_procInit: @ 0x021D74F4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, #1
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x14
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D754C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D754C
 ov03_data_021D754C: @ 0x021D754C
-	.word ov03_func_021D74A8
+	.word sceneMenu_procInit1
 
-	arm_func_start ov03_func_021D7550
-ov03_func_021D7550: @ 0x021D7550
+	arm_func_start sceneMenu_initGraphics
+sceneMenu_initGraphics: @ 0x021D7550
 	stmdb sp!, {lr}
 	sub sp, sp, #0x1c
 	ldr ip, ov03_data_021D7614
@@ -6889,18 +6889,18 @@ ov03_func_021D7550: @ 0x021D7550
 	bne .L_021D7564
 	ldr r0, ov03_data_021D7618
 	ldr r1, ov03_data_021D761C
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D7620
 	ldr r1, ov03_data_021D7624
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D7628
 	ldr r1, ov03_data_021D762C
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0
-	bl ov03_func_021D21E8
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl ov03_func_021EC49C
+	bl DWCi_ARClReadEx
 	ldr r1, ov03_data_021D7630
 	ldr ip, ov03_data_021D7634
 	str r0, [r1]
@@ -6962,19 +6962,19 @@ ov03_data_021D763C: @ 0x021D763C
 ov03_data_021D7640: @ 0x021D7640
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D7644
-ov03_func_021D7644: @ 0x021D7644
+	arm_func_start DWCi_SceneMenu
+DWCi_SceneMenu: @ 0x021D7644
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D7550
+	bl sceneMenu_initGraphics
 	mov r0, #0
-	bl ov03_func_021D24F8
+	bl DWCi_HLlLoad
 	mov r0, #0x2e
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021D1EC4
+	bl DWCi_COMMENTlDispEx
 	mov r0, #4
-	bl ov03_func_021E7414
+	bl DWCi_STEPlChangeScr
 	ldr r0, ov03_data_021D76B0
 	ldr r3, ov03_data_021D76B4
 	ldrb r0, [r0]
@@ -6986,9 +6986,9 @@ ov03_func_021D7644: @ 0x021D7644
 	ldrh r2, [r2, ip]
 	ldr r3, ov03_data_021D76C0
 	ldrh r3, [r3, ip]
-	bl ov03_func_021D2288
+	bl DWCi_FOCUSlDisp4
 	ldr r0, ov03_data_021D76C4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D76B0
@@ -7008,47 +7008,47 @@ ov03_data_021D76C0: @ 0x021D76C0
 	.word 0x021F220E
 	.global ov03_data_021D76C4
 ov03_data_021D76C4: @ 0x021D76C4
-	.word ov03_func_021D74F4
+	.word sceneMenu_procInit
 
-	arm_func_start ov03_func_021D76C8
-ov03_func_021D76C8: @ 0x021D76C8
+	arm_func_start sceneOptErase_procConfirm1
+sceneOptErase_procConfirm1: @ 0x021D76C8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E8F10
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	ldr r0, ov03_data_021D76F0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D76F0
 ov03_data_021D76F0: @ 0x021D76F0
-	.word ov03_func_021D7898
+	.word sceneOptErase_endScene
 
-	arm_func_start ov03_func_021D76F4
-ov03_func_021D76F4: @ 0x021D76F4
+	arm_func_start sceneOptErase_procConfirm
+sceneOptErase_procConfirm: @ 0x021D76F4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E8F2C
+	bl DWCi_WINlGet
 	cmp r0, #0
 	beq .L_021D772C
 	cmp r0, #1
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0xe
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D7748
 	mov r1, #1
 	strb r1, [r0]
 	b .L_021D7734
 .L_021D772C:
 	mov r0, #7
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 .L_021D7734:
-	bl ov03_func_021E8F40
+	bl DWCi_WINlEnd
 	ldr r0, ov03_data_021D774C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7748
@@ -7056,14 +7056,14 @@ ov03_data_021D7748: @ 0x021D7748
 	.word 0x021F6088
 	.global ov03_data_021D774C
 ov03_data_021D774C: @ 0x021D774C
-	.word ov03_func_021D76C8
+	.word sceneOptErase_procConfirm1
 
-	arm_func_start ov03_func_021D7750
-ov03_func_021D7750: @ 0x021D7750
+	arm_func_start sceneOptErase_endScene2
+sceneOptErase_endScene2: @ 0x021D7750
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -7072,46 +7072,46 @@ ov03_func_021D7750: @ 0x021D7750
 	cmp r0, #0
 	bne .L_021D7790
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 .L_021D7790:
-	bl ov03_func_021D1CE0
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED714
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov03_data_021D781C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D77C8
-	bl ov03_func_021D1E80
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 .L_021D77C8:
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	ldr r0, ov03_data_021D781C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D7800
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D7820
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D7800:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D7824
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D781C
@@ -7119,21 +7119,21 @@ ov03_data_021D781C: @ 0x021D781C
 	.word 0x021F6088
 	.global ov03_data_021D7820
 ov03_data_021D7820: @ 0x021D7820
-	.word ov03_func_021D8A38
+	.word DWCi_SceneOptMenu
 	.global ov03_data_021D7824
 ov03_data_021D7824: @ 0x021D7824
-	.word ov03_func_021D7DEC
+	.word DWCi_SceneOptErase1
 
-	arm_func_start ov03_func_021D7828
-ov03_func_021D7828: @ 0x021D7828
+	arm_func_start sceneOptErase_endScene1
+sceneOptErase_endScene1: @ 0x021D7828
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1D54
+	bl DWCi_BTNlEnd
 	ldr r0, ov03_data_021D7890
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -7142,15 +7142,15 @@ ov03_func_021D7828: @ 0x021D7828
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 .L_021D786C:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D7894
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7890
@@ -7158,28 +7158,28 @@ ov03_data_021D7890: @ 0x021D7890
 	.word 0x021F6088
 	.global ov03_data_021D7894
 ov03_data_021D7894: @ 0x021D7894
-	.word ov03_func_021D7750
+	.word sceneOptErase_endScene2
 
-	arm_func_start ov03_func_021D7898
-ov03_func_021D7898: @ 0x021D7898
+	arm_func_start sceneOptErase_endScene
+sceneOptErase_endScene: @ 0x021D7898
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D78BC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D78BC
 ov03_data_021D78BC: @ 0x021D78BC
-	.word ov03_func_021D7828
+	.word sceneOptErase_endScene1
 
-	arm_func_start ov03_func_021D78C0
-ov03_func_021D78C0: @ 0x021D78C0
+	arm_func_start sceneOptErase_button
+sceneOptErase_button: @ 0x021D78C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq .L_021D78E4
 	cmp r0, #1
@@ -7188,144 +7188,144 @@ ov03_func_021D78C0: @ 0x021D78C0
 	ldm sp!, {pc}
 .L_021D78E4:
 	mov r0, #7
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D7930
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D78FC:
 	mov r0, #6
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	mov r1, #0
 	mov r0, #0x18
 	mov r2, #1
 	mvn r3, #0
 	str r1, [sp]
-	bl ov03_func_021E8F8C
-	bl ov03_func_021D1CB0
+	bl DWCi_WINlInitEx
+	bl DWCi_BTNlDisable
 	ldr r0, ov03_data_021D7934
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7930
 ov03_data_021D7930: @ 0x021D7930
-	.word ov03_func_021D7898
+	.word sceneOptErase_endScene
 	.global ov03_data_021D7934
 ov03_data_021D7934: @ 0x021D7934
-	.word ov03_func_021D76F4
+	.word sceneOptErase_procConfirm
 
-	arm_func_start ov03_func_021D7938
-ov03_func_021D7938: @ 0x021D7938
+	arm_func_start sceneOptErase_draw
+sceneOptErase_draw: @ 0x021D7938
 	bx lr
 
-	arm_func_start ov03_func_021D793C
-ov03_func_021D793C: @ 0x021D793C
+	arm_func_start sceneOptErase_input
+sceneOptErase_input: @ 0x021D793C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D795C
 	mov r0, #1
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 .L_021D795C:
 	mov r0, #2
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D7980
-ov03_func_021D7980: @ 0x021D7980
+	arm_func_start sceneOptErase_procScene
+sceneOptErase_procScene: @ 0x021D7980
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D793C
-	bl ov03_func_021D7938
-	bl ov03_func_021D78C0
+	bl sceneOptErase_input
+	bl sceneOptErase_draw
+	bl sceneOptErase_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D799C
-ov03_func_021D799C: @ 0x021D799C
+	arm_func_start sceneOptErase_procInit2
+sceneOptErase_procInit2: @ 0x021D799C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D79CC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D79CC
 ov03_data_021D79CC: @ 0x021D79CC
-	.word ov03_func_021D7980
+	.word sceneOptErase_procScene
 
-	arm_func_start ov03_func_021D79D0
-ov03_func_021D79D0: @ 0x021D79D0
+	arm_func_start sceneOptErase_procInit1
+sceneOptErase_procInit1: @ 0x021D79D0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #3
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D7A18
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7A18
 ov03_data_021D7A18: @ 0x021D7A18
-	.word ov03_func_021D799C
+	.word sceneOptErase_procInit2
 
-	arm_func_start ov03_func_021D7A1C
-ov03_func_021D7A1C: @ 0x021D7A1C
+	arm_func_start sceneOptErase_procInit
+sceneOptErase_procInit: @ 0x021D7A1C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, #1
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D7A74
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7A74
 ov03_data_021D7A74: @ 0x021D7A74
-	.word ov03_func_021D79D0
+	.word sceneOptErase_procInit1
 
-	arm_func_start ov03_func_021D7A78
-ov03_func_021D7A78: @ 0x021D7A78
+	arm_func_start sceneOptErase_initGraphics
+sceneOptErase_initGraphics: @ 0x021D7A78
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D7AF8
 	ldr r1, ov03_data_021D7AFC
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r1, ov03_data_021D7B00
 	ldr ip, ov03_data_021D7B04
 	ldrh r0, [r1]
@@ -7375,24 +7375,24 @@ ov03_data_021D7B0C: @ 0x021D7B0C
 ov03_data_021D7B10: @ 0x021D7B10
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D7B14
-ov03_func_021D7B14: @ 0x021D7B14
+	arm_func_start DWCi_SceneOptErase
+DWCi_SceneOptErase: @ 0x021D7B14
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D7B5C
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021D7A78
+	bl sceneOptErase_initGraphics
 	mov r0, #0x12
-	bl ov03_func_021D24F8
+	bl DWCi_HLlLoad
 	mov r0, #0x3b
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021D1EC4
+	bl DWCi_COMMENTlDispEx
 	mov r0, #0x17
-	bl ov03_func_021D209C
+	bl DWCi_CMNlMsgDraw
 	ldr r0, ov03_data_021D7B60
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7B5C
@@ -7400,19 +7400,19 @@ ov03_data_021D7B5C: @ 0x021D7B5C
 	.word 0x021F6088
 	.global ov03_data_021D7B60
 ov03_data_021D7B60: @ 0x021D7B60
-	.word ov03_func_021D7A1C
+	.word sceneOptErase_procInit
 
-	arm_func_start ov03_func_021D7B64
-ov03_func_021D7B64: @ 0x021D7B64
+	arm_func_start sceneOptErase1_endScene2
+sceneOptErase1_endScene2: @ 0x021D7B64
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -7422,12 +7422,12 @@ ov03_func_021D7B64: @ 0x021D7B64
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D7BA8
-ov03_func_021D7BA8: @ 0x021D7BA8
+	arm_func_start sceneOptErase1_endScene1
+sceneOptErase1_endScene1: @ 0x021D7BA8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -7435,145 +7435,145 @@ ov03_func_021D7BA8: @ 0x021D7BA8
 	mov r1, #1
 	mov r2, #0x3f
 	mov r3, #0x40
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x3f
 	mov r3, #0x40
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D7BFC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7BFC
 ov03_data_021D7BFC: @ 0x021D7BFC
-	.word ov03_func_021D7B64
+	.word sceneOptErase1_endScene2
 
-	arm_func_start ov03_func_021D7C00
-ov03_func_021D7C00: @ 0x021D7C00
+	arm_func_start sceneOptErase1_endScene
+sceneOptErase1_endScene: @ 0x021D7C00
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D7C24
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7C24
 ov03_data_021D7C24: @ 0x021D7C24
-	.word ov03_func_021D7BA8
+	.word sceneOptErase1_endScene1
 
-	arm_func_start ov03_func_021D7C28
-ov03_func_021D7C28: @ 0x021D7C28
+	arm_func_start sceneOptErase1_button
+sceneOptErase1_button: @ 0x021D7C28
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #6
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D7C58
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7C58
 ov03_data_021D7C58: @ 0x021D7C58
-	.word ov03_func_021D7C00
+	.word sceneOptErase1_endScene
 
-	arm_func_start ov03_func_021D7C5C
-ov03_func_021D7C5C: @ 0x021D7C5C
+	arm_func_start sceneOptErase1_draw
+sceneOptErase1_draw: @ 0x021D7C5C
 	bx lr
 
-	arm_func_start ov03_func_021D7C60
-ov03_func_021D7C60: @ 0x021D7C60
+	arm_func_start sceneOptErase1_input
+sceneOptErase1_input: @ 0x021D7C60
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D7C8C
-ov03_func_021D7C8C: @ 0x021D7C8C
+	arm_func_start sceneOptErase1_procScene
+sceneOptErase1_procScene: @ 0x021D7C8C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D7C60
-	bl ov03_func_021D7C5C
-	bl ov03_func_021D7C28
+	bl sceneOptErase1_input
+	bl sceneOptErase1_draw
+	bl sceneOptErase1_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D7CA8
-ov03_func_021D7CA8: @ 0x021D7CA8
+	arm_func_start sceneOptErase1_procInit2
+sceneOptErase1_procInit2: @ 0x021D7CA8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D7CD8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7CD8
 ov03_data_021D7CD8: @ 0x021D7CD8
-	.word ov03_func_021D7C8C
+	.word sceneOptErase1_procScene
 
-	arm_func_start ov03_func_021D7CDC
-ov03_func_021D7CDC: @ 0x021D7CDC
+	arm_func_start sceneOptErase1_procInit1
+sceneOptErase1_procInit1: @ 0x021D7CDC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #5
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D7D10
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7D10
 ov03_data_021D7D10: @ 0x021D7D10
-	.word ov03_func_021D7CA8
+	.word sceneOptErase1_procInit2
 
-	arm_func_start ov03_func_021D7D14
-ov03_func_021D7D14: @ 0x021D7D14
+	arm_func_start sceneOptErase1_procInit
+sceneOptErase1_procInit: @ 0x021D7D14
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D7D4C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7D4C
 ov03_data_021D7D4C: @ 0x021D7D4C
-	.word ov03_func_021D7CDC
+	.word sceneOptErase1_procInit1
 
-	arm_func_start ov03_func_021D7D50
-ov03_func_021D7D50: @ 0x021D7D50
+	arm_func_start sceneOptErase1_initGraphics
+sceneOptErase1_initGraphics: @ 0x021D7D50
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D7DD0
 	ldr r1, ov03_data_021D7DD4
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r1, ov03_data_021D7DD8
 	ldr ip, ov03_data_021D7DDC
 	ldrh r0, [r1]
@@ -7623,226 +7623,226 @@ ov03_data_021D7DE4: @ 0x021D7DE4
 ov03_data_021D7DE8: @ 0x021D7DE8
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D7DEC
-ov03_func_021D7DEC: @ 0x021D7DEC
+	arm_func_start DWCi_SceneOptErase1
+DWCi_SceneOptErase1: @ 0x021D7DEC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D7D50
+	bl sceneOptErase1_initGraphics
 	mov r0, #0x19
-	bl ov03_func_021D209C
-	bl ov03_func_021E6898
+	bl DWCi_CMNlMsgDraw
+	bl DWCi_SETTINGlEraseAll
 	ldr r0, ov03_data_021D7E14
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7E14
 ov03_data_021D7E14: @ 0x021D7E14
-	.word ov03_func_021D7D14
+	.word sceneOptErase1_procInit
 
-	arm_func_start ov03_func_021D7E18
-ov03_func_021D7E18: @ 0x021D7E18
+	arm_func_start sceneOptInfo_endScene2
+sceneOptInfo_endScene2: @ 0x021D7E18
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1CE0
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED714
-	bl ov03_func_021D1E80
+	bl DWCi_FNTlDeleteBgLcd
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D7E98
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7E98
 ov03_data_021D7E98: @ 0x021D7E98
-	.word ov03_func_021D8A38
+	.word DWCi_SceneOptMenu
 
-	arm_func_start ov03_func_021D7E9C
-ov03_func_021D7E9C: @ 0x021D7E9C
+	arm_func_start sceneOptInfo_endScene1
+sceneOptInfo_endScene1: @ 0x021D7E9C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1D54
+	bl DWCi_BTNlEnd
 	mov r1, #1
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D7EF4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7EF4
 ov03_data_021D7EF4: @ 0x021D7EF4
-	.word ov03_func_021D7E18
+	.word sceneOptInfo_endScene2
 
-	arm_func_start ov03_func_021D7EF8
-ov03_func_021D7EF8: @ 0x021D7EF8
+	arm_func_start sceneOptInfo_endScene
+sceneOptInfo_endScene: @ 0x021D7EF8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D7F1C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7F1C
 ov03_data_021D7F1C: @ 0x021D7F1C
-	.word ov03_func_021D7E9C
+	.word sceneOptInfo_endScene1
 
-	arm_func_start ov03_func_021D7F20
-ov03_func_021D7F20: @ 0x021D7F20
+	arm_func_start sceneOptInfo_button
+sceneOptInfo_button: @ 0x021D7F20
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #7
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D7F50
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7F50
 ov03_data_021D7F50: @ 0x021D7F50
-	.word ov03_func_021D7EF8
+	.word sceneOptInfo_endScene
 
-	arm_func_start ov03_func_021D7F54
-ov03_func_021D7F54: @ 0x021D7F54
+	arm_func_start sceneOptInfo_draw
+sceneOptInfo_draw: @ 0x021D7F54
 	bx lr
 
-	arm_func_start ov03_func_021D7F58
-ov03_func_021D7F58: @ 0x021D7F58
+	arm_func_start sceneOptInfo_input
+sceneOptInfo_input: @ 0x021D7F58
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D7F84
-ov03_func_021D7F84: @ 0x021D7F84
+	arm_func_start sceneOptInfo_procScene
+sceneOptInfo_procScene: @ 0x021D7F84
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D7F58
-	bl ov03_func_021D7F54
-	bl ov03_func_021D7F20
+	bl sceneOptInfo_input
+	bl sceneOptInfo_draw
+	bl sceneOptInfo_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D7FA0
-ov03_func_021D7FA0: @ 0x021D7FA0
+	arm_func_start sceneOptInfo_procInit2
+sceneOptInfo_procInit2: @ 0x021D7FA0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D7FD0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D7FD0
 ov03_data_021D7FD0: @ 0x021D7FD0
-	.word ov03_func_021D7F84
+	.word sceneOptInfo_procScene
 
-	arm_func_start ov03_func_021D7FD4
-ov03_func_021D7FD4: @ 0x021D7FD4
+	arm_func_start sceneOptInfo_procInit1
+sceneOptInfo_procInit1: @ 0x021D7FD4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #2
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D801C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D801C
 ov03_data_021D801C: @ 0x021D801C
-	.word ov03_func_021D7FA0
+	.word sceneOptInfo_procInit2
 
-	arm_func_start ov03_func_021D8020
-ov03_func_021D8020: @ 0x021D8020
+	arm_func_start sceneOptInfo_procInit
+sceneOptInfo_procInit: @ 0x021D8020
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, #1
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D8078
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8078
 ov03_data_021D8078: @ 0x021D8078
-	.word ov03_func_021D7FD4
+	.word sceneOptInfo_procInit1
 
-	arm_func_start ov03_func_021D807C
-ov03_func_021D807C: @ 0x021D807C
+	arm_func_start sceneOptInfo_drawInfo
+sceneOptInfo_drawInfo: @ 0x021D807C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x6c
 	mov r0, #0
 	mov r1, r0
-	bl ov03_func_021ED8A8
+	bl DWCi_FNTlFormBgEx
 	mov fp, r0
 	add r0, sp, #0x14
 	bl OS_GetMacAddress
@@ -7874,7 +7874,7 @@ ov03_func_021D807C: @ 0x021D807C
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
 	mov r0, fp
-	bl ov03_func_021ED5A8
+	bl DWCi_FNTlDrawRect
 	add r0, sp, #0x1c
 	bl DWCi_BM_GetWiFiInfo
 	ldr sb, [sp, #0x1c]
@@ -7951,9 +7951,9 @@ ov03_func_021D807C: @ 0x021D807C
 	ldrh r2, [r0, #2]
 	ldrh r3, [r0, #4]
 	mov r0, fp
-	bl ov03_func_021ED5A8
+	bl DWCi_FNTlDrawRect
 	mov r0, fp
-	bl ov03_func_021ED4C8
+	bl DWCi_FNTlRenewBg
 	add sp, sp, #0x6c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov03_data_021D8248
@@ -7975,13 +7975,13 @@ ov03_data_021D8258: @ 0x021D8258
 ov03_data_021D825C: @ 0x021D825C
 	.word 0x021F2238
 
-	arm_func_start ov03_func_021D8260
-ov03_func_021D8260: @ 0x021D8260
+	arm_func_start sceneOptInfo_initGraphics
+sceneOptInfo_initGraphics: @ 0x021D8260
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D82E0
 	ldr r1, ov03_data_021D82E4
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r1, ov03_data_021D82E8
 	ldr ip, ov03_data_021D82EC
 	ldrh r0, [r1]
@@ -8031,28 +8031,28 @@ ov03_data_021D82F4: @ 0x021D82F4
 ov03_data_021D82F8: @ 0x021D82F8
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D82FC
-ov03_func_021D82FC: @ 0x021D82FC
+	arm_func_start DWCi_SceneOptInfo
+DWCi_SceneOptInfo: @ 0x021D82FC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D8260
+	bl sceneOptInfo_initGraphics
 	mov r0, #0x11
-	bl ov03_func_021D24F8
+	bl DWCi_HLlLoad
 	mov r0, #0x3a
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021D1EC4
-	bl ov03_func_021D807C
+	bl DWCi_COMMENTlDispEx
+	bl sceneOptInfo_drawInfo
 	ldr r0, ov03_data_021D8334
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8334
 ov03_data_021D8334: @ 0x021D8334
-	.word ov03_func_021D8020
+	.word sceneOptInfo_procInit
 
-	arm_func_start ov03_func_021D8338
-ov03_func_021D8338: @ 0x021D8338
+	arm_func_start sceneOptMenu_dispPush
+sceneOptMenu_dispPush: @ 0x021D8338
 	ldr r1, ov03_data_021D835C
 	ldr r0, ov03_data_021D8360
 	ldrb r2, [r1]
@@ -8073,10 +8073,10 @@ ov03_data_021D8364: @ 0x021D8364
 	.word 0x021F2240
 	.global ov03_data_021D8368
 ov03_data_021D8368: @ 0x021D8368
-	.word ov03_func_021E586C
+	.word DWCi_SCREENlCopyPalette
 
-	arm_func_start ov03_func_021D836C
-ov03_func_021D836C: @ 0x021D836C
+	arm_func_start sceneOptMenu_moveFocus
+sceneOptMenu_moveFocus: @ 0x021D836C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #1
@@ -8099,7 +8099,7 @@ ov03_func_021D836C: @ 0x021D836C
 	strb r0, [r1]
 .L_021D83B8:
 	mov r0, #8
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D83F8
 	ldr ip, ov03_data_021D83FC
 	ldrb r0, [r0]
@@ -8111,7 +8111,7 @@ ov03_func_021D836C: @ 0x021D836C
 	ldrh r1, [r1, lr]
 	ldrh r2, [r2, lr]
 	ldrh r3, [r3, lr]
-	bl ov03_func_021D2288
+	bl DWCi_FOCUSlDisp4
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D83F8
@@ -8130,47 +8130,47 @@ ov03_data_021D8404: @ 0x021D8404
 ov03_data_021D8408: @ 0x021D8408
 	.word 0x021F2296
 
-	arm_func_start ov03_func_021D840C
-ov03_func_021D840C: @ 0x021D840C
+	arm_func_start sceneOptMenu_endScene2
+sceneOptMenu_endScene2: @ 0x021D840C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1CE0
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	ldr r0, ov03_data_021D852C
 	ldr r0, [r0]
-	bl ov03_func_021EEAA0
-	bl ov03_func_021D2248
-	bl ov03_func_021D1E80
+	bl DWCi_OBJlDelete
+	bl DWCi_FOCUSlDelete
+	bl DWCi_COMMENTlDelete
 	ldr r0, ov03_data_021D8530
 	ldr r0, [r0]
-	bl ov03_func_021EC460
+	bl DWCi_ARClRelease
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x14
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	ldr r0, ov03_data_021D8534
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D84B0
 	mov r0, #0
 	mov r1, r0
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D8538
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D84B0:
@@ -8187,25 +8187,25 @@ ov03_func_021D840C: @ 0x021D840C
 .L_021D84D8:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D8540
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D84F4:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D8544
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D8510:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D8548
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D852C
@@ -8219,26 +8219,26 @@ ov03_data_021D8534: @ 0x021D8534
 	.word 0x021F6090
 	.global ov03_data_021D8538
 ov03_data_021D8538: @ 0x021D8538
-	.word ov03_func_021D7644
+	.word DWCi_SceneMenu
 	.global ov03_data_021D853C
 ov03_data_021D853C: @ 0x021D853C
 	.word 0x021F608C
 	.global ov03_data_021D8540
 ov03_data_021D8540: @ 0x021D8540
-	.word ov03_func_021D82FC
+	.word DWCi_SceneOptInfo
 	.global ov03_data_021D8544
 ov03_data_021D8544: @ 0x021D8544
-	.word ov03_func_021D7B14
+	.word DWCi_SceneOptErase
 	.global ov03_data_021D8548
 ov03_data_021D8548: @ 0x021D8548
-	.word ov03_func_021D96E0
+	.word DWCi_SceneOptMovConfirm1
 
-	arm_func_start ov03_func_021D854C
-ov03_func_021D854C: @ 0x021D854C
+	arm_func_start sceneOptMenu_endScene1
+sceneOptMenu_endScene1: @ 0x021D854C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -8246,20 +8246,20 @@ ov03_func_021D854C: @ 0x021D854C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L_021D857C
-	bl ov03_func_021D1D54
+	bl DWCi_BTNlEnd
 .L_021D857C:
 	mov r1, #1
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D85B8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D85B4
@@ -8267,28 +8267,28 @@ ov03_data_021D85B4: @ 0x021D85B4
 	.word 0x021F6090
 	.global ov03_data_021D85B8
 ov03_data_021D85B8: @ 0x021D85B8
-	.word ov03_func_021D840C
+	.word sceneOptMenu_endScene2
 
-	arm_func_start ov03_func_021D85BC
-ov03_func_021D85BC: @ 0x021D85BC
+	arm_func_start sceneOptMenu_endScene
+sceneOptMenu_endScene: @ 0x021D85BC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D85E0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D85E0
 ov03_data_021D85E0: @ 0x021D85E0
-	.word ov03_func_021D854C
+	.word sceneOptMenu_endScene1
 
-	arm_func_start ov03_func_021D85E4
-ov03_func_021D85E4: @ 0x021D85E4
+	arm_func_start sceneOptMenu_button
+sceneOptMenu_button: @ 0x021D85E4
 	stmdb sp!, {lr}
 	sub sp, sp, #0x14
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq .L_021D8608
 	cmp r0, #1
@@ -8297,7 +8297,7 @@ ov03_func_021D85E4: @ 0x021D85E4
 	ldm sp!, {pc}
 .L_021D8608:
 	mov r0, #7
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	b .L_021D8674
 .L_021D8614:
 	add r0, sp, #0
@@ -8313,21 +8313,21 @@ ov03_func_021D85E4: @ 0x021D85E4
 	cmpeq r2, r0
 	bne .L_021D865C
 	mov r0, #9
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	mvn r0, #0
-	bl ov03_func_021D1D0C
+	bl DWCi_BTNlSetForce
 	add sp, sp, #0x14
 	ldm sp!, {pc}
 .L_021D865C:
 	mov r0, #6
-	bl ov03_func_021E72DC
-	bl ov03_func_021D8338
+	bl DWCi_SNDlPlay
+	bl sceneOptMenu_dispPush
 	ldr r0, ov03_data_021D8688
 	mov r1, #1
 	strb r1, [r0]
 .L_021D8674:
 	ldr r0, ov03_data_021D868C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #0x14
 	ldm sp!, {pc}
 	.global ov03_data_021D8684
@@ -8338,25 +8338,25 @@ ov03_data_021D8688: @ 0x021D8688
 	.word 0x021F6090
 	.global ov03_data_021D868C
 ov03_data_021D868C: @ 0x021D868C
-	.word ov03_func_021D85BC
+	.word sceneOptMenu_endScene
 
-	arm_func_start ov03_func_021D8690
-ov03_func_021D8690: @ 0x021D8690
+	arm_func_start sceneOptMenu_draw
+sceneOptMenu_draw: @ 0x021D8690
 	bx lr
 
-	arm_func_start ov03_func_021D8694
-ov03_func_021D8694: @ 0x021D8694
+	arm_func_start sceneOptMenu_input
+sceneOptMenu_input: @ 0x021D8694
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r4, ov03_data_021D878C
 	mov r5, #0
 .L_021D86A4:
 	mov r0, r4
-	bl ov03_func_021EE3E0
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .L_021D86F8
 	mov r0, #1
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	ldr r0, ov03_data_021D8790
 	ldr ip, ov03_data_021D8794
 	strb r5, [r0]
@@ -8369,7 +8369,7 @@ ov03_func_021D8694: @ 0x021D8694
 	ldrh r1, [r1, lr]
 	ldrh r2, [r2, lr]
 	ldrh r3, [r3, lr]
-	bl ov03_func_021D2288
+	bl DWCi_FOCUSlDisp4
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D86F8:
@@ -8378,39 +8378,39 @@ ov03_func_021D8694: @ 0x021D8694
 	add r4, r4, #8
 	blo .L_021D86A4
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D8728
 	mov r0, #1
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D8728:
 	mov r0, #2
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D8748
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D8748:
 	mov r0, #0x40
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .L_021D8768
 	mov r0, #1
-	bl ov03_func_021D836C
+	bl sceneOptMenu_moveFocus
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_021D8768:
 	mov r0, #0x80
-	bl ov03_func_021EE4DC
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	addeq sp, sp, #4
 	popeq {r4, r5, pc}
 	mov r0, #3
-	bl ov03_func_021D836C
+	bl sceneOptMenu_moveFocus
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021D878C
@@ -8432,88 +8432,88 @@ ov03_data_021D879C: @ 0x021D879C
 ov03_data_021D87A0: @ 0x021D87A0
 	.word 0x021F2296
 
-	arm_func_start ov03_func_021D87A4
-ov03_func_021D87A4: @ 0x021D87A4
+	arm_func_start sceneOptMenu_procScene
+sceneOptMenu_procScene: @ 0x021D87A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D8694
-	bl ov03_func_021D8690
-	bl ov03_func_021D85E4
+	bl sceneOptMenu_input
+	bl sceneOptMenu_draw
+	bl sceneOptMenu_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D87C0
-ov03_func_021D87C0: @ 0x021D87C0
+	arm_func_start sceneOptMenu_procInit2
+sceneOptMenu_procInit2: @ 0x021D87C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D87F0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D87F0
 ov03_data_021D87F0: @ 0x021D87F0
-	.word ov03_func_021D87A4
+	.word sceneOptMenu_procScene
 
-	arm_func_start ov03_func_021D87F4
-ov03_func_021D87F4: @ 0x021D87F4
+	arm_func_start sceneOptMenu_procInit1
+sceneOptMenu_procInit1: @ 0x021D87F4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D883C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D883C
 ov03_data_021D883C: @ 0x021D883C
-	.word ov03_func_021D87C0
+	.word sceneOptMenu_procInit2
 
-	arm_func_start ov03_func_021D8840
-ov03_func_021D8840: @ 0x021D8840
+	arm_func_start sceneOptMenu_procInit
+sceneOptMenu_procInit: @ 0x021D8840
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, #1
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x14
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x14
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D8898
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8898
 ov03_data_021D8898: @ 0x021D8898
-	.word ov03_func_021D87F4
+	.word sceneOptMenu_procInit1
 
-	arm_func_start ov03_func_021D889C
-ov03_func_021D889C: @ 0x021D889C
+	arm_func_start sceneOptMenu_initGraphics
+sceneOptMenu_initGraphics: @ 0x021D889C
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x48
 	ldr r4, ov03_data_021D8A0C
@@ -8540,22 +8540,22 @@ ov03_func_021D889C: @ 0x021D889C
 	ldr r0, ov03_data_021D8A14
 	ldr r1, ov03_data_021D8A18
 	strb r2, [r3]
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r0, ov03_data_021D8A1C
 	ldr r1, ov03_data_021D8A20
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	add r0, sp, #0x16
-	bl ov03_func_021D21E8
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl ov03_func_021EC49C
+	bl DWCi_ARClReadEx
 	ldr r1, ov03_data_021D8A24
 	str r0, [r1]
 	add r0, sp, #0
-	bl ov03_func_021D21E8
+	bl DWCi_Char
 	mov r1, #0
 	mov r2, #4
-	bl ov03_func_021EC49C
+	bl DWCi_ARClReadEx
 	mov r5, r0
 	add r0, sp, #0x30
 	bl DWCi_BM_GetWiFiInfo
@@ -8587,7 +8587,7 @@ ov03_func_021D889C: @ 0x021D889C
 	mov r2, #0x200
 	bl GX_LoadBGPltt
 	mov r0, r5
-	bl ov03_func_021EC460
+	bl DWCi_ARClRelease
 	ldr ip, ov03_data_021D8A28
 	ldr r3, ov03_data_021D8A2C
 	ldrh r0, [ip]
@@ -8644,24 +8644,24 @@ ov03_data_021D8A30: @ 0x021D8A30
 ov03_data_021D8A34: @ 0x021D8A34
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D8A38
-ov03_func_021D8A38: @ 0x021D8A38
+	arm_func_start DWCi_SceneOptMenu
+DWCi_SceneOptMenu: @ 0x021D8A38
 	push {r4, lr}
 	ldr r0, ov03_data_021D8B00
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021D889C
+	bl sceneOptMenu_initGraphics
 	mov r0, #0x10
-	bl ov03_func_021D24F8
+	bl DWCi_HLlLoad
 	mov r0, #3
-	bl ov03_func_021E7414
+	bl DWCi_STEPlChangeScr
 	mov r0, #0x39
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021D1EC4
+	bl DWCi_COMMENTlDispEx
 	mov r0, #0
 	mov r1, #0x5b
-	bl ov03_func_021ECF18
+	bl DWCi_CEINlSetExObj
 	ldr r3, ov03_data_021D8B04
 	ldr r1, ov03_data_021D8B08
 	str r0, [r3]
@@ -8692,9 +8692,9 @@ ov03_func_021D8A38: @ 0x021D8A38
 	ldrh r1, [r1, lr]
 	ldrh r2, [ip, lr]
 	ldrh r3, [r3, lr]
-	bl ov03_func_021D2288
+	bl DWCi_FOCUSlDisp4
 	ldr r0, ov03_data_021D8B28
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	pop {r4, pc}
 	.global ov03_data_021D8B00
 ov03_data_021D8B00: @ 0x021D8B00
@@ -8728,21 +8728,21 @@ ov03_data_021D8B24: @ 0x021D8B24
 	.word 0x021F2296
 	.global ov03_data_021D8B28
 ov03_data_021D8B28: @ 0x021D8B28
-	.word ov03_func_021D8840
+	.word sceneOptMenu_procInit
 
-	arm_func_start ov03_func_021D8B2C
-ov03_func_021D8B2C: @ 0x021D8B2C
+	arm_func_start sceneOptMovComm_cbMov
+sceneOptMovComm_cbMov: @ 0x021D8B2C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #2
 	bne .L_021D8B5C
-	bl ov03_func_021E6898
+	bl DWCi_SETTINGlEraseAll
 	ldr r0, ov03_data_021D8BB4
 	mov r1, #1
 	strb r1, [r0]
-	bl ov03_func_021E7278
+	bl DWCi_SNDlStop
 	mov r0, #0x10
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	b .L_021D8B98
 .L_021D8B5C:
 	cmp r0, #3
@@ -8750,23 +8750,23 @@ ov03_func_021D8B2C: @ 0x021D8B2C
 	ldr r0, ov03_data_021D8BB4
 	mov r1, #2
 	strb r1, [r0]
-	bl ov03_func_021E7278
+	bl DWCi_SNDlStop
 	mov r0, #0x12
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	b .L_021D8B98
 .L_021D8B80:
 	ldr r0, ov03_data_021D8BB4
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021E7278
+	bl DWCi_SNDlStop
 	mov r0, #0x12
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 .L_021D8B98:
 	mov r0, #0
-	bl ov03_func_021D69D8
-	bl ov03_func_021D6A48
+	bl DWCi_MOVlChangeCallback
+	bl DWCi_MOVlEnd
 	ldr r0, ov03_data_021D8BB8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8BB4
@@ -8774,49 +8774,49 @@ ov03_data_021D8BB4: @ 0x021D8BB4
 	.word 0x021F609C
 	.global ov03_data_021D8BB8
 ov03_data_021D8BB8: @ 0x021D8BB8
-	.word ov03_func_021D8C68
+	.word sceneOptMovComm_endScene
 
-	arm_func_start ov03_func_021D8BBC
-ov03_func_021D8BBC: @ 0x021D8BBC
+	arm_func_start sceneOptMovComm_endScene1
+sceneOptMovComm_endScene1: @ 0x021D8BBC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D69F0
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D26C0
-	bl ov03_func_021D1680
+	bl DWCi_ICONlEnd
+	bl DWCi_ANIMElEnd
 	mov r0, #0
-	bl ov03_func_021ED714
+	bl DWCi_FNTlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D8C58
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D8C30
 	ldr r0, ov03_data_021D8C5C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D8C30:
 	cmp r0, #2
 	bne .L_021D8C48
 	ldr r0, ov03_data_021D8C60
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D8C48:
 	ldr r0, ov03_data_021D8C64
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8C58
@@ -8824,97 +8824,97 @@ ov03_data_021D8C58: @ 0x021D8C58
 	.word 0x021F609C
 	.global ov03_data_021D8C5C
 ov03_data_021D8C5C: @ 0x021D8C5C
-	.word ov03_func_021D9D40
+	.word DWCi_SceneOptMovFailure
 	.global ov03_data_021D8C60
 ov03_data_021D8C60: @ 0x021D8C60
-	.word ov03_func_021D9944
+	.word DWCi_SceneOptMovDisconnect
 	.global ov03_data_021D8C64
 ov03_data_021D8C64: @ 0x021D8C64
-	.word ov03_func_021D9074
+	.word DWCi_SceneOptMovComplete
 
-	arm_func_start ov03_func_021D8C68
-ov03_func_021D8C68: @ 0x021D8C68
+	arm_func_start sceneOptMovComm_endScene
+sceneOptMovComm_endScene: @ 0x021D8C68
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D8C94
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8C94
 ov03_data_021D8C94: @ 0x021D8C94
-	.word ov03_func_021D8BBC
+	.word sceneOptMovComm_endScene1
 
-	arm_func_start ov03_func_021D8C98
-ov03_func_021D8C98: @ 0x021D8C98
+	arm_func_start sceneOptMovComm_draw
+sceneOptMovComm_draw: @ 0x021D8C98
 	bx lr
 
-	arm_func_start ov03_func_021D8C9C
-ov03_func_021D8C9C: @ 0x021D8C9C
+	arm_func_start sceneOptMovComm_input
+sceneOptMovComm_input: @ 0x021D8C9C
 	bx lr
 
-	arm_func_start ov03_func_021D8CA0
-ov03_func_021D8CA0: @ 0x021D8CA0
+	arm_func_start sceneOptMovComm_procScene
+sceneOptMovComm_procScene: @ 0x021D8CA0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D8C9C
-	bl ov03_func_021D8C98
+	bl sceneOptMovComm_input
+	bl sceneOptMovComm_draw
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D8CB8
-ov03_func_021D8CB8: @ 0x021D8CB8
+	arm_func_start sceneOptMovComm_procInit1
+sceneOptMovComm_procInit1: @ 0x021D8CB8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	ldr r0, ov03_data_021D8CEC
-	bl ov03_func_021D69D8
+	bl DWCi_MOVlChangeCallback
 	ldr r0, ov03_data_021D8CF0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8CEC
 ov03_data_021D8CEC: @ 0x021D8CEC
-	.word ov03_func_021D8B2C
+	.word sceneOptMovComm_cbMov
 	.global ov03_data_021D8CF0
 ov03_data_021D8CF0: @ 0x021D8CF0
-	.word ov03_func_021D8CA0
+	.word sceneOptMovComm_procScene
 
-	arm_func_start ov03_func_021D8CF4
-ov03_func_021D8CF4: @ 0x021D8CF4
+	arm_func_start sceneOptMovComm_procInit
+sceneOptMovComm_procInit: @ 0x021D8CF4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D8D2C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8D2C
 ov03_data_021D8D2C: @ 0x021D8D2C
-	.word ov03_func_021D8CB8
+	.word sceneOptMovComm_procInit1
 
-	arm_func_start ov03_func_021D8D30
-ov03_func_021D8D30: @ 0x021D8D30
+	arm_func_start sceneOptMovComm_initGraphics
+sceneOptMovComm_initGraphics: @ 0x021D8D30
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D8DB0
 	ldr r1, ov03_data_021D8DB4
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r1, ov03_data_021D8DB8
 	ldr ip, ov03_data_021D8DBC
 	ldrh r0, [r1]
@@ -8964,38 +8964,38 @@ ov03_data_021D8DC4: @ 0x021D8DC4
 ov03_data_021D8DC8: @ 0x021D8DC8
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D8DCC
-ov03_func_021D8DCC: @ 0x021D8DCC
+	arm_func_start DWCi_SceneOptMovComm
+DWCi_SceneOptMovComm: @ 0x021D8DCC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D8D30
+	bl sceneOptMovComm_initGraphics
 	mov r0, #0x1e
-	bl ov03_func_021D209C
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0
-	bl ov03_func_021D16C0
+	bl DWCi_ANIMElInitEx
 	mov r0, #1
-	bl ov03_func_021D270C
+	bl DWCi_ICONlInit
 	mov r0, #0xb
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D8E08
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8E08
 ov03_data_021D8E08: @ 0x021D8E08
-	.word ov03_func_021D8CF4
+	.word sceneOptMovComm_procInit
 
-	arm_func_start ov03_func_021D8E0C
-ov03_func_021D8E0C: @ 0x021D8E0C
+	arm_func_start sceneOptMovComplete_endScene2
+sceneOptMovComplete_endScene2: @ 0x021D8E0C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -9005,12 +9005,12 @@ ov03_func_021D8E0C: @ 0x021D8E0C
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D8E50
-ov03_func_021D8E50: @ 0x021D8E50
+	arm_func_start sceneOptMovComplete_endScene1
+sceneOptMovComplete_endScene1: @ 0x021D8E50
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -9018,140 +9018,140 @@ ov03_func_021D8E50: @ 0x021D8E50
 	mov r1, #1
 	mov r2, #0x3f
 	mov r3, #0x40
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x3f
 	mov r3, #0x40
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D8EA4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8EA4
 ov03_data_021D8EA4: @ 0x021D8EA4
-	.word ov03_func_021D8E0C
+	.word sceneOptMovComplete_endScene2
 
-	arm_func_start ov03_func_021D8EA8
-ov03_func_021D8EA8: @ 0x021D8EA8
+	arm_func_start sceneOptMovComplete_endScene
+sceneOptMovComplete_endScene: @ 0x021D8EA8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D8ECC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8ECC
 ov03_data_021D8ECC: @ 0x021D8ECC
-	.word ov03_func_021D8E50
+	.word sceneOptMovComplete_endScene1
 
-	arm_func_start ov03_func_021D8ED0
-ov03_func_021D8ED0: @ 0x021D8ED0
+	arm_func_start sceneOptMovComplete_button
+sceneOptMovComplete_button: @ 0x021D8ED0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #6
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D8F00
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8F00
 ov03_data_021D8F00: @ 0x021D8F00
-	.word ov03_func_021D8EA8
+	.word sceneOptMovComplete_endScene
 
-	arm_func_start ov03_func_021D8F04
-ov03_func_021D8F04: @ 0x021D8F04
+	arm_func_start sceneOptMovComplete_draw
+sceneOptMovComplete_draw: @ 0x021D8F04
 	bx lr
 
-	arm_func_start ov03_func_021D8F08
-ov03_func_021D8F08: @ 0x021D8F08
+	arm_func_start sceneOptMovComplete_input
+sceneOptMovComplete_input: @ 0x021D8F08
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D8F34
-ov03_func_021D8F34: @ 0x021D8F34
+	arm_func_start sceneOptMovComplete_procScene
+sceneOptMovComplete_procScene: @ 0x021D8F34
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D8F08
-	bl ov03_func_021D8F04
-	bl ov03_func_021D8ED0
+	bl sceneOptMovComplete_input
+	bl sceneOptMovComplete_draw
+	bl sceneOptMovComplete_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D8F50
-ov03_func_021D8F50: @ 0x021D8F50
+	arm_func_start sceneOptMovComplete_procInit2
+sceneOptMovComplete_procInit2: @ 0x021D8F50
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D8F80
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8F80
 ov03_data_021D8F80: @ 0x021D8F80
-	.word ov03_func_021D8F34
+	.word sceneOptMovComplete_procScene
 
-	arm_func_start ov03_func_021D8F84
-ov03_func_021D8F84: @ 0x021D8F84
+	arm_func_start sceneOptMovComplete_procInit1
+sceneOptMovComplete_procInit1: @ 0x021D8F84
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #5
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D8FB8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8FB8
 ov03_data_021D8FB8: @ 0x021D8FB8
-	.word ov03_func_021D8F50
+	.word sceneOptMovComplete_procInit2
 
-	arm_func_start ov03_func_021D8FBC
-ov03_func_021D8FBC: @ 0x021D8FBC
+	arm_func_start sceneOptMovComplete_procInit
+sceneOptMovComplete_procInit: @ 0x021D8FBC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D8FF4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D8FF4
 ov03_data_021D8FF4: @ 0x021D8FF4
-	.word ov03_func_021D8F84
+	.word sceneOptMovComplete_procInit1
 
-	arm_func_start ov03_func_021D8FF8
-ov03_func_021D8FF8: @ 0x021D8FF8
+	arm_func_start sceneOptMovComplete_initGraphics
+sceneOptMovComplete_initGraphics: @ 0x021D8FF8
 	ldr r1, ov03_data_021D9060
 	ldr ip, ov03_data_021D9064
 	ldrh r0, [r1]
@@ -9194,67 +9194,67 @@ ov03_data_021D906C: @ 0x021D906C
 ov03_data_021D9070: @ 0x021D9070
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D9074
-ov03_func_021D9074: @ 0x021D9074
+	arm_func_start DWCi_SceneOptMovComplete
+DWCi_SceneOptMovComplete: @ 0x021D9074
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D8FF8
+	bl sceneOptMovComplete_initGraphics
 	mov r0, #0x1f
-	bl ov03_func_021D209C
+	bl DWCi_CMNlMsgDraw
 	ldr r0, ov03_data_021D9098
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9098
 ov03_data_021D9098: @ 0x021D9098
-	.word ov03_func_021D8FBC
+	.word sceneOptMovComplete_procInit
 
 	arm_func_start ov03_func_021D909C
 ov03_func_021D909C: @ 0x021D909C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1CE0
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED714
+	bl DWCi_FNTlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D90F8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D90F8
 ov03_data_021D90F8: @ 0x021D90F8
-	.word ov03_func_021DA634
+	.word DWCi_SceneOptMovWait
 
 	arm_func_start ov03_func_021D90FC
 ov03_func_021D90FC: @ 0x021D90FC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1D54
+	bl DWCi_BTNlEnd
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D9140
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9140
@@ -9265,11 +9265,11 @@ ov03_data_021D9140: @ 0x021D9140
 ov03_func_021D9144: @ 0x021D9144
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D9168
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9168
@@ -9280,14 +9280,14 @@ ov03_data_021D9168: @ 0x021D9168
 ov03_func_021D916C: @ 0x021D916C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #6
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D919C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D919C
@@ -9303,12 +9303,12 @@ ov03_func_021D91A4: @ 0x021D91A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	ldm sp!, {pc}
 
@@ -9326,14 +9326,14 @@ ov03_func_021D91D0: @ 0x021D91D0
 ov03_func_021D91EC: @ 0x021D91EC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D921C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D921C
@@ -9345,19 +9345,19 @@ ov03_func_021D9220: @ 0x021D9220
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #4
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D9268
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9268
@@ -9372,12 +9372,12 @@ ov03_func_021D926C: @ 0x021D926C
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D92A4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D92A4
@@ -9428,27 +9428,27 @@ ov03_data_021D931C: @ 0x021D931C
 ov03_data_021D9320: @ 0x021D9320
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D9324
-ov03_func_021D9324: @ 0x021D9324
+	arm_func_start DWCi_SceneOptMovConfirm
+DWCi_SceneOptMovConfirm: @ 0x021D9324
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl ov03_func_021D92A8
 	mov r0, #0x1a
-	bl ov03_func_021D209C
+	bl DWCi_CMNlMsgDraw
 	ldr r0, ov03_data_021D9348
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9348
 ov03_data_021D9348: @ 0x021D9348
 	.word ov03_func_021D926C
 
-	arm_func_start ov03_func_021D934C
-ov03_func_021D934C: @ 0x021D934C
+	arm_func_start sceneOptMovConfirm1_endScene2
+sceneOptMovConfirm1_endScene2: @ 0x021D934C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -9457,46 +9457,46 @@ ov03_func_021D934C: @ 0x021D934C
 	cmp r0, #0
 	bne .L_021D938C
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 .L_021D938C:
-	bl ov03_func_021D1CE0
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED714
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov03_data_021D9418
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D93C4
-	bl ov03_func_021D1E80
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 .L_021D93C4:
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	ldr r0, ov03_data_021D9418
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D93FC
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D941C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D93FC:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D9420
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9418
@@ -9504,21 +9504,21 @@ ov03_data_021D9418: @ 0x021D9418
 	.word 0x021F60A0
 	.global ov03_data_021D941C
 ov03_data_021D941C: @ 0x021D941C
-	.word ov03_func_021D8A38
+	.word DWCi_SceneOptMenu
 	.global ov03_data_021D9420
 ov03_data_021D9420: @ 0x021D9420
-	.word ov03_func_021D9324
+	.word DWCi_SceneOptMovConfirm
 
-	arm_func_start ov03_func_021D9424
-ov03_func_021D9424: @ 0x021D9424
+	arm_func_start sceneOptMovConfirm1_endScene1
+sceneOptMovConfirm1_endScene1: @ 0x021D9424
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1D54
+	bl DWCi_BTNlEnd
 	ldr r0, ov03_data_021D948C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -9527,15 +9527,15 @@ ov03_func_021D9424: @ 0x021D9424
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 .L_021D9468:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D9490
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D948C
@@ -9543,28 +9543,28 @@ ov03_data_021D948C: @ 0x021D948C
 	.word 0x021F60A0
 	.global ov03_data_021D9490
 ov03_data_021D9490: @ 0x021D9490
-	.word ov03_func_021D934C
+	.word sceneOptMovConfirm1_endScene2
 
-	arm_func_start ov03_func_021D9494
-ov03_func_021D9494: @ 0x021D9494
+	arm_func_start sceneOptMovConfirm1_endScene
+sceneOptMovConfirm1_endScene: @ 0x021D9494
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D94B8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D94B8
 ov03_data_021D94B8: @ 0x021D94B8
-	.word ov03_func_021D9424
+	.word sceneOptMovConfirm1_endScene1
 
-	arm_func_start ov03_func_021D94BC
-ov03_func_021D94BC: @ 0x021D94BC
+	arm_func_start sceneOptMovConfirm1_button
+sceneOptMovConfirm1_button: @ 0x021D94BC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq .L_021D94E0
 	cmp r0, #1
@@ -9573,17 +9573,17 @@ ov03_func_021D94BC: @ 0x021D94BC
 	ldm sp!, {pc}
 .L_021D94E0:
 	mov r0, #7
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	b .L_021D9500
 .L_021D94EC:
 	mov r0, #6
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	ldr r0, ov03_data_021D9510
 	mov r1, #1
 	strb r1, [r0]
 .L_021D9500:
 	ldr r0, ov03_data_021D9514
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9510
@@ -9591,115 +9591,115 @@ ov03_data_021D9510: @ 0x021D9510
 	.word 0x021F60A0
 	.global ov03_data_021D9514
 ov03_data_021D9514: @ 0x021D9514
-	.word ov03_func_021D9494
+	.word sceneOptMovConfirm1_endScene
 
-	arm_func_start ov03_func_021D9518
-ov03_func_021D9518: @ 0x021D9518
+	arm_func_start sceneOptMovConfirm1_draw
+sceneOptMovConfirm1_draw: @ 0x021D9518
 	bx lr
 
-	arm_func_start ov03_func_021D951C
-ov03_func_021D951C: @ 0x021D951C
+	arm_func_start sceneOptMovConfirm1_input
+sceneOptMovConfirm1_input: @ 0x021D951C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D953C
 	mov r0, #1
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 .L_021D953C:
 	mov r0, #2
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D9560
-ov03_func_021D9560: @ 0x021D9560
+	arm_func_start sceneOptMovConfirm1_procScene
+sceneOptMovConfirm1_procScene: @ 0x021D9560
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D951C
-	bl ov03_func_021D9518
-	bl ov03_func_021D94BC
+	bl sceneOptMovConfirm1_input
+	bl sceneOptMovConfirm1_draw
+	bl sceneOptMovConfirm1_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D957C
-ov03_func_021D957C: @ 0x021D957C
+	arm_func_start sceneOptMovConfirm1_procInit2
+sceneOptMovConfirm1_procInit2: @ 0x021D957C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D95AC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D95AC
 ov03_data_021D95AC: @ 0x021D95AC
-	.word ov03_func_021D9560
+	.word sceneOptMovConfirm1_procScene
 
-	arm_func_start ov03_func_021D95B0
-ov03_func_021D95B0: @ 0x021D95B0
+	arm_func_start sceneOptMovConfirm1_procInit1
+sceneOptMovConfirm1_procInit1: @ 0x021D95B0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #3
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D95E4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D95E4
 ov03_data_021D95E4: @ 0x021D95E4
-	.word ov03_func_021D957C
+	.word sceneOptMovConfirm1_procInit2
 
-	arm_func_start ov03_func_021D95E8
-ov03_func_021D95E8: @ 0x021D95E8
+	arm_func_start sceneOptMovConfirm1_procInit
+sceneOptMovConfirm1_procInit: @ 0x021D95E8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, #1
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D9640
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9640
 ov03_data_021D9640: @ 0x021D9640
-	.word ov03_func_021D95B0
+	.word sceneOptMovConfirm1_procInit1
 
-	arm_func_start ov03_func_021D9644
-ov03_func_021D9644: @ 0x021D9644
+	arm_func_start sceneOptMovConfirm1_initGraphics
+sceneOptMovConfirm1_initGraphics: @ 0x021D9644
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D96C4
 	ldr r1, ov03_data_021D96C8
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r1, ov03_data_021D96CC
 	ldr ip, ov03_data_021D96D0
 	ldrh r0, [r1]
@@ -9749,24 +9749,24 @@ ov03_data_021D96D8: @ 0x021D96D8
 ov03_data_021D96DC: @ 0x021D96DC
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D96E0
-ov03_func_021D96E0: @ 0x021D96E0
+	arm_func_start DWCi_SceneOptMovConfirm1
+DWCi_SceneOptMovConfirm1: @ 0x021D96E0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D9728
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021D9644
+	bl sceneOptMovConfirm1_initGraphics
 	mov r0, #0x13
-	bl ov03_func_021D24F8
+	bl DWCi_HLlLoad
 	mov r0, #0x3c
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021D1EC4
+	bl DWCi_COMMENTlDispEx
 	mov r0, #0x1b
-	bl ov03_func_021D209C
+	bl DWCi_CMNlMsgDraw
 	ldr r0, ov03_data_021D972C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9728
@@ -9774,10 +9774,10 @@ ov03_data_021D9728: @ 0x021D9728
 	.word 0x021F60A0
 	.global ov03_data_021D972C
 ov03_data_021D972C: @ 0x021D972C
-	.word ov03_func_021D95E8
+	.word sceneOptMovConfirm1_procInit
 
-	arm_func_start ov03_func_021D9730
-ov03_func_021D9730: @ 0x021D9730
+	arm_func_start sceneOptMovDisconnect_wait
+sceneOptMovDisconnect_wait: @ 0x021D9730
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D9768
@@ -9789,7 +9789,7 @@ ov03_func_021D9730: @ 0x021D9730
 	addlo sp, sp, #4
 	ldmlo sp!, {pc}
 	ldr r0, ov03_data_021D976C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9768
@@ -9797,125 +9797,125 @@ ov03_data_021D9768: @ 0x021D9768
 	.word 0x021F60A4
 	.global ov03_data_021D976C
 ov03_data_021D976C: @ 0x021D976C
-	.word ov03_func_021D97E4
+	.word sceneOptMovDisconnect_endScene
 
-	arm_func_start ov03_func_021D9770
-ov03_func_021D9770: @ 0x021D9770
+	arm_func_start sceneOptMovDisconnect_endScene1
+sceneOptMovDisconnect_endScene1: @ 0x021D9770
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED714
-	bl ov03_func_021D1E80
+	bl DWCi_FNTlDeleteBgLcd
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D97E0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D97E0
 ov03_data_021D97E0: @ 0x021D97E0
-	.word ov03_func_021D8A38
+	.word DWCi_SceneOptMenu
 
-	arm_func_start ov03_func_021D97E4
-ov03_func_021D97E4: @ 0x021D97E4
+	arm_func_start sceneOptMovDisconnect_endScene
+sceneOptMovDisconnect_endScene: @ 0x021D97E4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, #1
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D9824
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9824
 ov03_data_021D9824: @ 0x021D9824
-	.word ov03_func_021D9770
+	.word sceneOptMovDisconnect_endScene1
 
-	arm_func_start ov03_func_021D9828
-ov03_func_021D9828: @ 0x021D9828
+	arm_func_start sceneOptMovDisconnect_draw
+sceneOptMovDisconnect_draw: @ 0x021D9828
 	bx lr
 
-	arm_func_start ov03_func_021D982C
-ov03_func_021D982C: @ 0x021D982C
+	arm_func_start sceneOptMovDisconnect_procScene
+sceneOptMovDisconnect_procScene: @ 0x021D982C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D9730
-	bl ov03_func_021D9828
+	bl sceneOptMovDisconnect_wait
+	bl sceneOptMovDisconnect_draw
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D9844
-ov03_func_021D9844: @ 0x021D9844
+	arm_func_start sceneOptMovDisconnect_procInit1
+sceneOptMovDisconnect_procInit1: @ 0x021D9844
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D69F0
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	ldr r0, ov03_data_021D9880
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9880
 ov03_data_021D9880: @ 0x021D9880
-	.word ov03_func_021D982C
+	.word sceneOptMovDisconnect_procScene
 
-	arm_func_start ov03_func_021D9884
-ov03_func_021D9884: @ 0x021D9884
+	arm_func_start sceneOptMovDisconnect_procInit
+sceneOptMovDisconnect_procInit: @ 0x021D9884
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D98BC
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D98BC
 ov03_data_021D98BC: @ 0x021D98BC
-	.word ov03_func_021D9844
+	.word sceneOptMovDisconnect_procInit1
 
-	arm_func_start ov03_func_021D98C0
-ov03_func_021D98C0: @ 0x021D98C0
+	arm_func_start sceneOptMovDisconnect_initGraphics
+sceneOptMovDisconnect_initGraphics: @ 0x021D98C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D992C
 	ldr r1, ov03_data_021D9930
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr ip, ov03_data_021D9934
 	ldr r3, ov03_data_021D9938
 	ldrh r0, [ip]
@@ -9957,18 +9957,18 @@ ov03_data_021D993C: @ 0x021D993C
 ov03_data_021D9940: @ 0x021D9940
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D9944
-ov03_func_021D9944: @ 0x021D9944
+	arm_func_start DWCi_SceneOptMovDisconnect
+DWCi_SceneOptMovDisconnect: @ 0x021D9944
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D9974
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021D98C0
+	bl sceneOptMovDisconnect_initGraphics
 	mov r0, #0x21
-	bl ov03_func_021D209C
+	bl DWCi_CMNlMsgDraw
 	ldr r0, ov03_data_021D9978
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9974
@@ -9976,57 +9976,57 @@ ov03_data_021D9974: @ 0x021D9974
 	.word 0x021F60A4
 	.global ov03_data_021D9978
 ov03_data_021D9978: @ 0x021D9978
-	.word ov03_func_021D9884
+	.word sceneOptMovDisconnect_procInit
 
-	arm_func_start ov03_func_021D997C
-ov03_func_021D997C: @ 0x021D997C
+	arm_func_start sceneOptMovFailure_endScene2
+sceneOptMovFailure_endScene2: @ 0x021D997C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1CE0
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED714
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov03_data_021D9A38
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D99E4
-	bl ov03_func_021D1E80
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 .L_021D99E4:
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	ldr r0, ov03_data_021D9A38
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D9A1C
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D9A3C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D9A1C:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D9A40
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9A38
@@ -10034,21 +10034,21 @@ ov03_data_021D9A38: @ 0x021D9A38
 	.word 0x021F60AC
 	.global ov03_data_021D9A3C
 ov03_data_021D9A3C: @ 0x021D9A3C
-	.word ov03_func_021D8A38
+	.word DWCi_SceneOptMenu
 	.global ov03_data_021D9A40
 ov03_data_021D9A40: @ 0x021D9A40
-	.word ov03_func_021DA634
+	.word DWCi_SceneOptMovWait
 
-	arm_func_start ov03_func_021D9A44
-ov03_func_021D9A44: @ 0x021D9A44
+	arm_func_start sceneOptMovFailure_endScene1
+sceneOptMovFailure_endScene1: @ 0x021D9A44
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
-	bl ov03_func_021D1D54
+	bl DWCi_BTNlEnd
 	ldr r0, ov03_data_021D9AAC
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -10057,15 +10057,15 @@ ov03_func_021D9A44: @ 0x021D9A44
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 .L_021D9A88:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D9AB0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9AAC
@@ -10073,28 +10073,28 @@ ov03_data_021D9AAC: @ 0x021D9AAC
 	.word 0x021F60AC
 	.global ov03_data_021D9AB0
 ov03_data_021D9AB0: @ 0x021D9AB0
-	.word ov03_func_021D997C
+	.word sceneOptMovFailure_endScene2
 
-	arm_func_start ov03_func_021D9AB4
-ov03_func_021D9AB4: @ 0x021D9AB4
+	arm_func_start sceneOptMovFailure_endScene
+sceneOptMovFailure_endScene: @ 0x021D9AB4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1CB0
+	bl DWCi_BTNlDisable
 	mov r0, #8
-	bl ov03_func_021ED1C4
+	bl DWCi_EFFlWait
 	ldr r0, ov03_data_021D9AD8
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9AD8
 ov03_data_021D9AD8: @ 0x021D9AD8
-	.word ov03_func_021D9A44
+	.word sceneOptMovFailure_endScene1
 
-	arm_func_start ov03_func_021D9ADC
-ov03_func_021D9ADC: @ 0x021D9ADC
+	arm_func_start sceneOptMovFailure_button
+sceneOptMovFailure_button: @ 0x021D9ADC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq .L_021D9B14
 	cmp r0, #1
@@ -10104,17 +10104,17 @@ ov03_func_021D9ADC: @ 0x021D9ADC
 	mov r2, #1
 	mov r0, #6
 	strb r2, [r1]
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	b .L_021D9B28
 .L_021D9B14:
 	ldr r1, ov03_data_021D9B38
 	mov r2, #0
 	mov r0, #7
 	strb r2, [r1]
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 .L_021D9B28:
 	ldr r0, ov03_data_021D9B3C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9B38
@@ -10122,101 +10122,101 @@ ov03_data_021D9B38: @ 0x021D9B38
 	.word 0x021F60AC
 	.global ov03_data_021D9B3C
 ov03_data_021D9B3C: @ 0x021D9B3C
-	.word ov03_func_021D9AB4
+	.word sceneOptMovFailure_endScene
 
-	arm_func_start ov03_func_021D9B40
-ov03_func_021D9B40: @ 0x021D9B40
+	arm_func_start sceneOptMovFailure_draw
+sceneOptMovFailure_draw: @ 0x021D9B40
 	bx lr
 
-	arm_func_start ov03_func_021D9B44
-ov03_func_021D9B44: @ 0x021D9B44
+	arm_func_start sceneOptMovFailure_input
+sceneOptMovFailure_input: @ 0x021D9B44
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .L_021D9B64
 	mov r0, #1
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 .L_021D9B64:
 	mov r0, #2
-	bl ov03_func_021EE500
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021D1D20
+	bl DWCi_BTNlSet
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D9B88
-ov03_func_021D9B88: @ 0x021D9B88
+	arm_func_start sceneOptMovFailure_procScene
+sceneOptMovFailure_procScene: @ 0x021D9B88
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D9B44
-	bl ov03_func_021D9B40
-	bl ov03_func_021D9ADC
+	bl sceneOptMovFailure_input
+	bl sceneOptMovFailure_draw
+	bl sceneOptMovFailure_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D9BA4
-ov03_func_021D9BA4: @ 0x021D9BA4
+	arm_func_start sceneOptMovFailure_procInit2
+sceneOptMovFailure_procInit2: @ 0x021D9BA4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D1D40
+	bl DWCi_BTNlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D69F0
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl ov03_func_021D1CC8
+	bl DWCi_BTNlEnable
 	ldr r0, ov03_data_021D9BE4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9BE4
 ov03_data_021D9BE4: @ 0x021D9BE4
-	.word ov03_func_021D9B88
+	.word sceneOptMovFailure_procScene
 
-	arm_func_start ov03_func_021D9BE8
-ov03_func_021D9BE8: @ 0x021D9BE8
+	arm_func_start sceneOptMovFailure_procInit1
+sceneOptMovFailure_procInit1: @ 0x021D9BE8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #3
-	bl ov03_func_021D2118
+	bl DWCi_CMNlButton
 	ldr r0, ov03_data_021D9C30
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9C30
 ov03_data_021D9C30: @ 0x021D9C30
-	.word ov03_func_021D9BA4
+	.word sceneOptMovFailure_procInit2
 
-	arm_func_start ov03_func_021D9C34
-ov03_func_021D9C34: @ 0x021D9C34
+	arm_func_start sceneOptMovFailure_procInit
+sceneOptMovFailure_procInit: @ 0x021D9C34
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021D9C9C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -10225,13 +10225,13 @@ ov03_func_021D9C34: @ 0x021D9C34
 	mov r2, r1
 	mov r0, #2
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 .L_021D9C8C:
 	ldr r0, ov03_data_021D9CA0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9C9C
@@ -10239,15 +10239,15 @@ ov03_data_021D9C9C: @ 0x021D9C9C
 	.word 0x021F60A8
 	.global ov03_data_021D9CA0
 ov03_data_021D9CA0: @ 0x021D9CA0
-	.word ov03_func_021D9BE8
+	.word sceneOptMovFailure_procInit1
 
-	arm_func_start ov03_func_021D9CA4
-ov03_func_021D9CA4: @ 0x021D9CA4
+	arm_func_start sceneOptMovFailure_initGraphics
+sceneOptMovFailure_initGraphics: @ 0x021D9CA4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D9D24
 	ldr r1, ov03_data_021D9D28
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r1, ov03_data_021D9D2C
 	ldr ip, ov03_data_021D9D30
 	ldrh r0, [r1]
@@ -10297,21 +10297,21 @@ ov03_data_021D9D38: @ 0x021D9D38
 ov03_data_021D9D3C: @ 0x021D9D3C
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021D9D40
-ov03_func_021D9D40: @ 0x021D9D40
+	arm_func_start DWCi_SceneOptMovFailure
+DWCi_SceneOptMovFailure: @ 0x021D9D40
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D9CA4
+	bl sceneOptMovFailure_initGraphics
 	mov r0, #0x20
-	bl ov03_func_021D209C
+	bl DWCi_CMNlMsgDraw
 	mov r0, #0x3c
 	mvn r1, #0
 	mov r2, #0
-	bl ov03_func_021D1EC4
+	bl DWCi_COMMENTlDispEx
 	ldr r1, ov03_data_021D9D7C
 	strb r0, [r1]
 	ldr r0, ov03_data_021D9D80
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9D7C
@@ -10319,10 +10319,10 @@ ov03_data_021D9D7C: @ 0x021D9D7C
 	.word 0x021F60A8
 	.global ov03_data_021D9D80
 ov03_data_021D9D80: @ 0x021D9D80
-	.word ov03_func_021D9C34
+	.word sceneOptMovFailure_procInit
 
-	arm_func_start ov03_func_021D9D84
-ov03_func_021D9D84: @ 0x021D9D84
+	arm_func_start sceneOptMovUser_cbMov
+sceneOptMovUser_cbMov: @ 0x021D9D84
 	ldr r0, ov03_data_021D9D94
 	mov r1, #1
 	strb r1, [r0]
@@ -10331,8 +10331,8 @@ ov03_func_021D9D84: @ 0x021D9D84
 ov03_data_021D9D94: @ 0x021D9D94
 	.word 0x021F60B0
 
-	arm_func_start ov03_func_021D9D98
-ov03_func_021D9D98: @ 0x021D9D98
+	arm_func_start sceneOptMovUser_endScene2
+sceneOptMovUser_endScene2: @ 0x021D9D98
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021D9E6C
@@ -10344,34 +10344,34 @@ ov03_func_021D9D98: @ 0x021D9D98
 	cmp r0, #0
 	bne .L_021D9DD0
 .L_021D9DC0:
-	bl ov03_func_021D69F0
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 .L_021D9DD0:
 	mov r0, #0
-	bl ov03_func_021ED714
+	bl DWCi_FNTlDeleteBgLcd
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	ldr r0, ov03_data_021D9E70
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L_021D9E04
-	bl ov03_func_021D1E80
+	bl DWCi_COMMENTlDelete
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 .L_021D9E04:
 	mov r0, #0
 	mov r1, #1
-	bl ov03_func_021D601C
+	bl DWCi_SetParam_
 	ldr r0, ov03_data_021D9E6C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L_021D9E30
 	ldr r0, ov03_data_021D9E74
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D9E30:
@@ -10381,14 +10381,14 @@ ov03_func_021D9D98: @ 0x021D9D98
 	bne .L_021D9E5C
 	mov r0, #1
 	mov r1, r0
-	bl ov03_func_021EDFC4
+	bl DWCi_GXlInvisible
 	ldr r0, ov03_data_021D9E78
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021D9E5C:
 	ldr r0, ov03_data_021D9E7C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9E6C
@@ -10399,25 +10399,25 @@ ov03_data_021D9E70: @ 0x021D9E70
 	.word 0x021F60B4
 	.global ov03_data_021D9E74
 ov03_data_021D9E74: @ 0x021D9E74
-	.word ov03_func_021D9D40
+	.word DWCi_SceneOptMovFailure
 	.global ov03_data_021D9E78
 ov03_data_021D9E78: @ 0x021D9E78
-	.word ov03_func_021D8A38
+	.word DWCi_SceneOptMenu
 	.global ov03_data_021D9E7C
 ov03_data_021D9E7C: @ 0x021D9E7C
-	.word ov03_func_021D8DCC
+	.word DWCi_SceneOptMovComm
 
-	arm_func_start ov03_func_021D9E80
-ov03_func_021D9E80: @ 0x021D9E80
+	arm_func_start sceneOptMovUser_endScene1
+sceneOptMovUser_endScene1: @ 0x021D9E80
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -10429,13 +10429,13 @@ ov03_func_021D9E80: @ 0x021D9E80
 	ldrb r0, [r0]
 	cmp r0, #1
 	bne .L_021D9ED8
-	bl ov03_func_021D69CC
+	bl DWCi_MOVlAdmitChild
 	b .L_021D9EDC
 .L_021D9ED8:
-	bl ov03_func_021D6A48
+	bl DWCi_MOVlEnd
 .L_021D9EDC:
 	ldr r0, ov03_data_021D9EF4
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9EEC
@@ -10446,13 +10446,13 @@ ov03_data_021D9EF0: @ 0x021D9EF0
 	.word 0x021F60B4
 	.global ov03_data_021D9EF4
 ov03_data_021D9EF4: @ 0x021D9EF4
-	.word ov03_func_021D9D98
+	.word sceneOptMovUser_endScene2
 
-	arm_func_start ov03_func_021D9EF8
-ov03_func_021D9EF8: @ 0x021D9EF8
+	arm_func_start sceneOptMovUser_endScene
+sceneOptMovUser_endScene: @ 0x021D9EF8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E8F10
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
@@ -10464,15 +10464,15 @@ ov03_func_021D9EF8: @ 0x021D9EF8
 	mov r2, r1
 	mov r0, #3
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 .L_021D9F34:
 	mov r0, #3
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	ldr r0, ov03_data_021D9F5C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9F58
@@ -10480,23 +10480,23 @@ ov03_data_021D9F58: @ 0x021D9F58
 	.word 0x021F60B4
 	.global ov03_data_021D9F5C
 ov03_data_021D9F5C: @ 0x021D9F5C
-	.word ov03_func_021D9E80
+	.word sceneOptMovUser_endScene1
 
-	arm_func_start ov03_func_021D9F60
-ov03_func_021D9F60: @ 0x021D9F60
+	arm_func_start sceneOptMovUser_draw
+sceneOptMovUser_draw: @ 0x021D9F60
 	bx lr
 
-	arm_func_start ov03_func_021D9F64
-ov03_func_021D9F64: @ 0x021D9F64
+	arm_func_start sceneOptMovUser_input
+sceneOptMovUser_input: @ 0x021D9F64
 	bx lr
 
-	arm_func_start ov03_func_021D9F68
-ov03_func_021D9F68: @ 0x021D9F68
+	arm_func_start sceneOptMovUser_procScene
+sceneOptMovUser_procScene: @ 0x021D9F68
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D9F64
-	bl ov03_func_021D9F60
-	bl ov03_func_021E8F2C
+	bl sceneOptMovUser_input
+	bl sceneOptMovUser_draw
+	bl DWCi_WINlGet
 	cmp r0, #0
 	beq .L_021D9F94
 	cmp r0, #1
@@ -10508,20 +10508,20 @@ ov03_func_021D9F68: @ 0x021D9F68
 	mov r2, #0
 	mov r0, #7
 	strb r2, [r1]
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 	b .L_021D9FC0
 .L_021D9FAC:
 	ldr r1, ov03_data_021D9FDC
 	mov r2, #1
 	mov r0, #0xe
 	strb r2, [r1]
-	bl ov03_func_021E72DC
+	bl DWCi_SNDlPlay
 .L_021D9FC0:
 	mov r0, #0
-	bl ov03_func_021D69D8
-	bl ov03_func_021E8F40
+	bl DWCi_MOVlChangeCallback
+	bl DWCi_WINlEnd
 	ldr r0, ov03_data_021D9FE0
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021D9FDC
@@ -10529,69 +10529,69 @@ ov03_data_021D9FDC: @ 0x021D9FDC
 	.word 0x021F60B4
 	.global ov03_data_021D9FE0
 ov03_data_021D9FE0: @ 0x021D9FE0
-	.word ov03_func_021D9EF8
+	.word sceneOptMovUser_endScene
 
-	arm_func_start ov03_func_021D9FE4
-ov03_func_021D9FE4: @ 0x021D9FE4
+	arm_func_start sceneOptMovUser_procInit2
+sceneOptMovUser_procInit2: @ 0x021D9FE4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E8F2C
+	bl DWCi_WINlGet
 	mvn r1, #1
 	cmp r0, r1
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	ldr r0, ov03_data_021DA010
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021DA010
 ov03_data_021DA010: @ 0x021DA010
-	.word ov03_func_021D9F68
+	.word sceneOptMovUser_procScene
 
-	arm_func_start ov03_func_021DA014
-ov03_func_021DA014: @ 0x021DA014
+	arm_func_start sceneOptMovUser_procInit1
+sceneOptMovUser_procInit1: @ 0x021DA014
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl ov03_func_021ED440
+	bl DWCi_EFFlCheck
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	ldr r0, ov03_data_021DA040
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021DA040
 ov03_data_021DA040: @ 0x021DA040
-	.word ov03_func_021D9FE4
+	.word sceneOptMovUser_procInit2
 
-	arm_func_start ov03_func_021DA044
-ov03_func_021DA044: @ 0x021DA044
+	arm_func_start sceneOptMovUser_procInit
+sceneOptMovUser_procInit: @ 0x021DA044
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	mov r1, #0
 	mov r2, #0x15
 	mov r3, #8
-	bl ov03_func_021ED360
+	bl DWCi_EFFlFade
 	mov r0, #0
 	mov r1, #0x15
-	bl ov03_func_021EE020
+	bl DWCi_GXlVisible
 	ldr r0, ov03_data_021DA07C
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021DA07C
 ov03_data_021DA07C: @ 0x021DA07C
-	.word ov03_func_021DA014
+	.word sceneOptMovUser_procInit1
 
-	arm_func_start ov03_func_021DA080
-ov03_func_021DA080: @ 0x021DA080
+	arm_func_start sceneOptMovUser_initGraphics
+sceneOptMovUser_initGraphics: @ 0x021DA080
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021DA100
 	ldr r1, ov03_data_021DA104
-	bl ov03_func_021D21A0
+	bl DWCi_CMNlLoadResource
 	ldr r1, ov03_data_021DA108
 	ldr ip, ov03_data_021DA10C
 	ldrh r0, [r1]
@@ -10641,22 +10641,22 @@ ov03_data_021DA114: @ 0x021DA114
 ov03_data_021DA118: @ 0x021DA118
 	.word 0x0400000C
 
-	arm_func_start ov03_func_021DA11C
-ov03_func_021DA11C: @ 0x021DA11C
+	arm_func_start DWCi_SceneOptMovUser
+DWCi_SceneOptMovUser: @ 0x021DA11C
 	push {r4, r5, lr}
 	sub sp, sp, #0x2c
-	bl ov03_func_021D69B0
+	bl DWCi_MOVlGetChild
 	mov r5, r0
 	mov r0, #0
 	mov r1, r0
-	bl ov03_func_021ED8A8
+	bl DWCi_FNTlFormBgEx
 	ldr r2, ov03_data_021DA1F0
 	mov r3, #0
 	ldr r1, ov03_data_021DA1F4
 	mov r4, r0
 	strb r3, [r2]
 	strb r3, [r1]
-	bl ov03_func_021DA080
+	bl sceneOptMovUser_initGraphics
 	mov r0, #0
 	add r1, sp, #0x10
 	mov r2, #0x16
@@ -10681,19 +10681,19 @@ ov03_func_021DA11C: @ 0x021DA11C
 	ldrh r3, [r0, #4]
 	mov r0, r4
 	sub r3, r3, r1
-	bl ov03_func_021ED5A8
+	bl DWCi_FNTlDrawRect
 	mov r0, r4
-	bl ov03_func_021ED4C8
+	bl DWCi_FNTlRenewBg
 	ldr r0, ov03_data_021DA1FC
-	bl ov03_func_021D69D8
+	bl DWCi_MOVlChangeCallback
 	mov r2, #0
 	mov r0, #0x1d
 	mov r1, #4
 	mvn r3, #0
 	str r2, [sp]
-	bl ov03_func_021E8F8C
+	bl DWCi_WINlInitEx
 	ldr r0, ov03_data_021DA200
-	bl ov03_func_021D6030
+	bl DWCi_ChangeScene
 	add sp, sp, #0x2c
 	pop {r4, r5, pc}
 	.global ov03_data_021DA1F0
@@ -10707,7 +10707,7 @@ ov03_data_021DA1F8: @ 0x021DA1F8
 	.word 0x021F22A8
 	.global ov03_data_021DA1FC
 ov03_data_021DA1FC: @ 0x021DA1FC
-	.word ov03_func_021D9D84
+	.word sceneOptMovUser_cbMov
 	.global ov03_data_021DA200
 ov03_data_021DA200: @ 0x021DA200
-	.word ov03_func_021DA044
+	.word sceneOptMovUser_procInit
