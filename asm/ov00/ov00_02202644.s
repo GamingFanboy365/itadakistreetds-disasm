@@ -9144,11 +9144,11 @@ ov00_func_02209CC8: @ 0x02209CC8
 	mov r6, r1
 	cmp r2, #0
 	beq .L_02209D3C
-	bl ov00_func_0220CFAC
+	bl AiPad_HasQueuedKeys
 	cmp r0, #0
 	beq .L_02209D14
 	mov r0, r7
-	bl ov00_func_0220CFC4
+	bl AiPad_PopKeys
 	strh r0, [r7, #0x86]
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02209D14:
@@ -9188,11 +9188,11 @@ ov00_func_02209CC8: @ 0x02209CC8
 	str r0, [r7, #8]
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02209D98:
-	bl ov00_func_0220CFAC
+	bl AiPad_HasQueuedKeys
 	cmp r0, #0
 	beq .L_02209DB4
 	mov r0, r7
-	bl ov00_func_0220CFC4
+	bl AiPad_PopKeys
 	strh r0, [r7, #0x86]
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02209DB4:
@@ -9281,97 +9281,97 @@ ov00_func_02209DD4: @ 0x02209DD4
 .L_02209E88:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A7E4
+	bl AiPadStart03
 	pop {r4, r5, r6, pc}
 .L_02209E98:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A748
+	bl AiPadStart04
 	pop {r4, r5, r6, pc}
 .L_02209EA8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A9A0
+	bl AiPadStart05
 	pop {r4, r5, r6, pc}
 .L_02209EB8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A9B0
+	bl AiPadStart06
 	pop {r4, r5, r6, pc}
 .L_02209EC8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220AD28
+	bl AiPadStart07
 	pop {r4, r5, r6, pc}
 .L_02209ED8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220AEB8
+	bl AiPadStart08
 	pop {r4, r5, r6, pc}
 .L_02209EE8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220B62C
+	bl AiPadStart09
 	pop {r4, r5, r6, pc}
 .L_02209EF8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220B720
+	bl AiPadStart0A
 	pop {r4, r5, r6, pc}
 .L_02209F08:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220B990
+	bl AiPadStart0B
 	pop {r4, r5, r6, pc}
 .L_02209F18:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220BB80
+	bl AiPadStart0C
 	pop {r4, r5, r6, pc}
 .L_02209F28:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220BCAC
+	bl AiPadStart0D
 	pop {r4, r5, r6, pc}
 .L_02209F38:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220BF7C
+	bl AiPadStart0E
 	pop {r4, r5, r6, pc}
 .L_02209F48:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220C0D0
+	bl AiPadStart0F
 	pop {r4, r5, r6, pc}
 .L_02209F58:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220C28C
+	bl AiPadStart10
 	pop {r4, r5, r6, pc}
 .L_02209F68:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220C70C
+	bl AiPadStart11
 	pop {r4, r5, r6, pc}
 .L_02209F78:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CADC
+	bl AiPadStart12
 	pop {r4, r5, r6, pc}
 .L_02209F88:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CB60
+	bl AiPadStart13
 	pop {r4, r5, r6, pc}
 .L_02209F98:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CE8C
+	bl AiPadStart14
 	pop {r4, r5, r6, pc}
 .L_02209FA8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CEEC
+	bl AiPadStart15
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov00_func_02209FB8
@@ -9385,7 +9385,7 @@ ov00_func_02209FB8: @ 0x02209FB8
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r5
-	bl ov00_func_022179D0
+	bl PlayerCtl_IsCurrentPlayer
 	cmp r0, #0
 	beq .L_02209FF4
 	bl ov00_func_0221DD18
@@ -9397,7 +9397,7 @@ ov00_func_02209FB8: @ 0x02209FB8
 	cmp r1, r0
 	beq .L_0220A024
 	mov r0, r6
-	bl ov00_func_0220D260
+	bl AiPad_ClearQueue
 	ldr r1, [r6, #0xc]
 	ldr r0, [sp, #0x10]
 	str r1, [r6, #0x10]
@@ -9471,97 +9471,97 @@ ov00_func_02209FB8: @ 0x02209FB8
 .L_0220A0B8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A80C
+	bl AiPadUpdate03_Move
 	pop {r4, r5, r6, pc}
 .L_0220A0C8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A750
+	bl AiPadUpdate04_Dice
 	pop {r4, r5, r6, pc}
 .L_0220A0D8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A9C0
+	bl AiPadUpdate05_06
 	pop {r4, r5, r6, pc}
 .L_0220A0E8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220A9C0
+	bl AiPadUpdate05_06
 	pop {r4, r5, r6, pc}
 .L_0220A0F8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220AD80
+	bl AiPadUpdate07
 	pop {r4, r5, r6, pc}
 .L_0220A108:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220AEC0
+	bl AiPadUpdate08
 	pop {r4, r5, r6, pc}
 .L_0220A118:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220B634
+	bl AiPadUpdate09
 	pop {r4, r5, r6, pc}
 .L_0220A128:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220B728
+	bl AiPadUpdate0A
 	pop {r4, r5, r6, pc}
 .L_0220A138:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220B998
+	bl AiPadUpdate0B
 	pop {r4, r5, r6, pc}
 .L_0220A148:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220BBE8
+	bl AiPadUpdate0C
 	pop {r4, r5, r6, pc}
 .L_0220A158:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220BCB4
+	bl AiPadUpdate0D
 	pop {r4, r5, r6, pc}
 .L_0220A168:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220BF84
+	bl AiPadUpdate0E
 	pop {r4, r5, r6, pc}
 .L_0220A178:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220C0D8
+	bl AiPadUpdate0F
 	pop {r4, r5, r6, pc}
 .L_0220A188:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220C29C
+	bl AiPadUpdate10_ChanceCard
 	pop {r4, r5, r6, pc}
 .L_0220A198:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220C754
+	bl AiPadUpdate11
 	pop {r4, r5, r6, pc}
 .L_0220A1A8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CAF0
+	bl AiPadUpdate12
 	pop {r4, r5, r6, pc}
 .L_0220A1B8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CB68
+	bl AiPadUpdate13_DestSquare
 	pop {r4, r5, r6, pc}
 .L_0220A1C8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CE9C
+	bl AiPadUpdate14
 	pop {r4, r5, r6, pc}
 .L_0220A1D8:
 	mov r0, r6
 	mov r1, r5
-	bl ov00_func_0220CEF4
+	bl AiPadUpdate15
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov00_func_0220A1E8
@@ -9622,64 +9622,64 @@ ov00_func_0220A1E8: @ 0x0220A1E8
 	bl ov00_func_0220A5DC
 	pop {r3, pc}
 .L_0220A260:
-	bl ov00_func_0220A6A4
+	bl AiPadEnd02
 	pop {r3, pc}
 .L_0220A268:
-	bl ov00_func_0220A8F8
+	bl AiPadEnd03
 	pop {r3, pc}
 .L_0220A270:
-	bl ov00_func_0220A7D4
+	bl AiPadEnd04
 	pop {r3, pc}
 .L_0220A278:
-	bl ov00_func_0220AB14
+	bl AiPadEnd05_06
 	pop {r3, pc}
 .L_0220A280:
-	bl ov00_func_0220AB14
+	bl AiPadEnd05_06
 	pop {r3, pc}
 .L_0220A288:
-	bl ov00_func_0220AE38
+	bl AiPadEnd07
 	pop {r3, pc}
 .L_0220A290:
-	bl ov00_func_0220B584
+	bl AiPadEnd08
 	pop {r3, pc}
 .L_0220A298:
-	bl ov00_func_0220B6A8
+	bl AiPadEnd09
 	pop {r3, pc}
 .L_0220A2A0:
-	bl ov00_func_0220B904
+	bl AiPadEnd0A
 	pop {r3, pc}
 .L_0220A2A8:
-	bl ov00_func_0220BAE0
+	bl AiPadEnd0B
 	pop {r3, pc}
 .L_0220A2B0:
-	bl ov00_func_0220BC48
+	bl AiPadEnd0C
 	pop {r3, pc}
 .L_0220A2B8:
-	bl ov00_func_0220BDFC
+	bl AiPadEnd0D
 	pop {r3, pc}
 .L_0220A2C0:
-	bl ov00_func_0220C004
+	bl AiPadEnd0E
 	pop {r3, pc}
 .L_0220A2C8:
-	bl ov00_func_0220C190
+	bl AiPadEnd0F
 	pop {r3, pc}
 .L_0220A2D0:
-	bl ov00_func_0220C604
+	bl AiPadEnd10
 	pop {r3, pc}
 .L_0220A2D8:
-	bl ov00_func_0220CACC
+	bl AiPadEnd11
 	pop {r3, pc}
 .L_0220A2E0:
-	bl ov00_func_0220CB38
+	bl AiPadEnd12
 	pop {r3, pc}
 .L_0220A2E8:
-	bl ov00_func_0220CC28
+	bl AiPadEnd13
 	pop {r3, pc}
 .L_0220A2F0:
-	bl ov00_func_0220CEC4
+	bl AiPadEnd14
 	pop {r3, pc}
 .L_0220A2F8:
-	bl ov00_func_0220CF54
+	bl AiPadEnd15
 	pop {r3, pc}
 
 	arm_func_start ov00_func_0220A300
@@ -9715,7 +9715,7 @@ ov00_func_0220A300: @ 0x0220A300
 	ldr r1, ov00_data_0220A3C8
 	mov r0, r4
 	ldr r1, [r1, #0x3c]
-	bl ov00_func_0221F73C
+	bl Ai_StartChanceCardThread
 	b .L_0220A3BC
 .L_0220A380:
 	ldr r4, [sp, #0x10]
@@ -9731,7 +9731,7 @@ ov00_func_0220A300: @ 0x0220A300
 	mov r1, #0
 	mov r0, r5
 	strh r1, [r5, #0xe0]
-	bl ov00_func_0220D260
+	bl AiPad_ClearQueue
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 .L_0220A3BC:
@@ -9757,7 +9757,7 @@ ov00_func_0220A3D0: @ 0x0220A3D0
 	ldr r1, [r1, #0x6c]
 	str r1, [r4, #0xe4]
 	str r2, [r4, #0xec]
-	bl ov00_func_0220D260
+	bl AiPad_ClearQueue
 	ldr r1, [r4, #0xe4]
 	ldr r0, ov00_data_0220A408
 	bl func_0204F660
@@ -9832,83 +9832,83 @@ ov00_func_0220A40C: @ 0x0220A40C
 	mov r3, r0
 	b .L_0220A584
 .L_0220A498:
-	bl ov00_func_0220A6AC
+	bl AiPadTakeOver02
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4A4:
-	bl ov00_func_0220A900
+	bl AiPadTakeOver03
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4B0:
-	bl ov00_func_0220A7DC
+	bl AiPadTakeOver04
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4BC:
-	bl ov00_func_0220AB1C
+	bl AiPadTakeOver05_06
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4C8:
-	bl ov00_func_0220AB1C
+	bl AiPadTakeOver05_06
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4D4:
-	bl ov00_func_0220AE40
+	bl AiPadTakeOver07
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4E0:
-	bl ov00_func_0220B58C
+	bl AiPadTakeOver08
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4EC:
-	bl ov00_func_0220B6B0
+	bl AiPadTakeOver09
 	mov r3, r0
 	b .L_0220A584
 .L_0220A4F8:
-	bl ov00_func_0220B90C
+	bl AiPadTakeOver0A
 	mov r3, r0
 	b .L_0220A584
 .L_0220A504:
-	bl ov00_func_0220BAE8
+	bl AiPadTakeOver0B
 	mov r3, r0
 	b .L_0220A584
 .L_0220A510:
-	bl ov00_func_0220BC50
+	bl AiPadTakeOver0C
 	mov r3, r0
 	b .L_0220A584
 .L_0220A51C:
-	bl ov00_func_0220BE04
+	bl AiPadTakeOver0D
 	mov r3, r0
 	b .L_0220A584
 .L_0220A528:
-	bl ov00_func_0220C00C
+	bl AiPadTakeOver0E
 	mov r3, r0
 	b .L_0220A584
 .L_0220A534:
-	bl ov00_func_0220C1B0
+	bl AiPadTakeOver0F
 	mov r3, r0
 	b .L_0220A584
 .L_0220A540:
-	bl ov00_func_0220C60C
+	bl AiPadTakeOver10_ChanceCard
 	mov r3, r0
 	b .L_0220A584
 .L_0220A54C:
-	bl ov00_func_0220CAD4
+	bl AiPadTakeOver11
 	mov r3, r0
 	b .L_0220A584
 .L_0220A558:
-	bl ov00_func_0220CB40
+	bl AiPadTakeOver12
 	mov r3, r0
 	b .L_0220A584
 .L_0220A564:
-	bl ov00_func_0220CC30
+	bl AiPadTakeOver13_DestSquare
 	mov r3, r0
 	b .L_0220A584
 .L_0220A570:
-	bl ov00_func_0220CECC
+	bl AiPadTakeOver14
 	mov r3, r0
 	b .L_0220A584
 .L_0220A57C:
-	bl ov00_func_0220CF5C
+	bl AiPadTakeOver15
 	mov r3, r0
 .L_0220A584:
 	mov r0, r3
@@ -9917,7 +9917,7 @@ ov00_func_0220A40C: @ 0x0220A40C
 	arm_func_start ov00_func_0220A58C
 ov00_func_0220A58C: @ 0x0220A58C
 	push {r3, lr}
-	bl ov00_func_0220D260
+	bl AiPad_ClearQueue
 	mov r0, #0
 	pop {r3, pc}
 
@@ -9948,7 +9948,7 @@ ov00_func_0220A5BC: @ 0x0220A5BC
 	cmp r1, #5
 	bne .L_0220A5D4
 	mov r1, #0xc
-	bl ov00_func_0220D2FC
+	bl AiPad_QueueA
 .L_0220A5D4:
 	mov r0, #0
 	pop {r3, pc}
@@ -9956,7 +9956,7 @@ ov00_func_0220A5BC: @ 0x0220A5BC
 	arm_func_start ov00_func_0220A5DC
 ov00_func_0220A5DC: @ 0x0220A5DC
 	push {r3, lr}
-	bl ov00_func_0220D260
+	bl AiPad_ClearQueue
 	mov r0, #0
 	pop {r3, pc}
 
@@ -9970,12 +9970,12 @@ ov00_func_0220A5F4: @ 0x0220A5F4
 	push {r4, lr}
 	mov r4, r1
 	mov r0, r4
-	bl ov00_func_022179D0
+	bl PlayerCtl_IsCurrentPlayer
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov00_func_0222172C
+	bl Ai_ChooseMenuItem
 	mov r0, #0
 	pop {r4, pc}
 
@@ -10005,16 +10005,16 @@ ov00_func_0220A620: @ 0x0220A620
 	str r0, [r4, #0x90]
 	b .L_0220A69C
 .L_0220A678:
-	bl ov00_func_0222182C
+	bl Ai_MoveMenuCursor
 	cmp r0, #0
 	beq .L_0220A69C
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_0220D2FC
+	bl AiPad_QueueA
 	b .L_0220A69C
 .L_0220A694:
 	mov r1, #1
-	bl ov00_func_0220D330
+	bl AiPad_QueueB
 .L_0220A69C:
 	mov r0, #0
 	pop {r4, pc}

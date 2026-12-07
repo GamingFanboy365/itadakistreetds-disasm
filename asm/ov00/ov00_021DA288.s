@@ -4865,7 +4865,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	tst r1, #1
 	beq .L_021DDAE0
 	ldr r0, [r0, #0x2c4]
-	bl ov00_func_0222172C
+	bl Ai_ChooseMenuItem
 	mov r0, #0
 	add r1, sp, #0x1c
 	sub r2, r0, #1
@@ -7802,7 +7802,7 @@ ov00_func_021DFD34: @ 0x021DFD34
 	ldr r1, ov00_data_021DFD90
 	mov r4, r0
 	ldr r0, [r1]
-	bl ov00_func_02216B78
+	bl AiShared_UpdateSquares
 	ldr r0, ov00_data_021DFD90
 	ldr r0, [r0]
 	bl ov00_func_02216964

@@ -3371,7 +3371,7 @@ ov00_func_021F4FD0: @ 0x021F4FD0
 	ldr r1, [r6, #0x20]
 	ldr r0, [r0]
 	ldr r4, [r1, #0x2c4]
-	bl ov00_func_02216AFC
+	bl AiShared_UpdateShares
 	mov r0, #0xc
 	mov r1, #0
 	str r0, [r4, #0x404]
@@ -3416,7 +3416,7 @@ ov00_func_021F4FD0: @ 0x021F4FD0
 .L_021F51E4:
 	mov r0, r4
 	mov r1, #1
-	bl ov00_func_0221BCF4
+	bl Ai_GetCmdSlot
 .L_021F51F0:
 	mov r0, r6
 	mov r1, r5
@@ -8138,7 +8138,7 @@ ov00_func_021F8D58: @ 0x021F8D58
 	ldrb r1, [r0, #0xc]
 	mov r0, r4
 	asr r2, r2, #0xc
-	bl ov00_func_0221DAF4
+	bl Ai_Set5xBuyMessageFlag
 .L_021F8DA8:
 	ldr r0, [r5, #0x40]
 	cmp r0, #0
@@ -9021,7 +9021,7 @@ Invest_Begin: @ 0x021F960C
 	ldr r0, [r6, #0x20]
 	mov r1, #4
 	ldr r0, [r0, #0x2c4]
-	bl ov00_func_0221DB78
+	bl Ai_DecideSquareAction
 	ldr r1, [r6, #0x20]
 	ldr r0, [r1, #0x184]
 	cmp r0, #0
@@ -9075,7 +9075,7 @@ Invest_Begin: @ 0x021F960C
 	ldr r0, [r6, #0x20]
 	mov r1, #5
 	ldr r0, [r0, #0x2c4]
-	bl ov00_func_0221DB78
+	bl Ai_DecideSquareAction
 	mov r0, r6
 	mov r1, #5
 	bl Invest_AskInvest

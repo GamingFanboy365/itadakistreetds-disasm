@@ -5102,36 +5102,36 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x0000000A
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_0221B9D8
-	.word ov00_func_0221BA20
-	.word ov00_func_0221BA70
+	.word PlayerCtl_Destruct
+	.word PlayerCtl_Delete
+	.word PlayerCtl_Init
 	.word ov00_func_0221BB38
 	.word ov00_func_0221BB40
 	.word ov00_func_0221BB48
-	.word ov00_func_0221BB60
-	.word ov00_func_0221BBE4
-	.word ov00_func_0221BC18
-	.word ov00_func_0221BCE8
-	.word ov00_func_0221C23C
-	.word ov00_func_0221C274
-	.word ov00_func_0221C324
-	.word ov00_func_0221C654
+	.word Ai_RunRouteSearch
+	.word Ai_RunDiceRouteSearch
+	.word Ai_StartDiceRouteSearch
+	.word Ai_PollRouteSearchThunk
+	.word PlayerCtl_StartTurn
+	.word PlayerCtl_TurnStartReset
+	.word PlayerCtl_TurnStartPlan
+	.word PlayerCtl_EndTurn
 	.word ov00_func_0221B97C
 	.word AITalk_GetBranchMessageCount
-	.word ov00_func_0220D474
+	.word AITalk_MarkSlotUsed
 	.word ov00_func_022120CC
 	.word ov00_func_02212170
 	.word ov00_func_02212180
 	.word ov00_func_02212080
-	.word ov00_func_022120A8
-	.word ov00_func_0220D598
+	.word PlayerCtl_Random
+	.word AITalk_GetPickedSlot
 	.word ov00_func_0220D588
-	.word ov00_func_0220D5A0
-	.word ov00_func_0220D7E0
+	.word AITalk_PickUnusedSlot
+	.word AITalk_PickSlotWithReset
 	.word ov00_func_0220D8EC
 	.word ov00_func_0220DC00
-	.word ov00_func_0220DF14
-	.word ov00_func_0220DF20
+	.word AITalk_SetPlayerFlag
+	.word AITalk_SetAllPlayerFlags
 	.word AITalk_GetMessageBranch
 	.word ov00_func_0220DFC0
 	.word ov00_func_0220D590
@@ -5149,28 +5149,28 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_02211D00
 	.word ov00_func_02211E64
 	.word ov00_func_02212064
-	.word ov00_func_022120C0
-	.word ov00_func_0220D844
-	.word ov00_func_0221C698
+	.word AITalk_ClearPickedSlot
+	.word AITalk_ClearBranchUsed
+	.word Ai_OrdnanceCheck
 	.word ov00_func_0221C888
-	.word ov00_func_0221C890
+	.word Ai_PlanStockBuy
 	.word ov00_func_0221C934
 	.word ov00_func_0221D100
-	.word ov00_func_0221D188
-	.word ov00_func_0221D348
-	.word ov00_func_0221D35C
-	.word ov00_func_0221D370
-	.word ov00_func_0221D45C
+	.word Ai_DecideInvest
+	.word Ai_DecideUnownedSquareThunk
+	.word Ai_DecideOwnedSquareThunk
+	.word Ai_RespondBuyBlank
+	.word Ai_BasicRespondTradeThunk
 	.word ov00_func_0221D468
-	.word ov00_func_0221D474
-	.word ov00_func_0221D644
-	.word ov00_func_0221D7A0
-	.word ov00_func_0221D480
+	.word Ai_RespondDestSquareThunk
+	.word Ai_StartDestSquareThread
+	.word Ai_IsDestSquareThreadDone
+	.word Ai_RespondEstate
 	.word ov00_func_0221D578
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_02217858
-	.word ov00_func_02217890
+	.word PlayerCtlBase_Destruct
+	.word PlayerCtlBase_Delete
 	.word ov00_func_0221B930
 	.word ov00_func_0221B934
 	.word ov00_func_0221B93C
@@ -5232,7 +5232,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_0221DDE0
 	.word ov00_func_0220CD74
 	.word ov00_func_0220CD60
-	.word ov00_func_0220CD68
+	.word Ai_BasicRespondEstateThunk
 	.word ov00_func_0221DCDC
 	.word 0x83836083
 	.word 0x58839383

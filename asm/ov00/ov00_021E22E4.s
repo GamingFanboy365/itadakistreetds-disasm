@@ -2085,7 +2085,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldrsh r3, [r1, #0x8c]
 	ldr r2, [r7, #0x1c]
 	mov r1, #1
-	bl ov00_func_022179F8
+	bl Ai_RecordMaxPayment
 	ldr r2, [r7, #0x18]
 	ldr r0, [r7, #0x10]
 	ldr r1, [r7, #0x1c]
@@ -2140,7 +2140,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, [r1, #0x2c4]
 	ldr r2, [r7, #0x1c]
 	mov r1, #1
-	bl ov00_func_022179F8
+	bl Ai_RecordMaxPayment
 	mov r0, #6
 	bl ov00_func_021E0054
 	ldr r0, [r7, #0x10]
@@ -2186,16 +2186,16 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, [r2, #0x2c4]
 	beq .L_021E3E4C
 	mov r1, #1
-	bl ov00_func_0221DB78
+	bl Ai_DecideSquareAction
 	b .L_021E3E64
 .L_021E3E4C:
 	mov r1, #3
-	bl ov00_func_0221DB78
+	bl Ai_DecideSquareAction
 	b .L_021E3E64
 .L_021E3E58:
 	ldr r0, [r2, #0x2c4]
 	mov r1, #2
-	bl ov00_func_0221DB78
+	bl Ai_DecideSquareAction
 .L_021E3E64:
 	ldr r3, [r7, #0x10]
 	mov r2, #0
@@ -2326,7 +2326,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	cmp r1, #0
 	beq .L_021E41A4
 	add r1, r0, #0x3bc
-	bl ov00_func_02221ADC
+	bl Ai_WantsStockBuy
 	b .L_021E41A4
 .L_021E4048:
 	ldr r1, [r7, #0x10]
@@ -2790,7 +2790,7 @@ ov00_func_021E4224: @ 0x021E4224
 .L_021E4518:
 	ldr r0, [r1, #0x2c4]
 	mov r1, #6
-	bl ov00_func_0221DB78
+	bl Ai_DecideSquareAction
 	mov r2, #0x19
 	b .L_021E45A8
 .L_021E452C:
@@ -4032,7 +4032,7 @@ ov00_func_021E52DC: @ 0x021E52DC
 	ldr r0, [r1, #0x2c4]
 	mov r1, #1
 	mov r2, #0
-	bl ov00_func_022179F8
+	bl Ai_RecordMaxPayment
 .L_021E54EC:
 	add r0, r6, #0x100
 	ldr r1, [r7, #0x14]
@@ -4375,7 +4375,7 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	beq .L_021E5A10
 	ldr r0, [r1, #0x2c4]
 	add r1, r0, #0x3bc
-	bl ov00_func_02221ADC
+	bl Ai_WantsStockBuy
 	b .L_021E5A10
 .L_021E5918:
 	ldr r1, [sb, #0x14]
@@ -4397,7 +4397,7 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	ldrsh r3, [r1, #0x8c]
 	ldr r2, [sb, #0x44]
 	mov r1, #1
-	bl ov00_func_022179F8
+	bl Ai_RecordMaxPayment
 	ldr r2, [sb, #0x40]
 	ldr r0, [sb, #0x14]
 	ldr r1, [sb, #0x44]

@@ -3911,7 +3911,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	ldr r0, [r5, #0x28]
 	ldr r1, [r5, #0x3c]
 	ldr r0, [r0, #0x2c4]
-	bl ov00_func_0221F73C
+	bl Ai_StartChanceCardThread
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L_021CD268:
@@ -4231,7 +4231,7 @@ ov00_func_021CD5B0: @ 0x021CD5B0
 .L_021CD620:
 	ldr r0, [r0, #0x28]
 	ldr r0, [r0, #0x2c4]
-	bl ov00_func_0221F834
+	bl Ai_PollChanceCardThread
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, pc}
@@ -4383,7 +4383,7 @@ Chance_PromptPickCard: @ 0x021CD710
 	ldr r0, [r5, #0x28]
 	ldr r1, [r5, #0x3c]
 	ldr r0, [r0, #0x2c4]
-	bl ov00_func_0221F73C
+	bl Ai_StartChanceCardThread
 	b .L_021CD8D8
 .L_021CD7F4:
 	ldr r1, [r5, #0x3c]

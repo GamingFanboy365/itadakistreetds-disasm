@@ -3628,3 +3628,211 @@ ov02 021E3C54 SceneDownload_LoadSubGfx        # sub DISPCNT (0x04001000) OBJ lay
 ov02 021E3C88 Download_OnCommError            # comm vtable +0x64 (SceneDownload_Init): Comm_DisconnectErrorScreen(a, 0, 0, b)
 ov02 021E3CC8 DownloadWork_Destruct           # registered for 0x021E87C0 by SceneDownload_StaticInit: MsgPanel_Destruct(+0x1C)
 ov02 021E5028 SceneDownload_StaticInit        # ov02 sinit[2]: MsgPanel_Construct(0x021E87DC), dtor DownloadWork_Destruct for 0x021E87C0
+
+# ===== ov00: per-player controller (PlayerCtl) and computer-player logic (Ai_*, AiPad_*, AiRoute_*) =====
+# --- ov00 computer-player controller ("PlayerCtl", 0xE00 bytes at player +0x2C4). Player_Init and func_0204F3DC
+#     allocate one for every player; derived vtable 0x02227B28, base vtable 0x02227C34. Its input is applied only to
+#     computer-controlled players: player +0x184 is set to 1 when Menu_AskComputerTakeover's G109 question is
+#     confirmed (func_02038334(player, 1), then G110) and cleared again for players with +0x180 == 0;
+#     PlayerCtl_RunPad copies the generated keys to the player pad only when +0x184, the AiPad update dispatcher
+#     ov00_func_02209FB8 returns at once when it is 0, and Ai_DecideSquareAction / vt+0xD4 return 0 when it is 0.
+#     The code loads /ai/VPParam.bin and its debug prints are tagged "AI:", "VPBS:[...]".
+#     +0x60 player, +0x64 VPParam record (rows of 0x6A), +0x3B4 current row, +0x720 row index, +0x3BC/+0x404/+0x44C/
+#     +0x494/+0x4DC 0x48-byte planned commands (+0 kind, 0xC = none), +0x524 AiPad, +0xD00 talk state.
+#     Shared data at 0x0222E120: +4 a 0x1894-byte table (12 districts x 0xA8 at +4, squares x 0x38 at +0x7E4), +8 RNG.
+ov00 0221B990 PlayerCtl_Construct            # (obj, player): PlayerCtlBase_Construct, vtable 0x02227B28, vt+8; callers Player_Init, func_0204F3DC after Mem_AllocRounded(0xE00)
+ov00 0221B9D8 PlayerCtl_Destruct             # vtable 0x02227B28 [0]: frees [0x0222E120+4], PlayerCtlBase_DestructBase
+ov00 0221BA20 PlayerCtl_Delete               # vtable 0x02227B28 [1]: as PlayerCtl_Destruct + Mem_FreeThunk(this); Player_Free calls [1]
+ov00 0221BA70 PlayerCtl_Init                 # vtable [2] (this, player): +0x60 = player, +0x1C = s8 0x022232B4[chara id], 0x1894-byte shared table once, PlayerCtl_LoadVPParam, +0x3B4 = row 0
+ov00 0221B8B4 PlayerCtl_LoadVPParam          # (this, chara id): File_LoadRangeTo "/ai/VPParam.bin": 12-byte header (+8 record size), record (id >= 0x19 -> 0x16, owner id >= 4 -> 0x17) to +0x64
+ov00 0221B920 PlayerCtl_GetVPParamRow        # (this, i) -> this +0x64 + i*0x6A
+ov00 0221B73C PlayerCtl_GetCharaId           # player +8 (chara id, Chara at player +4)
+ov00 0221B8A4 PlayerCtl_CalcNextPrizeMoney   # tail call Player_CalcNextPrizeMoney(player)
+ov00 02217974 PlayerCtl_RunPad               # every frame per player via func_02037EC4: ov00_func_02209CC8 on the AiPad (+0x524); player +0x1D0 = pad keys (+0x5AA) only when player +0x184
+ov00 022179D0 PlayerCtl_IsCurrentPlayer      # 1 when board state (0x02228CD8) +0x38 player +0x160 == own player +0x160
+ov00 022120A8 PlayerCtl_Random               # vtable +0x54: Ai_Random(n) as u16
+ov00 022175D4 PlayerCtlBase_Construct        # vtable 0x02227C34; cmd slots +0x3BC/+0x404/+0x44C/+0x494/+0x4DC kind 0xC; ov00_func_02209BFC/02209CA8 on +0x524; AITalk_ClearState(+0xD00)
+ov00 02217858 PlayerCtlBase_Destruct         # vtable 0x02227C34 [0]: loops AiRoute_FreeSearch until 1, ov00_func_02209C54(+0x524)
+ov00 02217890 PlayerCtlBase_Delete           # vtable 0x02227C34 [1]: as PlayerCtlBase_Destruct + Mem_FreeThunk(this)
+ov00 022178D0 PlayerCtlBase_DestructBase     # same body as PlayerCtlBase_Destruct; called by PlayerCtl_Destruct/PlayerCtl_Delete
+ov00 02217594 Ai_Random                      # (n): LCG at 0x0222E120+8 (state*[+0xC] + [+0x10]); returns (state>>16)*n>>16, or state>>16 when n is 0
+# --- shared table at [0x0222E120+4] (0x1894 bytes, allocated by PlayerCtl_Init)
+ov00 02216768 AiShared_Init                  # AiShared_ClearDistrict on the 12 0xA8-byte entries at +4, +0x188C = 0
+ov00 022157AC AiShared_ClearDistrict         # zeroes +0x28/+0x2C, the 4-player arrays at +0x30..+0x7C, +0x80..+0xA4
+ov00 02216AFC AiShared_UpdateShares          # entry d +0x30 + p*4 = player p shares (+0x1A0[d]) for every district (AiShared_SetShares)
+ov00 02215ADC AiShared_SetShares             # (entry, p, n): +0x30 + p*4 = n
+ov00 02216B78 AiShared_UpdateSquares         # per square, +0x7E4 + i*0x38: index, type, +4, +6, Square_GetOwnerIndex, value (+0x14) of type 0xB/0xC
+ov00 022167A4 AiShared_Update                # ov00_func_02215800 per district, AiShared_UpdateSquares, ov00_func_02216964, AiShared_UpdateShares, ov00_func_02216A38
+ov00 0221B77C Ai_SumOwnInvestRoom            # sum over districts of entry +0x50 + own index*4 (Square_GetInvestRoom totals written by ov00_func_02215830)
+ov00 022180A0 Ai_CanAffordSquare             # (this, square index): PlayerCtl_GetCashPlusStock >= square +0x14
+ov00 0221A8AC Ai_IsCashStockBelow500         # (this, cmd): cmd +0x28 = PlayerCtl_GetCashPlusStock < 500; returns it
+ov00 022126D0 Ai_CharaMapDistrictMatch       # (chara <= 0x15, map, district): 1 when both equal the 8-byte entry 0x02222ED8[chara]
+# --- route search thread (state at 0x0222E110)
+ov00 02212710 AiRoute_Alloc                  # Mem_AllocRounded2 of the search buffers; debug "nodeMax[%02d]", "endMax", "m_pNodeLine", "m_pLahNodeLine" sizes
+ov00 02212B2C AiRoute_Free                   # Mem_FreeThunk2 of the search buffers (AiRoute_FreeSearch)
+ov00 022145E4 AiRoute_FreeSearch             # frees the object at 0x0222E110+0xC (AiRoute_Free + Mem_FreeThunk), prints heap info; 1 once it is NULL
+ov00 02214A5C AiRoute_StartSearch            # OS_CreateThread(ov00_func_02214DE0) + OS_SetThreadDestructor(AiRoute_SearchThreadDtor); stack at +0x9D0, +0x9CC = 0
+ov00 02214DE0 AiRoute_SearchThread           # thread proc of AiRoute_StartSearch
+ov00 022151B0 AiRoute_SearchThreadDtor       # thread destructor set by AiRoute_StartSearch: +0x9C8 = 0, prints heap info
+ov00 02215158 AiRoute_PollSearch             # 1 once +0x9CC is set (frees the stack +0x9D0); else OS_YieldThread, 0
+# --- PlayerCtl virtual methods and decisions (vtable 0x02227B28 offsets)
+ov00 0221BB60 Ai_RunRouteSearch              # vt+0x18 (this, steps): +0x20 = steps; AiRoute_StartSearch from the current square/direction; loops AiRoute_PollSearch
+ov00 0221BBE4 Ai_RunDiceRouteSearch          # vt+0x1C: vt+0x20(-1), then vt+0x24 until nonzero
+ov00 0221BC18 Ai_StartDiceRouteSearch        # vt+0x20 (this, steps or -1 = [0x022281C0+0x20]): debug "AI:dice:(%d:%d):->%d"; AiRoute_StartSearch
+ov00 0221BCE8 Ai_PollRouteSearchThunk        # vt+0x24: tail call AiRoute_PollSearch
+ov00 0221C23C PlayerCtl_StartTurn                   # vt+0x28: vt+0x2C, then vt+0x30 until nonzero; called through the vtable by Turn_ShowStartMessage
+ov00 0221C274 PlayerCtl_TurnStartReset              # vt+0x2C: clears +0x5C, waits AiRoute_FreeSearch, ov00_func_02209CB0(+0x524); owner id < 4: AiShared_Update, Ai_UpdateParamRow
+ov00 0221C324 PlayerCtl_TurnStartPlan               # vt+0x30: Ai_MmTradeShop, Ai_MmRebuild, Ai_SetTargetSquare; fills the cmd slots
+ov00 0221C654 PlayerCtl_EndTurn                     # vt+0x34: debug "EndTurn:ply:%d"; clears +4, +0x654..+0x660, +0x664/+0x668 = -1; called through the vtable by Turn_ShowStartMessage
+ov00 02217908 Ai_UpdateParamRow              # (this, print): +0x720 = Ai_CalcParamRow, +0x3B4 = PlayerCtl_GetVPParamRow; debug "AI:gs:(%d:%d):%d->%d"
+ov00 02218AD4 Ai_CalcParamRow                # VPParam row index 0-7 from assets, Ai_SumOwnInvestRoom, ov00_func_02216C00/02216C88 (Ai_UpdateParamRow)
+ov00 0221BCF4 Ai_GetCmdSlot                  # (this, kind): 1 -> +0x404 "get sell stock cmd.", 5 -> +0x44C auction, 4 -> +0x494 trade, 6 -> +0x4DC rebuild, else +0x3BC
+ov00 0221BDB4 Ai_ResetCmd                    # (this, kind): debug "reset sell stock/auction/trade/rebuild/dice cmd": moves that slot to +0x3BC and clears it (kind 0xC)
+ov00 0222172C Ai_ChooseMenuItem              # +0xB74 = 1 (sell stock slot filled by 02218DF0/022191CC/02218EC8/vt+0xD0) or 3 with +0xB78 = 4/1/0 (Ai_GetCmdSlot 5/4/6), else 0; caller ov00_func_021DD8BC
+ov00 0222182C Ai_MoveMenuCursor              # queues Left/Right/Up/Down/B (AiPad_QueueKey) from cursor 0x02228CF0 +0xC/+0x10 toward +0xB74/+0xB78; caller ov00_func_0220A620 (AiPad mode 2 update)
+ov00 0221C698 Ai_OrdnanceCheck               # vt+0xC4: AiRoute_StartSearch/PollSearch per other on-board player, keeps max +0x814; cmd kind 9, +0x2C = player or -1; debug "OrdnanceCheck: found p:%d(%d)"
+ov00 0221A998 Ai_BasicBuyStock               # debug "AI:BasicBuyStock:(%d:%d):Buy:%d:%d" / "Not Buy"; cmd kind 7, +8 district, +0x1C shares, +0x28 = 1 when not buying; returns +0x28
+ov00 0221C890 Ai_PlanStockBuy                # vt+0xCC: Ai_BasicBuyStock, copies the 0x48-byte cmd to +0x3BC
+ov00 02221ADC Ai_WantsStockBuy               # 1 when vt+0xCC (Ai_PlanStockBuy) returns 0; Bank_OfferStockPurchase, Square_ShowLandingEvent
+ov00 0221DB78 Ai_DecideSquareAction          # (this, kind): 0 unless player +0x184; 1 vt+0xDC, 2 vt+0xE0, 3 vt+0xE4, 4 vt+0xD8, 5 vt+0x100, 6 vt+0xFC; called by Square_ShowLandingEvent
+ov00 0221D348 Ai_DecideUnownedSquareThunk    # vt+0xDC (Ai_DecideSquareAction kind 1): cmd kind 3, tail call Ai_DecideUnownedSquare
+ov00 0221AC80 Ai_DecideUnownedSquare         # Ai_CanAffordSquare, Ai_CharaMapDistrictMatch(chara, map, district); cmd +0x28 = 1 declines; copies cmd to +0x3BC
+ov00 0221D35C Ai_DecideOwnedSquareThunk      # vt+0xE0 (Ai_DecideSquareAction kind 2): cmd kind 3, tail call Ai_DecideOwnedSquare
+ov00 0221ADA0 Ai_DecideOwnedSquare           # ov00_func_02218210 (Square_GetOwnerIndex, Game_GetPlayer); copies cmd to +0x3BC
+ov00 0221D370 Ai_RespondBuyBlank             # vt+0xE4 (kind 3, unowned type-0xC square): cmd kind 0xA, +0xC = current square, Ai_BasicBuyBlank -> +0x1C, or +0x28 = 1 and +0x784 = 8
+ov00 0221B4F0 Ai_BasicBuyBlank               # debug "VPBS:[BasicBuyBlank] choose bld <%d %d %d %d %d %d>"; Lot_GetKindValue; returns the chosen kind or < 0
+ov00 0221D188 Ai_DecideInvest                # vt+0xD8 (kind 4, Invest_Begin): Ai_EvalInvest; copies cmd to +0x3BC
+ov00 0221AE9C Ai_EvalInvest                  # debug "Zoushi Coeff:%d->%d(lim:%d)", "Zoushi DEBUG: player:%d,place:%d,owner:%d,money:%d."; Square_GetInvestRoom, PlayerCtl_GetCashPlusStock
+ov00 0221D480 Ai_RespondEstate               # vt+0xFC (kind 6): Ai_BasicRespondEstate, cmd kind 3; square +0xC -> [0x0222E120+4]+0x188C and Ai_SetTargetSquare; copies cmd to +0x3BC
+ov00 0221A944 Ai_BasicRespondEstate          # debug "VPBS:[BasicRespondEstate]"; ov00_func_0221DFAC picks a square (cmd +0xC, < 0: +0x28 = 1), then Ai_ChooseBuildingForCmd
+ov00 0220CD68 Ai_BasicRespondEstateThunk     # vtable 0x02227C34 +0xFC: tail call Ai_BasicRespondEstate
+ov00 0221A8D0 Ai_ChooseBuildingForCmd        # cmd +0xC square is type 0xC with kind != 7: Ai_BasicBuyBlank(this, cmd, 100, 0) -> cmd +0x1C, < 0: +0x28 = 1
+ov00 02219D9C Ai_BasicRespondTrade           # debug "VPBS:[BasicRespondTrade] ... trade ok / trade NG"; Ai_IsAbleToTrade2
+ov00 0221D45C Ai_BasicRespondTradeThunk      # vt+0xE8: tail call Ai_BasicRespondTrade
+ov00 02218480 Ai_IsAbleToTrade               # debug "VPBS:[IsAbleToTrade] invalid places ..."; caller Ai_MmTradeShop
+ov00 02218748 Ai_IsAbleToTrade2              # debug "VPBS:[IsAbleToTrade2] --- 1st..6th check ok ---", "priceown", "diffmoney"; caller Ai_BasicRespondTrade
+ov00 022193BC Ai_MmTradeShop                 # debug "MmTradeShop: invalid value p:%d,%d,%d,%d m:%d"; Ai_IsAbleToTrade; caller PlayerCtl_TurnStartPlan
+ov00 022196E8 Ai_MmRebuild                   # debug "VPBS:[MmRebuild] Rebuild up:%d"; Lot_GetKindValue; caller PlayerCtl_TurnStartPlan
+ov00 0221E394 Ai_ChooseDestSquare            # (this, ?): returns a square index or -1; callers Ai_RespondDestSquare, Ai_DestSquareThread, Ai_ChanceCardThread
+ov00 0221A81C Ai_RespondDestSquare           # Ai_ChooseDestSquare; -1 or the current square: cmd +0x28 = 1; else [0x0222E120+4]+0x188C = square, Ai_SetTargetSquare
+ov00 0221D474 Ai_RespondDestSquareThunk      # vt+0xF0: tail call Ai_RespondDestSquare
+ov00 0221D644 Ai_StartDestSquareThread       # vt+0xF4: OS_CreateThread(Ai_DestSquareThread, 0x1000 stack at +0xB68, prio 0x12); +0xB64 = 0
+ov00 0221D6DC Ai_DestSquareThread            # as Ai_RespondDestSquare with the flag at +0x3E4; then +0xB64 = 1
+ov00 0221D7A0 Ai_IsDestSquareThreadDone      # vt+0xF8: returns +0xB64
+ov00 0221D774 Ai_FreeDestSquareThread        # Mem_Free(+0xB68), +0xB6C = 0
+ov00 02221B64 Ai_SetTargetSquare             # (this, square): +0xB84/+0xB8C = square +0x10/+0x12 << 10, +0xB7C = square +0xC
+ov00 0221F73C Ai_StartChanceCardThread       # (this, card): waits Ai_PollChanceCardThread, +0xBB8 = card, OS_CreateThread(Ai_ChanceCardThread) + destructor Ai_ChanceCardThreadDtor; Chance_PromptPickCard
+ov00 0221F870 Ai_ChanceCardThread            # debug "chance(%d) sell %d", "chance(65) buy x5 %d" ...; Ai_CardGetMoney, Ai_CardSellStockAdvance, Ai_CardBuyStockAdvance
+ov00 0221F810 Ai_ChanceCardThreadDtor        # +0xA98 = 1, +0xB6C = 0
+ov00 0221F834 Ai_PollChanceCardThread        # 1 once +0xA98 is set (Mem_Free of the stack +0xA9C), else 0
+ov00 0221F440 Ai_CardGetMoney                # debug "CardGetMoney: select %d", "CardGetMoney: no one alive!"
+ov00 0221F4A4 Ai_CardSellStockAdvance        # debug "CardSellStockAdvance:YES a:%d n:%d" / ":NO"
+ov00 0221F570 Ai_CardBuyStockAdvance         # debug "CardBuyStockAdvance: %s a:%d n:%d"
+ov00 0221DAF4 Ai_Set5xBuyMessageFlag         # debug "5baigai message flag set: ply:%d, who:%d, plc:%d"; caller ov00_func_021F8D58
+ov00 022179F8 Ai_RecordMaxPayment            # (this, a, amount, b): when amount > +0x664: +0x664 = amount, +0x65C = a, +0x670 = b, +0x66C = square; Square_ShowLandingEvent passes the payment
+# --- AiPad: generated key presses (object at PlayerCtl +0x524, owner at +0xF0, keys at +0x86, queue below)
+ov00 0220CFAC AiPad_HasQueuedKeys            # read index +0x20 != write index +0x1C
+ov00 0220CFC4 AiPad_PopKeys                  # 8-entry ring at +0x24 (12 bytes: +0 s16 delay, +2 keys, +0xA hold): delay -= 2; returns the keys when due
+ov00 0220D098 AiPad_QueueRaw                 # (pad, delay, keys): hold -1
+ov00 0220D0DC AiPad_QueueKey                 # (pad, fixed, timing, keys): delay from 0x0222644E/0x02226466/0x02226468 by board data +0x13C/+0x138 (+ Ai_Random)
+ov00 0220D220 AiPad_IsKeyQueued              # (pad, keys): 1 if a pending entry has these keys
+ov00 0220D260 AiPad_ClearQueue               # MIi_CpuClear32(0, pad +0x18, 0x6C)
+ov00 0220D278 AiPad_OrKeys                   # +0x86 |= keys
+ov00 0220D28C AiPad_QueueLeftA               # unless A queued: key 0x20 (left), then AiPad_QueueA
+ov00 0220D2C8 AiPad_QueueBA                  # unless A queued: AiPad_QueueB, then AiPad_QueueA
+ov00 0220D2FC AiPad_QueueA                   # (pad, timing): key 1 unless A queued
+ov00 0220D330 AiPad_QueueB                   # (pad, timing): key 2 unless B queued
+ov00 0220D364 AiPad_OrHardwareA              # unless A queued: AiPad_OrKeys(1) when bit 0 of 0x0219C6E0+2 is set
+ov00 0220D3A0 AiPad_QueueChoice              # (pad, n): 1 -> AiPad_QueueLeftA, 2 -> AiPad_QueueA, else AiPad_QueueBA
+ov00 0220D3F0 AiPad_QueueLeftOrRightA        # (pad, n): 1 -> AiPad_QueueLeftA, else key 0x10 (right), then AiPad_QueueA
+ov00 02221930 AiPad_PressRouteStepDir        # Square_GetDirBetween to the next route square -> Pad_DirToKeys -> AiPad_OrKeys; recursive; caller AiPadUpdate03_Move
+# --- AITalk per-player message-slot state (PlayerCtl vtable 0x02227B28 slots; bitmap +0xBEC, picked slot +0xD04, player flags +0xD64)
+ov00 0220D44C AITalk_ClearState              # MIi_CpuClear32 of 0x7C bytes at r0; only caller PlayerCtlBase_Construct passes ctl+0xD00
+ov00 0220D474 AITalk_MarkSlotUsed            # vt+0x40; divides slot by 32 via divider 0x04000280 and ORs the bit into word array +0xBEC
+ov00 0220D598 AITalk_GetPickedSlot           # vt+0x58; returns +0xD04
+ov00 0220D5A0 AITalk_PickUnusedSlot          # vt+0x60; random pick (vt+0x54) among slots whose +0xBEC bit is clear, stores +0xD04, -1 if none
+ov00 0220D7E0 AITalk_PickSlotWithReset       # vt+0x64; calls vt+0x60, if -1 calls vt+0xC0 then vt+0x60 again
+ov00 0220D844 AITalk_ClearBranchUsed         # vt+0xC0; count from vt+0x3C (AITalk_GetBranchMessageCount), clears that many +0xBEC bits from base r2
+ov00 022120C0 AITalk_ClearPickedSlot         # vt+0xBC; stores -1 to +0xD04
+ov00 0220DF14 AITalk_SetPlayerFlag           # vt+0x70; +0xD64[r1] = r2
+ov00 0220DF20 AITalk_SetAllPlayerFlags       # vt+0x74; +0xD64[0..3] = r1
+# --- AiPad mode handlers: ov00_func_02209CC8 runs the end/start handler of the old/new mode on a change
+#     (tables in ov00_func_0220A1E8 / ov00_func_02209DD4), then the update handler (ov00_func_02209FB8, which
+#     returns at once unless player +0x184). The mode is board state +0x6C, set by ov00_func_021D69F0 (callers
+#     named per update handler). Take-over handlers (ov00_func_0220A40C) run from ov00_func_0220A300 after
+#     ov00_func_0220A3D0, which func_020389F4 calls before it sets player +0x184 = 1.
+ov00 0220A6A4 AiPadEnd02                     # end; returns 0
+ov00 0220A6AC AiPadTakeOver02                # take-over
+ov00 0220A748 AiPadStart04                   # start; returns 0
+ov00 0220A750 AiPadUpdate04_Dice             # update; submode 0x15: vt+0x20 (Ai_StartDiceRouteSearch) once, then vt+0x24; set by Turn_ShowStartMessage
+ov00 0220A7D4 AiPadEnd04                     # end; returns 0
+ov00 0220A7DC AiPadTakeOver04                # take-over; returns 1
+ov00 0220A7E4 AiPadStart03                   # start
+ov00 0220A80C AiPadUpdate03_Move             # update; submode 2: AiPad_PressRouteStepDir; others queue A/B; set by ov00_func_021E22F0/021E2388/021E6218
+ov00 0220A8F8 AiPadEnd03                     # end; returns 0
+ov00 0220A900 AiPadTakeOver03                # take-over
+ov00 0220A9A0 AiPadStart05                   # start
+ov00 0220A9B0 AiPadStart06                   # start
+ov00 0220A9C0 AiPadUpdate05_06               # update; set: 0x5 by Bank_OfferStockPurchase/Square_ShowLandingEvent, 0x6 by Turn_ShowStartMessage
+ov00 0220AB14 AiPadEnd05_06                  # end; returns 0
+ov00 0220AB1C AiPadTakeOver05_06             # take-over; vt+0xD4, Ai_WantsStockBuy, AiPad_QueueChoice
+ov00 0220AD28 AiPadStart07                   # start
+ov00 0220AD80 AiPadUpdate07                  # update; set by ov00_func_021FC27C
+ov00 0220AE38 AiPadEnd07                     # end; returns 0
+ov00 0220AE40 AiPadTakeOver07                # take-over
+ov00 0220AEB8 AiPadStart08                   # start; returns 0
+ov00 0220AEC0 AiPadUpdate08                  # update; set by Trade_PickOwnShopsToExchange
+ov00 0220B584 AiPadEnd08                     # end; returns 0
+ov00 0220B58C AiPadTakeOver08                # take-over
+ov00 0220B62C AiPadStart09                   # start; returns 0
+ov00 0220B634 AiPadUpdate09                  # update; set by ov00_func_021EAE28
+ov00 0220B6A8 AiPadEnd09                     # end; returns 0
+ov00 0220B6B0 AiPadTakeOver09                # take-over
+ov00 0220B720 AiPadStart0A                   # start; returns 0
+ov00 0220B728 AiPadUpdate0A                  # update; set by ov00_func_021E93D4
+ov00 0220B904 AiPadEnd0A                     # end; returns 0
+ov00 0220B90C AiPadTakeOver0A                # take-over
+ov00 0220B990 AiPadStart0B                   # start; returns 0
+ov00 0220B998 AiPadUpdate0B                  # update; set by ov00_func_021F7FFC
+ov00 0220BAE0 AiPadEnd0B                     # end; returns 0
+ov00 0220BAE8 AiPadTakeOver0B                # take-over
+ov00 0220BB80 AiPadStart0C                   # start
+ov00 0220BBE8 AiPadUpdate0C                  # update; set by ov00_func_021F8E40
+ov00 0220BC48 AiPadEnd0C                     # end; returns 0
+ov00 0220BC50 AiPadTakeOver0C                # take-over
+ov00 0220BCAC AiPadStart0D                   # start; returns 0
+ov00 0220BCB4 AiPadUpdate0D                  # update; set by ov00_func_021EC894
+ov00 0220BDFC AiPadEnd0D                     # end; returns 0
+ov00 0220BE04 AiPadTakeOver0D                # take-over
+ov00 0220BF7C AiPadStart0E                   # start; returns 0
+ov00 0220BF84 AiPadUpdate0E                  # update; set by Invest_Begin
+ov00 0220C004 AiPadEnd0E                     # end; returns 0
+ov00 0220C00C AiPadTakeOver0E                # take-over
+ov00 0220C0D0 AiPadStart0F                   # start; returns 0
+ov00 0220C0D8 AiPadUpdate0F                  # update; set by Player_NotEnoughMoney
+ov00 0220C190 AiPadEnd0F                     # end
+ov00 0220C1B0 AiPadTakeOver0F                # take-over
+ov00 0220C28C AiPadStart10                   # start
+ov00 0220C29C AiPadUpdate10_ChanceCard       # update; Ai_PollChanceCardThread, AiPad_QueueChoice; debug print of the card id; set by ov00_func_021CB9F4/021CD1B8 (chance cards)
+ov00 0220C604 AiPadEnd10                     # end; returns 0
+ov00 0220C60C AiPadTakeOver10_ChanceCard     # take-over; Ai_PollChanceCardThread, AiPad_QueueChoice
+ov00 0220C70C AiPadStart11                   # start
+ov00 0220C754 AiPadUpdate11                  # update; runs ov00_func_0220C79C/C7F4/C88C/C920 in turn
+ov00 0220CACC AiPadEnd11                     # end; returns 0
+ov00 0220CAD4 AiPadTakeOver11                # take-over; returns 1
+ov00 0220CADC AiPadStart12                   # start
+ov00 0220CAF0 AiPadUpdate12                  # update; AiPad_QueueA, AiPad_OrHardwareA, ov00_func_0222232C; set by ov00_func_021E5F00
+ov00 0220CB38 AiPadEnd12                     # end; returns 0
+ov00 0220CB40 AiPadTakeOver12                # take-over
+ov00 0220CB60 AiPadStart13                   # start; returns 0
+ov00 0220CB68 AiPadUpdate13_DestSquare       # update; calls ov00_func_0220CD78 (vt+0xF4/F8/FC = dest-square thread, Ai_FreeDestSquareThread); set by Board_OfferBuyUnownedShop, Square_ShowLandingEvent
+ov00 0220CC28 AiPadEnd13                     # end; returns 0
+ov00 0220CC30 AiPadTakeOver13_DestSquare     # take-over; vt+0xF4/F8/FC (dest-square thread), Ai_FreeDestSquareThread
+ov00 0220CE8C AiPadStart14                   # start
+ov00 0220CE9C AiPadUpdate14                  # update; set by ov00_func_021FE4E0
+ov00 0220CEC4 AiPadEnd14                     # end; returns 0
+ov00 0220CECC AiPadTakeOver14                # take-over
+ov00 0220CEEC AiPadStart15                   # start; returns 0
+ov00 0220CEF4 AiPadUpdate15                  # update; set by Turn_ShowStartMessage
+ov00 0220CF54 AiPadEnd15                     # end; returns 0
+ov00 0220CF5C AiPadTakeOver15                # take-over
