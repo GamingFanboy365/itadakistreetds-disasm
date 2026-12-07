@@ -1314,12 +1314,74 @@ def do_font(src, out, man):
     img.save(os.path.join(od, 'font12_variable.png'))
     man.add('font', 'arm9.bin', 'font10x10.png (0x020C4180), font12_variable.png (0x020C8A10, widths 0x020B75B0)')
 
+# ---------------------------------------------------------------- chance cards
+
+CARD_SIZE, CARD_PAL, CARD_CHR = 0xEB8, 0x60, 0xD80
+
+def draw_card(rec):
+    """One sys/chancecard.bin record as ColleChanceCard_LoadCard /
+    ColleChanceCard_LoadCardBg use it: 0x60 bytes to sub BG palette 0x1A0
+    (colours 208-255), 0xD80 bytes of 4bpp characters to BG1 char 0x7280
+    (= character 0x394), then 9 rows of 12 u16 screen entries, each added to
+    0x394 - 0x14 * row. The image is the 12 x 9 cells those entries name."""
+    pal = Pal([None] * 256)
+    for j in range(CARD_PAL // 2):
+        pal[208 + j] = Image_rgb(rec[2 * j] | rec[2 * j + 1] << 8)
+    chars = rec[CARD_PAL:CARD_PAL + CARD_CHR]
+    ents = []
+    for row in range(9):
+        for col in range(12):
+            e = struct.unpack_from('<H', rec, CARD_PAL + CARD_CHR + 2 * (12 * row + col))[0]
+            t = (e & 0x3FF) + 0x394 - 0x14 * row - 0x394     # character within this record
+            ents.append((e & ~0x3FF) | (t & 0x3FF) if t >= 0 else 0x3FF)
+    Missing.n = Missing.outside = 0
+    img = draw_map(ents, 12, 9, chars, pal, 4)
+    return img, Missing.n, Missing.outside
+
+def Image_rgb(v):
+    r, g, b = v & 31, (v >> 5) & 31, (v >> 10) & 31
+    return (r << 3 | r >> 2, g << 3 | g >> 2, b << 3 | b >> 2)
+
+def do_cards(src, out, man):
+    p = os.path.join(src, 'sys', 'chancecard.bin')
+    if not os.path.exists(p):
+        return
+    d = open(p, 'rb').read()
+    n = len(d) // CARD_SIZE
+    od = os.path.join(out, 'verified', 'chancecard')
+    os.makedirs(od, exist_ok=True)
+    bad = []
+    for i in range(n):
+        img, miss, outside = draw_card(d[i * CARD_SIZE:(i + 1) * CARD_SIZE])
+        if miss or outside:
+            bad.append(i)
+        img.save(os.path.join(od, 'card_%03d.png' % i))
+    man.add('verif' if not bad else 'unver', 'sys/chancecard.bin',
+            '%d cards of %#x bytes (ColleChanceCard_LoadCard seeks n * %#x): palette, characters and '
+            'screen as ColleChanceCard_LoadCardBg / _LoadCard load them%s' % (
+                n, CARD_SIZE, CARD_SIZE, '' if not bad else '; cards %s use cells outside the record' % bad))
+    # files.narc holds a different, single-record sys/chancecard.bin; no code
+    # opens files.narc, so it is drawn with the same layout but not verified
+    q = os.path.join(src, 'files.narc')
+    if os.path.exists(q):
+        import narc
+        for name, data in narc.parse(open(q, 'rb').read()):
+            if name == 'sys/chancecard.bin' and len(data) % CARD_SIZE == 0 and data != d[:len(data)]:
+                ud = os.path.join(out, 'unverified', 'chancecard')
+                os.makedirs(ud, exist_ok=True)
+                for i in range(len(data) // CARD_SIZE):
+                    img, miss, outside = draw_card(data[i * CARD_SIZE:(i + 1) * CARD_SIZE])
+                    img.save(os.path.join(ud, 'files_narc_card_%03d.png' % i))
+                man.add('unver', 'files.narc:sys/chancecard.bin',
+                        '%d card(s), matching none of sys/chancecard.bin; drawn with its layout, '
+                        'but no code opens files.narc' % (len(data) // CARD_SIZE))
+
 # ---------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('extract'); ap.add_argument('out')
-    ap.add_argument('--only', default='bg,obj,arc,font')
+    ap.add_argument('--only', default='bg,obj,arc,font,cards')
     a = ap.parse_args()
     src = os.path.join(a.extract, 'files')
     man = Manifest()
@@ -1330,6 +1392,8 @@ def main():
             do_font(a.extract, a.out, man)
         elif part == 'arc':
             do_arc(src, a.out, man)
+        elif part == 'cards':
+            do_cards(src, a.out, man)
         else:
             {'bg': do_bg, 'obj': do_obj}[part](src, a.out, man, trace)
     os.makedirs(a.out, exist_ok=True)

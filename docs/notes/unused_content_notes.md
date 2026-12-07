@@ -49,8 +49,18 @@ files. The code or other data files may still use it.
   0x02247130 is set (`MapSelect_SetMapFlags` sets all 14, then clears those
   picked by a mask); `MapSelect_PrintMapValue` prints a fixed string for the
   same entries.
-* `files.narc` duplicates several files that also exist loose in the file
-  system (message files, `sys/msg_win.bin`, backgrounds). Which copy is used?
-  The other one may be a leftover.
+* `files.narc` (file id 28): **checked.** No code names it. The string
+  `narc` appears nowhere in arm9 or the overlays, and the only callers of the
+  id-based FS functions (`FS_OpenFileFast`, `FS_LoadArchive`, `FS_FindArchive`)
+  are SDK internals (overlays, sound archive, ROM setup, Download Play,
+  `DWCi_ARClInit`). 182 of its 184 entries are byte-identical to the loose
+  files. The two that differ:
+  * `Effect/eff_data.bin`: 164 pack entries against 167 in the loose file;
+    the loose file has 3 more Nitro files at the end (BMD0, BMA0, BCA0), and
+    entries from index 7 on differ in places.
+  * `sys/chancecard.bin`: a single 0xEB8-byte card that matches none of the
+    loose file's 100 cards in palette, characters or screen. `make assets`
+    draws it (`unverified/chancecard/files_narc_card_000.png`).
+  Still to check: whether the 3 extra `eff_data.bin` entries are used.
 * Overlay 3 references `msg/*.bmg.l` (8 languages) and `NFTR` fonts. This is
   Nintendo Wi-Fi Connection library data, so probably not game content, but note it.

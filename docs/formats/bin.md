@@ -24,7 +24,16 @@ listed in arc.md.
 | 0xDE0 | 0xD8 | 9 rows of 12 u16 screen entries, each added to 0x394 − 0x14 × row and written into rows of the loaded `colle_other_bg_4.isc` screen |
 
 0x7280 / 32 = 0x394: counted in 32-byte (16-colour) characters, the row-0
-base is the index of the first character loaded from this record. On the board,
+base is the index of the first character loaded from this record. In every
+record, entry (row, column) names character 0x20 × row + column, so after the
+addition the 9 × 12 cells walk through the record's 108 characters in order.
+The palette nibble of the entries is 13–15, the slots the 0x60 bytes are
+loaded into. `make assets` draws all 100 cards this way into
+`verified/chancecard/`.
+
+`files.narc` holds a different `sys/chancecard.bin`: one record that matches
+none of the 100. It is drawn with the same layout into `unverified/chancecard/`.
+No code opens `files.narc` (see docs/notes/unused_content_notes.md). On the board,
 `Chance_LoadCardImage` (ov00) also reads the file into BG character memory.
 
 ## `msg/chara/msgBranch*.bin`
