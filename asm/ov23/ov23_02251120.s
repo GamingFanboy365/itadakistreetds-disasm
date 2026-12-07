@@ -5486,7 +5486,7 @@ ov23_func_022557F4: @ 0x022557F4
 	bl ext_arm_02055250
 	mov r0, r5
 	mov r1, r4
-	bl func_0203833C
+	bl Player_AddCash
 	add sp, sp, #0x1c
 	pop {r3, r4, r5, r6, pc}
 	.global ov23_data_022558CC
@@ -5893,7 +5893,7 @@ ov23_func_02255D88: @ 0x02255D88
 	ldrh r2, [r0, #0xb8]
 	mov r0, r7
 	mul r1, r2, r6
-	bl func_0203833C
+	bl Player_AddCash
 .L_02255DD4:
 	add r4, r4, #1
 	cmp r4, #4

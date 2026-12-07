@@ -496,24 +496,24 @@
 	.type ext_arm_020382E4, %function
 	.set func_02038334, 0x02038334
 	.type func_02038334, %function
-	.set func_0203833C, 0x0203833C
-	.type func_0203833C, %function
-	.set func_02038364, 0x02038364
-	.type func_02038364, %function
-	.set func_0203838C, 0x0203838C
-	.type func_0203838C, %function
-	.set func_020383B4, 0x020383B4
-	.type func_020383B4, %function
+	.set Player_AddCash, 0x0203833C
+	.type Player_AddCash, %function
+	.set Player_SubCash, 0x02038364
+	.type Player_SubCash, %function
+	.set Player_AddCashAndCount, 0x0203838C
+	.type Player_AddCashAndCount, %function
+	.set Player_SubCashAndCount, 0x020383B4
+	.type Player_SubCashAndCount, %function
 	.set ext_arm_020383DC, 0x020383DC
 	.type ext_arm_020383DC, %function
 	.set ext_arm_020384E4, 0x020384E4
 	.type ext_arm_020384E4, %function
-	.set func_02038560, 0x02038560
-	.type func_02038560, %function
-	.set func_020385B0, 0x020385B0
-	.type func_020385B0, %function
-	.set func_02038648, 0x02038648
-	.type func_02038648, %function
+	.set Player_CalcStockValue, 0x02038560
+	.type Player_CalcStockValue, %function
+	.set Player_CountShares, 0x020385B0
+	.type Player_CountShares, %function
+	.set Player_CountShops, 0x02038648
+	.type Player_CountShops, %function
 	.set func_020386A0, 0x020386A0
 	.type func_020386A0, %function
 	.set func_02038724, 0x02038724
@@ -1046,8 +1046,8 @@
 	.type func_020AEC00, %function
 	.set func_020AEC68, 0x020AEC68
 	.type func_020AEC68, %function
-	.set func_020AEE28, 0x020AEE28
-	.type func_020AEE28, %function
+	.set District_CountSquaresOwnedBy, 0x020AEE28
+	.type District_CountSquaresOwnedBy, %function
 	.set func_020AF0C4, 0x020AF0C4
 	.type func_020AF0C4, %function
 	.set func_020AF0E4, 0x020AF0E4

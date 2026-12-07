@@ -6614,7 +6614,7 @@ func_020AEDB8: @ 0x020AEDB8
 	bl ext_arm_021D69C4
 	mov r4, r0
 	ldr r7, [r4, #0x198]
-	bl func_02038528
+	bl Player_UpdateStockValue
 	ldr r1, [r4, #0x198]
 	mov r0, r4
 	sub r7, r1, r7
@@ -6635,8 +6635,8 @@ func_020AEDB8: @ 0x020AEDB8
 data_020AEE24: @ 0x020AEE24
 	.word 0x02228CD8
 
-	arm_func_start func_020AEE28
-func_020AEE28: @ 0x020AEE28
+	arm_func_start District_CountSquaresOwnedBy
+District_CountSquaresOwnedBy: @ 0x020AEE28
 	push {r4, lr}
 	cmp r1, #0x7f
 	moveq r0, #1
@@ -6675,7 +6675,7 @@ func_020AEE8C: @ 0x020AEE8C
 	mov r8, r2
 	cmp sb, #0x7f
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	bl func_020AEE28
+	bl District_CountSquaresOwnedBy
 	ldrb r1, [sl, #0x1c]
 	mov r5, r0
 	mov r6, #0
@@ -6733,7 +6733,7 @@ func_020AEE8C: @ 0x020AEE8C
 	mov r0, #0x2d8
 	mla r0, r1, r0, r2
 .L_020AEF74:
-	bl func_0203850C
+	bl Player_UpdateShopValue
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_020AEF7C
 data_020AEF7C: @ 0x020AEF7C
@@ -16441,28 +16441,28 @@ gMsgControlCodeHandlers: @ 0x020B84A4
 	.word MsgCC0F_InsertDistrictName
 	.word MsgCC10_InsertSquareName
 	.word func_02051064
-	.word func_02051080
-	.word func_020510AC
-	.word func_020510F0
-	.word func_02051128
-	.word func_0205114C
-	.word func_02051170
+	.word MsgCC12_InsertOtherPlayerCount
+	.word MsgCC13_InsertNx11xPlayers
+	.word MsgCC14_Insert30xPlayers
+	.word MsgCC15_InsertNx50
+	.word MsgCC16_InsertNx100
+	.word MsgCC17_InsertHalfArg
 	.word func_0205171C
 	.word func_0205171C
-	.word func_0205119C
-	.word func_020511D8
+	.word MsgCC1A_InsertPlayerShopCount
+	.word MsgCC1B_InsertShopCountx27
 	.word func_0205171C
-	.word func_02051208
-	.word func_0205122C
-	.word func_02051254
-	.word func_02051284
-	.word func_020512A8
-	.word func_02051304
+	.word MsgCC1D_InsertShareCount
+	.word MsgCC1E_InsertShareCountx2
+	.word MsgCC1F_InsertShopCountx20
+	.word MsgCC20_InsertStockValue
+	.word MsgCC21_InsertStockValueDiv10
+	.word MsgCC22_InsertStockValueDiv5
 	.word func_02051360
 	.word MsgCC24_InsertTableString
 	.word func_020513BC
 	.word func_020513E4
-	.word func_0205140C
+	.word MsgCC27_Insert100xPlayers
 	.word func_02051444
 	.word func_0205146C
 	.word func_02051494

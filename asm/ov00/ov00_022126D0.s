@@ -858,7 +858,7 @@ ov00_func_02213074: @ 0x02213074
 	mvn r4, #0
 .L_02213224:
 	ldr r0, [sp, #4]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r7, r0
 	beq .L_02213298
 	cmp r7, #4
@@ -1268,12 +1268,12 @@ ov00_func_022136F4: @ 0x022136F4
 	mov r8, #0
 .L_022137D8:
 	mov r0, sb
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r8, r0
 	beq .L_02213810
 	mov r0, sl
 	mov r1, r8
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 	ldrb r1, [r5, #0xc]
 	ldrsh r0, [r0, #0xbe]
@@ -1347,7 +1347,7 @@ ov00_func_022136F4: @ 0x022136F4
 	cmp r6, #4
 	bhs .L_02213A60
 	mov r0, sb
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r6, r0
 	beq .L_02213A60
 	ldrsb r0, [r4, #0x51]
@@ -1364,7 +1364,7 @@ ov00_func_022136F4: @ 0x022136F4
 	cmp r6, #4
 	bhs .L_02213A60
 	mov r0, sb
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r6, r0
 	beq .L_02213A60
 	ldr r0, ov00_data_02213AF4
@@ -1381,7 +1381,7 @@ ov00_func_022136F4: @ 0x022136F4
 	str r5, [r4, #0x38]
 	mov r0, sb
 	str r5, [r4, #0x24]
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp r5, r0
 	ldrgt r0, [r4, #0x24]
 	lslgt r0, r0, #1
@@ -1622,7 +1622,7 @@ ov00_func_02213B04: @ 0x02213B04
 	cmp r8, #4
 	bhs .L_02213DC0
 	mov r0, r4
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r8, r0
 	beq .L_02213DC0
 	ldr r0, ov00_data_02213E54
@@ -1958,7 +1958,7 @@ ov00_func_02213E60: @ 0x02213E60
 	cmp r5, #4
 	bhs .L_02214328
 	mov r0, r4
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r5, r0
 	beq .L_0221410C
 	ldr r0, ov00_data_022145D8
@@ -1976,11 +1976,11 @@ ov00_func_02213E60: @ 0x02213E60
 	mov r0, r4
 	add r1, r1, r5
 	str r1, [r8, #0x38]
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp r0, #0
 	ble .L_022140F0
 	mov r0, r4
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp r5, r0
 	ldr r0, [r8, #0x24]
 	addgt r0, r0, r5, lsl #1
@@ -2008,7 +2008,7 @@ ov00_func_02213E60: @ 0x02213E60
 	cmp r5, #4
 	bhs .L_02214254
 	mov r0, r4
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r5, r0
 	beq .L_022141E0
 	ldr r0, ov00_data_022145D8
@@ -2026,7 +2026,7 @@ ov00_func_02213E60: @ 0x02213E60
 	mov r0, r4
 	add r1, r1, r5
 	str r1, [r8, #0x38]
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp r5, #0
 	ble .L_02214328
 	cmp r5, r0
@@ -4228,11 +4228,11 @@ ov00_func_02215E74: @ 0x02215E74
 	movlt r0, #1
 	poplt {r4, r5, r6, r7, r8, pc}
 	ldr r0, ov00_data_02215F50
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r4, r0
 	ldr r0, ov00_data_02215F50
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	lsl r2, r6, #3
 	ldr r3, ov00_data_02215F54
 	lsr r1, r2, #0x1f
@@ -4830,7 +4830,7 @@ ov00_func_022165B0: @ 0x022165B0
 	streq r0, [r5, #0x1c]
 	popeq {r3, r4, r5, pc}
 	ldr r0, ov00_data_0221672C
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x2c4]
 	bl ov00_func_0221B8A4
 	ldr r2, ov00_data_02216730
@@ -5163,7 +5163,7 @@ ov00_func_02216AFC: @ 0x02216AFC
 .L_02216B18:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r7, r0
 	mov r8, fp
 	cmp r5, #0
@@ -6204,7 +6204,7 @@ ov00_func_02217908: @ 0x02217908
 	cmp r4, #0
 	beq .L_02217954
 	mov r0, r6
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r4, r0
 	mov r0, r6
 	bl ov00_func_0221B73C
@@ -6347,7 +6347,7 @@ ov00_func_02217AE0: @ 0x02217AE0
 	add r3, r3, #4
 	mla r5, r1, r2, r3
 	ldr r4, [r5, #0x90]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r4, r0
 	beq .L_02217B14
 	cmp r4, #0
@@ -6404,7 +6404,7 @@ ov00_func_02217BA4: @ 0x02217BA4
 	mov sl, r0
 	str r1, [sp]
 	str r4, [sp, #8]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, ov00_data_02217D1C
 	mov r8, r0
 	ldr r0, [r1, #0x19c]
@@ -6523,7 +6523,7 @@ ov00_func_02217D34: @ 0x02217D34
 	sub r1, r6, #1
 	mov r4, r0
 	str r1, [sp, #4]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, ov00_data_02217EA4
 	ldr r2, [r4, #0x60]
 	ldr fp, [r1, #0x19c]
@@ -6629,7 +6629,7 @@ ov00_func_02217EB0: @ 0x02217EB0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mvn r5, #0x80000000
 	sub r6, r5, #0x80000000
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, ov00_data_02217F28
 	mov sb, r0
 	ldr r7, [r1, #0x19c]
@@ -6671,7 +6671,7 @@ ov00_func_02217F30: @ 0x02217F30
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sb, r0
 	mov r4, r1
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r2, [sb, #0x3b4]
 	ldr r1, ov00_data_02217FB8
 	mov r8, r0
@@ -6715,7 +6715,7 @@ ov00_data_02217FBC: @ 0x02217FBC
 ov00_func_02217FC0: @ 0x02217FC0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r2, ov00_data_0221802C
 	ldr r1, ov00_data_02218030
 	mov r7, r0
@@ -6792,7 +6792,7 @@ ov00_func_022180A0: @ 0x022180A0
 	ldr r3, [r3, #0x1a8]
 	mla r2, r1, r2, r3
 	ldrh r4, [r2, #0x14]
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp r0, r4
 	movge r0, #1
 	movlt r0, #0
@@ -6809,7 +6809,7 @@ ov00_func_022180D0: @ 0x022180D0
 	ldr r3, [r3, #0x1a8]
 	mov r7, r0
 	mla r5, r1, r2, r3
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	ldrh r1, [r5, #0x14]
 	mov r4, r0
 	cmp r4, r1
@@ -6846,7 +6846,7 @@ ov00_func_02218150: @ 0x02218150
 	ldr r3, [r3, #0x1a8]
 	mov r5, r0
 	mla r4, r1, r2, r3
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	ldrh r1, [r4, #0x14]
 	cmp r0, r1
 	movlt r0, #0
@@ -6872,10 +6872,10 @@ ov00_func_022181A0: @ 0x022181A0
 	mov r6, r0
 	mla r4, r1, r3, ip
 	mov r5, r2
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	sub r5, r0, r5
 	mov r0, r6
-	bl ov00_func_0221B764
+	bl PlayerCtl_GetStockValue
 	cmp r0, #0
 	beq .L_022181E0
 	mov r0, r6
@@ -6916,7 +6916,7 @@ ov00_func_02218210: @ 0x02218210
 	ldr r0, ov00_data_02218470
 	mov r1, fp
 	ldrh r4, [r6, #0x14]
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, ov00_data_0221846C
 	ldr r3, [r0, #0x19c]
 	add r2, r4, r4, lsl #1
@@ -6934,7 +6934,7 @@ ov00_func_02218210: @ 0x02218210
 	add r1, r1, #0x400
 	mla r7, sb, r2, r1
 	ldr r4, [sl, #0x3b4]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r1, #1
 	str r1, [sp]
 	mov r1, r0
@@ -6953,7 +6953,7 @@ ov00_func_02218210: @ 0x02218210
 	ldr r0, ov00_data_02218470
 	mov r1, fp
 	ldrh r8, [r6, #0x14]
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, ov00_data_0221846C
 	mov r2, #0x5a
 	ldr r3, [r1, #0x128]
@@ -6973,10 +6973,10 @@ ov00_func_02218210: @ 0x02218210
 	cmp r0, #7
 	beq .L_0221837C
 	mov r0, sl
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r1, r0
 	ldr r0, ov00_data_02218470
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r2, ov00_data_0221846C
 	mov r1, #0x5a
 	ldr r3, [r2, #0x128]
@@ -6992,17 +6992,17 @@ ov00_func_02218210: @ 0x02218210
 	popge {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0221837C:
 	mov r0, sl
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, [r7, #0x34]
 	ldr r1, [r1, #0x90]
 	cmp r1, r0
 	beq .L_022183CC
 	mov r0, sl
 	ldrh r6, [r6, #0x14]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r1, r0
 	ldr r0, ov00_data_02218470
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r2, [r0, #0x190]
 	ldr r1, [r0, #0x198]
 	add r0, r6, r6, lsl #2
@@ -7020,7 +7020,7 @@ ov00_func_02218210: @ 0x02218210
 	cmp r6, #4
 	movge r6, #4
 	mov r0, sl
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	rsb r2, r6, #4
 	mov r1, #0x12c
 	mul r1, r2, r1
@@ -7032,7 +7032,7 @@ ov00_func_02218210: @ 0x02218210
 	poplt {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, ov00_data_02218470
 	mov r1, fp
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r6, [sl, #0x3b4]
 	ldr r1, [sl, #0x60]
 	ldr r2, [r0, #0x160]
@@ -7096,7 +7096,7 @@ ov00_func_02218480: @ 0x02218480
 	addeq sp, sp, #0x5c
 	moveq r0, #0
 	popeq {r4, r5, r6, r7, r8, sb, pc}
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r7, [sb, #0x14]
 	mov r8, r0
 	cmp r7, r8
@@ -7223,7 +7223,7 @@ ov00_func_02218480: @ 0x02218480
 	ble .L_022186F8
 	ldr r0, ov00_data_02218744
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [r0, #0x190]
 	ldr r0, [r0, #0x198]
 	ldr r2, [sb, #0x28]
@@ -7237,7 +7237,7 @@ ov00_func_02218480: @ 0x02218480
 	bge .L_02218730
 	ldr r0, ov00_data_02218744
 	mov r1, r8
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [sb, #0x28]
 	ldr r3, [r0, #0x190]
 	ldr r2, [r0, #0x198]
@@ -7402,11 +7402,11 @@ ov00_func_02218748: @ 0x02218748
 	ldr r0, ov00_data_02218ABC
 	bl func_0204F660
 	mov r0, sl
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	add r1, r5, r0, lsl #2
 	mov r0, sl
 	ldr r4, [r1, #0x40]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	add r0, r7, r0, lsl #2
 	cmp r4, #0
 	ldr r2, [r0, #0x40]
@@ -7439,7 +7439,7 @@ ov00_func_02218748: @ 0x02218748
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_022189F0:
 	mov r0, sl
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, [r8, #8]
 	add r0, r7, r0, lsl #2
 	add r1, r7, r1, lsl #2
@@ -7449,7 +7449,7 @@ ov00_func_02218748: @ 0x02218748
 	cmp r0, #0x63
 	ble .L_02218A40
 	mov r0, sl
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	add r0, r7, r0, lsl #2
 	ldr r1, [r0, #0x30]
 	ldr r0, ov00_data_02218ACC
@@ -7590,7 +7590,7 @@ ov00_func_02218AD4: @ 0x02218AD4
 	mov r0, sl
 	add r1, r1, #4
 	add r8, r1, sb
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	add r0, r8, r0, lsl #2
 	ldr r0, [r0, #0x40]
 	add r7, r7, #1
@@ -7607,7 +7607,7 @@ ov00_func_02218AD4: @ 0x02218AD4
 	cmp r5, #3
 	blt .L_02218C10
 	mov r0, sl
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	mov r5, r0
 	mov r0, sl
 	bl ov00_func_0221B77C
@@ -7665,7 +7665,7 @@ ov00_func_02218C80: @ 0x02218C80
 	ldr r1, ov00_data_02218CFC
 	mov r7, #0
 	ldr r6, [r1, #0x1a4]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r8, r0
 	cmp r6, #0
 	mov sb, r7
@@ -7710,7 +7710,7 @@ ov00_func_02218D00: @ 0x02218D00
 	mla r6, r1, r4, r5
 	mov r5, r2
 	mov r7, r3
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r1, r0
 	ldr r0, [r8, #0x60]
 	add r3, r6, r1, lsl #2
@@ -7782,7 +7782,7 @@ ov00_func_02218DF0: @ 0x02218DF0
 	moveq r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov00_func_0221B764
+	bl PlayerCtl_GetStockValue
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -7879,7 +7879,7 @@ ov00_func_02218EC8: @ 0x02218EC8
 	ldr r1, [r1, #4]
 	add r1, r1, #4
 	add r8, r1, fp
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	add r0, r8, r0, lsl #2
 	ldr r0, [r0, #0x30]
 	cmp r0, #0xa
@@ -7901,7 +7901,7 @@ ov00_func_02218EC8: @ 0x02218EC8
 	mov r0, sl
 	add r1, r1, #0x100
 	ldrsh sb, [r1, #0x8c]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp sb, r0
 	beq .L_02218FFC
 	ldr r1, [sl, #0x60]
@@ -7919,7 +7919,7 @@ ov00_func_02218EC8: @ 0x02218EC8
 	cmp r7, #4
 	blt .L_02218FB4
 	mov r0, sl
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r3, #0
 	add r1, r8, r0, lsl #2
 	sub r0, r3, #1
@@ -8067,7 +8067,7 @@ ov00_func_022191CC: @ 0x022191CC
 	movne r0, #0
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r4
-	bl ov00_func_0221B764
+	bl PlayerCtl_GetStockValue
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -8179,7 +8179,7 @@ ov00_func_0221935C: @ 0x0221935C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mvn r4, #0
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	ldr r1, [r5, #0x3b4]
 	ldrsh r1, [r1, #0x14]
 	cmp r0, r1
@@ -8211,7 +8211,7 @@ ov00_func_022193BC: @ 0x022193BC
 	ldr r1, [r2, #0x19c]
 	mov sl, r0
 	str r1, [sp, #0xc]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, ov00_data_022196D8
 	str r0, [sp, #0x14]
 	ldr r0, [r1, #0x134]
@@ -8261,7 +8261,7 @@ ov00_func_022193BC: @ 0x022193BC
 	beq .L_022196AC
 	ldr r0, ov00_data_022196DC
 	mov r1, sb
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x184]
 	cmp r0, #0
 	ldreq r0, ov00_data_022196D8
@@ -8430,7 +8430,7 @@ ov00_func_022196E8: @ 0x022196E8
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r0
 	mov r6, r1
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r4, r0
 	cmp r4, #4
 	mvnge r0, #0
@@ -8448,7 +8448,7 @@ ov00_func_022196E8: @ 0x022196E8
 	bge .L_02219894
 	mov r0, r7
 	mov sb, #0
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	mov r8, r0
 	mov r0, #7
 	bl ext_arm_02034708
@@ -8491,7 +8491,7 @@ ov00_func_022196E8: @ 0x022196E8
 	cmp r0, #0
 	beq .L_02219894
 	mov r0, r7
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	ldr r1, [r7, #0x3b4]
 	ldrsh r1, [r1, #0x20]
 	cmp r0, r1
@@ -8516,7 +8516,7 @@ ov00_func_022196E8: @ 0x022196E8
 	cmp r0, #0
 	ble .L_0221988C
 	mov r0, r7
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	mov sb, r0
 	add r0, r5, #7
 	bl ext_arm_02034708
@@ -8570,7 +8570,7 @@ ov00_func_022198AC: @ 0x022198AC
 .L_022198D0:
 	mov r0, sl
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	str r0, [r6, r7, lsl #2]
 	str r7, [r5, r7, lsl #2]
 	cmp r8, #7
@@ -8678,7 +8678,7 @@ ov00_func_022198AC: @ 0x022198AC
 	ldr r2, [r4, r6, lsl #2]
 	mov r0, sb
 	str r2, [r1, #0x72c]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r6, r0
 	streq r7, [sb, #0x728]
 	add r7, r7, #1
@@ -8692,7 +8692,7 @@ ov00_func_022198AC: @ 0x022198AC
 	add r4, sp, #0x10
 .L_02219A5C:
 	mov r0, sb
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, [r4, r5, lsl #2]
 	cmp r1, r0
 	addeq sp, sp, #0x30
@@ -8746,7 +8746,7 @@ ov00_func_02219ADC: @ 0x02219ADC
 	ldr r2, [r2, #0x94]
 	cmp r2, r1
 	bne .L_02219B18
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r2, r0
 .L_02219B18:
 	ldr r0, ov00_data_02219B8C
@@ -8945,7 +8945,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 	ldr r0, [r0, #4]
 	bl ov00_func_02216A38
 	mov r0, r6
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r4, r0
 	mov r0, r6
 	bl ov00_func_0221B73C
@@ -8968,13 +8968,13 @@ ov00_func_02219D9C: @ 0x02219D9C
 	ldr r7, [r4, #8]
 	ldr r0, ov00_data_0221A42C
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r8, r0
 	ldr r0, [r5, #0x14]
 	cmp r0, #0xff
 	bne .L_0221A244
 	mov r0, r6
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r7, r0
 	mov r0, r4
 	mvn r1, #0
@@ -8983,7 +8983,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 	mov r7, r0
 	ldr sb, [r5, #0x20]
 	mov r0, r6
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp sb, r0, asr #1
 	ble .L_02219EA4
 	ldr r0, ov00_data_0221A430
@@ -9015,7 +9015,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 .L_02219EF0:
 	ldr r7, [r7, #0x90]
 	mov r0, r6
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r7, r0
 	beq .L_02219F1C
 	ldr r0, ov00_data_0221A440
@@ -9056,7 +9056,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 .L_02219F88:
 	mov r0, r6
 	ldr r7, [r6, #0x3b4]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r1, #0
 	str r1, [sp]
 	mov r1, r0
@@ -9107,7 +9107,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 	mov r7, r0
 	ldr r8, [r7, #0x90]
 	mov r0, r6
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r8, r0
 	ldrne r1, [r5, #0x2c]
 	ldrne r0, [r7, #0x90]
@@ -9121,7 +9121,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 .L_0221A080:
 	mov r0, r6
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	ldr r1, ov00_data_0221A434
 	ldr r2, ov00_data_0221A438
 	ldr r1, [r1, #0x128]
@@ -9151,7 +9151,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 	bl ov00_func_02216C88
 	mov r7, r0
 	mov r0, r6
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r2, ov00_data_0221A424
 	mov r1, r0
 	ldr r0, [r2, #4]
@@ -9166,7 +9166,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 	mov r0, r6
 	ldr sl, [r6, #0x3b4]
 	lsl r7, r7, #7
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r1, #0
 	str r1, [sp]
 	mov r1, r0
@@ -9245,7 +9245,7 @@ ov00_func_02219D9C: @ 0x02219D9C
 	cmp r0, #0
 	ble .L_0221A284
 	mov r0, r6
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	ldr r1, [r5, #0x20]
 	cmp r0, r1
 	bge .L_0221A284
@@ -9449,7 +9449,7 @@ ov00_func_0221A484: @ 0x0221A484
 	mov r5, r0
 	add r1, r2, r1
 	rsb r4, r1, #0
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	ldr r1, [r6, #0x20]
 	cmp r0, r1
 	movlt r0, #0
@@ -9519,7 +9519,7 @@ ov00_func_0221A50C: @ 0x0221A50C
 	cmp r1, #4
 	bge .L_0221A5D0
 	ldr r0, ov00_data_0221A810
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r2, ov00_data_0221A80C
 	ldr r1, ov00_data_0221A814
 	ldr r2, [r2, #0x128]
@@ -9544,7 +9544,7 @@ ov00_func_0221A50C: @ 0x0221A50C
 	popeq {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, r8
 	ldr r6, [r8, #0x3b4]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r2, [r7, #0x2c]
 	mov r1, r0
 	str r2, [sp]
@@ -9566,7 +9566,7 @@ ov00_func_0221A50C: @ 0x0221A50C
 .L_0221A644:
 	ldr r4, [r4, #4]
 	mov r0, r8
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	mov r1, r4
 	lsl r0, r0, #5
 	bl _s32_div_f
@@ -9596,7 +9596,7 @@ ov00_func_0221A50C: @ 0x0221A50C
 	cmp r0, #0x3e8
 	blt .L_0221A6D8
 	mov r0, r8
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp r0, #0x7d0
 	movlt r1, #0x64
 	movge r1, #0x1f4
@@ -9612,7 +9612,7 @@ ov00_func_0221A50C: @ 0x0221A50C
 	addeq r4, r0, #0xa
 .L_0221A6F4:
 	mov r0, r8
-	bl ov00_func_0221B750
+	bl PlayerCtl_GetCashPlusStock
 	cmp r0, r4
 	movlt r0, #1
 	addlt sp, sp, #4
@@ -9653,10 +9653,10 @@ ov00_func_0221A50C: @ 0x0221A50C
 	cmp r0, #7
 	beq .L_0221A7EC
 	mov r0, r8
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	mov r1, r0
 	ldr r0, ov00_data_0221A810
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r2, ov00_data_0221A80C
 	mov r1, #0x5a
 	ldr r3, [r2, #0x128]

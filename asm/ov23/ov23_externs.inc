@@ -114,8 +114,8 @@
 	.type func_02033290, %function
 	.set func_02033304, 0x02033304
 	.type func_02033304, %function
-	.set func_0203833C, 0x0203833C
-	.type func_0203833C, %function
+	.set Player_AddCash, 0x0203833C
+	.type Player_AddCash, %function
 	.set func_0203B4BC, 0x0203B4BC
 	.type func_0203B4BC, %function
 	.set func_0203B52C, 0x0203B52C

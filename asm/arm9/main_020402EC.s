@@ -5703,8 +5703,8 @@ Msg_AppendUtf16String: @ 0x020449C0
 	add r0, r5, r4, lsl #1
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02044A10
-func_02044A10: @ 0x02044A10
+	arm_func_start Msg_AppendDecimal
+Msg_AppendDecimal: @ 0x02044A10
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x28
 	movs r7, r0

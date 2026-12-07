@@ -5857,7 +5857,7 @@ ov21_func_02255CF4: @ 0x02255CF4
 	bl ov21_func_02253F44
 	mov r1, r0
 	ldr r0, [r4, #0x24]
-	bl func_0203833C
+	bl Player_AddCash
 	pop {r4, pc}
 .L_02255D68:
 	ldr r0, [r4, #0x24]

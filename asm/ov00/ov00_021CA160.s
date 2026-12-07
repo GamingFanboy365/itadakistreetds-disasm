@@ -2734,7 +2734,7 @@ ov00_func_021CC370: @ 0x021CC370
 	ldr r0, ov00_data_021CC3C8
 	mov r1, r3
 	mov r4, r2
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	str r0, [r6, #0x3c]
 	mov r0, #0
 	str r0, [r6, #0x40]
@@ -2981,7 +2981,7 @@ ov00_func_021CC678: @ 0x021CC678
 	ldr r0, ov00_data_021CC6D8
 	mov r1, r3
 	mov r4, r2
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	str r0, [r6, #0x3c]
 	mov r0, #0
 	str r0, [r6, #0x40]
@@ -5025,7 +5025,7 @@ Chance_SpecialBonus: @ 0x021CDF10
 	bl BoardMsg_ShowMsg
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #0x40]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x64
 	bl func_0203215C
 	mov r0, #3
@@ -6165,7 +6165,7 @@ ov00_func_021CEE80: @ 0x021CEE80
 	orreq r0, r0, #0x1c00
 	beq .L_021CEF28
 	mov r0, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8e]
 	ldr r1, [r5]
@@ -6224,7 +6224,7 @@ ov00_func_021CEF60: @ 0x021CEF60
 	ldr r0, ov00_data_021CEFE0
 	lsl r1, r1, #0x16
 	lsr r1, r1, #0x1d
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x160]
 	and r0, r0, #0xff
 	pop {r3, pc}
@@ -6684,7 +6684,7 @@ ChanceEvt_Warp: @ 0x021CF310
 	bne .L_021CF52C
 	ldr r0, [r4, #0x28]
 	mov r1, #0x64
-	bl func_02038364
+	bl Player_SubCash
 .L_021CF52C:
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0x65
@@ -6848,13 +6848,13 @@ ov00_func_021CF6B0: @ 0x021CF6B0
 	moveq r1, #0x64
 	movne r1, #0x32
 	mov r0, r5
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r4, #0x3c]
 	cmp r0, #4
 	moveq r1, #0x64
 	ldr r0, [r4, #0x28]
 	movne r1, #0x32
-	bl func_02038364
+	bl Player_SubCash
 	ldr r1, [r4, #0xb8]
 	add r0, r5, #0x100
 	add r1, r1, #1
@@ -7099,7 +7099,7 @@ ov00_func_021CF978: @ 0x021CF978
 	bl ov00_func_021CA8F8
 	ldr r0, [r4, #0x28]
 	mov r1, r5
-	bl func_0203833C
+	bl Player_AddCash
 .L_021CFA50:
 	mov r0, #0x19
 	pop {r3, r4, r5, pc}
@@ -7159,7 +7159,7 @@ ChanceEvt_Pay30GPerPlayer: @ 0x021CFA88
 	bl ov00_func_021D3CEC
 	mov r1, r0
 	ldr r0, [r4, #0x28]
-	bl func_02038364
+	bl Player_SubCash
 	mov r0, #0x19
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -7331,7 +7331,7 @@ ChanceEvt_Income: @ 0x021CFCA4
 	bl func_02038724
 	asr r1, r0, #1
 	ldr r0, [r4, #0x28]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x19
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -8149,7 +8149,7 @@ ChanceEvt_Income27GPerShop: @ 0x021D0688
 	mov r1, #0x1b
 	mul r1, r0, r1
 	ldr r0, [r4, #0x28]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x19
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -8757,10 +8757,10 @@ ChanceEvt_PayPerShare: @ 0x021D0DC8
 	movne r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, r2
-	bl func_020385B0
+	bl Player_CountShares
 	lsl r1, r0, #1
 	ldr r0, [r5, #0x28]
-	bl func_02038364
+	bl Player_SubCash
 	mov r0, #0x19
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D0E54
@@ -9041,7 +9041,7 @@ ChanceEvt_Pay20GPerShop: @ 0x021D1144
 	mov r1, #0x14
 	mul r1, r0, r1
 	ldr r0, [r5, #0x28]
-	bl func_02038364
+	bl Player_SubCash
 	mov r0, #0x19
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D11E0
@@ -9072,7 +9072,7 @@ ChanceEvt_Pay150G: @ 0x021D11EC
 	popne {r3, pc}
 	ldr r0, [r0, #0x28]
 	mov r1, #0x96
-	bl func_02038364
+	bl Player_SubCash
 	mov r0, #0x19
 	pop {r3, pc}
 	.global ov00_data_021D1234
@@ -9271,7 +9271,7 @@ ChanceEvt_PayToGoToBank: @ 0x021D13D8
 	popeq {r4, pc}
 	ldr r0, [r4, #0x28]
 	mov r1, #0x64
-	bl func_02038364
+	bl Player_SubCash
 .L_021D14B4:
 	ldr r0, [r4, #0x28]
 	mov r2, #0
@@ -9370,7 +9370,7 @@ ov00_func_021D1520: @ 0x021D1520
 	moveq r5, #5
 	ldr r0, [r4, #0x28]
 	movne r5, #0xa
-	bl func_02038560
+	bl Player_CalcStockValue
 	ldr r1, ov00_data_021D165C
 	mov r2, #0
 	strh r2, [r1]
@@ -9385,7 +9385,7 @@ ov00_func_021D1520: @ 0x021D1520
 	ldr r1, ov00_data_021D1660
 	ldr r0, [r4, #0x28]
 	ldr r1, [r1]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x19
 	pop {r3, r4, r5, pc}
 .L_021D163C:
@@ -9903,7 +9903,7 @@ ChanceEvt_PrizeMoney: @ 0x021D1BF8
 	bl func_020386A0
 	ldr r0, [r4, #0x28]
 	ldr r1, [sp, #0x10]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x19
 	add sp, sp, #0x14
 	pop {r3, r4, pc}
@@ -9951,7 +9951,7 @@ ChanceEvt_Income20GPerShop: @ 0x021D1C88
 	mov r1, #0x14
 	mul r1, r0, r1
 	ldr r0, [r4, #0x28]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x19
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -10032,7 +10032,7 @@ ChanceEvt_Income500Or50: @ 0x021D1D24
 	bne .L_021D1E24
 	ldr r0, [r4, #0x28]
 	mov r1, #0x1f4
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x1f4
 	str r0, [sp]
 	ldr r1, [r4, #0x28]
@@ -10046,7 +10046,7 @@ ChanceEvt_Income500Or50: @ 0x021D1D24
 	bne .L_021D1E54
 	ldr r0, [r4, #0x28]
 	mov r1, #0x32
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x32
 	str r0, [sp]
 	ldr r1, [r4, #0x28]

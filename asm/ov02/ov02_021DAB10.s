@@ -908,7 +908,7 @@ ov02_func_021DB594: @ 0x021DB594
 	add r8, r8, #6
 	blt .L_021DB69C
 	mov r0, r7
-	bl func_02038648
+	bl Player_CountShops
 	ldr r3, ov02_data_021DBC24
 	ldr r1, ov02_data_021DBC2C
 	mov r2, #0
@@ -929,7 +929,7 @@ ov02_func_021DB594: @ 0x021DB594
 	cmp r2, #3
 	blt .L_021DB710
 	mov r0, r7
-	bl func_020385B0
+	bl Player_CountShares
 	ldr r3, ov02_data_021DBC24
 	ldr r1, ov02_data_021DBC2C
 	mov r2, #0

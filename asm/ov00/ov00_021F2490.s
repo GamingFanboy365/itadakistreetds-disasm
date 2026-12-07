@@ -846,10 +846,10 @@ ov00_func_021F2E8C: @ 0x021F2E8C
 	bl func_020354E0
 	str r0, [r8, #4]
 	mov r0, r5
-	bl func_02038648
+	bl Player_CountShops
 	str r0, [r8, #8]
 	mov r0, r5
-	bl func_020385B0
+	bl Player_CountShares
 	add r1, r5, #0x164
 	str r0, [r8, #0xc]
 	mov r0, sb
@@ -2431,7 +2431,7 @@ ov00_func_021F4314: @ 0x021F4314
 	bl TextSprite_SetString
 	ldr r1, [r4, #0x160]
 	mov r0, fp
-	bl func_020AEE28
+	bl District_CountSquaresOwnedBy
 	mov r2, r0
 	ldr r0, [sp, #4]
 	mov r1, #0
@@ -4296,7 +4296,7 @@ ov00_func_021F5BB8: @ 0x021F5BB8
 	bl func_02034FE4
 	mov r1, r0
 	ldr r0, [r4, #0x20]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r4, #0x30]
 	ldr r2, [r4, #0x34]
 	ldrh r1, [r0, #0x20]
@@ -4314,7 +4314,7 @@ ov00_func_021F5BB8: @ 0x021F5BB8
 	bl func_02035028
 	mov r1, r0
 	ldr r0, [r4, #0x20]
-	bl func_0203833C
+	bl Player_AddCash
 .L_021F5D20:
 	mov r0, r4
 	mov r1, #7
@@ -7858,7 +7858,7 @@ ov00_func_021F8A04: @ 0x021F8A04
 	mov r4, r0
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r4, #0x30]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0
 	beq .L_021F8A8C
@@ -7886,11 +7886,11 @@ ov00_func_021F8A04: @ 0x021F8A04
 	bne .L_021F8A84
 	ldrh r1, [ip, #0x14]
 	add r1, r1, r1, lsl #1
-	bl func_0203833C
+	bl Player_AddCash
 	b .L_021F8A8C
 .L_021F8A84:
 	ldr r1, [r4, #0x30]
-	bl func_0203833C
+	bl Player_AddCash
 .L_021F8A8C:
 	mov r0, r4
 	bl ov00_func_021F8D58
@@ -7953,7 +7953,7 @@ ov00_func_021F8B38: @ 0x021F8B38
 	mov r4, r0
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r4, #0x30]
-	bl func_02038364
+	bl Player_SubCash
 	mov r0, r4
 	bl ov00_func_021F8D58
 	ldr r0, [r4, #0x1c]
@@ -8681,7 +8681,7 @@ ov00_func_021F940C: @ 0x021F940C
 	bl func_0203215C
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x28]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #1
 	str r0, [r4, #0x2c]
 	ldr r0, [r4, #0x14]
@@ -9245,7 +9245,7 @@ Invest_Cancelled: @ 0x021F9AC0
 	bne .L_021F9B60
 	ldr r0, [r5, #0x20]
 	mov r1, #0x64
-	bl func_02038364
+	bl Player_SubCash
 .L_021F9B60:
 	mov r0, r5
 	mov r1, #3
@@ -9458,7 +9458,7 @@ Invest_AskInvest: @ 0x021F9D34
 	bne .L_021F9DD0
 	ldr r0, [r5, #0x20]
 	mov r1, #0x64
-	bl func_0203833C
+	bl Player_AddCash
 .L_021F9DD0:
 	mov r2, #0
 	ldr r0, ov00_data_021FA258

@@ -1626,7 +1626,7 @@ ov00_func_021E3634: @ 0x021E3634
 	ldr r1, [r1, #0x28]
 	mov r4, r0
 	add r1, r2, r1
-	bl func_0203833C
+	bl Player_AddCash
 	add r2, r7, r6, lsl #3
 	add r6, r6, #1
 	ldr r1, [r4, #0x220]
@@ -2090,13 +2090,13 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, [r7, #0x10]
 	ldr r1, [r7, #0x1c]
 	ldr r2, [r2, #0x160]
-	bl func_020383B4
+	bl Player_SubCashAndCount
 .L_021E3CDC:
 	ldr r2, [r7, #0x10]
 	ldr r0, [r7, #0x18]
 	ldr r1, [r7, #0x1c]
 	ldr r2, [r2, #0x160]
-	bl func_0203838C
+	bl Player_AddCashAndCount
 	ldr r1, [r7, #0x18]
 	ldr r0, ov00_data_021E41B8
 	mov r2, #0xc000
@@ -2368,7 +2368,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	strlt r0, [r7, #0x1c]
 	ldr r0, [r7, #0x10]
 	ldr r1, [r7, #0x1c]
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r1, [r7, #0x1c]
 	ldr r0, ov00_data_021E41AC
 	str r1, [sp]
@@ -4402,13 +4402,13 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	ldr r0, [sb, #0x14]
 	ldr r1, [sb, #0x44]
 	ldr r2, [r2, #0x160]
-	bl func_020383B4
+	bl Player_SubCashAndCount
 .L_021E5978:
 	ldr r2, [sb, #0x14]
 	ldr r0, [sb, #0x40]
 	ldr r1, [sb, #0x44]
 	ldr r2, [r2, #0x160]
-	bl func_0203838C
+	bl Player_AddCashAndCount
 	ldr r0, [sb, #0x14]
 	ldr r1, [sb, #0x44]
 	bl func_0203E238
@@ -4640,7 +4640,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	str r0, [r1, #0x10]
 	ldr r0, [r4, #0x14]
 	ldr r1, [r4, #0x28]
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r4, #0x14]
 	mov r1, #0x64
 	bl func_0203524C

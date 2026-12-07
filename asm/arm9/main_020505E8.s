@@ -847,26 +847,26 @@ data_02051078: @ 0x02051078
 	.word 0x022281C0
 	.global data_0205107C
 data_0205107C: @ 0x0205107C
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
-	arm_func_start func_02051080
-func_02051080: @ 0x02051080
+	arm_func_start MsgCC12_InsertOtherPlayerCount
+MsgCC12_InsertOtherPlayerCount: @ 0x02051080
 	push {r4, lr}
 	ldr r1, data_020510A8
 	mov r4, r0
 	ldr r0, [r1, #0x38]
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl func_020356DC
+	bl Game_CountOtherPlayers
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_020510A8
 data_020510A8: @ 0x020510A8
 	.word 0x02228CD8
 
-	arm_func_start func_020510AC
-func_020510AC: @ 0x020510AC
+	arm_func_start MsgCC13_InsertNx11xPlayers
+MsgCC13_InsertNx11xPlayers: @ 0x020510AC
 	push {r3, r4, r5, lr}
 	ldr r1, data_020510E8
 	ldr r2, data_020510EC
@@ -875,12 +875,12 @@ func_020510AC: @ 0x020510AC
 	add r0, r1, #0x100
 	ldrsh r0, [r0, #0x8c]
 	ldr r4, [r2, #0x20]
-	bl func_020356DC
+	bl Game_CountOtherPlayers
 	mov r1, #0xb
 	mul r1, r0, r1
 	mul r0, r4, r1
 	mov r1, r5
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r3, r4, r5, pc}
 	.global data_020510E8
 data_020510E8: @ 0x020510E8
@@ -889,27 +889,27 @@ data_020510E8: @ 0x020510E8
 data_020510EC: @ 0x020510EC
 	.word 0x022281C0
 
-	arm_func_start func_020510F0
-func_020510F0: @ 0x020510F0
+	arm_func_start MsgCC14_Insert30xPlayers
+MsgCC14_Insert30xPlayers: @ 0x020510F0
 	push {r4, lr}
 	ldr r1, data_02051124
 	mov r4, r0
 	ldr r0, [r1, #0x38]
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl func_020356DC
+	bl Game_CountOtherPlayers
 	mov r1, #0x1e
 	mul r1, r0, r1
 	mov r0, r1
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_02051124
 data_02051124: @ 0x02051124
 	.word 0x02228CD8
 
-	arm_func_start func_02051128
-func_02051128: @ 0x02051128
+	arm_func_start MsgCC15_InsertNx50
+MsgCC15_InsertNx50: @ 0x02051128
 	ldr r1, data_02051144
 	mov r2, #0x32
 	ldr r3, [r1, #0x20]
@@ -922,10 +922,10 @@ data_02051144: @ 0x02051144
 	.word 0x022281C0
 	.global data_02051148
 data_02051148: @ 0x02051148
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
-	arm_func_start func_0205114C
-func_0205114C: @ 0x0205114C
+	arm_func_start MsgCC16_InsertNx100
+MsgCC16_InsertNx100: @ 0x0205114C
 	ldr r1, data_02051168
 	mov r2, #0x64
 	ldr r3, [r1, #0x20]
@@ -938,10 +938,10 @@ data_02051168: @ 0x02051168
 	.word 0x022281C0
 	.global data_0205116C
 data_0205116C: @ 0x0205116C
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
-	arm_func_start func_02051170
-func_02051170: @ 0x02051170
+	arm_func_start MsgCC17_InsertHalfArg
+MsgCC17_InsertHalfArg: @ 0x02051170
 	ldr r2, data_02051194
 	mov r1, r0
 	ldr r0, [r2]
@@ -956,10 +956,10 @@ data_02051194: @ 0x02051194
 	.word 0x021BA070
 	.global data_02051198
 data_02051198: @ 0x02051198
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
-	arm_func_start func_0205119C
-func_0205119C: @ 0x0205119C
+	arm_func_start MsgCC1A_InsertPlayerShopCount
+MsgCC1A_InsertPlayerShopCount: @ 0x0205119C
 	push {r4, lr}
 	ldr r1, data_020511D0
 	mov r4, r0
@@ -969,9 +969,9 @@ func_0205119C: @ 0x0205119C
 	str r2, [r1]
 	ldr r1, [r2, #-4]
 	bl ext_arm_021D69B8
-	bl func_02038648
+	bl Player_CountShops
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_020511D0
 data_020511D0: @ 0x020511D0
@@ -980,90 +980,90 @@ data_020511D0: @ 0x020511D0
 data_020511D4: @ 0x020511D4
 	.word 0x02228CD8
 
-	arm_func_start func_020511D8
-func_020511D8: @ 0x020511D8
+	arm_func_start MsgCC1B_InsertShopCountx27
+MsgCC1B_InsertShopCountx27: @ 0x020511D8
 	push {r4, lr}
 	ldr r1, data_02051204
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_02038648
+	bl Player_CountShops
 	mov r1, #0x1b
 	mul r1, r0, r1
 	mov r0, r1
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_02051204
 data_02051204: @ 0x02051204
 	.word 0x02228CD8
 
-	arm_func_start func_02051208
-func_02051208: @ 0x02051208
+	arm_func_start MsgCC1D_InsertShareCount
+MsgCC1D_InsertShareCount: @ 0x02051208
 	push {r4, lr}
 	ldr r1, data_02051228
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_020385B0
+	bl Player_CountShares
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_02051228
 data_02051228: @ 0x02051228
 	.word 0x02228CD8
 
-	arm_func_start func_0205122C
-func_0205122C: @ 0x0205122C
+	arm_func_start MsgCC1E_InsertShareCountx2
+MsgCC1E_InsertShareCountx2: @ 0x0205122C
 	push {r4, lr}
 	ldr r1, data_02051250
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_020385B0
+	bl Player_CountShares
 	mov r1, r4
 	lsl r0, r0, #1
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_02051250
 data_02051250: @ 0x02051250
 	.word 0x02228CD8
 
-	arm_func_start func_02051254
-func_02051254: @ 0x02051254
+	arm_func_start MsgCC1F_InsertShopCountx20
+MsgCC1F_InsertShopCountx20: @ 0x02051254
 	push {r4, lr}
 	ldr r1, data_02051280
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_02038648
+	bl Player_CountShops
 	mov r1, #0x14
 	mul r1, r0, r1
 	mov r0, r1
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_02051280
 data_02051280: @ 0x02051280
 	.word 0x02228CD8
 
-	arm_func_start func_02051284
-func_02051284: @ 0x02051284
+	arm_func_start MsgCC20_InsertStockValue
+MsgCC20_InsertStockValue: @ 0x02051284
 	push {r4, lr}
 	ldr r1, data_020512A4
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_02038560
+	bl Player_CalcStockValue
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_020512A4
 data_020512A4: @ 0x020512A4
 	.word 0x02228CD8
 
-	arm_func_start func_020512A8
-func_020512A8: @ 0x020512A8
+	arm_func_start MsgCC21_InsertStockValueDiv10
+MsgCC21_InsertStockValueDiv10: @ 0x020512A8
 	push {r4, lr}
 	ldr r1, data_020512F8
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_02038560
+	bl Player_CalcStockValue
 	ldr r1, data_020512FC
 	mov r2, #0
 	strh r2, [r1]
@@ -1078,7 +1078,7 @@ func_020512A8: @ 0x020512A8
 	ldr r0, data_02051300
 	mov r1, r4
 	ldr r0, [r0]
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_020512F8
 data_020512F8: @ 0x020512F8
@@ -1090,13 +1090,13 @@ data_020512FC: @ 0x020512FC
 data_02051300: @ 0x02051300
 	.word 0x040002A0
 
-	arm_func_start func_02051304
-func_02051304: @ 0x02051304
+	arm_func_start MsgCC22_InsertStockValueDiv5
+MsgCC22_InsertStockValueDiv5: @ 0x02051304
 	push {r4, lr}
 	ldr r1, data_02051354
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_02038560
+	bl Player_CalcStockValue
 	ldr r1, data_02051358
 	mov r2, #0
 	strh r2, [r1]
@@ -1111,7 +1111,7 @@ func_02051304: @ 0x02051304
 	ldr r0, data_0205135C
 	mov r1, r4
 	ldr r0, [r0]
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_02051354
 data_02051354: @ 0x02051354
@@ -1138,7 +1138,7 @@ data_02051380: @ 0x02051380
 	.word 0x021BA070
 	.global data_02051384
 data_02051384: @ 0x02051384
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start MsgCC24_InsertTableString
 MsgCC24_InsertTableString: @ 0x02051388
@@ -1175,7 +1175,7 @@ data_020513DC: @ 0x020513DC
 	.word 0x021BA070
 	.global data_020513E0
 data_020513E0: @ 0x020513E0
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_020513E4
 func_020513E4: @ 0x020513E4
@@ -1192,22 +1192,22 @@ data_02051404: @ 0x02051404
 	.word 0x021BA070
 	.global data_02051408
 data_02051408: @ 0x02051408
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
-	arm_func_start func_0205140C
-func_0205140C: @ 0x0205140C
+	arm_func_start MsgCC27_Insert100xPlayers
+MsgCC27_Insert100xPlayers: @ 0x0205140C
 	push {r4, lr}
 	ldr r1, data_02051440
 	mov r4, r0
 	ldr r0, [r1, #0x38]
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl func_020356DC
+	bl Game_CountOtherPlayers
 	mov r1, #0x64
 	mul r1, r0, r1
 	mov r0, r1
 	mov r1, r4
-	bl func_02044A10
+	bl Msg_AppendDecimal
 	pop {r4, pc}
 	.global data_02051440
 data_02051440: @ 0x02051440
@@ -1228,7 +1228,7 @@ data_02051464: @ 0x02051464
 	.word 0x021BA070
 	.global data_02051468
 data_02051468: @ 0x02051468
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_0205146C
 func_0205146C: @ 0x0205146C
@@ -1245,7 +1245,7 @@ data_0205148C: @ 0x0205148C
 	.word 0x021BA070
 	.global data_02051490
 data_02051490: @ 0x02051490
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_02051494
 func_02051494: @ 0x02051494
@@ -1262,7 +1262,7 @@ data_020514B4: @ 0x020514B4
 	.word 0x021BA070
 	.global data_020514B8
 data_020514B8: @ 0x020514B8
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_020514BC
 func_020514BC: @ 0x020514BC
@@ -1279,7 +1279,7 @@ data_020514DC: @ 0x020514DC
 	.word 0x021BA070
 	.global data_020514E0
 data_020514E0: @ 0x020514E0
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_020514E4
 func_020514E4: @ 0x020514E4
@@ -1296,7 +1296,7 @@ data_02051504: @ 0x02051504
 	.word 0x021BA070
 	.global data_02051508
 data_02051508: @ 0x02051508
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_0205150C
 func_0205150C: @ 0x0205150C
@@ -1346,7 +1346,7 @@ data_02051578: @ 0x02051578
 	.word 0x021BA070
 	.global data_0205157C
 data_0205157C: @ 0x0205157C
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_02051580
 func_02051580: @ 0x02051580
@@ -1363,7 +1363,7 @@ data_020515A0: @ 0x020515A0
 	.word 0x021BA070
 	.global data_020515A4
 data_020515A4: @ 0x020515A4
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_020515A8
 func_020515A8: @ 0x020515A8
@@ -1403,7 +1403,7 @@ data_020515EC: @ 0x020515EC
 	.word 0x021BA624
 	.global data_020515F0
 data_020515F0: @ 0x020515F0
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_020515F4
 func_020515F4: @ 0x020515F4
@@ -1417,7 +1417,7 @@ data_02051608: @ 0x02051608
 	.word 0x021BA624
 	.global data_0205160C
 data_0205160C: @ 0x0205160C
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_02051610
 func_02051610: @ 0x02051610
@@ -1467,7 +1467,7 @@ data_0205165C: @ 0x0205165C
 	.word 0x021BA070
 	.global data_02051660
 data_02051660: @ 0x02051660
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_02051664
 func_02051664: @ 0x02051664
@@ -1484,7 +1484,7 @@ data_02051684: @ 0x02051684
 	.word 0x021BA070
 	.global data_02051688
 data_02051688: @ 0x02051688
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start MsgCC41_InsertTableString
 MsgCC41_InsertTableString: @ 0x0205168C
@@ -1521,7 +1521,7 @@ data_020516E0: @ 0x020516E0
 	.word 0x021BA070
 	.global data_020516E4
 data_020516E4: @ 0x020516E4
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_020516E8
 func_020516E8: @ 0x020516E8
@@ -1558,7 +1558,7 @@ data_0205173C: @ 0x0205173C
 	.word 0x021BA070
 	.global data_02051740
 data_02051740: @ 0x02051740
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_02051744
 func_02051744: @ 0x02051744
@@ -1627,7 +1627,7 @@ data_020517EC: @ 0x020517EC
 	.word 0x021BA070
 	.global data_020517F0
 data_020517F0: @ 0x020517F0
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_020517F4
 func_020517F4: @ 0x020517F4
@@ -1673,7 +1673,7 @@ data_02051854: @ 0x02051854
 	.word 0x021BA070
 	.global data_02051858
 data_02051858: @ 0x02051858
-	.word func_02044A10
+	.word Msg_AppendDecimal
 
 	arm_func_start func_0205185C
 func_0205185C: @ 0x0205185C

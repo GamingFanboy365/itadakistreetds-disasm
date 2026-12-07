@@ -2682,7 +2682,7 @@ ov20_func_022534E4: @ 0x022534E4
 	mov r1, #0x1f4
 	mov r0, r4
 	mul r1, r2, r1
-	bl func_0203833C
+	bl Player_AddCash
 	ldrb r2, [r4, #0x21c]
 	ldr r0, ov20_data_022536B8
 	lsl r1, r5, #1
@@ -2734,7 +2734,7 @@ ov20_func_022534E4: @ 0x022534E4
 	mov r1, #0x64
 	mov r0, r4
 	mul r1, r2, r1
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, ov20_data_022536B8
 	lsl r1, r5, #1
 	mov r2, #4
@@ -2751,7 +2751,7 @@ ov20_func_022534E4: @ 0x022534E4
 	mov r1, #0x1e
 	mov r0, r4
 	mul r1, r2, r1
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r1, ov20_data_022536B8
 	lsl r2, r5, #1
 	mov r0, #5
@@ -2765,7 +2765,7 @@ ov20_func_022534E4: @ 0x022534E4
 	mov r1, #0xa
 	mov r0, r4
 	mul r1, r2, r1
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r1, ov20_data_022536B8
 	lsl r2, r5, #1
 	mov r0, #6

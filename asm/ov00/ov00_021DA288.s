@@ -1114,7 +1114,7 @@ ov00_func_021DAF08: @ 0x021DAF08
 	bl func_0203FBAC
 	ldrh r1, [r4, #0xc8]
 	ldr r0, [r4, #0xc0]
-	bl func_02038364
+	bl Player_SubCash
 	ldrh r1, [r4, #0xc8]
 	mov r0, r5
 	mov r2, #0
@@ -2367,7 +2367,7 @@ ov00_func_021DBD3C: @ 0x021DBD3C
 	mov r0, r4
 	mla r5, ip, r1, r2
 	ldrh r1, [r5, #0x14]
-	bl func_02038364
+	bl Player_SubCash
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0
@@ -2483,7 +2483,7 @@ ov00_func_021DBE88: @ 0x021DBE88
 	bl func_02034FE4
 	mov r1, r0
 	mov r0, r4
-	bl func_02038364
+	bl Player_SubCash
 	mov r0, #0
 	pop {r4, pc}
 	.global ov00_data_021DBEE0
@@ -2728,10 +2728,10 @@ ov00_func_021DC12C: @ 0x021DC12C
 	cmp r1, #0
 	bge .L_021DC174
 	rsb r1, r1, #0
-	bl func_02038364
+	bl Player_SubCash
 	b .L_021DC178
 .L_021DC174:
-	bl func_0203833C
+	bl Player_AddCash
 .L_021DC178:
 	mov r0, #0
 	pop {r3, pc}
@@ -10523,7 +10523,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 .L_021E1ED0:
 	ldr r1, [r6, #0x20]
 	mov r0, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r5, r0
 	ldr r0, [r5, #0x1cc]
 	lsl r0, r0, #0x1e

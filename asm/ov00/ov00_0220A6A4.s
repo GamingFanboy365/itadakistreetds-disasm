@@ -1940,7 +1940,7 @@ ov00_func_0220BCB4: @ 0x0220BCB4
 .L_0220BD28:
 	mov r0, r5
 	mov r1, r8
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r1, r0, #0x100
 	ldrsh r2, [r1, #0xbe]
 	cmp r2, #0xff
@@ -2701,7 +2701,7 @@ ov00_func_0220C574: @ 0x0220C574
 .L_0220C594:
 	ldr r1, [r1, #0x3e8]
 	ldr r0, ov00_data_0220C5FC
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r1, r0
 	ldr r0, ov00_data_0220C600
 	bl ov00_func_022069E4
@@ -4327,7 +4327,7 @@ ov00_func_0220D8EC: @ 0x0220D8EC
 	beq .L_0220DA3C
 	ldr r0, ov00_data_0220DBF0
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r7, [r0, #8]
 	ldr r8, [r0, #0x2c4]
 	cmp r7, #0x19
@@ -4411,7 +4411,7 @@ ov00_func_0220D8EC: @ 0x0220D8EC
 .L_0220DAC0:
 	ldr r0, ov00_data_0220DBF0
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r4, [r0, #8]
 	cmp r4, #0x19
 	addge sp, sp, #0x20
@@ -4466,7 +4466,7 @@ ov00_func_0220D8EC: @ 0x0220D8EC
 	cmp r1, r0
 	beq .L_0220DBD8
 	ldr r0, ov00_data_0220DBF0
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r2, r0
 	ldr r0, [r2, #0x160]
 	add r3, sp, #0x10
@@ -4570,7 +4570,7 @@ ov00_func_0220DC00: @ 0x0220DC00
 	beq .L_0220DE18
 	mov r0, r6
 	mov r1, sb
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov fp, r0
 	add r0, fp, #0x100
 	ldrsh r0, [r0, #0xbe]
@@ -4589,7 +4589,7 @@ ov00_func_0220DC00: @ 0x0220DC00
 	beq .L_0220DE00
 	mov r0, r6
 	mov r1, sl
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r5, r0
 	add r0, r5, #0x100
 	ldrsh r0, [r0, #0xbe]
@@ -4689,7 +4689,7 @@ ov00_func_0220DC00: @ 0x0220DC00
 	cmp r1, r7
 	beq .L_0220DEE4
 	mov r0, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [sp, #0x28]
 	ldr r2, [r0, #0x160]
 	add r1, r1, r6, lsl #2
@@ -4929,12 +4929,12 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	mov r7, #0
 .L_0220E1E8:
 	mov r0, sl
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r7, r0
 	beq .L_0220E244
 	mov r0, r6
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [r0, #8]
 	cmp r1, #0x19
 	bge .L_0220E244
@@ -5378,7 +5378,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	movmi r4, #3
 	ldr r0, ov00_data_0220EE54
 	mov r1, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, ov00_data_0220EE78
 	ldr r2, [r0, #0x19c]
 	ldr r0, [r1, r4, lsl #2]
@@ -5740,7 +5740,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	bl func_02039990
 	mov r1, r0
 	ldr r0, ov00_data_0220EE54
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r5, r0
 	bl ov00_func_0221268C
 	add r2, r0, #0x95
@@ -5829,7 +5829,7 @@ ov00_func_0220EE80: @ 0x0220EE80
 .L_0220EEBC:
 	mov r0, r5
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x19c]
 	str r0, [r4, r6, lsl #2]
 	add r6, r6, #1
@@ -5909,7 +5909,7 @@ ov00_func_0220EEE8: @ 0x0220EEE8
 .L_0220EFD8:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r1, sb, r6, lsl #2
 	ldr r0, [r0, #0x198]
 	add r6, r6, #1
@@ -6357,7 +6357,7 @@ ov00_func_0220F59C: @ 0x0220F59C
 .L_0220F628:
 	mov r0, r6
 	mov r1, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r1, r5, r4, lsl #1
 	add r0, r0, #0x100
 	add r4, r4, #1
@@ -6370,7 +6370,7 @@ ov00_func_0220F59C: @ 0x0220F59C
 	mov r0, r5
 	ldr r1, [r1, #0x19c]
 	str r1, [r5, #0x620]
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r2, ov00_data_0220F6C8
 	mov r1, r0
 	ldr r0, [r2]
@@ -6388,7 +6388,7 @@ ov00_func_0220F59C: @ 0x0220F59C
 .L_0220F6A0:
 	mov r0, r6
 	mov r1, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x19c]
 	str r0, [r5, r4, lsl #2]
 	add r4, r4, #1
@@ -6445,7 +6445,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	beq .L_0220F768
 	ldr r0, ov00_data_02210698
 	mov r1, r5
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 .L_0220F768:
 	mov r0, sb
 	ldr r1, [r0]
@@ -6482,7 +6482,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	add r0, sb, #0x600
 	ldrsh r1, [r0, #0x70]
 	ldr r0, ov00_data_02210698
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r5, r0
 	ldr r1, [sb, #0x60]
 	mov r0, r8
@@ -6499,7 +6499,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	cmp r7, #0
 	ble .L_0220F8B0
 	mov r0, sb
-	bl ov00_func_0221B770
+	bl PlayerCtl_GetTotalAssets
 	lsl r1, r0, #1
 	ldr r2, ov00_data_0221069C
 	lsr r0, r1, #0x1f
@@ -6535,7 +6535,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	ble .L_0220F8E4
 	mov r0, sb
 	ldr r7, [sb, #0x664]
-	bl ov00_func_0221B770
+	bl PlayerCtl_GetTotalAssets
 	mov r1, #0x14
 	mul r1, r0, r1
 	ldr r2, ov00_data_0221069C
@@ -6549,7 +6549,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	ble .L_0220F974
 	mov r0, sb
 	ldr r7, [sb, #0x664]
-	bl ov00_func_0221B770
+	bl PlayerCtl_GetTotalAssets
 	mov r1, #0xa
 	mul r1, r0, r1
 	ldr r2, ov00_data_0221069C
@@ -6585,7 +6585,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	cmp r7, #0
 	ble .L_0220FA00
 	mov r0, sb
-	bl ov00_func_0221B770
+	bl PlayerCtl_GetTotalAssets
 	mov r1, #0x14
 	mul r1, r0, r1
 	ldr r2, ov00_data_0221069C
@@ -6930,7 +6930,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	mvn r7, #0
 	bne .L_0220FF84
 	mov r0, sb
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	ldr r1, [r5, #0x34]
 	add r0, r1, r0, lsl #2
 	ldr r8, [r0, #0x40]
@@ -6990,7 +6990,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	cmp r8, #0
 	blt .L_0220FF8C
 	mov r0, sb
-	bl ov00_func_0221B72C
+	bl PlayerCtl_GetPlayerIndex
 	cmp r8, r0
 	beq .L_0220FF8C
 	ldr r1, [r5, #0x34]
@@ -7808,7 +7808,7 @@ ov00_func_02210774: @ 0x02210774
 	cmp r5, #0
 	ble .L_022108DC
 	mov r0, sb
-	bl ov00_func_0221B770
+	bl PlayerCtl_GetTotalAssets
 	mov r1, #0x14
 	mul r1, r0, r1
 	ldr r2, ov00_data_02211784
@@ -7822,7 +7822,7 @@ ov00_func_02210774: @ 0x02210774
 	ble .L_02210940
 	mov r0, sb
 	ldr r5, [sb, #0x664]
-	bl ov00_func_0221B770
+	bl PlayerCtl_GetTotalAssets
 	mov r1, #0xa
 	mul r1, r0, r1
 	ldr r2, ov00_data_02211784
@@ -7847,7 +7847,7 @@ ov00_func_02210774: @ 0x02210774
 	cmp r5, #0
 	ble .L_022109A0
 	mov r0, sb
-	bl ov00_func_0221B770
+	bl PlayerCtl_GetTotalAssets
 	mov r1, #0x14
 	mul r1, r0, r1
 	ldr r2, ov00_data_02211784
@@ -8726,7 +8726,7 @@ ov00_func_02210774: @ 0x02210774
 .L_022115B4:
 	ldr r0, ov00_data_022117D8
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r1, r0, #0x100
 	ldrsh r1, [r1, #0xbe]
 	cmp r1, #0xff
@@ -9119,7 +9119,7 @@ ov00_data_022117D8: @ 0x022117D8
 	beq .L_02211A4C
 	mov r0, r4
 	mov r1, r5
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x19c]
 	cmp r0, r6
 	blt .L_02211A4C
@@ -9214,7 +9214,7 @@ ov00_func_02211AEC: @ 0x02211AEC
 	ldr r1, [r0, #0x38]
 	ldr r1, [r1, #0x2c4]
 	ldr r1, [r1, #0x650]
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [r0, #0x160]
 	ldr r0, ov00_data_02211CBC
 	str r1, [r6, #0xd08]
@@ -9797,7 +9797,7 @@ ov00_func_02212230: @ 0x02212230
 .L_0221225C:
 	mov r0, r7
 	mov r1, sb
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x2c4]
 	ldr r1, [r0]
 	ldr r1, [r1, #0xbc]
@@ -9839,7 +9839,7 @@ ov00_func_02212230: @ 0x02212230
 	ldr r1, [r1, #0x650]
 	cmp r1, #0x7f
 	beq .L_02212518
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r7, [r0, #0x2c4]
 	b .L_02212308
 .L_022122EC:

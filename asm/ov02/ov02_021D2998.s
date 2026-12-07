@@ -465,13 +465,13 @@ ov02_func_021D2D78: @ 0x021D2D78
 	mov r1, #0x100
 	bl TextSprite_SetValue
 	mov r0, sl
-	bl func_02038648
+	bl Player_CountShops
 	mov r2, r0
 	add r0, r8, #0xd4
 	mov r1, #0
 	bl TextSprite_SetValue
 	mov r0, sl
-	bl func_020385B0
+	bl Player_CountShares
 	mov r2, r0
 	add r0, r8, #0xe8
 	mov r1, #0

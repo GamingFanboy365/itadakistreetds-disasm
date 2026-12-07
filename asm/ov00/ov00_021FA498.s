@@ -283,7 +283,7 @@ ov00_func_021FA804: @ 0x021FA804
 	bl func_020349CC
 	ldr r0, [r6, #0x20]
 	mov r1, r5
-	bl func_02038364
+	bl Player_SubCash
 	ldr r2, ov00_data_021FA8B0
 	ldr r0, ov00_data_021FA8B4
 	mov r1, #0
@@ -3263,10 +3263,10 @@ ov00_func_021FCCCC: @ 0x021FCCCC
 	lsr r1, r1, #0xc
 	ldr r0, [r5, #0x1c]
 	orr r1, r1, r2, lsl #20
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r5, #0x2c]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r5, #0x18]
 	ldr r2, [r5, #0x34]

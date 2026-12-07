@@ -190,10 +190,10 @@
 	.type func_02035764, %function
 	.set func_02035B10, 0x02035B10
 	.type func_02035B10, %function
-	.set func_020385B0, 0x020385B0
-	.type func_020385B0, %function
-	.set func_02038648, 0x02038648
-	.type func_02038648, %function
+	.set Player_CountShares, 0x020385B0
+	.type Player_CountShares, %function
+	.set Player_CountShops, 0x02038648
+	.type Player_CountShops, %function
 	.set func_02039DF0, 0x02039DF0
 	.type func_02039DF0, %function
 	.set func_02039E64, 0x02039E64

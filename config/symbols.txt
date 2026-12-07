@@ -1340,3 +1340,50 @@ ov01 02220DA8 Park_AskDiscardCard            # P113 "OK to throw away {name}'s c
 ov01 022210F4 Park_AskDiscardCard2           # P113
 arm9 0205AAA0 Comm_ShowDisconnecting         # W57 disconnecting, W58 disconnected
 arm9 0205B364 Comm_WaitForMembers            # W22 "waiting for members to join"
+
+# --- board state (ov00) and players. Board game state at 0x02228CD8: +0x38
+#     current player, +0x224 player table (4). Player: +0x160 owner id (square
+#     owner byte), +0x16E name (UTF-16), +0x18C index in the player table,
+#     +0x190 cash, +0x194 shop value, +0x198 stock value, +0x19C total assets,
+#     +0x1A0 shares held per district (u16). Board data at 0x021BA624: +0x19C
+#     district count, +0x1A0 districts (0x38 bytes: +0x10 square indices,
+#     +0x1C square count, +0x22 stock price, +0x2C shares held by players),
+#     +0x1A4 square count, +0x1A8 squares (0x28 bytes: +0x14 value, +0x1D owner).
+#     Cash and total assets are checked against the message control codes that
+#     print them (e.g. {1A} shops x 27G, {1D} shares x 2G, {20}G x 10%).
+ov00 021D69B8 Game_GetPlayer                  # (game, i) -> game+0x224 + i*4
+arm9 020356DC Game_CountOtherPlayers          # (index): players j != index (of 4) whose +0x1BE is not 0xFF
+arm9 0203833C Player_AddCash                  # cash += n, capped at 9,999,999; then Player_UpdateTotalAssets
+arm9 02038364 Player_SubCash                  # cash -= n, floor -9,999,999
+arm9 0203838C Player_AddCashAndCount          # Player_AddCash + a counter in the record at +0x1E0
+arm9 020383B4 Player_SubCashAndCount          # Player_SubCash + a counter in the record at +0x1E0
+arm9 020383FC Player_BuyShares                # (player, district, n): shares capped at 999; district +0x2C, stock value
+arm9 0203847C Player_SellShares               # (player, district, n): shares floored at 0
+arm9 0203850C Player_UpdateShopValue          # +0x194 = Player_SumShopValues
+arm9 02038528 Player_UpdateStockValue         # +0x198 = Player_CalcStockValue
+arm9 02038544 Player_UpdateTotalAssets        # +0x19C = cash + shop value + stock value
+arm9 02038560 Player_CalcStockValue           # sum of shares[d] * district d stock price
+arm9 020385B0 Player_CountShares              # sum of shares over all districts
+arm9 020385F0 Player_SumShopValues            # sum of square +0x14 over squares the player owns
+arm9 02038648 Player_CountShops               # sum of District_CountSquaresOwnedBy over districts
+arm9 020AEE28 District_CountSquaresOwnedBy    # (district, owner): squares whose owner byte matches; owner 0x7F -> 1
+ov00 0221B72C PlayerCtl_GetPlayerIndex        # obj+0x60 is the player; its +0x18C
+ov00 0221B750 PlayerCtl_GetCashPlusStock      # cash + stock value
+ov00 0221B764 PlayerCtl_GetStockValue
+ov00 0221B770 PlayerCtl_GetTotalAssets
+arm9 02044A10 Msg_AppendDecimal               # (value, out) -> end: code 0x159 for '-', digits as 0x140 + d
+arm9 02051080 MsgCC12_InsertOtherPlayerCount  # Game_CountOtherPlayers(current player)
+arm9 020510AC MsgCC13_InsertNx11xPlayers      # value at 0x022281C0+0x20 x 11 x other players
+arm9 020510F0 MsgCC14_Insert30xPlayers
+arm9 02051128 MsgCC15_InsertNx50
+arm9 0205114C MsgCC16_InsertNx100
+arm9 02051170 MsgCC17_InsertHalfArg           # next argument / 2
+arm9 0205119C MsgCC1A_InsertPlayerShopCount   # Player_CountShops(player given by the next argument)
+arm9 020511D8 MsgCC1B_InsertShopCountx27
+arm9 02051208 MsgCC1D_InsertShareCount
+arm9 0205122C MsgCC1E_InsertShareCountx2
+arm9 02051254 MsgCC1F_InsertShopCountx20
+arm9 02051284 MsgCC20_InsertStockValue
+arm9 020512A8 MsgCC21_InsertStockValueDiv10   # hardware divider
+arm9 02051304 MsgCC22_InsertStockValueDiv5
+arm9 0205140C MsgCC27_Insert100xPlayers

@@ -4588,7 +4588,7 @@ ov00_func_0220639C: @ 0x0220639C
 .L_022063EC:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [sl, #0x14]
 	add r6, r6, #1
 	cmp r0, r1

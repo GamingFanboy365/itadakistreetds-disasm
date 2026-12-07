@@ -128,8 +128,8 @@
 	.type func_02033290, %function
 	.set func_02033304, 0x02033304
 	.type func_02033304, %function
-	.set func_0203833C, 0x0203833C
-	.type func_0203833C, %function
+	.set Player_AddCash, 0x0203833C
+	.type Player_AddCash, %function
 	.set ext_arm_020384E4, 0x020384E4
 	.type ext_arm_020384E4, %function
 	.set func_0203B4BC, 0x0203B4BC

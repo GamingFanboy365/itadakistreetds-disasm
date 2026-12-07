@@ -36,7 +36,7 @@ ChanceEvt_Pay100GPerPlayer: @ 0x021D2280
 	bl ov00_func_021D3D48
 	mov r1, r0
 	ldr r0, [r4, #0x28]
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, #0x19
 	add sp, sp, #8
 	pop {r4, pc}
@@ -109,7 +109,7 @@ ChanceEvt_SwapPositions: @ 0x021D2308
 	beq .L_021D2460
 	mov r0, r6
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	str r0, [sp, #8]
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0xbe]
@@ -124,7 +124,7 @@ ChanceEvt_SwapPositions: @ 0x021D2308
 	and r7, r0, #3
 	mov r0, r6
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldrsh r1, [r4, #0x8c]
 	cmp r7, r1
 	addne r1, r0, #0x100
@@ -173,7 +173,7 @@ ChanceEvt_SwapPositions: @ 0x021D2308
 	b .L_021D255C
 .L_021D24CC:
 	mov r0, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 	ldrsh r1, [r0, #0xbe]
 	cmp r1, #0xff
@@ -322,7 +322,7 @@ ChanceEvt_AllGetDokodemoCard: @ 0x021D2644
 .L_021D2698:
 	mov r0, r6
 	mov r1, r7
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r1, r0, #0x100
 	ldrsh r1, [r1, #0xbe]
 	cmp r1, #0xff
@@ -511,7 +511,7 @@ ChanceEvt_Get10PctOfShopValue: @ 0x021D27EC
 	pop {r4, pc}
 .L_021D28D0:
 	ldr r0, [r4, #0x28]
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r4, #0xb8]
 	add r0, r0, #1
 	str r0, [r4, #0xb8]
@@ -595,7 +595,7 @@ ChanceEvt_MovePlayers: @ 0x021D2974
 	bl ov00_func_021CC408
 	ldr r1, [r6, #0x170]
 	mov r0, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 .L_021D29DC:
 	ldrsh r4, [r0, #0xbe]
@@ -671,7 +671,7 @@ ChanceEvt_MovePlayers: @ 0x021D2974
 	b .L_021D2B3C
 .L_021D2AC4:
 	mov r0, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 	ldrsh r1, [r0, #0xbe]
 	cmp r1, #0xff
@@ -1623,7 +1623,7 @@ CasinoEvt_IncomeAndFeeShare: @ 0x021D36A4
 	mov r1, #0xa
 	mov r0, r4
 	mul r1, r2, r1
-	bl func_0203833C
+	bl Player_AddCash
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 .L_021D3720:
@@ -1810,7 +1810,7 @@ ov00_func_021D38AC: @ 0x021D38AC
 	mov r0, sl
 	mov r1, r8
 	strh r3, [r2, #0xd2]
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x2c4]
 	str r5, [r0, #0x8d4]
 .L_021D3950:
@@ -1855,7 +1855,7 @@ ov00_func_021D3968: @ 0x021D3968
 	beq .L_021D39EC
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [r8, #0x100]
 	add r1, r8, r1, lsl #2
 	str r0, [r1, #0xf0]
@@ -2119,14 +2119,14 @@ ov00_func_021D3CEC: @ 0x021D3CEC
 .L_021D3D04:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	cmp r6, r8
 	addne r1, r0, #0x100
 	ldrshne r1, [r1, #0xbe]
 	cmpne r1, #0xff
 	beq .L_021D3D30
 	mov r1, r7
-	bl func_0203833C
+	bl Player_AddCash
 	add r5, r5, r7
 .L_021D3D30:
 	add r6, r6, #1
@@ -2149,14 +2149,14 @@ ov00_func_021D3D48: @ 0x021D3D48
 .L_021D3D60:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	cmp r6, r8
 	addne r1, r0, #0x100
 	ldrshne r1, [r1, #0xbe]
 	cmpne r1, #0xff
 	beq .L_021D3D8C
 	mov r1, r7
-	bl func_02038364
+	bl Player_SubCash
 	add r5, r5, r7
 .L_021D3D8C:
 	add r6, r6, #1
@@ -2175,7 +2175,7 @@ ov00_func_021D3DA4: @ 0x021D3DA4
 	mov r7, r1
 	ldr r0, ov00_data_021D3E60
 	mov r1, r2
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r4, r0
 	add r0, r4, #0x100
 	ldrsh r0, [r0, #0xbe]
@@ -2330,7 +2330,7 @@ ov00_func_021D3F84: @ 0x021D3F84
 	mov r4, r1
 	ldr r0, ov00_data_021D3FAC
 	mov r1, r2
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	mov r2, r4
 	mov r1, #0
 	bl func_0203804C
@@ -2368,7 +2368,7 @@ ov00_func_021D3FB0: @ 0x021D3FB0
 	beq .L_021D4000
 	mov r0, r5
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0xbe]
 	cmp r0, #0xff
@@ -2399,7 +2399,7 @@ ov00_func_021D4040: @ 0x021D4040
 	beq .L_021D4098
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 	ldrsh r1, [r0, #0xbe]
 	cmp r1, #0xff
@@ -2430,7 +2430,7 @@ ov00_func_021D40B0: @ 0x021D40B0
 .L_021D40C0:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0xbe]
 	add r6, r6, #1
@@ -2461,7 +2461,7 @@ ov00_func_021D40F4: @ 0x021D40F4
 	beq .L_021D4134
 	ldr r0, ov00_data_021D4378
 	mov r1, r2
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 .L_021D4134:
 	cmp r6, #0x40
 	bhi .L_021D4180
@@ -2813,7 +2813,7 @@ ov00_func_021D45A8: @ 0x021D45A8
 	bl func_02034BF4
 	mov r0, r4
 	mov r1, r5
-	bl func_0203833C
+	bl Player_AddCash
 	mov r0, r6
 	bl func_020417A4
 	mov r0, #0x59
@@ -5672,8 +5672,8 @@ ov00_func_021D698C: @ 0x021D698C
 	bl func_0205BED0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021D69B8
-ov00_func_021D69B8: @ 0x021D69B8
+	arm_func_start Game_GetPlayer
+Game_GetPlayer: @ 0x021D69B8
 	add r0, r0, r1, lsl #2
 	ldr r0, [r0, #0x224]
 	bx lr

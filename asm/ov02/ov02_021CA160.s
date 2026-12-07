@@ -4706,7 +4706,7 @@ ov02_func_021CDC50: @ 0x021CDC50
 	movlt r0, r7
 	subge r1, r8, #4
 	mlage r0, r1, r5, r6
-	bl func_02038648
+	bl Player_CountShops
 	str r0, [r4, r8, lsl #2]
 	add r8, r8, #1
 	cmp r8, #4
@@ -4723,7 +4723,7 @@ ov02_func_021CDC50: @ 0x021CDC50
 	movlt r0, r7
 	subge r1, r8, #4
 	mlage r0, r1, r5, r6
-	bl func_020385B0
+	bl Player_CountShares
 	str r0, [r4, r8, lsl #2]
 	add r8, r8, #1
 	cmp r8, #4
@@ -4860,7 +4860,7 @@ ov02_func_021CDC50: @ 0x021CDC50
 	movlt r0, r7
 	subge r1, r8, #4
 	mlage r0, r1, r5, r6
-	bl func_02038648
+	bl Player_CountShops
 	str r0, [r4, r8, lsl #2]
 	add r8, r8, #1
 	cmp r8, #4
@@ -5293,7 +5293,7 @@ ov02_func_021CE1EC: @ 0x021CE1EC
 	strhge r0, [sp, #0xe4]
 .L_021CE4D4:
 	mov r0, sl
-	bl func_02038648
+	bl Player_CountShops
 	ldr r1, [sp, #0xa4]
 	cmp r0, r1
 	blt .L_021CE504
@@ -5327,7 +5327,7 @@ ov02_func_021CE1EC: @ 0x021CE1EC
 	strh r0, [sp, #0xea]
 .L_021CE550:
 	mov r0, sl
-	bl func_020385B0
+	bl Player_CountShares
 	ldr r1, [sp, #0x98]
 	cmp r0, r1
 	blt .L_021CE580

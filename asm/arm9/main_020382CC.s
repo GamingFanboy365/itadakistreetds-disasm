@@ -14,7 +14,7 @@ func_020382CC: @ 0x020382CC
 	bx ip
 	.global data_020382E0
 data_020382E0: @ 0x020382E0
-	.word func_02038544
+	.word Player_UpdateTotalAssets
 	.word 0xE59F1044
 	.word 0xE3A02000
 	.word 0xE591C1A4
@@ -41,8 +41,8 @@ func_02038334: @ 0x02038334
 	str r1, [r0, #0x184]
 	bx lr
 
-	arm_func_start func_0203833C
-func_0203833C: @ 0x0203833C
+	arm_func_start Player_AddCash
+Player_AddCash: @ 0x0203833C
 	ldr r3, [r0, #0x190]
 	ldr r2, data_0203835C
 	add r1, r3, r1
@@ -56,10 +56,10 @@ data_0203835C: @ 0x0203835C
 	.word 0x0098967F
 	.global data_02038360
 data_02038360: @ 0x02038360
-	.word func_02038544
+	.word Player_UpdateTotalAssets
 
-	arm_func_start func_02038364
-func_02038364: @ 0x02038364
+	arm_func_start Player_SubCash
+Player_SubCash: @ 0x02038364
 	ldr r3, [r0, #0x190]
 	ldr r2, data_02038384
 	sub r1, r3, r1
@@ -73,28 +73,28 @@ data_02038384: @ 0x02038384
 	.word 0xFF676981
 	.global data_02038388
 data_02038388: @ 0x02038388
-	.word func_02038544
+	.word Player_UpdateTotalAssets
 
-	arm_func_start func_0203838C
-func_0203838C: @ 0x0203838C
+	arm_func_start Player_AddCashAndCount
+Player_AddCashAndCount: @ 0x0203838C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_0203833C
+	bl Player_AddCash
 	mov r1, r5
 	mov r2, r4
 	add r0, r6, #0x1e0
 	bl func_02038EB8
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020383B4
-func_020383B4: @ 0x020383B4
+	arm_func_start Player_SubCashAndCount
+Player_SubCashAndCount: @ 0x020383B4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02038364
+	bl Player_SubCash
 	mov r1, r5
 	mov r2, r4
 	add r0, r6, #0x1e0
@@ -109,8 +109,8 @@ func_020383B4: @ 0x020383B4
 	.word 0xE12FFF1E
 	.word 0x000003E7
 
-	arm_func_start func_020383FC
-func_020383FC: @ 0x020383FC
+	arm_func_start Player_BuyShares
+Player_BuyShares: @ 0x020383FC
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_02038474
@@ -136,7 +136,7 @@ func_020383FC: @ 0x020383FC
 	add r1, r0, #0x100
 	mov r0, r4
 	strh r2, [r1, #0xa0]
-	bl func_02038544
+	bl Player_UpdateTotalAssets
 	ldr r0, [r4, #0x218]
 	orr r0, r0, #2
 	str r0, [r4, #0x218]
@@ -148,8 +148,8 @@ data_02038474: @ 0x02038474
 data_02038478: @ 0x02038478
 	.word 0x000003E7
 
-	arm_func_start func_0203847C
-func_0203847C: @ 0x0203847C
+	arm_func_start Player_SellShares
+Player_SellShares: @ 0x0203847C
 	push {r4, lr}
 	ldr r3, data_020384E0
 	add ip, r0, r1, lsl #1
@@ -173,7 +173,7 @@ func_0203847C: @ 0x0203847C
 	sub r3, ip, r3
 	str r3, [r0, #0x198]
 	strh r2, [r1, #0xa0]
-	bl func_02038544
+	bl Player_UpdateTotalAssets
 	pop {r4, pc}
 	.global data_020384E0
 data_020384E0: @ 0x020384E0
@@ -192,28 +192,28 @@ func_020384FC: @ 0x020384FC
 	str r1, [r0, #0x208]
 	bx lr
 
-	arm_func_start func_0203850C
-func_0203850C: @ 0x0203850C
+	arm_func_start Player_UpdateShopValue
+Player_UpdateShopValue: @ 0x0203850C
 	push {r4, lr}
 	mov r4, r0
-	bl func_020385F0
+	bl Player_SumShopValues
 	str r0, [r4, #0x194]
 	mov r0, r4
-	bl func_02038544
+	bl Player_UpdateTotalAssets
 	pop {r4, pc}
 
-	arm_func_start func_02038528
-func_02038528: @ 0x02038528
+	arm_func_start Player_UpdateStockValue
+Player_UpdateStockValue: @ 0x02038528
 	push {r4, lr}
 	mov r4, r0
-	bl func_02038560
+	bl Player_CalcStockValue
 	str r0, [r4, #0x198]
 	mov r0, r4
-	bl func_02038544
+	bl Player_UpdateTotalAssets
 	pop {r4, pc}
 
-	arm_func_start func_02038544
-func_02038544: @ 0x02038544
+	arm_func_start Player_UpdateTotalAssets
+Player_UpdateTotalAssets: @ 0x02038544
 	ldr r2, [r0, #0x190]
 	ldr r1, [r0, #0x194]
 	ldr r3, [r0, #0x198]
@@ -222,8 +222,8 @@ func_02038544: @ 0x02038544
 	str r1, [r0, #0x19c]
 	bx lr
 
-	arm_func_start func_02038560
-func_02038560: @ 0x02038560
+	arm_func_start Player_CalcStockValue
+Player_CalcStockValue: @ 0x02038560
 	push {r4, lr}
 	ldr r1, data_020385AC
 	mov r3, #0
@@ -249,8 +249,8 @@ func_02038560: @ 0x02038560
 data_020385AC: @ 0x020385AC
 	.word 0x021BA624
 
-	arm_func_start func_020385B0
-func_020385B0: @ 0x020385B0
+	arm_func_start Player_CountShares
+Player_CountShares: @ 0x020385B0
 	ldr r1, data_020385EC
 	mov r2, #0
 	ldr ip, [r1, #0x19c]
@@ -272,8 +272,8 @@ func_020385B0: @ 0x020385B0
 data_020385EC: @ 0x020385EC
 	.word 0x021BA624
 
-	arm_func_start func_020385F0
-func_020385F0: @ 0x020385F0
+	arm_func_start Player_SumShopValues
+Player_SumShopValues: @ 0x020385F0
 	push {r3, lr}
 	ldr r1, data_02038644
 	mov r2, #0
@@ -301,8 +301,8 @@ func_020385F0: @ 0x020385F0
 data_02038644: @ 0x02038644
 	.word 0x021BA624
 
-	arm_func_start func_02038648
-func_02038648: @ 0x02038648
+	arm_func_start Player_CountShops
+Player_CountShops: @ 0x02038648
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r5, data_0203869C
 	mov r6, #0
@@ -316,7 +316,7 @@ func_02038648: @ 0x02038648
 	ldr r0, [r5, #0x1a0]
 	ldr r1, [r4, #0x160]
 	add r0, r0, r8
-	bl func_020AEE28
+	bl District_CountSquaresOwnedBy
 	ldr r1, [r5, #0x19c]
 	add r7, r7, #1
 	cmp r7, r1
@@ -442,7 +442,7 @@ func_020387F0: @ 0x020387F0
 	mla r8, r1, r2, r3
 	ldr r1, [sl, #0x160]
 	mov r0, r8
-	bl func_020AEE28
+	bl District_CountSquaresOwnedBy
 	mov r5, #0
 	ldrb r1, [r8, #0x1c]
 	mov r4, r0
@@ -1975,7 +1975,7 @@ func_02039B6C: @ 0x02039B6C
 	bl func_02039B34
 	ldrb r1, [r5, #0x1d]
 	mov r4, r0
-	bl func_020AEE28
+	bl District_CountSquaresOwnedBy
 	mov r2, r0
 	mov r0, r4
 	mov r1, r5

@@ -658,10 +658,10 @@ ov00_func_021EABA0: @ 0x021EABA0
 	mov r4, r0
 	ldr r0, [r4, #0x38]
 	ldr r1, [r4, #0x20]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x20]
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r4, #0x38]
 	ldr r1, [r4, #0x1c]
 	mov r2, #0
@@ -2707,10 +2707,10 @@ ov00_func_021EC558: @ 0x021EC558
 	mov r4, r0
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x20]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r4, #0x38]
 	ldr r1, [r4, #0x20]
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x1c]
 	mov r2, #0
@@ -3033,7 +3033,7 @@ ov00_func_021EC894: @ 0x021EC894
 .L_021EC980:
 	mov r0, r4
 	mov r1, r6
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r1, [r8, #0x28]
 	cmp r0, r1
 	beq .L_021EC9B0
@@ -3668,7 +3668,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	beq .L_021ED150
 	mov r0, r7
 	mov r1, r4
-	bl ov00_func_021D69B8
+	bl Game_GetPlayer
 	ldr r0, [r0, #0x2c4]
 	add r0, r0, #0x124
 	add r0, r0, #0x400
@@ -4930,13 +4930,13 @@ ov00_func_021EE124: @ 0x021EE124
 	cmp r0, #0
 	beq .L_021EE16C
 	ldr r1, [r4, #0x1f4]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r4, #0x14]
 	cmp r0, #1
 	beq .L_021EE158
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #0x1f4]
-	bl func_0203833C
+	bl Player_AddCash
 .L_021EE158:
 	ldr r0, [r4, #0x1fc]
 	ldr r1, [r4, #0x24]
@@ -4952,7 +4952,7 @@ ov00_func_021EE124: @ 0x021EE124
 	popeq {r4, pc}
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #0x30]
-	bl func_0203833C
+	bl Player_AddCash
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021EE194
@@ -9141,16 +9141,16 @@ ov00_func_021F15BC: @ 0x021F15BC
 	mov r4, r0
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x104]
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x3c]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r4, #0x48]
 	ldr r1, [r4, #0x3c]
-	bl func_0203833C
+	bl Player_AddCash
 	ldr r0, [r4, #0x48]
 	ldr r1, [r4, #0x104]
-	bl func_02038364
+	bl Player_SubCash
 	ldr r0, [r4, #0x48]
 	ldr r1, [r4, #0x30]
 	mov r2, #0
