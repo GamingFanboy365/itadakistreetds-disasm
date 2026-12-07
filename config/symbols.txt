@@ -1434,3 +1434,17 @@ ov00 022038B0 EtcHaitouPanel_Open              # loads /sys/bg/etc_haitou.isc
 ov00 021DC018 BoardCmdStart3B_OpenEtcHaitouPanel   # cmd 59: EtcHaitouPanel_Open(0x0222C304, all 8 args); sets 0x0222E07C+4 bit 0x200
 ov00 02205104 MiseAreaKabuPanel_Open           # loads /sys/bg/mise_area_kabu.isc for a district
 ov00 021DC224 BoardCmdStart42_OpenMiseAreaKabuPanel  # cmd 66: MiseAreaKabuPanel_Open(0x0222C7FC, district arg0); sets 0x0222E07C+4 bit 0x8000
+ov00 02209410 BoardCmd_OpenTextBox             # TextBox_Init on the box at 0x021BA080; 0x0222E07C +8/+9 = args; sets 0x0222E07C+4 bit 0
+ov00 022094E8 BoardCmd_CloseTextBox            # func_0203D860 + ext_arm_020522E0 on the box at 0x021BA080
+ov00 02209514 BoardCmd_PrintMsg                # (cmd, msg_id, scheme): TextBox_PrintMsg(0x021BA080, 5, 0x0222E07C+8 ? 17 : 4, scheme, msg_id); scheme += 5 when 0x021BA624+0x158 >= 7 and != 14
+ov00 021DBAF0 BoardCmdStart23_OpenTextBox      # cmd 35: BoardCmd_OpenTextBox(cmd, arg0, arg1, 4) unless bit 0 is set
+ov00 021DBB24 BoardCmdStart24_CloseTextBox     # cmd 36: if bit 0 is set, sets bit 1 and waits
+ov00 021DAD3C BoardCmdUpdate24_CloseTextBox    # once bit 1 is set: clears bits 0-1, BoardCmd_CloseTextBox
+ov00 021DBB5C BoardCmdStart25_PrintMsg         # cmd 37: BoardCmd_PrintMsg(cmd, arg0, 4); waits when arg1 != 0
+ov00 021DAD94 BoardCmdUpdate25_WaitKey         # waits for bit 0 of the halfword at 0x0219C6E0 to clear, then for bit 0 at 0x0219C6E0+2
+ov00 02209718 BoardBanner_Open                 # text sprite of msg_id (cmd arg0) at 0x0222E094 + the sprite tagged 0x54534F4C; sets 0x0222E07C+4 bit 3
+ov00 0220980C BoardBanner_Update               # state +0x14: 0 = offset +0x30 from a 13-entry table, 2 = -0x4000 per frame to -0x10000, 3 = clears bit 3; returns 0 when done
+ov00 021DBC54 BoardCmdStart2A_ShowBanner       # cmd 42: BoardBanner_Open unless bit 3 is set
+ov00 021DAE60 BoardCmdUpdate2A_ShowBanner      # runs BoardBanner_Update until it returns 0
+ov00 021DBC7C BoardCmdStart2B_HideBanner       # cmd 43: if bit 3 is set, state +0x14 = 2
+ov00 021DAE78 BoardCmdUpdate2B_HideBanner      # ends once bit 3 is clear

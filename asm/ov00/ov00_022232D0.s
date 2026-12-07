@@ -1935,15 +1935,15 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAD3C
+	.word BoardCmdUpdate24_CloseTextBox
 	.word ov00_func_021DAD74
-	.word ov00_func_021DAD94
+	.word BoardCmdUpdate25_WaitKey
 	.word 0x00000000
 	.word 0x00000000
 	.word ov00_func_021DAE28
 	.word ov00_func_021DAE40
-	.word ov00_func_021DAE60
-	.word ov00_func_021DAE78
+	.word BoardCmdUpdate2A_ShowBanner
+	.word BoardCmdUpdate2B_HideBanner
 	.word ov00_func_021DB200
 	.word 0x00000000
 	.word 0x00000000
@@ -2044,15 +2044,15 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word ov00_func_021DBA48
-	.word ov00_func_021DBAF0
-	.word ov00_func_021DBB24
-	.word ov00_func_021DBB5C
+	.word BoardCmdStart23_OpenTextBox
+	.word BoardCmdStart24_CloseTextBox
+	.word BoardCmdStart25_PrintMsg
 	.word ov00_func_021DBB98
 	.word ov00_func_021DBBE8
 	.word ov00_func_021DBC04
 	.word ov00_func_021DBC30
-	.word ov00_func_021DBC54
-	.word ov00_func_021DBC7C
+	.word BoardCmdStart2A_ShowBanner
+	.word BoardCmdStart2B_HideBanner
 	.word ov00_func_021DC29C
 	.word 0x00000000
 	.word 0x00000000

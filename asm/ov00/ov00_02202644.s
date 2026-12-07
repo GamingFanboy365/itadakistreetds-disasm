@@ -8397,8 +8397,8 @@ BoardCmd_SetStateBits: @ 0x022093F8
 	str r1, [r0, #0x50]
 	bx lr
 
-	arm_func_start ov00_func_02209410
-ov00_func_02209410: @ 0x02209410
+	arm_func_start BoardCmd_OpenTextBox
+BoardCmd_OpenTextBox: @ 0x02209410
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	mov r4, #0x16
@@ -8468,8 +8468,8 @@ ov00_data_022094E0: @ 0x022094E0
 ov00_data_022094E4: @ 0x022094E4
 	.word ov00_func_02209988
 
-	arm_func_start ov00_func_022094E8
-ov00_func_022094E8: @ 0x022094E8
+	arm_func_start BoardCmd_CloseTextBox
+BoardCmd_CloseTextBox: @ 0x022094E8
 	push {r3, lr}
 	mov r1, r0
 	ldr r0, ov00_data_0220950C
@@ -8486,8 +8486,8 @@ ov00_data_0220950C: @ 0x0220950C
 ov00_data_02209510: @ 0x02209510
 	.word 0x021BA080
 
-	arm_func_start ov00_func_02209514
-ov00_func_02209514: @ 0x02209514
+	arm_func_start BoardCmd_PrintMsg
+BoardCmd_PrintMsg: @ 0x02209514
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r0, ov00_data_022095A4
@@ -8655,8 +8655,8 @@ ov00_func_02209628: @ 0x02209628
 ov00_data_02209714: @ 0x02209714
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_02209718
-ov00_func_02209718: @ 0x02209718
+	arm_func_start BoardBanner_Open
+BoardBanner_Open: @ 0x02209718
 	push {r4, r5, lr}
 	sub sp, sp, #0xbc
 	ldr r1, ov00_data_022097F8
@@ -8729,8 +8729,8 @@ ov00_data_02209804: @ 0x02209804
 ov00_data_02209808: @ 0x02209808
 	.word ov00_func_02209B54
 
-	arm_func_start ov00_func_0220980C
-ov00_func_0220980C: @ 0x0220980C
+	arm_func_start BoardBanner_Update
+BoardBanner_Update: @ 0x0220980C
 	ldr r1, ov00_data_022098A4
 	ldrsh ip, [r1, #0x14]
 	cmp ip, #3

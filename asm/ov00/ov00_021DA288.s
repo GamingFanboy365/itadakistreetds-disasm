@@ -918,8 +918,8 @@ ov00_data_021DAD34: @ 0x021DAD34
 ov00_data_021DAD38: @ 0x021DAD38
 	.word 0x0219C6E0
 
-	arm_func_start ov00_func_021DAD3C
-ov00_func_021DAD3C: @ 0x021DAD3C
+	arm_func_start BoardCmdUpdate24_CloseTextBox
+BoardCmdUpdate24_CloseTextBox: @ 0x021DAD3C
 	push {r3, lr}
 	ldr r1, ov00_data_021DAD70
 	ldr r2, [r1, #4]
@@ -930,7 +930,7 @@ ov00_func_021DAD3C: @ 0x021DAD3C
 	bic r2, r2, #2
 	bic r2, r2, #1
 	str r2, [r1, #4]
-	bl ov00_func_022094E8
+	bl BoardCmd_CloseTextBox
 	mov r0, #1
 	pop {r3, pc}
 	.global ov00_data_021DAD70
@@ -950,8 +950,8 @@ ov00_func_021DAD74: @ 0x021DAD74
 ov00_data_021DAD90: @ 0x021DAD90
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DAD94
-ov00_func_021DAD94: @ 0x021DAD94
+	arm_func_start BoardCmdUpdate25_WaitKey
+BoardCmdUpdate25_WaitKey: @ 0x021DAD94
 	push {r3, lr}
 	ldr r1, [r0, #0xbc]
 	ldr r2, ov00_data_021DAE18
@@ -1023,17 +1023,17 @@ ov00_func_021DAE40: @ 0x021DAE40
 ov00_data_021DAE5C: @ 0x021DAE5C
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DAE60
-ov00_func_021DAE60: @ 0x021DAE60
+	arm_func_start BoardCmdUpdate2A_ShowBanner
+BoardCmdUpdate2A_ShowBanner: @ 0x021DAE60
 	push {r3, lr}
-	bl ov00_func_0220980C
+	bl BoardBanner_Update
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DAE78
-ov00_func_021DAE78: @ 0x021DAE78
+	arm_func_start BoardCmdUpdate2B_HideBanner
+BoardCmdUpdate2B_HideBanner: @ 0x021DAE78
 	ldr r0, ov00_data_021DAE94
 	ldr r0, [r0, #4]
 	lsl r0, r0, #0x1c
@@ -2130,8 +2130,8 @@ ov00_data_021DBAE8: @ 0x021DBAE8
 ov00_data_021DBAEC: @ 0x021DBAEC
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DBAF0
-ov00_func_021DBAF0: @ 0x021DBAF0
+	arm_func_start BoardCmdStart23_OpenTextBox
+BoardCmdStart23_OpenTextBox: @ 0x021DBAF0
 	push {r3, lr}
 	ldr r2, ov00_data_021DBB20
 	ldrsh r1, [r0, #0x30]
@@ -2141,7 +2141,7 @@ ov00_func_021DBAF0: @ 0x021DBAF0
 	asrs r3, r3, #0x1f
 	bne .L_021DBB18
 	mov r3, #4
-	bl ov00_func_02209410
+	bl BoardCmd_OpenTextBox
 .L_021DBB18:
 	mov r0, #1
 	pop {r3, pc}
@@ -2149,8 +2149,8 @@ ov00_func_021DBAF0: @ 0x021DBAF0
 ov00_data_021DBB20: @ 0x021DBB20
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBB24
-ov00_func_021DBB24: @ 0x021DBB24
+	arm_func_start BoardCmdStart24_CloseTextBox
+BoardCmdStart24_CloseTextBox: @ 0x021DBB24
 	push {r3, lr}
 	ldr r3, ov00_data_021DBB58
 	ldr r1, [r3, #4]
@@ -2169,14 +2169,14 @@ ov00_func_021DBB24: @ 0x021DBB24
 ov00_data_021DBB58: @ 0x021DBB58
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBB5C
-ov00_func_021DBB5C: @ 0x021DBB5C
+	arm_func_start BoardCmdStart25_PrintMsg
+BoardCmdStart25_PrintMsg: @ 0x021DBB5C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrsh r4, [r5, #0x32]
 	ldrsh r1, [r5, #0x30]
 	mov r2, #4
-	bl ov00_func_02209514
+	bl BoardCmd_PrintMsg
 	cmp r4, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -2255,15 +2255,15 @@ ov00_func_021DBC30: @ 0x021DBC30
 ov00_data_021DBC50: @ 0x021DBC50
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBC54
-ov00_func_021DBC54: @ 0x021DBC54
+	arm_func_start BoardCmdStart2A_ShowBanner
+BoardCmdStart2A_ShowBanner: @ 0x021DBC54
 	push {r3, lr}
 	ldr r1, ov00_data_021DBC78
 	ldr r1, [r1, #4]
 	lsl r1, r1, #0x1c
 	asrs r1, r1, #0x1f
 	bne .L_021DBC70
-	bl ov00_func_02209718
+	bl BoardBanner_Open
 .L_021DBC70:
 	mov r0, #1
 	pop {r3, pc}
@@ -2271,8 +2271,8 @@ ov00_func_021DBC54: @ 0x021DBC54
 ov00_data_021DBC78: @ 0x021DBC78
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBC7C
-ov00_func_021DBC7C: @ 0x021DBC7C
+	arm_func_start BoardCmdStart2B_HideBanner
+BoardCmdStart2B_HideBanner: @ 0x021DBC7C
 	ldr r0, ov00_data_021DBC9C
 	ldr r1, [r0, #4]
 	lsl r1, r1, #0x1c
