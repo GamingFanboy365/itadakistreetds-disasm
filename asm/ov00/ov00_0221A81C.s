@@ -155,7 +155,7 @@ Ai_BasicBuyStock: @ 0x0221A998
 .L_0221A9F8:
 	mov r0, sl
 	mov r1, #0
-	bl ov00_func_02217BA4
+	bl Ai_ChooseStockBuyDistrict
 	ldr r1, ov00_data_0221AC68
 	str r0, [sp, #0x10]
 	ldr r0, [r1, #4]
@@ -168,7 +168,7 @@ Ai_BasicBuyStock: @ 0x0221A998
 	ldr r0, [sp, #0xc]
 	sub r1, r5, r1
 	mov r2, #0
-	bl ov00_func_02215AE8
+	bl AiShared_CalcAffordableShares
 	cmp r0, #0xa
 	bge .L_0221AAE0
 	ldr r0, [sl, #0x3b4]
@@ -192,7 +192,7 @@ Ai_BasicBuyStock: @ 0x0221A998
 	mov r0, r6
 	sub r1, r5, r1
 	mov r2, #0
-	bl ov00_func_02215AE8
+	bl AiShared_CalcAffordableShares
 	ldr r2, [sl, #0x3b4]
 	ldr r1, ov00_data_0221AC6C
 	ldrsh r2, [r2, #0x64]
@@ -425,7 +425,7 @@ Ai_DecideOwnedSquare: @ 0x0221ADA0
 	ldrsh r6, [r1, #0xbe]
 	mov r2, #0
 	mov r1, r6
-	bl ov00_func_02218210
+	bl Ai_Decide5xBuy
 	cmp r0, #0
 	beq .L_0221ADF0
 	mov r0, #0
@@ -570,7 +570,7 @@ Ai_EvalInvest: @ 0x0221AE9C
 	beq .L_0221AFF4
 	add r0, r5, r4
 	mov r1, #0
-	bl ov00_func_022162D8
+	bl AiShared_SquareGetDistrict
 	ldr r2, [sl, #0x60]
 	mov r1, #0
 	ldr r2, [r2, #0x190]
@@ -593,7 +593,7 @@ Ai_EvalInvest: @ 0x0221AE9C
 .L_0221B020:
 	add r0, r5, r4
 	mvn r1, #0
-	bl ov00_func_022162D8
+	bl AiShared_SquareGetDistrict
 	ldr r1, [sp, #4]
 	ldr r2, ov00_data_0221B4A0
 	ldrb r3, [r1, #3]
@@ -980,7 +980,7 @@ Ai_BasicBuyBlank: @ 0x0221B4F0
 	poplt {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	ldr r0, ov00_data_0221B724
 	ldr r0, [r0, #4]
-	bl ov00_func_02216964
+	bl AiShared_CountSquareKinds
 	ldr r0, ov00_data_0221B724
 	ldr r2, [r6, #0xc]
 	ldr r0, [r0, #4]
@@ -989,7 +989,7 @@ Ai_BasicBuyBlank: @ 0x0221B4F0
 	add r0, r0, #0x400
 	mla r0, r2, r1, r0
 	sub r1, r1, #0x39
-	bl ov00_func_022162D8
+	bl AiShared_SquareGetDistrict
 	mov r4, r0
 	cmp r5, #0x64
 	bne .L_0221B608
@@ -1017,7 +1017,7 @@ Ai_BasicBuyBlank: @ 0x0221B4F0
 .L_0221B5C8:
 	ldr r0, [r4, #4]
 	add r1, r6, #6
-	bl ov00_func_022168C8
+	bl AiShared_SumKindRoom
 	cmp r0, #0
 	ble .L_0221B600
 	mov r0, r7
@@ -1036,7 +1036,7 @@ Ai_BasicBuyBlank: @ 0x0221B4F0
 	ldr r0, ov00_data_0221B724
 	mvn r1, #1
 	ldr r0, [r0, #4]
-	bl ov00_func_022168C8
+	bl AiShared_SumKindRoom
 	cmp r0, #0
 	mov r6, #0
 	ble .L_0221B6CC
@@ -1070,7 +1070,7 @@ Ai_BasicBuyBlank: @ 0x0221B4F0
 	ble .L_0221B6A8
 	ldr r0, [sl, #4]
 	mov r1, r8
-	bl ov00_func_022168C8
+	bl AiShared_SumKindRoom
 	cmp r0, #0
 	addgt sp, sp, #0xc
 	movgt r0, r8
@@ -1090,7 +1090,7 @@ Ai_BasicBuyBlank: @ 0x0221B4F0
 .L_0221B6D0:
 	ldr r0, [r4, #4]
 	add r1, r6, #6
-	bl ov00_func_022168C8
+	bl AiShared_SumKindRoom
 	cmp r0, #0
 	ble .L_0221B708
 	mov r0, r7
@@ -1228,11 +1228,11 @@ ov00_func_0221B7D4: @ 0x0221B7D4
 	mov r0, r5
 	mvn r1, #0
 	moveq r8, #0x80
-	bl ov00_func_022162D8
+	bl AiShared_SquareGetDistrict
 	mov r7, r0
 	mov r0, r5
 	mvn r1, #0
-	bl ov00_func_022162D8
+	bl AiShared_SquareGetDistrict
 	add r1, r7, r4, lsl #2
 	ldr r1, [r1, #0x40]
 	bl ov00_func_02216114
@@ -1469,7 +1469,7 @@ PlayerCtl_Init: @ 0x0221BA70
 	mov r6, #0
 .L_0221BAC8:
 	mov r0, r7
-	bl ov00_func_02217518
+	bl AiTradeMemo_Clear
 	add r6, r6, #1
 	cmp r6, #3
 	add r7, r7, #0x14
@@ -2076,7 +2076,7 @@ PlayerCtl_TurnStartReset: @ 0x0221C274
 	bl AiShared_Update
 	mov r0, r4
 	mov r1, #0
-	bl ov00_func_022198AC
+	bl Ai_CalcOwnRank
 	mov r0, r4
 	mov r1, #1
 	bl Ai_UpdateParamRow
@@ -2121,7 +2121,7 @@ PlayerCtl_TurnStartPlan: @ 0x0221C324
 	mov r1, r0
 	ldr r0, ov00_data_0221C648
 	ldr r0, [r0, #4]
-	bl ov00_func_02216D00
+	bl AiShared_CountPlayerShops
 	str r0, [r4, #0x624]
 	ldr r0, [r4, #0x60]
 	mov r6, #0
@@ -2161,7 +2161,7 @@ PlayerCtl_TurnStartPlan: @ 0x0221C324
 	cmp r6, #4
 	blt .L_0221C3F4
 	mov r0, r4
-	bl ov00_func_02221704
+	bl Ai_ClearMarkBitsOverride
 	mov r3, #0xc
 	str r3, [r4, #0x3bc]
 	str r7, [r4, #0x3c0]
@@ -2480,8 +2480,8 @@ ov00_data_0221C880: @ 0x0221C880
 ov00_data_0221C884: @ 0x0221C884
 	.word 0x022276DC
 
-	arm_func_start ov00_func_0221C888
-ov00_func_0221C888: @ 0x0221C888
+	arm_func_start PlayerCtl_Ret0VtC8
+PlayerCtl_Ret0VtC8: @ 0x0221C888
 	mov r0, #0
 	bx lr
 
@@ -2529,8 +2529,8 @@ Ai_PlanStockBuy: @ 0x0221C890
 	str r1, [r5, #0x400]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_0221C934
-ov00_func_0221C934: @ 0x0221C934
+	arm_func_start Ai_PlanStockSwap
+Ai_PlanStockSwap: @ 0x0221C934
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x9c
 	ldr r1, [r0, #0x404]
@@ -2565,7 +2565,7 @@ ov00_func_0221C934: @ 0x0221C934
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, [sp, #0xc]
 	mov r1, #0
-	bl ov00_func_02217BA4
+	bl Ai_ChooseStockBuyDistrict
 	str r0, [sp, #0x30]
 	ldr r0, ov00_data_0221D0AC
 	bl Debug_Printf
@@ -2603,7 +2603,7 @@ ov00_func_0221C934: @ 0x0221C934
 	ldr r0, [sp, #0x10]
 	mov r2, #0
 	add r0, r3, r0
-	bl ov00_func_02215AE8
+	bl AiShared_CalcAffordableShares
 	str r0, [sp, #0x2c]
 	ldr r0, ov00_data_0221D0BC
 	ldr r1, [sp, #0x2c]
@@ -3361,13 +3361,13 @@ Ai_BasicRespondTradeThunk: @ 0x0221D45C
 ov00_data_0221D464: @ 0x0221D464
 	.word Ai_BasicRespondTrade
 
-	arm_func_start ov00_func_0221D468
-ov00_func_0221D468: @ 0x0221D468
+	arm_func_start Ai_DecideAuctionBidThunk
+Ai_DecideAuctionBidThunk: @ 0x0221D468
 	ldr ip, ov00_data_0221D470
 	bx ip
 	.global ov00_data_0221D470
 ov00_data_0221D470: @ 0x0221D470
-	.word ov00_func_0221A50C
+	.word Ai_DecideAuctionBid
 
 	arm_func_start Ai_RespondDestSquareThunk
 Ai_RespondDestSquareThunk: @ 0x0221D474
@@ -3447,8 +3447,8 @@ ov00_data_0221D570: @ 0x0221D570
 ov00_data_0221D574: @ 0x0221D574
 	.word 0x021BA624
 
-	arm_func_start ov00_func_0221D578
-ov00_func_0221D578: @ 0x0221D578
+	arm_func_start Ai_RespondInvestKind5
+Ai_RespondInvestKind5: @ 0x0221D578
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -3531,7 +3531,7 @@ Ai_StartDestSquareThread: @ 0x0221D644
 	bl OS_CreateThread
 	add r0, r4, #0xaa0
 	mov r1, #0x100
-	bl func_02007624
+	bl OS_SetThreadStackWarningOffset
 	add r0, r4, #0xaa0
 	bl OS_WakeupThreadDirect
 	ldr r0, ov00_data_0221D6D8
@@ -3583,7 +3583,7 @@ Ai_DestSquareThread: @ 0x0221D6DC
 	str r0, [r4, #0x3e4]
 .L_0221D758:
 	add r0, r4, #0xaa0
-	bl ov00_func_02215754
+	bl Ai_CheckThreadStack
 	mov r0, #1
 	str r0, [r4, #0xb64]
 	pop {r4, pc}
@@ -3627,8 +3627,8 @@ ov00_func_0221D7A8: @ 0x0221D7A8
 	blo .L_0221D7B0
 	bx lr
 
-	arm_func_start ov00_func_0221D7C8
-ov00_func_0221D7C8: @ 0x0221D7C8
+	arm_func_start Ai_ClassifyInvestMsg
+Ai_ClassifyInvestMsg: @ 0x0221D7C8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x38
 	mov sl, r0
@@ -4271,8 +4271,8 @@ ov00_data_0221DEFC: @ 0x0221DEFC
 ov00_data_0221DF00: @ 0x0221DF00
 	.word 0x0222E124
 
-	arm_func_start ov00_func_0221DF04
-ov00_func_0221DF04: @ 0x0221DF04
+	arm_func_start Ai_EvalShopSaleForCard
+Ai_EvalShopSaleForCard: @ 0x0221DF04
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	ldr r2, [r5, #0x60]
@@ -5232,7 +5232,7 @@ Ai_ChooseDestSquare: @ 0x0221E394
 	bl Debug_Printf
 	ldr r1, [sp, #0x4c]
 	mov r0, r5
-	bl ov00_func_022216F4
+	bl Ai_SetMarkBitsOverride
 	ldr r2, [sp, #0x4c]
 	ldr r1, [sp, #0x58]
 	mov r3, #1
@@ -5259,7 +5259,7 @@ Ai_ChooseDestSquare: @ 0x0221E394
 	ldr r2, [sp, #0x48]
 	bl Player_SetMarksAndCards
 	mov r0, r5
-	bl ov00_func_02221704
+	bl Ai_ClearMarkBitsOverride
 	ldr r0, ov00_data_0221F28C
 	mov sb, #0
 	ldr r1, [r0, #0x1a8]
@@ -5411,7 +5411,7 @@ Ai_ChooseDestSquare: @ 0x0221E394
 	add r3, r0, #4
 	mov r0, #0xa8
 	mla r0, r2, r0, r3
-	bl ov00_func_022161EC
+	bl AiShared_CalcValuePctAfterInvest
 	str r0, [sp, #0x90]
 	ldr r1, [sp, #0x40]
 	mov r0, sl
@@ -5555,7 +5555,7 @@ Ai_ChooseDestSquare: @ 0x0221E394
 	add r3, r0, #4
 	mov r0, #0xa8
 	mla r0, r2, r0, r3
-	bl ov00_func_022161EC
+	bl AiShared_CalcValuePctAfterInvest
 	sub r0, r0, r8
 .L_0221F0C8:
 	ldr r1, [r6, r7, lsl #3]
@@ -5891,7 +5891,7 @@ Ai_CardSellStockAdvance: @ 0x0221F4A4
 	mla r8, r4, r1, r0
 	mov r0, r8
 	mov r1, r7
-	bl ov00_func_022161EC
+	bl AiShared_CalcValuePctAfterInvest
 	cmp r0, r5
 	bgt .L_0221F53C
 	str r4, [r6, #8]
@@ -5948,7 +5948,7 @@ Ai_CardBuyStockAdvance: @ 0x0221F570
 	bl AiShared_UpdateShares
 	mov r0, r8
 	mov r1, #0
-	bl ov00_func_02217BA4
+	bl Ai_ChooseStockBuyDistrict
 	ldr r1, ov00_data_0221F728
 	mov r4, r0
 	ldr r1, [r1]
@@ -5957,7 +5957,7 @@ Ai_CardBuyStockAdvance: @ 0x0221F570
 	mla r0, r4, r0, r1
 	mov r1, r5
 	mov r2, r6
-	bl ov00_func_02215AE8
+	bl AiShared_CalcAffordableShares
 	cmp r0, #0xa
 	bge .L_0221F608
 	mvn r0, #0
@@ -6102,7 +6102,7 @@ Ai_StartChanceCardThread: @ 0x0221F73C
 	add r0, r4, #0x1d4
 	add r0, r0, #0x800
 	mov r1, #0x80
-	bl func_02007624
+	bl OS_SetThreadStackWarningOffset
 	mov r0, #1
 	str r0, [r4, #0xa94]
 	str r0, [r4, #0xb6c]
@@ -6176,7 +6176,7 @@ Ai_ChanceCardThread: @ 0x0221F870
 	sub r1, r1, #2
 	add r0, r0, #0x800
 	str r1, [sl, #0x2c]
-	bl ov00_func_02215754
+	bl Ai_CheckThreadStack
 	ldr r0, ov00_data_022207F4
 	mov r1, #1
 	bl Chance_SetAiThreadFlag
@@ -6245,7 +6245,7 @@ Ai_ChanceCardThread: @ 0x0221F870
 .L_0221F998:
 	add r0, sl, #0x1d4
 	add r0, r0, #0x800
-	bl ov00_func_02215754
+	bl Ai_CheckThreadStack
 	add r0, sl, #0x1d4
 	mov r1, sl
 	add r0, r0, #0x800
@@ -7016,7 +7016,7 @@ Ai_ChanceCardThread: @ 0x0221F870
 	mov r0, sl
 	mov r1, #0xc8
 	str r3, [sp, #0x14]
-	bl ov00_func_0221DF04
+	bl Ai_EvalShopSaleForCard
 	movs r3, r0
 	movmi r0, #1
 	str r3, [sp, #0x20]
@@ -7086,7 +7086,7 @@ Ai_ChanceCardThread: @ 0x0221F870
 	mov r0, sl
 	mov r1, #0x12c
 	str r3, [sp, #0x14]
-	bl ov00_func_0221DF04
+	bl Ai_EvalShopSaleForCard
 	movs r3, r0
 	movmi r0, #1
 	str r3, [sp, #0x20]
@@ -8194,7 +8194,7 @@ ov00_data_02220808: @ 0x02220808
 .L_0222169C:
 	add r0, sl, #0x1d4
 	add r0, r0, #0x800
-	bl ov00_func_02215754
+	bl Ai_CheckThreadStack
 	ldr r0, ov00_data_022207F4
 	mov r1, #1
 	bl Chance_SetAiThreadFlag
@@ -8235,15 +8235,15 @@ ov00_data_022216EC: @ 0x022216EC
 ov00_data_022216F0: @ 0x022216F0
 	.word 0x022280BC
 
-	arm_func_start ov00_func_022216F4
-ov00_func_022216F4: @ 0x022216F4
+	arm_func_start Ai_SetMarkBitsOverride
+Ai_SetMarkBitsOverride: @ 0x022216F4
 	str r1, [r0, #0xd80]
 	mov r1, #1
 	str r1, [r0, #0xd7c]
 	bx lr
 
-	arm_func_start ov00_func_02221704
-ov00_func_02221704: @ 0x02221704
+	arm_func_start Ai_ClearMarkBitsOverride
+Ai_ClearMarkBitsOverride: @ 0x02221704
 	mov r1, #0
 	str r1, [r0, #0xd7c]
 	str r1, [r0, #0xd80]
@@ -8259,15 +8259,15 @@ ov00_func_02221704: @ 0x02221704
 Ai_ChooseMenuItem: @ 0x0222172C
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_02218DF0
+	bl Ai_PlanSellStockAfterTarget
 	cmp r0, #0
 	bne .L_02221778
 	mov r0, r4
-	bl ov00_func_022191CC
+	bl Ai_PlanStockSellPayment
 	cmp r0, #0
 	bne .L_02221778
 	mov r0, r4
-	bl ov00_func_02218EC8
+	bl Ai_PlanSell10Shares
 	cmp r0, #0
 	bne .L_02221778
 	mov r0, r4
@@ -8558,8 +8558,8 @@ Ai_WantsStockBuy: @ 0x02221ADC
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_02221AFC
-ov00_func_02221AFC: @ 0x02221AFC
+	arm_func_start Ai_MoveKabuListCursorToCmd
+Ai_MoveKabuListCursorToCmd: @ 0x02221AFC
 	push {r4, lr}
 	mov r4, r0
 	str r1, [r4, #0x3b8]
@@ -8601,8 +8601,8 @@ Ai_SetTargetSquare: @ 0x02221B64
 	str r1, [r0, #0xb7c]
 	bx lr
 
-	arm_func_start ov00_func_02221B88
-ov00_func_02221B88: @ 0x02221B88
+	arm_func_start Ai_MoveCursorToTargetSquare
+Ai_MoveCursorToTargetSquare: @ 0x02221B88
 	push {r4, r5, lr}
 	sub sp, sp, #0x14
 	mov r4, r0
@@ -8865,8 +8865,8 @@ ov00_data_02221ED8: @ 0x02221ED8
 ov00_data_02221EDC: @ 0x02221EDC
 	.word 0x040002A0
 
-	arm_func_start ov00_func_02221EE0
-ov00_func_02221EE0: @ 0x02221EE0
+	arm_func_start Ai_RunAuctionDecision
+Ai_RunAuctionDecision: @ 0x02221EE0
 	push {r3, r4, r5, lr}
 	ldr r2, ov00_data_02221F64
 	mov r4, r1
@@ -8905,8 +8905,8 @@ ov00_func_02221EE0: @ 0x02221EE0
 ov00_data_02221F64: @ 0x02221F64
 	.word 0x0222A434
 
-	arm_func_start ov00_func_02221F68
-ov00_func_02221F68: @ 0x02221F68
+	arm_func_start Ai_TickAuctionWait
+Ai_TickAuctionWait: @ 0x02221F68
 	ldr r2, [r0, #0xbb0]
 	sub r1, r2, #1
 	str r1, [r0, #0xbb0]
@@ -8963,8 +8963,8 @@ ov00_data_0222201C: @ 0x0222201C
 ov00_data_02222020: @ 0x02222020
 	.word 0x0222815C
 
-	arm_func_start ov00_func_02222024
-ov00_func_02222024: @ 0x02222024
+	arm_func_start Ai_EnterNumInputValue
+Ai_EnterNumInputValue: @ 0x02222024
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r5, r1
@@ -9105,13 +9105,13 @@ ov00_data_022221F0: @ 0x022221F0
 ov00_data_022221F4: @ 0x022221F4
 	.word 0x040002A0
 
-	arm_func_start ov00_func_022221F8
-ov00_func_022221F8: @ 0x022221F8
+	arm_func_start Ai_MoveChanceCursorToCell
+Ai_MoveChanceCursorToCell: @ 0x022221F8
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r4, r0
 	ldr r0, ov00_data_02222318
-	bl ov00_func_021D4620
+	bl Chance_GetGridCursor
 	strh r0, [sp]
 	lsr r0, r0, #0x10
 	strh r0, [sp, #2]
@@ -9121,7 +9121,7 @@ ov00_func_022221F8: @ 0x022221F8
 	strh r2, [sp, #4]
 	ldr r0, [r0]
 	strh r1, [sp, #6]
-	bl ov00_func_02217228
+	bl Ai_ChooseChanceCardCell
 	ldrsh r1, [sp, #6]
 	ldrsh r2, [sp, #4]
 	add r2, r2, r1, lsl #3

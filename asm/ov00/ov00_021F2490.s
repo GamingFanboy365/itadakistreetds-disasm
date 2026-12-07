@@ -3396,15 +3396,15 @@ KabuList_Update: @ 0x021F4FD0
 	blx r2
 	b .L_021F51F0
 .L_021F51A0:
-	bl ov00_func_02218DF0
+	bl Ai_PlanSellStockAfterTarget
 	cmp r0, #0
 	bne .L_021F51E4
 	mov r0, r4
-	bl ov00_func_022191CC
+	bl Ai_PlanStockSellPayment
 	cmp r0, #0
 	bne .L_021F51E4
 	mov r0, r4
-	bl ov00_func_02218EC8
+	bl Ai_PlanSell10Shares
 	cmp r0, #0
 	bne .L_021F51E4
 	mov r0, r4
@@ -5818,10 +5818,10 @@ NotEnoughMoney_Free: @ 0x021F715C
 	bx ip
 	.global ov00_data_021F7164
 ov00_data_021F7164: @ 0x021F7164
-	.word ov00_func_021F7168
+	.word NotEnoughMoney_FreeFiles
 
-	arm_func_start ov00_func_021F7168
-ov00_func_021F7168: @ 0x021F7168
+	arm_func_start NotEnoughMoney_FreeFiles
+NotEnoughMoney_FreeFiles: @ 0x021F7168
 	bx lr
 
 	arm_func_start NotEnoughMoney_Begin
@@ -6405,7 +6405,7 @@ Player_NotEnoughMoney: @ 0x021F7558
 	bl SpriteMark_Pop
 	bl BoardRes_FreeWinnerKnce
 	mov r0, r7
-	bl ov00_func_021F7168
+	bl NotEnoughMoney_FreeFiles
 .L_021F7894:
 	str r6, [r7, #0x1c]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6599,7 +6599,7 @@ NotEnoughMoney_ReadRemovalKeys: @ 0x021F7A50
 	add r1, sp, #0
 	sub r2, r0, #4
 	str r3, [r5]
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, #0x20

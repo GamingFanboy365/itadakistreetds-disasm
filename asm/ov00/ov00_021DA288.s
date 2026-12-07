@@ -4869,7 +4869,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	mov r0, #0
 	add r1, sp, #0x1c
 	sub r2, r0, #1
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	moveq r0, #0x17
 	streq r0, [sp, #0x24]
@@ -5018,7 +5018,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	ldr r2, [r2, #0x1f8]
 	add r1, sp, #0x14
 	mov r0, #2
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	beq .L_021DDFFC
 	ldr r0, [sp, #0x14]
@@ -5122,7 +5122,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	mov r0, #1
 	add r1, sp, #0x10
 	sub r2, r0, #2
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	beq .L_021DDE60
 	ldr r0, [sp, #0x10]
@@ -5147,7 +5147,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	mov r1, #0x17
 	add r0, sp, #0xc
 	str r1, [sp, #0x24]
-	bl ov00_func_021DFD94
+	bl AITalk_BuildExtraCharaConversation
 	cmp r0, #0
 	beq .L_021DDFFC
 	ldr r0, [sp, #0xc]
@@ -5188,7 +5188,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	mov r2, r4
 	beq .L_021DDF58
 	mov r0, #6
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	moveq r0, #0x21
 	streq r0, [sp, #0x24]
@@ -5200,7 +5200,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	b .L_021DDFFC
 .L_021DDF58:
 	mov r0, #7
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	beq .L_021DDFFC
 	ldr r0, [sp, #8]
@@ -5212,7 +5212,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	mov r0, #1
 	add r1, sp, #8
 	sub r2, r0, #2
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	beq .L_021DDFFC
 	ldr r0, [sp, #8]
@@ -5230,7 +5230,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	mov r1, #0x17
 	add r0, sp, #4
 	str r1, [sp, #0x24]
-	bl ov00_func_021DFD94
+	bl AITalk_BuildExtraCharaConversation
 	cmp r0, #0
 	beq .L_021DDFFC
 	ldr r0, [sp, #4]
@@ -7736,7 +7736,7 @@ ov00_data_021DFC7C: @ 0x021DFC7C
 ov00_func_021DFC80: @ 0x021DFC80
 	push {r3, lr}
 	ldr r0, ov00_data_021DFC98
-	bl ov00_func_021E7948
+	bl AssetPanel_UpdateStub
 	ldr r0, ov00_data_021DFC9C
 	bl ov00_func_021FCDEC
 	pop {r3, pc}
@@ -7805,7 +7805,7 @@ AiCmd_InitDeclined: @ 0x021DFD34
 	bl AiShared_UpdateSquares
 	ldr r0, ov00_data_021DFD90
 	ldr r0, [r0]
-	bl ov00_func_02216964
+	bl AiShared_CountSquareKinds
 	mov r0, #0xc
 	mov r1, #0
 	str r0, [r4]
@@ -7825,8 +7825,8 @@ AiCmd_InitDeclined: @ 0x021DFD34
 ov00_data_021DFD90: @ 0x021DFD90
 	.word 0x0222E124
 
-	arm_func_start ov00_func_021DFD94
-ov00_func_021DFD94: @ 0x021DFD94
+	arm_func_start AITalk_BuildExtraCharaConversation
+AITalk_BuildExtraCharaConversation: @ 0x021DFD94
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r6, ov00_data_021DFDE8
 	mov r7, r0
@@ -7839,7 +7839,7 @@ ov00_func_021DFD94: @ 0x021DFD94
 	mov r0, r4
 	mov r1, r7
 	mov r2, r5
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	cmp r0, #0
 	movne r0, #1
 	popne {r3, r4, r5, r6, r7, pc}

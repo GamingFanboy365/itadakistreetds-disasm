@@ -1,1 +1,2 @@
 arm9 020040E8 arm   # GX_DisableBankForARM7 (unreferenced)
+arm9 02007640 arm   # OS_GetStackStatus (only referenced by a literal word in ov00, after OS_SetThreadStackWarningOffset's pool)

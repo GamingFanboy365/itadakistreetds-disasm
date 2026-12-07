@@ -9458,3 +9458,70 @@ arm9 0202FCC0 _ExitProcess   # [B] subprojects_msl_libraries_MSL_Runtime_asm___n
 arm9 0209658C DWCs_Send                      # [B] dwc_transport.c: gt2Send(GT2 connection of aid, buffer, size, reliable); first call looks up the connection
 arm9 020965B4 DWCs_GetRecvState              # [B] dwc_transport.c: sTransInfo->connections[aid].recvState (+0x1D)
 arm9 020965D0 DWCs_GetSendState              # [B] dwc_transport.c: sTransInfo->connections[aid].sendState (+0x1C)
+
+# ===== ov00: character talk (AITalk), computer-player helpers, route search, shared AI table =====
+ov00 021D4620 Chance_GetGridCursor   # chance scene 0x02228AEC: returns grid cursor +0x30 | +0x34 << 16 (the cell Chance_ReadPickCardKeys moves); caller ov00_func_022221F8 (Ai_MoveChanceCursorToCell)
+ov00 021D79B0 AreaSlotSeq_Start   # (seq, data): +0 data, +4 read index 2, +5/+6 = data[0]/data[1], +7 = 1 (running); callers EtcAreaSlotPanel_Open, EtcAreaSlotPanel_Stop
+ov00 021D79D8 AreaSlotSeq_Step   # (seq): 0 unless +7 running; +6 -= 2, when <= 0 reads the next byte pair (0xF1 restarts at index 0, 0xF2 stops, else +5 value, +6 time); caller EtcAreaSlotPanel_Draw
+ov00 021DFD94 AITalk_BuildExtraCharaConversation   # (out): for the 3 extra characters at 0x021BB40C (stride 0x2D8) with +0x2CC set: AITalk_BuildConversation(5, out, i); 1 on the first hit; caller Board_ReadStateKeys
+ov00 021E7948 AssetPanel_UpdateStub   # bx lr; called on the AssetPanel object 0x02229D04 by ov00_func_021DFC80 (caller SceneBoard_Update); sits between AssetPanel_Close and AssetPanel_Draw
+ov00 021F7168 NotEnoughMoney_FreeFiles   # bx lr; NotEnoughMoney_Free tail-calls it, Player_NotEnoughMoney calls it after SpriteMark_Pop/BoardRes_FreeWinnerKnce (same pattern as Auction_Free -> Auction_FreeFiles)
+ov00 0220402C BoardRulesPanel_Free   # bx lr; SceneBoard_FreeObjects calls it on 0x0222C528, the object BoardRulesPanel_Init/Open use
+ov00 0220C574 AiPad_PickNameplatePlayer   # (pad, ctl): KyoubaiNameplatePanel_FindPlayerSlot(0x0222CBB8, Game_GetPlayer(ctl +0x3E8)); key right/left (AiPad_QueueKey 0x10/0x20) until it equals panel +0x24, then AiPad_QueueA; callers AiPadUpdate10_ChanceCard, AiPadUpdate13_DestSquare
+ov00 0220D8EC AITalk_PickSpeakerMsg   # PlayerCtl vtable 0x02227B28 +0x68 (base PlayerCtlBase_Ret0Vt68); debug "候補メッセージは[%d]でしゃべるプレイヤーは[%d]です"; +0xD0C = -1, then vt+0x60 (AITalk_PickUnusedSlot) of the PlayerCtl (+0x2C4) of each other player flagged in +0xD64
+ov00 0220DFC8 AITalk_PickRouteAheadMsg   # vtable 0x02227B28 +0x88 (base RetM1); debug "銀行まで[%d]歩で着きます", "この先にスイッチマス有ります。[%d]歩先です", "この先に高い店があります[%d]番の店です"; sets +0xD08/+0xD78; AITalk_BuildConversation kind 0 (chara id < 0x19, owner < 4)
+ov00 0220F6D0 AITalk_PickEndMsg   # vtable 0x02227B28 +0x90 (base RetM1); debug "AREA MAX MESSAGE %d", "END MSG:ply:%d,5baigai_plc:%d"; AITalk_BuildConversation kind 1 (chara id < 0x19, owner < 4)
+ov00 02210774 AITalk_PickVsEndMsg   # vtable 0x02227B28 +0x94 (base RetM1); debug "Check VS End Message", "END vs MSG:ply:%d,5baigai_plc:%d"; AITalk_BuildConversation kind 1 for chara id >= 0x19
+ov00 02211D00 AITalk_PickExtraCharaMsg   # vtable 0x02227B28 +0xB0 (base RetM1); (ctl, kind 0-4, flag): extra character 0x021BB40C + (owner - 4) * 0x2D8 -> +0xD08, +0xD78 = own player; kind 2 -> vt+0xB4; used by AITalk_BuildConversation for owner >= 4 and kinds 4-7
+ov00 02211E64 AITalk_PickExtraCharaSquareMsg   # vtable 0x02227B28 +0xB4 (base RetM1); (ctl, extra chara): Player_GetSquare; for chara id 0x16 on a shop square, Square_CalcPayment vs the current player (no owner or 0 / < 1000 / >= 1000) picks slot 0xE/0xF/0x12 through vt+0x64; caller AITalk_PickExtraCharaMsg
+ov00 02212230 AITalk_BuildConversation   # (kind 0-7, out, index): 0 when board state +0x1AC bit 1; picks a PlayerCtl and calls vt+0x88/0x8C/0x90/0x94/0xA8/0xAC/0xB0; packs msg (bits 0-19), +0xD08 (20-23), +0xD0C (24-27), [+0xD78]+0x160 (28-31) into *out, the word Mode14Obj_Begin decodes (debug "会話セットアップ：メッセージＩＤ..."); callers Board_ReadStateKeys, BankPhase_ReadState5Keys, NotEnoughMoney_ReadRemovalKeys
+ov00 02212C1C AiRoute_AllocNode   # next node of the 0x6C-byte pool +0x44 (ring index [+0x40]+0x10, wraps at nodeMax +0x50) without flag 0x10000 in +0x60; AiRoute_ResetNode, sets 0x10000; full: debug "start::" and a node dump; callers AiRoute_StartSearch, AiRoute_NodeCreateChildren
+ov00 02212D40 AiRoute_NodeAddBranch   # (route, node, a, b, c): first of the 4 3-byte slots at node +0x54 that is 0xFF gets a/b/c, node +0x60 |= 0x20000; returns 1, 0 when full
+ov00 02212D9C AiRoute_NodeCreateChildren   # for each node +0x54 slot without a child (+4 + i*4): AiRoute_AllocNode, child +0 = parent, child +0x4D/+0x4C/+0x68 = slot bytes 0/1/2
+ov00 02214724 AiRoute_ResetNode   # (route, node): +0 parent and +4..+0x10 children NULL, the 4 +0x54 slots 0xFF/-1/0, +0x14..+0x48 0, +0x4D 0xFF, +0x69 = [0x0222E110+0xC]+0x64, +0x60 flags 0 (frees it for AiRoute_AllocNode)
+ov00 02215754 Ai_CheckThreadStack   # (thread): tail call OS_GetStackStatus (via a literal word); callers pass their OS thread object (+0xAA0 in Ai_DestSquareThread, +0x9D4 in Ai_ChanceCardThread, +0x908 in AiRoute_SearchThread)
+ov00 02215760 AiRoute_DefaultLahLength   # s8 table 0x02223274[board data +0x158]; < 0: square count * 75 / 100; AiRoute_StartSearch uses it when its stack arg is < 0 and passes it to AiRoute_Alloc as the m_pLahNodeLine length
+ov00 02215830 AiShared_UpdateDistrict   # (entry, district): +0xC district, +0x10.. square indices, +0x28 square count, +0x2C shop count, per owner +0x40 shops, +0x50 Square_GetInvestRoom sum, +0x60 value sum, +0x70 investable count; +0x84 value total, +0x88 stock price (district +0x22), +0x90 owner with most value
+ov00 02215A70 AiShared_ListDistrictSquaresOwnedBy   # (entry, out[6], owner): out = 0xFF, then the entry's square indices whose shared square entry +8 (Square_GetOwnerIndex) == owner; returns the count
+ov00 02215AE8 AiShared_CalcAffordableShares   # (entry, cash, percent 0 = 100): 0 when cash < 0; Stock_CalcAffordableShares(entry +0x88 price, cash, percent), capped so the current player's shares (+0x30) stay <= 999
+ov00 02215B40 AiShared_CalcSharesAfterBuy   # (entry, player, cash, percent): +0x9C = shares of player (+0x30) + AiShared_CalcAffordableShares
+ov00 022161EC AiShared_CalcValuePctAfterInvest   # (entry, player): (value total +0x84 + player's invest room +0x50) * 100 / +0x84; callers Ai_ChooseDestSquare, Ai_CardSellStockAdvance
+ov00 022162D8 AiShared_SquareGetDistrict   # (square entry): +0x34, the district entry AiShared_Update stores there (table +4 + district * 0xA8)
+ov00 02216734 AiShared_SquareCalcPayment   # (square entry, ctl): Square_CalcPaymentForPlayerIndex(board square [entry +0], ctl player +0x18C, 0); callers in the route search
+ov00 022168A8 AiShared_GetKindLimit   # (table, kind): +0x184C[kind] (3, or 999 when board data +0x140 is set; AiShared_CountSquareKinds)
+ov00 022168B8 AiShared_GetKindCount   # (table, kind): +0x186C[kind], squares of type 0xB/0xC with that kind (+2) counted by AiShared_CountSquareKinds
+ov00 022168C8 AiShared_SumKindRoom   # (table, k): sum of AiShared_GetKindLimit - AiShared_GetKindCount over kind k, or -1 kinds 1-7, -2 kinds 1-6, -3 kind 7; callers Ai_MmRebuild, Ai_BasicBuyBlank
+ov00 02216964 AiShared_CountSquareKinds   # +0x184C[0..7] = 3 when board data +0x140 is 0 else 999, +0x186C[k] = count of type 0xB/0xC squares with kind (+2) k != 0; caller AiShared_Update
+ov00 02216A38 AiShared_UpdateDistrictStats   # per district: entry +0/+4 from the table, AiShared_UpdateDistrict; per square ov00_func_022165B0 on the 0x38-byte entries at +0x7E4; caller AiShared_Update
+ov00 02216C00 Ai_CountUnownedShopSquares   # squares of type 0xB/0xC with Square_GetOwnerIndex 0x7F (skipping those ov00_func_022157A4 flags; it returns 0); caller Ai_CalcParamRow
+ov00 02216C88 Ai_CountShopSquares   # squares of type 0xB/0xC (same ov00_func_022157A4 filter); callers Ai_CalcParamRow, Ai_BasicRespondTrade
+ov00 02216D00 AiShared_CountPlayerShops   # (table, player): sum over districts of entry +0x40 + player*4 (shops owned, AiShared_UpdateDistrict); callers Ai_BasicRespondTrade, PlayerCtl_TurnStartPlan, vt+0x94/+0x9C
+ov00 02217228 Ai_ChooseChanceCardCell   # (table): returns table +0x1890 when >= 0 and ChanceDeck_GetCellOwner of it is 7 (AiShared_Update sets it to -1); else reads all 64 cells with ChanceDeck_GetCellOwner and returns a cell index (y*8+x); caller Ai_MoveChanceCursorToCell
+ov00 02217518 AiTradeMemo_Clear   # (memo): +0/+4/+8 = -1, +0xC/+0x10 = 0; PlayerCtl_Init clears the 3 0x14-byte memos at ctl +0x838
+ov00 02217538 AiTradeMemo_Set   # (memo, a, b, c, d, e): stores the five words; Ai_MmTradeShop passes ctl +0x838 and +0x618 as the last one
+ov00 02217554 AiTradeMemo_Matches   # (memo, a, b, c): 1 when {+0, +4} == {a, b} in either order and +8 == c; caller Ai_MmTradeShop
+ov00 02217BA4 Ai_ChooseStockBuyDistrict   # debug "１０株チェック エリアナンバー%d %d", "選んだエリアは=%dエリア : 評価値=%d"; AiShared_CalcSharesAfterBuy; callers Ai_BasicBuyStock, Ai_PlanStockSwap, Ai_CardBuyStockAdvance
+ov00 02218210 Ai_Decide5xBuy   # debug "私[%d]は、このプレイヤー[%d]の物件[%d]を５倍買いします!!"; caller Ai_DecideOwnedSquare
+ov00 02218DF0 Ai_PlanSellStockAfterTarget   # sell-stock slot +0x404: needs total assets >= board data +0x128 + 2000 and rank +0x728 == 0; first district with > 10 shares -> +0x40C/+0x420; debug "目標突破後の株売り思考（Ｓ以外）..."; callers Ai_ChooseMenuItem, KabuList_Update
+ov00 02218EC8 Ai_PlanSell10Shares   # sell-stock slot +0x404 while total assets < board data +0x128; debug "１０株売り：エリア %d, 株数 %d"; callers Ai_ChooseMenuItem, KabuList_Update
+ov00 022191CC Ai_PlanStockSellPayment   # sell-stock slot; debug "目標突破後の株売り支払い思考"; callers Ai_ChooseMenuItem, KabuList_Update
+ov00 022198AC Ai_CalcOwnRank   # (ctl, stat 0-7): sorts the 4 players by a stat (0 total assets +0x19C, 2 +0x198 + +0x208 + +0x210, 3 +0x1F4 ...), returns own place; stat 0 also stores the order at +0x72C and the place at +0x728
+ov00 0221A50C Ai_DecideAuctionBid   # body of vt+0xEC (Ai_DecideAuctionBidThunk) for the auction command built by Ai_RunAuctionDecision; Ai_UpdateParamRow, ov00_func_02216438, ov00_func_02218150
+ov00 0221C888 PlayerCtl_Ret0VtC8   # vtable 0x02227B28 +0xC8: returns 0 (base PlayerCtlBase_CmdRet0VtC8)
+ov00 0221C934 Ai_PlanStockSwap   # vtable 0x02227B28 +0xD0 (base PlayerCtlBase_Ret0VtD0); debug "ＡＩ株買い替え思考開始", "買おうとしているエリアなので除外", "１０株売りしたエリアは除外", "エリアリーダーがいないエリアは除外"; Ai_ChooseStockBuyDistrict
+ov00 0221D468 Ai_DecideAuctionBidThunk   # vtable 0x02227B28 +0xEC: tail call Ai_DecideAuctionBid; called by Ai_RunAuctionDecision
+ov00 0221D578 Ai_RespondInvestKind5   # vtable 0x02227B28 +0x100 (Ai_DecideSquareAction kind 5, from Invest_Begin): cmd kind 0xB; unless Ai_IsCashStockBelow500, +0xC = current square, +0x20 = 500; copies cmd to +0x3BC
+ov00 0221D7C8 Ai_ClassifyInvestMsg   # (ctl, square, a, b): +0x774 square, +0x768/+0x76C a/b; debug "-- Zoushi MSG on mass:%d,stockdiff:%d", "-- profit:%d,ply:%d,ldr:%d,ret:%s"; caller Invest_HandleAmountCmd
+ov00 0221DF04 Ai_EvalShopSaleForCard   # debug "チャンスカード：店売っていいかどうかの評価店番号[%d]：評価値[%d]"; ov00_func_022162E0, ov00_func_0221DDEC; caller Ai_ChanceCardThread
+ov00 022216F4 Ai_SetMarkBitsOverride   # ctl +0xD80 = bits, +0xD7C = 1 (the getter after Ai_ClearMarkBitsOverride returns +0xD80 instead of player +0x1BC mark bits); caller Ai_ChooseDestSquare
+ov00 02221704 Ai_ClearMarkBitsOverride   # ctl +0xD7C = +0xD80 = 0; callers PlayerCtlBase_Construct, PlayerCtl_TurnStartPlan, Ai_ChooseDestSquare
+ov00 02221AFC Ai_MoveKabuListCursorToCmd   # (ctl, cmd): +0x3B8 = cmd; KabuList_GetCursorDistrict vs cmd +8: AiPad_QueueKey down/up (0x80/0x40), on it key 1 (A) and returns 1; caller AiPadUpdate05_06
+ov00 02221B88 Ai_MoveCursorToTargetSquare   # target +0xB7C square / +0xB84, +0xB8C (Ai_SetTargetSquare): AiPad_OrKeys left/right/down/up until the cursor is within 0x1000; bad square: debug "あやしいな MassSelect %d Command %d", AiPad_QueueBA
+ov00 02221EE0 Ai_RunAuctionDecision   # (ctl, cmd): cmd +0x2C/+0x20/+0xC from the auction object 0x0222A434 (+0x28 player, +0x1F4 or +0x30, +0x24 square), vt+0xEC -> cmd +0x28; +0xBB0 = 0 or 30 + Ai_Random(40); caller ov00_func_0220BEA4 (AiPadUpdate0D, Auction_Begin)
+ov00 02221F68 Ai_TickAuctionWait   # +0xBB0 -= 1, returns 1 while it was > 0 (wait set by Ai_RunAuctionDecision)
+ov00 02222024 Ai_EnterNumInputValue   # (ctl, value, alt): per NumInput_GetCursorDigit compares the wanted digit with NumInput_GetDigit (or the Alt getters), AiPad_QueueKey on ctl +0x524; callers AiPadUpdate05_06, AiPadUpdate0E
+ov00 022221F8 Ai_MoveChanceCursorToCell   # (ctl): Ai_ChooseChanceCardCell vs Chance_GetGridCursor; AiPad_QueueKey right/left/down/up until on it, returns 1 there; caller AiPadUpdate10_ChanceCard (then AiPad_QueueA)
+
+# ===== arm9: OS thread stack check =====
+arm9 02007624 OS_SetThreadStackWarningOffset   # [B] NitroSDK os_thread.c: +0x98 = offset; if nonzero writes OSi_STACK_CHECKNUM_WARN 0x597DFBD9 at stackTop (+0x90) + offset
+arm9 02007640 OS_GetStackStatus                # [B] NitroSDK os_thread.c: 1 if *stackTop (+0x90) != 0x7BF9DD5B, 2 if the warning word at +0x98 differs, 3 if stackBottom (+0x94)[-1] != 0xFDDB597D, else 0; seeded in config/seeds.txt

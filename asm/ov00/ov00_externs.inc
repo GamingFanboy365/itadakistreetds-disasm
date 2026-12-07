@@ -104,8 +104,8 @@
 	.type OS_IsThreadAvailable, %function
 	.set OS_SetThreadDestructor, 0x020073DC
 	.type OS_SetThreadDestructor, %function
-	.set func_02007624, 0x02007624
-	.type func_02007624, %function
+	.set OS_SetThreadStackWarningOffset, 0x02007624
+	.type OS_SetThreadStackWarningOffset, %function
 	.set OS_YieldThread, 0x020076A0
 	.type OS_YieldThread, %function
 	.set OS_WakeupThreadDirect, 0x020077A8

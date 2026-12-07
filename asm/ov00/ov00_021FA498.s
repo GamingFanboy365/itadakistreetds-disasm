@@ -116,7 +116,7 @@ Invest_HandleAmountCmd: @ 0x021FA51C
 	ldrb r1, [r1, #0xc]
 	ldr r2, [r4, #0x34]
 	ldr r3, [r4, #0x60]
-	bl ov00_func_0221D7C8
+	bl Ai_ClassifyInvestMsg
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021FA61C:
 	mov r0, #0x90

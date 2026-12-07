@@ -4865,7 +4865,7 @@ BankPhase_ReadState5Keys: @ 0x021E5E08
 	add r1, sp, #4
 	mov r0, #4
 	mov r2, #0
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	mov r0, #0x20
 	str r0, [r5]
 	ldr r0, [sp, #4]
@@ -4883,11 +4883,11 @@ BankPhase_ReadState5Keys: @ 0x021E5E08
 	mov r0, #4
 	bne .L_021E5EA4
 	mov r2, #2
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 	b .L_021E5EAC
 .L_021E5EA4:
 	mov r2, #1
-	bl ov00_func_02212230
+	bl AITalk_BuildConversation
 .L_021E5EAC:
 	mov r0, #0x20
 	str r0, [r5]
@@ -7053,8 +7053,8 @@ AssetPanel_Close: @ 0x021E7918
 	bl AssetPanel_SetMode
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021E7948
-ov00_func_021E7948: @ 0x021E7948
+	arm_func_start AssetPanel_UpdateStub
+AssetPanel_UpdateStub: @ 0x021E7948
 	bx lr
 
 	arm_func_start AssetPanel_Draw

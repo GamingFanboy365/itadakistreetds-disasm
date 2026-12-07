@@ -5128,7 +5128,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word PlayerCtl_RetM1Vt5C
 	.word AITalk_PickUnusedSlot
 	.word AITalk_PickSlotWithReset
-	.word ov00_func_0220D8EC
+	.word AITalk_PickSpeakerMsg
 	.word ov00_func_0220DC00
 	.word AITalk_SetPlayerFlag
 	.word AITalk_SetAllPlayerFlags
@@ -5136,37 +5136,37 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word PlayerCtl_SetFieldD10Vt7C
 	.word PlayerCtl_GetFieldD10Vt80
 	.word PlayerCtl_Ret0Vt84
-	.word ov00_func_0220DFC8
+	.word AITalk_PickRouteAheadMsg
 	.word ov00_func_0220EEE8
-	.word ov00_func_0220F6D0
-	.word ov00_func_02210774
+	.word AITalk_PickEndMsg
+	.word AITalk_PickVsEndMsg
 	.word ov00_func_0220EE80
 	.word ov00_func_0220F59C
 	.word ov00_func_02210758
 	.word PlayerCtl_NopVtA4
 	.word ov00_func_02211AEC
 	.word ov00_func_02211CC0
-	.word ov00_func_02211D00
-	.word ov00_func_02211E64
+	.word AITalk_PickExtraCharaMsg
+	.word AITalk_PickExtraCharaSquareMsg
 	.word PlayerCtl_ClearFieldBC4VtB8
 	.word AITalk_ClearPickedSlot
 	.word AITalk_ClearBranchUsed
 	.word Ai_OrdnanceCheck
-	.word ov00_func_0221C888
+	.word PlayerCtl_Ret0VtC8
 	.word Ai_PlanStockBuy
-	.word ov00_func_0221C934
+	.word Ai_PlanStockSwap
 	.word ov00_func_0221D100
 	.word Ai_DecideInvest
 	.word Ai_DecideUnownedSquareThunk
 	.word Ai_DecideOwnedSquareThunk
 	.word Ai_RespondBuyBlank
 	.word Ai_BasicRespondTradeThunk
-	.word ov00_func_0221D468
+	.word Ai_DecideAuctionBidThunk
 	.word Ai_RespondDestSquareThunk
 	.word Ai_StartDestSquareThread
 	.word Ai_IsDestSquareThreadDone
 	.word Ai_RespondEstate
-	.word ov00_func_0221D578
+	.word Ai_RespondInvestKind5
 	.word 0x00000000
 	.word 0x00000000
 	.word PlayerCtlBase_Destruct

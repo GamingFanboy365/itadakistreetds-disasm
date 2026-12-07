@@ -2848,8 +2848,8 @@ Chance_GetSubArg24: @ 0x021D4618
 	ldr r0, [r0, #0x12c]
 	bx lr
 
-	arm_func_start ov00_func_021D4620
-ov00_func_021D4620: @ 0x021D4620
+	arm_func_start Chance_GetGridCursor
+Chance_GetGridCursor: @ 0x021D4620
 	stmdb sp!, {r3}
 	sub sp, sp, #4
 	ldr r1, [r0, #0x30]
@@ -6986,8 +6986,8 @@ PickSquare_ConsumeAnyKey: @ 0x021D7990
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_021D79B0
-ov00_func_021D79B0: @ 0x021D79B0
+	arm_func_start AreaSlotSeq_Start
+AreaSlotSeq_Start: @ 0x021D79B0
 	mov r2, #1
 	strb r2, [r0, #7]
 	str r1, [r0]
@@ -6999,8 +6999,8 @@ ov00_func_021D79B0: @ 0x021D79B0
 	strb r1, [r0, #6]
 	bx lr
 
-	arm_func_start ov00_func_021D79D8
-ov00_func_021D79D8: @ 0x021D79D8
+	arm_func_start AreaSlotSeq_Step
+AreaSlotSeq_Step: @ 0x021D79D8
 	ldrb r1, [r0, #7]
 	tst r1, #1
 	moveq r0, #0
@@ -8412,7 +8412,7 @@ SceneBoard_FreeObjects: @ 0x021D89A8
 	ldr r0, ov00_data_021D8DD0
 	bl EtcLevelPanel_FreeFiles
 	ldr r0, ov00_data_021D8DD4
-	bl ov00_func_0220402C
+	bl BoardRulesPanel_Free
 	ldr r0, ov00_data_021D8DD8
 	bl EtcKabukaPanel_FreeFiles
 	ldr r0, ov00_data_021D8DDC

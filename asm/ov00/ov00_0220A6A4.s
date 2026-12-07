@@ -338,7 +338,7 @@ AiPadUpdate05_06: @ 0x0220A9C0
 .L_0220AA8C:
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_02221AFC
+	bl Ai_MoveKabuListCursorToCmd
 	b .L_0220AB08
 .L_0220AA9C:
 	ldr r0, ov00_data_0220AB10
@@ -361,7 +361,7 @@ AiPadUpdate05_06: @ 0x0220A9C0
 	ldr r1, [r1, #0x1c]
 	mov r0, r5
 	mov r2, #0
-	bl ov00_func_02222024
+	bl Ai_EnterNumInputValue
 	cmp r0, #0
 	beq .L_0220AB08
 	ldr r0, [r6, #0x90]
@@ -604,7 +604,7 @@ AiPadUpdate07: @ 0x0220AD80
 	b .L_0220AE2C
 .L_0220ADD4:
 	mov r0, r1
-	bl ov00_func_02221B88
+	bl Ai_MoveCursorToTargetSquare
 	cmp r0, #0
 	beq .L_0220AE2C
 	mov r0, r4
@@ -908,7 +908,7 @@ ov00_func_0220B09C: @ 0x0220B09C
 	b .L_0220B18C
 .L_0220B178:
 	mov r0, r1
-	bl ov00_func_02221B88
+	bl Ai_MoveCursorToTargetSquare
 	cmp r0, #0
 	movne r0, #1
 	popne {r4, pc}
@@ -1837,7 +1837,7 @@ AiPadUpdate0C: @ 0x0220BBE8
 	b .L_0220BC40
 .L_0220BC10:
 	mov r0, r1
-	bl ov00_func_02221B88
+	bl Ai_MoveCursorToTargetSquare
 	cmp r0, #0
 	beq .L_0220BC40
 	mov r0, r4
@@ -1972,7 +1972,7 @@ AiPadUpdate0D: @ 0x0220BCB4
 	b .L_0220BDF0
 .L_0220BDA0:
 	mov r0, r1
-	bl ov00_func_02221B88
+	bl Ai_MoveCursorToTargetSquare
 	cmp r0, #0
 	beq .L_0220BDF0
 	mov r0, sb
@@ -2107,7 +2107,7 @@ ov00_func_0220BEA4: @ 0x0220BEA4
 	add r2, r1, #0x4c
 	mov r0, r1
 	add r1, r2, #0x400
-	bl ov00_func_02221EE0
+	bl Ai_RunAuctionDecision
 	cmp r0, #1
 	movne r0, #2
 	strne r0, [r4, #0x90]
@@ -2119,7 +2119,7 @@ ov00_func_0220BEA4: @ 0x0220BEA4
 	pop {r4, pc}
 .L_0220BF3C:
 	mov r0, r1
-	bl ov00_func_02221F68
+	bl Ai_TickAuctionWait
 	cmp r0, #0
 	movne r0, #3
 	strne r0, [r4, #0x90]
@@ -2174,7 +2174,7 @@ AiPadUpdate0E: @ 0x0220BF84
 	b .L_0220BFFC
 .L_0220BFC0:
 	mov r0, r1
-	bl ov00_func_02221B88
+	bl Ai_MoveCursorToTargetSquare
 	cmp r0, #0
 	beq .L_0220BFFC
 	mov r0, r4
@@ -2185,7 +2185,7 @@ AiPadUpdate0E: @ 0x0220BF84
 	mov r0, r1
 	ldr r1, [r1, #0x3dc]
 	mov r2, #1
-	bl ov00_func_02222024
+	bl Ai_EnterNumInputValue
 	b .L_0220BFFC
 .L_0220BFF4:
 	mov r1, #0xd
@@ -2511,7 +2511,7 @@ AiPadUpdate10_ChanceCard: @ 0x0220C29C
 	b .L_0220C4DC
 .L_0220C328:
 	mov r0, r4
-	bl ov00_func_022221F8
+	bl Ai_MoveChanceCursorToCell
 	cmp r0, #0
 	beq .L_0220C4DC
 	mov r0, r5
@@ -2559,7 +2559,7 @@ AiPadUpdate10_ChanceCard: @ 0x0220C29C
 	beq .L_0220C4DC
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_0220C574
+	bl AiPad_PickNameplatePlayer
 	b .L_0220C4DC
 .L_0220C3D8:
 	ldr r0, [r5, #0x94]
@@ -2623,7 +2623,7 @@ AiPadUpdate10_ChanceCard: @ 0x0220C29C
 	b .L_0220C4DC
 .L_0220C4B4:
 	mov r0, r4
-	bl ov00_func_02221B88
+	bl Ai_MoveCursorToTargetSquare
 	cmp r0, #0
 	beq .L_0220C4DC
 	mov r0, r5
@@ -2688,8 +2688,8 @@ ov00_func_0220C4F4: @ 0x0220C4F4
 ov00_data_0220C570: @ 0x0220C570
 	.word 0x0222986C
 
-	arm_func_start ov00_func_0220C574
-ov00_func_0220C574: @ 0x0220C574
+	arm_func_start AiPad_PickNameplatePlayer
+AiPad_PickNameplatePlayer: @ 0x0220C574
 	push {r4, lr}
 	mov r4, r0
 	ldrsh r2, [r4, #0x84]
@@ -3229,7 +3229,7 @@ AiPadUpdate13_DestSquare: @ 0x0220CB68
 	b .L_0220CC1C
 .L_0220CBF8:
 	mov r0, r1
-	bl ov00_func_02221B88
+	bl Ai_MoveCursorToTargetSquare
 	cmp r0, #0
 	beq .L_0220CC1C
 	mov r0, r4
@@ -3237,7 +3237,7 @@ AiPadUpdate13_DestSquare: @ 0x0220CB68
 	bl AiPad_QueueA
 	b .L_0220CC1C
 .L_0220CC18:
-	bl ov00_func_0220C574
+	bl AiPad_PickNameplatePlayer
 .L_0220CC1C:
 	mov r0, #0
 	pop {r4, pc}
@@ -4282,8 +4282,8 @@ AITalk_ClearBranchUsed: @ 0x0220D844
 ov00_data_0220D8E8: @ 0x0220D8E8
 	.word 0x04000280
 
-	arm_func_start ov00_func_0220D8EC
-ov00_func_0220D8EC: @ 0x0220D8EC
+	arm_func_start AITalk_PickSpeakerMsg
+AITalk_PickSpeakerMsg: @ 0x0220D8EC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 	mov r4, #0
@@ -4782,8 +4782,8 @@ PlayerCtl_SetFieldD10Vt7C: @ 0x0220DFC0
 	str r1, [r0, #0xd10]
 	bx lr
 
-	arm_func_start ov00_func_0220DFC8
-ov00_func_0220DFC8: @ 0x0220DFC8
+	arm_func_start AITalk_PickRouteAheadMsg
+AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x70
 	mov sl, r0
@@ -5001,7 +5001,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	bl Square_FindNeighborSlot
 	mov sb, r0
 .L_0220E2F8:
-	bl ov00_func_02215760
+	bl AiRoute_DefaultLahLength
 	ldr r1, [sl, #0x60]
 	mov r5, r0
 	add r0, r1, #0x100
@@ -6329,7 +6329,7 @@ ov00_func_0220F59C: @ 0x0220F59C
 	bl AiShared_Update
 	mov r0, r5
 	mov r1, #0
-	bl ov00_func_022198AC
+	bl Ai_CalcOwnRank
 	mov r0, r5
 	mov r1, #1
 	bl Ai_UpdateParamRow
@@ -6374,7 +6374,7 @@ ov00_func_0220F59C: @ 0x0220F59C
 	ldr r2, ov00_data_0220F6C8
 	mov r1, r0
 	ldr r0, [r2]
-	bl ov00_func_02216D00
+	bl AiShared_CountPlayerShops
 	str r0, [r5, #0x624]
 	ldr r0, [r5, #0x60]
 	mov r4, #0
@@ -6405,8 +6405,8 @@ ov00_data_0220F6C8: @ 0x0220F6C8
 ov00_data_0220F6CC: @ 0x0220F6CC
 	.word 0x0222E134
 
-	arm_func_start ov00_func_0220F6D0
-ov00_func_0220F6D0: @ 0x0220F6D0
+	arm_func_start AITalk_PickEndMsg
+AITalk_PickEndMsg: @ 0x0220F6D0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sb, r0
@@ -7723,8 +7723,8 @@ ov00_func_02210758: @ 0x02210758
 	str r2, [r0, #0x900]
 	bx lr
 
-	arm_func_start ov00_func_02210774
-ov00_func_02210774: @ 0x02210774
+	arm_func_start AITalk_PickVsEndMsg
+AITalk_PickVsEndMsg: @ 0x02210774
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	ldr r2, [r0]
@@ -8177,7 +8177,7 @@ ov00_func_02210774: @ 0x02210774
 	ldr r0, ov00_data_02211774
 	mov r1, r8
 	ldr r0, [r0]
-	bl ov00_func_02216D00
+	bl AiShared_CountPlayerShops
 	ldr r1, [sb, #0x624]
 	cmp r1, r0
 	bge .L_02210F38
@@ -9347,8 +9347,8 @@ ov00_func_02211CC0: @ 0x02211CC0
 ov00_data_02211CFC: @ 0x02211CFC
 	.word 0x0000014D
 
-	arm_func_start ov00_func_02211D00
-ov00_func_02211D00: @ 0x02211D00
+	arm_func_start AITalk_PickExtraCharaMsg
+AITalk_PickExtraCharaMsg: @ 0x02211D00
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r3, [r4, #0x60]
@@ -9458,8 +9458,8 @@ ov00_func_02211D00: @ 0x02211D00
 ov00_data_02211E60: @ 0x02211E60
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_02211E64
-ov00_func_02211E64: @ 0x02211E64
+	arm_func_start AITalk_PickExtraCharaSquareMsg
+AITalk_PickExtraCharaSquareMsg: @ 0x02211E64
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r0, r1
@@ -9781,8 +9781,8 @@ ov00_data_02212228: @ 0x02212228
 ov00_data_0221222C: @ 0x0221222C
 	.word 0x02223214
 
-	arm_func_start ov00_func_02212230
-ov00_func_02212230: @ 0x02212230
+	arm_func_start AITalk_BuildConversation
+AITalk_BuildConversation: @ 0x02212230
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r7, ov00_data_0221252C
 	mov r6, r0

@@ -9598,8 +9598,8 @@ data_0200761C: @ 0x0200761C
 data_02007620: @ 0x02007620
 	.word 0x020CE4C8
 
-	arm_func_start func_02007624
-func_02007624: @ 0x02007624
+	arm_func_start OS_SetThreadStackWarningOffset
+OS_SetThreadStackWarningOffset: @ 0x02007624
 	cmp r1, #0
 	str r1, [r0, #0x98]
 	ldrne r0, [r0, #0x90]
@@ -9609,29 +9609,39 @@ func_02007624: @ 0x02007624
 	.global data_0200763C
 data_0200763C: @ 0x0200763C
 	.word 0x597DFBD9
-	.word 0xE5903090
-	.word 0xE59F1048
-	.word 0xE5932000
-	.word 0xE1520001
-	.word 0x13A00001
-	.word 0x112FFF1E
-	.word 0xE5901098
-	.word 0xE3510000
-	.word 0x0A000004
-	.word 0xE7932001
-	.word 0xE59F1028
-	.word 0xE1520001
-	.word 0x13A00002
-	.word 0x112FFF1E
-	.word 0xE5901094
-	.word 0xE59F0018
-	.word 0xE5111004
-	.word 0xE1510000
-	.word 0x13A00003
-	.word 0x03A00000
-	.word 0xE12FFF1E
+
+	arm_func_start OS_GetStackStatus
+OS_GetStackStatus: @ 0x02007640
+	ldr r3, [r0, #0x90]
+	ldr r1, data_02007694
+	ldr r2, [r3]
+	cmp r2, r1
+	movne r0, #1
+	bxne lr
+	ldr r1, [r0, #0x98]
+	cmp r1, #0
+	beq .L_02007678
+	ldr r2, [r3, r1]
+	ldr r1, data_02007698
+	cmp r2, r1
+	movne r0, #2
+	bxne lr
+.L_02007678:
+	ldr r1, [r0, #0x94]
+	ldr r0, data_0200769C
+	ldr r1, [r1, #-4]
+	cmp r1, r0
+	movne r0, #3
+	moveq r0, #0
+	bx lr
+	.global data_02007694
+data_02007694: @ 0x02007694
 	.word 0x7BF9DD5B
+	.global data_02007698
+data_02007698: @ 0x02007698
 	.word 0x597DFBD9
+	.global data_0200769C
+data_0200769C: @ 0x0200769C
 	.word 0xFDDB597D
 
 	arm_func_start OS_YieldThread

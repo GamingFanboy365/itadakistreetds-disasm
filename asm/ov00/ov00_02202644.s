@@ -1891,8 +1891,8 @@ BoardRulesPanel_Init: @ 0x02204020
 ov00_data_02204028: @ 0x02204028
 	.word 0x0204F324
 
-	arm_func_start ov00_func_0220402C
-ov00_func_0220402C: @ 0x0220402C
+	arm_func_start BoardRulesPanel_Free
+BoardRulesPanel_Free: @ 0x0220402C
 	bx lr
 
 	arm_func_start BoardRulesPanel_Open
@@ -4103,7 +4103,7 @@ EtcAreaSlotPanel_Open: @ 0x02205D18
 	ldr r1, ov00_data_02205E90
 	add r0, sl, #0x130
 	strh r4, [sl, #0x1e]
-	bl ov00_func_021D79B0
+	bl AreaSlotSeq_Start
 	ldr r0, ov00_data_02205E94
 	bl File_LoadToHeap
 	str r0, [sl, #0x120]
@@ -4369,7 +4369,7 @@ EtcAreaSlotPanel_Draw: @ 0x02205FF8
 	sub r7, r7, #1
 	blt .L_022060B0
 	add r0, sl, #0x130
-	bl ov00_func_021D79D8
+	bl AreaSlotSeq_Step
 	ldr r0, [sp, #4]
 	ldrb r2, [sl, #0x135]
 	ldr r3, [sl, #0x12c]
@@ -4448,7 +4448,7 @@ EtcAreaSlotPanel_Stop: @ 0x02206154
 	bl Snd_PlaySe
 	ldr r1, ov00_data_0220620C
 	add r0, r4, #0x130
-	bl ov00_func_021D79B0
+	bl AreaSlotSeq_Start
 	mov r0, #1
 	str r0, [r4, #0x14]
 	pop {r4, pc}
