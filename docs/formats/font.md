@@ -116,10 +116,31 @@ font but present in the 12-pixel font.
 
 The 12-pixel glyphs are big enough to read reliably, and were used to check the
 whole charmap (glyph sheet vs. charmap, every code). Kanji codes are assigned in
-order of first use, so neighbouring codes often form words (`価格`, `販売`,
+order of first use, so neighbouring codes often form words (`価格`, `競売`,
 `鉱山`, `獲得`); this was used as a second check for codes no message uses.
 `0x271`–`0x278` and `0x318`–`0x31A` are two-kana ligatures (e.g. `コネ クシ ョン`
 for "Wi-Fiコネクション").
+
+### UTF-16 → glyph (`Font_Utf16ToGlyph`)
+
+Strings built at run time from UTF-16 (`Msg_AppendUtf16String`: player and
+character names, map, district and shop names) are converted one code unit
+at a time by `Font_Utf16ToGlyph`. It returns a glyph index (code − 0x80); anything
+it does not know gives index 0xD9 (code 0x159), the glyph `-` also maps to.
+Running the function on all 65,536 inputs reaches 740 other glyphs. They
+agree with the charmap except where the font has something else in the slot:
+
+| codes | font glyph | UTF-16 the function maps there |
+|---|---|---|
+| 0x14F, 0x15F | ▼, … | 凹 U+51F9, 凸 U+51F8 |
+| 0x271–0x278 | two-kana ligatures | 薔 薇 躊 躇 麒 麟 檸 檬 (U+8594 U+8587 U+8E8A U+8E87 U+9E92 U+9E9F U+6AB8 U+6AAC) |
+| 0x315–0x31A | `W i- Fi コネ クシ ョン` | 歪 腐 曖 縁 故 繋 (U+6B6A U+8150 U+66D6 U+7E01 U+6545 U+7E4B) |
+| 0x35B–0x360 | dice faces 1–6 | α β γ ω σ δ |
+
+So a run-time string containing one of those characters would show the font's
+glyph instead. Only 0x16E and 0x263 (a second 作; 作 is 0x1C3) are produced by
+no UTF-16 input. The table also fixed three charmap readings (0x197 競,
+0x242 聞, 0x26E 績), which were then confirmed from the 12-pixel glyphs.
 
 ## Other fonts in the file system
 

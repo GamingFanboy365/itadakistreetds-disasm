@@ -13,8 +13,9 @@ files. The code or other data files may still use it.
   (they look like りゅ, ゅう, ん/, じゃ, イー, ーシ, ャイ, ザ). None appear in
   the message text. They may have been used for long character names in a
   fixed-width field. Check the name-display code.
-* **Dice faces 0x35B–0x360** (1–6 pips). Not used in message text; check
-  whether the dice UI draws them from the font.
+* **Dice faces 0x35B–0x360** (1–6 pips). Not used in message text, and no
+  UTF-16 input reaches them as dice (the converter maps Greek letters there,
+  see below). Still to check: whether the dice UI draws them from the font.
 * **Roman numeral Ⅰ at 0x320** is unused in text, while Ⅱ–Ⅷ are used
   (Dragon Quest game titles). DQ I may be written differently, or just not mentioned.
 * **Blank cells 0x16E** (used 83 times before "saving" messages, probably a
@@ -24,8 +25,17 @@ files. The code or other data files may still use it.
   scan in the session log / rewrite it as a tool), including several kanji,
   lower-case letters and symbols. Lower-case letters may only be used for
   player names.
-* Duplicate glyphs: ザ (0x103/0x278), W (0x136/0x315), 作 (0x1C3/0x263),
-  続 (0x26E/0x2F9), 竜 (0x342/0x363). Some may be misreadings, or leftovers.
+* Duplicate glyphs, rechecked against the 12px glyphs and `Font_Utf16ToGlyph`
+  (see docs/formats/font.md): 0x26E is 績 (not 続) and 0x363 is 電 (not 竜),
+  so those were misreadings. 作 0x263 is a real second 作 (0x1C3 is the
+  one UTF-16 maps to; 0x263 is used after 製). ザ 0x278 and W 0x315 are part
+  of the ligature / "Wi-Fi" glyph runs.
+* `Font_Utf16ToGlyph` maps 薔薇躊躇麒麟檸檬 onto the ligature glyphs
+  0x271-0x278, 歪腐曖縁故繋 onto the "Wi-Fi コネクション" glyphs
+  0x315-0x31A, α β γ ω σ δ onto the dice faces 0x35B-0x360 and 凹凸 onto
+  ▼ and …. Its table and the font disagree in exactly those slots, so the
+  table may have been made for a different glyph set. Fact, not yet a
+  conclusion.
 
 ## Message control codes
 

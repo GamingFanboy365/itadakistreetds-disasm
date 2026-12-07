@@ -280,7 +280,7 @@
 194 店
 195 価
 196 格
-197 販
+197 競  # 12px glyph; Font_Utf16ToGlyph maps U+7AF6 here; used before 売 (競売)
 198 売
 199 買
 19A 料
@@ -451,7 +451,7 @@
 23F 備
 240 説
 241 明
-242 開
+242 聞  # 12px glyph; Font_Utf16ToGlyph maps U+805E here
 243 横
 244 同
 245 絵
@@ -495,7 +495,7 @@
 26B 択
 26C 済
 26D 成
-26E 続
+26E 績  # 12px glyph; Font_Utf16ToGlyph maps U+7E3E here; only used after 成 (成績); 続 is 2F9
 26F 定
 270 登
 271 りゅ ?
