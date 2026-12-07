@@ -3011,9 +3011,9 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r2, r0
 	ldr r0, ov00_data_021DC8A8
 	mov r1, r6
-	bl func_020591D8
+	bl GameData_SetupPlayers
 	ldr r0, ov00_data_021DC8A8
-	bl func_020593F0
+	bl GameData_SetupExtraCharas
 	ldr r0, ov00_data_021DC8AC
 	bl Game_Init
 	ldr r0, ov00_data_021DC8AC
@@ -5545,7 +5545,7 @@ Board_UpdateState: @ 0x021DE094
 	mov r5, #3
 	cmp r2, r1
 	bne .L_021DE308
-	bl func_0205998C
+	bl GameData_ShouldWarnLowBattery
 	cmp r0, #0
 	movne r5, #2
 	b .L_021DE314
@@ -6809,7 +6809,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r1, ov00_data_021DF8AC
 	mov r2, #0x190
 	mov r3, #0
-	bl func_02059DF4
+	bl Camera_StartTimedMove
 	ldr r1, ov00_data_021DF8B0
 	mov r0, #0x80
 	mov r2, #0x190
@@ -8692,7 +8692,7 @@ BoardMenu_HighlightButton: @ 0x021E07A4
 	add r0, r0, #0x370
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	mov r1, #1
 	bl Button_SetHighlighted
 	pop {r3, pc}
@@ -8705,7 +8705,7 @@ BoardMenu_PressButton: @ 0x021E07CC
 	add r0, r0, #0x370
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	bl Button_Press
 	pop {r3, pc}
 
@@ -8721,7 +8721,7 @@ BoardMenu_SelectItem: @ 0x021E07F0
 	add r0, r0, #0x370
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	beq .L_021E086C
@@ -8739,7 +8739,7 @@ BoardMenu_SelectItem: @ 0x021E07F0
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	bne .L_021E0830
@@ -8801,7 +8801,7 @@ BoardMenu_ReadKeys: @ 0x021E08AC
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	beq .L_021E0998
@@ -8819,7 +8819,7 @@ BoardMenu_ReadKeys: @ 0x021E08AC
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	bne .L_021E095C
@@ -8846,7 +8846,7 @@ BoardMenu_ReadKeys: @ 0x021E08AC
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	beq .L_021E0A40
@@ -8864,7 +8864,7 @@ BoardMenu_ReadKeys: @ 0x021E08AC
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	bne .L_021E0A04
@@ -8891,7 +8891,7 @@ BoardMenu_ReadKeys: @ 0x021E08AC
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	moveq r0, #0x15
@@ -9403,7 +9403,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	beq .L_021E11AC
@@ -9421,7 +9421,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	bne .L_021E1170
@@ -9448,7 +9448,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	beq .L_021E1254
@@ -9466,7 +9466,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	lsl r1, r1, #0x10
 	add r0, r0, #0x1000
 	lsr r1, r1, #0x10
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	ldrh r0, [r0, #0x84]
 	tst r0, #0x10
 	bne .L_021E1218
@@ -10092,7 +10092,7 @@ MenuSlideTask_Init: @ 0x021E1914
 	lsr r1, r0, #0x10
 	add r0, r2, #0x370
 	add r0, r0, #0x1000
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	add r1, r5, r4, lsl #2
 	str r0, [r1, #0x1c]
 	ldr r0, [r5, #0x18]
@@ -10173,7 +10173,7 @@ BoardMenu_StartSlide: @ 0x021E1A88
 	add r0, r0, #0x370
 	add r0, r0, #0x1000
 	mov r1, #0
-	bl func_0205BF5C
+	bl NNS_FndGetNthListObject
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	ldr r0, [r0, #0x94]
@@ -10587,7 +10587,7 @@ WinnerPhase_UpdateShow: @ 0x021E1E04
 	ldr r2, [r6, #0x24]
 	add r2, r2, #0x6e
 	add r2, r2, #0x100
-	bl func_0205954C
+	bl GameData_FormatText
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021E20FC
 	ldr r3, ov00_data_021E2114

@@ -5,8 +5,8 @@
 	.section .main, "ax"
 
 
-	arm_func_start func_020586D4
-func_020586D4: @ 0x020586D4
+	arm_func_start WifiComm_CanSend
+WifiComm_CanSend: @ 0x020586D4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r4, r1
 	mov r7, r0
@@ -110,8 +110,8 @@ func_020586D4: @ 0x020586D4
 	mov r0, r5
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02058844
-func_02058844: @ 0x02058844
+	arm_func_start WifiComm_GetAidList
+WifiComm_GetAidList: @ 0x02058844
 	ldr ip, data_02058850
 	mov r0, r1
 	bx ip
@@ -171,8 +171,8 @@ func_02058854: @ 0x02058854
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start func_02058908
-func_02058908: @ 0x02058908
+	arm_func_start WifiComm_SaveFriendListIfDirty
+WifiComm_SaveFriendListIfDirty: @ 0x02058908
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x1000
@@ -195,8 +195,8 @@ func_02058908: @ 0x02058908
 data_0205894C: @ 0x0205894C
 	.word 0x021BDDD4
 
-	arm_func_start func_02058950
-func_02058950: @ 0x02058950
+	arm_func_start WifiComm_UpdatePendingCount
+WifiComm_UpdatePendingCount: @ 0x02058950
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r4, r1
@@ -429,8 +429,8 @@ data_02058C7C: @ 0x02058C7C
 data_02058C80: @ 0x02058C80
 	.word 0x021BA3F8
 
-	arm_func_start func_02058C84
-func_02058C84: @ 0x02058C84
+	arm_func_start WifiComm_HasFreePacket
+WifiComm_HasFreePacket: @ 0x02058C84
 	mov r2, #0
 .L_02058C88:
 	add r1, r0, r2, lsl #3
@@ -447,8 +447,8 @@ func_02058C84: @ 0x02058C84
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02058CBC
-func_02058CBC: @ 0x02058CBC
+	arm_func_start WifiComm_PopRecvPacketType3
+WifiComm_PopRecvPacketType3: @ 0x02058CBC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	add r0, r0, #0x26c
@@ -486,8 +486,8 @@ func_02058CBC: @ 0x02058CBC
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02058D40
-func_02058D40: @ 0x02058D40
+	arm_func_start WifiComm_QueueRecvPacket
+WifiComm_QueueRecvPacket: @ 0x02058D40
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	cmp r2, #0
@@ -511,8 +511,8 @@ func_02058D40: @ 0x02058D40
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
-	arm_func_start func_02058D98
-func_02058D98: @ 0x02058D98
+	arm_func_start WifiComm_PopRecvPacket
+WifiComm_PopRecvPacket: @ 0x02058D98
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r2, #0xc
@@ -547,8 +547,8 @@ func_02058D98: @ 0x02058D98
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start func_02058E1C
-func_02058E1C: @ 0x02058E1C
+	arm_func_start WifiComm_AllOthersHavePackets
+WifiComm_AllOthersHavePackets: @ 0x02058E1C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldr r2, [r0]
@@ -586,8 +586,8 @@ func_02058E1C: @ 0x02058E1C
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02058EA0
-func_02058EA0: @ 0x02058EA0
+	arm_func_start WifiComm_AllocSendPacket
+WifiComm_AllocSendPacket: @ 0x02058EA0
 	push {r4, lr}
 	ldr r1, [r0]
 	mov r4, r0
@@ -634,21 +634,21 @@ func_02058EA0: @ 0x02058EA0
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_02058F44
-func_02058F44: @ 0x02058F44
+	arm_func_start WifiComm_IsWifi
+WifiComm_IsWifi: @ 0x02058F44
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_02058F4C
-func_02058F4C: @ 0x02058F4C
+	arm_func_start WifiComm_GetAidBitmap
+WifiComm_GetAidBitmap: @ 0x02058F4C
 	ldr ip, data_02058F54
 	bx ip
 	.global data_02058F54
 data_02058F54: @ 0x02058F54
 	.word DWC_GetAIDBitmap
 
-	arm_func_start func_02058F58
-func_02058F58: @ 0x02058F58
+	arm_func_start WifiComm_AreAllConnected
+WifiComm_AreAllConnected: @ 0x02058F58
 	push {r3, lr}
 	bl func_0208B4A0
 	and r0, r0, #0xff
@@ -657,16 +657,16 @@ func_02058F58: @ 0x02058F58
 	movlo r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_02058F74
-func_02058F74: @ 0x02058F74
+	arm_func_start WifiComm_GetLinkLevel
+WifiComm_GetLinkLevel: @ 0x02058F74
 	ldr ip, data_02058F7C
 	bx ip
 	.global data_02058F7C
 data_02058F7C: @ 0x02058F7C
 	.word func_02089F3C
 
-	arm_func_start func_02058F80
-func_02058F80: @ 0x02058F80
+	arm_func_start GameData_Init
+GameData_Init: @ 0x02058F80
 	push {r4, lr}
 	mov r4, r0
 	mov r1, r4
@@ -746,8 +746,8 @@ func_02058F80: @ 0x02058F80
 data_020590A8: @ 0x020590A8
 	.word 0x027FFC40
 
-	arm_func_start func_020590AC
-func_020590AC: @ 0x020590AC
+	arm_func_start GameData_ResetProfile
+GameData_ResetProfile: @ 0x020590AC
 	push {r3, r4, r5, lr}
 	ldr r3, data_020591B4
 	ldr lr, data_020591B8
@@ -813,7 +813,7 @@ func_020590AC: @ 0x020590AC
 	mov r3, r2
 	mov r1, #0x7f
 	str r2, [sp]
-	bl func_02059670
+	bl GameData_SetAvatarItem
 	pop {r3, r4, r5, pc}
 	.global data_020591B4
 data_020591B4: @ 0x020591B4
@@ -844,8 +844,8 @@ data_020591D0: @ 0x020591D0
 func_020591D4: @ 0x020591D4
 	bx lr
 
-	arm_func_start func_020591D8
-func_020591D8: @ 0x020591D8
+	arm_func_start GameData_SetupPlayers
+GameData_SetupPlayers: @ 0x020591D8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r1
 	mov fp, r2
@@ -925,8 +925,8 @@ func_020591D8: @ 0x020591D8
 	blt .L_02059228
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_02059300
-func_02059300: @ 0x02059300
+	arm_func_start GameData_MakeNameCode
+GameData_MakeNameCode: @ 0x02059300
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r3, #0
@@ -999,8 +999,8 @@ data_020593E8: @ 0x020593E8
 data_020593EC: @ 0x020593EC
 	.word 0x00269EC3
 
-	arm_func_start func_020593F0
-func_020593F0: @ 0x020593F0
+	arm_func_start GameData_SetupExtraCharas
+GameData_SetupExtraCharas: @ 0x020593F0
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r5, data_02059464
 	mov r4, #0
@@ -1035,8 +1035,8 @@ func_020593F0: @ 0x020593F0
 data_02059464: @ 0x02059464
 	.word 0x021BB40C
 
-	arm_func_start func_02059468
-func_02059468: @ 0x02059468
+	arm_func_start GameData_CopyProfileToChara
+GameData_CopyProfileToChara: @ 0x02059468
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r2, r5, #0x1ec
@@ -1059,8 +1059,8 @@ func_02059468: @ 0x02059468
 	str r0, [r4, #0x24]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020594BC
-func_020594BC: @ 0x020594BC
+	arm_func_start GameData_SwapCharaEntries
+GameData_SwapCharaEntries: @ 0x020594BC
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x34
 	mov sb, r1
@@ -1099,8 +1099,8 @@ func_020594BC: @ 0x020594BC
 	add sp, sp, #0x34
 	pop {r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0205954C
-func_0205954C: @ 0x0205954C
+	arm_func_start GameData_FormatText
+GameData_FormatText: @ 0x0205954C
 	push {r0, r1, r2, r3}
 	push {r3, lr}
 	add r1, sp, #0xc
@@ -1114,8 +1114,8 @@ func_0205954C: @ 0x0205954C
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_0205957C
-func_0205957C: @ 0x0205957C
+	arm_func_start GameData_AddAvatarItem
+GameData_AddAvatarItem: @ 0x0205957C
 	add r0, r0, #0x288
 	add r3, r0, #0x1400
 	mov r0, #0x64
@@ -1156,8 +1156,8 @@ func_0205957C: @ 0x0205957C
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02059618
-func_02059618: @ 0x02059618
+	arm_func_start GameData_RemoveAvatarItem
+GameData_RemoveAvatarItem: @ 0x02059618
 	add r0, r0, #0x288
 	add r3, r0, #0x1400
 	mov r0, #0x64
@@ -1183,8 +1183,8 @@ func_02059618: @ 0x02059618
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_02059670
-func_02059670: @ 0x02059670
+	arm_func_start GameData_SetAvatarItem
+GameData_SetAvatarItem: @ 0x02059670
 	push {r4, r5, r6, lr}
 	cmp r1, #0x7f
 	bne .L_02059840
@@ -1336,8 +1336,8 @@ func_02059670: @ 0x02059670
 	strh r1, [ip, r0]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020598A8
-func_020598A8: @ 0x020598A8
+	arm_func_start GameData_AddMoney
+GameData_AddMoney: @ 0x020598A8
 	add r0, r0, #0x1000
 	ldr r3, [r0, #0x67c]
 	ldr r2, data_020598D0
@@ -1352,8 +1352,8 @@ func_020598A8: @ 0x020598A8
 data_020598D0: @ 0x020598D0
 	.word 0x000F423F
 
-	arm_func_start func_020598D4
-func_020598D4: @ 0x020598D4
+	arm_func_start GameData_SubMoney
+GameData_SubMoney: @ 0x020598D4
 	add r2, r0, #0x1000
 	ldr r0, [r2, #0x67c]
 	subs r0, r0, r1
@@ -1363,8 +1363,8 @@ func_020598D4: @ 0x020598D4
 	movpl r0, #1
 	bx lr
 
-	arm_func_start func_020598F4
-func_020598F4: @ 0x020598F4
+	arm_func_start GameData_CountCollectedAvatarItems
+GameData_CountCollectedAvatarItems: @ 0x020598F4
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r2, data_02059988
@@ -1409,8 +1409,8 @@ func_020598F4: @ 0x020598F4
 data_02059988: @ 0x02059988
 	.word 0x020B9270
 
-	arm_func_start func_0205998C
-func_0205998C: @ 0x0205998C
+	arm_func_start GameData_ShouldWarnLowBattery
+GameData_ShouldWarnLowBattery: @ 0x0205998C
 	push {r3, lr}
 	ldr r0, [r0, #0x124]
 	cmp r0, #0
@@ -1426,8 +1426,8 @@ func_0205998C: @ 0x0205998C
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_020599C0
-func_020599C0: @ 0x020599C0
+	arm_func_start GameData_StaticDestruct
+GameData_StaticDestruct: @ 0x020599C0
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x7b0
@@ -1522,15 +1522,15 @@ Camera_Update: @ 0x02059AB4
 	cmp r0, #0
 	ble .L_02059B00
 	mov r0, r4
-	bl func_02059F4C
+	bl Camera_StepTimedMove
 .L_02059B00:
 	mov r0, r4
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, [r4, #0x80]
 	pop {r4, pc}
 
-	arm_func_start func_02059B10
-func_02059B10: @ 0x02059B10
+	arm_func_start Camera_Step
+Camera_Step: @ 0x02059B10
 	push {r4, lr}
 	mov r4, r0
 	mov r1, r4
@@ -1740,8 +1740,8 @@ Camera_LookAtDistrict: @ 0x02059D50
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start func_02059DA0
-func_02059DA0: @ 0x02059DA0
+	arm_func_start Camera_SetGoalXZAndSnap
+Camera_SetGoalXZAndSnap: @ 0x02059DA0
 	push {r4, lr}
 	mov r4, r0
 	bl Camera_SetGoalXZ
@@ -1767,8 +1767,8 @@ Camera_SnapToGoal: @ 0x02059DC0
 	strh r1, [r0, #0x36]
 	bx lr
 
-	arm_func_start func_02059DF4
-func_02059DF4: @ 0x02059DF4
+	arm_func_start Camera_StartTimedMove
+Camera_StartTimedMove: @ 0x02059DF4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	ldr r5, data_02059F44
@@ -1861,8 +1861,8 @@ data_02059F44: @ 0x02059F44
 data_02059F48: @ 0x02059F48
 	.word 0x040002A0
 
-	arm_func_start func_02059F4C
-func_02059F4C: @ 0x02059F4C
+	arm_func_start Camera_StepTimedMove
+Camera_StepTimedMove: @ 0x02059F4C
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x60
@@ -1887,8 +1887,8 @@ func_02059F4C: @ 0x02059F4C
 	strh r0, [r4, #0x9a]
 	pop {r4, pc}
 
-	arm_func_start func_02059FA8
-func_02059FA8: @ 0x02059FA8
+	arm_func_start CommErrMsg_Init
+CommErrMsg_Init: @ 0x02059FA8
 	ldr ip, data_02059FB8
 	str r1, [r0, #0xc]
 	str r2, [r0, #0x10]
@@ -1897,8 +1897,8 @@ func_02059FA8: @ 0x02059FA8
 data_02059FB8: @ 0x02059FB8
 	.word DWC_ClearError
 
-	arm_func_start func_02059FBC
-func_02059FBC: @ 0x02059FBC
+	arm_func_start CommErrMsg_Start
+CommErrMsg_Start: @ 0x02059FBC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r6, r2
@@ -1924,19 +1924,19 @@ func_02059FBC: @ 0x02059FBC
 	mov r0, r8
 	mov r2, r5
 	mov r3, r4
-	bl func_0205A20C
+	bl CommErrMsg_QueueDwcError
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0205A028:
 	mov r0, r8
 	mov r1, r4
-	bl func_0205A140
+	bl CommErrMsg_QueueWirelessError
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_0205A038
 data_0205A038: @ 0x0205A038
 	.word 0x000186A0
 
-	arm_func_start func_0205A03C
-func_0205A03C: @ 0x0205A03C
+	arm_func_start CommErrMsg_Update
+CommErrMsg_Update: @ 0x0205A03C
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -1954,7 +1954,7 @@ func_0205A03C: @ 0x0205A03C
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, r4
-	bl func_0205A118
+	bl CommErrMsg_PopEntry
 	movs r2, r0
 	mvneq r0, #0x80000000
 	addeq sp, sp, #0xc
@@ -1973,12 +1973,12 @@ func_0205A03C: @ 0x0205A03C
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start func_0205A0C8
-func_0205A0C8: @ 0x0205A0C8
+	arm_func_start CommErrMsg_Exit
+CommErrMsg_Exit: @ 0x0205A0C8
 	bx lr
 
-	arm_func_start func_0205A0CC
-func_0205A0CC: @ 0x0205A0CC
+	arm_func_start CommErrMsg_IsDone
+CommErrMsg_IsDone: @ 0x0205A0CC
 	ldr r1, [r0, #0x14]
 	mvn r0, #0x80000000
 	cmp r1, r0
@@ -1986,18 +1986,18 @@ func_0205A0CC: @ 0x0205A0CC
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_0205A0E4
-func_0205A0E4: @ 0x0205A0E4
+	arm_func_start CommErrMsg_Push
+CommErrMsg_Push: @ 0x0205A0E4
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	mov r4, r2
-	bl func_0205A100
+	bl CommErrMsg_AllocEntry
 	str r5, [r0]
 	str r4, [r0, #4]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205A100
-func_0205A100: @ 0x0205A100
+	arm_func_start CommErrMsg_AllocEntry
+CommErrMsg_AllocEntry: @ 0x0205A100
 	ldr r3, [r0, #0x18]
 	add r1, r0, #0x20
 	add r2, r3, #1
@@ -2005,8 +2005,8 @@ func_0205A100: @ 0x0205A100
 	add r0, r1, r3, lsl #3
 	bx lr
 
-	arm_func_start func_0205A118
-func_0205A118: @ 0x0205A118
+	arm_func_start CommErrMsg_PopEntry
+CommErrMsg_PopEntry: @ 0x0205A118
 	ldr r3, [r0, #0x1c]
 	ldr r1, [r0, #0x18]
 	cmp r3, r1
@@ -2018,8 +2018,8 @@ func_0205A118: @ 0x0205A118
 	add r0, r1, r3, lsl #3
 	bx lr
 
-	arm_func_start func_0205A140
-func_0205A140: @ 0x0205A140
+	arm_func_start CommErrMsg_QueueWirelessError
+CommErrMsg_QueueWirelessError: @ 0x0205A140
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -2047,26 +2047,26 @@ func_0205A140: @ 0x0205A140
 .L_0205A184:
 	ldr r1, data_0205A200
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A1C4
 .L_0205A194:
 	ldr r1, data_0205A204
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A1C4
 .L_0205A1A4:
 	ldr r1, data_0205A208
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A1C4
 .L_0205A1B4:
 	ldr r1, data_0205A200
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 .L_0205A1C4:
 	mov r0, r4
-	bl func_0205A118
+	bl CommErrMsg_PopEntry
 	mov r2, r0
 	ldr r1, [r2, #4]
 	mov r0, #1
@@ -2090,15 +2090,15 @@ data_0205A204: @ 0x0205A204
 data_0205A208: @ 0x0205A208
 	.word 0x00009070
 
-	arm_func_start func_0205A20C
-func_0205A20C: @ 0x0205A20C
+	arm_func_start CommErrMsg_QueueDwcError
+CommErrMsg_QueueDwcError: @ 0x0205A20C
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	movs r5, r3
 	mov r4, r0
 	beq .L_0205A4DC
 	mov r1, r5
-	bl func_0205A5EC
+	bl CommErrMsg_GetDwcErrorType
 	str r0, [r4, #0x14]
 	cmp r0, #0xc
 	addls pc, pc, r0, lsl #2
@@ -2134,147 +2134,147 @@ func_0205A20C: @ 0x0205A20C
 	ldr r1, data_0205A578
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A57C
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A290:
 	ldr r1, data_0205A580
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A584
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A588
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A2C4:
 	ldr r1, data_0205A58C
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A590
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A594
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A2F8:
 	ldr r1, data_0205A598
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A59C
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A31C:
 	ldr r1, data_0205A5A0
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5A4
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A340:
 	ldr r1, data_0205A5A8
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5AC
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A364:
 	ldr r1, data_0205A5B0
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5B4
 	mov r0, r4
 	mov r2, #1
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A594
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A398:
 	ldr r1, data_0205A5B8
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5BC
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5C0
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A3CC:
 	ldr r1, data_0205A5C4
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5C8
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5CC
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A400:
 	ldr r1, data_0205A5D0
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5D4
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5D8
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A434:
 	ldr r1, data_0205A5DC
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	ldr r1, data_0205A5E0
 	mov r0, r4
 	mov r2, r5
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A458:
 	ldr r1, data_0205A5DC
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 	b .L_0205A47C
 .L_0205A46C:
 	ldr r1, data_0205A5E4
 	mov r0, r4
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 .L_0205A47C:
 	ldr r1, [r4, #0x14]
 	mvn r0, #0x80000000
@@ -2282,7 +2282,7 @@ func_0205A20C: @ 0x0205A20C
 	addeq sp, sp, #0xc
 	popeq {r4, r5, pc}
 	mov r0, r4
-	bl func_0205A118
+	bl CommErrMsg_PopEntry
 	movs r2, r0
 	mvneq r0, #0x80000000
 	addeq sp, sp, #0xc
@@ -2316,14 +2316,14 @@ func_0205A20C: @ 0x0205A20C
 	bne .L_0205A51C
 	ldr r1, data_0205A5E8
 	mov r2, #0
-	bl func_0205A0E4
+	bl CommErrMsg_Push
 .L_0205A51C:
 	ldr r0, [r4, #4]
 	cmp r0, #0xd
 	addne sp, sp, #0xc
 	popne {r4, r5, pc}
 	mov r0, r4
-	bl func_0205A118
+	bl CommErrMsg_PopEntry
 	movs r2, r0
 	mvneq r0, #0x80000000
 	addeq sp, sp, #0xc
@@ -2429,8 +2429,8 @@ data_0205A5E4: @ 0x0205A5E4
 data_0205A5E8: @ 0x0205A5E8
 	.word 0x00009070
 
-	arm_func_start func_0205A5EC
-func_0205A5EC: @ 0x0205A5EC
+	arm_func_start CommErrMsg_GetDwcErrorType
+CommErrMsg_GetDwcErrorType: @ 0x0205A5EC
 	ldr r2, data_0205A824
 	cmp r1, r2
 	beq .L_0205A6AC
@@ -2666,8 +2666,8 @@ data_0205A87C: @ 0x0205A87C
 data_0205A880: @ 0x0205A880
 	.word 0x000186A0
 
-	arm_func_start func_0205A884
-func_0205A884: @ 0x0205A884
+	arm_func_start SceneCommError_SetParams
+SceneCommError_SetParams: @ 0x0205A884
 	push {r3, r4, r5, r6, r7, lr}
 	ldr ip, data_0205A8D8
 	mov r7, r0
@@ -2696,8 +2696,8 @@ data_0205A8D8: @ 0x0205A8D8
 data_0205A8DC: @ 0x0205A8DC
 	.word 0x021BEFEC
 
-	arm_func_start func_0205A8E0
-func_0205A8E0: @ 0x0205A8E0
+	arm_func_start SceneCommError_Enter
+SceneCommError_Enter: @ 0x0205A8E0
 	push {r3, lr}
 	ldr ip, data_0205A904
 	ldr r1, data_0205A908
@@ -2709,19 +2709,19 @@ func_0205A8E0: @ 0x0205A8E0
 	pop {r3, pc}
 	.global data_0205A904
 data_0205A904: @ 0x0205A904
-	.word func_0205B108
+	.word SceneCommError_Exit
 	.global data_0205A908
 data_0205A908: @ 0x0205A908
-	.word func_0205A914
+	.word SceneCommError_Init
 	.global data_0205A90C
 data_0205A90C: @ 0x0205A90C
-	.word Comm_ShowDisconnecting
+	.word SceneCommError_Update
 	.global data_0205A910
 data_0205A910: @ 0x0205A910
-	.word func_0205B064
+	.word SceneCommError_Callback8
 
-	arm_func_start func_0205A914
-func_0205A914: @ 0x0205A914
+	arm_func_start SceneCommError_Init
+SceneCommError_Init: @ 0x0205A914
 	push {r3, lr}
 	bl Vram_DisableAndClearAll
 	mov r0, #1
@@ -2793,12 +2793,12 @@ func_0205A914: @ 0x0205A914
 	ldr r2, [r0]
 	ldr r2, [r2, #0x64]
 	blx r2
-	bl func_0205B5B0
-	bl func_0205B220
+	bl SceneCommError_ResetCharaAndSound
+	bl SceneCommError_SetupGfx
 	ldr r0, data_0205AA90
 	ldr r1, data_0205AA94
 	ldr r2, data_0205AA98
-	bl func_02059FA8
+	bl CommErrMsg_Init
 	ldr r3, data_0205AA9C
 	ldr r0, data_0205AA90
 	ldr r1, [r3, #0x18]
@@ -2806,7 +2806,7 @@ func_0205A914: @ 0x0205A914
 	ldr r1, [r3, #0xc]
 	ldr r2, [r3, #0x10]
 	ldr r3, [r3, #0x14]
-	bl func_02059FBC
+	bl CommErrMsg_Start
 	mov r2, #0
 	ldr r1, data_0205AA9C
 	mov r0, #3
@@ -2839,8 +2839,8 @@ data_0205AA98: @ 0x0205AA98
 data_0205AA9C: @ 0x0205AA9C
 	.word 0x021BEFEC
 
-	arm_func_start Comm_ShowDisconnecting
-Comm_ShowDisconnecting: @ 0x0205AAA0
+	arm_func_start SceneCommError_Update
+SceneCommError_Update: @ 0x0205AAA0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x144
 	ldr r0, data_0205AF9C
@@ -2917,7 +2917,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	b .L_0205AF90
 .L_0205AB9C:
 	ldr r0, data_0205AFB0
-	bl func_0205A0CC
+	bl CommErrMsg_IsDone
 	cmp r0, #0
 	beq .L_0205ADE8
 	ldr r0, data_0205AFA8
@@ -2956,7 +2956,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	ldreq r0, [r0]
 	cmpeq r0, #1
 	bne .L_0205ADDC
-	bl func_0204C420
+	bl MbParent_Cancel
 	b .L_0205ADDC
 .L_0205AC40:
 	ldr r0, data_0205AFC8
@@ -3071,14 +3071,14 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	ldrh r0, [r1]
 	ldr r0, [sp, #0xc]
 	strh r0, [r1]
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_0205ADDC:
 	ldr r0, data_0205AFA8
 	mov r1, #3
 	str r1, [r0, #0x34]
 .L_0205ADE8:
 	ldr r0, data_0205AFB0
-	bl func_0205A03C
+	bl CommErrMsg_Update
 	b .L_0205AF90
 .L_0205ADF4:
 	ldr r0, [r0, #0xc]
@@ -3112,29 +3112,29 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	ldr r1, [r0]
 	ldr r1, [r1, #0xc]
 	blx r1
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_0205AE84
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_0205AE8C
 .L_0205AE84:
 	mov r0, #1
 	b .L_0205AEC0
 .L_0205AE8C:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_0205AEAC
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_0205AEBC
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_0205AEBC
 .L_0205AEAC:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_0205AEBC
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_0205AEBC:
 	mov r0, #0
 .L_0205AEC0:
@@ -3195,7 +3195,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	mov r1, #1
 	str r1, [r0, #0x34]
 .L_0205AF90:
-	bl func_0205AFE4
+	bl SceneCommError_Draw
 	add sp, sp, #0x144
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0205AF9C
@@ -3253,8 +3253,8 @@ data_0205AFDC: @ 0x0205AFDC
 data_0205AFE0: @ 0x0205AFE0
 	.word 0x021EC79C
 
-	arm_func_start func_0205AFE4
-func_0205AFE4: @ 0x0205AFE4
+	arm_func_start SceneCommError_Draw
+SceneCommError_Draw: @ 0x0205AFE4
 	push {r3, lr}
 	ldr r1, data_0205B04C
 	ldr r0, data_0205B050
@@ -3300,8 +3300,8 @@ data_0205B05C: @ 0x0205B05C
 data_0205B060: @ 0x0205B060
 	.word 0x021A4140
 
-	arm_func_start func_0205B064
-func_0205B064: @ 0x0205B064
+	arm_func_start SceneCommError_Callback8
+SceneCommError_Callback8: @ 0x0205B064
 	push {r3, lr}
 	mov r0, #3
 	bl Oam_LoadBuffers
@@ -3356,11 +3356,11 @@ data_0205B100: @ 0x0205B100
 data_0205B104: @ 0x0205B104
 	.word 0x021A5140
 
-	arm_func_start func_0205B108
-func_0205B108: @ 0x0205B108
+	arm_func_start SceneCommError_Exit
+SceneCommError_Exit: @ 0x0205B108
 	push {r4, r5, r6, lr}
 	ldr r0, data_0205B208
-	bl func_0205A0C8
+	bl CommErrMsg_Exit
 	mov r6, #0
 	ldr r5, data_0205B20C
 	mov r4, r6
@@ -3447,8 +3447,8 @@ data_0205B218: @ 0x0205B218
 data_0205B21C: @ 0x0205B21C
 	.word 0x0219CEA0
 
-	arm_func_start func_0205B220
-func_0205B220: @ 0x0205B220
+	arm_func_start SceneCommError_SetupGfx
+SceneCommError_SetupGfx: @ 0x0205B220
 	push {r3, lr}
 	ldr r1, data_0205B350
 	mov r0, #0
@@ -3522,8 +3522,8 @@ func_0205B220: @ 0x0205B220
 	mov r2, #0x2b40
 	bl SpritePool_Init
 	bl ObjFont_Init
-	bl Comm_WaitForMembers
-	bl func_0205B500
+	bl SceneCommError_LoadGfx
+	bl SceneCommError_LoadSubBg
 	pop {r3, pc}
 	.global data_0205B350
 data_0205B350: @ 0x0205B350
@@ -3541,8 +3541,8 @@ data_0205B35C: @ 0x0205B35C
 data_0205B360: @ 0x0205B360
 	.word 0x00005780
 
-	arm_func_start Comm_WaitForMembers
-Comm_WaitForMembers: @ 0x0205B364
+	arm_func_start SceneCommError_LoadGfx
+SceneCommError_LoadGfx: @ 0x0205B364
 	push {r3, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000
@@ -3663,8 +3663,8 @@ data_0205B4F8: @ 0x0205B4F8
 data_0205B4FC: @ 0x0205B4FC
 	.word 0x00009016
 
-	arm_func_start func_0205B500
-func_0205B500: @ 0x0205B500
+	arm_func_start SceneCommError_LoadSubBg
+SceneCommError_LoadSubBg: @ 0x0205B500
 	push {r3, lr}
 	ldr r2, data_0205B598
 	mov ip, #0
@@ -3722,12 +3722,12 @@ data_0205B5A8: @ 0x0205B5A8
 data_0205B5AC: @ 0x0205B5AC
 	.word 0x021BEFEC
 
-	arm_func_start func_0205B5B0
-func_0205B5B0: @ 0x0205B5B0
+	arm_func_start SceneCommError_ResetCharaAndSound
+SceneCommError_ResetCharaAndSound: @ 0x0205B5B0
 	push {r3, lr}
 	ldr r0, data_0205B5CC
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl func_0209A1F4
 	bl Snd_StopAll
 	pop {r3, pc}
@@ -3735,18 +3735,18 @@ func_0205B5B0: @ 0x0205B5B0
 data_0205B5CC: @ 0x0205B5CC
 	.word 0x021BA624
 
-	arm_func_start func_0205B5D0
-func_0205B5D0: @ 0x0205B5D0
+	arm_func_start Comm_DefaultVt2C
+Comm_DefaultVt2C: @ 0x0205B5D0
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_0205B5D8
-func_0205B5D8: @ 0x0205B5D8
+	arm_func_start Comm_DefaultCanSend
+Comm_DefaultCanSend: @ 0x0205B5D8
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_0205B5E0
-func_0205B5E0: @ 0x0205B5E0
+	arm_func_start Comm_ClearCallbacks
+Comm_ClearCallbacks: @ 0x0205B5E0
 	push {r4, lr}
 	ldr r2, [r0]
 	mov r4, r0
@@ -3770,12 +3770,12 @@ func_0205B5E0: @ 0x0205B5E0
 	str r0, [r4, #8]
 	pop {r4, pc}
 
-	arm_func_start func_0205B638
-func_0205B638: @ 0x0205B638
+	arm_func_start Comm_Destruct
+Comm_Destruct: @ 0x0205B638
 	bx lr
 
-	arm_func_start func_0205B63C
-func_0205B63C: @ 0x0205B63C
+	arm_func_start LineGraph_Init
+LineGraph_Init: @ 0x0205B63C
 	str r1, [r0]
 	strh r2, [r0, #4]
 	strh r3, [r0, #6]
@@ -3789,8 +3789,8 @@ func_0205B63C: @ 0x0205B63C
 	strh r1, [r0, #0xc]
 	bx lr
 
-	arm_func_start func_0205B66C
-func_0205B66C: @ 0x0205B66C
+	arm_func_start LineGraph_ClearChars
+LineGraph_ClearChars: @ 0x0205B66C
 	ldrh r2, [r0, #4]
 	ldrh r3, [r0, #6]
 	ldr r1, [r0]
@@ -3803,8 +3803,8 @@ func_0205B66C: @ 0x0205B66C
 data_0205B68C: @ 0x0205B68C
 	.word MIi_CpuClearFast
 
-	arm_func_start func_0205B690
-func_0205B690: @ 0x0205B690
+	arm_func_start LineGraph_WriteScreen
+LineGraph_WriteScreen: @ 0x0205B690
 	push {r4, r5, r6, lr}
 	ldrh r2, [r0, #4]
 	mov r4, #0
@@ -3835,16 +3835,16 @@ func_0205B690: @ 0x0205B690
 	blt .L_0205B6AC
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0205B6F8
-func_0205B6F8: @ 0x0205B6F8
+	arm_func_start LineGraph_ValueToY
+LineGraph_ValueToY: @ 0x0205B6F8
 	ldrh r0, [r0, #0xa]
 	sub r0, r0, #1
 	subs r0, r0, r1
 	movmi r0, #0
 	bx lr
 
-	arm_func_start func_0205B70C
-func_0205B70C: @ 0x0205B70C
+	arm_func_start LineGraph_PlotPlayerRecord
+LineGraph_PlotPlayerRecord: @ 0x0205B70C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	str r1, [sp]
@@ -3858,7 +3858,7 @@ func_0205B70C: @ 0x0205B70C
 	mov r5, r0
 	mov r0, sl
 	mov r1, r5
-	bl func_0205B6F8
+	bl LineGraph_ValueToY
 	mov r6, r0
 	ldr r0, [sp]
 	ldrh r7, [sl, #8]
@@ -3922,7 +3922,7 @@ func_0205B70C: @ 0x0205B70C
 	add r1, r1, #0x800
 	mov r0, sl
 	add r1, r5, r1, asr #12
-	bl func_0205B6F8
+	bl LineGraph_ValueToY
 	mov r8, r0
 	cmp r6, r8
 	bge .L_0205B860
@@ -3932,7 +3932,7 @@ func_0205B70C: @ 0x0205B70C
 	mov r1, sb
 	mov r2, r6
 	add r3, r4, #1
-	bl func_0205B8C4
+	bl LineGraph_SetPixel
 	cmp r6, r8
 	blt .L_0205B840
 .L_0205B860:
@@ -3944,7 +3944,7 @@ func_0205B70C: @ 0x0205B70C
 	mov r1, sb
 	mov r2, r6
 	add r3, r4, #1
-	bl func_0205B8C4
+	bl LineGraph_SetPixel
 	cmp r6, r8
 	bgt .L_0205B868
 .L_0205B888:
@@ -3952,7 +3952,7 @@ func_0205B70C: @ 0x0205B70C
 	mov r1, sb
 	mov r2, r6
 	add r3, r4, #1
-	bl func_0205B8C4
+	bl LineGraph_SetPixel
 	ldrh r0, [sl, #8]
 	add sb, sb, #1
 	cmp sb, r0
@@ -3971,8 +3971,8 @@ data_0205B8BC: @ 0x0205B8BC
 data_0205B8C0: @ 0x0205B8C0
 	.word 0x00000FFF
 
-	arm_func_start func_0205B8C4
-func_0205B8C4: @ 0x0205B8C4
+	arm_func_start LineGraph_SetPixel
+LineGraph_SetPixel: @ 0x0205B8C4
 	push {r4, lr}
 	cmp r2, #0
 	poplt {r4, pc}
@@ -4063,9 +4063,9 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl func_0205BCA8
-	bl func_0205BCCC
-	bl func_0205BD10
+	bl SceneTradePartnerLost_SetVramBanks
+	bl SceneTradePartnerLost_SetupMainBg
+	bl SceneTradePartnerLost_HideSubBg
 	mov r0, #3
 	bl CopyQueue_Reset
 	mov r0, #3
@@ -4219,7 +4219,7 @@ SceneTradePartnerLost_Update: @ 0x0205BAF8
 	str r1, [r0, #0xc]
 	b .L_0205BBD4
 .L_0205BBD0:
-	bl func_0205BD30
+	bl SceneTradePartnerLost_Leave
 .L_0205BBD4:
 	ldr r0, data_0205BC18
 	ldr r0, [r0]
@@ -4301,8 +4301,8 @@ data_0205BCA0: @ 0x0205BCA0
 data_0205BCA4: @ 0x0205BCA4
 	.word 0x0219CEA0
 
-	arm_func_start func_0205BCA8
-func_0205BCA8: @ 0x0205BCA8
+	arm_func_start SceneTradePartnerLost_SetVramBanks
+SceneTradePartnerLost_SetVramBanks: @ 0x0205BCA8
 	push {r3, lr}
 	bl Vram_DisableAllBanks
 	mov r0, #1
@@ -4313,8 +4313,8 @@ func_0205BCA8: @ 0x0205BCA8
 	bl GX_SetGraphicsMode
 	pop {r3, pc}
 
-	arm_func_start func_0205BCCC
-func_0205BCCC: @ 0x0205BCCC
+	arm_func_start SceneTradePartnerLost_SetupMainBg
+SceneTradePartnerLost_SetupMainBg: @ 0x0205BCCC
 	mov r2, #0x4000000
 	ldr r0, [r2]
 	mov r1, #0
@@ -4333,8 +4333,8 @@ func_0205BCCC: @ 0x0205BCCC
 	strh r1, [r2, #0x50]
 	bx lr
 
-	arm_func_start func_0205BD10
-func_0205BD10: @ 0x0205BD10
+	arm_func_start SceneTradePartnerLost_HideSubBg
+SceneTradePartnerLost_HideSubBg: @ 0x0205BD10
 	ldr r2, data_0205BD2C
 	mov r0, #0
 	ldr r1, [r2]
@@ -4346,8 +4346,8 @@ func_0205BD10: @ 0x0205BD10
 data_0205BD2C: @ 0x0205BD2C
 	.word 0x04001000
 
-	arm_func_start func_0205BD30
-func_0205BD30: @ 0x0205BD30
+	arm_func_start SceneTradePartnerLost_Leave
+SceneTradePartnerLost_Leave: @ 0x0205BD30
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x90
@@ -4366,8 +4366,8 @@ func_0205BD30: @ 0x0205BD30
 	bl ext_arm_021DE618
 	pop {r4, pc}
 
-	arm_func_start func_0205BD6C
-func_0205BD6C: @ 0x0205BD6C
+	arm_func_start SceneTradePartnerLost_StaticDestruct
+SceneTradePartnerLost_StaticDestruct: @ 0x0205BD6C
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #4
@@ -4521,8 +4521,8 @@ NNS_FndGetPrevListObject: @ 0x0205BF48
 	ldrne r0, [r1, r0]
 	bx lr
 
-	arm_func_start func_0205BF5C
-func_0205BF5C: @ 0x0205BF5C
+	arm_func_start NNS_FndGetNthListObject
+NNS_FndGetNthListObject: @ 0x0205BF5C
 	push {r4, r5, r6, lr}
 	mov r4, #0
 	mov r5, r1
@@ -5182,8 +5182,8 @@ NNS_FndGetTotalFreeSizeForExpHeap: @ 0x0205C7D0
 	bne .L_0205C7E0
 	bx lr
 
-	arm_func_start func_0205C7F8
-func_0205C7F8: @ 0x0205C7F8
+	arm_func_start NNS_FndGetAllocatableSizeForExpHeapEx
+NNS_FndGetAllocatableSizeForExpHeapEx: @ 0x0205C7F8
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	mov r0, r1

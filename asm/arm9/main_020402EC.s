@@ -8128,29 +8128,29 @@ WlComm_Destruct: @ 0x02046898
 	mov r4, #0
 	mov r5, #1
 .L_020468B0:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_020468C8
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_020468D0
 .L_020468C8:
 	mov r0, r5
 	b .L_02046904
 .L_020468D0:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_020468F0
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_02046900
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_02046900
 .L_020468F0:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_02046900
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_02046900:
 	mov r0, r4
 .L_02046904:
@@ -8233,29 +8233,29 @@ WlComm_Delete: @ 0x020469E0
 	mov r4, #0
 	mov r5, #1
 .L_020469F8:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_02046A10
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_02046A18
 .L_02046A10:
 	mov r0, r5
 	b .L_02046A4C
 .L_02046A18:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_02046A38
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_02046A48
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_02046A48
 .L_02046A38:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_02046A48
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_02046A48:
 	mov r0, r4
 .L_02046A4C:
@@ -8340,29 +8340,29 @@ WlComm_DestructBase: @ 0x02046B30
 	mov r4, #0
 	mov r5, #1
 .L_02046B48:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_02046B60
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_02046B68
 .L_02046B60:
 	mov r0, r5
 	b .L_02046B9C
 .L_02046B68:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_02046B88
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_02046B98
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_02046B98
 .L_02046B88:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_02046B98
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_02046B98:
 	mov r0, r4
 .L_02046B9C:
@@ -8447,14 +8447,14 @@ func_02046C78: @ 0x02046C78
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L_02046CB4
-	bl func_0204E074
+	bl Wireless_GetLastError
 	mov r1, r0
 	ldr r2, [r4, #0xc]
 	mov r0, #1
 	blx r2
 	pop {r4, pc}
 .L_02046CB4:
-	bl func_0204E074
+	bl Wireless_GetLastError
 	mov r1, r0
 	mov r0, #1
 	bl WlComm_DefaultOnError
@@ -8468,13 +8468,13 @@ WlComm_StartBase: @ 0x02046CCC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x18
 	mov r5, r0
-	bl func_0204E40C
+	bl Wireless_Initialize
 	ldr r0, data_02046EC0
-	bl func_0204E018
+	bl Wireless_SetGgid
 	mov r0, #0
-	bl func_0204E028
+	bl Wireless_SetTraceCallback
 	ldr r0, data_02046EC4
-	bl func_0204EC04
+	bl Wireless_SetIndCallback
 	ldr r0, data_02046EC8
 	ldr r0, [r0, #4]
 	cmp r0, #1
@@ -8483,11 +8483,11 @@ WlComm_StartBase: @ 0x02046CCC
 	cmp r0, #0
 	beq .L_02046D1C
 	ldr r0, data_02046ECC
-	bl func_0204EC14
+	bl Wireless_SetDataSharingStartedCb
 	b .L_02046D24
 .L_02046D1C:
 	mov r0, #0
-	bl func_0204EC14
+	bl Wireless_SetDataSharingStartedCb
 .L_02046D24:
 	ldr r0, data_02046ED0
 	mov r1, #1
@@ -8625,7 +8625,7 @@ data_02046ED4: @ 0x02046ED4
 WlComm_UpdateBase: @ 0x02046ED8
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	addls pc, pc, r0, lsl #2
 .L_02046EEC:
@@ -8656,14 +8656,14 @@ WlComm_UpdateBase: @ 0x02046ED8
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L_02046F40
-	bl func_0204E074
+	bl Wireless_GetLastError
 	mov r1, r0
 	ldr r2, [r4, #0xc]
 	mov r0, #0
 	blx r2
 	b .L_02046F50
 .L_02046F40:
-	bl func_0204E074
+	bl Wireless_GetLastError
 	mov r1, r0
 	mov r0, #0
 	bl WlComm_DefaultOnError
@@ -8671,7 +8671,7 @@ WlComm_UpdateBase: @ 0x02046ED8
 	mov r0, #0
 	pop {r4, pc}
 .L_02046F58:
-	bl func_0204E074
+	bl Wireless_GetLastError
 	cmp r0, #1
 	bne .L_02046FD0
 	ldr r0, [r4, #0x168]
@@ -8706,14 +8706,14 @@ WlComm_UpdateBase: @ 0x02046ED8
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L_02046FF4
-	bl func_0204E074
+	bl Wireless_GetLastError
 	mov r1, r0
 	ldr r2, [r4, #0xc]
 	mov r0, #1
 	blx r2
 	b .L_02047004
 .L_02046FF4:
-	bl func_0204E074
+	bl Wireless_GetLastError
 	mov r1, r0
 	mov r0, #1
 	bl WlComm_DefaultOnError
@@ -8819,14 +8819,14 @@ WlComm_Create: @ 0x020470C8
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02047148
-	bl func_02049D60
+	bl MbParentComm_Construct
 	b .L_02047148
 .L_02047134:
 	ldr r0, data_0204716C
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02047148
-	bl WlChildComm_Construct
+	bl MbChildComm_Construct
 .L_02047148:
 	ldr r2, data_02047170
 	ldr r1, data_02047168
@@ -8834,7 +8834,7 @@ WlComm_Create: @ 0x020470C8
 	str r4, [r2, #4]
 	str r0, [r1]
 	ldr r0, data_02047174
-	bl func_0204EC24
+	bl Wireless_SetRecvCallback
 	pop {r4, r5, r6, pc}
 	.global data_02047168
 data_02047168: @ 0x02047168
@@ -8852,14 +8852,14 @@ data_02047174: @ 0x02047174
 	arm_func_start func_02047178
 func_02047178: @ 0x02047178
 	push {r3, lr}
-	bl func_0204E9E4
+	bl Wireless_Finalize
 	mov r0, #1
 	pop {r3, pc}
 
 	arm_func_start func_02047188
 func_02047188: @ 0x02047188
 	push {r3, lr}
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -8874,14 +8874,14 @@ func_020471A0: @ 0x020471A0
 	cmp r0, #1
 	popne {r3, pc}
 	mov r0, #1
-	bl func_0204EC70
+	bl Wireless_SetMpFrequency
 	ldr r0, data_020471DC
 	mov r1, #1
 	ldr r0, [r0]
 	str r1, [r0, #0x164]
 	pop {r3, pc}
 .L_020471D4:
-	bl func_0204BEFC
+	bl WirelessFs_GetState
 	pop {r3, pc}
 	.global data_020471DC
 data_020471DC: @ 0x020471DC
@@ -8912,7 +8912,7 @@ func_02047210: @ 0x02047210
 	bx ip
 	.global data_02047218
 data_02047218: @ 0x02047218
-	.word func_0204E9E4
+	.word Wireless_Finalize
 
 	arm_func_start WlComm_VBlankTransfer
 WlComm_VBlankTransfer: @ 0x0204721C
@@ -8958,7 +8958,7 @@ WlComm_VBlankTransfer: @ 0x0204721C
 	ldr r0, [r4, #0x150]
 	cmp r0, #0
 	beq .L_020472CC
-	bl func_0204EDEC
+	bl Wireless_IsSharedDataComplete
 	cmp r0, #0
 	bne .L_02047314
 .L_020472CC:
@@ -8977,7 +8977,7 @@ WlComm_VBlankTransfer: @ 0x0204721C
 	bic r1, r1, #0x3f00
 	orr r1, r1, #0x100
 	str r1, [r2, #0x24]
-	bl func_0204E958
+	bl Wireless_StepDataSharing
 	mov r6, r0
 	b .L_02047404
 .L_02047314:
@@ -8990,7 +8990,7 @@ WlComm_VBlankTransfer: @ 0x0204721C
 	ldr r0, [sp, #0x3c]
 	ldr r7, [r0, #8]
 	ldr r0, [r7, #4]
-	bl func_0204E958
+	bl Wireless_StepDataSharing
 	movs r6, r0
 	beq .L_02047404
 	ldr r1, data_02047584
@@ -9050,13 +9050,13 @@ WlComm_VBlankTransfer: @ 0x0204721C
 .L_02047404:
 	cmp r6, #0
 	beq .L_02047560
-	bl func_0204E054
+	bl Wireless_GetConnectedBitmap
 	mov r6, #0
 	b .L_02047550
 .L_02047418:
 	lsl r0, r6, #0x10
 	lsr r0, r0, #0x10
-	bl func_0204E938
+	bl Wireless_GetSharedData
 	movs r7, r0
 	beq .L_0204754C
 	mov r0, r4
@@ -9225,7 +9225,7 @@ WlComm_GetMyAid: @ 0x0204764C
 	bx ip
 	.global data_02047654
 data_02047654: @ 0x02047654
-	.word func_0204EB24
+	.word Wireless_GetOwnAid
 
 	arm_func_start WlComm_HasOtherMembers
 WlComm_HasOtherMembers: @ 0x02047658
@@ -9245,20 +9245,20 @@ WlComm_GetMemberMask: @ 0x02047678
 	ldr r0, [r0, #4]
 	cmp r0, #1
 	bne .L_020476BC
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #0
 	beq .L_020476BC
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #5
 	beq .L_020476BC
-	bl func_0204E054
+	bl Wireless_GetConnectedBitmap
 	mov r4, r0
 	mov r0, #0
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	orr r0, r4, r0
 	pop {r4, pc}
 .L_020476BC:
-	bl func_0204E054
+	bl Wireless_GetConnectedBitmap
 	pop {r4, pc}
 	.global data_020476C4
 data_020476C4: @ 0x020476C4
@@ -9267,7 +9267,7 @@ data_020476C4: @ 0x020476C4
 	arm_func_start WlComm_IsReady
 WlComm_IsReady: @ 0x020476C8
 	push {r3, lr}
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #5
 	moveq r0, #1
 	movne r0, #0
@@ -9360,15 +9360,15 @@ WlComm_HandleMemberEventPackets: @ 0x020477A4
 	lsr r0, r0, #0x10
 	bne .L_02047810
 	mov r1, #0
-	bl func_0204EB54
+	bl Wireless_CallChildConnectedCb
 	b .L_02047814
 .L_02047810:
-	bl func_0204EBB4
+	bl Wireless_CallParentConnectedCb
 .L_02047814:
 	ldr r0, [r4, #0x10]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
-	bl func_0204EB34
+	bl Wireless_SetConnectedBitmap
 	b .L_0204786C
 .L_02047828:
 	cmp r0, #1
@@ -9381,15 +9381,15 @@ WlComm_HandleMemberEventPackets: @ 0x020477A4
 	lsr r0, r0, #0x10
 	bne .L_02047858
 	mov r1, #0
-	bl func_0204EB84
+	bl Wireless_CallChildDisconnectedCb
 	b .L_0204785C
 .L_02047858:
-	bl func_0204EBE4
+	bl Wireless_CallParentDisconnectedCb
 .L_0204785C:
 	ldr r0, [r4, #0x10]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
-	bl func_0204EB34
+	bl Wireless_SetConnectedBitmap
 .L_0204786C:
 	ldr r1, [r4, #4]
 	add r0, r5, #8
@@ -9433,10 +9433,10 @@ WlComm_PostMemberEvent: @ 0x020478C0
 	ldr r0, [r0, #4]
 	cmp r0, #1
 	bne .L_02047910
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #0
 	beq .L_02047910
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #5
 	popne {r4, r5, r6, pc}
 .L_02047910:
@@ -9488,10 +9488,10 @@ WlComm_SendMemberEvents: @ 0x02047980
 	ldr r0, [r0, #4]
 	cmp r0, #1
 	bne .L_020479C4
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #0
 	beq .L_020479C4
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #5
 	popne {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_020479C4:
@@ -9523,7 +9523,7 @@ WlComm_SendMemberEvents: @ 0x02047980
 	mov r0, r8
 	ldrb r0, [r0, #0x174]
 	str r0, [r4, #0xc]
-	bl func_0204E054
+	bl Wireless_GetConnectedBitmap
 	str r0, [r4, #0x10]
 	mov r0, sl
 	ldr r2, [r0]
@@ -9561,7 +9561,7 @@ WlComm_SendMemberEvents: @ 0x02047980
 	str r0, [r7]
 	ldrb r0, [r8, #0x174]
 	str r0, [r7, #0xc]
-	bl func_0204E054
+	bl Wireless_GetConnectedBitmap
 	str r0, [r7, #0x10]
 	mov r0, sl
 	ldr r2, [r0]
@@ -9937,11 +9937,11 @@ WlComm_HasFourMembers: @ 0x02047F50
 	arm_func_start func_02047F90
 func_02047F90: @ 0x02047F90
 	push {r3, lr}
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, pc}
-	bl func_0204E048
+	bl Wireless_GetLinkLevel
 	pop {r3, pc}
 
 	arm_func_start WlComm_SetHook5C
@@ -9952,10 +9952,10 @@ WlComm_SetHook5C: @ 0x02047FAC
 	cmp r0, #0
 	mov r0, r1
 	bne .L_02047FCC
-	bl func_0204EB44
+	bl Wireless_SetChildConnectedCb
 	pop {r3, pc}
 .L_02047FCC:
-	bl func_0204EBA4
+	bl Wireless_SetParentConnectedCb
 	pop {r3, pc}
 	.global data_02047FD4
 data_02047FD4: @ 0x02047FD4
@@ -9969,10 +9969,10 @@ WlComm_SetMemberLostCallback: @ 0x02047FD8
 	cmp r0, #0
 	mov r0, r1
 	bne .L_02047FF8
-	bl func_0204EB74
+	bl Wireless_SetChildDisconnectedCb
 	pop {r3, pc}
 .L_02047FF8:
-	bl func_0204EBD4
+	bl Wireless_SetParentDisconnectedCb
 	pop {r3, pc}
 	.global data_02048000
 data_02048000: @ 0x02048000
@@ -10014,8 +10014,8 @@ func_02048034: @ 0x02048034
 func_02048048: @ 0x02048048
 	bx lr
 
-	arm_func_start WlChildComm_Construct
-WlChildComm_Construct: @ 0x0204804C
+	arm_func_start MbChildComm_Construct
+MbChildComm_Construct: @ 0x0204804C
 	push {r4, lr}
 	mov r4, r0
 	bl WlComm_Construct
@@ -10034,8 +10034,8 @@ data_02048078: @ 0x02048078
 data_0204807C: @ 0x0204807C
 	.word 0x021A8280
 
-	arm_func_start WlChildComm_Destruct
-WlChildComm_Destruct: @ 0x02048080
+	arm_func_start MbChildComm_Destruct
+MbChildComm_Destruct: @ 0x02048080
 	push {r4, lr}
 	ldr r1, data_020480C0
 	mov r4, r0
@@ -10060,8 +10060,8 @@ data_020480C0: @ 0x020480C0
 data_020480C4: @ 0x020480C4
 	.word 0x021A8240
 
-	arm_func_start WlChildComm_Delete
-WlChildComm_Delete: @ 0x020480C8
+	arm_func_start MbChildComm_Delete
+MbChildComm_Delete: @ 0x020480C8
 	push {r4, lr}
 	ldr r1, data_02048110
 	mov r4, r0
@@ -10193,8 +10193,8 @@ data_02048264: @ 0x02048264
 data_02048268: @ 0x02048268
 	.word 0x021A8240
 
-	arm_func_start WlChildComm_Start
-WlChildComm_Start: @ 0x0204826C
+	arm_func_start MbChildComm_Start
+MbChildComm_Start: @ 0x0204826C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x8c
 	mov sl, r0
@@ -10224,7 +10224,7 @@ WlChildComm_Start: @ 0x0204826C
 	ldr r2, data_02048484
 	mov r0, #5
 	mov r3, #0
-	bl func_0204BC48
+	bl WirelessFs_StartChild
 	mov r0, r4
 	bl func_0204BF44
 	ldr r0, data_02048488

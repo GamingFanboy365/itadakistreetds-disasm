@@ -36,8 +36,8 @@
 	.type BoardMapObj_LoadAnim, %function
 	.set BoardMapObj_StepAnim, 0x020502B4
 	.type BoardMapObj_StepAnim, %function
-	.set func_02059B10, 0x02059B10
-	.type func_02059B10, %function
+	.set Camera_Step, 0x02059B10
+	.type Camera_Step, %function
 	.set NNS_G3dGlbLightVector, 0x0205F4C8
 	.type NNS_G3dGlbLightVector, %function
 	.set NNS_G3dMdlGetMdlAmb, 0x02062810

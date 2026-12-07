@@ -198,8 +198,8 @@
 	.type CasinoWin_ReadChoiceKeys, %function
 	.set CasinoWin_HandleChoiceCmd, 0x0205564C
 	.type CasinoWin_HandleChoiceCmd, %function
-	.set func_0205954C, 0x0205954C
-	.type func_0205954C, %function
+	.set GameData_FormatText, 0x0205954C
+	.type GameData_FormatText, %function
 	.set NNS_FndCreateFrmHeapEx, 0x0205C9B8
 	.type NNS_FndCreateFrmHeapEx, %function
 	.set NNS_FndDestroyFrmHeap, 0x0205C9F0

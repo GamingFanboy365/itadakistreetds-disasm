@@ -4953,11 +4953,11 @@ TarotCaption_SetCard: @ 0x022550D4
 	ldr r2, ov22_data_02255194
 	ldr r0, ov22_data_02255198
 	ldr r2, [r2, #0x24]
-	bl func_0205954C
+	bl GameData_FormatText
 	b .L_02255138
 .L_02255130:
 	ldr r0, ov22_data_02255198
-	bl func_0205954C
+	bl GameData_FormatText
 .L_02255138:
 	ldr r3, ov22_data_02255198
 	mov r5, #0

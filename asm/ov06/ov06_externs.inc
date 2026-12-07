@@ -72,8 +72,8 @@
 	.type BoardMapObj_LoadAnim, %function
 	.set BoardMapObj_StepAnim, 0x020502B4
 	.type BoardMapObj_StepAnim, %function
-	.set func_02059DA0, 0x02059DA0
-	.type func_02059DA0, %function
+	.set Camera_SetGoalXZAndSnap, 0x02059DA0
+	.type Camera_SetGoalXZAndSnap, %function
 	.set NNS_G3dRenderObjInit, 0x0205E8C8
 	.type NNS_G3dRenderObjInit, %function
 	.set NNS_G3dGlbFlushP, 0x0205F35C

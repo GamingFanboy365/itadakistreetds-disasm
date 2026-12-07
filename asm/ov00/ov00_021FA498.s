@@ -1365,9 +1365,9 @@ MoveAnywhereFx_Update: @ 0x021FB46C
 	b .L_021FB9F0
 .L_021FB504:
 	ldr r0, ov00_data_021FBA28
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov00_data_021FBA28
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov00_data_021FBA2C
 	ldr r0, [r0, #0x130]
 	cmp r0, #0
@@ -1427,7 +1427,7 @@ MoveAnywhereFx_Update: @ 0x021FB46C
 	ldr r1, [r4, #0x64]
 	ldr r2, [r4, #0x6c]
 	ldr r0, ov00_data_021FBA28
-	bl func_02059DA0
+	bl Camera_SetGoalXZAndSnap
 	ldr r1, [r4, #0x68]
 	ldr r0, [r4, #0x48]
 	ldr r3, ov00_data_021FBA34
@@ -1491,7 +1491,7 @@ MoveAnywhereFx_Update: @ 0x021FB46C
 	ldr r1, [r4, #0x64]
 	ldr r2, [r4, #0x6c]
 	ldr r0, ov00_data_021FBA28
-	bl func_02059DA0
+	bl Camera_SetGoalXZAndSnap
 	ldr r1, [r4, #0x68]
 	ldr r0, [r4, #0x48]
 	ldr r2, ov00_data_021FBA34
@@ -1570,7 +1570,7 @@ MoveAnywhereFx_Update: @ 0x021FB46C
 	ldr r1, [r4, #0x64]
 	ldr r2, [r4, #0x6c]
 	ldr r0, ov00_data_021FBA28
-	bl func_02059DA0
+	bl Camera_SetGoalXZAndSnap
 	ldr r1, [r4, #0x68]
 	ldr r0, [r4, #0x48]
 	ldr r3, ov00_data_021FBA34

@@ -2993,7 +2993,7 @@ Mem_GetAllocatableSize: @ 0x02032450
 	mov r5, r0
 	ldr r0, [r1]
 	mov r1, #4
-	bl func_0205C7F8
+	bl NNS_FndGetAllocatableSizeForExpHeapEx
 	mov r4, r0
 	mov r0, r5
 	bl OS_RestoreInterrupts
@@ -4787,13 +4787,13 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	movne r4, r8
 	add r0, sp, #0x15c
 	str r3, [sp, #0x15c]
-	bl func_02059FA8
+	bl CommErrMsg_Init
 	add r0, sp, #0x15c
 	mov r1, r4
 	mov r2, sb
 	mov r3, r6
 	str r5, [sp]
-	bl func_02059FBC
+	bl CommErrMsg_Start
 	cmp r4, #0
 	bne .L_02033D18
 	ldr r0, data_02034058
@@ -4810,10 +4810,10 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	cmp r0, #1
 	bne .L_02033B50
 	mov r5, r4
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #0
 	beq .L_02033B48
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #5
 	movne r5, #1
 .L_02033B48:
@@ -4829,7 +4829,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	ldreq r0, [r0]
 	cmpeq r0, #1
 	bne .L_02033D14
-	bl func_0204C420
+	bl MbParent_Cancel
 	b .L_02033D14
 .L_02033B7C:
 	ldr r0, data_02034050
@@ -4943,7 +4943,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	ldrh r0, [r1]
 	ldr r0, [sp, #0x28]
 	strh r0, [r1]
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_02033D14:
 	mov r8, #1
 .L_02033D18:
@@ -4984,7 +4984,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	b .L_02033F54
 .L_02033D84:
 	add r0, sp, #0x15c
-	bl func_0205A0CC
+	bl CommErrMsg_IsDone
 	cmp r0, #0
 	beq .L_02033DFC
 	ldrh r0, [r5, #0xa]
@@ -5016,7 +5016,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	mov r8, #3
 .L_02033DFC:
 	add r0, sp, #0x15c
-	bl func_0205A03C
+	bl CommErrMsg_Update
 	b .L_02033F7C
 .L_02033E08:
 	ldrh r0, [r5, #0xa]
@@ -5044,29 +5044,29 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	mov r8, #2
 	b .L_02033F7C
 .L_02033E68:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_02033E80
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_02033E88
 .L_02033E80:
 	mov r0, #1
 	b .L_02033EBC
 .L_02033E88:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_02033EA8
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_02033EB8
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_02033EB8
 .L_02033EA8:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_02033EB8
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_02033EB8:
 	mov r0, #0
 .L_02033EBC:
@@ -5407,7 +5407,7 @@ Game_LoadSaveAtBoot: @ 0x020340CC
 	ldr r0, data_020342F0
 	mov r1, #0
 	str r2, [r0, #0x120]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	ldr r0, data_020342E8
 	ldr r3, data_020342FC
 	ldr r0, [r0]
@@ -5590,29 +5590,29 @@ Comm_ForceDestroy: @ 0x02034434
 	mov r4, #0
 	mov r5, #1
 .L_0203448C:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_020344A4
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_020344AC
 .L_020344A4:
 	mov r0, r5
 	b .L_020344E0
 .L_020344AC:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_020344CC
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_020344DC
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_020344DC
 .L_020344CC:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_020344DC
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_020344DC:
 	mov r0, r4
 .L_020344E0:

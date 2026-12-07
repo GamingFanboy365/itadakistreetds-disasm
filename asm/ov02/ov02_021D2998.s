@@ -1324,7 +1324,7 @@ Result_BuildPage10: @ 0x021D388C
 	mov r2, #0x17
 	mov r3, #0xd
 	str r4, [sp, #4]
-	bl func_0205B63C
+	bl LineGraph_Init
 	ldr sb, ov02_data_021D3E10
 	ldr sl, ov02_data_021D3E18
 	ldr r6, ov02_data_021D3E14
@@ -1341,7 +1341,7 @@ Result_BuildPage10: @ 0x021D388C
 	subge r0, r8, #4
 	mlage r1, r0, r4, r6
 	mov r0, r5
-	bl func_0205B70C
+	bl LineGraph_PlotPlayerRecord
 	add r1, sl, #0x100
 	add r0, r0, #0x30
 	add r8, r8, #1
@@ -1475,7 +1475,7 @@ Result_DrawPage10: @ 0x021D3E34
 	bl BgMap_CopyRect
 	ldr r0, ov02_data_021D4100
 	ldr r1, ov02_data_021D4104
-	bl func_0205B690
+	bl LineGraph_WriteScreen
 	ldr r0, ov02_data_021D4108
 	mov r1, #0x80
 	mov r2, #1
@@ -4216,7 +4216,7 @@ Result_UpdatePage7: @ 0x021D6098
 	ldr r0, ov02_data_021D6590
 	ldr r1, [r1, #0x118]
 	asr r1, r1, #4
-	bl func_020598A8
+	bl GameData_AddMoney
 	ldr r2, ov02_data_021D657C
 	mov r1, #0
 	ldr r0, ov02_data_021D6594
@@ -4259,7 +4259,7 @@ Result_UpdatePage7: @ 0x021D6098
 	ldr r1, [r4]
 	ldr r0, ov02_data_021D6590
 	rsb r1, r1, r2, asr #4
-	bl func_020598A8
+	bl GameData_AddMoney
 	ldr r2, [r4]
 	ldr r0, ov02_data_021D6598
 	mov r1, #0
@@ -4316,7 +4316,7 @@ Result_UpdatePage7: @ 0x021D6098
 	ldr r1, [r0, #0x67c]
 	ldr r0, ov02_data_021D6590
 	rsb r1, r1, r2, asr #4
-	bl func_020598A8
+	bl GameData_AddMoney
 	b .L_021D6574
 .L_021D63A4:
 	ldr r0, ov02_data_021D658C
@@ -4339,7 +4339,7 @@ Result_UpdatePage7: @ 0x021D6098
 	ldr r1, [r4]
 	ldr r0, ov02_data_021D6590
 	rsb r1, r1, r2, asr #4
-	bl func_020598A8
+	bl GameData_AddMoney
 	ldr r0, ov02_data_021D657C
 	mov r1, #0
 	str r1, [r0, #0x118]
@@ -5527,7 +5527,7 @@ Result_UpdateNewAvatarPart: @ 0x021D726C
 	lsl r2, r2, #2
 	ldrh r2, [r1, r2]
 	mov r1, #1
-	bl func_0205957C
+	bl GameData_AddAvatarItem
 	ldr r1, ov02_data_021D7420
 	cmp r0, #0
 	ldrsh r0, [r1, #0xc4]
@@ -7210,7 +7210,7 @@ Comm_EndSession: @ 0x021D814C
 	ldreq r0, [r0]
 	cmpeq r0, #1
 	bne .L_021D8B08
-	bl func_0204C420
+	bl MbParent_Cancel
 	b .L_021D8B08
 .L_021D896C:
 	ldr r0, ov02_data_021D90B4
@@ -7325,7 +7325,7 @@ Comm_EndSession: @ 0x021D814C
 	ldrh r0, [r1]
 	ldr r0, [sp, #0x14]
 	strh r0, [r1]
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021D8B08:
 	ldr r0, ov02_data_021D90C4
 	mov r1, #1
@@ -7552,7 +7552,7 @@ Comm_EndSession: @ 0x021D814C
 	ldreq r0, [r0]
 	cmpeq r0, #1
 	bne .L_021D9000
-	bl func_0204C420
+	bl MbParent_Cancel
 	b .L_021D9000
 .L_021D8E64:
 	ldr r0, ov02_data_021D90B4
@@ -7667,7 +7667,7 @@ Comm_EndSession: @ 0x021D814C
 	ldrh r0, [r1]
 	ldr r0, [sp, #0x10]
 	strh r0, [r1]
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021D9000:
 	ldr r1, ov02_data_021D90C4
 	mov r2, #1
@@ -7842,29 +7842,29 @@ ov02_data_021D9104: @ 0x021D9104
 	moveq r0, #0
 	cmp r0, #0
 	beq .L_021D9810
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021D91CC
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021D91D4
 .L_021D91CC:
 	mov r0, #1
 	b .L_021D9208
 .L_021D91D4:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021D91F4
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021D9204
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021D9204
 .L_021D91F4:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021D9204
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021D9204:
 	mov r0, #0
 .L_021D9208:
@@ -8150,7 +8150,7 @@ ov02_data_021D9104: @ 0x021D9104
 	ldrh r0, [r1]
 	ldr r0, [sp, #0xc]
 	strh r0, [r1]
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021D962C:
 	ldr r1, ov02_data_021D90C4
 	mov r2, #1
@@ -8227,7 +8227,7 @@ ov02_data_021D9104: @ 0x021D9104
 	ldreq r0, [r0]
 	cmpeq r0, #1
 	bne .L_021D974C
-	bl func_0204C420
+	bl MbParent_Cancel
 .L_021D974C:
 	ldr r0, ov02_data_021D9098
 	mov r1, #7
@@ -8527,7 +8527,7 @@ Result_ShowNewAvatarPart: @ 0x021D9AD8
 	ldr r0, ov02_data_021D9C34
 	lsl r3, r3, #2
 	ldrh r2, [r2, r3]
-	bl func_0205957C
+	bl GameData_AddAvatarItem
 	ldr r1, ov02_data_021D9C2C
 	cmp r0, #0
 	ldrsh r0, [r1, #0xc4]

@@ -3155,7 +3155,7 @@ Landing_UpdateState24: @ 0x021E482C
 	b .L_021E4A98
 .L_021E48E8:
 	ldr r0, ov00_data_021E4AA4
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov00_data_021E4AA8
 	ldr r0, [r0, #0x130]
 	cmp r0, #0
@@ -8844,7 +8844,7 @@ SuspendSave_UpdateTexts: @ 0x021E8F8C
 	lsl r4, r2, #0x19
 	lsr r2, r4, #0x19
 	lsr r3, r3, #0x1c
-	bl func_0205954C
+	bl GameData_FormatText
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0x64
 	mov r2, #0
@@ -8856,7 +8856,7 @@ SuspendSave_UpdateTexts: @ 0x021E8F8C
 	ldr r2, [r5, #0x30]
 	ldr r0, ov00_data_021E911C
 	ldr r1, ov00_data_021E9128
-	bl func_0205954C
+	bl GameData_FormatText
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0xc8
 	mov r2, #0
@@ -8872,7 +8872,7 @@ SuspendSave_UpdateTexts: @ 0x021E8F8C
 .L_021E9078:
 	ldr r0, ov00_data_021E911C
 	ldr r1, ov00_data_021E9130
-	bl func_0205954C
+	bl GameData_FormatText
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0xf0
 	mov r2, #0
@@ -8881,7 +8881,7 @@ SuspendSave_UpdateTexts: @ 0x021E8F8C
 	ldr r0, ov00_data_021E911C
 	ldr r1, ov00_data_021E9134
 	add r2, r2, #1
-	bl func_0205954C
+	bl GameData_FormatText
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0x118
 	mov r2, #0

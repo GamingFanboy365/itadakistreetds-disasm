@@ -1631,7 +1631,7 @@ Park_PickGender: @ 0x0222EFE4
 	ldr r0, ov01_data_0222F230
 	mov r1, #0
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 .L_0222F100:
 	ldr r0, ov01_data_0222F218
@@ -1683,7 +1683,7 @@ Park_PickGender: @ 0x0222EFE4
 	orr r3, r3, r0, lsr #8
 	ldr r0, ov01_data_0222F230
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	ldr r0, ov01_data_0222F238
 	bl PalAnim_Stop
@@ -1841,7 +1841,7 @@ Park_ConfirmFace: @ 0x0222F23C
 	ldr r0, ov01_data_0222F474
 	mov r1, #0
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 .L_0222F3CC:
 	ldr r0, ov01_data_0222F460
@@ -1997,7 +1997,7 @@ Park_PickHairstyle: @ 0x0222F488
 	ldr r0, ov01_data_0222F6B8
 	mov r1, #0
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	ldr r0, ov01_data_0222F6A4
 	ldr r1, ov01_data_0222F6BC
@@ -2185,7 +2185,7 @@ Park_PickOutfit: @ 0x0222F6D8
 	lsl r3, r3, #0x18
 	orr r3, ip, r3, lsr #8
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	ldr r0, ov01_data_0222F960
 	ldr r1, ov01_data_0222F978
@@ -2391,18 +2391,18 @@ Park_ConfirmRegistration: @ 0x0222F99C
 	lsl r2, r2, #0x18
 	orr r2, r3, r2, lsr #8
 	str r2, [r4]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	ldr r1, [r4]
 	ldr r0, ov01_data_0222FB74
 	asr r2, r1, #0x18
 	mov r1, #0
-	bl func_0205957C
+	bl GameData_AddAvatarItem
 	ldr r1, [r4]
 	ldr r0, ov01_data_0222FB74
 	lsl r1, r1, #8
 	asr r2, r1, #0x18
 	mov r1, #1
-	bl func_0205957C
+	bl GameData_AddAvatarItem
 	ldr r0, ov01_data_0222FB78
 	mov r1, #0x34
 	str r1, [r0, #0x24]
@@ -6789,7 +6789,7 @@ SceneCardBrowse_Init: @ 0x02233358
 	str r1, [r3, #0x7c]
 	ldr r1, [r2, #0x67c]
 	str r1, [r3, #0x74]
-	bl func_020598F4
+	bl GameData_CountCollectedAvatarItems
 	ldr r1, ov01_data_02233650
 	str r0, [r1, #0x70]
 	ldr r0, ov01_data_02233698

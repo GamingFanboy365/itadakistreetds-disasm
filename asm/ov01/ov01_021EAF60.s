@@ -525,7 +525,7 @@ SceneWfcConnect_Exit: @ 0x021EB5F0
 	bl Mem_FreeThunk
 .L_021EB614:
 	ldr r0, ov01_data_021EB7A8
-	bl func_0205A0C8
+	bl CommErrMsg_Exit
 	mov r6, #0
 	ldr r5, ov01_data_021EB7AC
 	mov r4, r6
@@ -1286,7 +1286,7 @@ SceneWfcConnect_Load3D: @ 0x021EBEA8
 	ldr r0, ov01_data_021EC29C
 	str r1, [ip]
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -3985,7 +3985,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	str r2, [r4, #8]
 	str r1, [r4, #0xc]
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	ldr r3, [r4]
 	ldr r2, [r4, #4]
 	ldr r1, [r4, #8]
@@ -4409,7 +4409,7 @@ ScenePark_Exit: @ 0x021EE664
 	bl NNS_GfdResetFrmTexVramState
 	bl NNS_GfdResetFrmPlttVramState
 	ldr r0, ov01_data_021EE86C
-	bl func_0205A0C8
+	bl CommErrMsg_Exit
 	ldr r1, ov01_data_021EE870
 	mov r2, #0
 	ldr r0, ov01_data_021EE874

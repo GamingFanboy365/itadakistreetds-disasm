@@ -621,7 +621,7 @@ Map08_Update: @ 0x0224EDD8
 	pop {r4, r5, r6, pc}
 .L_0224F014:
 	ldr r0, ov12_data_0224F14C
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov12_data_0224F15C
 	ldr r2, [r0, #0x38]
 	ldr r1, [r2, #0x2c]
@@ -1180,7 +1180,7 @@ Map08_RideStep: @ 0x0224F6FC
 	add r2, r2, r1
 	str r2, [ip, #0x1c]
 	ldr r1, [ip, #0x14]
-	bl func_02059DA0
+	bl Camera_SetGoalXZAndSnap
 	ldr r0, [r4, #0x520]
 	cmp r0, #0
 	movgt r0, #1

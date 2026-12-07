@@ -315,7 +315,7 @@ InfoAll_Init: @ 0x021F2878
 	mov r2, #0x17
 	mov r3, #0xd
 	str ip, [sp, #4]
-	bl func_0205B63C
+	bl LineGraph_Init
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov00_data_021F28CC
@@ -1083,7 +1083,7 @@ InfoAll_BuildPageSprites: @ 0x021F2F54
 	bl TextSprite_InitValue
 	add r0, sl, #0x264
 	add r0, r0, #0x400
-	bl func_0205B66C
+	bl LineGraph_ClearChars
 .L_021F329C:
 	ldr r0, [sp, #0xc]
 	bl TextSprite_SetSkipEngines
@@ -1264,7 +1264,7 @@ InfoAll_SetPageValues: @ 0x021F32AC
 	str r0, [r6, r8, lsl #2]
 	ldr r1, [r1, #0x20]
 	add r0, sb, #0x400
-	bl func_0205B70C
+	bl LineGraph_PlotPlayerRecord
 	add r0, r0, #0x30
 	cmp r0, #0
 	lsl r0, r0, #0xc
@@ -1590,7 +1590,7 @@ InfoAll_DrawPage: @ 0x021F369C
 	add r0, sl, #0x264
 	ldr r1, ov00_data_021F3AFC
 	add r0, r0, #0x400
-	bl func_0205B690
+	bl LineGraph_WriteScreen
 	mov r7, #0
 	mov r6, #1
 	mov r8, sl
@@ -6669,7 +6669,7 @@ NotEnoughMoney_UpdateRemoval: @ 0x021F7ACC
 	pop {r4, pc}
 .L_021F7B64:
 	ldr r0, ov00_data_021F7D30
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov00_data_021F7D38
 	ldr r0, [r0, #0x130]
 	cmp r0, #0

@@ -2450,7 +2450,7 @@ ItemTrade_AddPick: @ 0x021D41E8
 	strb r2, [r3, #0x21]
 	ldrb r1, [r3, #0x20]
 	and r2, r2, #0xff
-	bl func_02059618
+	bl GameData_RemoveAvatarItem
 	cmp r4, #3
 	movne r0, #1
 	moveq r0, #0
@@ -2479,7 +2479,7 @@ ItemTrade_ReturnLastPick: @ 0x021D42DC
 	beq .L_021D4324
 	ldrb r1, [r0, #0x20]
 	ldr r0, ov01_data_021D4334
-	bl func_0205957C
+	bl GameData_AddAvatarItem
 	add r0, r5, r4, lsl #1
 	mov r1, #0x7f
 	strb r1, [r0, #0x21]
@@ -2515,7 +2515,7 @@ ItemTrade_AddReceivedItem: @ 0x021D4354
 	ldrb r1, [r0, #0x28]
 	ldrb r2, [r0, #0x29]
 	ldr r0, ov01_data_021D437C
-	bl func_0205957C
+	bl GameData_AddAvatarItem
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -4955,9 +4955,9 @@ ItemTrade_OnCommMemberLost: @ 0x021D5FDC
 	mov r1, r0
 	mov r2, r0
 	mov r3, #0x14
-	bl func_0205A884
+	bl SceneCommError_SetParams
 	mov r0, #0
-	bl func_0205A8E0
+	bl SceneCommError_Enter
 .L_021D6360:
 	ldr r0, ov01_data_021D63B8
 	ldrb r0, [r0]
@@ -5004,9 +5004,9 @@ ItemTrade_OnWirelessCommError: @ 0x021D63C8
 	mov r3, r1
 	mov r1, #0
 	mov r2, r1
-	bl func_0205A884
+	bl SceneCommError_SetParams
 	mov r0, #0
-	bl func_0205A8E0
+	bl SceneCommError_Enter
 	pop {r3, pc}
 
 	arm_func_start SceneItemCollection_Enter

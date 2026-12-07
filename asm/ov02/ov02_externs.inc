@@ -268,18 +268,18 @@
 	.type List_Destruct, %function
 	.set List_Insert, 0x02047BDC
 	.type List_Insert, %function
-	.set func_0204C420, 0x0204C420
-	.type func_0204C420, %function
-	.set func_0204C79C, 0x0204C79C
-	.type func_0204C79C, %function
-	.set func_0204E064, 0x0204E064
-	.type func_0204E064, %function
-	.set func_0204E9C8, 0x0204E9C8
-	.type func_0204E9C8, %function
-	.set func_0204E9E4, 0x0204E9E4
-	.type func_0204E9E4, %function
-	.set func_0204EAD8, 0x0204EAD8
-	.type func_0204EAD8, %function
+	.set MbParent_Cancel, 0x0204C420
+	.type MbParent_Cancel, %function
+	.set MbParent_GetState, 0x0204C79C
+	.type MbParent_GetState, %function
+	.set Wireless_GetSysState, 0x0204E064
+	.type Wireless_GetSysState, %function
+	.set Wireless_Reset, 0x0204E9C8
+	.type Wireless_Reset, %function
+	.set Wireless_Finalize, 0x0204E9E4
+	.type Wireless_Finalize, %function
+	.set Wireless_End, 0x0204EAD8
+	.type Wireless_End, %function
 	.set SpritePool_Init, 0x0204EEE8
 	.type SpritePool_Init, %function
 	.set SpritePool_PopMark, 0x0204F068
@@ -356,18 +356,18 @@
 	.type Avatar_SetItem, %function
 	.set Avatar_SetOther, 0x020560FC
 	.type Avatar_SetOther, %function
-	.set func_02059468, 0x02059468
-	.type func_02059468, %function
-	.set func_0205957C, 0x0205957C
-	.type func_0205957C, %function
-	.set func_020598A8, 0x020598A8
-	.type func_020598A8, %function
-	.set func_0205B63C, 0x0205B63C
-	.type func_0205B63C, %function
-	.set func_0205B690, 0x0205B690
-	.type func_0205B690, %function
-	.set func_0205B70C, 0x0205B70C
-	.type func_0205B70C, %function
+	.set GameData_CopyProfileToChara, 0x02059468
+	.type GameData_CopyProfileToChara, %function
+	.set GameData_AddAvatarItem, 0x0205957C
+	.type GameData_AddAvatarItem, %function
+	.set GameData_AddMoney, 0x020598A8
+	.type GameData_AddMoney, %function
+	.set LineGraph_Init, 0x0205B63C
+	.type LineGraph_Init, %function
+	.set LineGraph_WriteScreen, 0x0205B690
+	.type LineGraph_WriteScreen, %function
+	.set LineGraph_PlotPlayerRecord, 0x0205B70C
+	.type LineGraph_PlotPlayerRecord, %function
 	.set NNS_FndCreateFrmHeapEx, 0x0205C9B8
 	.type NNS_FndCreateFrmHeapEx, %function
 	.set NNS_FndDestroyFrmHeap, 0x0205C9F0

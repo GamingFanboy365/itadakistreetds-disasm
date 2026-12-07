@@ -844,7 +844,7 @@ Map02_DoorEvtPlaceAtExit: @ 0x0224F2DC
 	str r1, [r5, #0x1c]
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x14]
-	bl func_02059DA0
+	bl Camera_SetGoalXZAndSnap
 	ldr r0, [r6, #0x3a8]
 	cmp r0, #0
 	addne sp, sp, #0x18

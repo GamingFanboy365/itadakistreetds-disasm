@@ -3389,7 +3389,7 @@ ChanceCam_Update: @ 0x021D4C3C
 	ble .L_021D4C90
 .L_021D4C78:
 	ldr r0, [r4, #0x20]
-	bl func_02059B10
+	bl Camera_Step
 	ldrsb r0, [r4, #0x26]
 	add r5, r5, #1
 	cmp r5, r0
@@ -4998,7 +4998,7 @@ FlyToPlayerFx_Update: @ 0x021D5E58
 	b .L_021D63B0
 .L_021D60B4:
 	ldr r0, ov00_data_021D63C8
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov00_data_021D63CC
 	ldr r0, [r0, #0x130]
 	cmp r0, #0
@@ -5175,9 +5175,9 @@ FlyToPlayerFx_Update: @ 0x021D5E58
 	str r0, [r4, #0xa8]
 .L_021D635C:
 	ldr r0, ov00_data_021D63C8
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov00_data_021D63C8
-	bl func_02059B10
+	bl Camera_Step
 	b .L_021D63B0
 .L_021D6370:
 	ldr r0, [r4, #0x20]
@@ -6645,7 +6645,7 @@ ShopGradeSeq_Update: @ 0x021D74D4
 	b .L_021D76B0
 .L_021D7558:
 	ldr r0, ov00_data_021D76C0
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov00_data_021D76C8
 	ldr r1, ov00_data_021D76CC
 	bl VEC_Distance

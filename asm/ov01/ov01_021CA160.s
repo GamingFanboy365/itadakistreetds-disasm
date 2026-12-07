@@ -1811,14 +1811,14 @@ AvatarShopBuy_DoPurchase: @ 0x021CB808
 	bl AvatarShop_GetPrices
 	ldr r1, [sp, #4]
 	ldr r0, ov01_data_021CB8DC
-	bl func_020598D4
+	bl GameData_SubMoney
 	ldrh r2, [r5, r4]
 	ldr r1, [r6, #8]
 	ldr r0, ov01_data_021CB8DC
 	lsl r2, r2, #0x18
 	ldr r1, [r1]
 	lsr r2, r2, #0x19
-	bl func_0205957C
+	bl GameData_AddAvatarItem
 	mov r0, r6
 	mov r1, #0
 	bl AvatarShopBuy_SetMoneyText
@@ -5114,7 +5114,7 @@ AvatarShopSell_DoSale: @ 0x021CE4FC
 	bl AvatarShop_GetPrices
 	ldr r1, [sp, #4]
 	ldr r0, ov01_data_021CE62C
-	bl func_020598A8
+	bl GameData_AddMoney
 	mov r0, r6
 	mov r1, #0
 	bl AvatarShopSell_SetMoneyText
@@ -5124,7 +5124,7 @@ AvatarShopSell_DoSale: @ 0x021CE4FC
 	lsl r2, r2, #0x18
 	ldr r1, [r1]
 	lsr r2, r2, #0x19
-	bl func_02059618
+	bl GameData_RemoveAvatarItem
 	ldrh r0, [r5, r4]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x18
@@ -7493,7 +7493,7 @@ AvatarEdit_Commit: @ 0x021D04B8
 	bl MIi_CpuCopy32
 	ldr r0, ov01_data_021D04E4
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	pop {r3, pc}
 	.global ov01_data_021D04DC
 ov01_data_021D04DC: @ 0x021D04DC

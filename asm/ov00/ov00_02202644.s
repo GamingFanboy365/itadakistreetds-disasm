@@ -1964,7 +1964,7 @@ BoardRulesPanel_Open: @ 0x02204030
 	ldr r0, ov00_data_02204268
 	ldr r1, ov00_data_02204270
 	ldr r2, [r0, #0x12c]
-	bl func_0205954C
+	bl GameData_FormatText
 	ldr r1, ov00_data_02204274
 	add r0, r4, #0x68
 	mov r2, #0

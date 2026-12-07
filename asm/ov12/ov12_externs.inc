@@ -78,8 +78,8 @@
 	.type BoardMapObj_LoadAnimFile, %function
 	.set BoardMapObj_StepAnim, 0x020502B4
 	.type BoardMapObj_StepAnim, %function
-	.set func_02059B10, 0x02059B10
-	.type func_02059B10, %function
+	.set Camera_Step, 0x02059B10
+	.type Camera_Step, %function
 	.set Camera_SetGoal, 0x02059C60
 	.type Camera_SetGoal, %function
 	.set Camera_SetGoalY, 0x02059CBC
@@ -88,8 +88,8 @@
 	.type Camera_SetGoalXZ, %function
 	.set Camera_FollowObject, 0x02059CF8
 	.type Camera_FollowObject, %function
-	.set func_02059DA0, 0x02059DA0
-	.type func_02059DA0, %function
+	.set Camera_SetGoalXZAndSnap, 0x02059DA0
+	.type Camera_SetGoalXZAndSnap, %function
 	.set NNS_G3dRenderObjInit, 0x0205E8C8
 	.type NNS_G3dRenderObjInit, %function
 	.set NNS_G3dRenderObjAddAnmObj, 0x0205EA3C

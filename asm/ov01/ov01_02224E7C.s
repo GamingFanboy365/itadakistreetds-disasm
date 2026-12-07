@@ -2016,7 +2016,7 @@ SceneParkWelcome_Init: @ 0x02226424
 	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02226B4C
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	ldr r0, ov01_data_02226B38
 	mov r1, #0x3000
 	str r1, [r0, #0x4cc]
@@ -2064,7 +2064,7 @@ SceneParkWelcome_Init: @ 0x02226424
 	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02226B4C
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02226B40
 	ldrh r0, [r0, #0xbe]
@@ -2116,7 +2116,7 @@ SceneParkWelcome_Init: @ 0x02226424
 	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_02226B4C
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	ldr r0, ov01_data_02226B38
 	mov r1, r4
 	str r1, [r0, #0x4c8]
@@ -2734,7 +2734,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02227BA8
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02227B90
 	ldrh r0, [r0, #0xbe]
@@ -2982,7 +2982,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02227BA8
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02227B90
 	ldrh r0, [r0, #0xc0]
@@ -5874,7 +5874,7 @@ Park_PickNameToErase: @ 0x02229C48
 	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02229F88
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02229F6C
 	ldrh r0, [r0, #0xbe]
@@ -6001,7 +6001,7 @@ Park_PickNameToErase: @ 0x02229C48
 	bl MIi_CpuCopy32
 	ldr r0, ov01_data_02229F88
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02229F6C
 	ldrh r0, [r0, #0xc0]
@@ -7930,7 +7930,7 @@ ParkWelcome_SetOwnCardTexts: @ 0x0222B80C
 	mov r1, #0x10
 	bl TextSprite_SetValue
 	ldr r0, ov01_data_0222B9D4
-	bl func_020598F4
+	bl GameData_CountCollectedAvatarItems
 	mov r2, r0
 	ldr r0, ov01_data_0222B9D8
 	mov r1, #0x10
@@ -9384,7 +9384,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	orr r2, r2, #0x7f00
 	mov r1, #0
 	str r2, [r3]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	ldr r0, ov01_data_0222D44C
 	ldr r1, ov01_data_0222D450
@@ -9729,7 +9729,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	ldr r0, ov01_data_0222D448
 	mov r1, #0
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
@@ -9786,7 +9786,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	ldr r0, ov01_data_0222D448
 	mov r1, #0
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
@@ -9946,7 +9946,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	ldr r0, ov01_data_0222D448
 	mov r1, #0
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
@@ -10006,7 +10006,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	lsl r3, r3, #0x18
 	orr r3, r4, r3, lsr #8
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
@@ -10274,7 +10274,7 @@ ov01_data_0222D488: @ 0x0222D488
 	ldr r0, ov01_data_0222D448
 	mov r1, #0
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
@@ -10356,7 +10356,7 @@ ov01_data_0222D488: @ 0x0222D488
 	lsl r3, r3, #0x18
 	orr r3, lr, r3, lsr #8
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	mov r0, #3
 	str r0, [sp]
@@ -10449,7 +10449,7 @@ ov01_data_0222D488: @ 0x0222D488
 	lsl r3, r3, #0x18
 	orr r3, ip, r3, lsr #8
 	str r3, [r2]
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl NewMemberName_ReloadAvatarActor
 	bl NewMemberName_BuildSprites
 	mov r2, #0x1c
@@ -10507,7 +10507,7 @@ ov01_data_0222D488: @ 0x0222D488
 	mov r2, #0xa
 	bl MIi_CpuCopy16
 	ldr r0, ov01_data_0222D448
-	bl func_02059300
+	bl GameData_MakeNameCode
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0, #4]
 	add r0, r0, #0x14

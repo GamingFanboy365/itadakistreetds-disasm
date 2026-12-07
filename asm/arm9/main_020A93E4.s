@@ -7071,7 +7071,7 @@ data_020AF2D8: @ 0x020AF2D8
 	.word 0x020BD740
 	.global data_020AF2DC
 data_020AF2DC: @ 0x020AF2DC
-	.word func_020599C0
+	.word GameData_StaticDestruct
 	.global data_020AF2E0
 data_020AF2E0: @ 0x020AF2E0
 	.word 0x021BA618
@@ -7136,7 +7136,7 @@ data_020AF364: @ 0x020AF364
 	.word 0x021BF248
 	.global data_020AF368
 data_020AF368: @ 0x020AF368
-	.word func_0205BD6C
+	.word SceneTradePartnerLost_StaticDestruct
 	.global data_020AF36C
 data_020AF36C: @ 0x020AF36C
 	.word 0x021BF23C
@@ -19837,7 +19837,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_PushRecv
 	.word WlComm_CanQueueSend
 	.word WlComm_QueueSend
-	.word func_0205B5D8
+	.word Comm_DefaultCanSend
 	.word WlComm_HasRecvFromAllMembers
 	.word WlComm_IsReady
 	.word WlComm_IsParent
@@ -19851,7 +19851,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_SetHook5C
 	.word WlComm_SetMemberLostCallback
 	.word WlComm_SetErrorCallback
-	.word func_0205B5E0
+	.word Comm_ClearCallbacks
 	.word WlComm_IsSendQueueEmpty
 	.word 0x00000000
 	.word func_0204720C
@@ -20233,19 +20233,19 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x020BC118
 	.word 0x00000000
 	.word 0x00000000
-	.word WlChildComm_Destruct
-	.word WlChildComm_Delete
-	.word WlChildComm_Start
-	.word func_02048854
+	.word MbChildComm_Destruct
+	.word MbChildComm_Delete
+	.word MbChildComm_Start
+	.word MbChildComm_Update
 	.word WlComm_VBlankTransfer
-	.word func_02048894
+	.word MbChildComm_Shutdown
 	.word WlComm_GetSendBuffer
 	.word WlComm_PopRecv
 	.word WlComm_PopRecvType3
 	.word WlComm_PushRecv
 	.word WlComm_CanQueueSend
 	.word WlComm_QueueSend
-	.word func_0205B5D8
+	.word Comm_DefaultCanSend
 	.word WlComm_HasRecvFromAllMembers
 	.word WlComm_IsReady
 	.word WlComm_IsParent
@@ -20259,12 +20259,12 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_SetHook5C
 	.word WlComm_SetMemberLostCallback
 	.word WlComm_SetErrorCallback
-	.word func_0205B5E0
+	.word Comm_ClearCallbacks
 	.word WlComm_IsSendQueueEmpty
-	.word func_020493F8
-	.word func_020493B4
+	.word MbChildComm_Vt70
+	.word MbChildComm_Vt74
 	.word func_02047210
-	.word func_02048898
+	.word MbChildComm_UpdateState
 	.word 0x465F424D
 	.word 0x53454B41
 	.word 0x5F4E4143
@@ -20345,19 +20345,19 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02049D80
-	.word func_02049D94
-	.word func_02049DB0
-	.word func_02049E14
+	.word MbParentComm_Destruct
+	.word MbParentComm_Delete
+	.word MbParentComm_Start
+	.word MbParentComm_Update
 	.word WlComm_VBlankTransfer
-	.word func_02049E20
+	.word MbParentComm_Shutdown
 	.word WlComm_GetSendBuffer
 	.word WlComm_PopRecv
 	.word WlComm_PopRecvType3
 	.word WlComm_PushRecv
 	.word WlComm_CanQueueSend
 	.word WlComm_QueueSend
-	.word func_0205B5D8
+	.word Comm_DefaultCanSend
 	.word WlComm_HasRecvFromAllMembers
 	.word WlComm_IsReady
 	.word WlComm_IsParent
@@ -20371,12 +20371,12 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_SetHook5C
 	.word WlComm_SetMemberLostCallback
 	.word WlComm_SetErrorCallback
-	.word func_0205B5E0
+	.word Comm_ClearCallbacks
 	.word WlComm_IsSendQueueEmpty
-	.word func_0204A1F8
-	.word func_0204A1BC
+	.word MbParentComm_Vt70
+	.word MbParentComm_Vt74
 	.word func_02047210
-	.word func_02049E24
+	.word MbParentComm_UpdateState
 	.word 0x006D6F72
 	.word 0x435F424D
 	.word 0x5F4D4D4F
@@ -23362,27 +23362,27 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word WifiComm_Update
 	.word Comm_DefaultVt10
 	.word WifiComm_ClearCommActiveBit
-	.word func_02058EA0
-	.word func_02058D98
-	.word func_02058CBC
-	.word func_02058D40
-	.word func_02058C84
+	.word WifiComm_AllocSendPacket
+	.word WifiComm_PopRecvPacket
+	.word WifiComm_PopRecvPacketType3
+	.word WifiComm_QueueRecvPacket
+	.word WifiComm_HasFreePacket
 	.word WifiComm_QueueSend
-	.word func_020586D4
-	.word func_02058E1C
+	.word WifiComm_CanSend
+	.word WifiComm_AllOthersHavePackets
 	.word WifiComm_IsReady
 	.word WifiComm_IsParent
 	.word WifiComm_HasOtherMembers
-	.word func_02058F58
-	.word func_02058F44
+	.word WifiComm_AreAllConnected
+	.word WifiComm_IsWifi
 	.word WifiComm_GetMyAid
-	.word func_02058844
-	.word func_02058F4C
-	.word func_02058F74
+	.word WifiComm_GetAidList
+	.word WifiComm_GetAidBitmap
+	.word WifiComm_GetLinkLevel
 	.word WifiComm_SetHook5C
 	.word WifiComm_SetMemberLostCallback
 	.word WifiComm_SetErrorCallback
-	.word func_0205B5E0
+	.word Comm_ClearCallbacks
 	.word WifiComm_AllocSendBuffer
 	.word 0x51BF6ADF
 	.word 0x731F3059
@@ -23702,7 +23702,7 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00637369
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0205B638
+	.word Comm_Destruct
 	.word Comm_Delete
 	.word 0x00000000
 	.word 0x00000000
@@ -23713,8 +23713,8 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0205B5D0
-	.word func_0205B5D8
+	.word Comm_DefaultVt2C
+	.word Comm_DefaultCanSend
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -23728,7 +23728,7 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0205B5E0
+	.word Comm_ClearCallbacks
 	.word 0x68744F2F
 	.word 0x735F7265
 	.word 0x656E6563

@@ -1788,7 +1788,7 @@ Friend_OnCommError: @ 0x021F48EC
 	ldr r1, ov01_data_021F4970
 	mov r2, #0
 	str ip, [r3, #8]
-	bl func_02059FA8
+	bl CommErrMsg_Init
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x48]
@@ -1798,7 +1798,7 @@ Friend_OnCommError: @ 0x021F48EC
 	str r5, [sp]
 	mov r2, r7
 	mov r3, r6
-	bl func_02059FBC
+	bl CommErrMsg_Start
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0xa
 	movne r0, #0xa
@@ -2559,9 +2559,9 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
 	ldr r0, ov01_data_021F5434
-	bl func_0205A03C
+	bl CommErrMsg_Update
 	ldr r0, ov01_data_021F5434
-	bl func_0205A0CC
+	bl CommErrMsg_IsDone
 	cmp r0, #0
 	ldrne r0, ov01_data_021F53A4
 	movne r1, #2
@@ -3311,7 +3311,7 @@ Park_CheckLowBattery: @ 0x021F5C70
 	cmp r0, #2
 	popne {r3, pc}
 	ldr r0, ov01_data_021F5CB4
-	bl func_0205998C
+	bl GameData_ShouldWarnLowBattery
 	cmp r0, #0
 	popeq {r3, pc}
 	ldr r1, ov01_data_021F5CB0

@@ -931,7 +931,7 @@ NitroMain: @ 0x02000C30
 	bl ErrorScreen_ShowAndHalt
 .L_02000D04:
 	ldr r0, data_02000E48
-	bl func_02058F80
+	bl GameData_Init
 	ldr r2, data_02000E4C
 	mov r3, #0
 	str r3, [r2, #8]

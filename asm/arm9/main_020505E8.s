@@ -9051,7 +9051,7 @@ WifiComm_Update: @ 0x0205768C
 	bl WifiComm_DefaultOnError
 .L_0205778C:
 	mov r0, r4
-	bl func_02058908
+	bl WifiComm_SaveFriendListIfDirty
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x38]
@@ -9588,7 +9588,7 @@ WifiComm_OnUserRecv: @ 0x02057CA4
 	mov r0, r4
 	mov r1, r7
 	mov r2, #0
-	bl func_02058950
+	bl WifiComm_UpdatePendingCount
 .L_02057E0C:
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -10143,7 +10143,7 @@ WifiComm_SendQueued: @ 0x02058460
 	ldrb r1, [r4]
 	mov r0, r6
 	mov r2, #1
-	bl func_02058950
+	bl WifiComm_UpdatePendingCount
 .L_020584E4:
 	ldr r2, data_020586D0
 	add r0, r6, #0x1000
@@ -10236,7 +10236,7 @@ WifiComm_SendQueued: @ 0x02058460
 	ldrb r1, [r4]
 	mov r0, r6
 	mov r2, #1
-	bl func_02058950
+	bl WifiComm_UpdatePendingCount
 .L_0205863C:
 	ldr r2, data_020586D0
 	add r0, r6, #0x1000

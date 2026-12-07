@@ -7949,7 +7949,7 @@ ov02_data_021E0D68: @ 0x021E0D68
 	bne .L_021E13F4
 	ldr r0, ov02_data_021E1440
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	ldr r1, ov02_data_021E1444
 	add r0, sp, #0xc
 	ldr r2, [r1, #0x248]
@@ -10213,7 +10213,7 @@ Download_UpdateState: @ 0x021E2634
 	ldreq r0, [r0]
 	cmpeq r0, #1
 	bne .L_021E309C
-	bl func_0204C420
+	bl MbParent_Cancel
 .L_021E309C:
 	ldr r0, ov02_data_021E34E0
 	mov r1, #8
@@ -10332,7 +10332,7 @@ Download_UpdateState: @ 0x021E2634
 	ldrh r0, [r1]
 	ldr r0, [sp, #0xc]
 	strh r0, [r1]
-	bl func_0204E9E4
+	bl Wireless_Finalize
 	ldr r0, ov02_data_021E34E0
 	mov r1, #8
 	str r1, [r0, #0xc]
@@ -10359,36 +10359,36 @@ Download_UpdateState: @ 0x021E2634
 	movne r0, #0
 	cmp r0, #0
 	beq .L_021E32C4
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	cmp r0, #0
 	beq .L_021E34D0
 .L_021E32C4:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021E32DC
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021E32E4
 .L_021E32DC:
 	mov r0, #1
 	b .L_021E3318
 .L_021E32E4:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021E3304
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021E3314
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021E3314
 .L_021E3304:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021E3314
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021E3314:
 	mov r0, #0
 .L_021E3318:
@@ -10425,29 +10425,29 @@ Download_UpdateState: @ 0x021E2634
 	bl MsgPanel_ShowMsg
 	b .L_021E34D0
 .L_021E3394:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021E33AC
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021E33B4
 .L_021E33AC:
 	mov r0, #1
 	b .L_021E33E8
 .L_021E33B4:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021E33D4
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021E33E4
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021E33E4
 .L_021E33D4:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021E33E4
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021E33E4:
 	mov r0, #0
 .L_021E33E8:
@@ -10504,7 +10504,7 @@ Download_UpdateState: @ 0x021E2634
 	bne .L_021E34D0
 	ldr r0, ov02_data_021E3530
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	ldr r1, ov02_data_021E3534
 	add r0, sp, #0x34
 	ldr r2, [r1, #0x88]

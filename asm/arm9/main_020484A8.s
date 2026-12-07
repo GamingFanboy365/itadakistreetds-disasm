@@ -5,8 +5,8 @@
 	.section .main, "ax"
 
 
-	arm_func_start func_020484A8
-func_020484A8: @ 0x020484A8
+	arm_func_start MbChildComm_OnMbCState
+MbChildComm_OnMbCState: @ 0x020484A8
 	push {r3, lr}
 	ldr r1, data_02048544
 	cmp r0, #0x14
@@ -64,7 +64,7 @@ func_020484A8: @ 0x020484A8
 .L_02048524:
 	mov r0, #1
 	str r0, [r1, #8]
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 	pop {r3, pc}
 .L_02048534:
 	ldr r0, [r1, #0x18]
@@ -75,8 +75,8 @@ func_020484A8: @ 0x020484A8
 data_02048544: @ 0x02048544
 	.word 0x021A8240
 
-	arm_func_start func_02048548
-func_02048548: @ 0x02048548
+	arm_func_start MbChildComm_OnFakeScan
+MbChildComm_OnFakeScan: @ 0x02048548
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r1
 	cmp r0, #4
@@ -187,7 +187,7 @@ func_02048548: @ 0x02048548
 .L_020486C4:
 	pop {r3, r4, r5, r6, r7, pc}
 .L_020486C8:
-	bl func_02049D08
+	bl MbChildComm_EndScanOnce
 	pop {r3, r4, r5, r6, r7, pc}
 .L_020486D0:
 	ldr r0, data_020486E4
@@ -208,8 +208,8 @@ data_020486EC: @ 0x020486EC
 data_020486F0: @ 0x020486F0
 	.word 0x021A88C4
 
-	arm_func_start func_020486F4
-func_020486F4: @ 0x020486F4
+	arm_func_start MbChildComm_StartScan
+MbChildComm_StartScan: @ 0x020486F4
 	push {r3, lr}
 	sub sp, sp, #0x58
 	ldr r0, data_0204882C
@@ -232,7 +232,7 @@ func_020486F4: @ 0x020486F4
 	ldrb r3, [r3, #0x89]
 	strb ip, [sp, #4]
 	strb r3, [sp, #5]
-	bl func_0204D3EC
+	bl Wireless_StartScan
 	add sp, sp, #0x58
 	pop {r3, pc}
 .L_02048758:
@@ -265,18 +265,18 @@ func_020486F4: @ 0x020486F4
 	mov r1, #0
 	str r1, [r0, #0xc]
 .L_020487C8:
-	bl func_0201EA2C
+	bl MB_FakeGetWorkSize
 	mov r1, #0x20
 	bl Mem_AllocAligned
 	ldr r2, data_0204882C
 	ldr r1, data_02048844
 	str r0, [r2, #0xc]
-	bl func_0201EBA0
+	bl MB_FakeInit
 	ldr r0, data_02048848
-	bl func_0201EA04
+	bl MB_FakeSetCStateCallback
 	ldr r0, data_0204884C
 	ldr r1, data_02048850
-	bl func_0201E930
+	bl MB_FakeStartScanParent
 	ldr r1, data_0204882C
 	mov r0, #1
 	str r0, [r1, #0x30]
@@ -313,19 +313,19 @@ data_02048844: @ 0x02048844
 	.word 0x021B51A0
 	.global data_02048848
 data_02048848: @ 0x02048848
-	.word func_020484A8
+	.word MbChildComm_OnMbCState
 	.global data_0204884C
 data_0204884C: @ 0x0204884C
-	.word func_02048548
+	.word MbChildComm_OnFakeScan
 	.global data_02048850
 data_02048850: @ 0x02048850
 	.word 0x00000352
 
-	arm_func_start func_02048854
-func_02048854: @ 0x02048854
+	arm_func_start MbChildComm_Update
+MbChildComm_Update: @ 0x02048854
 	push {r4, lr}
 	mov r4, r0
-	bl func_02049414
+	bl MbChildComm_HasError
 	cmp r0, #0
 	beq .L_02048884
 	mov r0, #0
@@ -343,12 +343,12 @@ func_02048854: @ 0x02048854
 data_02048890: @ 0x02048890
 	.word 0x021A8240
 
-	arm_func_start func_02048894
-func_02048894: @ 0x02048894
+	arm_func_start MbChildComm_Shutdown
+MbChildComm_Shutdown: @ 0x02048894
 	bx lr
 
-	arm_func_start func_02048898
-func_02048898: @ 0x02048898
+	arm_func_start MbChildComm_UpdateState
+MbChildComm_UpdateState: @ 0x02048898
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x2fc
 	sub sp, sp, #0xc00
@@ -430,7 +430,7 @@ func_02048898: @ 0x02048898
 	ldr r0, [r5, #0x488]
 	cmp r0, #0
 	bne .L_02049354
-	bl func_020486F4
+	bl MbChildComm_StartScan
 	cmp r0, #0
 	beq .L_02049354
 	ldr r0, data_0204936C
@@ -453,7 +453,7 @@ func_02048898: @ 0x02048898
 	str r1, [r0, #4]
 	b .L_02049354
 .L_020489A4:
-	bl func_0204937C
+	bl MbChildComm_EndWirelessScan
 	cmp r0, #0
 	beq .L_020489FC
 	ldr r0, data_0204936C
@@ -576,7 +576,7 @@ func_02048898: @ 0x02048898
 	mov r4, #0
 	b .L_02049354
 .L_02048B5C:
-	bl func_0204939C
+	bl MbChildComm_ConnectToParent
 	cmp r0, #0
 	beq .L_02049354
 	ldr r0, data_0204936C
@@ -599,7 +599,7 @@ func_02048898: @ 0x02048898
 	str r1, [r0, #4]
 	b .L_02049354
 .L_02048BB0:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #8
 	bne .L_02049354
 	ldr r0, data_0204936C
@@ -621,7 +621,7 @@ func_02048898: @ 0x02048898
 	str r2, [ip]
 	str r1, [r0, #4]
 .L_02048C00:
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_02049354
 .L_02048C08:
 	bl func_02047178
@@ -717,7 +717,7 @@ func_02048898: @ 0x02048898
 	ldr r0, data_0204936C
 	mov r1, #1
 	str r1, [r0, #8]
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 .L_02048D5C:
 	mov r4, #0
 	b .L_02049354
@@ -738,7 +738,7 @@ func_02048898: @ 0x02048898
 	str r2, [r6]
 	str r1, [r0, #4]
 .L_02048D9C:
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 	ldr r0, data_0204936C
 	mov r4, #0
 	str r4, [r0, #0x24]
@@ -824,7 +824,7 @@ func_02048898: @ 0x02048898
 .L_02048EC0:
 	mov r0, #0
 	str r0, [r2, #0x1c]
-	bl func_020486F4
+	bl MbChildComm_StartScan
 	ldr r0, data_0204936C
 	ldr r0, [r0, #4]
 	cmp r0, #0x10
@@ -867,7 +867,7 @@ func_02048898: @ 0x02048898
 	str r2, [ip]
 	str r1, [r0, #4]
 .L_02048F64:
-	bl func_02049D08
+	bl MbChildComm_EndScanOnce
 	b .L_02048FF0
 .L_02048F6C:
 	cmp r1, #0x13
@@ -906,7 +906,7 @@ func_02048898: @ 0x02048898
 	str r1, [r0, #4]
 .L_02048FE8:
 	mov r0, r5
-	bl func_0204937C
+	bl MbChildComm_EndWirelessScan
 .L_02048FF0:
 	mov r4, #0
 	b .L_02049354
@@ -933,7 +933,7 @@ func_02048898: @ 0x02048898
 	str r2, [ip]
 	str r1, [r0, #4]
 .L_02049044:
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 	b .L_02049088
 .L_0204904C:
 	cmp r1, #0x15
@@ -1006,10 +1006,10 @@ func_02048898: @ 0x02048898
 	ldr r0, [r2, #0x28]
 	cmp r0, #0
 	bne .L_02049148
-	bl func_0204D71C
+	bl Wireless_RequestEndScan
 	b .L_0204914C
 .L_02049148:
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 .L_0204914C:
 	ldr r0, data_0204936C
 	ldr r0, [r0, #4]
@@ -1052,7 +1052,7 @@ func_02048898: @ 0x02048898
 	str r1, [r0, #4]
 	b .L_02049220
 .L_020491DC:
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 	ldr r0, data_0204936C
 	ldr r0, [r0, #4]
 	cmp r0, #0x19
@@ -1093,7 +1093,7 @@ func_02048898: @ 0x02048898
 	str r2, [ip]
 	str r1, [r0, #4]
 .L_0204926C:
-	bl func_02049D08
+	bl MbChildComm_EndScanOnce
 	b .L_020492AC
 .L_02049274:
 	cmp r1, #0x1d
@@ -1118,7 +1118,7 @@ func_02048898: @ 0x02048898
 	ldr r0, [r2, #0x28]
 	cmp r0, #0
 	beq .L_02049308
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 	ldr r0, data_0204936C
 	ldr r0, [r0, #4]
 	cmp r0, #0x1f
@@ -1163,7 +1163,7 @@ func_02048898: @ 0x02048898
 	mov r4, #0
 .L_02049354:
 	mov r0, r5
-	bl func_02049424
+	bl MbChildComm_UpdateFakeScan
 	mov r0, r4
 	add sp, sp, #0x2fc
 	add sp, sp, #0xc00
@@ -1181,35 +1181,35 @@ data_02049374: @ 0x02049374
 data_02049378: @ 0x02049378
 	.word 0x021A8280
 
-	arm_func_start func_0204937C
-func_0204937C: @ 0x0204937C
+	arm_func_start MbChildComm_EndWirelessScan
+MbChildComm_EndWirelessScan: @ 0x0204937C
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204D71C
+	bl Wireless_RequestEndScan
 	ldr r0, [r4, #0x480]
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0204939C
-func_0204939C: @ 0x0204939C
+	arm_func_start MbChildComm_ConnectToParent
+MbChildComm_ConnectToParent: @ 0x0204939C
 	push {r3, lr}
 	ldr r1, [r0, #0x480]
 	mov r0, #5
-	bl func_0204E744
+	bl Wireless_ChildConnect
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start func_020493B4
-func_020493B4: @ 0x020493B4
+	arm_func_start MbChildComm_Vt74
+MbChildComm_Vt74: @ 0x020493B4
 	push {r4, lr}
 	ldr r1, data_020493F0
 	mov r4, r0
 	mov r2, #2
 	mov r0, #0
 	str r2, [r1]
-	bl func_0204EC14
+	bl Wireless_SetDataSharingStartedCb
 	mov r0, r4
 	bl WlComm_StartBase
 	ldr r0, data_020493F4
@@ -1225,18 +1225,18 @@ data_020493F0: @ 0x020493F0
 data_020493F4: @ 0x020493F4
 	.word 0x021A8240
 
-	arm_func_start func_020493F8
-func_020493F8: @ 0x020493F8
+	arm_func_start MbChildComm_Vt70
+MbChildComm_Vt70: @ 0x020493F8
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0
-	bl func_0204EC70
+	bl Wireless_SetMpFrequency
 	mov r0, #0
 	str r0, [r4, #0x164]
 	pop {r4, pc}
 
-	arm_func_start func_02049414
-func_02049414: @ 0x02049414
+	arm_func_start MbChildComm_HasError
+MbChildComm_HasError: @ 0x02049414
 	ldr r0, data_02049420
 	ldr r0, [r0, #8]
 	bx lr
@@ -1244,8 +1244,8 @@ func_02049414: @ 0x02049414
 data_02049420: @ 0x02049420
 	.word 0x021A8240
 
-	arm_func_start func_02049424
-func_02049424: @ 0x02049424
+	arm_func_start MbChildComm_UpdateFakeScan
+MbChildComm_UpdateFakeScan: @ 0x02049424
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x388
 	sub sp, sp, #0x800
@@ -1275,10 +1275,10 @@ func_02049424: @ 0x02049424
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	beq .L_020494A0
-	bl func_02049D08
+	bl MbChildComm_EndScanOnce
 	b .L_020494B0
 .L_020494A0:
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 	b .L_020494B0
 .L_020494A8:
 	mov r0, #0
@@ -1345,7 +1345,7 @@ func_02049424: @ 0x02049424
 	mov r2, #6
 	bl MI_CpuFill8
 .L_020495A0:
-	bl func_02049D08
+	bl MbChildComm_EndScanOnce
 .L_020495A4:
 	tst r5, #2
 	beq .L_020495C4
@@ -1354,7 +1354,7 @@ func_02049424: @ 0x02049424
 	mov r0, r6
 	mov r2, #0
 	bl func_02048144
-	bl func_02049D08
+	bl MbChildComm_EndScanOnce
 .L_020495C4:
 	tst r5, #4
 	beq .L_0204961C
@@ -1377,7 +1377,7 @@ func_02049424: @ 0x02049424
 	ldrh r2, [r0, #0xe8]
 	ldr r0, [r1, #0x24]
 	strh r2, [r0]
-	bl func_02049D08
+	bl MbChildComm_EndScanOnce
 .L_0204961C:
 	tst r5, #0x10
 	beq .L_0204970C
@@ -1401,7 +1401,7 @@ func_02049424: @ 0x02049424
 	str r2, [r7]
 	str r1, [r0, #4]
 .L_0204966C:
-	bl func_02049D34
+	bl MbChildComm_EndFakeChildOnce
 	b .L_020496FC
 .L_02049674:
 	cmp r0, #0x1b
@@ -1890,14 +1890,14 @@ data_02049D00: @ 0x02049D00
 data_02049D04: @ 0x02049D04
 	.word 0x020B7C9C
 
-	arm_func_start func_02049D08
-func_02049D08: @ 0x02049D08
+	arm_func_start MbChildComm_EndScanOnce
+MbChildComm_EndScanOnce: @ 0x02049D08
 	push {r3, lr}
 	ldr r0, data_02049D30
 	ldr r0, [r0]
 	cmp r0, #0
 	popne {r3, pc}
-	bl func_0201E4FC
+	bl MB_FakeEndScan
 	ldr r0, data_02049D30
 	mov r1, #1
 	str r1, [r0]
@@ -1906,14 +1906,14 @@ func_02049D08: @ 0x02049D08
 data_02049D30: @ 0x02049D30
 	.word 0x021A8240
 
-	arm_func_start func_02049D34
-func_02049D34: @ 0x02049D34
+	arm_func_start MbChildComm_EndFakeChildOnce
+MbChildComm_EndFakeChildOnce: @ 0x02049D34
 	push {r3, lr}
 	ldr r0, data_02049D5C
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	popne {r3, pc}
-	bl func_0201EA80
+	bl MB_FakeEnd
 	ldr r0, data_02049D5C
 	mov r1, #1
 	str r1, [r0, #0x10]
@@ -1922,8 +1922,8 @@ func_02049D34: @ 0x02049D34
 data_02049D5C: @ 0x02049D5C
 	.word 0x021A8240
 
-	arm_func_start func_02049D60
-func_02049D60: @ 0x02049D60
+	arm_func_start MbParentComm_Construct
+MbParentComm_Construct: @ 0x02049D60
 	push {r4, lr}
 	mov r4, r0
 	bl WlComm_Construct
@@ -1935,16 +1935,16 @@ func_02049D60: @ 0x02049D60
 data_02049D7C: @ 0x02049D7C
 	.word 0x020BC1AC
 
-	arm_func_start func_02049D80
-func_02049D80: @ 0x02049D80
+	arm_func_start MbParentComm_Destruct
+MbParentComm_Destruct: @ 0x02049D80
 	push {r4, lr}
 	mov r4, r0
 	bl WlComm_DestructBase
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_02049D94
-func_02049D94: @ 0x02049D94
+	arm_func_start MbParentComm_Delete
+MbParentComm_Delete: @ 0x02049D94
 	push {r4, lr}
 	mov r4, r0
 	bl WlComm_DestructBase
@@ -1953,8 +1953,8 @@ func_02049D94: @ 0x02049D94
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_02049DB0
-func_02049DB0: @ 0x02049DB0
+	arm_func_start MbParentComm_Start
+MbParentComm_Start: @ 0x02049DB0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	bl WlComm_StartBase
@@ -1982,31 +1982,31 @@ data_02049E08: @ 0x02049E08
 	.word 0x021B51C0
 	.global data_02049E0C
 data_02049E0C: @ 0x02049E0C
-	.word func_0204A03C
+	.word MbParentComm_OnChildConnected
 	.global data_02049E10
 data_02049E10: @ 0x02049E10
-	.word func_0204A08C
+	.word MbParentComm_OnChildDisconnected
 
-	arm_func_start func_02049E14
-func_02049E14: @ 0x02049E14
+	arm_func_start MbParentComm_Update
+MbParentComm_Update: @ 0x02049E14
 	ldr ip, data_02049E1C
 	bx ip
 	.global data_02049E1C
 data_02049E1C: @ 0x02049E1C
 	.word WlComm_UpdateBase
 
-	arm_func_start func_02049E20
-func_02049E20: @ 0x02049E20
+	arm_func_start MbParentComm_Shutdown
+MbParentComm_Shutdown: @ 0x02049E20
 	bx lr
 
-	arm_func_start func_02049E24
-func_02049E24: @ 0x02049E24
+	arm_func_start MbParentComm_UpdateState
+MbParentComm_UpdateState: @ 0x02049E24
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #7
 	bne .L_02049E44
-	bl func_0204E2D0
+	bl Wireless_GetMeasuredChannel
 	add r1, r4, #0x100
 	strh r0, [r1, #0x80]
 .L_02049E44:
@@ -2032,7 +2032,7 @@ func_02049E24: @ 0x02049E24
 	b .L_02049F3C
 .L_02049E74:
 	mov r0, r4
-	bl func_0204A1A4
+	bl MbParentComm_StartMeasureChannel
 	cmp r0, #0
 	beq .L_02049F3C
 	ldr r0, data_02049F48
@@ -2050,7 +2050,7 @@ func_02049E24: @ 0x02049E24
 	b .L_02049F3C
 .L_02049EB4:
 	mov r0, r4
-	bl func_0204A0D4
+	bl MbParentComm_InitMbParent
 	cmp r0, #0
 	beq .L_02049F3C
 	ldr r0, data_02049F44
@@ -2059,7 +2059,7 @@ func_02049E24: @ 0x02049E24
 	b .L_02049F3C
 .L_02049ED4:
 	mov r0, r4
-	bl func_0204A13C
+	bl MbParentComm_StepMbParent
 	cmp r0, #0
 	beq .L_02049F3C
 	ldr r0, data_02049F44
@@ -2068,7 +2068,7 @@ func_02049E24: @ 0x02049E24
 	b .L_02049F3C
 .L_02049EF4:
 	mov r0, r4
-	bl func_02049F4C
+	bl MbParentComm_StartWirelessParent
 	cmp r0, #0
 	beq .L_02049F3C
 	ldr r0, data_02049F44
@@ -2097,8 +2097,8 @@ data_02049F44: @ 0x02049F44
 data_02049F48: @ 0x02049F48
 	.word 0x021A81A4
 
-	arm_func_start func_02049F4C
-func_02049F4C: @ 0x02049F4C
+	arm_func_start MbParentComm_StartWirelessParent
+MbParentComm_StartWirelessParent: @ 0x02049F4C
 	push {r3, r4, lr}
 	sub sp, sp, #0x54
 	ldr r1, data_0204A02C
@@ -2133,9 +2133,9 @@ func_02049F4C: @ 0x02049F4C
 	mov r0, #5
 	mov r3, #0
 	str ip, [sp, #8]
-	bl func_0204BA54
+	bl WirelessFs_StartParent
 	mov r0, #0
-	bl func_0204BF18
+	bl WirelessFs_SetChildBitmap
 	mov r0, #1
 	bl func_0204BF44
 	add r0, sp, #0xc
@@ -2155,7 +2155,7 @@ func_02049F4C: @ 0x02049F4C
 	ldrh r1, [r2, #0x60]
 	ldrh r2, [r2, #0x80]
 	mov r0, #4
-	bl func_0204E598
+	bl Wireless_ParentConnect
 	add sp, sp, #0x54
 	pop {r3, r4, pc}
 	.global data_0204A02C
@@ -2171,8 +2171,8 @@ data_0204A034: @ 0x0204A034
 data_0204A038: @ 0x0204A038
 	.word WlComm_AllocFreeCallback
 
-	arm_func_start func_0204A03C
-func_0204A03C: @ 0x0204A03C
+	arm_func_start MbParentComm_OnChildConnected
+MbParentComm_OnChildConnected: @ 0x0204A03C
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -2199,8 +2199,8 @@ data_0204A084: @ 0x0204A084
 data_0204A088: @ 0x0204A088
 	.word 0x021BF238
 
-	arm_func_start func_0204A08C
-func_0204A08C: @ 0x0204A08C
+	arm_func_start MbParentComm_OnChildDisconnected
+MbParentComm_OnChildDisconnected: @ 0x0204A08C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, data_0204A0CC
@@ -2224,8 +2224,8 @@ data_0204A0CC: @ 0x0204A0CC
 data_0204A0D0: @ 0x0204A0D0
 	.word 0x021BF238
 
-	arm_func_start func_0204A0D4
-func_0204A0D4: @ 0x0204A0D4
+	arm_func_start MbParentComm_InitMbParent
+MbParentComm_InitMbParent: @ 0x0204A0D4
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x100
@@ -2248,7 +2248,7 @@ func_0204A0D4: @ 0x0204A0D4
 	ldr r0, [r0, #0x14]
 	ldr r2, data_0204A138
 	mov r3, #4
-	bl func_0204BF54
+	bl MbParent_Init
 	mov r0, #1
 	pop {r4, pc}
 	.global data_0204A134
@@ -2258,12 +2258,12 @@ data_0204A134: @ 0x0204A134
 data_0204A138: @ 0x0204A138
 	.word 0x021BBC94
 
-	arm_func_start func_0204A13C
-func_0204A13C: @ 0x0204A13C
+	arm_func_start MbParentComm_StepMbParent
+MbParentComm_StepMbParent: @ 0x0204A13C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #7
 	addls pc, pc, r0, lsl #2
 .L_0204A154:
@@ -2288,13 +2288,13 @@ func_0204A13C: @ 0x0204A13C
 	add r0, r5, #0x100
 	ldrh r1, [r0, #0x80]
 	ldr r0, data_0204A1A0
-	bl func_0204C0D4
+	bl MbParent_Start
 	b .L_0204A198
 .L_0204A18C:
 	mov r4, #1
 	b .L_0204A198
 .L_0204A194:
-	bl func_0204C420
+	bl MbParent_Cancel
 .L_0204A198:
 	mov r0, r4
 	pop {r3, r4, r5, pc}
@@ -2302,8 +2302,8 @@ func_0204A13C: @ 0x0204A13C
 data_0204A1A0: @ 0x0204A1A0
 	.word 0x020B7D28
 
-	arm_func_start func_0204A1A4
-func_0204A1A4: @ 0x0204A1A4
+	arm_func_start MbParentComm_StartMeasureChannel
+MbParentComm_StartMeasureChannel: @ 0x0204A1A4
 	ldr ip, data_0204A1B8
 	add r0, r0, #0x100
 	mov r1, #0
@@ -2311,19 +2311,19 @@ func_0204A1A4: @ 0x0204A1A4
 	bx ip
 	.global data_0204A1B8
 data_0204A1B8: @ 0x0204A1B8
-	.word func_0204E088
+	.word Wireless_StartMeasureChannel
 
-	arm_func_start func_0204A1BC
-func_0204A1BC: @ 0x0204A1BC
+	arm_func_start MbParentComm_Vt74
+MbParentComm_Vt74: @ 0x0204A1BC
 	push {r3, lr}
 	ldr r1, data_0204A1F0
 	mov r2, #2
 	str r2, [r1]
 	bl WlComm_StartBase
 	mov r0, #0
-	bl func_0204EC14
+	bl Wireless_SetDataSharingStartedCb
 	mov r0, #0
-	bl func_0204ECA8
+	bl Wireless_SetAppEntryFlag
 	ldr r0, data_0204A1F4
 	mov r1, #3
 	strb r1, [r0]
@@ -2335,43 +2335,43 @@ data_0204A1F0: @ 0x0204A1F0
 data_0204A1F4: @ 0x0204A1F4
 	.word 0x021B51C0
 
-	arm_func_start func_0204A1F8
-func_0204A1F8: @ 0x0204A1F8
+	arm_func_start MbParentComm_Vt70
+MbParentComm_Vt70: @ 0x0204A1F8
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0xff
-	bl func_0204BF18
+	bl WirelessFs_SetChildBitmap
 	mov r0, #0
-	bl func_0204EC70
+	bl Wireless_SetMpFrequency
 	mov r0, #0
 	str r0, [r4, #0x164]
 	pop {r4, pc}
 
-	arm_func_start func_0204A21C
-func_0204A21C: @ 0x0204A21C
+	arm_func_start MbParentComm_SetAcceptKnownChildren
+MbParentComm_SetAcceptKnownChildren: @ 0x0204A21C
 	push {r3, lr}
 	cmp r0, #0
 	beq .L_0204A234
 	ldr r0, data_0204A240
-	bl func_0204E8D4
+	bl Wireless_SetAcceptChildCb
 	pop {r3, pc}
 .L_0204A234:
 	mov r0, #0
-	bl func_0204E8D4
+	bl Wireless_SetAcceptChildCb
 	pop {r3, pc}
 	.global data_0204A240
 data_0204A240: @ 0x0204A240
-	.word func_0204A244
+	.word MbParentComm_AcceptKnownChild
 
-	arm_func_start func_0204A244
-func_0204A244: @ 0x0204A244
+	arm_func_start MbParentComm_AcceptKnownChild
+MbParentComm_AcceptKnownChild: @ 0x0204A244
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #1
 .L_0204A250:
 	lsl r0, r4, #0x10
 	lsr r0, r0, #0x10
-	bl func_0204CB1C
+	bl MbParent_GetChildMacEntry
 	cmp r0, #0
 	beq .L_0204A2B4
 	ldrb r2, [r0]
@@ -2401,8 +2401,8 @@ func_0204A244: @ 0x0204A244
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0204A2C8
-func_0204A2C8: @ 0x0204A2C8
+	arm_func_start WirelessFs_WakeReadThread
+WirelessFs_WakeReadThread: @ 0x0204A2C8
 	ldr ip, data_0204A2D4
 	ldr r0, data_0204A2D8
 	bx ip
@@ -2413,8 +2413,8 @@ data_0204A2D4: @ 0x0204A2D4
 data_0204A2D8: @ 0x0204A2D8
 	.word 0x021B5628
 
-	arm_func_start func_0204A2DC
-func_0204A2DC: @ 0x0204A2DC
+	arm_func_start WirelessFs_ReadThreadProc
+WirelessFs_ReadThreadProc: @ 0x0204A2DC
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r0, data_0204A404
 	ldr r0, [r0]
@@ -2490,7 +2490,7 @@ func_0204A2DC: @ 0x0204A2DC
 	mov r6, r0
 	mov r0, r4
 	mov r1, r5
-	bl func_0204AF48
+	bl WirelessFs_FreeRequest
 	mov r0, r6
 	bl OS_RestoreInterrupts
 	b .L_0204A2EC
@@ -2499,8 +2499,8 @@ func_0204A2DC: @ 0x0204A2DC
 data_0204A404: @ 0x0204A404
 	.word 0x021B56F4
 
-	arm_func_start func_0204A408
-func_0204A408: @ 0x0204A408
+	arm_func_start WirelessFs_StartReadThread
+WirelessFs_StartReadThread: @ 0x0204A408
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r4, data_0204A454
@@ -2525,10 +2525,10 @@ data_0204A454: @ 0x0204A454
 	.word 0x021B5228
 	.global data_0204A458
 data_0204A458: @ 0x0204A458
-	.word func_0204A2DC
+	.word WirelessFs_ReadThreadProc
 
-	arm_func_start func_0204A45C
-func_0204A45C: @ 0x0204A45C
+	arm_func_start WirelessFs_StopReadThread
+WirelessFs_StopReadThread: @ 0x0204A45C
 	push {r4, lr}
 	ldr r4, data_0204A48C
 	b .L_0204A478
@@ -2547,8 +2547,8 @@ func_0204A45C: @ 0x0204A45C
 data_0204A48C: @ 0x0204A48C
 	.word 0x021B5228
 
-	arm_func_start func_0204A490
-func_0204A490: @ 0x0204A490
+	arm_func_start WirelessFs_ArchiveReadTable
+WirelessFs_ArchiveReadTable: @ 0x0204A490
 	push {r3, lr}
 	mov r0, r2
 	mov r2, r3
@@ -2556,13 +2556,13 @@ func_0204A490: @ 0x0204A490
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_0204A4A8
-func_0204A4A8: @ 0x0204A4A8
+	arm_func_start WirelessFs_ArchiveWriteTable
+WirelessFs_ArchiveWriteTable: @ 0x0204A4A8
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_0204A4B0
-func_0204A4B0: @ 0x0204A4B0
+	arm_func_start WirelessFs_RomArchiveProc
+WirelessFs_RomArchiveProc: @ 0x0204A4B0
 	push {r3, lr}
 	cmp r1, #0
 	beq .L_0204A4C8
@@ -2580,7 +2580,7 @@ func_0204A4B0: @ 0x0204A4B0
 	cmp r1, #0
 	moveq r0, #0
 	popeq {r3, pc}
-	bl func_0204AF84
+	bl WirelessFs_RequestFileRead
 	mov r0, #6
 	pop {r3, pc}
 .L_0204A4FC:
@@ -2593,8 +2593,8 @@ func_0204A4B0: @ 0x0204A4B0
 data_0204A50C: @ 0x0204A50C
 	.word 0x021B56F4
 
-	arm_func_start func_0204A510
-func_0204A510: @ 0x0204A510
+	arm_func_start WirelessFs_LoadRomTable
+WirelessFs_LoadRomTable: @ 0x0204A510
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xf4
 	movs r5, r0
@@ -2834,8 +2834,8 @@ func_0204A510: @ 0x0204A510
 data_0204A888: @ 0x0204A888
 	.word 0x021B56F4
 
-	arm_func_start func_0204A88C
-func_0204A88C: @ 0x0204A88C
+	arm_func_start WirelessFs_ReplaceRomArchive
+WirelessFs_ReplaceRomArchive: @ 0x0204A88C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x30
 	mov r6, r0
@@ -2893,13 +2893,13 @@ data_0204A958: @ 0x0204A958
 	.word 0x020BC22C
 	.global data_0204A95C
 data_0204A95C: @ 0x0204A95C
-	.word func_0204A4B0
+	.word WirelessFs_RomArchiveProc
 	.global data_0204A960
 data_0204A960: @ 0x0204A960
-	.word func_0204A490
+	.word WirelessFs_ArchiveReadTable
 	.global data_0204A964
 data_0204A964: @ 0x0204A964
-	.word func_0204A4A8
+	.word WirelessFs_ArchiveWriteTable
 
 	arm_func_start func_0204A968
 func_0204A968: @ 0x0204A968
@@ -3208,8 +3208,8 @@ func_0204AD50: @ 0x0204AD50
 	bne .L_0204AD60
 	bx lr
 
-	arm_func_start func_0204AD90
-func_0204AD90: @ 0x0204AD90
+	arm_func_start WirelessFs_QueueFileRead
+WirelessFs_QueueFileRead: @ 0x0204AD90
 	push {r4, r5, r6, lr}
 	add r3, r0, #0x8000
 	ldr r4, [r3, #0x408]
@@ -3231,13 +3231,13 @@ func_0204AD90: @ 0x0204AD90
 .L_0204ADD4:
 	cmp r4, #0
 	bne .L_0204ADF8
-	bl func_0204AEAC
+	bl WirelessFs_AllocRequest
 	mov r4, r0
 	mov r0, #0
 	str r0, [r4, #0x84]
 	str r6, [r4, #0x90]
 	str r5, [r4, #0x94]
-	bl func_0204A2C8
+	bl WirelessFs_WakeReadThread
 .L_0204ADF8:
 	mov r0, r4
 	pop {r4, r5, r6, pc}
@@ -3259,8 +3259,8 @@ func_0204AE00: @ 0x0204AE00
 	bne .L_0204AE10
 	bx lr
 
-	arm_func_start func_0204AE34
-func_0204AE34: @ 0x0204AE34
+	arm_func_start WirelessFs_MoveListNode
+WirelessFs_MoveListNode: @ 0x0204AE34
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -3296,8 +3296,8 @@ func_0204AE34: @ 0x0204AE34
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0204AEAC
-func_0204AEAC: @ 0x0204AEAC
+	arm_func_start WirelessFs_AllocRequest
+WirelessFs_AllocRequest: @ 0x0204AEAC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x8000
@@ -3306,7 +3306,7 @@ func_0204AEAC: @ 0x0204AEAC
 	mov r2, r4
 	add r0, r5, #0x8400
 	add r1, r1, #0x8400
-	bl func_0204AE34
+	bl WirelessFs_MoveListNode
 	mov r0, #1
 	str r0, [r4, #0x80]
 	add r1, r5, #0x8000
@@ -3325,7 +3325,7 @@ func_0204AEF0: @ 0x0204AEF0
 	add r0, r1, #0x8400
 	mov r2, r4
 	add r1, r3, #0x8400
-	bl func_0204AE34
+	bl WirelessFs_MoveListNode
 	mov r0, #2
 	str r0, [r4, #0x80]
 	pop {r4, pc}
@@ -3339,13 +3339,13 @@ func_0204AF1C: @ 0x0204AF1C
 	add r0, r1, #0x8400
 	mov r2, r4
 	add r1, r3, #0x8400
-	bl func_0204AE34
+	bl WirelessFs_MoveListNode
 	mov r0, #3
 	str r0, [r4, #0x80]
 	pop {r4, pc}
 
-	arm_func_start func_0204AF48
-func_0204AF48: @ 0x0204AF48
+	arm_func_start WirelessFs_FreeRequest
+WirelessFs_FreeRequest: @ 0x0204AF48
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -3353,7 +3353,7 @@ func_0204AF48: @ 0x0204AF48
 	mov r2, r4
 	add r0, r0, #0x8400
 	add r1, r5, #0x8400
-	bl func_0204AE34
+	bl WirelessFs_MoveListNode
 	mov r0, #0
 	str r0, [r4, #0x80]
 	add r0, r5, #0x8000
@@ -3362,15 +3362,15 @@ func_0204AF48: @ 0x0204AF48
 	str r1, [r0, #0x424]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0204AF84
-func_0204AF84: @ 0x0204AF84
+	arm_func_start WirelessFs_RequestFileRead
+WirelessFs_RequestFileRead: @ 0x0204AF84
 	push {r3, r4, r5, lr}
 	ldr r1, data_0204AFD8
 	mov r5, r0
 	ldr r4, [r1, #4]
 	ldr r1, [r5, #0x38]
 	add r0, r4, #0x440
-	bl func_0204B5A4
+	bl WirelessFs_ReallocRecvBitmap
 	ldr r1, data_0204AFD8
 	mov r0, #0
 	ldr r2, [r1, #4]
@@ -3389,8 +3389,8 @@ func_0204AF84: @ 0x0204AF84
 data_0204AFD8: @ 0x0204AFD8
 	.word 0x021B56F0
 
-	arm_func_start func_0204AFDC
-func_0204AFDC: @ 0x0204AFDC
+	arm_func_start WirelessFs_SendMpData
+WirelessFs_SendMpData: @ 0x0204AFDC
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r0, data_0204B090
@@ -3446,10 +3446,10 @@ data_0204B094: @ 0x0204B094
 	.word 0x0000FFFF
 	.global data_0204B098
 data_0204B098: @ 0x0204B098
-	.word func_0204B09C
+	.word WirelessFs_OnSendMpData
 
-	arm_func_start func_0204B09C
-func_0204B09C: @ 0x0204B09C
+	arm_func_start WirelessFs_OnSendMpData
+WirelessFs_OnSendMpData: @ 0x0204B09C
 	push {r3, lr}
 	ldr r0, data_0204B0C8
 	ldr r1, [r0, #4]
@@ -3459,14 +3459,14 @@ func_0204B09C: @ 0x0204B09C
 	mov r0, #1
 	str r0, [r1, #4]
 	bl func_0204AA18
-	bl func_0204AFDC
+	bl WirelessFs_SendMpData
 	pop {r3, pc}
 	.global data_0204B0C8
 data_0204B0C8: @ 0x0204B0C8
 	.word 0x021B56F0
 
-	arm_func_start func_0204B0CC
-func_0204B0CC: @ 0x0204B0CC
+	arm_func_start WirelessFs_PortCallback
+WirelessFs_PortCallback: @ 0x0204B0CC
 	push {r3, lr}
 	ldr r1, data_0204B1C0
 	ldr r3, [r1, #4]
@@ -3500,7 +3500,7 @@ func_0204B0CC: @ 0x0204B0CC
 	ldr r0, [r3, #8]
 	cmp r0, #0
 	popne {r3, pc}
-	bl func_0204AFDC
+	bl WirelessFs_SendMpData
 	pop {r3, pc}
 .L_0204B150:
 	ldr r1, [r3]
@@ -3659,7 +3659,7 @@ func_0204B1C4: @ 0x0204B1C4
 	mov r0, r6
 	mov r1, r4
 	mov r2, r8
-	bl func_0204AD90
+	bl WirelessFs_QueueFileRead
 	mov r2, #1
 	ldr r1, [r0, #0x88]
 	lsl r3, r2, r5
@@ -3699,7 +3699,7 @@ func_0204B1C4: @ 0x0204B1C4
 	mov r0, r6
 	mov r1, r5
 	bl func_0204AF1C
-	bl func_0204A2C8
+	bl WirelessFs_WakeReadThread
 .L_0204B430:
 	mov r0, r7
 	bl OS_RestoreInterrupts
@@ -3806,8 +3806,8 @@ func_0204B1C4: @ 0x0204B1C4
 data_0204B5A0: @ 0x0204B5A0
 	.word 0x021B56F0
 
-	arm_func_start func_0204B5A4
-func_0204B5A4: @ 0x0204B5A4
+	arm_func_start WirelessFs_ReallocRecvBitmap
+WirelessFs_ReallocRecvBitmap: @ 0x0204B5A4
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -3922,11 +3922,11 @@ func_0204B670: @ 0x0204B670
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
 	mvn r1, #0
-	bl func_0204B5A4
+	bl WirelessFs_ReallocRecvBitmap
 	ldr r0, data_0204B9A8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x1c]
-	bl func_0204AF84
+	bl WirelessFs_RequestFileRead
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_0204B764:
@@ -3953,7 +3953,7 @@ func_0204B670: @ 0x0204B670
 	str r6, [r2, #0x20]
 	ldr r1, [r1, #4]
 	ldr r1, [r1, #0x24]
-	bl func_0204B5A4
+	bl WirelessFs_ReallocRecvBitmap
 	ldr r1, data_0204B9A8
 	add r6, r5, r4, lsl #2
 	ldr r0, [r1, #4]
@@ -3985,7 +3985,7 @@ func_0204B670: @ 0x0204B670
 	ldr r0, data_0204B9A8
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x20]
-	bl func_0204A88C
+	bl WirelessFs_ReplaceRomArchive
 	ldr r1, data_0204B9A8
 	str r0, [r5, #0xb04]
 	ldr r0, [r1, #4]
@@ -4088,8 +4088,8 @@ data_0204B9A8: @ 0x0204B9A8
 data_0204B9AC: @ 0x0204B9AC
 	.word func_0204B670
 
-	arm_func_start func_0204B9B0
-func_0204B9B0: @ 0x0204B9B0
+	arm_func_start WirelessFs_InitWork
+WirelessFs_InitWork: @ 0x0204B9B0
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r1
 	mov r6, r2
@@ -4137,10 +4137,10 @@ data_0204BA4C: @ 0x0204BA4C
 	.word 0x021B56F0
 	.global data_0204BA50
 data_0204BA50: @ 0x0204BA50
-	.word func_0204B0CC
+	.word WirelessFs_PortCallback
 
-	arm_func_start func_0204BA54
-func_0204BA54: @ 0x0204BA54
+	arm_func_start WirelessFs_StartParent
+WirelessFs_StartParent: @ 0x0204BA54
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	mov r8, r0
@@ -4159,7 +4159,7 @@ func_0204BA54: @ 0x0204BA54
 	mov r2, r6
 	mov r3, r5
 	str sl, [sb, #8]
-	bl func_0204B9B0
+	bl WirelessFs_InitWork
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, sb
@@ -4230,7 +4230,7 @@ func_0204BA54: @ 0x0204BA54
 	bl func_020174AC
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
-	bl func_0204A510
+	bl WirelessFs_LoadRomTable
 	add r2, sb, #0x8000
 	ldr r5, [r2, #0x400]
 	mov r3, #1
@@ -4257,7 +4257,7 @@ func_0204BA54: @ 0x0204BA54
 	bl func_0201787C
 	mov r0, #1
 	str r0, [r8, #0xc]
-	bl func_0204A408
+	bl WirelessFs_StartReadThread
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_0204BC28:
@@ -4280,8 +4280,8 @@ data_0204BC40: @ 0x0204BC40
 data_0204BC44: @ 0x0204BC44
 	.word 0x020B7D64
 
-	arm_func_start func_0204BC48
-func_0204BC48: @ 0x0204BC48
+	arm_func_start WirelessFs_StartChild
+WirelessFs_StartChild: @ 0x0204BC48
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -4299,7 +4299,7 @@ func_0204BC48: @ 0x0204BC48
 	mov r2, r6
 	mov r3, r5
 	str lr, [ip, #8]
-	bl func_0204B9B0
+	bl WirelessFs_InitWork
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldr r0, data_0204BD20
@@ -4375,7 +4375,7 @@ func_0204BD28: @ 0x0204BD28
 	mov r0, #0
 	blx r1
 .L_0204BD90:
-	bl func_0204AFDC
+	bl WirelessFs_SendMpData
 	pop {r4, pc}
 	.global data_0204BD98
 data_0204BD98: @ 0x0204BD98
@@ -4384,8 +4384,8 @@ data_0204BD98: @ 0x0204BD98
 data_0204BD9C: @ 0x0204BD9C
 	.word func_0204B670
 
-	arm_func_start func_0204BDA0
-func_0204BDA0: @ 0x0204BDA0
+	arm_func_start WirelessFs_End
+WirelessFs_End: @ 0x0204BDA0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_0204BEF8
 	ldr r4, [r0, #4]
@@ -4446,7 +4446,7 @@ func_0204BDA0: @ 0x0204BDA0
 	bl OS_RestoreInterrupts
 	b .L_0204BE84
 .L_0204BE80:
-	bl func_0204A45C
+	bl WirelessFs_StopReadThread
 .L_0204BE84:
 	bl func_0201763C
 	ldr r0, data_0204BEF8
@@ -4483,8 +4483,8 @@ func_0204BDA0: @ 0x0204BDA0
 data_0204BEF8: @ 0x0204BEF8
 	.word 0x021B56F0
 
-	arm_func_start func_0204BEFC
-func_0204BEFC: @ 0x0204BEFC
+	arm_func_start WirelessFs_GetState
+WirelessFs_GetState: @ 0x0204BEFC
 	ldr r0, data_0204BF14
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -4495,8 +4495,8 @@ func_0204BEFC: @ 0x0204BEFC
 data_0204BF14: @ 0x0204BF14
 	.word 0x021B56F0
 
-	arm_func_start func_0204BF18
-func_0204BF18: @ 0x0204BF18
+	arm_func_start WirelessFs_SetChildBitmap
+WirelessFs_SetChildBitmap: @ 0x0204BF18
 	push {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -4520,8 +4520,8 @@ func_0204BF44: @ 0x0204BF44
 data_0204BF50: @ 0x0204BF50
 	.word 0x021B56F0
 
-	arm_func_start func_0204BF54
-func_0204BF54: @ 0x0204BF54
+	arm_func_start MbParent_Init
+MbParent_Init: @ 0x0204BF54
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x7c
 	mov r7, r0
@@ -4614,7 +4614,7 @@ func_0204BF54: @ 0x0204BF54
 	ldr r0, data_0204C0D0
 	bl MB_CommSetParentStateCallback
 	mov r0, #1
-	bl func_0204C78C
+	bl MbParent_SetState
 	add sp, sp, #0x7c
 	pop {r4, r5, r6, r7, r8, sb, pc}
 	.global data_0204C0C8
@@ -4625,32 +4625,32 @@ data_0204C0CC: @ 0x0204C0CC
 	.word 0x021B5724
 	.global data_0204C0D0
 data_0204C0D0: @ 0x0204C0D0
-	.word func_0204C434
+	.word MbParent_OnCommState
 
-	arm_func_start func_0204C0D4
-func_0204C0D4: @ 0x0204C0D4
+	arm_func_start MbParent_Start
+MbParent_Start: @ 0x0204C0D4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
 	mov r0, #2
-	bl func_0204C78C
+	bl MbParent_SetState
 	mov r0, r4
 	bl MB_StartParentFromIdle
 	cmp r0, #0
 	beq .L_0204C104
 	mov r0, #7
-	bl func_0204C78C
+	bl MbParent_SetState
 	pop {r3, r4, r5, pc}
 .L_0204C104:
 	mov r0, r5
-	bl func_0204C11C
+	bl MbParent_RegisterFile
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	bl OS_Terminate
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0204C11C
-func_0204C11C: @ 0x0204C11C
+	arm_func_start MbParent_RegisterFile
+MbParent_RegisterFile: @ 0x0204C11C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x48
 	mov r5, r0
@@ -4715,8 +4715,8 @@ func_0204C11C: @ 0x0204C11C
 data_0204C1FC: @ 0x0204C1FC
 	.word 0x021B56FC
 
-	arm_func_start func_0204C200
-func_0204C200: @ 0x0204C200
+	arm_func_start MbParent_AcceptChild
+MbParent_AcceptChild: @ 0x0204C200
 	push {r4, lr}
 	mov r1, #1
 	mov r4, r0
@@ -4724,11 +4724,11 @@ func_0204C200: @ 0x0204C200
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, r4
-	bl func_0204C928
+	bl MbParent_DisconnectChild
 	pop {r4, pc}
 
-	arm_func_start func_0204C224
-func_0204C224: @ 0x0204C224
+	arm_func_start MbParent_KickChild
+MbParent_KickChild: @ 0x0204C224
 	push {r4, lr}
 	mov r1, #0
 	mov r4, r0
@@ -4736,7 +4736,7 @@ func_0204C224: @ 0x0204C224
 	cmp r0, #0
 	bne .L_0204C248
 	mov r0, r4
-	bl func_0204C928
+	bl MbParent_DisconnectChild
 	pop {r4, pc}
 .L_0204C248:
 	bl OS_DisableInterrupts
@@ -4755,8 +4755,8 @@ func_0204C224: @ 0x0204C224
 data_0204C278: @ 0x0204C278
 	.word 0x021B56FC
 
-	arm_func_start func_0204C27C
-func_0204C27C: @ 0x0204C27C
+	arm_func_start MbParent_StartDownload
+MbParent_StartDownload: @ 0x0204C27C
 	push {r4, lr}
 	mov r1, #2
 	mov r4, r0
@@ -4764,7 +4764,7 @@ func_0204C27C: @ 0x0204C27C
 	cmp r0, #0
 	bne .L_0204C2A0
 	mov r0, r4
-	bl func_0204C928
+	bl MbParent_DisconnectChild
 	pop {r4, pc}
 .L_0204C2A0:
 	bl OS_DisableInterrupts
@@ -4783,11 +4783,11 @@ func_0204C27C: @ 0x0204C27C
 data_0204C2D0: @ 0x0204C2D0
 	.word 0x021B56FC
 
-	arm_func_start func_0204C2D4
-func_0204C2D4: @ 0x0204C2D4
+	arm_func_start MbParent_StartDownloadAll
+MbParent_StartDownloadAll: @ 0x0204C2D4
 	push {r4, r5, r6, lr}
 	mov r0, #3
-	bl func_0204C78C
+	bl MbParent_SetState
 	mov r6, #1
 	ldr r4, data_0204C338
 	mov r5, r6
@@ -4802,10 +4802,10 @@ func_0204C2D4: @ 0x0204C2D4
 	tst r0, r5, lsl r6
 	mov r0, r6
 	bne .L_0204C31C
-	bl func_0204C928
+	bl MbParent_DisconnectChild
 	b .L_0204C320
 .L_0204C31C:
-	bl func_0204C27C
+	bl MbParent_StartDownload
 .L_0204C320:
 	add r0, r6, #1
 	lsl r0, r0, #0x10
@@ -4817,8 +4817,8 @@ func_0204C2D4: @ 0x0204C2D4
 data_0204C338: @ 0x0204C338
 	.word 0x021B56FC
 
-	arm_func_start func_0204C33C
-func_0204C33C: @ 0x0204C33C
+	arm_func_start MbParent_IsAllBootable
+MbParent_IsAllBootable: @ 0x0204C33C
 	push {r4, r5, r6, lr}
 	ldr r4, data_0204C398
 	ldrh r0, [r4, #0x1a]
@@ -4848,8 +4848,8 @@ func_0204C33C: @ 0x0204C33C
 data_0204C398: @ 0x0204C398
 	.word 0x021B56FC
 
-	arm_func_start func_0204C39C
-func_0204C39C: @ 0x0204C39C
+	arm_func_start MbParent_StartRebootAll
+MbParent_StartRebootAll: @ 0x0204C39C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, #1
 	ldr r8, data_0204C41C
@@ -4869,7 +4869,7 @@ func_0204C39C: @ 0x0204C39C
 	lsrne r7, r0, #0x10
 	bne .L_0204C3E8
 	mov r0, r6
-	bl func_0204C928
+	bl MbParent_DisconnectChild
 .L_0204C3E8:
 	add r0, r6, #1
 	lsl r0, r0, #0x10
@@ -4879,26 +4879,26 @@ func_0204C39C: @ 0x0204C39C
 	cmp r7, #0
 	bne .L_0204C410
 	mov r0, #7
-	bl func_0204C78C
+	bl MbParent_SetState
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0204C410:
 	mov r0, #4
-	bl func_0204C78C
+	bl MbParent_SetState
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_0204C41C
 data_0204C41C: @ 0x0204C41C
 	.word 0x021B56FC
 
-	arm_func_start func_0204C420
-func_0204C420: @ 0x0204C420
+	arm_func_start MbParent_Cancel
+MbParent_Cancel: @ 0x0204C420
 	push {r3, lr}
 	mov r0, #6
-	bl func_0204C78C
+	bl MbParent_SetState
 	bl MB_End
 	pop {r3, pc}
 
-	arm_func_start func_0204C434
-func_0204C434: @ 0x0204C434
+	arm_func_start MbParent_OnCommState
+MbParent_OnCommState: @ 0x0204C434
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r2
@@ -4937,7 +4937,7 @@ func_0204C434: @ 0x0204C434
 .L_0204C484:
 	b .L_0204C5F8
 .L_0204C488:
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #2
 	popne {r3, r4, r5, pc}
 	ldr r0, [r4, #0x24]
@@ -4945,11 +4945,11 @@ func_0204C434: @ 0x0204C434
 	beq .L_0204C4AC
 	ldr r0, data_0204C760
 	mov r1, r5
-	bl func_0204C888
+	bl MbParent_SetBitmapBit
 .L_0204C4AC:
 	ldr r0, data_0204C764
 	mov r1, r5
-	bl func_0204C888
+	bl MbParent_SetBitmapBit
 	sub r1, r5, #1
 	mov r0, #0x1e
 	mul r0, r1, r0
@@ -4981,17 +4981,17 @@ func_0204C434: @ 0x0204C434
 	blx r1
 	pop {r3, r4, r5, pc}
 .L_0204C530:
-	bl func_0204C7C0
+	bl MbParent_GetChildState
 	cmp r0, #6
 	beq .L_0204C544
 	mov r0, r5
-	bl func_0204C8B0
+	bl MbParent_ClearChildBits
 .L_0204C544:
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #3
 	bne .L_0204C564
 	mov r0, #0
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	cmp r0, #0
 	bne .L_0204C564
 	bl MB_End
@@ -5004,11 +5004,11 @@ func_0204C434: @ 0x0204C434
 	blx r1
 	pop {r3, r4, r5, pc}
 .L_0204C580:
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #2
 	beq .L_0204C598
 	mov r0, r5
-	bl func_0204C224
+	bl MbParent_KickChild
 	pop {r3, r4, r5, pc}
 .L_0204C598:
 	ldr r1, data_0204C77C
@@ -5017,7 +5017,7 @@ func_0204C434: @ 0x0204C434
 	mov r0, r5
 	orr r2, r3, r2, lsl r5
 	strh r2, [r1, #0x1c]
-	bl func_0204C200
+	bl MbParent_AcceptChild
 	mov r0, r5
 	bl MB_CommGetChildUser
 	cmp r0, #0
@@ -5046,14 +5046,14 @@ func_0204C434: @ 0x0204C434
 	ldrh r1, [r0, #0x1e]
 	orr r1, r1, r3, lsl r5
 	strh r1, [r0, #0x1e]
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #3
 	popne {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_0204C27C
+	bl MbParent_StartDownload
 	pop {r3, r4, r5, pc}
 .L_0204C634:
-	bl func_0204C8B0
+	bl MbParent_ClearChildBits
 	pop {r3, r4, r5, pc}
 .L_0204C63C:
 	ldr r0, data_0204C77C
@@ -5083,15 +5083,15 @@ func_0204C434: @ 0x0204C434
 	bl MB_End
 	pop {r3, r4, r5, pc}
 .L_0204C6A0:
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #4
 	bne .L_0204C6B8
 	mov r0, #5
-	bl func_0204C78C
+	bl MbParent_SetState
 	b .L_0204C6C0
 .L_0204C6B8:
 	mov r0, #0
-	bl func_0204C78C
+	bl MbParent_SetState
 .L_0204C6C0:
 	ldr r0, data_0204C77C
 	ldr r0, [r0, #8]
@@ -5128,7 +5128,7 @@ func_0204C434: @ 0x0204C434
 	popne {r3, r4, r5, pc}
 .L_0204C738:
 	mov r0, #7
-	bl func_0204C78C
+	bl MbParent_SetState
 	ldr r0, data_0204C77C
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -5172,8 +5172,8 @@ data_0204C784: @ 0x0204C784
 data_0204C788: @ 0x0204C788
 	.word 0x021B5724
 
-	arm_func_start func_0204C78C
-func_0204C78C: @ 0x0204C78C
+	arm_func_start MbParent_SetState
+MbParent_SetState: @ 0x0204C78C
 	ldr r1, data_0204C798
 	strh r0, [r1, #0x18]
 	bx lr
@@ -5181,8 +5181,8 @@ func_0204C78C: @ 0x0204C78C
 data_0204C798: @ 0x0204C798
 	.word 0x021B56FC
 
-	arm_func_start func_0204C79C
-func_0204C79C: @ 0x0204C79C
+	arm_func_start MbParent_GetState
+MbParent_GetState: @ 0x0204C79C
 	ldr r0, data_0204C7A8
 	ldrh r0, [r0, #0x18]
 	bx lr
@@ -5190,8 +5190,8 @@ func_0204C79C: @ 0x0204C79C
 data_0204C7A8: @ 0x0204C7A8
 	.word 0x021B56FC
 
-	arm_func_start func_0204C7AC
-func_0204C7AC: @ 0x0204C7AC
+	arm_func_start MbParent_GetChildBitmap
+MbParent_GetChildBitmap: @ 0x0204C7AC
 	ldr r1, data_0204C7BC
 	ldr r0, [r1, r0, lsl #2]
 	ldrh r0, [r0]
@@ -5200,8 +5200,8 @@ func_0204C7AC: @ 0x0204C7AC
 data_0204C7BC: @ 0x0204C7BC
 	.word 0x020BC424
 
-	arm_func_start func_0204C7C0
-func_0204C7C0: @ 0x0204C7C0
+	arm_func_start MbParent_GetChildState
+MbParent_GetChildState: @ 0x0204C7C0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -5258,8 +5258,8 @@ data_0204C880: @ 0x0204C880
 data_0204C884: @ 0x0204C884
 	.word 0x021B5714
 
-	arm_func_start func_0204C888
-func_0204C888: @ 0x0204C888
+	arm_func_start MbParent_SetBitmapBit
+MbParent_SetBitmapBit: @ 0x0204C888
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -5271,8 +5271,8 @@ func_0204C888: @ 0x0204C888
 	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0204C8B0
-func_0204C8B0: @ 0x0204C8B0
+	arm_func_start MbParent_ClearChildBits
+MbParent_ClearChildBits: @ 0x0204C8B0
 	push {r4, lr}
 	mov r1, #1
 	mvn r0, r1, lsl r0
@@ -5306,8 +5306,8 @@ func_0204C8B0: @ 0x0204C8B0
 data_0204C924: @ 0x0204C924
 	.word 0x021B56FC
 
-	arm_func_start func_0204C928
-func_0204C928: @ 0x0204C928
+	arm_func_start MbParent_DisconnectChild
+MbParent_DisconnectChild: @ 0x0204C928
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	mov r0, #1
@@ -5344,8 +5344,8 @@ func_0204C928: @ 0x0204C928
 data_0204C9A8: @ 0x0204C9A8
 	.word 0x021B56FC
 
-	arm_func_start func_0204C9AC
-func_0204C9AC: @ 0x0204C9AC
+	arm_func_start MbParent_GetChildInfo
+MbParent_GetChildInfo: @ 0x0204C9AC
 	ldr r1, data_0204C9D8
 	mov r2, #1
 	ldrh r1, [r1, #0x1a]
@@ -5364,8 +5364,8 @@ data_0204C9D8: @ 0x0204C9D8
 data_0204C9DC: @ 0x0204C9DC
 	.word 0x021B5724
 
-	arm_func_start func_0204C9E0
-func_0204C9E0: @ 0x0204C9E0
+	arm_func_start MbParent_FindChildByMac
+MbParent_FindChildByMac: @ 0x0204C9E0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r1, data_0204CAD8
 	mov r7, #1
@@ -5444,8 +5444,8 @@ data_0204CADC: @ 0x0204CADC
 data_0204CAE0: @ 0x0204CAE0
 	.word 0x021B5740
 
-	arm_func_start func_0204CAE4
-func_0204CAE4: @ 0x0204CAE4
+	arm_func_start MbParent_GetChildMac
+MbParent_GetChildMac: @ 0x0204CAE4
 	ldr r1, data_0204CB14
 	mov r2, #1
 	ldrh r1, [r1, #0x1a]
@@ -5465,8 +5465,8 @@ data_0204CB14: @ 0x0204CB14
 data_0204CB18: @ 0x0204CB18
 	.word 0x021B5724
 
-	arm_func_start func_0204CB1C
-func_0204CB1C: @ 0x0204CB1C
+	arm_func_start MbParent_GetChildMacEntry
+MbParent_GetChildMacEntry: @ 0x0204CB1C
 	ldr r2, data_0204CB34
 	sub r1, r0, #1
 	mov r0, #0x1e
@@ -5477,8 +5477,8 @@ func_0204CB1C: @ 0x0204CB1C
 data_0204CB34: @ 0x0204CB34
 	.word 0x021B5724
 
-	arm_func_start func_0204CB38
-func_0204CB38: @ 0x0204CB38
+	arm_func_start MbParent_SetConnectCallback
+MbParent_SetConnectCallback: @ 0x0204CB38
 	ldr r1, data_0204CB44
 	str r0, [r1, #0x14]
 	bx lr
@@ -5486,8 +5486,8 @@ func_0204CB38: @ 0x0204CB38
 data_0204CB44: @ 0x0204CB44
 	.word 0x021B56FC
 
-	arm_func_start func_0204CB48
-func_0204CB48: @ 0x0204CB48
+	arm_func_start MbParent_SetDisconnectCallback
+MbParent_SetDisconnectCallback: @ 0x0204CB48
 	ldr r1, data_0204CB54
 	str r0, [r1, #0x10]
 	bx lr
@@ -5495,8 +5495,8 @@ func_0204CB48: @ 0x0204CB48
 data_0204CB54: @ 0x0204CB54
 	.word 0x021B56FC
 
-	arm_func_start func_0204CB58
-func_0204CB58: @ 0x0204CB58
+	arm_func_start MbParent_SetErrorCallback
+MbParent_SetErrorCallback: @ 0x0204CB58
 	ldr r1, data_0204CB64
 	str r0, [r1, #4]
 	bx lr
@@ -5504,8 +5504,8 @@ func_0204CB58: @ 0x0204CB58
 data_0204CB64: @ 0x0204CB64
 	.word 0x021B56FC
 
-	arm_func_start func_0204CB68
-func_0204CB68: @ 0x0204CB68
+	arm_func_start MbParent_SetRequestCallback
+MbParent_SetRequestCallback: @ 0x0204CB68
 	ldr r1, data_0204CB74
 	str r0, [r1]
 	bx lr
@@ -5513,8 +5513,8 @@ func_0204CB68: @ 0x0204CB68
 data_0204CB74: @ 0x0204CB74
 	.word 0x021B56FC
 
-	arm_func_start func_0204CB78
-func_0204CB78: @ 0x0204CB78
+	arm_func_start MbParent_SetChildMac
+MbParent_SetChildMac: @ 0x0204CB78
 	push {r4, lr}
 	cmp r0, #0
 	beq .L_0204CB8C
@@ -5575,8 +5575,8 @@ data_0204CC1C: @ 0x0204CC1C
 data_0204CC20: @ 0x0204CC20
 	.word 0x021B5724
 
-	arm_func_start func_0204CC24
-func_0204CC24: @ 0x0204CC24
+	arm_func_start Wireless_GetStateCodeName
+Wireless_GetStateCodeName: @ 0x0204CC24
 	cmp r0, #0x1b
 	ldrlo r1, data_0204CC38
 	ldrlo r0, [r1, r0, lsl #2]
@@ -5638,8 +5638,8 @@ Wireless_SetError: @ 0x0204CCA4
 data_0204CCBC: @ 0x0204CCBC
 	.word 0x021B5780
 
-	arm_func_start func_0204CCC0
-func_0204CCC0: @ 0x0204CCC0
+	arm_func_start Wireless_SetParentParam
+Wireless_SetParentParam: @ 0x0204CCC0
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -5656,13 +5656,13 @@ func_0204CCC0: @ 0x0204CCC0
 	pop {r3, pc}
 	.global data_0204CCF8
 data_0204CCF8: @ 0x0204CCF8
-	.word func_0204CD00
+	.word Wireless_OnSetParentParam
 	.global data_0204CCFC
 data_0204CCFC: @ 0x0204CCFC
 	.word 0x021B5880
 
-	arm_func_start func_0204CD00
-func_0204CD00: @ 0x0204CD00
+	arm_func_start Wireless_OnSetParentParam
+Wireless_OnSetParentParam: @ 0x0204CD00
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -5676,14 +5676,14 @@ func_0204CD00: @ 0x0204CD00
 	ldr r0, [r0, #0x5c]
 	cmp r0, #0
 	beq .L_0204CD48
-	bl func_0204CD64
+	bl Wireless_SetParentWepKey
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
 	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204CD48:
-	bl func_0204CDFC
+	bl Wireless_StartParent
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
@@ -5693,8 +5693,8 @@ func_0204CD00: @ 0x0204CD00
 data_0204CD60: @ 0x0204CD60
 	.word 0x021B5780
 
-	arm_func_start func_0204CD64
-func_0204CD64: @ 0x0204CD64
+	arm_func_start Wireless_SetParentWepKey
+Wireless_SetParentWepKey: @ 0x0204CD64
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -5726,10 +5726,10 @@ data_0204CDBC: @ 0x0204CDBC
 	.word 0x021B5880
 	.global data_0204CDC0
 data_0204CDC0: @ 0x0204CDC0
-	.word func_0204CDC4
+	.word Wireless_OnSetParentWepKey
 
-	arm_func_start func_0204CDC4
-func_0204CDC4: @ 0x0204CDC4
+	arm_func_start Wireless_OnSetParentWepKey
+Wireless_OnSetParentWepKey: @ 0x0204CDC4
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -5739,15 +5739,15 @@ func_0204CDC4: @ 0x0204CDC4
 	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204CDE4:
-	bl func_0204CDFC
+	bl Wireless_StartParent
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
 	bl Wireless_SetSysState
 	pop {r3, pc}
 
-	arm_func_start func_0204CDFC
-func_0204CDFC: @ 0x0204CDFC
+	arm_func_start Wireless_StartParent
+Wireless_StartParent: @ 0x0204CDFC
 	push {r3, lr}
 	ldr r0, data_0204CE4C
 	ldr r0, [r0, #0x34]
@@ -5774,10 +5774,10 @@ data_0204CE4C: @ 0x0204CE4C
 	.word 0x021B5780
 	.global data_0204CE50
 data_0204CE50: @ 0x0204CE50
-	.word func_0204CE54
+	.word Wireless_OnStartParent
 
-	arm_func_start func_0204CE54
-func_0204CE54: @ 0x0204CE54
+	arm_func_start Wireless_OnStartParent
+Wireless_OnStartParent: @ 0x0204CE54
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldrh r1, [r4, #0x10]
@@ -5900,7 +5900,7 @@ func_0204CE54: @ 0x0204CE54
 	blx r2
 	pop {r3, r4, r5, pc}
 .L_0204D014:
-	bl func_0204D068
+	bl Wireless_StartParentMp
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, #9
@@ -5937,8 +5937,8 @@ data_0204D060: @ 0x0204D060
 data_0204D064: @ 0x0204D064
 	.word 0x020BD258
 
-	arm_func_start func_0204D068
-func_0204D068: @ 0x0204D068
+	arm_func_start Wireless_StartParentMp
+Wireless_StartParentMp: @ 0x0204D068
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r0, data_0204D0EC
@@ -5977,7 +5977,7 @@ data_0204D0EC: @ 0x0204D0EC
 	.word 0x021B5780
 	.global data_0204D0F0
 data_0204D0F0: @ 0x0204D0F0
-	.word func_0204D0FC
+	.word Wireless_OnStartParentMp
 	.global data_0204D0F4
 data_0204D0F4: @ 0x0204D0F4
 	.word 0x021B6DE0
@@ -5985,8 +5985,8 @@ data_0204D0F4: @ 0x0204D0F4
 data_0204D0F8: @ 0x0204D0F8
 	.word 0x021B6BE0
 
-	arm_func_start func_0204D0FC
-func_0204D0FC: @ 0x0204D0FC
+	arm_func_start Wireless_OnStartParentMp
+Wireless_OnStartParentMp: @ 0x0204D0FC
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -6023,7 +6023,7 @@ func_0204D0FC: @ 0x0204D0FC
 	orr r0, r2, r0, lsr #16
 	strh r0, [r1, #6]
 	ldr r0, [r1, #0x40]
-	bl func_0204E8E4
+	bl Wireless_SetReceiver
 	ldr r0, data_0204D278
 	ldr r1, [r0, #0x64]
 	cmp r1, #2
@@ -6031,7 +6031,7 @@ func_0204D0FC: @ 0x0204D0FC
 	ldr r0, [r0, #0x34]
 	cmp r0, #4
 	bne .L_0204D1C8
-	bl func_0204D288
+	bl Wireless_StartParentKeySharing
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r3, r4, pc}
@@ -6110,8 +6110,8 @@ data_0204D280: @ 0x0204D280
 data_0204D284: @ 0x0204D284
 	.word 0x020BD2A0
 
-	arm_func_start func_0204D288
-func_0204D288: @ 0x0204D288
+	arm_func_start Wireless_StartParentKeySharing
+Wireless_StartParentKeySharing: @ 0x0204D288
 	push {r3, lr}
 	mov r0, #6
 	bl Wireless_SetSysState
@@ -6128,8 +6128,8 @@ func_0204D288: @ 0x0204D288
 data_0204D2B8: @ 0x0204D2B8
 	.word 0x021B63A0
 
-	arm_func_start func_0204D2BC
-func_0204D2BC: @ 0x0204D2BC
+	arm_func_start Wireless_EndParentKeySharing
+Wireless_EndParentKeySharing: @ 0x0204D2BC
 	push {r3, lr}
 	ldr r0, data_0204D314
 	bl WM_EndKeySharing
@@ -6139,7 +6139,7 @@ func_0204D2BC: @ 0x0204D2BC
 	mov r0, #0
 	pop {r3, pc}
 .L_0204D2DC:
-	bl func_0204D320
+	bl Wireless_EndParentMp
 	cmp r0, #0
 	bne .L_0204D30C
 	ldr r0, data_0204D318
@@ -6149,7 +6149,7 @@ func_0204D2BC: @ 0x0204D2BC
 	ldr r0, data_0204D31C
 	blx r1
 .L_0204D300:
-	bl func_0204E9C8
+	bl Wireless_Reset
 	mov r0, #0
 	pop {r3, pc}
 .L_0204D30C:
@@ -6165,8 +6165,8 @@ data_0204D318: @ 0x0204D318
 data_0204D31C: @ 0x0204D31C
 	.word 0x020BD2C0
 
-	arm_func_start func_0204D320
-func_0204D320: @ 0x0204D320
+	arm_func_start Wireless_EndParentMp
+Wireless_EndParentMp: @ 0x0204D320
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -6180,19 +6180,19 @@ func_0204D320: @ 0x0204D320
 	pop {r3, pc}
 	.global data_0204D34C
 data_0204D34C: @ 0x0204D34C
-	.word func_0204D350
+	.word Wireless_OnEndParentMp
 
-	arm_func_start func_0204D350
-func_0204D350: @ 0x0204D350
+	arm_func_start Wireless_OnEndParentMp
+Wireless_OnEndParentMp: @ 0x0204D350
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204D36C
 	bl Wireless_SetError
-	bl func_0204E9C8
+	bl Wireless_Reset
 	pop {r3, pc}
 .L_0204D36C:
-	bl func_0204D3A0
+	bl Wireless_EndParent
 	cmp r0, #0
 	popne {r3, pc}
 	ldr r0, data_0204D398
@@ -6202,7 +6202,7 @@ func_0204D350: @ 0x0204D350
 	ldr r0, data_0204D39C
 	blx r1
 .L_0204D390:
-	bl func_0204E9C8
+	bl Wireless_Reset
 	pop {r3, pc}
 	.global data_0204D398
 data_0204D398: @ 0x0204D398
@@ -6211,8 +6211,8 @@ data_0204D398: @ 0x0204D398
 data_0204D39C: @ 0x0204D39C
 	.word 0x020BD2E0
 
-	arm_func_start func_0204D3A0
-func_0204D3A0: @ 0x0204D3A0
+	arm_func_start Wireless_EndParent
+Wireless_EndParent: @ 0x0204D3A0
 	push {r3, lr}
 	ldr r0, data_0204D3C4
 	bl WM_EndParent
@@ -6224,10 +6224,10 @@ func_0204D3A0: @ 0x0204D3A0
 	pop {r3, pc}
 	.global data_0204D3C4
 data_0204D3C4: @ 0x0204D3C4
-	.word func_0204D3C8
+	.word Wireless_OnEndParent
 
-	arm_func_start func_0204D3C8
-func_0204D3C8: @ 0x0204D3C8
+	arm_func_start Wireless_OnEndParent
+Wireless_OnEndParent: @ 0x0204D3C8
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -6239,8 +6239,8 @@ func_0204D3C8: @ 0x0204D3C8
 	bl Wireless_SetSysState
 	pop {r3, pc}
 
-	arm_func_start func_0204D3EC
-func_0204D3EC: @ 0x0204D3EC
+	arm_func_start Wireless_StartScan
+Wireless_StartScan: @ 0x0204D3EC
 	push {r4, r5, r6, lr}
 	ldr r3, data_0204D46C
 	mov r5, r0
@@ -6266,7 +6266,7 @@ func_0204D3EC: @ 0x0204D3EC
 	strh r1, [r0, #0xea]
 	ldrh r1, [r4]
 	strh r1, [r0, #0xe8]
-	bl func_0204D470
+	bl Wireless_ScanNextChannel
 	cmp r0, #0
 	movne r0, #1
 	popne {r4, r5, r6, pc}
@@ -6278,8 +6278,8 @@ func_0204D3EC: @ 0x0204D3EC
 data_0204D46C: @ 0x0204D46C
 	.word 0x021B5780
 
-	arm_func_start func_0204D470
-func_0204D470: @ 0x0204D470
+	arm_func_start Wireless_ScanNextChannel
+Wireless_ScanNextChannel: @ 0x0204D470
 	push {r3, lr}
 	ldr r0, data_0204D540
 	ldr r0, [r0, #0x34]
@@ -6346,13 +6346,13 @@ data_0204D544: @ 0x0204D544
 	.word 0x021B58C0
 	.global data_0204D548
 data_0204D548: @ 0x0204D548
-	.word func_0204D550
+	.word Wireless_OnScan
 	.global data_0204D54C
 data_0204D54C: @ 0x0204D54C
 	.word 0x021B5860
 
-	arm_func_start func_0204D550
-func_0204D550: @ 0x0204D550
+	arm_func_start Wireless_OnScan
+Wireless_OnScan: @ 0x0204D550
 	push {r4, lr}
 	mov r4, r0
 	ldrh r0, [r4, #2]
@@ -6367,7 +6367,7 @@ func_0204D550: @ 0x0204D550
 	ldr r0, [r0, #0x34]
 	cmp r0, #2
 	beq .L_0204D59C
-	bl func_0204D748
+	bl Wireless_EndScan
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
@@ -6459,14 +6459,14 @@ func_0204D550: @ 0x0204D550
 	ldrh r0, [r0, #0xc]
 	cmp r0, #0
 	beq .L_0204D6EC
-	bl func_0204D748
+	bl Wireless_EndScan
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
 	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204D6EC:
-	bl func_0204D470
+	bl Wireless_ScanNextChannel
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
@@ -6491,8 +6491,8 @@ data_0204D714: @ 0x0204D714
 data_0204D718: @ 0x0204D718
 	.word 0x020BD33C
 
-	arm_func_start func_0204D71C
-func_0204D71C: @ 0x0204D71C
+	arm_func_start Wireless_RequestEndScan
+Wireless_RequestEndScan: @ 0x0204D71C
 	push {r3, lr}
 	ldr r0, data_0204D744
 	ldr r0, [r0, #0x34]
@@ -6507,8 +6507,8 @@ func_0204D71C: @ 0x0204D71C
 data_0204D744: @ 0x0204D744
 	.word 0x021B5780
 
-	arm_func_start func_0204D748
-func_0204D748: @ 0x0204D748
+	arm_func_start Wireless_EndScan
+Wireless_EndScan: @ 0x0204D748
 	push {r3, lr}
 	ldr r0, data_0204D76C
 	bl WM_EndScan
@@ -6520,10 +6520,10 @@ func_0204D748: @ 0x0204D748
 	pop {r3, pc}
 	.global data_0204D76C
 data_0204D76C: @ 0x0204D76C
-	.word func_0204D770
+	.word Wireless_OnEndScan
 
-	arm_func_start func_0204D770
-func_0204D770: @ 0x0204D770
+	arm_func_start Wireless_OnEndScan
+Wireless_OnEndScan: @ 0x0204D770
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -6540,14 +6540,14 @@ func_0204D770: @ 0x0204D770
 	ldr r0, [r0, #0x4c]
 	cmp r0, #0
 	beq .L_0204D7C4
-	bl func_0204D7FC
+	bl Wireless_SetChildWepKey
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
 	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204D7C4:
-	bl func_0204D8B4
+	bl Wireless_StartChild
 	cmp r0, #0
 	popne {r3, pc}
 	ldr r0, data_0204D7F4
@@ -6567,8 +6567,8 @@ data_0204D7F4: @ 0x0204D7F4
 data_0204D7F8: @ 0x0204D7F8
 	.word 0x020BD34C
 
-	arm_func_start func_0204D7FC
-func_0204D7FC: @ 0x0204D7FC
+	arm_func_start Wireless_SetChildWepKey
+Wireless_SetChildWepKey: @ 0x0204D7FC
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -6600,10 +6600,10 @@ data_0204D854: @ 0x0204D854
 	.word 0x021B58C0
 	.global data_0204D858
 data_0204D858: @ 0x0204D858
-	.word func_0204D85C
+	.word Wireless_OnSetChildWepKey
 
-	arm_func_start func_0204D85C
-func_0204D85C: @ 0x0204D85C
+	arm_func_start Wireless_OnSetChildWepKey
+Wireless_OnSetChildWepKey: @ 0x0204D85C
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -6613,7 +6613,7 @@ func_0204D85C: @ 0x0204D85C
 	bl Wireless_SetSysState
 	pop {r3, pc}
 .L_0204D87C:
-	bl func_0204D8B4
+	bl Wireless_StartChild
 	cmp r0, #0
 	popne {r3, pc}
 	ldr r0, data_0204D8AC
@@ -6633,8 +6633,8 @@ data_0204D8AC: @ 0x0204D8AC
 data_0204D8B0: @ 0x0204D8B0
 	.word 0x020BD374
 
-	arm_func_start func_0204D8B4
-func_0204D8B4: @ 0x0204D8B4
+	arm_func_start Wireless_StartChild
+Wireless_StartChild: @ 0x0204D8B4
 	stmdb sp!, {lr}
 	sub sp, sp, #0x54
 	ldr r0, data_0204D9A8
@@ -6721,10 +6721,10 @@ data_0204D9C0: @ 0x0204D9C0
 	.word 0x021B58C0
 	.global data_0204D9C4
 data_0204D9C4: @ 0x0204D9C4
-	.word func_0204D9C8
+	.word Wireless_OnStartChild
 
-	arm_func_start func_0204D9C8
-func_0204D9C8: @ 0x0204D9C8
+	arm_func_start Wireless_OnStartChild
+Wireless_OnStartChild: @ 0x0204D9C8
 	push {r4, lr}
 	mov r4, r0
 	ldrh r0, [r4, #2]
@@ -6768,7 +6768,7 @@ func_0204D9C8: @ 0x0204D9C8
 .L_0204DA58:
 	mov r0, #4
 	bl Wireless_SetSysState
-	bl func_0204DB80
+	bl Wireless_StartChildMp
 	cmp r0, #0
 	bne .L_0204DA90
 	ldr r0, data_0204DB6C
@@ -6832,7 +6832,7 @@ func_0204D9C8: @ 0x0204D9C8
 	ldr r1, [r1, #0x30]
 	cmp r1, #0
 	beq .L_0204DB60
-	bl func_0204CC24
+	bl Wireless_GetStateCodeName
 	ldr r3, data_0204DB6C
 	mov r2, r0
 	ldrh r1, [r4, #8]
@@ -6859,8 +6859,8 @@ data_0204DB78: @ 0x0204DB78
 data_0204DB7C: @ 0x0204DB7C
 	.word 0x020BD430
 
-	arm_func_start func_0204DB80
-func_0204DB80: @ 0x0204DB80
+	arm_func_start Wireless_StartChildMp
+Wireless_StartChildMp: @ 0x0204DB80
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r2, data_0204DBDC
@@ -6889,7 +6889,7 @@ data_0204DBDC: @ 0x0204DBDC
 	.word 0x021B5780
 	.global data_0204DBE0
 data_0204DBE0: @ 0x0204DBE0
-	.word func_0204DBEC
+	.word Wireless_OnStartChildMp
 	.global data_0204DBE4
 data_0204DBE4: @ 0x0204DBE4
 	.word 0x021B6DE0
@@ -6897,8 +6897,8 @@ data_0204DBE4: @ 0x0204DBE4
 data_0204DBE8: @ 0x0204DBE8
 	.word 0x021B6BE0
 
-	arm_func_start func_0204DBEC
-func_0204DBEC: @ 0x0204DBEC
+	arm_func_start Wireless_OnStartChildMp
+Wireless_OnStartChildMp: @ 0x0204DBEC
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -6917,7 +6917,7 @@ func_0204DBEC: @ 0x0204DBEC
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
 	bl Wireless_SetError
-	bl func_0204E9C8
+	bl Wireless_Reset
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204DC40:
@@ -6945,7 +6945,7 @@ func_0204DBEC: @ 0x0204DBEC
 	orr r0, r2, r0, lsr #16
 	strh r0, [r1, #6]
 	ldr r0, [r1, #0x40]
-	bl func_0204E8E4
+	bl Wireless_SetReceiver
 	ldr r0, data_0204DD9C
 	ldr r1, [r0, #0x64]
 	cmp r1, #3
@@ -6956,7 +6956,7 @@ func_0204DBEC: @ 0x0204DBEC
 	popeq {r3, r4, pc}
 	cmp r0, #4
 	bne .L_0204DD64
-	bl func_0204DDB0
+	bl Wireless_StartChildKeySharing
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r3, r4, pc}
@@ -6967,7 +6967,7 @@ func_0204DBEC: @ 0x0204DBEC
 	ldr r0, data_0204DDA0
 	blx r1
 .L_0204DCDC:
-	bl func_0204E9E4
+	bl Wireless_Finalize
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204DCE8:
@@ -6983,7 +6983,7 @@ func_0204DBEC: @ 0x0204DBEC
 	cmp r0, #0
 	beq .L_0204DD24
 	bl Wireless_SetError
-	bl func_0204E9E4
+	bl Wireless_Finalize
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0204DD24:
@@ -7038,8 +7038,8 @@ data_0204DDA8: @ 0x0204DDA8
 data_0204DDAC: @ 0x0204DDAC
 	.word 0x020BD4A4
 
-	arm_func_start func_0204DDB0
-func_0204DDB0: @ 0x0204DDB0
+	arm_func_start Wireless_StartChildKeySharing
+Wireless_StartChildKeySharing: @ 0x0204DDB0
 	push {r3, lr}
 	ldr r0, data_0204DE00
 	ldr r0, [r0, #0x34]
@@ -7067,8 +7067,8 @@ data_0204DE00: @ 0x0204DE00
 data_0204DE04: @ 0x0204DE04
 	.word 0x021B63A0
 
-	arm_func_start func_0204DE08
-func_0204DE08: @ 0x0204DE08
+	arm_func_start Wireless_EndChildKeySharing
+Wireless_EndChildKeySharing: @ 0x0204DE08
 	push {r3, lr}
 	ldr r0, data_0204DE58
 	ldr r0, [r0, #0x34]
@@ -7085,7 +7085,7 @@ func_0204DE08: @ 0x0204DE08
 	mov r0, #0
 	pop {r3, pc}
 .L_0204DE44:
-	bl func_0204DE60
+	bl Wireless_EndChildMp
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
@@ -7097,8 +7097,8 @@ data_0204DE58: @ 0x0204DE58
 data_0204DE5C: @ 0x0204DE5C
 	.word 0x021B63A0
 
-	arm_func_start func_0204DE60
-func_0204DE60: @ 0x0204DE60
+	arm_func_start Wireless_EndChildMp
+Wireless_EndChildMp: @ 0x0204DE60
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -7112,27 +7112,27 @@ func_0204DE60: @ 0x0204DE60
 	pop {r3, pc}
 	.global data_0204DE8C
 data_0204DE8C: @ 0x0204DE8C
-	.word func_0204DE90
+	.word Wireless_OnEndChildMp
 
-	arm_func_start func_0204DE90
-func_0204DE90: @ 0x0204DE90
+	arm_func_start Wireless_OnEndChildMp
+Wireless_OnEndChildMp: @ 0x0204DE90
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L_0204DEAC
 	bl Wireless_SetError
-	bl func_0204E9E4
+	bl Wireless_Finalize
 	pop {r3, pc}
 .L_0204DEAC:
-	bl func_0204DEC4
+	bl Wireless_EndChild
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #9
 	bl Wireless_SetSysState
 	pop {r3, pc}
 
-	arm_func_start func_0204DEC4
-func_0204DEC4: @ 0x0204DEC4
+	arm_func_start Wireless_EndChild
+Wireless_EndChild: @ 0x0204DEC4
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -7143,15 +7143,15 @@ func_0204DEC4: @ 0x0204DEC4
 	moveq r0, #1
 	popeq {r3, pc}
 	bl Wireless_SetError
-	bl func_0204E9C8
+	bl Wireless_Reset
 	mov r0, #0
 	pop {r3, pc}
 	.global data_0204DEF8
 data_0204DEF8: @ 0x0204DEF8
-	.word func_0204DEFC
+	.word Wireless_OnEndChild
 
-	arm_func_start func_0204DEFC
-func_0204DEFC: @ 0x0204DEFC
+	arm_func_start Wireless_OnEndChild
+Wireless_OnEndChild: @ 0x0204DEFC
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -7163,8 +7163,8 @@ func_0204DEFC: @ 0x0204DEFC
 	bl Wireless_SetSysState
 	pop {r3, pc}
 
-	arm_func_start func_0204DF20
-func_0204DF20: @ 0x0204DF20
+	arm_func_start Wireless_StartWmReset
+Wireless_StartWmReset: @ 0x0204DF20
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -7178,10 +7178,10 @@ func_0204DF20: @ 0x0204DF20
 	pop {r3, pc}
 	.global data_0204DF4C
 data_0204DF4C: @ 0x0204DF4C
-	.word func_0204DF50
+	.word Wireless_OnWmReset
 
-	arm_func_start func_0204DF50
-func_0204DF50: @ 0x0204DF50
+	arm_func_start Wireless_OnWmReset
+Wireless_OnWmReset: @ 0x0204DF50
 	push {r4, lr}
 	mov r4, r0
 	ldrh r0, [r4, #2]
@@ -7197,8 +7197,8 @@ func_0204DF50: @ 0x0204DF50
 	bl Wireless_SetSysState
 	pop {r4, pc}
 
-	arm_func_start func_0204DF84
-func_0204DF84: @ 0x0204DF84
+	arm_func_start Wireless_OnPortRecv
+Wireless_OnPortRecv: @ 0x0204DF84
 	push {r3, lr}
 	mov r1, r0
 	ldrh r0, [r1, #2]
@@ -7231,8 +7231,8 @@ func_0204DF84: @ 0x0204DF84
 data_0204DFEC: @ 0x0204DFEC
 	.word 0x021B5780
 
-	arm_func_start func_0204DFF0
-func_0204DFF0: @ 0x0204DFF0
+	arm_func_start Wireless_OnWmEnd
+Wireless_OnWmEnd: @ 0x0204DFF0
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -7245,8 +7245,8 @@ func_0204DFF0: @ 0x0204DFF0
 	bl Wireless_SetSysState
 	pop {r3, pc}
 
-	arm_func_start func_0204E018
-func_0204E018: @ 0x0204E018
+	arm_func_start Wireless_SetGgid
+Wireless_SetGgid: @ 0x0204E018
 	ldr r1, data_0204E024
 	str r0, [r1, #0x108]
 	bx lr
@@ -7254,8 +7254,8 @@ func_0204E018: @ 0x0204E018
 data_0204E024: @ 0x0204E024
 	.word 0x021B5780
 
-	arm_func_start func_0204E028
-func_0204E028: @ 0x0204E028
+	arm_func_start Wireless_SetTraceCallback
+Wireless_SetTraceCallback: @ 0x0204E028
 	push {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -7267,16 +7267,16 @@ func_0204E028: @ 0x0204E028
 data_0204E044: @ 0x0204E044
 	.word 0x021B5780
 
-	arm_func_start func_0204E048
-func_0204E048: @ 0x0204E048
+	arm_func_start Wireless_GetLinkLevel
+Wireless_GetLinkLevel: @ 0x0204E048
 	ldr ip, data_0204E050
 	bx ip
 	.global data_0204E050
 data_0204E050: @ 0x0204E050
 	.word WM_GetLinkLevel
 
-	arm_func_start func_0204E054
-func_0204E054: @ 0x0204E054
+	arm_func_start Wireless_GetConnectedBitmap
+Wireless_GetConnectedBitmap: @ 0x0204E054
 	ldr r0, data_0204E060
 	ldrh r0, [r0, #6]
 	bx lr
@@ -7284,8 +7284,8 @@ func_0204E054: @ 0x0204E054
 data_0204E060: @ 0x0204E060
 	.word 0x021B5780
 
-	arm_func_start func_0204E064
-func_0204E064: @ 0x0204E064
+	arm_func_start Wireless_GetSysState
+Wireless_GetSysState: @ 0x0204E064
 	ldr r0, data_0204E070
 	ldr r0, [r0, #0x34]
 	bx lr
@@ -7293,8 +7293,8 @@ func_0204E064: @ 0x0204E064
 data_0204E070: @ 0x0204E070
 	.word 0x021B5780
 
-	arm_func_start func_0204E074
-func_0204E074: @ 0x0204E074
+	arm_func_start Wireless_GetLastError
+Wireless_GetLastError: @ 0x0204E074
 	ldr r0, data_0204E080
 	ldr r0, [r0, #0x2c]
 	bx lr
@@ -7306,8 +7306,8 @@ data_0204E080: @ 0x0204E080
 func_0204E084: @ 0x0204E084
 	bx lr
 
-	arm_func_start func_0204E088
-func_0204E088: @ 0x0204E088
+	arm_func_start Wireless_StartMeasureChannel
+Wireless_StartMeasureChannel: @ 0x0204E088
 	push {r3, lr}
 	sub sp, sp, #8
 	add r0, sp, #0
@@ -7333,7 +7333,7 @@ func_0204E088: @ 0x0204E088
 	strh r2, [r1, #4]
 	bl Wireless_SetSysState
 	mov r0, #1
-	bl func_0204E148
+	bl Wireless_MeasureNextChannel
 	cmp r0, #0x18
 	bne .L_0204E114
 	mov r0, #0x18
@@ -7364,8 +7364,8 @@ data_0204E140: @ 0x0204E140
 data_0204E144: @ 0x0204E144
 	.word 0x021B5780
 
-	arm_func_start func_0204E148
-func_0204E148: @ 0x0204E148
+	arm_func_start Wireless_MeasureNextChannel
+Wireless_MeasureNextChannel: @ 0x0204E148
 	push {r4, lr}
 	mov r4, r0
 	bl WM_GetAllowedChannel
@@ -7404,16 +7404,16 @@ func_0204E148: @ 0x0204E148
 .L_0204E1C8:
 	ldr r0, data_0204E1E0
 	mov r1, r4
-	bl func_0204E2B0
+	bl Wireless_CallWmMeasureChannel
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	pop {r4, pc}
 	.global data_0204E1E0
 data_0204E1E0: @ 0x0204E1E0
-	.word func_0204E1E4
+	.word Wireless_OnMeasureChannel
 
-	arm_func_start func_0204E1E4
-func_0204E1E4: @ 0x0204E1E4
+	arm_func_start Wireless_OnMeasureChannel
+Wireless_OnMeasureChannel: @ 0x0204E1E4
 	push {r4, lr}
 	mov r4, r0
 	ldrh r0, [r4, #2]
@@ -7456,7 +7456,7 @@ func_0204E1E4: @ 0x0204E1E4
 	add r0, ip, #1
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
-	bl func_0204E148
+	bl Wireless_MeasureNextChannel
 	cmp r0, #0x18
 	bne .L_0204E294
 	mov r0, #7
@@ -7475,8 +7475,8 @@ data_0204E2A8: @ 0x0204E2A8
 data_0204E2AC: @ 0x0204E2AC
 	.word 0x020BD4C4
 
-	arm_func_start func_0204E2B0
-func_0204E2B0: @ 0x0204E2B0
+	arm_func_start Wireless_CallWmMeasureChannel
+Wireless_CallWmMeasureChannel: @ 0x0204E2B0
 	push {r3, lr}
 	mov r3, r1
 	mov ip, #0x1e
@@ -7486,8 +7486,8 @@ func_0204E2B0: @ 0x0204E2B0
 	bl WM_MeasureChannel
 	pop {r3, pc}
 
-	arm_func_start func_0204E2D0
-func_0204E2D0: @ 0x0204E2D0
+	arm_func_start Wireless_GetMeasuredChannel
+Wireless_GetMeasuredChannel: @ 0x0204E2D0
 	push {r3, lr}
 	ldr r0, data_0204E328
 	ldr r0, [r0, #0x34]
@@ -7499,7 +7499,7 @@ func_0204E2D0: @ 0x0204E2D0
 	bl Wireless_SetSysState
 	ldr r0, data_0204E328
 	ldrh r0, [r0, #0xe]
-	bl func_0204E330
+	bl Wireless_PickRandomChannel
 	ldr r1, data_0204E328
 	strh r0, [r1]
 	ldr r2, [r1, #0x30]
@@ -7519,8 +7519,8 @@ data_0204E328: @ 0x0204E328
 data_0204E32C: @ 0x0204E32C
 	.word 0x020BD4E0
 
-	arm_func_start func_0204E330
-func_0204E330: @ 0x0204E330
+	arm_func_start Wireless_PickRandomChannel
+Wireless_PickRandomChannel: @ 0x0204E330
 	push {r3, lr}
 	mov r3, #0
 	mov r1, r3
@@ -7586,8 +7586,8 @@ data_0204E404: @ 0x0204E404
 data_0204E408: @ 0x0204E408
 	.word 0x00010DCD
 
-	arm_func_start func_0204E40C
-func_0204E40C: @ 0x0204E40C
+	arm_func_start Wireless_Initialize
+Wireless_Initialize: @ 0x0204E40C
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r3, data_0204E4C0
 	mov r4, #0
@@ -7630,7 +7630,7 @@ func_0204E40C: @ 0x0204E40C
 	ldr r0, data_0204E4C0
 	mov r1, #0
 	str r1, [r0, #0x54]
-	bl func_0204E4F4
+	bl Wireless_StartWmInitialize
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
@@ -7651,8 +7651,8 @@ data_0204E4CC: @ 0x0204E4CC
 data_0204E4D0: @ 0x0204E4D0
 	.word 0x021B5814
 
-	arm_func_start func_0204E4D4
-func_0204E4D4: @ 0x0204E4D4
+	arm_func_start Wireless_DefaultIndCallback
+Wireless_DefaultIndCallback: @ 0x0204E4D4
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #8
@@ -7662,8 +7662,8 @@ func_0204E4D4: @ 0x0204E4D4
 	bl OS_Terminate
 	pop {r3, pc}
 
-	arm_func_start func_0204E4F4
-func_0204E4F4: @ 0x0204E4F4
+	arm_func_start Wireless_StartWmInitialize
+Wireless_StartWmInitialize: @ 0x0204E4F4
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -7684,10 +7684,10 @@ data_0204E530: @ 0x0204E530
 	.word 0x021B7220
 	.global data_0204E534
 data_0204E534: @ 0x0204E534
-	.word func_0204E538
+	.word Wireless_OnWmInitialize
 
-	arm_func_start func_0204E538
-func_0204E538: @ 0x0204E538
+	arm_func_start Wireless_OnWmInitialize
+Wireless_OnWmInitialize: @ 0x0204E538
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -7717,10 +7717,10 @@ data_0204E590: @ 0x0204E590
 	.word 0x021B5780
 	.global data_0204E594
 data_0204E594: @ 0x0204E594
-	.word func_0204E4D4
+	.word Wireless_DefaultIndCallback
 
-	arm_func_start func_0204E598
-func_0204E598: @ 0x0204E598
+	arm_func_start Wireless_ParentConnect
+Wireless_ParentConnect: @ 0x0204E598
 	push {r4, r5, r6, lr}
 	ldr r3, data_0204E718
 	mov r6, r0
@@ -7813,7 +7813,7 @@ func_0204E598: @ 0x0204E598
 	strh r2, [r0, #0x14]
 	cmpne r6, #4
 	bne .L_0204E6F4
-	bl func_0204EE88
+	bl Wireless_SetLifeTime
 	pop {r4, r5, r6, pc}
 .L_0204E6F4:
 	ldr r0, data_0204E718
@@ -7860,8 +7860,8 @@ data_0204E73C: @ 0x0204E73C
 data_0204E740: @ 0x0204E740
 	.word 0x020BD580
 
-	arm_func_start func_0204E744
-func_0204E744: @ 0x0204E744
+	arm_func_start Wireless_ChildConnect
+Wireless_ChildConnect: @ 0x0204E744
 	push {r3, r4, r5, lr}
 	ldr r2, data_0204E8A8
 	mov r5, r0
@@ -7945,10 +7945,10 @@ func_0204E744: @ 0x0204E744
 	ldr r0, [r0, #0x4c]
 	cmp r0, #0
 	beq .L_0204E87C
-	bl func_0204D7FC
+	bl Wireless_SetChildWepKey
 	pop {r3, r4, r5, pc}
 .L_0204E87C:
-	bl func_0204EE88
+	bl Wireless_SetLifeTime
 	pop {r3, r4, r5, pc}
 .L_0204E884:
 	ldr r0, data_0204E8A8
@@ -7995,8 +7995,8 @@ data_0204E8CC: @ 0x0204E8CC
 data_0204E8D0: @ 0x0204E8D0
 	.word 0x020BD624
 
-	arm_func_start func_0204E8D4
-func_0204E8D4: @ 0x0204E8D4
+	arm_func_start Wireless_SetAcceptChildCb
+Wireless_SetAcceptChildCb: @ 0x0204E8D4
 	ldr r1, data_0204E8E0
 	str r0, [r1, #0x54]
 	bx lr
@@ -8004,8 +8004,8 @@ func_0204E8D4: @ 0x0204E8D4
 data_0204E8E0: @ 0x0204E8E0
 	.word 0x021B5780
 
-	arm_func_start func_0204E8E4
-func_0204E8E4: @ 0x0204E8E4
+	arm_func_start Wireless_SetReceiver
+Wireless_SetReceiver: @ 0x0204E8E4
 	push {r3, lr}
 	ldr r2, data_0204E92C
 	ldr r1, data_0204E930
@@ -8029,13 +8029,13 @@ data_0204E92C: @ 0x0204E92C
 	.word 0x021B5780
 	.global data_0204E930
 data_0204E930: @ 0x0204E930
-	.word func_0204DF84
+	.word Wireless_OnPortRecv
 	.global data_0204E934
 data_0204E934: @ 0x0204E934
 	.word 0x020BD640
 
-	arm_func_start func_0204E938
-func_0204E938: @ 0x0204E938
+	arm_func_start Wireless_GetSharedData
+Wireless_GetSharedData: @ 0x0204E938
 	ldr ip, data_0204E94C
 	mov r2, r0
 	ldr r0, data_0204E950
@@ -8051,8 +8051,8 @@ data_0204E950: @ 0x0204E950
 data_0204E954: @ 0x0204E954
 	.word 0x021B5980
 
-	arm_func_start func_0204E958
-func_0204E958: @ 0x0204E958
+	arm_func_start Wireless_StepDataSharing
+Wireless_StepDataSharing: @ 0x0204E958
 	push {r3, lr}
 	mov r1, r0
 	ldr r0, data_0204E9B8
@@ -8092,18 +8092,18 @@ data_0204E9C0: @ 0x0204E9C0
 data_0204E9C4: @ 0x0204E9C4
 	.word 0x020BD654
 
-	arm_func_start func_0204E9C8
-func_0204E9C8: @ 0x0204E9C8
+	arm_func_start Wireless_Reset
+Wireless_Reset: @ 0x0204E9C8
 	push {r3, lr}
-	bl func_0204DF20
+	bl Wireless_StartWmReset
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #0xa
 	bl Wireless_SetSysState
 	pop {r3, pc}
 
-	arm_func_start func_0204E9E4
-func_0204E9E4: @ 0x0204E9E4
+	arm_func_start Wireless_Finalize
+Wireless_Finalize: @ 0x0204E9E4
 	push {r3, lr}
 	ldr r0, data_0204EACC
 	ldr r1, [r0, #0x34]
@@ -8130,7 +8130,7 @@ func_0204E9E4: @ 0x0204E9E4
 	mov r0, #3
 	beq .L_0204EA4C
 	bl Wireless_SetSysState
-	bl func_0204E9C8
+	bl Wireless_Reset
 	pop {r3, pc}
 .L_0204EA4C:
 	bl Wireless_SetSysState
@@ -8153,28 +8153,28 @@ func_0204E9E4: @ 0x0204E9E4
 .L_0204EA78:
 	b .L_0204EA90
 .L_0204EA7C:
-	bl func_0204DE08
+	bl Wireless_EndChildKeySharing
 	cmp r0, #0
 	popne {r3, pc}
-	bl func_0204E9C8
+	bl Wireless_Reset
 	pop {r3, pc}
 .L_0204EA90:
-	bl func_0204DE60
+	bl Wireless_EndChildMp
 	cmp r0, #0
 	popne {r3, pc}
-	bl func_0204E9C8
+	bl Wireless_Reset
 	pop {r3, pc}
 .L_0204EAA4:
-	bl func_0204D2BC
+	bl Wireless_EndParentKeySharing
 	cmp r0, #0
 	popne {r3, pc}
-	bl func_0204E9C8
+	bl Wireless_Reset
 	pop {r3, pc}
 .L_0204EAB8:
-	bl func_0204D320
+	bl Wireless_EndParentMp
 	cmp r0, #0
 	popne {r3, pc}
-	bl func_0204E9C8
+	bl Wireless_Reset
 	pop {r3, pc}
 	.global data_0204EACC
 data_0204EACC: @ 0x0204EACC
@@ -8186,8 +8186,8 @@ data_0204EAD0: @ 0x0204EAD0
 data_0204EAD4: @ 0x0204EAD4
 	.word 0x020BD69C
 
-	arm_func_start func_0204EAD8
-func_0204EAD8: @ 0x0204EAD8
+	arm_func_start Wireless_End
+Wireless_End: @ 0x0204EAD8
 	push {r3, lr}
 	ldr r0, data_0204EB1C
 	ldr r0, [r0, #0x34]
@@ -8211,10 +8211,10 @@ data_0204EB1C: @ 0x0204EB1C
 	.word 0x021B5780
 	.global data_0204EB20
 data_0204EB20: @ 0x0204EB20
-	.word func_0204DFF0
+	.word Wireless_OnWmEnd
 
-	arm_func_start func_0204EB24
-func_0204EB24: @ 0x0204EB24
+	arm_func_start Wireless_GetOwnAid
+Wireless_GetOwnAid: @ 0x0204EB24
 	ldr r0, data_0204EB30
 	ldrh r0, [r0, #0xa]
 	bx lr
@@ -8222,8 +8222,8 @@ func_0204EB24: @ 0x0204EB24
 data_0204EB30: @ 0x0204EB30
 	.word 0x021B5780
 
-	arm_func_start func_0204EB34
-func_0204EB34: @ 0x0204EB34
+	arm_func_start Wireless_SetConnectedBitmap
+Wireless_SetConnectedBitmap: @ 0x0204EB34
 	ldr r1, data_0204EB40
 	strh r0, [r1, #6]
 	bx lr
@@ -8231,8 +8231,8 @@ func_0204EB34: @ 0x0204EB34
 data_0204EB40: @ 0x0204EB40
 	.word 0x021B5780
 
-	arm_func_start func_0204EB44
-func_0204EB44: @ 0x0204EB44
+	arm_func_start Wireless_SetChildConnectedCb
+Wireless_SetChildConnectedCb: @ 0x0204EB44
 	ldr r1, data_0204EB50
 	str r0, [r1, #0x10]
 	bx lr
@@ -8240,8 +8240,8 @@ func_0204EB44: @ 0x0204EB44
 data_0204EB50: @ 0x0204EB50
 	.word 0x021B5780
 
-	arm_func_start func_0204EB54
-func_0204EB54: @ 0x0204EB54
+	arm_func_start Wireless_CallChildConnectedCb
+Wireless_CallChildConnectedCb: @ 0x0204EB54
 	push {r3, lr}
 	ldr r2, data_0204EB70
 	ldr r2, [r2, #0x10]
@@ -8253,8 +8253,8 @@ func_0204EB54: @ 0x0204EB54
 data_0204EB70: @ 0x0204EB70
 	.word 0x021B5780
 
-	arm_func_start func_0204EB74
-func_0204EB74: @ 0x0204EB74
+	arm_func_start Wireless_SetChildDisconnectedCb
+Wireless_SetChildDisconnectedCb: @ 0x0204EB74
 	ldr r1, data_0204EB80
 	str r0, [r1, #0x1c]
 	bx lr
@@ -8262,8 +8262,8 @@ func_0204EB74: @ 0x0204EB74
 data_0204EB80: @ 0x0204EB80
 	.word 0x021B5780
 
-	arm_func_start func_0204EB84
-func_0204EB84: @ 0x0204EB84
+	arm_func_start Wireless_CallChildDisconnectedCb
+Wireless_CallChildDisconnectedCb: @ 0x0204EB84
 	push {r3, lr}
 	ldr r2, data_0204EBA0
 	ldr r2, [r2, #0x1c]
@@ -8275,8 +8275,8 @@ func_0204EB84: @ 0x0204EB84
 data_0204EBA0: @ 0x0204EBA0
 	.word 0x021B5780
 
-	arm_func_start func_0204EBA4
-func_0204EBA4: @ 0x0204EBA4
+	arm_func_start Wireless_SetParentConnectedCb
+Wireless_SetParentConnectedCb: @ 0x0204EBA4
 	ldr r1, data_0204EBB0
 	str r0, [r1, #0x14]
 	bx lr
@@ -8284,8 +8284,8 @@ func_0204EBA4: @ 0x0204EBA4
 data_0204EBB0: @ 0x0204EBB0
 	.word 0x021B5780
 
-	arm_func_start func_0204EBB4
-func_0204EBB4: @ 0x0204EBB4
+	arm_func_start Wireless_CallParentConnectedCb
+Wireless_CallParentConnectedCb: @ 0x0204EBB4
 	push {r3, lr}
 	ldr r1, data_0204EBD0
 	ldr r1, [r1, #0x14]
@@ -8297,8 +8297,8 @@ func_0204EBB4: @ 0x0204EBB4
 data_0204EBD0: @ 0x0204EBD0
 	.word 0x021B5780
 
-	arm_func_start func_0204EBD4
-func_0204EBD4: @ 0x0204EBD4
+	arm_func_start Wireless_SetParentDisconnectedCb
+Wireless_SetParentDisconnectedCb: @ 0x0204EBD4
 	ldr r1, data_0204EBE0
 	str r0, [r1, #0x24]
 	bx lr
@@ -8306,8 +8306,8 @@ func_0204EBD4: @ 0x0204EBD4
 data_0204EBE0: @ 0x0204EBE0
 	.word 0x021B5780
 
-	arm_func_start func_0204EBE4
-func_0204EBE4: @ 0x0204EBE4
+	arm_func_start Wireless_CallParentDisconnectedCb
+Wireless_CallParentDisconnectedCb: @ 0x0204EBE4
 	push {r3, lr}
 	ldr r1, data_0204EC00
 	ldr r1, [r1, #0x24]
@@ -8319,8 +8319,8 @@ func_0204EBE4: @ 0x0204EBE4
 data_0204EC00: @ 0x0204EC00
 	.word 0x021B5780
 
-	arm_func_start func_0204EC04
-func_0204EC04: @ 0x0204EC04
+	arm_func_start Wireless_SetIndCallback
+Wireless_SetIndCallback: @ 0x0204EC04
 	ldr r1, data_0204EC10
 	str r0, [r1, #0x68]
 	bx lr
@@ -8328,8 +8328,8 @@ func_0204EC04: @ 0x0204EC04
 data_0204EC10: @ 0x0204EC10
 	.word 0x021B5780
 
-	arm_func_start func_0204EC14
-func_0204EC14: @ 0x0204EC14
+	arm_func_start Wireless_SetDataSharingStartedCb
+Wireless_SetDataSharingStartedCb: @ 0x0204EC14
 	ldr r1, data_0204EC20
 	str r0, [r1, #0x28]
 	bx lr
@@ -8337,8 +8337,8 @@ func_0204EC14: @ 0x0204EC14
 data_0204EC20: @ 0x0204EC20
 	.word 0x021B5780
 
-	arm_func_start func_0204EC24
-func_0204EC24: @ 0x0204EC24
+	arm_func_start Wireless_SetRecvCallback
+Wireless_SetRecvCallback: @ 0x0204EC24
 	ldr r1, data_0204EC30
 	str r0, [r1, #0x40]
 	bx lr
@@ -8346,8 +8346,8 @@ func_0204EC24: @ 0x0204EC24
 data_0204EC30: @ 0x0204EC30
 	.word 0x021B5780
 
-	arm_func_start func_0204EC34
-func_0204EC34: @ 0x0204EC34
+	arm_func_start Wireless_OnSetMpFrequency
+Wireless_OnSetMpFrequency: @ 0x0204EC34
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -8369,8 +8369,8 @@ data_0204EC68: @ 0x0204EC68
 data_0204EC6C: @ 0x0204EC6C
 	.word 0x020BC4D4
 
-	arm_func_start func_0204EC70
-func_0204EC70: @ 0x0204EC70
+	arm_func_start Wireless_SetMpFrequency
+Wireless_SetMpFrequency: @ 0x0204EC70
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, data_0204ECA0
@@ -8385,13 +8385,13 @@ func_0204EC70: @ 0x0204EC70
 	pop {r4, pc}
 	.global data_0204ECA0
 data_0204ECA0: @ 0x0204ECA0
-	.word func_0204EC34
+	.word Wireless_OnSetMpFrequency
 	.global data_0204ECA4
 data_0204ECA4: @ 0x0204ECA4
 	.word 0x021B5780
 
-	arm_func_start func_0204ECA8
-func_0204ECA8: @ 0x0204ECA8
+	arm_func_start Wireless_SetAppEntryFlag
+Wireless_SetAppEntryFlag: @ 0x0204ECA8
 	push {r3, lr}
 	ldr r1, data_0204ECE8
 	ldr r2, [r1, #0x100]
@@ -8431,8 +8431,8 @@ func_0204ECF8: @ 0x0204ECF8
 data_0204ED08: @ 0x0204ED08
 	.word 0x021B5780
 
-	arm_func_start func_0204ED0C
-func_0204ED0C: @ 0x0204ED0C
+	arm_func_start Wireless_FindChildMac
+Wireless_FindChildMac: @ 0x0204ED0C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	cmp r0, #0
 	moveq r0, #0
@@ -8497,10 +8497,10 @@ func_0204ED0C: @ 0x0204ED0C
 data_0204EDE8: @ 0x0204EDE8
 	.word 0x021B5814
 
-	arm_func_start func_0204EDEC
-func_0204EDEC: @ 0x0204EDEC
+	arm_func_start Wireless_IsSharedDataComplete
+Wireless_IsSharedDataComplete: @ 0x0204EDEC
 	push {r3, lr}
-	bl func_0204EB24
+	bl Wireless_GetOwnAid
 	cmp r0, #0
 	movne r0, #1
 	popne {r3, pc}
@@ -8519,8 +8519,8 @@ data_0204EE20: @ 0x0204EE20
 data_0204EE24: @ 0x0204EE24
 	.word 0x021B5980
 
-	arm_func_start func_0204EE28
-func_0204EE28: @ 0x0204EE28
+	arm_func_start Wireless_OnSetLifeTime
+Wireless_OnSetLifeTime: @ 0x0204EE28
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #1
@@ -8532,14 +8532,14 @@ func_0204EE28: @ 0x0204EE28
 	ldrh r0, [r0, #6]
 	cmp r0, #1
 	bne .L_0204EE6C
-	bl func_0204CCC0
+	bl Wireless_SetParentParam
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
 	bl Wireless_SetSysState
 	pop {r4, pc}
 .L_0204EE6C:
-	bl func_0204D8B4
+	bl Wireless_StartChild
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #9
@@ -8549,8 +8549,8 @@ func_0204EE28: @ 0x0204EE28
 data_0204EE84: @ 0x0204EE84
 	.word 0x021B5780
 
-	arm_func_start func_0204EE88
-func_0204EE88: @ 0x0204EE88
+	arm_func_start Wireless_SetLifeTime
+Wireless_SetLifeTime: @ 0x0204EE88
 	push {r3, lr}
 	mov r0, #3
 	bl Wireless_SetSysState
@@ -8568,13 +8568,13 @@ func_0204EE88: @ 0x0204EE88
 	pop {r3, pc}
 	.global data_0204EEC4
 data_0204EEC4: @ 0x0204EEC4
-	.word func_0204EE28
+	.word Wireless_OnSetLifeTime
 	.global data_0204EEC8
 data_0204EEC8: @ 0x0204EEC8
 	.word 0x0000FFFF
 
-	arm_func_start func_0204EECC
-func_0204EECC: @ 0x0204EECC
+	arm_func_start Wireless_SetFatalError
+Wireless_SetFatalError: @ 0x0204EECC
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0xa

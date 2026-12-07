@@ -2917,7 +2917,7 @@ SaveData_StartWrite: @ 0x0203A598
 	str r3, [r4, #0x70]
 	bl MIi_CpuCopy16
 	ldr r0, data_0203A90C
-	bl func_020598F4
+	bl GameData_CountCollectedAvatarItems
 	strh r0, [r4, #0x74]
 	mov r0, #0
 	strh r0, [r4, #0x10]

@@ -363,9 +363,9 @@ Map10_Update: @ 0x0224EA30
 	str r0, [r4, #0x154]
 .L_0224EC88:
 	ldr r0, ov14_data_0224ECD0
-	bl func_02059B10
+	bl Camera_Step
 	ldr r0, ov14_data_0224ECD0
-	bl func_02059B10
+	bl Camera_Step
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_0224ECA0:

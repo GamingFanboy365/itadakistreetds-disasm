@@ -936,20 +936,20 @@
 	.type BuiltinWinFrame_Load, %function
 	.set BuiltinWinFrame_Draw, 0x02055A2C
 	.type BuiltinWinFrame_Draw, %function
-	.set func_020591D8, 0x020591D8
-	.type func_020591D8, %function
-	.set func_020593F0, 0x020593F0
-	.type func_020593F0, %function
-	.set func_0205954C, 0x0205954C
-	.type func_0205954C, %function
-	.set func_0205998C, 0x0205998C
-	.type func_0205998C, %function
+	.set GameData_SetupPlayers, 0x020591D8
+	.type GameData_SetupPlayers, %function
+	.set GameData_SetupExtraCharas, 0x020593F0
+	.type GameData_SetupExtraCharas, %function
+	.set GameData_FormatText, 0x0205954C
+	.type GameData_FormatText, %function
+	.set GameData_ShouldWarnLowBattery, 0x0205998C
+	.type GameData_ShouldWarnLowBattery, %function
 	.set Camera_InitFromPreset, 0x020599DC
 	.type Camera_InitFromPreset, %function
 	.set Camera_Update, 0x02059AB4
 	.type Camera_Update, %function
-	.set func_02059B10, 0x02059B10
-	.type func_02059B10, %function
+	.set Camera_Step, 0x02059B10
+	.type Camera_Step, %function
 	.set Camera_Apply, 0x02059B2C
 	.type Camera_Apply, %function
 	.set Camera_GetGoal, 0x02059BBC
@@ -974,20 +974,20 @@
 	.type Camera_LookAtSquare, %function
 	.set Camera_LookAtDistrict, 0x02059D50
 	.type Camera_LookAtDistrict, %function
-	.set func_02059DA0, 0x02059DA0
-	.type func_02059DA0, %function
+	.set Camera_SetGoalXZAndSnap, 0x02059DA0
+	.type Camera_SetGoalXZAndSnap, %function
 	.set Camera_SnapToGoal, 0x02059DC0
 	.type Camera_SnapToGoal, %function
-	.set func_02059DF4, 0x02059DF4
-	.type func_02059DF4, %function
-	.set func_0205B63C, 0x0205B63C
-	.type func_0205B63C, %function
-	.set func_0205B66C, 0x0205B66C
-	.type func_0205B66C, %function
-	.set func_0205B690, 0x0205B690
-	.type func_0205B690, %function
-	.set func_0205B70C, 0x0205B70C
-	.type func_0205B70C, %function
+	.set Camera_StartTimedMove, 0x02059DF4
+	.type Camera_StartTimedMove, %function
+	.set LineGraph_Init, 0x0205B63C
+	.type LineGraph_Init, %function
+	.set LineGraph_ClearChars, 0x0205B66C
+	.type LineGraph_ClearChars, %function
+	.set LineGraph_WriteScreen, 0x0205B690
+	.type LineGraph_WriteScreen, %function
+	.set LineGraph_PlotPlayerRecord, 0x0205B70C
+	.type LineGraph_PlotPlayerRecord, %function
 	.set NNS_FndInitList, 0x0205BD84
 	.type NNS_FndInitList, %function
 	.set NNS_FndAppendListObject, 0x0205BDC8
@@ -998,8 +998,8 @@
 	.type NNS_FndRemoveListObject, %function
 	.set NNS_FndGetNextListObject, 0x0205BF30
 	.type NNS_FndGetNextListObject, %function
-	.set func_0205BF5C, 0x0205BF5C
-	.type func_0205BF5C, %function
+	.set NNS_FndGetNthListObject, 0x0205BF5C
+	.type NNS_FndGetNthListObject, %function
 	.set NNS_FndCreateFrmHeapEx, 0x0205C9B8
 	.type NNS_FndCreateFrmHeapEx, %function
 	.set NNS_FndDestroyFrmHeap, 0x0205C9F0

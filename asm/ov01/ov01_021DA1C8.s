@@ -2687,7 +2687,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	orr r0, r2, r0
 	str r0, [r6, #0x58]
 	ldr r0, ov01_data_021DCAC8
-	bl func_020598F4
+	bl GameData_CountCollectedAvatarItems
 	ldr r1, [r6, #0x5c]
 	lsl r0, r0, #0x18
 	bic r1, r1, #0xff000
@@ -4622,7 +4622,7 @@ AvatarTradeWl_TickTimeout: @ 0x021DDE70
 	bl Comm_DisconnectErrorScreen
 	b .L_021DDEC8
 .L_021DDEBC:
-	bl func_0204E054
+	bl Wireless_GetConnectedBitmap
 	add r1, r4, #0x100
 	strh r0, [r1, #0x82]
 .L_021DDEC8:
@@ -4662,7 +4662,7 @@ AvatarTradeWl_OnCommError: @ 0x021DDEFC
 	rsbeq r5, r5, #0
 	moveq r4, #1
 	beq .L_021DDF9C
-	bl func_0204E9C8
+	bl Wireless_Reset
 	cmp r5, #7
 	beq .L_021DDF7C
 	cmp r5, #0x14
@@ -4827,7 +4827,7 @@ AvatarTradeWl_ProcessLostMembers: @ 0x021DE048
 	cmp r0, #0
 	beq .L_021DE164
 	mov r0, r8
-	bl func_0204C9AC
+	bl MbParent_GetChildInfo
 	cmp r0, #0
 	moveq r0, #0
 	cmp r0, #0
@@ -4903,18 +4903,18 @@ AvatarTradeWl_ProcessLostMembers: @ 0x021DE048
 	mov r4, #1
 	mov r0, #2
 	mov r5, r4
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	cmp r0, #0
 	bne .L_021DE290
 	mov r0, #3
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	cmp r0, #0
 	moveq r5, #0
 .L_021DE290:
 	cmp r5, #0
 	bne .L_021DE2A8
 	mov r0, #4
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	cmp r0, #0
 	moveq r4, #0
 .L_021DE2A8:
@@ -5436,13 +5436,13 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	cmp r0, #0
 	beq .L_021DE93C
 	ldr r0, ov01_data_021DE9C8
-	bl func_0204CB38
+	bl MbParent_SetConnectCallback
 	ldr r0, ov01_data_021DE9CC
-	bl func_0204CB48
+	bl MbParent_SetDisconnectCallback
 	ldr r0, ov01_data_021DE9D0
-	bl func_0204CB58
+	bl MbParent_SetErrorCallback
 	ldr r0, ov01_data_021DE9D4
-	bl func_0204CB68
+	bl MbParent_SetRequestCallback
 .L_021DE93C:
 	mov r0, #2
 	bl func_0209A220
@@ -6141,7 +6141,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bne .L_021DF224
 	ldrb r1, [r6, r7]
 	mov r0, r4
-	bl func_020594BC
+	bl GameData_SwapCharaEntries
 	ldrb r1, [r6, r7]
 	ldrb r0, [r6, sb]
 	strb r0, [r6, r7]
@@ -6160,29 +6160,29 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl AvatarTradeWl_SetState
 	b .L_021E0894
 .L_021DF248:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021DF260
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021DF268
 .L_021DF260:
 	mov r0, #1
 	b .L_021DF29C
 .L_021DF268:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021DF288
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021DF298
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021DF298
 .L_021DF288:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021DF298
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021DF298:
 	mov r0, #0
 .L_021DF29C:
@@ -6408,7 +6408,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bne .L_021DF5EC
 	mov r0, fp
 	mov r1, sb
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	b .L_021DF660
 .L_021DF5EC:
 	mov r0, #0x1c
@@ -6478,18 +6478,18 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	sub r3, r0, #1
 	bl Comm_DisconnectErrorScreen
 .L_021DF6E4:
-	bl func_0204C33C
+	bl MbParent_IsAllBootable
 	cmp r0, #0
 	beq .L_021E0894
 	mov r0, #0
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	add r1, r4, #0x100
 	strh r0, [r1, #0x82]
 	mov r0, #6
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	add r1, r4, #0x100
 	strh r0, [r1, #0x84]
-	bl func_0204C39C
+	bl MbParent_StartRebootAll
 	mov r0, #0x16
 	bl AvatarTradeWl_SetState
 	bl AvatarTradeWl_ResetTimeout
@@ -6508,7 +6508,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	sub r3, r0, #1
 	bl Comm_DisconnectErrorScreen
 .L_021DF754:
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #5
 	moveq r0, #1
 	movne r0, #0
@@ -6534,8 +6534,8 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 .L_021DF7A8:
 	lsl r0, r7, #0x10
 	lsr r0, r0, #0x10
-	bl func_0204CAE4
-	bl func_0204ED0C
+	bl MbParent_GetChildMac
+	bl Wireless_FindChildMac
 	cmp r0, #0
 	orrne r0, r6, r5, lsl r7
 	lslne r0, r0, #0x10
@@ -6558,7 +6558,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	cmp r0, #1
 	movne r0, #0
 	bne .L_021DF818
-	bl func_0204BEFC
+	bl WirelessFs_GetState
 	cmp r0, #2
 	moveq r0, #1
 	movne r0, #0
@@ -6611,7 +6611,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl Comm_DisconnectErrorScreen
 	b .L_021E0894
 .L_021DF8C8:
-	bl func_0204E054
+	bl Wireless_GetConnectedBitmap
 	add r1, r4, #0x100
 	strh r0, [r1, #0x82]
 	mov r0, r4
@@ -6622,35 +6622,35 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl AvatarTradeWl_SetState
 	b .L_021E0894
 .L_021DF8F0:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021DF908
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021DF910
 .L_021DF908:
 	mov r0, #1
 	b .L_021DF944
 .L_021DF910:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021DF930
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021DF940
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021DF940
 .L_021DF930:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021DF940
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021DF940:
 	mov r0, #0
 .L_021DF944:
 	cmp r0, #0
 	beq .L_021E0894
-	bl func_0204BDA0
+	bl WirelessFs_End
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x74]
@@ -6761,13 +6761,13 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 .L_021DF9F4:
 	mla r1, r7, r5, r6
 	mov r0, r7
-	bl func_0204CB78
+	bl MbParent_SetChildMac
 	add r7, r7, #1
 .L_021DFA04:
 	cmp r7, #4
 	blt .L_021DF9F4
 	mov r0, #1
-	bl func_0204A21C
+	bl MbParentComm_SetAcceptKnownChildren
 	mov r0, #0x1b
 	bl AvatarTradeWl_SetState
 	ldr r0, ov01_data_021DF980
@@ -6775,7 +6775,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	cmp r0, #0
 	bne .L_021E0894
 	mov r0, #1
-	bl func_0204EC70
+	bl Wireless_SetMpFrequency
 	mov r0, #1
 	str r0, [r4, #0x164]
 	bl AvatarTradeWl_ResetTimeout
@@ -6811,7 +6811,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	b .L_021DFAC0
 .L_021DFAB0:
 	mla r0, sb, r5, r7
-	bl func_0204ED0C
+	bl Wireless_FindChildMac
 	strb r0, [r6, sb]
 	add sb, sb, #1
 .L_021DFAC0:
@@ -6846,7 +6846,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	bne .L_021DFB48
 	ldrb r1, [r8, sb]
 	mov r0, r5
-	bl func_020594BC
+	bl GameData_SwapCharaEntries
 	ldrb r1, [r8, sb]
 	ldrb r0, [r8, sl]
 	strb r0, [r8, sb]
@@ -7013,7 +7013,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	b .L_021DFFE0
 .L_021DFD94:
 	mov r0, sl
-	bl func_0204CAE4
+	bl MbParent_GetChildMac
 	cmp r0, #0
 	mov r0, r4
 	ldr r2, [r0]
@@ -7056,7 +7056,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	b .L_021DFFD8
 .L_021DFE3C:
 	add r0, r6, #8
-	bl func_0204C9E0
+	bl MbParent_FindChildByMac
 	mov r0, #6
 	mul r0, sl, r0
 	ldrb r1, [r6, #8]
@@ -7452,7 +7452,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	ldreq r0, [r0]
 	cmpeq r0, #1
 	bne .L_021E0410
-	bl func_0204C420
+	bl MbParent_Cancel
 .L_021E0410:
 	mov r0, #0xe
 	bl AvatarTradeWl_SetState
@@ -7570,7 +7570,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	ldrh r0, [r1]
 	ldr r0, [sp, #0xc]
 	strh r0, [r1]
-	bl func_0204E9E4
+	bl Wireless_Finalize
 	mov r0, #0xf
 	bl AvatarTradeWl_SetState
 	b .L_021E0894
@@ -7582,36 +7582,36 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	movne r0, #0
 	cmp r0, #0
 	beq .L_021E05F8
-	bl func_0204C79C
+	bl MbParent_GetState
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	cmp r0, #0
 	beq .L_021E0894
 .L_021E05F8:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021E0610
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021E0618
 .L_021E0610:
 	mov r0, #1
 	b .L_021E064C
 .L_021E0618:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021E0638
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021E0648
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021E0648
 .L_021E0638:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021E0648
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021E0648:
 	mov r0, #0
 .L_021E064C:
@@ -7651,35 +7651,35 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	ldrh r0, [r0, #0xa]
 	cmp r0, #5
 	bne .L_021E06E8
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	moveq r0, #1
 	movne r0, #0
 	b .L_021E073C
 .L_021E06E8:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021E0700
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021E0708
 .L_021E0700:
 	mov r0, #1
 	b .L_021E073C
 .L_021E0708:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021E0728
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021E0738
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021E0738
 .L_021E0728:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021E0738
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021E0738:
 	mov r0, #0
 .L_021E073C:
@@ -7750,29 +7750,29 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	bl AvatarTradeWl_SetState
 	b .L_021E0894
 .L_021E0830:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021E0848
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021E0850
 .L_021E0848:
 	mov r0, #1
 	b .L_021E0884
 .L_021E0850:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021E0870
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021E0880
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021E0880
 .L_021E0870:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021E0880
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021E0880:
 	mov r0, #0
 .L_021E0884:
@@ -8626,7 +8626,7 @@ AvatarTradeWl_DrawMode5: @ 0x021E1234
 .L_021E1388:
 	ldr r0, [sp, #4]
 	ldrb r0, [r0, sb]
-	bl func_0204C9AC
+	bl MbParent_GetChildInfo
 	ldr r1, [sp, #4]
 	cmp r0, #0
 	ldrb sl, [r1, sb]

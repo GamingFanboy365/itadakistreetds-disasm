@@ -7400,7 +7400,7 @@ MBi_CommChildCallback: @ 0x0201E0A0
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
 	bxeq lr
-	bl func_0201EA38
+	bl MBFi_EndComplete
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -7623,7 +7623,7 @@ func_0201E440: @ 0x0201E440
 	ldr r0, [r0, #0xf04]
 	cmp r0, #0
 	beq .L_0201E4A0
-	bl func_0201EA38
+	bl MBFi_EndComplete
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -7659,8 +7659,8 @@ func_0201E4BC: @ 0x0201E4BC
 data_0201E4F8: @ 0x0201E4F8
 	.word func_0201E440
 
-	arm_func_start func_0201E4FC
-func_0201E4FC: @ 0x0201E4FC
+	arm_func_start MB_FakeEndScan
+MB_FakeEndScan: @ 0x0201E4FC
 	ldr r1, data_0201E524
 	mov r3, #0
 	ldr r0, [r1]
@@ -8000,8 +8000,8 @@ data_0201E928: @ 0x0201E928
 data_0201E92C: @ 0x0201E92C
 	.word func_0201E754
 
-	arm_func_start func_0201E930
-func_0201E930: @ 0x0201E930
+	arm_func_start MB_FakeStartScanParent
+MB_FakeStartScanParent: @ 0x0201E930
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r3, data_0201E9A0
@@ -8063,8 +8063,8 @@ func_0201E9A4: @ 0x0201E9A4
 data_0201EA00: @ 0x0201EA00
 	.word 0x020D2408
 
-	arm_func_start func_0201EA04
-func_0201EA04: @ 0x0201EA04
+	arm_func_start MB_FakeSetCStateCallback
+MB_FakeSetCStateCallback: @ 0x0201EA04
 	push {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -8078,16 +8078,16 @@ func_0201EA04: @ 0x0201EA04
 data_0201EA28: @ 0x0201EA28
 	.word 0x020D2408
 
-	arm_func_start func_0201EA2C
-func_0201EA2C: @ 0x0201EA2C
+	arm_func_start MB_FakeGetWorkSize
+MB_FakeGetWorkSize: @ 0x0201EA2C
 	ldr r0, data_0201EA34
 	bx lr
 	.global data_0201EA34
 data_0201EA34: @ 0x0201EA34
 	.word 0x00005F20
 
-	arm_func_start func_0201EA38
-func_0201EA38: @ 0x0201EA38
+	arm_func_start MBFi_EndComplete
+MBFi_EndComplete: @ 0x0201EA38
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0201EA78
@@ -8111,8 +8111,8 @@ data_0201EA78: @ 0x0201EA78
 data_0201EA7C: @ 0x0201EA7C
 	.word 0x020D2404
 
-	arm_func_start func_0201EA80
-func_0201EA80: @ 0x0201EA80
+	arm_func_start MB_FakeEnd
+MB_FakeEnd: @ 0x0201EA80
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_0201EB9C
@@ -8186,7 +8186,7 @@ func_0201EA80: @ 0x0201EA80
 	addne sp, sp, #4
 	ldmne sp!, {lr}
 	bxne lr
-	bl func_0201EA38
+	bl MBFi_EndComplete
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -8201,7 +8201,7 @@ func_0201EA80: @ 0x0201EA80
 	ldm sp!, {lr}
 	bx lr
 .L_0201EB7C:
-	bl func_0201EA38
+	bl MBFi_EndComplete
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -8215,8 +8215,8 @@ func_0201EA80: @ 0x0201EA80
 data_0201EB9C: @ 0x0201EB9C
 	.word 0x020D2408
 
-	arm_func_start func_0201EBA0
-func_0201EBA0: @ 0x0201EBA0
+	arm_func_start MB_FakeInit
+MB_FakeInit: @ 0x0201EBA0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r3, data_0201EC38

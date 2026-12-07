@@ -1337,8 +1337,8 @@ ov01 021F3C10 Park_StartSettingsAndSave      # C33, C35/36/52
 ov01 022088E0 SceneRuleSettings_LoadMainGfx  # main BG files (G2_GetBG1CharPtr), MsgPanel_Init, first message P42 or W109/110; called by SceneRuleSettings_SetupGfx
 ov01 02220DA8 Park_AskDiscardCard            # P113
 ov01 022210F4 Park_AskDiscardCard2           # P113
-arm9 0205AAA0 Comm_ShowDisconnecting         # W57 disconnecting, W58 disconnected
-arm9 0205B364 Comm_WaitForMembers            # W22
+arm9 0205AAA0 SceneCommError_Update          # update slot given to Scene_SetNext by SceneCommError_Enter; CommErrMsg_Update / IsDone, scene state; W57, W58
+arm9 0205B364 SceneCommError_LoadGfx         # /Other_scene/lobby/lobby_bg_s.icl, lobby_bg_u.icg, p_bg_main_msg_frame.isc, lobby_bg_u1/u2.isc; MsgPanel_Init, MsgPanel_ShowTypedMsg W22; only caller SceneCommError_SetupGfx
 
 # --- board state (ov00) and players. Board game state at 0x02228CD8: +0x38
 #     current player, +0x224 player table (4). Player: +0x160 owner id (square
@@ -1465,7 +1465,7 @@ arm9 02005130 Gfx_LookAt                 # (eye, up, target, load, out or NULL):
 arm9 020310BC Camera_UpdateEye           # eye = target + distance along angles +0x34/+0x36 (sin/cos table 0x020AF370); up from the angles; side = normalise(.. x up)
 arm9 02059B2C Camera_Apply               # Camera_UpdateEye, copies eye/target/up to 0x021BF3F4+0x240, Gfx_LookAt(eye, up, target, 0, 0x021BF440)
 arm9 020599DC Camera_InitFromPreset      # (cam, x, z, preset): goal from the 0x14-byte entry at 0x020B9274, offset = its x/z, target x/z = args; copies goal to current
-arm9 02059AB4 Camera_Update              # goal x/z = followed object - offset; func_02059F4C while +0x9A > 0; +0x80 = Camera_StepToGoal(goal, cam); returns +0x80
+arm9 02059AB4 Camera_Update              # goal x/z = followed object - offset; Camera_StepTimedMove while +0x9A > 0; +0x80 = Camera_StepToGoal(goal, cam); returns +0x80
 arm9 02059BBC Camera_GetGoal             # (cam, out): goal target, distance, angles, followed object, offset
 arm9 02059C60 Camera_SetGoal             # (cam, params, set_target): distance, angles, y; with set_target, x/z = params - offset and no followed object
 arm9 02059C04 Camera_SetGoalAll          # Camera_SetGoal(cam, params, 1) + followed object and offset from params +0x14/+0x18/+0x1C
@@ -2889,7 +2889,7 @@ ov01 021E19F4 SceneAvatarTradeWl_LoadMainGfx # atrade_bg_u00_frame_wl / trade1, 
 ov01 021E1CA0 SceneAvatarTradeWl_LoadWaitMemberGfx  # atrade_bg_u00_wait_member.isc (main engine)
 ov01 021E1E68 SceneAvatarTradeWl_LoadWaitGfx # atrade_bg_u, msg frame (main engine); MsgPanel W22
 ov01 021E1FE4 SceneAvatarTradeWl_LoadSubGfx  # atrade_bg_s00 / s01_wl, v64_atrade_obj (G2S_GetBG0CharPtr)
-ov01 021E237C AvatarTradeWl_ShowDownloadPlayNotice  # TextBox + BuiltinWinFrame, prints W158 (download play differences)
+ov01 021E237C AvatarTradeWl_ShowDownloadPlayNotice  # TextBox + BuiltinWinFrame, prints W158
 ov01 021E5450 SceneLobbyGroup_SetupGfx
 ov01 021E55A4 SceneLobbyGroup_LoadMainGfx    # lobby_bg_u, lobby_obj_anim, msg frame (G2_GetBG1/BG2CharPtr)
 ov01 021E5924 SceneLobbyGroup_LoadSubGfx     # lobby_bg_s0/s1, usage_s/usage_m (G2S_GetBG0CharPtr)
@@ -2955,7 +2955,7 @@ ov01 021F2AD8 Park_RecordsMenuInput          # 2 entries, C17+cursor; B back to 
 ov01 021F2CA4 Park_CollectionMenuInput       # 3 entries, C19+cursor; C22; B back to C11+
 ov01 021F2F3C Park_CommMenuInput             # 5 entries, C23+cursor / C29; friend code submenu C27+
 ov01 021F3EE0 Park_ShopMenuInput                 # 4 entries, S6+cursor (buy / sell / dress up / quit)
-ov01 021F408C Park_HelpMenuInput             # 6 entries, C54+cursor, C16 back
+ov01 021F408C Park_HelpMenuInput             # 6 entries, C54+cursor, C16
 ov01 021F4974 Park_ShowMsgAndSetState        # (msg_id, state, now, allow_b): MsgPanel_ShowTypedMsg + hub state at once, or after A (SE 0x8F) / B (SE 0x90)
 ov01 021F5D00 Park_SaveStep                  # step +0xA4 of 0x0224703C: save (SaveData_StartWrite/0203A918), WifiData_StartWrite/PollWrite User, FriendList, FriendRecords; 1 when done
 # --- opponent select / free slot / tour / friends / new member
@@ -3526,7 +3526,7 @@ ov02 021D2D78 Result_BuildPage8               # result_sys_bg.icl, per-player va
 ov02 021D3080 Result_DrawPage8                # state 8 draw: result_info_all rects
 ov02 021D32F8 Result_BuildPage9               # entering state 9 (from 8, 10)
 ov02 021D35FC Result_DrawPage9                # state 9 draw: result_info_all2 rects
-ov02 021D388C Result_BuildPage10              # func_0205B63C/func_0205B70C, Result_GetPlayerRank; entering state 10 (from 9)
+ov02 021D388C Result_BuildPage10              # LineGraph_Init/LineGraph_PlotPlayerRecord, Result_GetPlayerRank; entering state 10 (from 9)
 ov02 021D3E34 Result_DrawPage10               # draw for states 10 and 11
 ov02 021D4114 Result_BuildStageClearInfo      # Result_GetPlayerRank, swprintf of strings 0x021E5928/0x021E5944 with the stage; entering state 11
 ov02 021D451C Result_DrawTourJudge            # state 12 draw (Result_DrawBgFrame)
@@ -3564,7 +3564,7 @@ ov02 021D7DA4 Result_UpdateSaveNextStage      # state 21: P82/P83 choices, P78, 
 # --- result scene: tour rewards, ranks, graphics reload, records, comm
 ov02 021D9824 Result_ShowNewCharaComment      # -> state 14: actor of the stage's character, TextBox T(177 + 0x021E47C4[stage])
 ov02 021D9994 Result_ShowNewMap               # -> state 15: Result_LoadMapSprite, TextBox T(205 + 0x021E47EC[stage]), fr_map_256.icl OBJ ext palette, stream 0xF/0xB
-ov02 021D9AD8 Result_ShowNewAvatarPart        # -> state 16: func_0205957C, TextBox T(215+n) or T(235+n), stream 0x16, Result_LoadAvatarPartSprite, result_ava.icl ext palette
+ov02 021D9AD8 Result_ShowNewAvatarPart        # -> state 16: GameData_AddAvatarItem, TextBox T(215+n) or T(235+n), stream 0x16, Result_LoadAvatarPartSprite, result_ava.icl ext palette
 ov02 021D9C44 Result_ShowTourUnlock           # by stage: TextBox T255-T264; -> state 17 and returns 1 when one was shown
 ov02 021D9EC0 Result_PollCommMessages         # 0x021BF238 vtable +0xC/+0x1C per player: types 0x2002/0x2003 -> 0x021E73E4[i], 0x2004 -> 0x021E8380+0x190
 ov02 021DA1D4 Result_LoadSpecialTrophy        # re_<name>_tro.nsbmd (0x021E6484/0x021E648C) via Ov02Model_LoadEx into 0x021E73B0; Result_ShowSpecialAward
@@ -3904,7 +3904,7 @@ ov01 021D02D4 AvatarPart_IdToListIndex       # (kind, id): 0x7F (none) -> 0, els
 ov01 021D0338 AvatarEdit_GetPartListIndex    # (kind): AvatarPart_IdToListIndex of the working copy's part
 ov01 021D03B8 AvatarEdit_SetPart             # (kind, id): byte 0x02244D6B / 6A / 6C / 6D of the working copy
 ov01 021D0444 AvatarEdit_GetPart             # (kind): the same bytes, sign-extended; -1 for other kinds
-ov01 021D04B8 AvatarEdit_Commit              # copies the 8 working bytes 0x02244D68 to 0x021BBCA4, func_02059468(0x021BA624, 0) (refreshes chara entry 0 at 0x021BA810 read by Chara_Load); AvatarShop_CheckDone
+ov01 021D04B8 AvatarEdit_Commit              # copies the 8 working bytes 0x02244D68 to 0x021BBCA4, GameData_CopyProfileToChara(0x021BA624, 0) (refreshes chara entry 0 at 0x021BA810 read by Chara_Load); AvatarShop_CheckDone
 ov01 021D04E8 AvatarPart_GetNameMsgBase      # (kind): avaterPartsName (msg file 8) ids 0x8000 / 0x8034 / 0x8068 / 0x8091
 # --- 3D avatar preview (0x28 bytes): +0 Chara (id 0x19, Mem_AllocRounded(0x148)), +4 its Avatar, +8 rotatable, +0xC angle,
 #     +0x10 zoom rects on, +0x18 pressed rect, +0x1C avatar bytes (0x021BBCA4 at first), +0x20 copy
@@ -3978,7 +3978,7 @@ ov01 021EF814 Park_Draw                      # ScenePark_Update unless state 0x4
 ov01 021F2104 Park_Draw3D                    # Ov01Actor_UpdateAndDraw on +0x20/+0x24, Ov01Model_StepAnims + Ov01Model_Draw(+4), NNS_G3dGlbFlushP, NNS_G3dGeFlushBuffer, 2 -> 0x04000540
 ov01 021F5438 Park_DrawState40               # ScenePark_Update for state 0x40 (set with a typed MsgPanel): Park_Draw3D, MsgPanel, two sprites at x 0x49/0x8F swapped by 0x02246F3C+0x14
 ov01 021F5950 Park_Load3DScene               # (n): frees +4/+0x24; n 0: park_01.nsbmd + .nsbta, 1: park_04.nsbmd, 2: park_07.nsbmd + .nsbta + .nsbma; actor chara 0x14/1/3 -> +0x24
-ov01 021F5C70 Park_CheckLowBattery           # state 2 and func_0205998C(0x021BA624) (PM_GetBattery battery flag, +0x124 not yet set): state 0x67 (Park_Draw shows TextBox 0x02246C10 = P202), +0x124 = 1
+ov01 021F5C70 Park_CheckLowBattery           # state 2 and GameData_ShouldWarnLowBattery(0x021BA624) (PM_GetBattery battery flag, +0x124 not yet set): state 0x67 (Park_Draw shows TextBox 0x02246C10 = P202), +0x124 = 1
 ov01 021F5CB8 Park_ReadYesNoChoice           # MsgPanel_ReadChoice(0x02246D80) 1 -> 0x02246F3C+0x14 = 0, 2 -> 1; after the save questions (Park_SaveGame etc.)
 # --- per-scene Callback8 / Exit helpers (GX_ = main, GXS_ = sub; the main free also destroys the MsgPanel and 3D objects)
 ov01 021F937C SceneMapSelect_LoadMainBgScreens # SceneMapSelect_Callback8: DC_FlushRange, GX_LoadBG1/BG2/BG3Scr
@@ -4235,7 +4235,7 @@ ov00 021D4B90 ChanceCam_LookAtDistrict       # (this, preset, district): kind 3,
 ov00 021D4BC8 ChanceCam_FollowObject         # (this, preset, object): kind 4, Camera_FollowObject
 ov00 021D4C00 ChanceCam_SetPresetOnly        # ChanceCam_SetPreset, kind 5
 ov00 021D4C18 ChanceCam_Stop                 # clears +0x24 bit 0 and the kind, tail Camera_FollowObject(camera)
-ov00 021D4C3C ChanceCam_Update               # while active: stops when 0x02229C9C+0x60 is set; else func_02059B10 x +0x26, stops when camera +0x80 != 0
+ov00 021D4C3C ChanceCam_Update               # while active: stops when 0x02229C9C+0x60 is set; else Camera_Step x +0x26, stops when camera +0x80 != 0
 # --- chance card sprites (0x118 bytes; /sys/obj/chance.knce and .knch)
 ov00 021D4CB0 ChanceCardObj_Construct        # ChanceCardObj_Init, returns this; caller Chance_Begin
 ov00 021D4CD4 ChanceCardObj_Destruct         # ChanceCardObj_Free, returns this; caller Chance_End
@@ -5700,11 +5700,11 @@ ov00 021E05DC BoardMenu_BuildButtons         # ButtonList_Reset(+0x14), BoardMen
 ov00 021E0694 BoardMenu_ResetButtons         # tail call ButtonList_Reset(+0x14)
 ov00 021E06A4 BoardMenu_DrawHelpSprite       # when BoardMenu_IsSlideDone(menu, 1) and +0x50/+0x58: Sprite_AddToDrawList at +0x5C/+0x60, fades BLDALPHA 0x04000052 by +0x64; caller SceneBoard_DrawMain
 ov00 021E0738 BoardMenu_AddButton            # ButtonList_Add(+0x14, x/y, ..., 0x10) for one item
-ov00 021E0784 BoardMenu_GetButton            # (menu, i): func_0205BF5C(ButtonList +0x14 list +0x1370, i)
+ov00 021E0784 BoardMenu_GetButton            # (menu, i): NNS_FndGetNthListObject(ButtonList +0x14 list +0x1370, i)
 ov00 021E07A4 BoardMenu_HighlightButton      # (menu, i): Button_SetHighlighted(BoardMenu_GetButton, 1)
 ov00 021E07CC BoardMenu_PressButton          # (menu, i): Button_Press(BoardMenu_GetButton)
 ov00 021E07F0 BoardMenu_SelectItem           # (menu, &i): skips buttons whose +0x84 has bit 0x10 (Util_IncWrap), BoardMenu_HighlightButton, BoardMenu_MoveCursorToButton(-8), BoardMenu_ShowHelpSprite
-ov00 021E08AC BoardMenu_ReadKeys             # Pad_CursorDec/Pad_CursorInc, Util_IncWrap/Util_DecWrap over the items (func_0205BF5C), BoardMenu_IsSliding, Game_SetCurrentPlayerSubmode; caller Board_ReadStateKeys
+ov00 021E08AC BoardMenu_ReadKeys             # Pad_CursorDec/Pad_CursorInc, Util_IncWrap/Util_DecWrap over the items (NNS_FndGetNthListObject), BoardMenu_IsSliding, Game_SetCurrentPlayerSubmode; caller Board_ReadStateKeys
 ov00 021E0B58 BoardMenu_Update               # BoardMenu_GetButton, BoardMenu_SelectItem, BoardMenu_MoveCursorToButton, BoardMenu_SkipDisabledSubItem, Snd_PlaySe, Board_RequestState, BoardMenu_BuildButtons, BoardScript_SetEndFlag(0); caller Board_UpdateState
 ov00 021E0D24 BoardMenu_AddSubItemButtons    # (menu, flag): ButtonList_Add for the sub items of the current item; flags from Player_OwnsSquareType0C, Board_FirstLotKindWithRoom, Player_CashStockPlusShops75; caller BoardMenu_BuildButtons
 ov00 021E0F8C BoardMenu_SetButtonFlags       # (menu, a, b): Button_SetFlags(a, b) on the +0x4C buttons listed at +0x2C; callers MenuSlideTask_Update, BoardMenu_StartSlide
@@ -5942,7 +5942,7 @@ ov00 021F2624 Exchange_DrawQuadAtSquare      # (obj, square or NULL): Gfx3D_Draw
 ov00 021F2690 Exchange_SetCashAdjustment     # (obj, amount, flag): >= 0 -> +0x104, < 0 -> +0x3C = -amount; +0x44 = +0x40 + +0x3C, +0x10C = +0x108 + +0x104, +0x118 difference; TextSprite_SetValue +0x1A0/+0x1B4/+0x23C/+0x250/+0x264
 ov00 021F2770 Exchange_CanPayValueDifference # d = +0x40 (values of +0x30/+0x34) - +0x108 (values of +0x54/+0x58): d > 0 needs player +0x48 cash + stock >= d, d < 0 needs player +0x24 >= -d; returns 1 if so
 # --- all-players info screen 0x0222AAA4 (/sys/bg/info_all_page1-3.isc, /sys/obj/trans_info_memu.knce, info_all.icg/.icl); +0x14 state (2-4 = page +0x18 + 2)
-ov00 021F2878 InfoAll_Init                   # SpriteMark_Init, clears +0x654..+0x663, func_0205B63C at +0x664; init list SceneBoard_InitObjects with 0x0222AAA4
+ov00 021F2878 InfoAll_Init                   # SpriteMark_Init, clears +0x654..+0x663, LineGraph_Init at +0x664; init list SceneBoard_InitObjects with 0x0222AAA4
 ov00 021F28D0 InfoAll_Free                   # tail call InfoAll_FreeFiles; free list SceneBoard_FreeObjects
 ov00 021F28DC InfoAll_FreeFiles              # Mem_Free of +0x654/+0x658/+0x65C (info_all_page1-3.isc) and +0x660 (trans_info_memu.knce)
 ov00 021F2948 InfoAll_Begin                  # File_LoadToHeap info_all_page1-3.isc, Knce_LoadFile trans_info_memu.knce, info_all.icg/.icl, InfoAll_InitPlayerTexts, InfoAll_SetState(1); caller Turn_ShowStartMessage
@@ -6168,7 +6168,7 @@ ov00 021CF118 ChanceEvt_MoveAgain            # cards 2, 8-0xA, 0x1E, 0x37, 0x38 
 ov00 021CF6B0 ChanceEvt_GiveMoneyToPlayer    # cards 4, 0x27 (CardMsg 3, 38): C7/C8 100G, C65/C66 50G; KyoubaiNameplatePanel 0x0222CBB8, Player_SubCash/Player_AddCash
 ov00 021CF978 ChanceEvt_DiceIncome           # cards 0xB, 0xF, 0x55: C16, C23, C134 (Game_TakeCashFromOthers); Dice_SetVisible(0), Player_AddCash
 ov00 021CFA6C ChanceEvt_Invest               # cards 0xC, 0x24 (CardMsg 11, 35): step 0 returns code 0xA (Invest_Begin in ChanceSub_Start), step 1 returns 0x19
-ov00 021D00E8 ChanceEvt_OwnShopsOneTurnFee   # cards 0x13, 0x19, 0x22, 0x44, 0x67: C30 +30%, C45 half, C157 x2, C56 closed; Board_SetPlayerShopFlags
+ov00 021D00E8 ChanceEvt_OwnShopsOneTurnFee   # cards 0x13, 0x19, 0x22, 0x44, 0x67: a message and a Board_SetPlayerShopFlags value per card (0x13 C30 / 2, 0x19 C45 / 4, 0x44 C157 / 0x20, 0x67 C56 / 1)
 ov00 021D072C ChanceEvt_PlaceExtraChara4     # table entry 28: tail call ChanceEvt_PlaceExtraChara(this, step, +0x28 player, 4)
 ov00 021D138C ChanceEvt_MoveExtraSteps       # cards 0x32-0x34 (CardMsg 49-51): board state +0x5C = [0x0222986C +8], 1 or 2; +0x20 = 3; returns 0x19
 ov00 021D1520 ChanceEvt_StockDividend        # cards 0x3D, 0x3E (CardMsg 60, 61): C87 10% / C89 20% of Player_CalcStockValue, C71, C88/C90; Player_AddCash
@@ -7387,7 +7387,7 @@ arm9 02032294 Mem_InitHeap               # OS arena lo..hi (16-aligned) -> OS_Al
 arm9 02032398 Mem_Resize                 # (ptr, size): NNS_FndResizeForMBlockExpHeap, IRQs off
 arm9 02032410 Mem_GetHeap                # returns [0x0219C6D0]
 arm9 02032420 Mem_GetTotalFreeSize       # NNS_FndGetTotalFreeSizeForExpHeap, IRQs off; 3rd value of the AiRoute heap debug print "%08x-%08x(...:%06x ...:%06x)"
-arm9 02032450 Mem_GetAllocatableSize     # func_0205C7F8(heap, 4) (largest free block for align 4), IRQs off; 4th value of that print
+arm9 02032450 Mem_GetAllocatableSize     # NNS_FndGetAllocatableSizeForExpHeapEx(heap, 4) (largest free block for align 4), IRQs off; 4th value of that print
 arm9 02032484 Mem_GetHeapStart           # [0x0219C6D0] with IRQs off; 1st value of that print
 arm9 020324A4 Mem_GetHeapEnd             # heap header +0x1C with IRQs off; 2nd value of that print
 arm9 020324C8 File_GetLastReadSize       # returns [0x0219C6D4], the byte count stored by the file loaders
@@ -7437,7 +7437,7 @@ arm9 0203384C BuiltinWinFrame_Destruct   # bx lr; vtable 0x020BA5F4[0] (stored i
 arm9 020345F4 BuiltinWinFrame_DeletingDestruct  # vtable 0x020BA5F4[1]: Mem_FreeThunk(this)
 arm9 020340CC Game_LoadSaveAtBoot        # NitroMain: clears 0x021BA7F4, 0x021BA724+8 from [0x027FFC20] & 3; SaveData_StartRead/PollRead, WifiData_*ReadUser/FriendList/FriendRecords; ErrorScreen_ShowAndHalt(1) on failure
 arm9 02034340 Lid_Update                 # 0x027FFFA8 bit 15 set: backup idle and 0x021BA624 bits 0-1 clear -> PM_GoSleepMode, else LCD off (bit 2), Pad_Clear/Touch_Clear, returns 1; open: LCD on / Snd_SetMasterVolume(0x7F)
-arm9 02034434 Comm_ForceDestroy          # comm object [0x021BF238]: vtable +0x68, +0x64(null callback), +0x48; waits on func_0204E064 states; clears the pointer, vtable +0x14 and +4; called by the error screens
+arm9 02034434 Comm_ForceDestroy          # comm object [0x021BF238]: vtable +0x68, +0x64(null callback), +0x48; waits on Wireless_GetSysState states; clears the pointer, vtable +0x14 and +4; called by the error screens
 arm9 02034570 List_EraseRange            # (&out, &count, &first, &last): unlinks the nodes from first up to last, Mem_FreeThunk each, --count; out = last
 # --- character tables
 arm9 02034660 Chara_GetInfo              # (id): id < 0x19 -> 0x020B47E4 + id*0x20, else 0x021BA810 + (id-0x19)*0x34 (the entries Chara_Load reads for avatars)
@@ -8197,10 +8197,10 @@ ov00 02203648 MisePanel_GetSquareLabels      # (panel, square, out[3]): three st
 ov00 02205380 MiseAreaKabuPanel_SetDistrict  # (panel, district): +0x14 = district only while it is nonzero (set by MiseAreaKabuPanel_Open, cleared by Close); caller MisePanel_UpdateTexts
 # --- board rules panel (labels 0x02225EFA..0x02225F18; board data 0x021BA624 +0x128 target amount, +0x12C, +0x10C)
 ov00 02204020 BoardRulesPanel_Init           # tail call SpriteMark_Init; caller SceneBoard_InitObjects
-ov00 02204030 BoardRulesPanel_Open           # MIi_CpuClear32, SpriteMark_Push, TextSprites: map name 0x021BA780, target amount +0x128, +0x12C via func_0205954C and format 0x02225F0E, +0x10C; saves 0x02229030 at +0x14; BoardCursor_ResetSmoothing; callers BoardStartSeq_Update, Turn_ShowStartMessage
+ov00 02204030 BoardRulesPanel_Open           # MIi_CpuClear32, SpriteMark_Push, TextSprites: map name 0x021BA780, target amount +0x128, +0x12C via GameData_FormatText and format 0x02225F0E, +0x10C; saves 0x02229030 at +0x14; BoardCursor_ResetSmoothing; callers BoardStartSeq_Update, Turn_ShowStartMessage
 ov00 0220428C BoardRulesPanel_Draw           # Board_DrawBgWindow twice, the text sprites; caller SceneBoard_DrawMain
 ov00 02204444 BoardRulesPanel_Close          # SpriteMark_Pop, 0x02229030 = +0x14; callers BoardStartSeq_Update, Board_UpdateState
-# --- low-battery panel 0x0222CA48 (shown after func_0205998C(0x021BA624), the check Park_CheckLowBattery uses; closing on A sets board data +0x124 = 1)
+# --- low-battery panel 0x0222CA48 (shown after GameData_ShouldWarnLowBattery(0x021BA624), the check Park_CheckLowBattery uses; closing on A sets board data +0x124 = 1)
 ov00 02205ACC LowBatteryPanel_Open           # SpriteMark_Init/Push, TextSprite 0x02226078, BuiltinWinFrame_Init/Load, TextBox_Init + TextBox_PrintMsg(0x021BA080, G136), TintFade_Start(0x1FF, 0x294A), saves 0x02229030 at +0x28; caller Turn_ShowStartMessage
 ov00 02205BF0 LowBatteryPanel_Draw           # BuiltinWinFrame_Draw, text sprite, TextBox_Draw(0x021BA080); caller SceneBoard_DrawMain
 ov00 02205C4C LowBatteryPanel_Close          # SpriteMark_Pop, TintFade_Start back, TextBox_Close(0x021BA080), 0x02229030 = +0x28; caller Board_UpdateState (timer +0x34 or pad A)
@@ -8300,10 +8300,10 @@ ov01 021CB5DC AvatarShop_FreeLineup          # (obj, data): Mem_Free unless NULL
 ov01 021CB5F4 AvatarShop_PickLineupItem      # (obj, lineup, tab, slot, [sp] step): AvatarShop_DateRandom(100) over the slot's weighted (id, weight) pairs; returns id - 1
 ov01 021CB688 AvatarShop_DateRandom          # (obj, range, -, [sp] steps): RTC_GetDate seed ((year+1)*month+1)*day, LCG 0x5D588B65/0x269EC3 advanced steps times; (r >> 16) * range >> 16
 ov01 021CB71C AvatarShopBuy_CheckPurchase    # on A (+0x18): 2 when the owned count is >= 9, 3 when the price exceeds 0x021BB624+0x67C, else SE 0x8F and 1; 0 without A
-ov01 021CB808 AvatarShopBuy_DoPurchase       # func_020598D4 (money -= price), func_0205957C (count + 1), money and owned-count texts, list entry count + 1
+ov01 021CB808 AvatarShopBuy_DoPurchase       # GameData_SubMoney (money -= price), GameData_AddAvatarItem (count + 1), money and owned-count texts, list entry count + 1
 ov01 021CB8E0 AvatarShopBuy_WearSelected     # AvatarEdit_SetPart(tab, selected id), PartIcon_SetPart on +0x3C[tab], AvatarShop_SetPartNameTexts
 ov01 021CE440 AvatarShopSell_CheckSale       # on A: SE 0x94 and 0 when empty; last copy of a worn part: 2 (tabs 0/1) or 3 (tabs 2/3); else SE 0x8F and 1
-ov01 021CE4FC AvatarShopSell_DoSale          # func_020598A8 (money += sell price), func_02059618 (count - 1), takes off a worn last copy (0x7F), entry count - 1, ShopList_RemoveMarkedEntry at 0
+ov01 021CE4FC AvatarShopSell_DoSale          # GameData_AddMoney (money += sell price), GameData_RemoveAvatarItem (count - 1), takes off a worn last copy (0x7F), entry count - 1, ShopList_RemoveMarkedEntry at 0
 ov01 021CD038 AvatarShopDressUp_BuildOwnedList # per tab: the 50 entries of 0x021BBCAC + tab*0x64 with id != 0x7F and count != 0 -> +0x3F8 arrays and the ShopList counts
 ov01 021CE398 AvatarShopSell_BuildOwnedList  # same code as AvatarShopDressUp_BuildOwnedList with the arrays at +0x600
 ov01 021CD0E0 AvatarShopDressUp_HandleInput  # A: wear the selected part (AvatarEdit_SetPart, PartIcon, names, motion 0xF, SE 0x79/0x68/0xA2), SE 0x94 when empty; Y on tabs 2/3: part 0x7F, SE 0x60
@@ -8404,10 +8404,10 @@ ov01 021D5DF4 ItemTrade_RestoreSubScreen     # passed to func_0209A3EC by ItemTr
 # --- item trade: picks, comm packets and save
 ov01 021D4184 ItemTrade_ClearPicks           # +0x20 = 4 x {4, 0x7F}, +0x12 = 0; ItemTrade_SetupGfx
 ov01 021D41B4 ItemTrade_ClearReceived        # +0x28 = 4 x {4, 0x7F}, +0x14 = +0x16 = 0; ItemTrade_SetupGfx
-ov01 021D41E8 ItemTrade_AddPick              # first free +0x20 slot = {tab, selected id}, +0x12 += 1, func_02059618 (owned count - 1); 2 when the partner count (+0x44) + same picks >= 9; 0 when full
-ov01 021D42DC ItemTrade_ReturnLastPick       # last used +0x20 slot: func_0205957C (owned count + 1), id 0x7F, +0x12 -= 1; 1 when one was returned
+ov01 021D41E8 ItemTrade_AddPick              # first free +0x20 slot = {tab, selected id}, +0x12 += 1, GameData_RemoveAvatarItem (owned count - 1); 2 when the partner count (+0x44) + same picks >= 9; 0 when full
+ov01 021D42DC ItemTrade_ReturnLastPick       # last used +0x20 slot: GameData_AddAvatarItem (owned count + 1), id 0x7F, +0x12 -= 1; 1 when one was returned
 ov01 021D4338 ItemTrade_ReturnAllPicks       # ItemTrade_ReturnLastPick until it returns 0
-ov01 021D4354 ItemTrade_AddReceivedItem      # (obj, i): func_0205957C(0x021BA624, +0x28[i] tab, id); 1 on success
+ov01 021D4354 ItemTrade_AddReceivedItem      # (obj, i): GameData_AddAvatarItem(0x021BA624, +0x28[i] tab, id); 1 on success
 ov01 021D456C ItemTrade_IsWornLastCopy       # selected entry id == the worn part (0x021BBCA4 bytes by tab) and its owned count == 1; ItemTrade_SelectItem
 ov01 021D4614 ItemTrade_PutSendData          # (obj, buf +0x30, flag, data): buf+0 |= flag, +0xC |= 0x80; flag 2 / 4 / 8 copies 2 / 2 / 10 bytes to buf+2 / +4 / +6
 ov01 021D46B4 ItemTrade_SendFlag1            # ItemTrade_PutSendData(+0x30, 1, NULL)
@@ -8432,9 +8432,9 @@ ov01 021D5D9C ItemTrade_PollSave             # SaveData_PollWrite(+0xC4) == 0 ->
 ov01 021D5E4C ItemTrade_BackupOwnedItems     # 4 x Mem_Alloc(0x190) -> 0x02244E20 +8..+0x14, MIi_CpuCopy32 from 0x021BBCAC (+0x64 steps); ItemTrade_Construct
 ov01 021D5EEC ItemTrade_RestoreOwnedItems    # copies the 4 0x02244E20 buffers back to 0x021BBCAC; ItemTrade_Destruct, ItemTrade_RunExchange
 ov01 021D5F50 ItemTrade_FreeOwnedItemsBackup # Mem_Free of 0x02244E20 +8..+0x14
-ov01 021D5FDC ItemTrade_OnCommMemberLost     # comm vtable +0x60 callback (aid, 0xFF all): clears the member's comm buffers; aid 0 -> func_0205A884(0,0,0,0x14) + func_0205A8E0; partner -> SceneTradePartnerLost_Enter
+ov01 021D5FDC ItemTrade_OnCommMemberLost     # comm vtable +0x60 callback (aid, 0xFF all): clears the member's comm buffers; aid 0 -> SceneCommError_SetParams(0,0,0,0x14) + SceneCommError_Enter; partner -> SceneTradePartnerLost_Enter
 ov01 021D63BC ItemTrade_OnWifiCommError      # comm vtable +0x64 when vtable +0x48 == 1: tail call Comm_DisconnectErrorScreen
-ov01 021D63C8 ItemTrade_OnWirelessCommError  # comm vtable +0x64 otherwise: func_0205A884(a, 0, 0, b), func_0205A8E0(0)
+ov01 021D63C8 ItemTrade_OnWirelessCommError  # comm vtable +0x64 otherwise: SceneCommError_SetParams(a, 0, 0, b), SceneCommError_Enter(0)
 ov01 021D2D8C TextSprite_ArrayCtor           # +8 = 0; element ctor passed to func_0202F670 with size 0x14 (ItemTrade_InitListRows, ItemTrade_InitPickTexts, the ov01 static inits)
 # --- item collection (SceneItemCollection; ItemColle object 0x538 bytes, ShopList at +8)
 ov01 021D67E4 ItemColle_Callback8            # SceneItemCollection_Callback8: ItemColle_LoadSubBgScreens, ItemColle_LoadMainBgScreens, Oam_LoadBuffers(3), CopyQueue_Flush
@@ -8456,7 +8456,7 @@ ov01 021D7388 ItemColle_DrawListRows         # Sprite_AddToDrawList of the row t
 ov01 021D753C ItemColle_SetListRows          # row part names (AvatarPart_IdToListIndex, message 8) and owned counts from the scroll top
 ov01 021D76E4 ItemColle_InitPercentText      # TextSprite_InitValue(+0x504, 3 digits), ItemColle_SetPercentText
 ov01 021D7714 ItemColle_DrawPercentText      # (obj, x, y): Sprite_AddToDrawList of the +0x50C sprite
-ov01 021D77B4 ItemColle_SetPercentText       # +0x10 = 100 * entries with bit 0 set (set by func_0205957C on a first add) / tab size 50/50/40/40 (FX_Div); TextSprite_SetValue(+0x504)
+ov01 021D77B4 ItemColle_SetPercentText       # +0x10 = 100 * entries with bit 0 set (set by GameData_AddAvatarItem on a first add) / tab size 50/50/40/40 (FX_Div); TextSprite_SetValue(+0x504)
 ov01 021D78F0 ItemColle_InitPartIcon         # AvatarEdit_Init, AvatarEdit_LoadPalette, PartIcon_Init -> +0x3F8, PartIcon_Place, ItemColle_SetPartIcon code
 ov01 021D79CC ItemColle_SetPartIcon          # PartIcon_SetPart(+0x3F8) to the selected entry, or index 0 when ShopList_IsEmpty or the entry bit 0 is clear
 ov01 021D7A4C ItemColle_DrawPartIcon         # PartIcon_Draw(+0x3F8)
@@ -8551,19 +8551,19 @@ ov01 021DDBF0 ItemTradeChoice_SendCmd        # (obj, cmd, arg): packet low 16 bi
 # --- ov01 avatar trade (local wireless) scene: work 0x02244E44, Update state +0x1C4
 ov01 021DDEE8 AvatarTradeWl_ResetTimeout     # +0x34 = 0 (the AvatarTradeWl_TickTimeout counter)
 ov01 021DDFC4 AvatarTradeWl_OnCommHook5C     # comm vtable +0x5C callback from SceneAvatarTradeWl_Init: member list (+0x50) count 2 -> +0x30 = 1; WlComm_PostMemberEvent(comm, aid, 1)
-ov01 021DE038 AvatarTradeWl_HookCB38         # passed to func_0204CB38 by SceneAvatarTradeWl_Init: AvatarTradeWl_OnCommHook5C(aid, 0)
+ov01 021DE038 AvatarTradeWl_HookCB38         # passed to MbParent_SetConnectCallback by SceneAvatarTradeWl_Init: AvatarTradeWl_OnCommHook5C(aid, 0)
 ov01 021DE048 AvatarTradeWl_ProcessLostMembers # SceneAvatarTradeWl_Update: for aids flagged in +0xC creates a LobbyLeaveTask (vtable 0x0223C810) for the actor, List_Insert; clears the flags
 ov01 021DE4E4 AvatarTradeWl_OnCommMemberLost # comm vtable +0x60 callback from SceneAvatarTradeWl_Init: +0xC |= 1 << aid
-ov01 021DE500 AvatarTradeWl_HookCB48         # passed to func_0204CB48: AvatarTradeWl_OnCommMemberLost(aid, 0)
-ov01 021DE510 AvatarTradeWl_HookCB58         # passed to func_0204CB58: AvatarTradeWl_OnCommError(1, 0)
+ov01 021DE500 AvatarTradeWl_HookCB48         # passed to MbParent_SetDisconnectCallback: AvatarTradeWl_OnCommMemberLost(aid, 0)
+ov01 021DE510 AvatarTradeWl_HookCB58         # passed to MbParent_SetErrorCallback: AvatarTradeWl_OnCommError(1, 0)
 ov01 021DE524 AvatarTradeWl_SetState         # +0x1C4 = r0 (SceneAvatarTradeWl_Update jump table index)
 ov01 021DE534 AvatarTradeWl_AllMembersFlagged # every aid of the comm member list (+0x50) has a nonzero word in 0x02244EC0[aid]
 ov01 021DE5A4 AvatarTradeWl_IdleStoppedActors # 4 actors of 0x022450EC (stride 0x44): not moving -> Ov01Actor_SetAngleAndIdle(0xE000 / 0xA000); returns 1 if none moving
 ov01 021E2500 AvatarTradeWl_InitWork         # List_EraseRange on the task list 0x02244E90, 0x02244EC0[0] = 1 and [1..3] = 0, clears +8..+0x3C/+0x1C8, AvatarTradeWl_ResetTimeout
-ov01 021E2AD8 AvatarTradeWl_HandleWaitInput  # A (comm +0x3C/+0x40): func_0204C2D4 or SendCmd(0x22), SE 0x8F, state 4; B after 60 frames: state 0xD (mode 5) or Snd_PlayStrm(0x14), state 0x11
+ov01 021E2AD8 AvatarTradeWl_HandleWaitInput  # A (comm +0x3C/+0x40): MbParent_StartDownloadAll or SendCmd(0x22), SE 0x8F, state 4; B after 60 frames: state 0xD (mode 5) or Snd_PlayStrm(0x14), state 0x11
 ov01 021E2C50 AvatarTradeWl_UpdateTasks      # task list +0x54: vtable Update, finished tasks removed (List_Remove) and deleted, the member actor (0x022450EC + aid * 0x44) destroyed
 ov01 021E3574 AvatarTradeWl_SendCmd          # (cmd, arg): returns 1 if comm vtable +0x40 is 0; packet low 16 bits = cmd, comm send(arg)
-ov01 021E35F8 AvatarTradeWl_SetMemberText    # passed to func_0204CB68: mode 5 only; func_0204C9AC(aid) record +2 (up to 4 chars) -> TextSprite 0x02245038 + aid * 0x14
+ov01 021E35F8 AvatarTradeWl_SetMemberText    # passed to MbParent_SetRequestCallback: mode 5 only; MbParent_GetChildInfo(aid) record +2 (up to 4 chars) -> TextSprite 0x02245038 + aid * 0x14
 ov01 021E36B4 AvatarTradeWl_HasTaskForMember # task list +0x54: a task with +8 == aid + 1
 ov01 021E3704 AvatarTradeWl_RemoveTaskForMember # List_Remove + deleting destructor on the task with +8 == aid + 1
 ov01 021E3790 AvatarTradeWl_ReleaseSubScreen # func_0209A3EC release callback: Mem_Free 0x02245008 +0x80/+0x84 and work +0x24C
@@ -8582,11 +8582,11 @@ ov01 021E997C AvatarTradeWf_ReleaseSubScreen # func_0209A3EC release callback (s
 ov01 021E99E0 AvatarTradeWf_RestoreSubScreen # func_0209A3EC restore callback: SceneAvatarTradeWf_LoadSubGfx(0)
 # --- ov01 lobby group / Wi-Fi connect scenes
 ov01 021E381C LobbyGroup_OnCommError         # comm vtable +0x64 callback from SceneLobbyGroup_Init: Comm_DisconnectErrorScreen(kind, 0, 0, kind 1 ? -code : code)
-ov01 021E383C LobbyGroup_OnCommMemberLost    # comm vtable +0x60 callback from SceneLobbyGroup_Init: aid == own aid (+0x4C) -> func_0204EECC(-1)
+ov01 021E383C LobbyGroup_OnCommMemberLost    # comm vtable +0x60 callback from SceneLobbyGroup_Init: aid == own aid (+0x4C) -> Wireless_SetFatalError(-1)
 ov01 021E5B68 LobbyGroup_ClearTables         # SceneLobbyGroup_Init: 0x02245954 +0x2C[0..0x20] = -1, 32 entries of 0x18 at 0x02245D10 cleared, 0x02245390 +0x5C8/+0x18 = 0
 ov01 021E5F60 LobbyGroup_UpdateListSelect    # SceneLobbyGroup_Update: copies 32 entries of 0x18, GridCursor_Update, L/R SE 0x93, A SE 0x8F, MsgPanel_ShowTypedMsg; GridCursor_Init + MsgPanel_ShowMsg
 ov01 021E99F0 WfcConnect_SetState            # 0x0224654C +0x188 = r0 (SceneWfcConnect_Update jump table index)
-ov01 021E9A00 WfcConnect_OnCommError         # comm vtable +0x64 callback from SceneWfcConnect_Update: kind 1 -> state 0x13 + func_02059FBC; kind 2 -> Comm_DisconnectErrorScreen
+ov01 021E9A00 WfcConnect_OnCommError         # comm vtable +0x64 callback from SceneWfcConnect_Update: kind 1 -> state 0x13 + CommErrMsg_Start; kind 2 -> Comm_DisconnectErrorScreen
 ov01 021E9A70 WfcConnect_Func582B0Callback   # passed to WifiComm_SetMatchedCallback by SceneWfcConnect_Update: (1, 0) -> WfcConnect_SetState(0x15)
 ov01 021EBE70 WfcConnect_ClearTables         # SceneWfcConnect_Init: 0x022466D4 +0x28[0..0x20] = -1, 0x0224654C +0x18C = 0
 # --- ov01 theme park hub helpers
@@ -8594,7 +8594,7 @@ ov01 021EE594 Ov01BlockOp_Destruct           # vtable 0x0223E230[0]: Mem_Free(+0
 ov01 021F5E80 Ov01BlockOp_DeletingDestruct   # vtable 0x0223E230[1]: as Ov01BlockOp_Destruct + Mem_FreeThunk
 ov01 021F5608 Park_LoadSuspendInfo           # ScenePark_Update: Ov01BlockOp (vtable 0x0223E230), SuspendData_StartRead/PollRead (ErrorScreen_ShowAndHalt on failure), buffer -> 0x021BA624+0x104, 0x1C bytes +0x40 -> 0x021BA74C, 4 records of 0x12C at +0x6D0 -> 0x02248AA4
 ov01 021F5894 Park_SetSpriteCellSet          # (n): Sprite_SetCell on +0x408 sprites 0, 5..11 and 0x1C with row n (0x12 bytes) of the u16 table 0x0223519C
-ov01 021F48EC Friend_OnCommError             # comm vtable +0x64 callback set by Friend_ShowOwnFriendCode: kind 1 -> 0x02246B3C+8 = 0x22, func_02059FA8/func_02059FBC on 0x02246BC8, comm +0x1C = 0xA
+ov01 021F48EC Friend_OnCommError             # comm vtable +0x64 callback set by Friend_ShowOwnFriendCode: kind 1 -> 0x02246B3C+8 = 0x22, CommErrMsg_Init/CommErrMsg_Start on 0x02246BC8, comm +0x1C = 0xA
 ov01 021F5E54 Park_AllocCallback             # passed to func_02089EC8 with Park_FreeCallback: Mem_AllocAligned(size, -align)
 ov01 021F5E68 Park_FreeCallback              # passed to func_02089EC8: Mem_Free(ptr) if not NULL
 ov01 021F5EC4 ParkSaveWork_Destruct          # registered by ScenePark_StaticInit for 0x02246F14: Mem_Free +0x1DC, BlockOp_BaseDestruct on the +0x1D0 op (vtable 0x020BA5E4)
@@ -8757,7 +8757,7 @@ ov01 02226124 Tour_ReadYesNoChoice           # MsgPanel_ReadChoice(0x0224C6B0) 1
 ov01 0222616C Tour_InitSprites               # six Sprite_InitFromKnce + Sprite_StartAnim + Sprite_SetEndMode on the 0x0224C3AC sprites
 # --- ov01 park welcome / member card helpers
 ov01 0222B760 ParkWelcome_ReloadActor        # actor 0x0224DB1C: Ov01Actor_Destruct, NNS_Gfd VRAM states, new Ov01Actor, Ov01Actor_SetPosAndAngle, Ov01Actor_SetMotion
-ov01 0222B80C ParkWelcome_SetOwnCardTexts    # Park_ExplainMemberCard: card texts from the save data 0x021BB624 / 0x021BBC94 (TextSprite_SetString/SetValue, func_020598F4), Sprite_SetCell
+ov01 0222B80C ParkWelcome_SetOwnCardTexts    # Park_ExplainMemberCard: card texts from the save data 0x021BB624 / 0x021BBC94 (TextSprite_SetString/SetValue, GameData_CountCollectedAvatarItems), Sprite_SetCell
 ov01 0222BA0C ParkWelcome_SetSlotCardTexts   # Park_PickNameToErase, SceneParkWelcome_Init/Update: card texts of the 0x0224DF98 entry (_ll_udiv/_ull_mod digits, TextSprite_SetString/SetValue), Sprite_SetCell
 ov01 0222BDA4 ParkWelcome_AllocCallback      # passed to func_02089EC8 with ParkWelcome_FreeCallback: Mem_AllocAligned(size, -align)
 ov01 0222BDB8 ParkWelcome_FreeCallback       # passed to func_02089EC8: Mem_Free(ptr) if not NULL
@@ -9625,7 +9625,7 @@ ov05 0224EDC4 Map01_SetPathTarget   # (map, i): 0x14-byte entry 0x0224F29C[i]: t
 ov06 0224F0F8 Map02_StartEvent   # vt+0x0C (kind 3 from BankPhase_SetState, 4 from MovePhase_SetState): 3 -> state +0x38C = 2, 4 -> 8
 ov06 0224F11C Map02_DoorEvtStart   # state 2: squares +0x39C/+0x39D from square byte +9 (0x0222986C+0x36C set) or ov00_func_021E31A4, +0x3A0 = square +0x39C; board state +0x1AC |= 8; Map02DoorFx_Create(current player, its square, 0) -> +0x3A4
 ov06 0224F1FC Map02_DoorEvtWalkIn   # state 3: current player (0x02228CD8+0x38) Chara_SetMotion(4, 2) + Chara_TurnAndMoveTo its square (+0x1BE) pos, z - 0xC000 (Chara_MoveTo for owner id >= 4)
-ov06 0224F2DC Map02_DoorEvtPlaceAtExit   # state 4: player chara pos = square +0x3A0 pos (z - 0xC000), func_02059DA0(0x02228D88) on it; Map02DoorFx_Create(player, square +0x3A0, 1) -> +0x3A8
+ov06 0224F2DC Map02_DoorEvtPlaceAtExit   # state 4: player chara pos = square +0x3A0 pos (z - 0xC000), Camera_SetGoalXZAndSnap(0x02228D88) on it; Map02DoorFx_Create(player, square +0x3A0, 1) -> +0x3A8
 ov06 0224F38C Map02_DoorEvtWalkOut   # state 5: Chara_SetMotion(5, 1), Chara_TurnAndMoveTo square +0x3A0 pos (Chara_MoveTo for owner id >= 4)
 ov06 0224F454 Map02_DoorEvtWalkToNextSquare   # state 6: Chara_SetMotion(4, 2) + Chara_TurnAndMoveTo square +0x39D; player +0x1BE = +0x39D, +0x1C0 = +0x39C when +0x398 == 0
 ov06 0224F538 Map02_IsDoorOpened   # (map, which): +0x84 of door fx +0x3A4 or +0x3A8 (chosen by which and +0x398); set by Map02DoorFx_Update when the open anim ends
@@ -9670,7 +9670,7 @@ ov12 0224F468 Map08_RideStart   # state 6: mover by current player's square byte
 ov12 0224F5D4 Map08_IsMoverIdle   # mover +0x4EC state +0 == 0; state 7
 ov12 0224F5EC Map08_RideWalkOn   # state 7: player Chara_SetMotion(4, 2), Chara_TurnAndMoveTo mover pos (+0x5C..+0x64) + offset +0x504..+0x50C
 ov12 0224F654 Map08_RideCalcStep   # state 8: +0x520 = 0x3C frames; per-frame x/z steps (end - mover pos) / 0x3C via the divider 0x04000280 -> +0x518/+0x51C
-ov12 0224F6FC Map08_RideStep   # state 9: mover pos += steps, player chara pos = mover pos + offset, func_02059DA0(0x02228D88); returns 1 while frames remain, snaps to +0x510/+0x514 at the end
+ov12 0224F6FC Map08_RideStep   # state 9: mover pos += steps, player chara pos = mover pos + offset, Camera_SetGoalXZAndSnap(0x02228D88); returns 1 while frames remain, snaps to +0x510/+0x514 at the end
 ov12 0224F7AC Map08_RideWalkOff   # end of state 9: +0x4FC = square +0x4F8, Chara_SetMotion(5, 1), Chara_TurnAndMoveTo its pos
 ov12 0224F820 Map08_RideWalkToNextSquare   # state 10: +0x500 = square +0x4F9, Chara_SetMotion(4, 2), Chara_TurnAndMoveTo; player +0x1C0 = +0x4F8, +0x1BE = +0x4F9
 ov12 0224F8A4 Map08_SetMoverState   # (map, mover, state): mover +0 = state; 2 -> Map08_AddBlendAnim(+0x59C) with weights +0x4F4 / 0x1000 - +0x4F4
@@ -9823,7 +9823,7 @@ ov22 02253EBC Tarot_GetCardPos   # (i): TarotCard_GetX | TarotCard_GetY << 16 of
 ov22 02253FB8 Tarot_CountCardsInGroup   # (group): number of the 13 card entries at 0x02255BC0 (0x34 bytes) whose byte 1 equals group
 ov22 02254060 TarotCard_InitFaceSprites   # Sprite_InitFromKnce(knce 0x02256204[data byte 0]) for the sprites 0x022562EC + group*0x38 and 0x022562B4, Sprite_SetCell(byte 0); TarotCard_StartPick
 ov22 02254154 TarotCard_GetCell   # data byte 0 (Sprite_SetCell number in TarotCard_InitFaceSprites; 3 adds an argument in TarotCaption_SetCard)
-ov22 0225416C TarotCard_GetText   # data + 4: UTF-16 format text, formatted by func_0205954C (vswprintf) in TarotCaption_SetCard
+ov22 0225416C TarotCard_GetText   # data + 4: UTF-16 format text, formatted by GameData_FormatText (vswprintf) in TarotCaption_SetCard
 ov22 022541C8 TarotCard_IsRevealed   # +0x34 (set in TarotCard_StateShowFace; TarotCard_HitTest needs 0); SceneCasino4_Update state 5 -> Tarot_DarkenSub
 ov22 022541E4 TarotCard_StartMove   # sprite +0x2C = 0x02256244, state +0xC = TarotCard_StateMove; Tarot_ShuffleCards, SceneCasino4_Update state 2
 ov22 02254200 TarotCard_StartPick   # (card, obj): TarotCard_InitFaceSprites, +0x30 = 1, +0x38 = obj, TarotCard_SetTarget(0x80, 0x60), SE 0x87, state TarotCard_StatePickMove; Tarot_PickCard
@@ -9848,7 +9848,7 @@ ov22 02255074 TarotCaption_GetShownWidth   # Text_MeasureWidth(+0x44), 0 when em
 ov22 0225509C TarotCaption_GetFullWidth   # Text_MeasureWidth(+0x14), -1 when empty; TarotCaption_SetCard, TarotWriter_Start
 ov22 022550C4 TarotCaption_GetX   # +0x74; TarotWriter_Start
 ov22 022550CC TarotCaption_GetY   # +0x78; TarotWriter_Start
-ov22 022550D4 TarotCaption_SetCard   # (caption, card): func_0205954C(0x021BA624, TarotCard_GetText, 0x022281C0+0x24 for cell 3), copy into +0x14, y +0x78 = 8 or 0x38 by group, x +0x74 centred on 0x80, +0x7C = 0, +0x80 = 1
+ov22 022550D4 TarotCaption_SetCard   # (caption, card): GameData_FormatText(0x021BA624, TarotCard_GetText, 0x022281C0+0x24 for cell 3), copy into +0x14, y +0x78 = 8 or 0x38 by group, x +0x74 centred on 0x80, +0x7C = 0, +0x80 = 1
 ov22 0225519C TarotCaption_ShowNextChar   # while +0x80: copies char +0x7C of +0x14 to +0x44, +0x7C += 1, TextSprite_SetString; stops at 0x18 or the end
 ov22 022551FC TarotCaption_ResetSpriteFlags   # text sprite +8 byte +0x11 = 3; Tarot_ResetTextSpriteFlags
 ov22 0225520C TarotCaption_Draw   # Sprite_AddToDrawList of the text sprite +8 at (+0x74, +0x78); Tarot_DrawSprites
@@ -10002,28 +10002,28 @@ arm9 02034430 Comm_NullErrorCallback     # bx lr; passed to comm vt+0x64 by Comm
 arm9 02046760 WlComm_DefaultOnError      # (a, b): Comm_DisconnectErrorScreen(a, 0, 0, b) (as Result_OnWirelessCommError); used when the +0xC error callback is NULL
 arm9 0204679C List_ArrayDtor             # List_Destruct, returns this; element destructor given to func_0202F728/func_0202F868 for the 4 x 0xC lists of WlComm/WifiComm
 arm9 020467B0 List_ArrayCtor             # List_Construct, returns this; element constructor given to func_0202F728 by WlComm_Construct/WifiComm_Construct
-arm9 020467C4 WlComm_Construct           # vtable 0x020BF618 then 0x020BB98C, [0x021BF238] = this; 4 x List_ArrayCtor at +0x120, List_Construct(+0x150), clears buffer pointers; WlChildComm_Construct, func_02049D60
-arm9 02046898 WlComm_Destruct            # vtable 0x020BB98C[0]: func_0204E064 state waits (as Comm_ForceDestroy), clears 0x021BA624 bit 1, Mem_Free buffers, List_Destruct(+0x150), func_0202F868
+arm9 020467C4 WlComm_Construct           # vtable 0x020BF618 then 0x020BB98C, [0x021BF238] = this; 4 x List_ArrayCtor at +0x120, List_Construct(+0x150), clears buffer pointers; MbChildComm_Construct, MbParentComm_Construct
+arm9 02046898 WlComm_Destruct            # vtable 0x020BB98C[0]: Wireless_GetSysState state waits (as Comm_ForceDestroy), clears 0x021BA624 bit 1, Mem_Free buffers, List_Destruct(+0x150), func_0202F868
 arm9 020469E0 WlComm_Delete              # vtable 0x020BB98C[1]: as WlComm_Destruct, then Mem_FreeThunk(this)
-arm9 02046B30 WlComm_DestructBase        # same code as WlComm_Destruct; called by WlChildComm_Destruct/Delete and the 0x020BC1AC destructors
-arm9 02046CCC WlComm_StartBase           # func_0204E40C, func_0204E018(0x352), func_0204EC04(func_02046C78), resets +0x15C..+0x17C, 10 x 0x78 send and 4 x 10 recv buffers (Mem_AllocAligned), sets 0x021BA624 bit 1; vt+8 of both derived classes
-arm9 02046ED8 WlComm_UpdateBase          # jump table on func_0204E064 (0-10): error states call +0xC or WlComm_DefaultOnError; connected: WlComm_SendMemberEvents, WlComm_HandleMemberEventPackets, vt+0x7C
+arm9 02046B30 WlComm_DestructBase        # same code as WlComm_Destruct; called by MbChildComm_Destruct/Delete and the 0x020BC1AC destructors
+arm9 02046CCC WlComm_StartBase           # Wireless_Initialize, Wireless_SetGgid(0x352), Wireless_SetIndCallback(func_02046C78), resets +0x15C..+0x17C, 10 x 0x78 send and 4 x 10 recv buffers (Mem_AllocAligned), sets 0x021BA624 bit 1; vt+8 of both derived classes
+arm9 02046ED8 WlComm_UpdateBase          # jump table on Wireless_GetSysState (0-10): error states call +0xC or WlComm_DefaultOnError; connected: WlComm_SendMemberEvents, WlComm_HandleMemberEventPackets, vt+0x7C
 arm9 0204703C WlComm_CloseEntry          # 0x021A81A0 +8 = 0; mode 0: WM_SetEntry(WlComm_OnCloseEntry, FALSE), other results than 0/2 -> OS_Terminate; mode 1: +8 = 1
 arm9 02047090 WlComm_OnCloseEntry        # WM_SetEntry callback: result +2 == 0 -> 0x021A81A0 +8 = 1, else OS_Terminate
 arm9 020470B8 WlComm_IsEntryClosed       # 0x021A81A0 +8 (set by WlComm_CloseEntry / WlComm_OnCloseEntry); AvatarTradeWl callers
-arm9 020470C8 WlComm_Create              # (mode, unused, arg): deletes the old [0x021BF238] (vt+0x14, vt+4); mode 0: 0x188 bytes + func_02049D60, else 0x48C + WlChildComm_Construct; 0x021A81A0 = mode, +4 = arg
-arm9 020471E0 WlComm_AllocFreeCallback   # (unused, size, ptr): ptr NULL -> Mem_AllocAligned(size, 0x20), else Mem_Free(ptr), 0; passed to func_0204BC48 by WlChildComm_Start and func_02049F4C
-arm9 0204721C WlComm_VBlankTransfer      # vtable 0x020BB98C +0x10 (VBlank_Handler): when vt+0x38 / members: sends the send-list head (func_0204EDEC/func_0204E958), copies other aids' data (func_0204E938) into recv buffers + List_Insert
+arm9 020470C8 WlComm_Create              # (mode, unused, arg): deletes the old [0x021BF238] (vt+0x14, vt+4); mode 0: 0x188 bytes + MbParentComm_Construct, else 0x48C + MbChildComm_Construct; 0x021A81A0 = mode, +4 = arg
+arm9 020471E0 WlComm_AllocFreeCallback   # (unused, size, ptr): ptr NULL -> Mem_AllocAligned(size, 0x20), else Mem_Free(ptr), 0; passed to WirelessFs_StartChild by MbChildComm_Start and MbParentComm_StartWirelessParent
+arm9 0204721C WlComm_VBlankTransfer      # vtable 0x020BB98C +0x10 (VBlank_Handler): when vt+0x38 / members: sends the send-list head (Wireless_IsSharedDataComplete/Wireless_StepDataSharing), copies other aids' data (Wireless_GetSharedData) into recv buffers + List_Insert
 arm9 02047588 List_Remove                # (list, iterator pair, &value): List_EraseRange of every node whose value (+8) equals *value
-arm9 0204764C WlComm_GetMyAid            # vtable 0x020BB98C +0x4C: tail call func_0204EB24; WifiComm_GetMyAid counterpart (DWC_GetMyAID)
+arm9 0204764C WlComm_GetMyAid            # vtable 0x020BB98C +0x4C: tail call Wireless_GetOwnAid; WifiComm_GetMyAid counterpart (DWC_GetMyAID)
 arm9 02047658 WlComm_HasOtherMembers     # vtable 0x020BB98C +0x40: vt+0x54 member mask != 1
-arm9 02047678 WlComm_GetMemberMask       # vtable 0x020BB98C +0x54: func_0204E054(), or'd with func_0204C7AC(0) when 0x021A81A0+4 == 1 and func_0204C79C() not 0/5 (BoardLink_GetCommPlayerMask)
-arm9 020476C8 WlComm_IsReady             # vtable 0x020BB98C +0x38: func_0204E064() == 5
+arm9 02047678 WlComm_GetMemberMask       # vtable 0x020BB98C +0x54: Wireless_GetConnectedBitmap(), or'd with MbParent_GetChildBitmap(0) when 0x021A81A0+4 == 1 and MbParent_GetState() not 0/5 (BoardLink_GetCommPlayerMask)
+arm9 020476C8 WlComm_IsReady             # vtable 0x020BB98C +0x38: Wireless_GetSysState() == 5
 arm9 020476E0 WlComm_QueueSend           # vtable 0x020BB98C +0x2C: (aid): slot +0x15C byte 0 = aid, buffer state 1, header high half = aid, List_Insert into the send list +0x150 with IME off; 0 without a slot
-arm9 020477A4 WlComm_HandleMemberEventPackets  # type 2 packets in the 4 recv lists: +8 == 0 -> func_0204EB54/func_0204EBB4 (by mode), +8 == 1 -> func_0204EB84/func_0204EBE4, with aid +0xC and func_0204EB34(+0x10); List_Remove
+arm9 020477A4 WlComm_HandleMemberEventPackets  # type 2 packets in the 4 recv lists: +8 == 0 -> Wireless_CallChildConnectedCb/Wireless_CallParentConnectedCb (by mode), +8 == 1 -> Wireless_CallChildDisconnectedCb/Wireless_CallParentDisconnectedCb, with aid +0xC and Wireless_SetConnectedBitmap(+0x10); List_Remove
 arm9 020478C0 WlComm_PostMemberEvent     # (comm, aid, flag): parent only: flag 1 -> +0x170 = 1, +0x174 = aid (AvatarTradeWl_OnCommHook5C); 0 -> +0x178 = 1, +0x17C = aid, +0x17E = mask without aid (OnCommMemberLost callers)
 arm9 02047970 WlComm_IsMemberEventPending  # (comm, unused, flag): +0x170 when flag, else +0x178; AvatarTradeWl_ProcessLostMembers
-arm9 02047980 WlComm_SendMemberEvents    # parent: for +0x170 / +0x178 pending events, type 2 packets (+8 = 0 / 1, +0xC = aid, +0x10 = func_0204E054()) via vt+0x18 / vt+0x2C
+arm9 02047980 WlComm_SendMemberEvents    # parent: for +0x170 / +0x178 pending events, type 2 packets (+8 = 0 / 1, +0xC = aid, +0x10 = Wireless_GetConnectedBitmap()) via vt+0x18 / vt+0x2C
 arm9 02047B24 WlComm_GetSendBuffer       # vtable 0x020BB98C +0x18: send list count < 10: first free of the 10 slots (+0x24 + i*8), +0x15C = slot, returns the buffer; else 0
 arm9 02047B8C List_Construct             # List_InitEmpty; called with +0x8C by Ov02Model_Load / Ov01Model_Load and by WlComm/WifiComm
 arm9 02047BA0 List_Destruct              # List_EraseRange over every node (as Ov02List_Destruct); Ov02Model_Free / Ov01Model_Free
@@ -10038,14 +10038,14 @@ arm9 02047E70 WlComm_HasRecvFromAllMembers  # vtable 0x020BB98C +0x34: every mem
 arm9 02047EF0 WlComm_GetMemberAids       # vtable 0x020BB98C +0x50: (comm, &list) -> count: aids 0-3 set in vt+0x54 written to 0x0219CEA8
 arm9 02047F48 WlComm_IsWifi              # vtable 0x020BB98C +0x48: returns 0 (the Wi-Fi vtable 0x020BF0B0 returns 1; ItemTrade_IsWifiComm)
 arm9 02047F50 WlComm_HasFourMembers      # vtable 0x020BB98C +0x44: bits 0-3 all set in vt+0x54
-arm9 02047FAC WlComm_SetHook5C           # vtable 0x020BB98C +0x5C: (comm, callback) to func_0204EB44 (mode 0) or func_0204EBA4 (AvatarTradeWl_OnCommHook5C)
-arm9 02047FD8 WlComm_SetMemberLostCallback  # vtable 0x020BB98C +0x60: (comm, callback) to func_0204EB74 (mode 0) or func_0204EBD4 (ItemTrade_OnCommMemberLost etc.)
+arm9 02047FAC WlComm_SetHook5C           # vtable 0x020BB98C +0x5C: (comm, callback) to Wireless_SetChildConnectedCb (mode 0) or Wireless_SetParentConnectedCb (AvatarTradeWl_OnCommHook5C)
+arm9 02047FD8 WlComm_SetMemberLostCallback  # vtable 0x020BB98C +0x60: (comm, callback) to Wireless_SetChildDisconnectedCb (mode 0) or Wireless_SetParentDisconnectedCb (ItemTrade_OnCommMemberLost etc.)
 arm9 02048004 WlComm_SetErrorCallback    # vtable 0x020BB98C +0x64: +0xC = callback, used by WlComm_UpdateBase
 arm9 0204800C ListIter_Construct         # (it, node): *it = node, returns it; called by List_InitEmpty (as Ov01ListIter_Construct)
-arm9 0204804C WlChildComm_Construct      # WlComm_Construct, vtable 0x020BBFEC, clears 0xC0 bytes at 0x021A8280; WlComm_Create mode 1 (0x48C bytes)
-arm9 02048080 WlChildComm_Destruct       # vtable 0x020BBFEC[0]: Mem_Free(0x021A8240+0xC), WlComm_DestructBase
-arm9 020480C8 WlChildComm_Delete         # vtable 0x020BBFEC[1]: as WlChildComm_Destruct, then Mem_FreeThunk(this)
-arm9 0204826C WlChildComm_Start          # vtable 0x020BBFEC +8: WlComm_StartBase; arg 1 needs boot type 0x027FFC40 == 2 (else OS_Terminate), func_0204BC48(5, func_020471A0, WlComm_AllocFreeCallback); 32 x 0x18 entries at +0x180
+arm9 0204804C MbChildComm_Construct      # WlComm_Construct, vtable 0x020BBFEC, clears 0xC0 bytes at 0x021A8280; WlComm_Create mode 1 (0x48C bytes)
+arm9 02048080 MbChildComm_Destruct       # vtable 0x020BBFEC[0]: Mem_Free(0x021A8240+0xC), WlComm_DestructBase
+arm9 020480C8 MbChildComm_Delete         # vtable 0x020BBFEC[1]: as MbChildComm_Destruct, then Mem_FreeThunk(this)
+arm9 0204826C MbChildComm_Start          # vtable 0x020BBFEC +8: WlComm_StartBase; arg 1 needs boot type 0x027FFC40 == 2 (else OS_Terminate), WirelessFs_StartChild(5, func_020471A0, WlComm_AllocFreeCallback); 32 x 0x18 entries at +0x180
 arm9 02035D80 BoardMap_UpdateMapObj      # (map obj 0x0219CEAC): BoardMapObj_Update(+0x3C); caller SceneBoard_Update (MapNN_Update path)
 arm9 02035E9C BoardData_Get1C0           # board data 0x021BA624 +0x1C0; BoardMapObj_GetBankSteps picks table +0x28 (non-zero) or +0x2C with it
 arm9 02035EAC BoardData_Is1C0Zero        # BoardData_Get1C0() == 0; caller AiRoute_SearchThread
@@ -10085,3 +10085,248 @@ arm9 02071C70 gpiIsValidDate             # [B] gpiInfo.c: all zero -> 1, negativ
 arm9 020736D4 gpiCanFreeProfile          # [B] gpiProfile.c: profile && !+0xC && !+8 && !+0x18 && !+0x10; callers gpDenyBuddyRequest, gpiDeleteBuddy, gpiAuthBuddyRequest
 arm9 02075CD8 gpiInitSearchData          # [B] gpiSearch.c: DWCi_GsMalloc, "Out of memory." errors, memset, 4096-byte output buffer; caller gpiProfileSearch
 arm9 02078A3C gt2CreateSocket            # [B] gt2Main.c: forwards the 5 arguments to gti2CreateSocket; caller DWCi_GT2Startup
+
+# ===== arm9: NitroSDK wireless samples (WH, MB parent, wireless FS), comm subclasses, game data 0x021BA624, comm error scene, line graph, MB fake child =====
+arm9 0204CC24 Wireless_GetStateCodeName   # (code) -> WM_STATECODE_* name from the table at 0x020BC570, "N/A" for code >= 0x1B; used by the "unknown state %d, %s\n" trace
+arm9 0204CCC0 Wireless_SetParentParam     # sys state 3 (WH_SYSSTATE_BUSY), WM_SetParentParameter(callback Wireless_OnSetParentParam, 0x021B5880)
+arm9 0204CD00 Wireless_OnSetParentParam   # WM callback: errcode != 0 -> error state 9; else Wireless_SetParentWepKey when the WEP key callback 0x021B5780+0x5C is set, otherwise Wireless_StartParent
+arm9 0204CD64 Wireless_SetParentWepKey    # sys state 3, WM_SetWEPKey(Wireless_OnSetParentWepKey, mode from the callback at 0x021B5780+0x5C, key 0x021B5800)
+arm9 0204CDC4 Wireless_OnSetParentWepKey  # WM callback: errcode != 0 -> state 9; else Wireless_StartParent
+arm9 0204CDFC Wireless_StartParent        # WM_StartParent(Wireless_OnStartParent) unless sys state is 4-6; clears own aid +0xA, connected bitmap +6 = 1
+arm9 0204CE54 Wireless_OnStartParent      # WM_StartParent callback: "StartParent - new child (aid 0x%x) connected\n" / "... disconnected\n" / "... disconnected from myself\n"; per-aid MAC at 0x021B5814; accept callback +0x54 (WM_Disconnect when it returns 0); PARENT_START -> Wireless_StartParentMp
+arm9 0204D068 Wireless_StartParentMp      # unless sys state 4-6: state 4 (WH_SYSSTATE_CONNECTED), WM_StartMP(Wireless_OnStartParentMp, recv 0x021B6DE0, sizes +0x3C/+0x20, send 0x021B6BE0)
+arm9 0204D0FC Wireless_OnStartParentMp    # WM_StartMP callback: MP_START sets the own-aid bit in +6, Wireless_SetReceiver(+0x40); mode +0x64 == 2 -> Wireless_StartParentKeySharing ("WH_StateInStartParentKeyShare failed\n"), mode 4 -> WM_StartDataSharing and state 5
+arm9 0204D288 Wireless_StartParentKeySharing  # state 6 (WH_SYSSTATE_KEYSHARING), WM_StartKeySharing(0x021B63A0, port 0xD)
+arm9 0204D2BC Wireless_EndParentKeySharing    # WM_EndKeySharing(0x021B63A0), then Wireless_EndParentMp; "WH_StateInEndParentMP failed\n" -> Wireless_Reset
+arm9 0204D320 Wireless_EndParentMp        # state 3, WM_EndMP(Wireless_OnEndParentMp)
+arm9 0204D350 Wireless_OnEndParentMp      # WM_EndMP callback: Wireless_EndParent, "WH_StateInEndParent failed\n" -> Wireless_Reset
+arm9 0204D3A0 Wireless_EndParent          # WM_EndParent(Wireless_OnEndParent)
+arm9 0204D3C8 Wireless_OnEndParent        # WM_EndParent callback: success -> state 1 (WH_SYSSTATE_IDLE)
+arm9 0204D3EC Wireless_StartScan          # (found callback, MAC filter, channel): requires state 1, state 2 (WH_SYSSTATE_SCANNING), stores +0x44, +8, MAC +0xE8..+0xEC, Wireless_ScanNextChannel; called by MbChildComm_StartScan
+arm9 0204D470 Wireless_ScanNextChannel    # requires state 2; channel +8 or the next allowed one (WM_GetAllowedChannel) in +0xE4, WM_GetDispersionScanPeriod, WM_StartScan(Wireless_OnScan, 0x021B5860)
+arm9 0204D550 Wireless_OnScan             # WM_StartScan callback: state != 2 -> Wireless_EndScan; PARENT_FOUND: "pictochat parent find\n", ggid (WMStartScanCallback+0x3C) == +0x108, entry flag check ("not recieve entry\n", "Download Parent\n", "parent find\n"), found callback +0x44; else Wireless_ScanNextChannel
+arm9 0204D71C Wireless_RequestEndScan     # state 2 (SCANNING) -> 3 (BUSY), returns 1, else 0; Wireless_OnScan then calls Wireless_EndScan
+arm9 0204D748 Wireless_EndScan            # WM_EndScan(Wireless_OnEndScan)
+arm9 0204D770 Wireless_OnEndScan          # WM_EndScan callback: state 1; when +0xC is set: Wireless_SetChildWepKey (WEP callback +0x4C) or Wireless_StartChild; "WH_StateOutEndScan : startchild failed\n"
+arm9 0204D7FC Wireless_SetChildWepKey     # state 3, WM_SetWEPKey(Wireless_OnSetChildWepKey, mode from the callback +0x4C(0x021B5800, 0x021B58C0), 0x021B5800)
+arm9 0204D85C Wireless_OnSetChildWepKey   # WM_SetWEPKey callback: Wireless_StartChild; "WH_StateOutSetChildWEPKey : startchild failed\n"
+arm9 0204D8B4 Wireless_StartChild         # "WH_StateInStartChild : already connected?\n" in states 4-6; state 3, OS_GetOwnerInfo nickname, WM_StartConnectEx(Wireless_OnStartChild, 0x021B58C0, ...)
+arm9 0204D9C8 Wireless_OnStartChild       # WM_StartConnectEx callback: "Connect to Parent\n" -> state 4, Wireless_StartChildMp ("WH_StateInStartChildMP failed\n"), callback +0x14(aid), own aid +0xA; "Disconnected from Parent cb->reason = %d\n" -> error 0x14, callback +0x24
+arm9 0204DB80 Wireless_StartChildMp       # WM_StartMP(Wireless_OnStartChildMp, recv 0x021B6DE0, sizes +0x3C/+0x20, send 0x021B6BE0)
+arm9 0204DBEC Wireless_OnStartChildMp     # WM_StartMP callback: own-aid bit in +6, Wireless_SetReceiver(+0x40); mode 3 -> Wireless_StartChildKeySharing ("WH_StateInStartChildKeyShare failed\n"); mode 5 -> WM_StartDataSharing ("WH_StateOutStartChildMP : WM_StartDataSharing OK\n"), state 5
+arm9 0204DDB0 Wireless_StartChildKeySharing   # from state 4: state 6, WM_StartKeySharing(0x021B63A0, port 0xD)
+arm9 0204DE08 Wireless_EndChildKeySharing # state 6 only: state 3, WM_EndKeySharing(0x021B63A0), Wireless_EndChildMp
+arm9 0204DE60 Wireless_EndChildMp         # state 3, WM_EndMP(Wireless_OnEndChildMp)
+arm9 0204DE90 Wireless_OnEndChildMp       # WM_EndMP callback: Wireless_EndChild, error -> Wireless_Finalize
+arm9 0204DEC4 Wireless_EndChild           # state 3, WM_Disconnect(Wireless_OnEndChild, aid 0)
+arm9 0204DEFC Wireless_OnEndChild         # WM_Disconnect callback: success -> state 1 (IDLE)
+arm9 0204DF20 Wireless_StartWmReset       # state 3, WM_Reset(Wireless_OnWmReset)
+arm9 0204DF50 Wireless_OnWmReset          # WM_Reset callback: state 1, or state 9 + Wireless_SetError(errcode)
+arm9 0204DF84 Wireless_OnPortRecv         # WM_SetPortCallback callback set by Wireless_SetReceiver: PORT_RECV (0x15) -> +0x6C(aid, data, size); DISCONNECTED (9) -> +0x6C(aid, 0, 0)
+arm9 0204DFF0 Wireless_OnWmEnd            # WM_End callback: state 0 (WH_SYSSTATE_STOP), or 0xA (FATAL) on error
+arm9 0204E018 Wireless_SetGgid            # +0x108; Wireless_OnScan compares it with the scanned WMStartScanCallback gameInfo.ggid (+0x3C)
+arm9 0204E028 Wireless_SetTraceCallback   # +0x30 with IRQs off; the printf-style callback used for every trace string (e.g. "%s -> ")
+arm9 0204E048 Wireless_GetLinkLevel       # tail call WM_GetLinkLevel
+arm9 0204E054 Wireless_GetConnectedBitmap # u16 +6 (own and connected aid bits, set by the StartParent/StartMP callbacks)
+arm9 0204E064 Wireless_GetSysState        # +0x34, the value Wireless_SetSysState stores
+arm9 0204E074 Wireless_GetLastError       # +0x2C, the value Wireless_SetError stores
+arm9 0204E088 Wireless_StartMeasureChannel  # seeds the random value +0x60 from OS_GetMacAddress and 0x027FFC3C (LCG 0x10DCD, +0x3039), busy ratio +4 = 0x65, state 3, Wireless_MeasureNextChannel(1)
+arm9 0204E148 Wireless_MeasureNextChannel # (channel): next channel allowed by WM_GetAllowedChannel, Wireless_CallWmMeasureChannel(Wireless_OnMeasureChannel); 0x18 when past channel 16
+arm9 0204E1E4 Wireless_OnMeasureChannel   # WM_MeasureChannel callback: "channel %d bratio = 0x%x\n", keeps lowest busy ratio +4 and the channel bits +0xE, then next channel; done -> state 7 (WH_SYSSTATE_MEASURECHANNEL)
+arm9 0204E2B0 Wireless_CallWmMeasureChannel  # (callback, channel): WM_MeasureChannel(callback, 3, 0x11, channel, 0x1E)
+arm9 0204E2D0 Wireless_GetMeasuredChannel # requires state 7; state 1, channel = Wireless_PickRandomChannel(+0xE) -> +0; "decided channel = %d\n"
+arm9 0204E330 Wireless_PickRandomChannel  # (channel bits): the only set channel, else a random one of them via the LCG at +0x60 (0x10DCD, +0x3039)
+arm9 0204E40C Wireless_Initialize         # clears 0x021B5780 fields, user game info 0x021BBC94 -> 0x021B5840 (10 halfwords, length 0x18), per-aid MAC table 0x021B5814 cleared, Wireless_StartWmInitialize
+arm9 0204E4D4 Wireless_DefaultIndCallback # WM_SetIndCallback default: errcode 8 (WM_ERRCODE_FIFO_ERROR) -> state 9, OS_Terminate
+arm9 0204E4F4 Wireless_StartWmInitialize  # state 3, WMi_InitializeEx(0x021B7220, Wireless_OnWmInitialize, 1); failure -> state 0xA (FATAL)
+arm9 0204E538 Wireless_OnWmInitialize     # WMi_InitializeEx callback: WM_SetIndCallback(+0x68 or Wireless_DefaultIndCallback), state 1 (IDLE)
+arm9 0204E598 Wireless_ParentConnect      # (mode, tgid, channel): requires state 1; "recv buffer num = %d\n"... traces, parent param 0x021B5880 (tgid +0xC, channel +0x32, KS_Flag = mode 2), Wireless_SetLifeTime; "unknown connect mode %d\n"
+arm9 0204E744 Wireless_ChildConnect       # (mode, parent WMBssDesc): requires state 1; same buffer traces, copies 0xC0 bytes to 0x021B58C0, Wireless_SetChildWepKey or Wireless_SetLifeTime; "unknown connect mode %d\n"
+arm9 0204E8D4 Wireless_SetAcceptChildCb   # +0x54: Wireless_OnStartParent disconnects a new child when it returns 0
+arm9 0204E8E4 Wireless_SetReceiver        # (callback): +0x6C, WM_SetPortCallback(port 0xE, Wireless_OnPortRecv); failure -> state 9, "WM not Initialized\n"
+arm9 0204E938 Wireless_GetSharedData      # (aid): tail WM_GetSharedDataAddress(0x021B5B80, 0x021B5980, aid)
+arm9 0204E958 Wireless_StepDataSharing    # (send data): WM_StepDataSharing(0x021B5B80, data, 0x021B5980); NO_DATASET -> "WH_StepDataSharing - Warning No DataSet\n"
+arm9 0204E9C8 Wireless_Reset              # Wireless_StartWmReset, failure -> state 0xA (FATAL)
+arm9 0204E9E4 Wireless_Finalize           # "already WH_SYSSTATE_IDLE\n", "WH_Finalize, state = %d\n"; by connect mode +0x64 ends key sharing / MP / parent, or Wireless_Reset
+arm9 0204EAD8 Wireless_End                # requires state 1; state 3, WM_End(Wireless_OnWmEnd)
+arm9 0204EB24 Wireless_GetOwnAid          # u16 +0xA (aid from the StartConnect callback; 0 on the parent)
+arm9 0204EB34 Wireless_SetConnectedBitmap # u16 +6
+arm9 0204EB44 Wireless_SetChildConnectedCb    # +0x10: called by Wireless_OnStartParent on CONNECTED with (aid, callback data +0x14)
+arm9 0204EB54 Wireless_CallChildConnectedCb   # calls +0x10 when set
+arm9 0204EB74 Wireless_SetChildDisconnectedCb # +0x1C: called by Wireless_OnStartParent on DISCONNECTED
+arm9 0204EB84 Wireless_CallChildDisconnectedCb  # calls +0x1C when set
+arm9 0204EBA4 Wireless_SetParentConnectedCb   # +0x14: called by Wireless_OnStartChild on CONNECTED with the aid
+arm9 0204EBB4 Wireless_CallParentConnectedCb  # calls +0x14 when set
+arm9 0204EBD4 Wireless_SetParentDisconnectedCb  # +0x24: called by Wireless_OnStartChild on DISCONNECTED (9) and 0x1A
+arm9 0204EBE4 Wireless_CallParentDisconnectedCb # calls +0x24 when set
+arm9 0204EC04 Wireless_SetIndCallback     # +0x68: passed to WM_SetIndCallback by Wireless_OnWmInitialize instead of Wireless_DefaultIndCallback
+arm9 0204EC14 Wireless_SetDataSharingStartedCb  # +0x28: called with the WM_StartMP callback data when data sharing starts (state 5)
+arm9 0204EC24 Wireless_SetRecvCallback    # +0x40: passed to Wireless_SetReceiver when MP starts
+arm9 0204EC34 Wireless_OnSetMpFrequency   # WM_SetMPFrequency callback: error -> state 9; else halfword at 0x020BC4D4 = +2
+arm9 0204EC70 Wireless_SetMpFrequency     # (freq): WM_SetMPFrequency(Wireless_OnSetMpFrequency, freq), +2 = freq; failure -> state 9
+arm9 0204ECA8 Wireless_SetAppEntryFlag    # user game info (+0x100 -> 0x021B5840) +0xC; "App Entry Flg = %s\n" with "TRUE"/"FALSE"
+arm9 0204ED0C Wireless_FindChildMac       # (6-byte MAC) -> index 0-3 of the matching entry in the per-aid MAC table 0x021B5814, 0 when none
+arm9 0204EDEC Wireless_IsSharedDataComplete  # own aid != 0 -> 1; parent: connected bitmap +6 == WMDataSet receivedBitmap (0x021B5980+2)
+arm9 0204EE28 Wireless_OnSetLifeTime      # WM_SetLifeTime callback: state 1; apiid 0x1D: Wireless_SetParentParam when bitmap +6 == 1 (parent), else Wireless_StartChild
+arm9 0204EE88 Wireless_SetLifeTime        # state 3, WM_SetLifeTime(Wireless_OnSetLifeTime, 0xFFFF, 5, 0x64)
+arm9 0204EECC Wireless_SetFatalError      # (code): state 0xA (WH_SYSSTATE_FATAL), Wireless_SetError(code); caller LobbyGroup_OnCommMemberLost
+arm9 0204BF54 MbParent_Init               # (ggid, tgid, user name, name length): MBUserInfo (colour from OS_GetOwnerInfo, the given name), clears the 3 0x1E-byte child entries at 0x021B5724 and state 0x021B56FC, Mem_AllocAligned(0xB100) work, MB_Init, MB_SetParentCommParam(0x100, 3), MB_CommSetParentStateCallback(MbParent_OnCommState), state 1
+arm9 0204C0D4 MbParent_Start              # (game registry, channel): state 2, MB_StartParentFromIdle (failure -> state 7), MbParent_RegisterFile, OS_Terminate on failure
+arm9 0204C11C MbParent_RegisterFile       # (registry): FS_OpenFile(registry +0), MB_GetSegmentLength (capped at free heap - 0x20000), Mem_AllocAligned -> +8, MB_ReadSegment, MB_RegisterFile
+arm9 0204C200 MbParent_AcceptChild        # (aid): MB_CommResponseRequest(aid, MB_COMM_RESPONSE_REQUEST_ACCEPT), else MbParent_DisconnectChild
+arm9 0204C224 MbParent_KickChild          # (aid): MB_CommResponseRequest(aid, MB_COMM_RESPONSE_REQUEST_KICK), clears the aid in bitmaps +0x1C/+0x1A; else MbParent_DisconnectChild
+arm9 0204C27C MbParent_StartDownload      # (aid): MB_CommResponseRequest(aid, MB_COMM_RESPONSE_REQUEST_DOWNLOAD), aid bit moved from +0x1E to +0x20; else MbParent_DisconnectChild
+arm9 0204C2D4 MbParent_StartDownloadAll   # state 3; aids 1-15 connected (+0x1A) and not requesting (+0x1C): MbParent_StartDownload when in +0x1E, else MbParent_DisconnectChild
+arm9 0204C33C MbParent_IsAllBootable      # 1 when no child is connected (+0x1A) or MB_CommIsBootable is true for each one
+arm9 0204C39C MbParent_StartRebootAll     # MB_CommResponseRequest(aid, MB_COMM_RESPONSE_REQUEST_BOOT) for aids in +0x22 (failure -> MbParent_DisconnectChild); state 4, or 7 when none was sent
+arm9 0204C420 MbParent_Cancel             # state 6, MB_End
+arm9 0204C434 MbParent_OnCommState        # MB_CommSetParentStateCallback (aid, MB_COMM_PSTATE_*, arg): CONNECTED stores MAC/aid in the child entry + callback +0x14; DISCONNECTED callback +0x10; REQUESTED MbParent_AcceptChild, MB_CommGetChildUser copy, callback +0; END state 5 or 0, frees +8/+0xC; ERROR state 7 + callback +4
+arm9 0204C78C MbParent_SetState           # u16 0x021B56FC+0x18; values match the MBP_STATE_* strings at 0x020BC440 (1 after MbParent_Init, 2 MbParent_Start, 3 MbParent_StartDownloadAll, 6 MbParent_Cancel, 7 errors)
+arm9 0204C79C MbParent_GetState           # u16 0x021B56FC+0x18
+arm9 0204C7AC MbParent_GetChildBitmap     # (i): u16 through the pointer table 0x020BC424 (0x021B56FC +0x1A..+0x26)
+arm9 0204C7C0 MbParent_GetChildState      # (aid): 0 unless in the connected bitmap +0x1A; 2-6 by bitmaps +0x1C..+0x24 (copied with IRQs off), else 1
+arm9 0204C888 MbParent_SetBitmapBit       # (u16 *bitmap, aid): sets 1 << aid with IRQs off
+arm9 0204C8B0 MbParent_ClearChildBits     # (aid): clears the aid in the 7 bitmaps +0x1A..+0x26 with IRQs off
+arm9 0204C928 MbParent_DisconnectChild    # (aid): clears the aid in the 7 bitmaps, MB_DisconnectChild
+arm9 0204C9AC MbParent_GetChildInfo       # (aid): 0x1E-byte entry at 0x021B5724 + (aid-1)*0x1E (MBUserInfo copy +0, MAC +0x16, aid +0x1C), NULL when not connected
+arm9 0204C9E0 MbParent_FindChildByMac     # (MAC): aid (entry +0x1C) of the connected child entry whose MAC (+0x16) matches, else 0
+arm9 0204CAE4 MbParent_GetChildMac        # (aid): child entry +0x16, NULL when the aid is not connected
+arm9 0204CB1C MbParent_GetChildMacEntry   # (aid): 0x021B5724 + (aid-1)*0x1E + 0x16 without the connected check
+arm9 0204CB38 MbParent_SetConnectCallback # +0x14: called by MbParent_OnCommState on MB_COMM_PSTATE_CONNECTED with the aid
+arm9 0204CB48 MbParent_SetDisconnectCallback  # +0x10: called on MB_COMM_PSTATE_DISCONNECTED
+arm9 0204CB58 MbParent_SetErrorCallback   # +4: called on MB_COMM_PSTATE_ERROR
+arm9 0204CB68 MbParent_SetRequestCallback # +0: called on MB_COMM_PSTATE_REQUESTED
+arm9 0204CB78 MbParent_SetChildMac        # (aid, MAC or NULL): copies the 6 bytes to the child entry +0x16, NULL clears them
+arm9 0204A2C8 WirelessFs_WakeReadThread   # tail OS_WakeupThreadDirect(0x021B5628, the thread created by WirelessFs_StartReadThread)
+arm9 0204A2DC WirelessFs_ReadThreadProc   # OS_CreateThread proc: sleeps until a request is queued at work+0x8848 (exits when state +0xC is 0); state-1 requests: func_0200DC58(file, +0x90, +0x94) and FS_ReadFile 2 x 0x400 to +0xC0; others FS_CloseFile + WirelessFs_FreeRequest
+arm9 0204A408 WirelessFs_StartReadThread  # OS_CreateThread(0x021B5628, WirelessFs_ReadThreadProc, 0x021B5228, stack 0x400, priority 15) + OS_WakeupThreadDirect
+arm9 0204A45C WirelessFs_StopReadThread   # OS_WakeupThreadDirect + OS_JoinThread until OS_IsThreadTerminated; caller WirelessFs_End
+arm9 0204A490 WirelessFs_ArchiveReadTable # FS_LoadArchive read callback: MI_CpuCopy8 from the table memory, FS_RESULT_SUCCESS
+arm9 0204A4A8 WirelessFs_ArchiveWriteTable  # FS_LoadArchive write callback: returns 1 (FS_RESULT_FAILURE)
+arm9 0204A4B0 WirelessFs_RomArchiveProc   # FS_SetArchiveProc proc for "rom": READFILE -> 5 (FS_RESULT_ERROR) unless WirelessFs_GetState is 2, length 0 -> SUCCESS, else WirelessFs_RequestFileRead + 6 (FS_RESULT_PROC_ASYNC); WRITEFILE -> 4 (UNSUPPORTED); others 8 (PROC_UNKNOWN)
+arm9 0204A510 WirelessFs_LoadRomTable     # (FSFile or NULL, flag): ROM header from CARD_GetRomHeader or the file; FNT/FAT/OVT9/OVT7 (+0x40..+0x5C) read into an allocator buffer, stored at work +0x20, size +0x24
+arm9 0204A88C WirelessFs_ReplaceRomArchive  # (table): FS_FindArchive("rom"), FS_UnloadArchive, FS_SetArchiveProc(WirelessFs_RomArchiveProc, all), FS_LoadArchive with the received FNT/FAT and WirelessFs_ArchiveReadTable/WriteTable, func_0200E2B4 for both overlay tables
+arm9 0204AD90 WirelessFs_QueueFileRead    # (requests, offset, length): finds a state-1 request with the same +0x90/+0x94, else WirelessFs_AllocRequest, stores them and WirelessFs_WakeReadThread
+arm9 0204AE34 WirelessFs_MoveListNode     # (u32 *from, u32 *to, node) with IRQs off: unlinks node from the singly linked list *from and pushes it onto *to
+arm9 0204AEAC WirelessFs_AllocRequest     # takes the head of the free list +0x8400, moves it to +0x8408, state +0x80 = 1, count +0x8424 += 1
+arm9 0204AF48 WirelessFs_FreeRequest      # (requests, node): +0x8408 list back to the free list +0x8400, state +0x80 = 0, count +0x8424 -= 1
+arm9 0204AF84 WirelessFs_RequestFileRead  # (FSFile): WirelessFs_ReallocRecvBitmap(length +0x38), work +0x1C = file, func_0204A9A0(0, 1, table base + file +0x2C, length); OS_Terminate on failure; caller WirelessFs_RomArchiveProc
+arm9 0204AFDC WirelessFs_SendMpData       # WM_SetMPDataToPortEx(WirelessFs_OnSendMpData, 0, work+0x40, size from func_020176FC (parent) / func_0201775C (child), 0xFFFF, port +0x30, 3); +8 = sending
+arm9 0204B09C WirelessFs_OnSendMpData     # WM_SetMPDataToPortEx callback: +4 = 1, func_0204AA18, WirelessFs_SendMpData
+arm9 0204B0CC WirelessFs_PortCallback     # WM_SetPortCallback callback (WirelessFs_InitWork): CONNECTED -> WirelessFs_SendMpData on the parent; DISCONNECTED clears the aid in +0x8858; PORT_RECV sets it and passes the data to func_02017728 (parent) / func_02017778 (child)
+arm9 0204B5A4 WirelessFs_ReallocRecvBitmap  # (ctx, length; < 0 = the stored maximum +0xB08): when larger, frees +0xB00 and allocates a bitmap for length / (packet size +0x28 - 0xE) packets via the allocator +0x14/+0x18; +0x80 = it
+arm9 0204B9B0 WirelessFs_InitWork         # (port, ?, allocator func, allocator arg): allocates the 0x8880-byte work (0x021B56F0+4), stores port +0x30, allocator +0x14/+0x18, +0x2C = 0xE, WM_SetPortCallback(port, WirelessFs_PortCallback)
+arm9 0204BA54 WirelessFs_StartParent      # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 1, request nodes of 0x8C0 bytes, func_020174AC(.., func_0204B1C4), WirelessFs_LoadRomTable, func_0201787C, state +0xC = 1, WirelessFs_StartReadThread; caller MbParentComm_StartWirelessParent
+arm9 0204BC48 WirelessFs_StartChild       # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 0, 16 slots of 0x28 bytes, func_02017578(func_0204B670), state +0xC = 1; caller MbChildComm_Start
+arm9 0204BDA0 WirelessFs_End              # frees the table +0x20; child FS_NotifyArchiveAsyncEnd(+0x1C, 5 = FS_RESULT_ERROR), parent WirelessFs_StopReadThread; func_0201763C, WM_SetPortCallback(port, NULL), frees the work, clears 0x021B56F0+4/+8
+arm9 0204BEFC WirelessFs_GetState         # work (0x021B56F0+4) +0xC, 0 without work; WirelessFs_RomArchiveProc requires 2
+arm9 0204BF18 WirelessFs_SetChildBitmap   # (bitmap): bitmap & ~1 (aid 0 cleared) -> work +0x8850 with IRQs off
+arm9 0205BF5C NNS_FndGetNthListObject   # [B] list.c order: follows NNS_FndGetPrevListObject (0205BF48); (list, index) loop calling NNS_FndGetNextListObject until the index; callers BoardMenu_*
+arm9 0205C7F8 NNS_FndGetAllocatableSizeForExpHeapEx   # [B] expheap.c order: follows NNS_FndGetTotalFreeSizeForExpHeap (0205C7D0); abs(alignment), walks the free list at +0x24 keeping the largest aligned size (lowest offset on ties); caller Mem_GetAllocatableSize
+arm9 0205B638 Comm_Destruct   # empty; slot [0] of the comm interface vtable 0x020BF618
+arm9 0205B5D0 Comm_DefaultVt2C   # returns 1; slot 0x2C of the comm interface vtable 0x020BF618
+arm9 0205B5D8 Comm_DefaultCanSend   # returns 1; slot 0x30 of the comm interface vtable 0x020BF618 and the wireless vtables; WifiComm_CanSend (020586D4) overrides it
+arm9 0205B5E0 Comm_ClearCallbacks   # slot 0x68 of 0x020BF618: vt+0x5C(0), vt+0x60(0), vt+0x64(0) (connect/disconnect/error callbacks), +8 = vt+0x54() (AID bitmap)
+arm9 020484A8 MbChildComm_OnMbCState   # callback passed to MB_FakeSetCStateCallback: state -> 0x021A8240+0x20; BOOT_READY(11) +0x18 |= 0x40, FAKE_END(20) |= 0x20; CONNECT_FAILED/DISCONNECTED_BY_PARENT/REQ_REFUSED/MEMBER_FULL/ERROR set +8 = 1 and MbChildComm_EndFakeChildOnce
+arm9 02048548 MbChildComm_OnFakeScan   # callback passed to MB_FakeStartScanParent with ggid 0x352; MB_FAKESCAN states 0-3; copies 0x4C0 + 0xC0 bytes to 0x021A8404 / 0x021A88C4
+arm9 020486F4 MbChildComm_StartScan   # 0x021A8240+0x1C set: Wireless_StartScan(func_02048118, broadcast MAC, 0); else the MB fake-child scan setup with MBUserInfo 0x021B4240+0xF60
+arm9 02048854 MbChildComm_Update   # vtable 0x020BBFEC slot 0xC: on error Comm_DisconnectErrorScreen(0,0,0,0), then WlComm_UpdateBase (base update)
+arm9 02048894 MbChildComm_Shutdown   # vtable 0x020BBFEC slot 0x14 (called before delete by WlComm_Create); empty
+arm9 02048898 MbChildComm_UpdateState   # vtable 0x020BBFEC slot 0x7C (called by WlComm_UpdateBase): state 0x021A8240+4, IDLE_* state name table 0x020B7C9C
+arm9 0204937C MbChildComm_EndWirelessScan   # Wireless_RequestEndScan; returns this+0x480 != 0
+arm9 0204939C MbChildComm_ConnectToParent   # Wireless_ChildConnect(5, this+0x480)
+arm9 020493B4 MbChildComm_Vt74   # vtable 0x020BBFEC slot 0x74
+arm9 020493F8 MbChildComm_Vt70   # vtable 0x020BBFEC slot 0x70
+arm9 02049414 MbChildComm_HasError   # returns this+8 (set by MbChildComm_OnMbCState on failure states)
+arm9 02049424 MbChildComm_UpdateFakeScan   # only caller MbChildComm_UpdateState; func_0201DC28 result stored at this+0x480
+arm9 02049D08 MbChildComm_EndScanOnce   # guard flag +0, then MB_FakeEndScan
+arm9 02049D34 MbChildComm_EndFakeChildOnce   # guard flag +0x10, then MB_FakeEnd
+arm9 02049D60 MbParentComm_Construct   # WlComm_Construct (wireless base ctor), vtable 0x020BC1AC; caller WlComm_Create (mode 0, 0x188 bytes)
+arm9 02049D80 MbParentComm_Destruct   # vtable 0x020BC1AC [0]: WlComm_DestructBase (base dtor)
+arm9 02049D94 MbParentComm_Delete   # vtable 0x020BC1AC [4]: MbParentComm_Destruct + Mem_FreeThunk
+arm9 02049DB0 MbParentComm_Start   # vtable 0x020BC1AC slot 8: WlComm_StartBase, clears 0x021B51C0 and +0x182/+0x184, sets the vt+0x5C/+0x60 callbacks
+arm9 02049E14 MbParentComm_Update   # vtable 0x020BC1AC slot 0xC: tail WlComm_UpdateBase (base update)
+arm9 02049E20 MbParentComm_Shutdown   # vtable 0x020BC1AC slot 0x14; empty
+arm9 02049E24 MbParentComm_UpdateState   # vtable 0x020BC1AC slot 0x7C: phases 0-6 at 0x021B51C0
+arm9 02049F4C MbParentComm_StartWirelessParent   # 0x021A81A4 == 1: FS_OpenFile of the registry file and WirelessFs_StartParent; then Wireless_ParentConnect(4, tgid, channel +0x180)
+arm9 0204A03C MbParentComm_OnChildConnected   # copies the 0x18-byte child ssid to 0x021B51E0 + (aid-1)*0x18, then WlComm_PostMemberEvent(comm, aid, 1)
+arm9 0204A08C MbParentComm_OnChildDisconnected   # (aid): clears the 0x18-byte entry 0x021B51E0 + (aid-1)*0x18; comm object set: WlComm_PostMemberEvent(comm, aid, 0)
+arm9 0204A0D4 MbParentComm_InitMbParent   # MbParent_Init(ggid 0x352, tgid, 0x021BBC94, 4)
+arm9 0204A13C MbParentComm_StepMbParent   # MbParent state 1 -> MbParent_Start, 5 -> returns 1, 7 -> MbParent_Cancel
+arm9 0204A1A4 MbParentComm_StartMeasureChannel   # clears +0x180 (channel used by MbParentComm_StartWirelessParent), tail Wireless_StartMeasureChannel
+arm9 0204A1BC MbParentComm_Vt74   # vtable 0x020BC1AC slot 0x74
+arm9 0204A1F8 MbParentComm_Vt70   # vtable 0x020BC1AC slot 0x70
+arm9 0204A21C MbParentComm_SetAcceptKnownChildren   # (flag): Wireless_SetAcceptChildCb(MbParentComm_AcceptKnownChild or NULL); caller SceneAvatarTradeWl_Update
+arm9 0204A244 MbParentComm_AcceptKnownChild   # accept-child callback: MAC at +0xA..+0xF compared with MbParent_GetChildMacEntry for aids 1-3
+arm9 02058EA0 WifiComm_AllocSendPacket   # vtable 0x020BF0B0 slot 0x18: one of 0x24 slots at +0x1100, stored at +0x12B8
+arm9 02058D98 WifiComm_PopRecvPacket   # vtable 0x020BF0B0 slot 0x1C: (aid) pops from the list +0x126C + aid*0xC
+arm9 02058CBC WifiComm_PopRecvPacketType3   # vtable 0x020BF0B0 slot 0x20: pops a packet of type 3
+arm9 02058D40 WifiComm_QueueRecvPacket   # vtable 0x020BF0B0 slot 0x24: sets state 2, List_Insert (list insert) into the aid list
+arm9 02058C84 WifiComm_HasFreePacket   # vtable 0x020BF0B0 slot 0x28: free slot among the first 10
+arm9 020586D4 WifiComm_CanSend   # vtable 0x020BF0B0 slot 0x30: func_02096D20 (DWCi_IsSendableReliable(aid, 1)) and pending count +0x12A8 < 10
+arm9 02058E1C WifiComm_AllOthersHavePackets   # vtable 0x020BF0B0 slot 0x34: every other connected aid list is non-empty
+arm9 02058F58 WifiComm_AreAllConnected   # vtable 0x020BF0B0 slot 0x44: (func_0208B4A0() & 0xFF) >= 4
+arm9 02058F44 WifiComm_IsWifi   # vtable 0x020BF0B0 slot 0x48: returns 1 (the wireless classes use 02047F48, returning 0)
+arm9 02058844 WifiComm_GetAidList   # vtable 0x020BF0B0 slot 0x50: tail DWC_GetAIDList
+arm9 02058F4C WifiComm_GetAidBitmap   # vtable 0x020BF0B0 slot 0x54: tail DWC_GetAIDBitmap
+arm9 02058F74 WifiComm_GetLinkLevel   # vtable 0x020BF0B0 slot 0x58: tail func_02089F3C (wireless classes use Wireless_GetLinkLevel)
+arm9 02058908 WifiComm_SaveFriendListIfDirty   # +0x12CC flag: WifiData_StartWriteFriendList(0x021BDDD4) and poll loop; caller 0205768C (slot 0xC)
+arm9 02058950 WifiComm_UpdatePendingCount   # (aid or 0xFF, delta) on the counts +0x12A8[aid]; a negative count calls WifiComm_SetState(0xE)
+arm9 02058F80 GameData_Init   # (0x021BA624) from NitroMain: clears 0x2C8 bytes, +0 bit 1 when [0x027FFC40] == 2, chara ids 0x19-0x1C in the 0x34-byte entries at +0x1EC, player entries +0x148..+0x154 (index 0-3), +0x1D8 |= 0x8000
+arm9 020590AC GameData_ResetProfile   # no direct caller: resets 0x021BBCA4/0x021BBCA8, clears the name 0x021BBC94 (10 u16) and 0x021BBE48 (0x3A), 0x021BBCAC fill 0x190, flag bits of 0x021BA624+0x1D0, GameData_SetAvatarItem(0x7F, 0, 0, 0)
+arm9 020591D8 GameData_SetupPlayers   # (data, own index, comm mask) from SceneBoard_Init: +0x144 = own player; Player_Construct x4 at +0x2C8 (stride 0x2C8) from the entries +0x148; names from Chara_GetInfo to +0x164/+0x16E
+arm9 02059300 GameData_MakeNameCode   # caller SceneNewMemberName_Update: seeds the LCG 0x0219C980 (0x5D588B65, 0x00269EC3) with the sum of the first 4 name chars (+0x1670), packs 4 random 4-bit digits into +0x1818
+arm9 020593F0 GameData_SetupExtraCharas   # caller SceneBoard_Init: ExtraChara_Construct x3 at 0x021BB40C (stride 0x2D8, index 4-6, chara 0x16-0x18); names from Chara_GetInfo to +0x164/+0x16E
+arm9 02059468 GameData_CopyProfileToChara   # (data, idx): name +0x1670 (10 u16) to entry +0x1EC + idx*0x34 +4 and +0xE, +0x1680/+0x1684 to +0x20/+0x24; AvatarEdit_Commit refreshes entry 0
+arm9 020594BC GameData_SwapCharaEntries   # (data, i, j): swaps the 0x34-byte entries at +0x1EC; ids 0x19-0x1C are renumbered to 0x19 + new index; caller SceneAvatarTradeWl_Update
+arm9 0205954C GameData_FormatText   # (data, fmt, ...): vswprintf into data+4 with 0x80 chars; callers BoardRulesPanel_Open, TarotCaption_SetCard
+arm9 0205957C GameData_AddAvatarItem   # (data, tab, id): u16 at +0x1688 + tab*0x64 + id*2; bit 0 set on the first copy, count bits 8-15 + 1 capped at 9 (0 when capped); AvatarShopBuy_DoPurchase, ItemTrade_AddReceivedItem
+arm9 02059618 GameData_RemoveAvatarItem   # (data, tab, id): count bits 8-15 - 1; 0 when already 0; AvatarShopSell_DoSale, ItemTrade_AddPick
+arm9 02059670 GameData_SetAvatarItem   # (data, tab, id, bit0, count): writes the +0x1688 entry; tab 0x7F resets all 4 tabs (50/50/40/40 entries); caller GameData_ResetProfile
+arm9 020598A8 GameData_AddMoney   # +0x167C += n, capped at 999999 (0xF423F, then returns 0); AvatarShopSell_DoSale, Result_UpdatePage7
+arm9 020598D4 GameData_SubMoney   # +0x167C -= n, floored at 0 (then returns 0); AvatarShopBuy_DoPurchase
+arm9 020598F4 GameData_CountCollectedAvatarItems   # counts bit 0 over the 4 tabs at +0x1688 with sizes from 0x020B9270 (50/50/40/40); ParkWelcome_SetOwnCardTexts, SaveData_StartWrite
+arm9 0205998C GameData_ShouldWarnLowBattery   # 1 when +0x124 == 0 and PM_GetBattery gives PM_BATTERY_LOW (1); Park_CheckLowBattery, Board_UpdateState
+arm9 020599C0 GameData_StaticDestruct   # registered for 0x021BA624 with func_0202F928 by static init func_020AF268; WifiData_Destruct on the Wi-Fi data member +0x37B0 (0x021BDDD4)
+arm9 02059B10 Camera_Step   # +0x80 = Camera_StepToGoal(cam+0x60, cam); Camera_Update, ChanceCam_Update, FlyToPlayerFx_Update
+arm9 02059DA0 Camera_SetGoalXZAndSnap   # Camera_SetGoalXZ, then target x/z +0xC/+0x14 = goal +0x60/+0x68
+arm9 02059DF4 Camera_StartTimedMove   # (cam, goal, frames, move xz): per-step deltas +0x84..+0x98 = (goal - cam+0x60..) * 2/frames (hardware divider, Util_AngleDiff), +0x9A = frames; caller Turn_ShowStartMessage
+arm9 02059F4C Camera_StepTimedMove   # caller Camera_Update while +0x9A > 0: VEC_Add of the deltas +0x84, +0x6C/+0x70 += deltas, Util_AngleStepToward on +0x72, +0x9A -= 2
+arm9 02059FA8 CommErrMsg_Init   # (obj, msg panel, x): +0xC = MsgPanel, +0x10, tail DWC_ClearError; objects 0x021BF05C, 0x02246614 (SceneWfcConnect_Init), 0x02246BC8 (Friend_OnCommError)
+arm9 02059FBC CommErrMsg_Start   # (obj, dwc, a, b, code): +0x14 = 0x7FFFFFFF, clears the 5-entry queue +0x20; dwc == 1 -> CommErrMsg_QueueDwcError, else CommErrMsg_QueueWirelessError
+arm9 0205A03C CommErrMsg_Update   # +0x14 != 0x7FFFFFFF and MsgPanel_CheckDone(+0xC): Snd_PlaySe(0x8F), MsgPanel_ShowTypedMsg of the next queued (id, arg), else +0x14 = 0x7FFFFFFF
+arm9 0205A0C8 CommErrMsg_Exit   # empty; called on the same objects by SceneCommError_Exit, SceneWfcConnect_Exit, ScenePark_Exit
+arm9 0205A0CC CommErrMsg_IsDone   # 1 when +0x14 == 0x7FFFFFFF
+arm9 0205A0E4 CommErrMsg_Push   # (obj, msg id, arg): CommErrMsg_AllocEntry, stores {id, arg}
+arm9 0205A100 CommErrMsg_AllocEntry   # returns +0x20 + count(+0x18)*8, count + 1
+arm9 0205A118 CommErrMsg_PopEntry   # next entry +0x20 + read(+0x1C)*8 while read < count, else NULL
+arm9 0205A140 CommErrMsg_QueueWirelessError   # (obj, code): +0x14 = code; 12 -> W112, 0x19 -> W116, else W56; shows the first entry with MsgPanel_ShowTypedMsg
+arm9 0205A20C CommErrMsg_QueueDwcError   # (obj, a, b, code): CommErrMsg_GetDwcErrorType(code) 0-12 picks W25-W50/W63/W155 with the code as argument; code 0 and +4 == 0xD -> W112
+arm9 0205A5EC CommErrMsg_GetDwcErrorType   # (obj, code): range checks on the error code (20100.., 50000.., 0x13A2E ...) -> type 0-12 used by CommErrMsg_QueueDwcError
+arm9 0205A884 SceneCommError_SetParams   # (a, b, c, code) -> 0x021BEFEC: +0 a, +0xC = comm vt+0x48 (is wifi), +0x10/+0x14 b/c only when wifi, +0x18 code; ItemTrade_OnCommMemberLost, ItemTrade_OnWirelessCommError
+arm9 0205A8E0 SceneCommError_Enter   # Scene_SetNext(0, SceneCommError_Init, Comm_ShowDisconnecting, SceneCommError_Callback8, SceneCommError_Exit); ItemTrade_OnCommMemberLost, ItemTrade_OnWirelessCommError
+arm9 0205A914 SceneCommError_Init   # Scene_SetNext init: frame heap 0x10000 at 0x0219CEA0, clears comm callbacks vt+0x5C/+0x60/+0x64, SceneCommError_SetupGfx, CommErrMsg_Init/CommErrMsg_Start(0x021BF05C) with the 0x021BEFEC params
+arm9 0205AFE4 SceneCommError_Draw   # caller Comm_ShowDisconnecting: MsgPanel_Draw(0x021BF0A4), BgMap_CopyRect of 0x021BEFEC +0x3C/+0x40/+0x60 into the screen buffers
+arm9 0205B064 SceneCommError_Callback8   # Scene_SetNext callback8: Oam_LoadBuffers, CopyQueue_Flush, GX_LoadBG0-3Scr / GXS_LoadBG0-1Scr from 0x021A0140..0x021A5140
+arm9 0205B108 SceneCommError_Exit   # Scene_SetNext exit: CommErrMsg_Exit(0x021BF05C), frees the 0x021BF020 buffers and 0x021BEFEC +0x44/+0x64, ObjFont_Free, MsgPanel_Destruct(0x021BF0A4), destroys the frame heap
+arm9 0205B220 SceneCommError_SetupGfx   # caller SceneCommError_Init: clears 0x021BF020, VRAM banks and display modes, SpritePool_Init, ObjFont_Init, Comm_WaitForMembers, SceneCommError_LoadSubBg
+arm9 0205B500 SceneCommError_LoadSubBg   # "/Other_scene/avatar_trade/atrade_bg.icl", "atrade_bg_s.icg", "atrade_bg_s00.isc" (-> 0x021BEFEC +0x60)
+arm9 0205B5B0 SceneCommError_ResetCharaAndSound   # caller SceneCommError_Init: GameData_CopyProfileToChara(0x021BA624, 0), func_0209A1F4, Snd_StopAll
+arm9 0205B63C LineGraph_Init   # (g, char buf, w tiles, h tiles, tile, palette): +0 buf, +4/+6 tiles, +8/+0xA pixels, +0xC = tile + palette << 12; InfoAll_Init, Result_BuildPage10
+arm9 0205B66C LineGraph_ClearChars   # MIi_CpuClearFast of w*h*0x20 bytes at +0; caller InfoAll_BuildPageSprites
+arm9 0205B690 LineGraph_WriteScreen   # (g, screen): tile numbers from +0xC, column by column (row stride 0x40); InfoAll_DrawPage, Result_DrawPage10
+arm9 0205B6F8 LineGraph_ValueToY   # height +0xA - 1 - value, clamped at 0
+arm9 0205B70C LineGraph_PlotPlayerRecord   # (g, player): PlayerRecord_GetSample/GetSampleCount/ToPercentOfTarget of player +0x1E0 stretched over the width, LineGraph_SetPixel in colour player +0x188 + 1; InfoAll_SetPageValues, Result_BuildPage10
+arm9 0205B8C4 LineGraph_SetPixel   # (g, x, y, colour): 4bpp nibble in the tile buffer +0 when 0 <= y < +0xA
+arm9 0205BCA8 SceneTradePartnerLost_SetVramBanks   # caller SceneTradePartnerLost_Init: Vram_DisableAllBanks, GX_SetBankForBG(1), GX_SetGraphicsMode(1, 0, 0)
+arm9 0205BCCC SceneTradePartnerLost_SetupMainBg   # caller SceneTradePartnerLost_Init: DISPCNT layer BG0 only, BG0CNT, BG0 offset 0, BLDCNT 0
+arm9 0205BD10 SceneTradePartnerLost_HideSubBg   # caller SceneTradePartnerLost_Init: sub DISPCNT layers off, sub BLDCNT 0
+arm9 0205BD30 SceneTradePartnerLost_Leave   # (kind) from SceneTradePartnerLost_Update: Snd_PlaySe(0x90); 0 -> SceneAvatarTradeWf_Enter(1), 1 -> SceneAvatarTradeWl_Enter(1)
+arm9 0205BD6C SceneTradePartnerLost_StaticDestruct   # registered for 0x021BF248 with func_0202F928 by static init func_020AF340; MsgPanel_Destruct of +4 (0x021BF24C, the panel SceneTradePartnerLost_Init uses)
+arm9 0201EBA0 MB_FakeInit                # [B] NitroSDK mb_fake_child.c: clears 0x5F20 bytes (= MB_FakeGetWorkSize), work pointer 0x020D2408, copies the 0x16-byte MBUserInfo, then the beacon-status, game-info-status and scan-lock setup calls with MBFi_ScanLock/Unlock (0201E64C/0201E630)
+arm9 0201EA80 MB_FakeEnd                 # [B] mb_fake_child.c: endFlag, switch on c_comm_state to MBFi_EndComplete / MBi_WMReset / MBi_WMDisconnect, default OS_Terminate (OS_TPanic)
+arm9 0201EA38 MBFi_EndComplete           # [B] mb_fake_child.c: called by MB_FakeEnd in the states the source sends to MBFi_EndComplete
+arm9 0201EA2C MB_FakeGetWorkSize         # [B] mb_fake_child.c: returns 0x5F20 (sizeof MBFakeWork, the size MB_FakeInit clears)
+arm9 0201EA04 MB_FakeSetCStateCallback   # [B] mb_fake_child.c: stores the callback at work +0x5E0 between OS_DisableInterrupts / OS_RestoreInterrupts
+arm9 0201E930 MB_FakeStartScanParent     # [B] mb_fake_child.c: (callback, ggid): work +0x5DC callback, +0x5E4 ggid, scan channel 0, scan buffer, scanning = 1, then the start-scan state
+arm9 0201E4FC MB_FakeEndScan             # [B] mb_fake_child.c: scanning (work +0x5EF8) = 0, endScanBusy (+0x5EFC) = 1

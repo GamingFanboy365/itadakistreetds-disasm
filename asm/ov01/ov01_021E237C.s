@@ -602,19 +602,19 @@ AvatarTradeWl_HandleWaitInput: @ 0x021E2AD8
 	cmp r0, #0
 	beq .L_021E2BA0
 	mov r0, #2
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	cmp r0, #0
 	bne .L_021E2B68
 	mov r0, #3
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	cmp r0, #0
 	bne .L_021E2B68
 	mov r0, #4
-	bl func_0204C7AC
+	bl MbParent_GetChildBitmap
 	cmp r0, #0
 	beq .L_021E2BA0
 .L_021E2B68:
-	bl func_0204C2D4
+	bl MbParent_StartDownloadAll
 	mov r0, #1
 	bl func_0204ECF8
 	mov r5, #1
@@ -1428,7 +1428,7 @@ AvatarTradeWl_SetMemberText: @ 0x021E35F8
 	addne sp, sp, #0xc
 	popne {r4, r5, pc}
 	mov r0, r4
-	bl func_0204C9AC
+	bl MbParent_GetChildInfo
 	movs r5, r0
 	moveq r5, #0
 	cmp r5, #0
@@ -1618,7 +1618,7 @@ LobbyGroup_OnCommMemberLost: @ 0x021E383C
 	cmp r4, r0
 	popne {r4, pc}
 	mvn r0, #0
-	bl func_0204EECC
+	bl Wireless_SetFatalError
 	pop {r4, pc}
 	.global ov01_data_021E386C
 ov01_data_021E386C: @ 0x021E386C
@@ -2176,7 +2176,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021E3FFC
-	bl func_0204D71C
+	bl Wireless_RequestEndScan
 .L_021E3FFC:
 	ldr r0, ov01_data_021E4854
 	ldr r1, [r0]
@@ -2343,7 +2343,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021E4270
-	bl func_0204D71C
+	bl Wireless_RequestEndScan
 .L_021E4270:
 	ldr r0, ov01_data_021E4854
 	ldr r1, [r0]
@@ -2393,29 +2393,29 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	strne r1, [r0]
 	b .L_021E47E4
 .L_021E431C:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021E4334
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021E433C
 .L_021E4334:
 	mov r0, #1
 	b .L_021E4370
 .L_021E433C:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021E435C
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021E436C
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021E436C
 .L_021E435C:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021E436C
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021E436C:
 	mov r0, #0
 .L_021E4370:
@@ -2477,7 +2477,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	blx r1
 	mov r1, r0
 	ldr r0, ov01_data_021E4864
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	mov r0, r6
 	add r1, r4, #0xa
 	mov r2, #0xa
@@ -2666,29 +2666,29 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021E47E4
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0
 	beq .L_021E4734
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #0xa
 	bne .L_021E473C
 .L_021E4734:
 	mov r0, #1
 	b .L_021E4770
 .L_021E473C:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #1
 	bne .L_021E475C
-	bl func_0204EAD8
+	bl Wireless_End
 	cmp r0, #0
 	bne .L_021E476C
-	bl func_0204E9C8
+	bl Wireless_Reset
 	b .L_021E476C
 .L_021E475C:
-	bl func_0204E064
+	bl Wireless_GetSysState
 	cmp r0, #3
 	beq .L_021E476C
-	bl func_0204E9E4
+	bl Wireless_Finalize
 .L_021E476C:
 	mov r0, #0
 .L_021E4770:
@@ -4417,7 +4417,7 @@ SceneLobbyGroup_Load3D: @ 0x021E5BE0
 	ldr r0, ov01_data_021E5EDC
 	str r1, [ip]
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -4833,7 +4833,7 @@ LobbyGroup_UpdateListSelect: @ 0x021E5F60
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021E6294
-	bl func_0204D71C
+	bl Wireless_RequestEndScan
 .L_021E6294:
 	ldr r0, ov01_data_021E63F8
 	ldr r1, [r0]
@@ -9171,7 +9171,7 @@ WfcConnect_OnCommError: @ 0x021E9A00
 	mov r2, r7
 	mov r3, r6
 	str r5, [sp]
-	bl func_02059FBC
+	bl CommErrMsg_Start
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E9A60:
 	bl Comm_DisconnectErrorScreen
@@ -9273,7 +9273,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	ldr r0, ov01_data_021E9BEC
 	ldr r1, ov01_data_021E9BF0
 	ldr r2, ov01_data_021E9BF4
-	bl func_02059FA8
+	bl CommErrMsg_Init
 	mov r0, #0x54
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -10330,7 +10330,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	blx r1
 	mov r1, r0
 	ldr r0, ov01_data_021EAC24
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	mov r0, r5
 	add r1, r4, #0xa
 	mov r2, #0xa
@@ -10664,9 +10664,9 @@ ov01_data_021EAC38: @ 0x021EAC38
 	b .L_021EAF34
 .L_021EADD8:
 	ldr r0, ov01_data_021EAF54
-	bl func_0205A03C
+	bl CommErrMsg_Update
 	ldr r0, ov01_data_021EAF54
-	bl func_0205A0CC
+	bl CommErrMsg_IsDone
 	cmp r0, #0
 	beq .L_021EAF34
 	ldr r0, ov01_data_021EABA0

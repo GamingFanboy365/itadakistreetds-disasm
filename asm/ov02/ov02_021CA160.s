@@ -1769,7 +1769,7 @@ SceneResult_Exit: @ 0x021CB780
 	bne .L_021CB7CC
 	ldr r0, ov02_data_021CB838
 	mov r1, #0
-	bl func_02059468
+	bl GameData_CopyProfileToChara
 	bl func_0209A1F4
 .L_021CB7CC:
 	ldr r0, ov02_data_021CB83C
