@@ -650,7 +650,7 @@ data_02058F54: @ 0x02058F54
 	arm_func_start WifiComm_AreAllConnected
 WifiComm_AreAllConnected: @ 0x02058F58
 	push {r3, lr}
-	bl func_0208B4A0
+	bl DWC_GetNumConnectionHost
 	and r0, r0, #0xff
 	cmp r0, #4
 	movhs r0, #1
@@ -663,7 +663,7 @@ WifiComm_GetLinkLevel: @ 0x02058F74
 	bx ip
 	.global data_02058F7C
 data_02058F7C: @ 0x02058F7C
-	.word func_02089F3C
+	.word DWC_GetLinkLevel
 
 	arm_func_start GameData_Init
 GameData_Init: @ 0x02058F80

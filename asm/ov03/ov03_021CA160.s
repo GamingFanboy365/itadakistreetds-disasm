@@ -76,7 +76,7 @@ SceneWfcSettings_Init: @ 0x021CA1F4
 .L_021CA220:
 	ldr r0, ov03_data_021CA23C
 	ldr r1, ov03_data_021CA240
-	bl func_02089EC8
+	bl DWC_SetMemFunc
 	ldr r0, ov03_data_021CA244
 	mov r1, #0
 	str r1, [r0]

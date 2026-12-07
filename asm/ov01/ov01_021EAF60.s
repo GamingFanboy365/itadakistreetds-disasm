@@ -2191,7 +2191,7 @@ ScenePark_Init: @ 0x021EC804
 .L_021ECBB4:
 	ldr r0, ov01_data_021ECDDC
 	ldr r1, ov01_data_021ECDE0
-	bl func_02089EC8
+	bl DWC_SetMemFunc
 .L_021ECBC0:
 	ldr r1, ov01_data_021ECDC4
 	mov r3, #0

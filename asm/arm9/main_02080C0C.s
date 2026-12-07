@@ -6258,7 +6258,7 @@ DWCi_Auth_FillResult: @ 0x02085AFC
 	str r0, [sp]
 	cmp r0, #0
 	beq .L_02085B34
-	bl func_020896A0
+	bl DWC_Auth_SetNasTimeDiff
 .L_02085B34:
 	ldr r0, data_02085DB0
 	mov r2, #0

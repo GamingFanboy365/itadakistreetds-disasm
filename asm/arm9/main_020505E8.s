@@ -8468,7 +8468,7 @@ WifiComm_HandleDwcError: @ 0x02056FCC
 .L_02057040:
 	b .L_02057074
 .L_02057044:
-	bl func_0208BD28
+	bl DWC_ShutdownFriendsMatch
 	mov r0, #1
 	str r0, [r5, #0xe18]
 	b .L_02057074
@@ -8476,7 +8476,7 @@ WifiComm_HandleDwcError: @ 0x02056FCC
 	bl DWC_ShutdownGHTTP
 	b .L_02057074
 .L_0205705C:
-	bl func_0208BD28
+	bl DWC_ShutdownFriendsMatch
 	bl DWC_CleanupInetAsync
 	mov r0, #0xa
 	bl WifiComm_SetState
@@ -8791,7 +8791,7 @@ WifiComm_InitDwc: @ 0x02057410
 	popeq {r3, r4, r5, pc}
 	ldr r0, data_0205745C
 	ldr r1, data_02057460
-	bl func_02089EC8
+	bl DWC_SetMemFunc
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 	.global data_0205745C
@@ -9110,9 +9110,9 @@ WifiComm_StartConnectInet: @ 0x02057824
 	mov r2, r1
 	add r0, r0, #0x20
 	mov r3, #0x14
-	bl func_0208A314
+	bl DWC_InitInetEx
 	mov r0, #2
-	bl func_0208A2B0
+	bl DWC_SetAuthServer
 	bl DWC_ConnectInetAsync
 	mov r0, #2
 	bl WifiComm_SetState
@@ -9121,18 +9121,18 @@ WifiComm_StartConnectInet: @ 0x02057824
 	arm_func_start WifiComm_PollConnectInet
 WifiComm_PollConnectInet: @ 0x02057854
 	push {r3, lr}
-	bl func_0208A11C
-	bl func_0208A1B0
+	bl DWC_ProcessInet
+	bl DWC_CheckInet
 	cmp r0, #0
 	beq .L_02057880
-	bl func_0208A050
+	bl DWC_GetInetStatus
 	cmp r0, #4
 	popne {r3, pc}
 	mov r0, #3
 	bl WifiComm_SetState
 	pop {r3, pc}
 .L_02057880:
-	bl func_0208A050
+	bl DWC_GetInetStatus
 	pop {r3, pc}
 
 	arm_func_start WifiComm_OnLogin
@@ -9198,7 +9198,7 @@ WifiComm_StartLogin: @ 0x02057900
 	ldr r0, data_02057984
 	ldr r2, data_02057988
 	mov r3, r1
-	bl func_0208B98C
+	bl DWC_LoginAsync
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	ldmeq sp!, {pc}
@@ -9228,7 +9228,7 @@ data_02057988: @ 0x02057988
 	arm_func_start func_0205798C
 func_0205798C: @ 0x0205798C
 	push {r3, lr}
-	bl func_0208A374
+	bl DWC_GetIngamesnCheckResult
 	mov r0, #5
 	bl WifiComm_SetState
 	pop {r3, pc}
@@ -9331,7 +9331,7 @@ WifiComm_StartUpdateServers: @ 0x02057AC4
 	sub sp, sp, #0x1c
 	ldr r0, data_02057B44
 	mov r1, #0
-	bl func_0208DFC8
+	bl DWC_SetBuddyFriendCallback
 	mov r0, #0
 	ldr r1, data_02057B48
 	ldr r3, data_02057B4C
@@ -9453,7 +9453,7 @@ WifiComm_StartMatching: @ 0x02057C18
 	ldr r3, data_02057C9C
 	mov r0, #4
 	str r2, [sp]
-	bl func_0208B840
+	bl DWC_SetupGameServer
 	cmp r0, #0
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
@@ -9686,7 +9686,7 @@ WifiComm_AllocSendBuffer: @ 0x02057EA0
 	arm_func_start WifiComm_HasOtherMembers
 WifiComm_HasOtherMembers: @ 0x02057F44
 	push {r3, lr}
-	bl func_0208B4A0
+	bl DWC_GetNumConnectionHost
 	and r0, r0, #0xff
 	cmp r0, #1
 	movhi r0, #1
@@ -9736,7 +9736,7 @@ WifiComm_OnConnectionClosed: @ 0x02057F8C
 	beq .L_02057FEC
 	mov r2, ip
 	blx r4
-	bl func_0208B568
+	bl DWC_CloseAllConnectionsHard
 	pop {r3, r4, r5, pc}
 .L_02057FEC:
 	mov r2, ip
@@ -9772,11 +9772,11 @@ WifiComm_OnConnectionClosed: @ 0x02057F8C
 	strne r0, [r4, #0x1c]
 	cmp r5, #0
 	bne .L_02058070
-	bl func_0208B568
+	bl DWC_CloseAllConnectionsHard
 	b .L_02058078
 .L_02058070:
 	mov r0, r5
-	bl func_0208B4FC
+	bl DWC_CloseConnectionHard
 .L_02058078:
 	ldr r1, [r4, #0x10]
 	cmp r1, #0
@@ -9828,7 +9828,7 @@ WifiComm_SetupTransport: @ 0x02058098
 	bl DWC_SetUserRecvCallback
 	ldr r0, data_02058148
 	mov r1, #0
-	bl func_0208B620
+	bl DWC_SetConnectionClosedCallback
 	ldr r0, data_0205814C
 	bl DWC_SetUserRecvTimeoutCallback
 	mov r0, #6
@@ -9862,7 +9862,7 @@ WifiComm_StartCleanupInet: @ 0x02058150
 	ldr r0, [r4, #0xe18]
 	cmp r0, #2
 	blt .L_02058170
-	bl func_0208BD28
+	bl DWC_ShutdownFriendsMatch
 	mov r0, #1
 	str r0, [r4, #0xe18]
 .L_02058170:
@@ -9917,7 +9917,7 @@ func_020581F0: @ 0x020581F0
 	mov r4, r0
 	cmp r1, #0xff
 	bne .L_02058264
-	bl func_0208B568
+	bl DWC_CloseAllConnectionsHard
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_0205823C

@@ -416,8 +416,8 @@
 	.type DWC_AC_Create, %function
 	.set DWC_Init, 0x02084D94
 	.type DWC_Init, %function
-	.set func_02089EC8, 0x02089EC8
-	.type func_02089EC8, %function
+	.set DWC_SetMemFunc, 0x02089EC8
+	.type DWC_SetMemFunc, %function
 	.set DWCi_BACKUPlGetWifi, 0x02096DEC
 	.type DWCi_BACKUPlGetWifi, %function
 	.set DWCi_BACKUPlConvWifiInfo, 0x02096DF8

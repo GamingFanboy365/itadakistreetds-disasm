@@ -1551,7 +1551,7 @@ arm9 02054198 WifiData_FindSlotForEntry    # (obj, entry, &idx) -> 1 listed, 0 f
 arm9 020541F0 WifiData_FindFriend          # (obj, entry) -> slot 0-31 or -1; by DWC_GetGsProfileId value when > 0, else DWC_IsEqualFriendData
 arm9 0205427C WifiData_FindFreeSlot        # first slot where DWC_GetFriendDataType or DWC_IsValidFriendData is 0, else -1
 arm9 020542C8 WifiData_StartReadUser       # new op (vtable 0x020BED9C) at +0x1208, WifiUserBlock_StartRead(op, halfword at 0x021BA72C)
-arm9 02054324 WifiData_PollReadUser        # WifiUserBlock_PollRead -> +0x1214 ("USRi" into +4/+8); DWC_CheckUserData(+8) == 0 -> 3; func_02084DF8(+8); deletes op
+arm9 02054324 WifiData_PollReadUser        # WifiUserBlock_PollRead -> +0x1214 ("USRi" into +4/+8); DWC_CheckUserData(+8) == 0 -> 3; DWC_ReportUserData(+8); deletes op
 arm9 020543A8 WifiData_StartWriteUser      # 1 without writing when DWC_CheckDirtyFlag(+8) == 0; DWC_ClearDirtyFlag(+8); WifiUserBlock_StartWrite
 arm9 02054440 WifiData_PollWriteUser       # WifiUserBlock_PollWrite; result 2 -> ErrorScreen_ShowAndHalt(0); 0x021BA624+0x118 = 1
 arm9 020544C4 WifiData_StartReadFriendList # op vtable 0x020BED8C at +0x120C, WifiFriendListBlock_StartRead
@@ -6176,9 +6176,9 @@ ov00 021D1520 ChanceEvt_StockDividend        # cards 0x3D, 0x3E (CardMsg 60, 61)
 # ===== ov03: Wi-Fi Connection settings utility (game glue [G] + NitroDWC libdwcutil; statics are <sourceStem>_<name>) =====
 # --- game glue (no library source)
 ov03 021CA160 SceneWfcSettings_Enter   # [G] Scene_SetNext(0, Init, Update, Callback8, Exit); arm9 scene table entry for overlay 3
-ov03 021CA194 WfcSettings_DwcAlloc   # [G] (type, size, align) -> Mem_AllocAligned(size, align) with interrupts off; passed to func_02089EC8 after DWC_Init
-ov03 021CA1C8 WfcSettings_DwcFree   # [G] (type, ptr, size) -> Mem_Free(ptr) with interrupts off; passed to func_02089EC8 after DWC_Init
-ov03 021CA1F4 SceneWfcSettings_Init   # [G] Scene_SetNext init callback: Snd_Shutdown, DWC_Init with a 0x700-byte buffer, func_02089EC8(DwcAlloc, DwcFree)
+ov03 021CA194 WfcSettings_DwcAlloc   # [G] (type, size, align) -> Mem_AllocAligned(size, align) with interrupts off; passed to DWC_SetMemFunc after DWC_Init
+ov03 021CA1C8 WfcSettings_DwcFree   # [G] (type, ptr, size) -> Mem_Free(ptr) with interrupts off; passed to DWC_SetMemFunc after DWC_Init
+ov03 021CA1F4 SceneWfcSettings_Init   # [G] Scene_SetNext init callback: Snd_Shutdown, DWC_Init with a 0x700-byte buffer, DWC_SetMemFunc(DwcAlloc, DwcFree)
 ov03 021CA248 SceneWfcSettings_Update   # [G] Scene_SetNext update callback: runs WfcSettings_RunUtility once, then Scene_EnterOverlayEntry
 ov03 021CA274 SceneWfcSettings_Callback8   # [G] Scene_SetNext callback8; bx lr
 ov03 021CA278 SceneWfcSettings_Exit   # [G] Scene_SetNext exit callback; bx lr
@@ -6933,7 +6933,7 @@ ov03 021E3F54 DWCi_SceneSetSelectWay   # [B] 13/13 calls match; 5 caller/pointer
 ov03 021E4084 sceneSetTest_acFree   # [A] masked byte match, 1 hit (3 insns); neighbour in sceneSetTest.c also matches; static; file order (reversed)
 ov03 021E4094 sceneSetTest_acAlloc   # [A] masked byte match, 1 hit (4 insns); neighbour in sceneSetTest.c also matches; static; file order (reversed)
 ov03 021E40A8 sceneSetTest_taskAc   # [B] 7/9 calls match; 1 caller/pointer refs agree; unnamed callees: DWC_AC_GetStatus=DWC_AC_GetStatus, DWC_AC_Process=DWC_AC_Process; static; file order (reversed)
-ov03 021E4120 sceneSetTest_endScene2   # [B] 10/13 calls match; 1 caller/pointer refs agree; unnamed callees: DWC_AC_Destroy=DWC_AC_Destroy, func_02096DEC=DWCi_BACKUPlGetWifi; static; file order (reversed)
+ov03 021E4120 sceneSetTest_endScene2   # [B] 10/13 calls match; 1 caller/pointer refs agree; unnamed callees: DWC_AC_Destroy=DWC_AC_Destroy, DWCi_BACKUPlGetWifi=DWCi_BACKUPlGetWifi; static; file order (reversed)
 ov03 021E41BC sceneSetTest_endScene1   # [B] 2/2 calls match; 1 caller/pointer refs agree; 11 vs 8 insns; static; file order (reversed)
 ov03 021E41EC sceneSetTest_endScene   # [B] 2/2 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021E421C sceneSetTest_button   # [B] masked byte match but not unique (6 hits); 1 caller/pointer refs agree; static; file order (reversed)
@@ -8595,8 +8595,8 @@ ov01 021F5E80 Ov01BlockOp_DeletingDestruct   # vtable 0x0223E230[1]: as Ov01Bloc
 ov01 021F5608 Park_LoadSuspendInfo           # ScenePark_Update: Ov01BlockOp (vtable 0x0223E230), SuspendData_StartRead/PollRead (ErrorScreen_ShowAndHalt on failure), buffer -> 0x021BA624+0x104, 0x1C bytes +0x40 -> 0x021BA74C, 4 records of 0x12C at +0x6D0 -> 0x02248AA4
 ov01 021F5894 Park_SetSpriteCellSet          # (n): Sprite_SetCell on +0x408 sprites 0, 5..11 and 0x1C with row n (0x12 bytes) of the u16 table 0x0223519C
 ov01 021F48EC Friend_OnCommError             # comm vtable +0x64 callback set by Friend_ShowOwnFriendCode: kind 1 -> 0x02246B3C+8 = 0x22, CommErrMsg_Init/CommErrMsg_Start on 0x02246BC8, comm +0x1C = 0xA
-ov01 021F5E54 Park_AllocCallback             # passed to func_02089EC8 with Park_FreeCallback: Mem_AllocAligned(size, -align)
-ov01 021F5E68 Park_FreeCallback              # passed to func_02089EC8: Mem_Free(ptr) if not NULL
+ov01 021F5E54 Park_AllocCallback             # passed to DWC_SetMemFunc with Park_FreeCallback: Mem_AllocAligned(size, -align)
+ov01 021F5E68 Park_FreeCallback              # passed to DWC_SetMemFunc: Mem_Free(ptr) if not NULL
 ov01 021F5EC4 ParkSaveWork_Destruct          # registered by ScenePark_StaticInit for 0x02246F14: Mem_Free +0x1DC, BlockOp_BaseDestruct on the +0x1D0 op (vtable 0x020BA5E4)
 # --- ov01 map select
 ov01 021F85C0 MapSelect_LoadMapSprite        # Mem_Free 0x022470F8+0xC4; "/Other_scene/free_char_select/v128_fr_map_" + ".knce"/".knch" for the cursor map (+0xF8): Knce_LoadFile, Knch_LoadToObjVram, Sprite_InitFromKnce
@@ -8759,8 +8759,8 @@ ov01 0222616C Tour_InitSprites               # six Sprite_InitFromKnce + Sprite_
 ov01 0222B760 ParkWelcome_ReloadActor        # actor 0x0224DB1C: Ov01Actor_Destruct, NNS_Gfd VRAM states, new Ov01Actor, Ov01Actor_SetPosAndAngle, Ov01Actor_SetMotion
 ov01 0222B80C ParkWelcome_SetOwnCardTexts    # Park_ExplainMemberCard: card texts from the save data 0x021BB624 / 0x021BBC94 (TextSprite_SetString/SetValue, GameData_CountCollectedAvatarItems), Sprite_SetCell
 ov01 0222BA0C ParkWelcome_SetSlotCardTexts   # Park_PickNameToErase, SceneParkWelcome_Init/Update: card texts of the 0x0224DF98 entry (_ll_udiv/_ull_mod digits, TextSprite_SetString/SetValue), Sprite_SetCell
-ov01 0222BDA4 ParkWelcome_AllocCallback      # passed to func_02089EC8 with ParkWelcome_FreeCallback: Mem_AllocAligned(size, -align)
-ov01 0222BDB8 ParkWelcome_FreeCallback       # passed to func_02089EC8: Mem_Free(ptr) if not NULL
+ov01 0222BDA4 ParkWelcome_AllocCallback      # passed to DWC_SetMemFunc with ParkWelcome_FreeCallback: Mem_AllocAligned(size, -align)
+ov01 0222BDB8 ParkWelcome_FreeCallback       # passed to DWC_SetMemFunc: Mem_Free(ptr) if not NULL
 ov01 0222C2B4 ParkWelcomeWork_Destruct       # registered by SceneParkWelcome_StaticInit for 0x0224DF98: SaveBlockOp vtable 0x020BA5E4 at +0x200, Mem_Free(+0x20C), BlockOp_BaseDestruct
 # --- ov01 new member (name, gender, face, outfit) helpers (work 0x0224E1B0)
 ov01 0222FB7C NewMemberName_ReloadAvatarActor # Park_PickGender/Hairstyle/Outfit, Park_ConfirmFace: Ov01Actor_Destruct, NNS_GfdReset*VramState, new Ov01Actor, SetPosAndAngle, SetMotion, Ov01Actor_SetAvatarPolyAttr3
@@ -9953,38 +9953,38 @@ arm9 02053FD4 WifiData_Clear             # WifiData_Construct without the vtable
 arm9 020550A0 CasinoWin_SetMarker4A      # (win, dst, x, y): +0x17C/+0x180/+0x182, +0x3C = 1, +0x40 = 0; for text code 0x4A in CasinoWin_DrawText/TypeStep (0x48 -> CasinoWin_SetPageBreakMarker, +0x38)
 arm9 02056FA0 WifiComm_SetState          # (state): [0x021BF238] +0x1C = state when different, returns the old one; state handlers of WifiComm_Update
 arm9 02056FC0 WifiComm_DefaultOnError    # tail call Comm_DisconnectErrorScreen(a, b, c, d); used when the error callback +0x14 (WifiComm_SetErrorCallback) is NULL
-arm9 02056FCC WifiComm_HandleDwcError    # DWC_GetLastErrorEx; none -> 0; else DWC_ClearError, by error type: func_0208BD28 / func_02096DA0 / DWC_CleanupInetAsync + state 10; error callback +0x14 or WifiComm_DefaultOnError(1, ..); returns 1
-arm9 020570BC WifiComm_DwcAlloc          # (type, size, align) -> Mem_AllocAligned(size, -align); passed to func_02089EC8 by WifiComm_InitDwc (as ov03 WfcSettings_DwcAlloc)
-arm9 020570D0 WifiComm_DwcFree           # (type, ptr): Mem_Free(ptr) if set; passed to func_02089EC8 by WifiComm_InitDwc (as ov03 WfcSettings_DwcFree)
+arm9 02056FCC WifiComm_HandleDwcError    # DWC_GetLastErrorEx; none -> 0; else DWC_ClearError, by error type: DWC_ShutdownFriendsMatch / DWC_ShutdownGHTTP / DWC_CleanupInetAsync + state 10; error callback +0x14 or WifiComm_DefaultOnError(1, ..); returns 1
+arm9 020570BC WifiComm_DwcAlloc          # (type, size, align) -> Mem_AllocAligned(size, -align); passed to DWC_SetMemFunc by WifiComm_InitDwc (as ov03 WfcSettings_DwcAlloc)
+arm9 020570D0 WifiComm_DwcFree           # (type, ptr): Mem_Free(ptr) if set; passed to DWC_SetMemFunc by WifiComm_InitDwc (as ov03 WfcSettings_DwcFree)
 arm9 020570E8 WifiComm_Construct         # vtable 0x020BF618 then 0x020BF0B0, [0x021BF238] = this; func_0202F728 4 x List_ArrayCtor at +0x126C, List_Construct(+0x129C), clears the buffer pointers; SceneWfcConnect_Update, Friend_ShowOwnFriendCode
 arm9 020571D8 WifiComm_Destruct          # vtable 0x020BF0B0[0]: vt+0x14, Mem_Free of the 0x24 / 10 / 4 x 0x2E buffers, List_Destruct(+0x129C), func_0202F868 with List_ArrayDtor
 arm9 020572F0 WifiComm_Delete            # vtable 0x020BF0B0[1]: as WifiComm_Destruct, then Mem_FreeThunk(this)
-arm9 02057410 WifiComm_InitDwc           # Mem_AllocAligned(0x700, 0x20), DWC_Init, Mem_Free; DWC_Init result 3 -> 0; else func_02089EC8(WifiComm_DwcAlloc, WifiComm_DwcFree), 1
+arm9 02057410 WifiComm_InitDwc           # Mem_AllocAligned(0x700, 0x20), DWC_Init, Mem_Free; DWC_Init result 3 -> 0; else DWC_SetMemFunc(WifiComm_DwcAlloc, WifiComm_DwcFree), 1
 arm9 02057464 WifiComm_Start             # vtable 0x020BF0B0[2]: WifiComm_InitDwc, state +0x1C = 1, clears fields, List_EraseRange, 0x80-byte buffers (Mem_AllocAligned), 0x021BA624 bit 1 set
 arm9 0205768C WifiComm_Update            # vtable 0x020BF0B0[3]: WifiComm_HandleDwcError, jump table on state +0x1C (1-14) to the state handlers / DWC_ProcessFriendsMatch, then WifiComm_SendQueued etc. when vt+0x38
 arm9 020577F8 WifiComm_IsReady           # vtable 0x020BF0B0 +0x38: +0xE18 >= 4 (set by WifiComm_SetupTransport); WlComm_IsReady counterpart
 arm9 0205780C WifiComm_ClearCommActiveBit  # vtable 0x020BF0B0 +0x14 (Comm_ForceDestroy): clears bit 1 of 0x021BA624 set by WifiComm_Start (Lid_Update sleeps only with bits 0-1 clear)
-arm9 02057824 WifiComm_StartConnectInet  # state 1: func_0208A314(+0x20, 1, 1, 0x14), func_0208A2B0(2), DWC_ConnectInetAsync, WifiComm_SetState(2)
-arm9 02057854 WifiComm_PollConnectInet   # state 2: func_0208A11C, func_0208A1B0; status func_0208A050() == 4 -> WifiComm_SetState(3)
-arm9 02057888 WifiComm_OnLogin           # (error, ..) callback passed with 0x020BF090 to func_0208B98C by WifiComm_StartLogin: no error -> WifiData_StartWriteUser/Poll when DWC_CheckDirtyFlag, state 4, +0xE18 = 2
-arm9 02057900 WifiComm_StartLogin        # state 3: DWC_InitFriendsMatch(+0x2C, WifiData+8, 0x2B0C, .., friend list WifiData+0x48, 0x20), func_0208B98C(0x020BF090, 0, WifiComm_OnLogin, 0); failure -> state 6
+arm9 02057824 WifiComm_StartConnectInet  # state 1: DWC_InitInetEx(+0x20, 1, 1, 0x14), DWC_SetAuthServer(2), DWC_ConnectInetAsync, WifiComm_SetState(2)
+arm9 02057854 WifiComm_PollConnectInet   # state 2: DWC_ProcessInet, DWC_CheckInet; status DWC_GetInetStatus() == 4 -> WifiComm_SetState(3)
+arm9 02057888 WifiComm_OnLogin           # (error, ..) callback passed with 0x020BF090 to DWC_LoginAsync by WifiComm_StartLogin: no error -> WifiData_StartWriteUser/Poll when DWC_CheckDirtyFlag, state 4, +0xE18 = 2
+arm9 02057900 WifiComm_StartLogin        # state 3: DWC_InitFriendsMatch(+0x2C, WifiData+8, 0x2B0C, .., friend list WifiData+0x48, 0x20), DWC_LoginAsync(0x020BF090, 0, WifiComm_OnLogin, 0); failure -> state 6
 arm9 020579A0 WifiComm_OnFriendStatus    # (index): status callback of DWC_UpdateServersAsync: DWC_GetFriendStatusDataSC(friend index) -> WifiData +0x1C8 + i*8 (status), +0x1CC, +0x2C8 + i*10 (10 bytes)
 arm9 02057A18 WifiComm_OnUpdateServers   # (error, changed): update callback of DWC_UpdateServersAsync: no error -> +0xE18 = 3, +0x12CC = changed
 arm9 02057A40 WifiComm_OnDeleteFriend    # (deleted, src): delete callback of DWC_UpdateServersAsync: copies the 0x70-byte WifiData record (+0x408) with the larger +0x6C+0x6E sum, clears the deleted one (+0x50 = 3, +0x64 low byte 0x7F)
-arm9 02057AC4 WifiComm_StartUpdateServers  # state 5: func_0208DFC8(func_02057AC0, 0), DWC_UpdateServersAsync(NULL, OnUpdateServers, 0, OnFriendStatus, 0, OnDeleteFriend, 0), DWC_SetOwnStatusData; failure -> state 6
+arm9 02057AC4 WifiComm_StartUpdateServers  # state 5: DWC_SetBuddyFriendCallback(func_02057AC0, 0), DWC_UpdateServersAsync(NULL, OnUpdateServers, 0, OnFriendStatus, 0, OnDeleteFriend, 0), DWC_SetOwnStatusData; failure -> state 6
 arm9 02057B58 WifiComm_OnMatched         # (error, cancel, self, server, index): matched callback of WifiComm_StartMatching: calls +0x18, then WifiComm_SetupTransport (state 6 when +0xE18 >= 4); errors -> state 9 / WifiComm_DefaultOnError
 arm9 02057BF4 WifiComm_OnNewClient       # (index): new-client callback of WifiComm_StartMatching: calls the +0xC callback (WifiComm_SetHook5C) when set
-arm9 02057C18 WifiComm_StartMatching     # state 7: +0x12C0 == -1 -> func_0208B840(4, OnMatched, 0, OnNewClient, 0), else DWC_ConnectToGameServerAsync(+0x12C0, OnMatched, 0, OnNewClient, 0)
+arm9 02057C18 WifiComm_StartMatching     # state 7: +0x12C0 == -1 -> DWC_SetupGameServer(4, OnMatched, 0, OnNewClient, 0), else DWC_ConnectToGameServerAsync(+0x12C0, OnMatched, 0, OnNewClient, 0)
 arm9 02057CA0 WifiComm_OnUserSend        # bx lr; passed to DWC_SetUserSendCallback by WifiComm_SetupTransport
 arm9 02057CA4 WifiComm_OnUserRecv        # (aid, buffer, size): passed to DWC_SetUserRecvCallback: copies into a free per-aid 0x80 buffer (+0xE1C + aid*0xB8) and List_Insert into +0x126C + aid*0xC, or relays via vt+0x6C/+0x2C
 arm9 02057E18 WifiComm_QueueSend         # vtable 0x020BF0B0 +0x2C: (aid): byte 0 of the pending slot +0x12B8 = aid, List_Insert into the send list +0x129C with IME (0x04000208) off; +0x12B8 = 0
 arm9 02057EA0 WifiComm_AllocSendBuffer   # vtable 0x020BF0B0 +0x6C: parent (vt+0x3C) needs vt+0x40; first free of the 0x24 buffers at +0x1150 marked used, +0x12B8 = slot, returns the buffer
-arm9 02057F44 WifiComm_HasOtherMembers   # vtable 0x020BF0B0 +0x40: (u8)func_0208B4A0() > 1 (DWC_GetNumConnectionHost body: valid/all connections + 1)
+arm9 02057F44 WifiComm_HasOtherMembers   # vtable 0x020BF0B0 +0x40: (u8)DWC_GetNumConnectionHost() > 1 (DWC_GetNumConnectionHost body: valid/all connections + 1)
 arm9 02057F60 WifiComm_IsParent          # vtable 0x020BF0B0 +0x3C: vt+0x4C (own aid) == 0
 arm9 02057F80 WifiComm_GetMyAid          # vtable 0x020BF0B0 +0x4C: tail call DWC_GetMyAID
-arm9 02057F8C WifiComm_OnConnectionClosed  # (error, local, server, aid): passed with 0 to func_0208B620 by WifiComm_SetupTransport; +0x12A8 + aid*4 = 0, error callback +0x14 / WifiComm_DefaultOnError, member-lost callback +0x10(aid)
-arm9 02058098 WifiComm_SetupTransport    # func_02096A78 0x80-byte recv buffers (0x021BA418) and DWC_SetRecvTimeoutTime(15000) for the other aids, DWC_SetUser{Send,Recv,RecvTimeout}Callback, state 6, +0xE18 = 4
-arm9 02058150 WifiComm_StartCleanupInet  # state 10: func_0208BD28 when +0xE18 >= 2, DWC_CleanupInetAsync -> WifiComm_SetState(0xB), +0xE18 = 0
+arm9 02057F8C WifiComm_OnConnectionClosed  # (error, local, server, aid): passed with 0 to DWC_SetConnectionClosedCallback by WifiComm_SetupTransport; +0x12A8 + aid*4 = 0, error callback +0x14 / WifiComm_DefaultOnError, member-lost callback +0x10(aid)
+arm9 02058098 WifiComm_SetupTransport    # DWC_SetRecvBuffer 0x80-byte recv buffers (0x021BA418) and DWC_SetRecvTimeoutTime(15000) for the other aids, DWC_SetUser{Send,Recv,RecvTimeout}Callback, state 6, +0xE18 = 4
+arm9 02058150 WifiComm_StartCleanupInet  # state 10: DWC_ShutdownFriendsMatch when +0xE18 >= 2, DWC_CleanupInetAsync -> WifiComm_SetState(0xB), +0xE18 = 0
 arm9 02058190 WifiComm_OnStopMatching    # callback passed to DWC_StopSCMatchingAsync by WifiComm_StopMatching: +0x12C4 = 1, WifiComm_SetOwnStatus(0)
 arm9 020581B8 WifiComm_StopMatching      # (obj, keep): +0x12C4 = 0 unless keep, DWC_StopSCMatchingAsync(WifiComm_OnStopMatching, 0); failure -> state 6; states 12/13 of WifiComm_Update
 arm9 0205826C WifiComm_SetOwnStatus      # (obj, n): DWC_GetOwnStatusData, first word = n, DWC_SetOwnStatusData(0x10 bytes)
@@ -10263,13 +10263,13 @@ arm9 02058D98 WifiComm_PopRecvPacket   # vtable 0x020BF0B0 slot 0x1C: (aid) pops
 arm9 02058CBC WifiComm_PopRecvPacketType3   # vtable 0x020BF0B0 slot 0x20: pops a packet of type 3
 arm9 02058D40 WifiComm_QueueRecvPacket   # vtable 0x020BF0B0 slot 0x24: sets state 2, List_Insert (list insert) into the aid list
 arm9 02058C84 WifiComm_HasFreePacket   # vtable 0x020BF0B0 slot 0x28: free slot among the first 10
-arm9 020586D4 WifiComm_CanSend   # vtable 0x020BF0B0 slot 0x30: func_02096D20 (DWCi_IsSendableReliable(aid, 1)) and pending count +0x12A8 < 10
+arm9 020586D4 WifiComm_CanSend   # vtable 0x020BF0B0 slot 0x30: DWC_IsSendableReliable (DWCi_IsSendableReliable(aid, 1)) and pending count +0x12A8 < 10
 arm9 02058E1C WifiComm_AllOthersHavePackets   # vtable 0x020BF0B0 slot 0x34: every other connected aid list is non-empty
-arm9 02058F58 WifiComm_AreAllConnected   # vtable 0x020BF0B0 slot 0x44: (func_0208B4A0() & 0xFF) >= 4
+arm9 02058F58 WifiComm_AreAllConnected   # vtable 0x020BF0B0 slot 0x44: (DWC_GetNumConnectionHost() & 0xFF) >= 4
 arm9 02058F44 WifiComm_IsWifi   # vtable 0x020BF0B0 slot 0x48: returns 1 (the wireless classes use 02047F48, returning 0)
 arm9 02058844 WifiComm_GetAidList   # vtable 0x020BF0B0 slot 0x50: tail DWC_GetAIDList
 arm9 02058F4C WifiComm_GetAidBitmap   # vtable 0x020BF0B0 slot 0x54: tail DWC_GetAIDBitmap
-arm9 02058F74 WifiComm_GetLinkLevel   # vtable 0x020BF0B0 slot 0x58: tail func_02089F3C (wireless classes use Wireless_GetLinkLevel)
+arm9 02058F74 WifiComm_GetLinkLevel   # vtable 0x020BF0B0 slot 0x58: tail DWC_GetLinkLevel (wireless classes use Wireless_GetLinkLevel)
 arm9 02058908 WifiComm_SaveFriendListIfDirty   # +0x12CC flag: WifiData_StartWriteFriendList(0x021BDDD4) and poll loop; caller 0205768C (slot 0xC)
 arm9 02058950 WifiComm_UpdatePendingCount   # (aid or 0xFF, delta) on the counts +0x12A8[aid]; a negative count calls WifiComm_SetState(0xE)
 arm9 02058F80 GameData_Init   # (0x021BA624) from NitroMain: clears 0x2C8 bytes, +0 bit 1 when [0x027FFC40] == 2, chara ids 0x19-0x1C in the 0x34-byte entries at +0x1EC, player entries +0x148..+0x154 (index 0-3), +0x1D8 |= 0x8000
@@ -10336,23 +10336,23 @@ arm9 0209139C DWCi_ChangeToClient   # [B] dwc_match.c, loop i=1..gt2NumConnectio
 arm9 02091480 DWCi_CancelPreConnectedClientProcess   # [B] dwc_match.c, matchType(+0x15)==3 -> CloseAllConnectionsByTimeout + DWCi_StopMatching(6,..); else NNCancel cookie, RestartFromTimeout or SetMatchStatus(4)+DWCi_RetryReserving(0); sits next to DWCi_CancelPreConnectedServerProcess
 arm9 02091768 DWCi_CancelReservation   # [B] dwc_match.c, DWCi_SendMatchCommand(5, pid, qr2IPList[0], qr2PortList[0], NULL, 0) then reqProfileID(+0x204)=0; between CancelPreConnectedServerProcess and RetryReserving
 arm9 02091BB0 DWCi_SendResvCommand   # [B] dwc_match.c, delay/qr2IP==0 -> cmdResendFlag+tick; ANYBODY: ServerBrowserGetServer/SBServerGetIntValueA("dwc_pid")/GetPublicInetAddress/QueryPort; timeout 6000, cmd 0xb (prior) or 1; follows DWCi_SendResvCommandToFriend
-arm9 02091D64 DWCi_HandleMatchCommandError   # [B] dwc_match.c, matchType==ANYBODY -> func_0208F604 (SB error handler, also used after ServerBrowserSendNatNegotiateCookieToServerA) else func_0208F698
+arm9 02091D64 DWCi_HandleMatchCommandError   # [B] dwc_match.c, matchType==ANYBODY -> DWCi_HandleSBError (SB error handler, also used after ServerBrowserSendNatNegotiateCookieToServerA) else dwcmatch_HandleGPError
 arm9 02091D94 DWCi_MakeBackupServerData   # [B] dwc_match.c, len=data[0]+2; MIi_CpuCopy32(&data[1], svDataBak+2 (+0x350)); svDataBak[0]=len-1, svDataBak[1]=profileID
-arm9 02091DE0 DWCi_ProcessResvOK   # [B] dwc_match.c, sets qr2IsReserved/qr2Reservation, qr2_send_statechanged, fills sbPidList/qr2IPList/qr2PortList[n+1], aidList[n+1]=func_0208FE10, SendMatchCommand(7,...,2) loop, func_0208FB44(1)
+arm9 02091DE0 DWCi_ProcessResvOK   # [B] dwc_match.c, sets qr2IsReserved/qr2Reservation, qr2_send_statechanged, fills sbPidList/qr2IPList/qr2PortList[n+1], aidList[n+1]=DWCi_GetAIDFromList, SendMatchCommand(7,...,2) loop, DWCi_InitOptMinCompParam(1)
 arm9 02091FA0 DWCi_CheckResvCommand   # [B] dwc_match.c, switch qr2MatchType 0/1/2; gpIsBuddy, returns 0xff dummy, qr2_send_statechanged, state checks 3/4; precedes DWCi_ProcessRecvMatchCommand
 arm9 02093194 DWCi_GetGPBuddyAdditionalMsg   # [B] dwc_match.c, strchr(src,0), index loop of strchr('/'), returns -1, MI_CpuCopy8 + terminator, returns len
 arm9 02093240 DWCi_SendGPBuddyMsgCommand   # [B] dwc_match.c, OS_SNPrintf("%s%dv%s","GPCM",3,"MAT") + command byte + message copy, gpSendBuddyMessageA
 arm9 020932E4 DWCi_SendSBMsgCommand   # [B] dwc_match.c, header "SBCM", version 3, qr2Port/qr2IP/profileID, ServerBrowserSendMessageToServerA with gt2AddressToString, retry 5 while sbe_dnserror(2)
 arm9 020933FC DWCi_SendMatchCommand   # [B] dwc_match.c, ANYBODY or (SC_CL/distantFriend && cmd 6) -> DWCi_SendSBMsgCommand, else "%u" + "/%u" list -> DWCi_SendGPBuddyMsgCommand; stores cmdCnt at +0x3cc..+0x460
-arm9 020935BC DWCi_DoNatNegotiationAsync   # [B] dwc_match.c, !isQR2 -> ServerBrowserSendNatNegotiateCookieToServerA + SB error check; NNBeginNegotiationWithSocket(gt2GetSocketSOCKET, .., func_0208E824, DWCi_NNCompletedCallback) retry 5 on ne_dnserror(3)
+arm9 020935BC DWCi_DoNatNegotiationAsync   # [B] dwc_match.c, !isQR2 -> ServerBrowserSendNatNegotiateCookieToServerA + SB error check; NNBeginNegotiationWithSocket(gt2GetSocketSOCKET, .., DWCi_NNProgressCallback, DWCi_NNCompletedCallback) retry 5 on ne_dnserror(3)
 arm9 0209367C DWCi_NNStartupAsync   # [B] dwc_match.c, SBServerHasPrivateAddress, ServerBrowserGetMyPublicIPAddr compare, SOC_GetHostID private-range test (0xa8c0, 0xac 0x10-0x1f, 0x0a), DWCi_GetMathRand32(0x10000), TELL_ADDR(6) command, DWCi_DoNatNegotiationAsync / DWCi_NNCompletedCallback
 arm9 0209396C DWCi_GetDefaultMatchFilter   # [B] dwc_match.c, OS_SNPrintf(buf, 0x100, "%s = %d and %s != %u and maxplayers = %d ...", "dwc_mver", .., "dwc_pid", .., "dwc_mtype", "dwc_mresv")
-arm9 020939D4 DWCi_SBUpdateAsync   # [B] dwc_match.c, basicFields {1,10,0x32..0x36} + game keys, state 5 -> func_0209396C + "%s and (%s)", else "%s = %u" and reqProfileID; ServerBrowserClear, ServerBrowserLimitUpdateA retry, update tick +0x174
-arm9 02093BD4 DWCi_CloseMatching   # [B] dwc_match.c, ServerBrowserFree(sbObj +0xe4) unless SB callback level set, NNFreeNegotiateList, SetMatchStatus(0), free stpAddFilter (DWC_Free type 4), func_0208FE80 (clear game match keys)
+arm9 020939D4 DWCi_SBUpdateAsync   # [B] dwc_match.c, basicFields {1,10,0x32..0x36} + game keys, state 5 -> DWCi_GetDefaultMatchFilter + "%s and (%s)", else "%s = %u" and reqProfileID; ServerBrowserClear, ServerBrowserLimitUpdateA retry, update tick +0x174
+arm9 02093BD4 DWCi_CloseMatching   # [B] dwc_match.c, ServerBrowserFree(sbObj +0xe4) unless SB callback level set, NNFreeNegotiateList, SetMatchStatus(0), free stpAddFilter (DWC_Free type 4), DWCi_ClearGameMatchKeys (clear game match keys)
 arm9 02093C64 DWCi_SetMatchCommonParam   # [B] dwc_match.c, DWCi_ResetMatchParam(0), stores matchType/numEntry/callback/param (+0x15/+0x16/+0x464/+0x468), qr2_register_keyA 0x32..0x36 with "dwc_pid","dwc_mtype","dwc_mresv","dwc_mver","dwc_eval"
 arm9 02093D14 DWCi_ResetMatchParam   # [B] dwc_match.c, clears match counters, nnCookieRand=DWCi_GetMathRand32(0x10000), MIi_CpuClear32(cmdCnt, 0x98), level 2 = CONTINUE branch with SetMatchStatus by matchType
-arm9 020940CC DWCi_IsShutdownMatch   # [B] dwc_match.c, returns func_0208E3A8() == NULL
-arm9 020940EC DWCi_ShutdownMatch   # [B] dwc_match.c, func_0208E3B8(NULL), frees stpAddFilter and stpOptMinComp (DWC_Free type 4), func_0208FE80, clears stOptSCBlock valid/lock
+arm9 020940CC DWCi_IsShutdownMatch   # [B] dwc_match.c, returns DWCi_GetMatchCnt() == NULL
+arm9 020940EC DWCi_ShutdownMatch   # [B] dwc_match.c, DWCi_SetMatchCnt(NULL), frees stpAddFilter and stpOptMinComp (DWC_Free type 4), DWCi_ClearGameMatchKeys, clears stOptSCBlock valid/lock
 arm9 02094244 DWCi_GetValidAIDList   # [B] dwc_match.c, clears static 0x20-byte list, copies aidList(+0x2d0) entries while validAidBitmap(+0x2f0) bit set, returns gt2NumValidConn(+0xe)+1
 arm9 020942EC DWCi_GetAllAIDList   # [B] dwc_match.c, *out = aidList (+0x2d0), returns gt2NumConnection(+0xd)+1
 arm9 02094320 DWCi_SetNumValidConnection   # [B] dwc_match.c, counts 32 bits of validAidBitmap from -1, stores gt2NumValidConn (+0xe)
@@ -10361,15 +10361,15 @@ arm9 020943A4 DWCi_GetNumAllConnection   # [B] dwc_match.c, NULL check then gt2N
 arm9 020943D0 DWCi_DeleteHostByIndex   # [B] dwc_match.c, clears validAidBitmap bit, DWCi_SetNumValidConnection, shifts qr2IPList/qr2PortList/sbPidList/ipList/portList/aidList, zeroes last, returns pid
 arm9 0209458C DWCi_DeleteHostByProfileID   # [B] dwc_match.c, searches sbPidList for pid, calls DWCi_DeleteHostByIndex, returns TRUE/FALSE
 arm9 020945F0 DWCi_ProcessMatchSCClosing   # [B] dwc_match.c, closeState(+0x1a8) != 2 -> DWCi_CancelPreConnectedServerProcess
-arm9 020947A8 DWCi_ProcessMatchSynPacket   # [B] dwc_match.c, switch type 2/3/4 (SYN/SYN_ACK/ACK), func_0209062C send SYN packet, PostProcessConnection; called from DWCs_RecvSystemDataBody with lastRecvType
+arm9 020947A8 DWCi_ProcessMatchSynPacket   # [B] dwc_match.c, switch type 2/3/4 (SYN/SYN_ACK/ACK), DWCi_SendMatchSynPacket send SYN packet, PostProcessConnection; called from DWCs_RecvSystemDataBody with lastRecvType
 arm9 02094960 DWCi_ClearQR2Key   # [B] dwc_match.c, matchType != SC_SV(2) -> qr2NNFinishCount=0, qr2NumEntry=0, qr2_send_statechanged
-arm9 020949A8 DWCi_StopMatching   # [B] dwc_match.c, CloseAllConnectionsByTimeout, DWCi_SetError, func_0208D9BC(1,"",0) GP status, matchedCallback, close matching
+arm9 020949A8 DWCi_StopMatching   # [B] dwc_match.c, CloseAllConnectionsByTimeout, DWCi_SetError, DWCi_SetGPStatus(1,"",0) GP status, matchedCallback, close matching
 arm9 02094A6C DWCi_StopResendingMatchCommand   # [B] dwc_match.c, cmdCnt.command(+0x3cc)=0xff, cmdCnt.count(+0x3cd)=0
 arm9 02095004 DWCi_GT2UnrecognizedMessageCallback   # [B] dwc_match.c, sockaddr build, QR magic 0xfe 0xfd or '\\' -> qr2_parse_queryA, memcmp(NN magic at 0x020C1478, 6) -> NNProcessData; next to DWCi_GT2ConnectAttemptCallback
 arm9 02095BD4 DWCi_ConnectToGameServerAsync   # [B] dwc_match.c, DWCi_SetMatchCommonParam(3,0,..), newClientCallback +0x46c/+0x470, qr2IsReserved, ServerBrowserNewA(..,20,1,..), SetMatchStatus(4); between DWCi_SendStateChanged and DWCi_SetupGameServer
-arm9 02095F6C DWCi_MatchInit   # [B] dwc_match.c, func_0208E3B8(matchcnt), stores pGpObj/pGt2Socket/gt2Callbacks, clears qr2Obj/qr2IP/qr2Port/sbObj, friendIdxList MI_CpuFill8 0x40, clears stOptSCBlock, DWCi_ResetMatchParam(0)
+arm9 02095F6C DWCi_MatchInit   # [B] dwc_match.c, DWCi_SetMatchCnt(matchcnt), stores pGpObj/pGt2Socket/gt2Callbacks, clears qr2Obj/qr2IP/qr2Port/sbObj, friendIdxList MI_CpuFill8 0x40, clears stOptSCBlock, DWCi_ResetMatchParam(0)
 arm9 020961C8 DWCs_RecvSystemDataBody   # [B] dwc_transport.c, recvState=lastRecvState, lastRecvType 2/3/4 -> DWCi_ProcessMatchSynPacket
-arm9 020963E0 DWCs_HandleUnreliableMessage   # [B] dwc_transport.c, aid via func_0208B230 (gt2GetConnectionData), recvBuffer/size check, recvCallback(+0x604), timeout tick; called from DWCi_RecvCallback
+arm9 020963E0 DWCs_HandleUnreliableMessage   # [B] dwc_transport.c, aid via DWCi_GetConnectionAID (gt2GetConnectionData), recvBuffer/size check, recvCallback(+0x604), timeout tick; called from DWCi_RecvCallback
 arm9 02096604 DWCi_ShutdownTransport   # [B] dwc_transport.c, sTransInfo (0x021C77A8) = NULL (final ROM build)
 arm9 02096618 DWCi_ClearTransConnection   # [B] dwc_transport.c, zeroes sendingSize/recvingSize/requestSendSize/requestRecvSize/sendState, recvState!=0 -> 1, lastRecvType=0
 arm9 020966A4 DWCi_TransportProcess   # [B] dwc_transport.c, DWC_GetAIDList loop, recv timeout callback (+0x608), split send via DWCs_GetOutgoingBufferFreeSize/DWCs_Send, sendCallback (+0x600)
@@ -10379,7 +10379,7 @@ arm9 020968F4 DWCi_InitTransport   # [B] dwc_transport.c, sTransInfo=info, MI_Cp
 arm9 02096A78 DWC_SetRecvBuffer   # [B] dwc_transport.c, DWCs_GetRecvState==BODY(2) -> FALSE; sets recvBuffer/recvBufferSize, recvState=1, clears sizes
 arm9 02096B44 DWCi_SendReliable   # [B] dwc_transport.c, DWCi_IsSendableReliable(aid,type), DWCs_EncodeHeader + 8-byte DWCs_Send, split by sendSplitMax, sendCallback only for type 1; sits between DWC_SendReliableBitmap and DWC_SendReliable
 arm9 02096D20 DWC_IsSendableReliable   # [B] dwc_transport.c, tail call DWCi_IsSendableReliable(aid, 1); next to DWCi_IsSendableReliable
-arm9 02096D30 DWCi_RemoveAllDWCGHTTPParamEntry   # [B] dwc_ghttp.c, walks list (next +0x18), frees buf (+0x10) and entry with func_02089E58(4,..), head 0x021C77AC=NULL
+arm9 02096D30 DWCi_RemoveAllDWCGHTTPParamEntry   # [B] dwc_ghttp.c, walks list (next +0x18), frees buf (+0x10) and entry with DWC_Free(4,..), head 0x021C77AC=NULL
 arm9 02096DA0 DWC_ShutdownGHTTP   # [B] dwc_ghttp.c, count 0x021C77B0 <=0 -> TRUE; ghttpCleanup, decrement, 0 -> DWCi_RemoveAllDWCGHTTPParamEntry
 arm9 02096DEC DWCi_BACKUPlGetWifi   # [B] dwc_backup.c, returns Wifi buffer 0x021C77C0 that DWCi_BACKUPlConvWifiInfo fills; last dwc_backup.c function before ConvWifiInfo
 arm9 02084164 DWCi_AC_SearchAP   # [B] libdwcac search.o, DWCi_AC_GetMemPtr(16), phase 2 && WCM phase 3 -> SearchStart, 6 -> SearchEndCheck, then SearchAround/SearchDifferChannel/SearchStealth on 3/4/5; same calls and constants as reference
@@ -10404,3 +10404,123 @@ arm9 0207EEF4 ServerBrowserSortA   # [B] sb_serverbrowsing.c, tail call SBServer
 arm9 0207EF04 ServerBrowserCount   # [B] sb_serverbrowsing.c, tail call SBServerListCount(&sb->list)
 arm9 0207EF14 ServerBrowserGetServer   # [B] sb_serverbrowsing.c, tail call SBServerListNth(&sb->list, index); DWCi_SendResvCommand calls it with (sbObj, 0)
 arm9 0207EF24 ServerBrowserState   # [B] sb_serverbrowsing.c, querylist.count>0 -> 2; list.state lanbrowse(0)/mainlist(3) -> 1, disconnected(1) -> 0, else 3 (SBState enum)
+
+# ===== arm9: NitroDWC main / login / friend / match / memfunc / connectinet / nasfunc / nastime (reverse source order, error codes, struct offsets; file-prefixed names where several files define the same static) =====
+arm9 020896A0 DWC_Auth_SetNasTimeDiff   # [B] dwc_nastime.o (prebuilt libdwcauth): strlen x2 vs "Fri, 03 Mar 2006 01:28:13 GMT" template, RTC date/time -> ConvertDateTimeToSecond, strcpy, atol + strcmp month-name loop, atol x4, ConvertDateTimeToSecond, stores diff + valid flag; called from DWCi_Auth_FillResult in the reference's slot (after DWC_Http_GetResult)
+arm9 02089DC8 DWC_ReallocEx   # [B] dwc_memfunc.c, alloc hook (0x021C6E88) then MI_CpuCopy8 then free hook (0x021C6E84); file emitted in reverse source order after DWCi_GsMalloc
+arm9 02089E3C DWC_Realloc   # [B] dwc_memfunc.c, calls DWC_ReallocEx with align 0x20; callee of DWCi_GsRealloc as in the source
+arm9 02089E58 DWC_Free   # [B] dwc_memfunc.c, NULL check then free hook (0x021C6E84); callee of DWCi_GsFree; passed as free to DWC_AC_Create in DWC_ConnectInetAsync
+arm9 02089E84 DWC_AllocEx   # [B] dwc_memfunc.c, calls alloc hook (0x021C6E88) with caller's alignment; reverse-order slot between DWC_Free and DWC_Alloc
+arm9 02089EA4 DWC_Alloc   # [B] dwc_memfunc.c, alloc hook with align 0x20; callee of DWCi_GsMalloc; passed as alloc to DWC_AC_Create
+arm9 02089EC8 DWC_SetMemFunc   # [B] dwc_memfunc.c, stores the alloc/free hooks 0x021C6E88/0x021C6E84; first function of the file in source order (last in ROM)
+arm9 02089F3C DWC_GetLinkLevel   # [B] dwc_connectinet.c, tail call WCM_GetLinkLevel; reverse-order slot between DWC_UpdateConnection and DWCi_CheckDisconnected
+arm9 0208A050 DWC_GetInetStatus   # [B] dwc_connectinet.c, stpInetCntl (0x021C6E8C) state checks, DWC_AC_GetStatus, DWCi_SetError(9/5) on failure, state 4/8/7; called by DWC_LoginAsync for the connected check
+arm9 0208A11C DWC_ProcessInet   # [B] dwc_connectinet.c, state 2 -> DWC_AC_Process, state 4 -> WCM_GetPhase, sets state 6; first call of DWC_UpdateConnection as in the source
+arm9 0208A1B0 DWC_CheckInet   # [B] dwc_connectinet.c, ac_state check, state=3, calls DWC_GetInetStatus, returns TRUE
+arm9 0208A2B0 DWC_SetAuthServer   # [B] dwc_connectinet.c, switch 0/1/2 -> DWC_Auth_SetCustomNas with "https://nas.test.nintendowifi.net/ac", "https://nas.dev.nintendowifi.net/ac", "https://nas.nintendowifi.net/ac"
+arm9 0208A314 DWC_InitInetEx   # [B] dwc_connectinet.c, if stpInetCntl==NULL: MI_CpuFill8 0xC, dmaNo, powerMode=1, state=1, online=0, sets stpInetCntl, CPS_SetSslHandshakePriority(4th arg); game passes (ctl, 1, 1, 0x14)
+arm9 0208A374 DWC_GetIngamesnCheckResult   # [B] dwc_nasfunc.c, returns DWCauthingamesncheckresult (0x021C6DD8, set to 1/2 in DWCi_Auth_FillResult, cleared in DWC_Auth_Create)
+arm9 0208A6C0 DWCi_GT2PingCallback   # [B] dwc_main.c static, tail call to DWCi_PingCallback (DWCi_PingCallback, dwc_transport.c); reverse-order slot after DWCi_GT2SocketErrorCallback
+arm9 0208A6CC DWCi_GT2ClosedCallback   # [B] dwc_main.c static, call sequence matches the source: IsShutdownMatch (DWCi_IsShutdownMatch), gt2GetConnectionData, ClearTransConnection (DWCi_ClearTransConnection), DWCi_DeleteAID, DWCi_GPSetServerStatus, DWCi_ProcessMatchClosing, DWCi_SetError, DWCi_DeleteHostByIndex, DWCi_SetGPStatus, qr2_send_statechanged in source order; registered in DWC_InitFriendsMatch
+arm9 0208AA48 DWCi_GT2ReceivedCallback   # [B] dwc_main.c static, tail call to DWCi_RecvCallback (DWCi_RecvCallback, dwc_transport.c); registered in DWC_InitFriendsMatch
+arm9 0208ABBC DWCi_GPErrorCallback   # [B] dwc_main.c static, ignores errorCode 0x603/0x901/0xB01 (ALREADY_BUDDY/NOT_BUDDY), else DWCi_HandleGPError(GP_NETWORK_ERROR=3)
+arm9 0208AC14 DWCi_MatchedCallback   # [B] dwc_main.c static, DWCi_ClearQR2Key + SetState(3) on cancel, SetState(6), aid from sbPidList, DWCi_GetAIDBitmapFromList -> validAidBitmap, DWCi_SetNumValidConnection, SC vs normal callback; passed by DWC_SetupGameServer
+arm9 0208AD9C DWCi_UpdateServersCallback   # [B] dwc_main.c static, restores lastState unless 4 (UPDATE_SERVERS) then calls updateServersCallback; passed by DWC_UpdateServersAsync
+arm9 0208ADEC DWCi_LoginCallback   # [B] dwc_main.c static, on success profileID, SetState(3), DWCi_InitGPProcessCount, else SetState(0); then loginCallback
+arm9 0208AE58 dwcmain_HandleGT2Error   # [B] dwc_main.c static DWCi_HandleGT2Error (prefix keeps the label unique; dwc_match.c has one too), GT2 result switch, DWCi_StopLogin(err, code - 67000 = SEQ_LOGIN+GS_GT2); called by DWCi_GT2Startup
+arm9 0208AEFC dwcmain_HandleGPError   # [B] dwc_main.c static DWCi_HandleGPError (prefix keeps the label unique), GP result switch, by DWC state: DWCi_StopLogin -61000 / DWCi_StopMatching -81000 / -71000 / -91000, then DWCi_StopFriendProcess
+arm9 0208B018 DWCi_GetAIDBitmapFromList   # [B] dwc_main.c static, ORs 1<<aidList[i]; called by DWC_GetAIDBitmap and DWCi_MatchedCallback
+arm9 0208B054 DWCi_DeleteAID   # [B] dwc_main.c static, DWCi_GetAllAIDList, search aid, DWCi_DeleteHostByIndex(i, numHost)
+arm9 0208B0B4 DWCi_SetState   # [B] dwc_main.c static, lastState(+0x28)=state(+0x24); state=arg
+arm9 0208B0D4 DWCs_ForceShutdown   # [B] dwc_main.c static empty function, called by DWC_ProcessFriendsMatch right after DWC_UpdateConnection as in the source
+arm9 0208B0D8 DWCi_IsValidAID   # [B] dwc_main.c, loops 32 connection-list entries, gt2GetConnectionData()->aid == aid; callee of DWC_IsValidAID
+arm9 0208B120 DWCi_GetConnectionInfoByIdx   # [B] dwc_main.c, &stConnectionInfoList[idx] (0x021C6F30, 8-byte entries)
+arm9 0208B130 DWCi_GetGT2ConnectionByProfileID   # [B] dwc_main.c, sbPidList search then DWCi_GetGT2ConnectionByIdx(DWCi_GetConnectionIndex(DWCi_GetGT2Connection(aidList[i])))
+arm9 0208B1A4 DWCi_GetGT2ConnectionByIdx   # [B] dwc_main.c, &stGt2ConnectionList[idx] (0x021C6EB0)
+arm9 0208B1B4 DWCi_ClearGT2ConnectionList   # [B] dwc_main.c, MI_CpuClear32 of stGt2ConnectionList (0x80) and stConnectionInfoList (0x100)
+arm9 0208B1EC DWCi_GT2GetConnectionListIdx   # [B] dwc_main.c, first NULL entry of the 32-entry list, else -1
+arm9 0208B218 DWCi_GetConnectionIndex   # [B] dwc_main.c, gt2GetConnectionData()->index (+0); middle call of DWCi_GetGT2ConnectionByProfileID
+arm9 0208B230 DWCi_GetConnectionAID   # [B] dwc_main.c, gt2GetConnectionData()->aid (+1); reverse-order slot between GetConnectionIndex and GetGT2Connection
+arm9 0208B248 DWCi_GetGT2Connection   # [B] dwc_main.c, stpDwcCnt check, list entry whose conninfo aid matches; called by DWC_CloseConnectionHard
+arm9 0208B4A0 DWC_GetNumConnectionHost   # [B] dwc_main.c, SC match types -> DWCi_GetNumValidConnection()+1 else DWCi_GetNumAllConnection()+1
+arm9 0208B4FC DWC_CloseConnectionHard   # [B] dwc_main.c, IsError/state 5-6 check (-1), DWCi_GetGT2Connection (-2), gt2CloseConnectionHard
+arm9 0208B568 DWC_CloseAllConnectionsHard   # [B] dwc_main.c, no connections -> DWCi_SetGPStatus(1,""), NNFreeNegotiateList, SetState(3); else ownCloseFlag around gt2CloseAllConnectionsHard
+arm9 0208B620 DWC_SetConnectionClosedCallback   # [B] dwc_main.c, stores closedCallback/closedParam (+0x90/+0x94), returns FALSE without stpDwcCnt
+arm9 0208B840 DWC_SetupGameServer   # [B] dwc_main.c, IsError/state ONLINE check, DWCi_ClearGT2ConnectionList, matchedSC callback/param, aid=0, SetState(5), DWCi_SetupGameServer(maxEntry-1, DWCi_MatchedCallback, ...)
+arm9 0208B98C DWC_LoginAsync   # [B] dwc_main.c, MI_CpuClear16 + DWCi_WStrLen x2 + MI_CpuCopy16 of ingamesn, DWC_GetInetStatus, DWCi_StopLogin, SetState, GSIStartAvailableCheck
+arm9 0208BD28 DWC_ShutdownFriendsMatch   # [B] dwc_main.c, qr2_shutdown, ServerBrowserFree, NNFreeNegotiateList, CloseStatsConnection, gpSetCallback x4, gpDestroy, DWCi_ShutdownLogin, DWCi_ShutdownFriend...; reverse-order slot before DWC_InitFriendsMatch
+arm9 0208C708 DWCi_GPConnect   # [B] dwc_login.c static, strcpy x2 (authToken, partnerChallenge), connectTick=OS_GetTick, gpConnectUniqueNickA, DWCi_HandleGPError, state=next
+arm9 0208C7A8 DWCi_RemoteAuthCallback   # [B] dwc_login.c static, tail call DWCi_GPConnect(token, challenge, DWCi_GPConnectCallback, 2); passed to DWCi_RemoteLogin by DWCi_LoginAsync
+arm9 0208C7C0 DWCi_GPConnectCallback   # [B] dwc_login.c static, DWCi_SetGPStatus, DWCi_GT2Startup, DWCi_QR2Startup, DWCi_StopLogin, gpGetInfo(DWCi_GPGetInfoCallback)
+arm9 0208C8D8 dwclogin_HandleGPError   # [B] dwc_login.c static DWCi_HandleGPError (prefix keeps the label unique), GP result switch, DWCi_StopLogin(err, code - 61000 = SEQ_LOGIN+GS_GP)
+arm9 0208C94C DWCi_CloseLogin   # [B] dwc_login.c static, state=0, connectFlag=0 on stpLoginCnt (0x021C7034); tail of DWCi_StopLogin
+arm9 0208C9D4 DWCi_StopLogin   # [B] dwc_login.c, DWCi_SetError, login callback(error, 0, param), DWCi_CloseLogin
+arm9 0208CA28 DWCi_GetUserData   # [B] dwc_login.c, returns stpLoginCnt->userdata (+0x1C) or NULL
+arm9 0208CB5C DWCi_LoginAsync   # [B] dwc_login.c, DWCi_RemoteLogin(DWCi_RemoteAuthCallback, NULL), state=1, connectFlag=0
+arm9 0208CB9C DWCi_LoginInit   # [B] dwc_login.c, stpLoginCnt=arg, MI_CpuFill8 0x260, stores pGpObj/state/productID/gamecode/playerName/callback/param/userdata in source order
+arm9 0208CC20 DWCi_GetPersCallbackLevel   # [B] dwc_friend.c static, returns stpFriendCnt->persCallbackLevel (+0x20); called by DWCi_FriendProcess before IsStatsConnected as in the source
+arm9 0208D204 dwcfriend_HandleGPError   # [B] dwc_friend.c static DWCi_HandleGPError (prefix keeps the label unique), DWCi_StopFriendProcess(err, code - 71000 = SEQ_FRIEND+GS_GP)
+arm9 0208D348 DWCi_GPSendBuddyRequest   # [B] dwc_friend.c static, gpSendBuddyRequestA then DWCi_HandleGPError
+arm9 0208D48C DWCi_RefreshFriendListForth   # [B] dwc_friend.c static, DWCi_GetProfileIDFromList, DWC_IsBuddyFriendData x2, DWCi_DeleteFriendFromList x2
+arm9 0208D544 DWCi_DeleteFriendFromList   # [B] dwc_friend.c static, MI_CpuFill8 of the 12-byte friend entry, deleteCallback (+0x3C/+0x40)
+arm9 0208D5AC DWCi_EndUpdateServers   # [B] dwc_friend.c static, updateCallback(0, friendListChanged, updateParam), state=2; called at the end of DWCi_FriendProcess
+arm9 0208D858 DWCi_CloseFriendProcess   # [B] dwc_friend.c static, state=0, buddyUpdateState=0, svUpdateComplete=0; tail of DWCi_StopFriendProcess
+arm9 0208D888 DWCi_GPProcess   # [B] dwc_friend.c static, OS_GetTick interval check (>= 300 ms), gpProcessCount++, gpProcess, lastGpProcess=OS_GetTick
+arm9 0208D91C DWCi_ShutdownFriend   # [B] dwc_friend.c, stpFriendCnt=NULL; called by DWC_ShutdownFriendsMatch
+arm9 0208D930 DWCi_CallBuddyFriendCallback   # [B] dwc_friend.c, buddyCallback (+0x44) unless state 1, then DWC_GetFriendStatus + statusCallback (+0x34)
+arm9 0208D9BC DWCi_SetGPStatus   # [B] dwc_friend.c, DWCi_CheckLogin then gpSetStatusA
+arm9 0208DA60 DWCi_InitGPProcessCount   # [B] dwc_friend.c, gpProcessCount=0, lastGpProcess=OS_GetTick; called by DWCi_LoginCallback
+arm9 0208DAA4 DWCi_GetFriendListIndex   # [B] dwc_friend.c, loops friendListLen comparing DWCi_GetProfileIDFromList, else -1
+arm9 0208DB10 DWCi_GetProfileIDFromList   # [B] dwc_friend.c, DWC_GetGsProfileId(DWCi_GetUserData(), &friendList[idx]), 0/-1 -> 0
+arm9 0208DB70 DWCi_GPRecvBuddyStatusCallback   # [B] dwc_friend.c, DWCi_GetFriendListIndex, gpGetBuddyStatus, statusCallback
+arm9 0208DBF4 DWCi_GPRecvBuddyAuthCallback   # [B] dwc_friend.c, strcmp with "I have authorized your request to add me", gpGetInfo(DWCi_GPGetInfoCallback_RecvAuthMessage); called by DWCi_GPRecvBuddyMessageCallback as in the source
+arm9 0208DC54 DWCi_GPRecvBuddyRequestCallback   # [B] dwc_friend.c, friendList check, gpGetInfo(DWCi_GPGetInfoCallback_RecvBuddyRequest)
+arm9 0208DCA0 DWCi_StopFriendProcess   # [B] dwc_friend.c, DWCi_SetError, updateCallback unless state 0/2, DWCi_CloseFriendProcess
+arm9 0208DD00 DWCi_UpdateServersAsync   # [B] dwc_friend.c, stores update/status/delete callbacks+params (+0x2C..+0x40), clears update flags, state=1, svUpdateComplete++; called by DWC_UpdateServersAsync
+arm9 0208DEE8 DWCi_FriendInit   # [B] dwc_friend.c, stpFriendCnt=arg and field init in source order (pGpObj, counters, friendListLen, friendList, playerName, callbacks=NULL); called by DWC_InitFriendsMatch
+arm9 0208DFC8 DWC_SetBuddyFriendCallback   # [B] dwc_friend.c, stores buddyCallback/buddyParam (+0x44/+0x48, as read by DWCi_CallBuddyFriendCallback), returns TRUE
+arm9 0208E394 DWCi_SetMatchStatus   # [B] dwc_match.c static, stpMatchCnt(0x021C7044)->state (+0x1A0) = arg; reverse-order slot before DWCi_GetMatchCnt
+arm9 0208E3A8 DWCi_GetMatchCnt   # [B] dwc_match.c static, returns stpMatchCnt (0x021C7044); called throughout dwc_match.c
+arm9 0208E3B8 DWCi_SetMatchCnt   # [B] dwc_match.c static, stpMatchCnt = arg
+arm9 0208E3C8 DWCi_ProcessNNFailure   # [B] dwc_match.c static, nnFailureCount++ unless SC_CL, >= 5 -> DWCi_StopMatching(6, -86420 = SEQ_MATCH+GS_NN+MUCH_FAILURE)
+arm9 0208E824 DWCi_NNProgressCallback   # [B] dwc_match.c static, empty; passed as progress callback (4th arg) to NNBeginNegotiationWithSocket next to DWCi_NNCompletedCallback
+arm9 0208E93C DWCi_QR2NatnegCallback   # [B] dwc_match.c static, state 1 -> SetMatchStatus(6), else needs 6/11; nnLastCookie/nnRecvCount, DWCi_NNStartupAsync(1, cookie), DWCi_HandleNNError, command=0xFF; registered by DWCi_QR2Startup
+arm9 0208E9F0 DWCi_QR2PublicAddrCallback   # [B] dwc_match.c static, stores qr2IP/qr2Port; registered by DWCi_QR2Startup
+arm9 0208EA18 DWCi_QR2AddErrorCallback   # [B] dwc_match.c static, tail call DWCi_HandleQR2Error; adderror arg of qr2_init_socketA in DWCi_QR2Startup
+arm9 0208EA24 DWCi_QR2CountCallback   # [B] dwc_match.c static, returns 0; playerteam_count arg of qr2_init_socketA
+arm9 0208EA2C DWCi_QR2KeyListCallback   # [B] dwc_match.c static, qr2_keybuffer_add x8; key_list arg of qr2_init_socketA
+arm9 0208EAD4 DWCi_QR2TeamKeyCallback   # [B] dwc_match.c static, empty; team_key arg of qr2_init_socketA in DWCi_QR2Startup
+arm9 0208EAD8 DWCi_QR2PlayerKeyCallback   # [B] dwc_match.c static, empty; player_key arg of qr2_init_socketA in DWCi_QR2Startup
+arm9 0208EADC DWCi_QR2ServerKeyCallback   # [B] dwc_match.c static, qr2_buffer_add_int x9 + qr2_buffer_addA, stGameMatchKeys (0x021C7070); server_key arg of qr2_init_socketA
+arm9 0208EC2C DWCi_RandomizeServers   # [B] dwc_match.c static, ServerBrowserCount/GetServer, SBServerGetIntValue, stEvalRate (0x020B9898), DWCi_GetMathRand32, divide, SBServerAddIntKeyValue, ServerBrowserSort
+arm9 0208EDA4 DWCi_EvaluateServers   # [B] dwc_match.c static, pid check + ServerBrowserRemoveServer, eval clamp 0x7FFFFF, (eval<<8)|DWCi_GetMathRand32, SBServerAddIntKeyValue, ServerBrowserSort
+arm9 0208EFA4 DWCi_SBPrintServerData   # [B] dwc_match.c static (debug print only), empty; first call of DWCi_SBCallback, reverse-order slot right before it
+arm9 0208EFA8 DWCi_SBCallback   # [B] dwc_match.c static, DWCi_CheckDWCServer, RemoveServer, public addr/port, DWCi_SBUpdateAsync, DWCi_EvaluateServers, DWCi_RandomizeServers, DWCi_SendResvCommand, DWCi_NNStartupAsync, DWCi_HandleNNError in source order
+arm9 0208F3CC dwcmatch_HandleGT2Error   # [B] dwc_match.c static DWCi_HandleGT2Error (prefix keeps the label unique), DWCi_StopMatching(err, code - 87000 = SEQ_MATCH+GS_GT2)
+arm9 0208F470 DWCi_HandleNNResult   # [B] dwc_match.c static, DWCi_StopMatching(NETWORK, -86009 = SEQ_MATCH+GS_NN+UNEXPECTED)
+arm9 0208F4C0 DWCi_HandleNNError   # [B] dwc_match.c static, DWCi_StopMatching(err, code - 86000 = SEQ_MATCH+GS_NN)
+arm9 0208F604 DWCi_HandleSBError   # [B] dwc_match.c static, DWCi_StopMatching(err, code - 85000 = SEQ_MATCH+GS_SB)
+arm9 0208F698 dwcmatch_HandleGPError   # [B] dwc_match.c static DWCi_HandleGPError (prefix keeps the label unique), DWCi_StopMatching(err, code - 81000 = SEQ_MATCH+GS_GP)
+arm9 0208F70C DWCi_ProcessOptMinComp   # [B] dwc_match.c static, stpOptMinComp (0x021C7040), DWCi_GetAIDBitmask, DWCi_PostProcessConnection, DWCi_InitOptMinCompParam, DWCi_CloseAllConnectionsByTimeout, DWCi_RestartFromCancel, DWCi_SendMatchCommand, DWCi_CancelReservation
+arm9 0208FB44 DWCi_InitOptMinCompParam   # [B] dwc_match.c static, stpOptMinComp valid: recvBit/timeoutBit/retry=0, lastPollTime=OS_GetTick, startTime unless reset
+arm9 0208FBB8 DWCi_InitClWaitTimeout   # [B] dwc_match.c static, clWaitTimeoutCount=0, clWaitTime=OS_GetTick
+arm9 0208FBE0 DWCi_GetAIDBitmask   # [B] dwc_match.c static, valid -> validAidBitmap & ~1, else OR of 1<<aidList[1..gt2NumConnection]
+arm9 0208FC44 DWCi_GetAIDFromProfileID   # [B] dwc_match.c static, sbPidList search from idx0?0:1, returns aidList[i] or 0xFF
+arm9 0208FCB4 DWCi_CheckDWCServer   # [B] dwc_match.c static, SBServerGetIntValueA x7 starting with "numplayers"
+arm9 0208FD90 DWCi_IsFriendByIdxList   # [B] dwc_match.c static, friendList check, DWCi_GetProfileIDFromList over friendIdxList
+arm9 0208FE10 DWCi_GetAIDFromList   # [B] dwc_match.c static, first aid 0..31 not in aidList[0..qr2NNFinishCount]
+arm9 0208FE80 DWCi_ClearGameMatchKeys   # [B] dwc_match.c static, DWC_Free of each stGameMatchKeys keyStr (0x021C7070), MI_CpuClear32
+arm9 0208FEE0 DWCi_ProcessCancelMatchSynTimeout   # [B] dwc_match.c static, passTime via OS_GetTick, DWCi_SendCancelMatchSynCommand, DWCi_CloseShutdownClientSC, DWCi_RestartFromCancel in source order
+arm9 020900FC DWCi_ProcessCancelMatchSynCommand   # [B] dwc_match.c static, DWC_GetState, SetMatchStatus, DWCi_CloseCancelHostAsync, SendCancelMatchSynCommand, latency, GetAIDFromProfileID, GetAIDBitmask, RestartFromCancel
+arm9 02090320 DWCi_SendCancelMatchSynCommand   # [B] dwc_match.c static, DWCi_SendMatchCommand, DWCi_HandleMatchCommandError, lastCancelSynSent=OS_GetTick
+arm9 0209062C DWCi_SendMatchSynPacket   # [B] dwc_match.c static, builds 4-byte packet, DWCi_SendReliable (DWCi_SendReliable), OS_GetTick
+arm9 0209071C DWCi_CloseShutdownClientSC   # [B] dwc_match.c static, bitmap split of sbPidList, DWCi_SendMatchCommand + HandleMatchCommandError, DWCi_GetAIDFromProfileID, DWC_CloseConnectionHard
+arm9 0209085C DWCi_CloseAllConnectionsByTimeout   # [B] dwc_match.c static, closeState around gt2CloseAllConnectionsHard
+arm9 02090894 DWCi_CloseCancelHostAsync   # [B] dwc_match.c static, DWCi_GetGT2ConnectionByProfileID, gt2CloseConnectionHard, else DWCi_DeleteHostByProfileID
+arm9 02090910 DWCi_ResumeMatching   # [B] dwc_match.c static, SetMatchStatus + DWCi_SBUpdateAsync + HandleSBError, or DWCi_SendResvCommand + HandleMatchCommandError, else DWCi_RestartFromCancel
+arm9 020909D0 DWCi_RestartFromTimeout   # [B] dwc_match.c static, SC type check, DWCi_CloseAllConnectionsByTimeout, DWCi_RestartFromCancel
+arm9 02090A14 DWCi_RestartFromCancel   # [B] dwc_match.c static, DWCi_FinishCancelMatching or DWCi_ResetMatchParam + matchedCallback / SBUpdateAsync / DWCi_SendResvCommandToFriend
+arm9 02090B1C DWCi_InvalidateReservation   # [B] dwc_match.c static, qr2IsReserved/qr2Reservation check, DWCi_SendMatchCommand, clears both
+arm9 02090BF0 DWCi_FinishCancelMatching   # [B] dwc_match.c static, DWCi_SetGPStatus, HandleGPError, DWCi_CloseMatching, matchedCallback with DWCi_GetFriendListIndex
+arm9 02090CB0 DWCi_AreAllBuddies   # [B] dwc_match.c static, distantFriend/state checks, DWCi_IsFriendByIdxList over pidList
+arm9 02090D38 DWCi_PostProcessConnection   # [B] dwc_match.c static, qr2_send_statechanged, DWCi_SendMatchSynPacket, SendResvCommandToFriend, GetAIDBitmask, RestartFromTimeout, InitClWaitTimeout, CloseMatching, ServerBrowserFree, GPSetServerStatus, ServerBrowserClear in source order

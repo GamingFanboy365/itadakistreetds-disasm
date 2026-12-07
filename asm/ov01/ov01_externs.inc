@@ -750,8 +750,8 @@
 	.type DWC_CheckFriendKey, %function
 	.set DWC_GetFriendDataType, 0x020857DC
 	.type DWC_GetFriendDataType, %function
-	.set func_02089EC8, 0x02089EC8
-	.type func_02089EC8, %function
+	.set DWC_SetMemFunc, 0x02089EC8
+	.type DWC_SetMemFunc, %function
 	.set DWC_DeleteBuddyFriendData, 0x0208DFF0
 	.type DWC_DeleteBuddyFriendData, %function
 	.set func_0209A1F4, 0x0209A1F4

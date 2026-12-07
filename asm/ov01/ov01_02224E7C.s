@@ -1924,7 +1924,7 @@ SceneParkWelcome_Init: @ 0x02226424
 	beq .L_0222684C
 	ldr r0, ov01_data_02226B78
 	ldr r1, ov01_data_02226B7C
-	bl func_02089EC8
+	bl DWC_SetMemFunc
 	mov r7, #0
 	ldr r8, ov01_data_02226B30
 	ldr sl, ov01_data_02226B80
