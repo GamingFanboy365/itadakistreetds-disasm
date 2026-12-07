@@ -4,8 +4,8 @@
 	.type MIi_CpuCopy32, %function
 	.set func_02032FE4, 0x02032FE4
 	.type func_02032FE4, %function
-	.set ext_arm_02033000, 0x02033000
-	.type ext_arm_02033000, %function
+	.set func_02033000, 0x02033000
+	.type func_02033000, %function
 	.set func_02033078, 0x02033078
 	.type func_02033078, %function
 	.set func_02037C14, 0x02037C14
@@ -16,8 +16,8 @@
 	.type func_02046580, %function
 	.set func_0204FF68, 0x0204FF68
 	.type func_0204FF68, %function
-	.set ext_arm_0204FFA4, 0x0204FFA4
-	.type ext_arm_0204FFA4, %function
+	.set func_0204FFA4, 0x0204FFA4
+	.type func_0204FFA4, %function
 	.set func_0204FFC8, 0x0204FFC8
 	.type func_0204FFC8, %function
 	.set func_0205001C, 0x0205001C
@@ -32,8 +32,8 @@
 	.type func_020501BC, %function
 	.set func_02050210, 0x02050210
 	.type func_02050210, %function
-	.set ext_arm_020502B4, 0x020502B4
-	.type ext_arm_020502B4, %function
+	.set func_020502B4, 0x020502B4
+	.type func_020502B4, %function
 	.set func_02062810, 0x02062810
 	.type func_02062810, %function
 	.set func_020628E0, 0x020628E0

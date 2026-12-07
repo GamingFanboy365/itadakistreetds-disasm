@@ -79,7 +79,7 @@ ov04_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x250
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add ip, r4, #0x22c
 	mov r0, r4
 	add r1, r4, #0x34
@@ -272,35 +272,35 @@ ov04_func_0224EB38: @ 0x0224EB38
 	mov r4, r0
 	ldr r1, [r4, #0x22c]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x230]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x234]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x238]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x23c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	ldr r1, [r4, #0x240]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	ldr r1, [r4, #0x244]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	ldr r1, [r4, #0x248]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	bl ov04_func_0224ECD0
 	mov r0, r4
@@ -378,7 +378,7 @@ ov04_func_0224EC70: @ 0x0224EC70
 	ldr r1, [r5, #0x24c]
 	mov r0, r5
 	mov r2, #0
-	bl ext_arm_020502EC
+	bl func_020502EC
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov04_func_0224ECD0
@@ -390,14 +390,14 @@ ov04_func_0224ECD0: @ 0x0224ECD0
 	popeq {r4, pc}
 	ldr r1, [r4, #0x24c]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r2, #0
 	strb r2, [r4, #0x282]
 	ldr r1, [r4, #0x24c]
 	mov r0, r4
-	bl ext_arm_020502EC
+	bl func_020502EC
 	pop {r4, pc}
 
 	arm_func_start ov04_func_0224ED10
@@ -440,7 +440,7 @@ ov04_func_0224ED30: @ 0x0224ED30
 	mov r0, r5
 	ldr r1, [r5, #0x23c]
 	mov r2, #0
-	bl ext_arm_020502EC
+	bl func_020502EC
 	mov r2, r4
 	add r0, r5, #0x240
 	str r0, [sp]
@@ -451,7 +451,7 @@ ov04_func_0224ED30: @ 0x0224ED30
 	mov r0, r5
 	ldr r1, [r5, #0x240]
 	mov r2, #0
-	bl ext_arm_020502EC
+	bl func_020502EC
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov04_func_0224EDD0
@@ -752,7 +752,7 @@ ov04_func_0224F174: @ 0x0224F174
 	ldr r1, [r4, #0x264]
 	ldr r2, [r4, #0x268]
 	ldr r3, [r4, #0x270]
-	bl ext_arm_02033000
+	bl func_02033000
 	cmp r0, #0x10000
 	bgt .L_0224F1C0
 	add r0, r4, #0x200
@@ -838,7 +838,7 @@ ov04_func_0224F254: @ 0x0224F254
 	mov r0, r5
 	ldr r1, [r5, #0x244]
 	mov r2, #0
-	bl ext_arm_020502EC
+	bl func_020502EC
 	mov r2, r4
 	add r0, r5, #0x248
 	str r0, [sp]
@@ -849,7 +849,7 @@ ov04_func_0224F254: @ 0x0224F254
 	mov r0, r5
 	ldr r1, [r5, #0x248]
 	mov r2, #0
-	bl ext_arm_020502EC
+	bl func_020502EC
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov04_func_0224F2F4

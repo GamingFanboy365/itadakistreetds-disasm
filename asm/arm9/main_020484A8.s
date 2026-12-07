@@ -5318,18 +5318,25 @@ func_0204C928: @ 0x0204C928
 	.global data_0204C9A8
 data_0204C9A8: @ 0x0204C9A8
 	.word 0x021B56FC
-	.word 0xE59F1024
-	.word 0xE3A02001
-	.word 0xE1D111BA
-	.word 0xE1110012
-	.word 0x03A00000
-	.word 0x012FFF1E
-	.word 0xE59F2010
-	.word 0xE2401001
-	.word 0xE3A0001E
-	.word 0xE0202091
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204C9AC
+func_0204C9AC: @ 0x0204C9AC
+	ldr r1, data_0204C9D8
+	mov r2, #1
+	ldrh r1, [r1, #0x1a]
+	tst r1, r2, lsl r0
+	moveq r0, #0
+	bxeq lr
+	ldr r2, data_0204C9DC
+	sub r1, r0, #1
+	mov r0, #0x1e
+	mla r0, r1, r0, r2
+	bx lr
+	.global data_0204C9D8
+data_0204C9D8: @ 0x0204C9D8
 	.word 0x021B56FC
+	.global data_0204C9DC
+data_0204C9DC: @ 0x0204C9DC
 	.word 0x021B5724
 
 	arm_func_start func_0204C9E0
@@ -5411,19 +5418,26 @@ data_0204CADC: @ 0x0204CADC
 	.global data_0204CAE0
 data_0204CAE0: @ 0x0204CAE0
 	.word 0x021B5740
-	.word 0xE59F1028
-	.word 0xE3A02001
-	.word 0xE1D111BA
-	.word 0xE1110012
-	.word 0x03A00000
-	.word 0x012FFF1E
-	.word 0xE59F2014
-	.word 0xE2401001
-	.word 0xE3A0001E
-	.word 0xE0202091
-	.word 0xE2800016
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204CAE4
+func_0204CAE4: @ 0x0204CAE4
+	ldr r1, data_0204CB14
+	mov r2, #1
+	ldrh r1, [r1, #0x1a]
+	tst r1, r2, lsl r0
+	moveq r0, #0
+	bxeq lr
+	ldr r2, data_0204CB18
+	sub r1, r0, #1
+	mov r0, #0x1e
+	mla r0, r1, r0, r2
+	add r0, r0, #0x16
+	bx lr
+	.global data_0204CB14
+data_0204CB14: @ 0x0204CB14
 	.word 0x021B56FC
+	.global data_0204CB18
+data_0204CB18: @ 0x0204CB18
 	.word 0x021B5724
 
 	arm_func_start func_0204CB1C
@@ -5437,21 +5451,41 @@ func_0204CB1C: @ 0x0204CB1C
 	.global data_0204CB34
 data_0204CB34: @ 0x0204CB34
 	.word 0x021B5724
-	.word 0xE59F1004
-	.word 0xE5810014
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204CB38
+func_0204CB38: @ 0x0204CB38
+	ldr r1, data_0204CB44
+	str r0, [r1, #0x14]
+	bx lr
+	.global data_0204CB44
+data_0204CB44: @ 0x0204CB44
 	.word 0x021B56FC
-	.word 0xE59F1004
-	.word 0xE5810010
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204CB48
+func_0204CB48: @ 0x0204CB48
+	ldr r1, data_0204CB54
+	str r0, [r1, #0x10]
+	bx lr
+	.global data_0204CB54
+data_0204CB54: @ 0x0204CB54
 	.word 0x021B56FC
-	.word 0xE59F1004
-	.word 0xE5810004
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204CB58
+func_0204CB58: @ 0x0204CB58
+	ldr r1, data_0204CB64
+	str r0, [r1, #4]
+	bx lr
+	.global data_0204CB64
+data_0204CB64: @ 0x0204CB64
 	.word 0x021B56FC
-	.word 0xE59F1004
-	.word 0xE5810000
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204CB68
+func_0204CB68: @ 0x0204CB68
+	ldr r1, data_0204CB74
+	str r0, [r1]
+	bx lr
+	.global data_0204CB74
+data_0204CB74: @ 0x0204CB74
 	.word 0x021B56FC
 
 	arm_func_start func_0204CB78
@@ -8361,10 +8395,15 @@ data_0204ECF0: @ 0x0204ECF0
 	.global data_0204ECF4
 data_0204ECF4: @ 0x0204ECF4
 	.word 0x020BD6C0
-	.word 0xE59F1008
-	.word 0xE5911100
-	.word 0xE5810014
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204ECF8
+func_0204ECF8: @ 0x0204ECF8
+	ldr r1, data_0204ED08
+	ldr r1, [r1, #0x100]
+	str r0, [r1, #0x14]
+	bx lr
+	.global data_0204ED08
+data_0204ED08: @ 0x0204ED08
 	.word 0x021B5780
 
 	arm_func_start func_0204ED0C
@@ -9201,57 +9240,73 @@ func_0204F6D0: @ 0x0204F6D0
 	popeq {r3, pc}
 	bl func_02038938
 	pop {r3, pc}
-	.word 0xE5901160
-	.word 0xE3510004
-	.word 0x0A000004
-	.word 0xE3510005
-	.word 0x0A00000F
-	.word 0xE3510006
-	.word 0x0A000016
-	.word 0xEA00001D
-	.word 0xE59F1078
-	.word 0xE891100C
-	.word 0xE02CC293
-	.word 0xE1A0282C
-	.word 0xE581C000
-	.word 0xE1A01182
-	.word 0xE1A02821
-	.word 0xE59012D4
-	.word 0xE1A00802
-	.word 0xE1510820
-	.word 0xDA000012
-	.word 0xE3A00001
-	.word 0xE12FFF1E
-	.word 0xE59012D0
-	.word 0xE3510000
-	.word 0xD3A00001
-	.word 0xD12FFF1E
-	.word 0xE59002D4
-	.word 0xE3500007
-	.word 0x1A000009
-	.word 0xE3A00001
-	.word 0xE12FFF1E
-	.word 0xE59012D0
-	.word 0xE3510000
-	.word 0xD3A00001
-	.word 0xD12FFF1E
-	.word 0xE59002D4
-	.word 0xE3500008
-	.word 0x03A00001
-	.word 0x012FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204F6EC
+func_0204F6EC: @ 0x0204F6EC
+	ldr r1, [r0, #0x160]
+	cmp r1, #4
+	beq .L_0204F70C
+	cmp r1, #5
+	beq .L_0204F740
+	cmp r1, #6
+	beq .L_0204F764
+	b .L_0204F784
+.L_0204F70C:
+	ldr r1, data_0204F78C
+	ldm r1, {r2, r3, ip}
+	mla ip, r3, r2, ip
+	lsr r2, ip, #0x10
+	str ip, [r1]
+	lsl r1, r2, #3
+	lsr r2, r1, #0x10
+	ldr r1, [r0, #0x2d4]
+	lsl r0, r2, #0x10
+	cmp r1, r0, lsr #16
+	ble .L_0204F784
+	mov r0, #1
+	bx lr
+.L_0204F740:
+	ldr r1, [r0, #0x2d0]
+	cmp r1, #0
+	movle r0, #1
+	bxle lr
+	ldr r0, [r0, #0x2d4]
+	cmp r0, #7
+	bne .L_0204F784
+	mov r0, #1
+	bx lr
+.L_0204F764:
+	ldr r1, [r0, #0x2d0]
+	cmp r1, #0
+	movle r0, #1
+	bxle lr
+	ldr r0, [r0, #0x2d4]
+	cmp r0, #8
+	moveq r0, #1
+	bxeq lr
+.L_0204F784:
+	mov r0, #0
+	bx lr
+	.global data_0204F78C
+data_0204F78C: @ 0x0204F78C
 	.word 0x0219C980
-	.word 0xE59022D0
-	.word 0xE59FC018
-	.word 0xE0521001
-	.word 0xE58012D0
-	.word 0x43A01000
-	.word 0x458012D0
-	.word 0xE59012D0
-	.word 0xE59F0004
-	.word 0xE12FFF1C
+
+	arm_func_start func_0204F790
+func_0204F790: @ 0x0204F790
+	ldr r2, [r0, #0x2d0]
+	ldr ip, data_0204F7B4
+	subs r1, r2, r1
+	str r1, [r0, #0x2d0]
+	movmi r1, #0
+	strmi r1, [r0, #0x2d0]
+	ldr r1, [r0, #0x2d0]
+	ldr r0, data_0204F7B8
+	bx ip
+	.global data_0204F7B4
+data_0204F7B4: @ 0x0204F7B4
 	.word func_0204F660
+	.global data_0204F7B8
+data_0204F7B8: @ 0x0204F7B8
 	.word 0x020BD710
 
 	arm_func_start func_0204F7BC
@@ -9907,15 +9962,18 @@ func_0204FF68: @ 0x0204FF68
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	pop {r3, pc}
-	.word 0xE1A00541
-	.word 0xE200301F
-	.word 0xE1A002C1
-	.word 0xE5823000
-	.word 0xE200001F
-	.word 0xE5820004
-	.word 0xE201001F
-	.word 0xE5820008
-	.word 0xE12FFF1E
+
+	arm_func_start func_0204FFA4
+func_0204FFA4: @ 0x0204FFA4
+	asr r0, r1, #0xa
+	and r3, r0, #0x1f
+	asr r0, r1, #5
+	str r3, [r2]
+	and r0, r0, #0x1f
+	str r0, [r2, #4]
+	and r0, r1, #0x1f
+	str r0, [r2, #8]
+	bx lr
 
 	arm_func_start func_0204FFC8
 func_0204FFC8: @ 0x0204FFC8
@@ -10159,32 +10217,40 @@ func_02050290: @ 0x02050290
 	.global data_020502B0
 data_020502B0: @ 0x020502B0
 	.word 0x020BD75C
-	.word 0xE5910008
-	.word 0xE5913000
-	.word 0xE1D000B4
-	.word 0xE2833A01
-	.word 0xE1530600
-	.word 0xB5813000
-	.word 0xBA000004
-	.word 0xE3520000
-	.word 0x13A00000
-	.word 0x15810000
-	.word 0xE3A00001
-	.word 0xE12FFF1E
-	.word 0xE3A00000
-	.word 0xE12FFF1E
-	.word 0xE5910008
-	.word 0xE3520000
-	.word 0xE1D000B4
-	.word 0xAA000002
-	.word 0xE1A00600
-	.word 0xE5810000
-	.word 0xE12FFF1E
-	.word 0xE1520600
-	.word 0xE1A00600
-	.word 0xB5812000
-	.word 0xA5810000
-	.word 0xE12FFF1E
+
+	arm_func_start func_020502B4
+func_020502B4: @ 0x020502B4
+	ldr r0, [r1, #8]
+	ldr r3, [r1]
+	ldrh r0, [r0, #4]
+	add r3, r3, #0x1000
+	cmp r3, r0, lsl #12
+	strlt r3, [r1]
+	blt .L_020502E4
+	cmp r2, #0
+	movne r0, #0
+	strne r0, [r1]
+	mov r0, #1
+	bx lr
+.L_020502E4:
+	mov r0, #0
+	bx lr
+
+	arm_func_start func_020502EC
+func_020502EC: @ 0x020502EC
+	ldr r0, [r1, #8]
+	cmp r2, #0
+	ldrh r0, [r0, #4]
+	bge .L_02050308
+	lsl r0, r0, #0xc
+	str r0, [r1]
+	bx lr
+.L_02050308:
+	cmp r2, r0, lsl #12
+	lsl r0, r0, #0xc
+	strlt r2, [r1]
+	strge r0, [r1]
+	bx lr
 
 	arm_func_start func_0205031C
 func_0205031C: @ 0x0205031C

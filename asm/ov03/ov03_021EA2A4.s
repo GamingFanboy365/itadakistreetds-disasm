@@ -3660,7 +3660,7 @@ ov03_func_021ED030: @ 0x021ED030
 	ldrh r1, [r6]
 	add r0, r2, r1
 	sub r0, r0, #1
-	bl ext_arm_02002444
+	bl func_02002444
 	strb r0, [r6, #3]
 	ldrb r0, [r6, #3]
 	add r0, r6, r0, lsl #2
@@ -3683,7 +3683,7 @@ ov03_func_021ED088: @ 0x021ED088
 	mov r7, r0
 	ldrh r1, [r5]
 	add r0, r2, #1
-	bl ext_arm_02002444
+	bl func_02002444
 	ldrb r1, [r5, #2]
 	mov r6, r0
 	cmp r6, r1
@@ -3830,7 +3830,7 @@ ov03_func_021ED228: @ 0x021ED228
 	ldrsh r0, [r4, #4]
 	ldrh r1, [r4, #6]
 	lsl r0, r0, #4
-	bl ext_arm_02002408
+	bl func_02002408
 	ldrb r3, [r4, #8]
 	add r2, sp, #0
 	mov r1, r0
@@ -3844,11 +3844,11 @@ ov03_func_021ED228: @ 0x021ED228
 	cmp r4, r0
 	bne .L_021ED2D8
 	ldr r0, ov03_data_021ED358
-	bl ext_arm_02004684
+	bl func_02004684
 	b .L_021ED2E0
 .L_021ED2D8:
 	ldr r0, ov03_data_021ED35C
-	bl ext_arm_02004684
+	bl func_02004684
 .L_021ED2E0:
 	ldrsh r1, [r4, #4]
 	ldrh r0, [r4, #6]
@@ -3863,14 +3863,14 @@ ov03_func_021ED228: @ 0x021ED228
 	add r1, sp, #4
 	ldr r0, ov03_data_021ED358
 	ldrsb r1, [r1, r2]
-	bl ext_arm_02004684
+	bl func_02004684
 	b .L_021ED330
 .L_021ED31C:
 	ldrb r2, [r4, #8]
 	add r1, sp, #4
 	ldr r0, ov03_data_021ED35C
 	ldrsb r1, [r1, r2]
-	bl ext_arm_02004684
+	bl func_02004684
 .L_021ED330:
 	mov r2, #0
 	mov r1, r5
@@ -3927,14 +3927,14 @@ ov03_func_021ED360: @ 0x021ED360
 	mov r1, r2
 	ldrsb r2, [r0, r5]
 	ldr r0, ov03_data_021ED434
-	bl ext_arm_02004614
+	bl func_02004614
 	b .L_021ED3F4
 .L_021ED3E0:
 	add r0, sp, #0
 	mov r1, r2
 	ldrsb r2, [r0, r5]
 	ldr r0, ov03_data_021ED438
-	bl ext_arm_02004614
+	bl func_02004614
 .L_021ED3F4:
 	ldr r1, ov03_data_021ED43C
 	mov r2, r6
@@ -4004,11 +4004,11 @@ ov03_func_021ED478: @ 0x021ED478
 	str r0, [r2]
 	ldr r0, ov03_data_021ED4C0
 	mov r2, #0x10
-	bl ext_arm_02004614
+	bl func_02004614
 	ldr r0, ov03_data_021ED4C4
 	mov r1, #0x3f
 	mov r2, #0x10
-	bl ext_arm_02004614
+	bl func_02004614
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021ED4BC
@@ -5046,7 +5046,7 @@ ov03_func_021EE17C: @ 0x021EE17C
 	sub sp, sp, #4
 	ldr r0, ov03_data_021EE1A4
 	ldr r0, [r0]
-	bl ext_arm_0205C5F8
+	bl func_0205C5F8
 	ldr r0, ov03_data_021EE1A4
 	mov r1, #0
 	str r1, [r0]
@@ -5347,7 +5347,7 @@ ov03_func_021EE524: @ 0x021EE524
 	lsrs r0, r0, #0x1f
 	movne r6, #1
 	moveq r6, #0
-	bl ext_arm_0200F6E0
+	bl func_0200F6E0
 	ldr r7, ov03_data_021EE6C4
 	mov r5, r4
 	ldr r3, [r7]
@@ -5379,7 +5379,7 @@ ov03_func_021EE524: @ 0x021EE524
 	mov r1, r8
 	add r5, r5, #1
 	add r0, r0, #4
-	bl ext_arm_02002444
+	bl func_02002444
 	cmp r5, #4
 	blt .L_021EE570
 .L_021EE5D0:
@@ -5550,7 +5550,7 @@ ov03_func_021EE7EC: @ 0x021EE7EC
 	mov r0, r4
 	bl func_0200F328
 	mov r0, r4
-	bl ext_arm_0200F314
+	bl func_0200F314
 	cmp r0, #0
 	bne .L_021EE7F4
 	ldr r0, ov03_data_021EE81C
@@ -5586,7 +5586,7 @@ ov03_func_021EE820: @ 0x021EE820
 	mov r0, #2
 	bl func_0200F328
 	mov r0, #2
-	bl ext_arm_0200F314
+	bl func_0200F314
 	cmp r0, #0
 	beq .L_021EE88C
 	bl OS_Terminate

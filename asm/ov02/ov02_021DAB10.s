@@ -4386,7 +4386,7 @@ SceneEdLogo_Init: @ 0x021DE42C
 	strh r2, [r1, #0x74]
 	ldr r0, ov02_data_021DE50C
 	strh r2, [r1, #0x76]
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	ldr r0, ov02_data_021DE510
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -4517,7 +4517,7 @@ SceneEdLogo_Update: @ 0x021DE51C
 	mov r2, #1
 	mov r3, #0xf
 	str r4, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r0, ov02_data_021DEC90
 	ldr r1, [r0, #0x70]
 	add r1, r1, #1
@@ -5642,7 +5642,7 @@ ov02_func_021DF428: @ 0x021DF428
 	orr r4, r4, #0x700
 	strh r4, [ip, #0xe]
 	str r1, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r0, ov02_data_021DF6C0
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -5994,7 +5994,7 @@ ov02_func_021DF7B8: @ 0x021DF7B8
 	ldr r0, ov02_data_021DFA74
 	bl func_020669A4
 	ldr r0, ov02_data_021DFA78
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -6166,7 +6166,7 @@ ov02_func_021DFB30: @ 0x021DFB30
 	ldr r0, ov02_data_021DFC08
 	bl func_020669E4
 	ldr r0, ov02_data_021DFC0C
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0

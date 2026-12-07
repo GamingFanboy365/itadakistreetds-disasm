@@ -1,7 +1,7 @@
-	.set ext_arm_02002408, 0x02002408
-	.type ext_arm_02002408, %function
-	.set ext_arm_02002444, 0x02002444
-	.type ext_arm_02002444, %function
+	.set func_02002408, 0x02002408
+	.type func_02002408, %function
+	.set func_02002444, 0x02002444
+	.type func_02002444, %function
 	.set func_02002E38, 0x02002E38
 	.type func_02002E38, %function
 	.set func_02002FB0, 0x02002FB0
@@ -74,10 +74,10 @@
 	.type G2S_GetBG0ScrPtr, %function
 	.set G2_GetBG0CharPtr, 0x02004420
 	.type G2_GetBG0CharPtr, %function
-	.set ext_arm_02004614, 0x02004614
-	.type ext_arm_02004614, %function
-	.set ext_arm_02004684, 0x02004684
-	.type ext_arm_02004684, %function
+	.set func_02004614, 0x02004614
+	.type func_02004614, %function
+	.set func_02004684, 0x02004684
+	.type func_02004684, %function
 	.set GX_LoadBGPltt, 0x02005334
 	.type GX_LoadBGPltt, %function
 	.set GX_LoadOAM, 0x02005490
@@ -112,8 +112,8 @@
 	.type OS_ReleaseLockID, %function
 	.set func_020072A8, 0x020072A8
 	.type func_020072A8, %function
-	.set ext_arm_020073CC, 0x020073CC
-	.type ext_arm_020073CC, %function
+	.set func_020073CC, 0x020073CC
+	.type func_020073CC, %function
 	.set func_020074BC, 0x020074BC
 	.type func_020074BC, %function
 	.set OS_WakeupThreadDirect, 0x020077A8
@@ -210,14 +210,14 @@
 	.type FS_ReadFile, %function
 	.set func_0200D9A8, 0x0200D9A8
 	.type func_0200D9A8, %function
-	.set ext_arm_0200F314, 0x0200F314
-	.type ext_arm_0200F314, %function
+	.set func_0200F314, 0x0200F314
+	.type func_0200F314, %function
 	.set func_0200F328, 0x0200F328
 	.type func_0200F328, %function
 	.set func_0200F340, 0x0200F340
 	.type func_0200F340, %function
-	.set ext_arm_0200F6E0, 0x0200F6E0
-	.type ext_arm_0200F6E0, %function
+	.set func_0200F6E0, 0x0200F6E0
+	.type func_0200F6E0, %function
 	.set func_0200F6F0, 0x0200F6F0
 	.type func_0200F6F0, %function
 	.set func_0200F794, 0x0200F794
@@ -368,8 +368,8 @@
 	.type func_02046224, %function
 	.set func_0205C5C0, 0x0205C5C0
 	.type func_0205C5C0, %function
-	.set ext_arm_0205C5F8, 0x0205C5F8
-	.type ext_arm_0205C5F8, %function
+	.set func_0205C5F8, 0x0205C5F8
+	.type func_0205C5F8, %function
 	.set Heap_AllocAligned, 0x0205C604
 	.type Heap_AllocAligned, %function
 	.set Heap_Free, 0x0205C794
@@ -418,8 +418,8 @@
 	.type func_02084D94, %function
 	.set func_02089EC8, 0x02089EC8
 	.type func_02089EC8, %function
-	.set ext_arm_02096DEC, 0x02096DEC
-	.type ext_arm_02096DEC, %function
+	.set func_02096DEC, 0x02096DEC
+	.type func_02096DEC, %function
 	.set func_02096DF8, 0x02096DF8
 	.type func_02096DF8, %function
 	.set func_020975A8, 0x020975A8

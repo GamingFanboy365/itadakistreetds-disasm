@@ -14,8 +14,8 @@
 	.type func_0204FDC8, %function
 	.set func_0204FF68, 0x0204FF68
 	.type func_0204FF68, %function
-	.set ext_arm_0204FFA4, 0x0204FFA4
-	.type ext_arm_0204FFA4, %function
+	.set func_0204FFA4, 0x0204FFA4
+	.type func_0204FFA4, %function
 	.set func_0204FFC8, 0x0204FFC8
 	.type func_0204FFC8, %function
 	.set func_0205001C, 0x0205001C
@@ -26,12 +26,12 @@
 	.type func_020501BC, %function
 	.set func_02050210, 0x02050210
 	.type func_02050210, %function
-	.set ext_arm_020502B4, 0x020502B4
-	.type ext_arm_020502B4, %function
-	.set func_02059C60, 0x02059C60
-	.type func_02059C60, %function
-	.set func_02059CCC, 0x02059CCC
-	.type func_02059CCC, %function
+	.set func_020502B4, 0x020502B4
+	.type func_020502B4, %function
+	.set Camera_SetGoal, 0x02059C60
+	.type Camera_SetGoal, %function
+	.set Camera_SetGoalXZ, 0x02059CCC
+	.type Camera_SetGoalXZ, %function
 	.set func_0205F4C8, 0x0205F4C8
 	.type func_0205F4C8, %function
 	.set func_02062810, 0x02062810

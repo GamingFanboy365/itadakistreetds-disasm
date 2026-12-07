@@ -218,7 +218,7 @@ ov12_func_0224E9B0: @ 0x0224E9B0
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x410
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	mov r0, r4
 	add r2, r4, #0x590
 	mov r1, #0x3a
@@ -463,7 +463,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	ldr r1, [r0, #0x37c]
 	mov r0, r4
 	mov r2, r5
-	bl ext_arm_020502B4
+	bl func_020502B4
 	add r6, r6, #1
 	cmp r6, #5
 	blt .L_0224EDE8
@@ -474,7 +474,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	ldr r1, [r0, #0x390]
 	mov r0, r4
 	mov r2, r5
-	bl ext_arm_020502B4
+	bl func_020502B4
 	add r6, r6, #1
 	cmp r6, #2
 	blt .L_0224EE10
@@ -527,15 +527,15 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	ldr r0, ov12_data_0224F14C
 	ldr r1, ov12_data_0224F150
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x524]
 	ldr r2, [r4, #0x52c]
 	ldr r0, ov12_data_0224F14C
-	bl func_02059CCC
+	bl Camera_SetGoalXZ
 	ldr r1, [r4, #0x528]
 	ldr r0, ov12_data_0224F14C
 	add r1, r1, #0xa000
-	bl ext_arm_02059CBC
+	bl Camera_SetGoalY
 	mov r0, #0x800
 	str r0, [r4, #0x580]
 	mov r0, #0
@@ -573,15 +573,15 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	ldr r0, ov12_data_0224F14C
 	ldr r1, ov12_data_0224F154
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r2, [r4, #0x52c]
 	ldr r1, [r4, #0x524]
 	ldr r0, ov12_data_0224F14C
 	add r2, r2, #0xa000
-	bl func_02059CCC
+	bl Camera_SetGoalXZ
 	ldr r1, [r4, #0x528]
 	ldr r0, ov12_data_0224F14C
-	bl ext_arm_02059CBC
+	bl Camera_SetGoalY
 	mov r0, #0
 	str r0, [r4, #0x534]
 	mov r0, #5
@@ -594,7 +594,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	popne {r4, r5, r6, pc}
 	mov r0, #0x69
 	mov r1, #0xa
-	bl ext_arm_020321F4
+	bl func_020321F4
 	mov r0, #0
 	str r0, [r4, #0x580]
 	str r0, [r4, #0x530]
@@ -605,7 +605,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	ldr r0, ov12_data_0224F14C
 	ldr r1, ov12_data_0224F158
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	mov r0, #7
 	str r0, [r4, #0x530]
 	pop {r4, r5, r6, pc}
@@ -667,7 +667,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	ldr r0, ov12_data_0224F14C
 	ldr r1, ov12_data_0224F160
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov12_data_0224F15C
 	ldr r1, [r0, #0x38]
 	ldr r0, ov12_data_0224F14C
@@ -1085,7 +1085,7 @@ ov12_func_0224F5EC: @ 0x0224F5EC
 	mov r2, #2
 	bl func_0203CBA0
 	add r0, r4, #4
-	bl ext_arm_0203CC64
+	bl func_0203CC64
 	add r1, sl, sb
 	add r2, r8, r7
 	add r3, r6, r5
@@ -1221,7 +1221,7 @@ ov12_func_0224F7AC: @ 0x0224F7AC
 	lsl r6, r3, #0xa
 	bl func_0203CBA0
 	add r0, r4, #4
-	bl ext_arm_0203CC64
+	bl func_0203CC64
 	str r0, [sp]
 	mov r1, r5
 	mov r3, r6
@@ -1255,7 +1255,7 @@ ov12_func_0224F820: @ 0x0224F820
 	lsl r7, r3, #0xa
 	bl func_0203CBA0
 	add r0, r5, #4
-	bl ext_arm_0203CC64
+	bl func_0203CC64
 	str r0, [sp]
 	mov r1, r6
 	mov r3, r7
@@ -1317,12 +1317,12 @@ ov12_func_0224F8F0: @ 0x0224F8F0
 .L_0224F920:
 	ldr r1, [r4, #0x58]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	pop {r3, r4, r5, pc}
 .L_0224F930:
 	ldr r1, [r4, #0x58]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r0, [r5, #0x4f4]
 	sub r1, r0, #0x200
 	str r1, [r5, #0x4f4]
@@ -1349,7 +1349,7 @@ ov12_func_0224F8F0: @ 0x0224F8F0
 .L_0224F994:
 	ldr r1, [r4, #0x58]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	cmp r0, #0
 	popeq {r3, r4, r5, pc}
 	ldr r2, [r4, #0x58]

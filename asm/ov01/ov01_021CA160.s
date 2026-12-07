@@ -338,7 +338,7 @@ ov01_func_021CA4B4: @ 0x021CA4B4
 	strh lr, [ip, #0xe]
 	strh r3, [ip, #0x50]
 	str r3, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	pop {r3, pc}
 
 	arm_func_start ov01_func_021CA564
@@ -1811,14 +1811,14 @@ ov01_func_021CB808: @ 0x021CB808
 	bl ov01_func_021CB0E8
 	ldr r1, [sp, #4]
 	ldr r0, ov01_data_021CB8DC
-	bl ext_arm_020598D4
+	bl func_020598D4
 	ldrh r2, [r5, r4]
 	ldr r1, [r6, #8]
 	ldr r0, ov01_data_021CB8DC
 	lsl r2, r2, #0x18
 	ldr r1, [r1]
 	lsr r2, r2, #0x19
-	bl ext_arm_0205957C
+	bl func_0205957C
 	mov r0, r6
 	mov r1, #0
 	bl ov01_func_021CBEC4
@@ -5114,7 +5114,7 @@ ov01_func_021CE4FC: @ 0x021CE4FC
 	bl ov01_func_021CB0E8
 	ldr r1, [sp, #4]
 	ldr r0, ov01_data_021CE62C
-	bl ext_arm_020598A8
+	bl func_020598A8
 	mov r0, r6
 	mov r1, #0
 	bl ov01_func_021CEAC0
@@ -5124,7 +5124,7 @@ ov01_func_021CE4FC: @ 0x021CE4FC
 	lsl r2, r2, #0x18
 	ldr r1, [r1]
 	lsr r2, r2, #0x19
-	bl ext_arm_02059618
+	bl func_02059618
 	ldrh r0, [r5, r4]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x18
@@ -9686,7 +9686,7 @@ ov01_func_021D1F78: @ 0x021D1F78
 	ldr r1, ov01_data_021D2114
 	ldr r2, ov01_data_021D2118
 	str r0, [r4, #0xd8]
-	bl ext_arm_0209A3EC
+	bl func_0209A3EC
 	pop {r4, pc}
 	.global ov01_data_021D2100
 ov01_data_021D2100: @ 0x021D2100

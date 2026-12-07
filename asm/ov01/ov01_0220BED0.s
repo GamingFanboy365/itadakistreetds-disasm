@@ -1241,7 +1241,7 @@ SceneScore1_Init: @ 0x0220CD08
 	strh r2, [r1, #0x68]
 	strh ip, [r1, #0x6a]
 	strh ip, [r1, #0x6c]
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #9
 	str r0, [sp]
 	mov r2, #1
@@ -5902,7 +5902,7 @@ SceneScore2_Init: @ 0x02210AC4
 	cmp r4, #0xa
 	blt .L_02210C38
 	ldr r0, ov01_data_02210CDC
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #4
 	str r0, [sp]
 	mov r2, #1

@@ -1469,7 +1469,7 @@ ov03_func_021D3208: @ 0x021D3208
 .L_021D3378:
 	add r0, r5, #3
 	mov r1, #4
-	bl ext_arm_02002444
+	bl func_02002444
 	add r8, sp, #0xd
 	ldrb r1, [r8, r5]
 	mov r2, #0
@@ -5156,7 +5156,7 @@ ov03_func_021D6098: @ 0x021D6098
 	str ip, [r1]
 	mov r1, #0x3f
 	mov r2, #0x10
-	bl ext_arm_02004614
+	bl func_02004614
 	mov r0, #0x80
 	bl GX_SetBankForSubBG
 	mov r0, #0x100
@@ -5207,7 +5207,7 @@ ov03_func_021D6098: @ 0x021D6098
 	mov r1, #0x3f
 	mov r2, #0x10
 	str ip, [r3]
-	bl ext_arm_02004614
+	bl func_02004614
 	ldr r3, ov03_data_021D635C
 	ldr r2, ov03_data_021D6360
 	ldrh r1, [r3]
@@ -8085,7 +8085,7 @@ ov03_func_021D836C: @ 0x021D836C
 	mov r1, #3
 	ldrb r0, [r0]
 	add r0, r0, #2
-	bl ext_arm_02002444
+	bl func_02002444
 	ldr r1, ov03_data_021D83F8
 	strb r0, [r1]
 	b .L_021D83B8
@@ -8094,7 +8094,7 @@ ov03_func_021D836C: @ 0x021D836C
 	mov r1, #3
 	ldrb r0, [r0]
 	add r0, r0, #1
-	bl ext_arm_02002444
+	bl func_02002444
 	ldr r1, ov03_data_021D83F8
 	strb r0, [r1]
 .L_021D83B8:

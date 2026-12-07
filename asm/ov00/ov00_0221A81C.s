@@ -603,7 +603,7 @@ ov00_func_0221AE9C: @ 0x0221AE9C
 	mla r0, r3, r1, r2
 	ldrh r4, [r0, #0x22]
 	mov r1, fp
-	bl ext_arm_020AEB88
+	bl func_020AEB88
 	sub r0, r0, r4
 	mov r7, #0
 	str r7, [sp, #8]
@@ -1024,7 +1024,7 @@ ov00_func_0221B4F0: @ 0x0221B4F0
 	bl PlayerCtl_GetCashPlusStock
 	mov r5, r0
 	add r0, r6, #7
-	bl ext_arm_02034708
+	bl func_02034708
 	cmp r5, r0
 	addge sp, sp, #0xc
 	addge r0, r6, #6
@@ -1097,7 +1097,7 @@ ov00_func_0221B4F0: @ 0x0221B4F0
 	bl PlayerCtl_GetCashPlusStock
 	mov r5, r0
 	add r0, r6, #7
-	bl ext_arm_02034708
+	bl func_02034708
 	cmp r5, r0
 	addge sp, sp, #0xc
 	addge r0, r6, #7
@@ -3531,7 +3531,7 @@ ov00_func_0221D644: @ 0x0221D644
 	bl func_02007BD4
 	add r0, r4, #0xaa0
 	mov r1, #0x100
-	bl ext_arm_02007624
+	bl func_02007624
 	add r0, r4, #0xaa0
 	bl OS_WakeupThreadDirect
 	ldr r0, ov00_data_0221D6D8
@@ -5239,7 +5239,7 @@ ov00_func_0221E394: @ 0x0221E394
 	orr r1, r2, r3, lsl r1
 	ldr r0, [r5, #0x60]
 	mov r2, #0
-	bl ext_arm_020382BC
+	bl func_020382BC
 	mvn r2, #0
 	str r2, [sp]
 	mov r0, #0
@@ -5257,7 +5257,7 @@ ov00_func_0221E394: @ 0x0221E394
 	ldr r0, [r5, #0x60]
 	ldr r1, [sp, #0x4c]
 	ldr r2, [sp, #0x48]
-	bl ext_arm_020382BC
+	bl func_020382BC
 	mov r0, r5
 	bl ov00_func_02221704
 	ldr r0, ov00_data_0221F28C
@@ -6102,7 +6102,7 @@ ov00_func_0221F73C: @ 0x0221F73C
 	add r0, r4, #0x1d4
 	add r0, r0, #0x800
 	mov r1, #0x80
-	bl ext_arm_02007624
+	bl func_02007624
 	mov r0, #1
 	str r0, [r4, #0xa94]
 	str r0, [r4, #0xb6c]

@@ -74,7 +74,7 @@ ov09_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x1e8
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add ip, r4, #0x1d8
 	mov r0, r4
 	add r1, r4, #0x88
@@ -170,19 +170,19 @@ ov09_func_0224E9C0: @ 0x0224E9C0
 	mov r4, r0
 	ldr r1, [r4, #0x1d8]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x1dc]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x1e0]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x1e4]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	bl ov09_func_0224EB18
 	pop {r4, pc}
@@ -271,7 +271,7 @@ ov09_func_0224EB18: @ 0x0224EB18
 	ldr r1, [r4, #0x218]
 	ldr r2, [r4, #0x1f4]
 	ldr r3, [r4, #0x1f8]
-	bl ext_arm_02033000
+	bl func_02033000
 	cmp r0, #0x64000
 	bgt .L_0224EB68
 	ldr r0, [r4, #0x1fc]

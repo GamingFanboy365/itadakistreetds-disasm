@@ -80,7 +80,7 @@ ov17_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x144
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add r5, r4, #0x130
 	mov r0, r4
 	add r1, r4, #0x34
@@ -221,23 +221,23 @@ ov17_func_0224EA60: @ 0x0224EA60
 	mov r4, r0
 	ldr r1, [r4, #0x130]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x134]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x138]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x13c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x140]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r0, [r4, #0x158]
 	add r0, r0, #2
 	str r0, [r4, #0x158]
@@ -280,7 +280,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	bl func_0202CBF0
 	mov r1, r0
 	ldr r0, ov17_data_0224EBF8
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	str r0, [r4, #0x154]
 	ldr r0, [r4, #0x158]
 	ldr r1, ov17_data_0224EBF0
@@ -370,7 +370,7 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	mov r0, #1
 	mov r1, #0
 	mov r2, #9
-	bl ext_arm_020049E4
+	bl func_020049E4
 	mov r6, #0
 	mov fp, #0x3f800000
 	ldr r1, ov17_data_0224ED64
@@ -389,7 +389,7 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	bl func_0202C618
 	mov r1, r0
 	mov r0, sb
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r4
 	bl _fgr
 	mov r0, r6
@@ -401,10 +401,10 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	bl func_0202C618
 	mov r1, r0
 	mov r0, sb
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, sl
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
 	bl func_0202C618
@@ -417,10 +417,10 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	bl func_0202C618
 	mov r1, r0
 	mov r0, sb
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, sl
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, #0x3f000000
 	bl func_0202D294
 .L_0224ED38:
@@ -431,7 +431,7 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	strb r0, [r7], #1
 	blt .L_0224EC94
 	add r0, sp, #0
-	bl ext_arm_02004AB4
+	bl func_02004AB4
 	add sp, sp, #0x20
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov17_data_0224ED60

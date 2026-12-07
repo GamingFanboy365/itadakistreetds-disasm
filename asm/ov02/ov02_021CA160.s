@@ -25,7 +25,7 @@ ov02_func_021CA160: @ 0x021CA160
 	strh r0, [r1, #0x36]
 	ldr r0, ov02_data_021CA1BC
 	strh r2, [r1, #0x38]
-	bl func_020310BC
+	bl Camera_UpdateEye
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -88,7 +88,7 @@ ov02_func_021CA24C: @ 0x021CA24C
 	mov r4, r1
 	bl func_020669A4
 	add r0, r5, #0x80
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r1, #0
 	str r1, [r5, #0x54]
 	mov r0, #1
@@ -232,7 +232,7 @@ ov02_func_021CA378: @ 0x021CA378
 	str r1, [r6, #0x54]
 	bl func_020669E4
 	add r0, r6, #0x80
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
@@ -471,7 +471,7 @@ ov02_func_021CA6B4: @ 0x021CA6B4
 	ldr r5, [sp, #0x4c]
 	str r5, [ip, #0x260]
 	str lr, [sp]
-	bl func_02005130
+	bl Gfx_LookAt
 	ldr r1, ov02_data_021CA830
 	add r0, sp, #0x14
 	ldr r2, [r1, #0xfc]
@@ -1529,7 +1529,7 @@ SceneResult_Init: @ 0x021CAFA0
 	cmp r0, #6
 	blt .L_021CB524
 	ldr r0, ov02_data_021CB65C
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	ldr r0, ov02_data_021CB660
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -2347,7 +2347,7 @@ ov02_func_021CBDF4: @ 0x021CBDF4
 	ldr r1, ov02_data_021CBEB8
 	str r0, [r2, #0x170]
 	ldr r2, ov02_data_021CBEBC
-	bl ext_arm_0209A3EC
+	bl func_0209A3EC
 	pop {r3, pc}
 	.global ov02_data_021CBEAC
 ov02_data_021CBEAC: @ 0x021CBEAC
@@ -3414,7 +3414,7 @@ ov02_func_021CC99C: @ 0x021CC99C
 	ldr r0, ov02_data_021CCD48
 	bl func_020669A4
 	ldr r0, ov02_data_021CCD4C
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	add sp, sp, #0x84
 	pop {r4, r5, r6, r7, r8, sb, pc}
 	.global ov02_data_021CCD08
@@ -4003,7 +4003,7 @@ ov02_func_021CD398: @ 0x021CD398
 	ldr r0, ov02_data_021CD818
 	bl func_020669E4
 	ldr r0, ov02_data_021CD81C
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	ldr sl, ov02_data_021CD820
 	add sb, sp, #0x20
 	ldm sl!, {r0, r1, r2, r3}

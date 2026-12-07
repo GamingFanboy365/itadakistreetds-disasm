@@ -270,7 +270,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	ldr r0, ov02_data_021E3904
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #4
 	str r0, [sp]
 	mov r2, #1

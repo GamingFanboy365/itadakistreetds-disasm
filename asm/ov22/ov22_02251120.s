@@ -105,7 +105,7 @@ SceneCasino4_Init: @ 0x02251154
 	mov r2, #0x8000
 	bl func_0204EEE8
 	ldr r0, ov22_data_0225142C
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, r4
 	bl ext_arm_022091C4
 	mov r0, r4
@@ -199,7 +199,7 @@ SceneCasino4_Init: @ 0x02251154
 	ldr r2, [r1]
 	ldr r1, [r0, #0x188]
 	ldr r0, [r2, #0x12c]
-	bl ext_arm_020AE6B0
+	bl func_020AE6B0
 .L_022513E0:
 	mov r0, #1
 	bl func_02031EA0
@@ -312,7 +312,7 @@ ov22_func_02251440: @ 0x02251440
 	mov r1, #4
 	mov r2, #0x1b
 	mov r3, #0
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r2, ov22_data_022516B8
 	mov r1, #0
 	ldrh r0, [r2]
@@ -1299,7 +1299,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	ldr r0, ov22_data_02252768
 	mov r1, #1
 	ldr r0, [r0]
@@ -1386,13 +1386,13 @@ SceneCasino4_Update: @ 0x02251FB0
 	mov r3, r1
 	str r2, [sp, #8]
 	ldr r2, [r4, #0x188]
-	bl ext_arm_020551D0
+	bl func_020551D0
 	ldr r0, ov22_data_02252768
 	mov r1, #0x96
 	ldr r0, [r0]
 	mov r2, #1
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	ldr r0, ov22_data_02252768
 	mov r1, #4
 	ldr r0, [r0]
@@ -1529,7 +1529,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	mov r1, #0x5a
 	ldr r0, [r0, #0x12c]
 	mov r2, #0
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	mov r0, r4
 	ldr r0, [r0]
 	mov r1, #0xa
@@ -1803,7 +1803,7 @@ ov22_func_02252824: @ 0x02252824
 	ldr r0, ov22_data_02252918
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r5]
@@ -1876,7 +1876,7 @@ ov22_func_02252924: @ 0x02252924
 	mov r1, #0
 	ldr r0, [r0, #0x12c]
 	mov r2, r1
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	bl ov22_func_02252D50
 	pop {r3, pc}
 	.global ov22_data_022529E8
@@ -2095,7 +2095,7 @@ ov22_func_02252C94: @ 0x02252C94
 	mov r1, #0
 	ldr r0, [r0, #0x12c]
 	mov r2, r1
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	bl ov22_func_02252D50
 	pop {r4, pc}
 .L_02252CD0:
@@ -2254,7 +2254,7 @@ ov22_func_02252E68: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	pop {r4, pc}
 .L_02252F00:
 	bl ov22_func_02253F78
@@ -2265,7 +2265,7 @@ ov22_func_02252E68: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	mov r0, #0x15
 	str r0, [r4]
 	pop {r4, pc}
@@ -2273,7 +2273,7 @@ ov22_func_02252E68: @ 0x02252E68
 	ldr r0, ov22_data_0225305C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	beq .L_02252F7C
 	ldr r0, ov22_data_0225305C
@@ -2281,7 +2281,7 @@ ov22_func_02252E68: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	ldr r0, ov22_data_0225305C
 	mov r2, #0
 	ldr r1, [r0]
@@ -2305,7 +2305,7 @@ ov22_func_02252E68: @ 0x02252E68
 	mov r1, #0
 	ldr r0, [r2, #0x12c]
 	mov r2, r1
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	mov r0, #0x17
 	str r0, [r4]
 	pop {r4, pc}
@@ -2318,7 +2318,7 @@ ov22_func_02252E68: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	mov r0, #0x17
 	str r0, [r4]
 	pop {r4, pc}
@@ -2326,7 +2326,7 @@ ov22_func_02252E68: @ 0x02252E68
 	ldr r0, ov22_data_0225305C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	beq .L_02253040
 	ldr r0, ov22_data_0225305C
@@ -2334,7 +2334,7 @@ ov22_func_02252E68: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	ldr r0, ov22_data_0225305C
 	mov r2, #0
 	ldr r1, [r0]
@@ -2374,7 +2374,7 @@ ov22_func_02253064: @ 0x02253064
 	ldr r0, ov22_data_02253160
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	beq .L_022530B4
 	ldr r0, ov22_data_02253160
@@ -2382,7 +2382,7 @@ ov22_func_02253064: @ 0x02253064
 	ldr r0, [r0]
 	mov r2, r4
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 .L_022530B4:
 	ldr r1, ov22_data_02253160
 	ldr r0, ov22_data_02253164
@@ -2483,7 +2483,7 @@ ov22_func_02253168: @ 0x02253168
 	ldr r2, [r1, #0x38]
 	mov r1, #0x12
 	ldr r2, [r2, #0x188]
-	bl ext_arm_02055380
+	bl func_02055380
 	ldr r0, ov22_data_02253264
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
@@ -2502,7 +2502,7 @@ ov22_func_02253168: @ 0x02253168
 	ldr r0, ov22_data_02253274
 	ldr r2, [r1, #0x188]
 	mov r1, #0x12
-	bl ext_arm_020551D0
+	bl func_020551D0
 .L_02253258:
 	mov r0, #0
 	add sp, sp, #8
@@ -2559,7 +2559,7 @@ ov22_func_02253278: @ 0x02253278
 	ldr r0, ov22_data_0225332C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r4]
@@ -2592,7 +2592,7 @@ ov22_func_02253330: @ 0x02253330
 	ldr r0, ov22_data_022533AC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	beq .L_02253380
 	ldr r0, ov22_data_022533AC
@@ -2600,7 +2600,7 @@ ov22_func_02253330: @ 0x02253330
 	ldr r0, [r0]
 	mov r2, r4
 	ldr r0, [r0, #0x12c]
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 .L_02253380:
 	ldr r0, [r5]
 	cmp r0, #0x17
@@ -2648,7 +2648,7 @@ ov22_func_022533B0: @ 0x022533B0
 	ldr r2, [r2, #0x38]
 	mov r3, #0
 	ldr r2, [r2, #0x188]
-	bl ext_arm_020551D0
+	bl func_020551D0
 	mov r0, #0
 	add sp, sp, #8
 	pop {r3, pc}
@@ -3253,7 +3253,7 @@ ov22_func_02253BCC: @ 0x02253BCC
 	mov r1, #0xf
 	add r3, r2, #0x10
 	mov r2, #0x3f
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r1, ov22_data_02253C48
 	mvn r0, #0xf
 	ldr r1, [r1]
@@ -3263,7 +3263,7 @@ ov22_func_02253BCC: @ 0x02253BCC
 	movlt r2, r0
 	ldr r0, ov22_data_02253C50
 	mov r1, #0x1f
-	bl ext_arm_02004614
+	bl func_02004614
 	mov r0, #0
 	pop {r3, pc}
 	.global ov22_data_02253C48
@@ -3337,7 +3337,7 @@ ov22_func_02253CD4: @ 0x02253CD4
 	ldr r0, ov22_data_02253D14
 	ldr r2, [r1, #0xc4]
 	mov r1, #0x1f
-	bl ext_arm_02004614
+	bl func_02004614
 	pop {r3, pc}
 	.global ov22_data_02253D10
 ov22_data_02253D10: @ 0x02253D10
@@ -3360,7 +3360,7 @@ ov22_func_02253D18: @ 0x02253D18
 	ldr r0, ov22_data_02253D54
 	ldr r2, [r1, #0xc4]
 	mov r1, #0x1f
-	bl ext_arm_02004614
+	bl func_02004614
 	pop {r3, pc}
 	.global ov22_data_02253D50
 ov22_data_02253D50: @ 0x02253D50
@@ -3840,7 +3840,7 @@ ov22_func_022542C8: @ 0x022542C8
 	str r2, [r4, #0x20]
 	ldr r0, [r4, #0x38]
 	mov r1, #0x1e
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	ldr r0, ov22_data_0225430C
 	mov r1, #0
 	str r0, [r4, #0x2c]
@@ -3976,7 +3976,7 @@ ov22_func_02254414: @ 0x02254414
 	ldr r0, [r4, #0x38]
 	mov r1, #0x5a
 	mov r2, #0
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 	mov r0, r4
 	bl ov22_func_022548BC
 	ldr r0, ov22_data_022544C0
@@ -4357,7 +4357,7 @@ ov22_func_022548BC: @ 0x022548BC
 	mov r1, #0x12
 	ldr r2, [r2, #0x188]
 	mov r3, #0
-	bl ext_arm_020551D0
+	bl func_020551D0
 	b .L_02254A50
 .L_022549AC:
 	cmp r2, #1
@@ -4393,7 +4393,7 @@ ov22_func_022548BC: @ 0x022548BC
 	mov r0, r1
 	ldr r2, [r2, #0x188]
 	mov r1, #0x12
-	bl ext_arm_020551D0
+	bl func_020551D0
 	b .L_02254A50
 .L_02254A34:
 	ldr r0, ov22_data_02254A64
@@ -4402,7 +4402,7 @@ ov22_func_022548BC: @ 0x022548BC
 	mov r0, r1
 	ldr r2, [r2, #0x188]
 	mov r1, #0x12
-	bl ext_arm_020551D0
+	bl func_020551D0
 .L_02254A50:
 	mov r0, #0
 	add sp, sp, #0xc
@@ -4681,7 +4681,7 @@ ov22_func_02254CEC: @ 0x02254CEC
 	popne {r4, r5, r6, pc}
 .L_02254DC0:
 	mov r0, r4
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r5]
@@ -4728,13 +4728,13 @@ ov22_func_02254E14: @ 0x02254E14
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	ldr r0, [r5, #0x38]
-	bl ext_arm_020AE6D4
+	bl func_020AE6D4
 	cmp r0, #0
 	beq .L_02254E68
 	ldr r0, [r5, #0x38]
 	mov r1, #0x5a
 	mov r2, #0
-	bl ext_arm_020AE6C4
+	bl func_020AE6C4
 .L_02254E68:
 	ldr r0, [r4]
 	cmp r0, #0x17
@@ -4953,11 +4953,11 @@ ov22_func_022550D4: @ 0x022550D4
 	ldr r2, ov22_data_02255194
 	ldr r0, ov22_data_02255198
 	ldr r2, [r2, #0x24]
-	bl ext_arm_0205954C
+	bl func_0205954C
 	b .L_02255138
 .L_02255130:
 	ldr r0, ov22_data_02255198
-	bl ext_arm_0205954C
+	bl func_0205954C
 .L_02255138:
 	ldr r3, ov22_data_02255198
 	mov r5, #0

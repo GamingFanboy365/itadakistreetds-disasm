@@ -79,7 +79,7 @@ ov16_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x198
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add ip, r4, #0x184
 	mov r0, r4
 	add r1, r4, #0x34
@@ -202,23 +202,23 @@ ov16_func_0224EA20: @ 0x0224EA20
 	mov r4, r0
 	ldr r1, [r4, #0x184]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x188]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x18c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x190]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x194]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	pop {r4, pc}
 
 	arm_func_start ov16_func_0224EA78

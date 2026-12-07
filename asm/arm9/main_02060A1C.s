@@ -7218,19 +7218,29 @@ data_02066BA8: @ 0x02066BA8
 func_02066BAC: @ 0x02066BAC
 	mov r0, #0
 	bx lr
-	.word 0xE59F1010
-	.word 0xE5912000
-	.word 0xE5802000
-	.word 0xE5911004
-	.word 0xE5801004
-	.word 0xE12FFF1E
+
+	arm_func_start func_02066BB4
+func_02066BB4: @ 0x02066BB4
+	ldr r1, data_02066BCC
+	ldr r2, [r1]
+	str r2, [r0]
+	ldr r1, [r1, #4]
+	str r1, [r0, #4]
+	bx lr
+	.global data_02066BCC
+data_02066BCC: @ 0x02066BCC
 	.word 0x021C236C
-	.word 0xE5902000
-	.word 0xE59F100C
-	.word 0xE5812000
-	.word 0xE5900004
-	.word 0xE5810004
-	.word 0xE12FFF1E
+
+	arm_func_start func_02066BD0
+func_02066BD0: @ 0x02066BD0
+	ldr r2, [r0]
+	ldr r1, data_02066BE8
+	str r2, [r1]
+	ldr r0, [r0, #4]
+	str r0, [r1, #4]
+	bx lr
+	.global data_02066BE8
+data_02066BE8: @ 0x02066BE8
 	.word 0x021C236C
 
 	arm_func_start func_02066BEC

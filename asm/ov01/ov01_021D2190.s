@@ -2450,7 +2450,7 @@ ov01_func_021D41E8: @ 0x021D41E8
 	strb r2, [r3, #0x21]
 	ldrb r1, [r3, #0x20]
 	and r2, r2, #0xff
-	bl ext_arm_02059618
+	bl func_02059618
 	cmp r4, #3
 	movne r0, #1
 	moveq r0, #0
@@ -2479,7 +2479,7 @@ ov01_func_021D42DC: @ 0x021D42DC
 	beq .L_021D4324
 	ldrb r1, [r0, #0x20]
 	ldr r0, ov01_data_021D4334
-	bl ext_arm_0205957C
+	bl func_0205957C
 	add r0, r5, r4, lsl #1
 	mov r1, #0x7f
 	strb r1, [r0, #0x21]
@@ -2515,7 +2515,7 @@ ov01_func_021D4354: @ 0x021D4354
 	ldrb r1, [r0, #0x28]
 	ldrb r2, [r0, #0x29]
 	ldr r0, ov01_data_021D437C
-	bl ext_arm_0205957C
+	bl func_0205957C
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -3827,7 +3827,7 @@ ov01_func_021D4E30: @ 0x021D4E30
 	beq .L_021D5B44
 	ldr r0, [r4, #0x64]
 	add r0, r0, #0x15c
-	bl ext_arm_020528FC
+	bl func_020528FC
 	cmp r0, #0
 	beq .L_021D5B44
 	ldr r0, [r4, #0xc]
@@ -4141,7 +4141,7 @@ ov01_func_021D4E30: @ 0x021D4E30
 	beq .L_021D5B44
 	ldr r0, [r4, #0x64]
 	add r0, r0, #0x15c
-	bl ext_arm_020528FC
+	bl func_020528FC
 	cmp r0, #0
 	beq .L_021D5B44
 	ldr ip, [r4, #0xd8]
@@ -4181,7 +4181,7 @@ ov01_func_021D4E30: @ 0x021D4E30
 	bge .L_021D59C4
 	ldr r0, [r4, #0x64]
 	add r0, r0, #0x15c
-	bl ext_arm_020528FC
+	bl func_020528FC
 	cmp r0, #0
 	beq .L_021D5B44
 	mov r0, r4
@@ -4270,7 +4270,7 @@ ov01_func_021D4E30: @ 0x021D4E30
 	strb r0, [r1, #3]
 	ldr r0, [r4, #0x64]
 	add r0, r0, #0x15c
-	bl ext_arm_020528FC
+	bl func_020528FC
 	cmp r0, #0
 	beq .L_021D5B44
 	ldr r0, [r4, #4]
@@ -5502,7 +5502,7 @@ ov01_func_021D6994: @ 0x021D6994
 	strh lr, [ip, #0xa]
 	strh r3, [ip, #0x50]
 	str r3, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	pop {r3, pc}
 
 	arm_func_start ov01_func_021D6A00
@@ -8099,7 +8099,7 @@ ov01_func_021D8C68: @ 0x021D8C68
 	orr r4, r4, #0x318
 	strh r4, [ip, #0xe]
 	str lr, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r0, ov01_data_021D8D2C
 	mov r1, #0
 	strh r1, [r0]
@@ -9551,7 +9551,7 @@ ov01_func_021D9ED0: @ 0x021D9ED0
 	mov r2, r4
 	bl TextSprite_SetString
 	mov r0, r5
-	bl ext_arm_02044998
+	bl func_02044998
 	add r6, r6, #1
 	mov r5, r0
 	cmp r6, #3

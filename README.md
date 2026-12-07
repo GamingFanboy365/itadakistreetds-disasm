@@ -20,8 +20,8 @@ The ROM is rebuilt byte-for-byte from the assembly sources in `asm/`.
 | Track | Weight | Progress | Detail |
 |---|---:|---|---|
 | Matching build (ROM rebuilt byte-identical from asm) | 20% | `██████████` 100.0% | 26 / 26 modules |
-| Code/data separation (bytes classified as code or labelled data) | 10% | `████████░░` 83.4% | 83.4% of 2338808 code-module bytes decoded as instructions (rest is data/pools) |
-| Functions named / documented | 40% | `█░░░░░░░░░` 12.5% | 1272 / 10198 functions |
+| Code/data separation (bytes classified as code or labelled data) | 10% | `████████░░` 83.6% | 83.6% of 2338808 code-module bytes decoded as instructions (rest is data/pools) |
+| Functions named / documented | 40% | `█░░░░░░░░░` 12.5% | 1294 / 10316 functions |
 | File formats documented | 15% | `███████░░░` 68.4% | 6 / 12 custom formats (+7 standard Nitro formats) |
 | Translation tooling milestones | 15% | `█████░░░░░` 54.5% | 6 / 11 milestones |
 
@@ -92,7 +92,7 @@ english/               English translation patch, kept separate from the disasse
 
 ## How the disassembler works
 
-* Seeds: ARM9/ARM7 entry points, every overlay's static-initialiser table, plus `config/seeds.txt`.
+* Seeds: ARM9/ARM7 entry points, every overlay's static-initialiser table, plus `config/seeds.txt`. ARM9 addresses called from overlays are added as ARM9 seeds in a second pass.
 * Each function is walked block by block with Capstone; `b`/`bl`/`blx` targets are followed, ARM `add pc, pc, rN, lsl #2` jump tables are decoded, `ldr rX, [pc, #n]` literals are marked as data.
 * Words in data/pools that point at a `push {…, lr}` / `stmdb sp!, {…, lr}` prologue become new function candidates, then gaps that start with such a prologue. Candidates are trial-walked and rejected if they hit an instruction the ARM946E-S/ARM7TDMI cannot execute (Thumb-2, ARMv6 media instructions, …).
 * Everything else is emitted as data (`.word`, with pointers to known functions/labels written symbolically).

@@ -115,7 +115,7 @@ ov14_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x148
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov14_data_0224E940
@@ -208,11 +208,11 @@ ov14_func_0224EA30: @ 0x0224EA30
 	ldr r1, [r4, #0x130]
 	mov r2, #1
 	ldr r5, [r3]
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x134]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	cmp r5, #0x50000
 	moveq r0, #1
 	streq r0, [r4, #0x144]
@@ -222,18 +222,18 @@ ov14_func_0224EA30: @ 0x0224EA30
 	ldr r1, [r4, #0x138]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	cmp r0, #0
 	movne r0, #0
 	strne r0, [r4, #0x144]
 	ldr r1, [r4, #0x13c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x140]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 .L_0224EAB4:
 	ldr r0, [r4, #0x154]
 	cmp r0, #4

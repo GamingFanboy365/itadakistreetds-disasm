@@ -8,8 +8,8 @@
 	.type MI_Copy36B, %function
 	.set func_0203215C, 0x0203215C
 	.type func_0203215C, %function
-	.set ext_arm_020321F4, 0x020321F4
-	.type ext_arm_020321F4, %function
+	.set func_020321F4, 0x020321F4
+	.type func_020321F4, %function
 	.set func_02032200, 0x02032200
 	.type func_02032200, %function
 	.set Mem_AllocRounded, 0x020323D0
@@ -24,8 +24,8 @@
 	.type func_02038A74, %function
 	.set func_0203CBA0, 0x0203CBA0
 	.type func_0203CBA0, %function
-	.set ext_arm_0203CC64, 0x0203CC64
-	.type ext_arm_0203CC64, %function
+	.set func_0203CC64, 0x0203CC64
+	.type func_0203CC64, %function
 	.set func_0203CDCC, 0x0203CDCC
 	.type func_0203CDCC, %function
 	.set func_0203D770, 0x0203D770
@@ -58,8 +58,8 @@
 	.type func_0204FDC8, %function
 	.set func_0204FF68, 0x0204FF68
 	.type func_0204FF68, %function
-	.set ext_arm_0204FFA4, 0x0204FFA4
-	.type ext_arm_0204FFA4, %function
+	.set func_0204FFA4, 0x0204FFA4
+	.type func_0204FFA4, %function
 	.set func_0204FFC8, 0x0204FFC8
 	.type func_0204FFC8, %function
 	.set func_0205001C, 0x0205001C
@@ -76,16 +76,16 @@
 	.type func_02050254, %function
 	.set func_02050290, 0x02050290
 	.type func_02050290, %function
-	.set ext_arm_020502B4, 0x020502B4
-	.type ext_arm_020502B4, %function
+	.set func_020502B4, 0x020502B4
+	.type func_020502B4, %function
 	.set func_02059B10, 0x02059B10
 	.type func_02059B10, %function
-	.set func_02059C60, 0x02059C60
-	.type func_02059C60, %function
-	.set ext_arm_02059CBC, 0x02059CBC
-	.type ext_arm_02059CBC, %function
-	.set func_02059CCC, 0x02059CCC
-	.type func_02059CCC, %function
+	.set Camera_SetGoal, 0x02059C60
+	.type Camera_SetGoal, %function
+	.set Camera_SetGoalY, 0x02059CBC
+	.type Camera_SetGoalY, %function
+	.set Camera_SetGoalXZ, 0x02059CCC
+	.type Camera_SetGoalXZ, %function
 	.set func_02059CF8, 0x02059CF8
 	.type func_02059CF8, %function
 	.set func_02059DA0, 0x02059DA0

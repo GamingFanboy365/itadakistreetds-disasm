@@ -30,10 +30,10 @@
 	.type G2S_GetBG0CharPtr, %function
 	.set G2_GetBG1CharPtr, 0x02004474
 	.type G2_GetBG1CharPtr, %function
-	.set ext_arm_020045F8, 0x020045F8
-	.type ext_arm_020045F8, %function
-	.set ext_arm_02004614, 0x02004614
-	.type ext_arm_02004614, %function
+	.set func_020045F8, 0x020045F8
+	.type func_020045F8, %function
+	.set func_02004614, 0x02004614
+	.type func_02004614, %function
 	.set GX_LoadBG0Scr, 0x020055EC
 	.type GX_LoadBG0Scr, %function
 	.set GXS_LoadBG0Scr, 0x0200564C
@@ -164,8 +164,8 @@
 	.type func_0203BB54, %function
 	.set func_0203BBE8, 0x0203BBE8
 	.type func_0203BBE8, %function
-	.set ext_arm_02042BE4, 0x02042BE4
-	.type ext_arm_02042BE4, %function
+	.set func_02042BE4, 0x02042BE4
+	.type func_02042BE4, %function
 	.set func_02042BF4, 0x02042BF4
 	.type func_02042BF4, %function
 	.set func_02042C50, 0x02042C50
@@ -190,16 +190,16 @@
 	.type func_02054B58, %function
 	.set func_02054B88, 0x02054B88
 	.type func_02054B88, %function
-	.set ext_arm_020551D0, 0x020551D0
-	.type ext_arm_020551D0, %function
-	.set ext_arm_02055380, 0x02055380
-	.type ext_arm_02055380, %function
+	.set func_020551D0, 0x020551D0
+	.type func_020551D0, %function
+	.set func_02055380, 0x02055380
+	.type func_02055380, %function
 	.set func_020555B0, 0x020555B0
 	.type func_020555B0, %function
 	.set func_0205564C, 0x0205564C
 	.type func_0205564C, %function
-	.set ext_arm_0205954C, 0x0205954C
-	.type ext_arm_0205954C, %function
+	.set func_0205954C, 0x0205954C
+	.type func_0205954C, %function
 	.set func_0205C9B8, 0x0205C9B8
 	.type func_0205C9B8, %function
 	.set func_0205C9F0, 0x0205C9F0
@@ -214,12 +214,12 @@
 	.type func_020AE474, %function
 	.set func_020AE548, 0x020AE548
 	.type func_020AE548, %function
-	.set ext_arm_020AE6B0, 0x020AE6B0
-	.type ext_arm_020AE6B0, %function
-	.set ext_arm_020AE6C4, 0x020AE6C4
-	.type ext_arm_020AE6C4, %function
-	.set ext_arm_020AE6D4, 0x020AE6D4
-	.type ext_arm_020AE6D4, %function
+	.set func_020AE6B0, 0x020AE6B0
+	.type func_020AE6B0, %function
+	.set func_020AE6C4, 0x020AE6C4
+	.type func_020AE6C4, %function
+	.set func_020AE6D4, 0x020AE6D4
+	.type func_020AE6D4, %function
 	.set func_020AE6F4, 0x020AE6F4
 	.type func_020AE6F4, %function
 	.set func_020AE7B4, 0x020AE7B4

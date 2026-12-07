@@ -1312,7 +1312,7 @@ ov01_func_021EBEA8: @ 0x021EBEA8
 	ldr r0, ov01_data_021EC2A4
 	bl func_020669A4
 	ldr r0, ov01_data_021EC2A8
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -1870,13 +1870,13 @@ ov01_func_021EC684: @ 0x021EC684
 	ldr r1, [r4, #0x50]
 	ldr r0, ov01_data_021EC798
 	bls .L_021EC75C
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
 	bl func_0202C618
 	b .L_021EC768
 .L_021EC75C:
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, #0x3f000000
 	bl func_0202D294
 .L_021EC768:
@@ -4490,7 +4490,7 @@ ov01_func_021EE878: @ 0x021EE878
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	ldr r0, ov01_data_021EE934
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	bl ov01_func_021EF550
 	bl ov01_func_021EE9C8
 	bl ov01_func_021EF0F0
@@ -4599,7 +4599,7 @@ ov01_func_021EE9C8: @ 0x021EE9C8
 	orr lr, lr, #0xf00
 	strh lr, [ip, #0xe]
 	str r4, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r0, ov01_data_021EF0AC
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -5514,7 +5514,7 @@ ov01_func_021EF550: @ 0x021EF550
 	ldr r0, ov01_data_021EF770
 	bl func_020669A4
 	ldr r0, ov01_data_021EF774
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, #0
 	bl ov01_func_021F5950
 	add sp, sp, #0x30

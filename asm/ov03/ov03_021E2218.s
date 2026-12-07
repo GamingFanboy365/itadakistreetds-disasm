@@ -2587,11 +2587,11 @@ ov03_func_021E4120: @ 0x021E4120
 	bl func_02082148
 	cmp r0, #0
 	popeq {r4, pc}
-	bl ext_arm_02096DEC
+	bl func_02096DEC
 	add r1, r4, #0xf0
 	mov r2, #0xe
 	bl MI_CpuCopy8
-	bl ext_arm_02096DEC
+	bl func_02096DEC
 	add r1, r4, #0x1f0
 	mov r2, #0xe
 	bl MI_CpuCopy8
@@ -4944,7 +4944,7 @@ ov03_func_021E5C9C: @ 0x021E5C9C
 	bge .L_021E5CD8
 	rsb r1, r4, #6
 	mov r0, #0x7f
-	bl ext_arm_02002408
+	bl func_02002408
 .L_021E5CD8:
 	bl ov03_func_021E72BC
 	cmp r4, #2
@@ -4955,7 +4955,7 @@ ov03_func_021E5C9C: @ 0x021E5C9C
 	bge .L_021E5D04
 	rsb r1, r4, #6
 	mov r0, #0x200
-	bl ext_arm_02002408
+	bl func_02002408
 	sub r1, r0, #0x100
 .L_021E5D04:
 	ldr r0, ov03_data_021E5D14
@@ -8437,7 +8437,7 @@ ov03_func_021E87C8: @ 0x021E87C8
 	strb r2, [r3, #0x1a]
 	ldr r1, [r1]
 	ldrsb r1, [r1, #0x1a]
-	bl ext_arm_02004684
+	bl func_02004684
 	ldr r0, ov03_data_021E8818
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x1a]
@@ -8990,7 +8990,7 @@ ov03_func_021E8EB0: @ 0x021E8EB0
 	strb r2, [r3, #0x1a]
 	ldr r1, [r1]
 	ldrsb r1, [r1, #0x1a]
-	bl ext_arm_02004684
+	bl func_02004684
 	ldr r1, ov03_data_021E8F04
 	mvn r0, #0xb
 	ldr r1, [r1]
@@ -9102,7 +9102,7 @@ ov03_func_021E8F8C: @ 0x021E8F8C
 	strb r2, [r3, #0x1e]
 	mov r1, #0x1f
 	mov r2, #0
-	bl ext_arm_02004614
+	bl func_02004614
 	mov r0, #0
 	ldr r3, ov03_data_021E92C4
 	ldr r1, [sp, #0x10]

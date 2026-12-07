@@ -77,7 +77,7 @@ ov08_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	mov r2, r8
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add r6, r6, #1
 	cmp r6, #3
 	add r7, r7, #0x54
@@ -219,31 +219,31 @@ ov08_func_0224EA84: @ 0x0224EA84
 	mov r4, r0
 	ldr r1, [r4, #0x130]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x134]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x138]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x13c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x140]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	ldr r1, [r4, #0x148]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	ldr r1, [r4, #0x144]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	bl ov08_func_0224EC18
 	pop {r4, pc}
@@ -337,7 +337,7 @@ ov08_func_0224EC18: @ 0x0224EC18
 	ldr r1, [r4, #0x178]
 	ldr r2, [r4, #0x17c]
 	ldr r3, [r4, #0x180]
-	bl ext_arm_02033000
+	bl func_02033000
 	cmp r0, #0x10000
 	bgt .L_0224EC60
 	ldr r0, [r4, #0x184]

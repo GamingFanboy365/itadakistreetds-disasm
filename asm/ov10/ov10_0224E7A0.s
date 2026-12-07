@@ -151,7 +151,7 @@ ov10_func_0224E91C: @ 0x0224E91C
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x88
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add r0, r4, #0x94
 	str r0, [sp]
 	mov r0, r4
@@ -240,11 +240,11 @@ ov10_func_0224EA98: @ 0x0224EA98
 	mov r4, r0
 	ldr r1, [r4, #0x94]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x98]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r0, [r4, #0x9c]
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
@@ -262,12 +262,12 @@ ov10_func_0224EA98: @ 0x0224EA98
 	ldr r0, ov10_data_0224EB48
 	ldr r1, ov10_data_0224EB4C
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r2, [r4, #0x1c]
 	ldr r1, [r4, #0x14]
 	ldr r0, ov10_data_0224EB48
 	add r2, r2, #0x16000
-	bl func_02059CCC
+	bl Camera_SetGoalXZ
 	mov r0, #2
 	str r0, [r4, #0x9c]
 	pop {r4, pc}

@@ -315,7 +315,7 @@ ov00_func_021F2878: @ 0x021F2878
 	mov r2, #0x17
 	mov r3, #0xd
 	str ip, [sp, #4]
-	bl ext_arm_0205B63C
+	bl func_0205B63C
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov00_data_021F28CC
@@ -655,7 +655,7 @@ ov00_func_021F2B04: @ 0x021F2B04
 	mov r1, #1
 	bic r3, r3, #1
 	strh r3, [r2, #4]
-	bl ext_arm_0204609C
+	bl func_0204609C
 	mov r0, r5
 	mov r1, #0
 	bl ov00_func_021F3B00
@@ -1083,7 +1083,7 @@ ov00_func_021F2F54: @ 0x021F2F54
 	bl TextSprite_InitValue
 	add r0, sl, #0x264
 	add r0, r0, #0x400
-	bl ext_arm_0205B66C
+	bl func_0205B66C
 .L_021F329C:
 	ldr r0, [sp, #0xc]
 	bl func_02053A08
@@ -2014,12 +2014,12 @@ ov00_func_021F3F08: @ 0x021F3F08
 .L_021F3F4C:
 	add r0, r4, #0x24
 	add r0, r0, #0x400
-	bl ext_arm_0204583C
+	bl func_0204583C
 	b .L_021F3FEC
 .L_021F3F5C:
 	add r0, r4, #0x24
 	add r0, r0, #0x400
-	bl ext_arm_02045898
+	bl func_02045898
 	b .L_021F3FEC
 .L_021F3F6C:
 	ldr r0, [r4, #0x18]
@@ -2348,7 +2348,7 @@ ov00_func_021F4314: @ 0x021F4314
 	add r0, sl, #0x24
 	movne r1, #0
 	add r0, r0, #0x400
-	bl ext_arm_02045B20
+	bl func_02045B20
 	ldr r0, [r4, #0x188]
 	bl ov00_func_021D98BC
 .L_021F4430:
@@ -3079,7 +3079,7 @@ ov00_func_021F4CF8: @ 0x021F4CF8
 	ldr r0, ov00_data_021F4ED0
 	ldr r2, ov00_data_021F4ED4
 	mov r1, #1
-	bl ext_arm_0204609C
+	bl func_0204609C
 	ldr r0, ov00_data_021F4ED8
 	ldr r1, ov00_data_021F4EDC
 	mov r2, #8
@@ -3088,7 +3088,7 @@ ov00_func_021F4CF8: @ 0x021F4CF8
 	mov r1, r0
 	bl func_02032088
 	mov r0, #1
-	bl ext_arm_02032070
+	bl func_02032070
 	mov r0, #0x2a
 	bl func_02031FE4
 	cmp r5, #4
@@ -3719,9 +3719,9 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 	bl ov00_func_021D9908
 	ldr r0, [r6, #0x1c]
 	bl ov00_func_021E0054
-	bl ext_arm_02032058
+	bl func_02032058
 	mov r0, #0
-	bl ext_arm_02032070
+	bl func_02032070
 	mov r0, #1
 	mov r1, #0x28
 	bl func_02032088
@@ -3730,7 +3730,7 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 	ldr r0, ov00_data_021F566C
 	ldr r2, ov00_data_021F5670
 	mov r1, #1
-	bl ext_arm_0204609C
+	bl func_0204609C
 	ldr r0, ov00_data_021F5674
 	bl ov00_func_02203094
 	ldr r1, ov00_data_021F5678
@@ -3909,7 +3909,7 @@ ov00_func_021F5724: @ 0x021F5724
 	mov r0, #0x93
 	bl func_0203215C
 	add r0, r6, #0x378
-	bl ext_arm_020458F8
+	bl func_020458F8
 	b .L_021F5A74
 .L_021F57AC:
 	ldr r1, [r6, #0x3c4]
@@ -3919,7 +3919,7 @@ ov00_func_021F5724: @ 0x021F5724
 	mov r0, #0x93
 	bl func_0203215C
 	add r0, r6, #0x378
-	bl ext_arm_02045920
+	bl func_02045920
 	b .L_021F5A74
 .L_021F57D0:
 	ldr r3, [r6, #0x3a4]
@@ -4002,7 +4002,7 @@ ov00_func_021F5724: @ 0x021F5724
 	ldrh r0, [r5, #0x22]
 	ldr r1, [ip, #0x190]
 	ldr r2, [r6, #0x48]
-	bl ext_arm_02035290
+	bl func_02035290
 	ldr r1, ov00_data_021F5B50
 	mov r7, r0
 	sub r0, r1, r4
@@ -5004,7 +5004,7 @@ ov00_func_021F661C: @ 0x021F661C
 	bic r2, r2, #0xe000
 	orr r2, r2, #0x2000
 	str r2, [r3]
-	bl ext_arm_02045AE8
+	bl func_02045AE8
 	ldr r1, [r4, #0x20]
 	mov r0, r4
 	bl ov00_func_021F65A4
@@ -5045,7 +5045,7 @@ ov00_func_021F661C: @ 0x021F661C
 	bic r2, r2, #0xe000
 	orr r2, r2, #0x6000
 	str r2, [r3]
-	bl ext_arm_02045AB4
+	bl func_02045AB4
 	ldr r1, [r4, #0x20]
 	mov r0, r4
 	bl ov00_func_021F65A4
@@ -6073,7 +6073,7 @@ ov00_func_021F72FC: @ 0x021F72FC
 	lsl r1, r1, #0x1f
 	asrs r1, r1, #0x1f
 	bne .L_021F7478
-	bl ext_arm_0203829C
+	bl func_0203829C
 	cmp r0, #0
 	beq .L_021F7478
 	mov r0, r4
@@ -6306,7 +6306,7 @@ Player_NotEnoughMoney: @ 0x021F7558
 	ldr r0, ov00_data_021F78B4
 	ldr r1, ov00_data_021F78B8
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r7, #0x18]
 	ldr r0, ov00_data_021F78B4
 	cmp r1, #0
@@ -6641,7 +6641,7 @@ ov00_func_021F7ACC: @ 0x021F7ACC
 	ldr r0, ov00_data_021F7D30
 	ldr r1, ov00_data_021F7D34
 	str r2, [r3, #0x10]
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x18]
 	ldr r0, ov00_data_021F7D30
 	cmp r1, #0
@@ -7058,7 +7058,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	str r1, [r5, #0x3c]
 	mov r0, r4
 	add r1, r5, #0x20
-	bl ext_arm_02038774
+	bl func_02038774
 	ldrsh r1, [r5, #0x34]
 	ldr r0, [r5, #0x2c]
 	bl func_02034F74
@@ -7129,7 +7129,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	ldrbeq r1, [r2, #2]
 	cmpeq r1, #0
 	bne .L_021F81A4
-	bl ext_arm_02038798
+	bl func_02038798
 	ldr r1, [r5, #0x30]
 	cmp r1, r0
 	mov r0, r5
@@ -7161,7 +7161,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021F81E4:
 	ldr r4, [r5, #0x30]
-	bl ext_arm_02038798
+	bl func_02038798
 	cmp r4, r0
 	ble .L_021F8204
 	mov r0, r5
@@ -7625,7 +7625,7 @@ Square_AskBuyShop: @ 0x021F8514
 	mov r2, #0x12
 	bl BoardMsg_ShowMsg
 	ldr r0, [r5, #0x1c]
-	bl ext_arm_02038798
+	bl func_02038798
 	mov r1, #0
 	str r1, [sp]
 	stmib sp, {r0, r1}
@@ -7679,7 +7679,7 @@ Square_AskBuyShop: @ 0x021F8514
 .L_021F87F4:
 	ldr r0, [r5, #0x1c]
 	add r1, r5, #0x20
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r0, ov00_data_021F8838
 	bl ov00_func_02203854
 	b .L_021F8828
@@ -8211,7 +8211,7 @@ ov00_func_021F8E40: @ 0x021F8E40
 	bl func_0204F33C
 	mov r0, r5
 	add r1, sp, #0
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r0, ov00_data_021F8EF4
 	mov r1, r5
 	add r2, sp, #0
@@ -8917,7 +8917,7 @@ Invest_Begin: @ 0x021F960C
 	bl ov00_func_022028D8
 	mov r0, r5
 	add r1, r6, #0x8c
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r1, [r6, #0x20]
 	ldr r0, ov00_data_021F99A8
 	add r2, r6, #0x8c
@@ -9483,7 +9483,7 @@ Invest_AskInvest: @ 0x021F9D34
 	ldr r0, ov00_data_021FA260
 	ldr r1, ov00_data_021FA264
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r5, #0x20]
 	ldr r0, ov00_data_021FA260
 	cmp r1, #0
@@ -9638,7 +9638,7 @@ Invest_AskInvest: @ 0x021F9D34
 	moveq r2, #0
 	str r2, [r0, #0x18]
 	ldr r0, [r5, #0x20]
-	bl ext_arm_02038774
+	bl func_02038774
 	b .L_021FA244
 .L_021FA040:
 	mov r0, #0xa

@@ -2895,7 +2895,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	cmp r7, r6
 	bne .L_021DCAAC
 	ldr r0, [r5, #8]
-	bl ext_arm_020528FC
+	bl func_020528FC
 	cmp r0, #0
 	beq .L_021DCAAC
 	mov r0, #9
@@ -3245,7 +3245,7 @@ ov01_func_021DCAF4: @ 0x021DCAF4
 	str r3, [sb, #0x5c]
 	ldrh fp, [sb, #0x6c]
 	ldrh sb, [sb, #0x6e]
-	bl ext_arm_020540E0
+	bl func_020540E0
 .L_021DCC7C:
 	mov r0, r6
 	ldr r1, [r0]
@@ -4782,7 +4782,7 @@ ov01_func_021DE048: @ 0x021DE048
 	ldr sb, [r0]
 	mov r2, #0
 	mov r0, sb
-	bl ext_arm_02047970
+	bl func_02047970
 	cmp r0, #0
 	bne .L_021DE46C
 	mov r0, sb
@@ -4827,7 +4827,7 @@ ov01_func_021DE048: @ 0x021DE048
 	cmp r0, #0
 	beq .L_021DE164
 	mov r0, r8
-	bl ext_arm_0204C9AC
+	bl func_0204C9AC
 	cmp r0, #0
 	moveq r0, #0
 	cmp r0, #0
@@ -4847,7 +4847,7 @@ ov01_func_021DE048: @ 0x021DE048
 	tst r1, r0, lsl r8
 	bne .L_021DE21C
 	mov r0, sb
-	bl ext_arm_020470B8
+	bl func_020470B8
 	cmp r0, #0
 	bne .L_021DE21C
 	mov r0, #0x1c
@@ -5033,7 +5033,7 @@ ov01_func_021DE048: @ 0x021DE048
 	ldrh r1, [r2]
 	ldr r1, [sp]
 	strh r1, [r2]
-	bl ext_arm_020470B8
+	bl func_020470B8
 	cmp r0, #0
 	bne .L_021DE46C
 	ldr r1, ov01_data_021DE4E0
@@ -5436,13 +5436,13 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	cmp r0, #0
 	beq .L_021DE93C
 	ldr r0, ov01_data_021DE9C8
-	bl ext_arm_0204CB38
+	bl func_0204CB38
 	ldr r0, ov01_data_021DE9CC
-	bl ext_arm_0204CB48
+	bl func_0204CB48
 	ldr r0, ov01_data_021DE9D0
-	bl ext_arm_0204CB58
+	bl func_0204CB58
 	ldr r0, ov01_data_021DE9D4
-	bl ext_arm_0204CB68
+	bl func_0204CB68
 .L_021DE93C:
 	mov r0, #2
 	bl func_0209A220
@@ -5450,7 +5450,7 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	ldr r1, ov01_data_021DE9D8
 	ldr r2, ov01_data_021DE9DC
 	str r0, [r3]
-	bl ext_arm_0209A3EC
+	bl func_0209A3EC
 	ldr r0, ov01_data_021DE9BC
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
@@ -5813,7 +5813,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl Comm_ConfirmCardExchangeMembers
 	bl ov01_func_021DE5A4
 	mov r0, r4
-	bl ext_arm_020470B8
+	bl func_020470B8
 	cmp r0, #0
 	beq .L_021E0894
 	ldr r0, ov01_data_021DF998
@@ -6534,7 +6534,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 .L_021DF7A8:
 	lsl r0, r7, #0x10
 	lsr r0, r0, #0x10
-	bl ext_arm_0204CAE4
+	bl func_0204CAE4
 	bl func_0204ED0C
 	cmp r0, #0
 	orrne r0, r6, r5, lsl r7
@@ -6888,7 +6888,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	b .L_021E0894
 .L_021DFBC4:
 	mov r0, r4
-	bl ext_arm_020470B8
+	bl func_020470B8
 	cmp r0, #0
 	beq .L_021E0894
 	mov r0, #0x29
@@ -7013,7 +7013,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	b .L_021DFFE0
 .L_021DFD94:
 	mov r0, sl
-	bl ext_arm_0204CAE4
+	bl func_0204CAE4
 	cmp r0, #0
 	mov r0, r4
 	ldr r2, [r0]
@@ -8156,7 +8156,7 @@ ov01_func_021E099C: @ 0x021E099C
 	mov r2, #0
 	bl func_0202C264
 .L_021E0D58:
-	bl ext_arm_0202BBF8
+	bl func_0202BBF8
 	mov r3, r0
 	ldr r0, ov01_data_021E11D8
 	ldr r2, ov01_data_021E1204
@@ -8626,7 +8626,7 @@ ov01_func_021E1234: @ 0x021E1234
 .L_021E1388:
 	ldr r0, [sp, #4]
 	ldrb r0, [r0, sb]
-	bl ext_arm_0204C9AC
+	bl func_0204C9AC
 	ldr r1, [sp, #4]
 	cmp r0, #0
 	ldrb sl, [r1, sb]
@@ -9803,7 +9803,7 @@ ov01_func_021E1FE4: @ 0x021E1FE4
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_021E22AC:
 	mov r0, r4
-	bl ext_arm_020470B8
+	bl func_020470B8
 	cmp r0, #0
 	ldrne sl, [r4, #4]
 	bne .L_021E22D4

@@ -2396,13 +2396,13 @@ ov01_func_0222F99C: @ 0x0222F99C
 	ldr r0, ov01_data_0222FB74
 	asr r2, r1, #0x18
 	mov r1, #0
-	bl ext_arm_0205957C
+	bl func_0205957C
 	ldr r1, [r4]
 	ldr r0, ov01_data_0222FB74
 	lsl r1, r1, #8
 	asr r2, r1, #0x18
 	mov r1, #1
-	bl ext_arm_0205957C
+	bl func_0205957C
 	ldr r0, ov01_data_0222FB78
 	mov r1, #0x34
 	str r1, [r0, #0x24]
@@ -4276,7 +4276,7 @@ SceneTitle_Update: @ 0x02230FC0
 	mov r3, #0xf
 	mov r2, #5
 	str r3, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 .L_0223135C:
 	ldr r0, ov01_data_02231538
 	ldrh r0, [r0, #2]
@@ -4305,7 +4305,7 @@ SceneTitle_Update: @ 0x02230FC0
 	mov r2, #5
 	mov r3, #0xf
 	str ip, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	b .L_022313E8
 .L_022313C8:
 	mov r0, #0x19
@@ -4354,7 +4354,7 @@ SceneTitle_Update: @ 0x02230FC0
 	and ip, r1, #0xf
 	mov r1, #0
 	str ip, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	b .L_022314B0
 .L_0223147C:
 	cmp r1, #0x20
@@ -4364,13 +4364,13 @@ SceneTitle_Update: @ 0x02230FC0
 	ldr r0, ov01_data_0223153C
 	mov r1, #0
 	str ip, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	b .L_022314B0
 .L_022314A0:
 	ldr r0, ov01_data_0223153C
 	mov r1, #0
 	str r1, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 .L_022314B0:
 	ldr r0, ov01_data_02231538
 	ldrh r0, [r0, #2]
@@ -6715,7 +6715,7 @@ SceneCardBrowse_Init: @ 0x02233358
 	bl ov01_func_022338C8
 	bl ov01_func_02233B84
 	ldr r0, ov01_data_02233658
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #9
 	str r0, [sp]
 	mov r2, #1
@@ -6748,7 +6748,7 @@ SceneCardBrowse_Init: @ 0x02233358
 	cmp r0, #0
 	beq .L_02233518
 	ldr r0, ov01_data_02233670
-	bl ext_arm_02054028
+	bl func_02054028
 	mov r4, r0
 	mov r6, r1
 .L_02233518:

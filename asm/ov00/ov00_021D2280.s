@@ -328,7 +328,7 @@ ChanceEvt_AllGetDokodemoCard: @ 0x021D2644
 	cmp r1, #0xff
 	beq .L_021D26BC
 	mov r1, r5
-	bl ext_arm_020384E4
+	bl func_020384E4
 .L_021D26BC:
 	add r7, r7, #1
 	cmp r7, #4
@@ -843,7 +843,7 @@ ChanceEvt_Present: @ 0x021D2C18
 .L_021D2CF8:
 	ldr r0, [r4, #0x28]
 	mov r1, #1
-	bl ext_arm_020384E4
+	bl func_020384E4
 	mov r0, #2
 	str r0, [r4, #0xb8]
 	mov r0, #1
@@ -918,7 +918,7 @@ Player_GiveDokodemoCard: @ 0x021D2D3C
 .L_021D2DC0:
 	ldr r0, [r4, #0x28]
 	mov r1, #1
-	bl ext_arm_020384E4
+	bl func_020384E4
 	mov r0, #0x2d
 	str r0, [r4, #0x110]
 	add r0, r4, #0x108
@@ -3012,7 +3012,7 @@ ov00_func_021D480C: @ 0x021D480C
 	mov sl, r0
 	mov sb, r1
 	mov r8, r2
-	bl ext_arm_02038798
+	bl func_02038798
 	ldr r1, [r4, #0x4c]
 	mov r5, r0
 	cmp r1, #0
@@ -3253,7 +3253,7 @@ ov00_func_021D4AC8: @ 0x021D4AC8
 	ldr r0, ov00_data_021D4AF4
 	mov r1, r4
 	str r0, [r4, #0x20]
-	bl ext_arm_02059BBC
+	bl Camera_GetGoal
 	pop {r4, pc}
 	.global ov00_data_021D4AF4
 ov00_data_021D4AF4: @ 0x021D4AF4
@@ -3268,7 +3268,7 @@ ov00_func_021D4AF8: @ 0x021D4AF8
 	ldr r0, [r2, #0x20]
 	mov r1, r2
 	mov r2, #0
-	bl func_02059C04
+	bl Camera_SetGoalAll
 	pop {r3, pc}
 
 	arm_func_start ov00_func_021D4B1C
@@ -3285,7 +3285,7 @@ ov00_func_021D4B1C: @ 0x021D4B1C
 	mov r3, #0x14
 	mla r1, r3, r1, ip
 	ldr r0, [r0, #0x20]
-	bl func_02059C60
+	bl Camera_SetGoal
 	pop {r3, pc}
 	.global ov00_data_021D4B54
 ov00_data_021D4B54: @ 0x021D4B54
@@ -3304,7 +3304,7 @@ ov00_func_021D4B58: @ 0x021D4B58
 	ldr r2, [r0, #0x1a8]
 	ldr r0, [r5, #0x20]
 	mla r1, r4, r1, r2
-	bl ext_arm_02059D34
+	bl Camera_LookAtSquare
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D4B8C
 ov00_data_021D4B8C: @ 0x021D4B8C
@@ -3323,7 +3323,7 @@ ov00_func_021D4B90: @ 0x021D4B90
 	ldr r2, [r0, #0x1a0]
 	ldr r0, [r5, #0x20]
 	mla r1, r4, r1, r2
-	bl func_02059D50
+	bl Camera_LookAtDistrict
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D4BC4
 ov00_data_021D4BC4: @ 0x021D4BC4
@@ -4292,7 +4292,7 @@ ov00_func_021D57AC: @ 0x021D57AC
 	ldr r0, ov00_data_021D587C
 	ldr r1, ov00_data_021D5880
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021D5884
 	ldr r1, [r4, #4]
 	mov r2, #0xf
@@ -4581,7 +4581,7 @@ ov00_func_021D5B08: @ 0x021D5B08
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0xbe]
 	ldrsh r1, [r1, #0xbe]
-	bl ext_arm_02039650
+	bl func_02039650
 	ldr r1, [r4, #4]
 	ldr r5, ov00_data_021D5BC8
 	strh r0, [r1, #0x22]
@@ -5013,7 +5013,7 @@ ov00_func_021D5E58: @ 0x021D5E58
 .L_021D60E8:
 	ldr r0, [r4, #0x9c]
 	mov r1, #0x1000
-	bl ext_arm_0204672C
+	bl func_0204672C
 	cmp r0, #0
 	beq .L_021D63B0
 	ldr r0, [r4, #0xa8]
@@ -5167,7 +5167,7 @@ ov00_func_021D5E58: @ 0x021D5E58
 	mov r0, #0x7a
 	mov r1, #0
 	str r2, [r3, #0x10]
-	bl ext_arm_020321F4
+	bl func_020321F4
 	mov r0, #0x4b
 	bl func_0203215C
 	ldr r0, [r4, #0xa8]
@@ -6634,11 +6634,11 @@ ov00_func_021D74D4: @ 0x021D74D4
 	ldr r0, ov00_data_021D76C0
 	ldr r1, ov00_data_021D76C4
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, ov00_data_021D76BC
 	ldr r0, ov00_data_021D76C0
 	ldr r1, [r1, #0x18]
-	bl ext_arm_02059D34
+	bl Camera_LookAtSquare
 	ldr r0, ov00_data_021D76BC
 	mov r1, #1
 	strh r1, [r0, #0x1c]
@@ -6853,10 +6853,10 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	ldr r0, ov00_data_021D7944
 	ldr r1, ov00_data_021D7948
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021D7944
 	mov r1, r5
-	bl func_02059D50
+	bl Camera_LookAtDistrict
 	cmp r6, #0
 	mov r0, #0
 	mov r1, #0x10
@@ -7372,7 +7372,7 @@ ov00_func_021D7E00: @ 0x021D7E00
 	cmp r5, #0
 	bne .L_021D7F34
 	mov r0, sb
-	bl ext_arm_02039524
+	bl func_02039524
 	cmp r0, #0
 	ldrbne r2, [sb, #9]
 	moveq r2, #0xff

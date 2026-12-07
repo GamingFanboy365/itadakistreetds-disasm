@@ -7051,7 +7051,7 @@ ov03_func_021CD8D0: @ 0x021CD8D0
 	pop {r3}
 	bx r3
 .L_021CD94A:
-	blx ext_arm_020073CC
+	blx func_020073CC
 	cmp r0, #1
 	beq .L_021CD962
 	movs r0, #8
@@ -14541,14 +14541,14 @@ ov03_func_021D158C: @ 0x021D158C
 	ldr r0, [r0]
 	ldrb r0, [r0, #9]
 	add r0, r0, #1
-	bl ext_arm_02002444
+	bl func_02002444
 	ldr r2, ov03_data_021D166C
 	mov r1, #5
 	ldr r3, [r2]
 	strb r0, [r3, #9]
 	ldr r0, [r2]
 	ldrb r0, [r0, #9]
-	bl ext_arm_02002408
+	bl func_02002408
 	ldr r2, ov03_data_021D166C
 	add r1, r0, #0x47
 	ldr r2, [r2]

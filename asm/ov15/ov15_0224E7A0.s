@@ -170,7 +170,7 @@ ov15_func_0224E91C: @ 0x0224E91C
 	mov r0, r4
 	add r2, r4, #0x234
 	add r2, r2, #0x400
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add r0, r4, #0x90
 	str r0, [sp]
 	mov r0, r4
@@ -285,15 +285,15 @@ ov15_func_0224EB3C: @ 0x0224EB3C
 	mov r4, r0
 	ldr r1, [r4, #0x90]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x8c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x88]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	mov r0, r4
 	bl ov15_func_0224F35C
 	mov r0, r4
@@ -315,12 +315,12 @@ ov15_func_0224EB3C: @ 0x0224EB3C
 	ldr r0, ov15_data_0224EC0C
 	ldr r1, ov15_data_0224EC10
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r2, [r4, #0x1c]
 	ldr r1, [r4, #0x14]
 	ldr r0, ov15_data_0224EC0C
 	sub r2, r2, #0xa000
-	bl func_02059CCC
+	bl Camera_SetGoalXZ
 	mov r0, #2
 	str r0, [r4, #0x640]
 	pop {r4, pc}
@@ -527,11 +527,11 @@ ov15_func_0224EE6C: @ 0x0224EE6C
 	ldr r1, [r8, #0xe8]
 	mov r0, r4
 	mov r2, r6
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r8, #0xec]
 	mov r0, r4
 	mov r2, r5
-	bl ext_arm_020502B4
+	bl func_020502B4
 	add r7, r7, #1
 	cmp r7, #3
 	add r8, r8, #0x78
@@ -544,11 +544,11 @@ ov15_func_0224EE6C: @ 0x0224EE6C
 	ldr r1, [r8, #0x250]
 	mov r0, r4
 	mov r2, r6
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r8, #0x254]
 	mov r0, r4
 	mov r2, r5
-	bl ext_arm_020502B4
+	bl func_020502B4
 	add r7, r7, #1
 	cmp r7, #4
 	add r8, r8, #0x78
@@ -561,11 +561,11 @@ ov15_func_0224EE6C: @ 0x0224EE6C
 	ldr r1, [r8, #0x430]
 	mov r0, r4
 	mov r2, r6
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r8, #0x434]
 	mov r0, r4
 	mov r2, r5
-	bl ext_arm_020502B4
+	bl func_020502B4
 	add r7, r7, #1
 	cmp r7, #5
 	add r8, r8, #0x78
@@ -973,7 +973,7 @@ ov15_func_0224F3D4: @ 0x0224F3D4
 	ldr r0, [r4, #0x5c]
 	ldr r2, [r4, #0x68]
 	ldr r3, [r4, #0x70]
-	bl ext_arm_02033000
+	bl func_02033000
 	cmp r0, #0x10000
 	popgt {r4, r5, r6, r7, r8, pc}
 	ldr r3, [r4, #0x74]
@@ -1066,13 +1066,13 @@ ov15_func_0224F578: @ 0x0224F578
 	ldr r1, [r5]
 	ldr r0, ov15_data_0224F68C
 	bls .L_0224F608
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
 	bl func_0202C618
 	b .L_0224F614
 .L_0224F608:
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, #0x3f000000
 	bl func_0202D294
 .L_0224F614:
@@ -1088,13 +1088,13 @@ ov15_func_0224F578: @ 0x0224F578
 	ldr r1, [r5, #4]
 	ldr r0, ov15_data_0224F68C
 	bls .L_0224F658
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
 	bl func_0202C618
 	b .L_0224F664
 .L_0224F658:
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, #0x3f000000
 	bl func_0202D294
 .L_0224F664:
@@ -1148,13 +1148,13 @@ ov15_func_0224F690: @ 0x0224F690
 	ldr r1, [r5]
 	ldr r0, ov15_data_0224F790
 	bls .L_0224F720
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
 	bl func_0202C618
 	b .L_0224F72C
 .L_0224F720:
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, #0x3f000000
 	bl func_0202D294
 .L_0224F72C:
@@ -1170,13 +1170,13 @@ ov15_func_0224F690: @ 0x0224F690
 	ldr r1, [r5, #4]
 	ldr r0, ov15_data_0224F790
 	bls .L_0224F770
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f000000
 	bl func_0202C618
 	b .L_0224F77C
 .L_0224F770:
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, #0x3f000000
 	bl func_0202D294
 .L_0224F77C:

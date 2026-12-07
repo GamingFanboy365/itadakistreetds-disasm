@@ -69,7 +69,7 @@ ov07_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x88
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	mov r0, r4
 	mov r1, #0x22
 	add r2, r4, #0x104
@@ -81,7 +81,7 @@ ov07_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0xf4
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add r0, r4, #0xe8
 	str r0, [sp]
 	mov r0, r4
@@ -175,15 +175,15 @@ ov07_func_0224E9C8: @ 0x0224E9C8
 	mov r4, r0
 	ldr r1, [r4, #0xe8]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0xec]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0xf0]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	pop {r4, pc}
 
 	arm_func_start ov07_func_0224EA00

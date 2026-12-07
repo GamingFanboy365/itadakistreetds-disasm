@@ -335,7 +335,7 @@ ov00_func_021CA56C: @ 0x021CA56C
 	mov r4, r0
 	mov r0, #0x46
 	mov r1, #0x14
-	bl ext_arm_020321F4
+	bl func_020321F4
 	mov r0, r4
 	mov r1, #0
 	bl ov00_func_021CA8F8
@@ -516,7 +516,7 @@ ov00_func_021CA7A8: @ 0x021CA7A8
 	popgt {r4, pc}
 	mov r0, #0x46
 	mov r1, #0
-	bl ext_arm_020321F4
+	bl func_020321F4
 	mov r0, #0x47
 	bl func_0203215C
 	ldrh r1, [r4, #0x12]
@@ -1673,7 +1673,7 @@ ov00_func_021CB664: @ 0x021CB664
 .L_021CB6F0:
 	ldr r0, [r4, #0xbc]
 	mov r1, r5
-	bl ext_arm_0204672C
+	bl func_0204672C
 	cmp r0, #0
 	movne r0, #1
 	strne r0, [r4, #0x818]
@@ -3140,7 +3140,7 @@ ov00_func_021CC6DC: @ 0x021CC6DC
 	add r1, r1, #1
 	str r1, [r4, #0x40]
 	str r0, [r4, #0x44]
-	bl ext_arm_0203F8D8
+	bl func_0203F8D8
 	ldr r0, [r4, #0x3c]
 	mov r1, #0
 	str r1, [r0, #4]
@@ -3221,7 +3221,7 @@ ov00_func_021CC6DC: @ 0x021CC6DC
 	bpl .L_021CCA68
 	mov r0, #0x2000
 	str r0, [r4, #0x44]
-	bl ext_arm_0203F8D8
+	bl func_0203F8D8
 	ldr r0, [r4, #0x40]
 	add r0, r0, #1
 	str r0, [r4, #0x40]
@@ -3624,7 +3624,7 @@ ChanceEvt_PickShopToBuy: @ 0x021CCD9C
 	bl ov00_func_021D47F4
 	mov r4, r0
 	ldr r0, [r7, #0xc]
-	bl ext_arm_02038798
+	bl func_02038798
 	cmp r4, r0
 	ble .L_021CCFF4
 	ldr r1, [r7, #0xc]
@@ -3946,7 +3946,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	ldr r0, ov00_data_021CD450
 	ldr r2, ov00_data_021CD454
 	mov r1, #1
-	bl ext_arm_0204609C
+	bl func_0204609C
 	mov r0, r5
 	mov r1, #1
 	bl func_0204F33C
@@ -4012,12 +4012,12 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	bl func_0204F36C
 	mov r0, #0x4c
 	mov r1, #0
-	bl ext_arm_020321F4
+	bl func_020321F4
 	mov r0, #0
 	mov r1, r0
 	bl func_02032088
 	mov r0, #1
-	bl ext_arm_02032070
+	bl func_02032070
 	mov r0, #0x29
 	bl func_02031FE4
 	ldr r0, ov00_data_021CD45C
@@ -4077,9 +4077,9 @@ ov00_func_021CD464: @ 0x021CD464
 	ldr r0, [r4, #0x2c]
 	cmp r0, #1
 	beq .L_021CD518
-	bl ext_arm_02032058
+	bl func_02032058
 	mov r0, #0
-	bl ext_arm_02032070
+	bl func_02032070
 	mov r0, #1
 	mov r1, #0x28
 	bl func_02032088
@@ -4423,7 +4423,7 @@ Chance_PromptPickCard: @ 0x021CD710
 	ldr r0, ov00_data_021CD8EC
 	ldr r2, ov00_data_021CD8F0
 	mov r1, #1
-	bl ext_arm_0204609C
+	bl func_0204609C
 .L_021CD880:
 	ldr r0, [r5, #0x3c]
 	ldr r1, ov00_data_021CD8F4
@@ -4724,7 +4724,7 @@ ov00_func_021CDBDC: @ 0x021CDBDC
 	mov r1, #0x40
 	mov r3, #0
 	str ip, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	movne r0, #2
 	strne r0, [r6]
@@ -4748,7 +4748,7 @@ ov00_func_021CDBDC: @ 0x021CDBDC
 	mov r1, #0x20
 	mov r3, #0
 	str ip, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	movne r0, #4
 	strne r0, [r6]
@@ -5048,7 +5048,7 @@ Chance_SpecialBonus: @ 0x021CDF10
 	mov r0, #0x64
 	mov r1, #8
 	str r2, [r4, #0x18]
-	bl ext_arm_020321F4
+	bl func_020321F4
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 .L_021CE068:
@@ -5820,7 +5820,7 @@ ov00_func_021CE938: @ 0x021CE938
 	mov r2, r4
 	bl TextSprite_SetString
 	mov r0, r5
-	bl ext_arm_02044998
+	bl func_02044998
 	add r6, r6, #1
 	mov r5, r0
 	cmp r6, #3
@@ -8469,7 +8469,7 @@ ChanceEvt_SellStock: @ 0x021D0A54
 .L_021D0AA4:
 	ldr r0, [r4, #0x28]
 	add r1, sp, #0
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r0, [sp, #4]
 	ldr r1, [r4, #0x28]
 	cmp r0, #0
@@ -9225,7 +9225,7 @@ ChanceEvt_PayToGoToBank: @ 0x021D13D8
 	bne .L_021D1508
 	ldr r0, [r4, #0x28]
 	add r1, sp, #4
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r0, [sp, #0xc]
 	mov r2, #0
 	cmp r0, #0x64
@@ -9636,7 +9636,7 @@ ChanceEvt_BuyVacantShop: @ 0x021D1664
 	bl ov00_func_021D47F4
 	mov r5, r0
 	ldr r0, [r4, #0x28]
-	bl ext_arm_02038798
+	bl func_02038798
 	cmp r5, r0
 	ble .L_021D197C
 	mov r2, #1
@@ -9897,7 +9897,7 @@ ChanceEvt_PrizeMoney: @ 0x021D1BF8
 	mov r1, #1
 	bl func_02038000
 	ldr r0, [r4, #0x28]
-	bl ext_arm_020383DC
+	bl func_020383DC
 	ldr r0, [r4, #0x28]
 	add r1, sp, #4
 	bl func_020386A0

@@ -177,7 +177,7 @@ ov00_func_021FA694: @ 0x021FA694
 	ldr r1, [r6, #0x98]
 	mla r0, r8, r7, sb
 	mul r1, r4, r1
-	bl ext_arm_020AEB88
+	bl func_020AEB88
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	str r0, [r5, #0x2c]
@@ -363,10 +363,10 @@ ov00_func_021FA8DC: @ 0x021FA8DC
 	ldr r0, ov00_data_021FAA30
 	ldr r1, ov00_data_021FAA34
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x28]
 	ldr r0, ov00_data_021FAA30
-	bl ext_arm_02059D34
+	bl Camera_LookAtSquare
 	mov r0, #0x14
 	strh r0, [r4, #0x1e]
 	ldrsh r0, [r4, #0x1c]
@@ -459,7 +459,7 @@ ov00_func_021FAA3C: @ 0x021FAA3C
 	mov r0, #4
 	bl OS_SetIrqFunction
 	mov r0, #0x18
-	bl ext_arm_02002F88
+	bl func_02002F88
 	ldr r1, ov00_data_021FAA94
 .L_021FAA68:
 	ldrh r0, [r1]
@@ -523,7 +523,7 @@ ov00_func_021FAAF0: @ 0x021FAAF0
 	orr r1, r1, #0x304
 	orr r1, r1, #0x400
 	strh r1, [r2, #8]
-	bl ext_arm_02002F88
+	bl func_02002F88
 	pop {r3, pc}
 .L_021FAB24:
 	ldrh r1, [r2, #8]
@@ -531,7 +531,7 @@ ov00_func_021FAAF0: @ 0x021FAAF0
 	and r1, r1, #0x43
 	orr r1, r1, #0x700
 	strh r1, [r2, #8]
-	bl ext_arm_02002F88
+	bl func_02002F88
 	pop {r3, pc}
 	.global ov00_data_021FAB40
 ov00_data_021FAB40: @ 0x021FAB40
@@ -1246,7 +1246,7 @@ ov00_func_021FB24C: @ 0x021FB24C
 	ldr r0, ov00_data_021FB3E0
 	add r1, r5, #0x20
 	str r2, [r5, #0x48]
-	bl ext_arm_02059BBC
+	bl Camera_GetGoal
 	mov r0, r5
 	add sp, sp, #0x1c
 	pop {r3, r4, r5, r6, pc}
@@ -1693,7 +1693,7 @@ ov00_func_021FB46C: @ 0x021FB46C
 	ldr r0, ov00_data_021FBA28
 	add r1, r4, #0x20
 	mov r2, #0
-	bl func_02059C04
+	bl Camera_SetGoalAll
 	ldr r1, [r4, #0x10]
 	mov r0, #0
 	str r0, [r1, #0x10]
@@ -1786,7 +1786,7 @@ ov00_func_021FBABC: @ 0x021FBABC
 	mov r0, r4
 	add r1, r5, #0x24
 	str r4, [r5, #0x1c]
-	bl ext_arm_02038774
+	bl func_02038774
 	mov r0, #0x17
 	bl ov00_func_021E0054
 	mov r0, r5
@@ -2310,7 +2310,7 @@ Board_PickUnownedShopToBuy: @ 0x021FC024
 	bl func_02034F74
 	mov r5, r0
 	ldr r0, [r4, #0x1c]
-	bl ext_arm_02038798
+	bl func_02038798
 	cmp r5, r0
 	bgt .L_021FC17C
 	mov r0, r4
@@ -2456,7 +2456,7 @@ ov00_func_021FC27C: @ 0x021FC27C
 	bl TextSprite_InitValue
 	mov r0, r4
 	add r1, r5, #0x20
-	bl ext_arm_02038774
+	bl func_02038774
 	mov r1, r4
 	ldr r0, ov00_data_021FC354
 	add r2, r5, #0x20
@@ -2796,7 +2796,7 @@ Build_PickShopType: @ 0x021FC598
 	adc r1, ip, #0
 	lsr r7, r2, #0xc
 	orr r7, r7, r1, lsl #20
-	bl ext_arm_02038798
+	bl func_02038798
 	str r4, [sp]
 	str r0, [sp, #4]
 	mov r0, #0
@@ -2869,7 +2869,7 @@ Build_PickShopType: @ 0x021FC598
 .L_021FC834:
 	ldr r0, [r6, #0x1c]
 	add r1, r6, #0x20
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r0, ov00_data_021FC8C4
 	bl ov00_func_02203854
 	ldr r1, [r6, #0x1c]
@@ -3319,7 +3319,7 @@ ov00_func_021FCD88: @ 0x021FCD88
 	ldr r0, [r5, #0x14]
 	ldr r1, ov00_data_021FCDCC
 	ldr r2, ov00_data_021FCDD0
-	bl ext_arm_0209A3EC
+	bl func_0209A3EC
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FCDCC
 ov00_data_021FCDCC: @ 0x021FCDCC
@@ -3374,7 +3374,7 @@ ov00_func_021FCE1C: @ 0x021FCE1C
 	ldr r0, ov00_data_021FCE48
 	ldr r2, ov00_data_021FCE4C
 	mov r1, #2
-	bl ext_arm_0204609C
+	bl func_0204609C
 	pop {r3, pc}
 	.global ov00_data_021FCE44
 ov00_data_021FCE44: @ 0x021FCE44
@@ -3404,7 +3404,7 @@ ov00_func_021FCE50: @ 0x021FCE50
 	mov r1, #2
 	bic r3, r3, #3
 	strh r3, [r2, #4]
-	bl ext_arm_0204609C
+	bl func_0204609C
 	ldr r0, ov00_data_021FCEB8
 	bl ov00_func_022081BC
 	ldr r0, ov00_data_021FCEBC
@@ -4165,7 +4165,7 @@ ov00_func_021FD69C: @ 0x021FD69C
 	ldr r7, [sp, #0x58]
 	str r7, [r5, #0x260]
 	str r6, [sp]
-	bl func_02005130
+	bl Gfx_LookAt
 	mov r1, r5
 	ldr r2, [r1, #0xfc]
 	add r0, sp, #0x20
@@ -4227,7 +4227,7 @@ ov00_func_021FD69C: @ 0x021FD69C
 	ldr r6, [sp, #0x70]
 	str r6, [r4, #0x260]
 	str r5, [sp]
-	bl func_02005130
+	bl Gfx_LookAt
 	mov r0, r4
 	ldr r1, [r0, #0xfc]
 	bic r1, r1, #0xe8
@@ -4824,7 +4824,7 @@ ov00_func_021FDDDC: @ 0x021FDDDC
 	ldr r0, [r5, #0x18]
 	mov r1, #0x9e
 	ldr r0, [r0, #0x188]
-	bl ext_arm_0203BF8C
+	bl func_0203BF8C
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FE014
 ov00_data_021FE014: @ 0x021FE014
@@ -5089,7 +5089,7 @@ ov00_func_021FE104: @ 0x021FE104
 	ldr r0, [r4, #0x18]
 	mov r1, #0x9e
 	ldr r0, [r0, #0x188]
-	bl ext_arm_0203BF8C
+	bl func_0203BF8C
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 	.global ov00_data_021FE3F4
@@ -5655,7 +5655,7 @@ ov00_func_021FEA18: @ 0x021FEA18
 	ldr r7, [sp, #0xa0]
 	str r7, [r5, #0x260]
 	str r6, [sp]
-	bl func_02005130
+	bl Gfx_LookAt
 	mov r1, r5
 	ldr r2, [r1, #0xfc]
 	add r0, sp, #0x68
@@ -5716,7 +5716,7 @@ ov00_func_021FEA18: @ 0x021FEA18
 	ldr r6, [sp, #0xb8]
 	str r6, [r4, #0x260]
 	str r5, [sp]
-	bl func_02005130
+	bl Gfx_LookAt
 	mov r0, r4
 	ldr r1, [r0, #0xfc]
 	add r7, sp, #0x2c
@@ -5804,7 +5804,7 @@ ov00_func_021FED34: @ 0x021FED34
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021FED50
-	bl ext_arm_020522E0
+	bl func_020522E0
 	mov r0, r4
 	bl ov00_func_021FE4C0
 	pop {r4, pc}
@@ -5982,7 +5982,7 @@ ov00_func_021FEEAC: @ 0x021FEEAC
 	addeq r3, r3, #5
 	mov r1, #5
 	mov r2, #2
-	bl ext_arm_02051C00
+	bl TextBox_PrintTalkMsg
 	ldr r3, [r4, #8]
 	ldr r0, ov00_data_021FF034
 	cmp r3, #0xb
@@ -9571,7 +9571,7 @@ ov00_func_02201E14: @ 0x02201E14
 	mov r1, #0x80
 	mov r3, #0
 	str ip, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	movne r0, #3
 	strne r0, [r6]

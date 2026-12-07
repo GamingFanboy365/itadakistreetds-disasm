@@ -9130,10 +9130,15 @@ CPi_RestoreContext: @ 0x0200F2D8
 	.global data_0200F310
 data_0200F310: @ 0x0200F310
 	.word 0x04000290
-	.word 0xE59F1008
-	.word 0xE1D113B4
-	.word 0xE0010000
-	.word 0xE12FFF1E
+
+	arm_func_start func_0200F314
+func_0200F314: @ 0x0200F314
+	ldr r1, data_0200F324
+	ldrh r1, [r1, #0x34]
+	and r0, r1, r0
+	bx lr
+	.global data_0200F324
+data_0200F324: @ 0x0200F324
 	.word 0x020D04B8
 
 	arm_func_start func_0200F328
@@ -9415,9 +9420,14 @@ data_0200F6D8: @ 0x0200F6D8
 	.global data_0200F6DC
 data_0200F6DC: @ 0x0200F6DC
 	.word 0x040002A0
-	.word 0xE59F0004
-	.word 0xE1D000BC
-	.word 0xE12FFF1E
+
+	arm_func_start func_0200F6E0
+func_0200F6E0: @ 0x0200F6E0
+	ldr r0, data_0200F6EC
+	ldrh r0, [r0, #0xc]
+	bx lr
+	.global data_0200F6EC
+data_0200F6EC: @ 0x0200F6EC
 	.word 0x020D04B8
 
 	arm_func_start func_0200F6F0

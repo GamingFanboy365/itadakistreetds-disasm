@@ -241,7 +241,7 @@ ov01_func_021E2598: @ 0x021E2598
 	bl func_020667B8
 	bl func_02066BEC
 	ldr r0, ov01_data_021E2A3C
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	ldr r0, ov01_data_021E2A40
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -332,7 +332,7 @@ ov01_func_021E2598: @ 0x021E2598
 	add r0, r7, #0x14
 	bl func_020669A4
 	add r0, r7, #0x3c
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, r6
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -376,7 +376,7 @@ ov01_func_021E2598: @ 0x021E2598
 	add r0, r4, #0x14
 	bl func_020669E4
 	add r0, r4, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	ldr r1, ov01_data_021E2A68
 	mov r2, #1
 	mov r0, #0x178
@@ -446,7 +446,7 @@ ov01_func_021E2598: @ 0x021E2598
 	add r0, r7, #0x14
 	bl func_020669E4
 	add r0, r7, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r0, r5
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -616,7 +616,7 @@ ov01_func_021E2AD8: @ 0x021E2AD8
 .L_021E2B68:
 	bl func_0204C2D4
 	mov r0, #1
-	bl ext_arm_0204ECF8
+	bl func_0204ECF8
 	mov r5, #1
 	b .L_021E2BA0
 .L_021E2B7C:
@@ -650,7 +650,7 @@ ov01_func_021E2AD8: @ 0x021E2AD8
 	tst r0, #2
 	popeq {r3, r4, r5, pc}
 	mov r0, r4
-	bl ext_arm_020470B8
+	bl func_020470B8
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	ldr r0, ov01_data_021E2C4C
@@ -940,7 +940,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	add r0, r5, #0x14
 	bl func_020669E4
 	add r0, r5, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r1, #1
 	mov r0, #0x178
 	str r1, [r5, #0x10]
@@ -1089,7 +1089,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	add r0, r6, #0x14
 	bl func_020669E4
 	add r0, r6, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r1, #1
 	mov r0, #0x178
 	str r1, [r6, #0x10]
@@ -1262,7 +1262,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	add r0, r5, #0x14
 	bl func_020669E4
 	add r0, r5, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r0, #0
 	str r0, [r5, #0x10]
 	mov r0, #0x178
@@ -1428,7 +1428,7 @@ ov01_func_021E35F8: @ 0x021E35F8
 	addne sp, sp, #0xc
 	popne {r4, r5, pc}
 	mov r0, r4
-	bl ext_arm_0204C9AC
+	bl func_0204C9AC
 	movs r5, r0
 	moveq r5, #0
 	cmp r5, #0
@@ -4443,7 +4443,7 @@ ov01_func_021E5BE0: @ 0x021E5BE0
 	ldr r0, ov01_data_021E5EE4
 	bl func_020669A4
 	ldr r0, ov01_data_021E5EE8
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -5487,7 +5487,7 @@ SceneAvatarTradeWf_Init: @ 0x021E6928
 	ldr r1, ov01_data_021E6B38
 	ldr r2, ov01_data_021E6B3C
 	str r0, [r3, #8]
-	bl ext_arm_0209A3EC
+	bl func_0209A3EC
 	ldr r0, ov01_data_021E6B34
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
@@ -6591,7 +6591,7 @@ ov01_func_021E7570: @ 0x021E7570
 	mov r2, #0
 	bl func_0202C264
 .L_021E792C:
-	bl ext_arm_0202BBF8
+	bl func_0202BBF8
 	mov r3, r0
 	ldr r0, ov01_data_021E7D6C
 	ldr r2, ov01_data_021E7D94
@@ -7915,7 +7915,7 @@ ov01_func_021E8900: @ 0x021E8900
 	bl func_020667B8
 	bl func_02066BEC
 	ldr r0, ov01_data_021E8D98
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	ldr r0, ov01_data_021E8D9C
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -8006,7 +8006,7 @@ ov01_func_021E8900: @ 0x021E8900
 	add r0, r8, #0x14
 	bl func_020669A4
 	add r0, r8, #0x3c
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, r6
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -8050,7 +8050,7 @@ ov01_func_021E8900: @ 0x021E8900
 	add r0, r4, #0x14
 	bl func_020669E4
 	add r0, r4, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	ldr r1, ov01_data_021E8DC4
 	mov r2, #1
 	mov r0, #0x178
@@ -8117,7 +8117,7 @@ ov01_func_021E8900: @ 0x021E8900
 	add r0, r7, #0x14
 	bl func_020669E4
 	add r0, r7, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r0, r5
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -8529,7 +8529,7 @@ Comm_GatherMembers: @ 0x021E9004
 	add r0, r7, #0x14
 	bl func_020669E4
 	add r0, r7, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	ldr r1, ov01_data_021E98B0
 	mov r2, #1
 	mov r0, #0x178
@@ -8703,7 +8703,7 @@ Comm_GatherMembers: @ 0x021E9004
 	add r0, r8, #0x14
 	bl func_020669E4
 	add r0, r8, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	ldr r1, ov01_data_021E98B0
 	mov r2, #1
 	mov r0, #0x178
@@ -8924,7 +8924,7 @@ Comm_GatherMembers: @ 0x021E9004
 	add r0, r4, #0x14
 	bl func_020669E4
 	add r0, r4, #0x3c
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r2, #0
 	ldr r1, ov01_data_021E98B0
 	mov r0, #0x178
@@ -9467,7 +9467,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	blx r2
 	ldr r1, ov01_data_021EABAC
 	mov r0, r6
-	bl ext_arm_020582B0
+	bl func_020582B0
 	ldr r4, ov01_data_021EABB0
 	add r1, r6, #0x2a0
 	ldrh r0, [r4]
@@ -9619,11 +9619,11 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	mov r0, r4
 	bl func_02053FA8
 	mov r0, r4
-	bl ext_arm_020548A0
+	bl func_020548A0
 	cmp r0, #0
 	beq .L_021E9FE8
 	mov r0, r4
-	bl ext_arm_02054888
+	bl func_02054888
 	mov r0, r4
 	bl func_020543A8
 .L_021E9FD8:
@@ -9956,7 +9956,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	bl func_0203215C
 	ldr r4, ov01_data_021EABBC
 	mov r0, r4
-	bl ext_arm_02054888
+	bl func_02054888
 	mov r0, r4
 	bl func_020543A8
 .L_021EA4BC:
@@ -10064,7 +10064,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	blx r2
 	ldr r1, ov01_data_021EABAC
 	mov r0, r4
-	bl ext_arm_020582B0
+	bl func_020582B0
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1

@@ -1110,7 +1110,7 @@ ov00_func_02203400: @ 0x02203400
 	pop {r3, r4, r5, r6, r7, pc}
 .L_022035B8:
 	ldrb r0, [r1, #1]
-	bl ext_arm_020346A0
+	bl func_020346A0
 	mov r4, r0
 	ldr r1, [r4]
 	add r0, r5, #0x118
@@ -1132,7 +1132,7 @@ ov00_func_02203400: @ 0x02203400
 	mov r2, r4
 	bl TextSprite_SetString
 	mov r0, r6
-	bl ext_arm_02044998
+	bl func_02044998
 	add r5, r5, #1
 	mov r6, r0
 	cmp r5, #5
@@ -1964,7 +1964,7 @@ ov00_func_02204030: @ 0x02204030
 	ldr r0, ov00_data_02204268
 	ldr r1, ov00_data_02204270
 	ldr r2, [r0, #0x12c]
-	bl ext_arm_0205954C
+	bl func_0205954C
 	ldr r1, ov00_data_02204274
 	add r0, r4, #0x68
 	mov r2, #0
@@ -2338,7 +2338,7 @@ ov00_func_022045A0: @ 0x022045A0
 	mov r1, #0x40
 	mov r3, #0
 	str ip, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	movne r0, #2
 	addne sp, sp, #4
@@ -3562,10 +3562,10 @@ ov00_func_02205610: @ 0x02205610
 	ldr r0, ov00_data_0220576C
 	ldr r1, ov00_data_02205770
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x3c]
 	ldr r0, ov00_data_0220576C
-	bl func_02059D50
+	bl Camera_LookAtDistrict
 	mov r0, #0x30
 	strh r0, [r4, #0x44]
 	mov r0, #2
@@ -4007,7 +4007,7 @@ ov00_func_02205C4C: @ 0x02205C4C
 	add r1, r0, #0x7e00
 	bl func_020424C0
 	ldr r0, ov00_data_02205C84
-	bl ext_arm_020522E0
+	bl func_020522E0
 	ldr r1, [r4, #0x28]
 	ldr r0, ov00_data_02205C88
 	str r1, [r0]
@@ -4255,7 +4255,7 @@ ov00_func_02205F38: @ 0x02205F38
 	bne .L_02205F8C
 	mov r0, #0x96
 	mov r1, #0
-	bl ext_arm_020321F4
+	bl func_020321F4
 	mov r0, #0x97
 	bl func_0203215C
 .L_02205F8C:
@@ -4431,7 +4431,7 @@ ov00_func_02206154: @ 0x02206154
 	mov r0, #0x97
 	mov r1, #0
 	str r2, [r4, #0x118]
-	bl ext_arm_020321F4
+	bl func_020321F4
 	mov r0, #0x98
 	bl func_0203215C
 	ldr r1, ov00_data_0220620C
@@ -4468,7 +4468,7 @@ ov00_func_02206210: @ 0x02206210
 	mov r2, #0x10
 	mov r3, #0xa
 	str r6, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	sub r0, r4, #0x14
 	lsl ip, r0, #8
 	sub r0, r5, #0x28
@@ -4611,7 +4611,7 @@ ov00_func_0220639C: @ 0x0220639C
 	ldr r6, [r0, #0x28]
 	mov r1, r4
 	mov r0, r6
-	bl ext_arm_02038774
+	bl func_02038774
 	mov r0, r7
 	mov r1, r6
 	mov r2, r4
@@ -4680,13 +4680,13 @@ ov00_func_0220639C: @ 0x0220639C
 	bl SpritePool_Alloc
 	str r0, [sl, #0x38]
 	ldr r0, ov00_data_022065D8
-	bl ext_arm_020532F0
+	bl func_020532F0
 	mov r1, r0
 	ldr r0, [sl, #0x38]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_022065D8
 	mov r0, #1
-	bl ext_arm_02053328
+	bl func_02053328
 	ldr r2, [sl, #0x38]
 	mov r1, #0xc
 	str r0, [r2, #0x2c]
@@ -4847,7 +4847,7 @@ ov00_func_02206664: @ 0x02206664
 	bl func_02038A74
 	mov r1, r0
 	ldr r0, ov00_data_02206788
-	bl ext_arm_02059D34
+	bl Camera_LookAtSquare
 .L_02206780:
 	mov r0, r4
 	pop {r4, r5, r6, pc}
@@ -5183,7 +5183,7 @@ ov00_func_02206B90: @ 0x02206B90
 	mov r1, #0x20
 	mov r3, #0
 	str ip, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	movne r0, #4
 	strne r0, [r5]
@@ -8477,7 +8477,7 @@ BoardCmd_CloseTextBox: @ 0x022094E8
 	mov r2, #1
 	bl func_0203D860
 	ldr r0, ov00_data_02209510
-	bl ext_arm_020522E0
+	bl func_020522E0
 	pop {r3, pc}
 	.global ov00_data_0220950C
 ov00_data_0220950C: @ 0x0220950C
@@ -8512,7 +8512,7 @@ BoardCmd_PrintMsg: @ 0x02209514
 	bl TextBox_PrintMsg
 	ldr r1, ov00_data_022095AC
 	add r0, sp, #4
-	bl ext_arm_020522F4
+	bl func_020522F4
 	ldr r0, [sp, #4]
 	ldr r1, ov00_data_022095A8
 	sub r2, r0, #0x10000

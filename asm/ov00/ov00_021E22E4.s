@@ -144,7 +144,7 @@ ov00_func_021E23CC: @ 0x021E23CC
 	popne {r4, r5, r6, r7, r8, pc}
 .L_021E247C:
 	ldrh r0, [r5]
-	bl ext_arm_02032974
+	bl func_02032974
 	ldrh r1, [r5]
 	mov r5, r0
 	tst r1, #2
@@ -439,7 +439,7 @@ ov00_func_021E2654: @ 0x021E2654
 	add r3, r8, #0x48
 	mov r1, #0x60
 	mla r1, r2, r1, r3
-	bl ext_arm_02038DCC
+	bl func_02038DCC
 .L_021E2858:
 	ldrb r0, [r7, #1]
 	add r1, r8, #0x300
@@ -518,7 +518,7 @@ ov00_func_021E2654: @ 0x021E2654
 	mla r0, r1, r0, r8
 	ldrh r1, [r0, #0x64]
 	mov r0, r5
-	bl ext_arm_02039A4C
+	bl func_02039A4C
 	ldrb r3, [r5, #0x1d]
 	cmp r3, #4
 	bge .L_021E29A0
@@ -543,7 +543,7 @@ ov00_func_021E2654: @ 0x021E2654
 	bne .L_021E29DC
 	mov r0, r5
 	mov r1, #0
-	bl ext_arm_020399B4
+	bl func_020399B4
 .L_021E29DC:
 	ldr r3, [r8]
 	ldr r0, [r3, #0x160]
@@ -562,7 +562,7 @@ ov00_func_021E2654: @ 0x021E2654
 	lsl r4, r2, #0xa
 	add r0, r0, #4
 	lsl r5, r1, #0xa
-	bl ext_arm_0203CC64
+	bl func_0203CC64
 	str r0, [sp]
 	ldr r0, [r8]
 	mov r1, r5
@@ -984,7 +984,7 @@ ov00_func_021E2DCC: @ 0x021E2DCC
 	cmp r0, #0xff
 	beq .L_021E2F74
 	ldrsh r1, [r1, #0xbe]
-	bl ext_arm_02039650
+	bl func_02039650
 	mov r2, r0
 .L_021E2F74:
 	ldr r1, [r5]
@@ -1096,7 +1096,7 @@ ov00_func_021E2DCC: @ 0x021E2DCC
 	cmp r1, #4
 	blt .L_021E3110
 	ldr r1, [r5, #8]
-	bl ext_arm_0204F790
+	bl func_0204F790
 .L_021E3110:
 	ldr r1, [r5, #0x378]
 	ldr r0, ov00_data_021E3158
@@ -1157,7 +1157,7 @@ ov00_func_021E316C: @ 0x021E316C
 	ldr r0, ov00_data_021E319C
 	ldr r1, ov00_data_021E31A0
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4]
 	ldr r0, ov00_data_021E319C
 	cmp r1, #0
@@ -1288,7 +1288,7 @@ ov00_func_021E330C: @ 0x021E330C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sl, r0
 	mov r0, r1
-	bl ext_arm_02032FD0
+	bl func_02032FD0
 	mov r6, #0x8000
 	mov r4, r0
 	mov r5, r6
@@ -1337,7 +1337,7 @@ ov00_func_021E33A4: @ 0x021E33A4
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, r1
-	bl ext_arm_02032FD0
+	bl func_02032FD0
 	mov r4, r0
 	mov r0, r5
 	bl func_02038A74
@@ -2110,7 +2110,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41CC
 	ldr r1, ov00_data_021E41D0
 	str r2, [r3, #0x10]
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, [r7, #0x10]
 	ldr r1, [r7, #0x1c]
 	bl func_0203E238
@@ -2152,7 +2152,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41CC
 	ldr r1, ov00_data_021E41D0
 	str r2, [r3, #0x10]
-	bl func_02059C60
+	bl Camera_SetGoal
 	mov r3, #0
 	str r3, [r7, #0x1c]
 	ldr r0, ov00_data_021E41B0
@@ -2203,7 +2203,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41CC
 	ldr r1, ov00_data_021E41D8
 	str r2, [r3, #0x10]
-	bl func_02059C60
+	bl Camera_SetGoal
 	b .L_021E41A4
 .L_021E3E84:
 	ldr r0, [r7, #0x10]
@@ -3262,7 +3262,7 @@ ov00_func_021E4AAC: @ 0x021E4AAC
 	ldr r0, ov00_data_021E4B68
 	ldr r1, ov00_data_021E4B6C
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, [r4, #4]
 	add r0, r0, #1
 	str r0, [r4, #4]
@@ -3355,7 +3355,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	ldr r0, ov00_data_021E4EA8
 	ldr r1, ov00_data_021E4EAC
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x10]
 	ldr r0, [r1, #0x1c]
 	sub r0, r0, #0x6000
@@ -3424,7 +3424,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	str r0, [r4, #4]
 	mov r0, #0x3c
 	str r0, [r4, #8]
-	bl ext_arm_0203F8D8
+	bl func_0203F8D8
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #4]
@@ -3498,7 +3498,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	bpl .L_021E4E9C
 	mov r0, #0x2000
 	str r0, [r4, #8]
-	bl ext_arm_0203F8D8
+	bl func_0203F8D8
 	mov r0, #9
 	str r0, [r4, #4]
 	b .L_021E4E9C
@@ -3779,7 +3779,7 @@ ov00_func_021E50FC: @ 0x021E50FC
 	b .L_021E5184
 .L_021E5184:
 	mov r0, r5
-	bl ext_arm_0203829C
+	bl func_0203829C
 	cmp r0, #0
 	beq .L_021E51BC
 	ldr r0, [r6, #0x18]
@@ -3806,7 +3806,7 @@ ov00_func_021E50FC: @ 0x021E50FC
 	cmp r0, #4
 	bge .L_021E525C
 	mov r0, r5
-	bl ext_arm_0203829C
+	bl func_0203829C
 	cmp r0, #0
 	beq .L_021E5218
 	ldr r0, [r6, #0x18]
@@ -3940,7 +3940,7 @@ ov00_func_021E52DC: @ 0x021E52DC
 	cmp r1, #4
 	bne .L_021E5534
 	mov r1, #1
-	bl ext_arm_020399B4
+	bl func_020399B4
 	b .L_021E5534
 .L_021E53A0:
 	ldr r0, [r7, #0x14]
@@ -3954,7 +3954,7 @@ ov00_func_021E52DC: @ 0x021E52DC
 	mov r1, #0
 	bl func_02038000
 	ldr r0, [r7, #0x14]
-	bl ext_arm_020383DC
+	bl func_020383DC
 	ldr r0, [r7, #0x14]
 	add r1, r7, #0x1c
 	bl func_020386A0
@@ -4047,7 +4047,7 @@ ov00_func_021E52DC: @ 0x021E52DC
 	ldr r0, [r7, #0x18]
 	ldrh r1, [r0, #0x20]
 	add r1, r1, #1
-	bl ext_arm_02039A4C
+	bl func_02039A4C
 	cmp r5, #0
 	movne r1, #0x1e
 	ldr r0, [r7, #0x18]
@@ -4354,7 +4354,7 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	ldr r0, ov00_data_021E5A24
 	ldr r1, ov00_data_021E5A28
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021E5A2C
 	ldr r1, [sb, #0x14]
 	mov r2, #0x10
@@ -4557,7 +4557,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	ldr r0, ov00_data_021E5C8C
 	ldr r1, ov00_data_021E5C90
 	str r2, [r3, #0x10]
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021E5C94
 	mov r1, #0
 	str r1, [r0]
@@ -4946,7 +4946,7 @@ ov00_func_021E5F00: @ 0x021E5F00
 .L_021E6000:
 	ldr r0, [r4, #0x14]
 	mov r1, #1
-	bl ext_arm_020384E4
+	bl func_020384E4
 	ldr r0, [r4, #0x18]
 	mov r2, #0
 	ldrsh r3, [r0, #0x10]
@@ -5180,7 +5180,7 @@ ov00_func_021E62D0: @ 0x021E62D0
 	ldr r0, ov00_data_021E635C
 	add r1, r4, #0x28
 	str r2, [r4, #0xc]
-	bl ext_arm_02059BBC
+	bl Camera_GetGoal
 	mov r0, r4
 	mov r1, r5
 	bl ov00_func_021E677C
@@ -5231,7 +5231,7 @@ ov00_func_021E636C: @ 0x021E636C
 	beq .L_021E63A8
 	ldr r0, ov00_data_021E63C0
 	add r1, r4, #0x28
-	bl func_02059C04
+	bl Camera_SetGoalAll
 .L_021E63A8:
 	mov r0, r4
 	bl ov00_func_021E6B74
@@ -5269,7 +5269,7 @@ ov00_func_021E63C4: @ 0x021E63C4
 	ldr r7, [sl, #0x14]
 	ldr r8, [sl, #0x18]
 	orr r4, r4, r1, lsl #20
-	bl ext_arm_02032974
+	bl func_02032974
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 .L_021E6428:
@@ -5442,7 +5442,7 @@ ov00_func_021E64F8: @ 0x021E64F8
 	cmp r2, r0
 	movgt r2, r0
 	ldr r0, ov00_data_021E6678
-	bl func_02059CCC
+	bl Camera_SetGoalXZ
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021E6674
 ov00_data_021E6674: @ 0x021E6674
@@ -5568,7 +5568,7 @@ ov00_func_021E67DC: @ 0x021E67DC
 	mov r4, r0
 	ldr r0, ov00_data_021E680C
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	mov r0, #0
 	str r0, [r4, #0x5c]
 	pop {r4, pc}
@@ -5924,7 +5924,7 @@ ov00_func_021E6BA0: @ 0x021E6BA0
 	add r0, r4, #0x74
 	ldr r2, [r2, #8]
 	str r2, [sp, #8]
-	bl ext_arm_02033178
+	bl func_02033178
 	ldr r0, ov00_data_021E6C4C
 	ldr r1, ov00_data_021E6C50
 	ldr r2, [r0, #0x38]
@@ -6025,7 +6025,7 @@ ov00_func_021E6CE0: @ 0x021E6CE0
 	ldr r2, [r4, #0x10]
 	ldr r2, [r2, #8]
 	str r2, [sp, #4]
-	bl ext_arm_020331C0
+	bl func_020331C0
 	mov r0, #1
 	add sp, sp, #8
 	pop {r4, pc}
@@ -6042,7 +6042,7 @@ ov00_func_021E6D28: @ 0x021E6D28
 	popeq {r4, pc}
 	add r1, sp, #0
 	add r0, r4, #0x74
-	bl ext_arm_02033244
+	bl func_02033244
 	ldr r0, [sp]
 	ldr r1, [sp, #4]
 	str r0, [sp, #0x2c]
@@ -6354,9 +6354,9 @@ ov00_func_021E6F84: @ 0x021E6F84
 	ldr r0, ov00_data_021E710C
 	add r1, r4, #0x2c
 	mov r2, #1
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021E710C
-	bl ext_arm_02059DC0
+	bl func_02059DC0
 	pop {r4, pc}
 	.global ov00_data_021E710C
 ov00_data_021E710C: @ 0x021E710C
@@ -6768,7 +6768,7 @@ ov00_func_021E762C: @ 0x021E762C
 	ldr r2, [r4, #0xc]
 	ldr r0, ov00_data_021E76A8
 	add r1, r4, #0x2c
-	bl func_02059C60
+	bl Camera_SetGoal
 	b .L_021E76A0
 .L_021E768C:
 	ldr r0, ov00_data_021E76AC
@@ -8769,7 +8769,7 @@ ov00_func_021E8F8C: @ 0x021E8F8C
 	lsl r4, r2, #0x19
 	lsr r2, r4, #0x19
 	lsr r3, r3, #0x1c
-	bl ext_arm_0205954C
+	bl func_0205954C
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0x64
 	mov r2, #0
@@ -8781,7 +8781,7 @@ ov00_func_021E8F8C: @ 0x021E8F8C
 	ldr r2, [r5, #0x30]
 	ldr r0, ov00_data_021E911C
 	ldr r1, ov00_data_021E9128
-	bl ext_arm_0205954C
+	bl func_0205954C
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0xc8
 	mov r2, #0
@@ -8797,7 +8797,7 @@ ov00_func_021E8F8C: @ 0x021E8F8C
 .L_021E9078:
 	ldr r0, ov00_data_021E911C
 	ldr r1, ov00_data_021E9130
-	bl ext_arm_0205954C
+	bl func_0205954C
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0xf0
 	mov r2, #0
@@ -8806,7 +8806,7 @@ ov00_func_021E8F8C: @ 0x021E8F8C
 	ldr r0, ov00_data_021E911C
 	ldr r1, ov00_data_021E9134
 	add r2, r2, #1
-	bl ext_arm_0205954C
+	bl func_0205954C
 	ldr r1, ov00_data_021E9124
 	add r0, sl, #0x118
 	mov r2, #0
@@ -9086,7 +9086,7 @@ ov00_func_021E93D4: @ 0x021E93D4
 	bl func_0204F33C
 	mov r0, r4
 	add r1, r5, #0x28
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r0, ov00_data_021E9530
 	ldr r1, [r5, #0x24]
 	mov r2, #0xd

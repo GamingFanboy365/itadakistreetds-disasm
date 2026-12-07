@@ -2090,13 +2090,13 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word ov00_func_021DB528
-	.word ov00_func_021DB540
-	.word ov00_func_021DB560
-	.word ov00_func_021DB584
-	.word ov00_func_021DB5A4
-	.word ov00_func_021DB634
-	.word ov00_func_021DB66C
-	.word ov00_func_021DB69C
+	.word BoardCmdStart51_SaveCamera
+	.word BoardCmdStart52_RestoreCamera
+	.word BoardCmdStart53_CameraToSavedPoint
+	.word BoardCmdStart54_SetCamera
+	.word BoardCmdStart55_CameraToOffset
+	.word BoardCmdStart56_CameraToSquare
+	.word BoardCmdStart57_CameraToDistrict
 	.word ov00_func_021DB6CC
 	.word ov00_func_021DB714
 	.word 0x00000000

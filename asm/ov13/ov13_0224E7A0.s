@@ -79,7 +79,7 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, sl
 	add r2, sl, #0x3f8
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	ldr r0, [sl, #0x14]
 	add r2, sl, #0x3f4
 	str r0, [sl, #0x37c]
@@ -118,7 +118,7 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, sl
 	add r2, r2, #0x400
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	ldr r8, ov13_data_0224EB80
 	add r6, sp, #0x10
 	ldm r8!, {r0, r1, r2, r3}
@@ -333,7 +333,7 @@ ov13_func_0224EBFC: @ 0x0224EBFC
 	mov r4, r0
 	ldr r1, [r4, #0x3f4]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	add r0, r4, #0x38
 	add r3, r0, #0x400
 	mov r2, #0

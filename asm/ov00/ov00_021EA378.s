@@ -42,7 +42,7 @@ ov00_func_021EA3B8: @ 0x021EA3B8
 	ldrh r1, [r0, #0x14]
 	ldr r0, [r2, #0x28]
 	ldr r2, [r2, #0x54]
-	bl ext_arm_02035648
+	bl func_02035648
 	mov r1, r0
 	ldr r0, ov00_data_021EA4CC
 	bl ov00_func_02202264
@@ -63,7 +63,7 @@ ov00_func_021EA3B8: @ 0x021EA3B8
 	ldr r0, ov00_data_021EA4CC
 	ldrh r1, [r1, #0x14]
 	ldr r0, [r0, #0x28]
-	bl ext_arm_02035694
+	bl func_02035694
 	mov r1, r0
 	ldr r0, ov00_data_021EA4CC
 	bl ov00_func_02202264
@@ -375,7 +375,7 @@ ov00_func_021EA7DC: @ 0x021EA7DC
 	ldrh r1, [r0, #0x14]
 	ldr r0, [r2, #0x28]
 	ldr r2, [r2, #0x54]
-	bl ext_arm_02035648
+	bl func_02035648
 	mov r1, r0
 	ldr r0, ov00_data_021EA910
 	bl ov00_func_02202264
@@ -394,7 +394,7 @@ ov00_func_021EA7DC: @ 0x021EA7DC
 	ldr r0, ov00_data_021EA910
 	ldrh r1, [r1, #0x14]
 	ldr r0, [r0, #0x28]
-	bl ext_arm_02035694
+	bl func_02035694
 	mov r1, r0
 	ldr r0, ov00_data_021EA910
 	bl ov00_func_02202264
@@ -894,7 +894,7 @@ ov00_func_021EAE28: @ 0x021EAE28
 	bl func_0204F33C
 	mov r0, r4
 	add r1, r5, #0x28
-	bl ext_arm_02038774
+	bl func_02038774
 	add r0, r5, #0x128
 	bl ov00_func_021FF048
 	bl ov00_func_021D94B0
@@ -1417,7 +1417,7 @@ Trade_BuyShopNegotiate: @ 0x021EB2D4
 	bl ov00_func_021D6FE8
 	ldr r0, [r5, #0x38]
 	add r1, sp, #8
-	bl ext_arm_02038774
+	bl func_02038774
 	mov r0, #0xc
 	str r0, [sp]
 	ldr r1, [r5, #0x38]
@@ -2070,7 +2070,7 @@ ov00_func_021EBD2C: @ 0x021EBD2C
 	ldrh r1, [r0, #0x14]
 	ldr r0, [r2, #0x28]
 	ldr r2, [r2, #0x54]
-	bl ext_arm_02035648
+	bl func_02035648
 	mov r1, r0
 	ldr r0, ov00_data_021EBE40
 	bl ov00_func_02202264
@@ -2091,7 +2091,7 @@ ov00_func_021EBD2C: @ 0x021EBD2C
 	ldr r0, ov00_data_021EBE40
 	ldrh r1, [r1, #0x14]
 	ldr r0, [r0, #0x28]
-	bl ext_arm_02035694
+	bl func_02035694
 	mov r1, r0
 	ldr r0, ov00_data_021EBE40
 	bl ov00_func_02202264
@@ -2413,7 +2413,7 @@ ov00_func_021EC170: @ 0x021EC170
 	ldrh r1, [r0, #0x14]
 	ldr r0, [r2, #0x28]
 	ldr r2, [r2, #0x54]
-	bl ext_arm_02035648
+	bl func_02035648
 	mov r1, r0
 	ldr r0, ov00_data_021EC2A4
 	bl ov00_func_02202264
@@ -2432,7 +2432,7 @@ ov00_func_021EC170: @ 0x021EC170
 	ldr r0, ov00_data_021EC2A4
 	ldrh r1, [r1, #0x14]
 	ldr r0, [r0, #0x28]
-	bl ext_arm_02035694
+	bl func_02035694
 	mov r1, r0
 	ldr r0, ov00_data_021EC2A4
 	bl ov00_func_02202264
@@ -3016,7 +3016,7 @@ ov00_func_021EC894: @ 0x021EC894
 	bne .L_021EC964
 	ldr r0, [r8, #0x28]
 	add r1, sp, #0
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r1, [r8, #0x28]
 	ldr r0, ov00_data_021ECA7C
 	add r2, sp, #0
@@ -3459,7 +3459,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	ldr r0, ov00_data_021ED338
 	bl BoardMsg_Close
 	mov r0, #0
-	bl ext_arm_02032070
+	bl func_02032070
 	mov r0, #1
 	mov r1, #0x28
 	bl func_02032088
@@ -3581,7 +3581,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	mov r1, #4
 	bl func_02032088
 	mov r0, #1
-	bl ext_arm_02032070
+	bl func_02032070
 	mov r0, #0x2b
 	bl func_02031FE4
 	ldr r0, [r6, #0x24]
@@ -3756,7 +3756,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	mov r0, r6
 	mov r1, #1
 	bl ov00_func_021EEB00
-	bl ext_arm_02032058
+	bl func_02032058
 	mov r0, #0x57
 	bl func_0203215C
 	mov r0, r6
@@ -4588,13 +4588,13 @@ ov00_func_021EDCC4: @ 0x021EDCC4
 	bl SpritePool_Alloc
 	str r0, [r4, #0x2bc]
 	ldr r0, ov00_data_021EDD14
-	bl ext_arm_020532F0
+	bl func_020532F0
 	mov r1, r0
 	ldr r0, [r4, #0x2bc]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_021EDD14
 	mov r0, #1
-	bl ext_arm_02053328
+	bl func_02053328
 	ldr r2, [r4, #0x2bc]
 	mov r1, #0xc
 	str r0, [r2, #0x2c]
@@ -4619,7 +4619,7 @@ ov00_func_021EDD18: @ 0x021EDD18
 	ldr sl, [r6, #0x38]
 	mov r1, r8
 	mov r0, sl
-	bl ext_arm_02038774
+	bl func_02038774
 	mov r0, r5
 	mov r1, sl
 	mov r2, r8
@@ -5198,13 +5198,13 @@ ov00_func_021EE4B4: @ 0x021EE4B4
 	bl SpritePool_Alloc
 	str r0, [r4, #0x2c0]
 	ldr r0, ov00_data_021EE4F8
-	bl ext_arm_020532F0
+	bl func_020532F0
 	mov r1, r0
 	ldr r0, [r4, #0x2c0]
 	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_021EE4F8
 	mov r0, #1
-	bl ext_arm_02053328
+	bl func_02053328
 	ldr r1, [r4, #0x2c0]
 	str r0, [r1, #0x2c]
 	pop {r4, pc}
@@ -6819,7 +6819,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	bl func_020424C0
 	ldr r0, [r5, #0x24]
 	add r1, sp, #4
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r0, ov00_data_021F0378
 	ldr r1, [r5, #0x24]
 	add r2, sp, #4
@@ -6827,7 +6827,7 @@ Trade_ExchangeShops: @ 0x021EF494
 	bl ov00_func_02201360
 	ldr r0, [r5, #0x48]
 	add r1, sp, #4
-	bl ext_arm_02038774
+	bl func_02038774
 	ldr r1, [r5, #0x48]
 	add r0, r5, #0x60
 	add r2, sp, #4

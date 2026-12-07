@@ -451,7 +451,7 @@ ov01_func_0221D0E0: @ 0x0221D0E0
 	strh r0, [r1, #0x36]
 	ldr r0, ov01_data_0221D13C
 	strh r2, [r1, #0x38]
-	bl func_020310BC
+	bl Camera_UpdateEye
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -497,7 +497,7 @@ ov01_func_0221D194: @ 0x0221D194
 	mov r4, r1
 	bl func_020669A4
 	add r0, r5, #0x80
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r1, #0
 	str r1, [r5, #0x54]
 	mov r0, #1
@@ -641,7 +641,7 @@ ov01_func_0221D2C0: @ 0x0221D2C0
 	str r1, [r6, #0x54]
 	bl func_020669E4
 	add r0, r6, #0x80
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
@@ -880,7 +880,7 @@ ov01_func_0221D5FC: @ 0x0221D5FC
 	ldr r5, [sp, #0x4c]
 	str r5, [ip, #0x260]
 	str lr, [sp]
-	bl func_02005130
+	bl Gfx_LookAt
 	ldr r1, ov01_data_0221D778
 	add r0, sp, #0x14
 	ldr r2, [r1, #0xfc]
@@ -1352,7 +1352,7 @@ Friend_EnterFriendCode: @ 0x0221DC1C
 	ldr r1, ov01_data_0221E054
 	str r0, [r1, #0x48]
 	ldr r0, ov01_data_0221E06C
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #9
 	str r0, [sp]
 	mov r2, #1
@@ -5887,7 +5887,7 @@ SceneTourMode_Init: @ 0x02221914
 	str r2, [r0, #0xd4]
 	str r2, [r0, #0x13c]
 	ldr r0, ov01_data_02221E38
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #4
 	str r0, [sp]
 	mov r2, #1
@@ -6096,7 +6096,7 @@ SceneTourMode_Init: @ 0x02221914
 	ldr r0, ov01_data_02221E68
 	bl func_020669E4
 	ldr r0, ov01_data_02221E6C
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -8966,7 +8966,7 @@ Tour_Welcome: @ 0x022242A0
 	orr r5, r5, #0x200
 	strh r5, [r4, #0xe]
 	str r6, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	mov r0, #0x20
 	bl GX_SetBankForOBJExtPltt
 	ldr r0, ov01_data_022249A0

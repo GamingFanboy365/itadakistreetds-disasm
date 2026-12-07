@@ -140,7 +140,7 @@ ov06_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x368
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add ip, r4, #0x328
 	mov r0, r4
 	add r1, r4, #0x34
@@ -397,7 +397,7 @@ ov06_func_0224ED30: @ 0x0224ED30
 	beq .L_0224ED5C
 	ldr r1, [r4, #0x328]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	cmp r0, #0
 	movne r0, #0
 	strne r0, [r4, #0x374]
@@ -405,18 +405,18 @@ ov06_func_0224ED30: @ 0x0224ED30
 	ldr r1, [r4, #0x32c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x330]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r0, [r4, #0x37c]
 	cmp r0, #0
 	beq .L_0224EDA4
 	ldr r1, [r4, #0x334]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	cmp r0, #0
 	movne r0, #0
 	strne r0, [r4, #0x37c]
@@ -424,26 +424,26 @@ ov06_func_0224ED30: @ 0x0224ED30
 	ldr r1, [r4, #0x338]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x33c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x340]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x344]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r0, [r4, #0x384]
 	cmp r0, #0
 	beq .L_0224EE2C
 	ldr r1, [r4, #0x348]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	cmp r0, #0
 	movne r0, #0
 	strne r0, [r4, #0x384]
@@ -459,23 +459,23 @@ ov06_func_0224ED30: @ 0x0224ED30
 	ldr r1, [r4, #0x354]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x358]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x35c]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x360]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x364]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r0, [r4, #0x378]
 	add r0, r0, #0x1000
 	str r0, [r4, #0x378]
@@ -789,7 +789,7 @@ ov06_func_0224F1FC: @ 0x0224F1FC
 	mov r2, #2
 	bl func_0203CBA0
 	add r0, r4, #4
-	bl ext_arm_0203CC64
+	bl func_0203CC64
 	str r0, [sp]
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x14]
@@ -895,7 +895,7 @@ ov06_func_0224F38C: @ 0x0224F38C
 	strh r3, [r4, #0x22]
 	bl func_0203CBA0
 	add r0, r4, #4
-	bl ext_arm_0203CC64
+	bl func_0203CC64
 	str r0, [sp]
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x14]
@@ -954,7 +954,7 @@ ov06_func_0224F454: @ 0x0224F454
 	mov r2, #2
 	bl func_0203CBA0
 	add r0, r4, #4
-	bl ext_arm_0203CC64
+	bl func_0203CC64
 	str r0, [sp]
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x14]
@@ -1336,7 +1336,7 @@ ov06_func_0224F858: @ 0x0224F858
 .L_0224F9A0:
 	ldr r0, [r4, #0x70]
 	mov r1, #0x1000
-	bl ext_arm_0204672C
+	bl func_0204672C
 	cmp r0, #0
 	beq .L_0224FA54
 	mov r0, #1
@@ -1377,7 +1377,7 @@ ov06_func_0224F858: @ 0x0224F858
 	strb r0, [r2, #0x20]
 	ldr r0, [r4, #0x70]
 	mov r1, #0x1000
-	bl ext_arm_0204672C
+	bl func_0204672C
 	cmp r0, #0
 	movne r0, #0
 	strne r0, [r4, #0x84]

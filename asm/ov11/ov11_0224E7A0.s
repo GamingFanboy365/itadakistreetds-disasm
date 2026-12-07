@@ -72,7 +72,7 @@ ov11_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x8c
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add r0, r4, #0x88
 	str r0, [sp]
 	mov r0, r4

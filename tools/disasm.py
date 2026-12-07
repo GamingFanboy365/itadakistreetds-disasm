@@ -15,6 +15,8 @@ Analysis:
   * literal pools / data words that point at plausible function starts
     (prologues) become new seeds, then gaps that start with a prologue
   * anything never reached as code is emitted as data
+  * ARM9 addresses the overlays call are fed back to ARM9 as seeds and ARM9
+    is analysed again
 Instructions that GNU as cannot round-trip are listed in raw_overrides and
 emitted as .inst.
 """
@@ -639,6 +641,24 @@ def main():
             if mn == m.name and m.contains(addr) and addr not in an.funcs:
                 an.labels.setdefault(addr, 'data')
         ans[m.name] = an
+    # Overlays call into ARM9 at addresses ARM9's own pass may not reach
+    # (code only called from overlays, or misread as data). Feed those call
+    # targets back to ARM9 as entry points and analyse it again.
+    if 'arm9' in ans:
+        a9 = ans['arm9']
+        back = {}
+        for n, an in ans.items():
+            if not n.startswith('ov'): continue
+            for t, md in an.ext_refs.items():
+                if a9.m.contains(t) and t not in a9.funcs: back.setdefault(t, md)
+        if back:
+            m9 = a9.m
+            an = Analyzer(m9, list(extra.get('arm9', ())) + sorted(back.items()))
+            an.run()
+            for (mn, addr), nm in user.items():
+                if mn == 'arm9' and m9.contains(addr) and addr not in an.funcs:
+                    an.labels.setdefault(addr, 'data')
+            ans['arm9'] = an
     byname = {m.name: m for m in mods}
 
     def ext_lookup(mod, addr, mode):

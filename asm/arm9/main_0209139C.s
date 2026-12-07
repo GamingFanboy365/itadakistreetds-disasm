@@ -6625,8 +6625,13 @@ func_02096DA0: @ 0x02096DA0
 	.global data_02096DE8
 data_02096DE8: @ 0x02096DE8
 	.word 0x021C77B0
-	.word 0xE59F0000
-	.word 0xE12FFF1E
+
+	arm_func_start func_02096DEC
+func_02096DEC: @ 0x02096DEC
+	ldr r0, data_02096DF4
+	bx lr
+	.global data_02096DF4
+data_02096DF4: @ 0x02096DF4
 	.word 0x021C77C0
 
 	arm_func_start func_02096DF8

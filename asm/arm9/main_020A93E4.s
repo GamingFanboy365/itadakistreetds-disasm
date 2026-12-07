@@ -6057,23 +6057,32 @@ data_020AE6A8: @ 0x020AE6A8
 	.global data_020AE6AC
 data_020AE6AC: @ 0x020AE6AC
 	.word 0x020C38D8
-	.word 0xE3500000
-	.word 0x15902088
-	.word 0x13520000
-	.word 0x15C0101A
-	.word 0xE12FFF1E
-	.word 0xE3500000
-	.word 0x15801090
-	.word 0x1580208C
-	.word 0xE12FFF1E
-	.word 0xE3500000
-	.word 0x03A00000
-	.word 0x012FFF1E
-	.word 0xE5900090
-	.word 0xE3500000
-	.word 0xD3A00001
-	.word 0xC3A00000
-	.word 0xE12FFF1E
+
+	arm_func_start func_020AE6B0
+func_020AE6B0: @ 0x020AE6B0
+	cmp r0, #0
+	ldrne r2, [r0, #0x88]
+	cmpne r2, #0
+	strbne r1, [r0, #0x1a]
+	bx lr
+
+	arm_func_start func_020AE6C4
+func_020AE6C4: @ 0x020AE6C4
+	cmp r0, #0
+	strne r1, [r0, #0x90]
+	strne r2, [r0, #0x8c]
+	bx lr
+
+	arm_func_start func_020AE6D4
+func_020AE6D4: @ 0x020AE6D4
+	cmp r0, #0
+	moveq r0, #0
+	bxeq lr
+	ldr r0, [r0, #0x90]
+	cmp r0, #0
+	movle r0, #1
+	movgt r0, #0
+	bx lr
 
 	arm_func_start func_020AE6F4
 func_020AE6F4: @ 0x020AE6F4
@@ -6426,13 +6435,18 @@ data_020AEB80: @ 0x020AEB80
 	.global data_020AEB84
 data_020AEB84: @ 0x020AEB84
 	.word 0x040002A0
-	.word 0xE1A03000
-	.word 0xE5930030
-	.word 0xE59FC00C
-	.word 0xE0800001
-	.word 0xE5932024
-	.word 0xE5D3101C
-	.word 0xE12FFF1C
+
+	arm_func_start func_020AEB88
+func_020AEB88: @ 0x020AEB88
+	mov r3, r0
+	ldr r0, [r3, #0x30]
+	ldr ip, data_020AEBA4
+	add r0, r0, r1
+	ldr r2, [r3, #0x24]
+	ldrb r1, [r3, #0x1c]
+	bx ip
+	.global data_020AEBA4
+data_020AEBA4: @ 0x020AEBA4
 	.word District_CalcStockPrice
 
 	arm_func_start District_ChangePriceFactor

@@ -1362,9 +1362,12 @@ func_0209A388: @ 0x0209A388
 	.global data_0209A3E8
 data_0209A3E8: @ 0x0209A3E8
 	.word 0x021C7920
-	.word 0xE580100C
-	.word 0xE5802010
-	.word 0xE12FFF1E
+
+	arm_func_start func_0209A3EC
+func_0209A3EC: @ 0x0209A3EC
+	str r1, [r0, #0xc]
+	str r2, [r0, #0x10]
+	bx lr
 
 	arm_func_start func_0209A3F8
 func_0209A3F8: @ 0x0209A3F8

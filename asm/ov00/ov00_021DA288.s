@@ -335,7 +335,7 @@ ov00_func_021DA694: @ 0x021DA694
 	ldr r0, ov00_data_021DA6E8
 	add r1, r5, #0x10
 	str r4, [r5, #0xc]
-	bl ext_arm_02059BBC
+	bl Camera_GetGoal
 	ldr r1, ov00_data_021DA6EC
 	mov r0, #0
 	mov r2, #0x50
@@ -396,7 +396,7 @@ ov00_func_021DA74C: @ 0x021DA74C
 	bl ov00_func_021D6FE8
 	ldr r0, ov00_data_021DA784
 	add r1, r4, #0x10
-	bl ext_arm_02059C30
+	bl Camera_SetFollow
 	mov r0, r4
 	bl ov00_func_021DA544
 	pop {r4, pc}
@@ -817,7 +817,7 @@ ov00_func_021DAB80: @ 0x021DAB80
 	strle r2, [r0, #0xb4]
 .L_021DAC20:
 	ldr r0, ov00_data_021DAC34
-	bl ext_arm_02004684
+	bl func_02004684
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DAC30
@@ -1611,12 +1611,12 @@ ov00_func_021DB528: @ 0x021DB528
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DB540
-ov00_func_021DB540: @ 0x021DB540
+	arm_func_start BoardCmdStart51_SaveCamera
+BoardCmdStart51_SaveCamera: @ 0x021DB540
 	push {r3, lr}
 	ldr r0, ov00_data_021DB558
 	ldr r1, ov00_data_021DB55C
-	bl ext_arm_02059BBC
+	bl Camera_GetGoal
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB558
@@ -1626,13 +1626,13 @@ ov00_data_021DB558: @ 0x021DB558
 ov00_data_021DB55C: @ 0x021DB55C
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DB560
-ov00_func_021DB560: @ 0x021DB560
+	arm_func_start BoardCmdStart52_RestoreCamera
+BoardCmdStart52_RestoreCamera: @ 0x021DB560
 	push {r3, lr}
 	ldr r0, ov00_data_021DB57C
 	ldr r1, ov00_data_021DB580
 	mov r2, #1
-	bl func_02059C04
+	bl Camera_SetGoalAll
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB57C
@@ -1642,12 +1642,12 @@ ov00_data_021DB57C: @ 0x021DB57C
 ov00_data_021DB580: @ 0x021DB580
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DB584
-ov00_func_021DB584: @ 0x021DB584
+	arm_func_start BoardCmdStart53_CameraToSavedPoint
+BoardCmdStart53_CameraToSavedPoint: @ 0x021DB584
 	push {r3, lr}
 	ldr r0, ov00_data_021DB59C
 	ldr r1, ov00_data_021DB5A0
-	bl ext_arm_02059C3C
+	bl Camera_LookAtPoint
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB59C
@@ -1657,8 +1657,8 @@ ov00_data_021DB59C: @ 0x021DB59C
 ov00_data_021DB5A0: @ 0x021DB5A0
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DB5A4
-ov00_func_021DB5A4: @ 0x021DB5A4
+	arm_func_start BoardCmdStart54_SetCamera
+BoardCmdStart54_SetCamera: @ 0x021DB5A4
 	push {r4, lr}
 	mov r3, r0
 	ldrsh r0, [r3, #0x30]
@@ -1680,7 +1680,7 @@ ov00_func_021DB5A4: @ 0x021DB5A4
 	ldrsh r2, [r3, #0x3a]
 	lsl r1, r1, #0xa
 	lsl r2, r2, #0xa
-	bl ext_arm_02059C54
+	bl Camera_SetTargetOffset
 	ldr r1, ov00_data_021DB630
 	ldr r0, ov00_data_021DB62C
 	ldr ip, [r1, #0x110]
@@ -1689,7 +1689,7 @@ ov00_func_021DB5A4: @ 0x021DB5A4
 	mov r2, #1
 	str ip, [r4]
 	str r3, [r4, #8]
-	bl func_02059C60
+	bl Camera_SetGoal
 	mov r0, #0
 	pop {r4, pc}
 	.global ov00_data_021DB628
@@ -1702,8 +1702,8 @@ ov00_data_021DB62C: @ 0x021DB62C
 ov00_data_021DB630: @ 0x021DB630
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DB634
-ov00_func_021DB634: @ 0x021DB634
+	arm_func_start BoardCmdStart55_CameraToOffset
+BoardCmdStart55_CameraToOffset: @ 0x021DB634
 	push {r3, lr}
 	ldr r1, ov00_data_021DB664
 	ldrsh r3, [r0, #0x30]
@@ -1713,7 +1713,7 @@ ov00_func_021DB634: @ 0x021DB634
 	ldr r0, ov00_data_021DB668
 	add r1, lr, r3, lsl #12
 	add r2, ip, r2, lsl #12
-	bl func_02059CCC
+	bl Camera_SetGoalXZ
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB664
@@ -1723,8 +1723,8 @@ ov00_data_021DB664: @ 0x021DB664
 ov00_data_021DB668: @ 0x021DB668
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021DB66C
-ov00_func_021DB66C: @ 0x021DB66C
+	arm_func_start BoardCmdStart56_CameraToSquare
+BoardCmdStart56_CameraToSquare: @ 0x021DB66C
 	push {r3, lr}
 	ldr r1, ov00_data_021DB694
 	ldrsh r2, [r0, #0x30]
@@ -1732,7 +1732,7 @@ ov00_func_021DB66C: @ 0x021DB66C
 	mov r0, #0x28
 	smlabb r1, r2, r0, r1
 	ldr r0, ov00_data_021DB698
-	bl ext_arm_02059D34
+	bl Camera_LookAtSquare
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB694
@@ -1742,8 +1742,8 @@ ov00_data_021DB694: @ 0x021DB694
 ov00_data_021DB698: @ 0x021DB698
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021DB69C
-ov00_func_021DB69C: @ 0x021DB69C
+	arm_func_start BoardCmdStart57_CameraToDistrict
+BoardCmdStart57_CameraToDistrict: @ 0x021DB69C
 	push {r3, lr}
 	ldr r1, ov00_data_021DB6C4
 	ldrsh r2, [r0, #0x30]
@@ -1751,7 +1751,7 @@ ov00_func_021DB69C: @ 0x021DB69C
 	mov r0, #0x38
 	smlabb r1, r2, r0, r1
 	ldr r0, ov00_data_021DB6C8
-	bl func_02059D50
+	bl Camera_LookAtDistrict
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB6C4
@@ -1792,7 +1792,7 @@ ov00_data_021DB710: @ 0x021DB710
 ov00_func_021DB714: @ 0x021DB714
 	push {r3, lr}
 	ldr r0, ov00_data_021DB728
-	bl ext_arm_02059DC0
+	bl func_02059DC0
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB728
@@ -1957,7 +1957,7 @@ ov00_func_021DB85C: @ 0x021DB85C
 	orr r2, r2, #0x2000
 	str r2, [r3]
 	ldr r2, [ip, #0xb8]
-	bl ext_arm_02004614
+	bl func_02004614
 	ldr r1, ov00_data_021DB92C
 	mov r0, #1
 	ldr r2, [r1, #4]
@@ -3051,9 +3051,9 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r2, #0
 	bl ov00_func_0220905C
 	ldr r0, ov00_data_021DC8B8
-	bl ext_arm_02046368
+	bl func_02046368
 	ldr r0, ov00_data_021DC8BC
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 .L_021DC508:
 	ldr r0, ov00_data_021DC8C0
 	ldr r0, [r0]
@@ -3084,7 +3084,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r3, #0xf2
 	bl func_02030660
 	ldr r0, ov00_data_021DC8C4
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
@@ -3112,7 +3112,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	lsr r2, r1, #1
 	lsl r1, ip, #0xa
 	lsl r2, r2, #0xa
-	bl func_020599DC
+	bl Camera_InitFromPreset
 	ldr r1, ov00_data_021DC8A8
 	ldr r0, ov00_data_021DC8D8
 	ldr r2, [r1, #0x104]
@@ -3187,11 +3187,11 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r0, ov00_data_021DC900
 	ldr r2, ov00_data_021DC8F8
 	mov r1, #1
-	bl ext_arm_0204609C
+	bl func_0204609C
 	ldr r0, ov00_data_021DC900
 	ldr r2, ov00_data_021DC8FC
 	mov r1, #2
-	bl ext_arm_0204609C
+	bl func_0204609C
 	ldr r0, ov00_data_021DC900
 	bl func_020460B8
 	ldr r0, ov00_data_021DC904
@@ -3206,14 +3206,14 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r1, #1
 	bic r3, r3, #1
 	strh r3, [r2, #4]
-	bl ext_arm_0204609C
+	bl func_0204609C
 	ldr r2, ov00_data_021DC8FC
 	ldr r0, ov00_data_021DC900
 	ldrh r3, [r2, #4]
 	mov r1, #2
 	bic r3, r3, #3
 	strh r3, [r2, #4]
-	bl ext_arm_0204609C
+	bl func_0204609C
 	ldr r0, ov00_data_021DC900
 	bl func_020460B8
 	bl func_02009990
@@ -3227,7 +3227,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r0, #3
 	bl ov00_func_021D9740
 	ldr r0, ov00_data_021DC8D8
-	bl ext_arm_02035B84
+	bl func_02035B84
 .L_021DC7A4:
 	cmp r4, #0
 	beq .L_021DC7C0
@@ -3579,7 +3579,7 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r0, ov00_data_021DCEA0
 	bl func_0203BB54
 	ldr r0, ov00_data_021DCEA4
-	bl func_02059AB4
+	bl Camera_Update
 	ldr r0, ov00_data_021DCEA8
 	bl ov00_func_021DA19C
 	ldr r7, ov00_data_021DCEAC
@@ -3591,7 +3591,7 @@ SceneBoard_Update: @ 0x021DC910
 	movlt r0, r7
 	subge r1, r6, #4
 	mlage r0, r1, r4, r5
-	bl ext_arm_02037ED4
+	bl func_02037ED4
 	add r6, r6, #1
 	cmp r6, #4
 	add r7, r7, #0x2c8
@@ -3604,14 +3604,14 @@ SceneBoard_Update: @ 0x021DC910
 	cmp r0, #0xff
 	beq .L_021DCC00
 	mov r0, r5
-	bl ext_arm_02037ED4
+	bl func_02037ED4
 .L_021DCC00:
 	add r4, r4, #1
 	cmp r4, #3
 	add r5, r5, #0x2d8
 	blt .L_021DCBE8
 	ldr r0, ov00_data_021DCEB4
-	bl ext_arm_02035D80
+	bl func_02035D80
 	ldr r0, ov00_data_021DCEB8
 	bl func_02042C50
 	ldr r0, ov00_data_021DCEBC
@@ -3668,7 +3668,7 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r6, [sp, #0x6c]
 	str r6, [r4, #0x260]
 	str r5, [sp]
-	bl func_02005130
+	bl Gfx_LookAt
 	mov r1, r4
 	ldr r2, [r1, #0xfc]
 	ldr r0, ov00_data_021DCED0
@@ -3693,7 +3693,7 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r0, ov00_data_021DCEA4
 	bic r2, r2, #0x50
 	str r2, [r1, #0xfc]
-	bl func_02059B2C
+	bl Camera_Apply
 	bl ov00_func_021DD678
 	ldr r0, ov00_data_021DCEB8
 	bl func_02042CD8
@@ -3944,9 +3944,9 @@ SceneBoard_Exit: @ 0x021DCF60
 	b .L_021DD010
 .L_021DCFE0:
 	ldr r0, ov00_data_021DD078
-	bl ext_arm_02046390
+	bl func_02046390
 	ldr r0, ov00_data_021DD07C
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, #3
 	bl ov00_func_021D84E8
 	mov r0, #3
@@ -4320,7 +4320,7 @@ ov00_func_021DD3D0: @ 0x021DD3D0
 	rsb ip, r3, #0x10
 	mov r2, #0x23
 	str ip, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	pop {r3, pc}
 .L_021DD438:
 	mov r2, #0x4000000
@@ -4336,7 +4336,7 @@ ov00_func_021DD3D0: @ 0x021DD3D0
 	mov r1, #2
 	mov r2, #0x23
 	str ip, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	pop {r3, pc}
 	.global ov00_data_021DD474
 ov00_data_021DD474: @ 0x021DD474
@@ -4435,7 +4435,7 @@ ov00_func_021DD560: @ 0x021DD560
 	subge r0, r5, #4
 	mlage r7, r0, r8, r4
 	add r0, r7, #4
-	bl ext_arm_0203C354
+	bl func_0203C354
 	add r0, r7, #0x100
 	ldrh r0, [r0, #0xba]
 	tst r0, #0x300
@@ -4452,7 +4452,7 @@ ov00_func_021DD560: @ 0x021DD560
 	mov r4, #0
 .L_021DD5C4:
 	add r0, r5, #4
-	bl ext_arm_0203C354
+	bl func_0203C354
 	add r4, r4, #1
 	cmp r4, #3
 	add r5, r5, #0x2d8
@@ -4484,7 +4484,7 @@ ov00_func_021DD5E8: @ 0x021DD5E8
 	b .L_021DD628
 .L_021DD620:
 	add r0, r0, #4
-	bl ext_arm_0203C344
+	bl func_0203C344
 .L_021DD628:
 	add r7, r7, #1
 	cmp r7, #4
@@ -4500,7 +4500,7 @@ ov00_func_021DD5E8: @ 0x021DD5E8
 	b .L_021DD65C
 .L_021DD654:
 	add r0, r6, #4
-	bl ext_arm_0203C344
+	bl func_0203C344
 .L_021DD65C:
 	add r5, r5, #1
 	cmp r5, #3
@@ -4599,7 +4599,7 @@ ov00_func_021DD714: @ 0x021DD714
 	ldr r2, [r0, #0x78]
 	ldr r3, [r0, #0x94]
 	mov r0, sl
-	bl ext_arm_02037EC4
+	bl func_02037EC4
 	ldr r0, [r5, #0x144]
 	add sb, sb, #1
 	cmp sl, r0
@@ -4626,7 +4626,7 @@ ov00_func_021DD714: @ 0x021DD714
 	ldr r2, [r0, #0x78]
 	ldr r3, [r0, #0x94]
 	mov r0, r5
-	bl ext_arm_02037EC4
+	bl func_02037EC4
 	add r0, r7, r8, lsl #2
 	str r6, [r0, #0x78]
 .L_021DD800:
@@ -5182,7 +5182,7 @@ ov00_func_021DD8BC: @ 0x021DD8BC
 	sub r4, r0, #4
 	mov r0, #0x2d8
 	mla r0, r4, r0, r2
-	bl ext_arm_0204F6EC
+	bl func_0204F6EC
 	cmp r0, #0
 	add r1, sp, #8
 	mov r2, r4
@@ -5472,7 +5472,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r1, ov00_data_021DECBC
 	mov r2, #0
 	str r5, [r3]
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DECB8
 	cmp r1, #0
@@ -6670,7 +6670,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	addne r1, r1, #4
 	bl func_02059CF8
 	ldr r0, [r4, #0x20]
-	bl ext_arm_0203829C
+	bl func_0203829C
 	cmp r0, #0
 	ldr r1, [r4, #0x20]
 	mov r2, #0x10
@@ -6735,7 +6735,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF87C
 	ldr r1, ov00_data_021DF8A0
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	mov r0, #1
 	bl ov00_func_021E0054
 	ldr r0, ov00_data_021DF878
@@ -6799,7 +6799,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	str r0, [r1, #0x10]
 	ldr r0, ov00_data_021DF87C
 	ldr r1, ov00_data_021DF8A8
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DF87C
 	cmp r1, #0
@@ -6830,7 +6830,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r3, #2
 	mov r2, #0
 	str r3, [ip, #0x10]
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021DF874
 	mov r1, #0
 	str r1, [r0]
@@ -6916,7 +6916,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF87C
 	ldr r1, ov00_data_021DF8A0
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DF87C
 	cmp r1, #0
@@ -7108,7 +7108,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF87C
 	ldr r1, ov00_data_021DF8A0
 	str r2, [r3]
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021DF8B4
 	ldr r1, [r0, #0x384]
 	cmp r1, #0
@@ -7760,7 +7760,7 @@ ov00_func_021DFCA0: @ 0x021DFCA0
 	movlt r0, r8
 	subge r1, r7, #4
 	mlage r0, r1, r4, r5
-	bl ext_arm_0203829C
+	bl func_0203829C
 	cmp r0, #0
 	movne r6, #1
 	bne .L_021DFCE8
@@ -7769,7 +7769,7 @@ ov00_func_021DFCA0: @ 0x021DFCA0
 	add r8, r8, #0x2c8
 	blt .L_021DFCB8
 .L_021DFCE8:
-	bl ext_arm_02032118
+	bl func_02032118
 	ldr r2, ov00_data_021DFD30
 	ldr r1, [r2, #0x208]
 	cmp r1, r0
@@ -7984,7 +7984,7 @@ ov00_func_021DFF18: @ 0x021DFF18
 	add r0, sp, #0x10
 	and r1, r2, r1
 	strh r1, [r3]
-	bl ext_arm_02004AC8
+	bl func_02004AC8
 	ldr ip, ov00_data_021E0040
 	add r3, sp, #0
 	mov r2, #4
@@ -7998,7 +7998,7 @@ ov00_func_021DFF18: @ 0x021DFF18
 	subs r2, r2, #1
 	bne .L_021DFFA4
 	add r0, sp, #0
-	bl ext_arm_02004A9C
+	bl func_02004A9C
 	mov r0, #0
 	ldr lr, ov00_data_021E0038
 	ldr r3, ov00_data_021E0044
@@ -8138,7 +8138,7 @@ ov00_func_021E0084: @ 0x021E0084
 	ldr r1, [r1, #0x210]
 	mov r2, #0xe
 	bl ov00_func_02208894
-	bl ext_arm_02032118
+	bl func_02032118
 	ldr r1, ov00_data_021E0158
 	str r0, [r1, #0x20c]
 	mov r0, #0x14
@@ -8435,7 +8435,7 @@ ov00_func_021E0464: @ 0x021E0464
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl ext_arm_02033278
+	bl func_02033278
 	b .L_021E0494
 .L_021E04C4:
 	ldr r0, [sp]
@@ -8732,7 +8732,7 @@ ov00_func_021E07F0: @ 0x021E07F0
 	mov r0, r5
 	mov r1, r4
 	sub r2, r2, #1
-	bl ext_arm_02033278
+	bl func_02033278
 	ldr r0, [r7, #0x14]
 	ldr r1, [sp]
 	add r0, r0, #0x370
@@ -8792,7 +8792,7 @@ ov00_func_021E08AC: @ 0x021E08AC
 	mov r1, #0x20
 	mov r3, #0
 	str ip, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	beq .L_021E09AC
 	ldr r0, [r6, #0x14]
@@ -8812,7 +8812,7 @@ ov00_func_021E08AC: @ 0x021E08AC
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl ext_arm_02033260
+	bl func_02033260
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370
@@ -8857,7 +8857,7 @@ ov00_func_021E08AC: @ 0x021E08AC
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl ext_arm_02033278
+	bl func_02033278
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370
@@ -9167,13 +9167,13 @@ ov00_func_021E0D24: @ 0x021E0D24
 	cmp r7, #4
 	blt .L_021E0DEC
 	mov r0, r4
-	bl ext_arm_020382E4
+	bl func_020382E4
 	movs fp, r0
 	beq .L_021E0E58
 	bl ov00_func_021D8080
 	mov r7, r0
 	mov r0, r4
-	bl ext_arm_02038798
+	bl func_02038798
 	ldr r1, ov00_data_021E0F88
 	lsl r2, r7, #1
 	ldrh r1, [r1, r2]
@@ -9284,7 +9284,7 @@ ov00_func_021E0F8C: @ 0x021E0F8C
 	ldr r0, [r0, #0x2c]
 	mov r1, r6
 	mov r2, r5
-	bl ext_arm_0203C024
+	bl func_0203C024
 	ldr r0, [r7, #0x4c]
 	add r4, r4, #1
 	cmp r4, r0
@@ -9372,7 +9372,7 @@ ov00_func_021E104C: @ 0x021E104C
 	mov r1, #0x80
 	mov r3, #0
 	str r8, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	beq .L_021E1118
 	b .L_021E110C
@@ -9394,7 +9394,7 @@ ov00_func_021E104C: @ 0x021E104C
 	mov r1, #0x20
 	mov r3, #0
 	str r8, [sp]
-	bl ext_arm_02032A80
+	bl func_02032A80
 	cmp r0, #0
 	beq .L_021E11C0
 	ldr r0, [r6, #0x14]
@@ -9414,7 +9414,7 @@ ov00_func_021E104C: @ 0x021E104C
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl ext_arm_02033260
+	bl func_02033260
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370
@@ -9459,7 +9459,7 @@ ov00_func_021E104C: @ 0x021E104C
 	mov r0, r8
 	mov r1, r7
 	sub r2, r2, #1
-	bl ext_arm_02033278
+	bl func_02033278
 	ldr r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	add r0, r0, #0x370
@@ -9978,7 +9978,7 @@ ov00_func_021E165C: @ 0x021E165C
 	str r4, [r8, #0x64]
 	mov r4, #0x10
 	str r4, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 	.global ov00_data_021E1868
@@ -10554,7 +10554,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	ldr r0, ov00_data_021E2108
 	ldr r1, ov00_data_021E210C
 	mov r2, #0
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021E2108
 	cmp r1, #0
@@ -10587,7 +10587,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	ldr r2, [r6, #0x24]
 	add r2, r2, #0x6e
 	add r2, r2, #0x100
-	bl ext_arm_0205954C
+	bl func_0205954C
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021E20FC
 	ldr r3, ov00_data_021E2114
@@ -10603,10 +10603,10 @@ ov00_func_021E1E04: @ 0x021E1E04
 	ldr r0, ov00_data_021E2108
 	ldr r1, ov00_data_021E2118
 	str r2, [r3, #0x10]
-	bl func_02059C60
+	bl Camera_SetGoal
 	ldr r0, ov00_data_021E2108
 	mov r1, #0xc800
-	bl ext_arm_02059CBC
+	bl Camera_SetGoalY
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021E2108
 	cmp r1, #0
@@ -10766,7 +10766,7 @@ ov00_func_021E2144: @ 0x021E2144
 	subge r1, r8, #4
 	mlage r0, r1, r4, r6
 	ldr r1, [r5, r8, lsl #2]
-	bl ext_arm_02038A6C
+	bl func_02038A6C
 	add r8, r8, #1
 	cmp r8, #4
 	add r7, r7, #0x2c8

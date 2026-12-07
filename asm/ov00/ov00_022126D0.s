@@ -2685,7 +2685,7 @@ ov00_func_02214A5C: @ 0x02214A5C
 	mov sb, r1
 	mov r8, r2
 	mov r7, r3
-	bl ext_arm_020073CC
+	bl func_020073CC
 	cmp r0, #0
 	addeq sp, sp, #8
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -2890,7 +2890,7 @@ ov00_func_02214A5C: @ 0x02214A5C
 	add r0, sl, #0x108
 	add r0, r0, #0x800
 	mov r1, #0x200
-	bl ext_arm_02007624
+	bl func_02007624
 	mov r0, #1
 	str r0, [sl, #0x9c8]
 	str r0, [sl, #0xb6c]
@@ -3937,7 +3937,7 @@ ov00_func_02215AE8: @ 0x02215AE8
 	ldr r0, [r4, #0x88]
 	cmp r2, #0
 	moveq r2, #0x64
-	bl ext_arm_02035290
+	bl func_02035290
 	ldr r1, ov00_data_02215B38
 	ldr r2, ov00_data_02215B3C
 	ldr r1, [r1, #0x38]
@@ -3981,13 +3981,13 @@ ov00_func_02215B6C: @ 0x02215B6C
 	bl func_0202D060
 	mov r1, r0
 	ldr r0, ov00_data_02215BB8
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f800000
 	bl func_0202C618
 	mov r1, r0
 	mov r0, r4
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	bl _ffix
 	str r0, [r5, #0xa0]
 	pop {r3, r4, r5, pc}
@@ -4392,7 +4392,7 @@ ov00_data_02216110: @ 0x02216110
 ov00_func_02216114: @ 0x02216114
 	push {r3, lr}
 	ldr r0, [r0, #0x28]
-	bl ext_arm_02035748
+	bl func_02035748
 	ldr r1, ov00_data_02216158
 	mov r2, #0
 	strh r2, [r1]
@@ -4419,7 +4419,7 @@ ov00_data_0221615C: @ 0x0221615C
 ov00_func_02216160: @ 0x02216160
 	push {r3, lr}
 	ldr r0, [r0, #0x28]
-	bl ext_arm_0203572C
+	bl func_0203572C
 	ldr r1, ov00_data_022161A4
 	mov r2, #0
 	strh r2, [r1]
@@ -5397,7 +5397,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	ldr r0, [sp]
 	bl func_0202C618
@@ -5414,7 +5414,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	ldr r0, [sp, #4]
 	bl func_0202C618
@@ -5432,7 +5432,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, sb
 	bl func_0202C618
@@ -5476,7 +5476,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, r4
 	bl func_0202C618
@@ -5493,7 +5493,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, r4
 	bl func_0202C618
@@ -5511,7 +5511,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, r4
 	bl func_0202C618
@@ -5558,7 +5558,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	ldr r0, [sp, #8]
 	bl func_0202C618
@@ -5575,7 +5575,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	ldr r0, [sp, #0xc]
 	bl func_0202C618
@@ -5593,7 +5593,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, sb
 	bl func_0202C618
@@ -5634,7 +5634,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, r4
 	bl func_0202C618
@@ -5651,7 +5651,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, r4
 	bl func_0202C618
@@ -5669,7 +5669,7 @@ ov00_func_02216D40: @ 0x02216D40
 	bl func_0202D060
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, r4
 	bl func_0202C618
@@ -6446,13 +6446,13 @@ ov00_func_02217BA4: @ 0x02217BA4
 	bl func_0202D060
 	mov r1, r0
 	ldr r0, ov00_data_02217D28
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f800000
 	bl func_0202C618
 	mov r1, r0
 	mov r0, fp
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	bl _ffix
 	add r1, r6, sb, lsl #2
 	ldr r1, [r1, #0x50]
@@ -6577,7 +6577,7 @@ ov00_func_02217D34: @ 0x02217D34
 	bl func_0202D060
 	mov r1, r0
 	ldr r0, ov00_data_02217EAC
-	bl ext_arm_0202D0A8
+	bl func_0202D0A8
 	mov r1, r0
 	mov r0, #0x3f800000
 	bl func_0202C618
@@ -8451,7 +8451,7 @@ ov00_func_022196E8: @ 0x022196E8
 	bl PlayerCtl_GetCashPlusStock
 	mov r8, r0
 	mov r0, #7
-	bl ext_arm_02034708
+	bl func_02034708
 	cmp r8, r0
 	blt .L_02219768
 	ldr r0, ov00_data_0221989C
@@ -8519,7 +8519,7 @@ ov00_func_022196E8: @ 0x022196E8
 	bl PlayerCtl_GetCashPlusStock
 	mov sb, r0
 	add r0, r5, #7
-	bl ext_arm_02034708
+	bl func_02034708
 	cmp sb, r0
 	blt .L_0221988C
 	mov r0, #6

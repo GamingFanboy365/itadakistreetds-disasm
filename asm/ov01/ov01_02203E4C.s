@@ -111,7 +111,7 @@ ov01_func_02203E4C: @ 0x02203E4C
 	mov r0, #0x97
 	mov r1, r6
 	str r6, [r4, #0x54]
-	bl ext_arm_020321F4
+	bl func_020321F4
 .L_02203FD4:
 	mov r0, #0x98
 	bl func_0203215C
@@ -288,7 +288,7 @@ ov01_func_0220419C: @ 0x0220419C
 	ldr r1, ov01_data_0220425C
 	str r0, [r2, #0x4c]
 	ldr r2, ov01_data_02204260
-	bl ext_arm_0209A3EC
+	bl func_0209A3EC
 	pop {r3, pc}
 	.global ov01_data_02204250
 ov01_data_02204250: @ 0x02204250
@@ -3078,7 +3078,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	ldrh r0, [r0, #0x6c]
 	bl ov01_func_0220B474
 	ldr r0, ov01_data_022066F8
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	ldr r0, ov01_data_022066FC
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -5607,7 +5607,7 @@ ov01_func_02208774: @ 0x02208774
 	ldr r1, ov01_data_02208848
 	str r0, [r2, #0xd0]
 	ldr r2, ov01_data_0220884C
-	bl ext_arm_0209A3EC
+	bl func_0209A3EC
 	pop {r3, pc}
 	.global ov01_data_02208838
 ov01_data_02208838: @ 0x02208838
@@ -6326,7 +6326,7 @@ Comm_AskChangeRules: @ 0x022088E0
 	ldr r0, ov01_data_022097BC
 	mov r1, #0
 	mov r2, #4
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r0, ov01_data_022097C0
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -9378,7 +9378,7 @@ ov01_func_0220B970: @ 0x0220B970
 	pophi {r4, r5, r6, r7, r8, pc}
 .L_0220BA04:
 	ldr r0, ov01_data_0220BEB4
-	bl ext_arm_020528FC
+	bl func_020528FC
 	cmp r0, #0
 	addeq sp, sp, #8
 	popeq {r4, r5, r6, r7, r8, pc}

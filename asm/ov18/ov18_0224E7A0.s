@@ -66,7 +66,7 @@ ov18_func_0224E7FC: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x88
-	bl ext_arm_0204FFA4
+	bl func_0204FFA4
 	add r0, r4, #0x94
 	str r0, [sp]
 	mov r0, r4
@@ -144,11 +144,11 @@ ov18_func_0224E954: @ 0x0224E954
 	mov r4, r0
 	ldr r1, [r4, #0x94]
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	ldr r1, [r4, #0x98]
 	mov r0, r4
 	mov r2, #1
-	bl ext_arm_020502B4
+	bl func_020502B4
 	pop {r4, pc}
 
 	arm_func_start ov18_func_0224E97C

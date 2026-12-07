@@ -145,7 +145,7 @@ ov01_func_02224E7C: @ 0x02224E7C
 	ldr r0, ov01_data_02225198
 	bl func_020669A4
 	ldr r0, ov01_data_0222519C
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	ldr r0, ov01_data_0222517C
 	ldr r0, [r0, #0xd4]
 	cmp r0, #0xb
@@ -1229,7 +1229,7 @@ ov01_func_02225E3C: @ 0x02225E3C
 	ldr r0, ov01_data_02225F34
 	bl func_020669E4
 	ldr r0, ov01_data_02225F38
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	ldr r0, ov01_data_02225F3C
 	add r3, sp, #0x18
 	ldm r0, {r0, r1, r2}
@@ -1957,7 +1957,7 @@ Park_AskPlayerName: @ 0x02226424
 	cmp r0, #0
 	beq .L_0222683C
 	mov r0, sb
-	bl ext_arm_02054028
+	bl func_02054028
 	str r0, [r8, #0xec]
 	str r1, [r8, #0xf0]
 .L_0222683C:
@@ -6284,7 +6284,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	pop {r3, r4, pc}
 .L_0222A2CC:
 	ldr r0, ov01_data_0222A3F8
-	bl ext_arm_020528FC
+	bl func_020528FC
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r3, r4, pc}
@@ -6489,7 +6489,7 @@ ov01_func_0222A4A0: @ 0x0222A4A0
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	ldr r0, ov01_data_0222A55C
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	bl ov01_func_0222B46C
 	bl ov01_func_0222A5F0
 	bl ov01_func_0222AC50
@@ -6595,7 +6595,7 @@ ov01_func_0222A5F0: @ 0x0222A5F0
 	orr r6, r6, #0x700
 	strh r6, [r4, #0xe]
 	str r5, [sp]
-	bl ext_arm_020045F8
+	bl func_020045F8
 	ldr r0, ov01_data_0222AC20
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -7722,7 +7722,7 @@ ov01_func_0222B46C: @ 0x0222B46C
 	ldr r0, ov01_data_0222B750
 	bl func_020669A4
 	ldr r0, ov01_data_0222B754
-	bl ext_arm_02066BB4
+	bl func_02066BB4
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -7840,7 +7840,7 @@ ov01_func_0222B760: @ 0x0222B760
 	ldr r0, ov01_data_0222B800
 	bl func_020669E4
 	ldr r0, ov01_data_0222B804
-	bl ext_arm_02066BD0
+	bl func_02066BD0
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -8619,11 +8619,11 @@ ov01_func_0222BDD0: @ 0x0222BDD0
 	mov r2, #0
 	mov r0, r4
 	str r2, [r1, #0x124]
-	bl ext_arm_020548A0
+	bl func_020548A0
 	cmp r0, #0
 	beq .L_0222C13C
 	mov r0, r4
-	bl ext_arm_02054888
+	bl func_02054888
 	ldr r0, ov01_data_0222C278
 	mov r1, #0
 	str r1, [r0, #0x118]
@@ -8889,7 +8889,7 @@ SceneNewMemberName_Init: @ 0x0222C330
 	ldr r2, [r1]
 	bic r2, r2, #1
 	str r2, [r1]
-	bl ext_arm_02042BE4
+	bl func_02042BE4
 	mov r0, #4
 	str r0, [sp]
 	mov r2, #1

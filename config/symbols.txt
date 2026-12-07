@@ -1134,13 +1134,13 @@ arm9 02042E0C PalAnimTask_Create         # (params) 0x24-byte task added to the 
 arm9 02045DB0 BgMap_DrawWindow           # (dst, h1, w, h2, palette, tile base, cells[10]): frame of w x (h1 + 1 + h2)
                                          # inner cells, a divider row after h1 rows when h1 > 0; cell = cells[i] & 0xFFF + tile + pal << 12
 #     A text box is a 0x170-byte object (vtable 0x020BECC0). Variadic print
-#     functions start with push {r0-r3}; the disassembler splits two of them
-#     into an entry stub and a body (the one at 0x02051C00, called from ov00
-#     as ext_arm_02051C00, is not labelled, so only its body has a name).
+#     functions start with push {r0-r3}; the disassembler splits them into
+#     an entry stub and a body.
 arm9 020519CC TextBox_Construct          # vtable 0x020BECC0, clears the 0x16C bytes after it
 arm9 020519F8 TextBox_Destruct           # bx lr
 arm9 02051B7C TextBox_PrintMsg           # (box, x, y, scheme, msg_id, ...): entry stub, push {r0-r3}
 arm9 02051B80 TextBox_PrintMsgBody       # Msg_InitAndLoadString, TextBox_SetPosAndColours, TextBox_DrawText, Msg_FreeContext
+arm9 02051C00 TextBox_PrintTalkMsg        # (box, x, y, scheme, msg_idx, file_idx, ...): entry stub, push {r0-r3}; called from ov00
 arm9 02051C04 TextBox_PrintTalkMsgBody   # (box, x, y, scheme, msg_idx, file_idx, ...) with Msg_InitAndLoadTalkString
 arm9 02051D28 TextBox_DrawText           # (box, text): clears a w*h tile buffer (colour 0 or 3), draws line by line;
                                          # stops at control code 0x48 (page break) or 0x4A
@@ -1435,7 +1435,7 @@ ov00 021DC018 BoardCmdStart3B_OpenEtcHaitouPanel   # cmd 59: EtcHaitouPanel_Open
 ov00 02205104 MiseAreaKabuPanel_Open           # loads /sys/bg/mise_area_kabu.isc for a district
 ov00 021DC224 BoardCmdStart42_OpenMiseAreaKabuPanel  # cmd 66: MiseAreaKabuPanel_Open(0x0222C7FC, district arg0); sets 0x0222E07C+4 bit 0x8000
 ov00 02209410 BoardCmd_OpenTextBox             # TextBox_Init on the box at 0x021BA080; 0x0222E07C +8/+9 = args; sets 0x0222E07C+4 bit 0
-ov00 022094E8 BoardCmd_CloseTextBox            # func_0203D860 + ext_arm_020522E0 on the box at 0x021BA080
+ov00 022094E8 BoardCmd_CloseTextBox            # func_0203D860 + func_020522E0 on the box at 0x021BA080
 ov00 02209514 BoardCmd_PrintMsg                # (cmd, msg_id, scheme): TextBox_PrintMsg(0x021BA080, 5, 0x0222E07C+8 ? 17 : 4, scheme, msg_id); scheme += 5 when 0x021BA624+0x158 >= 7 and != 14
 ov00 021DBAF0 BoardCmdStart23_OpenTextBox      # cmd 35: BoardCmd_OpenTextBox(cmd, arg0, arg1, 4) unless bit 0 is set
 ov00 021DBB24 BoardCmdStart24_CloseTextBox     # cmd 36: if bit 0 is set, sets bit 1 and waits
@@ -1456,3 +1456,31 @@ ov00 021DBCA0 BoardCmdStart2F_ShowSprite       # cmd 47: BoardSprite_Show(cmd, a
 ov00 021DAE98 BoardCmdUpdate2F_ShowSprite      # waits for bit 5, then clears bits 4-5
 ov00 021DBCBC BoardCmdStart30_HideSprite       # cmd 48: if bit 4 is set, sets bit 5 and waits
 ov00 021DAEC8 BoardCmdUpdate30_HideSprite      # ends once bit 5 is clear
+
+# --- 3D camera (board camera = board state 0x02228CD8+0xB0) ---
+#     +0x00 eye, +0x0C target, +0x18 up, +0x24 side, +0x30 distance, +0x34/+0x36/+0x38 angles;
+#     goal: +0x60/+0x64/+0x68 target, +0x6C distance, +0x70/+0x72 angles; +0x74/+0x78 target x/z offset,
+#     +0x7C followed object (x at +0x10, z at +0x18), +0x80 result of the last step, +0x9A step counter
+arm9 02005130 Gfx_LookAt                 # (eye, up, target, load, out or NULL): z = normalise(eye - target), x = normalise(up x z), y = z x x;
+                                         # load != 0 writes 2 to 0x04000440 and the 12 words to 0x0400045C
+arm9 020310BC Camera_UpdateEye           # eye = target + distance along angles +0x34/+0x36 (sin/cos table 0x020AF370); up from the angles; side = normalise(.. x up)
+arm9 02059B2C Camera_Apply               # Camera_UpdateEye, copies eye/target/up to 0x021BF3F4+0x240, Gfx_LookAt(eye, up, target, 0, 0x021BF440)
+arm9 020599DC Camera_InitFromPreset      # (cam, x, z, preset): goal from the 0x14-byte entry at 0x020B9274, offset = its x/z, target x/z = args; copies goal to current
+arm9 02059AB4 Camera_Update              # goal x/z = followed object - offset; func_02059F4C while +0x9A > 0; +0x80 = func_0202FF90(goal, cam); returns +0x80
+arm9 02059BBC Camera_GetGoal             # (cam, out): goal target, distance, angles, followed object, offset
+arm9 02059C60 Camera_SetGoal             # (cam, params, set_target): distance, angles, y; with set_target, x/z = params - offset and no followed object
+arm9 02059C04 Camera_SetGoalAll          # Camera_SetGoal(cam, params, 1) + followed object and offset from params +0x14/+0x18/+0x1C
+arm9 02059C30 Camera_SetFollow           # +0x7C = params +0x14
+arm9 02059C3C Camera_LookAtPoint         # (cam, vec): Camera_SetGoalXZ(cam, vec.x, vec.z)
+arm9 02059C54 Camera_SetTargetOffset     # +0x74/+0x78 = x, z
+arm9 02059CBC Camera_SetGoalY            # +0x64 = y
+arm9 02059CCC Camera_SetGoalXZ           # +0x60/+0x68 = x/z - offset; clears the followed object, +0x80 and +0x9A
+arm9 02059D34 Camera_LookAtSquare        # Camera_SetGoalXZ(cam, square +0x10 << 10, square +0x12 << 10)
+arm9 02059D50 Camera_LookAtDistrict      # Camera_SetGoalXZ with the s16 pair from func_020AEFE4(district) << 10
+ov00 021DB540 BoardCmdStart51_SaveCamera       # cmd 81: Camera_GetGoal(board camera, 0x0222E0BC)
+ov00 021DB560 BoardCmdStart52_RestoreCamera    # cmd 82: Camera_SetGoalAll(board camera, 0x0222E0BC)
+ov00 021DB584 BoardCmdStart53_CameraToSavedPoint  # cmd 83: Camera_LookAtPoint(board camera, 0x0222E0BC)
+ov00 021DB5A4 BoardCmdStart54_SetCamera        # cmd 84: distance arg0<<10, angles arg1/arg2 x 0xB6 (degrees), y arg3<<10, offset arg4/arg5<<10, x/z = board state +0x110/+0x118
+ov00 021DB634 BoardCmdStart55_CameraToOffset   # cmd 85: Camera_SetGoalXZ(board state +0x110 + arg0<<12, +0x118 + arg1<<12)
+ov00 021DB66C BoardCmdStart56_CameraToSquare   # cmd 86: Camera_LookAtSquare(board camera, square arg0)
+ov00 021DB69C BoardCmdStart57_CameraToDistrict # cmd 87: Camera_LookAtDistrict(board camera, district arg0)
