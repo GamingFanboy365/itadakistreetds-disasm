@@ -16,7 +16,7 @@ WMSP_GetBuffer4Callback2Wm9: @ 0x038081CC
 	b .L_038081F0
 .L_038081E8:
 	mov r0, r5
-	bl arm7_func_037FC14C
+	bl SVC_WaitByLoop_veneer
 .L_038081F0:
 	ldrh r0, [r4]
 	ands r1, r0, #1
@@ -50,7 +50,7 @@ WMSP_ReturnResult2Wm9: @ 0x03808228
 	b .L_0380824C
 .L_03808244:
 	mov r0, r6
-	bl arm7_func_037FC14C
+	bl SVC_WaitByLoop_veneer
 .L_0380824C:
 	mov r0, r5
 	mov r1, r7
@@ -72,30 +72,30 @@ arm7_data_03808278: @ 0x03808278
 	.word 0x00060005
 	.word 0x00000000
 	.word OSi_IrqVBlank
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
+	.word OS_IrqDummy
+	.word OS_IrqDummy
 	.word OSi_IrqTimer0
 	.word OSi_IrqTimer1
 	.word OSi_IrqTimer2
 	.word OSi_IrqTimer3
-	.word arm7_func_037FBCB8
+	.word OS_IrqDummy
 	.word OSi_IrqDma0
 	.word OSi_IrqDma1
 	.word OSi_IrqDma2
 	.word OSi_IrqDma3
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
-	.word arm7_func_037FBCB8
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
+	.word OS_IrqDummy
 	.word 0xFFFFFFFF
 	.word 0x12345678
 	.word 0x027FFE00

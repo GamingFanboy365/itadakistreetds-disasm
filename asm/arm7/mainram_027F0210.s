@@ -494,7 +494,7 @@ IsExistManFrame: @ 0x027F0830
 	bne .L_027F0894
 .L_027F087C:
 	mov r0, r7
-	bl arm7_func_037F8B44
+	bl GetHeapBufNextAdrs
 	mov r7, r0
 .L_027F0888:
 	cmp r7, r6
@@ -1652,7 +1652,7 @@ MessageDeleteTx: @ 0x027F173C
 	mov r5, #2
 .L_027F1774:
 	mov r0, r8
-	bl arm7_func_037F8B44
+	bl GetHeapBufNextAdrs
 	mov fp, r0
 	add r7, r8, #0x10
 	cmp sl, #2
@@ -1831,7 +1831,7 @@ DeleteTxFrames: @ 0x027F1968
 	mul r6, r7, r0
 .L_027F19C4:
 	mov r0, sl
-	bl arm7_func_037F8B44
+	bl GetHeapBufNextAdrs
 	str r0, [sp]
 	add sb, sl, #0x10
 	ldrh r0, [sb, #2]
@@ -2894,7 +2894,7 @@ TxqPri: @ 0x027F2728
 	b .L_027F295C
 .L_027F27B8:
 	str r0, [sp]
-	bl arm7_func_037F8B44
+	bl GetHeapBufNextAdrs
 	str r0, [sp, #4]
 	ldr r0, [sp]
 	add r6, r0, #0x10
@@ -3365,7 +3365,7 @@ NewDefragment: @ 0x027F2C30
 	sub r0, r0, #0x18
 	strh r0, [r5, #0x10]
 	ldrh r0, [r5, #0x10]
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	mov r1, r6
 	strh r0, [r1, #2]
 	b .L_027F2E68
@@ -6607,8 +6607,8 @@ arm7_data_027F59D0: @ 0x027F59D0
 arm7_data_027F59D4: @ 0x027F59D4
 	.word 0x000001D6
 
-	arm_func_start arm7_func_027F59D8
-arm7_func_027F59D8: @ 0x027F59D8
+	arm_func_start FLASH_DirectRead
+FLASH_DirectRead: @ 0x027F59D8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6740,8 +6740,8 @@ arm7_data_027F5B6C: @ 0x027F5B6C
 arm7_data_027F5B70: @ 0x027F5B70
 	.word 0x000001D6
 
-	arm_func_start arm7_func_027F5B74
-arm7_func_027F5B74: @ 0x027F5B74
+	arm_func_start NvramCheckReadyToWrite
+NvramCheckReadyToWrite: @ 0x027F5B74
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	add r0, sp, #0
@@ -6758,8 +6758,8 @@ arm7_func_027F5B74: @ 0x027F5B74
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027F5BAC
-arm7_func_027F5BAC: @ 0x027F5BAC
+	arm_func_start NvramCheckReadyToRead
+NvramCheckReadyToRead: @ 0x027F5BAC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	add r0, sp, #0
@@ -6841,7 +6841,7 @@ NVRAM_ExecuteProcess: @ 0x027F5BD8
 	bl NVRAM_ReadStatusRegister
 	b .L_027F5E8C
 .L_027F5C94:
-	bl arm7_func_027F5BAC
+	bl NvramCheckReadyToRead
 	cmp r0, #0
 	bne .L_027F5CC0
 	ldr r0, [r4, #4]
@@ -6859,7 +6859,7 @@ NVRAM_ExecuteProcess: @ 0x027F5BD8
 	bl NVRAM_ReadDataBytes
 	b .L_027F5E8C
 .L_027F5CD4:
-	bl arm7_func_027F5BAC
+	bl NvramCheckReadyToRead
 	cmp r0, #0
 	bne .L_027F5D00
 	ldr r0, [r4, #4]
@@ -6877,7 +6877,7 @@ NVRAM_ExecuteProcess: @ 0x027F5BD8
 	bl NVRAM_ReadDataBytesAtHigherSpeed
 	b .L_027F5E8C
 .L_027F5D14:
-	bl arm7_func_027F5B74
+	bl NvramCheckReadyToWrite
 	cmp r0, #0
 	bne .L_027F5D40
 	ldr r0, [r4, #4]
@@ -6897,7 +6897,7 @@ NVRAM_ExecuteProcess: @ 0x027F5BD8
 	bl NVRAM_PageWrite
 	b .L_027F5E8C
 .L_027F5D5C:
-	bl arm7_func_027F5B74
+	bl NvramCheckReadyToWrite
 	cmp r0, #0
 	bne .L_027F5D88
 	ldr r0, [r4, #4]
@@ -6917,7 +6917,7 @@ NVRAM_ExecuteProcess: @ 0x027F5BD8
 	bl NVRAM_PageProgram
 	b .L_027F5E8C
 .L_027F5DA4:
-	bl arm7_func_027F5B74
+	bl NvramCheckReadyToWrite
 	cmp r0, #0
 	bne .L_027F5DD0
 	ldr r0, [r4, #4]
@@ -6933,7 +6933,7 @@ NVRAM_ExecuteProcess: @ 0x027F5BD8
 	bl NVRAM_PageErase
 	b .L_027F5E8C
 .L_027F5DDC:
-	bl arm7_func_027F5B74
+	bl NvramCheckReadyToWrite
 	cmp r0, #0
 	bne .L_027F5E08
 	ldr r0, [r4, #4]
@@ -6955,7 +6955,7 @@ NVRAM_ExecuteProcess: @ 0x027F5BD8
 	bl NVRAM_ReleaseFromDeepPowerDown
 	b .L_027F5E8C
 .L_027F5E24:
-	bl arm7_func_027F5B74
+	bl NvramCheckReadyToWrite
 	cmp r0, #0
 	bne .L_027F5E50
 	ldr r0, [r4, #4]
@@ -7919,24 +7919,24 @@ RtcGetDayOfWeek: @ 0x027F69C4
 	addls r7, r7, #0xc
 	mov r0, r8
 	mov r1, #0x190
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	mov r5, r0
 	mov r0, r8
 	mov r1, #0x64
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	mov r4, r0
 	mov r0, #0xd
 	mul r0, r7, r0
 	add r0, r0, #8
 	mov r1, #5
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	add r1, r8, r8, lsr #2
 	sub r1, r1, r4
 	add r1, r5, r1
 	add r0, r1, r0
 	add r0, r6, r0
 	mov r1, #7
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	mov r0, r1
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -8624,7 +8624,7 @@ RTC_Init: @ 0x027F723C
 	mov r1, #0
 	ldr r0, arm7_data_027F7314
 	str r1, [r0, #0x1d4]
-	bl arm7_func_037FE9C0
+	bl PXI_Init
 	mov r0, #5
 	ldr r1, arm7_data_027F7318
 	bl PXI_SetFifoRecvCallback
@@ -8688,8 +8688,8 @@ arm7_data_027F7328: @ 0x027F7328
 arm7_data_027F732C: @ 0x027F732C
 	.word RtcAlarmIntr
 
-	arm_func_start arm7_func_027F7330
-arm7_func_027F7330: @ 0x027F7330
+	arm_func_start RtcGpioTransfer
+RtcGpioTransfer: @ 0x027F7330
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -8718,8 +8718,8 @@ arm7_func_027F7330: @ 0x027F7330
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start arm7_func_027F7394
-arm7_func_027F7394: @ 0x027F7394
+	arm_func_start RtcChangeAlarmFormat12to24
+RtcChangeAlarmFormat12to24: @ 0x027F7394
 	ldr r2, [r0]
 	lsl r1, r2, #0x12
 	lsr r3, r1, #0x1a
@@ -8832,8 +8832,8 @@ arm7_func_027F7394: @ 0x027F7394
 	str r1, [r0]
 	bx lr
 
-	arm_func_start arm7_func_027F74AC
-arm7_func_027F74AC: @ 0x027F74AC
+	arm_func_start RtcChangeAlarmFormat24to12
+RtcChangeAlarmFormat24to12: @ 0x027F74AC
 	ldr r1, [r0]
 	lsl r2, r1, #0x12
 	lsr r2, r2, #0x1a
@@ -8960,7 +8960,7 @@ RTC_WriteFree: @ 0x027F75D4
 	mov r1, #0x70
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -8974,7 +8974,7 @@ RTC_ReadFree: @ 0x027F7600
 	mov r1, #0x70
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -8988,7 +8988,7 @@ RTC_WriteAdjust: @ 0x027F762C
 	mov r1, #0x30
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9002,7 +9002,7 @@ RTC_ReadAdjust: @ 0x027F7658
 	mov r1, #0x30
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9016,7 +9016,7 @@ RTC_WriteStatus2: @ 0x027F7684
 	mov r1, #0x40
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9030,7 +9030,7 @@ RTC_ReadStatus2: @ 0x027F76B0
 	mov r1, #0x40
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9044,7 +9044,7 @@ RTC_WriteStatus1: @ 0x027F76DC
 	mov r1, #0
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9058,7 +9058,7 @@ RTC_ReadStatus1: @ 0x027F7708
 	mov r1, #0
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9078,7 +9078,7 @@ RTC_WriteAlarm2: @ 0x027F7734
 	mov r1, #0x50
 	mov r2, r4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	mov r0, #1
 .L_027F7774:
 	add sp, sp, #8
@@ -9101,7 +9101,7 @@ RTC_ReadAlarm2: @ 0x027F7780
 	mov r1, #0x50
 	mov r2, r4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	mov r0, #1
 .L_027F77C0:
 	add sp, sp, #8
@@ -9125,7 +9125,7 @@ RTC_WriteAlarm1: @ 0x027F77CC
 	mov r1, #0x10
 	mov r2, r4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	mov r0, #1
 .L_027F7810:
 	add sp, sp, #8
@@ -9149,7 +9149,7 @@ RTC_ReadAlarm1: @ 0x027F781C
 	mov r1, #0x10
 	mov r2, r4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	mov r0, #1
 .L_027F7860:
 	add sp, sp, #8
@@ -9174,7 +9174,7 @@ RTC_WritePulse: @ 0x027F786C
 	mov r1, #0x10
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	mov r0, #1
 .L_027F78B4:
 	add sp, sp, #8
@@ -9199,7 +9199,7 @@ RTC_ReadPulse: @ 0x027F78C0
 	mov r1, #0x10
 	mov r2, r4
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	mov r0, #1
 .L_027F7908:
 	add sp, sp, #8
@@ -9216,7 +9216,7 @@ RTC_WriteTime: @ 0x027F7914
 	mov r1, #0x60
 	mov r2, r4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9230,7 +9230,7 @@ RTC_ReadTime: @ 0x027F7940
 	mov r1, #0x60
 	mov r2, r4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9244,7 +9244,7 @@ RTC_ReadDate: @ 0x027F796C
 	mov r1, #0x20
 	mov r2, r4
 	mov r3, #4
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9258,7 +9258,7 @@ RTC_WriteDateTime: @ 0x027F7998
 	mov r1, #0x20
 	mov r2, r4
 	mov r3, #7
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9272,7 +9272,7 @@ RTC_ReadDateTime: @ 0x027F79C4
 	mov r1, #0x20
 	mov r2, r4
 	mov r3, #7
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	pop {r4, lr}
 	bx lr
 
@@ -9307,42 +9307,42 @@ RTC_SetHourFormat: @ 0x027F79F0
 	mov r1, #0x10
 	add r2, sp, #4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	lsl r0, r4, #0x10
 	lsrs r0, r0, #0x10
 	bne .L_027F7A80
 	add r0, sp, #4
-	bl arm7_func_027F74AC
+	bl RtcChangeAlarmFormat24to12
 	b .L_027F7A88
 .L_027F7A80:
 	add r0, sp, #4
-	bl arm7_func_027F7394
+	bl RtcChangeAlarmFormat12to24
 .L_027F7A88:
 	mov r0, #6
 	mov r1, #0x10
 	add r2, sp, #4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	mov r0, #0x86
 	mov r1, #0x50
 	add r2, sp, #4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	lsl r0, r5, #0x10
 	lsrs r0, r0, #0x10
 	bne .L_027F7AC8
 	add r0, sp, #4
-	bl arm7_func_027F74AC
+	bl RtcChangeAlarmFormat24to12
 	b .L_027F7AD0
 .L_027F7AC8:
 	add r0, sp, #4
-	bl arm7_func_027F7394
+	bl RtcChangeAlarmFormat12to24
 .L_027F7AD0:
 	mov r0, #6
 	mov r1, #0x50
 	add r2, sp, #4
 	mov r3, #3
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 .L_027F7AE4:
 	add sp, sp, #0xc
 	pop {r4, r5, lr}
@@ -9362,7 +9362,7 @@ RTC_Reset: @ 0x027F7AF0
 	mov r1, #0
 	add r2, sp, #0
 	mov r3, #1
-	bl arm7_func_027F7330
+	bl RtcGpioTransfer
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr

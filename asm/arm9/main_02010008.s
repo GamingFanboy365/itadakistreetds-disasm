@@ -3004,7 +3004,7 @@ data_020124C0: @ 0x020124C0
 	.word 0x020D0600
 	.global data_020124C4
 data_020124C4: @ 0x020124C4
-	.word func_01FF8000
+	.word OS_IrqHandler
 	.global data_020124C8
 data_020124C8: @ 0x020124C8
 	.word 0x000001FF
@@ -6978,12 +6978,12 @@ WM_SetEntry: @ 0x0201599C
 	moveq r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020159E8
-func_020159E8: @ 0x020159E8
+	arm_func_start WbtGetNextSendPacketNo
+WbtGetNextSendPacketNo: @ 0x020159E8
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sb, r0
 	mov r8, r1
-	bl func_02017C08
+	bl WbtGetBlockList
 	mov r7, r0
 	cmp sb, #0x3e8
 	movlo r0, r8
@@ -7003,9 +7003,9 @@ func_020159E8: @ 0x020159E8
 	b .L_02015A74
 .L_02015A38:
 	add r8, r8, #1
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	mov r5, r0
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	ldr r2, [r7, #4]
 	mov r1, r0
 	add r0, r2, r5
@@ -7042,12 +7042,12 @@ func_020159E8: @ 0x020159E8
 data_02015AB8: @ 0x02015AB8
 	.word 0x020B9C68
 
-	arm_func_start func_02015ABC
-func_02015ABC: @ 0x02015ABC
+	arm_func_start WbtGetBlockPacketPtr
+WbtGetBlockPacketPtr: @ 0x02015ABC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
-	bl func_02017C08
+	bl WbtGetBlockList
 	mov r4, r0
 	cmp r6, #0x3e8
 	bhs .L_02015B0C
@@ -7057,7 +7057,7 @@ func_02015ABC: @ 0x02015ABC
 	beq .L_02015B04
 	cmp r0, r6
 	bne .L_02015AF8
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	mla r0, r5, r0, r4
 	pop {r4, r5, r6, pc}
 .L_02015AF8:
@@ -7075,7 +7075,7 @@ func_02015ABC: @ 0x02015ABC
 	cmp r0, r6
 	bne .L_02015B30
 	ldr r4, [r4, #0x2c]
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	mla r0, r5, r0, r4
 	pop {r4, r5, r6, pc}
 .L_02015B30:
@@ -7086,14 +7086,14 @@ func_02015ABC: @ 0x02015ABC
 	mov r0, #0
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02015B44
-func_02015B44: @ 0x02015B44
+	arm_func_start WbtInitRecvBitmap
+WbtInitRecvBitmap: @ 0x02015B44
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02017B34
+	bl WbtGetRecvPacketSize
 	mov r8, r0
 	str r6, [r7]
 	mov r2, #0
@@ -7114,15 +7114,15 @@ func_02015B44: @ 0x02015B44
 	str r5, [r7, #0x14]
 	mov r0, r6
 	str r4, [r7, #0x18]
-	bl func_020177C4
+	bl WBT_CalcPacketbitmapSize
 	mov r2, r0
 	mov r0, r5
 	mov r1, #0
 	bl MI_CpuFill8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02015BC4
-func_02015BC4: @ 0x02015BC4
+	arm_func_start WbtTestRecvBitmap
+WbtTestRecvBitmap: @ 0x02015BC4
 	ldr r2, [r0, #0x14]
 	asr r0, r1, #5
 	ldr r2, [r2, r0, lsl #2]
@@ -7132,8 +7132,8 @@ func_02015BC4: @ 0x02015BC4
 	moveq r0, #0
 	bx lr
 
-	arm_func_start func_02015BE4
-func_02015BE4: @ 0x02015BE4
+	arm_func_start WbtSetRecvBitmap
+WbtSetRecvBitmap: @ 0x02015BE4
 	ldr r2, [r0, #0x10]
 	asr r3, r1, #5
 	add r2, r2, #1
@@ -7147,8 +7147,8 @@ func_02015BE4: @ 0x02015BE4
 	str r0, [ip, r3, lsl #2]
 	bx lr
 
-	arm_func_start func_02015C14
-func_02015C14: @ 0x02015C14
+	arm_func_start WbtFindUnreceivedPacket
+WbtFindUnreceivedPacket: @ 0x02015C14
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r1, [r0, #0xc]
 	ldr r7, [r0, #4]
@@ -7191,13 +7191,13 @@ func_02015C14: @ 0x02015C14
 	mvn r0, #0
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02015CA4
-func_02015CA4: @ 0x02015CA4
+	arm_func_start WbtStoreRecvPacket
+WbtStoreRecvPacket: @ 0x02015CA4
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
 	mov r6, r2
-	bl func_02017B34
+	bl WbtGetRecvPacketSize
 	ldr r1, [r8, #4]
 	mov r4, r0
 	cmp r7, r1
@@ -7232,8 +7232,8 @@ func_02015CA4: @ 0x02015CA4
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02015D2C
-func_02015D2C: @ 0x02015D2C
+	arm_func_start WbtCallSystemCallback
+WbtCallSystemCallback: @ 0x02015D2C
 	push {r3, r4, r5, lr}
 	add r5, r0, #0x1d4
 	mov r4, #0x6c
@@ -7321,8 +7321,8 @@ func_02015D2C: @ 0x02015D2C
 	blx r1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02015E48
-func_02015E48: @ 0x02015E48
+	arm_func_start WbtCallCommandCallback
+WbtCallCommandCallback: @ 0x02015E48
 	push {r4, lr}
 	mov r4, r0
 	add ip, r4, #0x1d4
@@ -7395,8 +7395,8 @@ func_02015E48: @ 0x02015E48
 	streq r0, [r4]
 	pop {r4, pc}
 
-	arm_func_start func_02015F24
-func_02015F24: @ 0x02015F24
+	arm_func_start WbtParsePacket
+WbtParsePacket: @ 0x02015F24
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov r5, r1
@@ -7464,11 +7464,11 @@ func_02015F24: @ 0x02015F24
 	add r4, r4, #2
 	add r7, r7, #2
 	ldrh r8, [sb, #8]
-	bl func_02017C6C
+	bl WBT_GetOwnAid
 	cmp r0, fp
 	moveq r0, #0
 	beq .L_02016018
-	bl func_02017C6C
+	bl WBT_GetOwnAid
 	mov r1, #1
 	tst r8, r1, lsl r0
 	movne r0, r1
@@ -7532,7 +7532,7 @@ func_02015F24: @ 0x02015F24
 	bne .L_020160BC
 	mov r0, r6
 	mov r2, r5
-	bl func_02015E48
+	bl WbtCallCommandCallback
 .L_020160BC:
 	add sp, sp, #8
 	mov r0, r7
@@ -7558,7 +7558,7 @@ func_02015F24: @ 0x02015F24
 	mov r0, r6
 	mov r2, r5
 	mov r3, #0
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	mov r0, #2
 	strb r0, [sb]
 	add sp, sp, #8
@@ -7584,13 +7584,13 @@ func_02015F24: @ 0x02015F24
 	add r1, sb, #4
 	mov r2, #2
 	bl MI_CpuCopy8
-	bl func_02017C6C
+	bl WBT_GetOwnAid
 	cmp r0, #0
 	beq .L_02016188
 	ldrsh r0, [sb, #4]
-	bl func_02017B64
+	bl WbtSetSendPacketSize
 	ldrsh r0, [sb, #6]
-	bl func_02017B54
+	bl WbtSetRecvPacketSize
 .L_02016188:
 	ldrb r1, [sb, #1]
 	cmp r1, #2
@@ -7602,7 +7602,7 @@ func_02015F24: @ 0x02015F24
 	mov r0, r6
 	mov r2, r5
 	mov r3, #0
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	mov r0, #2
 	strb r0, [sb]
 	add sp, sp, #8
@@ -7614,7 +7614,7 @@ func_02015F24: @ 0x02015F24
 	bne .L_020161DC
 	mov r0, r6
 	mov r2, r5
-	bl func_02015E48
+	bl WbtCallCommandCallback
 .L_020161DC:
 	add sp, sp, #8
 	add r0, r7, #4
@@ -7624,7 +7624,7 @@ func_02015F24: @ 0x02015F24
 	mov r2, r5
 	mov r1, #0xf
 	mov r3, #3
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	add sp, sp, #8
 	add r0, r7, #4
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7664,7 +7664,7 @@ func_02015F24: @ 0x02015F24
 	mov r0, r6
 	mov r2, r5
 	mov r3, #0
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	mov r1, #2
 	add sp, sp, #8
 	mov r0, r7
@@ -7681,7 +7681,7 @@ func_02015F24: @ 0x02015F24
 	mov r0, r6
 	mov r2, r5
 	mov r1, #5
-	bl func_02015E48
+	bl WbtCallCommandCallback
 	b .L_020162D0
 .L_020162AC:
 	cmp r0, #6
@@ -7692,7 +7692,7 @@ func_02015F24: @ 0x02015F24
 	mov r0, r6
 	mov r2, r5
 	mov r1, #7
-	bl func_02015E48
+	bl WbtCallCommandCallback
 .L_020162D0:
 	add sp, sp, #8
 	mov r0, r7
@@ -7705,7 +7705,7 @@ func_02015F24: @ 0x02015F24
 	mov r1, #0xf
 	mov r2, r5
 	mov r3, #3
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	b .L_02016434
 .L_020162FC:
 	mov r0, r4
@@ -7761,7 +7761,7 @@ func_02015F24: @ 0x02015F24
 	ldr r0, [sp]
 	ldr r1, [sb, #0x14]
 	add r0, r2, r0
-	bl func_02015BC4
+	bl WbtTestRecvBitmap
 	cmp r0, #0
 	bne .L_020163FC
 	ldr r3, [sp, #4]
@@ -7769,21 +7769,21 @@ func_02015F24: @ 0x02015F24
 	ldr r1, [sb, #0x14]
 	ldr r2, [sb, #0x20]
 	add r0, r3, r0
-	bl func_02015CA4
+	bl WbtStoreRecvPacket
 	cmp r0, #1
 	bne .L_020163E8
 	ldr r2, [sp, #4]
 	ldr r0, [sp]
 	ldr r1, [sb, #0x14]
 	add r0, r2, r0
-	bl func_02015BE4
+	bl WbtSetRecvBitmap
 	b .L_020163FC
 .L_020163E8:
 	mov r0, r6
 	mov r2, r5
 	mov r1, #0xf
 	mov r3, #6
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 .L_020163FC:
 	add sp, sp, #8
 	mov r0, r7
@@ -7793,14 +7793,14 @@ func_02015F24: @ 0x02015F24
 	mov r1, #0xf
 	mov r2, r5
 	mov r3, #3
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	b .L_02016434
 .L_02016420:
 	mov r0, r6
 	mov r1, #0xf
 	mov r2, r5
 	mov r3, #4
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 .L_02016434:
 	cmp r7, sl
 	blt .L_02015F80
@@ -7809,13 +7809,13 @@ func_02015F24: @ 0x02015F24
 	mov r2, r5
 	mov r1, #0xf
 	mov r3, #5
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	mov r0, r7
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0201645C
-func_0201645C: @ 0x0201645C
+	arm_func_start WbtSendResSync
+WbtSendResSync: @ 0x0201645C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	mov r3, #0x6c
@@ -7835,11 +7835,11 @@ func_0201645C: @ 0x0201645C
 	cmpeq r1, #2
 	addne sp, sp, #8
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
-	bl func_02017850
+	bl WBT_NumOfRegisteredBlock
 	mov sl, r0
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	mov sb, r0
-	bl func_02017B34
+	bl WbtGetRecvPacketSize
 	str sb, [sp]
 	mov r1, r5
 	lsl r2, sl, #0x10
@@ -7847,7 +7847,7 @@ func_0201645C: @ 0x0201645C
 	str r0, [sp, #4]
 	mov r0, r7
 	ldrb r2, [r4, #2]
-	bl func_02016CF0
+	bl WbtMakePacketResSync
 	add r1, r8, r6
 	mov r2, #1
 	strb r2, [r4]
@@ -7856,8 +7856,8 @@ func_0201645C: @ 0x0201645C
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_020164F8
-func_020164F8: @ 0x020164F8
+	arm_func_start WbtSendResGetBlockDone
+WbtSendResGetBlockDone: @ 0x020164F8
 	push {r4, r5, r6, lr}
 	mov r3, #0x6c
 	mul r4, r1, r3
@@ -7877,7 +7877,7 @@ func_020164F8: @ 0x020164F8
 	mov r0, r2
 	ldrb r2, [r6, #2]
 	ldr r3, [r6, #0x10]
-	bl func_02017078
+	bl WbtMakePacketResGetBlockDone
 	mov r1, #1
 	strb r1, [r6]
 	add r1, r5, r4
@@ -7885,8 +7885,8 @@ func_020164F8: @ 0x020164F8
 	str r2, [r1, #0x23c]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02016560
-func_02016560: @ 0x02016560
+	arm_func_start WbtSendResUserData
+WbtSendResUserData: @ 0x02016560
 	push {r4, r5, r6, lr}
 	mov r3, #0x6c
 	mul r4, r1, r3
@@ -7905,7 +7905,7 @@ func_02016560: @ 0x02016560
 	popne {r4, r5, r6, pc}
 	mov r0, r2
 	ldrb r2, [r6, #2]
-	bl func_0201716C
+	bl WbtMakePacketResUserData
 	mov r1, #1
 	strb r1, [r6]
 	add r1, r5, r4
@@ -7913,8 +7913,8 @@ func_02016560: @ 0x02016560
 	str r2, [r1, #0x23c]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020165C4
-func_020165C4: @ 0x020165C4
+	arm_func_start WbtSendResGetBlock
+WbtSendResGetBlock: @ 0x020165C4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	mov r3, #0x6c
@@ -7929,7 +7929,7 @@ func_020165C4: @ 0x020165C4
 	add r6, r1, r7
 	mov fp, #0
 	bne .L_0201670C
-	bl func_02017C6C
+	bl WBT_GetOwnAid
 	cmp r0, #0
 	ldreq r8, data_02016718
 	ldrb r0, [r6, #1]
@@ -7937,13 +7937,13 @@ func_020165C4: @ 0x020165C4
 	cmp r0, #4
 	bne .L_0201670C
 	ldr r0, [r6, #0x10]
-	bl func_02017C28
+	bl WbtFindBlock
 	str r0, [sp, #0x10]
 	cmp r0, #0
 	beq .L_020166F8
 	ldr r0, [r6, #0x10]
 	ldr r1, [r6, #0x14]
-	bl func_020159E8
+	bl WbtGetNextSendPacketNo
 	mov r4, r0
 	mvn r0, #0
 	cmp r4, r0
@@ -7954,16 +7954,16 @@ func_020165C4: @ 0x020165C4
 	bne .L_02016690
 	ldr r0, [r6, #0x10]
 	mov r1, r4
-	bl func_02015ABC
+	bl WbtGetBlockPacketPtr
 	mov r5, r0
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	stm sp, {r4, r5}
 	str r0, [sp, #8]
 	ldrb r2, [r6, #2]
 	ldr r3, [r6, #0x10]
 	mov r0, sb
 	mov r1, r8
-	bl func_02016E08
+	bl WbtMakePacketResGetBlock
 	mov fp, r0
 	b .L_020166F8
 .L_02016690:
@@ -7972,14 +7972,14 @@ func_020165C4: @ 0x020165C4
 	ldr r0, [r6, #0x10]
 	str r0, [r5, #0x14]
 	str r4, [r5, #0x18]
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	strh r0, [r5, #0x20]
 	mov r3, #0
 	ldr r2, [sp, #0xc]
 	mov r0, sl
 	str r3, [r5, #0x1c]
 	mov r1, #0xd
-	bl func_02015D2C
+	bl WbtCallSystemCallback
 	ldr r2, [r5, #0x1c]
 	cmp r2, #0
 	beq .L_020166F8
@@ -7991,7 +7991,7 @@ func_020165C4: @ 0x020165C4
 	str r2, [sp, #8]
 	ldrb r2, [r6, #2]
 	ldr r3, [r5, #0x14]
-	bl func_02016E08
+	bl WbtMakePacketResGetBlock
 	mov fp, r0
 .L_020166F8:
 	mov r0, #1
@@ -8007,8 +8007,8 @@ func_020165C4: @ 0x020165C4
 data_02016718: @ 0x02016718
 	.word 0x0000FFFE
 
-	arm_func_start func_0201671C
-func_0201671C: @ 0x0201671C
+	arm_func_start WbtSendResGetBlockInfoIfFound
+WbtSendResGetBlockInfoIfFound: @ 0x0201671C
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	mov r3, #0x6c
@@ -8021,7 +8021,7 @@ func_0201671C: @ 0x0201671C
 	cmp r0, #2
 	mov r4, #0
 	bne .L_020167C4
-	bl func_02017C6C
+	bl WBT_GetOwnAid
 	cmp r0, #0
 	ldreq r7, data_020167D0
 	ldrb r0, [r5, #1]
@@ -8035,12 +8035,12 @@ func_0201671C: @ 0x0201671C
 	beq .L_0201678C
 	ldr r0, [r5, #0x10]
 	ldr r1, [r5, #0x14]
-	bl func_02015ABC
+	bl WbtGetBlockPacketPtr
 	mov r6, r0
 .L_0201678C:
 	cmp r6, #0
 	beq .L_020167C4
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	ldr r2, [r5, #0x14]
 	mov r1, r7
 	stm sp, {r2, r6}
@@ -8048,7 +8048,7 @@ func_0201671C: @ 0x0201671C
 	ldrb r2, [r5, #2]
 	ldr r3, [r5, #0x10]
 	mov r0, r8
-	bl func_02016F48
+	bl WbtMakePacketResGetBlockInfo
 	mov r1, #1
 	mov r4, r0
 	strb r1, [r5]
@@ -8060,8 +8060,8 @@ func_0201671C: @ 0x0201671C
 data_020167D0: @ 0x020167D0
 	.word 0x0000FFFF
 
-	arm_func_start func_020167D4
-func_020167D4: @ 0x020167D4
+	arm_func_start WbtSendResGetBlockInfo
+WbtSendResGetBlockInfo: @ 0x020167D4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	mov r3, #0x6c
@@ -8074,7 +8074,7 @@ func_020167D4: @ 0x020167D4
 	cmp r0, #2
 	mov r4, #0
 	bne .L_0201687C
-	bl func_02017C6C
+	bl WBT_GetOwnAid
 	cmp r0, #0
 	ldreq r8, data_02016888
 	ldrb r0, [r6, #1]
@@ -8088,12 +8088,12 @@ func_020167D4: @ 0x020167D4
 	beq .L_0201684C
 	ldr r0, [r6, #0x10]
 	ldr r1, [r6, #0x14]
-	bl func_02015ABC
+	bl WbtGetBlockPacketPtr
 	movs r5, r0
 	moveq r0, #1
 	streq r0, [r4, r7]
 .L_0201684C:
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	ldr r2, [r6, #0x14]
 	mov r1, r8
 	stm sp, {r2, r5}
@@ -8101,7 +8101,7 @@ func_020167D4: @ 0x020167D4
 	ldrb r2, [r6, #2]
 	ldr r3, [r6, #0x10]
 	mov r0, sb
-	bl func_02016F48
+	bl WbtMakePacketResGetBlockInfo
 	mov r1, #1
 	mov r4, r0
 	strb r1, [r6]
@@ -8113,8 +8113,8 @@ func_020167D4: @ 0x020167D4
 data_02016888: @ 0x02016888
 	.word 0x0000FFFF
 
-	arm_func_start func_0201688C
-func_0201688C: @ 0x0201688C
+	arm_func_start WbtMakeRequestPacket
+WbtMakeRequestPacket: @ 0x0201688C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -8148,15 +8148,15 @@ func_0201688C: @ 0x0201688C
 .L_020168D8:
 	b .L_020169B0
 .L_020168DC:
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	mov r6, r0
-	bl func_02017B34
+	bl WbtGetRecvPacketSize
 	str r0, [sp]
 	ldrh r1, [r5, #8]
 	ldrb r2, [r5, #0xc]
 	mov r0, r4
 	mov r3, r6
-	bl func_02016C6C
+	bl WbtMakePacketReqSync
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02016908:
@@ -8171,7 +8171,7 @@ func_0201688C: @ 0x0201688C
 	tst r2, r1, lsr #16
 	beq .L_02016998
 	mov r0, sb
-	bl func_02015C14
+	bl WbtFindUnreceivedPacket
 	cmp r0, r6
 	bne .L_02016958
 	ldrb r2, [r5, #0xc]
@@ -8179,7 +8179,7 @@ func_0201688C: @ 0x0201688C
 	ldr r3, [r5, #0x14]
 	mov r0, r4
 	lsr r1, r1, #0x10
-	bl func_02017004
+	bl WbtMakePacketReqGetBlockDone
 	b .L_0201698C
 .L_02016958:
 	ldrh r1, [r5, #8]
@@ -8190,12 +8190,12 @@ func_0201688C: @ 0x0201688C
 	bne .L_02016980
 	ldr r3, [r5, #0x14]
 	mov r0, r4
-	bl func_02016D84
+	bl WbtMakePacketReqGetBlock
 	b .L_0201698C
 .L_02016980:
 	ldr r3, [r5, #0x14]
 	mov r0, r4
-	bl func_02016EC4
+	bl WbtMakePacketReqGetBlockInfo
 .L_0201698C:
 	cmp r0, #0
 	addne sp, sp, #4
@@ -8214,13 +8214,13 @@ func_0201688C: @ 0x0201688C
 	str r1, [sp]
 	ldrh r1, [r5, #8]
 	ldrb r2, [r5, #0xc]
-	bl func_020170EC
+	bl WbtMakePacketReqUserData
 .L_020169CC:
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_020169D4
-func_020169D4: @ 0x020169D4
+	arm_func_start WbtStartPendingCommand
+WbtStartPendingCommand: @ 0x020169D4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r0, [r6]
@@ -8233,8 +8233,8 @@ func_020169D4: @ 0x020169D4
 	cmp r0, #0
 	moveq r0, r4
 	popeq {r3, r4, r5, r6, r7, pc}
-	bl func_02017AFC
-	bl func_02017AEC
+	bl WbtIncCommandCounter
+	bl WbtGetCommandCounter
 	ldr r1, [r6, #0x9c]
 	mov r7, r0
 	cmp r1, #0xa
@@ -8269,15 +8269,15 @@ func_020169D4: @ 0x020169D4
 	mov r2, #0x9c
 	bl MIi_CpuCopy32
 	strb r7, [r6, #0xc]
-	bl func_02017B44
+	bl WbtGetSendPacketSize
 	mov r4, r0
-	bl func_02017B34
+	bl WbtGetRecvPacketSize
 	mov r3, r4
 	str r0, [sp]
 	mov r0, r5
 	ldrh r1, [r6, #8]
 	ldrb r2, [r6, #0xc]
-	bl func_02016C6C
+	bl WbtMakePacketReqSync
 	mov r4, r0
 	b .L_02016BFC
 .L_02016A8C:
@@ -8297,7 +8297,7 @@ func_020169D4: @ 0x020169D4
 	ldr r3, [r0, #0x1c]
 	mov r0, r7
 	add r2, r7, #0x1c
-	bl func_02015B44
+	bl WbtInitRecvBitmap
 .L_02016ACC:
 	add r4, r4, #1
 	cmp r4, #0x10
@@ -8312,7 +8312,7 @@ func_020169D4: @ 0x020169D4
 	ldrb r2, [r6, #0xc]
 	ldr r3, [r6, #0x14]
 	mov r0, r5
-	bl func_02016D84
+	bl WbtMakePacketReqGetBlock
 	mov r4, r0
 	b .L_02016BFC
 .L_02016B0C:
@@ -8320,7 +8320,7 @@ func_020169D4: @ 0x020169D4
 	ldrb r2, [r6, #0xc]
 	ldr r3, [r6, #0x14]
 	mov r0, r5
-	bl func_02016EC4
+	bl WbtMakePacketReqGetBlockInfo
 	mov r4, r0
 	b .L_02016BFC
 .L_02016B28:
@@ -8341,7 +8341,7 @@ func_020169D4: @ 0x020169D4
 	ldr r2, [r0, #0x5c]
 	ldr r3, [r0, #0x1c]
 	mov r0, r4
-	bl func_02015B44
+	bl WbtInitRecvBitmap
 .L_02016B6C:
 	add r7, r7, #1
 	cmp r7, #0x10
@@ -8356,7 +8356,7 @@ func_020169D4: @ 0x020169D4
 	ldrb r2, [r6, #0xc]
 	ldr r3, [r6, #0x14]
 	mov r0, r5
-	bl func_02016D84
+	bl WbtMakePacketReqGetBlock
 	mov r4, r0
 	b .L_02016BFC
 .L_02016BAC:
@@ -8364,7 +8364,7 @@ func_020169D4: @ 0x020169D4
 	ldrb r2, [r6, #0xc]
 	ldr r3, [r6, #0x14]
 	mov r0, r5
-	bl func_02016EC4
+	bl WbtMakePacketReqGetBlockInfo
 	mov r4, r0
 	b .L_02016BFC
 .L_02016BC8:
@@ -8379,7 +8379,7 @@ func_020169D4: @ 0x020169D4
 	str r1, [sp]
 	ldrh r1, [r6, #8]
 	ldrb r2, [r6, #0xc]
-	bl func_020170EC
+	bl WbtMakePacketReqUserData
 	mov r4, r0
 .L_02016BFC:
 	mov r1, #0
@@ -8387,8 +8387,8 @@ func_020169D4: @ 0x020169D4
 	str r1, [r6, #0x9c]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02016C0C
-func_02016C0C: @ 0x02016C0C
+	arm_func_start WbtMakePacketReqWait
+WbtMakePacketReqWait: @ 0x02016C0C
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8414,8 +8414,8 @@ func_02016C0C: @ 0x02016C0C
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02016C6C
-func_02016C6C: @ 0x02016C6C
+	arm_func_start WbtMakePacketReqSync
+WbtMakePacketReqSync: @ 0x02016C6C
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8450,8 +8450,8 @@ func_02016C6C: @ 0x02016C6C
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02016CF0
-func_02016CF0: @ 0x02016CF0
+	arm_func_start WbtMakePacketResSync
+WbtMakePacketResSync: @ 0x02016CF0
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8490,8 +8490,8 @@ func_02016CF0: @ 0x02016CF0
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02016D84
-func_02016D84: @ 0x02016D84
+	arm_func_start WbtMakePacketReqGetBlock
+WbtMakePacketReqGetBlock: @ 0x02016D84
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8526,8 +8526,8 @@ func_02016D84: @ 0x02016D84
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02016E08
-func_02016E08: @ 0x02016E08
+	arm_func_start WbtMakePacketResGetBlock
+WbtMakePacketResGetBlock: @ 0x02016E08
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
@@ -8578,8 +8578,8 @@ func_02016E08: @ 0x02016E08
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02016EC4
-func_02016EC4: @ 0x02016EC4
+	arm_func_start WbtMakePacketReqGetBlockInfo
+WbtMakePacketReqGetBlockInfo: @ 0x02016EC4
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8614,8 +8614,8 @@ func_02016EC4: @ 0x02016EC4
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02016F48
-func_02016F48: @ 0x02016F48
+	arm_func_start WbtMakePacketResGetBlockInfo
+WbtMakePacketResGetBlockInfo: @ 0x02016F48
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
@@ -8666,8 +8666,8 @@ func_02016F48: @ 0x02016F48
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02017004
-func_02017004: @ 0x02017004
+	arm_func_start WbtMakePacketReqGetBlockDone
+WbtMakePacketReqGetBlockDone: @ 0x02017004
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8698,8 +8698,8 @@ func_02017004: @ 0x02017004
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02017078
-func_02017078: @ 0x02017078
+	arm_func_start WbtMakePacketResGetBlockDone
+WbtMakePacketResGetBlockDone: @ 0x02017078
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8730,8 +8730,8 @@ func_02017078: @ 0x02017078
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_020170EC
-func_020170EC: @ 0x020170EC
+	arm_func_start WbtMakePacketReqUserData
+WbtMakePacketReqUserData: @ 0x020170EC
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	mov r5, r0
@@ -8765,8 +8765,8 @@ func_020170EC: @ 0x020170EC
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_0201716C
-func_0201716C: @ 0x0201716C
+	arm_func_start WbtMakePacketResUserData
+WbtMakePacketResUserData: @ 0x0201716C
 	push {r0, r1, r2, r3}
 	push {r3, r4, lr}
 	sub sp, sp, #4
@@ -8793,12 +8793,12 @@ func_0201716C: @ 0x0201716C
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_020171D0
-func_020171D0: @ 0x020171D0
+	arm_func_start WbtMakeParentSendPacket
+WbtMakeParentSendPacket: @ 0x020171D0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r0
 	mov r6, r1
-	bl func_02017B74
+	bl WbtGetWork
 	ldr r8, data_02017350
 	mov r5, r0
 	ldr r4, [r8]
@@ -8811,7 +8811,7 @@ func_020171D0: @ 0x020171D0
 	mov r1, r4
 	mov r2, r7
 	mov r3, r6
-	bl func_02016560
+	bl WbtSendResUserData
 	cmp r0, #0
 	ldrne r1, data_02017350
 	strne r4, [r1]
@@ -8820,7 +8820,7 @@ func_020171D0: @ 0x020171D0
 	mov r1, r4
 	mov r2, r7
 	mov r3, r6
-	bl func_0201645C
+	bl WbtSendResSync
 	cmp r0, #0
 	ldrne r1, data_02017350
 	strne r4, [r1]
@@ -8829,7 +8829,7 @@ func_020171D0: @ 0x020171D0
 	mov r1, r4
 	mov r2, r7
 	mov r3, r6
-	bl func_0201671C
+	bl WbtSendResGetBlockInfoIfFound
 	cmp r0, #0
 	ldrne r1, data_02017350
 	strne r4, [r1]
@@ -8838,7 +8838,7 @@ func_020171D0: @ 0x020171D0
 	mov r1, r4
 	mov r2, r7
 	mov r3, r6
-	bl func_020164F8
+	bl WbtSendResGetBlockDone
 	cmp r0, #0
 	ldrne r1, data_02017350
 	strne r4, [r1]
@@ -8849,13 +8849,13 @@ func_020171D0: @ 0x020171D0
 	mov r0, r5
 	mov r1, r7
 	mov r2, r6
-	bl func_0201688C
+	bl WbtMakeRequestPacket
 	cmp r0, #0
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r5
 	mov r1, r7
 	mov r2, r6
-	bl func_020169D4
+	bl WbtStartPendingCommand
 	cmp r0, #0
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
 	ldr r8, data_02017350
@@ -8869,7 +8869,7 @@ func_020171D0: @ 0x020171D0
 	mov r1, r4
 	mov r2, r7
 	mov r3, r6
-	bl func_020165C4
+	bl WbtSendResGetBlock
 	cmp r0, #0
 	ldrne r1, data_02017350
 	strne r4, [r1]
@@ -8883,7 +8883,7 @@ func_020171D0: @ 0x020171D0
 	mov r1, r4
 	mov r2, r7
 	mov r3, r6
-	bl func_020167D4
+	bl WbtSendResGetBlockInfo
 	cmp r0, #0
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
 	add r4, r4, #1
@@ -8892,7 +8892,7 @@ func_020171D0: @ 0x020171D0
 	ldr r1, data_02017354
 	mov r0, r7
 	mov r2, #0
-	bl func_02016C0C
+	bl WbtMakePacketReqWait
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global data_02017350
 data_02017350: @ 0x02017350
@@ -8901,104 +8901,104 @@ data_02017350: @ 0x02017350
 data_02017354: @ 0x02017354
 	.word 0x0000FFFE
 
-	arm_func_start func_02017358
-func_02017358: @ 0x02017358
+	arm_func_start WbtParentRecvPacket
+WbtParentRecvPacket: @ 0x02017358
 	push {r4, r5, r6, lr}
 	mov r4, r2
 	mov r6, r0
 	mov r5, r1
 	cmp r4, #0
 	pople {r4, r5, r6, pc}
-	bl func_02017B74
+	bl WbtGetWork
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_02015F24
+	bl WbtParsePacket
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02017388
-func_02017388: @ 0x02017388
+	arm_func_start WbtChildRecvPacket
+WbtChildRecvPacket: @ 0x02017388
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02017B74
+	bl WbtGetWork
 	mov r2, r5
 	mov r3, r4
 	mov r1, #0
-	bl func_02015F24
+	bl WbtParsePacket
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020173AC
-func_020173AC: @ 0x020173AC
+	arm_func_start WbtMakeChildSendPacket
+WbtMakeChildSendPacket: @ 0x020173AC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
-	bl func_02017B74
+	bl WbtGetWork
 	mov r2, r6
 	mov r3, r5
 	mov r1, #0
 	mov r4, r0
-	bl func_02016560
+	bl WbtSendResUserData
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
 	mov r1, #0
-	bl func_0201645C
+	bl WbtSendResSync
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
 	mov r1, #0
-	bl func_0201671C
+	bl WbtSendResGetBlockInfoIfFound
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
 	mov r1, #0
-	bl func_020164F8
+	bl WbtSendResGetBlockDone
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
 	mov r1, #0
-	bl func_020165C4
+	bl WbtSendResGetBlock
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r2, r6
 	mov r3, r5
 	mov r1, #0
-	bl func_020167D4
+	bl WbtSendResGetBlockInfo
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r1, r6
 	mov r2, r5
-	bl func_0201688C
+	bl WbtMakeRequestPacket
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
 	mov r1, r6
 	mov r2, r5
-	bl func_020169D4
+	bl WbtStartPendingCommand
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	ldr r1, data_020174A8
 	mov r0, r6
 	mov r2, #0
-	bl func_02016C0C
+	bl WbtMakePacketReqWait
 	pop {r4, r5, r6, pc}
 	.global data_020174A8
 data_020174A8: @ 0x020174A8
 	.word 0x0000FFFF
 
-	arm_func_start func_020174AC
-func_020174AC: @ 0x020174AC
+	arm_func_start WBT_InitParent
+WBT_InitParent: @ 0x020174AC
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x9c
 	mov r7, r0
@@ -9017,10 +9017,10 @@ func_020174AC: @ 0x020174AC
 	mov r2, #1
 	mov r0, #0
 	str r2, [r1]
-	bl func_02017C5C
+	bl WBT_SetOwnAid
 	mov r0, #0
-	bl func_02017C18
-	bl func_02017B74
+	bl WbtSetBlockList
+	bl WbtGetWork
 	mov r2, #0
 	str r2, [r0]
 	strh r2, [r0, #8]
@@ -9041,12 +9041,12 @@ func_020174AC: @ 0x020174AC
 	blt .L_0201752C
 	add r0, sp, #0
 	str r1, [sp]
-	bl func_02017B8C
-	bl func_02017B20
+	bl WbtPostCommand
+	bl WbtResetCommandCounter
 	sub r0, r7, #0xe
-	bl func_02017B64
+	bl WbtSetSendPacketSize
 	sub r0, r6, #0xe
-	bl func_02017B54
+	bl WbtSetRecvPacketSize
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	add sp, sp, #0x9c
@@ -9055,8 +9055,8 @@ func_020174AC: @ 0x020174AC
 data_02017574: @ 0x02017574
 	.word 0x020D19A0
 
-	arm_func_start func_02017578
-func_02017578: @ 0x02017578
+	arm_func_start WBT_InitChild
+WBT_InitChild: @ 0x02017578
 	push {r4, r5, lr}
 	sub sp, sp, #0x9c
 	mov r5, r0
@@ -9073,10 +9073,10 @@ func_02017578: @ 0x02017578
 	mov r2, #1
 	sub r0, r2, #2
 	str r2, [r1]
-	bl func_02017C5C
+	bl WBT_SetOwnAid
 	mov r0, #0
-	bl func_02017C18
-	bl func_02017B74
+	bl WbtSetBlockList
+	bl WbtGetWork
 	mov r2, #0
 	str r2, [r0]
 	strh r2, [r0, #8]
@@ -9097,12 +9097,12 @@ func_02017578: @ 0x02017578
 	blt .L_020175F0
 	add r0, sp, #0
 	str r1, [sp]
-	bl func_02017B8C
-	bl func_02017B20
+	bl WbtPostCommand
+	bl WbtResetCommandCounter
 	mov r0, #0
-	bl func_02017B64
+	bl WbtSetSendPacketSize
 	mov r0, #0
-	bl func_02017B54
+	bl WbtSetRecvPacketSize
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	add sp, sp, #0x9c
@@ -9111,8 +9111,8 @@ func_02017578: @ 0x02017578
 data_02017638: @ 0x02017638
 	.word 0x020D19A0
 
-	arm_func_start func_0201763C
-func_0201763C: @ 0x0201763C
+	arm_func_start WBT_End
+WBT_End: @ 0x0201763C
 	push {r3, r4, lr}
 	sub sp, sp, #0x9c
 	bl OS_DisableInterrupts
@@ -9128,10 +9128,10 @@ func_0201763C: @ 0x0201763C
 	mov r2, #0
 	sub r0, r2, #1
 	str r2, [r1]
-	bl func_02017C5C
+	bl WBT_SetOwnAid
 	mov r0, #0
-	bl func_02017C18
-	bl func_02017B74
+	bl WbtSetBlockList
+	bl WbtGetWork
 	mov r2, #0
 	str r2, [r0]
 	strh r2, [r0, #8]
@@ -9152,12 +9152,12 @@ func_0201763C: @ 0x0201763C
 	blt .L_020176B0
 	add r0, sp, #0
 	str r1, [sp]
-	bl func_02017B8C
-	bl func_02017B20
+	bl WbtPostCommand
+	bl WbtResetCommandCounter
 	mvn r0, #0
-	bl func_02017B64
+	bl WbtSetSendPacketSize
 	mvn r0, #0
-	bl func_02017B54
+	bl WbtSetRecvPacketSize
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	add sp, sp, #0x9c
@@ -9166,23 +9166,23 @@ func_0201763C: @ 0x0201763C
 data_020176F8: @ 0x020176F8
 	.word 0x020D19A0
 
-	arm_func_start func_020176FC
-func_020176FC: @ 0x020176FC
+	arm_func_start WBT_MpParentSendHook
+WBT_MpParentSendHook: @ 0x020176FC
 	push {r3, lr}
 	cmp r1, #0
 	mov r2, #0
 	ble .L_02017720
 	cmp r0, #0
 	beq .L_02017720
-	bl func_020171D0
+	bl WbtMakeParentSendPacket
 	lsl r0, r0, #0x10
 	lsr r2, r0, #0x10
 .L_02017720:
 	mov r0, r2
 	pop {r3, pc}
 
-	arm_func_start func_02017728
-func_02017728: @ 0x02017728
+	arm_func_start WBT_MpParentRecvHook
+WBT_MpParentRecvHook: @ 0x02017728
 	push {r3, lr}
 	mov r3, r1
 	movs ip, r0
@@ -9193,38 +9193,38 @@ func_02017728: @ 0x02017728
 	mov r0, r2
 	mov r1, ip
 	mov r2, r3
-	bl func_02017358
+	bl WbtParentRecvPacket
 	pop {r3, pc}
 	.global data_02017758
 data_02017758: @ 0x02017758
 	.word 0x0000FFFF
 
-	arm_func_start func_0201775C
-func_0201775C: @ 0x0201775C
+	arm_func_start WBT_MpChildSendHook
+WBT_MpChildSendHook: @ 0x0201775C
 	push {r3, lr}
 	cmp r1, #0
 	pople {r3, pc}
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_020173AC
+	bl WbtMakeChildSendPacket
 	pop {r3, pc}
 
-	arm_func_start func_02017778
-func_02017778: @ 0x02017778
+	arm_func_start WBT_MpChildRecvHook
+WBT_MpChildRecvHook: @ 0x02017778
 	push {r3, lr}
 	cmp r0, #0
 	cmpne r1, #0
 	ldrne r2, data_02017798
 	cmpne r1, r2
 	popeq {r3, pc}
-	bl func_02017388
+	bl WbtChildRecvPacket
 	pop {r3, pc}
 	.global data_02017798
 data_02017798: @ 0x02017798
 	.word 0x0000FFFF
 
-	arm_func_start func_0201779C
-func_0201779C: @ 0x0201779C
+	arm_func_start WBT_AidbitmapToAid
+WBT_AidbitmapToAid: @ 0x0201779C
 	mov r2, #0
 .L_020177A0:
 	asr r1, r0, r2
@@ -9237,11 +9237,11 @@ func_0201779C: @ 0x0201779C
 	mvn r0, #0
 	bx lr
 
-	arm_func_start func_020177C4
-func_020177C4: @ 0x020177C4
+	arm_func_start WBT_CalcPacketbitmapSize
+WBT_CalcPacketbitmapSize: @ 0x020177C4
 	push {r4, r5, r6, lr}
 	mov r6, r0
-	bl func_02017B34
+	bl WbtGetRecvPacketSize
 	mov r4, r0
 	mov r0, r6
 	mov r1, r4
@@ -9260,29 +9260,29 @@ func_020177C4: @ 0x020177C4
 	lsl r0, r0, #2
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02017814
-func_02017814: @ 0x02017814
+	arm_func_start WBT_SetPacketSize
+WBT_SetPacketSize: @ 0x02017814
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02017B74
+	bl WbtGetWork
 	ldr r0, [r0]
 	cmp r0, #4
 	cmpne r0, #6
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
 	sub r0, r5, #0xe
-	bl func_02017B64
+	bl WbtSetSendPacketSize
 	sub r0, r4, #0xe
-	bl func_02017B54
+	bl WbtSetRecvPacketSize
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02017850
-func_02017850: @ 0x02017850
+	arm_func_start WBT_NumOfRegisteredBlock
+WBT_NumOfRegisteredBlock: @ 0x02017850
 	push {r4, lr}
 	mov r4, #0
-	bl func_02017C08
+	bl WbtGetBlockList
 	cmp r0, #0
 	beq .L_02017874
 .L_02017864:
@@ -9294,8 +9294,8 @@ func_02017850: @ 0x02017850
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_0201787C
-func_0201787C: @ 0x0201787C
+	arm_func_start WBT_RegisterBlock
+WBT_RegisterBlock: @ 0x0201787C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	mov r6, r1
@@ -9303,14 +9303,14 @@ func_0201787C: @ 0x0201787C
 	mov r8, r3
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl func_02017C08
+	bl WbtGetBlockList
 	cmp r0, #0
 	bne .L_020178B0
 	mov r0, r7
-	bl func_02017C18
+	bl WbtSetBlockList
 	b .L_020178D4
 .L_020178B0:
-	bl func_02017C08
+	bl WbtGetBlockList
 	ldr r1, [r0, #0x28]
 	cmp r1, #0
 	beq .L_020178D0
@@ -9350,13 +9350,13 @@ func_0201787C: @ 0x0201787C
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02017938
-func_02017938: @ 0x02017938
+	arm_func_start WBT_UnregisterBlock
+WBT_UnregisterBlock: @ 0x02017938
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	bl OS_DisableInterrupts
 	mov r5, r0
-	bl func_02017C08
+	bl WbtGetBlockList
 	movs r4, r0
 	bne .L_02017964
 	mov r0, r5
@@ -9368,7 +9368,7 @@ func_02017938: @ 0x02017938
 	cmp r0, r7
 	bne .L_02017988
 	ldr r0, [r4, #0x28]
-	bl func_02017C18
+	bl WbtSetBlockList
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	mov r0, r4
@@ -9398,8 +9398,8 @@ func_02017938: @ 0x02017938
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_020179D8
-func_020179D8: @ 0x020179D8
+	arm_func_start WBT_RequestSync
+WBT_RequestSync: @ 0x020179D8
 	stmdb sp!, {lr}
 	sub sp, sp, #0x9c
 	strh r0, [sp, #8]
@@ -9407,12 +9407,12 @@ func_020179D8: @ 0x020179D8
 	add r0, sp, #0
 	str r2, [sp]
 	str r1, [sp, #0x10]
-	bl func_02017B8C
+	bl WbtPostCommand
 	add sp, sp, #0x9c
 	ldm sp!, {pc}
 
-	arm_func_start func_02017A00
-func_02017A00: @ 0x02017A00
+	arm_func_start WBT_GetBlockInfo
+WBT_GetBlockInfo: @ 0x02017A00
 	stmdb sp!, {lr}
 	sub sp, sp, #0x9c
 	str r1, [sp, #0x14]
@@ -9427,12 +9427,12 @@ func_02017A00: @ 0x02017A00
 	str ip, [sp, #0x18]
 	bl MIi_CpuCopy32
 	add r0, sp, #0
-	bl func_02017B8C
+	bl WbtPostCommand
 	add sp, sp, #0x9c
 	ldm sp!, {pc}
 
-	arm_func_start func_02017A44
-func_02017A44: @ 0x02017A44
+	arm_func_start WBT_GetBlock
+WBT_GetBlock: @ 0x02017A44
 	stmdb sp!, {lr}
 	sub sp, sp, #0x9c
 	ldr ip, [sp, #0xa4]
@@ -9451,12 +9451,12 @@ func_02017A44: @ 0x02017A44
 	mov r2, #0x40
 	bl MIi_CpuCopy32
 	add r0, sp, #0
-	bl func_02017B8C
+	bl WbtPostCommand
 	add sp, sp, #0x9c
 	ldm sp!, {pc}
 
-	arm_func_start func_02017A98
-func_02017A98: @ 0x02017A98
+	arm_func_start WBT_PutUserData
+WBT_PutUserData: @ 0x02017A98
 	push {r3, r4, lr}
 	sub sp, sp, #0x9c
 	movs r4, r2
@@ -9477,12 +9477,12 @@ func_02017A98: @ 0x02017A98
 	bl MI_CpuCopy8
 	add r0, sp, #0
 	strb r4, [sp, #0x1d]
-	bl func_02017B8C
+	bl WbtPostCommand
 	add sp, sp, #0x9c
 	pop {r3, r4, pc}
 
-	arm_func_start func_02017AEC
-func_02017AEC: @ 0x02017AEC
+	arm_func_start WbtGetCommandCounter
+WbtGetCommandCounter: @ 0x02017AEC
 	ldr r0, data_02017AF8
 	ldrb r0, [r0]
 	bx lr
@@ -9490,8 +9490,8 @@ func_02017AEC: @ 0x02017AEC
 data_02017AF8: @ 0x02017AF8
 	.word 0x020D19A4
 
-	arm_func_start func_02017AFC
-func_02017AFC: @ 0x02017AFC
+	arm_func_start WbtIncCommandCounter
+WbtIncCommandCounter: @ 0x02017AFC
 	ldr r0, data_02017B1C
 	ldrb r1, [r0]
 	add r1, r1, #1
@@ -9504,8 +9504,8 @@ func_02017AFC: @ 0x02017AFC
 data_02017B1C: @ 0x02017B1C
 	.word 0x020D19A4
 
-	arm_func_start func_02017B20
-func_02017B20: @ 0x02017B20
+	arm_func_start WbtResetCommandCounter
+WbtResetCommandCounter: @ 0x02017B20
 	ldr r0, data_02017B30
 	mov r1, #0
 	strb r1, [r0]
@@ -9514,8 +9514,8 @@ func_02017B20: @ 0x02017B20
 data_02017B30: @ 0x02017B30
 	.word 0x020D19A4
 
-	arm_func_start func_02017B34
-func_02017B34: @ 0x02017B34
+	arm_func_start WbtGetRecvPacketSize
+WbtGetRecvPacketSize: @ 0x02017B34
 	ldr r0, data_02017B40
 	ldrsh r0, [r0, #2]
 	bx lr
@@ -9523,8 +9523,8 @@ func_02017B34: @ 0x02017B34
 data_02017B40: @ 0x02017B40
 	.word 0x020D19A4
 
-	arm_func_start func_02017B44
-func_02017B44: @ 0x02017B44
+	arm_func_start WbtGetSendPacketSize
+WbtGetSendPacketSize: @ 0x02017B44
 	ldr r0, data_02017B50
 	ldrsh r0, [r0, #4]
 	bx lr
@@ -9532,8 +9532,8 @@ func_02017B44: @ 0x02017B44
 data_02017B50: @ 0x02017B50
 	.word 0x020D19A4
 
-	arm_func_start func_02017B54
-func_02017B54: @ 0x02017B54
+	arm_func_start WbtSetRecvPacketSize
+WbtSetRecvPacketSize: @ 0x02017B54
 	ldr r1, data_02017B60
 	strh r0, [r1, #2]
 	bx lr
@@ -9541,8 +9541,8 @@ func_02017B54: @ 0x02017B54
 data_02017B60: @ 0x02017B60
 	.word 0x020D19A4
 
-	arm_func_start func_02017B64
-func_02017B64: @ 0x02017B64
+	arm_func_start WbtSetSendPacketSize
+WbtSetSendPacketSize: @ 0x02017B64
 	ldr r1, data_02017B70
 	strh r0, [r1, #4]
 	bx lr
@@ -9550,24 +9550,24 @@ func_02017B64: @ 0x02017B64
 data_02017B70: @ 0x02017B70
 	.word 0x020D19A4
 
-	arm_func_start func_02017B74
-func_02017B74: @ 0x02017B74
+	arm_func_start WbtGetWork
+WbtGetWork: @ 0x02017B74
 	ldr r0, data_02017B7C
 	bx lr
 	.global data_02017B7C
 data_02017B7C: @ 0x02017B7C
 	.word 0x020D19B0
 
-	arm_func_start func_02017B80
-func_02017B80: @ 0x02017B80
+	arm_func_start WbtGetPostedCommand
+WbtGetPostedCommand: @ 0x02017B80
 	ldr r0, data_02017B88
 	bx lr
 	.global data_02017B88
 data_02017B88: @ 0x02017B88
 	.word 0x020D1A4C
 
-	arm_func_start func_02017B8C
-func_02017B8C: @ 0x02017B8C
+	arm_func_start WbtPostCommand
+WbtPostCommand: @ 0x02017B8C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	bl OS_DisableInterrupts
@@ -9580,7 +9580,7 @@ func_02017B8C: @ 0x02017B8C
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 .L_02017BB8:
-	bl func_02017B80
+	bl WbtGetPostedCommand
 	cmp r0, #0
 	beq .L_02017BD0
 	ldr r0, [r0]
@@ -9607,8 +9607,8 @@ data_02017C00: @ 0x02017C00
 data_02017C04: @ 0x02017C04
 	.word 0x020D1A4C
 
-	arm_func_start func_02017C08
-func_02017C08: @ 0x02017C08
+	arm_func_start WbtGetBlockList
+WbtGetBlockList: @ 0x02017C08
 	ldr r0, data_02017C14
 	ldr r0, [r0, #8]
 	bx lr
@@ -9616,8 +9616,8 @@ func_02017C08: @ 0x02017C08
 data_02017C14: @ 0x02017C14
 	.word 0x020D19A4
 
-	arm_func_start func_02017C18
-func_02017C18: @ 0x02017C18
+	arm_func_start WbtSetBlockList
+WbtSetBlockList: @ 0x02017C18
 	ldr r1, data_02017C24
 	str r0, [r1, #8]
 	bx lr
@@ -9625,11 +9625,11 @@ func_02017C18: @ 0x02017C18
 data_02017C24: @ 0x02017C24
 	.word 0x020D19A4
 
-	arm_func_start func_02017C28
-func_02017C28: @ 0x02017C28
+	arm_func_start WbtFindBlock
+WbtFindBlock: @ 0x02017C28
 	push {r4, lr}
 	mov r4, r0
-	bl func_02017C08
+	bl WbtGetBlockList
 	cmp r0, #0
 	beq .L_02017C54
 .L_02017C3C:
@@ -9643,8 +9643,8 @@ func_02017C28: @ 0x02017C28
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_02017C5C
-func_02017C5C: @ 0x02017C5C
+	arm_func_start WBT_SetOwnAid
+WBT_SetOwnAid: @ 0x02017C5C
 	ldr r1, data_02017C68
 	str r0, [r1]
 	bx lr
@@ -9652,8 +9652,8 @@ func_02017C5C: @ 0x02017C5C
 data_02017C68: @ 0x02017C68
 	.word 0x020B9C78
 
-	arm_func_start func_02017C6C
-func_02017C6C: @ 0x02017C6C
+	arm_func_start WBT_GetOwnAid
+WBT_GetOwnAid: @ 0x02017C6C
 	ldr r0, data_02017C78
 	ldr r0, [r0]
 	bx lr

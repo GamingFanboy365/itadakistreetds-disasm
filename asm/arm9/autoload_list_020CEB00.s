@@ -4,7 +4,7 @@
 
 	.section .autoload_list, "a"
 
-	.word func_01FF8000
+	.word OS_IrqHandler
 	.word 0x000006C0
 	.word 0x00000000
 	.word 0x027E0000

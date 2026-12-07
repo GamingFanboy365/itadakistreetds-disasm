@@ -231,8 +231,8 @@ arm9 02010138 PM_GetLCDPower               # POWCNT bit 0
 arm9 02010174 PMi_SetLCDPower           # (sw, ...) PM_SetLCDPower body; 7-tick guard for ON
 
 # --- DMA / IPC internals (no documented SDK name) -------------------------------
-arm9 01FF8524 Dma_SetParams                # (ch, src, dst, ctrl) IRQs off; ch 0 gets a dummy re-trigger
-arm9 01FF85B8 Dma_SetParamsNoIrqGuard      # same, without disabling IRQs
+arm9 01FF8524 MIi_DmaSetParams_wait        # [A] NitroSDK mi_dma.c, same instructions as the reference object: (ch, src, dst, ctrl) IRQs off; ch 0 gets a dummy re-trigger
+arm9 01FF85B8 MIi_DmaSetParams_wait_noInt  # [A] NitroSDK mi_dma.c, same instructions as the reference object; MIi_DmaSetParams_wait without disabling IRQs
 arm9 0200A12C MIi_CheckAnotherAutoDMA    # [A] pokeheartgold NitroSDK/NitroSystem byte match; OS_Terminate if another channel uses a clashing auto mode
 arm9 0200BA7C PXI_InitFifo                 # IPC FIFO init, recv IRQ (bit 18) handler
 arm9 0200BC74 PXIi_HandlerRecvFifoNotEmpty
@@ -10198,27 +10198,27 @@ arm9 0204CB58 MbParent_SetErrorCallback   # +4: called on MB_COMM_PSTATE_ERROR
 arm9 0204CB68 MbParent_SetRequestCallback # +0: called on MB_COMM_PSTATE_REQUESTED
 arm9 0204CB78 MbParent_SetChildMac        # (aid, MAC or NULL): copies the 6 bytes to the child entry +0x16, NULL clears them
 arm9 0204A2C8 WirelessFs_WakeReadThread   # tail OS_WakeupThreadDirect(0x021B5628, the thread created by WirelessFs_StartReadThread)
-arm9 0204A2DC WirelessFs_ReadThreadProc   # OS_CreateThread proc: sleeps until a request is queued at work+0x8848 (exits when state +0xC is 0); state-1 requests: func_0200DC58(file, +0x90, +0x94) and FS_ReadFile 2 x 0x400 to +0xC0; others FS_CloseFile + WirelessFs_FreeRequest
+arm9 0204A2DC WirelessFs_ReadThreadProc   # OS_CreateThread proc: sleeps until a request is queued at work+0x8848 (exits when state +0xC is 0); state-1 requests: FS_CreateFileFromRom(file, +0x90, +0x94) and FS_ReadFile 2 x 0x400 to +0xC0; others FS_CloseFile + WirelessFs_FreeRequest
 arm9 0204A408 WirelessFs_StartReadThread  # OS_CreateThread(0x021B5628, WirelessFs_ReadThreadProc, 0x021B5228, stack 0x400, priority 15) + OS_WakeupThreadDirect
 arm9 0204A45C WirelessFs_StopReadThread   # OS_WakeupThreadDirect + OS_JoinThread until OS_IsThreadTerminated; caller WirelessFs_End
 arm9 0204A490 WirelessFs_ArchiveReadTable # FS_LoadArchive read callback: MI_CpuCopy8 from the table memory, FS_RESULT_SUCCESS
 arm9 0204A4A8 WirelessFs_ArchiveWriteTable  # FS_LoadArchive write callback: returns 1 (FS_RESULT_FAILURE)
 arm9 0204A4B0 WirelessFs_RomArchiveProc   # FS_SetArchiveProc proc for "rom": READFILE -> 5 (FS_RESULT_ERROR) unless WirelessFs_GetState is 2, length 0 -> SUCCESS, else WirelessFs_RequestFileRead + 6 (FS_RESULT_PROC_ASYNC); WRITEFILE -> 4 (UNSUPPORTED); others 8 (PROC_UNKNOWN)
 arm9 0204A510 WirelessFs_LoadRomTable     # (FSFile or NULL, flag): ROM header from CARD_GetRomHeader or the file; FNT/FAT/OVT9/OVT7 (+0x40..+0x5C) read into an allocator buffer, stored at work +0x20, size +0x24
-arm9 0204A88C WirelessFs_ReplaceRomArchive  # (table): FS_FindArchive("rom"), FS_UnloadArchive, FS_SetArchiveProc(WirelessFs_RomArchiveProc, all), FS_LoadArchive with the received FNT/FAT and WirelessFs_ArchiveReadTable/WriteTable, func_0200E2B4 for both overlay tables
+arm9 0204A88C WirelessFs_ReplaceRomArchive  # (table): FS_FindArchive("rom"), FS_UnloadArchive, FS_SetArchiveProc(WirelessFs_RomArchiveProc, all), FS_LoadArchive with the received FNT/FAT and WirelessFs_ArchiveReadTable/WriteTable, FS_AttachOverlayTable for both overlay tables
 arm9 0204AD90 WirelessFs_QueueFileRead    # (requests, offset, length): finds a state-1 request with the same +0x90/+0x94, else WirelessFs_AllocRequest, stores them and WirelessFs_WakeReadThread
 arm9 0204AE34 WirelessFs_MoveListNode     # (u32 *from, u32 *to, node) with IRQs off: unlinks node from the singly linked list *from and pushes it onto *to
 arm9 0204AEAC WirelessFs_AllocRequest     # takes the head of the free list +0x8400, moves it to +0x8408, state +0x80 = 1, count +0x8424 += 1
 arm9 0204AF48 WirelessFs_FreeRequest      # (requests, node): +0x8408 list back to the free list +0x8400, state +0x80 = 0, count +0x8424 -= 1
 arm9 0204AF84 WirelessFs_RequestFileRead  # (FSFile): WirelessFs_ReallocRecvBitmap(length +0x38), work +0x1C = file, func_0204A9A0(0, 1, table base + file +0x2C, length); OS_Terminate on failure; caller WirelessFs_RomArchiveProc
-arm9 0204AFDC WirelessFs_SendMpData       # WM_SetMPDataToPortEx(WirelessFs_OnSendMpData, 0, work+0x40, size from func_020176FC (parent) / func_0201775C (child), 0xFFFF, port +0x30, 3); +8 = sending
+arm9 0204AFDC WirelessFs_SendMpData       # WM_SetMPDataToPortEx(WirelessFs_OnSendMpData, 0, work+0x40, size from WBT_MpParentSendHook (parent) / WBT_MpChildSendHook (child), 0xFFFF, port +0x30, 3); +8 = sending
 arm9 0204B09C WirelessFs_OnSendMpData     # WM_SetMPDataToPortEx callback: +4 = 1, func_0204AA18, WirelessFs_SendMpData
-arm9 0204B0CC WirelessFs_PortCallback     # WM_SetPortCallback callback (WirelessFs_InitWork): CONNECTED -> WirelessFs_SendMpData on the parent; DISCONNECTED clears the aid in +0x8858; PORT_RECV sets it and passes the data to func_02017728 (parent) / func_02017778 (child)
+arm9 0204B0CC WirelessFs_PortCallback     # WM_SetPortCallback callback (WirelessFs_InitWork): CONNECTED -> WirelessFs_SendMpData on the parent; DISCONNECTED clears the aid in +0x8858; PORT_RECV sets it and passes the data to WBT_MpParentRecvHook (parent) / WBT_MpChildRecvHook (child)
 arm9 0204B5A4 WirelessFs_ReallocRecvBitmap  # (ctx, length; < 0 = the stored maximum +0xB08): when larger, frees +0xB00 and allocates a bitmap for length / (packet size +0x28 - 0xE) packets via the allocator +0x14/+0x18; +0x80 = it
 arm9 0204B9B0 WirelessFs_InitWork         # (port, ?, allocator func, allocator arg): allocates the 0x8880-byte work (0x021B56F0+4), stores port +0x30, allocator +0x14/+0x18, +0x2C = 0xE, WM_SetPortCallback(port, WirelessFs_PortCallback)
-arm9 0204BA54 WirelessFs_StartParent      # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 1, request nodes of 0x8C0 bytes, func_020174AC(.., func_0204B1C4), WirelessFs_LoadRomTable, func_0201787C, state +0xC = 1, WirelessFs_StartReadThread; caller MbParentComm_StartWirelessParent
-arm9 0204BC48 WirelessFs_StartChild       # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 0, 16 slots of 0x28 bytes, func_02017578(func_0204B670), state +0xC = 1; caller MbChildComm_Start
-arm9 0204BDA0 WirelessFs_End              # frees the table +0x20; child FS_NotifyArchiveAsyncEnd(+0x1C, 5 = FS_RESULT_ERROR), parent WirelessFs_StopReadThread; func_0201763C, WM_SetPortCallback(port, NULL), frees the work, clears 0x021B56F0+4/+8
+arm9 0204BA54 WirelessFs_StartParent      # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 1, request nodes of 0x8C0 bytes, WBT_InitParent(.., func_0204B1C4), WirelessFs_LoadRomTable, WBT_RegisterBlock, state +0xC = 1, WirelessFs_StartReadThread; caller MbParentComm_StartWirelessParent
+arm9 0204BC48 WirelessFs_StartChild       # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 0, 16 slots of 0x28 bytes, WBT_InitChild(func_0204B670), state +0xC = 1; caller MbChildComm_Start
+arm9 0204BDA0 WirelessFs_End              # frees the table +0x20; child FS_NotifyArchiveAsyncEnd(+0x1C, 5 = FS_RESULT_ERROR), parent WirelessFs_StopReadThread; WBT_End, WM_SetPortCallback(port, NULL), frees the work, clears 0x021B56F0+4/+8
 arm9 0204BEFC WirelessFs_GetState         # work (0x021B56F0+4) +0xC, 0 without work; WirelessFs_RomArchiveProc requires 2
 arm9 0204BF18 WirelessFs_SetChildBitmap   # (bitmap): bitmap & ~1 (aid 0 cleared) -> work +0x8850 with IRQs off
 arm9 0205BF5C NNS_FndGetNthListObject   # [B] list.c order: follows NNS_FndGetPrevListObject (0205BF48); (list, index) loop calling NNS_FndGetNextListObject until the index; callers BoardMenu_*
@@ -10627,3 +10627,176 @@ arm9 020AF23C CasinoWin_StaticInit   # arm9 sinit[5]: CasinoWin_Construct(0x021B
 arm9 020AF268 GameData_StaticInit   # arm9 sinit[6]: vtable 0x020BB334 on the 4 players (0x021BA8EC, 0x2C8), 0x020BD740 on the extra charas (0x2D8), WifiData_Construct(+0x37B0), GameData_StaticDestruct registered
 arm9 020AF2E4 SceneCommError_StaticInit   # arm9 sinit[7]: MsgPanel_Construct(0x021BF0A4) + MsgPanel_Destruct; 0x021BEFEC +0x70 (CommErrMsg 0x021BF05C) vtable 0x020BA5D4, func_02034094 registered
 arm9 020AF340 SceneTradePartnerLost_StaticInit   # arm9 sinit[8]: MsgPanel_Construct(0x021BF24C), SceneTradePartnerLost_StaticDestruct registered for 0x021BF248
+
+# ===== NitroSDK leftovers: arm9 WBT (old single-file version; descriptive names where no source exists), MB game-info/fake-child, OS/FS/MI; arm7 WM valarm/port, flash, RTC, SPI, TP, PM, MIC, CTRDG, SND, OS, syscall veneers =====
+arm9 020159E8 WbtGetNextSendPacketNo   # old WBT (wbt.c, no matching reference source; newer wbt_context.c differs), descriptive: (block id, packet no) -> next packet index of a registered block (count from WbtGetSendPacketSize), skipping the two last sent kept at 0x020B9C68; -1 if the id is not in the block list; ids < 1000 (WBT_NUM_MAX_BLOCK_INFO_ID) returned as is; caller WbtSendResGetBlock
+arm9 02015ABC WbtGetBlockPacketPtr   # old WBT, descriptive: (block id, packet no) -> address of that packet's data; id < 1000 indexes the block-info list entries, otherwise the block's data pointer (+0x2C) + no * WbtGetSendPacketSize; NULL if not found
+arm9 02015B44 WbtInitRecvBitmap   # old WBT, descriptive: (state, total size, bitmap, recv buffer): stores size, packet count = ceil(size / WbtGetRecvPacketSize), bitmap +0x14, buffer +0x18, clears the bitmap (length from WBT_CalcPacketbitmapSize); caller WbtStartPendingCommand
+arm9 02015BC4 WbtTestRecvBitmap   # old WBT, descriptive: (state, packet no): tests bit no of the bitmap at +0x14; caller WbtParsePacket
+arm9 02015BE4 WbtSetRecvBitmap   # old WBT, descriptive: (state, packet no): sets the bit, received count +0x10 += 1, last packet +0xC = no; caller WbtParsePacket
+arm9 02015C14 WbtFindUnreceivedPacket   # old WBT, descriptive: scans the bitmap (+0x14) from last packet +0xC + 1 with wrap for the first clear bit, stores it at +8; -1 when all received; caller WbtMakeRequestPacket
+arm9 02015CA4 WbtStoreRecvPacket   # old WBT, descriptive: (state, packet no, data): MI_CpuCopy8 of one packet (WbtGetRecvPacketSize, remainder for the last) into the recv buffer +0x18 at no * size; FALSE if no >= count +4
+arm9 02015D2C WbtCallSystemCallback   # old WBT, descriptive: (work, command, aid, ...): fills the callback block at work+0x138 (event 0xC = WBT_CMD_SYSTEM_CALLBACK, command, peer bit) and calls the callback +0x148 stored by WBT_InitParent/WBT_InitChild; command 0xD (WBT_CMD_PREPARE_SEND_DATA) / 8 / 2 / 10 cases
+arm9 02015E48 WbtCallCommandCallback   # old WBT, descriptive: (work, event, aid): clears the aid bit from the current command's target bitmap +8, stores the event, calls the command callback +0x10; current command +0 = 0 when no target is left; caller WbtParsePacket
+arm9 02015F24 WbtParsePacket   # old WBT, descriptive: (work, aid, buf, size): walks the received packet by command byte 1..10 (WBT_CMD_REQ_WAIT..REQ_USER_DATA), uses WbtTest/SetRecvBitmap, WbtStoreRecvPacket, WbtCallSystemCallback, WbtCallCommandCallback; callers WbtParentRecvPacket/WbtChildRecvPacket
+arm9 0201645C WbtSendResSync   # old WBT, descriptive: peer state 2 with request 2 (WBT_CMD_REQ_SYNC) -> WbtMakePacketResSync(count WBT_NumOfRegisteredBlock, send/recv packet sizes)
+arm9 020164F8 WbtSendResGetBlockDone   # old WBT, descriptive: peer request 8 (REQ_GET_BLOCK_DONE) -> WbtMakePacketResGetBlockDone
+arm9 02016560 WbtSendResUserData   # old WBT, descriptive: peer request 10 (REQ_USER_DATA) -> WbtMakePacketResUserData
+arm9 020165C4 WbtSendResGetBlock   # old WBT, descriptive: peer request 4 (REQ_GET_BLOCK): WbtFindBlock, WbtGetNextSendPacketNo, WbtGetBlockPacketPtr or WbtCallSystemCallback(0xD = PREPARE_SEND_DATA) when the block has no data pointer, then WbtMakePacketResGetBlock
+arm9 0201671C WbtSendResGetBlockInfoIfFound   # old WBT, descriptive: peer request 6 (REQ_GET_BLOCKINFO): WbtMakePacketResGetBlockInfo only when WbtGetBlockPacketPtr finds the entry (compare WbtSendResGetBlockInfo)
+arm9 020167D4 WbtSendResGetBlockInfo   # old WBT, descriptive: peer request 6: WbtMakePacketResGetBlockInfo also with a NULL entry, marking work+0x23C per aid
+arm9 0201688C WbtMakeRequestPacket   # old WBT, descriptive: by the current command (2 SYNC, 4 GET_BLOCK, 6 GET_BLOCKINFO, 10 USER_DATA) builds the request packet; per target aid WbtFindUnreceivedPacket, all received -> WbtMakePacketReqGetBlockDone
+arm9 020169D4 WbtStartPendingCommand   # old WBT, descriptive: when no command is current (+0) and one is posted (+0x9C): WbtIncCommandCounter, copies the 0x9C-byte command to current, WbtInitRecvBitmap per aid, builds the first request packet, clears the posted slot
+arm9 02016C0C WbtMakePacketReqWait   # old WBT, descriptive: variadic packet writer, command byte 1 (WBT_CMD_REQ_WAIT) + u16 target + u8 counter, returns 4
+arm9 02016C6C WbtMakePacketReqSync   # old WBT, descriptive: command byte 2 (WBT_CMD_REQ_SYNC) + two u16 packet sizes, returns 8
+arm9 02016CF0 WbtMakePacketResSync   # old WBT, descriptive: command byte 3 (WBT_CMD_RES_SYNC) + three u16, returns 10
+arm9 02016D84 WbtMakePacketReqGetBlock   # old WBT, descriptive: command byte 4 (WBT_CMD_REQ_GET_BLOCK) + u32 id + u32 packet no, returns 12
+arm9 02016E08 WbtMakePacketResGetBlock   # old WBT, descriptive: command byte 5 (WBT_CMD_RES_GET_BLOCK) + id, packet no and packet data
+arm9 02016EC4 WbtMakePacketReqGetBlockInfo   # old WBT, descriptive: command byte 6 (WBT_CMD_REQ_GET_BLOCKINFO), returns 12
+arm9 02016F48 WbtMakePacketResGetBlockInfo   # old WBT, descriptive: command byte 7 (WBT_CMD_RES_GET_BLOCKINFO) + packet data
+arm9 02017004 WbtMakePacketReqGetBlockDone   # old WBT, descriptive: command byte 8 (WBT_CMD_REQ_GET_BLOCK_DONE) + u32 id, returns 8
+arm9 02017078 WbtMakePacketResGetBlockDone   # old WBT, descriptive: command byte 9 (WBT_CMD_RES_GET_BLOCK_DONE) + u32 id, returns 8
+arm9 020170EC WbtMakePacketReqUserData   # old WBT, descriptive: command byte 10 (WBT_CMD_REQ_USER_DATA) + u8 size + 9 data bytes (WBT_SIZE_USER_DATA), returns 14
+arm9 0201716C WbtMakePacketResUserData   # old WBT, descriptive: command byte 11 (WBT_CMD_RES_USER_DATA), returns 4
+arm9 020171D0 WbtMakeParentSendPacket   # old WBT, descriptive: round-robin over aids 1..15 (last at 0x020B9C74) through the WbtSendRes* replies, then WbtMakeRequestPacket / WbtStartPendingCommand, else WbtMakePacketReqWait(0xFFFE); caller WBT_MpParentSendHook
+arm9 02017358 WbtParentRecvPacket   # old WBT, descriptive: (aid, buf, size > 0) -> WbtParsePacket(work, aid, buf, size); caller WBT_MpParentRecvHook
+arm9 02017388 WbtChildRecvPacket   # old WBT, descriptive: (buf, size) -> WbtParsePacket(work, 0, buf, size); caller WBT_MpChildRecvHook
+arm9 020173AC WbtMakeChildSendPacket   # old WBT, descriptive: as WbtMakeParentSendPacket for aid 0 only, fallback WbtMakePacketReqWait(0xFFFF); caller WBT_MpChildSendHook
+arm9 020174AC WBT_InitParent   # [B] wbt_api.c (logic agrees, older single-file version): (send size, recv size, callback); once-only flag 0x020D19A0 under OS_DisableInterrupts, WBT_SetOwnAid(0), clears block list and work, callback -> work+0x148, packet sizes - 14 (WBT_PACKET_SIZE_MIN); caller WirelessFs_StartParent
+arm9 02017578 WBT_InitChild   # [B] wbt_api.c: (callback); same once-only flag, WBT_SetOwnAid(-1), callback -> work+0x148, packet sizes 0; caller WirelessFs_StartChild
+arm9 0201763C WBT_End   # [B] wbt_api.c: flag 1 -> 0, WBT_SetOwnAid(-1), clears work and callback, packet sizes -1; caller WirelessFs_End
+arm9 020176FC WBT_MpParentSendHook   # [B] wbt_api.c: (sendbuf, size > 0) -> WbtMakeParentSendPacket, returns the length; caller WirelessFs_SendMpData (parent)
+arm9 02017728 WBT_MpParentRecvHook   # [B] wbt_api.c: (buf, size, aid), ignores size 0 / 0xFFFF -> WbtParentRecvPacket; caller WirelessFs_PortCallback
+arm9 0201775C WBT_MpChildSendHook   # [B] wbt_api.c: (sendbuf, size > 0) -> WbtMakeChildSendPacket; caller WirelessFs_SendMpData (child)
+arm9 02017778 WBT_MpChildRecvHook   # [B] wbt_api.c: (buf, size), ignores size 0 / 0xFFFF -> WbtChildRecvPacket; caller WirelessFs_PortCallback
+arm9 0201779C WBT_AidbitmapToAid   # [B] wbt_api.c: index of the lowest set bit of 16, -1 if none; callers WFS callbacks func_0204B1C4 / func_0204B670
+arm9 020177C4 WBT_CalcPacketbitmapSize   # [B] wbt_api.c: (block size) -> ceil(size / recv packet size) bits rounded to u32 words, in bytes
+arm9 02017814 WBT_SetPacketSize   # [B] wbt_api.c: (send, recv): FALSE while the current command is 4/6 (REQ_GET_BLOCK / REQ_GET_BLOCKINFO), else stores both - 14, TRUE; caller func_0204AA18 (WFS)
+arm9 02017850 WBT_NumOfRegisteredBlock   # [B] wbt_api.c: counts the block list (next at +0x28); caller WbtSendResSync
+arm9 0201787C WBT_RegisterBlock   # [B] wbt_api.c: (list, id, user_id, data, size, permission): appends to the block list under OS_DisableInterrupts, copies 32 bytes of user id (WBT_USER_ID_LEN), returns TRUE; caller WirelessFs_StartParent
+arm9 02017938 WBT_UnregisterBlock   # [B] wbt_api.c: (id): unlinks the matching entry from the block list and returns it, NULL if absent
+arm9 020179D8 WBT_RequestSync   # [B] wbt_api.c: (target, callback): posts command 2 (WBT_CMD_REQ_SYNC) via WbtPostCommand; caller func_0204BD28 (WFS child connect)
+arm9 02017A00 WBT_GetBlockInfo   # [B] wbt_api.c: (target, block_info_no, table, callback): command 6 (WBT_CMD_REQ_GET_BLOCKINFO), copies the 16-pointer table
+arm9 02017A44 WBT_GetBlock   # [B] wbt_api.c: (target, id, recv_buf_table, recv_size, bmp_table, callback): command 4 (WBT_CMD_REQ_GET_BLOCK), copies both 16-pointer tables
+arm9 02017A98 WBT_PutUserData   # [B] wbt_api.c: (target, data, size, callback): size 0..9 (WBT_SIZE_USER_DATA), command 10 (WBT_CMD_REQ_USER_DATA)
+arm9 02017AEC WbtGetCommandCounter   # old WBT, descriptive: returns the u8 at 0x020D19A4 (written into request packets by WbtStartPendingCommand)
+arm9 02017AFC WbtIncCommandCounter   # old WBT, descriptive: u8 at 0x020D19A4 += 1, skipping 0
+arm9 02017B20 WbtResetCommandCounter   # old WBT, descriptive: u8 at 0x020D19A4 = 0; called by WBT_InitParent/InitChild/End
+arm9 02017B34 WbtGetRecvPacketSize   # old WBT, descriptive: s16 at 0x020D19A4+2 (recv packet size - 14 from WBT_InitParent / WBT_SetPacketSize)
+arm9 02017B44 WbtGetSendPacketSize   # old WBT, descriptive: s16 at 0x020D19A4+4 (send packet size - 14)
+arm9 02017B54 WbtSetRecvPacketSize   # old WBT, descriptive: stores 0x020D19A4+2
+arm9 02017B64 WbtSetSendPacketSize   # old WBT, descriptive: stores 0x020D19A4+4
+arm9 02017B74 WbtGetWork   # old WBT, descriptive: returns the work 0x020D19B0 (current command +0, peer states 0x6C each at +0x1D4)
+arm9 02017B80 WbtGetPostedCommand   # old WBT, descriptive: returns 0x020D1A4C (work+0x9C, the posted command slot)
+arm9 02017B8C WbtPostCommand   # old WBT, descriptive: under OS_DisableInterrupts, if initialised (0x020D19A0 == 1) and the posted slot is free, copies the 0x9C-byte command there, TRUE; callers WBT_RequestSync/GetBlockInfo/GetBlock/PutUserData
+arm9 02017C08 WbtGetBlockList   # old WBT, descriptive: block list head 0x020D19A4+8
+arm9 02017C18 WbtSetBlockList   # old WBT, descriptive: stores the block list head 0x020D19A4+8
+arm9 02017C28 WbtFindBlock   # old WBT, descriptive: (id) -> block list entry with that id, NULL if none
+arm9 02017C5C WBT_SetOwnAid   # [B] wbt_api.c: stores the aid at 0x020B9C78; WBT_InitParent passes 0, InitChild/End -1, the WFS child connect (func_0204BD28) the aid from WM_ReadStatus before WBT_RequestSync
+arm9 02017C6C WBT_GetOwnAid   # [B] wbt_api.c: returns 0x020B9C78 (read by the WBT packet code to tell parent from child)
+arm9 0201916C MB_ReadMultiBootParentBssDesc   # [B] mb_child.c: copies 0x3C bytes from 0x027FFC40+2 when boot type == 2 (MB_GetMultiBootParentBssDesc inline), gameInfoLength 0x10, magic 1, ggid from ssid, parent/child max size, attribute KS/CS/ENTRY; placed between mb_parent.c and mb_fileinfo.c in this version
+arm9 0201A0A4 MB_GetGameInfoRecvList   # [B] mb_gameinfo.c (reverse source order): usefulGameInfoFlag (mbrsp+2) bit test, &list[index] (0x590 each at +0x10) else NULL; callers MB_FakeEntryToParent, func_0201DC98
+arm9 0201A0D4 MB_DeleteRecvGameInfoWithoutBssdesc   # [B] mb_gameinfo.c: clears useful/valid bits, flag fields and MIi_CpuClear16 of the gameInfo; callers MBi_CheckTGID, MBi_CheckSeqNoFixed
+arm9 0201A168 MB_DeleteRecvGameInfo   # [B] mb_gameinfo.c: clears useful/valid bits and MIi_CpuClear16 of the whole list entry; caller MB_CountGameInfoLifetime
+arm9 0201A1C0 MBi_UnlockScanTarget   # [B] mb_gameinfo.c: nowScanTargetFlag != 0 -> sUnlockFunc (0x020D224C), scanCountUnit/flag/count reset
+arm9 0201A230 MBi_LockScanTarget   # [B] mb_gameinfo.c: nowScanTargetFlag == 0 -> sLockFunc (0x020D2250) with the entry bssid, flag = 1 << index
+arm9 0201A2B8 MBi_RecvVolatBeacon   # [B] mb_gameinfo.c: volat user data, MIi_CpuCopy16 of the beacon, seqNoVolat handling with MIi_CpuClear16 of members; caller MBi_AnalyzeBeacon
+arm9 0201A4F4 MBi_RecvFixedBeacon   # [B] mb_gameinfo.c: fragment copy with MIi_CpuCopy16, getFlagmentFlag / allFlagmentFlag; caller MBi_AnalyzeBeacon
+arm9 0201A5DC MBi_InvalidateGameInfoBssID   # [B] mb_gameinfo.c: for used entries with the same bssid sets lifetimeCount 0; caller MBi_AnalyzeBeacon
+arm9 0201A69C MBi_CheckSeqNoVolat   # [B] mb_gameinfo.c: seqNoVolat changed -> MBi_LockScanTarget
+arm9 0201A6EC MBi_CheckSeqNoFixed   # [B] mb_gameinfo.c: seqNoFixed changed -> MB_DeleteRecvGameInfoWithoutBssdesc, MBi_LockScanTarget, store
+arm9 0201A768 MBi_CheckTGID   # [B] mb_gameinfo.c: tgid changed -> MB_DeleteRecvGameInfoWithoutBssdesc, MIi_CpuCopy16 bssDesc, MBi_LockScanTarget
+arm9 0201A7D8 MBi_AnalyzeBeacon   # [B] mb_gameinfo.c: calls CheckTGID, CheckSeqNoFixed, CheckSeqNoVolat, InvalidateGameInfoBssID, SetSSIDToBssDesc, RecvVolat/RecvFixedBeacon in source order; caller MB_RecvGameInfoBeacon
+arm9 0201A90C MB_CountGameInfoLifetime   # [B] mb_gameinfo.c: (callback, found_parent): lifetime countdown, callback, MB_DeleteRecvGameInfo, MBi_UnlockScanTarget; caller MBFi_StateOutStartScanParent
+arm9 0201AA98 MBi_CheckCompleteGameInfoFlagments   # [B] mb_gameinfo.c: callback BEACON, then valid/useful flags, MBi_UnlockScanTarget and callbacks; caller MB_RecvGameInfoBeacon
+arm9 0201ABB4 MBi_GetStoreElement   # [B] mb_gameinfo.c: finds or allocates a list entry (MBi_LockScanTarget, MIi_CpuCopy16), else LIST_FULL callback and -1
+arm9 0201AD64 MBi_SetSSIDToBssDesc   # [B] mb_gameinfo.c: ssidLength 32, ssid = ggid low/high + tgid
+arm9 0201AD90 MBi_CheckMBParent   # [B] mb_gameinfo.c: gameInfo.magicNumber == 1 and attribute & 2 (WM_ATTR_FLAG_MB)
+arm9 0201ADB8 MB_RecvGameInfoBeacon   # [B] mb_gameinfo.c: MBi_CheckMBParent, MIi_CpuCopy16 to bssDescbuf, MBi_calc_cksum, MBi_GetStoreElement, MBi_AnalyzeBeacon, MBi_CheckCompleteGameInfoFlagments; caller MBFi_StateOutStartScanParent
+arm9 0201AE80 MB_InitRecvGameInfoStatus   # [B] mb_gameinfo.c: MIi_CpuClearFast(mbrsp, 0x5910), scanCountUnit = 1; caller MB_FakeInit
+arm9 0201B7A4 MBi_SetScanLockFunc   # [B] mb_gameinfo.c: stores lock/unlock functions 0x020D2250 / 0x020D224C; MB_FakeInit passes MBFi_ScanLock / MBFi_ScanUnlock
+arm9 0201B7C0 MBi_SetBeaconRecvStatusBuffer   # [B] mb_gameinfo.c: mbrsp (0x020D2258) = buf; caller MB_FakeInit
+arm9 0201CC88 MBi_ChildPortCallback   # [B] mb_wm_base.c: errcode != 0 returns; state 0x15 (WM_STATECODE_PORT_RECV) -> callback(9 = MB_CALLBACK_MP_CHILD_RECV); address taken in MBi_ChildCallback (WM_SetPortCallback)
+arm9 0201D64C MBi_IsSendEnabled   # [B] mb_wm_base.c: mpStarted == 1 && mpBusy == 0 && endReq == 0 && child_bitmap != 0; 2 calls in MBi_ChildCallback, 1 in MBi_ParentCallback as in the source
+arm9 0201E3A8 MB_FakeEntryToParent   # [B] mb_fake_child.c (older version: sets MBi_CommChildCallback): MB_GetGameInfoRecvList, ggid/fileNo, MBi_WMSetBuffer, MBi_WMSetCallback, MBFi_CommChangeChildState(1), copy 0xC0 bssDesc, MBi_WMStartConnect
+arm9 0201E440 MBFi_StateOutEndScan   # [B] mb_fake_child.c: WM_EndScan callback; error -> MBFi_ScanErrorCallback(11 = WM_APIID_END_SCAN); endScanBusy = 0; endFlag -> MBFi_EndComplete else MBFi_ScanCallback(3 = END_SCAN)
+arm9 0201E4BC MBFi_StateInEndScan   # [B] mb_fake_child.c: WM_EndScan(MBFi_StateOutEndScan), not OPERATING -> MBFi_ScanErrorCallback(11)
+arm9 0201E528 RotateChannel   # [B] mb_fake_child.c: WM_GetAllowedChannel 0x8000/0 -> FALSE; channel += 1 then next allowed channel 1..16
+arm9 0201E5C8 MBFi_CommBeaconRecvCallback   # [B] mb_fake_child.c: three message cases -> MBFi_ScanCallback 0 / 1 / 4 (PARENT_FOUND / LOST / BEACON); passed to MB_RecvGameInfoBeacon / MB_CountGameInfoLifetime (enum values differ by one from the reference)
+arm9 0201E630 MBFi_ScanUnlock   # [B] mb_fake_child.c: locking (work +0x5F00) = 0; passed to MBi_SetScanLockFunc by MB_FakeInit
+arm9 0201E64C MBFi_ScanLock   # [B] mb_fake_child.c: locking = 1, copies the 6-byte bssid to scanParam (+0x588); passed to MBi_SetScanLockFunc
+arm9 0201E6A8 MBFi_ScanErrorCallback   # [B] mb_fake_child.c: (apiid, errcode) -> scanCallback (+0x5DC)(2 = MB_FAKESCAN_API_ERROR, &cb)
+arm9 0201E6F4 MBFi_ScanCallback   # [B] mb_fake_child.c: (state, gInfo, index) -> scanCallback(state, {index, gameInfo, bssDesc = gInfo+0x4C0})
+arm9 0201E754 MBFi_StateOutStartScanParent   # [B] mb_fake_child.c: WM_StartScan callback: ggid compare, DC_InvalidateRange, MB_RecvGameInfoBeacon, MB_CountGameInfoLifetime x2, scanning -> MBFi_StateInStartScan else MBFi_StateInEndScan, errors -> MBFi_ScanErrorCallback(10)
+arm9 0201E838 MBFi_StateInStartScan   # [B] mb_fake_child.c: locking -> maxChannelTime 0xDC, else broadcast bssid, 10, RotateChannel (failure -> MBFi_ScanErrorCallback(0x1E = WM_APIID_MEASURE_CHANNEL)), WM_StartScan(MBFi_StateOutStartScanParent)
+arm9 0201E9A4 MBFi_CommChangeChildState   # [B] mb_fake_child.c: c_comm_state (+0x5F0E) = state under OS_DisableInterrupts, then stateCallback (+0x5E0)(state, arg)
+arm9 01FF8000 OS_IrqHandler   # [A] os_irqHandler.c, masked byte match (22 insns) with OS_IrqHandler in lib_asm_nitro.s (only named match); next function is OS_IrqHandler_ThreadSwitch
+arm9 01FF8058 OS_IrqHandler_ThreadSwitch   # [A] os_irqHandler.c, masked byte match (87 insns), unique name; loaded as return address by OS_IrqHandler
+arm9 01FF81B4 OSi_DoBoot   # [A] os_reset.c, masked byte match (51 insns) with OSi_DoBoot (4 refs, only named match); called by OSi_DoResetSystem
+arm9 01FF8280 OSi_CpuClear32   # [B] os_reset.c static: stmltia fill loop (same bytes as MIi_CpuClear32), sits after OSi_DoBoot and is its only callee (3 calls)
+arm9 01FF8294 OSi_ReadCardRom32   # [B] os_reset.c: card ROM read loop on 0x040001A1..0x040001AF / 0x04100010; called 3 times by OSi_ReloadRomData
+arm9 01FF83C4 OSi_ReloadRomData   # [B] os_reset.c: rom base 0x027FFC2C, header 0x027FFE00, OSi_ReadCardRom32, OS_DisableInterrupts/DC_StoreAll/DC_InvalidateAll/OS_RestoreInterrupts/IC_InvalidateAll/DC_WaitWriteBufferEmpty in source order; called by OSi_DoResetSystem
+arm9 01FF861C MI_SendGXCommand   # [B] mi_dma_gxcommand.c (ITCM): MIi_CheckDma0SourceAddress, waits DMA, MIi_DmaSetParams in chunks of 0x1D8 to 0x04000400 (REG_GXFIFO) with 0x84400000 (send32)
+arm9 0200885C OS_DisableMainExArena   # [B] os_arena.c: OSi_MainExArenaEnabled (0x020CE714, read by OS_GetInitArenaLo/Hi and OS_InitArenaEx) = FALSE; first call of NitroMain, before OS_Init
+arm9 0200DC58 FS_CreateFileFromRom   # [B] fs_rom.c: FS_OpenFileDirect(file, rom archive 0x020D0454, offset, offset + size, 0xFFFF); follows FS_TryLoadTable as in fs_rom.c
+arm9 0200E2B4 FS_AttachOverlayTable   # [B] fs_overlay.c: ARM9 + ptr -> DGT_SetOverlayTableMode(1), FSi_CompareDigest (failure OS_Terminate), restore; stores ptr/len to the ARM9 or ARM7 table region under OS_DisableInterrupts
+arm7 027E6238 WmspFromVAlarmToWmspThread   # [B] wmsp_valarm.c (reverse source order): valarm_queuedFlag under OS_DisableInterrupts, WMSP_GetInternalRequestBuf, OS_SendMessage, FIFO error -> WMSP_GetBuffer4Callback2Wm9/WMSP_ReturnResult2Wm9
+arm7 027E62F0 WmspParentVAlarmMP   # [B] wmsp_valarm.c: mp_flag -> WmspSetVAlarm(WmspParentAdjustVSync), WmspFromVAlarmToWmspThread
+arm7 027E6334 WmspParentAdjustVSync   # [B] wmsp_valarm.c: valarm_counter, VCOUNT 0x04000006 adjust, WmspSetVTSF, WmspSetVAlarm(WmspParentVAlarmMP)
+arm7 027E63A0 WmspChildVAlarmMP   # [B] wmsp_valarm.c: WmspSetVAlarm(WmspChildAdjustVSync1), OS_GetTick lifetime check posting an internal request (literal 0x8001) via WMSP_GetInternalRequestBuf + OS_SendMessage as the source does for WM_APIID_AUTO_DISCONNECT, else WmspFromVAlarmToWmspThread
+arm7 027E64A8 WmspChildAdjustVSync2   # [B] wmsp_valarm.c: WmspExpendVRemain, WmspSetVAlarm(WmspChildVAlarmMP)
+arm7 027E64E8 WmspChildAdjustVSync1   # [B] wmsp_valarm.c: v_tsf from 0x0380FFF0, WmspCalcVRemain, WmspSetVAlarm(WmspChildAdjustVSync2 / WmspChildVAlarmMP)
+arm7 027E6568 WmspExpendVRemain   # [B] wmsp_valarm.c: VCOUNT window check, v_remain line adjust
+arm7 027E65FC WmspCalcVRemain   # [B] wmsp_valarm.c: TSF 0x048080F8/0x048080FA, mask 0x003FFFC0, (263 - vcount) * 127
+arm7 027E66FC WmspSetVTSF   # [B] wmsp_valarm.c: TSF regs and VCOUNT -> 0x0380FFF0
+arm7 027E6754 WmspSetVAlarm   # [B] wmsp_valarm.c: OS_SetVAlarm(work VAlarm, count, 263, handler, arg); callee of all the handlers above
+arm7 027E6A94 WmspGetTmptt   # [B] wmsp_port.c (reverse order, last in file): txop & 0x7FFF, MATH_CountPopulation(pollBitmap), VCOUNT, + 263 loop, * 127 / 20 (0x66666667)
+arm7 027E6B48 WMSP_ParsePortPacket   # [B] wmsp_port.c: rejects size 0 / too long / own aid / aid >= 16 / odd length, port callbacks via WMSP_GetBuffer4Callback2Wm9/WMSP_ReturnResult2Wm9; between WMSP_CleanSendQueue and WmspGetTmptt as in the source
+arm7 027F59D8 FLASH_DirectRead   # [B] Flash.c: SPI_Lock(wlMan lockID), FLASH_Wait, NVRAM_ReadDataBytes, SPI_Unlock; between FLASH_MakeImage and FLASH_Read (reverse order)
+arm7 027F5B74 NvramCheckReadyToWrite   # [B] nvram.c: NVRAM_ReadStatusRegister, WIP set -> FALSE, WEL -> TRUE; called 5 times by NVRAM_ExecuteProcess
+arm7 027F5BAC NvramCheckReadyToRead   # [B] nvram.c: NVRAM_ReadStatusRegister, WIP set -> FALSE; called 2 times by NVRAM_ExecuteProcess
+arm7 027F7330 RtcGpioTransfer   # [B] instruction.c: RTCi_GpioStart, RTCi_GpioSendCommand, ReceiveData/SendData, RTCi_GpioEnd; called by every RTC_Read*/Write*
+arm7 027F7394 RtcChangeAlarmFormat12to24   # [B] instruction.c: hour switch with += 0x12 / += 0x18; RTC_SetHourFormat calls it when format != 0
+arm7 027F74AC RtcChangeAlarmFormat24to12   # [B] instruction.c: hour switch with -= 0x12 / -= 0x18; RTC_SetHourFormat calls it when format == 0
+arm7 037F81B8 SVC_GetCRC16_veneer   # [B] ARM-to-Thumb jump (ldr ip / bx) to 0x03804535: Thumb swi 0x0E (GetCRC16) stub; callers CheckCorrectNCDEx
+arm7 037F852C SVC_Halt_veneer   # [B] ARM-to-Thumb jump to 0x03804503: Thumb swi 6 (Halt) stub; callers NitroSpMain, OS_Terminate
+arm7 037F8B44 GetHeapBufNextAdrs   # [B] BufMan.c: returns HEAPBUF_HEADER.Next (+4); called by ReleaseAllHeapBuf as in the source
+arm7 037FBCB8 OS_IrqDummy   # [B] os_irqTable.c: empty function after OSi_IrqCallback; fills the IRQ table (16 refs)
+arm7 037FC14C SVC_WaitByLoop_veneer   # [B] ARM-to-Thumb jump to 0x038044E9: Thumb swi 3 (WaitByLoop) stub; callers OS_InitLock, OSi_DoLockByWord, OS_SpinWait, CTRDGi_SendtoPxi ...
+arm7 037FC28C OSi_SleepAlarmCallback   # [B] os_thread.c: *arg = NULL, thread->alarmForSleep (+0x94) = NULL, tail OS_WakeupThreadDirect; address used by OS_Sleep
+arm7 037FD02C OS_GetInitArenaLo   # [B] os_arena.c ARM7: id 1 -> 0x027F9DBC, 7/8 -> WRAM limits around 0x03800000; reverse order between OS_SetArenaHi and OS_GetInitArenaHi; ref OS_GetInitArenaLo text match 1.00
+arm7 037FD084 OS_GetInitArenaHi   # [B] os_arena.c ARM7: id 1 -> 0x027FF000, 7 -> 0x03800000, 8 -> stack end minus stack sizes; ref OS_GetInitArenaHi text match 1.00
+arm7 037FE9C0 PXI_Init   # [B] pxi_init.c: tail jump to PXI_InitFifo (same as the reference PXI_Init); between MI_SwapWord and PXIi_HandlerRecvFifoNotEmpty; callers OS_Init, SPI_Init, RTC_Init, CTRDG_Init ...
+arm7 037FED3C PADi_XYButton_Callback   # [B] pad_xyButton.c: EXIi_SelectRcnt(0x8000), 0x04000136 bits (0x0B << 10 | fold 0x80 -> 0x8000) -> 0x027FFFA8 (HW_BUTTON_XY_BUF); address used by PAD_InitXYButton
+arm7 037FEEAC SVC_SoundBiasSet_veneer   # [B] ARM-to-Thumb jump to 0x0380450F: Thumb mov r1,r0 / mov r0,#1 / swi 8 stub; caller SND_EndSleep
+arm7 037FEEFC SVC_SoundBiasReset_veneer   # [B] ARM-to-Thumb jump to 0x03804517: Thumb mov r1,r0 / mov r0,#0 / swi 8 stub; caller SND_BeginSleep
+arm7 037FF580 SVC_GetVolumeTable_veneer   # [B] ARM-to-Thumb jump to 0x0380455D: Thumb swi 0x1C stub; caller SND_CalcChannelVolume
+arm7 037FF6B4 SVC_GetPitchTable_veneer   # [B] ARM-to-Thumb jump to 0x03804559: Thumb swi 0x1B stub; caller SND_CalcTimer
+arm7 037FF740 SndAlarmCallback   # [B] snd_main.c: OS_SendMessage(sndMesgQueue 0x038086EC, 1 = SND_MESSAGE_PERIODIC, NOBLOCK); address used by SND_StartIntervalTimer
+arm7 037FF75C SNDi_UnlockMutex   # [B] snd_main.c: empty on ARM7; reverse order after SndAlarmCallback, before SNDi_LockMutex and SND_SendWakeupMessage
+arm7 037FF760 SNDi_LockMutex   # [B] snd_main.c: empty on ARM7; reverse order before SND_SendWakeupMessage
+arm7 03803324 FS_Init   # [B] fs_file.c (ARM7 build): tail jump to CARD_Init, like the reference FS_Init; NitroSpMain calls it with -1
+arm7 0380421C CARDi_SendtoPxi   # [B] card_pullOut.c: PXI_SendWordByFifo loop with SVC_WaitByLoop; between CARDi_OnFifoRecv and CARDi_TerminateARM7
+arm7 03804264 CARDi_TerminateARM7   # [B] card_pullOut.c: CTRDG_VibPulseEdgeUpdate(0), SND_BeginSleep, WVR_Shutdown, OS_Terminate
+arm7 03804458 CARDi_CallbackForPulledOut   # [B] card_pullOut.c: PXI callback -> CARDi_TerminateARM7, else OS_Terminate; address used by CARD_InitPulledOutCallback
+arm7 038045A4 SpiPxiCallback   # [B] spi.c: dispatches to TP_/MIC_/PM_/NVRAM_AnalyzeCommand; address used by SPI_Init
+arm7 03804614 SpiCommonThread   # [B] spi.c: OS_ReceiveMessage loop -> TP_/MIC_/PM_/NVRAM_ExecuteProcess; address used by SPI_Init
+arm7 03804AB4 SetStability   # [B] tp.c: range 0 -> SPIi_ReturnResult(3, 2 = INVALID_PARAMETER), else tpw.range/rangeMin = range and result 0; caller TP_AnalyzeCommand
+arm7 03804AFC TpVAlarmHandler   # [B] tp.c: SPIi_SetEntry(TP, 0x10 = AUTO_SAMPLING, 1, arg), failure -> invalid sample to 0x027FFFAA/AC and SPIi_ReturnResult; address used by TP_ExecuteProcess
+arm7 03804DA8 TP_AutoAdjustRange   # [B] tp.c: touch/validity bits, counts of 4, RANGE_MAX 0x23, density < range >> 1; caller TP_ExecuteProcess
+arm7 038053BC TPi_DetectPos   # [B] tp_sampling.c: SPI 0x040001C0/0x040001C2 sampling loop; called twice by TP_ExecSampling
+arm7 038055B4 TPi_DetectTouch   # [B] tp_sampling.c: EXIi_SelectRcnt, SPI detect command, 0x04000136 pen bit, last_touch_flg; called by TP_ExecSampling
+arm7 03805C5C PMi_ChangeSpiModeTP   # [B] pm_pmic.c: SPICNT (0x040001C0) = 0x8202 (enable, touch panel select)
+arm7 03805C74 PMi_ChangeSpiMode   # [B] pm_pmic.c: SPICNT = 0x8002 | continuous << 11 (PMIC select)
+arm7 03806000 SVC_Sleep_veneer   # [B] ARM-to-Thumb jump to 0x03804507: Thumb swi 7 (Sleep) stub; caller PMi_DoSleep
+arm7 03806168 WvrBegin   # [B] wvr.c ARM7: fills WlInit/WmInit (stack size 0x600, prio and dma fields) and calls WM_sp_init
+arm7 03806244 WVR_Begin   # [B] wvr.c ARM7: wvrVramImageBuf = NULL, wvrHeapHandle = handle, MI_CpuFill8 of wvrThread (0xA4), WvrBegin, wvrStatus = 3 (DRIVING); caller NitroSpMain
+arm7 03806298 MicTimerHandler   # [B] mic.c (C version): SPIi_CheckEntry, SPIi_CheckException, MIC_ExecSampling12/8, buffer store, SPIi_ReturnResult / SPIi_SetEntry AUTO_OFF, TM3CNT_H 0x0400010E
+arm7 03806400 MIC_TimerHandler   # [B] mic.c: MicTimerHandler, IRQ check flag 0x0380FFF8, IF 0x04000214; address set by MIC_ExecuteProcess
+arm7 03806698 MicSetTimerValue   # [B] mic.c: prescaler/timer value by ranges 0x10000/0x400000/0x1000000/0x4000000; caller MIC_AnalyzeCommand (2 calls)
+arm7 03806BE0 MIC_IrqHandler   # [B] mic_irq.c asm: IME/IE/IF check, MIC_INTR_FACTORS mask, nested IRQ stack switch, OS_IrqHandler_ThreadSwitch; address used by MIC_Enable/DisableMultipleInterrupt
+arm7 0380714C SVC_CpuSet_veneer   # [B] ARM-to-Thumb jump to 0x03804529: Thumb swi 0x0B (CpuSet) stub; caller CTRDGi_InitCommon (the reference has the same jump to SVC_CpuSet there)
+arm7 03807158 CTRDGi_CallbackForSetPhi   # [B] ctrdg.c: command 3 (SET_PHI) -> EXMEMCNT 0x04000204 phi bits, PXI_SendWordByFifo(0x11, 0x12) loop with SVC_WaitByLoop(1), else OS_Terminate; address used by CTRDG_Init
+arm7 038073C4 CTRDGi_VibOnOff   # [B] ctrdg.c: current_vib (0x0380BBD0) = sw, *(u16 *)0x08001000 = sw; called 4 times by CTRDG_VibPulseEdgeUpdate
+arm7 03807608 CTRDGi_CallbackForCTREx   # [B] ctrdg.c: PXI callback, CTRDG_VibPulseEdgeUpdate(data); address used by CTRDG_Init
+arm7 03807C24 _u32_div_f   # [B] MSL runtime (Mathlib): cmp r1,#0 / bxeq lr, then falls into the named _u32_div_not_0_f, same as the reference _u32_div_f (arm9 0202D940 has the same name)

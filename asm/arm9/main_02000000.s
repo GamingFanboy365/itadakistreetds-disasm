@@ -621,7 +621,7 @@ data_0200092C: @ 0x0200092C
 	.word 0x027FFF9C
 	.global data_02000930
 data_02000930: @ 0x02000930
-	.word func_01FF8000
+	.word OS_IrqHandler
 	.global data_02000934
 data_02000934: @ 0x02000934
 	.word NitroMain
@@ -877,7 +877,7 @@ OSi_ReferSymbol: @ 0x02000B60
 	arm_func_start NitroMain
 NitroMain: @ 0x02000C30
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	bl func_0200885C
+	bl OS_DisableMainExArena
 	bl OS_Init
 	bl OS_InitTick
 	bl OS_InitAlarm

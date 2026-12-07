@@ -673,7 +673,7 @@ WM_sp_init: @ 0x027E0718
 	bne .L_027E0870
 	bl OS_InitVAlarm
 .L_027E0870:
-	bl arm7_func_037FE9C0
+	bl PXI_Init
 	mov r0, #0xa
 	ldr r1, arm7_data_027E08E0
 	bl PXI_SetFifoRecvCallback
@@ -1744,7 +1744,7 @@ WmspIndicateMaMultiPoll: @ 0x027E13D8
 	mov r0, #0
 	ldrh r1, [r8, #0x30]
 	add r2, r8, #0x32
-	bl arm7_func_027E6B48
+	bl WMSP_ParsePortPacket
 	b .L_027E16D4
 .L_027E16A8:
 	mov r0, #0
@@ -2013,7 +2013,7 @@ WmspIndicateMaMultiPollEnd: @ 0x027E18B8
 	mov r0, r4
 	ldrh r1, [r6, #8]
 	add r2, r6, #0xa
-	bl arm7_func_027E6B48
+	bl WMSP_ParsePortPacket
 	b .L_027E1AFC
 .L_027E1A24:
 	cmp r1, #0
@@ -4483,7 +4483,7 @@ WmspGetScanExBufSize4WL: @ 0x027E3A00
 	mov r4, r0
 	sub r0, r4, #0x40
 	mov r1, #0x42
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	sub r0, r4, r0, lsl #1
 	add r0, r0, #0x5e
 	pop {r4, lr}
@@ -7453,8 +7453,8 @@ WMSP_GetWirelessCounter: @ 0x027E61CC
 arm7_data_027E6234: @ 0x027E6234
 	.word 0x00000307
 
-	arm_func_start arm7_func_027E6238
-arm7_func_027E6238: @ 0x027E6238
+	arm_func_start WmspFromVAlarmToWmspThread
+WmspFromVAlarmToWmspThread: @ 0x027E6238
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r5, arm7_data_027E62E8
@@ -7509,8 +7509,8 @@ arm7_data_027E62E8: @ 0x027E62E8
 arm7_data_027E62EC: @ 0x027E62EC
 	.word 0x027F9454
 
-	arm_func_start arm7_func_027E62F0
-arm7_func_027E62F0: @ 0x027E62F0
+	arm_func_start WmspParentVAlarmMP
+WmspParentVAlarmMP: @ 0x027E62F0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027E632C
@@ -7521,8 +7521,8 @@ arm7_func_027E62F0: @ 0x027E62F0
 	mov r0, #0xd1
 	ldr r1, arm7_data_027E6330
 	mov r2, #3
-	bl arm7_func_027E6754
-	bl arm7_func_027E6238
+	bl WmspSetVAlarm
+	bl WmspFromVAlarmToWmspThread
 .L_027E6320:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -7532,10 +7532,10 @@ arm7_data_027E632C: @ 0x027E632C
 	.word 0x027F9454
 	.global arm7_data_027E6330
 arm7_data_027E6330: @ 0x027E6330
-	.word arm7_func_027E6334
+	.word WmspParentAdjustVSync
 
-	arm_func_start arm7_func_027E6334
-arm7_func_027E6334: @ 0x027E6334
+	arm_func_start WmspParentAdjustVSync
+WmspParentAdjustVSync: @ 0x027E6334
 	push {r4, lr}
 	ldr r0, arm7_data_027E6394
 	ldr r4, [r0, #0x550]
@@ -7555,11 +7555,11 @@ arm7_func_027E6334: @ 0x027E6334
 	add r0, r0, #1
 	strh r0, [r4, #0xdc]
 .L_027E6378:
-	bl arm7_func_027E66FC
+	bl WmspSetVTSF
 	ldrsh r0, [r4, #0x40]
 	ldr r1, arm7_data_027E639C
 	mov r2, #5
-	bl arm7_func_027E6754
+	bl WmspSetVAlarm
 	pop {r4, lr}
 	bx lr
 	.global arm7_data_027E6394
@@ -7570,10 +7570,10 @@ arm7_data_027E6398: @ 0x027E6398
 	.word 0x04000006
 	.global arm7_data_027E639C
 arm7_data_027E639C: @ 0x027E639C
-	.word arm7_func_027E62F0
+	.word WmspParentVAlarmMP
 
-	arm_func_start arm7_func_027E63A0
-arm7_func_027E63A0: @ 0x027E63A0
+	arm_func_start WmspChildVAlarmMP
+WmspChildVAlarmMP: @ 0x027E63A0
 	push {r4, lr}
 	ldr r0, arm7_data_027E6498
 	ldr r4, [r0, #0x550]
@@ -7583,7 +7583,7 @@ arm7_func_027E63A0: @ 0x027E63A0
 	mov r0, #0xc8
 	ldr r1, arm7_data_027E649C
 	mov r2, #1
-	bl arm7_func_027E6754
+	bl WmspSetVAlarm
 	ldr r2, [r4, #0x7b8]
 	ldr r1, [r4, #0x7bc]
 	mov r0, #0
@@ -7635,7 +7635,7 @@ arm7_func_027E63A0: @ 0x027E63A0
 	bl WMSP_ReturnResult2Wm9
 	b .L_027E6490
 .L_027E648C:
-	bl arm7_func_027E6238
+	bl WmspFromVAlarmToWmspThread
 .L_027E6490:
 	pop {r4, lr}
 	bx lr
@@ -7644,7 +7644,7 @@ arm7_data_027E6498: @ 0x027E6498
 	.word 0x027F9454
 	.global arm7_data_027E649C
 arm7_data_027E649C: @ 0x027E649C
-	.word arm7_func_027E64E8
+	.word WmspChildAdjustVSync1
 	.global arm7_data_027E64A0
 arm7_data_027E64A0: @ 0x027E64A0
 	.word 0x00008001
@@ -7652,12 +7652,12 @@ arm7_data_027E64A0: @ 0x027E64A0
 arm7_data_027E64A4: @ 0x027E64A4
 	.word 0x027F84DC
 
-	arm_func_start arm7_func_027E64A8
-arm7_func_027E64A8: @ 0x027E64A8
+	arm_func_start WmspChildAdjustVSync2
+WmspChildAdjustVSync2: @ 0x027E64A8
 	push {r4, lr}
 	ldr r0, arm7_data_027E64E0
 	ldr r4, [r0, #0x550]
-	bl arm7_func_027E6568
+	bl WmspExpendVRemain
 	ldr r0, [r4, #0xd8]
 	cmp r0, #0x7f
 	movhs r0, #0
@@ -7665,7 +7665,7 @@ arm7_func_027E64A8: @ 0x027E64A8
 	ldrsh r0, [r4, #0x42]
 	ldr r1, arm7_data_027E64E4
 	mov r2, #4
-	bl arm7_func_027E6754
+	bl WmspSetVAlarm
 	pop {r4, lr}
 	bx lr
 	.global arm7_data_027E64E0
@@ -7673,10 +7673,10 @@ arm7_data_027E64E0: @ 0x027E64E0
 	.word 0x027F9454
 	.global arm7_data_027E64E4
 arm7_data_027E64E4: @ 0x027E64E4
-	.word arm7_func_027E63A0
+	.word WmspChildVAlarmMP
 
-	arm_func_start arm7_func_027E64E8
-arm7_func_027E64E8: @ 0x027E64E8
+	arm_func_start WmspChildAdjustVSync1
+WmspChildAdjustVSync1: @ 0x027E64E8
 	push {r4, lr}
 	ldr r0, arm7_data_027E6558
 	ldr r4, [r0, #0x550]
@@ -7688,7 +7688,7 @@ arm7_func_027E64E8: @ 0x027E64E8
 	cmp r0, r1
 	beq .L_027E6518
 	str r1, [r4, #0xd4]
-	bl arm7_func_027E65FC
+	bl WmspCalcVRemain
 .L_027E6518:
 	ldr r0, [r4, #0xd8]
 	cmp r0, #0x7f
@@ -7696,7 +7696,7 @@ arm7_func_027E64E8: @ 0x027E64E8
 	mov r0, #0xd0
 	ldr r1, arm7_data_027E6560
 	mov r2, #2
-	bl arm7_func_027E6754
+	bl WmspSetVAlarm
 	b .L_027E6550
 .L_027E6538:
 	mov r0, #1
@@ -7704,7 +7704,7 @@ arm7_func_027E64E8: @ 0x027E64E8
 	ldrsh r0, [r4, #0x42]
 	ldr r1, arm7_data_027E6564
 	mov r2, #4
-	bl arm7_func_027E6754
+	bl WmspSetVAlarm
 .L_027E6550:
 	pop {r4, lr}
 	bx lr
@@ -7716,13 +7716,13 @@ arm7_data_027E655C: @ 0x027E655C
 	.word 0x0380FFF0
 	.global arm7_data_027E6560
 arm7_data_027E6560: @ 0x027E6560
-	.word arm7_func_027E64A8
+	.word WmspChildAdjustVSync2
 	.global arm7_data_027E6564
 arm7_data_027E6564: @ 0x027E6564
-	.word arm7_func_027E63A0
+	.word WmspChildVAlarmMP
 
-	arm_func_start arm7_func_027E6568
-arm7_func_027E6568: @ 0x027E6568
+	arm_func_start WmspExpendVRemain
+WmspExpendVRemain: @ 0x027E6568
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027E65F4
@@ -7769,8 +7769,8 @@ arm7_data_027E65F4: @ 0x027E65F4
 arm7_data_027E65F8: @ 0x027E65F8
 	.word 0x04000006
 
-	arm_func_start arm7_func_027E65FC
-arm7_func_027E65FC: @ 0x027E65FC
+	arm_func_start WmspCalcVRemain
+WmspCalcVRemain: @ 0x027E65FC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027E66DC
@@ -7856,8 +7856,8 @@ arm7_data_027E66F4: @ 0x027E66F4
 arm7_data_027E66F8: @ 0x027E66F8
 	.word 0x0000400E
 
-	arm_func_start arm7_func_027E66FC
-arm7_func_027E66FC: @ 0x027E66FC
+	arm_func_start WmspSetVTSF
+WmspSetVTSF: @ 0x027E66FC
 	ldr r0, arm7_data_027E6744
 	ldrh ip, [r0]
 	ldr r2, arm7_data_027E6748
@@ -7889,8 +7889,8 @@ arm7_data_027E674C: @ 0x027E674C
 arm7_data_027E6750: @ 0x027E6750
 	.word 0x0380FFF0
 
-	arm_func_start arm7_func_027E6754
-arm7_func_027E6754: @ 0x027E6754
+	arm_func_start WmspSetVAlarm
+WmspSetVAlarm: @ 0x027E6754
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov ip, r0
@@ -7927,7 +7927,7 @@ WMSP_SetVAlarm: @ 0x027E678C
 	mov r0, #0xd1
 	ldr r1, arm7_data_027E6814
 	mov r2, #3
-	bl arm7_func_027E6754
+	bl WmspSetVAlarm
 	b .L_027E6804
 .L_027E67CC:
 	cmp r1, #2
@@ -7942,7 +7942,7 @@ WMSP_SetVAlarm: @ 0x027E678C
 	mov r0, #0xc8
 	ldr r1, arm7_data_027E6818
 	mov r2, #1
-	bl arm7_func_027E6754
+	bl WmspSetVAlarm
 	mov r0, #0
 	str r0, [r4, #0xd8]
 .L_027E6804:
@@ -7956,10 +7956,10 @@ arm7_data_027E6810: @ 0x027E6810
 	.word 0x0380BDC8
 	.global arm7_data_027E6814
 arm7_data_027E6814: @ 0x027E6814
-	.word arm7_func_027E6334
+	.word WmspParentAdjustVSync
 	.global arm7_data_027E6818
 arm7_data_027E6818: @ 0x027E6818
-	.word arm7_func_027E64E8
+	.word WmspChildAdjustVSync1
 
 	arm_func_start WMSP_CancelVAlarm
 WMSP_CancelVAlarm: @ 0x027E681C
@@ -8166,8 +8166,8 @@ arm7_data_027E6A8C: @ 0x027E6A8C
 arm7_data_027E6A90: @ 0x027E6A90
 	.word 0x0000FFFF
 
-	arm_func_start arm7_func_027E6A94
-arm7_func_027E6A94: @ 0x027E6A94
+	arm_func_start WmspGetTmptt
+WmspGetTmptt: @ 0x027E6A94
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -8224,8 +8224,8 @@ arm7_data_027E6B40: @ 0x027E6B40
 arm7_data_027E6B44: @ 0x027E6B44
 	.word 0x66666667
 
-	arm_func_start arm7_func_027E6B48
-arm7_func_027E6B48: @ 0x027E6B48
+	arm_func_start WMSP_ParsePortPacket
+WMSP_ParsePortPacket: @ 0x027E6B48
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
@@ -9290,7 +9290,7 @@ WMSP_ResumeMaMP: @ 0x027E79D0
 	ldrh r1, [r4, #0x6c]
 	mov r2, r7
 	ldrh r3, [r4, #0x40]
-	bl arm7_func_027E6A94
+	bl WmspGetTmptt
 	orr r5, r5, #0x8000
 	b .L_027E7A80
 .L_027E7A78:
@@ -9399,7 +9399,7 @@ WMSP_SendMaMP: @ 0x027E7AD4
 	mov r1, r6
 	mov r2, r8
 	ldrh r3, [r4, #0x40]
-	bl arm7_func_027E6A94
+	bl WmspGetTmptt
 	mov r5, r0
 	ldrh r0, [sp, #0x18]
 	orr r0, r0, #0x8000

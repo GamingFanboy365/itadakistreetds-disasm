@@ -42,7 +42,7 @@ CheckCorrectNCDEx: @ 0x037F802C
 	ldr r0, arm7_data_037F81B4
 	mov r1, r6
 	mov r2, r5
-	bl arm7_func_037F81B8
+	bl SVC_GetCRC16_veneer
 	mov r2, r6
 	ldrh r1, [r2, #0x72]
 	cmp r0, r1
@@ -53,7 +53,7 @@ CheckCorrectNCDEx: @ 0x037F802C
 	ldr r0, arm7_data_037F81B4
 	add r1, r6, #0x74
 	mov r2, fp
-	bl arm7_func_037F81B8
+	bl SVC_GetCRC16_veneer
 	mov r3, r6
 	ldrh r1, [r3, #0xfe]
 	cmp r0, r1
@@ -90,7 +90,7 @@ CheckCorrectNCDEx: @ 0x037F802C
 	mov r0, r6
 	add r1, sl, r7, lsl #8
 	mov r2, r5
-	bl arm7_func_037F81B8
+	bl SVC_GetCRC16_veneer
 	add r2, sl, r7, lsl #8
 	ldrh r1, [r2, #0x72]
 	cmp r0, r1
@@ -136,8 +136,8 @@ CheckCorrectNCDEx: @ 0x037F802C
 arm7_data_037F81B4: @ 0x037F81B4
 	.word 0x0000FFFF
 
-	arm_func_start arm7_func_037F81B8
-arm7_func_037F81B8: @ 0x037F81B8
+	arm_func_start SVC_GetCRC16_veneer
+SVC_GetCRC16_veneer: @ 0x037F81B8
 	ldr ip, arm7_data_037F81C0
 	bx ip
 	.global arm7_data_037F81C0
@@ -351,7 +351,7 @@ NitroSpMain: @ 0x037F8468
 	bl OS_Init
 	bl OS_InitThread
 	bl ReadUserInfo
-	bl arm7_func_037FE9C0
+	bl PXI_Init
 	bl InitializeAllocateSystem
 	mov r4, r0
 	mov r0, #6
@@ -373,18 +373,18 @@ NitroSpMain: @ 0x037F8468
 	strh r0, [r1]
 	bl OS_EnableInterrupts
 	mvn r0, #0
-	bl arm7_func_03803324
+	bl FS_Init
 	mov r0, #0xf
 	bl CARD_SetThreadPriority
 	mov r0, #0xc
 	bl RTC_Init
 	mov r0, r4
-	bl arm7_func_03806244
+	bl WVR_Begin
 	mov r0, #2
 	bl SPI_Init
 	mov r4, #0
 .L_037F84F8:
-	bl arm7_func_037F852C
+	bl SVC_Halt_veneer
 	bl OS_IsResetOccurred
 	cmp r0, #0
 	beq .L_037F8514
@@ -405,8 +405,8 @@ arm7_data_037F8524: @ 0x037F8524
 arm7_data_037F8528: @ 0x037F8528
 	.word 0x04000208
 
-	arm_func_start arm7_func_037F852C
-arm7_func_037F852C: @ 0x037F852C
+	arm_func_start SVC_Halt_veneer
+SVC_Halt_veneer: @ 0x037F852C
 	ldr ip, arm7_data_037F8534
 	bx ip
 	.global arm7_data_037F8534
@@ -893,8 +893,8 @@ AddHeapBuf: @ 0x037F8AB0
 arm7_data_037F8B40: @ 0x037F8B40
 	.word 0x0000BF1D
 
-	arm_func_start arm7_func_037F8B44
-arm7_func_037F8B44: @ 0x037F8B44
+	arm_func_start GetHeapBufNextAdrs
+GetHeapBufNextAdrs: @ 0x037F8B44
 	ldr r0, [r0, #4]
 	bx lr
 
@@ -5031,8 +5031,8 @@ arm7_data_037FBCB0: @ 0x037FBCB0
 arm7_data_037FBCB4: @ 0x037FBCB4
 	.word 0x038083B0
 
-	arm_func_start arm7_func_037FBCB8
-arm7_func_037FBCB8: @ 0x037FBCB8
+	arm_func_start OS_IrqDummy
+OS_IrqDummy: @ 0x037FBCB8
 	bx lr
 
 	arm_func_start OS_ResetRequestIrqMask
@@ -5454,7 +5454,7 @@ OSi_DoLockByWord: @ 0x037FC104
 	b .L_037FC128
 .L_037FC120:
 	mov r0, r4
-	bl arm7_func_037FC14C
+	bl SVC_WaitByLoop_veneer
 .L_037FC128:
 	mov r0, r8
 	mov r1, r7
@@ -5466,8 +5466,8 @@ OSi_DoLockByWord: @ 0x037FC104
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start arm7_func_037FC14C
-arm7_func_037FC14C: @ 0x037FC14C
+	arm_func_start SVC_WaitByLoop_veneer
+SVC_WaitByLoop_veneer: @ 0x037FC14C
 	ldr ip, arm7_data_037FC154
 	bx ip
 	.global arm7_data_037FC154
@@ -5491,7 +5491,7 @@ OS_InitLock: @ 0x037FC158
 	b .L_037FC194
 .L_037FC18C:
 	mov r0, r5
-	bl arm7_func_037FC14C
+	bl SVC_WaitByLoop_veneer
 .L_037FC194:
 	ldrh r0, [r4, #4]
 	cmp r0, #0x7f
@@ -5583,8 +5583,8 @@ OS_SetSwitchThreadCallback: @ 0x037FC258
 arm7_data_037FC288: @ 0x037FC288
 	.word 0x03808434
 
-	arm_func_start arm7_func_037FC28C
-arm7_func_037FC28C: @ 0x037FC28C
+	arm_func_start OSi_SleepAlarmCallback
+OSi_SleepAlarmCallback: @ 0x037FC28C
 	ldr r2, [r0]
 	mov r1, #0
 	str r1, [r0]
@@ -5646,7 +5646,7 @@ arm7_data_037FC348: @ 0x037FC348
 	.word 0x000082EA
 	.global arm7_data_037FC34C
 arm7_data_037FC34C: @ 0x037FC34C
-	.word arm7_func_037FC28C
+	.word OSi_SleepAlarmCallback
 
 	arm_func_start OS_SetThreadPriority
 OS_SetThreadPriority: @ 0x037FC350
@@ -6675,7 +6675,7 @@ OS_Init: @ 0x037FCFCC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl OS_InitArena
-	bl arm7_func_037FE9C0
+	bl PXI_Init
 	bl OS_InitLock
 	bl OS_InitIrqTable
 	bl OS_InitTick
@@ -6703,8 +6703,8 @@ OS_SetArenaHi: @ 0x037FD018
 	str r1, [r0, #0xdc4]
 	bx lr
 
-	arm_func_start arm7_func_037FD02C
-arm7_func_037FD02C: @ 0x037FD02C
+	arm_func_start OS_GetInitArenaLo
+OS_GetInitArenaLo: @ 0x037FD02C
 	cmp r0, #1
 	beq .L_037FD048
 	cmp r0, #7
@@ -6736,8 +6736,8 @@ arm7_data_037FD07C: @ 0x037FD07C
 arm7_data_037FD080: @ 0x037FD080
 	.word 0x0380BDF0
 
-	arm_func_start arm7_func_037FD084
-arm7_func_037FD084: @ 0x037FD084
+	arm_func_start OS_GetInitArenaHi
+OS_GetInitArenaHi: @ 0x037FD084
 	cmp r0, #1
 	beq .L_037FD0A0
 	cmp r0, #7
@@ -6811,32 +6811,32 @@ OS_InitArena: @ 0x037FD12C
 	bne .L_037FD1C0
 	mov r0, #1
 	str r0, [r1]
-	bl arm7_func_037FD084
+	bl OS_GetInitArenaHi
 	mov r1, r0
 	mov r0, #1
 	bl OS_SetArenaHi
 	mov r0, #1
-	bl arm7_func_037FD02C
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #1
 	bl OS_SetArenaLo
 	mov r0, #7
-	bl arm7_func_037FD084
+	bl OS_GetInitArenaHi
 	mov r1, r0
 	mov r0, #7
 	bl OS_SetArenaHi
 	mov r0, #7
-	bl arm7_func_037FD02C
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #7
 	bl OS_SetArenaLo
 	mov r0, #8
-	bl arm7_func_037FD084
+	bl OS_GetInitArenaHi
 	mov r1, r0
 	mov r0, #8
 	bl OS_SetArenaHi
 	mov r0, #8
-	bl arm7_func_037FD02C
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #8
 	bl OS_SetArenaLo
@@ -8407,7 +8407,7 @@ OS_SpinWait: @ 0x037FE508
 	sub sp, sp, #4
 	mov r1, #4
 	bl _s32_div_f
-	bl arm7_func_037FC14C
+	bl SVC_WaitByLoop_veneer
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -8514,7 +8514,7 @@ OS_Terminate: @ 0x037FE638
 	bl CTRDG_VibPulseEdgeUpdate
 .L_037FE648:
 	bl OS_DisableInterrupts
-	bl arm7_func_037F852C
+	bl SVC_Halt_veneer
 	b .L_037FE648
 
 	arm_func_start MI_StopDma
@@ -8798,8 +8798,8 @@ MI_SwapWord: @ 0x037FE9B8
 	swp r0, r0, [r1]
 	bx lr
 
-	arm_func_start arm7_func_037FE9C0
-arm7_func_037FE9C0: @ 0x037FE9C0
+	arm_func_start PXI_Init
+PXI_Init: @ 0x037FE9C0
 	ldr ip, arm7_data_037FE9C8
 	bx ip
 	.global arm7_data_037FE9C8
@@ -9095,8 +9095,8 @@ EXIi_SetBitRcnt0L: @ 0x037FED1C
 arm7_data_037FED38: @ 0x037FED38
 	.word 0x04000134
 
-	arm_func_start arm7_func_037FED3C
-arm7_func_037FED3C: @ 0x037FED3C
+	arm_func_start PADi_XYButton_Callback
+PADi_XYButton_Callback: @ 0x037FED3C
 	push {r4, lr}
 	mov r4, #0
 	mov r0, #0x8000
@@ -9167,7 +9167,7 @@ arm7_data_037FEE10: @ 0x037FEE10
 	.word 0x03808678
 	.global arm7_data_037FEE14
 arm7_data_037FEE14: @ 0x037FEE14
-	.word arm7_func_037FED3C
+	.word PADi_XYButton_Callback
 	.global arm7_data_037FEE18
 arm7_data_037FEE18: @ 0x037FEE18
 	.word 0x0000082E
@@ -9211,7 +9211,7 @@ SND_EndSleep: @ 0x037FEE64
 	mov r0, #1
 	bl PMi_SetControl
 	mov r0, #0x100
-	bl arm7_func_037FEEAC
+	bl SVC_SoundBiasSet_veneer
 	ldr r0, arm7_data_037FEEA8
 	bl OS_SpinWait
 	bl SND_Enable
@@ -9225,8 +9225,8 @@ arm7_data_037FEEA4: @ 0x037FEEA4
 arm7_data_037FEEA8: @ 0x037FEEA8
 	.word 0x0007AB80
 
-	arm_func_start arm7_func_037FEEAC
-arm7_func_037FEEAC: @ 0x037FEEAC
+	arm_func_start SVC_SoundBiasSet_veneer
+SVC_SoundBiasSet_veneer: @ 0x037FEEAC
 	ldr ip, arm7_data_037FEEB4
 	bx ip
 	.global arm7_data_037FEEB4
@@ -9239,7 +9239,7 @@ SND_BeginSleep: @ 0x037FEEB8
 	sub sp, sp, #4
 	bl SND_Disable
 	mov r0, #0x80
-	bl arm7_func_037FEEFC
+	bl SVC_SoundBiasReset_veneer
 	mov r0, #0x40000
 	bl OS_SpinWait
 	mov r0, #1
@@ -9255,8 +9255,8 @@ SND_BeginSleep: @ 0x037FEEB8
 arm7_data_037FEEF8: @ 0x037FEEF8
 	.word 0x04000304
 
-	arm_func_start arm7_func_037FEEFC
-arm7_func_037FEEFC: @ 0x037FEEFC
+	arm_func_start SVC_SoundBiasReset_veneer
+SVC_SoundBiasReset_veneer: @ 0x037FEEFC
 	ldr ip, arm7_data_037FEF04
 	bx ip
 	.global arm7_data_037FEF04
@@ -9802,7 +9802,7 @@ SND_CalcChannelVolume: @ 0x037FF508
 .L_037FF528:
 	ldr r0, arm7_data_037FF57C
 	add r0, r4, r0
-	bl arm7_func_037FF580
+	bl SVC_GetVolumeTable_veneer
 	mvn r1, #0xef
 	cmp r4, r1
 	movlt r1, #3
@@ -9828,8 +9828,8 @@ arm7_data_037FF578: @ 0x037FF578
 arm7_data_037FF57C: @ 0x037FF57C
 	.word 0x000002D3
 
-	arm_func_start arm7_func_037FF580
-arm7_func_037FF580: @ 0x037FF580
+	arm_func_start SVC_GetVolumeTable_veneer
+SVC_GetVolumeTable_veneer: @ 0x037FF580
 	ldr ip, arm7_data_037FF588
 	bx ip
 	.global arm7_data_037FF588
@@ -9857,7 +9857,7 @@ SND_CalcTimer: @ 0x037FF58C
 .L_037FF5C0:
 	cmp r0, #0x300
 	bge .L_037FF5B8
-	bl arm7_func_037FF6B4
+	bl SVC_GetPitchTable_veneer
 	mov r2, #0
 	mov r1, #0x10000
 	adds lr, r0, r1
@@ -9924,8 +9924,8 @@ SND_CalcTimer: @ 0x037FF58C
 arm7_data_037FF6B0: @ 0x037FF6B0
 	.word 0x0000FFFF
 
-	arm_func_start arm7_func_037FF6B4
-arm7_func_037FF6B4: @ 0x037FF6B4
+	arm_func_start SVC_GetPitchTable_veneer
+SVC_GetPitchTable_veneer: @ 0x037FF6B4
 	ldr ip, arm7_data_037FF6BC
 	bx ip
 	.global arm7_data_037FF6BC
@@ -9970,8 +9970,8 @@ SndThread: @ 0x037FF6C0
 	bl SND_CalcRandom
 	b .L_037FF700
 
-	arm_func_start arm7_func_037FF740
-arm7_func_037FF740: @ 0x037FF740
+	arm_func_start SndAlarmCallback
+SndAlarmCallback: @ 0x037FF740
 	ldr r0, arm7_data_037FF754
 	mov r1, #1
 	mov r2, #0
@@ -9984,12 +9984,12 @@ arm7_data_037FF754: @ 0x037FF754
 arm7_data_037FF758: @ 0x037FF758
 	.word OS_SendMessage
 
-	arm_func_start arm7_func_037FF75C
-arm7_func_037FF75C: @ 0x037FF75C
+	arm_func_start SNDi_UnlockMutex
+SNDi_UnlockMutex: @ 0x037FF75C
 	bx lr
 
-	arm_func_start arm7_func_037FF760
-arm7_func_037FF760: @ 0x037FF760
+	arm_func_start SNDi_LockMutex
+SNDi_LockMutex: @ 0x037FF760
 	bx lr
 
 	arm_func_start SND_SendWakeupMessage
@@ -10057,7 +10057,7 @@ SND_StartIntervalTimer: @ 0x037FF7C0
 	bx lr
 	.global arm7_data_037FF80C
 arm7_data_037FF80C: @ 0x037FF80C
-	.word arm7_func_037FF740
+	.word SndAlarmCallback
 	.global arm7_data_037FF810
 arm7_data_037FF810: @ 0x037FF810
 	.word 0x00000AA8

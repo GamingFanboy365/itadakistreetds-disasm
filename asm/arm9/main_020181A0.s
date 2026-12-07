@@ -1221,8 +1221,8 @@ MB_CommSetParentStateCallback: @ 0x02019140
 data_02019168: @ 0x02019168
 	.word 0x020D23CC
 
-	arm_func_start func_0201916C
-func_0201916C: @ 0x0201916C
+	arm_func_start MB_ReadMultiBootParentBssDesc
+MB_ReadMultiBootParentBssDesc: @ 0x0201916C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr ip, data_02019210
@@ -2352,8 +2352,8 @@ MBi_BlockHeaderEnd: @ 0x0201A068
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_0201A0A4
-func_0201A0A4: @ 0x0201A0A4
+	arm_func_start MB_GetGameInfoRecvList
+MB_GetGameInfoRecvList: @ 0x0201A0A4
 	ldr r1, data_0201A0D0
 	mov r2, #1
 	ldr r3, [r1]
@@ -2369,8 +2369,8 @@ func_0201A0A4: @ 0x0201A0A4
 data_0201A0D0: @ 0x0201A0D0
 	.word 0x020D2258
 
-	arm_func_start func_0201A0D4
-func_0201A0D4: @ 0x0201A0D4
+	arm_func_start MB_DeleteRecvGameInfoWithoutBssdesc
+MB_DeleteRecvGameInfoWithoutBssdesc: @ 0x0201A0D4
 	push {r4, lr}
 	ldr ip, data_0201A164
 	mov lr, #1
@@ -2411,8 +2411,8 @@ func_0201A0D4: @ 0x0201A0D4
 data_0201A164: @ 0x0201A164
 	.word 0x020D2258
 
-	arm_func_start func_0201A168
-func_0201A168: @ 0x0201A168
+	arm_func_start MB_DeleteRecvGameInfo
+MB_DeleteRecvGameInfo: @ 0x0201A168
 	push {r4, lr}
 	ldr r1, data_0201A1BC
 	mov r3, r0
@@ -2438,8 +2438,8 @@ func_0201A168: @ 0x0201A168
 data_0201A1BC: @ 0x0201A1BC
 	.word 0x020D2258
 
-	arm_func_start func_0201A1C0
-func_0201A1C0: @ 0x0201A1C0
+	arm_func_start MBi_UnlockScanTarget
+MBi_UnlockScanTarget: @ 0x0201A1C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0201A228
@@ -2474,8 +2474,8 @@ data_0201A228: @ 0x0201A228
 data_0201A22C: @ 0x0201A22C
 	.word 0x020D224C
 
-	arm_func_start func_0201A230
-func_0201A230: @ 0x0201A230
+	arm_func_start MBi_LockScanTarget
+MBi_LockScanTarget: @ 0x0201A230
 	push {r4, lr}
 	ldr r1, data_0201A2A8
 	mov r4, r0
@@ -2520,8 +2520,8 @@ data_0201A2B0: @ 0x0201A2B0
 data_0201A2B4: @ 0x0201A2B4
 	.word 0x00000321
 
-	arm_func_start func_0201A2B8
-func_0201A2B8: @ 0x0201A2B8
+	arm_func_start MBi_RecvVolatBeacon
+MBi_RecvVolatBeacon: @ 0x0201A2B8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr r1, data_0201A4E0
@@ -2685,8 +2685,8 @@ data_0201A4EC: @ 0x0201A4EC
 data_0201A4F0: @ 0x0201A4F0
 	.word 0x00000588
 
-	arm_func_start func_0201A4F4
-func_0201A4F4: @ 0x0201A4F4
+	arm_func_start MBi_RecvFixedBeacon
+MBi_RecvFixedBeacon: @ 0x0201A4F4
 	push {r4, lr}
 	ldr r2, data_0201A5D4
 	ldr r1, data_0201A5D8
@@ -2751,8 +2751,8 @@ data_0201A5D4: @ 0x0201A5D4
 data_0201A5D8: @ 0x0201A5D8
 	.word 0x020D2254
 
-	arm_func_start func_0201A5DC
-func_0201A5DC: @ 0x0201A5DC
+	arm_func_start MBi_InvalidateGameInfoBssID
+MBi_InvalidateGameInfoBssID: @ 0x0201A5DC
 	push {r4, r5, r6, r7, r8, lr}
 	mov lr, #0
 	mov ip, lr
@@ -2808,8 +2808,8 @@ data_0201A694: @ 0x0201A694
 data_0201A698: @ 0x0201A698
 	.word 0x000004D4
 
-	arm_func_start func_0201A69C
-func_0201A69C: @ 0x0201A69C
+	arm_func_start MBi_CheckSeqNoVolat
+MBi_CheckSeqNoVolat: @ 0x0201A69C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_0201A6E4
@@ -2824,7 +2824,7 @@ func_0201A69C: @ 0x0201A69C
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
 	bxeq lr
-	bl func_0201A230
+	bl MBi_LockScanTarget
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -2835,8 +2835,8 @@ data_0201A6E4: @ 0x0201A6E4
 data_0201A6E8: @ 0x0201A6E8
 	.word 0x020D2254
 
-	arm_func_start func_0201A6EC
-func_0201A6EC: @ 0x0201A6EC
+	arm_func_start MBi_CheckSeqNoFixed
+MBi_CheckSeqNoFixed: @ 0x0201A6EC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -2853,9 +2853,9 @@ func_0201A6EC: @ 0x0201A6EC
 	addeq sp, sp, #4
 	popeq {r4, r5, lr}
 	bxeq lr
-	bl func_0201A0D4
+	bl MB_DeleteRecvGameInfoWithoutBssdesc
 	mov r0, r5
-	bl func_0201A230
+	bl MBi_LockScanTarget
 	ldr r1, data_0201A764
 	ldr r0, data_0201A760
 	ldr r1, [r1]
@@ -2873,8 +2873,8 @@ data_0201A760: @ 0x0201A760
 data_0201A764: @ 0x0201A764
 	.word 0x020D2254
 
-	arm_func_start func_0201A768
-func_0201A768: @ 0x0201A768
+	arm_func_start MBi_CheckTGID
+MBi_CheckTGID: @ 0x0201A768
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	mov r1, #0x590
@@ -2890,7 +2890,7 @@ func_0201A768: @ 0x0201A768
 	popeq {r4, r5, r6, lr}
 	bxeq lr
 	mov r0, r5
-	bl func_0201A0D4
+	bl MB_DeleteRecvGameInfoWithoutBssdesc
 	ldr r1, data_0201A7D4
 	mov r0, r6
 	ldr r1, [r1]
@@ -2899,24 +2899,24 @@ func_0201A768: @ 0x0201A768
 	add r1, r1, r4
 	bl MIi_CpuCopy16
 	mov r0, r5
-	bl func_0201A230
+	bl MBi_LockScanTarget
 	pop {r4, r5, r6, lr}
 	bx lr
 	.global data_0201A7D4
 data_0201A7D4: @ 0x0201A7D4
 	.word 0x020D2258
 
-	arm_func_start func_0201A7D8
-func_0201A7D8: @ 0x0201A7D8
+	arm_func_start MBi_AnalyzeBeacon
+MBi_AnalyzeBeacon: @ 0x0201A7D8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r1
 	mov r4, r2
-	bl func_0201A768
+	bl MBi_CheckTGID
 	mov r0, r5
-	bl func_0201A6EC
+	bl MBi_CheckSeqNoFixed
 	mov r0, r5
-	bl func_0201A69C
+	bl MBi_CheckSeqNoVolat
 	ldr r1, data_0201A8FC
 	ldr r0, data_0201A900
 	ldr r1, [r1]
@@ -2939,7 +2939,7 @@ func_0201A7D8: @ 0x0201A7D8
 	mov r3, #0
 	add r0, r1, r0
 	strh r3, [r2, #0x8a]
-	bl func_0201A5DC
+	bl MBi_InvalidateGameInfoBssID
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -2965,7 +2965,7 @@ func_0201A7D8: @ 0x0201A7D8
 	strb r3, [r1, #0x4b5]
 	strh r4, [r2, #0x8c]
 	ldr r1, [r1, #0x4b8]
-	bl func_0201AD64
+	bl MBi_SetSSIDToBssDesc
 	ldr r0, data_0201A900
 	ldr r0, [r0]
 	ldrb r0, [r0, #4]
@@ -2974,13 +2974,13 @@ func_0201A7D8: @ 0x0201A7D8
 	cmp r0, #2
 	bne .L_0201A8E8
 	mov r0, r5
-	bl func_0201A2B8
+	bl MBi_RecvVolatBeacon
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
 .L_0201A8E8:
 	mov r0, r5
-	bl func_0201A4F4
+	bl MBi_RecvFixedBeacon
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -2997,8 +2997,8 @@ data_0201A904: @ 0x0201A904
 data_0201A908: @ 0x0201A908
 	.word 0x00001771
 
-	arm_func_start func_0201A90C
-func_0201A90C: @ 0x0201A90C
+	arm_func_start MB_CountGameInfoLifetime
+MB_CountGameInfoLifetime: @ 0x0201A90C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov r2, #0
@@ -3050,7 +3050,7 @@ func_0201A90C: @ 0x0201A90C
 	mov r0, sb
 	strne r6, [sp, #4]
 	strh r2, [r1]
-	bl func_0201A168
+	bl MB_DeleteRecvGameInfo
 .L_0201A9D4:
 	add sb, sb, #1
 	cmp sb, #0x10
@@ -3098,7 +3098,7 @@ func_0201A90C: @ 0x0201A90C
 	mov r1, #0
 	ldr r0, [r0]
 	strh r1, [r0, #8]
-	bl func_0201A1C0
+	bl MBi_UnlockScanTarget
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
@@ -3106,8 +3106,8 @@ func_0201A90C: @ 0x0201A90C
 data_0201AA94: @ 0x0201AA94
 	.word 0x020D2258
 
-	arm_func_start func_0201AA98
-func_0201AA98: @ 0x0201AA98
+	arm_func_start MBi_CheckCompleteGameInfoFlagments
+MBi_CheckCompleteGameInfoFlagments: @ 0x0201AA98
 	push {r4, r5, r6, lr}
 	ldr r2, data_0201ABB0
 	movs r5, r1
@@ -3150,7 +3150,7 @@ func_0201AA98: @ 0x0201AA98
 	ldrh r0, [r1, #2]
 	orr r0, r0, r3
 	strh r0, [r1, #2]
-	bl func_0201A1C0
+	bl MBi_UnlockScanTarget
 	cmp r5, #0
 	popeq {r4, r5, r6, lr}
 	bxeq lr
@@ -3184,8 +3184,8 @@ func_0201AA98: @ 0x0201AA98
 data_0201ABB0: @ 0x0201ABB0
 	.word 0x020D2258
 
-	arm_func_start func_0201ABB4
-func_0201ABB4: @ 0x0201ABB4
+	arm_func_start MBi_GetStoreElement
+MBi_GetStoreElement: @ 0x0201ABB4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	ldr r3, data_0201AD5C
@@ -3240,7 +3240,7 @@ func_0201ABB4: @ 0x0201ABB4
 	ands r0, r0, r2
 	bne .L_0201AC8C
 	mov r0, r4
-	bl func_0201A230
+	bl MBi_LockScanTarget
 .L_0201AC8C:
 	add sp, sp, #4
 	mov r0, r4
@@ -3278,7 +3278,7 @@ func_0201ABB4: @ 0x0201ABB4
 	ldrh r2, [r3]
 	orr r1, r2, r1, lsr #16
 	strh r1, [r3]
-	bl func_0201A230
+	bl MBi_LockScanTarget
 	add sp, sp, #4
 	mov r0, r4
 	pop {r4, r5, r6, r7, r8, sb, lr}
@@ -3305,8 +3305,8 @@ data_0201AD5C: @ 0x0201AD5C
 data_0201AD60: @ 0x0201AD60
 	.word 0x020D2254
 
-	arm_func_start func_0201AD64
-func_0201AD64: @ 0x0201AD64
+	arm_func_start MBi_SetSSIDToBssDesc
+MBi_SetSSIDToBssDesc: @ 0x0201AD64
 	mov r2, #0x10000
 	rsb r2, r2, #0
 	mov r3, #0x20
@@ -3319,8 +3319,8 @@ func_0201AD64: @ 0x0201AD64
 	strh r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_0201AD90
-func_0201AD90: @ 0x0201AD90
+	arm_func_start MBi_CheckMBParent
+MBi_CheckMBParent: @ 0x0201AD90
 	ldrh r1, [r0, #0x40]
 	cmp r1, #1
 	bne .L_0201ADA8
@@ -3334,15 +3334,15 @@ func_0201AD90: @ 0x0201AD90
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_0201ADB8
-func_0201ADB8: @ 0x0201ADB8
+	arm_func_start MB_RecvGameInfoBeacon
+MB_RecvGameInfoBeacon: @ 0x0201ADB8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r5, r2
 	mov r7, r0
 	mov r0, r5
 	mov r6, r1
-	bl func_0201AD90
+	bl MBi_CheckMBParent
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -3366,7 +3366,7 @@ func_0201ADB8: @ 0x0201ADB8
 	bxne lr
 	mov r0, r5
 	mov r1, r7
-	bl func_0201ABB4
+	bl MBi_GetStoreElement
 	movs r4, r0
 	addmi sp, sp, #4
 	movmi r0, #0
@@ -3375,10 +3375,10 @@ func_0201ADB8: @ 0x0201ADB8
 	mov r0, r5
 	mov r1, r4
 	mov r2, r6
-	bl func_0201A7D8
+	bl MBi_AnalyzeBeacon
 	mov r0, r4
 	mov r1, r7
-	bl func_0201AA98
+	bl MBi_CheckCompleteGameInfoFlagments
 	mov r0, #1
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
@@ -3393,8 +3393,8 @@ data_0201AE78: @ 0x0201AE78
 data_0201AE7C: @ 0x0201AE7C
 	.word 0x020D2254
 
-	arm_func_start func_0201AE80
-func_0201AE80: @ 0x0201AE80
+	arm_func_start MB_InitRecvGameInfoStatus
+MB_InitRecvGameInfoStatus: @ 0x0201AE80
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0201AEB8
@@ -4103,8 +4103,8 @@ MBi_MakeGameInfo: @ 0x0201B6A8
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_0201B7A4
-func_0201B7A4: @ 0x0201B7A4
+	arm_func_start MBi_SetScanLockFunc
+MBi_SetScanLockFunc: @ 0x0201B7A4
 	ldr r3, data_0201B7B8
 	ldr r2, data_0201B7BC
 	str r0, [r3]
@@ -4117,8 +4117,8 @@ data_0201B7B8: @ 0x0201B7B8
 data_0201B7BC: @ 0x0201B7BC
 	.word 0x020D224C
 
-	arm_func_start func_0201B7C0
-func_0201B7C0: @ 0x0201B7C0
+	arm_func_start MBi_SetBeaconRecvStatusBuffer
+MBi_SetBeaconRecvStatusBuffer: @ 0x0201B7C0
 	ldr r1, data_0201B7CC
 	str r0, [r1]
 	bx lr
@@ -5556,7 +5556,7 @@ MBi_ChildCallback: @ 0x0201C3EC
 	add r0, r5, #0x500
 	mov r1, #1
 	strh r1, [r0, #0x28]
-	bl func_0201D64C
+	bl MBi_IsSendEnabled
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	popeq {r4, r5, r6, r7, r8, lr}
@@ -5666,7 +5666,7 @@ MBi_ChildCallback: @ 0x0201C3EC
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 .L_0201CBE8:
-	bl func_0201D64C
+	bl MBi_IsSendEnabled
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	popeq {r4, r5, r6, r7, r8, lr}
@@ -5725,13 +5725,13 @@ data_0201CC7C: @ 0x0201CC7C
 	.word 0x020D23C0
 	.global data_0201CC80
 data_0201CC80: @ 0x0201CC80
-	.word func_0201CC88
+	.word MBi_ChildPortCallback
 	.global data_0201CC84
 data_0201CC84: @ 0x0201CC84
 	.word 0x020D23CC
 
-	arm_func_start func_0201CC88
-func_0201CC88: @ 0x0201CC88
+	arm_func_start MBi_ChildPortCallback
+MBi_ChildPortCallback: @ 0x0201CC88
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, r0
@@ -6046,7 +6046,7 @@ MBi_ParentCallback: @ 0x0201CD60
 	pop {r4, lr}
 	bx lr
 .L_0201D0D0:
-	bl func_0201D64C
+	bl MBi_IsSendEnabled
 	cmp r0, #0
 	addeq sp, sp, #0x20
 	popeq {r4, lr}
@@ -6458,8 +6458,8 @@ data_0201D644: @ 0x0201D644
 data_0201D648: @ 0x0201D648
 	.word 0x020B9C88
 
-	arm_func_start func_0201D64C
-func_0201D64C: @ 0x0201D64C
+	arm_func_start MBi_IsSendEnabled
+MBi_IsSendEnabled: @ 0x0201D64C
 	ldr r1, data_0201D6B0
 	mov r0, #0
 	ldr r2, [r1]
@@ -6963,7 +6963,7 @@ func_0201DC98: @ 0x0201DC98
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, r6
-	bl func_0201A0A4
+	bl MB_GetGameInfoRecvList
 	cmp r0, #0
 	bne .L_0201DCE0
 	mov r0, r4
@@ -7161,7 +7161,7 @@ MBi_CommChildRecvData: @ 0x0201DED0
 	bxne lr
 	mov r0, #5
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #0xc
 	ldm sp!, {lr}
 	bx lr
@@ -7176,7 +7176,7 @@ MBi_CommChildRecvData: @ 0x0201DED0
 	bxne lr
 	mov r0, #6
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #0xc
 	ldm sp!, {lr}
 	bx lr
@@ -7191,7 +7191,7 @@ MBi_CommChildRecvData: @ 0x0201DED0
 	bxne lr
 	mov r0, #0xe
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #0xc
 	ldm sp!, {lr}
 	bx lr
@@ -7206,7 +7206,7 @@ MBi_CommChildRecvData: @ 0x0201DED0
 	bxne lr
 	mov r0, #7
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #0xc
 	ldm sp!, {lr}
 	bx lr
@@ -7219,7 +7219,7 @@ MBi_CommChildRecvData: @ 0x0201DED0
 	bne .L_0201E014
 	mov r0, #8
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 .L_0201E014:
 	ldr r0, data_0201E09C
 	ldr r0, [r0]
@@ -7231,7 +7231,7 @@ MBi_CommChildRecvData: @ 0x0201DED0
 	bxne lr
 	mov r0, #9
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #0xc
 	ldm sp!, {lr}
 	bx lr
@@ -7244,7 +7244,7 @@ MBi_CommChildRecvData: @ 0x0201DED0
 	bne .L_0201E07C
 	mov r0, #0xa
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #0xc
 	ldm sp!, {lr}
 	bx lr
@@ -7345,13 +7345,13 @@ MBi_CommChildCallback: @ 0x0201E0A0
 .L_0201E164:
 	mov r0, #3
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 .L_0201E17C:
 	mov r0, #2
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	ldr r0, data_0201E3A4
 	ldr r0, [r0]
 	add r1, r0, #0x20
@@ -7361,7 +7361,7 @@ MBi_CommChildCallback: @ 0x0201E0A0
 	bx lr
 .L_0201E1A0:
 	mov r0, #4
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -7385,12 +7385,12 @@ MBi_CommChildCallback: @ 0x0201E0A0
 	bne .L_0201E200
 	mov r0, #0xb
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	b .L_0201E20C
 .L_0201E200:
 	mov r0, #0xc
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 .L_0201E20C:
 	ldr r0, data_0201E3A4
 	ldr r0, [r0]
@@ -7555,10 +7555,10 @@ MBi_CommChildCallback: @ 0x0201E0A0
 data_0201E3A4: @ 0x0201E3A4
 	.word 0x020D2408
 
-	arm_func_start func_0201E3A8
-func_0201E3A8: @ 0x0201E3A8
+	arm_func_start MB_FakeEntryToParent
+MB_FakeEntryToParent: @ 0x0201E3A8
 	push {r4, lr}
-	bl func_0201A0A4
+	bl MB_GetGameInfoRecvList
 	movs r4, r0
 	moveq r0, #0
 	popeq {r4, lr}
@@ -7579,7 +7579,7 @@ func_0201E3A8: @ 0x0201E3A8
 	bl MBi_WMSetCallback
 	mov r0, #1
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	ldr r1, data_0201E438
 	add r0, r4, #0x4c0
 	ldr r1, [r1]
@@ -7600,15 +7600,15 @@ data_0201E438: @ 0x0201E438
 data_0201E43C: @ 0x0201E43C
 	.word MBi_CommChildCallback
 
-	arm_func_start func_0201E440
-func_0201E440: @ 0x0201E440
+	arm_func_start MBFi_StateOutEndScan
+MBFi_StateOutEndScan: @ 0x0201E440
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldrh r1, [r0, #2]
 	cmp r1, #0
 	beq .L_0201E468
 	mov r0, #0xb
-	bl func_0201E6A8
+	bl MBFi_ScanErrorCallback
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -7630,7 +7630,7 @@ func_0201E440: @ 0x0201E440
 .L_0201E4A0:
 	mov r2, r1
 	mov r0, #3
-	bl func_0201E6F4
+	bl MBFi_ScanCallback
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -7638,8 +7638,8 @@ func_0201E440: @ 0x0201E440
 data_0201E4B8: @ 0x0201E4B8
 	.word 0x020D2408
 
-	arm_func_start func_0201E4BC
-func_0201E4BC: @ 0x0201E4BC
+	arm_func_start MBFi_StateInEndScan
+MBFi_StateInEndScan: @ 0x0201E4BC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0201E4F8
@@ -7651,13 +7651,13 @@ func_0201E4BC: @ 0x0201E4BC
 	lsl r0, r0, #0x10
 	lsr r1, r0, #0x10
 	mov r0, #0xb
-	bl func_0201E6A8
+	bl MBFi_ScanErrorCallback
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 	.global data_0201E4F8
 data_0201E4F8: @ 0x0201E4F8
-	.word func_0201E440
+	.word MBFi_StateOutEndScan
 
 	arm_func_start MB_FakeEndScan
 MB_FakeEndScan: @ 0x0201E4FC
@@ -7675,8 +7675,8 @@ MB_FakeEndScan: @ 0x0201E4FC
 data_0201E524: @ 0x0201E524
 	.word 0x020D2408
 
-	arm_func_start func_0201E528
-func_0201E528: @ 0x0201E528
+	arm_func_start RotateChannel
+RotateChannel: @ 0x0201E528
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl WM_GetAllowedChannel
@@ -7723,8 +7723,8 @@ func_0201E528: @ 0x0201E528
 data_0201E5C4: @ 0x0201E5C4
 	.word 0x020D2408
 
-	arm_func_start func_0201E5C8
-func_0201E5C8: @ 0x0201E5C8
+	arm_func_start MBFi_CommBeaconRecvCallback
+MBFi_CommBeaconRecvCallback: @ 0x0201E5C8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #5
@@ -7745,26 +7745,26 @@ func_0201E5C8: @ 0x0201E5C8
 	b .L_0201E61C
 .L_0201E5F4:
 	mov r0, #0
-	bl func_0201E6F4
+	bl MBFi_ScanCallback
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 .L_0201E608:
 	mov r0, #1
-	bl func_0201E6F4
+	bl MBFi_ScanCallback
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 .L_0201E61C:
 	mov r0, #4
-	bl func_0201E6F4
+	bl MBFi_ScanCallback
 .L_0201E624:
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start func_0201E630
-func_0201E630: @ 0x0201E630
+	arm_func_start MBFi_ScanUnlock
+MBFi_ScanUnlock: @ 0x0201E630
 	ldr r0, data_0201E648
 	mov r1, #0
 	ldr r0, [r0]
@@ -7775,8 +7775,8 @@ func_0201E630: @ 0x0201E630
 data_0201E648: @ 0x0201E648
 	.word 0x020D2408
 
-	arm_func_start func_0201E64C
-func_0201E64C: @ 0x0201E64C
+	arm_func_start MBFi_ScanLock
+MBFi_ScanLock: @ 0x0201E64C
 	ldr r3, data_0201E6A0
 	mov ip, #1
 	ldr r1, [r3]
@@ -7805,8 +7805,8 @@ data_0201E6A0: @ 0x0201E6A0
 data_0201E6A4: @ 0x0201E6A4
 	.word 0x00000588
 
-	arm_func_start func_0201E6A8
-func_0201E6A8: @ 0x0201E6A8
+	arm_func_start MBFi_ScanErrorCallback
+MBFi_ScanErrorCallback: @ 0x0201E6A8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, data_0201E6F0
@@ -7829,8 +7829,8 @@ func_0201E6A8: @ 0x0201E6A8
 data_0201E6F0: @ 0x0201E6F0
 	.word 0x020D2408
 
-	arm_func_start func_0201E6F4
-func_0201E6F4: @ 0x0201E6F4
+	arm_func_start MBFi_ScanCallback
+MBFi_ScanCallback: @ 0x0201E6F4
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r3, data_0201E750
@@ -7858,15 +7858,15 @@ func_0201E6F4: @ 0x0201E6F4
 data_0201E750: @ 0x0201E750
 	.word 0x020D2408
 
-	arm_func_start func_0201E754
-func_0201E754: @ 0x0201E754
+	arm_func_start MBFi_StateOutStartScanParent
+MBFi_StateOutStartScanParent: @ 0x0201E754
 	push {r4, lr}
 	mov r4, r0
 	ldrh r1, [r4, #2]
 	cmp r1, #0
 	beq .L_0201E778
 	mov r0, #0xa
-	bl func_0201E6A8
+	bl MBFi_ScanErrorCallback
 	pop {r4, lr}
 	bx lr
 .L_0201E778:
@@ -7892,31 +7892,31 @@ func_0201E754: @ 0x0201E754
 	ldr r2, [r0]
 	ldr r0, data_0201E834
 	add r2, r2, #0x4c0
-	bl func_0201ADB8
+	bl MB_RecvGameInfoBeacon
 	ldr r0, data_0201E834
 	mov r1, #1
-	bl func_0201A90C
+	bl MB_CountGameInfoLifetime
 .L_0201E7E0:
 	ldr r0, data_0201E834
 	mov r1, #0
-	bl func_0201A90C
+	bl MB_CountGameInfoLifetime
 	ldr r0, data_0201E830
 	ldr r0, [r0]
 	add r0, r0, #0x5000
 	ldr r0, [r0, #0xef8]
 	cmp r0, #0
 	beq .L_0201E810
-	bl func_0201E838
+	bl MBFi_StateInStartScan
 	pop {r4, lr}
 	bx lr
 .L_0201E810:
-	bl func_0201E4BC
+	bl MBFi_StateInEndScan
 	pop {r4, lr}
 	bx lr
 .L_0201E81C:
 	mov r0, #0xa
 	mov r1, #1
-	bl func_0201E6A8
+	bl MBFi_ScanErrorCallback
 	pop {r4, lr}
 	bx lr
 	.global data_0201E830
@@ -7924,10 +7924,10 @@ data_0201E830: @ 0x0201E830
 	.word 0x020D2408
 	.global data_0201E834
 data_0201E834: @ 0x0201E834
-	.word func_0201E5C8
+	.word MBFi_CommBeaconRecvCallback
 
-	arm_func_start func_0201E838
-func_0201E838: @ 0x0201E838
+	arm_func_start MBFi_StateInStartScan
+MBFi_StateInStartScan: @ 0x0201E838
 	push {r4, lr}
 	ldr r2, data_0201E920
 	ldr r4, [r2]
@@ -7957,12 +7957,12 @@ func_0201E838: @ 0x0201E838
 	ldr r0, [r2]
 	add r0, r0, #0x500
 	strh r3, [r0, #0x86]
-	bl func_0201E528
+	bl RotateChannel
 	cmp r0, #0
 	bne .L_0201E8CC
 	mov r0, #0x1e
 	mov r1, #0
-	bl func_0201E6A8
+	bl MBFi_ScanErrorCallback
 	pop {r4, lr}
 	bx lr
 .L_0201E8CC:
@@ -7984,7 +7984,7 @@ func_0201E838: @ 0x0201E838
 	lsl r0, r0, #0x10
 	lsr r1, r0, #0x10
 	mov r0, #0xa
-	bl func_0201E6A8
+	bl MBFi_ScanErrorCallback
 	pop {r4, lr}
 	bx lr
 	.global data_0201E920
@@ -7998,7 +7998,7 @@ data_0201E928: @ 0x0201E928
 	.word 0x00000588
 	.global data_0201E92C
 data_0201E92C: @ 0x0201E92C
-	.word func_0201E754
+	.word MBFi_StateOutStartScanParent
 
 	arm_func_start MB_FakeStartScanParent
 MB_FakeStartScanParent: @ 0x0201E930
@@ -8026,7 +8026,7 @@ MB_FakeStartScanParent: @ 0x0201E930
 	ldr r0, [r3]
 	add r0, r0, #0x500
 	strh r2, [r0, #0xee]
-	bl func_0201E838
+	bl MBFi_StateInStartScan
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -8034,8 +8034,8 @@ MB_FakeStartScanParent: @ 0x0201E930
 data_0201E9A0: @ 0x0201E9A0
 	.word 0x020D2408
 
-	arm_func_start func_0201E9A4
-func_0201E9A4: @ 0x0201E9A4
+	arm_func_start MBFi_CommChangeChildState
+MBFi_CommChangeChildState: @ 0x0201E9A4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -8100,7 +8100,7 @@ MBFi_EndComplete: @ 0x0201EA38
 	bl MBi_WMClearCallback
 	mov r0, #0x14
 	mov r1, #0
-	bl func_0201E9A4
+	bl MBFi_CommChangeChildState
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -8247,11 +8247,11 @@ MB_FakeInit: @ 0x0201EBA0
 	ldr r0, data_0201EC48
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_0201B7C0
-	bl func_0201AE80
+	bl MBi_SetBeaconRecvStatusBuffer
+	bl MB_InitRecvGameInfoStatus
 	ldr r0, data_0201EC4C
 	ldr r1, data_0201EC50
-	bl func_0201B7A4
+	bl MBi_SetScanLockFunc
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -8272,10 +8272,10 @@ data_0201EC48: @ 0x0201EC48
 	.word 0x000005E8
 	.global data_0201EC4C
 data_0201EC4C: @ 0x0201EC4C
-	.word func_0201E64C
+	.word MBFi_ScanLock
 	.global data_0201EC50
 data_0201EC50: @ 0x0201EC50
-	.word func_0201E630
+	.word MBFi_ScanUnlock
 
 	arm_func_start MBi_WMClearCallback
 MBi_WMClearCallback: @ 0x0201EC54

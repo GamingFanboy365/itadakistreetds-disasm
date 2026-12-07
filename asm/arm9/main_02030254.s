@@ -9320,7 +9320,7 @@ func_020373A0: @ 0x020373A0
 	ldr r3, data_02037450
 	mov r0, #3
 	str ip, [r3]
-	bl func_01FF861C
+	bl MI_SendGXCommand
 	add sp, sp, #0x10
 	pop {r3, r4, r5, pc}
 	.global data_02037440
@@ -9379,7 +9379,7 @@ func_02037454: @ 0x02037454
 	ldr r3, data_02037504
 	mov r0, #3
 	str ip, [r3]
-	bl func_01FF861C
+	bl MI_SendGXCommand
 	add sp, sp, #0x10
 	pop {r3, r4, r5, pc}
 	.global data_020374F4
@@ -9852,7 +9852,7 @@ func_02037A0C: @ 0x02037A0C
 	ldr r3, data_02037B70
 	mov r0, #3
 	str r4, [r3]
-	bl func_01FF861C
+	bl MI_SendGXCommand
 	ldr r0, data_02037B74
 	mov r1, #1
 	str r1, [r0]

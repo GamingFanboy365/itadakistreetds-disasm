@@ -10219,7 +10219,7 @@ MbChildComm_Start: @ 0x0204826C
 	mov r2, #0x78
 	mov r3, #0
 	str r4, [sp]
-	bl func_0201916C
+	bl MB_ReadMultiBootParentBssDesc
 	ldr r1, data_02048480
 	ldr r2, data_02048484
 	mov r0, #5

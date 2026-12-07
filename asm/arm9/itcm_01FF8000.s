@@ -5,8 +5,8 @@
 	.section .itcm, "ax"
 
 
-	arm_func_start func_01FF8000
-func_01FF8000: @ 0x01FF8000
+	arm_func_start OS_IrqHandler
+OS_IrqHandler: @ 0x01FF8000
 	stmdb sp!, {lr}
 	mov ip, #0x4000000
 	add ip, ip, #0x210
@@ -33,10 +33,10 @@ data_01FF8050: @ 0x01FF8050
 	.word 0x027E0000
 	.global data_01FF8054
 data_01FF8054: @ 0x01FF8054
-	.word func_01FF8058
+	.word OS_IrqHandler_ThreadSwitch
 
-	arm_func_start func_01FF8058
-func_01FF8058: @ 0x01FF8058
+	arm_func_start OS_IrqHandler_ThreadSwitch
+OS_IrqHandler_ThreadSwitch: @ 0x01FF8058
 	ldr ip, data_01FF81A4
 	mov r3, #0
 	ldr ip, [ip]
@@ -139,8 +139,8 @@ data_01FF81AC: @ 0x01FF81AC
 data_01FF81B0: @ 0x01FF81B0
 	.word CPi_RestoreContext
 
-	arm_func_start func_01FF81B4
-func_01FF81B4: @ 0x01FF81B4
+	arm_func_start OSi_DoBoot
+OSi_DoBoot: @ 0x01FF81B4
 	mov ip, #0x4000000
 	str ip, [ip, #0x208]
 	ldr r1, data_01FF8260
@@ -161,16 +161,16 @@ func_01FF81B4: @ 0x01FF81B4
 	ldr r4, [r3]
 	ldr r1, data_01FF826C
 	mov r2, #0x80
-	bl func_01FF8280
+	bl OSi_CpuClear32
 	str r4, [r3]
 	ldr r1, data_01FF8270
 	mov r2, #0x18
-	bl func_01FF8280
+	bl OSi_CpuClear32
 	ldr r1, data_01FF8274
 	strh r0, [r1]
 	ldr r1, data_01FF8278
 	mov r2, #0x64
-	bl func_01FF8280
+	bl OSi_CpuClear32
 	ldr r1, data_01FF8264
 .L_01FF822C:
 	ldrh r0, [r1]
@@ -211,8 +211,8 @@ data_01FF8278: @ 0x01FF8278
 data_01FF827C: @ 0x01FF827C
 	.word 0x027FFE00
 
-	arm_func_start func_01FF8280
-func_01FF8280: @ 0x01FF8280
+	arm_func_start OSi_CpuClear32
+OSi_CpuClear32: @ 0x01FF8280
 	add ip, r1, r2
 .L_01FF8284:
 	cmp r1, ip
@@ -220,8 +220,8 @@ func_01FF8280: @ 0x01FF8280
 	blt .L_01FF8284
 	bx lr
 
-	arm_func_start func_01FF8294
-func_01FF8294: @ 0x01FF8294
+	arm_func_start OSi_ReadCardRom32
+OSi_ReadCardRom32: @ 0x01FF8294
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr r4, data_01FF8390
@@ -330,8 +330,8 @@ data_01FF83BC: @ 0x01FF83BC
 data_01FF83C0: @ 0x01FF83C0
 	.word 0x040001AF
 
-	arm_func_start func_01FF83C4
-func_01FF83C4: @ 0x01FF83C4
+	arm_func_start OSi_ReloadRomData
+OSi_ReloadRomData: @ 0x01FF83C4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr r0, data_01FF8484
@@ -341,7 +341,7 @@ func_01FF83C4: @ 0x01FF83C4
 	ldr r1, data_01FF8488
 	mov r0, sl
 	mov r2, #0x160
-	bl func_01FF8294
+	bl OSi_ReadCardRom32
 .L_01FF83EC:
 	ldr r5, data_01FF848C
 	ldr r4, data_01FF8490
@@ -373,11 +373,11 @@ func_01FF83C4: @ 0x01FF83C4
 	mov r0, sb
 	mov r1, r8
 	mov r2, r7
-	bl func_01FF8294
+	bl OSi_ReadCardRom32
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_01FF8294
+	bl OSi_ReadCardRom32
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
@@ -418,8 +418,8 @@ OSi_DoResetSystem: @ 0x01FF84A4
 	ldr r0, data_01FF84E0
 	mov r1, #0
 	strh r1, [r0]
-	bl func_01FF83C4
-	bl func_01FF81B4
+	bl OSi_ReloadRomData
+	bl OSi_DoBoot
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -449,8 +449,8 @@ MIi_DmaSetParams: @ 0x01FF84E4
 	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start Dma_SetParams
-Dma_SetParams: @ 0x01FF8524
+	arm_func_start MIi_DmaSetParams_wait
+MIi_DmaSetParams_wait: @ 0x01FF8524
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -497,8 +497,8 @@ MIi_DmaSetParams_noInt: @ 0x01FF8594
 	str r3, [r0, #8]
 	bx lr
 
-	arm_func_start Dma_SetParamsNoIrqGuard
-Dma_SetParamsNoIrqGuard: @ 0x01FF85B8
+	arm_func_start MIi_DmaSetParams_wait_noInt
+MIi_DmaSetParams_wait_noInt: @ 0x01FF85B8
 	push {r3, lr}
 	mov ip, #0xc
 	mul lr, r0, ip
@@ -530,8 +530,8 @@ data_01FF8614: @ 0x01FF8614
 data_01FF8618: @ 0x01FF8618
 	.word 0x81400001
 
-	arm_func_start func_01FF861C
-func_01FF861C: @ 0x01FF861C
+	arm_func_start MI_SendGXCommand
+MI_SendGXCommand: @ 0x01FF861C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	movs r8, r2
 	mov sl, r0

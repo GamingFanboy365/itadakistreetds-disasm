@@ -711,7 +711,7 @@ MbChildComm_UpdateState: @ 0x02048898
 	ldr r0, data_0204936C
 	ldr r0, [r0, #0x24]
 	ldrh r0, [r0]
-	bl func_0201E3A8
+	bl MB_FakeEntryToParent
 	cmp r0, #0
 	bne .L_02048D5C
 	ldr r0, data_0204936C
@@ -2451,7 +2451,7 @@ WirelessFs_ReadThreadProc: @ 0x0204A2DC
 	ldr r1, [r5, #0x90]
 	ldr r2, [r5, #0x94]
 	add r0, r5, #0x38
-	bl func_0200DC58
+	bl FS_CreateFileFromRom
 	mov r7, #0
 	mov r8, r7
 	add sb, r5, #0xc0
@@ -2613,7 +2613,7 @@ WirelessFs_LoadRomTable: @ 0x0204A510
 	mov r1, #0
 	add r0, sp, #0x4c
 	sub r2, r1, #0x80000001
-	bl func_0200DC58
+	bl FS_CreateFileFromRom
 	cmp r4, #0
 	beq .L_0204A574
 	mov r4, #0
@@ -2880,11 +2880,11 @@ WirelessFs_ReplaceRomArchive: @ 0x0204A88C
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	mov r0, #0
-	bl func_0200E2B4
+	bl FS_AttachOverlayTable
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	mov r0, #1
-	bl func_0200E2B4
+	bl FS_AttachOverlayTable
 	mov r0, r4
 	add sp, sp, #0x30
 	pop {r4, r5, r6, pc}
@@ -2947,7 +2947,7 @@ func_0204A9A0: @ 0x0204A9A0
 	add r1, sp, #0
 	mov r2, #9
 	strb ip, [sp, #8]
-	bl func_02017A98
+	bl WBT_PutUserData
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global data_0204AA10
@@ -2997,7 +2997,7 @@ func_0204AA18: @ 0x0204AA18
 	mov r5, #0
 	str r5, [r3, #0x420]
 	str r0, [r2, #0x28]
-	bl func_02017814
+	bl WBT_SetPacketSize
 	add r0, r4, #0x8000
 	ldr r0, [r0, #0x428]
 	cmp r0, #0
@@ -3154,7 +3154,7 @@ func_0204AC6C: @ 0x0204AC6C
 	addls r3, r6, #0xc0
 	add r0, r6, #4
 	str ip, [sp, #4]
-	bl func_0201787C
+	bl WBT_RegisterBlock
 	mov r0, r7
 	mov r1, r6
 	bl func_0204AEF0
@@ -3408,10 +3408,10 @@ WirelessFs_SendMpData: @ 0x0204AFDC
 	cmp r2, #0
 	add r0, r4, #0x40
 	beq .L_0204B028
-	bl func_020176FC
+	bl WBT_MpParentSendHook
 	b .L_0204B02C
 .L_0204B028:
-	bl func_0201775C
+	bl WBT_MpChildSendHook
 .L_0204B02C:
 	ldr r1, data_0204B094
 	lsl r0, r0, #0x10
@@ -3527,11 +3527,11 @@ WirelessFs_PortCallback: @ 0x0204B0CC
 	orr ip, ip, r0, lsl r2
 	mov r0, lr
 	str ip, [r3, #0x418]
-	bl func_02017728
+	bl WBT_MpParentRecvHook
 	pop {r3, pc}
 .L_0204B1B4:
 	mov r0, lr
-	bl func_02017778
+	bl WBT_MpChildRecvHook
 	pop {r3, pc}
 	.global data_0204B1C0
 data_0204B1C0: @ 0x0204B1C0
@@ -3543,7 +3543,7 @@ func_0204B1C4: @ 0x0204B1C4
 	sub sp, sp, #8
 	mov r4, r0
 	ldrh r0, [r4, #0xa]
-	bl func_0201779C
+	bl WBT_AidbitmapToAid
 	ldr r1, [r4]
 	mov r5, r0
 	cmp r1, #0xc
@@ -3695,7 +3695,7 @@ func_0204B1C4: @ 0x0204B1C4
 	mov r0, #0
 	str r0, [r5, #0x88]
 	ldr r0, [r4, #0x18]
-	bl func_02017938
+	bl WBT_UnregisterBlock
 	mov r0, r6
 	mov r1, r5
 	bl func_0204AF1C
@@ -3869,7 +3869,7 @@ func_0204B670: @ 0x0204B670
 	sub sp, sp, #0x10
 	mov r6, r0
 	ldrh r0, [r6, #0xa]
-	bl func_0201779C
+	bl WBT_AidbitmapToAid
 	ldr r1, data_0204B9A8
 	ldr r3, [r6]
 	ldr r2, [r1, #4]
@@ -3912,7 +3912,7 @@ func_0204B670: @ 0x0204B670
 	mov r2, r5
 	mov r0, #1
 	mov r1, #0
-	bl func_02017A00
+	bl WBT_GetBlockInfo
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_0204B730:
@@ -3968,7 +3968,7 @@ func_0204B670: @ 0x0204B670
 	mov r0, #1
 	ldr r3, [r3, #0x24]
 	mov r1, #0x20000
-	bl func_02017A44
+	bl WBT_GetBlock
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_0204B808:
@@ -4045,7 +4045,7 @@ func_0204B670: @ 0x0204B670
 	bne .L_0204B92C
 	ldr r1, data_0204B9AC
 	mov r0, #1
-	bl func_020179D8
+	bl WBT_RequestSync
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_0204B92C:
@@ -4066,7 +4066,7 @@ func_0204B670: @ 0x0204B670
 	ldr r3, [r0, #0x1c]
 	mov r0, #1
 	ldr r3, [r3, #0x38]
-	bl func_02017A44
+	bl WBT_GetBlock
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_0204B97C:
@@ -4227,7 +4227,7 @@ WirelessFs_StartParent: @ 0x0204BA54
 	ldr r0, [r8, #0x28]
 	ldr r1, [r8, #0x2c]
 	ldr r2, data_0204BC40
-	bl func_020174AC
+	bl WBT_InitParent
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x30]
 	bl WirelessFs_LoadRomTable
@@ -4254,7 +4254,7 @@ WirelessFs_StartParent: @ 0x0204BA54
 	str r3, [sp, #4]
 	ldr r3, [r8, #0x20]
 	mov r1, #0x20000
-	bl func_0201787C
+	bl WBT_RegisterBlock
 	mov r0, #1
 	str r0, [r8, #0xc]
 	bl WirelessFs_StartReadThread
@@ -4331,7 +4331,7 @@ WirelessFs_StartChild: @ 0x0204BC48
 	bl DC_FlushRange
 	bl DC_WaitWriteBufferEmpty
 	ldr r0, data_0204BD24
-	bl func_02017578
+	bl WBT_InitChild
 	mov r0, #1
 	str r0, [r4, #0xc]
 	pop {r4, r5, r6, r7, r8, pc}
@@ -4360,10 +4360,10 @@ func_0204BD28: @ 0x0204BD28
 	bl WM_ReadStatus
 	add r0, r4, #0x840
 	ldrh r0, [r0, #0xc8]
-	bl func_02017C5C
+	bl WBT_SetOwnAid
 	ldr r1, data_0204BD9C
 	mov r0, #1
-	bl func_020179D8
+	bl WBT_RequestSync
 	b .L_0204BD90
 .L_0204BD70:
 	mov r1, #2
@@ -4448,7 +4448,7 @@ WirelessFs_End: @ 0x0204BDA0
 .L_0204BE80:
 	bl WirelessFs_StopReadThread
 .L_0204BE84:
-	bl func_0201763C
+	bl WBT_End
 	ldr r0, data_0204BEF8
 	mov r1, #0
 	ldr r0, [r0, #4]

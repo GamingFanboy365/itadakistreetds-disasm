@@ -683,8 +683,8 @@ OS_Init: @ 0x0200880C
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start func_0200885C
-func_0200885C: @ 0x0200885C
+	arm_func_start OS_DisableMainExArena
+OS_DisableMainExArena: @ 0x0200885C
 	ldr r0, data_0200886C
 	mov r1, #0
 	str r1, [r0]
@@ -2511,7 +2511,7 @@ MI_DmaFill32: @ 0x02009D90
 	add r1, r1, #0x4000000
 	orr r3, r3, #0x85000000
 	str r6, [ip, #0xe0]
-	bl Dma_SetParamsNoIrqGuard
+	bl MIi_DmaSetParams_wait_noInt
 	mov r0, r4
 	bl OS_RestoreInterrupts
 .L_02009E00:
@@ -2546,7 +2546,7 @@ MI_DmaCopy32: @ 0x02009E10
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0x84000000
-	bl Dma_SetParams
+	bl MIi_DmaSetParams_wait
 .L_02009E70:
 	ldr r0, [r4]
 	tst r0, #0x80000000
@@ -2578,7 +2578,7 @@ MI_DmaCopy16: @ 0x02009E80
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0x80000000
-	bl Dma_SetParams
+	bl MIi_DmaSetParams_wait
 .L_02009EDC:
 	ldr r0, [r4]
 	tst r0, #0x80000000
@@ -7441,8 +7441,8 @@ data_0200DC50: @ 0x0200DC50
 data_0200DC54: @ 0x0200DC54
 	.word 0x020D0454
 
-	arm_func_start func_0200DC58
-func_0200DC58: @ 0x0200DC58
+	arm_func_start FS_CreateFileFromRom
+FS_CreateFileFromRom: @ 0x0200DC58
 	push {r3, lr}
 	mov lr, r1
 	mov r3, r2
@@ -7936,8 +7936,8 @@ FS_UnloadOverlay: @ 0x0200E268
 	add sp, sp, #0x2c
 	ldm sp!, {pc}
 
-	arm_func_start func_0200E2B4
-func_0200E2B4: @ 0x0200E2B4
+	arm_func_start FS_AttachOverlayTable
+FS_AttachOverlayTable: @ 0x0200E2B4
 	push {r3, r4, r5, r6, r7, lr}
 	movs r6, r1
 	mov r7, r0

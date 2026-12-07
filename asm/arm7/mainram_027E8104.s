@@ -863,7 +863,7 @@ WL_InitDriver: @ 0x027E8B54
 	str r1, [r0, #0x304]
 	ldr r0, [r4, #0x30]
 	mov r1, #0x1c
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	mov r1, r0
 	ldr r0, [r4, #0x2c]
 	bl InitializeParam
@@ -1022,7 +1022,7 @@ ReleaseAllHeapBuf: @ 0x027E8E10
 	b .L_027E8E50
 .L_027E8E34:
 	mov r0, r6
-	bl arm7_func_037F8B44
+	bl GetHeapBufNextAdrs
 	mov r5, r0
 	mov r0, r7
 	mov r1, r6
@@ -2857,7 +2857,7 @@ WSetFrameLifeTime: @ 0x027EA444
 	ldrh r0, [r5, #0x6e]
 	mul r0, r6, r0
 	mov r1, #0x64
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	cmp r0, #0x10000
 	movhi r0, #5
 	bhi .L_027EA49C
@@ -3281,7 +3281,7 @@ WSetChannel: @ 0x027EA744
 	bx lr
 	.global arm7_data_027EA9BC
 arm7_data_027EA9BC: @ 0x027EA9BC
-	.word arm7_func_027F59D8
+	.word FLASH_DirectRead
 	.global arm7_data_027EA9C0
 arm7_data_027EA9C0: @ 0x027EA9C0
 	.word FLASH_Read
@@ -6625,7 +6625,7 @@ MLME_MeasChannelTask: @ 0x027ED134
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L_027ED2E8
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	add r2, r0, #1
 	cmp r2, #0x64
 	movhi r2, #0x64
@@ -9618,7 +9618,7 @@ DEV_TestSignalReqCmd: @ 0x027EF6F0
 	mov r0, #0x65
 	mov r1, #1
 	add r2, sp, #0
-	bl arm7_func_027F59D8
+	bl FLASH_DirectRead
 	ldr r6, [sp]
 	mov r0, #1
 	bl BBP_Read
@@ -10338,7 +10338,7 @@ MA_MpReqCmd: @ 0x027EFD18
 	add r0, r2, r0
 	add r0, r0, #0x32
 	mov r1, #0xa
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	mov r5, r0
 	bl OS_DisableInterrupts
 	ldr r1, arm7_data_027F0200
@@ -10361,7 +10361,7 @@ MA_MpReqCmd: @ 0x027EFD18
 	ldr r0, arm7_data_027F01E8
 	and r0, r1, r0
 	mov r1, #0xa
-	bl arm7_func_03807C24
+	bl _u32_div_f
 	ldrh r2, [r5, #0x18]
 	add r1, r0, #3
 	cmp r1, r2

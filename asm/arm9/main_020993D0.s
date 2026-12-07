@@ -8067,7 +8067,7 @@ WcmCpsifUnlockMutexInIRQ: @ 0x0209F930
 	bx lr
 	.global data_0209F988
 data_0209F988: @ 0x0209F988
-	.word func_01FF8000
+	.word OS_IrqHandler
 
 	arm_func_start WcmCpsifTryLockMutexInIRQ
 WcmCpsifTryLockMutexInIRQ: @ 0x0209F98C
@@ -8092,7 +8092,7 @@ WcmCpsifTryLockMutexInIRQ: @ 0x0209F98C
 	bx lr
 	.global data_0209F9D4
 data_0209F9D4: @ 0x0209F9D4
-	.word func_01FF8000
+	.word OS_IrqHandler
 
 	arm_func_start WcmCpsifKACallback
 WcmCpsifKACallback: @ 0x0209F9D8
