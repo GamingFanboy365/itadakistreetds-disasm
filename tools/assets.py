@@ -443,8 +443,18 @@ class CodeTrace:
         # a writer counts against its own module and every module whose code
         # calls it, directly or through other functions (shared arm9 helpers
         # such as the message box run inside any scene)
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        p = os.path.join(root, 'config', 'asset_rules.txt')
+        rules = [line.split('#')[0].split() for line in open(p, encoding='utf-8')] if os.path.exists(p) else []
+        # runtime-scope <module:fn> in=<prefix>[,...]: a traced writer that
+        # can only run inside one scene
+        scoped = {tuple(f[1].split(':', 1)): tuple(f[2][3:].split(','))
+                  for f in rules if len(f) == 3 and f[0] == 'runtime-scope' and ':' in f[1] and f[2].startswith('in=')}
         marks = []
         for m, fn, region, first, n, _ in traced:
+            if (m, fn) in scoped:
+                marks.append((m, region, first, n, scoped[(m, fn)]))
+                continue
             mods, todo, seen = {m}, [fn], set()
             while todo:
                 f = todo.pop()
@@ -454,19 +464,23 @@ class CodeTrace:
                 for cm_, c in self.callers.get(f, ()):
                     mods.add(cm_)
                     todo.append(c)
-            marks += [(x, region, first, n) for x in sorted(mods)]
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        p = os.path.join(root, 'config', 'asset_rules.txt')
-        for line in open(p, encoding='utf-8') if os.path.exists(p) else []:
-            f = line.split('#')[0].split()
-            if len(f) != 5 or f[0] != 'runtime-colours':
+            marks += [(x, region, first, n, None) for x in sorted(mods)]
+        for f in rules:
+            if len(f) not in (5, 6) or f[0] != 'runtime-colours':
+                continue
+            # optional 6th field in=<prefix>[,<prefix>...]: the writer runs
+            # only in the scene whose functions have these name prefixes
+            scope = tuple(f[5][3:].split(',')) if len(f) == 6 and f[5].startswith('in=') else None
+            if len(f) == 6 and scope is None:
                 continue
             s0, s1 = (int(x) for x in f[3].split('-'))
             c0, c1 = (int(x) for x in f[4].split('-'))
             for slot in range(s0, s1 + 1):
-                marks.append((f[1], f[2], slot * 16 + c0, c1 - c0 + 1))
-        for mod, region, first, n in marks:
+                marks.append((f[1], f[2], slot * 16 + c0, c1 - c0 + 1, scope))
+        for mod, region, first, n, scope in marks:
             for fn, pr in self.pal.items():
+                if scope is not None and not fn[1].startswith(scope):
+                    continue
                 if fn[0] == mod and pr and pr.get(region):
                     for e in range(first, min(first + n, 256)):
                         pr[region][e] = None

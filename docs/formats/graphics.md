@@ -154,6 +154,14 @@ e.g. the ending pictures), and run-time colour writes (`runtime-colours`) are
 listed in `config/asset_rules.txt`, one rule per case, each with the code that
 proves it.
 
+A run-time colour write makes those colours unknown in every function of the
+writer's module, and in every module whose code calls it. When the call graph
+shows that the writer only runs inside one scene, the rule may limit it to the
+functions of that scene, by name prefix: `in=` on a `runtime-colours` rule,
+or a `runtime-scope` rule for a writer that `gfxrefs.runtime_writes` traced.
+Every scene loads its own palettes when it starts, so a write made in one
+scene does not reach the next.
+
 Sprites with embedded tiles never load a `.knch`. Their engine is the one
 their VRAM is reserved on: `Knce_GetMaxCellObjBytes(knce, engine)` called with the
 `.knce` just loaded from a constant path (`gfxrefs.embedded_reserves`). The first rule covers the Monster Colosseum monsters
