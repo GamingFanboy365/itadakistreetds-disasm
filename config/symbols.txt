@@ -2370,7 +2370,7 @@ arm9 02085838 DWCi_Acc_GetFlags                    # [A] pokediamond DWC_account
 arm9 02085868 DWCi_Acc_SetUserId                   # [A] pokediamond DWC_account.s, 13 insns
 arm9 020858C0 DWCi_Acc_GetUserId                   # [A] pokediamond DWC_account.s, 8 insns
 arm9 020858E0 DWCi_Acc_SetMaskBits                 # [A] pokediamond DWC_account.s, 11 insns
-arm9 020965EC DWCs_GetTransConnection              # [B] NitroDWC dwc_transport.c: &sTransInfo->connections[aid] (stride 0x30); callers read +0x1C sendState, +0x1D recvState, +0x1E lastRecvState, +0x22 lastRecvType. The bytes also match NitroSystem DWCs_GetTransConnection, but no cell-transfer code is here
+arm9 020965EC DWCs_GetTransConnection              # [B] NitroDWC dwc_transport.c: &sTransInfo->connections[aid] (stride 0x30); callers read +0x1C sendState, +0x1D recvState, +0x1E lastRecvState, +0x22 lastRecvType. The bytes also match NitroSystem NNSi_G2dGetCellTransferState (the earlier name), but no cell-transfer code is here
 arm9 02096DF8 DWCi_BACKUPlConvWifiInfo             # [A] pokediamond DWC_backup.s, 48 insns
 arm9 02096EB8 Callback_NVRAM                       # [A] pokediamond DWC_backup.s, 14 insns
 arm9 02096F5C verify                               # [A] pokediamond DWC_backup.s, 19 insns
@@ -2428,7 +2428,7 @@ arm9 0209F27C WCM_Init                             # [A] pokediamond WCM_system.
 arm9 0209F3AC WcmAppendApList                      # [A] pokediamond WCM_aplist.s, 53 insns
 arm9 0209F480 WcmSearchIndexedApList               # [A] pokediamond WCM_aplist.s, 26 insns
 arm9 0209F4E8 WcmSearchApList                      # [A] pokediamond WCM_aplist.s, 33 insns
-arm9 0209F56C WcmGetLastApList                     # [A] pokediamond WCM_aplist.s, 17 insns
+arm9 0209F56C WcmGetOldestApList                   # [B] NitroWiFi aplist.c: returns header->head (+4; count +0, head +4, tail +8), where WcmGetLastApList would return tail (+8); called by WCMi_EntryApList as in the source. pokediamond labels it WcmGetLastApList
 arm9 0209F5B0 WcmAllocApList                       # [A] pokediamond WCM_aplist.s, 57 insns
 arm9 0209F694 WCMi_EntryApList                     # [A] pokediamond WCM_aplist.s, 48 insns
 arm9 0209F754 WCM_PointApList                      # [A] pokediamond WCM_aplist.s, 30 insns
@@ -2465,7 +2465,7 @@ arm9 020A0BF8 dhcp_send_discover                   # [A] pokediamond CPS_network
 arm9 020A0CC0 pad_mem                              # [A] pokediamond CPS_network.s, 16 insns
 arm9 020A0D00 dhcp_setcommon                       # [A] pokediamond CPS_network.s, 104 insns
 arm9 020A130C set_fixed_ip                         # [A] pokediamond CPS_network.s, 53 insns
-arm9 020A13E0 CPS_SocFlush                         # [B] NitroWiFi network.c: if outbufp (+0x60) != 0, CPSi_SocWrite2(outbuf +0x5C, outbufp, 0, 0) and outbufp = 0; reverse source order puts it before CPS_SocGetLength (CPS_SocFlush is not linked). The pokediamond CPS_network.s name CPS_SocFlush does not fit this body
+arm9 020A13E0 CPS_SocFlush                         # [B] NitroWiFi network.c: if outbufp (+0x60) != 0, CPSi_SocWrite2(outbuf +0x5C, outbufp, 0, 0) and outbufp = 0; reverse source order puts it before CPS_SocGetLength (CPS_SocGetChar is not linked). The pokediamond CPS_network.s name CPS_SocGetChar does not fit this body
 arm9 020A1430 CPS_SocGetLength                     # [A] pokediamond CPS_network.s, 37 insns
 arm9 020A14C4 CPS_SocWrite                         # [A] pokediamond CPS_network.s, 46 insns
 arm9 020A157C CPSi_SocWrite2                       # [A] pokediamond CPS_network.s, 59 insns
@@ -2489,7 +2489,7 @@ arm9 020A1F58 CPSi_TcpListenRaw                    # [A] pokediamond CPS_network
 arm9 020A1FA0 CPS_SocDup                           # [A] pokediamond CPS_network.s, 6 insns
 arm9 020A1FB8 CPS_SocRelease                       # [A] pokediamond CPS_network.s, 8 insns
 arm9 020A1FD8 CPS_SocUse                           # [A] pokediamond CPS_network.s, 13 insns
-arm9 020A200C CPS_SocBind                          # [B] NitroWiFi network.c: (local port, remote port, remote ip): 0x7F000001 -> CPSMyIp, remote port/ip and their _bound copies, local port or CPS_SocGetEport; between CPS_SocUse and CPS_SocDatagramMode in reverse source order (CPS_SocBind is not linked). The pokediamond CPS_network.s name CPS_SocBind does not fit this body
+arm9 020A200C CPS_SocBind                          # [B] NitroWiFi network.c: (local port, remote port, remote ip): 0x7F000001 -> CPSMyIp, remote port/ip and their _bound copies, local port or CPS_SocGetEport; between CPS_SocUse and CPS_SocDatagramMode in reverse source order (CPS_SocPingMode is not linked). The pokediamond CPS_network.s name CPS_SocPingMode does not fit this body
 arm9 020A207C CPS_SocDatagramMode                  # [A] pokediamond CPS_network.s, 10 insns
 arm9 020A20A4 CPS_SocUnRegister                    # [A] pokediamond CPS_network.s, 6 insns
 arm9 020A20BC CPS_SocRegister                      # [A] pokediamond CPS_network.s, 5 insns
@@ -2630,7 +2630,7 @@ arm9 020A8504 FreeFunc_SOCL                        # [A] pokediamond SOC_soc.s, 
 arm9 020A8544 AllocFunc_SOCL                       # [A] pokediamond SOC_soc.s, 12 insns
 arm9 020A8574 SOC_Fcntl                            # [A] pokediamond SOC_soc.s, 20 insns
 arm9 020A85C4 SOC_Accept                           # [A] pokediamond SOC_soc.s, 33 insns
-arm9 020A8654 SOC_GetResolver                      # [A] pokediamond SOC_soc.s, 30 insns
+arm9 020A8654 SOC_SetResolver                      # [B] NitroWiFi soc.c: byte-swaps both addresses and calls SOCL_SetResolver (SOC_GetResolver would call SOCL_GetResolver); pokediamond labels it SOC_GetResolver
 arm9 020A86CC SOC_GetHostID                        # [A] pokediamond SOC_soc.s, 17 insns
 arm9 020A8710 SOC_GetSockName                      # [A] pokediamond SOC_soc.s, 39 insns
 arm9 020A87AC SOC_GetHostByName                    # [B] NitroWiFi soc.c: calls SOCL_Resolve, which only SOC_GetHostByName does (pokediamond calls this SOC_GetHostByAddr)

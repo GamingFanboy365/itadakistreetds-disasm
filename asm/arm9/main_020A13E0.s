@@ -8822,8 +8822,8 @@ SOC_Listen: @ 0x020A8648
 data_020A8650: @ 0x020A8650
 	.word SOCL_Listen
 
-	arm_func_start SOC_GetResolver
-SOC_GetResolver: @ 0x020A8654
+	arm_func_start SOC_SetResolver
+SOC_SetResolver: @ 0x020A8654
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr ip, [r1]

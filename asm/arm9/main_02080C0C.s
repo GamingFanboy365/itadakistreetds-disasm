@@ -4322,7 +4322,7 @@ CheckSetDNS: @ 0x020842C0
 	str r0, [sp, #4]
 	add r0, sp, #0
 	add r1, sp, #4
-	bl SOC_GetResolver
+	bl SOC_SetResolver
 	add sp, sp, #8
 	pop {r4, pc}
 

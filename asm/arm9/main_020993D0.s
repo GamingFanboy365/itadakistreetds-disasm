@@ -7763,8 +7763,8 @@ WcmSearchApList: @ 0x0209F4E8
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start WcmGetLastApList
-WcmGetLastApList: @ 0x0209F56C
+	arm_func_start WcmGetOldestApList
+WcmGetOldestApList: @ 0x0209F56C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl WCMi_GetSystemWork
@@ -7883,7 +7883,7 @@ WCMi_EntryApList: @ 0x0209F694
 	ldr r0, [r0, #0x278]
 	cmp r0, #1
 	bne .L_0209F71C
-	bl WcmGetLastApList
+	bl WcmGetOldestApList
 	mov r6, r0
 .L_0209F71C:
 	cmp r6, #0
