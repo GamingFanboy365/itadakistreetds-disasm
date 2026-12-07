@@ -423,7 +423,7 @@ ov02_func_021E3994: @ 0x021E3994
 	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #4
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov02_data_021E3C44
 	str r0, [r1, #0x20]
 	ldr r1, [r1, #0x14]
@@ -517,7 +517,7 @@ ov02_func_021E3994: @ 0x021E3994
 	str r1, [sp, #0x24]
 	ldr r0, ov02_data_021E3C50
 	mov r3, #9
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	str r3, [sp]
 	mov r0, #1
@@ -526,7 +526,7 @@ ov02_func_021E3994: @ 0x021E3994
 	ldr r0, ov02_data_021E3C50
 	mov r1, #0x7f
 	sub r2, r1, #0x80
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0x28
 	pop {r4, pc}
 	.global ov02_data_021E3C30
@@ -612,7 +612,7 @@ ov02_func_021E3CC8: @ 0x021E3CC8
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1c
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	mov r0, r4
 	pop {r4, pc}
 	.word 0x00000000
@@ -1797,13 +1797,13 @@ ov02_func_021E4DA4: @ 0x021E4DA4
 	ldr r3, ov02_data_021E4FD4
 	bl func_0202F728
 	ldr r0, ov02_data_021E4FD8
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov02_data_021E4FD8
 	ldr r1, ov02_data_021E4FDC
 	ldr r2, ov02_data_021E4FE0
 	bl func_0202F928
 	ldr r0, ov02_data_021E4FE4
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov02_data_021E4FE4
 	ldr r1, ov02_data_021E4FE8
 	ldr r2, ov02_data_021E4FEC
@@ -1880,7 +1880,7 @@ ov02_data_021E4FF8: @ 0x021E4FF8
 ov02_func_021E4FFC: @ 0x021E4FFC
 	push {r3, lr}
 	ldr r0, ov02_data_021E501C
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov02_data_021E501C
 	ldr r1, ov02_data_021E5020
 	ldr r2, ov02_data_021E5024
@@ -1900,7 +1900,7 @@ ov02_data_021E5024: @ 0x021E5024
 ov02_func_021E5028: @ 0x021E5028
 	push {r3, lr}
 	ldr r0, ov02_data_021E5048
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov02_data_021E504C
 	ldr r1, ov02_data_021E5050
 	ldr r2, ov02_data_021E5054

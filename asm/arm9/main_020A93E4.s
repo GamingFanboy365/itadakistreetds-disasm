@@ -6978,7 +6978,7 @@ data_020AF20C: @ 0x020AF20C
 func_020AF210: @ 0x020AF210
 	push {r3, lr}
 	ldr r0, data_020AF230
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, data_020AF230
 	ldr r1, data_020AF234
 	ldr r2, data_020AF238
@@ -6989,7 +6989,7 @@ data_020AF230: @ 0x020AF230
 	.word 0x021BA080
 	.global data_020AF234
 data_020AF234: @ 0x020AF234
-	.word func_020519F8
+	.word TextBox_Destruct
 	.global data_020AF238
 data_020AF238: @ 0x020AF238
 	.word 0x021BA074
@@ -7066,7 +7066,7 @@ data_020AF2E0: @ 0x020AF2E0
 func_020AF2E4: @ 0x020AF2E4
 	push {r3, lr}
 	ldr r0, data_020AF320
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, data_020AF320
 	ldr r1, data_020AF324
 	ldr r2, data_020AF328
@@ -7084,7 +7084,7 @@ data_020AF320: @ 0x020AF320
 	.word 0x021BF0A4
 	.global data_020AF324
 data_020AF324: @ 0x020AF324
-	.word func_020524CC
+	.word MsgPanel_Destruct
 	.global data_020AF328
 data_020AF328: @ 0x020AF328
 	.word 0x021BF014
@@ -7108,7 +7108,7 @@ data_020AF33C: @ 0x020AF33C
 func_020AF340: @ 0x020AF340
 	push {r3, lr}
 	ldr r0, data_020AF360
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, data_020AF364
 	ldr r1, data_020AF368
 	ldr r2, data_020AF36C
@@ -23090,7 +23090,7 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x000003B4
 	.word 0x00000000
 	.word 0x00000000
-	.word func_020519F8
+	.word TextBox_Destruct
 	.word func_020519FC
 	.word 0x7379732F
 	.word 0x6A626F2F

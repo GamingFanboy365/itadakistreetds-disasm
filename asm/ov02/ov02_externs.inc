@@ -78,10 +78,10 @@
 	.type func_02021204, %function
 	.set func_02024CD4, 0x02024CD4
 	.type func_02024CD4, %function
-	.set func_02028B68, 0x02028B68
-	.type func_02028B68, %function
-	.set func_02028C00, 0x02028C00
-	.type func_02028C00, %function
+	.set Utf16_Snprintf, 0x02028B68
+	.type Utf16_Snprintf, %function
+	.set Utf16_Length, 0x02028C00
+	.type Utf16_Length, %function
 	.set func_0202C618, 0x0202C618
 	.type func_0202C618, %function
 	.set _ffix, 0x0202D02C
@@ -286,30 +286,30 @@
 	.type func_0204F068, %function
 	.set func_0204F178, 0x0204F178
 	.type func_0204F178, %function
-	.set func_0204F298, 0x0204F298
-	.type func_0204F298, %function
-	.set func_020519CC, 0x020519CC
-	.type func_020519CC, %function
+	.set SpritePool_Alloc, 0x0204F298
+	.type SpritePool_Alloc, %function
+	.set TextBox_Construct, 0x020519CC
+	.type TextBox_Construct, %function
 	.set TextBox_Init, 0x02051A10
 	.type TextBox_Init, %function
 	.set func_02051B38, 0x02051B38
 	.type func_02051B38, %function
-	.set func_02051B7C, 0x02051B7C
-	.type func_02051B7C, %function
-	.set func_02052480, 0x02052480
-	.type func_02052480, %function
-	.set func_020524CC, 0x020524CC
-	.type func_020524CC, %function
-	.set func_020524E4, 0x020524E4
-	.type func_020524E4, %function
-	.set func_0205254C, 0x0205254C
-	.type func_0205254C, %function
-	.set func_020525CC, 0x020525CC
-	.type func_020525CC, %function
+	.set TextBox_PrintMsg, 0x02051B7C
+	.type TextBox_PrintMsg, %function
+	.set MsgPanel_Construct, 0x02052480
+	.type MsgPanel_Construct, %function
+	.set MsgPanel_Destruct, 0x020524CC
+	.type MsgPanel_Destruct, %function
+	.set MsgPanel_Init, 0x020524E4
+	.type MsgPanel_Init, %function
+	.set MsgPanel_ShowMsg, 0x0205254C
+	.type MsgPanel_ShowMsg, %function
+	.set MsgPanel_ShowTypedMsg, 0x020525CC
+	.type MsgPanel_ShowTypedMsg, %function
 	.set func_0205264C, 0x0205264C
 	.type func_0205264C, %function
-	.set func_0205280C, 0x0205280C
-	.type func_0205280C, %function
+	.set MsgPanel_CheckDone, 0x0205280C
+	.type MsgPanel_CheckDone, %function
 	.set func_0205287C, 0x0205287C
 	.type func_0205287C, %function
 	.set ext_arm_020528FC, 0x020528FC
@@ -324,14 +324,14 @@
 	.type func_02052F64, %function
 	.set func_020530A4, 0x020530A4
 	.type func_020530A4, %function
-	.set func_02053360, 0x02053360
-	.type func_02053360, %function
-	.set func_02053430, 0x02053430
-	.type func_02053430, %function
-	.set func_020535F8, 0x020535F8
-	.type func_020535F8, %function
-	.set func_02053774, 0x02053774
-	.type func_02053774, %function
+	.set TextSprite_InitString, 0x02053360
+	.type TextSprite_InitString, %function
+	.set TextSprite_InitValue, 0x02053430
+	.type TextSprite_InitValue, %function
+	.set TextSprite_SetString, 0x020535F8
+	.type TextSprite_SetString, %function
+	.set TextSprite_SetValue, 0x02053774
+	.type TextSprite_SetValue, %function
 	.set func_02053C1C, 0x02053C1C
 	.type func_02053C1C, %function
 	.set func_02054198, 0x02054198

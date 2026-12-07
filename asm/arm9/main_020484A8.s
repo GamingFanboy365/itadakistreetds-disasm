@@ -8841,8 +8841,8 @@ data_0204F290: @ 0x0204F290
 data_0204F294: @ 0x0204F294
 	.word 0x021B8CA0
 
-	arm_func_start func_0204F298
-func_0204F298: @ 0x0204F298
+	arm_func_start SpritePool_Alloc
+SpritePool_Alloc: @ 0x0204F298
 	tst r0, #1
 	mov r0, #0x38
 	beq .L_0204F2C0

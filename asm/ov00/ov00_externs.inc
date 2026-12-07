@@ -162,10 +162,10 @@
 	.type func_02023550, %function
 	.set func_02024CD4, 0x02024CD4
 	.type func_02024CD4, %function
-	.set func_02028B68, 0x02028B68
-	.type func_02028B68, %function
-	.set func_02028C00, 0x02028C00
-	.type func_02028C00, %function
+	.set Utf16_Snprintf, 0x02028B68
+	.type Utf16_Snprintf, %function
+	.set Utf16_Length, 0x02028C00
+	.type Utf16_Length, %function
 	.set func_0202C618, 0x0202C618
 	.type func_0202C618, %function
 	.set _ffix, 0x0202D02C
@@ -846,8 +846,8 @@
 	.type func_0204F178, %function
 	.set func_0204F218, 0x0204F218
 	.type func_0204F218, %function
-	.set func_0204F298, 0x0204F298
-	.type func_0204F298, %function
+	.set SpritePool_Alloc, 0x0204F298
+	.type SpritePool_Alloc, %function
 	.set func_0204F2EC, 0x0204F2EC
 	.type func_0204F2EC, %function
 	.set func_0204F324, 0x0204F324
@@ -892,8 +892,8 @@
 	.type TextBox_Init, %function
 	.set func_02051B38, 0x02051B38
 	.type func_02051B38, %function
-	.set func_02051B7C, 0x02051B7C
-	.type func_02051B7C, %function
+	.set TextBox_PrintMsg, 0x02051B7C
+	.type TextBox_PrintMsg, %function
 	.set ext_arm_02051C00, 0x02051C00
 	.type ext_arm_02051C00, %function
 	.set ext_arm_020522E0, 0x020522E0
@@ -912,14 +912,14 @@
 	.type ext_arm_020532F0, %function
 	.set ext_arm_02053328, 0x02053328
 	.type ext_arm_02053328, %function
-	.set func_02053360, 0x02053360
-	.type func_02053360, %function
-	.set func_02053430, 0x02053430
-	.type func_02053430, %function
-	.set func_020535F8, 0x020535F8
-	.type func_020535F8, %function
-	.set func_02053774, 0x02053774
-	.type func_02053774, %function
+	.set TextSprite_InitString, 0x02053360
+	.type TextSprite_InitString, %function
+	.set TextSprite_InitValue, 0x02053430
+	.type TextSprite_InitValue, %function
+	.set TextSprite_SetString, 0x020535F8
+	.type TextSprite_SetString, %function
+	.set TextSprite_SetValue, 0x02053774
+	.type TextSprite_SetValue, %function
 	.set func_02053A08, 0x02053A08
 	.type func_02053A08, %function
 	.set func_02053C1C, 0x02053C1C

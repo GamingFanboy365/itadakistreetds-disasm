@@ -349,7 +349,7 @@ ov20_func_022511DC: @ 0x022511DC
 	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #0xf
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0x20]
 	ldr r1, [r1, #0x10]

@@ -247,7 +247,7 @@ ov01_func_0222DC08: @ 0x0222DC08
 .L_0222DE6C:
 	bl func_020530A4
 	ldr r0, ov01_data_0222DF0C
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	ldr r0, ov01_data_0222DF08
 	ldr r4, [r0, #0xac]
 	cmp r4, #0
@@ -1114,7 +1114,7 @@ ov01_func_0222E8F4: @ 0x0222E8F4
 	str r0, [r1, #0xa0]
 	mov r0, #1
 	mov r1, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov01_data_0222EB48
 	str r0, [r1, #0xa8]
 	ldr r1, [r1, #0x6c]
@@ -1140,7 +1140,7 @@ ov01_func_0222E8F4: @ 0x0222E8F4
 	ldr r0, ov01_data_0222EB64
 	mov r2, r1
 	mov r3, #0x30
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r0, #0
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -1148,7 +1148,7 @@ ov01_func_0222E8F4: @ 0x0222E8F4
 	ldr r0, ov01_data_0222EB68
 	mov r2, r1
 	mov r3, #0x78
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r0, #0
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -1156,7 +1156,7 @@ ov01_func_0222E8F4: @ 0x0222E8F4
 	ldr r0, ov01_data_0222EB6C
 	mov r2, r1
 	mov r3, #0x78
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, ov01_data_0222EB48
 	ldr r2, [r0, #0x2a0]
 	ldrb r1, [r2, #0x11]
@@ -1342,7 +1342,7 @@ Park_AskName: @ 0x0222EB70
 	ldr r0, ov01_data_0222EE04
 	mov r3, #0x12
 	str r1, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -1351,7 +1351,7 @@ Park_AskName: @ 0x0222EB70
 	str r0, [sp, #8]
 	ldr r0, ov01_data_0222EE04
 	add r2, r1, #0x3040
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x270
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -1654,7 +1654,7 @@ ov01_func_0222EFE4: @ 0x0222EFE4
 	mov r1, #0x7f
 	add r2, r2, #0xc1
 	add r2, r2, #0x3000
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_0222F21C
 	mov r1, #0
 	strh r1, [r0, #0x54]
@@ -1861,7 +1861,7 @@ Park_ConfirmFace: @ 0x0222F23C
 	ldr r2, ov01_data_0222F480
 	mov r1, #0x7f
 	str ip, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_0222F484
 	bl func_020529D0
 	bl ov01_func_02230E84
@@ -2008,7 +2008,7 @@ ov01_func_0222F488: @ 0x0222F488
 	add r2, r3, r2
 	ldr r1, [r1, r2, lsl #2]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_0222F5F0:
 	ldr r0, ov01_data_0222F6A0
 	ldrh r0, [r0, #2]
@@ -2034,7 +2034,7 @@ ov01_func_0222F488: @ 0x0222F488
 	mov r1, #0x7f
 	mov r3, #0
 	str ip, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_0222F6D4
 	bl func_020529D0
 	bl ov01_func_02230E84
@@ -2197,7 +2197,7 @@ ov01_func_0222F6D8: @ 0x0222F6D8
 	add r2, r3, r2
 	ldr r1, [r1, r2, lsl #2]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_0222F850:
 	ldr r0, ov01_data_0222F95C
 	ldrh r0, [r0, #2]
@@ -2224,7 +2224,7 @@ ov01_func_0222F6D8: @ 0x0222F6D8
 	mov r1, #0x7f
 	mov r3, #0
 	str ip, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	bl ov01_func_0222FC3C
 	ldr r0, ov01_data_0222F960
 	ldr r1, ov01_data_0222F978
@@ -2235,7 +2235,7 @@ ov01_func_0222F6D8: @ 0x0222F6D8
 	add r2, r3, r2
 	ldr r1, [r1, r2, lsl #2]
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r1, ov01_data_0222F960
 	ldr r0, ov01_data_0222F994
 	ldrh r3, [r1, #0x52]
@@ -2246,7 +2246,7 @@ ov01_func_0222F6D8: @ 0x0222F6D8
 	add r3, ip, r3
 	ldr r1, [r1, r3, lsl #2]
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_0222F998
 	bl func_020529D0
 	bl ov01_func_02230E84
@@ -2609,7 +2609,7 @@ ov01_func_0222FC3C: @ 0x0222FC3C
 	bl ObjVram_SetNextOffset
 	mov r0, #2
 	mov r1, #0x14
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov01_data_02230A44
 	str r0, [r1, #0xa4]
 	ldr r1, [r1, #0x48]
@@ -3351,7 +3351,7 @@ ov01_func_0222FC3C: @ 0x0222FC3C
 	mov r1, #2
 	mov r2, #1
 	mov r3, #0x78
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_02230A58
 	ldr r3, ov01_data_02230B10
 	ldrh r4, [r1, #0x56]
@@ -3361,7 +3361,7 @@ ov01_func_0222FC3C: @ 0x0222FC3C
 	add r1, r1, r1, lsl #1
 	add r1, r4, r1
 	ldr r1, [r3, r1, lsl #2]
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_02230A44
 	add sp, sp, #8
 	ldr r1, [r0, #0x264]
@@ -3727,7 +3727,7 @@ ov01_data_02230B40: @ 0x02230B40
 	mov r1, #2
 	mov r2, #1
 	mov r3, #0x78
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_02230A58
 	ldr r3, ov01_data_02230B10
 	ldrh r4, [r1, #0x58]
@@ -3738,7 +3738,7 @@ ov01_data_02230B40: @ 0x02230B40
 	add r1, r1, #6
 	add r1, r4, r1
 	ldr r1, [r3, r1, lsl #2]
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_02230A44
 	add sp, sp, #8
 	ldr r1, [r0, #0x264]
@@ -3913,7 +3913,7 @@ ov01_func_02230EC0: @ 0x02230EC0
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x8c
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	mov r0, r4
 	pop {r4, pc}
 
@@ -5955,7 +5955,7 @@ ov01_func_02232848: @ 0x02232848
 	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #0x14
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov01_data_02232EBC
 	str r0, [r1, #0x38]
 	ldr r1, [r1, #0x20]
@@ -6685,7 +6685,7 @@ ov01_func_02233358: @ 0x02233358
 	movs r4, r0
 	beq .L_02233420
 	add r0, r4, #0x17c
-	bl func_02052480
+	bl MsgPanel_Construct
 .L_02233420:
 	ldr r1, ov01_data_02233650
 	mov r0, #0x270
@@ -6823,7 +6823,7 @@ ov01_func_02233358: @ 0x02233358
 	ldr r0, [r0]
 	ldr r2, ov01_data_022336AC
 	add r0, r0, #0x17c
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	mov r0, #3
 	mov r1, #0x2000
 	bl func_020319A0
@@ -7206,7 +7206,7 @@ ov01_func_022338C8: @ 0x022338C8
 	ldr r0, [r0]
 	mov r3, #0x12
 	add r0, r0, #0x17c
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	str r3, [sp]
 	mov r1, #1
@@ -7217,7 +7217,7 @@ ov01_func_022338C8: @ 0x022338C8
 	ldr r2, ov01_data_02233B80
 	add r0, r0, #0x17c
 	mov r1, #0x7f
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0x28
 	pop {r4, pc}
 	.global ov01_data_02233B68
@@ -7469,7 +7469,7 @@ ov01_func_02233D88: @ 0x02233D88
 	ldreq r2, ov01_data_02233F60
 	mov r1, #0x7f
 	str ip, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_02233E44:
 	ldr r0, ov01_data_02233F54
 	ldrh r0, [r0, #2]
@@ -7872,7 +7872,7 @@ ov01_func_022342F0: @ 0x022342F0
 	ldr r2, ov01_data_0223441C
 	add r0, r0, #0x17c
 	mov r1, #0x7f
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	mov r0, #2
 	mov r1, #0x2000
 	bl func_020319A0
@@ -8081,7 +8081,7 @@ ov01_func_02234508: @ 0x02234508
 	ldr r0, ov01_data_02234674
 	ldr r0, [r0]
 	add r0, r0, #0x17c
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	ldr r0, ov01_data_02234678
 	bl ov01_func_0221B74C
 	ldr r0, ov01_data_02234674
@@ -8102,7 +8102,7 @@ ov01_func_02234508: @ 0x02234508
 	beq .L_0223463C
 	beq .L_02234630
 	add r0, r4, #0x17c
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02234630:

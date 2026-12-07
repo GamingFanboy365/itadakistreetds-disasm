@@ -3980,7 +3980,7 @@ ov00_func_021D53E4: @ 0x021D53E4
 .L_021D5440:
 	mov r0, fp
 	mov r1, fp
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [sb]
 	ldr r1, [sl, #0x10]
 	bl Sprite_InitFromKnce
@@ -8853,7 +8853,7 @@ ov00_func_021D8F3C: @ 0x021D8F3C
 	mov r5, r1
 	mov r1, #1
 	mov r6, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	mov r4, r0
 	mov r1, r5
 	bl Sprite_InitFromKnce
@@ -9278,7 +9278,7 @@ ov00_func_021D94B0: @ 0x021D94B0
 	ldr r0, ov00_data_021D94F0
 	mov r1, #1
 	ldr r0, [r0, #0x6c]
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov00_data_021D94F0
 	mov r4, r0
 	ldr r1, [r1, #0x64]
@@ -9299,7 +9299,7 @@ ov00_func_021D94F4: @ 0x021D94F4
 	push {r3, r4, r5, lr}
 	mov r1, #1
 	mov r5, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov00_data_021D9538
 	mov r4, r0
 	ldr r1, [r1, #0x60]
@@ -9388,7 +9388,7 @@ ov00_func_021D95E8: @ 0x021D95E8
 	mov r5, r1
 	mov r1, #1
 	mov r6, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov00_data_021D963C
 	mov r4, r0
 	ldr r1, [r1, #0x70]

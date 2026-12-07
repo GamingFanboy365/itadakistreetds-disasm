@@ -146,8 +146,8 @@
 	.type BgMap_CopyRectStrideWithPalette, %function
 	.set func_0204EEE8, 0x0204EEE8
 	.type func_0204EEE8, %function
-	.set func_0204F298, 0x0204F298
-	.type func_0204F298, %function
+	.set SpritePool_Alloc, 0x0204F298
+	.type SpritePool_Alloc, %function
 	.set func_020549C4, 0x020549C4
 	.type func_020549C4, %function
 	.set func_02054AE8, 0x02054AE8

@@ -336,8 +336,8 @@
 	.type func_02024C84, %function
 	.set func_02026BC4, 0x02026BC4
 	.type func_02026BC4, %function
-	.set func_02028B68, 0x02028B68
-	.type func_02028B68, %function
+	.set Utf16_Snprintf, 0x02028B68
+	.type Utf16_Snprintf, %function
 	.set _ll_udiv, 0x0202D6CC
 	.type _ll_udiv, %function
 	.set _ull_mod, 0x0202D6D8

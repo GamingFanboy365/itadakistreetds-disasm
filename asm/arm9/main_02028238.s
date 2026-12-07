@@ -5,8 +5,8 @@
 	.section .main, "ax"
 
 
-	arm_func_start func_02028238
-func_02028238: @ 0x02028238
+	arm_func_start Utf16_FormatCore
+Utf16_FormatCore: @ 0x02028238
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x430
@@ -27,7 +27,7 @@ func_02028238: @ 0x02028238
 	cmp r0, #0
 	bne .L_020282BC
 	mov r0, fp
-	bl func_02028C00
+	bl Utf16_Length
 	movs r2, r0
 	add r4, r4, r2
 	beq .L_02028B08
@@ -426,7 +426,7 @@ func_02028238: @ 0x02028238
 	b .L_020289C0
 .L_020287CC:
 	mov r0, r6
-	bl func_02028C00
+	bl Utf16_Length
 	mov r7, r0
 	b .L_020289C0
 .L_020287DC:
@@ -558,7 +558,7 @@ func_02028238: @ 0x02028238
 	b .L_020289C0
 .L_02028974:
 	ldr r0, [sp, #0xc]
-	bl func_02028C00
+	bl Utf16_Length
 	movs r5, r0
 	beq .L_020289AC
 	ldr r1, [sp, #0xc]
@@ -702,21 +702,21 @@ func_02028B28: @ 0x02028B28
 	str r1, [r4, #8]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02028B68
-func_02028B68: @ 0x02028B68
+	arm_func_start Utf16_Snprintf
+Utf16_Snprintf: @ 0x02028B68
 	push {r0, r1, r2, r3}
 	push {r3, lr}
 	add r3, sp, #0x10
 	bic r3, r3, #3
 	ldr r2, [sp, #0x10]
 	add r3, r3, #4
-	bl func_02028B90
+	bl Utf16_Vsnprintf
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02028B90
-func_02028B90: @ 0x02028B90
+	arm_func_start Utf16_Vsnprintf
+Utf16_Vsnprintf: @ 0x02028B90
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	mov r5, r0
@@ -727,7 +727,7 @@ func_02028B90: @ 0x02028B90
 	str r5, [sp]
 	str r4, [sp, #4]
 	str ip, [sp, #8]
-	bl func_02028238
+	bl Utf16_FormatCore
 	cmp r0, #0
 	addlt sp, sp, #0xc
 	poplt {r4, r5, pc}
@@ -749,8 +749,8 @@ func_02028B90: @ 0x02028B90
 data_02028BFC: @ 0x02028BFC
 	.word func_02028B28
 
-	arm_func_start func_02028C00
-func_02028C00: @ 0x02028C00
+	arm_func_start Utf16_Length
+Utf16_Length: @ 0x02028C00
 	mvn r2, #0
 .L_02028C04:
 	ldrh r1, [r0], #2

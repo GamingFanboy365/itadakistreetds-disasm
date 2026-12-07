@@ -431,7 +431,7 @@ ov01_func_022042F4: @ 0x022042F4
 	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #7
-	bl func_0204F298
+	bl SpritePool_Alloc
 	mov r1, r4
 	str r0, [r1, #0x38]
 	ldr r1, [r1, #0x2c]
@@ -593,7 +593,7 @@ ov01_func_022042F4: @ 0x022042F4
 	mov r1, #1
 	mov r3, #0x14
 	str r1, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	str r3, [sp]
 	mov r4, #1
@@ -602,7 +602,7 @@ ov01_func_022042F4: @ 0x022042F4
 	ldr r2, ov01_data_02204858
 	mov r1, #0x7f
 	str r4, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	b .L_02204764
 .L_022046D8:
 	str r1, [sp, #4]
@@ -620,7 +620,7 @@ ov01_func_022042F4: @ 0x022042F4
 	mov r1, #1
 	mov r3, #0x14
 	str r1, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	ldr r0, ov01_data_0220484C
 	mov r3, #0
 	ldr r0, [r0, #0x50]
@@ -633,14 +633,14 @@ ov01_func_022042F4: @ 0x022042F4
 	str r4, [sp, #4]
 	ldr r2, ov01_data_0220485C
 	str r4, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	b .L_02204764
 .L_02204750:
 	ldr r0, ov01_data_02204854
 	str r4, [sp, #4]
 	ldr r2, ov01_data_02204860
 	str r4, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_02204764:
 	bl func_02052A24
 	mov r7, #0
@@ -656,7 +656,7 @@ ov01_func_022042F4: @ 0x022042F4
 	mov r3, r4
 	str r6, [sp, #4]
 	add r0, sb, #0x48
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, [sb, #0x50]
 	add r7, r7, #1
 	strb r8, [r0, #0x13]
@@ -679,13 +679,13 @@ ov01_func_022042F4: @ 0x022042F4
 	mla r3, r0, r4, r7
 	mov r2, r6
 	add r0, r3, #0x48
-	bl func_020535F8
+	bl TextSprite_SetString
 	b .L_02204808
 .L_022047F8:
 	mov r1, sb
 	mov r2, fp
 	add r0, sl, #0x48
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_02204808:
 	add r8, r8, #1
 	cmp r8, #4
@@ -831,7 +831,7 @@ ov01_func_02204868: @ 0x02204868
 	mov r2, #0xa
 	mov r3, #0x7f
 	str ip, [sp]
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 	ldr r0, ov01_data_02204A84
 	ldrh r0, [r0, #0xa]
 	cmp r0, #2
@@ -2720,7 +2720,7 @@ ov01_func_022060E0: @ 0x022060E0
 .L_02206144:
 	bl func_020530A4
 	ldr r0, ov01_data_022062E0
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	mov r8, #0
 	ldr sb, ov01_data_022062E4
 	mov r7, r8
@@ -3073,7 +3073,7 @@ ov01_func_022063C0: @ 0x022063C0
 	mov r1, #0x4000
 	str r2, [r3, #0xc4]
 	str r2, [r3, #0xc0]
-	bl func_02053774
+	bl TextSprite_SetValue
 	ldr r0, ov01_data_022066EC
 	ldrh r0, [r0, #0x6c]
 	bl ov01_func_0220B474
@@ -3418,7 +3418,7 @@ ov01_func_02206710: @ 0x02206710
 	str r0, [sp, #0x24]
 	ldr r0, ov01_data_02207348
 	mov r3, #0x14
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	str r3, [sp]
 	mov r0, #1
@@ -3427,13 +3427,13 @@ ov01_func_02206710: @ 0x02206710
 	ldr r0, ov01_data_02207348
 	mov r1, #0x7f
 	ldr r2, ov01_data_0220734C
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	ldr r3, ov01_data_02207340
 	ldr r0, ov01_data_02207350
 	ldr r2, [r3, #0xc4]
 	mov r1, #0
 	str r2, [r3, #0xbc]
-	bl func_02053774
+	bl TextSprite_SetValue
 	b .L_02206C18
 .L_02206A24:
 	ldr r1, ov01_data_02207340
@@ -3548,7 +3548,7 @@ ov01_func_02206710: @ 0x02206710
 	str r0, [sp, #0x24]
 	ldr r0, ov01_data_02207348
 	mov r3, #0x14
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	str r3, [sp]
 	mov r0, #1
@@ -3557,13 +3557,13 @@ ov01_func_02206710: @ 0x02206710
 	ldr r0, ov01_data_02207348
 	ldr r2, ov01_data_0220735C
 	mov r1, #0x7f
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	ldr r3, ov01_data_02207340
 	ldr r0, ov01_data_02207350
 	ldr r2, [r3, #0xc4]
 	mov r1, #0
 	str r2, [r3, #0xbc]
-	bl func_02053774
+	bl TextSprite_SetValue
 .L_02206C18:
 	mov r0, #1
 	mov r1, #0x2000
@@ -3834,7 +3834,7 @@ ov01_func_02206710: @ 0x02206710
 	mov r1, #1
 	mov r3, #0x12
 	str r4, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r0, r5
 	ldr r1, [r0]
 	ldr r1, [r1, #0x3c]
@@ -3849,7 +3849,7 @@ ov01_func_02206710: @ 0x02206710
 	ldr r0, ov01_data_02207348
 	mov r3, #0
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_022070EC
 .L_02207054:
 	ldr r0, ov01_data_02207384
@@ -3858,7 +3858,7 @@ ov01_func_02206710: @ 0x02206710
 	ldr r0, ov01_data_02207348
 	mov r3, #0
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_022070EC
 .L_02207074:
 	mov r0, #0x1c
@@ -3881,7 +3881,7 @@ ov01_func_02206710: @ 0x02206710
 	mov r1, #1
 	mov r3, #0x12
 	str r4, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, r4
 	str r3, [sp]
 	mov r4, #1
@@ -3890,7 +3890,7 @@ ov01_func_02206710: @ 0x02206710
 	ldr r2, ov01_data_02207390
 	mov r1, #0x7f
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 .L_022070EC:
 	mov r0, #1
 	mov r1, #0x2000
@@ -5796,7 +5796,7 @@ ov01_func_022088E0: @ 0x022088E0
 	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #0x37
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov01_data_02209778
 	str r0, [r1, #0x7c]
 	ldr r1, [r1, #0x58]
@@ -6356,7 +6356,7 @@ ov01_func_022088E0: @ 0x022088E0
 	mov r1, #1
 	mov r3, #0x12
 	str r1, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x3c]
@@ -6371,7 +6371,7 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r0, ov01_data_022097C8
 	mov r3, #0
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_02209460
 .L_022093C4:
 	ldr r0, ov01_data_022097CC
@@ -6380,7 +6380,7 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r0, ov01_data_022097C8
 	mov r3, #0
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_02209460
 .L_022093E4:
 	mov r0, #0x1c
@@ -6404,7 +6404,7 @@ ov01_func_022088E0: @ 0x022088E0
 	mov r1, #1
 	mov r3, #0x12
 	str r1, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	str r3, [sp]
 	mov r4, #1
@@ -6413,7 +6413,7 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r2, ov01_data_022097D8
 	mov r1, #0x7f
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 .L_02209460:
 	bl func_02052A24
 	mov r2, #0
@@ -6422,7 +6422,7 @@ ov01_func_022088E0: @ 0x022088E0
 	mov r1, #1
 	mov r3, #0x78
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, ov01_data_02209778
 	mov r2, #0
 	ldr r1, [r0, #0xf4]
@@ -6433,14 +6433,14 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r0, ov01_data_022097DC
 	ldr r1, [r1, r2, lsl #2]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r2, #0
 	str r2, [sp]
 	ldr r0, ov01_data_022097E4
 	str r2, [sp, #4]
 	mov r1, #1
 	mov r3, #0x28
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r3, #0
 	ldr r1, ov01_data_02209778
 	ldr r0, ov01_data_022097E4
@@ -6448,26 +6448,26 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r1, ov01_data_022097E8
 	strb r3, [r2, #0x13]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_022097EC
 	mov r1, #1
 	mov r2, #3
 	mov r3, #7
-	bl func_02053430
+	bl TextSprite_InitValue
 	mov r2, #0
 	ldr r1, ov01_data_02209778
 	ldr r0, ov01_data_022097EC
 	ldr r3, [r1, #0x11c]
 	mov r1, #0x4000
 	strb r2, [r3, #0x13]
-	bl func_02053774
+	bl TextSprite_SetValue
 	mov r2, #0
 	str r2, [sp]
 	str r2, [sp, #4]
 	ldr r0, ov01_data_022097F0
 	mov r1, #1
 	mov r3, #0xa
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r3, #0
 	ldr r1, ov01_data_02209778
 	ldr r0, ov01_data_022097F0
@@ -6475,12 +6475,12 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r1, ov01_data_022097F4
 	strb r3, [r2, #0x13]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_022097F8
 	mov r1, #1
 	mov r2, #3
 	mov r3, #6
-	bl func_02053430
+	bl TextSprite_InitValue
 	ldr r2, ov01_data_02209778
 	mov r1, #0
 	ldr r3, [r2, #0x144]
@@ -6489,14 +6489,14 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r2, [r2, #0xbc]
 	lsl r2, r2, #0x10
 	lsr r2, r2, #0x10
-	bl func_02053774
+	bl TextSprite_SetValue
 	mov r2, #0
 	str r2, [sp]
 	ldr r0, ov01_data_022097FC
 	mov r1, #1
 	mov r3, #0x50
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_02209778
 	ldr r0, ov01_data_022097FC
 	ldr r3, [r1, #0x158]
@@ -6504,26 +6504,26 @@ ov01_func_022088E0: @ 0x022088E0
 	ldr r1, ov01_data_02209800
 	mov r2, #1
 	strb r4, [r3, #0x13]
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_02209804
 	mov r1, #1
 	mov r2, #3
 	mov r3, #6
-	bl func_02053430
+	bl TextSprite_InitValue
 	ldr r2, ov01_data_02209778
 	ldr r0, ov01_data_02209804
 	ldr r3, [r2, #0x16c]
 	mov r1, r4
 	mov r2, #0x32
 	strb r1, [r3, #0x13]
-	bl func_02053774
+	bl TextSprite_SetValue
 	mov r2, r4
 	str r2, [sp]
 	ldr r0, ov01_data_02209808
 	mov r1, #1
 	mov r3, #0x14
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_02209778
 	mov r3, r4
 	ldr r2, [r1, #0x180]
@@ -6531,49 +6531,49 @@ ov01_func_022088E0: @ 0x022088E0
 	strb r3, [r2, #0x13]
 	ldr r1, ov01_data_0220980C
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r2, r4
 	str r2, [sp]
 	ldr r0, ov01_data_02209810
 	mov r1, #1
 	mov r3, #0x28
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_02209778
 	ldr r0, ov01_data_02209810
 	ldr r3, [r1, #0x194]
 	mov r2, r4
 	ldr r1, ov01_data_02209814
 	strb r2, [r3, #0x13]
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r2, r4
 	str r2, [sp]
 	ldr r0, ov01_data_02209818
 	mov r1, #1
 	mov r3, #0x6e
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_02209778
 	ldr r0, ov01_data_02209818
 	ldr r3, [r1, #0x1a8]
 	mov r2, r4
 	ldr r1, ov01_data_0220981C
 	strb r2, [r3, #0x13]
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r2, r4
 	str r2, [sp]
 	ldr r0, ov01_data_02209820
 	mov r1, #1
 	mov r3, #0x32
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_02209778
 	ldr r0, ov01_data_02209820
 	ldr r3, [r1, #0x1bc]
 	mov r2, r4
 	ldr r1, ov01_data_02209824
 	strb r2, [r3, #0x13]
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_022097C0
 	ldrh r0, [r0, #0x54]
 	cmp r0, #1
@@ -6858,7 +6858,7 @@ ov01_func_0220982C: @ 0x0220982C
 	add r3, r3, #0x3000
 	str r3, [sp]
 	mov r3, #0x7f
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 	ldr r0, ov01_data_02209A94
 	ldrh r0, [r0, #0xa]
 	cmp r0, #2
@@ -7204,7 +7204,7 @@ ov01_func_02209D78: @ 0x02209D78
 .L_02209DD8:
 	ldr r0, ov01_data_02209F44
 	ldr r1, ov01_data_02209F48
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_02209EB0
 	mov r0, #0x8f
@@ -7262,7 +7262,7 @@ ov01_func_02209D78: @ 0x02209D78
 .L_02209EB0:
 	ldr r0, ov01_data_02209F44
 	ldr r1, ov01_data_02209F48
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	bne .L_02209F34
 	mov r0, #0x90
@@ -7447,7 +7447,7 @@ ov01_func_02209F64: @ 0x02209F64
 	ldr r0, ov01_data_0220A62C
 	add r2, r2, r1
 	mov r1, #0x7f
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	ldr r4, ov01_data_0220A620
 	mov r5, #1
 	ldrsh r0, [r4, #0x92]
@@ -7559,7 +7559,7 @@ ov01_func_02209F64: @ 0x02209F64
 	ldr r0, ov01_data_0220A62C
 	add r2, r2, r1
 	mov r1, #0x7f
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	mov r0, #1
 	bl ov01_func_0220B24C
 	ldr r0, ov01_data_0220A620
@@ -7618,13 +7618,13 @@ ov01_func_02209F64: @ 0x02209F64
 	ldr r2, [r3, #0xc4]
 	ldr r0, ov01_data_0220A630
 	str r2, [r3, #0xbc]
-	bl func_02053774
+	bl TextSprite_SetValue
 	b .L_0220A3C4
 .L_0220A3B4:
 	ldr r2, [r3, #0xc0]
 	ldr r0, ov01_data_0220A630
 	str r2, [r3, #0xbc]
-	bl func_02053774
+	bl TextSprite_SetValue
 .L_0220A3C4:
 	ldr r0, ov01_data_0220A624
 	ldrh r0, [r0, #0x92]
@@ -7709,16 +7709,16 @@ ov01_func_02209F64: @ 0x02209F64
 	ldr r0, ov01_data_0220A644
 	ldr r1, ov01_data_0220A648
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	b .L_0220A520
 .L_0220A504:
 	ldr r0, ov01_data_0220A64C
 	mov r1, #0
-	bl func_02053774
+	bl TextSprite_SetValue
 	ldr r0, ov01_data_0220A644
 	ldr r1, ov01_data_0220A650
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_0220A520:
 	ldr r0, ov01_data_0220A620
 	mov r1, #0
@@ -7768,7 +7768,7 @@ ov01_func_02209F64: @ 0x02209F64
 	mov r1, #0
 	str r2, [r3, #0xbc]
 	str r2, [r3, #0xc0]
-	bl func_02053774
+	bl TextSprite_SetValue
 	b .L_0220A608
 .L_0220A5DC:
 	tst r0, #2
@@ -8010,7 +8010,7 @@ ov01_func_0220A658: @ 0x0220A658
 	ldr r0, ov01_data_0220ACA0
 	add r2, r2, r1
 	mov r1, #0x7f
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	ldr r4, ov01_data_0220AC94
 	mov r5, #2
 	ldrsh r0, [r4, #0x92]
@@ -8104,7 +8104,7 @@ ov01_func_0220A658: @ 0x0220A658
 	ldr r0, ov01_data_0220ACA0
 	add r2, r2, r1
 	mov r1, #0x7f
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	mov r0, #2
 	bl ov01_func_0220B24C
 	ldr r0, ov01_data_0220AC94
@@ -8209,16 +8209,16 @@ ov01_func_0220A658: @ 0x0220A658
 	ldr r0, ov01_data_0220ACB4
 	ldr r1, ov01_data_0220ACB8
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	b .L_0220ABE4
 .L_0220ABC8:
 	ldr r0, ov01_data_0220ACBC
 	mov r1, #0
-	bl func_02053774
+	bl TextSprite_SetValue
 	ldr r0, ov01_data_0220ACB4
 	ldr r1, ov01_data_0220ACC0
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_0220ABE4:
 	ldr r0, ov01_data_0220AC94
 	mov r1, #0
@@ -8372,16 +8372,16 @@ ov01_func_0220ACCC: @ 0x0220ACCC
 	ldr r0, ov01_data_0220B228
 	ldr r1, ov01_data_0220B22C
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	b .L_0220ADC0
 .L_0220ADA4:
 	ldr r0, ov01_data_0220B230
 	mov r1, #0
-	bl func_02053774
+	bl TextSprite_SetValue
 	ldr r0, ov01_data_0220B228
 	ldr r1, ov01_data_0220B234
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_0220ADC0:
 	ldr r0, ov01_data_0220B238
 	ldrh r1, [r0, #0x94]
@@ -8585,7 +8585,7 @@ ov01_func_0220ACCC: @ 0x0220ACCC
 	mov r3, #3
 	mov r1, #0
 	str r3, [r7, #0x3c]
-	bl func_02053774
+	bl TextSprite_SetValue
 	mov r0, #4
 	mov r1, #0
 	bl func_02046014
@@ -8628,7 +8628,7 @@ ov01_func_0220ACCC: @ 0x0220ACCC
 	mov r3, #2
 	mov r1, #0
 	str r3, [r7, #0x3c]
-	bl func_02053774
+	bl TextSprite_SetValue
 	mov r0, #4
 	mov r1, #0
 	bl func_02046014
@@ -9201,7 +9201,7 @@ ov01_func_0220B6D8: @ 0x0220B6D8
 	bl func_02042BF4
 	bl func_020530A4
 	ldr r0, ov01_data_0220B894
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	ldr r0, ov01_data_0220B880
 	ldr r4, [r0]
 	cmp r4, #0

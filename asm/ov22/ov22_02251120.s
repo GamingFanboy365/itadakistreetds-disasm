@@ -532,7 +532,7 @@ ov22_func_022516BC: @ 0x022516BC
 	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #2
-	bl func_0204F298
+	bl SpritePool_Alloc
 	ldr r1, ov22_data_02251B58
 	ldr r2, [r1]
 	str r0, [r2, #0x80]
@@ -700,13 +700,13 @@ ov22_func_022516BC: @ 0x022516BC
 	mov r2, r1
 	add r0, r0, #0xfc
 	mov r3, #0x20
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, ov22_data_02251B58
 	ldr r1, ov22_data_02251B90
 	ldr r0, [r0]
 	mov r2, #0
 	add r0, r0, #0xfc
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov22_data_02251B58
 	mov r3, #2
 	ldr r2, [r0]
@@ -4879,11 +4879,11 @@ ov22_func_02254FF0: @ 0x02254FF0
 	mov r2, r1
 	mov r3, #0xd8
 	str ip, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r0, r4
 	add r1, r4, #0x44
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, [r4, #8]
 	mov r1, #2
 	strb r1, [r0, #0x13]
@@ -5017,7 +5017,7 @@ ov22_func_0225519C: @ 0x0225519C
 .L_022551EC:
 	add r1, r0, #0x44
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	pop {r3, pc}
 
 	arm_func_start ov22_func_022551FC
@@ -5112,7 +5112,7 @@ ov22_func_022552AC: @ 0x022552AC
 	add r0, r4, #4
 	mov r1, #1
 	mov r3, #0x28
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, [r4, #0xc]
 	mov r1, #2
 	strb r1, [r0, #0x13]
@@ -5125,7 +5125,7 @@ ov22_func_022552AC: @ 0x022552AC
 	add r1, r0, #0x164
 	add r0, r4, #4
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r0, #0x30
 	mul r0, r5, r0
 	add r0, r0, #0x10

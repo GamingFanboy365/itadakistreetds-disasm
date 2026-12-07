@@ -25,7 +25,7 @@ ov01_func_0223A1CC: @ 0x0223A1CC
 	cmp r2, r0
 	blo .L_0223A1F8
 	ldr r0, ov01_data_0223A27C
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223A27C
 	ldr r1, ov01_data_0223A280
 	ldr r2, ov01_data_0223A284
@@ -110,13 +110,13 @@ ov01_func_0223A2AC: @ 0x0223A2AC
 	cmp r2, r0
 	blo .L_0223A2BC
 	ldr r0, ov01_data_0223A35C
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223A35C
 	ldr r1, ov01_data_0223A360
 	ldr r2, ov01_data_0223A364
 	bl func_0202F928
 	ldr r0, ov01_data_0223A368
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223A368
 	ldr r1, ov01_data_0223A36C
 	ldr r2, ov01_data_0223A370
@@ -218,7 +218,7 @@ ov01_func_0223A39C: @ 0x0223A39C
 	cmp r2, r0
 	blo .L_0223A3C8
 	ldr r0, ov01_data_0223A468
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223A468
 	ldr r1, ov01_data_0223A46C
 	ldr r2, ov01_data_0223A470
@@ -325,13 +325,13 @@ ov01_func_0223A4AC: @ 0x0223A4AC
 	cmp r2, r0
 	blo .L_0223A4BC
 	ldr r0, ov01_data_0223A578
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223A578
 	ldr r1, ov01_data_0223A57C
 	ldr r2, ov01_data_0223A580
 	bl func_0202F928
 	ldr r0, ov01_data_0223A584
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223A584
 	ldr r1, ov01_data_0223A588
 	ldr r2, ov01_data_0223A58C
@@ -459,13 +459,13 @@ ov01_func_0223A5C8: @ 0x0223A5C8
 	str r3, [r4, #0x1dc]
 	bl func_0202F928
 	ldr r0, ov01_data_0223A690
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223A690
 	ldr r1, ov01_data_0223A694
 	ldr r2, ov01_data_0223A698
 	bl func_0202F928
 	ldr r0, ov01_data_0223A69C
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223A69C
 	ldr r1, ov01_data_0223A6A0
 	ldr r2, ov01_data_0223A6A4
@@ -619,13 +619,13 @@ ov01_func_0223A6B8: @ 0x0223A6B8
 	ldr r1, ov01_data_0223A860
 	ldr r0, ov01_data_0223A864
 	str r2, [r1, #0x2a4]
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223A864
 	ldr r1, ov01_data_0223A868
 	ldr r2, ov01_data_0223A86C
 	bl func_0202F928
 	ldr r0, ov01_data_0223A870
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223A870
 	ldr r1, ov01_data_0223A874
 	ldr r2, ov01_data_0223A878
@@ -881,13 +881,13 @@ ov01_func_0223A884: @ 0x0223A884
 	ldr r3, ov01_data_0223AC14
 	bl func_0202F728
 	ldr r0, ov01_data_0223AC1C
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223AC1C
 	ldr r1, ov01_data_0223AC20
 	ldr r2, ov01_data_0223AC24
 	bl func_0202F928
 	ldr r0, ov01_data_0223AC28
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223AC28
 	ldr r1, ov01_data_0223AC2C
 	ldr r2, ov01_data_0223AC30
@@ -1023,13 +1023,13 @@ ov01_func_0223AC34: @ 0x0223AC34
 	str ip, [sp]
 	bl func_0202F728
 	ldr r0, ov01_data_0223ADE8
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223ADE8
 	ldr r1, ov01_data_0223ADEC
 	ldr r2, ov01_data_0223ADF0
 	bl func_0202F928
 	ldr r0, ov01_data_0223ADF4
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223ADF4
 	ldr r1, ov01_data_0223ADF8
 	ldr r2, ov01_data_0223ADFC
@@ -1159,13 +1159,13 @@ ov01_func_0223AE00: @ 0x0223AE00
 	str ip, [sp]
 	bl func_0202F728
 	ldr r0, ov01_data_0223AFB4
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223AFB4
 	ldr r1, ov01_data_0223AFB8
 	ldr r2, ov01_data_0223AFBC
 	bl func_0202F928
 	ldr r0, ov01_data_0223AFC0
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223AFC0
 	ldr r1, ov01_data_0223AFC4
 	ldr r2, ov01_data_0223AFC8
@@ -1289,7 +1289,7 @@ ov01_func_0223AFCC: @ 0x0223AFCC
 	ldr r0, ov01_data_0223B35C
 	str r2, [r1, #0x1f0]
 	ldr r4, ov01_data_0223B360
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r1, ov01_data_0223B364
 	add r2, r4, #0x3e4
 	mov r0, #0
@@ -1311,7 +1311,7 @@ ov01_func_0223AFCC: @ 0x0223AFCC
 	ldr r2, ov01_data_0223B36C
 	bl func_0202F928
 	ldr r0, ov01_data_0223B370
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223B370
 	ldr r1, ov01_data_0223B374
 	ldr r2, ov01_data_0223B378
@@ -1551,7 +1551,7 @@ ov01_func_0223B380: @ 0x0223B380
 	ldr r0, ov01_data_0223B700
 	ldr r4, ov01_data_0223B704
 	str r2, [r1, #0x1c0]
-	bl func_02052480
+	bl MsgPanel_Construct
 	add r0, r4, #0x1e8
 	mov r3, #0
 	ldr r2, ov01_data_0223B708
@@ -1978,7 +1978,7 @@ ov01_func_0223B960: @ 0x0223B960
 	ldr r0, ov01_data_0223BAF8
 	str r2, [r1, #0xa4]
 	ldr r4, ov01_data_0223BAFC
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r2, ov01_data_0223BB00
 	add r0, r4, #0x280
 	mov r1, #0
@@ -2221,13 +2221,13 @@ ov01_func_0223BB0C: @ 0x0223BB0C
 	str r2, [r0, #0x214]
 	str r1, [r0, #0x218]
 	ldr r0, ov01_data_0223BE8C
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223BE8C
 	ldr r1, ov01_data_0223BE90
 	ldr r2, ov01_data_0223BE94
 	bl func_0202F928
 	ldr r0, ov01_data_0223BE98
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r0, ov01_data_0223BE98
 	ldr r1, ov01_data_0223BE9C
 	ldr r2, ov01_data_0223BEA0
@@ -2424,7 +2424,7 @@ ov01_func_0223BEA4: @ 0x0223BEA4
 	str ip, [sp]
 	bl func_0202F728
 	ldr r0, ov01_data_0223C160
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223C160
 	ldr r1, ov01_data_0223C164
 	ldr r2, ov01_data_0223C168
@@ -2585,7 +2585,7 @@ ov01_func_0223C16C: @ 0x0223C16C
 	ldr r0, ov01_data_0223C31C
 	str r2, [r1, #0x1f8]
 	ldr r4, ov01_data_0223C320
-	bl func_02052480
+	bl MsgPanel_Construct
 	ldr r1, ov01_data_0223C324
 	add r2, r4, #0x274
 	mov r0, #0

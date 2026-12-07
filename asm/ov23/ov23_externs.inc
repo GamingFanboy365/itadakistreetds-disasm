@@ -40,8 +40,8 @@
 	.type func_02009D90, %function
 	.set MI_CpuFill8, 0x0200A670
 	.type MI_CpuFill8, %function
-	.set func_02028B68, 0x02028B68
-	.type func_02028B68, %function
+	.set Utf16_Snprintf, 0x02028B68
+	.type Utf16_Snprintf, %function
 	.set func_0202C618, 0x0202C618
 	.type func_0202C618, %function
 	.set _ffix, 0x0202D02C
@@ -136,10 +136,10 @@
 	.type BgMap_CopyRect, %function
 	.set func_0204EEE8, 0x0204EEE8
 	.type func_0204EEE8, %function
-	.set func_02053360, 0x02053360
-	.type func_02053360, %function
-	.set func_020535F8, 0x020535F8
-	.type func_020535F8, %function
+	.set TextSprite_InitString, 0x02053360
+	.type TextSprite_InitString, %function
+	.set TextSprite_SetString, 0x020535F8
+	.type TextSprite_SetString, %function
 	.set func_020549C4, 0x020549C4
 	.type func_020549C4, %function
 	.set func_02054AE8, 0x02054AE8

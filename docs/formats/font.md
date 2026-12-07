@@ -79,7 +79,7 @@ does not fit). Then the flags apply:
   `gap + width`.
 * `TextCanvas_PutNextChar` (`func_02043874`, `(text, canvas, gap, &x)`) draws one
   text code with it, adds the advance to `*x` and returns a pointer to the next code.
-  `MsgWin_DrawNextChar` (`func_02052268`) calls it with the window's current
+  `TextBox_DrawNextChar` calls it with the window's current
   text pointer (`+0x14C`) and pen (`+0x144`). **Message windows therefore
   already draw proportionally**; the gap flag comes from the window's `+0x0C`.
 * `Text_MeasureWidth` (`func_02044864`, `(text, gap, is_text_codes)`) returns the

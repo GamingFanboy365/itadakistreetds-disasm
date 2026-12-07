@@ -3952,7 +3952,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	bl func_0204F33C
 	mov r0, #1
 	mov r1, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r5, #0x5c]
 	ldr r0, ov00_data_021CD458
 	bl ov00_func_021D8DF0
@@ -3971,7 +3971,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	mov r1, #1
 	mov r2, #2
 	mov r3, #3
-	bl func_02053430
+	bl TextSprite_InitValue
 	ldr r0, [r5, #0x28]
 	ldr r0, [r0, #0x188]
 	bl ov00_func_021D98BC
@@ -3987,7 +3987,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	mov r2, r6
 	mov r3, r4
 	str r6, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	add r8, r8, #1
 	cmp r8, #3
 	add sb, sb, #0x14
@@ -5803,7 +5803,7 @@ ov00_func_021CE938: @ 0x021CE938
 	mov r2, r5
 	add r0, r6, #0x60
 	mov r1, #0x8000
-	bl func_02053774
+	bl TextSprite_SetValue
 	add r0, sp, #0
 	sub r1, r5, #1
 	mov r2, #0
@@ -5818,7 +5818,7 @@ ov00_func_021CE938: @ 0x021CE938
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r0, r5
 	bl ext_arm_02044998
 	add r6, r6, #1

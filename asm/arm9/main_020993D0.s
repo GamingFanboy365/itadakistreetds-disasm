@@ -3699,7 +3699,7 @@ func_0209C19C: @ 0x0209C19C
 	bl GXS_LoadOBJ
 	mov r0, #2
 	mov r1, #1
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [sl, #0x68]
 	str r4, [r0, #0x2c]
 	ldr r0, [sl, #0x68]
@@ -3718,7 +3718,7 @@ func_0209C19C: @ 0x0209C19C
 	bl ext_arm_021D88F0
 	mov r0, #2
 	mov r1, #1
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [sl, #0x70]
 	ldr r0, data_0209C3F4
 	bl ext_arm_021D8DF0
@@ -3748,13 +3748,13 @@ func_0209C19C: @ 0x0209C19C
 	str r6, [sp, #4]
 	mov r2, r6
 	mov r3, fp
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, [sb, #0xf0]
 	mov r0, r8
 	strb r4, [r1, #0x13]
 	ldr r1, data_0209C3F8
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	add r7, r7, #1
 	add r8, r8, #0x14
 	add sb, sb, #0x14
@@ -3939,7 +3939,7 @@ func_0209C4E0: @ 0x0209C4E0
 	mla r0, r1, r0, r4
 	mov r1, r5
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r1, r5
 	mov r0, sb
 	bl func_02028C1C

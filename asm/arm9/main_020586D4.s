@@ -1109,7 +1109,7 @@ func_02059550: @ 0x02059550
 	ldr r2, [sp, #0xc]
 	add r0, r0, #4
 	mov r1, #0x80
-	bl func_02028B90
+	bl Utf16_Vsnprintf
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -1906,7 +1906,7 @@ func_0205A03C: @ 0x0205A03C
 	popeq {r3, r4, pc}
 	ldr r0, [r4, #0xc]
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	popne {r3, r4, pc}
@@ -1928,7 +1928,7 @@ func_0205A03C: @ 0x0205A03C
 	ldr r2, [r2]
 	mov r1, #0x7f
 	mov r3, #0
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
@@ -2036,7 +2036,7 @@ func_0205A140: @ 0x0205A140
 	ldr r2, [r2]
 	mov r1, #0x7f
 	mov r3, #0
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 	.global data_0205A200
@@ -2256,7 +2256,7 @@ func_0205A20C: @ 0x0205A20C
 	ldr r2, [r2]
 	mov r1, #0x7f
 	mov r3, #0
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 .L_0205A4DC:
@@ -2297,7 +2297,7 @@ func_0205A20C: @ 0x0205A20C
 	ldr r2, [r2]
 	mov r1, #0x7f
 	mov r3, #0
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 	.global data_0205A578
@@ -2897,7 +2897,7 @@ func_0205AAA0: @ 0x0205AAA0
 	ldr r0, data_0205AFBC
 	mov r1, #0x7f
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_0205ADDC
 .L_0205ABFC:
 	ldr r0, data_0205AFB4
@@ -3063,7 +3063,7 @@ func_0205AAA0: @ 0x0205AAA0
 	ldr r2, data_0205AFDC
 	mov r1, #0x7f
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_0205AF90
 .L_0205AE58:
 	ldr r0, data_0205AFB4
@@ -3106,7 +3106,7 @@ func_0205AAA0: @ 0x0205AAA0
 .L_0205AED8:
 	ldr r0, data_0205AFBC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_0205AF90
 	ldr r0, data_0205AFA8
@@ -3116,7 +3116,7 @@ func_0205AAA0: @ 0x0205AAA0
 .L_0205AEFC:
 	ldr r0, data_0205AFBC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_0205AF90
 	ldr r0, data_0205AFA8
@@ -3372,7 +3372,7 @@ func_0205B108: @ 0x0205B108
 	bl func_02066BEC
 	bl func_020530A4
 	ldr r0, data_0205B214
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	ldr r1, data_0205B218
 	mov r2, #0
 	ldr r0, data_0205B21C
@@ -3585,7 +3585,7 @@ func_0205B364: @ 0x0205B364
 	ldr r0, data_0205B4F8
 	mov r3, #0x12
 	str ip, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, #0
 	str r3, [sp]
 	mov ip, #1
@@ -3594,7 +3594,7 @@ func_0205B364: @ 0x0205B364
 	ldr r2, data_0205B4FC
 	mov r1, #0x7f
 	str ip, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0x28
 	pop {r3, pc}
 	.global data_0205B4E0
@@ -4059,7 +4059,7 @@ func_0205B944: @ 0x0205B944
 	str r3, [sp, #0x24]
 	ldr r0, data_0205BAF4
 	mov r3, #0x12
-	bl func_020524E4
+	bl MsgPanel_Init
 	ldr r2, data_0205BAF0
 	mov r3, #0
 	mov r0, #3
@@ -4139,7 +4139,7 @@ func_0205BAF8: @ 0x0205BAF8
 	ldr r2, data_0205BC10
 	mov r1, #0x7f
 	stmib sp, {r3, ip}
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_0205BBD4
 .L_0205BB68:
 	ldr r1, [r1, #0x1a4]
@@ -4149,7 +4149,7 @@ func_0205BAF8: @ 0x0205BAF8
 	bl func_0205264C
 	ldr r0, data_0205BC0C
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #0
 	beq .L_0205BBD4
 	mov r0, #3
@@ -4322,7 +4322,7 @@ func_0205BD6C: @ 0x0205BD6C
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #4
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	mov r0, r4
 	pop {r4, pc}
 

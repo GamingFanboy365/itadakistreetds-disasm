@@ -6596,7 +6596,7 @@ func_020454C0: @ 0x020454C0
 	mov r4, r0
 	mov r0, r5
 	mov r1, #3
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r6, #4]
 	mov r1, r7
 	bl Sprite_InitFromKnce

@@ -70,7 +70,7 @@ Friend_RosterFull: @ 0x021F31A4
 	mov r1, #0x7f
 	add r2, r2, #0x1b
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F3290:
 	ldr r0, ov01_data_021F3550
 	ldrh r0, [r0, #2]
@@ -167,7 +167,7 @@ Friend_RosterFull: @ 0x021F31A4
 	ldr r2, ov01_data_021F3568
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F354C
 	mov r0, #0x3b
 	mov r2, #1
@@ -199,7 +199,7 @@ Friend_RosterFull: @ 0x021F31A4
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	ldr r0, ov01_data_021F354C
 	mov r2, #0
 	ldr r1, [r0, #0x408]
@@ -237,7 +237,7 @@ Friend_RosterFull: @ 0x021F31A4
 	ldr r2, ov01_data_021F356C
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021F34F4:
@@ -258,7 +258,7 @@ Friend_RosterFull: @ 0x021F31A4
 	ldr r2, ov01_data_021F3570
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	ldr r0, ov01_data_021F3574
 	bl ov01_func_021EF7D8
 	add sp, sp, #0xc
@@ -318,7 +318,7 @@ ov01_func_021F3578: @ 0x021F3578
 .L_021F35A4:
 	ldr r0, ov01_data_021F37E8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -333,14 +333,14 @@ ov01_func_021F3578: @ 0x021F3578
 	ldr r2, ov01_data_021F37EC
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F35F4:
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F37E8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F36AC
 	mov r0, #0x8f
@@ -360,7 +360,7 @@ ov01_func_021F3578: @ 0x021F3578
 	ldr r2, ov01_data_021F37F4
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F37F8
 	mov r2, #0
 	ldr r0, ov01_data_021F37FC
@@ -383,11 +383,11 @@ ov01_func_021F3578: @ 0x021F3578
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F36AC:
 	ldr r0, ov01_data_021F37E8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -408,7 +408,7 @@ ov01_func_021F3578: @ 0x021F3578
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3714:
@@ -429,7 +429,7 @@ ov01_func_021F3578: @ 0x021F3578
 	ldr r2, ov01_data_021F3800
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F37E4
 	mov r1, #3
 	str r1, [r0, #0x42c]
@@ -438,7 +438,7 @@ ov01_func_021F3578: @ 0x021F3578
 .L_021F3770:
 	ldr r0, ov01_data_021F37E8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -452,7 +452,7 @@ ov01_func_021F3578: @ 0x021F3578
 	ldr r0, ov01_data_021F37E8
 	sub r2, r1, #0x80
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F37E4
 	mov r1, #0x3a
 	ldr r3, ov01_data_021F37F0
@@ -520,7 +520,7 @@ ov01_func_021F3804: @ 0x021F3804
 .L_021F3840:
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -535,14 +535,14 @@ ov01_func_021F3804: @ 0x021F3804
 	ldr r2, ov01_data_021F3BEC
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3890:
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F3944
 	mov r0, #0x8f
@@ -562,7 +562,7 @@ ov01_func_021F3804: @ 0x021F3804
 	ldr r2, ov01_data_021F3BF4
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F3BF8
 	mov r2, #0
 	ldr r0, ov01_data_021F3BFC
@@ -584,11 +584,11 @@ ov01_func_021F3804: @ 0x021F3804
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F3944:
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -608,7 +608,7 @@ ov01_func_021F3804: @ 0x021F3804
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F39A8:
@@ -629,7 +629,7 @@ ov01_func_021F3804: @ 0x021F3804
 	ldr r2, ov01_data_021F3C00
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F3BE4
 	mov r1, #3
 	str r1, [r0, #0x42c]
@@ -638,7 +638,7 @@ ov01_func_021F3804: @ 0x021F3804
 .L_021F3A04:
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -652,7 +652,7 @@ ov01_func_021F3804: @ 0x021F3804
 	ldr r0, ov01_data_021F3BE8
 	sub r2, r1, #0x80
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F3BE4
 	mov r1, #0x3a
 	str r1, [r0, #0x3d8]
@@ -668,7 +668,7 @@ ov01_func_021F3804: @ 0x021F3804
 .L_021F3A78:
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -685,13 +685,13 @@ ov01_func_021F3804: @ 0x021F3804
 	ldr r2, ov01_data_021F3C04
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3AD0:
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -708,13 +708,13 @@ ov01_func_021F3804: @ 0x021F3804
 	ldr r2, ov01_data_021F3C08
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3B28:
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -731,13 +731,13 @@ ov01_func_021F3804: @ 0x021F3804
 	ldr r2, ov01_data_021F3C0C
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3B80:
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -757,7 +757,7 @@ ov01_func_021F3804: @ 0x021F3804
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F3BDC:
 	add sp, sp, #0xc
 	ldm sp!, {pc}
@@ -818,7 +818,7 @@ ov01_func_021F3C10: @ 0x021F3C10
 .L_021F3C40:
 	ldr r0, ov01_data_021F3EC0
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -833,14 +833,14 @@ ov01_func_021F3C10: @ 0x021F3C10
 	ldr r2, ov01_data_021F3EC4
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3C90:
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F3EC0
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F3D4C
 	mov r0, #0x8f
@@ -860,7 +860,7 @@ ov01_func_021F3C10: @ 0x021F3C10
 	ldr r2, ov01_data_021F3ECC
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F3ED0
 	mov r2, #0
 	ldr r0, ov01_data_021F3ED4
@@ -884,11 +884,11 @@ ov01_func_021F3C10: @ 0x021F3C10
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F3D4C:
 	ldr r0, ov01_data_021F3EC0
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -910,7 +910,7 @@ ov01_func_021F3C10: @ 0x021F3C10
 	mov r1, #0x7f
 	add r2, r2, #0x17
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3DB8:
@@ -931,7 +931,7 @@ ov01_func_021F3C10: @ 0x021F3C10
 	ldr r2, ov01_data_021F3ED8
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F3EBC
 	mov r1, #3
 	str r1, [r0, #0x42c]
@@ -940,7 +940,7 @@ ov01_func_021F3C10: @ 0x021F3C10
 .L_021F3E14:
 	ldr r0, ov01_data_021F3EC0
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -954,7 +954,7 @@ ov01_func_021F3C10: @ 0x021F3C10
 	ldr r2, ov01_data_021F3EDC
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F3EBC
 	mov r1, #4
 	str r1, [r0, #0x42c]
@@ -963,7 +963,7 @@ ov01_func_021F3C10: @ 0x021F3C10
 .L_021F3E6C:
 	ldr r0, ov01_data_021F3EC0
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1064,7 +1064,7 @@ ov01_func_021F3EE0: @ 0x021F3EE0
 	mov r1, #0x7f
 	add r2, r2, #6
 	add r2, r2, #0x7000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F3FA4:
 	ldr r0, ov01_data_021F407C
 	ldrh r0, [r0, #2]
@@ -1116,7 +1116,7 @@ ov01_func_021F3EE0: @ 0x021F3EE0
 .L_021F403C:
 	ldr r0, ov01_data_021F4084
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1199,7 +1199,7 @@ ov01_func_021F408C: @ 0x021F408C
 	ldr r0, ov01_data_021F4264
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	b .L_021F4178
 .L_021F415C:
 	str r0, [sp]
@@ -1208,7 +1208,7 @@ ov01_func_021F408C: @ 0x021F408C
 	ldr r2, ov01_data_021F4268
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F4178:
 	ldr r0, ov01_data_021F425C
 	ldrh r0, [r0, #2]
@@ -1334,7 +1334,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F436C
 	mov r0, #0x8f
@@ -1352,7 +1352,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F48C8
 	mov r2, #0
 	ldr r0, ov01_data_021F48CC
@@ -1374,13 +1374,13 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48D0
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F436C:
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1402,7 +1402,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	mov r1, #0x7f
 	add r2, r2, #4
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F43D8:
@@ -1423,7 +1423,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48D4
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F48B8
 	mov r1, #2
 	str r1, [r0, #0x42c]
@@ -1432,7 +1432,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 .L_021F4434:
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1446,7 +1446,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48D0
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F48B8
 	mov r2, #3
 	str r2, [r1, #0x42c]
@@ -1459,7 +1459,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F4538
 	mov r0, #0x8f
@@ -1483,7 +1483,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	mov r1, #0x7f
 	add r2, r2, #4
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	b .L_021F4538
 .L_021F450C:
 	ldr r0, ov01_data_021F48B8
@@ -1496,11 +1496,11 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48D8
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 .L_021F4538:
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1522,7 +1522,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	mov r1, #0x7f
 	add r2, r2, #4
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F45A4:
@@ -1541,7 +1541,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r0, ov01_data_021F48BC
 	sub r2, r1, #0x80
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F48B8
 	mov r1, #8
 	ldr r0, [r0, #0x24]
@@ -1567,7 +1567,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F46E4
 	mov r0, #0x8f
@@ -1591,7 +1591,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	mov r1, #0x7f
 	add r2, r2, #4
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F46B0:
@@ -1605,13 +1605,13 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r0, ov01_data_021F48BC
 	add r2, r1, #0x3fc0
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F46E4:
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1627,13 +1627,13 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48E4
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F4738:
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1649,14 +1649,14 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48E8
 	mov r1, #0x7f
 	stmib sp, {r3, ip}
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F478C:
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F482C
 	mov r0, #0x8f
@@ -1676,7 +1676,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48D8
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_021F482C
 .L_021F47F0:
 	ldr r0, ov01_data_021F48B8
@@ -1693,11 +1693,11 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	mov r1, #0x7f
 	add r2, r2, #4
 	add r2, r2, #0x4000
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 .L_021F482C:
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -1713,7 +1713,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r2, ov01_data_021F48E4
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F4880:
@@ -1828,7 +1828,7 @@ ov01_func_021F4974: @ 0x021F4974
 	bne .L_021F4A40
 	ldr r0, ov01_data_021F4A74
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F49E0
 	mov r0, #0
@@ -1839,7 +1839,7 @@ ov01_func_021F4974: @ 0x021F4974
 	mov r2, r6
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F4A78
 	mov r0, #0x8f
 	str r4, [r1, #8]
@@ -1849,7 +1849,7 @@ ov01_func_021F4974: @ 0x021F4974
 .L_021F49E0:
 	ldr r0, ov01_data_021F4A74
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0xc
 	popne {r3, r4, r5, r6, pc}
@@ -1864,7 +1864,7 @@ ov01_func_021F4974: @ 0x021F4974
 	mov r2, r6
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r1, ov01_data_021F4A78
 	mov r0, #0x90
 	str r4, [r1, #8]
@@ -1880,7 +1880,7 @@ ov01_func_021F4974: @ 0x021F4974
 	mov r2, r6
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F4A78
 	str r4, [r0, #8]
 	add sp, sp, #0xc
@@ -2080,7 +2080,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F4C9C:
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
@@ -2101,7 +2101,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r2, ov01_data_021F53CC
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F53A4
 	mov r1, #5
 	str r1, [r0, #8]
@@ -2154,7 +2154,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F4E04
 	ldr r0, ov01_data_021F53E0
@@ -2178,7 +2178,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F4E04:
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
@@ -2236,7 +2236,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F4F38
 	mov r0, #0x8f
@@ -2263,7 +2263,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F4F38:
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
@@ -2312,7 +2312,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F5040
 	ldr r0, ov01_data_021F53E0
@@ -2336,7 +2336,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F5040:
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
@@ -2367,7 +2367,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	bl ov01_func_021F5CB8
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F510C
 	ldr r0, ov01_data_021F53E0
@@ -2392,7 +2392,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F510C:
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
@@ -2443,7 +2443,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F51C4:
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
@@ -2464,7 +2464,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r2, ov01_data_021F53CC
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F53A4
 	mov r1, #0x1d
 	str r1, [r0, #8]
@@ -2473,7 +2473,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F5238:
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	addne sp, sp, #0x1c
 	popne {r4, r5, pc}
@@ -2490,7 +2490,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r2, ov01_data_021F5424
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_021F53A8
 	add sp, sp, #0x1c
 	ldr r1, [r0]
@@ -2515,7 +2515,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r2, ov01_data_021F5428
 	mov r1, #0x7f
 	str r3, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 .L_021F52E8:
 	mov r0, r4
 	ldr r1, [r0]
@@ -3755,14 +3755,14 @@ ov01_func_021F5F58: @ 0x021F5F58
 	ldr r0, ov01_data_021F6464
 	mov r2, #1
 	ldr r1, [r1, r3, lsl #3]
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_021F6434
 	ldr r1, ov01_data_021F6468
 	ldrh r3, [r0, #0xf8]
 	ldr r0, ov01_data_021F646C
 	mov r2, #1
 	ldr r1, [r1, r3, lsl #3]
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_021F6434
 	ldrh r0, [r0, #0xf8]
 	bl ov01_func_021F64DC
@@ -3778,7 +3778,7 @@ ov01_func_021F5F58: @ 0x021F5F58
 	add r4, r4, #0x1b
 	add r4, r4, #0x3000
 	str r4, [sp]
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 .L_021F6268:
 	ldr r0, ov01_data_021F644C
 	ldr r0, [r0, #0x78]
@@ -4032,18 +4032,18 @@ ov01_func_021F64DC: @ 0x021F64DC
 	add r0, sp, #0
 	mov r1, #0x14
 	str r3, [ip, #0x70]
-	bl func_02028B68
+	bl Utf16_Snprintf
 	ldr r0, ov01_data_021F6570
 	add r1, sp, #0
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	add sp, sp, #0x28
 	pop {r4, pc}
 .L_021F6544:
 	ldr r0, ov01_data_021F6570
 	ldr r1, ov01_data_021F6574
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	add sp, sp, #0x28
 	pop {r4, pc}
 	.global ov01_data_021F655C
@@ -4179,7 +4179,7 @@ ov01_func_021F6578: @ 0x021F6578
 .L_021F66DC:
 	ldr r0, ov01_data_021F6E24
 	ldr r1, ov01_data_021F6E28
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021F6704
 	mov r0, #0x8f
@@ -4190,7 +4190,7 @@ ov01_func_021F6578: @ 0x021F6578
 .L_021F6704:
 	ldr r0, ov01_data_021F6E24
 	ldr r1, ov01_data_021F6E28
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	bne .L_021F6DC4
 	ldr r0, ov01_data_021F6E14
@@ -4971,14 +4971,14 @@ ov01_func_021F6F80: @ 0x021F6F80
 	ldr r0, ov01_data_021F73AC
 	ldr r1, [r1, r2, lsl #3]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_021F739C
 	ldr r1, ov01_data_021F73B0
 	ldrh r3, [r0, #0xf8]
 	ldr r0, ov01_data_021F73B4
 	mov r2, #1
 	ldr r1, [r1, r3, lsl #3]
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_021F73B8
 	ldr r0, [r0]
 	cmp r0, #0
@@ -4995,19 +4995,19 @@ ov01_func_021F6F80: @ 0x021F6F80
 	add ip, r4, #0x1b
 	add r4, ip, #0x3000
 	str r4, [sp]
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 	b .L_021F7258
 .L_021F7204:
 	ldr r1, ov01_data_021F73C4
 	ldr r0, ov01_data_021F73AC
 	ldr r1, [r1, #0x324]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r1, ov01_data_021F73C4
 	ldr r0, ov01_data_021F73B4
 	ldr r1, [r1, #0x328]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_021F73B8
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5018,7 +5018,7 @@ ov01_func_021F6F80: @ 0x021F6F80
 	mov r2, #2
 	mov r3, #0x7f
 	str r4, [sp]
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 .L_021F7258:
 	ldr r0, ov01_data_021F73B8
 	ldr r0, [r0]
@@ -5044,7 +5044,7 @@ ov01_func_021F6F80: @ 0x021F6F80
 	ldr r0, ov01_data_021F73D4
 	ldr r1, ov01_data_021F73D8
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_021F72B8:
 	ldr r0, ov01_data_021F7398
 	ldrh r1, [r0, #0x92]
@@ -5462,7 +5462,7 @@ Comm_PickMap: @ 0x021F75B0
 	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #0x16
-	bl func_0204F298
+	bl SpritePool_Alloc
 	mov r1, r4
 	str r0, [r1, #0xe8]
 	ldr r1, [r1, #0xbc]
@@ -5784,7 +5784,7 @@ Comm_PickMap: @ 0x021F75B0
 	mov r1, #1
 	mov r3, #0x12
 	str r1, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	ldr r1, ov01_data_021F7F90
 	mvn r0, #0
 	ldr r1, [r1, #4]
@@ -5804,7 +5804,7 @@ Comm_PickMap: @ 0x021F75B0
 	ldr r0, ov01_data_021F7FCC
 	mov r3, #0
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_021F7E0C
 .L_021F7D5C:
 	ldr r0, ov01_data_021F7FD0
@@ -5813,7 +5813,7 @@ Comm_PickMap: @ 0x021F75B0
 	ldr r0, ov01_data_021F7FCC
 	mov r3, #0
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_021F7E0C
 .L_021F7D7C:
 	mov r0, #0x1c
@@ -5837,7 +5837,7 @@ Comm_PickMap: @ 0x021F75B0
 	mov r1, #1
 	mov r3, #0x12
 	str r1, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	ldr r1, ov01_data_021F7F90
 	mvn r0, #0
 	ldr r1, [r1, #4]
@@ -5851,7 +5851,7 @@ Comm_PickMap: @ 0x021F75B0
 	ldr r2, ov01_data_021F7FDC
 	mov r1, #0x7f
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 .L_021F7E0C:
 	bl func_02052A24
 	mov r2, #0
@@ -5860,7 +5860,7 @@ Comm_PickMap: @ 0x021F75B0
 	mov r1, #1
 	mov r3, #0x46
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, ov01_data_021F7F90
 	mov r3, #0
 	ldr r2, [r0, #0x5c]
@@ -5875,14 +5875,14 @@ Comm_PickMap: @ 0x021F75B0
 	ldr r0, ov01_data_021F7FE0
 	ldr r1, [r1, #0x324]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	b .L_021F7E80
 .L_021F7E6C:
 	ldr r1, ov01_data_021F7FEC
 	ldr r0, ov01_data_021F7FE0
 	ldr r1, [r1, r2, lsl #3]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_021F7E80:
 	mov r2, #0
 	str r2, [sp]
@@ -5890,7 +5890,7 @@ Comm_PickMap: @ 0x021F75B0
 	mov r1, #1
 	mov r3, #0x46
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, ov01_data_021F7F90
 	mov r3, #0
 	ldr r2, [r0, #0x70]
@@ -5905,14 +5905,14 @@ Comm_PickMap: @ 0x021F75B0
 	ldr r0, ov01_data_021F7FF0
 	ldr r1, [r1, #0x328]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	b .L_021F7EF0
 .L_021F7EDC:
 	ldr r1, ov01_data_021F7FF4
 	ldr r0, ov01_data_021F7FF0
 	ldr r1, [r1, r2, lsl #3]
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 .L_021F7EF0:
 	mov r2, #0
 	str r2, [sp]
@@ -5920,7 +5920,7 @@ Comm_PickMap: @ 0x021F75B0
 	mov r1, #1
 	mov r3, #0x28
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov01_data_021F7F90
 	ldr r0, ov01_data_021F7FF8
 	ldr r3, [r1, #0x84]
@@ -5928,14 +5928,14 @@ Comm_PickMap: @ 0x021F75B0
 	ldr r1, ov01_data_021F7FFC
 	mov r2, #1
 	strb r4, [r3, #0x13]
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r2, r4
 	str r2, [sp]
 	ldr r0, ov01_data_021F8000
 	mov r1, #1
 	mov r3, #0x3c
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, ov01_data_021F7F90
 	mov r2, r4
 	ldr r1, [r0, #0x98]
@@ -6159,7 +6159,7 @@ ov01_func_021F8004: @ 0x021F8004
 	add ip, r3, #0x3000
 	mov r3, #0x7f
 	str ip, [sp]
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 	b .L_021F81A4
 .L_021F8188:
 	ldr ip, ov01_data_021F82CC
@@ -6168,7 +6168,7 @@ ov01_func_021F8004: @ 0x021F8004
 	mov r2, #2
 	mov r3, #0x7f
 	str ip, [sp]
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 .L_021F81A4:
 	ldr r0, ov01_data_021F82D0
 	ldrh r0, [r0, #0xa]
@@ -7715,7 +7715,7 @@ ov01_func_021F9484: @ 0x021F9484
 .L_021F9588:
 	bl func_020530A4
 	ldr r0, ov01_data_021F9620
-	bl func_020524CC
+	bl MsgPanel_Destruct
 	ldr r0, ov01_data_021F961C
 	ldr r4, [r0]
 	cmp r4, #0
@@ -8734,7 +8734,7 @@ Comm_PickRemainingOpponents: @ 0x021F9E94
 	mov r1, #1
 	mov r3, #0x12
 	str r5, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, r5
 	mov r1, #0x7f
 	str r3, [sp]
@@ -8743,7 +8743,7 @@ Comm_PickRemainingOpponents: @ 0x021F9E94
 	ldr r0, ov01_data_021FA480
 	sub r2, r1, #0x80
 	str r5, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x3c]
@@ -8758,7 +8758,7 @@ Comm_PickRemainingOpponents: @ 0x021F9E94
 	ldr r0, ov01_data_021FA480
 	ldr r2, ov01_data_021FA488
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_021FA3F0
 .L_021FA3C4:
 	ldr r0, ov01_data_021FA484
@@ -8767,7 +8767,7 @@ Comm_PickRemainingOpponents: @ 0x021F9E94
 	ldr r0, ov01_data_021FA480
 	ldr r2, ov01_data_021FA48C
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	b .L_021FA3F0
 .L_021FA3E4:
 	cmp r1, #2
@@ -9144,7 +9144,7 @@ ov01_func_021FA490: @ 0x021FA490
 .L_021FA820:
 	ldr r0, ov01_data_021FB3C0
 	ldr r1, ov01_data_021FB3CC
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021FA868
 	mov r0, #0x8f
@@ -9163,7 +9163,7 @@ ov01_func_021FA490: @ 0x021FA490
 .L_021FA868:
 	ldr r0, ov01_data_021FB3C0
 	ldr r1, ov01_data_021FB3CC
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #2
 	ldreq r0, ov01_data_021FB3A4
 	ldrsheq r0, [r0, #0x10]
@@ -9206,7 +9206,7 @@ ov01_func_021FA490: @ 0x021FA490
 	mov r2, #0x11
 	mov r3, #0xc
 	str fp, [sp, #0x24]
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, fp
 	str r3, [sp]
 	mov r4, #1
@@ -9215,7 +9215,7 @@ ov01_func_021FA490: @ 0x021FA490
 	mov r1, #0x7f
 	mov r2, #0x3000
 	str r4, [sp, #8]
-	bl func_0205254C
+	bl MsgPanel_ShowMsg
 	b .L_021FB648
 .L_021FA944:
 	ldr r0, ov01_data_021FB3A4

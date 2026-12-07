@@ -2973,7 +2973,7 @@ ov23_func_022536E0: @ 0x022536E0
 	mov r1, #1
 	mov r2, r1
 	mov r3, #0x60
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r3, #0
 	ldr r1, [r4, #0x68]
 	add r0, r4, #0x74
@@ -2985,7 +2985,7 @@ ov23_func_022536E0: @ 0x022536E0
 	str r3, [sp, #4]
 	mov r2, r1
 	mov r3, #0x28
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r3, #0
 	ldr r1, [r4, #0x7c]
 	add r0, r4, #0x88
@@ -2997,7 +2997,7 @@ ov23_func_022536E0: @ 0x022536E0
 	str r3, [sp, #4]
 	mov r2, r1
 	mov r3, #0x28
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, [r4, #0x90]
 	mov r2, #0
 	strb r2, [r0, #0x13]
@@ -3026,7 +3026,7 @@ ov23_func_0225387C: @ 0x0225387C
 	add r1, r1, #0x100
 	mov r2, #0
 	str r4, [r5, #8]
-	bl func_020535F8
+	bl TextSprite_SetString
 	add r0, r4, #0x100
 	ldrsh r0, [r0, #0xbe]
 	cmp r0, #0xff
@@ -3122,7 +3122,7 @@ ov23_func_02253998: @ 0x02253998
 	add r0, sp, #4
 	lsr r3, ip, #0x10
 	str lr, [sp]
-	bl func_02028B68
+	bl Utf16_Snprintf
 	b .L_02253A38
 .L_022539FC:
 	smull r1, lr, r3, r0
@@ -3139,17 +3139,17 @@ ov23_func_02253998: @ 0x02253998
 	add r0, sp, #4
 	lsr r3, ip, #0x10
 	str lr, [sp]
-	bl func_02028B68
+	bl Utf16_Snprintf
 .L_02253A38:
 	ldr r1, [r4]
 	add r0, r4, #0x60
 	add r1, r1, #4
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	add r1, sp, #4
 	add r0, r4, #0x74
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, [r4, #0x7c]
 	mov r1, #0
 	strb r1, [r0, #0x12]
@@ -3185,7 +3185,7 @@ ov23_func_02253A84: @ 0x02253A84
 	add r0, r4, #0x88
 	mov r1, #1
 	mov r3, #0x28
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, [r4, #0x90]
 	mov r2, #0
 	strb r2, [r0, #0x13]
@@ -3195,7 +3195,7 @@ ov23_func_02253A84: @ 0x02253A84
 	ldr r1, [r4, #8]
 	mov r2, #1
 	add r1, r1, #0x164
-	bl func_020535F8
+	bl TextSprite_SetString
 	add sp, sp, #8
 	pop {r4, pc}
 
@@ -4935,11 +4935,11 @@ ov23_func_022550E4: @ 0x022550E4
 	add r0, r6, #0x58
 	mov r3, #0x18
 	str r4, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r1, ov23_data_02255248
 	add r0, r6, #0x58
 	mov r2, r4
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, [r6, #0x60]
 	mov r2, r4
 	strb r2, [r0, #0x13]

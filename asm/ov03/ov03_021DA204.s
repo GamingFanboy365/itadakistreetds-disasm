@@ -5525,7 +5525,7 @@ ov03_func_021DE3EC: @ 0x021DE3EC
 	rsb r3, r1, #0
 	add r0, sp, #0x14
 	mov r1, #8
-	bl func_02028B68
+	bl Utf16_Snprintf
 	bl ov03_func_021D5FA8
 	lsl r1, r0, #2
 	ldr r0, ov03_data_021DE7B8
@@ -6954,7 +6954,7 @@ ov03_func_021DF790: @ 0x021DF790
 	ldrb r3, [ip, #3]
 	str r3, [sp, #8]
 	ldrb r3, [ip]
-	bl func_02028B68
+	bl Utf16_Snprintf
 	mov r2, #7
 	mov r0, #0x1d
 	mul r1, r4, r0

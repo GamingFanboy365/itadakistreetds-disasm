@@ -144,14 +144,14 @@ ov00_func_021DA410: @ 0x021DA410
 	mov r1, r5
 	mov r3, #0x14
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r2, #0
 	str r2, [sp]
 	mov r0, r4
 	mov r1, r5
 	mov r3, #0x14
 	str r2, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
@@ -171,9 +171,9 @@ ov00_func_021DA460: @ 0x021DA460
 	add r1, sp, #0
 	strh r3, [sp, #2]
 	strh r2, [sp, #4]
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r0, r5
-	bl func_02028C00
+	bl Utf16_Length
 	cmp r0, #3
 	bge .L_021DA4BC
 	mov r0, #0x3000
@@ -182,7 +182,7 @@ ov00_func_021DA460: @ 0x021DA460
 	b .L_021DA4F0
 .L_021DA4BC:
 	mov r0, r5
-	bl func_02028C00
+	bl Utf16_Length
 	cmp r0, #3
 	bne .L_021DA4E0
 	mov r0, #0x3000
@@ -199,7 +199,7 @@ ov00_func_021DA460: @ 0x021DA460
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 
@@ -9940,7 +9940,7 @@ ov00_func_021E165C: @ 0x021E165C
 	bne .L_021E1818
 	mov r0, #1
 	mov r1, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r8, #0x58]
 	ldr r1, [r8, #0x54]
 	bl Sprite_InitFromKnce

@@ -3198,7 +3198,7 @@ ov21_func_02253A64: @ 0x02253A64
 	mov r0, #1
 	mov r1, r0
 	str r2, [r4, #0xc4]
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r4, #0x38]
 	mov r1, r5
 	bl Sprite_InitFromKnce
@@ -3222,7 +3222,7 @@ ov21_func_02253A64: @ 0x02253A64
 	bne .L_02253B5C
 	mov r0, #2
 	mov r1, #1
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r4, #0x3c]
 	mov r1, r5
 	bl Sprite_InitFromKnce
@@ -3244,7 +3244,7 @@ ov21_func_02253A64: @ 0x02253A64
 .L_02253B5C:
 	mov r0, #1
 	mov r1, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r4, #0x40]
 	mov r1, r5
 	bl Sprite_InitFromKnce
@@ -3262,7 +3262,7 @@ ov21_func_02253A64: @ 0x02253A64
 	bl Sprite_StartAnim
 	mov r0, #1
 	mov r1, r0
-	bl func_0204F298
+	bl SpritePool_Alloc
 	mov r1, r5
 	str r0, [r4, #0x44]
 	bl Sprite_InitFromKnce
@@ -3291,7 +3291,7 @@ ov21_func_02253A64: @ 0x02253A64
 	add r0, r4, #0x48
 	mov r1, #1
 	mov r3, #0x28
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, [r4, #0x50]
 	mov r1, #2
 	strb r1, [r0, #0x13]
@@ -3301,7 +3301,7 @@ ov21_func_02253A64: @ 0x02253A64
 	add r0, r4, #0x48
 	add r1, r6, #0x164
 	mov r2, #1
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r3, #0
 	str r3, [r4, #0xa8]
 	str r3, [r4, #0xac]
@@ -6066,7 +6066,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	str r8, [r4, #0xc]
 	str r7, [r4, #0x10]
 	mov r1, #1
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r4]
 	mov r1, r6
 	bl Sprite_InitFromKnce

@@ -6193,11 +6193,11 @@ func_02085954: @ 0x02085954
 	popne {r4, r5, r6, pc}
 .L_02085A88:
 	mov r0, r4
-	bl func_02028C00
+	bl Utf16_Length
 	cmp r0, #0
 	beq .L_02085AC8
 	mov r0, r4
-	bl func_02028C00
+	bl Utf16_Length
 	mov r3, r0
 	ldr r1, data_02085AF8
 	mov r0, r5
@@ -7446,7 +7446,7 @@ func_02086820: @ 0x02086820
 	movne r0, #0
 	popne {r4, r5, r6, pc}
 	add r0, r5, #0x7e
-	bl func_02028C00
+	bl Utf16_Length
 	mov r3, r0
 	ldr r1, data_02086B58
 	mov r0, r6

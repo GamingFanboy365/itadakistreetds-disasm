@@ -720,7 +720,7 @@ ov01_func_021D2AEC: @ 0x021D2AEC
 	mov r2, #3
 	mov r3, #2
 	str r0, [r4, #0x74]
-	bl func_02053430
+	bl TextSprite_InitValue
 	mov r0, r4
 	mov r1, #0
 	bl ov01_func_021D2BEC
@@ -802,7 +802,7 @@ ov01_func_021D2BEC: @ 0x021D2BEC
 	strb r1, [r3, #0x12]
 	ldr r0, [r0, #0x74]
 	mov r1, #0x10
-	bl func_02053774
+	bl TextSprite_SetValue
 	pop {r3, pc}
 
 	arm_func_start ov01_func_021D2C40
@@ -856,13 +856,13 @@ ov01_func_021D2C50: @ 0x021D2C50
 	add r0, r0, r8
 	mov r2, r5
 	mov r3, #0x58
-	bl func_02053360
+	bl TextSprite_InitString
 	ldr r0, [sl, #0x70]
 	mov r1, #1
 	add r0, r0, r8
 	mov r2, #3
 	mov r3, #2
-	bl func_02053430
+	bl TextSprite_InitValue
 	str fp, [sp]
 	mov r0, #0xf
 	str r0, [sp, #4]
@@ -1184,7 +1184,7 @@ ov01_func_021D3028: @ 0x021D3028
 	ldr r0, [r5, #0x6c]
 	mov r2, #0
 	add r0, r0, sb
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, [r5, #0x70]
 	mov r1, #0x10
 	add r0, r0, sb
@@ -1198,7 +1198,7 @@ ov01_func_021D3028: @ 0x021D3028
 	strb r4, [r0, #0x12]
 	ldr r0, [r5, #0x70]
 	add r0, r0, sb
-	bl func_02053774
+	bl TextSprite_SetValue
 	mov r0, r6
 	bl Msg_FreeContext
 .L_021D31A4:
@@ -1266,7 +1266,7 @@ ov01_func_021D320C: @ 0x021D320C
 	mov r2, r4
 	mov r3, sb
 	add r0, r0, r7
-	bl func_02053360
+	bl TextSprite_InitString
 	add r6, r6, #1
 	cmp r6, #4
 	add r7, r7, #0x14
@@ -1284,7 +1284,7 @@ ov01_func_021D320C: @ 0x021D320C
 	mov r1, #2
 	mov r2, #1
 	mov r3, #0x30
-	bl func_02053360
+	bl TextSprite_InitString
 	ldrb r1, [r8, #0xb1]
 	mov r0, r8
 	bl ov01_func_021D33DC
@@ -1443,7 +1443,7 @@ ov01_func_021D33DC: @ 0x021D33DC
 	ldr r0, [sb, #0x78]
 	mov r2, #0
 	add r0, r0, r8
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r0, sl
 	bl Msg_FreeContext
 .L_021D34CC:
@@ -1467,7 +1467,7 @@ ov01_func_021D33DC: @ 0x021D33DC
 	ldr r0, [sb, #0x7c]
 	mla r1, r3, r1, r4
 	add r1, r1, #4
-	bl func_020535F8
+	bl TextSprite_SetString
 	add sp, sp, #0xbc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_021D3528
@@ -6091,7 +6091,7 @@ ov01_func_021D71C8: @ 0x021D71C8
 	mov r3, r1
 	add r0, r4, #0x4f0
 	mov r2, #3
-	bl func_02053430
+	bl TextSprite_InitValue
 	mov r0, r4
 	mov r1, #0
 	bl ov01_func_021D72B4
@@ -6171,7 +6171,7 @@ ov01_func_021D72B4: @ 0x021D72B4
 	lsr r2, r3, #0x18
 	add r0, r0, #0x4f0
 	mov r1, #0x10
-	bl func_02053774
+	bl TextSprite_SetValue
 	pop {r3, pc}
 
 	arm_func_start ov01_func_021D7300
@@ -6195,12 +6195,12 @@ ov01_func_021D7300: @ 0x021D7300
 	mov r2, r6
 	mov r3, r4
 	str r6, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	mov r1, #2
 	mov r0, sl
 	mov r2, fp
 	mov r3, r1
-	bl func_02053430
+	bl TextSprite_InitValue
 	add r8, r8, #1
 	add sb, sb, #0x14
 	add sl, sl, #0x14
@@ -6429,7 +6429,7 @@ ov01_func_021D753C: @ 0x021D753C
 	mov r1, r0
 	mov r0, r8
 	mov r2, #0
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r2, [r7, #0x480]
 	mov r1, #2
 	strb r1, [r2, #0x13]
@@ -6438,7 +6438,7 @@ ov01_func_021D753C: @ 0x021D753C
 	strb r4, [r2, #0x12]
 	mov r1, #0x10
 	add r2, sl, #1
-	bl func_02053774
+	bl TextSprite_SetValue
 	mov r0, fp
 	bl Msg_FreeContext
 .L_021D76A8:
@@ -6473,7 +6473,7 @@ ov01_func_021D76E4: @ 0x021D76E4
 	mov r3, r2
 	add r0, r0, #0x400
 	mov r1, #2
-	bl func_02053430
+	bl TextSprite_InitValue
 	mov r0, r4
 	mov r1, #0
 	bl ov01_func_021D77B4
@@ -6621,7 +6621,7 @@ ov01_func_021D77B4: @ 0x021D77B4
 	ldr r2, [r6, #0x10]
 	add r0, r0, #0x400
 	mov r1, #0x10
-	bl func_02053774
+	bl TextSprite_SetValue
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start ov01_func_021D78F0
@@ -8876,7 +8876,7 @@ ov01_func_021D9530: @ 0x021D9530
 	add r0, sl, #0x1b8
 	mov r3, #0x1e
 	str r4, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	mvn r0, #0
 	str r0, [sl, #0x34]
 	add r0, sl, #0x100
@@ -9185,7 +9185,7 @@ ov01_func_021D975C: @ 0x021D975C
 	ldr r2, ov01_data_021D9C20
 	add r0, sp, #4
 	mov r1, #0x10
-	bl func_02028B68
+	bl Utf16_Snprintf
 	ldr r0, [r5, #0x1c0]
 	mov r1, #2
 	strb r1, [r0, #0x13]
@@ -9195,7 +9195,7 @@ ov01_func_021D975C: @ 0x021D975C
 	add r0, r5, #0x1b8
 	add r1, sp, #4
 	mov r2, #0x10
-	bl func_020535F8
+	bl TextSprite_SetString
 	ldr r0, ov01_data_021D9C24
 	mov r1, #0x80
 	mov r2, #1
@@ -9447,7 +9447,7 @@ ov01_func_021D9E64: @ 0x021D9E64
 	mov r2, r6
 	mov r3, r4
 	str r6, [sp, #4]
-	bl func_02053360
+	bl TextSprite_InitString
 	add r8, r8, #1
 	cmp r8, #3
 	add sb, sb, #0x14
@@ -9456,7 +9456,7 @@ ov01_func_021D9E64: @ 0x021D9E64
 	mov r2, r1
 	add r0, sl, #0x1cc
 	mov r3, #3
-	bl func_02053430
+	bl TextSprite_InitValue
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
@@ -9534,7 +9534,7 @@ ov01_func_021D9ED0: @ 0x021D9ED0
 	add r0, r6, #0x1cc
 	add r2, r1, #1
 	mov r1, #0x8000
-	bl func_02053774
+	bl TextSprite_SetValue
 	add r0, sp, #0
 	mov r1, r5
 	mov r2, #0
@@ -9549,7 +9549,7 @@ ov01_func_021D9ED0: @ 0x021D9ED0
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl func_020535F8
+	bl TextSprite_SetString
 	mov r0, r5
 	bl ext_arm_02044998
 	add r6, r6, #1

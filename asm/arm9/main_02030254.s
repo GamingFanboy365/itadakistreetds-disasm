@@ -4640,7 +4640,7 @@ func_02033980: @ 0x02033980
 	bl func_02033404
 	bl func_02031E74
 	add r0, sp, #0x1a4
-	bl func_02052480
+	bl MsgPanel_Construct
 	bl func_02039D80
 	ldr r0, data_0203401C
 	mov r1, #0x5000000
@@ -4698,7 +4698,7 @@ func_02033980: @ 0x02033980
 	str r3, [sp, #0x24]
 	add r0, sp, #0x1a4
 	mov r3, #0x12
-	bl func_020524E4
+	bl MsgPanel_Init
 	mov r3, r8
 	str r3, [sp]
 	mov r4, #1
@@ -4707,7 +4707,7 @@ func_02033980: @ 0x02033980
 	add r0, sp, #0x1a4
 	mov r1, #0x7f
 	str r4, [sp, #8]
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	ldr r0, data_02034050
 	ldr r3, data_02034054
 	ldrh r0, [r0, #0xa]
@@ -4934,7 +4934,7 @@ func_02033980: @ 0x02033980
 	str r0, [sp, #8]
 	mov r0, r6
 	mov r1, #0x7f
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	mov r8, #1
 	b .L_02033DFC
 .L_02033DE4:
@@ -4970,7 +4970,7 @@ func_02033980: @ 0x02033980
 	mov r1, #0x7f
 	add r2, r2, #1
 	mov r3, #0
-	bl func_020525CC
+	bl MsgPanel_ShowTypedMsg
 	mov r8, #2
 	b .L_02033F7C
 .L_02033E68:
@@ -5023,7 +5023,7 @@ func_02033980: @ 0x02033980
 .L_02033F08:
 	mov r0, r6
 	mov r1, #0
-	bl func_0205280C
+	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_02033F7C
 	mov r0, #0x8f

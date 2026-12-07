@@ -1698,7 +1698,7 @@ func_0205185C: @ 0x0205185C
 	mov r1, #0x28
 	ldm r4, {r3, r4}
 	str r4, [sp]
-	bl func_02028B68
+	bl Utf16_Snprintf
 	mov r6, #0
 	mov r7, r6
 	mov sb, r6
@@ -1798,8 +1798,8 @@ func_020519A0: @ 0x020519A0
 data_020519C8: @ 0x020519C8
 	.word 0x020BE520
 
-	arm_func_start func_020519CC
-func_020519CC: @ 0x020519CC
+	arm_func_start TextBox_Construct
+TextBox_Construct: @ 0x020519CC
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_020519F4
@@ -1814,8 +1814,8 @@ func_020519CC: @ 0x020519CC
 data_020519F4: @ 0x020519F4
 	.word 0x020BECC0
 
-	arm_func_start func_020519F8
-func_020519F8: @ 0x020519F8
+	arm_func_start TextBox_Destruct
+TextBox_Destruct: @ 0x020519F8
 	bx lr
 
 	arm_func_start func_020519FC
@@ -1959,12 +1959,12 @@ func_02051B38: @ 0x02051B38
 	bl func_020523E8
 	pop {r4, pc}
 
-	arm_func_start func_02051B7C
-func_02051B7C: @ 0x02051B7C
+	arm_func_start TextBox_PrintMsg
+TextBox_PrintMsg: @ 0x02051B7C
 	push {r0, r1, r2, r3}
 
-	arm_func_start func_02051B80
-func_02051B80: @ 0x02051B80
+	arm_func_start TextBox_PrintMsgBody
+TextBox_PrintMsgBody: @ 0x02051B80
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xbc
 	add r5, sp, #0xe0
@@ -1990,7 +1990,7 @@ func_02051B80: @ 0x02051B80
 	bl TextBox_SetPosAndColours
 	mov r0, r4
 	mov r1, r5
-	bl func_02051D28
+	bl TextBox_DrawText
 	add r0, sp, #8
 	bl Msg_FreeContext
 	add sp, sp, #0xbc
@@ -1999,8 +1999,8 @@ func_02051B80: @ 0x02051B80
 	bx lr
 	.word 0xE92D000F
 
-	arm_func_start func_02051C04
-func_02051C04: @ 0x02051C04
+	arm_func_start TextBox_PrintTalkMsgBody
+TextBox_PrintTalkMsgBody: @ 0x02051C04
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xbc
 	mov r4, r0
@@ -2031,7 +2031,7 @@ func_02051C04: @ 0x02051C04
 	bl TextBox_SetPosAndColours
 	mov r1, r5
 	mov r0, r4
-	bl func_02051D28
+	bl TextBox_DrawText
 	mov r3, #0
 	add r0, sp, #8
 .L_02051C88:
@@ -2081,8 +2081,8 @@ TextBox_SetPosAndColours: @ 0x02051CBC
 data_02051D24: @ 0x02051D24
 	.word 0x020C38F0
 
-	arm_func_start func_02051D28
-func_02051D28: @ 0x02051D28
+	arm_func_start TextBox_DrawText
+TextBox_DrawText: @ 0x02051D28
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	ldrb r2, [sb, #8]
@@ -2205,7 +2205,7 @@ func_02051E8C: @ 0x02051E8C
 	ldr r2, [sp, #0x30]
 	mov r5, r0
 	mov r1, #0x100
-	bl func_02028B90
+	bl Utf16_Vsnprintf
 	str r5, [sp, #0x30]
 	str r5, [sp]
 	mov r0, #0
@@ -2292,8 +2292,8 @@ func_02051E8C: @ 0x02051E8C
 data_02052004: @ 0x02052004
 	.word 0x0219CEA0
 
-	arm_func_start func_02052008
-func_02052008: @ 0x02052008
+	arm_func_start TextBox_StartTypedMsg
+TextBox_StartTypedMsg: @ 0x02052008
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
@@ -2303,7 +2303,7 @@ func_02052008: @ 0x02052008
 	mov r6, r2
 	mov r5, r3
 	bic r4, r4, #3
-	bl func_020522AC
+	bl TextBox_FreeTypedMsg
 	mov r0, #0xb4
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -2378,7 +2378,7 @@ func_020520F4: @ 0x020520F4
 .L_0205212C:
 	mov r0, r7
 	str r5, [r7, #0x15c]
-	bl MsgWin_DrawNextChar
+	bl TextBox_DrawNextChar
 	mov r0, r4
 	bl func_0203215C
 	ldr r0, [r7, #0x14c]
@@ -2430,7 +2430,7 @@ func_020520F4: @ 0x020520F4
 	movne r0, #1
 	popne {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl func_020522AC
+	bl TextBox_FreeTypedMsg
 	mov r0, #0
 	str r0, [r7, #0x2c]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2464,8 +2464,8 @@ func_02052204: @ 0x02052204
 	add sp, sp, #8
 	pop {r3, pc}
 
-	arm_func_start MsgWin_DrawNextChar
-MsgWin_DrawNextChar: @ 0x02052268
+	arm_func_start TextBox_DrawNextChar
+TextBox_DrawNextChar: @ 0x02052268
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -2485,8 +2485,8 @@ MsgWin_DrawNextChar: @ 0x02052268
 	str r0, [r4, #0x14c]
 	pop {r4, pc}
 
-	arm_func_start func_020522AC
-func_020522AC: @ 0x020522AC
+	arm_func_start TextBox_FreeTypedMsg
+TextBox_FreeTypedMsg: @ 0x020522AC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r4, [r5, #0x148]
@@ -2627,15 +2627,15 @@ data_02052478: @ 0x02052478
 data_0205247C: @ 0x0205247C
 	.word 0x2AAAAAAB
 
-	arm_func_start func_02052480
-func_02052480: @ 0x02052480
+	arm_func_start MsgPanel_Construct
+MsgPanel_Construct: @ 0x02052480
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r1, #0
 	str r1, [r5, #4]
 	add r0, r5, #0x24
 	str r1, [r5, #8]
-	bl func_020519CC
+	bl TextBox_Construct
 	ldr r4, data_020524C8
 	add lr, r5, #0x28
 	mov ip, #0x16
@@ -2652,17 +2652,17 @@ func_02052480: @ 0x02052480
 data_020524C8: @ 0x020524C8
 	.word 0x021BA084
 
-	arm_func_start func_020524CC
-func_020524CC: @ 0x020524CC
+	arm_func_start MsgPanel_Destruct
+MsgPanel_Destruct: @ 0x020524CC
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x24
-	bl func_020519F8
+	bl TextBox_Destruct
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_020524E4
-func_020524E4: @ 0x020524E4
+	arm_func_start MsgPanel_Init
+MsgPanel_Init: @ 0x020524E4
 	push {r4, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -2690,8 +2690,8 @@ func_020524E4: @ 0x020524E4
 	add sp, sp, #0x10
 	pop {r4, pc}
 
-	arm_func_start func_0205254C
-func_0205254C: @ 0x0205254C
+	arm_func_start MsgPanel_ShowMsg
+MsgPanel_ShowMsg: @ 0x0205254C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mvn ip, #0
@@ -2713,7 +2713,7 @@ func_0205254C: @ 0x0205254C
 	add r0, r5, #0x24
 	add r1, ip, #1
 	add r2, r2, #1
-	bl func_02051B7C
+	bl TextBox_PrintMsg
 	ldr r0, [sp, #0x20]
 	mov r1, #1
 	cmp r0, #1
@@ -2725,8 +2725,8 @@ func_0205254C: @ 0x0205254C
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020525CC
-func_020525CC: @ 0x020525CC
+	arm_func_start MsgPanel_ShowTypedMsg
+MsgPanel_ShowTypedMsg: @ 0x020525CC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mvn ip, #0
@@ -2748,7 +2748,7 @@ func_020525CC: @ 0x020525CC
 	add r0, r5, #0x24
 	add r1, ip, #1
 	add r2, r2, #1
-	bl func_02052008
+	bl TextBox_StartTypedMsg
 	ldr r0, [sp, #0x20]
 	mov r1, #1
 	cmp r0, #1
@@ -2887,8 +2887,8 @@ func_0205264C: @ 0x0205264C
 data_02052808: @ 0x02052808
 	.word 0x00000FFF
 
-	arm_func_start func_0205280C
-func_0205280C: @ 0x0205280C
+	arm_func_start MsgPanel_CheckDone
+MsgPanel_CheckDone: @ 0x0205280C
 	cmp r1, #0
 	ldreq r1, data_02052878
 	ldrheq r3, [r1, #2]
@@ -3719,8 +3719,8 @@ data_020532EC: @ 0x020532EC
 	.word 0x32303234
 	.word 0x021BA1F0
 
-	arm_func_start func_02053360
-func_02053360: @ 0x02053360
+	arm_func_start TextSprite_InitString
+TextSprite_InitString: @ 0x02053360
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -3738,7 +3738,7 @@ func_02053360: @ 0x02053360
 	cmp r3, #0
 	bne .L_020533AC
 	ldr r0, [sp, #0x18]
-	bl func_02028C00
+	bl Utf16_Length
 	mov r1, #0xa
 	mul r3, r0, r1
 .L_020533AC:
@@ -3767,7 +3767,7 @@ func_02053360: @ 0x02053360
 	strh r0, [r5, #0xc]
 	mov r0, r4
 	mov r1, #1
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r5, #8]
 	ldr r1, [sp]
 	bl Sprite_InitFromKnce
@@ -3779,8 +3779,8 @@ func_02053360: @ 0x02053360
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02053430
-func_02053430: @ 0x02053430
+	arm_func_start TextSprite_InitValue
+TextSprite_InitValue: @ 0x02053430
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -3815,7 +3815,7 @@ func_02053430: @ 0x02053430
 .L_020534A4:
 	mov r0, r7
 	mov r1, sb
-	bl func_0204F298
+	bl SpritePool_Alloc
 	cmp sb, #0
 	mov r7, #0
 	addle sp, sp, #8
@@ -3904,7 +3904,7 @@ func_02053430: @ 0x02053430
 .L_020535C0:
 	mov r0, r7
 	mov r1, #1
-	bl func_0204F298
+	bl SpritePool_Alloc
 	str r0, [r4, #8]
 	ldr r1, [sp]
 	bl Sprite_InitFromKnce
@@ -3919,8 +3919,8 @@ func_02053430: @ 0x02053430
 data_020535F4: @ 0x020535F4
 	.word 0x021BA1F0
 
-	arm_func_start func_020535F8
-func_020535F8: @ 0x020535F8
+	arm_func_start TextSprite_SetString
+TextSprite_SetString: @ 0x020535F8
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r6, r0
@@ -3942,7 +3942,7 @@ func_020535F8: @ 0x020535F8
 	tst r4, #0x11
 	beq .L_02053680
 	mov r0, r5
-	bl func_02028C00
+	bl Utf16_Length
 	tst r4, #0x40
 	mov r1, #0
 	beq .L_02053670
@@ -4025,8 +4025,8 @@ func_020535F8: @ 0x020535F8
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start func_02053774
-func_02053774: @ 0x02053774
+	arm_func_start TextSprite_SetValue
+TextSprite_SetValue: @ 0x02053774
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x2c
 	mov r5, r0
@@ -4161,7 +4161,7 @@ func_02053774: @ 0x02053774
 	ldreq r2, data_020539A4
 	mov r3, r4
 	mov r1, #0x10
-	bl func_02028B68
+	bl Utf16_Snprintf
 	add r0, sp, #0xc
 	mov r1, #1
 	mov r2, #0
