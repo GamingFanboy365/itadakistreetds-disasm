@@ -12,6 +12,9 @@ by `func_02050BFC`) and **u32** in the character-talk files
 (`msg/chara/AITalk*.itms`, `OjamaTalk*.itms`, 1245 / 43 slots, many empty).
 `tools/msgtool.py` detects the width automatically.
 
+The character-talk slots are grouped into talk branches; the branch tables
+and the per-character `.ena` counts are described in [ena.md](ena.md).
+
 A message id used by the code is `(file_index << 12) | string_index`; the file
 index selects a path from the pointer table at `0x020B85E8`.
 
