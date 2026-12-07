@@ -103,7 +103,7 @@ func_02091480: @ 0x02091480
 	beq .L_02091510
 	bl func_0208E3A8
 	ldr r0, [r0, #0x19c]
-	bl func_0207B9D4
+	bl NNCancel
 	bl func_0208E3A8
 	mov r1, #0
 	str r1, [r0, #0x19c]
@@ -157,7 +157,7 @@ func_0209154C: @ 0x0209154C
 	str r1, [r0, #0x20]
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 .L_020915B4:
 	bl func_0208E3A8
 	ldrb r0, [r0, #0xd]
@@ -181,7 +181,7 @@ func_0209154C: @ 0x0209154C
 	beq .L_02091618
 	bl func_0208E3A8
 	ldr r0, [r0, #0x19c]
-	bl func_0207B9D4
+	bl NNCancel
 	bl func_0208E3A8
 	mov r1, #0
 	str r1, [r0, #0x19c]
@@ -481,7 +481,7 @@ func_020918A8: @ 0x020918A8
 	add r1, fp, r1
 	ldrb r1, [r1, #0x304]
 	mla r0, r1, r0, r2
-	bl func_02085330
+	bl DWCi_Acc_IsValidFriendData
 	cmp r0, #0
 	beq .L_0209192C
 	mov r6, r7
@@ -635,7 +635,7 @@ func_02091BB0: @ 0x02091BB0
 	bl func_0208E3A8
 	mov r4, r0
 	mov r0, r6
-	bl func_0207EC04
+	bl SBServerGetPublicQueryPort
 	strh r0, [r4, #0xa4]
 	bl func_0208E3A8
 	mov r6, r0
@@ -772,7 +772,7 @@ func_02091DE0: @ 0x02091DE0
 	str r1, [r0, #0x1c8]
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	bl func_0208E3A8
 	mov r1, #0
 	str r1, [r0, #0x204]
@@ -939,7 +939,7 @@ func_02091FA0: @ 0x02091FA0
 	bne .L_0209229C
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	b .L_0209229C
 .L_020920D4:
 	bl func_0208E3A8
@@ -1103,7 +1103,7 @@ func_020922A8: @ 0x020922A8
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_020922F4:
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #5
 	bne .L_02092324
 	bl func_0208E3A8
@@ -1702,7 +1702,7 @@ func_020922A8: @ 0x020922A8
 	strb r4, [r0, #0x2d0]
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	bl func_0208E3A8
 	ldr r0, [r0, #0x46c]
 	cmp r0, #0
@@ -2072,7 +2072,7 @@ func_020922A8: @ 0x020922A8
 	beq .L_020930C4
 	bl func_0208E3A8
 	ldr r0, [r0, #0x19c]
-	bl func_0207B9D4
+	bl NNCancel
 	bl func_0208E3A8
 	mov r1, #0
 	str r1, [r0, #0x19c]
@@ -2462,7 +2462,7 @@ func_020935BC: @ 0x020935BC
 	ldrh r2, [r7, #2]
 	ldr r0, [r4, #0xe4]
 	ldr r3, [r7, #8]
-	bl func_0207EFD8
+	bl ServerBrowserSendNatNegotiateCookieToServerA
 	bl func_0208F604
 	cmp r0, #0
 	addne sp, sp, #0xc
@@ -2482,7 +2482,7 @@ func_020935BC: @ 0x020935BC
 	ldrb r2, [r7]
 	ldr r1, [r7, #8]
 	mov r3, r4
-	bl func_0207BA0C
+	bl NNBeginNegotiationWithSocket
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, pc}
@@ -2523,7 +2523,7 @@ func_0209367C: @ 0x0209367C
 	and r2, r2, r0
 	mov r0, r7
 	orr r8, r2, r1, lsl #16
-	bl func_0207EBE4
+	bl SBServerHasPrivateAddress
 	cmp r0, #0
 	beq .L_02093738
 	mov r0, r7
@@ -2544,7 +2544,7 @@ func_0209367C: @ 0x0209367C
 	bl func_0208E3A8
 	mov r5, r0
 	mov r0, r7
-	bl func_0207EBB8
+	bl SBServerGetPrivateQueryPort
 	add r1, r5, r6, lsl #1
 	add r1, r1, #0x200
 	strh r0, [r1, #0x90]
@@ -2583,7 +2583,7 @@ func_0209367C: @ 0x0209367C
 	bl func_0208E3A8
 	mov r5, r0
 	mov r0, r7
-	bl func_0207EC04
+	bl SBServerGetPublicQueryPort
 	add r1, r5, r6, lsl #1
 	add r1, r1, #0x200
 	strh r0, [r1, #0x90]
@@ -2606,7 +2606,7 @@ func_0209367C: @ 0x0209367C
 	bl func_0208E3A8
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl func_02078740
+	bl gt2GetLocalPort
 	str r0, [sp, #0xc]
 	bl func_0208E3A8
 	mov sb, r0
@@ -2614,7 +2614,7 @@ func_0209367C: @ 0x0209367C
 	bl func_0207EC28
 	mov r8, r0
 	mov r0, r7
-	bl func_0207EC04
+	bl SBServerGetPublicQueryPort
 	add r1, sb, r6, lsl #2
 	add r6, sp, #8
 	mov r3, r0
@@ -2646,7 +2646,7 @@ func_0209367C: @ 0x0209367C
 	bl func_0208E3A8
 	mov r6, r0
 	mov r0, r7
-	bl func_0207EC04
+	bl SBServerGetPublicQueryPort
 	add r1, r6, #0x100
 	strh r0, [r1, #0x96]
 	bl func_0208E3A8
@@ -2920,7 +2920,7 @@ func_02093BD4: @ 0x02093BD4
 	beq .L_02093C14
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207F1DC
+	bl ServerBrowserFree
 	bl func_0208E3A8
 	mov r1, #0
 	str r1, [r0, #0xe4]
@@ -2975,19 +2975,19 @@ func_02093C64: @ 0x02093C64
 	strb r1, [r0, #0x2d0]
 	mov r0, #0x32
 	ldr r1, data_02093D00
-	bl func_0207DA9C
+	bl qr2_register_keyA
 	mov r0, #0x33
 	ldr r1, data_02093D04
-	bl func_0207DA9C
+	bl qr2_register_keyA
 	mov r0, #0x34
 	ldr r1, data_02093D08
-	bl func_0207DA9C
+	bl qr2_register_keyA
 	mov r0, #0x35
 	ldr r1, data_02093D0C
-	bl func_0207DA9C
+	bl qr2_register_keyA
 	mov r0, #0x36
 	ldr r1, data_02093D10
-	bl func_0207DA9C
+	bl qr2_register_keyA
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 	.global data_02093D00
@@ -3656,7 +3656,7 @@ func_02094614: @ 0x02094614
 	sub sp, sp, #4
 	mov r5, r0
 	mov r4, r1
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #5
 	addne sp, sp, #4
 	movne r0, #0
@@ -3703,7 +3703,7 @@ func_02094614: @ 0x02094614
 	beq .L_020946E4
 	bl func_0208E3A8
 	ldr r0, [r0, #0x19c]
-	bl func_0207B9D4
+	bl NNCancel
 	bl func_0208E3A8
 	mov r1, #0
 	str r1, [r0, #0x19c]
@@ -3908,7 +3908,7 @@ func_02094960: @ 0x02094960
 	strb r1, [r0, #0x16]
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	add sp, sp, #4
 	ldm sp!, {pc}
 
@@ -4469,7 +4469,7 @@ func_02095108: @ 0x02095108
 	beq .L_02095158
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D854
+	bl qr2_think
 .L_02095158:
 	bl func_0208E3A8
 	ldr r0, [r0, #4]
@@ -4479,7 +4479,7 @@ func_02095108: @ 0x02095108
 	bl func_0208E3A8
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl func_020789F4
+	bl gt2Think
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_02095184:
@@ -4909,7 +4909,7 @@ func_02095108: @ 0x02095108
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_020957AC:
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #5
 	bne .L_020958A4
 	bl OS_GetTick
@@ -5020,7 +5020,7 @@ func_02095108: @ 0x02095108
 	beq .L_020959BC
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF94
+	bl ServerBrowserThink
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
 	bl func_0207EF24
@@ -5057,7 +5057,7 @@ func_02095108: @ 0x02095108
 	bl func_0208E3A8
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl func_020789F4
+	bl gt2Think
 .L_020959EC:
 	bl func_0208E3A8
 	ldr r0, [r0, #0x1a0]
@@ -5163,7 +5163,7 @@ func_02095B20: @ 0x02095B20
 	push {r4, lr}
 	movs r4, r0
 	popeq {r4, pc}
-	bl func_0207D854
+	bl qr2_think
 	ldr r0, [r4, #0xb4]
 	cmp r0, #0
 	popne {r4, pc}
@@ -5210,7 +5210,7 @@ func_02095B20: @ 0x02095B20
 .L_02095BA4:
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	pop {r4, pc}
 .L_02095BB4:
 	bl func_0208E3A8
@@ -5219,7 +5219,7 @@ func_02095B20: @ 0x02095B20
 	popne {r4, pc}
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	pop {r4, pc}
 
 	arm_func_start func_02095BD4
@@ -5275,7 +5275,7 @@ func_02095BD4: @ 0x02095BD4
 	ldr r0, [r5, #0x2f4]
 	ldr r1, [r4, #0x2f4]
 	ldr r2, [r2, #0x2f8]
-	bl func_0207F200
+	bl ServerBrowserNewA
 	str r0, [r6, #0xe4]
 .L_02095CA8:
 	bl func_0208E3A8
@@ -5397,7 +5397,7 @@ func_02095DE4: @ 0x02095DE4
 	bl func_0208E3A8
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl func_02078740
+	bl gt2GetLocalPort
 	mov r7, r0
 	bl func_0208E3A8
 	mov r6, r0
@@ -5449,18 +5449,18 @@ func_02095DE4: @ 0x02095DE4
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
 	ldr r1, data_02095F60
-	bl func_0207D888
+	bl qr2_register_publicaddress_callback
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
 	ldr r1, data_02095F64
-	bl func_0207D8B8
+	bl qr2_register_natneg_callback
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
 	ldr r1, data_02095F68
-	bl func_0207D8A0
+	bl qr2_register_clientmessage_callback
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	mov r0, r6
 	add sp, sp, #0x2c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -5592,8 +5592,8 @@ func_02095F6C: @ 0x02095F6C
 data_020960E4: @ 0x020960E4
 	.word 0x021C7048
 
-	arm_func_start func_020960E8
-func_020960E8: @ 0x020960E8
+	arm_func_start DWC_StopSCMatchingAsync
+DWC_StopSCMatchingAsync: @ 0x020960E8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -5607,10 +5607,10 @@ func_020960E8: @ 0x020960E8
 	ldrb r0, [r0, #0x15]
 	cmp r0, #2
 	bne .L_02096134
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #5
 	beq .L_0209613C
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #6
 	beq .L_0209613C
 .L_02096134:
@@ -5649,7 +5649,7 @@ func_0209619C: @ 0x0209619C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl func_0208B248
-	bl func_02078730
+	bl gt2GetOutgoingBufferFreeSpace
 	ldr r1, data_020961C4
 	add r0, r0, r1
 	cmp r0, #0
@@ -5771,7 +5771,7 @@ func_02096318: @ 0x02096318
 	bl func_020965B4
 	strb r0, [r5, #0x1e]
 	mov r0, r7
-	bl func_020969AC
+	bl DWCs_DecodeHeader
 	mov r4, r0
 	cmp r4, #4
 	addls pc, pc, r4, lsl #2
@@ -5899,7 +5899,7 @@ func_02096498: @ 0x02096498
 	b .L_02096538
 .L_020964D0:
 	mov r0, r6
-	bl func_020969AC
+	bl DWCs_DecodeHeader
 	cmp r0, #2
 	poplo {r4, r5, r6, pc}
 	cmp r0, #4
@@ -6063,7 +6063,7 @@ func_020966A4: @ 0x020966A4
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sp, #8
-	bl func_0208B41C
+	bl DWC_GetAIDList
 	mov sb, r0
 	cmp sb, #0
 	mov r8, #0
@@ -6077,7 +6077,7 @@ func_020966A4: @ 0x020966A4
 	ldr r0, [sp, #8]
 	ldrb r7, [r0, r8]
 	mov r0, r7
-	bl func_0208B390
+	bl DWC_IsValidAID
 	cmp r0, #0
 	beq .L_02096784
 	mov r0, r7
@@ -6113,7 +6113,7 @@ func_020966A4: @ 0x020966A4
 	str r5, [r6, #0x24]
 	str sl, [r6, #0x28]
 .L_02096784:
-	bl func_0208B484
+	bl DWC_GetMyAID
 	cmp r7, r0
 	beq .L_02096840
 	mov r0, r7
@@ -6248,8 +6248,8 @@ data_02096930: @ 0x02096930
 data_02096934: @ 0x02096934
 	.word 0x000005B9
 
-	arm_func_start func_02096938
-func_02096938: @ 0x02096938
+	arm_func_start DWC_SetRecvTimeoutTime
+DWC_SetRecvTimeoutTime: @ 0x02096938
 	push {r4, lr}
 	ldr r2, data_02096980
 	ldr r3, [r2]
@@ -6272,8 +6272,8 @@ func_02096938: @ 0x02096938
 data_02096980: @ 0x02096980
 	.word 0x021C77A8
 
-	arm_func_start func_02096984
-func_02096984: @ 0x02096984
+	arm_func_start DWCs_GetRequiredHeaderSize
+DWCs_GetRequiredHeaderSize: @ 0x02096984
 	cmp r0, #2
 	beq .L_0209699C
 	cmp r0, #3
@@ -6287,8 +6287,8 @@ func_02096984: @ 0x02096984
 	mov r0, #8
 	bx lr
 
-	arm_func_start func_020969AC
-func_020969AC: @ 0x020969AC
+	arm_func_start DWCs_DecodeHeader
+DWCs_DecodeHeader: @ 0x020969AC
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	add r1, sp, #0
@@ -6307,8 +6307,8 @@ func_020969AC: @ 0x020969AC
 data_020969E4: @ 0x020969E4
 	.word 0x020C333C
 
-	arm_func_start func_020969E8
-func_020969E8: @ 0x020969E8
+	arm_func_start DWCs_EncodeHeader
+DWCs_EncodeHeader: @ 0x020969E8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6324,8 +6324,8 @@ func_020969E8: @ 0x020969E8
 data_02096A14: @ 0x02096A14
 	.word 0x020C333C
 
-	arm_func_start func_02096A18
-func_02096A18: @ 0x02096A18
+	arm_func_start DWC_SetUserRecvTimeoutCallback
+DWC_SetUserRecvTimeoutCallback: @ 0x02096A18
 	ldr r1, data_02096A34
 	ldr r1, [r1]
 	cmp r1, #0
@@ -6337,8 +6337,8 @@ func_02096A18: @ 0x02096A18
 data_02096A34: @ 0x02096A34
 	.word 0x021C77A8
 
-	arm_func_start func_02096A38
-func_02096A38: @ 0x02096A38
+	arm_func_start DWC_SetUserRecvCallback
+DWC_SetUserRecvCallback: @ 0x02096A38
 	ldr r1, data_02096A54
 	ldr r1, [r1]
 	cmp r1, #0
@@ -6350,8 +6350,8 @@ func_02096A38: @ 0x02096A38
 data_02096A54: @ 0x02096A54
 	.word 0x021C77A8
 
-	arm_func_start func_02096A58
-func_02096A58: @ 0x02096A58
+	arm_func_start DWC_SetUserSendCallback
+DWC_SetUserSendCallback: @ 0x02096A58
 	ldr r1, data_02096A74
 	ldr r1, [r1]
 	cmp r1, #0
@@ -6403,7 +6403,7 @@ func_02096AD0: @ 0x02096AD0
 	moveq sb, r7
 	ands r0, r6, sb
 	beq .L_02096B28
-	bl func_0208B484
+	bl DWC_GetMyAID
 	cmp r8, r0
 	beq .L_02096B28
 	mov r0, r8
@@ -6449,7 +6449,7 @@ func_02096B44: @ 0x02096B44
 	mov r1, r8
 	mov r2, r5
 	str r5, [r4, #0x14]
-	bl func_020969E8
+	bl DWCs_EncodeHeader
 	add r1, sp, #0
 	mov r0, r7
 	mov r2, #8
@@ -6526,7 +6526,7 @@ func_02096C90: @ 0x02096C90
 	cmp r5, #1
 	bne .L_02096CC4
 	mov r0, r4
-	bl func_0208B390
+	bl DWC_IsValidAID
 	cmp r0, #0
 	beq .L_02096CD4
 .L_02096CC4:
@@ -6549,7 +6549,7 @@ func_02096C90: @ 0x02096C90
 	bl func_0209619C
 	mov r4, r0
 	mov r0, r5
-	bl func_02096984
+	bl DWCs_GetRequiredHeaderSize
 	cmp r4, r0
 	movge r0, #1
 	movlt r0, #0
@@ -6712,8 +6712,8 @@ data_02096EE8: @ 0x02096EE8
 data_02096EEC: @ 0x02096EEC
 	.word 0x021C77B8
 
-	arm_func_start func_02096EF0
-func_02096EF0: @ 0x02096EF0
+	arm_func_start writeDisable
+writeDisable: @ 0x02096EF0
 	push {r4, r5, r6, lr}
 	mov r5, #4
 	mov r4, #1
@@ -6734,7 +6734,7 @@ func_02096EF0: @ 0x02096EF0
 	mov r1, r5
 	mov r2, r5
 	mov r3, r5
-	bl func_020970BC
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	beq .L_02096F50
 	mov r0, r4
@@ -6756,7 +6756,7 @@ verify: @ 0x02096F5C
 	mov r0, r1
 	mov r1, r5
 	mov r2, r4
-	bl func_02097024
+	bl readNvram
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -6769,8 +6769,8 @@ verify: @ 0x02096F5C
 	movne r0, #0
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02096FA8
-func_02096FA8: @ 0x02096FA8
+	arm_func_start writeNvram
+writeNvram: @ 0x02096FA8
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -6796,7 +6796,7 @@ func_02096FA8: @ 0x02096FA8
 	mov r1, r8
 	mov r2, r7
 	mov r3, r6
-	bl func_020970BC
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	popeq {r4, r5, r6, r7, r8, pc}
 	mov r0, r4
@@ -6807,8 +6807,8 @@ func_02096FA8: @ 0x02096FA8
 data_02097020: @ 0x02097020
 	.word Callback_NVRAM
 
-	arm_func_start func_02097024
-func_02097024: @ 0x02097024
+	arm_func_start readNvram
+readNvram: @ 0x02097024
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r4, r2
@@ -6836,7 +6836,7 @@ func_02097024: @ 0x02097024
 	mov r1, r6
 	mov r2, r8
 	mov r3, r4
-	bl func_020970BC
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	beq .L_020970A0
 	mov r0, r7
@@ -6853,8 +6853,8 @@ func_02097024: @ 0x02097024
 data_020970B8: @ 0x020970B8
 	.word Callback_NVRAM
 
-	arm_func_start func_020970BC
-func_020970BC: @ 0x020970BC
+	arm_func_start NVRAMm_ExecuteCommand
+NVRAMm_ExecuteCommand: @ 0x020970BC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc4
 	ldr ip, data_02097574
@@ -7364,14 +7364,14 @@ DWCi_BACKUPlWriteAll: @ 0x02097704
 	mov r0, r6
 	mov r1, r7
 	mov r2, fp
-	bl func_02020630
+	bl MATH_CalcCRC16
 	add r1, sl, sb, lsl #8
 	strh r0, [r1, #0xfe]
 .L_02097748:
 	mov r0, r8
 	mov r1, r5
 	mov r2, r7
-	bl func_02096FA8
+	bl writeNvram
 	mov r0, r7
 	mov r1, r8
 	mov r2, r5
@@ -7384,7 +7384,7 @@ DWCi_BACKUPlWriteAll: @ 0x02097704
 	add r7, r7, #0x100
 	add r8, r8, #0x100
 	blt .L_02097730
-	bl func_02096EF0
+	bl writeDisable
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -7413,7 +7413,7 @@ DWCi_BACKUPlWritePage: @ 0x020977A4
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_02096FA8
+	bl writeNvram
 	mov r0, r4
 	mov r1, r6
 	mov r2, r5
@@ -7427,7 +7427,7 @@ DWCi_BACKUPlWritePage: @ 0x020977A4
 	add r4, r4, #0x100
 	add r6, r6, #0x100
 	blt .L_020977C8
-	bl func_02096EF0
+	bl writeDisable
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -7445,7 +7445,7 @@ DWCi_BACKUPlRead: @ 0x02097830
 	mov r2, r0
 	ldr r0, [r1]
 	mov r1, #0x400
-	bl func_02097024
+	bl readNvram
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -7462,7 +7462,7 @@ DWCi_BACKUPlInit: @ 0x02097864
 	mov r0, #0x20
 	mov r1, r0
 	mov r2, r4
-	bl func_02097024
+	bl readNvram
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -7487,7 +7487,7 @@ DWCi_BM_SetWiFiInfo: @ 0x020978A8
 	bl DWCi_BACKUPlConvWifiInfo
 	ldr r1, data_02097988
 	add r0, sl, #0x200
-	bl func_02020508
+	bl MATHi_CRC16InitTableRev
 	mov sb, #0
 	add r4, sl, #0x100
 	add r6, sl, #0xf0
@@ -7498,7 +7498,7 @@ DWCi_BM_SetWiFiInfo: @ 0x020978A8
 	mov r0, r8
 	mov r1, r7
 	mov r2, sl
-	bl func_02097024
+	bl readNvram
 	cmp r0, #0
 	bne .L_0209790C
 	bl OS_Terminate
@@ -7513,13 +7513,13 @@ DWCi_BM_SetWiFiInfo: @ 0x020978A8
 	mov r1, sl
 	mov r2, fp
 	add r0, sl, #0x200
-	bl func_02020630
+	bl MATH_CalcCRC16
 	strh r0, [sl, #0xfe]
 .L_02097930:
 	mov r0, r8
 	mov r1, r7
 	mov r2, sl
-	bl func_02096FA8
+	bl writeNvram
 	mov r0, sl
 	mov r1, r8
 	mov r2, r7
@@ -7531,7 +7531,7 @@ DWCi_BM_SetWiFiInfo: @ 0x020978A8
 	cmp sb, #2
 	add r8, r8, #0x100
 	blt .L_020978E4
-	bl func_02096EF0
+	bl writeDisable
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -7626,7 +7626,7 @@ DWCi_BM_GetApInfo: @ 0x02097A70
 	mov r2, r0
 	ldr r0, [r1]
 	mov r1, #0x300
-	bl func_02097024
+	bl readNvram
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -7776,7 +7776,7 @@ DWC_BM_Init: @ 0x02097C58
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r1, data_02097F80
 	add r0, sl, #0x500
-	bl func_02020508
+	bl MATHi_CRC16InitTableRev
 	mov r0, sl
 	bl DWCi_BACKUPlRead
 	cmp r0, #0
@@ -7798,7 +7798,7 @@ DWC_BM_Init: @ 0x02097C58
 	mov r0, r6
 	mov r1, r8
 	mov r2, r5
-	bl func_02020630
+	bl MATH_CalcCRC16
 	add r1, sl, sb, lsl #8
 	ldrh r1, [r1, #0xfe]
 	cmp r0, r1
@@ -7816,7 +7816,7 @@ DWC_BM_Init: @ 0x02097C58
 	add r0, sl, #0x500
 	add r1, sl, #0x300
 	mov r2, #0xfe
-	bl func_02020630
+	bl MATH_CalcCRC16
 	add r1, sl, #0x300
 	ldrh r1, [r1, #0xfe]
 	cmp r0, r1
@@ -8042,8 +8042,8 @@ DWC_Auth_GetId: @ 0x02097FE0
 	add sp, sp, #0x18
 	pop {r4, pc}
 
-	arm_func_start func_02098038
-func_02098038: @ 0x02098038
+	arm_func_start DWCi_AUTH_RemakeWiFiID
+DWCi_AUTH_RemakeWiFiID: @ 0x02098038
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x28
 	add r2, sp, #0
@@ -8056,22 +8056,22 @@ func_02098038: @ 0x02098038
 	mov r5, r0
 	strb r1, [r2, #5]
 	bl DWCi_BM_GetWiFiInfo
-	bl func_02010C7C
+	bl RTC_Init
 	add r0, sp, #8
-	bl func_02010D58
+	bl RTC_GetDate
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
 	add r0, sp, #0x18
-	bl func_02010E04
+	bl RTC_GetTime
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
 	add r0, sp, #8
 	add r1, sp, #0x18
-	bl func_020115EC
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r0, #0
 	subs r2, r4, r0
@@ -8162,8 +8162,8 @@ data_020981D0: @ 0x020981D0
 data_020981D4: @ 0x020981D4
 	.word 0x000009BF
 
-	arm_func_start func_020981D8
-func_020981D8: @ 0x020981D8
+	arm_func_start DWCi_AUTH_UpDateWiFiID
+DWCi_AUTH_UpDateWiFiID: @ 0x020981D8
 	push {r4, r5, lr}
 	sub sp, sp, #0x14
 	mov r5, r0
@@ -8211,22 +8211,22 @@ DWCi_AUTH_GetNewWiFiInfo: @ 0x0209826C
 	sub sp, sp, #0x28
 	mov r8, r0
 	bl DWCi_BM_GetWiFiInfo
-	bl func_02010C7C
+	bl RTC_Init
 	add r0, sp, #8
-	bl func_02010D58
+	bl RTC_GetDate
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
 	add r0, sp, #0x18
-	bl func_02010E04
+	bl RTC_GetTime
 	cmp r0, #0
 	addne sp, sp, #0x28
 	movne r0, #0
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
 	add r0, sp, #8
 	add r1, sp, #0x18
-	bl func_020115EC
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r0, #0
 	subs r2, r4, r0
@@ -8613,7 +8613,7 @@ func_020987D4: @ 0x020987D4
 	ldr r0, data_020988B4
 	mvn r1, #0
 	str r1, [r0]
-	bl func_0209A188
+	bl SocketStartUp
 	ldr r0, data_020988B8
 	ldrsb r5, [r0]
 	cmp r5, #0
@@ -8734,7 +8734,7 @@ func_0209891C: @ 0x0209891C
 	cmp r1, r0
 	bne .L_02098994
 	mov r0, r5
-	bl SOC_GetHostByAddr
+	bl SOC_GetHostByName
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -9279,9 +9279,9 @@ ArrayFree: @ 0x02098FB0
 	blt .L_02098FE4
 .L_02099000:
 	ldr r0, [r5, #0x14]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, r5
-	bl func_02089D80
+	bl DWCi_GsFree
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global data_02099018
@@ -9299,7 +9299,7 @@ ArrayNew: @ 0x02099020
 	mov r0, #0x18
 	mov r6, r1
 	mov r5, r2
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	bne .L_02099058
 	ldr r0, data_020990E4
@@ -9329,7 +9329,7 @@ ArrayNew: @ 0x02099020
 	beq .L_020990D4
 	ldr r0, [r4, #8]
 	mul r0, r1, r0
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	str r0, [r4, #0x14]
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
@@ -9385,7 +9385,7 @@ ArrayGrow: @ 0x02099120
 	ldr r1, [r4, #8]
 	ldr r0, [r4, #0x14]
 	mul r1, r2, r1
-	bl func_02089D98
+	bl DWCi_GsRealloc
 	str r0, [r4, #0x14]
 	ldr r0, [r4, #0x14]
 	cmp r0, #0

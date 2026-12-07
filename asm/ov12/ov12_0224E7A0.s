@@ -186,7 +186,7 @@ ov12_func_0224E9B0: @ 0x0224E9B0
 	rsb r2, r2, #0
 	rsb r3, r1, #0x29
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	add r2, r4, #0x188
 	mov r0, r4
 	mov r1, #0x38
@@ -214,7 +214,7 @@ ov12_func_0224E9B0: @ 0x0224E9B0
 	blt .L_0224EA24
 	ldr r0, [r4, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x410
@@ -367,7 +367,7 @@ ov12_func_0224EC88: @ 0x0224EC88
 	rsb r2, r2, #0
 	rsb r3, r1, #0x29
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224ECAC:
 	add r0, r5, r4, lsl #2
@@ -767,7 +767,7 @@ ov12_func_0224F1C8: @ 0x0224F1C8
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r5, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r4, r4, #1
 	cmp r4, #0xa
 	add r5, r5, #0x54
@@ -1398,7 +1398,7 @@ ov12_func_0224FA14: @ 0x0224FA14
 	str r0, [r4]
 	mov r1, r0
 	mov r0, r5
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov12_func_0224FA58
@@ -1418,7 +1418,7 @@ ov12_func_0224FA58: @ 0x0224FA58
 	str r0, [r4]
 	mov r1, r0
 	mov r0, r5
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov12_func_0224FA9C
@@ -1462,7 +1462,7 @@ ov12_func_0224FAD0: @ 0x0224FAD0
 	bl func_02046554
 	mov r1, r0
 	add r0, r5, #0x14
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	add r0, r5, #0x68
 	str r0, [sp]
 	mov r0, #0
@@ -1591,10 +1591,10 @@ ov12_func_0224FC64: @ 0x0224FC64
 	ldr r0, [r4, #0x10]
 	add r0, r0, #0x124
 	add r0, r0, #0x400
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r0, ov12_data_0224FCD8
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x14
 	bl NNS_G3dDraw
 	add sp, sp, #0x24
@@ -1653,7 +1653,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	bl func_02046554
 	mov r1, r0
 	add r0, r4, #0x14
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	add r0, r4, #0x68
 	str r0, [sp]
 	mov r0, #0
@@ -1805,10 +1805,10 @@ ov12_func_0224FEF8: @ 0x0224FEF8
 	ldr r0, [r4, #0x10]
 	add r0, r0, #0x124
 	add r0, r0, #0x400
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r0, ov12_data_0224FF6C
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x14
 	bl NNS_G3dDraw
 	add sp, sp, #0x24

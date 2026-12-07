@@ -75,7 +75,7 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	bl func_02050064
 	ldr r0, [sl, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, sl
 	add r2, sl, #0x3f8
@@ -113,7 +113,7 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	ble .L_0224E8FC
 	ldr r0, [sl, #0x8c]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	add r2, sl, #0x1c
 	mov r1, r0
 	mov r0, sl
@@ -403,7 +403,7 @@ ov13_func_0224ECD0: @ 0x0224ECD0
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [sl, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r6, sl, #0x54
 	mov r5, #1
 	add r4, sl, #0x1c
@@ -416,7 +416,7 @@ ov13_func_0224ECD0: @ 0x0224ECD0
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r6, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r5, r5, #1
 	cmp r5, #9
 	add r6, r6, #0x54

@@ -5,8 +5,8 @@
 	.section .main, "ax"
 
 
-	arm_func_start func_0202020C
-func_0202020C: @ 0x0202020C
+	arm_func_start CTRDGi_CallbackForInitModuleInfo
+CTRDGi_CallbackForInitModuleInfo: @ 0x0202020C
 	push {r3, lr}
 	and r0, r1, #0x3f
 	cmp r0, #1
@@ -22,8 +22,8 @@ func_0202020C: @ 0x0202020C
 data_02020234: @ 0x02020234
 	.word 0x020D2428
 
-	arm_func_start func_02020238
-func_02020238: @ 0x02020238
+	arm_func_start CTRDGi_PulledOutCallback
+CTRDGi_PulledOutCallback: @ 0x02020238
 	push {r3, lr}
 	and r0, r1, #0x3f
 	cmp r0, #0x11
@@ -40,7 +40,7 @@ func_02020238: @ 0x02020238
 .L_0202026C:
 	cmp r0, #0
 	beq .L_02020278
-	bl func_02020294
+	bl CTRDG_TerminateForPulledOut
 .L_02020278:
 	ldr r0, data_02020290
 	mov r1, #1
@@ -53,11 +53,11 @@ func_02020238: @ 0x02020238
 data_02020290: @ 0x02020290
 	.word 0x020D2440
 
-	arm_func_start func_02020294
-func_02020294: @ 0x02020294
+	arm_func_start CTRDG_TerminateForPulledOut
+CTRDG_TerminateForPulledOut: @ 0x02020294
 	push {r3, lr}
 	mov r0, #2
-	bl func_0201FECC
+	bl CTRDGi_SendtoPxi
 	bl OS_Terminate
 	pop {r3, pc}
 
@@ -71,8 +71,8 @@ func_020202A8: @ 0x020202A8
 data_020202B8: @ 0x020202B8
 	.word 0x020D2440
 
-	arm_func_start func_020202BC
-func_020202BC: @ 0x020202BC
+	arm_func_start CTRDGi_InitTaskThread
+CTRDGi_InitTaskThread: @ 0x020202BC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -84,9 +84,9 @@ func_020202BC: @ 0x020202BC
 	bne .L_02020328
 	add r0, r5, #0xc4
 	str r5, [r1]
-	bl func_02020348
+	bl CTRDGi_InitTaskInfo
 	ldr r0, data_0202033C
-	bl func_02020348
+	bl CTRDGi_InitTaskInfo
 	mov r0, #0
 	str r0, [r5, #0xc0]
 	mov r2, #0x400
@@ -113,13 +113,13 @@ data_0202033C: @ 0x0202033C
 	.word 0x020D260C
 	.global data_02020340
 data_02020340: @ 0x02020340
-	.word func_0202035C
+	.word CTRDGi_TaskThread
 	.global data_02020344
 data_02020344: @ 0x02020344
 	.word 0x020D2A30
 
-	arm_func_start func_02020348
-func_02020348: @ 0x02020348
+	arm_func_start CTRDGi_InitTaskInfo
+CTRDGi_InitTaskInfo: @ 0x02020348
 	ldr ip, data_02020358
 	mov r1, #0
 	mov r2, #0x24
@@ -128,8 +128,8 @@ func_02020348: @ 0x02020348
 data_02020358: @ 0x02020358
 	.word MI_CpuFill8
 
-	arm_func_start func_0202035C
-func_0202035C: @ 0x0202035C
+	arm_func_start CTRDGi_TaskThread
+CTRDGi_TaskThread: @ 0x0202035C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	mov r4, #0
@@ -225,8 +225,8 @@ data_02020488: @ 0x02020488
 data_0202048C: @ 0x0202048C
 	.word 0x0F0F0F0F
 
-	arm_func_start func_02020490
-func_02020490: @ 0x02020490
+	arm_func_start MATHi_CRC8InitTable
+MATHi_CRC8InitTable: @ 0x02020490
 	push {r3, lr}
 	mov ip, #0
 	mov r2, ip
@@ -246,8 +246,8 @@ func_02020490: @ 0x02020490
 	blo .L_0202049C
 	pop {r3, pc}
 
-	arm_func_start func_020204D0
-func_020204D0: @ 0x020204D0
+	arm_func_start MATHi_CRC8Update
+MATHi_CRC8Update: @ 0x020204D0
 	push {r4, lr}
 	cmp r3, #0
 	ldrb lr, [r1]
@@ -265,8 +265,8 @@ func_020204D0: @ 0x020204D0
 	strb lr, [r1]
 	pop {r4, pc}
 
-	arm_func_start func_02020508
-func_02020508: @ 0x02020508
+	arm_func_start MATHi_CRC16InitTableRev
+MATHi_CRC16InitTableRev: @ 0x02020508
 	push {r3, lr}
 	mov lr, #0
 	mov r3, lr
@@ -287,8 +287,8 @@ func_02020508: @ 0x02020508
 	blo .L_02020514
 	pop {r3, pc}
 
-	arm_func_start func_0202054C
-func_0202054C: @ 0x0202054C
+	arm_func_start MATHi_CRC16UpdateRev
+MATHi_CRC16UpdateRev: @ 0x0202054C
 	push {r4, lr}
 	cmp r3, #0
 	ldrh lr, [r1]
@@ -308,8 +308,8 @@ func_0202054C: @ 0x0202054C
 	strh lr, [r1]
 	pop {r4, pc}
 
-	arm_func_start func_0202058C
-func_0202058C: @ 0x0202058C
+	arm_func_start MATHi_CRC32InitTableRev
+MATHi_CRC32InitTableRev: @ 0x0202058C
 	push {r3, lr}
 	mov ip, #0
 	mov r2, ip
@@ -329,8 +329,8 @@ func_0202058C: @ 0x0202058C
 	blo .L_02020598
 	pop {r3, pc}
 
-	arm_func_start func_020205CC
-func_020205CC: @ 0x020205CC
+	arm_func_start MATHi_CRC32UpdateRev
+MATHi_CRC32UpdateRev: @ 0x020205CC
 	push {r4, lr}
 	cmp r3, #0
 	ldr lr, [r1]
@@ -349,8 +349,8 @@ func_020205CC: @ 0x020205CC
 	str lr, [r1]
 	pop {r4, pc}
 
-	arm_func_start func_02020608
-func_02020608: @ 0x02020608
+	arm_func_start MATH_CalcCRC8
+MATH_CalcCRC8: @ 0x02020608
 	push {r3, lr}
 	mov lr, r1
 	mov ip, #0
@@ -358,12 +358,12 @@ func_02020608: @ 0x02020608
 	add r1, sp, #0
 	mov r2, lr
 	strb ip, [sp]
-	bl func_020204D0
+	bl MATHi_CRC8Update
 	ldrb r0, [sp]
 	pop {r3, pc}
 
-	arm_func_start func_02020630
-func_02020630: @ 0x02020630
+	arm_func_start MATH_CalcCRC16
+MATH_CalcCRC16: @ 0x02020630
 	push {r3, lr}
 	mov lr, r1
 	mov ip, #0
@@ -371,12 +371,12 @@ func_02020630: @ 0x02020630
 	add r1, sp, #0
 	mov r2, lr
 	strh ip, [sp]
-	bl func_0202054C
+	bl MATHi_CRC16UpdateRev
 	ldrh r0, [sp]
 	pop {r3, pc}
 
-	arm_func_start func_02020658
-func_02020658: @ 0x02020658
+	arm_func_start MATH_CalcCRC32
+MATH_CalcCRC32: @ 0x02020658
 	push {r3, lr}
 	mov lr, r1
 	mvn ip, #0
@@ -384,7 +384,7 @@ func_02020658: @ 0x02020658
 	add r1, sp, #0
 	mov r2, lr
 	str ip, [sp]
-	bl func_020205CC
+	bl MATHi_CRC32UpdateRev
 	ldr r0, [sp]
 	mvn r0, r0
 	pop {r3, pc}

@@ -107,7 +107,7 @@ Friend_RosterFull: @ 0x021F31A4
 	mov r4, #3
 .L_021F330C:
 	mov r0, r6
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 .L_021F331C:
@@ -3098,7 +3098,7 @@ Park_Load3DScene: @ 0x021F5950
 	str r1, [r0, #0x24]
 .L_021F59BC:
 	ldr r0, ov01_data_021F5C48
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	ldr r0, ov01_data_021F5C4C
 	bl NNS_GfdSetFrmPlttVramState
 	ldr r0, ov01_data_021F5C50
@@ -3240,7 +3240,7 @@ Park_Load3DScene: @ 0x021F5950
 	mov r2, r1
 	bl Ov01Model_PlayAnim
 .L_021F5BD0:
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_021F5C6C
 	ldr r3, ov01_data_021F5C44
 	add r4, sp, #0
@@ -3582,7 +3582,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021F5F98
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021F6430
 	mov r1, #0
 	str r1, [r0]
@@ -3595,7 +3595,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r2, ov01_data_021F6430
 	ldr r1, ov01_data_021F6434
 	mov r3, #0
@@ -4075,7 +4075,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	ldr r0, ov01_data_021F6E08
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_021F6E0C
@@ -4085,7 +4085,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021F6E10
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -4093,7 +4093,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	ldr r1, ov01_data_021F6E10
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r1, ov01_data_021F6E14
 	ldrsh r0, [r1, #0x68]
 	cmp r0, #0
@@ -4773,7 +4773,7 @@ SceneMapSelect_Exit: @ 0x021F6E94
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021F6F1C
 	mov r1, #0
 	str r1, [r0]
@@ -4801,15 +4801,15 @@ SceneMapSelect_SetupLights: @ 0x021F6F20
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021F6F74
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021F6F78
 	ldr r0, ov01_data_021F6F7C
 	ldrh r1, [r2]
@@ -5164,7 +5164,7 @@ ov01_data_021F73D8: @ 0x021F73D8
 	arm_func_start MapSelect_Draw3D
 MapSelect_Draw3D: @ 0x021F73DC
 	push {r3, r4, r5, lr}
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_021F7438
 	ldr r0, [r0]
 	bl Ov01Model_StepAnims
@@ -5182,8 +5182,8 @@ MapSelect_Draw3D: @ 0x021F73DC
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_021F7404
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021F7440
 	mov r1, #2
 	str r1, [r0]
@@ -6302,7 +6302,7 @@ SceneMapSelect_Load3D: @ 0x021F82DC
 	mov r1, #0x10000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_021F858C
 	ldr r1, ov01_data_021F8590
 	ldrh r4, [r0]
@@ -6358,8 +6358,8 @@ SceneMapSelect_Load3D: @ 0x021F82DC
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_021F8390
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	mov r1, #0x20c00
 	ldr r0, ov01_data_021F85A4
 	str r1, [sp, #4]
@@ -6448,7 +6448,7 @@ SceneMapSelect_Load3D: @ 0x021F82DC
 	cmp sb, #4
 	add sl, sl, #0xc
 	blt .L_021F84A8
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_021F85BC
 	ldr r3, ov01_data_021F859C
 	add r4, sp, #0x10
@@ -7752,8 +7752,8 @@ SceneMapSelect_FreeMainGfx: @ 0x021F9484
 	bl func_020529FC
 	ldr r0, ov01_data_021F962C
 	bl func_02042BF4
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov01_data_021F961C
 ov01_data_021F961C: @ 0x021F961C
@@ -8414,7 +8414,7 @@ SceneOpponentSelect_Init: @ 0x021F9E94
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021F9ED4
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021FA438
 	mov r1, #0
 	str r1, [r0]
@@ -8427,7 +8427,7 @@ SceneOpponentSelect_Init: @ 0x021F9E94
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021FA43C
 	ldr r2, ov01_data_021FA438
 	ldr r4, [r1]
@@ -8869,7 +8869,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r0, ov01_data_021FB398
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_021FB39C
@@ -8879,7 +8879,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021FB3A0
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -8887,7 +8887,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r1, ov01_data_021FB3A0
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r2, ov01_data_021FB3A4
 	ldrsh r0, [r2, #0x10]
 	cmp r0, #0

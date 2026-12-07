@@ -30,14 +30,14 @@
 	.type G2_GetBG2CharPtr, %function
 	.set G2x_SetBlendAlpha_, 0x020045F8
 	.type G2x_SetBlendAlpha_, %function
-	.set func_0200463C, 0x0200463C
-	.type func_0200463C, %function
-	.set func_02004828, 0x02004828
-	.type func_02004828, %function
-	.set func_020048BC, 0x020048BC
-	.type func_020048BC, %function
-	.set func_02004AE0, 0x02004AE0
-	.type func_02004AE0, %function
+	.set G2x_SetBlendBrightnessExt_, 0x0200463C
+	.type G2x_SetBlendBrightnessExt_, %function
+	.set G3X_Reset, 0x02004828
+	.type G3X_Reset, %function
+	.set G3X_InitMtxStack, 0x020048BC
+	.type G3X_InitMtxStack, %function
+	.set G3X_SetClearColor, 0x02004AE0
+	.type G3X_SetClearColor, %function
 	.set func_02004E6C, 0x02004E6C
 	.type func_02004E6C, %function
 	.set Gfx_LookAt, 0x02005130
@@ -66,8 +66,8 @@
 	.type DC_InvalidateRange, %function
 	.set DC_FlushRange, 0x020087B4
 	.type DC_FlushRange, %function
-	.set func_02009D90, 0x02009D90
-	.type func_02009D90, %function
+	.set MI_DmaFill32, 0x02009D90
+	.type MI_DmaFill32, %function
 	.set MIi_CpuCopy16, 0x0200A504
 	.type MIi_CpuCopy16, %function
 	.set MIi_CpuClear32, 0x0200A520
@@ -368,18 +368,18 @@
 	.type func_0205B690, %function
 	.set func_0205B70C, 0x0205B70C
 	.type func_0205B70C, %function
-	.set func_0205C9B8, 0x0205C9B8
-	.type func_0205C9B8, %function
-	.set func_0205C9F0, 0x0205C9F0
-	.type func_0205C9F0, %function
-	.set func_0205CA30, 0x0205CA30
-	.type func_0205CA30, %function
-	.set func_0205E8C8, 0x0205E8C8
-	.type func_0205E8C8, %function
-	.set func_0205EA3C, 0x0205EA3C
-	.type func_0205EA3C, %function
-	.set func_0205EB28, 0x0205EB28
-	.type func_0205EB28, %function
+	.set NNS_FndCreateFrmHeapEx, 0x0205C9B8
+	.type NNS_FndCreateFrmHeapEx, %function
+	.set NNS_FndDestroyFrmHeap, 0x0205C9F0
+	.type NNS_FndDestroyFrmHeap, %function
+	.set NNS_FndFreeToFrmHeap, 0x0205CA30
+	.type NNS_FndFreeToFrmHeap, %function
+	.set NNS_G3dRenderObjInit, 0x0205E8C8
+	.type NNS_G3dRenderObjInit, %function
+	.set NNS_G3dRenderObjAddAnmObj, 0x0205EA3C
+	.type NNS_G3dRenderObjAddAnmObj, %function
+	.set NNS_G3dRenderObjRemoveAnmObj, 0x0205EB28
+	.type NNS_G3dRenderObjRemoveAnmObj, %function
 	.set NNS_G3dTexGetRequiredSize, 0x0205EB90
 	.type NNS_G3dTexGetRequiredSize, %function
 	.set NNS_G3dTex4x4GetRequiredSize, 0x0205EB9C
@@ -388,46 +388,46 @@
 	.type NNS_G3dTexSetTexKey, %function
 	.set NNS_G3dPlttGetRequiredSize, 0x0205ECAC
 	.type NNS_G3dPlttGetRequiredSize, %function
-	.set func_0205ECB8, 0x0205ECB8
-	.type func_0205ECB8, %function
-	.set func_0205F144, 0x0205F144
-	.type func_0205F144, %function
-	.set func_0205F35C, 0x0205F35C
-	.type func_0205F35C, %function
-	.set func_0205F478, 0x0205F478
-	.type func_0205F478, %function
-	.set func_0205F4A0, 0x0205F4A0
-	.type func_0205F4A0, %function
-	.set func_0205F4C8, 0x0205F4C8
-	.type func_0205F4C8, %function
-	.set func_0205F504, 0x0205F504
-	.type func_0205F504, %function
+	.set NNS_G3dPlttSetPlttKey, 0x0205ECB8
+	.type NNS_G3dPlttSetPlttKey, %function
+	.set NNS_G3dBindMdlSet, 0x0205F144
+	.type NNS_G3dBindMdlSet, %function
+	.set NNS_G3dGlbFlushP, 0x0205F35C
+	.type NNS_G3dGlbFlushP, %function
+	.set NNS_G3dGlbSetBaseTrans, 0x0205F478
+	.type NNS_G3dGlbSetBaseTrans, %function
+	.set NNS_G3dGlbSetBaseScale, 0x0205F4A0
+	.type NNS_G3dGlbSetBaseScale, %function
+	.set NNS_G3dGlbLightVector, 0x0205F4C8
+	.type NNS_G3dGlbLightVector, %function
+	.set NNS_G3dGlbLightColor, 0x0205F504
+	.type NNS_G3dGlbLightColor, %function
 	.set NNS_G3dDraw, 0x0205FC68
 	.type NNS_G3dDraw, %function
-	.set func_02061FC4, 0x02061FC4
-	.type func_02061FC4, %function
-	.set func_02062628, 0x02062628
-	.type func_02062628, %function
-	.set func_02062960, 0x02062960
-	.type func_02062960, %function
+	.set NNS_G3dGeFlushBuffer, 0x02061FC4
+	.type NNS_G3dGeFlushBuffer, %function
+	.set NNSi_G3dModifyPolygonAttrMask, 0x02062628
+	.type NNSi_G3dModifyPolygonAttrMask, %function
+	.set NNS_G3dMdlSetMdlLightEnableFlagAll, 0x02062960
+	.type NNS_G3dMdlSetMdlLightEnableFlagAll, %function
 	.set NNS_G3dGetMdlSet, 0x02062C3C
 	.type NNS_G3dGetMdlSet, %function
 	.set NNS_G3dGetTex, 0x02062C4C
 	.type NNS_G3dGetTex, %function
-	.set func_020667B8, 0x020667B8
-	.type func_020667B8, %function
-	.set func_020669A4, 0x020669A4
-	.type func_020669A4, %function
-	.set func_020669E4, 0x020669E4
-	.type func_020669E4, %function
+	.set NNS_GfdResetFrmTexVramState, 0x020667B8
+	.type NNS_GfdResetFrmTexVramState, %function
+	.set NNS_GfdGetFrmTexVramState, 0x020669A4
+	.type NNS_GfdGetFrmTexVramState, %function
+	.set NNS_GfdSetFrmTexVramState, 0x020669E4
+	.type NNS_GfdSetFrmTexVramState, %function
 	.set NNS_GfdGetFrmPlttVramState, 0x02066BB4
 	.type NNS_GfdGetFrmPlttVramState, %function
 	.set NNS_GfdSetFrmPlttVramState, 0x02066BD0
 	.type NNS_GfdSetFrmPlttVramState, %function
-	.set func_02066BEC, 0x02066BEC
-	.type func_02066BEC, %function
-	.set func_020857DC, 0x020857DC
-	.type func_020857DC, %function
+	.set NNS_GfdResetFrmPlttVramState, 0x02066BEC
+	.type NNS_GfdResetFrmPlttVramState, %function
+	.set DWC_GetFriendDataType, 0x020857DC
+	.type DWC_GetFriendDataType, %function
 	.set func_0209A1F4, 0x0209A1F4
 	.type func_0209A1F4, %function
 	.set func_0209A220, 0x0209A220

@@ -70,7 +70,7 @@ ov09_func_0224E7FC: @ 0x0224E7FC
 	blt .L_0224E850
 	ldr r0, [r4, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x1e8
@@ -241,7 +241,7 @@ ov09_func_0224EA94: @ 0x0224EA94
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r5, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r4, r4, #1
 	cmp r4, #5
 	add r5, r5, #0x54

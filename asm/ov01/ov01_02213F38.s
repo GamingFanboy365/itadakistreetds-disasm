@@ -3815,7 +3815,7 @@ SceneNameInput_Init: @ 0x02217364
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_022173A4
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_0221748C
 	mov r1, #0
 	str r1, [r0]
@@ -3828,7 +3828,7 @@ SceneNameInput_Init: @ 0x02217364
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_0221748C
 	str r0, [r1]
 	mov r0, #3
@@ -4136,7 +4136,7 @@ SceneNameInput_Update: @ 0x022177BC
 	ldr r0, ov01_data_02217958
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_0221795C
@@ -4146,7 +4146,7 @@ SceneNameInput_Update: @ 0x022177BC
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_02217960
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -4154,7 +4154,7 @@ SceneNameInput_Update: @ 0x022177BC
 	ldr r1, ov01_data_02217960
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_02217964
 	ldr r0, [r0]
 	bl ov01_func_0221878C
@@ -4408,7 +4408,7 @@ SceneNameInput_Exit: @ 0x02217A64
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_02217B6C
 	mov r1, #0
 	str r1, [r0]
@@ -8942,7 +8942,7 @@ ov01_func_0221B7EC: @ 0x0221B7EC
 	mov r1, #2
 	bl Sprite_SetCell
 .L_0221B8DC:
-	bl func_02004828
+	bl G3X_Reset
 	ldr r4, [sl, #0x40]
 	cmp r4, #0
 	beq .L_0221B914
@@ -8964,8 +8964,8 @@ ov01_func_0221B7EC: @ 0x0221B7EC
 	add r0, r0, #0x64
 	mov r2, #8
 	bl MIi_CpuCopy32
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldrh r0, [sl, #0x18]
 	cmp r0, #2
 	bhs .L_0221B974
@@ -9305,7 +9305,7 @@ ov01_func_0221BD50: @ 0x0221BD50
 	ldrh r0, [sl, #0x18]
 	cmp r0, #2
 	bhs .L_0221C4F8
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_0221CB78
 	add r3, sp, #0x14
 	ldm r0, {r0, r1, r2}
@@ -9317,8 +9317,8 @@ ov01_func_0221BD50: @ 0x0221BD50
 	mov r2, #0x1000
 	bl Ov01Actor_UpdateAndDrawFixedCam
 .L_0221BDF0:
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r3, ov01_data_0221CB7C
 	mov r4, #0
 	ldr r0, ov01_data_0221CB80
@@ -9794,9 +9794,9 @@ ov01_func_0221BD50: @ 0x0221BD50
 	add sp, sp, #0x20
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0221C4F8:
-	bl func_02004828
-	bl func_0205F35C
-	bl func_02061FC4
+	bl G3X_Reset
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_0221CB7C
 	mov r1, #0
 	str r1, [r0]

@@ -177,7 +177,7 @@ SceneAvatarTradeWl_Load3D: @ 0x021E2598
 	mov r1, #0x8000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_021E2A24
 	ldr r1, ov01_data_021E2A28
 	ldrh r4, [r0]
@@ -238,8 +238,8 @@ SceneAvatarTradeWl_Load3D: @ 0x021E2598
 	add r7, r7, #1
 	cmp r7, #1
 	blo .L_021E265C
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr r0, ov01_data_021E2A3C
 	bl func_02042BE4
 	ldr r0, ov01_data_021E2A40
@@ -295,7 +295,7 @@ SceneAvatarTradeWl_Load3D: @ 0x021E2598
 	mov r1, #2
 	mov r2, #1
 	bl Ov01Model_PlayAnim
-	bl func_02004828
+	bl G3X_Reset
 	add r0, sp, #0x24
 	mov sl, #0
 	str sl, [r0]
@@ -330,7 +330,7 @@ SceneAvatarTradeWl_Load3D: @ 0x021E2598
 	ldr r8, [r3]
 .L_021E27F0:
 	add r0, r7, #0x14
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	add r0, r7, #0x3c
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, r6
@@ -374,7 +374,7 @@ SceneAvatarTradeWl_Load3D: @ 0x021E2598
 	ldr r0, ov01_data_021E2A34
 	add r4, r0, r6
 	add r0, r4, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r4, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E2A68
@@ -444,7 +444,7 @@ SceneAvatarTradeWl_Load3D: @ 0x021E2598
 	tst r0, r6, lsl sl
 	beq .L_021E2A08
 	add r0, r7, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r7, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	mov r0, r5
@@ -550,15 +550,15 @@ SceneAvatarTradeWl_SetupLights: @ 0x021E2A78
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021E2ACC
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021E2AD0
 	ldr r0, ov01_data_021E2AD4
 	ldrh r1, [r2]
@@ -938,7 +938,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	mov r0, #0x44
 	mla r5, r4, r0, r1
 	add r0, r5, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r5, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	mov r1, #1
@@ -1087,7 +1087,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	mov r0, #0x44
 	mla r6, r4, r0, r1
 	add r0, r6, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r6, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	mov r1, #1
@@ -1260,7 +1260,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	mov r0, #0x44
 	mla r5, r4, r0, r1
 	add r0, r5, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r5, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	mov r0, #0
@@ -1664,7 +1664,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021E38EC
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021E3A1C
 	mov r1, #0
 	str r1, [r0]
@@ -1677,7 +1677,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021E3A1C
 	mov r2, #0
 	str r0, [r1]
@@ -1783,7 +1783,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	ldr r0, ov01_data_021E4800
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_021E4804
@@ -1793,7 +1793,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021E4808
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1801,7 +1801,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	ldr r1, ov01_data_021E4808
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021E480C
 	ldr r5, [r0]
 	cmp r5, #0
@@ -2837,7 +2837,7 @@ LobbyGroup_Draw: @ 0x021E4880
 	arm_func_start LobbyGroup_Draw3D
 LobbyGroup_Draw3D: @ 0x021E4890
 	push {r3, r4, r5, lr}
-	bl func_02004828
+	bl G3X_Reset
 	ldr r4, ov01_data_021E4900
 	mov r5, #0
 .L_021E48A0:
@@ -2862,8 +2862,8 @@ LobbyGroup_Draw3D: @ 0x021E4890
 	add r5, r5, #1
 	cmp r5, #1
 	blo .L_021E48C4
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021E4908
 	mov r1, #2
 	str r1, [r0]
@@ -3684,8 +3684,8 @@ SceneLobbyGroup_Exit: @ 0x021E5280
 	add r7, r7, #1
 	cmp r7, #2
 	blo .L_021E5394
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr r0, ov01_data_021E543C
 	mov r1, #0
 	str r1, [r0]
@@ -3703,7 +3703,7 @@ SceneLobbyGroup_Exit: @ 0x021E5280
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021E544C
 	mov r1, #0
 	str r1, [r0]
@@ -4345,7 +4345,7 @@ SceneLobbyGroup_Load3D: @ 0x021E5BE0
 	mov r1, #0x8000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_021E5EC0
 	ldr r1, ov01_data_021E5EC4
 	ldrh r4, [r0]
@@ -4405,8 +4405,8 @@ SceneLobbyGroup_Load3D: @ 0x021E5BE0
 	add r7, r7, #1
 	cmp r7, #1
 	blo .L_021E5CA0
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr lr, ov01_data_021E5ED8
 	add ip, sp, #0x20
 	ldm lr!, {r0, r1, r2, r3}
@@ -4441,7 +4441,7 @@ SceneLobbyGroup_Load3D: @ 0x021E5BE0
 	mov r2, #0
 	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_021E5EE4
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021E5EE8
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
@@ -4498,7 +4498,7 @@ SceneLobbyGroup_Load3D: @ 0x021E5BE0
 	ldr r0, [r0, #0x20]
 	mov r2, #1
 	bl Ov01Model_PlayAnim
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_021E5EFC
 	add r3, sp, #8
 	ldm r0, {r0, r1, r2}
@@ -4590,15 +4590,15 @@ SceneLobbyGroup_SetupLights: @ 0x021E5F00
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021E5F54
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021E5F58
 	ldr r0, ov01_data_021E5F5C
 	ldrh r1, [r2]
@@ -5421,7 +5421,7 @@ SceneAvatarTradeWf_Init: @ 0x021E6928
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021E69D4
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021E6B18
 	mov r1, #0
 	str r1, [r0]
@@ -5434,7 +5434,7 @@ SceneAvatarTradeWf_Init: @ 0x021E6928
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021E6B18
 	mov r2, #0
 	str r0, [r1]
@@ -5562,7 +5562,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	ldr r0, ov01_data_021E7494
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_021E7498
@@ -5572,7 +5572,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021E749C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -5580,7 +5580,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021E74A0
 	ldr r4, [r0]
 	mov r0, r4
@@ -6287,7 +6287,7 @@ AvatarTradeWf_Draw: @ 0x021E74E8
 	arm_func_start AvatarTradeWf_Draw3D
 AvatarTradeWf_Draw3D: @ 0x021E74F8
 	push {r3, r4, r5, lr}
-	bl func_02004828
+	bl G3X_Reset
 	ldr r4, ov01_data_021E7564
 	mov r5, #0
 .L_021E7508:
@@ -6310,8 +6310,8 @@ AvatarTradeWf_Draw3D: @ 0x021E74F8
 	cmp r5, #4
 	add r4, r4, #0x44
 	blo .L_021E752C
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021E756C
 	mov r1, #2
 	str r1, [r0]
@@ -7144,8 +7144,8 @@ SceneAvatarTradeWf_Exit: @ 0x021E7E78
 	add r7, r7, #1
 	cmp r7, #1
 	blo .L_021E8010
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	bl func_020530A4
 	ldr r0, ov01_data_021E80D0
 	bl MsgPanel_Destruct
@@ -7163,7 +7163,7 @@ SceneAvatarTradeWf_Exit: @ 0x021E7E78
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r3, r4, r5, r6, r7, r8, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021E80DC
 	mov r1, #0
 	str r1, [r0]
@@ -7851,7 +7851,7 @@ SceneAvatarTradeWf_Load3D: @ 0x021E8900
 	mov r1, #0x8000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_021E8D80
 	ldr r1, ov01_data_021E8D84
 	ldrh r4, [r0]
@@ -7912,8 +7912,8 @@ SceneAvatarTradeWf_Load3D: @ 0x021E8900
 	add r7, r7, #1
 	cmp r7, #1
 	blo .L_021E89C4
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr r0, ov01_data_021E8D98
 	bl func_02042BE4
 	ldr r0, ov01_data_021E8D9C
@@ -7969,7 +7969,7 @@ SceneAvatarTradeWf_Load3D: @ 0x021E8900
 	mov r1, #2
 	mov r2, #1
 	bl Ov01Model_PlayAnim
-	bl func_02004828
+	bl G3X_Reset
 	add r0, sp, #0x24
 	mov r7, #0
 	str r7, [r0]
@@ -8004,7 +8004,7 @@ SceneAvatarTradeWf_Load3D: @ 0x021E8900
 	ldr sb, [r3]
 .L_021E8B58:
 	add r0, r8, #0x14
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	add r0, r8, #0x3c
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, r6
@@ -8048,7 +8048,7 @@ SceneAvatarTradeWf_Load3D: @ 0x021E8900
 	ldr r0, ov01_data_021E8D90
 	add r4, r0, r6
 	add r0, r4, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r4, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E8DC4
@@ -8115,7 +8115,7 @@ SceneAvatarTradeWf_Load3D: @ 0x021E8900
 	tst r0, r6, lsl sl
 	beq .L_021E8D64
 	add r0, r7, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r7, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	mov r0, r5
@@ -8221,15 +8221,15 @@ SceneAvatarTradeWf_SetupLights: @ 0x021E8DD4
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021E8E28
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021E8E2C
 	ldr r0, ov01_data_021E8E30
 	ldrh r1, [r2]
@@ -8527,7 +8527,7 @@ Comm_GatherMembers: @ 0x021E9004
 	ldr r0, ov01_data_021E98AC
 	add r7, r0, r4
 	add r0, r7, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r7, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E98B0
@@ -8701,7 +8701,7 @@ Comm_GatherMembers: @ 0x021E9004
 	ldr r0, ov01_data_021E98AC
 	add r8, r0, r4
 	add r0, r8, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r8, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E98B0
@@ -8922,7 +8922,7 @@ Comm_GatherMembers: @ 0x021E9004
 	ldr r0, ov01_data_021E98AC
 	add r4, r0, r6
 	add r0, r4, #0x14
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r4, #0x3c
 	bl NNS_GfdSetFrmPlttVramState
 	mov r2, #0
@@ -9233,7 +9233,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021E9B08
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021E9BDC
 	mov r1, #0
 	str r1, [r0]
@@ -9246,7 +9246,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021E9BDC
 	mov r2, #0
 	str r0, [r1]
@@ -9328,7 +9328,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	ldr r0, ov01_data_021EAB94
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_021EAB98
@@ -9338,7 +9338,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021EAB9C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -9346,7 +9346,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	ldr r1, ov01_data_021EAB9C
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021EABA0
 	ldr r0, [r0]
 	cmp r0, #0

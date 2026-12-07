@@ -56,7 +56,7 @@ ov16_func_0224E7FC: @ 0x0224E7FC
 	ldr r2, ov16_data_0224E940
 	ldr r3, ov16_data_0224E944
 	add r1, r0, #0x570
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, r4
 	mov r1, #0x5a
 	add r2, r4, #0x1a4
@@ -75,7 +75,7 @@ ov16_func_0224E7FC: @ 0x0224E7FC
 	blt .L_0224E864
 	ldr r0, [r4, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x198
@@ -138,7 +138,7 @@ ov16_func_0224E948: @ 0x0224E948
 	ldr r2, ov16_data_0224E984
 	ldr r3, ov16_data_0224E988
 	add r1, r0, #0x570
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224E968:
 	add r0, r5, r4, lsl #2
@@ -254,7 +254,7 @@ ov16_func_0224EAAC: @ 0x0224EAAC
 .L_0224EAD8:
 	ldr r0, [r6, #0x38]
 	mov r1, r4
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r5, r5, #1
 	cmp r5, #4
 	add r6, r6, #0x54

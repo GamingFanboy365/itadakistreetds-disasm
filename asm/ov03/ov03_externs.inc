@@ -1,21 +1,21 @@
-	.set func_02002408, 0x02002408
-	.type func_02002408, %function
-	.set func_02002444, 0x02002444
-	.type func_02002444, %function
+	.set FX_DivS32, 0x02002408
+	.type FX_DivS32, %function
+	.set FX_ModS32, 0x02002444
+	.type FX_ModS32, %function
 	.set func_02002E38, 0x02002E38
 	.type func_02002E38, %function
-	.set func_02002FB0, 0x02002FB0
-	.type func_02002FB0, %function
-	.set func_02002FE4, 0x02002FE4
-	.type func_02002FE4, %function
-	.set func_02003020, 0x02003020
-	.type func_02003020, %function
+	.set GX_VBlankIntr, 0x02002FB0
+	.type GX_VBlankIntr, %function
+	.set GX_DispOff, 0x02002FE4
+	.type GX_DispOff, %function
+	.set GX_DispOn, 0x02003020
+	.type GX_DispOn, %function
 	.set GX_SetGraphicsMode, 0x02003068
 	.type GX_SetGraphicsMode, %function
 	.set GXS_SetGraphicsMode, 0x020030D0
 	.type GXS_SetGraphicsMode, %function
-	.set func_020030EC, 0x020030EC
-	.type func_020030EC, %function
+	.set GXx_SetMasterBrightness_, 0x020030EC
+	.type GXx_SetMasterBrightness_, %function
 	.set GX_SetBankForBG, 0x0200322C
 	.type GX_SetBankForBG, %function
 	.set GX_SetBankForOBJ, 0x020034BC
@@ -74,10 +74,10 @@
 	.type G2S_GetBG0ScrPtr, %function
 	.set G2_GetBG0CharPtr, 0x02004420
 	.type G2_GetBG0CharPtr, %function
-	.set func_02004614, 0x02004614
-	.type func_02004614, %function
-	.set func_02004684, 0x02004684
-	.type func_02004684, %function
+	.set G2x_SetBlendBrightness_, 0x02004614
+	.type G2x_SetBlendBrightness_, %function
+	.set G2x_ChangeBlendBrightness_, 0x02004684
+	.type G2x_ChangeBlendBrightness_, %function
 	.set GX_LoadBGPltt, 0x02005334
 	.type GX_LoadBGPltt, %function
 	.set GX_LoadOAM, 0x02005490
@@ -146,8 +146,8 @@
 	.type OS_SetAlarm, %function
 	.set OS_CreateAlarm, 0x0200977C
 	.type OS_CreateAlarm, %function
-	.set func_0200978C, 0x0200978C
-	.type func_0200978C, %function
+	.set OS_IsAlarmAvailable, 0x0200978C
+	.type OS_IsAlarmAvailable, %function
 	.set OS_EnableInterrupts, 0x02009900
 	.type OS_EnableInterrupts, %function
 	.set OS_DisableInterrupts, 0x02009914
@@ -182,24 +182,24 @@
 	.type MI_CpuCopy8, %function
 	.set MI_UncompressLZ8, 0x0200A84C
 	.type MI_UncompressLZ8, %function
-	.set func_0200CE54, 0x0200CE54
-	.type func_0200CE54, %function
-	.set func_0200CEC0, 0x0200CEC0
-	.type func_0200CEC0, %function
-	.set func_0200CF74, 0x0200CF74
-	.type func_0200CF74, %function
-	.set func_0200CFF8, 0x0200CFF8
-	.type func_0200CFF8, %function
-	.set func_0200D068, 0x0200D068
-	.type func_0200D068, %function
-	.set func_0200D128, 0x0200D128
-	.type func_0200D128, %function
-	.set func_0200D24C, 0x0200D24C
-	.type func_0200D24C, %function
+	.set FS_InitArchive, 0x0200CE54
+	.type FS_InitArchive, %function
+	.set FS_RegisterArchiveName, 0x0200CEC0
+	.type FS_RegisterArchiveName, %function
+	.set FS_ReleaseArchiveName, 0x0200CF74
+	.type FS_ReleaseArchiveName, %function
+	.set FS_LoadArchive, 0x0200CFF8
+	.type FS_LoadArchive, %function
+	.set FS_UnloadArchive, 0x0200D068
+	.type FS_UnloadArchive, %function
+	.set FS_LoadArchiveTables, 0x0200D128
+	.type FS_LoadArchiveTables, %function
+	.set FS_UnloadArchiveTables, 0x0200D24C
+	.type FS_UnloadArchiveTables, %function
 	.set FS_SetArchiveProc, 0x0200D3E4
 	.type FS_SetArchiveProc, %function
-	.set func_0200D488, 0x0200D488
-	.type func_0200D488, %function
+	.set FS_Init, 0x0200D488
+	.type FS_Init, %function
 	.set FS_InitFile, 0x0200D4B0
 	.type FS_InitFile, %function
 	.set FS_OpenFile, 0x0200D790
@@ -208,8 +208,8 @@
 	.type FS_CloseFile, %function
 	.set FS_ReadFile, 0x0200D92C
 	.type FS_ReadFile, %function
-	.set func_0200D9A8, 0x0200D9A8
-	.type func_0200D9A8, %function
+	.set FS_ChangeDir, 0x0200D9A8
+	.type FS_ChangeDir, %function
 	.set TP_CheckError, 0x0200F314
 	.type TP_CheckError, %function
 	.set TP_WaitBusy, 0x0200F328
@@ -228,72 +228,72 @@
 	.type TP_GetUserInfo, %function
 	.set TP_Init, 0x0200FB94
 	.type TP_Init, %function
-	.set func_0201001C, 0x0201001C
-	.type func_0201001C, %function
-	.set func_020100A8, 0x020100A8
-	.type func_020100A8, %function
+	.set PM_GetLEDPattern, 0x0201001C
+	.type PM_GetLEDPattern, %function
+	.set PMi_SendLEDPatternCommand, 0x020100A8
+	.type PMi_SendLEDPatternCommand, %function
 	.set PM_SetLCDPower, 0x02010154
 	.type PM_SetLCDPower, %function
 	.set PM_ForceToPowerOff, 0x020105A4
 	.type PM_ForceToPowerOff, %function
-	.set func_02010C7C, 0x02010C7C
-	.type func_02010C7C, %function
-	.set func_02010E04, 0x02010E04
-	.type func_02010E04, %function
-	.set func_02011A4C, 0x02011A4C
-	.type func_02011A4C, %function
-	.set func_02011A68, 0x02011A68
-	.type func_02011A68, %function
-	.set func_020126B0, 0x020126B0
-	.type func_020126B0, %function
-	.set func_02013568, 0x02013568
-	.type func_02013568, %function
-	.set func_02013684, 0x02013684
-	.type func_02013684, %function
-	.set func_020138E4, 0x020138E4
-	.type func_020138E4, %function
-	.set func_02013904, 0x02013904
-	.type func_02013904, %function
-	.set func_02013994, 0x02013994
-	.type func_02013994, %function
-	.set func_02013A24, 0x02013A24
-	.type func_02013A24, %function
-	.set func_02013AB8, 0x02013AB8
-	.type func_02013AB8, %function
-	.set func_02013C10, 0x02013C10
-	.type func_02013C10, %function
-	.set func_02013DA4, 0x02013DA4
-	.type func_02013DA4, %function
-	.set func_02013E00, 0x02013E00
-	.type func_02013E00, %function
-	.set func_02013E38, 0x02013E38
-	.type func_02013E38, %function
-	.set func_02013E78, 0x02013E78
-	.type func_02013E78, %function
-	.set func_02014000, 0x02014000
-	.type func_02014000, %function
-	.set func_02014010, 0x02014010
-	.type func_02014010, %function
-	.set func_0201413C, 0x0201413C
-	.type func_0201413C, %function
-	.set func_02014398, 0x02014398
-	.type func_02014398, %function
-	.set func_02014680, 0x02014680
-	.type func_02014680, %function
-	.set func_020148DC, 0x020148DC
-	.type func_020148DC, %function
-	.set func_02014B24, 0x02014B24
-	.type func_02014B24, %function
-	.set func_02014DC0, 0x02014DC0
-	.type func_02014DC0, %function
-	.set func_020156A4, 0x020156A4
-	.type func_020156A4, %function
+	.set RTC_Init, 0x02010C7C
+	.type RTC_Init, %function
+	.set RTC_GetTime, 0x02010E04
+	.type RTC_GetTime, %function
+	.set CARD_LockRom, 0x02011A4C
+	.type CARD_LockRom, %function
+	.set CARD_UnlockRom, 0x02011A68
+	.type CARD_UnlockRom, %function
+	.set CARDi_ReadRom, 0x020126B0
+	.type CARDi_ReadRom, %function
+	.set WM_SetIndCallback, 0x02013568
+	.type WM_SetIndCallback, %function
+	.set WM_ReadStatus, 0x02013684
+	.type WM_ReadStatus, %function
+	.set WM_GetAllowedChannel, 0x020138E4
+	.type WM_GetAllowedChannel, %function
+	.set WM_GetLinkLevel, 0x02013904
+	.type WM_GetLinkLevel, %function
+	.set WM_GetDispersionBeaconPeriod, 0x02013994
+	.type WM_GetDispersionBeaconPeriod, %function
+	.set WM_GetDispersionScanPeriod, 0x02013A24
+	.type WM_GetDispersionScanPeriod, %function
+	.set WM_GetOtherElements, 0x02013AB8
+	.type WM_GetOtherElements, %function
+	.set WM_GetNextTgid, 0x02013C10
+	.type WM_GetNextTgid, %function
+	.set WMi_InitializeEx, 0x02013DA4
+	.type WMi_InitializeEx, %function
+	.set WM_Reset, 0x02013E00
+	.type WM_Reset, %function
+	.set WM_End, 0x02013E38
+	.type WM_End, %function
+	.set WM_SetParentParameter, 0x02013E78
+	.type WM_SetParentParameter, %function
+	.set WM_StartParent, 0x02014000
+	.type WM_StartParent, %function
+	.set WM_EndParent, 0x02014010
+	.type WM_EndParent, %function
+	.set WM_StartScanEx, 0x0201413C
+	.type WM_StartScanEx, %function
+	.set WM_Disconnect, 0x02014398
+	.type WM_Disconnect, %function
+	.set WM_StartMP, 0x02014680
+	.type WM_StartMP, %function
+	.set WM_EndMP, 0x020148DC
+	.type WM_EndMP, %function
+	.set WM_StartDataSharing, 0x02014B24
+	.type WM_StartDataSharing, %function
+	.set WM_StepDataSharing, 0x02014DC0
+	.type WM_StepDataSharing, %function
+	.set WM_StartKeySharing, 0x020156A4
+	.type WM_StartKeySharing, %function
 	.set func_020156C0, 0x020156C0
 	.type func_020156C0, %function
-	.set func_020156CC, 0x020156CC
-	.type func_020156CC, %function
-	.set func_02015924, 0x02015924
-	.type func_02015924, %function
+	.set WM_SetWEPKey, 0x020156CC
+	.type WM_SetWEPKey, %function
+	.set WM_MeasureChannel, 0x02015924
+	.type WM_MeasureChannel, %function
 	.set func_02018F4C, 0x02018F4C
 	.type func_02018F4C, %function
 	.set func_02019048, 0x02019048
@@ -318,10 +318,10 @@
 	.type func_0201C028, %function
 	.set func_0201C13C, 0x0201C13C
 	.type func_0201C13C, %function
-	.set func_02020508, 0x02020508
-	.type func_02020508, %function
-	.set func_02020630, 0x02020630
-	.type func_02020630, %function
+	.set MATHi_CRC16InitTableRev, 0x02020508
+	.type MATHi_CRC16InitTableRev, %function
+	.set MATH_CalcCRC16, 0x02020630
+	.type MATH_CalcCRC16, %function
 	.set func_0202112C, 0x0202112C
 	.type func_0202112C, %function
 	.set func_02021198, 0x02021198
@@ -366,36 +366,36 @@
 	.type Mem_Free, %function
 	.set func_02046224, 0x02046224
 	.type func_02046224, %function
-	.set func_0205C5C0, 0x0205C5C0
-	.type func_0205C5C0, %function
+	.set NNS_FndCreateExpHeapEx, 0x0205C5C0
+	.type NNS_FndCreateExpHeapEx, %function
 	.set func_0205C5F8, 0x0205C5F8
 	.type func_0205C5F8, %function
-	.set Heap_AllocAligned, 0x0205C604
-	.type Heap_AllocAligned, %function
-	.set Heap_Free, 0x0205C794
-	.type Heap_Free, %function
+	.set NNS_FndAllocFromExpHeapEx, 0x0205C604
+	.type NNS_FndAllocFromExpHeapEx, %function
+	.set NNS_FndFreeToExpHeap, 0x0205C794
+	.type NNS_FndFreeToExpHeap, %function
 	.set NNS_G2dFontInitUTF16, 0x0205CD58
 	.type NNS_G2dFontInitUTF16, %function
-	.set func_0205CD98, 0x0205CD98
-	.type func_0205CD98, %function
-	.set func_0205CDE0, 0x0205CDE0
-	.type func_0205CDE0, %function
-	.set func_0205DC44, 0x0205DC44
-	.type func_0205DC44, %function
+	.set NNS_G2dFontFindGlyphIndex, 0x0205CD98
+	.type NNS_G2dFontFindGlyphIndex, %function
+	.set NNS_G2dFontGetCharWidthsFromIndex, 0x0205CDE0
+	.type NNS_G2dFontGetCharWidthsFromIndex, %function
+	.set NNS_G2dCharCanvasDrawChar, 0x0205DC44
+	.type NNS_G2dCharCanvasDrawChar, %function
 	.set NNS_G2dCharCanvasInitForBG, 0x0205DD08
 	.type NNS_G2dCharCanvasInitForBG, %function
-	.set func_0205DD4C, 0x0205DD4C
-	.type func_0205DD4C, %function
-	.set func_0205DDEC, 0x0205DDEC
-	.type func_0205DDEC, %function
-	.set func_0205DEF8, 0x0205DEF8
-	.type func_0205DEF8, %function
-	.set func_0205DF54, 0x0205DF54
-	.type func_0205DF54, %function
-	.set func_0205E3DC, 0x0205E3DC
-	.type func_0205E3DC, %function
-	.set func_0205E494, 0x0205E494
-	.type func_0205E494, %function
+	.set NNS_G2dCharCanvasInitForOBJ1D, 0x0205DD4C
+	.type NNS_G2dCharCanvasInitForOBJ1D, %function
+	.set NNS_G2dMapScrToCharText, 0x0205DDEC
+	.type NNS_G2dMapScrToCharText, %function
+	.set NNSi_G2dCalcRequiredOBJ, 0x0205DEF8
+	.type NNSi_G2dCalcRequiredOBJ, %function
+	.set NNS_G2dArrangeOBJ1D, 0x0205DF54
+	.type NNS_G2dArrangeOBJ1D, %function
+	.set NNSi_G2dTextCanvasDrawText, 0x0205E3DC
+	.type NNSi_G2dTextCanvasDrawText, %function
+	.set NNSi_G2dTextCanvasDrawTextRect, 0x0205E494
+	.type NNSi_G2dTextCanvasDrawTextRect, %function
 	.set NNS_SndInit, 0x02066C08
 	.type NNS_SndInit, %function
 	.set NNS_SndHandleInit, 0x02067000
@@ -466,12 +466,12 @@
 	.type SOC_Poll, %function
 	.set SOC_U32to4U8, 0x020A8234
 	.type SOC_U32to4U8, %function
-	.set func_020A8374, 0x020A8374
-	.type func_020A8374, %function
+	.set SOC_Cleanup, 0x020A8374
+	.type SOC_Cleanup, %function
 	.set SOC_Startup, 0x020A8380
 	.type SOC_Startup, %function
-	.set func_020A8878, 0x020A8878
-	.type func_020A8878, %function
+	.set SOC_Close, 0x020A8878
+	.type SOC_Close, %function
 	.set SOC_SendTo, 0x020A8890
 	.type SOC_SendTo, %function
 	.set SOC_RecvFrom, 0x020A8940

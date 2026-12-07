@@ -2096,7 +2096,7 @@ TextBox_DrawText: @ 0x02051D28
 	ldr r0, [r0]
 	mov r1, r4
 	mov r2, #4
-	bl func_0205C9FC
+	bl NNS_FndAllocFromFrmHeapEx
 	ldr r1, [sb, #4]
 	mov r2, r4
 	mov r6, r0
@@ -2225,7 +2225,7 @@ func_02051E8C: @ 0x02051E8C
 	mul r4, r3, r1
 	mov r2, #4
 	mov r1, r4
-	bl func_0205C9FC
+	bl NNS_FndAllocFromFrmHeapEx
 	ldr r1, [r8, #4]
 	mov r6, r0
 	mov r2, r4
@@ -4426,7 +4426,7 @@ func_02053BC8: @ 0x02053BC8
 	add r1, r0, r4
 	mov r0, #3
 	mov r2, #0
-	bl func_02009D90
+	bl MI_DmaFill32
 .L_02053C14:
 	mov r0, r4
 	pop {r4, r5, r6, pc}
@@ -4937,7 +4937,7 @@ WifiData_FindFreeSlot: @ 0x0205427C
 	mov r4, #0
 .L_02054288:
 	mov r0, r5
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #0
 	beq .L_020542A8
 	mov r0, r5
@@ -5029,12 +5029,12 @@ WifiData_StartWriteUser: @ 0x020543A8
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #8
-	bl func_020851E4
+	bl DWC_CheckDirtyFlag
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r3, r4, r5, pc}
 	add r0, r4, #8
-	bl func_020851C0
+	bl DWC_ClearDirtyFlag
 	add r0, r4, #0x1000
 	ldr r0, [r0, #0x208]
 	cmp r0, #0
@@ -5265,7 +5265,7 @@ WifiData_PollWriteFriendList: @ 0x02054630
 	cmp r0, #0
 	beq .L_020546BC
 	mov r0, r5
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	mov r0, r5
 	bl DWC_GetFriendKey
 .L_020546BC:
@@ -5422,7 +5422,7 @@ WifiData_ResetUserData: @ 0x02054888
 	bx ip
 	.global data_02054898
 data_02054898: @ 0x02054898
-	.word func_02085324
+	.word DWC_CreateUserData
 	.global data_0205489C
 data_0205489C: @ 0x0205489C
 	.word 0x4145454A
@@ -5799,7 +5799,7 @@ CasinoWin_DrawText: @ 0x02054C9C
 	ldr r0, [r1]
 	mov r1, r5
 	mov r2, #4
-	bl func_0205C9FC
+	bl NNS_FndAllocFromFrmHeapEx
 	ldr r1, [sl, #0x4c]
 	mov r2, r5
 	mov r6, r0
@@ -7012,14 +7012,14 @@ Avatar_Draw: @ 0x02055CC0
 	add r1, ip, r1
 	mov r0, r3
 	str r1, [sp, #0x2c]
-	bl func_0205F478
-	bl func_0205F398
+	bl NNS_G3dGlbSetBaseTrans
+	bl NNS_G3dGlbFlushWVP
 	mov r0, #0x1c
 	str r0, [sp, #0xc]
 	mov r0, #0x13
 	add r1, sp, #0xc
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r1, data_02055E3C
 	add r0, r4, #0xa8
 	str r4, [r1]
@@ -7029,7 +7029,7 @@ Avatar_Draw: @ 0x02055CC0
 	mov r0, #0x14
 	add r1, sp, #8
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	add r0, r4, #0x1c
 	bl NNS_G3dDraw
 	ldr r0, [r4, #0x1b0]
@@ -7040,7 +7040,7 @@ Avatar_Draw: @ 0x02055CC0
 	mov r0, #0x14
 	mov r2, #1
 	str r3, [sp, #4]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	add r0, r4, #0x138
 	bl NNS_G3dDraw
 .L_02055D84:
@@ -7052,7 +7052,7 @@ Avatar_Draw: @ 0x02055CC0
 	add r1, sp, #0
 	mov r0, #0x14
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r0, [r4, #0x1c8]
 	cmp r0, #0x1e
 	bne .L_02055E20
@@ -7071,11 +7071,11 @@ Avatar_Draw: @ 0x02055CC0
 	add r1, sp, #0x1c
 	mov r0, #0x1c
 	mov r2, #3
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	add r1, sp, #0x10
 	mov r0, #0x1b
 	mov r2, #3
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	b .L_02055E20
 .L_02055E08:
 	cmp r0, #0x27
@@ -7083,7 +7083,7 @@ Avatar_Draw: @ 0x02055CC0
 	mov r1, r3
 	mov r0, #0x1b
 	mov r2, #3
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_02055E20:
 	add r0, r4, #0x1e0
 	bl NNS_G3dDraw
@@ -7112,28 +7112,28 @@ Avatar_SetPartsPolyAttr3: @ 0x02055E48
 	beq .L_02055E68
 	ldr r0, [r4, #0x20]
 	mov r1, #3
-	bl func_020629A0
+	bl NNS_G3dMdlSetMdlCullModeAll
 .L_02055E68:
 	ldr r0, [r4, #0x118]
 	cmp r0, #0
 	beq .L_02055E80
 	ldr r0, [r4, #0xac]
 	mov r1, #3
-	bl func_020629A0
+	bl NNS_G3dMdlSetMdlCullModeAll
 .L_02055E80:
 	ldr r0, [r4, #0x1b0]
 	cmp r0, #0
 	beq .L_02055E98
 	ldr r0, [r4, #0x13c]
 	mov r1, #3
-	bl func_020629A0
+	bl NNS_G3dMdlSetMdlCullModeAll
 .L_02055E98:
 	ldr r0, [r4, #0x258]
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, [r4, #0x1e4]
 	mov r1, #3
-	bl func_020629A0
+	bl NNS_G3dMdlSetMdlCullModeAll
 	pop {r4, pc}
 
 	arm_func_start Avatar_PlayOtherPartSe
@@ -7354,10 +7354,10 @@ Avatar_LoadHead: @ 0x0205613C
 	bl func_02046554
 	mov r1, r0
 	add r0, r4, #0x14
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r0, [r4, #0x18]
 	mov r1, #0
-	bl func_020627CC
+	bl NNS_G3dMdlGetMdlDiff
 	asr r1, r0, #0xa
 	and r1, r1, #0x1f
 	str r1, [r4, #0x6c]
@@ -7368,7 +7368,7 @@ Avatar_LoadHead: @ 0x0205613C
 	str r0, [r4, #0x74]
 	ldr r0, [r4, #0x18]
 	mov r1, #0
-	bl func_02062858
+	bl NNS_G3dMdlGetMdlEmi
 	asr r1, r0, #0xa
 	and r1, r1, #0x1f
 	str r1, [r4, #0x78]
@@ -7390,7 +7390,7 @@ Avatar_LoadHead: @ 0x0205613C
 	str r0, [r4, #0x68]
 	mov r1, r0
 	add r0, r4, #0x14
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 	pop {r3, r4, r5, pc}
 	.global data_0205624C
 data_0205624C: @ 0x0205624C
@@ -7426,10 +7426,10 @@ Avatar_LoadBody: @ 0x02056254
 	bl func_02046554
 	mov r1, r0
 	add r0, r4, #0x14
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r0, [r4, #0x18]
 	mov r1, #0
-	bl func_020627CC
+	bl NNS_G3dMdlGetMdlDiff
 	asr r1, r0, #0xa
 	and r1, r1, #0x1f
 	str r1, [r4, #0x6c]
@@ -7440,7 +7440,7 @@ Avatar_LoadBody: @ 0x02056254
 	str r0, [r4, #0x74]
 	ldr r0, [r4, #0x18]
 	mov r1, #0
-	bl func_02062858
+	bl NNS_G3dMdlGetMdlEmi
 	asr r1, r0, #0xa
 	and r1, r1, #0x1f
 	str r1, [r4, #0x78]
@@ -7458,7 +7458,7 @@ Avatar_LoadBody: @ 0x02056254
 	ldr r0, [r5, #0xac]
 	ldr r1, data_02056348
 	add r0, r0, #0x40
-	bl func_02062B1C
+	bl NNS_G3dGetResDictIdxByName
 	str r0, [r5, #0x294]
 	pop {r3, r4, r5, pc}
 	.global data_02056344
@@ -7504,10 +7504,10 @@ Avatar_LoadExtraPart: @ 0x0205634C
 	bl func_02046554
 	mov r1, r0
 	add r0, r6, #0x18
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r0, [r6, #0x1c]
 	mov r1, #0
-	bl func_020627CC
+	bl NNS_G3dMdlGetMdlDiff
 	asr r1, r0, #0xa
 	and r1, r1, #0x1f
 	str r1, [r6, #0x78]
@@ -7518,7 +7518,7 @@ Avatar_LoadExtraPart: @ 0x0205634C
 	str r0, [r6, #0x80]
 	ldr r0, [r6, #0x1c]
 	mov r1, #0
-	bl func_02062858
+	bl NNS_G3dMdlGetMdlEmi
 	asr r1, r0, #0xa
 	and r1, r1, #0x1f
 	str r1, [r6, #0x84]
@@ -7540,7 +7540,7 @@ Avatar_LoadExtraPart: @ 0x0205634C
 	str r0, [r6, #0x6c]
 	mov r1, r0
 	add r0, r6, #0x18
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 .L_02056468:
 	ldrb r1, [r6, #0x12]
 	cmp r1, #0x7f
@@ -7555,7 +7555,7 @@ Avatar_LoadExtraPart: @ 0x0205634C
 	str r0, [r6, #0x70]
 	mov r1, r0
 	add r0, r6, #0x18
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 .L_020564A0:
 	ldrb r1, [r6, #0x13]
 	cmp r1, #0x7f
@@ -7570,7 +7570,7 @@ Avatar_LoadExtraPart: @ 0x0205634C
 	str r0, [r6, #0x74]
 	mov r1, r0
 	add r0, r6, #0x18
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 .L_020564D8:
 	ldr r2, [r4, #4]
 	mov r0, r7
@@ -7600,7 +7600,7 @@ Avatar_FindAttachNode: @ 0x020564F4
 	ldr r1, data_02056540
 	add r0, r0, #0x40
 	add r1, r1, r2, lsl #4
-	bl func_02062B1C
+	bl NNS_G3dGetResDictIdxByName
 	str r0, [r4, #0xa4]
 	pop {r4, pc}
 	.global data_02056540
@@ -7619,7 +7619,7 @@ Avatar_UnloadHeadOrBody: @ 0x02056544
 	cmp r1, #0
 	beq .L_02056580
 	add r0, r4, #0x14
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4, #0x68]
 	bl func_020466D0
 	mov r0, #0
@@ -7653,7 +7653,7 @@ Avatar_UnloadExtraPart: @ 0x020565B8
 	cmp r1, #0
 	beq .L_020565F4
 	add r0, r4, #0x18
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4, #0x6c]
 	bl func_020466D0
 	mov r0, #0
@@ -7663,7 +7663,7 @@ Avatar_UnloadExtraPart: @ 0x020565B8
 	cmp r1, #0
 	beq .L_02056618
 	add r0, r4, #0x18
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4, #0x70]
 	bl func_020466D0
 	mov r0, #0
@@ -7673,7 +7673,7 @@ Avatar_UnloadExtraPart: @ 0x020565B8
 	cmp r1, #0
 	beq .L_0205663C
 	add r0, r4, #0x18
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4, #0x74]
 	bl func_020466D0
 	mov r0, #0
@@ -7861,7 +7861,7 @@ Avatar_LoadHeadMotion: @ 0x02056824
 	str r0, [r5, #0xc]
 	mov r1, r0
 	add r0, r4, #0x14
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 	pop {r3, r4, r5, pc}
 
 	arm_func_start Avatar_FreeHeadMotion
@@ -7875,7 +7875,7 @@ Avatar_FreeHeadMotion: @ 0x02056884
 	strb r0, [r4, #8]
 	ldr r1, [r4, #0xc]
 	add r0, r2, #0x14
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4, #0xc]
 	bl func_020466D0
 	mov r0, #0
@@ -7902,7 +7902,7 @@ Avatar_RemoveBodyAnim: @ 0x020568E0
 	bx ip
 	.global data_020568EC
 data_020568EC: @ 0x020568EC
-	.word func_0205EB28
+	.word NNS_G3dRenderObjRemoveAnmObj
 
 	arm_func_start Avatar_SetNodeCallbacks
 Avatar_SetNodeCallbacks: @ 0x020568F0
@@ -7929,14 +7929,14 @@ Avatar_SetNodeCallbacks: @ 0x020568F0
 	mov r2, #0
 	mov r3, #6
 	str ip, [sp]
-	bl func_0205EB7C
+	bl NNS_G3dRenderObjSetCallBack
 	mov ip, #3
 	mov r1, r4
 	add r0, r5, #0x1c
 	mov r2, #0
 	mov r3, #6
 	str ip, [sp]
-	bl func_0205EB7C
+	bl NNS_G3dRenderObjSetCallBack
 	pop {r3, r4, r5, pc}
 	.global data_02056964
 data_02056964: @ 0x02056964
@@ -7969,7 +7969,7 @@ Avatar_BodyNodeCb: @ 0x02056974
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp, #4]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_020569B8:
 	ldr r0, data_020569F0
 	ldr r0, [r0]
@@ -7982,7 +7982,7 @@ Avatar_BodyNodeCb: @ 0x02056974
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	add sp, sp, #8
 	pop {r4, pc}
 	.global data_020569F0
@@ -8007,7 +8007,7 @@ Avatar_BodyNodeCbWithOther: @ 0x020569F4
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp, #8]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_02056A38:
 	ldr r0, data_02056A9C
 	ldr r0, [r0]
@@ -8019,7 +8019,7 @@ Avatar_BodyNodeCbWithOther: @ 0x020569F4
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp, #4]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_02056A64:
 	ldr r0, data_02056A9C
 	ldr r0, [r0]
@@ -8032,7 +8032,7 @@ Avatar_BodyNodeCbWithOther: @ 0x020569F4
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 	.global data_02056A9C
@@ -8066,7 +8066,7 @@ Avatar_HeadNodeCbWithOther: @ 0x02056AB0
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	mov r0, #0
 	str r0, [r4, #0x24]
 	strb r0, [r4, #0x92]
@@ -8111,7 +8111,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0xac]
 	lsr r1, r1, #0x10
-	bl func_020628A0
+	bl NNS_G3dMdlSetMdlDiffAll
 	ldr r1, [r6, #0x110]
 	ldr r0, [r6, #0x114]
 	mul r2, r1, r5
@@ -8127,7 +8127,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0xac]
 	lsr r1, r1, #0x10
-	bl func_02062920
+	bl NNS_G3dMdlSetMdlEmiAll
 	ldr r1, [r6, #0x78]
 	ldr r0, [r6, #0x7c]
 	mul r2, r1, r5
@@ -8143,7 +8143,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0x20]
 	lsr r1, r1, #0x10
-	bl func_020628A0
+	bl NNS_G3dMdlSetMdlDiffAll
 	ldr r0, [r6, #0x84]
 	ldr r3, [r6, #0x88]
 	mul r1, r0, r5
@@ -8158,7 +8158,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0x20]
 	lsr r1, r1, #0x10
-	bl func_02062920
+	bl NNS_G3dMdlSetMdlEmiAll
 	ldr r0, [r6, #0x1b0]
 	cmp r0, #0
 	beq .L_02056CCC
@@ -8177,7 +8177,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0x13c]
 	lsr r1, r1, #0x10
-	bl func_020628A0
+	bl NNS_G3dMdlSetMdlDiffAll
 	ldr r0, [r6, #0x1a8]
 	ldr r3, [r6, #0x1ac]
 	mul r1, r0, r5
@@ -8192,7 +8192,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0x13c]
 	lsr r1, r1, #0x10
-	bl func_02062920
+	bl NNS_G3dMdlSetMdlEmiAll
 .L_02056CCC:
 	ldr r0, [r6, #0x258]
 	cmp r0, #0
@@ -8214,7 +8214,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0x1e4]
 	lsr r1, r1, #0x10
-	bl func_020628A0
+	bl NNS_G3dMdlSetMdlDiffAll
 	ldr r0, [r6, #0x250]
 	ldr r3, [r6, #0x254]
 	mul r1, r0, r5
@@ -8229,7 +8229,7 @@ Avatar_SetTint: @ 0x02056B34
 	lsl r1, r0, #0x10
 	ldr r0, [r6, #0x1e4]
 	lsr r1, r1, #0x10
-	bl func_02062920
+	bl NNS_G3dMdlSetMdlEmiAll
 	pop {r4, r5, r6, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -8319,7 +8319,7 @@ Avatar_SetupPartTextures: @ 0x02056DE4
 	lsr r1, r0, #0x10
 	mov r0, r6
 	orr r1, r1, r2, lsl #16
-	bl func_0205ECB8
+	bl NNS_G3dPlttSetPlttKey
 	ldr r0, [sb, #0x298]
 	cmp r0, #0
 	beq .L_02056EEC
@@ -8349,17 +8349,17 @@ Avatar_SetupPartTextures: @ 0x02056DE4
 .L_02056EEC:
 	mov r0, r6
 	mov r1, #1
-	bl func_0205EBBC
+	bl NNS_G3dTexLoad
 	mov r0, r6
 	mov r1, #1
-	bl func_0205ECC0
+	bl NNS_G3dPlttLoad
 	mov r0, r8
 	bl func_020465B0
 .L_02056F0C:
 	mov r0, r8
 	bl NNS_G3dGetMdlSet
 	mov r1, r6
-	bl func_0205F144
+	bl NNS_G3dBindMdlSet
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
 	arm_func_start Avatar_ReleasePartTextures
@@ -8369,7 +8369,7 @@ Avatar_ReleasePartTextures: @ 0x02056F20
 	mov r4, r1
 	mov r0, r4
 	bl NNS_G3dGetMdlSet
-	bl func_0205F1B4
+	bl NNS_G3dReleaseMdlSet
 	mov r0, r4
 	bl NNS_G3dGetTex
 	mov r4, r0
@@ -9147,7 +9147,7 @@ func_02057888: @ 0x02057888
 	ldr r1, data_020578FC
 	add r0, r5, #8
 	ldr r4, [r1]
-	bl func_020851E4
+	bl DWC_CheckDirtyFlag
 	cmp r0, #0
 	beq .L_020578D8
 	mov r0, r5
@@ -9342,7 +9342,7 @@ func_02057AC4: @ 0x02057AC4
 	ldr r1, data_02057B50
 	mov r2, r0
 	str r0, [sp, #8]
-	bl func_0208B8E4
+	bl DWC_UpdateServersAsync
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	ldmeq sp!, {pc}
@@ -9713,7 +9713,7 @@ func_02057F80: @ 0x02057F80
 	bx ip
 	.global data_02057F88
 data_02057F88: @ 0x02057F88
-	.word func_0208B484
+	.word DWC_GetMyAID
 
 	arm_func_start func_02057F8C
 func_02057F8C: @ 0x02057F8C
@@ -9810,7 +9810,7 @@ func_02058098: @ 0x02058098
 	mov r6, #0
 	mov r5, #0x80
 .L_020580C8:
-	bl func_0208B484
+	bl DWC_GetMyAID
 	cmp r6, r0
 	beq .L_020580F0
 	mov r1, r7
@@ -9819,21 +9819,21 @@ func_02058098: @ 0x02058098
 	bl func_02096A78
 	mov r1, r4
 	and r0, r6, #0xff
-	bl func_02096938
+	bl DWC_SetRecvTimeoutTime
 .L_020580F0:
 	add r6, r6, #1
 	cmp r6, #4
 	add r7, r7, #0x80
 	blt .L_020580C8
 	ldr r0, data_02058140
-	bl func_02096A58
+	bl DWC_SetUserSendCallback
 	ldr r0, data_02058144
-	bl func_02096A38
+	bl DWC_SetUserRecvCallback
 	ldr r0, data_02058148
 	mov r1, #0
 	bl func_0208B620
 	ldr r0, data_0205814C
-	bl func_02096A18
+	bl DWC_SetUserRecvTimeoutCallback
 	mov r0, #6
 	bl func_02056FA0
 	mov r0, #4
@@ -9904,7 +9904,7 @@ func_020581B8: @ 0x020581B8
 	streq r1, [r0, #0x2c4]
 	ldr r0, data_020581EC
 	mov r1, #0
-	bl func_020960E8
+	bl DWC_StopSCMatchingAsync
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r0, #6
@@ -10199,12 +10199,12 @@ func_02058460: @ 0x02058460
 	ldrb r0, [r4]
 	cmp r0, #0xff
 	bne .L_020585D0
-	bl func_0208B3DC
+	bl DWC_GetAIDBitmap
 	ldr r1, [r4, #4]
 	mov r2, r7
 	bl func_02096AD0
 	mov r7, r0
-	bl func_0208B3DC
+	bl DWC_GetAIDBitmap
 	cmp r7, r0
 	beq .L_020585F4
 	mov r0, #0xe

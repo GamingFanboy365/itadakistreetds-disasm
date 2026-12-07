@@ -57,7 +57,7 @@ ov07_func_0224E7FC: @ 0x0224E7FC
 	rsb r2, r2, #0
 	add r3, r1, #0x1ec
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, r4
 	mov r1, #0x21
 	add r2, r4, #0x100
@@ -65,7 +65,7 @@ ov07_func_0224E7FC: @ 0x0224E7FC
 	bl func_02050064
 	ldr r0, [r4, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x88
@@ -77,7 +77,7 @@ ov07_func_0224E7FC: @ 0x0224E7FC
 	bl func_02050064
 	ldr r0, [r4, #0x98]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0xf4
@@ -124,7 +124,7 @@ ov07_func_0224E918: @ 0x0224E918
 	rsb r2, r2, #0
 	add r3, r1, #0x1ec
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224E93C:
 	add r0, r5, r4, lsl #2
@@ -213,7 +213,7 @@ ov07_func_0224EA28: @ 0x0224EA28
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r7, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	str r4, [sp]
 	mov r2, r6
 	mov r3, r5
@@ -222,7 +222,7 @@ ov07_func_0224EA28: @ 0x0224EA28
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r7, #0x98]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	pop {r3, r4, r5, r6, r7, pc}
 	.word 0x00FFFFFF
 	.word 0x00000003

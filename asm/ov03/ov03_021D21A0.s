@@ -373,10 +373,10 @@ ov03_func_021D25F0: @ 0x021D25F0
 	mov r4, #0
 	ldrh r5, [r0]
 	strh r4, [r0]
-	bl func_020138E4
+	bl WM_GetAllowedChannel
 	cmp r0, #0x8000
 	beq .L_021D261C
-	bl func_02013904
+	bl WM_GetLinkLevel
 	mov r4, r0
 .L_021D261C:
 	ldr r2, ov03_data_021D26A8
@@ -1469,7 +1469,7 @@ ov03_func_021D3208: @ 0x021D3208
 .L_021D3378:
 	add r0, r5, #3
 	mov r1, #4
-	bl func_02002444
+	bl FX_ModS32
 	add r8, sp, #0xd
 	ldrb r1, [r8, r5]
 	mov r2, #0
@@ -5074,7 +5074,7 @@ ov03_data_021D603C: @ 0x021D603C
 ov03_func_021D6040: @ 0x021D6040
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_02002FE4
+	bl GX_DispOff
 	ldr r1, ov03_data_021D6094
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
@@ -5102,7 +5102,7 @@ ov03_func_021D6098: @ 0x021D6098
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl func_02002FB0
+	bl GX_VBlankIntr
 	mov r0, #1
 	bl GX_SetBankForBG
 	mov r0, #2
@@ -5120,7 +5120,7 @@ ov03_func_021D6098: @ 0x021D6098
 	mov r1, #0
 	bic r2, r2, #0xe000
 	str r2, [r3]
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	mov r3, #0x4000000
 	ldr r2, [r3]
 	ldr r0, ov03_data_021D6354
@@ -5156,7 +5156,7 @@ ov03_func_021D6098: @ 0x021D6098
 	str ip, [r1]
 	mov r1, #0x3f
 	mov r2, #0x10
-	bl func_02004614
+	bl G2x_SetBlendBrightness_
 	mov r0, #0x80
 	bl GX_SetBankForSubBG
 	mov r0, #0x100
@@ -5172,7 +5172,7 @@ ov03_func_021D6098: @ 0x021D6098
 	str r0, [r1]
 	ldr r0, ov03_data_021D6384
 	mov r1, #0
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	ldr r3, ov03_data_021D6380
 	ldr r0, ov03_data_021D6354
 	ldr r1, [r3]
@@ -5207,7 +5207,7 @@ ov03_func_021D6098: @ 0x021D6098
 	mov r1, #0x3f
 	mov r2, #0x10
 	str ip, [r3]
-	bl func_02004614
+	bl G2x_SetBlendBrightness_
 	ldr r3, ov03_data_021D635C
 	ldr r2, ov03_data_021D6360
 	ldrh r1, [r3]
@@ -5264,13 +5264,13 @@ ov03_func_021D6098: @ 0x021D6098
 	bl ov03_func_021EEB8C
 	bl ov03_func_021EEDEC
 	bl ov03_func_021ECDFC
-	bl func_02003020
+	bl GX_DispOn
 	ldr r2, ov03_data_021D6380
 	mov r0, #1
 	ldr r1, [r2]
 	orr r1, r1, #0x10000
 	str r1, [r2]
-	bl func_02002FB0
+	bl GX_VBlankIntr
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021D6350
@@ -5357,7 +5357,7 @@ ov03_func_021D63B4: @ 0x021D63B4
 	mov r0, #0
 	ldrh r1, [r2]
 	strh r0, [r2]
-	bl func_02002FE4
+	bl GX_DispOff
 	ldr r1, ov03_data_021D647C
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
@@ -5367,19 +5367,19 @@ ov03_func_021D63B4: @ 0x021D63B4
 	bne .L_021D63F0
 	bl OS_Terminate
 .L_021D63F0:
-	bl func_0200978C
+	bl OS_IsAlarmAvailable
 	cmp r0, #0
 	bne .L_021D6400
 	bl OS_Terminate
 .L_021D6400:
 	mov r0, #0
-	bl func_02002FB0
+	bl GX_VBlankIntr
 	bl func_02002E38
 	mvn r0, #0
-	bl func_0200D488
+	bl FS_Init
 	bl TP_Init
-	bl func_02010C7C
-	bl func_02002FE4
+	bl RTC_Init
+	bl GX_DispOff
 	ldr r1, ov03_data_021D647C
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
@@ -8085,7 +8085,7 @@ ov03_func_021D836C: @ 0x021D836C
 	mov r1, #3
 	ldrb r0, [r0]
 	add r0, r0, #2
-	bl func_02002444
+	bl FX_ModS32
 	ldr r1, ov03_data_021D83F8
 	strb r0, [r1]
 	b .L_021D83B8
@@ -8094,7 +8094,7 @@ ov03_func_021D836C: @ 0x021D836C
 	mov r1, #3
 	ldrb r0, [r0]
 	add r0, r0, #1
-	bl func_02002444
+	bl FX_ModS32
 	ldr r1, ov03_data_021D83F8
 	strb r0, [r1]
 .L_021D83B8:

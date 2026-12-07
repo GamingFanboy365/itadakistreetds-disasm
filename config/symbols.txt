@@ -73,7 +73,7 @@ arm9 0200A534 MIi_CpuCopy32              # (src, dst, size) 32-bit copy loop
 arm9 0200A520 MIi_CpuClear32                  # (data, dest, size) stm loop
 arm9 0200A564 MIi_CpuClearFast           # (value, dst, size) 32-byte stm fill
 arm9 0200A604 MI_Copy36B                 # 9-word copy (used by G3_MultMtx33)
-arm9 0200D61C File_ReadCore              # (file, dst, len, async)
+arm9 0200D61C FSi_ReadFileCore              # [A] pokeheartgold NitroSDK/NitroSystem byte match; (file, dst, len, async)
 
 # --- C library -------------------------------------------------------------
 arm9 02024BA0 strlen
@@ -86,8 +86,8 @@ arm9 020323E4 Mem_AllocRounded2          # identical to Mem_AllocRounded (separa
 arm9 02032364 Mem_Free                   # (ptr), NULL-safe, IRQs off
 arm9 020323F8 Mem_FreeThunk              # tail-calls Mem_Free
 arm9 02032324 Mem_AllocAligned           # (size, align) from heap at [0x0219C6D0], IRQs off
-arm9 0205C604 Heap_AllocAligned          # (heap, size, align)
-arm9 0205C794 Heap_Free                  # (heap, ptr); block header at ptr-0x10
+arm9 0205C604 NNS_FndAllocFromExpHeapEx          # [A] pokeheartgold NitroSDK/NitroSystem byte match; (heap, size, align)
+arm9 0205C794 NNS_FndFreeToExpHeap                  # [A] pokeheartgold NitroSDK/NitroSystem byte match; (heap, ptr); block header at ptr-0x10
 
 # --- local wireless (WH-style helper) --------------------------------------
 arm9 0204CC40 Wireless_SetSysState       # logs "%s -> %s" via a debug callback
@@ -175,8 +175,8 @@ arm9 02004A3C G3X_GetClipMtx             # GXSTAT busy -> -1, else copy CLIPMTX_
 arm9 02009D80 MI_SetWramBank             # byte write to WRAMCNT (0x04000247)
 
 # --- hardware helpers without a documented SDK name ----------------------------
-arm9 02003174 Vram_MapBanksToLcdc        # for each bit 0-8 set, VRAMCNT_A..I = 0x80 (LCDC, enabled)
-arm9 02003114 Vram_ResetAllBanks         # zeroes bank-owner table at 0x020CE3E4 and VRAMCNT_A..I
+arm9 02003174 GX_VRAMCNT_SetLCDC_        # [A] pokeheartgold NitroSDK/NitroSystem byte match; for each bit 0-8 set, VRAMCNT_A..I = 0x80 (LCDC, enabled)
+arm9 02003114 GX_InitGXState         # [A] pokeheartgold NitroSDK/NitroSystem byte match; zeroes bank-owner table at 0x020CE3E4 and VRAMCNT_A..I
 arm9 0200BBEC PXI_SendWordByFifo           # (tag, data, err) -> IPCFIFOSEND; -1 FIFO error, -2 full, 0 ok
 
 # --- SDK: VRAM bank control (GX_SetBankFor*/ResetBankFor*/DisableBankFor* exist in the
@@ -198,13 +198,13 @@ arm9 02003C78 GX_SetBankForSubBG
 arm9 02003D20 GX_SetBankForSubOBJ
 arm9 02003D90 GX_SetBankForSubBGExtPltt
 arm9 02003E10 GX_SetBankForSubOBJExtPltt
-arm9 02003E90 Vram_ResetBankEntry          # (u16 *entry): moves its banks to LCDC; returns old mask
+arm9 02003E90 resetBankForX_          # [A] pokeheartgold NitroSDK/NitroSystem byte match; (u16 *entry): moves its banks to LCDC; returns old mask
 arm9 02003EC4 GX_ResetBankForBGExtPltt     # clears DISPCNT bit 30 first
 arm9 02003EE8 GX_ResetBankForOBJExtPltt
 arm9 02003F0C GX_ResetBankForTex
 arm9 02003F20 GX_ResetBankForTexPltt
 arm9 02003F34 GX_ResetBankForSubOBJExtPltt
-arm9 02003F5C Vram_DisableBankEntry        # (u16 *entry): VRAMCNT=0 for its banks; returns old mask
+arm9 02003F5C disableBankForX_        # [A] pokeheartgold NitroSDK/NitroSystem byte match; (u16 *entry): VRAMCNT=0 for its banks; returns old mask
 arm9 0200403C GX_DisableBankForBG
 arm9 02004050 GX_DisableBankForOBJ
 arm9 02004064 GX_DisableBankForBGExtPltt
@@ -233,7 +233,7 @@ arm9 02010174 PMi_SetLCDPower           # (sw, ...) PM_SetLCDPower body; 7-tick 
 # --- DMA / IPC internals (no documented SDK name) -------------------------------
 arm9 01FF8524 Dma_SetParams                # (ch, src, dst, ctrl) IRQs off; ch 0 gets a dummy re-trigger
 arm9 01FF85B8 Dma_SetParamsNoIrqGuard      # same, without disabling IRQs
-arm9 0200A12C Dma_CheckAutoModeConflict    # OS_Terminate if another channel uses a clashing auto mode
+arm9 0200A12C MIi_CheckAnotherAutoDMA    # [A] pokeheartgold NitroSDK/NitroSystem byte match; OS_Terminate if another channel uses a clashing auto mode
 arm9 0200BA7C PXI_InitFifo                 # IPC FIFO init, recv IRQ (bit 18) handler
 arm9 0200BC74 PXIi_HandlerRecvFifoNotEmpty
 
@@ -2634,7 +2634,7 @@ arm9 020A85C4 SOC_Accept                           # [A] pokediamond SOC_soc.s, 
 arm9 020A8654 SOC_GetResolver                      # [A] pokediamond SOC_soc.s, 30 insns
 arm9 020A86CC SOC_GetHostID                        # [A] pokediamond SOC_soc.s, 17 insns
 arm9 020A8710 SOC_GetSockName                      # [A] pokediamond SOC_soc.s, 39 insns
-arm9 020A87AC SOC_GetHostByAddr                    # [A] pokediamond SOC_soc.s, 51 insns
+arm9 020A87AC SOC_GetHostByName                    # [B] NitroWiFi soc.c: calls SOCL_Resolve, which only SOC_GetHostByName does (pokediamond calls this SOC_GetHostByAddr)
 arm9 020A8890 SOC_SendTo                           # [A] pokediamond SOC_soc.s, 34 insns
 arm9 020A8940 SOC_RecvFrom                         # [A] pokediamond SOC_soc.s, 39 insns
 arm9 020A8A04 SOC_Connect                          # [A] pokediamond SOC_soc.s, 24 insns
@@ -4505,3 +4505,873 @@ ov00 021D80BC SceneBoard_InitObjects         # File_LoadToHeap / Knce_LoadFile o
 ov00 021D89A8 SceneBoard_FreeObjects         # every *_Free / *_FreeFile(s), Mem_Free, BoardRes_FreeMiseIcon, BoardRes_FreeWinnerKnce; caller SceneBoard_Exit
 ov00 021D864C SceneBoard_LoadObjGfx          # (screens): BoardRes_LoadObjChars(screens), func_0205308C, for bit 1 calls vtable [0] of each loaded object; SceneBoard_Init passes 3
 ov00 021D84E8 SceneBoard_SaveObjGfxFlags      # (screens): bit 1 copies +8 to +0xC of each object (read back by SceneBoard_LoadObjGfx), ov00_func_021FCDD4, ov00_func_021E76E8; SceneBoard_Exit passes 3
+
+# ===== arm9: NitroSDK / NitroSystem / NitroDWC / NitroWiFi matches ([A] = byte match against pret asm or prebuilt libraries, [B] = source calls/constants/order) =====
+# --- NitroSDK card
+arm9 0201170C CARDi_SetTask   # [A] card_common.c, masked byte match, unique (15 insns; hg)
+arm9 02011748 CARDi_LockResource   # [A] card_common.c, masked byte match, unique (33 insns; hg)
+arm9 020117CC CARDi_UnlockResource   # [A] card_common.c, masked byte match, unique (35 insns; hg)
+arm9 02011858 CARDi_InitCommon   # [B] card_common.c, fills card_common.c-order gap; calls CARDi_OnFifoRecv, DC_FlushRange, MI_CpuCopy8, MIi_CpuClearFast, OS_CreateThread, OS_WakeupThreadDirect, PXI_SetFifoRecvCallback
+arm9 0201195C CARD_IsEnabled   # [B] card_common.c, fills card_common.c-order gap; no calls, order only
+arm9 0201196C CARD_CheckEnabled   # [A] card_common.c, masked byte match, unique (6 insns; hg)
+arm9 02011984 CARD_Enable   # [B] card_common.c, fills card_common.c-order gap; no calls, order only
+arm9 02011994 CARDi_WaitAsync   # [A] card_common.c, masked byte match, unique (19 insns; hg)
+arm9 020119E0 CARDi_TryWaitAsync   # [A] card_common.c, masked byte match, unique (7 insns; hg)
+arm9 020119FC CARD_GetResultCode   # [A] card_common.c, masked byte match, unique (5 insns; hg+pd)
+arm9 02011A10 CARD_SetThreadPriority   # [B] card_common.c, OS_DisableInterrupts, OS_SetThreadPriority, OS_RestoreInterrupts
+arm9 02011A4C CARD_LockRom   # [A] card_common.c, masked byte match, unique (7 insns; hg)
+arm9 02011A68 CARD_UnlockRom   # [A] card_common.c, masked byte match, unique (7 insns; hg)
+arm9 02011A84 CARD_LockBackup   # [B] card_common.c, CARDi_LockResource(id, CARD_TARGET_BACKUP=2); after CARD_UnlockRom
+arm9 02011A94 CARD_UnlockBackup   # [B] card_common.c, CARDi_UnlockResource(id, 2); differs: older SDK, no CARD_TryWaitBackupAsync check
+arm9 02011AA4 CARD_GetRomHeader   # [B] card_common.c, returns HW_CARD_ROM_HEADER 0x027FFA80
+arm9 02011AB0 CARDi_IdentifyBackupCore   # [B] card_spi.c, MI_CpuFill8 + backup spec timeouts 5000/68000/160000; placed before card_backup.c (older SDK layout)
+arm9 02011D28 CARDi_RequestStreamCommandCore   # [B] card_backup.c, called by CARDi_RequestStreamCommand; CARDi_Request, CARD_GetBackupSectorSize, DC_FlushRange/InvalidateRange, MI_CpuCopy8
+arm9 02011F00 CARDi_RequestStreamCommand   # [A] card_backup.c, masked byte match, unique (58 insns; hg)
+arm9 02011FE8 CARD_GetBackupSectorSize   # [A] card_backup.c, masked byte match, unique (5 insns; hg+pd+plat)
+arm9 02011FFC CARD_GetBackupPageSize   # [B] card_backup.c, fills card_backup.c-order gap; no calls, order only
+arm9 02012010 CARD_IdentifyBackup   # [A] card_backup.c, masked byte match, unique (78 insns; hg)
+arm9 02012160 CARDi_ReadFromCache   # [A] card_rom.c, masked byte match, unique (35 insns; hg+plat)
+arm9 020121EC CARDi_SetRomOp   # [A] card_rom.c, masked byte match, unique (24 insns; hg+plat)
+arm9 0201224C CARDi_SetCardDma   # [A] card_rom.c, masked byte match, unique (21 insns; hg+plat)
+arm9 020122A0 CARDi_OnReadCard   # [A] card_rom.c, masked byte match, unique (52 insns; hg+plat)
+arm9 02012370 CARDi_TryReadCardDma   # [B] card_rom.c, fills card_rom.c-order gap; calls CARDi_OnReadCard, CARDi_SetCardDma, DC_InvalidateRange, DC_StoreRange, DC_WaitWriteBufferEmpty, IC_InvalidateRange, OS_DisableInterrupts, OS_EnableIrqMask, OS_ResetRequestIrqMask, OS_RestoreInterrupts, OS_SetIrqFunction
+arm9 020124D4 CARDi_ReadCard   # [B] card_rom.c, fills card_rom.c-order gap; calls CARDi_ReadFromCache
+arm9 020125BC CARDi_ReadRomIDCore   # [A] card_rom.c, masked byte match, unique (23 insns; hg+plat)
+arm9 02012618 CARDi_ReadRomSyncCore   # [A] card_rom.c, masked byte match, unique (38 insns; hg+plat)
+arm9 020126B0 CARDi_ReadRom   # [A] card_rom.c, masked byte match, unique (62 insns; hg+plat)
+arm9 020127A8 CARD_Init   # [A] card_rom.c, masked byte match, unique (25 insns; plat)
+arm9 02012824 CARDi_OnFifoRecv   # [A] card_request.c, masked byte match, unique (13 insns; hg+plat)
+arm9 02012858 CARDi_TaskThread   # [B] card_request.c, fills card_request.c-order gap; calls OS_DisableInterrupts, OS_RestoreInterrupts, OS_SleepThread
+arm9 020128B0 CARDi_Request   # [A] card_request.c, masked byte match, unique (85 insns; hg+plat)
+arm9 02012A04 CARD_InitPulledOutCallback   # [A] card_pullOut.c, masked byte match, unique (11 insns; hg+plat)
+arm9 02012A30 CARDi_PulledOutCallback   # [A] card_pullOut.c, masked byte match, unique (21 insns; hg+plat)
+arm9 02012A84 CARD_SetPulledOutCallback   # [B] card_pullOut.c, fills card_pullOut.c-order gap; no calls, order only
+arm9 02012A94 CARD_IsPulledOut   # [B] card_pullOut.c, fills card_pullOut.c-order gap; no calls, order only
+arm9 02012AA4 CARD_TerminateForPulledOut   # [B] card_pullOut.c, fills card_pullOut.c-order gap; calls OS_SpinWait, OS_Terminate, PM_ForceToPowerOff
+arm9 02012B10 CARDi_CheckPulledOutCore   # [A] card_pullOut.c, masked byte match, unique (24 insns; hg+plat)
+# --- NitroSDK ctrdg
+arm9 0201FC84 CTRDG_IsOptionCartridge   # [A] ctrdg.c, masked byte match, unique (10 insns; hg+plat)
+arm9 0201FCC4 CTRDG_IsExisting   # [A] ctrdg.c, masked byte match, unique (67 insns; hg+plat)
+arm9 0201FE4C CTRDGi_LockByProcessor   # [B] ctrdg.c, OS_ReadOwnerOfLockWord on HW_CTRDG_LOCK_BUF, OS_TryLockCartridge
+arm9 0201FEA8 CTRDGi_UnlockByProcessor   # [A] ctrdg.c, masked byte match, unique (9 insns; hg+plat)
+arm9 0201FECC CTRDGi_SendtoPxi   # [B] ctrdg.c, PXI_SendWordByFifo retry loop with OSi_WaitByLoop
+arm9 0201FF1C CTRDG_Enable   # [A] ctrdg.c, masked byte match, unique (18 insns; hg+plat)
+arm9 0201FF64 CTRDG_Init   # [A] ctrdg_proc.c, masked byte match, unique (45 insns; hg+plat)
+arm9 02020018 CTRDGi_InitModuleInfo   # [B] ctrdg_proc.c, fills ctrdg_proc.c-order gap; calls CTRDG_IsExisting, CTRDGi_ChangeLatestAccessCycle, CTRDGi_LockByProcessor, CTRDGi_RestoreAccessCycle, CTRDGi_SendtoPxi, CTRDGi_UnlockByProcessor, DC_FlushAll, DC_InvalidateRange, MI_DmaCopy16, MIi_CpuCopy32, OS_SetIrqMask
+arm9 0202020C CTRDGi_CallbackForInitModuleInfo   # [A] ctrdg_proc.c, masked byte match, unique (11 insns; hg+plat)
+arm9 02020238 CTRDGi_PulledOutCallback   # [A] ctrdg_proc.c, masked byte match, unique (23 insns; hg+plat)
+arm9 02020294 CTRDG_TerminateForPulledOut   # [A] ctrdg_proc.c, masked byte match, unique (5 insns; hg+plat)
+arm9 020202BC CTRDGi_InitTaskThread   # [A] ctrdg_task.c, masked byte match, unique (35 insns; hg+plat)
+arm9 02020348 CTRDGi_InitTaskInfo   # [A] ctrdg_task.c, masked byte match, unique (5 insns; hg+pd+plat)
+arm9 0202035C CTRDGi_TaskThread   # [A] ctrdg_task.c, masked byte match, unique (60 insns; hg+plat)
+# --- NitroSDK dgt
+arm9 0200E9A4 DGTi_Hash2ProcessMessageBlock   # [B] hash2.c, loop calling DGTi_hash2_arm4_small per 64-byte block; selected by DGT_SetOverlayTableMode
+arm9 0200EDC8 DGT_SetOverlayTableMode   # [B] hash2.c, sets mode flag and selects DGTi_Hash2ProcessMessageBlock vs DGTi_hash2_arm4_small
+arm9 0200EE08 HmacCalc   # [A] hmac.c, masked byte match, unique (132 insns; pd); pd calls it DGTi_Hash2CalcHmac/MATHi_CalcHMAC; called by DGT_Hash2CalcHmac, calls the hash funcs through pointers like dgt hmac.c HmacCalc
+# --- NitroSDK fs
+arm9 0200BD8C FSi_ReleaseCommand   # [A] fs_command.c, masked byte match, unique (23 insns; hg+plat)
+arm9 0200BDE8 FSi_TranslateCommand   # [A] fs_command.c, masked byte match, unique (100 insns; hg+plat)
+arm9 0200BF78 FSi_StrNICmp   # [A] fs_command_default.c, masked byte match, unique (20 insns; hg+plat)
+arm9 0200BFC8 FSi_ReadTable   # [A] fs_command_default.c, masked byte match, unique (48 insns; hg+plat)
+arm9 0200C0BC FSi_ReadFileCommand   # [A] fs_command_default.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0200C0E8 FSi_WriteFileCommand   # [A] fs_command_default.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0200C114 FSi_SeekDirCommand   # [A] fs_command_default.c, masked byte match, unique (38 insns; hg+plat)
+arm9 0200C1AC FSi_ReadDirCommand   # [A] fs_command_default.c, masked byte match, unique (75 insns; hg+plat)
+arm9 0200C2D8 FSi_FindPathCommand   # [A] fs_command_default.c, masked byte match, unique (121 insns; hg+plat)
+arm9 0200C4BC FSi_GetPathCommand   # [A] fs_command_default.c, masked byte match, unique (235 insns; hg+plat)
+arm9 0200C868 FSi_OpenFileFastCommand   # [A] fs_command_default.c, masked byte match, unique (32 insns; hg+plat)
+arm9 0200C918 FSi_GetPackedName   # [A] fs_archive.c, masked byte match, unique (22 insns; hg+plat)
+arm9 0200C970 FSi_ReadMemCallback   # [A] fs_archive.c, masked byte match, unique (7 insns; hg+plat)
+arm9 0200C98C FSi_WriteMemCallback   # [A] fs_archive.c, masked byte match, unique (8 insns; hg+plat)
+arm9 0200C9AC FSi_ReadMemoryCore   # [B] fs_archive.c, fills fs_archive.c-order gap; calls MI_CpuCopy8
+arm9 0200C9C4 FSi_NextCommand   # [A] fs_archive.c, masked byte match, unique (133 insns; hg+plat)
+arm9 0200CBD8 FSi_ExecuteAsyncCommand   # [A] fs_archive.c, masked byte match, unique (37 insns; hg+plat)
+arm9 0200CC6C FSi_ExecuteSyncCommand   # [A] fs_archive.c, masked byte match, unique (17 insns; hg+plat)
+arm9 0200CCB0 FSi_SendCommand   # [A] fs_archive.c, masked byte match, unique (105 insns; hg+plat)
+arm9 0200CE54 FS_InitArchive   # [A] fs_archive.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0200CE80 FS_FindArchive   # [A] fs_archive.c, masked byte match, unique (16 insns; hg+plat)
+arm9 0200CEC0 FS_RegisterArchiveName   # [A] fs_archive.c, masked byte match, unique (45 insns; hg+plat)
+arm9 0200CF74 FS_ReleaseArchiveName   # [A] fs_archive.c, masked byte match, unique (33 insns; hg+plat)
+arm9 0200CFF8 FS_LoadArchive   # [A] fs_archive.c, masked byte match, unique (28 insns; hg+plat)
+arm9 0200D068 FS_UnloadArchive   # [A] fs_archive.c, masked byte match, unique (48 insns; hg+plat)
+arm9 0200D128 FS_LoadArchiveTables   # [A] fs_archive.c, masked byte match, unique (73 insns; hg+plat)
+arm9 0200D24C FS_UnloadArchiveTables   # [A] fs_archive.c, masked byte match, unique (35 insns; hg+plat)
+arm9 0200D2D8 FS_SuspendArchive   # [A] fs_archive.c, masked byte match, unique (39 insns; hg+plat)
+arm9 0200D374 FS_ResumeArchive   # [A] fs_archive.c, masked byte match, unique (28 insns; hg+plat)
+arm9 0200D404 FS_NotifyArchiveAsyncEnd   # [A] fs_archive.c, masked byte match, unique (33 insns; hg+plat)
+arm9 0200D488 FS_Init   # [A] fs_file.c, masked byte match, unique (10 insns; hg+plat)
+arm9 0200D4D8 FSi_FindPath   # [A] fs_file.c, masked byte match, unique (81 insns; hg+plat)
+arm9 0200D6D8 FS_OpenFileDirect   # [A] fs_file.c, masked byte match, unique (18 insns; hg+plat)
+arm9 0200D814 FS_WaitAsync   # [A] fs_file.c, masked byte match, unique (48 insns; hg+plat)
+arm9 0200D8D4 FS_CancelFile   # [B] fs_file.c, fills fs_file.c-order gap; calls OS_DisableInterrupts, OS_RestoreInterrupts
+arm9 0200D91C FS_ReadFileAsync   # [B] fs_file.c, fills fs_file.c-order gap; no calls, order only
+arm9 0200D9A8 FS_ChangeDir   # [A] fs_file.c, masked byte match, unique (22 insns; hg+plat)
+arm9 0200DA00 FSi_OnRomReadDone   # [A] fs_rom.c, masked byte match, unique (9 insns; hg+plat)
+arm9 0200DA24 FSi_ReadRomCallback   # [A] fs_rom.c, masked byte match, unique (18 insns; hg+plat)
+arm9 0200DA6C FSi_WriteDummyCallback   # [B] fs_rom.c, fills fs_rom.c-order gap; no calls, order only
+arm9 0200DA74 FSi_RomArchiveProc   # [A] fs_rom.c, masked byte match, unique (27 insns; hg+plat)
+arm9 0200DAE0 FSi_ReadDummyCallback   # [B] fs_rom.c, fills fs_rom.c-order gap; no calls, order only
+arm9 0200DAE8 FSi_EmptyArchiveProc   # [B] fs_rom.c, fills fs_rom.c-order gap; no calls, order only
+arm9 0200DAF0 FSi_InitRom   # [A] fs_rom.c, masked byte match, unique (82 insns; hg+plat)
+arm9 0200DC38 FS_TryLoadTable   # [A] fs_rom.c, masked byte match, unique (8 insns; hg+nlib+plat); also identical to a DWC prebuilt trampoline; sits in fs_rom block
+arm9 0200DC88 FSi_GetOverlayBinarySize   # [A] fs_overlay.c, masked byte match, unique (7 insns; hg+plat)
+arm9 0200DCA4 FS_ClearOverlayImage   # [A] fs_overlay.c, masked byte match, unique (15 insns; hg+plat)
+arm9 0200DCE0 FS_GetOverlayFileID   # [A] fs_overlay.c, masked byte match, unique (10 insns; hg+plat)
+arm9 0200DD08 FSi_LoadOverlayInfoCore   # [A] fs_overlay.c, masked byte match, unique (62 insns; hg+plat)
+arm9 0200DE00 FS_LoadOverlayInfo   # [A] fs_overlay.c, masked byte match, unique (63 insns; hg+plat)
+arm9 0200DEFC FS_LoadOverlayImage   # [A] fs_overlay.c, masked byte match, unique (36 insns; hg+plat)
+arm9 0200DF8C FSi_CompareDigest   # [A] fs_overlay.c, masked byte match, unique (37 insns; hg+plat)
+arm9 0200E020 FS_StartOverlay   # [A] fs_overlay.c, masked byte match, unique (61 insns; hg)
+arm9 0200E114 FS_EndOverlay   # [A] fs_overlay.c, masked byte match, unique (60 insns; hg+plat)
+arm9 0200E204 FS_UnloadOverlayImage   # [B] fs_overlay.c, fills fs_overlay.c-order gap; calls FS_EndOverlay
+arm9 0200E214 FS_LoadOverlay   # [A] fs_overlay.c, masked byte match, unique (21 insns; hg+plat)
+arm9 0200E268 FS_UnloadOverlay   # [A] fs_overlay.c, masked byte match, unique (19 insns; hg+plat)
+# --- NitroSDK fx
+arm9 02000FA4 MTX_Inverse33   # [A] fx_mtx33.c, masked byte match, unique (188 insns; hg+plat)
+arm9 02001294 MTX_Concat33   # [A] fx_mtx33.c, masked byte match, unique (136 insns; hg+plat)
+arm9 020015C0 MTX_Inverse43   # [A] fx_mtx43.c, masked byte match, unique (227 insns; hg+plat)
+arm9 0200194C MTX_Concat43   # [A] fx_mtx43.c, masked byte match, unique (181 insns; hg+plat)
+arm9 02001C80 MTX_Concat44   # [A] fx_mtx44.c, masked byte match, unique (409 insns; hg+plat)
+arm9 020022E4 FX_Div   # [A] fx_cp.c, masked byte match, unique (4 insns; hg+nlib+plat); body identical to FX_Div and FX_Inv; calls FX_DivAsync so FX_Div
+arm9 02002408 FX_DivS32   # [A] fx_cp.c, masked byte match, unique (15 insns; hg+plat)
+arm9 02002444 FX_ModS32   # [A] fx_cp.c, masked byte match, unique (15 insns; hg+plat)
+arm9 020027F8 FX_SinFx64c_internal   # [A] fx_trig.c, masked byte match, unique (58 insns; hg+plat)
+arm9 020028E0 FX_CosFx64c_internal   # [A] fx_trig.c, masked byte match, unique (51 insns; hg+plat)
+arm9 020029AC FX_SinFx64c   # [A] fx_trig.c, masked byte match, unique (38 insns; hg+plat)
+arm9 02002A44 FX_CosFx64c   # [A] fx_trig.c, masked byte match, unique (37 insns; hg+plat)
+arm9 02002C90 FX_Atan2Idx   # [A] fx_atanidx.c, masked byte match, unique (106 insns; hg+plat)
+# --- NitroSDK gx
+arm9 02002E3C GX_Init   # [A] gx.c, masked byte match, unique (83 insns; hg)
+arm9 02002F88 GX_SetVCountEqVal   # [B] gx.c, DISPSTAT: keeps low 6 bits, (val&0xff)<<8 | (val&0x100)>>1
+arm9 02002FB0 GX_VBlankIntr   # [A] gx.c, masked byte match, unique (13 insns; hg+plat)
+arm9 02002FE4 GX_DispOff   # [A] gx.c, masked byte match, unique (15 insns; hg)
+arm9 02003020 GX_DispOn   # [A] gx.c, masked byte match, unique (18 insns; hg)
+arm9 020030EC GXx_SetMasterBrightness_   # [A] gx.c, masked byte match, unique (10 insns; hg+plat)
+arm9 02004614 G2x_SetBlendBrightness_   # [A] g2.c, masked byte match, unique (10 insns; hg+plat)
+arm9 0200463C G2x_SetBlendBrightnessExt_   # [A] g2.c, masked byte match, unique (18 insns; plat)
+arm9 02004684 G2x_ChangeBlendBrightness_   # [A] g2.c, masked byte match, unique (17 insns; hg+plat)
+arm9 0200471C G3X_Init   # [A] g3x.c, masked byte match, unique (67 insns; hg+plat)
+arm9 02004828 G3X_Reset   # [A] g3x.c, masked byte match, unique (27 insns; hg+plat)
+arm9 02004894 G3X_ClearFifo   # [A] g3x.c, masked byte match, unique (10 insns; hg+plat)
+arm9 020048BC G3X_InitMtxStack   # [A] g3x.c, masked byte match, unique (38 insns; hg+plat)
+arm9 02004954 G3X_ResetMtxStack   # [A] g3x.c, masked byte match, unique (36 insns; hg+plat)
+arm9 020049E4 G3X_SetFog   # [A] g3x.c, masked byte match, unique (22 insns; hg+plat)
+arm9 02004A6C G3X_GetVectorMtx   # [A] g3x.c, masked byte match, unique (12 insns; hg+plat)
+arm9 02004AB4 G3X_SetFogTable   # [A] g3x.c, masked byte match, unique (5 insns; hg+plat); 5 insns; neighbour G3X_SetEdgeColorTable (g3x.c)
+arm9 02004AC8 G3X_SetToonTable   # [B] g3x.c, fills g3x.c-order gap; calls MIi_CpuCopy16
+arm9 02004AE0 G3X_SetClearColor   # [A] g3x.c, masked byte match, unique (10 insns; hg+plat)
+arm9 02004B08 G3X_InitTable   # [A] g3x.c, masked byte match, unique (40 insns; hg+plat)
+arm9 02004BA8 G3X_GetMtxStackLevelPV   # [A] g3x.c, masked byte match, unique (12 insns; hg+plat)
+arm9 02004BD8 G3X_GetMtxStackLevelPJ   # [A] g3x.c, masked byte match, unique (12 insns; hg+plat)
+arm9 02005E38 GX_BeginLoadTex   # [A] gx_load3d.c, masked byte match, unique (23 insns; hg)
+arm9 02005E94 GX_LoadTex   # [A] gx_load3d.c, masked byte match, unique (80 insns; hg+plat)
+arm9 02005FD4 GX_EndLoadTex   # [A] gx_load3d.c, masked byte match, unique (19 insns; hg+plat)
+arm9 02006020 GX_BeginLoadTexPltt   # [A] gx_load3d.c, masked byte match, unique (13 insns; hg+plat)
+arm9 02006054 GX_LoadTexPltt   # [A] gx_load3d.c, masked byte match, unique (27 insns; hg+plat)
+arm9 020060C0 GX_EndLoadTexPltt   # [A] gx_load3d.c, masked byte match, unique (17 insns; hg+plat)
+# --- NitroSDK init
+arm9 0200093C INITi_CpuClear32   # [B] crt0.c, fills crt0.c-order gap; no calls, order only
+# --- NitroSDK math
+arm9 02020490 MATHi_CRC8InitTable   # [A] crc.c, masked byte match, unique (16 insns; hg+plat)
+arm9 020204D0 MATHi_CRC8Update   # [A] crc.c, masked byte match, unique (14 insns; hg+plat)
+arm9 02020508 MATHi_CRC16InitTableRev   # [A] crc.c, masked byte match, unique (17 insns; hg+plat)
+arm9 0202054C MATHi_CRC16UpdateRev   # [A] crc.c, masked byte match, unique (16 insns; hg+plat)
+arm9 0202058C MATHi_CRC32InitTableRev   # [A] crc.c, masked byte match, unique (16 insns; hg+plat)
+arm9 020205CC MATHi_CRC32UpdateRev   # [A] crc.c, masked byte match, unique (15 insns; hg+plat)
+arm9 02020608 MATH_CalcCRC8   # [A] crc.c, masked byte match, unique (10 insns; hg+plat)
+arm9 02020630 MATH_CalcCRC16   # [A] crc.c, masked byte match, unique (10 insns; hg+plat)
+arm9 02020658 MATH_CalcCRC32   # [A] crc.c, masked byte match, unique (11 insns; hg+plat)
+# --- NitroSDK mb
+arm9 02017CA0 IsChildAidValid   # [A] mb_parent.c, masked byte match, unique (7 insns; hg)
+arm9 02017CBC MBi_calc_nextsendblock   # [A] mb_parent.c, masked byte match, unique (4 insns; hg)
+arm9 0201B548 mystrlen   # [A] mb_gameinfo.c, masked byte match, unique (10 insns; hg)
+arm9 0201DA40 MBi_IsTaskBusy   # [A] mb_task.c, masked byte match, unique (6 insns; hg)
+arm9 0201DA58 MBi_InitTaskInfo   # [A] mb_task.c, masked byte match, unique (5 insns; hg)
+# --- NitroSDK mi
+arm9 02009D90 MI_DmaFill32   # [A] mi_dma.c, masked byte match, unique (32 insns; hg+plat)
+arm9 02009EEC MI_DmaFill32Async   # [A] mi_dma.c, masked byte match, unique (49 insns; hg+plat)
+arm9 0200A0B0 MI_StopDma   # [A] mi_dma.c, masked byte match, unique (31 insns; hg+plat)
+arm9 0200A1B0 MIi_CheckDma0SourceAddress   # [A] mi_dma.c, masked byte match, unique (21 insns; hg+plat)
+arm9 0200A204 MI_SendGXCommandAsync   # [A] mi_dma_gxcommand.c, masked byte match, unique (62 insns; hg+plat)
+arm9 0200A2FC MIi_FIFOCallback   # [A] mi_dma_gxcommand.c, masked byte match, unique (43 insns; hg+plat)
+arm9 0200A3A8 MIi_DMACallback   # [A] mi_dma_gxcommand.c, masked byte match, unique (24 insns; hg+plat)
+arm9 0200A408 MI_SendGXCommandAsyncFast   # [A] mi_dma_gxcommand.c, masked byte match, unique (46 insns; hg+plat)
+arm9 0200A4C0 MIi_DMAFastCallback   # [A] mi_dma_gxcommand.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0200A8E0 MIi_CardDmaCopy32   # [A] mi_dma_card.c, masked byte match, unique (29 insns; hg+plat)
+arm9 0200A954 MI_Init   # [A] mi_init.c, masked byte match, unique (6 insns; hg+plat)
+# --- NitroSDK os
+arm9 02006218 OSi_IrqDma0   # [B] os_irqTable.c, fills os_irqTable.c-order gap; calls OSi_IrqCallback
+arm9 020062C8 OS_SetIrqStackChecker   # [A] os_interrupt.c, masked byte match, unique (13 insns; plat)
+arm9 02006598 OS_InitIrqTable   # [A] os_interrupt.c, masked byte match, unique (6 insns; pd+plat); pd+plat; last of the reversed os_interrupt.c block; pd libVCT also has an identical body (vct_finish_ssp)
+arm9 02006644 OS_ReadOwnerOfLockWord   # [B] os_spinLock.c, fills os_spinLock.c-order gap; no calls, order only
+arm9 0200667C OS_UnlockCard   # [B] os_spinLock.c, HW_CARD_LOCK_BUF, calls OS_UnlockByWord with OSi_FreeCardBus
+arm9 02006698 OS_LockCard   # [B] os_spinLock.c, HW_CARD_LOCK_BUF, calls OS_LockByWord with OSi_AllocateCardBus
+arm9 020066E4 OS_TryLockCartridge   # [B] os_spinLock.c, HW_CTRDG_LOCK_BUF, calls OSi_DoTryLockByWord with OSi_AllocateCartridgeBus
+arm9 02006704 OS_UnlockCartridge   # [B] os_spinLock.c, HW_CTRDG_LOCK_BUF, calls OSi_DoUnlockByWord with OSi_FreeCartridgeBus
+arm9 020067A4 OS_UnlockByWord   # [B] os_spinLock.c, tail-calls OSi_DoUnlockByWord; called by OS_UnlockCard
+arm9 020067B4 OSi_DoUnlockByWord   # [B] os_spinLock.c, pd placeholder FUN_020CA2B8; disable/restore interrupts (both IRQ and IRQ+FIQ variants)
+arm9 02006844 OS_LockByWord   # [B] os_spinLock.c, tail-calls OSi_DoLockByWord; called by OS_LockCard
+arm9 02006854 OSi_DoLockByWord   # [B] os_spinLock.c, pd placeholder FUN_020CA358; loops OSi_DoTryLockByWord + OSi_WaitByLoop (SVC)
+arm9 02007454 OSi_IdleThreadProc   # [B] os_thread.c, OS_EnableInterrupts then OS_Halt loop
+arm9 0200792C OS_KillThreadWithPriority   # [B] os_thread.c, static OSi_KillThreadWithPriority inlined into it (OS_InitContext, OS_SetThreadPriority, OSi_ExitThread)
+arm9 020079DC OS_KillThread   # [B] os_thread.c, calls OS_GetThreadPriority then OS_KillThreadWithPriority
+arm9 02007AF4 OSi_ExitThread   # [A] os_thread.c, masked byte match, unique (17 insns; pd); pd placeholder OSi_ExitThread_Destroy2; source static OSi_ExitThread (calls destructor then OSi_ExitThread_Destroy)
+arm9 02008218 OS_GetConsoleType   # [A] os_emulator.c, masked byte match, unique (6 insns; plat)
+arm9 02008A0C OS_GetInitArenaHi   # [B] os_arena.c, fills os_arena.c-order gap; calls OS_GetConsoleType
+arm9 0200978C OS_IsAlarmAvailable   # [B] os_alarm.c, returns OSi_UseAlarm
+# --- NitroSDK rtc
+arm9 02010C7C RTC_Init   # [B] external.c, PXI_Init, PXI_IsCallbackReady, PXI_SetFifoRecvCallback(RtcCommonCallback)
+arm9 02010CE8 RTC_GetDateAsync   # [B] external.c, RTCi_ReadRawDateAsync under lock
+arm9 02010D58 RTC_GetDate   # [B] external.c, GetDateAsync(RtcGetResultCallback)+RtcWaitBusy
+arm9 02010D90 RTC_GetTimeAsync   # [B] external.c, RTCi_ReadRawTimeAsync under lock
+arm9 02010E04 RTC_GetTime   # [B] external.c, GetTimeAsync(RtcGetResultCallback)+RtcWaitBusy
+arm9 02010E3C RTC_GetDateTimeAsync   # [B] external.c, RTCi_ReadRawDateTimeAsync under lock
+arm9 02010EB8 RTC_GetDateTime   # [B] external.c, GetDateTimeAsync(RtcGetResultCallback)+RtcWaitBusy
+arm9 02010EF0 RtcCommonCallback   # [B] external.c, PXI callback registered by RTC_Init; RtcBCD2HEX, RTC_GetDayOfWeek, RTCi_WriteRawStatus2Async
+arm9 02011440 RtcBCD2HEX   # [A] external.c, masked byte match, unique (28 insns; hg+plat)
+arm9 020114B0 RtcGetResultCallback   # [B] external.c, stores result into rtc work
+arm9 020114C0 RtcWaitBusy   # [A] external.c, masked byte match, unique (6 insns; hg+pd+plat); body identical to MicWaitBusy (mic.c); sits between RtcBCD2HEX and RtcSendPxiCommand
+arm9 02011518 RtcSendPxiCommand   # [A] internal.c, masked byte match, unique (10 insns; hg+plat)
+arm9 02011540 RTC_ConvertDateToDay   # [A] convert.c, masked byte match, unique (37 insns; hg)
+arm9 020115D4 RTCi_ConvertTimeToSecond   # [A] convert.c, masked byte match, unique (6 insns; hg+plat)
+arm9 020115EC RTC_ConvertDateTimeToSecond   # [A] convert.c, masked byte match, unique (25 insns; hg+plat)
+arm9 02011650 RTC_GetDayOfWeek   # [A] convert.c, masked byte match, unique (47 insns; hg+plat)
+# --- NitroSDK spi
+arm9 0200FEE4 PM_DeletePostSleepCallback   # [B] pm.c, PMi_DeleteList(&post list 0x020D0504; PM_GoSleepMode uses it after wake); reversed pm.c order
+arm9 0200FEFC PM_DeletePreSleepCallback   # [B] pm.c, PMi_DeleteList(&pre list 0x020D04FC); reversed pm.c order
+arm9 0200FF14 PM_AppendPostSleepCallback   # [B] pm.c, PMi_AppendList(&post list 0x020D0504); reversed pm.c order
+arm9 0200FF2C PM_PrependPreSleepCallback   # [B] pm.c, PMi_PrependList(&pre list 0x020D04FC); reversed pm.c order
+arm9 0201001C PM_GetLEDPattern   # [B] pm.c, fills pm.c-order gap; calls PM_GetLEDPatternAsync, PMi_WaitBusy
+arm9 020100A8 PMi_SendLEDPatternCommand   # [B] pm.c, fills pm.c-order gap; calls PMi_SendLEDPatternCommandAsync, PMi_WaitBusy
+arm9 0201054C PM_GetBattery   # [B] pm.c, calls PMi_ReadRegister
+arm9 02010690 PM_SetBackLight   # [B] pm.c, calls PM_SetBackLightAsync, PMi_WaitBusy, PMi_DummyCallback
+arm9 0201075C PMi_SetLED   # [B] pm.c, fills pm.c-order gap; calls PMi_SetLEDAsync, PMi_WaitBusy
+arm9 02010800 PMi_ReadRegister   # [B] pm.c, calls PMi_ReadRegisterAsync, PMi_WaitBusy, PMi_DummyCallback
+arm9 02010BE4 PMi_DummyCallback   # [B] pm.c, fills pm.c-order gap; no calls, order only
+# --- NitroSDK wm
+arm9 02012BC0 WM_Init   # [A] wm_system.c, masked byte match, unique (11 insns; hg+plat)
+arm9 02012BEC WmInitCore   # [A] wm_system.c, masked byte match, unique (121 insns; hg+plat)
+arm9 02012DD0 WM_Finish   # [A] wm_system.c, masked byte match, unique (28 insns; hg+plat)
+arm9 02012E40 WMi_SetCallbackTable   # [A] wm_system.c, masked byte match, unique (6 insns; hg+plat)
+arm9 02012E58 WmGetCommandBuffer4Arm7   # [A] wm_system.c, masked byte match, unique (22 insns; hg+plat)
+arm9 02012EB0 WMi_SendCommand   # [A] wm_system.c, masked byte match, unique (43 insns; hg+plat)
+arm9 02012F5C WMi_SendCommandDirect   # [A] wm_system.c, masked byte match, unique (28 insns; hg+plat)
+arm9 02012FCC WMi_GetSystemWork   # [A] wm_system.c, masked byte match, unique (4 insns; hg+nlib+plat); 4 insns; neighbours WMi_SendCommandDirect/WMi_CheckIdle also matched from wm_system.c
+arm9 02012FF8 WMi_CheckIdle   # [A] wm_system.c, masked byte match, unique (18 insns; hg+plat)
+arm9 02013040 WMi_CheckStateEx   # [A] wm_system.c, masked byte match, unique (37 insns; hg+plat)
+arm9 020130D4 WmReceiveFifo   # [A] wm_system.c, masked byte match, unique (235 insns; hg)
+arm9 02013480 WmClearFifoRecvFlag   # [A] wm_system.c, masked byte match, unique (7 insns; hg+plat)
+arm9 0201349C WMi_GetStatusAddress   # [A] wm_system.c, masked byte match, unique (9 insns; hg+plat)
+arm9 020134C0 WM_GetAID   # [A] wm_system.c, masked byte match, unique (12 insns; hg+plat)
+arm9 020134F0 WM_GetConnectedAIDs   # [A] wm_system.c, masked byte match, unique (12 insns; hg+plat)
+arm9 02013568 WM_SetIndCallback   # [A] wm_sync.c, masked byte match, unique (17 insns; hg+plat)
+arm9 020135AC WM_SetPortCallback   # [A] wm_sync.c, masked byte match, unique (54 insns; hg+plat)
+arm9 02013684 WM_ReadStatus   # [B] wm_sync.c, fills wm_sync.c-order gap; calls DC_InvalidateRange, MIi_CpuCopyFast, WMi_CheckInitialized, WMi_GetSystemWork
+arm9 020136D0 WM_GetMPSendBufferSize   # [A] wm_sync.c, masked byte match, unique (27 insns; hg+plat)
+arm9 0201373C WM_GetMPReceiveBufferSize   # [A] wm_sync.c, masked byte match, unique (49 insns; hg+plat)
+arm9 02013800 WM_ReadMPData   # [A] wm_sync.c, masked byte match, unique (57 insns; hg+plat)
+arm9 020138E4 WM_GetAllowedChannel   # [A] wm_sync.c, masked byte match, unique (8 insns; hg+plat)
+arm9 02013904 WM_GetLinkLevel   # [A] wm_sync.c, masked byte match, unique (36 insns; hg+plat)
+arm9 02013994 WM_GetDispersionBeaconPeriod   # [A] wm_sync.c, masked byte match, unique (36 insns; hg+plat)
+arm9 02013A24 WM_GetDispersionScanPeriod   # [A] wm_sync.c, masked byte match, unique (37 insns; hg+plat)
+arm9 02013AB8 WM_GetOtherElements   # [A] wm_sync.c, masked byte match, unique (86 insns; hg+plat)
+arm9 02013C10 WM_GetNextTgid   # [A] wm_sync.c, masked byte match, unique (29 insns; hg+plat)
+arm9 02013CE4 WM_Disable   # [A] wm_standard.c, masked byte match, unique (16 insns; hg+plat)
+arm9 02013D24 WM_PowerOn   # [A] wm_standard.c, masked byte match, unique (16 insns; hg+plat)
+arm9 02013D64 WM_PowerOff   # [A] wm_standard.c, masked byte match, unique (16 insns; hg+plat)
+arm9 02013DA4 WMi_InitializeEx   # [B] wm_standard.c, WM_Init, WMi_SetCallbackTable, WMi_SendCommand (WM_Initialize not present)
+arm9 02013E00 WM_Reset   # [A] wm_standard.c, masked byte match, unique (14 insns; hg+plat)
+arm9 02013E38 WM_End   # [A] wm_standard.c, masked byte match, unique (16 insns; hg+plat)
+arm9 02013E78 WM_SetParentParameter   # [A] wm_standard.c, masked byte match, unique (55 insns; hg+plat)
+arm9 02013FA4 WMi_StartParentEx   # [A] wm_standard.c, masked byte match, unique (23 insns; hg+plat)
+arm9 02014000 WM_StartParent   # [B] wm_standard.c, fills wm_standard.c-order gap; calls WMi_StartParentEx
+arm9 02014010 WM_EndParent   # [A] wm_standard.c, masked byte match, unique (16 insns; hg+plat)
+arm9 02014050 WM_StartScan   # [A] wm_standard.c, masked byte match, unique (59 insns; hg+plat)
+arm9 0201413C WM_StartScanEx   # [A] wm_standard.c, masked byte match, unique (84 insns; hg+plat)
+arm9 0201428C WM_EndScan   # [A] wm_standard.c, masked byte match, unique (16 insns; hg+plat)
+arm9 020142CC WM_StartConnectEx   # [A] wm_standard.c, masked byte match, unique (51 insns; hg+plat)
+arm9 02014398 WM_Disconnect   # [A] wm_standard.c, masked byte match, unique (58 insns; hg+plat)
+arm9 02014480 WMi_StartMP   # [B] wm_mp.c, MP buffer size checks (WM_GetMPReceive/SendBufferSize) + WMi_SendCommandDirect; after WM_Disconnect
+arm9 020145E0 WM_StartMPEx   # [B] wm_mp.c, tmpParam.mask 0x1E03 then WMi_StartMP
+arm9 02014680 WM_StartMP   # [B] wm_mp.c, tmpParam mask FREQ|MIN_FREQ then WMi_StartMP
+arm9 020146E8 WM_SetMPParameter   # [B] wm_mp.c, WMi_CheckInitialized, CpuCopy32 param, WMi_SendCommandDirect
+arm9 0201475C WM_SetMPFrequency   # [B] wm_mp.c, param.mask=3, minFrequency=frequency=arg, calls WM_SetMPParameter
+arm9 020147A0 WM_SetMPDataToPortEx   # [B] wm_mp.c, DC_StoreRange of send data + WMi_SendCommand; wm_mp.c order
+arm9 020148DC WM_EndMP   # [A] wm_mp.c, masked byte match, unique (28 insns; hg+plat)
+arm9 0201494C WM_StartDCF   # [A] wm_dcf.c, masked byte match, unique (40 insns; hg+plat)
+arm9 020149EC WM_SetDCFData   # [A] wm_dcf.c, masked byte match, unique (51 insns; hg+plat)
+arm9 02014AB8 WM_EndDCF   # [A] wm_dcf.c, masked byte match, unique (27 insns; hg+plat)
+arm9 02014B24 WM_StartDataSharing   # [A] wm_ds.c, masked byte match, unique (149 insns; hg+plat)
+arm9 02014D78 WM_EndDataSharing   # [A] wm_ds.c, masked byte match, unique (18 insns; hg+plat)
+arm9 02014DC0 WM_StepDataSharing   # [A] wm_ds.c, masked byte match, unique (210 insns; hg+plat)
+arm9 02015108 WmDataSharingSetDataCallback   # [A] wm_ds.c, masked byte match, unique (54 insns; hg+plat)
+arm9 020151E0 WmDataSharingReceiveCallback_Parent   # [A] wm_ds.c, masked byte match, unique (75 insns; hg+plat)
+arm9 0201530C WmDataSharingReceiveCallback_Child   # [A] wm_ds.c, masked byte match, unique (61 insns; hg+plat)
+arm9 02015400 WmDataSharingReceiveData   # [A] wm_ds.c, masked byte match, unique (51 insns; hg+plat)
+arm9 020154CC WmDataSharingSendDataSet   # [A] wm_ds.c, masked byte match, unique (85 insns; hg+plat)
+arm9 02015620 WM_GetSharedDataAddress   # [A] wm_ds.c, masked byte match, unique (21 insns; hg+plat)
+arm9 02015674 WmGetSharedDataAddress   # [A] wm_ds.c, masked byte match, unique (12 insns; hg+plat)
+arm9 020156A4 WM_StartKeySharing   # [A] wm_ks.c, masked byte match, unique (7 insns; hg+plat)
+arm9 020156CC WM_SetWEPKey   # [A] wm_etc.c, masked byte match, unique (29 insns; hg+plat)
+arm9 02015740 WM_SetWEPKeyEx   # [A] wm_etc.c, masked byte match, unique (31 insns; hg+plat)
+arm9 020157BC WM_SetGameInfo   # [A] wm_etc.c, masked byte match, unique (46 insns; hg+plat)
+arm9 02015874 WM_SetBeaconIndication   # [A] wm_etc.c, masked byte match, unique (20 insns; hg+plat)
+arm9 020158C4 WM_SetLifeTime   # [A] wm_etc.c, masked byte match, unique (24 insns; hg+plat)
+arm9 02015924 WM_MeasureChannel   # [A] wm_etc.c, masked byte match, unique (30 insns; hg+plat)
+arm9 0201599C WM_SetEntry   # [A] wm_etc.c, masked byte match, unique (19 insns; hg+plat)
+# --- NitroSystem fnd
+arm9 0205BDC8 NNS_FndAppendListObject   # [A] list.c, masked byte match, unique (21 insns; hg+plat)
+arm9 0205BE1C NNS_FndPrependListObject   # [A] list.c, masked byte match, unique (20 insns; hg+plat)
+arm9 0205BE6C NNS_FndInsertListObject   # [A] list.c, masked byte match, unique (25 insns; hg+plat)
+arm9 0205BED0 NNS_FndRemoveListObject   # [A] list.c, masked byte match, unique (24 insns; hg+plat)
+arm9 0205C034 NNSi_FndInitHeapHead   # [A] heapcommon.c, masked byte match, unique (31 insns; hg+plat)
+arm9 0205C0C8 GetRegionOfMBlock   # [A] expheap.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0205C0F4 RemoveMBlock   # [A] expheap.c, masked byte match, unique (10 insns; hg+plat)
+arm9 0205C11C InsertMBlock   # [A] expheap.c, masked byte match, unique (12 insns; hg+plat)
+arm9 0205C14C InitMBlock   # [A] expheap.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0205C178 InitExpHeap   # [A] expheap.c, masked byte match, unique (29 insns; hg+plat)
+arm9 0205C1EC AllocUsedBlockFromFreeBlock   # [B] expheap.c, fills expheap.c-order gap; calls GetRegionOfMBlock, InitMBlock, InsertMBlock, RemoveMBlock
+arm9 0205C36C expheap_AllocFromHead   # [A] expheap.c, masked byte match, unique (45 insns; hg+plat)
+arm9 0205C420 expheap_AllocFromTail   # [A] expheap.c, masked byte match, unique (44 insns; hg+plat)
+arm9 0205C4D0 RecycleRegion   # [A] expheap.c, masked byte match, unique (60 insns; hg+plat)
+arm9 0205C5C0 NNS_FndCreateExpHeapEx   # [A] expheap.c, masked byte match, unique (14 insns; hg+plat)
+arm9 0205C634 NNS_FndResizeForMBlockExpHeap   # [A] expheap.c, masked byte match, unique (88 insns; hg+plat)
+arm9 0205C87C InitFrameHeap   # [A] frameheap.c, masked byte match, unique (18 insns; hg+plat)
+arm9 0205C8C4 frameheap_AllocFromHead   # [A] frameheap.c, masked byte match, unique (23 insns; hg+plat)
+arm9 0205C920 frameheap_AllocFromTail   # [A] frameheap.c, masked byte match, unique (22 insns; hg+plat)
+arm9 0205C978 FreeHead   # [A] frameheap.c, masked byte match, unique (5 insns; hg+plat)
+arm9 0205C98C FreeTail   # [A] frameheap.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0205C9B8 NNS_FndCreateFrmHeapEx   # [A] frameheap.c, masked byte match, unique (14 insns; hg+plat)
+arm9 0205C9F0 NNS_FndDestroyFrmHeap   # [B] frameheap.c, fills frameheap.c-order gap; calls NNSi_FndFinalizeHeap
+arm9 0205C9FC NNS_FndAllocFromFrmHeapEx   # [A] frameheap.c, masked byte match, unique (13 insns; hg+plat)
+arm9 0205CA30 NNS_FndFreeToFrmHeap   # [A] frameheap.c, masked byte match, unique (11 insns; hg+plat)
+arm9 0205CA5C NNS_FndRecordStateForFrmHeap   # [A] frameheap.c, masked byte match, unique (20 insns; hg+plat)
+arm9 0205CAAC NNS_FndFreeByStateToFrmHeap   # [A] frameheap.c, masked byte match, unique (20 insns; hg+plat)
+arm9 0205CAFC PopMBlock   # [A] unitheap.c, masked byte match, unique (6 insns; hg+plat)
+arm9 0205CB14 NNS_FndAllocFromUnitHeap   # [A] unitheap.c, masked byte match, unique (16 insns; hg+plat)
+arm9 0205CB54 NNS_FndFreeToUnitHeap   # [A] unitheap.c, masked byte match, unique (4 insns; hg+plat)
+arm9 0205CB64 AllocatorAllocForExpHeap   # [B] allocator.c, calls NNS_FndAllocFromExpHeapEx (existing name Heap_AllocAligned); allocator.c order
+arm9 0205CB78 AllocatorFreeForExpHeap   # [B] allocator.c, calls NNS_FndFreeToExpHeap (existing name Heap_Free); allocator.c order
+arm9 0205CB88 AllocatorAllocForFrmHeap   # [B] allocator.c, calls NNS_FndAllocFromFrmHeapEx; allocator.c order
+arm9 0205CB9C AllocatorFreeForFrmHeap   # [B] allocator.c, no-op free; allocator.c order
+arm9 0205CBA0 AllocatorAllocForUnitHeap   # [A] allocator.c, masked byte match, unique (8 insns; hg+plat)
+arm9 0205CBC0 AllocatorFreeForUnitHeap   # [B] allocator.c, fills allocator.c-order gap; calls NNS_FndFreeToUnitHeap
+arm9 0205CBD0 AllocatorAllocForSDKHeap   # [B] allocator.c, fills allocator.c-order gap; calls OS_AllocFromHeap
+arm9 0205CBEC AllocatorFreeForSDKHeap   # [B] allocator.c, fills allocator.c-order gap; calls OS_FreeToHeap
+arm9 0205CC08 NNS_FndAllocFromAllocator   # [A] allocator.c, masked byte match, unique (5 insns; hg+plat)
+arm9 0205CC1C NNS_FndFreeToAllocator   # [A] allocator.c, masked byte match, unique (5 insns; hg+plat)
+arm9 0205CC30 NNS_FndInitAllocatorForExpHeap   # [A] allocator.c, masked byte match, unique (6 insns; hg+plat)
+# --- NitroSystem g2d
+arm9 0205CC48 NNS_G2dFindBinaryBlock   # [A] g2d_Load.c, masked byte match, unique (18 insns; hg+plat)
+arm9 0205CC90 GetGlyphIndex   # [A] g2d_Font.c, masked byte match, unique (50 insns; hg+plat)
+arm9 0205CD98 NNS_G2dFontFindGlyphIndex   # [A] g2d_Font.c, masked byte match, unique (18 insns; hg+plat)
+arm9 0205CDE0 NNS_G2dFontGetCharWidthsFromIndex   # [B] g2d_Font.c, CWDH block lookup; g2d_Font.c order
+arm9 0205CE30 NNSi_G2dFontGetStringWidth   # [B] g2d_Font.c, char-width loop over string; g2d_Font.c order
+arm9 0205CEF4 NNSi_G2dFontGetTextHeight   # [B] g2d_Font.c, line count * lineFeed; g2d_Font.c order
+arm9 0205CF68 NNSi_G2dFontGetTextWidth   # [B] g2d_Font.c, max of per-line widths; g2d_Font.c order
+arm9 0205D000 GetCharIndex1D   # [A] g2d_CharCanvas.c, masked byte match, unique (62 insns; hg+plat)
+arm9 0205D114 ClearChar   # [A] g2d_CharCanvas.c, masked byte match, unique (78 insns; hg+plat)
+arm9 0205D24C LetterChar   # [A] g2d_CharCanvas.c, masked byte match, unique (144 insns; hg+plat)
+arm9 0205D48C DrawGlyphLine   # [B] g2d_CharCanvas.c, fills g2d_CharCanvas.c-order gap; calls LetterChar
+arm9 0205D620 DrawGlyph1D   # [B] g2d_CharCanvas.c, fills g2d_CharCanvas.c-order gap; calls GetCharIndex1D, LetterChar
+arm9 0205D82C ClearContinuous   # [A] g2d_CharCanvas.c, masked byte match, unique (20 insns; hg+plat)
+arm9 0205D87C ClearAreaLine   # [A] g2d_CharCanvas.c, masked byte match, unique (103 insns; hg+plat)
+arm9 0205DA18 ClearArea1D   # [A] g2d_CharCanvas.c, masked byte match, unique (125 insns; hg+plat)
+arm9 0205DC44 NNS_G2dCharCanvasDrawChar   # [B] g2d_CharCanvas.c, calls NNS_G2dFontFindGlyphIndex then the canvas vtable draw
+arm9 0205DD4C NNS_G2dCharCanvasInitForOBJ1D   # [B] g2d_CharCanvas.c, InitCharCanvas with OBJ1D vtable (DrawGlyph1D, ClearArea1D, ClearContinuous)
+arm9 0205DDEC NNS_G2dMapScrToCharText   # [A] g2d_CharCanvas.c, masked byte match, unique (44 insns; hg+plat)
+arm9 0205DE9C NNS_G2dMapScrToChar256x16Pltt   # [A] g2d_CharCanvas.c, masked byte match, unique (23 insns; hg+plat)
+arm9 0205DEF8 NNSi_G2dCalcRequiredOBJ   # [A] g2d_CharCanvas.c, masked byte match, unique (23 insns; hg+plat)
+arm9 0205DF54 NNS_G2dArrangeOBJ1D   # [A] g2d_CharCanvas.c, masked byte match, unique (190 insns; hg+plat)
+arm9 0205E24C NNSi_G2dTextCanvasDrawString   # [B] g2d_TextCanvas.c, per-char DrawChar loop; g2d_TextCanvas.c order
+arm9 0205E2F4 NNSi_G2dTextCanvasDrawTextAlign   # [B] g2d_TextCanvas.c, alignment flags then DrawString per line; file order
+arm9 0205E3DC NNSi_G2dTextCanvasDrawText   # [B] g2d_TextCanvas.c, calls text width/height helpers; file order
+arm9 0205E494 NNSi_G2dTextCanvasDrawTextRect   # [B] g2d_TextCanvas.c, rect alignment then DrawTextAlign; file order
+arm9 0205E544 NNSi_G2dGetUnpackedFont   # [B] g2d_NFT_load.c, NFTR signature check + unpack of FINF/CGLP/CWDH/CMAP offsets
+arm9 0205E698 NNSi_G2dUnpackNFT   # [A] g2d_NFT_load.c, masked byte match, unique (55 insns; hg+plat)
+arm9 0205E774 NNSi_G2dBitReaderRead   # [A] g2di_BitReader.c, masked byte match, unique (24 insns; hg+plat)
+# --- NitroSystem g3d
+arm9 0205E838 NNS_G3dAnmObjInit   # [B] kernel.c, dispatches through NNS_G3dAnmObjInitFuncArray
+arm9 0205E8C8 NNS_G3dRenderObjInit   # [A] kernel.c, masked byte match, unique (21 insns; hg+plat)
+arm9 0205E91C addLink_   # [A] kernel.c, masked byte match, unique (46 insns; hg+plat)
+arm9 0205E9D4 kernel_updateHintVec_   # [B] kernel.c, fills kernel.c-order gap; no calls, order only
+arm9 0205EA3C NNS_G3dRenderObjAddAnmObj   # [B] kernel.c, fills kernel.c-order gap; calls addLink_
+arm9 0205EAB4 removeLink_   # [A] kernel.c, masked byte match, unique (29 insns; hg+plat)
+arm9 0205EB28 NNS_G3dRenderObjRemoveAnmObj   # [A] kernel.c, masked byte match, unique (21 insns; hg+plat)
+arm9 0205EB7C NNS_G3dRenderObjSetCallBack   # [B] kernel.c, stores cbFunc (+0x20), cbCmd (+0x24), cbTiming (+0x25)
+arm9 0205EBBC NNS_G3dTexLoad   # [A] kernel.c, masked byte match, unique (46 insns; hg+plat)
+arm9 0205ECB8 NNS_G3dPlttSetPlttKey   # [B] kernel.c, fills kernel.c-order gap; no calls, order only
+arm9 0205ECC0 NNS_G3dPlttLoad   # [A] kernel.c, masked byte match, unique (20 insns; hg+plat)
+arm9 0205ED30 bindMdlTex_Internal_   # [B] kernel.c, tex dict walk, FX_Div for tex size scaling; kernel.c order
+arm9 0205EE24 releaseMdlTex_Internal_   # [B] kernel.c, clears tex bind flags; kernel.c order
+arm9 0205EEA0 NNS_G3dBindMdlTex   # [B] kernel.c, calls bindMdlTex_Internal_; kernel.c order
+arm9 0205EF48 NNS_G3dReleaseMdlTex   # [B] kernel.c, calls releaseMdlTex_Internal_; kernel.c order
+arm9 0205EFA8 bindMdlPltt_Internal_   # [B] kernel.c, pltt dict walk; kernel.c order
+arm9 0205F040 NNS_G3dBindMdlPltt   # [B] kernel.c, calls bindMdlPltt_Internal_; kernel.c order
+arm9 0205F0EC NNS_G3dReleaseMdlPltt   # [B] kernel.c, clears pltt bind flags; kernel.c order
+arm9 0205F144 NNS_G3dBindMdlSet   # [B] kernel.c, calls BindMdlTex+BindMdlPltt per model; kernel.c order
+arm9 0205F1B4 NNS_G3dReleaseMdlSet   # [B] kernel.c, calls ReleaseMdlTex+ReleaseMdlPltt per model; kernel.c order
+arm9 0205F208 NNS_G3dGlbInit   # [A] glbstate.c, masked byte match, unique (85 insns; hg)
+arm9 0205F35C NNS_G3dGlbFlushP   # [A] glbstate.c, masked byte match, unique (15 insns; hg)
+arm9 0205F398 NNS_G3dGlbFlushWVP   # [B] glbstate.c, MTX_Inverse33 of base rot, TEXIMAGE_PARAM op, sets FLUSH_WVP clears FLUSH_VP
+arm9 0205F478 NNS_G3dGlbSetBaseTrans   # [B] glbstate.c, copies vector to prmBaseTrans, clears 0xA4 flags
+arm9 0205F4A0 NNS_G3dGlbSetBaseScale   # [B] glbstate.c, copies vector to prmBaseScale (12 bytes after trans), clears 0xA4 flags
+arm9 0205F4C8 NNS_G3dGlbLightVector   # [A] glbstate.c, masked byte match, unique (15 insns; hg)
+arm9 0205F504 NNS_G3dGlbLightColor   # [A] glbstate.c, masked byte match, unique (5 insns; hg+pd)
+arm9 0205F518 NNS_G3dGlbGetInvV   # [A] glbstate.c, masked byte match, unique (17 insns; hg)
+arm9 0205F55C calcSrtCameraMtx_   # [A] glbstate.c, masked byte match, unique (22 insns; hg)
+arm9 0205F5B4 NNS_G3dGlbGetWV   # [B] glbstate.c, calls calcSrtCameraMtx_ then copies WV; glbstate.c order
+arm9 0205F5EC NNS_G3dGlbGetInvWV   # [B] glbstate.c, calls calcSrtCameraMtx_ then copies inverse WV; glbstate.c order
+arm9 0205F624 NNSi_G3dAnmBlendMat   # [B] anm.c, blend loop over anmObj list, 20 insns; differs: no numMapData check
+arm9 0205F6E4 NNSi_G3dAnmBlendJnt   # [B] anm.c, blend loop over joint anms; anm.c order
+arm9 0205FA3C G3dDrawInternal_Loop_   # [A] sbc.c, masked byte match, unique (18 insns; hg+plat)
+arm9 0205FA84 G3dDrawInternal_   # [B] sbc.c, fills sbc.c-order gap; calls G3dDrawInternal_Loop_, MIi_CpuClearFast
+arm9 0205FC00 sbc_updateHintVec_   # [B] sbc.c, fills sbc.c-order gap; no calls, order only
+arm9 0205FD94 NNSi_G3dFuncSbc_NODE   # [A] sbc.c, masked byte match, unique (95 insns; hg+plat)
+arm9 0205FF10 NNSi_G3dFuncSbc_MTX   # [A] sbc.c, masked byte match, unique (51 insns; hg+plat)
+arm9 0205FFDC NNSi_G3dFuncSbc_MAT_InternalDefault   # [B] sbc.c, fills sbc.c-order gap; no calls, order only
+arm9 0206042C NNSi_G3dFuncSbc_MAT   # [B] sbc.c, fills sbc.c-order gap; no calls, order only
+arm9 020604AC NNSi_G3dFuncSbc_SHP_InternalDefault   # [A] sbc.c, masked byte match, unique (53 insns; hg+plat)
+arm9 02060580 NNSi_G3dFuncSbc_SHP   # [B] sbc.c, fills sbc.c-order gap; no calls, order only
+arm9 020605EC NNSi_G3dFuncSbc_NODEDESC   # [B] sbc.c, fills sbc.c-order gap; calls NNS_G3dGeBufferOP_N
+arm9 02060A1C NNSi_G3dFuncSbc_BB   # [A] sbc.c, masked byte match, unique (194 insns; hg)
+arm9 02060D24 NNSi_G3dFuncSbc_BBY   # [A] sbc.c, masked byte match, unique (217 insns; hg)
+arm9 02061088 NNSi_G3dFuncSbc_NODEMIX   # [A] sbc.c, masked byte match, unique (471 insns; hg)
+arm9 020617E4 NNSi_G3dFuncSbc_CALLDL   # [A] sbc.c, masked byte match, unique (55 insns; hg+plat)
+arm9 020618C0 NNSi_G3dFuncSbc_POSSCALE   # [A] sbc.c, masked byte match, unique (28 insns; hg+plat)
+arm9 02061FC4 NNS_G3dGeFlushBuffer   # [A] gecom.c, masked byte match, unique (23 insns; hg+plat)
+arm9 02062020 NNS_G3dGeWaitSendDL   # [A] gecom.c, masked byte match, unique (6 insns; hg+plat)
+arm9 02062038 simpleUnlock_   # [B] gecom.c, *(volatile int *)arg = 0
+arm9 02062044 NNS_G3dGeSendDL   # [A] gecom.c, masked byte match, unique (45 insns; hg+plat)
+arm9 020620F8 NNS_G3dGeBufferOP_N   # [A] gecom.c, masked byte match, unique (57 insns; hg+plat)
+arm9 020621DC NNS_G3dGetCurrentMtx   # [A] util.c, masked byte match, unique (35 insns; hg+plat)
+arm9 02062268 NNS_G3dInit   # [A] util.c, masked byte match, unique (10 insns; hg+plat)
+arm9 0206261C NNS_G3dFreeAnmObj   # [B] mem.c, calls allocator free; mem.c order
+arm9 02062628 NNSi_G3dModifyPolygonAttrMask   # [B] model.c, matData polyAttr mask at +0x10; model.c order
+arm9 02062688 NNS_G3dMdlSetMdlDiff   # [B] model.c, diffAmb bits; model.c order
+arm9 02062754 NNS_G3dMdlSetMdlLightEnableFlag   # [B] model.c, polyAttr bits 0-3; model.c order
+arm9 02062790 NNS_G3dMdlSetMdlCullMode   # [B] model.c, polyAttr bits 6-7; model.c order
+arm9 020627CC NNS_G3dMdlGetMdlDiff   # [B] model.c, diffAmb low 15 bits; model.c order
+arm9 02062810 NNS_G3dMdlGetMdlAmb   # [B] model.c, diffAmb high bits; model.c order
+arm9 02062858 NNS_G3dMdlGetMdlEmi   # [B] model.c, specEmi +8; model.c order
+arm9 020628A0 NNS_G3dMdlSetMdlDiffAll   # [B] model.c, loop over materials calling SetMdlDiff; model.c order
+arm9 020628E0 NNS_G3dMdlSetMdlAmbAll   # [B] model.c, loop calling SetMdlAmb; model.c order
+arm9 02062920 NNS_G3dMdlSetMdlEmiAll   # [B] model.c, loop calling SetMdlEmi; model.c order
+arm9 02062960 NNS_G3dMdlSetMdlLightEnableFlagAll   # [B] model.c, loop calling SetMdlLightEnableFlag; model.c order
+arm9 020629A0 NNS_G3dMdlSetMdlCullModeAll   # [B] model.c, loop calling SetMdlCullMode; model.c order
+arm9 020629E0 NNS_G3dGetResDataByName   # [B] res_struct_accessor.c, patricia-tree dict lookup returning data ptr
+arm9 02062B1C NNS_G3dGetResDictIdxByName   # [B] res_struct_accessor.c, dict lookup returning index
+arm9 02062CE4 NNSi_G3dGetTexPatAnmFV   # [A] res_struct_accessor_anm.c, masked byte match, unique (29 insns; hg+plat)
+arm9 02062D74 NNSi_G3dAnmObjInitNsBca   # [A] nsbca.c, masked byte match, unique (31 insns; hg+plat)
+arm9 02062DF0 NNSi_G3dAnmCalcNsBca   # [A] nsbca.c, masked byte match, unique (15 insns; hg+plat)
+arm9 02062E2C getMdlTrans_   # [B] nsbca.c, in nsbca.c order after NNSi_G3dAnmCalcNsBca
+arm9 02062E94 getMdlScale_   # [B] nsbca.c, in nsbca.c order
+arm9 02062EF8 getMdlRot_   # [B] nsbca.c, in nsbca.c order; calls MI_Zero36B
+arm9 02063048 getJntSRTAnmResult_   # [A] nsbca.c, masked byte match, unique (237 insns; hg+plat)
+arm9 020633FC getTransData_   # [A] nsbca.c, masked byte match, unique (88 insns; hg+plat)
+arm9 0206355C getTransDataEx_   # [A] nsbca.c, masked byte match, unique (87 insns; hg+plat)
+arm9 020636B8 getScaleData_   # [A] nsbca.c, masked byte match, unique (125 insns; hg+plat)
+arm9 020638AC getScaleDataEx_   # [A] nsbca.c, masked byte match, unique (101 insns; hg+plat)
+arm9 02063A40 getRotData_   # [B] nsbca.c, fills nsbca.c-order gap; calls VEC_Normalize, getRotDataByIdx_
+arm9 02063E48 getRotDataEx_   # [B] nsbca.c, fills nsbca.c-order gap; calls VEC_Normalize, getRotDataByIdx_
+arm9 0206417C getRotDataByIdx_   # [A] nsbca.c, masked byte match, unique (91 insns; hg)
+arm9 020642E8 GetMatColAnmValue_   # [A] nsbma.c, masked byte match, unique (90 insns; hg+plat)
+arm9 02064450 GetMatColAnmuAlphaValue_   # [A] nsbma.c, masked byte match, unique (59 insns; hg+plat)
+arm9 020646A0 GetTexSRTAnmVectorVal_   # [A] nsbta.c, masked byte match, unique (64 insns; hg+plat)
+arm9 020647A0 GetTexSRTAnmSinCosVal_   # [A] nsbta.c, masked byte match, unique (67 insns; hg+plat)
+arm9 020648AC GetTexSRTAnm_   # [B] nsbta.c, fills nsbta.c-order gap; calls GetTexSRTAnmSinCosVal_, GetTexSRTAnmVectorVal_
+arm9 02064A28 NNSi_G3dAnmCalcNsBta   # [A] nsbta.c, masked byte match, unique (17 insns; hg+plat)
+arm9 02064C24 NNSi_G3dAnmCalcNsBtp   # [A] nsbtp.c, masked byte match, unique (29 insns; hg+plat)
+arm9 02064CE4 NNSi_G3dAnmCalcNsBva   # [A] nsbva.c, masked byte match, unique (14 insns; hg+plat)
+arm9 02064D1C NNSi_G3dSendJointSRTBasic   # [A] basic.c, masked byte match, unique (31 insns; hg+plat)
+arm9 02064D98 NNSi_G3dGetJointScaleBasic   # [A] basic.c, masked byte match, unique (16 insns; hg+plat)
+arm9 02064DD8 NNSi_G3dSendJointSRTMaya   # [A] maya.c, masked byte match, unique (49 insns; hg+plat)
+arm9 02064E9C NNSi_G3dGetJointScaleMaya   # [A] maya.c, masked byte match, unique (84 insns; hg)
+arm9 02064FEC NNS_G3D_maya_texmtxCalc_flag_   # [A] maya.c, masked byte match, unique (66 insns; hg+plat)
+arm9 020650F4 NNS_G3D_maya_texmtxCalc_flagS_   # [B] maya.c, texmtxCalc table 0x020BF94C slot; maya.c static
+arm9 020651B8 NNS_G3D_maya_texmtxCalc_flagR_   # [B] maya.c, texmtxCalc table 0x020BF94C slot; maya.c static
+arm9 02065274 NNS_G3D_maya_texmtxCalc_flagT_   # [A] maya.c, masked byte match, unique (56 insns; hg+plat)
+arm9 02065354 NNS_G3D_maya_texmtxCalc_flagTS_   # [B] maya.c, texmtxCalc table 0x020BF94C slot; maya.c static
+arm9 02065400 NNS_G3D_maya_texmtxCalc_flagTR_   # [B] maya.c, texmtxCalc table 0x020BF94C slot; maya.c static
+arm9 02065440 NNS_G3D_maya_texmtxCalc_flagTRS_   # [B] maya.c, texmtxCalc table 0x020BF94C slot; maya.c static
+arm9 02065464 NNSi_G3dSendTexSRTMaya   # [B] maya.c, dispatches through table 0x020BF94C
+arm9 0206559C NNSi_G3dSendJointSRTSi3d   # [A] si3d.c, masked byte match, unique (75 insns; hg+plat)
+arm9 020656C8 NNSi_G3dGetJointScaleSi3d   # [B] si3d.c, si3d.c order; scale flag handling
+arm9 020658D8 NNSi_G3dSendTexSRTSi3d   # [B] si3d.c, si3d.c order; tex SRT send
+arm9 02065A90 NNS_G3D_3dsmax_texmtxCalc_flag_   # [B] 3dsmax.c, texmtxCalc table 0x020BF96C slot; 3dsmax.c static
+arm9 02065B94 NNS_G3D_3dsmax_texmtxCalc_flagS_   # [B] 3dsmax.c, texmtxCalc table 0x020BF96C slot
+arm9 02065C6C NNS_G3D_3dsmax_texmtxCalc_flagR_   # [B] 3dsmax.c, texmtxCalc table 0x020BF96C slot
+arm9 02065D28 NNS_G3D_3dsmax_texmtxCalc_flagT_   # [B] 3dsmax.c, texmtxCalc table 0x020BF96C slot
+arm9 02065E1C NNS_G3D_3dsmax_texmtxCalc_flagTS_   # [B] 3dsmax.c, texmtxCalc table 0x020BF96C slot
+arm9 02065EE4 NNS_G3D_3dsmax_texmtxCalc_flagTR_   # [B] 3dsmax.c, texmtxCalc table 0x020BF96C slot
+arm9 02065F30 NNS_G3D_3dsmax_texmtxCalc_flagTRS_   # [B] 3dsmax.c, texmtxCalc table 0x020BF96C slot
+arm9 02065F54 NNSi_G3dSendTexSRT3dsMax   # [B] 3dsmax.c, dispatches through table 0x020BF96C
+arm9 0206608C NNS_G3D_xsi_texmtxCalc_flag_   # [A] xsi.c, masked byte match, unique (85 insns; hg+plat)
+arm9 020661E0 NNS_G3D_xsi_texmtxCalc_flagS_   # [B] xsi.c, fills xsi.c-order gap; calls FX_DivAsync, FX_GetDivResult
+arm9 020662B8 NNS_G3D_xsi_texmtxCalc_flagR_   # [B] xsi.c, fills xsi.c-order gap; no calls, order only
+arm9 02066330 NNS_G3D_xsi_texmtxCalc_flagRS_   # [A] xsi.c, masked byte match, unique (21 insns; hg+plat)
+arm9 02066384 NNS_G3D_xsi_texmtxCalc_flagT_   # [A] xsi.c, masked byte match, unique (51 insns; hg+plat)
+arm9 02066450 NNS_G3D_xsi_texmtxCalc_flagTS_   # [B] xsi.c, texmtxCalc table 0x020BF98C slot; xsi.c static
+arm9 020664F0 NNS_G3D_xsi_texmtxCalc_flagTR_   # [B] xsi.c, texmtxCalc table 0x020BF98C slot
+arm9 0206652C NNS_G3D_xsi_texmtxCalc_flagTRS_   # [B] xsi.c, texmtxCalc table 0x020BF98C slot
+arm9 02066550 NNSi_G3dSendTexSRTXsi   # [B] xsi.c, dispatches through table 0x020BF98C
+# --- NitroSystem gfd
+arm9 020666E8 NNSi_GfdSetTexNrmSearchArray   # [A] gfd_FrameTexVramMan.c, masked byte match, unique (18 insns; hg+plat)
+arm9 02066730 NNS_GfdInitFrmTexVramManager   # [A] gfd_FrameTexVramMan.c, masked byte match, unique (34 insns; hg+plat)
+arm9 020667B8 NNS_GfdResetFrmTexVramState   # [A] gfd_FrameTexVramMan.c, masked byte match, unique (29 insns; hg+plat)
+arm9 0206682C NNS_GfdAllocFrmTexVram   # [A] gfd_FrameTexVramMan.c, masked byte match, unique (92 insns; hg)
+arm9 0206699C NNS_GfdFreeFrmTexVram   # [B] gfd_FrameTexVramMan.c, fills gfd_FrameTexVramMan.c-order gap; no calls, order only
+arm9 020669A4 NNS_GfdGetFrmTexVramState   # [A] gfd_FrameTexVramMan.c, masked byte match, unique (16 insns; hg+plat)
+arm9 020669E4 NNS_GfdSetFrmTexVramState   # [A] gfd_FrameTexVramMan.c, masked byte match, unique (16 insns; hg+plat)
+arm9 02066A70 NNS_GfdAllocFrmPlttVram   # [A] gfd_FramePlttVramMan.c, masked byte match, unique (79 insns; hg+plat)
+arm9 02066BAC NNS_GfdFreeFrmPlttVram   # [B] gfd_FramePlttVramMan.c, fills gfd_FramePlttVramMan.c-order gap; no calls, order only
+arm9 02066BEC NNS_GfdResetFrmPlttVramState   # [A] gfd_FramePlttVramMan.c, masked byte match, unique (7 insns; hg+plat)
+# --- NitroSystem snd
+arm9 0206752C InsertPlayerList   # [A] player.c, masked byte match, unique (20 insns; hg+plat)
+arm9 0206757C InsertPrioList   # [A] player.c, masked byte match, unique (21 insns; hg+plat)
+arm9 02067608 AllocSeqPlayer   # [A] player.c, masked byte match, unique (26 insns; hg+plat)
+arm9 02067670 player_ShutdownPlayer   # [A] player.c, masked byte match, unique (33 insns; hg+plat)
+arm9 02067B4C stream_ForceStopStrm   # [A] stream.c, masked byte match, unique (29 insns; hg+plat); static also in sndarc_stream.c; sits in the stream.c block before ShutdownStrm
+arm9 02067C00 stream_StrmCallback   # [A] stream.c, masked byte match, unique (44 insns; hg+plat); static also in sndarc_stream.c; sits in the stream.c block after ShutdownStrm
+arm9 02068A68 InitHeap   # [A] heap.c, masked byte match, unique (13 insns; hg+plat)
+arm9 02068A9C NewSection   # [A] heap.c, masked byte match, unique (15 insns; hg+plat)
+arm9 02068F90 LoadSeq   # [B] sndarc_loader.c, fills sndarc_loader.c-order gap; calls NNS_SndArcGetCurrent, NNS_SndArcGetFileAddress, NNS_SndArcSetFileAddress, NNSi_SndArcLoadFile, SeqDisposeCallback
+arm9 02068FFC LoadSeqArc   # [B] sndarc_loader.c, fills sndarc_loader.c-order gap; calls NNS_SndArcGetCurrent, NNS_SndArcGetFileAddress, NNS_SndArcSetFileAddress, NNSi_SndArcLoadFile, SeqDisposeCallback
+arm9 02069068 LoadBank   # [B] sndarc_loader.c, fills sndarc_loader.c-order gap; calls NNS_SndArcGetCurrent, NNS_SndArcGetFileAddress, NNS_SndArcSetFileAddress, NNSi_SndArcLoadFile
+arm9 020690D4 LoadWaveArc   # [B] sndarc_loader.c, fills sndarc_loader.c-order gap; calls NNS_SndArcGetCurrent, NNS_SndArcGetFileAddress, NNS_SndArcSetFileAddress, NNSi_SndArcLoadFile
+arm9 02069140 LoadWaveArcTable   # [A] sndarc_loader.c, masked byte match, unique (66 insns; hg+plat)
+arm9 02069248 sndarc_loader_DisposeCallback   # [A] sndarc_loader.c, masked byte match, unique (22 insns; hg+plat)
+arm9 020692A0 SeqDisposeCallback   # [A] sndarc_loader.c, masked byte match, unique (10 insns; hg+plat)
+arm9 020692C8 BankDisposeCallback   # [B] sndarc_loader.c, fills sndarc_loader.c-order gap; calls SND_DestroyBank, SND_InvalidateBankData
+arm9 020692F8 WaveArcDisposeCallback   # [B] sndarc_loader.c, fills sndarc_loader.c-order gap; calls SND_DestroyWaveArc, SND_InvalidateWaveData
+arm9 02069348 SingleWaveDisposeCallback   # [A] sndarc_loader.c, masked byte match, unique (18 insns; hg+plat)
+arm9 02069390 LoadSingleWave   # [A] sndarc_loader.c, masked byte match, unique (50 insns; hg+plat)
+arm9 02069458 LoadSingleWaves   # [A] sndarc_loader.c, masked byte match, unique (48 insns; hg+plat)
+arm9 020696EC StartSeq   # [A] sndarc_player.c, masked byte match, unique (63 insns; hg+plat)
+arm9 02069C7C AllocPlayer   # [B] sndarc_stream.c, calls NNS_SndStrmHandleRelease and ForceStopStrm
+arm9 02069D08 FreePlayer   # [A] sndarc_stream.c, masked byte match, unique (11 insns; hg+plat)
+arm9 02069D34 PrepareStrm   # [B] sndarc_stream.c, fills sndarc_stream.c-order gap; calls AllocPlayer, FreeChannel, FreePlayer, NNS_SndStrmSetChannelPan, NNS_SndStrmSetup, NNSi_SndFaderInit, NNSi_SndFaderSet, SetupStreamFunction, StrmCallback
+arm9 02069F9C StopStrm   # [B] sndarc_stream.c, fills sndarc_stream.c-order gap; calls NNSi_SndFaderSet
+arm9 02069FF4 sndarc_stream_ForceStopStrm   # [B] sndarc_stream.c, fills sndarc_stream.c-order gap; calls NNS_SndStrmStop, OS_LockMutex, OS_UnlockMutex
+arm9 0206A08C sndarc_stream_ShutdownPlayer   # [B] sndarc_stream.c, fills sndarc_stream.c-order gap; calls FreeChannel, FreePlayer, RemoveCommandByPlayer
+arm9 0206A0F0 AllocChannel   # [B] sndarc_stream.c, fills sndarc_stream.c-order gap; calls NNS_SndStrmAllocChannel
+arm9 0206A128 FreeChannel   # [A] sndarc_stream.c, masked byte match, unique (9 insns; hg+plat)
+arm9 0206A14C CreateThread   # [B] sndarc_stream.c, fills sndarc_stream.c-order gap; calls OS_CreateThread, OS_InitMutex, OS_WakeupThreadDirect, StrmThread
+arm9 0206A1AC RemoveCommandByPlayer   # [A] sndarc_stream.c, masked byte match, unique (28 insns; hg+plat)
+arm9 0206A21C ReadCommandBuffer   # [B] sndarc_stream.c, sndarc_stream.c order; command ring read
+arm9 0206A26C AllocCommandBuffer   # [B] sndarc_stream.c, command buffer alloc; file order
+arm9 0206A2AC FreeCommandBuffer   # [B] sndarc_stream.c, command buffer free; file order
+arm9 0206A2D8 sndarc_stream_DisposeCallback   # [B] sndarc_stream.c, static; file order
+arm9 0206A374 sndarc_stream_StrmCallback   # [B] sndarc_stream.c, static; file order
+arm9 0206A4AC OnDataEnd   # [B] sndarc_stream.c, static; file order
+arm9 0206A5F0 MakeWaveData   # [B] sndarc_stream.c, static; file order
+arm9 0206AE18 SetupStreamFunction   # [B] sndarc_stream.c, sets file/memory stream fn tables; file order
+arm9 0206AE98 OpenFileStream   # [B] sndarc_stream.c, FS_OpenFile path; file order
+arm9 0206AF0C CloseFileStream   # [B] sndarc_stream.c, FS_CloseFile; file order
+arm9 0206AF1C ReadFileStream   # [B] sndarc_stream.c, FS_ReadFile; file order
+arm9 0206AF54 CancelFileStream   # [B] sndarc_stream.c, FS_CancelFile; file order
+arm9 0206AF64 OpenMemoryStream   # [B] sndarc_stream.c, memory stream open; file order
+arm9 0206AF8C CloseMemoryStream   # [B] sndarc_stream.c, no-op; file order
+arm9 0206AF90 ReadMemoryStream   # [B] sndarc_stream.c, MI copy from memory; file order
+arm9 0206AFAC CancelMemoryStream   # [B] sndarc_stream.c, no-op; file order
+arm9 0206AFB0 StrmThread   # [B] sndarc_stream.c, thread loop over command buffer; file order
+# --- NitroDWC ac
+arm9 02082B40 DWCi_AC_CallBackWCM   # [A] callback.c, masked byte match, unique (35 insns; nlib)
+arm9 02082CC4 GetAuthMode   # [A] connect.c, masked byte match, unique (7 insns; nlib)
+arm9 02082CE0 GetPowerMode   # [A] connect.c, masked byte match, unique (7 insns; nlib)
+arm9 020830FC DWCi_AC_ConnectAP   # [A] connect.c, masked byte match, unique (17 insns; nlib)
+arm9 020833E0 GetNotFoundAP   # [A] error.c, masked byte match, unique (7 insns; nlib)
+arm9 020833FC GetIrregularError   # [A] error.c, masked byte match, unique (2 insns; nlib)
+arm9 02083404 GetProgramaError   # [A] error.c, masked byte match, unique (17 insns; nlib)
+arm9 02083A1C CheckStartStealthSearch   # [A] search.c, masked byte match, unique (24 insns; nlib)
+arm9 02083ED4 SearchAround   # [A] search.c, masked byte match, unique (41 insns; nlib)
+arm9 02083F78 SearchStart   # [A] search.c, masked byte match, unique (20 insns; nlib)
+arm9 02084130 DWCi_AC_SetStealthChannel   # [A] search.c, masked byte match, unique (13 insns; nlib)
+arm9 02084238 DWCi_AC_Start   # [A] start.c, masked byte match, unique (34 insns; nlib)
+arm9 0208439C ConvAddress   # [A] test.c, masked byte match, unique (21 insns; nlib)
+arm9 020843F0 MakeSOCConfig   # [A] test.c, masked byte match, unique (48 insns; nlib)
+arm9 02084518 ConnectTestProcess   # [A] test.c, masked byte match, unique (27 insns; nlib)
+arm9 020845BC GetIPAddress   # [A] test.c, masked byte match, unique (36 insns; nlib)
+arm9 0208464C ConnectTestStart   # [A] test.c, masked byte match, unique (25 insns; nlib)
+arm9 02084928 codetovalue   # [A] shop_usb.c, masked byte match, unique (28 insns; nlib)
+arm9 02084B60 makeShopWepKey   # [A] shop_usb.c, masked byte match, unique (19 insns; nlib)
+arm9 02084CE8 DWCi_AC_GetPostalCode   # [A] shop_usb.c, masked byte match, unique (19 insns; nlib)
+arm9 02084D34 DWCi_AC_GetNintendoShopWepKey   # [A] shop_usb.c, masked byte match, unique (10 insns; nlib)
+# --- NitroDWC account
+arm9 020851C0 DWC_ClearDirtyFlag   # [B] dwc_account.c, fills dwc_account.c-order gap; calls DWCi_Acc_ClearDirty
+arm9 020851E4 DWC_CheckDirtyFlag   # [B] dwc_account.c, fills dwc_account.c-order gap; calls DWCi_Acc_IsDirty
+arm9 02085324 DWC_CreateUserData   # [B] dwc_account.c, fills dwc_account.c-order gap; calls DWCi_Acc_CreateUserData
+arm9 02085330 DWCi_Acc_IsValidFriendData   # [B] dwc_account.c, fills dwc_account.c-order gap; calls DWC_IsValidFriendData
+arm9 020857DC DWC_GetFriendDataType   # [B] dwc_account.c, fills dwc_account.c-order gap; calls DWCi_Acc_GetFlag_DataType
+arm9 0208584C DWCi_Acc_SetGsProfileId   # [B] dwc_account.c, fills dwc_account.c-order gap; no calls, order only
+arm9 02085854 DWCi_Acc_SetFriendKey   # [B] dwc_account.c, fills dwc_account.c-order gap; no calls, order only
+arm9 02085860 DWCi_Acc_SetPlayerId   # [B] dwc_account.c, fills dwc_account.c-order gap; no calls, order only
+arm9 0208589C DWCi_Acc_GetGsProfileId   # [B] dwc_account.c, fills dwc_account.c-order gap; no calls, order only
+arm9 020858A4 DWCi_Acc_GetFriendKey   # [B] dwc_account.c, fills dwc_account.c-order gap; no calls, order only
+arm9 020858B8 DWCi_Acc_GetPlayerId   # [B] dwc_account.c, fills dwc_account.c-order gap; no calls, order only
+# --- NitroDWC base
+arm9 02089D80 DWCi_GsFree   # [A] dwc_memfunc.c, masked byte match, unique (6 insns; hg)
+arm9 02089D98 DWCi_GsRealloc   # [A] dwc_memfunc.c, masked byte match, unique (7 insns; hg)
+arm9 02089DB4 DWCi_GsMalloc   # [A] dwc_memfunc.c, masked byte match, unique (5 insns; hg)
+arm9 0208A384 DWCi_WStrLen   # [A] dwc_common.c, masked byte match, unique (11 insns; plat)
+arm9 0208B374 DWC_GetState   # [A] dwc_main.c, masked byte match, unique (7 insns; plat)
+arm9 0208B390 DWC_IsValidAID   # [B] dwc_main.c, fills dwc_main.c-order gap; no calls, order only
+arm9 0208B3DC DWC_GetAIDBitmap   # [B] dwc_main.c, fills dwc_main.c-order gap; no calls, order only
+arm9 0208B41C DWC_GetAIDList   # [B] dwc_main.c, fills dwc_main.c-order gap; no calls, order only
+arm9 0208B484 DWC_GetMyAID   # [A] dwc_main.c, masked byte match, unique (7 insns; hg+plat)
+arm9 0208B8E4 DWC_UpdateServersAsync   # [A] dwc_main.c, masked byte match, unique (42 insns; hg+plat)
+arm9 020960E8 DWC_StopSCMatchingAsync   # [A] dwc_match.c, masked byte match, unique (45 insns; hg+plat)
+arm9 02096938 DWC_SetRecvTimeoutTime   # [A] dwc_transport.c, masked byte match, unique (19 insns; hg+plat)
+arm9 02096984 DWCs_GetRequiredHeaderSize   # [B] dwc_transport.c, fills dwc_transport.c-order gap; no calls, order only
+arm9 020969AC DWCs_DecodeHeader   # [B] dwc_transport.c, fills dwc_transport.c-order gap; calls MI_CpuCopy8, memcmp
+arm9 020969E8 DWCs_EncodeHeader   # [A] dwc_transport.c, masked byte match, unique (12 insns; hg)
+arm9 02096A18 DWC_SetUserRecvTimeoutCallback   # [A] dwc_transport.c, masked byte match, unique (8 insns; hg+plat)
+arm9 02096A38 DWC_SetUserRecvCallback   # [A] dwc_transport.c, masked byte match, unique (8 insns; hg+plat)
+arm9 02096A58 DWC_SetUserSendCallback   # [A] dwc_transport.c, masked byte match, unique (8 insns; hg+plat)
+# --- NitroDWC bm
+arm9 02096EF0 writeDisable   # [B] dwc_backup.c, fills dwc_backup.c-order gap; calls Callback_NVRAM, PXI_IsCallbackReady, PXI_SetFifoRecvCallback
+arm9 02096FA8 writeNvram   # [B] dwc_backup.c, fills dwc_backup.c-order gap; calls Callback_NVRAM, DC_StoreRange, PXI_IsCallbackReady, PXI_SetFifoRecvCallback
+arm9 02097024 readNvram   # [B] dwc_backup.c, fills dwc_backup.c-order gap; calls Callback_NVRAM, DC_InvalidateRange, PXI_IsCallbackReady, PXI_SetFifoRecvCallback
+arm9 020970BC NVRAMm_ExecuteCommand   # [B] dwc_backup.c, fills dwc_backup.c-order gap; calls DC_InvalidateRange, OS_GetTick
+arm9 02098038 DWCi_AUTH_RemakeWiFiID   # [B] util_wifiidtool.c, fills util_wifiidtool.c-order gap; calls DWCi_BM_GetWiFiInfo, OS_GetMacAddress, OS_GetTick, OS_IsTickAvailable, RTC_ConvertDateTimeToSecond, RTC_GetDate, RTC_GetTime, RTC_Init
+arm9 020981D8 DWCi_AUTH_UpDateWiFiID   # [A] util_wifiidtool.c, masked byte match, unique (20 insns; hg)
+# --- NitroDWC gs
+arm9 0206B588 ghiFreePost   # [A] ghttpPost.c, masked byte match, unique (7 insns; plat)
+arm9 0206C8EC gpiResetProfile   # [A] gpi.c, masked byte match, unique (7 insns; plat)
+arm9 0206CC48 gpiFixBuddyIndices   # [A] gpiBuddy.c, masked byte match, unique (9 insns; plat)
+arm9 0206CC6C gpiAuthBuddyRequest   # [B] gpiBuddy.c, fills gpiBuddy.c-order gap; calls gpiRemoveProfile, gpiSendAuthBuddyRequest
+arm9 0206CD4C gpiSendBuddyMessage   # [B] gpiBuddy.c, fills gpiBuddy.c-order gap; calls gpiPeerAddMessage
+arm9 0206CE48 gpiSendServerBuddyMessage   # [B] gpiBuddy.c, fills gpiBuddy.c-order gap; calls strzcpy
+arm9 0206CF30 gpiProcessRecvBuddyMessage   # [B] gpiBuddy.c, fills gpiBuddy.c-order gap; calls DWCi_GsMalloc, gpiProfileListAdd, strcpy, strlen, strstr, strzcpy, time
+arm9 0206D944 gpiSendAuthBuddyRequest   # [A] gpiBuddy.c, masked byte match, unique (42 insns; plat)
+arm9 0206E73C gpiAddCallback   # [B] gpiCallback.c, fills gpiCallback.c-order gap; calls DWCi_GsMalloc
+arm9 0206FFA4 gpiFreeInfoCache   # [A] gpiInfo.c, masked byte match, unique (51 insns; plat)
+arm9 02071060 gpiSendUserInfo   # [A] gpiInfo.c, masked byte match, unique (16 insns; plat)
+arm9 020710A0 gpiSendLocalInfo   # [A] gpiInfo.c, masked byte match, unique (16 insns; plat)
+arm9 020710E0 gpiAddLocalInfo   # [A] gpiInfo.c, masked byte match, unique (49 insns; plat)
+arm9 020719BC gpiInfoCacheToArg   # [B] gpiInfo.c, fills gpiInfo.c-order gap; calls strzcpy
+arm9 02071F20 gpiFindOperationByID   # [A] gpiOperation.c, masked byte match, unique (19 insns; plat)
+arm9 02071F6C gpiRemoveOperation   # [B] gpiOperation.c, fills gpiOperation.c-order gap; calls gpiDestroyOperation
+arm9 02072074 gpiAddOperation   # [A] gpiOperation.c, masked byte match, unique (46 insns; plat)
+arm9 02072760 gpiPeerStartConnect   # [B] gpiPeer.c, fills gpiPeer.c-order gap; calls gpiSetPeerSocketSizes
+arm9 020728F8 gpiPeerGetSig   # [B] gpiPeer.c, fills gpiPeer.c-order gap; calls gpiAddOperation
+arm9 0207295C gpiAddPeer   # [B] gpiPeer.c, fills gpiPeer.c-order gap; calls ArrayNew, DWCi_GsMalloc, time
+arm9 020729EC gpiFreeMessage   # [B] gpiPeer.c, fills gpiPeer.c-order gap; no calls, order only
+arm9 02072A08 gpiGetConnectedPeer   # [B] gpiPeer.c, fills gpiPeer.c-order gap; no calls, order only
+arm9 02072A44 gpiProcessPeers   # [B] gpiPeer.c, fills gpiPeer.c-order gap; calls gpiProcessPeer, gpiSetPeerSocketSizes, time
+arm9 02072B3C gpiSetPeerSocketSizes   # [A] gpiPeer.c, masked byte match, unique (30 insns; plat)
+arm9 02072BB4 gpiRemovePeer   # [B] gpiPeer.c, fills gpiPeer.c-order gap; calls ArrayDeleteAt, ArrayLength, ArrayNth, gpiDestroyPeer
+arm9 02072CC8 gpiDestroyPeer   # [A] gpiPeer.c, masked byte match, unique (24 insns; plat)
+arm9 02072DCC gpiProcessPeerConnected   # [B] gpiPeer.c, fills gpiPeer.c-order gap; calls DWCi_GsMalloc, gpiRecvToBuffer, gpiSendFromBuffer, time
+arm9 02073054 gpiPeerSendMessages   # [B] gpiPeer.c, fills gpiPeer.c-order gap; calls ArrayDeleteAt, ArrayLength, ArrayNth, gpiSendFromBuffer
+arm9 02073748 gpiCheckForBuddy   # [A] gpiProfile.c, masked byte match, unique (11 insns; plat)
+arm9 02073774 gpiProfileMap   # [A] gpiProfile.c, masked byte match, unique (16 insns; plat)
+arm9 020737B4 gpiProfileMapCallback   # [B] gpiProfile.c, fills gpiProfile.c-order gap; no calls, order only
+arm9 020737DC gpiFindProfileByUser   # [A] gpiProfile.c, masked byte match, unique (19 insns; plat)
+arm9 02073828 gpiCheckProfileForUser   # [A] gpiProfile.c, masked byte match, unique (24 insns; plat)
+arm9 02073888 gpiRemoveProfile   # [A] gpiProfile.c, masked byte match, unique (5 insns; plat)
+arm9 02073BB4 gpiProfilesTableFree   # [A] gpiProfile.c, masked byte match, unique (31 insns; plat)
+arm9 02073C30 gpiProfilesTableCompare   # [A] gpiProfile.c, masked byte match, unique (4 insns; plat)
+arm9 0207602C gpiSendTransferReply   # [A] gpiTransfer.c, masked byte match, unique (41 insns; plat)
+arm9 02077144 IsStatsConnected   # [A] gstats.c, masked byte match, unique (8 insns; plat)
+arm9 02077744 gti2GetBufferFreeSpace   # [A] gt2Buffer.c, masked byte match, unique (4 insns; plat); neighbour gti2BufferWriteByte
+arm9 02077884 gti2DumpCallback   # [B] gt2Callback.c, fills gt2Callback.c-order gap; calls gti2CloseSocket
+arm9 02078134 gti2ConnectionCleanup   # [A] gt2Connection.c, masked byte match, unique (33 insns; plat)
+arm9 020781B8 gti2ConnectionClosed   # [B] gt2Connection.c, fills gt2Connection.c-order gap; calls ArrayAppend, TableRemove
+arm9 02078220 gti2CloseConnection   # [A] gt2Connection.c, masked byte match, unique (20 insns; plat)
+arm9 02078270 gti2ConnectionThink   # [B] gt2Connection.c, fills gt2Connection.c-order gap; calls gti2CheckTimeout
+arm9 020782EC gti2CheckKeepAlive   # [B] gt2Connection.c, fills gt2Connection.c-order gap; no calls, order only
+arm9 0207832C gti2CheckPendingAck   # [B] gt2Connection.c, fills gt2Connection.c-order gap; no calls, order only
+arm9 02078378 gti2SendRetries   # [B] gt2Connection.c, fills gt2Connection.c-order gap; calls ArrayLength, ArrayNth
+arm9 020783F0 gti2CheckTimeout   # [A] gt2Connection.c, masked byte match, unique (41 insns; plat)
+arm9 02078494 gti2ConnectionSendData   # [B] gt2Connection.c, fills gt2Connection.c-order gap; calls current_time
+arm9 020784DC gti2RejectConnection   # [A] gt2Connection.c, masked byte match, unique (22 insns; plat)
+arm9 02078534 gti2AcceptConnection   # [B] gt2Connection.c, fills gt2Connection.c-order gap; no calls, order only
+arm9 020785A0 gti2StartConnectionAttempt   # [B] gt2Connection.c, fills gt2Connection.c-order gap; calls DWCi_GsMalloc, gti2GetChallenge
+arm9 0207864C gti2NewIncomingConnection   # [A] gt2Connection.c, masked byte match, unique (12 insns; plat)
+arm9 0207867C gti2NewOutgoingConnection   # [A] gt2Connection.c, masked byte match, unique (12 insns; plat)
+arm9 02078730 gt2GetOutgoingBufferFreeSpace   # [A] gt2Main.c, masked byte match, unique (4 insns; plat)
+arm9 02078740 gt2GetLocalPort   # [A] gt2Main.c, masked byte match, unique (2 insns; plat)
+arm9 020789F4 gt2Think   # [A] gt2Main.c, masked byte match, unique (12 insns; plat)
+arm9 02078B48 gti2SendClosed   # [A] gt2Message.c, masked byte match, unique (7 insns; plat)
+arm9 02078B64 gti2SendPong   # [A] gt2Message.c, masked byte match, unique (5 insns; plat)
+arm9 02079138 gti2BeginReliableMessage   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2BufferWriteByte, gti2BufferWriteData, gti2BufferWriteUShort, gti2ConnectionMemoryError, gti2GetBufferFreeSpace
+arm9 0207920C gti2StoreOutgoingReliableMessageInfo   # [B] gt2Message.c, fills gt2Message.c-order gap; calls ArrayAppend, ArrayLength, current_time
+arm9 02079280 gti2ReceiveMessages   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2SocketError
+arm9 020793D4 gti2HandleConnectionReset   # [B] gt2Message.c, fills gt2Message.c-order gap; calls current_time, gti2ConnectionError, gti2SocketFindConnection
+arm9 020794D4 gti2HandleMessage   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2ConnectionCommunicationError, gti2NewIncomingConnection, gti2SendClosed, gti2SocketFindConnection, gti2UnrecognizedMessageCallback, memcmp
+arm9 02079794 gti2HandleUnreliableMessage   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2HandleAck
+arm9 0207986C gti2HandleClosed   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2ConnectionError
+arm9 020798B0 gti2HandlePong   # [B] gt2Message.c, fills gt2Message.c-order gap; calls current_time, gti2PingCallback, memcmp
+arm9 0207995C gti2HandlePing   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2SendPong
+arm9 02079968 gti2HandleNack   # [B] gt2Message.c, fills gt2Message.c-order gap; calls ArrayLength, ArrayNth, gti2ConnectionCommunicationError, gti2SNDiff, gti2UShortFromBuffer
+arm9 02079A54 gti2HandleAck   # [A] gt2Message.c, masked byte match, unique (19 insns; plat)
+arm9 02079AA0 gti2HandleReliableMessage   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2ConnectionCommunicationError, gti2ConnectionMemoryError, gti2SNDiff, gti2SetPendingAck, gti2UShortFromBuffer
+arm9 02079BEC gti2SetPendingAck   # [A] gt2Message.c, masked byte match, unique (10 insns; plat)
+arm9 0207A014 gti2HandleClose   # [A] gt2Message.c, masked byte match, unique (17 insns; plat)
+arm9 0207A058 gti2HandleReject   # [A] gt2Message.c, masked byte match, unique (27 insns; plat)
+arm9 0207A0C4 gti2HandleAccept   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2ConnectedCallback, gti2ConnectionCommunicationError
+arm9 0207A11C gti2HandleClientResponse   # [B] gt2Message.c, fills gt2Message.c-order gap; calls current_time, gti2ConnectAttemptCallback, gti2ConnectionCommunicationError, gti2SendClosed
+arm9 0207A230 gti2HandleServerChallenge   # [B] gt2Message.c, fills gt2Message.c-order gap; calls DWCi_GsFree, gti2ConnectionCommunicationError
+arm9 0207A30C gti2HandleClientChallenge   # [B] gt2Message.c, fills gt2Message.c-order gap; calls gti2ConnectionCommunicationError, gti2GetChallenge
+arm9 0207A3A4 gti2HandleAppReliable   # [B] gt2Message.c, fills gt2Message.c-order gap; calls ArrayLength, gti2ConnectionCommunicationError, gti2ReceiveFilterCallback, gti2ReceivedCallback
+arm9 0207A454 gti2HandleAppUnreliable   # [B] gt2Message.c, fills gt2Message.c-order gap; calls ArrayLength, gti2ReceiveFilterCallback, gti2ReceivedCallback
+arm9 0207A4E8 gti2HandleESN   # [B] gt2Message.c, fills gt2Message.c-order gap; calls ArrayDeleteAt, ArrayLength, ArrayNth, gti2BufferShorten, gti2SNDiff
+arm9 0207A5F8 gti2ConnectionMemoryError   # [A] gt2Message.c, masked byte match, unique (11 insns; plat)
+arm9 0207A624 gti2ConnectionCommunicationError   # [A] gt2Message.c, masked byte match, unique (5 insns; plat)
+arm9 0207A638 gti2ConnectionError   # [A] gt2Message.c, masked byte match, unique (37 insns; plat)
+arm9 0207A6CC gti2SNDiff   # [A] gt2Message.c, masked byte match, unique (4 insns; plat)
+arm9 0207A6DC gti2UShortToBuffer   # [A] gt2Message.c, masked byte match, unique (5 insns; plat)
+arm9 0207A6F0 gti2UShortFromBuffer   # [A] gt2Message.c, masked byte match, unique (8 insns; plat)
+arm9 0207A710 gti2SocketError   # [A] gt2Socket.c, masked byte match, unique (15 insns; plat)
+arm9 0207A74C gti2FreeClosedConnections   # [B] gt2Socket.c, fills gt2Socket.c-order gap; calls ArrayLength, ArrayNth
+arm9 0207A790 gti2SocketConnectionsThink   # [B] gt2Socket.c, fills gt2Socket.c-order gap; calls TableMapSafe2, current_time
+arm9 0207A7CC gti2SocketConnectionsThinkMap   # [B] gt2Socket.c, fills gt2Socket.c-order gap; no calls, order only
+arm9 0207A82C gti2SocketSend   # [B] gt2Socket.c, fills gt2Socket.c-order gap; calls gti2SocketError, gti2SocketFindConnection
+arm9 0207A9DC gti2FreeSocketConnection   # [B] gt2Socket.c, fills gt2Socket.c-order gap; calls ArrayDeleteAt, ArrayLength, ArrayNth, TableRemove
+arm9 0207AAB0 gti2NewSocketConnection   # [B] gt2Socket.c, fills gt2Socket.c-order gap; calls ArrayFree, ArrayNew, DWCi_GsFree, TableEnter, current_time, gti2SocketFindConnection
+arm9 0207ACD4 gti2CreateConnectionObject   # [B] gt2Socket.c, fills gt2Socket.c-order gap; calls DWCi_GsMalloc
+arm9 0207ACE4 gti2Listen   # [B] gt2Socket.c, fills gt2Socket.c-order gap; no calls, order only
+arm9 0207ACEC gti2CloseSocket   # [A] gt2Socket.c, masked byte match, unique (17 insns; plat)
+arm9 0207AD30 gti2CreateSocket   # [B] gt2Socket.c, fills gt2Socket.c-order gap; calls ArrayFree, ArrayNew, DWCi_GsFree, DWCi_GsMalloc, TableFree, TableNew2, gt2StringToAddress
+arm9 0207AF5C gti2SocketFindConnection   # [A] gt2Socket.c, masked byte match, unique (14 insns; plat)
+arm9 0207B9D4 NNCancel   # [A] natneg.c, masked byte match, unique (14 insns; plat)
+arm9 0207BA0C NNBeginNegotiationWithSocket   # [B] natneg.c, fills natneg.c-order gap; no calls, order only
+arm9 0207BAD8 ResolveServers   # [B] natneg.c, fills natneg.c-order gap; no calls, order only
+arm9 0207BB80 ResolveServer   # [B] natneg.c, fills natneg.c-order gap; calls NameToIp
+arm9 0207BBC0 NameToIp   # [A] natneg.c, masked byte match, unique (14 insns; plat)
+arm9 0207C1C4 NegotiatorFree   # [A] natneg.c, masked byte match, unique (12 insns; plat)
+arm9 0207D574 qr2_keybuffer_add   # [A] qr2.c, masked byte match, unique (11 insns; plat)
+arm9 0207D5A0 qr2_shutdown   # [B] qr2.c, fills qr2.c-order gap; calls DWCi_GsFree
+arm9 0207D628 qr2_send_statechanged   # [A] qr2.c, masked byte match, unique (23 insns; plat)
+arm9 0207D684 qr2_check_send_heartbeat   # [B] qr2.c, fills qr2.c-order gap; calls current_time
+arm9 0207D7AC qr2_check_queries   # [B] qr2.c, fills qr2.c-order gap; no calls, order only
+arm9 0207D854 qr2_think   # [A] qr2.c, masked byte match, unique (13 insns; plat)
+arm9 0207D888 qr2_register_publicaddress_callback   # [A] qr2.c, masked byte match, unique (6 insns; plat)
+arm9 0207D8A0 qr2_register_clientmessage_callback   # [A] qr2.c, masked byte match, unique (6 insns; plat)
+arm9 0207D8B8 qr2_register_natneg_callback   # [A] qr2.c, masked byte match, unique (6 insns; plat)
+arm9 0207DA9C qr2_register_keyA   # [A] qr2regkeys.c, masked byte match, unique (8 insns; plat)
+arm9 0207DDF4 SBQueryEngineThink   # [A] sb_queryengine.c, masked byte match, unique (24 insns; plat)
+arm9 0207E318 SBEngineCleanup   # [A] sb_queryengine.c, masked byte match, unique (11 insns; plat)
+arm9 0207E344 SBEngineHaltUpdates   # [A] sb_queryengine.c, masked byte match, unique (7 insns; plat)
+arm9 0207E670 FIFOAddFront   # [A] sb_queryengine.c, masked byte match, unique (10 insns; plat)
+arm9 0207E698 FIFOAddRear   # [A] sb_queryengine.c, masked byte match, unique (13 insns; plat)
+arm9 0207E700 SBServerSetPrivateAddr   # [A] sb_server.c, masked byte match, unique (3 insns; plat)
+arm9 0207E70C SBServerSetFlags   # [A] sb_server.c, masked byte match, unique (2 insns; plat)
+arm9 0207E714 SBAllocServer   # [B] sb_server.c, fills sb_server.c-order gap; calls DWCi_GsFree, DWCi_GsMalloc, KeyValFree, TableNew2
+arm9 0207E7C4 SBServerGetPing   # [B] sb_server.c, fills sb_server.c-order gap; no calls, order only
+arm9 0207E7CC KeyValCompareKey   # [B] sb_server.c, fills sb_server.c-order gap; no calls, order only
+arm9 0207E7E0 KeyValHashKey   # [B] sb_server.c, fills sb_server.c-order gap; no calls, order only
+arm9 0207E7F0 KeyValFree   # [A] sb_server.c, masked byte match, unique (9 insns; plat)
+arm9 0207EB48 CheckValidKey   # [A] sb_server.c, masked byte match, unique (24 insns; plat)
+arm9 0207EBA8 SBServerGetNext   # [B] sb_server.c, fills sb_server.c-order gap; no calls, order only
+arm9 0207EBB0 SBServerSetNext   # [B] sb_server.c, fills sb_server.c-order gap; no calls, order only
+arm9 0207EBB8 SBServerGetPrivateQueryPort   # [A] sb_server.c, masked byte match, unique (9 insns; plat)
+arm9 0207EBE4 SBServerHasPrivateAddress   # [A] sb_server.c, masked byte match, unique (6 insns; plat)
+arm9 0207EBFC SBServerGetPublicQueryPortNBO   # [B] sb_server.c, fills sb_server.c-order gap; no calls, order only
+arm9 0207EC04 SBServerGetPublicQueryPort   # [A] sb_server.c, masked byte match, unique (9 insns; plat)
+arm9 0207EDE0 SBServerFree   # [A] sb_server.c, masked byte match, unique (9 insns; plat)
+arm9 0207EF78 ServerBrowserHalt   # [A] sb_serverbrowsing.c, masked byte match, unique (7 insns; plat)
+arm9 0207EF94 ServerBrowserThink   # [B] sb_serverbrowsing.c, fills sb_serverbrowsing.c-order gap; calls SBListThink, SBQueryEngineThink
+arm9 0207EFAC ServerBrowserRemoveServer   # [A] sb_serverbrowsing.c, masked byte match, unique (11 insns; plat)
+arm9 0207EFD8 ServerBrowserSendNatNegotiateCookieToServerA   # [A] sb_serverbrowsing.c, masked byte match, unique (18 insns; plat)
+arm9 0207F1DC ServerBrowserFree   # [A] sb_serverbrowsing.c, masked byte match, unique (9 insns; plat)
+arm9 0207F200 ServerBrowserNewA   # [A] sb_serverbrowsing.c, masked byte match, unique (53 insns; plat)
+arm9 0207F558 SBListThink   # [A] sb_serverlist.c, masked byte match, unique (19 insns; plat)
+arm9 0208059C SBSetLastListErrorPtr   # [A] sb_serverlist.c, masked byte match, unique (2 insns; plat); neighbour ProcessMainListData
+arm9 02080B48 FullRulesPresent   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls NTSLengthSB
+arm9 02080BE0 ServerSizeForFlags   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; no calls, order only
+arm9 02080C0C InitCryptKey   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls strlen
+arm9 02080CB8 SBServerListCleanup   # [A] sb_serverlist.c, masked byte match, unique (14 insns; plat)
+arm9 02081084 SendWithRetry   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls SBServerListConnectAndQuery
+arm9 02081128 SetupListChallenge   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls rand
+arm9 02081240 BufferAddData   # [A] sb_serverlist.c, masked byte match, unique (13 insns; plat)
+arm9 02081274 BufferAddInt   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; no calls, order only
+arm9 020812D0 BufferAddByte   # [A] sb_serverlist.c, masked byte match, unique (9 insns; plat)
+arm9 020812F4 BufferAddNTS   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls strlen
+arm9 0208134C ServerListConnect   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls sprintf, strcpy
+arm9 02081480 sb_serverlist_StringHash   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; no calls, order only
+arm9 020814E0 ErrorDisconnect   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls SBSetLastListErrorPtr, strlen, strncmp
+arm9 020816D4 NTSLengthSB   # [A] sb_serverlist.c, masked byte match, unique (12 insns; plat)
+arm9 02081784 SBRefStr   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls TableEnter, TableLookup
+arm9 020817F0 SBAllocateServerList   # [A] sb_serverlist.c, masked byte match, unique (10 insns; plat)
+arm9 02081818 SBServerListClear   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls ArrayClear, ArrayLength, ArrayNth
+arm9 02081870 SBFreeDeadList   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls SBServerFree
+arm9 020818CC SBServerListNth   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls ArrayNth
+arm9 020818E8 SBServerListCount   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls ArrayLength
+arm9 020818F8 SBServerListRemoveAt   # [A] sb_serverlist.c, masked byte match, unique (19 insns; plat)
+arm9 02081944 AddServerToDeadlist   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; no calls, order only
+arm9 02081984 SBServerListFindServerByIP   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls ArrayLength, ArrayNth
+arm9 02081A00 SBServerListFindServer   # [B] sb_serverlist.c, fills sb_serverlist.c-order gap; calls ArrayLength, ArrayNth
+arm9 02081A60 SBServerListAppendServer   # [A] sb_serverlist.c, masked byte match, unique (15 insns; plat)
+arm9 02081A9C SBServerListSort   # [A] sb_serverlist.c, masked byte match, unique (30 insns; plat)
+arm9 020996D0 MD5Digest   # [A] md5c.c, masked byte match, unique (19 insns; hg+plat)
+arm9 02099968 Util_RandSeed   # [A] nonport.c, masked byte match, unique (7 insns; plat)
+arm9 02099984 longrand   # [B] nonport.c, fills nonport.c-order gap; no calls, order only
+arm9 020999AC nextlongrand   # [B] nonport.c, fills nonport.c-order gap; no calls, order only
+arm9 0209A100 _strlwr   # [A] nonport.c, masked byte match, unique (17 insns; hg+plat)
+arm9 0209A144 goastrdup   # [B] nonport.c, fills nonport.c-order gap; calls DWCi_GsMalloc, strcpy, strlen
+arm9 0209A184 SocketShutDown   # [B] nonport.c, fills nonport.c-order gap; no calls, order only
+arm9 0209A188 SocketStartUp   # [B] nonport.c, fills nonport.c-order gap; no calls, order only
+arm9 0209A18C msleep   # [B] nonport.c, fills nonport.c-order gap; calls OS_Sleep
+# --- NitroDWC nhttp/netcheck
+arm9 02086EE8 DWC_Http_GetRawResult   # [A] dwc_http.c, masked byte match, unique (16 insns; nlib+plat)
+arm9 02086F28 DWC_Http_GetBase64DecodedResult   # [A] dwc_http.c, masked byte match, unique (21 insns; nlib+plat)
+arm9 02087604 DWCi_Http_FreeBuffer   # [A] dwc_http.c, masked byte match, unique (16 insns; nlib)
+arm9 0208816C DWC_Http_FinishHeader   # [A] dwc_http.c, masked byte match, unique (38 insns; nlib)
+arm9 020893B0 DWC_Netcheck_GetReturnCode   # [A] dwc_netcheck.c, masked byte match, unique (6 insns; nlib+plat)
+# --- NitroWiFi cps
+arm9 020A0EA0 scavenger   # [B] network.c, fills network.c-order gap; calls CPS_SocRegister, CPS_SocUnRegister, MI_CpuFill8, OS_GetTick, OS_Sleep, OS_WakeupThreadDirect, dhcp_discover_server, dhcp_release_server, dhcp_request_server, reset_network_vars, send_arprequest, set_fixed_ip
+arm9 020A31D8 dt_syn_listen   # [A] network.c, masked byte match, unique (60 insns; pd); pd spells dt_syn_LISTEN
+arm9 020A3404 tcp_send_finack   # [A] network.c, masked byte match, unique (5 insns; hg+pd); neighbour tcp_send_rst
+arm9 020A3418 tcp_send_ack   # [A] network.c, masked byte match, unique (5 insns; hg+pd); neighbour tcp_send_handshake
+arm9 020A45C0 reg_arpcache   # [A] network.c, masked byte match, unique (96 insns; pd); pd calls it reg_arprequest; source order (send_ether..reg_arpcache..arprequest) and body (127.0.0.1 check, ip_islocal, is_multicast, MI_CpuCopy8) give reg_arpcache
+arm9 020A51B8 CPS_SetScavengerCallback   # [B] network.c, fills network.c-order gap; no calls, order only
+arm9 020A54E4 default_link_is_on   # [B] network.c, return TRUE; between CPS_Startup and empty_func in reversed network.c order
+arm9 020A54EC empty_func   # [B] network.c, bx lr; between default_link_is_on and yield_thread
+arm9 020A54F0 yield_thread   # [A] network.c, masked byte match, unique (15 insns; pd); pd calls it OS_YieldThread__; source static yield_thread (OS_YieldThread or OS_Sleep(yield_wait))
+# --- NitroWiFi cps/ssl
+arm9 020AA750 add1_be8   # [A] ssl.c, masked byte match, unique (9 insns; hg+nlib)
+arm9 020AC4C8 CPSi_md5_block   # [A] md5.c, masked byte match, unique (277 insns; pd)
+arm9 020ACB14 CPSi_sha1_block   # [A] sha1.c, masked byte match, unique (426 insns; pd)
+arm9 020AD1BC sha1_long_from_char   # [A] sha1.c, masked byte match, unique (25 insns; pd); pd ssl_sha1_long_from_char; prebuilt libssl sha1.o static long_from_char (also in md5.o)
+arm9 020AD220 sha1_char_from_long   # [A] sha1.c, masked byte match, unique (22 insns; pd); pd ssl_sha1_char_from_long; prebuilt libssl sha1.o static char_from_long (also in md5.o)
+arm9 020AD278 R   # [A] sha1.c, masked byte match, unique (17 insns; pd)
+arm9 020AD3AC get48bits_1   # [A] biginteger.c, masked byte match, unique (3 insns; hg+nlib+pd)
+arm9 020AD3B8 get48bits_2   # [A] biginteger.c, masked byte match, unique (4 insns; hg+nlib+pd)
+arm9 020AD3C8 get48bits_3   # [A] biginteger.c, masked byte match, unique (5 insns; hg+nlib+pd)
+arm9 020AD3DC get64bits   # [A] biginteger.c, masked byte match, unique (7 insns; hg+nlib+pd)
+arm9 020AD6D8 CPSi_big_montmult   # [A] biginteger.c, masked byte match, unique (81 insns; pd)
+arm9 020AD81C CPSi_big_modinv   # [A] biginteger.c, masked byte match, unique (84 insns; pd)
+arm9 020ADD28 CPSi_big_sqr   # [A] biginteger.c, masked byte match, unique (83 insns; pd)
+arm9 020ADE74 CPSi_big_mult_small   # [A] biginteger.c, masked byte match, unique (33 insns; pd)
+arm9 020ADFB4 CPSi_big_add_part   # [A] biginteger.c, masked byte match, unique (18 insns; pd)
+arm9 020ADFFC CPSi_big_compare   # [A] biginteger.c, masked byte match, unique (15 insns; pd)
+arm9 020AE038 CPSi_big_sub_small   # [A] biginteger.c, masked byte match, unique (29 insns; pd); pd spells CPSi_big_subsmall; prebuilt libssl biginteger.o spells CPSi_big_sub_small
+arm9 020AE1B0 CPSi_big_add_small   # [A] biginteger.c, masked byte match, unique (28 insns; pd)
+arm9 020AE310 count_digits   # [A] biginteger.c, masked byte match, unique (11 insns; pd)
+# --- NitroWiFi soc
+arm9 020A59EC SOCLi_ExecCommandPacketInCtrlPipe   # [B] socl_command.c, fills socl_command.c-order gap; calls SOCLi_ExecCommandPacket, SOCLi_GetCtrlPipe
+arm9 020A5A9C SOCLi_SendCommandPacketToCtrlPipe   # [B] socl_command.c, fills socl_command.c-order gap; calls SOCLi_GetCtrlPipe, SOCLi_SendCommandPacket
+arm9 020A68C0 SOCLi_ConsumeCallBack   # [B] socl_read.c, fills socl_read.c-order gap; calls SOCLi_ConsumeCPSBuffer
+arm9 020A6DB4 SOCL_ReadFrom   # [A] socl_read.c, masked byte match, unique (92 insns; pd); pd calls it SOCLi_ReadFrom; source spells SOCL_ReadFrom
+arm9 020A802C SOCLi_RoundUp4   # [B] socl_misc.c, (x+3)&~3; byte-identical to HG/pd (3 insns) between socl_poll.c and socl_list.c blocks
+arm9 020A80B0 SOCLi_SocketUnregisterTrash   # [B] socl_list.c, UnregisterList(&SOCLiSocketListTrash)
+arm9 020A8114 SOCLi_SocketUnregister   # [B] socl_list.c, UnregisterList(&SOCLiSocketList)
+arm9 020A812C SOCLi_SocketRegisterTrash   # [B] socl_list.c, RegisterList(&SOCLiSocketListTrash)
+arm9 020A8144 SOCLi_SocketRegisterList   # [B] socl_list.c, socket->next=*next; *next=socket (byte-identical to HG/pd, 4 insns)
+arm9 020A8154 SOCLi_SocketRegister   # [B] socl_list.c, RegisterList(&SOCLiSocketList)
+arm9 020A8374 SOC_Cleanup   # [B] soc.c, fills soc.c-order gap; calls SOCL_Cleanup
+arm9 020A8648 SOC_Listen   # [B] soc.c, fills soc.c-order gap; calls SOCL_Listen
+arm9 020A8878 SOC_Close   # [B] soc.c, tail-calls SOCL_Close
+arm9 020A8884 SOC_Shutdown   # [B] soc.c, tail-calls SOCL_Shutdown
+arm9 020A8918 SOC_Send   # [B] soc.c, SOCL_WriteTo(s,buf,len,0,0,flags)
+arm9 020A89DC SOC_Recv   # [B] soc.c, SOCL_ReadFrom(s,buf,len,NULL,NULL,flags)
+# --- NitroWiFi stubs
+arm9 020A8AD0 CPSi_SslCleanup   # [A] ssl_stub.c, masked byte match, unique (7 insns; hg+nlib)
+# --- NitroWiFi wcm
+arm9 0209CE6C WcmCountLeadingZero   # [B] system.c, fills system.c-order gap; no calls, order only
+arm9 0209CE74 WcmWmcbReset   # [A] system.c, masked byte match, unique (217 insns; pd); pd spells WcmWcmbReset; source spells WcmWmcbReset
+arm9 0209DF9C WcmKeepAliveAlarm   # [A] system.c, masked byte match, unique (7 insns; pd); pd byte match (pd also lists FX_Div/FX_Inv bodies); calls WCMi_CpsifSendNullPacket+WCMi_ResetKeepAliveAlarm
+arm9 0209E534 WCMi_GetSystemWork   # [B] system.c, returns WCM work pointer
+arm9 0209F9D8 WcmCpsifKACallback   # [B] cpsif.c, fills cpsif.c-order gap; calls WcmCpsifUnlockMutexInIRQ

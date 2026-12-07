@@ -538,7 +538,7 @@ func_01FF861C: @ 0x01FF861C
 	mov sb, r1
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r3, #0
-	bl func_0200A1B0
+	bl MIi_CheckDma0SourceAddress
 	add r0, sl, sl, lsl #1
 	add r0, r0, #2
 	lsl r0, r0, #2

@@ -5937,7 +5937,7 @@ ov00_func_021E6BA0: @ 0x021E6BA0
 	bl func_02046554
 	mov r1, r0
 	add r0, r4, #0x14
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	mov r0, #0
 	str r0, [sp]
 	add r0, r4, #0x14
@@ -6060,10 +6060,10 @@ ov00_func_021E6D28: @ 0x021E6D28
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r0, ov00_data_021E6DC0
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x14
 	bl NNS_G3dDraw
 	add sp, sp, #0x38

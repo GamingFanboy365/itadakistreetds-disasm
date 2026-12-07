@@ -8,7 +8,7 @@
 	arm_func_start ov01_func_02203E4C
 ov01_func_02203E4C: @ 0x02203E4C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	bl func_02004828
+	bl G3X_Reset
 	mov sb, #0
 	ldr sl, ov01_data_02204190
 	ldr r4, ov01_data_02204194
@@ -227,8 +227,8 @@ ov01_func_02203E4C: @ 0x02203E4C
 	add sb, sb, #1
 	cmp sb, #4
 	blt .L_02203E74
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_02204198
 	mov r1, #0
 	str r1, [r0]
@@ -924,7 +924,7 @@ SceneFreeSlot_Load3D: @ 0x02204A88
 	mov r1, #0x8000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_02205470
 	ldr r1, ov01_data_02205474
 	ldrh r4, [r0]
@@ -969,9 +969,9 @@ SceneFreeSlot_Load3D: @ 0x02204A88
 	ldr r3, [r2]
 	ldm r4, {r0, r1, r2}
 	bl Ov01Camera_Set
-	bl func_020667B8
-	bl func_02066BEC
-	bl func_02004828
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
+	bl G3X_Reset
 	ldr r0, ov01_data_02205480
 	ldr r0, [r0, #0x1c]
 	cmp r0, #8
@@ -2836,8 +2836,8 @@ SceneFreeSlot_FreeMainGfx: @ 0x022060E0
 	cmp r8, #4
 	add sb, sb, #0x9c
 	blt .L_0220616C
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_022062DC
 ov01_data_022062DC: @ 0x022062DC
@@ -2948,7 +2948,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_02206400
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_022066D0
 	mov r1, #0
 	str r1, [r0]
@@ -2961,7 +2961,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_022066D4
 	ldr r2, ov01_data_022066D0
 	ldr r4, [r1]
@@ -3203,7 +3203,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	ldr r0, ov01_data_02207328
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_0220732C
@@ -3213,7 +3213,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_02207330
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -3221,7 +3221,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	ldr r1, ov01_data_02207330
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r1, ov01_data_02207334
 	ldrsh r0, [r1, #0x68]
 	cmp r0, #0
@@ -4186,7 +4186,7 @@ SceneRuleSettings_Exit: @ 0x022073DC
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_02207464
 	mov r1, #0
 	str r1, [r0]
@@ -4214,15 +4214,15 @@ SceneRuleSettings_SetupLights: @ 0x02207468
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_022074BC
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_022074C0
 	ldr r0, ov01_data_022074C4
 	ldrh r1, [r2]
@@ -5524,7 +5524,7 @@ ov01_data_02208708: @ 0x02208708
 	arm_func_start RuleSettings_Draw3D
 RuleSettings_Draw3D: @ 0x0220870C
 	push {r3, r4, r5, lr}
-	bl func_02004828
+	bl G3X_Reset
 	ldr r4, ov01_data_02208768
 	mov r5, #0
 .L_0220871C:
@@ -5542,8 +5542,8 @@ RuleSettings_Draw3D: @ 0x0220870C
 	ldr r0, ov01_data_0220876C
 	ldr r0, [r0]
 	bl Ov01Model_Draw
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_02208770
 	mov r1, #2
 	str r1, [r0]
@@ -6960,7 +6960,7 @@ SceneRuleSettings_Load3D: @ 0x02209A98
 	mov r1, #0x8000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_02209D44
 	ldr r1, ov01_data_02209D48
 	ldrh r4, [r0]
@@ -7015,8 +7015,8 @@ SceneRuleSettings_Load3D: @ 0x02209A98
 .L_02209B70:
 	subs r6, r6, #1
 	bpl .L_02209B4C
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	mov r1, #0x20c00
 	ldr r0, ov01_data_02209D5C
 	str r1, [sp, #4]
@@ -7105,7 +7105,7 @@ SceneRuleSettings_Load3D: @ 0x02209A98
 	cmp sb, #4
 	add sl, sl, #0xc
 	blt .L_02209C60
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_02209D74
 	ldr r3, ov01_data_02209D54
 	add r4, sp, #0x10
@@ -9234,8 +9234,8 @@ SceneRuleSettings_FreeMainGfx: @ 0x0220B6D8
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_0220B844
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov01_data_0220B880
 ov01_data_0220B880: @ 0x0220B880

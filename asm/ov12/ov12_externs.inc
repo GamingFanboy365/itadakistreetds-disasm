@@ -90,21 +90,21 @@
 	.type Camera_FollowObject, %function
 	.set func_02059DA0, 0x02059DA0
 	.type func_02059DA0, %function
-	.set func_0205E8C8, 0x0205E8C8
-	.type func_0205E8C8, %function
-	.set func_0205EA3C, 0x0205EA3C
-	.type func_0205EA3C, %function
-	.set func_0205F35C, 0x0205F35C
-	.type func_0205F35C, %function
-	.set func_0205F478, 0x0205F478
-	.type func_0205F478, %function
-	.set func_0205F4A0, 0x0205F4A0
-	.type func_0205F4A0, %function
-	.set func_0205F4C8, 0x0205F4C8
-	.type func_0205F4C8, %function
+	.set NNS_G3dRenderObjInit, 0x0205E8C8
+	.type NNS_G3dRenderObjInit, %function
+	.set NNS_G3dRenderObjAddAnmObj, 0x0205EA3C
+	.type NNS_G3dRenderObjAddAnmObj, %function
+	.set NNS_G3dGlbFlushP, 0x0205F35C
+	.type NNS_G3dGlbFlushP, %function
+	.set NNS_G3dGlbSetBaseTrans, 0x0205F478
+	.type NNS_G3dGlbSetBaseTrans, %function
+	.set NNS_G3dGlbSetBaseScale, 0x0205F4A0
+	.type NNS_G3dGlbSetBaseScale, %function
+	.set NNS_G3dGlbLightVector, 0x0205F4C8
+	.type NNS_G3dGlbLightVector, %function
 	.set NNS_G3dDraw, 0x0205FC68
 	.type NNS_G3dDraw, %function
-	.set func_02062810, 0x02062810
-	.type func_02062810, %function
-	.set func_020628E0, 0x020628E0
-	.type func_020628E0, %function
+	.set NNS_G3dMdlGetMdlAmb, 0x02062810
+	.type NNS_G3dMdlGetMdlAmb, %function
+	.set NNS_G3dMdlSetMdlAmbAll, 0x020628E0
+	.type NNS_G3dMdlSetMdlAmbAll, %function

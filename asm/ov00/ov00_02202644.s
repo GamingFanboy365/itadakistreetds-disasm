@@ -8219,7 +8219,7 @@ ov00_func_022091C4: @ 0x022091C4
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x2e4]
 	cmp r0, #0
 	beq .L_02209220
@@ -8436,7 +8436,7 @@ BoardCmd_OpenTextBox: @ 0x02209410
 	bl func_02046554
 	mov r1, r0
 	add r0, r7, #0x60
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r1, ov00_data_022094E4
 	ldr r0, ov00_data_022094D4
 	str r1, [r7, #0x5c]
@@ -8895,10 +8895,10 @@ ov00_func_02209988: @ 0x02209988
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F4A0
+	bl NNS_G3dGlbSetBaseScale
 	add r0, sp, #0xc
-	bl func_0205F478
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseTrans
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x60
 	bl NNS_G3dDraw
 	ldr r0, ov00_data_02209A48
@@ -8951,11 +8951,11 @@ BoardBars_Draw: @ 0x02209A4C
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	add r0, sp, #0xc
-	bl func_0205F4A0
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov00_data_02209B50
 	mov ip, #0
 	ldrsb r0, [r0, #0x12]

@@ -58,7 +58,7 @@ ov14_func_0224E7FC: @ 0x0224E7FC
 	add r1, r0, #0x2e0
 	ldr r2, ov14_data_0224E94C
 	rsb r3, r2, #0xcd
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, r4
 	mov r1, #0x48
 	add r2, r4, #0x184
@@ -111,7 +111,7 @@ ov14_func_0224E7FC: @ 0x0224E7FC
 	bl func_02050210
 	ldr r0, [r4, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x148
@@ -141,7 +141,7 @@ ov14_func_0224E950: @ 0x0224E950
 	mov r0, #1
 	add r1, r0, #0x2e0
 	rsb r3, r2, #0xcd
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224E978:
 	add r0, r5, r4, lsl #2
@@ -296,13 +296,13 @@ ov14_func_0224EA30: @ 0x0224EA30
 	str r0, [r4, #0x180]
 	ldr r0, [r4, #0x170]
 	lsl r0, r0, #1
-	bl func_020022E4
+	bl FX_Div
 	bl FX_Sqrt
 	add r0, r0, #6
 	add r1, r0, #0x6400
 	str r1, [r4, #0x178]
 	ldr r0, [r4, #0x174]
-	bl func_020022E4
+	bl FX_Div
 	str r0, [r4, #0x17c]
 	mov r0, #0
 	str r0, [r4, #0x158]
@@ -426,7 +426,7 @@ ov14_func_0224ED18: @ 0x0224ED18
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r7, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	str r4, [sp]
 	mov r0, r7
 	add r1, r7, #0x148
@@ -435,7 +435,7 @@ ov14_func_0224ED18: @ 0x0224ED18
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r7, #0x8c]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	str r4, [sp]
 	mov r2, r6
 	mov r3, r5
@@ -444,7 +444,7 @@ ov14_func_0224ED18: @ 0x0224ED18
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r7, #0xe0]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start ov14_func_0224ED98

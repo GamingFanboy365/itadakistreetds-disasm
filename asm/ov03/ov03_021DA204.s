@@ -1487,7 +1487,7 @@ ov03_func_021DB32C: @ 0x021DB32C
 	ldr r0, ov03_data_021DB394
 	mov r1, #0x1c
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	ldr r1, ov03_data_021DB398
 	sub r2, r0, #0x32
 	ldr r0, ov03_data_021DB39C
@@ -1529,7 +1529,7 @@ ov03_func_021DB3A4: @ 0x021DB3A4
 	add r2, r2, #4
 	strh r2, [r0]
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	cmp r0, #4
 	blt .L_021DB3E0
 	bl ov03_func_021DB520
@@ -1547,7 +1547,7 @@ ov03_func_021DB3A4: @ 0x021DB3A4
 	ldrb r0, [r1, #0x53]
 	ldrh r1, [r1, #0x40]
 	mul r0, r2, r0
-	bl func_02002408
+	bl FX_DivS32
 	bl ov03_func_021E5FD4
 	bl ov03_func_021E5FBC
 	bl ov03_func_021DB2D8
@@ -1582,7 +1582,7 @@ ov03_func_021DB444: @ 0x021DB444
 	ldr r0, ov03_data_021DB518
 	mov r1, #0x1c
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	mov r5, r0
 	cmp r5, #0x18
 	bne .L_021DB49C
@@ -1610,7 +1610,7 @@ ov03_func_021DB444: @ 0x021DB444
 	ldrb r0, [r1, #0x53]
 	ldrh r1, [r1, #0x40]
 	mul r0, r2, r0
-	bl func_02002408
+	bl FX_DivS32
 	bl ov03_func_021E5FD4
 	bl ov03_func_021E5FBC
 	bl ov03_func_021DB2D8
@@ -1635,7 +1635,7 @@ ov03_func_021DB520: @ 0x021DB520
 	ldr r0, ov03_data_021DB5D4
 	mov r1, #0x1c
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	ldr r1, ov03_data_021DB5D8
 	rsb r2, r0, #0x36
 	ldr r0, [r1]
@@ -1838,7 +1838,7 @@ ov03_func_021DB7E4: @ 0x021DB7E4
 	ldr r0, ov03_data_021DB890
 	mov r1, #0x1c
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DB894
 	mov r7, r0
 	ldr r0, [r1]
@@ -2147,7 +2147,7 @@ ov03_func_021DBB60: @ 0x021DBB60
 	ldr r0, ov03_data_021DBC90
 	mov r1, #0x1c
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DBC8C
 	ldr r2, ov03_data_021DBC88
 	ldrb lr, [r1]
@@ -2259,7 +2259,7 @@ ov03_func_021DBC9C: @ 0x021DBC9C
 	ldrh r2, [r1, #0x40]
 	ldrb r1, [r1, #0x53]
 	mul r0, r2, r0
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DBF50
 	strh r0, [r1]
 	bl ov03_func_021DB7E4
@@ -2281,7 +2281,7 @@ ov03_func_021DBC9C: @ 0x021DBC9C
 	ldrh r2, [r1, #0x40]
 	ldrb r1, [r1, #0x53]
 	mul r0, r2, r0
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DBF50
 	strh r0, [r1]
 	mov r0, #0x13
@@ -2290,7 +2290,7 @@ ov03_func_021DBC9C: @ 0x021DBC9C
 	ldr r0, ov03_data_021DBF50
 	mov r1, #0x1c
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	cmp r0, #0
 	bne .L_021DBDDC
 	bl ov03_func_021DB2D8
@@ -2823,7 +2823,7 @@ ov03_func_021DC45C: @ 0x021DC45C
 	ldrb r0, [r1, #0x53]
 	ldrh r1, [r1, #0x40]
 	mul r0, r2, r0
-	bl func_02002408
+	bl FX_DivS32
 .L_021DC4E0:
 	str r0, [sp]
 	mov r0, r4
@@ -6251,7 +6251,7 @@ ov03_func_021DEE84: @ 0x021DEE84
 	mov r4, r0
 	ldrh r0, [r1]
 	mov r1, #0x1d
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DEF48
 	ldrb r1, [r1]
 	add r2, r1, r0
@@ -6387,12 +6387,12 @@ ov03_func_021DF038: @ 0x021DF038
 	ldr r0, ov03_data_021DF0B8
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DF0B8
 	mov r4, r0
 	ldrh r0, [r1]
 	mov r1, #0x1d
-	bl func_02002444
+	bl FX_ModS32
 	ldr r1, ov03_data_021DF0BC
 	sub ip, r0, #0x33
 	ldr r2, ov03_data_021DF0C0
@@ -6440,7 +6440,7 @@ ov03_func_021DF0CC: @ 0x021DF0CC
 	add r2, r2, #6
 	strh r2, [r0]
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	cmp r0, #6
 	blt .L_021DF108
 	bl ov03_func_021DF558
@@ -6498,7 +6498,7 @@ ov03_func_021DF178: @ 0x021DF178
 	ldr r0, ov03_data_021DF254
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	mov r5, r0
 	cmp r5, #0x17
 	bne .L_021DF1D0
@@ -6557,7 +6557,7 @@ ov03_func_021DF260: @ 0x021DF260
 	mov r4, r0
 	ldrh r0, [r1]
 	mov r1, #0x1d
-	bl func_02002408
+	bl FX_DivS32
 	add r0, r0, r4
 	pop {r4, pc}
 	.global ov03_data_021DF280
@@ -6571,7 +6571,7 @@ ov03_func_021DF284: @ 0x021DF284
 	mov r4, r0
 	ldrh r0, [r1]
 	mov r1, #0x1d
-	bl func_02002408
+	bl FX_DivS32
 	mov r1, #0
 .L_021DF2A0:
 	cmp r0, r4
@@ -6600,7 +6600,7 @@ ov03_func_021DF2C8: @ 0x021DF2C8
 	ldr r0, ov03_data_021DF540
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DF544
 	add r4, sp, #0
 	ldrh ip, [r1]
@@ -6636,7 +6636,7 @@ ov03_func_021DF2C8: @ 0x021DF2C8
 	ldr r0, ov03_data_021DF540
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	mov r3, #0
 .L_021DF384:
 	cmp r0, #2
@@ -6689,7 +6689,7 @@ ov03_func_021DF2C8: @ 0x021DF2C8
 	ldr r0, ov03_data_021DF540
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	mov r3, #0
 .L_021DF44C:
 	cmp r0, #6
@@ -6784,12 +6784,12 @@ ov03_func_021DF558: @ 0x021DF558
 	ldr r0, ov03_data_021DF77C
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DF77C
 	mov r4, r0
 	ldrh r0, [r1]
 	mov r1, #0x1d
-	bl func_02002444
+	bl FX_ModS32
 	ldr r1, ov03_data_021DF780
 	rsb ip, r0, #0x34
 	ldr r1, [r1]
@@ -7474,7 +7474,7 @@ ov03_func_021DFE1C: @ 0x021DFE1C
 	ldr r0, ov03_data_021DFED4
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002408
+	bl FX_DivS32
 	ldr r1, ov03_data_021DFED8
 	mov r4, r0
 	ldr r0, [r1]
@@ -7912,7 +7912,7 @@ ov03_func_021E0274: @ 0x021E0274
 	ldr r0, ov03_data_021E051C
 	mov r1, #0x1d
 	ldrh r0, [r0]
-	bl func_02002444
+	bl FX_ModS32
 	cmp r0, #0
 	bne .L_021E03B4
 	bl ov03_func_021DEE84

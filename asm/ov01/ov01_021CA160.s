@@ -222,15 +222,15 @@ AvatarShop_SetupLights: @ 0x021CA3B4
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021CA408
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021CA40C
 	ldr r0, ov01_data_021CA410
 	ldrh r1, [r2]
@@ -390,7 +390,7 @@ AvatarShop_Setup3D: @ 0x021CA5F4
 	mov r1, #0x2000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r1, ov01_data_021CA674
 	ldr r0, ov01_data_021CA678
 	ldrh r3, [r1]
@@ -437,7 +437,7 @@ AvatarShop_SetupGfx: @ 0x021CA684
 	ldr r0, [r1]
 	cmp r0, #0
 	beq .L_021CA6B4
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021CA790
 	mov r1, #0
 	str r1, [r0]
@@ -450,7 +450,7 @@ AvatarShop_SetupGfx: @ 0x021CA684
 	mov r1, #0x20000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021CA790
 	ldr r3, ov01_data_021CA794
 	str r0, [r1]
@@ -517,7 +517,7 @@ AvatarShop_UpdateCommon: @ 0x021CA79C
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, #3
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	ldr r0, [r4, #4]
 	add r0, r0, #1
 	str r0, [r4, #4]
@@ -605,7 +605,7 @@ AvatarShop_ReleaseCommon: @ 0x021CA8A8
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021CA8FC
 	mov r1, #0
 	str r1, [r0]
@@ -682,7 +682,7 @@ AvatarShop_LoadSubGfx: @ 0x021CA9B4
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov ip, #0
 	add r1, sp, #4
 	mov r0, r4
@@ -887,7 +887,7 @@ AvatarShop_DrawSub: @ 0x021CACB0
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x2c]
 	mov r1, r4
 	mov r2, #0x20
@@ -1675,9 +1675,9 @@ ov01_func_021CB688: @ 0x021CB688
 	sub sp, sp, #0x10
 	mov r5, r1
 	ldr r4, [sp, #0x20]
-	bl func_02010C7C
+	bl RTC_Init
 	add r0, sp, #0
-	bl func_02010D58
+	bl RTC_GetDate
 	ldr r1, [sp]
 	ldr r0, [sp, #4]
 	add r1, r1, #1
@@ -2705,7 +2705,7 @@ AvatarShopBuy_LoadMainGfx: @ 0x021CC44C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov r2, #1
 	mov ip, #0
 	add r1, sp, #0x14
@@ -3003,7 +3003,7 @@ ov01_func_021CC8A8: @ 0x021CC8A8
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x27c]
 	mov r1, r4
 	mov r2, #0x20
@@ -3088,7 +3088,7 @@ ov01_func_021CC8A8: @ 0x021CC8A8
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x598]
 	bl MsgWin_Draw
 	mov r0, r5
@@ -3292,7 +3292,7 @@ ov01_data_021CCCA0: @ 0x021CCCA0
 ov01_func_021CCCA4: @ 0x021CCCA4
 	push {r4, lr}
 	mov r4, r0
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq .L_021CCCF0
@@ -3381,8 +3381,8 @@ ov01_func_021CCCA4: @ 0x021CCCA4
 	bl AvatarModel_Update
 	ldr r0, [r4, #0x284]
 	bl AvatarModel_Draw
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021CCE14
 	mov r1, #2
 	str r1, [r0]
@@ -4204,7 +4204,7 @@ AvatarShopDressUp_LoadMainGfx: @ 0x021CD898
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov ip, #0
 	add r1, sp, #0xc
 	mov r0, r4
@@ -4522,7 +4522,7 @@ ov01_func_021CDD64: @ 0x021CDD64
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x364]
 	mov r1, r4
 	mov r2, #0x20
@@ -4818,7 +4818,7 @@ ov01_func_021CE15C: @ 0x021CE15C
 	ldrh r0, [r1, r0]
 	lsl r0, r0, #0x18
 	lsr r5, r0, #0x19
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq .L_021CE1B4
@@ -4874,8 +4874,8 @@ ov01_func_021CE15C: @ 0x021CE15C
 	bl AvatarModel_Update
 	ldr r0, [r4, #0x588]
 	bl AvatarModel_Draw
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021CE274
 	mov r1, #2
 	str r1, [r0]
@@ -5961,7 +5961,7 @@ AvatarShopSell_LoadMainGfx: @ 0x021CF09C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov ip, #0
 	add r1, sp, #0x14
 	mov r0, r4
@@ -6348,7 +6348,7 @@ ov01_func_021CF66C: @ 0x021CF66C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x318]
 	mov r1, r4
 	mov r2, #0x20
@@ -6477,7 +6477,7 @@ ov01_func_021CF66C: @ 0x021CF66C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x794]
 	bl MsgWin_Draw
 	ldr r0, [r5, #0x794]
@@ -8674,14 +8674,14 @@ SpriteObj_SetAffineScale: @ 0x021D134C
 	cmp r1, #0
 	beq .L_021D1384
 	mov r0, #0x1000
-	bl func_020022E4
+	bl FX_Div
 	mov r4, r0
 .L_021D1384:
 	cmp r6, #0
 	beq .L_021D139C
 	mov r1, r6
 	mov r0, #0x1000
-	bl func_020022E4
+	bl FX_Div
 	mov r5, r0
 .L_021D139C:
 	ldr r0, [r7, #0x48]
@@ -9594,7 +9594,7 @@ ItemTrade_SetupGfx: @ 0x021D1F78
 	ldr r0, [r1]
 	cmp r0, #0
 	beq .L_021D1FA8
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021D2100
 	mov r1, #0
 	str r1, [r0]
@@ -9607,7 +9607,7 @@ ItemTrade_SetupGfx: @ 0x021D1F78
 	mov r1, #0x20000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021D2100
 	ldr r3, ov01_data_021D2104
 	str r0, [r1]
@@ -9646,12 +9646,12 @@ ItemTrade_SetupGfx: @ 0x021D1F78
 	ldr r1, ov01_data_021D210C
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov r0, #3
 	ldr r1, ov01_data_021D2110
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	bl func_02052A24
 	mov r0, r4
 	bl ov01_func_021D4E18
@@ -9722,7 +9722,7 @@ ItemTrade_Update: @ 0x021D211C
 	ldr r0, ov01_data_021D218C
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, r4
 	bl ov01_func_021D28B8
 	mov r0, r4

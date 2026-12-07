@@ -4172,14 +4172,14 @@ ov00_func_021D5690: @ 0x021D5690
 	cmp r1, #0
 	beq .L_021D56C8
 	mov r0, #0x1000
-	bl func_020022E4
+	bl FX_Div
 	mov r4, r0
 .L_021D56C8:
 	cmp r6, #0
 	beq .L_021D56E0
 	mov r1, r6
 	mov r0, #0x1000
-	bl func_020022E4
+	bl FX_Div
 	mov r5, r0
 .L_021D56E0:
 	ldr r0, [r7, #0x20]
@@ -4752,7 +4752,7 @@ FlyToPlayerFx_Init: @ 0x021D5C88
 	bl func_02046554
 	mov r1, r0
 	add r0, r4, #0x48
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	mov r0, #0
 	str r0, [sp]
 	ldrb r1, [r5, #1]
@@ -5244,7 +5244,7 @@ FlyToPlayerFx_Draw: @ 0x021D63DC
 	add r0, sp, #0xc
 	add r1, r4, #0x24
 	mov r2, r0
-	bl func_02001294
+	bl MTX_Concat33
 	ldr r1, ov00_data_021D6480
 	add r0, sp, #0xc
 	bl MI_Copy36B
@@ -5253,7 +5253,7 @@ FlyToPlayerFx_Draw: @ 0x021D63DC
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r1, [r4, #0x20]
 	add r0, sp, #0
 	str r1, [sp]
@@ -5261,8 +5261,8 @@ FlyToPlayerFx_Draw: @ 0x021D63DC
 	str r1, [sp, #4]
 	ldr r1, [r4, #0x20]
 	str r1, [sp, #8]
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x48
 	bl NNS_G3dDraw
 	add sp, sp, #0x30
@@ -5319,7 +5319,7 @@ Game_Init: @ 0x021D6488
 	add r0, r4, r5, lsl #2
 	ldr r1, [r0, #0x224]
 	add r0, r4, #8
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_021D6510
@@ -5413,7 +5413,7 @@ Game_InitFromSuspendData: @ 0x021D65E8
 	mla r1, r0, fp, r6
 .L_021D6650:
 	add r0, sl, #8
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 .L_021D6658:
 	add r8, r8, #1
 	cmp r8, #7
@@ -5654,7 +5654,7 @@ Game_InsertIntoTurnOrder: @ 0x021D6934
 .L_021D697C:
 	mov r2, r4
 	add r0, r5, #8
-	bl func_0205BE6C
+	bl NNS_FndInsertListObject
 	pop {r3, r4, r5, pc}
 
 	arm_func_start Game_RemoveFromTurnOrder
@@ -5669,7 +5669,7 @@ Game_RemoveFromTurnOrder: @ 0x021D698C
 .L_021D69A8:
 	mov r1, r4
 	add r0, r5, #8
-	bl func_0205BED0
+	bl NNS_FndRemoveListObject
 	pop {r3, r4, r5, pc}
 
 	arm_func_start Game_GetPlayer

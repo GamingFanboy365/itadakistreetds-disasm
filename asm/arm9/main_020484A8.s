@@ -2123,7 +2123,7 @@ func_02049F4C: @ 0x02049F4C
 	lslne r0, r0, #0x10
 	lsrne r0, r0, #0x10
 	bne .L_0204A00C
-	bl func_02013C10
+	bl WM_GetNextTgid
 .L_0204A00C:
 	add r2, r4, #0x100
 	strh r0, [r2, #0x60]
@@ -2214,7 +2214,7 @@ func_0204A0D4: @ 0x0204A0D4
 	lslne r0, r0, #0x10
 	lsrne r0, r0, #0x10
 	bne .L_0204A10C
-	bl func_02013C10
+	bl WM_GetNextTgid
 .L_0204A10C:
 	add r1, r4, #0x100
 	strh r0, [r1, #0x60]
@@ -2593,7 +2593,7 @@ func_0204A510: @ 0x0204A510
 	beq .L_0204A574
 	mov r4, #0
 	mov r7, r4
-	bl func_02011AA4
+	bl CARD_GetRomHeader
 	mov r8, r0
 	b .L_0204A5AC
 .L_0204A574:
@@ -2632,12 +2632,12 @@ func_0204A510: @ 0x0204A510
 	str r0, [sp, #0x48]
 	b .L_0204A64C
 .L_0204A5F8:
-	bl func_02011AA4
+	bl CARD_GetRomHeader
 	ldr r1, [r0, #0x48]
 	str r1, [sp, #0x2c]
 	ldr r0, [r0, #0x4c]
 	str r0, [sp, #0x30]
-	bl func_02011AA4
+	bl CARD_GetRomHeader
 	ldr r1, [r0, #0x40]
 	mov r7, #0
 	str r1, [sp, #0x34]
@@ -2816,9 +2816,9 @@ func_0204A88C: @ 0x0204A88C
 	mov r6, r0
 	ldr r0, data_0204A958
 	mov r1, #3
-	bl func_0200CE80
+	bl FS_FindArchive
 	mov r5, r0
-	bl func_0200D068
+	bl FS_UnloadArchive
 	ldr r1, data_0204A95C
 	mov r0, r5
 	mvn r2, #0
@@ -2851,7 +2851,7 @@ func_0204A88C: @ 0x0204A88C
 	ldr r3, [sp, #0x14]
 	mov r0, r5
 	mov r1, #0
-	bl func_0200CFF8
+	bl FS_LoadArchive
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	mov r0, #0
@@ -3399,7 +3399,7 @@ func_0204AFDC: @ 0x0204AFDC
 	add r2, r4, #0x40
 	mov r1, #0
 	str ip, [sp, #8]
-	bl func_020147A0
+	bl WM_SetMPDataToPortEx
 	cmp r0, #2
 	moveq r1, #1
 	movne r1, #0
@@ -3774,7 +3774,7 @@ func_0204B1C4: @ 0x0204B1C4
 	add r0, r5, #0x38
 	add r1, r1, r4, lsl #10
 	mov r2, #0x400
-	bl func_0200D91C
+	bl FS_ReadFileAsync
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_0204B5A0
@@ -4053,7 +4053,7 @@ func_0204B670: @ 0x0204B670
 	ldr r2, [r4, #0x38]
 	add r2, r3, r2
 	str r2, [r4, #0x2c]
-	bl func_0200D404
+	bl FS_NotifyArchiveAsyncEnd
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0204B9A8
@@ -4099,7 +4099,7 @@ func_0204B9B0: @ 0x0204B9B0
 	mov ip, #1
 	ldr r1, data_0204BA50
 	str ip, [r3]
-	bl func_020135AC
+	bl WM_SetPortCallback
 	cmp r0, #0
 	popeq {r4, r5, r6, r7, r8, pc}
 	bl OS_Terminate
@@ -4332,7 +4332,7 @@ func_0204BD28: @ 0x0204BD28
 	cmp r1, #0
 	bne .L_0204BD70
 	add r0, r4, #0x780
-	bl func_02013684
+	bl WM_ReadStatus
 	add r0, r4, #0x840
 	ldrh r0, [r0, #0xc8]
 	bl func_02017C5C
@@ -4403,7 +4403,7 @@ func_0204BDA0: @ 0x0204BDA0
 	ldr r0, [r0, #8]
 	mov r1, #5
 	str r2, [r4, #0x1c]
-	bl func_0200D404
+	bl FS_NotifyArchiveAsyncEnd
 .L_0204BE44:
 	ldr r6, [r4, #0xf40]
 	cmp r6, #0
@@ -4429,7 +4429,7 @@ func_0204BDA0: @ 0x0204BDA0
 	ldr r0, [r0, #4]
 	mov r2, r1
 	ldrh r0, [r0, #0x30]
-	bl func_020135AC
+	bl WM_SetPortCallback
 	ldr r0, data_0204BEF8
 	ldr r6, [r0, #4]
 	cmp r6, #0
@@ -5620,7 +5620,7 @@ func_0204CCC0: @ 0x0204CCC0
 	bl Wireless_SetSysState
 	ldr r0, data_0204CCF8
 	ldr r1, data_0204CCFC
-	bl func_02013E78
+	bl WM_SetParentParameter
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -5681,7 +5681,7 @@ func_0204CD64: @ 0x0204CD64
 	mov r1, r0
 	ldr r0, data_0204CDC0
 	ldr r2, data_0204CDB8
-	bl func_020156CC
+	bl WM_SetWEPKey
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -5731,7 +5731,7 @@ func_0204CDFC: @ 0x0204CDFC
 	movls r0, #1
 	popls {r3, pc}
 	ldr r0, data_0204CE50
-	bl func_02014000
+	bl WM_StartParent
 	cmp r0, #2
 	beq .L_0204CE34
 	bl Wireless_SetError
@@ -5810,7 +5810,7 @@ func_0204CE54: @ 0x0204CE54
 	bne .L_0204CF40
 	ldrh r1, [r4, #0x10]
 	mov r0, #0
-	bl func_02014398
+	bl WM_Disconnect
 	cmp r0, #2
 	popeq {r3, r4, r5, pc}
 	bl Wireless_SetError
@@ -5938,7 +5938,7 @@ func_0204D068: @ 0x0204D068
 	lsl r2, r2, #0x10
 	ldr r3, data_0204D0F8
 	lsr r2, r2, #0x10
-	bl func_02014680
+	bl WM_StartMP
 	cmp r0, #2
 	addeq sp, sp, #8
 	moveq r0, #1
@@ -5989,7 +5989,7 @@ func_0204D0FC: @ 0x0204D0FC
 .L_0204D148:
 	b .L_0204D250
 .L_0204D14C:
-	bl func_020134C0
+	bl WM_GetAID
 	ldr r1, data_0204D278
 	mov r2, #1
 	lsl r0, r2, r0
@@ -6035,7 +6035,7 @@ func_0204D0FC: @ 0x0204D0FC
 	mov r1, #0xd
 	mov r3, #0x78
 	str ip, [sp]
-	bl func_02014B24
+	bl WM_StartDataSharing
 	cmp r0, #0
 	beq .L_0204D218
 	bl Wireless_SetError
@@ -6092,7 +6092,7 @@ func_0204D288: @ 0x0204D288
 	bl Wireless_SetSysState
 	ldr r0, data_0204D2B8
 	mov r1, #0xd
-	bl func_020156A4
+	bl WM_StartKeySharing
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r3, pc}
@@ -6146,7 +6146,7 @@ func_0204D320: @ 0x0204D320
 	mov r0, #3
 	bl Wireless_SetSysState
 	ldr r0, data_0204D34C
-	bl func_020148DC
+	bl WM_EndMP
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -6190,7 +6190,7 @@ data_0204D39C: @ 0x0204D39C
 func_0204D3A0: @ 0x0204D3A0
 	push {r3, lr}
 	ldr r0, data_0204D3C4
-	bl func_02014010
+	bl WM_EndParent
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -6263,7 +6263,7 @@ func_0204D470: @ 0x0204D470
 	bl OS_Terminate
 	movs r0, #0
 .L_0204D48C:
-	bl func_020138E4
+	bl WM_GetAllowedChannel
 	cmp r0, #0x8000
 	bne .L_0204D4A8
 	mov r0, #3
@@ -6299,14 +6299,14 @@ func_0204D470: @ 0x0204D470
 .L_0204D504:
 	strh r2, [r1, #0xe4]
 .L_0204D508:
-	bl func_02013A24
+	bl WM_GetDispersionScanPeriod
 	ldr r2, data_0204D540
 	ldr r3, data_0204D544
 	strh r0, [r2, #0xe6]
 	ldr r0, data_0204D548
 	ldr r1, data_0204D54C
 	str r3, [r2, #0xe0]
-	bl func_02014050
+	bl WM_StartScan
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -6486,7 +6486,7 @@ data_0204D744: @ 0x0204D744
 func_0204D748: @ 0x0204D748
 	push {r3, lr}
 	ldr r0, data_0204D76C
-	bl func_0201428C
+	bl WM_EndScan
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -6555,7 +6555,7 @@ func_0204D7FC: @ 0x0204D7FC
 	mov r1, r0
 	ldr r0, data_0204D858
 	ldr r2, data_0204D850
-	bl func_020156CC
+	bl WM_SetWEPKey
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -6664,7 +6664,7 @@ func_0204D8B4: @ 0x0204D8B4
 	lsr ip, r0, #0x10
 	ldr r0, data_0204D9C4
 	str ip, [sp]
-	bl func_020142CC
+	bl WM_StartConnectEx
 	cmp r0, #2
 	addeq sp, sp, #0x54
 	moveq r0, #1
@@ -6850,7 +6850,7 @@ func_0204DB80: @ 0x0204DB80
 	lsl r2, r2, #0x10
 	ldr r3, data_0204DBE8
 	lsr r2, r2, #0x10
-	bl func_02014680
+	bl WM_StartMP
 	cmp r0, #2
 	addeq sp, sp, #8
 	moveq r0, #1
@@ -6911,7 +6911,7 @@ func_0204DBEC: @ 0x0204DBEC
 .L_0204DC60:
 	b .L_0204DD94
 .L_0204DC64:
-	bl func_020134C0
+	bl WM_GetAID
 	ldr r1, data_0204DD9C
 	mov r2, #1
 	lsl r0, r2, r0
@@ -6954,7 +6954,7 @@ func_0204DBEC: @ 0x0204DBEC
 	mov r1, #0xd
 	mov r3, #0x78
 	str ip, [sp]
-	bl func_02014B24
+	bl WM_StartDataSharing
 	cmp r0, #0
 	beq .L_0204DD24
 	bl Wireless_SetError
@@ -7028,7 +7028,7 @@ func_0204DDB0: @ 0x0204DDB0
 	bl Wireless_SetSysState
 	ldr r0, data_0204DE04
 	mov r1, #0xd
-	bl func_020156A4
+	bl WM_StartKeySharing
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r3, pc}
@@ -7078,7 +7078,7 @@ func_0204DE60: @ 0x0204DE60
 	mov r0, #3
 	bl Wireless_SetSysState
 	ldr r0, data_0204DE8C
-	bl func_020148DC
+	bl WM_EndMP
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -7113,7 +7113,7 @@ func_0204DEC4: @ 0x0204DEC4
 	bl Wireless_SetSysState
 	ldr r0, data_0204DEF8
 	mov r1, #0
-	bl func_02014398
+	bl WM_Disconnect
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -7144,7 +7144,7 @@ func_0204DF20: @ 0x0204DF20
 	mov r0, #3
 	bl Wireless_SetSysState
 	ldr r0, data_0204DF4C
-	bl func_02013E00
+	bl WM_Reset
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -7248,7 +7248,7 @@ func_0204E048: @ 0x0204E048
 	bx ip
 	.global data_0204E050
 data_0204E050: @ 0x0204E050
-	.word func_02013904
+	.word WM_GetLinkLevel
 
 	arm_func_start func_0204E054
 func_0204E054: @ 0x0204E054
@@ -7343,7 +7343,7 @@ data_0204E144: @ 0x0204E144
 func_0204E148: @ 0x0204E148
 	push {r4, lr}
 	mov r4, r0
-	bl func_020138E4
+	bl WM_GetAllowedChannel
 	cmp r0, #0x8000
 	bne .L_0204E174
 	mov r0, #3
@@ -7458,7 +7458,7 @@ func_0204E2B0: @ 0x0204E2B0
 	mov r1, #3
 	mov r2, #0x11
 	str ip, [sp]
-	bl func_02015924
+	bl WM_MeasureChannel
 	pop {r3, pc}
 
 	arm_func_start func_0204E2D0
@@ -7645,7 +7645,7 @@ func_0204E4F4: @ 0x0204E4F4
 	ldr r0, data_0204E530
 	ldr r1, data_0204E534
 	mov r2, #1
-	bl func_02013DA4
+	bl WMi_InitializeEx
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -7676,7 +7676,7 @@ func_0204E538: @ 0x0204E538
 	ldr r0, [r0, #0x68]
 	cmp r0, #0
 	ldreq r0, data_0204E594
-	bl func_02013568
+	bl WM_SetIndCallback
 	cmp r0, #0
 	beq .L_0204E584
 	bl Wireless_SetError
@@ -7766,7 +7766,7 @@ func_0204E598: @ 0x0204E598
 	ldr r0, data_0204E73C
 	strh r5, [r0, #0xc]
 	strh r4, [r0, #0x32]
-	bl func_02013994
+	bl WM_GetDispersionBeaconPeriod
 	ldr r1, data_0204E73C
 	mov r2, #0x1e4
 	strh r0, [r1, #0x18]
@@ -7987,7 +7987,7 @@ func_0204E8E4: @ 0x0204E8E4
 	str r0, [r2, #0x6c]
 	mov r0, #0xe
 	mov r2, #0
-	bl func_020135AC
+	bl WM_SetPortCallback
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r0, #9
@@ -8018,7 +8018,7 @@ func_0204E938: @ 0x0204E938
 	bx ip
 	.global data_0204E94C
 data_0204E94C: @ 0x0204E94C
-	.word func_02015620
+	.word WM_GetSharedDataAddress
 	.global data_0204E950
 data_0204E950: @ 0x0204E950
 	.word 0x021B5B80
@@ -8032,7 +8032,7 @@ func_0204E958: @ 0x0204E958
 	mov r1, r0
 	ldr r0, data_0204E9B8
 	ldr r2, data_0204E9BC
-	bl func_02014DC0
+	bl WM_StepDataSharing
 	cmp r0, #7
 	moveq r0, #1
 	popeq {r3, pc}
@@ -8173,7 +8173,7 @@ func_0204EAD8: @ 0x0204EAD8
 	mov r0, #3
 	bl Wireless_SetSysState
 	ldr r0, data_0204EB20
-	bl func_02013E38
+	bl WM_End
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -8350,7 +8350,7 @@ func_0204EC70: @ 0x0204EC70
 	mov r4, r0
 	ldr r0, data_0204ECA0
 	mov r1, r4
-	bl func_0201475C
+	bl WM_SetMPFrequency
 	cmp r0, #2
 	ldreq r0, data_0204ECA4
 	strheq r4, [r0, #2]
@@ -8534,7 +8534,7 @@ func_0204EE88: @ 0x0204EE88
 	ldr r1, data_0204EEC8
 	mov r3, #5
 	str r2, [sp]
-	bl func_020158C4
+	bl WM_SetLifeTime
 	cmp r0, #2
 	moveq r0, #1
 	popeq {r3, pc}
@@ -9608,10 +9608,10 @@ func_0204FAE8: @ 0x0204FAE8
 	sub r2, r1, #0x1000
 	mov r3, r2
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, #1
 	rsb r1, r0, #0x8000
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	mov r0, #0x1000
 	str r0, [r4, #0x10]
 	ldrh r1, [r5, #0x1e]
@@ -9642,10 +9642,10 @@ func_0204FB6C: @ 0x0204FB6C
 	mov r4, r0
 	mov r3, r2
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, #1
 	rsb r1, r0, #0x8000
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x28]
@@ -9727,11 +9727,11 @@ func_0204FC10: @ 0x0204FC10
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	add r0, sp, #0
-	bl func_0205F4A0
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	add sp, sp, #0x3c
 	pop {r3, r4, pc}
 	.global data_0204FCA8
@@ -10059,10 +10059,10 @@ func_020500AC: @ 0x020500AC
 	bl func_02046554
 	mov r1, r0
 	mov r0, r4
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r0, [r4, #4]
 	mov r1, #2
-	bl func_02062960
+	bl NNS_G3dMdlSetMdlLightEnableFlagAll
 	pop {r4, pc}
 
 	arm_func_start func_020500DC
@@ -10081,14 +10081,14 @@ func_020500DC: @ 0x020500DC
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r0, data_0205014C
 	add r3, sp, #0
 	ldm r0, {r0, r1, r2}
 	stm r3, {r0, r1, r2}
 	mov r0, r3
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	mov r0, r5
 	bl NNS_G3dDraw
 	add sp, sp, #0x30
@@ -10117,14 +10117,14 @@ func_02050150: @ 0x02050150
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r0, data_020501B8
 	add r3, sp, #0
 	ldm r0, {r0, r1, r2}
 	stm r3, {r0, r1, r2}
 	mov r0, r3
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	mov r0, r5
 	bl NNS_G3dDraw
 	add sp, sp, #0xc
@@ -10159,7 +10159,7 @@ func_020501DC: @ 0x020501DC
 	popeq {r4, pc}
 	mov r0, r1
 	mov r1, r2
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4]
 	bl func_020466D0
 	mov r0, #0
@@ -10201,7 +10201,7 @@ func_02050254: @ 0x02050254
 	str r0, [r4]
 	mov r1, r0
 	mov r0, r5
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_02050290

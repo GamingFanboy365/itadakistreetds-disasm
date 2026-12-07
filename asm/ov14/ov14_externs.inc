@@ -1,5 +1,5 @@
-	.set func_020022E4, 0x020022E4
-	.type func_020022E4, %function
+	.set FX_Div, 0x020022E4
+	.type FX_Div, %function
 	.set FX_Sqrt, 0x020022F4
 	.type FX_Sqrt, %function
 	.set MIi_CpuClear32, 0x0200A520
@@ -38,9 +38,9 @@
 	.type func_020502B4, %function
 	.set func_02059B10, 0x02059B10
 	.type func_02059B10, %function
-	.set func_0205F4C8, 0x0205F4C8
-	.type func_0205F4C8, %function
-	.set func_02062810, 0x02062810
-	.type func_02062810, %function
-	.set func_020628E0, 0x020628E0
-	.type func_020628E0, %function
+	.set NNS_G3dGlbLightVector, 0x0205F4C8
+	.type NNS_G3dGlbLightVector, %function
+	.set NNS_G3dMdlGetMdlAmb, 0x02062810
+	.type NNS_G3dMdlGetMdlAmb, %function
+	.set NNS_G3dMdlSetMdlAmbAll, 0x020628E0
+	.type NNS_G3dMdlSetMdlAmbAll, %function

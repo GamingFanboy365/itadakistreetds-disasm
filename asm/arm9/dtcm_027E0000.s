@@ -12,7 +12,7 @@
 	.word OSi_IrqTimer2
 	.word OSi_IrqTimer3
 	.word func_020062C4
-	.word func_02006218
+	.word OSi_IrqDma0
 	.word OSi_IrqDma1
 	.word OSi_IrqDma2
 	.word OSi_IrqDma3

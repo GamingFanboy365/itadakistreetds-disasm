@@ -16,7 +16,7 @@ func_020181A0: @ 0x020181A0
 	ldr r1, [r5, #0x14]
 	add r0, r5, #0x10
 	ldr r5, [r4]
-	bl func_0200CE80
+	bl FS_FindArchive
 	mvn r1, #0
 	str r1, [sp]
 	ldr r2, [r4, #4]
@@ -24,7 +24,7 @@ func_020181A0: @ 0x020181A0
 	add r3, r5, r2
 	add r0, sp, #4
 	mov r2, r5
-	bl func_0200D6D8
+	bl FS_OpenFileDirect
 	cmp r0, #0
 	beq .L_02018218
 	ldr r1, [r4, #8]
@@ -226,7 +226,7 @@ func_02018430: @ 0x02018430
 .L_0201848C:
 	mov r0, r4
 	mov r1, r6
-	bl func_02013800
+	bl WM_ReadMPData
 	cmp r0, #0
 	beq .L_020184BC
 	ldrh r1, [r0]
@@ -547,7 +547,7 @@ func_020184E8: @ 0x020184E8
 	add r0, r2, r4
 	add r0, r0, #0x1d00
 	ldrh r0, [r0, #0x4a]
-	bl func_02017CBC
+	bl MBi_calc_nextsendblock
 	ldr r1, data_020189EC
 	ldr r2, data_020189F4
 	ldr r1, [r1]
@@ -1029,7 +1029,7 @@ func_02018EFC: @ 0x02018EFC
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02017CA0
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L_02018F30
 	ldr r0, data_02018F48
@@ -1098,7 +1098,7 @@ func_02018F4C: @ 0x02018F4C
 	cmp r0, #0
 	beq .L_0201902C
 	mov r0, r7
-	bl func_02017CA0
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L_0201902C
 	ldr r0, data_02019044
@@ -1137,7 +1137,7 @@ func_02019048: @ 0x02019048
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L_02019094
-	bl func_02017CA0
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L_02019094
 	ldr r0, data_020190A0
@@ -1170,7 +1170,7 @@ func_020190A4: @ 0x020190A4
 	cmp r0, #0
 	beq .L_02019120
 	mov r0, r5
-	bl func_02017CA0
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L_02019120
 	ldr r0, data_02019138
@@ -1864,7 +1864,7 @@ func_020197C4: @ 0x020197C4
 	ldr r0, data_02019A94
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_0201DA58
+	bl MBi_InitTaskInfo
 	ldr r1, data_02019A7C
 	ldr r0, data_02019A98
 	ldr r2, [r1]
@@ -1997,14 +1997,14 @@ func_02019B30: @ 0x02019B30
 	bl FS_InitFile
 	ldr r0, data_02019F88
 	mov r1, #3
-	bl func_0200CE80
+	bl FS_FindArchive
 	mov r1, r0
 	mvn r0, #0
 	str r0, [sp]
 	add r0, sp, #0x20
 	mov r2, #0
 	add r3, r4, #0x88
-	bl func_0200D6D8
+	bl FS_OpenFileDirect
 	ldr r2, [sp, #0x4c]
 	ldr r1, [sp, #0x44]
 	ldr r0, data_02019F84
@@ -3567,7 +3567,7 @@ func_0201AEC0: @ 0x0201AEC0
 	mov r0, #0
 	mov r2, #0x70
 	str r4, [sp, #4]
-	bl func_020157BC
+	bl WM_SetGameInfo
 	ldr r0, data_0201B150
 	ldr r0, [r0]
 	cmp r0, #1
@@ -3715,7 +3715,7 @@ func_0201B194: @ 0x0201B194
 	ldr r1, data_0201B300
 	mov r0, #0
 	str r4, [sp, #4]
-	bl func_020157BC
+	bl WM_SetGameInfo
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -3774,7 +3774,7 @@ func_0201B358: @ 0x0201B358
 	mov r0, #0
 	mov r2, #0x70
 	str ip, [sp, #4]
-	bl func_020157BC
+	bl WM_SetGameInfo
 	add sp, sp, #8
 	mov r0, #0
 	pop {r4, lr}
@@ -3930,8 +3930,8 @@ func_0201B504: @ 0x0201B504
 data_0201B544: @ 0x0201B544
 	.word 0x020D2264
 
-	arm_func_start func_0201B548
-func_0201B548: @ 0x0201B548
+	arm_func_start mystrlen
+mystrlen: @ 0x0201B548
 	ldrh r1, [r0], #2
 	mov r2, #0
 	cmp r1, #0
@@ -4083,7 +4083,7 @@ func_0201B6A8: @ 0x0201B6A8
 	ldrb r0, [r5, #0x18]
 	strb r0, [r6, #0x236]
 	ldr r0, [r5, #4]
-	bl func_0201B548
+	bl mystrlen
 	lsl r2, r0, #0x11
 	ldr r0, [r5, #4]
 	add r1, r6, #0x238
@@ -4305,7 +4305,7 @@ func_0201B9D4: @ 0x0201B9D4
 	mov r4, #3
 	mov r1, #0
 	str r4, [sp, #8]
-	bl func_020147A0
+	bl WM_SetMPDataToPortEx
 	mov r4, r0
 	mov r1, r4
 	mov r0, #0xf
@@ -4331,7 +4331,7 @@ func_0201BA34: @ 0x0201BA34
 	mov r5, r0
 	ldr r0, data_0201BBD0
 	mov r1, r5
-	bl func_02014398
+	bl WM_Disconnect
 	cmp r5, #0
 	addeq sp, sp, #4
 	popeq {r4, r5, r6, r7, lr}
@@ -4523,7 +4523,7 @@ func_0201BCB4: @ 0x0201BCB4
 	ldr r0, data_0201BCEC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x508]
-	bl func_02013E00
+	bl WM_Reset
 	mov r4, r0
 	mov r1, r4
 	mov r0, #1
@@ -4745,7 +4745,7 @@ func_0201BF28: @ 0x0201BF28
 	ldrh r2, [r4]
 	ldr r0, [r6]
 	ldr r1, [r1, #0x508]
-	bl func_02013DA4
+	bl WMi_InitializeEx
 	cmp r0, #4
 	beq .L_0201BF90
 	cmp r0, #2
@@ -4755,7 +4755,7 @@ func_0201BF28: @ 0x0201BF28
 	ldr r0, data_0201C018
 	ldr r0, [r0]
 	ldr r0, [r0, #0x508]
-	bl func_02013568
+	bl WM_SetIndCallback
 	ldr r0, data_0201C018
 	mov r2, #1
 	ldr r1, [r0]
@@ -4767,7 +4767,7 @@ func_0201BF28: @ 0x0201BF28
 	ldr r0, data_0201C018
 	ldr r0, [r0]
 	ldr r0, [r0, #0x508]
-	bl func_02013568
+	bl WM_SetIndCallback
 	ldr r0, data_0201C018
 	mov r1, #1
 	ldr r0, [r0]
@@ -4904,7 +4904,7 @@ func_0201C13C: @ 0x0201C13C
 	cmp r7, #0x10000
 	bic r5, r0, #0x1f
 	bne .L_0201C1A0
-	bl func_02013C10
+	bl WM_GetNextTgid
 	mov r7, r0
 .L_0201C1A0:
 	bl OS_DisableInterrupts
@@ -5183,7 +5183,7 @@ func_0201C3EC: @ 0x0201C3EC
 	ldrh r1, [r1]
 	ldrh r2, [r2]
 	ldr r0, data_0201CC74
-	bl func_020158C4
+	bl WM_SetLifeTime
 	mov r1, r0
 	mov r0, #0x1d
 	bl func_0201B7D0
@@ -5226,7 +5226,7 @@ func_0201C3EC: @ 0x0201C3EC
 	str r2, [r5, #0x5e4]
 	ldr r0, data_0201CC74
 	str r2, [r5, #0x5e8]
-	bl func_02014050
+	bl WM_StartScan
 	mov r1, r0
 	mov r0, #0xa
 	bl func_0201B7D0
@@ -5363,7 +5363,7 @@ func_0201C3EC: @ 0x0201C3EC
 .L_0201C784:
 	ldr r0, data_0201CC74
 	ldr r1, data_0201CC78
-	bl func_02014050
+	bl WM_StartScan
 	mov r1, r0
 	mov r0, #0xa
 	bl func_0201B7D0
@@ -5391,7 +5391,7 @@ func_0201C3EC: @ 0x0201C3EC
 .L_0201C7EC:
 	ldr r0, data_0201CC74
 	ldr r1, data_0201CC78
-	bl func_02014050
+	bl WM_StartScan
 	mov r1, r0
 	mov r0, #0xa
 	bl func_0201B7D0
@@ -5423,7 +5423,7 @@ func_0201C3EC: @ 0x0201C3EC
 	ldr r1, [r5, #0x520]
 	ldr r0, data_0201CC74
 	mov r3, #1
-	bl func_020142CC
+	bl WM_StartConnectEx
 	mov r1, r0
 	mov r0, #0xc
 	bl func_0201B7D0
@@ -5485,7 +5485,7 @@ func_0201C3EC: @ 0x0201C3EC
 	mov r0, #1
 	mov r2, #0
 	strh r0, [r3, #0x2a]
-	bl func_020135AC
+	bl WM_SetPortCallback
 	cmp r0, #0
 	addne sp, sp, #0x20
 	popne {r4, r5, r6, r7, r8, lr}
@@ -5512,7 +5512,7 @@ func_0201C3EC: @ 0x0201C3EC
 	ldr r1, [r5, #0x504]
 	ldr r0, data_0201CC74
 	add r3, r5, #0x40
-	bl func_020145E0
+	bl WM_StartMPEx
 	mov r1, r0
 	mov r0, #0xe
 	bl func_0201B7D0
@@ -5630,7 +5630,7 @@ func_0201C3EC: @ 0x0201C3EC
 	ldr r0, data_0201CC74
 	add r1, r1, #0x500
 	strh r2, [r1, #0x28]
-	bl func_02013E38
+	bl WM_End
 	mov r1, r0
 	mov r0, #2
 	bl func_0201B7D0
@@ -5882,7 +5882,7 @@ func_0201CD60: @ 0x0201CD60
 	ldr r1, data_0201D5C4
 	ldr r0, data_0201D5C8
 	ldr r1, [r1]
-	bl func_02013E78
+	bl WM_SetParentParameter
 	mov r1, r0
 	mov r0, #7
 	bl func_0201B7D0
@@ -5898,7 +5898,7 @@ func_0201CD60: @ 0x0201CD60
 	blx r2
 	ldr r0, data_0201D5C8
 	mov r1, #1
-	bl func_02015874
+	bl WM_SetBeaconIndication
 	mov r1, r0
 	mov r0, #0x19
 	bl func_0201B7D0
@@ -5922,7 +5922,7 @@ func_0201CD60: @ 0x0201CD60
 	ldr r1, data_0201D5CC
 	ldr r0, data_0201D5C8
 	ldr r1, [r1]
-	bl func_02013FA4
+	bl WMi_StartParentEx
 	mov r1, r0
 	mov r0, #8
 	bl func_0201B7D0
@@ -6038,7 +6038,7 @@ func_0201CD60: @ 0x0201CD60
 	ldr r1, [ip, #0x504]
 	ldr r0, data_0201D5C8
 	add r3, ip, #0x40
-	bl func_020145E0
+	bl WM_StartMPEx
 	mov r1, r0
 	mov r0, #0xe
 	bl func_0201B7D0
@@ -6256,7 +6256,7 @@ func_0201CD60: @ 0x0201CD60
 	ldr r1, [r2]
 	add r1, r1, #0x500
 	strh r3, [r1, #0x28]
-	bl func_02013E38
+	bl WM_End
 	mov r1, r0
 	mov r0, #2
 	bl func_0201B7D0
@@ -6267,9 +6267,9 @@ func_0201CD60: @ 0x0201CD60
 	mov r1, #0
 	mov r2, r1
 	mov r0, #1
-	bl func_020135AC
+	bl WM_SetPortCallback
 	mov r0, #0
-	bl func_02013568
+	bl WM_SetIndCallback
 .L_0201D40C:
 	ldrh r0, [r4, #2]
 	cmp r0, #0
@@ -6421,7 +6421,7 @@ func_0201D5D8: @ 0x0201D5D8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0201D638
-	bl func_02013568
+	bl WM_SetIndCallback
 	mov r1, r0
 	mov r0, #0x80
 	bl func_0201B7D0
@@ -6435,7 +6435,7 @@ func_0201D5D8: @ 0x0201D5D8
 	ldrh r2, [r2]
 	ldrh r3, [r0]
 	ldr r0, data_0201D638
-	bl func_020158C4
+	bl WM_SetLifeTime
 	mov r1, r0
 	mov r0, #0x1d
 	bl func_0201B7D0
@@ -6495,7 +6495,7 @@ data_0201D6B0: @ 0x0201D6B0
 func_0201D6B4: @ 0x0201D6B4
 	push {r4, lr}
 	mov r4, r0
-	bl func_020138E4
+	bl WM_GetAllowedChannel
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, lr}
@@ -6766,8 +6766,8 @@ func_0201D8B0: @ 0x0201D8B0
 data_0201DA3C: @ 0x0201DA3C
 	.word 0x020D2400
 
-	arm_func_start func_0201DA40
-func_0201DA40: @ 0x0201DA40
+	arm_func_start MBi_IsTaskBusy
+MBi_IsTaskBusy: @ 0x0201DA40
 	ldr r0, [r0, #4]
 	lsl r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
@@ -6775,8 +6775,8 @@ func_0201DA40: @ 0x0201DA40
 	moveq r0, #0
 	bx lr
 
-	arm_func_start func_0201DA58
-func_0201DA58: @ 0x0201DA58
+	arm_func_start MBi_InitTaskInfo
+MBi_InitTaskInfo: @ 0x0201DA58
 	ldr ip, data_0201DA68
 	mov r1, #0
 	mov r2, #0x20
@@ -6811,7 +6811,7 @@ func_0201DA88: @ 0x0201DA88
 	bne .L_0201DAF4
 	add r0, r5, #0xc4
 	str r5, [r1]
-	bl func_0201DA58
+	bl MBi_InitTaskInfo
 	sub r0, r6, #0xe4
 	mov lr, #0
 	str lr, [r5, #0xc0]
@@ -7643,7 +7643,7 @@ func_0201E4BC: @ 0x0201E4BC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0201E4F8
-	bl func_0201428C
+	bl WM_EndScan
 	cmp r0, #2
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
@@ -7679,7 +7679,7 @@ data_0201E524: @ 0x0201E524
 func_0201E528: @ 0x0201E528
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_020138E4
+	bl WM_GetAllowedChannel
 	cmp r0, #0x8000
 	beq .L_0201E544
 	cmp r0, #0
@@ -7977,7 +7977,7 @@ func_0201E838: @ 0x0201E838
 	ldr r0, data_0201E92C
 	ldr r1, [r1]
 	add r1, r1, #0x580
-	bl func_02014050
+	bl WM_StartScan
 	cmp r0, #2
 	popeq {r4, lr}
 	bxeq lr
@@ -8286,7 +8286,7 @@ func_0201EC54: @ 0x0201EC54
 	bx ip
 	.global data_0201EC68
 data_0201EC68: @ 0x0201EC68
-	.word func_020135AC
+	.word WM_SetPortCallback
 
 	arm_func_start func_0201EC6C
 func_0201EC6C: @ 0x0201EC6C
@@ -8369,7 +8369,7 @@ func_0201ED24: @ 0x0201ED24
 	mov r2, r4
 	mov r1, #0
 	str ip, [sp, #8]
-	bl func_020147A0
+	bl WM_SetMPDataToPortEx
 	cmp r0, #2
 	ldreq r0, data_0201EDB4
 	moveq r2, #1
@@ -8521,7 +8521,7 @@ func_0201EF74: @ 0x0201EF74
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0201EFD8
-	bl func_02013E00
+	bl WM_Reset
 	cmp r0, #2
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
@@ -8599,7 +8599,7 @@ func_0201F074: @ 0x0201F074
 	sub sp, sp, #4
 	ldr r0, data_0201F0E8
 	mov r1, #0
-	bl func_02014398
+	bl WM_Disconnect
 	cmp r0, #2
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
@@ -8681,7 +8681,7 @@ func_0201F17C: @ 0x0201F17C
 	ldr r1, [r1]
 	mov r2, #1
 	strh r2, [r1, #0x1c]
-	bl func_020148DC
+	bl WM_EndMP
 	cmp r0, #2
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
@@ -8832,7 +8832,7 @@ func_0201F36C: @ 0x0201F36C
 	mov r0, #1
 	mov r2, #0
 	str r4, [r3, #8]
-	bl func_020135AC
+	bl WM_SetPortCallback
 	cmp r0, #0
 	beq .L_0201F3EC
 	ldr r1, data_0201F484
@@ -8869,7 +8869,7 @@ func_0201F36C: @ 0x0201F36C
 	str r3, [sp, #0x18]
 	ldrh r2, [lr, #0x12]
 	mov r3, r5
-	bl func_020145E0
+	bl WM_StartMPEx
 	cmp r0, #2
 	addeq sp, sp, #0x24
 	popeq {r4, r5, lr}
@@ -9026,7 +9026,7 @@ func_0201F590: @ 0x0201F590
 	mov r1, r4
 	mov r3, #1
 	str r2, [sp]
-	bl func_020142CC
+	bl WM_StartConnectEx
 	cmp r0, #2
 	addeq sp, sp, #8
 	popeq {r4, lr}
@@ -9559,10 +9559,10 @@ data_0201FC7C: @ 0x0201FC7C
 data_0201FC80: @ 0x0201FC80
 	.word 0x020D2424
 
-	arm_func_start func_0201FC84
-func_0201FC84: @ 0x0201FC84
+	arm_func_start CTRDG_IsOptionCartridge
+CTRDG_IsOptionCartridge: @ 0x0201FC84
 	push {r3, lr}
-	bl func_0201FCC4
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	beq .L_0201FCA4
 	bl CTRDGi_IsAgbCartridgeAtInit
@@ -9584,8 +9584,8 @@ CTRDGi_IsAgbCartridgeAtInit: @ 0x0201FCAC
 data_0201FCC0: @ 0x0201FCC0
 	.word 0x027FFC30
 
-	arm_func_start func_0201FCC4
-func_0201FCC4: @ 0x0201FCC4
+	arm_func_start CTRDG_IsExisting
+CTRDG_IsExisting: @ 0x0201FCC4
 	push {r4, lr}
 	sub sp, sp, #0x10
 	ldr r2, data_0201FDC4
@@ -9606,7 +9606,7 @@ func_0201FCC4: @ 0x0201FCC4
 	ldr r0, data_0201FDC8
 	add r1, sp, #8
 	ldrh r0, [r0, #6]
-	bl func_0201FE4C
+	bl CTRDGi_LockByProcessor
 	add r0, sp, #0
 	bl CTRDGi_ChangeLatestAccessCycle
 	mov r0, #0x8000000
@@ -9650,7 +9650,7 @@ func_0201FCC4: @ 0x0201FCC4
 	ldr r0, data_0201FDC8
 	add r1, sp, #8
 	ldrh r0, [r0, #6]
-	bl func_0201FEA8
+	bl CTRDGi_UnlockByProcessor
 	mov r0, r4
 	add sp, sp, #0x10
 	pop {r4, pc}
@@ -9705,8 +9705,8 @@ CTRDGi_RestoreAccessCycle: @ 0x0201FE18
 data_0201FE48: @ 0x0201FE48
 	.word 0x04000204
 
-	arm_func_start func_0201FE4C
-func_0201FE4C: @ 0x0201FE4C
+	arm_func_start CTRDGi_LockByProcessor
+CTRDGi_LockByProcessor: @ 0x0201FE4C
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, data_0201FEA4
 	mov r7, r0
@@ -9716,12 +9716,12 @@ func_0201FE4C: @ 0x0201FE4C
 	bl OS_DisableInterrupts
 	str r0, [r6, #4]
 	mov r0, r5
-	bl func_02006644
+	bl OS_ReadOwnerOfLockWord
 	ands r0, r0, #0x40
 	str r0, [r6]
 	popne {r3, r4, r5, r6, r7, pc}
 	mov r0, r7
-	bl func_020066E4
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	ldr r0, [r6, #4]
@@ -9734,8 +9734,8 @@ func_0201FE4C: @ 0x0201FE4C
 data_0201FEA4: @ 0x0201FEA4
 	.word 0x027FFFE8
 
-	arm_func_start func_0201FEA8
-func_0201FEA8: @ 0x0201FEA8
+	arm_func_start CTRDGi_UnlockByProcessor
+CTRDGi_UnlockByProcessor: @ 0x0201FEA8
 	push {r4, lr}
 	mov r4, r1
 	ldr r1, [r4]
@@ -9747,8 +9747,8 @@ func_0201FEA8: @ 0x0201FEA8
 	bl OS_RestoreInterrupts
 	pop {r4, pc}
 
-	arm_func_start func_0201FECC
-func_0201FECC: @ 0x0201FECC
+	arm_func_start CTRDGi_SendtoPxi
+CTRDGi_SendtoPxi: @ 0x0201FECC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r1, r7
@@ -9771,15 +9771,15 @@ func_0201FECC: @ 0x0201FECC
 	bne .L_0201FEF8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0201FF1C
-func_0201FF1C: @ 0x0201FF1C
+	arm_func_start CTRDG_Enable
+CTRDG_Enable: @ 0x0201FF1C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	bl OS_DisableInterrupts
 	ldr r1, data_0201FF60
 	mov r4, r0
 	str r5, [r1]
-	bl func_0201FC84
+	bl CTRDG_IsOptionCartridge
 	cmp r0, #0
 	bne .L_0201FF54
 	cmp r5, #0
@@ -9795,8 +9795,8 @@ func_0201FF1C: @ 0x0201FF1C
 data_0201FF60: @ 0x0201FF60
 	.word 0x020D2424
 
-	arm_func_start func_0201FF64
-func_0201FF64: @ 0x0201FF64
+	arm_func_start CTRDG_Init
+CTRDG_Init: @ 0x0201FF64
 	push {r3, r4, r5, lr}
 	ldr r0, data_02020004
 	ldr r1, [r0, #8]
@@ -9820,7 +9820,7 @@ func_0201FF64: @ 0x0201FF64
 	ldr r1, data_02020008
 	mov r0, #0xd
 	bl PXI_SetFifoRecvCallback
-	bl func_02020018
+	bl CTRDGi_InitModuleInfo
 	mov r0, #0xd
 	mov r1, #0
 	bl PXI_SetFifoRecvCallback
@@ -9831,22 +9831,22 @@ func_0201FF64: @ 0x0201FF64
 	mov r2, #0
 	ldr r0, data_02020010
 	str r2, [r1, #0x18]
-	bl func_020202BC
+	bl CTRDGi_InitTaskThread
 	ldr r1, data_02020014
 	mov r0, #0x11
 	bl PXI_SetFifoRecvCallback
 	mov r0, #0
-	bl func_0201FF1C
+	bl CTRDG_Enable
 	pop {r3, r4, r5, pc}
 	.global data_02020004
 data_02020004: @ 0x02020004
 	.word 0x020D2440
 	.global data_02020008
 data_02020008: @ 0x02020008
-	.word func_0202020C
+	.word CTRDGi_CallbackForInitModuleInfo
 	.global data_0202000C
 data_0202000C: @ 0x0202000C
-	.word func_02020238
+	.word CTRDGi_PulledOutCallback
 	.global data_02020010
 data_02020010: @ 0x02020010
 	.word 0x020D2520
@@ -9854,8 +9854,8 @@ data_02020010: @ 0x02020010
 data_02020014: @ 0x02020014
 	.word func_020202A8
 
-	arm_func_start func_02020018
-func_02020018: @ 0x02020018
+	arm_func_start CTRDGi_InitModuleInfo
+CTRDGi_InitModuleInfo: @ 0x02020018
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	ldr r0, data_020201E0
@@ -9880,7 +9880,7 @@ func_02020018: @ 0x02020018
 	strh r2, [r3]
 	ldrh r0, [r1, #2]
 	add r1, sp, #8
-	bl func_0201FE4C
+	bl CTRDGi_LockByProcessor
 	ldr r1, data_020201F0
 	add r0, sp, #0
 	ldrh r1, [r1]
@@ -9911,7 +9911,7 @@ func_02020018: @ 0x02020018
 	ldr r0, data_020201EC
 	add r1, sp, #8
 	ldrh r0, [r0, #2]
-	bl func_0201FEA8
+	bl CTRDGi_UnlockByProcessor
 	ldr r1, data_020201FC
 	ldrb r0, [r1]
 	cmp r0, #0
@@ -9939,7 +9939,7 @@ func_02020018: @ 0x02020018
 	strh r0, [r6, #6]
 	ldr r0, [r3, #0xac]
 	str r0, [r6, #8]
-	bl func_0201FCC4
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	movne r2, #1
 	ldr r1, data_020201FC
@@ -9958,7 +9958,7 @@ func_02020018: @ 0x02020018
 	lsr r0, r0, #5
 	lsl r0, r0, #6
 	orr r0, r0, #1
-	bl func_0201FECC
+	bl CTRDGi_SendtoPxi
 	mov r7, #1
 	ldr r6, data_020201EC
 	b .L_020201B8

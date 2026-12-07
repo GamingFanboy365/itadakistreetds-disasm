@@ -50,8 +50,8 @@ data_020893A8: @ 0x020893A8
 data_020893AC: @ 0x020893AC
 	.word func_02088374
 
-	arm_func_start func_020893B0
-func_020893B0: @ 0x020893B0
+	arm_func_start DWC_Netcheck_GetReturnCode
+DWC_Netcheck_GetReturnCode: @ 0x020893B0
 	ldr r0, data_020893C4
 	ldr r0, [r0]
 	add r0, r0, #0x1000
@@ -332,16 +332,16 @@ func_020896A0: @ 0x020896A0
 	cmp r0, #0x20
 	bne .L_020898C4
 	add r0, sp, #0
-	bl func_02010D58
+	bl RTC_GetDate
 	cmp r0, #0
 	bne .L_020898C4
 	add r0, sp, #0x10
-	bl func_02010E04
+	bl RTC_GetTime
 	cmp r0, #0
 	bne .L_020898C4
 	add r0, sp, #0
 	add r1, sp, #0x10
-	bl func_020115EC
+	bl RTC_ConvertDateTimeToSecond
 	mov r4, r0
 	mov r5, r1
 	mvn r0, #0
@@ -428,7 +428,7 @@ func_020896A0: @ 0x020896A0
 	beq .L_020898C4
 	add r0, sp, #0
 	add r1, sp, #0x10
-	bl func_020115EC
+	bl RTC_ConvertDateTimeToSecond
 	mvn r2, #0
 	cmp r1, r2
 	cmpeq r0, r2
@@ -843,8 +843,8 @@ data_02089D78: @ 0x02089D78
 data_02089D7C: @ 0x02089D7C
 	.word 0x021C6E7C
 
-	arm_func_start func_02089D80
-func_02089D80: @ 0x02089D80
+	arm_func_start DWCi_GsFree
+DWCi_GsFree: @ 0x02089D80
 	ldr ip, data_02089D94
 	mov r1, r0
 	mov r0, #5
@@ -854,8 +854,8 @@ func_02089D80: @ 0x02089D80
 data_02089D94: @ 0x02089D94
 	.word func_02089E58
 
-	arm_func_start func_02089D98
-func_02089D98: @ 0x02089D98
+	arm_func_start DWCi_GsRealloc
+DWCi_GsRealloc: @ 0x02089D98
 	ldr ip, data_02089DB0
 	mov r2, r1
 	mov r1, r0
@@ -866,8 +866,8 @@ func_02089D98: @ 0x02089D98
 data_02089DB0: @ 0x02089DB0
 	.word func_02089E3C
 
-	arm_func_start func_02089DB4
-func_02089DB4: @ 0x02089DB4
+	arm_func_start DWCi_GsMalloc
+DWCi_GsMalloc: @ 0x02089DB4
 	ldr ip, data_02089DC4
 	mov r1, r0
 	mov r0, #5
@@ -1356,8 +1356,8 @@ func_0208A374: @ 0x0208A374
 data_0208A380: @ 0x0208A380
 	.word 0x021C6DD8
 
-	arm_func_start func_0208A384
-func_0208A384: @ 0x0208A384
+	arm_func_start DWCi_WStrLen
+DWCi_WStrLen: @ 0x0208A384
 	ldrh r1, [r0]
 	mov r2, #0
 	cmp r1, #0
@@ -1811,7 +1811,7 @@ func_0208A6CC: @ 0x0208A6CC
 	strb r1, [r2, #0x36a]
 	ldr r0, [r0]
 	ldr r0, [r0, #0x364]
-	bl func_0207D628
+	bl qr2_send_statechanged
 .L_0208A98C:
 	ldr r0, data_0208AA3C
 	ldr r6, [r0]
@@ -2651,8 +2651,8 @@ data_0208B36C: @ 0x0208B36C
 data_0208B370: @ 0x0208B370
 	.word func_02095004
 
-	arm_func_start func_0208B374
-func_0208B374: @ 0x0208B374
+	arm_func_start DWC_GetState
+DWC_GetState: @ 0x0208B374
 	ldr r0, data_0208B38C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2663,8 +2663,8 @@ func_0208B374: @ 0x0208B374
 data_0208B38C: @ 0x0208B38C
 	.word 0x021C6EA8
 
-	arm_func_start func_0208B390
-func_0208B390: @ 0x0208B390
+	arm_func_start DWC_IsValidAID
+DWC_IsValidAID: @ 0x0208B390
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_0208B3D8
@@ -2687,8 +2687,8 @@ func_0208B390: @ 0x0208B390
 data_0208B3D8: @ 0x0208B3D8
 	.word 0x021C6EA8
 
-	arm_func_start func_0208B3DC
-func_0208B3DC: @ 0x0208B3DC
+	arm_func_start DWC_GetAIDBitmap
+DWC_GetAIDBitmap: @ 0x0208B3DC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0208B418
@@ -2698,7 +2698,7 @@ func_0208B3DC: @ 0x0208B3DC
 	moveq r0, #0
 	ldmeq sp!, {pc}
 	add r0, sp, #0
-	bl func_0208B41C
+	bl DWC_GetAIDList
 	mov r1, r0
 	ldr r0, [sp]
 	bl func_0208B018
@@ -2708,8 +2708,8 @@ func_0208B3DC: @ 0x0208B3DC
 data_0208B418: @ 0x0208B418
 	.word 0x021C6EA8
 
-	arm_func_start func_0208B41C
-func_0208B41C: @ 0x0208B41C
+	arm_func_start DWC_GetAIDList
+DWC_GetAIDList: @ 0x0208B41C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, data_0208B47C
@@ -2743,8 +2743,8 @@ data_0208B47C: @ 0x0208B47C
 data_0208B480: @ 0x0208B480
 	.word 0x00000624
 
-	arm_func_start func_0208B484
-func_0208B484: @ 0x0208B484
+	arm_func_start DWC_GetMyAID
+DWC_GetMyAID: @ 0x0208B484
 	ldr r0, data_0208B49C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3085,8 +3085,8 @@ data_0208B8DC: @ 0x0208B8DC
 data_0208B8E0: @ 0x0208B8E0
 	.word func_0208AC14
 
-	arm_func_start func_0208B8E4
-func_0208B8E4: @ 0x0208B8E4
+	arm_func_start DWC_UpdateServersAsync
+DWC_UpdateServersAsync: @ 0x0208B8E4
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r6, r1
@@ -3174,12 +3174,12 @@ func_0208B98C: @ 0x0208B98C
 	mov r2, #0x34
 	bl MIi_CpuClear16
 	mov r0, r4
-	bl func_0208A384
+	bl DWCi_WStrLen
 	cmp r0, #0x19
 	movhi r5, #0x19
 	bhi .L_0208BA28
 	mov r0, r4
-	bl func_0208A384
+	bl DWCi_WStrLen
 	mov r5, r0
 .L_0208BA28:
 	ldr r1, data_0208BA94
@@ -3385,7 +3385,7 @@ func_0208BA9C: @ 0x0208BA9C
 	ldr r0, [r1, #0x364]
 	cmp r0, #0
 	beq .L_0208BCF4
-	bl func_0207D5A0
+	bl qr2_shutdown
 	ldr r0, data_0208BD0C
 	mov r1, #0
 	ldr r0, [r0]
@@ -3431,7 +3431,7 @@ func_0208BD28: @ 0x0208BD28
 	ldr r0, [r0, #0x364]
 	cmp r0, #0
 	beq .L_0208BD64
-	bl func_0207D5A0
+	bl qr2_shutdown
 	ldr r0, data_0208BE98
 	mov r1, #0
 	ldr r0, [r0]
@@ -3445,7 +3445,7 @@ func_0208BD28: @ 0x0208BD28
 	ldr r0, [r0, #0x438]
 	cmp r0, #0
 	beq .L_0208BD98
-	bl func_0207F1DC
+	bl ServerBrowserFree
 	ldr r0, data_0208BE98
 	mov r1, #0
 	ldr r0, [r0]
@@ -3958,7 +3958,7 @@ func_0208C30C: @ 0x0208C30C
 	ldr r0, data_0208C504
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
-	bl func_0208A384
+	bl DWCi_WStrLen
 	ldr r1, data_0208C504
 	lsl r2, r0, #1
 	ldr r1, [r1]
@@ -4080,7 +4080,7 @@ func_0208C528: @ 0x0208C528
 	ldr r3, [r3]
 	adc r1, r4, #0
 	add r0, r3, #0x3c
-	bl func_02085860
+	bl DWCi_Acc_SetPlayerId
 .L_0208C62C:
 	ldr r0, data_0208C6E0
 	ldr r2, [r0]
@@ -4092,7 +4092,7 @@ func_0208C528: @ 0x0208C528
 	ldr r0, data_0208C6E0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
-	bl func_0208A384
+	bl DWCi_WStrLen
 	ldr r1, data_0208C6E0
 	lsl r2, r0, #1
 	ldr r1, [r1]
@@ -4618,7 +4618,7 @@ func_0208CC34: @ 0x0208CC34
 .L_0208CC84:
 	ldr r0, [r2, #0x18]
 	add r0, r0, r7
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #1
 	bne .L_0208CCF0
 	bl func_0208CA28
@@ -4647,13 +4647,13 @@ func_0208CC34: @ 0x0208CC34
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	beq .L_0208CD20
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #2
 	bne .L_0208CD84
 .L_0208CD20:
@@ -4737,7 +4737,7 @@ func_0208CDE0: @ 0x0208CDE0
 .L_0208CE34:
 	ldr r0, [r1, #0x18]
 	add r0, r0, r7
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #1
 	bne .L_0208CE9C
 	bl func_0208CA28
@@ -4765,13 +4765,13 @@ func_0208CDE0: @ 0x0208CDE0
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	beq .L_0208CECC
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #2
 	bne .L_0208CF54
 .L_0208CECC:
@@ -4855,7 +4855,7 @@ func_0208CFA0: @ 0x0208CFA0
 	ldr r0, [r1]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #0
 	beq .L_0208D188
 	ldr r7, data_0208D1FC
@@ -4984,7 +4984,7 @@ func_0208CFA0: @ 0x0208CFA0
 	ldr r1, [r1, #0x18]
 	mov r0, #0xc
 	mla r0, r8, r0, r1
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -5168,11 +5168,11 @@ func_0208D37C: @ 0x0208D37C
 	cmp sb, r0
 	bne .L_0208D458
 	mov r0, r6
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #2
 	bne .L_0208D420
 	mov r0, r4
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	bne .L_0208D420
 	mov r0, r5
@@ -5937,7 +5937,7 @@ func_0208DDB4: @ 0x0208DDB4
 	bl func_0208CC20
 	cmp r0, #0
 	bne .L_0208DE08
-	bl func_02077144
+	bl IsStatsConnected
 	cmp r0, #0
 	beq .L_0208DE0C
 .L_0208DE08:
@@ -6704,10 +6704,10 @@ func_0208E828: @ 0x0208E828
 	mov sl, r0
 	mov sb, r1
 	mov r8, #0
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #5
 	beq .L_0208E87C
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #6
 	addne sp, sp, #0x9c
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -6864,25 +6864,25 @@ func_0208EA2C: @ 0x0208EA2C
 .L_0208EA4C:
 	mov r0, r6
 	mov r1, #8
-	bl func_0207D574
+	bl qr2_keybuffer_add
 	mov r0, r6
 	mov r1, #0xa
-	bl func_0207D574
+	bl qr2_keybuffer_add
 	mov r0, r6
 	mov r1, #0x32
-	bl func_0207D574
+	bl qr2_keybuffer_add
 	mov r0, r6
 	mov r1, #0x33
-	bl func_0207D574
+	bl qr2_keybuffer_add
 	mov r0, r6
 	mov r1, #0x34
-	bl func_0207D574
+	bl qr2_keybuffer_add
 	mov r0, r6
 	mov r1, #0x35
-	bl func_0207D574
+	bl qr2_keybuffer_add
 	mov r0, r6
 	mov r1, #0x36
-	bl func_0207D574
+	bl qr2_keybuffer_add
 	ldr r4, data_0208EAD0
 	mov r5, #0
 .L_0208EAA8:
@@ -6890,7 +6890,7 @@ func_0208EA2C: @ 0x0208EA2C
 	cmp r1, #0
 	beq .L_0208EABC
 	mov r0, r6
-	bl func_0207D574
+	bl qr2_keybuffer_add
 .L_0208EABC:
 	add r5, r5, #1
 	cmp r5, #0x9a
@@ -7170,7 +7170,7 @@ func_0208EDA4: @ 0x0208EDA4
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
 	mov r1, r6
-	bl func_0207EFAC
+	bl ServerBrowserRemoveServer
 	mov sl, r4
 	sub r8, r8, #1
 	b .L_0208EE78
@@ -7212,7 +7212,7 @@ func_0208EDA4: @ 0x0208EDA4
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
 	mov r1, r6
-	bl func_0207EFAC
+	bl ServerBrowserRemoveServer
 	str r4, [sp, #4]
 	sub r8, r8, #1
 	b .L_0208EF14
@@ -7318,7 +7318,7 @@ func_0208EFA8: @ 0x0208EFA8
 	bne .L_0208F04C
 	mov r0, r6
 	mov r1, r4
-	bl func_0207EFAC
+	bl ServerBrowserRemoveServer
 	sub r5, r5, #1
 .L_0208F04C:
 	mov r0, r6
@@ -7365,7 +7365,7 @@ func_0208EFA8: @ 0x0208EFA8
 	bl func_0208E3A8
 	mov r7, r0
 	mov r0, r4
-	bl func_0207EC04
+	bl SBServerGetPublicQueryPort
 	ldrh r1, [r7, #0x1a]
 	cmp r1, r0
 	beq .L_0208F114
@@ -7454,7 +7454,7 @@ func_0208EFA8: @ 0x0208EFA8
 	cmp r7, r0
 	bne .L_0208F254
 	mov r0, r5
-	bl func_0207EC04
+	bl SBServerGetPublicQueryPort
 	mov r7, r0
 	bl func_0208E3A8
 	add r0, r0, #0x100
@@ -7464,7 +7464,7 @@ func_0208EFA8: @ 0x0208EFA8
 .L_0208F254:
 	mov r0, r6
 	mov r1, r5
-	bl func_0207EFAC
+	bl ServerBrowserRemoveServer
 	mov r0, r6
 	bl func_0207EF04
 	cmp r0, #0
@@ -7731,7 +7731,7 @@ func_0208F51C: @ 0x0208F51C
 	mov r4, #6
 	mvn r5, #0x13
 .L_0208F588:
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #2
 	beq .L_0208F5A8
 	cmp r0, #4
@@ -8617,7 +8617,7 @@ func_020900FC: @ 0x020900FC
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #6
 	movne r0, #1
 	popne {r4, r5, r6, pc}
@@ -8852,7 +8852,7 @@ func_020903A0: @ 0x020903A0
 	cmp r5, #0
 	cmpeq r4, r0
 	bls .L_02090618
-	bl func_0208B374
+	bl DWC_GetState
 	cmp r0, #5
 	bne .L_02090498
 	bl func_0208E3A8
@@ -9571,7 +9571,7 @@ func_02090D38: @ 0x02090D38
 	str r1, [r0, #0x20]
 	bl func_0208E3A8
 	ldr r0, [r0, #0x10]
-	bl func_0207D628
+	bl qr2_send_statechanged
 	bl func_0208E3A8
 	ldrb r0, [r0, #0x15]
 	cmp r0, #0
@@ -9888,7 +9888,7 @@ func_02090D38: @ 0x02090D38
 	beq .L_020912F8
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207F1DC
+	bl ServerBrowserFree
 	bl func_0208E3A8
 	mov r1, #0
 	str r1, [r0, #0xe4]

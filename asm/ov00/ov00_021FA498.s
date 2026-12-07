@@ -459,7 +459,7 @@ Invest_EnableVCountIrq: @ 0x021FAA3C
 	mov r0, #4
 	bl OS_SetIrqFunction
 	mov r0, #0x18
-	bl func_02002F88
+	bl GX_SetVCountEqVal
 	ldr r1, ov00_data_021FAA94
 .L_021FAA68:
 	ldrh r0, [r1]
@@ -523,7 +523,7 @@ Invest_VCountIrqHandler: @ 0x021FAAF0
 	orr r1, r1, #0x304
 	orr r1, r1, #0x400
 	strh r1, [r2, #8]
-	bl func_02002F88
+	bl GX_SetVCountEqVal
 	pop {r3, pc}
 .L_021FAB24:
 	ldrh r1, [r2, #8]
@@ -531,7 +531,7 @@ Invest_VCountIrqHandler: @ 0x021FAAF0
 	and r1, r1, #0x43
 	orr r1, r1, #0x700
 	strh r1, [r2, #8]
-	bl func_02002F88
+	bl GX_SetVCountEqVal
 	pop {r3, pc}
 	.global ov00_data_021FAB40
 ov00_data_021FAB40: @ 0x021FAB40
@@ -1179,7 +1179,7 @@ MoveAnywhereFx_Init: @ 0x021FB24C
 	bl func_02046554
 	mov r1, r0
 	add r0, r5, #0x7c
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	mov r0, #0
 	str r0, [sp]
 	add r0, r5, #0x7c
@@ -1226,7 +1226,7 @@ MoveAnywhereFx_Init: @ 0x021FB24C
 	sub r4, r3, r0
 	mov r0, r4
 	mov r1, r6
-	bl func_02002C90
+	bl FX_Atan2Idx
 	smull r1, r3, r6, r6
 	adds ip, r1, #0x800
 	smull r2, r1, r4, r4
@@ -1741,10 +1741,10 @@ MoveAnywhereFx_Draw: @ 0x021FBA38
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	add r0, r4, #0x70
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x7c
 	bl NNS_G3dDraw
 	add sp, sp, #0x24
@@ -3854,13 +3854,13 @@ ReliefFx_Init: @ 0x021FD2AC
 	bl func_02046554
 	mov r1, r0
 	add r0, r4, #0x34
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r0, [r4, #0xe4]
 	mov r1, #0
 	bl func_02046554
 	mov r1, r0
 	add r0, r4, #0x88
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	mov r0, #0
 	str r0, [sp]
 	ldr r1, ov00_data_021FD42C
@@ -3987,7 +3987,7 @@ ReliefFx_Reload: @ 0x021FD508
 	bl func_02046554
 	mov r1, r0
 	add r0, r5, #0x88
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	add sp, sp, #0x28
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FD570
@@ -4184,15 +4184,15 @@ ReliefFx_Draw: @ 0x021FD69C
 	stm r5, {r0, r1, r2}
 	mov r0, r5
 	str r6, [r3, #0xfc]
-	bl func_0205F4A0
+	bl NNS_G3dGlbSetBaseScale
 	add r0, r4, #0x1c
-	bl func_0205F478
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseTrans
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x34
 	bl NNS_G3dDraw
 	add r0, r4, #0x28
-	bl func_0205F478
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseTrans
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x88
 	bl NNS_G3dDraw
 	ldr r1, ov00_data_021FD8F0
@@ -5674,14 +5674,14 @@ Mode14Obj_Draw: @ 0x021FEA18
 	stm r5, {r0, r1, r2}
 	mov r0, r5
 	str r6, [r3, #0xfc]
-	bl func_0205F4A0
+	bl NNS_G3dGlbSetBaseScale
 	ldr r0, ov00_data_021FED24
 	add r3, sp, #0x50
 	ldm r0, {r0, r1, r2}
 	stm r3, {r0, r1, r2}
 	mov r0, r3
-	bl func_0205F478
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseTrans
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0xc
 	bl NNS_G3dDraw
 	ldr r1, ov00_data_021FECFC
@@ -5747,11 +5747,11 @@ Mode14Obj_Draw: @ 0x021FEA18
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	mov r0, r4
-	bl func_0205F4A0
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov00_data_021FED30
 	bl func_02051B38
 	add sp, sp, #0x114
@@ -6018,7 +6018,7 @@ Mode14Obj_PrintTalkMsg: @ 0x021FEEAC
 	bl func_02046554
 	mov r1, r0
 	add r0, r6, #0xc
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r0, ov00_data_021FF034
 	ldr r1, ov00_data_021FF040
 	ldrh r3, [r0, #0x68]
@@ -8566,7 +8566,7 @@ BoardMsg_DrawText: @ 0x022010C4
 	ldr r0, [r1]
 	mov r1, r5
 	mov r2, #4
-	bl func_0205C9FC
+	bl NNS_FndAllocFromFrmHeapEx
 	mov r1, #0x6000000
 	mov r2, r5
 	add r1, r1, #0x100

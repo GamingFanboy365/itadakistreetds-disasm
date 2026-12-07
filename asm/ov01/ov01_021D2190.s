@@ -61,7 +61,7 @@ ov01_func_021D21D8: @ 0x021D21D8
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021D2268
 	mov r1, #0
 	str r1, [r0]
@@ -1802,7 +1802,7 @@ ov01_func_021D39B0: @ 0x021D39B0
 	mov r0, #3
 	mov r3, #0x1000
 	moveq r7, #0
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r8, #0x84]
 	mov r1, r6
 	mov r2, #0x20
@@ -1912,7 +1912,7 @@ ov01_func_021D39B0: @ 0x021D39B0
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r8, #0x64]
 	bl MsgWin_Draw
 	ldr r0, [r8, #0x64]
@@ -5211,7 +5211,7 @@ ItemColle_SetupGfx: @ 0x021D6610
 	ldr r0, [r1]
 	cmp r0, #0
 	beq .L_021D6640
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021D676C
 	mov r1, #0
 	str r1, [r0]
@@ -5224,7 +5224,7 @@ ItemColle_SetupGfx: @ 0x021D6610
 	mov r1, #0x20000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021D676C
 	ldr r3, ov01_data_021D6770
 	str r0, [r1]
@@ -5265,12 +5265,12 @@ ItemColle_SetupGfx: @ 0x021D6610
 	ldr r1, ov01_data_021D6778
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov r0, #3
 	ldr r1, ov01_data_021D677C
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	bl func_02052A24
 	mov r0, r4
 	bl ItemColle_LoadSubGfx
@@ -5319,7 +5319,7 @@ ItemColle_Update: @ 0x021D6780
 	ldr r0, ov01_data_021D67DC
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, r4
 	bl ov01_func_021D6F24
 	mov r0, r4
@@ -5383,7 +5383,7 @@ ov01_func_021D6810: @ 0x021D6810
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021D688C
 	mov r1, #0
 	str r1, [r0]
@@ -5402,15 +5402,15 @@ ItemColle_SetupLights: @ 0x021D6890
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021D68E4
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021D68E8
 	ldr r0, ov01_data_021D68EC
 	ldrh r1, [r2]
@@ -5554,7 +5554,7 @@ ItemColle_Setup3D: @ 0x021D6A90
 	mov r1, #0x2000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r1, ov01_data_021D6B10
 	ldr r0, ov01_data_021D6B14
 	ldrh r3, [r1]
@@ -6589,7 +6589,7 @@ ov01_func_021D77B4: @ 0x021D77B4
 	bl _ffix
 	mov r1, r0
 	mov r0, #0x64000
-	bl func_020022E4
+	bl FX_Div
 	mov r7, r0
 	cmp r4, #0
 	lsl r0, r4, #0xc
@@ -6841,7 +6841,7 @@ ov01_data_021D7BCC: @ 0x021D7BCC
 ov01_func_021D7BD0: @ 0x021D7BD0
 	push {r4, lr}
 	mov r4, r0
-	bl func_02004828
+	bl G3X_Reset
 	ldrh r0, [r4, #0xc]
 	tst r0, #2
 	beq .L_021D7C38
@@ -6920,8 +6920,8 @@ ov01_func_021D7BD0: @ 0x021D7BD0
 	bl AvatarModel_Update
 	ldr r0, [r4, #0x3f4]
 	bl AvatarModel_Draw
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021D7D1C
 	mov r1, #2
 	str r1, [r0]
@@ -7182,7 +7182,7 @@ ov01_func_021D8088: @ 0x021D8088
 	mov r0, #3
 	mov r3, #0x1000
 	moveq r5, #0
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r6, #0x520]
 	mov r1, r4
 	mov r2, #0x20
@@ -7267,7 +7267,7 @@ ov01_func_021D8088: @ 0x021D8088
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r6, #0x3fc]
 	bl MsgWin_Draw
 	ldr r0, [r6, #0x3fc]
@@ -7981,15 +7981,15 @@ ColleOther_SetupLights: @ 0x021D8B64
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021D8BB8
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021D8BBC
 	ldr r0, ov01_data_021D8BC0
 	ldrh r1, [r2]
@@ -8166,7 +8166,7 @@ ColleOther_Setup3D: @ 0x021D8DE0
 	mov r1, #0x2000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r1, ov01_data_021D8E60
 	ldr r0, ov01_data_021D8E64
 	ldrh r3, [r1]
@@ -8213,7 +8213,7 @@ ColleOther_SetupGfx: @ 0x021D8E70
 	ldr r0, [r1]
 	cmp r0, #0
 	beq .L_021D8EA0
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021D8F54
 	mov r1, #0
 	str r1, [r0]
@@ -8226,7 +8226,7 @@ ColleOther_SetupGfx: @ 0x021D8E70
 	mov r1, #0x28000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021D8F54
 	ldr r3, ov01_data_021D8F58
 	str r0, [r1]
@@ -8284,7 +8284,7 @@ ColleOther_UpdateGfx: @ 0x021D8F60
 	ldr r0, ov01_data_021D8F90
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	ldr r0, [r4, #4]
 	add r0, r0, #1
 	str r0, [r4, #4]
@@ -8301,7 +8301,7 @@ ColleOther_ReleaseGfx: @ 0x021D8F94
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021D8FC8
 	mov r1, #0
 	str r1, [r0]
@@ -9176,7 +9176,7 @@ ColleChanceCard_HandleInput: @ 0x021D975C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [r5, #0x174]
 	bl MsgWin_Draw
 	mov r0, r5
@@ -9375,7 +9375,7 @@ ov01_func_021D9D5C: @ 0x021D9D5C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 .L_021D9DE4:
 	add r5, r4, #0xdc
 	mov r4, #0

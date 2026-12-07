@@ -3153,7 +3153,7 @@ Result_UpdateAfterAwards: @ 0x021D5440
 	cmp r6, #3
 	blt .L_021D546C
 	ldr r0, ov02_data_021D56D8
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	ldr r0, ov02_data_021D56DC
 	bl NNS_GfdSetFrmPlttVramState
 	ldr r0, ov02_data_021D56E0
@@ -3205,7 +3205,7 @@ Result_UpdateAfterAwards: @ 0x021D5440
 	ldr r1, ov02_data_021D56EC
 	mov r0, #0
 	str r3, [r2, #0xa7c]
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r6, ov02_data_021D56F0
 	ldr r4, ov02_data_021D56EC
 	mov r5, #0
@@ -9092,7 +9092,7 @@ Result_LoadSpecialTrophy: @ 0x021DA1D4
 	str r1, [r0, r6, lsl #2]
 .L_021DA218:
 	ldr r0, ov02_data_021DA35C
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	ldr r0, ov02_data_021DA360
 	bl NNS_GfdSetFrmPlttVramState
 	ldr r0, ov02_data_021DA364
@@ -9651,8 +9651,8 @@ Result_ReinitGfx: @ 0x021DA71C
 	add r6, r6, #1
 	cmp r6, #3
 	blo .L_021DA960
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	bl Vram_DisableAndClearAll
 	ldr r1, ov02_data_021DAAFC
 	mov r2, #0
@@ -9725,7 +9725,7 @@ Result_ReinitGfx: @ 0x021DA71C
 	bl Result_LoadSubBgGfx
 	ldr r1, ov02_data_021DAB0C
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r6, ov02_data_021DAAF4
 	ldr r4, ov02_data_021DAB0C
 	mov r5, #0

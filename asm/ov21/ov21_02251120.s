@@ -58,7 +58,7 @@ SceneCasino2_Init: @ 0x02251154
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_022511D8
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov21_data_02251498
 	mov r1, #0
 	str r1, [r0]
@@ -71,7 +71,7 @@ SceneCasino2_Init: @ 0x02251154
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov21_data_02251498
 	str r0, [r1]
 	mov r0, #3
@@ -1415,7 +1415,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252950
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov21_data_02252954
@@ -1425,7 +1425,7 @@ SceneCasino2_Update: @ 0x0225234C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov21_data_02252958
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1433,7 +1433,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r1, ov21_data_02252958
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	bl ext_arm_021DD714
 	cmp r0, #0
 	beq .L_0225243C
@@ -3152,7 +3152,7 @@ SceneCasino2_Exit: @ 0x02253818
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_02253A40
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov21_data_02253A60
 	mov r1, #0
 	str r1, [r0]
@@ -5295,7 +5295,7 @@ ov21_func_02255560: @ 0x02255560
 	mov r0, r4
 	bl func_02002AD8
 	mov r4, r0
-	bl func_02002A44
+	bl FX_CosFx64c
 	lsl r2, r1, #0xe
 	mov r1, #0x80000000
 	orr r2, r2, r0, lsr #18
@@ -5336,7 +5336,7 @@ ov21_func_02255560: @ 0x02255560
 	b .L_0225562C
 .L_02255690:
 	mov r0, r4
-	bl func_020029AC
+	bl FX_SinFx64c
 	mov r2, #0x3000
 	mov r3, #0
 	umull ip, r4, r0, r2

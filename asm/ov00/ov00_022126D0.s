@@ -3157,7 +3157,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 	add r0, r6, #0x108
 	mov r1, r6
 	add r0, r0, #0x800
-	bl func_020079DC
+	bl OS_KillThread
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02215120:
 	add r0, r7, #0x800

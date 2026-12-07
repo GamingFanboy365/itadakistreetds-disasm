@@ -55,7 +55,7 @@ ov08_func_0224E7FC: @ 0x0224E7FC
 	mov r3, r1
 	sub r2, r1, #0x1000
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, r4
 	mov r1, #0x26
 	add r2, r4, #0x194
@@ -73,7 +73,7 @@ ov08_func_0224E7FC: @ 0x0224E7FC
 	bl func_020500AC
 	ldr r0, [sb, #0x38]
 	mov r1, r5
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	mov r2, r8
@@ -151,7 +151,7 @@ ov08_func_0224E98C: @ 0x0224E98C
 	mov r3, r1
 	sub r2, r1, #0x1000
 	mov r0, #1
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224E9AC:
 	add r0, r5, r4, lsl #2
@@ -303,7 +303,7 @@ ov08_func_0224EB7C: @ 0x0224EB7C
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r6, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r4, r4, #1
 	cmp r4, #3
 	add r5, r5, #0xc

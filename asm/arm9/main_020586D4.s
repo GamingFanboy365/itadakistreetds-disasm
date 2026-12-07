@@ -117,7 +117,7 @@ func_02058844: @ 0x02058844
 	bx ip
 	.global data_02058850
 data_02058850: @ 0x02058850
-	.word func_0208B41C
+	.word DWC_GetAIDList
 
 	arm_func_start func_02058854
 func_02058854: @ 0x02058854
@@ -645,7 +645,7 @@ func_02058F4C: @ 0x02058F4C
 	bx ip
 	.global data_02058F54
 data_02058F54: @ 0x02058F54
-	.word func_0208B3DC
+	.word DWC_GetAIDBitmap
 
 	arm_func_start func_02058F58
 func_02058F58: @ 0x02058F58
@@ -1416,7 +1416,7 @@ func_0205998C: @ 0x0205998C
 	cmp r0, #0
 	bne .L_020599B8
 	add r0, sp, #0
-	bl func_0201054C
+	bl PM_GetBattery
 	cmp r0, #0
 	ldreq r0, [sp]
 	cmpeq r0, #1
@@ -2759,7 +2759,7 @@ func_0205A914: @ 0x0205A914
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_0205A9C0
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, data_0205AA88
 	mov r1, #0
 	str r1, [r0]
@@ -2772,7 +2772,7 @@ func_0205A914: @ 0x0205A914
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r2, data_0205AA88
 	ldr r1, data_0205AA8C
 	str r0, [r2]
@@ -2846,7 +2846,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	ldr r0, data_0205AF9C
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, data_0205AFA0
@@ -2856,7 +2856,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, data_0205AFA4
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -2864,7 +2864,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, data_0205AFA8
 	ldr r1, [r0, #0x34]
 	cmp r1, #7
@@ -3409,8 +3409,8 @@ func_0205B108: @ 0x0205B108
 	mov r1, #0
 	str r1, [r0, #0x64]
 .L_0205B1BC:
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	bl func_020530A4
 	ldr r0, data_0205B214
 	bl MsgPanel_Destruct
@@ -3421,7 +3421,7 @@ func_0205B108: @ 0x0205B108
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, data_0205B21C
 	mov r1, #0
 	str r1, [r0]
@@ -4027,7 +4027,7 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_0205B97C
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, data_0205BAC8
 	mov r1, #0
 	str r1, [r0]
@@ -4040,7 +4040,7 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	mov r1, #0x20000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r2, data_0205BAC8
 	mov r1, #0x10
 	str r0, [r2]
@@ -4048,10 +4048,10 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	bl func_02031A8C
 	ldr r0, data_0205BACC
 	mov r1, #0x10
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	ldr r0, data_0205BAD0
 	mov r1, #0x10
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	ldr r2, data_0205BAD4
 	mov r1, #0x4000000
 	ldrh r0, [r2]
@@ -4072,7 +4072,7 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	ldr r1, data_0205BAD8
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	bl func_02052A24
 	ldr r0, data_0205BADC
 	mov r1, #0x5000000
@@ -4232,7 +4232,7 @@ SceneTradePartnerLost_Update: @ 0x0205BAF8
 	ldr r0, data_0205BC1C
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global data_0205BC08
@@ -4287,7 +4287,7 @@ SceneTradePartnerLost_Exit: @ 0x0205BC4C
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, data_0205BCA4
 	mov r1, #0
 	str r1, [r0]
@@ -4398,8 +4398,8 @@ SetFirstObject: @ 0x0205BD9C
 	strh r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_0205BDC8
-func_0205BDC8: @ 0x0205BDC8
+	arm_func_start NNS_FndAppendListObject
+NNS_FndAppendListObject: @ 0x0205BDC8
 	push {r3, lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -4423,8 +4423,8 @@ func_0205BDC8: @ 0x0205BDC8
 	strh r1, [r0, #8]
 	pop {r3, pc}
 
-	arm_func_start func_0205BE1C
-func_0205BE1C: @ 0x0205BE1C
+	arm_func_start NNS_FndPrependListObject
+NNS_FndPrependListObject: @ 0x0205BE1C
 	push {r3, lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -4447,20 +4447,20 @@ func_0205BE1C: @ 0x0205BE1C
 	strh r1, [r0, #8]
 	pop {r3, pc}
 
-	arm_func_start func_0205BE6C
-func_0205BE6C: @ 0x0205BE6C
+	arm_func_start NNS_FndInsertListObject
+NNS_FndInsertListObject: @ 0x0205BE6C
 	push {r3, lr}
 	cmp r1, #0
 	bne .L_0205BE84
 	mov r1, r2
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 	pop {r3, pc}
 .L_0205BE84:
 	ldr r3, [r0]
 	cmp r1, r3
 	bne .L_0205BE9C
 	mov r1, r2
-	bl func_0205BE1C
+	bl NNS_FndPrependListObject
 	pop {r3, pc}
 .L_0205BE9C:
 	ldrh lr, [r0, #0xa]
@@ -4477,8 +4477,8 @@ func_0205BE6C: @ 0x0205BE6C
 	strh r1, [r0, #8]
 	pop {r3, pc}
 
-	arm_func_start func_0205BED0
-func_0205BED0: @ 0x0205BED0
+	arm_func_start NNS_FndRemoveListObject
+NNS_FndRemoveListObject: @ 0x0205BED0
 	push {r3, lr}
 	ldrh ip, [r0, #0xa]
 	ldr r3, [r1, ip]
@@ -4591,8 +4591,8 @@ FindListContainHeap: @ 0x0205C00C
 data_0205C030: @ 0x0205C030
 	.word 0x021BF3E8
 
-	arm_func_start func_0205C034
-func_0205C034: @ 0x0205C034
+	arm_func_start NNSi_FndInitHeapHead
+NNSi_FndInitHeapHead: @ 0x0205C034
 	push {r4, lr}
 	mov r4, r0
 	ldrh r0, [sp, #8]
@@ -4621,7 +4621,7 @@ func_0205C034: @ 0x0205C034
 	mov r0, r4
 	bl FindListContainHeap
 	mov r1, r4
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 	pop {r4, pc}
 	.global data_0205C0A8
 data_0205C0A8: @ 0x0205C0A8
@@ -4636,11 +4636,11 @@ NNSi_FndFinalizeHeap: @ 0x0205C0B0
 	mov r4, r0
 	bl FindListContainHeap
 	mov r1, r4
-	bl func_0205BED0
+	bl NNS_FndRemoveListObject
 	pop {r4, pc}
 
-	arm_func_start func_0205C0C8
-func_0205C0C8: @ 0x0205C0C8
+	arm_func_start GetRegionOfMBlock
+GetRegionOfMBlock: @ 0x0205C0C8
 	ldrh r2, [r1, #2]
 	add r3, r1, #0x10
 	asr r2, r2, #8
@@ -4653,8 +4653,8 @@ func_0205C0C8: @ 0x0205C0C8
 	str r1, [r0, #4]
 	bx lr
 
-	arm_func_start func_0205C0F4
-func_0205C0F4: @ 0x0205C0F4
+	arm_func_start RemoveMBlock
+RemoveMBlock: @ 0x0205C0F4
 	ldr r2, [r1, #8]
 	ldr r1, [r1, #0xc]
 	cmp r2, #0
@@ -4666,8 +4666,8 @@ func_0205C0F4: @ 0x0205C0F4
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_0205C11C
-func_0205C11C: @ 0x0205C11C
+	arm_func_start InsertMBlock
+InsertMBlock: @ 0x0205C11C
 	str r2, [r1, #8]
 	cmp r2, #0
 	ldrne r3, [r2, #0xc]
@@ -4681,8 +4681,8 @@ func_0205C11C: @ 0x0205C11C
 	mov r0, r1
 	bx lr
 
-	arm_func_start func_0205C14C
-func_0205C14C: @ 0x0205C14C
+	arm_func_start InitMBlock
+InitMBlock: @ 0x0205C14C
 	ldr r3, [r0]
 	mov r2, #0
 	strh r1, [r3]
@@ -4695,8 +4695,8 @@ func_0205C14C: @ 0x0205C14C
 	str r2, [r3, #0xc]
 	bx lr
 
-	arm_func_start func_0205C178
-func_0205C178: @ 0x0205C178
+	arm_func_start InitExpHeap
+InitExpHeap: @ 0x0205C178
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r3, r1
@@ -4704,7 +4704,7 @@ func_0205C178: @ 0x0205C178
 	str r2, [sp]
 	ldr r1, data_0205C1E4
 	add r2, r4, #0x38
-	bl func_0205C034
+	bl NNSi_FndInitHeapHead
 	mov r0, #0
 	strh r0, [r4, #0x34]
 	bic r0, r0, #1
@@ -4715,7 +4715,7 @@ func_0205C178: @ 0x0205C178
 	ldr r2, [r4, #0x1c]
 	ldr r1, data_0205C1E8
 	str r2, [sp, #8]
-	bl func_0205C14C
+	bl InitMBlock
 	str r0, [r4, #0x24]
 	str r0, [r4, #0x28]
 	mov r1, #0
@@ -4731,8 +4731,8 @@ data_0205C1E4: @ 0x0205C1E4
 data_0205C1E8: @ 0x0205C1E8
 	.word 0x00004652
 
-	arm_func_start func_0205C1EC
-func_0205C1EC: @ 0x0205C1EC
+	arm_func_start AllocUsedBlockFromFreeBlock
+AllocUsedBlockFromFreeBlock: @ 0x0205C1EC
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x18
 	mov r7, r0
@@ -4740,7 +4740,7 @@ func_0205C1EC: @ 0x0205C1EC
 	mov r8, r1
 	mov r6, r2
 	mov r4, r3
-	bl func_0205C0C8
+	bl GetRegionOfMBlock
 	ldr r3, [sp, #0x14]
 	sub r5, r6, #0x10
 	add r2, r4, r6
@@ -4749,7 +4749,7 @@ func_0205C1EC: @ 0x0205C1EC
 	str r5, [sp, #0x14]
 	str r3, [sp, #0xc]
 	str r2, [sp, #8]
-	bl func_0205C0F4
+	bl RemoveMBlock
 	ldr r2, [sp, #0x10]
 	ldr r1, [sp, #0x14]
 	mov r4, r0
@@ -4759,11 +4759,11 @@ func_0205C1EC: @ 0x0205C1EC
 	blo .L_0205C26C
 	ldr r1, data_0205C364
 	add r0, sp, #0x10
-	bl func_0205C14C
+	bl InitMBlock
 	mov r1, r0
 	mov r0, r7
 	mov r2, r4
-	bl func_0205C11C
+	bl InsertMBlock
 	mov r4, r0
 .L_0205C26C:
 	ldr r1, [sp, #0xc]
@@ -4774,11 +4774,11 @@ func_0205C1EC: @ 0x0205C1EC
 	blo .L_0205C2A0
 	ldr r1, data_0205C364
 	add r0, sp, #8
-	bl func_0205C14C
+	bl InitMBlock
 	mov r1, r0
 	mov r0, r7
 	mov r2, r4
-	bl func_0205C11C
+	bl InsertMBlock
 .L_0205C2A0:
 	ldr r0, [r7, #-4]
 	ldr r1, [sp, #0x14]
@@ -4795,7 +4795,7 @@ func_0205C1EC: @ 0x0205C1EC
 	add r0, sp, #0
 	str r5, [sp]
 	str r2, [sp, #4]
-	bl func_0205C14C
+	bl InitMBlock
 	mov r1, r0
 	ldrh r3, [r1, #2]
 	ldrh r2, [sp, #0x30]
@@ -4826,7 +4826,7 @@ func_0205C1EC: @ 0x0205C1EC
 	orr r2, r2, r3
 	strh r2, [r1, #2]
 	ldr r2, [r7, #0xc]
-	bl func_0205C11C
+	bl InsertMBlock
 	mov r0, r6
 	add sp, sp, #0x18
 	pop {r4, r5, r6, r7, r8, pc}
@@ -4837,8 +4837,8 @@ data_0205C364: @ 0x0205C364
 data_0205C368: @ 0x0205C368
 	.word 0x00005544
 
-	arm_func_start func_0205C36C
-func_0205C36C: @ 0x0205C36C
+	arm_func_start expheap_AllocFromHead
+expheap_AllocFromHead: @ 0x0205C36C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldrh r4, [r0, #0x36]
 	mov r3, r1
@@ -4885,11 +4885,11 @@ func_0205C36C: @ 0x0205C36C
 	mov r2, r4
 	add r0, r0, #0x24
 	str r5, [sp]
-	bl func_0205C1EC
+	bl AllocUsedBlockFromFreeBlock
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0205C420
-func_0205C420: @ 0x0205C420
+	arm_func_start expheap_AllocFromTail
+expheap_AllocFromTail: @ 0x0205C420
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldrh r4, [r0, #0x36]
 	mov r3, r1
@@ -4935,11 +4935,11 @@ func_0205C420: @ 0x0205C420
 	mov r2, r4
 	add r0, r0, #0x24
 	str r5, [sp]
-	bl func_0205C1EC
+	bl AllocUsedBlockFromFreeBlock
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0205C4D0
-func_0205C4D0: @ 0x0205C4D0
+	arm_func_start RecycleRegion
+RecycleRegion: @ 0x0205C4D0
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r5, r1
@@ -4965,7 +4965,7 @@ func_0205C4D0: @ 0x0205C4D0
 	add r2, r2, r0
 	mov r0, r6
 	str r2, [sp, #4]
-	bl func_0205C0F4
+	bl RemoveMBlock
 	b .L_0205C544
 .L_0205C538:
 	ldr r1, [r1, #0xc]
@@ -4983,7 +4983,7 @@ func_0205C4D0: @ 0x0205C4D0
 	mov r0, r6
 	mov r1, r4
 	str r4, [sp]
-	bl func_0205C0F4
+	bl RemoveMBlock
 	mov r4, r0
 .L_0205C578:
 	ldr r1, [sp, #4]
@@ -4995,11 +4995,11 @@ func_0205C4D0: @ 0x0205C4D0
 	poplo {r4, r5, r6, pc}
 	ldr r1, data_0205C5BC
 	add r0, sp, #0
-	bl func_0205C14C
+	bl InitMBlock
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
-	bl func_0205C11C
+	bl InsertMBlock
 	mov r0, #1
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
@@ -5007,8 +5007,8 @@ func_0205C4D0: @ 0x0205C4D0
 data_0205C5BC: @ 0x0205C5BC
 	.word 0x00004652
 
-	arm_func_start func_0205C5C0
-func_0205C5C0: @ 0x0205C5C0
+	arm_func_start NNS_FndCreateExpHeapEx
+NNS_FndCreateExpHeapEx: @ 0x0205C5C0
 	push {r3, lr}
 	add r1, r1, r0
 	add r0, r0, #3
@@ -5023,7 +5023,7 @@ func_0205C5C0: @ 0x0205C5C0
 	mov r0, #0
 	pop {r3, pc}
 .L_0205C5F0:
-	bl func_0205C178
+	bl InitExpHeap
 	pop {r3, pc}
 
 	arm_func_start func_0205C5F8
@@ -5034,8 +5034,8 @@ func_0205C5F8: @ 0x0205C5F8
 data_0205C600: @ 0x0205C600
 	.word NNSi_FndFinalizeHeap
 
-	arm_func_start Heap_AllocAligned
-Heap_AllocAligned: @ 0x0205C604
+	arm_func_start NNS_FndAllocFromExpHeapEx
+NNS_FndAllocFromExpHeapEx: @ 0x0205C604
 	push {r3, lr}
 	cmp r1, #0
 	moveq r1, #1
@@ -5043,15 +5043,15 @@ Heap_AllocAligned: @ 0x0205C604
 	cmp r2, #0
 	bic r1, r1, #3
 	blt .L_0205C628
-	bl func_0205C36C
+	bl expheap_AllocFromHead
 	pop {r3, pc}
 .L_0205C628:
 	rsb r2, r2, #0
-	bl func_0205C420
+	bl expheap_AllocFromTail
 	pop {r3, pc}
 
-	arm_func_start func_0205C634
-func_0205C634: @ 0x0205C634
+	arm_func_start NNS_FndResizeForMBlockExpHeap
+NNS_FndResizeForMBlockExpHeap: @ 0x0205C634
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x10
 	mov r4, r1
@@ -5091,10 +5091,10 @@ func_0205C634: @ 0x0205C634
 .L_0205C6B8:
 	add r0, sp, #8
 	mov r1, r6
-	bl func_0205C0C8
+	bl GetRegionOfMBlock
 	mov r1, r6
 	add r0, r5, #0x24
-	bl func_0205C0F4
+	bl RemoveMBlock
 	ldr r2, [sp, #0xc]
 	add r3, sb, r4
 	ldr r6, [sp, #8]
@@ -5113,11 +5113,11 @@ func_0205C634: @ 0x0205C634
 	blo .L_0205C72C
 	ldr r1, data_0205C790
 	add r0, sp, #8
-	bl func_0205C14C
+	bl InitMBlock
 	mov r1, r0
 	mov r2, r7
 	add r0, r5, #0x24
-	bl func_0205C11C
+	bl InsertMBlock
 .L_0205C72C:
 	ldr r0, [r5, #0x20]
 	ldr r1, [sp, #8]
@@ -5139,7 +5139,7 @@ func_0205C634: @ 0x0205C634
 	add r1, sp, #0
 	add r0, r5, #0x24
 	str sb, [r8, #4]
-	bl func_0205C4D0
+	bl RecycleRegion
 	cmp r0, #0
 	streq r7, [r8, #4]
 .L_0205C784:
@@ -5150,21 +5150,21 @@ func_0205C634: @ 0x0205C634
 data_0205C790: @ 0x0205C790
 	.word 0x00004652
 
-	arm_func_start Heap_Free
-Heap_Free: @ 0x0205C794
+	arm_func_start NNS_FndFreeToExpHeap
+NNS_FndFreeToExpHeap: @ 0x0205C794
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	sub r4, r1, #0x10
 	mov r5, r0
 	add r0, sp, #0
 	mov r1, r4
-	bl func_0205C0C8
+	bl GetRegionOfMBlock
 	mov r1, r4
 	add r0, r5, #0x2c
-	bl func_0205C0F4
+	bl RemoveMBlock
 	add r1, sp, #0
 	add r0, r5, #0x24
-	bl func_0205C4D0
+	bl RecycleRegion
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
@@ -5222,8 +5222,8 @@ func_0205C7F8: @ 0x0205C7F8
 	mov r0, r3
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205C87C
-func_0205C87C: @ 0x0205C87C
+	arm_func_start InitFrameHeap
+InitFrameHeap: @ 0x0205C87C
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r3, r1
@@ -5231,7 +5231,7 @@ func_0205C87C: @ 0x0205C87C
 	str r2, [sp]
 	ldr r1, data_0205C8C0
 	add r2, r4, #0x30
-	bl func_0205C034
+	bl NNSi_FndInitHeapHead
 	ldr r0, [r4, #0x18]
 	mov r1, #0
 	str r0, [r4, #0x24]
@@ -5245,8 +5245,8 @@ func_0205C87C: @ 0x0205C87C
 data_0205C8C0: @ 0x0205C8C0
 	.word 0x46524D48
 
-	arm_func_start func_0205C8C4
-func_0205C8C4: @ 0x0205C8C4
+	arm_func_start frameheap_AllocFromHead
+frameheap_AllocFromHead: @ 0x0205C8C4
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r3, [r4]
@@ -5272,8 +5272,8 @@ func_0205C8C4: @ 0x0205C8C4
 	str r6, [r4]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0205C920
-func_0205C920: @ 0x0205C920
+	arm_func_start frameheap_AllocFromTail
+frameheap_AllocFromTail: @ 0x0205C920
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r3, [r4, #4]
@@ -5298,16 +5298,16 @@ func_0205C920: @ 0x0205C920
 	str r5, [r4, #4]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205C978
-func_0205C978: @ 0x0205C978
+	arm_func_start FreeHead
+FreeHead: @ 0x0205C978
 	ldr r2, [r0, #0x18]
 	mov r1, #0
 	str r2, [r0, #0x24]
 	str r1, [r0, #0x2c]
 	bx lr
 
-	arm_func_start func_0205C98C
-func_0205C98C: @ 0x0205C98C
+	arm_func_start FreeTail
+FreeTail: @ 0x0205C98C
 	ldr r2, [r0, #0x2c]
 	cmp r2, #0
 	beq .L_0205C9AC
@@ -5322,8 +5322,8 @@ func_0205C98C: @ 0x0205C98C
 	str r1, [r0, #0x28]
 	bx lr
 
-	arm_func_start func_0205C9B8
-func_0205C9B8: @ 0x0205C9B8
+	arm_func_start NNS_FndCreateFrmHeapEx
+NNS_FndCreateFrmHeapEx: @ 0x0205C9B8
 	push {r3, lr}
 	add r1, r1, r0
 	add r0, r0, #3
@@ -5338,19 +5338,19 @@ func_0205C9B8: @ 0x0205C9B8
 	mov r0, #0
 	pop {r3, pc}
 .L_0205C9E8:
-	bl func_0205C87C
+	bl InitFrameHeap
 	pop {r3, pc}
 
-	arm_func_start func_0205C9F0
-func_0205C9F0: @ 0x0205C9F0
+	arm_func_start NNS_FndDestroyFrmHeap
+NNS_FndDestroyFrmHeap: @ 0x0205C9F0
 	ldr ip, data_0205C9F8
 	bx ip
 	.global data_0205C9F8
 data_0205C9F8: @ 0x0205C9F8
 	.word NNSi_FndFinalizeHeap
 
-	arm_func_start func_0205C9FC
-func_0205C9FC: @ 0x0205C9FC
+	arm_func_start NNS_FndAllocFromFrmHeapEx
+NNS_FndAllocFromFrmHeapEx: @ 0x0205C9FC
 	push {r3, lr}
 	cmp r1, #0
 	moveq r1, #1
@@ -5359,30 +5359,30 @@ func_0205C9FC: @ 0x0205C9FC
 	bic r1, r1, #3
 	add r0, r0, #0x24
 	blt .L_0205CA24
-	bl func_0205C8C4
+	bl frameheap_AllocFromHead
 	pop {r3, pc}
 .L_0205CA24:
 	rsb r2, r2, #0
-	bl func_0205C920
+	bl frameheap_AllocFromTail
 	pop {r3, pc}
 
-	arm_func_start func_0205CA30
-func_0205CA30: @ 0x0205CA30
+	arm_func_start NNS_FndFreeToFrmHeap
+NNS_FndFreeToFrmHeap: @ 0x0205CA30
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
 	tst r4, #1
 	beq .L_0205CA48
-	bl func_0205C978
+	bl FreeHead
 .L_0205CA48:
 	tst r4, #2
 	popeq {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_0205C98C
+	bl FreeTail
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205CA5C
-func_0205CA5C: @ 0x0205CA5C
+	arm_func_start NNS_FndRecordStateForFrmHeap
+NNS_FndRecordStateForFrmHeap: @ 0x0205CA5C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r4, [r6, #0x24]
@@ -5390,7 +5390,7 @@ func_0205CA5C: @ 0x0205CA5C
 	add r0, r6, #0x24
 	mov r1, #0x10
 	mov r2, #4
-	bl func_0205C8C4
+	bl frameheap_AllocFromHead
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -5404,8 +5404,8 @@ func_0205CA5C: @ 0x0205CA5C
 	mov r0, #1
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0205CAAC
-func_0205CAAC: @ 0x0205CAAC
+	arm_func_start NNS_FndFreeByStateToFrmHeap
+NNS_FndFreeByStateToFrmHeap: @ 0x0205CAAC
 	ldr r3, [r0, #0x2c]
 	cmp r1, #0
 	cmpne r3, #0
@@ -5429,8 +5429,8 @@ func_0205CAAC: @ 0x0205CAAC
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_0205CAFC
-func_0205CAFC: @ 0x0205CAFC
+	arm_func_start PopMBlock
+PopMBlock: @ 0x0205CAFC
 	ldr r2, [r0]
 	cmp r2, #0
 	ldrne r1, [r2]
@@ -5438,12 +5438,12 @@ func_0205CAFC: @ 0x0205CAFC
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_0205CB14
-func_0205CB14: @ 0x0205CB14
+	arm_func_start NNS_FndAllocFromUnitHeap
+NNS_FndAllocFromUnitHeap: @ 0x0205CB14
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x24
-	bl func_0205CAFC
+	bl PopMBlock
 	movs r4, r0
 	beq .L_0205CB4C
 	ldr r0, [r5, #0x20]
@@ -5458,68 +5458,68 @@ func_0205CB14: @ 0x0205CB14
 	mov r0, r4
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205CB54
-func_0205CB54: @ 0x0205CB54
+	arm_func_start NNS_FndFreeToUnitHeap
+NNS_FndFreeToUnitHeap: @ 0x0205CB54
 	ldr r2, [r0, #0x24]
 	str r2, [r1]
 	str r1, [r0, #0x24]
 	bx lr
 
-	arm_func_start func_0205CB64
-func_0205CB64: @ 0x0205CB64
+	arm_func_start AllocatorAllocForExpHeap
+AllocatorAllocForExpHeap: @ 0x0205CB64
 	ldr ip, data_0205CB74
 	mov r2, r0
 	ldmib r2, {r0, r2}
 	bx ip
 	.global data_0205CB74
 data_0205CB74: @ 0x0205CB74
-	.word Heap_AllocAligned
+	.word NNS_FndAllocFromExpHeapEx
 
-	arm_func_start func_0205CB78
-func_0205CB78: @ 0x0205CB78
+	arm_func_start AllocatorFreeForExpHeap
+AllocatorFreeForExpHeap: @ 0x0205CB78
 	ldr ip, data_0205CB84
 	ldr r0, [r0, #4]
 	bx ip
 	.global data_0205CB84
 data_0205CB84: @ 0x0205CB84
-	.word Heap_Free
+	.word NNS_FndFreeToExpHeap
 
-	arm_func_start func_0205CB88
-func_0205CB88: @ 0x0205CB88
+	arm_func_start AllocatorAllocForFrmHeap
+AllocatorAllocForFrmHeap: @ 0x0205CB88
 	ldr ip, data_0205CB98
 	mov r2, r0
 	ldmib r2, {r0, r2}
 	bx ip
 	.global data_0205CB98
 data_0205CB98: @ 0x0205CB98
-	.word func_0205C9FC
+	.word NNS_FndAllocFromFrmHeapEx
 
-	arm_func_start func_0205CB9C
-func_0205CB9C: @ 0x0205CB9C
+	arm_func_start AllocatorFreeForFrmHeap
+AllocatorFreeForFrmHeap: @ 0x0205CB9C
 	bx lr
 
-	arm_func_start func_0205CBA0
-func_0205CBA0: @ 0x0205CBA0
+	arm_func_start AllocatorAllocForUnitHeap
+AllocatorAllocForUnitHeap: @ 0x0205CBA0
 	push {r3, lr}
 	ldr r0, [r0, #4]
 	ldr r2, [r0, #0x28]
 	cmp r1, r2
 	movhi r0, #0
 	pophi {r3, pc}
-	bl func_0205CB14
+	bl NNS_FndAllocFromUnitHeap
 	pop {r3, pc}
 
-	arm_func_start func_0205CBC0
-func_0205CBC0: @ 0x0205CBC0
+	arm_func_start AllocatorFreeForUnitHeap
+AllocatorFreeForUnitHeap: @ 0x0205CBC0
 	ldr ip, data_0205CBCC
 	ldr r0, [r0, #4]
 	bx ip
 	.global data_0205CBCC
 data_0205CBCC: @ 0x0205CBCC
-	.word func_0205CB54
+	.word NNS_FndFreeToUnitHeap
 
-	arm_func_start func_0205CBD0
-func_0205CBD0: @ 0x0205CBD0
+	arm_func_start AllocatorAllocForSDKHeap
+AllocatorAllocForSDKHeap: @ 0x0205CBD0
 	ldr ip, data_0205CBE8
 	mov r3, r0
 	mov r2, r1
@@ -5530,8 +5530,8 @@ func_0205CBD0: @ 0x0205CBD0
 data_0205CBE8: @ 0x0205CBE8
 	.word OS_AllocFromHeap
 
-	arm_func_start func_0205CBEC
-func_0205CBEC: @ 0x0205CBEC
+	arm_func_start AllocatorFreeForSDKHeap
+AllocatorFreeForSDKHeap: @ 0x0205CBEC
 	ldr ip, data_0205CC04
 	mov r3, r0
 	mov r2, r1
@@ -5542,24 +5542,24 @@ func_0205CBEC: @ 0x0205CBEC
 data_0205CC04: @ 0x0205CC04
 	.word OS_FreeToHeap
 
-	arm_func_start func_0205CC08
-func_0205CC08: @ 0x0205CC08
+	arm_func_start NNS_FndAllocFromAllocator
+NNS_FndAllocFromAllocator: @ 0x0205CC08
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2]
 	blx r2
 	pop {r3, pc}
 
-	arm_func_start func_0205CC1C
-func_0205CC1C: @ 0x0205CC1C
+	arm_func_start NNS_FndFreeToAllocator
+NNS_FndFreeToAllocator: @ 0x0205CC1C
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2, #4]
 	blx r2
 	pop {r3, pc}
 
-	arm_func_start func_0205CC30
-func_0205CC30: @ 0x0205CC30
+	arm_func_start NNS_FndInitAllocatorForExpHeap
+NNS_FndInitAllocatorForExpHeap: @ 0x0205CC30
 	ldr ip, data_0205CC44
 	mov r3, #0
 	str ip, [r0]
@@ -5569,8 +5569,8 @@ func_0205CC30: @ 0x0205CC30
 data_0205CC44: @ 0x0205CC44
 	.word 0x020B94F0
 
-	arm_func_start func_0205CC48
-func_0205CC48: @ 0x0205CC48
+	arm_func_start NNS_G2dFindBinaryBlock
+NNS_G2dFindBinaryBlock: @ 0x0205CC48
 	ldrh r2, [r0, #0xc]
 	ldrh ip, [r0, #0xe]
 	mov r3, #0
@@ -5592,8 +5592,8 @@ func_0205CC48: @ 0x0205CC48
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_0205CC90
-func_0205CC90: @ 0x0205CC90
+	arm_func_start GetGlyphIndex
+GetGlyphIndex: @ 0x0205CC90
 	push {r3, lr}
 	ldrh r3, [r0, #4]
 	ldr r2, data_0205CD54
@@ -5659,7 +5659,7 @@ NNS_G2dFontInitUTF16: @ 0x0205CD58
 	mov r4, r0
 	mov r0, r1
 	mov r1, r4
-	bl func_0205E544
+	bl NNSi_G2dGetUnpackedFont
 	sub r0, r0, #1
 	strh r0, [r4, #8]
 	ldrh r0, [r4, #8]
@@ -5674,8 +5674,8 @@ NNS_G2dFontInitUTF16: @ 0x0205CD58
 data_0205CD94: @ 0x0205CD94
 	.word func_0205E7D4
 
-	arm_func_start func_0205CD98
-func_0205CD98: @ 0x0205CD98
+	arm_func_start NNS_G2dFontFindGlyphIndex
+NNS_G2dFontFindGlyphIndex: @ 0x0205CD98
 	push {r3, lr}
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
@@ -5687,7 +5687,7 @@ func_0205CD98: @ 0x0205CD98
 	ldrhls r2, [r0, #2]
 	cmpls r1, r2
 	bhi .L_0205CDC8
-	bl func_0205CC90
+	bl GetGlyphIndex
 	pop {r3, pc}
 .L_0205CDC8:
 	ldr r0, [r0, #8]
@@ -5700,8 +5700,8 @@ func_0205CD98: @ 0x0205CD98
 data_0205CDDC: @ 0x0205CDDC
 	.word 0x0000FFFF
 
-	arm_func_start func_0205CDE0
-func_0205CDE0: @ 0x0205CDE0
+	arm_func_start NNS_G2dFontGetCharWidthsFromIndex
+NNS_G2dFontGetCharWidthsFromIndex: @ 0x0205CDE0
 	push {r3, lr}
 	ldr lr, [r0]
 	ldr r3, [lr, #0xc]
@@ -5726,8 +5726,8 @@ func_0205CDE0: @ 0x0205CDE0
 	add r0, lr, #4
 	pop {r3, pc}
 
-	arm_func_start func_0205CE30
-func_0205CE30: @ 0x0205CE30
+	arm_func_start NNSi_G2dFontGetStringWidth
+NNSi_G2dFontGetStringWidth: @ 0x0205CE30
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov r8, r0
@@ -5746,13 +5746,13 @@ func_0205CE30: @ 0x0205CE30
 	cmp r1, #0xa
 	beq .L_0205CEC4
 	mov r0, r8
-	bl func_0205CD98
+	bl NNS_G2dFontFindGlyphIndex
 	mov r1, r0
 	cmp r1, sb
 	ldreq r0, [r8]
 	ldrheq r1, [r0, #2]
 	mov r0, r8
-	bl func_0205CDE0
+	bl NNS_G2dFontGetCharWidthsFromIndex
 	ldrh r1, [r8, #8]
 	cmp r1, #0
 	ldrsbeq r0, [r0, #2]
@@ -5784,8 +5784,8 @@ func_0205CE30: @ 0x0205CE30
 data_0205CEF0: @ 0x0205CEF0
 	.word 0x0000FFFF
 
-	arm_func_start func_0205CEF4
-func_0205CEF4: @ 0x0205CEF4
+	arm_func_start NNSi_G2dFontGetTextHeight
+NNSi_G2dFontGetTextHeight: @ 0x0205CEF4
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	mov r8, r0
@@ -5818,8 +5818,8 @@ func_0205CEF4: @ 0x0205CEF4
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0205CF68
-func_0205CF68: @ 0x0205CF68
+	arm_func_start NNSi_G2dFontGetTextWidth
+NNSi_G2dFontGetTextWidth: @ 0x0205CF68
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #8
 	mov r6, r2
@@ -5839,7 +5839,7 @@ func_0205CF68: @ 0x0205CF68
 	mov r0, r7
 	mov r1, r6
 	mov r3, sb
-	bl func_0205CE30
+	bl NNSi_G2dFontGetStringWidth
 	ldr r1, [sp]
 	ldr r2, [sp, #0x28]
 	cmp r0, r1
@@ -5861,8 +5861,8 @@ func_0205CF68: @ 0x0205CF68
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0205D000
-func_0205D000: @ 0x0205D000
+	arm_func_start GetCharIndex1D
+GetCharIndex1D: @ 0x0205D000
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sl, #3
 	ldr r7, [sp, #0x20]
@@ -5945,8 +5945,8 @@ OBJSizeToShape: @ 0x0205D0F8
 data_0205D110: @ 0x0205D110
 	.word 0x020B952C
 
-	arm_func_start func_0205D114
-func_0205D114: @ 0x0205D114
+	arm_func_start ClearChar
+ClearChar: @ 0x0205D114
 	push {r3, r4, r5, lr}
 	cmp r3, #8
 	ldreq r4, [sp, #0x10]
@@ -6032,8 +6032,8 @@ func_0205D114: @ 0x0205D114
 	blo .L_0205D21C
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205D24C
-func_0205D24C: @ 0x0205D24C
+	arm_func_start LetterChar
+LetterChar: @ 0x0205D24C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	ldr r5, [r0, #8]
@@ -6100,7 +6100,7 @@ func_0205D24C: @ 0x0205D24C
 	strb r0, [sp, #0x25]
 	mov r0, r5
 	add r1, r1, r2, ror #29
-	bl func_0205E774
+	bl NNSi_G2dBitReaderRead
 	ldr r6, [sp]
 	mov r0, r6
 	cmp r0, sl
@@ -6108,7 +6108,7 @@ func_0205D24C: @ 0x0205D24C
 .L_0205D364:
 	mov r0, r5
 	mov r1, r8
-	bl func_0205E774
+	bl NNSi_G2dBitReaderRead
 	cmp r0, #0
 	beq .L_0205D388
 	add r0, r7, r0
@@ -6150,7 +6150,7 @@ func_0205D24C: @ 0x0205D24C
 	add r0, sp, #0x18
 	strb r2, [sp, #0x1c]
 	strb r2, [sp, #0x1d]
-	bl func_0205E774
+	bl NNSi_G2dBitReaderRead
 	ldr sb, [sp]
 	mov r0, sb
 	cmp r0, sl
@@ -6158,7 +6158,7 @@ func_0205D24C: @ 0x0205D24C
 .L_0205D418:
 	add r0, sp, #0x18
 	mov r1, r8
-	bl func_0205E774
+	bl NNSi_G2dBitReaderRead
 	cmp r0, #0
 	beq .L_0205D45C
 	add r1, r5, r0
@@ -6189,8 +6189,8 @@ func_0205D24C: @ 0x0205D24C
 	add sp, sp, #0x28
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0205D48C
-func_0205D48C: @ 0x0205D48C
+	arm_func_start DrawGlyphLine
+DrawGlyphLine: @ 0x0205D48C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	ldr r4, [sp, #0x54]
@@ -6282,7 +6282,7 @@ func_0205D48C: @ 0x0205D48C
 	mov r0, r4
 	str r7, [sp, #4]
 	str r5, [sp, #0xc]
-	bl func_0205D24C
+	bl LetterChar
 	sub r5, r5, #8
 	cmp r5, r6
 	add r7, r7, r8
@@ -6296,8 +6296,8 @@ func_0205D48C: @ 0x0205D48C
 	add sp, sp, #0x2c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0205D620
-func_0205D620: @ 0x0205D620
+	arm_func_start DrawGlyph1D
+DrawGlyph1D: @ 0x0205D620
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x4c
 	ldr r6, [sp, #0x74]
@@ -6412,12 +6412,12 @@ func_0205D620: @ 0x0205D620
 	mov r0, r6
 	mov r1, sl
 	str r7, [sp, #4]
-	bl func_0205D000
+	bl GetCharIndex1D
 	mla r1, r0, sb, fp
 	add r0, sp, #0x24
 	str r4, [sp, #0x2c]
 	str r1, [sp, #0x24]
-	bl func_0205D24C
+	bl LetterChar
 	sub r4, r4, #8
 	add r6, r6, #1
 	cmp r4, r5
@@ -6433,8 +6433,8 @@ func_0205D620: @ 0x0205D620
 	add sp, sp, #0x4c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0205D82C
-func_0205D82C: @ 0x0205D82C
+	arm_func_start ClearContinuous
+ClearContinuous: @ 0x0205D82C
 	push {r3, lr}
 	mov r3, r0
 	ldrb r2, [r3, #0xc]
@@ -6456,8 +6456,8 @@ func_0205D82C: @ 0x0205D82C
 	bl MIi_CpuClearFast
 	pop {r3, pc}
 
-	arm_func_start func_0205D87C
-func_0205D87C: @ 0x0205D87C
+	arm_func_start ClearAreaLine
+ClearAreaLine: @ 0x0205D87C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x30
 	ldr r4, [sp, #0x58]
@@ -6546,7 +6546,7 @@ func_0205D87C: @ 0x0205D87C
 	mov r0, r7
 	mov r2, r8
 	stm sp, {r5, sl, fp}
-	bl func_0205D114
+	bl ClearChar
 	ldr r0, [sp, #0x14]
 	add r4, r4, #8
 	add r7, r7, r0
@@ -6566,8 +6566,8 @@ func_0205D87C: @ 0x0205D87C
 	add sp, sp, #0x30
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0205DA18
-func_0205DA18: @ 0x0205DA18
+	arm_func_start ClearArea1D
+ClearArea1D: @ 0x0205DA18
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x48
 	ldrb r4, [r0, #0xc]
@@ -6666,7 +6666,7 @@ func_0205DA18: @ 0x0205DA18
 	str r0, [sp, #4]
 	mov r0, r6
 	mov r1, r8
-	bl func_0205D000
+	bl GetCharIndex1D
 	ldr r2, [sp, #0x3c]
 	cmp r4, sl
 	sublt r1, sl, r4
@@ -6682,7 +6682,7 @@ func_0205DA18: @ 0x0205DA18
 	ldr r2, [sp, #0x30]
 	mla r0, ip, r0, r2
 	mov r2, sb
-	bl func_0205D114
+	bl ClearChar
 	add r4, r4, #8
 	add r6, r6, #1
 	cmp r4, r7
@@ -6715,8 +6715,8 @@ InitCharCanvas: @ 0x0205DC0C
 	str r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_0205DC44
-func_0205DC44: @ 0x0205DC44
+	arm_func_start NNS_G2dCharCanvasDrawChar
+NNS_G2dCharCanvasDrawChar: @ 0x0205DC44
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r7, r1
@@ -6725,7 +6725,7 @@ func_0205DC44: @ 0x0205DC44
 	mov r0, r7
 	mov r6, r2
 	mov r5, r3
-	bl func_0205CD98
+	bl NNS_G2dFontFindGlyphIndex
 	ldr r1, data_0205DD04
 	mov r4, r0
 	cmp r4, r1
@@ -6733,7 +6733,7 @@ func_0205DC44: @ 0x0205DC44
 	ldrheq r4, [r0, #2]
 	mov r0, r7
 	mov r1, r4
-	bl func_0205CDE0
+	bl NNS_G2dFontGetCharWidthsFromIndex
 	str r0, [sp, #8]
 	ldr r0, [r7]
 	ldr r2, [sp, #0x28]
@@ -6787,16 +6787,16 @@ NNS_G2dCharCanvasInitForBG: @ 0x0205DD08
 	ldm sp!, {pc}
 	.global data_0205DD40
 data_0205DD40: @ 0x0205DD40
-	.word func_0205D48C
+	.word DrawGlyphLine
 	.global data_0205DD44
 data_0205DD44: @ 0x0205DD44
-	.word func_0205D82C
+	.word ClearContinuous
 	.global data_0205DD48
 data_0205DD48: @ 0x0205DD48
-	.word func_0205D87C
+	.word ClearAreaLine
 
-	arm_func_start func_0205DD4C
-func_0205DD4C: @ 0x0205DD4C
+	arm_func_start NNS_G2dCharCanvasInitForOBJ1D
+NNS_G2dCharCanvasInitForOBJ1D: @ 0x0205DD4C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x18
 	cmp r2, #8
@@ -6838,16 +6838,16 @@ data_0205DDDC: @ 0x0205DDDC
 	.word 0x020B950C
 	.global data_0205DDE0
 data_0205DDE0: @ 0x0205DDE0
-	.word func_0205D620
+	.word DrawGlyph1D
 	.global data_0205DDE4
 data_0205DDE4: @ 0x0205DDE4
-	.word func_0205D82C
+	.word ClearContinuous
 	.global data_0205DDE8
 data_0205DDE8: @ 0x0205DDE8
-	.word func_0205DA18
+	.word ClearArea1D
 
-	arm_func_start func_0205DDEC
-func_0205DDEC: @ 0x0205DDEC
+	arm_func_start NNS_G2dMapScrToCharText
+NNS_G2dMapScrToCharText: @ 0x0205DDEC
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r5, [sp, #0x24]
@@ -6860,7 +6860,7 @@ func_0205DDEC: @ 0x0205DDEC
 	mov r3, r5
 	add r0, r0, r4, lsl #1
 	stm sp, {ip, lr}
-	bl func_0205DE9C
+	bl NNS_G2dMapScrToChar256x16Pltt
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0205DE28:
@@ -6897,8 +6897,8 @@ func_0205DDEC: @ 0x0205DDEC
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0205DE9C
-func_0205DE9C: @ 0x0205DE9C
+	arm_func_start NNS_G2dMapScrToChar256x16Pltt
+NNS_G2dMapScrToChar256x16Pltt: @ 0x0205DE9C
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r4, [sp, #0x1c]
 	ldr r8, [sp, #0x18]
@@ -6926,8 +6926,8 @@ func_0205DE9C: @ 0x0205DE9C
 	blt .L_0205DEBC
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0205DEF8
-func_0205DEF8: @ 0x0205DEF8
+	arm_func_start NNSi_G2dCalcRequiredOBJ
+NNSi_G2dCalcRequiredOBJ: @ 0x0205DEF8
 	push {r3, r4, r5, lr}
 	lsr r3, r0, #3
 	lsr r5, r1, #3
@@ -6952,8 +6952,8 @@ func_0205DEF8: @ 0x0205DEF8
 	mla r0, r1, r0, ip
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205DF54
-func_0205DF54: @ 0x0205DF54
+	arm_func_start NNS_G2dArrangeOBJ1D
+NNS_G2dArrangeOBJ1D: @ 0x0205DF54
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x38
 	mov r7, r0
@@ -7078,7 +7078,7 @@ func_0205DF54: @ 0x0205DF54
 	mov r0, r7
 	mov r1, r8
 	str r4, [sp, #0xc]
-	bl func_0205DF54
+	bl NNS_G2dArrangeOBJ1D
 	ldr r1, [sp, #0x18]
 	add r7, r7, r0, lsl #3
 	mul r2, r1, r8
@@ -7106,7 +7106,7 @@ func_0205DF54: @ 0x0205DF54
 	ldr r1, [sp, #0x2c]
 	mov r0, r7
 	mov r2, r8
-	bl func_0205DF54
+	bl NNS_G2dArrangeOBJ1D
 	ldr r2, [sp, #0x18]
 	ldr r1, [sp, #0x2c]
 	add r7, r7, r0, lsl #3
@@ -7140,7 +7140,7 @@ func_0205DF54: @ 0x0205DF54
 	mov r0, r7
 	add r3, r3, r5, lsl #3
 	str r4, [sp, #0xc]
-	bl func_0205DF54
+	bl NNS_G2dArrangeOBJ1D
 	ldr r1, [sp, #0x24]
 	add r0, r1, r0
 	str r0, [sp, #0x24]
@@ -7158,8 +7158,8 @@ data_0205E244: @ 0x0205E244
 data_0205E248: @ 0x0205E248
 	.word 0x3FFF3FFF
 
-	arm_func_start func_0205E24C
-func_0205E24C: @ 0x0205E24C
+	arm_func_start NNSi_G2dTextCanvasDrawString
+NNSi_G2dTextCanvasDrawString: @ 0x0205E24C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sl, r0
@@ -7185,7 +7185,7 @@ func_0205E24C: @ 0x0205E24C
 	mov r1, r5
 	mov r2, sb
 	mov r3, r8
-	bl func_0205DC44
+	bl NNS_G2dCharCanvasDrawChar
 	add r1, sb, r0
 	mov r0, fp
 	add sb, r1, r4
@@ -7205,8 +7205,8 @@ func_0205E24C: @ 0x0205E24C
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0205E2F4
-func_0205E2F4: @ 0x0205E2F4
+	arm_func_start NNSi_G2dTextCanvasDrawTextAlign
+NNSi_G2dTextCanvasDrawTextAlign: @ 0x0205E2F4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sl, r0
@@ -7237,7 +7237,7 @@ func_0205E2F4: @ 0x0205E2F4
 	ldr r2, [sp, #8]
 	mov r3, #0
 	ldmib sl, {r0, r1}
-	bl func_0205CE30
+	bl NNSi_G2dFontGetStringWidth
 	sub r0, r7, r0
 	add r1, sb, r0
 	b .L_0205E3A4
@@ -7247,7 +7247,7 @@ func_0205E2F4: @ 0x0205E2F4
 	ldr r2, [sp, #8]
 	mov r3, #0
 	ldmib sl, {r0, r1}
-	bl func_0205CE30
+	bl NNSi_G2dFontGetStringWidth
 	add r0, r0, #1
 	add r0, r0, r0, lsr #31
 	asr r0, r0, #1
@@ -7261,7 +7261,7 @@ func_0205E2F4: @ 0x0205E2F4
 	str r2, [sp, #4]
 	mov r0, sl
 	mov r2, r8
-	bl func_0205E24C
+	bl NNSi_G2dTextCanvasDrawString
 	ldr r0, [sp, #8]
 	add r8, r8, r4
 	cmp r0, #0
@@ -7269,8 +7269,8 @@ func_0205E2F4: @ 0x0205E2F4
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0205E3DC
-func_0205E3DC: @ 0x0205E3DC
+	arm_func_start NNSi_G2dTextCanvasDrawText
+NNSi_G2dTextCanvasDrawText: @ 0x0205E3DC
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x24
 	ldr r4, [sp, #0x44]
@@ -7282,7 +7282,7 @@ func_0205E3DC: @ 0x0205E3DC
 	mov r5, r3
 	ldmib r8, {r1, r2, r3}
 	ldr r4, [sp, #0x40]
-	bl func_0205CF68
+	bl NNSi_G2dFontGetTextWidth
 	ldr r1, [sp, #0x14]
 	ldr r0, [sp, #0x18]
 	str r1, [sp, #0xc]
@@ -7318,12 +7318,12 @@ func_0205E3DC: @ 0x0205E3DC
 	mov r1, r7
 	mov r2, r6
 	stmib sp, {r4, r5}
-	bl func_0205E2F4
+	bl NNSi_G2dTextCanvasDrawTextAlign
 	add sp, sp, #0x24
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0205E494
-func_0205E494: @ 0x0205E494
+	arm_func_start NNSi_G2dTextCanvasDrawTextRect
+NNSi_G2dTextCanvasDrawTextRect: @ 0x0205E494
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr ip, [sp, #0x28]
@@ -7336,7 +7336,7 @@ func_0205E494: @ 0x0205E494
 	ldr r0, [r7, #4]
 	ldr r1, [r7, #0xc]
 	ldr r2, [sp, #0x2c]
-	bl func_0205CEF4
+	bl NNSi_G2dFontGetTextHeight
 	ldr r1, [sp, #0x20]
 	sub r0, r1, r0
 	add r5, r5, r0
@@ -7347,7 +7347,7 @@ func_0205E494: @ 0x0205E494
 	ldr r0, [r7, #4]
 	ldr r1, [r7, #0xc]
 	ldr r2, [sp, #0x2c]
-	bl func_0205CEF4
+	bl NNSi_G2dFontGetTextHeight
 	ldr r1, [sp, #0x20]
 	add r0, r0, #1
 	add r2, r1, #1
@@ -7367,12 +7367,12 @@ func_0205E494: @ 0x0205E494
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp, #8]
-	bl func_0205E2F4
+	bl NNSi_G2dTextCanvasDrawTextAlign
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_0205E544
-func_0205E544: @ 0x0205E544
+	arm_func_start NNSi_G2dGetUnpackedFont
+NNSi_G2dGetUnpackedFont: @ 0x0205E544
 	push {r4, r5, r6, lr}
 	movs r6, r0
 	mov r5, r1
@@ -7449,10 +7449,10 @@ func_0205E544: @ 0x0205E544
 	bl OS_Terminate
 .L_0205E63C:
 	mov r0, r6
-	bl func_0205E698
+	bl NNSi_G2dUnpackNFT
 	ldr r1, data_0205E694
 	mov r0, r6
-	bl func_0205CC48
+	bl NNS_G2dFindBinaryBlock
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r5]
@@ -7477,8 +7477,8 @@ data_0205E690: @ 0x0205E690
 data_0205E694: @ 0x0205E694
 	.word 0x46494E46
 
-	arm_func_start func_0205E698
-func_0205E698: @ 0x0205E698
+	arm_func_start NNSi_G2dUnpackNFT
+NNSi_G2dUnpackNFT: @ 0x0205E698
 	push {r4, r5, r6, lr}
 	ldrh r1, [r0, #0xc]
 	ldrh r3, [r0, #0xe]
@@ -7549,8 +7549,8 @@ data_0205E76C: @ 0x0205E76C
 data_0205E770: @ 0x0205E770
 	.word 0x43474C50
 
-	arm_func_start func_0205E774
-func_0205E774: @ 0x0205E774
+	arm_func_start NNSi_G2dBitReaderRead
+NNSi_G2dBitReaderRead: @ 0x0205E774
 	push {r4, r5, r6, lr}
 	ldrsb r3, [r0, #4]
 	ldrb r4, [r0, #5]
@@ -7569,7 +7569,7 @@ func_0205E774: @ 0x0205E774
 	mov r2, #8
 	strb r3, [r0, #5]
 	strb r2, [r0, #4]
-	bl func_0205E774
+	bl NNSi_G2dBitReaderRead
 	orr r2, r0, r4, lsl r6
 .L_0205E7C4:
 	rsb r0, r5, #8
@@ -7611,8 +7611,8 @@ NNS_G3dAnmObjCalcSizeRequired: @ 0x0205E7E8
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_0205E838
-func_0205E838: @ 0x0205E838
+	arm_func_start NNS_G3dAnmObjInit
+NNS_G3dAnmObjInit: @ 0x0205E838
 	push {r3, r4, r5, r6, r7, lr}
 	mov ip, #0
 	str ip, [r0]
@@ -7658,8 +7658,8 @@ data_0205E8C0: @ 0x0205E8C0
 data_0205E8C4: @ 0x0205E8C4
 	.word 0x020BF758
 
-	arm_func_start func_0205E8C8
-func_0205E8C8: @ 0x0205E8C8
+	arm_func_start NNS_G3dRenderObjInit
+NNS_G3dRenderObjInit: @ 0x0205E8C8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -7688,8 +7688,8 @@ data_0205E914: @ 0x0205E914
 data_0205E918: @ 0x0205E918
 	.word 0x020BF748
 
-	arm_func_start func_0205E91C
-func_0205E91C: @ 0x0205E91C
+	arm_func_start addLink_
+addLink_: @ 0x0205E91C
 	ldr ip, [r0]
 	cmp ip, #0
 	streq r1, [r0]
@@ -7746,8 +7746,8 @@ func_0205E91C: @ 0x0205E91C
 	str r1, [ip, #0x10]
 	bx lr
 
-	arm_func_start func_0205E9D4
-func_0205E9D4: @ 0x0205E9D4
+	arm_func_start kernel_updateHintVec_
+kernel_updateHintVec_: @ 0x0205E9D4
 	push {r3, r4, r5, lr}
 	cmp r1, #0
 	popeq {r3, r4, r5, pc}
@@ -7779,8 +7779,8 @@ func_0205E9D4: @ 0x0205E9D4
 	bne .L_0205E9E8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205EA3C
-func_0205EA3C: @ 0x0205EA3C
+	arm_func_start NNS_G3dRenderObjAddAnmObj
+NNS_G3dRenderObjAddAnmObj: @ 0x0205EA3C
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr r2, [r4, #8]
@@ -7795,28 +7795,28 @@ func_0205EA3C: @ 0x0205EA3C
 	pop {r3, r4, r5, pc}
 .L_0205EA6C:
 	add r0, r5, #0x3c
-	bl func_0205E9D4
+	bl kernel_updateHintVec_
 	mov r1, r4
 	add r0, r5, #8
-	bl func_0205E91C
+	bl addLink_
 	pop {r3, r4, r5, pc}
 .L_0205EA84:
 	add r0, r5, #0x44
-	bl func_0205E9D4
+	bl kernel_updateHintVec_
 	mov r1, r4
 	add r0, r5, #0x10
-	bl func_0205E91C
+	bl addLink_
 	pop {r3, r4, r5, pc}
 .L_0205EA9C:
 	add r0, r5, #0x4c
-	bl func_0205E9D4
+	bl kernel_updateHintVec_
 	mov r1, r4
 	add r0, r5, #0x18
-	bl func_0205E91C
+	bl addLink_
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205EAB4
-func_0205EAB4: @ 0x0205EAB4
+	arm_func_start removeLink_
+removeLink_: @ 0x0205EAB4
 	ldr r3, [r0]
 	cmp r3, #0
 	moveq r0, #0
@@ -7851,23 +7851,23 @@ func_0205EAB4: @ 0x0205EAB4
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_0205EB28
-func_0205EB28: @ 0x0205EB28
+	arm_func_start NNS_G3dRenderObjRemoveAnmObj
+NNS_G3dRenderObjRemoveAnmObj: @ 0x0205EB28
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #8
 	mov r4, r1
-	bl func_0205EAB4
+	bl removeLink_
 	cmp r0, #0
 	bne .L_0205EB6C
 	mov r1, r4
 	add r0, r5, #0x10
-	bl func_0205EAB4
+	bl removeLink_
 	cmp r0, #0
 	bne .L_0205EB6C
 	mov r1, r4
 	add r0, r5, #0x18
-	bl func_0205EAB4
+	bl removeLink_
 	cmp r0, #0
 	popeq {r3, r4, r5, pc}
 .L_0205EB6C:
@@ -7876,8 +7876,8 @@ func_0205EB28: @ 0x0205EB28
 	str r0, [r5]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205EB7C
-func_0205EB7C: @ 0x0205EB7C
+	arm_func_start NNS_G3dRenderObjSetCallBack
+NNS_G3dRenderObjSetCallBack: @ 0x0205EB7C
 	str r1, [r0, #0x20]
 	ldr r1, [sp]
 	strb r3, [r0, #0x24]
@@ -7904,13 +7904,13 @@ NNS_G3dTexSetTexKey: @ 0x0205EBA8
 	strne r2, [r0, #0x18]
 	bx lr
 
-	arm_func_start func_0205EBBC
-func_0205EBBC: @ 0x0205EBBC
+	arm_func_start NNS_G3dTexLoad
+NNS_G3dTexLoad: @ 0x0205EBBC
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	movs r8, r1
 	mov sb, r0
 	beq .L_0205EBD0
-	bl func_02005E38
+	bl GX_BeginLoadTex
 .L_0205EBD0:
 	ldrh r0, [sb, #0xc]
 	lsls r2, r0, #3
@@ -7920,7 +7920,7 @@ func_0205EBBC: @ 0x0205EBBC
 	lsl r1, r0, #0x10
 	add r0, sb, r3
 	lsr r1, r1, #0xd
-	bl func_02005E94
+	bl GX_LoadTex
 	ldrh r0, [sb, #0x10]
 	orr r0, r0, #1
 	strh r0, [sb, #0x10]
@@ -7936,7 +7936,7 @@ func_0205EBBC: @ 0x0205EBBC
 	mov r2, r6
 	add r0, sb, r0
 	ldr r5, [sb, #0x28]
-	bl func_02005E94
+	bl GX_LoadTex
 	ldr r0, data_0205EC70
 	and r1, r7, #0x40000
 	and r0, r0, r4, lsr #13
@@ -7945,14 +7945,14 @@ func_0205EBBC: @ 0x0205EBBC
 	add r0, sb, r5
 	add r1, r2, r1, lsr #2
 	lsr r2, r6, #1
-	bl func_02005E94
+	bl GX_LoadTex
 	ldrh r0, [sb, #0x20]
 	orr r0, r0, #1
 	strh r0, [sb, #0x20]
 .L_0205EC60:
 	cmp r8, #0
 	popeq {r3, r4, r5, r6, r7, r8, sb, pc}
-	bl func_02005FD4
+	bl GX_EndLoadTex
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global data_0205EC70
 data_0205EC70: @ 0x0205EC70
@@ -7981,18 +7981,18 @@ NNS_G3dPlttGetRequiredSize: @ 0x0205ECAC
 	lsl r0, r0, #3
 	bx lr
 
-	arm_func_start func_0205ECB8
-func_0205ECB8: @ 0x0205ECB8
+	arm_func_start NNS_G3dPlttSetPlttKey
+NNS_G3dPlttSetPlttKey: @ 0x0205ECB8
 	str r1, [r0, #0x2c]
 	bx lr
 
-	arm_func_start func_0205ECC0
-func_0205ECC0: @ 0x0205ECC0
+	arm_func_start NNS_G3dPlttLoad
+NNS_G3dPlttLoad: @ 0x0205ECC0
 	push {r3, r4, r5, lr}
 	movs r5, r1
 	mov r4, r0
 	beq .L_0205ECD4
-	bl func_02006020
+	bl GX_BeginLoadTexPltt
 .L_0205ECD4:
 	ldr r0, [r4, #0x2c]
 	ldrh r2, [r4, #0x30]
@@ -8001,13 +8001,13 @@ func_0205ECC0: @ 0x0205ECC0
 	lsr r1, r1, #0xd
 	add r0, r4, r3
 	lsl r2, r2, #3
-	bl func_02006054
+	bl GX_LoadTexPltt
 	ldrh r0, [r4, #0x32]
 	cmp r5, #0
 	orr r0, r0, #1
 	strh r0, [r4, #0x32]
 	popeq {r3, r4, r5, pc}
-	bl func_020060C0
+	bl GX_EndLoadTexPltt
 	pop {r3, r4, r5, pc}
 
 	arm_func_start NNS_G3dPlttReleasePlttKey
@@ -8021,8 +8021,8 @@ NNS_G3dPlttReleasePlttKey: @ 0x0205ED10
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_0205ED30
-func_0205ED30: @ 0x0205ED30
+	arm_func_start bindMdlTex_Internal_
+bindMdlTex_Internal_: @ 0x0205ED30
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r1
 	mov r8, r3
@@ -8066,7 +8066,7 @@ func_0205ED30: @ 0x0205ED30
 	beq .L_0205EDDC
 	lsl r0, r2, #0xc
 	lsl r1, r1, #0xc
-	bl func_020022E4
+	bl FX_Div
 .L_0205EDDC:
 	str r0, [r7, #0x24]
 	ldrh r1, [r7, #0x22]
@@ -8075,7 +8075,7 @@ func_0205ED30: @ 0x0205ED30
 	beq .L_0205EDFC
 	lsl r0, r6, #0xc
 	lsl r1, r1, #0xc
-	bl func_020022E4
+	bl FX_Div
 .L_0205EDFC:
 	str r0, [r7, #0x28]
 	ldrb r0, [sb, #2]
@@ -8091,8 +8091,8 @@ func_0205ED30: @ 0x0205ED30
 data_0205EE20: @ 0x0205EE20
 	.word 0x000007FF
 
-	arm_func_start func_0205EE24
-func_0205EE24: @ 0x0205EE24
+	arm_func_start releaseMdlTex_Internal_
+releaseMdlTex_Internal_: @ 0x0205EE24
 	push {r3, r4, r5, r6, r7, lr}
 	ldrh r3, [r1]
 	ldrb r2, [r1, #2]
@@ -8129,8 +8129,8 @@ func_0205EE24: @ 0x0205EE24
 data_0205EE9C: @ 0x0205EE9C
 	.word 0xC00F0000
 
-	arm_func_start func_0205EEA0
-func_0205EEA0: @ 0x0205EEA0
+	arm_func_start NNS_G3dBindMdlTex
+NNS_G3dBindMdlTex: @ 0x0205EEA0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r2, [r0, #8]
 	mov sl, r1
@@ -8151,7 +8151,7 @@ func_0205EEA0: @ 0x0205EEA0
 	ldrh r1, [r2, #2]
 	add r1, r2, r1
 	add r1, r1, sb
-	bl func_020629E0
+	bl NNS_G3dGetResDataByName
 	movs r3, r0
 	beq .L_0205EF28
 	ldrh r1, [r5, #6]
@@ -8164,7 +8164,7 @@ func_0205EEA0: @ 0x0205EEA0
 	bne .L_0205EF2C
 	mov r0, r8
 	mov r2, sl
-	bl func_0205ED30
+	bl bindMdlTex_Internal_
 	b .L_0205EF2C
 .L_0205EF28:
 	mov r7, r4
@@ -8178,8 +8178,8 @@ func_0205EEA0: @ 0x0205EEA0
 	mov r0, r7
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_0205EF48
-func_0205EF48: @ 0x0205EF48
+	arm_func_start NNS_G3dReleaseMdlTex
+NNS_G3dReleaseMdlTex: @ 0x0205EF48
 	push {r4, r5, r6, lr}
 	ldr r2, [r0, #8]
 	mov r5, #0
@@ -8199,7 +8199,7 @@ func_0205EF48: @ 0x0205EF48
 	tst r0, #1
 	beq .L_0205EF94
 	mov r0, r6
-	bl func_0205EE24
+	bl releaseMdlTex_Internal_
 .L_0205EF94:
 	ldrb r0, [r4, #1]
 	add r5, r5, #1
@@ -8207,8 +8207,8 @@ func_0205EF48: @ 0x0205EF48
 	blo .L_0205EF6C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0205EFA8
-func_0205EFA8: @ 0x0205EFA8
+	arm_func_start bindMdlPltt_Internal_
+bindMdlPltt_Internal_: @ 0x0205EFA8
 	push {r4, r5, r6, lr}
 	ldrh r5, [r1]
 	ldr r2, [r2, #0x2c]
@@ -8251,8 +8251,8 @@ func_0205EFA8: @ 0x0205EFA8
 	strb r0, [r1, #3]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0205F040
-func_0205F040: @ 0x0205F040
+	arm_func_start NNS_G3dBindMdlPltt
+NNS_G3dBindMdlPltt: @ 0x0205F040
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r2, [r0, #8]
 	mov sl, r1
@@ -8274,7 +8274,7 @@ func_0205F040: @ 0x0205F040
 	add r0, sl, r0
 	add r1, r2, r1
 	add r1, r1, sb
-	bl func_020629E0
+	bl NNS_G3dGetResDataByName
 	movs r3, r0
 	beq .L_0205F0CC
 	ldrh r1, [r5, #6]
@@ -8287,7 +8287,7 @@ func_0205F040: @ 0x0205F040
 	bne .L_0205F0D0
 	mov r0, r8
 	mov r2, sl
-	bl func_0205EFA8
+	bl bindMdlPltt_Internal_
 	b .L_0205F0D0
 .L_0205F0CC:
 	mov r7, r4
@@ -8301,8 +8301,8 @@ func_0205F040: @ 0x0205F040
 	mov r0, r7
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_0205F0EC
-func_0205F0EC: @ 0x0205F0EC
+	arm_func_start NNS_G3dReleaseMdlPltt
+NNS_G3dReleaseMdlPltt: @ 0x0205F0EC
 	ldr r2, [r0, #8]
 	mov r1, #0
 	add r2, r0, r2
@@ -8327,8 +8327,8 @@ func_0205F0EC: @ 0x0205F0EC
 	blo .L_0205F10C
 	bx lr
 
-	arm_func_start func_0205F144
-func_0205F144: @ 0x0205F144
+	arm_func_start NNS_G3dBindMdlSet
+NNS_G3dBindMdlSet: @ 0x0205F144
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
 	ldrb r0, [r8, #9]
@@ -8346,11 +8346,11 @@ func_0205F144: @ 0x0205F144
 	mla r0, r2, r5, r0
 	ldr sb, [r0, #4]
 	add r0, r8, sb
-	bl func_0205EEA0
+	bl NNS_G3dBindMdlTex
 	and r6, r6, r0
 	mov r1, r7
 	add r0, r8, sb
-	bl func_0205F040
+	bl NNS_G3dBindMdlPltt
 	ldrb r1, [r8, #9]
 	add r5, r5, #1
 	and r6, r6, r0
@@ -8360,8 +8360,8 @@ func_0205F144: @ 0x0205F144
 	mov r0, r6
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0205F1B4
-func_0205F1B4: @ 0x0205F1B4
+	arm_func_start NNS_G3dReleaseMdlSet
+NNS_G3dReleaseMdlSet: @ 0x0205F1B4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldrb r0, [r6, #9]
@@ -8376,17 +8376,17 @@ func_0205F1B4: @ 0x0205F1B4
 	mla r0, r1, r5, r0
 	ldr r7, [r0, #4]
 	add r0, r6, r7
-	bl func_0205EF48
+	bl NNS_G3dReleaseMdlTex
 	add r0, r6, r7
-	bl func_0205F0EC
+	bl NNS_G3dReleaseMdlPltt
 	ldrb r0, [r6, #9]
 	add r5, r5, #1
 	cmp r5, r0
 	blo .L_0205F1D0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0205F208
-func_0205F208: @ 0x0205F208
+	arm_func_start NNS_G3dGlbInit
+NNS_G3dGlbInit: @ 0x0205F208
 	push {r3, lr}
 	ldr r2, data_0205F31C
 	ldr r1, data_0205F320
@@ -8505,15 +8505,15 @@ data_0205F354: @ 0x0205F354
 data_0205F358: @ 0x0205F358
 	.word 0x021BF4B0
 
-	arm_func_start func_0205F35C
-func_0205F35C: @ 0x0205F35C
+	arm_func_start NNS_G3dGlbFlushP
+NNS_G3dGlbFlushP: @ 0x0205F35C
 	push {r3, lr}
 	ldr r0, data_0205F390
 	ldr r1, data_0205F394
 	ldr r0, [r0]
 	add r1, r1, #4
 	mov r2, #0x3e
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r0, data_0205F390
 	ldr r1, [r0, #0xfc]
 	bic r1, r1, #1
@@ -8527,49 +8527,49 @@ data_0205F390: @ 0x0205F390
 data_0205F394: @ 0x0205F394
 	.word 0x021BF3F4
 
-	arm_func_start func_0205F398
-func_0205F398: @ 0x0205F398
+	arm_func_start NNS_G3dGlbFlushWVP
+NNS_G3dGlbFlushWVP: @ 0x0205F398
 	stmdb sp!, {lr}
 	sub sp, sp, #0x34
 	ldr r0, data_0205F458
 	ldr r1, data_0205F45C
 	mov r2, #0x11
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r1, data_0205F460
 	mov r0, #0x19
 	mov r2, #0xc
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r0, data_0205F464
 	ldr r1, data_0205F468
 	mov r2, #0xf
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	mov r3, #2
 	add r1, sp, #0
 	mov r0, #0x10
 	mov r2, #1
 	str r3, [sp]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r0, data_0205F468
 	add r1, sp, #4
-	bl func_02000FA4
+	bl MTX_Inverse33
 	mov r0, #0x17
 	add r1, sp, #4
 	mov r2, #0xc
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r0, data_0205F46C
 	ldr r1, data_0205F470
 	ldr r0, [r0, #0x7c]
 	add r1, r1, #4
 	mov r2, #0xe
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	mov r1, #0
 	mov r0, #0x15
 	mov r2, r1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r1, data_0205F474
 	mov r0, #0x2a
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r0, data_0205F46C
 	ldr r1, [r0, #0xfc]
 	orr r1, r1, #1
@@ -8602,8 +8602,8 @@ data_0205F470: @ 0x0205F470
 data_0205F474: @ 0x0205F474
 	.word 0x021BF4EC
 
-	arm_func_start func_0205F478
-func_0205F478: @ 0x0205F478
+	arm_func_start NNS_G3dGlbSetBaseTrans
+NNS_G3dGlbSetBaseTrans: @ 0x0205F478
 	ldr r3, data_0205F498
 	ldm r0, {r0, r1, r2}
 	stm r3, {r0, r1, r2}
@@ -8619,8 +8619,8 @@ data_0205F498: @ 0x0205F498
 data_0205F49C: @ 0x0205F49C
 	.word 0x021BF3F4
 
-	arm_func_start func_0205F4A0
-func_0205F4A0: @ 0x0205F4A0
+	arm_func_start NNS_G3dGlbSetBaseScale
+NNS_G3dGlbSetBaseScale: @ 0x0205F4A0
 	ldr r3, data_0205F4C0
 	ldm r0, {r0, r1, r2}
 	stm r3, {r0, r1, r2}
@@ -8636,8 +8636,8 @@ data_0205F4C0: @ 0x0205F4C0
 data_0205F4C4: @ 0x0205F4C4
 	.word 0x021BF3F4
 
-	arm_func_start func_0205F4C8
-func_0205F4C8: @ 0x0205F4C8
+	arm_func_start NNS_G3dGlbLightVector
+NNS_G3dGlbLightVector: @ 0x0205F4C8
 	push {r3, lr}
 	ldr ip, data_0205F4FC
 	asr r2, r2, #3
@@ -8658,8 +8658,8 @@ data_0205F4FC: @ 0x0205F4FC
 data_0205F500: @ 0x0205F500
 	.word 0x021BF474
 
-	arm_func_start func_0205F504
-func_0205F504: @ 0x0205F504
+	arm_func_start NNS_G3dGlbLightColor
+NNS_G3dGlbLightColor: @ 0x0205F504
 	ldr r2, data_0205F514
 	orr r1, r1, r0, lsl #30
 	str r1, [r2, r0, lsl #2]
@@ -8668,8 +8668,8 @@ func_0205F504: @ 0x0205F504
 data_0205F514: @ 0x0205F514
 	.word 0x021BF49C
 
-	arm_func_start func_0205F518
-func_0205F518: @ 0x0205F518
+	arm_func_start NNS_G3dGlbGetInvV
+NNS_G3dGlbGetInvV: @ 0x0205F518
 	push {r3, lr}
 	ldr r0, data_0205F550
 	ldr r0, [r0, #0xfc]
@@ -8677,7 +8677,7 @@ func_0205F518: @ 0x0205F518
 	bne .L_0205F548
 	ldr r0, data_0205F554
 	ldr r1, data_0205F558
-	bl func_020015C0
+	bl MTX_Inverse43
 	ldr r0, data_0205F550
 	ldr r1, [r0, #0xfc]
 	orr r1, r1, #8
@@ -8695,13 +8695,13 @@ data_0205F554: @ 0x0205F554
 data_0205F558: @ 0x0205F558
 	.word 0x021BF4F4
 
-	arm_func_start func_0205F55C
-func_0205F55C: @ 0x0205F55C
+	arm_func_start calcSrtCameraMtx_
+calcSrtCameraMtx_: @ 0x0205F55C
 	push {r3, lr}
 	ldr r0, data_0205F5A0
 	ldr r1, data_0205F5A4
 	ldr r2, data_0205F5A8
-	bl func_0200194C
+	bl MTX_Concat43
 	ldr r3, data_0205F5AC
 	ldr r0, data_0205F5A8
 	ldr r2, [r3, #0xf4]
@@ -8712,7 +8712,7 @@ func_0205F55C: @ 0x0205F55C
 	bl MTX_ScaleApply43
 	ldr r0, data_0205F5A8
 	ldr r1, data_0205F5B0
-	bl func_020015C0
+	bl MTX_Inverse43
 	pop {r3, pc}
 	.global data_0205F5A0
 data_0205F5A0: @ 0x0205F5A0
@@ -8730,14 +8730,14 @@ data_0205F5AC: @ 0x0205F5AC
 data_0205F5B0: @ 0x0205F5B0
 	.word 0x021BF554
 
-	arm_func_start func_0205F5B4
-func_0205F5B4: @ 0x0205F5B4
+	arm_func_start NNS_G3dGlbGetWV
+NNS_G3dGlbGetWV: @ 0x0205F5B4
 	push {r3, lr}
 	ldr r0, data_0205F5E4
 	ldr r0, [r0, #0xfc]
 	tst r0, #0x80
 	bne .L_0205F5DC
-	bl func_0205F55C
+	bl calcSrtCameraMtx_
 	ldr r0, data_0205F5E4
 	ldr r1, [r0, #0xfc]
 	orr r1, r1, #0x80
@@ -8752,14 +8752,14 @@ data_0205F5E4: @ 0x0205F5E4
 data_0205F5E8: @ 0x0205F5E8
 	.word 0x021BF524
 
-	arm_func_start func_0205F5EC
-func_0205F5EC: @ 0x0205F5EC
+	arm_func_start NNS_G3dGlbGetInvWV
+NNS_G3dGlbGetInvWV: @ 0x0205F5EC
 	push {r3, lr}
 	ldr r0, data_0205F61C
 	ldr r0, [r0, #0xfc]
 	tst r0, #0x80
 	bne .L_0205F614
-	bl func_0205F55C
+	bl calcSrtCameraMtx_
 	ldr r0, data_0205F61C
 	ldr r1, [r0, #0xfc]
 	orr r1, r1, #0x80
@@ -8774,8 +8774,8 @@ data_0205F61C: @ 0x0205F61C
 data_0205F620: @ 0x0205F620
 	.word 0x021BF554
 
-	arm_func_start func_0205F624
-func_0205F624: @ 0x0205F624
+	arm_func_start NNSi_G3dAnmBlendMat
+NNSi_G3dAnmBlendMat: @ 0x0205F624
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -8831,8 +8831,8 @@ blendScaleVec_: @ 0x0205F674
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_0205F6E4
-func_0205F6E4: @ 0x0205F6E4
+	arm_func_start NNSi_G3dAnmBlendJnt
+NNSi_G3dAnmBlendJnt: @ 0x0205F6E4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x58
 	mov sb, r1
@@ -8916,7 +8916,7 @@ func_0205F6E4: @ 0x0205F6E4
 	beq .L_0205F824
 	ldr r0, [sb, #4]
 	mov r1, r6
-	bl func_020022E4
+	bl FX_Div
 	mov r7, r0
 .L_0205F824:
 	ldr r3, [sp]
@@ -9063,8 +9063,8 @@ func_0205F9CC: @ 0x0205F9CC
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0205FA3C
-func_0205FA3C: @ 0x0205FA3C
+	arm_func_start G3dDrawInternal_Loop_
+G3dDrawInternal_Loop_: @ 0x0205FA3C
 	push {r3, r4, r5, lr}
 	ldr r5, data_0205FA80
 	mov r4, r0
@@ -9087,8 +9087,8 @@ func_0205FA3C: @ 0x0205FA3C
 data_0205FA80: @ 0x0205FA80
 	.word 0x020BF8CC
 
-	arm_func_start func_0205FA84
-func_0205FA84: @ 0x0205FA84
+	arm_func_start G3dDrawInternal_
+G3dDrawInternal_: @ 0x0205FA84
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -9178,7 +9178,7 @@ func_0205FA84: @ 0x0205FA84
 	blx r1
 .L_0205FBDC:
 	mov r0, r5
-	bl func_0205FA3C
+	bl G3dDrawInternal_Loop_
 	ldr r0, [r4]
 	bic r0, r0, #1
 	str r0, [r4]
@@ -9193,8 +9193,8 @@ data_0205FBF8: @ 0x0205FBF8
 data_0205FBFC: @ 0x0205FBFC
 	.word 0x020BF7BC
 
-	arm_func_start func_0205FC00
-func_0205FC00: @ 0x0205FC00
+	arm_func_start sbc_updateHintVec_
+sbc_updateHintVec_: @ 0x0205FC00
 	push {r3, r4, r5, lr}
 	cmp r1, #0
 	popeq {r3, r4, r5, pc}
@@ -9251,19 +9251,19 @@ NNS_G3dDraw: @ 0x0205FC68
 	cmp r1, #0
 	beq .L_0205FCC8
 	add r0, r4, #0x3c
-	bl func_0205FC00
+	bl sbc_updateHintVec_
 .L_0205FCC8:
 	ldr r1, [r4, #0x10]
 	cmp r1, #0
 	beq .L_0205FCDC
 	add r0, r4, #0x44
-	bl func_0205FC00
+	bl sbc_updateHintVec_
 .L_0205FCDC:
 	ldr r1, [r4, #0x18]
 	cmp r1, #0
 	beq .L_0205FCF0
 	add r0, r4, #0x4c
-	bl func_0205FC00
+	bl sbc_updateHintVec_
 .L_0205FCF0:
 	ldr r0, [r4]
 	bic r0, r0, #0x10
@@ -9274,14 +9274,14 @@ NNS_G3dDraw: @ 0x0205FC68
 	cmp r0, #0
 	beq .L_0205FD1C
 	mov r1, r4
-	bl func_0205FA84
+	bl G3dDrawInternal_
 	add sp, sp, #0x188
 	pop {r4, pc}
 .L_0205FD1C:
 	add r0, sp, #0
 	mov r1, r4
 	str r0, [r2]
-	bl func_0205FA84
+	bl G3dDrawInternal_
 	ldr r0, data_0205FD40
 	mov r1, #0
 	str r1, [r0]
@@ -9319,8 +9319,8 @@ NNSi_G3dFuncSbc_RET: @ 0x0205FD6C
 	str r0, [r4, #8]
 	pop {r4, pc}
 
-	arm_func_start func_0205FD94
-func_0205FD94: @ 0x0205FD94
+	arm_func_start NNSi_G3dFuncSbc_NODE
+NNSi_G3dFuncSbc_NODE: @ 0x0205FD94
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, [r6, #8]
@@ -9425,8 +9425,8 @@ func_0205FD94: @ 0x0205FD94
 	str r0, [r6]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0205FF10
-func_0205FF10: @ 0x0205FF10
+	arm_func_start NNSi_G3dFuncSbc_MTX
+NNSi_G3dFuncSbc_MTX: @ 0x0205FF10
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
@@ -9467,7 +9467,7 @@ func_0205FF10: @ 0x0205FF10
 	add r1, sp, #0
 	mov r0, #0x14
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_0205FFAC:
 	cmp r5, #3
 	bne .L_0205FFCC
@@ -9483,8 +9483,8 @@ func_0205FF10: @ 0x0205FF10
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205FFDC
-func_0205FFDC: @ 0x0205FFDC
+	arm_func_start NNSi_G3dFuncSbc_MAT_InternalDefault
+NNSi_G3dFuncSbc_MAT_InternalDefault: @ 0x0205FFDC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x1c
 	mov r8, r0
@@ -9749,7 +9749,7 @@ func_0205FFDC: @ 0x0205FFDC
 	str r3, [sp, #0x14]
 	ldr r3, [r4, #0x14]
 	str r3, [sp, #0x18]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	ldr r0, [r4]
 	tst r0, #0x18
 	beq .L_020603EC
@@ -9789,8 +9789,8 @@ data_02060424: @ 0x02060424
 data_02060428: @ 0x02060428
 	.word 0x00002B2A
 
-	arm_func_start func_0206042C
-func_0206042C: @ 0x0206042C
+	arm_func_start NNSi_G3dFuncSbc_MAT
+NNSi_G3dFuncSbc_MAT: @ 0x0206042C
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldr r2, [r4, #8]
@@ -9828,8 +9828,8 @@ func_0206042C: @ 0x0206042C
 data_020604A8: @ 0x020604A8
 	.word 0x020BF7DC
 
-	arm_func_start func_020604AC
-func_020604AC: @ 0x020604AC
+	arm_func_start NNSi_G3dFuncSbc_SHP_InternalDefault
+NNSi_G3dFuncSbc_SHP_InternalDefault: @ 0x020604AC
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x20]
@@ -9863,7 +9863,7 @@ func_020604AC: @ 0x020604AC
 	ldr r0, [r4, #8]
 	ldr r1, [r4, #0xc]
 	add r0, r4, r0
-	bl func_02062044
+	bl NNS_G3dGeSendDL
 .L_0206052C:
 	cmp r6, #2
 	bne .L_0206055C
@@ -9888,8 +9888,8 @@ func_020604AC: @ 0x020604AC
 	blx r1
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02060580
-func_02060580: @ 0x02060580
+	arm_func_start NNSi_G3dFuncSbc_SHP
+NNSi_G3dFuncSbc_SHP: @ 0x02060580
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r2, [r4, #8]
@@ -9921,8 +9921,8 @@ func_02060580: @ 0x02060580
 data_020605E8: @ 0x020605E8
 	.word 0x020BF7EC
 
-	arm_func_start func_020605EC
-func_020605EC: @ 0x020605EC
+	arm_func_start NNSi_G3dFuncSbc_NODEDESC
+NNSi_G3dFuncSbc_NODEDESC: @ 0x020605EC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	mov sl, r0
@@ -9951,7 +9951,7 @@ func_020605EC: @ 0x020605EC
 	mov r0, #0x14
 	mov r2, #1
 	str r3, [sp, #0x10]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_02060660:
 	ldr r0, [sl]
 	add sp, sp, #0x14
@@ -9975,7 +9975,7 @@ func_020605EC: @ 0x020605EC
 	add r1, sp, #0xc
 	mov r0, #0x14
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_020606B8:
 	add r0, sl, #0x12c
 	str r0, [sl, #0xb4]
@@ -10202,7 +10202,7 @@ func_020605EC: @ 0x020605EC
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp, #8]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 .L_020609F8:
 	ldr r0, [sl]
 	add r0, r0, r4

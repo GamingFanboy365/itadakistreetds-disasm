@@ -242,7 +242,7 @@ CPSi_TcpWrite2Raw: @ 0x020A1668
 	lsr r5, r0, #0x10
 	orr r5, r5, r1, lsl #16
 .L_020A16F0:
-	bl func_020A54F0
+	bl yield_thread
 	ldr r0, [r4]
 	blx r0
 	cmp r0, #0
@@ -295,7 +295,7 @@ CPSi_TcpWrite2Raw: @ 0x020A1668
 	orr r5, r5, r1, lsl #16
 	b .L_020A17C8
 .L_020A17B8:
-	bl func_020A54F0
+	bl yield_thread
 	ldrh r0, [r8, #0x2c]
 	cmp r0, #0
 	bne .L_020A17F0
@@ -519,7 +519,7 @@ CPSi_SocConsumeRaw: @ 0x020A1A14
 .L_020A1AB4:
 	mov r0, r4
 	mov r1, #0x1b
-	bl func_020A3418
+	bl tcp_send_ack
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -659,7 +659,7 @@ CPS_TcpClose: @ 0x020A1C40
 	ldr r5, data_020A1CD0
 	b .L_020A1C88
 .L_020A1C84:
-	bl func_020A54F0
+	bl yield_thread
 .L_020A1C88:
 	ldr r0, [r5]
 	blx r0
@@ -721,7 +721,7 @@ CPSi_TcpShutdownRaw: @ 0x020A1D18
 	bhi .L_020A1D54
 	mov r0, r4
 	mov r1, #0x19
-	bl func_020A3404
+	bl tcp_send_finack
 	mov r0, #7
 	strb r0, [r4, #8]
 	pop {r4, lr}
@@ -732,7 +732,7 @@ CPSi_TcpShutdownRaw: @ 0x020A1D18
 	bxeq lr
 	mov r0, r4
 	mov r1, #0x1a
-	bl func_020A3418
+	bl tcp_send_ack
 	pop {r4, lr}
 	bx lr
 
@@ -1229,7 +1229,7 @@ dispatch_ip: @ 0x020A2244
 	lsl r1, r1, #0x10
 	orr r1, r2, r1, lsr #16
 	mov r2, #1
-	bl func_020A45C0
+	bl reg_arpcache
 .L_020A2384:
 	add r1, sp, #0
 	mov r0, r4
@@ -1801,7 +1801,7 @@ dt_fin: @ 0x020A2B08
 	mov r1, #0
 	add r2, r2, #1
 	str r2, [r4, #0x24]
-	bl func_020A3418
+	bl tcp_send_ack
 	mov r0, #9
 	add sp, sp, #4
 	strb r0, [r4, #8]
@@ -1812,7 +1812,7 @@ dt_fin: @ 0x020A2B08
 	mov r1, #0
 	add r2, r2, #1
 	str r2, [r4, #0x24]
-	bl func_020A3418
+	bl tcp_send_ack
 	mov r1, #0
 	strb r1, [r4, #8]
 	ldr r0, [r4, #4]
@@ -1831,7 +1831,7 @@ dt_fin: @ 0x020A2B08
 	mov r1, #0
 	add r2, r2, #1
 	str r2, [r4, #0x24]
-	bl func_020A3404
+	bl tcp_send_finack
 	mov r0, #6
 	add sp, sp, #4
 	strb r0, [r4, #8]
@@ -1897,7 +1897,7 @@ dt_ack: @ 0x020A2C08
 	cmp r1, r2
 	beq .L_020A2CD4
 	mov r1, #0
-	bl func_020A3418
+	bl tcp_send_ack
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, lr}
 	bx lr
@@ -2003,7 +2003,7 @@ dt_ack: @ 0x020A2C08
 	add r2, r1, #1
 	mov r1, #0
 	str r2, [r5, #0x24]
-	bl func_020A3404
+	bl tcp_send_finack
 	cmp r6, #0
 	bne .L_020A2F20
 	ldr r0, [r5, #4]
@@ -2019,7 +2019,7 @@ dt_ack: @ 0x020A2C08
 	beq .L_020A2F20
 	mov r0, r5
 	mov r1, #0
-	bl func_020A3418
+	bl tcp_send_ack
 	b .L_020A2F20
 .L_020A2E6C:
 	ands r0, r4, #1
@@ -2030,7 +2030,7 @@ dt_ack: @ 0x020A2C08
 	mov r0, r5
 	mov r1, #0
 	str r2, [r5, #0x24]
-	bl func_020A3418
+	bl tcp_send_ack
 	mov r1, #0
 	strb r1, [r5, #8]
 	ldr r0, [r5, #4]
@@ -2048,7 +2048,7 @@ dt_ack: @ 0x020A2C08
 	add r2, r1, r6
 	mov r1, #0
 	str r2, [r5, #0x24]
-	bl func_020A3418
+	bl tcp_send_ack
 .L_020A2ED4:
 	mov r0, #8
 	strb r0, [r5, #8]
@@ -2070,7 +2070,7 @@ dt_ack: @ 0x020A2C08
 	addne r0, r0, #1
 	strne r0, [r5, #0x24]
 	mov r0, r5
-	bl func_020A3418
+	bl tcp_send_ack
 .L_020A2F20:
 	bl OS_YieldThread
 	add sp, sp, #4
@@ -2135,7 +2135,7 @@ dt_synack: @ 0x020A2F30
 	bl parse_mss
 	mov r0, r4
 	mov r1, #0
-	bl func_020A3418
+	bl tcp_send_ack
 	mov r0, #4
 	strb r0, [r4, #8]
 	ldr r0, [r4, #4]
@@ -2200,7 +2200,7 @@ dt_syn: @ 0x020A3044
 	beq .L_020A3110
 	mov r0, r4
 	mov r1, r7
-	bl func_020A31D8
+	bl dt_syn_listen
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -2215,7 +2215,7 @@ dt_syn: @ 0x020A3044
 	bxeq lr
 	mov r0, r4
 	mov r1, r7
-	bl func_020A31D8
+	bl dt_syn_listen
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -2234,7 +2234,7 @@ find_specific_socket: @ 0x020A3148
 	bne .L_020A3180
 	mov r0, r6
 	mov r1, r5
-	bl func_020A31D8
+	bl dt_syn_listen
 	b .L_020A31C0
 .L_020A3180:
 	add r0, r0, #0xfd
@@ -2246,7 +2246,7 @@ find_specific_socket: @ 0x020A3148
 	sub r3, r1, #1
 	mov r1, r5
 	str r3, [r2, #0x28]
-	bl func_020A31D8
+	bl dt_syn_listen
 	b .L_020A31C0
 .L_020A31AC:
 	mov r0, r6
@@ -2263,8 +2263,8 @@ find_specific_socket: @ 0x020A3148
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020A31D8
-func_020A31D8: @ 0x020A31D8
+	arm_func_start dt_syn_listen
+dt_syn_listen: @ 0x020A31D8
 	push {r4, r5, r6, lr}
 	mov r4, r2
 	mov r2, #3
@@ -2411,8 +2411,8 @@ tcp_send_rst: @ 0x020A32C8
 data_020A3400: @ 0x020A3400
 	.word 0x021C8724
 
-	arm_func_start func_020A3404
-func_020A3404: @ 0x020A3404
+	arm_func_start tcp_send_finack
+tcp_send_finack: @ 0x020A3404
 	ldr ip, data_020A3414
 	mov r2, r1
 	mov r1, #0x11
@@ -2421,8 +2421,8 @@ func_020A3404: @ 0x020A3404
 data_020A3414: @ 0x020A3414
 	.word tcp_send_handshake
 
-	arm_func_start func_020A3418
-func_020A3418: @ 0x020A3418
+	arm_func_start tcp_send_ack
+tcp_send_ack: @ 0x020A3418
 	ldr ip, data_020A3428
 	mov r2, r1
 	mov r1, #0x10
@@ -2996,7 +2996,7 @@ dispatch_arp: @ 0x020A3AA8
 	bne .L_020A3BF0
 	mov r2, r7
 	add r0, r6, #8
-	bl func_020A45C0
+	bl reg_arpcache
 .L_020A3BF0:
 	cmp r4, #1
 	bne .L_020A3C14
@@ -3706,8 +3706,8 @@ send_ether: @ 0x020A44E4
 data_020A45BC: @ 0x020A45BC
 	.word 0x021C85FC
 
-	arm_func_start func_020A45C0
-func_020A45C0: @ 0x020A45C0
+	arm_func_start reg_arpcache
+reg_arpcache: @ 0x020A45C0
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr r3, data_020A4730
@@ -4676,8 +4676,8 @@ data_020A51B0: @ 0x020A51B0
 data_020A51B4: @ 0x020A51B4
 	.word 0x021C85F8
 
-	arm_func_start func_020A51B8
-func_020A51B8: @ 0x020A51B8
+	arm_func_start CPS_SetScavengerCallback
+CPS_SetScavengerCallback: @ 0x020A51B8
 	ldr r1, data_020A51C4
 	str r0, [r1]
 	bx lr
@@ -4890,7 +4890,7 @@ data_020A5480: @ 0x020A5480
 	.word 0x021C85DC
 	.global data_020A5484
 data_020A5484: @ 0x020A5484
-	.word func_020A54EC
+	.word empty_func
 	.global data_020A5488
 data_020A5488: @ 0x020A5488
 	.word 0x021C85AC
@@ -4914,7 +4914,7 @@ data_020A54A0: @ 0x020A54A0
 	.word 0x021C85E4
 	.global data_020A54A4
 data_020A54A4: @ 0x020A54A4
-	.word func_020A54E4
+	.word default_link_is_on
 	.global data_020A54A8
 data_020A54A8: @ 0x020A54A8
 	.word 0x00000F88
@@ -4956,22 +4956,22 @@ data_020A54D8: @ 0x020A54D8
 	.word 0x021C8788
 	.global data_020A54DC
 data_020A54DC: @ 0x020A54DC
-	.word func_020A0EA0
+	.word scavenger
 	.global data_020A54E0
 data_020A54E0: @ 0x020A54E0
 	.word 0x021C95E0
 
-	arm_func_start func_020A54E4
-func_020A54E4: @ 0x020A54E4
+	arm_func_start default_link_is_on
+default_link_is_on: @ 0x020A54E4
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_020A54EC
-func_020A54EC: @ 0x020A54EC
+	arm_func_start empty_func
+empty_func: @ 0x020A54EC
 	bx lr
 
-	arm_func_start func_020A54F0
-func_020A54F0: @ 0x020A54F0
+	arm_func_start yield_thread
+yield_thread: @ 0x020A54F0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_020A5528
@@ -5067,7 +5067,7 @@ reset_network_vars: @ 0x020A552C
 	cmp r7, #8
 	add r6, r6, #0x38
 	blt .L_020A5610
-	bl func_020A8AD0
+	bl CPSi_SslCleanup
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -5255,7 +5255,7 @@ SOCLi_StartupCPS: @ 0x020A572C
 	ldr r0, data_020A58A8
 	bl WCM_SetRecvDCFCallback
 	ldr r0, data_020A58AC
-	bl func_020A51B8
+	bl CPS_SetScavengerCallback
 	mov r0, r5
 	bl CPS_Startup
 	add sp, sp, #4
@@ -5399,8 +5399,8 @@ SOCLi_CommandPacketHandler: @ 0x020A5938
 	.word 0xE8BD43F0
 	.word 0xE12FFF1E
 
-	arm_func_start func_020A59EC
-func_020A59EC: @ 0x020A59EC
+	arm_func_start SOCLi_ExecCommandPacketInCtrlPipe
+SOCLi_ExecCommandPacketInCtrlPipe: @ 0x020A59EC
 	push {r4, lr}
 	mov r4, r1
 	bl SOCLi_GetCtrlPipe
@@ -5461,8 +5461,8 @@ SOCLi_ExecCommandPacket: @ 0x020A5A28
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start func_020A5A9C
-func_020A5A9C: @ 0x020A5A9C
+	arm_func_start SOCLi_SendCommandPacketToCtrlPipe
+SOCLi_SendCommandPacketToCtrlPipe: @ 0x020A5A9C
 	push {r4, lr}
 	mov r4, r1
 	bl SOCLi_GetCtrlPipe
@@ -5693,7 +5693,7 @@ SOCLi_InitSocketBuffer: @ 0x020A5D4C
 	str r0, [r1, #4]
 	mov r0, r2
 	str r2, [r1]
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	add r0, r4, r0
 	pop {r4, lr}
 	bx lr
@@ -5779,10 +5779,10 @@ SOCLi_GetSizeCommandPipe: @ 0x020A5E84
 	mov r5, r0
 	ldrb r0, [r5, #3]
 	lsl r0, r0, #2
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	mov r4, r0
 	ldrh r0, [r5]
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	add r0, r4, r0
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -5798,10 +5798,10 @@ SOCLi_GetSizeSocket: @ 0x020A5EB8
 	cmp r0, #0
 	beq .L_020A5EF8
 	add r4, r4, #0x114
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	add r4, r4, r0
 	ldrh r0, [r5, #8]
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	add r4, r4, r0
 	add r0, r5, #0x10
 	bl SOCLi_GetSizeCommandPipe
@@ -5811,13 +5811,13 @@ SOCLi_GetSizeSocket: @ 0x020A5EB8
 	cmp r0, #0
 	beq .L_020A5F34
 	add r4, r4, #0x110
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	add r4, r4, r0
 	ldrh r0, [r5, #0xa]
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	add r4, r4, r0
 	ldrh r0, [r5, #0xc]
-	bl func_020A802C
+	bl SOCLi_RoundUp4
 	add r4, r4, r0
 	add r0, r5, #0x14
 	bl SOCLi_GetSizeCommandPipe
@@ -5851,7 +5851,7 @@ SOCLi_StartupSocket: @ 0x020A5F44
 	mov r1, r7
 	bl SOCLi_InitSocket
 	mov r0, r6
-	bl func_020A8154
+	bl SOCLi_SocketRegister
 .L_020A5F9C:
 	mov r0, r5
 	bl OS_RestoreInterrupts
@@ -5922,7 +5922,7 @@ SOCL_CreateSocket: @ 0x020A6030
 	bl SOCLi_CreateCommandPacket
 	mov r1, r0
 	mov r0, r4
-	bl func_020A59EC
+	bl SOCLi_ExecCommandPacketInCtrlPipe
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
@@ -6534,8 +6534,8 @@ SOCLi_ConsumeCPSBuffer: @ 0x020A6880
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020A68C0
-func_020A68C0: @ 0x020A68C0
+	arm_func_start SOCLi_ConsumeCallBack
+SOCLi_ConsumeCallBack: @ 0x020A68C0
 	ldr ip, data_020A68CC
 	ldr r0, [r0, #4]
 	bx ip
@@ -6568,7 +6568,7 @@ SOCLi_ConsumeBuffer: @ 0x020A68D0
 	bx lr
 	.global data_020A6924
 data_020A6924: @ 0x020A6924
-	.word func_020A68C0
+	.word SOCLi_ConsumeCallBack
 
 	arm_func_start SOCLi_ReadCallBack
 SOCLi_ReadCallBack: @ 0x020A6928
@@ -6900,8 +6900,8 @@ SOCLi_ReadAndConsumeBuffer: @ 0x020A6D0C
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_020A6DB4
-func_020A6DB4: @ 0x020A6DB4
+	arm_func_start SOCL_ReadFrom
+SOCL_ReadFrom: @ 0x020A6DB4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	mov sb, r0
@@ -7764,9 +7764,9 @@ SOCLi_CleanupSocket: @ 0x020A7878
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, r4
-	bl func_020A8114
+	bl SOCLi_SocketUnregister
 	mov r0, r4
-	bl func_020A80B0
+	bl SOCLi_SocketUnregisterTrash
 	ldr r1, data_020A7980
 	mov r0, r4
 	ldr r1, [r1]
@@ -7814,9 +7814,9 @@ SOCLi_CloseCallBack: @ 0x020A7984
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, r4
-	bl func_020A8114
+	bl SOCLi_SocketUnregister
 	mov r0, r4
-	bl func_020A812C
+	bl SOCLi_SocketRegisterTrash
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldrsh r1, [r4, #0x70]
@@ -7886,7 +7886,7 @@ SOCL_Close: @ 0x020A7A2C
 	mov r2, #0
 	mov r0, r4
 	str r2, [r1, #8]
-	bl func_020A5A9C
+	bl SOCLi_SendCommandPacketToCtrlPipe
 	mov r0, #0
 	pop {r4, lr}
 	bx lr
@@ -8041,7 +8041,7 @@ SOCL_Cleanup: @ 0x020A7C88
 	bmi .L_020A7D18
 	bl CPS_Cleanup
 	mov r0, #0
-	bl func_020A51B8
+	bl CPS_SetScavengerCallback
 	ldr r0, data_020A7D30
 	ldr r1, [r0]
 	ldr r0, [r1, #0x28]
@@ -8306,8 +8306,8 @@ SOCL_GetStatus: @ 0x020A7F50
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020A802C
-func_020A802C: @ 0x020A802C
+	arm_func_start SOCLi_RoundUp4
+SOCLi_RoundUp4: @ 0x020A802C
 	add r0, r0, #3
 	bic r0, r0, #3
 	bx lr
@@ -8354,8 +8354,8 @@ SOCL_SocketIsInvalid: @ 0x020A8068
 data_020A80AC: @ 0x020A80AC
 	.word 0x021C9E50
 
-	arm_func_start func_020A80B0
-func_020A80B0: @ 0x020A80B0
+	arm_func_start SOCLi_SocketUnregisterTrash
+SOCLi_SocketUnregisterTrash: @ 0x020A80B0
 	ldr ip, data_020A80C0
 	mov r1, r0
 	ldr r0, data_020A80C4
@@ -8394,8 +8394,8 @@ SOCLi_SocketUnregisterList: @ 0x020A80F4
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020A8114
-func_020A8114: @ 0x020A8114
+	arm_func_start SOCLi_SocketUnregister
+SOCLi_SocketUnregister: @ 0x020A8114
 	ldr ip, data_020A8124
 	mov r1, r0
 	ldr r0, data_020A8128
@@ -8407,35 +8407,35 @@ data_020A8124: @ 0x020A8124
 data_020A8128: @ 0x020A8128
 	.word 0x021C9E50
 
-	arm_func_start func_020A812C
-func_020A812C: @ 0x020A812C
+	arm_func_start SOCLi_SocketRegisterTrash
+SOCLi_SocketRegisterTrash: @ 0x020A812C
 	ldr ip, data_020A813C
 	mov r1, r0
 	ldr r0, data_020A8140
 	bx ip
 	.global data_020A813C
 data_020A813C: @ 0x020A813C
-	.word func_020A8144
+	.word SOCLi_SocketRegisterList
 	.global data_020A8140
 data_020A8140: @ 0x020A8140
 	.word 0x021C9E54
 
-	arm_func_start func_020A8144
-func_020A8144: @ 0x020A8144
+	arm_func_start SOCLi_SocketRegisterList
+SOCLi_SocketRegisterList: @ 0x020A8144
 	ldr r2, [r0]
 	str r2, [r1, #0x7c]
 	str r1, [r0]
 	bx lr
 
-	arm_func_start func_020A8154
-func_020A8154: @ 0x020A8154
+	arm_func_start SOCLi_SocketRegister
+SOCLi_SocketRegister: @ 0x020A8154
 	ldr ip, data_020A8164
 	mov r1, r0
 	ldr r0, data_020A8168
 	bx ip
 	.global data_020A8164
 data_020A8164: @ 0x020A8164
-	.word func_020A8144
+	.word SOCLi_SocketRegisterList
 	.global data_020A8168
 data_020A8168: @ 0x020A8168
 	.word 0x021C9E50
@@ -8596,8 +8596,8 @@ SOC_InetNtoA: @ 0x020A833C
 data_020A8370: @ 0x020A8370
 	.word 0x021C9E7C
 
-	arm_func_start func_020A8374
-func_020A8374: @ 0x020A8374
+	arm_func_start SOC_Cleanup
+SOC_Cleanup: @ 0x020A8374
 	ldr ip, data_020A837C
 	bx ip
 	.global data_020A837C
@@ -8814,8 +8814,8 @@ SOC_Accept: @ 0x020A85C4
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020A8648
-func_020A8648: @ 0x020A8648
+	arm_func_start SOC_Listen
+SOC_Listen: @ 0x020A8648
 	ldr ip, data_020A8650
 	bx ip
 	.global data_020A8650
@@ -8917,8 +8917,8 @@ SOC_GetSockName: @ 0x020A8710
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start SOC_GetHostByAddr
-SOC_GetHostByAddr: @ 0x020A87AC
+	arm_func_start SOC_GetHostByName
+SOC_GetHostByName: @ 0x020A87AC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -8981,16 +8981,16 @@ data_020A8870: @ 0x020A8870
 data_020A8874: @ 0x020A8874
 	.word 0x021C9E58
 
-	arm_func_start func_020A8878
-func_020A8878: @ 0x020A8878
+	arm_func_start SOC_Close
+SOC_Close: @ 0x020A8878
 	ldr ip, data_020A8880
 	bx ip
 	.global data_020A8880
 data_020A8880: @ 0x020A8880
 	.word SOCL_Close
 
-	arm_func_start func_020A8884
-func_020A8884: @ 0x020A8884
+	arm_func_start SOC_Shutdown
+SOC_Shutdown: @ 0x020A8884
 	ldr ip, data_020A888C
 	bx ip
 	.global data_020A888C
@@ -9035,8 +9035,8 @@ SOC_SendTo: @ 0x020A8890
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020A8918
-func_020A8918: @ 0x020A8918
+	arm_func_start SOC_Send
+SOC_Send: @ 0x020A8918
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov ip, #0
@@ -9056,7 +9056,7 @@ SOC_RecvFrom: @ 0x020A8940
 	str ip, [sp]
 	str r3, [sp, #4]
 	add r3, sp, #8
-	bl func_020A6DB4
+	bl SOCL_ReadFrom
 	cmp r0, #0
 	addlt sp, sp, #0x14
 	ldmlt sp!, {lr}
@@ -9090,15 +9090,15 @@ SOC_RecvFrom: @ 0x020A8940
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start func_020A89DC
-func_020A89DC: @ 0x020A89DC
+	arm_func_start SOC_Recv
+SOC_Recv: @ 0x020A89DC
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov ip, #0
 	str ip, [sp]
 	str r3, [sp, #4]
 	mov r3, ip
-	bl func_020A6DB4
+	bl SOCL_ReadFrom
 	add sp, sp, #0xc
 	ldm sp!, {lr}
 	bx lr
@@ -9170,8 +9170,8 @@ data_020A8AC8: @ 0x020A8AC8
 data_020A8ACC: @ 0x020A8ACC
 	.word 0x020C35E0
 
-	arm_func_start func_020A8AD0
-func_020A8AD0: @ 0x020A8AD0
+	arm_func_start CPSi_SslCleanup
+CPSi_SslCleanup: @ 0x020A8AD0
 	ldr ip, data_020A8AE4
 	ldr r0, data_020A8AE8
 	mov r1, #0

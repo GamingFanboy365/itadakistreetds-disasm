@@ -4612,7 +4612,7 @@ ov00_func_021F602C: @ 0x021F602C
 	mov r1, #0x740
 	mov r2, #4
 	add r5, r4, r3
-	bl func_0205C9FC
+	bl NNS_FndAllocFromFrmHeapEx
 	ldr r1, [sp, #0x10]
 	mov r4, r0
 	mov r2, #0x740

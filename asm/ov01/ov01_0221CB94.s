@@ -495,7 +495,7 @@ Ov01Model_LoadFile: @ 0x0221D194
 	mov r5, r0
 	add r0, r5, #0x58
 	mov r4, r1
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	add r0, r5, #0x80
 	bl NNS_GfdGetFrmPlttVramState
 	mov r1, #0
@@ -520,7 +520,7 @@ Ov01Model_LoadFile: @ 0x0221D194
 	bl func_02046554
 	mov r1, r0
 	mov r0, r5
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	mov r1, #0
 	str r1, [r5, #0xa0]
 	str r1, [r5, #0x9c]
@@ -541,7 +541,7 @@ Ov01Model_Draw: @ 0x0221D230
 	sub sp, sp, #0x24
 	mov r4, r0
 	add r0, r4, #0x98
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldrh r1, [r4, #0xa4]
 	ldr r3, ov01_data_0221D2B0
 	add r0, sp, #0
@@ -561,10 +561,10 @@ Ov01Model_Draw: @ 0x0221D230
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F4A0
+	bl NNS_G3dGlbSetBaseScale
 	ldr r0, ov01_data_0221D2BC
 	bl func_020463A4
-	bl func_0205F35C
+	bl NNS_G3dGlbFlushP
 	mov r0, r4
 	bl NNS_G3dDraw
 	add sp, sp, #0x24
@@ -602,7 +602,7 @@ Ov01Model_Release: @ 0x0221D2C0
 	beq .L_0221D308
 	ldr r1, [r1, #4]
 	mov r0, r6
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 .L_0221D308:
 	ldr r0, [r4, #8]
 	ldr r0, [r0, #4]
@@ -639,7 +639,7 @@ Ov01Model_Release: @ 0x0221D2C0
 	mov r1, #0
 	add r0, r6, #0x58
 	str r1, [r6, #0x54]
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	add r0, r6, #0x80
 	bl NNS_GfdSetFrmPlttVramState
 	add sp, sp, #0x14
@@ -780,12 +780,12 @@ Ov01Model_PlayAnim: @ 0x0221D518
 	beq .L_0221D574
 	ldr r1, [r1, #4]
 	mov r0, r6
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 .L_0221D574:
 	ldr r1, [r4, #8]
 	mov r0, r6
 	ldr r1, [r1, #4]
-	bl func_0205EA3C
+	bl NNS_G3dRenderObjAddAnmObj
 	ldr r0, [r4, #8]
 	mov r1, #1
 	str r1, [r0, #0xc]
@@ -816,7 +816,7 @@ Ov01Model_StopAnim: @ 0x0221D5A8
 	popeq {r4, pc}
 	ldr r1, [r4, #8]
 	ldr r1, [r1, #4]
-	bl func_0205EB28
+	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4, #8]
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -906,10 +906,10 @@ Ov01Model_DrawFixedView: @ 0x0221D5FC
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	add r0, r4, #0xa8
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	mov r0, r4
 	bl NNS_G3dDraw
 	ldr r0, ov01_data_0221D788
@@ -1056,7 +1056,7 @@ Ov01Model_LoadTexturesCb: @ 0x0221D78C
 	bl NNS_G3dTexSetTexKey
 	mov r0, r6
 	mov r1, r8
-	bl func_0205ECB8
+	bl NNS_G3dPlttSetPlttKey
 	ldr r0, [r6, #8]
 	ldrh r2, [r6, #0xc]
 	ldr r3, [r6, #0x14]
@@ -1089,7 +1089,7 @@ Ov01Model_LoadTexturesCb: @ 0x0221D78C
 	cmp r6, #0
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r1, r6
-	bl func_0205F144
+	bl NNS_G3dBindMdlSet
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_0221D9AC
 ov01_data_0221D9AC: @ 0x0221D9AC
@@ -1302,7 +1302,7 @@ SceneFriendCode_Init: @ 0x0221DC1C
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_0221DC5C
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_0221E04C
 	mov r1, #0
 	str r1, [r0]
@@ -1315,7 +1315,7 @@ SceneFriendCode_Init: @ 0x0221DC1C
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r2, ov01_data_0221E04C
 	mov r4, #0
 	str r0, [r2]
@@ -1645,7 +1645,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	ldr r0, ov01_data_0221F020
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_0221F024
@@ -1655,7 +1655,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_0221F028
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1663,7 +1663,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	ldr r1, ov01_data_0221F028
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r1, ov01_data_0221F02C
 	ldr r2, ov01_data_0221F030
 	ldrh r4, [r1, #6]
@@ -3386,8 +3386,8 @@ SceneFriendCode_Exit: @ 0x0221F790
 	mov r1, #0
 	str r1, [r0]
 .L_0221F888:
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr r0, ov01_data_0221F8FC
 	bl func_020529FC
 	ldr r0, ov01_data_0221F900
@@ -3405,7 +3405,7 @@ SceneFriendCode_Exit: @ 0x0221F790
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_0221F910
 	mov r1, #0
 	str r1, [r0]
@@ -3448,15 +3448,15 @@ SceneFriendCode_SetupLights: @ 0x0221F914
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_0221F968
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_0221F96C
 	ldr r0, ov01_data_0221F970
 	ldrh r1, [r2]
@@ -3498,9 +3498,9 @@ FriendCode_Draw: @ 0x0221F974
 .L_0221F9C4:
 	cmp r3, #0
 	bne .L_0221F9E4
-	bl func_02004828
-	bl func_0205F35C
-	bl func_02061FC4
+	bl G3X_Reset
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_0222027C
 	mov r1, #0
 	str r1, [r0]
@@ -4639,7 +4639,7 @@ SceneFriendCode_Setup3D: @ 0x02220958
 	mov r1, #0x4000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_022209D8
 	ldr r1, ov01_data_022209DC
 	ldrh ip, [r0]
@@ -4663,8 +4663,8 @@ SceneFriendCode_Setup3D: @ 0x02220958
 	str r1, [r0, #0x520]
 	bl SceneFriendCode_SetupLights
 	bl func_020312FC
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	pop {r3, pc}
 	.global ov01_data_022209D8
 ov01_data_022209D8: @ 0x022209D8
@@ -5649,7 +5649,7 @@ ov01_func_022216C8: @ 0x022216C8
 	mov r4, #3
 .L_022216E4:
 	mov r0, r6
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 .L_022216F4:
@@ -5738,7 +5738,7 @@ ov01_func_022217D4: @ 0x022217D4
 	mov r1, r2
 	add r3, ip, #0x10
 	str ip, [sp, #4]
-	bl func_0200463C
+	bl G2x_SetBlendBrightnessExt_
 	add sp, sp, #8
 	pop {r3, pc}
 	.global ov01_data_02221808
@@ -5857,7 +5857,7 @@ SceneTourMode_Init: @ 0x02221914
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_02221954
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_02221E28
 	mov r1, #0
 	str r1, [r0]
@@ -5870,7 +5870,7 @@ SceneTourMode_Init: @ 0x02221914
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r2, ov01_data_02221E28
 	ldr r1, ov01_data_02221E2C
 	mov r3, #1
@@ -6094,7 +6094,7 @@ SceneTourMode_Init: @ 0x02221914
 	str r1, [r0, #0x3c]
 .L_02221CC4:
 	ldr r0, ov01_data_02221E68
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	ldr r0, ov01_data_02221E6C
 	bl NNS_GfdSetFrmPlttVramState
 	mov r0, #0x178
@@ -6264,7 +6264,7 @@ SceneTourMode_Update: @ 0x02221E84
 	ldr r0, ov01_data_02222CC4
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_02222CC8
@@ -6274,7 +6274,7 @@ SceneTourMode_Update: @ 0x02221E84
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_02222CCC
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -6282,7 +6282,7 @@ SceneTourMode_Update: @ 0x02221E84
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r3, ov01_data_02222CD0
 	ldr r0, [r3, #0xd4]
 	cmp r0, #0x16
@@ -7573,8 +7573,8 @@ SceneTourMode_Exit: @ 0x02222E0C
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_02223010
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr r0, ov01_data_022230B4
 	bl func_020529FC
 	ldr r0, ov01_data_022230B8
@@ -7590,7 +7590,7 @@ SceneTourMode_Exit: @ 0x02222E0C
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_022230C4
 	mov r1, #0
 	str r1, [r0]
@@ -7636,15 +7636,15 @@ SceneTourMode_SetupLights: @ 0x022230C8
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_0222311C
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_02223120
 	ldr r0, ov01_data_02223124
 	ldrh r1, [r2]
@@ -7667,7 +7667,7 @@ Tour_Draw: @ 0x02223128
 	sub sp, sp, #0x30
 	ldr r0, ov01_data_022240F8
 	bl func_02042CD8
-	bl func_02004828
+	bl G3X_Reset
 	ldr r4, ov01_data_022240FC
 	mov r5, #0
 .L_02223144:
@@ -7685,8 +7685,8 @@ Tour_Draw: @ 0x02223128
 	ldr r0, ov01_data_02224100
 	ldr r0, [r0, #4]
 	bl Ov01Model_Draw
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	mov r2, #2
 	ldr r1, ov01_data_02224104
 	ldr r0, ov01_data_02224100

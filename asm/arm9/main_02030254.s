@@ -605,7 +605,7 @@ func_0203093C: @ 0x0203093C
 	mov r0, r4
 	mov r2, #0xc0
 	mov r3, #0x400
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, data_0203098C
 	mov r1, #0x400
 	bl DC_InvalidateRange
@@ -613,7 +613,7 @@ func_0203093C: @ 0x0203093C
 	ldr r1, data_0203098C
 	mov r2, #0xc0
 	mov r3, #0x400
-	bl func_02009D90
+	bl MI_DmaFill32
 	pop {r4, pc}
 	.global data_02030988
 data_02030988: @ 0x02030988
@@ -1110,7 +1110,7 @@ func_02030FE8: @ 0x02030FE8
 	mov r0, #0
 	mov r2, #4
 	bl MIi_CpuClear32
-	bl func_0200471C
+	bl G3X_Init
 	ldr ip, data_020310A0
 	ldr r1, data_020310A4
 	ldrh r3, [ip]
@@ -1272,7 +1272,7 @@ func_02031210: @ 0x02031210
 	mov r1, #0x1f
 	mov r3, #0x3f
 	str ip, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	pop {r3, pc}
 	.global data_02031230
 data_02031230: @ 0x02031230
@@ -1430,14 +1430,14 @@ func_020313F4: @ 0x020313F4
 	cmp r0, #0
 	ble .L_02031444
 	ldr r5, data_02031498
-	bl func_02005E38
+	bl GX_BeginLoadTex
 	ldr r4, data_02031494
 	ldr r0, [r4, #0x184]
 	cmp r0, #0
 	ble .L_02031440
 .L_02031420:
 	ldm r5, {r0, r1, r2}
-	bl func_02005E94
+	bl GX_LoadTex
 	ldr r0, [r4, #0x184]
 	add r5, r5, #0xc
 	sub r0, r0, #1
@@ -1445,21 +1445,21 @@ func_020313F4: @ 0x020313F4
 	cmp r0, #0
 	bgt .L_02031420
 .L_02031440:
-	bl func_02005FD4
+	bl GX_EndLoadTex
 .L_02031444:
 	ldr r0, data_02031494
 	ldr r0, [r0, #0x308]
 	cmp r0, #0
 	pople {r3, r4, r5, pc}
 	ldr r5, data_0203149C
-	bl func_02006020
+	bl GX_BeginLoadTexPltt
 	ldr r4, data_02031494
 	ldr r0, [r4, #0x308]
 	cmp r0, #0
 	ble .L_0203148C
 .L_0203146C:
 	ldm r5, {r0, r1, r2}
-	bl func_02006054
+	bl GX_LoadTexPltt
 	ldr r0, [r4, #0x308]
 	add r5, r5, #0xc
 	sub r0, r0, #1
@@ -1467,7 +1467,7 @@ func_020313F4: @ 0x020313F4
 	cmp r0, #0
 	bgt .L_0203146C
 .L_0203148C:
-	bl func_020060C0
+	bl GX_EndLoadTexPltt
 	pop {r3, r4, r5, pc}
 	.global data_02031494
 data_02031494: @ 0x02031494
@@ -1518,11 +1518,11 @@ func_020314C4: @ 0x020314C4
 	str r4, [r2, #0xc]
 	ldr r1, [r5, #4]
 	bl DC_FlushRange
-	bl func_02005E38
+	bl GX_BeginLoadTex
 	ldr r2, [r5, #4]
 	mov r1, r4
 	add r0, r5, #8
-	bl func_02005E94
+	bl GX_LoadTex
 	ldrb r0, [r5]
 	cmp r0, #5
 	bne .L_02031554
@@ -1540,9 +1540,9 @@ func_020314C4: @ 0x020314C4
 	add r1, r1, r0, lsr #1
 	mov r2, r7
 	add r0, r5, r6
-	bl func_02005E94
+	bl GX_LoadTex
 .L_02031554:
-	bl func_02005FD4
+	bl GX_EndLoadTex
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0203155C
 data_0203155C: @ 0x0203155C
@@ -1557,12 +1557,12 @@ func_02031560: @ 0x02031560
 	ldr r1, [r5]
 	add r0, r5, #4
 	bl DC_FlushRange
-	bl func_02006020
+	bl GX_BeginLoadTexPltt
 	ldr r2, [r5]
 	mov r1, r4
 	add r0, r5, #4
-	bl func_02006054
-	bl func_020060C0
+	bl GX_LoadTexPltt
+	bl GX_EndLoadTexPltt
 	ldr r0, [r5]
 	pop {r3, r4, r5, pc}
 
@@ -1869,10 +1869,10 @@ func_020318B0: @ 0x020318B0
 	str r1, [r2, #0x10]
 	ldr r0, data_02031904
 	str r1, [r2, #0x28]
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	ldr r0, data_02031908
 	mov r1, #0x10
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	ldr r0, data_02031900
 	mov r1, #1
 	str r1, [r0, #0x14]
@@ -1931,11 +1931,11 @@ func_0203196C: @ 0x0203196C
 	ldr r1, data_02031994
 	ldr r0, data_02031998
 	ldr r1, [r1, #0x10]
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	ldr r1, data_02031994
 	ldr r0, data_0203199C
 	ldr r1, [r1, #0x28]
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	pop {r3, pc}
 	.global data_02031994
 data_02031994: @ 0x02031994
@@ -2837,7 +2837,7 @@ func_02032294: @ 0x02032294
 	bl OS_AllocFromArenaLo
 	mov r1, r4
 	mov r2, #2
-	bl func_0205C5C0
+	bl NNS_FndCreateExpHeapEx
 	ldr r1, data_020322E4
 	str r0, [r1]
 	pop {r4, pc}
@@ -2855,7 +2855,7 @@ Mem_Alloc: @ 0x020322E8
 	ldr r0, [r1]
 	mov r1, r4
 	mov r2, #4
-	bl Heap_AllocAligned
+	bl NNS_FndAllocFromExpHeapEx
 	mov r4, r0
 	mov r0, r5
 	bl OS_RestoreInterrupts
@@ -2876,7 +2876,7 @@ Mem_AllocAligned: @ 0x02032324
 	ldr r0, [r1]
 	mov r1, r6
 	mov r2, r4
-	bl Heap_AllocAligned
+	bl NNS_FndAllocFromExpHeapEx
 	mov r4, r0
 	mov r0, r5
 	bl OS_RestoreInterrupts
@@ -2896,7 +2896,7 @@ Mem_Free: @ 0x02032364
 	mov r4, r0
 	ldr r0, [r1]
 	mov r1, r5
-	bl Heap_Free
+	bl NNS_FndFreeToExpHeap
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
@@ -2915,7 +2915,7 @@ func_02032398: @ 0x02032398
 	ldr r0, [r1]
 	mov r1, r6
 	mov r2, r5
-	bl func_0205C634
+	bl NNS_FndResizeForMBlockExpHeap
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, pc}
@@ -3092,7 +3092,7 @@ data_02032574: @ 0x02032574
 	arm_func_start func_02032578
 func_02032578: @ 0x02032578
 	push {r3, lr}
-	bl func_0200D488
+	bl FS_Init
 	ldr r1, data_02032594
 	mov r0, #0
 	mov r2, #4
@@ -3107,11 +3107,11 @@ func_02032598: @ 0x02032598
 	push {r4, lr}
 	mov r0, #0
 	mov r1, r0
-	bl func_0200DC38
+	bl FS_TryLoadTable
 	mov r4, r0
 	bl Mem_Alloc
 	mov r1, r4
-	bl func_0200DC38
+	bl FS_TryLoadTable
 	pop {r4, pc}
 
 	arm_func_start File_LoadToHeap
@@ -3942,7 +3942,7 @@ Util_AngleBetweenXZ: @ 0x02032FE4
 	sub r0, r3, r1
 	rsb r0, r0, #0
 	sub r1, r2, ip
-	bl func_02002C90
+	bl FX_Atan2Idx
 	pop {r3, pc}
 
 	arm_func_start func_02033000
@@ -4045,7 +4045,7 @@ func_02033140: @ 0x02033140
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	add r0, sp, #0
-	bl func_02010E04
+	bl RTC_GetTime
 	ldr r0, [sp, #4]
 	ldr r1, [sp]
 	lsl r0, r0, #6
@@ -4302,7 +4302,7 @@ func_02033404: @ 0x02033404
 	bl OS_DisableIrqMask
 	mov r0, #6
 	bl OS_ResetRequestIrqMask
-	bl func_02003020
+	bl GX_DispOn
 	ldr r1, data_020336B4
 	ldr r0, [r1]
 	orr r0, r0, #0x10000
@@ -4333,7 +4333,7 @@ func_02033404: @ 0x02033404
 	mov r1, #0
 	bic r2, r2, #0x1f00
 	str r2, [r3]
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	mov r2, #0
 	ldr r1, data_020336BC
 	mov r0, #0x80
@@ -4350,7 +4350,7 @@ func_02033404: @ 0x02033404
 	ldr r2, [r3]
 	bic r2, r2, #0x1f00
 	str r2, [r3]
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	mov r2, #0
 	ldr r1, data_020336C0
 	mov r0, #0x4000000
@@ -4420,7 +4420,7 @@ func_02033404: @ 0x02033404
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq .L_02033624
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, data_020336C4
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -4431,7 +4431,7 @@ func_02033404: @ 0x02033404
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq .L_0203364C
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, data_020336C4
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -4444,7 +4444,7 @@ func_02033404: @ 0x02033404
 	mov r1, #0x8000
 	mov r2, #0
 	str r0, [r3, #0x10]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, data_020336C4
 	str r0, [r1, #0xc]
 	bl DC_FlushAll
@@ -4452,12 +4452,12 @@ func_02033404: @ 0x02033404
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov r0, #3
 	ldr r1, data_020336CC
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r1, data_020336AC
 	ldrh r0, [r1]
 	strh r4, [r1]
@@ -4495,7 +4495,7 @@ func_020336D0: @ 0x020336D0
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r0, #0x10
-	bl func_02011A10
+	bl CARD_SetThreadPriority
 	mov r0, #0xc0
 	sub r1, r0, #0xc4
 	bl Mem_AllocAligned
@@ -4583,7 +4583,7 @@ func_02033738: @ 0x02033738
 	mov r2, #0
 	mov r3, #0x600
 	bl func_02031644
-	bl func_02012AA4
+	bl CARD_TerminateForPulledOut
 	add sp, sp, #0x1c
 	ldm sp!, {pc}
 	.global data_02033834
@@ -6369,7 +6369,7 @@ Square_FindValueForPaymentBase: @ 0x02034DC0
 	lsr r1, r1, #0xc
 	orr r1, r1, r0, lsl #20
 	mul r0, r8, r4
-	bl func_020022E4
+	bl FX_Div
 	add r0, r0, r4, asr #1
 	add r0, r0, #0xff
 	add r0, r0, #0xf00
@@ -7493,7 +7493,7 @@ func_02035B94: @ 0x02035B94
 	mov r1, #0
 	ldr r0, [r6]
 	mov r2, r1
-	bl func_02066A70
+	bl NNS_GfdAllocFrmPlttVram
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0xd
 	str r0, [r5, #0x10]
@@ -7512,7 +7512,7 @@ func_02035B94: @ 0x02035B94
 	mov r1, #0
 	ldr r0, [r6]
 	mov r2, r1
-	bl func_02066A70
+	bl NNS_GfdAllocFrmPlttVram
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0xd
 	str r0, [r5, #0x14]
@@ -7531,7 +7531,7 @@ func_02035B94: @ 0x02035B94
 	mov r1, #0
 	ldr r0, [r6]
 	mov r2, r1
-	bl func_02066A70
+	bl NNS_GfdAllocFrmPlttVram
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0xd
 	str r0, [r5, #0x18]
@@ -7571,7 +7571,7 @@ func_02035B94: @ 0x02035B94
 	mov r1, #0
 	ldr r0, [r6]
 	mov r2, r1
-	bl func_02066A70
+	bl NNS_GfdAllocFrmPlttVram
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0xd
 	str r0, [r5, #0x2c]
@@ -7861,7 +7861,7 @@ func_02036078: @ 0x02036078
 	mov r4, r1
 	strh r4, [r5, #0x36]
 	mov r0, #1
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r0, [r5, #0x3c]
 	asr r1, r4, #0xa
 	ldr ip, [r0]

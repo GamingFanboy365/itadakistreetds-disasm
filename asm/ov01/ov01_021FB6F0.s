@@ -57,7 +57,7 @@ SceneOpponentSelect_Exit: @ 0x021FB730
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021FB7B8
 	mov r1, #0
 	str r1, [r0]
@@ -1374,15 +1374,15 @@ SceneOpponentSelect_SetupLights: @ 0x021FC908
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_021FC95C
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_021FC960
 	ldr r0, ov01_data_021FC964
 	ldrh r1, [r2]
@@ -1402,7 +1402,7 @@ ov01_data_021FC964: @ 0x021FC964
 	arm_func_start OpponentSelect_Draw3D
 OpponentSelect_Draw3D: @ 0x021FC968
 	push {r3, r4, r5, lr}
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_021FC9C4
 	ldr r0, [r0, #4]
 	bl Ov01Model_StepAnims
@@ -1420,8 +1420,8 @@ OpponentSelect_Draw3D: @ 0x021FC968
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_021FC990
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021FC9CC
 	mov r1, #2
 	str r1, [r0]
@@ -1477,7 +1477,7 @@ ov01_func_021FC9D0: @ 0x021FC9D0
 	ldrsh r1, [r0, #0xe0]
 	mov r0, #0x28
 	smlabb r0, r1, r0, r2
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	ldr r0, ov01_data_021FCB4C
 	ldr r1, ov01_data_021FCB5C
 	ldrsh r0, [r0, #0xe0]
@@ -1527,7 +1527,7 @@ ov01_func_021FC9D0: @ 0x021FC9D0
 	add r1, r0, #1
 	mov r0, #0x28
 	mla r0, r1, r0, r2
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FCB4C
 	ldr r1, ov01_data_021FCB5C
 	ldrsh r0, [r0, #0xe0]
@@ -1610,7 +1610,7 @@ ov01_func_021FCB78: @ 0x021FCB78
 	sub r5, r4, #1
 	mov r0, #0x28
 	mla r0, r5, r0, r1
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	ldr r0, ov01_data_021FCD98
 	add r0, r0, r5, lsl #3
 	bl NNS_GfdSetFrmPlttVramState
@@ -1710,7 +1710,7 @@ ov01_func_021FCB78: @ 0x021FCB78
 	ldr r1, ov01_data_021FCD94
 	mov r0, #0x28
 	mla r0, r4, r0, r1
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FCD98
 	add r0, r0, r4, lsl #3
 	bl NNS_GfdGetFrmPlttVramState
@@ -2558,7 +2558,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r1, #0x10000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_021FE0C8
 	ldr r1, ov01_data_021FE0CC
 	ldrh r4, [r0]
@@ -2614,8 +2614,8 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_021FD85C
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	mov r1, #0x20c00
 	ldr r0, ov01_data_021FE0E0
 	str r1, [sp, #4]
@@ -2681,7 +2681,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r2, #0
 	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_021FE100
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE104
 	bl NNS_GfdGetFrmPlttVramState
 	ldr r0, ov01_data_021FE0F0
@@ -2713,7 +2713,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r2, #0
 	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_021FE10C
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE110
 	bl NNS_GfdGetFrmPlttVramState
 .L_021FDA18:
@@ -2746,7 +2746,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r2, #0
 	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_021FE118
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE11C
 	bl NNS_GfdGetFrmPlttVramState
 .L_021FDA94:
@@ -2801,7 +2801,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r2, #0
 	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_021FE100
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE104
 	bl NNS_GfdGetFrmPlttVramState
 	ldr r1, ov01_data_021FE0F4
@@ -2849,7 +2849,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	ldr r2, ov01_data_021FE108
 	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_021FE10C
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE110
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
@@ -2872,7 +2872,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	ldr r2, ov01_data_021FE114
 	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_021FE118
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE11C
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
@@ -2926,7 +2926,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	ldr r2, ov01_data_021FE108
 	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_021FE10C
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE110
 	bl NNS_GfdGetFrmPlttVramState
 .L_021FDD3C:
@@ -2954,7 +2954,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	ldr r2, ov01_data_021FE114
 	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_021FE118
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE11C
 	bl NNS_GfdGetFrmPlttVramState
 .L_021FDDA4:
@@ -3000,7 +3000,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r2, #0
 	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_021FE100
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE104
 	bl NNS_GfdGetFrmPlttVramState
 	mov r2, #0
@@ -3037,7 +3037,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r2, #0
 	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_021FE100
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE104
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
@@ -3070,7 +3070,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	bl Ov01Actor_SetMotion
 .L_021FDF44:
 	ldr r0, ov01_data_021FE10C
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE110
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
@@ -3103,7 +3103,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	bl Ov01Actor_SetMotion
 .L_021FDFC0:
 	ldr r0, ov01_data_021FE118
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov01_data_021FE11C
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
@@ -3142,7 +3142,7 @@ OpponentSelect_Load3D: @ 0x021FD7A8
 	mov r1, #0
 	strh r1, [r0, #0xb6]
 .L_021FE054:
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_021FE138
 	ldr r3, ov01_data_021FE0D8
 	add ip, sp, #8
@@ -3267,7 +3267,7 @@ OpponentSelect_Load3DComm: @ 0x021FE13C
 	mov r1, #0x10000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov01_data_021FE3EC
 	ldr r1, ov01_data_021FE3F0
 	ldrh r4, [r0]
@@ -3323,8 +3323,8 @@ OpponentSelect_Load3DComm: @ 0x021FE13C
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_021FE1F0
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	mov r1, #0x20c00
 	ldr r0, ov01_data_021FE404
 	str r1, [sp, #4]
@@ -3413,7 +3413,7 @@ OpponentSelect_Load3DComm: @ 0x021FE13C
 	cmp sb, #4
 	add sl, sl, #0xc
 	blt .L_021FE308
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov01_data_021FE41C
 	ldr r3, ov01_data_021FE3FC
 	add r4, sp, #0x10
@@ -6668,8 +6668,8 @@ SceneOpponentSelect_FreeMainGfx: @ 0x02200DE0
 	blt .L_02200EFC
 	ldr r0, ov01_data_02200F54
 	bl func_02042BF4
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov01_data_02200F40
 ov01_data_02200F40: @ 0x02200F40
@@ -7550,7 +7550,7 @@ SceneFreeSlot_Init: @ 0x02201A48
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_02201A88
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_02201EC8
 	mov r1, #0
 	str r1, [r0]
@@ -7563,7 +7563,7 @@ SceneFreeSlot_Init: @ 0x02201A48
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_02201ECC
 	ldr r2, ov01_data_02201EC8
 	ldr r4, [r1]
@@ -7895,7 +7895,7 @@ SceneFreeSlot_Update: @ 0x02201EFC
 	ldr r0, ov01_data_02202358
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_0220235C
@@ -7905,7 +7905,7 @@ SceneFreeSlot_Update: @ 0x02201EFC
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_02202360
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -7913,7 +7913,7 @@ SceneFreeSlot_Update: @ 0x02201EFC
 	ldr r1, ov01_data_02202360
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r1, ov01_data_02202364
 	ldrsh r0, [r1, #0x68]
 	cmp r0, #0
@@ -8298,7 +8298,7 @@ SceneFreeSlot_Exit: @ 0x022023D8
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_0220247C
 	mov r1, #0
 	str r1, [r0]
@@ -8329,15 +8329,15 @@ SceneFreeSlot_SetupLights: @ 0x02202480
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov01_data_022024D4
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov01_data_022024D8
 	ldr r0, ov01_data_022024DC
 	ldrh r1, [r2]
@@ -9446,8 +9446,8 @@ ov01_data_02203274: @ 0x02203274
 	cmp r7, #4
 	add r4, r4, #0x9c
 	blt .L_022033A4
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr r6, ov01_data_0220322C
 	ldr r7, ov01_data_02203264
 	mov r4, #0

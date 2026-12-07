@@ -20,11 +20,11 @@ func_02078C04: @ 0x02078C04
 	strb r1, [sp, #2]
 	ldrh r2, [r4, #0x66]
 	mov r1, #3
-	bl func_0207A6DC
+	bl gti2UShortToBuffer
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, #5
-	bl func_02078494
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #0
@@ -54,7 +54,7 @@ func_02078C6C: @ 0x02078C6C
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
-	bl func_02078494
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
@@ -62,7 +62,7 @@ func_02078C6C: @ 0x02078C6C
 .L_02078CBC:
 	add r5, r6, #2
 	add r0, r8, #0x50
-	bl func_02077744
+	bl gti2GetBufferFreeSpace
 	cmp r0, r5
 	movlt r0, #1
 	poplt {r4, r5, r6, r7, r8, pc}
@@ -80,7 +80,7 @@ func_02078C6C: @ 0x02078C6C
 	mov r0, r8
 	mov r1, r4
 	mov r2, r5
-	bl func_02078494
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, r5, r6, r7, r8, pc}
@@ -102,7 +102,7 @@ func_02078D38: @ 0x02078D38
 	add r3, sp, #0
 	mov r2, r1
 	mov r4, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -128,7 +128,7 @@ func_02078D94: @ 0x02078D94
 	mov r1, #6
 	mov r2, #7
 	mov r4, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -156,7 +156,7 @@ func_02078DF0: @ 0x02078DF0
 	add r2, r4, #7
 	mov r1, #5
 	mov r6, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -186,7 +186,7 @@ func_02078E64: @ 0x02078E64
 	mov r1, #4
 	mov r2, #7
 	mov r4, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -215,7 +215,7 @@ func_02078EC0: @ 0x02078EC0
 	add r2, r4, #0x27
 	mov r1, #3
 	mov r7, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -251,7 +251,7 @@ func_02078F48: @ 0x02078F48
 	mov r1, #2
 	mov r2, #0x47
 	mov r6, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -288,7 +288,7 @@ func_02078FD4: @ 0x02078FD4
 	mov r1, #1
 	mov r2, #0x27
 	mov r5, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -320,7 +320,7 @@ func_02079044: @ 0x02079044
 	add r2, r4, #7
 	mov r1, #0
 	mov r6, r0
-	bl func_02079138
+	bl gti2BeginReliableMessage
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -366,7 +366,7 @@ gti2EndReliableMessage: @ 0x020790B8
 	ldr r2, [r0, #4]
 	mov r0, r5
 	add r1, r3, r1
-	bl func_02078494
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #0
@@ -384,8 +384,8 @@ data_02079130: @ 0x02079130
 data_02079134: @ 0x02079134
 	.word 0x00000475
 
-	arm_func_start func_02079138
-func_02079138: @ 0x02079138
+	arm_func_start gti2BeginReliableMessage
+gti2BeginReliableMessage: @ 0x02079138
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -393,11 +393,11 @@ func_02079138: @ 0x02079138
 	add r0, r7, #0x50
 	mov r6, r1
 	mov r4, r3
-	bl func_02077744
+	bl gti2GetBufferFreeSpace
 	cmp r0, r5
 	bge .L_02079180
 	mov r0, r7
-	bl func_0207A5F8
+	bl gti2ConnectionMemoryError
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
@@ -408,11 +408,11 @@ func_02079138: @ 0x02079138
 	ldrh r1, [r7, #0x64]
 	mov r0, r7
 	mov r2, r5
-	bl func_0207920C
+	bl gti2StoreOutgoingReliableMessageInfo
 	cmp r0, #0
 	bne .L_020791B8
 	mov r0, r7
-	bl func_0207A5F8
+	bl gti2ConnectionMemoryError
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
@@ -444,8 +444,8 @@ func_02079138: @ 0x02079138
 data_02079208: @ 0x02079208
 	.word 0x020C1410
 
-	arm_func_start func_0207920C
-func_0207920C: @ 0x0207920C
+	arm_func_start gti2StoreOutgoingReliableMessageInfo
+gti2StoreOutgoingReliableMessageInfo: @ 0x0207920C
 	push {r4, r5, lr}
 	sub sp, sp, #0x14
 	add r4, sp, #0
@@ -476,8 +476,8 @@ func_0207920C: @ 0x0207920C
 	add sp, sp, #0x14
 	pop {r4, r5, pc}
 
-	arm_func_start func_02079280
-func_02079280: @ 0x02079280
+	arm_func_start gti2ReceiveMessages
+gti2ReceiveMessages: @ 0x02079280
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr ip, data_020793CC
 	sub sp, sp, ip
@@ -520,7 +520,7 @@ func_02079280: @ 0x02079280
 	orr r2, r3, r2
 	lsl r2, r2, #0x10
 	lsr r2, r2, #0x10
-	bl func_020793D4
+	bl gti2HandleConnectionReset
 	cmp r0, #0
 	bne .L_020793AC
 	ldr ip, data_020793CC
@@ -532,7 +532,7 @@ func_02079280: @ 0x02079280
 	cmp r0, r1
 	beq .L_020793AC
 	mov r0, sl
-	bl func_0207A710
+	bl gti2SocketError
 	ldr ip, data_020793CC
 	mov r0, #0
 	add sp, sp, ip
@@ -550,7 +550,7 @@ func_02079280: @ 0x02079280
 	lsr r3, r3, #0x10
 	str r3, [sp]
 	ldr r3, [sp, #0xc]
-	bl func_020794D4
+	bl gti2HandleMessage
 	cmp r0, #0
 	ldreq ip, data_020793CC
 	moveq r0, #0
@@ -573,14 +573,14 @@ data_020793CC: @ 0x020793CC
 data_020793D0: @ 0x020793D0
 	.word 0x000005DC
 
-	arm_func_start func_020793D4
-func_020793D4: @ 0x020793D4
+	arm_func_start gti2HandleConnectionReset
+gti2HandleConnectionReset: @ 0x020793D4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl func_0207AF5C
+	bl gti2SocketFindConnection
 	ldr r1, [r7, #0x2c]
 	mov r4, r0
 	cmp r1, #0
@@ -595,7 +595,7 @@ func_020793D4: @ 0x020793D4
 	mov r2, r6
 	mov r3, r5
 	str ip, [sp, #0xc]
-	bl func_02077884
+	bl gti2DumpCallback
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	moveq r0, #0
@@ -625,7 +625,7 @@ func_020793D4: @ 0x020793D4
 	mov r0, r4
 	mov r1, #6
 	mov r2, #1
-	bl func_0207A638
+	bl gti2ConnectionError
 	cmp r0, #0
 	bne .L_020794C8
 	add sp, sp, #0x14
@@ -635,7 +635,7 @@ func_020793D4: @ 0x020793D4
 	mov r0, r4
 	mov r1, #2
 	mov r2, #1
-	bl func_0207A638
+	bl gti2ConnectionError
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	moveq r0, #0
@@ -645,8 +645,8 @@ func_020793D4: @ 0x020793D4
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_020794D4
-func_020794D4: @ 0x020794D4
+	arm_func_start gti2HandleMessage
+gti2HandleMessage: @ 0x020794D4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x1c
 	ldr r5, [sp, #0x38]
@@ -656,7 +656,7 @@ func_020794D4: @ 0x020794D4
 	mov r1, r6
 	mov r2, r5
 	mov sb, r0
-	bl func_0207AF5C
+	bl gti2SocketFindConnection
 	str r0, [sp, #0x10]
 	ldr r0, [sb, #0x2c]
 	cmp r0, #0
@@ -670,7 +670,7 @@ func_020794D4: @ 0x020794D4
 	mov r0, sb
 	mov r2, r6
 	mov r3, r5
-	bl func_02077884
+	bl gti2DumpCallback
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	moveq r0, #0
@@ -742,7 +742,7 @@ func_020794D4: @ 0x020794D4
 	mov r0, sb
 	mov r2, r6
 	mov r3, r5
-	bl func_0207864C
+	bl gti2NewIncomingConnection
 	cmp r0, #0
 	beq .L_02079674
 	cmp r0, #5
@@ -771,7 +771,7 @@ func_020794D4: @ 0x020794D4
 	beq .L_020796B0
 .L_02079698:
 	mov r0, r5
-	bl func_02078B48
+	bl gti2SendClosed
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	moveq r0, #0
@@ -799,7 +799,7 @@ func_020794D4: @ 0x020794D4
 	mov r0, r5
 	mov r1, r8
 	mov r2, r7
-	bl func_0207A454
+	bl gti2HandleAppUnreliable
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x1c
@@ -810,7 +810,7 @@ func_020794D4: @ 0x020794D4
 	cmp r1, #0
 	bge .L_02079740
 	mov r0, r5
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x1c
@@ -822,7 +822,7 @@ func_020794D4: @ 0x020794D4
 	mov r0, r5
 	mov r2, r8
 	mov r3, r7
-	bl func_02079AA0
+	bl gti2HandleReliableMessage
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x1c
@@ -832,7 +832,7 @@ func_020794D4: @ 0x020794D4
 	mov r0, r5
 	mov r2, r8
 	mov r3, r7
-	bl func_02079794
+	bl gti2HandleUnreliableMessage
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -842,8 +842,8 @@ func_020794D4: @ 0x020794D4
 data_02079790: @ 0x02079790
 	.word 0x020C1410
 
-	arm_func_start func_02079794
-func_02079794: @ 0x02079794
+	arm_func_start gti2HandleUnreliableMessage
+gti2HandleUnreliableMessage: @ 0x02079794
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r1, #0x64
@@ -852,7 +852,7 @@ func_02079794: @ 0x02079794
 	bne .L_020797CC
 	mov r1, lr
 	mov r2, ip
-	bl func_02079A54
+	bl gti2HandleAck
 	cmp r0, #0
 	bne .L_02079860
 	add sp, sp, #4
@@ -863,7 +863,7 @@ func_02079794: @ 0x02079794
 	bne .L_020797F4
 	mov r1, lr
 	mov r2, ip
-	bl func_02079968
+	bl gti2HandleNack
 	cmp r0, #0
 	bne .L_02079860
 	add sp, sp, #4
@@ -874,7 +874,7 @@ func_02079794: @ 0x02079794
 	bne .L_0207981C
 	mov r1, r2
 	mov r2, r3
-	bl func_0207995C
+	bl gti2HandlePing
 	cmp r0, #0
 	bne .L_02079860
 	add sp, sp, #4
@@ -885,7 +885,7 @@ func_02079794: @ 0x02079794
 	bne .L_02079844
 	mov r1, lr
 	mov r2, ip
-	bl func_020798B0
+	bl gti2HandlePong
 	cmp r0, #0
 	bne .L_02079860
 	add sp, sp, #4
@@ -894,7 +894,7 @@ func_02079794: @ 0x02079794
 .L_02079844:
 	cmp r1, #0x68
 	bne .L_02079860
-	bl func_0207986C
+	bl gti2HandleClosed
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -904,8 +904,8 @@ func_02079794: @ 0x02079794
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0207986C
-func_0207986C: @ 0x0207986C
+	arm_func_start gti2HandleClosed
+gti2HandleClosed: @ 0x0207986C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, [r0, #0xc]
@@ -917,15 +917,15 @@ func_0207986C: @ 0x0207986C
 	moveq r2, #0
 	movne r2, #1
 	mov r1, #2
-	bl func_0207A638
+	bl gti2ConnectionError
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_020798B0
-func_020798B0: @ 0x020798B0
+	arm_func_start gti2HandlePong
+gti2HandlePong: @ 0x020798B0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -972,16 +972,16 @@ func_020798B0: @ 0x020798B0
 data_02079958: @ 0x02079958
 	.word 0x020C1414
 
-	arm_func_start func_0207995C
-func_0207995C: @ 0x0207995C
+	arm_func_start gti2HandlePing
+gti2HandlePing: @ 0x0207995C
 	ldr ip, data_02079964
 	bx ip
 	.global data_02079964
 data_02079964: @ 0x02079964
-	.word func_02078B64
+	.word gti2SendPong
 
-	arm_func_start func_02079968
-func_02079968: @ 0x02079968
+	arm_func_start gti2HandleNack
+gti2HandleNack: @ 0x02079968
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r6, r1
@@ -989,7 +989,7 @@ func_02079968: @ 0x02079968
 	mov r0, r6
 	mov r1, #0
 	mov r5, r2
-	bl func_0207A6F0
+	bl gti2UShortFromBuffer
 	mov sb, r0
 	cmp r5, #2
 	moveq r8, sb
@@ -998,12 +998,12 @@ func_02079968: @ 0x02079968
 	bne .L_020799B4
 	mov r0, r6
 	mov r1, #2
-	bl func_0207A6F0
+	bl gti2UShortFromBuffer
 	mov r8, r0
 	b .L_020799D0
 .L_020799B4:
 	mov r0, r4
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #4
@@ -1023,12 +1023,12 @@ func_02079968: @ 0x02079968
 	mov r5, r0
 	ldrh r0, [r5, #8]
 	mov r1, sb
-	bl func_0207A6CC
+	bl gti2SNDiff
 	cmp r0, #0
 	blt .L_02079A3C
 	ldrh r0, [r5, #8]
 	mov r1, r8
-	bl func_0207A6CC
+	bl gti2SNDiff
 	cmp r0, #0
 	bgt .L_02079A3C
 	mov r0, r4
@@ -1047,13 +1047,13 @@ func_02079968: @ 0x02079968
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02079A54
-func_02079A54: @ 0x02079A54
+	arm_func_start gti2HandleAck
+gti2HandleAck: @ 0x02079A54
 	push {r4, lr}
 	mov r4, r0
 	cmp r2, #2
 	beq .L_02079A78
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -1061,17 +1061,17 @@ func_02079A54: @ 0x02079A54
 .L_02079A78:
 	mov r0, r1
 	mov r1, #0
-	bl func_0207A6F0
+	bl gti2UShortFromBuffer
 	mov r1, r0
 	mov r0, r4
-	bl func_0207A4E8
+	bl gti2HandleESN
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_02079AA0
-func_02079AA0: @ 0x02079AA0
+	arm_func_start gti2HandleReliableMessage
+gti2HandleReliableMessage: @ 0x02079AA0
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r6, r3
@@ -1080,7 +1080,7 @@ func_02079AA0: @ 0x02079AA0
 	mov r7, r2
 	cmp r6, #7
 	bge .L_02079AD8
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x10
@@ -1089,14 +1089,14 @@ func_02079AA0: @ 0x02079AA0
 .L_02079AD8:
 	mov r0, r7
 	mov r1, #3
-	bl func_0207A6F0
+	bl gti2UShortFromBuffer
 	mov r5, r0
 	mov r0, r7
 	mov r1, #5
-	bl func_0207A6F0
+	bl gti2UShortFromBuffer
 	mov r1, r0
 	mov r0, r4
-	bl func_0207A4E8
+	bl gti2HandleESN
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -1105,7 +1105,7 @@ func_02079AA0: @ 0x02079AA0
 	cmp r5, r1
 	bne .L_02079B64
 	mov r0, r4
-	bl func_02079BEC
+	bl gti2SetPendingAck
 	mov r0, r4
 	mov r1, r8
 	add r2, r7, #7
@@ -1124,11 +1124,11 @@ func_02079AA0: @ 0x02079AA0
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02079B64:
 	mov r0, r5
-	bl func_0207A6CC
+	bl gti2SNDiff
 	cmp r0, #0
 	bge .L_02079B88
 	mov r0, r4
-	bl func_02079BEC
+	bl gti2SetPendingAck
 	add sp, sp, #0x10
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, pc}
@@ -1150,7 +1150,7 @@ func_02079AA0: @ 0x02079AA0
 	cmp r0, #0
 	beq .L_02079BE0
 	mov r0, r4
-	bl func_0207A5F8
+	bl gti2ConnectionMemoryError
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -1160,8 +1160,8 @@ func_02079AA0: @ 0x02079AA0
 	add sp, sp, #0x10
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02079BEC
-func_02079BEC: @ 0x02079BEC
+	arm_func_start gti2SetPendingAck
+gti2SetPendingAck: @ 0x02079BEC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x90]
@@ -1283,7 +1283,7 @@ func_02079D2C: @ 0x02079D2C
 	moveq r0, #1
 	popeq {r4, r5, r6, r7, r8, sb, sl, pc}
 	mov r1, r7
-	bl func_0207A6CC
+	bl gti2SNDiff
 	cmp r0, #0
 	bgt .L_02079DA4
 	add sl, sl, #1
@@ -1291,7 +1291,7 @@ func_02079D2C: @ 0x02079D2C
 	blt .L_02079D60
 .L_02079DA4:
 	add r0, sb, #0x44
-	bl func_02077744
+	bl gti2GetBufferFreeSpace
 	ldr r2, [sp, #0x30]
 	cmp r0, r2
 	movlt r0, #1
@@ -1345,7 +1345,7 @@ func_02079D2C: @ 0x02079D2C
 	mov r4, r0
 	ldrh r1, [r4, #0xc]
 	mov r0, r7
-	bl func_0207A6CC
+	bl gti2SNDiff
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	cmp r0, #1
@@ -1381,7 +1381,7 @@ func_02079EDC: @ 0x02079EDC
 	bx ip
 	.global data_02079EEC
 data_02079EEC: @ 0x02079EEC
-	.word func_0207A6CC
+	.word gti2SNDiff
 
 	arm_func_start func_02079EF0
 func_02079EF0: @ 0x02079EF0
@@ -1394,7 +1394,7 @@ func_02079EF0: @ 0x02079EF0
 	bne .L_02079F2C
 	mov r1, r2
 	mov r2, r3
-	bl func_0207A3A4
+	bl gti2HandleAppReliable
 	cmp r0, #0
 	bne .L_0207A008
 	add sp, sp, #4
@@ -1405,7 +1405,7 @@ func_02079EF0: @ 0x02079EF0
 	bne .L_02079F54
 	mov r1, r2
 	mov r2, r3
-	bl func_0207A30C
+	bl gti2HandleClientChallenge
 	cmp r0, #0
 	bne .L_0207A008
 	add sp, sp, #4
@@ -1416,7 +1416,7 @@ func_02079EF0: @ 0x02079EF0
 	bne .L_02079F7C
 	mov r1, r2
 	mov r2, r3
-	bl func_0207A230
+	bl gti2HandleServerChallenge
 	cmp r0, #0
 	bne .L_0207A008
 	add sp, sp, #4
@@ -1427,7 +1427,7 @@ func_02079EF0: @ 0x02079EF0
 	bne .L_02079FA4
 	mov r1, r2
 	mov r2, r3
-	bl func_0207A11C
+	bl gti2HandleClientResponse
 	cmp r0, #0
 	bne .L_0207A008
 	add sp, sp, #4
@@ -1436,7 +1436,7 @@ func_02079EF0: @ 0x02079EF0
 .L_02079FA4:
 	cmp r1, #4
 	bne .L_02079FC4
-	bl func_0207A0C4
+	bl gti2HandleAccept
 	cmp r0, #0
 	bne .L_0207A008
 	add sp, sp, #4
@@ -1447,7 +1447,7 @@ func_02079EF0: @ 0x02079EF0
 	bne .L_02079FEC
 	mov r1, r2
 	mov r2, r3
-	bl func_0207A058
+	bl gti2HandleReject
 	cmp r0, #0
 	bne .L_0207A008
 	add sp, sp, #4
@@ -1456,7 +1456,7 @@ func_02079EF0: @ 0x02079EF0
 .L_02079FEC:
 	cmp r1, #6
 	bne .L_0207A008
-	bl func_0207A014
+	bl gti2HandleClose
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -1466,11 +1466,11 @@ func_02079EF0: @ 0x02079EF0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0207A014
-func_0207A014: @ 0x0207A014
+	arm_func_start gti2HandleClose
+gti2HandleClose: @ 0x0207A014
 	push {r4, lr}
 	mov r4, r0
-	bl func_02078B48
+	bl gti2SendClosed
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -1480,14 +1480,14 @@ func_0207A014: @ 0x0207A014
 	moveq r2, #0
 	movne r2, #1
 	mov r0, r4
-	bl func_0207A638
+	bl gti2ConnectionError
 	cmp r0, #0
 	moveq r0, #0
 	movne r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_0207A058
-func_0207A058: @ 0x0207A058
+	arm_func_start gti2HandleReject
+gti2HandleReject: @ 0x0207A058
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r3, [r6, #0xc]
@@ -1495,15 +1495,15 @@ func_0207A058: @ 0x0207A058
 	mov r4, r2
 	cmp r3, #1
 	beq .L_0207A088
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	pop {r4, r5, r6, pc}
 .L_0207A088:
-	bl func_020781B8
+	bl gti2ConnectionClosed
 	mov r0, r6
-	bl func_02078B48
+	bl gti2SendClosed
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -1517,14 +1517,14 @@ func_0207A058: @ 0x0207A058
 	moveq r0, #0
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0207A0C4
-func_0207A0C4: @ 0x0207A0C4
+	arm_func_start gti2HandleAccept
+gti2HandleAccept: @ 0x0207A0C4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, [r0, #0xc]
 	cmp r1, #1
 	beq .L_0207A0F0
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #4
@@ -1543,8 +1543,8 @@ func_0207A0C4: @ 0x0207A0C4
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0207A11C
-func_0207A11C: @ 0x0207A11C
+	arm_func_start gti2HandleClientResponse
+gti2HandleClientResponse: @ 0x0207A11C
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r6, r0
@@ -1553,7 +1553,7 @@ func_0207A11C: @ 0x0207A11C
 	mov r4, r2
 	cmp r3, #3
 	beq .L_0207A154
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x10
@@ -1562,7 +1562,7 @@ func_0207A11C: @ 0x0207A11C
 .L_0207A154:
 	cmp r4, #0x20
 	bge .L_0207A174
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x10
@@ -1575,7 +1575,7 @@ func_0207A11C: @ 0x0207A11C
 	cmp r0, #0
 	bne .L_0207A1A4
 	mov r0, r6
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x10
@@ -1587,13 +1587,13 @@ func_0207A11C: @ 0x0207A11C
 	cmp r0, #0
 	bne .L_0207A1E0
 	mov r0, r6
-	bl func_02078B48
+	bl gti2SendClosed
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r6
-	bl func_020781B8
+	bl gti2ConnectionClosed
 	add sp, sp, #0x10
 	mov r0, #1
 	pop {r4, r5, r6, pc}
@@ -1619,8 +1619,8 @@ func_0207A11C: @ 0x0207A11C
 	add sp, sp, #0x10
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0207A230
-func_0207A230: @ 0x0207A230
+	arm_func_start gti2HandleServerChallenge
+gti2HandleServerChallenge: @ 0x0207A230
 	push {r4, r5, lr}
 	sub sp, sp, #0x24
 	mov r5, r0
@@ -1628,7 +1628,7 @@ func_0207A230: @ 0x0207A230
 	mov r4, r1
 	cmp r3, #0
 	beq .L_0207A264
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x24
@@ -1637,7 +1637,7 @@ func_0207A230: @ 0x0207A230
 .L_0207A264:
 	cmp r2, #0x40
 	bge .L_0207A284
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x24
@@ -1650,7 +1650,7 @@ func_0207A230: @ 0x0207A230
 	cmp r0, #0
 	bne .L_0207A2B4
 	mov r0, r5
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x24
@@ -1672,7 +1672,7 @@ func_0207A230: @ 0x0207A230
 	ldr r0, [r5, #0x38]
 	cmp r0, #0
 	beq .L_0207A2FC
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5, #0x38]
 .L_0207A2FC:
@@ -1681,15 +1681,15 @@ func_0207A230: @ 0x0207A230
 	add sp, sp, #0x24
 	pop {r4, r5, pc}
 
-	arm_func_start func_0207A30C
-func_0207A30C: @ 0x0207A30C
+	arm_func_start gti2HandleClientChallenge
+gti2HandleClientChallenge: @ 0x0207A30C
 	push {r4, lr}
 	sub sp, sp, #0x40
 	mov r4, r0
 	ldr r3, [r4, #0xc]
 	cmp r3, #2
 	beq .L_0207A33C
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x40
@@ -1698,7 +1698,7 @@ func_0207A30C: @ 0x0207A30C
 .L_0207A33C:
 	cmp r2, #0x20
 	bge .L_0207A35C
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	movne r0, #1
 	add sp, sp, #0x40
@@ -1724,8 +1724,8 @@ func_0207A30C: @ 0x0207A30C
 	add sp, sp, #0x40
 	pop {r4, pc}
 
-	arm_func_start func_0207A3A4
-func_0207A3A4: @ 0x0207A3A4
+	arm_func_start gti2HandleAppReliable
+gti2HandleAppReliable: @ 0x0207A3A4
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r6, r0
@@ -1736,7 +1736,7 @@ func_0207A3A4: @ 0x0207A3A4
 	beq .L_0207A3E4
 	cmp r3, #6
 	beq .L_0207A3E4
-	bl func_0207A624
+	bl gti2ConnectionCommunicationError
 	cmp r0, #0
 	bne .L_0207A448
 	add sp, sp, #8
@@ -1774,8 +1774,8 @@ func_0207A3A4: @ 0x0207A3A4
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0207A454
-func_0207A454: @ 0x0207A454
+	arm_func_start gti2HandleAppUnreliable
+gti2HandleAppUnreliable: @ 0x0207A454
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r6, r0
@@ -1816,8 +1816,8 @@ func_0207A454: @ 0x0207A454
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0207A4E8
-func_0207A4E8: @ 0x0207A4E8
+	arm_func_start gti2HandleESN
+gti2HandleESN: @ 0x0207A4E8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -1837,7 +1837,7 @@ func_0207A4E8: @ 0x0207A4E8
 	bl ArrayNth
 	ldrh r0, [r0, #8]
 	mov r1, r7
-	bl func_0207A6CC
+	bl gti2SNDiff
 	cmp r0, #0
 	bge .L_0207A548
 	add r5, r5, #1
@@ -1893,32 +1893,32 @@ func_0207A4E8: @ 0x0207A4E8
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_0207A5F8
-func_0207A5F8: @ 0x0207A5F8
+	arm_func_start gti2ConnectionMemoryError
+gti2ConnectionMemoryError: @ 0x0207A5F8
 	push {r4, lr}
 	mov r4, r0
-	bl func_02078B48
+	bl gti2SendClosed
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
 	mov r0, r4
 	mov r1, #1
 	mov r2, #4
-	bl func_0207A638
+	bl gti2ConnectionError
 	pop {r4, pc}
 
-	arm_func_start func_0207A624
-func_0207A624: @ 0x0207A624
+	arm_func_start gti2ConnectionCommunicationError
+gti2ConnectionCommunicationError: @ 0x0207A624
 	ldr ip, data_0207A634
 	mov r1, #7
 	mov r2, #2
 	bx ip
 	.global data_0207A634
 data_0207A634: @ 0x0207A634
-	.word func_0207A638
+	.word gti2ConnectionError
 
-	arm_func_start func_0207A638
-func_0207A638: @ 0x0207A638
+	arm_func_start gti2ConnectionError
+gti2ConnectionError: @ 0x0207A638
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r3, [r6, #0xc]
@@ -1929,7 +1929,7 @@ func_0207A638: @ 0x0207A638
 	ldr r1, [r6, #0x10]
 	cmp r1, #0
 	beq .L_0207A688
-	bl func_020781B8
+	bl gti2ConnectionClosed
 	mov r2, #0
 	mov r0, r6
 	mov r1, r5
@@ -1944,12 +1944,12 @@ func_0207A638: @ 0x0207A638
 	moveq r0, #1
 	streq r0, [r6, #0x14]
 	mov r0, r6
-	bl func_020781B8
+	bl gti2ConnectionClosed
 	b .L_0207A6C4
 .L_0207A6A0:
 	cmp r3, #7
 	beq .L_0207A6C4
-	bl func_020781B8
+	bl gti2ConnectionClosed
 	mov r0, r6
 	mov r1, r4
 	bl gti2ClosedCallback
@@ -1960,23 +1960,23 @@ func_0207A638: @ 0x0207A638
 	mov r0, #1
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0207A6CC
-func_0207A6CC: @ 0x0207A6CC
+	arm_func_start gti2SNDiff
+gti2SNDiff: @ 0x0207A6CC
 	sub r0, r0, r1
 	lsl r0, r0, #0x10
 	asr r0, r0, #0x10
 	bx lr
 
-	arm_func_start func_0207A6DC
-func_0207A6DC: @ 0x0207A6DC
+	arm_func_start gti2UShortToBuffer
+gti2UShortToBuffer: @ 0x0207A6DC
 	asr r3, r2, #8
 	strb r3, [r0, r1]
 	add r1, r1, #1
 	strb r2, [r0, r1]
 	bx lr
 
-	arm_func_start func_0207A6F0
-func_0207A6F0: @ 0x0207A6F0
+	arm_func_start gti2UShortFromBuffer
+gti2UShortFromBuffer: @ 0x0207A6F0
 	ldrb r2, [r0, r1]
 	add r1, r1, #1
 	ldrb r1, [r0, r1]
@@ -1986,8 +1986,8 @@ func_0207A6F0: @ 0x0207A6F0
 	orr r0, r1, r0, lsr #16
 	bx lr
 
-	arm_func_start func_0207A710
-func_0207A710: @ 0x0207A710
+	arm_func_start gti2SocketError
+gti2SocketError: @ 0x0207A710
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x18]
@@ -2001,11 +2001,11 @@ func_0207A710: @ 0x0207A710
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl func_0207ACEC
+	bl gti2CloseSocket
 	pop {r4, pc}
 
-	arm_func_start func_0207A74C
-func_0207A74C: @ 0x0207A74C
+	arm_func_start gti2FreeClosedConnections
+gti2FreeClosedConnections: @ 0x0207A74C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -2019,14 +2019,14 @@ func_0207A74C: @ 0x0207A74C
 	mov r1, r4
 	bl ArrayNth
 	ldr r0, [r0]
-	bl func_0207A9DC
+	bl gti2FreeSocketConnection
 	subs r4, r4, #1
 	bpl .L_0207A76C
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_0207A790
-func_0207A790: @ 0x0207A790
+	arm_func_start gti2SocketConnectionsThink
+gti2SocketConnectionsThink: @ 0x0207A790
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -2043,10 +2043,10 @@ func_0207A790: @ 0x0207A790
 	pop {r4, pc}
 	.global data_0207A7C8
 data_0207A7C8: @ 0x0207A7C8
-	.word func_0207A7CC
+	.word gti2SocketConnectionsThinkMap
 
-	arm_func_start func_0207A7CC
-func_0207A7CC: @ 0x0207A7CC
+	arm_func_start gti2SocketConnectionsThinkMap
+gti2SocketConnectionsThinkMap: @ 0x0207A7CC
 	push {r4, lr}
 	ldr r4, [r0]
 	ldr r1, [r1]
@@ -2054,7 +2054,7 @@ func_0207A7CC: @ 0x0207A7CC
 	cmp r0, #7
 	beq .L_0207A7F8
 	mov r0, r4
-	bl func_02078270
+	bl gti2ConnectionThink
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -2069,13 +2069,13 @@ func_0207A7CC: @ 0x0207A7CC
 	cmp r0, #0
 	bne .L_0207A824
 	mov r0, r4
-	bl func_0207A9DC
+	bl gti2FreeSocketConnection
 .L_0207A824:
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_0207A82C
-func_0207A82C: @ 0x0207A82C
+	arm_func_start gti2SocketSend
+gti2SocketSend: @ 0x0207A82C
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x18
@@ -2124,7 +2124,7 @@ func_0207A82C: @ 0x0207A82C
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_020793D4
+	bl gti2HandleConnectionReset
 	cmp r0, #0
 	bne .L_0207A9C8
 	add sp, sp, #0x18
@@ -2150,7 +2150,7 @@ func_0207A82C: @ 0x0207A82C
 	cmp r0, r1
 	beq .L_0207A9C8
 	mov r0, r6
-	bl func_0207A710
+	bl gti2SocketError
 	add sp, sp, #0x18
 	mov r0, #0
 	pop {r4, r5, r6, lr}
@@ -2163,7 +2163,7 @@ func_0207A82C: @ 0x0207A82C
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_0207AF5C
+	bl gti2SocketFindConnection
 	mov r1, #0
 	str r1, [sp]
 	ldr r2, [sp, #0x34]
@@ -2176,7 +2176,7 @@ func_0207A82C: @ 0x0207A82C
 	str ip, [sp, #8]
 	mov r4, #1
 	str r4, [sp, #0xc]
-	bl func_02077884
+	bl gti2DumpCallback
 	cmp r0, #0
 	addeq sp, sp, #0x18
 	moveq r0, #0
@@ -2190,8 +2190,8 @@ func_0207A82C: @ 0x0207A82C
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_0207A9DC
-func_0207A9DC: @ 0x0207A9DC
+	arm_func_start gti2FreeSocketConnection
+gti2FreeSocketConnection: @ 0x0207A9DC
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, lr}
 	ldr r1, [sp, #0x10]
@@ -2249,8 +2249,8 @@ func_0207A9DC: @ 0x0207A9DC
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_0207AAB0
-func_0207AAB0: @ 0x0207AAB0
+	arm_func_start gti2NewSocketConnection
+gti2NewSocketConnection: @ 0x0207AAB0
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r4, r3
@@ -2261,12 +2261,12 @@ func_0207AAB0: @ 0x0207AAB0
 	mov r2, r4
 	mov r7, r0
 	str r3, [sp]
-	bl func_0207AF5C
+	bl gti2SocketFindConnection
 	cmp r0, #0
 	addne sp, sp, #4
 	movne r0, #5
 	popne {r4, r5, r6, r7, pc}
-	bl func_0207ACD4
+	bl gti2CreateConnectionObject
 	str r0, [sp]
 	cmp r0, #0
 	beq .L_0207AC50
@@ -2348,7 +2348,7 @@ func_0207AAB0: @ 0x0207AAB0
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl func_0207AF5C
+	bl gti2SocketFindConnection
 	str r0, [r6]
 	ldr r0, [r6]
 	cmp r0, #0
@@ -2360,10 +2360,10 @@ func_0207AAB0: @ 0x0207AAB0
 	cmp r0, #0
 	beq .L_0207ACC8
 	ldr r0, [r0, #0x44]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [sp]
 	ldr r0, [r0, #0x50]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [sp]
 	ldr r0, [r0, #0x5c]
 	cmp r0, #0
@@ -2389,28 +2389,28 @@ func_0207AAB0: @ 0x0207AAB0
 	bl ArrayFree
 .L_0207ACC0:
 	ldr r0, [sp]
-	bl func_02089D80
+	bl DWCi_GsFree
 .L_0207ACC8:
 	mov r0, #1
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_0207ACD4
-func_0207ACD4: @ 0x0207ACD4
+	arm_func_start gti2CreateConnectionObject
+gti2CreateConnectionObject: @ 0x0207ACD4
 	ldr ip, data_0207ACE0
 	mov r0, #0xa0
 	bx ip
 	.global data_0207ACE0
 data_0207ACE0: @ 0x0207ACE0
-	.word func_02089DB4
+	.word DWCi_GsMalloc
 
-	arm_func_start func_0207ACE4
-func_0207ACE4: @ 0x0207ACE4
+	arm_func_start gti2Listen
+gti2Listen: @ 0x0207ACE4
 	str r1, [r0, #0x20]
 	bx lr
 
-	arm_func_start func_0207ACEC
-func_0207ACEC: @ 0x0207ACEC
+	arm_func_start gti2CloseSocket
+gti2CloseSocket: @ 0x0207ACEC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x1c]
@@ -2425,19 +2425,19 @@ func_0207ACEC: @ 0x0207ACEC
 	ldr r0, [r4, #0x10]
 	bl ArrayFree
 	mov r0, r4
-	bl func_02089D80
-	bl func_0209A184
+	bl DWCi_GsFree
+	bl SocketShutDown
 	pop {r4, pc}
 
-	arm_func_start func_0207AD30
-func_0207AD30: @ 0x0207AD30
+	arm_func_start gti2CreateSocket
+gti2CreateSocket: @ 0x0207AD30
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x1c
 	mov r4, r1
 	mov r6, r3
 	mov r5, r0
 	mov r7, r2
-	bl func_0209A188
+	bl SocketStartUp
 	cmp r6, #0
 	moveq r6, #0x10000
 	cmp r7, #0
@@ -2451,7 +2451,7 @@ func_0207AD30: @ 0x0207AD30
 	moveq r0, #4
 	popeq {r4, r5, r6, r7, pc}
 	mov r0, #0x44
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	addeq sp, sp, #0x1c
 	moveq r0, #1
@@ -2479,7 +2479,7 @@ func_0207AD30: @ 0x0207AD30
 	cmp r0, #0
 	bne .L_0207AE00
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	add sp, sp, #0x1c
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -2495,7 +2495,7 @@ func_0207AD30: @ 0x0207AD30
 	ldr r0, [r4, #0xc]
 	bl TableFree
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	add sp, sp, #0x1c
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -2514,7 +2514,7 @@ func_0207AD30: @ 0x0207AD30
 	ldr r0, [r4, #0x10]
 	bl ArrayFree
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	add sp, sp, #0x1c
 	mov r0, #3
 	pop {r4, r5, r6, r7, pc}
@@ -2547,7 +2547,7 @@ func_0207AD30: @ 0x0207AD30
 	ldr r0, [r4, #0x10]
 	bl ArrayFree
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	add sp, sp, #0x1c
 	mov r0, #3
 	pop {r4, r5, r6, r7, pc}
@@ -2581,8 +2581,8 @@ data_0207AF54: @ 0x0207AF54
 data_0207AF58: @ 0x0207AF58
 	.word func_0207AF94
 
-	arm_func_start func_0207AF5C
-func_0207AF5C: @ 0x0207AF5C
+	arm_func_start gti2SocketFindConnection
+gti2SocketFindConnection: @ 0x0207AF5C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xa4
 	add r3, sp, #4
@@ -2605,7 +2605,7 @@ func_0207AF94: @ 0x0207AF94
 	bx ip
 	.global data_0207AFA0
 data_0207AFA0: @ 0x0207AFA0
-	.word func_02078134
+	.word gti2ConnectionCleanup
 
 	arm_func_start func_0207AFA4
 func_0207AFA4: @ 0x0207AFA4
@@ -2752,7 +2752,7 @@ gt2StringToAddress: @ 0x0207B048
 	cmp r5, r0
 	bne .L_0207B1A4
 	mov r0, r8
-	bl SOC_GetHostByAddr
+	bl SOC_GetHostByName
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	moveq r0, #0
@@ -3117,7 +3117,7 @@ func_0207B5EC: @ 0x0207B5EC
 	mov r2, #0
 	blx ip
 	ldr r0, [r4, #8]
-	bl func_0207B9D4
+	bl NNCancel
 	add sp, sp, #4
 	pop {r4, r5, pc}
 .L_0207B668:
@@ -3294,7 +3294,7 @@ func_0207B7DC: @ 0x0207B7DC
 	mov r2, #0
 	blx r4
 	ldr r0, [sb, #8]
-	bl func_0207B9D4
+	bl NNCancel
 	b .L_0207B904
 .L_0207B8DC:
 	add r0, r1, #1
@@ -3341,7 +3341,7 @@ func_0207B7DC: @ 0x0207B7DC
 	str r0, [sb]
 .L_0207B97C:
 	ldr r0, [sb, #8]
-	bl func_0207B9D4
+	bl NNCancel
 .L_0207B984:
 	ldr r0, [sb, #0x10]
 	cmp r0, #1
@@ -3359,15 +3359,15 @@ func_0207B7DC: @ 0x0207B7DC
 	mov r2, #0
 	blx r4
 	ldr r0, [sb, #8]
-	bl func_0207B9D4
+	bl NNCancel
 	add sp, sp, #0x20
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global data_0207B9D0
 data_0207B9D0: @ 0x0207B9D0
 	.word 0x021C6A54
 
-	arm_func_start func_0207B9D4
-func_0207B9D4: @ 0x0207B9D4
+	arm_func_start NNCancel
+NNCancel: @ 0x0207B9D4
 	push {r4, lr}
 	bl func_0207C1F4
 	movs r4, r0
@@ -3384,8 +3384,8 @@ func_0207B9D4: @ 0x0207B9D4
 	str r0, [r4, #0x10]
 	pop {r4, pc}
 
-	arm_func_start func_0207BA0C
-func_0207BA0C: @ 0x0207BA0C
+	arm_func_start NNBeginNegotiationWithSocket
+NNBeginNegotiationWithSocket: @ 0x0207BA0C
 	push {r4, r5, r6, r7, r8, lr}
 	ldr ip, data_0207BAD4
 	mov r8, r0
@@ -3396,7 +3396,7 @@ func_0207BA0C: @ 0x0207BA0C
 	mov r5, r3
 	movne r0, #2
 	popne {r4, r5, r6, r7, r8, pc}
-	bl func_0207BAD8
+	bl ResolveServers
 	cmp r0, #0
 	moveq r0, #3
 	popeq {r4, r5, r6, r7, r8, pc}
@@ -3441,8 +3441,8 @@ func_0207BA0C: @ 0x0207BA0C
 data_0207BAD4: @ 0x0207BAD4
 	.word 0x021C7800
 
-	arm_func_start func_0207BAD8
-func_0207BAD8: @ 0x0207BAD8
+	arm_func_start ResolveServers
+ResolveServers: @ 0x0207BAD8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_0207BB68
@@ -3452,7 +3452,7 @@ func_0207BAD8: @ 0x0207BAD8
 	ldr r0, data_0207BB6C
 	ldr r1, data_0207BB70
 	ldr r0, [r0]
-	bl func_0207BB80
+	bl ResolveServer
 	ldr r1, data_0207BB68
 	str r0, [r1]
 .L_0207BB08:
@@ -3463,7 +3463,7 @@ func_0207BAD8: @ 0x0207BAD8
 	ldr r0, data_0207BB78
 	ldr r1, data_0207BB7C
 	ldr r0, [r0]
-	bl func_0207BB80
+	bl ResolveServer
 	ldr r1, data_0207BB74
 	str r0, [r1]
 .L_0207BB30:
@@ -3502,8 +3502,8 @@ data_0207BB78: @ 0x0207BB78
 data_0207BB7C: @ 0x0207BB7C
 	.word 0x020C149C
 
-	arm_func_start func_0207BB80
-func_0207BB80: @ 0x0207BB80
+	arm_func_start ResolveServer
+ResolveServer: @ 0x0207BB80
 	stmdb sp!, {lr}
 	sub sp, sp, #0x84
 	cmp r0, #0
@@ -3516,7 +3516,7 @@ func_0207BB80: @ 0x0207BB80
 	bl func_02023528
 	add r0, sp, #4
 .L_0207BBAC:
-	bl func_0207BBC0
+	bl NameToIp
 	add sp, sp, #0x84
 	ldm sp!, {pc}
 	.global data_0207BBB8
@@ -3526,8 +3526,8 @@ data_0207BBB8: @ 0x0207BBB8
 data_0207BBBC: @ 0x0207BBBC
 	.word 0x021C7844
 
-	arm_func_start func_0207BBC0
-func_0207BBC0: @ 0x0207BBC0
+	arm_func_start NameToIp
+NameToIp: @ 0x0207BBC0
 	push {r4, lr}
 	mov r4, r0
 	bl func_02099A74
@@ -3535,7 +3535,7 @@ func_0207BBC0: @ 0x0207BBC0
 	cmp r0, r1
 	popne {r4, pc}
 	mov r0, r4
-	bl SOC_GetHostByAddr
+	bl SOC_GetHostByName
 	cmp r0, #0
 	moveq r0, #0
 	ldrne r0, [r0, #0xc]
@@ -3972,10 +3972,10 @@ data_0207C1BC: @ 0x0207C1BC
 	.word 0x021C6A50
 	.global data_0207C1C0
 data_0207C1C0: @ 0x0207C1C0
-	.word func_0207C1C4
+	.word NegotiatorFree
 
-	arm_func_start func_0207C1C4
-func_0207C1C4: @ 0x0207C1C4
+	arm_func_start NegotiatorFree
+NegotiatorFree: @ 0x0207C1C4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
@@ -5330,7 +5330,7 @@ func_0207D3A0: @ 0x0207D3A0
 	cmp r0, #0
 	beq .L_0207D43C
 	mov r0, r7
-	bl SOC_GetHostByAddr
+	bl SOC_GetHostByName
 	movs r4, r0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -5437,8 +5437,8 @@ func_0207D540: @ 0x0207D540
 data_0207D570: @ 0x0207D570
 	.word 0x020C1674
 
-	arm_func_start func_0207D574
-func_0207D574: @ 0x0207D574
+	arm_func_start qr2_keybuffer_add
+qr2_keybuffer_add: @ 0x0207D574
 	ldr r3, [r0, #0x100]
 	cmp r3, #0xfe
 	bxge lr
@@ -5451,8 +5451,8 @@ func_0207D574: @ 0x0207D574
 	strb r1, [r0, r3]
 	bx lr
 
-	arm_func_start func_0207D5A0
-func_0207D5A0: @ 0x0207D5A0
+	arm_func_start qr2_shutdown
+qr2_shutdown: @ 0x0207D5A0
 	push {r4, lr}
 	movs r4, r0
 	ldreq r0, data_0207D620
@@ -5480,13 +5480,13 @@ func_0207D5A0: @ 0x0207D5A0
 	ldr r0, [r4, #0xc4]
 	cmp r0, #0
 	beq .L_0207D608
-	bl func_0209A184
+	bl SocketShutDown
 .L_0207D608:
 	ldr r0, data_0207D624
 	cmp r4, r0
 	popeq {r4, pc}
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	pop {r4, pc}
 	.global data_0207D620
 data_0207D620: @ 0x0207D620
@@ -5495,8 +5495,8 @@ data_0207D620: @ 0x0207D620
 data_0207D624: @ 0x0207D624
 	.word 0x020C14C4
 
-	arm_func_start func_0207D628
-func_0207D628: @ 0x0207D628
+	arm_func_start qr2_send_statechanged
+qr2_send_statechanged: @ 0x0207D628
 	push {r4, lr}
 	movs r4, r0
 	ldreq r0, data_0207D67C
@@ -5525,8 +5525,8 @@ data_0207D67C: @ 0x0207D67C
 data_0207D680: @ 0x0207D680
 	.word 0x00002710
 
-	arm_func_start func_0207D684
-func_0207D684: @ 0x0207D684
+	arm_func_start qr2_check_send_heartbeat
+qr2_check_send_heartbeat: @ 0x0207D684
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -5615,8 +5615,8 @@ data_0207D7A4: @ 0x0207D7A4
 data_0207D7A8: @ 0x0207D7A8
 	.word 0x00004E20
 
-	arm_func_start func_0207D7AC
-func_0207D7AC: @ 0x0207D7AC
+	arm_func_start qr2_check_queries
+qr2_check_queries: @ 0x0207D7AC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x18
 	mov r1, #8
@@ -5664,8 +5664,8 @@ func_0207D7AC: @ 0x0207D7AC
 data_0207D850: @ 0x0207D850
 	.word 0x021C6CAC
 
-	arm_func_start func_0207D854
-func_0207D854: @ 0x0207D854
+	arm_func_start qr2_think
+qr2_think: @ 0x0207D854
 	push {r4, lr}
 	movs r4, r0
 	ldreq r0, data_0207D884
@@ -5674,17 +5674,17 @@ func_0207D854: @ 0x0207D854
 	cmp r0, #0
 	beq .L_0207D878
 	mov r0, r4
-	bl func_0207D684
+	bl qr2_check_send_heartbeat
 .L_0207D878:
 	mov r0, r4
-	bl func_0207D7AC
+	bl qr2_check_queries
 	pop {r4, pc}
 	.global data_0207D884
 data_0207D884: @ 0x0207D884
 	.word 0x020C14C0
 
-	arm_func_start func_0207D888
-func_0207D888: @ 0x0207D888
+	arm_func_start qr2_register_publicaddress_callback
+qr2_register_publicaddress_callback: @ 0x0207D888
 	cmp r0, #0
 	ldreq r0, data_0207D89C
 	ldreq r0, [r0]
@@ -5694,8 +5694,8 @@ func_0207D888: @ 0x0207D888
 data_0207D89C: @ 0x0207D89C
 	.word 0x020C14C0
 
-	arm_func_start func_0207D8A0
-func_0207D8A0: @ 0x0207D8A0
+	arm_func_start qr2_register_clientmessage_callback
+qr2_register_clientmessage_callback: @ 0x0207D8A0
 	cmp r0, #0
 	ldreq r0, data_0207D8B4
 	ldreq r0, [r0]
@@ -5705,8 +5705,8 @@ func_0207D8A0: @ 0x0207D8A0
 data_0207D8B4: @ 0x0207D8B4
 	.word 0x020C14C0
 
-	arm_func_start func_0207D8B8
-func_0207D8B8: @ 0x0207D8B8
+	arm_func_start qr2_register_natneg_callback
+qr2_register_natneg_callback: @ 0x0207D8B8
 	cmp r0, #0
 	ldreq r0, data_0207D8CC
 	ldreq r0, [r0]
@@ -5727,7 +5727,7 @@ func_0207D8D0: @ 0x0207D8D0
 	ldreq r5, data_0207DA80
 	beq .L_0207D900
 	mov r0, #0x110
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	str r0, [r5]
 	ldr r5, [r5]
 .L_0207D900:
@@ -5855,8 +5855,8 @@ data_0207DA94: @ 0x0207DA94
 data_0207DA98: @ 0x0207DA98
 	.word 0x00006CFC
 
-	arm_func_start func_0207DA9C
-func_0207DA9C: @ 0x0207DA9C
+	arm_func_start qr2_register_keyA
+qr2_register_keyA: @ 0x0207DA9C
 	cmp r0, #0x32
 	bxlt lr
 	cmp r0, #0xfe
@@ -6104,8 +6104,8 @@ func_0207DDD8: @ 0x0207DDD8
 	strblt r1, [r0, #0x2c]
 	bx lr
 
-	arm_func_start func_0207DDF4
-func_0207DDF4: @ 0x0207DDF4
+	arm_func_start SBQueryEngineThink
+SBQueryEngineThink: @ 0x0207DDF4
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x10]
@@ -6395,7 +6395,7 @@ func_0207E188: @ 0x0207E188
 .L_0207E1D0:
 	mov r0, r8
 	mov r1, r7
-	bl func_020816D4
+	bl NTSLengthSB
 	movs r5, r0
 	bmi .L_0207E214
 	add r0, sl, r6
@@ -6478,17 +6478,17 @@ func_0207E288: @ 0x0207E288
 	cmp r2, #0
 	beq .L_0207E308
 	add r0, r0, #0x14
-	bl func_0207E670
+	bl FIFOAddFront
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_0207E308:
 	add r0, r0, #0x14
-	bl func_0207E698
+	bl FIFOAddRear
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0207E318
-func_0207E318: @ 0x0207E318
+	arm_func_start SBEngineCleanup
+SBEngineCleanup: @ 0x0207E318
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x20]
@@ -6501,8 +6501,8 @@ func_0207E318: @ 0x0207E318
 	bl func_0207E5B4
 	pop {r4, pc}
 
-	arm_func_start func_0207E344
-func_0207E344: @ 0x0207E344
+	arm_func_start SBEngineHaltUpdates
+SBEngineHaltUpdates: @ 0x0207E344
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x14
@@ -6529,7 +6529,7 @@ func_0207E368: @ 0x0207E368
 	cmp r0, #1
 	popne {r4, r5, r6, pc}
 .L_0207E390:
-	bl func_0209A188
+	bl SocketStartUp
 	str r4, [r6]
 	mov r0, #2
 	str r5, [r6, #4]
@@ -6559,7 +6559,7 @@ func_0207E3E0: @ 0x0207E3E0
 	mov r5, r0
 	mov r4, r1
 	add r0, r5, #8
-	bl func_0207E698
+	bl FIFOAddRear
 	bl current_time
 	str r0, [r4, #0x1c]
 	mov r0, #2
@@ -6746,8 +6746,8 @@ func_0207E638: @ 0x0207E638
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_0207E670
-func_0207E670: @ 0x0207E670
+	arm_func_start FIFOAddFront
+FIFOAddFront: @ 0x0207E670
 	ldr r2, [r0]
 	str r2, [r1, #0x20]
 	str r1, [r0]
@@ -6759,8 +6759,8 @@ func_0207E670: @ 0x0207E670
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_0207E698
-func_0207E698: @ 0x0207E698
+	arm_func_start FIFOAddRear
+FIFOAddRear: @ 0x0207E698
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	strne r1, [r2, #0x20]
@@ -6802,25 +6802,25 @@ func_0207E6F8: @ 0x0207E6F8
 	str r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_0207E700
-func_0207E700: @ 0x0207E700
+	arm_func_start SBServerSetPrivateAddr
+SBServerSetPrivateAddr: @ 0x0207E700
 	str r1, [r0, #8]
 	strh r2, [r0, #0xc]
 	bx lr
 
-	arm_func_start func_0207E70C
-func_0207E70C: @ 0x0207E70C
+	arm_func_start SBServerSetFlags
+SBServerSetFlags: @ 0x0207E70C
 	strb r1, [r0, #0x15]
 	bx lr
 
-	arm_func_start func_0207E714
-func_0207E714: @ 0x0207E714
+	arm_func_start SBAllocServer
+SBAllocServer: @ 0x0207E714
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r0, #0x24
 	mov r6, r1
 	mov r5, r2
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -6839,7 +6839,7 @@ func_0207E714: @ 0x0207E714
 	cmp r0, #0
 	bne .L_0207E784
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	add sp, sp, #8
 	mov r0, #0
 	pop {r4, r5, r6, pc}
@@ -6859,21 +6859,21 @@ func_0207E714: @ 0x0207E714
 	pop {r4, r5, r6, pc}
 	.global data_0207E7B8
 data_0207E7B8: @ 0x0207E7B8
-	.word func_0207E7CC
+	.word KeyValCompareKey
 	.global data_0207E7BC
 data_0207E7BC: @ 0x0207E7BC
-	.word func_0207E7F0
+	.word KeyValFree
 	.global data_0207E7C0
 data_0207E7C0: @ 0x0207E7C0
-	.word func_0207E7E0
+	.word KeyValHashKey
 
-	arm_func_start func_0207E7C4
-func_0207E7C4: @ 0x0207E7C4
+	arm_func_start SBServerGetPing
+SBServerGetPing: @ 0x0207E7C4
 	ldr r0, [r0, #0x1c]
 	bx lr
 
-	arm_func_start func_0207E7CC
-func_0207E7CC: @ 0x0207E7CC
+	arm_func_start KeyValCompareKey
+KeyValCompareKey: @ 0x0207E7CC
 	ldr ip, data_0207E7DC
 	ldr r0, [r0]
 	ldr r1, [r1]
@@ -6882,8 +6882,8 @@ func_0207E7CC: @ 0x0207E7CC
 data_0207E7DC: @ 0x0207E7DC
 	.word func_0202B7D0
 
-	arm_func_start func_0207E7E0
-func_0207E7E0: @ 0x0207E7E0
+	arm_func_start KeyValHashKey
+KeyValHashKey: @ 0x0207E7E0
 	ldr ip, data_0207E7EC
 	ldr r0, [r0]
 	bx ip
@@ -6891,8 +6891,8 @@ func_0207E7E0: @ 0x0207E7E0
 data_0207E7EC: @ 0x0207E7EC
 	.word func_0207E814
 
-	arm_func_start func_0207E7F0
-func_0207E7F0: @ 0x0207E7F0
+	arm_func_start KeyValFree
+KeyValFree: @ 0x0207E7F0
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4]
@@ -6950,7 +6950,7 @@ func_0207E874: @ 0x0207E874
 .L_0207E894:
 	mov r0, sl
 	mov r1, sb
-	bl func_020816D4
+	bl NTSLengthSB
 	cmp r0, #0
 	addlt sp, sp, #0x9c
 	poplt {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -6959,7 +6959,7 @@ func_0207E874: @ 0x0207E874
 	add sl, sl, r0
 	mov r0, sl
 	mov r1, sb
-	bl func_020816D4
+	bl NTSLengthSB
 	cmp r0, #0
 	addlt sp, sp, #0x9c
 	poplt {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7006,7 +7006,7 @@ func_0207E874: @ 0x0207E874
 .L_0207E968:
 	mov r0, sl
 	mov r1, sb
-	bl func_020816D4
+	bl NTSLengthSB
 	cmp r0, #0
 	addlt sp, sp, #0x9c
 	poplt {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7033,7 +7033,7 @@ func_0207E874: @ 0x0207E874
 .L_0207E9C8:
 	mov r0, sl
 	mov r1, sb
-	bl func_020816D4
+	bl NTSLengthSB
 	movs r4, r0
 	addmi sp, sp, #0x9c
 	popmi {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7093,7 +7093,7 @@ func_0207EA58: @ 0x0207EA58
 	movs r7, r0
 	mov r0, r8
 	moveq r7, r4
-	bl func_0207EB48
+	bl CheckValidKey
 	cmp r0, #0
 	beq .L_0207EABC
 	mov r0, sb
@@ -7147,8 +7147,8 @@ func_0207EADC: @ 0x0207EADC
 data_0207EB44: @ 0x0207EB44
 	.word 0x021C6DAC
 
-	arm_func_start func_0207EB48
-func_0207EB48: @ 0x0207EB48
+	arm_func_start CheckValidKey
+CheckValidKey: @ 0x0207EB48
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	ldr r1, data_0207EBA4
@@ -7177,18 +7177,18 @@ func_0207EB48: @ 0x0207EB48
 data_0207EBA4: @ 0x0207EBA4
 	.word 0x020B97B0
 
-	arm_func_start func_0207EBA8
-func_0207EBA8: @ 0x0207EBA8
+	arm_func_start SBServerGetNext
+SBServerGetNext: @ 0x0207EBA8
 	ldr r0, [r0, #0x20]
 	bx lr
 
-	arm_func_start func_0207EBB0
-func_0207EBB0: @ 0x0207EBB0
+	arm_func_start SBServerSetNext
+SBServerSetNext: @ 0x0207EBB0
 	str r1, [r0, #0x20]
 	bx lr
 
-	arm_func_start func_0207EBB8
-func_0207EBB8: @ 0x0207EBB8
+	arm_func_start SBServerGetPrivateQueryPort
+SBServerGetPrivateQueryPort: @ 0x0207EBB8
 	ldrh r0, [r0, #0xc]
 	asr r1, r0, #8
 	lsl r0, r0, #8
@@ -7204,8 +7204,8 @@ func_0207EBDC: @ 0x0207EBDC
 	ldr r0, [r0, #8]
 	bx lr
 
-	arm_func_start func_0207EBE4
-func_0207EBE4: @ 0x0207EBE4
+	arm_func_start SBServerHasPrivateAddress
+SBServerHasPrivateAddress: @ 0x0207EBE4
 	ldrb r0, [r0, #0x15]
 	and r0, r0, #2
 	cmp r0, #2
@@ -7213,13 +7213,13 @@ func_0207EBE4: @ 0x0207EBE4
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_0207EBFC
-func_0207EBFC: @ 0x0207EBFC
+	arm_func_start SBServerGetPublicQueryPortNBO
+SBServerGetPublicQueryPortNBO: @ 0x0207EBFC
 	ldrh r0, [r0, #4]
 	bx lr
 
-	arm_func_start func_0207EC04
-func_0207EC04: @ 0x0207EC04
+	arm_func_start SBServerGetPublicQueryPort
+SBServerGetPublicQueryPort: @ 0x0207EC04
 	ldrh r0, [r0, #4]
 	asr r1, r0, #8
 	lsl r0, r0, #8
@@ -7266,7 +7266,7 @@ func_0207EC6C: @ 0x0207EC6C
 	cmp r0, #0
 	bne .L_0207EC9C
 	mov r0, r6
-	bl func_0207E7C4
+	bl SBServerGetPing
 	pop {r4, r5, r6, pc}
 .L_0207EC9C:
 	mov r0, r6
@@ -7364,11 +7364,11 @@ func_0207EDA0: @ 0x0207EDA0
 	mov r5, r0
 	mov r4, r2
 	mov r0, #0
-	bl func_02081784
+	bl SBRefStr
 	str r0, [sp]
 	mov r1, r4
 	mov r0, #0
-	bl func_02081784
+	bl SBRefStr
 	str r0, [sp, #4]
 	ldr r0, [r5, #0x18]
 	add r1, sp, #0
@@ -7376,8 +7376,8 @@ func_0207EDA0: @ 0x0207EDA0
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 
-	arm_func_start func_0207EDE0
-func_0207EDE0: @ 0x0207EDE0
+	arm_func_start SBServerFree
+SBServerFree: @ 0x0207EDE0
 	push {r4, lr}
 	ldr r4, [r0]
 	ldr r0, [r4, #0x18]
@@ -7385,7 +7385,7 @@ func_0207EDE0: @ 0x0207EDE0
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #0x18]
-	bl func_02089D80
+	bl DWCi_GsFree
 	pop {r4, pc}
 
 	arm_func_start func_0207EE04
@@ -7457,7 +7457,7 @@ func_0207EEB8: @ 0x0207EEB8
 	bx ip
 	.global data_0207EEC4
 data_0207EEC4: @ 0x0207EEC4
-	.word func_02089D80
+	.word DWCi_GsFree
 
 	arm_func_start func_0207EEC8
 func_0207EEC8: @ 0x0207EEC8
@@ -7490,7 +7490,7 @@ func_0207EEF4: @ 0x0207EEF4
 	bx ip
 	.global data_0207EF00
 data_0207EF00: @ 0x0207EF00
-	.word func_02081A9C
+	.word SBServerListSort
 
 	arm_func_start func_0207EF04
 func_0207EF04: @ 0x0207EF04
@@ -7499,7 +7499,7 @@ func_0207EF04: @ 0x0207EF04
 	bx ip
 	.global data_0207EF10
 data_0207EF10: @ 0x0207EF10
-	.word func_020818E8
+	.word SBServerListCount
 
 	arm_func_start func_0207EF14
 func_0207EF14: @ 0x0207EF14
@@ -7508,7 +7508,7 @@ func_0207EF14: @ 0x0207EF14
 	bx ip
 	.global data_0207EF20
 data_0207EF20: @ 0x0207EF20
-	.word func_020818CC
+	.word SBServerListNth
 
 	arm_func_start func_0207EF24
 func_0207EF24: @ 0x0207EF24
@@ -7534,46 +7534,46 @@ func_0207EF24: @ 0x0207EF24
 func_0207EF60: @ 0x0207EF60
 	push {r4, lr}
 	mov r4, r0
-	bl func_0207EF78
+	bl ServerBrowserHalt
 	add r0, r4, #0x4c
-	bl func_02081818
+	bl SBServerListClear
 	pop {r4, pc}
 
-	arm_func_start func_0207EF78
-func_0207EF78: @ 0x0207EF78
+	arm_func_start ServerBrowserHalt
+ServerBrowserHalt: @ 0x0207EF78
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x4c
 	bl func_02080CF0
 	mov r0, r4
-	bl func_0207E344
+	bl SBEngineHaltUpdates
 	pop {r4, pc}
 
-	arm_func_start func_0207EF94
-func_0207EF94: @ 0x0207EF94
+	arm_func_start ServerBrowserThink
+ServerBrowserThink: @ 0x0207EF94
 	push {r4, lr}
 	mov r4, r0
-	bl func_0207DDF4
+	bl SBQueryEngineThink
 	add r0, r4, #0x4c
-	bl func_0207F558
+	bl SBListThink
 	pop {r4, pc}
 
-	arm_func_start func_0207EFAC
-func_0207EFAC: @ 0x0207EFAC
+	arm_func_start ServerBrowserRemoveServer
+ServerBrowserRemoveServer: @ 0x0207EFAC
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x4c
-	bl func_02081A00
+	bl SBServerListFindServer
 	mov r1, r0
 	mvn r0, #0
 	cmp r1, r0
 	popeq {r4, pc}
 	add r0, r4, #0x4c
-	bl func_020818F8
+	bl SBServerListRemoveAt
 	pop {r4, pc}
 
-	arm_func_start func_0207EFD8
-func_0207EFD8: @ 0x0207EFD8
+	arm_func_start ServerBrowserSendNatNegotiateCookieToServerA
+ServerBrowserSendNatNegotiateCookieToServerA: @ 0x0207EFD8
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r6, r2
@@ -7700,9 +7700,9 @@ func_0207F0AC: @ 0x0207F0AC
 	b .L_0207F1A8
 .L_0207F198:
 	mov r0, r4
-	bl func_0209A18C
+	bl msleep
 	mov r0, sl
-	bl func_0207EF94
+	bl ServerBrowserThink
 .L_0207F1A8:
 	ldr r1, [sl, #0x4c]
 	cmp r1, #3
@@ -7722,20 +7722,20 @@ data_0207F1D4: @ 0x0207F1D4
 data_0207F1D8: @ 0x0207F1D8
 	.word 0x020C1C60
 
-	arm_func_start func_0207F1DC
-func_0207F1DC: @ 0x0207F1DC
+	arm_func_start ServerBrowserFree
+ServerBrowserFree: @ 0x0207F1DC
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x4c
-	bl func_02080CB8
+	bl SBServerListCleanup
 	mov r0, r4
-	bl func_0207E318
+	bl SBEngineCleanup
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	pop {r4, pc}
 
-	arm_func_start func_0207F200
-func_0207F200: @ 0x0207F200
+	arm_func_start ServerBrowserNewA
+ServerBrowserNewA: @ 0x0207F200
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	ldr r4, [sp, #0x30]
@@ -7753,7 +7753,7 @@ func_0207F200: @ 0x0207F200
 	popne {r4, r5, r6, r7, r8, pc}
 .L_0207F23C:
 	ldr r0, data_0207F2C8
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -7994,11 +7994,11 @@ func_0207F384: @ 0x0207F384
 	streq r0, [r4, #0x628]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0207F558
-func_0207F558: @ 0x0207F558
+	arm_func_start SBListThink
+SBListThink: @ 0x0207F558
 	push {r4, lr}
 	mov r4, r0
-	bl func_02081870
+	bl SBFreeDeadList
 	ldr r0, [r4]
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
@@ -8056,13 +8056,13 @@ func_0207F5A4: @ 0x0207F5A4
 	ldrh r2, [sp, #0xa]
 	ldr r1, [sp, #0xc]
 	mov r0, sl
-	bl func_02081984
+	bl SBServerListFindServerByIP
 	cmp r0, r4
 	bne .L_0207F668
 	ldrh r2, [sp, #0xa]
 	ldr r1, [sp, #0xc]
 	mov r0, sl
-	bl func_0207E714
+	bl SBAllocServer
 	mov r6, r0
 	bl func_0207E6CC
 	cmp r0, #0
@@ -8072,10 +8072,10 @@ func_0207F5A4: @ 0x0207F5A4
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, r6
 	mov r1, r5
-	bl func_0207E70C
+	bl SBServerSetFlags
 	mov r0, sl
 	mov r1, r6
-	bl func_02081A60
+	bl SBServerListAppendServer
 .L_0207F668:
 	ldr r0, [sl, #0x4b0]
 	bl func_02099E68
@@ -8223,7 +8223,7 @@ func_0207F794: @ 0x0207F794
 	mov r2, #9
 	strb ip, [lr]
 	strb r3, [lr, #1]
-	bl func_02081084
+	bl SendWithRetry
 	cmp r0, #0
 	addne sp, sp, #0x18
 	popne {r4, r5, r6, lr}
@@ -8262,7 +8262,7 @@ func_0207F8BC: @ 0x0207F8BC
 	cmp r1, #1
 	bhi .L_0207F910
 	mov r0, r6
-	bl func_020814E0
+	bl ErrorDisconnect
 	mov r0, #3
 	pop {r4, r5, r6, pc}
 .L_0207F910:
@@ -8444,7 +8444,7 @@ func_0207F9A8: @ 0x0207F9A8
 	cmp r8, #0
 	beq .L_0207FB6C
 	mov r0, sb
-	bl func_020814E0
+	bl ErrorDisconnect
 .L_0207FB6C:
 	mov r0, r8
 	add sp, sp, #4
@@ -8477,7 +8477,7 @@ func_0207FB84: @ 0x0207FB84
 	ldrh r2, [sp, #4]
 	ldr r1, [sp, #8]
 	mov r0, r8
-	bl func_02081984
+	bl SBServerListFindServerByIP
 	mov r4, r0
 	mvn r0, #0
 	cmp r4, r0
@@ -8485,7 +8485,7 @@ func_0207FB84: @ 0x0207FB84
 	ldrh r2, [sp, #4]
 	ldr r1, [sp, #8]
 	mov r0, r8
-	bl func_0207E714
+	bl SBAllocServer
 	mov r5, r0
 	bl func_0207E6CC
 	cmp r0, #0
@@ -8496,7 +8496,7 @@ func_0207FB84: @ 0x0207FB84
 .L_0207FC04:
 	mov r0, r8
 	mov r1, r4
-	bl func_020818CC
+	bl SBServerListNth
 	mov r5, r0
 .L_0207FC14:
 	mov ip, #0
@@ -8515,7 +8515,7 @@ func_0207FB84: @ 0x0207FB84
 	bne .L_0207FC58
 	mov r0, r8
 	mov r1, r5
-	bl func_02081A60
+	bl SBServerListAppendServer
 .L_0207FC58:
 	ldr r3, [r8, #0x494]
 	ldr r4, [r8, #0x488]
@@ -8553,7 +8553,7 @@ func_0207FC7C: @ 0x0207FC7C
 	strb r1, [ip, #1]
 	ldrh r2, [sp]
 	ldr r1, [sp, #4]
-	bl func_02081984
+	bl SBServerListFindServerByIP
 	mov r1, r0
 	mvn r0, #0
 	cmp r1, r0
@@ -8561,7 +8561,7 @@ func_0207FC7C: @ 0x0207FC7C
 	moveq r0, #0
 	popeq {r4, r5, pc}
 	mov r0, r4
-	bl func_020818F8
+	bl SBServerListRemoveAt
 	mov r0, #0
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
@@ -8594,7 +8594,7 @@ func_0207FD0C: @ 0x0207FD0C
 	strb r1, [r3, #1]
 	ldrh r2, [sp, #8]
 	ldr r1, [sp, #0x10]
-	bl func_02081984
+	bl SBServerListFindServerByIP
 	mov r1, r0
 	mvn r0, #0
 	cmp r1, r0
@@ -8602,7 +8602,7 @@ func_0207FD0C: @ 0x0207FD0C
 	moveq r0, #0
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, sl
-	bl func_020818CC
+	bl SBServerListNth
 	add r3, sb, #6
 	ldrb r2, [sb, #6]
 	ldrb r1, [r3, #1]
@@ -8639,7 +8639,7 @@ func_0207FD0C: @ 0x0207FD0C
 	blt .L_0207FE58
 	mov r0, sb
 	mov r1, r8
-	bl func_020816D4
+	bl NTSLengthSB
 	cmp r0, r4
 	addeq sp, sp, #0x54
 	moveq r0, #4
@@ -8699,7 +8699,7 @@ func_0207FE9C: @ 0x0207FE9C
 	mov r0, r8
 	mov r1, r7
 	mov fp, r8
-	bl func_020816D4
+	bl NTSLengthSB
 	mvn r1, #0
 	cmp r0, r1
 	addeq sp, sp, #0x24
@@ -8751,7 +8751,7 @@ func_0207FE9C: @ 0x0207FE9C
 	orr r2, r3, r2
 	orr r2, sl, r2
 	str r2, [sp, #0x1c]
-	bl func_020816D4
+	bl NTSLengthSB
 	mov sl, r0
 	mvn r0, #0
 	cmp sl, r0
@@ -8830,7 +8830,7 @@ func_0208006C: @ 0x0208006C
 	poplt {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r0, sb, #1
 	sub r1, r8, #1
-	bl func_020816D4
+	bl NTSLengthSB
 	mov r5, r0
 	cmp r5, r4
 	addeq sp, sp, #0xc
@@ -8840,7 +8840,7 @@ func_0208006C: @ 0x0208006C
 	mov r0, sl
 	add r1, sb, #1
 	str r2, [sp, #4]
-	bl func_02081784
+	bl SBRefStr
 	str r0, [sp]
 	ldr r0, [sl, #8]
 	mov r1, fp
@@ -8893,7 +8893,7 @@ ProcessMainListData: @ 0x0208014C
 	cmp r6, r4
 	blt .L_0208052C
 	add r1, r7, r3
-	bl func_02080C0C
+	bl InitCryptKey
 	ldr r0, data_02080580
 	add r7, r7, r4
 	sub r6, r6, r4
@@ -8936,13 +8936,13 @@ ProcessMainListData: @ 0x0208014C
 	bne .L_020802A8
 	add r0, r7, #6
 	sub r1, r6, #6
-	bl func_020816D4
+	bl NTSLengthSB
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_0208052C
 	mov r0, r8
 	add r1, r7, #6
-	bl func_0208059C
+	bl SBSetLastListErrorPtr
 	ldr r0, data_02080584
 	ldr r3, [r8, #0x494]
 	ldr r2, [r0]
@@ -9009,7 +9009,7 @@ ProcessMainListData: @ 0x0208014C
 	blt .L_020803C4
 	add r0, r7, #1
 	sub r1, r6, #1
-	bl func_020816D4
+	bl NTSLengthSB
 	mov sb, r0
 	cmp sb, r4
 	beq .L_020803C4
@@ -9017,7 +9017,7 @@ ProcessMainListData: @ 0x0208014C
 	mov r0, r8
 	add r1, r7, #1
 	str r2, [sp, #4]
-	bl func_02081784
+	bl SBRefStr
 	str r0, [sp]
 	ldr r0, [r8, #8]
 	mov r1, r5
@@ -9063,13 +9063,13 @@ ProcessMainListData: @ 0x0208014C
 .L_02080430:
 	mov r0, r7
 	mov r1, r6
-	bl func_020816D4
+	bl NTSLengthSB
 	mov r5, r0
 	cmp r5, sb
 	beq .L_02080484
 	mov r0, r8
 	mov r1, r7
-	bl func_02081784
+	bl SBRefStr
 	ldr r1, [r4]
 	ldr r2, [r8, #0x480]
 	add r1, r1, #1
@@ -9174,8 +9174,8 @@ data_02080594: @ 0x02080594
 data_02080598: @ 0x02080598
 	.word 0x000004AF
 
-	arm_func_start func_0208059C
-func_0208059C: @ 0x0208059C
+	arm_func_start SBSetLastListErrorPtr
+SBSetLastListErrorPtr: @ 0x0208059C
 	str r1, [r0, #0x4ac]
 	bx lr
 
@@ -9192,7 +9192,7 @@ func_020805A4: @ 0x020805A4
 	poplt {r4, r5, r6, r7, r8, pc}
 	ldrb r7, [r5]
 	mov r0, r7
-	bl func_02080BE0
+	bl ServerSizeForFlags
 	mov r8, r0
 	cmp r4, r8
 	addlt sp, sp, #0x10
@@ -9213,7 +9213,7 @@ func_020805A4: @ 0x020805A4
 	beq .L_02080634
 	add r0, r5, r8
 	sub r1, r4, r8
-	bl func_02080B48
+	bl FullRulesPresent
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -9237,7 +9237,7 @@ func_020805A4: @ 0x020805A4
 	ldrh r2, [sp, #4]
 	ldr r1, [sp, #8]
 	mov r0, r6
-	bl func_0207E714
+	bl SBAllocServer
 	mov r7, r0
 	bl func_0207E6CC
 	cmp r0, #0
@@ -9254,7 +9254,7 @@ func_020805A4: @ 0x020805A4
 	mov r4, r0
 	mov r0, r6
 	mov r1, r7
-	bl func_02081A60
+	bl SBServerListAppendServer
 	mov r0, r4
 	add sp, sp, #0x10
 	pop {r4, r5, r6, r7, r8, pc}
@@ -9276,7 +9276,7 @@ func_020806D4: @ 0x020806D4
 	mov r1, r2
 	str r7, [sp]
 	ldr r6, [sp, #0x38]
-	bl func_0207E70C
+	bl SBServerSetFlags
 	ldr r0, [sp, #4]
 	add r8, r8, #5
 	ands r0, r0, #0x10
@@ -9317,7 +9317,7 @@ func_020806D4: @ 0x020806D4
 	ldrh r2, [sp, #0xa]
 	ldr r1, [sp, #0xc]
 	mov r0, sb
-	bl func_0207E700
+	bl SBServerSetPrivateAddr
 	ldr r0, [sp, #4]
 	ands r0, r0, #8
 	beq .L_020807E8
@@ -9546,7 +9546,7 @@ AllKeysPresent: @ 0x02080A38
 	bne .L_02080B14
 	mov r0, r7
 	mov r1, r6
-	bl func_020816D4
+	bl NTSLengthSB
 	cmp r0, sb
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -9585,8 +9585,8 @@ data_02080B40: @ 0x02080B40
 data_02080B44: @ 0x02080B44
 	.word 0x00000317
 
-	arm_func_start func_02080B48
-func_02080B48: @ 0x02080B48
+	arm_func_start FullRulesPresent
+FullRulesPresent: @ 0x02080B48
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -9595,7 +9595,7 @@ func_02080B48: @ 0x02080B48
 .L_02080B5C:
 	mov r0, r5
 	mov r1, r4
-	bl func_020816D4
+	bl NTSLengthSB
 	cmp r0, #0
 	addlt sp, sp, #4
 	movlt r0, #0
@@ -9604,7 +9604,7 @@ func_02080B48: @ 0x02080B48
 	add r5, r5, r0
 	mov r0, r5
 	mov r1, r4
-	bl func_020816D4
+	bl NTSLengthSB
 	cmp r0, #0
 	addlt sp, sp, #4
 	movlt r0, #0
@@ -9629,8 +9629,8 @@ func_02080B48: @ 0x02080B48
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02080BE0
-func_02080BE0: @ 0x02080BE0
+	arm_func_start ServerSizeForFlags
+ServerSizeForFlags: @ 0x02080BE0
 	mov r2, #5
 	ands r1, r0, #2
 	addne r2, r2, #4

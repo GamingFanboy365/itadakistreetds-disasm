@@ -32,8 +32,8 @@
 	.type DC_InvalidateRange, %function
 	.set DC_FlushRange, 0x020087B4
 	.type DC_FlushRange, %function
-	.set func_02009D90, 0x02009D90
-	.type func_02009D90, %function
+	.set MI_DmaFill32, 0x02009D90
+	.type MI_DmaFill32, %function
 	.set MIi_CpuClear32, 0x0200A520
 	.type MIi_CpuClear32, %function
 	.set _fadd, 0x0202C618
@@ -170,12 +170,12 @@
 	.type CasinoWin_ReadOneButtonKeys, %function
 	.set CasinoWin_HandleOneButtonCmd, 0x020558F8
 	.type CasinoWin_HandleOneButtonCmd, %function
-	.set func_0205C9B8, 0x0205C9B8
-	.type func_0205C9B8, %function
-	.set func_0205C9F0, 0x0205C9F0
-	.type func_0205C9F0, %function
-	.set func_0205CA30, 0x0205CA30
-	.type func_0205CA30, %function
+	.set NNS_FndCreateFrmHeapEx, 0x0205C9B8
+	.type NNS_FndCreateFrmHeapEx, %function
+	.set NNS_FndDestroyFrmHeap, 0x0205C9F0
+	.type NNS_FndDestroyFrmHeap, %function
+	.set NNS_FndFreeToFrmHeap, 0x0205CA30
+	.type NNS_FndFreeToFrmHeap, %function
 	.set func_020AE360, 0x020AE360
 	.type func_020AE360, %function
 	.set func_020AE44C, 0x020AE44C

@@ -117,7 +117,7 @@ ov06_func_0224E7FC: @ 0x0224E7FC
 	ldr r3, ov06_data_0224EB78
 	rsb r1, r0, #0x530
 	rsb r2, r2, #0
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, r4
 	add r2, r4, #0x3ac
 	mov r1, #0x10
@@ -136,7 +136,7 @@ ov06_func_0224E7FC: @ 0x0224E7FC
 	blt .L_0224E958
 	ldr r0, [r4, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x368
@@ -278,7 +278,7 @@ ov06_func_0224EB7C: @ 0x0224EB7C
 	ldr r3, ov06_data_0224EBBC
 	rsb r1, r0, #0x530
 	rsb r2, r2, #0
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224EBA0:
 	add r0, r5, r4, lsl #2
@@ -662,7 +662,7 @@ ov06_func_0224F0A8: @ 0x0224F0A8
 .L_0224F0D4:
 	ldr r0, [r6, #0x38]
 	mov r1, r4
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r5, r5, #1
 	cmp r5, #9
 	add r6, r6, #0x54
@@ -1118,7 +1118,7 @@ ov06_func_0224F630: @ 0x0224F630
 	bl func_02046554
 	mov r1, r0
 	add r0, r5, #0x1c
-	bl func_0205E8C8
+	bl NNS_G3dRenderObjInit
 	ldr r0, ov06_data_0224F774
 	mov r1, #0xa3
 	add r2, r5, #0x78
@@ -1408,10 +1408,10 @@ ov06_func_0224FA60: @ 0x0224FA60
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r0, ov06_data_0224FADC
-	bl func_0205F4A0
-	bl func_0205F35C
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
 	add r0, r4, #0x1c
 	bl NNS_G3dDraw
 	add sp, sp, #0x24

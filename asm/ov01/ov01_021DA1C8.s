@@ -360,13 +360,13 @@ ColleChara_HandleInput: @ 0x021DA62C
 	mov r1, r6
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r4, ov01_data_021DA96C
 	mov r0, #3
 	mov r1, r4
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	add r0, r5, #0xa00
 	ldrh r0, [r0, #0x48]
 	tst r0, #4
@@ -512,7 +512,7 @@ ColleChara_HandleInput: @ 0x021DA62C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	add r0, r5, #0xa00
 	ldrh r0, [r0, #0x48]
 	tst r0, #4
@@ -765,12 +765,12 @@ ov01_func_021DAB28: @ 0x021DAB28
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r1, ov01_data_021DACCC
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
-	bl func_02009D90
+	bl MI_DmaFill32
 	add r0, r5, #0xa00
 	ldrh r0, [r0, #0x48]
 	tst r0, #4
@@ -1724,7 +1724,7 @@ ov01_func_021DB880: @ 0x021DB880
 	moveq r1, #0
 	streq r1, [r0]
 	strne r2, [r0]
-	bl func_02004828
+	bl G3X_Reset
 	add r0, r5, #0xa00
 	ldrh r1, [r0, #0x48]
 	tst r1, #2
@@ -1871,8 +1871,8 @@ ov01_func_021DB880: @ 0x021DB880
 	bl Chara_Update
 	ldr r0, [r5, #0xa24]
 	bl Chara_Draw
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021DBAE4
 	mov r1, #2
 	str r1, [r0]
@@ -5286,7 +5286,7 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021DE714
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021DE99C
 	mov r1, #0
 	str r1, [r0]
@@ -5299,7 +5299,7 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov01_data_021DE99C
 	mov r4, #0
 	str r0, [r1]
@@ -5538,7 +5538,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	ldr r0, ov01_data_021DF970
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov01_data_021DF974
@@ -5548,7 +5548,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021DF978
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -5556,7 +5556,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	ldr r1, ov01_data_021DF978
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov01_data_021DF97C
 	ldr r4, [r0]
 	cmp r4, #0
@@ -7849,7 +7849,7 @@ ov01_data_021E0918: @ 0x021E0918
 	arm_func_start AvatarTradeWl_Draw3D
 AvatarTradeWl_Draw3D: @ 0x021E091C
 	push {r3, r4, r5, lr}
-	bl func_02004828
+	bl G3X_Reset
 	ldr r4, ov01_data_021E0990
 	mov r5, #0
 .L_021E092C:
@@ -7875,8 +7875,8 @@ AvatarTradeWl_Draw3D: @ 0x021E091C
 	cmp r5, #4
 	add r4, r4, #0x44
 	blo .L_021E0958
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov01_data_021E0998
 	mov r1, #2
 	str r1, [r0]
@@ -8954,8 +8954,8 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 	mov r1, #0
 	str r1, [r0, #0x18]
 .L_021E17A0:
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	bl func_020530A4
 	ldr r0, ov01_data_021E1834
 	bl MsgPanel_Destruct
@@ -8973,7 +8973,7 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r3, r4, r5, r6, r7, r8, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov01_data_021E1840
 	mov r1, #0
 	str r1, [r0]

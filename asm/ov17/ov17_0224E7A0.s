@@ -55,7 +55,7 @@ ov17_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x7b
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, r4
 	mov r1, #0x60
 	add r2, r4, #0x15c
@@ -76,7 +76,7 @@ ov17_func_0224E7FC: @ 0x0224E7FC
 	blt .L_0224E868
 	ldr r0, [r4, #0x38]
 	mov r1, #0
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x144
@@ -122,11 +122,11 @@ ov17_func_0224E7FC: @ 0x0224E7FC
 	ldr r1, ov17_data_0224E980
 	mov r2, #0
 	mov r3, #6
-	bl func_0205EB7C
+	bl NNS_G3dRenderObjSetCallBack
 	ldr r0, [r4, #0x38]
 	ldr r1, ov17_data_0224E984
 	add r0, r0, #0x40
-	bl func_02062B1C
+	bl NNS_G3dGetResDictIdxByName
 	ldr r1, ov17_data_0224E988
 	mov r2, #0
 	str r0, [r1]
@@ -160,7 +160,7 @@ ov17_func_0224E98C: @ 0x0224E98C
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x7b
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224E9AC:
 	add r0, r5, r4, lsl #2
@@ -258,14 +258,14 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	ldr r0, ov17_data_0224EBEC
 	add r3, sp, #8
 	ldm r0, {r0, r1, r2}
 	stm r3, {r0, r1, r2}
 	mov r0, r3
-	bl func_0205F4A0
-	bl func_0205F398
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushWVP
 	ldr r0, [r4, #0x158]
 	ldr r1, ov17_data_0224EBF0
 	lsl r0, r0, #0x10
@@ -304,7 +304,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	mov r0, #0x14
 	add r1, sp, #4
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	add r0, r4, #0x88
 	bl NNS_G3dDraw
 	mov r0, #0x1e
@@ -312,7 +312,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	mov r0, #0x14
 	add r1, sp, #0
 	mov r2, #1
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	add r0, r4, #0xdc
 	bl NNS_G3dDraw
 	add sp, sp, #0x38
@@ -352,7 +352,7 @@ ov17_func_0224EBFC: @ 0x0224EBFC
 .L_0224EC28:
 	ldr r0, [r6, #0x38]
 	mov r1, r4
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r5, r5, #1
 	cmp r5, #3
 	add r6, r6, #0x54
@@ -370,7 +370,7 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	mov r0, #1
 	mov r1, #0
 	mov r2, #9
-	bl func_020049E4
+	bl G3X_SetFog
 	mov r6, #0
 	mov fp, #0x3f800000
 	ldr r1, ov17_data_0224ED64
@@ -431,7 +431,7 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	strb r0, [r7], #1
 	blt .L_0224EC94
 	add r0, sp, #0
-	bl func_02004AB4
+	bl G3X_SetFogTable
 	add sp, sp, #0x20
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov17_data_0224ED60
@@ -466,7 +466,7 @@ ov17_func_0224ED70: @ 0x0224ED70
 	mov r0, #0x13
 	mov r2, #1
 	str r3, [sp]
-	bl func_020620F8
+	bl NNS_G3dGeBufferOP_N
 	mov r0, #0
 	str r0, [r4, #0x24]
 	strb r0, [r4, #0x92]

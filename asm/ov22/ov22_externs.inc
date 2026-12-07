@@ -1,11 +1,11 @@
-	.set func_020022E4, 0x020022E4
-	.type func_020022E4, %function
+	.set FX_Div, 0x020022E4
+	.type FX_Div, %function
 	.set FX_Sqrt, 0x020022F4
 	.type FX_Sqrt, %function
-	.set func_020029AC, 0x020029AC
-	.type func_020029AC, %function
-	.set func_02002A44, 0x02002A44
-	.type func_02002A44, %function
+	.set FX_SinFx64c, 0x020029AC
+	.type FX_SinFx64c, %function
+	.set FX_CosFx64c, 0x02002A44
+	.type FX_CosFx64c, %function
 	.set func_02002AD8, 0x02002AD8
 	.type func_02002AD8, %function
 	.set GX_SetGraphicsMode, 0x02003068
@@ -32,8 +32,8 @@
 	.type G2_GetBG1CharPtr, %function
 	.set G2x_SetBlendAlpha_, 0x020045F8
 	.type G2x_SetBlendAlpha_, %function
-	.set func_02004614, 0x02004614
-	.type func_02004614, %function
+	.set G2x_SetBlendBrightness_, 0x02004614
+	.type G2x_SetBlendBrightness_, %function
 	.set GX_LoadBG0Scr, 0x020055EC
 	.type GX_LoadBG0Scr, %function
 	.set GXS_LoadBG0Scr, 0x0200564C
@@ -66,8 +66,8 @@
 	.type DC_InvalidateRange, %function
 	.set DC_FlushRange, 0x020087B4
 	.type DC_FlushRange, %function
-	.set func_02009D90, 0x02009D90
-	.type func_02009D90, %function
+	.set MI_DmaFill32, 0x02009D90
+	.type MI_DmaFill32, %function
 	.set MI_CpuFill8, 0x0200A670
 	.type MI_CpuFill8, %function
 	.set sprintf, 0x02023550
@@ -200,12 +200,12 @@
 	.type CasinoWin_HandleChoiceCmd, %function
 	.set func_0205954C, 0x0205954C
 	.type func_0205954C, %function
-	.set func_0205C9B8, 0x0205C9B8
-	.type func_0205C9B8, %function
-	.set func_0205C9F0, 0x0205C9F0
-	.type func_0205C9F0, %function
-	.set func_0205CA30, 0x0205CA30
-	.type func_0205CA30, %function
+	.set NNS_FndCreateFrmHeapEx, 0x0205C9B8
+	.type NNS_FndCreateFrmHeapEx, %function
+	.set NNS_FndDestroyFrmHeap, 0x0205C9F0
+	.type NNS_FndDestroyFrmHeap, %function
+	.set NNS_FndFreeToFrmHeap, 0x0205CA30
+	.type NNS_FndFreeToFrmHeap, %function
 	.set func_020AE360, 0x020AE360
 	.type func_020AE360, %function
 	.set func_020AE44C, 0x020AE44C

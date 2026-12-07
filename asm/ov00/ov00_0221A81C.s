@@ -6183,7 +6183,7 @@ Ai_ChanceCardThread: @ 0x0221F870
 	add r0, sl, #0x1d4
 	mov r1, sl
 	add r0, r0, #0x800
-	bl func_020079DC
+	bl OS_KillThread
 .L_0221F8CC:
 	str r5, [sl, #0x2c]
 	mov r6, #0
@@ -6249,7 +6249,7 @@ Ai_ChanceCardThread: @ 0x0221F870
 	add r0, sl, #0x1d4
 	mov r1, sl
 	add r0, r0, #0x800
-	bl func_020079DC
+	bl OS_KillThread
 .L_0221F9B4:
 	mov r2, #0
 	sub r0, r2, #1
@@ -8201,7 +8201,7 @@ ov00_data_02220808: @ 0x02220808
 	add r0, sl, #0x1d4
 	mov r1, sl
 	add r0, r0, #0x800
-	bl func_020079DC
+	bl OS_KillThread
 	add sp, sp, #0x5c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov00_data_022216CC

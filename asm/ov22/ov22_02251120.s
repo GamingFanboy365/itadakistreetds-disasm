@@ -61,7 +61,7 @@ SceneCasino4_Init: @ 0x02251154
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_022511E4
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov22_data_02251424
 	mov r1, #0
 	str r1, [r0]
@@ -74,7 +74,7 @@ SceneCasino4_Init: @ 0x02251154
 	mov r1, #0x20000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov22_data_02251424
 	str r0, [r1]
 	mov r0, #3
@@ -1116,7 +1116,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, ov22_data_02252758
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov22_data_0225275C
@@ -1126,7 +1126,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov22_data_02252760
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1134,7 +1134,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r1, ov22_data_02252760
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	bl ext_arm_021DD714
 	cmp r0, #0
 	beq .L_022520E0
@@ -3210,7 +3210,7 @@ SceneCasino4_Exit: @ 0x0225395C
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov22_data_02253BC8
 	mov r1, #0
 	str r1, [r0]
@@ -3263,7 +3263,7 @@ ov22_func_02253BCC: @ 0x02253BCC
 	movlt r2, r0
 	ldr r0, ov22_data_02253C50
 	mov r1, #0x1f
-	bl func_02004614
+	bl G2x_SetBlendBrightness_
 	mov r0, #0
 	pop {r3, pc}
 	.global ov22_data_02253C48
@@ -3337,7 +3337,7 @@ ov22_func_02253CD4: @ 0x02253CD4
 	ldr r0, ov22_data_02253D14
 	ldr r2, [r1, #0xc4]
 	mov r1, #0x1f
-	bl func_02004614
+	bl G2x_SetBlendBrightness_
 	pop {r3, pc}
 	.global ov22_data_02253D10
 ov22_data_02253D10: @ 0x02253D10
@@ -3360,7 +3360,7 @@ ov22_func_02253D18: @ 0x02253D18
 	ldr r0, ov22_data_02253D54
 	ldr r2, [r1, #0xc4]
 	mov r1, #0x1f
-	bl func_02004614
+	bl G2x_SetBlendBrightness_
 	pop {r3, pc}
 	.global ov22_data_02253D50
 ov22_data_02253D50: @ 0x02253D50
@@ -4064,7 +4064,7 @@ ov22_func_0225459C: @ 0x0225459C
 	mov r7, r0
 	bl ov22_func_022547D0
 	mov r1, #0x5000
-	bl func_020022E4
+	bl FX_Div
 	mov r6, r0
 	cmp r6, #0x1000
 	ldr r1, [r7, #0x10]
@@ -4109,7 +4109,7 @@ ov22_func_0225459C: @ 0x0225459C
 	mov r0, r4
 	bl func_02002AD8
 	mov r4, r0
-	bl func_02002A44
+	bl FX_CosFx64c
 	asr r5, r6, #0x1f
 	umull r3, r2, r0, r6
 	mla r2, r0, r5, r2
@@ -4149,7 +4149,7 @@ ov22_func_0225459C: @ 0x0225459C
 	b .L_02254680
 .L_022546DC:
 	mov r0, r4
-	bl func_020029AC
+	bl FX_SinFx64c
 	umull r3, r2, r0, r6
 	mla r2, r0, r5, r2
 	mla r2, r1, r6, r2
@@ -5375,7 +5375,7 @@ ov22_func_022555F8: @ 0x022555F8
 	bl _ffix
 	mov r1, r0
 	mov r0, r5
-	bl func_020022E4
+	bl FX_Div
 	mov r2, #0x800
 	asr r1, r0, #0x1f
 	lsl r3, r1, #0x10

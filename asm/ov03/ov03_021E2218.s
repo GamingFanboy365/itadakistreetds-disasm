@@ -4944,7 +4944,7 @@ ov03_func_021E5C9C: @ 0x021E5C9C
 	bge .L_021E5CD8
 	rsb r1, r4, #6
 	mov r0, #0x7f
-	bl func_02002408
+	bl FX_DivS32
 .L_021E5CD8:
 	bl ov03_func_021E72BC
 	cmp r4, #2
@@ -4955,7 +4955,7 @@ ov03_func_021E5C9C: @ 0x021E5C9C
 	bge .L_021E5D04
 	rsb r1, r4, #6
 	mov r0, #0x200
-	bl func_02002408
+	bl FX_DivS32
 	sub r1, r0, #0x100
 .L_021E5D04:
 	ldr r0, ov03_data_021E5D14
@@ -5409,7 +5409,7 @@ ov03_func_021E6128: @ 0x021E6128
 	mov r1, sl
 	strb r0, [r7, #0x28]
 	mov r0, r5
-	bl func_02013AB8
+	bl WM_GetOtherElements
 	ldrb r8, [sp, #0x28]
 	ldr sb, [sp, #0x20]
 	cmp r8, #0
@@ -5543,7 +5543,7 @@ ov03_func_021E642C: @ 0x021E642C
 	strb r3, [r0, #0xe4c]
 	ldr r0, [r2]
 	add r0, r0, r1
-	bl func_02013684
+	bl WM_ReadStatus
 	ldr r0, ov03_data_021E64D0
 	ldr r0, [r0]
 	add r0, r0, #0x1600
@@ -5551,7 +5551,7 @@ ov03_func_021E642C: @ 0x021E642C
 	cmp r0, #2
 	beq .L_021E64B4
 	ldr r0, ov03_data_021E64D8
-	bl func_02013E00
+	bl WM_Reset
 	cmp r0, #2
 	addne sp, sp, #4
 	movne r0, #0
@@ -5561,7 +5561,7 @@ ov03_func_021E642C: @ 0x021E642C
 	ldr r0, ov03_data_021E64D4
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_02013684
+	bl WM_ReadStatus
 	ldr r0, ov03_data_021E64D0
 	ldr r0, [r0]
 	add r0, r0, #0x1600
@@ -5570,7 +5570,7 @@ ov03_func_021E642C: @ 0x021E642C
 	bne .L_021E6488
 .L_021E64B4:
 	ldr r0, ov03_data_021E64D8
-	bl func_02013E38
+	bl WM_End
 	cmp r0, #2
 	movne r0, #0
 	moveq r0, #1
@@ -5595,7 +5595,7 @@ ov03_func_021E64DC: @ 0x021E64DC
 	ldr r2, [r0]
 	ldr r0, ov03_data_021E6518
 	add r1, r2, r1
-	bl func_0201413C
+	bl WM_StartScanEx
 	cmp r0, #2
 	moveq r0, #1
 	movne r0, #0
@@ -5625,7 +5625,7 @@ ov03_func_021E651C: @ 0x021E651C
 	ldr r1, ov03_data_021E65F0
 	ldr r0, [r0]
 	mov r2, #3
-	bl func_02013DA4
+	bl WMi_InitializeEx
 	cmp r0, #2
 	addne sp, sp, #4
 	movne r0, #0
@@ -5635,7 +5635,7 @@ ov03_func_021E651C: @ 0x021E651C
 	ldr r0, ov03_data_021E65F4
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_02013684
+	bl WM_ReadStatus
 	ldr r0, ov03_data_021E65EC
 	ldr r5, [r0]
 	add r0, r5, #0x1600
@@ -5656,7 +5656,7 @@ ov03_func_021E651C: @ 0x021E651C
 	str r0, [lr]
 	add r0, r5, #0x1000
 	str r1, [r0, #0x648]
-	bl func_02013A24
+	bl WM_GetDispersionScanPeriod
 	ldr r1, ov03_data_021E65EC
 	ldr r1, [r1]
 	add r1, r1, #0x1600
@@ -5693,7 +5693,7 @@ ov03_func_021E6600: @ 0x021E6600
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 .L_021E661C:
-	bl func_020138E4
+	bl WM_GetAllowedChannel
 	cmp r0, #0x8000
 	bne .L_021E661C
 	ldr r0, ov03_data_021E6638
@@ -5853,7 +5853,7 @@ ov03_func_021E6728: @ 0x021E6728
 	mov r2, r4
 	add r0, r1, r8
 	add r1, r1, r6
-	bl func_02020630
+	bl MATH_CalcCRC16
 	ldr r1, [sb]
 	add r1, r1, r7, lsl #8
 	strh r0, [r1, #0xfe]
@@ -6696,7 +6696,7 @@ ov03_func_021E721C: @ 0x021E721C
 	str r0, [r1]
 	ldr r1, ov03_data_021E7268
 	add r0, r0, r2
-	bl func_02020508
+	bl MATHi_CRC16InitTableRev
 	ldr r0, ov03_data_021E7260
 	ldr r0, [r0]
 	bl DWCi_BACKUPlRead
@@ -8156,7 +8156,7 @@ ov03_func_021E844C: @ 0x021E844C
 	strb r3, [r0, #0xb84]
 	ldr r0, [r2]
 	add r0, r0, r1
-	bl func_02013684
+	bl WM_ReadStatus
 	ldr r0, ov03_data_021E8538
 	ldr r0, [r0]
 	add r0, r0, #0x1300
@@ -8164,7 +8164,7 @@ ov03_func_021E844C: @ 0x021E844C
 	cmp r0, #2
 	beq .L_021E84D4
 	ldr r0, ov03_data_021E8540
-	bl func_02013E00
+	bl WM_Reset
 	cmp r0, #2
 	addne sp, sp, #4
 	movne r0, #0
@@ -8174,7 +8174,7 @@ ov03_func_021E844C: @ 0x021E844C
 	ldr r0, ov03_data_021E853C
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_02013684
+	bl WM_ReadStatus
 	ldr r0, ov03_data_021E8538
 	ldr r0, [r0]
 	add r0, r0, #0x1300
@@ -8183,7 +8183,7 @@ ov03_func_021E844C: @ 0x021E844C
 	bne .L_021E84A8
 .L_021E84D4:
 	ldr r0, ov03_data_021E8540
-	bl func_02013E38
+	bl WM_End
 	cmp r0, #2
 	addne sp, sp, #4
 	movne r0, #0
@@ -8228,7 +8228,7 @@ ov03_func_021E8544: @ 0x021E8544
 	ldr r2, [r0]
 	ldr r0, ov03_data_021E8580
 	add r1, r2, r1
-	bl func_0201413C
+	bl WM_StartScanEx
 	cmp r0, #2
 	moveq r0, #1
 	movne r0, #0
@@ -8264,7 +8264,7 @@ ov03_func_021E8584: @ 0x021E8584
 	ldr r1, ov03_data_021E86F4
 	mov r0, r4
 	mov r2, #3
-	bl func_02013DA4
+	bl WMi_InitializeEx
 	cmp r0, #2
 	bne .L_021E86D8
 	ldr r5, ov03_data_021E86F0
@@ -8272,7 +8272,7 @@ ov03_func_021E8584: @ 0x021E8584
 .L_021E85E0:
 	ldr r0, [r5]
 	add r0, r0, r4
-	bl func_02013684
+	bl WM_ReadStatus
 	ldr ip, [r5]
 	add r0, ip, #0x1300
 	ldrh r0, [r0, #0xb8]
@@ -8292,7 +8292,7 @@ ov03_func_021E8584: @ 0x021E8584
 	str r0, [r5]
 	add r0, ip, #0x1000
 	str r1, [r0, #0x374]
-	bl func_02013A24
+	bl WM_GetDispersionScanPeriod
 	ldr r1, ov03_data_021E86F0
 	ldr r1, [r1]
 	add r1, r1, #0x1300
@@ -8437,7 +8437,7 @@ ov03_func_021E87C8: @ 0x021E87C8
 	strb r2, [r3, #0x1a]
 	ldr r1, [r1]
 	ldrsb r1, [r1, #0x1a]
-	bl func_02004684
+	bl G2x_ChangeBlendBrightness_
 	ldr r0, ov03_data_021E8818
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x1a]
@@ -8990,7 +8990,7 @@ ov03_func_021E8EB0: @ 0x021E8EB0
 	strb r2, [r3, #0x1a]
 	ldr r1, [r1]
 	ldrsb r1, [r1, #0x1a]
-	bl func_02004684
+	bl G2x_ChangeBlendBrightness_
 	ldr r1, ov03_data_021E8F04
 	mvn r0, #0xb
 	ldr r1, [r1]
@@ -9102,7 +9102,7 @@ ov03_func_021E8F8C: @ 0x021E8F8C
 	strb r2, [r3, #0x1e]
 	mov r1, #0x1f
 	mov r2, #0
-	bl func_02004614
+	bl G2x_SetBlendBrightness_
 	mov r0, #0
 	ldr r3, ov03_data_021E92C4
 	ldr r1, [sp, #0x10]
@@ -10312,7 +10312,7 @@ ov03_func_021EA020: @ 0x021EA020
 	mov r0, #3
 	bl ov03_func_021EB358
 	ldr r0, ov03_data_021EA078
-	bl func_02013E38
+	bl WM_End
 	cmp r0, #2
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -10461,7 +10461,7 @@ ov03_func_021EA1F4: @ 0x021EA1F4
 	mov r1, r0
 	add r0, r3, r2
 	add r2, r3, #0x1c00
-	bl func_02014DC0
+	bl WM_StepDataSharing
 	mov r4, r0
 	cmp r4, #7
 	bne .L_021EA244

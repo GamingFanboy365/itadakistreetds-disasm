@@ -14,8 +14,8 @@ InitHeapSection: @ 0x02068A58
 data_02068A64: @ 0x02068A64
 	.word NNS_FndInitList
 
-	arm_func_start func_02068A68
-func_02068A68: @ 0x02068A68
+	arm_func_start InitHeap
+InitHeap: @ 0x02068A68
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -24,27 +24,27 @@ func_02068A68: @ 0x02068A68
 	bl NNS_FndInitList
 	mov r0, r5
 	str r4, [r5]
-	bl func_02068A9C
+	bl NewSection
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02068A9C
-func_02068A9C: @ 0x02068A9C
+	arm_func_start NewSection
+NewSection: @ 0x02068A9C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5]
 	mov r1, #0x14
 	mov r2, #4
-	bl func_0205C9FC
+	bl NNS_FndAllocFromFrmHeapEx
 	movs r4, r0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
 	bl InitHeapSection
 	mov r1, r4
 	add r0, r5, #4
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
@@ -186,7 +186,7 @@ NNSi_SndArcLoadSeq: @ 0x02068C40
 	beq .L_02068CAC
 	mov r1, r6
 	mov r2, r5
-	bl func_02068F90
+	bl LoadSeq
 	cmp r0, #0
 	bne .L_02068CB0
 	mov r0, #6
@@ -215,7 +215,7 @@ NNSi_SndArcLoadSeqArc: @ 0x02068CC4
 	beq .L_02068D0C
 	mov r1, r5
 	mov r2, r4
-	bl func_02068FFC
+	bl LoadSeqArc
 	cmp r0, #0
 	bne .L_02068D10
 	mov r0, #7
@@ -246,7 +246,7 @@ NNSi_SndArcLoadBank: @ 0x02068D24
 	beq .L_02068D78
 	mov r1, sb
 	mov r2, fp
-	bl func_02069068
+	bl LoadBank
 	movs r6, r0
 	bne .L_02068D80
 	add sp, sp, #8
@@ -292,7 +292,7 @@ NNSi_SndArcLoadBank: @ 0x02068D24
 	mov r1, r6
 	mov r2, r7
 	lsr r3, r3, #8
-	bl func_02069458
+	bl LoadSingleWaves
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #9
@@ -339,12 +339,12 @@ NNSi_SndArcLoadWaveArc: @ 0x02068E64
 	beq .L_02068EB4
 	mov r2, r4
 	lsr r0, r0, #8
-	bl func_02069140
+	bl LoadWaveArcTable
 	b .L_02068EC0
 .L_02068EB4:
 	mov r2, r4
 	lsr r0, r0, #8
-	bl func_020690D4
+	bl LoadWaveArc
 .L_02068EC0:
 	cmp r0, #0
 	bne .L_02068EDC
@@ -404,8 +404,8 @@ NNSi_SndArcLoadFile: @ 0x02068EF0
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02068F90
-func_02068F90: @ 0x02068F90
+	arm_func_start LoadSeq
+LoadSeq: @ 0x02068F90
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -436,10 +436,10 @@ func_02068F90: @ 0x02068F90
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_02068FF8
 data_02068FF8: @ 0x02068FF8
-	.word func_020692A0
+	.word SeqDisposeCallback
 
-	arm_func_start func_02068FFC
-func_02068FFC: @ 0x02068FFC
+	arm_func_start LoadSeqArc
+LoadSeqArc: @ 0x02068FFC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -470,10 +470,10 @@ func_02068FFC: @ 0x02068FFC
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_02069064
 data_02069064: @ 0x02069064
-	.word func_020692A0
+	.word SeqDisposeCallback
 
-	arm_func_start func_02069068
-func_02069068: @ 0x02069068
+	arm_func_start LoadBank
+LoadBank: @ 0x02069068
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -504,10 +504,10 @@ func_02069068: @ 0x02069068
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_020690D0
 data_020690D0: @ 0x020690D0
-	.word func_020692C8
+	.word BankDisposeCallback
 
-	arm_func_start func_020690D4
-func_020690D4: @ 0x020690D4
+	arm_func_start LoadWaveArc
+LoadWaveArc: @ 0x020690D4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -538,10 +538,10 @@ func_020690D4: @ 0x020690D4
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0206913C
 data_0206913C: @ 0x0206913C
-	.word func_020692F8
+	.word WaveArcDisposeCallback
 
-	arm_func_start func_02069140
-func_02069140: @ 0x02069140
+	arm_func_start LoadWaveArcTable
+LoadWaveArcTable: @ 0x02069140
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -617,8 +617,8 @@ data_02069240: @ 0x02069240
 data_02069244: @ 0x02069244
 	.word WaveArcTableDisposeCallback
 
-	arm_func_start func_02069248
-func_02069248: @ 0x02069248
+	arm_func_start sndarc_loader_DisposeCallback
+sndarc_loader_DisposeCallback: @ 0x02069248
 	push {r3, r4, r5, r6, r7, lr}
 	movs r4, r1
 	mov r7, r0
@@ -643,27 +643,27 @@ func_02069248: @ 0x02069248
 	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_020692A0
-func_020692A0: @ 0x020692A0
+	arm_func_start SeqDisposeCallback
+SeqDisposeCallback: @ 0x020692A0
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r1, r2
 	mov r5, r0
 	mov r2, r3
-	bl func_02069248
+	bl sndarc_loader_DisposeCallback
 	mov r0, r5
 	add r1, r5, r4
 	bl SND_InvalidateSeqData
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020692C8
-func_020692C8: @ 0x020692C8
+	arm_func_start BankDisposeCallback
+BankDisposeCallback: @ 0x020692C8
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r1, r2
 	mov r5, r0
 	mov r2, r3
-	bl func_02069248
+	bl sndarc_loader_DisposeCallback
 	mov r0, r5
 	add r1, r5, r4
 	bl SND_InvalidateBankData
@@ -671,14 +671,14 @@ func_020692C8: @ 0x020692C8
 	bl SND_DestroyBank
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020692F8
-func_020692F8: @ 0x020692F8
+	arm_func_start WaveArcDisposeCallback
+WaveArcDisposeCallback: @ 0x020692F8
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r1, r2
 	mov r5, r0
 	mov r2, r3
-	bl func_02069248
+	bl sndarc_loader_DisposeCallback
 	mov r0, r5
 	add r1, r5, r4
 	bl SND_InvalidateWaveData
@@ -692,13 +692,13 @@ WaveArcTableDisposeCallback: @ 0x02069328
 	mov r1, r2
 	mov r4, r0
 	mov r2, r3
-	bl func_02069248
+	bl sndarc_loader_DisposeCallback
 	mov r0, r4
 	bl SND_DestroyWaveArc
 	pop {r4, pc}
 
-	arm_func_start func_02069348
-func_02069348: @ 0x02069348
+	arm_func_start SingleWaveDisposeCallback
+SingleWaveDisposeCallback: @ 0x02069348
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r2
 	mov r7, r0
@@ -719,8 +719,8 @@ func_02069348: @ 0x02069348
 	bl SND_InvalidateWaveData
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02069390
-func_02069390: @ 0x02069390
+	arm_func_start LoadSingleWave
+LoadSingleWave: @ 0x02069390
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
 	mov r7, r1
@@ -772,10 +772,10 @@ func_02069390: @ 0x02069390
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global data_02069454
 data_02069454: @ 0x02069454
-	.word func_02069348
+	.word SingleWaveDisposeCallback
 
-	arm_func_start func_02069458
-func_02069458: @ 0x02069458
+	arm_func_start LoadSingleWaves
+LoadSingleWaves: @ 0x02069458
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x1c
 	mov r8, r0
@@ -811,7 +811,7 @@ func_02069458: @ 0x02069458
 	mov r0, r8
 	mov r2, r5
 	mov r3, r4
-	bl func_02069390
+	bl LoadSingleWave
 	cmp r0, #0
 	addeq sp, sp, #0x1c
 	moveq r0, #0
@@ -890,7 +890,7 @@ NNS_SndArcPlayerStartSeq: @ 0x020695B4
 	ldrh r2, [r0, #4]
 	ldrb r3, [r0, #8]
 	mov r0, r5
-	bl func_020696EC
+	bl StartSeq
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
@@ -921,7 +921,7 @@ NNS_SndArcPlayerStartSeqEx: @ 0x020695FC
 	mov r1, r6
 	mov r3, r4
 	str ip, [sp, #4]
-	bl func_020696EC
+	bl StartSeq
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
@@ -960,8 +960,8 @@ NNS_SndArcPlayerStartSeqArc: @ 0x0206966C
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_020696EC
-func_020696EC: @ 0x020696EC
+	arm_func_start StartSeq
+StartSeq: @ 0x020696EC
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	mov r8, r2
@@ -1107,7 +1107,7 @@ NNS_SndArcStrmInit: @ 0x020698AC
 .L_020698FC:
 	mla r1, sb, r4, r5
 	mov r0, r6
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 	add sb, sb, #1
 .L_0206990C:
 	cmp sb, #8
@@ -1144,7 +1144,7 @@ NNS_SndArcStrmInit: @ 0x020698AC
 	bl NNS_SndArcStrmSetupPlayer
 	ldr r0, data_020699AC
 	mov r1, r8
-	bl func_0206A14C
+	bl CreateThread
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global data_02069994
 data_02069994: @ 0x02069994
@@ -1212,7 +1212,7 @@ NNS_SndArcStrmSetupPlayer: @ 0x020699B0
 	moveq r0, #0
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, sb
-	bl func_02069FF4
+	bl sndarc_stream_ForceStopStrm
 	str r4, [sb, #0x12c]
 	str r8, [sb, #0x130]
 .L_02069A58:
@@ -1227,7 +1227,7 @@ data_02069A70: @ 0x02069A70
 	.word 0x021C5E0C
 	.global data_02069A74
 data_02069A74: @ 0x02069A74
-	.word func_0206A2D8
+	.word sndarc_stream_DisposeCallback
 
 	arm_func_start NNS_SndArcStrmPrepare
 NNS_SndArcStrmPrepare: @ 0x02069A78
@@ -1251,7 +1251,7 @@ NNS_SndArcStrmPrepare: @ 0x02069A78
 	ldrb r2, [r1, #6]
 	ldrb r3, [r1, #5]
 	mov r0, r6
-	bl func_02069D34
+	bl PrepareStrm
 	add sp, sp, #0x18
 	pop {r4, r5, r6, pc}
 
@@ -1290,7 +1290,7 @@ NNS_SndArcStrmStopAll: @ 0x02069B14
 	beq .L_02069B40
 	mov r0, r5
 	mov r1, r6
-	bl func_02069F9C
+	bl StopStrm
 .L_02069B40:
 	add r4, r4, #1
 	cmp r4, #4
@@ -1331,7 +1331,7 @@ NNSi_SndArcStrmMain: @ 0x02069B7C
 	cmp r0, #0
 	bne .L_02069BB4
 	mov r0, r7
-	bl func_02069FF4
+	bl sndarc_stream_ForceStopStrm
 	b .L_02069C60
 .L_02069BB4:
 	lsl r0, r1, #0x1d
@@ -1378,7 +1378,7 @@ NNSi_SndArcStrmMain: @ 0x02069B7C
 	cmp r0, #0
 	beq .L_02069C60
 	mov r0, r7
-	bl func_02069FF4
+	bl sndarc_stream_ForceStopStrm
 .L_02069C60:
 	add r5, r5, #1
 	cmp r5, #4
@@ -1392,8 +1392,8 @@ data_02069C74: @ 0x02069C74
 data_02069C78: @ 0x02069C78
 	.word 0x020B36E8
 
-	arm_func_start func_02069C7C
-func_02069C7C: @ 0x02069C7C
+	arm_func_start AllocPlayer
+AllocPlayer: @ 0x02069C7C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r3, [r6]
@@ -1419,7 +1419,7 @@ func_02069C7C: @ 0x02069C7C
 	movlt r0, #0
 	poplt {r3, r4, r5, r6, r7, pc}
 	mov r0, r4
-	bl func_02069FF4
+	bl sndarc_stream_ForceStopStrm
 .L_02069CE0:
 	str r5, [r4, #0x150]
 	ldr r1, [r4, #0x110]
@@ -1434,8 +1434,8 @@ func_02069C7C: @ 0x02069C7C
 data_02069D04: @ 0x02069D04
 	.word 0x021C5E0C
 
-	arm_func_start func_02069D08
-func_02069D08: @ 0x02069D08
+	arm_func_start FreePlayer
+FreePlayer: @ 0x02069D08
 	ldr r2, [r0, #0x14c]
 	cmp r2, #0
 	movne r1, #0
@@ -1448,20 +1448,20 @@ func_02069D08: @ 0x02069D08
 	str r1, [r0, #0x110]
 	bx lr
 
-	arm_func_start func_02069D34
-func_02069D34: @ 0x02069D34
+	arm_func_start PrepareStrm
+PrepareStrm: @ 0x02069D34
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r6, r1
 	mov r1, r2
 	mov r2, r3
-	bl func_02069C7C
+	bl AllocPlayer
 	movs r4, r0
 	addeq sp, sp, #0x10
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
 	ldr r1, [r6]
-	bl func_0206AE18
+	bl SetupStreamFunction
 	ldr r1, [r6]
 	ldr r2, [r4, #0x160]
 	mov r0, r4
@@ -1469,7 +1469,7 @@ func_02069D34: @ 0x02069D34
 	cmp r0, #0
 	bne .L_02069D90
 	mov r0, r4
-	bl func_02069D08
+	bl FreePlayer
 	add sp, sp, #0x10
 	mov r0, #0
 	pop {r4, r5, r6, pc}
@@ -1555,14 +1555,14 @@ func_02069D34: @ 0x02069D34
 	mov r0, r4
 	mov r1, r6
 	str r3, [r4, #0x110]
-	bl func_0206A0F0
+	bl AllocChannel
 	cmp r0, #0
 	bne .L_02069EF0
 	ldr r1, [r4, #0x164]
 	mov r0, r4
 	blx r1
 	mov r0, r4
-	bl func_02069D08
+	bl FreePlayer
 	add sp, sp, #0x10
 	mov r0, #0
 	pop {r4, r5, r6, pc}
@@ -1586,12 +1586,12 @@ func_02069D34: @ 0x02069D34
 	cmp r0, #0
 	bne .L_02069F60
 	mov r0, r4
-	bl func_0206A128
+	bl FreeChannel
 	ldr r1, [r4, #0x164]
 	mov r0, r4
 	blx r1
 	mov r0, r4
-	bl func_02069D08
+	bl FreePlayer
 	add sp, sp, #0x10
 	mov r0, #0
 	pop {r4, r5, r6, pc}
@@ -1615,10 +1615,10 @@ data_02069F94: @ 0x02069F94
 	.word 0x10624DD3
 	.global data_02069F98
 data_02069F98: @ 0x02069F98
-	.word func_0206A374
+	.word sndarc_stream_StrmCallback
 
-	arm_func_start func_02069F9C
-func_02069F9C: @ 0x02069F9C
+	arm_func_start StopStrm
+StopStrm: @ 0x02069F9C
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, [r4, #0x110]
@@ -1626,12 +1626,12 @@ func_02069F9C: @ 0x02069F9C
 	lsl r1, r3, #0x1e
 	asrs r1, r1, #0x1f
 	bne .L_02069FC0
-	bl func_02069FF4
+	bl sndarc_stream_ForceStopStrm
 	pop {r4, pc}
 .L_02069FC0:
 	cmp r2, #0
 	bne .L_02069FD0
-	bl func_02069FF4
+	bl sndarc_stream_ForceStopStrm
 	pop {r4, pc}
 .L_02069FD0:
 	add r0, r4, #0xe8
@@ -1644,8 +1644,8 @@ func_02069F9C: @ 0x02069F9C
 	str r0, [r4, #0x150]
 	pop {r4, pc}
 
-	arm_func_start func_02069FF4
-func_02069FF4: @ 0x02069FF4
+	arm_func_start sndarc_stream_ForceStopStrm
+sndarc_stream_ForceStopStrm: @ 0x02069FF4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, data_0206A084
@@ -1674,7 +1674,7 @@ func_02069FF4: @ 0x02069FF4
 	blx r1
 .L_0206A054:
 	mov r0, r4
-	bl func_0206A08C
+	bl sndarc_stream_ShutdownPlayer
 	ldr r0, data_0206A084
 	bl OS_UnlockMutex
 	ldr r0, data_0206A088
@@ -1692,31 +1692,31 @@ data_0206A084: @ 0x0206A084
 data_0206A088: @ 0x0206A088
 	.word 0x021C5770
 
-	arm_func_start func_0206A08C
-func_0206A08C: @ 0x0206A08C
+	arm_func_start sndarc_stream_ShutdownPlayer
+sndarc_stream_ShutdownPlayer: @ 0x0206A08C
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x110]
 	lsl r1, r1, #0x1f
 	asrs r1, r1, #0x1f
 	popeq {r4, pc}
-	bl func_0206A128
+	bl FreeChannel
 	ldr r1, [r4, #0x164]
 	mov r0, r4
 	blx r1
 	ldr r0, data_0206A0E8
 	mov r1, r4
-	bl func_0206A1AC
+	bl RemoveCommandByPlayer
 	ldr r0, data_0206A0EC
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L_0206A0DC
 	mov r1, r4
 	add r0, r0, #0x4e0
-	bl func_0206A1AC
+	bl RemoveCommandByPlayer
 .L_0206A0DC:
 	mov r0, r4
-	bl func_02069D08
+	bl FreePlayer
 	pop {r4, pc}
 	.global data_0206A0E8
 data_0206A0E8: @ 0x0206A0E8
@@ -1725,8 +1725,8 @@ data_0206A0E8: @ 0x0206A0E8
 data_0206A0EC: @ 0x0206A0EC
 	.word 0x021C5770
 
-	arm_func_start func_0206A0F0
-func_0206A0F0: @ 0x0206A0F0
+	arm_func_start AllocChannel
+AllocChannel: @ 0x0206A0F0
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, [r4, #0x120]
@@ -1743,8 +1743,8 @@ func_0206A0F0: @ 0x0206A0F0
 	str r1, [r4, #0x120]
 	pop {r4, pc}
 
-	arm_func_start func_0206A128
-func_0206A128: @ 0x0206A128
+	arm_func_start FreeChannel
+FreeChannel: @ 0x0206A128
 	push {r3, lr}
 	ldr r1, [r0, #0x120]
 	cmp r1, #0
@@ -1755,8 +1755,8 @@ func_0206A128: @ 0x0206A128
 	bl NNS_SndStrmFreeChannel
 	pop {r3, pc}
 
-	arm_func_start func_0206A14C
-func_0206A14C: @ 0x0206A14C
+	arm_func_start CreateThread
+CreateThread: @ 0x0206A14C
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r2, #0x400
@@ -1782,10 +1782,10 @@ func_0206A14C: @ 0x0206A14C
 	pop {r4, pc}
 	.global data_0206A1A8
 data_0206A1A8: @ 0x0206A1A8
-	.word func_0206AFB0
+	.word StrmThread
 
-	arm_func_start func_0206A1AC
-func_0206A1AC: @ 0x0206A1AC
+	arm_func_start RemoveCommandByPlayer
+RemoveCommandByPlayer: @ 0x0206A1AC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -1806,9 +1806,9 @@ func_0206A1AC: @ 0x0206A1AC
 	bne .L_0206A204
 	mov r0, r8
 	mov r1, r5
-	bl func_0205BED0
+	bl NNS_FndRemoveListObject
 	mov r0, r5
-	bl func_0206A2AC
+	bl FreeCommandBuffer
 .L_0206A204:
 	mov r5, r6
 	cmp r6, #0
@@ -1818,8 +1818,8 @@ func_0206A1AC: @ 0x0206A1AC
 	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0206A21C
-func_0206A21C: @ 0x0206A21C
+	arm_func_start ReadCommandBuffer
+ReadCommandBuffer: @ 0x0206A21C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	bl OS_DisableInterrupts
@@ -1831,7 +1831,7 @@ func_0206A21C: @ 0x0206A21C
 	beq .L_0206A25C
 	mov r0, r6
 	mov r1, r5
-	bl func_0205BED0
+	bl NNS_FndRemoveListObject
 	ldr r1, [r5, #8]
 	ldr r0, [r1, #0x11c]
 	sub r0, r0, #1
@@ -1842,8 +1842,8 @@ func_0206A21C: @ 0x0206A21C
 	mov r0, r5
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0206A26C
-func_0206A26C: @ 0x0206A26C
+	arm_func_start AllocCommandBuffer
+AllocCommandBuffer: @ 0x0206A26C
 	push {r3, r4, r5, lr}
 	bl OS_DisableInterrupts
 	mov r4, r0
@@ -1854,7 +1854,7 @@ func_0206A26C: @ 0x0206A26C
 	beq .L_0206A298
 	ldr r0, data_0206A2A8
 	mov r1, r5
-	bl func_0205BED0
+	bl NNS_FndRemoveListObject
 .L_0206A298:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -1864,15 +1864,15 @@ func_0206A26C: @ 0x0206A26C
 data_0206A2A8: @ 0x0206A2A8
 	.word 0x021C577C
 
-	arm_func_start func_0206A2AC
-func_0206A2AC: @ 0x0206A2AC
+	arm_func_start FreeCommandBuffer
+FreeCommandBuffer: @ 0x0206A2AC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	bl OS_DisableInterrupts
 	mov r4, r0
 	ldr r0, data_0206A2D4
 	mov r1, r5
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
@@ -1880,8 +1880,8 @@ func_0206A2AC: @ 0x0206A2AC
 data_0206A2D4: @ 0x0206A2D4
 	.word 0x021C577C
 
-	arm_func_start func_0206A2D8
-func_0206A2D8: @ 0x0206A2D8
+	arm_func_start sndarc_stream_DisposeCallback
+sndarc_stream_DisposeCallback: @ 0x0206A2D8
 	push {r4, lr}
 	mov r4, r2
 	ldr r1, [r4, #0x12c]
@@ -1898,7 +1898,7 @@ func_0206A2D8: @ 0x0206A2D8
 	bl OS_LockMutex
 .L_0206A310:
 	mov r0, r4
-	bl func_02069FF4
+	bl sndarc_stream_ForceStopStrm
 	mov r0, #0
 	str r0, [r4, #0x12c]
 	str r0, [r4, #0x130]
@@ -1928,8 +1928,8 @@ data_0206A36C: @ 0x0206A36C
 data_0206A370: @ 0x0206A370
 	.word 0x021C5770
 
-	arm_func_start func_0206A374
-func_0206A374: @ 0x0206A374
+	arm_func_start sndarc_stream_StrmCallback
+sndarc_stream_StrmCallback: @ 0x0206A374
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r5, [sp, #0x2c]
 	mov sl, r0
@@ -1973,14 +1973,14 @@ func_0206A374: @ 0x0206A374
 .L_0206A408:
 	ldr r0, data_0206A4A0
 	mov r1, r6
-	bl func_0205BED0
+	bl NNS_FndRemoveListObject
 	ldr r1, [r5, #0x11c]
 	mov r0, r6
 	sub r1, r1, #1
 	str r1, [r5, #0x11c]
-	bl func_0206A2AC
+	bl FreeCommandBuffer
 .L_0206A428:
-	bl func_0206A26C
+	bl AllocCommandBuffer
 	mov r1, r0
 	str r5, [r1, #8]
 	str sl, [r1, #0xc]
@@ -2009,7 +2009,7 @@ func_0206A374: @ 0x0206A374
 	add r0, r4, #0x4e0
 	add r2, r2, #1
 	str r2, [r5, #0x11c]
-	bl func_0205BDC8
+	bl NNS_FndAppendListObject
 	add r0, r4, #0x4c0
 	bl OS_WakeupThread
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -2023,8 +2023,8 @@ data_0206A4A4: @ 0x0206A4A4
 data_0206A4A8: @ 0x0206A4A8
 	.word 0x021C5770
 
-	arm_func_start func_0206A4AC
-func_0206A4AC: @ 0x0206A4AC
+	arm_func_start OnDataEnd
+OnDataEnd: @ 0x0206A4AC
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -2056,7 +2056,7 @@ func_0206A4AC: @ 0x0206A4AC
 	blx r1
 	ldr r1, [r5]
 	mov r0, r4
-	bl func_0206AE18
+	bl SetupStreamFunction
 	ldr r1, [r5]
 	ldr r2, [r4, #0x160]
 	mov r0, r4
@@ -2113,8 +2113,8 @@ func_0206A4AC: @ 0x0206A4AC
 data_0206A5EC: @ 0x0206A5EC
 	.word 0x10624DD3
 
-	arm_func_start func_0206A5F0
-func_0206A5F0: @ 0x0206A5F0
+	arm_func_start MakeWaveData
+MakeWaveData: @ 0x0206A5F0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x40
 	str r0, [sp, #8]
@@ -2622,7 +2622,7 @@ func_0206A5F0: @ 0x0206A5F0
 	cmpne r0, #0
 	beq .L_0206AD48
 	ldr r0, [sp, #0x3c]
-	bl func_0206A4AC
+	bl OnDataEnd
 .L_0206AD48:
 	ldr r0, [sp, #0x30]
 	cmp r0, #0
@@ -2691,8 +2691,8 @@ data_0206AE10: @ 0x0206AE10
 data_0206AE14: @ 0x0206AE14
 	.word 0x021C5770
 
-	arm_func_start func_0206AE18
-func_0206AE18: @ 0x0206AE18
+	arm_func_start SetupStreamFunction
+SetupStreamFunction: @ 0x0206AE18
 	push {r4, lr}
 	mov r4, r0
 	mov r0, r1
@@ -2720,31 +2720,31 @@ func_0206AE18: @ 0x0206AE18
 	pop {r4, pc}
 	.global data_0206AE78
 data_0206AE78: @ 0x0206AE78
-	.word func_0206AE98
+	.word OpenFileStream
 	.global data_0206AE7C
 data_0206AE7C: @ 0x0206AE7C
-	.word func_0206AF0C
+	.word CloseFileStream
 	.global data_0206AE80
 data_0206AE80: @ 0x0206AE80
-	.word func_0206AF1C
+	.word ReadFileStream
 	.global data_0206AE84
 data_0206AE84: @ 0x0206AE84
-	.word func_0206AF54
+	.word CancelFileStream
 	.global data_0206AE88
 data_0206AE88: @ 0x0206AE88
-	.word func_0206AF64
+	.word OpenMemoryStream
 	.global data_0206AE8C
 data_0206AE8C: @ 0x0206AE8C
-	.word func_0206AF8C
+	.word CloseMemoryStream
 	.global data_0206AE90
 data_0206AE90: @ 0x0206AE90
-	.word func_0206AF90
+	.word ReadMemoryStream
 	.global data_0206AE94
 data_0206AE94: @ 0x0206AE94
-	.word func_0206AFAC
+	.word CancelMemoryStream
 
-	arm_func_start func_0206AE98
-func_0206AE98: @ 0x0206AE98
+	arm_func_start OpenFileStream
+OpenFileStream: @ 0x0206AE98
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -2775,8 +2775,8 @@ func_0206AE98: @ 0x0206AE98
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0206AF0C
-func_0206AF0C: @ 0x0206AF0C
+	arm_func_start CloseFileStream
+CloseFileStream: @ 0x0206AF0C
 	ldr ip, data_0206AF18
 	add r0, r0, #0x5c
 	bx ip
@@ -2784,8 +2784,8 @@ func_0206AF0C: @ 0x0206AF0C
 data_0206AF18: @ 0x0206AF18
 	.word FS_CloseFile
 
-	arm_func_start func_0206AF1C
-func_0206AF1C: @ 0x0206AF1C
+	arm_func_start ReadFileStream
+ReadFileStream: @ 0x0206AF1C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr ip, [r6, #0xa4]
@@ -2801,17 +2801,17 @@ func_0206AF1C: @ 0x0206AF1C
 	bl FS_ReadFile
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0206AF54
-func_0206AF54: @ 0x0206AF54
+	arm_func_start CancelFileStream
+CancelFileStream: @ 0x0206AF54
 	ldr ip, data_0206AF60
 	add r0, r0, #0x5c
 	bx ip
 	.global data_0206AF60
 data_0206AF60: @ 0x0206AF60
-	.word func_0200D8D4
+	.word FS_CancelFile
 
-	arm_func_start func_0206AF64
-func_0206AF64: @ 0x0206AF64
+	arm_func_start OpenMemoryStream
+OpenMemoryStream: @ 0x0206AF64
 	push {r4, lr}
 	mov r4, r0
 	mov r0, r1
@@ -2823,12 +2823,12 @@ func_0206AF64: @ 0x0206AF64
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_0206AF8C
-func_0206AF8C: @ 0x0206AF8C
+	arm_func_start CloseMemoryStream
+CloseMemoryStream: @ 0x0206AF8C
 	bx lr
 
-	arm_func_start func_0206AF90
-func_0206AF90: @ 0x0206AF90
+	arm_func_start ReadMemoryStream
+ReadMemoryStream: @ 0x0206AF90
 	push {r4, lr}
 	ldr r0, [r0, #0xa4]
 	mov r4, r2
@@ -2837,12 +2837,12 @@ func_0206AF90: @ 0x0206AF90
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_0206AFAC
-func_0206AFAC: @ 0x0206AFAC
+	arm_func_start CancelMemoryStream
+CancelMemoryStream: @ 0x0206AFAC
 	bx lr
 
-	arm_func_start func_0206AFB0
-func_0206AFB0: @ 0x0206AFB0
+	arm_func_start StrmThread
+StrmThread: @ 0x0206AFB0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r4, r6, #0xc8
@@ -2853,16 +2853,16 @@ func_0206AFB0: @ 0x0206AFB0
 	add r0, r4, #0x400
 	bl OS_LockMutex
 	add r0, r6, #0x4e0
-	bl func_0206A21C
+	bl ReadCommandBuffer
 	movs r5, r0
 	bne .L_0206AFE8
 	add r0, r4, #0x400
 	bl OS_UnlockMutex
 	b .L_0206AFBC
 .L_0206AFE8:
-	bl func_0206A5F0
+	bl MakeWaveData
 	mov r0, r5
-	bl func_0206A2AC
+	bl FreeCommandBuffer
 	add r0, r4, #0x400
 	bl OS_UnlockMutex
 	b .L_0206AFC4
@@ -2961,7 +2961,7 @@ func_0206B0E4: @ 0x0206B0E4
 	ldr r1, [r4, #0x1c]
 	cmp r1, #0
 	bne .L_0206B128
-	bl func_02089D80
+	bl DWCi_GsFree
 .L_0206B128:
 	mov r0, r4
 	mov r1, #0
@@ -3005,7 +3005,7 @@ func_0206B150: @ 0x0206B150
 .L_0206B184:
 	ldr r0, [r4]
 	ldr r0, [r0, r6, lsl #2]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r5]
 	add r6, r6, #1
 	cmp r6, r0
@@ -3013,7 +3013,7 @@ func_0206B150: @ 0x0206B150
 .L_0206B1A0:
 	ldr r0, data_0206B1CC
 	ldr r0, [r0]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r2, data_0206B1CC
 	mov r3, #0
 	ldr r1, data_0206B1D4
@@ -3136,17 +3136,17 @@ func_0206B258: @ 0x0206B258
 	popge {r4, pc}
 	bl func_0206B148
 	ldr r0, [r4, #0x14]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0x18]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0x24]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0x28]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0x108]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0x15c]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0x48]
 	mvn r1, #0
 	cmp r0, r1
@@ -3177,7 +3177,7 @@ func_0206B258: @ 0x0206B258
 	cmp r0, #0
 	beq .L_0206B3D0
 	ldr r0, [r4, #0x13c]
-	bl func_0206B588
+	bl ghiFreePost
 	mov r0, #0
 	str r0, [r4, #0x13c]
 .L_0206B3D0:
@@ -3240,7 +3240,7 @@ func_0206B43C: @ 0x0206B43C
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_0206B480
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, data_0206B4A0
 	mov r1, #0
 	str r1, [r0]
@@ -3292,7 +3292,7 @@ func_0206B4A4: @ 0x0206B4A4
 	ldr r1, [r0, #0x10]
 	cmp r1, #0
 	popeq {r4, r5, r6, pc}
-	bl func_0206B588
+	bl ghiFreePost
 	mov r0, #0
 	str r0, [r6, #0x13c]
 	pop {r4, r5, r6, pc}
@@ -3334,14 +3334,14 @@ data_0206B580: @ 0x0206B580
 data_0206B584: @ 0x0206B584
 	.word 0x00000269
 
-	arm_func_start func_0206B588
-func_0206B588: @ 0x0206B588
+	arm_func_start ghiFreePost
+ghiFreePost: @ 0x0206B588
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
 	bl ArrayFree
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	pop {r4, pc}
 
 	arm_func_start func_0206B5A4
@@ -3387,7 +3387,7 @@ func_0206B5AC: @ 0x0206B5AC
 	ldm sp!, {pc}
 .L_0206B628:
 	mov r2, #1
-	bl func_0206CD4C
+	bl gpiSendBuddyMessage
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_0206B638
@@ -3847,7 +3847,7 @@ func_0206BB58: @ 0x0206BB58
 	cmp r0, #0
 	bgt .L_0206BC28
 	ldr r0, [r1, #0x10]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0x10]
@@ -3857,7 +3857,7 @@ func_0206BB58: @ 0x0206BB58
 	beq .L_0206BC28
 	ldr r1, [sp]
 	mov r0, r4
-	bl func_02073888
+	bl gpiRemoveProfile
 .L_0206BC28:
 	mov r0, #0
 	add sp, sp, #4
@@ -3894,7 +3894,7 @@ func_0206BC38: @ 0x0206BC38
 	mov r0, #2
 	ldm sp!, {pc}
 .L_0206BC94:
-	bl func_0206CC6C
+	bl gpiAuthBuddyRequest
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_0206BCA0
@@ -4433,7 +4433,7 @@ func_0206C2C8: @ 0x0206C2C8
 	cmp r8, #0
 	beq .L_0206C354
 	mov r0, fp
-	bl func_0209A18C
+	bl msleep
 .L_0206C354:
 	cmp r8, #0
 	bne .L_0206C318
@@ -4442,7 +4442,7 @@ func_0206C2C8: @ 0x0206C2C8
 	add r1, sp, #0
 	mov r0, sl
 	mov r2, #1
-	bl func_02071F20
+	bl gpiFindOperationByID
 	cmp r0, #0
 	ldrne r0, [sp]
 	movne r1, #4
@@ -4467,7 +4467,7 @@ func_0206C2C8: @ 0x0206C2C8
 	cmp r6, #0
 	bne .L_0206C3D4
 	mov r0, sl
-	bl func_02072A44
+	bl gpiProcessPeers
 	mov r6, r0
 .L_0206C3D4:
 	cmp r6, #0
@@ -4492,7 +4492,7 @@ func_0206C2C8: @ 0x0206C2C8
 	mov r0, sl
 	ldr r2, [r1, #0x20]
 	str r2, [sp]
-	bl func_02071F6C
+	bl gpiRemoveOperation
 .L_0206C428:
 	ldr r1, [sp]
 	cmp r1, #0
@@ -4546,7 +4546,7 @@ func_0206C480: @ 0x0206C480
 .L_0206C4B8:
 	mov r0, r5
 	add r1, r4, #0x1f4
-	bl func_020710E0
+	bl gpiAddLocalInfo
 	ldr r0, data_0206C77C
 	str sl, [sp]
 	str r0, [sp, #4]
@@ -4609,7 +4609,7 @@ func_0206C480: @ 0x0206C480
 	ldr r1, [r4, #0x1f0]
 	ldr r0, [r4, #0x1ec]
 	add r1, r1, #1
-	bl func_02089D98
+	bl DWCi_GsRealloc
 	cmp r0, #0
 	bne .L_0206C5D8
 	ldr r1, data_0206C78C
@@ -4648,7 +4648,7 @@ func_0206C480: @ 0x0206C480
 	mov r0, r5
 	add r1, sp, #0x10
 	mov r2, r7
-	bl func_02071F20
+	bl gpiFindOperationByID
 	cmp r0, #0
 	bne .L_0206C668
 	ldr r1, data_0206C794
@@ -4683,7 +4683,7 @@ func_0206C480: @ 0x0206C480
 	bne .L_0206C6E0
 	mov r1, r7
 	mov r0, r5
-	bl func_0206CF30
+	bl gpiProcessRecvBuddyMessage
 	cmp r0, #0
 	beq .L_0206C704
 	add sp, sp, #0x1c
@@ -4725,7 +4725,7 @@ func_0206C480: @ 0x0206C480
 	movs r7, r0
 	beq .L_0206C768
 	mov r0, r6
-	bl func_0209A18C
+	bl msleep
 .L_0206C768:
 	cmp r7, #0
 	bne .L_0206C4B8
@@ -4783,13 +4783,13 @@ func_0206C7A8: @ 0x0206C7A8
 	str r1, [r4, #0x1e8]
 	str r1, [r4, #0x1e0]
 	ldr r0, [r4, #0x1dc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x1dc]
 	str r0, [r4, #0x1dc]
 	str r0, [r4, #0x1f0]
 	ldr r0, [r4, #0x1ec]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x1ec]
 	str r0, [r4, #0x1ec]
@@ -4797,7 +4797,7 @@ func_0206C7A8: @ 0x0206C7A8
 	str r0, [r4, #0x200]
 	str r0, [r4, #0x1f8]
 	ldr r0, [r4, #0x1f4]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x1f4]
 	str r0, [r4, #0x1f4]
@@ -4805,7 +4805,7 @@ func_0206C7A8: @ 0x0206C7A8
 	str r0, [r4, #0x44c]
 	str r0, [r4, #0x444]
 	ldr r0, [r4, #0x440]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x440]
 	str r0, [r4, #0x440]
@@ -4813,7 +4813,7 @@ func_0206C7A8: @ 0x0206C7A8
 	str r0, [r4, #0x45c]
 	str r0, [r4, #0x454]
 	ldr r0, [r4, #0x450]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x450]
 	str r0, [r4, #0x450]
@@ -4826,7 +4826,7 @@ func_0206C7A8: @ 0x0206C7A8
 	beq .L_0206C89C
 .L_0206C888:
 	mov r0, r5
-	bl func_02071F6C
+	bl gpiRemoveOperation
 	ldr r1, [r4, #0x424]
 	cmp r1, #0
 	bne .L_0206C888
@@ -4836,7 +4836,7 @@ func_0206C7A8: @ 0x0206C7A8
 	ldr r1, data_0206C8E8
 	mov r0, r5
 	str r2, [r4, #0x430]
-	bl func_02073774
+	bl gpiProfileMap
 	mov r0, #0
 	str r0, [r4, #0x19c]
 	str r0, [r4, #0x1a0]
@@ -4852,10 +4852,10 @@ func_0206C7A8: @ 0x0206C7A8
 	pop {r4, r5, pc}
 	.global data_0206C8E8
 data_0206C8E8: @ 0x0206C8E8
-	.word func_0206C8EC
+	.word gpiResetProfile
 
-	arm_func_start func_0206C8EC
-func_0206C8EC: @ 0x0206C8EC
+	arm_func_start gpiResetProfile
+gpiResetProfile: @ 0x0206C8EC
 	mov r0, #0
 	str r0, [r1, #8]
 	str r0, [r1, #0x10]
@@ -4873,13 +4873,13 @@ func_0206C908: @ 0x0206C908
 	mov r1, #1
 	bl func_0206E8DC
 	ldr r0, [r4, #0x460]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x460]
 	ldr r0, [r4, #0x428]
 	bl TableFree
 	mov r0, r4
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5]
 	add sp, sp, #4
@@ -4895,7 +4895,7 @@ func_0206C950: @ 0x0206C950
 	mov r0, #0x490
 	mov r5, r1
 	mov r4, r2
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	str r0, [sp]
 	cmp r0, #0
 	addeq sp, sp, #8
@@ -4927,7 +4927,7 @@ func_0206C950: @ 0x0206C950
 	cmp r0, #0
 	bne .L_0206CA08
 	ldr r0, [sp]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [sp]
 	add sp, sp, #8
@@ -4963,7 +4963,7 @@ func_0206C950: @ 0x0206C950
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 .L_0206CA74:
-	bl func_0209A188
+	bl SocketStartUp
 	bl current_time
 	bl func_02023714
 	ldr r1, [sp]
@@ -5033,7 +5033,7 @@ gpiDeleteBuddy: @ 0x0206CA98
 	ldr r0, [sp]
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #8]
@@ -5041,14 +5041,14 @@ gpiDeleteBuddy: @ 0x0206CA98
 	ldr r0, [sp]
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0xc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [sp]
 	mov r1, #0
 	ldr r0, [r0, #8]
 	str r1, [r0, #0xc]
 	ldr r0, [sp]
 	ldr r0, [r0, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #8]
@@ -5058,7 +5058,7 @@ gpiDeleteBuddy: @ 0x0206CA98
 	beq .L_0206CBD8
 	ldr r1, [sp]
 	mov r0, r6
-	bl func_02073888
+	bl gpiRemoveProfile
 .L_0206CBD8:
 	ldr r0, [r5, #0x430]
 	sub r0, r0, #1
@@ -5075,7 +5075,7 @@ gpiDeleteBuddy: @ 0x0206CA98
 	ldr r1, data_0206CC44
 	mov r0, r6
 	mov r2, r4
-	bl func_02073774
+	bl gpiProfileMap
 .L_0206CC14:
 	mov r0, #0
 	add sp, sp, #8
@@ -5109,10 +5109,10 @@ data_0206CC40: @ 0x0206CC40
 	.word 0x020BFEA0
 	.global data_0206CC44
 data_0206CC44: @ 0x0206CC44
-	.word func_0206CC48
+	.word gpiFixBuddyIndices
 
-	arm_func_start func_0206CC48
-func_0206CC48: @ 0x0206CC48
+	arm_func_start gpiFixBuddyIndices
+gpiFixBuddyIndices: @ 0x0206CC48
 	ldr r1, [r1, #8]
 	cmp r1, #0
 	beq .L_0206CC64
@@ -5124,8 +5124,8 @@ func_0206CC48: @ 0x0206CC48
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_0206CC6C
-func_0206CC6C: @ 0x0206CC6C
+	arm_func_start gpiAuthBuddyRequest
+gpiAuthBuddyRequest: @ 0x0206CC6C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -5153,7 +5153,7 @@ func_0206CC6C: @ 0x0206CC6C
 	pop {r4, r5, pc}
 .L_0206CCCC:
 	mov r0, r4
-	bl func_0206D944
+	bl gpiSendAuthBuddyRequest
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r4, r5, pc}
@@ -5169,7 +5169,7 @@ func_0206CC6C: @ 0x0206CC6C
 	cmp r0, #0
 	bgt .L_0206CD3C
 	ldr r0, [r1, #0x10]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [sp]
 	mov r1, #0
 	str r1, [r0, #0x10]
@@ -5179,7 +5179,7 @@ func_0206CC6C: @ 0x0206CC6C
 	beq .L_0206CD3C
 	ldr r1, [sp]
 	mov r0, r4
-	bl func_02073888
+	bl gpiRemoveProfile
 .L_0206CD3C:
 	mov r0, #0
 	add sp, sp, #4
@@ -5188,15 +5188,15 @@ func_0206CC6C: @ 0x0206CC6C
 data_0206CD48: @ 0x0206CD48
 	.word 0x020BFE44
 
-	arm_func_start func_0206CD4C
-func_0206CD4C: @ 0x0206CD4C
+	arm_func_start gpiSendBuddyMessage
+gpiSendBuddyMessage: @ 0x0206CD4C
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02072A08
+	bl gpiGetConnectedPeer
 	movs r8, r0
 	bne .L_0206CE24
 	add r2, sp, #0
@@ -5217,14 +5217,14 @@ func_0206CD4C: @ 0x0206CD4C
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_0206CE48
+	bl gpiSendServerBuddyMessage
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0206CDC0:
 	mov r0, r7
 	mov r1, r6
 	mov r2, #1
-	bl func_0207295C
+	bl gpiAddPeer
 	movs r8, r0
 	addeq sp, sp, #8
 	moveq r0, #1
@@ -5235,7 +5235,7 @@ func_0206CD4C: @ 0x0206CD4C
 	bne .L_0206CE0C
 	mov r0, r7
 	mov r1, r8
-	bl func_020728F8
+	bl gpiPeerGetSig
 	cmp r0, #0
 	beq .L_0206CE24
 	add sp, sp, #8
@@ -5243,7 +5243,7 @@ func_0206CD4C: @ 0x0206CD4C
 .L_0206CE0C:
 	mov r0, r7
 	mov r1, r8
-	bl func_02072760
+	bl gpiPeerStartConnect
 	cmp r0, #0
 	addne sp, sp, #8
 	popne {r4, r5, r6, r7, r8, pc}
@@ -5258,8 +5258,8 @@ func_0206CD4C: @ 0x0206CD4C
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0206CE48
-func_0206CE48: @ 0x0206CE48
+	arm_func_start gpiSendServerBuddyMessage
+gpiSendServerBuddyMessage: @ 0x0206CE48
 	push {r4, r5, r6, r7, lr}
 	ldr ip, data_0206CF14
 	sub sp, sp, ip
@@ -5333,8 +5333,8 @@ data_0206CF28: @ 0x0206CF28
 data_0206CF2C: @ 0x0206CF2C
 	.word 0x020BFE80
 
-	arm_func_start func_0206CF30
-func_0206CF30: @ 0x0206CF30
+	arm_func_start gpiProcessRecvBuddyMessage
+gpiProcessRecvBuddyMessage: @ 0x0206CF30
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr ip, data_0206D900
 	sub sp, sp, ip
@@ -5434,7 +5434,7 @@ func_0206CF30: @ 0x0206CF30
 	str r0, [sp, #0xc]
 	beq .L_0206D8F0
 	mov r0, #0xc
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r5, r0
 	bne .L_0206D0CC
 	ldr r1, data_0206D914
@@ -5468,7 +5468,7 @@ func_0206CF30: @ 0x0206CF30
 	add r0, sp, #0x38
 	bl strlen
 	add r0, r0, #1
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	str r0, [r5, #8]
 	ldr r0, [r5, #8]
 	cmp r0, #0
@@ -5493,7 +5493,7 @@ func_0206CF30: @ 0x0206CF30
 	mov r0, sl
 	mov r3, r5
 	ldm r1, {r1, r2}
-	bl func_0206E73C
+	bl gpiAddCallback
 	cmp r0, #0
 	beq .L_0206D8F0
 	ldr ip, data_0206D900
@@ -5571,11 +5571,11 @@ func_0206CF30: @ 0x0206CF30
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0206D2A4:
 	ldr r0, [r5, #0x10]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5, #0x10]
 	add r0, r4, #8
-	bl func_0209A144
+	bl goastrdup
 	str r0, [r5, #0x10]
 	ldr r0, [r5, #0x14]
 	add r0, r0, #1
@@ -5587,7 +5587,7 @@ func_0206CF30: @ 0x0206CF30
 	str r0, [sp, #0x24]
 	beq .L_0206D8F0
 	ldr r0, data_0206D920
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	bne .L_0206D310
 	ldr r1, data_0206D914
@@ -5612,7 +5612,7 @@ func_0206CF30: @ 0x0206CF30
 	mov r0, sl
 	mov r3, r4
 	ldm r1, {r1, r2}
-	bl func_0206E73C
+	bl gpiAddCallback
 	cmp r0, #0
 	beq .L_0206D8F0
 	ldr ip, data_0206D900
@@ -5636,7 +5636,7 @@ func_0206CF30: @ 0x0206CF30
 	cmp r0, #0
 	bne .L_0206D404
 	mov r0, #0x18
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	str r0, [r5, #8]
 	ldr r2, [r5, #8]
 	cmp r2, #0
@@ -5709,7 +5709,7 @@ func_0206CF30: @ 0x0206CF30
 	bl atol
 	str r0, [r7, #4]
 	ldr r0, [r7, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	add r2, sp, #0x1000
 	str r0, [r7, #8]
@@ -5725,7 +5725,7 @@ func_0206CF30: @ 0x0206CF30
 	strbeq r1, [r0, #0x30]
 	add r0, sp, #0x1000
 	add r0, r0, #0x38
-	bl func_0209A144
+	bl goastrdup
 	str r0, [r7, #8]
 	ldr r0, [r7, #8]
 	cmp r0, #0
@@ -5739,7 +5739,7 @@ func_0206CF30: @ 0x0206CF30
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0206D520:
 	ldr r0, [r7, #0xc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	add r2, sp, #0x1000
 	mov r4, #0
 	ldr r1, data_0206D930
@@ -5755,7 +5755,7 @@ func_0206CF30: @ 0x0206CF30
 	strbeq r1, [r0, #0x30]
 	add r0, sp, #0x1000
 	add r0, r0, #0x38
-	bl func_0209A144
+	bl goastrdup
 	str r0, [r7, #0xc]
 	ldr r0, [r7, #0xc]
 	cmp r0, #0
@@ -5830,7 +5830,7 @@ func_0206CF30: @ 0x0206CF30
 	str r0, [sp, #0x1c]
 	beq .L_0206D8F0
 	mov r0, #0xc
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r3, r0
 	bne .L_0206D6AC
 	ldr r1, data_0206D914
@@ -5852,7 +5852,7 @@ func_0206CF30: @ 0x0206CF30
 	add r1, sp, #0x18
 	mov r0, sl
 	ldm r1, {r1, r2}
-	bl func_0206E73C
+	bl gpiAddCallback
 	cmp r0, #0
 	beq .L_0206D8F0
 	ldr ip, data_0206D900
@@ -5938,7 +5938,7 @@ func_0206CF30: @ 0x0206CF30
 	str r0, [sp, #0x14]
 	beq .L_0206D8F0
 	mov r0, #0x108
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r5, r0
 	bne .L_0206D844
 	ldr r1, data_0206D914
@@ -5962,7 +5962,7 @@ func_0206CF30: @ 0x0206CF30
 	mov r0, sl
 	mov r3, r5
 	ldm r1, {r1, r2}
-	bl func_0206E73C
+	bl gpiAddCallback
 	cmp r0, #0
 	beq .L_0206D8F0
 	ldr ip, data_0206D900
@@ -5993,7 +5993,7 @@ func_0206CF30: @ 0x0206CF30
 	mov r0, sl
 	mov r1, r8
 	mov r2, #0x67
-	bl func_0206CD4C
+	bl gpiSendBuddyMessage
 .L_0206D8F0:
 	mov r0, #0
 	ldr ip, data_0206D900
@@ -6051,8 +6051,8 @@ data_0206D93C: @ 0x0206D93C
 data_0206D940: @ 0x0206D940
 	.word 0x020BFF5C
 
-	arm_func_start func_0206D944
-func_0206D944: @ 0x0206D944
+	arm_func_start gpiSendAuthBuddyRequest
+gpiSendAuthBuddyRequest: @ 0x0206D944
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r4, [r6]
@@ -6415,7 +6415,7 @@ gpiRecvToBuffer: @ 0x0206DD14
 	mov r7, r0
 	add r1, r0, #1
 	mov r0, sb
-	bl func_02089D98
+	bl DWCi_GsRealloc
 	movs sb, r0
 	bne .L_0206DE18
 	ldr r1, data_0206DF30
@@ -6840,7 +6840,7 @@ gpiAppendStringToBufferLen: @ 0x0206E2B4
 	add r5, r5, r0
 	mov r0, r4
 	add r1, r5, #1
-	bl func_02089D98
+	bl DWCi_GsRealloc
 	movs r4, r0
 	bne .L_0206E374
 	ldr r1, data_0206E3B8
@@ -6898,7 +6898,7 @@ gpiAppendCharToBuffer: @ 0x0206E3BC
 	bne .L_0206E420
 	add r5, r5, #0x800
 	add r1, r5, #1
-	bl func_02089D98
+	bl DWCi_GsRealloc
 	cmp r0, #0
 	bne .L_0206E420
 	ldr r1, data_0206E454
@@ -7034,7 +7034,7 @@ gpiCallCallback: @ 0x0206E548
 	bne .L_0206E5D0
 	ldr r0, [r7, #8]
 	ldr r0, [r0, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r7, #8]
 	mov r1, #0
 	str r1, [r0, #8]
@@ -7052,12 +7052,12 @@ gpiCallCallback: @ 0x0206E548
 .L_0206E5F4:
 	ldr r0, [r5, #0x3c]
 	ldr r0, [r0, r6, lsl #2]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r5, #0x3c]
 	str r4, [r0, r6, lsl #2]
 	ldr r0, [r5, #0x40]
 	ldr r0, [r0, r6, lsl #2]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r5, #0x40]
 	str r8, [r0, r6, lsl #2]
 	ldr r0, [r5, #0x38]
@@ -7066,11 +7066,11 @@ gpiCallCallback: @ 0x0206E548
 	blt .L_0206E5F4
 .L_0206E62C:
 	ldr r0, [r5, #0x3c]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5, #0x3c]
 	ldr r0, [r5, #0x40]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5, #0x40]
 	b .L_0206E714
@@ -7079,7 +7079,7 @@ gpiCallCallback: @ 0x0206E548
 	bne .L_0206E670
 	ldr r4, [r7, #8]
 	ldr r0, [r4, #0xc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0xc]
 	b .L_0206E714
@@ -7090,7 +7090,7 @@ gpiCallCallback: @ 0x0206E548
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq .L_0206E714
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x10]
 	b .L_0206E714
@@ -7101,7 +7101,7 @@ gpiCallCallback: @ 0x0206E548
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L_0206E714
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #8]
 	b .L_0206E714
@@ -7117,7 +7117,7 @@ gpiCallCallback: @ 0x0206E548
 .L_0206E6E0:
 	ldr r0, [r4, #8]
 	ldr r0, [r0, r5, lsl #2]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #8]
 	str r6, [r0, r5, lsl #2]
 	ldr r0, [r4, #4]
@@ -7126,16 +7126,16 @@ gpiCallCallback: @ 0x0206E548
 	blt .L_0206E6E0
 .L_0206E704:
 	ldr r0, [r4, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #8]
 .L_0206E714:
 	ldr r0, [r7, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r1, #0
 	mov r0, r7
 	str r1, [r7, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_0206E730
 data_0206E730: @ 0x0206E730
@@ -7147,15 +7147,15 @@ data_0206E734: @ 0x0206E734
 data_0206E738: @ 0x0206E738
 	.word 0x020C0170
 
-	arm_func_start func_0206E73C
-func_0206E73C: @ 0x0206E73C
+	arm_func_start gpiAddCallback
+gpiAddCallback: @ 0x0206E73C
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #0x18
 	mov r5, r3
 	ldr r4, [r6]
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	cmp r0, #0
 	bne .L_0206E77C
 	ldr r1, data_0206E7E4
@@ -7241,7 +7241,7 @@ gpiCallErrorCallback: @ 0x0206E7E8
 	addeq sp, sp, #0x14
 	popeq {r4, r5, r6, r7, pc}
 	mov r0, #0x10
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r3, r0
 	strne r7, [r3]
 	strne r6, [r3, #0xc]
@@ -7255,7 +7255,7 @@ gpiCallErrorCallback: @ 0x0206E7E8
 	str r0, [sp, #4]
 	mov r0, r4
 	ldm r1, {r1, r2}
-	bl func_0206E73C
+	bl gpiAddCallback
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 	.global data_0206E8CC
@@ -7337,23 +7337,23 @@ func_0206E8DC: @ 0x0206E8DC
 	str r0, [r4, #0x1a0]
 .L_0206E9C8:
 	ldr r0, [r4, #0x1dc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x1dc]
 	ldr r0, [r4, #0x1ec]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x1ec]
 	ldr r0, [r4, #0x1f4]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x1f4]
 	ldr r0, [r4, #0x440]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x440]
 	ldr r0, [r4, #0x450]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0x450]
 	ldr r1, [r4, #0x424]
@@ -7361,7 +7361,7 @@ func_0206E8DC: @ 0x0206E8DC
 	beq .L_0206EA38
 .L_0206EA24:
 	mov r0, r5
-	bl func_02071F6C
+	bl gpiRemoveOperation
 	ldr r1, [r4, #0x424]
 	cmp r1, #0
 	bne .L_0206EA24
@@ -7375,7 +7375,7 @@ func_0206E8DC: @ 0x0206E8DC
 	mov r1, r6
 	ldr r6, [r6, #0x3c]
 	mov r0, r5
-	bl func_02072CC8
+	bl gpiDestroyPeer
 	cmp r6, #0
 	bne .L_0206EA4C
 .L_0206EA64:
@@ -7386,7 +7386,7 @@ func_0206E8DC: @ 0x0206E8DC
 	mov r0, r5
 	mov r1, r4
 	mov r2, r6
-	bl func_02073774
+	bl gpiProfileMap
 	cmp r0, #0
 	beq .L_0206EA70
 	add sp, sp, #0x10
@@ -7417,27 +7417,27 @@ func_0206EAA0: @ 0x0206EAA0
 	cmp r0, #0
 	bne .L_0206EB04
 	ldr r0, [r1, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r5, #8]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [r5, #8]
 	ldr r0, [r0, #0xc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r5, #8]
 	mov r1, #0
 	str r1, [r0, #0xc]
 	ldr r0, [r5, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5, #8]
 .L_0206EB04:
 	ldr r0, [r5, #0x10]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5, #0x10]
 	ldr r0, [r5, #0x18]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r5, #0x18]
 	str r0, [r5, #0x14]
@@ -7453,7 +7453,7 @@ func_0206EAA0: @ 0x0206EAA0
 .L_0206EB4C:
 	mov r0, r6
 	mov r1, r5
-	bl func_02073888
+	bl gpiRemoveProfile
 	mov r0, #0
 	pop {r4, r5, r6, pc}
 .L_0206EB60:
@@ -7867,7 +7867,7 @@ func_0206EC1C: @ 0x0206EC1C
 	mov r1, r0
 	add r0, sp, #0x4e
 	add r2, sp, #0x18
-	bl func_020996D0
+	bl MD5Digest
 	ldr r1, data_0206F2F8
 	mov r0, r6
 	add r2, sp, #0x4e
@@ -7925,7 +7925,7 @@ func_0206EC1C: @ 0x0206EC1C
 	str r0, [sp, #0x14]
 	beq .L_0206F290
 	mov r0, #0x20
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	bne .L_0206F238
 	ldr r1, data_0206F300
@@ -7953,14 +7953,14 @@ func_0206EC1C: @ 0x0206EC1C
 	mov r0, r8
 	mov r3, r4
 	ldm r1, {r1, r2}
-	bl func_0206E73C
+	bl gpiAddCallback
 	cmp r0, #0
 	addne sp, sp, #0x2a0
 	popne {r4, r5, r6, r7, r8, pc}
 .L_0206F290:
 	mov r0, r8
 	mov r1, r7
-	bl func_02071F6C
+	bl gpiRemoveOperation
 .L_0206F29C:
 	mov r0, #0
 	add sp, sp, #0x2a0
@@ -8047,7 +8047,7 @@ func_0206F304: @ 0x0206F304
 	bl strlen
 	mov sb, r0
 	ldr r0, data_0206F564
-	bl func_02099968
+	bl Util_RandSeed
 	cmp sb, #0
 	mov sl, #0
 	bls .L_0206F378
@@ -8145,7 +8145,7 @@ func_0206F304: @ 0x0206F304
 	bl strlen
 	mov sl, r0
 	ldr r0, data_0206F564
-	bl func_02099968
+	bl Util_RandSeed
 	cmp sl, #0
 	mov r8, r6
 	bls .L_0206F4F8
@@ -8264,7 +8264,7 @@ func_0206F5A0: @ 0x0206F5A0
 	mov r1, r0
 	mov r0, r7
 	add r2, r5, #0xa1
-	bl func_020996D0
+	bl MD5Digest
 	ldrsb r0, [r5, #0xc2]
 	cmp r0, #0
 	addne r0, r5, #0xc2
@@ -8299,7 +8299,7 @@ func_0206F5A0: @ 0x0206F5A0
 	mov r1, r0
 	add r0, sp, #0x35
 	add r2, sp, #0x14
-	bl func_020996D0
+	bl MD5Digest
 	ldr r0, [r4, #0x100]
 	cmp r0, #0
 	beq .L_0206F6B8
@@ -8307,7 +8307,7 @@ func_0206F5A0: @ 0x0206F5A0
 	mov r0, r6
 	add r1, r4, #0x110
 	add r2, r4, #0x144
-	bl func_020737DC
+	bl gpiFindProfileByUser
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
 	ldrne r0, [r0, #4]
@@ -8605,9 +8605,9 @@ func_0206F958: @ 0x0206F958
 	mov r2, #0x1f
 	bl strzcpy
 	add r0, r4, #0x144
-	bl func_0209A100
+	bl _strlwr
 	mov r0, #0x308
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	bne .L_0206FA78
 	ldr r1, data_0206FBA4
@@ -8657,7 +8657,7 @@ func_0206F958: @ 0x0206F958
 	mov r2, r4
 	mov r1, #0
 	str r5, [sp, #8]
-	bl func_02072074
+	bl gpiAddOperation
 	cmp r0, #0
 	addne sp, sp, #0x10
 	popne {r4, r5, r6, r7, r8, pc}
@@ -8871,7 +8871,7 @@ gpiStartConnect: @ 0x0206FBB0
 	pop {r4, r5, r6, pc}
 .L_0206FDF4:
 	ldr r0, data_0206FF18
-	bl SOC_GetHostByAddr
+	bl SOC_GetHostByName
 	cmp r0, #0
 	bne .L_0206FE30
 	ldr r2, data_0206FF1C
@@ -9015,56 +9015,56 @@ data_0206FF9C: @ 0x0206FF9C
 data_0206FFA0: @ 0x0206FFA0
 	.word 0x0000003E
 
-	arm_func_start func_0206FFA4
-func_0206FFA4: @ 0x0206FFA4
+	arm_func_start gpiFreeInfoCache
+gpiFreeInfoCache: @ 0x0206FFA4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, [r0]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #4]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #4]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0xc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #0xc]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0x10]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #0x10]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0x14]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #0x14]
 	ldr r0, [r4, #0xc]
 	ldr r0, [r0, #0xc8]
-	bl func_02089D80
+	bl DWCi_GsFree
 	ldr r0, [r4, #0xc]
 	mov r1, #0
 	str r1, [r0, #0xc8]
 	ldr r0, [r4, #0xc]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, #0
 	str r0, [r4, #0xc]
 	pop {r4, pc}
@@ -9080,9 +9080,9 @@ func_02070070: @ 0x02070070
 	moveq r0, #1
 	popeq {r4, r5, r6, pc}
 	mov r0, r5
-	bl func_0206FFA4
+	bl gpiFreeInfoCache
 	mov r0, #0xf0
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	str r0, [r5, #0xc]
 	ldr r6, [r5, #0xc]
 	cmp r6, #0
@@ -9095,31 +9095,31 @@ func_02070070: @ 0x02070070
 	subs ip, ip, #1
 	bne .L_020700B8
 	ldr r0, [r4]
-	bl func_0209A144
+	bl goastrdup
 	ldr r1, [r5, #0xc]
 	str r0, [r1]
 	ldr r0, [r4, #4]
-	bl func_0209A144
+	bl goastrdup
 	ldr r1, [r5, #0xc]
 	str r0, [r1, #4]
 	ldr r0, [r4, #8]
-	bl func_0209A144
+	bl goastrdup
 	ldr r1, [r5, #0xc]
 	str r0, [r1, #8]
 	ldr r0, [r4, #0xc]
-	bl func_0209A144
+	bl goastrdup
 	ldr r1, [r5, #0xc]
 	str r0, [r1, #0xc]
 	ldr r0, [r4, #0x10]
-	bl func_0209A144
+	bl goastrdup
 	ldr r1, [r5, #0xc]
 	str r0, [r1, #0x10]
 	ldr r0, [r4, #0x14]
-	bl func_0209A144
+	bl goastrdup
 	ldr r1, [r5, #0xc]
 	str r0, [r1, #0x14]
 	ldr r0, [r4, #0xc8]
-	bl func_0209A144
+	bl goastrdup
 	ldr r1, [r5, #0xc]
 	str r0, [r1, #0xc8]
 .L_02070138:
@@ -9160,7 +9160,7 @@ func_0207014C: @ 0x0207014C
 	cmp r0, #0
 	beq .L_0207027C
 	mov r0, #0x204
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	bne .L_020701E4
 	ldr r1, data_020702FC
@@ -9173,7 +9173,7 @@ func_0207014C: @ 0x0207014C
 	ldr r0, [sp, #0xc]
 	mov r1, r4
 	ldr r0, [r0, #0xc]
-	bl func_020719BC
+	bl gpiInfoCacheToArg
 	mov r2, #0
 	str r2, [r4]
 	str r7, [r4, #4]
@@ -9187,7 +9187,7 @@ func_0207014C: @ 0x0207014C
 	mov r0, r8
 	mov r1, #2
 	str r7, [sp, #8]
-	bl func_02072074
+	bl gpiAddOperation
 	cmp r0, #0
 	addne sp, sp, #0x20
 	popne {r4, r5, r6, r7, r8, pc}
@@ -9200,13 +9200,13 @@ func_0207014C: @ 0x0207014C
 	mov r0, r8
 	mov r3, r4
 	ldm r1, {r1, r2}
-	bl func_0206E73C
+	bl gpiAddCallback
 	cmp r0, #0
 	addne sp, sp, #0x20
 	popne {r4, r5, r6, r7, r8, pc}
 	ldr r1, [sp, #0x10]
 	mov r0, r8
-	bl func_02071F6C
+	bl gpiRemoveOperation
 	b .L_020702D0
 .L_0207027C:
 	str r6, [sp]
@@ -9217,7 +9217,7 @@ func_0207014C: @ 0x0207014C
 	mov r1, #2
 	mov r2, #0
 	str r4, [sp, #8]
-	bl func_02072074
+	bl gpiAddOperation
 	cmp r0, #0
 	addne sp, sp, #0x20
 	popne {r4, r5, r6, r7, r8, pc}
@@ -9400,7 +9400,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070AFC
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9427,7 +9427,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B04
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9447,7 +9447,7 @@ func_020703A0: @ 0x020703A0
 	mov r2, #0x33
 	bl strzcpy
 	add r0, sp, #0
-	bl func_0209A100
+	bl _strlwr
 	add r1, sp, #0
 	add r0, r4, #0x144
 	mov r2, #0x33
@@ -9455,7 +9455,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B08
 	add r2, sp, #0
 	mov r0, r6
-	bl func_02071060
+	bl gpiSendUserInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9482,7 +9482,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B10
 	add r2, sp, #0
 	mov r0, r6
-	bl func_02071060
+	bl gpiSendUserInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9495,7 +9495,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B14
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9508,7 +9508,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B18
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9521,7 +9521,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B1C
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9534,7 +9534,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B20
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9558,7 +9558,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B28
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9604,7 +9604,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B3C
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9617,7 +9617,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B40
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9652,7 +9652,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B4C
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9676,7 +9676,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B50
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9722,7 +9722,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B60
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9735,7 +9735,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B64
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9748,7 +9748,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B68
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9761,7 +9761,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B6C
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9774,7 +9774,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B70
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9787,7 +9787,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B74
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9800,7 +9800,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B78
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9813,7 +9813,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B7C
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100
@@ -9826,7 +9826,7 @@ func_020703A0: @ 0x020703A0
 	ldr r1, data_02070B80
 	add r2, sp, #0
 	mov r0, r6
-	bl func_020710A0
+	bl gpiSendLocalInfo
 	cmp r0, #0
 	beq .L_02070AEC
 	add sp, sp, #0x100

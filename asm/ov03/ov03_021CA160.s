@@ -145,7 +145,7 @@ ov03_func_021CA27C: @ 0x021CA27C
 	mov r0, #3
 	mov r1, #0x10
 	bl func_02031A8C
-	bl func_02003020
+	bl GX_DispOn
 	ldr r1, ov03_data_021CA304
 	ldr r0, [r1]
 	orr r0, r0, #0x10000
@@ -192,7 +192,7 @@ ov03_func_021CA31C: @ 0x021CA31C
 	movs r2, #0xc
 	bl ov03_func_021CA4EC
 	add r0, sp, #0
-	blx func_02010E04
+	blx RTC_GetTime
 	cmp r0, #0
 	bne .L_021CA34E
 	ldr r0, [sp]
@@ -515,7 +515,7 @@ ov03_func_021CA508: @ 0x021CA508
 ov03_func_021CA530: @ 0x021CA530
 	push {lr}
 	sub sp, #4
-	blx func_020A8374
+	blx SOC_Cleanup
 	cmp r0, #0
 	bge .L_021CA546
 	movs r0, #0
@@ -11306,7 +11306,7 @@ ov03_data_021CFA10: @ 0x021CFA10
 	cmp r4, #0
 	beq .L_021CFA82
 	adds r0, r4, #0
-	blx func_020A8878
+	blx SOC_Close
 .L_021CFA82:
 	ldr r0, ov03_data_021CFA9C
 	ldr r0, [r0]
@@ -13170,7 +13170,7 @@ ov03_func_021D0964: @ 0x021D0964
 	beq .L_021D09BE
 	movs r1, #0
 	str r1, [r0]
-	blx func_020A8374
+	blx SOC_Cleanup
 .L_021D09BE:
 	pop {r4, r5, r6}
 	pop {r3}
@@ -14541,14 +14541,14 @@ ov03_func_021D158C: @ 0x021D158C
 	ldr r0, [r0]
 	ldrb r0, [r0, #9]
 	add r0, r0, #1
-	bl func_02002444
+	bl FX_ModS32
 	ldr r2, ov03_data_021D166C
 	mov r1, #5
 	ldr r3, [r2]
 	strb r0, [r3, #9]
 	ldr r0, [r2]
 	ldrb r0, [r0, #9]
-	bl func_02002408
+	bl FX_DivS32
 	ldr r2, ov03_data_021D166C
 	add r1, r0, #0x47
 	ldr r2, [r2]

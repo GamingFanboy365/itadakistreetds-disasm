@@ -817,7 +817,7 @@ ov00_func_021DAB80: @ 0x021DAB80
 	strle r2, [r0, #0xb4]
 .L_021DAC20:
 	ldr r0, ov00_data_021DAC34
-	bl func_02004684
+	bl G2x_ChangeBlendBrightness_
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DAC30
@@ -1957,7 +1957,7 @@ ov00_func_021DB85C: @ 0x021DB85C
 	orr r2, r2, #0x2000
 	str r2, [r3]
 	ldr r2, [ip, #0xb8]
-	bl func_02004614
+	bl G2x_SetBlendBrightness_
 	ldr r1, ov00_data_021DB92C
 	mov r0, #1
 	ldr r2, [r1, #4]
@@ -3059,7 +3059,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021DC530
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov00_data_021DC8C0
 	mov r1, #0
 	str r1, [r0]
@@ -3072,7 +3072,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r1, #0x8000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov00_data_021DC8C0
 	str r0, [r1]
 	mov r0, #3
@@ -3396,8 +3396,8 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r0, ov00_data_021DCE74
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
-	bl func_02004828
+	bl NNS_FndFreeToFrmHeap
+	bl G3X_Reset
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov00_data_021DCE78
@@ -3407,7 +3407,7 @@ SceneBoard_Update: @ 0x021DC910
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov00_data_021DCE7C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -3415,7 +3415,7 @@ SceneBoard_Update: @ 0x021DC910
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	bl ov00_func_021DD714
 	mov r4, r0
 	bl ov00_func_021DA9B4
@@ -3723,11 +3723,11 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r2, [r1, #0xfc]
 	bic r2, r2, #0xa4
 	str r2, [r1, #0xfc]
-	bl func_0205F478
+	bl NNS_G3dGlbSetBaseTrans
 	mov r0, r4
-	bl func_0205F4A0
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbSetBaseScale
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov00_data_021DCEE8
 	mov r1, #0x80
 	mov r2, #1
@@ -3964,7 +3964,7 @@ SceneBoard_Exit: @ 0x021DCF60
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov00_data_021DD088
 	mov r1, #0
 	str r1, [r0]
@@ -7984,7 +7984,7 @@ ov00_func_021DFF18: @ 0x021DFF18
 	add r0, sp, #0x10
 	and r1, r2, r1
 	strh r1, [r3]
-	bl func_02004AC8
+	bl G3X_SetToonTable
 	ldr ip, ov00_data_021E0040
 	add r3, sp, #0
 	mov r2, #4
@@ -8008,18 +8008,18 @@ ov00_func_021DFF18: @ 0x021DFF18
 	and ip, ip, r3
 	mov r3, r2
 	strh ip, [lr]
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov00_data_021E0048
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov00_data_021E004C
 	ldr r3, ov00_data_021E0050
 	mov r0, #2
 	mov r1, #0
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov00_data_021E0048
 	mov r0, #2
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	add sp, sp, #0x50
 	pop {r3, pc}
 	.global ov00_data_021E0028

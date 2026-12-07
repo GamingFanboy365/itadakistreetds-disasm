@@ -10033,7 +10033,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 	mov r1, r6
 	mov r0, #3
 	mov r3, #0x740
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov r2, #2
 	mov r5, #0
 	mov r0, r4
@@ -10122,7 +10122,7 @@ ov00_func_021F21E4: @ 0x021F21E4
 	mov r1, r6
 	mov r0, #3
 	mov r3, #0x740
-	bl func_02009D90
+	bl MI_DmaFill32
 	mov r2, #2
 	mov r5, #0
 	mov r0, r4

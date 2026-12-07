@@ -1617,7 +1617,7 @@ Comm_UpdateFriendRecords: @ 0x021DBF6C
 	mov r0, #0x34
 	mla sl, r2, r0, r1
 	add r0, sl, #0x28
-	bl func_020857DC
+	bl DWC_GetFriendDataType
 	cmp r0, #0
 	beq .L_021DC0C0
 	add r2, sp, #0
@@ -3984,8 +3984,8 @@ Result_FreeGfx: @ 0x021DDE48
 	bl func_020529FC
 	ldr r0, ov02_data_021DE070
 	bl func_02042BF4
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov02_data_021DE058
 ov02_data_021DE058: @ 0x021DE058
@@ -4362,7 +4362,7 @@ SceneEdLogo_Init: @ 0x021DE42C
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021DE46C
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov02_data_021DE504
 	mov r1, #0
 	str r1, [r0]
@@ -4375,7 +4375,7 @@ SceneEdLogo_Init: @ 0x021DE42C
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov02_data_021DE504
 	str r0, [r1]
 	bl SceneEdLogo_SetupGfx
@@ -4435,7 +4435,7 @@ SceneEdLogo_Update: @ 0x021DE51C
 	ldr r0, ov02_data_021DEC84
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov02_data_021DEC88
@@ -4445,7 +4445,7 @@ SceneEdLogo_Update: @ 0x021DE51C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov02_data_021DEC8C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -4453,7 +4453,7 @@ SceneEdLogo_Update: @ 0x021DE51C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r3, ov02_data_021DEC90
 	ldr r0, [r3, #0x50]
 	cmp r0, #9
@@ -4646,7 +4646,7 @@ SceneEdLogo_Update: @ 0x021DE51C
 	bl Ov02Actor_SetMotion
 	ldr r1, ov02_data_021DECB4
 	mov r0, r4
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r0, ov02_data_021DEC90
 	ldr r1, ov02_data_021DECB4
 	ldr r0, [r0, #0x10]
@@ -4721,7 +4721,7 @@ SceneEdLogo_Update: @ 0x021DE51C
 	mov r2, #6
 	mov r0, #0
 	str r2, [r3, #0x50]
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r0, ov02_data_021DEC90
 	ldr r1, ov02_data_021DECC0
 	ldr r0, [r0, #0x10]
@@ -5140,7 +5140,7 @@ SceneEdLogo_Exit: @ 0x021DED88
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov02_data_021DEEC8
 	mov r1, #0
 	str r1, [r0]
@@ -5363,7 +5363,7 @@ ov02_data_021DF150: @ 0x021DF150
 EdLogo_Draw3D: @ 0x021DF154
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov02_data_021DF2D0
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -5475,8 +5475,8 @@ EdLogo_Draw3D: @ 0x021DF154
 	cmp r8, #3
 	add sb, sb, #0xb
 	blt .L_021DF1B4
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov02_data_021DF2E0
 	mov r1, #0
 	str r1, [r0]
@@ -5867,7 +5867,7 @@ SceneEdLogo_Load3D: @ 0x021DF7B8
 	mov r1, #0x10000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov02_data_021DFA44
 	ldr r1, ov02_data_021DFA48
 	ldrh r4, [r0]
@@ -5937,9 +5937,9 @@ SceneEdLogo_Load3D: @ 0x021DF7B8
 	add r6, r6, #1
 	cmp r6, #3
 	blt .L_021DF8A4
-	bl func_020667B8
-	bl func_02066BEC
-	bl func_02004828
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
+	bl G3X_Reset
 	ldr r0, ov02_data_021DFA64
 	add r3, sp, #8
 	ldm r0, {r0, r1, r2}
@@ -5992,7 +5992,7 @@ SceneEdLogo_Load3D: @ 0x021DF7B8
 	mov r2, #0
 	bl Ov02Actor_SetMotion
 	ldr r0, ov02_data_021DFA74
-	bl func_020669A4
+	bl NNS_GfdGetFrmTexVramState
 	ldr r0, ov02_data_021DFA78
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
@@ -6093,31 +6093,31 @@ SceneEdLogo_SetupLights: @ 0x021DFA88
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov02_data_021DFB1C
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	mov r1, #0
 	sub r2, r1, #0x1000
 	mov r0, #1
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, #1
 	rsb r1, r0, #0x8000
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	mov r0, #2
 	mov r1, #0
 	ldr r2, ov02_data_021DFB20
 	ldr r3, ov02_data_021DFB24
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, #2
 	ldr r1, ov02_data_021DFB1C
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov02_data_021DFB28
 	ldr r0, ov02_data_021DFB2C
 	ldrh r1, [r2]
@@ -6164,7 +6164,7 @@ EdLogo_SpawnChara: @ 0x021DFB30
 	cmp r6, #3
 	blt .L_021DFB48
 	ldr r0, ov02_data_021DFC08
-	bl func_020669E4
+	bl NNS_GfdSetFrmTexVramState
 	ldr r0, ov02_data_021DFC0C
 	bl NNS_GfdSetFrmPlttVramState
 	mov r0, #0x178
@@ -6261,7 +6261,7 @@ SceneEnding_Init: @ 0x021DFC60
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021DFC9C
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov02_data_021DFD5C
 	mov r1, #0
 	str r1, [r0]
@@ -6274,7 +6274,7 @@ SceneEnding_Init: @ 0x021DFC60
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov02_data_021DFD5C
 	str r0, [r1]
 	bl SceneEnding_SetupGfx
@@ -6338,7 +6338,7 @@ SceneEnding_Update: @ 0x021DFD6C
 	ldr r0, ov02_data_021E0D08
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov02_data_021E0D0C
@@ -6348,7 +6348,7 @@ SceneEnding_Update: @ 0x021DFD6C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov02_data_021E0D10
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -6356,7 +6356,7 @@ SceneEnding_Update: @ 0x021DFD6C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r4, ov02_data_021E0D14
 	ldr r0, [r4, #0x18]
 	cmp r0, #0xb
@@ -8173,8 +8173,8 @@ SceneEnding_Exit: @ 0x021E14E8
 	add r6, r6, #1
 	cmp r6, #3
 	blt .L_021E160C
-	bl func_020667B8
-	bl func_02066BEC
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
 	ldr r0, ov02_data_021E1690
 	mov r2, #0
 	strh r2, [r0]
@@ -8184,7 +8184,7 @@ SceneEnding_Exit: @ 0x021E14E8
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov02_data_021E1694
 	mov r1, #0
 	str r1, [r0]
@@ -8368,7 +8368,7 @@ ov02_data_021E187C: @ 0x021E187C
 	arm_func_start Ending_Draw3D
 Ending_Draw3D: @ 0x021E1880
 	push {r3, r4, r5, r6, r7, lr}
-	bl func_02004828
+	bl G3X_Reset
 	ldr r0, ov02_data_021E1940
 	ldr r0, [r0, #8]
 	cmp r0, #0
@@ -8415,8 +8415,8 @@ Ending_Draw3D: @ 0x021E1880
 	add r7, r7, #1
 	cmp r7, #3
 	blt .L_021E18F0
-	bl func_0205F35C
-	bl func_02061FC4
+	bl NNS_G3dGlbFlushP
+	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov02_data_021E194C
 	mov r1, #0
 	str r1, [r0]
@@ -8632,7 +8632,7 @@ SceneEnding_Load3D: @ 0x021E1BB8
 	mov r1, #0x10000
 	mov r2, #0
 	bl func_02046298
-	bl func_020048BC
+	bl G3X_InitMtxStack
 	ldr r0, ov02_data_021E1EF4
 	ldr r1, ov02_data_021E1EF8
 	ldrh r4, [r0]
@@ -8723,9 +8723,9 @@ SceneEnding_Load3D: @ 0x021E1BB8
 	add r6, r6, #1
 	cmp r6, #3
 	blt .L_021E1CF0
-	bl func_020667B8
-	bl func_02066BEC
-	bl func_02004828
+	bl NNS_GfdResetFrmTexVramState
+	bl NNS_GfdResetFrmPlttVramState
+	bl G3X_Reset
 	ldr r0, ov02_data_021E1F0C
 	add r3, sp, #0x1c
 	ldm r0, {r0, r1, r2}
@@ -8905,31 +8905,31 @@ SceneEnding_SetupLights: @ 0x021E1F38
 	mov r0, #0x4000
 	mov r3, #0x3f
 	str r1, [sp]
-	bl func_02004AE0
+	bl G3X_SetClearColor
 	mov r0, #0
 	sub r2, r0, #0x1000
 	mov r1, r0
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	ldr r1, ov02_data_021E1FCC
 	mov r0, #0
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	mov r1, #0
 	sub r2, r1, #0x1000
 	mov r0, #1
 	mov r3, r2
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, #1
 	rsb r1, r0, #0x8000
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	mov r0, #2
 	mov r1, #0
 	ldr r2, ov02_data_021E1FD0
 	ldr r3, ov02_data_021E1FD4
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, #2
 	ldr r1, ov02_data_021E1FCC
-	bl func_0205F504
+	bl NNS_G3dGlbLightColor
 	ldr r2, ov02_data_021E1FD8
 	ldr r0, ov02_data_021E1FDC
 	ldrh r1, [r2]
@@ -9238,7 +9238,7 @@ SceneDownload_Init: @ 0x021E230C
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_021E2348
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov02_data_021E2454
 	mov r1, #0
 	str r1, [r0]
@@ -9251,7 +9251,7 @@ SceneDownload_Init: @ 0x021E230C
 	mov r1, #0x10000
 	mov r2, #0
 	str r0, [r3, #4]
-	bl func_0205C9B8
+	bl NNS_FndCreateFrmHeapEx
 	ldr r1, ov02_data_021E2458
 	ldr r2, ov02_data_021E2454
 	ldr r4, [r1]
@@ -9345,7 +9345,7 @@ SceneDownload_Update: @ 0x021E2470
 	ldr r0, ov02_data_021E24D8
 	mov r1, #3
 	ldr r0, [r0]
-	bl func_0205CA30
+	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
 	bl func_0203093C
 	ldr r0, ov02_data_021E24DC
@@ -9355,7 +9355,7 @@ SceneDownload_Update: @ 0x021E2470
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, ov02_data_021E24E0
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -9363,7 +9363,7 @@ SceneDownload_Update: @ 0x021E2470
 	ldr r1, ov02_data_021E24E0
 	mov r2, #0
 	mov r3, #0x4000
-	bl func_02009D90
+	bl MI_DmaFill32
 	bl Download_UpdateState
 	bl Download_Draw
 	pop {r3, pc}
@@ -9464,7 +9464,7 @@ SceneDownload_Exit: @ 0x021E2540
 	ldr r0, [r0]
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_0205C9F0
+	bl NNS_FndDestroyFrmHeap
 	ldr r0, ov02_data_021E2630
 	mov r1, #0
 	str r1, [r0]

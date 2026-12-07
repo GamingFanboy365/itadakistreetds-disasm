@@ -55,7 +55,7 @@ ov05_func_0224E7FC: @ 0x0224E7FC
 	ldr r1, ov05_data_0224E954
 	ldr r2, ov05_data_0224E958
 	sub r3, r0, #0x2a
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r0, r4
 	mov r1, #0xa
 	add r2, r4, #0x25c
@@ -73,7 +73,7 @@ ov05_func_0224E7FC: @ 0x0224E7FC
 	bl func_020500AC
 	ldr r0, [sb, #0x38]
 	mov r1, r5
-	bl func_02062810
+	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, r4
 	mov r2, r8
@@ -143,7 +143,7 @@ ov05_func_0224E95C: @ 0x0224E95C
 	ldr r1, ov05_data_0224E998
 	ldr r2, ov05_data_0224E99C
 	sub r3, r0, #0x2a
-	bl func_0205F4C8
+	bl NNS_G3dGlbLightVector
 	mov r4, #0
 .L_0224E97C:
 	add r0, r5, r4, lsl #2
@@ -287,7 +287,7 @@ ov05_func_0224EB24: @ 0x0224EB24
 	bl func_0204FF68
 	mov r1, r0
 	ldr r0, [r6, #0x38]
-	bl func_020628E0
+	bl NNS_G3dMdlSetMdlAmbAll
 	add r4, r4, #1
 	cmp r4, #5
 	add r5, r5, #0xc

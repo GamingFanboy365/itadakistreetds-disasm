@@ -124,9 +124,9 @@ TableFree: @ 0x020994EC
 	blt .L_0209952C
 .L_02099548:
 	ldr r0, [r5]
-	bl func_02089D80
+	bl DWCi_GsFree
 	mov r0, r5
-	bl func_02089D80
+	bl DWCi_GsFree
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global data_02099560
@@ -177,7 +177,7 @@ TableNew2: @ 0x02099568
 	bl __msl_assertion_failed
 .L_020995F0:
 	mov r0, #0x14
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r5, r0
 	bne .L_02099614
 	ldr r0, data_020996A0
@@ -187,7 +187,7 @@ TableNew2: @ 0x02099568
 	bl __msl_assertion_failed
 .L_02099614:
 	lsl r0, sb, #2
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	str r0, [r5]
 	ldr r0, [r5]
 	cmp r0, #0
@@ -254,8 +254,8 @@ TableNew: @ 0x020996A8
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
-	arm_func_start func_020996D0
-func_020996D0: @ 0x020996D0
+	arm_func_start MD5Digest
+MD5Digest: @ 0x020996D0
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x68
 	mov r6, r0
@@ -454,15 +454,15 @@ func_02099938: @ 0x02099938
 	subs r4, r1, r5
 	addeq sp, sp, #4
 	popeq {r4, r5, pc}
-	bl func_02099984
+	bl longrand
 	mov r1, r4
 	bl _s32_div_f
 	add r0, r1, r5
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02099968
-func_02099968: @ 0x02099968
+	arm_func_start Util_RandSeed
+Util_RandSeed: @ 0x02099968
 	cmp r0, #0
 	bicne r1, r0, #0x80000000
 	ldr r0, data_02099980
@@ -473,13 +473,13 @@ func_02099968: @ 0x02099968
 data_02099980: @ 0x02099980
 	.word 0x020C343C
 
-	arm_func_start func_02099984
-func_02099984: @ 0x02099984
+	arm_func_start longrand
+longrand: @ 0x02099984
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_020999A8
 	ldr r0, [r0]
-	bl func_020999AC
+	bl nextlongrand
 	ldr r1, data_020999A8
 	str r0, [r1]
 	add sp, sp, #4
@@ -488,8 +488,8 @@ func_02099984: @ 0x02099984
 data_020999A8: @ 0x020999A8
 	.word 0x020C343C
 
-	arm_func_start func_020999AC
-func_020999AC: @ 0x020999AC
+	arm_func_start nextlongrand
+nextlongrand: @ 0x020999AC
 	ldr r1, data_020999F8
 	ldr r2, data_020999FC
 	lsr r3, r0, #0x10
@@ -645,7 +645,7 @@ func_02099B10: @ 0x02099B10
 func_02099B60: @ 0x02099B60
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_020A8918
+	bl SOC_Send
 	mvn r1, #0
 	bl func_02099D10
 	add sp, sp, #4
@@ -672,7 +672,7 @@ func_02099B7C: @ 0x02099B7C
 func_02099BB4: @ 0x02099BB4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_020A89DC
+	bl SOC_Recv
 	mvn r1, #0
 	bl func_02099D10
 	add sp, sp, #4
@@ -698,7 +698,7 @@ func_02099BD0: @ 0x02099BD0
 func_02099C04: @ 0x02099C04
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_020A8648
+	bl SOC_Listen
 	mvn r1, #0
 	bl func_02099D10
 	add sp, sp, #4
@@ -755,7 +755,7 @@ func_02099C64: @ 0x02099C64
 func_02099CBC: @ 0x02099CBC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_020A8884
+	bl SOC_Shutdown
 	mvn r1, #0
 	bl func_02099D10
 	add sp, sp, #4
@@ -765,7 +765,7 @@ func_02099CBC: @ 0x02099CBC
 func_02099CD8: @ 0x02099CD8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_020A8878
+	bl SOC_Close
 	mvn r1, #0
 	bl func_02099D10
 	add sp, sp, #4
@@ -1101,8 +1101,8 @@ func_0209A0B8: @ 0x0209A0B8
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_0209A100
-func_0209A100: @ 0x0209A100
+	arm_func_start _strlwr
+_strlwr: @ 0x0209A100
 	ldrsb r3, [r0]
 	mov r2, r0
 	cmp r3, #0
@@ -1126,8 +1126,8 @@ func_0209A100: @ 0x0209A100
 data_0209A140: @ 0x0209A140
 	.word 0x020B414C
 
-	arm_func_start func_0209A144
-func_0209A144: @ 0x0209A144
+	arm_func_start goastrdup
+goastrdup: @ 0x0209A144
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	movs r5, r0
@@ -1136,7 +1136,7 @@ func_0209A144: @ 0x0209A144
 	popeq {r4, r5, pc}
 	bl strlen
 	add r0, r0, #1
-	bl func_02089DB4
+	bl DWCi_GsMalloc
 	movs r4, r0
 	beq .L_0209A178
 	mov r1, r5
@@ -1146,16 +1146,16 @@ func_0209A144: @ 0x0209A144
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_0209A184
-func_0209A184: @ 0x0209A184
+	arm_func_start SocketShutDown
+SocketShutDown: @ 0x0209A184
 	bx lr
 
-	arm_func_start func_0209A188
-func_0209A188: @ 0x0209A188
+	arm_func_start SocketStartUp
+SocketStartUp: @ 0x0209A188
 	bx lr
 
-	arm_func_start func_0209A18C
-func_0209A18C: @ 0x0209A18C
+	arm_func_start msleep
+msleep: @ 0x0209A18C
 	ldr ip, data_0209A194
 	bx ip
 	.global data_0209A194
@@ -1840,14 +1840,14 @@ func_0209A9D4: @ 0x0209A9D4
 	bl func_02031A8C
 	ldr r0, data_0209AA84
 	mvn r1, #0xf
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 	b .L_0209AA34
 .L_0209AA20:
 	mov r1, #0x10
 	bl func_02031A8C
 	ldr r0, data_0209AA84
 	mov r1, #0x10
-	bl func_020030EC
+	bl GXx_SetMasterBrightness_
 .L_0209AA34:
 	ldr r0, data_0209AA80
 	ldr r0, [r0, #4]
@@ -3673,7 +3673,7 @@ func_0209C19C: @ 0x0209C19C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x10000
-	bl func_02009D90
+	bl MI_DmaFill32
 	ldr r0, [sl, #0x14]
 	ldr r2, [sl, #0x18]
 	mov r1, #0
@@ -4037,14 +4037,14 @@ func_0209C6A4: @ 0x0209C6A4
 	cmp r1, #0
 	beq .L_0209C6F0
 	mov r0, #0x1000
-	bl func_020022E4
+	bl FX_Div
 	mov r8, r0
 .L_0209C6F0:
 	ldr r1, [sp, #0x34]
 	cmp r1, #0
 	beq .L_0209C708
 	mov r0, #0x1000
-	bl func_020022E4
+	bl FX_Div
 	mov sb, r0
 .L_0209C708:
 	add r0, sp, #0
@@ -4193,7 +4193,7 @@ func_0209C8D8: @ 0x0209C8D8
 	mov r4, r1
 	mov r0, #0x2000
 	mov r1, #0x100000
-	bl func_020022E4
+	bl FX_Div
 	rsb r1, r4, #0x100
 	mov r4, r0
 	cmp r1, #0
@@ -4645,13 +4645,13 @@ WcmCountBits: @ 0x0209CE48
 	add r0, r0, #1
 	b .L_0209CE54
 
-	arm_func_start func_0209CE6C
-func_0209CE6C: @ 0x0209CE6C
+	arm_func_start WcmCountLeadingZero
+WcmCountLeadingZero: @ 0x0209CE6C
 	clz r0, r0
 	bx lr
 
-	arm_func_start func_0209CE74
-func_0209CE74: @ 0x0209CE74
+	arm_func_start WcmWmcbReset
+WcmWmcbReset: @ 0x0209CE74
 	push {r4, lr}
 	sub sp, sp, #8
 	ldrh r0, [r0, #2]
@@ -4752,7 +4752,7 @@ func_0209CE74: @ 0x0209CE74
 	moveq r3, #0
 	mov r2, #0
 	str ip, [sp]
-	bl func_020142CC
+	bl WM_StartConnectEx
 	cmp r0, #2
 	addeq sp, sp, #8
 	popeq {r4, lr}
@@ -4827,7 +4827,7 @@ func_0209CE74: @ 0x0209CE74
 	bx lr
 .L_0209D0D0:
 	ldr r0, data_0209D1C8
-	bl func_02013D64
+	bl WM_PowerOff
 	cmp r0, #2
 	addeq sp, sp, #8
 	popeq {r4, lr}
@@ -4957,7 +4957,7 @@ WcmWmcbEndDCF: @ 0x0209D1D8
 .L_0209D234:
 	ldr r0, data_0209D324
 	mov r1, #0
-	bl func_02014398
+	bl WM_Disconnect
 	cmp r0, #2
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
@@ -5333,7 +5333,7 @@ WcmWmcbConnect: @ 0x0209D540
 	ldr r0, data_0209D7BC
 	add r1, r1, #0x1500
 	mov r2, #0x620
-	bl func_0201494C
+	bl WM_StartDCF
 	cmp r0, #2
 	popeq {r4, lr}
 	bxeq lr
@@ -5594,7 +5594,7 @@ WcmWmcbScanEx: @ 0x0209D864
 	bl WcmNotifyEx
 .L_0209D9F0:
 	ldrh r0, [r5, #0xa]
-	bl func_0209CE6C
+	bl WcmCountLeadingZero
 	rsb r0, r0, #0x20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
@@ -5622,12 +5622,12 @@ WcmWmcbScanEx: @ 0x0209D864
 	str r4, [r1, #0x284]
 	ldr r1, [r3]
 	add r1, r1, r2
-	bl func_0201413C
+	bl WM_StartScanEx
 	mov r4, r0
 	b .L_0209DA90
 .L_0209DA70:
 	ldr r0, data_0209DB54
-	bl func_0201428C
+	bl WM_EndScan
 	mov r4, r0
 	b .L_0209DA90
 .L_0209DA80:
@@ -5771,11 +5771,11 @@ WcmWmcbCommon: @ 0x0209DB64
 	b .L_0209DD28
 .L_0209DBF0:
 	ldr r0, data_0209DE48
-	bl func_02013D24
+	bl WM_PowerOn
 	mov r2, r0
 	b .L_0209DD28
 .L_0209DC00:
-	bl func_02012DD0
+	bl WM_Finish
 	cmp r0, #0
 	beq .L_0209DC14
 	cmp r0, #4
@@ -5815,13 +5815,13 @@ WcmWmcbCommon: @ 0x0209DB64
 	bx lr
 .L_0209DC8C:
 	ldr r0, data_0209DE48
-	bl func_02013CE4
+	bl WM_Disable
 	mov r2, r0
 	b .L_0209DD28
 .L_0209DC9C:
 	ldr r0, data_0209DE48
 	mov r1, #0
-	bl func_02015874
+	bl WM_SetBeaconIndication
 	mov r2, r0
 	b .L_0209DD28
 .L_0209DCB0:
@@ -5832,7 +5832,7 @@ WcmWmcbCommon: @ 0x0209DB64
 	ldrb r1, [r2, #0x250]
 	ldrb r2, [r2, #0x251]
 	add r3, r3, #0x2200
-	bl func_02015740
+	bl WM_SetWEPKeyEx
 	mov r2, r0
 	b .L_0209DD28
 .L_0209DCD8:
@@ -5854,7 +5854,7 @@ WcmWmcbCommon: @ 0x0209DB64
 	moveq r3, #0
 	mov r2, #0
 	str ip, [sp]
-	bl func_020142CC
+	bl WM_StartConnectEx
 	mov r2, r0
 .L_0209DD28:
 	cmp r2, #2
@@ -6038,7 +6038,7 @@ WcmWmReset: @ 0x0209DF24
 	ldr r0, data_0209DF98
 	mov r2, #1
 	strb r2, [r1, #0x26b]
-	bl func_02013E00
+	bl WM_Reset
 	cmp r0, #2
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
@@ -6058,10 +6058,10 @@ data_0209DF94: @ 0x0209DF94
 	.word 0x021C854C
 	.global data_0209DF98
 data_0209DF98: @ 0x0209DF98
-	.word func_0209CE74
+	.word WcmWmcbReset
 
-	arm_func_start func_0209DF9C
-func_0209DF9C: @ 0x0209DF9C
+	arm_func_start WcmKeepAliveAlarm
+WcmKeepAliveAlarm: @ 0x0209DF9C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl WCMi_CpsifSendNullPacket
@@ -6111,7 +6111,7 @@ data_0209E02C: @ 0x0209E02C
 	.word 0x022F5341
 	.global data_0209E030
 data_0209E030: @ 0x0209E030
-	.word func_0209DF9C
+	.word WcmKeepAliveAlarm
 
 	arm_func_start WcmSetPhase
 WcmSetPhase: @ 0x0209E034
@@ -6166,7 +6166,7 @@ data_0209E0D4: @ 0x0209E0D4
 	.word 0x022F5341
 	.global data_0209E0D8
 data_0209E0D8: @ 0x0209E0D8
-	.word func_0209DF9C
+	.word WcmKeepAliveAlarm
 
 	arm_func_start WcmNotifyEx
 WcmNotifyEx: @ 0x0209E0DC
@@ -6319,7 +6319,7 @@ WcmEditScanExParam: @ 0x0209E24C
 	ldrh r0, [r0, #0x68]
 	cmp r0, #0
 	bne .L_0209E2C4
-	bl func_02013A24
+	bl WM_GetDispersionScanPeriod
 .L_0209E2C4:
 	ldr r2, data_0209E3F0
 	ldr r1, [r2]
@@ -6504,8 +6504,8 @@ WcmConfigure: @ 0x0209E404
 data_0209E530: @ 0x0209E530
 	.word 0x021C854C
 
-	arm_func_start func_0209E534
-func_0209E534: @ 0x0209E534
+	arm_func_start WCMi_GetSystemWork
+WCMi_GetSystemWork: @ 0x0209E534
 	ldr r0, data_0209E540
 	ldr r0, [r0]
 	bx lr
@@ -6682,7 +6682,7 @@ WCM_TerminateAsync: @ 0x0209E628
 	strh r1, [r0, #0x80]
 	b .L_0209E860
 .L_0209E748:
-	bl func_0201349C
+	bl WMi_GetStatusAddress
 	mov r5, r0
 	mov r1, #2
 	bl DC_InvalidateRange
@@ -6695,7 +6695,7 @@ WCM_TerminateAsync: @ 0x0209E628
 	beq .L_0209E7C4
 	b .L_0209E7D0
 .L_0209E778:
-	bl func_02012DD0
+	bl WM_Finish
 	cmp r0, #0
 	bne .L_0209E7EC
 	mov r0, #1
@@ -6713,11 +6713,11 @@ WCM_TerminateAsync: @ 0x0209E628
 	bx lr
 .L_0209E7B8:
 	ldr r0, data_0209E87C
-	bl func_02013CE4
+	bl WM_Disable
 	b .L_0209E7EC
 .L_0209E7C4:
 	ldr r0, data_0209E87C
-	bl func_02013D64
+	bl WM_PowerOff
 	b .L_0209E7EC
 .L_0209E7D0:
 	ldr r1, data_0209E878
@@ -6726,7 +6726,7 @@ WCM_TerminateAsync: @ 0x0209E628
 	mov r2, #1
 	add r1, r1, #0x2000
 	strb r2, [r1, #0x26b]
-	bl func_02013E00
+	bl WM_Reset
 .L_0209E7EC:
 	cmp r0, #2
 	beq .L_0209E808
@@ -6775,7 +6775,7 @@ data_0209E87C: @ 0x0209E87C
 	.word WcmWmcbCommon
 	.global data_0209E880
 data_0209E880: @ 0x0209E880
-	.word func_0209CE74
+	.word WcmWmcbReset
 
 	arm_func_start WCM_DisconnectAsync
 WCM_DisconnectAsync: @ 0x0209E884
@@ -6827,7 +6827,7 @@ WCM_DisconnectAsync: @ 0x0209E884
 	b .L_0209E9A0
 .L_0209E92C:
 	ldr r0, data_0209E9B8
-	bl func_02014AB8
+	bl WM_EndDCF
 	cmp r0, #2
 	beq .L_0209E950
 	cmp r0, #3
@@ -6999,7 +6999,7 @@ WCM_ConnectAsync: @ 0x0209E9BC
 	mov r3, r1
 	mov r2, #0x50
 	str r1, [sp]
-	bl func_020158C4
+	bl WM_SetLifeTime
 	cmp r0, #2
 	beq .L_0209EBA0
 	cmp r0, #3
@@ -7184,7 +7184,7 @@ WCM_BeginSearchAsync: @ 0x0209ECD4
 	str r5, [r1, #0x284]
 	ldr r1, [r3]
 	add r1, r1, r2
-	bl func_0201413C
+	bl WM_StartScanEx
 	cmp r0, #2
 	beq .L_0209EE10
 	cmp r0, #3
@@ -7291,7 +7291,7 @@ WCM_CleanupAsync: @ 0x0209EEC4
 	bx lr
 .L_0209EF40:
 	ldr r0, data_0209EFCC
-	bl func_02013D64
+	bl WM_PowerOff
 	cmp r0, #2
 	beq .L_0209EF64
 	cmp r0, #3
@@ -7387,7 +7387,7 @@ WCM_StartupAsync: @ 0x0209EFD0
 	ldr r1, [r1, #0x26c]
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl func_02012BC0
+	bl WM_Init
 	cmp r0, #6
 	addls pc, pc, r0, lsl #2
 .L_0209F08C:
@@ -7429,10 +7429,10 @@ WCM_StartupAsync: @ 0x0209EFD0
 	pop {r4, r5, r6, lr}
 	bx lr
 .L_0209F0F8:
-	bl func_020138E4
+	bl WM_GetAllowedChannel
 	cmp r0, #0
 	bne .L_0209F140
-	bl func_02012DD0
+	bl WM_Finish
 	cmp r0, #0
 	beq .L_0209F12C
 	mov r0, #0xb
@@ -7450,7 +7450,7 @@ WCM_StartupAsync: @ 0x0209EFD0
 	bx lr
 .L_0209F140:
 	ldr r0, data_0209F200
-	bl func_02013568
+	bl WM_SetIndCallback
 	cmp r0, #0
 	beq .L_0209F16C
 	mov r0, #0xb
@@ -7614,7 +7614,7 @@ WCM_Init: @ 0x0209F27C
 	bne .L_0209F36C
 	bl OS_InitTick
 .L_0209F36C:
-	bl func_0200978C
+	bl OS_IsAlarmAvailable
 	cmp r0, #0
 	bne .L_0209F37C
 	bl OS_InitAlarm
@@ -7640,7 +7640,7 @@ data_0209F3A8: @ 0x0209F3A8
 WcmAppendApList: @ 0x0209F3AC
 	push {r4, lr}
 	mov r4, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	add r1, r0, #0x2000
 	cmp r4, #0
 	ldr r0, [r1, #0x270]
@@ -7699,7 +7699,7 @@ WcmAppendApList: @ 0x0209F3AC
 WcmSearchIndexedApList: @ 0x0209F480
 	push {r4, lr}
 	mov r4, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	add r1, r0, #0x2000
 	ldr r2, [r1, #0x270]
 	mov r0, #0
@@ -7730,7 +7730,7 @@ WcmSearchApList: @ 0x0209F4E8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	add r0, r0, #0x2000
 	cmp r5, #0
 	mov r4, #0
@@ -7767,7 +7767,7 @@ WcmSearchApList: @ 0x0209F4E8
 WcmGetLastApList: @ 0x0209F56C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	add r0, r0, #0x2000
 	ldr r1, [r0, #0x270]
 	cmp r1, #0
@@ -7787,7 +7787,7 @@ WcmGetLastApList: @ 0x0209F56C
 	arm_func_start WcmAllocApList
 WcmAllocApList: @ 0x0209F5B0
 	push {r4, lr}
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	add r2, r0, #0x2000
 	ldr r1, [r2, #0x270]
 	mov r0, #0
@@ -7854,7 +7854,7 @@ WCMi_EntryApList: @ 0x0209F694
 	sub sp, sp, #4
 	mov r5, r0
 	mov r4, r1
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	movs r7, r0
 	addeq sp, sp, #4
 	popeq {r4, r5, r6, r7, lr}
@@ -7908,7 +7908,7 @@ WCM_PointApList: @ 0x0209F754
 	mov r4, r0
 	bl OS_DisableInterrupts
 	mov r5, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L_0209F78C
 	mov r0, r5
@@ -7943,7 +7943,7 @@ WCM_LockApList: @ 0x0209F7CC
 	mov r5, r0
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L_0209F804
 	mov r0, r4
@@ -7987,7 +7987,7 @@ WCM_CountApList: @ 0x0209F868
 	sub sp, sp, #4
 	bl OS_DisableInterrupts
 	mov r5, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	mov r4, #0
 	bne .L_0209F8A0
@@ -8018,7 +8018,7 @@ WCM_ClearApList: @ 0x0209F8D4
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L_0209F8FC
 	mov r0, r4
@@ -8094,8 +8094,8 @@ WcmCpsifTryLockMutexInIRQ: @ 0x0209F98C
 data_0209F9D4: @ 0x0209F9D4
 	.word func_01FF8000
 
-	arm_func_start func_0209F9D8
-func_0209F9D8: @ 0x0209F9D8
+	arm_func_start WcmCpsifKACallback
+WcmCpsifKACallback: @ 0x0209F9D8
 	ldr ip, data_0209F9E4
 	ldr r0, data_0209F9E8
 	bx ip
@@ -8143,7 +8143,7 @@ WCM_SendDCFData: @ 0x0209FA40
 	mov r6, r2
 	bl OS_DisableInterrupts
 	mov r5, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L_0209FA78
 	mov r0, r5
@@ -8154,7 +8154,7 @@ WCM_SendDCFData: @ 0x0209FA40
 .L_0209FA78:
 	ldr r0, data_0209FBA8
 	bl OS_LockMutex
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	movs r4, r0
 	bne .L_0209FAA8
 	ldr r0, data_0209FBA8
@@ -8190,7 +8190,7 @@ WCM_SendDCFData: @ 0x0209FA40
 	mov r1, r8
 	add r2, r4, #0xf00
 	lsr r3, r3, #0x10
-	bl func_020149EC
+	bl WM_SetDCFData
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 .L_0209FB10:
@@ -8278,7 +8278,7 @@ WCM_GetApEssid: @ 0x0209FBDC
 	mov r7, #0
 	mov r4, r0
 	mov r6, r7
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	mov r5, r0
 	bl OS_DisableInterrupts
 	cmp r5, #0
@@ -8310,7 +8310,7 @@ WCM_GetApMacAddress: @ 0x0209FC4C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, #0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	mov r4, r0
 	bl OS_DisableInterrupts
 	cmp r4, #0
@@ -8336,7 +8336,7 @@ data_0209FCA0: @ 0x0209FCA0
 	arm_func_start WCMi_CpsifSendNullPacket
 WCMi_CpsifSendNullPacket: @ 0x0209FCA4
 	push {r4, lr}
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	movs r4, r0
 	popeq {r4, lr}
 	bxeq lr
@@ -8359,7 +8359,7 @@ WCMi_CpsifSendNullPacket: @ 0x0209FCA4
 	add r1, r4, r1
 	add r2, r4, #0xf00
 	mov r3, #0
-	bl func_020149EC
+	bl WM_SetDCFData
 	cmp r0, #2
 	popeq {r4, lr}
 	bxeq lr
@@ -8375,7 +8375,7 @@ data_0209FD28: @ 0x0209FD28
 	.word 0x00002144
 	.global data_0209FD2C
 data_0209FD2C: @ 0x0209FD2C
-	.word func_0209F9D8
+	.word WcmCpsifKACallback
 
 	arm_func_start WCMi_CpsifRecvCallback
 WCMi_CpsifRecvCallback: @ 0x0209FD30
@@ -8543,7 +8543,7 @@ WCM_GetLinkLevel: @ 0x0209FF24
 	sub sp, sp, #4
 	bl OS_DisableInterrupts
 	mov r5, r0
-	bl func_0209E534
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	mov r4, #0
 	beq .L_0209FF5C
@@ -8850,7 +8850,7 @@ resolve_common: @ 0x020A0238
 	bl CPS_SocGetLength
 	cmp r0, #0
 	bne .L_020A036C
-	bl func_020A54F0
+	bl yield_thread
 	b .L_020A04A4
 .L_020A036C:
 	add r0, sp, #0xc
@@ -9163,7 +9163,7 @@ dhcp_analyze_response: @ 0x020A071C
 	bl CPS_SocGetLength
 	cmp r0, #0
 	bne .L_020A0788
-	bl func_020A54F0
+	bl yield_thread
 	b .L_020A0A6C
 .L_020A0788:
 	add r0, sp, #0x10
@@ -9698,8 +9698,8 @@ data_020A0E98: @ 0x020A0E98
 data_020A0E9C: @ 0x020A0E9C
 	.word 0x0000010D
 
-	arm_func_start func_020A0EA0
-func_020A0EA0: @ 0x020A0EA0
+	arm_func_start scavenger
+scavenger: @ 0x020A0EA0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x54
 	ldr r3, data_020A12D4
