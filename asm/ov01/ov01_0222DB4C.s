@@ -923,8 +923,8 @@ ov01_data_0222E79C: @ 0x0222E79C
 ov01_data_0222E7A0: @ 0x0222E7A0
 	.word 0x020D3020
 
-	arm_func_start ov01_func_0222E7A4
-ov01_func_0222E7A4: @ 0x0222E7A4
+	arm_func_start SceneNewMemberName_SetupGfx
+SceneNewMemberName_SetupGfx: @ 0x0222E7A4
 	push {r3, lr}
 	ldr r1, ov01_data_0222E84C
 	ldr r2, ov01_data_0222E850
@@ -947,7 +947,7 @@ ov01_func_0222E7A4: @ 0x0222E7A4
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_0222E85C
+	bl SceneNewMemberName_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -964,7 +964,7 @@ ov01_func_0222E7A4: @ 0x0222E7A4
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl ov01_func_0222EE08
-	bl ov01_func_0222E8F4
+	bl SceneNewMemberName_LoadMainGfx
 	bl Park_AskName
 	pop {r3, pc}
 	.global ov01_data_0222E84C
@@ -980,8 +980,8 @@ ov01_data_0222E854: @ 0x0222E854
 ov01_data_0222E858: @ 0x0222E858
 	.word 0x00005780
 
-	arm_func_start ov01_func_0222E85C
-ov01_func_0222E85C: @ 0x0222E85C
+	arm_func_start SceneNewMemberName_SetVramBanks
+SceneNewMemberName_SetVramBanks: @ 0x0222E85C
 	push {r3, lr}
 	mov r0, #1
 	bl GX_SetBankForTex
@@ -1025,8 +1025,8 @@ ov01_data_0222E8EC: @ 0x0222E8EC
 ov01_data_0222E8F0: @ 0x0222E8F0
 	.word 0x04001000
 
-	arm_func_start ov01_func_0222E8F4
-ov01_func_0222E8F4: @ 0x0222E8F4
+	arm_func_start SceneNewMemberName_LoadMainGfx
+SceneNewMemberName_LoadMainGfx: @ 0x0222E8F4
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r1, #0x4000000
@@ -1371,7 +1371,7 @@ Park_AskName: @ 0x0222EB70
 	bl ov01_func_02217B70
 	ldr r0, ov01_data_0222EDE8
 	ldr r0, [r0]
-	bl ov01_func_02217D04
+	bl NameInput_LoadSubGfx
 	add sp, sp, #0x28
 	pop {r4, pc}
 	.global ov01_data_0222EDD8
@@ -1556,8 +1556,8 @@ ov01_data_0222EFDC: @ 0x0222EFDC
 ov01_data_0222EFE0: @ 0x0222EFE0
 	.word 0x0223A094
 
-	arm_func_start ov01_func_0222EFE4
-ov01_func_0222EFE4: @ 0x0222EFE4
+	arm_func_start Park_PickGender
+Park_PickGender: @ 0x0222EFE4
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_0222F218
@@ -1913,8 +1913,8 @@ ov01_data_0222F480: @ 0x0222F480
 ov01_data_0222F484: @ 0x0222F484
 	.word 0x0224E1B8
 
-	arm_func_start ov01_func_0222F488
-ov01_func_0222F488: @ 0x0222F488
+	arm_func_start Park_PickHairstyle
+Park_PickHairstyle: @ 0x0222F488
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	ldr ip, ov01_data_0222F6A0
@@ -2098,8 +2098,8 @@ ov01_data_0222F6D0: @ 0x0222F6D0
 ov01_data_0222F6D4: @ 0x0222F6D4
 	.word 0x0224E1B8
 
-	arm_func_start ov01_func_0222F6D8
-ov01_func_0222F6D8: @ 0x0222F6D8
+	arm_func_start Park_PickOutfit
+Park_PickOutfit: @ 0x0222F6D8
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	ldr ip, ov01_data_0222F95C
@@ -2316,8 +2316,8 @@ ov01_data_0222F994: @ 0x0222F994
 ov01_data_0222F998: @ 0x0222F998
 	.word 0x0224E1B8
 
-	arm_func_start ov01_func_0222F99C
-ov01_func_0222F99C: @ 0x0222F99C
+	arm_func_start Park_ConfirmRegistration
+Park_ConfirmRegistration: @ 0x0222F99C
 	push {r3, r4, r5, lr}
 	ldr r0, ov01_data_0222FB58
 	ldr r1, ov01_data_0222FB5C
@@ -3973,7 +3973,7 @@ SceneTitle_Init: @ 0x02230F18
 	bl func_0205C9B8
 	ldr r1, ov01_data_02230FB8
 	str r0, [r1]
-	bl ov01_func_02232708
+	bl SceneTitle_SetupGfx
 	ldr r1, ov01_data_02230FBC
 	mov r2, #0
 	str r2, [r1, #4]
@@ -5721,8 +5721,8 @@ ov01_data_02232700: @ 0x02232700
 ov01_data_02232704: @ 0x02232704
 	.word 0x020D3420
 
-	arm_func_start ov01_func_02232708
-ov01_func_02232708: @ 0x02232708
+	arm_func_start SceneTitle_SetupGfx
+SceneTitle_SetupGfx: @ 0x02232708
 	push {r3, lr}
 	ldr r1, ov01_data_022327AC
 	mov r0, #0
@@ -5745,7 +5745,7 @@ ov01_func_02232708: @ 0x02232708
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_022327B8
+	bl SceneTitle_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -5761,8 +5761,8 @@ ov01_func_02232708: @ 0x02232708
 	ldr r1, ov01_data_022327B4
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_02232848
-	bl ov01_func_02232EEC
+	bl SceneTitle_LoadMainGfx
+	bl SceneTitle_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_022327AC
 ov01_data_022327AC: @ 0x022327AC
@@ -5774,8 +5774,8 @@ ov01_data_022327B0: @ 0x022327B0
 ov01_data_022327B4: @ 0x022327B4
 	.word 0x00005780
 
-	arm_func_start ov01_func_022327B8
-ov01_func_022327B8: @ 0x022327B8
+	arm_func_start SceneTitle_SetVramBanks
+SceneTitle_SetVramBanks: @ 0x022327B8
 	push {r3, lr}
 	mov r0, #1
 	bl GX_SetBankForBG
@@ -5817,8 +5817,8 @@ ov01_data_02232840: @ 0x02232840
 ov01_data_02232844: @ 0x02232844
 	.word 0x04001000
 
-	arm_func_start ov01_func_02232848
-ov01_func_02232848: @ 0x02232848
+	arm_func_start SceneTitle_LoadMainGfx
+SceneTitle_LoadMainGfx: @ 0x02232848
 	push {r4, r5, r6, r7, r8, lr}
 	mov r2, #0x4000000
 	ldr r1, [r2]
@@ -6288,8 +6288,8 @@ ov01_data_02232EE4: @ 0x02232EE4
 ov01_data_02232EE8: @ 0x02232EE8
 	.word 0x0224E5FC
 
-	arm_func_start ov01_func_02232EEC
-ov01_func_02232EEC: @ 0x02232EEC
+	arm_func_start SceneTitle_LoadSubGfx
+SceneTitle_LoadSubGfx: @ 0x02232EEC
 	push {r3, r4, r5, lr}
 	ldr r3, ov01_data_02232FE8
 	ldr r0, ov01_data_02232FEC
@@ -6713,7 +6713,7 @@ SceneCardBrowse_Init: @ 0x02233358
 	ldr r0, [r0]
 	str r1, [r0, #8]
 	bl ov01_func_022338C8
-	bl ov01_func_02233B84
+	bl SceneCardBrowse_LoadSubGfx
 	ldr r0, ov01_data_02233658
 	bl func_02042BE4
 	mov r0, #9
@@ -6837,7 +6837,7 @@ ov01_data_02233650: @ 0x02233650
 	.word 0x0224E6DC
 	.global ov01_data_02233654
 ov01_data_02233654: @ 0x02233654
-	.word ov01_func_02233D88
+	.word CardBrowse_MenuInput
 	.global ov01_data_02233658
 ov01_data_02233658: @ 0x02233658
 	.word 0x0219F900
@@ -7242,8 +7242,8 @@ ov01_data_02233B7C: @ 0x02233B7C
 ov01_data_02233B80: @ 0x02233B80
 	.word 0x00003068
 
-	arm_func_start ov01_func_02233B84
-ov01_func_02233B84: @ 0x02233B84
+	arm_func_start SceneCardBrowse_LoadSubGfx
+SceneCardBrowse_LoadSubGfx: @ 0x02233B84
 	push {r3, lr}
 	ldr r0, ov01_data_02233BC4
 	ldr r1, ov01_data_02233BC8
@@ -7420,8 +7420,8 @@ ov01_data_02233D80: @ 0x02233D80
 ov01_data_02233D84: @ 0x02233D84
 	.word 0x0224BE24
 
-	arm_func_start ov01_func_02233D88
-ov01_func_02233D88: @ 0x02233D88
+	arm_func_start CardBrowse_MenuInput
+CardBrowse_MenuInput: @ 0x02233D88
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_02233F54
@@ -7832,7 +7832,7 @@ ov01_data_022342D4: @ 0x022342D4
 	.word ov01_func_022342F0
 	.global ov01_data_022342D8
 ov01_data_022342D8: @ 0x022342D8
-	.word ov01_func_02233D88
+	.word CardBrowse_MenuInput
 	.global ov01_data_022342DC
 ov01_data_022342DC: @ 0x022342DC
 	.word 0x021A3140
@@ -7876,7 +7876,7 @@ ov01_func_022342F0: @ 0x022342F0
 	mov r0, #2
 	mov r1, #0x2000
 	bl func_020319A0
-	bl ov01_func_02233B84
+	bl SceneCardBrowse_LoadSubGfx
 	mov r0, #9
 	str r0, [sp]
 	mov r2, #1
@@ -7896,7 +7896,7 @@ ov01_func_022342F0: @ 0x022342F0
 	bl func_020529D0
 	ldr r0, ov01_data_02234414
 	ldr r0, [r0, #4]
-	bl ov01_func_02217D04
+	bl NameInput_LoadSubGfx
 	mov r0, #2
 	mov r1, #0x2000
 	bl func_020319A0
@@ -7930,7 +7930,7 @@ ov01_data_02234414: @ 0x02234414
 	.word 0x0224E6DC
 	.global ov01_data_02234418
 ov01_data_02234418: @ 0x02234418
-	.word ov01_func_02233D88
+	.word CardBrowse_MenuInput
 	.global ov01_data_0223441C
 ov01_data_0223441C: @ 0x0223441C
 	.word 0x00003068

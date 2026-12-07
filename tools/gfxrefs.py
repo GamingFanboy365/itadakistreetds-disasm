@@ -96,7 +96,7 @@ def resolve(body, i, k, words, fr):
 # Functions that sprintf a graphics path into a caller's buffer:
 # name -> (module, buffer arg, function(images, args) -> path or None).
 def _shop_path(images, a):
-    """ov01_func_021CA368(obj, buf, kind, num, ext): sprintf(buf,
+    """AvatarShop_MakeFilePath(obj, buf, kind, num, ext): sprintf(buf,
     "%s/shop_%s_%02d%s", "/Other_scene/shop", kinds[kind], num, exts[ext])
     with the format at 0x0223C3F4, the folder at 0x0223C408 and the string
     tables kinds at 0x0223C3B0 and exts at 0x0223C3B8."""
@@ -109,7 +109,7 @@ def _shop_path(images, a):
         return None
     return fmt_ % (folder, kind, a[3][1], ext)
 
-PATH_BUILDERS = {'ov01_func_021CA368': ('ov01', 1, _shop_path)}
+PATH_BUILDERS = {'AvatarShop_MakeFilePath': ('ov01', 1, _shop_path)}
 
 # Thin wrappers, reported as the call they make:
 # name -> (module, callee, path arg, function(args) -> callee's args or None)
@@ -123,7 +123,7 @@ WRAPPERS = {
     'ov01_func_021D1138': ('ov01', 'Knch_LoadToObjVram', 1, lambda a: [None, a[0], None, ('const', 0), None]),
     # buf = File_LoadToHeap(path); copy 0x200 bytes to OBJ palette RAM, main
     # (GX_LoadOBJPltt) if engine == 1, else sub (GXS_LoadOBJPltt)
-    'ov01_func_021D10D4': ('ov01', 'File_LoadTo', 1, lambda a: None if _const(a[0]) is None else
+    'Gfx_LoadObjPaletteFile': ('ov01', 'File_LoadTo', 1, lambda a: None if _const(a[0]) is None else
                            [None, ('const', 0x05000200 if _const(a[0]) == 1 else 0x05000600), None, None, None]),
 }
 

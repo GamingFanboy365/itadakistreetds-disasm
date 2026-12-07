@@ -322,10 +322,10 @@
 	.type Pad_Update, %function
 	.set func_02032B4C, 0x02032B4C
 	.type func_02032B4C, %function
-	.set func_02032CE8, 0x02032CE8
-	.type func_02032CE8, %function
-	.set func_02032D00, 0x02032D00
-	.type func_02032D00, %function
+	.set HitRect_Reset, 0x02032CE8
+	.type HitRect_Reset, %function
+	.set HitRect_Add, 0x02032D00
+	.type HitRect_Add, %function
 	.set func_02032DE8, 0x02032DE8
 	.type func_02032DE8, %function
 	.set func_02033140, 0x02033140
@@ -376,28 +376,28 @@
 	.type func_0203B280, %function
 	.set func_0203B4A0, 0x0203B4A0
 	.type func_0203B4A0, %function
-	.set func_0203C268, 0x0203C268
-	.type func_0203C268, %function
-	.set func_0203C324, 0x0203C324
-	.type func_0203C324, %function
-	.set func_0203C364, 0x0203C364
-	.type func_0203C364, %function
-	.set func_0203C41C, 0x0203C41C
-	.type func_0203C41C, %function
-	.set func_0203C73C, 0x0203C73C
-	.type func_0203C73C, %function
-	.set func_0203CBA0, 0x0203CBA0
-	.type func_0203CBA0, %function
-	.set func_0203CDCC, 0x0203CDCC
-	.type func_0203CDCC, %function
-	.set func_0203CE1C, 0x0203CE1C
-	.type func_0203CE1C, %function
-	.set func_0203D178, 0x0203D178
-	.type func_0203D178, %function
-	.set func_0203D62C, 0x0203D62C
-	.type func_0203D62C, %function
-	.set func_0203D6F0, 0x0203D6F0
-	.type func_0203D6F0, %function
+	.set Chara_Init, 0x0203C268
+	.type Chara_Init, %function
+	.set Chara_AllocVramAndLoad, 0x0203C324
+	.type Chara_AllocVramAndLoad, %function
+	.set Chara_UnloadAndFreeAvatar, 0x0203C364
+	.type Chara_UnloadAndFreeAvatar, %function
+	.set Chara_Update, 0x0203C41C
+	.type Chara_Update, %function
+	.set Chara_Draw, 0x0203C73C
+	.type Chara_Draw, %function
+	.set Chara_SetMotion, 0x0203CBA0
+	.type Chara_SetMotion, %function
+	.set Chara_TurnAndMoveTo, 0x0203CDCC
+	.type Chara_TurnAndMoveTo, %function
+	.set Chara_MoveTo, 0x0203CE1C
+	.type Chara_MoveTo, %function
+	.set Chara_ChangeId, 0x0203D178
+	.type Chara_ChangeId, %function
+	.set ModelVram_Init, 0x0203D62C
+	.type ModelVram_Init, %function
+	.set ModelVram_FreeEffResources, 0x0203D6F0
+	.type ModelVram_FreeEffResources, %function
 	.set func_0203EE18, 0x0203EE18
 	.type func_0203EE18, %function
 	.set func_02042BE4, 0x02042BE4

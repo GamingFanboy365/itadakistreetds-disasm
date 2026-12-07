@@ -4048,8 +4048,8 @@ func_0203B4A0: @ 0x0203B4A0
 	bl func_0203A108
 	pop {r4, pc}
 
-	arm_func_start func_0203B4BC
-func_0203B4BC: @ 0x0203B4BC
+	arm_func_start ButtonList_Init
+ButtonList_Init: @ 0x0203B4BC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -4075,14 +4075,14 @@ func_0203B4BC: @ 0x0203B4BC
 	mov r2, #0
 	mov r0, r7
 	str r2, [r1]
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0203B528
 data_0203B528: @ 0x0203B528
 	.word 0x0219F5E8
 
-	arm_func_start func_0203B52C
-func_0203B52C: @ 0x0203B52C
+	arm_func_start ButtonList_LoadParts
+ButtonList_LoadParts: @ 0x0203B52C
 	push {r4, r5, r6, lr}
 	mov r4, r1
 	mov r5, r0
@@ -4188,8 +4188,8 @@ data_0203B67C: @ 0x0203B67C
 data_0203B680: @ 0x0203B680
 	.word 0x020BB3CC
 
-	arm_func_start func_0203B684
-func_0203B684: @ 0x0203B684
+	arm_func_start ButtonList_FreeParts
+ButtonList_FreeParts: @ 0x0203B684
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x10]
@@ -4221,8 +4221,8 @@ func_0203B684: @ 0x0203B684
 	str r0, [r4, #0x1c]
 	pop {r4, pc}
 
-	arm_func_start func_0203B6F0
-func_0203B6F0: @ 0x0203B6F0
+	arm_func_start ButtonList_Reset
+ButtonList_Reset: @ 0x0203B6F0
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x370
@@ -4244,8 +4244,8 @@ func_0203B6F0: @ 0x0203B6F0
 	strh r0, [r4, #0xc]
 	pop {r4, pc}
 
-	arm_func_start func_0203B73C
-func_0203B73C: @ 0x0203B73C
+	arm_func_start ButtonList_Add
+ButtonList_Add: @ 0x0203B73C
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
@@ -4253,7 +4253,7 @@ func_0203B73C: @ 0x0203B73C
 	mov r5, r2
 	mov r4, r3
 	ldrsh fp, [sp, #0x36]
-	bl func_0203BD48
+	bl ButtonList_GetFreeItem
 	mov r7, r0
 	mov r0, #0
 	strh r0, [r7, #0x80]
@@ -4411,7 +4411,7 @@ func_0203B73C: @ 0x0203B73C
 	sub r1, fp, r3, asr #1
 	sub r0, sl, r2, asr #1
 	stm sp, {ip, lr}
-	bl func_02032D00
+	bl HitRect_Add
 .L_0203B944:
 	cmp r5, #0x34
 	ldr sl, [r6, #0x28]
@@ -4531,7 +4531,7 @@ func_0203B73C: @ 0x0203B73C
 	moveq r1, #1
 	mov r0, r7
 	strb r8, [r7, #0x13]
-	bl func_0203BFB0
+	bl Button_SetEnabled
 	add r0, r6, #0x370
 	mov r1, r7
 	add r0, r0, #0x1000
@@ -4543,8 +4543,8 @@ func_0203B73C: @ 0x0203B73C
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_0203BB30
-func_0203BB30: @ 0x0203BB30
+	arm_func_start ButtonList_Remove
+ButtonList_Remove: @ 0x0203BB30
 	push {r4, lr}
 	movs r4, r1
 	popeq {r4, pc}
@@ -4555,8 +4555,8 @@ func_0203BB30: @ 0x0203BB30
 	str r0, [r4, #0x98]
 	pop {r4, pc}
 
-	arm_func_start func_0203BB54
-func_0203BB54: @ 0x0203BB54
+	arm_func_start ButtonList_Update
+ButtonList_Update: @ 0x0203BB54
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	add r0, r5, #0x370
@@ -4582,13 +4582,13 @@ func_0203BB54: @ 0x0203BB54
 	cmp r0, #0
 	bgt .L_0203BBD0
 	mov r0, r4
-	bl func_0203C214
+	bl Button_Release
 	ldr r0, [r4, #0x8c]
 	cmp r0, #0
 	beq .L_0203BBD0
 	mov r0, r4
 	mov r1, r6
-	bl func_0203C044
+	bl Button_SetHighlighted
 .L_0203BBD0:
 	mov r1, r4
 	add r0, r5, #0x1000
@@ -4597,8 +4597,8 @@ func_0203BB54: @ 0x0203BB54
 	bne .L_0203BB7C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203BBE8
-func_0203BBE8: @ 0x0203BBE8
+	arm_func_start ButtonList_Draw
+ButtonList_Draw: @ 0x0203BBE8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r1, data_0203BD44
 	mov r4, r0
@@ -4697,8 +4697,8 @@ func_0203BBE8: @ 0x0203BBE8
 data_0203BD44: @ 0x0203BD44
 	.word 0x0219CE9C
 
-	arm_func_start func_0203BD48
-func_0203BD48: @ 0x0203BD48
+	arm_func_start ButtonList_GetFreeItem
+ButtonList_GetFreeItem: @ 0x0203BD48
 	mov r3, r0
 	mov r2, #0
 .L_0203BD50:
@@ -4717,8 +4717,8 @@ func_0203BD48: @ 0x0203BD48
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_0203BD84
-func_0203BD84: @ 0x0203BD84
+	arm_func_start ButtonList_FindById
+ButtonList_FindById: @ 0x0203BD84
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x370
@@ -4742,8 +4742,8 @@ func_0203BD84: @ 0x0203BD84
 	mov r0, r1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203BDD4
-func_0203BDD4: @ 0x0203BDD4
+	arm_func_start ButtonList_SetGroupHighlighted
+ButtonList_SetGroupHighlighted: @ 0x0203BDD4
 	push {r3, r4, r5, r6, r7, lr}
 	movs r7, r1
 	mov r4, r0
@@ -4762,7 +4762,7 @@ func_0203BDD4: @ 0x0203BDD4
 	bne .L_0203BE1C
 	mov r0, r5
 	mov r1, r6
-	bl func_0203C044
+	bl Button_SetHighlighted
 .L_0203BE1C:
 	mov r1, r5
 	add r0, r4, #0x1000
@@ -4771,8 +4771,8 @@ func_0203BDD4: @ 0x0203BDD4
 	bne .L_0203BE04
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0203BE34
-func_0203BE34: @ 0x0203BE34
+	arm_func_start ButtonList_ReleaseGroup
+ButtonList_ReleaseGroup: @ 0x0203BE34
 	push {r4, r5, r6, lr}
 	movs r6, r1
 	mov r4, r0
@@ -4792,7 +4792,7 @@ func_0203BE34: @ 0x0203BE34
 	tst r0, #0x10
 	bne .L_0203BE80
 	mov r0, r5
-	bl func_0203C214
+	bl Button_Release
 .L_0203BE80:
 	mov r1, r5
 	add r0, r4, #0x1000
@@ -4801,8 +4801,8 @@ func_0203BE34: @ 0x0203BE34
 	bne .L_0203BE60
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203BE98
-func_0203BE98: @ 0x0203BE98
+	arm_func_start ButtonList_RemoveGroup
+ButtonList_RemoveGroup: @ 0x0203BE98
 	push {r4, r5, r6, r7, r8, lr}
 	movs r7, r1
 	mov r8, r0
@@ -4824,15 +4824,15 @@ func_0203BE98: @ 0x0203BE98
 	bne .L_0203BEEC
 	mov r0, r8
 	mov r1, r5
-	bl func_0203BB30
+	bl ButtonList_Remove
 .L_0203BEEC:
 	mov r5, r6
 	cmp r6, #0
 	bne .L_0203BEC4
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0203BEFC
-func_0203BEFC: @ 0x0203BEFC
+	arm_func_start MenuPal_StartAnim
+MenuPal_StartAnim: @ 0x0203BEFC
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r3, data_0203BF4C
@@ -4845,7 +4845,7 @@ func_0203BEFC: @ 0x0203BEFC
 	str r1, [sp, #4]
 	str r2, [sp, #8]
 	str r0, [sp, #0xc]
-	bl func_0203BF58
+	bl MenuPal_StopAnim
 	add r0, sp, #0
 	bl PalAnimTask_Create
 	ldr r1, data_0203BF54
@@ -4863,8 +4863,8 @@ data_0203BF50: @ 0x0203BF50
 data_0203BF54: @ 0x0203BF54
 	.word 0x0219EEF0
 
-	arm_func_start func_0203BF58
-func_0203BF58: @ 0x0203BF58
+	arm_func_start MenuPal_StopAnim
+MenuPal_StopAnim: @ 0x0203BF58
 	push {r3, lr}
 	ldr r0, data_0203BF84
 	ldr r1, [r0, #0x6f8]
@@ -4883,8 +4883,8 @@ data_0203BF84: @ 0x0203BF84
 data_0203BF88: @ 0x0203BF88
 	.word 0x0219F900
 
-	arm_func_start func_0203BF8C
-func_0203BF8C: @ 0x0203BF8C
+	arm_func_start MenuPal_SetColour
+MenuPal_SetColour: @ 0x0203BF8C
 	ldr r2, data_0203BFA8
 	add r1, r1, #0x200
 	add r0, r2, r0, lsl #3
@@ -4899,8 +4899,8 @@ data_0203BFA8: @ 0x0203BFA8
 data_0203BFAC: @ 0x0203BFAC
 	.word MIi_CpuCopy16
 
-	arm_func_start func_0203BFB0
-func_0203BFB0: @ 0x0203BFB0
+	arm_func_start Button_SetEnabled
+Button_SetEnabled: @ 0x0203BFB0
 	push {r3, r4, r5, lr}
 	movs r4, r1
 	mov r5, r0
@@ -4916,13 +4916,13 @@ func_0203BFB0: @ 0x0203BFB0
 	cmp r1, #0
 	beq .L_0203BFEC
 	mov r1, #0
-	bl func_0203C044
+	bl Button_SetHighlighted
 .L_0203BFEC:
 	ldr r0, [r5, #0x88]
 	cmp r0, #0
 	beq .L_0203C000
 	mov r0, r5
-	bl func_0203C214
+	bl Button_Release
 .L_0203C000:
 	ldrh r1, [r5, #0x84]
 	mov r0, #2
@@ -4932,11 +4932,11 @@ func_0203BFB0: @ 0x0203BFB0
 .L_0203C014:
 	ldr r0, [r5, #0x94]
 	mov r1, r4
-	bl func_02032DA0
+	bl HitRect_SetEnabled
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203C024
-func_0203C024: @ 0x0203C024
+	arm_func_start Button_SetFlags
+Button_SetFlags: @ 0x0203C024
 	ldrh r3, [r0, #0x84]
 	mvn r1, r1
 	and r1, r3, r1
@@ -4946,8 +4946,8 @@ func_0203C024: @ 0x0203C024
 	strh r1, [r0, #0x84]
 	bx lr
 
-	arm_func_start func_0203C044
-func_0203C044: @ 0x0203C044
+	arm_func_start Button_SetHighlighted
+Button_SetHighlighted: @ 0x0203C044
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #0
@@ -4955,11 +4955,11 @@ func_0203C044: @ 0x0203C044
 	ldrh r1, [r4, #0x82]
 	ldr r0, data_0203C19C
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	ldrh r1, [r4, #0x82]
 	ldr r0, data_0203C1A0
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	mov r1, #1
 	str r1, [r4, #0x8c]
 	ldrh r0, [r4, #0x84]
@@ -5060,8 +5060,8 @@ data_0203C19C: @ 0x0203C19C
 data_0203C1A0: @ 0x0203C1A0
 	.word 0x0219E26C
 
-	arm_func_start func_0203C1A4
-func_0203C1A4: @ 0x0203C1A4
+	arm_func_start Button_Press
+Button_Press: @ 0x0203C1A4
 	push {r4, lr}
 	mov r4, r0
 	ldrh r0, [r4, #0x84]
@@ -5069,7 +5069,7 @@ func_0203C1A4: @ 0x0203C1A4
 	popne {r4, pc}
 	ldrh r1, [r4, #0x82]
 	ldr r0, [r4, #0x98]
-	bl func_0203BE34
+	bl ButtonList_ReleaseGroup
 	mov r1, #1
 	str r1, [r4, #0x88]
 	ldrh r0, [r4, #0x84]
@@ -5093,8 +5093,8 @@ func_0203C1A4: @ 0x0203C1A4
 	strne r0, [r4, #0x90]
 	pop {r4, pc}
 
-	arm_func_start func_0203C214
-func_0203C214: @ 0x0203C214
+	arm_func_start Button_Release
+Button_Release: @ 0x0203C214
 	push {r3, lr}
 	ldrh r1, [r0, #0x84]
 	tst r1, #0x10
@@ -5118,8 +5118,8 @@ func_0203C214: @ 0x0203C214
 	strbeq r2, [r0, #0x12]
 	pop {r3, pc}
 
-	arm_func_start func_0203C268
-func_0203C268: @ 0x0203C268
+	arm_func_start Chara_Init
+Chara_Init: @ 0x0203C268
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -5172,46 +5172,46 @@ data_0203C31C: @ 0x0203C31C
 data_0203C320: @ 0x0203C320
 	.word 0x00000666
 
-	arm_func_start func_0203C324
-func_0203C324: @ 0x0203C324
+	arm_func_start Chara_AllocVramAndLoad
+Chara_AllocVramAndLoad: @ 0x0203C324
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_0203D26C
+	bl Chara_AllocVram
 	mov r0, r5
 	mov r1, r4
-	bl func_0203D314
+	bl Chara_Load
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203C344
-func_0203C344: @ 0x0203C344
+	arm_func_start Chara_Unload
+Chara_Unload: @ 0x0203C344
 	ldr ip, data_0203C350
 	mov r1, #0
 	bx ip
 	.global data_0203C350
 data_0203C350: @ 0x0203C350
-	.word func_0203C374
+	.word Chara_Release
 
-	arm_func_start func_0203C354
-func_0203C354: @ 0x0203C354
+	arm_func_start Chara_LoadDirect
+Chara_LoadDirect: @ 0x0203C354
 	ldr ip, data_0203C360
 	mov r1, #0
 	bx ip
 	.global data_0203C360
 data_0203C360: @ 0x0203C360
-	.word func_0203D314
+	.word Chara_Load
 
-	arm_func_start func_0203C364
-func_0203C364: @ 0x0203C364
+	arm_func_start Chara_UnloadAndFreeAvatar
+Chara_UnloadAndFreeAvatar: @ 0x0203C364
 	ldr ip, data_0203C370
 	mov r1, #1
 	bx ip
 	.global data_0203C370
 data_0203C370: @ 0x0203C370
-	.word func_0203C374
+	.word Chara_Release
 
-	arm_func_start func_0203C374
-func_0203C374: @ 0x0203C374
+	arm_func_start Chara_Release
+Chara_Release: @ 0x0203C374
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r2, [r5, #0x144]
@@ -5229,13 +5229,13 @@ func_0203C374: @ 0x0203C374
 	b .L_0203C404
 .L_0203C3B0:
 	add r1, r5, #0xac
-	bl func_0203CC84
+	bl Chara_FreeMotionSlot
 	mov r0, r5
 	add r1, r5, #0xb4
-	bl func_0203CC84
+	bl Chara_FreeMotionSlot
 	ldr r1, [r5, #0x140]
 	mov r0, r5
-	bl func_0203D5B4
+	bl Chara_ReleaseModelTextures
 	ldr r0, [r5, #0x140]
 	bl Mem_Free
 	mov r0, #0
@@ -5245,13 +5245,13 @@ func_0203C374: @ 0x0203C374
 	beq .L_0203C404
 	ldr r1, [r5, #0x7c]
 	ldr r0, data_0203C418
-	bl func_0203DAF8
+	bl ModelVram_FreeTex
 	ldr r1, [r5, #0x80]
 	ldr r0, data_0203C418
-	bl func_0203DB08
+	bl ModelVram_FreePltt
 .L_0203C404:
 	mov r0, r5
-	bl func_0203D010
+	bl Chara_FreeFace
 	mov r0, #0
 	str r0, [r5, #0xa8]
 	pop {r3, r4, r5, pc}
@@ -5259,8 +5259,8 @@ func_0203C374: @ 0x0203C374
 data_0203C418: @ 0x0203C418
 	.word 0x0219F5FC
 
-	arm_func_start func_0203C41C
-func_0203C41C: @ 0x0203C41C
+	arm_func_start Chara_Update
+Chara_Update: @ 0x0203C41C
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x8c]
@@ -5268,7 +5268,7 @@ func_0203C41C: @ 0x0203C41C
 	cmp r2, r1
 	beq .L_0203C43C
 	ldr r2, [r4, #0xc]
-	bl func_0203CBA0
+	bl Chara_SetMotion
 .L_0203C43C:
 	mov r2, #0
 	str r2, [r4, #0x9c]
@@ -5318,14 +5318,14 @@ func_0203C41C: @ 0x0203C41C
 .L_0203C4D4:
 	mov r0, r4
 	mov r1, r2
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	mov r0, #0
 	str r0, [r4, #0x98]
 	b .L_0203C500
 .L_0203C4EC:
 	mov r0, r4
 	mov r1, #0xe
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	mov r0, #0
 	str r0, [r4, #0x98]
 .L_0203C500:
@@ -5381,7 +5381,7 @@ func_0203C41C: @ 0x0203C41C
 	cmp r0, r1
 	beq .L_0203C5C4
 	mov r0, r4
-	bl func_0203D034
+	bl Chara_SetFaceImage
 .L_0203C5C4:
 	ldrsh r1, [r4, #0x90]
 	cmp r1, #0x1000
@@ -5398,7 +5398,7 @@ func_0203C41C: @ 0x0203C41C
 	mov r0, r4
 	add r1, r4, #0xb4
 	str r3, [r2, #4]
-	bl func_0203CC84
+	bl Chara_FreeMotionSlot
 	b .L_0203C620
 .L_0203C608:
 	ldr r0, [r4, #0xac]
@@ -5411,7 +5411,7 @@ func_0203C41C: @ 0x0203C41C
 	ldrh r0, [r4, #0x1c]
 	ldrh r1, [r4, #0x1e]
 	mov r2, #0xc00
-	bl func_02033078
+	bl Util_AngleStepToward
 	strh r0, [r4, #0x1c]
 	ldr r1, [r4, #0xc0]
 	ldr r0, [r4, #0xc4]
@@ -5488,8 +5488,8 @@ data_0203C734: @ 0x0203C734
 data_0203C738: @ 0x0203C738
 	.word 0x020BB3E8
 
-	arm_func_start func_0203C73C
-func_0203C73C: @ 0x0203C73C
+	arm_func_start Chara_Draw
+Chara_Draw: @ 0x0203C73C
 	push {r3, r4, lr}
 	sub sp, sp, #0x54
 	mov r4, r0
@@ -5562,7 +5562,7 @@ func_0203C73C: @ 0x0203C73C
 	cmp r1, #2
 	addne sp, sp, #0x54
 	popne {r3, r4, pc}
-	bl func_0203C868
+	bl Chara_DrawFixedCamera
 	add sp, sp, #0x54
 	pop {r3, r4, pc}
 	.global data_0203C85C
@@ -5575,8 +5575,8 @@ data_0203C860: @ 0x0203C860
 data_0203C864: @ 0x0203C864
 	.word 0x021BF3F4
 
-	arm_func_start func_0203C868
-func_0203C868: @ 0x0203C868
+	arm_func_start Chara_DrawFixedCamera
+Chara_DrawFixedCamera: @ 0x0203C868
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xfc
 	ldr sl, data_0203CB74
@@ -5808,8 +5808,8 @@ data_0203CB98: @ 0x0203CB98
 data_0203CB9C: @ 0x0203CB9C
 	.word 0x000047FE
 
-	arm_func_start func_0203CBA0
-func_0203CBA0: @ 0x0203CBA0
+	arm_func_start Chara_SetMotion
+Chara_SetMotion: @ 0x0203CBA0
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
@@ -5853,17 +5853,17 @@ func_0203CBA0: @ 0x0203CBA0
 	ldrb r2, [r0, #6]
 	mov r0, r5
 	add r3, r5, #0xec
-	bl func_0203CD10
+	bl Chara_LoadMotion
 	add r0, r6, r4, lsl #2
 	ldr r1, [r0, #0x24]
 .L_0203CC54:
 	mov r0, r5
 	mov r2, #0
-	bl func_0203CF04
+	bl Chara_StartFaceSeq
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203CC64
-func_0203CC64: @ 0x0203CC64
+	arm_func_start Chara_GetMotionLength
+Chara_GetMotionLength: @ 0x0203CC64
 	ldr r2, [r0, #0xa8]
 	ldr r1, [r0, #0xa0]
 	ldr r0, [r2, #8]
@@ -5875,8 +5875,8 @@ func_0203CC64: @ 0x0203CC64
 data_0203CC80: @ 0x0203CC80
 	.word func_020022E4
 
-	arm_func_start func_0203CC84
-func_0203CC84: @ 0x0203CC84
+	arm_func_start Chara_FreeMotionSlot
+Chara_FreeMotionSlot: @ 0x0203CC84
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr r1, [r4]
@@ -5907,26 +5907,26 @@ func_0203CC84: @ 0x0203CC84
 	str r0, [r4, #4]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203CCF0
-func_0203CCF0: @ 0x0203CCF0
+	arm_func_start Chara_FreeMotions
+Chara_FreeMotions: @ 0x0203CCF0
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #0xac
-	bl func_0203CC84
+	bl Chara_FreeMotionSlot
 	mov r0, r4
 	add r1, r4, #0xb4
-	bl func_0203CC84
+	bl Chara_FreeMotionSlot
 	pop {r4, pc}
 
-	arm_func_start func_0203CD10
-func_0203CD10: @ 0x0203CD10
+	arm_func_start Chara_LoadMotion
+Chara_LoadMotion: @ 0x0203CD10
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
 	add r1, r7, #0xb4
 	mov r5, r2
 	mov r4, r3
-	bl func_0203CC84
+	bl Chara_FreeMotionSlot
 	ldr r0, [r7, #0xac]
 	str r0, [r7, #0xb4]
 	ldr r0, [r7, #0xb0]
@@ -5941,7 +5941,7 @@ func_0203CD10: @ 0x0203CD10
 	blt .L_0203CD74
 	mov r0, r7
 	add r1, r7, #0xb4
-	bl func_0203CC84
+	bl Chara_FreeMotionSlot
 	b .L_0203CD74
 .L_0203CD6C:
 	mov r0, #0x1000
@@ -5970,8 +5970,8 @@ func_0203CD10: @ 0x0203CD10
 	str r0, [r7, #0x98]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0203CDCC
-func_0203CDCC: @ 0x0203CDCC
+	arm_func_start Chara_TurnAndMoveTo
+Chara_TurnAndMoveTo: @ 0x0203CDCC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -5980,7 +5980,7 @@ func_0203CDCC: @ 0x0203CDCC
 	ldr r1, [r7, #0x18]
 	mov r2, r6
 	mov r4, r3
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	strh r0, [r7, #0x1c]
 	ldrh r1, [r7, #0x1c]
 	ldr ip, [sp, #0x18]
@@ -5990,11 +5990,11 @@ func_0203CDCC: @ 0x0203CDCC
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp]
-	bl func_0203CE1C
+	bl Chara_MoveTo
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0203CE1C
-func_0203CE1C: @ 0x0203CE1C
+	arm_func_start Chara_MoveTo
+Chara_MoveTo: @ 0x0203CE1C
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, [sp, #0x18]
 	mov r4, r0
@@ -6025,8 +6025,8 @@ func_0203CE1C: @ 0x0203CE1C
 	str r0, [r4, #0x40]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0203CE90
-func_0203CE90: @ 0x0203CE90
+	arm_func_start Chara_FindFaceTexture
+Chara_FindFaceTexture: @ 0x0203CE90
 	push {r4, r5, r6, lr}
 	mov r4, r1
 	mov r5, r0
@@ -6059,8 +6059,8 @@ func_0203CE90: @ 0x0203CE90
 data_0203CF00: @ 0x0203CF00
 	.word 0x020B7318
 
-	arm_func_start func_0203CF04
-func_0203CF04: @ 0x0203CF04
+	arm_func_start Chara_StartFaceSeq
+Chara_StartFaceSeq: @ 0x0203CF04
 	push {r3, lr}
 	mov r3, #0
 	str r3, [r0, #0x4c]
@@ -6093,20 +6093,20 @@ func_0203CF04: @ 0x0203CF04
 	cmp r3, r1
 	cmpeq r2, #0
 	popeq {r3, pc}
-	bl func_0203D034
+	bl Chara_SetFaceImage
 	pop {r3, pc}
 	.global data_0203CF84
 data_0203CF84: @ 0x0203CF84
 	.word 0x0219F5EC
 
-	arm_func_start func_0203CF88
-func_0203CF88: @ 0x0203CF88
+	arm_func_start Chara_LoadFace
+Chara_LoadFace: @ 0x0203CF88
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x50
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_0203D010
+	bl Chara_FreeFace
 	ldr r1, data_0203CFE8
 	add r0, sp, #4
 	str r1, [sp]
@@ -6143,8 +6143,8 @@ func_0203CFEC: @ 0x0203CFEC
 data_0203D00C: @ 0x0203D00C
 	.word 0x020BB418
 
-	arm_func_start func_0203D010
-func_0203D010: @ 0x0203D010
+	arm_func_start Chara_FreeFace
+Chara_FreeFace: @ 0x0203D010
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x58]
@@ -6155,8 +6155,8 @@ func_0203D010: @ 0x0203D010
 	str r0, [r4, #0x58]
 	pop {r4, pc}
 
-	arm_func_start func_0203D034
-func_0203D034: @ 0x0203D034
+	arm_func_start Chara_SetFaceImage
+Chara_SetFaceImage: @ 0x0203D034
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r5, [r6, #0x58]
@@ -6174,8 +6174,8 @@ func_0203D034: @ 0x0203D034
 	bl func_02031390
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203D074
-func_0203D074: @ 0x0203D074
+	arm_func_start Chara_SetTint
+Chara_SetTint: @ 0x0203D074
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r6, r0
@@ -6229,8 +6229,8 @@ func_0203D074: @ 0x0203D074
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start func_0203D140
-func_0203D140: @ 0x0203D140
+	arm_func_start Chara_SetDefaultPitch
+Chara_SetDefaultPitch: @ 0x0203D140
 	mov r1, #0x1800
 	rsb r1, r1, #0
 	strh r1, [r0, #0xc8]
@@ -6247,27 +6247,27 @@ func_0203D140: @ 0x0203D140
 	strhne r1, [r0, #0xc8]
 	bx lr
 
-	arm_func_start func_0203D178
-func_0203D178: @ 0x0203D178
+	arm_func_start Chara_ChangeId
+Chara_ChangeId: @ 0x0203D178
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_0203C364
+	bl Chara_UnloadAndFreeAvatar
 	mov r0, r5
 	mov r1, #1
 	str r4, [r5, #4]
-	bl func_0203D314
+	bl Chara_Load
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203D19C
-func_0203D19C: @ 0x0203D19C
+	arm_func_start Chara_SetAltModel
+Chara_SetAltModel: @ 0x0203D19C
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r2, [r4, #0xd8]
 	mov r5, r1
 	cmp r2, r5
 	popeq {r3, r4, r5, pc}
-	bl func_0203C364
+	bl Chara_UnloadAndFreeAvatar
 	str r5, [r4, #0xd8]
 	cmp r5, #0
 	beq .L_0203D214
@@ -6281,13 +6281,13 @@ func_0203D19C: @ 0x0203D19C
 	ldr r1, [r4, #0x80]
 	str r1, [r4, #0xe0]
 	ldr r1, [r4, #0x84]
-	bl func_0203DAB0
+	bl ModelVram_AllocTex
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0xd
 	str r0, [r4, #0x7c]
 	ldr r1, [r4, #0x88]
 	ldr r0, data_0203D250
-	bl func_0203DAD4
+	bl ModelVram_AllocPltt
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0xd
 	b .L_0203D23C
@@ -6306,14 +6306,14 @@ func_0203D19C: @ 0x0203D19C
 	str r0, [r4, #0x80]
 	mov r0, r4
 	mov r1, #1
-	bl func_0203D314
+	bl Chara_Load
 	pop {r3, r4, r5, pc}
 	.global data_0203D250
 data_0203D250: @ 0x0203D250
 	.word 0x0219F5FC
 
-	arm_func_start func_0203D254
-func_0203D254: @ 0x0203D254
+	arm_func_start Chara_PlayAvatarOtherSe
+Chara_PlayAvatarOtherSe: @ 0x0203D254
 	push {r3, lr}
 	ldr r0, [r0, #0x144]
 	cmp r0, #0
@@ -6321,8 +6321,8 @@ func_0203D254: @ 0x0203D254
 	bl Avatar_PlayOtherPartSe
 	pop {r3, pc}
 
-	arm_func_start func_0203D26C
-func_0203D26C: @ 0x0203D26C
+	arm_func_start Chara_AllocVram
+Chara_AllocVram: @ 0x0203D26C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
@@ -6373,8 +6373,8 @@ data_0203D30C: @ 0x0203D30C
 data_0203D310: @ 0x0203D310
 	.word 0x020BF9B4
 
-	arm_func_start func_0203D314
-func_0203D314: @ 0x0203D314
+	arm_func_start Chara_Load
+Chara_Load: @ 0x0203D314
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x50
 	mov r2, #0x7f
@@ -6405,7 +6405,7 @@ func_0203D314: @ 0x0203D314
 	ldrb r2, [r6, #0x21]
 	ldr r1, [r6]
 	mov r0, r5
-	bl func_0203CF88
+	bl Chara_LoadFace
 	ldr r0, [r5, #0xd8]
 	ldrb r7, [r6, #4]
 	cmp r0, #0
@@ -6426,12 +6426,12 @@ func_0203D314: @ 0x0203D314
 	mov r1, r0
 	mov r0, r5
 	mov r2, r4
-	bl func_0203D4A0
+	bl Chara_SetupModelTextures
 	ldr r0, [r5, #0x140]
 	bl NNS_G3dGetTex
 	mov r1, r0
 	mov r0, r5
-	bl func_0203CE90
+	bl Chara_FindFaceTexture
 	ldr r0, [r5, #0x140]
 	mov r1, #0
 	bl func_02046554
@@ -6471,7 +6471,7 @@ func_0203D314: @ 0x0203D314
 	movne r1, #0x13
 	mov r0, r5
 	mov r2, #0
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	add sp, sp, #0x50
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0203D498
@@ -6481,8 +6481,8 @@ data_0203D498: @ 0x0203D498
 data_0203D49C: @ 0x0203D49C
 	.word 0x020BB418
 
-	arm_func_start func_0203D4A0
-func_0203D4A0: @ 0x0203D4A0
+	arm_func_start Chara_SetupModelTextures
+Chara_SetupModelTextures: @ 0x0203D4A0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r1
 	mov sb, r0
@@ -6555,8 +6555,8 @@ func_0203D4A0: @ 0x0203D4A0
 	bl func_0205F144
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0203D5B4
-func_0203D5B4: @ 0x0203D5B4
+	arm_func_start Chara_ReleaseModelTextures
+Chara_ReleaseModelTextures: @ 0x0203D5B4
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r1
@@ -6593,8 +6593,8 @@ func_0203D600: @ 0x0203D600
 data_0203D628: @ 0x0203D628
 	.word 0x020BB418
 
-	arm_func_start func_0203D62C
-func_0203D62C: @ 0x0203D62C
+	arm_func_start ModelVram_Init
+ModelVram_Init: @ 0x0203D62C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -6626,7 +6626,7 @@ func_0203D62C: @ 0x0203D62C
 	str r4, [r6, #0xc]
 	mov r1, #1
 	str r1, [r6, #0x2b8]
-	bl func_0203D720
+	bl ModelVram_InitPools
 	pop {r4, r5, r6, pc}
 	.global data_0203D6B0
 data_0203D6B0: @ 0x0203D6B0
@@ -6635,94 +6635,94 @@ data_0203D6B0: @ 0x0203D6B0
 data_0203D6B4: @ 0x0203D6B4
 	.word 0x020BF9B4
 
-	arm_func_start func_0203D6B8
-func_0203D6B8: @ 0x0203D6B8
+	arm_func_start ModelVram_LoadEffResources
+ModelVram_LoadEffResources: @ 0x0203D6B8
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
 	str r1, [r4, #0x1c]
 	mov r1, #0x36
-	bl func_0203D824
+	bl ModelVram_LoadEffEntryRaw
 	str r0, [r4, #0x18]
 	add r1, r4, #0x10
 	mov r0, #0x37
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	add r1, r4, #0x14
 	mov r0, #0x38
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	pop {r4, pc}
 
-	arm_func_start func_0203D6F0
-func_0203D6F0: @ 0x0203D6F0
+	arm_func_start ModelVram_FreeEffResources
+ModelVram_FreeEffResources: @ 0x0203D6F0
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x10
-	bl func_0203DCAC
+	bl ModelAnim_FreeFile
 	add r0, r4, #0x14
-	bl func_0203DCAC
+	bl ModelAnim_FreeFile
 	ldr r0, data_0203D71C
 	add r1, r4, #0x18
 	mov r2, #1
-	bl func_0203D898
+	bl ModelVram_ReleaseBoundModel
 	pop {r4, pc}
 	.global data_0203D71C
 data_0203D71C: @ 0x0203D71C
 	.word 0x0219F5FC
 
-	arm_func_start func_0203D720
-func_0203D720: @ 0x0203D720
+	arm_func_start ModelVram_InitPools
+ModelVram_InitPools: @ 0x0203D720
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x20
 	ldm r4, {r1, r2}
-	bl func_0203DCC8
+	bl VramPool_Init
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0xc]
 	add r0, r4, #0x16c
-	bl func_0203DCC8
+	bl VramPool_Init
 	pop {r4, pc}
 
-	arm_func_start func_0203D748
-func_0203D748: @ 0x0203D748
+	arm_func_start ModelVram_LoadModelFile
+ModelVram_LoadModelFile: @ 0x0203D748
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_0203D7B0
+	bl ModelVram_LoadFileRaw
 	mov r4, r0
 	mov r0, r5
 	mov r1, r4
 	mov r2, #1
-	bl func_0203D914
+	bl ModelVram_BindModel
 	mov r0, r4
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203D770
-func_0203D770: @ 0x0203D770
+	arm_func_start ModelVram_LoadModelEntry
+ModelVram_LoadModelEntry: @ 0x0203D770
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_0203D7C4
+	bl ModelVram_LoadPackEntryRaw
 	mov r4, r0
 	mov r0, r5
 	mov r1, r4
 	mov r2, #1
-	bl func_0203D914
+	bl ModelVram_BindModel
 	mov r0, r4
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203D798
-func_0203D798: @ 0x0203D798
+	arm_func_start ModelVram_LoadEffModel
+ModelVram_LoadEffModel: @ 0x0203D798
 	ldr ip, data_0203D7A8
 	mov r2, r1
 	ldr r1, data_0203D7AC
 	bx ip
 	.global data_0203D7A8
 data_0203D7A8: @ 0x0203D7A8
-	.word func_0203D770
+	.word ModelVram_LoadModelEntry
 	.global data_0203D7AC
 data_0203D7AC: @ 0x0203D7AC
 	.word 0x020BB420
 
-	arm_func_start func_0203D7B0
-func_0203D7B0: @ 0x0203D7B0
+	arm_func_start ModelVram_LoadFileRaw
+ModelVram_LoadFileRaw: @ 0x0203D7B0
 	ldr ip, data_0203D7C0
 	mov r0, r1
 	mov r1, #0x10
@@ -6731,8 +6731,8 @@ func_0203D7B0: @ 0x0203D7B0
 data_0203D7C0: @ 0x0203D7C0
 	.word File_LoadToHeapAligned
 
-	arm_func_start func_0203D7C4
-func_0203D7C4: @ 0x0203D7C4
+	arm_func_start ModelVram_LoadPackEntryRaw
+ModelVram_LoadPackEntryRaw: @ 0x0203D7C4
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x50
 	ldr r3, data_0203D820
@@ -6760,21 +6760,21 @@ func_0203D7C4: @ 0x0203D7C4
 data_0203D820: @ 0x0203D820
 	.word 0x020BB418
 
-	arm_func_start func_0203D824
-func_0203D824: @ 0x0203D824
+	arm_func_start ModelVram_LoadEffEntryRaw
+ModelVram_LoadEffEntryRaw: @ 0x0203D824
 	ldr ip, data_0203D834
 	mov r2, r1
 	ldr r1, data_0203D838
 	bx ip
 	.global data_0203D834
 data_0203D834: @ 0x0203D834
-	.word func_0203D7C4
+	.word ModelVram_LoadPackEntryRaw
 	.global data_0203D838
 data_0203D838: @ 0x0203D838
 	.word 0x020BB434
 
-	arm_func_start func_0203D83C
-func_0203D83C: @ 0x0203D83C
+	arm_func_start ModelVram_BindIfUnbound
+ModelVram_BindIfUnbound: @ 0x0203D83C
 	push {r3, lr}
 	ldr r2, [r1, #4]
 	cmp r2, #0
@@ -6782,18 +6782,18 @@ func_0203D83C: @ 0x0203D83C
 	mov r2, #1
 	str r2, [r1, #4]
 	ldr r1, [r1]
-	bl func_0203D914
+	bl ModelVram_BindModel
 	pop {r3, pc}
 
-	arm_func_start func_0203D860
-func_0203D860: @ 0x0203D860
+	arm_func_start ModelVram_ReleaseModel
+ModelVram_ReleaseModel: @ 0x0203D860
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	ldr r1, [r5]
 	mov r4, r2
 	cmp r1, #0
 	popeq {r3, r4, r5, pc}
-	bl func_0203DA24
+	bl ModelVram_UnbindModel
 	cmp r4, #0
 	popeq {r3, r4, r5, pc}
 	ldr r0, [r5]
@@ -6802,8 +6802,8 @@ func_0203D860: @ 0x0203D860
 	str r0, [r5]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203D898
-func_0203D898: @ 0x0203D898
+	arm_func_start ModelVram_ReleaseBoundModel
+ModelVram_ReleaseBoundModel: @ 0x0203D898
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	ldr r1, [r5]
@@ -6816,7 +6816,7 @@ func_0203D898: @ 0x0203D898
 	mov r1, #0
 	str r1, [r5, #4]
 	ldr r1, [r5]
-	bl func_0203DA24
+	bl ModelVram_UnbindModel
 .L_0203D8CC:
 	cmp r4, #0
 	popeq {r3, r4, r5, pc}
@@ -6826,22 +6826,22 @@ func_0203D898: @ 0x0203D898
 	str r0, [r5]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203D8E8
-func_0203D8E8: @ 0x0203D8E8
+	arm_func_start ModelVram_RebindModel
+ModelVram_RebindModel: @ 0x0203D8E8
 	push {r4, r5, r6, lr}
 	movs r5, r1
 	mov r6, r0
 	mov r4, r2
 	popeq {r4, r5, r6, pc}
-	bl func_0203DA24
+	bl ModelVram_UnbindModel
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_0203D914
+	bl ModelVram_BindModel
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203D914
-func_0203D914: @ 0x0203D914
+	arm_func_start ModelVram_BindModel
+ModelVram_BindModel: @ 0x0203D914
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, r1
 	mov r7, r0
@@ -6862,11 +6862,11 @@ func_0203D914: @ 0x0203D914
 	mov r1, r8
 	mov r8, r0
 	mov r0, r7
-	bl func_0203DAB0
+	bl ModelVram_AllocTex
 	mov r1, r8
 	mov r8, r0
 	mov r0, r7
-	bl func_0203DAD4
+	bl ModelVram_AllocPltt
 	mov r1, r8
 	mov r7, r0
 	mov r0, r5
@@ -6913,8 +6913,8 @@ func_0203D914: @ 0x0203D914
 	bl func_0205F144
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0203DA24
-func_0203DA24: @ 0x0203DA24
+	arm_func_start ModelVram_UnbindModel
+ModelVram_UnbindModel: @ 0x0203DA24
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r5, r1
@@ -6940,7 +6940,7 @@ func_0203DA24: @ 0x0203DA24
 	lsl r1, r0, #0x10
 	mov r0, r6
 	lsr r1, r1, #0xd
-	bl func_0203DAF8
+	bl ModelVram_FreeTex
 .L_0203DA8C:
 	cmp r5, #0
 	addeq sp, sp, #8
@@ -6948,54 +6948,54 @@ func_0203DA24: @ 0x0203DA24
 	lsl r1, r5, #0x10
 	mov r0, r6
 	lsr r1, r1, #0xd
-	bl func_0203DB08
+	bl ModelVram_FreePltt
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203DAB0
-func_0203DAB0: @ 0x0203DAB0
+	arm_func_start ModelVram_AllocTex
+ModelVram_AllocTex: @ 0x0203DAB0
 	push {r4, lr}
 	add r0, r0, #0x20
 	mov r4, r1
-	bl func_0203DD48
+	bl VramPool_Alloc
 	lsl r0, r0, #0xd
 	lsr r1, r4, #4
 	lsr r0, r0, #0x10
 	orr r0, r0, r1, lsl #16
 	pop {r4, pc}
 
-	arm_func_start func_0203DAD4
-func_0203DAD4: @ 0x0203DAD4
+	arm_func_start ModelVram_AllocPltt
+ModelVram_AllocPltt: @ 0x0203DAD4
 	push {r4, lr}
 	add r0, r0, #0x16c
 	mov r4, r1
-	bl func_0203DD48
+	bl VramPool_Alloc
 	lsl r0, r0, #0xd
 	lsr r1, r4, #3
 	lsr r0, r0, #0x10
 	orr r0, r0, r1, lsl #16
 	pop {r4, pc}
 
-	arm_func_start func_0203DAF8
-func_0203DAF8: @ 0x0203DAF8
+	arm_func_start ModelVram_FreeTex
+ModelVram_FreeTex: @ 0x0203DAF8
 	ldr ip, data_0203DB04
 	add r0, r0, #0x20
 	bx ip
 	.global data_0203DB04
 data_0203DB04: @ 0x0203DB04
-	.word func_0203DE18
+	.word VramPool_Free
 
-	arm_func_start func_0203DB08
-func_0203DB08: @ 0x0203DB08
+	arm_func_start ModelVram_FreePltt
+ModelVram_FreePltt: @ 0x0203DB08
 	ldr ip, data_0203DB14
 	add r0, r0, #0x16c
 	bx ip
 	.global data_0203DB14
 data_0203DB14: @ 0x0203DB14
-	.word func_0203DE18
+	.word VramPool_Free
 
-	arm_func_start func_0203DB18
-func_0203DB18: @ 0x0203DB18
+	arm_func_start ModelAnim_LoadFile
+ModelAnim_LoadFile: @ 0x0203DB18
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r5, r2
@@ -7003,37 +7003,37 @@ func_0203DB18: @ 0x0203DB18
 	mov r0, r1
 	mov r1, r5
 	mov r4, r3
-	bl func_0203DC08
+	bl ModelAnim_LoadFileTo
 	ldr ip, [sp, #0x18]
 	mov r0, r6
 	mov r2, r5
 	mov r3, r4
 	mov r1, #0
 	str ip, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start func_0203DB5C
-func_0203DB5C: @ 0x0203DB5C
+	arm_func_start ModelAnim_LoadPackEntry
+ModelAnim_LoadPackEntry: @ 0x0203DB5C
 	push {r3, r4, r5, lr}
 	mov r4, r3
 	mov r5, r0
 	mov r0, r1
 	mov r1, r2
 	mov r2, r4
-	bl func_0203DC24
+	bl ModelAnim_LoadPackEntryTo
 	ldr ip, [sp, #0x14]
 	ldr r3, [sp, #0x10]
 	mov r0, r5
 	mov r2, r4
 	mov r1, #0
 	str ip, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203DB98
-func_0203DB98: @ 0x0203DB98
+	arm_func_start ModelAnim_LoadEffEntry
+ModelAnim_LoadEffEntry: @ 0x0203DB98
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r1
@@ -7044,15 +7044,15 @@ func_0203DB98: @ 0x0203DB98
 	mov r2, r4
 	mov r3, lr
 	str ip, [sp, #4]
-	bl func_0203DB5C
+	bl ModelAnim_LoadPackEntry
 	add sp, sp, #8
 	pop {r4, pc}
 	.global data_0203DBCC
 data_0203DBCC: @ 0x0203DBCC
 	.word 0x020BB448
 
-	arm_func_start func_0203DBD0
-func_0203DBD0: @ 0x0203DBD0
+	arm_func_start ModelAnim_Create
+ModelAnim_Create: @ 0x0203DBD0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r2]
@@ -7068,8 +7068,8 @@ func_0203DBD0: @ 0x0203DBD0
 	bl func_0205EA3C
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203DC08
-func_0203DC08: @ 0x0203DC08
+	arm_func_start ModelAnim_LoadFileTo
+ModelAnim_LoadFileTo: @ 0x0203DC08
 	push {r4, lr}
 	mov r4, r1
 	cmp r0, #0
@@ -7078,8 +7078,8 @@ func_0203DC08: @ 0x0203DC08
 	str r0, [r4]
 	pop {r4, pc}
 
-	arm_func_start func_0203DC24
-func_0203DC24: @ 0x0203DC24
+	arm_func_start ModelAnim_LoadPackEntryTo
+ModelAnim_LoadPackEntryTo: @ 0x0203DC24
 	push {r4, lr}
 	mov r4, r2
 	cmp r0, #0
@@ -7088,8 +7088,8 @@ func_0203DC24: @ 0x0203DC24
 	str r0, [r4]
 	pop {r4, pc}
 
-	arm_func_start func_0203DC40
-func_0203DC40: @ 0x0203DC40
+	arm_func_start ModelAnim_LoadEffEntryTo
+ModelAnim_LoadEffEntryTo: @ 0x0203DC40
 	push {r3, lr}
 	mov r3, r0
 	mov r2, r1
@@ -7097,23 +7097,23 @@ func_0203DC40: @ 0x0203DC40
 	popge {r3, pc}
 	ldr r0, data_0203DC64
 	mov r1, r3
-	bl func_0203DC24
+	bl ModelAnim_LoadPackEntryTo
 	pop {r3, pc}
 	.global data_0203DC64
 data_0203DC64: @ 0x0203DC64
 	.word 0x020BB45C
 
-	arm_func_start func_0203DC68
-func_0203DC68: @ 0x0203DC68
+	arm_func_start ModelAnim_Free
+ModelAnim_Free: @ 0x0203DC68
 	push {r4, lr}
 	mov r4, r2
-	bl func_0203DC80
+	bl ModelAnim_Remove
 	mov r0, r4
-	bl func_0203DCAC
+	bl ModelAnim_FreeFile
 	pop {r4, pc}
 
-	arm_func_start func_0203DC80
-func_0203DC80: @ 0x0203DC80
+	arm_func_start ModelAnim_Remove
+ModelAnim_Remove: @ 0x0203DC80
 	push {r4, lr}
 	mov r4, r1
 	ldr r1, [r4]
@@ -7126,8 +7126,8 @@ func_0203DC80: @ 0x0203DC80
 	str r0, [r4]
 	pop {r4, pc}
 
-	arm_func_start func_0203DCAC
-func_0203DCAC: @ 0x0203DCAC
+	arm_func_start ModelAnim_FreeFile
+ModelAnim_FreeFile: @ 0x0203DCAC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
@@ -7136,8 +7136,8 @@ func_0203DCAC: @ 0x0203DCAC
 	str r0, [r4]
 	pop {r4, pc}
 
-	arm_func_start func_0203DCC8
-func_0203DCC8: @ 0x0203DCC8
+	arm_func_start VramPool_Init
+VramPool_Init: @ 0x0203DCC8
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	mov r6, r1
@@ -7164,7 +7164,7 @@ func_0203DCC8: @ 0x0203DCC8
 .L_0203DD24:
 	mov r0, r4
 	mov r1, r6
-	bl func_0203DF84
+	bl VramPool_PutNode
 	add r5, r5, #1
 	cmp r5, #0x14
 	add r6, r6, #0x10
@@ -7174,8 +7174,8 @@ func_0203DCC8: @ 0x0203DCC8
 data_0203DD44: @ 0x0203DD44
 	.word 0x000FFFFF
 
-	arm_func_start func_0203DD48
-func_0203DD48: @ 0x0203DD48
+	arm_func_start VramPool_Alloc
+VramPool_Alloc: @ 0x0203DD48
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r2, [r6, #0x148]
@@ -7205,7 +7205,7 @@ func_0203DD48: @ 0x0203DD48
 	cmp r5, r0, lsr #12
 	bhs .L_0203DE0C
 	mov r0, r6
-	bl func_0203DF50
+	bl VramPool_GetNode
 	ldr r1, [r4, #8]
 	mov r2, r0
 	add r0, r1, r5
@@ -7228,7 +7228,7 @@ func_0203DD48: @ 0x0203DD48
 	mov r0, r6
 	mov r1, r4
 	str r3, [r4, #0xc]
-	bl func_0203DF10
+	bl VramPool_LinkAfter
 .L_0203DE0C:
 	ldr r0, [r4, #8]
 	pop {r4, r5, r6, pc}
@@ -7236,8 +7236,8 @@ func_0203DD48: @ 0x0203DD48
 data_0203DE14: @ 0x0203DE14
 	.word 0x000FFFFF
 
-	arm_func_start func_0203DE18
-func_0203DE18: @ 0x0203DE18
+	arm_func_start VramPool_Free
+VramPool_Free: @ 0x0203DE18
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r4, [r5, #0x148]
@@ -7278,7 +7278,7 @@ func_0203DE18: @ 0x0203DE18
 	orr r2, ip, r0
 	mov r0, r5
 	str r2, [r4, #0xc]
-	bl func_0203DF2C
+	bl VramPool_RemoveBlock
 .L_0203DEB4:
 	ldr r1, [r4, #4]
 	cmp r1, #0
@@ -7300,14 +7300,14 @@ func_0203DE18: @ 0x0203DE18
 	orr r2, ip, r0
 	mov r0, r5
 	str r2, [r4, #0xc]
-	bl func_0203DF2C
+	bl VramPool_RemoveBlock
 	pop {r3, r4, r5, pc}
 	.global data_0203DF0C
 data_0203DF0C: @ 0x0203DF0C
 	.word 0x000FFFFF
 
-	arm_func_start func_0203DF10
-func_0203DF10: @ 0x0203DF10
+	arm_func_start VramPool_LinkAfter
+VramPool_LinkAfter: @ 0x0203DF10
 	ldr r0, [r1, #4]
 	str r2, [r1, #4]
 	str r1, [r2]
@@ -7316,8 +7316,8 @@ func_0203DF10: @ 0x0203DF10
 	strne r2, [r0]
 	bx lr
 
-	arm_func_start func_0203DF2C
-func_0203DF2C: @ 0x0203DF2C
+	arm_func_start VramPool_RemoveBlock
+VramPool_RemoveBlock: @ 0x0203DF2C
 	ldm r1, {r2, r3}
 	cmp r2, #0
 	strne r3, [r2, #4]
@@ -7328,10 +7328,10 @@ func_0203DF2C: @ 0x0203DF2C
 	bx ip
 	.global data_0203DF4C
 data_0203DF4C: @ 0x0203DF4C
-	.word func_0203DF84
+	.word VramPool_PutNode
 
-	arm_func_start func_0203DF50
-func_0203DF50: @ 0x0203DF50
+	arm_func_start VramPool_GetNode
+VramPool_GetNode: @ 0x0203DF50
 	push {r4, lr}
 	ldr r4, [r0, #0x144]
 	ldr r2, [r4, #4]
@@ -7346,8 +7346,8 @@ func_0203DF50: @ 0x0203DF50
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_0203DF84
-func_0203DF84: @ 0x0203DF84
+	arm_func_start VramPool_PutNode
+VramPool_PutNode: @ 0x0203DF84
 	mov r2, #0
 	str r2, [r1]
 	ldr r2, [r0, #0x144]
@@ -7426,7 +7426,7 @@ func_0203E004: @ 0x0203E004
 	ldr r1, [sp, #0x18]
 	str r1, [r6, #0x18]
 	ldr r1, [r4]
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	mov r1, r5
 	str r0, [r6, #0x78]
 	bl func_02046554
@@ -7439,14 +7439,14 @@ func_0203E004: @ 0x0203E004
 	add r0, r6, #0x1c
 	add r2, r6, #0x7c
 	add r3, r6, #0x70
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	mov r0, #0
 	str r0, [sp]
 	ldr r1, [r4, #8]
 	add r0, r6, #0x1c
 	add r2, r6, #0x80
 	add r3, r6, #0x74
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	mov r0, r6
 	add sp, sp, #0x1c
 	pop {r3, r4, r5, r6, r7, r8, pc}
@@ -7472,15 +7472,15 @@ func_0203E100: @ 0x0203E100
 	add r1, r4, #0x70
 	add r2, r4, #0x7c
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
 	add r2, r4, #0x80
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_0203E14C
 	add r1, r4, #0x78
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, pc}
 	.global data_0203E148
@@ -7499,15 +7499,15 @@ func_0203E150: @ 0x0203E150
 	add r1, r4, #0x70
 	add r2, r4, #0x7c
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
 	add r2, r4, #0x80
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_0203E1A4
 	add r1, r4, #0x78
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -7711,22 +7711,22 @@ func_0203E394: @ 0x0203E394
 	bne .L_0203E420
 	ldr r0, data_0203E464
 	mov r1, #0x12
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	add r1, r7, #0x1000
 	str r0, [r1, #0x93c]
 	add r1, r7, #0x1940
 	mov r0, #0x13
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	b .L_0203E440
 .L_0203E420:
 	ldr r0, data_0203E464
 	mov r1, #0x16
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	add r1, r7, #0x1000
 	str r0, [r1, #0x93c]
 	add r1, r7, #0x1940
 	mov r0, #0x17
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 .L_0203E440:
 	ldr r2, [sp, #0x18]
 	add r1, r7, #0x1000
@@ -7760,7 +7760,7 @@ func_0203E468: @ 0x0203E468
 .L_0203E490:
 	add r0, r7, #0x48
 	add r1, r7, #0x9c
-	bl func_0203DC80
+	bl ModelAnim_Remove
 	ldr r0, [r5, #0x928]
 	add r6, r6, #1
 	cmp r6, r0
@@ -7768,12 +7768,12 @@ func_0203E468: @ 0x0203E468
 	blt .L_0203E490
 .L_0203E4B0:
 	add r0, r4, #0x1940
-	bl func_0203DCAC
+	bl ModelAnim_FreeFile
 	add r1, r4, #0x13c
 	ldr r0, data_0203E4D8
 	add r1, r1, #0x1800
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0203E4D4
@@ -7798,7 +7798,7 @@ func_0203E4DC: @ 0x0203E4DC
 .L_0203E504:
 	add r0, r7, #0x48
 	add r1, r7, #0x9c
-	bl func_0203DC80
+	bl ModelAnim_Remove
 	ldr r0, [r5, #0x928]
 	add r6, r6, #1
 	cmp r6, r0
@@ -7806,12 +7806,12 @@ func_0203E4DC: @ 0x0203E4DC
 	blt .L_0203E504
 .L_0203E524:
 	add r0, r4, #0x1940
-	bl func_0203DCAC
+	bl ModelAnim_FreeFile
 	add r1, r4, #0x13c
 	ldr r0, data_0203E554
 	add r1, r1, #0x1800
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -8047,7 +8047,7 @@ func_0203E758: @ 0x0203E758
 	mov r1, #0
 	add r2, r8, #0x1940
 	add r3, r6, #0x9c
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	ldr r0, data_0203EAAC
 	ldm r0, {r0, r1, r2}
 	mla r2, r1, r0, r2
@@ -8247,18 +8247,18 @@ func_0203EB04: @ 0x0203EB04
 	ldr r0, data_0203EBA8
 	str r5, [r6, #0x10]
 	mov r1, #0x1b
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r6, #0x70]
 	ldr r0, data_0203EBA8
 	mov r1, #0x1d
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r6, #0x74]
 	add r1, r6, #0x78
 	mov r0, #0x1c
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	add r1, r6, #0x7c
 	mov r0, #0x1e
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	cmp r4, #0
 	beq .L_0203EB88
 	mov r0, #0x52
@@ -8297,11 +8297,11 @@ func_0203EBAC: @ 0x0203EBAC
 	mov r4, #1
 .L_0203EBD4:
 	mov r0, r7
-	bl func_0203DCAC
+	bl ModelAnim_FreeFile
 	mov r0, r5
 	mov r1, r8
 	mov r2, r4
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	add r6, r6, #1
 	cmp r6, #2
 	add r7, r7, #4
@@ -8330,11 +8330,11 @@ func_0203EC10: @ 0x0203EC10
 	mov r4, #1
 .L_0203EC38:
 	mov r0, r7
-	bl func_0203DCAC
+	bl ModelAnim_FreeFile
 	mov r0, r5
 	mov r1, r8
 	mov r2, r4
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	add r6, r6, #1
 	cmp r6, #2
 	add r7, r7, #4
@@ -8369,7 +8369,7 @@ func_0203EC7C: @ 0x0203EC7C
 	add r0, r5, #0x18
 	add r3, r5, #0x6c
 	str r1, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_0203ECC4
@@ -8381,7 +8381,7 @@ func_0203ECC4: @ 0x0203ECC4
 	bx ip
 	.global data_0203ECD8
 data_0203ECD8: @ 0x0203ECD8
-	.word func_0203DC80
+	.word ModelAnim_Remove
 
 	arm_func_start func_0203ECDC
 func_0203ECDC: @ 0x0203ECDC
@@ -8539,25 +8539,25 @@ func_0203EE64: @ 0x0203EE64
 .L_0203EED4:
 	ldr r0, data_0203EF90
 	mov r1, #0x1f
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r6, #0x80]
 	b .L_0203EF20
 .L_0203EEE8:
 	ldr r0, data_0203EF90
 	mov r1, #0x22
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r6, #0x80]
 	b .L_0203EF20
 .L_0203EEFC:
 	ldr r0, data_0203EF90
 	mov r1, #0x20
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r6, #0x80]
 	b .L_0203EF20
 .L_0203EF10:
 	ldr r0, data_0203EF90
 	mov r1, #0x21
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r6, #0x80]
 .L_0203EF20:
 	ldr r0, [r6, #0x80]
@@ -8572,14 +8572,14 @@ func_0203EE64: @ 0x0203EE64
 	add r3, r6, #0x78
 	mov r1, #0x23
 	str r4, [sp]
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	mov r0, r4
 	str r0, [sp]
 	add r0, r6, #0x24
 	mov r1, #0x24
 	add r2, r6, #0x88
 	add r3, r6, #0x7c
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	ldr r1, [sp, #0x18]
 	cmp r1, #0
 	str r1, [r6, #0x10]
@@ -8603,15 +8603,15 @@ func_0203EF94: @ 0x0203EF94
 	add r1, r4, #0x78
 	add r2, r4, #0x84
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x24
 	add r1, r4, #0x7c
 	add r2, r4, #0x88
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_0203EFF0
 	add r1, r4, #0x80
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	ldr r1, [r4, #0x10]
 	cmp r1, #0
 	movne r0, #0
@@ -8634,15 +8634,15 @@ func_0203EFF4: @ 0x0203EFF4
 	add r1, r4, #0x78
 	add r2, r4, #0x84
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x24
 	add r1, r4, #0x7c
 	add r2, r4, #0x88
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_0203F058
 	add r1, r4, #0x80
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	ldr r1, [r4, #0x10]
 	cmp r1, #0
 	movne r0, #0
@@ -8740,25 +8740,25 @@ func_0203F100: @ 0x0203F100
 .L_0203F168:
 	ldr r0, data_0203F204
 	mov r1, #0x81
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r4, #0x78]
 	b .L_0203F1B4
 .L_0203F17C:
 	ldr r0, data_0203F204
 	mov r1, #0x82
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r4, #0x78]
 	b .L_0203F1B4
 .L_0203F190:
 	ldr r0, data_0203F204
 	mov r1, #0x7f
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r4, #0x78]
 	b .L_0203F1B4
 .L_0203F1A4:
 	ldr r0, data_0203F204
 	mov r1, #0x80
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	str r0, [r4, #0x78]
 .L_0203F1B4:
 	ldr r0, [r4, #0x78]
@@ -8773,7 +8773,7 @@ func_0203F100: @ 0x0203F100
 	add r3, r4, #0x74
 	mov r1, #0x83
 	str ip, [sp]
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	mov r0, #0x6e
 	bl Snd_PlaySe
 	mov r0, r4
@@ -8801,7 +8801,7 @@ func_0203F208: @ 0x0203F208
 	add r0, r4, #0x1c
 	add r1, r4, #0x70
 	add r2, r4, #0x7c
-	bl func_0203DC68
+	bl ModelAnim_Free
 .L_0203F234:
 	ldr r0, [r4, #0x74]
 	cmp r0, #0
@@ -8809,12 +8809,12 @@ func_0203F208: @ 0x0203F208
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
 	add r2, r4, #0x80
-	bl func_0203DC68
+	bl ModelAnim_Free
 .L_0203F250:
 	ldr r0, data_0203F26C
 	add r1, r4, #0x78
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, pc}
 	.global data_0203F268
@@ -8836,7 +8836,7 @@ func_0203F270: @ 0x0203F270
 	add r0, r4, #0x1c
 	add r1, r4, #0x70
 	add r2, r4, #0x7c
-	bl func_0203DC68
+	bl ModelAnim_Free
 .L_0203F29C:
 	ldr r0, [r4, #0x74]
 	cmp r0, #0
@@ -8844,12 +8844,12 @@ func_0203F270: @ 0x0203F270
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
 	add r2, r4, #0x80
-	bl func_0203DC68
+	bl ModelAnim_Free
 .L_0203F2B8:
 	ldr r0, data_0203F2DC
 	add r1, r4, #0x78
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -8981,7 +8981,7 @@ func_0203F404: @ 0x0203F404
 	str r2, [r6, #0x14]
 	str r4, [r6, #0x98]
 	ldr r1, [r1, r4, lsl #2]
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r6, #0x80]
 	bl func_02046554
@@ -8999,7 +8999,7 @@ func_0203F404: @ 0x0203F404
 	add r2, r6, #0x84
 	add r3, r6, #0x70
 	str r4, [sp]
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 .L_0203F4B0:
 	ldr r1, [r5, #4]
 	cmp r1, #0xa8
@@ -9009,7 +9009,7 @@ func_0203F404: @ 0x0203F404
 	add r2, r6, #0x88
 	add r3, r6, #0x74
 	str r4, [sp]
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 .L_0203F4D4:
 	ldr r1, [r5, #8]
 	cmp r1, #0xa8
@@ -9019,7 +9019,7 @@ func_0203F404: @ 0x0203F404
 	add r2, r6, #0x8c
 	add r3, r6, #0x78
 	str r4, [sp]
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 .L_0203F4F8:
 	ldr r1, [r5, #0xc]
 	cmp r1, #0xa8
@@ -9029,7 +9029,7 @@ func_0203F404: @ 0x0203F404
 	add r2, r6, #0x90
 	add r3, r6, #0x7c
 	str r4, [sp]
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 .L_0203F51C:
 	ldr r0, [r6, #0x98]
 	cmp r0, #7
@@ -9120,7 +9120,7 @@ func_0203F5D0: @ 0x0203F5D0
 	mov r1, r8
 	mov r2, r7
 	add r0, r4, #0x1c
-	bl func_0203DC68
+	bl ModelAnim_Free
 .L_0203F614:
 	add r6, r6, #1
 	cmp r6, #4
@@ -9130,7 +9130,7 @@ func_0203F5D0: @ 0x0203F5D0
 	ldr r0, data_0203F648
 	add r1, r4, #0x80
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_0203F640
@@ -9162,7 +9162,7 @@ func_0203F64C: @ 0x0203F64C
 	mov r1, r8
 	mov r2, r7
 	add r0, r4, #0x1c
-	bl func_0203DC68
+	bl ModelAnim_Free
 .L_0203F690:
 	add r6, r6, #1
 	cmp r6, #4
@@ -9172,7 +9172,7 @@ func_0203F64C: @ 0x0203F64C
 	ldr r0, data_0203F6CC
 	add r1, r4, #0x80
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -9429,7 +9429,7 @@ func_0203F92C: @ 0x0203F92C
 	ldr r2, [r4, #0x14]
 	add r2, r2, #0x800
 	str r2, [r4, #0x14]
-	bl func_0203D83C
+	bl ModelVram_BindIfUnbound
 	ldr r0, data_0203FA28
 	mov r1, #0
 	ldr r0, [r0, #0x24]
@@ -9442,13 +9442,13 @@ func_0203F92C: @ 0x0203F92C
 	add r0, r4, #0x1c
 	add r3, r4, #0x70
 	str r1, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	mov r1, #0
 	ldr r2, data_0203FA30
 	add r0, r4, #0x1c
 	add r3, r4, #0x74
 	str r1, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	ldr r1, data_0203FA28
 	mov r0, r4
 	ldr r2, [r1, #0x2cc]
@@ -9487,10 +9487,10 @@ func_0203FA34: @ 0x0203FA34
 	sub r3, r1, #1
 	add r1, r4, #0x70
 	str r3, [r2, #0x2cc]
-	bl func_0203DC80
+	bl ModelAnim_Remove
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
-	bl func_0203DC80
+	bl ModelAnim_Remove
 	ldr r0, data_0203FA98
 	ldr r0, [r0, #0x2cc]
 	cmp r0, #0
@@ -9498,7 +9498,7 @@ func_0203FA34: @ 0x0203FA34
 	ldr r0, data_0203FA9C
 	ldr r1, data_0203FAA0
 	mov r2, #0
-	bl func_0203D898
+	bl ModelVram_ReleaseBoundModel
 .L_0203FA8C:
 	mov r0, r4
 	pop {r4, pc}
@@ -9527,10 +9527,10 @@ func_0203FAA4: @ 0x0203FAA4
 	sub r3, r1, #1
 	add r1, r4, #0x70
 	str r3, [r2, #0x2cc]
-	bl func_0203DC80
+	bl ModelAnim_Remove
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
-	bl func_0203DC80
+	bl ModelAnim_Remove
 	ldr r0, data_0203FB10
 	ldr r0, [r0, #0x2cc]
 	cmp r0, #0
@@ -9538,7 +9538,7 @@ func_0203FAA4: @ 0x0203FAA4
 	ldr r0, data_0203FB14
 	ldr r1, data_0203FB18
 	mov r2, #0
-	bl func_0203D898
+	bl ModelVram_ReleaseBoundModel
 .L_0203FAFC:
 	mov r0, r4
 	bl Mem_FreeThunk
@@ -9651,15 +9651,15 @@ func_0203FBF4: @ 0x0203FBF4
 	bne .L_0203FC68
 	ldr r1, [r6]
 	ldr r0, data_0203FD24
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	ldr r2, data_0203FD18
 	ldr r1, data_0203FD28
 	str r0, [r2, #0x2d0]
 	ldr r0, [r6, #4]
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	ldr r0, [r6, #8]
 	ldr r1, data_0203FD2C
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 .L_0203FC68:
 	ldr r3, data_0203FD18
 	mov ip, #0
@@ -9694,13 +9694,13 @@ func_0203FBF4: @ 0x0203FBF4
 	add r0, r5, #0x1c
 	add r3, r5, #0x70
 	str r1, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	mov r1, #0
 	ldr r2, data_0203FD2C
 	add r0, r5, #0x1c
 	add r3, r5, #0x74
 	str r1, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	mov r0, r5
 	add sp, sp, #0x1c
 	pop {r3, r4, r5, r6, pc}
@@ -9740,15 +9740,15 @@ func_0203FD30: @ 0x0203FD30
 	ldr r2, data_0203FD94
 	add r0, r4, #0x1c
 	add r1, r4, #0x70
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r2, data_0203FD98
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_0203FD9C
 	ldr r1, data_0203FDA0
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 .L_0203FD84:
 	mov r0, r4
 	pop {r4, pc}
@@ -9785,15 +9785,15 @@ func_0203FDA4: @ 0x0203FDA4
 	ldr r2, data_0203FE10
 	add r0, r4, #0x1c
 	add r1, r4, #0x70
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r2, data_0203FE14
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_0203FE18
 	ldr r1, data_0203FE1C
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 .L_0203FDF8:
 	mov r0, r4
 	bl Mem_FreeThunk
@@ -9914,20 +9914,20 @@ func_0203FF00: @ 0x0203FF00
 	bne .L_0203FF88
 	ldr r1, [r4]
 	ldr r0, data_02040070
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	ldr r2, data_02040064
 	ldr r1, data_02040074
 	str r0, [r2, #0x2e0]
 	ldr r0, [r4, #4]
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	ldr r0, [r4, #8]
 	ldr r1, data_02040078
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L_0203FF88
 	ldr r1, data_0204007C
-	bl func_0203DC40
+	bl ModelAnim_LoadEffEntryTo
 .L_0203FF88:
 	ldr r3, data_02040064
 	mov ip, #0
@@ -9962,13 +9962,13 @@ func_0203FF00: @ 0x0203FF00
 	add r0, r6, #0x1c
 	add r3, r6, #0x70
 	str r1, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	mov r1, #0
 	ldr r2, data_02040078
 	str r1, [sp]
 	add r0, r6, #0x1c
 	add r3, r6, #0x74
-	bl func_0203DBD0
+	bl ModelAnim_Create
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L_02040054
@@ -9979,7 +9979,7 @@ func_0203FF00: @ 0x0203FF00
 	add r3, r6, #0x78
 	mov r1, #0
 	str r4, [sp]
-	bl func_0203DBD0
+	bl ModelAnim_Create
 .L_02040054:
 	mov r0, r6
 	add sp, sp, #0x1c
@@ -10023,19 +10023,19 @@ func_02040080: @ 0x02040080
 	ldr r2, data_020400F4
 	add r0, r4, #0x1c
 	add r1, r4, #0x70
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r2, data_020400F8
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r2, data_020400FC
 	add r0, r4, #0x1c
 	add r1, r4, #0x78
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_02040100
 	ldr r1, data_02040104
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 .L_020400E4:
 	mov r0, r4
 	pop {r4, pc}
@@ -10075,19 +10075,19 @@ func_02040108: @ 0x02040108
 	ldr r2, data_02040184
 	add r0, r4, #0x1c
 	add r1, r4, #0x70
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r2, data_02040188
 	add r0, r4, #0x1c
 	add r1, r4, #0x74
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r2, data_0204018C
 	add r0, r4, #0x1c
 	add r1, r4, #0x78
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, data_02040190
 	ldr r1, data_02040194
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 .L_0204016C:
 	mov r0, r4
 	bl Mem_FreeThunk

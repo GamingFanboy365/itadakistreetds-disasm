@@ -879,7 +879,7 @@ func_020591D8: @ 0x020591D8
 	lsl r2, r1, #0x18
 	mov r1, r8
 	asr r2, r2, #0x18
-	bl func_02037D0C
+	bl Player_Construct
 	ldr r1, [r7]
 	add r0, sb, #0x100
 	lsl r1, r1, #0x10
@@ -1880,7 +1880,7 @@ func_02059F4C: @ 0x02059F4C
 	ldrh r0, [r4, #0x72]
 	ldrh r1, [r4, #0x98]
 	ldrsh r2, [r4, #0x96]
-	bl func_02033078
+	bl Util_AngleStepToward
 	strh r0, [r4, #0x72]
 	ldrsh r0, [r4, #0x9a]
 	sub r0, r0, #2

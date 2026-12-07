@@ -92,10 +92,10 @@ ov01_func_0221CC88: @ 0x0221CC88
 	streq r0, [r6, #8]
 	mov r1, r3
 	add r0, r6, #0x30
-	bl func_0203C268
+	bl Chara_Init
 	add r0, r6, #0x30
 	mov r1, #1
-	bl func_0203C324
+	bl Chara_AllocVramAndLoad
 	mov r2, #1
 	mov r0, #6
 	str r2, [r6, #0x30]
@@ -143,7 +143,7 @@ ov01_func_0221CD54: @ 0x0221CD54
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x30
-	bl func_0203C41C
+	bl Chara_Update
 	ldr r0, [r4, #0xc4]
 	cmp r0, #0
 	beq .L_0221CD98
@@ -159,7 +159,7 @@ ov01_func_0221CD54: @ 0x0221CD54
 	str r0, [r4, #0x3c]
 .L_0221CD98:
 	add r0, r4, #0x30
-	bl func_0203C73C
+	bl Chara_Draw
 	pop {r4, pc}
 
 	arm_func_start ov01_func_0221CDA4
@@ -204,7 +204,7 @@ ov01_func_0221CDE8: @ 0x0221CDE8
 	ldr r3, [sp, #0x14]
 	add r0, r0, #0x30
 	str ip, [sp]
-	bl func_0203CE1C
+	bl Chara_MoveTo
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -215,7 +215,7 @@ ov01_func_0221CDE8: @ 0x0221CDE8
 	ldr r3, [sp, #0x14]
 	add r0, r0, #0x30
 	str ip, [sp]
-	bl func_0203CDCC
+	bl Chara_TurnAndMoveTo
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -230,7 +230,7 @@ ov01_func_0221CE5C: @ 0x0221CE5C
 	ldr r3, [sp, #0x14]
 	add r0, r0, #0x30
 	str ip, [sp]
-	bl func_0203CE1C
+	bl Chara_MoveTo
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -272,7 +272,7 @@ ov01_func_0221CEE0: @ 0x0221CEE0
 	add r0, r6, #0x30
 	mov r5, r1
 	mov r4, r2
-	bl func_0203C41C
+	bl Chara_Update
 	ldr r0, [r6, #0xc4]
 	cmp r0, #0
 	beq .L_0221CF2C
@@ -302,7 +302,7 @@ ov01_func_0221CEE0: @ 0x0221CEE0
 	strh r1, [r0, #2]
 	add r0, r6, #0x30
 	str r4, [r6, #0x104]
-	bl func_0203C73C
+	bl Chara_Draw
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov01_func_0221CF70
@@ -1764,7 +1764,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	beq .L_0221F60C
 	b .L_0221F624
 .L_0221E208:
-	bl ov01_func_022209E8
+	bl Friend_PickFriendCard
 	ldr r0, ov01_data_0221F038
 	bl func_02042C50
 	ldr r0, ov01_data_0221F038
@@ -2303,7 +2303,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	bl ov01_func_02217B70
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
-	bl ov01_func_02217D04
+	bl NameInput_LoadSubGfx
 	ldr r2, ov01_data_0221F034
 	ldr r1, ov01_data_0221F02C
 	ldm r2, {r0, r3}
@@ -2860,7 +2860,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl ov01_func_02217B70
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
-	bl ov01_func_02217D04
+	bl NameInput_LoadSubGfx
 	mov r3, #0
 	str r3, [sp]
 	mov r0, #1
@@ -4679,8 +4679,8 @@ ov01_data_022209E0: @ 0x022209E0
 ov01_data_022209E4: @ 0x022209E4
 	.word 0xBFFF0000
 
-	arm_func_start ov01_func_022209E8
-ov01_func_022209E8: @ 0x022209E8
+	arm_func_start Friend_PickFriendCard
+Friend_PickFriendCard: @ 0x022209E8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_02220D74
@@ -5877,7 +5877,7 @@ SceneTourMode_Init: @ 0x02221914
 	str r0, [r2]
 	strh r3, [r1, #0xa]
 	bl ov01_func_02225FAC
-	bl ov01_func_0222415C
+	bl SceneTourMode_SetupGfx
 	mov r2, #0
 	ldr r1, ov01_data_02221E30
 	ldr r0, ov01_data_02221E34
@@ -5976,7 +5976,7 @@ SceneTourMode_Init: @ 0x02221914
 	strh r0, [r1, #0x46]
 	ldrh r0, [r1, #0x4c]
 	ldrh r1, [r1, #0x44]
-	bl ov01_func_02225F4C
+	bl Tour_ShowGuideTalk
 	b .L_02221B2C
 .L_02221B14:
 	sub r2, r0, #0x1e
@@ -6464,7 +6464,7 @@ SceneTourMode_Update: @ 0x02221E84
 	mvn r1, #0
 	strh r1, [r0, #0x58]
 .L_02222138:
-	bl ov01_func_022259E8
+	bl Tour_PickTour
 	b .L_02222CA8
 .L_02222140:
 	ldr r0, ov01_data_02222CE4
@@ -6835,7 +6835,7 @@ SceneTourMode_Update: @ 0x02221E84
 	str r3, [r2, #0xd4]
 	strh r1, [r0, #0x44]
 	ldrh r0, [r0, #0x48]
-	bl ov01_func_02225F4C
+	bl Tour_ShowGuideTalk
 	ldr r1, ov01_data_02222CD8
 	ldr r3, ov01_data_02222D00
 	ldrh r5, [r1, #0x46]
@@ -6874,7 +6874,7 @@ SceneTourMode_Update: @ 0x02221E84
 	ldr r2, [r3, r1, lsl #2]
 	cmp r2, #0x7f
 	beq .L_02222798
-	bl ov01_func_02225F4C
+	bl Tour_ShowGuideTalk
 	ldr r1, ov01_data_02222CD8
 	ldr r3, ov01_data_02222D00
 	ldrh r5, [r1, #0x46]
@@ -6979,7 +6979,7 @@ SceneTourMode_Update: @ 0x02221E84
 	ldr r0, ov01_data_02222D0C
 	mov r1, #0x4000
 	mov r2, #0x800
-	bl func_0203D62C
+	bl ModelVram_Init
 	ldr r5, ov01_data_02222D10
 	add r4, sp, #0x50
 	ldm r5!, {r0, r1, r2, r3}
@@ -7180,7 +7180,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #0
 	bne .L_02222CA8
 	ldr r0, ov01_data_02222D0C
-	bl func_0203D6F0
+	bl ModelVram_FreeEffResources
 	ldr r2, ov01_data_02222CD8
 	ldr r1, ov01_data_02222D1C
 	ldrh r4, [r2, #0x4c]
@@ -8821,8 +8821,8 @@ ov01_data_02224154: @ 0x02224154
 ov01_data_02224158: @ 0x02224158
 	.word 0x0224C844
 
-	arm_func_start ov01_func_0222415C
-ov01_func_0222415C: @ 0x0222415C
+	arm_func_start SceneTourMode_SetupGfx
+SceneTourMode_SetupGfx: @ 0x0222415C
 	push {r3, lr}
 	ldr r1, ov01_data_02224204
 	mov r0, #0
@@ -8845,7 +8845,7 @@ ov01_func_0222415C: @ 0x0222415C
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_02224210
+	bl SceneTourMode_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -8863,7 +8863,7 @@ ov01_func_0222415C: @ 0x0222415C
 	bl func_0204EEE8
 	bl ov01_func_02224E7C
 	bl Tour_Welcome
-	bl ov01_func_02224A04
+	bl SceneTourMode_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_02224204
 ov01_data_02224204: @ 0x02224204
@@ -8875,8 +8875,8 @@ ov01_data_02224208: @ 0x02224208
 ov01_data_0222420C: @ 0x0222420C
 	.word 0x00005780
 
-	arm_func_start ov01_func_02224210
-ov01_func_02224210: @ 0x02224210
+	arm_func_start SceneTourMode_SetVramBanks
+SceneTourMode_SetVramBanks: @ 0x02224210
 	push {r3, lr}
 	mov r0, #5
 	bl GX_SetBankForTex
@@ -9454,8 +9454,8 @@ ov01_data_022249FC: @ 0x022249FC
 ov01_data_02224A00: @ 0x02224A00
 	.word 0x0224C438
 
-	arm_func_start ov01_func_02224A04
-ov01_func_02224A04: @ 0x02224A04
+	arm_func_start SceneTourMode_LoadSubGfx
+SceneTourMode_LoadSubGfx: @ 0x02224A04
 	push {r4, lr}
 	sub sp, sp, #0x10
 	ldr r3, ov01_data_02224E28

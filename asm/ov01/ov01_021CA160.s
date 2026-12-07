@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_021CA160
-ov01_func_021CA160: @ 0x021CA160
+	arm_func_start SceneAvatarShop_Enter
+SceneAvatarShop_Enter: @ 0x021CA160
 	push {r3, lr}
 	ldr ip, ov01_data_021CA180
 	ldr r1, ov01_data_021CA184
@@ -17,19 +17,19 @@ ov01_func_021CA160: @ 0x021CA160
 	pop {r3, pc}
 	.global ov01_data_021CA180
 ov01_data_021CA180: @ 0x021CA180
-	.word ov01_func_021CA328
+	.word SceneAvatarShop_Exit
 	.global ov01_data_021CA184
 ov01_data_021CA184: @ 0x021CA184
-	.word ov01_func_021CA190
+	.word SceneAvatarShop_Init
 	.global ov01_data_021CA188
 ov01_data_021CA188: @ 0x021CA188
-	.word ov01_func_021CA248
+	.word SceneAvatarShop_Update
 	.global ov01_data_021CA18C
 ov01_data_021CA18C: @ 0x021CA18C
-	.word ov01_func_021CA2FC
+	.word SceneAvatarShop_Callback8
 
-	arm_func_start ov01_func_021CA190
-ov01_func_021CA190: @ 0x021CA190
+	arm_func_start SceneAvatarShop_Init
+SceneAvatarShop_Init: @ 0x021CA190
 	push {r3, lr}
 	mov r0, #0
 	bl Scene_GetId
@@ -45,7 +45,7 @@ ov01_func_021CA190: @ 0x021CA190
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021CA1CC
-	bl ov01_func_021CCE40
+	bl AvatarShopBuy_Construct
 .L_021CA1CC:
 	ldr r1, ov01_data_021CA23C
 	str r0, [r1]
@@ -55,7 +55,7 @@ ov01_func_021CA190: @ 0x021CA190
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021CA1EC
-	bl ov01_func_021CFBFC
+	bl AvatarShopSell_Construct
 .L_021CA1EC:
 	ldr r1, ov01_data_021CA23C
 	str r0, [r1]
@@ -65,7 +65,7 @@ ov01_func_021CA190: @ 0x021CA190
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021CA20C
-	bl ov01_func_021CCFC0
+	bl AvatarShopDressUp_Construct
 .L_021CA20C:
 	ldr r1, ov01_data_021CA23C
 	str r0, [r1]
@@ -92,15 +92,15 @@ ov01_data_021CA240: @ 0x021CA240
 ov01_data_021CA244: @ 0x021CA244
 	.word 0x0000058C
 
-	arm_func_start ov01_func_021CA248
-ov01_func_021CA248: @ 0x021CA248
+	arm_func_start SceneAvatarShop_Update
+SceneAvatarShop_Update: @ 0x021CA248
 	push {r4, lr}
 	mov r0, #0
 	bl Scene_GetId
 	ldr r1, ov01_data_021CA2F8
 	mov r4, r0
 	ldr r0, [r1]
-	bl ov01_func_021CB1CC
+	bl AvatarShop_CheckDone
 	cmp r0, #0
 	beq .L_021CA2D4
 	mov r0, #3
@@ -147,8 +147,8 @@ ov01_func_021CA248: @ 0x021CA248
 ov01_data_021CA2F8: @ 0x021CA2F8
 	.word 0x02244D60
 
-	arm_func_start ov01_func_021CA2FC
-ov01_func_021CA2FC: @ 0x021CA2FC
+	arm_func_start SceneAvatarShop_Callback8
+SceneAvatarShop_Callback8: @ 0x021CA2FC
 	push {r3, lr}
 	ldr r0, ov01_data_021CA324
 	ldr r0, [r0]
@@ -163,8 +163,8 @@ ov01_func_021CA2FC: @ 0x021CA2FC
 ov01_data_021CA324: @ 0x021CA324
 	.word 0x02244D60
 
-	arm_func_start ov01_func_021CA328
-ov01_func_021CA328: @ 0x021CA328
+	arm_func_start SceneAvatarShop_Exit
+SceneAvatarShop_Exit: @ 0x021CA328
 	push {r4, lr}
 	ldr r0, ov01_data_021CA364
 	ldr r0, [r0]
@@ -184,8 +184,8 @@ ov01_func_021CA328: @ 0x021CA328
 ov01_data_021CA364: @ 0x021CA364
 	.word 0x02244D60
 
-	arm_func_start ov01_func_021CA368
-ov01_func_021CA368: @ 0x021CA368
+	arm_func_start AvatarShop_MakeFilePath
+AvatarShop_MakeFilePath: @ 0x021CA368
 	push {r3, lr}
 	sub sp, sp, #8
 	mov r0, r1
@@ -247,8 +247,8 @@ ov01_data_021CA40C: @ 0x021CA40C
 ov01_data_021CA410: @ 0x021CA410
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_021CA414
-ov01_func_021CA414: @ 0x021CA414
+	arm_func_start AvatarShop_SetVramBanks
+AvatarShop_SetVramBanks: @ 0x021CA414
 	push {r3, lr}
 	bl Vram_DisableAllBanks
 	mov r0, #1
@@ -429,8 +429,8 @@ ov01_data_021CA67C: @ 0x021CA67C
 ov01_data_021CA680: @ 0x021CA680
 	.word 0xBFFF0000
 
-	arm_func_start ov01_func_021CA684
-ov01_func_021CA684: @ 0x021CA684
+	arm_func_start AvatarShop_SetupGfx
+AvatarShop_SetupGfx: @ 0x021CA684
 	push {r4, lr}
 	ldr r1, ov01_data_021CA790
 	mov r4, r0
@@ -465,7 +465,7 @@ ov01_func_021CA684: @ 0x021CA684
 	ldr r1, [r2]
 	bic r1, r1, #0x7000000
 	str r1, [r2]
-	bl ov01_func_021CA414
+	bl AvatarShop_SetVramBanks
 	mov r0, r4
 	bl ov01_func_021CA5F4
 	mov r0, r4
@@ -625,17 +625,17 @@ ov01_func_021CA900: @ 0x021CA900
 	mov r3, #1
 	mov r4, r0
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r1, sp, #4
 	mov r0, #1
-	bl ov01_func_021D10D4
+	bl Gfx_LoadObjPaletteFile
 	mov ip, #3
 	add r1, sp, #4
 	mov r0, r4
 	mov r2, #0
 	mov r3, #1
 	str ip, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #4
 	bl ov01_func_021D112C
 	str r0, [r4, #0x34]
@@ -645,7 +645,7 @@ ov01_func_021CA900: @ 0x021CA900
 	add r1, sp, #4
 	mov r2, #0
 	mov r3, #1
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	mov r0, #1
 	add r1, sp, #4
 	bl ov01_func_021D1138
@@ -673,8 +673,8 @@ ov01_func_021CA990: @ 0x021CA990
 	str r0, [r4, #0x34]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CA9B4
-ov01_func_021CA9B4: @ 0x021CA9B4
+	arm_func_start AvatarShop_LoadSubGfx
+AvatarShop_LoadSubGfx: @ 0x021CA9B4
 	push {r3, r4, lr}
 	sub sp, sp, #0x44
 	ldr r1, ov01_data_021CACA4
@@ -689,7 +689,7 @@ ov01_func_021CA9B4: @ 0x021CA9B4
 	mov r2, #1
 	mov r3, #2
 	str ip, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	ldr r1, ov01_data_021CACA8
 	add r0, sp, #4
 	bl File_LoadTo
@@ -699,7 +699,7 @@ ov01_func_021CA9B4: @ 0x021CA9B4
 	add r1, sp, #4
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
@@ -710,7 +710,7 @@ ov01_func_021CA9B4: @ 0x021CA9B4
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2S_GetBG2CharPtr
 	mov r1, r0
 	add r0, sp, #4
@@ -720,7 +720,7 @@ ov01_func_021CA9B4: @ 0x021CA9B4
 	add r1, sp, #4
 	mov r3, #0
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CACA4
@@ -733,7 +733,7 @@ ov01_func_021CA9B4: @ 0x021CA9B4
 	add r1, sp, #4
 	mov r3, r2
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CACAC
@@ -746,7 +746,7 @@ ov01_func_021CA9B4: @ 0x021CA9B4
 	mov r0, r4
 	mov r3, #8
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	str r0, [r4, #0x30]
@@ -755,10 +755,10 @@ ov01_func_021CA9B4: @ 0x021CA9B4
 	add r1, sp, #4
 	mov r3, #1
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	mov r0, #2
 	add r1, sp, #4
-	bl ov01_func_021D10D4
+	bl Gfx_LoadObjPaletteFile
 	bl ov01_func_021D002C
 	mov r0, #2
 	mov r1, #0
@@ -1187,8 +1187,8 @@ ov01_func_021CB074: @ 0x021CB074
 	bl ov01_func_021D0DB8
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CB09C
-ov01_func_021CB09C: @ 0x021CB09C
+	arm_func_start AvatarShop_LoadPartsData
+AvatarShop_LoadPartsData: @ 0x021CB09C
 	push {r3, lr}
 	sub sp, sp, #0x40
 	ldr r0, ov01_data_021CB0C8
@@ -1250,8 +1250,8 @@ ov01_func_021CB114: @ 0x021CB114
 	add sp, sp, #0x10
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021CB158
-ov01_func_021CB158: @ 0x021CB158
+	arm_func_start AvatarShop_ConstructBase
+AvatarShop_ConstructBase: @ 0x021CB158
 	push {r4, lr}
 	ldr r1, ov01_data_021CB1A0
 	mov r4, r0
@@ -1296,8 +1296,8 @@ ov01_func_021CB1B8: @ 0x021CB1B8
 	bl func_02033304
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021CB1CC
-ov01_func_021CB1CC: @ 0x021CB1CC
+	arm_func_start AvatarShop_CheckDone
+AvatarShop_CheckDone: @ 0x021CB1CC
 	push {r3, lr}
 	ldr r0, [r0, #0x20]
 	cmp r0, #0
@@ -1382,7 +1382,7 @@ ov01_func_021CB1FC: @ 0x021CB1FC
 	mov r2, r0
 	mov r0, r4
 	mov r1, r8
-	bl ov01_func_021CB558
+	bl AvatarShop_LoadLineup
 	mov r1, #0
 	mov r6, r0
 	str r1, [sp]
@@ -1435,7 +1435,7 @@ ov01_func_021CB1FC: @ 0x021CB1FC
 	mov r2, r0
 	mov r0, r4
 	mov r1, r8
-	bl ov01_func_021CB558
+	bl AvatarShop_LoadLineup
 	mov r1, #0
 	mov r6, r0
 	str r1, [sp]
@@ -1572,8 +1572,8 @@ ov01_func_021CB424: @ 0x021CB424
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov01_func_021CB558
-ov01_func_021CB558: @ 0x021CB558
+	arm_func_start AvatarShop_LoadLineup
+AvatarShop_LoadLineup: @ 0x021CB558
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x50
 	ldr r0, ov01_data_021CB5CC
@@ -1868,8 +1868,8 @@ ov01_func_021CB8E0: @ 0x021CB8E0
 	bl ov01_func_021CAF78
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021CB940
-ov01_func_021CB940: @ 0x021CB940
+	arm_func_start AvatarShopBuy_ConfirmPurchase
+AvatarShopBuy_ConfirmPurchase: @ 0x021CB940
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	ldr r1, [r5, #0x9c]
@@ -1931,7 +1931,7 @@ ov01_func_021CB940: @ 0x021CB940
 	ldr r0, [r5, #0x598]
 	ldr r1, ov01_data_021CBCC8
 	add r3, r6, r3
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r0, [r5, #0x598]
 	mov r1, #1
 	str r1, [r0, #0x20]
@@ -1949,7 +1949,7 @@ ov01_func_021CB940: @ 0x021CB940
 	ldr r0, [r5, #0x598]
 	ldr r1, ov01_data_021CBCCC
 	mov r3, r2
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r1, [r5, #0x598]
 	mov r2, #1
 	mov r0, #0x94
@@ -1967,7 +1967,7 @@ ov01_func_021CB940: @ 0x021CB940
 	ldr r0, [r5, #0x598]
 	ldr r1, ov01_data_021CBCD0
 	mov r3, r2
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r1, [r5, #0x598]
 	mov r2, #1
 	mov r0, #0x94
@@ -2033,7 +2033,7 @@ ov01_func_021CB940: @ 0x021CB940
 	ldr r0, [r5, #0x598]
 	ldr r1, ov01_data_021CBCD4
 	mov r3, r2
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r0, [r5, #0x598]
 	mov r1, #1
 	str r1, [r0, #0x20]
@@ -2049,7 +2049,7 @@ ov01_func_021CB940: @ 0x021CB940
 	mov r2, #1
 	mov r3, #0
 	str r2, [sp]
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	mov r0, #7
 	str r0, [r5, #0x9c]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2696,8 +2696,8 @@ ov01_func_021CC390: @ 0x021CC390
 	bl ov01_func_021D12B0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021CC44C
-ov01_func_021CC44C: @ 0x021CC44C
+	arm_func_start AvatarShopBuy_LoadMainGfx
+AvatarShopBuy_LoadMainGfx: @ 0x021CC44C
 	push {r3, r4, lr}
 	sub sp, sp, #0x54
 	ldr r1, ov01_data_021CC890
@@ -2712,7 +2712,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	mov r0, r4
 	mov r3, r2
 	str ip, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -2722,7 +2722,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r3, r2
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #0x14
@@ -2733,7 +2733,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	add r1, sp, #0x14
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG2CharPtr
 	mov r1, r0
 	add r0, sp, #0x14
@@ -2744,7 +2744,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r3, r2
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG3CharPtr
 	mov r1, r0
 	add r0, sp, #0x14
@@ -2754,7 +2754,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	add r1, sp, #0x14
 	mov r3, #0xa
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CC894
@@ -2767,7 +2767,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	mov r0, r4
 	mov r3, #3
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CC898
@@ -2780,7 +2780,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	add r1, sp, #0x14
 	mov r3, #9
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	bl File_LoadToHeap
 	str r0, [r4, #0x280]
@@ -2918,19 +2918,19 @@ ov01_func_021CC44C: @ 0x021CC44C
 	bl ov01_func_021CB1FC
 	mov r0, r4
 	mov r1, #0
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xa0]
 	mov r0, r4
 	mov r1, #1
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xa4]
 	mov r0, r4
 	mov r1, #2
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xa8]
 	mov r0, r4
 	mov r1, #3
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xac]
 	mov r0, r4
 	bl ov01_func_021CB424
@@ -2946,7 +2946,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	beq .L_021CC828
 	ldr r1, [r4, #0x280]
 	ldr r2, ov01_data_021CC8A4
-	bl ov01_func_021D1484
+	bl MsgWin_Construct
 .L_021CC828:
 	str r0, [r4, #0x598]
 	mov r0, #0x1c
@@ -2962,7 +2962,7 @@ ov01_func_021CC44C: @ 0x021CC44C
 	ldr r0, [r4, #0x598]
 	mov r2, #2
 	mov r3, #0x12
-	bl ov01_func_021D1528
+	bl MsgWin_InitPanel
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #0xf
@@ -3083,14 +3083,14 @@ ov01_func_021CC8A8: @ 0x021CC8A8
 	bl ov01_func_021D128C
 .L_021CCA00:
 	ldr r0, [r5, #0x598]
-	bl ov01_func_021D1718
+	bl MsgWin_Update
 	ldr r1, ov01_data_021CCB0C
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
 	bl func_02009D90
 	ldr r0, [r5, #0x598]
-	bl ov01_func_021D16CC
+	bl MsgWin_Draw
 	mov r0, r5
 	bl ov01_func_021CC390
 	mov r0, r5
@@ -3236,7 +3236,7 @@ ov01_func_021CCB68: @ 0x021CCB68
 	cmp r4, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov01_func_021D14F0
+	bl MsgWin_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r4, pc}
@@ -3407,12 +3407,12 @@ ov01_func_021CCE1C: @ 0x021CCE1C
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CCE40
-ov01_func_021CCE40: @ 0x021CCE40
+	arm_func_start AvatarShopBuy_Construct
+AvatarShopBuy_Construct: @ 0x021CCE40
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl ov01_func_021CB158
+	bl AvatarShop_ConstructBase
 	ldr r0, ov01_data_021CCEE8
 	ldr ip, ov01_data_021CCEEC
 	str r0, [r4]
@@ -3463,17 +3463,17 @@ ov01_data_021CCEEC: @ 0x021CCEEC
 ov01_data_021CCEF0: @ 0x021CCEF0
 	.word ov01_func_021D1198
 
-	arm_func_start ov01_func_021CCEF4
-ov01_func_021CCEF4: @ 0x021CCEF4
+	arm_func_start AvatarShopBuy_Init
+AvatarShopBuy_Init: @ 0x021CCEF4
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021CA684
+	bl AvatarShop_SetupGfx
 	mov r0, r4
 	bl ov01_func_021CA900
 	mov r0, r4
-	bl ov01_func_021CA9B4
+	bl AvatarShop_LoadSubGfx
 	mov r0, r4
-	bl ov01_func_021CC44C
+	bl AvatarShopBuy_LoadMainGfx
 	mov r0, r4
 	bl ov01_func_021CCC08
 	mov r0, #3
@@ -3481,8 +3481,8 @@ ov01_func_021CCEF4: @ 0x021CCEF4
 	bl func_020319A0
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CCF30
-ov01_func_021CCF30: @ 0x021CCF30
+	arm_func_start AvatarShopBuy_Update
+AvatarShopBuy_Update: @ 0x021CCF30
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021CA79C
@@ -3493,7 +3493,7 @@ ov01_func_021CCF30: @ 0x021CCF30
 	mov r0, r4
 	bl ov01_func_021CCCA4
 	mov r0, r4
-	bl ov01_func_021CB940
+	bl AvatarShopBuy_ConfirmPurchase
 	mov r0, r4
 	bl ov01_func_021CACB0
 	pop {r4, pc}
@@ -3526,12 +3526,12 @@ ov01_func_021CCF90: @ 0x021CCF90
 	bl ov01_func_021CCE1C
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CCFC0
-ov01_func_021CCFC0: @ 0x021CCFC0
+	arm_func_start AvatarShopDressUp_Construct
+AvatarShopDressUp_Construct: @ 0x021CCFC0
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl ov01_func_021CB158
+	bl AvatarShop_ConstructBase
 	ldr r0, ov01_data_021CD02C
 	ldr ip, ov01_data_021CD030
 	str r0, [r4]
@@ -4195,8 +4195,8 @@ ov01_func_021CD7D0: @ 0x021CD7D0
 	bl ov01_func_021D12A8
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov01_func_021CD898
-ov01_func_021CD898: @ 0x021CD898
+	arm_func_start AvatarShopDressUp_LoadMainGfx
+AvatarShopDressUp_LoadMainGfx: @ 0x021CD898
 	push {r4, r5, lr}
 	sub sp, sp, #0x4c
 	ldr r1, ov01_data_021CDD58
@@ -4211,7 +4211,7 @@ ov01_func_021CD898: @ 0x021CD898
 	mov r2, #1
 	mov r3, #2
 	str ip, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0xc
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -4221,7 +4221,7 @@ ov01_func_021CD898: @ 0x021CD898
 	add r1, sp, #0xc
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG2CharPtr
 	mov r1, r0
 	add r0, sp, #0xc
@@ -4232,7 +4232,7 @@ ov01_func_021CD898: @ 0x021CD898
 	mov r0, r4
 	add r1, sp, #0xc
 	mov r3, r2
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG3CharPtr
 	mov r1, r0
 	add r0, sp, #0xc
@@ -4242,7 +4242,7 @@ ov01_func_021CD898: @ 0x021CD898
 	add r1, sp, #0xc
 	mov r3, #0xa
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0xc
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CDD5C
@@ -4255,7 +4255,7 @@ ov01_func_021CD898: @ 0x021CD898
 	add r1, sp, #0xc
 	mov r3, #7
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0xc
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CDD60
@@ -4268,7 +4268,7 @@ ov01_func_021CD898: @ 0x021CD898
 	mov r0, r4
 	mov r3, #9
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0xc
 	bl File_LoadToHeap
 	str r0, [r4, #0x368]
@@ -4900,22 +4900,22 @@ ov01_func_021CE27C: @ 0x021CE27C
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CE2A0
-ov01_func_021CE2A0: @ 0x021CE2A0
+	arm_func_start AvatarShopDressUp_Init
+AvatarShopDressUp_Init: @ 0x021CE2A0
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021CA684
+	bl AvatarShop_SetupGfx
 	mov r0, r4
 	bl ov01_func_021CA900
 	mov r0, r4
-	bl ov01_func_021CA9B4
+	bl AvatarShop_LoadSubGfx
 	mov r2, #0x4000000
 	ldr r1, [r2]
 	mov r0, r4
 	bic r1, r1, #0x1f00
 	orr r1, r1, #0x1d00
 	str r1, [r2]
-	bl ov01_func_021CD898
+	bl AvatarShopDressUp_LoadMainGfx
 	mov r0, r4
 	bl ov01_func_021CE0C0
 	mov r0, #3
@@ -4923,8 +4923,8 @@ ov01_func_021CE2A0: @ 0x021CE2A0
 	bl func_020319A0
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CE2F0
-ov01_func_021CE2F0: @ 0x021CE2F0
+	arm_func_start AvatarShopDressUp_Update
+AvatarShopDressUp_Update: @ 0x021CE2F0
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021CA79C
@@ -5168,8 +5168,8 @@ ov01_func_021CE4FC: @ 0x021CE4FC
 ov01_data_021CE62C: @ 0x021CE62C
 	.word 0x021BA624
 
-	arm_func_start ov01_func_021CE630
-ov01_func_021CE630: @ 0x021CE630
+	arm_func_start AvatarShopSell_ConfirmSale
+AvatarShopSell_ConfirmSale: @ 0x021CE630
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	ldr r1, [r5, #0x9c]
@@ -5227,7 +5227,7 @@ ov01_func_021CE630: @ 0x021CE630
 	ldr r0, [r5, #0x794]
 	ldr r1, ov01_data_021CE8BC
 	add r3, r6, r3
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r0, [r5, #0x794]
 	mov r1, #1
 	str r1, [r0, #0x20]
@@ -5245,7 +5245,7 @@ ov01_func_021CE630: @ 0x021CE630
 	ldr r0, [r5, #0x794]
 	ldr r1, ov01_data_021CE8C0
 	mov r3, r2
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r1, [r5, #0x794]
 	mov r2, #1
 	mov r0, #0x94
@@ -5263,7 +5263,7 @@ ov01_func_021CE630: @ 0x021CE630
 	ldr r0, [r5, #0x794]
 	ldr r1, ov01_data_021CE8C4
 	mov r3, r2
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r0, [r5, #0x794]
 	mov r1, #1
 	str r1, [r0, #0x20]
@@ -5301,7 +5301,7 @@ ov01_func_021CE630: @ 0x021CE630
 	ldr r1, ov01_data_021CE8C8
 	mov r3, r2
 	str r4, [sp]
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	mov r0, #4
 	str r0, [r5, #0x9c]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5324,7 +5324,7 @@ ov01_func_021CE630: @ 0x021CE630
 	mov r2, #1
 	mov r3, #0
 	str r2, [sp]
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	mov r0, #6
 	str r0, [r5, #0x9c]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5952,8 +5952,8 @@ ov01_func_021CEFA4: @ 0x021CEFA4
 	bl ov01_func_021D12B0
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CF09C
-ov01_func_021CF09C: @ 0x021CF09C
+	arm_func_start AvatarShopSell_LoadMainGfx
+AvatarShopSell_LoadMainGfx: @ 0x021CF09C
 	push {r3, r4, lr}
 	sub sp, sp, #0x54
 	ldr r1, ov01_data_021CF65C
@@ -5968,7 +5968,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	mov r2, #1
 	mov r3, #3
 	str ip, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -5978,7 +5978,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r3, r2
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #0x14
@@ -5989,7 +5989,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	add r1, sp, #0x14
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG2CharPtr
 	mov r1, r0
 	add r0, sp, #0x14
@@ -6000,7 +6000,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r3, r2
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	bl G2_GetBG3CharPtr
 	mov r1, r0
 	add r0, sp, #0x14
@@ -6010,7 +6010,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	add r1, sp, #0x14
 	mov r3, #0xa
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CF660
@@ -6023,7 +6023,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	mov r0, r4
 	mov r3, #5
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021CF664
@@ -6036,7 +6036,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	add r1, sp, #0x14
 	mov r3, #9
 	str r2, [sp]
-	bl ov01_func_021CA368
+	bl AvatarShop_MakeFilePath
 	add r0, sp, #0x14
 	bl File_LoadToHeap
 	str r0, [r4, #0x31c]
@@ -6192,19 +6192,19 @@ ov01_func_021CF09C: @ 0x021CF09C
 	bl ov01_func_021CE398
 	mov r0, r4
 	mov r1, #0
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xa0]
 	mov r0, r4
 	mov r1, #1
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xa4]
 	mov r0, r4
 	mov r1, #2
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xa8]
 	mov r0, r4
 	mov r1, #3
-	bl ov01_func_021CB09C
+	bl AvatarShop_LoadPartsData
 	str r0, [r4, #0xac]
 	mov r0, #0x78
 	bl Mem_AllocRounded
@@ -6259,7 +6259,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	beq .L_021CF560
 	ldr r1, [r4, #0x31c]
 	ldr r2, ov01_data_021CF668
-	bl ov01_func_021D1484
+	bl MsgWin_Construct
 .L_021CF560:
 	str r0, [r4, #0x794]
 	mov r0, #0x1c
@@ -6275,7 +6275,7 @@ ov01_func_021CF09C: @ 0x021CF09C
 	ldr r0, [r4, #0x794]
 	mov r2, #2
 	mov r3, #0x12
-	bl ov01_func_021D1528
+	bl MsgWin_InitPanel
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #0xf
@@ -6472,14 +6472,14 @@ ov01_func_021CF66C: @ 0x021CF66C
 	ldr r2, [r2, #0x10]
 	bl ov01_func_021EC684
 	ldr r0, [r5, #0x794]
-	bl ov01_func_021D1718
+	bl MsgWin_Update
 	ldr r1, ov01_data_021CFAC8
 	mov r0, #3
 	mov r2, #0
 	mov r3, #0x1000
 	bl func_02009D90
 	ldr r0, [r5, #0x794]
-	bl ov01_func_021D16CC
+	bl MsgWin_Draw
 	ldr r0, [r5, #0x794]
 	ldr r0, [r0, #0x20]
 	cmp r0, #0
@@ -6733,17 +6733,17 @@ ov01_func_021CFB24: @ 0x021CFB24
 	cmp r4, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, r4
-	bl ov01_func_021D14F0
+	bl MsgWin_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021CFBFC
-ov01_func_021CFBFC: @ 0x021CFBFC
+	arm_func_start AvatarShopSell_Construct
+AvatarShopSell_Construct: @ 0x021CFBFC
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl ov01_func_021CB158
+	bl AvatarShop_ConstructBase
 	ldr r0, ov01_data_021CFCA8
 	ldr ip, ov01_data_021CFCAC
 	str r0, [r4]
@@ -6798,29 +6798,29 @@ ov01_data_021CFCB0: @ 0x021CFCB0
 ov01_data_021CFCB4: @ 0x021CFCB4
 	.word 0x000006FC
 
-	arm_func_start ov01_func_021CFCB8
-ov01_func_021CFCB8: @ 0x021CFCB8
+	arm_func_start AvatarShopSell_Init
+AvatarShopSell_Init: @ 0x021CFCB8
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021CA684
+	bl AvatarShop_SetupGfx
 	mov r0, r4
 	bl ov01_func_021CA900
 	mov r0, r4
-	bl ov01_func_021CA9B4
+	bl AvatarShop_LoadSubGfx
 	mov r0, r4
-	bl ov01_func_021CF09C
+	bl AvatarShopSell_LoadMainGfx
 	mov r0, #3
 	mov r1, #0x2000
 	bl func_020319A0
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021CFCEC
-ov01_func_021CFCEC: @ 0x021CFCEC
+	arm_func_start AvatarShopSell_Update
+AvatarShopSell_Update: @ 0x021CFCEC
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021CA79C
 	mov r0, r4
-	bl ov01_func_021CE630
+	bl AvatarShopSell_ConfirmSale
 	mov r0, r4
 	bl ov01_func_021CA988
 	mov r0, r4
@@ -7553,10 +7553,10 @@ ov01_func_021D0530: @ 0x021D0530
 	bl Mem_AllocRounded
 	str r0, [r4]
 	mov r1, #0x19
-	bl func_0203C268
+	bl Chara_Init
 	ldr r0, [r4]
 	mov r1, #1
-	bl func_0203C324
+	bl Chara_AllocVramAndLoad
 	ldr r1, [r4]
 	mov r2, #1
 	str r2, [r1]
@@ -7567,7 +7567,7 @@ ov01_func_021D0530: @ 0x021D0530
 	ldr r0, [r4]
 	mov r1, #0xe
 	mov r2, #0
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	ldr r1, [r4]
 	mov r0, r4
 	ldr r2, [r1, #0x144]
@@ -7613,7 +7613,7 @@ ov01_func_021D0628: @ 0x021D0628
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
-	bl func_0203C364
+	bl Chara_UnloadAndFreeAvatar
 	ldr r0, [r4]
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -7701,7 +7701,7 @@ ov01_func_021D0648: @ 0x021D0648
 	str r0, [r4, #0x18]
 .L_021D0764:
 	ldr r0, [r4]
-	bl func_0203C41C
+	bl Chara_Update
 	pop {r4, pc}
 	.global ov01_data_021D0770
 ov01_data_021D0770: @ 0x021D0770
@@ -7826,11 +7826,11 @@ ov01_func_021D08CC: @ 0x021D08CC
 	ldr r0, [r0]
 	bne .L_021D08E8
 	mov r2, #1
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	pop {r3, pc}
 .L_021D08E8:
 	mov r2, #3
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	pop {r3, pc}
 
 	arm_func_start ov01_func_021D08F4
@@ -7872,7 +7872,7 @@ ov01_func_021D0924: @ 0x021D0924
 	popeq {r3, r4, r5, pc}
 	ldr r0, ov01_data_021D09AC
 	bl func_02032B4C
-	bl func_02032CE8
+	bl HitRect_Reset
 	mov r3, #0
 	str r3, [sp]
 	ldr r0, [sp, #0x18]
@@ -7880,7 +7880,7 @@ ov01_func_021D0924: @ 0x021D0924
 	mov r2, r5
 	str r3, [sp, #4]
 	mov r3, r4
-	bl func_02032D00
+	bl HitRect_Add
 	mov r2, r5
 	mov r3, r4
 	mov r0, #1
@@ -7889,7 +7889,7 @@ ov01_func_021D0924: @ 0x021D0924
 	str r0, [sp, #4]
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x24]
-	bl func_02032D00
+	bl HitRect_Add
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 	.global ov01_data_021D09AC
@@ -8451,8 +8451,8 @@ ov01_func_021D0FC0: @ 0x021D0FC0
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D10D4
-ov01_func_021D10D4: @ 0x021D10D4
+	arm_func_start Gfx_LoadObjPaletteFile
+Gfx_LoadObjPaletteFile: @ 0x021D10D4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, r1
@@ -8747,8 +8747,8 @@ ov01_func_021D13B8: @ 0x021D13B8
 	bl func_02030990
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov01_func_021D1484
-ov01_func_021D1484: @ 0x021D1484
+	arm_func_start MsgWin_Construct
+MsgWin_Construct: @ 0x021D1484
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -8781,8 +8781,8 @@ ov01_data_021D14E8: @ 0x021D14E8
 ov01_data_021D14EC: @ 0x021D14EC
 	.word ov01_func_021D1198
 
-	arm_func_start ov01_func_021D14F0
-ov01_func_021D14F0: @ 0x021D14F0
+	arm_func_start MsgWin_Destruct
+MsgWin_Destruct: @ 0x021D14F0
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x2f0
@@ -8800,8 +8800,8 @@ ov01_func_021D14F0: @ 0x021D14F0
 ov01_data_021D1524: @ 0x021D1524
 	.word ov01_func_021D11B8
 
-	arm_func_start ov01_func_021D1528
-ov01_func_021D1528: @ 0x021D1528
+	arm_func_start MsgWin_InitPanel
+MsgWin_InitPanel: @ 0x021D1528
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x28
 	ldr ip, [sp, #0x40]
@@ -8837,8 +8837,8 @@ ov01_func_021D1528: @ 0x021D1528
 	add sp, sp, #0x28
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021D15B0
-ov01_func_021D15B0: @ 0x021D15B0
+	arm_func_start MsgWin_InitTextBox
+MsgWin_InitTextBox: @ 0x021D15B0
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr lr, [sp, #0x18]
@@ -8864,8 +8864,8 @@ ov01_func_021D15B0: @ 0x021D15B0
 	add sp, sp, #0x10
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D1610
-ov01_func_021D1610: @ 0x021D1610
+	arm_func_start MsgWin_ShowMsg
+MsgWin_ShowMsg: @ 0x021D1610
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	str r2, [r0, #0x1c]
@@ -8893,8 +8893,8 @@ ov01_func_021D1610: @ 0x021D1610
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021D1674
-ov01_func_021D1674: @ 0x021D1674
+	arm_func_start MsgWin_PrintMsg
+MsgWin_PrintMsg: @ 0x021D1674
 	push {r3, lr}
 	sub sp, sp, #8
 	stm sp, {r1, r2}
@@ -8921,8 +8921,8 @@ ov01_func_021D16A0: @ 0x021D16A0
 	add sp, sp, #8
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D16CC
-ov01_func_021D16CC: @ 0x021D16CC
+	arm_func_start MsgWin_Draw
+MsgWin_Draw: @ 0x021D16CC
 	push {r3, lr}
 	ldr r1, [r0, #0x20]
 	cmp r1, #0
@@ -8946,8 +8946,8 @@ ov01_func_021D16FC: @ 0x021D16FC
 	bl func_02051B38
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D1718
-ov01_func_021D1718: @ 0x021D1718
+	arm_func_start MsgWin_Update
+MsgWin_Update: @ 0x021D1718
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x20]
@@ -9390,8 +9390,8 @@ ov01_func_021D1ADC: @ 0x021D1ADC
 	blt .L_021D1D34
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov01_func_021D1D50
-ov01_func_021D1D50: @ 0x021D1D50
+	arm_func_start SceneItemTrade_Enter
+SceneItemTrade_Enter: @ 0x021D1D50
 	push {r3, lr}
 	ldr ip, ov01_data_021D1D70
 	ldr r1, ov01_data_021D1D74
@@ -9402,19 +9402,19 @@ ov01_func_021D1D50: @ 0x021D1D50
 	pop {r3, pc}
 	.global ov01_data_021D1D70
 ov01_data_021D1D70: @ 0x021D1D70
-	.word ov01_func_021D1E6C
+	.word SceneItemTrade_Exit
 	.global ov01_data_021D1D74
 ov01_data_021D1D74: @ 0x021D1D74
-	.word ov01_func_021D1D80
+	.word SceneItemTrade_Init
 	.global ov01_data_021D1D78
 ov01_data_021D1D78: @ 0x021D1D78
-	.word ov01_func_021D1DC8
+	.word SceneItemTrade_Update
 	.global ov01_data_021D1D7C
 ov01_data_021D1D7C: @ 0x021D1D7C
-	.word ov01_func_021D1E54
+	.word SceneItemTrade_Callback8
 
-	arm_func_start ov01_func_021D1D80
-ov01_func_021D1D80: @ 0x021D1D80
+	arm_func_start SceneItemTrade_Init
+SceneItemTrade_Init: @ 0x021D1D80
 	push {r4, lr}
 	mov r0, #0
 	bl Scene_GetId
@@ -9424,11 +9424,11 @@ ov01_func_021D1D80: @ 0x021D1D80
 	cmp r0, #0
 	beq .L_021D1DA8
 	mov r1, r4
-	bl ov01_func_021D1EA4
+	bl ItemTrade_Construct
 .L_021D1DA8:
 	ldr r1, ov01_data_021D1DC4
 	str r0, [r1, #4]
-	bl ov01_func_021D1F78
+	bl ItemTrade_SetupGfx
 	mov r0, #3
 	mov r1, #0x10
 	bl func_02031A8C
@@ -9437,14 +9437,14 @@ ov01_func_021D1D80: @ 0x021D1D80
 ov01_data_021D1DC4: @ 0x021D1DC4
 	.word 0x02244E20
 
-	arm_func_start ov01_func_021D1DC8
-ov01_func_021D1DC8: @ 0x021D1DC8
+	arm_func_start SceneItemTrade_Update
+SceneItemTrade_Update: @ 0x021D1DC8
 	push {r3, lr}
 	mov r0, #0
 	bl Scene_GetId
 	ldr r0, ov01_data_021D1E4C
 	ldr r0, [r0, #4]
-	bl ov01_func_021D1F64
+	bl ItemTrade_IsDone
 	cmp r0, #0
 	beq .L_021D1E3C
 	mov r0, #3
@@ -9473,7 +9473,7 @@ ov01_func_021D1DC8: @ 0x021D1DC8
 .L_021D1E3C:
 	ldr r0, ov01_data_021D1E4C
 	ldr r0, [r0, #4]
-	bl ov01_func_021D211C
+	bl ItemTrade_Update
 	pop {r3, pc}
 	.global ov01_data_021D1E4C
 ov01_data_021D1E4C: @ 0x021D1E4C
@@ -9482,8 +9482,8 @@ ov01_data_021D1E4C: @ 0x021D1E4C
 ov01_data_021D1E50: @ 0x021D1E50
 	.word 0x021BF238
 
-	arm_func_start ov01_func_021D1E54
-ov01_func_021D1E54: @ 0x021D1E54
+	arm_func_start SceneItemTrade_Callback8
+SceneItemTrade_Callback8: @ 0x021D1E54
 	ldr r0, ov01_data_021D1E64
 	ldr ip, ov01_data_021D1E68
 	ldr r0, [r0, #4]
@@ -9495,8 +9495,8 @@ ov01_data_021D1E64: @ 0x021D1E64
 ov01_data_021D1E68: @ 0x021D1E68
 	.word ov01_func_021D2190
 
-	arm_func_start ov01_func_021D1E6C
-ov01_func_021D1E6C: @ 0x021D1E6C
+	arm_func_start SceneItemTrade_Exit
+SceneItemTrade_Exit: @ 0x021D1E6C
 	push {r4, lr}
 	ldr r0, ov01_data_021D1EA0
 	ldr r0, [r0, #4]
@@ -9514,8 +9514,8 @@ ov01_func_021D1E6C: @ 0x021D1E6C
 ov01_data_021D1EA0: @ 0x021D1EA0
 	.word 0x02244E20
 
-	arm_func_start ov01_func_021D1EA4
-ov01_func_021D1EA4: @ 0x021D1EA4
+	arm_func_start ItemTrade_Construct
+ItemTrade_Construct: @ 0x021D1EA4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0xc4
@@ -9578,16 +9578,16 @@ ov01_data_021D1F5C: @ 0x021D1F5C
 ov01_data_021D1F60: @ 0x021D1F60
 	.word 0x020BA5E4
 
-	arm_func_start ov01_func_021D1F64
-ov01_func_021D1F64: @ 0x021D1F64
+	arm_func_start ItemTrade_IsDone
+ItemTrade_IsDone: @ 0x021D1F64
 	ldr r0, [r0, #0xc]
 	tst r0, #0x10
 	movne r0, #1
 	moveq r0, #0
 	bx lr
 
-	arm_func_start ov01_func_021D1F78
-ov01_func_021D1F78: @ 0x021D1F78
+	arm_func_start ItemTrade_SetupGfx
+ItemTrade_SetupGfx: @ 0x021D1F78
 	push {r4, lr}
 	ldr r1, ov01_data_021D2100
 	mov r4, r0
@@ -9622,7 +9622,7 @@ ov01_func_021D1F78: @ 0x021D1F78
 	ldr r1, [r2]
 	bic r1, r1, #0x7000000
 	str r1, [r2]
-	bl ov01_func_021D226C
+	bl ItemTrade_SetVramBanks
 	mov r0, r4
 	bl ov01_func_021D2300
 	mov r0, r4
@@ -9656,9 +9656,9 @@ ov01_func_021D1F78: @ 0x021D1F78
 	mov r0, r4
 	bl ov01_func_021D4E18
 	mov r0, r4
-	bl ov01_func_021D2440
+	bl ItemTrade_LoadMainGfx
 	mov r0, r4
-	bl ov01_func_021D261C
+	bl ItemTrade_LoadSubGfx
 	mov r0, #0x40
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -9710,11 +9710,11 @@ ov01_data_021D2114: @ 0x021D2114
 ov01_data_021D2118: @ 0x021D2118
 	.word ov01_func_021D5DF4
 
-	arm_func_start ov01_func_021D211C
-ov01_func_021D211C: @ 0x021D211C
+	arm_func_start ItemTrade_Update
+ItemTrade_Update: @ 0x021D211C
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D1F64
+	bl ItemTrade_IsDone
 	cmp r0, #0
 	bne .L_021D2180
 	mov r0, #3
@@ -9726,7 +9726,7 @@ ov01_func_021D211C: @ 0x021D211C
 	mov r0, r4
 	bl ov01_func_021D28B8
 	mov r0, r4
-	bl ov01_func_021D4E30
+	bl ItemTrade_RunExchange
 	cmp r0, #0
 	beq .L_021D2170
 	mov r0, r4

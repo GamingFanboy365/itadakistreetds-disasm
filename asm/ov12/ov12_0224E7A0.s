@@ -1051,7 +1051,7 @@ ov12_func_0224F468: @ 0x0224F468
 	ldr r1, [r5, #0x1c]
 	add r2, lr, r2
 	add r3, ip, r3
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	strh r0, [r5, #0x22]
 	pop {r3, r4, r5, pc}
 	.global ov12_data_0224F5D0
@@ -1083,15 +1083,15 @@ ov12_func_0224F5EC: @ 0x0224F5EC
 	ldr r6, [r2, #0x64]
 	mov r1, #4
 	mov r2, #2
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	add r0, r4, #4
-	bl func_0203CC64
+	bl Chara_GetMotionLength
 	add r1, sl, sb
 	add r2, r8, r7
 	add r3, r6, r5
 	str r0, [sp]
 	add r0, r4, #4
-	bl func_0203CDCC
+	bl Chara_TurnAndMoveTo
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	.global ov12_data_0224F650
@@ -1219,15 +1219,15 @@ ov12_func_0224F7AC: @ 0x0224F7AC
 	mov r2, #1
 	lsl r5, ip, #0xa
 	lsl r6, r3, #0xa
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	add r0, r4, #4
-	bl func_0203CC64
+	bl Chara_GetMotionLength
 	str r0, [sp]
 	mov r1, r5
 	mov r3, r6
 	add r0, r4, #4
 	mov r2, #0
-	bl func_0203CDCC
+	bl Chara_TurnAndMoveTo
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.global ov12_data_0224F81C
@@ -1253,15 +1253,15 @@ ov12_func_0224F820: @ 0x0224F820
 	mov r2, #2
 	lsl r6, ip, #0xa
 	lsl r7, r3, #0xa
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	add r0, r5, #4
-	bl func_0203CC64
+	bl Chara_GetMotionLength
 	str r0, [sp]
 	mov r1, r6
 	mov r3, r7
 	add r0, r5, #4
 	mov r2, #0
-	bl func_0203CDCC
+	bl Chara_TurnAndMoveTo
 	ldrb r1, [r4, #0x4f8]
 	add r0, r5, #0x100
 	strh r1, [r0, #0xc0]
@@ -1456,7 +1456,7 @@ ov12_func_0224FAD0: @ 0x0224FAD0
 	ldr r1, ov12_data_0224FB80
 	mov r2, #0x3e
 	str r4, [r5, #0x10]
-	bl func_0203D770
+	bl ModelVram_LoadModelEntry
 	mov r1, #0
 	str r0, [r5, #0x70]
 	bl func_02046554
@@ -1471,7 +1471,7 @@ ov12_func_0224FAD0: @ 0x0224FAD0
 	add r0, r5, #0x14
 	mov r2, #0x3f
 	add r3, r5, #0x74
-	bl func_0203DB5C
+	bl ModelAnim_LoadPackEntry
 	add r0, r5, #0x6c
 	str r0, [sp]
 	mov r0, #0
@@ -1480,7 +1480,7 @@ ov12_func_0224FAD0: @ 0x0224FAD0
 	add r0, r5, #0x14
 	mov r2, #0x40
 	add r3, r5, #0x78
-	bl func_0203DB5C
+	bl ModelAnim_LoadPackEntry
 	mov r0, r5
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
@@ -1509,15 +1509,15 @@ ov12_func_0224FB8C: @ 0x0224FB8C
 	add r1, r4, #0x68
 	add r2, r4, #0x74
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x14
 	add r1, r4, #0x6c
 	add r2, r4, #0x78
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov12_data_0224FBD8
 	add r1, r4, #0x70
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, pc}
 	.global ov12_data_0224FBD4
@@ -1536,15 +1536,15 @@ ov12_func_0224FBDC: @ 0x0224FBDC
 	add r1, r4, #0x68
 	add r2, r4, #0x74
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x14
 	add r1, r4, #0x6c
 	add r2, r4, #0x78
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov12_data_0224FC30
 	add r1, r4, #0x70
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -1647,7 +1647,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	ldr r1, ov12_data_0224FDE4
 	mov r2, #0x41
 	str r5, [r4, #0x10]
-	bl func_0203D770
+	bl ModelVram_LoadModelEntry
 	mov r1, #0
 	str r0, [r4, #0x74]
 	bl func_02046554
@@ -1662,7 +1662,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	add r0, r4, #0x14
 	mov r2, #0x42
 	add r3, r4, #0x78
-	bl func_0203DB5C
+	bl ModelAnim_LoadPackEntry
 	add r0, r4, #0x6c
 	str r0, [sp]
 	mov r0, #0
@@ -1671,7 +1671,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	add r0, r4, #0x14
 	mov r2, #0x43
 	add r3, r4, #0x7c
-	bl func_0203DB5C
+	bl ModelAnim_LoadPackEntry
 	add r0, r4, #0x70
 	str r0, [sp]
 	mov r0, #0
@@ -1680,7 +1680,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	add r0, r4, #0x14
 	mov r2, #0x44
 	add r3, r4, #0x80
-	bl func_0203DB5C
+	bl ModelAnim_LoadPackEntry
 	mov r0, r4
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
@@ -1712,19 +1712,19 @@ ov12_func_0224FDF4: @ 0x0224FDF4
 	add r1, r4, #0x68
 	add r2, r4, #0x78
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x14
 	add r1, r4, #0x6c
 	add r2, r4, #0x7c
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x14
 	add r1, r4, #0x70
 	add r2, r4, #0x80
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov12_data_0224FE50
 	add r1, r4, #0x74
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, pc}
 	.global ov12_data_0224FE4C
@@ -1743,19 +1743,19 @@ ov12_func_0224FE54: @ 0x0224FE54
 	add r1, r4, #0x68
 	add r2, r4, #0x78
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x14
 	add r1, r4, #0x6c
 	add r2, r4, #0x7c
-	bl func_0203DC68
+	bl ModelAnim_Free
 	add r0, r4, #0x14
 	add r1, r4, #0x70
 	add r2, r4, #0x80
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov12_data_0224FEB8
 	add r1, r4, #0x74
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4

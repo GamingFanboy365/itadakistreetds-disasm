@@ -945,7 +945,7 @@ ov15_func_0224F3D4: @ 0x0224F3D4
 	ldr r1, [r4, #0x64]
 	ldr r2, [r4, #0x68]
 	ldr r3, [r4, #0x70]
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	asr r0, r0, #4
 	lsl r3, r0, #1
 	add r0, r3, #1

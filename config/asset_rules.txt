@@ -18,8 +18,8 @@ anim-palette /casino/casino3/v64_casi3_obj_0.knce /casino/casino3/casi3_obj.icl 
 # The sprite is drawn on that engine in that scene, so it takes that scene's
 # palette RAM (found as for traced loads: the function, then its callers).
 #
-# System menu object. func_0203B4BC(obj, engine, size, x) stores the engine in
-# obj+0, and func_0203B52C(obj, flags) loads the parts the flags select,
+# System menu object. ButtonList_Init(obj, engine, size, x) stores the engine in
+# obj+0, and ButtonList_LoadParts(obj, flags) loads the parts the flags select,
 # sizing their VRAM with Knce_GetMaxCellObjBytes(knce, obj+0) or loading the .knch to
 # Knch_LoadToObjVram(knch, obj+0):
 #   1 trans_info_memu   2 v64_menu_1   4 trans_short_cut   8 trans_menu_2
@@ -103,8 +103,8 @@ obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 sub
 # the context's engine and write that halfword to +0x12 (palette). Every part
 # of every avatar is 8bpp with palette 0, so it uses extended slot `slot`.
 # All five callers pass slot 0 (count 4); engines as traced:
-obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021CA9B4 sub
-obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021CF09C main
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:AvatarShop_LoadSubGfx sub
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:AvatarShopSell_LoadMainGfx main
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D354C main
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D4380 sub
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D78F0 sub

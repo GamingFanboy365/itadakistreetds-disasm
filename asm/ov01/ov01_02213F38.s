@@ -3856,7 +3856,7 @@ SceneNameInput_Init: @ 0x02217364
 	mov r0, #3
 	mov r2, r1
 	bl func_0204EEE8
-	bl ov01_func_02217680
+	bl SceneNameInput_LoadMainGfx
 	mov r0, #0x270
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -3876,7 +3876,7 @@ SceneNameInput_Init: @ 0x02217364
 	bl ov01_func_02217B70
 	ldr r0, ov01_data_02217490
 	ldr r0, [r0]
-	bl ov01_func_02217D04
+	bl NameInput_LoadSubGfx
 	mov r0, #3
 	mov r1, #0x2000
 	bl func_020319A0
@@ -4027,8 +4027,8 @@ ov01_data_02217678: @ 0x02217678
 ov01_data_0221767C: @ 0x0221767C
 	.word 0x04001000
 
-	arm_func_start ov01_func_02217680
-ov01_func_02217680: @ 0x02217680
+	arm_func_start SceneNameInput_LoadMainGfx
+SceneNameInput_LoadMainGfx: @ 0x02217680
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r0, ov01_data_02217794
@@ -4540,8 +4540,8 @@ ov01_data_02217CFC: @ 0x02217CFC
 ov01_data_02217D00: @ 0x02217D00
 	.word 0x02241494
 
-	arm_func_start ov01_func_02217D04
-ov01_func_02217D04: @ 0x02217D04
+	arm_func_start NameInput_LoadSubGfx
+NameInput_LoadSubGfx: @ 0x02217D04
 	push {r3, lr}
 	ldr r0, ov01_data_02217D58
 	ldr r1, ov01_data_02217D5C

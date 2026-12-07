@@ -743,18 +743,18 @@ ov00_func_021F2D88: @ 0x021F2D88
 	mov r6, r1
 	ldr r0, ov00_data_021F2E88
 	mov r1, #7
-	bl func_0203BD84
+	bl ButtonList_FindById
 	cmp r5, #2
 	movne r1, #1
 	moveq r1, #0
-	bl func_0203BFB0
+	bl Button_SetEnabled
 	ldr r0, ov00_data_021F2E88
 	mov r1, #8
-	bl func_0203BD84
+	bl ButtonList_FindById
 	cmp r5, #4
 	movne r1, #1
 	moveq r1, #0
-	bl func_0203BFB0
+	bl Button_SetEnabled
 	ldr r1, [r6]
 	mov r0, #1
 	str r0, [r6]
@@ -773,8 +773,8 @@ ov00_func_021F2D88: @ 0x021F2D88
 	bl Snd_PlaySe
 	ldr r0, ov00_data_021F2E88
 	mov r1, #7
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	ldr r1, [r4, #0x18]
 	mov r0, r4
 	add r1, r1, #2
@@ -788,8 +788,8 @@ ov00_func_021F2D88: @ 0x021F2D88
 	bl Snd_PlaySe
 	ldr r0, ov00_data_021F2E88
 	mov r1, #8
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	ldr r1, [r4, #0x18]
 	mov r0, r4
 	add r1, r1, #2
@@ -2031,8 +2031,8 @@ ov00_func_021F3F08: @ 0x021F3F08
 	bl Snd_PlaySe
 	ldr r0, ov00_data_021F4008
 	mov r1, #7
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021F3FEC
 .L_021F3F9C:
 	ldr r0, [r4, #0x18]
@@ -2045,8 +2045,8 @@ ov00_func_021F3F08: @ 0x021F3F08
 	bl Snd_PlaySe
 	ldr r0, ov00_data_021F4008
 	mov r1, #8
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021F3FEC
 .L_021F3FD0:
 	mov r0, #0x90
@@ -3540,7 +3540,7 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 	b .L_021F535C
 .L_021F532C:
 	ldr r0, ov00_data_021F5630
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	ldr r0, [r6, #0x20]
 	ldr r0, [r0, #0x188]
 	bl ov00_func_021D98BC
@@ -3944,8 +3944,8 @@ ov00_func_021F5724: @ 0x021F5724
 	bl func_02045A5C
 	ldr r0, ov00_data_021F5B48
 	mov r1, #0x1d
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021F5A74
 .L_021F5830:
 	ldr r3, [r6, #0x3a4]
@@ -3970,8 +3970,8 @@ ov00_func_021F5724: @ 0x021F5724
 	bl func_02045A5C
 	ldr r0, ov00_data_021F5B48
 	mov r1, #0x1e
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021F5A74
 .L_021F5890:
 	ldr r0, ov00_data_021F5B4C
@@ -4238,8 +4238,8 @@ ov00_func_021F5BB8: @ 0x021F5BB8
 	bl ov00_func_02202264
 	ldr r0, ov00_data_021F5DA0
 	mov r1, #0x21
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021F5C5C
 .L_021F5C10:
 	ldr r0, ov00_data_021F5D9C
@@ -4249,8 +4249,8 @@ ov00_func_021F5BB8: @ 0x021F5BB8
 	bl ov00_func_02202264
 	ldr r0, ov00_data_021F5DA0
 	mov r1, #0x1f
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021F5C5C
 .L_021F5C38:
 	ldr r0, ov00_data_021F5D9C
@@ -4260,8 +4260,8 @@ ov00_func_021F5BB8: @ 0x021F5BB8
 	bl ov00_func_02202264
 	ldr r0, ov00_data_021F5DA0
 	mov r1, #0x20
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 .L_021F5C5C:
 	ldr r0, ov00_data_021F5D9C
 	mov r1, r6
@@ -7797,8 +7797,8 @@ ov00_func_021F88EC: @ 0x021F88EC
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021F8A00
 	mov r1, #0x2a
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	ldr r0, ov00_data_021F89FC
 	mov r1, #0
 	bl ov00_func_02204FC4
@@ -7809,8 +7809,8 @@ ov00_func_021F88EC: @ 0x021F88EC
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021F8A00
 	mov r1, #0x2b
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	ldr r0, ov00_data_021F89FC
 	mov r1, #2
 	bl ov00_func_02204FC4

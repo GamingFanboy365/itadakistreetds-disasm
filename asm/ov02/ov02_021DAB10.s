@@ -4390,7 +4390,7 @@ SceneEdLogo_Init: @ 0x021DE42C
 	ldr r0, ov02_data_021DE510
 	mov r1, #0x4000
 	mov r2, #0x800
-	bl func_0203D62C
+	bl ModelVram_Init
 	add r0, sp, #0
 	mov r1, #0
 	str r1, [r0]
@@ -5128,7 +5128,7 @@ SceneEdLogo_Exit: @ 0x021DED88
 	cmp r6, #3
 	blt .L_021DEE30
 	ldr r0, ov02_data_021DEEBC
-	bl func_0203D6F0
+	bl ModelVram_FreeEffResources
 	ldr r0, ov02_data_021DEEC0
 	bl func_02042BF4
 	ldr r0, ov02_data_021DEEC4

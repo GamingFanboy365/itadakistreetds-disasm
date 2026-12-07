@@ -2713,20 +2713,20 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021CCEF4
-	.word ov01_func_021CCF30
+	.word AvatarShopBuy_Init
+	.word AvatarShopBuy_Update
 	.word ov01_func_021CCF68
 	.word ov01_func_021CCF90
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021CE2A0
-	.word ov01_func_021CE2F0
+	.word AvatarShopDressUp_Init
+	.word AvatarShopDressUp_Update
 	.word ov01_func_021CE340
 	.word ov01_func_021CE368
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021CFCB8
-	.word ov01_func_021CFCEC
+	.word AvatarShopSell_Init
+	.word AvatarShopSell_Update
 	.word ov01_func_021CFD1C
 	.word ov01_func_021CFD3C
 	.word 0x412F7325
@@ -2905,8 +2905,8 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000064
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DA2A8
-	.word ov01_func_021DA2F0
+	.word ColleChanceCard_Init
+	.word ColleChanceCard_Update
 	.word ov01_func_021DA338
 	.word ov01_func_021DA360
 	.word 0x68744F2F
@@ -2930,8 +2930,8 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x0000FF1F
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DBC68
-	.word ov01_func_021DBCD8
+	.word ColleChara_Init
+	.word ColleChara_Update
 	.word ov01_func_021DBD08
 	.word ov01_func_021DBD30
 	.word 0x00000000
@@ -6699,10 +6699,10 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000064
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_0220CBDC
-	.word ov01_func_0220CC2C
+	.word ColleBgm_Init
+	.word ColleBgm_Update
 	.word ov01_func_0220CC74
-	.word ov01_func_0220CC9C
+	.word ColleBgm_Exit
 	.word 0x0000FF1F
 	.word 0x7D047BC0
 	.word 0x00008CDE

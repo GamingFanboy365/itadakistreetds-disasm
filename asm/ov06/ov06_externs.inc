@@ -16,26 +16,26 @@
 	.type func_02037C14, %function
 	.set Player_GetSquare, 0x02038A74
 	.type Player_GetSquare, %function
-	.set func_0203CBA0, 0x0203CBA0
-	.type func_0203CBA0, %function
-	.set func_0203CC64, 0x0203CC64
-	.type func_0203CC64, %function
-	.set func_0203CDCC, 0x0203CDCC
-	.type func_0203CDCC, %function
-	.set func_0203CE1C, 0x0203CE1C
-	.type func_0203CE1C, %function
-	.set func_0203D798, 0x0203D798
-	.type func_0203D798, %function
-	.set func_0203D860, 0x0203D860
-	.type func_0203D860, %function
-	.set func_0203DBD0, 0x0203DBD0
-	.type func_0203DBD0, %function
-	.set func_0203DC24, 0x0203DC24
-	.type func_0203DC24, %function
-	.set func_0203DC68, 0x0203DC68
-	.type func_0203DC68, %function
-	.set func_0203DC80, 0x0203DC80
-	.type func_0203DC80, %function
+	.set Chara_SetMotion, 0x0203CBA0
+	.type Chara_SetMotion, %function
+	.set Chara_GetMotionLength, 0x0203CC64
+	.type Chara_GetMotionLength, %function
+	.set Chara_TurnAndMoveTo, 0x0203CDCC
+	.type Chara_TurnAndMoveTo, %function
+	.set Chara_MoveTo, 0x0203CE1C
+	.type Chara_MoveTo, %function
+	.set ModelVram_LoadEffModel, 0x0203D798
+	.type ModelVram_LoadEffModel, %function
+	.set ModelVram_ReleaseModel, 0x0203D860
+	.type ModelVram_ReleaseModel, %function
+	.set ModelAnim_Create, 0x0203DBD0
+	.type ModelAnim_Create, %function
+	.set ModelAnim_LoadPackEntryTo, 0x0203DC24
+	.type ModelAnim_LoadPackEntryTo, %function
+	.set ModelAnim_Free, 0x0203DC68
+	.type ModelAnim_Free, %function
+	.set ModelAnim_Remove, 0x0203DC80
+	.type ModelAnim_Remove, %function
 	.set func_0203F3C8, 0x0203F3C8
 	.type func_0203F3C8, %function
 	.set func_0203F8F8, 0x0203F8F8

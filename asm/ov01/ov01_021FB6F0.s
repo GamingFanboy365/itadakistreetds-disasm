@@ -1882,8 +1882,8 @@ ov01_data_021FCF2C: @ 0x021FCF2C
 ov01_data_021FCF30: @ 0x021FCF30
 	.word 0x0224880C
 
-	arm_func_start ov01_func_021FCF34
-ov01_func_021FCF34: @ 0x021FCF34
+	arm_func_start SceneOpponentSelect_SetupGfx
+SceneOpponentSelect_SetupGfx: @ 0x021FCF34
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	bl Vram_DisableAndClearAll
@@ -1903,7 +1903,7 @@ ov01_func_021FCF34: @ 0x021FCF34
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_021FD044
+	bl SceneOpponentSelect_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -1932,9 +1932,9 @@ ov01_func_021FCF34: @ 0x021FCF34
 	mov r2, #0
 	mov r3, r2
 	bl PalAnim_Start
-	bl ov01_func_021FD0D4
-	bl ov01_func_021FD3B8
-	bl ov01_func_021FEC30
+	bl SceneOpponentSelect_LoadMainGfx
+	bl SceneOpponentSelect_LoadSubGfx
+	bl OpponentSelect_ShowCursorProfile
 	mov r0, #4
 	bl func_0209A220
 	ldr r2, ov01_data_021FD038
@@ -1969,8 +1969,8 @@ ov01_data_021FD03C: @ 0x021FD03C
 ov01_data_021FD040: @ 0x021FD040
 	.word ov01_func_022019BC
 
-	arm_func_start ov01_func_021FD044
-ov01_func_021FD044: @ 0x021FD044
+	arm_func_start SceneOpponentSelect_SetVramBanks
+SceneOpponentSelect_SetVramBanks: @ 0x021FD044
 	push {r3, lr}
 	mov r0, #9
 	bl GX_SetBankForTex
@@ -2012,8 +2012,8 @@ ov01_data_021FD0CC: @ 0x021FD0CC
 ov01_data_021FD0D0: @ 0x021FD0D0
 	.word 0x04001000
 
-	arm_func_start ov01_func_021FD0D4
-ov01_func_021FD0D4: @ 0x021FD0D4
+	arm_func_start SceneOpponentSelect_LoadMainGfx
+SceneOpponentSelect_LoadMainGfx: @ 0x021FD0D4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #8
 	mov ip, #0x4000000
@@ -2242,8 +2242,8 @@ ov01_data_021FD3B0: @ 0x021FD3B0
 ov01_data_021FD3B4: @ 0x021FD3B4
 	.word 0x02248890
 
-	arm_func_start ov01_func_021FD3B8
-ov01_func_021FD3B8: @ 0x021FD3B8
+	arm_func_start SceneOpponentSelect_LoadSubGfx
+SceneOpponentSelect_LoadSubGfx: @ 0x021FD3B8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	ldr r4, ov01_data_021FD748
@@ -4061,8 +4061,8 @@ ov01_data_021FEC28: @ 0x021FEC28
 ov01_data_021FEC2C: @ 0x021FEC2C
 	.word 0x02248958
 
-	arm_func_start ov01_func_021FEC30
-ov01_func_021FEC30: @ 0x021FEC30
+	arm_func_start OpponentSelect_ShowCursorProfile
+OpponentSelect_ShowCursorProfile: @ 0x021FEC30
 	push {r3, lr}
 	ldr r1, ov01_data_021FED88
 	mov r2, #0
@@ -7492,12 +7492,12 @@ ov01_func_022019BC: @ 0x022019BC
 	mov r0, #2
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_021FD3B8
+	bl SceneOpponentSelect_LoadSubGfx
 	ldr r0, ov01_data_02201A04
 	ldr r0, [r0, #0x1ac]
 	cmp r0, #0
 	bne .L_022019F8
-	bl ov01_func_021FEC30
+	bl OpponentSelect_ShowCursorProfile
 	pop {r3, pc}
 .L_022019F8:
 	bl ov01_func_022000D4
@@ -7810,7 +7810,7 @@ SceneFreeSlot_Init: @ 0x02201A48
 	add r8, r8, #1
 	cmp r8, #4
 	blt .L_02201E1C
-	bl ov01_func_0220419C
+	bl SceneFreeSlot_SetupGfx
 	ldr r0, ov01_data_02201EE0
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -8174,7 +8174,7 @@ SceneFreeSlot_Update: @ 0x02201EFC
 	cmp r4, #4
 	blt .L_02202248
 .L_0220231C:
-	bl ov01_func_022024E0
+	bl FreeSlot_DecideTurnOrder
 	ldr r0, ov01_data_02202378
 	ldr r0, [r0, #0x4c]
 	bl func_0209A3F8
@@ -8354,8 +8354,8 @@ ov01_data_022024D8: @ 0x022024D8
 ov01_data_022024DC: @ 0x022024DC
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_022024E0
-ov01_func_022024E0: @ 0x022024E0
+	arm_func_start FreeSlot_DecideTurnOrder
+FreeSlot_DecideTurnOrder: @ 0x022024E0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x15c
 	ldr r6, ov01_data_02203228

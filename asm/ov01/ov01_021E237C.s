@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_021E237C
-ov01_func_021E237C: @ 0x021E237C
+	arm_func_start AvatarTradeWl_ShowDownloadPlayNotice
+AvatarTradeWl_ShowDownloadPlayNotice: @ 0x021E237C
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r1, ov01_data_021E24E8
@@ -245,7 +245,7 @@ ov01_func_021E2598: @ 0x021E2598
 	ldr r0, ov01_data_021E2A40
 	mov r1, #0x4000
 	mov r2, #0x800
-	bl func_0203D62C
+	bl ModelVram_Init
 	mov r0, #0x20c00
 	str r0, [sp, #4]
 	sub r4, sp, #4
@@ -1579,7 +1579,7 @@ ov01_func_021E37F4: @ 0x021E37F4
 	bx ip
 	.global ov01_data_021E3800
 ov01_data_021E3800: @ 0x021E3800
-	.word ov01_func_021E1FE4
+	.word SceneAvatarTradeWl_LoadSubGfx
 
 	arm_func_start ov01_func_021E3804
 ov01_func_021E3804: @ 0x021E3804
@@ -1699,7 +1699,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	ldr r0, ov01_data_021E3A28
 	mov r1, #1
 	str r1, [r0]
-	bl ov01_func_021E5450
+	bl SceneLobbyGroup_SetupGfx
 	bl ov01_func_021E5B68
 	ldr r2, ov01_data_021E3A2C
 	mov r3, #0
@@ -1896,7 +1896,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	sub r3, r2, #5
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r3, #0
 	stm sp, {r3, r4}
 	ldr r0, ov01_data_021E4824
@@ -1927,7 +1927,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	ldr r0, ov01_data_021E4820
 	sub r3, r2, #5
 	mov r1, #2
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -2044,7 +2044,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -2080,7 +2080,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -2096,7 +2096,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	b .L_021E47E4
 .L_021E3EB8:
 	ldr r0, ov01_data_021E4820
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	cmp r4, #0x7f
 	beq .L_021E47E4
@@ -2135,7 +2135,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	ldr r0, ov01_data_021E4820
 	mov r1, #2
 	sub r3, r2, #5
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	ldr r0, ov01_data_021E480C
 	mov r1, #0
 	ldr r0, [r0]
@@ -2260,7 +2260,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -2276,7 +2276,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	b .L_021E47E4
 .L_021E4160:
 	ldr r0, ov01_data_021E4820
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	cmp r4, #0x7f
 	beq .L_021E47E4
@@ -2302,7 +2302,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -2594,7 +2594,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	b .L_021E47E4
 .L_021E4604:
 	ldr r0, ov01_data_021E4820
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	ldr r0, ov01_data_021E4824
 	mov r1, #0
@@ -2659,7 +2659,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	ldr r0, ov01_data_021E4820
 	mov r1, #2
 	sub r3, r2, #5
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	b .L_021E47E4
 .L_021E470C:
 	ldr r0, ov01_data_021E4844
@@ -3738,8 +3738,8 @@ ov01_data_021E5448: @ 0x021E5448
 ov01_data_021E544C: @ 0x021E544C
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_021E5450
-ov01_func_021E5450: @ 0x021E5450
+	arm_func_start SceneLobbyGroup_SetupGfx
+SceneLobbyGroup_SetupGfx: @ 0x021E5450
 	push {r3, lr}
 	ldr r1, ov01_data_021E5590
 	mov r0, #0
@@ -3817,8 +3817,8 @@ ov01_func_021E5450: @ 0x021E5450
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl ov01_func_021E5BE0
-	bl ov01_func_021E55A4
-	bl ov01_func_021E5924
+	bl SceneLobbyGroup_LoadMainGfx
+	bl SceneLobbyGroup_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_021E5590
 ov01_data_021E5590: @ 0x021E5590
@@ -3836,8 +3836,8 @@ ov01_data_021E559C: @ 0x021E559C
 ov01_data_021E55A0: @ 0x021E55A0
 	.word 0x00005780
 
-	arm_func_start ov01_func_021E55A4
-ov01_func_021E55A4: @ 0x021E55A4
+	arm_func_start SceneLobbyGroup_LoadMainGfx
+SceneLobbyGroup_LoadMainGfx: @ 0x021E55A4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x58
 	mov r3, #0x4000000
@@ -4115,8 +4115,8 @@ ov01_data_021E591C: @ 0x021E591C
 ov01_data_021E5920: @ 0x021E5920
 	.word 0x02245AE0
 
-	arm_func_start ov01_func_021E5924
-ov01_func_021E5924: @ 0x021E5924
+	arm_func_start SceneLobbyGroup_LoadSubGfx
+SceneLobbyGroup_LoadSubGfx: @ 0x021E5924
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	ldr ip, ov01_data_021E5B28
@@ -4704,7 +4704,7 @@ ov01_func_021E5F60: @ 0x021E5F60
 	ldr r0, ov01_data_021E63DC
 	str r5, [r1, #0x5e8]
 	ldr r4, [r1, #0x78]
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	cmp r0, #0x7f
 	bne .L_021E615C
 	ldr r0, ov01_data_021E63E0
@@ -4902,7 +4902,7 @@ ov01_func_021E5F60: @ 0x021E5F60
 	mov r4, #0
 	sub r3, r1, #3
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	ldr r0, ov01_data_021E63D4
 	mov r1, #0xf
 	str r1, [r0, #0x5c4]
@@ -5045,8 +5045,8 @@ ov01_func_021E6484: @ 0x021E6484
 ov01_data_021E64E0: @ 0x021E64E0
 	.word 0x022462A8
 
-	arm_func_start ov01_func_021E64E4
-ov01_func_021E64E4: @ 0x021E64E4
+	arm_func_start AvatarTradeWf_OnCommError
+AvatarTradeWf_OnCommError: @ 0x021E64E4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr ip, ov01_data_021E6530
 	mov r4, r3
@@ -5452,7 +5452,7 @@ SceneAvatarTradeWf_Init: @ 0x021E6928
 	cmp r3, #4
 	str r0, [r1], #0x44
 	blo .L_021E6A1C
-	bl ov01_func_021E80E0
+	bl SceneAvatarTradeWf_SetupGfx
 	bl ov01_func_021E8878
 	ldr r0, ov01_data_021E6B24
 	ldr r1, ov01_data_021E6B28
@@ -5538,7 +5538,7 @@ ov01_data_021E6B2C: @ 0x021E6B2C
 	.word ov01_func_021E6594
 	.global ov01_data_021E6B30
 ov01_data_021E6B30: @ 0x021E6B30
-	.word ov01_func_021E64E4
+	.word AvatarTradeWf_OnCommError
 	.global ov01_data_021E6B34
 ov01_data_021E6B34: @ 0x021E6B34
 	.word 0x02246010
@@ -7043,7 +7043,7 @@ SceneAvatarTradeWf_Exit: @ 0x021E7E78
 	bne .L_021E7EA0
 .L_021E7EDC:
 	ldr r0, ov01_data_021E80B8
-	bl func_0203D6F0
+	bl ModelVram_FreeEffResources
 	ldr r0, ov01_data_021E80BC
 	bl func_02042BF4
 	mov r6, #0
@@ -7211,8 +7211,8 @@ ov01_data_021E80D8: @ 0x021E80D8
 ov01_data_021E80DC: @ 0x021E80DC
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_021E80E0
-ov01_func_021E80E0: @ 0x021E80E0
+	arm_func_start SceneAvatarTradeWf_SetupGfx
+SceneAvatarTradeWf_SetupGfx: @ 0x021E80E0
 	push {r3, lr}
 	ldr r1, ov01_data_021E8228
 	mov r0, #0
@@ -7291,9 +7291,9 @@ ov01_func_021E80E0: @ 0x021E80E0
 	bl func_0204EEE8
 	bl ov01_func_021E8900
 	bl func_02052A24
-	bl ov01_func_021E823C
+	bl SceneAvatarTradeWf_LoadMainGfx
 	mov r0, #1
-	bl ov01_func_021E8508
+	bl SceneAvatarTradeWf_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_021E8228
 ov01_data_021E8228: @ 0x021E8228
@@ -7311,8 +7311,8 @@ ov01_data_021E8234: @ 0x021E8234
 ov01_data_021E8238: @ 0x021E8238
 	.word 0x00005780
 
-	arm_func_start ov01_func_021E823C
-ov01_func_021E823C: @ 0x021E823C
+	arm_func_start SceneAvatarTradeWf_LoadMainGfx
+SceneAvatarTradeWf_LoadMainGfx: @ 0x021E823C
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000
@@ -7531,8 +7531,8 @@ ov01_data_021E8500: @ 0x021E8500
 ov01_data_021E8504: @ 0x021E8504
 	.word 0x00009016
 
-	arm_func_start ov01_func_021E8508
-ov01_func_021E8508: @ 0x021E8508
+	arm_func_start SceneAvatarTradeWf_LoadSubGfx
+SceneAvatarTradeWf_LoadSubGfx: @ 0x021E8508
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	ldr r2, ov01_data_021E8834
@@ -7919,7 +7919,7 @@ ov01_func_021E8900: @ 0x021E8900
 	ldr r0, ov01_data_021E8D9C
 	mov r1, #0x4000
 	mov r2, #0x800
-	bl func_0203D62C
+	bl ModelVram_Init
 	mov r0, #0x20c00
 	str r0, [sp, #4]
 	sub r4, sp, #4
@@ -9135,7 +9135,7 @@ ov01_func_021E99E0: @ 0x021E99E0
 	bx ip
 	.global ov01_data_021E99EC
 ov01_data_021E99EC: @ 0x021E99EC
-	.word ov01_func_021E8508
+	.word SceneAvatarTradeWf_LoadSubGfx
 
 	arm_func_start ov01_func_021E99F0
 ov01_func_021E99F0: @ 0x021E99F0
@@ -9268,7 +9268,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	ldr r0, ov01_data_021E9BE8
 	mov r1, #1
 	str r1, [r0]
-	bl ov01_func_021EB7CC
+	bl SceneWfcConnect_SetupGfx
 	bl ov01_func_021EBE70
 	ldr r0, ov01_data_021E9BEC
 	ldr r1, ov01_data_021E9BF0
@@ -9707,7 +9707,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0x1b
 	bl ov01_func_021E99F0
 	mov r0, r4
@@ -9755,7 +9755,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0xc
 	bl ov01_func_021E99F0
 	mov r0, r4
@@ -9770,7 +9770,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021EA1F0:
 	ldr r0, ov01_data_021EABD0
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	ldr r0, ov01_data_021EABB4
 	mov r1, #0
@@ -9919,7 +9919,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0xf
 	bl ov01_func_021E99F0
 	mov r0, r4
@@ -9934,7 +9934,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021EA458:
 	ldr r0, ov01_data_021EABD0
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	ldr r0, ov01_data_021EABB4
 	mov r1, #0
@@ -9991,7 +9991,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021EA524:
 	ldr r0, ov01_data_021EABD0
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	ldr r0, ov01_data_021EABB4
 	mov r1, #0
@@ -10164,7 +10164,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	sub r3, r2, #5
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0x1e
 	bl ov01_func_021E99F0
 	b .L_021EAF34
@@ -10273,7 +10273,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	sub r3, r2, #5
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0x1e
 	bl ov01_func_021E99F0
 	b .L_021EAF34
@@ -10407,7 +10407,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021EAB44:
 	ldr r0, ov01_data_021EABD0
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	ldr r0, ov01_data_021EABB4
 	mov r1, #0
@@ -10603,7 +10603,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	sub r3, r2, #5
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0x1e
 	bl ov01_func_021E99F0
 	b .L_021EAF34

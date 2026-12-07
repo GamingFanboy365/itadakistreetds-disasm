@@ -29,12 +29,12 @@ ov01_func_021DA1C8: @ 0x021DA1C8
 ov01_data_021DA20C: @ 0x021DA20C
 	.word 0x021BA624
 
-	arm_func_start ov01_func_021DA210
-ov01_func_021DA210: @ 0x021DA210
+	arm_func_start ColleChanceCard_Construct
+ColleChanceCard_Construct: @ 0x021DA210
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl ov01_func_021D9460
+	bl ColleOther_ConstructBase
 	ldr r0, ov01_data_021DA29C
 	ldr ip, ov01_data_021DA2A0
 	str r0, [r4]
@@ -77,20 +77,20 @@ ov01_data_021DA2A0: @ 0x021DA2A0
 ov01_data_021DA2A4: @ 0x021DA2A4
 	.word ov01_func_021D1198
 
-	arm_func_start ov01_func_021DA2A8
-ov01_func_021DA2A8: @ 0x021DA2A8
+	arm_func_start ColleChanceCard_Init
+ColleChanceCard_Init: @ 0x021DA2A8
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D8E70
+	bl ColleOther_SetupGfx
 	ldr r2, ov01_data_021DA2EC
 	mov r0, r4
 	ldr r1, [r2]
 	bic r1, r1, #0x1f00
 	orr r1, r1, #0x1300
 	str r1, [r2]
-	bl ov01_func_021D8FCC
+	bl ColleOther_LoadMainGfx
 	mov r0, r4
-	bl ov01_func_021D9174
+	bl ColleOther_LoadSubGfx
 	mov r0, r4
 	bl ov01_func_021D9530
 	mov r0, r4
@@ -100,8 +100,8 @@ ov01_func_021DA2A8: @ 0x021DA2A8
 ov01_data_021DA2EC: @ 0x021DA2EC
 	.word 0x04001000
 
-	arm_func_start ov01_func_021DA2F0
-ov01_func_021DA2F0: @ 0x021DA2F0
+	arm_func_start ColleChanceCard_Update
+ColleChanceCard_Update: @ 0x021DA2F0
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021D8F60
@@ -110,7 +110,7 @@ ov01_func_021DA2F0: @ 0x021DA2F0
 	mov r0, r4
 	bl ov01_func_021D92AC
 	mov r0, r4
-	bl ov01_func_021D975C
+	bl ColleChanceCard_HandleInput
 	mov r0, r4
 	bl ov01_func_021D9D5C
 	ldr r0, ov01_data_021DA334
@@ -160,7 +160,7 @@ ov01_func_021DA390: @ 0x021DA390
 	sub r3, r2, #2
 	mov r4, r0
 	str r2, [sp]
-	bl ov01_func_021D9308
+	bl ColleOther_MakeFilePath
 	add r0, sp, #0x1a
 	bl File_LoadToHeap
 	str r0, [r4, #0x10]
@@ -270,7 +270,7 @@ ov01_func_021DA390: @ 0x021DA390
 	beq .L_021DA568
 	ldr r1, [r4, #0x10]
 	ldr r2, ov01_data_021DA624
-	bl ov01_func_021D1484
+	bl MsgWin_Construct
 .L_021DA568:
 	str r0, [r4, #0x80]
 	mov r0, #0x1c
@@ -286,7 +286,7 @@ ov01_func_021DA390: @ 0x021DA390
 	ldr r0, [r4, #0x80]
 	mov r2, #2
 	mov r3, #0x12
-	bl ov01_func_021D1528
+	bl MsgWin_InitPanel
 	add ip, sp, #0x14
 	mov r0, #0
 	strh r0, [ip]
@@ -330,8 +330,8 @@ ov01_data_021DA624: @ 0x021DA624
 ov01_data_021DA628: @ 0x021DA628
 	.word 0x02234B64
 
-	arm_func_start ov01_func_021DA62C
-ov01_func_021DA62C: @ 0x021DA62C
+	arm_func_start ColleChara_HandleInput
+ColleChara_HandleInput: @ 0x021DA62C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	mov r5, r0
@@ -344,7 +344,7 @@ ov01_func_021DA62C: @ 0x021DA62C
 	ldr r0, [r5, #0x80]
 	ldr r1, ov01_data_021DA964
 	mov r3, r2
-	bl ov01_func_021D1610
+	bl MsgWin_ShowMsg
 	ldr r0, [r5, #0x80]
 	mov r1, #1
 	str r1, [r0, #0x20]
@@ -520,9 +520,9 @@ ov01_func_021DA62C: @ 0x021DA62C
 	tst r0, #8
 	bne .L_021DA8FC
 	ldr r0, [r5, #0x80]
-	bl ov01_func_021D1718
+	bl MsgWin_Update
 	ldr r0, [r5, #0x80]
-	bl ov01_func_021D16CC
+	bl MsgWin_Draw
 .L_021DA8FC:
 	mov r0, r5
 	bl ov01_func_021DB880
@@ -614,7 +614,7 @@ ov01_func_021DA9DC: @ 0x021DA9DC
 	cmp r4, #0
 	beq .L_021DAA0C
 	mov r0, r4
-	bl ov01_func_021D14F0
+	bl MsgWin_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021DAA0C:
@@ -633,7 +633,7 @@ ov01_func_021DAA18: @ 0x021DAA18
 	beq .L_021DAA40
 	ldr r1, [r4, #0x1c]
 	ldr r2, ov01_data_021DAB20
-	bl ov01_func_021D1484
+	bl MsgWin_Construct
 .L_021DAA40:
 	str r0, [r4, #0x168]
 	mov r2, #5
@@ -649,7 +649,7 @@ ov01_func_021DAA18: @ 0x021DAA18
 	str r0, [sp, #0x10]
 	ldr r0, [r4, #0x168]
 	mov r3, r1
-	bl ov01_func_021D15B0
+	bl MsgWin_InitTextBox
 	ldr r1, [r4, #0x168]
 	mov r2, #1
 	mov r0, #0x460
@@ -659,7 +659,7 @@ ov01_func_021DAA18: @ 0x021DAA18
 	beq .L_021DAAA4
 	ldr r1, [r4, #0x20]
 	ldr r2, ov01_data_021DAB24
-	bl ov01_func_021D1484
+	bl MsgWin_Construct
 .L_021DAAA4:
 	str r0, [r4, #0x16c]
 	mov r0, #5
@@ -675,7 +675,7 @@ ov01_func_021DAA18: @ 0x021DAA18
 	ldr r0, [r4, #0x16c]
 	mov r1, #7
 	mov r3, #6
-	bl ov01_func_021D15B0
+	bl MsgWin_InitTextBox
 	ldr r0, [r4, #0x16c]
 	mov r2, #1
 	str r2, [r0, #0x20]
@@ -734,12 +734,12 @@ ov01_func_021DAB28: @ 0x021DAB28
 	add r1, r4, #3
 	ldr r0, [r5, #0x168]
 	add r1, r1, #0x3000
-	bl ov01_func_021D1674
+	bl MsgWin_PrintMsg
 	b .L_021DAC0C
 .L_021DABB4:
 	ldr r0, [r5, #0x168]
 	ldr r1, ov01_data_021DACC4
-	bl ov01_func_021D1674
+	bl MsgWin_PrintMsg
 	b .L_021DAC0C
 .L_021DABC4:
 	bic r1, r1, #0x100
@@ -748,7 +748,7 @@ ov01_func_021DAB28: @ 0x021DAB28
 	ldr r0, [r5, #0x16c]
 	add r1, r1, #0x3000
 	mov r2, #0
-	bl ov01_func_021D1674
+	bl MsgWin_PrintMsg
 	mov r0, r4
 	bl func_02034660
 	mov r1, r0
@@ -873,7 +873,7 @@ ov01_func_021DAD38: @ 0x021DAD38
 	cmp r4, #0
 	beq .L_021DAD5C
 	mov r0, r4
-	bl ov01_func_021D14F0
+	bl MsgWin_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021DAD5C:
@@ -881,7 +881,7 @@ ov01_func_021DAD38: @ 0x021DAD38
 	cmp r4, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, r4
-	bl ov01_func_021D14F0
+	bl MsgWin_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r3, r4, r5, pc}
@@ -1672,10 +1672,10 @@ ov01_func_021DB7E4: @ 0x021DB7E4
 	bl Mem_AllocRounded
 	str r0, [r4, #0xa24]
 	mov r1, #0xa
-	bl func_0203C268
+	bl Chara_Init
 	ldr r0, [r4, #0xa24]
 	mov r1, #1
-	bl func_0203C324
+	bl Chara_AllocVramAndLoad
 	ldr r2, [r4, #0xa24]
 	mov r3, #1
 	str r3, [r2]
@@ -1686,7 +1686,7 @@ ov01_func_021DB7E4: @ 0x021DB7E4
 	mov r1, #0
 	ldr r0, [r4, #0xa24]
 	mov r2, r1
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	ldr r2, [r4, #0xa24]
 	mov r1, #0xd000
 	strh r1, [r2, #0x1c]
@@ -1733,7 +1733,7 @@ ov01_func_021DB880: @ 0x021DB880
 	strh r1, [r0, #0x48]
 	ldr r0, [r5, #0xa24]
 	mov r1, r4
-	bl func_0203D178
+	bl Chara_ChangeId
 	add r0, r5, #0xa00
 	ldrh r0, [r0, #0x48]
 	tst r0, #8
@@ -1868,9 +1868,9 @@ ov01_func_021DB880: @ 0x021DB880
 	strh r1, [r0, #0x1e]
 .L_021DBAAC:
 	ldr r0, [r5, #0xa24]
-	bl func_0203C41C
+	bl Chara_Update
 	ldr r0, [r5, #0xa24]
-	bl func_0203C73C
+	bl Chara_Draw
 	bl func_0205F35C
 	bl func_02061FC4
 	ldr r0, ov01_data_021DBAE4
@@ -1902,7 +1902,7 @@ ov01_func_021DBAEC: @ 0x021DBAEC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xa24]
-	bl func_0203C364
+	bl Chara_UnloadAndFreeAvatar
 	ldr r0, [r4, #0xa24]
 	bl Mem_FreeThunk
 	pop {r4, pc}
@@ -1953,12 +1953,12 @@ ov01_func_021DBB08: @ 0x021DBB08
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov01_func_021DBBB0
-ov01_func_021DBBB0: @ 0x021DBBB0
+	arm_func_start ColleChara_Construct
+ColleChara_Construct: @ 0x021DBBB0
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl ov01_func_021D9460
+	bl ColleOther_ConstructBase
 	ldr r0, ov01_data_021DBC58
 	ldr ip, ov01_data_021DBC5C
 	str r0, [r4]
@@ -2011,20 +2011,20 @@ ov01_data_021DBC60: @ 0x021DBC60
 ov01_data_021DBC64: @ 0x021DBC64
 	.word 0x00000A1C
 
-	arm_func_start ov01_func_021DBC68
-ov01_func_021DBC68: @ 0x021DBC68
+	arm_func_start ColleChara_Init
+ColleChara_Init: @ 0x021DBC68
 	push {r3, r4, lr}
 	sub sp, sp, #0x44
 	mov r4, r0
-	bl ov01_func_021D8E70
+	bl ColleOther_SetupGfx
 	mov r0, r4
-	bl ov01_func_021D8FCC
+	bl ColleOther_LoadMainGfx
 	mov r2, #1
 	add r1, sp, #4
 	mov r0, r4
 	mov r3, #5
 	str r2, [sp]
-	bl ov01_func_021D9308
+	bl ColleOther_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021DBCD4
@@ -2033,7 +2033,7 @@ ov01_func_021DBC68: @ 0x021DBC68
 	str r0, [r4, #0xc]
 	bl BgMap_CopyRect
 	mov r0, r4
-	bl ov01_func_021D9174
+	bl ColleOther_LoadSubGfx
 	mov r0, r4
 	bl ov01_func_021DA390
 	mov r0, r4
@@ -2044,8 +2044,8 @@ ov01_func_021DBC68: @ 0x021DBC68
 ov01_data_021DBCD4: @ 0x021DBCD4
 	.word 0x021A2140
 
-	arm_func_start ov01_func_021DBCD8
-ov01_func_021DBCD8: @ 0x021DBCD8
+	arm_func_start ColleChara_Update
+ColleChara_Update: @ 0x021DBCD8
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021D8F60
@@ -2054,7 +2054,7 @@ ov01_func_021DBCD8: @ 0x021DBCD8
 	mov r0, r4
 	bl ov01_func_021D92AC
 	mov r0, r4
-	bl ov01_func_021DA62C
+	bl ColleChara_HandleInput
 	mov r0, r4
 	bl ov01_func_021DAB28
 	pop {r4, pc}
@@ -2602,7 +2602,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	b .L_021DCAA0
 .L_021DC3C4:
 	mov r0, r5
-	bl ov01_func_021DCAF4
+	bl Comm_StoreExchangedFriend
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x3c]
@@ -2732,7 +2732,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	b .L_021DCAAC
 .L_021DC5AC:
 	mov r0, r5
-	bl ov01_func_021DCAF4
+	bl Comm_StoreExchangedFriend
 	mov r0, r4
 	ldr r2, [r0]
 	add r1, sp, #0x14
@@ -2864,7 +2864,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	b .L_021DCAAC
 .L_021DC79C:
 	mov r0, r5
-	bl ov01_func_021DCAF4
+	bl Comm_StoreExchangedFriend
 	mov r0, r4
 	ldr r2, [r0]
 	add r1, sp, #0xc
@@ -3075,7 +3075,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	pop {r4, r5, r6, r7, r8, pc}
 .L_021DCA94:
 	mov r0, r5
-	bl ov01_func_021DCAF4
+	bl Comm_StoreExchangedFriend
 	b .L_021DCAAC
 .L_021DCAA0:
 	add sp, sp, #0x28
@@ -3131,8 +3131,8 @@ ov01_data_021DCAEC: @ 0x021DCAEC
 ov01_data_021DCAF0: @ 0x021DCAF0
 	.word 0x00004025
 
-	arm_func_start ov01_func_021DCAF4
-ov01_func_021DCAF4: @ 0x021DCAF4
+	arm_func_start Comm_StoreExchangedFriend
+Comm_StoreExchangedFriend: @ 0x021DCAF4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	ldr r1, ov01_data_021DCF08
@@ -3526,7 +3526,7 @@ Comm_PickItemTradePartner: @ 0x021DCFB8
 	add r0, r4, #0xc
 	sub r3, r2, #5
 	str r1, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r3, #0
 	str r3, [sp]
 	mov r0, #1
@@ -3658,7 +3658,7 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	sub r3, r2, #2
 	mov r1, #2
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	b .L_021DD668
 .L_021DD1D4:
 	mov r0, r6
@@ -3683,7 +3683,7 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	pop {r3, r4, r5, r6, pc}
 .L_021DD21C:
 	add r0, r6, #0xc
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	ldr r0, [r6, #8]
 	mov r1, #0
@@ -3762,13 +3762,13 @@ Comm_ItemTradeChoice: @ 0x021DD084
 	add r0, r6, #0xc
 	sub r3, r2, #5
 	str r1, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	b .L_021DD668
 .L_021DD358:
 	mov r0, r6
 	bl Comm_ItemTradeRequest
 	add r0, r6, #0xc
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	mov r4, r0
 	ldr r0, [r6, #8]
 	mov r1, #0
@@ -3996,7 +3996,7 @@ ov01_data_021DD688: @ 0x021DD688
 	.word 0x0000904F
 	.global ov01_data_021DD68C
 ov01_data_021DD68C: @ 0x021DD68C
-	.word ov01_func_021F5F00
+	.word SceneMapSelect_Enter
 	.global ov01_data_021DD690
 ov01_data_021DD690: @ 0x021DD690
 	.word SceneOpponentSelect_Enter
@@ -4011,7 +4011,7 @@ ov01_data_021DD69C: @ 0x021DD69C
 	.word 0x0000905E
 	.global ov01_data_021DD6A0
 ov01_data_021DD6A0: @ 0x021DD6A0
-	.word ov01_func_021D1D50
+	.word SceneItemTrade_Enter
 
 	arm_func_start ov01_func_021DD6A4
 ov01_func_021DD6A4: @ 0x021DD6A4
@@ -4052,7 +4052,7 @@ ov01_data_021DD70C: @ 0x021DD70C
 	.word 0x021BF238
 	.global ov01_data_021DD710
 ov01_data_021DD710: @ 0x021DD710
-	.word ov01_func_021F5F00
+	.word SceneMapSelect_Enter
 	.global ov01_data_021DD714
 ov01_data_021DD714: @ 0x021DD714
 	.word SceneOpponentSelect_Enter
@@ -4454,8 +4454,8 @@ ov01_func_021DDC58: @ 0x021DDC58
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021DDC6C
-ov01_func_021DDC6C: @ 0x021DDC6C
+	arm_func_start GridCursor_Init
+GridCursor_Init: @ 0x021DDC6C
 	push {r3, lr}
 	ldr lr, [sp, #8]
 	ldr ip, [sp, #0xc]
@@ -4463,8 +4463,8 @@ ov01_func_021DDC6C: @ 0x021DDC6C
 	str ip, [r0, #0x14]
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021DDC84
-ov01_func_021DDC84: @ 0x021DDC84
+	arm_func_start GridCursor_Update
+GridCursor_Update: @ 0x021DDC84
 	push {r4, r5, r6, lr}
 	ldr r1, ov01_data_021DDE6C
 	mov r6, r0
@@ -4600,8 +4600,8 @@ ov01_func_021DDC84: @ 0x021DDC84
 ov01_data_021DDE6C: @ 0x021DDE6C
 	.word 0x0219C6E0
 
-	arm_func_start ov01_func_021DDE70
-ov01_func_021DDE70: @ 0x021DDE70
+	arm_func_start AvatarTradeWl_TickTimeout
+AvatarTradeWl_TickTimeout: @ 0x021DDE70
 	push {r4, lr}
 	ldr r0, ov01_data_021DDEE0
 	ldr r1, [r0, #0x34]
@@ -4650,8 +4650,8 @@ ov01_func_021DDEE8: @ 0x021DDEE8
 ov01_data_021DDEF8: @ 0x021DDEF8
 	.word 0x02244E44
 
-	arm_func_start ov01_func_021DDEFC
-ov01_func_021DDEFC: @ 0x021DDEFC
+	arm_func_start AvatarTradeWl_OnCommError
+AvatarTradeWl_OnCommError: @ 0x021DDEFC
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r2, ov01_data_021DDFBC
 	mov r6, r0
@@ -5129,7 +5129,7 @@ ov01_func_021DE510: @ 0x021DE510
 	bx ip
 	.global ov01_data_021DE520
 ov01_data_021DE520: @ 0x021DE520
-	.word ov01_func_021DDEFC
+	.word AvatarTradeWl_OnCommError
 
 	arm_func_start ov01_func_021DE524
 ov01_func_021DE524: @ 0x021DE524
@@ -5339,7 +5339,7 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 .L_021DE7AC:
 	cmp r4, #4
 	blt .L_021DE798
-	bl ov01_func_021E1858
+	bl SceneAvatarTradeWl_SetupGfx
 	bl ov01_func_021E2500
 	ldr r0, ov01_data_021DE9AC
 	ldr r1, ov01_data_021DE9B0
@@ -5490,7 +5490,7 @@ ov01_data_021DE9AC: @ 0x021DE9AC
 	.word 0x021BF238
 	.global ov01_data_021DE9B0
 ov01_data_021DE9B0: @ 0x021DE9B0
-	.word ov01_func_021DDEFC
+	.word AvatarTradeWl_OnCommError
 	.global ov01_data_021DE9B4
 ov01_data_021DE9B4: @ 0x021DE9B4
 	.word ov01_func_021DE4E4
@@ -6495,7 +6495,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl ov01_func_021DDEE8
 	b .L_021E0894
 .L_021DF724:
-	bl ov01_func_021DDE70
+	bl AvatarTradeWl_TickTimeout
 	cmp r0, #0
 	beq .L_021DF754
 	add r0, r4, #0x100
@@ -6519,7 +6519,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl ov01_func_021DE524
 	b .L_021E0894
 .L_021DF77C:
-	bl ov01_func_021DDE70
+	bl AvatarTradeWl_TickTimeout
 	cmp r0, #0
 	beq .L_021DF798
 	bl ov01_func_021DDEE8
@@ -6781,7 +6781,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	bl ov01_func_021DDEE8
 	b .L_021E0894
 .L_021DFA44:
-	bl ov01_func_021DDE70
+	bl AvatarTradeWl_TickTimeout
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x38]
@@ -6799,7 +6799,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	bl ov01_func_021DDEE8
 	b .L_021E0894
 .L_021DFA88:
-	bl ov01_func_021DDE70
+	bl AvatarTradeWl_TickTimeout
 	cmp r0, #0
 	beq .L_021E0894
 	mov r0, r4
@@ -6925,7 +6925,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	bl ov01_func_021DE524
 	b .L_021E0894
 .L_021DFC4C:
-	bl ov01_func_021DDE70
+	bl AvatarTradeWl_TickTimeout
 	mov r0, r4
 	ldr r2, [r0]
 	add r1, sp, #0x58
@@ -8826,7 +8826,7 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 	cmpne r0, #2
 	beq .L_021E15F4
 	ldr r0, ov01_data_021E181C
-	bl func_0203D6F0
+	bl ModelVram_FreeEffResources
 	ldr r0, ov01_data_021E1820
 	bl func_02042BF4
 .L_021E15F4:
@@ -9032,8 +9032,8 @@ ov01_func_021E1844: @ 0x021E1844
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021E1858
-ov01_func_021E1858: @ 0x021E1858
+	arm_func_start SceneAvatarTradeWl_SetupGfx
+SceneAvatarTradeWl_SetupGfx: @ 0x021E1858
 	push {r3, lr}
 	ldr r1, ov01_data_021E19D8
 	mov r0, #0
@@ -9115,22 +9115,22 @@ ov01_func_021E1858: @ 0x021E1858
 	ldr r0, [r0]
 	cmp r0, #1
 	bne .L_021E19A8
-	bl ov01_func_021E1CA0
-	bl ov01_func_021E237C
+	bl SceneAvatarTradeWl_LoadWaitMemberGfx
+	bl AvatarTradeWl_ShowDownloadPlayNotice
 	pop {r3, pc}
 .L_021E19A8:
 	ldr r0, ov01_data_021E19F0
 	ldr r0, [r0, #0x28]
 	cmp r0, #2
 	bne .L_021E19C4
-	bl ov01_func_021E1E68
-	bl ov01_func_021E237C
+	bl SceneAvatarTradeWl_LoadWaitGfx
+	bl AvatarTradeWl_ShowDownloadPlayNotice
 	pop {r3, pc}
 .L_021E19C4:
 	bl ov01_func_021E2598
-	bl ov01_func_021E19F4
+	bl SceneAvatarTradeWl_LoadMainGfx
 	mov r0, #1
-	bl ov01_func_021E1FE4
+	bl SceneAvatarTradeWl_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_021E19D8
 ov01_data_021E19D8: @ 0x021E19D8
@@ -9154,8 +9154,8 @@ ov01_data_021E19EC: @ 0x021E19EC
 ov01_data_021E19F0: @ 0x021E19F0
 	.word 0x02244E44
 
-	arm_func_start ov01_func_021E19F4
-ov01_func_021E19F4: @ 0x021E19F4
+	arm_func_start SceneAvatarTradeWl_LoadMainGfx
+SceneAvatarTradeWl_LoadMainGfx: @ 0x021E19F4
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000
@@ -9364,8 +9364,8 @@ ov01_data_021E1C98: @ 0x021E1C98
 ov01_data_021E1C9C: @ 0x021E1C9C
 	.word 0x022451FC
 
-	arm_func_start ov01_func_021E1CA0
-ov01_func_021E1CA0: @ 0x021E1CA0
+	arm_func_start SceneAvatarTradeWl_LoadWaitMemberGfx
+SceneAvatarTradeWl_LoadWaitMemberGfx: @ 0x021E1CA0
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000
@@ -9502,8 +9502,8 @@ ov01_data_021E1E60: @ 0x021E1E60
 ov01_data_021E1E64: @ 0x021E1E64
 	.word 0x021BBC94
 
-	arm_func_start ov01_func_021E1E68
-ov01_func_021E1E68: @ 0x021E1E68
+	arm_func_start SceneAvatarTradeWl_LoadWaitGfx
+SceneAvatarTradeWl_LoadWaitGfx: @ 0x021E1E68
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x28
 	mov r2, #0x4000000
@@ -9615,8 +9615,8 @@ ov01_data_021E1FDC: @ 0x021E1FDC
 ov01_data_021E1FE0: @ 0x021E1FE0
 	.word 0x00009016
 
-	arm_func_start ov01_func_021E1FE4
-ov01_func_021E1FE4: @ 0x021E1FE4
+	arm_func_start SceneAvatarTradeWl_LoadSubGfx
+SceneAvatarTradeWl_LoadSubGfx: @ 0x021E1FE4
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	ldr r2, ov01_data_021E2334

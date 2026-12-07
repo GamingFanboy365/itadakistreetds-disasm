@@ -417,7 +417,7 @@ Park_SaveGame: @ 0x021F3578
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
-	bl ov01_func_021F5D00
+	bl Park_SaveStep
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -617,7 +617,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
-	bl ov01_func_021F5D00
+	bl Park_SaveStep
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -919,7 +919,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
-	bl ov01_func_021F5D00
+	bl Park_SaveStep
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -1010,8 +1010,8 @@ ov01_data_021F3ED8: @ 0x021F3ED8
 ov01_data_021F3EDC: @ 0x021F3EDC
 	.word 0x00004021
 
-	arm_func_start ov01_func_021F3EE0
-ov01_func_021F3EE0: @ 0x021F3EE0
+	arm_func_start Shop_MenuInput
+Shop_MenuInput: @ 0x021F3EE0
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F407C
@@ -1143,8 +1143,8 @@ ov01_data_021F4084: @ 0x021F4084
 ov01_data_021F4088: @ 0x021F4088
 	.word 0x02246B3C
 
-	arm_func_start ov01_func_021F408C
-ov01_func_021F408C: @ 0x021F408C
+	arm_func_start Park_HelpMenuInput
+Park_HelpMenuInput: @ 0x021F408C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F425C
@@ -1411,7 +1411,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
-	bl ov01_func_021F5D00
+	bl Park_SaveStep
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -1817,8 +1817,8 @@ ov01_data_021F496C: @ 0x021F496C
 ov01_data_021F4970: @ 0x021F4970
 	.word 0x02246D80
 
-	arm_func_start ov01_func_021F4974
-ov01_func_021F4974: @ 0x021F4974
+	arm_func_start Park_ShowMsgAndSetState
+Park_ShowMsgAndSetState: @ 0x021F4974
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r6, r0
@@ -2038,7 +2038,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r3, r2
 	mvn r0, #0
 	mov r1, #2
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4C18:
@@ -2074,7 +2074,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #4
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4C9C:
@@ -2112,7 +2112,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53D0
 	mov r3, r2
 	mov r1, #6
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4D2C:
@@ -2120,7 +2120,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r3, r2
 	mvn r0, #0
 	mov r1, #2
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4D48:
@@ -2128,7 +2128,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #8
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4D64:
@@ -2136,7 +2136,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53D8
 	mov r3, r2
 	mov r1, #9
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4D80:
@@ -2144,7 +2144,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53DC
 	mov r3, r2
 	mov r1, #0xa
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	ldr r0, ov01_data_021F53E0
 	mov r1, #0
 	strh r1, [r0, #0x14]
@@ -2165,14 +2165,14 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53E4
 	mov r1, #0xb
 	mov r3, #1
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4DEC:
 	mov r1, #1
 	ldr r0, ov01_data_021F53E8
 	mov r3, r1
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4E04:
@@ -2186,7 +2186,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53E8
 	mov r3, r1
 	mov r2, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4E38:
@@ -2194,7 +2194,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53EC
 	mov r3, r2
 	mov r1, #0xc
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4E54:
@@ -2202,7 +2202,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53F0
 	mov r3, r2
 	mov r1, #0xd
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4E70:
@@ -2210,7 +2210,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53F4
 	mov r3, r2
 	mov r1, #0xe
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4E8C:
@@ -2218,7 +2218,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53F8
 	mov r3, r2
 	mov r1, #0xf
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4EA8:
@@ -2226,7 +2226,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53FC
 	mov r3, r2
 	mov r1, #0x10
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	ldr r0, ov01_data_021F53E0
 	mov r1, #0
 	strh r1, [r0, #0x14]
@@ -2257,7 +2257,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #8
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4F38:
@@ -2273,7 +2273,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #8
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4F74:
@@ -2281,7 +2281,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #0x12
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4F90:
@@ -2289,7 +2289,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F5404
 	mov r3, r2
 	mov r1, #0x13
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4FAC:
@@ -2297,7 +2297,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53D0
 	mov r3, r2
 	mov r1, #0x14
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4FC8:
@@ -2305,7 +2305,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F5408
 	mov r3, r2
 	mov r1, #0x15
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4FE4:
@@ -2323,14 +2323,14 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F540C
 	mov r1, #0x16
 	mov r3, #1
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F5028:
 	mov r1, #1
 	ldr r0, ov01_data_021F53E8
 	mov r3, r1
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F5040:
@@ -2344,7 +2344,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53E8
 	mov r3, r1
 	mov r2, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F5074:
@@ -2352,7 +2352,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F5410
 	mov r3, r2
 	mov r1, #0x17
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F5090:
@@ -2360,7 +2360,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F5414
 	mov r3, r2
 	mov r1, #0x18
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F50AC:
@@ -2386,7 +2386,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53E8
 	mov r3, r1
 	mov r2, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F510C:
@@ -2400,7 +2400,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53E8
 	mov r3, r1
 	mov r2, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F5140:
@@ -2408,7 +2408,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #0x1a
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	ldr r0, ov01_data_021F53B8
 	mov r1, #1
 	str r1, [r0]
@@ -2424,7 +2424,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #0x1b
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 .L_021F5190:
 	mov r0, r4
 	ldr r1, [r0]
@@ -2437,7 +2437,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F5420
 	mov r3, r2
 	mov r1, #0x1c
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F51C4:
@@ -2528,7 +2528,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r3, r2
 	mvn r0, #0
 	mov r1, #2
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F531C:
@@ -2536,7 +2536,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r1, #0x21
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F5338:
@@ -2544,7 +2544,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F5430
 	mov r3, r2
 	mov r1, #1
-	bl ov01_func_021F4974
+	bl Park_ShowMsgAndSetState
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F5354:
@@ -3353,8 +3353,8 @@ ov01_data_021F5CF8: @ 0x021F5CF8
 ov01_data_021F5CFC: @ 0x021F5CFC
 	.word 0x02246F3C
 
-	arm_func_start ov01_func_021F5D00
-ov01_func_021F5D00: @ 0x021F5D00
+	arm_func_start Park_SaveStep
+Park_SaveStep: @ 0x021F5D00
 	push {r3, r4, r5, lr}
 	ldr r1, ov01_data_021F5E40
 	mov r4, #0
@@ -3534,8 +3534,8 @@ ov01_func_021F5EC4: @ 0x021F5EC4
 ov01_data_021F5EFC: @ 0x021F5EFC
 	.word 0x020BA5E4
 
-	arm_func_start ov01_func_021F5F00
-ov01_func_021F5F00: @ 0x021F5F00
+	arm_func_start SceneMapSelect_Enter
+SceneMapSelect_Enter: @ 0x021F5F00
 	push {r3, lr}
 	cmp r0, #0
 	ldrne r1, ov01_data_021F5F44
@@ -3559,19 +3559,19 @@ ov01_data_021F5F44: @ 0x021F5F44
 	.word 0x022470F8
 	.global ov01_data_021F5F48
 ov01_data_021F5F48: @ 0x021F5F48
-	.word ov01_func_021F6E94
+	.word SceneMapSelect_Exit
 	.global ov01_data_021F5F4C
 ov01_data_021F5F4C: @ 0x021F5F4C
-	.word ov01_func_021F5F58
+	.word SceneMapSelect_Init
 	.global ov01_data_021F5F50
 ov01_data_021F5F50: @ 0x021F5F50
-	.word ov01_func_021F6578
+	.word SceneMapSelect_Update
 	.global ov01_data_021F5F54
 ov01_data_021F5F54: @ 0x021F5F54
-	.word ov01_func_021F6E54
+	.word SceneMapSelect_Callback8
 
-	arm_func_start ov01_func_021F5F58
-ov01_func_021F5F58: @ 0x021F5F58
+	arm_func_start SceneMapSelect_Init
+SceneMapSelect_Init: @ 0x021F5F58
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F642C
@@ -3725,7 +3725,7 @@ ov01_func_021F5F58: @ 0x021F5F58
 	add r6, r6, #0xa
 	blt .L_021F616C
 .L_021F6194:
-	bl ov01_func_021F7444
+	bl SceneMapSelect_SetupGfx
 	ldr r1, ov01_data_021F6434
 	mvn r0, #0
 	ldr r2, [r1, #4]
@@ -4068,8 +4068,8 @@ ov01_data_021F6570: @ 0x021F6570
 ov01_data_021F6574: @ 0x021F6574
 	.word 0x0223E80C
 
-	arm_func_start ov01_func_021F6578
-ov01_func_021F6578: @ 0x021F6578
+	arm_func_start SceneMapSelect_Update
+SceneMapSelect_Update: @ 0x021F6578
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021F6E08
@@ -4275,7 +4275,7 @@ ov01_func_021F6578: @ 0x021F6578
 	blt .L_021F6830
 	b .L_021F6DC4
 .L_021F6848:
-	bl ov01_func_021F6F80
+	bl MapSelect_MoveCursor
 	b .L_021F6DC4
 .L_021F6850:
 	ldrsh r1, [r3, #0xfa]
@@ -4721,8 +4721,8 @@ ov01_data_021F6E4C: @ 0x021F6E4C
 ov01_data_021F6E50: @ 0x021F6E50
 	.word 0x02248B24
 
-	arm_func_start ov01_func_021F6E54
-ov01_func_021F6E54: @ 0x021F6E54
+	arm_func_start SceneMapSelect_Callback8
+SceneMapSelect_Callback8: @ 0x021F6E54
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -4745,8 +4745,8 @@ ov01_data_021F6E8C: @ 0x021F6E8C
 ov01_data_021F6E90: @ 0x021F6E90
 	.word 0x022470F8
 
-	arm_func_start ov01_func_021F6E94
-ov01_func_021F6E94: @ 0x021F6E94
+	arm_func_start SceneMapSelect_Exit
+SceneMapSelect_Exit: @ 0x021F6E94
 	push {r3, lr}
 	bl ov01_func_021F9484
 	ldr r0, ov01_data_021F6F10
@@ -4826,8 +4826,8 @@ ov01_data_021F6F78: @ 0x021F6F78
 ov01_data_021F6F7C: @ 0x021F6F7C
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_021F6F80
-ov01_func_021F6F80: @ 0x021F6F80
+	arm_func_start MapSelect_MoveCursor
+MapSelect_MoveCursor: @ 0x021F6F80
 	push {r3, r4, r5, lr}
 	ldr r0, ov01_data_021F7394
 	bl func_02042C50
@@ -5198,8 +5198,8 @@ ov01_data_021F743C: @ 0x021F743C
 ov01_data_021F7440: @ 0x021F7440
 	.word 0x04000540
 
-	arm_func_start ov01_func_021F7444
-ov01_func_021F7444: @ 0x021F7444
+	arm_func_start SceneMapSelect_SetupGfx
+SceneMapSelect_SetupGfx: @ 0x021F7444
 	push {r3, lr}
 	ldr r1, ov01_data_021F7508
 	mov r0, #0
@@ -5222,7 +5222,7 @@ ov01_func_021F7444: @ 0x021F7444
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_021F7520
+	bl SceneMapSelect_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -5240,7 +5240,7 @@ ov01_func_021F7444: @ 0x021F7444
 	bl func_0204EEE8
 	bl ov01_func_021F82DC
 	bl Comm_PickMap
-	bl ov01_func_021F8004
+	bl SceneMapSelect_LoadSubGfx
 	mov r0, #5
 	bl func_0209A220
 	ldr r2, ov01_data_021F7514
@@ -5268,8 +5268,8 @@ ov01_data_021F7518: @ 0x021F7518
 ov01_data_021F751C: @ 0x021F751C
 	.word ov01_func_021F96C8
 
-	arm_func_start ov01_func_021F7520
-ov01_func_021F7520: @ 0x021F7520
+	arm_func_start SceneMapSelect_SetVramBanks
+SceneMapSelect_SetVramBanks: @ 0x021F7520
 	push {r3, lr}
 	mov r0, #9
 	bl GX_SetBankForTex
@@ -6062,8 +6062,8 @@ ov01_data_021F7FFC: @ 0x021F7FFC
 ov01_data_021F8000: @ 0x021F8000
 	.word 0x02247188
 
-	arm_func_start ov01_func_021F8004
-ov01_func_021F8004: @ 0x021F8004
+	arm_func_start SceneMapSelect_LoadSubGfx
+SceneMapSelect_LoadSubGfx: @ 0x021F8004
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr ip, ov01_data_021F828C
@@ -7836,7 +7836,7 @@ ov01_func_021F96C8: @ 0x021F96C8
 	mov r0, #2
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_021F8004
+	bl SceneMapSelect_LoadSubGfx
 	ldr r1, ov01_data_021F9754
 	ldr r0, ov01_data_021F9758
 	ldrsh r3, [r1, #0xfc]
@@ -8630,7 +8630,7 @@ Comm_PickRemainingOpponents: @ 0x021F9E94
 	ldr r0, ov01_data_021FA478
 	mov r1, #5
 	strh r1, [r0, #0xb0]
-	bl ov01_func_021FCF34
+	bl SceneOpponentSelect_SetupGfx
 	ldr r0, ov01_data_021FA448
 	ldrsh r0, [r0, #0xa8]
 	cmp r0, #0
@@ -9654,7 +9654,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	cmp r0, #0
 	bne .L_021FB648
 	mov r0, fp
-	bl ov01_func_021F5F00
+	bl SceneMapSelect_Enter
 	b .L_021FB648
 .L_021FAFA4:
 	mov r0, #3
@@ -9662,7 +9662,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	cmp r0, #0
 	bne .L_021FB648
 	bl FreePlay_PickThreeOpponents
-	bl ov01_func_021FEC30
+	bl OpponentSelect_ShowCursorProfile
 	ldr r0, ov01_data_021FB3F8
 	bl func_020529D0
 	ldr r0, ov01_data_021FB3D4

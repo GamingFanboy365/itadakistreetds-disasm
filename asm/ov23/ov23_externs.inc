@@ -116,16 +116,16 @@
 	.type func_02033304, %function
 	.set Player_AddCash, 0x0203833C
 	.type Player_AddCash, %function
-	.set func_0203B4BC, 0x0203B4BC
-	.type func_0203B4BC, %function
-	.set func_0203B52C, 0x0203B52C
-	.type func_0203B52C, %function
-	.set func_0203B684, 0x0203B684
-	.type func_0203B684, %function
-	.set func_0203BB54, 0x0203BB54
-	.type func_0203BB54, %function
-	.set func_0203BBE8, 0x0203BBE8
-	.type func_0203BBE8, %function
+	.set ButtonList_Init, 0x0203B4BC
+	.type ButtonList_Init, %function
+	.set ButtonList_LoadParts, 0x0203B52C
+	.type ButtonList_LoadParts, %function
+	.set ButtonList_FreeParts, 0x0203B684
+	.type ButtonList_FreeParts, %function
+	.set ButtonList_Update, 0x0203BB54
+	.type ButtonList_Update, %function
+	.set ButtonList_Draw, 0x0203BBE8
+	.type ButtonList_Draw, %function
 	.set func_02042BE4, 0x02042BE4
 	.type func_02042BE4, %function
 	.set func_02042BF4, 0x02042BF4

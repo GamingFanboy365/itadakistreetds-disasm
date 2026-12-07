@@ -777,7 +777,7 @@ ov04_func_0224F1C8: @ 0x0224F1C8
 	ldr r1, [r4, #0x264]
 	ldr r2, [r4, #0x268]
 	ldr r3, [r4, #0x270]
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	str r0, [r4, #0x274]
 	asr r0, r0, #4
 	lsl r3, r0, #1

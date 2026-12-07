@@ -204,22 +204,22 @@
 	.type func_0203A918, %function
 	.set func_0203ADF0, 0x0203ADF0
 	.type func_0203ADF0, %function
-	.set func_0203C268, 0x0203C268
-	.type func_0203C268, %function
-	.set func_0203C324, 0x0203C324
-	.type func_0203C324, %function
-	.set func_0203C41C, 0x0203C41C
-	.type func_0203C41C, %function
-	.set func_0203C73C, 0x0203C73C
-	.type func_0203C73C, %function
-	.set func_0203CDCC, 0x0203CDCC
-	.type func_0203CDCC, %function
-	.set func_0203CE1C, 0x0203CE1C
-	.type func_0203CE1C, %function
-	.set func_0203D62C, 0x0203D62C
-	.type func_0203D62C, %function
-	.set func_0203D6F0, 0x0203D6F0
-	.type func_0203D6F0, %function
+	.set Chara_Init, 0x0203C268
+	.type Chara_Init, %function
+	.set Chara_AllocVramAndLoad, 0x0203C324
+	.type Chara_AllocVramAndLoad, %function
+	.set Chara_Update, 0x0203C41C
+	.type Chara_Update, %function
+	.set Chara_Draw, 0x0203C73C
+	.type Chara_Draw, %function
+	.set Chara_TurnAndMoveTo, 0x0203CDCC
+	.type Chara_TurnAndMoveTo, %function
+	.set Chara_MoveTo, 0x0203CE1C
+	.type Chara_MoveTo, %function
+	.set ModelVram_Init, 0x0203D62C
+	.type ModelVram_Init, %function
+	.set ModelVram_FreeEffResources, 0x0203D6F0
+	.type ModelVram_FreeEffResources, %function
 	.set func_02041C9C, 0x02041C9C
 	.type func_02041C9C, %function
 	.set func_02042BE4, 0x02042BE4

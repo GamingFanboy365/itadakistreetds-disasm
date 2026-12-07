@@ -51,8 +51,8 @@ ov00_func_021EA3B8: @ 0x021EA3B8
 	bne .L_021EA46C
 	ldr r0, ov00_data_021EA4D0
 	mov r1, #0x28
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021EA46C
 .L_021EA420:
 	cmp r1, #0x2f
@@ -72,8 +72,8 @@ ov00_func_021EA3B8: @ 0x021EA3B8
 	bne .L_021EA46C
 	ldr r0, ov00_data_021EA4D0
 	mov r1, #0x29
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 .L_021EA46C:
 	ldr r0, ov00_data_021EA4CC
 	mov r1, r5
@@ -384,8 +384,8 @@ ov00_func_021EA7DC: @ 0x021EA7DC
 	bne .L_021EA8AC
 	ldr r0, ov00_data_021EA914
 	mov r1, #0x28
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021EA8AC
 .L_021EA868:
 	cmp r1, #0x2f
@@ -403,8 +403,8 @@ ov00_func_021EA7DC: @ 0x021EA7DC
 	bne .L_021EA8AC
 	ldr r0, ov00_data_021EA914
 	mov r1, #0x29
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 .L_021EA8AC:
 	ldr r0, ov00_data_021EA910
 	add r1, sp, #0
@@ -2079,8 +2079,8 @@ ov00_func_021EBD2C: @ 0x021EBD2C
 	bne .L_021EBDE0
 	ldr r0, ov00_data_021EBE44
 	mov r1, #0x28
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021EBDE0
 .L_021EBD94:
 	cmp r1, #0x2f
@@ -2100,8 +2100,8 @@ ov00_func_021EBD2C: @ 0x021EBD2C
 	bne .L_021EBDE0
 	ldr r0, ov00_data_021EBE44
 	mov r1, #0x29
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 .L_021EBDE0:
 	ldr r0, ov00_data_021EBE40
 	mov r1, r5
@@ -2422,8 +2422,8 @@ ov00_func_021EC170: @ 0x021EC170
 	bne .L_021EC240
 	ldr r0, ov00_data_021EC2A8
 	mov r1, #0x28
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	b .L_021EC240
 .L_021EC1FC:
 	cmp r1, #0x2f
@@ -2441,8 +2441,8 @@ ov00_func_021EC170: @ 0x021EC170
 	bne .L_021EC240
 	ldr r0, ov00_data_021EC2A8
 	mov r1, #0x29
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 .L_021EC240:
 	ldr r0, ov00_data_021EC2A4
 	add r1, sp, #0
@@ -4687,8 +4687,8 @@ ov00_func_021EDE18: @ 0x021EDE18
 	popne {r3, pc}
 	ldr r0, ov00_data_021EDE44
 	mov r1, r2
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	pop {r3, pc}
 	.global ov00_data_021EDE40
 ov00_data_021EDE40: @ 0x021EDE40

@@ -5696,8 +5696,8 @@ CasinoWin_Close: @ 0x02054B58
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r1, #0x12
-	bl func_0203BE98
-	bl func_0203BF58
+	bl ButtonList_RemoveGroup
+	bl MenuPal_StopAnim
 	pop {r3, pc}
 
 	arm_func_start CasinoWin_SetChoice
@@ -5726,7 +5726,7 @@ CasinoWin_SetChoice: @ 0x02054B88
 	popeq {r3, pc}
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 
 	arm_func_start CasinoWin_Layout
@@ -5743,7 +5743,7 @@ CasinoWin_Layout: @ 0x02054BE4
 	cmp r0, #0
 	beq .L_02054C18
 	mov r1, #0x12
-	bl func_0203BE98
+	bl ButtonList_RemoveGroup
 .L_02054C18:
 	mov r1, #1
 	ldr r0, [sp, #0x28]
@@ -6112,7 +6112,7 @@ CasinoWin_AddButton: @ 0x020550C4
 	ldr r1, [r3]
 	mov r0, ip
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
@@ -6122,11 +6122,11 @@ CasinoWin_HighlightButton: @ 0x02055128
 	ldr r0, [r0, #0x184]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0203BD84
+	bl ButtonList_FindById
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r1, #1
-	bl func_0203C044
+	bl Button_SetHighlighted
 	pop {r3, pc}
 
 	arm_func_start CasinoWin_PrintMsg
@@ -6424,7 +6424,7 @@ CasinoWin_ShowChoiceText: @ 0x02055480
 	bl CasinoWin_AddButton
 	mov r0, r5
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	ldr r0, data_020555A8
 	ldr r1, data_020555AC
 	ldrh r0, [r0]
@@ -6643,7 +6643,7 @@ CasinoWin_ShowOneButtonText: @ 0x02055780
 	bl CasinoWin_HighlightButton
 	mov r0, r5
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	ldr r0, data_0205589C
 	ldr r1, data_020558A0
 	ldrh r0, [r0]
@@ -7262,7 +7262,7 @@ Avatar_SetHead: @ 0x02055FC4
 	mov r1, r0
 	ldr r0, [r4, #0x2a0]
 	mov r2, #1
-	bl func_0203CF04
+	bl Chara_StartFaceSeq
 	pop {r3, r4, r5, pc}
 
 	arm_func_start Avatar_SetItem
@@ -7348,7 +7348,7 @@ Avatar_LoadHead: @ 0x0205613C
 	bl NNS_G3dGetTex
 	mov r1, r0
 	ldr r0, [r5, #0x2a0]
-	bl func_0203CE90
+	bl Chara_FindFaceTexture
 	ldr r0, [r4, #0x84]
 	mov r1, #0
 	bl func_02046554
@@ -7823,7 +7823,7 @@ Avatar_LoadBodyMotion: @ 0x020567D8
 	ldr r0, [r4, #0x2a0]
 	ldr r1, [ip, #8]
 	add r3, r3, #0x14
-	bl func_0203CD10
+	bl Chara_LoadMotion
 	ldr r0, [r4, #0x274]
 	ldr r1, data_02056820
 	ldr r2, [r0, #4]
@@ -7893,7 +7893,7 @@ Avatar_FreeBodyMotion: @ 0x020568D0
 	bx ip
 	.global data_020568DC
 data_020568DC: @ 0x020568DC
-	.word func_0203CCF0
+	.word Chara_FreeMotions
 
 	arm_func_start Avatar_RemoveBodyAnim
 Avatar_RemoveBodyAnim: @ 0x020568E0
@@ -8243,7 +8243,7 @@ Avatar_LoadFace: @ 0x02056D68
 	bx ip
 	.global data_02056D7C
 data_02056D7C: @ 0x02056D7C
-	.word func_0203CF88
+	.word Chara_LoadFace
 	.global data_02056D80
 data_02056D80: @ 0x02056D80
 	.word 0x020BF068

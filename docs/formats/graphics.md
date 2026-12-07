@@ -48,12 +48,12 @@ Two more cases are resolved in the code listing itself:
 
 * **Path builders** (`PATH_BUILDERS`): a function that sprintfs a path into
   the caller's stack buffer from constant arguments. The shop scene builds
-  every path with `ov01_func_021CA368(obj, buf, kind, num, ext)` →
+  every path with `AvatarShop_MakeFilePath(obj, buf, kind, num, ext)` →
   `/Other_scene/shop/shop_{obj,bg}_NN{.icl,.isc,.icg,.knce,.knch}`. A load in
   the same straight-line block that is passed that buffer counts as a load
   of the built path. The format and string tables are read from the ROM.
 * **Wrappers** (`WRAPPERS`): thin functions reported as the call they make,
-  e.g. `ov01_func_021D10D4(engine, path)` = the whole file to OBJ palette RAM
+  e.g. `Gfx_LoadObjPaletteFile(engine, path)` = the whole file to OBJ palette RAM
   of that engine. It resolves constants and the VRAM pointers that the SDK
 getters return (`G2_GetBG1CharPtr` = main engine BG1, `G2S_…` = sub engine).
 This covers all eight char-base getters, `G2_GetBG0CharPtr`–`G2_GetBG3CharPtr`
@@ -124,7 +124,7 @@ every bank). The extractor accepts:
   or a function up to two levels above it calls `Vram_DisableAndClearAll`/
   `Vram_DisableAllBanks` (e.g. the ending set-up `ov02_func_021E1950`);
 * **on**: the scene, a caller up to two levels up, or a function one of those
-  calls maps a non-zero bank (the title set-up `ov01_func_022327B8` maps
+  calls maps a non-zero bank (the title set-up `SceneTitle_SetVramBanks` maps
   bank `0x10`). BG0/BG1 then use extended slot `bg` (`bg + 2` with BGxCNT
   bit 13), and a map entry's palette bits pick one of that slot's 16
   palettes of 256 colours.

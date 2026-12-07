@@ -555,21 +555,21 @@ ov00_func_021E2654: @ 0x021E2654
 	movne r1, #4
 	moveq r1, #5
 	add r0, r3, #4
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	ldrsh r2, [r7, #0x12]
 	ldrsh r1, [r7, #0x10]
 	ldr r0, [r8]
 	lsl r4, r2, #0xa
 	add r0, r0, #4
 	lsl r5, r1, #0xa
-	bl func_0203CC64
+	bl Chara_GetMotionLength
 	str r0, [sp]
 	ldr r0, [r8]
 	mov r1, r5
 	mov r3, r4
 	add r0, r0, #4
 	mov r2, #0
-	bl func_0203CDCC
+	bl Chara_TurnAndMoveTo
 	b .L_021E2A68
 .L_021E2A44:
 	mov r0, #0xa000
@@ -580,7 +580,7 @@ ov00_func_021E2654: @ 0x021E2654
 	lsl r1, r1, #0xa
 	lsl r3, r2, #0xa
 	mov r2, #0
-	bl func_0203CE1C
+	bl Chara_MoveTo
 .L_021E2A68:
 	mov r0, r8
 	mov r1, #3
@@ -1073,8 +1073,8 @@ ov00_func_021E2DCC: @ 0x021E2DCC
 	bl ov00_func_021E62D0
 	ldr r0, ov00_data_021E3150
 	mov r1, #0x22
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	ldr r0, ov00_data_021E3134
 	mov r1, #0
 	bl ov00_func_021CA8F8
@@ -5499,16 +5499,16 @@ ov00_func_021E66EC: @ 0x021E66EC
 	bl ov00_func_021E677C
 	ldr r0, ov00_data_021E6778
 	mov r1, #0x22
-	bl func_0203BD84
-	bl func_0203C214
+	bl ButtonList_FindById
+	bl Button_Release
 	b .L_021E6744
 .L_021E672C:
 	mov r1, #0
 	bl ov00_func_021E677C
 	ldr r0, ov00_data_021E6778
 	mov r1, #0x22
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 .L_021E6744:
 	cmp r5, #0
 	popeq {r4, r5, r6, pc}
@@ -5730,8 +5730,8 @@ ov00_func_021E6944: @ 0x021E6944
 	beq .L_021E6974
 	ldr r0, ov00_data_021E6A14
 	mov r1, #0x23
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	mov r7, #1
 	b .L_021E69F4
 .L_021E69B4:
@@ -5749,8 +5749,8 @@ ov00_func_021E6944: @ 0x021E6944
 	beq .L_021E69B8
 	ldr r0, ov00_data_021E6A14
 	mov r1, #0x24
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	mov r7, #1
 .L_021E69F4:
 	str r4, [r6, #0x48]
@@ -5931,7 +5931,7 @@ ov00_func_021E6BA0: @ 0x021E6BA0
 	ldr r0, ov00_data_021E6C54
 	ldr r2, [r2, #0x188]
 	ldr r1, [r1, r2, lsl #2]
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r4, #0x6c]
 	bl func_02046554
@@ -5944,7 +5944,7 @@ ov00_func_021E6BA0: @ 0x021E6BA0
 	mov r1, #0x72
 	add r2, r4, #0x70
 	add r3, r4, #0x68
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	mov r0, r4
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
@@ -5970,11 +5970,11 @@ ov00_func_021E6C58: @ 0x021E6C58
 	add r1, r4, #0x68
 	add r2, r4, #0x70
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021E6C94
 	add r1, r4, #0x6c
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_021E6C90
@@ -5993,11 +5993,11 @@ ov00_func_021E6C98: @ 0x021E6C98
 	add r1, r4, #0x68
 	add r2, r4, #0x70
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021E6CDC
 	add r1, r4, #0x6c
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -6939,7 +6939,7 @@ ov00_func_021E77F8: @ 0x021E77F8
 	ldr r0, ov00_data_021E7910
 	bl File_LoadTo
 	ldr r0, ov00_data_021E7914
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	mov r0, r5
 	bl ov00_func_021E7980
 	mov r1, r4
@@ -8234,7 +8234,7 @@ Game_SuspendSave: @ 0x021E8908
 	b .L_021E8954
 .L_021E893C:
 	ldr r0, ov00_data_021E8BDC
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	b .L_021E8970
 .L_021E8948:
 	ldr r0, ov00_data_021E8BE0

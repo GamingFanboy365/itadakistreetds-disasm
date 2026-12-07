@@ -67,8 +67,8 @@ ov00_func_021FA51C: @ 0x021FA51C
 	bl ov00_func_02202264
 	ldr r0, ov00_data_021FA638
 	mov r1, #0x21
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 .L_021FA568:
 	ldr r0, ov00_data_021FA634
 	ldr r7, [r0, #0x28]
@@ -1173,7 +1173,7 @@ ov00_func_021FB24C: @ 0x021FB24C
 	ldr r2, [r5, #0x10]
 	mov r1, #0x5a
 	str r3, [r2, #0x10]
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r5, #0xd4]
 	bl func_02046554
@@ -1186,7 +1186,7 @@ ov00_func_021FB24C: @ 0x021FB24C
 	mov r1, #0x5b
 	add r2, r5, #0xd8
 	add r3, r5, #0xd0
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	ldr r0, [r5, #0x18]
 	add ip, sp, #4
 	add r0, r0, #0x14
@@ -1272,11 +1272,11 @@ ov00_func_021FB3E4: @ 0x021FB3E4
 	add r1, r4, #0xd0
 	add r2, r4, #0xd8
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021FB420
 	add r1, r4, #0xd4
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_021FB41C
@@ -1295,11 +1295,11 @@ ov00_func_021FB424: @ 0x021FB424
 	add r1, r4, #0xd0
 	add r2, r4, #0xd8
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021FB468
 	add r1, r4, #0xd4
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -1407,7 +1407,7 @@ ov00_func_021FB46C: @ 0x021FB46C
 	ldr r2, [r4, #0x68]
 	ldr r3, [r4, #0x6c]
 	add r0, r0, #4
-	bl func_0203CDCC
+	bl Chara_TurnAndMoveTo
 	ldr r0, [r4, #0x14]
 	add r0, r0, #1
 	str r0, [r4, #0x14]
@@ -3165,8 +3165,8 @@ ov00_func_021FCB60: @ 0x021FCB60
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021FCC5C
 	mov r1, #0x2a
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	ldr r0, ov00_data_021FCC58
 	mov r1, #1
 	bl ov00_func_02204FC4
@@ -3178,8 +3178,8 @@ ov00_func_021FCB60: @ 0x021FCB60
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021FCC5C
 	mov r1, #0x2b
-	bl func_0203BD84
-	bl func_0203C1A4
+	bl ButtonList_FindById
+	bl Button_Press
 	ldr r0, ov00_data_021FCC58
 	mov r1, #3
 	bl ov00_func_02204FC4
@@ -3637,7 +3637,7 @@ Menu_AskComputerTakeover: @ 0x021FD104
 	b .L_021FD150
 .L_021FD130:
 	ldr r0, ov00_data_021FD1F4
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	b .L_021FD150
 .L_021FD13C:
 	ldr r0, ov00_data_021FD1F8
@@ -3688,7 +3688,7 @@ Menu_AskComputerTakeover: @ 0x021FD104
 	mov r0, #1
 	bl ov00_func_021E0054
 	ldr r0, ov00_data_021FD1F4
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	mov r0, r5
 	bl func_0204F378
 	ldr r0, ov00_data_021FD204
@@ -3838,7 +3838,7 @@ ov00_func_021FD2AC: @ 0x021FD2AC
 	bl ov00_func_021FD288
 	ldr r0, ov00_data_021FD428
 	add r1, sp, #4
-	bl func_0203D748
+	bl ModelVram_LoadModelFile
 	str r0, [r4, #0xe0]
 	ldr r2, [r4, #0x14]
 	add r1, sp, #4
@@ -3847,7 +3847,7 @@ ov00_func_021FD2AC: @ 0x021FD2AC
 	bl ov00_func_021FD288
 	ldr r0, ov00_data_021FD428
 	add r1, sp, #4
-	bl func_0203D748
+	bl ModelVram_LoadModelFile
 	str r0, [r4, #0xe4]
 	ldr r0, [r4, #0xe0]
 	mov r1, #0
@@ -3867,7 +3867,7 @@ ov00_func_021FD2AC: @ 0x021FD2AC
 	add r0, r4, #0x34
 	add r2, r4, #0xe8
 	add r3, r4, #0xdc
-	bl func_0203DB18
+	bl ModelAnim_LoadFile
 	mov r0, r4
 	add sp, sp, #0x44
 	pop {r4, r5, pc}
@@ -3899,15 +3899,15 @@ ov00_func_021FD430: @ 0x021FD430
 	add r1, r4, #0xdc
 	add r2, r4, #0xe8
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021FD490
 	add r1, r4, #0xe0
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	ldr r0, ov00_data_021FD490
 	add r1, r4, #0xe4
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	ldr r0, ov00_data_021FD494
 	ldr r1, [r0, #0x64]
 	cmp r1, r4
@@ -3934,15 +3934,15 @@ ov00_func_021FD498: @ 0x021FD498
 	add r1, r4, #0xdc
 	add r2, r4, #0xe8
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021FD500
 	add r1, r4, #0xe0
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	ldr r0, ov00_data_021FD500
 	add r1, r4, #0xe4
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	ldr r0, ov00_data_021FD504
 	ldr r1, [r0, #0x64]
 	cmp r1, r4
@@ -3971,7 +3971,7 @@ ov00_func_021FD508: @ 0x021FD508
 	ldr r0, ov00_data_021FD570
 	add r1, r5, #0xe4
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	str r4, [r5, #0x14]
 	ldr r0, [r5, #0x18]
 	add r1, sp, #0
@@ -3981,7 +3981,7 @@ ov00_func_021FD508: @ 0x021FD508
 	bl ov00_func_021FD288
 	ldr r0, ov00_data_021FD570
 	add r1, sp, #0
-	bl func_0203D748
+	bl ModelVram_LoadModelFile
 	mov r1, #0
 	str r0, [r5, #0xe4]
 	bl func_02046554
@@ -4581,9 +4581,9 @@ Options_ShowSetOrCancelled: @ 0x021FDBD8
 .L_021FDCD8:
 	mov r0, #1
 	bl ov00_func_021E0054
-	bl func_0203BF58
+	bl MenuPal_StopAnim
 	ldr r0, ov00_data_021FDD24
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	mov r0, r5
 	bl func_0204F378
 	mov r0, r5
@@ -4817,14 +4817,14 @@ ov00_func_021FDDDC: @ 0x021FDDDC
 	ldr r0, [r5, #0x18]
 	mov r1, #0x9e
 	ldr r0, [r0, #0x188]
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	pop {r3, r4, r5, pc}
 .L_021FDFFC:
-	bl func_0203BF58
+	bl MenuPal_StopAnim
 	ldr r0, [r5, #0x18]
 	mov r1, #0x9e
 	ldr r0, [r0, #0x188]
-	bl func_0203BF8C
+	bl MenuPal_SetColour
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FE014
 ov00_data_021FE014: @ 0x021FE014
@@ -4907,7 +4907,7 @@ ov00_func_021FE104: @ 0x021FE104
 	sub sp, sp, #0xc
 	mov r4, r0
 	ldr r0, ov00_data_021FE3F4
-	bl func_0203B6F0
+	bl ButtonList_Reset
 	mov r0, #0x5e
 	strh r0, [sp, #8]
 	mov r0, #0x30
@@ -4925,7 +4925,7 @@ ov00_func_021FE104: @ 0x021FE104
 	ldr r0, ov00_data_021FE3F4
 	mov r2, #0x4b
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x8f
 	strh r0, [sp, #8]
 	mov r0, #0x3e
@@ -4941,7 +4941,7 @@ ov00_func_021FE104: @ 0x021FE104
 	ldr r0, ov00_data_021FE3F4
 	mov r2, #0x4c
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0xc0
 	strh r0, [sp, #8]
 	mov r0, #0x3f
@@ -4957,7 +4957,7 @@ ov00_func_021FE104: @ 0x021FE104
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x48
 	strh r0, [sp, #0xa]
 	mov r0, #0x5e
@@ -4975,7 +4975,7 @@ ov00_func_021FE104: @ 0x021FE104
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x8f
 	strh r0, [sp, #8]
 	mov r0, #0x41
@@ -4991,7 +4991,7 @@ ov00_func_021FE104: @ 0x021FE104
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0xc0
 	strh r0, [sp, #8]
 	mov r0, #0x42
@@ -5007,7 +5007,7 @@ ov00_func_021FE104: @ 0x021FE104
 	ldr r0, ov00_data_021FE3F4
 	mov r2, #0x4d
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x5e
 	strh r0, [sp, #8]
 	mov r0, #0x60
@@ -5025,7 +5025,7 @@ ov00_func_021FE104: @ 0x021FE104
 	ldr r0, ov00_data_021FE3F4
 	mov r2, #0x4e
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0xa3
 	strh r0, [sp, #8]
 	mov r0, #0x44
@@ -5041,7 +5041,7 @@ ov00_func_021FE104: @ 0x021FE104
 	ldr r0, ov00_data_021FE3F4
 	mov r2, #0x4f
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x3a
 	strh r0, [sp, #8]
 	mov r0, #0x80
@@ -5059,7 +5059,7 @@ ov00_func_021FE104: @ 0x021FE104
 	mov r3, #0
 	strh r1, [ip, #2]
 	ldr r1, [ip]
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x8a
 	strh r0, [sp, #8]
 	mov r0, #0x46
@@ -5075,7 +5075,7 @@ ov00_func_021FE104: @ 0x021FE104
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r5, #0
 .L_021FE3BC:
 	add r0, r4, r5, lsl #2
@@ -5089,7 +5089,7 @@ ov00_func_021FE104: @ 0x021FE104
 	ldr r0, [r4, #0x18]
 	mov r1, #0x9e
 	ldr r0, [r0, #0x188]
-	bl func_0203BF8C
+	bl MenuPal_SetColour
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 	.global ov00_data_021FE3F4
@@ -5104,10 +5104,10 @@ ov00_func_021FE3F8: @ 0x021FE3F8
 	mla r0, r1, r0, r3
 	ldr r1, [r0, r2, lsl #2]
 	ldr r0, ov00_data_021FE460
-	bl func_0203BD84
+	bl ButtonList_FindById
 	mov r4, r0
 	mov r1, #1
-	bl func_0203C044
+	bl Button_SetHighlighted
 	ldr r3, [r4, #0x78]
 	ldrh r1, [r4, #0x7c]
 	ldr r2, [r4, #0x74]
@@ -5528,7 +5528,7 @@ ov00_func_021FE83C: @ 0x021FE83C
 	mov r1, #0x13
 	add r0, r0, #4
 	mov r2, #0
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	mov r0, r4
 	mov r1, #1
 	mov r2, #2
@@ -5829,12 +5829,12 @@ ov00_func_021FED54: @ 0x021FED54
 	blt .L_021FED94
 	add r0, r4, #4
 	mov r1, #0
-	bl func_0203D19C
+	bl Chara_SetAltModel
 .L_021FED94:
 	mov r1, #0
 	mov r2, r1
 	add r0, r4, #4
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	str r5, [r4, #4]
 	pop {r3, r4, r5, pc}
 
@@ -5869,7 +5869,7 @@ ov00_func_021FEDAC: @ 0x021FEDAC
 	blt .L_021FEE1C
 	add r0, r4, #4
 	mov r1, #1
-	bl func_0203D19C
+	bl Chara_SetAltModel
 .L_021FEE1C:
 	ldr r1, [r4, #8]
 	ldr r8, ov00_data_021FEE94
@@ -5897,7 +5897,7 @@ ov00_func_021FEDAC: @ 0x021FEDAC
 	mov r1, #0x13
 	mov r2, #0
 	str r3, [r4, #0xd8]
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global ov00_data_021FEE8C
 ov00_data_021FEE8C: @ 0x021FEE8C
@@ -6012,7 +6012,7 @@ ov00_func_021FEEAC: @ 0x021FEEAC
 	ldr r0, ov00_data_021FF038
 	ldr r1, ov00_data_021FF03C
 	add r2, r3, r2
-	bl func_0203D770
+	bl ModelVram_LoadModelEntry
 	mov r1, r5
 	str r0, [r6, #0x8c]
 	bl func_02046554
@@ -6025,7 +6025,7 @@ ov00_func_021FEEAC: @ 0x021FEEAC
 	add r0, r4, #4
 	mov r2, #0
 	ldrsb r1, [r1, r3]
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021FF024
@@ -6286,7 +6286,7 @@ ov00_func_021FF2C4: @ 0x021FF2C4
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -6401,9 +6401,9 @@ BoardMsg_Close: @ 0x021FF48C
 .L_021FF4E4:
 	ldr r0, ov00_data_021FF508
 	mov r1, #0x12
-	bl func_0203BE98
+	bl ButtonList_RemoveGroup
 .L_021FF4F0:
-	bl func_0203BF58
+	bl MenuPal_StopAnim
 .L_021FF4F4:
 	mov r0, #0
 	str r0, [r4, #0x40]
@@ -6678,7 +6678,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FF82C:
 	cmp r1, #1
@@ -6704,7 +6704,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FF880:
 	cmp r1, #4
@@ -6722,7 +6722,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FF8BC:
 	cmp r1, #5
@@ -6734,7 +6734,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FF8E4:
 	cmp r1, #4
@@ -6746,7 +6746,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FF90C:
 	cmp r1, #6
@@ -6766,7 +6766,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FF94C:
 	cmp r1, #9
@@ -6813,7 +6813,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FF9C4:
 	cmp r1, #9
@@ -6839,7 +6839,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FFA18:
 	cmp r1, #0xc
@@ -6851,7 +6851,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 .L_021FFA40:
 	cmp r1, #0xd
@@ -6863,7 +6863,7 @@ ov00_func_021FF794: @ 0x021FF794
 	ldr r0, ov00_data_021FFA68
 	mov r1, #0x12
 	mov r2, #0
-	bl func_0203BDD4
+	bl ButtonList_SetGroupHighlighted
 	pop {r3, pc}
 	.global ov00_data_021FFA68
 ov00_data_021FFA68: @ 0x021FFA68
@@ -6922,7 +6922,7 @@ ov00_func_021FFA90: @ 0x021FFA90
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -7110,7 +7110,7 @@ ov00_func_021FFCF4: @ 0x021FFCF4
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -7293,7 +7293,7 @@ ov00_func_021FFF70: @ 0x021FFF70
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -7336,7 +7336,7 @@ ov00_func_02200024: @ 0x02200024
 	bl ov00_func_02201288
 	ldr r0, [r5, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -7379,7 +7379,7 @@ ov00_func_022000C4: @ 0x022000C4
 	bl ov00_func_02201288
 	ldr r0, [r5, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -7682,7 +7682,7 @@ ov00_func_022004A4: @ 0x022004A4
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -7837,7 +7837,7 @@ ov00_func_02200698: @ 0x02200698
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -7906,7 +7906,7 @@ ov00_func_0220078C: @ 0x0220078C
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -8129,7 +8129,7 @@ ov00_func_02200A88: @ 0x02200A88
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -8320,7 +8320,7 @@ ov00_func_02200D24: @ 0x02200D24
 	bl ov00_func_02201288
 	ldr r0, [r5, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -8433,7 +8433,7 @@ ov00_func_02200E94: @ 0x02200E94
 	bl ov00_func_02201288
 	ldr r0, [r4, #0x188]
 	mov r1, #0x9e
-	bl func_0203BEFC
+	bl MenuPal_StartAnim
 	mov r0, r5
 	mov r1, #0xd
 	bl ov00_func_021FF794
@@ -8705,7 +8705,7 @@ ov00_func_02201288: @ 0x02201288
 	ldr r1, [r3]
 	ldr r0, ov00_data_022012DC
 	mov r3, #0
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov00_data_022012DC
@@ -8716,9 +8716,9 @@ ov00_data_022012DC: @ 0x022012DC
 ov00_func_022012E0: @ 0x022012E0
 	push {r3, lr}
 	ldr r0, ov00_data_022012F8
-	bl func_0203BD84
+	bl ButtonList_FindById
 	mov r1, #1
-	bl func_0203C044
+	bl Button_SetHighlighted
 	pop {r3, pc}
 	.global ov00_data_022012F8
 ov00_data_022012F8: @ 0x022012F8

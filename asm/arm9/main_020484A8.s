@@ -8989,7 +8989,7 @@ func_0204F39C: @ 0x0204F39C
 func_0204F3A8: @ 0x0204F3A8
 	push {r4, lr}
 	mov r4, r0
-	bl func_02037D0C
+	bl Player_Construct
 	add r1, r4, #0x2c8
 	mov r0, #0
 	mov r2, #8
@@ -9009,9 +9009,9 @@ func_0204F3DC: @ 0x0204F3DC
 	bl Player_ClearGameFields
 	add r0, r4, #4
 	mov r1, #0
-	bl func_0203C324
+	bl Chara_AllocVramAndLoad
 	add r0, r4, #4
-	bl func_0203D140
+	bl Chara_SetDefaultPitch
 	mov r0, #0xe00
 	bl Mem_AllocRounded
 	cmp r0, #0

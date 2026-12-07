@@ -886,8 +886,8 @@ ov01_data_022259E0: @ 0x022259E0
 ov01_data_022259E4: @ 0x022259E4
 	.word 0x04000008
 
-	arm_func_start ov01_func_022259E8
-ov01_func_022259E8: @ 0x022259E8
+	arm_func_start Tour_PickTour
+Tour_PickTour: @ 0x022259E8
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	ldr r4, ov01_data_02225E08
@@ -1296,8 +1296,8 @@ ov01_data_02225F44: @ 0x02225F44
 ov01_data_02225F48: @ 0x02225F48
 	.word 0x02239012
 
-	arm_func_start ov01_func_02225F4C
-ov01_func_02225F4C: @ 0x02225F4C
+	arm_func_start Tour_ShowGuideTalk
+Tour_ShowGuideTalk: @ 0x02225F4C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov r3, #0
@@ -1711,7 +1711,7 @@ Park_AskPlayerName: @ 0x02226424
 	add r3, r3, #1
 	cmp r3, #2
 	blt .L_0222649C
-	bl ov01_func_0222A4A0
+	bl SceneParkWelcome_SetupGfx
 	ldr r0, ov01_data_02226B38
 	mov r2, #0
 	ldr r3, [r0, #4]
@@ -6288,7 +6288,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r3, r4, pc}
-	bl ov01_func_0222BDD0
+	bl Park_CreateSaveDataStep
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r3, r4, pc}
@@ -6448,8 +6448,8 @@ ov01_data_0222A498: @ 0x0222A498
 ov01_data_0222A49C: @ 0x0222A49C
 	.word 0x04000540
 
-	arm_func_start ov01_func_0222A4A0
-ov01_func_0222A4A0: @ 0x0222A4A0
+	arm_func_start SceneParkWelcome_SetupGfx
+SceneParkWelcome_SetupGfx: @ 0x0222A4A0
 	push {r3, lr}
 	ldr r1, ov01_data_0222A550
 	mov r0, #0
@@ -6472,7 +6472,7 @@ ov01_func_0222A4A0: @ 0x0222A4A0
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_0222A560
+	bl SceneParkWelcome_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -6491,8 +6491,8 @@ ov01_func_0222A4A0: @ 0x0222A4A0
 	ldr r0, ov01_data_0222A55C
 	bl func_02042BE4
 	bl ov01_func_0222B46C
-	bl ov01_func_0222A5F0
-	bl ov01_func_0222AC50
+	bl SceneParkWelcome_LoadMainGfx
+	bl SceneParkWelcome_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_0222A550
 ov01_data_0222A550: @ 0x0222A550
@@ -6507,8 +6507,8 @@ ov01_data_0222A558: @ 0x0222A558
 ov01_data_0222A55C: @ 0x0222A55C
 	.word 0x0219F900
 
-	arm_func_start ov01_func_0222A560
-ov01_func_0222A560: @ 0x0222A560
+	arm_func_start SceneParkWelcome_SetVramBanks
+SceneParkWelcome_SetVramBanks: @ 0x0222A560
 	push {r3, lr}
 	mov r0, #3
 	bl GX_SetBankForTex
@@ -6550,8 +6550,8 @@ ov01_data_0222A5E8: @ 0x0222A5E8
 ov01_data_0222A5EC: @ 0x0222A5EC
 	.word 0x04001000
 
-	arm_func_start ov01_func_0222A5F0
-ov01_func_0222A5F0: @ 0x0222A5F0
+	arm_func_start SceneParkWelcome_LoadMainGfx
+SceneParkWelcome_LoadMainGfx: @ 0x0222A5F0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	mov r4, #0x4000000
@@ -6988,8 +6988,8 @@ ov01_data_0222AC48: @ 0x0222AC48
 ov01_data_0222AC4C: @ 0x0222AC4C
 	.word 0x0224DB84
 
-	arm_func_start ov01_func_0222AC50
-ov01_func_0222AC50: @ 0x0222AC50
+	arm_func_start SceneParkWelcome_LoadSubGfx
+SceneParkWelcome_LoadSubGfx: @ 0x0222AC50
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	ldr r2, ov01_data_0222B3D0
@@ -8383,8 +8383,8 @@ ov01_func_0222BDB8: @ 0x0222BDB8
 	bl Mem_Free
 	pop {r3, pc}
 
-	arm_func_start ov01_func_0222BDD0
-ov01_func_0222BDD0: @ 0x0222BDD0
+	arm_func_start Park_CreateSaveDataStep
+Park_CreateSaveDataStep: @ 0x0222BDD0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x68
 	ldr r1, ov01_data_0222C274
@@ -8846,7 +8846,7 @@ SceneNewMemberName_Init: @ 0x0222C330
 	bl func_0205C9B8
 	ldr r1, ov01_data_0222C4B0
 	str r0, [r1]
-	bl ov01_func_0222E7A4
+	bl SceneNewMemberName_SetupGfx
 	mov r3, #0
 	ldr r0, ov01_data_0222C4B4
 	ldr r1, ov01_data_0222C4A8
@@ -9465,7 +9465,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	bl func_020319FC
 	b .L_0222DA78
 .L_0222CBAC:
-	bl ov01_func_0222EFE4
+	bl Park_PickGender
 	b .L_0222DA78
 .L_0222CBB4:
 	ldr r0, ov01_data_0222D410
@@ -9545,7 +9545,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	bl ov01_func_02217B70
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
-	bl ov01_func_02217D04
+	bl NameInput_LoadSubGfx
 	ldr r0, ov01_data_0222D40C
 	ldr r1, ov01_data_0222D424
 	ldr r0, [r0]
@@ -9844,7 +9844,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	bl func_020319FC
 	b .L_0222DA78
 .L_0222D160:
-	bl ov01_func_0222F488
+	bl Park_PickHairstyle
 	b .L_0222DA78
 .L_0222D168:
 	ldr r0, ov01_data_0222D410
@@ -10169,7 +10169,7 @@ ov01_data_0222D488: @ 0x0222D488
 	bl func_020319FC
 	b .L_0222DA78
 .L_0222D540:
-	bl ov01_func_0222F6D8
+	bl Park_PickOutfit
 	b .L_0222DA78
 .L_0222D548:
 	ldr r0, ov01_data_0222D410
@@ -10383,7 +10383,7 @@ ov01_data_0222D488: @ 0x0222D488
 	bl func_020319A0
 	b .L_0222DA78
 .L_0222D884:
-	bl ov01_func_0222F99C
+	bl Park_ConfirmRegistration
 	b .L_0222DA78
 .L_0222D88C:
 	ldr r0, [r3, #0xac]

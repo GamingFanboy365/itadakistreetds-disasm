@@ -16,26 +16,26 @@
 	.type Mem_AllocRounded, %function
 	.set Mem_FreeThunk, 0x020323F8
 	.type Mem_FreeThunk, %function
-	.set func_02032FE4, 0x02032FE4
-	.type func_02032FE4, %function
+	.set Util_AngleBetweenXZ, 0x02032FE4
+	.type Util_AngleBetweenXZ, %function
 	.set func_02037C14, 0x02037C14
 	.type func_02037C14, %function
 	.set Player_GetSquare, 0x02038A74
 	.type Player_GetSquare, %function
-	.set func_0203CBA0, 0x0203CBA0
-	.type func_0203CBA0, %function
-	.set func_0203CC64, 0x0203CC64
-	.type func_0203CC64, %function
-	.set func_0203CDCC, 0x0203CDCC
-	.type func_0203CDCC, %function
-	.set func_0203D770, 0x0203D770
-	.type func_0203D770, %function
-	.set func_0203D860, 0x0203D860
-	.type func_0203D860, %function
-	.set func_0203DB5C, 0x0203DB5C
-	.type func_0203DB5C, %function
-	.set func_0203DC68, 0x0203DC68
-	.type func_0203DC68, %function
+	.set Chara_SetMotion, 0x0203CBA0
+	.type Chara_SetMotion, %function
+	.set Chara_GetMotionLength, 0x0203CC64
+	.type Chara_GetMotionLength, %function
+	.set Chara_TurnAndMoveTo, 0x0203CDCC
+	.type Chara_TurnAndMoveTo, %function
+	.set ModelVram_LoadModelEntry, 0x0203D770
+	.type ModelVram_LoadModelEntry, %function
+	.set ModelVram_ReleaseModel, 0x0203D860
+	.type ModelVram_ReleaseModel, %function
+	.set ModelAnim_LoadPackEntry, 0x0203DB5C
+	.type ModelAnim_LoadPackEntry, %function
+	.set ModelAnim_Free, 0x0203DC68
+	.type ModelAnim_Free, %function
 	.set func_0203F8F8, 0x0203F8F8
 	.type func_0203F8F8, %function
 	.set func_02042D18, 0x02042D18

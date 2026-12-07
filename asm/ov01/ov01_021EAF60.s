@@ -667,8 +667,8 @@ ov01_data_021EB7C4: @ 0x021EB7C4
 ov01_data_021EB7C8: @ 0x021EB7C8
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_021EB7CC
-ov01_func_021EB7CC: @ 0x021EB7CC
+	arm_func_start SceneWfcConnect_SetupGfx
+SceneWfcConnect_SetupGfx: @ 0x021EB7CC
 	push {r3, lr}
 	ldr r1, ov01_data_021EB90C
 	mov r0, #0
@@ -746,8 +746,8 @@ ov01_func_021EB7CC: @ 0x021EB7CC
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl ov01_func_021EBEA8
-	bl ov01_func_021EB920
-	bl ov01_func_021EBC20
+	bl SceneWfcConnect_LoadMainGfx
+	bl SceneWfcConnect_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_021EB90C
 ov01_data_021EB90C: @ 0x021EB90C
@@ -765,8 +765,8 @@ ov01_data_021EB918: @ 0x021EB918
 ov01_data_021EB91C: @ 0x021EB91C
 	.word 0x00005780
 
-	arm_func_start ov01_func_021EB920
-ov01_func_021EB920: @ 0x021EB920
+	arm_func_start SceneWfcConnect_LoadMainGfx
+SceneWfcConnect_LoadMainGfx: @ 0x021EB920
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x50
 	mov r3, #0x4000000
@@ -1000,8 +1000,8 @@ ov01_data_021EBC18: @ 0x021EBC18
 ov01_data_021EBC1C: @ 0x021EBC1C
 	.word 0x02246780
 
-	arm_func_start ov01_func_021EBC20
-ov01_func_021EBC20: @ 0x021EBC20
+	arm_func_start SceneWfcConnect_LoadSubGfx
+SceneWfcConnect_LoadSubGfx: @ 0x021EBC20
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	ldr ip, ov01_data_021EBE30
@@ -1619,7 +1619,7 @@ Comm_AskDisconnect: @ 0x021EC33C
 	ldr r0, ov01_data_021EC5F8
 	str r8, [r1, #0x1a8]
 	ldr r4, [r1, #0x78]
-	bl ov01_func_021DDC84
+	bl GridCursor_Update
 	cmp r0, #0x7f
 	bne .L_021EC4AC
 	ldr r0, ov01_data_021EC5FC
@@ -1737,7 +1737,7 @@ Comm_AskDisconnect: @ 0x021EC33C
 	mov r4, #0
 	sub r3, r1, #3
 	str r4, [sp, #4]
-	bl ov01_func_021DDC6C
+	bl GridCursor_Init
 	mov r0, #0x1f
 	bl ov01_func_021E99F0
 	mov r0, r4
@@ -1993,7 +1993,7 @@ SceneShop_Init: @ 0x021EC804
 	add r3, r3, #1
 	cmp r3, #2
 	blt .L_021EC8C0
-	bl ov01_func_021EE878
+	bl SceneShop_SetupGfx
 	ldr r0, ov01_data_021ECDBC
 	ldr r1, ov01_data_021ECDA8
 	ldr r0, [r0, #0x864]
@@ -2990,7 +2990,7 @@ Shop_Welcome: @ 0x021ECDF4
 	strh r1, [r0, #0x1e]
 	b .L_021EE518
 .L_021ED55C:
-	bl ov01_func_021F3EE0
+	bl Shop_MenuInput
 	b .L_021EE518
 .L_021ED564:
 	ldr r1, [r3, #0x418]
@@ -3072,15 +3072,15 @@ Shop_Welcome: @ 0x021ECDF4
 	b .L_021EE518
 .L_021ED68C:
 	mov r0, #0
-	bl ov01_func_021CA160
+	bl SceneAvatarShop_Enter
 	b .L_021EE518
 .L_021ED698:
 	mov r0, #1
-	bl ov01_func_021CA160
+	bl SceneAvatarShop_Enter
 	b .L_021EE518
 .L_021ED6A4:
 	mov r0, #2
-	bl ov01_func_021CA160
+	bl SceneAvatarShop_Enter
 	b .L_021EE518
 .L_021ED6B0:
 	ldr r1, [r3, #0x418]
@@ -3115,7 +3115,7 @@ Shop_Welcome: @ 0x021ECDF4
 	strpl r0, [r3, #0x3d8]
 	b .L_021EE518
 .L_021ED728:
-	bl ov01_func_021F27C0
+	bl Park_DataMenuInput
 	b .L_021EE518
 .L_021ED730:
 	ldr r1, [r3, #0x418]
@@ -3197,25 +3197,25 @@ Shop_Welcome: @ 0x021ECDF4
 	bl SceneScore2_Enter
 	b .L_021EE518
 .L_021ED82C:
-	bl ov01_func_021D63E8
+	bl SceneItemCollection_Enter
 	b .L_021EE518
 .L_021ED834:
 	mov r0, #0
-	bl ov01_func_021D8974
+	bl SceneCollectionOther_Enter
 	b .L_021EE518
 .L_021ED840:
 	mov r0, #1
-	bl ov01_func_021D8974
+	bl SceneCollectionOther_Enter
 	b .L_021EE518
 .L_021ED84C:
 	mov r0, #2
-	bl ov01_func_021D8974
+	bl SceneCollectionOther_Enter
 	b .L_021EE518
 .L_021ED858:
-	bl ov01_func_021F2AD8
+	bl Park_RecordsMenuInput
 	b .L_021EE518
 .L_021ED860:
-	bl ov01_func_021F2CA4
+	bl Park_CollectionMenuInput
 	b .L_021EE518
 .L_021ED868:
 	ldr r1, [r3, #0x418]
@@ -3490,7 +3490,7 @@ Shop_Welcome: @ 0x021ECDF4
 	str r1, [r0, #0x3d8]
 	b .L_021EE518
 .L_021EDC6C:
-	bl ov01_func_021F2F3C
+	bl Park_CommMenuInput
 	b .L_021EE518
 .L_021EDC74:
 	ldr r1, [r3, #0x418]
@@ -3869,7 +3869,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	strpl r0, [r3, #0x3d8]
 	b .L_021EE518
 .L_021EE11C:
-	bl ov01_func_021F408C
+	bl Park_HelpMenuInput
 	b .L_021EE518
 .L_021EE124:
 	ldr r1, [r3, #0x418]
@@ -4449,8 +4449,8 @@ ov01_data_021EE870: @ 0x021EE870
 ov01_data_021EE874: @ 0x021EE874
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_021EE878
-ov01_func_021EE878: @ 0x021EE878
+	arm_func_start SceneShop_SetupGfx
+SceneShop_SetupGfx: @ 0x021EE878
 	push {r3, lr}
 	ldr r1, ov01_data_021EE928
 	mov r0, #0
@@ -4473,7 +4473,7 @@ ov01_func_021EE878: @ 0x021EE878
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_021EE938
+	bl SceneShop_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -4492,8 +4492,8 @@ ov01_func_021EE878: @ 0x021EE878
 	ldr r0, ov01_data_021EE934
 	bl func_02042BE4
 	bl ov01_func_021EF550
-	bl ov01_func_021EE9C8
-	bl ov01_func_021EF0F0
+	bl SceneShop_LoadMainGfx
+	bl SceneShop_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_021EE928
 ov01_data_021EE928: @ 0x021EE928
@@ -4508,8 +4508,8 @@ ov01_data_021EE930: @ 0x021EE930
 ov01_data_021EE934: @ 0x021EE934
 	.word 0x0219F900
 
-	arm_func_start ov01_func_021EE938
-ov01_func_021EE938: @ 0x021EE938
+	arm_func_start SceneShop_SetVramBanks
+SceneShop_SetVramBanks: @ 0x021EE938
 	push {r3, lr}
 	mov r0, #5
 	bl GX_SetBankForTex
@@ -4551,8 +4551,8 @@ ov01_data_021EE9C0: @ 0x021EE9C0
 ov01_data_021EE9C4: @ 0x021EE9C4
 	.word 0x04001000
 
-	arm_func_start ov01_func_021EE9C8
-ov01_func_021EE9C8: @ 0x021EE9C8
+	arm_func_start SceneShop_LoadMainGfx
+SceneShop_LoadMainGfx: @ 0x021EE9C8
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x28
 	mov ip, #0x4000000
@@ -5052,8 +5052,8 @@ ov01_data_021EF0E8: @ 0x021EF0E8
 ov01_data_021EF0EC: @ 0x021EF0EC
 	.word 0x022470D4
 
-	arm_func_start ov01_func_021EF0F0
-ov01_func_021EF0F0: @ 0x021EF0F0
+	arm_func_start SceneShop_LoadSubGfx
+SceneShop_LoadSubGfx: @ 0x021EF0F0
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov01_data_021EF4F8
@@ -9043,8 +9043,8 @@ ov01_data_021F27B8: @ 0x021F27B8
 ov01_data_021F27BC: @ 0x021F27BC
 	.word 0x00007FFF
 
-	arm_func_start ov01_func_021F27C0
-ov01_func_021F27C0: @ 0x021F27C0
+	arm_func_start Park_DataMenuInput
+Park_DataMenuInput: @ 0x021F27C0
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F2AC4
@@ -9278,8 +9278,8 @@ ov01_data_021F2AD0: @ 0x021F2AD0
 ov01_data_021F2AD4: @ 0x021F2AD4
 	.word 0x00002108
 
-	arm_func_start ov01_func_021F2AD8
-ov01_func_021F2AD8: @ 0x021F2AD8
+	arm_func_start Park_RecordsMenuInput
+Park_RecordsMenuInput: @ 0x021F2AD8
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F2C90
@@ -9414,8 +9414,8 @@ ov01_data_021F2C9C: @ 0x021F2C9C
 ov01_data_021F2CA0: @ 0x021F2CA0
 	.word 0x00007FFF
 
-	arm_func_start ov01_func_021F2CA4
-ov01_func_021F2CA4: @ 0x021F2CA4
+	arm_func_start Park_CollectionMenuInput
+Park_CollectionMenuInput: @ 0x021F2CA4
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F2F24
@@ -9607,8 +9607,8 @@ ov01_data_021F2F34: @ 0x021F2F34
 ov01_data_021F2F38: @ 0x021F2F38
 	.word 0x00007FFF
 
-	arm_func_start ov01_func_021F2F3C
-ov01_func_021F2F3C: @ 0x021F2F3C
+	arm_func_start Park_CommMenuInput
+Park_CommMenuInput: @ 0x021F2F3C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F318C

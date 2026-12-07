@@ -2659,3 +2659,315 @@ arm9 020AE0AC CPSi_big_sub                         # [A] pokediamond SSL_biginte
 arm9 020AE164 CPSi_big_negate                      # [A] pokediamond SSL_biginteger.s, 19 insns
 arm9 020AE220 CPSi_big_add                         # [A] pokediamond SSL_biginteger.s, 43 insns
 arm9 020AE2CC CPSi_big_sign                        # [A] pokediamond SSL_biginteger.s, 17 insns
+
+
+# --- Chara (0x148 bytes, at player +4; also created by ov01/ov02): id < 0x19 loads a model from the 0x90-byte table
+#     0x020B4B04 (+0 arc path, +4 model pack index, +5 index in alt-model mode, +6+motion anim index, +0x21 face pack
+#     index, +0x24+motion*4 face seq); id >= 0x19 uses the Avatar at +0x144.
+#     +0 draw mode (1 world, 2 fixed camera), +4 id, +8/+0xC requested motion/end mode, +0x10/+0x14/+0x18 position,
+#     +0x1C angle, +0x1E target angle, +0x20 tint RGB555, +0x24/+0x28 move timer/duration, +0x2C..+0x34 move target,
+#     +0x38..+0x40 move step, +0x44/+0x48/+0x4C/+0x50 face seq start/entry/timer/entry end, +0x54 face image,
+#     +0x58 face file, +0x5C/+0x60 "facetex0" tex/pltt VRAM addr, +0x64..+0x78 saved colour channels,
+#     +0x7C/+0x80 tex/pltt VRAM addr, +0x84/+0x88 tex/pltt size, +0x8C current motion, +0x90 blend weight,
+#     +0x92 blend step, +0x94 held at last frame, +0x98 motion just set, +0x9C motion ended this frame, +0xA0 speed,
+#     +0xA4 end mode (0 loop, 1 hold, 2 -> motion 0, 3 -> motion 0xE), +0xA8 current anim obj, +0xAC/+0xB0 anim
+#     obj/file, +0xB4/+0xB8 previous (fading out), +0xBC/+0xC0/+0xC4 scale step/current/target, +0xC8 pitch,
+#     +0xCA..+0xD4 fixed-camera x/y/z/rotX/rotY/scale, +0xD8 alt-model flag, +0xDC/+0xE0 saved VRAM addrs,
+#     +0xE8 bit 0 forces face image 1, +0xEC render obj (+0xF0 model), +0x140 model file, +0x144 Avatar
+arm9 0203C268 Chara_Init                    # (chara, id): clears +0x24..+0x144; motions 0x7F, scale 0x666; id >= 0x19 -> Mem_AllocRounded(0x2A4) + Avatar_Init
+arm9 0203C324 Chara_AllocVramAndLoad        # (chara, queue): Chara_AllocVram + Chara_Load; Player_Init
+arm9 0203C344 Chara_Unload                  # Chara_Release(chara, 0): keeps the Avatar allocation
+arm9 0203C354 Chara_LoadDirect              # Chara_Load(chara, 0)
+arm9 0203C364 Chara_UnloadAndFreeAvatar     # Chara_Release(chara, 1)
+arm9 0203C374 Chara_Release                 # (chara, free avatar): Avatar_Unload (+ Mem_FreeThunk); else frees anims +0xAC/+0xB4, model +0x140, pool VRAM when +0xD8; Chara_FreeFace
+arm9 0203C41C Chara_Update                  # applies the +8 motion request, steps anim by +0xA0 with end modes, face seq, blend +0x90, turn +0x1C toward +0x1E, scale, MoveTo step
+arm9 0203C73C Chara_Draw                    # mode 1: rotate +0x1C (and +0xC8 unless motion 1), translate +0x10, scale +0xC0, Avatar_Draw or NNS_G3dDraw(+0xEC); mode 2: Chara_DrawFixedCamera
+arm9 0203C868 Chara_DrawFixedCamera         # saves 0x021BF3FC, own projection + Gfx_LookAt (0x020B7300/730C), draws at (+0xCA, 0xC0 - +0xCC, +0xCE) rot +0xD0/+0xD2 scale +0xD4, restores
+arm9 0203CBA0 Chara_SetMotion               # (chara, motion, end mode): Avatar_SetMotion/GetFaceSeq, else Chara_LoadMotion(arc, entry[6+motion]) + Chara_StartFaceSeq; speed 0x2000 for motions 4-5
+arm9 0203CC64 Chara_GetMotionLength         # anim frame count << 12 / speed +0xA0
+arm9 0203CC84 Chara_FreeMotionSlot          # (chara, &{anim, file}): removes anim (Avatar_RemoveBodyAnim / func_0205EB28), clears +0xA8 if current, frees both
+arm9 0203CCF0 Chara_FreeMotions             # Chara_FreeMotionSlot on +0xAC and +0xB4; Avatar_FreeBodyMotion
+arm9 0203CD10 Chara_LoadMotion              # (chara, path, index, render obj): +0xAC/+0xB0 -> +0xB4/+0xB8 for blending; pack entry -> +0xB0, anim obj -> +0xAC = +0xA8
+arm9 0203CDCC Chara_TurnAndMoveTo           # (chara, x, y, z, frames): +0x1C = +0x1E = Util_AngleBetweenXZ from (+0x10, +0x18) to (x, z); Chara_MoveTo
+arm9 0203CE1C Chara_MoveTo                  # (chara, x, y, z, frames): target +0x2C..+0x34, step = delta / frames, timer +0x24 = 0, +0x28 = frames
+arm9 0203CE90 Chara_FindFaceTexture         # (chara, tex): dict lookup of "facetex0" -> +0x5C tex VRAM addr, +0x60 pltt VRAM addr
+arm9 0203CF04 Chara_StartFaceSeq            # (chara, seq, force): +0x44/+0x48 = seq, timer 0; image 1 when [0x0219F5EC] or +0xE8 bit 0; Chara_SetFaceImage on change or force
+arm9 0203CF88 Chara_LoadFace                # (chara, path, index): Chara_FreeFace, pack entry (align 4) -> +0x58; Avatar_LoadFace
+arm9 0203D010 Chara_FreeFace                # Mem_Free(+0x58)
+arm9 0203D034 Chara_SetFaceImage            # (chara, image): face file offsets [2i]/[2i+1] -> func_0203132C 0x1000 bytes at +0x5C, func_02031390 0x200 bytes at +0x60
+arm9 0203D074 Chara_SetTint                 # (chara, rgb555): +0x20; Avatar_SetTint, else saved colours +0x64..+0x78 * c >> 5 -> func_020628A0 / func_02062920 on +0xF0
+arm9 0203D140 Chara_SetDefaultPitch         # +0xC8 = -0x1800 (ids 0x16-0x18: -0x2000); Player_Init
+arm9 0203D178 Chara_ChangeId                # (chara, id): Chara_UnloadAndFreeAvatar, +4 = id, Chara_Load(1)
+arm9 0203D19C Chara_SetAltModel             # (chara, on): if +0xD8 changes: unload; on: tex 0x6000/pltt 0x600 from the ModelVram pools, old addrs -> +0xDC/+0xE0; off: restore; Chara_Load(1)
+arm9 0203D254 Chara_PlayAvatarOtherSe       # Avatar_PlayOtherPartSe when +0x144 is set
+arm9 0203D26C Chara_AllocVram               # tex 0x9000/pltt 0xE00 (ids 0x16-0x18 smaller) via fn ptrs 0x020BF9AC/0x020BF9B4 -> +0x7C/+0x80
+arm9 0203D314 Chara_Load                    # (chara, queue): Avatar_Load(0x021BA810+(id-0x19)*0x34+0x20) or arc entry +4 (+5 when +0xD8) -> +0x140, face, textures, render obj +0xEC; SetMotion(0 or 0x13)
+arm9 0203D4A0 Chara_SetupModelTextures      # (chara, file, queue): tex/pltt keys from +0x7C/+0x84, +0x80/+0x88; queued (func_0203132C/func_02031390) or direct
+arm9 0203D5B4 Chara_ReleaseModelTextures    # (chara, file): func_0205F1B4, NNS_G3dPlttReleasePlttKey, NNS_G3dTexReleaseTexKey
+arm9 02037D0C Player_Construct              # (player, owner index, chara id): Chara_Init(+4, id), clears +0x160..+0x1D7, +0x160 = index, +0x180 = id < 0x19, +0x2C4 = 0
+arm9 02037E8C Player_Free                   # deletes +0x2C4 through its vtable +4, Chara_UnloadAndFreeAvatar(+4)
+arm9 02037ED4 Player_UpdateChara            # Chara_Update(+4); SceneBoard_Update
+# --- ModelVram (0x2BC bytes, global 0x0219F5FC): +0/+4 tex base/size, +8/+0xC pltt base/size, +0x10/+0x14
+#     eff_data.bin anim files, +0x18/+0x1C model file/bound flag, +0x20 tex VramPool, +0x16C pltt VramPool.
+#     VramPool (0x14C): +4 20 nodes {prev, next, addr, size:20 | bit 20 used}, +0x144 free nodes, +0x148 blocks.
+arm9 0203D62C ModelVram_Init                # (mv, tex size, pltt size): VRAM via fn ptrs 0x020BF9AC/0x020BF9B4, ModelVram_InitPools
+arm9 0203D6B8 ModelVram_LoadEffResources    # eff_data.bin entry 0x36 -> +0x18 (unbound), entries 0x37/0x38 -> +0x10/+0x14; SceneBoard_Init
+arm9 0203D6F0 ModelVram_FreeEffResources    # frees +0x10/+0x14, ModelVram_ReleaseBoundModel(+0x18, free)
+arm9 0203D720 ModelVram_InitPools           # VramPool_Init(+0x20, tex base, size), VramPool_Init(+0x16C, pltt base, size)
+arm9 0203D748 ModelVram_LoadModelFile       # (mv, path): ModelVram_LoadFileRaw + ModelVram_BindModel(queue 1)
+arm9 0203D770 ModelVram_LoadModelEntry      # (mv, path, index): ModelVram_LoadPackEntryRaw + ModelVram_BindModel(queue 1)
+arm9 0203D798 ModelVram_LoadEffModel        # (mv, index): ModelVram_LoadModelEntry("Effect/eff_data.bin")
+arm9 0203D7B0 ModelVram_LoadFileRaw         # (mv, path): File_LoadToHeapAligned(path, 0x10)
+arm9 0203D7C4 ModelVram_LoadPackEntryRaw    # (mv, path, index): FS_OpenFile + func_020324D8(align 0x10)
+arm9 0203D824 ModelVram_LoadEffEntryRaw     # (mv, index): ModelVram_LoadPackEntryRaw("Effect/eff_data.bin")
+arm9 0203D83C ModelVram_BindIfUnbound       # (mv, &{file, bound}): bound = 1, ModelVram_BindModel
+arm9 0203D860 ModelVram_ReleaseModel        # (mv, &file, free): ModelVram_UnbindModel, optional Mem_Free + clear
+arm9 0203D898 ModelVram_ReleaseBoundModel   # (mv, &{file, bound}, free): only when bound; clears bound
+arm9 0203D8E8 ModelVram_RebindModel         # (mv, file, queue): ModelVram_UnbindModel + ModelVram_BindModel
+arm9 0203D914 ModelVram_BindModel           # (mv, file, queue): tex/pltt sizes -> ModelVram_AllocTex/AllocPltt keys, queued or direct load
+arm9 0203DA24 ModelVram_UnbindModel         # (mv, file): releases tex/pltt keys, ModelVram_FreeTex/FreePltt
+arm9 0203DAB0 ModelVram_AllocTex            # (mv, size): VramPool_Alloc(+0x20) -> tex key (addr >> 3 | size >> 4 << 16)
+arm9 0203DAD4 ModelVram_AllocPltt           # (mv, size): VramPool_Alloc(+0x16C) -> pltt key (size >> 3 << 16)
+arm9 0203DAF8 ModelVram_FreeTex             # VramPool_Free(+0x20, addr)
+arm9 0203DB08 ModelVram_FreePltt            # VramPool_Free(+0x16C, addr)
+arm9 0203DB18 ModelAnim_LoadFile            # (robj, path, &file, &anim, tex file): ModelAnim_LoadFileTo + ModelAnim_Create(index 0)
+arm9 0203DB5C ModelAnim_LoadPackEntry       # (robj, path, index, &file, &anim, tex file): ModelAnim_LoadPackEntryTo + ModelAnim_Create(0)
+arm9 0203DB98 ModelAnim_LoadEffEntry        # (robj, index, &file, &anim, tex file): ModelAnim_LoadPackEntry("Effect/eff_data.bin")
+arm9 0203DBD0 ModelAnim_Create              # (robj, index, &file, &anim, tex file): func_02046664(file, index, robj+4 model, tex) -> anim, func_0205EA3C(robj, anim)
+arm9 0203DC08 ModelAnim_LoadFileTo          # (path, &out): func_020465E0 when path != 0
+arm9 0203DC24 ModelAnim_LoadPackEntryTo     # (path, index, &out): func_020465F0 when path != 0
+arm9 0203DC40 ModelAnim_LoadEffEntryTo      # (index, &out): eff_data.bin entry when index < 0xA7
+arm9 0203DC68 ModelAnim_Free                # (robj, &anim, &file): ModelAnim_Remove + ModelAnim_FreeFile
+arm9 0203DC80 ModelAnim_Remove              # (robj, &anim): func_0205EB28, func_020466D0, clear
+arm9 0203DCAC ModelAnim_FreeFile            # (&file): func_02046650, clear
+arm9 0203DCC8 VramPool_Init                 # (pool, base, size): one free block, 19 spare nodes
+arm9 0203DD48 VramPool_Alloc                # (pool, size): first unused block >= size, split, marks bit 20; returns addr
+arm9 0203DE18 VramPool_Free                 # (pool, addr): clears bit 20, merges with unused neighbours
+arm9 0203DF10 VramPool_LinkAfter            # (pool, block, new): list insert
+arm9 0203DF2C VramPool_RemoveBlock          # unlinks (head +0x148), VramPool_PutNode
+arm9 0203DF50 VramPool_GetNode              # pops +0x144, clears 0x10 bytes
+arm9 0203DF84 VramPool_PutNode              # pushes onto +0x144
+# --- ButtonList (0x137C bytes; globals 0x0219CEF0 main, 0x0219E26C; the "System menu object" in asset_rules.txt):
+#     +0 engine, +4 sprite priority, +8 part flags, +0x10..+0x1C knce/knch files (trans_info_memu, v64_menu_1,
+#     trans_short_cut, trans_menu_2), +0x20/+0x24 OBJ VRAM range, +0x28 VRAM cursor, +0x38 30 items of 0xA4, +0x1370 list.
+#     Item: +0 sprite, +0x38 overlay sprite, +0x70 kind, +0x74/+0x78 x/y fx, +0x7C/+0x7E w/h, +0x82 group,
+#     +0x84 flags (1 hidden, 2 auto-release, 0x10 disabled, 0x40/0x80 overlay, 0x800 hit rect), +0x88 pressed,
+#     +0x8C highlighted, +0x90 release timer, +0x94 id, +0x98 owner list
+arm9 0203B4BC ButtonList_Init               # (list, engine, VRAM bytes, priority): clears 0x38, reserves OBJ VRAM, ButtonList_Reset
+arm9 0203B52C ButtonList_LoadParts          # (list, flags 1/2/4/8): loads or frees the four /sys/obj parts
+arm9 0203B684 ButtonList_FreeParts          # Mem_Free +0x10..+0x1C
+arm9 0203B6F0 ButtonList_Reset              # NNS_FndInitList(+0x1370, 0x9C), all 30 items free, cursor = +0x20
+arm9 0203B73C ButtonList_Add                # (list, x | y << 16, kind, flags, id, group): size/part by kind, sprites, flag 0x800 -> HitRect_Add
+arm9 0203BB30 ButtonList_Remove             # (list, item): func_0205BED0 unlink, +0x98 = 0
+arm9 0203BB54 ButtonList_Update             # flag-2 pressed items: timer -= 2, at 0 Button_Release
+arm9 0203BBE8 ButtonList_Draw               # non-hidden items via func_02030724, offset when pressed or highlighted, overlay sprite
+arm9 0203BD48 ButtonList_GetFreeItem        # first item with +0x98 == 0, else NULL
+arm9 0203BD84 ButtonList_FindById           # item with +0x94 == id
+arm9 0203BDD4 ButtonList_SetGroupHighlighted  # (list, group, on): Button_SetHighlighted on each item of the group
+arm9 0203BE34 ButtonList_ReleaseGroup       # Button_Release on enabled items of the group
+arm9 0203BE98 ButtonList_RemoveGroup        # ButtonList_Remove on each item of the group
+arm9 0203BEFC MenuPal_StartAnim             # (entry, OBJ pal byte offset): MenuPal_StopAnim, PalAnimTask (src 0x020BF180+entry*8, 0x05000200+off) -> 0x0219EEF0+0x6F8
+arm9 0203BF58 MenuPal_StopAnim              # task at 0x0219EEF0+0x6F8: func_02042D38(0x0219F900, task), clear
+arm9 0203BF8C MenuPal_SetColour             # (entry, offset): 2 bytes 0x020BF180+entry*8 -> 0x05000200+offset
+arm9 0203BFB0 Button_SetEnabled             # (item, on): off unhighlights/releases, flag 0x10, palette 2; on clears; HitRect_SetEnabled(+0x94, on)
+arm9 0203C024 Button_SetFlags               # (item, clear, set) on +0x84
+arm9 0203C044 Button_SetHighlighted         # (item, on): on clears the group in 0x0219CEF0 and 0x0219E26C first; +0x8C, cells
+arm9 0203C1A4 Button_Press                  # unless disabled: ButtonList_ReleaseGroup, +0x88 = 1, pressed cell, flag 2 -> timer 8
+arm9 0203C214 Button_Release                # unless disabled: +0x88 = 0, normal cell unless highlighted
+arm9 02032CE8 HitRect_Reset                 # 0x0219C6E0 +0x288 count = 0, +0x29C = 0
+arm9 02032D00 HitRect_Add                   # (x, y, w, h, id, arg): 0x14-byte entry at 0x0219C710: x, y, x+w, y+h, +8 id, +0xC enabled 1, +0x10 arg
+arm9 02032DA0 HitRect_SetEnabled            # (id, on): +0xC of every entry with +8 == id
+arm9 02033078 Util_AngleStepToward          # (angle, target, step): u16 angle moved by <= step the short way
+arm9 02032FE4 Util_AngleBetweenXZ           # (x0, z0, x1, z1): func_02002C90(x1 - x0, -(z1 - z0))
+
+# ===== ov01: avatar shop, collections, item trade, map select, park hub menus, scene graphics setup =====
+# --- ov01 avatar (dress-up) shop screens: /Other_scene/shop files; hub menu S6-S9 (ov01_func_021F3EE0 shows S6+cursor)
+#     picks SceneAvatarShop_Enter(0 buy / 1 sell / 2 dress up). Each mode is an object with a 4-entry vtable
+#     (init, update, callback8, exit) called by the scene callbacks; Update returns to SceneShop_Enter(10/11/12).
+ov01 021CA160 SceneAvatarShop_Enter          # (mode) Scene_SetNext; called from Shop_Welcome with mode 0/1/2
+ov01 021CA190 SceneAvatarShop_Init           # mode 0: AvatarShopBuy_Construct, 1: AvatarShopSell_Construct, 2: AvatarShopDressUp_Construct; stored at 0x02244D60; vtable[0]
+ov01 021CA248 SceneAvatarShop_Update         # AvatarShop_CheckDone -> fade, SceneShop_Enter(10/11/12 by mode), SE 0x90; else vtable[1]
+ov01 021CA2FC SceneAvatarShop_Callback8      # vtable[2]
+ov01 021CA328 SceneAvatarShop_Exit           # vtable[3], Mem_FreeThunk
+ov01 021CA368 AvatarShop_MakeFilePath        # (obj, out, kind 0 obj/1 bg, n, ext idx) sprintf "%s/shop_%s_%02d%s" with "/Other_scene/shop"
+ov01 021CA414 AvatarShop_SetVramBanks        # Vram_DisableAllBanks, GX_SetBankFor* main and sub, graphics modes
+ov01 021CA684 AvatarShop_SetupGfx            # shared by the three modes' init: AvatarShop_SetVramBanks, OBJ VRAM setup
+ov01 021CA9B4 AvatarShop_LoadSubGfx          # shop_bg/obj files (AvatarShop_MakeFilePath) to the sub engine (G2S_GetBG0/BG2CharPtr)
+ov01 021CB09C AvatarShop_LoadPartsData       # (obj, kind) File_LoadToHeap("/GeneralData/avatar_shop_%s.bin", head/body/item/other)
+ov01 021CB158 AvatarShop_ConstructBase       # vtable 0x0223C3E4; clears +4..+0x9C
+ov01 021CB1CC AvatarShop_CheckDone           # +0x20 set: copies the 8 bytes at 0x02244D68 to 0x021BBCA4 (ov01_func_021D04B8), returns 1
+ov01 021CB558 AvatarShop_LoadLineup          # (obj, a, b) File_LoadToHeap("GeneralData/shop_lineup%d_%d.bin")
+ov01 021CCE40 AvatarShopBuy_Construct        # mode 0; vtable 0x0223C494
+ov01 021CCEF4 AvatarShopBuy_Init             # vtable[0]: AvatarShop_SetupGfx, AvatarShop_LoadSubGfx, AvatarShopBuy_LoadMainGfx
+ov01 021CCF30 AvatarShopBuy_Update           # vtable[1]; runs AvatarShopBuy_ConfirmPurchase
+ov01 021CB940 AvatarShopBuy_ConfirmPurchase  # S10 buy {item}?, S11 cannot hold more, S12 not enough coins, S13 thanks, S14 wear it now?
+ov01 021CC44C AvatarShopBuy_LoadMainGfx      # main engine BG1-3 (G2_GetBG1/2/3CharPtr), AvatarShop_LoadPartsData
+ov01 021CFBFC AvatarShopSell_Construct       # mode 1; vtable 0x0223C4C4
+ov01 021CFCB8 AvatarShopSell_Init            # vtable[0]: AvatarShop_SetupGfx, AvatarShop_LoadSubGfx, AvatarShopSell_LoadMainGfx
+ov01 021CFCEC AvatarShopSell_Update          # vtable[1]; runs AvatarShopSell_ConfirmSale
+ov01 021CE630 AvatarShopSell_ConfirmSale     # S15 sell {item}?, S16/S17 it is equipped, sell anyway?, S18/S19 change clothes first
+ov01 021CF09C AvatarShopSell_LoadMainGfx     # main engine BG1-3, AvatarShop_LoadPartsData
+ov01 021CCFC0 AvatarShopDressUp_Construct    # mode 2 (third shop entry, S8); vtable 0x0223C4AC
+ov01 021CE2A0 AvatarShopDressUp_Init         # vtable[0]: AvatarShop_SetupGfx, AvatarShop_LoadSubGfx, AvatarShopDressUp_LoadMainGfx
+ov01 021CE2F0 AvatarShopDressUp_Update       # vtable[1]
+ov01 021CD898 AvatarShopDressUp_LoadMainGfx  # main engine BG2/BG3
+# --- message window used by the shop / collection / item trade screens (0x460 bytes): +0x15C MsgPanel, +0x2F0 TextBox
+ov01 021D1484 MsgWin_Construct               # (win, a, b): 4 x 0x4C entries at +0x2C, MsgPanel_Construct(+0x15C), TextBox_Construct(+0x2F0); +0x10/+0x14 = a/b
+ov01 021D14F0 MsgWin_Destruct                # TextBox_Destruct, MsgPanel_Destruct
+ov01 021D1528 MsgWin_InitPanel               # MsgPanel_Init(+0x15C) with x/y/w/h stored *8 at +0..+0xC
+ov01 021D15B0 MsgWin_InitTextBox             # TextBox_Init(+0x2F0); x/y stored *8 at +0/+4
+ov01 021D1610 MsgWin_ShowMsg                 # (win, msg_id, kind +0x1C, arg, [sp] typed): MsgPanel_ShowTypedMsg / MsgPanel_ShowMsg, +0x24 = 1, +0x28 = 0
+ov01 021D1674 MsgWin_PrintMsg                # (win, msg_id, arg): TextBox_PrintMsg(+0x2F0) at (+0>>3, +4>>3), scheme 0x7F
+ov01 021D16CC MsgWin_Draw                    # while +0x20: func_0205264C(+0x15C, +0x10, +0x14, +0x18)
+ov01 021D1718 MsgWin_Update                  # MsgPanel_CheckDone; kind 1 reads the yes/no choice (func_0205287C) into +0x24; +0x28 = done
+ov01 021D10D4 Gfx_LoadObjPaletteFile         # (engine 1 = main, path): File_LoadToHeap, GX_LoadOBJPltt / GXS_LoadOBJPltt 0x200 bytes, Mem_Free
+# --- item trade (Comm_ItemTradeChoice -> SceneItemTrade; files /Other_scene/avatar_select)
+ov01 021D1D50 SceneItemTrade_Enter           # Scene_SetNext; pointer stored by Comm_ItemTradeChoice
+ov01 021D1D80 SceneItemTrade_Init            # ItemTrade_Construct (0xDC bytes) at 0x02244E20+4, ItemTrade_SetupGfx
+ov01 021D1DC8 SceneItemTrade_Update          # ItemTrade_IsDone -> fade, SceneAvatarTradeWf_Enter(1) or SceneAvatarTradeWl_Enter(1) by 0x021BF238 vtable +0x48 == 1; ItemTrade_Update
+ov01 021D1E54 SceneItemTrade_Callback8       # tail-calls ov01_func_021D2190
+ov01 021D1E6C SceneItemTrade_Exit            # ov01_func_021D21D8, ov01_func_021D1F04, Mem_FreeThunk
+ov01 021D1EA4 ItemTrade_Construct            # (obj, scene id): clears 0xDC bytes, +0xB0 = id
+ov01 021D1F64 ItemTrade_IsDone               # +0xC bit 0x10
+ov01 021D1F78 ItemTrade_SetupGfx             # ItemTrade_SetVramBanks, OBJ VRAM, ItemTrade_LoadMainGfx, ItemTrade_LoadSubGfx
+ov01 021D226C ItemTrade_SetVramBanks         # Vram_DisableAllBanks, GX_SetBankFor* main and sub
+ov01 021D2440 ItemTrade_LoadMainGfx          # G2_GetBG0/BG1CharPtr
+ov01 021D261C ItemTrade_LoadSubGfx           # G2S_GetBG0CharPtr
+ov01 021D211C ItemTrade_Update               # unless done: ItemTrade_RunExchange, then drawing helpers
+ov01 021D4E30 ItemTrade_RunExchange          # state machine: W113 pick items to give, W114, W83, W86, W87, W145-W150 confirm, W88-W92 results, W157, C36/C37 save, W119 partner lost
+ov01 021D5BB8 ItemTrade_SelectItem           # W82 when the picked item is being worn (SE 0x94, state 4), else adds it (state 3)
+ov01 021D5C70 ItemTrade_EndSelection         # nothing picked: W85 give nothing? (state 6); else +0xC |= 0x20, state 9
+ov01 021D5CEC ItemTrade_AskConfirmGive       # count +0x12 == 0: W85 (state 6), else W86 give these? (state 5)
+# --- items collection (hub data menu entry C14): /Other_scene/collection colle_%s_04_%02d, avatar parts
+ov01 021D63E8 SceneItemCollection_Enter      # Scene_SetNext; called from Shop_Welcome
+ov01 021D641C SceneItemCollection_Init       # ItemColle_Construct (0x538 bytes) at 0x02244E3C, ItemColle_SetupGfx
+ov01 021D6460 SceneItemCollection_Update     # ItemColle_IsDone -> fade, SceneShop_Enter(0x18), SE 0x90; else ItemColle_Update
+ov01 021D64C8 SceneItemCollection_Callback8  # ov01_func_021D67E4
+ov01 021D64E0 SceneItemCollection_Exit       # ov01_func_021D6810, ItemColle_Destruct, Mem_FreeThunk
+ov01 021D6518 ItemColle_Construct            # 6 x 0x4C entries at +0x14, 7 at +0x1DC
+ov01 021D65C0 ItemColle_Destruct
+ov01 021D65FC ItemColle_IsDone               # +0xC bit 0x40
+ov01 021D6610 ItemColle_SetupGfx             # ItemColle_SetVramBanks, OBJ VRAM, ItemColle_LoadSubGfx, ItemColle_LoadMainGfx
+ov01 021D68F0 ItemColle_SetVramBanks         # Vram_DisableAllBanks, GX_SetBankFor* main and sub
+ov01 021D6B6C ItemColle_LoadSubGfx           # G2S_GetBG0/BG1/BG2CharPtr
+ov01 021D6D18 ItemColle_LoadMainGfx          # G2_GetBG1CharPtr
+ov01 021D6780 ItemColle_Update               # B sets +0xC bit 0x40
+# --- /Other_scene/colle_other collections (hub collection submenu C19-C21): mode 0 characters, 1 chance cards, 2 BGM
+ov01 021D8974 SceneCollectionOther_Enter     # (mode) Scene_SetNext; Shop_Welcome passes 0/1/2
+ov01 021D89A4 SceneCollectionOther_Init      # mode 0 ColleChara_Construct, 1 ColleChanceCard_Construct, 2 ColleBgm_Construct; stored at 0x02244E40; vtable[0]
+ov01 021D8A50 SceneCollectionOther_Update    # done -> fade, SceneShop_Enter(0x19/0x1A/0x1B by mode), SE 0x90; else vtable[1]
+ov01 021D8AF8 SceneCollectionOther_Callback8 # vtable[2]
+ov01 021D8B24 SceneCollectionOther_Exit      # vtable[3], Mem_FreeThunk
+ov01 021D8BC4 ColleOther_SetVramBanks        # Vram_DisableAllBanks, GX_SetBankFor* main and sub
+ov01 021D8E70 ColleOther_SetupGfx            # ColleOther_SetVramBanks, OBJ VRAM setup; called by every mode's init
+ov01 021D8FCC ColleOther_LoadMainGfx         # waku_loop.icl, colle_other files (ColleOther_MakeFilePath) to G2_GetBG1/BG2CharPtr
+ov01 021D9174 ColleOther_LoadSubGfx          # colle_other files (ColleOther_MakeFilePath) to G2S_GetBG0/BG2/BG3CharPtr
+ov01 021D9308 ColleOther_MakeFilePath       # (obj, out, kind, n or -1, ext idx) sprintf "%s/colle_other_%s%s" / "%s/colle_other_%s_%d%s" with "/Other_scene/colle_other"
+ov01 021D9460 ColleOther_ConstructBase       # vtable 0x0223C708
+ov01 021DBBB0 ColleChara_Construct           # mode 0; vtable 0x0223C7F8
+ov01 021DBC68 ColleChara_Init                # vtable[0]
+ov01 021DBCD8 ColleChara_Update              # vtable[1]; runs ColleChara_HandleInput
+ov01 021DA62C ColleChara_HandleInput         # P116 press A for character details
+ov01 021DA210 ColleChanceCard_Construct      # mode 1; vtable 0x0223C794
+ov01 021DA2A8 ColleChanceCard_Init           # vtable[0]
+ov01 021DA2F0 ColleChanceCard_Update         # vtable[1]; runs ColleChanceCard_HandleInput
+ov01 021D975C ColleChanceCard_HandleInput    # P117 pick a chance card to view
+ov01 0220CB4C ColleBgm_Construct             # mode 2; vtable 0x022402DC
+ov01 0220CBDC ColleBgm_Init                  # vtable[0]: Snd_StopBgm, then gfx
+ov01 0220CC2C ColleBgm_Update                # vtable[1]; runs ColleBgm_HandleInput
+ov01 0220CC9C ColleBgm_Exit                  # vtable[3]: releases the screen, Snd_PlayBgm(0x24)
+ov01 0220C1AC ColleBgm_HandleInput           # P118 press A to play; A: Snd_PlayBgm(table 0x0223702C[+0x370])
+# --- member card exchange / comm errors
+ov01 021DCAF4 Comm_StoreExchangedFriend      # WifiData_FindSlotForEntry + WifiData_SetFriendEntry, copies the partner card into the 0x70-byte record; DWC_CreateExchangeToken
+ov01 021DDC6C GridCursor_Init                # (cur, +4, +8, +0xC, [sp] +0x10 index, [sp+4] +0x14 wrap)
+ov01 021DDC84 GridCursor_Update              # D-pad moves +0x10 within columns of +8 entries (wraps when +0x14), SE 0x93
+ov01 021DDE70 AvatarTradeWl_TickTimeout      # +0x34 counts to 300 frames; then Comm_DisconnectErrorScreen unless comm vtable +0x40 reports ok
+ov01 021DDEFC AvatarTradeWl_OnCommError      # (kind, code) pointer used by SceneAvatarTradeWl_Init; Comm_DisconnectErrorScreen, except code 20 in state 0x1F -> ov01_func_021DE524(0x21)
+ov01 021E64E4 AvatarTradeWf_OnCommError      # pointer used by SceneAvatarTradeWf_Init; code 100001 -> Comm_DisconnectErrorScreen(1), else ov01_func_021E6404(0x11) + Comm_DisconnectErrorScreen
+# --- scene graphics setup: SetupGfx = Vram_DisableAndClearAll + VRAM banks + OBJ VRAM, then the Load*Gfx (engine by G2_/G2S_ calls)
+ov01 021E1858 SceneAvatarTradeWl_SetupGfx    # [0x021A81A4] == 1: LoadWaitMemberGfx + ShowDownloadPlayNotice; +0x28 == 2: LoadWaitGfx + notice; else 3D, LoadMainGfx, LoadSubGfx
+ov01 021E19F4 SceneAvatarTradeWl_LoadMainGfx # atrade_bg_u00_frame_wl / trade1, atrade_obj (G2_GetBG1/BG2CharPtr)
+ov01 021E1CA0 SceneAvatarTradeWl_LoadWaitMemberGfx  # atrade_bg_u00_wait_member.isc (main engine)
+ov01 021E1E68 SceneAvatarTradeWl_LoadWaitGfx # atrade_bg_u, msg frame (main engine); MsgPanel W22 waiting for members
+ov01 021E1FE4 SceneAvatarTradeWl_LoadSubGfx  # atrade_bg_s00 / s01_wl, v64_atrade_obj (G2S_GetBG0CharPtr)
+ov01 021E237C AvatarTradeWl_ShowDownloadPlayNotice  # TextBox + BuiltinWinFrame, prints W158 (download play differences)
+ov01 021E5450 SceneLobbyGroup_SetupGfx
+ov01 021E55A4 SceneLobbyGroup_LoadMainGfx    # lobby_bg_u, lobby_obj_anim, msg frame (G2_GetBG1/BG2CharPtr)
+ov01 021E5924 SceneLobbyGroup_LoadSubGfx     # lobby_bg_s0/s1, usage_s/usage_m (G2S_GetBG0CharPtr)
+ov01 021E80E0 SceneAvatarTradeWf_SetupGfx
+ov01 021E823C SceneAvatarTradeWf_LoadMainGfx # atrade_bg_u00_frame_wf / trade1 (G2_GetBG1/BG2CharPtr); MsgPanel W22
+ov01 021E8508 SceneAvatarTradeWf_LoadSubGfx  # atrade_bg_s00 / s01_wf (G2S_GetBG0CharPtr)
+ov01 021EB7CC SceneWfcConnect_SetupGfx
+ov01 021EB920 SceneWfcConnect_LoadMainGfx    # lobby_bg_u0/u1, msg frame (G2_GetBG1/BG2CharPtr)
+ov01 021EBC20 SceneWfcConnect_LoadSubGfx     # lobby_bg_s0/s1 (G2S_GetBG0CharPtr); TextBox W142
+ov01 021EE878 SceneShop_SetupGfx             # SceneShop_SetVramBanks, SceneShop_LoadMainGfx, SceneShop_LoadSubGfx
+ov01 021EE938 SceneShop_SetVramBanks
+ov01 021EE9C8 SceneShop_LoadMainGfx          # park_main p_bg_main, p_obj_u, save_free_win (G2_GetBG2CharPtr); P202 low battery
+ov01 021EF0F0 SceneShop_LoadSubGfx           # t_save_bg_00-02, fr_cha (G2S_GetBG0CharPtr, sub OBJ ext palette)
+ov01 021F7444 SceneMapSelect_SetupGfx        # SceneMapSelect_SetVramBanks, Comm_PickMap (main), SceneMapSelect_LoadSubGfx
+ov01 021F7520 SceneMapSelect_SetVramBanks
+ov01 021F8004 SceneMapSelect_LoadSubGfx      # fr_bg_map, common_bg, sys_s_obj (G2S_GetBG0/BG1CharPtr); TextBox P27+map (P41 hidden)
+ov01 021FCF34 SceneOpponentSelect_SetupGfx   # called by Comm_PickRemainingOpponents
+ov01 021FD044 SceneOpponentSelect_SetVramBanks
+ov01 021FD0D4 SceneOpponentSelect_LoadMainGfx  # fr_cha, fr_bg_1, wifi_wait (G2_GetBG1CharPtr, OBJ ext palette)
+ov01 021FD3B8 SceneOpponentSelect_LoadSubGfx # fr_bg_char / fr_bg_total, common_bg (G2S_GetBG0/BG1CharPtr)
+ov01 0220419C SceneFreeSlot_SetupGfx
+ov01 02204264 SceneFreeSlot_SetVramBanks
+ov01 022042F4 SceneFreeSlot_LoadMainGfx      # jun_main_bg / jun_main_obj (G2_GetBG1/BG2CharPtr); MsgPanel P66/P69/P71
+ov01 02204868 SceneFreeSlot_LoadSubGfx       # jun_sub_bg (G2S_GetBG0CharPtr); TextBox P70
+ov01 02208774 SceneRuleSettings_SetupGfx     # Comm_AskChangeRules (main), SceneRuleSettings_LoadSubGfx
+ov01 02208850 SceneRuleSettings_SetVramBanks
+ov01 0220982C SceneRuleSettings_LoadSubGfx   # fr_bg_map_s, common_bg (G2S_GetBG0/BG1CharPtr); TextBox P27+map
+ov01 0220E104 SceneScore1_SetupGfx
+ov01 0220E1B8 SceneScore1_SetVramBanks
+ov01 0220E248 SceneScore1_LoadMainGfx        # score_bg_1_*u, score_trophy (G2_GetBG1CharPtr); MsgPanel P114
+ov01 0220E980 SceneScore1_LoadSubGfx         # score_bg_1_2s/3s, score_tro_big (G2S_GetBG0CharPtr); TextBox P84+n
+ov01 02213630 SceneScore2_SetupGfx
+ov01 022136E4 SceneScore2_SetVramBanks
+ov01 02213764 SceneScore2_LoadMainGfx        # score_bg_2_*s (G2_GetBG0CharPtr)
+ov01 02213914 SceneScore2_LoadSubGfx         # score_bg_2_*u (G2S_GetBG0CharPtr); MsgPanel P115
+ov01 02217680 SceneNameInput_LoadMainGfx     # name_bg_2/3, name_sub_obj (G2_GetBG3CharPtr)
+ov01 02217D04 NameInput_LoadSubGfx           # name_bg / name_main_bg / name_main_obj (G2S_GetBG0/BG1CharPtr); shared by the name entry screens
+ov01 0222415C SceneTourMode_SetupGfx         # Tour_Welcome (main), SceneTourMode_LoadSubGfx
+ov01 02224210 SceneTourMode_SetVramBanks
+ov01 02224A04 SceneTourMode_LoadSubGfx       # tour_bg_s00-02, fr_map (G2S_GetBG0CharPtr); TextBox T15+tour
+ov01 0222A4A0 SceneParkWelcome_SetupGfx      # called by Park_AskPlayerName
+ov01 0222A560 SceneParkWelcome_SetVramBanks
+ov01 0222A5F0 SceneParkWelcome_LoadMainGfx   # save_data saved_bg_u_* (G2_GetBG1CharPtr)
+ov01 0222AC50 SceneParkWelcome_LoadSubGfx    # member_card kaiin_bg, common_bg (G2S_GetBG0/BG1CharPtr)
+ov01 0222E7A4 SceneNewMemberName_SetupGfx    # Park_AskName, SceneNewMemberName_LoadMainGfx
+ov01 0222E85C SceneNewMemberName_SetVramBanks
+ov01 0222E8F4 SceneNewMemberName_LoadMainGfx # shoki_settei shoki_bg / shoki_sub_0-2 (G2_GetBG1CharPtr)
+ov01 02232708 SceneTitle_SetupGfx
+ov01 022327B8 SceneTitle_SetVramBanks
+ov01 02232848 SceneTitle_LoadMainGfx         # title_bg_main00/01, title_obj (G2_GetBG0/BG1CharPtr)
+ov01 02232EEC SceneTitle_LoadSubGfx          # title_bg_sub00 (G2S_GetBG0CharPtr)
+ov01 02233B84 SceneCardBrowse_LoadSubGfx     # card_main_bg / card_main_obj (G2S_GetBG0/BG1CharPtr)
+# --- map select (opened from SceneOpponentSelect_Update / SceneRuleSettings_Update): /Other_scene/free_char_select fr_map
+ov01 021F5F00 SceneMapSelect_Enter           # (n): 0x022470F8+4 = n-1 (or -1); Scene_SetNext
+ov01 021F5F58 SceneMapSelect_Init            # SceneMapSelect_SetupGfx; TextBox P27+map
+ov01 021F6578 SceneMapSelect_Update          # MapSelect_MoveCursor; leaves to SceneRuleSettings_Enter or SceneOpponentSelect_Enter
+ov01 021F6E54 SceneMapSelect_Callback8
+ov01 021F6E94 SceneMapSelect_Exit
+ov01 021F6F80 MapSelect_MoveCursor           # cursor +0xF8 over 14 maps (2 rows of 7), TextBox P27+map (P41 hidden)
+# --- park hub (SceneShop / Shop_Welcome) menus; panel 0x02246D80, hub state 0x02246B3C+0x3D8
+ov01 021F27C0 Park_DataMenuInput             # 6 entries, shows C11+cursor; entry 2 opens the records menu (C17+), entry 4 the collection menu (C19+)
+ov01 021F2AD8 Park_RecordsMenuInput          # 2 entries, C17+cursor; B back to C11+
+ov01 021F2CA4 Park_CollectionMenuInput       # 3 entries, C19+cursor; C22 not selectable yet; B back to C11+
+ov01 021F2F3C Park_CommMenuInput             # 5 entries, C23+cursor / C29; friend code submenu C27+
+ov01 021F3EE0 Shop_MenuInput                 # 4 entries, S6+cursor (buy / sell / dress up / quit)
+ov01 021F408C Park_HelpMenuInput             # 6 entries, C54+cursor, C16 back
+ov01 021F4974 Park_ShowMsgAndSetState        # (msg_id, state, now, allow_b): MsgPanel_ShowTypedMsg + hub state at once, or after A (SE 0x8F) / B (SE 0x90)
+ov01 021F5D00 Park_SaveStep                  # step +0xA4 of 0x0224703C: save (func_0203A598/0203A918), WifiData_StartWrite/PollWrite User, FriendList, FriendRecords; 1 when done
+# --- opponent select / free slot / tour / friends / new member
+ov01 021FEC30 OpponentSelect_ShowCursorProfile  # cursor chara +0xB0: name sprite, TextBox P3+chara (P25 when its state is 0/2), value sprite
+ov01 022024E0 FreeSlot_DecideTurnOrder       # turn-order slot: P67 bigger number goes first, P68 order decided, P69 A starts the game, P71 A resumes
+ov01 022209E8 Friend_PickFriendCard          # P106; D-pad over 8 names per page; A opens the options (state 1 shows P108, state 2 P110); B leaves (state 0x64)
+ov01 022259E8 Tour_PickTour                  # cursor +0x48: T4+tour guide line, T15+tour course; T14/T25 locked; T26+3n saved progress
+ov01 02225F4C Tour_ShowGuideTalk             # (a, b): MsgPanel_ShowTypedMsg T(56 + 10a + 5*tour(+0x46) + b)
+ov01 0222BDD0 Park_CreateSaveDataStep        # step +0x78 of 0x0224E11C: block ops on user / friend records / friend list (vtables 0x020BED9C/7C/8C), WifiData_ResetUserData, then save + WifiData_StartWrite/PollWrite User, FriendList, FriendRecords
+ov01 0222EFE4 Park_PickGender                # left/right 0-1 (+0x52) updates the avatar at 0x021BBCA4; A shows P193/P194
+ov01 0222F488 Park_PickHairstyle             # after P197: 3 choices (+0x56), name sprite; A shows P199 with the choice
+ov01 0222F6D8 Park_PickOutfit                # after P198: 3 choices (+0x58); A shows P199 with the choice
+ov01 0222F99C Park_ConfirmRegistration       # after P185: left/right yes/no (+0x5A); yes copies the name 0x0224E3F8 -> 0x021BBC94, stores gender/face/hair/outfit in 0x021BBCA4 (state 0x34); no / B: state 0x36
+ov01 02233D88 CardBrowse_MenuInput           # 2 entries: P104 edit comment / P105 back; A on 0 opens the comment editor (ov01_func_02219A3C)

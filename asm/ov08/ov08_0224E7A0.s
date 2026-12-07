@@ -354,13 +354,13 @@ ov08_func_0224EC18: @ 0x0224EC18
 	ldr r1, [r4, #0x178]
 	ldr r2, [r4, #0x17c]
 	ldr r3, [r4, #0x180]
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	add r1, r4, #0x100
 	strh r0, [r1, #0x88]
 	ldrh r0, [r1, #0x8a]
 	ldrh r1, [r1, #0x88]
 	mov r2, #0x180
-	bl func_02033078
+	bl Util_AngleStepToward
 	add r1, r4, #0x100
 	strh r0, [r1, #0x8a]
 	ldrh r0, [r1, #0x8a]

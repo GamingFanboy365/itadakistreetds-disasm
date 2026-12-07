@@ -12,8 +12,8 @@
 	.type _fmul, %function
 	.set _fsub, 0x0202D294
 	.type _fsub, %function
-	.set func_02032FE4, 0x02032FE4
-	.type func_02032FE4, %function
+	.set Util_AngleBetweenXZ, 0x02032FE4
+	.type Util_AngleBetweenXZ, %function
 	.set func_02033000, 0x02033000
 	.type func_02033000, %function
 	.set func_02037C14, 0x02037C14

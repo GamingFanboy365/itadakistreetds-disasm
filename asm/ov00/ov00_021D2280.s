@@ -4746,7 +4746,7 @@ ov00_func_021D5C88: @ 0x021D5C88
 	addeq r5, sp, #6
 	ldrb r1, [r5]
 	ldr r0, ov00_data_021D5DCC
-	bl func_0203D798
+	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r4, #0xa0]
 	bl func_02046554
@@ -4759,7 +4759,7 @@ ov00_func_021D5C88: @ 0x021D5C88
 	add r0, r4, #0x48
 	add r2, r4, #0xa4
 	add r3, r4, #0x9c
-	bl func_0203DB98
+	bl ModelAnim_LoadEffEntry
 	mov r0, r4
 	add sp, sp, #0x14
 	pop {r4, r5, pc}
@@ -4791,11 +4791,11 @@ ov00_func_021D5DD0: @ 0x021D5DD0
 	add r1, r4, #0x9c
 	add r2, r4, #0xa4
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021D5E0C
 	add r1, r4, #0xa0
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_021D5E08
@@ -4814,11 +4814,11 @@ ov00_func_021D5E10: @ 0x021D5E10
 	add r1, r4, #0x9c
 	add r2, r4, #0xa4
 	str r3, [r4]
-	bl func_0203DC68
+	bl ModelAnim_Free
 	ldr r0, ov00_data_021D5E54
 	add r1, r4, #0xa0
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -4890,7 +4890,7 @@ ov00_func_021D5E58: @ 0x021D5E58
 	mov r1, r8
 	mov r2, r5
 	mov r3, r6
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	strh r0, [r4, #0xc8]
 	ldrh r0, [r4, #0xc8]
 	ldr r3, ov00_data_021D63BC
@@ -5024,7 +5024,7 @@ ov00_func_021D5E58: @ 0x021D5E58
 	ldrh r0, [r4, #0xca]
 	ldrh r1, [r4, #0xc8]
 	mov r2, #0x600
-	bl func_02033078
+	bl Util_AngleStepToward
 	strh r0, [r4, #0xca]
 	ldrh r1, [r4, #0xca]
 	ldrh r0, [r4, #0xc8]
@@ -5077,12 +5077,12 @@ ov00_func_021D5E58: @ 0x021D5E58
 	ldr r0, [r4, #0xb0]
 	mov r2, #0
 	add r0, r0, #4
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	ldr r0, [r4, #0xb0]
 	mov r1, #0xa
 	add r0, r0, #4
 	mov r2, #0
-	bl func_0203CBA0
+	bl Chara_SetMotion
 	add r0, r4, #0xe4
 	bl func_020422AC
 	ldr r0, ov00_data_021D63D4
@@ -9676,7 +9676,7 @@ ov00_func_021D9908: @ 0x021D9908
 	cmp r1, #0
 	beq .L_021D9924
 	ldr r0, ov00_data_021D9F34
-	bl func_0203B6F0
+	bl ButtonList_Reset
 .L_021D9924:
 	ldr r0, ov00_data_021D9F38
 	cmp r4, #0xc
@@ -9725,7 +9725,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x32
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D99B0:
@@ -9743,7 +9743,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x33
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D99F4:
@@ -9760,7 +9760,7 @@ ov00_func_021D9908: @ 0x021D9908
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	mov r2, #0x2a
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x23
 	str r0, [sp]
 	mov r1, #0
@@ -9775,7 +9775,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x2b
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x24
 	str r0, [sp]
 	mov r1, #0
@@ -9790,7 +9790,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x2c
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9AAC:
@@ -9807,7 +9807,7 @@ ov00_func_021D9908: @ 0x021D9908
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	mov r2, #0x2a
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9AEC:
@@ -9830,7 +9830,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x23
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r1, #0
@@ -9845,7 +9845,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x24
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9B80:
@@ -9863,7 +9863,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x25
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x1e
 	str r0, [sp]
 	mov r1, #0
@@ -9878,7 +9878,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x26
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9C00:
@@ -9896,7 +9896,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x27
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x1f
 	str r0, [sp]
 	mov r1, #0
@@ -9911,7 +9911,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x28
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x21
 	str r0, [sp]
 	mov r1, #0
@@ -9926,7 +9926,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x29
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9CBC:
@@ -9944,7 +9944,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x2d
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x26
 	str r0, [sp]
 	mov r1, #0
@@ -9959,7 +9959,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x2e
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x27
 	str r0, [sp]
 	mov r1, #0
@@ -9974,7 +9974,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x2f
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9D78:
@@ -9992,7 +9992,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x30
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #0x29
 	str r0, [sp]
 	mov r1, #0
@@ -10007,7 +10007,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x31
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9DF8:
@@ -10025,7 +10025,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	mov r2, #0x29
 	mov r3, #2
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9E3C:
@@ -10042,7 +10042,7 @@ ov00_func_021D9908: @ 0x021D9908
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	ldr r3, ov00_data_021D9F44
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #8
 	str r0, [sp]
 	mov r1, #0
@@ -10057,7 +10057,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	ldr r3, ov00_data_021D9F48
 	mov r2, #1
-	bl func_0203B73C
+	bl ButtonList_Add
 	add sp, sp, #8
 	pop {r4, pc}
 .L_021D9EB8:
@@ -10074,7 +10074,7 @@ ov00_func_021D9908: @ 0x021D9908
 	strh r1, [ip, #2]
 	ldr r1, [ip]
 	ldr r3, ov00_data_021D9F4C
-	bl func_0203B73C
+	bl ButtonList_Add
 	mov r0, #8
 	str r0, [sp]
 	mov r1, #0
@@ -10089,7 +10089,7 @@ ov00_func_021D9908: @ 0x021D9908
 	ldr r1, [r3]
 	ldr r3, ov00_data_021D9F50
 	mov r2, #1
-	bl func_0203B73C
+	bl ButtonList_Add
 .L_021D9F2C:
 	add sp, sp, #8
 	pop {r4, pc}

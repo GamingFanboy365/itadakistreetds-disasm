@@ -133,10 +133,10 @@ SceneCasino3_Init: @ 0x02251154
 	mov r1, #1
 	mov r2, #0x800
 	mov r3, #0
-	bl func_0203B4BC
+	bl ButtonList_Init
 	ldr r0, ov23_data_02251440
 	mov r1, #8
-	bl func_0203B52C
+	bl ButtonList_LoadParts
 	ldr r0, ov23_data_02251448
 	ldrh r0, [r0, #0xa]
 	cmp r0, #2
@@ -1060,7 +1060,7 @@ SceneCasino3_Update: @ 0x02251974
 	bl ext_arm_022071E0
 .L_02251F14:
 	ldr r0, ov23_data_0225202C
-	bl func_0203BB54
+	bl ButtonList_Update
 	ldr r0, ov23_data_02252030
 	bl func_02042C50
 	ldr r0, ov23_data_02252010
@@ -2581,7 +2581,7 @@ ov23_func_022531A8: @ 0x022531A8
 	bl func_02030724
 .L_022532C4:
 	ldr r0, ov23_data_0225331C
-	bl func_0203BBE8
+	bl ButtonList_Draw
 	bl Sprite_WriteOamAllLists
 	ldr r0, ov23_data_02253320
 	mov r1, #0x80
@@ -2785,7 +2785,7 @@ SceneCasino3_Exit: @ 0x022534E8
 	ldr r0, [r0, #0x34]
 	bl ov23_func_022559B8
 	ldr r0, ov23_data_02253690
-	bl func_0203B684
+	bl ButtonList_FreeParts
 	ldr r0, ov23_data_02253694
 	bl func_02042BF4
 	ldr r0, ov23_data_0225368C

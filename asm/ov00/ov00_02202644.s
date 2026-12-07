@@ -8430,7 +8430,7 @@ BoardCmd_OpenTextBox: @ 0x02209410
 	ldr r0, ov00_data_022094DC
 	mla r2, r3, r1, r4
 	ldr r1, ov00_data_022094E0
-	bl func_0203D770
+	bl ModelVram_LoadModelEntry
 	mov r1, #2
 	str r0, [r7, #0xd4]
 	bl func_02046554
@@ -8475,7 +8475,7 @@ BoardCmd_CloseTextBox: @ 0x022094E8
 	ldr r0, ov00_data_0220950C
 	add r1, r1, #0xd4
 	mov r2, #1
-	bl func_0203D860
+	bl ModelVram_ReleaseModel
 	ldr r0, ov00_data_02209510
 	bl func_020522E0
 	pop {r3, pc}

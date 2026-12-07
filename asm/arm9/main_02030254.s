@@ -3677,8 +3677,8 @@ func_02032C28: @ 0x02032C28
 	strh r1, [r0, #0x14]
 	bx lr
 
-	arm_func_start func_02032CE8
-func_02032CE8: @ 0x02032CE8
+	arm_func_start HitRect_Reset
+HitRect_Reset: @ 0x02032CE8
 	ldr r0, data_02032CFC
 	mov r1, #0
 	str r1, [r0, #0x288]
@@ -3688,8 +3688,8 @@ func_02032CE8: @ 0x02032CE8
 data_02032CFC: @ 0x02032CFC
 	.word 0x0219C6E0
 
-	arm_func_start func_02032D00
-func_02032D00: @ 0x02032D00
+	arm_func_start HitRect_Add
+HitRect_Add: @ 0x02032D00
 	push {r4, r5, r6, lr}
 	ldr lr, data_02032D5C
 	mov ip, #0x14
@@ -3738,8 +3738,8 @@ func_02032D64: @ 0x02032D64
 	strh r2, [r0, #2]
 	bx lr
 
-	arm_func_start func_02032DA0
-func_02032DA0: @ 0x02032DA0
+	arm_func_start HitRect_SetEnabled
+HitRect_SetEnabled: @ 0x02032DA0
 	push {r3, lr}
 	ldr r2, data_02032DE0
 	mov ip, #0
@@ -3935,8 +3935,8 @@ func_02032FD0: @ 0x02032FD0
 data_02032FE0: @ 0x02032FE0
 	.word 0x020B4738
 
-	arm_func_start func_02032FE4
-func_02032FE4: @ 0x02032FE4
+	arm_func_start Util_AngleBetweenXZ
+Util_AngleBetweenXZ: @ 0x02032FE4
 	push {r3, lr}
 	mov ip, r0
 	sub r0, r3, r1
@@ -3981,8 +3981,8 @@ func_02033038: @ 0x02033038
 	bl FX_Sqrt
 	pop {r3, pc}
 
-	arm_func_start func_02033078
-func_02033078: @ 0x02033078
+	arm_func_start Util_AngleStepToward
+Util_AngleStepToward: @ 0x02033078
 	cmp r1, r0
 	bxeq lr
 	subs r3, r1, r0
@@ -10011,15 +10011,15 @@ func_02037C14: @ 0x02037C14
 	str r1, [r0, #0x30]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02037D0C
-func_02037D0C: @ 0x02037D0C
+	arm_func_start Player_Construct
+Player_Construct: @ 0x02037D0C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r4, r2
 	mov r5, r1
 	mov r1, r4
 	add r0, r6, #4
-	bl func_0203C268
+	bl Chara_Init
 	add r1, r6, #0x160
 	mov r0, #0
 	mov r2, #0x78
@@ -10049,9 +10049,9 @@ Player_Init: @ 0x02037D70
 	bl Player_ClearGameFields
 	add r0, r5, #4
 	mov r1, #0
-	bl func_0203C324
+	bl Chara_AllocVramAndLoad
 	add r0, r5, #4
-	bl func_0203D140
+	bl Chara_SetDefaultPitch
 	mov r0, #0xe00
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -10123,8 +10123,8 @@ data_02037E84: @ 0x02037E84
 data_02037E88: @ 0x02037E88
 	.word 0x021BA724
 
-	arm_func_start func_02037E8C
-func_02037E8C: @ 0x02037E8C
+	arm_func_start Player_Free
+Player_Free: @ 0x02037E8C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x2c4]
@@ -10139,7 +10139,7 @@ func_02037E8C: @ 0x02037E8C
 	str r0, [r4, #0x2c4]
 .L_02037EB8:
 	add r0, r4, #4
-	bl func_0203C364
+	bl Chara_UnloadAndFreeAvatar
 	pop {r4, pc}
 
 	arm_func_start func_02037EC4
@@ -10151,14 +10151,14 @@ func_02037EC4: @ 0x02037EC4
 data_02037ED0: @ 0x02037ED0
 	.word 0x02217974
 
-	arm_func_start func_02037ED4
-func_02037ED4: @ 0x02037ED4
+	arm_func_start Player_UpdateChara
+Player_UpdateChara: @ 0x02037ED4
 	ldr ip, data_02037EE0
 	add r0, r0, #4
 	bx ip
 	.global data_02037EE0
 data_02037EE0: @ 0x02037EE0
-	.word func_0203C41C
+	.word Chara_Update
 
 	arm_func_start Player_ClearGameFields
 Player_ClearGameFields: @ 0x02037EE4

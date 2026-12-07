@@ -2901,7 +2901,7 @@ ov02_func_021D5148: @ 0x021D5148
 	str r1, [r0, #0xad4]
 	bne .L_021D51B8
 	ldr r0, ov02_data_021D520C
-	bl func_0203D6F0
+	bl ModelVram_FreeEffResources
 	ldr r0, ov02_data_021D5210
 	bl func_02042BF4
 	ldr r0, ov02_data_021D5208

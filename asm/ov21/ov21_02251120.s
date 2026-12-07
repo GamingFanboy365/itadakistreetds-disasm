@@ -161,10 +161,10 @@ SceneCasino2_Init: @ 0x02251154
 	mov r1, #1
 	mov r2, #0x800
 	mov r3, #0
-	bl func_0203B4BC
+	bl ButtonList_Init
 	ldr r0, ov21_data_022514A8
 	mov r1, #8
-	bl func_0203B52C
+	bl ButtonList_LoadParts
 	ldr r0, ov21_data_022514B0
 	ldrh r0, [r0, #0xa]
 	cmp r0, #2
@@ -1765,7 +1765,7 @@ SceneCasino2_Update: @ 0x0225234C
 	bl ext_arm_022071E0
 .L_02252864:
 	ldr r0, ov21_data_02252978
-	bl func_0203BB54
+	bl ButtonList_Update
 	ldr r0, ov21_data_0225297C
 	bl func_02042C50
 	ldr r0, ov21_data_02252960
@@ -2833,7 +2833,7 @@ ov21_func_02253568: @ 0x02253568
 	blo .L_022535E8
 .L_0225360C:
 	ldr r0, ov21_data_022536B0
-	bl func_0203BBE8
+	bl ButtonList_Draw
 	bl Sprite_WriteOamAllLists
 	ldr r0, ov21_data_022536B4
 	mov r1, #0x80
@@ -3030,7 +3030,7 @@ SceneCasino2_Exit: @ 0x02253818
 	bl Mem_FreeThunk
 .L_02253864:
 	ldr r0, ov21_data_02253A58
-	bl func_0203B684
+	bl ButtonList_FreeParts
 	ldr r0, ov21_data_02253A5C
 	bl func_02042BF4
 	ldr r0, ov21_data_02253A54

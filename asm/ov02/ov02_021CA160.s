@@ -759,10 +759,10 @@ ov02_func_021CAB04: @ 0x021CAB04
 	streq r0, [r6, #8]
 	mov r1, r3
 	add r0, r6, #0x30
-	bl func_0203C268
+	bl Chara_Init
 	add r0, r6, #0x30
 	mov r1, #1
-	bl func_0203C324
+	bl Chara_AllocVramAndLoad
 	mov r2, #1
 	mov r0, #6
 	str r2, [r6, #0x30]
@@ -810,7 +810,7 @@ ov02_func_021CABD0: @ 0x021CABD0
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x30
-	bl func_0203C41C
+	bl Chara_Update
 	ldr r0, [r4, #0xc4]
 	cmp r0, #0
 	beq .L_021CAC14
@@ -826,7 +826,7 @@ ov02_func_021CABD0: @ 0x021CABD0
 	str r0, [r4, #0x3c]
 .L_021CAC14:
 	add r0, r4, #0x30
-	bl func_0203C73C
+	bl Chara_Draw
 	pop {r4, pc}
 
 	arm_func_start ov02_func_021CAC20
@@ -871,7 +871,7 @@ ov02_func_021CAC64: @ 0x021CAC64
 	ldr r3, [sp, #0x14]
 	add r0, r0, #0x30
 	str ip, [sp]
-	bl func_0203CE1C
+	bl Chara_MoveTo
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -882,7 +882,7 @@ ov02_func_021CAC64: @ 0x021CAC64
 	ldr r3, [sp, #0x14]
 	add r0, r0, #0x30
 	str ip, [sp]
-	bl func_0203CDCC
+	bl Chara_TurnAndMoveTo
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -924,7 +924,7 @@ ov02_func_021CAD2C: @ 0x021CAD2C
 	add r0, r6, #0x30
 	mov r5, r1
 	mov r4, r2
-	bl func_0203C41C
+	bl Chara_Update
 	ldr r0, [r6, #0xc4]
 	cmp r0, #0
 	beq .L_021CAD78
@@ -954,7 +954,7 @@ ov02_func_021CAD2C: @ 0x021CAD2C
 	strh r1, [r0, #2]
 	add r0, r6, #0x30
 	str r4, [r6, #0x104]
-	bl func_0203C73C
+	bl Chara_Draw
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov02_func_021CADBC
@@ -1533,7 +1533,7 @@ SceneResult_Init: @ 0x021CAFA0
 	ldr r0, ov02_data_021CB660
 	mov r1, #0x4000
 	mov r2, #0x800
-	bl func_0203D62C
+	bl ModelVram_Init
 	ldr r0, ov02_data_021CB664
 	add r3, sp, #0x18
 	ldm r0, {r0, r1, r2}

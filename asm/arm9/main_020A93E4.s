@@ -6917,14 +6917,14 @@ func_020AF150: @ 0x020AF150
 	mov r2, r1
 	str ip, [r3, #0x2c]
 	ldr r4, data_020AF1B8
-	bl func_0203DCC8
+	bl VramPool_Init
 	mov r1, #0
 	ldr ip, data_020AF1AC
 	ldr r3, data_020AF1B0
 	ldr r0, data_020AF1BC
 	mov r2, r1
 	str ip, [r3, #0x178]
-	bl func_0203DCC8
+	bl VramPool_Init
 	mov r3, #0
 	ldr r1, data_020AF1C0
 	ldr r2, data_020AF1C4

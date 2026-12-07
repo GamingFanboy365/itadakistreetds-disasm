@@ -348,12 +348,12 @@
 	.type func_02032F8C, %function
 	.set func_02032FD0, 0x02032FD0
 	.type func_02032FD0, %function
-	.set func_02032FE4, 0x02032FE4
-	.type func_02032FE4, %function
+	.set Util_AngleBetweenXZ, 0x02032FE4
+	.type Util_AngleBetweenXZ, %function
 	.set func_02033038, 0x02033038
 	.type func_02033038, %function
-	.set func_02033078, 0x02033078
-	.type func_02033078, %function
+	.set Util_AngleStepToward, 0x02033078
+	.type Util_AngleStepToward, %function
 	.set func_02033110, 0x02033110
 	.type func_02033110, %function
 	.set func_02033178, 0x02033178
@@ -462,12 +462,12 @@
 	.type BoardMap_RefreshSquaresForPlayer, %function
 	.set Player_Init, 0x02037D70
 	.type Player_Init, %function
-	.set func_02037E8C, 0x02037E8C
-	.type func_02037E8C, %function
+	.set Player_Free, 0x02037E8C
+	.type Player_Free, %function
 	.set func_02037EC4, 0x02037EC4
 	.type func_02037EC4, %function
-	.set func_02037ED4, 0x02037ED4
-	.type func_02037ED4, %function
+	.set Player_UpdateChara, 0x02037ED4
+	.type Player_UpdateChara, %function
 	.set Player_PlaceOnSquare, 0x02037EFC
 	.type Player_PlaceOnSquare, %function
 	.set Player_HasAllMarks, 0x02037FB0
@@ -602,94 +602,94 @@
 	.type func_0203ADAC, %function
 	.set func_0203ADF0, 0x0203ADF0
 	.type func_0203ADF0, %function
-	.set func_0203B4BC, 0x0203B4BC
-	.type func_0203B4BC, %function
-	.set func_0203B52C, 0x0203B52C
-	.type func_0203B52C, %function
-	.set func_0203B684, 0x0203B684
-	.type func_0203B684, %function
-	.set func_0203B6F0, 0x0203B6F0
-	.type func_0203B6F0, %function
-	.set func_0203B73C, 0x0203B73C
-	.type func_0203B73C, %function
-	.set func_0203BB54, 0x0203BB54
-	.type func_0203BB54, %function
-	.set func_0203BBE8, 0x0203BBE8
-	.type func_0203BBE8, %function
-	.set func_0203BD84, 0x0203BD84
-	.type func_0203BD84, %function
-	.set func_0203BDD4, 0x0203BDD4
-	.type func_0203BDD4, %function
-	.set func_0203BE98, 0x0203BE98
-	.type func_0203BE98, %function
-	.set func_0203BEFC, 0x0203BEFC
-	.type func_0203BEFC, %function
-	.set func_0203BF58, 0x0203BF58
-	.type func_0203BF58, %function
-	.set func_0203BF8C, 0x0203BF8C
-	.type func_0203BF8C, %function
-	.set func_0203BFB0, 0x0203BFB0
-	.type func_0203BFB0, %function
-	.set func_0203C024, 0x0203C024
-	.type func_0203C024, %function
-	.set func_0203C044, 0x0203C044
-	.type func_0203C044, %function
-	.set func_0203C1A4, 0x0203C1A4
-	.type func_0203C1A4, %function
-	.set func_0203C214, 0x0203C214
-	.type func_0203C214, %function
-	.set func_0203C344, 0x0203C344
-	.type func_0203C344, %function
-	.set func_0203C354, 0x0203C354
-	.type func_0203C354, %function
-	.set func_0203C73C, 0x0203C73C
-	.type func_0203C73C, %function
-	.set func_0203CBA0, 0x0203CBA0
-	.type func_0203CBA0, %function
-	.set func_0203CC64, 0x0203CC64
-	.type func_0203CC64, %function
-	.set func_0203CDCC, 0x0203CDCC
-	.type func_0203CDCC, %function
-	.set func_0203CE1C, 0x0203CE1C
-	.type func_0203CE1C, %function
-	.set func_0203D178, 0x0203D178
-	.type func_0203D178, %function
-	.set func_0203D19C, 0x0203D19C
-	.type func_0203D19C, %function
-	.set func_0203D254, 0x0203D254
-	.type func_0203D254, %function
-	.set func_0203D62C, 0x0203D62C
-	.type func_0203D62C, %function
-	.set func_0203D6B8, 0x0203D6B8
-	.type func_0203D6B8, %function
-	.set func_0203D6F0, 0x0203D6F0
-	.type func_0203D6F0, %function
-	.set func_0203D748, 0x0203D748
-	.type func_0203D748, %function
-	.set func_0203D770, 0x0203D770
-	.type func_0203D770, %function
-	.set func_0203D798, 0x0203D798
-	.type func_0203D798, %function
-	.set func_0203D824, 0x0203D824
-	.type func_0203D824, %function
-	.set func_0203D860, 0x0203D860
-	.type func_0203D860, %function
-	.set func_0203D8E8, 0x0203D8E8
-	.type func_0203D8E8, %function
-	.set func_0203DB18, 0x0203DB18
-	.type func_0203DB18, %function
-	.set func_0203DB98, 0x0203DB98
-	.type func_0203DB98, %function
-	.set func_0203DBD0, 0x0203DBD0
-	.type func_0203DBD0, %function
-	.set func_0203DC40, 0x0203DC40
-	.type func_0203DC40, %function
-	.set func_0203DC68, 0x0203DC68
-	.type func_0203DC68, %function
-	.set func_0203DC80, 0x0203DC80
-	.type func_0203DC80, %function
-	.set func_0203DCAC, 0x0203DCAC
-	.type func_0203DCAC, %function
+	.set ButtonList_Init, 0x0203B4BC
+	.type ButtonList_Init, %function
+	.set ButtonList_LoadParts, 0x0203B52C
+	.type ButtonList_LoadParts, %function
+	.set ButtonList_FreeParts, 0x0203B684
+	.type ButtonList_FreeParts, %function
+	.set ButtonList_Reset, 0x0203B6F0
+	.type ButtonList_Reset, %function
+	.set ButtonList_Add, 0x0203B73C
+	.type ButtonList_Add, %function
+	.set ButtonList_Update, 0x0203BB54
+	.type ButtonList_Update, %function
+	.set ButtonList_Draw, 0x0203BBE8
+	.type ButtonList_Draw, %function
+	.set ButtonList_FindById, 0x0203BD84
+	.type ButtonList_FindById, %function
+	.set ButtonList_SetGroupHighlighted, 0x0203BDD4
+	.type ButtonList_SetGroupHighlighted, %function
+	.set ButtonList_RemoveGroup, 0x0203BE98
+	.type ButtonList_RemoveGroup, %function
+	.set MenuPal_StartAnim, 0x0203BEFC
+	.type MenuPal_StartAnim, %function
+	.set MenuPal_StopAnim, 0x0203BF58
+	.type MenuPal_StopAnim, %function
+	.set MenuPal_SetColour, 0x0203BF8C
+	.type MenuPal_SetColour, %function
+	.set Button_SetEnabled, 0x0203BFB0
+	.type Button_SetEnabled, %function
+	.set Button_SetFlags, 0x0203C024
+	.type Button_SetFlags, %function
+	.set Button_SetHighlighted, 0x0203C044
+	.type Button_SetHighlighted, %function
+	.set Button_Press, 0x0203C1A4
+	.type Button_Press, %function
+	.set Button_Release, 0x0203C214
+	.type Button_Release, %function
+	.set Chara_Unload, 0x0203C344
+	.type Chara_Unload, %function
+	.set Chara_LoadDirect, 0x0203C354
+	.type Chara_LoadDirect, %function
+	.set Chara_Draw, 0x0203C73C
+	.type Chara_Draw, %function
+	.set Chara_SetMotion, 0x0203CBA0
+	.type Chara_SetMotion, %function
+	.set Chara_GetMotionLength, 0x0203CC64
+	.type Chara_GetMotionLength, %function
+	.set Chara_TurnAndMoveTo, 0x0203CDCC
+	.type Chara_TurnAndMoveTo, %function
+	.set Chara_MoveTo, 0x0203CE1C
+	.type Chara_MoveTo, %function
+	.set Chara_ChangeId, 0x0203D178
+	.type Chara_ChangeId, %function
+	.set Chara_SetAltModel, 0x0203D19C
+	.type Chara_SetAltModel, %function
+	.set Chara_PlayAvatarOtherSe, 0x0203D254
+	.type Chara_PlayAvatarOtherSe, %function
+	.set ModelVram_Init, 0x0203D62C
+	.type ModelVram_Init, %function
+	.set ModelVram_LoadEffResources, 0x0203D6B8
+	.type ModelVram_LoadEffResources, %function
+	.set ModelVram_FreeEffResources, 0x0203D6F0
+	.type ModelVram_FreeEffResources, %function
+	.set ModelVram_LoadModelFile, 0x0203D748
+	.type ModelVram_LoadModelFile, %function
+	.set ModelVram_LoadModelEntry, 0x0203D770
+	.type ModelVram_LoadModelEntry, %function
+	.set ModelVram_LoadEffModel, 0x0203D798
+	.type ModelVram_LoadEffModel, %function
+	.set ModelVram_LoadEffEntryRaw, 0x0203D824
+	.type ModelVram_LoadEffEntryRaw, %function
+	.set ModelVram_ReleaseModel, 0x0203D860
+	.type ModelVram_ReleaseModel, %function
+	.set ModelVram_RebindModel, 0x0203D8E8
+	.type ModelVram_RebindModel, %function
+	.set ModelAnim_LoadFile, 0x0203DB18
+	.type ModelAnim_LoadFile, %function
+	.set ModelAnim_LoadEffEntry, 0x0203DB98
+	.type ModelAnim_LoadEffEntry, %function
+	.set ModelAnim_Create, 0x0203DBD0
+	.type ModelAnim_Create, %function
+	.set ModelAnim_LoadEffEntryTo, 0x0203DC40
+	.type ModelAnim_LoadEffEntryTo, %function
+	.set ModelAnim_Free, 0x0203DC68
+	.type ModelAnim_Free, %function
+	.set ModelAnim_Remove, 0x0203DC80
+	.type ModelAnim_Remove, %function
+	.set ModelAnim_FreeFile, 0x0203DCAC
+	.type ModelAnim_FreeFile, %function
 	.set BoardFx_BuyShop, 0x0203DFA8
 	.type BoardFx_BuyShop, %function
 	.set BoardFx_Pay, 0x0203E238

@@ -243,8 +243,8 @@ ov01_data_02204194: @ 0x02204194
 ov01_data_02204198: @ 0x02204198
 	.word 0x04000540
 
-	arm_func_start ov01_func_0220419C
-ov01_func_0220419C: @ 0x0220419C
+	arm_func_start SceneFreeSlot_SetupGfx
+SceneFreeSlot_SetupGfx: @ 0x0220419C
 	push {r3, lr}
 	bl Vram_DisableAndClearAll
 	ldr r1, ov01_data_02204250
@@ -263,7 +263,7 @@ ov01_func_0220419C: @ 0x0220419C
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_02204264
+	bl SceneFreeSlot_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -280,8 +280,8 @@ ov01_func_0220419C: @ 0x0220419C
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl ov01_func_02204A88
-	bl ov01_func_022042F4
-	bl ov01_func_02204868
+	bl SceneFreeSlot_LoadMainGfx
+	bl SceneFreeSlot_LoadSubGfx
 	mov r0, #7
 	bl func_0209A220
 	ldr r2, ov01_data_02204258
@@ -306,8 +306,8 @@ ov01_data_0220425C: @ 0x0220425C
 ov01_data_02204260: @ 0x02204260
 	.word ov01_func_02206354
 
-	arm_func_start ov01_func_02204264
-ov01_func_02204264: @ 0x02204264
+	arm_func_start SceneFreeSlot_SetVramBanks
+SceneFreeSlot_SetVramBanks: @ 0x02204264
 	push {r3, lr}
 	mov r0, #0xd
 	bl GX_SetBankForTex
@@ -349,8 +349,8 @@ ov01_data_022042EC: @ 0x022042EC
 ov01_data_022042F0: @ 0x022042F0
 	.word 0x04001000
 
-	arm_func_start ov01_func_022042F4
-ov01_func_022042F4: @ 0x022042F4
+	arm_func_start SceneFreeSlot_LoadMainGfx
+SceneFreeSlot_LoadMainGfx: @ 0x022042F4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000
@@ -746,8 +746,8 @@ ov01_data_02204860: @ 0x02204860
 ov01_data_02204864: @ 0x02204864
 	.word 0x02248AA6
 
-	arm_func_start ov01_func_02204868
-ov01_func_02204868: @ 0x02204868
+	arm_func_start SceneFreeSlot_LoadSubGfx
+SceneFreeSlot_LoadSubGfx: @ 0x02204868
 	push {r4, lr}
 	sub sp, sp, #0x10
 	ldr r3, ov01_data_02204A50
@@ -2900,7 +2900,7 @@ ov01_func_02206354: @ 0x02206354
 	mov r0, #2
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_02204868
+	bl SceneFreeSlot_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_0220637C
 ov01_data_0220637C: @ 0x0220637C
@@ -3000,7 +3000,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	add r2, r2, #1
 	cmp r2, #4
 	blt .L_02206498
-	bl ov01_func_02208774
+	bl SceneRuleSettings_SetupGfx
 	mov r2, #0
 	ldr r0, ov01_data_022066E4
 	ldr r1, ov01_data_022066CC
@@ -3082,7 +3082,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	ldr r0, ov01_data_022066FC
 	mov r1, #0x4000
 	mov r2, #0x800
-	bl func_0203D62C
+	bl ModelVram_Init
 	mov r0, #4
 	str r0, [sp]
 	mov r2, #1
@@ -3740,7 +3740,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	lsl r0, r0, #1
 	ldrh r0, [r1, r0]
 	add r0, r0, #1
-	bl ov01_func_021F5F00
+	bl SceneMapSelect_Enter
 	b .L_022072F0
 .L_02206EA8:
 	ldr r0, ov01_data_02207368
@@ -5558,8 +5558,8 @@ ov01_data_0220876C: @ 0x0220876C
 ov01_data_02208770: @ 0x02208770
 	.word 0x04000540
 
-	arm_func_start ov01_func_02208774
-ov01_func_02208774: @ 0x02208774
+	arm_func_start SceneRuleSettings_SetupGfx
+SceneRuleSettings_SetupGfx: @ 0x02208774
 	push {r3, lr}
 	ldr r1, ov01_data_02208838
 	mov r0, #0
@@ -5582,7 +5582,7 @@ ov01_func_02208774: @ 0x02208774
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov01_func_02208850
+	bl SceneRuleSettings_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -5600,7 +5600,7 @@ ov01_func_02208774: @ 0x02208774
 	bl func_0204EEE8
 	bl ov01_func_02209A98
 	bl Comm_AskChangeRules
-	bl ov01_func_0220982C
+	bl SceneRuleSettings_LoadSubGfx
 	mov r0, #6
 	bl func_0209A220
 	ldr r2, ov01_data_02208844
@@ -5628,8 +5628,8 @@ ov01_data_02208848: @ 0x02208848
 ov01_data_0220884C: @ 0x0220884C
 	.word ov01_func_0220B934
 
-	arm_func_start ov01_func_02208850
-ov01_func_02208850: @ 0x02208850
+	arm_func_start SceneRuleSettings_SetVramBanks
+SceneRuleSettings_SetVramBanks: @ 0x02208850
 	push {r3, lr}
 	mov r0, #9
 	bl GX_SetBankForTex
@@ -6757,8 +6757,8 @@ ov01_data_02209824: @ 0x02209824
 ov01_data_02209828: @ 0x02209828
 	.word 0x021BA624
 
-	arm_func_start ov01_func_0220982C
-ov01_func_0220982C: @ 0x0220982C
+	arm_func_start SceneRuleSettings_LoadSubGfx
+SceneRuleSettings_LoadSubGfx: @ 0x0220982C
 	push {r4, lr}
 	sub sp, sp, #0x10
 	ldr ip, ov01_data_02209A54
@@ -9196,7 +9196,7 @@ ov01_func_0220B6D8: @ 0x0220B6D8
 	ldr r0, ov01_data_0220B888
 	bl func_020529FC
 	ldr r0, ov01_data_0220B88C
-	bl func_0203D6F0
+	bl ModelVram_FreeEffResources
 	ldr r0, ov01_data_0220B890
 	bl func_02042BF4
 	bl func_020530A4
@@ -9324,7 +9324,7 @@ ov01_func_0220B934: @ 0x0220B934
 	mov r0, #2
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_0220982C
+	bl SceneRuleSettings_LoadSubGfx
 	ldr r0, ov01_data_0220B96C
 	ldrh r0, [r0, #0x6c]
 	bl ov01_func_0220B474

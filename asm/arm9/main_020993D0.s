@@ -1975,7 +1975,7 @@ func_0209ABAC: @ 0x0209ABAC
 	sub sp, sp, #8
 	ldr r0, data_0209ABF0
 	bl func_02032B4C
-	bl func_02032CE8
+	bl HitRect_Reset
 	mov r0, #4
 	str r0, [sp]
 	mov r0, #0
@@ -1985,7 +1985,7 @@ func_0209ABAC: @ 0x0209ABAC
 	ldr r1, [r3, #0x2c]
 	ldr r2, [r3, #0x40]
 	ldr r3, [r3, #0x54]
-	bl func_02032D00
+	bl HitRect_Add
 	add sp, sp, #8
 	pop {r3, pc}
 	.global data_0209ABF0
@@ -2001,7 +2001,7 @@ func_0209ABF8: @ 0x0209ABF8
 	sub sp, sp, #8
 	ldr r0, data_0209ACB0
 	bl func_02032B4C
-	bl func_02032CE8
+	bl HitRect_Reset
 	mov r0, #0
 	str r0, [sp]
 	ldr r3, data_0209ACB4
@@ -2010,7 +2010,7 @@ func_0209ABF8: @ 0x0209ABF8
 	ldr r1, [r3, #0x1c]
 	ldr r2, [r3, #0x30]
 	ldr r3, [r3, #0x44]
-	bl func_02032D00
+	bl HitRect_Add
 	mov r0, #1
 	str r0, [sp]
 	mov r0, #0
@@ -2020,7 +2020,7 @@ func_0209ABF8: @ 0x0209ABF8
 	ldr r1, [r3, #0x20]
 	ldr r2, [r3, #0x34]
 	ldr r3, [r3, #0x48]
-	bl func_02032D00
+	bl HitRect_Add
 	mov r0, #2
 	str r0, [sp]
 	mov r0, #0
@@ -2030,7 +2030,7 @@ func_0209ABF8: @ 0x0209ABF8
 	ldr r1, [r3, #0x24]
 	ldr r2, [r3, #0x38]
 	ldr r3, [r3, #0x4c]
-	bl func_02032D00
+	bl HitRect_Add
 	mov r0, #3
 	str r0, [sp]
 	mov r0, #0
@@ -2040,7 +2040,7 @@ func_0209ABF8: @ 0x0209ABF8
 	ldr r1, [r3, #0x28]
 	ldr r2, [r3, #0x3c]
 	ldr r3, [r3, #0x50]
-	bl func_02032D00
+	bl HitRect_Add
 	add sp, sp, #8
 	pop {r3, pc}
 	.global data_0209ACB0

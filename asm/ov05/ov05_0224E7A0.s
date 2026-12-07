@@ -347,7 +347,7 @@ ov05_func_0224EBC0: @ 0x0224EBC0
 	ldr r1, [r4, #0x254]
 	ldr r2, [r4, #0x228]
 	ldr r3, [r4, #0x230]
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	add r1, r4, #0x200
 	strh r0, [r1, #0x38]
 	ldr r0, [r4, #0x24c]
@@ -361,7 +361,7 @@ ov05_func_0224EBC0: @ 0x0224EBC0
 	rsb r1, r1, #0
 	rsb r3, r3, #0
 	mov r0, #0
-	bl func_02032FE4
+	bl Util_AngleBetweenXZ
 	add r1, r4, #0x200
 	strh r0, [r1, #0x58]
 .L_0224EC80:
@@ -369,13 +369,13 @@ ov05_func_0224EBC0: @ 0x0224EBC0
 	ldrh r0, [r2, #0x3a]
 	ldrh r1, [r2, #0x38]
 	ldrh r2, [r2, #0x42]
-	bl func_02033078
+	bl Util_AngleStepToward
 	add r1, r4, #0x200
 	strh r0, [r1, #0x3a]
 	ldrh r0, [r1, #0x5a]
 	ldrh r1, [r1, #0x58]
 	mov r2, #0x40
-	bl func_02033078
+	bl Util_AngleStepToward
 	add r1, r4, #0x200
 	strh r0, [r1, #0x5a]
 	ldr r1, [r4, #0x244]
