@@ -182,56 +182,56 @@
 	.type func_0202D940, %function
 	.set func_0202F928, 0x0202F928
 	.type func_0202F928, %function
-	.set func_02030110, 0x02030110
-	.type func_02030110, %function
-	.set func_02030178, 0x02030178
-	.type func_02030178, %function
-	.set func_020301BC, 0x020301BC
-	.type func_020301BC, %function
-	.set func_02030204, 0x02030204
-	.type func_02030204, %function
-	.set func_02030254, 0x02030254
-	.type func_02030254, %function
-	.set func_02030284, 0x02030284
-	.type func_02030284, %function
-	.set func_020303A0, 0x020303A0
-	.type func_020303A0, %function
-	.set func_02030454, 0x02030454
-	.type func_02030454, %function
-	.set func_02030494, 0x02030494
-	.type func_02030494, %function
-	.set func_02030534, 0x02030534
-	.type func_02030534, %function
-	.set func_02030570, 0x02030570
-	.type func_02030570, %function
-	.set func_020305BC, 0x020305BC
-	.type func_020305BC, %function
+	.set Sprite_InitFromKnce, 0x02030110
+	.type Sprite_InitFromKnce, %function
+	.set Sprite_StartAnim, 0x02030178
+	.type Sprite_StartAnim, %function
+	.set Sprite_SetCell, 0x020301BC
+	.type Sprite_SetCell, %function
+	.set Sprite_GetMaxCellObjBytes, 0x02030204
+	.type Sprite_GetMaxCellObjBytes, %function
+	.set Knce_GetMaxCellObjBytes, 0x02030254
+	.type Knce_GetMaxCellObjBytes, %function
+	.set Sprite_GetCellObjBytes, 0x02030284
+	.type Sprite_GetCellObjBytes, %function
+	.set Sprite_AdvanceAnim, 0x020303A0
+	.type Sprite_AdvanceAnim, %function
+	.set Sprite_LoopAnim, 0x02030454
+	.type Sprite_LoopAnim, %function
+	.set Knce_LoadFile, 0x02030494
+	.type Knce_LoadFile, %function
+	.set Knch_LoadToObjVram, 0x02030534
+	.type Knch_LoadToObjVram, %function
+	.set Knch_CopyToObjVram, 0x02030570
+	.type Knch_CopyToObjVram, %function
+	.set Knch_GetByteCount, 0x020305BC
+	.type Knch_GetByteCount, %function
 	.set func_020305C4, 0x020305C4
 	.type func_020305C4, %function
-	.set func_020305D8, 0x020305D8
-	.type func_020305D8, %function
+	.set Knch_LoadFile, 0x020305D8
+	.type Knch_LoadFile, %function
 	.set func_0203060C, 0x0203060C
 	.type func_0203060C, %function
 	.set func_02030660, 0x02030660
 	.type func_02030660, %function
-	.set func_0203068C, 0x0203068C
-	.type func_0203068C, %function
+	.set Sprite_SetOamTarget, 0x0203068C
+	.type Sprite_SetOamTarget, %function
 	.set func_020306D0, 0x020306D0
 	.type func_020306D0, %function
 	.set func_02030724, 0x02030724
 	.type func_02030724, %function
-	.set func_0203087C, 0x0203087C
-	.type func_0203087C, %function
+	.set Sprite_WriteOamAllLists, 0x0203087C
+	.type Sprite_WriteOamAllLists, %function
 	.set func_020308E0, 0x020308E0
 	.type func_020308E0, %function
 	.set func_0203093C, 0x0203093C
 	.type func_0203093C, %function
 	.set func_02030990, 0x02030990
 	.type func_02030990, %function
-	.set func_02030D50, 0x02030D50
-	.type func_02030D50, %function
-	.set func_02030E24, 0x02030E24
-	.type func_02030E24, %function
+	.set ObjVram_SetNextOffset, 0x02030D50
+	.type ObjVram_SetNextOffset, %function
+	.set ObjVram_GetNextOffset, 0x02030E24
+	.type ObjVram_GetNextOffset, %function
 	.set func_02030E4C, 0x02030E4C
 	.type func_02030E4C, %function
 	.set func_02030F00, 0x02030F00
@@ -256,10 +256,10 @@
 	.type func_020319FC, %function
 	.set func_02031A5C, 0x02031A5C
 	.type func_02031A5C, %function
-	.set func_02031C68, 0x02031C68
-	.type func_02031C68, %function
-	.set func_02031CC8, 0x02031CC8
-	.type func_02031CC8, %function
+	.set Scene_SetNext, 0x02031C68
+	.type Scene_SetNext, %function
+	.set Scene_GetId, 0x02031CC8
+	.type Scene_GetId, %function
 	.set func_02031EA0, 0x02031EA0
 	.type func_02031EA0, %function
 	.set func_02031F10, 0x02031F10
@@ -750,8 +750,8 @@
 	.type func_02042D18, %function
 	.set func_02042D38, 0x02042D38
 	.type func_02042D38, %function
-	.set func_02042E0C, 0x02042E0C
-	.type func_02042E0C, %function
+	.set PalAnimTask_Create, 0x02042E0C
+	.type PalAnimTask_Create, %function
 	.set func_02042F58, 0x02042F58
 	.type func_02042F58, %function
 	.set func_02043634, 0x02043634
@@ -806,8 +806,8 @@
 	.type func_02045CF8, %function
 	.set func_02045D58, 0x02045D58
 	.type func_02045D58, %function
-	.set func_02045DB0, 0x02045DB0
-	.type func_02045DB0, %function
+	.set BgMap_DrawWindow, 0x02045DB0
+	.type BgMap_DrawWindow, %function
 	.set func_02045FD4, 0x02045FD4
 	.type func_02045FD4, %function
 	.set func_02046014, 0x02046014
@@ -888,8 +888,8 @@
 	.type Msg_FreeContext, %function
 	.set Msg_GetText, 0x02051998
 	.type Msg_GetText, %function
-	.set func_02051A10, 0x02051A10
-	.type func_02051A10, %function
+	.set TextBox_Init, 0x02051A10
+	.type TextBox_Init, %function
 	.set func_02051B38, 0x02051B38
 	.type func_02051B38, %function
 	.set func_02051B7C, 0x02051B7C

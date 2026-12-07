@@ -1826,8 +1826,8 @@ func_020519FC: @ 0x020519FC
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_02051A10
-func_02051A10: @ 0x02051A10
+	arm_func_start TextBox_Init
+TextBox_Init: @ 0x02051A10
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r7, r0
@@ -1987,7 +1987,7 @@ func_02051B80: @ 0x02051B80
 	mov r1, r7
 	mov r2, r6
 	mov r0, r4
-	bl func_02051CBC
+	bl TextBox_SetPosAndColours
 	mov r0, r4
 	mov r1, r5
 	bl func_02051D28
@@ -2028,7 +2028,7 @@ func_02051C04: @ 0x02051C04
 	mov r1, r7
 	mov r2, r6
 	mov r0, r4
-	bl func_02051CBC
+	bl TextBox_SetPosAndColours
 	mov r1, r5
 	mov r0, r4
 	bl func_02051D28
@@ -2049,8 +2049,8 @@ func_02051C04: @ 0x02051C04
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02051CBC
-func_02051CBC: @ 0x02051CBC
+	arm_func_start TextBox_SetPosAndColours
+TextBox_SetPosAndColours: @ 0x02051CBC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r4, #0
@@ -2214,7 +2214,7 @@ func_02051E8C: @ 0x02051E8C
 	mov r2, r6
 	mov r3, r4
 	mov r0, r8
-	bl func_02051CBC
+	bl TextBox_SetPosAndColours
 	ldrb r1, [r8, #8]
 	ldr r0, data_02052004
 	ldrb r3, [r8, #9]
@@ -2322,7 +2322,7 @@ func_02052008: @ 0x02052008
 	mov r2, r6
 	mov r3, r5
 	str ip, [sp, #4]
-	bl func_02051CBC
+	bl TextBox_SetPosAndColours
 	ldrb r0, [r8, #8]
 	ldrb r1, [r8, #9]
 	lsl r0, r0, #5
@@ -2684,7 +2684,7 @@ func_020524E4: @ 0x020524E4
 	ldr r3, [sp, #0x28]
 	add r0, r4, #0x24
 	str ip, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	mvn r0, #0
 	str r0, [r4, #0x20]
 	add sp, sp, #0x10
@@ -2969,8 +2969,8 @@ data_020528F8: @ 0x020528F8
 	.word 0x13A00000
 	.word 0xE12FFF1E
 
-	arm_func_start func_02052910
-func_02052910: @ 0x02052910
+	arm_func_start PalAnim_Start
+PalAnim_Start: @ 0x02052910
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r5, r0
@@ -3016,7 +3016,7 @@ func_02052910: @ 0x02052910
 	str r0, [sp, #4]
 .L_020529B4:
 	add r0, sp, #0
-	bl func_02042E0C
+	bl PalAnimTask_Create
 	str r0, [r5]
 	add sp, sp, #0x10
 	pop {r4, r5, r6, pc}
@@ -3148,7 +3148,7 @@ func_02052A24: @ 0x02052A24
 	str r2, [sp, #0x44]
 	str r8, [sp, #0x48]
 	str r4, [sp, #0x4c]
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	mov r1, #1
 	lsl r2, r1, r7
 	mov r1, #0x400
@@ -3165,7 +3165,7 @@ func_02052A24: @ 0x02052A24
 	add r0, sp, #0x40
 	mov r1, #2
 	str r2, [sp, #0x4c]
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	mov r3, #0
 	ldr r1, data_02052F58
 	bic r2, r3, #0xc000
@@ -3175,7 +3175,7 @@ func_02052A24: @ 0x02052A24
 	mov r1, #1
 	str r3, [sp, #4]
 	str r2, [sp]
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	mov sl, #0
 	bic r1, sl, #0xc000
 	orr r1, r1, #0x4000
@@ -3234,7 +3234,7 @@ func_02052A24: @ 0x02052A24
 	str sl, [sp, #0x3c]
 	str r2, [sp, #0x38]
 	str fp, [sp, #0xc]
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	mov sb, #0x400
 	rsb sb, sb, #0
 	lsr r1, sb, #0x16
@@ -3287,32 +3287,32 @@ func_02052A24: @ 0x02052A24
 	str r2, [sp, #0x2c]
 	str r8, [sp, #0x34]
 	str r5, [sp, #0x3c]
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #3
 	str r0, [r2, #0x14]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #4
 	str r0, [r2, #0x18]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #5
 	str r0, [r2, #0x1c]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #6
 	str r0, [r2, #0x20]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #7
 	str r0, [r2, #0x24]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r1, data_02052F58
 	ldr r2, [sp, #0x14]
 	str r0, [r1, #0x28]
@@ -3365,32 +3365,32 @@ func_02052A24: @ 0x02052A24
 	str r3, [sp, #0x2c]
 	str r2, [sp, #0x34]
 	str r4, [sp, #0x3c]
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #3
 	str r0, [r2, #0x2c]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #4
 	str r0, [r2, #0x30]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #5
 	str r0, [r2, #0x34]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #6
 	str r0, [r2, #0x38]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r2, data_02052F58
 	mov r1, #7
 	str r0, [r2, #0x3c]
 	add r0, sp, #8
-	bl func_020304A0
+	bl Knce_CreateSingleCell
 	ldr r1, data_02052F58
 	str r0, [r1, #0x40]
 	add sp, sp, #0x50
@@ -3420,21 +3420,21 @@ func_02052F64: @ 0x02052F64
 	tst r4, #1
 	beq .L_02052F8C
 	ldr r0, data_02052FCC
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, data_02052FC8
 	str r0, [r1, #0x44]
 .L_02052F8C:
 	tst r4, #4
 	beq .L_02052FA4
 	ldr r0, data_02052FD0
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, data_02052FC8
 	str r0, [r1, #0x44]
 .L_02052FA4:
 	tst r4, #2
 	beq .L_02052FBC
 	ldr r0, data_02052FD4
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, data_02052FC8
 	str r0, [r1, #0x48]
 .L_02052FBC:
@@ -3458,7 +3458,7 @@ data_02052FD4: @ 0x02052FD4
 func_02052FD8: @ 0x02052FD8
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	ldr ip, data_0205307C
 	mov r4, r0
 	ldr r0, [ip, #0x5c]
@@ -3469,7 +3469,7 @@ func_02052FD8: @ 0x02052FD8
 	mov r2, r4
 	mov r3, #0
 	str r4, [ip, #0x4c]
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r4, r4, r0
 .L_02053014:
 	ldr ip, data_0205307C
@@ -3481,7 +3481,7 @@ func_02052FD8: @ 0x02052FD8
 	mov r2, r4
 	mov r3, #0
 	str r4, [ip, #0x4c]
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r4, r4, r0
 .L_02053040:
 	ldr ip, data_0205307C
@@ -3493,12 +3493,12 @@ func_02052FD8: @ 0x02052FD8
 	mov r2, r4
 	mov r3, #0
 	str r4, [ip, #0x50]
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r4, r4, r0
 .L_0205306C:
 	mov r0, r5
 	mov r1, r4
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	pop {r3, r4, r5, pc}
 	.global data_0205307C
 data_0205307C: @ 0x0205307C
@@ -3770,7 +3770,7 @@ func_02053360: @ 0x02053360
 	bl func_0204F298
 	str r0, [r5, #8]
 	ldr r1, [sp]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, [sp, #4]
 	mov r0, r5
 	bl func_02053BC8
@@ -3826,7 +3826,7 @@ func_02053430: @ 0x02053430
 	ldr r0, [r4, #8]
 	mov r1, r5
 	add r0, r0, r8
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [r4, #8]
 	add r7, r7, #1
 	add r0, r0, r8
@@ -3907,7 +3907,7 @@ func_02053430: @ 0x02053430
 	bl func_0204F298
 	str r0, [r4, #8]
 	ldr r1, [sp]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, [sp, #4]
 	mov r0, r4
 	bl func_02053BC8
@@ -4459,7 +4459,7 @@ func_02053C88: @ 0x02053C88
 	bne .L_02053CF8
 .L_02053CE4:
 	mov r0, sl
-	bl func_020301BC
+	bl Sprite_SetCell
 	strb fp, [sl, #0x11]
 	add r7, r7, #1
 	b .L_02053D00
@@ -6681,7 +6681,7 @@ func_02055954: @ 0x02055954
 	mov r0, r1
 	mov r1, #0
 	stmib sp, {ip, lr}
-	bl func_02045DB0
+	bl BgMap_DrawWindow
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global data_02055990
@@ -6758,7 +6758,7 @@ func_02055A2C: @ 0x02055A2C
 	str lr, [sp, #4]
 	ldr r3, [sp, #0x10]
 	str ip, [sp, #8]
-	bl func_02045DB0
+	bl BgMap_DrawWindow
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global data_02055A68

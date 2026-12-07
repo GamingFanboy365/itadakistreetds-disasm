@@ -3438,7 +3438,7 @@ ov00_func_021D4CE8: @ 0x021D4CE8
 	mov r5, r3
 	bl MemFill32
 	ldr r0, ov00_data_021D4D6C
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r4, #0x10]
 	str r6, [r4, #0xc]
 	mov r3, #0
@@ -3484,12 +3484,12 @@ ov00_func_021D4D98: @ 0x021D4D98
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, ov00_data_021D4E30
-	bl func_020305D8
+	bl Knch_LoadFile
 	str r0, [r5, #0x14]
 	mov r0, r5
 	bl ov00_func_021D516C
 	ldr r0, [r5, #0x14]
-	bl func_020305BC
+	bl Knch_GetByteCount
 	mov r4, r0
 	mov r1, r4
 	mov r0, #1
@@ -3983,7 +3983,7 @@ ov00_func_021D53E4: @ 0x021D53E4
 	bl func_0204F298
 	str r0, [sb]
 	ldr r1, [sl, #0x10]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r2, [sl, #0x1c]
 	ldr r1, [sb]
 	add r0, r8, #1
@@ -3995,7 +3995,7 @@ ov00_func_021D53E4: @ 0x021D53E4
 	strb r6, [r2, #0x12]
 	strb r0, [sb, #4]
 	ldr r0, [sb]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, [sb], #8
 	mov r0, sl
 	bl ov00_func_021D5760
@@ -4020,7 +4020,7 @@ ov00_func_021D54AC: @ 0x021D54AC
 	poplt {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
 	mov r1, #0x1000
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	str r6, [sp]
 	lsl r2, r5, #0xc
 	lsl r3, r4, #0xc
@@ -4105,7 +4105,7 @@ ov00_func_021D5564: @ 0x021D5564
 	beq .L_021D5600
 	ldr r0, [r0, #0x24]
 	mov r1, r5
-	bl func_020301BC
+	bl Sprite_SetCell
 	add r0, r7, r6, lsl #3
 	ldr r0, [r0, #0x24]
 	strb r4, [r0, #0x12]
@@ -4113,7 +4113,7 @@ ov00_func_021D5564: @ 0x021D5564
 .L_021D5600:
 	ldrb r1, [r0, #0x28]
 	ldr r0, [r0, #0x24]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, [r7]
 	add r0, r7, r6, lsl #3
 	ldr r1, [r1, #0x188]
@@ -7621,25 +7621,25 @@ ov00_func_021D80BC: @ 0x021D80BC
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x48]
 	ldr r0, ov00_data_021D8440
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x4c]
 	ldr r0, ov00_data_021D8444
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x50]
 	ldr r0, ov00_data_021D8448
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x54]
 	ldr r0, ov00_data_021D844C
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov00_data_021D83FC
 	mov r2, #0
 	str r0, [r1, #0x58]
 	str r2, [r1, #0x5c]
 	ldr r0, ov00_data_021D8450
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x60]
 	mov r0, #3
@@ -8297,22 +8297,22 @@ ov00_func_021D88F0: @ 0x021D88F0
 	tst r6, #1
 	beq .L_021D8954
 	mov r0, #1
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r4, r0
 	ldr r0, ov00_data_021D8998
 	mov r2, r4
 	mov r1, #1
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r5, r4, r0
 	ldr r0, ov00_data_021D899C
 	mov r2, r5
 	mov r1, #1
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r1, r5, r0
 	mov r0, #1
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	ldr r0, ov00_data_021D89A0
 	str r4, [r0, #0xac]
 	str r4, [r0, #0xb8]
@@ -8321,16 +8321,16 @@ ov00_func_021D88F0: @ 0x021D88F0
 	tst r6, #2
 	popeq {r4, r5, r6, pc}
 	mov r0, #2
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r4, r0
 	ldr r0, ov00_data_021D89A4
 	mov r2, r4
 	mov r1, #2
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r1, r4, r0
 	mov r0, #2
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	ldr r0, ov00_data_021D89A0
 	str r4, [r0, #0xb0]
 	str r4, [r0, #0xc0]
@@ -8768,7 +8768,7 @@ ov00_func_021D8DF0: @ 0x021D8DF0
 	cmp r0, #0
 	bne .L_021D8EA0
 	ldr r0, ov00_data_021D8EC8
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov00_data_021D8EB8
 	str r0, [r1, #0x5c]
 .L_021D8EA0:
@@ -8856,10 +8856,10 @@ ov00_func_021D8F3C: @ 0x021D8F3C
 	bl func_0204F298
 	mov r4, r0
 	mov r1, r5
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r0, r4
 	mov r1, r6
-	bl func_02030204
+	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r6
 	bl func_0204F2EC
@@ -8874,7 +8874,7 @@ ov00_func_021D8F80: @ 0x021D8F80
 	lsl r1, r4, #0x10
 	lsr r1, r1, #0x10
 	mov r5, r0
-	bl func_020301BC
+	bl Sprite_SetCell
 	add r0, r4, #7
 	strb r0, [r5, #0x12]
 	pop {r3, r4, r5, pc}
@@ -9240,11 +9240,11 @@ ov00_func_021D944C: @ 0x021D944C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021D947C
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r2, ov00_data_021D9480
 	mov r1, r4
 	str r0, [r2, #0x64]
-	bl func_02030254
+	bl Knce_GetMaxCellObjBytes
 	ldr r1, ov00_data_021D9480
 	str r0, [r1, #0x68]
 	str r4, [r1, #0x6c]
@@ -9282,7 +9282,7 @@ ov00_func_021D94B0: @ 0x021D94B0
 	ldr r1, ov00_data_021D94F0
 	mov r4, r0
 	ldr r1, [r1, #0x64]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_021D94F0
 	ldr r0, [r1, #0x6c]
 	ldr r1, [r1, #0x68]
@@ -9303,10 +9303,10 @@ ov00_func_021D94F4: @ 0x021D94F4
 	ldr r1, ov00_data_021D9538
 	mov r4, r0
 	ldr r1, [r1, #0x60]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r0, r4
 	mov r1, r5
-	bl func_02030204
+	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r5
 	bl func_0204F2EC
@@ -9344,18 +9344,18 @@ ov00_func_021D9570: @ 0x021D9570
 	add r1, r1, #7
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	pop {r3, pc}
 .L_021D9590:
 	mov r1, #2
-	bl func_020301BC
+	bl Sprite_SetCell
 	pop {r3, pc}
 
 	arm_func_start ov00_func_021D959C
 ov00_func_021D959C: @ 0x021D959C
 	push {r3, lr}
 	ldr r0, ov00_data_021D95B4
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov00_data_021D95B8
 	str r0, [r1, #0x70]
 	pop {r3, pc}
@@ -9392,13 +9392,13 @@ ov00_func_021D95E8: @ 0x021D95E8
 	ldr r1, ov00_data_021D963C
 	mov r4, r0
 	ldr r1, [r1, #0x70]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r0, r4
 	mov r1, r5
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r0, r4
 	mov r1, r6
-	bl func_02030204
+	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r6
 	bl func_0204F2EC
@@ -10277,7 +10277,7 @@ ov00_func_021DA134: @ 0x021DA134
 	mov r2, r5
 	mov r3, r4
 	stmib sp, {r1, lr}
-	bl func_02045DB0
+	bl BgMap_DrawWindow
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 	.global ov00_data_021DA180
@@ -10348,7 +10348,7 @@ ov00_func_021DA1E4: @ 0x021DA1E4
 	ldr r0, ov00_data_021DA280
 	mov r1, #0x2000
 	str r6, [r2, #0xa0]
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	ldr r0, ov00_data_021DA280
 	ldr r1, ov00_data_021DA284
 	str r0, [sp]

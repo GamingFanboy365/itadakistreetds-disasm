@@ -14,7 +14,7 @@ ov20_func_02251120: @ 0x02251120
 	ldr r3, ov20_data_02251150
 	mov r0, #2
 	str ip, [sp]
-	bl func_02031C68
+	bl Scene_SetNext
 	pop {r3, pc}
 	.global ov20_data_02251144
 ov20_data_02251144: @ 0x02251144
@@ -221,7 +221,7 @@ ov20_func_022511DC: @ 0x022511DC
 	and r2, r2, #0x43
 	orr r2, r2, lr
 	strh r2, [ip, #0xa]
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	mov r0, r4
 	mov r1, #5
 	mov r2, #1
@@ -256,7 +256,7 @@ ov20_func_022511DC: @ 0x022511DC
 	bl func_02030660
 	mov r0, #3
 	mov r1, #0
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	ldr r1, ov20_data_022519CC
 	mov r0, #3
 	mov r2, #0x2b40
@@ -319,15 +319,15 @@ ov20_func_022511DC: @ 0x022511DC
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0xc]
 	ldr r0, ov20_data_02251A04
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0x10]
 	ldr r0, ov20_data_02251A08
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0x14]
 	mov r0, #1
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r4, r0
 	ldr r1, ov20_data_022519A8
 	ldr r0, ov20_data_02251A0C
@@ -335,7 +335,7 @@ ov20_func_022511DC: @ 0x022511DC
 	mov r1, #1
 	mov r2, r4
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r4, r4, r0
 	ldr r1, ov20_data_022519A8
 	ldr r0, ov20_data_02251A10
@@ -343,17 +343,17 @@ ov20_func_022511DC: @ 0x022511DC
 	mov r1, #1
 	mov r2, r4
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r1, r4, r0
 	mov r0, #1
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #0xf
 	bl func_0204F298
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0x20]
 	ldr r1, [r1, #0x10]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, ov20_data_022519A8
 	mov r2, #1
 	ldr r3, [r1, #0x18]
@@ -366,7 +366,7 @@ ov20_func_022511DC: @ 0x022511DC
 	rsb r1, r1, #1
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r4, ov20_data_022519A8
 	mov r2, #1
 	mov r3, #0x38
@@ -422,42 +422,42 @@ ov20_func_022511DC: @ 0x022511DC
 	mov r1, #2
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	mov r1, #3
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	mov r1, #4
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0xa8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	mov r1, #5
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0xe0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	mov r1, #6
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x118
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	mov r1, #7
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x150
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	mov r1, #8
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x1c0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	mov r1, #9
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x1f8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	ldrsh r1, [r0, #0xce]
 	ldr r2, [r0, #0x20]
@@ -465,7 +465,7 @@ ov20_func_022511DC: @ 0x022511DC
 	lsl r1, r1, #0x10
 	add r0, r2, #0x188
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	ldrsh r1, [r0, #0xce]
 	ldr r2, [r0, #0x20]
@@ -474,12 +474,12 @@ ov20_func_022511DC: @ 0x022511DC
 	lsl r1, r1, #0x10
 	add r0, r2, #0x230
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov20_data_022519A8
 	ldr r2, [r0, #0x20]
 	ldr r1, [r0, #0x14]
 	add r0, r2, #0x268
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov20_data_022519A8
 	mov r3, #1
 	ldr r4, [r0, #0x1c]
@@ -490,7 +490,7 @@ ov20_func_022511DC: @ 0x022511DC
 	strb r3, [r2, #0x27b]
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x268
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r3, #0
 	ldr r0, ov20_data_022519A8
 	ldr r1, ov20_data_022519AC
@@ -1552,7 +1552,7 @@ ov20_func_02252294: @ 0x02252294
 	beq .L_022525A0
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x268
-	bl func_02030440
+	bl Sprite_IsStopped
 	cmp r0, #0
 	ldrne r0, ov20_data_02252A24
 	movne r1, #0
@@ -1765,12 +1765,12 @@ ov20_func_02252294: @ 0x02252294
 	str r0, [r2, #0x44]
 	ldr r0, [r2, #0x20]
 	add r0, r0, #0x268
-	bl func_02030178
+	bl Sprite_StartAnim
 	ldr r0, ov20_data_02252A24
 	mov r1, #0
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x268
-	bl func_0203048C
+	bl Sprite_SetEndMode
 	b .L_02252994
 .L_022528CC:
 	cmp r3, #2
@@ -3271,7 +3271,7 @@ ov20_func_02253CEC: @ 0x02253CEC
 	ldr r0, ov20_data_022541D0
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	ldr r0, ov20_data_022541D4
 	ldr r0, [r0]
 	bl ext_arm_02208EC8
@@ -3335,7 +3335,7 @@ ov20_func_02253CEC: @ 0x02253CEC
 	mov r1, #0x2000
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x268
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	ldr r1, ov20_data_022541CC
 	mov r0, #1
 	ldr r2, [r1, #0x20]
@@ -3567,11 +3567,11 @@ ov20_func_02253CEC: @ 0x02253CEC
 	blt .L_02253F78
 	ldr r0, ov20_data_022541E0
 	bl func_0203BBE8
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	ldr r0, ov20_data_022541E4
 	mov r1, #0x80
 	mov r2, #2
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -3581,7 +3581,7 @@ ov20_func_02253CEC: @ 0x02253CEC
 	beq .L_022541B8
 	bl func_020AE474
 .L_022541B8:
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x2c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov20_data_022541C4

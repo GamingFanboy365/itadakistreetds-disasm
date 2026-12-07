@@ -3968,14 +3968,14 @@ func_0203B4BC: @ 0x0203B4BC
 	str r6, [r7]
 	mov r0, r6
 	strb r4, [r7, #4]
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r2, r0
 	mov r0, r6
 	add r1, r2, r5
 	str r2, [r7, #0x20]
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	mov r0, r6
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	str r0, [r7, #0x24]
 	ldr r1, data_0203B528
 	mov r2, #0
@@ -3998,10 +3998,10 @@ func_0203B52C: @ 0x0203B52C
 	cmp r0, #0
 	bne .L_0203B580
 	ldr r0, data_0203B670
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r5, #0x10]
 	ldr r1, [r5]
-	bl func_02030254
+	bl Knce_GetMaxCellObjBytes
 	str r0, [r5, #0x2c]
 	b .L_0203B580
 .L_0203B568:
@@ -4018,20 +4018,20 @@ func_0203B52C: @ 0x0203B52C
 	cmp r0, #0
 	bne .L_0203B5E8
 	ldr r0, data_0203B674
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r5, #0x14]
 	ldr r0, [r5]
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r6, r0
 	str r6, [r5, #0x34]
 	ldr r1, [r5]
 	ldr r0, data_0203B678
 	mov r2, r6
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r1, r6, r0
 	ldr r0, [r5]
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	b .L_0203B5E8
 .L_0203B5D4:
 	cmp r0, #0
@@ -4046,10 +4046,10 @@ func_0203B52C: @ 0x0203B52C
 	cmp r0, #0
 	bne .L_0203B630
 	ldr r0, data_0203B67C
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r5, #0x18]
 	ldr r1, [r5]
-	bl func_02030254
+	bl Knce_GetMaxCellObjBytes
 	str r0, [r5, #0x30]
 	b .L_0203B630
 .L_0203B618:
@@ -4066,7 +4066,7 @@ func_0203B52C: @ 0x0203B52C
 	cmp r0, #0
 	bne .L_0203B668
 	ldr r0, data_0203B680
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r5, #0x1c]
 	b .L_0203B668
 .L_0203B654:
@@ -4331,7 +4331,7 @@ func_0203B740: @ 0x0203B740
 	ldr r2, [r6]
 	ldr r1, [sp, #8]
 	mov r0, sb
-	bl func_02030314
+	bl Knce_GetCellObjBytes
 	ldr r1, [r6, #0x28]
 	add r0, r1, r0
 	str r0, [r6, #0x28]
@@ -4345,17 +4345,17 @@ func_0203B740: @ 0x0203B740
 .L_0203B994:
 	mov r1, sb
 	add r0, r7, #0x38
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r1, r5
 	add r0, r7, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r1, r5
 	ldr r2, [r6, #0x28]
 	add r0, r7, #0x38
 	str r2, [r7, #0x64]
 	strb r8, [r7, #0x4b]
 	ldr r2, [r6]
-	bl func_02030284
+	bl Sprite_GetCellObjBytes
 	ldr r1, [r6, #0x28]
 	add r0, r1, r0
 	str r0, [r6, #0x28]
@@ -4384,11 +4384,11 @@ func_0203B740: @ 0x0203B740
 	movgt r5, #0xf
 	mov r1, sb
 	add r0, r7, #0x38
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	lsl r1, r5, #0x10
 	add r0, r7, #0x38
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	str sl, [r7, #0x64]
 	mov r0, #0
 	strb r0, [r7, #0x4a]
@@ -4406,11 +4406,11 @@ func_0203B740: @ 0x0203B740
 	mov r1, sb
 	add r0, r7, #0x38
 	ldr sl, [r6, #0x34]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	lsl r1, r5, #0x10
 	add r0, r7, #0x38
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	str sl, [r7, #0x64]
 	mov r0, #0
 	strb r0, [r7, #0x4a]
@@ -4427,12 +4427,12 @@ func_0203B740: @ 0x0203B740
 .L_0203BAC8:
 	mov r0, r7
 	mov r1, sb
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [sp, #8]
 	lsl r1, r0, #0x10
 	mov r0, r7
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	str sl, [r7, #0x2c]
 	mov r1, #0
 	strb r1, [r7, #0x12]
@@ -4756,7 +4756,7 @@ func_0203BEFC: @ 0x0203BEFC
 	str r0, [sp, #0xc]
 	bl func_0203BF58
 	add r0, sp, #0
-	bl func_02042E0C
+	bl PalAnimTask_Create
 	ldr r1, data_0203BF54
 	str r0, [r1, #0x6f8]
 	bl func_02042F58
@@ -4875,7 +4875,7 @@ func_0203C044: @ 0x0203C044
 	bic r1, r1, #1
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_0203C0B8:
 	ldrh r0, [r4, #0x84]
 	tst r0, #0x20
@@ -4918,7 +4918,7 @@ func_0203C044: @ 0x0203C044
 	mov r1, #0xa
 .L_0203C118:
 	mov r0, r4
-	bl func_020301BC
+	bl Sprite_SetCell
 	pop {r4, pc}
 .L_0203C124:
 	mov r1, #0
@@ -4938,7 +4938,7 @@ func_0203C044: @ 0x0203C044
 	ldrh r1, [r4, #0x58]
 	add r0, r4, #0x38
 	orr r1, r1, #1
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r0, #0
 	strb r0, [r4, #0x4a]
 .L_0203C174:
@@ -4950,7 +4950,7 @@ func_0203C044: @ 0x0203C044
 	sub r1, r1, #3
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	pop {r4, pc}
 	.global data_0203C19C
 data_0203C19C: @ 0x0203C19C
@@ -4979,7 +4979,7 @@ func_0203C1A4: @ 0x0203C1A4
 	bic r1, r1, #1
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	b .L_0203C200
 .L_0203C1F4:
 	tst r0, #0x40
@@ -5009,7 +5009,7 @@ func_0203C214: @ 0x0203C214
 	ldrh r1, [r0, #0x58]
 	add r0, r0, #0x38
 	orr r1, r1, #1
-	bl func_020301BC
+	bl Sprite_SetCell
 	pop {r3, pc}
 .L_0203C258:
 	tst r1, #0x40

@@ -919,7 +919,7 @@ func_02000C30: @ 0x02000C30
 	bl func_0203283C
 	ldr r0, data_02000E40
 	bl func_02032B18
-	bl func_02031B9C
+	bl Scene_Reset
 	bl func_020318B0
 	bl func_02046194
 	ldr r0, data_02000E44
@@ -991,7 +991,7 @@ func_02000C30: @ 0x02000C30
 	bl func_02032B8C
 .L_02000DE4:
 	bl func_0209B234
-	bl func_02031BDC
+	bl Scene_Run
 	bl func_02031E40
 	mov r0, fp
 	bl func_0203190C
@@ -1005,7 +1005,7 @@ func_02000C30: @ 0x02000C30
 	strh r5, [r4, #2]
 	strh r5, [r4]
 	bl func_0203196C
-	bl func_02031C50
+	bl Scene_CallCallback8
 	b .L_02000DC0
 	.global data_02000E24
 data_02000E24: @ 0x02000E24

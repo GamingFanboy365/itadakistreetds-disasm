@@ -19,7 +19,7 @@ ov02_func_021E353C: @ 0x021E353C
 	ldr r0, ov02_data_021E36A4
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -83,18 +83,18 @@ ov02_func_021E353C: @ 0x021E353C
 	str ip, [sp]
 	bl func_02030724
 .L_021E3660:
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	ldr r0, ov02_data_021E36AC
 	mov r1, #0x80
 	mov r2, #2
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
 	ldr r0, ov02_data_021E3698
 	ldr r0, [r0, #0x1c4]
 	bl func_020AE474
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov02_data_021E3694
 ov02_data_021E3694: @ 0x021E3694
@@ -264,7 +264,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	bl func_02030660
 	mov r0, #3
 	mov r1, #0
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov02_data_021E3900
 	mov r2, #0x2b40
@@ -279,7 +279,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	ldr r0, ov02_data_021E3908
 	ldr r1, ov02_data_021E390C
 	mov r3, #0xf
-	bl func_02052910
+	bl PalAnim_Start
 	mov r0, #0x54
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -405,11 +405,11 @@ ov02_func_021E3994: @ 0x021E3994
 	ldr r1, ov02_data_021E3C44
 	str r0, [r1, #0x10]
 	ldr r0, ov02_data_021E3C48
-	bl func_02030494
+	bl Knce_LoadFile
 	ldr r1, ov02_data_021E3C44
 	str r0, [r1, #0x14]
 	mov r0, #1
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r4, r0
 	ldr r1, ov02_data_021E3C44
 	ldr r0, ov02_data_021E3C4C
@@ -417,24 +417,24 @@ ov02_func_021E3994: @ 0x021E3994
 	mov r1, #1
 	mov r2, r4
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r1, r4, r0
 	mov r0, #1
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	mov r0, #1
 	mov r1, #4
 	bl func_0204F298
 	ldr r1, ov02_data_021E3C44
 	str r0, [r1, #0x20]
 	ldr r1, [r1, #0x14]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov02_data_021E3C44
 	mov r1, #0
 	ldr r3, [r0, #0x18]
 	ldr r2, [r0, #0x20]
 	str r3, [r2, #0x2c]
 	ldr r0, [r0, #0x20]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr ip, ov02_data_021E3C44
 	mov r2, #1
 	mov r3, #0x38
@@ -485,17 +485,17 @@ ov02_func_021E3994: @ 0x021E3994
 	mov r1, #1
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021E3C44
 	mov r1, #2
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021E3C44
 	mov r1, #3
 	ldr r0, [r0, #0x20]
 	add r0, r0, #0xa8
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r0, #6

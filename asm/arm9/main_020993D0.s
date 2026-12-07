@@ -3270,40 +3270,40 @@ func_0209BCC4: @ 0x0209BCC4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, data_0209BDB0
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r5, #0x54]
 	mov r0, #2
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r4, r0
 	ldr r0, data_0209BDB4
 	mov r2, r4
 	mov r1, #2
 	mov r3, #0
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r1, r4, r0
 	mov r0, #2
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	ldr r1, [r5, #0x54]
 	add r0, r5, #0x74
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	add r0, r5, #0x74
 	mov r1, #0
-	bl func_02030178
+	bl Sprite_StartAnim
 	add r0, r5, #0x74
 	mov r1, #1
-	bl func_0203048C
+	bl Sprite_SetEndMode
 	str r4, [r5, #0xa0]
 	mov r0, #0
 	strb r0, [r5, #0x87]
 	ldr r1, [r5, #0x54]
 	add r0, r5, #0xac
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	add r0, r5, #0xac
 	mov r1, #1
-	bl func_02030178
+	bl Sprite_StartAnim
 	add r0, r5, #0xac
 	mov r1, #1
-	bl func_0203048C
+	bl Sprite_SetEndMode
 	str r4, [r5, #0xd8]
 	mov r0, #0
 	strb r0, [r5, #0xbf]
@@ -3568,12 +3568,12 @@ func_0209BFFC: @ 0x0209BFFC
 	bl func_020324C8
 	str r0, [r4, #0x64]
 	ldr r0, data_0209C12C
-	bl func_020305D8
+	bl Knch_LoadFile
 	str r0, [r4, #0x58]
-	bl func_020305BC
+	bl Knch_GetByteCount
 	str r0, [r4, #0x5c]
 	ldr r0, data_0209C130
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r4, #0x54]
 	add sp, sp, #0x40
 	pop {r4, r5, r6, r7, r8, pc}
@@ -3652,7 +3652,7 @@ func_0209C19C: @ 0x0209C19C
 	mov r0, #2
 	mov r1, #0
 	str r2, [sp, #0xc]
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	ldr r1, data_0209C3F0
 	mov r0, #2
 	mov r2, #0x2b40
@@ -3707,10 +3707,10 @@ func_0209C19C: @ 0x0209C19C
 	strb r1, [r0, #0x12]
 	ldr r0, [sl, #0x68]
 	ldr r1, [sl, #0x54]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [sl, #0x68]
 	mov r1, #0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq .L_0209C2FC
@@ -3724,10 +3724,10 @@ func_0209C19C: @ 0x0209C19C
 	bl ext_arm_021D8DF0
 	mov r1, r0
 	ldr r0, [sl, #0x70]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [sl, #0x70]
 	mov r1, #1
-	bl func_02030178
+	bl Sprite_StartAnim
 	ldr r1, data_0209C3F4
 	mov r0, #2
 	bl ext_arm_021D8ECC
@@ -3975,7 +3975,7 @@ func_0209C600: @ 0x0209C600
 	mov r0, r7
 	mov r1, #0x1000
 	mov r6, r2
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	cmp r4, #0
 	lsl r0, r4, #0xc
 	ble .L_0209C63C

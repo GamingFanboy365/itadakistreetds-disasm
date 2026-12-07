@@ -5813,35 +5813,35 @@ func_020AE360: @ 0x020AE360
 	cmp r5, #0
 	beq .L_020AE394
 	ldr r0, data_020AE444
-	bl func_02030494
+	bl Knce_LoadFile
 	b .L_020AE39C
 .L_020AE394:
 	ldr r0, data_020AE448
-	bl func_02030494
+	bl Knce_LoadFile
 .L_020AE39C:
 	str r0, [r4]
 	ldr r1, [r4]
 	add r0, r4, #8
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
 	bne .L_020AE3E8
 	mov r0, r6
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r5, r0
 	str r5, [r4, #4]
 	ldr r0, [r4]
 	mov r1, r6
-	bl func_02030254
+	bl Knce_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r6
 	add r1, r5, r1
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	b .L_020AE404
 .L_020AE3E8:
 	mov r1, r6
 	add r0, r4, #8
-	bl func_02030204
+	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r6
 	bl func_0204F2EC
@@ -5854,7 +5854,7 @@ func_020AE360: @ 0x020AE360
 	mov r1, #0
 	add r0, r4, #8
 	strb r1, [r4, #0x1b]
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r0, #0x78000
 	str r0, [r4, #0x44]
 	mov r0, #0xb0000
@@ -5952,7 +5952,7 @@ func_020AE530: @ 0x020AE530
 	bx ip
 	.global data_020AE544
 data_020AE544: @ 0x020AE544
-	.word func_020301BC
+	.word Sprite_SetCell
 
 	arm_func_start func_020AE548
 func_020AE548: @ 0x020AE548
@@ -5968,48 +5968,48 @@ func_020AE548: @ 0x020AE548
 	cmp r4, #0
 	beq .L_020AE620
 	ldr r0, data_020AE6A4
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r5]
 	ldr r0, data_020AE6A8
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r5, #0x40]
 	ldr r1, [r5]
 	add r0, r5, #8
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, [r5, #0x40]
 	add r0, r5, #0x48
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r0, r8
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	mov r6, r0
 	ldr r0, data_020AE6AC
 	mov r1, r8
 	mov r2, r6
 	mov r3, #0
 	str r6, [r5, #4]
-	bl func_02030534
+	bl Knch_LoadToObjVram
 	add r6, r6, r0
 	str r6, [r5, #0x44]
 	ldr r0, [r5, #0x40]
 	mov r1, r8
-	bl func_02030254
+	bl Knce_GetMaxCellObjBytes
 	add r1, r6, r0
 	mov r0, r8
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	ldr r0, [r5, #4]
 	mov r1, #0
 	str r0, [r5, #0x34]
 	strb r1, [r5, #0x1a]
 	strb r1, [r5, #0x1b]
 	add r0, r5, #8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [r5, #0x44]
 	mov r1, #0
 	str r0, [r5, #0x74]
 	strb r1, [r5, #0x5a]
 	add r0, r5, #0x48
 	strb r1, [r5, #0x5b]
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_020AE620:
 	cmp r7, #0
 	lsl r0, r7, #0xc
@@ -6107,7 +6107,7 @@ func_020AE6F4: @ 0x020AE6F4
 	lsl r1, r0, #0x10
 	add r0, r4, #8
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	add r0, r4, #0x48
 	str r0, [sp]
 	ldr r2, [r4, #0x80]

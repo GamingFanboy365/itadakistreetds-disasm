@@ -352,8 +352,8 @@
 	.type func_020317F4, %function
 	.set func_02031A8C, 0x02031A8C
 	.type func_02031A8C, %function
-	.set func_02031C68, 0x02031C68
-	.type func_02031C68, %function
+	.set Scene_SetNext, 0x02031C68
+	.type Scene_SetNext, %function
 	.set func_02031D04, 0x02031D04
 	.type func_02031D04, %function
 	.set func_02031DF4, 0x02031DF4

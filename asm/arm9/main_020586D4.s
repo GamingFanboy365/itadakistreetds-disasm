@@ -2664,7 +2664,7 @@ func_0205A8E0: @ 0x0205A8E0
 	ldr r3, data_0205A910
 	mov r0, #0
 	str ip, [sp]
-	bl func_02031C68
+	bl Scene_SetNext
 	pop {r3, pc}
 	.global data_0205A904
 data_0205A904: @ 0x0205A904
@@ -3475,7 +3475,7 @@ func_0205B220: @ 0x0205B220
 	bl func_02030660
 	mov r0, #3
 	mov r1, #0
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, data_0205B360
 	mov r2, #0x2b40
@@ -3953,7 +3953,7 @@ func_0205B914: @ 0x0205B914
 	ldr r2, data_0205B93C
 	ldr r3, data_0205B940
 	str ip, [sp]
-	bl func_02031C68
+	bl Scene_SetNext
 	pop {r3, pc}
 	.global data_0205B934
 data_0205B934: @ 0x0205B934
@@ -3973,7 +3973,7 @@ func_0205B944: @ 0x0205B944
 	push {r3, lr}
 	sub sp, sp, #0x28
 	mov r0, #0
-	bl func_02031CC8
+	bl Scene_GetId
 	ldr r0, data_0205BAC8
 	ldr r0, [r0]
 	cmp r0, #0
@@ -4110,7 +4110,7 @@ func_0205BAF8: @ 0x0205BAF8
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov r0, #0
-	bl func_02031CC8
+	bl Scene_GetId
 	ldr r1, data_0205BC08
 	ldr r2, [r1, #0xc]
 	cmp r2, #3

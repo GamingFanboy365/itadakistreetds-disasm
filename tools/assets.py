@@ -606,13 +606,13 @@ class CodeTrace:
         return pal, note
 
     def obj_uses(self):
-        """knch path -> [(scene fn, region, how)] from func_02030534(knch,
+        """knch path -> [(scene fn, region, how)] from Knch_LoadToObjVram(knch,
         engine, ...): constant paths first, then paths the function builds
         at run time from a prefix, format or table it references."""
         import gfxrefs
         res = collections.defaultdict(list)
         for m, c, i, callee, k, p, args in self.refs:
-            if callee != 'func_02030534' or k != 0:
+            if callee != 'Knch_LoadToObjVram' or k != 0:
                 continue
             e = self.const(args[1])
             if e is not None:
@@ -989,10 +989,10 @@ def tile_unit(cells, n):
 def unit_evidence(path, cells, n, unit, embedded=False):
     """Why the tile unit can be trusted, or None. For a .knch the unit is
     32 << the OBJ mapping mode in DISPCNT when the sprite is drawn
-    (func_02031814), which is not traced per scene yet. Embedded tiles are
+    (ObjVram_GetTileShift), which is not traced per scene yet. Embedded tiles are
     copied to VRAM by the OAM builder, which reads them in 32-byte units."""
     if embedded:
-        return 'embedded tiles: func_02030A20 reads them in 32-byte units' if unit == 32 else None
+        return 'embedded tiles: Sprite_WriteOam reads them in 32-byte units' if unit == 32 else None
     if not any(a2 & 0x3FF for c in cells for _, _, a2 in c):
         return 'only tile 0 used'
     m = re.match(r'v(\d+)_', os.path.basename(path))

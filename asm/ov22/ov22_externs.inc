@@ -80,46 +80,46 @@
 	.type func_0202D060, %function
 	.set func_0202D294, 0x0202D294
 	.type func_0202D294, %function
-	.set func_02030110, 0x02030110
-	.type func_02030110, %function
-	.set func_02030178, 0x02030178
-	.type func_02030178, %function
-	.set func_020301BC, 0x020301BC
-	.type func_020301BC, %function
-	.set func_02030254, 0x02030254
-	.type func_02030254, %function
-	.set func_020303A0, 0x020303A0
-	.type func_020303A0, %function
-	.set func_0203048C, 0x0203048C
-	.type func_0203048C, %function
-	.set func_02030494, 0x02030494
-	.type func_02030494, %function
-	.set func_02030534, 0x02030534
-	.type func_02030534, %function
+	.set Sprite_InitFromKnce, 0x02030110
+	.type Sprite_InitFromKnce, %function
+	.set Sprite_StartAnim, 0x02030178
+	.type Sprite_StartAnim, %function
+	.set Sprite_SetCell, 0x020301BC
+	.type Sprite_SetCell, %function
+	.set Knce_GetMaxCellObjBytes, 0x02030254
+	.type Knce_GetMaxCellObjBytes, %function
+	.set Sprite_AdvanceAnim, 0x020303A0
+	.type Sprite_AdvanceAnim, %function
+	.set Sprite_SetEndMode, 0x0203048C
+	.type Sprite_SetEndMode, %function
+	.set Knce_LoadFile, 0x02030494
+	.type Knce_LoadFile, %function
+	.set Knch_LoadToObjVram, 0x02030534
+	.type Knch_LoadToObjVram, %function
 	.set func_0203060C, 0x0203060C
 	.type func_0203060C, %function
 	.set func_02030660, 0x02030660
 	.type func_02030660, %function
-	.set func_0203068C, 0x0203068C
-	.type func_0203068C, %function
+	.set Sprite_SetOamTarget, 0x0203068C
+	.type Sprite_SetOamTarget, %function
 	.set func_020306D0, 0x020306D0
 	.type func_020306D0, %function
 	.set func_02030724, 0x02030724
 	.type func_02030724, %function
-	.set func_0203087C, 0x0203087C
-	.type func_0203087C, %function
+	.set Sprite_WriteOamAllLists, 0x0203087C
+	.type Sprite_WriteOamAllLists, %function
 	.set func_020308E0, 0x020308E0
 	.type func_020308E0, %function
 	.set func_0203093C, 0x0203093C
 	.type func_0203093C, %function
-	.set func_02030D50, 0x02030D50
-	.type func_02030D50, %function
-	.set func_02030E24, 0x02030E24
-	.type func_02030E24, %function
+	.set ObjVram_SetNextOffset, 0x02030D50
+	.type ObjVram_SetNextOffset, %function
+	.set ObjVram_GetNextOffset, 0x02030E24
+	.type ObjVram_GetNextOffset, %function
 	.set Vram_DisableAllBanks, 0x0203159C
 	.type Vram_DisableAllBanks, %function
-	.set func_02031C68, 0x02031C68
-	.type func_02031C68, %function
+	.set Scene_SetNext, 0x02031C68
+	.type Scene_SetNext, %function
 	.set func_02031EA0, 0x02031EA0
 	.type func_02031EA0, %function
 	.set func_02031F10, 0x02031F10

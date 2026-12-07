@@ -130,7 +130,7 @@ every bank). The extractor accepts:
   palettes of 256 colours.
 
 A sprite is drawn with the palette RAM of the engine its `.knch` is loaded to
-(`func_02030534` engine argument: 1 = main, 2 = sub). When a function gets
+(`Knch_LoadToObjVram` engine argument: 1 = main, 2 = sub). When a function gets
 the engine as a parameter, each call site that passes a constant counts
 separately, with the caller as the scene. A BG map is drawn with
 the palette RAM of the engine its tile set is loaded to.
@@ -155,7 +155,7 @@ listed in `config/asset_rules.txt`, one rule per case, each with the code that
 proves it.
 
 Sprites with embedded tiles never load a `.knch`. Their engine is the one
-their VRAM is reserved on: `func_02030254(knce, engine)` called with the
+their VRAM is reserved on: `Knce_GetMaxCellObjBytes(knce, engine)` called with the
 `.knce` just loaded from a constant path (`gfxrefs.embedded_reserves`). The first rule covers the Monster Colosseum monsters
 (`ov23_func_022536E0` loads `casi3_obj.icl[N*0x20:+0x20]` into OBJ palette slot
 11+player and plays animation N).
@@ -284,7 +284,7 @@ Pointers in data are written as hex addresses or as symbols
 (`.word ov00_func_021D6CE8`); both count. `gfxrefs.pointer_users(fn)`
 lists the functions that load the address of a data block naming fn. A
 function that takes that address can call fn or pass it on, for example to
-register a scene with `func_02031C68`. So "module M can run arm9 function
+register a scene with `Scene_SetNext`. So "module M can run arm9 function
 F" follows direct calls and those users, up to 8 levels. A block that no
 function loads makes F count as reachable from anywhere.
 

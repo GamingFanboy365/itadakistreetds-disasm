@@ -7097,11 +7097,11 @@ ov00_func_021E7980: @ 0x021E7980
 	mov r1, r0
 	ldr r0, [sp, #8]
 	ldr r0, [r0, #0x20]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [sp, #8]
 	mov r1, #1
 	ldr r0, [r0, #0x20]
-	bl func_02030178
+	bl Sprite_StartAnim
 	ldr r1, ov00_data_021E7AD0
 	mov r0, #2
 	bl ov00_func_021D8ECC
@@ -7571,7 +7571,7 @@ ov00_func_021E7C7C: @ 0x021E7C7C
 	bge .L_021E81A4
 	ldr r0, [sl, #0x20]
 	mov r1, #0x2000
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	ldr r0, [sl, #0x30c]
 	ldr r1, ov00_data_021E81FC
 	add r0, r0, #0x100
@@ -7794,7 +7794,7 @@ ov00_func_021E83D0: @ 0x021E83D0
 	str r3, [sp, #4]
 	str r2, [sp, #8]
 	str r1, [sp, #0xc]
-	bl func_02042E0C
+	bl PalAnimTask_Create
 	str r0, [r4, #0x18]
 	bl func_02042F58
 	ldr ip, ov00_data_021E8460
@@ -7806,7 +7806,7 @@ ov00_func_021E83D0: @ 0x021E83D0
 	str r3, [sp, #4]
 	str r2, [sp, #8]
 	str r1, [sp, #0xc]
-	bl func_02042E0C
+	bl PalAnimTask_Create
 	str r0, [r4, #0x1c]
 	bl func_02042F58
 	add sp, sp, #0x10
@@ -7913,7 +7913,7 @@ ov00_func_021E850C: @ 0x021E850C
 	bl File_LoadToHeapAligned
 	str r0, [r4, #0x14c]
 	ldr r0, ov00_data_021E85E8
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r4, #0x150]
 	mov r0, r4
 	mov r1, #1

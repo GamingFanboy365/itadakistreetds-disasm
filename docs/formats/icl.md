@@ -12,7 +12,7 @@ The game loads them in several ways (see `tools/gfxrefs.py`):
 | `File_LoadRangeTo(path, offset, dest, size)` | `size` bytes from `offset`; used to pick one 16-colour row at run time, e.g. Monster Colosseum `casi3_obj.icl` |
 | `File_LoadToMax(path, dest, size)` | the first `size` bytes |
 | `File_LoadToHeap(path)` | to the heap. The heap copy then goes elsewhere: OBJ/BG **extended palettes** (below), palette RAM through the copiers below, or code that changes colours at run time |
-| `func_02052910` | palette animation: starts a task (`func_02042E0C`) that rewrites `count` colours of one OBJ slot (main or sub) over time |
+| `PalAnim_Start` | palette animation: starts a task (`PalAnimTask_Create`) that rewrites `count` colours of one OBJ slot (main or sub) over time |
 
 ## Extended palettes
 
@@ -65,8 +65,8 @@ BG and `sys_s_obj.icl` to sub OBJ.
 ## Colours changed at run time
 
 Some code rewrites part of palette RAM while a scene runs: message windows
-(`func_02051CBC` copies colours 0–3 of a window's slot from the table at
-`data_02051D24`), palette animations (`func_02052910`) and direct writes in
+(`TextBox_SetPosAndColours` copies colours 0–3 of a window's slot from the table at
+`data_02051D24`), palette animations (`PalAnim_Start`) and direct writes in
 the board code (player colours and others, listed in
 `config/asset_rules.txt`). The extractor counts those entries as unknown in
 every function of the module, so nothing drawn with them is verified.

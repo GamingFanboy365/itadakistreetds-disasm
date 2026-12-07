@@ -9533,8 +9533,8 @@ data_02030108: @ 0x02030108
 data_0203010C: @ 0x0203010C
 	.word 0x020D3004
 
-	arm_func_start func_02030110
-func_02030110: @ 0x02030110
+	arm_func_start Sprite_InitFromKnce
+Sprite_InitFromKnce: @ 0x02030110
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
@@ -9562,28 +9562,28 @@ func_02030110: @ 0x02030110
 	strb r0, [r4, #0x34]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02030178
-func_02030178: @ 0x02030178
+	arm_func_start Sprite_StartAnim
+Sprite_StartAnim: @ 0x02030178
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_020301DC
+	bl Sprite_GetAnim
 	str r0, [r5, #0xc]
 	mov r0, r5
-	bl func_02030478
+	bl Sprite_GetAnimEndMode
 	str r0, [r5, #0x18]
 	strh r4, [r5, #0x1c]
 	mov r1, #0
 	mov r0, r5
 	str r1, [r5, #0x28]
-	bl func_0203036C
+	bl Sprite_StartFrame
 	ldrb r0, [r5, #0x10]
 	orr r0, r0, #1
 	strb r0, [r5, #0x10]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020301BC
-func_020301BC: @ 0x020301BC
+	arm_func_start Sprite_SetCell
+Sprite_SetCell: @ 0x020301BC
 	ldrh r2, [r0, #0x20]
 	cmp r2, r1
 	bxeq lr
@@ -9593,28 +9593,28 @@ func_020301BC: @ 0x020301BC
 	strh r1, [r0, #0x20]
 	bx lr
 
-	arm_func_start func_020301DC
-func_020301DC: @ 0x020301DC
+	arm_func_start Sprite_GetAnim
+Sprite_GetAnim: @ 0x020301DC
 	ldr r2, [r0, #4]
 	add r0, r2, r1, lsl #1
 	ldrh r0, [r0, #4]
 	add r0, r2, r0
 	bx lr
 
-	arm_func_start func_020301F0
-func_020301F0: @ 0x020301F0
+	arm_func_start Sprite_GetCell
+Sprite_GetCell: @ 0x020301F0
 	ldr r2, [r0]
 	add r0, r2, r1, lsl #1
 	ldrh r0, [r0, #4]
 	add r0, r2, r0
 	bx lr
 
-	arm_func_start func_02030204
-func_02030204: @ 0x02030204
+	arm_func_start Sprite_GetMaxCellObjBytes
+Sprite_GetMaxCellObjBytes: @ 0x02030204
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
-	bl func_0203034C
+	bl Sprite_GetCellCount
 	mov r4, r0
 	mov r5, #0
 	mov r6, r5
@@ -9624,7 +9624,7 @@ func_02030204: @ 0x02030204
 	mov r0, r8
 	mov r1, r6
 	mov r2, r7
-	bl func_02030284
+	bl Sprite_GetCellObjBytes
 	cmp r5, r0
 	add r6, r6, #1
 	movlo r5, r0

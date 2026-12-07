@@ -14,7 +14,7 @@ ov03_func_021CA160: @ 0x021CA160
 	ldr r3, ov03_data_021CA190
 	mov r0, #0
 	str ip, [sp]
-	bl func_02031C68
+	bl Scene_SetNext
 	pop {r3, pc}
 	.global ov03_data_021CA184
 ov03_data_021CA184: @ 0x021CA184

@@ -3391,7 +3391,7 @@ ov00_func_021FCE50: @ 0x021FCE50
 	push {r3, lr}
 	mov r0, #2
 	mov r1, #0
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	ldr r1, ov00_data_021FCEAC
 	mov r0, #2
 	mov r2, #0x2b40
@@ -5237,7 +5237,7 @@ ov00_func_021FE4E0: @ 0x021FE4E0
 	mov r3, r2
 	mov r1, #3
 	str r4, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	ldr r1, ov00_data_021FE740
 	mov r0, #0x180
 	mov r2, #8
@@ -9033,7 +9033,7 @@ ov00_func_02201628: @ 0x02201628
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [r4, #0x54]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_0220182C
 	mov r0, #1
 	bl ov00_func_021D8ECC
@@ -9081,11 +9081,11 @@ ov00_func_02201628: @ 0x02201628
 	ldrb r2, [r0, #0x34]
 	strb r2, [r0, #0x6c]
 	ldr r0, [r4, #0x54]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [r4, #0x54]
 	mov r1, #1
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r0, r4
 	bl func_0204F36C
 	add sp, sp, #8
@@ -9324,20 +9324,20 @@ ov00_func_02201AA4: @ 0x02201AA4
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [r4, #0x48]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov00_data_02201BCC
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [r4, #0x48]
 	add r0, r0, #0x38
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [r4, #0x48]
 	mov r1, #0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [r4, #0x48]
 	mov r1, #1
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r0, #1
 	ldr r1, ov00_data_02201BCC
 	bl ov00_func_021D8ECC
@@ -9428,7 +9428,7 @@ ov00_func_02201C0C: @ 0x02201C0C
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [r7, #0x6c]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_02201E10
 	mov r0, #1
 	bl ov00_func_021D8ECC
@@ -9512,7 +9512,7 @@ ov00_func_02201C0C: @ 0x02201C0C
 	moveq r1, #3
 	ldr r0, [r7, #0x6c]
 	movne r1, #2
-	bl func_02030178
+	bl Sprite_StartAnim
 	mov r0, r7
 	bl func_0204F36C
 	mov r0, r7
@@ -9736,7 +9736,7 @@ ov00_func_022020B4: @ 0x022020B4
 	bl ov00_func_021D9F64
 	ldr r0, [r6, #0x6c]
 	mov r1, #0x2000
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	ldr r1, [r6, #0x24]
 	ldr r0, [r6, #0x20]
 	ldrsh r2, [r6, #0x18]
@@ -9781,7 +9781,7 @@ ov00_func_022020B4: @ 0x022020B4
 	bl ov00_func_021DA050
 	ldr r0, [r6, #0x6c]
 	mov r1, #0x2000
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	ldrsh r0, [r6, #0x1a]
 	ldr r3, [r6, #0x24]
 	ldr r2, [r6, #0x20]
@@ -9880,13 +9880,13 @@ ov00_func_022022B8: @ 0x022022B8
 	moveq r1, #0x1c
 	movne r1, #0x1b
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [r5, #0x6c]
 	cmp r4, #2
 	moveq r1, #0x1e
 	movne r1, #0x1d
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov00_func_02202308

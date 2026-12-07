@@ -5,35 +5,35 @@
 	.section .main, "ax"
 
 
-	arm_func_start func_02030254
-func_02030254: @ 0x02030254
+	arm_func_start Knce_GetMaxCellObjBytes
+Knce_GetMaxCellObjBytes: @ 0x02030254
 	push {r4, lr}
 	sub sp, sp, #0x38
 	mov r2, r0
 	mov r4, r1
 	add r0, sp, #0
 	mov r1, r2
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	add r0, sp, #0
 	mov r1, r4
-	bl func_02030204
+	bl Sprite_GetMaxCellObjBytes
 	add sp, sp, #0x38
 	pop {r4, pc}
 
-	arm_func_start func_02030284
-func_02030284: @ 0x02030284
+	arm_func_start Sprite_GetCellObjBytes
+Sprite_GetCellObjBytes: @ 0x02030284
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r0, r2
 	mov r4, r1
-	bl func_02031814
+	bl ObjVram_GetTileShift
 	mov r1, #1
 	lsl r2, r1, r0
 	lsl r1, r4, #0x10
 	mov r0, r5
 	lsr r1, r1, #0x10
 	sub r4, r2, #1
-	bl func_020301F0
+	bl Sprite_GetCell
 	ldrh r2, [r0]
 	add r1, r0, #2
 	mov r0, #0
@@ -62,8 +62,8 @@ func_02030284: @ 0x02030284
 data_02030310: @ 0x02030310
 	.word 0x020B46B4
 
-	arm_func_start func_02030314
-func_02030314: @ 0x02030314
+	arm_func_start Knce_GetCellObjBytes
+Knce_GetCellObjBytes: @ 0x02030314
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x38
 	mov r3, r0
@@ -71,16 +71,16 @@ func_02030314: @ 0x02030314
 	add r0, sp, #0
 	mov r1, r3
 	mov r4, r2
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	add r0, sp, #0
 	mov r1, r5
 	mov r2, r4
-	bl func_02030284
+	bl Sprite_GetCellObjBytes
 	add sp, sp, #0x38
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203034C
-func_0203034C: @ 0x0203034C
+	arm_func_start Sprite_GetCellCount
+Sprite_GetCellCount: @ 0x0203034C
 	ldr r1, [r0]
 	ldr r0, [r1]
 	cmp r0, #4
@@ -90,8 +90,8 @@ func_0203034C: @ 0x0203034C
 	asrne r0, r0, #1
 	bx lr
 
-	arm_func_start func_0203036C
-func_0203036C: @ 0x0203036C
+	arm_func_start Sprite_StartFrame
+Sprite_StartFrame: @ 0x0203036C
 	strh r1, [r0, #0x1e]
 	ldr r3, [r0, #0xc]
 	mov r2, #1
@@ -106,12 +106,12 @@ func_0203036C: @ 0x0203036C
 	strb r2, [r0, #0x34]
 	bx lr
 
-	arm_func_start func_020303A0
-func_020303A0: @ 0x020303A0
+	arm_func_start Sprite_AdvanceAnim
+Sprite_AdvanceAnim: @ 0x020303A0
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
-	bl func_02030440
+	bl Sprite_IsStopped
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	cmp r5, #0
@@ -132,10 +132,10 @@ func_020303A0: @ 0x020303A0
 	cmp r1, r0
 	mov r0, r4
 	bge .L_02030408
-	bl func_0203036C
+	bl Sprite_StartFrame
 	pop {r3, r4, r5, pc}
 .L_02030408:
-	bl func_02030484
+	bl Sprite_GetEndMode
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 .L_02030414:
@@ -150,64 +150,64 @@ func_020303A0: @ 0x020303A0
 	pop {r3, r4, r5, pc}
 .L_02030428:
 	mov r0, r4
-	bl func_02030454
+	bl Sprite_LoopAnim
 	pop {r3, r4, r5, pc}
 .L_02030434:
 	mov r0, r4
-	bl func_02030468
+	bl Sprite_StopAnim
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02030440
-func_02030440: @ 0x02030440
+	arm_func_start Sprite_IsStopped
+Sprite_IsStopped: @ 0x02030440
 	ldrb r0, [r0, #0x10]
 	tst r0, #1
 	moveq r0, #1
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_02030454
-func_02030454: @ 0x02030454
+	arm_func_start Sprite_LoopAnim
+Sprite_LoopAnim: @ 0x02030454
 	ldr r1, [r0, #0xc]
 	ldr ip, data_02030464
 	ldrb r1, [r1, #1]
 	bx ip
 	.global data_02030464
 data_02030464: @ 0x02030464
-	.word func_0203036C
+	.word Sprite_StartFrame
 
-	arm_func_start func_02030468
-func_02030468: @ 0x02030468
+	arm_func_start Sprite_StopAnim
+Sprite_StopAnim: @ 0x02030468
 	ldrb r1, [r0, #0x10]
 	bic r1, r1, #1
 	strb r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_02030478
-func_02030478: @ 0x02030478
+	arm_func_start Sprite_GetAnimEndMode
+Sprite_GetAnimEndMode: @ 0x02030478
 	ldr r0, [r0, #0xc]
 	ldrb r0, [r0]
 	bx lr
 
-	arm_func_start func_02030484
-func_02030484: @ 0x02030484
+	arm_func_start Sprite_GetEndMode
+Sprite_GetEndMode: @ 0x02030484
 	ldr r0, [r0, #0x18]
 	bx lr
 
-	arm_func_start func_0203048C
-func_0203048C: @ 0x0203048C
+	arm_func_start Sprite_SetEndMode
+Sprite_SetEndMode: @ 0x0203048C
 	str r1, [r0, #0x18]
 	bx lr
 
-	arm_func_start func_02030494
-func_02030494: @ 0x02030494
+	arm_func_start Knce_LoadFile
+Knce_LoadFile: @ 0x02030494
 	ldr ip, data_0203049C
 	bx ip
 	.global data_0203049C
 data_0203049C: @ 0x0203049C
 	.word File_LoadToHeap
 
-	arm_func_start func_020304A0
-func_020304A0: @ 0x020304A0
+	arm_func_start Knce_CreateSingleCell
+Knce_CreateSingleCell: @ 0x020304A0
 	push {r4, r5, r6, lr}
 	mov r4, r1
 	mov r1, #6
@@ -250,26 +250,26 @@ func_020304A0: @ 0x020304A0
 data_02030530: @ 0x02030530
 	.word 0x45436E4B
 
-	arm_func_start func_02030534
-func_02030534: @ 0x02030534
+	arm_func_start Knch_LoadToObjVram
+Knch_LoadToObjVram: @ 0x02030534
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r1
 	mov r6, r2
 	mov r4, r3
-	bl func_020305D8
+	bl Knch_LoadFile
 	mov r5, r0
 	mov r1, r7
 	mov r2, r6
 	mov r3, r4
-	bl func_02030570
+	bl Knch_CopyToObjVram
 	mov r4, r0
 	mov r0, r5
 	bl Mem_Free
 	mov r0, r4
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02030570
-func_02030570: @ 0x02030570
+	arm_func_start Knch_CopyToObjVram
+Knch_CopyToObjVram: @ 0x02030570
 	push {r4, r5, r6, lr}
 	add ip, r0, #4
 	ldrh r4, [ip, #6]
@@ -292,8 +292,8 @@ func_02030570: @ 0x02030570
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020305BC
-func_020305BC: @ 0x020305BC
+	arm_func_start Knch_GetByteCount
+Knch_GetByteCount: @ 0x020305BC
 	ldrh r0, [r0, #0xa]
 	bx lr
 
@@ -305,8 +305,8 @@ func_020305C4: @ 0x020305C4
 	add r0, r2, r0
 	bx lr
 
-	arm_func_start func_020305D8
-func_020305D8: @ 0x020305D8
+	arm_func_start Knch_LoadFile
+Knch_LoadFile: @ 0x020305D8
 	ldr ip, data_020305E0
 	bx ip
 	.global data_020305E0
@@ -375,8 +375,8 @@ func_02030660: @ 0x02030660
 data_02030688: @ 0x02030688
 	.word 0x020D4020
 
-	arm_func_start func_0203068C
-func_0203068C: @ 0x0203068C
+	arm_func_start Sprite_SetOamTarget
+Sprite_SetOamTarget: @ 0x0203068C
 	push {r3, lr}
 	ldr r3, data_020306C8
 	cmp r2, #1
@@ -388,7 +388,7 @@ func_0203068C: @ 0x0203068C
 	str r3, [r1, #0x274]
 	mov r0, r2
 	str r2, [r1, #0x278]
-	bl func_02031814
+	bl ObjVram_GetTileShift
 	ldr r1, data_020306CC
 	strh r0, [r1, #0x7c]
 	pop {r3, pc}
@@ -527,8 +527,8 @@ data_02030874: @ 0x02030874
 data_02030878: @ 0x02030878
 	.word 0x020D3824
 
-	arm_func_start func_0203087C
-func_0203087C: @ 0x0203087C
+	arm_func_start Sprite_WriteOamAllLists
+Sprite_WriteOamAllLists: @ 0x0203087C
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r7, data_020308D8
 	ldr r4, data_020308DC
@@ -541,7 +541,7 @@ func_0203087C: @ 0x0203087C
 	ldrsh r2, [r5, #0xa]
 	ldr r0, [r4, #0x26c]
 	ldr r3, [r5, #0xc]
-	bl func_02030A20
+	bl Sprite_WriteOam
 	str r0, [r4, #0x26c]
 	ldr r5, [r5, #4]
 .L_020308B0:
@@ -666,8 +666,8 @@ data_02030A18: @ 0x02030A18
 data_02030A1C: @ 0x02030A1C
 	.word 0x020D3420
 
-	arm_func_start func_02030A20
-func_02030A20: @ 0x02030A20
+	arm_func_start Sprite_WriteOam
+Sprite_WriteOam: @ 0x02030A20
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	ldr r4, data_02030D40
@@ -679,7 +679,7 @@ func_02030A20: @ 0x02030A20
 	mov sl, r0
 	mov r0, sb
 	sub r7, r2, r3
-	bl func_020301F0
+	bl Sprite_GetCell
 	mov r1, r4
 	ldrh r5, [r0]
 	ldr r1, [r1, #0x270]
@@ -894,8 +894,8 @@ data_02030D48: @ 0x02030D48
 data_02030D4C: @ 0x02030D4C
 	.word 0x020B46B4
 
-	arm_func_start func_02030D50
-func_02030D50: @ 0x02030D50
+	arm_func_start ObjVram_SetNextOffset
+ObjVram_SetNextOffset: @ 0x02030D50
 	push {r3, lr}
 	tst r0, #1
 	beq .L_02030DB4
@@ -963,8 +963,8 @@ data_02030E1C: @ 0x02030E1C
 data_02030E20: @ 0x02030E20
 	.word 0x04001000
 
-	arm_func_start func_02030E24
-func_02030E24: @ 0x02030E24
+	arm_func_start ObjVram_GetNextOffset
+ObjVram_GetNextOffset: @ 0x02030E24
 	mov r1, #0
 	tst r0, #1
 	ldrne r1, data_02030E48
@@ -1801,8 +1801,8 @@ func_020317F4: @ 0x020317F4
 data_02031810: @ 0x02031810
 	.word 0x05000400
 
-	arm_func_start func_02031814
-func_02031814: @ 0x02031814
+	arm_func_start ObjVram_GetTileShift
+ObjVram_GetTileShift: @ 0x02031814
 	cmp r0, #1
 	ldrne r1, data_020318A4
 	ldrne r0, data_020318A8
@@ -2122,12 +2122,12 @@ func_02031B3C: @ 0x02031B3C
 	str r1, [r0]
 	bx lr
 
-	arm_func_start func_02031B98
-func_02031B98: @ 0x02031B98
+	arm_func_start Scene_NullCallback
+Scene_NullCallback: @ 0x02031B98
 	bx lr
 
-	arm_func_start func_02031B9C
-func_02031B9C: @ 0x02031B9C
+	arm_func_start Scene_Reset
+Scene_Reset: @ 0x02031B9C
 	push {r3, lr}
 	ldr r1, data_02031BD0
 	mov r0, #0
@@ -2146,13 +2146,13 @@ data_02031BD0: @ 0x02031BD0
 	.word 0x020D45E4
 	.global data_02031BD4
 data_02031BD4: @ 0x02031BD4
-	.word func_02031B98
+	.word Scene_NullCallback
 	.global data_02031BD8
 data_02031BD8: @ 0x02031BD8
 	.word 0x020D45E4
 
-	arm_func_start func_02031BDC
-func_02031BDC: @ 0x02031BDC
+	arm_func_start Scene_Run
+Scene_Run: @ 0x02031BDC
 	push {r3, lr}
 	ldr r0, data_02031C4C
 	ldr r1, [r0, #0x14]
@@ -2186,8 +2186,8 @@ func_02031BDC: @ 0x02031BDC
 data_02031C4C: @ 0x02031C4C
 	.word 0x020D45E4
 
-	arm_func_start func_02031C50
-func_02031C50: @ 0x02031C50
+	arm_func_start Scene_CallCallback8
+Scene_CallCallback8: @ 0x02031C50
 	push {r3, lr}
 	ldr r0, data_02031C64
 	ldr r0, [r0, #8]
@@ -2197,8 +2197,8 @@ func_02031C50: @ 0x02031C50
 data_02031C64: @ 0x02031C64
 	.word 0x020D45E4
 
-	arm_func_start func_02031C68
-func_02031C68: @ 0x02031C68
+	arm_func_start Scene_SetNext
+Scene_SetNext: @ 0x02031C68
 	ldr ip, data_02031CC0
 	cmp r1, #0
 	str r0, [ip, #0x18]
@@ -2226,10 +2226,10 @@ data_02031CC0: @ 0x02031CC0
 	.word 0x020D45E4
 	.global data_02031CC4
 data_02031CC4: @ 0x02031CC4
-	.word func_02031B98
+	.word Scene_NullCallback
 
-	arm_func_start func_02031CC8
-func_02031CC8: @ 0x02031CC8
+	arm_func_start Scene_GetId
+Scene_GetId: @ 0x02031CC8
 	cmp r0, #0
 	beq .L_02031CE8
 	cmp r0, #1
@@ -4484,7 +4484,7 @@ func_02033738: @ 0x02033738
 	mov r1, #3
 	mov r2, #0x10
 	mov r3, #1
-	bl func_02051A10
+	bl TextBox_Init
 	mov r0, #7
 	str r0, [sp]
 	ldr r1, data_0203383C
@@ -4573,7 +4573,7 @@ func_02033850: @ 0x02033850
 	mov r1, #3
 	mov r2, #0x10
 	mov r3, #1
-	bl func_02051A10
+	bl TextBox_Init
 	ldr r0, data_02033970
 	mov r1, #7
 	ldr r2, [r0, #0x94]

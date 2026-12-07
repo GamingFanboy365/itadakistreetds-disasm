@@ -52,7 +52,7 @@ ov02_func_021D2998: @ 0x021D2998
 	ldr r0, ov02_data_021D2D6C
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -261,7 +261,7 @@ ov02_func_021D2998: @ 0x021D2998
 	mov r2, #0xc0000
 	str r4, [sp]
 	bl func_02030724
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov02_data_021D2D54
 ov02_data_021D2D54: @ 0x021D2D54
@@ -312,7 +312,7 @@ ov02_func_021D2D78: @ 0x021D2D78
 	ldr r1, ov02_data_021D306C
 	str r0, [r1, #0xac4]
 	ldr r1, [r1, #0xaa0]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov02_data_021D306C
 	mov r3, #1
 	ldr r4, [r0, #0xab0]
@@ -322,7 +322,7 @@ ov02_func_021D2D78: @ 0x021D2D78
 	ldr r2, [r0, #0xac4]
 	strb r3, [r2, #0x13]
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r2, ov02_data_021D306C
 	mov r1, #0x18
 	ldr r0, [r2, #0xac4]
@@ -364,7 +364,7 @@ ov02_func_021D2D78: @ 0x021D2D78
 	strb r3, [r0, #0x6c]
 	ldr r0, [r2, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov sb, #0
 	ldr r7, ov02_data_021D3074
 	ldr r8, ov02_data_021D3078
@@ -540,7 +540,7 @@ ov02_func_021D3080: @ 0x021D3080
 	ldr r0, ov02_data_021D32F0
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -653,7 +653,7 @@ ov02_func_021D3080: @ 0x021D3080
 	add r8, r8, #1
 	cmp r8, #4
 	blt .L_021D3188
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov02_data_021D32DC
@@ -696,7 +696,7 @@ ov02_func_021D32F8: @ 0x021D32F8
 	ldr r1, ov02_data_021D35EC
 	str r0, [r1, #0xac4]
 	ldr r1, [r1, #0xaa0]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov02_data_021D35EC
 	mov r3, #1
 	ldr r4, [r0, #0xab0]
@@ -706,7 +706,7 @@ ov02_func_021D32F8: @ 0x021D32F8
 	ldr r2, [r0, #0xac4]
 	strb r3, [r2, #0x13]
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r2, ov02_data_021D35EC
 	mov r1, #0x18
 	ldr r0, [r2, #0xac4]
@@ -748,7 +748,7 @@ ov02_func_021D32F8: @ 0x021D32F8
 	strb r3, [r0, #0x6c]
 	ldr r0, [r2, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov sb, #0
 	ldr r7, ov02_data_021D35F0
 	ldr r8, ov02_data_021D35F4
@@ -924,7 +924,7 @@ ov02_func_021D35FC: @ 0x021D35FC
 	ldr r0, ov02_data_021D3884
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -1043,7 +1043,7 @@ ov02_func_021D35FC: @ 0x021D35FC
 	add r8, r8, #1
 	cmp r8, #4
 	blt .L_021D3704
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov02_data_021D3870
@@ -1097,7 +1097,7 @@ ov02_func_021D388C: @ 0x021D388C
 	ldr r1, ov02_data_021D3E0C
 	str r0, [r1, #0xac4]
 	ldr r1, [r1, #0xaa0]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov02_data_021D3E0C
 	mov r3, #1
 	ldr r4, [r0, #0xab0]
@@ -1107,7 +1107,7 @@ ov02_func_021D388C: @ 0x021D388C
 	ldr r2, [r0, #0xac4]
 	strb r3, [r2, #0x13]
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r4, ov02_data_021D3E0C
 	mov r2, #0
 	mov r3, #0x38
@@ -1158,7 +1158,7 @@ ov02_func_021D388C: @ 0x021D388C
 	mov r1, #7
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r8, #0
 	ldr sb, ov02_data_021D3E10
 	ldr r7, ov02_data_021D3E14
@@ -1180,7 +1180,7 @@ ov02_func_021D388C: @ 0x021D388C
 	add r1, r8, #2
 	mla r0, r1, r4, r0
 	mov r1, fp
-	bl func_020301BC
+	bl Sprite_SetCell
 	add r8, r8, #1
 	cmp r8, #4
 	add sb, sb, #0x2c8
@@ -1190,7 +1190,7 @@ ov02_func_021D388C: @ 0x021D388C
 	ldr r2, [r0, #0xac4]
 	ldr r1, [r0, #0xa9c]
 	add r0, r2, #0x150
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov02_data_021D3E0C
 	mov r3, #1
 	ldr r4, [r0, #0xaac]
@@ -1201,7 +1201,7 @@ ov02_func_021D388C: @ 0x021D388C
 	strb r3, [r2, #0x163]
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x150
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r4, ov02_data_021D3E0C
 	mov r2, #0
 	mov r3, #0x38
@@ -1254,37 +1254,37 @@ ov02_func_021D388C: @ 0x021D388C
 	mov r1, #0x22
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x188
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D3E0C
 	mov r1, #0x23
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x1c0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D3E0C
 	mov r1, #0x24
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x1f8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D3E0C
 	mov r1, #1
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x230
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D3E0C
 	mov r1, #2
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x268
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D3E0C
 	mov r1, #3
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D3E0C
 	mov r1, #4
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x2d8
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r8, #0
 	ldr sb, ov02_data_021D3E18
 	ldr sl, ov02_data_021D3E10
@@ -1479,7 +1479,7 @@ ov02_func_021D3E34: @ 0x021D3E34
 	ldr r0, ov02_data_021D4108
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -1649,7 +1649,7 @@ ov02_func_021D3E34: @ 0x021D3E34
 	mov r3, #0xa3000
 	str r4, [sp]
 	bl func_02030724
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov02_data_021D40F8
 ov02_data_021D40F8: @ 0x021D40F8
@@ -1704,7 +1704,7 @@ ov02_func_021D4114: @ 0x021D4114
 	ldr r1, ov02_data_021D44F8
 	str r0, [r1, #0xac4]
 	ldr r1, [r1, #0xa9c]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, ov02_data_021D44F8
 	mov r2, #1
 	ldr r4, [r1, #0xaac]
@@ -1725,13 +1725,13 @@ ov02_func_021D4114: @ 0x021D4114
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x14
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	b .L_021D41F4
 .L_021D41E4:
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x15
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_021D41F4:
 	ldr ip, ov02_data_021D44F8
 	mov r2, #1
@@ -1787,62 +1787,62 @@ ov02_func_021D4114: @ 0x021D4114
 	mov r1, #3
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #4
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #1
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0xa8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #2
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0xe0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x1c
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x118
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x1d
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x150
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x1e
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x188
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x1f
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x1c0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x20
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x1f8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x1a
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x230
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	mov r1, #0x1b
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x268
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D44F8
 	ldr r2, [r0, #0xac4]
 	ldr r1, [r0, #0xaa0]
 	add r0, r2, #0x2a0
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, ov02_data_021D44F8
 	mov r1, #7
 	ldr r3, [r0, #0xab0]
@@ -1850,7 +1850,7 @@ ov02_func_021D4114: @ 0x021D4114
 	str r3, [r2, #0x2cc]
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D4500
 	ldr r1, ov02_data_021D4504
 	ldrsh r0, [r0, #0xc4]
@@ -1979,7 +1979,7 @@ ov02_func_021D451C: @ 0x021D451C
 	ldr r0, ov02_data_021D45EC
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2008,7 +2008,7 @@ ov02_func_021D451C: @ 0x021D451C
 	mov r2, #0x3c000
 	mov r3, #0x4a000
 	bl func_02030724
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D45E4
@@ -2044,7 +2044,7 @@ ov02_func_021D45F0: @ 0x021D45F0
 	ldr r0, ov02_data_021D4750
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2107,7 +2107,7 @@ ov02_func_021D45F0: @ 0x021D45F0
 	mov r3, #0x70000
 	str ip, [sp]
 	bl func_02030724
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D4744
@@ -2170,7 +2170,7 @@ ov02_func_021D4758: @ 0x021D4758
 	ldr r0, ov02_data_021D4860
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2190,7 +2190,7 @@ ov02_func_021D4758: @ 0x021D4758
 	str ip, [sp]
 	bl func_02030724
 .L_021D4844:
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D4850
@@ -2239,7 +2239,7 @@ ov02_func_021D4864: @ 0x021D4864
 	ldr r0, ov02_data_021D4950
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2264,7 +2264,7 @@ ov02_func_021D4864: @ 0x021D4864
 	mov r3, #0x10000
 	str ip, [sp]
 	bl func_02030724
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D4940
@@ -2313,7 +2313,7 @@ ov02_func_021D4954: @ 0x021D4954
 	ldr r0, ov02_data_021D4A40
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2338,7 +2338,7 @@ ov02_func_021D4954: @ 0x021D4954
 	mov r3, #0x12000
 	str ip, [sp]
 	bl func_02030724
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D4A30
@@ -2380,11 +2380,11 @@ ov02_func_021D4A44: @ 0x021D4A44
 	ldr r0, ov02_data_021D4AC0
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D4AB4
@@ -2451,7 +2451,7 @@ ov02_func_021D4AC4: @ 0x021D4AC4
 	ldr r0, ov02_data_021D4CA4
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2520,7 +2520,7 @@ ov02_func_021D4AC4: @ 0x021D4AC4
 	str ip, [sp]
 	bl func_02030724
 .L_021D4C88:
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D4C94
@@ -2582,7 +2582,7 @@ ov02_func_021D4CAC: @ 0x021D4CAC
 	ldr r0, ov02_data_021D4E5C
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2650,7 +2650,7 @@ ov02_func_021D4CAC: @ 0x021D4CAC
 	str ip, [sp]
 	bl func_02030724
 .L_021D4E40:
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov02_data_021D4E4C
@@ -2730,7 +2730,7 @@ ov02_func_021D4E64: @ 0x021D4E64
 	ldr r0, ov02_data_021D5140
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -2865,7 +2865,7 @@ ov02_func_021D4E64: @ 0x021D4E64
 	cmp r7, #2
 	blt .L_021D505C
 .L_021D5124:
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov02_data_021D5130
@@ -2910,7 +2910,7 @@ ov02_func_021D5148: @ 0x021D5148
 	ldr r0, [r0, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x118
-	bl func_020301BC
+	bl Sprite_SetCell
 	bl ov02_func_021CD398
 	ldr r0, ov02_data_021D5214
 	ldr r0, [r0]
@@ -2933,7 +2933,7 @@ ov02_func_021D5148: @ 0x021D5148
 	mov r1, #8
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x118
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D5208
 	mov r1, #4
 	str r1, [r0, #0xad4]
@@ -2973,7 +2973,7 @@ ov02_func_021D521C: @ 0x021D521C
 	ldr r0, [r0, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x188
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D52D0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3087,7 +3087,7 @@ ov02_func_021D52D8: @ 0x021D52D8
 	ldr r0, [r4, #0xac4]
 	mov r1, #8
 	add r0, r0, #0x188
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_021D53DC:
 	add sl, sl, #1
 	cmp sl, #3
@@ -3166,7 +3166,7 @@ ov02_func_021D5440: @ 0x021D5440
 	ldr r0, [r0, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x188
-	bl func_020301BC
+	bl Sprite_SetCell
 	mov r0, #0x52
 	bl func_0203215C
 	mov r2, #0
@@ -3230,7 +3230,7 @@ ov02_func_021D5440: @ 0x021D5440
 	bic r2, r2, #2
 	strb r2, [r3, #0x11]
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D56D0
 	mov r1, #0x11
 	ldr r3, [r0, #0xac4]
@@ -3239,7 +3239,7 @@ ov02_func_021D5440: @ 0x021D5440
 	strb r2, [r3, #0x49]
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D56D0
 	mov r1, #6
 	ldr r3, [r0, #0xac4]
@@ -3248,7 +3248,7 @@ ov02_func_021D5440: @ 0x021D5440
 	strb r2, [r3, #0x81]
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D56D0
 	mov r1, #0x16
 	ldr r3, [r0, #0xac4]
@@ -3257,7 +3257,7 @@ ov02_func_021D5440: @ 0x021D5440
 	strb r2, [r3, #0xb9]
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0xa8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r3, ov02_data_021D56F0
 	mov r2, #0
 .L_021D563C:
@@ -3389,7 +3389,7 @@ ov02_func_021D56FC: @ 0x021D56FC
 	mov r1, #7
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x188
-	bl func_020301BC
+	bl Sprite_SetCell
 	b .L_021D5844
 .L_021D57C0:
 	ldr r0, ov02_data_021D5890
@@ -3442,7 +3442,7 @@ ov02_func_021D56FC: @ 0x021D56FC
 	ldr r0, [r0, #0xac4]
 	mov r1, #8
 	add r0, r0, #0x188
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_021D5884:
 	mov r0, #0
 	add sp, sp, #0x28
@@ -3534,7 +3534,7 @@ ov02_func_021D5940: @ 0x021D5940
 	ldr r0, [r2, #0xac4]
 	mov r1, #0x18
 	add r0, r0, #0x1f8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D5FFC
 	mov r1, #7
 	str r1, [r0, #0xa7c]
@@ -3568,7 +3568,7 @@ ov02_func_021D5940: @ 0x021D5940
 	mov r1, #0x19
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x1f8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D5FFC
 	mov r1, #4
 	str r1, [r0, #0xad4]
@@ -3593,13 +3593,13 @@ ov02_func_021D5940: @ 0x021D5940
 	mov r1, #0x12
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x230
-	bl func_020301BC
+	bl Sprite_SetCell
 	b .L_021D5A5C
 .L_021D5A4C:
 	ldr r0, [r2, #0xac4]
 	mov r1, #0x11
 	add r0, r0, #0x230
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_021D5A5C:
 	ldr r0, ov02_data_021D6008
 	ldrh r1, [r0]
@@ -3636,14 +3636,14 @@ ov02_func_021D5940: @ 0x021D5940
 	mov r1, #0x14
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x268
-	bl func_020301BC
+	bl Sprite_SetCell
 	b .L_021D5AFC
 .L_021D5AE8:
 	ldr r0, ov02_data_021D5FFC
 	mov r1, #0x13
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x268
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_021D5AFC:
 	ldr r0, ov02_data_021D600C
 	ldrh r1, [r0, #0x50]
@@ -3786,7 +3786,7 @@ ov02_func_021D5940: @ 0x021D5940
 	lsl r1, r0, #0x10
 	add r0, r2, r6
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 	b .L_021D5D30
 .L_021D5D14:
 	ldr r0, [sl, #0x2ac]
@@ -3795,7 +3795,7 @@ ov02_func_021D5940: @ 0x021D5940
 	lsl r1, r0, #0x10
 	add r0, r2, r6
 	lsr r1, r1, #0x10
-	bl func_020301BC
+	bl Sprite_SetCell
 .L_021D5D30:
 	add r4, r4, #1
 	cmp r4, #4
@@ -4362,7 +4362,7 @@ ov02_func_021D6098: @ 0x021D6098
 	ldr r0, [r1, #0xac4]
 	mov r1, #0x15
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D65A4
 	mov r2, #0
 	ldr r0, ov02_data_021D6588
@@ -4382,7 +4382,7 @@ ov02_func_021D6098: @ 0x021D6098
 	ldr r0, [r1, #0xac4]
 	mov r1, #0x18
 	add r0, r0, #0xa8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D65A4
 	mov r2, #0
 	ldr r0, ov02_data_021D6588
@@ -4404,7 +4404,7 @@ ov02_func_021D6098: @ 0x021D6098
 	mov r1, #0x16
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6588
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4431,7 +4431,7 @@ ov02_func_021D6098: @ 0x021D6098
 	mov r1, #0x19
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0xa8
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6588
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4499,7 +4499,7 @@ ov02_func_021D65B0: @ 0x021D65B0
 	bne .L_021D6620
 	ldr r0, [r1, #0xac4]
 	mov r1, #0x15
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D66F0
 	mov r2, #0
 	ldr r0, ov02_data_021D66EC
@@ -4519,7 +4519,7 @@ ov02_func_021D65B0: @ 0x021D65B0
 	ldr r0, [r1, #0xac4]
 	mov r1, #0x18
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D66F0
 	mov r2, #0
 	ldr r0, ov02_data_021D66EC
@@ -4540,7 +4540,7 @@ ov02_func_021D65B0: @ 0x021D65B0
 	ldr r0, ov02_data_021D66EC
 	mov r1, #0x16
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D66EC
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4559,7 +4559,7 @@ ov02_func_021D65B0: @ 0x021D65B0
 	mov r1, #0x19
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D66EC
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4597,7 +4597,7 @@ ov02_func_021D66FC: @ 0x021D66FC
 	bne .L_021D6758
 	ldr r0, [r1, #0xac4]
 	mov r1, #0x15
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6828
 	mov r2, #0
 	ldr r0, ov02_data_021D6824
@@ -4612,7 +4612,7 @@ ov02_func_021D66FC: @ 0x021D66FC
 	ldr r0, [r1, #0xac4]
 	mov r1, #0x18
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6828
 	mov r2, #0
 	ldr r0, ov02_data_021D6824
@@ -4633,7 +4633,7 @@ ov02_func_021D66FC: @ 0x021D66FC
 	ldr r0, ov02_data_021D6824
 	mov r1, #0x16
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6824
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4652,7 +4652,7 @@ ov02_func_021D66FC: @ 0x021D66FC
 	mov r1, #0x19
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6824
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4688,7 +4688,7 @@ Comm_AskRematch: @ 0x021D6830
 	bne .L_021D6890
 	ldr r0, [r1, #0xac4]
 	mov r1, #0x15
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6A5C
 	mov r2, #0
 	ldr r0, ov02_data_021D6A58
@@ -4703,7 +4703,7 @@ Comm_AskRematch: @ 0x021D6830
 	ldr r0, [r1, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6A5C
 	mov r2, #0
 	ldr r0, ov02_data_021D6A60
@@ -4717,7 +4717,7 @@ Comm_AskRematch: @ 0x021D6830
 	ldr r1, ov02_data_021D6A68
 	mov r3, #0xf
 	str r2, [sp, #8]
-	bl func_02052910
+	bl PalAnim_Start
 	ldr r0, ov02_data_021D6A6C
 	ldrh r0, [r0, #0xa]
 	add r0, r0, #0xfe
@@ -4785,7 +4785,7 @@ Comm_AskRematch: @ 0x021D6830
 	ldr r0, ov02_data_021D6A58
 	mov r1, #0x16
 	ldr r0, [r0, #0xac4]
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6A58
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4806,7 +4806,7 @@ Comm_AskRematch: @ 0x021D6830
 	mov r1, #8
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6A58
 	mov r2, #4
 	str r2, [r1, #0xad4]
@@ -4881,7 +4881,7 @@ ov02_func_021D6A80: @ 0x021D6A80
 	mov r1, #3
 	mov r2, #0x80
 	str ip, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	ldr ip, ov02_data_021D6B48
 	ldr r0, ov02_data_021D6B44
 	mov r1, #3
@@ -4927,7 +4927,7 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	ldr r0, [r0, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D6D1C
 	mov r0, #0
 	ldrsh r4, [r1, #0xc4]
@@ -5008,7 +5008,7 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	mov r1, #3
 	mov r2, #0x80
 	str ip, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	ldr ip, ov02_data_021D6D3C
 	ldr r0, ov02_data_021D6D38
 	mov r1, #3
@@ -5031,7 +5031,7 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	mov r1, #8
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D6D18
 	mov r1, #4
 	str r1, [r0, #0xad4]
@@ -5201,7 +5201,7 @@ ov02_func_021D6E58: @ 0x021D6E58
 	ldr r0, [r0, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D711C
 	add r4, sp, #0x38
 	ldm r0, {r0, r1, r2, r3}
@@ -5282,7 +5282,7 @@ ov02_func_021D6E58: @ 0x021D6E58
 	mov r1, #3
 	mov r2, #0x80
 	str r4, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	ldr r0, ov02_data_021D710C
 	add r2, sp, #0x10
 	ldrsh r3, [r0, #0xc4]
@@ -5336,7 +5336,7 @@ ov02_func_021D6E58: @ 0x021D6E58
 	mov r1, #8
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D7118
 	mov r1, #4
 	str r1, [r0, #0xad4]
@@ -5423,7 +5423,7 @@ ov02_func_021D7144: @ 0x021D7144
 	ldr r0, [r0, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D725C
 	ldr r1, ov02_data_021D7260
 	ldrsh r2, [r0, #0xc4]
@@ -5460,7 +5460,7 @@ ov02_func_021D7144: @ 0x021D7144
 	mov r1, #8
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D7264
 	mov r1, #4
 	str r1, [r0, #0xad4]
@@ -5513,7 +5513,7 @@ ov02_func_021D726C: @ 0x021D726C
 	ldr r0, [r0, #0xac4]
 	mov r1, #7
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov02_data_021D7418
 	ldrh r0, [r1, #0x42]
 	cmp r0, #0
@@ -5592,7 +5592,7 @@ ov02_func_021D726C: @ 0x021D726C
 	mov r1, #8
 	ldr r0, [r0, #0xac4]
 	add r0, r0, #0x2a0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, ov02_data_021D741C
 	mov r1, #4
 	str r1, [r0, #0xad4]
@@ -8364,7 +8364,7 @@ ov02_func_021D9824: @ 0x021D9824
 	mov r2, #0x80
 	mov r3, #4
 	str ip, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	ldr r0, ov02_data_021D9978
 	add r2, sp, #0x10
 	ldrsh r3, [r0, #0xc4]
@@ -8545,7 +8545,7 @@ ov02_func_021D9AD8: @ 0x021D9AD8
 	mov r1, #3
 	mov r2, #0x80
 	str r4, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	add r0, r5, #0xd7
 	add r4, r0, #0xc000
 	ldr r0, ov02_data_021D9C38
@@ -8569,7 +8569,7 @@ ov02_func_021D9AD8: @ 0x021D9AD8
 	mov r1, #3
 	mov r2, #0x80
 	str r4, [sp, #0xc]
-	bl func_02051A10
+	bl TextBox_Init
 	add r0, r5, #0xeb
 	add r4, r0, #0xc000
 	ldr r0, ov02_data_021D9C38
@@ -8918,7 +8918,7 @@ ov02_func_021D9F98: @ 0x021D9F98
 	ldr r0, ov02_data_021DA1C8
 	mov r1, #0x80
 	mov r2, #1
-	bl func_0203068C
+	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
 	bl func_020306D0
@@ -9049,7 +9049,7 @@ ov02_func_021D9F98: @ 0x021D9F98
 	str ip, [sp]
 	bl func_02030724
 .L_021DA1B4:
-	bl func_0203087C
+	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov02_data_021DA1BC
 ov02_data_021DA1BC: @ 0x021DA1BC
@@ -9714,7 +9714,7 @@ ov02_func_021DA71C: @ 0x021DA71C
 	bl func_02030660
 	mov r0, #3
 	mov r1, #0
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov02_data_021DAB08
 	mov r2, #0x2b40

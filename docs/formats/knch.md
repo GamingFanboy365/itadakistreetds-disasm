@@ -10,14 +10,14 @@
 0x0C  data     4bpp (32 bytes/tile) or 8bpp (64 bytes/tile), as the cells say
 ```
 
-`func_02030534(path, engine, vram_offset, ctx)` loads the file to the heap
-(`func_020305D8`, i.e. `File_LoadToHeap`). `func_02030570` copies `byte count`
+`Knch_LoadToObjVram(path, engine, vram_offset, ctx)` loads the file to the heap
+(`Knch_LoadFile`, i.e. `File_LoadToHeap`). `Knch_CopyToObjVram` copies `byte count`
 bytes from `0x04 + header size`. It copies to main OBJ VRAM
 (`GX_LoadOBJ`) when `engine` is 1, otherwise to sub OBJ VRAM
 (`GXS_LoadOBJ`), at `vram_offset`. It also stores `vram_offset` in
 `ctx+0x2c`, so the OAM builder can turn it into a tile number. The return
 value is the byte count, which callers add to the next free offset
-(`func_02030E24` / `func_02030D50`).
+(`ObjVram_GetNextOffset` / `ObjVram_SetNextOffset`).
 
 The file holds no palette. Which palette a sprite uses is decided by the
 scene code (see [graphics.md](graphics.md)).

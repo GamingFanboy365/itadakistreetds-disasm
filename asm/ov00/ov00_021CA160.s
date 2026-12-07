@@ -3958,7 +3958,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [r5, #0x5c]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r1, ov00_data_021CD458
 	mov r0, #1
 	bl ov00_func_021D8ECC
@@ -3966,7 +3966,7 @@ ov00_func_021CD1B8: @ 0x021CD1B8
 	mov r1, #0xa
 	str r0, [r2, #0x2c]
 	ldr r0, [r5, #0x5c]
-	bl func_02030178
+	bl Sprite_StartAnim
 	add r0, r5, #0x60
 	mov r1, #1
 	mov r2, #2
@@ -4815,14 +4815,14 @@ ov00_func_021CDCE4: @ 0x021CDCE4
 	mov r0, #0x62
 	bl func_0203215C
 	ldr r0, [r4, #0x5c]
-	bl func_02030454
+	bl Sprite_LoopAnim
 	pop {r4, r5, r6, pc}
 .L_021CDD4C:
 	str r2, [r4, #0x30]
 	mov r0, #0x62
 	bl func_0203215C
 	ldr r0, [r4, #0x5c]
-	bl func_02030454
+	bl Sprite_LoopAnim
 	pop {r4, r5, r6, pc}
 .L_021CDD64:
 	ldr r1, [r4, #0x34]
@@ -4891,7 +4891,7 @@ ov00_func_021CDCE4: @ 0x021CDCE4
 .L_021CDE5C:
 	ldr r0, [r4, #0x5c]
 	mov r1, #0x2000
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	str r5, [r6]
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021CDE70

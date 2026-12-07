@@ -9,7 +9,7 @@
 
 # ov23_func_022536E0 (Monster Colosseum) loads casi3_obj.icl[N*0x20:+0x20] into
 # OBJ palette slot 11+player, stores that slot in the sprite context (+0x12),
-# then plays animation N. func_02030A20 adds context+0x12 to every cell's
+# then plays animation N. Sprite_WriteOam adds context+0x12 to every cell's
 # palette number when it builds OAM, and all cells use slot 0. N is the first
 # word of the 12 monster records at 0x02255E40: 0-11.
 anim-palette /casino/casino3/v64_casi3_obj_0.knce /casino/casino3/casi3_obj.icl 0x20 0-11
@@ -20,8 +20,8 @@ anim-palette /casino/casino3/v64_casi3_obj_0.knce /casino/casino3/casi3_obj.icl 
 #
 # System menu object. func_0203B4BC(obj, engine, size, x) stores the engine in
 # obj+0, and func_0203B52C(obj, flags) loads the parts the flags select,
-# sizing their VRAM with func_02030254(knce, obj+0) or loading the .knch to
-# func_02030534(knch, obj+0):
+# sizing their VRAM with Knce_GetMaxCellObjBytes(knce, obj+0) or loading the .knch to
+# Knch_LoadToObjVram(knch, obj+0):
 #   1 trans_info_memu   2 v64_menu_1   4 trans_short_cut   8 trans_menu_2
 # Every caller passes the object 0x0219CEF0 with engine 1 (main):
 #   ov00_func_021DC3F8  flags 0xF   (board; the second object 0x0219E26C,
@@ -82,9 +82,9 @@ runtime-colours arm9 bg_sub   0-15 13-15
 #
 # Tarot cards (ov22). ov22_func_022516BC sprintf-loads
 # /casino/casino4/trans_casi4_obj_c%02d.knce for 0-12 into the table at
-# 0x02256204 and reserves their VRAM with func_02030254 on engine 1 (offsets
+# 0x02256204 and reserves their VRAM with Knce_GetMaxCellObjBytes on engine 1 (offsets
 # +0x34, +0x38) and engine 2 (+0x3c). ov22_func_02254060 sets up the card
-# contexts with func_02030110 (which zeroes them): two at 0x022562EC+i*0x38
+# contexts with Sprite_InitFromKnce (which zeroes them): two at 0x022562EC+i*0x38
 # take the engine-1 offsets, the one at 0x022562B4 the engine-2 offset. No
 # code writes their palette byte (+0x12), so the 8bpp parts (all of them)
 # use extended slot 0. ov22_func_02251B94, the palette set-up ov22 passes to
@@ -99,7 +99,7 @@ obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 sub
 # Ava.icl as OBJ extended slot `slot` of that engine, stores `slot` in the
 # halfword 0x02244D64 + 2*(engine != 1) and reserves the avatars' VRAM on that
 # engine (gfxrefs EXT_WRAPPERS). ov01_func_021CFD64 / ov01_func_021CFEB8 set
-# up an avatar context with func_02030110, take the VRAM offset reserved on
+# up an avatar context with Sprite_InitFromKnce, take the VRAM offset reserved on
 # the context's engine and write that halfword to +0x12 (palette). Every part
 # of every avatar is 8bpp with palette 0, so it uses extended slot `slot`.
 # All five callers pass slot 0 (count 4); engines as traced:
@@ -120,7 +120,7 @@ obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D78F0 sub
 # where r6 = 0 when flag != 0 (with casi_mark_mario.isc) and 0x20 when
 # flag == 0 (with casi_mark_dq.isc); logo 0-3 picks v64_casi_logo/2/3/4.
 # ov00_func_0220905C(obj, slot, ...) copies obj+0x7c to OBJ main slot `slot`
-# and obj+0xc4 to slot+1, loads the .knch to engine 1 (func_02030570), and
+# and obj+0xc4 to slot+1, loads the .knch to engine 1 (Knch_CopyToObjVram), and
 # writes `slot` to +0x12 of the six curtain contexts (obj+0x2f4, stride
 # 0x3c) and the two logo contexts (obj+0, obj+0x38). The curtain cells use
 # palette 0, the logo cells palette 1, all 4bpp.

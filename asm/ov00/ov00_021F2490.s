@@ -383,7 +383,7 @@ ov00_func_021F2948: @ 0x021F2948
 	bl File_LoadToHeap
 	str r0, [r4, #0x65c]
 	ldr r0, ov00_data_021F2A08
-	bl func_02030494
+	bl Knce_LoadFile
 	str r0, [r4, #0x660]
 	mov r0, #1
 	bl Bg_GetCharPtrByIndex
@@ -1045,14 +1045,14 @@ ov00_func_021F2F54: @ 0x021F2F54
 	ldr r7, [sl, #0xc0]
 	ldr r1, [sl, #0x660]
 	add r0, r7, sb
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r1, r6
 	add r0, r7, sb
-	bl func_020301BC
+	bl Sprite_SetCell
 	add r0, r7, sb
 	mov r1, r5
 	mov r2, r4
-	bl func_02030284
+	bl Sprite_GetCellObjBytes
 	mov r1, r0
 	mov r0, fp
 	bl func_0204F2EC
@@ -4421,10 +4421,10 @@ ov00_func_021F5DA8: @ 0x021F5DA8
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [sl, #0xf0]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [sl, #0xf0]
 	mov r1, #0
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r1, ov00_data_021F6024
 	mov r0, #1
 	bl ov00_func_021D8ECC
@@ -4440,7 +4440,7 @@ ov00_func_021F5DA8: @ 0x021F5DA8
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [sl, #0xf4]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r0, #1
 	ldr r1, ov00_data_021F6024
 	bl ov00_func_021D8ECC
@@ -4485,11 +4485,11 @@ ov00_func_021F5DA8: @ 0x021F5DA8
 	ldrb r2, [r0, #0x34]
 	strb r2, [r0, #0x6c]
 	ldr r0, [sl, #0xf4]
-	bl func_02030178
+	bl Sprite_StartAnim
 	ldr r0, [sl, #0xf4]
 	mov r1, #9
 	add r0, r0, #0x38
-	bl func_02030178
+	bl Sprite_StartAnim
 	ldr r0, ov00_data_021F6028
 	mov r7, #0x48
 	ldr r0, [r0, #0x19c]
@@ -5084,11 +5084,11 @@ ov00_func_021F678C: @ 0x021F678C
 	mov r4, r0
 	ldr r0, [r4, #0xf4]
 	mov r1, #0x2000
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	ldr r0, [r4, #0xf4]
 	mov r1, #0x2000
 	add r0, r0, #0x38
-	bl func_020303A0
+	bl Sprite_AdvanceAnim
 	ldr r0, [r4, #0xf8]
 	cmp r0, #0
 	ble .L_021F67DC
@@ -5489,7 +5489,7 @@ ov00_func_021F6CC8: @ 0x021F6CC8
 	bl ov00_func_021D8DF0
 	mov r1, r0
 	ldr r0, [r4, #0x30c]
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	mov r0, #1
 	ldr r1, ov00_data_021F6D7C
 	bl ov00_func_021D8ECC
@@ -5497,7 +5497,7 @@ ov00_func_021F6CC8: @ 0x021F6CC8
 	mov r1, #0
 	str r0, [r2, #0x2c]
 	ldr r0, [r4, #0x30c]
-	bl func_020301BC
+	bl Sprite_SetCell
 	pop {r4, pc}
 	.global ov00_data_021F6D7C
 ov00_data_021F6D7C: @ 0x021F6D7C

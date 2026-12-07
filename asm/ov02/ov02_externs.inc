@@ -96,40 +96,40 @@
 	.type func_0202F728, %function
 	.set func_0202F928, 0x0202F928
 	.type func_0202F928, %function
-	.set func_02030110, 0x02030110
-	.type func_02030110, %function
-	.set func_02030178, 0x02030178
-	.type func_02030178, %function
-	.set func_020301BC, 0x020301BC
-	.type func_020301BC, %function
-	.set func_020303A0, 0x020303A0
-	.type func_020303A0, %function
-	.set func_0203048C, 0x0203048C
-	.type func_0203048C, %function
-	.set func_02030494, 0x02030494
-	.type func_02030494, %function
-	.set func_02030534, 0x02030534
-	.type func_02030534, %function
+	.set Sprite_InitFromKnce, 0x02030110
+	.type Sprite_InitFromKnce, %function
+	.set Sprite_StartAnim, 0x02030178
+	.type Sprite_StartAnim, %function
+	.set Sprite_SetCell, 0x020301BC
+	.type Sprite_SetCell, %function
+	.set Sprite_AdvanceAnim, 0x020303A0
+	.type Sprite_AdvanceAnim, %function
+	.set Sprite_SetEndMode, 0x0203048C
+	.type Sprite_SetEndMode, %function
+	.set Knce_LoadFile, 0x02030494
+	.type Knce_LoadFile, %function
+	.set Knch_LoadToObjVram, 0x02030534
+	.type Knch_LoadToObjVram, %function
 	.set func_0203060C, 0x0203060C
 	.type func_0203060C, %function
 	.set func_02030660, 0x02030660
 	.type func_02030660, %function
-	.set func_0203068C, 0x0203068C
-	.type func_0203068C, %function
+	.set Sprite_SetOamTarget, 0x0203068C
+	.type Sprite_SetOamTarget, %function
 	.set func_020306D0, 0x020306D0
 	.type func_020306D0, %function
 	.set func_02030724, 0x02030724
 	.type func_02030724, %function
-	.set func_0203087C, 0x0203087C
-	.type func_0203087C, %function
+	.set Sprite_WriteOamAllLists, 0x0203087C
+	.type Sprite_WriteOamAllLists, %function
 	.set func_020308E0, 0x020308E0
 	.type func_020308E0, %function
 	.set func_0203093C, 0x0203093C
 	.type func_0203093C, %function
-	.set func_02030D50, 0x02030D50
-	.type func_02030D50, %function
-	.set func_02030E24, 0x02030E24
-	.type func_02030E24, %function
+	.set ObjVram_SetNextOffset, 0x02030D50
+	.type ObjVram_SetNextOffset, %function
+	.set ObjVram_GetNextOffset, 0x02030E24
+	.type ObjVram_GetNextOffset, %function
 	.set func_020310BC, 0x020310BC
 	.type func_020310BC, %function
 	.set func_020312FC, 0x020312FC
@@ -146,8 +146,8 @@
 	.type func_020319FC, %function
 	.set func_02031A5C, 0x02031A5C
 	.type func_02031A5C, %function
-	.set func_02031C68, 0x02031C68
-	.type func_02031C68, %function
+	.set Scene_SetNext, 0x02031C68
+	.type Scene_SetNext, %function
 	.set func_02031F74, 0x02031F74
 	.type func_02031F74, %function
 	.set func_020320D0, 0x020320D0
@@ -290,8 +290,8 @@
 	.type func_0204F298, %function
 	.set func_020519CC, 0x020519CC
 	.type func_020519CC, %function
-	.set func_02051A10, 0x02051A10
-	.type func_02051A10, %function
+	.set TextBox_Init, 0x02051A10
+	.type TextBox_Init, %function
 	.set func_02051B38, 0x02051B38
 	.type func_02051B38, %function
 	.set func_02051B7C, 0x02051B7C
@@ -314,8 +314,8 @@
 	.type func_0205287C, %function
 	.set ext_arm_020528FC, 0x020528FC
 	.type ext_arm_020528FC, %function
-	.set func_02052910, 0x02052910
-	.type func_02052910, %function
+	.set PalAnim_Start, 0x02052910
+	.type PalAnim_Start, %function
 	.set func_020529FC, 0x020529FC
 	.type func_020529FC, %function
 	.set func_02052A24, 0x02052A24

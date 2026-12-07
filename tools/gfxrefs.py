@@ -117,10 +117,10 @@ def _const(a):
     return a[1] if a and a[0] == 'const' else None
 
 WRAPPERS = {
-    # bx to func_02030494 (load a .knce)
-    'ov01_func_021D112C': ('ov01', 'func_02030494', 0, lambda a: [None, None, None, None, None]),
-    # func_02030534(path, engine, func_02030E24(engine), 0)
-    'ov01_func_021D1138': ('ov01', 'func_02030534', 1, lambda a: [None, a[0], None, ('const', 0), None]),
+    # bx to Knce_LoadFile (load a .knce)
+    'ov01_func_021D112C': ('ov01', 'Knce_LoadFile', 0, lambda a: [None, None, None, None, None]),
+    # Knch_LoadToObjVram(path, engine, ObjVram_GetNextOffset(engine), 0)
+    'ov01_func_021D1138': ('ov01', 'Knch_LoadToObjVram', 1, lambda a: [None, a[0], None, ('const', 0), None]),
     # buf = File_LoadToHeap(path); copy 0x200 bytes to OBJ palette RAM, main
     # (GX_LoadOBJPltt) if engine == 1, else sub (GXS_LoadOBJPltt)
     'ov01_func_021D10D4': ('ov01', 'File_LoadTo', 1, lambda a: None if _const(a[0]) is None else
@@ -677,12 +677,12 @@ def _arg_values(m, name, body, i, k, words, fr, callmap):
 def runtime_writes(mods=None, callmap=None):
     """[(module, fn, region, first entry, count, why)] for palette RAM the
     code rewrites at run time through shared routines:
-      func_02051A10(win, bg, tile, slot, ...)  message window: colours 0-3
-          of BG slot `slot` (func_02051CBC copies the 4-colour text scheme
+      TextBox_Init(win, bg, tile, slot, ...)  message window: colours 0-3
+          of BG slot `slot` (TextBox_SetPosAndColours copies the 4-colour text scheme
           there), main engine for bg 0-3, sub for 4-7
-      func_02052910(state, icl, mode, first, slot, count, main)  palette
+      PalAnim_Start(state, icl, mode, first, slot, count, main)  palette
           animation: `count` OBJ colours from slot*16+first, main OBJ if
-          main != 0 else sub OBJ (func_02042E0C task)
+          main != 0 else sub OBJ (PalAnimTask_Create task)
     Calls whose arguments are not constant are skipped."""
     callmap = callmap if callmap is not None else callers(mods)
     out = []
@@ -691,17 +691,17 @@ def runtime_writes(mods=None, callmap=None):
         for name, body in funcs:
             fr = msgrefs.frame(body)
             for i, ins in enumerate(body):
-                c = re.match(r'(?:bl|blx)\s+(func_02051A10|func_02052910)$', ins)
+                c = re.match(r'(?:bl|blx)\s+(TextBox_Init|PalAnim_Start)$', ins)
                 if not c:
                     continue
-                if c.group(1) == 'func_02051A10':
+                if c.group(1) == 'TextBox_Init':
                     bgs = _arg_values(m, name, body, i, 1, words, fr, callmap)
                     slots = _arg_values(m, name, body, i, 3, words, fr, callmap)
                     for bg in bgs or []:
                         for sl in slots or []:
                             if 0 <= bg <= 7 and 0 <= sl <= 15:
                                 out.append((m, name, 'bg_main' if bg < 4 else 'bg_sub', sl * 16, 4,
-                                            'message window (func_02051A10)'))
+                                            'message window (TextBox_Init)'))
                 else:
                     first = _arg_values(m, name, body, i, 3, words, fr, callmap)
                     slots = _arg_values(m, name, body, i, 4, words, fr, callmap)
@@ -712,15 +712,15 @@ def runtime_writes(mods=None, callmap=None):
                             for n in count or []:
                                 for mn in main or []:
                                     out.append((m, name, 'obj_main' if mn else 'obj_sub', sl * 16 + f0, n,
-                                                'palette animation (func_02052910)'))
+                                                'palette animation (PalAnim_Start)'))
     return out
 
-KNCE_LOAD = 'func_02030494'    # knce path -> heap copy
-VRAM_NEED = 'func_02030254'    # (knce, engine) -> OBJ VRAM bytes its cells need
+KNCE_LOAD = 'Knce_LoadFile'    # knce path -> heap copy
+VRAM_NEED = 'Knce_GetMaxCellObjBytes'    # (knce, engine) -> OBJ VRAM bytes its cells need
 
 def embedded_reserves(mods=None, found=None):
     """[(module, fn, knce path, engine arg)] where a .knce loaded from a
-    constant path goes straight into func_02030254(knce, engine), which
+    constant path goes straight into Knce_GetMaxCellObjBytes(knce, engine), which
     sizes its OBJ VRAM on that engine (r0 untouched since the load).
     engine arg is ('const', v), ('arg', k) or None."""
     found = found if found is not None else refs(mods)
@@ -748,7 +748,7 @@ def embedded_reserves(mods=None, found=None):
 
 # ---- sprites whose path is built at run time -------------------------------
 
-KNCH_LOAD = 'func_02030534'   # (knch path, engine 1=main/2=sub, vram offset, ctx)
+KNCH_LOAD = 'Knch_LoadToObjVram'   # (knch path, engine 1=main/2=sub, vram offset, ctx)
 
 def any_cstring(images, addr):
     for base, data in images:
@@ -1035,7 +1035,7 @@ MAP_COPIERS = {'BgMap_CopyRect': 2, 'BgMap_CopyRectWithPalette': 3, 'BgMap_CopyR
 # argument holding the destination (a BG map shadow buffer, below)
 MAP_COPY_DST = {'BgMap_CopyRect': 1, 'BgMap_CopyRectWithPalette': 2, 'BgMap_CopyRectStride': 2, 'BgMap_CopyRectStrideWithPalette': 3}
 # BG map shadow buffers: 0x021A0140 + 0x1000 * i, i = 0-3 main BG0-3 and
-# 4-7 sub BG0-3 (func_02051A10 and func_020549C4 copy them to the BGs)
+# 4-7 sub BG0-3 (TextBox_Init and func_020549C4 copy them to the BGs)
 SHADOW_MAPS = 0x021A0140
 
 def shadow_bg(v):

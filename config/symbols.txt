@@ -1074,3 +1074,62 @@ arm9 02045B4C BgMap_CopyRect             # (src, dst, w, h): src rows w cells ap
 arm9 02045B94 BgMap_CopyRectWithPalette  # (src, pal, dst, w, h): cell & 0xFFF | pal << 12
 arm9 02045BFC BgMap_CopyRectStride       # (src, srcw, dst, w, h): src rows srcw cells apart
 arm9 02045C48 BgMap_CopyRectStrideWithPalette  # (src, pal, srcw, dst, w, h)
+
+# --- sprites: .knce/.knch (game code; layouts in docs/formats/knce.md, knch.md)
+#     A sprite context is 0x38 bytes: +0 cells block, +4 animations block,
+#     +8 tile block, +0xC current animation, +0x10 bit 0 playing,
+#     +0x12 palette, +0x13 priority, +0x18 end mode, +0x1C animation index,
+#     +0x1E frame, +0x20 cell, +0x24 frame duration << 12, +0x28 timer,
+#     +0x2C OBJ VRAM offset, +0x30 has embedded tiles, +0x34 cell changed.
+#     Sprite globals at 0x020D4020.
+arm9 02030494 Knce_LoadFile               # bx File_LoadToHeap; 129 of its 138 callers pass a constant .knce path
+arm9 020305D8 Knch_LoadFile               # bx File_LoadToHeap; called with .knch paths
+arm9 02030534 Knch_LoadToObjVram          # (path, engine, vram_offset, ctx) -> byte count; frees the heap copy
+arm9 02030570 Knch_CopyToObjVram          # (knch, engine 1=GX_LoadOBJ else GXS_LoadOBJ, vram_offset, ctx); ctx+0x2C = offset
+arm9 020305BC Knch_GetByteCount           # u16 at +0x0A
+arm9 02030110 Sprite_InitFromKnce         # (ctx, knce): clears 0x38 bytes, sets the block pointers
+arm9 020301DC Sprite_GetAnim              # (ctx, i) -> animations block + offset[i]
+arm9 020301F0 Sprite_GetCell              # (ctx, i) -> cells block + offset[i]
+arm9 0203034C Sprite_GetCellCount         # (offset[0] - 4) / 2, 0 for an empty block
+arm9 02030178 Sprite_StartAnim            # (ctx, i): end mode from the animation, timer 0, frame 0, playing
+arm9 020301BC Sprite_SetCell              # (ctx, cell): sets the changed flag when it differs
+arm9 0203036C Sprite_StartFrame           # (ctx, frame): cell and duration << 12 from the frame, changed flag
+arm9 020303A0 Sprite_AdvanceAnim          # (ctx, step): timer += step; next frame / end mode 0 stop, 1 loop
+arm9 02030440 Sprite_IsStopped            # 1 when ctx+0x10 bit 0 is clear
+arm9 02030454 Sprite_LoopAnim             # Sprite_StartFrame(ctx, animation byte 1)
+arm9 02030468 Sprite_StopAnim             # clears ctx+0x10 bit 0
+arm9 02030478 Sprite_GetAnimEndMode       # byte 0 of the current animation
+arm9 02030484 Sprite_GetEndMode           # ctx+0x18
+arm9 0203048C Sprite_SetEndMode           # ctx+0x18 = mode
+arm9 02030284 Sprite_GetCellObjBytes      # (ctx, cell, engine): OBJ VRAM bytes of its parts, each rounded up to the tile unit
+arm9 02030204 Sprite_GetMaxCellObjBytes   # (ctx, engine): largest Sprite_GetCellObjBytes over all cells
+arm9 02030254 Knce_GetMaxCellObjBytes     # (knce, engine): the same through a temporary context
+arm9 02030314 Knce_GetCellObjBytes        # (knce, cell, engine)
+arm9 020304A0 Knce_CreateSingleCell       # (oam entries 8 bytes apart, count) -> heap "KnCE" with one cell of those attrs
+arm9 02031814 ObjVram_GetTileShift        # (engine 1=main else sub): DISPCNT OBJ mapping -> 5 (2D, 1D 32), 6, 7, 8 (1D 256)
+arm9 02030D50 ObjVram_SetNextOffset       # (engines bit 0 main / bit 1 sub, offset): rounded up to the tile unit; +0x280/+0x284
+arm9 02030E24 ObjVram_GetNextOffset       # (engines): main +0x280 or sub +0x284 (sub if both bits)
+arm9 0203068C Sprite_SetOamTarget         # (oam buffer, entry count, engine): OBJ VRAM base 0x06400000/0x06600000, tile shift
+arm9 02030A20 Sprite_WriteOam             # (out, x, y, ctx): the current cell's parts as OAM (minus +0x264/+0x268) -> new out
+arm9 0203087C Sprite_WriteOamAllLists     # Sprite_WriteOam for every sprite in the 3 lists at 0x020D3820+0x9F4 while entries remain
+
+# --- scene switching (state at 0x020D45E4): +0 id, +4 update, +8 a second
+#     callback (Scene_CallCallback8), +0xC exit, +0x10 previous id, +0x14 switch
+#     pending, +0x18..+0x28 the next scene's id, init, update, callback 8, exit.
+#     Missing callbacks are replaced by Scene_NullCallback.
+arm9 02031B98 Scene_NullCallback         # bx lr
+arm9 02031B9C Scene_Reset                # clears the state; callbacks = Scene_NullCallback
+arm9 02031C68 Scene_SetNext              # (id, init, update, callback8, exit [stack]): switch at the next Scene_Run
+arm9 02031BDC Scene_Run                  # pending: exit(), previous = id, install next, init(); then update()
+arm9 02031C50 Scene_CallCallback8        # calls +8
+arm9 02031CC8 Scene_GetId                # (0 current, 1 previous, 2 next)
+
+# --- text boxes on a BG and palette animations
+arm9 02051A10 TextBox_Init               # (box, bg 0-7, first tile, palette slot, 4 bytes on stack): tile data at
+                                         # Bg_GetCharPtrByIndex(bg) + tile*32, map = BG shadow buffer, colours = BG palette slot
+arm9 02051CBC TextBox_SetPosAndColours   # (box, x, y, scheme, ...): map cursor; scheme != 0x7F copies 4 colours from 0x020C38F0
+arm9 02052910 PalAnim_Start              # (state, path, table select, first colour, slot, count, main): File_LoadToHeap
+                                         # once, then a task over OBJ palette (main 0x05000200 / sub 0x05000600) slot colours
+arm9 02042E0C PalAnimTask_Create         # (params) 0x24-byte task added to the list at 0x0219F900
+arm9 02045DB0 BgMap_DrawWindow           # (dst, h1, w, h2, palette, tile base, cells[10]): frame of w x (h1 + 1 + h2)
+                                         # inner cells, a divider row after h1 rows when h1 > 0; cell = cells[i] & 0xFFF + tile + pal << 12

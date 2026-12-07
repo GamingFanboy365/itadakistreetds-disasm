@@ -8533,14 +8533,14 @@ func_0204EEE8: @ 0x0204EEE8
 	bl MemFill32
 	ldr r4, data_0204EF84
 	mov r0, #1
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	str r0, [r4]
 	ldr r1, data_0204EF88
 	mov r0, #1
 	str r6, [r1, #0xdc8]
 	ldr r1, [r4]
 	add r1, r1, r6
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 .L_0204EF38:
 	tst r7, #2
 	beq .L_0204EF70
@@ -8549,13 +8549,13 @@ func_0204EEE8: @ 0x0204EEE8
 	mov r2, #0xbc0
 	bl MemFill32
 	mov r0, #2
-	bl func_02030E24
+	bl ObjVram_GetNextOffset
 	ldr r2, data_0204EF90
 	add r1, r0, r5
 	str r0, [r2, #0xb70]
 	mov r0, #2
 	str r5, [r2, #0xb78]
-	bl func_02030D50
+	bl ObjVram_SetNextOffset
 .L_0204EF70:
 	mov r0, r7
 	bl func_0204EF94

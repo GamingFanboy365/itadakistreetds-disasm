@@ -3527,8 +3527,8 @@ func_02042DA0: @ 0x02042DA0
 	bne .L_02042DBC
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02042E0C
-func_02042E0C: @ 0x02042E0C
+	arm_func_start PalAnimTask_Create
+PalAnimTask_Create: @ 0x02042E0C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x24
@@ -6599,30 +6599,30 @@ func_020454C0: @ 0x020454C0
 	bl func_0204F298
 	str r0, [r6, #4]
 	mov r1, r7
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [r6, #4]
 	mov r1, #0xc
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [r6, #4]
 	mov r1, r7
 	str r4, [r0, #0x2c]
 	ldr r0, [r6, #4]
 	add r0, r0, #0x38
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [r6, #4]
 	mov r1, #0xe
 	add r0, r0, #0x38
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [r6, #4]
 	mov r1, r7
 	str r4, [r0, #0x64]
 	ldr r0, [r6, #4]
 	add r0, r0, #0x70
-	bl func_02030110
+	bl Sprite_InitFromKnce
 	ldr r0, [r6, #4]
 	mov r1, #0xd
 	add r0, r0, #0x70
-	bl func_020301BC
+	bl Sprite_SetCell
 	ldr r0, [r6, #4]
 	mov r2, #1
 	str r4, [r0, #0x9c]
@@ -7166,8 +7166,8 @@ func_02045D58: @ 0x02045D58
 	blt .L_02045D6C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02045DB0
-func_02045DB0: @ 0x02045DB0
+	arm_func_start BgMap_DrawWindow
+BgMap_DrawWindow: @ 0x02045DB0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r5, [sp, #0x28]
 	ldr ip, [sp, #0x20]
@@ -7538,7 +7538,7 @@ func_02046224: @ 0x02046224
 	mov r3, r1
 	mov r0, #5
 	str r1, [sp]
-	bl func_02031C68
+	bl Scene_SetNext
 	pop {r3, pc}
 	.global data_02046258
 data_02046258: @ 0x02046258
