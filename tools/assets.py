@@ -271,14 +271,12 @@ class CodeTrace:
     def near(self, fn):
         """Names of fn, the functions that call it (two levels up), and the
         functions those call: the scene set-up fn runs in."""
-        anc, todo = set(), [(fn, 0)]
-        while todo:
-            f, d = todo.pop()
-            if f in anc:
-                continue
-            anc.add(f)
-            if d < 2:
-                todo += [(c, d + 1) for c in self.callers.get(f[1], ())]
+        # breadth first, so a function reached at depth 1 and 2 is expanded
+        # at depth 1 whatever order the callers are listed in
+        anc, level = {fn}, [fn]
+        for _ in range(2):
+            level = [c for f in level for c in self.callers.get(f[1], ()) if c not in anc]
+            anc.update(level)
         return {f[1] for f in anc} | {callee for callee, cs in self.callees.items() if cs & anc}
 
     def _arm9_reach(self, mod):
@@ -286,16 +284,18 @@ class CodeTrace:
         if mod not in self._reach:
             out = set()
             for f in {f for f, _ in self.cbw.items() if f[0] == 'arm9'}:
-                seen, todo = set(), [(f[1], 0)]
-                while todo:
-                    g, d = todo.pop()
-                    if g in seen or d > 4:
-                        continue
-                    seen.add(g)
-                    for m, c in self.callers.get(g, ()):
-                        if m == mod:
-                            out.add(f)
-                        todo.append((c, d + 1))
+                # breadth first, so the depth limit does not depend on the
+                # order the callers are listed in
+                seen, level = {f[1]}, [f[1]]
+                for _ in range(5):
+                    nxt = []
+                    for g in level:
+                        for m, c in self.callers.get(g, ()):
+                            if m == mod:
+                                out.add(f)
+                            if c not in seen:
+                                seen.add(c); nxt.append(c)
+                    level = nxt
             self._reach[mod] = out
         return self._reach[mod]
 
