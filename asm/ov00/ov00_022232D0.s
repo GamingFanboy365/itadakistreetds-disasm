@@ -1907,9 +1907,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAB2C
-	.word ov00_func_021DAB38
-	.word ov00_func_021DAB44
+	.word BoardCmdUpdate07_SlidePlayer
+	.word BoardCmdUpdate08_SlidePlayer
+	.word BoardCmdUpdate09_WaitPlayerSlide
 	.word 0x00000000
 	.word 0x00000000
 	.word ov00_func_021DAC78
@@ -2009,16 +2009,16 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word ov00_func_021DB234
-	.word ov00_func_021DB23C
+	.word BoardCmdStart00_Nop
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
 	.word ov00_func_021DB244
-	.word ov00_func_021DB3E8
-	.word ov00_func_021DB43C
-	.word ov00_func_021DB4B8
+	.word BoardCmdStart07_SlidePlayerBy
+	.word BoardCmdStart08_SlidePlayerTo
+	.word BoardCmdStart09_WaitPlayerSlide
 	.word ov00_func_021DB4D8
 	.word 0x00000000
 	.word ov00_func_021DB9C0
@@ -2066,16 +2066,16 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_021DBE20
 	.word BoardCmdStart37_BuyShares
 	.word BoardCmdStart38_GiveShares
-	.word ov00_func_021DBF40
+	.word BoardCmdStart39_OpenEtcItadakiPanel
 	.word ov00_func_021DBFE0
-	.word ov00_func_021DC018
+	.word BoardCmdStart3B_OpenEtcHaitouPanel
 	.word ov00_func_021DC0A0
 	.word ov00_func_021DC0C4
 	.word ov00_func_021DC0F4
 	.word BoardCmdStart3F_AdjustCash
 	.word ov00_func_021DC1D4
 	.word ov00_func_021DC1EC
-	.word ov00_func_021DC224
+	.word BoardCmdStart42_OpenMiseAreaKabuPanel
 	.word ov00_func_021DC278
 	.word BoardCmdStart44_SetPlayerStatusBits
 	.word 0x00000000

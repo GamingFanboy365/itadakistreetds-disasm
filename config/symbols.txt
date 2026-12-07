@@ -1419,3 +1419,18 @@ ov00 021DBE88 BoardCmdStart37_BuyShares        # cmd 55: Stock_Buy at 100%, Play
 ov00 021DBEE8 BoardCmdStart38_GiveShares       # cmd 56: Stock_TransferShares(NULL, player, district, n)
 ov00 021DC12C BoardCmdStart3F_AdjustCash       # cmd 63: signed amount -> Player_AddCash / Player_SubCash
 ov00 021DC188 BoardCmdStart44_SetPlayerStatusBits  # cmd 68: Player_SetStatusBits(player, arg1, arg2)
+ov00 021DB23C BoardCmdStart00_Nop              # cmd 0: returns 0 (ends at once)
+ov00 021DB2E0 BoardCmd_InitPlayerSlide         # (cmd, player, dx, dy, frames): steps (d<<12)/(frames/2) into +0xC4/+0xC8, start = player +0xCE/+0xD0; sets the player's bit in 0x0222E0BC+0x4C
+ov00 021DAAB8 BoardCmd_StepPlayerSlide         # adds the steps to player +0xCE/+0xD0; at the end clears the player's bit in 0x0222E0BC+0x4C
+ov00 021DB3E8 BoardCmdStart07_SlidePlayerBy    # cmd 7: BoardCmd_InitPlayerSlide with the args as the offset
+ov00 021DB43C BoardCmdStart08_SlidePlayerTo    # cmd 8: offset = args - player +0xCE/+0xD0
+ov00 021DAB2C BoardCmdUpdate07_SlidePlayer     # tail call to BoardCmd_StepPlayerSlide
+ov00 021DAB38 BoardCmdUpdate08_SlidePlayer     # tail call to BoardCmd_StepPlayerSlide
+ov00 021DB4B8 BoardCmdStart09_WaitPlayerSlide  # cmd 9: stores the player id in +0xC0
+ov00 021DAB44 BoardCmdUpdate09_WaitPlayerSlide # ends once the player's bit in 0x0222E0BC+0x4C is clear
+ov00 02202438 EtcItadakiPanel_Open             # loads /sys/bg/etc_itadaki_s.isc or etc_itadaki_l.isc; takes two players
+ov00 021DBF40 BoardCmdStart39_OpenEtcItadakiPanel  # cmd 57: EtcItadakiPanel_Open(0x0222C0E8, player arg0, player arg1, arg2); sets 0x0222E07C+4 bit 0x800
+ov00 022038B0 EtcHaitouPanel_Open              # loads /sys/bg/etc_haitou.isc
+ov00 021DC018 BoardCmdStart3B_OpenEtcHaitouPanel   # cmd 59: EtcHaitouPanel_Open(0x0222C304, all 8 args); sets 0x0222E07C+4 bit 0x200
+ov00 02205104 MiseAreaKabuPanel_Open           # loads /sys/bg/mise_area_kabu.isc for a district
+ov00 021DC224 BoardCmdStart42_OpenMiseAreaKabuPanel  # cmd 66: MiseAreaKabuPanel_Open(0x0222C7FC, district arg0); sets 0x0222E07C+4 bit 0x8000

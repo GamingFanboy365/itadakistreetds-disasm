@@ -696,8 +696,8 @@ ov00_func_021DAAB0: @ 0x021DAAB0
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_021DAAB8
-ov00_func_021DAAB8: @ 0x021DAAB8
+	arm_func_start BoardCmd_StepPlayerSlide
+BoardCmd_StepPlayerSlide: @ 0x021DAAB8
 	ldr r2, [r0, #0xcc]
 	ldr r1, [r0, #0xc4]
 	add r1, r2, r1
@@ -730,24 +730,24 @@ ov00_func_021DAAB8: @ 0x021DAAB8
 ov00_data_021DAB28: @ 0x021DAB28
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DAB2C
-ov00_func_021DAB2C: @ 0x021DAB2C
+	arm_func_start BoardCmdUpdate07_SlidePlayer
+BoardCmdUpdate07_SlidePlayer: @ 0x021DAB2C
 	ldr ip, ov00_data_021DAB34
 	bx ip
 	.global ov00_data_021DAB34
 ov00_data_021DAB34: @ 0x021DAB34
-	.word ov00_func_021DAAB8
+	.word BoardCmd_StepPlayerSlide
 
-	arm_func_start ov00_func_021DAB38
-ov00_func_021DAB38: @ 0x021DAB38
+	arm_func_start BoardCmdUpdate08_SlidePlayer
+BoardCmdUpdate08_SlidePlayer: @ 0x021DAB38
 	ldr ip, ov00_data_021DAB40
 	bx ip
 	.global ov00_data_021DAB40
 ov00_data_021DAB40: @ 0x021DAB40
-	.word ov00_func_021DAAB8
+	.word BoardCmd_StepPlayerSlide
 
-	arm_func_start ov00_func_021DAB44
-ov00_func_021DAB44: @ 0x021DAB44
+	arm_func_start BoardCmdUpdate09_WaitPlayerSlide
+BoardCmdUpdate09_WaitPlayerSlide: @ 0x021DAB44
 	ldr r1, ov00_data_021DAB60
 	ldr r2, [r0, #0xc0]
 	ldrb r1, [r1, #0x4c]
@@ -1360,8 +1360,8 @@ ov00_func_021DB234: @ 0x021DB234
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_021DB23C
-ov00_func_021DB23C: @ 0x021DB23C
+	arm_func_start BoardCmdStart00_Nop
+BoardCmdStart00_Nop: @ 0x021DB23C
 	mov r0, #0
 	bx lr
 
@@ -1414,8 +1414,8 @@ ov00_data_021DB2D8: @ 0x021DB2D8
 ov00_data_021DB2DC: @ 0x021DB2DC
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DB2E0
-ov00_func_021DB2E0: @ 0x021DB2E0
+	arm_func_start BoardCmd_InitPlayerSlide
+BoardCmd_InitPlayerSlide: @ 0x021DB2E0
 	push {r3, r4, r5, lr}
 	ldr lr, ov00_data_021DB3DC
 	mov r5, #0
@@ -1492,8 +1492,8 @@ ov00_data_021DB3E0: @ 0x021DB3E0
 ov00_data_021DB3E4: @ 0x021DB3E4
 	.word 0x0222E0BC
 
-	arm_func_start ov00_func_021DB3E8
-ov00_func_021DB3E8: @ 0x021DB3E8
+	arm_func_start BoardCmdStart07_SlidePlayerBy
+BoardCmdStart07_SlidePlayerBy: @ 0x021DB3E8
 	push {r3, r4, r5, lr}
 	ldrsh r4, [r0, #0x30]
 	ldrsh r2, [r0, #0x32]
@@ -1512,7 +1512,7 @@ ov00_func_021DB3E8: @ 0x021DB3E8
 	mla r1, ip, r1, lr
 .L_021DB424:
 	str r5, [sp]
-	bl ov00_func_021DB2E0
+	bl BoardCmd_InitPlayerSlide
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021DB434
@@ -1522,8 +1522,8 @@ ov00_data_021DB434: @ 0x021DB434
 ov00_data_021DB438: @ 0x021DB438
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DB43C
-ov00_func_021DB43C: @ 0x021DB43C
+	arm_func_start BoardCmdStart08_SlidePlayerTo
+BoardCmdStart08_SlidePlayerTo: @ 0x021DB43C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	ldrsh r5, [r0, #0x30]
@@ -1551,7 +1551,7 @@ ov00_func_021DB43C: @ 0x021DB43C
 	str ip, [sp]
 	sub r2, r2, r4
 	sub r3, r3, lr
-	bl ov00_func_021DB2E0
+	bl BoardCmd_InitPlayerSlide
 	mov r0, #1
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
@@ -1562,8 +1562,8 @@ ov00_data_021DB4B0: @ 0x021DB4B0
 ov00_data_021DB4B4: @ 0x021DB4B4
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DB4B8
-ov00_func_021DB4B8: @ 0x021DB4B8
+	arm_func_start BoardCmdStart09_WaitPlayerSlide
+BoardCmdStart09_WaitPlayerSlide: @ 0x021DB4B8
 	push {r3, lr}
 	ldrsh r3, [r0, #0x30]
 	mov r1, #0
@@ -2529,8 +2529,8 @@ ov00_data_021DBF38: @ 0x021DBF38
 ov00_data_021DBF3C: @ 0x021DBF3C
 	.word 0x0222C0E8
 
-	arm_func_start ov00_func_021DBF40
-ov00_func_021DBF40: @ 0x021DBF40
+	arm_func_start BoardCmdStart39_OpenEtcItadakiPanel
+BoardCmdStart39_OpenEtcItadakiPanel: @ 0x021DBF40
 	push {r4, lr}
 	mov r4, r0
 	ldrsh lr, [r4, #0x30]
@@ -2561,7 +2561,7 @@ ov00_func_021DBF40: @ 0x021DBF40
 	mla r2, ip, r0, r2
 .L_021DBFA4:
 	ldr r0, ov00_data_021DBFD4
-	bl ov00_func_02202438
+	bl EtcItadakiPanel_Open
 	ldr r1, ov00_data_021DBFD8
 	ldr r2, ov00_data_021DBFDC
 	ldr r3, [r1, #4]
@@ -2612,8 +2612,8 @@ ov00_data_021DC010: @ 0x021DC010
 ov00_data_021DC014: @ 0x021DC014
 	.word 0x0222C304
 
-	arm_func_start ov00_func_021DC018
-ov00_func_021DC018: @ 0x021DC018
+	arm_func_start BoardCmdStart3B_OpenEtcHaitouPanel
+BoardCmdStart3B_OpenEtcHaitouPanel: @ 0x021DC018
 	push {r4, lr}
 	sub sp, sp, #0x20
 	mov r4, r0
@@ -2635,7 +2635,7 @@ ov00_func_021DC018: @ 0x021DC018
 	str r2, [sp, #0x18]
 	ldrsh r2, [r4, #0x3e]
 	str r2, [sp, #0x1c]
-	bl ov00_func_022038B0
+	bl EtcHaitouPanel_Open
 	ldr r1, ov00_data_021DC098
 	ldr r2, ov00_data_021DC09C
 	ldr r3, [r1, #4]
@@ -2803,8 +2803,8 @@ ov00_func_021DC208: @ 0x021DC208
 ov00_data_021DC220: @ 0x021DC220
 	.word 0x0222C7FC
 
-	arm_func_start ov00_func_021DC224
-ov00_func_021DC224: @ 0x021DC224
+	arm_func_start BoardCmdStart42_OpenMiseAreaKabuPanel
+BoardCmdStart42_OpenMiseAreaKabuPanel: @ 0x021DC224
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021DC268
@@ -2813,7 +2813,7 @@ ov00_func_021DC224: @ 0x021DC224
 	mov r0, #0x38
 	smlabb r1, r1, r0, r2
 	ldr r0, ov00_data_021DC26C
-	bl ov00_func_02205104
+	bl MiseAreaKabuPanel_Open
 	ldr r1, ov00_data_021DC270
 	ldr r2, ov00_data_021DC274
 	ldr r3, [r1, #4]

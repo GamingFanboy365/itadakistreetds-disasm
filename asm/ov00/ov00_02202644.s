@@ -951,7 +951,7 @@ ov00_func_022030BC: @ 0x022030BC
 .L_02203370:
 	ldr r1, [r5, #0x20]
 	ldr r0, ov00_data_022033F8
-	bl ov00_func_02205104
+	bl MiseAreaKabuPanel_Open
 	b .L_022033DC
 .L_02203380:
 	mov r2, #0
@@ -1348,8 +1348,8 @@ ov00_func_0220388C: @ 0x0220388C
 	str r0, [r4, #0x104]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_022038B0
-ov00_func_022038B0: @ 0x022038B0
+	arm_func_start EtcHaitouPanel_Open
+EtcHaitouPanel_Open: @ 0x022038B0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -3148,8 +3148,8 @@ ov00_func_022050E0: @ 0x022050E0
 	str r0, [r4, #0xa0]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02205104
-ov00_func_02205104: @ 0x02205104
+	arm_func_start MiseAreaKabuPanel_Open
+MiseAreaKabuPanel_Open: @ 0x02205104
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	mov r4, r1

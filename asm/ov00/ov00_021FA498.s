@@ -9987,8 +9987,8 @@ ov00_func_02202414: @ 0x02202414
 	str r0, [r4, #0x74]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02202438
-ov00_func_02202438: @ 0x02202438
+	arm_func_start EtcItadakiPanel_Open
+EtcItadakiPanel_Open: @ 0x02202438
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	mov r4, r0

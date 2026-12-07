@@ -2118,7 +2118,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r1, [r7, #0x10]
 	ldr r2, [r7, #0x18]
 	ldr r3, [r7, #0x1c]
-	bl ov00_func_02202438
+	bl EtcItadakiPanel_Open
 	b .L_021E41A4
 .L_021E3D4C:
 	ldr r0, [r7, #0x18]
@@ -2158,14 +2158,14 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41B0
 	ldr r1, [r7, #0x10]
 	ldr r2, [r7, #0x18]
-	bl ov00_func_02202438
+	bl EtcItadakiPanel_Open
 	b .L_021E41A4
 .L_021E3DE4:
 	mov r0, #7
 	bl ov00_func_021E0054
 	ldr r0, ov00_data_021E41B4
 	add r1, r7, #0x24
-	bl ov00_func_022038B0
+	bl EtcHaitouPanel_Open
 	ldr r0, ov00_data_021E41D4
 	mov r1, #0xf0
 	strh r1, [r0]
@@ -4421,7 +4421,7 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	ldr r2, [sb, #0x40]
 	ldr r3, [sb, #0x44]
 	ldr r0, ov00_data_021E5A1C
-	bl ov00_func_02202438
+	bl EtcItadakiPanel_Open
 	mov r1, #1
 	ldr r0, ov00_data_021E5A38
 	str r1, [sb, #0x30]
