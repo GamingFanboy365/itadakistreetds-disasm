@@ -932,66 +932,66 @@ arm9 02032404 Mem_FreeThunk2               # tail-calls Mem_Free
 # --- ov00 board game: named from the messages each function shows (found with
 #     tools/msgrefs.py). File: C = chanceEventMsg.itms, G = GameSysMsg.itms.
 #     Names describe what those messages say; they may be refined later.
-ov00 021CD710 Chance_PromptPickCard          # G15 "choose a chance card"
-ov00 021CDF10 Chance_SpecialBonus            # G16 "chance card special! {n}G bonus"
-ov00 021CF0C4 ChanceEvt_FreeDirection        # C3 "may move in either direction next"
-ov00 021CF310 ChanceEvt_Warp                 # C82/83/6/2/5/84: pay 100G to warp, pick a non-chance square
+ov00 021CD710 Chance_PromptPickCard          # G15
+ov00 021CDF10 Chance_SpecialBonus            # G16
+ov00 021CF0C4 ChanceEvt_FreeDirection        # C3
+ov00 021CF310 ChanceEvt_Warp                 # C82/83/6/2/5/84; Player_SubCash(player, 100)
 ov00 021CF7C4 ChanceEvt_ChangeOwnShopPrices  # C11 +7%, C21 -13%, C159 +10G on all own shops
-ov00 021CFA88 ChanceEvt_Pay30GPerPlayer      # C22 "30G x {n} = {total}G payment"
-ov00 021CFB0C ChanceEvt_AreaSlotRaise10      # C24 stop the area slot, C25 area shops +10%
-ov00 021CFCA4 ChanceEvt_Income               # C26 "{name} receives {n}G"
-ov00 021CFD1C ChanceEvt_SellShop             # C39 "stopped selling the shop", C12 no shops
-ov00 021D01F4 ChanceEvt_RaiseShopPrice       # C34 "raise this shop's price?", C35
-ov00 021D0508 ChanceEvt_GetAreaStock         # C155 "{name} gets {area} stock"
-ov00 021D0624 ChanceEvt_ShopFeeModifier      # C156 one-turn change to {name}'s shop fees
-ov00 021D0A54 ChanceEvt_SellStock            # C58 "stopped selling stock", C59 no stock
-ov00 021D0DC8 ChanceEvt_PayPerShare          # C70 "{n} shares x 2G = {total}G payment"
+ov00 021CFA88 ChanceEvt_Pay30GPerPlayer      # C22
+ov00 021CFB0C ChanceEvt_AreaSlotRaise10      # C24, C25 +10%
+ov00 021CFCA4 ChanceEvt_Income               # C26
+ov00 021CFD1C ChanceEvt_SellShop             # C39, C12
+ov00 021D01F4 ChanceEvt_RaiseShopPrice       # C34, C35
+ov00 021D0508 ChanceEvt_GetAreaStock         # C155
+ov00 021D0624 ChanceEvt_ShopFeeModifier      # C156
+ov00 021D0A54 ChanceEvt_SellStock            # C58, C59
+ov00 021D0DC8 ChanceEvt_PayPerShare          # C70
 ov00 021D11EC ChanceEvt_Pay150G              # C75
-ov00 021D13D8 ChanceEvt_PayToGoToBank        # C80 "pay 100G to go to the bank?", C61
+ov00 021D13D8 ChanceEvt_PayToGoToBank        # C80, C61
 ov00 021D1664 ChanceEvt_BuyVacantShop        # C110/111/112/162
-ov00 021D1AA4 ChanceEvt_BuyStock             # C98 "stopped buying stock", C99
-ov00 021D1BF8 ChanceEvt_PrizeMoney           # C103 "received {n}G as prize money"
+ov00 021D1AA4 ChanceEvt_BuyStock             # C98, C99
+ov00 021D1BF8 ChanceEvt_PrizeMoney           # C103
 ov00 021D1D24 ChanceEvt_Income500Or50        # C118 500G, C158 50G
 ov00 021D1E90 ChanceEvt_Get5StockEveryArea   # C119
-ov00 021D1FF8 ChanceEvt_OthersMoveOnly1      # C126 others can only move 1 for a turn
-ov00 021D2280 ChanceEvt_Pay100GPerPlayer     # C135 "100G x {n} = {total}G"
+ov00 021D1FF8 ChanceEvt_OthersMoveOnly1      # C126
+ov00 021D2280 ChanceEvt_Pay100GPerPlayer     # C135
 ov00 021D2308 ChanceEvt_SwapPositions        # C138/139/140/141
-ov00 021D2644 ChanceEvt_AllGetDokodemoCard   # C142 everyone gets one "dokodemo" (anywhere) card
-ov00 021D2778 ChanceEvt_AllShopFees30        # C143 one turn: everyone's shop fees ... 30
+ov00 021D2644 ChanceEvt_AllGetDokodemoCard   # C142
+ov00 021D2778 ChanceEvt_AllShopFees30        # C143
 ov00 021D27EC ChanceEvt_Get10PctOfShopValue  # C160/161
-ov00 021D2974 ChanceEvt_MovePlayers          # C131 others blown away, C146 everyone gathers at {name}
-ov00 021D2C18 ChanceEvt_Present              # C150-153 present contents
-ov00 021D2D3C Player_GiveDokodemoCard        # C151 got a card, C154 cannot hold more
-ov00 021D7784 Board_ShowAreaMonopoly         # G158 "{name} monopolised {area}"
-ov00 021DEDA8 Turn_ShowStartMessage          # G2 "{name}'s turn", G3 "victory near, hurry to the bank"
-ov00 021E57F0 Bank_OfferStockPurchase        # G17 "stocks can be bought at the bank", G18
-ov00 021E5AC0 Bank_LevelUpPrize              # G21 "level up! prize from the bank"
-ov00 021E8908 Game_SuspendSave               # G121/123/124/129 save and suspend
-ov00 021E9924 Trade_SellShopNegotiate        # G66 to whom, G67 for how much, G68/G70 negotiating
+ov00 021D2974 ChanceEvt_MovePlayers          # C131, C146
+ov00 021D2C18 ChanceEvt_Present              # C150-153
+ov00 021D2D3C Player_GiveDokodemoCard        # C151, C154
+ov00 021D7784 Board_ShowAreaMonopoly         # G158
+ov00 021DEDA8 Turn_ShowStartMessage          # G2, G3
+ov00 021E57F0 Bank_OfferStockPurchase        # G17, G18
+ov00 021E5AC0 Bank_LevelUpPrize              # G21
+ov00 021E8908 Game_SuspendSave               # G121/123/124/129
+ov00 021E9924 Trade_SellShopNegotiate        # G66, G67, G68/G70
 ov00 021EA0CC Trade_PickOwnShopToSell        # G65
-ov00 021EB2D4 Trade_BuyShopNegotiate         # G75 for how much, G76 "will you sell?"
+ov00 021EB2D4 Trade_BuyShopNegotiate         # G75, G76
 ov00 021EBB30 Trade_PickShopToBuy            # G74
-ov00 021ECD68 Auction_PutShopUp              # G58 "put this shop up for sale?", G59/G60
+ov00 021ECD68 Auction_PutShopUp              # G58, G59/G60
 ov00 021ED3D0 Auction_PickOwnShop            # G57
-ov00 021EDFD0 Auction_ShowResult             # G63 winning bid, G64 bought by the bank
-ov00 021EF494 Trade_ExchangeShops            # G79/83/87/88 shop exchange
+ov00 021EDFD0 Auction_ShowResult             # G63, G64
+ov00 021EF494 Trade_ExchangeShops            # G79/83/87/88
 
 # --- ov01 / ov02: named from the messages each function shows (tools/msgrefs.py).
 #     W = WiFiMsg, P = ThemeParkSysMsg, C = ThemeParkCharaMsg, S = shopMsg, T = TourMsg.
-ov01 021DC338 Comm_ExchangeMemberCards       # W72/74/75/76 member-card exchange, became friends
+ov01 021DC338 Comm_ExchangeMemberCards       # W72/74/75/76
 ov01 021DCFB8 Comm_PickItemTradePartner      # W80
 ov01 021DD084 Comm_ItemTradeChoice           # W78/79/93/134
-ov01 021DD82C Comm_ItemTradeRequest          # W134/144/151 request sent / received
+ov01 021DD82C Comm_ItemTradeRequest          # W134/144/151
 ov01 021E3A3C SceneLobbyGroup_Update         # W131/132/133/117
-ov01 021E9BFC SceneWfcConnect_Update       # W4/7/8/10 DS / DS-card Wi-Fi user info
-ov01 021ECDF4 ScenePark_Update                   # park hub update: runs the hub menus (Park_*MenuInput) and starts the sub-scenes; shows the dress-up shop greeting S0/1/3 and C1
-ov01 021F1784 Park_NoSuspendData             # C70 tour mode / C71 free play suspend data missing
-ov01 021F31A4 Friend_RosterFull              # C30/31 cannot register more friends
+ov01 021E9BFC SceneWfcConnect_Update       # W4/7/8/10
+ov01 021ECDF4 ScenePark_Update                   # park hub update: runs the hub menus (Park_*MenuInput) and starts the sub-scenes; shows S0/1/3 and C1
+ov01 021F1784 Park_NoSuspendData             # C70, C71
+ov01 021F31A4 Friend_RosterFull              # C30/31
 ov01 021F4270 Park_SaveAndAskContinue        # C60/61/62/65
 ov01 021F4A7C Friend_ShowOwnFriendCode       # W97/99/100
 ov01 021F75B0 SceneMapSelect_LoadMainGfx  # main BG files (G2_GetBG1CharPtr), MsgPanel_Init, first message W107/108 or P26; called by SceneMapSelect_SetupGfx
 ov01 021F9E94 SceneOpponentSelect_Init    # W103/104
-ov01 021FE5A0 FreePlay_PickThreeOpponents    # P2 "choose 3 people to play with"
+ov01 021FE5A0 FreePlay_PickThreeOpponents    # P2
 ov01 021FF990 Comm_ConfirmMembers            # W105/106
 ov01 0221DC1C SceneFriendCode_Init         # C47
 ov01 0221E0A0 SceneFriendCode_Update     # P183/201/112/119
@@ -1005,30 +1005,30 @@ ov01 0222F23C Park_ConfirmFace               # P196
 ov02 021D6830 Result_UpdatePage10            # state 10 (last page): back -> 9 (Result_BuildPage9); A: W128 + state 22 when 0x021BA724+0xA is 2 or 3, else state 11
 ov02 021D814C Comm_EndSession                # W115/118/156
 # --- ov00: more scenes named from their messages (G = GameSysMsg, C = chanceEventMsg).
-ov00 021D0688 ChanceEvt_Income27GPerShop     # C47 "{n} shops x 27G = {total}G income", C12 no shops
-ov00 021D0740 ChanceEvt_PickOtherPlayerSquare # C48 "pick a square where another player is"
-ov00 021D1144 ChanceEvt_Pay20GPerShop        # C74 "{n} shops x 20G = {total}G payment", C12
-ov00 021D1A28 ChanceEvt_Get10AreaStock       # C96 "got 10 shares of {area} stock"
-ov00 021D1C88 ChanceEvt_Income20GPerShop     # C104 "{n} shops x 20G = {total}G income", C12
-ov00 021D5984 Board_ConfirmFlyToPlayer       # G132 "fly to {name}'s location, OK?"
-ov00 021E3A98 Square_ShowLandingEvent        # G23 holiday, G25 roll again, G24 stock shop, G38 balloon, G39, G41 own bar
-ov00 021F0498 Trade_PickOwnShopsToExchange   # G80/81/82 "pick your shop to exchange", G108
-ov00 021F0834 Trade_PickOtherShopsToExchange # G84/86 "pick another player's shop to exchange", G108
-ov00 021F7558 Player_NotEnoughMoney          # G48-51 "not enough money; sell stock/shops"
-ov00 021F8514 Square_AskBuyShop              # G11/12/13 buy this shop (5x price), G97 build on vacant lot
-ov00 021F9094 Bank_AskSellShop               # G52 "sell this shop to the bank for {n}G?"
-ov00 021F9270 Bank_PickShopToSell            # G65 "pick your shop to sell", G108
-ov00 021F960C Invest_Begin                   # G7 all shops at max, G32 cannot grow, C61/C62 cannot pay 100G
-ov00 021F9D34 Invest_AskInvest               # C17/C60/C136, G5 "landed on own shop, may invest"
-ov00 021FA2E4 Invest_PickShop                # G9 "pick a shop to invest in", G108
-ov00 021FAE84 Board_AskMoveAnywhere          # G34 "may move to any square", G36 balloon
-ov00 021FB050 Board_PickDestinationSquare    # G35 "pick the square to go to", G108
-ov00 021FBD84 Board_OfferBuyUnownedShop      # G43 "may buy an unowned shop", G45 none available
-ov00 021FC024 Board_PickUnownedShopToBuy     # G44, G46 not enough assets, G108
-ov00 021FC598 Build_PickShopType             # G26 "which shop to build?", G100 rebuild, G161
-ov00 021FC938 Build_PickVacantLot            # G98 "pick the vacant lot to rebuild", G108
-ov00 021FD104 Menu_AskComputerTakeover       # G109 "let the computer take over?"
-ov00 021FDBD8 Options_ShowSetOrCancelled     # G115 "options set", G116 "cancelled"
+ov00 021D0688 ChanceEvt_Income27GPerShop     # C47, C12
+ov00 021D0740 ChanceEvt_PickOtherPlayerSquare # C48
+ov00 021D1144 ChanceEvt_Pay20GPerShop        # C74, C12
+ov00 021D1A28 ChanceEvt_Get10AreaStock       # C96
+ov00 021D1C88 ChanceEvt_Income20GPerShop     # C104, C12
+ov00 021D5984 Board_ConfirmFlyToPlayer       # G132
+ov00 021E3A98 Square_ShowLandingEvent        # G23, G25, G24, G38, G39, G41
+ov00 021F0498 Trade_PickOwnShopsToExchange   # G80/81/82, G108
+ov00 021F0834 Trade_PickOtherShopsToExchange # G84/86, G108
+ov00 021F7558 Player_NotEnoughMoney          # G48-51
+ov00 021F8514 Square_AskBuyShop              # G11/12/13, G97
+ov00 021F9094 Bank_AskSellShop               # G52
+ov00 021F9270 Bank_PickShopToSell            # G65, G108
+ov00 021F960C Invest_Begin                   # G7, G32, C61/C62
+ov00 021F9D34 Invest_AskInvest               # C17/C60/C136, G5
+ov00 021FA2E4 Invest_PickShop                # G9, G108
+ov00 021FAE84 Board_AskMoveAnywhere          # G34, G36 balloon
+ov00 021FB050 Board_PickDestinationSquare    # G35, G108
+ov00 021FBD84 Board_OfferBuyUnownedShop      # G43, G45
+ov00 021FC024 Board_PickUnownedShopToBuy     # G44, G46, G108
+ov00 021FC598 Build_PickShopType             # G26, G100, G161
+ov00 021FC938 Build_PickVacantLot            # G98, G108
+ov00 021FD104 Menu_AskComputerTakeover       # G109
+ov00 021FDBD8 Options_ShowSetOrCancelled     # G115, G116
 # --- ov00: character talk tables (docs/formats/talk.md). Both sit in the vtable at 0x02227B28.
 ov00 0220DF3C AITalk_GetMessageBranch        # reads u16 at 4+2*slot of msgBranchOfsData(.Oja).bin
 ov00 0220D500 AITalk_GetBranchMessageCount   # reads .ena[character][AITalk_GetMessageBranch(slot)]
@@ -1171,7 +1171,7 @@ arm9 02053430 TextSprite_InitValue       # (obj, engine, kind 3-8, digit count);
 arm9 020535F8 TextSprite_SetString       # (obj, text, flags): bit 0 centre, bit 4 right-align, bit 6 digits 9 px apart
 arm9 02053774 TextSprite_SetValue        # (obj, value, flags): drawn per kind; kind 8 via Utf16_Snprintf("%ld")
 
-arm9 02033980 Comm_DisconnectErrorScreen # never returns; WiFiMsg 49 "disconnected by a communication error", 57/58
+arm9 02033980 Comm_DisconnectErrorScreen # never returns; WiFiMsg 49, 57/58
 # --- scenes: SceneX_Enter(id) passes the callbacks to Scene_SetNext. Init runs
 #     once on the switch, Update every frame (Scene_Run), Callback8 after the
 #     main loop's frame wait (Scene_CallCallback8), Exit before the next scene.
@@ -1316,30 +1316,30 @@ ov00 021FF39C BoardMsg_BottomRow             # (box, lines, flag): 24 - 2*lines 
 ov00 021FF48C BoardMsg_Close                 # clears +0x00/+0x40/+0x48 unless +0x3C is set
 # --- more functions named from their messages (ov00: G = GameSysMsg, C = chanceEventMsg;
 #     ov01: W = WiFiMsg, P = ThemeParkSysMsg, C = ThemeParkCharaMsg)
-ov00 021CCD9C ChanceEvt_PickShopToBuy        # C113 "not enough assets to buy this shop", G108
-ov00 021D0824 ChanceEvt_AreaSlot             # C24 "press A to stop the area slot"
+ov00 021CCD9C ChanceEvt_PickShopToBuy        # C113, G108
+ov00 021D0824 ChanceEvt_AreaSlot             # C24
 ov00 021D0BAC ChanceEvt_AreaSlot2            # C24
-ov00 021D0E60 ChanceEvt_AreaPriceChange      # C72 area prices -20%, C127 +10%, C73 no shops around, C129/130 seed of luck
-ov00 021D123C ChanceEvt_ChangeAllOwnedShops  # C76 "every owned {shop} became {shop}", C77 nothing happened
+ov00 021D0E60 ChanceEvt_AreaPriceChange      # C72 -20%, C127 +10%, C73, C129/130
+ov00 021D123C ChanceEvt_ChangeAllOwnedShops  # C76, C77
 ov00 021D1EF0 ChanceEvt_ChangeAllOwnedShops2 # C124/125
-ov00 021D20A4 ChanceEvt_ShopPriceDown50      # C132 "{area} {shop} price -50%", C133 "not enough MP"
-ov00 021D30DC CasinoEvt_PaperShopsToStraw    # casinoMsg 187 "every paper shop became a straw shop"
-ov00 021D36A4 CasinoEvt_IncomeAndFeeShare    # casinoMsg 172 "{n} x 10G = {total}G income", 194 fee share for 1 turn
-ov00 021F52D8 Bank_NoMoneyForStock           # G18 "{name} has no money to buy stock"
+ov00 021D20A4 ChanceEvt_ShopPriceDown50      # C132, C133
+ov00 021D30DC CasinoEvt_PaperShopsToStraw    # casinoMsg 187
+ov00 021D36A4 CasinoEvt_IncomeAndFeeShare    # casinoMsg 172, 194
+ov00 021F52D8 Bank_NoMoneyForStock           # G18
 ov00 021F9AC0 Invest_Update                  # invest phase state machine: Invest_AskInvest states, Invest_PickShop, Invest_HandleAmountCmd, Player_SubCash; C18 on the cancel branch
-ov00 02206A88 Board_AskWhichMark             # G137 "which mark will you pick?"
-ov01 021E2D34 Comm_ConfirmCardExchangeMembers # W71 "exchange member cards with the members here", W102
-ov01 021E9004 Comm_GatherMembers             # W23 "up to 4 members; A closes entry", W71, W102
-ov01 021EC33C Comm_AskDisconnect             # W70 "disconnect from ..., OK?"
-ov01 021F216C Park_SayQuitting               # C69 "oh, you're quitting?"
-ov01 021F3578 Park_SaveGame                  # C35 overwrite save?, C36 saving, C52 save complete
-ov01 021F3804 Park_SaveAndExplainFriendCodes # C35/36/52, C39-41 play needs registered friend codes
-ov01 021F3C10 Park_StartSettingsAndSave      # C33 "now starting ... settings", C35/36/52
+ov00 02206A88 Board_AskWhichMark             # G137
+ov01 021E2D34 Comm_ConfirmCardExchangeMembers # W71, W102
+ov01 021E9004 Comm_GatherMembers             # W23, W71, W102
+ov01 021EC33C Comm_AskDisconnect             # W70
+ov01 021F216C Park_SayQuitting               # C69
+ov01 021F3578 Park_SaveGame                  # C35, C36, C52
+ov01 021F3804 Park_SaveAndExplainFriendCodes # C35/36/52, C39-41
+ov01 021F3C10 Park_StartSettingsAndSave      # C33, C35/36/52
 ov01 022088E0 SceneRuleSettings_LoadMainGfx  # main BG files (G2_GetBG1CharPtr), MsgPanel_Init, first message P42 or W109/110; called by SceneRuleSettings_SetupGfx
-ov01 02220DA8 Park_AskDiscardCard            # P113 "OK to throw away {name}'s card?"
+ov01 02220DA8 Park_AskDiscardCard            # P113
 ov01 022210F4 Park_AskDiscardCard2           # P113
 arm9 0205AAA0 Comm_ShowDisconnecting         # W57 disconnecting, W58 disconnected
-arm9 0205B364 Comm_WaitForMembers            # W22 "waiting for members to join"
+arm9 0205B364 Comm_WaitForMembers            # W22
 
 # --- board state (ov00) and players. Board game state at 0x02228CD8: +0x38
 #     current player, +0x224 player table (4). Player: +0x160 owner id (square
@@ -2800,12 +2800,12 @@ ov01 021CB558 AvatarShop_LoadLineup          # (obj, a, b) File_LoadToHeap("Gene
 ov01 021CCE40 AvatarShopBuy_Construct        # mode 0; vtable 0x0223C494
 ov01 021CCEF4 AvatarShopBuy_Init             # vtable[0]: AvatarShop_SetupGfx, AvatarShop_LoadSubGfx, AvatarShopBuy_LoadMainGfx
 ov01 021CCF30 AvatarShopBuy_Update           # vtable[1]; runs AvatarShopBuy_ConfirmPurchase
-ov01 021CB940 AvatarShopBuy_ConfirmPurchase  # S10 buy {item}?, S11 cannot hold more, S12 not enough coins, S13 thanks, S14 wear it now?
+ov01 021CB940 AvatarShopBuy_ConfirmPurchase  # S10-S14
 ov01 021CC44C AvatarShopBuy_LoadMainGfx      # main engine BG1-3 (G2_GetBG1/2/3CharPtr), AvatarShop_LoadPartsData
 ov01 021CFBFC AvatarShopSell_Construct       # mode 1; vtable 0x0223C4C4
 ov01 021CFCB8 AvatarShopSell_Init            # vtable[0]: AvatarShop_SetupGfx, AvatarShop_LoadSubGfx, AvatarShopSell_LoadMainGfx
 ov01 021CFCEC AvatarShopSell_Update          # vtable[1]; runs AvatarShopSell_ConfirmSale
-ov01 021CE630 AvatarShopSell_ConfirmSale     # S15 sell {item}?, S16/S17 it is equipped, sell anyway?, S18/S19 change clothes first
+ov01 021CE630 AvatarShopSell_ConfirmSale     # S15-S19
 ov01 021CF09C AvatarShopSell_LoadMainGfx     # main engine BG1-3, AvatarShop_LoadPartsData
 ov01 021CCFC0 AvatarShopDressUp_Construct    # mode 2 (third shop entry, S8); vtable 0x0223C4AC
 ov01 021CE2A0 AvatarShopDressUp_Init         # vtable[0]: AvatarShop_SetupGfx, AvatarShop_LoadSubGfx, AvatarShopDressUp_LoadMainGfx
@@ -2834,10 +2834,10 @@ ov01 021D226C ItemTrade_SetVramBanks         # Vram_DisableAllBanks, GX_SetBankF
 ov01 021D2440 ItemTrade_LoadMainGfx          # G2_GetBG0/BG1CharPtr
 ov01 021D261C ItemTrade_LoadSubGfx           # G2S_GetBG0CharPtr
 ov01 021D211C ItemTrade_Update               # unless done: ItemTrade_RunExchange, then drawing helpers
-ov01 021D4E30 ItemTrade_RunExchange          # state machine: W113 pick items to give, W114, W83, W86, W87, W145-W150 confirm, W88-W92 results, W157, C36/C37 save, W119 partner lost
+ov01 021D4E30 ItemTrade_RunExchange          # state machine: W113, W114, W83, W86, W87, W145-W150, W88-W92, W157, C36/C37 (save), W119
 ov01 021D5BB8 ItemTrade_SelectItem           # W82 when the picked item is being worn (SE 0x94, state 4), else adds it (state 3)
-ov01 021D5C70 ItemTrade_EndSelection         # nothing picked: W85 give nothing? (state 6); else +0xC |= 0x20, state 9
-ov01 021D5CEC ItemTrade_AskConfirmGive       # count +0x12 == 0: W85 (state 6), else W86 give these? (state 5)
+ov01 021D5C70 ItemTrade_EndSelection         # nothing picked: W85 (state 6); else +0xC |= 0x20, state 9
+ov01 021D5CEC ItemTrade_AskConfirmGive       # count +0x12 == 0: W85 (state 6), else W86 (state 5)
 # --- items collection (hub data menu entry C14): /Other_scene/collection colle_%s_04_%02d, avatar parts
 ov01 021D63E8 SceneItemCollection_Enter      # Scene_SetNext; called from ScenePark_Update
 ov01 021D641C SceneItemCollection_Init       # ItemColle_Construct (0x538 bytes) at 0x02244E3C, ItemColle_SetupGfx
@@ -2867,16 +2867,16 @@ ov01 021D9460 ColleOther_ConstructBase       # vtable 0x0223C708
 ov01 021DBBB0 ColleChara_Construct           # mode 0; vtable 0x0223C7F8
 ov01 021DBC68 ColleChara_Init                # vtable[0]
 ov01 021DBCD8 ColleChara_Update              # vtable[1]; runs ColleChara_HandleInput
-ov01 021DA62C ColleChara_HandleInput         # P116 press A for character details
+ov01 021DA62C ColleChara_HandleInput         # P116
 ov01 021DA210 ColleChanceCard_Construct      # mode 1; vtable 0x0223C794
 ov01 021DA2A8 ColleChanceCard_Init           # vtable[0]
 ov01 021DA2F0 ColleChanceCard_Update         # vtable[1]; runs ColleChanceCard_HandleInput
-ov01 021D975C ColleChanceCard_HandleInput    # P117 pick a chance card to view
+ov01 021D975C ColleChanceCard_HandleInput    # P117
 ov01 0220CB4C ColleBgm_Construct             # mode 2; vtable 0x022402DC
 ov01 0220CBDC ColleBgm_Init                  # vtable[0]: Snd_StopBgm, then gfx
 ov01 0220CC2C ColleBgm_Update                # vtable[1]; runs ColleBgm_HandleInput
 ov01 0220CC9C ColleBgm_Exit                  # vtable[3]: releases the screen, Snd_PlayBgm(0x24)
-ov01 0220C1AC ColleBgm_HandleInput           # P118 press A to play; A: Snd_PlayBgm(table 0x0223702C[+0x370])
+ov01 0220C1AC ColleBgm_HandleInput           # P118; A: Snd_PlayBgm(table 0x0223702C[+0x370])
 # --- member card exchange / comm errors
 ov01 021DCAF4 Comm_StoreExchangedFriend      # WifiData_FindSlotForEntry + WifiData_SetFriendEntry, copies the partner card into the 0x70-byte record; DWC_CreateExchangeToken
 ov01 021DDC6C GridCursor_Init                # (cur, +4, +8, +0xC, [sp] +0x10 index, [sp+4] +0x14 wrap)
@@ -2888,7 +2888,7 @@ ov01 021E64E4 AvatarTradeWf_OnCommError      # pointer used by SceneAvatarTradeW
 ov01 021E1858 SceneAvatarTradeWl_SetupGfx    # [0x021A81A4] == 1: LoadWaitMemberGfx + ShowDownloadPlayNotice; +0x28 == 2: LoadWaitGfx + notice; else 3D, LoadMainGfx, LoadSubGfx
 ov01 021E19F4 SceneAvatarTradeWl_LoadMainGfx # atrade_bg_u00_frame_wl / trade1, atrade_obj (G2_GetBG1/BG2CharPtr)
 ov01 021E1CA0 SceneAvatarTradeWl_LoadWaitMemberGfx  # atrade_bg_u00_wait_member.isc (main engine)
-ov01 021E1E68 SceneAvatarTradeWl_LoadWaitGfx # atrade_bg_u, msg frame (main engine); MsgPanel W22 waiting for members
+ov01 021E1E68 SceneAvatarTradeWl_LoadWaitGfx # atrade_bg_u, msg frame (main engine); MsgPanel W22
 ov01 021E1FE4 SceneAvatarTradeWl_LoadSubGfx  # atrade_bg_s00 / s01_wl, v64_atrade_obj (G2S_GetBG0CharPtr)
 ov01 021E237C AvatarTradeWl_ShowDownloadPlayNotice  # TextBox + BuiltinWinFrame, prints W158 (download play differences)
 ov01 021E5450 SceneLobbyGroup_SetupGfx
@@ -2902,7 +2902,7 @@ ov01 021EB920 SceneWfcConnect_LoadMainGfx    # lobby_bg_u0/u1, msg frame (G2_Get
 ov01 021EBC20 SceneWfcConnect_LoadSubGfx     # lobby_bg_s0/s1 (G2S_GetBG0CharPtr); TextBox W142
 ov01 021EE878 ScenePark_SetupGfx             # ScenePark_SetVramBanks, ScenePark_LoadMainGfx, ScenePark_LoadSubGfx
 ov01 021EE938 ScenePark_SetVramBanks
-ov01 021EE9C8 ScenePark_LoadMainGfx          # park_main p_bg_main, p_obj_u, save_free_win (G2_GetBG2CharPtr); P202 low battery
+ov01 021EE9C8 ScenePark_LoadMainGfx          # park_main p_bg_main, p_obj_u, save_free_win (G2_GetBG2CharPtr); P202 (low battery check, see Park_CheckLowBattery)
 ov01 021EF0F0 ScenePark_LoadSubGfx           # t_save_bg_00-02, fr_cha (G2S_GetBG0CharPtr, sub OBJ ext palette)
 ov01 021F7444 SceneMapSelect_SetupGfx        # SceneMapSelect_SetVramBanks, SceneMapSelect_LoadMainGfx (main), SceneMapSelect_LoadSubGfx
 ov01 021F7520 SceneMapSelect_SetVramBanks
@@ -2953,7 +2953,7 @@ ov01 021F6F80 MapSelect_MoveCursor           # cursor +0xF8 over 14 maps (2 rows
 # --- park hub (ScenePark_Update) menus; panel 0x02246D80, hub state 0x02246B3C+0x3D8
 ov01 021F27C0 Park_DataMenuInput             # 6 entries, shows C11+cursor; entry 2 opens the records menu (C17+), entry 4 the collection menu (C19+)
 ov01 021F2AD8 Park_RecordsMenuInput          # 2 entries, C17+cursor; B back to C11+
-ov01 021F2CA4 Park_CollectionMenuInput       # 3 entries, C19+cursor; C22 not selectable yet; B back to C11+
+ov01 021F2CA4 Park_CollectionMenuInput       # 3 entries, C19+cursor; C22; B back to C11+
 ov01 021F2F3C Park_CommMenuInput             # 5 entries, C23+cursor / C29; friend code submenu C27+
 ov01 021F3EE0 Park_ShopMenuInput                 # 4 entries, S6+cursor (buy / sell / dress up / quit)
 ov01 021F408C Park_HelpMenuInput             # 6 entries, C54+cursor, C16 back
@@ -2961,16 +2961,16 @@ ov01 021F4974 Park_ShowMsgAndSetState        # (msg_id, state, now, allow_b): Ms
 ov01 021F5D00 Park_SaveStep                  # step +0xA4 of 0x0224703C: save (func_0203A598/0203A918), WifiData_StartWrite/PollWrite User, FriendList, FriendRecords; 1 when done
 # --- opponent select / free slot / tour / friends / new member
 ov01 021FEC30 OpponentSelect_ShowCursorProfile  # cursor chara +0xB0: name sprite, TextBox P3+chara (P25 when its state is 0/2), value sprite
-ov01 022024E0 FreeSlot_DecideTurnOrder       # turn-order slot: P67 bigger number goes first, P68 order decided, P69 A starts the game, P71 A resumes
+ov01 022024E0 FreeSlot_DecideTurnOrder       # turn-order slot: P67, P68, P69, P71
 ov01 022209E8 Friend_PickFriendCard          # P106; D-pad over 8 names per page; A opens the options (state 1 shows P108, state 2 P110); B leaves (state 0x64)
-ov01 022259E8 Tour_PickTour                  # cursor +0x48: T4+tour guide line, T15+tour course; T14/T25 locked; T26+3n saved progress
+ov01 022259E8 Tour_PickTour                  # cursor +0x48: T4+tour, T15+tour; T14/T25; T26+3n
 ov01 02225F4C Tour_ShowGuideTalk             # (a, b): MsgPanel_ShowTypedMsg T(56 + 10a + 5*tour(+0x46) + b)
 ov01 0222BDD0 Park_CreateSaveDataStep        # step +0x78 of 0x0224E11C: block ops on user / friend records / friend list (vtables 0x020BED9C/7C/8C), WifiData_ResetUserData, then save + WifiData_StartWrite/PollWrite User, FriendList, FriendRecords
 ov01 0222EFE4 Park_PickGender                # left/right 0-1 (+0x52) updates the avatar at 0x021BBCA4; A shows P193/P194
 ov01 0222F488 Park_PickHairstyle             # after P197: 3 choices (+0x56), name sprite; A shows P199 with the choice
 ov01 0222F6D8 Park_PickOutfit                # after P198: 3 choices (+0x58); A shows P199 with the choice
 ov01 0222F99C Park_ConfirmRegistration       # after P185: left/right yes/no (+0x5A); yes copies the name 0x0224E3F8 -> 0x021BBC94, stores gender/face/hair/outfit in 0x021BBCA4 (state 0x34); no / B: state 0x36
-ov01 02233D88 CardBrowse_MenuInput           # 2 entries: P104 edit comment / P105 back; A on 0 opens the comment editor (ov01_func_02219A3C)
+ov01 02233D88 CardBrowse_MenuInput           # 2 entries: P104 / P105; A on 0 opens the comment editor (ov01_func_02219A3C)
 
 # ===== arm7: SDK / driver matches ([A] = pokediamond instruction match, [B] = NitroSDK source calls/constants/order) =====
 arm7 02380000 _start                               # [A] pokediamond crt0.s, 64 insns
@@ -6167,12 +6167,12 @@ ov00 021CF038 ChanceBg_LoadScreens           # entry [1] of 0x02224468: DC_Flush
 ov00 021CF0BC ChanceEvt_None                 # table entry 0: returns 0x19 (the code Chance_RunCardHandler treats as finished)
 ov00 021CF118 ChanceEvt_MoveAgain            # cards 2, 8-0xA, 0x1E, 0x37, 0x38 (CardMsg 1, 7-9, 29, 54, 55): C4, or C13/C14/C15/C49 with Board_SetAllPlayersShopFlags(2/1/4/8); 0x37/0x38 Game_SetPlayerStatusBits 0x800/0x400
 ov00 021CF6B0 ChanceEvt_GiveMoneyToPlayer    # cards 4, 0x27 (CardMsg 3, 38): C7/C8 100G, C65/C66 50G; KyoubaiNameplatePanel 0x0222CBB8, Player_SubCash/Player_AddCash
-ov00 021CF978 ChanceEvt_DiceIncome           # cards 0xB, 0xF, 0x55: C16 dice x 11G x others (Game_TakeCashFromOthers), C23 x 50G, C134 x 100G; Dice_SetVisible(0), Player_AddCash
+ov00 021CF978 ChanceEvt_DiceIncome           # cards 0xB, 0xF, 0x55: C16, C23, C134 (Game_TakeCashFromOthers); Dice_SetVisible(0), Player_AddCash
 ov00 021CFA6C ChanceEvt_Invest               # cards 0xC, 0x24 (CardMsg 11, 35): step 0 returns code 0xA (Invest_Begin in ChanceSub_Start), step 1 returns 0x19
 ov00 021D00E8 ChanceEvt_OwnShopsOneTurnFee   # cards 0x13, 0x19, 0x22, 0x44, 0x67: C30 +30%, C45 half, C157 x2, C56 closed; Board_SetPlayerShopFlags
 ov00 021D072C ChanceEvt_PlaceExtraChara4     # table entry 28: tail call ChanceEvt_PlaceExtraChara(this, step, +0x28 player, 4)
 ov00 021D138C ChanceEvt_MoveExtraSteps       # cards 0x32-0x34 (CardMsg 49-51): board state +0x5C = [0x0222986C +8], 1 or 2; +0x20 = 3; returns 0x19
-ov00 021D1520 ChanceEvt_StockDividend        # cards 0x3D, 0x3E (CardMsg 60, 61): C87 10% / C89 20% of Player_CalcStockValue, C71 no stock, C88/C90 income; Player_AddCash
+ov00 021D1520 ChanceEvt_StockDividend        # cards 0x3D, 0x3E (CardMsg 60, 61): C87 10% / C89 20% of Player_CalcStockValue, C71, C88/C90; Player_AddCash
 
 # ===== ov03: Wi-Fi Connection settings utility (game glue [G] + NitroDWC libdwcutil; statics are <sourceStem>_<name>) =====
 # --- game glue (no library source)
