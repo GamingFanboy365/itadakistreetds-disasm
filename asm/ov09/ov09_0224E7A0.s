@@ -5,8 +5,8 @@
 	.section .ov09, "ax"
 
 
-	arm_func_start ov09_func_0224E7A0
-ov09_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map05_OnLoad
+Map05_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -35,8 +35,8 @@ ov09_data_0224E7F4: @ 0x0224E7F4
 ov09_data_0224E7F8: @ 0x0224E7F8
 	.word 0x0224EFC8
 
-	arm_func_start ov09_func_0224E7FC
-ov09_func_0224E7FC: @ 0x0224E7FC
+	arm_func_start Map05_InitModels
+Map05_InitModels: @ 0x0224E7FC
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r1, ov09_data_0224E910
@@ -114,8 +114,8 @@ ov09_data_0224E910: @ 0x0224E910
 ov09_data_0224E914: @ 0x0224E914
 	.word 0x0224ECF4
 
-	arm_func_start ov09_func_0224E918
-ov09_func_0224E918: @ 0x0224E918
+	arm_func_start Map05_LoadTextures
+Map05_LoadTextures: @ 0x0224E918
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
@@ -128,8 +128,8 @@ ov09_func_0224E918: @ 0x0224E918
 	blo .L_0224E924
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov09_func_0224E940
-ov09_func_0224E940: @ 0x0224E940
+	arm_func_start Map05_FreeModels
+Map05_FreeModels: @ 0x0224E940
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r1, r6, #0x88
@@ -164,8 +164,8 @@ ov09_func_0224E940: @ 0x0224E940
 	blo .L_0224E99C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov09_func_0224E9C0
-ov09_func_0224E9C0: @ 0x0224E9C0
+	arm_func_start Map05_Update
+Map05_Update: @ 0x0224E9C0
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x1d8]
@@ -187,8 +187,8 @@ ov09_func_0224E9C0: @ 0x0224E9C0
 	bl ov09_func_0224EB18
 	pop {r4, pc}
 
-	arm_func_start ov09_func_0224EA10
-ov09_func_0224EA10: @ 0x0224EA10
+	arm_func_start Map05_Draw
+Map05_Draw: @ 0x0224EA10
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -223,8 +223,8 @@ ov09_func_0224EA10: @ 0x0224EA10
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start ov09_func_0224EA94
-ov09_func_0224EA94: @ 0x0224EA94
+	arm_func_start Map05_SetTint
+Map05_SetTint: @ 0x0224EA94
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -803,17 +803,17 @@ ov09_data_0224ECA4: @ 0x0224ECA4
 	.word 0x0224F328
 	.word 0x00000000
 	.word 0x00000000
-	.word ov09_func_0224EA94
+	.word Map05_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
 	.word 0x02050B20
 	.word 0x02050B24
-	.word ov09_func_0224E7A0
-	.word ov09_func_0224E7FC
-	.word ov09_func_0224E940
-	.word ov09_func_0224E9C0
-	.word ov09_func_0224EA10
-	.word ov09_func_0224E918
+	.word Map05_OnLoad
+	.word Map05_InitModels
+	.word Map05_FreeModels
+	.word Map05_Update
+	.word Map05_Draw
+	.word Map05_LoadTextures
 	.word 0x0205031C
 	.word 0x02050468
 	.word 0x02050610

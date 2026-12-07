@@ -29,8 +29,8 @@ ov20_data_0225114C: @ 0x0225114C
 ov20_data_02251150: @ 0x02251150
 	.word SceneCasino1_Callback8
 
-	arm_func_start ov20_func_02251154
-ov20_func_02251154: @ 0x02251154
+	arm_func_start SceneCasino1_LoadPalettes
+SceneCasino1_LoadPalettes: @ 0x02251154
 	push {r3, lr}
 	sub sp, sp, #8
 	mov r0, #1
@@ -504,7 +504,7 @@ SceneCasino1_Init: @ 0x022511DC
 	str r2, [r0, #0x4c]
 	cmp r3, #3
 	blt .L_02251844
-	bl ov20_func_02252A4C
+	bl Slot_InitState
 	ldr r2, ov20_data_022519A8
 	mov r0, #0
 	str r0, [r2, #0x28]
@@ -631,7 +631,7 @@ ov20_data_022519D0: @ 0x022519D0
 	.word 0x0219F900
 	.global ov20_data_022519D4
 ov20_data_022519D4: @ 0x022519D4
-	.word ov20_func_02251154
+	.word SceneCasino1_LoadPalettes
 	.global ov20_data_022519D8
 ov20_data_022519D8: @ 0x022519D8
 	.word 0x0219CEF0
@@ -749,7 +749,7 @@ SceneCasino1_Update: @ 0x02251A1C
 	b .L_02251B54
 .L_02251AF4:
 	bl ext_arm_021DD714
-	bl ov20_func_022543A0
+	bl Slot_UpdateStart
 	b .L_02251B54
 .L_02251B00:
 	ldr r1, [r0, #0x44]
@@ -778,12 +778,12 @@ SceneCasino1_Update: @ 0x02251A1C
 .L_02251B3C:
 	cmp r0, #0
 	beq .L_02251B48
-	bl ov20_func_02251E50
+	bl Slot_ReadInput
 .L_02251B48:
-	bl ov20_func_02252294
+	bl Slot_UpdatePlay
 	b .L_02251B54
 .L_02251B50:
-	bl ov20_func_022546F4
+	bl Slot_UpdateLeave
 .L_02251B54:
 	ldr r0, ov20_data_02251C4C
 	bl ButtonList_Update
@@ -825,7 +825,7 @@ SceneCasino1_Update: @ 0x02251A1C
 	ldrsh r0, [r0, #0x86]
 	cmp r0, #5
 	bne .L_02251BF8
-	bl ov20_func_022541E8
+	bl Slot_BlinkPayTable
 .L_02251BF8:
 	ldr r1, ov20_data_02251C40
 	ldr r0, [r1, #0x34]
@@ -841,7 +841,7 @@ SceneCasino1_Update: @ 0x02251A1C
 	ldr r0, ov20_data_02251C60
 	bl CasinoWin_Update
 .L_02251C2C:
-	bl ov20_func_02253CEC
+	bl Slot_DrawSprites
 	pop {r3, pc}
 	.global ov20_data_02251C34
 ov20_data_02251C34: @ 0x02251C34
@@ -1039,8 +1039,8 @@ ov20_data_02251E48: @ 0x02251E48
 ov20_data_02251E4C: @ 0x02251E4C
 	.word 0x04000050
 
-	arm_func_start ov20_func_02251E50
-ov20_func_02251E50: @ 0x02251E50
+	arm_func_start Slot_ReadInput
+Slot_ReadInput: @ 0x02251E50
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 	ldr r1, ov20_data_0225227C
@@ -1346,8 +1346,8 @@ ov20_data_0225228C: @ 0x0225228C
 ov20_data_02252290: @ 0x02252290
 	.word 0x00005001
 
-	arm_func_start ov20_func_02252294
-ov20_func_02252294: @ 0x02252294
+	arm_func_start Slot_UpdatePlay
+Slot_UpdatePlay: @ 0x02252294
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x2c
 	ldr r0, ov20_data_02252A1C
@@ -1825,7 +1825,7 @@ ov20_func_02252294: @ 0x02252294
 	moveq r1, #5
 	strheq r1, [r0, #0x88]
 .L_02252994:
-	bl ov20_func_02252CA4
+	bl Slot_UpdateReels
 	ldr r0, ov20_data_02252A24
 	ldr r1, [r0, #0x24]
 	add r1, r1, #1
@@ -1896,8 +1896,8 @@ ov20_data_02252A44: @ 0x02252A44
 ov20_data_02252A48: @ 0x02252A48
 	.word 0x00005011
 
-	arm_func_start ov20_func_02252A4C
-ov20_func_02252A4C: @ 0x02252A4C
+	arm_func_start Slot_InitState
+Slot_InitState: @ 0x02252A4C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r5, ov20_data_02252C88
 	mov r0, #0x5000
@@ -2069,8 +2069,8 @@ ov20_data_02252C9C: @ 0x02252C9C
 ov20_data_02252CA0: @ 0x02252CA0
 	.word 0x2E8BA2E9
 
-	arm_func_start ov20_func_02252CA4
-ov20_func_02252CA4: @ 0x02252CA4
+	arm_func_start Slot_UpdateReels
+Slot_UpdateReels: @ 0x02252CA4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r1, ov20_data_022534C4
 	ldr r0, [r1, #0x14c]
@@ -2088,8 +2088,8 @@ ov20_func_02252CA4: @ 0x02252CA4
 	bne .L_02252D10
 	mov r1, #5
 	strh r1, [r0, #0x86]
-	bl ov20_func_022536C4
-	bl ov20_func_022537BC
+	bl Slot_CheckLines
+	bl Slot_BuildResultMsgs
 	ldr r0, ov20_data_022534C8
 	mov r1, #0x5a
 	ldr r0, [r0, #0x40]
@@ -2419,8 +2419,8 @@ ov20_func_02252CA4: @ 0x02252CA4
 	bne .L_022531EC
 	mov r1, #5
 	strh r1, [r0, #0x86]
-	bl ov20_func_022536C4
-	bl ov20_func_022537BC
+	bl Slot_CheckLines
+	bl Slot_BuildResultMsgs
 	ldr r0, ov20_data_022534C8
 	mov r1, #0x5a
 	ldr r0, [r0, #0x40]
@@ -2648,8 +2648,8 @@ ov20_data_022534DC: @ 0x022534DC
 ov20_data_022534E0: @ 0x022534E0
 	.word 0x2E8BA2E9
 
-	arm_func_start ov20_func_022534E4
-ov20_func_022534E4: @ 0x022534E4
+	arm_func_start Slot_PayLine
+Slot_PayLine: @ 0x022534E4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrsh ip, [r6, #2]
@@ -2795,8 +2795,8 @@ ov20_data_022536BC: @ 0x022536BC
 ov20_data_022536C0: @ 0x022536C0
 	.word 0x02254B76
 
-	arm_func_start ov20_func_022536C4
-ov20_func_022536C4: @ 0x022536C4
+	arm_func_start Slot_CheckLines
+Slot_CheckLines: @ 0x022536C4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov20_data_022537B0
@@ -2819,7 +2819,7 @@ ov20_func_022536C4: @ 0x022536C4
 	mla r0, r1, r8, r6
 	lsl r1, r7, #0x10
 	lsr r1, r1, #0x10
-	bl ov20_func_022534E4
+	bl Slot_PayLine
 	cmp r0, sb
 	addne r0, r4, r7, lsl #2
 	add r7, r7, #1
@@ -2835,7 +2835,7 @@ ov20_func_022536C4: @ 0x022536C4
 	strh r4, [sp, #6]
 	strh r3, [sp, #8]
 	strh r2, [sp, #0xa]
-	bl ov20_func_022534E4
+	bl Slot_PayLine
 	mvn r1, #0
 	cmp r0, r1
 	ldrne r0, ov20_data_022537B8
@@ -2850,7 +2850,7 @@ ov20_func_022536C4: @ 0x022536C4
 	strh r4, [sp]
 	strh r3, [sp, #2]
 	strh r2, [sp, #4]
-	bl ov20_func_022534E4
+	bl Slot_PayLine
 	mvn r1, #0
 	cmp r0, r1
 	ldrne r0, ov20_data_022537B8
@@ -2868,8 +2868,8 @@ ov20_data_022537B4: @ 0x022537B4
 ov20_data_022537B8: @ 0x022537B8
 	.word 0x02254A80
 
-	arm_func_start ov20_func_022537BC
-ov20_func_022537BC: @ 0x022537BC
+	arm_func_start Slot_BuildResultMsgs
+Slot_BuildResultMsgs: @ 0x022537BC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x3c
 	ldr r0, ov20_data_02253CCC
@@ -3247,8 +3247,8 @@ ov20_data_02253CE4: @ 0x02253CE4
 ov20_data_02253CE8: @ 0x02253CE8
 	.word 0x0000501C
 
-	arm_func_start ov20_func_02253CEC
-ov20_func_02253CEC: @ 0x02253CEC
+	arm_func_start Slot_DrawSprites
+Slot_DrawSprites: @ 0x02253CEC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	ldr r4, ov20_data_022541C4
@@ -3612,8 +3612,8 @@ ov20_data_022541E0: @ 0x022541E0
 ov20_data_022541E4: @ 0x022541E4
 	.word 0x020D3420
 
-	arm_func_start ov20_func_022541E8
-ov20_func_022541E8: @ 0x022541E8
+	arm_func_start Slot_BlinkPayTable
+Slot_BlinkPayTable: @ 0x022541E8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	ldr r4, ov20_data_02254388
@@ -3742,8 +3742,8 @@ ov20_data_02254398: @ 0x02254398
 ov20_data_0225439C: @ 0x0225439C
 	.word 0x021A43E0
 
-	arm_func_start ov20_func_022543A0
-ov20_func_022543A0: @ 0x022543A0
+	arm_func_start Slot_UpdateStart
+Slot_UpdateStart: @ 0x022543A0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x38
 	ldr r1, ov20_data_022546C8
@@ -3985,8 +3985,8 @@ ov20_data_022546EC: @ 0x022546EC
 ov20_data_022546F0: @ 0x022546F0
 	.word 0x021BA25C
 
-	arm_func_start ov20_func_022546F4
-ov20_func_022546F4: @ 0x022546F4
+	arm_func_start Slot_UpdateLeave
+Slot_UpdateLeave: @ 0x022546F4
 	push {r3, lr}
 	bl ext_arm_021DD714
 	ldr r0, ov20_data_02254758

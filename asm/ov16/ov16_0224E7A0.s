@@ -5,8 +5,8 @@
 	.section .ov16, "ax"
 
 
-	arm_func_start ov16_func_0224E7A0
-ov16_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map12_OnLoad
+Map12_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -35,8 +35,8 @@ ov16_data_0224E7F4: @ 0x0224E7F4
 ov16_data_0224E7F8: @ 0x0224E7F8
 	.word 0x0224EF58
 
-	arm_func_start ov16_func_0224E7FC
-ov16_func_0224E7FC: @ 0x0224E7FC
+	arm_func_start Map12_InitModels
+Map12_InitModels: @ 0x0224E7FC
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r1, ov16_data_0224E938
@@ -130,8 +130,8 @@ ov16_data_0224E940: @ 0x0224E940
 ov16_data_0224E944: @ 0x0224E944
 	.word 0x00000829
 
-	arm_func_start ov16_func_0224E948
-ov16_func_0224E948: @ 0x0224E948
+	arm_func_start Map12_LoadTextures
+Map12_LoadTextures: @ 0x0224E948
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #1
@@ -155,8 +155,8 @@ ov16_data_0224E984: @ 0x0224E984
 ov16_data_0224E988: @ 0x0224E988
 	.word 0x00000829
 
-	arm_func_start ov16_func_0224E98C
-ov16_func_0224E98C: @ 0x0224E98C
+	arm_func_start Map12_FreeModels
+Map12_FreeModels: @ 0x0224E98C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r1, r6, #0x34
@@ -196,8 +196,8 @@ ov16_func_0224E98C: @ 0x0224E98C
 	blo .L_0224E9FC
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov16_func_0224EA20
-ov16_func_0224EA20: @ 0x0224EA20
+	arm_func_start Map12_Update
+Map12_Update: @ 0x0224EA20
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x184]
@@ -221,8 +221,8 @@ ov16_func_0224EA20: @ 0x0224EA20
 	bl func_020502B4
 	pop {r4, pc}
 
-	arm_func_start ov16_func_0224EA78
-ov16_func_0224EA78: @ 0x0224EA78
+	arm_func_start Map12_Draw
+Map12_Draw: @ 0x0224EA78
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r5, r6, #0x34
@@ -238,8 +238,8 @@ ov16_func_0224EA78: @ 0x0224EA78
 	blt .L_0224EA88
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov16_func_0224EAAC
-ov16_func_0224EAAC: @ 0x0224EAAC
+	arm_func_start Map12_SetTint
+Map12_SetTint: @ 0x0224EAAC
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r2
@@ -769,17 +769,17 @@ ov16_func_0224EAAC: @ 0x0224EAAC
 	.word 0x0224F29A
 	.word 0x00000000
 	.word 0x00000000
-	.word ov16_func_0224EAAC
+	.word Map12_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
 	.word 0x02050B20
 	.word 0x02050B24
-	.word ov16_func_0224E7A0
-	.word ov16_func_0224E7FC
-	.word ov16_func_0224E98C
-	.word ov16_func_0224EA20
-	.word ov16_func_0224EA78
-	.word ov16_func_0224E948
+	.word Map12_OnLoad
+	.word Map12_InitModels
+	.word Map12_FreeModels
+	.word Map12_Update
+	.word Map12_Draw
+	.word Map12_LoadTextures
 	.word 0x0205031C
 	.word 0x02050468
 	.word 0x02050610

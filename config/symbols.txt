@@ -5375,3 +5375,232 @@ arm9 0209CE74 WcmWmcbReset   # [A] system.c, masked byte match, unique (217 insn
 arm9 0209DF9C WcmKeepAliveAlarm   # [A] system.c, masked byte match, unique (7 insns; pd); pd byte match (pd also lists FX_Div/FX_Inv bodies); calls WCMi_CpsifSendNullPacket+WCMi_ResetKeepAliveAlarm
 arm9 0209E534 WCMi_GetSystemWork   # [B] system.c, returns WCM work pointer
 arm9 0209F9D8 WcmCpsifKACallback   # [B] cpsif.c, fills cpsif.c-order gap; calls WcmCpsifUnlockMutexInIRQ
+
+# ===== ov04-ov18 board maps, ov20-ov23 casino games =====
+# --- ov20: /casino/casino1 slot machine (state at 0x02254A80: +0 scene state, +0xCE cabinet 0 = casi1_bg_u0_mario/casi1_obj.icl, 1 = casi1_bg_u0_dq/casi1_obj2.icl, set from map 0x021BA624+0x158: 1 for maps 7-13) ---
+ov20 02251154 SceneCasino1_LoadPalettes  # CasinoWin_Init(0x021BA25C), casi1_bg_u.icl -> 0x05000000, casi1_obj.icl or casi1_obj2.icl (+0xCE) -> 0x05000200; CasinoGfx callback set by ov00_func_0220923C in SceneCasino1_Init
+ov20 02252A4C Slot_InitState  # SceneCasino1_Init: +0xD0 = casinoMsg 0, clears the reel and prize fields, RNG 0x0219C980 sets +0x60 (2 below 10/100, 1 below 40, else 0)
+ov20 022543A0 Slot_UpdateStart  # SceneCasino1_Update state 1: exchanges the reel positions (mailbox kind 0x3C, ov00_func_02207030/02207140), fills the 3x4 symbol table, after ov00_func_02208AEC shows casinoMsg 0, state 2
+ov20 02251E50 Slot_ReadInput  # SceneCasino1_Update state 2: CasinoWin_ReadChoiceKeys at casinoMsg 1, CasinoWin_ReadOneButtonKeys at casinoMsg 17, keys +0x14C -> 0x15/0x16/0x10/0x11, posted with ov00_func_02207030
+ov20 02252294 Slot_UpdatePlay  # SceneCasino1_Update state 2: casinoMsg 0-16 (choice at 1, 30-33 replace 5/6/7/10 when +0xCE is 0), casinoMsg 17 one-button prompt, result list, state 3 at its end; Slot_UpdateReels
+ov20 02252CA4 Slot_UpdateReels  # per-reel states +0x86/+0x88/+0x8A, Snd_PlaySe/Snd_StopSeqBySeqNo; when all three are 0: Slot_CheckLines, Slot_BuildResultMsgs
+ov20 022536C4 Slot_CheckLines  # Slot_PayLine for the 3 rows, then the two diagonals (+0x6E/+0x76/+0x7E, +0x7A/+0x76/+0x72); caller Slot_UpdateReels
+ov20 022534E4 Slot_PayLine  # (3 symbols, line): 3 equal: 0 Player_AddCash(500 x level +0x1B8), 1 sets 0x02228CD8+0x218, 2 Stock_TransferShares(District_FindHighestPrice, 5 x level), 3 Player_AddDokodemoCards below 9, 4 100 x level; leading 4s 30/10 x level
+ov20 022537BC Slot_BuildResultMsgs  # sorts the line results (+0x8C), message list +0x76 from casinoMsg 18-29 / 34-37 with amounts +0xBC (500 x level ...), Snd_PlayStrm 0x10/0xC or 0xF/0xB by +0xCE
+ov20 022541E8 Slot_BlinkPayTable  # SceneCasino1_Update when +0x86 == 5: rows of the sub-screen map +0xC whose prize flag (+0x48[kind], set by Slot_PayLine) is set alternate every 16 frames, BgMap_CopyRectStrideWithPalette
+ov20 022546F4 Slot_UpdateLeave  # SceneCasino1_Update state 3: 0x02228CD8+0x14C vt+0x14 with tag 0x534C4F32, then ov00_func_02208D54 (Snd_FadeOutBgm) and ov00_func_021E01F4
+ov20 02253CEC Slot_DrawSprites  # last call of SceneCasino1_Update: Sprite_SetOamTarget, Sprite_AdvanceAnim, ButtonList_Draw, Sprite_WriteOamAllLists
+# --- ov21: /casino/casino2 warp-pipe game (state object at [0x02256FC0]: +4 scene state, +8 chosen pipe, +0x18 player object, +0xF0 12 items) ---
+ov21 022514B4 SceneCasino2_SetVramBanks  # Vram_DisableAllBanks, GX_SetBankFor*/GX_SetGraphicsMode/GXS_SetGraphicsMode, BG0 CNT 0x8004; caller SceneCasino2_Init
+ov21 02251708 SceneCasino2_LoadGfx  # casi2_bg_s.icg to G2_GetBG0CharPtr and G2S_GetBG1CharPtr, casi2_bg_u0-u4/s0/s1.isc, v64_casi2_obj_0/2 knce/knch, palettes 0x05000400/0x05000600; caller SceneCasino2_Init
+ov21 022519B4 SceneCasino2_LoadPalettes  # casi2_obj.icl -> 0x05000200, casi2_bg_s.icl -> 0x05000000; CasinoGfx callback set by ov00_func_0220923C in SceneCasino2_Init
+ov21 02251B1C Amida_BuildRandomLayout  # SceneCasino2_Init: RNG 0x0219C980 shuffles the 6 two-byte entries at 0x02256B66, takes them until their counts add to 7, ov21_func_02251D14 per row with 0x02256B48
+ov21 02252CBC Amida_ShowWelcome  # +0x10 = casinoMsg 38, CasinoWin_ShowMsgSized; SceneCasino2_Update state 0 after ov00_func_02208AEC
+ov21 02252D34 Amida_ReadMsgKeys  # states 1 and 7: CasinoWin_ReadChoiceKeys at casinoMsg 1, else A (player +0x14E bit 0) -> 0x17, timer -> 0x3B
+ov21 02252ECC Amida_UpdateIntroMsgs  # state 1: CasinoWin_HandleChoiceCmd at casinoMsg 1, next entry of 0x02256BB4 (casinoMsg 38, 1, 39-51, 16); 1 at the end
+ov21 02252ADC Amida_ReadPipeKeys  # state 3: keys +0x14E: A -> 0x15, left 0x20 -> 0xA, right 0x10 -> 0xB, timer -> 0x3B
+ov21 02252BB4 Amida_HandlePipeChoice  # 0xA/0xB: Amida_WrapPipeIndex(+8, -1/+1), SE 0x93; 0x15/0x3B: Amida_SetChosenPipe, +8 = -1, CasinoWin_Close, SE 0x8F
+ov21 02253484 Amida_WrapPipeIndex  # (p, d): *p += d wrapped into 0..2; caller Amida_HandlePipeChoice
+ov21 02253E30 Amida_SetChosenPipe  # (obj, pipe, entry): +0x28 = pipe, +0x2C = entry; Amida_HandlePipeChoice passes +8 and +0x5C + pipe*6
+ov21 022534B0 Amida_BlinkPipeCursor  # while state +4 is 3: the pipe equal to +8 alternates map entry 0xF02D/0xE020 (counter +0xC, 20 frames); SceneCasino2_Update
+ov21 02252A7C Amida_UpdateScroll  # state 5: +0x58 += 6 up to 0x160; above 0xC0 DISPCNT BG bits 0x1C00
+ov21 02252990 Amida_UpdateObjects  # states 1-6: ov21_func_022540AC on +0x18, per item at +0xF0 ov21_func_02256720 / ov21_func_02255DB0 / ov21_func_02256508
+ov21 022530E8 Amida_UpdateResultMsgs  # state 7: on 0x17/0x3B Amida_ShowResultMsg
+ov21 02253160 Amida_ShowResultMsg  # by Amida_GetPrizeKind: casinoMsg 58/59 coins, 55, 52, 53/54, 56/57; CasinoWin_ShowMsg
+ov21 02255CF4 Amida_GivePrize  # by item kind: Player_AddCash(Amida_CalcCoinPrize), Player_AddDokodemoCards(1), or 0x02228CD8+0x218 = 2/3; SceneCasino2_Update
+ov21 02253F44 Amida_CalcCoinPrize  # coins (+0xC0) x 10 x player level (+0x1B8); Amida_ShowResultMsg (casinoMsg 59), Amida_GivePrize
+ov21 02253F3C Amida_GetCoinCount  # +0xC0; casinoMsg 58 argument in Amida_ShowResultMsg
+ov21 02253F2C Amida_GetPrizeKind  # AmidaItem_GetKind(+0xBC); switch in Amida_ShowResultMsg
+ov21 022564D0 AmidaItem_GetKind  # byte +4; Amida_GivePrize, Amida_GetPrizeKind, AmidaItem_FreeData switch on it
+ov21 02256AA8 AmidaItem_Delete  # AmidaItem_FreeData when +0x34, Mem_FreeThunk; caller SceneCasino2_Exit
+ov21 02256AD0 AmidaItem_FreeData  # Mem_FreeThunk(+0x34) for kinds 0-8; caller AmidaItem_Delete
+ov21 02253568 Amida_DrawSprites  # Sprite_SetOamTarget main/sub, ov21_func_02255960, ov21_func_022569D0 per item, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino2_Update
+# --- ov22: /casino/casino4 tarot game (state object at [0x02256200]: +0x28 13 cards, +0x118 targets) ---
+ov22 02251440 SceneCasino4_SetVramBanks  # Vram_DisableAllBanks, GX_SetBankFor* incl. OBJ ext palettes, GX/GXS_SetGraphicsMode, G2x_SetBlendAlpha_; caller SceneCasino4_Init
+ov22 022516BC SceneCasino4_LoadGfx  # casi4_bg_u/s.icg (G2_GetBG0/BG1CharPtr, G2S_GetBG0CharPtr), casi4_bg_s0/u0_0/u0_1.isc, v64_casi4_obj_u0/u1/s0, trans_casi4_obj_c%02d.knce; caller SceneCasino4_Init
+ov22 02251B94 SceneCasino4_LoadPalettes  # casi4_obj_u.icl, casi4_bg.icl, casi4_obj_c.icl, casi4_obj_s.icl to 0x05000200-0x05000600 and OBJ ext palettes (GX/GXS_LoadOBJExtPltt); CasinoGfx callback set by ov00_func_0220923C
+ov22 02251C7C Tarot_CreateCards  # 13 x TarotCard_Create(0x02255BC0 + i*0x34) into +0x28, TarotCard_SetTargetBuf(+0x118); caller SceneCasino4_Init
+ov22 02253FEC TarotCard_Create  # Mem_AllocRounded(0x40): +0 data, +4/+8 and +0x10/+0x14 = (0x80, -0x18); caller Tarot_CreateCards
+ov22 02254058 TarotCard_SetTargetBuf  # +0x3C = buffer; Tarot_ShowCardMsgs passes +0x3C to the Tarot_Target* functions
+ov22 02251CD0 Tarot_ShuffleCards  # SceneCasino4_Init: splits the cards by TarotCard_GetGroup (0/1), RNG 0x0219C980 swaps, TarotCard_SetPos
+ov22 0225411C TarotCard_SetPos  # +4/+8 = (x, y), then TarotCard_SetTarget(x, y)
+ov22 0225412C TarotCard_SetTarget  # +0x10/+0x14 = (x, y), clears +0x18/+0x1C
+ov22 02254144 TarotCard_GetX  # +4
+ov22 0225414C TarotCard_GetY  # +8
+ov22 02254160 TarotCard_GetGroup  # data byte 1; Tarot_ShowCardMsgs: 0 -> casinoMsg 132-141 table 0x02255EA0, 1 -> casinoMsg 146-161 table 0x02255EC8
+ov22 02254178 TarotCard_HitTest  # (card, x, y): within +-16 of +4 and +-24 of +8 and +0x34 == 0
+ov22 022541D0 TarotCard_IsIdle  # 1 when the state callback +0xC is NULL
+ov22 02254274 TarotCard_Update  # calls the state callback +0xC when set; SceneCasino4_Update
+ov22 02253F78 Tarot_IsHumanTouching  # 1 when the current player (+4) has +0x184 == 0 and the touch flag [0x0219C6F4] is set
+ov22 02252E68 Tarot_ReadMsgKeys  # CasinoWin_ReadChoiceKeys at casinoMsg 1, Tarot_IsHumanTouching -> 0x15, timer -> 0x3B; SceneCasino4_Update
+ov22 02253168 Tarot_ShowIntroMsg  # next entry of 0x02255E64 (casinoMsg 115, 116, 1, 118-122, 200): CasinoWin_ShowChoiceMsg at casinoMsg 1, else CasinoWin_ShowMsg; 1 after the last
+ov22 02253064 Tarot_UpdateIntroMsgs  # CasinoWin_HandleChoiceCmd at casinoMsg 1, then Tarot_ShowIntroMsg
+ov22 02252824 Tarot_ReadCardKeys  # keys +0x14E: left/right -> 0xA/0xB, up/down -> 8/9, A -> 0x15; touch -> Tarot_HitTestCards; timer -> 0x3B
+ov22 02252C04 Tarot_HitTestCards  # TarotCard_HitTest over the 13 cards at the touch point; cmd 0xC, or 0x14 for the card +0x1D already touched
+ov22 02252924 Tarot_HandleCardCmd  # 0xA/0xB -> ov22_func_022529EC(-1/+1), 8/9 -> ov22_func_02252AF8(-1/+1), 0xC/0x14 -> ov22_func_02252C94, 0x15/0x3B -> Tarot_PickCard
+ov22 02252D50 Tarot_PickCard  # card under the cursor (TarotCard_HitTest at +0xC/+0x10) stored at +0x5C[group] and +0x64, ov22_func_02254200, CasinoWin_Close + CasinoWin_Init, +8 = 5
+ov22 022548BC Tarot_ShowCardMsgs  # the picked card's two messages (group 0: 0x02255EA0, group 1: 0x02255EC8, casinoMsg 151 with 0x022281C0+0x24), then the Tarot_Target* function by index or ov22_func_02254CCC
+ov22 02254A74 Tarot_TargetCurrentPlayer  # targets[0] = current player (0x02228CD8+0x38 +0x18C), count 1; group 0 index 0 (casinoMsg 134/135)
+ov22 02254A98 Tarot_TargetRandomPlayer  # one of the players with +0x1BE != 0xFF by RNG 0x0219C980; group 0 index 1 (casinoMsg 140/141)
+ov22 02254BF8 Tarot_TargetTopPlayers  # players with Player_CountRicherPlayers == 0; group 0 index 2 (casinoMsg 132/133)
+ov22 02254B28 Tarot_TargetLastPlayers  # players with the highest Player_CountRicherPlayers; group 0 index 3 (casinoMsg 136/137)
+ov22 02254C60 Tarot_TargetAllPlayers  # every player with +0x1BE != 0xFF; group 0 index 4 (casinoMsg 138/139)
+ov22 02254CEC Tarot_ReadRevealKeys  # card in state ov22_func_022544C4 or ov22_func_02254314: A or human touch -> 0x17, timer or 30 frames (+0x20) -> 0x3B
+ov22 02254E14 Tarot_HandleRevealCmd  # same card states: on 0x17/0x3B card +0x24 = 1
+ov22 022533B0 Tarot_ShowEndMsg  # next of 0x02255E88 (casinoMsg 128, 129), CasinoWin_ShowMsg; 1 after both
+ov22 02253330 Tarot_UpdateEndMsgs  # on 0x17/0x3B Tarot_ShowEndMsg
+ov22 02253278 Tarot_ReadAdvanceKeys  # A (player +0x14E bit 0) or Tarot_IsHumanTouching -> 0x17, timer -> 0x3B
+ov22 02253BCC Tarot_StepFadeOut  # +0xC0 down to -16: G2x_SetBlendAlpha_ (main), G2x_SetBlendBrightness_ (sub 0x04001050); 1 when done
+ov22 02253CD4 Tarot_DarkenSub  # +0xC4 down to -10, G2x_SetBlendBrightness_(0x04001050)
+ov22 02253D18 Tarot_BrightenSub  # +0xC4 up to 0, G2x_SetBlendBrightness_(0x04001050)
+ov22 0225343C Tarot_DrawSprites  # Sprite_SetOamTarget, card/text sprite draws, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino4_Update
+# --- ov23: /casino/casino3 monster colosseum (state object at [0x02256500]: +0x34 the 4 monsters) ---
+ov23 022514E0 SceneCasino3_SetVramBanks  # Vram_DisableAllBanks, GX_SetBankFor*/GX_SetGraphicsMode/GXS_SetGraphicsMode; caller SceneCasino3_Init
+ov23 022516E8 SceneCasino3_LoadGfx  # casi3_bg_u0.icg (G2_GetBG0CharPtr), casi1_bg_s.icg (G2S_GetBG0CharPtr), casi3_bg_u0-u3.isc, casi1_bg_sd.isc, v64_casi3_obj_0, ov23_func_022550E4; caller SceneCasino3_Init
+ov23 0225144C SceneCasino3_LoadPalettes  # casi3_obj_a.icl -> 0x05000200, casi3_obj.icl range -> 0x050003E0, casi3_bg_u.icl -> 0x05000000; CasinoGfx callback set by ov00_func_0220923C
+ov23 02252860 Colosseum_ReadMsgKeys  # CasinoWin_ReadChoiceKeys at casinoMsg 1, A (+0x14E bit 0) -> 0x17, timer -> 0x3B; SceneCasino3_Update
+ov23 022529F0 Colosseum_UpdateIntroMsgs  # CasinoWin_HandleChoiceCmd at casinoMsg 1, next of 0x02255DF4 (casinoMsg 65, 66, 1, 67-69, 113, 114, 16)
+ov23 02252040 Colosseum_StartPick  # (player): casinoMsg 71, +0xBC = 0, +0xC0 = ov23_func_0225233C
+ov23 02252400 Colosseum_HandlePickCmd  # 8/9: ov23_func_02255AFC(-1/+1), SE 0x93; 0x15/0x3B: ov23_func_02255B88, casinoMsg 73, SE 0x8F, next +0xBC/+0xC0 = ov23_func_022521F8/ov23_func_02252530
+ov23 02252530 Colosseum_NextPicker  # after a pick: next player with casinoMsg 71, or casinoMsg 72 when ov23_func_02255AC8 returns 3
+ov23 0225554C ColosseumBattle_ShowAppear  # casinoMsg 76-79 by +0x25 (0-3), with ColosseumMonster_GetName of monsters 0..+0x25
+ov23 02255360 ColosseumBattle_Update  # SceneCasino3_Update: ColosseumBattle_ShowAppear, ColosseumBattle_ShowAction, ColosseumBattle_ShowCritical, ColosseumBattle_ShowResult, ColosseumBattle_ShowDefeat
+ov23 02253B5C ColosseumBattle_ShowAction  # casinoMsg 80, 87, 92, 95, 98, 101, 102 (CasinoWin_ShowMsgSized)
+ov23 02254020 ColosseumBattle_ShowCritical  # casinoMsg 83
+ov23 022540A4 ColosseumBattle_ShowResult  # casinoMsg 86, or ColosseumBattle_ShowAttackDamage / ShowSpellDamage / ShowBreathDamage / ShowSleepResult / ShowHeal
+ov23 022541C8 ColosseumBattle_ShowAttackDamage  # casinoMsg 81, 84, 86
+ov23 022543F8 ColosseumBattle_ShowSpellDamage  # casinoMsg 88, 90
+ov23 022545D8 ColosseumBattle_ShowBreathDamage  # casinoMsg 93, 96, 86
+ov23 022547C0 ColosseumBattle_ShowSleepResult  # casinoMsg 99, 100
+ov23 022548E4 ColosseumBattle_ShowHeal  # casinoMsg 91
+ov23 02254988 ColosseumBattle_ShowDefeat  # casinoMsg 82, 85, 89, 94, 97
+ov23 022557F4 Colosseum_PayWinner  # bettor +0x1BE == 0xFF: casinoMsg 112; else casinoMsg 111 and Player_AddCash(ColosseumMonster_CalcPrize)
+ov23 02255D88 Colosseum_PayTimeUp  # each monster with ColosseumMonster_GetDefeated != 1 and an active bettor: Player_AddCash(10 x level +0x1B8) (casinoMsg 105/106)
+ov23 02252FB4 Colosseum_UpdateTimeUpMsgs  # 0x17/0x3B steps +0x18 through 0x02255E20 (casinoMsg 103-110), Colosseum_CountDefeated
+ov23 022552A0 Colosseum_CountDefeated  # (4 monsters, flag): ColosseumMonster_GetDefeated == 1, not counted when flag and bettor +0x1BE == 0xFF
+ov23 02253B10 ColosseumMonster_GetDefeated  # +0x20; 1 = no payout in Colosseum_PayTimeUp
+ov23 02253B18 ColosseumMonster_GetBettor  # +8 player; Player_AddCash target in Colosseum_PayWinner
+ov23 02253AF8 ColosseumMonster_GetName  # data +0; the name argument of casinoMsg 111 in Colosseum_PayWinner
+ov23 02253B20 ColosseumMonster_CalcPrize  # -1 without an active bettor; else Colosseum_CalcPrize(level +0x1B8, data +0x60)
+ov23 02254C8C Colosseum_CalcPrize  # (level, odds): level x 10 x odds / 10
+ov23 022531A8 Colosseum_DrawSprites  # Sprite_SetOamTarget, ov23_func_0225590C/02255C40/02255968, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino3_Update
+# --- ov04: board map 0 (map data 0x020BD770[0], header +0 = 0; vtable 0x0224F8C4 set by func_0204F864) ---
+ov04 0224EC20 Map00_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov04 0224E7A0 Map00_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov04 0224E7FC Map00_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov04 0224EA54 Map00_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov04 0224EB38 Map00_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov04 0224EBD0 Map00_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov04 0224EA10 Map00_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov05: board map 1 (map data 0x020BD770[1], header +0 = 1; vtable 0x0224F474 set by func_0204F864) ---
+ov05 0224EB24 Map01_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov05 0224E7A0 Map01_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov05 0224E7FC Map01_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov05 0224E9A0 Map01_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov05 0224EA34 Map01_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov05 0224EA94 Map01_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov05 0224E95C Map01_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov06: board map 2 (map data 0x020BD770[2], header +0 = 2; vtable 0x022503A8 set by func_0204F864) ---
+ov06 0224F0A8 Map02_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov06 0224E7A0 Map02_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov06 0224E7FC Map02_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov06 0224EBC0 Map02_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov06 0224ED30 Map02_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov06 0224F074 Map02_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov06 0224EB7C Map02_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov07: board map 3 (map data 0x020BD770[3], header +0 = 3; vtable 0x0224F2E0 set by func_0204F864) ---
+ov07 0224EA28 Map03_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov07 0224E7A0 Map03_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov07 0224E7FC Map03_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov07 0224E95C Map03_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov07 0224E9C8 Map03_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov07 0224EA00 Map03_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov07 0224E918 Map03_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov08: board map 4 (map data 0x020BD770[4], header +0 = 4; vtable 0x0224F600 set by func_0204F864) ---
+ov08 0224EB7C Map04_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov08 0224E7A0 Map04_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov08 0224E7FC Map04_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov08 0224E9C8 Map04_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov08 0224EA84 Map04_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov08 0224EB04 Map04_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov08 0224E98C Map04_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov09: board map 5 (map data 0x020BD770[5], header +0 = 5; vtable 0x0224F354 set by func_0204F864) ---
+ov09 0224EA94 Map05_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov09 0224E7A0 Map05_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov09 0224E7FC Map05_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov09 0224E940 Map05_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov09 0224E9C0 Map05_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov09 0224EA10 Map05_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov09 0224E918 Map05_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov10: board map 6 (map data 0x020BD770[6], header +0 = 6; vtable 0x0224F6FC set by func_0204F864) ---
+ov10 0224EB68 Map06_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov10 0224E7A0 Map06_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov10 0224E91C Map06_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov10 0224EA40 Map06_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov10 0224EA98 Map06_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov10 0224EB54 Map06_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov10 0224E9F4 Map06_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov11: board map 7 (map data 0x020BD770[7], header +0 = 7; vtable 0x0224EED4 set by func_0204F864) ---
+ov11 0224E970 Map07_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov11 0224E7A0 Map07_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov11 0224E7FC Map07_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov11 0224E904 Map07_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov11 0224E948 Map07_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov11 0224E95C Map07_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov11 0224E8C0 Map07_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov12: board map 8 (map data 0x020BD770[8], header +0 = 8; vtable 0x02250A90 set by func_0204F864) ---
+ov12 0224F1C8 Map08_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov12 0224E7A0 Map08_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov12 0224E9B0 Map08_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov12 0224ECCC Map08_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov12 0224EDD8 Map08_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov12 0224F164 Map08_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov12 0224EC88 Map08_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov13: board map 9 (map data 0x020BD770[9], header +0 = 9; vtable 0x0224F738 set by func_0204F864) ---
+ov13 0224ECD0 Map09_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov13 0224E7A0 Map09_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov13 0224E7FC Map09_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov13 0224EBB4 Map09_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov13 0224EBFC Map09_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov13 0224EC50 Map09_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov13 0224EB8C Map09_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov14: board map 10 (map data 0x020BD770[10], header +0 = 10; vtable 0x0224F5D4 set by func_0204F864) ---
+ov14 0224ED18 Map10_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov14 0224E7A0 Map10_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov14 0224E7FC Map10_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov14 0224E99C Map10_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov14 0224EA30 Map10_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov14 0224ECD4 Map10_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov14 0224E950 Map10_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov15: board map 11 (map data 0x020BD770[11], header +0 = 11; vtable 0x022510C0 set by func_0204F864) ---
+ov15 0224EC38 Map11_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov15 0224E7A0 Map11_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov15 0224E91C Map11_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov15 0224EAC0 Map11_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov15 0224EB3C Map11_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov15 0224EC18 Map11_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov15 0224EA78 Map11_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov16: board map 12 (map data 0x020BD770[12], header +0 = 12; vtable 0x0224F2EC set by func_0204F864) ---
+ov16 0224EAAC Map12_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov16 0224E7A0 Map12_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov16 0224E7FC Map12_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov16 0224E98C Map12_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov16 0224EA20 Map12_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov16 0224EA78 Map12_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov16 0224E948 Map12_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov17: board map 13 (map data 0x020BD770[13], header +0 = 13; vtable 0x0224F334 set by func_0204F864) ---
+ov17 0224EBFC Map13_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov17 0224E7A0 Map13_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov17 0224E7FC Map13_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov17 0224E9CC Map13_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov17 0224EA60 Map13_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov17 0224EAC4 Map13_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); NNS_G3dDraw
+ov17 0224E98C Map13_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)
+# --- ov18: board map 14 (map data 0x020BD770[14], header +0 = 14; vtable 0x0224EDF4 set by func_0204F864) ---
+ov18 0224E990 Map14_SetTint  # vt+0x00: func_02036078 (from func_02042864, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
+ov18 0224E7A0 Map14_OnLoad  # vt+0x14: called by func_0204FA6C once BoardMap_Load has created the map object with func_0204F864(map id)
+ov18 0224E7FC Map14_InitModels  # vt+0x18: func_0204FAE8 from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
+ov18 0224E8FC Map14_FreeModels  # vt+0x1C: func_0204FBAC from BoardMap_Free; func_02046538 (Mem_Free)
+ov18 0224E954 Map14_Update  # vt+0x20: func_0204FBF8 via func_02035D80 from SceneBoard_Update
+ov18 0224E97C Map14_Draw  # vt+0x24: func_0204FC10 from func_02035D90 (SceneBoard_Update); func_020500DC (NNS_G3dDraw)
+ov18 0224E8BC Map14_LoadTextures  # vt+0x28: func_0204FB6C from func_02035B68 (SceneBoard_Init); func_02046580 (NNS_G3dTexLoad/NNS_G3dPlttLoad)

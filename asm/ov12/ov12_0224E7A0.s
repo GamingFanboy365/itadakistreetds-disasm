@@ -5,8 +5,8 @@
 	.section .ov12, "ax"
 
 
-	arm_func_start ov12_func_0224E7A0
-ov12_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map08_OnLoad
+Map08_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -164,8 +164,8 @@ ov12_data_0224E9A8: @ 0x0224E9A8
 ov12_data_0224E9AC: @ 0x0224E9AC
 	.word 0x00078800
 
-	arm_func_start ov12_func_0224E9B0
-ov12_func_0224E9B0: @ 0x0224E9B0
+	arm_func_start Map08_InitModels
+Map08_InitModels: @ 0x0224E9B0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov12_data_0224EC78
 	mov r4, r0
@@ -358,8 +358,8 @@ ov12_data_0224EC80: @ 0x0224EC80
 ov12_data_0224EC84: @ 0x0224EC84
 	.word 0xFFFFFE66
 
-	arm_func_start ov12_func_0224EC88
-ov12_func_0224EC88: @ 0x0224EC88
+	arm_func_start Map08_LoadTextures
+Map08_LoadTextures: @ 0x0224EC88
 	push {r3, r4, r5, lr}
 	ldr r1, ov12_data_0224ECC8
 	mov r2, #0x1000
@@ -381,8 +381,8 @@ ov12_func_0224EC88: @ 0x0224EC88
 ov12_data_0224ECC8: @ 0x0224ECC8
 	.word 0xFFFFFE66
 
-	arm_func_start ov12_func_0224ECCC
-ov12_func_0224ECCC: @ 0x0224ECCC
+	arm_func_start Map08_FreeModels
+Map08_FreeModels: @ 0x0224ECCC
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	add r1, r4, #0x88
@@ -452,8 +452,8 @@ ov12_func_0224ECCC: @ 0x0224ECCC
 	str r0, [r4, #0x594]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov12_func_0224EDD8
-ov12_func_0224EDD8: @ 0x0224EDD8
+	arm_func_start Map08_Update
+Map08_Update: @ 0x0224EDD8
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	mov r6, #0
@@ -720,8 +720,8 @@ ov12_data_0224F15C: @ 0x0224F15C
 ov12_data_0224F160: @ 0x0224F160
 	.word 0x020B9314
 
-	arm_func_start ov12_func_0224F164
-ov12_func_0224F164: @ 0x0224F164
+	arm_func_start Map08_Draw
+Map08_Draw: @ 0x0224F164
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	add r5, r7, #0x398
@@ -749,8 +749,8 @@ ov12_func_0224F164: @ 0x0224F164
 	bl func_020500DC
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov12_func_0224F1C8
-ov12_func_0224F1C8: @ 0x0224F1C8
+	arm_func_start Map08_SetTint
+Map08_SetTint: @ 0x0224F1C8
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -2540,17 +2540,17 @@ ov12_func_0224FF70: @ 0x0224FF70
 	.word 0x02042BC4
 	.word 0x00000000
 	.word 0x00000000
-	.word ov12_func_0224F1C8
+	.word Map08_SetTint
 	.word ov12_func_0224F28C
 	.word ov12_func_0224F240
 	.word ov12_func_0224F21C
 	.word ov12_func_0224FF70
-	.word ov12_func_0224E7A0
-	.word ov12_func_0224E9B0
-	.word ov12_func_0224ECCC
-	.word ov12_func_0224EDD8
-	.word ov12_func_0224F164
-	.word ov12_func_0224EC88
+	.word Map08_OnLoad
+	.word Map08_InitModels
+	.word Map08_FreeModels
+	.word Map08_Update
+	.word Map08_Draw
+	.word Map08_LoadTextures
 	.word ov12_func_0224E814
 	.word 0x02050468
 	.word 0x02050610

@@ -46,7 +46,7 @@ SceneCasino3_Init: @ 0x02251154
 	ldr r4, [r0]
 	mov r0, r4
 	bl ext_arm_022091C4
-	bl ov23_func_022514E0
+	bl SceneCasino3_SetVramBanks
 	mov r0, #1
 	mov r1, #0
 	bl ObjVram_SetNextOffset
@@ -120,7 +120,7 @@ SceneCasino3_Init: @ 0x02251154
 	mov r0, r4
 	ldr r1, ov23_data_0225143C
 	bl ext_arm_0220923C
-	bl ov23_func_022516E8
+	bl SceneCasino3_LoadGfx
 	mov r1, #1
 	str r1, [sp]
 	ldr r2, ov23_data_02251440
@@ -244,7 +244,7 @@ ov23_data_02251438: @ 0x02251438
 	.word 0x0219F900
 	.global ov23_data_0225143C
 ov23_data_0225143C: @ 0x0225143C
-	.word ov23_func_0225144C
+	.word SceneCasino3_LoadPalettes
 	.global ov23_data_02251440
 ov23_data_02251440: @ 0x02251440
 	.word 0x0219CEF0
@@ -255,8 +255,8 @@ ov23_data_02251444: @ 0x02251444
 ov23_data_02251448: @ 0x02251448
 	.word 0x021BA724
 
-	arm_func_start ov23_func_0225144C
-ov23_func_0225144C: @ 0x0225144C
+	arm_func_start SceneCasino3_LoadPalettes
+SceneCasino3_LoadPalettes: @ 0x0225144C
 	push {r4, r5, r6, lr}
 	ldr r0, ov23_data_022514C8
 	ldr r2, ov23_data_022514CC
@@ -309,8 +309,8 @@ ov23_data_022514D8: @ 0x022514D8
 ov23_data_022514DC: @ 0x022514DC
 	.word 0x02228CD8
 
-	arm_func_start ov23_func_022514E0
-ov23_func_022514E0: @ 0x022514E0
+	arm_func_start SceneCasino3_SetVramBanks
+SceneCasino3_SetVramBanks: @ 0x022514E0
 	push {r3, r4, r5, lr}
 	bl Vram_DisableAllBanks
 	mov r0, #4
@@ -450,8 +450,8 @@ ov23_data_022516E0: @ 0x022516E0
 ov23_data_022516E4: @ 0x022516E4
 	.word 0x0000060C
 
-	arm_func_start ov23_func_022516E8
-ov23_func_022516E8: @ 0x022516E8
+	arm_func_start SceneCasino3_LoadGfx
+SceneCasino3_LoadGfx: @ 0x022516E8
 	push {r4, lr}
 	ldr r0, ov23_data_02251844
 	ldr r1, ov23_data_02251848
@@ -725,7 +725,7 @@ SceneCasino3_Update: @ 0x02251974
 	cmp r0, #0
 	beq .L_02251A98
 	add r0, sp, #0x14
-	bl ov23_func_02252860
+	bl Colosseum_ReadMsgKeys
 	b .L_02251A98
 .L_02251A64:
 	add r1, sp, #0x14
@@ -848,13 +848,13 @@ SceneCasino3_Update: @ 0x02251974
 	b .L_02251EF8
 .L_02251BF8:
 	add r0, sp, #0x10
-	bl ov23_func_022529F0
+	bl Colosseum_UpdateIntroMsgs
 	cmp r0, #0
 	beq .L_02251EF8
 	ldr r0, ov23_data_02252020
 	bl CasinoWin_Close
 	mov r0, r4
-	bl ov23_func_02252040
+	bl Colosseum_StartPick
 	ldr r1, ov23_data_02252010
 	mov r3, #0
 	ldr r2, [r1]
@@ -960,7 +960,7 @@ SceneCasino3_Update: @ 0x02251974
 	b .L_02251EF8
 .L_02251D9C:
 	ldr r0, [r1, #0x34]
-	bl ov23_func_02255360
+	bl ColosseumBattle_Update
 	cmp r0, #0
 	beq .L_02251EF8
 	mov r0, #0x1e
@@ -975,13 +975,13 @@ SceneCasino3_Update: @ 0x02251974
 	mov r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x34]
-	bl ov23_func_022552A0
+	bl Colosseum_CountDefeated
 	cmp r0, #3
 	blt .L_02251E0C
 	ldr r0, ov23_data_02252010
 	ldr r0, [r0]
 	ldr r0, [r0, #0x34]
-	bl ov23_func_022557F4
+	bl Colosseum_PayWinner
 	ldr r0, ov23_data_02252010
 	mov r1, #8
 	ldr r0, [r0]
@@ -1029,7 +1029,7 @@ SceneCasino3_Update: @ 0x02251974
 	b .L_02251EF8
 .L_02251EA4:
 	add r0, sp, #0x10
-	bl ov23_func_02252FB4
+	bl Colosseum_UpdateTimeUpMsgs
 	cmp r0, #0
 	beq .L_02251EF8
 	ldr r0, ov23_data_02252020
@@ -1037,7 +1037,7 @@ SceneCasino3_Update: @ 0x02251974
 	ldr r0, ov23_data_02252010
 	ldr r0, [r0]
 	ldr r0, [r0, #0x34]
-	bl ov23_func_02255D88
+	bl Colosseum_PayTimeUp
 	ldr r0, ov23_data_02252010
 	mov r1, #0xa
 	ldr r0, [r0]
@@ -1119,7 +1119,7 @@ SceneCasino3_Update: @ 0x02251974
 	ldr r0, [r1]
 	add r0, r0, #1
 	str r0, [r1]
-	bl ov23_func_022531A8
+	bl Colosseum_DrawSprites
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global ov23_data_02252004
@@ -1168,8 +1168,8 @@ ov23_data_02252038: @ 0x02252038
 ov23_data_0225203C: @ 0x0225203C
 	.word 0x021A3140
 
-	arm_func_start ov23_func_02252040
-ov23_func_02252040: @ 0x02252040
+	arm_func_start Colosseum_StartPick
+Colosseum_StartPick: @ 0x02252040
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov r1, #1
@@ -1472,10 +1472,10 @@ ov23_data_022523F8: @ 0x022523F8
 	.word ov23_func_02252100
 	.global ov23_data_022523FC
 ov23_data_022523FC: @ 0x022523FC
-	.word ov23_func_02252400
+	.word Colosseum_HandlePickCmd
 
-	arm_func_start ov23_func_02252400
-ov23_func_02252400: @ 0x02252400
+	arm_func_start Colosseum_HandlePickCmd
+Colosseum_HandlePickCmd: @ 0x02252400
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r2, [r1]
@@ -1563,10 +1563,10 @@ ov23_data_02252528: @ 0x02252528
 	.word ov23_func_022521F8
 	.global ov23_data_0225252C
 ov23_data_0225252C: @ 0x0225252C
-	.word ov23_func_02252530
+	.word Colosseum_NextPicker
 
-	arm_func_start ov23_func_02252530
-ov23_func_02252530: @ 0x02252530
+	arm_func_start Colosseum_NextPicker
+Colosseum_NextPicker: @ 0x02252530
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov23_data_02252754
@@ -1806,8 +1806,8 @@ ov23_func_0225281C: @ 0x0225281C
 ov23_data_0225285C: @ 0x0225285C
 	.word 0x02256500
 
-	arm_func_start ov23_func_02252860
-ov23_func_02252860: @ 0x02252860
+	arm_func_start Colosseum_ReadMsgKeys
+Colosseum_ReadMsgKeys: @ 0x02252860
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, ov23_data_022529E0
@@ -1922,8 +1922,8 @@ ov23_data_022529E8: @ 0x022529E8
 ov23_data_022529EC: @ 0x022529EC
 	.word 0x00005001
 
-	arm_func_start ov23_func_022529F0
-ov23_func_022529F0: @ 0x022529F0
+	arm_func_start Colosseum_UpdateIntroMsgs
+Colosseum_UpdateIntroMsgs: @ 0x022529F0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r1, ov23_data_02252C00
@@ -2359,8 +2359,8 @@ ov23_data_02252FAC: @ 0x02252FAC
 ov23_data_02252FB0: @ 0x02252FB0
 	.word 0x02256500
 
-	arm_func_start ov23_func_02252FB4
-ov23_func_02252FB4: @ 0x02252FB4
+	arm_func_start Colosseum_UpdateTimeUpMsgs
+Colosseum_UpdateTimeUpMsgs: @ 0x02252FB4
 	push {r3, r4, lr}
 	sub sp, sp, #0x14
 	ldr r1, ov23_data_02253198
@@ -2406,7 +2406,7 @@ ov23_func_02252FB4: @ 0x02252FB4
 	bne .L_02253080
 	ldr r0, [r1, #0x34]
 	mov r1, #1
-	bl ov23_func_022552A0
+	bl Colosseum_CountDefeated
 	cmp r0, #0
 	bne .L_02253080
 	ldr r0, ov23_data_0225319C
@@ -2421,7 +2421,7 @@ ov23_func_02252FB4: @ 0x02252FB4
 	bne .L_022530B8
 	ldr r0, [r1, #0x34]
 	mov r1, #1
-	bl ov23_func_022552A0
+	bl Colosseum_CountDefeated
 	cmp r0, #1
 	bne .L_022530B8
 	ldr r0, ov23_data_0225319C
@@ -2500,8 +2500,8 @@ ov23_data_022531A0: @ 0x022531A0
 ov23_data_022531A4: @ 0x022531A4
 	.word 0x02228CD8
 
-	arm_func_start ov23_func_022531A8
-ov23_func_022531A8: @ 0x022531A8
+	arm_func_start Colosseum_DrawSprites
+Colosseum_DrawSprites: @ 0x022531A8
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r0, ov23_data_02253310
@@ -3205,8 +3205,8 @@ ov23_func_02253AEC: @ 0x02253AEC
 	ldr r0, [r0, #0x188]
 	bx lr
 
-	arm_func_start ov23_func_02253AF8
-ov23_func_02253AF8: @ 0x02253AF8
+	arm_func_start ColosseumMonster_GetName
+ColosseumMonster_GetName: @ 0x02253AF8
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bx lr
@@ -3217,18 +3217,18 @@ ov23_func_02253B04: @ 0x02253B04
 	ldr r0, [r0, #0x1c]
 	bx lr
 
-	arm_func_start ov23_func_02253B10
-ov23_func_02253B10: @ 0x02253B10
+	arm_func_start ColosseumMonster_GetDefeated
+ColosseumMonster_GetDefeated: @ 0x02253B10
 	ldr r0, [r0, #0x20]
 	bx lr
 
-	arm_func_start ov23_func_02253B18
-ov23_func_02253B18: @ 0x02253B18
+	arm_func_start ColosseumMonster_GetBettor
+ColosseumMonster_GetBettor: @ 0x02253B18
 	ldr r0, [r0, #8]
 	bx lr
 
-	arm_func_start ov23_func_02253B20
-ov23_func_02253B20: @ 0x02253B20
+	arm_func_start ColosseumMonster_CalcPrize
+ColosseumMonster_CalcPrize: @ 0x02253B20
 	push {r3, lr}
 	ldr r1, [r0, #8]
 	cmp r1, #0
@@ -3242,11 +3242,11 @@ ov23_func_02253B20: @ 0x02253B20
 	ldr r2, [r0]
 	ldrh r0, [r1, #0xb8]
 	ldr r1, [r2, #0x60]
-	bl ov23_func_02254C8C
+	bl Colosseum_CalcPrize
 	pop {r3, pc}
 
-	arm_func_start ov23_func_02253B5C
-ov23_func_02253B5C: @ 0x02253B5C
+	arm_func_start ColosseumBattle_ShowAction
+ColosseumBattle_ShowAction: @ 0x02253B5C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	mov r4, r0
@@ -3611,8 +3611,8 @@ ov23_data_02254018: @ 0x02254018
 ov23_data_0225401C: @ 0x0225401C
 	.word 0x0000505F
 
-	arm_func_start ov23_func_02254020
-ov23_func_02254020: @ 0x02254020
+	arm_func_start ColosseumBattle_ShowCritical
+ColosseumBattle_ShowCritical: @ 0x02254020
 	push {r3, r4, lr}
 	sub sp, sp, #0x14
 	mov r4, r0
@@ -3651,8 +3651,8 @@ ov23_data_0225409C: @ 0x0225409C
 ov23_data_022540A0: @ 0x022540A0
 	.word 0x021BA25C
 
-	arm_func_start ov23_func_022540A4
-ov23_func_022540A4: @ 0x022540A4
+	arm_func_start ColosseumBattle_ShowResult
+ColosseumBattle_ShowResult: @ 0x022540A4
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	mov r5, r0
@@ -3695,23 +3695,23 @@ ov23_func_022540A4: @ 0x022540A4
 .L_02254114:
 	b .L_02254148
 .L_02254118:
-	bl ov23_func_022541C8
+	bl ColosseumBattle_ShowAttackDamage
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254124:
-	bl ov23_func_022543F8
+	bl ColosseumBattle_ShowSpellDamage
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254130:
-	bl ov23_func_022545D8
+	bl ColosseumBattle_ShowBreathDamage
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_0225413C:
-	bl ov23_func_022547C0
+	bl ColosseumBattle_ShowSleepResult
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254148:
-	bl ov23_func_022548E4
+	bl ColosseumBattle_ShowHeal
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254154:
@@ -3750,8 +3750,8 @@ ov23_data_022541C0: @ 0x022541C0
 ov23_data_022541C4: @ 0x022541C4
 	.word 0x021BA25C
 
-	arm_func_start ov23_func_022541C8
-ov23_func_022541C8: @ 0x022541C8
+	arm_func_start ColosseumBattle_ShowAttackDamage
+ColosseumBattle_ShowAttackDamage: @ 0x022541C8
 	push {r4, r5, lr}
 	sub sp, sp, #0x1c
 	mov r5, r0
@@ -3909,8 +3909,8 @@ ov23_data_022543F0: @ 0x022543F0
 ov23_data_022543F4: @ 0x022543F4
 	.word 0x00005056
 
-	arm_func_start ov23_func_022543F8
-ov23_func_022543F8: @ 0x022543F8
+	arm_func_start ColosseumBattle_ShowSpellDamage
+ColosseumBattle_ShowSpellDamage: @ 0x022543F8
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x20
 	mov r7, r0
@@ -4048,8 +4048,8 @@ ov23_data_022545D0: @ 0x022545D0
 ov23_data_022545D4: @ 0x022545D4
 	.word 0x0000505A
 
-	arm_func_start ov23_func_022545D8
-ov23_func_022545D8: @ 0x022545D8
+	arm_func_start ColosseumBattle_ShowBreathDamage
+ColosseumBattle_ShowBreathDamage: @ 0x022545D8
 	push {r4, r5, lr}
 	sub sp, sp, #0x1c
 	mov r5, r0
@@ -4189,8 +4189,8 @@ ov23_data_022547B8: @ 0x022547B8
 ov23_data_022547BC: @ 0x022547BC
 	.word 0x00005056
 
-	arm_func_start ov23_func_022547C0
-ov23_func_022547C0: @ 0x022547C0
+	arm_func_start ColosseumBattle_ShowSleepResult
+ColosseumBattle_ShowSleepResult: @ 0x022547C0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	mov r5, r0
@@ -4272,8 +4272,8 @@ ov23_data_022548DC: @ 0x022548DC
 ov23_data_022548E0: @ 0x022548E0
 	.word 0x00005064
 
-	arm_func_start ov23_func_022548E4
-ov23_func_022548E4: @ 0x022548E4
+	arm_func_start ColosseumBattle_ShowHeal
+ColosseumBattle_ShowHeal: @ 0x022548E4
 	push {r3, r4, lr}
 	sub sp, sp, #0x1c
 	mov r4, r0
@@ -4320,8 +4320,8 @@ ov23_data_02254980: @ 0x02254980
 ov23_data_02254984: @ 0x02254984
 	.word 0x021BA25C
 
-	arm_func_start ov23_func_02254988
-ov23_func_02254988: @ 0x02254988
+	arm_func_start ColosseumBattle_ShowDefeat
+ColosseumBattle_ShowDefeat: @ 0x02254988
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x24
 	mov r7, r0
@@ -4558,8 +4558,8 @@ ov23_func_02254BCC: @ 0x02254BCC
 	asr r0, r1, #0xc
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov23_func_02254C8C
-ov23_func_02254C8C: @ 0x02254C8C
+	arm_func_start Colosseum_CalcPrize
+Colosseum_CalcPrize: @ 0x02254C8C
 	mov r2, #0xa
 	mul r2, r0, r2
 	mul r0, r1, r2
@@ -5027,8 +5027,8 @@ ov23_func_02255298: @ 0x02255298
 	ldrsb r0, [r0, #0x24]
 	bx lr
 
-	arm_func_start ov23_func_022552A0
-ov23_func_022552A0: @ 0x022552A0
+	arm_func_start Colosseum_CountDefeated
+Colosseum_CountDefeated: @ 0x022552A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, #0
 	mov r7, r0
@@ -5036,14 +5036,14 @@ ov23_func_022552A0: @ 0x022552A0
 	mov r4, r5
 .L_022552B4:
 	ldr r0, [r7, r4, lsl #2]
-	bl ov23_func_02253B10
+	bl ColosseumMonster_GetDefeated
 	cmp r0, #1
 	bne .L_022552E8
 	cmp r6, #0
 	add r5, r5, #1
 	beq .L_022552E8
 	ldr r0, [r7, r4, lsl #2]
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0xbe]
 	cmp r0, #0xff
@@ -5087,8 +5087,8 @@ ov23_func_02255334: @ 0x02255334
 	blo .L_02255348
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov23_func_02255360
-ov23_func_02255360: @ 0x02255360
+	arm_func_start ColosseumBattle_Update
+ColosseumBattle_Update: @ 0x02255360
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrsb r0, [r5, #0x38]
@@ -5132,7 +5132,7 @@ ov23_func_02255360: @ 0x02255360
 	pop {r3, r4, r5, pc}
 .L_022553D8:
 	mov r0, r5
-	bl ov23_func_0225554C
+	bl ColosseumBattle_ShowAppear
 	b .L_02255538
 .L_022553E4:
 	mov r0, r5
@@ -5143,7 +5143,7 @@ ov23_func_02255360: @ 0x02255360
 	ldrsb r0, [r5, #0x25]
 	add r0, r5, r0, lsl #2
 	ldr r0, [r0, #0x10]
-	bl ov23_func_02253B5C
+	bl ColosseumBattle_ShowAction
 	mov r1, #4
 	mov r4, r0
 	str r1, [r5, #0x20]
@@ -5152,7 +5152,7 @@ ov23_func_02255360: @ 0x02255360
 	ldrsb r0, [r5, #0x25]
 	add r0, r5, r0, lsl #2
 	ldr r0, [r0, #0x10]
-	bl ov23_func_02254020
+	bl ColosseumBattle_ShowCritical
 	mov r1, #5
 	mov r4, r0
 	str r1, [r5, #0x20]
@@ -5161,7 +5161,7 @@ ov23_func_02255360: @ 0x02255360
 	ldrsb r0, [r5, #0x25]
 	add r0, r5, r0, lsl #2
 	ldr r0, [r0, #0x10]
-	bl ov23_func_022540A4
+	bl ColosseumBattle_ShowResult
 	mov r1, #6
 	mov r4, r0
 	str r1, [r5, #0x20]
@@ -5170,11 +5170,11 @@ ov23_func_02255360: @ 0x02255360
 	ldrsb r0, [r5, #0x25]
 	add r0, r5, r0, lsl #2
 	ldr r0, [r0, #0x10]
-	bl ov23_func_02254988
+	bl ColosseumBattle_ShowDefeat
 	mov r4, r0
 	mov r0, r5
 	mov r1, #0
-	bl ov23_func_022552A0
+	bl Colosseum_CountDefeated
 	cmp r0, #3
 	movge r0, #7
 	strge r0, [r5, #0x20]
@@ -5210,7 +5210,7 @@ ov23_func_02255360: @ 0x02255360
 .L_022554F0:
 	mov r0, r5
 	mov r1, #0
-	bl ov23_func_022552A0
+	bl Colosseum_CountDefeated
 	cmp r0, #3
 	movge r0, #1
 	popge {r3, r4, r5, pc}
@@ -5233,8 +5233,8 @@ ov23_func_02255360: @ 0x02255360
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov23_func_0225554C
-ov23_func_0225554C: @ 0x0225554C
+	arm_func_start ColosseumBattle_ShowAppear
+ColosseumBattle_ShowAppear: @ 0x0225554C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x20
 	mov r6, r0
@@ -5257,7 +5257,7 @@ ov23_func_0225554C: @ 0x0225554C
 	b .L_02255688
 .L_02255588:
 	ldr r0, [r6, r5, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r1, #0x1c
 	str r1, [sp]
 	mov r1, #8
@@ -5275,10 +5275,10 @@ ov23_func_0225554C: @ 0x0225554C
 .L_022555C8:
 	sub r0, r5, #1
 	ldr r0, [r6, r0, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r7, r0
 	ldr r0, [r6, r5, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r1, #0x1c
 	str r1, [sp]
 	mov r1, #8
@@ -5297,15 +5297,15 @@ ov23_func_0225554C: @ 0x0225554C
 .L_0225561C:
 	sub r0, r5, #2
 	ldr r0, [r6, r0, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	ldrsb r1, [r6, #0x25]
 	mov r8, r0
 	sub r0, r1, #1
 	ldr r0, [r6, r0, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r7, r0
 	ldr r0, [r6, r5, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r2, r4
 	mov r1, #0x1c
 	str r1, [sp]
@@ -5325,20 +5325,20 @@ ov23_func_0225554C: @ 0x0225554C
 .L_02255688:
 	sub r0, r5, #3
 	ldr r0, [r6, r0, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	ldrsb r1, [r6, #0x25]
 	mov sb, r0
 	sub r0, r1, #2
 	ldr r0, [r6, r0, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	ldrsb r1, [r6, #0x25]
 	mov r8, r0
 	sub r0, r1, #1
 	ldr r0, [r6, r0, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r7, r0
 	ldr r0, [r6, r5, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r2, r4
 	mov r1, #0x1c
 	str r1, [sp]
@@ -5432,13 +5432,13 @@ ov23_func_02255748: @ 0x02255748
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov23_func_022557F4
-ov23_func_022557F4: @ 0x022557F4
+	arm_func_start Colosseum_PayWinner
+Colosseum_PayWinner: @ 0x022557F4
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x1c
 	bl ov23_func_022558D8
 	mov r6, r0
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	mov r5, r0
 	add r0, r5, #0x100
 	ldrsh r0, [r0, #0xbe]
@@ -5461,11 +5461,11 @@ ov23_func_022557F4: @ 0x022557F4
 	pop {r3, r4, r5, r6, pc}
 .L_02255858:
 	mov r0, r6
-	bl ov23_func_02253B20
+	bl ColosseumMonster_CalcPrize
 	mov r4, r0
 	mov r0, r6
 	ldr r6, [r5, #0x188]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	mov r1, #0x1c
 	str r1, [sp]
 	mov r1, #8
@@ -5506,7 +5506,7 @@ ov23_func_022558D8: @ 0x022558D8
 	mov r4, #0
 .L_022558E4:
 	ldr r0, [r5, r4, lsl #2]
-	bl ov23_func_02253B10
+	bl ColosseumMonster_GetDefeated
 	cmp r0, #1
 	ldrne r0, [r5, r4, lsl #2]
 	popne {r3, r4, r5, pc}
@@ -5523,7 +5523,7 @@ ov23_func_0225590C: @ 0x0225590C
 	mov r4, #0
 .L_02255918:
 	ldr r0, [r5, r4, lsl #2]
-	bl ov23_func_02253B10
+	bl ColosseumMonster_GetDefeated
 	cmp r0, #1
 	beq .L_02255958
 	ldrsb r0, [r5, #0x39]
@@ -5553,11 +5553,11 @@ ov23_func_02255968: @ 0x02255968
 .L_02255974:
 	ldr r5, [r6, r4, lsl #2]
 	mov r0, r5
-	bl ov23_func_02253B10
+	bl ColosseumMonster_GetDefeated
 	cmp r0, #1
 	beq .L_022559A8
 	mov r0, r5
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0xbe]
 	cmp r0, #0xff
@@ -5604,7 +5604,7 @@ ov23_func_022559E0: @ 0x022559E0
 	mov sl, sb
 .L_02255A1C:
 	ldr r0, [r8, sl, lsl #2]
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	cmp r0, #0
 	bne .L_02255A48
 	ldr r0, [r8, sl, lsl #2]
@@ -5671,7 +5671,7 @@ ov23_func_02255AC8: @ 0x02255AC8
 	mov r4, r5
 .L_02255AD8:
 	ldr r0, [r6, r4, lsl #2]
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	cmp r0, #0
 	add r4, r4, #1
 	addne r5, r5, #1
@@ -5718,7 +5718,7 @@ ov23_func_02255B50: @ 0x02255B50
 	pop {r3, pc}
 .L_02255B70:
 	ldr r0, [r0, r1, lsl #2]
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -5734,7 +5734,7 @@ ov23_func_02255B88: @ 0x02255B88
 	popeq {r4, pc}
 	ldrsb r0, [r4, #0x4c]
 	ldr r0, [r4, r0, lsl #2]
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	cmp r0, #0
 	mvnne r0, #0
 	popne {r4, pc}
@@ -5746,7 +5746,7 @@ ov23_func_02255B88: @ 0x02255B88
 	bl ov23_func_0225387C
 	ldrsb r0, [r4, #0x4c]
 	ldr r0, [r4, r0, lsl #2]
-	bl ov23_func_02253AF8
+	bl ColosseumMonster_GetName
 	pop {r4, pc}
 
 	arm_func_start ov23_func_02255BE0
@@ -5859,10 +5859,10 @@ ov23_func_02255D38: @ 0x02255D38
 	ldrsb r0, [r4, #0x54]
 	ldr r6, [r4, r0, lsl #2]
 	mov r0, r6
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	mov r5, r0
 	mov r0, r6
-	bl ov23_func_02253B10
+	bl ColosseumMonster_GetDefeated
 	cmp r0, #1
 	bne .L_02255D40
 	add r0, r5, #0x100
@@ -5872,8 +5872,8 @@ ov23_func_02255D38: @ 0x02255D38
 	mov r0, r5
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov23_func_02255D88
-ov23_func_02255D88: @ 0x02255D88
+	arm_func_start Colosseum_PayTimeUp
+Colosseum_PayTimeUp: @ 0x02255D88
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, r0
 	mov r4, #0
@@ -5881,10 +5881,10 @@ ov23_func_02255D88: @ 0x02255D88
 .L_02255D98:
 	ldr r8, [r5, r4, lsl #2]
 	mov r0, r8
-	bl ov23_func_02253B18
+	bl ColosseumMonster_GetBettor
 	mov r7, r0
 	mov r0, r8
-	bl ov23_func_02253B10
+	bl ColosseumMonster_GetDefeated
 	cmp r0, #1
 	addne r0, r7, #0x100
 	ldrshne r1, [r0, #0xbe]

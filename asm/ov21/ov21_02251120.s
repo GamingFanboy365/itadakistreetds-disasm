@@ -46,7 +46,7 @@ SceneCasino2_Init: @ 0x02251154
 	ldr r4, [r0]
 	mov r0, r4
 	bl ext_arm_022091C4
-	bl ov21_func_022514B4
+	bl SceneCasino2_SetVramBanks
 	mov r0, #1
 	mov r1, #0
 	bl ObjVram_SetNextOffset
@@ -104,7 +104,7 @@ SceneCasino2_Init: @ 0x02251154
 	str r2, [r1, #0xf0]
 	cmp r3, #0xc
 	blo .L_02251258
-	bl ov21_func_02251B1C
+	bl Amida_BuildRandomLayout
 	bl func_0203060C
 	mvn r0, #0xc7
 	add r1, r0, #0x96
@@ -146,7 +146,7 @@ SceneCasino2_Init: @ 0x02251154
 	ldr r0, ov21_data_0225149C
 	ldr r0, [r0]
 	add r0, r0, #0x1c
-	bl ov21_func_02251708
+	bl SceneCasino2_LoadGfx
 	bl ov21_func_022521F0
 	mov r0, #1
 	str r0, [sp]
@@ -271,7 +271,7 @@ ov21_data_022514A0: @ 0x022514A0
 	.word 0x0219F900
 	.global ov21_data_022514A4
 ov21_data_022514A4: @ 0x022514A4
-	.word ov21_func_022519B4
+	.word SceneCasino2_LoadPalettes
 	.global ov21_data_022514A8
 ov21_data_022514A8: @ 0x022514A8
 	.word 0x0219CEF0
@@ -282,8 +282,8 @@ ov21_data_022514AC: @ 0x022514AC
 ov21_data_022514B0: @ 0x022514B0
 	.word 0x021BA724
 
-	arm_func_start ov21_func_022514B4
-ov21_func_022514B4: @ 0x022514B4
+	arm_func_start SceneCasino2_SetVramBanks
+SceneCasino2_SetVramBanks: @ 0x022514B4
 	push {r3, r4, r5, lr}
 	bl Vram_DisableAllBanks
 	ldr r0, ov21_data_022516F4
@@ -444,8 +444,8 @@ ov21_data_02251700: @ 0x02251700
 ov21_data_02251704: @ 0x02251704
 	.word 0x00008004
 
-	arm_func_start ov21_func_02251708
-ov21_func_02251708: @ 0x02251708
+	arm_func_start SceneCasino2_LoadGfx
+SceneCasino2_LoadGfx: @ 0x02251708
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r1, ov21_data_02251960
 	mov r8, r0
@@ -666,8 +666,8 @@ ov21_data_022519AC: @ 0x022519AC
 ov21_data_022519B0: @ 0x022519B0
 	.word 0x02256F48
 
-	arm_func_start ov21_func_022519B4
-ov21_func_022519B4: @ 0x022519B4
+	arm_func_start SceneCasino2_LoadPalettes
+SceneCasino2_LoadPalettes: @ 0x022519B4
 	push {r3, lr}
 	ldr r0, ov21_data_022519D4
 	ldr r1, ov21_data_022519D8
@@ -781,8 +781,8 @@ ov21_data_02251B14: @ 0x02251B14
 ov21_data_02251B18: @ 0x02251B18
 	.word 0x02256BF4
 
-	arm_func_start ov21_func_02251B1C
-ov21_func_02251B1C: @ 0x02251B1C
+	arm_func_start Amida_BuildRandomLayout
+Amida_BuildRandomLayout: @ 0x02251B1C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	ldr r2, ov21_data_02251D00
@@ -1457,15 +1457,15 @@ SceneCasino2_Update: @ 0x0225234C
 	b .L_02252420
 .L_02252400:
 	add r0, sp, #0xc
-	bl ov21_func_02252D34
+	bl Amida_ReadMsgKeys
 	b .L_02252420
 .L_0225240C:
 	add r0, sp, #0xc
-	bl ov21_func_02252ADC
+	bl Amida_ReadPipeKeys
 	b .L_02252420
 .L_02252418:
 	add r0, sp, #0xc
-	bl ov21_func_02252D34
+	bl Amida_ReadMsgKeys
 .L_02252420:
 	ldr r0, ov21_data_0225295C
 	ldr r2, [sp, #0xc]
@@ -1515,7 +1515,7 @@ SceneCasino2_Update: @ 0x0225234C
 	bl ext_arm_02208AEC
 	cmp r0, #0
 	beq .L_02252844
-	bl ov21_func_02252CBC
+	bl Amida_ShowWelcome
 	ldr r0, ov21_data_02252960
 	mov r1, #0x5a
 	ldr r0, [r0]
@@ -1528,9 +1528,9 @@ SceneCasino2_Update: @ 0x0225234C
 	str r1, [r0, #4]
 	b .L_02252844
 .L_022524E0:
-	bl ov21_func_02252990
+	bl Amida_UpdateObjects
 	add r0, sp, #8
-	bl ov21_func_02252ECC
+	bl Amida_UpdateIntroMsgs
 	cmp r0, #0
 	beq .L_02252844
 	ldr r0, ov21_data_02252968
@@ -1545,7 +1545,7 @@ SceneCasino2_Update: @ 0x0225234C
 	str r1, [r0, #4]
 	b .L_02252844
 .L_02252520:
-	bl ov21_func_02252990
+	bl Amida_UpdateObjects
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
@@ -1580,8 +1580,8 @@ SceneCasino2_Update: @ 0x0225234C
 	b .L_02252844
 .L_022525A4:
 	add r0, sp, #8
-	bl ov21_func_02252BB4
-	bl ov21_func_02252990
+	bl Amida_HandlePipeChoice
+	bl Amida_UpdateObjects
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
@@ -1618,7 +1618,7 @@ SceneCasino2_Update: @ 0x0225234C
 	str r2, [r0, #4]
 	b .L_02252844
 .L_0225263C:
-	bl ov21_func_02252990
+	bl Amida_UpdateObjects
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
@@ -1631,8 +1631,8 @@ SceneCasino2_Update: @ 0x0225234C
 	str r1, [r0, #4]
 	b .L_02252844
 .L_0225266C:
-	bl ov21_func_02252990
-	bl ov21_func_02252A7C
+	bl Amida_UpdateObjects
+	bl Amida_UpdateScroll
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
@@ -1686,7 +1686,7 @@ SceneCasino2_Update: @ 0x0225234C
 	str r1, [r0, #4]
 	b .L_02252844
 .L_02252740:
-	bl ov21_func_02252990
+	bl Amida_UpdateObjects
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
@@ -1717,7 +1717,7 @@ SceneCasino2_Update: @ 0x0225234C
 	mov r1, #0
 	ldr r0, [r0]
 	str r1, [r0, #0x14]
-	bl ov21_func_02253160
+	bl Amida_ShowResultMsg
 	ldr r0, ov21_data_02252960
 	mov r1, #0x5a
 	ldr r0, [r0]
@@ -1731,7 +1731,7 @@ SceneCasino2_Update: @ 0x0225234C
 	b .L_02252844
 .L_022527E8:
 	add r0, sp, #8
-	bl ov21_func_022530E8
+	bl Amida_UpdateResultMsgs
 	cmp r0, #0
 	beq .L_02252844
 	ldr r0, ov21_data_02252968
@@ -1739,7 +1739,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02255CF4
+	bl Amida_GivePrize
 	ldr r0, ov21_data_02252960
 	mov r1, #8
 	ldr r0, [r0]
@@ -1820,8 +1820,8 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, [r1]
 	add r0, r0, #1
 	str r0, [r1]
-	bl ov21_func_022534B0
-	bl ov21_func_02253568
+	bl Amida_BlinkPipeCursor
+	bl Amida_DrawSprites
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov21_data_02252950
@@ -1873,8 +1873,8 @@ ov21_data_02252988: @ 0x02252988
 ov21_data_0225298C: @ 0x0225298C
 	.word 0x021A5140
 
-	arm_func_start ov21_func_02252990
-ov21_func_02252990: @ 0x02252990
+	arm_func_start Amida_UpdateObjects
+Amida_UpdateObjects: @ 0x02252990
 	push {r4, r5, r6, lr}
 	mov r4, #0
 .L_02252998:
@@ -1946,8 +1946,8 @@ ov21_func_02252990: @ 0x02252990
 ov21_data_02252A78: @ 0x02252A78
 	.word 0x02256FC0
 
-	arm_func_start ov21_func_02252A7C
-ov21_func_02252A7C: @ 0x02252A7C
+	arm_func_start Amida_UpdateScroll
+Amida_UpdateScroll: @ 0x02252A7C
 	ldr r0, ov21_data_02252AD8
 	ldr r1, [r0]
 	ldr r0, [r1, #0x58]
@@ -1975,8 +1975,8 @@ ov21_func_02252A7C: @ 0x02252A7C
 ov21_data_02252AD8: @ 0x02252AD8
 	.word 0x02256FC0
 
-	arm_func_start ov21_func_02252ADC
-ov21_func_02252ADC: @ 0x02252ADC
+	arm_func_start Amida_ReadPipeKeys
+Amida_ReadPipeKeys: @ 0x02252ADC
 	push {r3, r4, r5, lr}
 	ldr r2, ov21_data_02252BA8
 	mov r4, r0
@@ -2039,8 +2039,8 @@ ov21_data_02252BAC: @ 0x02252BAC
 ov21_data_02252BB0: @ 0x02252BB0
 	.word 0x02228CD8
 
-	arm_func_start ov21_func_02252BB4
-ov21_func_02252BB4: @ 0x02252BB4
+	arm_func_start Amida_HandlePipeChoice
+Amida_HandlePipeChoice: @ 0x02252BB4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
@@ -2052,7 +2052,7 @@ ov21_func_02252BB4: @ 0x02252BB4
 	ldr r0, [r0]
 	sub r1, r1, #2
 	add r0, r0, #8
-	bl ov21_func_02253484
+	bl Amida_WrapPipeIndex
 	mov r0, #0x93
 	bl Snd_PlaySe
 	ldr r0, ov21_data_02252CB4
@@ -2068,7 +2068,7 @@ ov21_func_02252BB4: @ 0x02252BB4
 	str r1, [r4]
 	ldr r0, [r0]
 	add r0, r0, #8
-	bl ov21_func_02253484
+	bl Amida_WrapPipeIndex
 	mov r0, #0x93
 	bl Snd_PlaySe
 	ldr r0, ov21_data_02252CB4
@@ -2097,7 +2097,7 @@ ov21_func_02252BB4: @ 0x02252BB4
 	mla r2, r3, r0, r2
 	ldr r0, [r4, #0x18]
 	asr r1, r1, #0x18
-	bl ov21_func_02253E30
+	bl Amida_SetChosenPipe
 	ldr r1, ov21_data_02252CB4
 	ldr r0, ov21_data_02252CB8
 	ldr r1, [r1]
@@ -2114,8 +2114,8 @@ ov21_data_02252CB4: @ 0x02252CB4
 ov21_data_02252CB8: @ 0x02252CB8
 	.word 0x021BA25C
 
-	arm_func_start ov21_func_02252CBC
-ov21_func_02252CBC: @ 0x02252CBC
+	arm_func_start Amida_ShowWelcome
+Amida_ShowWelcome: @ 0x02252CBC
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov21_data_02252D24
@@ -2155,8 +2155,8 @@ ov21_data_02252D2C: @ 0x02252D2C
 ov21_data_02252D30: @ 0x02252D30
 	.word 0x021BA25C
 
-	arm_func_start ov21_func_02252D34
-ov21_func_02252D34: @ 0x02252D34
+	arm_func_start Amida_ReadMsgKeys
+Amida_ReadMsgKeys: @ 0x02252D34
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov21_data_02252EBC
@@ -2273,8 +2273,8 @@ ov21_data_02252EC4: @ 0x02252EC4
 ov21_data_02252EC8: @ 0x02252EC8
 	.word 0x00005001
 
-	arm_func_start ov21_func_02252ECC
-ov21_func_02252ECC: @ 0x02252ECC
+	arm_func_start Amida_UpdateIntroMsgs
+Amida_UpdateIntroMsgs: @ 0x02252ECC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r1, ov21_data_022530D4
@@ -2428,8 +2428,8 @@ ov21_data_022530E0: @ 0x022530E0
 ov21_data_022530E4: @ 0x022530E4
 	.word 0x02228CD8
 
-	arm_func_start ov21_func_022530E8
-ov21_func_022530E8: @ 0x022530E8
+	arm_func_start Amida_UpdateResultMsgs
+Amida_UpdateResultMsgs: @ 0x022530E8
 	push {r4, lr}
 	ldr r1, ov21_data_02253158
 	mov r4, r0
@@ -2457,7 +2457,7 @@ ov21_func_022530E8: @ 0x022530E8
 	popne {r4, pc}
 	mov r0, #1
 	str r0, [r4]
-	bl ov21_func_02253160
+	bl Amida_ShowResultMsg
 	pop {r4, pc}
 	.global ov21_data_02253158
 ov21_data_02253158: @ 0x02253158
@@ -2466,8 +2466,8 @@ ov21_data_02253158: @ 0x02253158
 ov21_data_0225315C: @ 0x0225315C
 	.word 0x02256FC0
 
-	arm_func_start ov21_func_02253160
-ov21_func_02253160: @ 0x02253160
+	arm_func_start Amida_ShowResultMsg
+Amida_ShowResultMsg: @ 0x02253160
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov21_data_02253458
@@ -2477,7 +2477,7 @@ ov21_func_02253160: @ 0x02253160
 	ldr r0, [r0, #0x18]
 	ldr r5, [r1, #0x188]
 	mov r4, #0
-	bl ov21_func_02253F2C
+	bl Amida_GetPrizeKind
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 .L_02253190:
@@ -2507,7 +2507,7 @@ ov21_func_02253160: @ 0x02253160
 	cmp r0, #0
 	bne .L_02253214
 	ldr r0, [r1, #0x18]
-	bl ov21_func_02253F3C
+	bl Amida_GetCoinCount
 	mov r1, #1
 	str r1, [sp]
 	ldr r2, ov21_data_02253460
@@ -2529,7 +2529,7 @@ ov21_func_02253160: @ 0x02253160
 	movne r4, #1
 	bne .L_02253414
 	ldr r0, [r1, #0x18]
-	bl ov21_func_02253F44
+	bl Amida_CalcCoinPrize
 	mov r2, #1
 	str r2, [sp]
 	ldr r1, ov21_data_02253468
@@ -2712,8 +2712,8 @@ ov21_data_0225347C: @ 0x0225347C
 ov21_data_02253480: @ 0x02253480
 	.word 0x00005039
 
-	arm_func_start ov21_func_02253484
-ov21_func_02253484: @ 0x02253484
+	arm_func_start Amida_WrapPipeIndex
+Amida_WrapPipeIndex: @ 0x02253484
 	ldr r2, [r0]
 	add r1, r2, r1
 	str r1, [r0]
@@ -2726,8 +2726,8 @@ ov21_func_02253484: @ 0x02253484
 	strlt r1, [r0]
 	bx lr
 
-	arm_func_start ov21_func_022534B0
-ov21_func_022534B0: @ 0x022534B0
+	arm_func_start Amida_BlinkPipeCursor
+Amida_BlinkPipeCursor: @ 0x022534B0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov21_data_02253558
 	ldr lr, ov21_data_0225355C
@@ -2786,8 +2786,8 @@ ov21_data_02253560: @ 0x02253560
 ov21_data_02253564: @ 0x02253564
 	.word 0x66666667
 
-	arm_func_start ov21_func_02253568
-ov21_func_02253568: @ 0x02253568
+	arm_func_start Amida_DrawSprites
+Amida_DrawSprites: @ 0x02253568
 	push {r3, r4, r5, lr}
 	ldr r0, ov21_data_022536A4
 	mov r1, #0x80
@@ -3138,7 +3138,7 @@ SceneCasino2_Exit: @ 0x02253818
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0xf0]
-	bl ov21_func_02256AA8
+	bl AmidaItem_Delete
 	subs r5, r5, #1
 	bpl .L_022539E4
 	ldr r0, ov21_data_02253A54
@@ -3443,8 +3443,8 @@ ov21_func_02253DFC: @ 0x02253DFC
 ov21_data_02253E2C: @ 0x02253E2C
 	.word ov21_func_02254104
 
-	arm_func_start ov21_func_02253E30
-ov21_func_02253E30: @ 0x02253E30
+	arm_func_start Amida_SetChosenPipe
+Amida_SetChosenPipe: @ 0x02253E30
 	strb r1, [r0, #0x28]
 	str r2, [r0, #0x2c]
 	bx lr
@@ -3536,22 +3536,22 @@ ov21_func_02253ED0: @ 0x02253ED0
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start ov21_func_02253F2C
-ov21_func_02253F2C: @ 0x02253F2C
+	arm_func_start Amida_GetPrizeKind
+Amida_GetPrizeKind: @ 0x02253F2C
 	ldr ip, ov21_data_02253F38
 	ldr r0, [r0, #0xbc]
 	bx ip
 	.global ov21_data_02253F38
 ov21_data_02253F38: @ 0x02253F38
-	.word ov21_func_022564D0
+	.word AmidaItem_GetKind
 
-	arm_func_start ov21_func_02253F3C
-ov21_func_02253F3C: @ 0x02253F3C
+	arm_func_start Amida_GetCoinCount
+Amida_GetCoinCount: @ 0x02253F3C
 	ldrsb r0, [r0, #0xc0]
 	bx lr
 
-	arm_func_start ov21_func_02253F44
-ov21_func_02253F44: @ 0x02253F44
+	arm_func_start Amida_CalcCoinPrize
+Amida_CalcCoinPrize: @ 0x02253F44
 	ldr r1, [r0, #0x24]
 	ldrsb r2, [r0, #0xc0]
 	add r0, r1, #0x100
@@ -4217,7 +4217,7 @@ ov21_func_0225473C: @ 0x0225473C
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
-	bl ov21_func_022564D0
+	bl AmidaItem_GetKind
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 .L_02254768:
@@ -5817,8 +5817,8 @@ ov21_func_02255960: @ 0x02255960
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov21_func_02255CF4
-ov21_func_02255CF4: @ 0x02255CF4
+	arm_func_start Amida_GivePrize
+Amida_GivePrize: @ 0x02255CF4
 	push {r4, lr}
 	ldr r1, ov21_data_02255D98
 	mov r2, #0
@@ -5829,7 +5829,7 @@ ov21_func_02255CF4: @ 0x02255CF4
 	mov r4, r0
 	strb r2, [r1, #0x21c]
 	ldr r0, [r4, #0xbc]
-	bl ov21_func_022564D0
+	bl AmidaItem_GetKind
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 .L_02255D28:
@@ -5854,7 +5854,7 @@ ov21_func_02255CF4: @ 0x02255CF4
 	b .L_02255D88
 .L_02255D50:
 	mov r0, r4
-	bl ov21_func_02253F44
+	bl Amida_CalcCoinPrize
 	mov r1, r0
 	ldr r0, [r4, #0x24]
 	bl Player_AddCash
@@ -5901,7 +5901,7 @@ ov21_func_02255DB0: @ 0x02255DB0
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r5
-	bl ov21_func_022564D0
+	bl AmidaItem_GetKind
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 .L_02255DF0:
@@ -6422,8 +6422,8 @@ ov21_func_022564C8: @ 0x022564C8
 	add r0, r0, #8
 	bx lr
 
-	arm_func_start ov21_func_022564D0
-ov21_func_022564D0: @ 0x022564D0
+	arm_func_start AmidaItem_GetKind
+AmidaItem_GetKind: @ 0x022564D0
 	ldrb r0, [r0, #4]
 	bx lr
 
@@ -6888,22 +6888,22 @@ ov21_func_022569D0: @ 0x022569D0
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov21_func_02256AA8
-ov21_func_02256AA8: @ 0x02256AA8
+	arm_func_start AmidaItem_Delete
+AmidaItem_Delete: @ 0x02256AA8
 	push {r4, lr}
 	movs r4, r0
 	popeq {r4, pc}
 	ldr r1, [r4, #0x34]
 	cmp r1, #0
 	beq .L_02256AC4
-	bl ov21_func_02256AD0
+	bl AmidaItem_FreeData
 .L_02256AC4:
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov21_func_02256AD0
-ov21_func_02256AD0: @ 0x02256AD0
+	arm_func_start AmidaItem_FreeData
+AmidaItem_FreeData: @ 0x02256AD0
 	push {r3, lr}
 	ldrb r1, [r0, #4]
 	cmp r1, #8

@@ -5,8 +5,8 @@
 	.section .ov06, "ax"
 
 
-	arm_func_start ov06_func_0224E7A0
-ov06_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map02_OnLoad
+Map02_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -35,8 +35,8 @@ ov06_data_0224E7F4: @ 0x0224E7F4
 ov06_data_0224E7F8: @ 0x0224E7F8
 	.word 0x0224FFBC
 
-	arm_func_start ov06_func_0224E7FC
-ov06_func_0224E7FC: @ 0x0224E7FC
+	arm_func_start Map02_InitModels
+Map02_InitModels: @ 0x0224E7FC
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -269,8 +269,8 @@ ov06_data_0224EB74: @ 0x0224EB74
 ov06_data_0224EB78: @ 0x0224EB78
 	.word 0xFFFFF19A
 
-	arm_func_start ov06_func_0224EB7C
-ov06_func_0224EB7C: @ 0x0224EB7C
+	arm_func_start Map02_LoadTextures
+Map02_LoadTextures: @ 0x0224EB7C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #1
@@ -292,8 +292,8 @@ ov06_func_0224EB7C: @ 0x0224EB7C
 ov06_data_0224EBBC: @ 0x0224EBBC
 	.word 0xFFFFF19A
 
-	arm_func_start ov06_func_0224EBC0
-ov06_func_0224EBC0: @ 0x0224EBC0
+	arm_func_start Map02_FreeModels
+Map02_FreeModels: @ 0x0224EBC0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r1, r6, #0x34
@@ -388,8 +388,8 @@ ov06_func_0224EBC0: @ 0x0224EBC0
 	blo .L_0224ED0C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov06_func_0224ED30
-ov06_func_0224ED30: @ 0x0224ED30
+	arm_func_start Map02_Update
+Map02_Update: @ 0x0224ED30
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x374]
@@ -629,8 +629,8 @@ ov06_func_0224ED30: @ 0x0224ED30
 ov06_data_0224F070: @ 0x0224F070
 	.word 0x02228CD8
 
-	arm_func_start ov06_func_0224F074
-ov06_func_0224F074: @ 0x0224F074
+	arm_func_start Map02_Draw
+Map02_Draw: @ 0x0224F074
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r5, r6, #0x34
@@ -646,8 +646,8 @@ ov06_func_0224F074: @ 0x0224F074
 	blt .L_0224F084
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov06_func_0224F0A8
-ov06_func_0224F0A8: @ 0x0224F0A8
+	arm_func_start Map02_SetTint
+Map02_SetTint: @ 0x0224F0A8
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r2
@@ -2004,17 +2004,17 @@ ov06_func_0224FB54: @ 0x0224FB54
 	.word ov06_func_0224FA60
 	.word 0x00000000
 	.word 0x00000000
-	.word ov06_func_0224F0A8
+	.word Map02_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
 	.word ov06_func_0224F0F8
 	.word ov06_func_0224FB54
-	.word ov06_func_0224E7A0
-	.word ov06_func_0224E7FC
-	.word ov06_func_0224EBC0
-	.word ov06_func_0224ED30
-	.word ov06_func_0224F074
-	.word ov06_func_0224EB7C
+	.word Map02_OnLoad
+	.word Map02_InitModels
+	.word Map02_FreeModels
+	.word Map02_Update
+	.word Map02_Draw
+	.word Map02_LoadTextures
 	.word 0x0205031C
 	.word 0x02050468
 	.word 0x02050610

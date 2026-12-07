@@ -5,8 +5,8 @@
 	.section .ov08, "ax"
 
 
-	arm_func_start ov08_func_0224E7A0
-ov08_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map04_OnLoad
+Map04_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -35,8 +35,8 @@ ov08_data_0224E7F4: @ 0x0224E7F4
 ov08_data_0224E7F8: @ 0x0224E7F8
 	.word 0x0224F190
 
-	arm_func_start ov08_func_0224E7FC
-ov08_func_0224E7FC: @ 0x0224E7FC
+	arm_func_start Map04_InitModels
+Map04_InitModels: @ 0x0224E7FC
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r1, ov08_data_0224E984
 	mov r4, r0
@@ -143,8 +143,8 @@ ov08_data_0224E984: @ 0x0224E984
 ov08_data_0224E988: @ 0x0224E988
 	.word 0x0224EDE0
 
-	arm_func_start ov08_func_0224E98C
-ov08_func_0224E98C: @ 0x0224E98C
+	arm_func_start Map04_LoadTextures
+Map04_LoadTextures: @ 0x0224E98C
 	push {r3, r4, r5, lr}
 	mov r1, #0
 	mov r5, r0
@@ -162,8 +162,8 @@ ov08_func_0224E98C: @ 0x0224E98C
 	blo .L_0224E9AC
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov08_func_0224E9C8
-ov08_func_0224E9C8: @ 0x0224E9C8
+	arm_func_start Map04_FreeModels
+Map04_FreeModels: @ 0x0224E9C8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r1, r6, #0x34
@@ -213,8 +213,8 @@ ov08_func_0224E9C8: @ 0x0224E9C8
 	blo .L_0224EA60
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov08_func_0224EA84
-ov08_func_0224EA84: @ 0x0224EA84
+	arm_func_start Map04_Update
+Map04_Update: @ 0x0224EA84
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x130]
@@ -248,8 +248,8 @@ ov08_func_0224EA84: @ 0x0224EA84
 	bl ov08_func_0224EC18
 	pop {r4, pc}
 
-	arm_func_start ov08_func_0224EB04
-ov08_func_0224EB04: @ 0x0224EB04
+	arm_func_start Map04_Draw
+Map04_Draw: @ 0x0224EB04
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -283,8 +283,8 @@ ov08_func_0224EB04: @ 0x0224EB04
 ov08_data_0224EB78: @ 0x0224EB78
 	.word 0x020AF370
 
-	arm_func_start ov08_func_0224EB7C
-ov08_func_0224EB7C: @ 0x0224EB7C
+	arm_func_start Map04_SetTint
+Map04_SetTint: @ 0x0224EB7C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -986,17 +986,17 @@ ov08_data_0224ED90: @ 0x0224ED90
 	.word 0x0224F5A2
 	.word 0x00000000
 	.word 0x00000000
-	.word ov08_func_0224EB7C
+	.word Map04_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
 	.word 0x02050B20
 	.word 0x02050B24
-	.word ov08_func_0224E7A0
-	.word ov08_func_0224E7FC
-	.word ov08_func_0224E9C8
-	.word ov08_func_0224EA84
-	.word ov08_func_0224EB04
-	.word ov08_func_0224E98C
+	.word Map04_OnLoad
+	.word Map04_InitModels
+	.word Map04_FreeModels
+	.word Map04_Update
+	.word Map04_Draw
+	.word Map04_LoadTextures
 	.word 0x0205031C
 	.word 0x02050468
 	.word 0x02050610

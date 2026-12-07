@@ -5,8 +5,8 @@
 	.section .ov17, "ax"
 
 
-	arm_func_start ov17_func_0224E7A0
-ov17_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map13_OnLoad
+Map13_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -35,8 +35,8 @@ ov17_data_0224E7F4: @ 0x0224E7F4
 ov17_data_0224E7F8: @ 0x0224E7F8
 	.word 0x0224F0E0
 
-	arm_func_start ov17_func_0224E7FC
-ov17_func_0224E7FC: @ 0x0224E7FC
+	arm_func_start Map13_InitModels
+Map13_InitModels: @ 0x0224E7FC
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov17_data_0224E974
 	mov r4, r0
@@ -152,8 +152,8 @@ ov17_data_0224E984: @ 0x0224E984
 ov17_data_0224E988: @ 0x0224E988
 	.word 0x0224F380
 
-	arm_func_start ov17_func_0224E98C
-ov17_func_0224E98C: @ 0x0224E98C
+	arm_func_start Map13_LoadTextures
+Map13_LoadTextures: @ 0x0224E98C
 	push {r3, r4, r5, lr}
 	ldr r3, ov17_data_0224E9C8
 	mov r5, r0
@@ -174,8 +174,8 @@ ov17_func_0224E98C: @ 0x0224E98C
 ov17_data_0224E9C8: @ 0x0224E9C8
 	.word 0xFFFFF19A
 
-	arm_func_start ov17_func_0224E9CC
-ov17_func_0224E9CC: @ 0x0224E9CC
+	arm_func_start Map13_FreeModels
+Map13_FreeModels: @ 0x0224E9CC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r1, r6, #0x34
@@ -215,8 +215,8 @@ ov17_func_0224E9CC: @ 0x0224E9CC
 	blo .L_0224EA3C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov17_func_0224EA60
-ov17_func_0224EA60: @ 0x0224EA60
+	arm_func_start Map13_Update
+Map13_Update: @ 0x0224EA60
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x130]
@@ -243,8 +243,8 @@ ov17_func_0224EA60: @ 0x0224EA60
 	str r0, [r4, #0x158]
 	pop {r4, pc}
 
-	arm_func_start ov17_func_0224EAC4
-ov17_func_0224EAC4: @ 0x0224EAC4
+	arm_func_start Map13_Draw
+Map13_Draw: @ 0x0224EAC4
 	push {r4, lr}
 	sub sp, sp, #0x38
 	mov r4, r0
@@ -336,8 +336,8 @@ ov17_data_0224EBF4: @ 0x0224EBF4
 ov17_data_0224EBF8: @ 0x0224EBF8
 	.word 0x3F19999A
 
-	arm_func_start ov17_func_0224EBFC
-ov17_func_0224EBFC: @ 0x0224EBFC
+	arm_func_start Map13_SetTint
+Map13_SetTint: @ 0x0224EBFC
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r2
@@ -820,17 +820,17 @@ ov17_data_0224EDCC: @ 0x0224EDCC
 	.word 0x0224F2E2
 	.word 0x00000000
 	.word 0x00000000
-	.word ov17_func_0224EBFC
+	.word Map13_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
 	.word 0x02050B20
 	.word 0x02050B24
-	.word ov17_func_0224E7A0
-	.word ov17_func_0224E7FC
-	.word ov17_func_0224E9CC
-	.word ov17_func_0224EA60
-	.word ov17_func_0224EAC4
-	.word ov17_func_0224E98C
+	.word Map13_OnLoad
+	.word Map13_InitModels
+	.word Map13_FreeModels
+	.word Map13_Update
+	.word Map13_Draw
+	.word Map13_LoadTextures
 	.word 0x0205031C
 	.word 0x02050468
 	.word 0x02050610

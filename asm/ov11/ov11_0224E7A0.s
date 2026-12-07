@@ -5,8 +5,8 @@
 	.section .ov11, "ax"
 
 
-	arm_func_start ov11_func_0224E7A0
-ov11_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map07_OnLoad
+Map07_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -35,8 +35,8 @@ ov11_data_0224E7F4: @ 0x0224E7F4
 ov11_data_0224E7F8: @ 0x0224E7F8
 	.word 0x0224ECD0
 
-	arm_func_start ov11_func_0224E7FC
-ov11_func_0224E7FC: @ 0x0224E7FC
+	arm_func_start Map07_InitModels
+Map07_InitModels: @ 0x0224E7FC
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r1, ov11_data_0224E8B0
@@ -95,8 +95,8 @@ ov11_data_0224E8B8: @ 0x0224E8B8
 ov11_data_0224E8BC: @ 0x0224E8BC
 	.word 0xFFFFF429
 
-	arm_func_start ov11_func_0224E8C0
-ov11_func_0224E8C0: @ 0x0224E8C0
+	arm_func_start Map07_LoadTextures
+Map07_LoadTextures: @ 0x0224E8C0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #1
@@ -120,8 +120,8 @@ ov11_data_0224E8FC: @ 0x0224E8FC
 ov11_data_0224E900: @ 0x0224E900
 	.word 0xFFFFF429
 
-	arm_func_start ov11_func_0224E904
-ov11_func_0224E904: @ 0x0224E904
+	arm_func_start Map07_FreeModels
+Map07_FreeModels: @ 0x0224E904
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r1, r6, #0x34
@@ -141,8 +141,8 @@ ov11_func_0224E904: @ 0x0224E904
 	blo .L_0224E924
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov11_func_0224E948
-ov11_func_0224E948: @ 0x0224E948
+	arm_func_start Map07_Update
+Map07_Update: @ 0x0224E948
 	ldr ip, ov11_data_0224E958
 	ldr r1, [r0, #0x88]
 	mov r2, #1
@@ -151,8 +151,8 @@ ov11_func_0224E948: @ 0x0224E948
 ov11_data_0224E958: @ 0x0224E958
 	.word 0x020502B4
 
-	arm_func_start ov11_func_0224E95C
-ov11_func_0224E95C: @ 0x0224E95C
+	arm_func_start Map07_Draw
+Map07_Draw: @ 0x0224E95C
 	ldr ip, ov11_data_0224E96C
 	add r1, r0, #0x34
 	add r2, r0, #0x14
@@ -161,8 +161,8 @@ ov11_func_0224E95C: @ 0x0224E95C
 ov11_data_0224E96C: @ 0x0224E96C
 	.word 0x020500DC
 
-	arm_func_start ov11_func_0224E970
-ov11_func_0224E970: @ 0x0224E970
+	arm_func_start Map07_SetTint
+Map07_SetTint: @ 0x0224E970
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov ip, r2
@@ -508,17 +508,17 @@ ov11_func_0224E970: @ 0x0224E970
 	.word 0x0224EEA8
 	.word 0x00000000
 	.word 0x00000000
-	.word ov11_func_0224E970
+	.word Map07_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
 	.word 0x02050B20
 	.word 0x02050B24
-	.word ov11_func_0224E7A0
-	.word ov11_func_0224E7FC
-	.word ov11_func_0224E904
-	.word ov11_func_0224E948
-	.word ov11_func_0224E95C
-	.word ov11_func_0224E8C0
+	.word Map07_OnLoad
+	.word Map07_InitModels
+	.word Map07_FreeModels
+	.word Map07_Update
+	.word Map07_Draw
+	.word Map07_LoadTextures
 	.word 0x0205031C
 	.word 0x02050468
 	.word 0x02050610

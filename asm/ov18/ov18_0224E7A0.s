@@ -5,8 +5,8 @@
 	.section .ov18, "ax"
 
 
-	arm_func_start ov18_func_0224E7A0
-ov18_func_0224E7A0: @ 0x0224E7A0
+	arm_func_start Map14_OnLoad
+Map14_OnLoad: @ 0x0224E7A0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r5, r2
@@ -35,8 +35,8 @@ ov18_data_0224E7F4: @ 0x0224E7F4
 ov18_data_0224E7F8: @ 0x0224E7F8
 	.word 0x0224EBE0
 
-	arm_func_start ov18_func_0224E7FC
-ov18_func_0224E7FC: @ 0x0224E7FC
+	arm_func_start Map14_InitModels
+Map14_InitModels: @ 0x0224E7FC
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -90,8 +90,8 @@ ov18_data_0224E8B4: @ 0x0224E8B4
 ov18_data_0224E8B8: @ 0x0224E8B8
 	.word 0x00000E3D
 
-	arm_func_start ov18_func_0224E8BC
-ov18_func_0224E8BC: @ 0x0224E8BC
+	arm_func_start Map14_LoadTextures
+Map14_LoadTextures: @ 0x0224E8BC
 	push {r3, r4, r5, lr}
 	ldr r1, ov18_data_0224E8F8
 	mov r5, r0
@@ -112,8 +112,8 @@ ov18_func_0224E8BC: @ 0x0224E8BC
 ov18_data_0224E8F8: @ 0x0224E8F8
 	.word 0x00000E3D
 
-	arm_func_start ov18_func_0224E8FC
-ov18_func_0224E8FC: @ 0x0224E8FC
+	arm_func_start Map14_FreeModels
+Map14_FreeModels: @ 0x0224E8FC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	add r1, r6, #0x34
@@ -138,8 +138,8 @@ ov18_func_0224E8FC: @ 0x0224E8FC
 	blo .L_0224E930
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov18_func_0224E954
-ov18_func_0224E954: @ 0x0224E954
+	arm_func_start Map14_Update
+Map14_Update: @ 0x0224E954
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x94]
@@ -151,8 +151,8 @@ ov18_func_0224E954: @ 0x0224E954
 	bl func_020502B4
 	pop {r4, pc}
 
-	arm_func_start ov18_func_0224E97C
-ov18_func_0224E97C: @ 0x0224E97C
+	arm_func_start Map14_Draw
+Map14_Draw: @ 0x0224E97C
 	ldr ip, ov18_data_0224E98C
 	add r1, r0, #0x34
 	add r2, r0, #0x14
@@ -161,8 +161,8 @@ ov18_func_0224E97C: @ 0x0224E97C
 ov18_data_0224E98C: @ 0x0224E98C
 	.word 0x020500DC
 
-	arm_func_start ov18_func_0224E990
-ov18_func_0224E990: @ 0x0224E990
+	arm_func_start Map14_SetTint
+Map14_SetTint: @ 0x0224E990
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov ip, r2
@@ -444,17 +444,17 @@ ov18_func_0224E990: @ 0x0224E990
 	.word 0x0224EDC8
 	.word 0x00000000
 	.word 0x00000000
-	.word ov18_func_0224E990
+	.word Map14_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
 	.word 0x02050B20
 	.word 0x02050B24
-	.word ov18_func_0224E7A0
-	.word ov18_func_0224E7FC
-	.word ov18_func_0224E8FC
-	.word ov18_func_0224E954
-	.word ov18_func_0224E97C
-	.word ov18_func_0224E8BC
+	.word Map14_OnLoad
+	.word Map14_InitModels
+	.word Map14_FreeModels
+	.word Map14_Update
+	.word Map14_Draw
+	.word Map14_LoadTextures
 	.word 0x0205031C
 	.word 0x02050468
 	.word 0x02050610

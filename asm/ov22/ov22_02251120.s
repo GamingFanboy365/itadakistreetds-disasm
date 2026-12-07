@@ -46,7 +46,7 @@ SceneCasino4_Init: @ 0x02251154
 	ldr r4, [r0]
 	mov r0, r4
 	bl ext_arm_022091C4
-	bl ov22_func_02251440
+	bl SceneCasino4_SetVramBanks
 	mov r0, #1
 	mov r1, #0
 	bl ObjVram_SetNextOffset
@@ -89,8 +89,8 @@ SceneCasino4_Init: @ 0x02251154
 	mov r2, #0x130
 	str r0, [r3]
 	bl MI_CpuFill8
-	bl ov22_func_02251C7C
-	bl ov22_func_02251CD0
+	bl Tarot_CreateCards
+	bl Tarot_ShuffleCards
 	bl func_0203060C
 	mvn r0, #0xc7
 	add r1, r0, #0x96
@@ -115,7 +115,7 @@ SceneCasino4_Init: @ 0x02251154
 	ldr r1, ov22_data_02251430
 	mov r0, r4
 	bl ext_arm_0220923C
-	bl ov22_func_022516BC
+	bl SceneCasino4_LoadGfx
 	mov r0, #1
 	str r0, [sp]
 	ldr r1, ov22_data_02251434
@@ -239,7 +239,7 @@ ov22_data_0225142C: @ 0x0225142C
 	.word 0x0219F900
 	.global ov22_data_02251430
 ov22_data_02251430: @ 0x02251430
-	.word ov22_func_02251B94
+	.word SceneCasino4_LoadPalettes
 	.global ov22_data_02251434
 ov22_data_02251434: @ 0x02251434
 	.word 0x0219CEF0
@@ -250,8 +250,8 @@ ov22_data_02251438: @ 0x02251438
 ov22_data_0225143C: @ 0x0225143C
 	.word 0x021BA724
 
-	arm_func_start ov22_func_02251440
-ov22_func_02251440: @ 0x02251440
+	arm_func_start SceneCasino4_SetVramBanks
+SceneCasino4_SetVramBanks: @ 0x02251440
 	push {r3, lr}
 	bl Vram_DisableAllBanks
 	ldr r0, ov22_data_022516A8
@@ -422,8 +422,8 @@ ov22_data_022516B4: @ 0x022516B4
 ov22_data_022516B8: @ 0x022516B8
 	.word 0x04000008
 
-	arm_func_start ov22_func_022516BC
-ov22_func_022516BC: @ 0x022516BC
+	arm_func_start SceneCasino4_LoadGfx
+SceneCasino4_LoadGfx: @ 0x022516BC
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x48
 	bl G2_GetBG0CharPtr
@@ -776,8 +776,8 @@ ov22_data_02251B8C: @ 0x02251B8C
 ov22_data_02251B90: @ 0x02251B90
 	.word 0x02256128
 
-	arm_func_start ov22_func_02251B94
-ov22_func_02251B94: @ 0x02251B94
+	arm_func_start SceneCasino4_LoadPalettes
+SceneCasino4_LoadPalettes: @ 0x02251B94
 	push {r4, lr}
 	ldr r0, ov22_data_02251C48
 	ldr r2, ov22_data_02251C4C
@@ -864,15 +864,15 @@ ov22_data_02251C74: @ 0x02251C74
 ov22_data_02251C78: @ 0x02251C78
 	.word 0x00002DF1
 
-	arm_func_start ov22_func_02251C7C
-ov22_func_02251C7C: @ 0x02251C7C
+	arm_func_start Tarot_CreateCards
+Tarot_CreateCards: @ 0x02251C7C
 	push {r4, r5, r6, lr}
 	ldr r6, ov22_data_02251CC8
 	ldr r4, ov22_data_02251CCC
 	mov r5, #0
 .L_02251C8C:
 	mov r0, r6
-	bl ov22_func_02253FEC
+	bl TarotCard_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0x28]
@@ -880,7 +880,7 @@ ov22_func_02251C7C: @ 0x02251C7C
 	add r0, r1, r5, lsl #2
 	ldr r0, [r0, #0x28]
 	add r1, r1, #0x118
-	bl ov22_func_02254058
+	bl TarotCard_SetTargetBuf
 	add r5, r5, #1
 	cmp r5, #0xd
 	add r6, r6, #0x34
@@ -893,8 +893,8 @@ ov22_data_02251CC8: @ 0x02251CC8
 ov22_data_02251CCC: @ 0x02251CCC
 	.word 0x02256200
 
-	arm_func_start ov22_func_02251CD0
-ov22_func_02251CD0: @ 0x02251CD0
+	arm_func_start Tarot_ShuffleCards
+Tarot_ShuffleCards: @ 0x02251CD0
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x34
 	mov r6, #0
@@ -907,7 +907,7 @@ ov22_func_02251CD0: @ 0x02251CD0
 	ldr r0, [r8]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	cmp r0, #0
 	ldr r0, [r8]
 	add r0, r0, r5, lsl #2
@@ -918,7 +918,7 @@ ov22_func_02251CD0: @ 0x02251CD0
 	b .L_02251D44
 .L_02251D20:
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	cmp r0, #1
 	bne .L_02251D44
 	ldr r0, [r8]
@@ -989,7 +989,7 @@ ov22_func_02251CD0: @ 0x02251CD0
 	mov r1, r6
 	mov r0, r7
 	mov r2, r4
-	bl ov22_func_0225411C
+	bl TarotCard_SetPos
 	mov r0, r7
 	bl ov22_func_022541E4
 	add r8, r8, #1
@@ -1017,7 +1017,7 @@ ov22_func_02251CD0: @ 0x02251CD0
 	ldr r0, [r8, sb, lsl #2]
 	add r1, r1, #0x30
 	add r2, r2, #0x4e
-	bl ov22_func_0225412C
+	bl TarotCard_SetTarget
 	add sb, sb, #1
 	cmp sb, #8
 	blo .L_02251E64
@@ -1179,23 +1179,23 @@ SceneCasino4_Update: @ 0x02251FB0
 	b .L_022520BC
 .L_02252088:
 	add r0, sp, #0x18
-	bl ov22_func_02252E68
+	bl Tarot_ReadMsgKeys
 	b .L_022520C4
 .L_02252094:
 	add r0, sp, #0x18
 	add r1, sp, #0x14
-	bl ov22_func_02252824
+	bl Tarot_ReadCardKeys
 	b .L_022520C4
 .L_022520A4:
 	ldr r0, [r1, #0x64]
 	cmp r0, #0
 	beq .L_022520C4
 	add r1, sp, #0x18
-	bl ov22_func_02254CEC
+	bl Tarot_ReadRevealKeys
 	b .L_022520C4
 .L_022520BC:
 	add r0, sp, #0x18
-	bl ov22_func_02253278
+	bl Tarot_ReadAdvanceKeys
 .L_022520C4:
 	ldr r0, ov22_data_02252764
 	ldr r2, [sp, #0x18]
@@ -1293,7 +1293,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	str r3, [r2, #0x24]
 	ldr r0, [r0]
 	str r1, [r0, #0x20]
-	bl ov22_func_02253168
+	bl Tarot_ShowIntroMsg
 	ldr r0, ov22_data_02252768
 	mov r1, #0x5a
 	ldr r0, [r0]
@@ -1307,7 +1307,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	b .L_0225263C
 .L_02252234:
 	add r0, sp, #0x10
-	bl ov22_func_02253064
+	bl Tarot_UpdateIntroMsgs
 	cmp r0, #0
 	beq .L_0225263C
 	mov r1, r4
@@ -1335,7 +1335,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r6, [r4]
 	add r0, r6, r5, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	ldr r1, [r6, #0x18]
 	cmp r1, r0
 	bne .L_022522BC
@@ -1352,7 +1352,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	str r1, [r0, #8]
 	b .L_0225263C
 .L_022522DC:
-	bl ov22_func_02253D18
+	bl Tarot_BrightenSub
 	bl ov22_func_02252794
 	cmp r0, #0
 	beq .L_0225263C
@@ -1401,30 +1401,30 @@ SceneCasino4_Update: @ 0x02251FB0
 .L_02252394:
 	add r0, sp, #0x10
 	add r1, sp, #0xc
-	bl ov22_func_02252924
+	bl Tarot_HandleCardCmd
 	b .L_0225263C
 .L_022523A4:
 	ldr r0, [r1, #0x64]
 	bl ov22_func_022541C8
 	cmp r0, #0
 	beq .L_022523B8
-	bl ov22_func_02253CD4
+	bl Tarot_DarkenSub
 .L_022523B8:
 	ldr r0, ov22_data_02252768
 	add r1, sp, #0x10
 	ldr r0, [r0]
 	ldr r0, [r0, #0x64]
-	bl ov22_func_02254E14
+	bl Tarot_HandleRevealCmd
 	ldr r0, ov22_data_02252768
 	ldr r0, [r0]
 	ldr r0, [r0, #0x64]
-	bl ov22_func_022541D0
+	bl TarotCard_IsIdle
 	cmp r0, #0
 	beq .L_0225263C
 	ldr r0, ov22_data_02252768
 	ldr r0, [r0]
 	ldr r0, [r0, #0x64]
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	ldr r1, ov22_data_02252768
 	mov r4, r0
 	ldr r1, [r1]
@@ -1452,7 +1452,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	cmp r0, #0
 	bne .L_02252474
 	ldr r0, [r4]
@@ -1523,7 +1523,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, [r0]
 	mvn r1, #0
 	str r1, [r0, #0x24]
-	bl ov22_func_022533B0
+	bl Tarot_ShowEndMsg
 	mov r0, r4
 	ldr r0, [r0]
 	mov r1, #0x5a
@@ -1537,7 +1537,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	b .L_0225263C
 .L_02252594:
 	add r0, sp, #0x10
-	bl ov22_func_02253330
+	bl Tarot_UpdateEndMsgs
 	cmp r0, #0
 	beq .L_0225263C
 	ldr r0, ov22_data_02252778
@@ -1564,7 +1564,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	str r1, [r0, #8]
 	b .L_0225263C
 .L_02252600:
-	bl ov22_func_02253BCC
+	bl Tarot_StepFadeOut
 	cmp r0, #0
 	beq .L_0225263C
 	bl ov22_func_02251F40
@@ -1600,7 +1600,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254274
+	bl TarotCard_Update
 	add r5, r5, #1
 	cmp r5, #0xd
 	blo .L_02252674
@@ -1646,7 +1646,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	bl BgMap_CopyRect
 	ldr r0, ov22_data_02252778
 	bl CasinoWin_Update
-	bl ov22_func_0225343C
+	bl Tarot_DrawSprites
 	ldr r0, ov22_data_02252768
 	ldr r1, [r0]
 	ldr r0, [r1]
@@ -1709,7 +1709,7 @@ ov22_func_02252794: @ 0x02252794
 	ldr r0, [r4]
 	add r0, r0, r5, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_022541D0
+	bl TarotCard_IsIdle
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -1748,8 +1748,8 @@ ov22_func_022527D4: @ 0x022527D4
 ov22_data_02252820: @ 0x02252820
 	.word 0x02256200
 
-	arm_func_start ov22_func_02252824
-ov22_func_02252824: @ 0x02252824
+	arm_func_start Tarot_ReadCardKeys
+Tarot_ReadCardKeys: @ 0x02252824
 	push {r3, r4, r5, lr}
 	ldr r2, ov22_data_02252918
 	ldr r3, ov22_data_0225291C
@@ -1789,14 +1789,14 @@ ov22_func_02252824: @ 0x02252824
 	movne r0, #0x15
 	strne r0, [r5]
 	popne {r3, r4, r5, pc}
-	bl ov22_func_02253F78
+	bl Tarot_IsHumanTouching
 	cmp r0, #0
 	beq .L_022528E4
 	ldr r2, ov22_data_02252920
 	mov r0, r5
 	ldrh r1, [r2, #0x10]
 	ldrh r2, [r2, #0x12]
-	bl ov22_func_02252C04
+	bl Tarot_HitTestCards
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
 .L_022528E4:
@@ -1823,8 +1823,8 @@ ov22_data_0225291C: @ 0x0225291C
 ov22_data_02252920: @ 0x02252920
 	.word 0x0219C6F4
 
-	arm_func_start ov22_func_02252924
-ov22_func_02252924: @ 0x02252924
+	arm_func_start Tarot_HandleCardCmd
+Tarot_HandleCardCmd: @ 0x02252924
 	push {r3, lr}
 	ldr r2, [r0]
 	cmp r2, #0xa
@@ -1877,7 +1877,7 @@ ov22_func_02252924: @ 0x02252924
 	ldr r0, [r0, #0x12c]
 	mov r2, r1
 	bl func_020AE6C4
-	bl ov22_func_02252D50
+	bl Tarot_PickCard
 	pop {r3, pc}
 	.global ov22_data_022529E8
 ov22_data_022529E8: @ 0x022529E8
@@ -1921,21 +1921,21 @@ ov22_func_022529EC: @ 0x022529EC
 	ldr r0, [r0, #0x28]
 	ldr r1, [r2, #0xc]
 	ldr r2, [r2, #0x10]
-	bl ov22_func_02254178
+	bl TarotCard_HitTest
 	cmp r0, #0
 	beq .L_02252AE0
 	ldr r0, ov22_data_02252AF4
 	ldr r0, [r0]
 	add r0, r0, r7, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254144
+	bl TarotCard_GetX
 	ldr r1, ov22_data_02252AF4
 	ldr r2, [r1]
 	str r0, [r2, #0xc]
 	ldr r0, [r1]
 	add r0, r0, r7, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_0225414C
+	bl TarotCard_GetY
 	ldr r1, ov22_data_02252AF4
 	ldr r2, [r1]
 	str r0, [r2, #0x10]
@@ -1998,21 +1998,21 @@ ov22_func_02252AF8: @ 0x02252AF8
 	ldr r0, [r0, #0x28]
 	ldr r1, [r2, #0xc]
 	ldr r2, [r2, #0x10]
-	bl ov22_func_02254178
+	bl TarotCard_HitTest
 	cmp r0, #0
 	beq .L_02252BEC
 	ldr r0, ov22_data_02252C00
 	ldr r0, [r0]
 	add r0, r0, r7, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254144
+	bl TarotCard_GetX
 	ldr r1, ov22_data_02252C00
 	ldr r2, [r1]
 	str r0, [r2, #0xc]
 	ldr r0, [r1]
 	add r0, r0, r7, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_0225414C
+	bl TarotCard_GetY
 	ldr r1, ov22_data_02252C00
 	ldr r2, [r1]
 	str r0, [r2, #0x10]
@@ -2037,8 +2037,8 @@ ov22_func_02252AF8: @ 0x02252AF8
 ov22_data_02252C00: @ 0x02252C00
 	.word 0x02256200
 
-	arm_func_start ov22_func_02252C04
-ov22_func_02252C04: @ 0x02252C04
+	arm_func_start Tarot_HitTestCards
+Tarot_HitTestCards: @ 0x02252C04
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r6, ov22_data_02252C90
 	mov r5, r0
@@ -2051,7 +2051,7 @@ ov22_func_02252C04: @ 0x02252C04
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x28]
 	mov r2, r7
-	bl ov22_func_02254178
+	bl TarotCard_HitTest
 	cmp r0, #0
 	beq .L_02252C7C
 	ldr r0, ov22_data_02252C90
@@ -2096,7 +2096,7 @@ ov22_func_02252C94: @ 0x02252C94
 	ldr r0, [r0, #0x12c]
 	mov r2, r1
 	bl func_020AE6C4
-	bl ov22_func_02252D50
+	bl Tarot_PickCard
 	pop {r4, pc}
 .L_02252CD0:
 	cmp r2, #0xc
@@ -2107,14 +2107,14 @@ ov22_func_02252C94: @ 0x02252C94
 	ldr r0, [r1]
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254144
+	bl TarotCard_GetX
 	ldr r1, ov22_data_02252D4C
 	ldr r2, [r1]
 	str r0, [r2, #0xc]
 	ldr r0, [r1]
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_0225414C
+	bl TarotCard_GetY
 	ldr r1, ov22_data_02252D4C
 	mov r3, #0x14
 	ldr r2, [r1]
@@ -2134,8 +2134,8 @@ ov22_func_02252C94: @ 0x02252C94
 ov22_data_02252D4C: @ 0x02252D4C
 	.word 0x02256200
 
-	arm_func_start ov22_func_02252D50
-ov22_func_02252D50: @ 0x02252D50
+	arm_func_start Tarot_PickCard
+Tarot_PickCard: @ 0x02252D50
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	ldr r5, ov22_data_02252E5C
@@ -2146,7 +2146,7 @@ ov22_func_02252D50: @ 0x02252D50
 	ldr r0, [r0, #0x28]
 	ldr r1, [r2, #0xc]
 	ldr r2, [r2, #0x10]
-	bl ov22_func_02254178
+	bl TarotCard_HitTest
 	cmp r0, #0
 	beq .L_02252E48
 	ldr r0, ov22_data_02252E5C
@@ -2154,7 +2154,7 @@ ov22_func_02252D50: @ 0x02252D50
 	add r0, r0, r4, lsl #2
 	ldr r5, [r0, #0x28]
 	mov r0, r5
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	ldr r1, ov22_data_02252E5C
 	ldr r2, [r1]
 	add r0, r2, r0, lsl #2
@@ -2166,7 +2166,7 @@ ov22_func_02252D50: @ 0x02252D50
 	ldr r0, [r1]
 	ldr r5, [r0, #0x64]
 	mov r0, r5
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	ldr r2, ov22_data_02252E5C
 	mov r1, r5
 	ldr r2, [r2]
@@ -2215,8 +2215,8 @@ ov22_data_02252E60: @ 0x02252E60
 ov22_data_02252E64: @ 0x02252E64
 	.word 0x0219CEF0
 
-	arm_func_start ov22_func_02252E68
-ov22_func_02252E68: @ 0x02252E68
+	arm_func_start Tarot_ReadMsgKeys
+Tarot_ReadMsgKeys: @ 0x02252E68
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov22_data_02253054
@@ -2257,7 +2257,7 @@ ov22_func_02252E68: @ 0x02252E68
 	bl func_020AE6C4
 	pop {r4, pc}
 .L_02252F00:
-	bl ov22_func_02253F78
+	bl Tarot_IsHumanTouching
 	cmp r0, #0
 	beq .L_02252F30
 	ldr r0, ov22_data_0225305C
@@ -2310,7 +2310,7 @@ ov22_func_02252E68: @ 0x02252E68
 	str r0, [r4]
 	pop {r4, pc}
 .L_02252FC4:
-	bl ov22_func_02253F78
+	bl Tarot_IsHumanTouching
 	cmp r0, #0
 	beq .L_02252FF4
 	ldr r0, ov22_data_0225305C
@@ -2361,8 +2361,8 @@ ov22_data_0225305C: @ 0x0225305C
 ov22_data_02253060: @ 0x02253060
 	.word 0x00005001
 
-	arm_func_start ov22_func_02253064
-ov22_func_02253064: @ 0x02253064
+	arm_func_start Tarot_UpdateIntroMsgs
+Tarot_UpdateIntroMsgs: @ 0x02253064
 	push {r3, r4, r5, lr}
 	ldr r1, ov22_data_0225315C
 	mov r5, r0
@@ -2428,7 +2428,7 @@ ov22_func_02253064: @ 0x02253064
 	cmp r4, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
-	bl ov22_func_02253168
+	bl Tarot_ShowIntroMsg
 	pop {r3, r4, r5, pc}
 	.global ov22_data_0225315C
 ov22_data_0225315C: @ 0x0225315C
@@ -2440,8 +2440,8 @@ ov22_data_02253160: @ 0x02253160
 ov22_data_02253164: @ 0x02253164
 	.word 0x00005001
 
-	arm_func_start ov22_func_02253168
-ov22_func_02253168: @ 0x02253168
+	arm_func_start Tarot_ShowIntroMsg
+Tarot_ShowIntroMsg: @ 0x02253168
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r1, ov22_data_02253264
@@ -2523,8 +2523,8 @@ ov22_data_02253270: @ 0x02253270
 ov22_data_02253274: @ 0x02253274
 	.word 0x021BA25C
 
-	arm_func_start ov22_func_02253278
-ov22_func_02253278: @ 0x02253278
+	arm_func_start Tarot_ReadAdvanceKeys
+Tarot_ReadAdvanceKeys: @ 0x02253278
 	push {r4, lr}
 	ldr r1, ov22_data_02253324
 	mov r4, r0
@@ -2551,7 +2551,7 @@ ov22_func_02253278: @ 0x02253278
 	movne r0, #0x17
 	strne r0, [r4]
 	popne {r4, pc}
-	bl ov22_func_02253F78
+	bl Tarot_IsHumanTouching
 	cmp r0, #0
 	movne r0, #0x17
 	strne r0, [r4]
@@ -2579,8 +2579,8 @@ ov22_data_02253328: @ 0x02253328
 ov22_data_0225332C: @ 0x0225332C
 	.word 0x02256200
 
-	arm_func_start ov22_func_02253330
-ov22_func_02253330: @ 0x02253330
+	arm_func_start Tarot_UpdateEndMsgs
+Tarot_UpdateEndMsgs: @ 0x02253330
 	push {r3, r4, r5, lr}
 	ldr r1, ov22_data_022533A8
 	mov r5, r0
@@ -2610,7 +2610,7 @@ ov22_func_02253330: @ 0x02253330
 	cmp r4, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
-	bl ov22_func_022533B0
+	bl Tarot_ShowEndMsg
 	pop {r3, r4, r5, pc}
 	.global ov22_data_022533A8
 ov22_data_022533A8: @ 0x022533A8
@@ -2619,8 +2619,8 @@ ov22_data_022533A8: @ 0x022533A8
 ov22_data_022533AC: @ 0x022533AC
 	.word 0x02256200
 
-	arm_func_start ov22_func_022533B0
-ov22_func_022533B0: @ 0x022533B0
+	arm_func_start Tarot_ShowEndMsg
+Tarot_ShowEndMsg: @ 0x022533B0
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r0, ov22_data_0225342C
@@ -2665,8 +2665,8 @@ ov22_data_02253434: @ 0x02253434
 ov22_data_02253438: @ 0x02253438
 	.word 0x021BA25C
 
-	arm_func_start ov22_func_0225343C
-ov22_func_0225343C: @ 0x0225343C
+	arm_func_start Tarot_DrawSprites
+Tarot_DrawSprites: @ 0x0225343C
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r0, ov22_data_022537F8
@@ -3233,8 +3233,8 @@ ov22_data_02253BC4: @ 0x02253BC4
 ov22_data_02253BC8: @ 0x02253BC8
 	.word 0x0219CEA0
 
-	arm_func_start ov22_func_02253BCC
-ov22_func_02253BCC: @ 0x02253BCC
+	arm_func_start Tarot_StepFadeOut
+Tarot_StepFadeOut: @ 0x02253BCC
 	push {r3, lr}
 	ldr r1, ov22_data_02253C48
 	mvn r0, #0xf
@@ -3322,8 +3322,8 @@ ov22_data_02253CCC: @ 0x02253CCC
 ov22_data_02253CD0: @ 0x02253CD0
 	.word 0x04000052
 
-	arm_func_start ov22_func_02253CD4
-ov22_func_02253CD4: @ 0x02253CD4
+	arm_func_start Tarot_DarkenSub
+Tarot_DarkenSub: @ 0x02253CD4
 	push {r3, lr}
 	ldr r1, ov22_data_02253D10
 	mvn r0, #9
@@ -3346,8 +3346,8 @@ ov22_data_02253D10: @ 0x02253D10
 ov22_data_02253D14: @ 0x02253D14
 	.word 0x04001050
 
-	arm_func_start ov22_func_02253D18
-ov22_func_02253D18: @ 0x02253D18
+	arm_func_start Tarot_BrightenSub
+Tarot_BrightenSub: @ 0x02253D18
 	push {r3, lr}
 	ldr r0, ov22_data_02253D50
 	ldr r2, [r0]
@@ -3480,13 +3480,13 @@ ov22_func_02253EBC: @ 0x02253EBC
 	strh r2, [r3, #2]
 	add r0, r1, r4, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_02254144
+	bl TarotCard_GetX
 	ldr r1, ov22_data_02253F1C
 	strh r0, [sp]
 	ldr r0, [r1]
 	add r0, r0, r4, lsl #2
 	ldr r0, [r0, #0x28]
-	bl ov22_func_0225414C
+	bl TarotCard_GetY
 	strh r0, [sp, #2]
 	ldrh r1, [sp, #2]
 	ldrh r0, [sp]
@@ -3519,8 +3519,8 @@ ov22_data_02253F1C: @ 0x02253F1C
 	.word 0xE12FFF1E
 	.word 0x02256200
 
-	arm_func_start ov22_func_02253F78
-ov22_func_02253F78: @ 0x02253F78
+	arm_func_start Tarot_IsHumanTouching
+Tarot_IsHumanTouching: @ 0x02253F78
 	push {r4, lr}
 	ldr r0, ov22_data_02253FB0
 	mov r4, #0
@@ -3562,8 +3562,8 @@ ov22_func_02253FB8: @ 0x02253FB8
 ov22_data_02253FE8: @ 0x02253FE8
 	.word 0x02255BC0
 
-	arm_func_start ov22_func_02253FEC
-ov22_func_02253FEC: @ 0x02253FEC
+	arm_func_start TarotCard_Create
+TarotCard_Create: @ 0x02253FEC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x40
@@ -3592,8 +3592,8 @@ ov22_func_02253FEC: @ 0x02253FEC
 	str r1, [r4, #0x34]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov22_func_02254058
-ov22_func_02254058: @ 0x02254058
+	arm_func_start TarotCard_SetTargetBuf
+TarotCard_SetTargetBuf: @ 0x02254058
 	str r1, [r0, #0x3c]
 	bx lr
 
@@ -3663,17 +3663,17 @@ ov22_data_02254114: @ 0x02254114
 ov22_data_02254118: @ 0x02254118
 	.word 0x02256204
 
-	arm_func_start ov22_func_0225411C
-ov22_func_0225411C: @ 0x0225411C
+	arm_func_start TarotCard_SetPos
+TarotCard_SetPos: @ 0x0225411C
 	ldr ip, ov22_data_02254128
 	stmib r0, {r1, r2}
 	bx ip
 	.global ov22_data_02254128
 ov22_data_02254128: @ 0x02254128
-	.word ov22_func_0225412C
+	.word TarotCard_SetTarget
 
-	arm_func_start ov22_func_0225412C
-ov22_func_0225412C: @ 0x0225412C
+	arm_func_start TarotCard_SetTarget
+TarotCard_SetTarget: @ 0x0225412C
 	str r1, [r0, #0x10]
 	str r2, [r0, #0x14]
 	mov r1, #0
@@ -3681,13 +3681,13 @@ ov22_func_0225412C: @ 0x0225412C
 	str r1, [r0, #0x1c]
 	bx lr
 
-	arm_func_start ov22_func_02254144
-ov22_func_02254144: @ 0x02254144
+	arm_func_start TarotCard_GetX
+TarotCard_GetX: @ 0x02254144
 	ldr r0, [r0, #4]
 	bx lr
 
-	arm_func_start ov22_func_0225414C
-ov22_func_0225414C: @ 0x0225414C
+	arm_func_start TarotCard_GetY
+TarotCard_GetY: @ 0x0225414C
 	ldr r0, [r0, #8]
 	bx lr
 
@@ -3697,8 +3697,8 @@ ov22_func_02254154: @ 0x02254154
 	ldrsb r0, [r0]
 	bx lr
 
-	arm_func_start ov22_func_02254160
-ov22_func_02254160: @ 0x02254160
+	arm_func_start TarotCard_GetGroup
+TarotCard_GetGroup: @ 0x02254160
 	ldr r0, [r0]
 	ldrsb r0, [r0, #1]
 	bx lr
@@ -3709,8 +3709,8 @@ ov22_func_0225416C: @ 0x0225416C
 	add r0, r0, #4
 	bx lr
 
-	arm_func_start ov22_func_02254178
-ov22_func_02254178: @ 0x02254178
+	arm_func_start TarotCard_HitTest
+TarotCard_HitTest: @ 0x02254178
 	ldr ip, [r0, #4]
 	sub r3, ip, #0x10
 	cmp r1, r3
@@ -3738,8 +3738,8 @@ ov22_func_022541C8: @ 0x022541C8
 	ldr r0, [r0, #0x34]
 	bx lr
 
-	arm_func_start ov22_func_022541D0
-ov22_func_022541D0: @ 0x022541D0
+	arm_func_start TarotCard_IsIdle
+TarotCard_IsIdle: @ 0x022541D0
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	moveq r0, #1
@@ -3772,7 +3772,7 @@ ov22_func_02254200: @ 0x02254200
 	mov r1, #0x80
 	mov r2, #0x60
 	str r4, [r5, #0x38]
-	bl ov22_func_0225412C
+	bl TarotCard_SetTarget
 	mov r0, #0x87
 	bl Snd_PlaySe
 	ldr r0, ov22_data_02254240
@@ -3791,7 +3791,7 @@ ov22_func_02254244: @ 0x02254244
 	popne {r4, pc}
 	ldr r1, [r4, #4]
 	mvn r2, #0x17
-	bl ov22_func_0225412C
+	bl TarotCard_SetTarget
 	ldr r0, ov22_data_02254270
 	str r0, [r4, #0xc]
 	pop {r4, pc}
@@ -3799,8 +3799,8 @@ ov22_func_02254244: @ 0x02254244
 ov22_data_02254270: @ 0x02254270
 	.word ov22_func_022542A8
 
-	arm_func_start ov22_func_02254274
-ov22_func_02254274: @ 0x02254274
+	arm_func_start TarotCard_Update
+TarotCard_Update: @ 0x02254274
 	push {r3, lr}
 	ldr r1, [r0, #0xc]
 	cmp r1, #0
@@ -3927,7 +3927,7 @@ ov22_func_022543C4: @ 0x022543C4
 	mov r0, r4
 	sub r2, r1, #0x100
 	str r3, [r4, #0x20]
-	bl ov22_func_0225412C
+	bl TarotCard_SetTarget
 	mov r0, #0x88
 	bl Snd_PlaySe
 	ldr r0, ov22_data_02254410
@@ -3954,7 +3954,7 @@ ov22_func_02254414: @ 0x02254414
 	mov r1, #0x80
 	mov r2, #0x60
 	str r3, [r4, #8]
-	bl ov22_func_0225412C
+	bl TarotCard_SetTarget
 	mov r0, #1
 	mov r1, #0x1e
 	bl Snd_FadeBgmVolume
@@ -3978,7 +3978,7 @@ ov22_func_02254414: @ 0x02254414
 	mov r2, #0
 	bl func_020AE6C4
 	mov r0, r4
-	bl ov22_func_022548BC
+	bl Tarot_ShowCardMsgs
 	ldr r0, ov22_data_022544C0
 	str r0, [r4, #0xc]
 	pop {r4, pc}
@@ -3998,7 +3998,7 @@ ov22_func_022544C4: @ 0x022544C4
 	popeq {r4, pc}
 	mov r1, #0
 	str r1, [r4, #0x24]
-	bl ov22_func_022548BC
+	bl Tarot_ShowCardMsgs
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, [r4]
@@ -4012,13 +4012,13 @@ ov22_func_022544C4: @ 0x022544C4
 	mov r0, r4
 	mov r1, #0x48
 	mov r2, #0x88
-	bl ov22_func_0225412C
+	bl TarotCard_SetTarget
 	b .L_0225452C
 .L_0225451C:
 	mov r0, r4
 	mov r1, #0xb8
 	mov r2, #0x88
-	bl ov22_func_0225412C
+	bl TarotCard_SetTarget
 .L_0225452C:
 	ldr r0, ov22_data_02254540
 	bl CasinoWin_Close
@@ -4284,8 +4284,8 @@ ov22_func_02254890: @ 0x02254890
 	bl Snd_PlayStrm
 	pop {r3, pc}
 
-	arm_func_start ov22_func_022548BC
-ov22_func_022548BC: @ 0x022548BC
+	arm_func_start Tarot_ShowCardMsgs
+Tarot_ShowCardMsgs: @ 0x022548BC
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov22_data_02254A5C
@@ -4318,23 +4318,23 @@ ov22_func_022548BC: @ 0x022548BC
 	b .L_0225494C
 .L_0225491C:
 	ldr r0, [r0, #0x3c]
-	bl ov22_func_02254A74
+	bl Tarot_TargetCurrentPlayer
 	b .L_02254954
 .L_02254928:
 	ldr r0, [r0, #0x3c]
-	bl ov22_func_02254A98
+	bl Tarot_TargetRandomPlayer
 	b .L_02254954
 .L_02254934:
 	ldr r0, [r0, #0x3c]
-	bl ov22_func_02254BF8
+	bl Tarot_TargetTopPlayers
 	b .L_02254954
 .L_02254940:
 	ldr r0, [r0, #0x3c]
-	bl ov22_func_02254B28
+	bl Tarot_TargetLastPlayers
 	b .L_02254954
 .L_0225494C:
 	ldr r0, [r0, #0x3c]
-	bl ov22_func_02254C60
+	bl Tarot_TargetAllPlayers
 .L_02254954:
 	add sp, sp, #0xc
 	mov r0, #1
@@ -4426,8 +4426,8 @@ ov22_data_02254A6C: @ 0x02254A6C
 ov22_data_02254A70: @ 0x02254A70
 	.word 0x022281C0
 
-	arm_func_start ov22_func_02254A74
-ov22_func_02254A74: @ 0x02254A74
+	arm_func_start Tarot_TargetCurrentPlayer
+Tarot_TargetCurrentPlayer: @ 0x02254A74
 	ldr r1, ov22_data_02254A94
 	mov r2, #1
 	ldr r1, [r1, #0x38]
@@ -4440,8 +4440,8 @@ ov22_func_02254A74: @ 0x02254A74
 ov22_data_02254A94: @ 0x02254A94
 	.word 0x02228CD8
 
-	arm_func_start ov22_func_02254A98
-ov22_func_02254A98: @ 0x02254A98
+	arm_func_start Tarot_TargetRandomPlayer
+Tarot_TargetRandomPlayer: @ 0x02254A98
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, #0
 	ldr r5, ov22_data_02254B20
@@ -4484,8 +4484,8 @@ ov22_data_02254B20: @ 0x02254B20
 ov22_data_02254B24: @ 0x02254B24
 	.word 0x0219C980
 
-	arm_func_start ov22_func_02254B28
-ov22_func_02254B28: @ 0x02254B28
+	arm_func_start Tarot_TargetLastPlayers
+Tarot_TargetLastPlayers: @ 0x02254B28
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r6, #0
 	ldr r4, ov22_data_02254BF4
@@ -4545,8 +4545,8 @@ ov22_func_02254B28: @ 0x02254B28
 ov22_data_02254BF4: @ 0x02254BF4
 	.word 0x02228CD8
 
-	arm_func_start ov22_func_02254BF8
-ov22_func_02254BF8: @ 0x02254BF8
+	arm_func_start Tarot_TargetTopPlayers
+Tarot_TargetTopPlayers: @ 0x02254BF8
 	push {r4, r5, r6, r7, r8, lr}
 	mov r4, #0
 	ldr r7, ov22_data_02254C5C
@@ -4577,8 +4577,8 @@ ov22_func_02254BF8: @ 0x02254BF8
 ov22_data_02254C5C: @ 0x02254C5C
 	.word 0x02228CD8
 
-	arm_func_start ov22_func_02254C60
-ov22_func_02254C60: @ 0x02254C60
+	arm_func_start Tarot_TargetAllPlayers
+Tarot_TargetAllPlayers: @ 0x02254C60
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, #0
 	ldr r4, ov22_data_02254CC8
@@ -4623,8 +4623,8 @@ ov22_func_02254CCC: @ 0x02254CCC
 ov22_data_02254CE8: @ 0x02254CE8
 	.word 0x02255F08
 
-	arm_func_start ov22_func_02254CEC
-ov22_func_02254CEC: @ 0x02254CEC
+	arm_func_start Tarot_ReadRevealKeys
+Tarot_ReadRevealKeys: @ 0x02254CEC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r2, [r6, #0xc]
@@ -4712,8 +4712,8 @@ ov22_data_02254E0C: @ 0x02254E0C
 ov22_data_02254E10: @ 0x02254E10
 	.word 0x0219C6F4
 
-	arm_func_start ov22_func_02254E14
-ov22_func_02254E14: @ 0x02254E14
+	arm_func_start Tarot_HandleRevealCmd
+Tarot_HandleRevealCmd: @ 0x02254E14
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r2, [r5, #0xc]
@@ -4939,7 +4939,7 @@ ov22_func_022550D4: @ 0x022550D4
 	bl ov22_func_02254154
 	mov r6, r0
 	mov r0, r7
-	bl ov22_func_02254160
+	bl TarotCard_GetGroup
 	mov r5, r0
 	mov r0, r7
 	bl ov22_func_0225416C
@@ -5708,7 +5708,7 @@ ov22_func_02255A6C: @ 0x02255A6C
 	ldr r1, [r4, #0x3c]
 	cmp r1, #0x6c
 	poplt {r4, pc}
-	bl ov22_func_022541D0
+	bl TarotCard_IsIdle
 	cmp r0, #0
 	movne r0, #0
 	strne r0, [r4, #0x44]

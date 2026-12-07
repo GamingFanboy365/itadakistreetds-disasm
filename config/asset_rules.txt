@@ -80,18 +80,18 @@ runtime-colours arm9 bg_sub   0-15 13-15
 
 # A path with a printf format names every file it can produce.
 #
-# Tarot cards (ov22). ov22_func_022516BC sprintf-loads
+# Tarot cards (ov22). SceneCasino4_LoadGfx sprintf-loads
 # /casino/casino4/trans_casi4_obj_c%02d.knce for 0-12 into the table at
 # 0x02256204 and reserves their VRAM with Knce_GetMaxCellObjBytes on engine 1 (offsets
 # +0x34, +0x38) and engine 2 (+0x3c). ov22_func_02254060 sets up the card
 # contexts with Sprite_InitFromKnce (which zeroes them): two at 0x022562EC+i*0x38
 # take the engine-1 offsets, the one at 0x022562B4 the engine-2 offset. No
 # code writes their palette byte (+0x12), so the 8bpp parts (all of them)
-# use extended slot 0. ov22_func_02251B94, the palette set-up ov22 passes to
+# use extended slot 0. SceneCasino4_LoadPalettes, the palette set-up ov22 passes to
 # ext_arm_0220923C, uploads casi4_obj_c.icl[0:0x200] as extended slot 0 of
 # both main and sub OBJ; it is ov22's only extended-palette upload.
-obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 main
-obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 sub
+obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:SceneCasino4_LoadPalettes main
+obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:SceneCasino4_LoadPalettes sub
 
 # Shop avatars (ov01). AvatarEdit_Init sprintf-loads
 # /Other_scene/shop/Ava_%d_%02d{a,b,c}.knce (d = 0-3, %02d = 0) into the
