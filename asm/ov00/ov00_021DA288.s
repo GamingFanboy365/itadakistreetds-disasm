@@ -853,8 +853,8 @@ ov00_func_021DAC5C: @ 0x021DAC5C
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DAC78
-ov00_func_021DAC78: @ 0x021DAC78
+	arm_func_start BoardCmdUpdate0C_Wait
+BoardCmdUpdate0C_Wait: @ 0x021DAC78
 	ldr r1, [r0, #0xb4]
 	sub r1, r1, #2
 	str r1, [r0, #0xb4]
@@ -875,8 +875,8 @@ ov00_func_021DAC94: @ 0x021DAC94
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DACB8
-ov00_func_021DACB8: @ 0x021DACB8
+	arm_func_start BoardCmdUpdate0E_WaitKeys
+BoardCmdUpdate0E_WaitKeys: @ 0x021DACB8
 	ldr r1, ov00_data_021DAD30
 	ldr r2, ov00_data_021DAD34
 	ldrh r1, [r1, #0xa]
@@ -1045,8 +1045,8 @@ BoardCmdUpdate2B_HideBanner: @ 0x021DAE78
 ov00_data_021DAE94: @ 0x021DAE94
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DAE98
-ov00_func_021DAE98: @ 0x021DAE98
+	arm_func_start BoardCmdUpdate2F_ShowSprite
+BoardCmdUpdate2F_ShowSprite: @ 0x021DAE98
 	ldr r0, ov00_data_021DAEC4
 	ldr r1, [r0, #4]
 	lsl r2, r1, #0x1a
@@ -1062,8 +1062,8 @@ ov00_func_021DAE98: @ 0x021DAE98
 ov00_data_021DAEC4: @ 0x021DAEC4
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DAEC8
-ov00_func_021DAEC8: @ 0x021DAEC8
+	arm_func_start BoardCmdUpdate30_HideSprite
+BoardCmdUpdate30_HideSprite: @ 0x021DAEC8
 	ldr r0, ov00_data_021DAEE4
 	ldr r0, [r0, #4]
 	lsl r0, r0, #0x1a
@@ -2024,8 +2024,8 @@ ov00_func_021DB9A8: @ 0x021DB9A8
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DB9C0
-ov00_func_021DB9C0: @ 0x021DB9C0
+	arm_func_start BoardCmdStart0C_Wait
+BoardCmdStart0C_Wait: @ 0x021DB9C0
 	push {r3, lr}
 	ldrsh r3, [r0, #0x30]
 	mov r1, #0
@@ -2285,18 +2285,18 @@ BoardCmdStart2B_HideBanner: @ 0x021DBC7C
 ov00_data_021DBC9C: @ 0x021DBC9C
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBCA0
-ov00_func_021DBCA0: @ 0x021DBCA0
+	arm_func_start BoardCmdStart2F_ShowSprite
+BoardCmdStart2F_ShowSprite: @ 0x021DBCA0
 	push {r3, lr}
 	ldrsh r1, [r0, #0x30]
 	ldrsh r2, [r0, #0x32]
 	ldrsh r3, [r0, #0x34]
-	bl ov00_func_022098AC
+	bl BoardSprite_Show
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DBCBC
-ov00_func_021DBCBC: @ 0x021DBCBC
+	arm_func_start BoardCmdStart30_HideSprite
+BoardCmdStart30_HideSprite: @ 0x021DBCBC
 	push {r3, lr}
 	ldr r3, ov00_data_021DBCF0
 	ldr r1, [r3, #4]

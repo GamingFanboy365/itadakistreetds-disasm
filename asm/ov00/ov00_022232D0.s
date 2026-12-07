@@ -1912,9 +1912,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word BoardCmdUpdate09_WaitPlayerSlide
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAC78
+	.word BoardCmdUpdate0C_Wait
 	.word ov00_func_021DAC94
-	.word ov00_func_021DACB8
+	.word BoardCmdUpdate0E_WaitKeys
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -1947,8 +1947,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_021DB200
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAE98
-	.word ov00_func_021DAEC8
+	.word BoardCmdUpdate2F_ShowSprite
+	.word BoardCmdUpdate30_HideSprite
 	.word 0x00000000
 	.word ov00_func_021DAEE8
 	.word 0x00000000
@@ -2021,7 +2021,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word BoardCmdStart09_WaitPlayerSlide
 	.word ov00_func_021DB4D8
 	.word 0x00000000
-	.word ov00_func_021DB9C0
+	.word BoardCmdStart0C_Wait
 	.word ov00_func_021DB9E0
 	.word ov00_func_021DB9F8
 	.word 0x00000000
@@ -2056,8 +2056,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_021DC29C
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DBCA0
-	.word ov00_func_021DBCBC
+	.word BoardCmdStart2F_ShowSprite
+	.word BoardCmdStart30_HideSprite
 	.word ov00_func_021DBCF4
 	.word ov00_func_021DBD08
 	.word ov00_func_021DBD20

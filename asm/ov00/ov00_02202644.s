@@ -8785,8 +8785,8 @@ ov00_data_022098A4: @ 0x022098A4
 ov00_data_022098A8: @ 0x022098A8
 	.word 0x02222DA8
 
-	arm_func_start ov00_func_022098AC
-ov00_func_022098AC: @ 0x022098AC
+	arm_func_start BoardSprite_Show
+BoardSprite_Show: @ 0x022098AC
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r4, ov00_data_02209964
 	mov r7, r0

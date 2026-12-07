@@ -1448,3 +1448,11 @@ ov00 021DBC54 BoardCmdStart2A_ShowBanner       # cmd 42: BoardBanner_Open unless
 ov00 021DAE60 BoardCmdUpdate2A_ShowBanner      # runs BoardBanner_Update until it returns 0
 ov00 021DBC7C BoardCmdStart2B_HideBanner       # cmd 43: if bit 3 is set, state +0x14 = 2
 ov00 021DAE78 BoardCmdUpdate2B_HideBanner      # ends once bit 3 is clear
+ov00 021DB9C0 BoardCmdStart0C_Wait             # cmd 12: +0xB4 = arg0, waits
+ov00 021DAC78 BoardCmdUpdate0C_Wait            # +0xB4 -= 2; ends at <= 0
+ov00 021DACB8 BoardCmdUpdate0E_WaitKeys        # ends when (current player +0x14C)+2 & arg0; copies 0x0219C6E0 there first when board data +0x10A == 4
+ov00 022098AC BoardSprite_Show                 # (cmd, anim, x, y): sprite tagged 0x54534F4C (allocated once at 0x0222E07C+0x34), anim+1, pos <<12 at +0x38/+0x3C; sets bit 4
+ov00 021DBCA0 BoardCmdStart2F_ShowSprite       # cmd 47: BoardSprite_Show(cmd, arg0, arg1, arg2)
+ov00 021DAE98 BoardCmdUpdate2F_ShowSprite      # waits for bit 5, then clears bits 4-5
+ov00 021DBCBC BoardCmdStart30_HideSprite       # cmd 48: if bit 4 is set, sets bit 5 and waits
+ov00 021DAEC8 BoardCmdUpdate30_HideSprite      # ends once bit 5 is clear
