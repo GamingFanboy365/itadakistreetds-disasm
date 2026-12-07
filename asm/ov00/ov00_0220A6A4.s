@@ -2609,7 +2609,7 @@ AiPadUpdate10_ChanceCard: @ 0x0220C29C
 	mov r0, r4
 	bl Ai_SetTargetSquare
 	ldr r0, ov00_data_0220C4E4
-	bl ov00_func_021D4610
+	bl Chance_GetSubArg20
 	cmp r0, #2
 	moveq r0, #0xf
 	streq r0, [r5, #0x88]
@@ -2704,7 +2704,7 @@ ov00_func_0220C574: @ 0x0220C574
 	bl Game_GetPlayer
 	mov r1, r0
 	ldr r0, ov00_data_0220C600
-	bl ov00_func_022069E4
+	bl KyoubaiNameplatePanel_FindPlayerSlot
 	ldr r1, ov00_data_0220C600
 	str r0, [r4, #0x90]
 	ldrsh r1, [r1, #0x24]
@@ -2807,7 +2807,7 @@ AiPadTakeOver10_ChanceCard: @ 0x0220C60C
 	pop {r3, r4, r5, pc}
 .L_0220C6C4:
 	ldr r0, ov00_data_0220C708
-	bl ov00_func_021D4618
+	bl Chance_GetSubArg24
 	cmp r0, #8
 	moveq r1, #1
 	ldr r0, [r5, #0x3e4]
@@ -3343,8 +3343,8 @@ ov00_data_0220CD58: @ 0x0220CD58
 ov00_data_0220CD5C: @ 0x0220CD5C
 	.word 0x02229BF4
 
-	arm_func_start ov00_func_0220CD60
-ov00_func_0220CD60: @ 0x0220CD60
+	arm_func_start PlayerCtlBase_RetM1VtF8
+PlayerCtlBase_RetM1VtF8: @ 0x0220CD60
 	mvn r0, #0
 	bx lr
 
@@ -3356,8 +3356,8 @@ Ai_BasicRespondEstateThunk: @ 0x0220CD68
 ov00_data_0220CD70: @ 0x0220CD70
 	.word Ai_BasicRespondEstate
 
-	arm_func_start ov00_func_0220CD74
-ov00_func_0220CD74: @ 0x0220CD74
+	arm_func_start PlayerCtlBase_NopVtF4
+PlayerCtlBase_NopVtF4: @ 0x0220CD74
 	bx lr
 
 	arm_func_start ov00_func_0220CD78
@@ -3932,8 +3932,8 @@ AITalk_ClearState: @ 0x0220D44C
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220D46C
-ov00_func_0220D46C: @ 0x0220D46C
+	arm_func_start PlayerCtl_Ret0Vt84
+PlayerCtl_Ret0Vt84: @ 0x0220D46C
 	mov r0, #0
 	bx lr
 
@@ -4024,13 +4024,13 @@ ov00_data_0220D580: @ 0x0220D580
 ov00_data_0220D584: @ 0x0220D584
 	.word 0x020BE520
 
-	arm_func_start ov00_func_0220D588
-ov00_func_0220D588: @ 0x0220D588
+	arm_func_start PlayerCtl_RetM1Vt5C
+PlayerCtl_RetM1Vt5C: @ 0x0220D588
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0220D590
-ov00_func_0220D590: @ 0x0220D590
+	arm_func_start PlayerCtl_GetFieldD10Vt80
+PlayerCtl_GetFieldD10Vt80: @ 0x0220D590
 	ldr r0, [r0, #0xd10]
 	bx lr
 
@@ -4495,8 +4495,8 @@ ov00_data_0220DBF0: @ 0x0220DBF0
 ov00_data_0220DBF4: @ 0x0220DBF4
 	.word 0x02226638
 
-	arm_func_start ov00_func_0220DBF8
-ov00_func_0220DBF8: @ 0x0220DBF8
+	arm_func_start PlayerCtlBase_Ret0Vt60
+PlayerCtlBase_Ret0Vt60: @ 0x0220DBF8
 	mov r0, #0
 	bx lr
 
@@ -4713,8 +4713,8 @@ ov00_data_0220DF04: @ 0x0220DF04
 ov00_data_0220DF08: @ 0x0220DF08
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_0220DF0C
-ov00_func_0220DF0C: @ 0x0220DF0C
+	arm_func_start PlayerCtlBase_Ret0Vt68
+PlayerCtlBase_Ret0Vt68: @ 0x0220DF0C
 	mov r0, #0
 	bx lr
 
@@ -4777,8 +4777,8 @@ ov00_data_0220DFB8: @ 0x0220DFB8
 ov00_data_0220DFBC: @ 0x0220DFBC
 	.word 0x0222E10C
 
-	arm_func_start ov00_func_0220DFC0
-ov00_func_0220DFC0: @ 0x0220DFC0
+	arm_func_start PlayerCtl_SetFieldD10Vt7C
+PlayerCtl_SetFieldD10Vt7C: @ 0x0220DFC0
 	str r1, [r0, #0xd10]
 	bx lr
 
@@ -9191,8 +9191,8 @@ ov00_data_02211AE0: @ 0x02211AE0
 ov00_data_02211AE4: @ 0x02211AE4
 	.word 0x0222E134
 
-	arm_func_start ov00_func_02211AE8
-ov00_func_02211AE8: @ 0x02211AE8
+	arm_func_start PlayerCtl_NopVtA4
+PlayerCtl_NopVtA4: @ 0x02211AE8
 	bx lr
 
 	arm_func_start ov00_func_02211AEC
@@ -9630,8 +9630,8 @@ ov00_func_02211E64: @ 0x02211E64
 ov00_data_02212060: @ 0x02212060
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02212064
-ov00_func_02212064: @ 0x02212064
+	arm_func_start PlayerCtl_ClearFieldBC4VtB8
+PlayerCtl_ClearFieldBC4VtB8: @ 0x02212064
 	ldr ip, ov00_data_0221207C
 	add r0, r0, #0x3c4
 	add r1, r0, #0x800
@@ -9720,8 +9720,8 @@ ov00_func_022120CC: @ 0x022120CC
 ov00_data_0221216C: @ 0x0221216C
 	.word 0x02222E40
 
-	arm_func_start ov00_func_02212170
-ov00_func_02212170: @ 0x02212170
+	arm_func_start PlayerCtl_ClearField8DCVt48
+PlayerCtl_ClearField8DCVt48: @ 0x02212170
 	mov r1, #0
 	str r1, [r0, #0x8dc]
 	str r1, [r0, #0x8e0]
@@ -10022,43 +10022,43 @@ ov00_data_02212530: @ 0x02212530
 ov00_data_02212534: @ 0x02212534
 	.word 0x021BB624
 
-	arm_func_start ov00_func_02212538
-ov00_func_02212538: @ 0x02212538
+	arm_func_start PlayerCtlBase_RetM1VtAC
+PlayerCtlBase_RetM1VtAC: @ 0x02212538
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02212540
-ov00_func_02212540: @ 0x02212540
+	arm_func_start PlayerCtlBase_RetM1VtA8
+PlayerCtlBase_RetM1VtA8: @ 0x02212540
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02212548
-ov00_func_02212548: @ 0x02212548
+	arm_func_start PlayerCtlBase_RetM1Vt94
+PlayerCtlBase_RetM1Vt94: @ 0x02212548
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02212550
-ov00_func_02212550: @ 0x02212550
+	arm_func_start PlayerCtlBase_RetM1Vt90
+PlayerCtlBase_RetM1Vt90: @ 0x02212550
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02212558
-ov00_func_02212558: @ 0x02212558
+	arm_func_start PlayerCtlBase_RetM1Vt8C
+PlayerCtlBase_RetM1Vt8C: @ 0x02212558
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02212560
-ov00_func_02212560: @ 0x02212560
+	arm_func_start PlayerCtlBase_RetM1VtB0
+PlayerCtlBase_RetM1VtB0: @ 0x02212560
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02212568
-ov00_func_02212568: @ 0x02212568
+	arm_func_start PlayerCtlBase_RetM1Vt88
+PlayerCtlBase_RetM1Vt88: @ 0x02212568
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02212570
-ov00_func_02212570: @ 0x02212570
+	arm_func_start PlayerCtlBase_NopVtBC
+PlayerCtlBase_NopVtBC: @ 0x02212570
 	bx lr
 
 	arm_func_start ov00_func_02212574

@@ -5,19 +5,19 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_021D2190
-ov01_func_021D2190: @ 0x021D2190
+	arm_func_start ItemTrade_Callback8
+ItemTrade_Callback8: @ 0x021D2190
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021D4DD8
 	mov r0, r4
-	bl ov01_func_021D3E94
+	bl ItemTrade_LoadMainBgScreens
 	ldr r0, ov01_data_021D21D4
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D21BC
 	mov r0, r4
-	bl ov01_func_021D4114
+	bl ItemTrade_LoadSubBgScreens
 .L_021D21BC:
 	ldr r0, [r4, #0xd8]
 	bl func_0209A8A8
@@ -29,29 +29,29 @@ ov01_func_021D2190: @ 0x021D2190
 ov01_data_021D21D4: @ 0x021D21D4
 	.word 0x021C7920
 
-	arm_func_start ov01_func_021D21D8
-ov01_func_021D21D8: @ 0x021D21D8
+	arm_func_start ItemTrade_FreeGfx
+ItemTrade_FreeGfx: @ 0x021D21D8
 	push {r4, lr}
 	mov r4, r0
 	bl ObjFont_Free
 	mov r0, r4
-	bl ov01_func_021D278C
+	bl ItemTrade_FreeMainGfx
 	mov r0, r4
-	bl ov01_func_021D27F8
+	bl ItemTrade_FreeSubGfx
 	mov r0, r4
-	bl ov01_func_021D3EE4
+	bl ItemTrade_FreeMainObjects
 	ldr r0, ov01_data_021D2264
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D2214
 	mov r0, r4
-	bl ov01_func_021D4150
+	bl ItemTrade_FreeSubObjects
 .L_021D2214:
 	ldr r4, [r4, #8]
 	cmp r4, #0
 	beq .L_021D2230
 	mov r0, r4
-	bl ov01_func_021D0A68
+	bl ShopList_Release
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021D2230:
@@ -119,8 +119,8 @@ ov01_data_021D22F8: @ 0x021D22F8
 ov01_data_021D22FC: @ 0x021D22FC
 	.word 0x04001000
 
-	arm_func_start ov01_func_021D2300
-ov01_func_021D2300: @ 0x021D2300
+	arm_func_start ItemTrade_SetupMainBgs
+ItemTrade_SetupMainBgs: @ 0x021D2300
 	mov r1, #0x4000000
 	ldr r2, [r1]
 	mov r0, #0
@@ -156,8 +156,8 @@ ov01_func_021D2300: @ 0x021D2300
 	strh r0, [r1, #0x50]
 	bx lr
 
-	arm_func_start ov01_func_021D2388
-ov01_func_021D2388: @ 0x021D2388
+	arm_func_start ItemTrade_SetupSubBgs
+ItemTrade_SetupSubBgs: @ 0x021D2388
 	ldr r0, ov01_data_021D23F0
 	mov r2, #0
 	ldr r1, [r0]
@@ -188,8 +188,8 @@ ov01_func_021D2388: @ 0x021D2388
 ov01_data_021D23F0: @ 0x021D23F0
 	.word 0x04001000
 
-	arm_func_start ov01_func_021D23F4
-ov01_func_021D23F4: @ 0x021D23F4
+	arm_func_start ItemTrade_MakeFilePath
+ItemTrade_MakeFilePath: @ 0x021D23F4
 	push {r3, lr}
 	sub sp, sp, #8
 	mov r0, r1
@@ -223,7 +223,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	push {r3, r4, lr}
 	sub sp, sp, #0x44
 	mov r4, r0
-	bl ov01_func_021D4DF4
+	bl ItemTrade_IsWifiComm
 	cmp r0, #0
 	mov r2, #1
 	add r1, sp, #4
@@ -231,7 +231,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	mov r3, #0
 	mov r0, r4
 	str r3, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -241,7 +241,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	mov r0, r4
 	mov r3, r2
 	str ip, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -252,7 +252,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	mov r2, #1
 	mov r3, #0
 	str ip, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	bl G2_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
@@ -262,7 +262,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	add r0, sp, #4
 	bl File_LoadTo
 	mov r0, r4
-	bl ov01_func_021D4DF4
+	bl ItemTrade_IsWifiComm
 	cmp r0, #0
 	add r1, sp, #4
 	mov r2, #1
@@ -270,14 +270,14 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	bne .L_021D2510
 	mov r3, #0
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	b .L_021D2524
 .L_021D2510:
 	mov r3, #5
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 .L_021D2524:
@@ -292,7 +292,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	mov r0, r4
 	mov r3, r2
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021D2618
@@ -305,7 +305,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	add r1, sp, #4
 	mov r3, #4
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	mov r2, #0
@@ -314,7 +314,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	add r1, sp, #4
 	mov r3, r2
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	mov r0, #1
 	add r1, sp, #4
 	bl Gfx_LoadObjPaletteFile
@@ -324,7 +324,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl ObjGfx_LoadKnce
 	str r0, [r4, #0x98]
@@ -334,7 +334,7 @@ ItemTrade_LoadMainGfx: @ 0x021D2440
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	mov r0, #1
 	add r1, sp, #4
 	bl ObjGfx_LoadKnchAtNextOffset
@@ -357,7 +357,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	mov r2, #1
 	mov r4, r0
 	str r3, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	ldr r1, ov01_data_021D2780
 	add r0, sp, #4
 	bl File_LoadTo
@@ -367,7 +367,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	mov r0, r4
 	mov r3, r2
 	str ip, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
@@ -377,7 +377,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	add r1, sp, #4
 	mov r3, #2
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021D2784
@@ -390,7 +390,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	add r1, sp, #4
 	mov r3, #3
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021D2788
@@ -403,7 +403,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	add r1, sp, #4
 	mov r3, #6
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	mov r2, #0
@@ -412,7 +412,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	mov r0, r4
 	mov r3, r2
 	str r2, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r1, sp, #4
 	mov r0, #2
 	bl Gfx_LoadObjPaletteFile
@@ -422,7 +422,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	mov r0, r4
 	mov r3, r2
 	str ip, [sp]
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	add r0, sp, #4
 	bl ObjGfx_LoadKnce
 	str r0, [r4, #0x9c]
@@ -432,7 +432,7 @@ ItemTrade_LoadSubGfx: @ 0x021D261C
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D23F4
+	bl ItemTrade_MakeFilePath
 	mov r0, #2
 	add r1, sp, #4
 	bl ObjGfx_LoadKnchAtNextOffset
@@ -449,8 +449,8 @@ ov01_data_021D2784: @ 0x021D2784
 ov01_data_021D2788: @ 0x021D2788
 	.word 0x021A5140
 
-	arm_func_start ov01_func_021D278C
-ov01_func_021D278C: @ 0x021D278C
+	arm_func_start ItemTrade_FreeMainGfx
+ItemTrade_FreeMainGfx: @ 0x021D278C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x80]
@@ -482,8 +482,8 @@ ov01_func_021D278C: @ 0x021D278C
 	str r0, [r4, #0x98]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D27F8
-ov01_func_021D27F8: @ 0x021D27F8
+	arm_func_start ItemTrade_FreeSubGfx
+ItemTrade_FreeSubGfx: @ 0x021D27F8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x88]
@@ -515,8 +515,8 @@ ov01_func_021D27F8: @ 0x021D27F8
 	str r0, [r4, #0x9c]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D2864
-ov01_func_021D2864: @ 0x021D2864
+	arm_func_start ItemTrade_SetupPartList
+ItemTrade_SetupPartList: @ 0x021D2864
 	ldr r3, ov01_data_021D28B4
 	mov r2, #0
 .L_021D286C:
@@ -542,8 +542,8 @@ ov01_func_021D2864: @ 0x021D2864
 ov01_data_021D28B4: @ 0x021D28B4
 	.word 0x021BBCAC
 
-	arm_func_start ov01_func_021D28B8
-ov01_func_021D28B8: @ 0x021D28B8
+	arm_func_start ItemTrade_UpdateListInput
+ItemTrade_UpdateListInput: @ 0x021D28B8
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
@@ -552,7 +552,7 @@ ov01_func_021D28B8: @ 0x021D28B8
 	tst r0, #8
 	popeq {r4, pc}
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0B78
+	bl ShopList_UpdateCursor
 	cmp r0, #0
 	beq .L_021D28F8
 	cmp r0, #1
@@ -579,7 +579,7 @@ ov01_func_021D28B8: @ 0x021D28B8
 	pop {r4, pc}
 .L_021D2930:
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0A7C
+	bl ShopList_UpdateTab
 	cmp r0, #0
 	beq .L_021D2950
 	ldr r0, [r4, #0xc]
@@ -598,8 +598,8 @@ ov01_func_021D28B8: @ 0x021D28B8
 ov01_data_021D296C: @ 0x021D296C
 	.word 0x0219C6E0
 
-	arm_func_start ov01_func_021D2970
-ov01_func_021D2970: @ 0x021D2970
+	arm_func_start ItemTrade_UpdateButtonSprites
+ItemTrade_UpdateButtonSprites: @ 0x021D2970
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
@@ -641,7 +641,7 @@ ov01_func_021D2970: @ 0x021D2970
 	add r0, r0, #0x1c8
 	bl SpriteObj_SetVisible
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0EB0
+	bl ShopList_FitsOnePage
 	cmp r0, #0
 	beq .L_021D2A34
 	ldr r0, [r4, #0x18]
@@ -655,7 +655,7 @@ ov01_func_021D2970: @ 0x021D2970
 	b .L_021D2A74
 .L_021D2A34:
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0E7C
+	bl ShopList_GetScrollEdge
 	cmp r0, #1
 	beq .L_021D2A50
 	cmp r0, #2
@@ -677,14 +677,14 @@ ov01_func_021D2970: @ 0x021D2970
 	tst r0, #8
 	popeq {r4, pc}
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0DEC
+	bl Pad_IsUpHeld
 	ldr r2, [r4, #0x18]
 	mov r1, r0
 	add r0, r2, #0x17c
 	mov r2, #1
 	bl SpriteObj_StartAnim
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0E10
+	bl Pad_IsDownHeld
 	ldr r2, [r4, #0x18]
 	add r1, r0, #2
 	add r0, r2, #0x1c8
@@ -692,8 +692,8 @@ ov01_func_021D2970: @ 0x021D2970
 	bl SpriteObj_StartAnim
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D2ABC
-ov01_func_021D2ABC: @ 0x021D2ABC
+	arm_func_start ItemTrade_CopyBgRect
+ItemTrade_CopyBgRect: @ 0x021D2ABC
 	push {r3, lr}
 	ldr ip, [sp, #0xc]
 	ldr r0, [sp, #0x10]
@@ -707,8 +707,8 @@ ov01_func_021D2ABC: @ 0x021D2ABC
 	bl BgMap_CopyRect
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D2AEC
-ov01_func_021D2AEC: @ 0x021D2AEC
+	arm_func_start ItemTrade_InitCountText
+ItemTrade_InitCountText: @ 0x021D2AEC
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x14
@@ -723,11 +723,11 @@ ov01_func_021D2AEC: @ 0x021D2AEC
 	bl TextSprite_InitValue
 	mov r0, r4
 	mov r1, #0
-	bl ov01_func_021D2BEC
+	bl ItemTrade_SetCountText
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D2B2C
-ov01_func_021D2B2C: @ 0x021D2B2C
+	arm_func_start ItemTrade_DrawCountText
+ItemTrade_DrawCountText: @ 0x021D2B2C
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, [r0, #8]
 	mov r4, r1
@@ -781,8 +781,8 @@ ov01_func_021D2B2C: @ 0x021D2B2C
 	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov01_func_021D2BEC
-ov01_func_021D2BEC: @ 0x021D2BEC
+	arm_func_start ItemTrade_SetCountText
+ItemTrade_SetCountText: @ 0x021D2BEC
 	push {r3, lr}
 	ldr lr, [r0, #8]
 	ldr r2, [r0, #0x74]
@@ -805,8 +805,8 @@ ov01_func_021D2BEC: @ 0x021D2BEC
 	bl TextSprite_SetValue
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D2C40
-ov01_func_021D2C40: @ 0x021D2C40
+	arm_func_start ItemTrade_FreeCountText
+ItemTrade_FreeCountText: @ 0x021D2C40
 	ldr ip, ov01_data_021D2C4C
 	ldr r0, [r0, #0x74]
 	bx ip
@@ -814,8 +814,8 @@ ov01_func_021D2C40: @ 0x021D2C40
 ov01_data_021D2C4C: @ 0x021D2C4C
 	.word 0x020323F8
 
-	arm_func_start ov01_func_021D2C50
-ov01_func_021D2C50: @ 0x021D2C50
+	arm_func_start ItemTrade_InitListRows
+ItemTrade_InitListRows: @ 0x021D2C50
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r3, ov01_data_021D2D80
@@ -890,12 +890,12 @@ ov01_func_021D2C50: @ 0x021D2C50
 	blt .L_021D2CD0
 	mov r0, sl
 	mov r1, #0
-	bl ov01_func_021D3028
+	bl ItemTrade_SetListRows
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_021D2D80
 ov01_data_021D2D80: @ 0x021D2D80
-	.word ov01_func_021D2D8C
+	.word TextSprite_ArrayCtor
 	.global ov01_data_021D2D84
 ov01_data_021D2D84: @ 0x021D2D84
 	.word SpriteObj_ArrayDtor
@@ -903,14 +903,14 @@ ov01_data_021D2D84: @ 0x021D2D84
 ov01_data_021D2D88: @ 0x021D2D88
 	.word SpriteObj_ArrayCtor
 
-	arm_func_start ov01_func_021D2D8C
-ov01_func_021D2D8C: @ 0x021D2D8C
+	arm_func_start TextSprite_ArrayCtor
+TextSprite_ArrayCtor: @ 0x021D2D8C
 	mov r1, #0
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start ov01_func_021D2D98
-ov01_func_021D2D98: @ 0x021D2D98
+	arm_func_start ItemTrade_DrawListRows
+ItemTrade_DrawListRows: @ 0x021D2D98
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	mov r4, r0
@@ -1090,8 +1090,8 @@ ov01_func_021D2D98: @ 0x021D2D98
 	add sp, sp, #0x2c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov01_func_021D3028
-ov01_func_021D3028: @ 0x021D3028
+	arm_func_start ItemTrade_SetListRows
+ItemTrade_SetListRows: @ 0x021D3028
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xb4
 	mov r5, r0
@@ -1222,8 +1222,8 @@ ov01_data_021D31D0: @ 0x021D31D0
 ov01_data_021D31D4: @ 0x021D31D4
 	.word 0x00008091
 
-	arm_func_start ov01_func_021D31D8
-ov01_func_021D31D8: @ 0x021D31D8
+	arm_func_start ItemTrade_FreeListRows
+ItemTrade_FreeListRows: @ 0x021D31D8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x6c]
@@ -1240,8 +1240,8 @@ ov01_func_021D31D8: @ 0x021D31D8
 ov01_data_021D3208: @ 0x021D3208
 	.word SpriteObj_ArrayDtor
 
-	arm_func_start ov01_func_021D320C
-ov01_func_021D320C: @ 0x021D320C
+	arm_func_start ItemTrade_InitPickTexts
+ItemTrade_InitPickTexts: @ 0x021D320C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	ldr r3, ov01_data_021D32C8
@@ -1287,15 +1287,15 @@ ov01_func_021D320C: @ 0x021D320C
 	bl TextSprite_InitString
 	ldrb r1, [r8, #0xb1]
 	mov r0, r8
-	bl ov01_func_021D33DC
+	bl ItemTrade_SetPickTexts
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global ov01_data_021D32C8
 ov01_data_021D32C8: @ 0x021D32C8
-	.word ov01_func_021D2D8C
+	.word TextSprite_ArrayCtor
 
-	arm_func_start ov01_func_021D32CC
-ov01_func_021D32CC: @ 0x021D32CC
+	arm_func_start ItemTrade_DrawPickTexts
+ItemTrade_DrawPickTexts: @ 0x021D32CC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021D33D8
@@ -1373,8 +1373,8 @@ ov01_func_021D32CC: @ 0x021D32CC
 ov01_data_021D33D8: @ 0x021D33D8
 	.word 0x02234AE8
 
-	arm_func_start ov01_func_021D33DC
-ov01_func_021D33DC: @ 0x021D33DC
+	arm_func_start ItemTrade_SetPickTexts
+ItemTrade_SetPickTexts: @ 0x021D33DC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xbc
 	mov sb, r0
@@ -1477,8 +1477,8 @@ ov01_data_021D3528: @ 0x021D3528
 ov01_data_021D352C: @ 0x021D352C
 	.word 0x021BA810
 
-	arm_func_start ov01_func_021D3530
-ov01_func_021D3530: @ 0x021D3530
+	arm_func_start ItemTrade_FreePickTexts
+ItemTrade_FreePickTexts: @ 0x021D3530
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x78]
@@ -1487,8 +1487,8 @@ ov01_func_021D3530: @ 0x021D3530
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D354C
-ov01_func_021D354C: @ 0x021D354C
+	arm_func_start ItemTrade_InitMainObjects
+ItemTrade_InitMainObjects: @ 0x021D354C
 	push {r3, r4, lr}
 	sub sp, sp, #0x14
 	ldr r1, ov01_data_021D39A4
@@ -1685,9 +1685,9 @@ ov01_func_021D354C: @ 0x021D354C
 	mov r3, r2
 	bl SpriteObj_SetupAffine
 	mov r0, r4
-	bl ov01_func_021D2C50
+	bl ItemTrade_InitListRows
 	mov r0, r4
-	bl ov01_func_021D2AEC
+	bl ItemTrade_InitCountText
 	mov r0, #0x460
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -1719,7 +1719,7 @@ ov01_func_021D354C: @ 0x021D354C
 	ldr r2, [r4, #0x98]
 	ldr r3, [r4, #0xa0]
 	mov r1, #1
-	bl ov01_func_021D17BC
+	bl MsgWin_InitChoiceSprites
 	bl AvatarEdit_Init
 	mov r0, #1
 	mov r1, #0
@@ -1734,7 +1734,7 @@ ov01_func_021D354C: @ 0x021D354C
 	ldr r2, [r4, #8]
 	mov r1, #1
 	ldr r2, [r2]
-	bl ov01_func_021CFD64
+	bl PartIcon_Init
 .L_021D391C:
 	str r0, [r4, #0x50]
 	mov r0, #1
@@ -1743,7 +1743,7 @@ ov01_func_021D354C: @ 0x021D354C
 	mov r1, #0x10000
 	mov r2, #0x48000
 	mov r3, #4
-	bl ov01_func_021CFE70
+	bl PartIcon_Place
 	ldr r2, [r4, #8]
 	ldr r1, [r2]
 	ldr r0, [r2, #8]
@@ -1762,13 +1762,13 @@ ov01_func_021D354C: @ 0x021D354C
 	mov r2, r0
 	ldr r0, [r4, #0x50]
 	ldr r1, [r1]
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	add sp, sp, #0x14
 	pop {r3, r4, pc}
 .L_021D3990:
 	ldr r0, [r4, #0x50]
 	mov r2, #0
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	add sp, sp, #0x14
 	pop {r3, r4, pc}
 	.global ov01_data_021D39A4
@@ -1781,8 +1781,8 @@ ov01_data_021D39A8: @ 0x021D39A8
 ov01_data_021D39AC: @ 0x021D39AC
 	.word 0x021A1140
 
-	arm_func_start ov01_func_021D39B0
-ov01_func_021D39B0: @ 0x021D39B0
+	arm_func_start ItemTrade_DrawMain
+ItemTrade_DrawMain: @ 0x021D39B0
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x24
 	mov r8, r0
@@ -1823,7 +1823,7 @@ ov01_func_021D39B0: @ 0x021D39B0
 	mov r0, r8
 	add r3, r3, r3, lsl #1
 	add r3, r3, #7
-	bl ov01_func_021D2ABC
+	bl ItemTrade_CopyBgRect
 	str r6, [sp]
 	mov r2, #0
 	str r2, [sp, #4]
@@ -1840,7 +1840,7 @@ ov01_func_021D39B0: @ 0x021D39B0
 	and r3, r3, #1
 	smulbb r3, r3, ip
 	add r3, r3, #0x13
-	bl ov01_func_021D2ABC
+	bl ItemTrade_CopyBgRect
 	str r6, [sp]
 	mov r2, #0
 	str r2, [sp, #4]
@@ -1857,7 +1857,7 @@ ov01_func_021D39B0: @ 0x021D39B0
 	lsl r3, r3, #0x1f
 	add r3, r7, r3, lsr #30
 	add r3, r3, #0x2f
-	bl ov01_func_021D2ABC
+	bl ItemTrade_CopyBgRect
 	ldr r0, ov01_data_021D3DF0
 	add r6, sp, #0x14
 	ldm r0, {r0, r1, r2, r3}
@@ -1947,15 +1947,15 @@ ov01_func_021D39B0: @ 0x021D39B0
 	str r0, [r8, #0xc]
 .L_021D3C28:
 	mov r0, r8
-	bl ov01_func_021D2970
+	bl ItemTrade_UpdateButtonSprites
 	ldr r0, [r8, #0xc]
 	tst r0, #8
 	beq .L_021D3C44
 	ldr r0, [r8, #8]
-	bl ov01_func_021D0D74
+	bl ShopList_SetButtonTimers
 .L_021D3C44:
 	ldr r0, [r8, #8]
-	bl ov01_func_021D0DB8
+	bl ShopList_TickButtonTimers
 	ldr r0, [r8, #0xc]
 	tst r0, #2
 	bne .L_021D3C60
@@ -1964,10 +1964,10 @@ ov01_func_021D39B0: @ 0x021D39B0
 .L_021D3C60:
 	mov r0, r8
 	mov r1, #0
-	bl ov01_func_021D3028
+	bl ItemTrade_SetListRows
 	mov r0, r8
 	mov r1, #0
-	bl ov01_func_021D2BEC
+	bl ItemTrade_SetCountText
 	ldr r2, [r8, #8]
 	ldr r1, [r2]
 	ldr r0, [r2, #8]
@@ -1986,24 +1986,24 @@ ov01_func_021D39B0: @ 0x021D39B0
 	mov r2, r0
 	ldr r0, [r8, #0x50]
 	ldr r1, [r1]
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	b .L_021D3CD4
 .L_021D3CC8:
 	ldr r0, [r8, #0x50]
 	mov r2, #0
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 .L_021D3CD4:
 	ldr r0, [r8, #0xc]
 	tst r0, #4
 	beq .L_021D3D5C
 	ldr r0, [r8, #8]
-	bl ov01_func_021D0B64
+	bl ShopList_ResetSelection
 	mov r0, r8
 	mov r1, #0
-	bl ov01_func_021D3028
+	bl ItemTrade_SetListRows
 	mov r0, r8
 	mov r1, #0
-	bl ov01_func_021D2BEC
+	bl ItemTrade_SetCountText
 	ldr r2, [r8, #8]
 	ldr r1, [r2]
 	ldr r0, [r2, #8]
@@ -2022,12 +2022,12 @@ ov01_func_021D39B0: @ 0x021D39B0
 	mov r2, r0
 	ldr r0, [r8, #0x50]
 	ldr r1, [r1]
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	b .L_021D3D5C
 .L_021D3D50:
 	ldr r0, [r8, #0x50]
 	mov r2, #0
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 .L_021D3D5C:
 	ldr r0, ov01_data_021D3DF8
 	mov r1, #0x80
@@ -2047,15 +2047,15 @@ ov01_func_021D39B0: @ 0x021D39B0
 	add r5, r5, #0x4c
 	blt .L_021D3D80
 	ldr r0, [r8, #0x50]
-	bl ov01_func_021CFE2C
+	bl PartIcon_Draw
 	mov r0, r8
 	mov r1, #0x48
 	mov r2, #0x31
-	bl ov01_func_021D2D98
+	bl ItemTrade_DrawListRows
 	mov r0, r8
 	mov r1, #0xe
 	mov r2, #0x92
-	bl ov01_func_021D2B2C
+	bl ItemTrade_DrawCountText
 	ldr r0, [r8, #0xc]
 	tst r0, #4
 	bne .L_021D3DD8
@@ -2063,7 +2063,7 @@ ov01_func_021D39B0: @ 0x021D39B0
 	bl SpriteObj_Draw
 .L_021D3DD8:
 	ldr r0, [r8, #0x64]
-	bl ov01_func_021D1ADC
+	bl MsgWin_DrawChoiceSprites
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x24
 	pop {r3, r4, r5, r6, r7, r8, pc}
@@ -2080,8 +2080,8 @@ ov01_data_021D3DF4: @ 0x021D3DF4
 ov01_data_021D3DF8: @ 0x021D3DF8
 	.word 0x020D3020
 
-	arm_func_start ov01_func_021D3DFC
-ov01_func_021D3DFC: @ 0x021D3DFC
+	arm_func_start ItemTrade_DrawMainOam
+ItemTrade_DrawMainOam: @ 0x021D3DFC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, ov01_data_021D3E90
@@ -2102,15 +2102,15 @@ ov01_func_021D3DFC: @ 0x021D3DFC
 	add r5, r5, #0x4c
 	blt .L_021D3E28
 	ldr r0, [r6, #0x50]
-	bl ov01_func_021CFE2C
+	bl PartIcon_Draw
 	mov r0, r6
 	mov r1, #0x48
 	mov r2, #0x31
-	bl ov01_func_021D2D98
+	bl ItemTrade_DrawListRows
 	mov r0, r6
 	mov r1, #0xe
 	mov r2, #0x92
-	bl ov01_func_021D2B2C
+	bl ItemTrade_DrawCountText
 	ldr r0, [r6, #0xc]
 	tst r0, #4
 	bne .L_021D3E80
@@ -2118,15 +2118,15 @@ ov01_func_021D3DFC: @ 0x021D3DFC
 	bl SpriteObj_Draw
 .L_021D3E80:
 	ldr r0, [r6, #0x64]
-	bl ov01_func_021D1ADC
+	bl MsgWin_DrawChoiceSprites
 	bl Sprite_WriteOamAllLists
 	pop {r4, r5, r6, pc}
 	.global ov01_data_021D3E90
 ov01_data_021D3E90: @ 0x021D3E90
 	.word 0x020D3020
 
-	arm_func_start ov01_func_021D3E94
-ov01_func_021D3E94: @ 0x021D3E94
+	arm_func_start ItemTrade_LoadMainBgScreens
+ItemTrade_LoadMainBgScreens: @ 0x021D3E94
 	push {r3, lr}
 	ldr r0, ov01_data_021D3ED8
 	mov r1, #0x4000
@@ -2154,13 +2154,13 @@ ov01_data_021D3EDC: @ 0x021D3EDC
 ov01_data_021D3EE0: @ 0x021D3EE0
 	.word 0x021A2140
 
-	arm_func_start ov01_func_021D3EE4
-ov01_func_021D3EE4: @ 0x021D3EE4
+	arm_func_start ItemTrade_FreeMainObjects
+ItemTrade_FreeMainObjects: @ 0x021D3EE4
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl ov01_func_021D2C40
+	bl ItemTrade_FreeCountText
 	mov r0, r5
-	bl ov01_func_021D31D8
+	bl ItemTrade_FreeListRows
 	ldr r4, [r5, #0x1c]
 	cmp r4, #0
 	beq .L_021D3F14
@@ -2195,16 +2195,16 @@ ov01_func_021D3EE4: @ 0x021D3EE4
 ov01_data_021D3F64: @ 0x021D3F64
 	.word SpriteObj_ArrayDtor
 
-	arm_func_start ov01_func_021D3F68
-ov01_func_021D3F68: @ 0x021D3F68
+	arm_func_start ItemTrade_InitSubObjects
+ItemTrade_InitSubObjects: @ 0x021D3F68
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
 	mov r1, #2
 	strb r1, [r4, #0xb1]
-	bl ov01_func_021D320C
+	bl ItemTrade_InitPickTexts
 	mov r0, r4
-	bl ov01_func_021D4380
+	bl ItemTrade_InitPickIcons
 	ldr r0, [r4, #0xac]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x48]
@@ -2243,8 +2243,8 @@ ov01_func_021D3F68: @ 0x021D3F68
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D4010
-ov01_func_021D4010: @ 0x021D4010
+	arm_func_start ItemTrade_RefreshSubScreen
+ItemTrade_RefreshSubScreen: @ 0x021D4010
 	push {r4, lr}
 	ldr r1, ov01_data_021D4084
 	mov r4, r0
@@ -2268,9 +2268,9 @@ ov01_func_021D4010: @ 0x021D4010
 .L_021D4060:
 	ldrb r1, [r4, #0xb1]
 	mov r0, r4
-	bl ov01_func_021D33DC
+	bl ItemTrade_SetPickTexts
 	mov r0, r4
-	bl ov01_func_021D447C
+	bl ItemTrade_SetPickIcons
 	pop {r4, pc}
 .L_021D4078:
 	bic r0, r0, #0x20
@@ -2283,8 +2283,8 @@ ov01_data_021D4084: @ 0x021D4084
 ov01_data_021D4088: @ 0x021D4088
 	.word 0x021A5140
 
-	arm_func_start ov01_func_021D408C
-ov01_func_021D408C: @ 0x021D408C
+	arm_func_start ItemTrade_DrawSub
+ItemTrade_DrawSub: @ 0x021D408C
 	push {r4, lr}
 	ldr r1, ov01_data_021D410C
 	mov r4, r0
@@ -2299,9 +2299,9 @@ ov01_func_021D408C: @ 0x021D408C
 	mov r1, r0
 	bl Sprite_BeginDrawLists
 	mov r0, r4
-	bl ov01_func_021D4508
+	bl ItemTrade_DrawPickIcons
 	mov r0, r4
-	bl ov01_func_021D32CC
+	bl ItemTrade_DrawPickTexts
 	ldr r0, [r4, #0xa8]
 	bl func_020AE474
 	ldr r0, [r4, #0xd8]
@@ -2325,8 +2325,8 @@ ov01_data_021D410C: @ 0x021D410C
 ov01_data_021D4110: @ 0x021D4110
 	.word 0x020D3420
 
-	arm_func_start ov01_func_021D4114
-ov01_func_021D4114: @ 0x021D4114
+	arm_func_start ItemTrade_LoadSubBgScreens
+ItemTrade_LoadSubBgScreens: @ 0x021D4114
 	push {r3, lr}
 	ldr r0, ov01_data_021D4148
 	mov r1, #0x4000
@@ -2347,13 +2347,13 @@ ov01_data_021D4148: @ 0x021D4148
 ov01_data_021D414C: @ 0x021D414C
 	.word 0x021A5140
 
-	arm_func_start ov01_func_021D4150
-ov01_func_021D4150: @ 0x021D4150
+	arm_func_start ItemTrade_FreeSubObjects
+ItemTrade_FreeSubObjects: @ 0x021D4150
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D3530
+	bl ItemTrade_FreePickTexts
 	mov r0, r4
-	bl ov01_func_021D4530
+	bl ItemTrade_FreePickIcons
 	ldr r4, [r4, #0xa8]
 	cmp r4, #0
 	popeq {r4, pc}
@@ -2363,8 +2363,8 @@ ov01_func_021D4150: @ 0x021D4150
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D4184
-ov01_func_021D4184: @ 0x021D4184
+	arm_func_start ItemTrade_ClearPicks
+ItemTrade_ClearPicks: @ 0x021D4184
 	mov ip, #0
 	mov r3, #4
 	mov r1, #0x7f
@@ -2379,8 +2379,8 @@ ov01_func_021D4184: @ 0x021D4184
 	strh r1, [r0, #0x12]
 	bx lr
 
-	arm_func_start ov01_func_021D41B4
-ov01_func_021D41B4: @ 0x021D41B4
+	arm_func_start ItemTrade_ClearReceived
+ItemTrade_ClearReceived: @ 0x021D41B4
 	mov ip, #0
 	mov r3, #4
 	mov r1, #0x7f
@@ -2396,8 +2396,8 @@ ov01_func_021D41B4: @ 0x021D41B4
 	strh r1, [r0, #0x16]
 	bx lr
 
-	arm_func_start ov01_func_021D41E8
-ov01_func_021D41E8: @ 0x021D41E8
+	arm_func_start ItemTrade_AddPick
+ItemTrade_AddPick: @ 0x021D41E8
 	push {r4, r5, r6, lr}
 	ldr r2, [r0, #8]
 	mov r4, #0
@@ -2467,8 +2467,8 @@ ov01_func_021D41E8: @ 0x021D41E8
 ov01_data_021D42D8: @ 0x021D42D8
 	.word 0x021BA624
 
-	arm_func_start ov01_func_021D42DC
-ov01_func_021D42DC: @ 0x021D42DC
+	arm_func_start ItemTrade_ReturnLastPick
+ItemTrade_ReturnLastPick: @ 0x021D42DC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #3
@@ -2497,19 +2497,19 @@ ov01_func_021D42DC: @ 0x021D42DC
 ov01_data_021D4334: @ 0x021D4334
 	.word 0x021BA624
 
-	arm_func_start ov01_func_021D4338
-ov01_func_021D4338: @ 0x021D4338
+	arm_func_start ItemTrade_ReturnAllPicks
+ItemTrade_ReturnAllPicks: @ 0x021D4338
 	push {r4, lr}
 	mov r4, r0
 .L_021D4340:
 	mov r0, r4
-	bl ov01_func_021D42DC
+	bl ItemTrade_ReturnLastPick
 	cmp r0, #0
 	bne .L_021D4340
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D4354
-ov01_func_021D4354: @ 0x021D4354
+	arm_func_start ItemTrade_AddReceivedItem
+ItemTrade_AddReceivedItem: @ 0x021D4354
 	push {r3, lr}
 	add r0, r0, r1, lsl #1
 	ldrb r1, [r0, #0x28]
@@ -2524,8 +2524,8 @@ ov01_func_021D4354: @ 0x021D4354
 ov01_data_021D437C: @ 0x021D437C
 	.word 0x021BA624
 
-	arm_func_start ov01_func_021D4380
-ov01_func_021D4380: @ 0x021D4380
+	arm_func_start ItemTrade_InitPickIcons
+ItemTrade_InitPickIcons: @ 0x021D4380
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	ldr r1, ov01_data_021D4478
@@ -2554,7 +2554,7 @@ ov01_func_021D4380: @ 0x021D4380
 	asr r3, r2, #0x18
 	str r7, [sp]
 	mov r2, sb
-	bl ov01_func_021CFD64
+	bl PartIcon_Init
 .L_021D43F0:
 	add r1, sl, sb, lsl #2
 	str r0, [r1, #0x54]
@@ -2579,14 +2579,14 @@ ov01_func_021D4380: @ 0x021D4380
 	ldr r0, [r0, #0x54]
 	mov r1, #0x2f000
 	mov r3, #4
-	bl ov01_func_021CFE70
+	bl PartIcon_Place
 	mov r0, sb
 	bl AvatarEdit_GetPartListIndex
 	mov r2, r0
 	add r0, sl, sb, lsl #2
 	ldr r0, [r0, #0x54]
 	mov r1, sb
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	add sb, sb, #1
 	cmp sb, #4
 	blt .L_021D43C8
@@ -2596,8 +2596,8 @@ ov01_func_021D4380: @ 0x021D4380
 ov01_data_021D4478: @ 0x021D4478
 	.word 0x02234B00
 
-	arm_func_start ov01_func_021D447C
-ov01_func_021D447C: @ 0x021D447C
+	arm_func_start ItemTrade_SetPickIcons
+ItemTrade_SetPickIcons: @ 0x021D447C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sl, r0
 	mov r6, #0
@@ -2616,11 +2616,11 @@ ov01_func_021D447C: @ 0x021D447C
 	ldr r0, [r0, #0x54]
 	bne .L_021D44C8
 	mov r1, r5
-	bl ov01_func_021CFEB0
+	bl PartIcon_SetVisible
 	b .L_021D44F0
 .L_021D44C8:
 	mov r1, r4
-	bl ov01_func_021CFEB0
+	bl PartIcon_SetVisible
 	ldrb r0, [sb]
 	ldrb r1, [sb, #1]
 	bl AvatarPart_IdToListIndex
@@ -2628,7 +2628,7 @@ ov01_func_021D447C: @ 0x021D447C
 	mov r2, r0
 	ldrb r1, [sb]
 	ldr r0, [r3, #0x54]
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 .L_021D44F0:
 	add r6, r6, #1
 	cmp r6, #4
@@ -2637,22 +2637,22 @@ ov01_func_021D447C: @ 0x021D447C
 	blt .L_021D4498
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start ov01_func_021D4508
-ov01_func_021D4508: @ 0x021D4508
+	arm_func_start ItemTrade_DrawPickIcons
+ItemTrade_DrawPickIcons: @ 0x021D4508
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0
 .L_021D4514:
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x54]
-	bl ov01_func_021CFE2C
+	bl PartIcon_Draw
 	add r4, r4, #1
 	cmp r4, #4
 	blt .L_021D4514
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021D4530
-ov01_func_021D4530: @ 0x021D4530
+	arm_func_start ItemTrade_FreePickIcons
+ItemTrade_FreePickIcons: @ 0x021D4530
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r4, #0
@@ -2671,8 +2671,8 @@ ov01_func_021D4530: @ 0x021D4530
 	blt .L_021D453C
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov01_func_021D456C
-ov01_func_021D456C: @ 0x021D456C
+	arm_func_start ItemTrade_IsWornLastCopy
+ItemTrade_IsWornLastCopy: @ 0x021D456C
 	ldr r1, [r0, #8]
 	ldr r3, ov01_data_021D4610
 	ldr r2, [r1]
@@ -2728,8 +2728,8 @@ ov01_func_021D456C: @ 0x021D456C
 ov01_data_021D4610: @ 0x021D4610
 	.word 0x021BBCA4
 
-	arm_func_start ov01_func_021D4614
-ov01_func_021D4614: @ 0x021D4614
+	arm_func_start ItemTrade_PutSendData
+ItemTrade_PutSendData: @ 0x021D4614
 	push {r3, lr}
 	ldr ip, [r0, #0xc]
 	cmp r2, #0x20
@@ -2785,8 +2785,8 @@ ov01_func_021D4614: @ 0x021D4614
 	bl MI_CpuCopy8
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D46B4
-ov01_func_021D46B4: @ 0x021D46B4
+	arm_func_start ItemTrade_SendFlag1
+ItemTrade_SendFlag1: @ 0x021D46B4
 	ldr ip, ov01_data_021D46C8
 	add r1, r0, #0x30
 	mov r2, #1
@@ -2794,10 +2794,10 @@ ov01_func_021D46B4: @ 0x021D46B4
 	bx ip
 	.global ov01_data_021D46C8
 ov01_data_021D46C8: @ 0x021D46C8
-	.word ov01_func_021D4614
+	.word ItemTrade_PutSendData
 
-	arm_func_start ov01_func_021D46CC
-ov01_func_021D46CC: @ 0x021D46CC
+	arm_func_start ItemTrade_SendSelection
+ItemTrade_SendSelection: @ 0x021D46CC
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r1, [r0, #8]
@@ -2816,12 +2816,12 @@ ov01_func_021D46CC: @ 0x021D46CC
 	lsl ip, ip, #0x18
 	lsr ip, ip, #0x19
 	strb ip, [sp, #1]
-	bl ov01_func_021D4614
+	bl ItemTrade_PutSendData
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021D4720
-ov01_func_021D4720: @ 0x021D4720
+	arm_func_start ItemTrade_SendEntryInfo
+ItemTrade_SendEntryInfo: @ 0x021D4720
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -2866,12 +2866,12 @@ ov01_func_021D4720: @ 0x021D4720
 	mov r0, r6
 	add r1, r6, #0x30
 	mov r2, #4
-	bl ov01_func_021D4614
+	bl ItemTrade_PutSendData
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov01_func_021D47D0
-ov01_func_021D47D0: @ 0x021D47D0
+	arm_func_start ItemTrade_SendPicks
+ItemTrade_SendPicks: @ 0x021D47D0
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -2885,12 +2885,12 @@ ov01_func_021D47D0: @ 0x021D47D0
 	mov r0, r4
 	add r1, r4, #0x30
 	mov r2, #8
-	bl ov01_func_021D4614
+	bl ItemTrade_PutSendData
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021D4810
-ov01_func_021D4810: @ 0x021D4810
+	arm_func_start ItemTrade_SendFlag10
+ItemTrade_SendFlag10: @ 0x021D4810
 	push {r3, lr}
 	cmp r1, #0
 	ldr r2, [r0, #0xc]
@@ -2900,17 +2900,17 @@ ov01_func_021D4810: @ 0x021D4810
 	orr ip, r2, #0x20000
 	mov r2, #0x50
 	str ip, [r0, #0xc]
-	bl ov01_func_021D4614
+	bl ItemTrade_PutSendData
 	pop {r3, pc}
 .L_021D483C:
 	bic ip, r2, #0x20000
 	mov r2, #0x10
 	str ip, [r0, #0xc]
-	bl ov01_func_021D4614
+	bl ItemTrade_PutSendData
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D4850
-ov01_func_021D4850: @ 0x021D4850
+	arm_func_start ItemTrade_SendFlag20
+ItemTrade_SendFlag20: @ 0x021D4850
 	ldr ip, ov01_data_021D4864
 	add r1, r0, #0x30
 	mov r2, #0x20
@@ -2918,10 +2918,10 @@ ov01_func_021D4850: @ 0x021D4850
 	bx ip
 	.global ov01_data_021D4864
 ov01_data_021D4864: @ 0x021D4864
-	.word ov01_func_021D4614
+	.word ItemTrade_PutSendData
 
-	arm_func_start ov01_func_021D4868
-ov01_func_021D4868: @ 0x021D4868
+	arm_func_start ItemTrade_SendFlag80
+ItemTrade_SendFlag80: @ 0x021D4868
 	ldr ip, ov01_data_021D487C
 	add r1, r0, #0x30
 	mov r2, #0x80
@@ -2929,10 +2929,10 @@ ov01_func_021D4868: @ 0x021D4868
 	bx ip
 	.global ov01_data_021D487C
 ov01_data_021D487C: @ 0x021D487C
-	.word ov01_func_021D4614
+	.word ItemTrade_PutSendData
 
-	arm_func_start ov01_func_021D4880
-ov01_func_021D4880: @ 0x021D4880
+	arm_func_start ItemTrade_SendFlag100
+ItemTrade_SendFlag100: @ 0x021D4880
 	ldr ip, ov01_data_021D4894
 	add r1, r0, #0x30
 	mov r2, #0x100
@@ -2940,10 +2940,10 @@ ov01_func_021D4880: @ 0x021D4880
 	bx ip
 	.global ov01_data_021D4894
 ov01_data_021D4894: @ 0x021D4894
-	.word ov01_func_021D4614
+	.word ItemTrade_PutSendData
 
-	arm_func_start ov01_func_021D4898
-ov01_func_021D4898: @ 0x021D4898
+	arm_func_start ItemTrade_ApplyReceivedFlags
+ItemTrade_ApplyReceivedFlags: @ 0x021D4898
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -3044,8 +3044,8 @@ ov01_func_021D4898: @ 0x021D4898
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D4A04
-ov01_func_021D4A04: @ 0x021D4A04
+	arm_func_start ItemTrade_SendType20Replies
+ItemTrade_SendType20Replies: @ 0x021D4A04
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
 	ldr r0, [r8, #0xac]
@@ -3115,8 +3115,8 @@ ov01_func_021D4A04: @ 0x021D4A04
 	blt .L_021D4A30
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov01_func_021D4B04
-ov01_func_021D4B04: @ 0x021D4B04
+	arm_func_start ItemTrade_AreRepliesSent
+ItemTrade_AreRepliesSent: @ 0x021D4B04
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xac]
@@ -3148,8 +3148,8 @@ ov01_func_021D4B04: @ 0x021D4B04
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov01_func_021D4B74
-ov01_func_021D4B74: @ 0x021D4B74
+	arm_func_start ItemTrade_SetCommCallbacks
+ItemTrade_SetCommCallbacks: @ 0x021D4B74
 	push {r4, lr}
 	ldr r1, ov01_data_021D4BDC
 	mov r4, r0
@@ -3182,16 +3182,16 @@ ov01_data_021D4BDC: @ 0x021D4BDC
 	.word 0x021BF238
 	.global ov01_data_021D4BE0
 ov01_data_021D4BE0: @ 0x021D4BE0
-	.word ov01_func_021D5FDC
+	.word ItemTrade_OnCommMemberLost
 	.global ov01_data_021D4BE4
 ov01_data_021D4BE4: @ 0x021D4BE4
-	.word ov01_func_021D63BC
+	.word ItemTrade_OnWifiCommError
 	.global ov01_data_021D4BE8
 ov01_data_021D4BE8: @ 0x021D4BE8
-	.word ov01_func_021D63C8
+	.word ItemTrade_OnWirelessCommError
 
-	arm_func_start ov01_func_021D4BEC
-ov01_func_021D4BEC: @ 0x021D4BEC
+	arm_func_start ItemTrade_BuildSendPacket
+ItemTrade_BuildSendPacket: @ 0x021D4BEC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xac]
@@ -3218,8 +3218,8 @@ ov01_func_021D4BEC: @ 0x021D4BEC
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D4C50
-ov01_func_021D4C50: @ 0x021D4C50
+	arm_func_start ItemTrade_SendPending
+ItemTrade_SendPending: @ 0x021D4C50
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -3232,7 +3232,7 @@ ov01_func_021D4C50: @ 0x021D4C50
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov01_func_021D4BEC
+	bl ItemTrade_BuildSendPacket
 	ldr r0, [r4, #0xac]
 	ldrb r1, [r4, #0xb0]
 	ldr r2, [r0]
@@ -3247,8 +3247,8 @@ ov01_func_021D4C50: @ 0x021D4C50
 	str r0, [r4, #0xc]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D4CB8
-ov01_func_021D4CB8: @ 0x021D4CB8
+	arm_func_start ItemTrade_ReceivePackets
+ItemTrade_ReceivePackets: @ 0x021D4CB8
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r0
 	ldr r0, [r7, #0xc]
@@ -3343,8 +3343,8 @@ ov01_func_021D4DDC: @ 0x021D4DDC
 	blx r1
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D4DF4
-ov01_func_021D4DF4: @ 0x021D4DF4
+	arm_func_start ItemTrade_IsWifiComm
+ItemTrade_IsWifiComm: @ 0x021D4DF4
 	push {r3, lr}
 	ldr r0, [r0, #0xac]
 	ldr r1, [r0]
@@ -3355,11 +3355,11 @@ ov01_func_021D4DF4: @ 0x021D4DF4
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D4E18
-ov01_func_021D4E18: @ 0x021D4E18
+	arm_func_start ItemTrade_InitComm
+ItemTrade_InitComm: @ 0x021D4E18
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D4B74
+	bl ItemTrade_SetCommCallbacks
 	mov r0, #0
 	str r0, [r4]
 	pop {r4, pc}
@@ -3382,11 +3382,11 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	strne r0, [r4, #0xc]
 	ldrb r1, [r4, #0xb0]
 	mov r0, r4
-	bl ov01_func_021D4CB8
+	bl ItemTrade_ReceivePackets
 	mov r0, r4
-	bl ov01_func_021D4898
+	bl ItemTrade_ApplyReceivedFlags
 	mov r0, r4
-	bl ov01_func_021D4A04
+	bl ItemTrade_SendType20Replies
 	ldr r0, [r4, #0xac]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x28]
@@ -3401,7 +3401,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	bic r1, r0, #0x100000
 	mov r0, r4
 	str r1, [r4, #0xc]
-	bl ov01_func_021D4720
+	bl ItemTrade_SendEntryInfo
 .L_021D4EC0:
 	ldr r0, [r4]
 	cmp r0, #0x25
@@ -3506,7 +3506,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	mov r2, #1
 	mov r0, r4
 	str r2, [r1, #0x20]
-	bl ov01_func_021D46B4
+	bl ItemTrade_SendFlag1
 	mov r0, #1
 	str r0, [r4]
 	b .L_021D5B44
@@ -3551,7 +3551,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	bic r1, r0, #0x2000
 	mov r0, r4
 	str r1, [r4, #0xc]
-	bl ov01_func_021D41E8
+	bl ItemTrade_AddPick
 	cmp r0, #0
 	bne .L_021D50AC
 	ldr r0, [r4, #0xc]
@@ -3700,7 +3700,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	b .L_021D5B44
 .L_021D5284:
 	mov r0, r4
-	bl ov01_func_021D47D0
+	bl ItemTrade_SendPicks
 	mov r0, #0xb
 	str r0, [r4]
 	mov r0, #1
@@ -3797,13 +3797,13 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	mov r0, r4
 	beq .L_021D5404
 	mov r1, #1
-	bl ov01_func_021D4810
+	bl ItemTrade_SendFlag10
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	b .L_021D5414
 .L_021D5404:
 	mov r1, #0
-	bl ov01_func_021D4810
+	bl ItemTrade_SendFlag10
 	mov r0, #0x90
 	bl Snd_PlaySe
 .L_021D5414:
@@ -4018,7 +4018,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	bne .L_021D5B44
 	ldrsh r1, [r4, #0x16]
 	mov r0, r4
-	bl ov01_func_021D4354
+	bl ItemTrade_AddReceivedItem
 	cmp r0, #0
 	bne .L_021D578C
 	mov r0, #0x1b
@@ -4133,7 +4133,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	str r2, [r1, #0x20]
 	mov r1, #0x1e
 	str r1, [r4]
-	bl ov01_func_021D4850
+	bl ItemTrade_SendFlag20
 	b .L_021D5B44
 .L_021D58F0:
 	ldr r0, [r4, #0xc]
@@ -4158,7 +4158,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	mov r1, #0x1f
 	mov r0, r4
 	str r1, [r4]
-	bl ov01_func_021D4868
+	bl ItemTrade_SendFlag80
 	bl Util_MakeClockSeed
 	ldr r1, ov01_data_021D5BA4
 	ldr r2, ov01_data_021D5BA8
@@ -4185,7 +4185,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	cmp r0, #0
 	beq .L_021D5B44
 	mov r0, r4
-	bl ov01_func_021D5D68
+	bl ItemTrade_StartSave
 	cmp r0, #0
 	movne r0, #0x20
 	strne r0, [r4]
@@ -4196,14 +4196,14 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	b .L_021D5B44
 .L_021D59D0:
 	mov r0, r4
-	bl ov01_func_021D5D9C
+	bl ItemTrade_PollSave
 	cmp r0, #0
 	bne .L_021D5B44
 	ldr r1, ov01_data_021D5BAC
 	mov r2, #1
 	mov r0, r4
 	str r2, [r1, #0x18]
-	bl ov01_func_021D4880
+	bl ItemTrade_SendFlag100
 	mov r0, #0x21
 	str r0, [r4]
 	mov r0, #0x64
@@ -4231,16 +4231,16 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	str r0, [r4, #4]
 	cmp r0, #0
 	bgt .L_021D5B44
-	bl ov01_func_021D5EEC
+	bl ItemTrade_RestoreOwnedItems
 	mov r0, r4
-	bl ov01_func_021D5D68
+	bl ItemTrade_StartSave
 	cmp r0, #0
 	movne r0, #0x22
 	strne r0, [r4]
 	b .L_021D5B44
 .L_021D5A74:
 	mov r0, r4
-	bl ov01_func_021D5D9C
+	bl ItemTrade_PollSave
 	cmp r0, #0
 	bne .L_021D5B44
 	mov r0, #1
@@ -4257,7 +4257,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	b .L_021D5B44
 .L_021D5AB4:
 	mov r0, r4
-	bl ov01_func_021D4338
+	bl ItemTrade_ReturnAllPicks
 	mov r0, #0x24
 	str r0, [r4]
 	mov r0, #0x50
@@ -4286,7 +4286,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	b .L_021D5B44
 .L_021D5B20:
 	mov r0, r4
-	bl ov01_func_021D4B04
+	bl ItemTrade_AreRepliesSent
 	cmp r0, #0
 	beq .L_021D5B44
 	mov r0, r4
@@ -4296,7 +4296,7 @@ ItemTrade_RunExchange: @ 0x021D4E30
 	str r0, [r4, #0xc]
 .L_021D5B44:
 	mov r0, r4
-	bl ov01_func_021D4C50
+	bl ItemTrade_SendPending
 	mov r0, #1
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
@@ -4391,7 +4391,7 @@ ItemTrade_SelectItem: @ 0x021D5BB8
 	lsl r1, r1, #0x1f
 	lsrs r1, r1, #0x1f
 	beq .L_021D5C5C
-	bl ov01_func_021D456C
+	bl ItemTrade_IsWornLastCopy
 	cmp r0, #0
 	beq .L_021D5C44
 	mov r0, #1
@@ -4412,7 +4412,7 @@ ItemTrade_SelectItem: @ 0x021D5BB8
 	pop {r3, r4, pc}
 .L_021D5C44:
 	mov r0, r4
-	bl ov01_func_021D46CC
+	bl ItemTrade_SendSelection
 	mov r0, #3
 	add sp, sp, #4
 	str r0, [r4]
@@ -4431,7 +4431,7 @@ ItemTrade_EndSelection: @ 0x021D5C70
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl ov01_func_021D42DC
+	bl ItemTrade_ReturnLastPick
 	cmp r0, #0
 	bne .L_021D5CBC
 	mov r2, #1
@@ -4503,8 +4503,8 @@ ov01_data_021D5D60: @ 0x021D5D60
 ov01_data_021D5D64: @ 0x021D5D64
 	.word 0x00009056
 
-	arm_func_start ov01_func_021D5D68
-ov01_func_021D5D68: @ 0x021D5D68
+	arm_func_start ItemTrade_StartSave
+ItemTrade_StartSave: @ 0x021D5D68
 	push {r3, lr}
 	ldr r1, ov01_data_021D5D98
 	add r0, r0, #0xc4
@@ -4521,8 +4521,8 @@ ov01_func_021D5D68: @ 0x021D5D68
 ov01_data_021D5D98: @ 0x021D5D98
 	.word 0x021BA724
 
-	arm_func_start ov01_func_021D5D9C
-ov01_func_021D5D9C: @ 0x021D5D9C
+	arm_func_start ItemTrade_PollSave
+ItemTrade_PollSave: @ 0x021D5D9C
 	push {r3, lr}
 	add r0, r0, #0xc4
 	bl SaveData_PollWrite
@@ -4540,30 +4540,30 @@ ov01_func_021D5DB8: @ 0x021D5DB8
 ov01_data_021D5DC4: @ 0x021D5DC4
 	.word 0x0203A0D0
 
-	arm_func_start ov01_func_021D5DC8
-ov01_func_021D5DC8: @ 0x021D5DC8
+	arm_func_start ItemTrade_ReleaseSubScreen
+ItemTrade_ReleaseSubScreen: @ 0x021D5DC8
 	push {r3, lr}
 	ldr r0, ov01_data_021D5DF0
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl ov01_func_021D27F8
+	bl ItemTrade_FreeSubGfx
 	ldr r0, ov01_data_021D5DF0
 	ldr r0, [r0, #4]
-	bl ov01_func_021D4150
+	bl ItemTrade_FreeSubObjects
 	pop {r3, pc}
 	.global ov01_data_021D5DF0
 ov01_data_021D5DF0: @ 0x021D5DF0
 	.word 0x02244E20
 
-	arm_func_start ov01_func_021D5DF4
-ov01_func_021D5DF4: @ 0x021D5DF4
+	arm_func_start ItemTrade_RestoreSubScreen
+ItemTrade_RestoreSubScreen: @ 0x021D5DF4
 	push {r3, lr}
 	ldr r0, ov01_data_021D5E44
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	popeq {r3, pc}
-	bl ov01_func_021D2388
+	bl ItemTrade_SetupSubBgs
 	mov r0, #2
 	mov r1, #0
 	bl ObjVram_SetNextOffset
@@ -4576,7 +4576,7 @@ ov01_func_021D5DF4: @ 0x021D5DF4
 	bl ItemTrade_LoadSubGfx
 	ldr r0, ov01_data_021D5E44
 	ldr r0, [r0, #4]
-	bl ov01_func_021D3F68
+	bl ItemTrade_InitSubObjects
 	pop {r3, pc}
 	.global ov01_data_021D5E44
 ov01_data_021D5E44: @ 0x021D5E44
@@ -4585,8 +4585,8 @@ ov01_data_021D5E44: @ 0x021D5E44
 ov01_data_021D5E48: @ 0x021D5E48
 	.word 0x00005780
 
-	arm_func_start ov01_func_021D5E4C
-ov01_func_021D5E4C: @ 0x021D5E4C
+	arm_func_start ItemTrade_BackupOwnedItems
+ItemTrade_BackupOwnedItems: @ 0x021D5E4C
 	push {r4, lr}
 	mov r0, #0x190
 	bl Mem_Alloc
@@ -4632,8 +4632,8 @@ ov01_data_021D5EE4: @ 0x021D5EE4
 ov01_data_021D5EE8: @ 0x021D5EE8
 	.word 0x021BBCAC
 
-	arm_func_start ov01_func_021D5EEC
-ov01_func_021D5EEC: @ 0x021D5EEC
+	arm_func_start ItemTrade_RestoreOwnedItems
+ItemTrade_RestoreOwnedItems: @ 0x021D5EEC
 	push {r4, lr}
 	ldr r0, ov01_data_021D5F48
 	ldr r4, ov01_data_021D5F4C
@@ -4664,8 +4664,8 @@ ov01_data_021D5F48: @ 0x021D5F48
 ov01_data_021D5F4C: @ 0x021D5F4C
 	.word 0x021BBCAC
 
-	arm_func_start ov01_func_021D5F50
-ov01_func_021D5F50: @ 0x021D5F50
+	arm_func_start ItemTrade_FreeOwnedItemsBackup
+ItemTrade_FreeOwnedItemsBackup: @ 0x021D5F50
 	push {r3, lr}
 	ldr r0, ov01_data_021D5FD8
 	ldr r0, [r0, #8]
@@ -4707,8 +4707,8 @@ ov01_func_021D5F50: @ 0x021D5F50
 ov01_data_021D5FD8: @ 0x021D5FD8
 	.word 0x02244E20
 
-	arm_func_start ov01_func_021D5FDC
-ov01_func_021D5FDC: @ 0x021D5FDC
+	arm_func_start ItemTrade_OnCommMemberLost
+ItemTrade_OnCommMemberLost: @ 0x021D5FDC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x50
 	ldr r1, ov01_data_021D63B0
@@ -4990,16 +4990,16 @@ ov01_data_021D63B4: @ 0x021D63B4
 ov01_data_021D63B8: @ 0x021D63B8
 	.word 0x02244E20
 
-	arm_func_start ov01_func_021D63BC
-ov01_func_021D63BC: @ 0x021D63BC
+	arm_func_start ItemTrade_OnWifiCommError
+ItemTrade_OnWifiCommError: @ 0x021D63BC
 	ldr ip, ov01_data_021D63C4
 	bx ip
 	.global ov01_data_021D63C4
 ov01_data_021D63C4: @ 0x021D63C4
 	.word 0x02033980
 
-	arm_func_start ov01_func_021D63C8
-ov01_func_021D63C8: @ 0x021D63C8
+	arm_func_start ItemTrade_OnWirelessCommError
+ItemTrade_OnWirelessCommError: @ 0x021D63C8
 	push {r3, lr}
 	mov r3, r1
 	mov r1, #0
@@ -5101,14 +5101,14 @@ ov01_data_021D64D8: @ 0x021D64D8
 	.word 0x02244E3C
 	.global ov01_data_021D64DC
 ov01_data_021D64DC: @ 0x021D64DC
-	.word ov01_func_021D67E4
+	.word ItemColle_Callback8
 
 	arm_func_start SceneItemCollection_Exit
 SceneItemCollection_Exit: @ 0x021D64E0
 	push {r4, lr}
 	ldr r0, ov01_data_021D6514
 	ldr r0, [r0]
-	bl ov01_func_021D6810
+	bl ItemColle_FreeGfx
 	ldr r0, ov01_data_021D6514
 	ldr r4, [r0]
 	cmp r4, #0
@@ -5243,9 +5243,9 @@ ItemColle_SetupGfx: @ 0x021D6610
 	mov r0, r4
 	bl ItemColle_Setup3D
 	mov r0, r4
-	bl ov01_func_021D6994
+	bl ItemColle_SetupMainBgs
 	mov r0, r4
-	bl ov01_func_021D6A00
+	bl ItemColle_SetupSubBgs
 	mov r0, #3
 	bl CopyQueue_Reset
 	bl Sprite_ResetDrawLists
@@ -5282,17 +5282,17 @@ ItemColle_SetupGfx: @ 0x021D6610
 	beq .L_021D6744
 	mov r1, #4
 	mov r2, #6
-	bl ov01_func_021D0A10
+	bl ShopList_Init
 .L_021D6744:
 	str r0, [r4, #8]
 	mov r0, r4
-	bl ov01_func_021D6ED0
+	bl ItemColle_SetupPartList
 	mov r0, r4
-	bl ov01_func_021D7D58
+	bl ItemColle_InitMainObjects
 	mov r0, r4
-	bl ov01_func_021D855C
+	bl ItemColle_InitMainSprites
 	mov r0, r4
-	bl ov01_func_021D7A84
+	bl ItemColle_LoadAvatarModel
 	pop {r4, pc}
 	.global ov01_data_021D676C
 ov01_data_021D676C: @ 0x021D676C
@@ -5321,13 +5321,13 @@ ItemColle_Update: @ 0x021D6780
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, r4
-	bl ov01_func_021D6F24
+	bl ItemColle_UpdateListInput
 	mov r0, r4
-	bl ov01_func_021D8088
+	bl ItemColle_UpdateSub
 	mov r0, r4
-	bl ov01_func_021D876C
+	bl ItemColle_DrawMain
 	mov r0, r4
-	bl ov01_func_021D7BD0
+	bl ItemColle_DrawAvatarModel
 	ldr r0, ov01_data_021D67E0
 	ldrh r0, [r0, #2]
 	tst r0, #2
@@ -5342,40 +5342,40 @@ ov01_data_021D67DC: @ 0x021D67DC
 ov01_data_021D67E0: @ 0x021D67E0
 	.word 0x0219C6E0
 
-	arm_func_start ov01_func_021D67E4
-ov01_func_021D67E4: @ 0x021D67E4
+	arm_func_start ItemColle_Callback8
+ItemColle_Callback8: @ 0x021D67E4
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021D7D20
 	mov r0, r4
-	bl ov01_func_021D84C0
+	bl ItemColle_LoadSubBgScreens
 	mov r0, r4
-	bl ov01_func_021D8944
+	bl ItemColle_LoadMainBgScreens
 	mov r0, #3
 	bl Oam_LoadBuffers
 	bl CopyQueue_Flush
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D6810
-ov01_func_021D6810: @ 0x021D6810
+	arm_func_start ItemColle_FreeGfx
+ItemColle_FreeGfx: @ 0x021D6810
 	push {r4, lr}
 	mov r4, r0
 	bl ObjFont_Free
 	mov r0, r4
-	bl ov01_func_021D6E94
+	bl ItemColle_FreeMainGfx
 	mov r0, r4
-	bl ov01_func_021D6E28
+	bl ItemColle_FreeSubGfx
 	mov r0, r4
-	bl ov01_func_021D7D24
+	bl ItemColle_FreeAvatarModel
 	mov r0, r4
-	bl ov01_func_021D8510
+	bl ItemColle_FreeMainObjects
 	mov r0, r4
 	bl ov01_func_021D8970
 	ldr r4, [r4, #8]
 	cmp r4, #0
 	beq .L_021D6860
 	mov r0, r4
-	bl ov01_func_021D0A68
+	bl ShopList_Release
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021D6860:
@@ -5475,8 +5475,8 @@ ov01_data_021D698C: @ 0x021D698C
 ov01_data_021D6990: @ 0x021D6990
 	.word 0x04001000
 
-	arm_func_start ov01_func_021D6994
-ov01_func_021D6994: @ 0x021D6994
+	arm_func_start ItemColle_SetupMainBgs
+ItemColle_SetupMainBgs: @ 0x021D6994
 	push {r3, lr}
 	mov ip, #0x4000000
 	ldr r0, [ip]
@@ -5505,8 +5505,8 @@ ov01_func_021D6994: @ 0x021D6994
 	bl G2x_SetBlendAlpha_
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D6A00
-ov01_func_021D6A00: @ 0x021D6A00
+	arm_func_start ItemColle_SetupSubBgs
+ItemColle_SetupSubBgs: @ 0x021D6A00
 	ldr r1, ov01_data_021D6A8C
 	mov r0, #0
 	ldr r2, [r1]
@@ -5593,8 +5593,8 @@ ov01_data_021D6B18: @ 0x021D6B18
 ov01_data_021D6B1C: @ 0x021D6B1C
 	.word 0xBFFF0000
 
-	arm_func_start ov01_func_021D6B20
-ov01_func_021D6B20: @ 0x021D6B20
+	arm_func_start ItemColle_MakeFilePath
+ItemColle_MakeFilePath: @ 0x021D6B20
 	push {r3, lr}
 	sub sp, sp, #8
 	mov r0, r1
@@ -5632,7 +5632,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	mov r2, #1
 	mov r4, r0
 	str r3, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	ldr r1, ov01_data_021D6D0C
 	add r0, sp, #4
 	bl File_LoadTo
@@ -5642,7 +5642,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	mov r2, #1
 	mov r3, #0
 	str ip, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	bl G2S_GetBG0CharPtr
 	mov r1, r0
 	add r0, sp, #4
@@ -5653,7 +5653,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	bl G2S_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #4
@@ -5667,7 +5667,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	add r1, sp, #4
 	mov r3, #0
 	str r2, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021D6D10
@@ -5680,7 +5680,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	add r1, sp, #4
 	mov r3, #2
 	str r2, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021D6D14
@@ -5693,7 +5693,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	mov r0, r4
 	mov r3, #3
 	str r2, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	mov r2, #0
@@ -5702,7 +5702,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	add r1, sp, #4
 	mov r3, r2
 	str r2, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	mov r0, #2
 	add r1, sp, #4
 	bl Gfx_LoadObjPaletteFile
@@ -5712,7 +5712,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r0, sp, #4
 	bl ObjGfx_LoadKnce
 	str r0, [r4, #0x528]
@@ -5722,7 +5722,7 @@ ItemColle_LoadSubGfx: @ 0x021D6B6C
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	mov r0, #2
 	add r1, sp, #4
 	bl ObjGfx_LoadKnchAtNextOffset
@@ -5748,7 +5748,7 @@ ItemColle_LoadMainGfx: @ 0x021D6D18
 	mov r2, #1
 	mov r4, r0
 	str r3, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r0, sp, #4
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -5758,7 +5758,7 @@ ItemColle_LoadMainGfx: @ 0x021D6D18
 	mov r2, #1
 	mov r3, #0
 	str ip, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	bl G2_GetBG1CharPtr
 	mov r1, r0
 	add r0, sp, #4
@@ -5768,7 +5768,7 @@ ItemColle_LoadMainGfx: @ 0x021D6D18
 	add r1, sp, #4
 	mov r3, r2
 	str r2, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r0, sp, #4
 	bl File_LoadToHeap
 	ldr r1, ov01_data_021D6E24
@@ -5781,7 +5781,7 @@ ItemColle_LoadMainGfx: @ 0x021D6D18
 	add r1, sp, #4
 	mov r3, r2
 	str r2, [sp]
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	mov r0, #1
 	add r1, sp, #4
 	bl Gfx_LoadObjPaletteFile
@@ -5791,7 +5791,7 @@ ItemColle_LoadMainGfx: @ 0x021D6D18
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r0, sp, #4
 	bl ObjGfx_LoadKnce
 	str r0, [r4, #0x530]
@@ -5801,7 +5801,7 @@ ItemColle_LoadMainGfx: @ 0x021D6D18
 	mov r0, r4
 	add r1, sp, #4
 	mov r3, r2
-	bl ov01_func_021D6B20
+	bl ItemColle_MakeFilePath
 	add r1, sp, #4
 	mov r0, #1
 	bl ObjGfx_LoadKnchAtNextOffset
@@ -5812,8 +5812,8 @@ ItemColle_LoadMainGfx: @ 0x021D6D18
 ov01_data_021D6E24: @ 0x021D6E24
 	.word 0x021A1140
 
-	arm_func_start ov01_func_021D6E28
-ov01_func_021D6E28: @ 0x021D6E28
+	arm_func_start ItemColle_FreeSubGfx
+ItemColle_FreeSubGfx: @ 0x021D6E28
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x51c]
@@ -5845,8 +5845,8 @@ ov01_func_021D6E28: @ 0x021D6E28
 	str r0, [r4, #0x528]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D6E94
-ov01_func_021D6E94: @ 0x021D6E94
+	arm_func_start ItemColle_FreeMainGfx
+ItemColle_FreeMainGfx: @ 0x021D6E94
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x518]
@@ -5864,8 +5864,8 @@ ov01_func_021D6E94: @ 0x021D6E94
 	str r0, [r4, #0x530]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D6ED0
-ov01_func_021D6ED0: @ 0x021D6ED0
+	arm_func_start ItemColle_SetupPartList
+ItemColle_SetupPartList: @ 0x021D6ED0
 	ldr r3, ov01_data_021D6F20
 	mov r2, #0
 .L_021D6ED8:
@@ -5891,8 +5891,8 @@ ov01_func_021D6ED0: @ 0x021D6ED0
 ov01_data_021D6F20: @ 0x021D6F20
 	.word 0x021BBCAC
 
-	arm_func_start ov01_func_021D6F24
-ov01_func_021D6F24: @ 0x021D6F24
+	arm_func_start ItemColle_UpdateListInput
+ItemColle_UpdateListInput: @ 0x021D6F24
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
@@ -5901,7 +5901,7 @@ ov01_func_021D6F24: @ 0x021D6F24
 	tst r0, #8
 	popeq {r4, pc}
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0B78
+	bl ShopList_UpdateCursor
 	cmp r0, #0
 	beq .L_021D6F6C
 	cmp r0, #1
@@ -5926,7 +5926,7 @@ ov01_func_021D6F24: @ 0x021D6F24
 	strh r0, [r4, #0xc]
 .L_021D6F98:
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0A7C
+	bl ShopList_UpdateTab
 	cmp r0, #0
 	beq .L_021D6FB8
 	ldrh r0, [r4, #0xc]
@@ -5959,8 +5959,8 @@ ov01_func_021D6F24: @ 0x021D6F24
 ov01_data_021D700C: @ 0x021D700C
 	.word 0x0219C6E0
 
-	arm_func_start ov01_func_021D7010
-ov01_func_021D7010: @ 0x021D7010
+	arm_func_start ItemColle_UpdateButtonSprites
+ItemColle_UpdateButtonSprites: @ 0x021D7010
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	add r0, r4, #0xac
@@ -5970,7 +5970,7 @@ ov01_func_021D7010: @ 0x021D7010
 	mov r1, #1
 	bl SpriteObj_SetVisible
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0EB0
+	bl ShopList_FitsOnePage
 	cmp r0, #0
 	beq .L_021D705C
 	add r0, r4, #0xac
@@ -5982,7 +5982,7 @@ ov01_func_021D7010: @ 0x021D7010
 	b .L_021D7094
 .L_021D705C:
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0E7C
+	bl ShopList_GetScrollEdge
 	cmp r0, #1
 	beq .L_021D7078
 	cmp r0, #2
@@ -5999,13 +5999,13 @@ ov01_func_021D7010: @ 0x021D7010
 	bl SpriteObj_SetVisible
 .L_021D7094:
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0DEC
+	bl Pad_IsUpHeld
 	mov r1, r0
 	add r0, r4, #0xac
 	mov r2, #1
 	bl SpriteObj_StartAnim
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0E10
+	bl Pad_IsDownHeld
 	mov r1, r0
 	add r0, r4, #0xf8
 	add r1, r1, #2
@@ -6017,7 +6017,7 @@ ov01_func_021D7010: @ 0x021D7010
 	mov r2, r0
 	mov r0, r5
 	ldr r1, [r5]
-	bl ov01_func_021D0EF0
+	bl ShopList_FindPart
 	mov r5, r0
 	ldr r0, [r4, #8]
 	ldr r6, [r0, #0xc]
@@ -6064,8 +6064,8 @@ ov01_func_021D7010: @ 0x021D7010
 	bl SpriteObj_SetVisible
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov01_func_021D7188
-ov01_func_021D7188: @ 0x021D7188
+	arm_func_start ItemColle_CopyBgRect
+ItemColle_CopyBgRect: @ 0x021D7188
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r4, [sp, #0x14]
@@ -6083,8 +6083,8 @@ ov01_func_021D7188: @ 0x021D7188
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021D71C8
-ov01_func_021D71C8: @ 0x021D71C8
+	arm_func_start ItemColle_InitCountText
+ItemColle_InitCountText: @ 0x021D71C8
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #2
@@ -6094,11 +6094,11 @@ ov01_func_021D71C8: @ 0x021D71C8
 	bl TextSprite_InitValue
 	mov r0, r4
 	mov r1, #0
-	bl ov01_func_021D72B4
+	bl ItemColle_SetCountText
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D71F4
-ov01_func_021D71F4: @ 0x021D71F4
+	arm_func_start ItemColle_DrawCountText
+ItemColle_DrawCountText: @ 0x021D71F4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	ldr r3, [r5, #8]
@@ -6152,8 +6152,8 @@ ov01_func_021D71F4: @ 0x021D71F4
 	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov01_func_021D72B4
-ov01_func_021D72B4: @ 0x021D72B4
+	arm_func_start ItemColle_SetCountText
+ItemColle_SetCountText: @ 0x021D72B4
 	push {r3, lr}
 	ldr lr, [r0, #8]
 	ldr r2, [r0, #0x4f8]
@@ -6174,8 +6174,8 @@ ov01_func_021D72B4: @ 0x021D72B4
 	bl TextSprite_SetValue
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D7300
-ov01_func_021D7300: @ 0x021D7300
+	arm_func_start ItemColle_InitListRows
+ItemColle_InitListRows: @ 0x021D7300
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	add r1, r0, #0x78
@@ -6208,12 +6208,12 @@ ov01_func_021D7300: @ 0x021D7300
 	blt .L_021D7330
 	ldr r0, [sp, #8]
 	mov r1, #0
-	bl ov01_func_021D753C
+	bl ItemColle_SetListRows
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov01_func_021D7388
-ov01_func_021D7388: @ 0x021D7388
+	arm_func_start ItemColle_DrawListRows
+ItemColle_DrawListRows: @ 0x021D7388
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	str r0, [sp, #4]
@@ -6334,8 +6334,8 @@ ov01_func_021D7388: @ 0x021D7388
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov01_func_021D753C
-ov01_func_021D753C: @ 0x021D753C
+	arm_func_start ItemColle_SetListRows
+ItemColle_SetListRows: @ 0x021D753C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xb8
 	mov r5, r0
@@ -6464,8 +6464,8 @@ ov01_data_021D76DC: @ 0x021D76DC
 ov01_data_021D76E0: @ 0x021D76E0
 	.word 0x00008091
 
-	arm_func_start ov01_func_021D76E4
-ov01_func_021D76E4: @ 0x021D76E4
+	arm_func_start ItemColle_InitPercentText
+ItemColle_InitPercentText: @ 0x021D76E4
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x104
@@ -6476,11 +6476,11 @@ ov01_func_021D76E4: @ 0x021D76E4
 	bl TextSprite_InitValue
 	mov r0, r4
 	mov r1, #0
-	bl ov01_func_021D77B4
+	bl ItemColle_SetPercentText
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D7714
-ov01_func_021D7714: @ 0x021D7714
+	arm_func_start ItemColle_DrawPercentText
+ItemColle_DrawPercentText: @ 0x021D7714
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -6526,8 +6526,8 @@ ov01_func_021D7714: @ 0x021D7714
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov01_func_021D77B4
-ov01_func_021D77B4: @ 0x021D77B4
+	arm_func_start ItemColle_SetPercentText
+ItemColle_SetPercentText: @ 0x021D77B4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r3, [r6, #8]
@@ -6624,8 +6624,8 @@ ov01_func_021D77B4: @ 0x021D77B4
 	bl TextSprite_SetValue
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov01_func_021D78F0
-ov01_func_021D78F0: @ 0x021D78F0
+	arm_func_start ItemColle_InitPartIcon
+ItemColle_InitPartIcon: @ 0x021D78F0
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	bl AvatarEdit_Init
@@ -6642,7 +6642,7 @@ ov01_func_021D78F0: @ 0x021D78F0
 	ldr r2, [r4, #8]
 	mov r1, #2
 	ldr r2, [r2]
-	bl ov01_func_021CFD64
+	bl PartIcon_Init
 .L_021D7934:
 	str r0, [r4, #0x3f8]
 	mov r0, #1
@@ -6651,14 +6651,14 @@ ov01_func_021D78F0: @ 0x021D78F0
 	mov r1, #0x15000
 	mov r2, #0x48000
 	mov r3, #4
-	bl ov01_func_021CFE70
+	bl PartIcon_Place
 	ldr r0, [r4, #8]
 	ldr r2, [r0]
 	ldr r1, [r0, #8]
 	add r2, r0, r2, lsl #2
 	ldr r2, [r2, #0x28]
 	add r5, r2, r1, lsl #1
-	bl ov01_func_021D0ED0
+	bl ShopList_IsEmpty
 	cmp r0, #0
 	bne .L_021D7988
 	ldrh r1, [r5]
@@ -6670,7 +6670,7 @@ ov01_func_021D78F0: @ 0x021D78F0
 	ldr r0, [r4, #0x3f8]
 	ldr r1, [r1]
 	mov r2, #0
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	pop {r3, r4, r5, pc}
 .L_021D79A0:
 	ldr r0, [r4, #8]
@@ -6682,11 +6682,11 @@ ov01_func_021D78F0: @ 0x021D78F0
 	mov r2, r0
 	ldr r0, [r4, #0x3f8]
 	ldr r1, [r1]
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021D79CC
-ov01_func_021D79CC: @ 0x021D79CC
+	arm_func_start ItemColle_SetPartIcon
+ItemColle_SetPartIcon: @ 0x021D79CC
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
@@ -6695,7 +6695,7 @@ ov01_func_021D79CC: @ 0x021D79CC
 	add r2, r0, r2, lsl #2
 	ldr r2, [r2, #0x28]
 	add r5, r2, r1, lsl #1
-	bl ov01_func_021D0ED0
+	bl ShopList_IsEmpty
 	cmp r0, #0
 	bne .L_021D7A08
 	ldrh r1, [r5]
@@ -6707,7 +6707,7 @@ ov01_func_021D79CC: @ 0x021D79CC
 	ldr r0, [r4, #0x3f8]
 	ldr r1, [r1]
 	mov r2, #0
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	pop {r3, r4, r5, pc}
 .L_021D7A20:
 	ldr r0, [r4, #8]
@@ -6719,20 +6719,20 @@ ov01_func_021D79CC: @ 0x021D79CC
 	mov r2, r0
 	ldr r0, [r4, #0x3f8]
 	ldr r1, [r1]
-	bl ov01_func_021CFEB8
+	bl PartIcon_SetPart
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021D7A4C
-ov01_func_021D7A4C: @ 0x021D7A4C
+	arm_func_start ItemColle_DrawPartIcon
+ItemColle_DrawPartIcon: @ 0x021D7A4C
 	ldr ip, ov01_data_021D7A58
 	ldr r0, [r0, #0x3f8]
 	bx ip
 	.global ov01_data_021D7A58
 ov01_data_021D7A58: @ 0x021D7A58
-	.word ov01_func_021CFE2C
+	.word PartIcon_Draw
 
-	arm_func_start ov01_func_021D7A5C
-ov01_func_021D7A5C: @ 0x021D7A5C
+	arm_func_start ItemColle_FreePartIcon
+ItemColle_FreePartIcon: @ 0x021D7A5C
 	push {r4, lr}
 	ldr r4, [r0, #0x3f8]
 	cmp r4, #0
@@ -6745,8 +6745,8 @@ ov01_func_021D7A5C: @ 0x021D7A5C
 	bl AvatarEdit_FreeCells
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D7A84
-ov01_func_021D7A84: @ 0x021D7A84
+	arm_func_start ItemColle_LoadAvatarModel
+ItemColle_LoadAvatarModel: @ 0x021D7A84
 	push {r4, lr}
 	sub sp, sp, #0x30
 	ldr r1, ov01_data_021D7BC8
@@ -6837,8 +6837,8 @@ ov01_data_021D7BC8: @ 0x021D7BC8
 ov01_data_021D7BCC: @ 0x021D7BCC
 	.word 0x02234B1C
 
-	arm_func_start ov01_func_021D7BD0
-ov01_func_021D7BD0: @ 0x021D7BD0
+	arm_func_start ItemColle_DrawAvatarModel
+ItemColle_DrawAvatarModel: @ 0x021D7BD0
 	push {r4, lr}
 	mov r4, r0
 	bl G3X_Reset
@@ -6934,8 +6934,8 @@ ov01_data_021D7D1C: @ 0x021D7D1C
 ov01_func_021D7D20: @ 0x021D7D20
 	bx lr
 
-	arm_func_start ov01_func_021D7D24
-ov01_func_021D7D24: @ 0x021D7D24
+	arm_func_start ItemColle_FreeAvatarModel
+ItemColle_FreeAvatarModel: @ 0x021D7D24
 	push {r4, lr}
 	mov r4, r0
 	bl AvatarEdit_Commit
@@ -6950,8 +6950,8 @@ ov01_func_021D7D24: @ 0x021D7D24
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D7D58
-ov01_func_021D7D58: @ 0x021D7D58
+	arm_func_start ItemColle_InitMainObjects
+ItemColle_InitMainObjects: @ 0x021D7D58
 	push {r3, r4, lr}
 	sub sp, sp, #0x14
 	mov r1, #0
@@ -7115,11 +7115,11 @@ ov01_func_021D7D58: @ 0x021D7D58
 	mov r3, r2
 	bl SpriteObj_SetupAffine
 	mov r0, r4
-	bl ov01_func_021D7300
+	bl ItemColle_InitListRows
 	mov r0, r4
-	bl ov01_func_021D71C8
+	bl ItemColle_InitCountText
 	mov r0, r4
-	bl ov01_func_021D76E4
+	bl ItemColle_InitPercentText
 	mov r0, #0x460
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -7152,17 +7152,17 @@ ov01_func_021D7D58: @ 0x021D7D58
 	ldr r2, [r4, #0x528]
 	ldr r3, [r4, #0x52c]
 	mov r1, #2
-	bl ov01_func_021D17BC
+	bl MsgWin_InitChoiceSprites
 	mov r0, r4
-	bl ov01_func_021D78F0
+	bl ItemColle_InitPartIcon
 	add sp, sp, #0x14
 	pop {r3, r4, pc}
 	.global ov01_data_021D8084
 ov01_data_021D8084: @ 0x021D8084
 	.word 0x021A5140
 
-	arm_func_start ov01_func_021D8088
-ov01_func_021D8088: @ 0x021D8088
+	arm_func_start ItemColle_UpdateSub
+ItemColle_UpdateSub: @ 0x021D8088
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x24
 	mov r6, r0
@@ -7202,7 +7202,7 @@ ov01_func_021D8088: @ 0x021D8088
 	mov r0, r6
 	add r3, r3, r3, lsl #1
 	add r3, r3, #7
-	bl ov01_func_021D7188
+	bl ItemColle_CopyBgRect
 	str r4, [sp]
 	mov r2, #0
 	str r2, [sp, #4]
@@ -7219,7 +7219,7 @@ ov01_func_021D8088: @ 0x021D8088
 	and r3, r3, #1
 	rsb r3, r3, r3, lsl #4
 	add r3, r3, #0x13
-	bl ov01_func_021D7188
+	bl ItemColle_CopyBgRect
 	str r4, [sp]
 	mov r2, #0
 	str r2, [sp, #4]
@@ -7237,7 +7237,7 @@ ov01_func_021D8088: @ 0x021D8088
 	add r3, r3, r3, lsl #1
 	add r3, r5, r3
 	add r3, r3, #0x31
-	bl ov01_func_021D7188
+	bl ItemColle_CopyBgRect
 	ldr r0, ov01_data_021D84B4
 	add r4, sp, #0x14
 	ldm r0, {r0, r1, r2, r3}
@@ -7278,43 +7278,43 @@ ov01_func_021D8088: @ 0x021D8088
 	bicne r0, r0, #8
 	strh r0, [r6, #0xc]
 	mov r0, r6
-	bl ov01_func_021D7010
+	bl ItemColle_UpdateButtonSprites
 	ldrh r0, [r6, #0xc]
 	tst r0, #8
 	beq .L_021D8268
 	ldr r0, [r6, #8]
-	bl ov01_func_021D0D74
+	bl ShopList_SetButtonTimers
 .L_021D8268:
 	ldr r0, [r6, #8]
-	bl ov01_func_021D0DB8
+	bl ShopList_TickButtonTimers
 	ldrh r0, [r6, #0xc]
 	tst r0, #2
 	beq .L_021D829C
 	mov r0, r6
 	mov r1, #0
-	bl ov01_func_021D753C
+	bl ItemColle_SetListRows
 	mov r0, r6
 	mov r1, #0
-	bl ov01_func_021D72B4
+	bl ItemColle_SetCountText
 	mov r0, r6
-	bl ov01_func_021D79CC
+	bl ItemColle_SetPartIcon
 .L_021D829C:
 	ldrh r0, [r6, #0xc]
 	tst r0, #4
 	beq .L_021D82DC
 	ldr r0, [r6, #8]
-	bl ov01_func_021D0B64
+	bl ShopList_ResetSelection
 	mov r0, r6
 	mov r1, #0
-	bl ov01_func_021D753C
+	bl ItemColle_SetListRows
 	mov r0, r6
 	mov r1, #0
-	bl ov01_func_021D72B4
+	bl ItemColle_SetCountText
 	mov r0, r6
 	mov r1, #0
-	bl ov01_func_021D77B4
+	bl ItemColle_SetPercentText
 	mov r0, r6
-	bl ov01_func_021D79CC
+	bl ItemColle_SetPartIcon
 .L_021D82DC:
 	ldrh r0, [r6, #0xc]
 	tst r0, #0x10
@@ -7432,17 +7432,17 @@ ov01_func_021D8088: @ 0x021D8088
 	mov r0, r6
 	mov r1, #0x4a
 	mov r2, #0x43
-	bl ov01_func_021D7388
+	bl ItemColle_DrawListRows
 	mov r0, r6
 	mov r1, #0x18
 	mov r2, #0x68
-	bl ov01_func_021D71F4
+	bl ItemColle_DrawCountText
 	mov r0, r6
 	mov r1, #0x10
 	mov r2, #0x92
-	bl ov01_func_021D7714
+	bl ItemColle_DrawPercentText
 	mov r0, r6
-	bl ov01_func_021D7A4C
+	bl ItemColle_DrawPartIcon
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x24
 	pop {r3, r4, r5, r6, pc}
@@ -7459,8 +7459,8 @@ ov01_data_021D84B8: @ 0x021D84B8
 ov01_data_021D84BC: @ 0x021D84BC
 	.word 0x020D3420
 
-	arm_func_start ov01_func_021D84C0
-ov01_func_021D84C0: @ 0x021D84C0
+	arm_func_start ItemColle_LoadSubBgScreens
+ItemColle_LoadSubBgScreens: @ 0x021D84C0
 	push {r3, lr}
 	ldr r0, ov01_data_021D8504
 	mov r1, #0x4000
@@ -7488,8 +7488,8 @@ ov01_data_021D8508: @ 0x021D8508
 ov01_data_021D850C: @ 0x021D850C
 	.word 0x021A6140
 
-	arm_func_start ov01_func_021D8510
-ov01_func_021D8510: @ 0x021D8510
+	arm_func_start ItemColle_FreeMainObjects
+ItemColle_FreeMainObjects: @ 0x021D8510
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r4, [r5, #0x3f0]
@@ -7509,11 +7509,11 @@ ov01_func_021D8510: @ 0x021D8510
 	bl Mem_FreeThunk
 .L_021D8550:
 	mov r0, r5
-	bl ov01_func_021D7A5C
+	bl ItemColle_FreePartIcon
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_021D855C
-ov01_func_021D855C: @ 0x021D855C
+	arm_func_start ItemColle_InitMainSprites
+ItemColle_InitMainSprites: @ 0x021D855C
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r1, #0
@@ -7647,8 +7647,8 @@ ov01_func_021D855C: @ 0x021D855C
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021D876C
-ov01_func_021D876C: @ 0x021D876C
+	arm_func_start ItemColle_DrawMain
+ItemColle_DrawMain: @ 0x021D876C
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x1dc
@@ -7657,7 +7657,7 @@ ov01_func_021D876C: @ 0x021D876C
 	bl SpriteObj_StartAnim
 	ldr r0, [r4, #8]
 	mov r5, #0
-	bl ov01_func_021D0E34
+	bl Pad_IsLHeld
 	cmp r0, #0
 	beq .L_021D87B4
 	add r0, r5, #1
@@ -7669,7 +7669,7 @@ ov01_func_021D876C: @ 0x021D876C
 	bl SpriteObj_StartAnim
 .L_021D87B4:
 	ldr r0, [r4, #8]
-	bl ov01_func_021D0E58
+	bl Pad_IsRHeld
 	cmp r0, #0
 	beq .L_021D87E0
 	add r0, r5, #1
@@ -7784,8 +7784,8 @@ ov01_func_021D876C: @ 0x021D876C
 ov01_data_021D8940: @ 0x021D8940
 	.word 0x020D3020
 
-	arm_func_start ov01_func_021D8944
-ov01_func_021D8944: @ 0x021D8944
+	arm_func_start ItemColle_LoadMainBgScreens
+ItemColle_LoadMainBgScreens: @ 0x021D8944
 	push {r3, lr}
 	ldr r0, ov01_data_021D8968
 	mov r1, #0x4000
@@ -7892,7 +7892,7 @@ SceneCollectionOther_Update: @ 0x021D8A50
 	ldr r1, ov01_data_021D8AF4
 	mov r4, r0
 	ldr r0, [r1]
-	bl ov01_func_021D94A4
+	bl ColleOther_IsDone
 	cmp r0, #0
 	beq .L_021D8ADC
 	mov r0, #3
@@ -7946,7 +7946,7 @@ SceneCollectionOther_Callback8: @ 0x021D8AF8
 	blx r1
 	ldr r0, ov01_data_021D8B20
 	ldr r0, [r0]
-	bl ov01_func_021D9490
+	bl ColleOther_LoadOam
 	pop {r3, pc}
 	.global ov01_data_021D8B20
 ov01_data_021D8B20: @ 0x021D8B20
@@ -8054,8 +8054,8 @@ ov01_data_021D8C60: @ 0x021D8C60
 ov01_data_021D8C64: @ 0x021D8C64
 	.word 0x04001000
 
-	arm_func_start ov01_func_021D8C68
-ov01_func_021D8C68: @ 0x021D8C68
+	arm_func_start ColleOther_SetupMainBgs
+ColleOther_SetupMainBgs: @ 0x021D8C68
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov ip, #0x4000000
@@ -8109,8 +8109,8 @@ ov01_func_021D8C68: @ 0x021D8C68
 ov01_data_021D8D2C: @ 0x021D8D2C
 	.word 0x04000050
 
-	arm_func_start ov01_func_021D8D30
-ov01_func_021D8D30: @ 0x021D8D30
+	arm_func_start ColleOther_SetupSubBgs
+ColleOther_SetupSubBgs: @ 0x021D8D30
 	ldr r1, ov01_data_021D8DDC
 	mov r0, #0
 	ldr r2, [r1]
@@ -8245,9 +8245,9 @@ ColleOther_SetupGfx: @ 0x021D8E70
 	mov r0, r4
 	bl ColleOther_Setup3D
 	mov r0, r4
-	bl ov01_func_021D8C68
+	bl ColleOther_SetupMainBgs
 	mov r0, r4
-	bl ov01_func_021D8D30
+	bl ColleOther_SetupSubBgs
 	mov r0, #3
 	bl CopyQueue_Reset
 	bl Sprite_ResetDrawLists
@@ -8607,8 +8607,8 @@ ov01_data_021D938C: @ 0x021D938C
 ov01_data_021D9390: @ 0x021D9390
 	.word 0x0223C768
 
-	arm_func_start ov01_func_021D9394
-ov01_func_021D9394: @ 0x021D9394
+	arm_func_start ColleOther_CopyBgRect
+ColleOther_CopyBgRect: @ 0x021D9394
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r4, [sp, #0x14]
@@ -8626,8 +8626,8 @@ ov01_func_021D9394: @ 0x021D9394
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021D93D4
-ov01_func_021D93D4: @ 0x021D93D4
+	arm_func_start ColleOther_AnimateObjPalette
+ColleOther_AnimateObjPalette: @ 0x021D93D4
 	push {r4, r5, lr}
 	sub sp, sp, #0x2c
 	ldr lr, ov01_data_021D945C
@@ -8686,16 +8686,16 @@ ov01_data_021D9488: @ 0x021D9488
 ov01_func_021D948C: @ 0x021D948C
 	bx lr
 
-	arm_func_start ov01_func_021D9490
-ov01_func_021D9490: @ 0x021D9490
+	arm_func_start ColleOther_LoadOam
+ColleOther_LoadOam: @ 0x021D9490
 	push {r3, lr}
 	mov r0, #3
 	bl Oam_LoadBuffers
 	bl CopyQueue_Flush
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021D94A4
-ov01_func_021D94A4: @ 0x021D94A4
+	arm_func_start ColleOther_IsDone
+ColleOther_IsDone: @ 0x021D94A4
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	movne r0, #1
@@ -8744,8 +8744,8 @@ ColleOther_BaseExit: @ 0x021D9510
 	bl ColleOther_ReleaseGfx
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D9530
-ov01_func_021D9530: @ 0x021D9530
+	arm_func_start ColleChanceCard_InitObjects
+ColleChanceCard_InitObjects: @ 0x021D9530
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x54
 	mov r2, #1
@@ -8770,7 +8770,7 @@ ov01_func_021D9530: @ 0x021D9530
 	ldr r1, [sl, #0x10]
 	mov r0, sl
 	mov r3, #8
-	bl ov01_func_021D9394
+	bl ColleOther_CopyBgRect
 	ldr r6, ov01_data_021D9750
 	ldr r4, ov01_data_021D9754
 	mov r8, #0
@@ -8806,7 +8806,7 @@ ov01_func_021D9530: @ 0x021D9530
 	str r5, [sp, #0x10]
 	mov r0, sl
 	ldr r1, [sl, #0x10]
-	bl ov01_func_021D9394
+	bl ColleOther_CopyBgRect
 .L_021D9620:
 	add r8, r8, #1
 	cmp r8, #0x64
@@ -9180,7 +9180,7 @@ ColleChanceCard_HandleInput: @ 0x021D975C
 	ldr r0, [r5, #0x174]
 	bl MsgWin_Draw
 	mov r0, r5
-	bl ov01_func_021DA1C8
+	bl ColleChanceCard_CountUnflagged
 	mov r3, r0
 	ldr r2, ov01_data_021D9C20
 	add r0, sp, #4
@@ -9244,10 +9244,10 @@ ov01_data_021D9C20: @ 0x021D9C20
 ov01_data_021D9C24: @ 0x021D9C24
 	.word 0x020D3020
 
-	arm_func_start ov01_func_021D9C28
-ov01_func_021D9C28: @ 0x021D9C28
+	arm_func_start ColleChanceCard_LoadMainScreen
+ColleChanceCard_LoadMainScreen: @ 0x021D9C28
 	push {r3, lr}
-	bl ov01_func_021D93D4
+	bl ColleOther_AnimateObjPalette
 	ldr r0, ov01_data_021D9C70
 	mov r1, #0x4000
 	bl DC_FlushRange
@@ -9277,8 +9277,8 @@ ov01_data_021D9C78: @ 0x021D9C78
 ov01_data_021D9C7C: @ 0x021D9C7C
 	.word 0x021A3140
 
-	arm_func_start ov01_func_021D9C80
-ov01_func_021D9C80: @ 0x021D9C80
+	arm_func_start ColleChanceCard_FreeMsgWin
+ColleChanceCard_FreeMsgWin: @ 0x021D9C80
 	push {r4, lr}
 	ldr r1, [r0, #0x174]
 	mov r2, #0
@@ -9292,8 +9292,8 @@ ov01_func_021D9C80: @ 0x021D9C80
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021D9CB0
-ov01_func_021D9CB0: @ 0x021D9CB0
+	arm_func_start ColleChanceCard_InitSprites
+ColleChanceCard_InitSprites: @ 0x021D9CB0
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r2, #0
@@ -9334,22 +9334,22 @@ ov01_func_021D9CB0: @ 0x021D9CB0
 	mov r3, #2
 	bl SpriteObj_Place
 	mov r0, r4
-	bl ov01_func_021D9E64
+	bl ColleChanceCard_InitTexts
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021D9D5C
-ov01_func_021D9D5C: @ 0x021D9D5C
+	arm_func_start ColleChanceCard_DrawSub
+ColleChanceCard_DrawSub: @ 0x021D9D5C
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x34]
 	ldr r1, [r4, #0x38]
 	cmp r2, r1
 	beq .L_021D9D84
-	bl ov01_func_021DA170
+	bl ColleChanceCard_FreeCard
 	ldr r1, [r4, #0x34]
 	mov r0, r4
-	bl ov01_func_021D9ED0
+	bl ColleChanceCard_LoadCard
 .L_021D9D84:
 	ldr r0, ov01_data_021D9E0C
 	mov r1, #0x80
@@ -9368,7 +9368,7 @@ ov01_func_021D9D5C: @ 0x021D9D5C
 	tst r0, r2, lsl r1
 	beq .L_021D9DD0
 	mov r0, r4
-	bl ov01_func_021DA0A4
+	bl ColleChanceCard_DrawCard
 	b .L_021D9DE4
 .L_021D9DD0:
 	ldr r1, ov01_data_021D9E14
@@ -9398,10 +9398,10 @@ ov01_data_021D9E10: @ 0x021D9E10
 ov01_data_021D9E14: @ 0x021D9E14
 	.word 0x021A5140
 
-	arm_func_start ov01_func_021D9E18
-ov01_func_021D9E18: @ 0x021D9E18
+	arm_func_start ColleChanceCard_LoadSubScreen
+ColleChanceCard_LoadSubScreen: @ 0x021D9E18
 	push {r3, lr}
-	bl ov01_func_021DA05C
+	bl ColleChanceCard_LoadCardBg
 	ldr r0, ov01_data_021D9E50
 	mov r1, #0x4000
 	bl DC_FlushRange
@@ -9421,16 +9421,16 @@ ov01_data_021D9E50: @ 0x021D9E50
 ov01_data_021D9E54: @ 0x021D9E54
 	.word 0x021A5140
 
-	arm_func_start ov01_func_021D9E58
-ov01_func_021D9E58: @ 0x021D9E58
+	arm_func_start ColleChanceCard_FreeCardThunk
+ColleChanceCard_FreeCardThunk: @ 0x021D9E58
 	ldr ip, ov01_data_021D9E60
 	bx ip
 	.global ov01_data_021D9E60
 ov01_data_021D9E60: @ 0x021D9E60
-	.word ov01_func_021DA170
+	.word ColleChanceCard_FreeCard
 
-	arm_func_start ov01_func_021D9E64
-ov01_func_021D9E64: @ 0x021D9E64
+	arm_func_start ColleChanceCard_InitTexts
+ColleChanceCard_InitTexts: @ 0x021D9E64
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -9460,8 +9460,8 @@ ov01_func_021D9E64: @ 0x021D9E64
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start ov01_func_021D9ED0
-ov01_func_021D9ED0: @ 0x021D9ED0
+	arm_func_start ColleChanceCard_LoadCard
+ColleChanceCard_LoadCard: @ 0x021D9ED0
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xfc
 	mov r6, r0
@@ -9571,8 +9571,8 @@ ov01_data_021DA054: @ 0x021DA054
 ov01_data_021DA058: @ 0x021DA058
 	.word 0x00000EB8
 
-	arm_func_start ov01_func_021DA05C
-ov01_func_021DA05C: @ 0x021DA05C
+	arm_func_start ColleChanceCard_LoadCardBg
+ColleChanceCard_LoadCardBg: @ 0x021DA05C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x1e0]
@@ -9594,8 +9594,8 @@ ov01_func_021DA05C: @ 0x021DA05C
 ov01_data_021DA0A0: @ 0x021DA0A0
 	.word 0x00007280
 
-	arm_func_start ov01_func_021DA0A4
-ov01_func_021DA0A4: @ 0x021DA0A4
+	arm_func_start ColleChanceCard_DrawCard
+ColleChanceCard_DrawCard: @ 0x021DA0A4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	str r0, [sp, #4]
@@ -9653,8 +9653,8 @@ ov01_func_021DA0A4: @ 0x021DA0A4
 ov01_data_021DA16C: @ 0x021DA16C
 	.word 0x021A51D0
 
-	arm_func_start ov01_func_021DA170
-ov01_func_021DA170: @ 0x021DA170
+	arm_func_start ColleChanceCard_FreeCard
+ColleChanceCard_FreeCard: @ 0x021DA170
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x178]

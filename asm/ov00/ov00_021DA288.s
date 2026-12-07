@@ -393,7 +393,7 @@ BoardCmdQueue_Finish: @ 0x021DA74C
 	mov r4, r0
 	bl BoardCmdQueue_SetStateBits
 	mov r0, #1
-	bl ov00_func_021D6FE8
+	bl Game_SetCharaDrawModes
 	ldr r0, ov00_data_021DA784
 	add r1, r4, #0x10
 	bl Camera_SetFollow
@@ -3004,10 +3004,10 @@ SceneBoard_Init: @ 0x021DC3F8
 	str ip, [r2]
 	str r3, [r1, #4]
 	str r0, [r1, #8]
-	bl ov00_func_02206E50
+	bl BoardLink_Create
 	mov r5, r0
 	ldr r6, [r5, #8]
-	bl ov00_func_0220727C
+	bl BoardLink_GetCommPlayerMask
 	mov r2, r0
 	ldr r0, ov00_data_021DC8A8
 	mov r1, r6
@@ -3039,7 +3039,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	bl ObjVram_SetNextOffset
 	ldr r0, ov00_data_021DC8B4
 	ldr r0, [r0]
-	bl ov00_func_022091C4
+	bl CasinoGfx_ClearScreen
 	bl Vram_DisableAllBanks
 .L_021DC4D8:
 	bl SceneBoard_SetupGfx
@@ -3049,7 +3049,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r1, #0xe
 	ldr r0, [r0]
 	mov r2, #0
-	bl ov00_func_0220905C
+	bl CasinoGfx_SetupScreen
 	ldr r0, ov00_data_021DC8B8
 	bl Gfx3d_SetTexAllocPos
 	ldr r0, ov00_data_021DC8BC
@@ -3122,9 +3122,9 @@ SceneBoard_Init: @ 0x021DC3F8
 	bl Smap_Init
 	ldr r0, ov00_data_021DC8E0
 	ldr r1, ov00_data_021DC8DC
-	bl ov00_func_02207FC8
+	bl Smap_SetupSquares
 	ldr r0, ov00_data_021DC8E0
-	bl ov00_func_022080FC
+	bl Smap_SetupCharaSprites
 	ldr r1, ov00_data_021DC8A8
 	ldr r0, ov00_data_021DC8E4
 	ldr r1, [r1, #0x1b8]
@@ -3152,7 +3152,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r0, ov00_data_021DC8E4
 	bl Dice_RebindModels
 	ldr r0, ov00_data_021DC8E0
-	bl ov00_func_022081BC
+	bl Smap_ReloadGfx
 	mov r0, #3
 	bl SceneBoard_LoadObjGfx
 .L_021DC68C:
@@ -3223,9 +3223,9 @@ SceneBoard_Init: @ 0x021DC3F8
 .L_021DC788:
 	cmp r4, #0
 	beq .L_021DC7A4
-	bl ov00_func_021D9640
+	bl BoardPal_LoadPlayerColors
 	mov r0, #3
-	bl ov00_func_021D9740
+	bl BoardPal_ApplyPlayerColors
 	ldr r0, ov00_data_021DC8D8
 	bl MasuTex_LoadAndAlloc
 .L_021DC7A4:
@@ -3240,7 +3240,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	bl Board_LoadCharas
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 .L_021DC7D0:
 	mov r0, r4
 	bl SceneBoard_OpenAssetPanel
@@ -3477,7 +3477,7 @@ SceneBoard_Update: @ 0x021DC910
 	movne r3, #1
 	moveq r3, #0
 	mov r1, #0
-	bl ov00_func_02206FE8
+	bl BoardLink_PostCmd1002
 .L_021DCA40:
 	ldr r0, ov00_data_021DCE80
 	mov r1, #2
@@ -3489,13 +3489,13 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r0, [r0, #0x14c]
 	mov r1, #0
 	mov r2, #1
-	bl ov00_func_02207108
+	bl BoardLink_TakeCmd1002
 	cmp r0, #0x1c
 	bne .L_021DCABC
 	ldr r0, ov00_data_021DCE80
 	mov r1, #0
 	ldr r0, [r0, #0x14c]
-	bl ov00_func_022071D0
+	bl BoardLink_GetSlotArg
 	cmp r0, #0
 	ldreq r0, ov00_data_021DCE88
 	ldreq r1, [r0, #0x1d8]
@@ -3738,7 +3738,7 @@ SceneBoard_Update: @ 0x021DC910
 	beq .L_021DCE14
 	ldr r0, ov00_data_021DCEEC
 	ldr r0, [r0]
-	bl ov00_func_02208EC8
+	bl CasinoGfx_Draw
 .L_021DCE14:
 	mov r0, #0
 	mov r1, r0
@@ -3867,8 +3867,8 @@ ov00_data_021DCEF4: @ 0x021DCEF4
 ov00_data_021DCEF8: @ 0x021DCEF8
 	.word 0x04000540
 
-	arm_func_start ov00_func_021DCEFC
-ov00_func_021DCEFC: @ 0x021DCEFC
+	arm_func_start BoardLink_SyncValueNop
+BoardLink_SyncValueNop: @ 0x021DCEFC
 	mov r0, #1
 	bx lr
 
@@ -3940,7 +3940,7 @@ SceneBoard_Exit: @ 0x021DCF60
 	ldr r0, ov00_data_021DD070
 	bl SubBg_Exit
 	ldr r0, ov00_data_021DD074
-	bl ov00_func_02206EBC
+	bl BoardLink_Destroy
 	b .L_021DD010
 .L_021DCFE0:
 	ldr r0, ov00_data_021DD078
@@ -4028,7 +4028,7 @@ BoardStartSeq_Begin: @ 0x021DD08C
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #0
-	bl ov00_func_021D6FE8
+	bl Game_SetCharaDrawModes
 	ldr r1, ov00_data_021DD0DC
 	mov r2, #0
 	ldr r0, ov00_data_021DD0E0
@@ -4089,7 +4089,7 @@ BoardStartSeq_ReadKeys: @ 0x021DD0E4
 	ldr r1, [r1, #0x144]
 	mov r3, #0
 	ldr r1, [r1, #0x160]
-	bl ov00_func_02206FE8
+	bl BoardLink_PostCmd1002
 	pop {r3, pc}
 .L_021DD15C:
 	ldr r3, [r2, #0x14]
@@ -4110,7 +4110,7 @@ BoardStartSeq_ReadKeys: @ 0x021DD0E4
 	ldr r1, [r1, #0x144]
 	mov r3, #0
 	ldr r1, [r1, #0x160]
-	bl ov00_func_02206FE8
+	bl BoardLink_PostCmd1002
 	pop {r3, pc}
 .L_021DD1A8:
 	ldr r0, ov00_data_021DD1F0
@@ -4128,7 +4128,7 @@ BoardStartSeq_ReadKeys: @ 0x021DD0E4
 	ldr r1, [r2, #0x160]
 	mov r2, #0x17
 	mov r3, #0
-	bl ov00_func_02206FE8
+	bl BoardLink_PostCmd1002
 	pop {r3, pc}
 	.global ov00_data_021DD1E8
 ov00_data_021DD1E8: @ 0x021DD1E8
@@ -4186,13 +4186,13 @@ BoardStartSeq_Update: @ 0x021DD1F8
 	str r2, [r1, #0xc]
 	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021DD38C
-	bl ov00_func_02204030
+	bl BoardRulesPanel_Open
 	b .L_021DD37C
 .L_021DD284:
 	mov r0, #0x11
 	bl Board_SetMainDrawMode
 	ldr r0, ov00_data_021DD38C
-	bl ov00_func_02204030
+	bl BoardRulesPanel_Open
 	ldr r1, ov00_data_021DD390
 	mov r2, #0
 	ldr r0, ov00_data_021DD388
@@ -4251,7 +4251,7 @@ BoardStartSeq_Update: @ 0x021DD1F8
 	b .L_021DD37C
 .L_021DD364:
 	ldr r0, ov00_data_021DD38C
-	bl ov00_func_02204444
+	bl BoardRulesPanel_Close
 	mov r0, #0
 	bl Board_SetMainDrawMode
 	mov r0, #0
@@ -4282,7 +4282,7 @@ BoardStartSeq_IsCmd17: @ 0x021DD394
 	ldr r0, [r0, #0x14c]
 	mov r1, #0
 	mov r2, #1
-	bl ov00_func_02207108
+	bl BoardLink_TakeCmd1002
 	cmp r0, #0x17
 	moveq r0, #1
 	popeq {r3, pc}
@@ -4346,7 +4346,7 @@ ov00_data_021DD474: @ 0x021DD474
 BoardStartSeq_End: @ 0x021DD478
 	push {r3, lr}
 	mov r0, #1
-	bl ov00_func_021D6FE8
+	bl Game_SetCharaDrawModes
 	ldr r0, ov00_data_021DD4AC
 	mov r1, #1
 	str r1, [r0, #0x38]
@@ -4719,7 +4719,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	ldr r0, ov00_data_021DE020
 	ldr r1, [r5, #0x20]
 	ldr r0, [r0, #0x14c]
-	bl ov00_func_02207210
+	bl BoardLink_IsLocalInputPlayer
 	ldr r2, ov00_data_021DE020
 	ldr r1, [r5]
 	ldr r6, [r2, #0x38]
@@ -4967,7 +4967,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	ldr r1, [r1, #0x160]
 	ldr r2, [sp, #0x18]
 	mov r3, #0
-	bl ov00_func_02207030
+	bl BoardLink_PostCmd1003
 	b .L_021DDFFC
 .L_021DDC28:
 	cmp r4, #0
@@ -5240,7 +5240,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	b .L_021DDFFC
 .L_021DDFE8:
 	add r0, sp, #0x24
-	bl ov00_func_021D7464
+	bl ShopGradeSeq_ReadKeys
 	b .L_021DDFFC
 .L_021DDFF4:
 	ldr r0, ov00_data_021DE090
@@ -5252,7 +5252,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	ldr r0, [r0, #0x14c]
 	ldr r2, [sp, #0x24]
 	ldr r3, [sp, #0x20]
-	bl ov00_func_02206FE8
+	bl BoardLink_PostCmd1002
 	add sp, sp, #0x38
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021DE020
@@ -5354,12 +5354,12 @@ Board_UpdateState: @ 0x021DE094
 	ldr r6, [r1, #0x160]
 	mov r2, #0
 	mov r1, r6
-	bl ov00_func_02207108
+	bl BoardLink_TakeCmd1002
 	ldr r1, ov00_data_021DECA4
 	str r0, [sp, #4]
 	ldr r0, [r1, #0x14c]
 	mov r1, r6
-	bl ov00_func_022071D0
+	bl BoardLink_GetSlotArg
 	ldr r1, [r4]
 	mov r2, r0
 	str r2, [sp]
@@ -5608,7 +5608,7 @@ Board_UpdateState: @ 0x021DE094
 	cmp r3, #0
 	beq .L_021DEC5C
 	ldr r0, ov00_data_021DECDC
-	bl ov00_func_02205C4C
+	bl LowBatteryPanel_Close
 	mov r0, #1
 	bl Board_SetMainDrawMode
 	mov r0, #3
@@ -5682,7 +5682,7 @@ Board_UpdateState: @ 0x021DE094
 	ldr r0, [r0, #0x14c]
 	mov r1, r6
 	mov r3, #1
-	bl ov00_func_02207140
+	bl BoardLink_TakeCmd1003
 	movs r5, r0
 	beq .L_021DEC5C
 	ldr r0, ov00_data_021DECEC
@@ -5825,7 +5825,7 @@ Board_UpdateState: @ 0x021DE094
 	str r1, [sp, #4]
 	bl Snd_PlaySe
 	ldr r0, ov00_data_021DED10
-	bl ov00_func_02204444
+	bl BoardRulesPanel_Close
 	ldr r1, ov00_data_021DED14
 	mov r2, #0
 	mov r0, #1
@@ -6074,10 +6074,10 @@ Board_UpdateState: @ 0x021DE094
 	b .L_021DEC5C
 .L_021DEA54:
 	ldr r0, ov00_data_021DECA4
-	bl ov00_func_021D69D0
+	bl Game_ReachedRemovedPlayerLimit
 	cmp r0, #0
 	beq .L_021DEA74
-	bl ov00_func_021D7AE8
+	bl Game_MarkRichestAsWinners
 	mov r0, #0x27
 	bl Board_RequestState
 	b .L_021DEC5C
@@ -6178,7 +6178,7 @@ Board_UpdateState: @ 0x021DE094
 	b .L_021DEC5C
 .L_021DEBC8:
 	add r0, sp, #4
-	bl ov00_func_021D74D4
+	bl ShopGradeSeq_Update
 	cmp r0, #0
 	beq .L_021DEC5C
 	ldr r0, ov00_data_021DECA4
@@ -6225,7 +6225,7 @@ Board_UpdateState: @ 0x021DE094
 	ldr r0, ov00_data_021DECA4
 	mov r1, r6
 	ldr r0, [r0, #0x14c]
-	bl ov00_func_022071E0
+	bl BoardLink_ClearSlot
 .L_021DEC78:
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, #0x48]
@@ -6476,7 +6476,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl TintFade_Start
 	ldr r0, [r4, #0x20]
 	ldr r1, ov00_data_021DF860
-	bl ov00_func_021D7038
+	bl Game_SetOtherCharasScale
 	cmp r5, #5
 	beq .L_021DEF74
 	ldr r0, ov00_data_021DF864
@@ -6714,7 +6714,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	blx r2
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DF898
-	bl ov00_func_022086B0
+	bl Smap_SetHighlightPlayer
 	b .L_021DF83C
 .L_021DF140:
 	mov r0, #0x1b
@@ -6722,7 +6722,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r0, #0x94
 	bl Snd_PlaySe
 	ldr r0, ov00_data_021DF89C
-	bl ov00_func_02205ACC
+	bl LowBatteryPanel_Open
 	ldr r0, ov00_data_021DF868
 	mov r1, #0x168
 	strh r1, [r0, #0x34]
@@ -6817,7 +6817,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl TintFade_StartEx
 	ldr r0, [r4, #0x20]
 	mov r1, #0x400
-	bl ov00_func_021D7038
+	bl Game_SetOtherCharasScale
 	b .L_021DF83C
 .L_021DF2CC:
 	ldr r0, ov00_data_021DF864
@@ -6869,7 +6869,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bl BoardMenu_StartSlide
 	mov r0, #4
 	mov r1, #0
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	mov r0, #1
 	bl SpritePool_Reset
 	ldr r0, ov00_data_021DF870
@@ -7022,7 +7022,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	sub r1, r0, #0xb
 	bl Bg_SetBlendBrightness
 	ldr r0, ov00_data_021DF8DC
-	bl ov00_func_02204030
+	bl BoardRulesPanel_Open
 	b .L_021DF83C
 .L_021DF5CC:
 	ldr r0, ov00_data_021DF868
@@ -7161,7 +7161,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 .L_021DF7AC:
 	ldr r0, ov00_data_021DF868
 	ldr r0, [r0, #0x38]
-	bl ov00_func_021D7438
+	bl ShopGradeSeq_Begin
 	b .L_021DF83C
 .L_021DF7BC:
 	ldr r0, [r4, #0x20]
@@ -7171,7 +7171,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	blx r1
 	ldr r0, ov00_data_021DF898
 	mov r1, #0
-	bl ov00_func_022086B0
+	bl Smap_SetHighlightPlayer
 	bl ov00_func_021FD26C
 	b .L_021DF83C
 .L_021DF7E4:
@@ -7192,7 +7192,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 .L_021DF818:
 	ldr r0, ov00_data_021DF898
 	mov r1, #0
-	bl ov00_func_022086B0
+	bl Smap_SetHighlightPlayer
 	ldr r0, ov00_data_021DF904
 	bl WinnerPhase_Begin
 	b .L_021DF83C
@@ -7492,7 +7492,7 @@ SceneBoard_DrawMain: @ 0x021DF910
 	b .L_021DFAFC
 .L_021DFA7C:
 	ldr r0, ov00_data_021DFB64
-	bl ov00_func_0220428C
+	bl BoardRulesPanel_Draw
 	b .L_021DFAFC
 .L_021DFA88:
 	ldr r0, ov00_data_021DFB68
@@ -7532,7 +7532,7 @@ SceneBoard_DrawMain: @ 0x021DF910
 	b .L_021DFAFC
 .L_021DFAF4:
 	ldr r0, ov00_data_021DFB8C
-	bl ov00_func_02205BF0
+	bl LowBatteryPanel_Draw
 .L_021DFAFC:
 	ldr r0, ov00_data_021DFB90
 	bl BoardMsg_Draw
@@ -8156,7 +8156,7 @@ BoardCasino_EnterScene: @ 0x021E0160
 	push {r3, lr}
 	ldr r0, ov00_data_021E01EC
 	ldr r0, [r0]
-	bl ov00_func_02208AEC
+	bl CasinoGfx_UpdateEnter
 	cmp r0, #0
 	popeq {r3, pc}
 	ldr r0, ov00_data_021E01F0
@@ -8214,7 +8214,7 @@ BoardCasino_Return: @ 0x021E0204
 	ldr r0, ov00_data_021E0260
 	ldr r4, [r0]
 	mov r0, r4
-	bl ov00_func_02208D54
+	bl CasinoGfx_UpdateReturn
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
@@ -8591,7 +8591,7 @@ BoardMenu_BuildButtons: @ 0x021E05DC
 	ldr r0, ov00_data_021E0690
 	ldr r0, [r0, #0x38]
 	ldr r0, [r0, #0x188]
-	bl ov00_func_021D98BC
+	bl BoardPal_SetObjPlayerColor
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_021E0690
@@ -9170,7 +9170,7 @@ BoardMenu_AddSubItemButtons: @ 0x021E0D24
 	bl Player_OwnsSquareType0C
 	movs fp, r0
 	beq .L_021E0E58
-	bl ov00_func_021D8080
+	bl Board_FirstLotKindWithRoom
 	mov r7, r0
 	mov r0, r4
 	bl Player_CashStockPlusShops75
@@ -9992,13 +9992,13 @@ ov00_data_021E1870: @ 0x021E1870
 	.word 0x021BA724
 	.global ov00_data_021E1874
 ov00_data_021E1874: @ 0x021E1874
-	.word ov00_func_021E187C
+	.word BoardMenu_ClearHelpSprite
 	.global ov00_data_021E1878
 ov00_data_021E1878: @ 0x021E1878
 	.word 0x04000050
 
-	arm_func_start ov00_func_021E187C
-ov00_func_021E187C: @ 0x021E187C
+	arm_func_start BoardMenu_ClearHelpSprite
+BoardMenu_ClearHelpSprite: @ 0x021E187C
 	mov r1, #0
 	str r1, [r0, #0x58]
 	str r1, [r0, #0x50]
@@ -10277,7 +10277,7 @@ WinnerPhase_Begin: @ 0x021E1BA8
 	bl Board_SetMainDrawMode
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	mov r0, #0
 	add r1, r4, #0x14
 	mov r2, #0x18
@@ -10433,7 +10433,7 @@ WinnerPhase_ReadAdvanceKeys: @ 0x021E1DA0
 	ldr r0, ov00_data_021E1DFC
 	ldr r1, [r4, #0x24]
 	ldr r0, [r0, #0x14c]
-	bl ov00_func_02207210
+	bl BoardLink_IsLocalInputPlayer
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, ov00_data_021E1E00
@@ -10446,7 +10446,7 @@ WinnerPhase_ReadAdvanceKeys: @ 0x021E1DA0
 	ldr r0, [r0, #0x14c]
 	mov r2, #0x17
 	mov r3, #0
-	bl ov00_func_022070C0
+	bl BoardLink_PostCmd1004
 	pop {r4, pc}
 	.global ov00_data_021E1DFC
 ov00_data_021E1DFC: @ 0x021E1DFC
@@ -10633,7 +10633,7 @@ WinnerPhase_UpdateShow: @ 0x021E1E04
 	ldr r1, [r1, #0x160]
 	ldr r0, [r0, #0x14c]
 	mov r2, #1
-	bl ov00_func_0220719C
+	bl BoardLink_TakeCmd1004
 	cmp r0, #0x17
 	bne .L_021E20E8
 	mov r0, #5

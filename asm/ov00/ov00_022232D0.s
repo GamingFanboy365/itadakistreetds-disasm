@@ -5,8 +5,8 @@
 	.section .ov00, "ax"
 
 
-	arm_func_start ov00_func_022232D0
-ov00_func_022232D0: @ 0x022232D0
+	arm_func_start Chance_StaticInit
+Chance_StaticInit: @ 0x022232D0
 	ldr r0, ov00_data_0222330C
 	ldr r2, ov00_data_02223310
 	mov r1, #0
@@ -39,8 +39,8 @@ ov00_data_02223318: @ 0x02223318
 ov00_data_0222331C: @ 0x0222331C
 	.word 0x02224468
 
-	arm_func_start ov00_func_02223320
-ov00_func_02223320: @ 0x02223320
+	arm_func_start BoardBg_StaticInit
+BoardBg_StaticInit: @ 0x02223320
 	ldr r0, ov00_data_02223338
 	ldr r2, ov00_data_0222333C
 	ldr r1, ov00_data_02223340
@@ -57,8 +57,8 @@ ov00_data_0222333C: @ 0x0222333C
 ov00_data_02223340: @ 0x02223340
 	.word 0x02224528
 
-	arm_func_start ov00_func_02223344
-ov00_func_02223344: @ 0x02223344
+	arm_func_start BoardMenu_StaticInit
+BoardMenu_StaticInit: @ 0x02223344
 	ldr r0, ov00_data_02223354
 	ldr r1, ov00_data_02223358
 	str r1, [r0]
@@ -70,8 +70,8 @@ ov00_data_02223354: @ 0x02223354
 ov00_data_02223358: @ 0x02223358
 	.word 0x02225128
 
-	arm_func_start ov00_func_0222335C
-ov00_func_0222335C: @ 0x0222335C
+	arm_func_start WinnerPhase_StaticInit
+WinnerPhase_StaticInit: @ 0x0222335C
 	ldr r0, ov00_data_0222336C
 	ldr r1, ov00_data_02223370
 	str r1, [r0]
@@ -83,8 +83,8 @@ ov00_data_0222336C: @ 0x0222336C
 ov00_data_02223370: @ 0x02223370
 	.word 0x02225164
 
-	arm_func_start ov00_func_02223374
-ov00_func_02223374: @ 0x02223374
+	arm_func_start AssetPanel_StaticInit
+AssetPanel_StaticInit: @ 0x02223374
 	ldr r0, ov00_data_022233AC
 	ldr r1, ov00_data_022233B0
 	ldr r2, ov00_data_022233B4
@@ -113,8 +113,8 @@ ov00_data_022233B4: @ 0x022233B4
 ov00_data_022233B8: @ 0x022233B8
 	.word 0x02229FE8
 
-	arm_func_start ov00_func_022233BC
-ov00_func_022233BC: @ 0x022233BC
+	arm_func_start SuspendSave_StaticInit
+SuspendSave_StaticInit: @ 0x022233BC
 	push {r3, r4, r5, lr}
 	ldr r1, ov00_data_02223450
 	ldr r0, ov00_data_02223454
@@ -180,8 +180,8 @@ ov00_data_0222346C: @ 0x0222346C
 ov00_data_02223470: @ 0x02223470
 	.word 0x0222A014
 
-	arm_func_start ov00_func_02223474
-ov00_func_02223474: @ 0x02223474
+	arm_func_start TradeSell_StaticInit
+TradeSell_StaticInit: @ 0x02223474
 	push {r3, lr}
 	ldr r3, ov00_data_022234B4
 	ldr r1, ov00_data_022234B8
@@ -217,8 +217,8 @@ ov00_data_022234C4: @ 0x022234C4
 ov00_data_022234C8: @ 0x022234C8
 	.word 0x0222A1A0
 
-	arm_func_start ov00_func_022234CC
-ov00_func_022234CC: @ 0x022234CC
+	arm_func_start TradeBuy_StaticInit
+TradeBuy_StaticInit: @ 0x022234CC
 	push {r3, lr}
 	ldr r0, ov00_data_02223540
 	ldr r1, ov00_data_02223544
@@ -274,8 +274,8 @@ ov00_data_02223558: @ 0x02223558
 ov00_data_0222355C: @ 0x0222355C
 	.word 0x0222A2A8
 
-	arm_func_start ov00_func_02223560
-ov00_func_02223560: @ 0x02223560
+	arm_func_start Auction_StaticInit
+Auction_StaticInit: @ 0x02223560
 	push {r3, lr}
 	ldr r0, ov00_data_022235F0
 	ldr r1, ov00_data_022235F4
@@ -337,8 +337,8 @@ ov00_data_02223604: @ 0x02223604
 ov00_data_02223608: @ 0x02223608
 	.word 0x0222A688
 
-	arm_func_start ov00_func_0222360C
-ov00_func_0222360C: @ 0x0222360C
+	arm_func_start Exchange_StaticInit
+Exchange_StaticInit: @ 0x0222360C
 	push {r3, lr}
 	ldr r0, ov00_data_022236CC
 	ldr r2, ov00_data_022236D0
@@ -411,13 +411,13 @@ ov00_data_022236E0: @ 0x022236E0
 	.word 0x020BEDEC
 	.global ov00_data_022236E4
 ov00_data_022236E4: @ 0x022236E4
-	.word ov00_func_021F2874
+	.word Exchange_StaticDestruct
 	.global ov00_data_022236E8
 ov00_data_022236E8: @ 0x022236E8
 	.word 0x0222A730
 
-	arm_func_start ov00_func_022236EC
-ov00_func_022236EC: @ 0x022236EC
+	arm_func_start InfoAll_StaticInit
+InfoAll_StaticInit: @ 0x022236EC
 	ldr r0, ov00_data_02223798
 	ldr r1, ov00_data_0222379C
 	ldr r2, ov00_data_022237A0
@@ -486,8 +486,8 @@ ov00_data_022237AC: @ 0x022237AC
 ov00_data_022237B0: @ 0x022237B0
 	.word 0x0222B0B8
 
-	arm_func_start ov00_func_022237B4
-ov00_func_022237B4: @ 0x022237B4
+	arm_func_start InfoMy_StaticInit
+InfoMy_StaticInit: @ 0x022237B4
 	ldr r0, ov00_data_02223820
 	ldr r2, ov00_data_02223824
 	mov r1, #0
@@ -529,8 +529,8 @@ ov00_data_02223828: @ 0x02223828
 ov00_data_0222382C: @ 0x0222382C
 	.word 0x0222B528
 
-	arm_func_start ov00_func_02223830
-ov00_func_02223830: @ 0x02223830
+	arm_func_start KabuList_StaticInit
+KabuList_StaticInit: @ 0x02223830
 	ldr r0, ov00_data_022238BC
 	ldr r1, ov00_data_022238C0
 	ldr r2, ov00_data_022238C4
@@ -594,8 +594,8 @@ ov00_data_022238D4: @ 0x022238D4
 ov00_data_022238D8: @ 0x022238D8
 	.word 0x022259BC
 
-	arm_func_start ov00_func_022238DC
-ov00_func_022238DC: @ 0x022238DC
+	arm_func_start NotEnoughMoney_StaticInit
+NotEnoughMoney_StaticInit: @ 0x022238DC
 	ldr r0, ov00_data_022238EC
 	ldr r1, ov00_data_022238F0
 	str r1, [r0]
@@ -607,8 +607,8 @@ ov00_data_022238EC: @ 0x022238EC
 ov00_data_022238F0: @ 0x022238F0
 	.word 0x022259F4
 
-	arm_func_start ov00_func_022238F4
-ov00_func_022238F4: @ 0x022238F4
+	arm_func_start BuyShop_StaticInit
+BuyShop_StaticInit: @ 0x022238F4
 	ldr r0, ov00_data_0222390C
 	ldr r2, ov00_data_02223910
 	mov r1, #0
@@ -622,8 +622,8 @@ ov00_data_0222390C: @ 0x0222390C
 ov00_data_02223910: @ 0x02223910
 	.word 0x02225A0C
 
-	arm_func_start ov00_func_02223914
-ov00_func_02223914: @ 0x02223914
+	arm_func_start BankSell_StaticInit
+BankSell_StaticInit: @ 0x02223914
 	ldr r0, ov00_data_0222392C
 	ldr r2, ov00_data_02223930
 	mov r1, #0
@@ -637,8 +637,8 @@ ov00_data_0222392C: @ 0x0222392C
 ov00_data_02223930: @ 0x02223930
 	.word 0x02225A3C
 
-	arm_func_start ov00_func_02223934
-ov00_func_02223934: @ 0x02223934
+	arm_func_start Invest_StaticInit
+Invest_StaticInit: @ 0x02223934
 	ldr r0, ov00_data_022239B4
 	ldr r1, ov00_data_022239B8
 	mov r2, #0
@@ -695,8 +695,8 @@ ov00_data_022239C8: @ 0x022239C8
 ov00_data_022239CC: @ 0x022239CC
 	.word 0x0222BD58
 
-	arm_func_start ov00_func_022239D0
-ov00_func_022239D0: @ 0x022239D0
+	arm_func_start BuyUnowned_StaticInit
+BuyUnowned_StaticInit: @ 0x022239D0
 	ldr r0, ov00_data_022239E0
 	ldr r1, ov00_data_022239E4
 	str r1, [r0]
@@ -708,8 +708,8 @@ ov00_data_022239E0: @ 0x022239E0
 ov00_data_022239E4: @ 0x022239E4
 	.word 0x02225AE0
 
-	arm_func_start ov00_func_022239E8
-ov00_func_022239E8: @ 0x022239E8
+	arm_func_start BuildPhase_StaticInit
+BuildPhase_StaticInit: @ 0x022239E8
 	ldr r0, ov00_data_02223A00
 	ldr r2, ov00_data_02223A04
 	mov r1, #0
@@ -741,8 +741,8 @@ ov00_data_02223A24: @ 0x02223A24
 ov00_data_02223A28: @ 0x02223A28
 	.word 0x02225B10
 
-	arm_func_start ov00_func_02223A2C
-ov00_func_02223A2C: @ 0x02223A2C
+	arm_func_start TakeoverMenu_StaticInit
+TakeoverMenu_StaticInit: @ 0x02223A2C
 	ldr r0, ov00_data_02223A44
 	ldr r2, ov00_data_02223A48
 	mov r1, #0
@@ -756,8 +756,8 @@ ov00_data_02223A44: @ 0x02223A44
 ov00_data_02223A48: @ 0x02223A48
 	.word 0x02225B74
 
-	arm_func_start ov00_func_02223A4C
-ov00_func_02223A4C: @ 0x02223A4C
+	arm_func_start Options_StaticInit
+Options_StaticInit: @ 0x02223A4C
 	ldr r0, ov00_data_02223A70
 	ldr r2, ov00_data_02223A74
 	mov r1, #0
@@ -774,8 +774,8 @@ ov00_data_02223A70: @ 0x02223A70
 ov00_data_02223A74: @ 0x02223A74
 	.word 0x02225C10
 
-	arm_func_start ov00_func_02223A78
-ov00_func_02223A78: @ 0x02223A78
+	arm_func_start Mode14Obj_StaticInit
+Mode14Obj_StaticInit: @ 0x02223A78
 	ldr ip, ov00_data_02223A84
 	ldr r0, ov00_data_02223A88
 	bx ip
@@ -786,8 +786,8 @@ ov00_data_02223A84: @ 0x02223A84
 ov00_data_02223A88: @ 0x02223A88
 	.word 0x0222BEE0
 
-	arm_func_start ov00_func_02223A8C
-ov00_func_02223A8C: @ 0x02223A8C
+	arm_func_start BoardMsg_StaticInit
+BoardMsg_StaticInit: @ 0x02223A8C
 	push {r3, lr}
 	ldr ip, ov00_data_02223AB0
 	ldr r3, ov00_data_02223AB4
@@ -808,13 +808,13 @@ ov00_data_02223AB8: @ 0x02223AB8
 	.word 0x0222BF7C
 	.global ov00_data_02223ABC
 ov00_data_02223ABC: @ 0x02223ABC
-	.word ov00_func_021EAE10
+	.word BoardMsg_StaticDestruct
 	.global ov00_data_02223AC0
 ov00_data_02223AC0: @ 0x02223AC0
 	.word 0x0222BF70
 
-	arm_func_start ov00_func_02223AC4
-ov00_func_02223AC4: @ 0x02223AC4
+	arm_func_start WinMoneyPanel_StaticInit
+WinMoneyPanel_StaticInit: @ 0x02223AC4
 	ldr r0, ov00_data_02223B00
 	ldr r1, ov00_data_02223B04
 	ldr r2, ov00_data_02223B08
@@ -844,8 +844,8 @@ ov00_data_02223B08: @ 0x02223B08
 ov00_data_02223B0C: @ 0x02223B0C
 	.word 0x0222C028
 
-	arm_func_start ov00_func_02223B10
-ov00_func_02223B10: @ 0x02223B10
+	arm_func_start NumInput_StaticInit
+NumInput_StaticInit: @ 0x02223B10
 	ldr r0, ov00_data_02223B20
 	ldr r1, ov00_data_02223B24
 	str r1, [r0]
@@ -857,8 +857,8 @@ ov00_data_02223B20: @ 0x02223B20
 ov00_data_02223B24: @ 0x02223B24
 	.word 0x02225D38
 
-	arm_func_start ov00_func_02223B28
-ov00_func_02223B28: @ 0x02223B28
+	arm_func_start EtcItadakiPanel_StaticInit
+EtcItadakiPanel_StaticInit: @ 0x02223B28
 	ldr r0, ov00_data_02223B4C
 	ldr r2, ov00_data_02223B50
 	mov r1, #0
@@ -875,8 +875,8 @@ ov00_data_02223B4C: @ 0x02223B4C
 ov00_data_02223B50: @ 0x02223B50
 	.word 0x02225D94
 
-	arm_func_start ov00_func_02223B54
-ov00_func_02223B54: @ 0x02223B54
+	arm_func_start MisePanel_StaticInit
+MisePanel_StaticInit: @ 0x02223B54
 	ldr r0, ov00_data_02223BBC
 	ldr r2, ov00_data_02223BC0
 	mov r1, #0
@@ -924,8 +924,8 @@ ov00_data_02223BCC: @ 0x02223BCC
 ov00_data_02223BD0: @ 0x02223BD0
 	.word 0x0222C2F0
 
-	arm_func_start ov00_func_02223BD4
-ov00_func_02223BD4: @ 0x02223BD4
+	arm_func_start EtcHaitouPanel_StaticInit
+EtcHaitouPanel_StaticInit: @ 0x02223BD4
 	ldr r0, ov00_data_02223C08
 	ldr r1, ov00_data_02223C0C
 	ldr r2, ov00_data_02223C10
@@ -953,8 +953,8 @@ ov00_data_02223C10: @ 0x02223C10
 ov00_data_02223C14: @ 0x02223C14
 	.word 0x0222C408
 
-	arm_func_start ov00_func_02223C18
-ov00_func_02223C18: @ 0x02223C18
+	arm_func_start EtcLevelPanel_StaticInit
+EtcLevelPanel_StaticInit: @ 0x02223C18
 	ldr r0, ov00_data_02223C5C
 	ldr r2, ov00_data_02223C60
 	mov r1, #0
@@ -979,8 +979,8 @@ ov00_data_02223C5C: @ 0x02223C5C
 ov00_data_02223C60: @ 0x02223C60
 	.word 0x02225ED0
 
-	arm_func_start ov00_func_02223C64
-ov00_func_02223C64: @ 0x02223C64
+	arm_func_start BoardRulesPanel_StaticInit
+BoardRulesPanel_StaticInit: @ 0x02223C64
 	ldr r0, ov00_data_02223C94
 	ldr r2, ov00_data_02223C98
 	mov r1, #0
@@ -1000,8 +1000,8 @@ ov00_data_02223C94: @ 0x02223C94
 ov00_data_02223C98: @ 0x02223C98
 	.word 0x02225F34
 
-	arm_func_start ov00_func_02223C9C
-ov00_func_02223C9C: @ 0x02223C9C
+	arm_func_start EtcFreeWinPanel_StaticInit
+EtcFreeWinPanel_StaticInit: @ 0x02223C9C
 	ldr r0, ov00_data_02223CF4
 	ldr r1, ov00_data_02223CF8
 	ldr r2, ov00_data_02223CFC
@@ -1045,8 +1045,8 @@ ov00_data_02223D04: @ 0x02223D04
 ov00_data_02223D08: @ 0x02223D08
 	.word 0x0222C7F0
 
-	arm_func_start ov00_func_02223D0C
-ov00_func_02223D0C: @ 0x02223D0C
+	arm_func_start MiseAreaKabuPanel_StaticInit
+MiseAreaKabuPanel_StaticInit: @ 0x02223D0C
 	ldr r0, ov00_data_02223D3C
 	ldr r2, ov00_data_02223D40
 	mov r1, #0
@@ -1073,8 +1073,8 @@ ov00_data_02223D44: @ 0x02223D44
 ov00_data_02223D48: @ 0x02223D48
 	.word 0x0222C89C
 
-	arm_func_start ov00_func_02223D4C
-ov00_func_02223D4C: @ 0x02223D4C
+	arm_func_start EtcKabukaPanel_StaticInit
+EtcKabukaPanel_StaticInit: @ 0x02223D4C
 	ldr r0, ov00_data_02223D8C
 	ldr r2, ov00_data_02223D90
 	mov r1, #0
@@ -1105,8 +1105,8 @@ ov00_data_02223D94: @ 0x02223D94
 ov00_data_02223D98: @ 0x02223D98
 	.word 0x0222CA30
 
-	arm_func_start ov00_func_02223D9C
-ov00_func_02223D9C: @ 0x02223D9C
+	arm_func_start LowBatteryPanel_StaticInit
+LowBatteryPanel_StaticInit: @ 0x02223D9C
 	push {r3, lr}
 	ldr r3, ov00_data_02223DD0
 	ldr r1, ov00_data_02223DD4
@@ -1134,13 +1134,13 @@ ov00_data_02223DDC: @ 0x02223DDC
 	.word 0x0222CA48
 	.global ov00_data_02223DE0
 ov00_data_02223DE0: @ 0x02223DE0
-	.word ov00_func_02205C8C
+	.word LowBatteryPanel_StaticDestruct
 	.global ov00_data_02223DE4
 ov00_data_02223DE4: @ 0x02223DE4
 	.word 0x0222CA3C
 
-	arm_func_start ov00_func_02223DE8
-ov00_func_02223DE8: @ 0x02223DE8
+	arm_func_start EtcAreaSlotPanel_StaticInit
+EtcAreaSlotPanel_StaticInit: @ 0x02223DE8
 	ldr r0, ov00_data_02223E14
 	ldr r1, ov00_data_02223E18
 	ldr r2, ov00_data_02223E1C
@@ -1166,8 +1166,8 @@ ov00_data_02223E1C: @ 0x02223E1C
 ov00_data_02223E20: @ 0x02223E20
 	.word 0x0222CB94
 
-	arm_func_start ov00_func_02223E24
-ov00_func_02223E24: @ 0x02223E24
+	arm_func_start KyoubaiNameplatePanel_StaticInit
+KyoubaiNameplatePanel_StaticInit: @ 0x02223E24
 	push {r3, lr}
 	ldr r0, ov00_data_02223E98
 	ldr r1, ov00_data_02223E9C
@@ -1222,8 +1222,8 @@ ov00_data_02223EAC: @ 0x02223EAC
 ov00_data_02223EB0: @ 0x02223EB0
 	.word 0x02225454
 
-	arm_func_start ov00_func_02223EB4
-ov00_func_02223EB4: @ 0x02223EB4
+	arm_func_start MarkPanel_StaticInit
+MarkPanel_StaticInit: @ 0x02223EB4
 	ldr r0, ov00_data_02223EC4
 	ldr r1, ov00_data_02223EC8
 	str r1, [r0]
@@ -1235,8 +1235,8 @@ ov00_data_02223EC4: @ 0x02223EC4
 ov00_data_02223EC8: @ 0x02223EC8
 	.word 0x022261E8
 
-	arm_func_start ov00_func_02223ECC
-ov00_func_02223ECC: @ 0x02223ECC
+	arm_func_start BoardCmd_StaticInit
+BoardCmd_StaticInit: @ 0x02223ECC
 	ldr r0, ov00_data_02223EDC
 	mov r1, #0
 	str r1, [r0, #0x20]
@@ -1244,45 +1244,45 @@ ov00_func_02223ECC: @ 0x02223ECC
 	.global ov00_data_02223EDC
 ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x0222E07C
-	.word ov00_func_022232D0
-	.word ov00_func_02223320
-	.word ov00_func_02223344
-	.word ov00_func_0222335C
-	.word ov00_func_02223374
-	.word ov00_func_022233BC
-	.word ov00_func_02223474
-	.word ov00_func_022234CC
-	.word ov00_func_02223560
-	.word ov00_func_0222360C
-	.word ov00_func_022236EC
-	.word ov00_func_022237B4
-	.word ov00_func_02223830
-	.word ov00_func_022238DC
-	.word ov00_func_022238F4
-	.word ov00_func_02223914
-	.word ov00_func_02223934
-	.word ov00_func_022239D0
-	.word ov00_func_022239E8
+	.word Chance_StaticInit
+	.word BoardBg_StaticInit
+	.word BoardMenu_StaticInit
+	.word WinnerPhase_StaticInit
+	.word AssetPanel_StaticInit
+	.word SuspendSave_StaticInit
+	.word TradeSell_StaticInit
+	.word TradeBuy_StaticInit
+	.word Auction_StaticInit
+	.word Exchange_StaticInit
+	.word InfoAll_StaticInit
+	.word InfoMy_StaticInit
+	.word KabuList_StaticInit
+	.word NotEnoughMoney_StaticInit
+	.word BuyShop_StaticInit
+	.word BankSell_StaticInit
+	.word Invest_StaticInit
+	.word BuyUnowned_StaticInit
+	.word BuildPhase_StaticInit
 	.word ov00_func_02223A08
-	.word ov00_func_02223A2C
-	.word ov00_func_02223A4C
-	.word ov00_func_02223A78
-	.word ov00_func_02223A8C
-	.word ov00_func_02223AC4
-	.word ov00_func_02223B10
-	.word ov00_func_02223B28
-	.word ov00_func_02223B54
-	.word ov00_func_02223BD4
-	.word ov00_func_02223C18
-	.word ov00_func_02223C64
-	.word ov00_func_02223C9C
-	.word ov00_func_02223D0C
-	.word ov00_func_02223D4C
-	.word ov00_func_02223D9C
-	.word ov00_func_02223DE8
-	.word ov00_func_02223E24
-	.word ov00_func_02223EB4
-	.word ov00_func_02223ECC
+	.word TakeoverMenu_StaticInit
+	.word Options_StaticInit
+	.word Mode14Obj_StaticInit
+	.word BoardMsg_StaticInit
+	.word WinMoneyPanel_StaticInit
+	.word NumInput_StaticInit
+	.word EtcItadakiPanel_StaticInit
+	.word MisePanel_StaticInit
+	.word EtcHaitouPanel_StaticInit
+	.word EtcLevelPanel_StaticInit
+	.word BoardRulesPanel_StaticInit
+	.word EtcFreeWinPanel_StaticInit
+	.word MiseAreaKabuPanel_StaticInit
+	.word EtcKabukaPanel_StaticInit
+	.word LowBatteryPanel_StaticInit
+	.word EtcAreaSlotPanel_StaticInit
+	.word KyoubaiNameplatePanel_StaticInit
+	.word MarkPanel_StaticInit
+	.word BoardCmd_StaticInit
 	.word 0x00000000
 	.word 0x57834A83
 	.word 0xCC826D83
@@ -1640,9 +1640,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x02042BC4
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021D71B0
-	.word ov00_func_021D71C0
-	.word ov00_func_021D71E0
+	.word LiftMoveTask_Destruct
+	.word LiftMoveTask_Delete
+	.word LiftMoveTask_Update
 	.word 0x02042BC4
 	.word 0x00000000
 	.word 0x00000000
@@ -3492,28 +3492,28 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x0209CE44
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_02207F18
-	.word ov00_func_02207F2C
-	.word ov00_func_0220785C
-	.word ov00_func_02207D0C
-	.word ov00_func_02207EDC
-	.word ov00_func_02207DFC
+	.word BoardLinkCommB_Destruct
+	.word BoardLinkCommB_Delete
+	.word BoardLinkComm_Update
+	.word BoardLinkComm_SyncValue
+	.word BoardLinkComm_IsTagSynced
+	.word BoardLinkComm_SyncTag
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_022077A0
-	.word ov00_func_022077DC
-	.word ov00_func_0220785C
-	.word ov00_func_02207D0C
-	.word ov00_func_02207EDC
-	.word ov00_func_02207DFC
+	.word BoardLinkComm_Destruct
+	.word BoardLinkComm_Delete
+	.word BoardLinkComm_Update
+	.word BoardLinkComm_SyncValue
+	.word BoardLinkComm_IsTagSynced
+	.word BoardLinkComm_SyncTag
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_02206FBC
-	.word ov00_func_02206FC0
-	.word ov00_func_02206FD8
-	.word ov00_func_021DCEFC
-	.word ov00_func_021CCD94
-	.word ov00_func_021CD01C
+	.word BoardLink_Destruct
+	.word BoardLink_Delete
+	.word BoardLink_Update
+	.word BoardLink_SyncValueNop
+	.word BoardLink_IsTagSyncedNop
+	.word BoardLink_SyncTagNop
 	.word 0x7379732F
 	.word 0x6A626F2F
 	.word 0x3436762F
@@ -5105,9 +5105,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word PlayerCtl_Destruct
 	.word PlayerCtl_Delete
 	.word PlayerCtl_Init
-	.word ov00_func_0221BB38
-	.word ov00_func_0221BB40
-	.word ov00_func_0221BB48
+	.word PlayerCtl_Ret100Vt0C
+	.word PlayerCtl_Ret100Vt10
+	.word PlayerCtl_HasField811Vt14
 	.word Ai_RunRouteSearch
 	.word Ai_RunDiceRouteSearch
 	.word Ai_StartDiceRouteSearch
@@ -5116,16 +5116,16 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word PlayerCtl_TurnStartReset
 	.word PlayerCtl_TurnStartPlan
 	.word PlayerCtl_EndTurn
-	.word ov00_func_0221B97C
+	.word PlayerCtlBase_LatchFlag5C
 	.word AITalk_GetBranchMessageCount
 	.word AITalk_MarkSlotUsed
 	.word ov00_func_022120CC
-	.word ov00_func_02212170
+	.word PlayerCtl_ClearField8DCVt48
 	.word ov00_func_02212180
 	.word ov00_func_02212080
 	.word PlayerCtl_Random
 	.word AITalk_GetPickedSlot
-	.word ov00_func_0220D588
+	.word PlayerCtl_RetM1Vt5C
 	.word AITalk_PickUnusedSlot
 	.word AITalk_PickSlotWithReset
 	.word ov00_func_0220D8EC
@@ -5133,9 +5133,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word AITalk_SetPlayerFlag
 	.word AITalk_SetAllPlayerFlags
 	.word AITalk_GetMessageBranch
-	.word ov00_func_0220DFC0
-	.word ov00_func_0220D590
-	.word ov00_func_0220D46C
+	.word PlayerCtl_SetFieldD10Vt7C
+	.word PlayerCtl_GetFieldD10Vt80
+	.word PlayerCtl_Ret0Vt84
 	.word ov00_func_0220DFC8
 	.word ov00_func_0220EEE8
 	.word ov00_func_0220F6D0
@@ -5143,12 +5143,12 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_0220EE80
 	.word ov00_func_0220F59C
 	.word ov00_func_02210758
-	.word ov00_func_02211AE8
+	.word PlayerCtl_NopVtA4
 	.word ov00_func_02211AEC
 	.word ov00_func_02211CC0
 	.word ov00_func_02211D00
 	.word ov00_func_02211E64
-	.word ov00_func_02212064
+	.word PlayerCtl_ClearFieldBC4VtB8
 	.word AITalk_ClearPickedSlot
 	.word AITalk_ClearBranchUsed
 	.word Ai_OrdnanceCheck
@@ -5171,69 +5171,69 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word PlayerCtlBase_Destruct
 	.word PlayerCtlBase_Delete
-	.word ov00_func_0221B930
-	.word ov00_func_0221B934
-	.word ov00_func_0221B93C
-	.word ov00_func_0221B944
-	.word ov00_func_0221B94C
-	.word ov00_func_0221B950
-	.word ov00_func_0221B954
-	.word ov00_func_0221B958
-	.word ov00_func_0221B960
-	.word ov00_func_0221B96C
-	.word ov00_func_0221B970
-	.word ov00_func_0221B978
-	.word ov00_func_0221B97C
-	.word ov00_func_0221DD20
-	.word ov00_func_021FF044
-	.word ov00_func_0221DD28
-	.word ov00_func_021CF30C
-	.word ov00_func_0221DD30
-	.word ov00_func_0221DD48
-	.word ov00_func_0221DD4C
-	.word ov00_func_0221DD54
-	.word ov00_func_0221DD5C
-	.word ov00_func_0220DBF8
-	.word ov00_func_0221DD64
-	.word ov00_func_0220DF0C
-	.word ov00_func_0221DD6C
-	.word ov00_func_0221DD74
-	.word ov00_func_0221DD78
-	.word ov00_func_0221DD7C
-	.word ov00_func_0221DD84
-	.word ov00_func_0221DD88
-	.word ov00_func_0221DD90
-	.word ov00_func_02212568
-	.word ov00_func_02212558
-	.word ov00_func_02212550
-	.word ov00_func_02212548
+	.word PlayerCtlBase_NopVt08
+	.word PlayerCtlBase_Ret0Vt0C
+	.word PlayerCtlBase_Ret0Vt10
+	.word PlayerCtlBase_Ret0Vt14
+	.word PlayerCtlBase_NopVt18
+	.word PlayerCtlBase_NopVt1C
+	.word PlayerCtlBase_NopVt20
+	.word PlayerCtlBase_Ret1Vt24
+	.word PlayerCtlBase_StartTurn
+	.word PlayerCtlBase_NopVt2C
+	.word PlayerCtlBase_Ret1Vt30
+	.word PlayerCtlBase_NopVt34
+	.word PlayerCtlBase_LatchFlag5C
+	.word PlayerCtlBase_Ret0Vt3C
+	.word PlayerCtlBase_NopVt40
+	.word PlayerCtlBase_Ret0Vt44
+	.word PlayerCtlBase_NopVt48
+	.word PlayerCtlBase_GetNoneVt4C
+	.word PlayerCtlBase_NopVt50
+	.word PlayerCtlBase_Ret0Vt54
+	.word PlayerCtlBase_Ret0Vt58
+	.word PlayerCtlBase_Ret0Vt5C
+	.word PlayerCtlBase_Ret0Vt60
+	.word PlayerCtlBase_Ret0Vt64
+	.word PlayerCtlBase_Ret0Vt68
+	.word PlayerCtlBase_Ret0Vt6C
+	.word PlayerCtlBase_NopVt70
+	.word PlayerCtlBase_NopVt74
+	.word PlayerCtlBase_Ret0Vt78
+	.word PlayerCtlBase_NopVt7C
+	.word PlayerCtlBase_Ret0Vt80
+	.word PlayerCtlBase_Ret0Vt84
+	.word PlayerCtlBase_RetM1Vt88
+	.word PlayerCtlBase_RetM1Vt8C
+	.word PlayerCtlBase_RetM1Vt90
+	.word PlayerCtlBase_RetM1Vt94
 	.word PlayerCtlBase_NopVt98
 	.word PlayerCtlBase_NopVt9C
-	.word ov00_func_0221DD98
-	.word ov00_func_0221DD9C
-	.word ov00_func_02212540
-	.word ov00_func_02212538
-	.word ov00_func_02212560
-	.word ov00_func_0221DDA0
-	.word ov00_func_0221DDA8
-	.word ov00_func_02212570
-	.word ov00_func_0221DDAC
-	.word ov00_func_021D5888
-	.word ov00_func_0221DDB0
-	.word ov00_func_0221DDBC
-	.word ov00_func_021F5224
-	.word ov00_func_021F522C
-	.word ov00_func_0221DCE8
-	.word ov00_func_0221DD0C
-	.word ov00_func_0221DD00
-	.word ov00_func_0221DCF4
-	.word ov00_func_0221DDC8
-	.word ov00_func_0221DDD4
-	.word ov00_func_0221DDE0
-	.word ov00_func_0220CD74
-	.word ov00_func_0220CD60
+	.word PlayerCtlBase_NopVtA0
+	.word PlayerCtlBase_NopVtA4
+	.word PlayerCtlBase_RetM1VtA8
+	.word PlayerCtlBase_RetM1VtAC
+	.word PlayerCtlBase_RetM1VtB0
+	.word PlayerCtlBase_RetM1VtB4
+	.word PlayerCtlBase_NopVtB8
+	.word PlayerCtlBase_NopVtBC
+	.word PlayerCtlBase_NopVtC0
+	.word PlayerCtlBase_CmdRet0VtC4
+	.word PlayerCtlBase_CmdRet0VtC8
+	.word PlayerCtlBase_CmdRet0VtCC
+	.word PlayerCtlBase_Ret0VtD0
+	.word PlayerCtlBase_CmdRet0VtD4
+	.word PlayerCtlBase_CmdRet0VtD8
+	.word PlayerCtlBase_CmdRet0VtDC
+	.word PlayerCtlBase_CmdRet0VtE0
+	.word PlayerCtlBase_CmdRet0VtE4
+	.word PlayerCtlBase_CmdRet0VtE8
+	.word PlayerCtlBase_CmdRet0VtEC
+	.word PlayerCtlBase_CmdNoSquareVtF0
+	.word PlayerCtlBase_NopVtF4
+	.word PlayerCtlBase_RetM1VtF8
 	.word Ai_BasicRespondEstateThunk
-	.word ov00_func_0221DCDC
+	.word PlayerCtlBase_CmdRet1Vt100
 	.word 0x83836083
 	.word 0x58839383
 	.word 0x5B814A83

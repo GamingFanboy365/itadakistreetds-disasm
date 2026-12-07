@@ -272,7 +272,7 @@ have no `pop`/`ldm` of pc, no `bx`, and no other write to pc except an
 `add pc, pc, rX` jump table. Every branch goes to one of their own labels,
 and the last instruction is an unconditional branch. Seven functions
 qualify. One is `Comm_DisconnectErrorScreen`. ov00 reaches it
-through `ov00_func_02206E2C`/`E38`, two stubs that jump to it; ov00 hands
+through `BoardLink_OnWifiCommError`/`E38`, two stubs that jump to it; ov00 hands
 them to a method (vtable +0x64) of the object at `0x021BF238`. The scene
 loads `lobby_bg_u.icg` and `atrade_bg_s.icg`, then loops forever. Its frame loop
 only waits, reads input, and copies its own maps; no task runner runs board

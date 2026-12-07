@@ -29,7 +29,7 @@ MovePhase_Begin: @ 0x021E22F0
 	mov r0, r4
 	mov r1, #5
 	mov r2, #0
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	mov r0, r4
 	bl MovePhase_FollowPlayerCamera
 	ldr r0, ov00_data_021E2384
@@ -128,7 +128,7 @@ MovePhase_ReadKeys: @ 0x021E23CC
 .L_021E2440:
 	b .L_021E2634
 .L_021E2444:
-	bl ov00_func_021D9F54
+	bl BoardButtons_GetLayout
 	cmp r0, #5
 	bne .L_021E247C
 	ldrh r0, [r5, #2]
@@ -159,7 +159,7 @@ MovePhase_ReadKeys: @ 0x021E23CC
 	beq .L_021E24F8
 	mov r1, r5
 	add r0, r4, #0x28
-	bl ov00_func_021E330C
+	bl MovePhase_PickDirChoice
 	cmp r0, #0xff
 	beq .L_021E24D4
 	mov r1, #0x38
@@ -172,7 +172,7 @@ MovePhase_ReadKeys: @ 0x021E23CC
 	ble .L_021E24F8
 	ldr r0, [r8]
 	mov r1, r5
-	bl ov00_func_021E33A4
+	bl MovePhase_IsDirTowardPrevSquare
 	cmp r0, #0
 	movne r0, #0x37
 	strne r0, [r7]
@@ -261,7 +261,7 @@ MovePhase_ReadKeys: @ 0x021E23CC
 	ldr r1, [r1, #0x160]
 	ldr r2, [sp, #4]
 	mov r3, #0
-	bl ov00_func_02207030
+	bl BoardLink_PostCmd1003
 .L_021E2634:
 	add sp, sp, #0x18
 	pop {r4, r5, r6, r7, r8, pc}
@@ -762,7 +762,7 @@ MovePhase_Update: @ 0x021E2654
 	ldr r0, [r0, #0x14c]
 	add r2, sp, #4
 	mov r3, #1
-	bl ov00_func_02207140
+	bl BoardLink_TakeCmd1003
 	movs r4, r0
 	beq .L_021E2D8C
 	ldr r0, ov00_data_021E2DC0
@@ -798,7 +798,7 @@ MovePhase_Update: @ 0x021E2654
 	mov r0, r8
 	mov r1, #0
 	mov r2, #1
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	mov r0, #0
 	add sp, sp, #0x14
 	str r0, [r8, #0x384]
@@ -891,7 +891,7 @@ MovePhase_SetState: @ 0x021E2DCC
 	mov r0, r5
 	mov r1, #5
 	mov r2, #1
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	ldr r0, ov00_data_021E312C
 	bl MisePanel_Close
 	b .L_021E2EEC
@@ -909,7 +909,7 @@ MovePhase_SetState: @ 0x021E2DCC
 	mov r2, r0
 	mov r0, r5
 	mov r1, #5
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	b .L_021E2EEC
 .L_021E2E90:
 	ldr r0, ov00_data_021E3138
@@ -918,7 +918,7 @@ MovePhase_SetState: @ 0x021E2DCC
 	mov r2, r0
 	mov r0, r5
 	mov r1, #5
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	ldr r0, ov00_data_021E3134
 	bl Dice_RebindModels
 	ldr r0, ov00_data_021E3134
@@ -970,7 +970,7 @@ MovePhase_SetState: @ 0x021E2DCC
 .L_021E2F2C:
 	ldr r0, [r5]
 	ldr r1, ov00_data_021E3140
-	bl ov00_func_021E31F8
+	bl MovePhase_BuildDirChoices
 	ldr r0, ov00_data_021E3144
 	mov r1, #1
 	str r1, [r0, #0x50]
@@ -1003,7 +1003,7 @@ MovePhase_SetState: @ 0x021E2DCC
 	mov r0, r5
 	mov r1, #0
 	mov r2, #1
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	ldr r0, ov00_data_021E3134
 	mov r1, #0
 	bl Dice_SetVisible
@@ -1050,7 +1050,7 @@ MovePhase_SetState: @ 0x021E2DCC
 	mov r0, r5
 	mov r1, #0
 	mov r2, #1
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	ldr r0, ov00_data_021E314C
 	bl BankPhase_Begin
 	b .L_021E3124
@@ -1067,7 +1067,7 @@ MovePhase_SetState: @ 0x021E2DCC
 	mov r0, r5
 	mov r1, #4
 	mov r2, #1
-	bl ov00_func_021E31CC
+	bl MovePhase_SetButtonLayout
 	ldr r0, ov00_data_021E313C
 	mov r1, #0
 	bl SquareSelectCam_Start
@@ -1143,8 +1143,8 @@ ov00_data_021E3154: @ 0x021E3154
 ov00_data_021E3158: @ 0x021E3158
 	.word 0x0219F900
 
-	arm_func_start ov00_func_021E315C
-ov00_func_021E315C: @ 0x021E315C
+	arm_func_start MovePhase_RecordStockBuy
+MovePhase_RecordStockBuy: @ 0x021E315C
 	add r0, r0, #0x300
 	strh r2, [r0, #0x7c]
 	strh r1, [r0, #0x7e]
@@ -1184,8 +1184,8 @@ ov00_func_021E31A4: @ 0x021E31A4
 	strb r0, [r2]
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021E31CC
-ov00_func_021E31CC: @ 0x021E31CC
+	arm_func_start MovePhase_SetButtonLayout
+MovePhase_SetButtonLayout: @ 0x021E31CC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x184]
 	cmp r0, #0
@@ -1199,10 +1199,10 @@ ov00_func_021E31CC: @ 0x021E31CC
 	bx ip
 	.global ov00_data_021E31F4
 ov00_data_021E31F4: @ 0x021E31F4
-	.word ov00_func_021D9908
+	.word BoardButtons_SetLayout
 
-	arm_func_start ov00_func_021E31F8
-ov00_func_021E31F8: @ 0x021E31F8
+	arm_func_start MovePhase_BuildDirChoices
+MovePhase_BuildDirChoices: @ 0x021E31F8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r4, r0
 	mov sl, r1
@@ -1283,8 +1283,8 @@ ov00_data_021E3304: @ 0x021E3304
 ov00_data_021E3308: @ 0x021E3308
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021E330C
-ov00_func_021E330C: @ 0x021E330C
+	arm_func_start MovePhase_PickDirChoice
+MovePhase_PickDirChoice: @ 0x021E330C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sl, r0
 	mov r0, r1
@@ -1327,8 +1327,8 @@ ov00_func_021E330C: @ 0x021E330C
 	ldrbhs r0, [r0, #1]
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start ov00_func_021E33A4
-ov00_func_021E33A4: @ 0x021E33A4
+	arm_func_start MovePhase_IsDirTowardPrevSquare
+MovePhase_IsDirTowardPrevSquare: @ 0x021E33A4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x100
@@ -1488,10 +1488,10 @@ Landing_ReadKeys: @ 0x021E34D0
 .L_021E355C:
 	b .L_021E35F4
 .L_021E3560:
-	bl ov00_func_021E4FF0
+	bl Landing_ReadState2Keys
 	pop {r4, r5, r6, pc}
 .L_021E3568:
-	bl ov00_func_021E4608
+	bl Landing_ReadState6Keys
 	pop {r4, r5, r6, pc}
 .L_021E3570:
 	ldr r0, ov00_data_021E3620
@@ -1502,14 +1502,14 @@ Landing_ReadKeys: @ 0x021E34D0
 	bl FlyToPlayer_ReadKeys
 	pop {r4, r5, r6, pc}
 .L_021E3588:
-	bl ov00_func_021E4EBC
+	bl Landing_ReadState19Keys
 	pop {r4, r5, r6, pc}
 .L_021E3590:
 	ldr r0, ov00_data_021E3628
 	bl MoveAnywhere_ReadKeys
 	pop {r4, r5, r6, pc}
 .L_021E359C:
-	bl ov00_func_021E47E4
+	bl Landing_ReadState24Keys
 	pop {r4, r5, r6, pc}
 .L_021E35A4:
 	ldr r0, ov00_data_021E362C
@@ -1517,7 +1517,7 @@ Landing_ReadKeys: @ 0x021E34D0
 	pop {r4, r5, r6, pc}
 .L_021E35B0:
 	mov r0, ip
-	bl ov00_func_021D70E8
+	bl Board_TickAutoAdvance
 	cmp r0, #0
 	bne .L_021E35CC
 	ldrh r0, [r5, #2]
@@ -1648,7 +1648,7 @@ Landing_Update: @ 0x021E3634
 	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3700:
-	bl ov00_func_021E5058
+	bl Landing_UpdateState2
 	b .L_021E3A70
 .L_021E3708:
 	ldr r2, [r1]
@@ -1695,7 +1695,7 @@ Landing_Update: @ 0x021E3634
 	b .L_021E3A70
 .L_021E37A8:
 	ldr r2, [sp, #0x20]
-	bl ov00_func_021E4628
+	bl Landing_UpdateState6
 	b .L_021E3A70
 .L_021E37B4:
 	ldr r2, [sp, #0x20]
@@ -1737,7 +1737,7 @@ Landing_Update: @ 0x021E3634
 	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E3840:
-	bl ov00_func_021E4AAC
+	bl Landing_UpdateState12
 	cmp r0, #0
 	bne .L_021E3A70
 	mov r0, r7
@@ -1745,7 +1745,7 @@ Landing_Update: @ 0x021E3634
 	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E385C:
-	bl ov00_func_021E4B70
+	bl Landing_UpdateState13
 	cmp r0, #0
 	bne .L_021E3A70
 	mov r0, r7
@@ -1813,7 +1813,7 @@ Landing_Update: @ 0x021E3634
 	b .L_021E3A70
 .L_021E3950:
 	ldr r2, [sp, #0x20]
-	bl ov00_func_021E4F10
+	bl Landing_UpdateState19
 	b .L_021E3A70
 .L_021E395C:
 	ldr r0, ov00_data_021E3A90
@@ -1850,7 +1850,7 @@ Landing_Update: @ 0x021E3634
 	bl Square_ShowLandingEvent
 	b .L_021E3A70
 .L_021E39D8:
-	bl ov00_func_021E482C
+	bl Landing_UpdateState24
 	cmp r0, #0
 	bne .L_021E3A70
 	mov r0, r7
@@ -2919,8 +2919,8 @@ Landing_SetStatusBit1AndPlayStrm2: @ 0x021E45B4
 	str r1, [r0, #0xc]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021E4608
-ov00_func_021E4608: @ 0x021E4608
+	arm_func_start Landing_ReadState6Keys
+Landing_ReadState6Keys: @ 0x021E4608
 	push {r3, lr}
 	ldr r0, [r0, #4]
 	cmp r0, #2
@@ -2932,8 +2932,8 @@ ov00_func_021E4608: @ 0x021E4608
 ov00_data_021E4624: @ 0x021E4624
 	.word 0x0222BA2C
 
-	arm_func_start ov00_func_021E4628
-ov00_func_021E4628: @ 0x021E4628
+	arm_func_start Landing_UpdateState6
+Landing_UpdateState6: @ 0x021E4628
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -2998,8 +2998,8 @@ ov00_func_021E4628: @ 0x021E4628
 ov00_data_021E4708: @ 0x021E4708
 	.word 0x0222BA2C
 
-	arm_func_start ov00_func_021E470C
-ov00_func_021E470C: @ 0x021E470C
+	arm_func_start Landing_CalcPaymentShares
+Landing_CalcPaymentShares: @ 0x021E470C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov fp, r2
 	mov r0, #0x38
@@ -3064,8 +3064,8 @@ ov00_data_021E47DC: @ 0x021E47DC
 ov00_data_021E47E0: @ 0x021E47E0
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E47E4
-ov00_func_021E47E4: @ 0x021E47E4
+	arm_func_start Landing_ReadState24Keys
+Landing_ReadState24Keys: @ 0x021E47E4
 	push {r3, lr}
 	ldr r3, [r0, #0x10]
 	ldr r0, [r0, #4]
@@ -3087,8 +3087,8 @@ ov00_func_021E47E4: @ 0x021E47E4
 ov00_data_021E4828: @ 0x021E4828
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E482C
-ov00_func_021E482C: @ 0x021E482C
+	arm_func_start Landing_UpdateState24
+Landing_UpdateState24: @ 0x021E482C
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #4]
@@ -3168,7 +3168,7 @@ ov00_func_021E482C: @ 0x021E482C
 	ldrsh r1, [r0, #0xbe]
 	ldr r0, [r3, #0x44]
 	add r2, r2, ip, lsl #2
-	bl ov00_func_021D711C
+	bl LiftMoveTask_Start
 	ldr r0, [r4, #4]
 	add r0, r0, #1
 	str r0, [r4, #4]
@@ -3286,8 +3286,8 @@ ov00_data_021E4AA4: @ 0x021E4AA4
 ov00_data_021E4AA8: @ 0x021E4AA8
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E4AAC
-ov00_func_021E4AAC: @ 0x021E4AAC
+	arm_func_start Landing_UpdateState12
+Landing_UpdateState12: @ 0x021E4AAC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
@@ -3308,7 +3308,7 @@ ov00_func_021E4AAC: @ 0x021E4AAC
 	ldr r0, [r4, #0x10]
 	ldrb r1, [r1, #9]
 	add r2, r4, #0x50
-	bl ov00_func_021D711C
+	bl LiftMoveTask_Start
 	ldr r0, ov00_data_021E4B68
 	ldr r1, ov00_data_021E4B6C
 	mov r2, #0
@@ -3352,8 +3352,8 @@ ov00_data_021E4B68: @ 0x021E4B68
 ov00_data_021E4B6C: @ 0x021E4B6C
 	.word 0x020B9418
 
-	arm_func_start ov00_func_021E4B70
-ov00_func_021E4B70: @ 0x021E4B70
+	arm_func_start Landing_UpdateState13
+Landing_UpdateState13: @ 0x021E4B70
 	push {r4, lr}
 	sub sp, sp, #0x18
 	mov r4, r0
@@ -3600,8 +3600,8 @@ ov00_data_021E4EB4: @ 0x021E4EB4
 ov00_data_021E4EB8: @ 0x021E4EB8
 	.word 0x00000E66
 
-	arm_func_start ov00_func_021E4EBC
-ov00_func_021E4EBC: @ 0x021E4EBC
+	arm_func_start Landing_ReadState19Keys
+Landing_ReadState19Keys: @ 0x021E4EBC
 	push {r3, lr}
 	ldr r3, [r0, #4]
 	mov ip, r1
@@ -3630,8 +3630,8 @@ ov00_data_021E4F08: @ 0x021E4F08
 ov00_data_021E4F0C: @ 0x021E4F0C
 	.word 0x0222B5C0
 
-	arm_func_start ov00_func_021E4F10
-ov00_func_021E4F10: @ 0x021E4F10
+	arm_func_start Landing_UpdateState19
+Landing_UpdateState19: @ 0x021E4F10
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -3698,8 +3698,8 @@ ov00_data_021E4FE8: @ 0x021E4FE8
 ov00_data_021E4FEC: @ 0x021E4FEC
 	.word 0x0222B5C0
 
-	arm_func_start ov00_func_021E4FF0
-ov00_func_021E4FF0: @ 0x021E4FF0
+	arm_func_start Landing_ReadState2Keys
+Landing_ReadState2Keys: @ 0x021E4FF0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #4]
@@ -3708,7 +3708,7 @@ ov00_func_021E4FF0: @ 0x021E4FF0
 	cmpne r0, #2
 	popne {r3, r4, r5, pc}
 	ldr r0, [r5, #0x10]
-	bl ov00_func_021D70E8
+	bl Board_TickAutoAdvance
 	cmp r0, #0
 	bne .L_021E5030
 	ldr r2, [r5, #0x10]
@@ -3731,8 +3731,8 @@ ov00_func_021E4FF0: @ 0x021E4FF0
 ov00_data_021E5054: @ 0x021E5054
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E5058
-ov00_func_021E5058: @ 0x021E5058
+	arm_func_start Landing_UpdateState2
+Landing_UpdateState2: @ 0x021E5058
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #4]
@@ -3747,7 +3747,7 @@ ov00_func_021E5058: @ 0x021E5058
 	ldr r1, [r4, #0x1c]
 	ldrb r2, [r2, #3]
 	add r3, r4, #0x24
-	bl ov00_func_021E470C
+	bl Landing_CalcPaymentShares
 	cmp r0, #0
 	beq .L_021E50B0
 	ldr r0, ov00_data_021E50F8
@@ -3844,12 +3844,12 @@ BankPhase_PrepareForSquare: @ 0x021E50FC
 	b .L_021E52B8
 .L_021E51BC:
 	mov r0, r6
-	bl ov00_func_021E52DC
+	bl BankPhase_PickStateForSquare
 	mov r4, r0
 	b .L_021E52B8
 .L_021E51CC:
 	mov r0, r6
-	bl ov00_func_021E52DC
+	bl BankPhase_PickStateForSquare
 	b .L_021E52B8
 .L_021E51D8:
 	ldr r0, [r5, #0x160]
@@ -3890,14 +3890,14 @@ BankPhase_PrepareForSquare: @ 0x021E50FC
 	cmp r4, #9
 	bne .L_021E5270
 	mov r0, r6
-	bl ov00_func_021E52DC
+	bl BankPhase_PickStateForSquare
 	mov r4, r0
 .L_021E5270:
 	ldr r0, [r5, #0x160]
 	cmp r0, #4
 	bge .L_021E52B8
 	mov r0, r6
-	bl ov00_func_021E6274
+	bl BankPhase_IsExtraChara5OnSquare
 	cmp r0, #0
 	beq .L_021E52B8
 	ldr r0, [r6, #0x18]
@@ -3924,8 +3924,8 @@ BankPhase_PrepareForSquare: @ 0x021E50FC
 ov00_data_021E52D8: @ 0x021E52D8
 	.word 0x021BB824
 
-	arm_func_start ov00_func_021E52DC
-ov00_func_021E52DC: @ 0x021E52DC
+	arm_func_start BankPhase_PickStateForSquare
+BankPhase_PickStateForSquare: @ 0x021E52DC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, [r7, #0x18]
@@ -4120,13 +4120,13 @@ BankPhase_Begin: @ 0x021E5544
 	mov r4, r0
 	ldr r0, [r1, #0x1a4]
 	str r0, [r4, #0x38]
-	bl ov00_func_021D9F54
+	bl BoardButtons_GetLayout
 	str r0, [r4, #0x34]
 	mov r0, #1
 	bl SpritePool_Reset
 	ldr r1, [r4]
 	mov r0, r4
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	pop {r4, pc}
 	.global ov00_data_021E5578
 ov00_data_021E5578: @ 0x021E5578
@@ -4151,7 +4151,7 @@ BankPhase_ReadKeys: @ 0x021E557C
 	moveq r0, #1
 	streq r0, [r8, #0x2c]
 	mov r0, r8
-	bl ov00_func_021E5A40
+	bl BankPhase_IsItadakiPanelOpen
 	cmp r0, #0
 	ldrne r0, [r8, #0x2c]
 	cmpne r0, #0
@@ -4183,7 +4183,7 @@ BankPhase_ReadKeys: @ 0x021E557C
 	popeq {r4, r5, r6, r7, r8, pc}
 	mov r0, r8
 	mov r1, r6
-	bl ov00_func_021E5A74
+	bl BankPhase_ReadState1Keys
 	pop {r4, r5, r6, r7, r8, pc}
 .L_021E5624:
 	cmp r7, #0
@@ -4191,7 +4191,7 @@ BankPhase_ReadKeys: @ 0x021E557C
 	mov r0, r8
 	mov r1, r6
 	mov r2, r5
-	bl ov00_func_021E5CA8
+	bl BankPhase_ReadState2Keys
 	pop {r4, r5, r6, r7, r8, pc}
 .L_021E5640:
 	cmp r7, #0
@@ -4213,7 +4213,7 @@ BankPhase_ReadKeys: @ 0x021E557C
 	cmp r7, #0
 	popeq {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r8, #0x14]
-	bl ov00_func_021D70E8
+	bl Board_TickAutoAdvance
 	cmp r0, #0
 	bne .L_021E56A8
 	ldr r2, [r8, #0x14]
@@ -4237,7 +4237,7 @@ BankPhase_ReadKeys: @ 0x021E557C
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl ov00_func_021E5E08
+	bl BankPhase_ReadState5Keys
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov00_data_021E56E4
 ov00_data_021E56E4: @ 0x021E56E4
@@ -4291,7 +4291,7 @@ BankPhase_Update: @ 0x021E56E8
 	bl Bank_LevelUpPrize
 	b .L_021E57E4
 .L_021E5768:
-	bl ov00_func_021E5D18
+	bl BankPhase_UpdateState2
 	b .L_021E57E4
 .L_021E5770:
 	cmp ip, #0x17
@@ -4299,14 +4299,14 @@ BankPhase_Update: @ 0x021E56E8
 	mov r2, #1
 	str r2, [r1]
 	mov r1, #9
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	b .L_021E57E4
 .L_021E578C:
-	bl ov00_func_021E5F00
+	bl BankPhase_UpdateState5
 	b .L_021E57E4
 .L_021E5794:
 	mov r1, #9
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	mov r0, #0x27
 	bl Board_RequestState
 	b .L_021E57E4
@@ -4322,7 +4322,7 @@ BankPhase_Update: @ 0x021E56E8
 	mov r0, r4
 	mov r1, #9
 	str r2, [r4, #0x3c]
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	b .L_021E57E4
 .L_021E57DC:
 	mov r0, #0
@@ -4334,8 +4334,8 @@ BankPhase_Update: @ 0x021E56E8
 ov00_data_021E57EC: @ 0x021E57EC
 	.word 0x0219CEAC
 
-	arm_func_start Bank_OfferStockPurchase
-Bank_OfferStockPurchase: @ 0x021E57F0
+	arm_func_start BankPhase_SetState
+BankPhase_SetState: @ 0x021E57F0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sb, r0
 	ldr r0, [sb, #4]
@@ -4393,14 +4393,14 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	bl Board_SetMainDrawMode
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021E5A10
 .L_021E589C:
 	mov r0, r5
 	bl Board_SetMainDrawMode
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021E5A24
 	ldr r1, ov00_data_021E5A28
 	mov r2, #0
@@ -4528,8 +4528,8 @@ ov00_data_021E5A38: @ 0x021E5A38
 ov00_data_021E5A3C: @ 0x021E5A3C
 	.word 0x0219CEAC
 
-	arm_func_start ov00_func_021E5A40
-ov00_func_021E5A40: @ 0x021E5A40
+	arm_func_start BankPhase_IsItadakiPanelOpen
+BankPhase_IsItadakiPanelOpen: @ 0x021E5A40
 	ldr r0, [r0, #0x30]
 	bx lr
 
@@ -4540,15 +4540,15 @@ BankPhase_GoToState9: @ 0x021E5A48
 	mov r1, #0
 	str r1, [r4, #0x30]
 	mov r1, #9
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	ldr r0, [r4, #4]
 	cmp r0, #9
 	moveq r0, #1
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021E5A74
-ov00_func_021E5A74: @ 0x021E5A74
+	arm_func_start BankPhase_ReadState1Keys
+BankPhase_ReadState1Keys: @ 0x021E5A74
 	push {r3, lr}
 	ldrsh r2, [r0, #0xc]
 	ldr r3, [r0, #0x14]
@@ -4698,7 +4698,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	movne r1, #2
 	moveq r1, #3
 	mov r0, r4
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	mov r0, #1
 	mov r1, #0x1e
 	bl Snd_FadeBgmVolume
@@ -4725,8 +4725,8 @@ ov00_data_021E5CA0: @ 0x021E5CA0
 ov00_data_021E5CA4: @ 0x021E5CA4
 	.word 0x00002015
 
-	arm_func_start ov00_func_021E5CA8
-ov00_func_021E5CA8: @ 0x021E5CA8
+	arm_func_start BankPhase_ReadState2Keys
+BankPhase_ReadState2Keys: @ 0x021E5CA8
 	push {r3, lr}
 	ldrsh r3, [r0, #0xc]
 	mov ip, r1
@@ -4763,8 +4763,8 @@ ov00_data_021E5D10: @ 0x021E5D10
 ov00_data_021E5D14: @ 0x021E5D14
 	.word 0x0222B5C0
 
-	arm_func_start ov00_func_021E5D18
-ov00_func_021E5D18: @ 0x021E5D18
+	arm_func_start BankPhase_UpdateState2
+BankPhase_UpdateState2: @ 0x021E5D18
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -4814,7 +4814,7 @@ ov00_func_021E5D18: @ 0x021E5D18
 .L_021E5DC4:
 	mov r0, r4
 	mov r1, #9
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021E5DD8:
@@ -4825,7 +4825,7 @@ ov00_func_021E5D18: @ 0x021E5D18
 	popne {r3, r4, pc}
 	mov r0, r4
 	mov r1, #9
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov00_data_021E5E00
@@ -4835,8 +4835,8 @@ ov00_data_021E5E00: @ 0x021E5E00
 ov00_data_021E5E04: @ 0x021E5E04
 	.word 0x0222B5C0
 
-	arm_func_start ov00_func_021E5E08
-ov00_func_021E5E08: @ 0x021E5E08
+	arm_func_start BankPhase_ReadState5Keys
+BankPhase_ReadState5Keys: @ 0x021E5E08
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	ldrsh ip, [r0, #0xc]
@@ -4918,8 +4918,8 @@ ov00_data_021E5EF8: @ 0x021E5EF8
 ov00_data_021E5EFC: @ 0x021E5EFC
 	.word 0x0222BEE0
 
-	arm_func_start ov00_func_021E5F00
-ov00_func_021E5F00: @ 0x021E5F00
+	arm_func_start BankPhase_UpdateState5
+BankPhase_UpdateState5: @ 0x021E5F00
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x30
@@ -5114,16 +5114,16 @@ ov00_func_021E5F00: @ 0x021E5F00
 	mov r0, r4
 	beq .L_021E61E4
 	mov r1, #9
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 	add sp, sp, #0x30
 	pop {r3, r4, r5, lr}
 	add sp, sp, #0x10
 	bx lr
 .L_021E61E4:
-	bl ov00_func_021E52DC
+	bl BankPhase_PickStateForSquare
 	mov r1, r0
 	mov r0, r4
-	bl Bank_OfferStockPurchase
+	bl BankPhase_SetState
 .L_021E61F4:
 	add sp, sp, #0x30
 	pop {r3, r4, r5, lr}
@@ -5153,13 +5153,13 @@ BankPhase_Close: @ 0x021E6218
 	bl BoardMsg_Close
 	ldr r0, [r4, #0x38]
 	bl Board_SetMainDrawMode
-	bl ov00_func_021D9F54
+	bl BoardButtons_GetLayout
 	ldr r1, [r4, #0x34]
 	cmp r1, r0
 	beq .L_021E624C
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 .L_021E624C:
 	ldr r0, ov00_data_021E6270
 	mov r1, #3
@@ -5176,8 +5176,8 @@ ov00_data_021E626C: @ 0x021E626C
 ov00_data_021E6270: @ 0x021E6270
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021E6274
-ov00_func_021E6274: @ 0x021E6274
+	arm_func_start BankPhase_IsExtraChara5OnSquare
+BankPhase_IsExtraChara5OnSquare: @ 0x021E6274
 	ldr r1, ov00_data_021E62A0
 	ldrsh r1, [r1, #0x7e]
 	cmp r1, #0xff
@@ -5771,7 +5771,7 @@ SquareSelectCam_StepToMatchingSquare: @ 0x021E6944
 	mov r0, r4
 	mov r1, r8
 	mov r2, r7
-	bl ov00_func_021D7C3C
+	bl Board_StepShopSquare
 	ldr r2, [r6, #0x50]
 	mov r1, r5
 	mov r4, r0
@@ -5790,7 +5790,7 @@ SquareSelectCam_StepToMatchingSquare: @ 0x021E6944
 	mov r0, r4
 	mov r1, r7
 	mov r2, r7
-	bl ov00_func_021D7C3C
+	bl Board_StepShopSquare
 	ldr r2, [r6, #0x50]
 	mov r1, r5
 	mov r4, r0
@@ -6324,7 +6324,7 @@ StartCam_Step: @ 0x021E6F84
 	str r0, [r4, #0x6c]
 	b .L_021E70F0
 .L_021E6FE8:
-	bl ov00_func_021E7110
+	bl StartCam_AddPresetOffset
 	mov r0, #0
 	str r0, [r4]
 	b .L_021E70F0
@@ -6340,7 +6340,7 @@ StartCam_Step: @ 0x021E6F84
 	strh r1, [r4, #0x3c]
 	ldrsh r1, [r4, #0x52]
 	strh r1, [r4, #0x3e]
-	bl ov00_func_021E7110
+	bl StartCam_AddPresetOffset
 	mov r0, #0
 	str r0, [r4]
 	b .L_021E70F0
@@ -6364,38 +6364,38 @@ StartCam_Step: @ 0x021E6F84
 	b .L_021E70F0
 .L_021E7070:
 	mov r1, #0
-	bl ov00_func_021E71A0
+	bl StartCam_StepEaseAngle3E
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4]
 	b .L_021E70F0
 .L_021E7088:
 	mov r1, #1
-	bl ov00_func_021E71A0
+	bl StartCam_StepEaseAngle3E
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4]
 	b .L_021E70F0
 .L_021E70A0:
-	bl ov00_func_021E7314
+	bl StartCam_StepMoveTarget
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4]
 	b .L_021E70F0
 .L_021E70B4:
-	bl ov00_func_021E74A4
+	bl StartCam_StepEaseAngle3C
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4]
 	b .L_021E70F0
 .L_021E70C8:
-	bl ov00_func_021E7570
+	bl StartCam_StepEaseDistance
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4]
 	b .L_021E70F0
 .L_021E70DC:
-	bl ov00_func_021E762C
+	bl StartCam_StepPresetAndWait
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4]
@@ -6412,8 +6412,8 @@ StartCam_Step: @ 0x021E6F84
 ov00_data_021E710C: @ 0x021E710C
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021E7110
-ov00_func_021E7110: @ 0x021E7110
+	arm_func_start StartCam_AddPresetOffset
+StartCam_AddPresetOffset: @ 0x021E7110
 	push {r4, lr}
 	ldr r2, [r0, #8]
 	mov r1, #0x14
@@ -6463,8 +6463,8 @@ ov00_data_021E7198: @ 0x021E7198
 ov00_data_021E719C: @ 0x021E719C
 	.word 0x02222792
 
-	arm_func_start ov00_func_021E71A0
-ov00_func_021E71A0: @ 0x021E71A0
+	arm_func_start StartCam_StepEaseAngle3E
+StartCam_StepEaseAngle3E: @ 0x021E71A0
 	push {r3, r4, r5, lr}
 	ldr r3, [r0, #8]
 	ldr r2, ov00_data_021E730C
@@ -6568,8 +6568,8 @@ ov00_data_021E730C: @ 0x021E730C
 ov00_data_021E7310: @ 0x021E7310
 	.word 0x00000CCD
 
-	arm_func_start ov00_func_021E7314
-ov00_func_021E7314: @ 0x021E7314
+	arm_func_start StartCam_StepMoveTarget
+StartCam_StepMoveTarget: @ 0x021E7314
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x6c]
@@ -6676,8 +6676,8 @@ ov00_func_021E7314: @ 0x021E7314
 ov00_data_021E74A0: @ 0x021E74A0
 	.word 0x0000019A
 
-	arm_func_start ov00_func_021E74A4
-ov00_func_021E74A4: @ 0x021E74A4
+	arm_func_start StartCam_StepEaseAngle3C
+StartCam_StepEaseAngle3C: @ 0x021E74A4
 	ldr r2, [r0, #8]
 	ldr r1, ov00_data_021E7564
 	cmp r2, r1
@@ -6739,8 +6739,8 @@ ov00_data_021E7568: @ 0x021E7568
 ov00_data_021E756C: @ 0x021E756C
 	.word 0x00000CCD
 
-	arm_func_start ov00_func_021E7570
-ov00_func_021E7570: @ 0x021E7570
+	arm_func_start StartCam_StepEaseDistance
+StartCam_StepEaseDistance: @ 0x021E7570
 	ldr r1, [r0, #8]
 	cmp r1, #0xc800
 	movlt r1, #0xc800
@@ -6794,8 +6794,8 @@ ov00_func_021E7570: @ 0x021E7570
 ov00_data_021E7628: @ 0x021E7628
 	.word 0x00000CCD
 
-	arm_func_start ov00_func_021E762C
-ov00_func_021E762C: @ 0x021E762C
+	arm_func_start StartCam_StepPresetAndWait
+StartCam_StepPresetAndWait: @ 0x021E762C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x6c]
@@ -6814,7 +6814,7 @@ ov00_func_021E762C: @ 0x021E762C
 	strh r1, [r4, #0x3c]
 	ldrsh r1, [r4, #0x52]
 	strh r1, [r4, #0x3e]
-	bl ov00_func_021E7110
+	bl StartCam_AddPresetOffset
 	ldr r2, [r4, #0xc]
 	ldr r0, ov00_data_021E76A8
 	add r1, r4, #0x2c
@@ -7202,7 +7202,7 @@ AssetPanel_RefreshPlayers: @ 0x021E7AD4
 	mov r0, sl
 	mov r1, fp
 	mov r3, sb
-	bl ov00_func_021E820C
+	bl AssetPanel_SetShownMarks
 	str sb, [sp]
 	ldrb r2, [r4, #0x1bd]
 	mov r0, sl
@@ -7348,7 +7348,7 @@ AssetPanel_DrawBgAndMarks: @ 0x021E7C7C
 	mov r0, sl
 	mov r1, r6
 	str r8, [sp]
-	bl ov00_func_021E8218
+	bl AssetPanel_DrawMarkTiles
 	mov r0, r5
 	bl Player_HasAllMarks2
 	cmp r0, #0
@@ -7690,14 +7690,14 @@ ov00_data_021E8204: @ 0x021E8204
 ov00_data_021E8208: @ 0x021E8208
 	.word 0x021A46DE
 
-	arm_func_start ov00_func_021E820C
-ov00_func_021E820C: @ 0x021E820C
+	arm_func_start AssetPanel_SetShownMarks
+AssetPanel_SetShownMarks: @ 0x021E820C
 	cmp r3, #0
 	strbne r2, [r1]
 	bx lr
 
-	arm_func_start ov00_func_021E8218
-ov00_func_021E8218: @ 0x021E8218
+	arm_func_start AssetPanel_DrawMarkTiles
+AssetPanel_DrawMarkTiles: @ 0x021E8218
 	push {r3, r4, r5, lr}
 	ldr r5, [sp, #0x10]
 	mov r4, r1
@@ -8510,7 +8510,7 @@ Game_SuspendSave: @ 0x021E8908
 	str r0, [r5, #0x150]
 .L_021E8BCC:
 	mov r0, #1
-	bl ov00_func_021D9740
+	bl BoardPal_ApplyPlayerColors
 .L_021E8BD4:
 	str r4, [r5, #0x14]
 	pop {r3, r4, r5, pc}
@@ -8897,7 +8897,7 @@ SuspendSave_UpdateTexts: @ 0x021E8F8C
 	mov r1, r8
 	mov r2, sb
 	mov r3, r6
-	bl ov00_func_021D9094
+	bl AvaIcon_SetCharaIcon
 	add r0, sl, r7, lsl #2
 	ldr ip, [r0, #0x140]
 	mov r0, r4
@@ -8905,7 +8905,7 @@ SuspendSave_UpdateTexts: @ 0x021E8F8C
 	mov r2, sb
 	mov r3, r6
 	strb r4, [ip, #0x34]
-	bl ov00_func_021D9128
+	bl AvaIcon_LoadPalette
 	add r7, r7, #1
 	cmp r7, #3
 	blt .L_021E90C4
@@ -9258,7 +9258,7 @@ TradeSell_ReadKeys: @ 0x021E9548
 	ldr r0, ov00_data_021E96A4
 	ldr r1, [r5, #0x24]
 	ldr r0, [r0, #0x14c]
-	bl ov00_func_02207210
+	bl BoardLink_IsLocalInputPlayer
 	ldr r1, [r5, #0x14]
 	cmp r1, #8
 	addls pc, pc, r1, lsl #2
@@ -9316,7 +9316,7 @@ TradeSell_ReadKeys: @ 0x021E9548
 	ldr r0, ov00_data_021E96A4
 	ldr r1, [r5, #0x38]
 	ldr r0, [r0, #0x14c]
-	bl ov00_func_02207210
+	bl BoardLink_IsLocalInputPlayer
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r5
@@ -9326,7 +9326,7 @@ TradeSell_ReadKeys: @ 0x021E9548
 	ldr r0, ov00_data_021E96A4
 	ldr r1, [r5, #0x38]
 	ldr r0, [r0, #0x14c]
-	bl ov00_func_02207210
+	bl BoardLink_IsLocalInputPlayer
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r5
@@ -9490,7 +9490,7 @@ TradeSell_Draw: @ 0x021E977C
 	mov r1, #0x16
 	smlabb r0, r2, r0, r3
 	mov r2, #0xc
-	bl ov00_func_02201914
+	bl PlayerPlate_DrawAt
 	mov r0, r4
 	bl TradeSell_DrawPriceWindow
 	ldr r0, [r4, #0x18]
@@ -9514,7 +9514,7 @@ TradeSell_Draw: @ 0x021E977C
 	mov r1, #0x16
 	smlabb r0, r2, r0, r3
 	mov r2, #0xc
-	bl ov00_func_02201914
+	bl PlayerPlate_DrawAt
 	mov r0, r4
 	mov r1, #5
 	bl TradeSell_DrawOfferWindow
@@ -9529,7 +9529,7 @@ TradeSell_Draw: @ 0x021E977C
 	mov r1, #0x16
 	smlabb r0, r2, r0, r3
 	mov r2, #0xc
-	bl ov00_func_02201914
+	bl PlayerPlate_DrawAt
 	ldr r0, [r4, #0x18]
 	cmp r0, #1
 	beq .L_021E98CC
@@ -9557,7 +9557,7 @@ TradeSell_Draw: @ 0x021E977C
 	mov r1, #0x16
 	smlabb r0, r2, r0, r3
 	mov r2, #0xc
-	bl ov00_func_02201914
+	bl PlayerPlate_DrawAt
 	mov r0, r4
 	bl TradeSell_DrawState6Window
 	pop {r4, pc}
@@ -9678,7 +9678,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	bl SquareSelectCam_SetFilter
 	mov r0, #3
 	mov r1, #0
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021EA018
 	bl MisePanel_Close
 	mov r2, #1
@@ -9698,7 +9698,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9A8C:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021EA018
 	mov r1, #1
 	str r1, [r0, #0x114]
@@ -9724,7 +9724,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9AEC:
 	mov r0, #9
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	mov r1, #0
 	ldr r0, ov00_data_021EA020
 	str r1, [sp]
@@ -9738,7 +9738,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9B20:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021EA010
 	add r1, r1, #0x100
@@ -9752,7 +9752,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9B54:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021EA010
 	ldr r3, ov00_data_021EA020
 	mov r1, #0
@@ -9821,7 +9821,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9C60:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, [r5, #0x18]
 	cmp r0, #1
 	beq .L_021E9C88
@@ -9880,7 +9880,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9D38:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r5, #0x38]
 	ldr r0, ov00_data_021EA010
 	add r1, r1, #0x100
@@ -9894,7 +9894,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9D6C:
 	mov r0, #9
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	mov r1, #0
 	ldr r0, ov00_data_021EA034
 	str r1, [sp]
@@ -9908,7 +9908,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9DA0:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr ip, ov00_data_021EA034
 	mov r1, #0
 	ldr r0, ov00_data_021EA010
@@ -9939,7 +9939,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9E14:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, [r5, #0x18]
 	cmp r0, #1
 	beq .L_021E9E3C
@@ -9986,7 +9986,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9EC0:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021EA010
 	ldr r3, ov00_data_021EA03C
@@ -10008,7 +10008,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 .L_021E9F14:
 	mov r0, r1
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r5, #0x24]
 	ldr r0, ov00_data_021EA010
 	ldr r3, ov00_data_021EA044
@@ -10032,7 +10032,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	bl Board_SetMainDrawMode
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021EA048
 	mov r1, #0
 	bl Smap_SetCurrentSquare
@@ -10058,7 +10058,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	mov r2, #8
 	bl TintFade_Start
 	mov r0, #1
-	bl ov00_func_021D6FE8
+	bl Game_SetCharaDrawModes
 	ldr r0, ov00_data_021EA04C
 	bl KyoubaiNameplatePanel_Close
 	mov r0, r5
@@ -10154,12 +10154,12 @@ TradeSell_ReadPickShopKeys: @ 0x021EA050
 .L_021EA0A4:
 	ldr r0, [r4, #0x24]
 	mov r2, #1
-	bl ov00_func_021D7F40
+	bl PickSquare_ReadKeys
 	pop {r4, pc}
 .L_021EA0B4:
 	mov r0, r1
 	ldr r1, [r4, #0x24]
-	bl ov00_func_021D7954
+	bl PickSquare_ReadAnyKey
 	pop {r4, pc}
 	.global ov00_data_021EA0C4
 ov00_data_021EA0C4: @ 0x021EA0C4
@@ -10193,7 +10193,7 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 .L_021EA118:
 	ldr r0, [r6, #0x24]
 	mov r1, #1
-	bl ov00_func_021D7FFC
+	bl PickSquare_Update
 	movs r4, r0
 	popeq {r4, r5, r6, pc}
 	ldr r0, ov00_data_021EA26C
@@ -10262,7 +10262,7 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 	mov r2, #8
 	bl TintFade_Start
 	mov r0, #0
-	bl ov00_func_021D6FE8
+	bl Game_SetCharaDrawModes
 	mov r0, r6
 	mov r1, #2
 	bl Trade_SellShopNegotiate
@@ -10276,7 +10276,7 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 	pop {r4, r5, r6, pc}
 .L_021EA24C:
 	mov r0, r1
-	bl ov00_func_021D7990
+	bl PickSquare_ConsumeAnyKey
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r6, #0x44]
@@ -10366,7 +10366,7 @@ TradeSell_UpdatePickBuyer: @ 0x021EA294
 	mov r2, #8
 	bl TintFade_Start
 	mov r0, #1
-	bl ov00_func_021D6FE8
+	bl Game_SetCharaDrawModes
 	mov r0, r4
 	mov r1, #1
 	bl Trade_SellShopNegotiate

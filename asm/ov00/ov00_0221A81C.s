@@ -1301,63 +1301,63 @@ PlayerCtl_GetVPParamRow: @ 0x0221B920
 	mla r0, r1, r0, r2
 	bx lr
 
-	arm_func_start ov00_func_0221B930
-ov00_func_0221B930: @ 0x0221B930
+	arm_func_start PlayerCtlBase_NopVt08
+PlayerCtlBase_NopVt08: @ 0x0221B930
 	bx lr
 
-	arm_func_start ov00_func_0221B934
-ov00_func_0221B934: @ 0x0221B934
+	arm_func_start PlayerCtlBase_Ret0Vt0C
+PlayerCtlBase_Ret0Vt0C: @ 0x0221B934
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221B93C
-ov00_func_0221B93C: @ 0x0221B93C
+	arm_func_start PlayerCtlBase_Ret0Vt10
+PlayerCtlBase_Ret0Vt10: @ 0x0221B93C
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221B944
-ov00_func_0221B944: @ 0x0221B944
+	arm_func_start PlayerCtlBase_Ret0Vt14
+PlayerCtlBase_Ret0Vt14: @ 0x0221B944
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221B94C
-ov00_func_0221B94C: @ 0x0221B94C
+	arm_func_start PlayerCtlBase_NopVt18
+PlayerCtlBase_NopVt18: @ 0x0221B94C
 	bx lr
 
-	arm_func_start ov00_func_0221B950
-ov00_func_0221B950: @ 0x0221B950
+	arm_func_start PlayerCtlBase_NopVt1C
+PlayerCtlBase_NopVt1C: @ 0x0221B950
 	bx lr
 
-	arm_func_start ov00_func_0221B954
-ov00_func_0221B954: @ 0x0221B954
+	arm_func_start PlayerCtlBase_NopVt20
+PlayerCtlBase_NopVt20: @ 0x0221B954
 	bx lr
 
-	arm_func_start ov00_func_0221B958
-ov00_func_0221B958: @ 0x0221B958
+	arm_func_start PlayerCtlBase_Ret1Vt24
+PlayerCtlBase_Ret1Vt24: @ 0x0221B958
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_0221B960
-ov00_func_0221B960: @ 0x0221B960
+	arm_func_start PlayerCtlBase_StartTurn
+PlayerCtlBase_StartTurn: @ 0x0221B960
 	mov r1, #0
 	str r1, [r0, #0x5c]
 	bx lr
 
-	arm_func_start ov00_func_0221B96C
-ov00_func_0221B96C: @ 0x0221B96C
+	arm_func_start PlayerCtlBase_NopVt2C
+PlayerCtlBase_NopVt2C: @ 0x0221B96C
 	bx lr
 
-	arm_func_start ov00_func_0221B970
-ov00_func_0221B970: @ 0x0221B970
+	arm_func_start PlayerCtlBase_Ret1Vt30
+PlayerCtlBase_Ret1Vt30: @ 0x0221B970
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_0221B978
-ov00_func_0221B978: @ 0x0221B978
+	arm_func_start PlayerCtlBase_NopVt34
+PlayerCtlBase_NopVt34: @ 0x0221B978
 	bx lr
 
-	arm_func_start ov00_func_0221B97C
-ov00_func_0221B97C: @ 0x0221B97C
+	arm_func_start PlayerCtlBase_LatchFlag5C
+PlayerCtlBase_LatchFlag5C: @ 0x0221B97C
 	cmp r1, #0
 	movne r1, #1
 	strne r1, [r0, #0x5c]
@@ -1506,18 +1506,18 @@ ov00_data_0221BB30: @ 0x0221BB30
 ov00_data_0221BB34: @ 0x0221BB34
 	.word 0x02227574
 
-	arm_func_start ov00_func_0221BB38
-ov00_func_0221BB38: @ 0x0221BB38
+	arm_func_start PlayerCtl_Ret100Vt0C
+PlayerCtl_Ret100Vt0C: @ 0x0221BB38
 	mov r0, #0x100
 	bx lr
 
-	arm_func_start ov00_func_0221BB40
-ov00_func_0221BB40: @ 0x0221BB40
+	arm_func_start PlayerCtl_Ret100Vt10
+PlayerCtl_Ret100Vt10: @ 0x0221BB40
 	mov r0, #0x100
 	bx lr
 
-	arm_func_start ov00_func_0221BB48
-ov00_func_0221BB48: @ 0x0221BB48
+	arm_func_start PlayerCtl_HasField811Vt14
+PlayerCtl_HasField811Vt14: @ 0x0221BB48
 	add r0, r0, #0x800
 	ldrsb r0, [r0, #0x11]
 	cmp r0, #0
@@ -2045,7 +2045,7 @@ PlayerCtl_StartTurn: @ 0x0221C23C
 PlayerCtl_TurnStartReset: @ 0x0221C274
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_0221B960
+	bl PlayerCtlBase_StartTurn
 	ldr r0, [r4, #0x60]
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0xbe]
@@ -4023,32 +4023,32 @@ Ai_DecideSquareAction: @ 0x0221DB78
 	add sp, sp, #0x48
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov00_func_0221DCDC
-ov00_func_0221DCDC: @ 0x0221DCDC
+	arm_func_start PlayerCtlBase_CmdRet1Vt100
+PlayerCtlBase_CmdRet1Vt100: @ 0x0221DCDC
 	mov r0, #1
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DCE8
-ov00_func_0221DCE8: @ 0x0221DCE8
+	arm_func_start PlayerCtlBase_CmdRet0VtD8
+PlayerCtlBase_CmdRet0VtD8: @ 0x0221DCE8
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DCF4
-ov00_func_0221DCF4: @ 0x0221DCF4
+	arm_func_start PlayerCtlBase_CmdRet0VtE4
+PlayerCtlBase_CmdRet0VtE4: @ 0x0221DCF4
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DD00
-ov00_func_0221DD00: @ 0x0221DD00
+	arm_func_start PlayerCtlBase_CmdRet0VtE0
+PlayerCtlBase_CmdRet0VtE0: @ 0x0221DD00
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DD0C
-ov00_func_0221DD0C: @ 0x0221DD0C
+	arm_func_start PlayerCtlBase_CmdRet0VtDC
+PlayerCtlBase_CmdRet0VtDC: @ 0x0221DD0C
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
@@ -4058,18 +4058,18 @@ ov00_func_0221DD18: @ 0x0221DD18
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD20
-ov00_func_0221DD20: @ 0x0221DD20
+	arm_func_start PlayerCtlBase_Ret0Vt3C
+PlayerCtlBase_Ret0Vt3C: @ 0x0221DD20
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD28
-ov00_func_0221DD28: @ 0x0221DD28
+	arm_func_start PlayerCtlBase_Ret0Vt44
+PlayerCtlBase_Ret0Vt44: @ 0x0221DD28
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD30
-ov00_func_0221DD30: @ 0x0221DD30
+	arm_func_start PlayerCtlBase_GetNoneVt4C
+PlayerCtlBase_GetNoneVt4C: @ 0x0221DD30
 	ldr r1, ov00_data_0221DD44
 	mov ip, r0
 	ldm r1, {r0, r1, r2, r3}
@@ -4079,109 +4079,109 @@ ov00_func_0221DD30: @ 0x0221DD30
 ov00_data_0221DD44: @ 0x0221DD44
 	.word 0x022232A4
 
-	arm_func_start ov00_func_0221DD48
-ov00_func_0221DD48: @ 0x0221DD48
+	arm_func_start PlayerCtlBase_NopVt50
+PlayerCtlBase_NopVt50: @ 0x0221DD48
 	bx lr
 
-	arm_func_start ov00_func_0221DD4C
-ov00_func_0221DD4C: @ 0x0221DD4C
+	arm_func_start PlayerCtlBase_Ret0Vt54
+PlayerCtlBase_Ret0Vt54: @ 0x0221DD4C
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD54
-ov00_func_0221DD54: @ 0x0221DD54
+	arm_func_start PlayerCtlBase_Ret0Vt58
+PlayerCtlBase_Ret0Vt58: @ 0x0221DD54
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD5C
-ov00_func_0221DD5C: @ 0x0221DD5C
+	arm_func_start PlayerCtlBase_Ret0Vt5C
+PlayerCtlBase_Ret0Vt5C: @ 0x0221DD5C
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD64
-ov00_func_0221DD64: @ 0x0221DD64
+	arm_func_start PlayerCtlBase_Ret0Vt64
+PlayerCtlBase_Ret0Vt64: @ 0x0221DD64
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD6C
-ov00_func_0221DD6C: @ 0x0221DD6C
+	arm_func_start PlayerCtlBase_Ret0Vt6C
+PlayerCtlBase_Ret0Vt6C: @ 0x0221DD6C
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD74
-ov00_func_0221DD74: @ 0x0221DD74
+	arm_func_start PlayerCtlBase_NopVt70
+PlayerCtlBase_NopVt70: @ 0x0221DD74
 	bx lr
 
-	arm_func_start ov00_func_0221DD78
-ov00_func_0221DD78: @ 0x0221DD78
+	arm_func_start PlayerCtlBase_NopVt74
+PlayerCtlBase_NopVt74: @ 0x0221DD78
 	bx lr
 
-	arm_func_start ov00_func_0221DD7C
-ov00_func_0221DD7C: @ 0x0221DD7C
+	arm_func_start PlayerCtlBase_Ret0Vt78
+PlayerCtlBase_Ret0Vt78: @ 0x0221DD7C
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD84
-ov00_func_0221DD84: @ 0x0221DD84
+	arm_func_start PlayerCtlBase_NopVt7C
+PlayerCtlBase_NopVt7C: @ 0x0221DD84
 	bx lr
 
-	arm_func_start ov00_func_0221DD88
-ov00_func_0221DD88: @ 0x0221DD88
+	arm_func_start PlayerCtlBase_Ret0Vt80
+PlayerCtlBase_Ret0Vt80: @ 0x0221DD88
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD90
-ov00_func_0221DD90: @ 0x0221DD90
+	arm_func_start PlayerCtlBase_Ret0Vt84
+PlayerCtlBase_Ret0Vt84: @ 0x0221DD90
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DD98
-ov00_func_0221DD98: @ 0x0221DD98
+	arm_func_start PlayerCtlBase_NopVtA0
+PlayerCtlBase_NopVtA0: @ 0x0221DD98
 	bx lr
 
-	arm_func_start ov00_func_0221DD9C
-ov00_func_0221DD9C: @ 0x0221DD9C
+	arm_func_start PlayerCtlBase_NopVtA4
+PlayerCtlBase_NopVtA4: @ 0x0221DD9C
 	bx lr
 
-	arm_func_start ov00_func_0221DDA0
-ov00_func_0221DDA0: @ 0x0221DDA0
+	arm_func_start PlayerCtlBase_RetM1VtB4
+PlayerCtlBase_RetM1VtB4: @ 0x0221DDA0
 	mvn r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0221DDA8
-ov00_func_0221DDA8: @ 0x0221DDA8
+	arm_func_start PlayerCtlBase_NopVtB8
+PlayerCtlBase_NopVtB8: @ 0x0221DDA8
 	bx lr
 
-	arm_func_start ov00_func_0221DDAC
-ov00_func_0221DDAC: @ 0x0221DDAC
+	arm_func_start PlayerCtlBase_NopVtC0
+PlayerCtlBase_NopVtC0: @ 0x0221DDAC
 	bx lr
 
-	arm_func_start ov00_func_0221DDB0
-ov00_func_0221DDB0: @ 0x0221DDB0
+	arm_func_start PlayerCtlBase_CmdRet0VtC8
+PlayerCtlBase_CmdRet0VtC8: @ 0x0221DDB0
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DDBC
-ov00_func_0221DDBC: @ 0x0221DDBC
+	arm_func_start PlayerCtlBase_CmdRet0VtCC
+PlayerCtlBase_CmdRet0VtCC: @ 0x0221DDBC
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DDC8
-ov00_func_0221DDC8: @ 0x0221DDC8
+	arm_func_start PlayerCtlBase_CmdRet0VtE8
+PlayerCtlBase_CmdRet0VtE8: @ 0x0221DDC8
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DDD4
-ov00_func_0221DDD4: @ 0x0221DDD4
+	arm_func_start PlayerCtlBase_CmdRet0VtEC
+PlayerCtlBase_CmdRet0VtEC: @ 0x0221DDD4
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
 
-	arm_func_start ov00_func_0221DDE0
-ov00_func_0221DDE0: @ 0x0221DDE0
+	arm_func_start PlayerCtlBase_CmdNoSquareVtF0
+PlayerCtlBase_CmdNoSquareVtF0: @ 0x0221DDE0
 	mvn r0, #0
 	str r0, [r1, #0xc]
 	bx lr
@@ -9041,7 +9041,7 @@ ov00_func_02222024: @ 0x02222024
 	bl NumInput_GetEnteredValue
 	b .L_02222134
 .L_02222130:
-	bl ov00_func_021FAC6C
+	bl NumInput_GetEnteredValueAlt
 .L_02222134:
 	cmp r5, r0
 	bne .L_0222215C
@@ -9061,7 +9061,7 @@ ov00_func_02222024: @ 0x02222024
 	b .L_02222178
 .L_02222170:
 	bl NumInput_GetCursorDigit
-	bl ov00_func_021FAC7C
+	bl NumInput_GetDigitAlt
 .L_02222178:
 	cmp r0, r7
 	mov r1, #0

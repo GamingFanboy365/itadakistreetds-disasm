@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_02203E4C
-ov01_func_02203E4C: @ 0x02203E4C
+	arm_func_start FreeSlot_Draw3D
+FreeSlot_Draw3D: @ 0x02203E4C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bl G3X_Reset
 	mov sb, #0
@@ -301,10 +301,10 @@ ov01_data_02204258: @ 0x02204258
 	.word 0x02248E98
 	.global ov01_data_0220425C
 ov01_data_0220425C: @ 0x0220425C
-	.word ov01_func_02206348
+	.word FreeSlot_ReleaseSubScreen
 	.global ov01_data_02204260
 ov01_data_02204260: @ 0x02204260
-	.word ov01_func_02206354
+	.word FreeSlot_RestoreSubScreen
 
 	arm_func_start SceneFreeSlot_SetVramBanks
 SceneFreeSlot_SetVramBanks: @ 0x02204264
@@ -1700,8 +1700,8 @@ ov01_data_02205504: @ 0x02205504
 ov01_data_02205508: @ 0x02205508
 	.word 0x0223FBEC
 
-	arm_func_start ov01_func_0220550C
-ov01_func_0220550C: @ 0x0220550C
+	arm_func_start FreeSlot_InitWork
+FreeSlot_InitWork: @ 0x0220550C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x60
 	mov r6, r1
@@ -1949,8 +1949,8 @@ ov01_data_022057BC: @ 0x022057BC
 ov01_data_022057C0: @ 0x022057C0
 	.word 0x02249290
 
-	arm_func_start ov01_func_022057C4
-ov01_func_022057C4: @ 0x022057C4
+	arm_func_start FreeSlot_SetupAndEnterBoard
+FreeSlot_SetupAndEnterBoard: @ 0x022057C4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov01_data_02205B30
@@ -2238,8 +2238,8 @@ ov01_data_02205B54: @ 0x02205B54
 ov01_data_02205B58: @ 0x02205B58
 	.word 0x02236948
 
-	arm_func_start ov01_func_02205B5C
-ov01_func_02205B5C: @ 0x02205B5C
+	arm_func_start FreeSlot_EnterBoardDirect
+FreeSlot_EnterBoardDirect: @ 0x02205B5C
 	push {r4, lr}
 	ldr r0, ov01_data_02205BF0
 	ldrh r4, [r0, #0x6c]
@@ -2299,7 +2299,7 @@ ov01_data_02205C00: @ 0x02205C00
 FreeSlot_DrawMain: @ 0x02205C04
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
-	bl ov01_func_02203E4C
+	bl FreeSlot_Draw3D
 	ldr r0, ov01_data_02205F20
 	ldr r1, ov01_data_02205F24
 	ldr r0, [r0, #0x24]
@@ -2882,16 +2882,16 @@ ov01_data_02206340: @ 0x02206340
 ov01_data_02206344: @ 0x02206344
 	.word 0x02248EF4
 
-	arm_func_start ov01_func_02206348
-ov01_func_02206348: @ 0x02206348
+	arm_func_start FreeSlot_ReleaseSubScreen
+FreeSlot_ReleaseSubScreen: @ 0x02206348
 	ldr ip, ov01_data_02206350
 	bx ip
 	.global ov01_data_02206350
 ov01_data_02206350: @ 0x02206350
 	.word SceneFreeSlot_FreeSubGfx
 
-	arm_func_start ov01_func_02206354
-ov01_func_02206354: @ 0x02206354
+	arm_func_start FreeSlot_RestoreSubScreen
+FreeSlot_RestoreSubScreen: @ 0x02206354
 	push {r3, lr}
 	mov r0, #2
 	mov r1, #0
@@ -2906,8 +2906,8 @@ ov01_func_02206354: @ 0x02206354
 ov01_data_0220637C: @ 0x0220637C
 	.word 0x00005780
 
-	arm_func_start ov01_func_02206380
-ov01_func_02206380: @ 0x02206380
+	arm_func_start FreeSlotEntry_Construct
+FreeSlotEntry_Construct: @ 0x02206380
 	mov r1, #0
 	str r1, [r0, #0x50]
 	bx lr
@@ -3076,7 +3076,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	bl TextSprite_SetValue
 	ldr r0, ov01_data_022066EC
 	ldrh r0, [r0, #0x6c]
-	bl ov01_func_0220B474
+	bl RuleSettings_ShowMapPreview
 	ldr r0, ov01_data_022066F8
 	bl TaskList_Init
 	ldr r0, ov01_data_022066FC
@@ -3155,13 +3155,13 @@ ov01_data_022066D4: @ 0x022066D4
 	.word 0x021BF238
 	.global ov01_data_022066D8
 ov01_data_022066D8: @ 0x022066D8
-	.word ov01_func_02201968
+	.word FreePlay_OnCommMemberLost
 	.global ov01_data_022066DC
 ov01_data_022066DC: @ 0x022066DC
-	.word ov01_func_02201944
+	.word FreePlay_OnWifiCommError
 	.global ov01_data_022066E0
 ov01_data_022066E0: @ 0x022066E0
-	.word ov01_func_02201950
+	.word FreePlay_OnWirelessCommError
 	.global ov01_data_022066E4
 ov01_data_022066E4: @ 0x022066E4
 	.word 0x02249468
@@ -3253,7 +3253,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	lsr r0, r0, #0x10
 	cmp r0, #1
 	bhi .L_022067FC
-	bl ov01_func_0220B970
+	bl RuleSettings_SyncCommInput
 	ldr r0, ov01_data_02207340
 	ldr r1, [r0, #0x8c]
 	add r1, r1, #1
@@ -3330,7 +3330,7 @@ SceneRuleSettings_Update: @ 0x02206710
 .L_0220688C:
 	b .L_0220726C
 .L_02206890:
-	bl ov01_func_02209D78
+	bl RuleSettings_UpdateState0
 	b .L_022072F0
 .L_02206898:
 	mov r0, #3
@@ -3385,7 +3385,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	strh r3, [r1, #0xa0]
 	ldrh r2, [r2, #0x7e]
 	strh r2, [r1, #0xa2]
-	bl ov01_func_0220B24C
+	bl RuleSettings_SetRuleCells
 	ldr r0, ov01_data_02207340
 	mov r1, #0
 	strh r1, [r0, #0xa6]
@@ -3521,7 +3521,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	add r0, r0, #0x400
 	bl Sprite_SetCell
 	mov r0, #2
-	bl ov01_func_0220B24C
+	bl RuleSettings_SetRuleCells
 	ldr r0, ov01_data_02207340
 	mov r1, #0
 	strh r1, [r0, #0xa6]
@@ -3995,7 +3995,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	str r1, [r0, #0x3c]
 	b .L_022072F0
 .L_0220726C:
-	bl ov01_func_02200FF8
+	bl FreePlay_PollCmd3001
 	ldr r0, ov01_data_02207380
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5623,10 +5623,10 @@ ov01_data_02208844: @ 0x02208844
 	.word 0x02249468
 	.global ov01_data_02208848
 ov01_data_02208848: @ 0x02208848
-	.word ov01_func_0220B928
+	.word RuleSettings_ReleaseSubScreen
 	.global ov01_data_0220884C
 ov01_data_0220884C: @ 0x0220884C
-	.word ov01_func_0220B934
+	.word RuleSettings_RestoreSubScreen
 
 	arm_func_start SceneRuleSettings_SetVramBanks
 SceneRuleSettings_SetVramBanks: @ 0x02208850
@@ -7174,8 +7174,8 @@ ov01_data_02209D70: @ 0x02209D70
 ov01_data_02209D74: @ 0x02209D74
 	.word 0x02236F34
 
-	arm_func_start ov01_func_02209D78
-ov01_func_02209D78: @ 0x02209D78
+	arm_func_start RuleSettings_UpdateState0
+RuleSettings_UpdateState0: @ 0x02209D78
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x30
 	ldr r0, ov01_data_02209F44
@@ -7561,7 +7561,7 @@ RuleSettings_EditRules: @ 0x02209F64
 	mov r1, #0x7f
 	bl MsgPanel_ShowMsg
 	mov r0, #1
-	bl ov01_func_0220B24C
+	bl RuleSettings_SetRuleCells
 	ldr r0, ov01_data_0220A620
 	ldrsh r2, [r0, #0x92]
 	cmp r2, #9
@@ -7761,7 +7761,7 @@ RuleSettings_EditRules: @ 0x02209F64
 	cmp r3, #9
 	blo .L_0220A5A0
 	mov r0, #1
-	bl ov01_func_0220B24C
+	bl RuleSettings_SetRuleCells
 	ldr r3, ov01_data_0220A620
 	ldr r0, ov01_data_0220A630
 	ldr r2, [r3, #0xc4]
@@ -8106,7 +8106,7 @@ RuleSettings_EditRulesCustomTarget: @ 0x0220A658
 	mov r1, #0x7f
 	bl MsgPanel_ShowMsg
 	mov r0, #2
-	bl ov01_func_0220B24C
+	bl RuleSettings_SetRuleCells
 	ldr r0, ov01_data_0220AC94
 	mov r1, #0x38
 	ldr r0, [r0, #0x7c]
@@ -8719,8 +8719,8 @@ ov01_data_0220B244: @ 0x0220B244
 ov01_data_0220B248: @ 0x0220B248
 	.word 0x022495A4
 
-	arm_func_start ov01_func_0220B24C
-ov01_func_0220B24C: @ 0x0220B24C
+	arm_func_start RuleSettings_SetRuleCells
+RuleSettings_SetRuleCells: @ 0x0220B24C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x44
 	ldr r3, ov01_data_0220B458
@@ -8883,8 +8883,8 @@ ov01_data_0220B46C: @ 0x0220B46C
 ov01_data_0220B470: @ 0x0220B470
 	.word 0x021BA624
 
-	arm_func_start ov01_func_0220B474
-ov01_func_0220B474: @ 0x0220B474
+	arm_func_start RuleSettings_ShowMapPreview
+RuleSettings_ShowMapPreview: @ 0x0220B474
 	push {r4, lr}
 	ldr r1, ov01_data_0220B4A0
 	ldr r4, [r1, r0, lsl #2]
@@ -9306,16 +9306,16 @@ ov01_data_0220B920: @ 0x0220B920
 ov01_data_0220B924: @ 0x0220B924
 	.word 0x02249934
 
-	arm_func_start ov01_func_0220B928
-ov01_func_0220B928: @ 0x0220B928
+	arm_func_start RuleSettings_ReleaseSubScreen
+RuleSettings_ReleaseSubScreen: @ 0x0220B928
 	ldr ip, ov01_data_0220B930
 	bx ip
 	.global ov01_data_0220B930
 ov01_data_0220B930: @ 0x0220B930
 	.word SceneRuleSettings_FreeSubGfx
 
-	arm_func_start ov01_func_0220B934
-ov01_func_0220B934: @ 0x0220B934
+	arm_func_start RuleSettings_RestoreSubScreen
+RuleSettings_RestoreSubScreen: @ 0x0220B934
 	push {r3, lr}
 	mov r0, #2
 	mov r1, #0
@@ -9327,7 +9327,7 @@ ov01_func_0220B934: @ 0x0220B934
 	bl SceneRuleSettings_LoadSubGfx
 	ldr r0, ov01_data_0220B96C
 	ldrh r0, [r0, #0x6c]
-	bl ov01_func_0220B474
+	bl RuleSettings_ShowMapPreview
 	pop {r3, pc}
 	.global ov01_data_0220B968
 ov01_data_0220B968: @ 0x0220B968
@@ -9336,8 +9336,8 @@ ov01_data_0220B968: @ 0x0220B968
 ov01_data_0220B96C: @ 0x0220B96C
 	.word 0x02248AA4
 
-	arm_func_start ov01_func_0220B970
-ov01_func_0220B970: @ 0x0220B970
+	arm_func_start RuleSettings_SyncCommInput
+RuleSettings_SyncCommInput: @ 0x0220B970
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	ldr r0, ov01_data_0220BEA8

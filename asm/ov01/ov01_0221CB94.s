@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_0221CB94
-ov01_func_0221CB94: @ 0x0221CB94
+	arm_func_start CardBrowse_SetTimeValue
+CardBrowse_SetTimeValue: @ 0x0221CB94
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x14]
@@ -399,7 +399,7 @@ Ov01List_InitEmpty: @ 0x0221D078
 	sub sp, sp, #4
 	mov r1, #0
 	mov r4, r0
-	bl ov01_func_0221D0BC
+	bl Ov01ListIter_Construct
 	ldrb r1, [sp]
 	sub r2, sp, #4
 	add r0, r4, #4
@@ -413,8 +413,8 @@ Ov01List_InitEmpty: @ 0x0221D078
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_0221D0BC
-ov01_func_0221D0BC: @ 0x0221D0BC
+	arm_func_start Ov01ListIter_Construct
+Ov01ListIter_Construct: @ 0x0221D0BC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -1113,11 +1113,11 @@ ov01_data_0221D9C0: @ 0x0221D9C0
 ov01_data_0221D9C4: @ 0x0221D9C4
 	.word 0x020BF9B0
 
-	arm_func_start ov01_func_0221D9C8
-ov01_func_0221D9C8: @ 0x0221D9C8
+	arm_func_start TradeEntryData_Construct
+TradeEntryData_Construct: @ 0x0221D9C8
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_0221D9E0
+	bl TradeEntryData_SetDefaults
 	mov r0, r4
 	pop {r4, pc}
 
@@ -1125,8 +1125,8 @@ ov01_func_0221D9C8: @ 0x0221D9C8
 ov01_func_0221D9DC: @ 0x0221D9DC
 	bx lr
 
-	arm_func_start ov01_func_0221D9E0
-ov01_func_0221D9E0: @ 0x0221D9E0
+	arm_func_start TradeEntryData_SetDefaults
+TradeEntryData_SetDefaults: @ 0x0221D9E0
 	ldr r1, [r0]
 	bic r1, r1, #0xff
 	orr ip, r1, #1
@@ -1144,8 +1144,8 @@ ov01_func_0221D9E0: @ 0x0221D9E0
 	str r1, [r0, #4]
 	bx lr
 
-	arm_func_start ov01_func_0221DA20
-ov01_func_0221DA20: @ 0x0221DA20
+	arm_func_start TradeEntryData_Randomize
+TradeEntryData_Randomize: @ 0x0221DA20
 	ldr r2, ov01_data_0221DBD8
 	ldm r2, {r1, r3, ip}
 	mla ip, r3, r1, ip
@@ -1338,7 +1338,7 @@ SceneFriendCode_Init: @ 0x0221DC1C
 	blt .L_0221DC98
 	bl SceneFriendCode_SetupGfx
 	ldr r0, ov01_data_0221E058
-	bl ov01_func_0221B0E4
+	bl MemberCard_LoadGfx
 	ldr r0, ov01_data_0221E05C
 	ldr r1, ov01_data_0221E060
 	mov r2, #0x40
@@ -1426,7 +1426,7 @@ SceneFriendCode_Init: @ 0x0221DC1C
 	strh r0, [r1, #4]
 	str r0, [r2, #0x34]
 	str r0, [r2, #0x200]
-	bl ov01_func_022216C8
+	bl FriendCode_BuildFriendList
 	ldr r0, ov01_data_0221E054
 	mov r3, #0
 	ldr r1, [r0, #8]
@@ -1448,7 +1448,7 @@ SceneFriendCode_Init: @ 0x0221DC1C
 	bl PalAnim_Stop
 	ldr r0, ov01_data_0221E054
 	ldr r0, [r0, #0xc]
-	bl ov01_func_02219CD4
+	bl CodePad_Init
 	ldr r1, ov01_data_0221E054
 	ldr r0, ov01_data_0221E088
 	ldr r2, [r1, #4]
@@ -1494,10 +1494,10 @@ SceneFriendCode_Init: @ 0x0221DC1C
 	mov r1, #0x70
 	ldr r0, ov01_data_0221E058
 	smlabb r1, r4, r1, r5
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 	mov r0, r6
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221E030
 .L_0221DF3C:
 	str r3, [sp]
@@ -1528,7 +1528,7 @@ SceneFriendCode_Init: @ 0x0221DC1C
 	mov r3, r1
 	smlabb r1, r4, r0, r5
 	ldr r0, ov01_data_0221E058
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 	mov sb, #0
 	ldr sl, ov01_data_0221E098
 	ldr fp, ov01_data_0221E09C
@@ -1841,7 +1841,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	add r0, r0, #0x48
 	mla r0, r4, r1, r0
 	bl func_0208DFF0
-	bl ov01_func_022216C8
+	bl FriendCode_BuildFriendList
 	ldr r0, ov01_data_0221F02C
 	ldr r1, ov01_data_0221F040
 	ldrh r0, [r0, #0xc]
@@ -1866,7 +1866,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	mov r2, r0
 	mla r1, r4, r5, r6
 	ldr r0, ov01_data_0221F044
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 .L_0221E398:
 	mov sb, #0
 	ldr sl, ov01_data_0221F048
@@ -1964,13 +1964,13 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	b .L_0221F624
 .L_0221E4F8:
 	ldr r0, [r0]
-	bl ov01_func_0221878C
+	bl NameKbd_Update
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	cmp r0, #0
 	beq .L_0221E670
-	bl ov01_func_0222180C
+	bl FriendCode_IsTextInList21
 	cmp r0, #0
 	beq .L_0221E570
 	mov r0, #0x94
@@ -1991,10 +1991,10 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221E670
 .L_0221E570:
-	bl ov01_func_02221864
+	bl FriendCode_IsTextInList4
 	cmp r0, #0
 	beq .L_0221E5CC
 	mov r0, #0x94
@@ -2015,7 +2015,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221E670
 .L_0221E5CC:
 	ldr r0, ov01_data_0221F02C
@@ -2051,7 +2051,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	add r4, r3, #0x400
 	mov r3, r1
 	add r1, r4, r5
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 	ldr r1, ov01_data_0221F034
 	mov r2, #0x16
 	mov r0, #2
@@ -2092,11 +2092,11 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	mov r1, #0
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 .L_0221E6F0:
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	b .L_0221F624
 .L_0221E700:
 	ldr r0, ov01_data_0221F038
@@ -2105,7 +2105,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl TaskList_Draw
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221A324
+	bl CodePad_Update
 	ldr r1, ov01_data_0221F034
 	ldr r3, [r1, #0xc]
 	ldr r0, [r3, #0x38]
@@ -2143,7 +2143,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221E938
 .L_0221E7B8:
 	cmp r0, #1
@@ -2169,7 +2169,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221E938
 .L_0221E81C:
 	ldr r0, ov01_data_0221F074
@@ -2199,7 +2199,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221E938
 .L_0221E890:
 	ldr r0, ov01_data_0221F034
@@ -2244,7 +2244,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	mov r2, r0
 	mla r1, r4, r5, r6
 	ldr r0, ov01_data_0221F044
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 .L_0221E938:
 	ldr r3, ov01_data_0221F034
 	ldr r0, [r3, #0xc]
@@ -2278,11 +2278,11 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	mov r1, #0
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 .L_0221E9B8:
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221AA44
+	bl CodePad_Draw
 	b .L_0221F624
 .L_0221E9C8:
 	mov r0, #3
@@ -2296,11 +2296,11 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl PalAnim_Stop
 	ldr r0, ov01_data_0221F080
 	bl PalAnim_Stop
-	bl ov01_func_0222137C
+	bl FriendCode_RebuildSprites
 	ldr r0, ov01_data_0221F034
 	mov r1, #0
 	ldr r0, [r0]
-	bl ov01_func_02217B70
+	bl NameKbd_Init
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
 	bl NameInput_LoadSubGfx
@@ -2316,7 +2316,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	ldrsh r2, [r2, r3]
 	smlabb r1, r2, r1, r4
 	add r1, r1, #0xc
-	bl ov01_func_02219A3C
+	bl NameKbd_SetString
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -2342,10 +2342,10 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl PalAnim_Stop
 	ldr r0, ov01_data_0221F080
 	bl PalAnim_Stop
-	bl ov01_func_0222137C
+	bl FriendCode_RebuildSprites
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_02219CD4
+	bl CodePad_Init
 	ldr r1, ov01_data_0221F034
 	ldr r0, [r1, #0x3c]
 	cmp r0, #0
@@ -2365,7 +2365,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	mov r2, r1
 	ldr r0, [r3, #0xc]
 	mov r1, r4
-	bl ov01_func_0221AF70
+	bl CodePad_SetCode
 .L_0221EB08:
 	mov r3, #0
 	mov r1, #0x7f
@@ -2407,8 +2407,8 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl PalAnim_Start
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
-	bl ov01_func_02219918
-	bl ov01_func_0222137C
+	bl NameKbd_Free
+	bl FriendCode_RebuildSprites
 	ldr r0, ov01_data_0221F08C
 	ldr r1, ov01_data_0221F090
 	bl File_LoadTo
@@ -2466,8 +2466,8 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl PalAnim_Start
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221AED4
-	bl ov01_func_0222137C
+	bl CodePad_Free
+	bl FriendCode_RebuildSprites
 	mov r3, r4
 	str r3, [sp]
 	mov r0, #1
@@ -2496,17 +2496,17 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl PalAnim_Stop
 	ldr r0, ov01_data_0221F080
 	bl PalAnim_Stop
-	bl ov01_func_0222137C
+	bl FriendCode_RebuildSprites
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_02219CD4
+	bl CodePad_Init
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
 	b .L_0221F624
 .L_0221ED20:
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221AA44
+	bl CodePad_Draw
 	ldr r0, ov01_data_0221F03C
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -2528,7 +2528,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowMsg
 	mov r0, #3
 	mov r1, #0
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221F624
 .L_0221ED84:
 	ldr r0, ov01_data_0221F03C
@@ -2538,7 +2538,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bne .L_0221F624
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221AED4
+	bl CodePad_Free
 	ldr r3, ov01_data_0221F034
 	mov r4, #0x65
 	mov r0, #3
@@ -2554,7 +2554,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl TaskList_Draw
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221A324
+	bl CodePad_Update
 	ldr r4, ov01_data_0221F034
 	ldr r1, [r4, #0xc]
 	ldr r0, [r1, #0x38]
@@ -2589,7 +2589,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221EFE8
 .L_0221EE70:
 	cmp r0, #1
@@ -2612,7 +2612,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221EFE8
 .L_0221EEC8:
 	ldr r0, ov01_data_0221F074
@@ -2645,13 +2645,13 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221EFE8
 .L_0221EF48:
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221AED4
-	bl ov01_func_0222137C
+	bl CodePad_Free
+	bl FriendCode_RebuildSprites
 	ldr r0, ov01_data_0221F034
 	mov r1, #0x70
 	ldr r2, [r0, #4]
@@ -2680,7 +2680,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	mov r1, #0x70
 	mla r1, r2, r1, r4
 	ldmib r3, {r2, r3}
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 	ldr r1, ov01_data_0221F034
 	mov r2, #0x2c
 	str r2, [r1, #0x34]
@@ -2694,7 +2694,7 @@ SceneFriendCode_Update: @ 0x0221E0A0
 	ldr r1, [r0, #0x3c]
 	cmp r1, #0
 	beq .L_0221F624
-	bl ov01_func_0221AED4
+	bl CodePad_Free
 	ldr r3, ov01_data_0221F034
 	mov r4, #0x65
 	mov r0, #3
@@ -2837,11 +2837,11 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	mov r1, #0
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 .L_0221F108:
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221AA44
+	bl CodePad_Draw
 	b .L_0221F624
 .L_0221F118:
 	mov r0, #2
@@ -2852,12 +2852,12 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	mov r1, #0x2d
 	str r1, [r0, #0x34]
 	ldr r0, [r0, #0xc]
-	bl ov01_func_0221AED4
-	bl ov01_func_0222137C
+	bl CodePad_Free
+	bl FriendCode_RebuildSprites
 	ldr r0, ov01_data_0221F034
 	mov r1, #0
 	ldr r0, [r0]
-	bl ov01_func_02217B70
+	bl NameKbd_Init
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
 	bl NameInput_LoadSubGfx
@@ -2872,14 +2872,14 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
 	b .L_0221F624
 .L_0221F19C:
 	ldr r0, [r0]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	ldr r0, ov01_data_0221F03C
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -2901,7 +2901,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowMsg
 	mov r0, #3
 	mov r1, #0
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221F624
 .L_0221F200:
 	ldr r0, ov01_data_0221F03C
@@ -2924,13 +2924,13 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl TaskList_Draw
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
-	bl ov01_func_0221878C
+	bl NameKbd_Update
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	cmp r0, #0
 	beq .L_0221F410
-	bl ov01_func_0222180C
+	bl FriendCode_IsTextInList21
 	cmp r0, #0
 	beq .L_0221F2C0
 	mov r0, #0x94
@@ -2951,10 +2951,10 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221F410
 .L_0221F2C0:
-	bl ov01_func_02221864
+	bl FriendCode_IsTextInList4
 	cmp r0, #0
 	beq .L_0221F31C
 	mov r0, #0x94
@@ -2975,7 +2975,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	b .L_0221F410
 .L_0221F31C:
 	ldr r2, ov01_data_0221F034
@@ -3015,7 +3015,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	add r6, r1, #0x400
 	mov r1, #0x70
 	mla r1, r5, r1, r6
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 	add r2, r4, #0xc
 	ldr r1, ov01_data_0221F02C
 	mvn r4, #0
@@ -3038,7 +3038,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	sub r1, r0, #0xd
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 .L_0221F410:
 	ldr r3, ov01_data_0221F034
 	ldr r0, [r3]
@@ -3072,15 +3072,15 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
 	mov r1, #0
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 .L_0221F490:
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	b .L_0221F624
 .L_0221F4A0:
 	ldr r0, [r0]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	ldr r0, ov01_data_0221F03C
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -3107,7 +3107,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	ldr r0, ov01_data_0221F034
 	strh r2, [r1, #0xc0]
 	ldr r0, [r0]
-	bl ov01_func_02219918
+	bl NameKbd_Free
 	ldr r3, ov01_data_0221F034
 	mov r4, #0x65
 	mov r0, #3
@@ -3125,16 +3125,16 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	mov r1, #0x2a
 	str r1, [r0, #0x34]
 	ldr r0, [r0]
-	bl ov01_func_02219918
-	bl ov01_func_0222137C
+	bl NameKbd_Free
+	bl FriendCode_RebuildSprites
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0xc]
-	bl ov01_func_02219CD4
+	bl CodePad_Init
 	ldr r2, ov01_data_0221F034
 	ldr r0, [r2, #0xc]
 	ldr r1, [r2, #0x2b8]
 	ldr r2, [r2, #0x2bc]
-	bl ov01_func_0221AF70
+	bl CodePad_SetCode
 	ldr r0, ov01_data_0221F6BC
 	ldr r1, ov01_data_0221F090
 	bl File_LoadTo
@@ -3160,7 +3160,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bl MsgPanel_ShowMsg
 	mov r0, #3
 	mov r1, #0
-	bl ov01_func_022217D4
+	bl FriendCode_SetSubBrightness
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -3202,7 +3202,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	bne .L_0221F6A4
 .L_0221F664:
 	ldr r0, ov01_data_0221F044
-	bl ov01_func_0221BD50
+	bl MemberCard_Draw
 	ldr r0, ov01_data_0221F034
 	ldr r1, ov01_data_0221F6CC
 	ldr r0, [r0, #0x48]
@@ -3367,7 +3367,7 @@ SceneFriendCode_Exit: @ 0x0221F790
 	ldr r0, ov01_data_0221F8F4
 	bl MsgPanel_Destruct
 	ldr r0, ov01_data_0221F8F8
-	bl ov01_func_0221B74C
+	bl MemberCard_FreeGfx
 	ldr r0, ov01_data_0221F8F0
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
@@ -3493,7 +3493,7 @@ FriendCode_Draw: @ 0x0221F974
 	cmp r0, #3
 	beq .L_0221F9C4
 	ldr r0, ov01_data_02220278
-	bl ov01_func_0221BD50
+	bl MemberCard_Draw
 	mov r3, #1
 .L_0221F9C4:
 	cmp r3, #0
@@ -4792,7 +4792,7 @@ Friend_PickFriendCard: @ 0x022209E8
 	mov r2, r0
 	mla r1, r5, r6, r7
 	ldr r0, ov01_data_02220D88
-	bl ov01_func_0221B7EC
+	bl MemberCard_SetCard
 .L_02220B88:
 	ldr r8, ov01_data_02220D78
 	ldrh r0, [r8, #6]
@@ -5414,8 +5414,8 @@ ov01_data_02221374: @ 0x02221374
 ov01_data_02221378: @ 0x02221378
 	.word 0x02242320
 
-	arm_func_start ov01_func_0222137C
-ov01_func_0222137C: @ 0x0222137C
+	arm_func_start FriendCode_RebuildSprites
+FriendCode_RebuildSprites: @ 0x0222137C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r1, ov01_data_022216B8
@@ -5638,8 +5638,8 @@ ov01_data_022216C0: @ 0x022216C0
 ov01_data_022216C4: @ 0x022216C4
 	.word 0x0224C260
 
-	arm_func_start ov01_func_022216C8
-ov01_func_022216C8: @ 0x022216C8
+	arm_func_start FriendCode_BuildFriendList
+FriendCode_BuildFriendList: @ 0x022216C8
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r8, ov01_data_022217C8
 	mov r5, #0
@@ -5726,8 +5726,8 @@ ov01_data_022217CC: @ 0x022217CC
 ov01_data_022217D0: @ 0x022217D0
 	.word 0x0224C260
 
-	arm_func_start ov01_func_022217D4
-ov01_func_022217D4: @ 0x022217D4
+	arm_func_start FriendCode_SetSubBrightness
+FriendCode_SetSubBrightness: @ 0x022217D4
 	push {r3, lr}
 	sub sp, sp, #8
 	mov r2, r0
@@ -5745,8 +5745,8 @@ ov01_func_022217D4: @ 0x022217D4
 ov01_data_02221808: @ 0x02221808
 	.word 0x04001050
 
-	arm_func_start ov01_func_0222180C
-ov01_func_0222180C: @ 0x0222180C
+	arm_func_start FriendCode_IsTextInList21
+FriendCode_IsTextInList21: @ 0x0222180C
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r0, ov01_data_0222185C
 	mov r6, #0
@@ -5776,8 +5776,8 @@ ov01_data_0222185C: @ 0x0222185C
 ov01_data_02221860: @ 0x02221860
 	.word 0x02241D88
 
-	arm_func_start ov01_func_02221864
-ov01_func_02221864: @ 0x02221864
+	arm_func_start FriendCode_IsTextInList4
+FriendCode_IsTextInList4: @ 0x02221864
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r0, ov01_data_022218B4
 	mov r6, #0
@@ -5807,8 +5807,8 @@ ov01_data_022218B4: @ 0x022218B4
 ov01_data_022218B8: @ 0x022218B8
 	.word 0x02241D78
 
-	arm_func_start ov01_func_022218BC
-ov01_func_022218BC: @ 0x022218BC
+	arm_func_start FriendCodeWork_Destruct
+FriendCodeWork_Destruct: @ 0x022218BC
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x38
@@ -5876,7 +5876,7 @@ SceneTourMode_Init: @ 0x02221914
 	mov r3, #1
 	str r0, [r2]
 	strh r3, [r1, #0xa]
-	bl ov01_func_02225FAC
+	bl Tour_InitWork
 	bl SceneTourMode_SetupGfx
 	mov r2, #0
 	ldr r1, ov01_data_02221E30
@@ -5994,7 +5994,7 @@ SceneTourMode_Init: @ 0x02221914
 	strh r0, [r1, #0x44]
 	ldrh r0, [r1, #0x4c]
 	strh r0, [r1, #0x48]
-	bl ov01_func_0222616C
+	bl Tour_InitSprites
 	ldr r2, ov01_data_02221E30
 	ldr r4, ov01_data_02221E5C
 	ldrh r0, [r2, #0x6e]
@@ -6170,7 +6170,7 @@ SceneTourMode_Init: @ 0x02221914
 	ldr r0, [r0]
 	cmp r0, #0x1e
 	blt .L_02221E10
-	bl ov01_func_022251A4
+	bl Tour_SetupParkView
 	ldr r1, ov01_data_02221E30
 	mov r2, #0
 	strh r2, [r1, #0x5a]
@@ -6458,7 +6458,7 @@ SceneTourMode_Update: @ 0x02221E84
 	mvneq r1, #0
 	strheq r1, [r0, #0x58]
 	beq .L_02222138
-	bl ov01_func_02225E3C
+	bl Tour_ReloadActor
 	b .L_02222138
 .L_02222130:
 	mvn r1, #0
@@ -6492,7 +6492,7 @@ SceneTourMode_Update: @ 0x02221E84
 	mvneq r1, #0
 	strheq r1, [r0, #0x58]
 	beq .L_022221B4
-	bl ov01_func_02225E3C
+	bl Tour_ReloadActor
 	b .L_022221B4
 .L_022221AC:
 	mvn r1, #0
@@ -6533,7 +6533,7 @@ SceneTourMode_Update: @ 0x02221E84
 	bl MsgPanel_ShowTypedMsg
 	b .L_02222CA8
 .L_02222238:
-	bl ov01_func_02226124
+	bl Tour_ReadYesNoChoice
 	ldr r0, ov01_data_02222CD4
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -6598,7 +6598,7 @@ SceneTourMode_Update: @ 0x02221E84
 	str r1, [r0, #0xd4]
 	b .L_02222CA8
 .L_02222330:
-	bl ov01_func_02226124
+	bl Tour_ReadYesNoChoice
 	ldr r0, ov01_data_02222CD4
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -6685,7 +6685,7 @@ SceneTourMode_Update: @ 0x02221E84
 	mvneq r1, #0
 	strheq r1, [r0, #0x58]
 	beq .L_02222CA8
-	bl ov01_func_02225E3C
+	bl Tour_ReloadActor
 	b .L_02222CA8
 .L_02222488:
 	mvn r1, #0
@@ -6913,7 +6913,7 @@ SceneTourMode_Update: @ 0x02221E84
 	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_02222CA8
-	bl ov01_func_022251A4
+	bl Tour_SetupParkView
 	ldr r0, ov01_data_02222CD8
 	mov r1, #0
 	strh r1, [r0, #0x5a]
@@ -6936,7 +6936,7 @@ SceneTourMode_Update: @ 0x02221E84
 .L_02222838:
 	ldr r0, ov01_data_02222CE4
 	bl TaskList_Update
-	bl ov01_func_02226124
+	bl Tour_ReadYesNoChoice
 	ldr r0, ov01_data_02222CD4
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -7058,7 +7058,7 @@ SceneTourMode_Update: @ 0x02221E84
 	ldr r0, ov01_data_02222CD8
 	ldrh r1, [r0, #0x4c]
 	strh r1, [r0, #0x48]
-	bl ov01_func_02225784
+	bl Tour_SetupSelectView
 	ldr r2, ov01_data_02222CD0
 	mov r3, #2
 	mov r0, #3
@@ -9314,7 +9314,7 @@ SceneTourMode_LoadMainGfx: @ 0x022242A0
 	ldr r1, [r1, #0x134]
 	strb r2, [r1, #0x473]
 	ldrh r0, [r0, #0x48]
-	bl ov01_func_0222616C
+	bl Tour_InitSprites
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r0, #6

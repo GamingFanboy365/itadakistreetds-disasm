@@ -1184,8 +1184,8 @@ ov01_data_021EBE68: @ 0x021EBE68
 ov01_data_021EBE6C: @ 0x021EBE6C
 	.word 0x0000908E
 
-	arm_func_start ov01_func_021EBE70
-ov01_func_021EBE70: @ 0x021EBE70
+	arm_func_start WfcConnect_ClearTables
+WfcConnect_ClearTables: @ 0x021EBE70
 	ldr r1, ov01_data_021EBEA0
 	mov r3, #0
 	mvn r2, #0
@@ -1739,7 +1739,7 @@ Comm_AskDisconnect: @ 0x021EC33C
 	str r4, [sp, #4]
 	bl GridCursor_Init
 	mov r0, #0x1f
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -2023,7 +2023,7 @@ ScenePark_Init: @ 0x021EC804
 	sub r2, r3, #0x21
 	mov r0, #1
 	strh r2, [r1, #0x1c]
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	ldr r0, ov01_data_021ECDC4
 	mov r2, #4
 	strh r2, [r0, #0x1e]
@@ -2108,7 +2108,7 @@ ScenePark_Init: @ 0x021EC804
 	bl MsgPanel_ShowMsg
 .L_021ECA84:
 	mov r0, #2
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	ldr r0, ov01_data_021ECDA8
 	ldr r1, [r0, #0x3d8]
 	ldr r0, [r0, #0x408]
@@ -2203,7 +2203,7 @@ ScenePark_Init: @ 0x021EC804
 	sub r2, r3, #1
 	mov r0, #3
 	strh r2, [r1, #0x1c]
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	ldr r0, ov01_data_021ECDA8
 	mov r1, #0x2b
 	ldr r0, [r0, #0x408]
@@ -2274,7 +2274,7 @@ ScenePark_Init: @ 0x021EC804
 	add r2, r2, #0x4000
 	bl MsgPanel_ShowMsg
 	mov r0, #4
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	b .L_021ECD64
 .L_021ECD04:
 	sub r2, r5, #1
@@ -2361,10 +2361,10 @@ ov01_data_021ECDD8: @ 0x021ECDD8
 	.word 0x00002108
 	.global ov01_data_021ECDDC
 ov01_data_021ECDDC: @ 0x021ECDDC
-	.word ov01_func_021F5E54
+	.word Park_AllocCallback
 	.global ov01_data_021ECDE0
 ov01_data_021ECDE0: @ 0x021ECDE0
-	.word ov01_func_021F5E68
+	.word Park_FreeCallback
 	.global ov01_data_021ECDE4
 ov01_data_021ECDE4: @ 0x021ECDE4
 	.word 0x0000402E
@@ -2721,7 +2721,7 @@ ScenePark_Update: @ 0x021ECDF4
 	ldr r1, ov01_data_021EDDC8
 	mov r0, #0
 	strh r0, [r1, #0x68]
-	bl ov01_func_021F5608
+	bl Park_LoadSuspendInfo
 	ldr r0, ov01_data_021EDDCC
 	ldrsh r0, [r0, #0x44]
 	add r0, r0, #0x1e
@@ -2752,7 +2752,7 @@ ScenePark_Update: @ 0x021ECDF4
 	mov r2, #0
 	mov r0, #1
 	strh r2, [r1, #0x68]
-	bl ov01_func_021F5608
+	bl Park_LoadSuspendInfo
 	bl SceneRuleSettings_Enter
 	add sp, sp, #0x40
 	pop {r4, pc}
@@ -2854,7 +2854,7 @@ ScenePark_Update: @ 0x021ECDF4
 	sub r2, r2, #0x96
 	mov r0, #1
 	str r2, [r1, #0x418]
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	ldr r0, ov01_data_021EDDC4
 	mov r1, #0
 	strh r1, [r0, #0x1e]
@@ -3048,7 +3048,7 @@ ScenePark_Update: @ 0x021ECDF4
 	add r2, r2, #0x4000
 	bl MsgPanel_ShowMsg
 	mov r0, #0
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	mov r0, #0
 	bl Park_Load3DScene
 	bl Park_CheckLowBattery
@@ -3105,7 +3105,7 @@ ScenePark_Update: @ 0x021ECDF4
 	add r2, r2, #0x4000
 	bl MsgPanel_ShowMsg
 	mov r0, #2
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	b .L_021EE518
 .L_021ED710:
 	ldr r0, [r3, #0x418]
@@ -3145,7 +3145,7 @@ ScenePark_Update: @ 0x021ECDF4
 	add r2, r2, #0x4000
 	bl MsgPanel_ShowMsg
 	mov r0, #0
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	bl Park_CheckLowBattery
 	b .L_021EE518
 .L_021ED7A8:
@@ -3253,7 +3253,7 @@ ScenePark_Update: @ 0x021ECDF4
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #3
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	mov r0, #2
 	bl Park_Load3DScene
 	mov r0, #3
@@ -3713,7 +3713,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	add r2, r2, #0x4000
 	bl MsgPanel_ShowMsg
 	mov r0, #0
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	mov r0, #0
 	bl Park_Load3DScene
 	bl Park_CheckLowBattery
@@ -3859,7 +3859,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	add r2, r2, #0x4000
 	bl MsgPanel_ShowMsg
 	mov r0, #4
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	b .L_021EE518
 .L_021EE104:
 	ldr r0, [r3, #0x418]
@@ -3899,7 +3899,7 @@ ov01_data_021EDE10: @ 0x021EDE10
 	add r2, r2, #0x4000
 	bl MsgPanel_ShowMsg
 	mov r0, #0
-	bl ov01_func_021F5894
+	bl Park_SetSpriteCellSet
 	bl Park_CheckLowBattery
 	b .L_021EE518
 .L_021EE19C:
@@ -4210,8 +4210,8 @@ ov01_data_021EE58C: @ 0x021EE58C
 ov01_data_021EE590: @ 0x021EE590
 	.word 0x0219F900
 
-	arm_func_start ov01_func_021EE594
-ov01_func_021EE594: @ 0x021EE594
+	arm_func_start Ov01BlockOp_Destruct
+Ov01BlockOp_Destruct: @ 0x021EE594
 	push {r4, lr}
 	ldr r1, ov01_data_021EE5CC
 	mov r4, r0

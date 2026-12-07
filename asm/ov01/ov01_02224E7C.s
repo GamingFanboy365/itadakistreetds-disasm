@@ -150,7 +150,7 @@ SceneTourMode_Load3D: @ 0x02224E7C
 	ldr r0, [r0, #0xd4]
 	cmp r0, #0xb
 	bne .L_022250A4
-	bl ov01_func_02225E3C
+	bl Tour_ReloadActor
 	b .L_022250F8
 .L_022250A4:
 	mov r0, #0x178
@@ -248,8 +248,8 @@ ov01_data_0222519C: @ 0x0222519C
 ov01_data_022251A0: @ 0x022251A0
 	.word 0x022395C8
 
-	arm_func_start ov01_func_022251A4
-ov01_func_022251A4: @ 0x022251A4
+	arm_func_start Tour_SetupParkView
+Tour_SetupParkView: @ 0x022251A4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x68
 	ldr r0, ov01_data_02225708
@@ -513,7 +513,7 @@ ov01_func_022251A4: @ 0x022251A4
 	ldrh r0, [r0, #0x56]
 	lsl r0, r0, #1
 	ldrh r0, [r1, r0]
-	bl ov01_func_022260F0
+	bl Tour_ShowMapPreview
 	ldr r0, ov01_data_02225754
 	ldr r1, ov01_data_02225758
 	bl File_LoadTo
@@ -702,8 +702,8 @@ ov01_data_0222577C: @ 0x0222577C
 ov01_data_02225780: @ 0x02225780
 	.word 0x04000008
 
-	arm_func_start ov01_func_02225784
-ov01_func_02225784: @ 0x02225784
+	arm_func_start Tour_SetupSelectView
+Tour_SetupSelectView: @ 0x02225784
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov01_data_022259BC
@@ -1006,7 +1006,7 @@ Tour_PickTour: @ 0x022259E8
 	ldrh r0, [r1, r0]
 	cmp r0, #0
 	beq .L_02225BA0
-	bl ov01_func_02225E3C
+	bl Tour_ReloadActor
 .L_02225BA0:
 	ldr r0, ov01_data_02225E0C
 	ldr r2, ov01_data_02225E1C
@@ -1064,7 +1064,7 @@ Tour_PickTour: @ 0x022259E8
 .L_02225C74:
 	ldr r0, ov01_data_02225E0C
 	ldrh r0, [r0, #0x48]
-	bl ov01_func_0222616C
+	bl Tour_InitSprites
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L_02225C88:
@@ -1095,7 +1095,7 @@ Tour_PickTour: @ 0x022259E8
 	bl Sprite_SetCell
 	ldr r0, ov01_data_02225E0C
 	ldrh r0, [r0, #0x48]
-	bl ov01_func_0222616C
+	bl Tour_InitSprites
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L_02225D00:
@@ -1208,8 +1208,8 @@ ov01_data_02225E34: @ 0x02225E34
 ov01_data_02225E38: @ 0x02225E38
 	.word 0x0224C3EC
 
-	arm_func_start ov01_func_02225E3C
-ov01_func_02225E3C: @ 0x02225E3C
+	arm_func_start Tour_ReloadActor
+Tour_ReloadActor: @ 0x02225E3C
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	ldr r0, ov01_data_02225F30
@@ -1327,8 +1327,8 @@ ov01_data_02225FA4: @ 0x02225FA4
 ov01_data_02225FA8: @ 0x02225FA8
 	.word 0x0224C6B0
 
-	arm_func_start ov01_func_02225FAC
-ov01_func_02225FAC: @ 0x02225FAC
+	arm_func_start Tour_InitWork
+Tour_InitWork: @ 0x02225FAC
 	push {r3, r4, r5, lr}
 	mov r3, #0
 	ldr r0, ov01_data_022260DC
@@ -1429,8 +1429,8 @@ ov01_data_022260E8: @ 0x022260E8
 ov01_data_022260EC: @ 0x022260EC
 	.word 0x02239092
 
-	arm_func_start ov01_func_022260F0
-ov01_func_022260F0: @ 0x022260F0
+	arm_func_start Tour_ShowMapPreview
+Tour_ShowMapPreview: @ 0x022260F0
 	push {r4, lr}
 	ldr r1, ov01_data_0222611C
 	ldr r4, [r1, r0, lsl #2]
@@ -1449,8 +1449,8 @@ ov01_data_0222611C: @ 0x0222611C
 ov01_data_02226120: @ 0x02226120
 	.word 0x0224C844
 
-	arm_func_start ov01_func_02226124
-ov01_func_02226124: @ 0x02226124
+	arm_func_start Tour_ReadYesNoChoice
+Tour_ReadYesNoChoice: @ 0x02226124
 	push {r3, lr}
 	ldr r0, ov01_data_02226164
 	mov r1, #0
@@ -1474,8 +1474,8 @@ ov01_data_02226164: @ 0x02226164
 ov01_data_02226168: @ 0x02226168
 	.word 0x0224C464
 
-	arm_func_start ov01_func_0222616C
-ov01_func_0222616C: @ 0x0222616C
+	arm_func_start Tour_InitSprites
+Tour_InitSprites: @ 0x0222616C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -2020,7 +2020,7 @@ SceneParkWelcome_Init: @ 0x02226424
 	ldr r0, ov01_data_02226B38
 	mov r1, #0x3000
 	str r1, [r0, #0x4cc]
-	bl ov01_func_0222B760
+	bl ParkWelcome_ReloadActor
 .L_02226920:
 	mov r0, #0
 	str r0, [sp]
@@ -2065,10 +2065,10 @@ SceneParkWelcome_Init: @ 0x02226424
 	ldr r0, ov01_data_02226B4C
 	mov r1, #0
 	bl func_02059468
-	bl ov01_func_0222B760
+	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02226B40
 	ldrh r0, [r0, #0xbe]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 .L_022269D8:
 	mov r3, #0
 	str r3, [sp]
@@ -2120,7 +2120,7 @@ SceneParkWelcome_Init: @ 0x02226424
 	ldr r0, ov01_data_02226B38
 	mov r1, r4
 	str r1, [r0, #0x4c8]
-	bl ov01_func_0222B760
+	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02226B38
 	ldr r2, ov01_data_02226BAC
 	ldr r0, [r0, #0x18]
@@ -2215,10 +2215,10 @@ ov01_data_02226B74: @ 0x02226B74
 	.word 0x02242CC2
 	.global ov01_data_02226B78
 ov01_data_02226B78: @ 0x02226B78
-	.word ov01_func_0222BDA4
+	.word ParkWelcome_AllocCallback
 	.global ov01_data_02226B7C
 ov01_data_02226B7C: @ 0x02226B7C
-	.word ov01_func_0222BDB8
+	.word ParkWelcome_FreeCallback
 	.global ov01_data_02226B80
 ov01_data_02226B80: @ 0x02226B80
 	.word 0x021BDDDC
@@ -2425,7 +2425,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	ldr r0, ov01_data_02227B90
 	str r2, [r1, #0x4c8]
 	ldrh r0, [r0, #0xbe]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 .L_02226DBC:
 	mov r3, #0
 	str r3, [sp]
@@ -2735,10 +2735,10 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	ldr r0, ov01_data_02227BA8
 	mov r1, #0
 	bl func_02059468
-	bl ov01_func_0222B760
+	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02227B90
 	ldrh r0, [r0, #0xbe]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 .L_02227260:
 	mov r3, #0
 	str r3, [sp]
@@ -2881,7 +2881,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	mov r2, #1
 	str r2, [r0, #0x4c8]
 	ldrh r0, [r1, #0xbe]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 .L_0222746C:
 	mov r3, #0
 	str r3, [sp]
@@ -2983,10 +2983,10 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	ldr r0, ov01_data_02227BA8
 	mov r1, #0
 	bl func_02059468
-	bl ov01_func_0222B760
+	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02227B90
 	ldrh r0, [r0, #0xc0]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 .L_022275F4:
 	ldr r0, ov01_data_02227B88
 	mov r1, #0
@@ -3069,7 +3069,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	bne .L_02227734
 	mov r1, #1
 	str r1, [r2, #0x4c8]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 .L_02227734:
 	mov r3, #0
 	str r3, [sp]
@@ -5875,10 +5875,10 @@ Park_PickNameToErase: @ 0x02229C48
 	ldr r0, ov01_data_02229F88
 	mov r1, #0
 	bl func_02059468
-	bl ov01_func_0222B760
+	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02229F6C
 	ldrh r0, [r0, #0xbe]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 	b .L_02229D80
 .L_02229D64:
 	ldr r0, ov01_data_02229F78
@@ -6002,10 +6002,10 @@ Park_PickNameToErase: @ 0x02229C48
 	ldr r0, ov01_data_02229F88
 	mov r1, #0
 	bl func_02059468
-	bl ov01_func_0222B760
+	bl ParkWelcome_ReloadActor
 	ldr r0, ov01_data_02229F6C
 	ldrh r0, [r0, #0xc0]
-	bl ov01_func_0222BA0C
+	bl ParkWelcome_SetSlotCardTexts
 .L_02229F44:
 	mov r0, #2
 	sub r1, r0, #0xc
@@ -6160,7 +6160,7 @@ Park_ExplainMemberCard: @ 0x02229F9C
 	ldr r0, ov01_data_0222A3F4
 	mov r1, #2
 	strh r1, [r0, #0xc4]
-	bl ov01_func_0222B80C
+	bl ParkWelcome_SetOwnCardTexts
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 .L_0222A104:
@@ -7820,8 +7820,8 @@ ov01_data_0222B758: @ 0x0222B758
 ov01_data_0222B75C: @ 0x0222B75C
 	.word 0x02239B8C
 
-	arm_func_start ov01_func_0222B760
-ov01_func_0222B760: @ 0x0222B760
+	arm_func_start ParkWelcome_ReloadActor
+ParkWelcome_ReloadActor: @ 0x0222B760
 	push {r4, lr}
 	ldr r0, ov01_data_0222B7FC
 	ldr r4, [r0, #0x18]
@@ -7877,8 +7877,8 @@ ov01_data_0222B804: @ 0x0222B804
 ov01_data_0222B808: @ 0x0222B808
 	.word 0x0224DFE8
 
-	arm_func_start ov01_func_0222B80C
-ov01_func_0222B80C: @ 0x0222B80C
+	arm_func_start ParkWelcome_SetOwnCardTexts
+ParkWelcome_SetOwnCardTexts: @ 0x0222B80C
 	push {r3, r4, lr}
 	sub sp, sp, #0x3c
 	ldr r0, ov01_data_0222B9AC
@@ -8056,8 +8056,8 @@ ov01_data_0222BA04: @ 0x0222BA04
 ov01_data_0222BA08: @ 0x0222BA08
 	.word 0x02242D14
 
-	arm_func_start ov01_func_0222BA0C
-ov01_func_0222BA0C: @ 0x0222BA0C
+	arm_func_start ParkWelcome_SetSlotCardTexts
+ParkWelcome_SetSlotCardTexts: @ 0x0222BA0C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x3c
 	ldr r2, ov01_data_0222BD14
@@ -8364,8 +8364,8 @@ ov01_data_0222BD9C: @ 0x0222BD9C
 ov01_data_0222BDA0: @ 0x0222BDA0
 	.word 0x02239656
 
-	arm_func_start ov01_func_0222BDA4
-ov01_func_0222BDA4: @ 0x0222BDA4
+	arm_func_start ParkWelcome_AllocCallback
+ParkWelcome_AllocCallback: @ 0x0222BDA4
 	ldr ip, ov01_data_0222BDB4
 	mov r0, r1
 	rsb r1, r2, #0
@@ -8374,8 +8374,8 @@ ov01_func_0222BDA4: @ 0x0222BDA4
 ov01_data_0222BDB4: @ 0x0222BDB4
 	.word 0x02032324
 
-	arm_func_start ov01_func_0222BDB8
-ov01_func_0222BDB8: @ 0x0222BDB8
+	arm_func_start ParkWelcome_FreeCallback
+ParkWelcome_FreeCallback: @ 0x0222BDB8
 	push {r3, lr}
 	cmp r1, #0
 	popeq {r3, pc}
@@ -8768,8 +8768,8 @@ ov01_data_0222C2AC: @ 0x0222C2AC
 ov01_data_0222C2B0: @ 0x0222C2B0
 	.word 0x0224E198
 
-	arm_func_start ov01_func_0222C2B4
-ov01_func_0222C2B4: @ 0x0222C2B4
+	arm_func_start ParkWelcomeWork_Destruct
+ParkWelcomeWork_Destruct: @ 0x0222C2B4
 	push {r4, lr}
 	ldr r1, ov01_data_0222C2EC
 	mov r4, r0
@@ -8901,7 +8901,7 @@ SceneNewMemberName_Init: @ 0x0222C330
 	str ip, [sp, #8]
 	bl PalAnim_Start
 	bl ov01_func_02230EAC
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #3
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -9121,7 +9121,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 .L_0222C694:
 	ldr r0, ov01_data_0222D410
 	mov r1, #0
@@ -9140,20 +9140,20 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 .L_0222C6CC:
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	b .L_0222DA78
 .L_0222C6DC:
 	ldr r0, [r3]
-	bl ov01_func_0221878C
+	bl NameKbd_Update
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	cmp r0, #0
 	beq .L_0222C808
-	bl ov01_func_02230D2C
+	bl NewMemberName_IsNameTaken
 	cmp r0, #0
 	bne .L_0222C710
-	bl ov01_func_02230D9C
+	bl NewMemberName_IsTextInList21
 	cmp r0, #0
 	beq .L_0222C758
 .L_0222C710:
@@ -9173,10 +9173,10 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r1, #0x7f
 	str r4, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	b .L_0222C808
 .L_0222C758:
-	bl ov01_func_02230DF4
+	bl NewMemberName_IsTextInList4
 	cmp r0, #0
 	mov r4, #1
 	beq .L_0222C7AC
@@ -9195,7 +9195,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r1, #0x7f
 	str r4, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	b .L_0222C808
 .L_0222C7AC:
 	mov r0, #0x8f
@@ -9220,7 +9220,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 .L_0222C808:
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
@@ -9255,11 +9255,11 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	sub r2, r1, #0x80
 	str r4, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 .L_0222C88C:
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	b .L_0222DA78
 .L_0222C89C:
 	ldr r0, ov01_data_0222D410
@@ -9313,7 +9313,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 	ldr r0, ov01_data_0222D40C
 	mov r1, #0
 	ldr r0, [r0]
@@ -9321,18 +9321,18 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 .L_0222C978:
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	b .L_0222DA78
 .L_0222C988:
 	ldr r0, [r3]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	mov r0, #2
 	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_0222DA78
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	ldr r0, ov01_data_0222D40C
 	mov r1, #0xa
 	str r1, [r0, #0x24]
@@ -9347,12 +9347,12 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
-	bl ov01_func_02219918
+	bl NameKbd_Free
 	ldr r0, ov01_data_0222D430
 	ldr r1, ov01_data_0222D424
 	mov r2, r4
 	bl TextSprite_SetString
-	bl ov01_func_0222FC3C
+	bl NewMemberName_BuildSprites
 	ldr r1, ov01_data_0222D434
 	ldr r0, ov01_data_0222D438
 	ldrh r3, [r1, #0x52]
@@ -9385,7 +9385,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r1, #0
 	str r2, [r3]
 	bl func_02059468
-	bl ov01_func_0222FB7C
+	bl NewMemberName_ReloadAvatarActor
 	ldr r0, ov01_data_0222D44C
 	ldr r1, ov01_data_0222D450
 	bl File_LoadTo
@@ -9406,14 +9406,14 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	b .L_0222DA78
 .L_0222CAC8:
 	ldr r0, [r3]
-	bl ov01_func_02219418
+	bl NameKbd_Draw
 	mov r0, #3
 	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_0222DA78
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
-	bl ov01_func_02219918
+	bl NameKbd_Free
 	mov r0, #3
 	bl SceneParkWelcome_Enter
 	b .L_0222DA78
@@ -9447,7 +9447,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 .L_0222CB70:
 	ldr r0, ov01_data_0222D410
 	mov r1, #0
@@ -9521,7 +9521,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 	b .L_0222DA78
 .L_0222CC8C:
 	mov r0, #2
@@ -9542,17 +9542,17 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	ldr r0, ov01_data_0222D40C
 	mov r1, #0
 	ldr r0, [r0]
-	bl ov01_func_02217B70
+	bl NameKbd_Init
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0]
 	bl NameInput_LoadSubGfx
 	ldr r0, ov01_data_0222D40C
 	ldr r1, ov01_data_0222D424
 	ldr r0, [r0]
-	bl ov01_func_02219A3C
+	bl NameKbd_SetString
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #3
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -9574,10 +9574,10 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r1, #0x7f
 	str r4, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
-	bl ov01_func_0222FC3C
+	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -9612,7 +9612,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 .L_0222CDE8:
 	ldr r0, ov01_data_0222D410
 	mov r1, #0
@@ -9686,7 +9686,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 	b .L_0222DA78
 .L_0222CF04:
 	mov r0, #2
@@ -9730,11 +9730,11 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r1, #0
 	str r3, [r2]
 	bl func_02059468
-	bl ov01_func_0222FB7C
-	bl ov01_func_0222FC3C
+	bl NewMemberName_ReloadAvatarActor
+	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -9787,11 +9787,11 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r1, #0
 	str r3, [r2]
 	bl func_02059468
-	bl ov01_func_0222FB7C
-	bl ov01_func_0222FC3C
+	bl NewMemberName_ReloadAvatarActor
+	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -9826,7 +9826,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 .L_0222D124:
 	ldr r0, ov01_data_0222D410
 	mov r1, #0
@@ -9900,7 +9900,7 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 	b .L_0222DA78
 .L_0222D240:
 	mov r0, #2
@@ -9947,11 +9947,11 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	mov r1, #0
 	str r3, [r2]
 	bl func_02059468
-	bl ov01_func_0222FB7C
-	bl ov01_func_0222FC3C
+	bl NewMemberName_ReloadAvatarActor
+	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -10007,11 +10007,11 @@ SceneNewMemberName_Update: @ 0x0222C4D0
 	orr r3, r4, r3, lsr #8
 	str r3, [r2]
 	bl func_02059468
-	bl ov01_func_0222FB7C
-	bl ov01_func_0222FC3C
+	bl NewMemberName_ReloadAvatarActor
+	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -10151,7 +10151,7 @@ ov01_data_0222D488: @ 0x0222D488
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 .L_0222D504:
 	ldr r0, ov01_data_0222D410
 	mov r1, #0
@@ -10225,7 +10225,7 @@ ov01_data_0222D488: @ 0x0222D488
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 	b .L_0222DA78
 .L_0222D620:
 	mov r0, #2
@@ -10275,11 +10275,11 @@ ov01_data_0222D488: @ 0x0222D488
 	mov r1, #0
 	str r3, [r2]
 	bl func_02059468
-	bl ov01_func_0222FB7C
-	bl ov01_func_0222FC3C
+	bl NewMemberName_ReloadAvatarActor
+	bl NewMemberName_BuildSprites
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	mov r0, #2
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -10292,7 +10292,7 @@ ov01_data_0222D488: @ 0x0222D488
 	ldr r0, ov01_data_0222D40C
 	mov r1, #0x33
 	str r1, [r0, #0x24]
-	bl ov01_func_0222FC3C
+	bl NewMemberName_BuildSprites
 	mov r0, #0x1c
 	str r0, [sp]
 	mov r0, #8
@@ -10357,7 +10357,7 @@ ov01_data_0222D488: @ 0x0222D488
 	orr r3, lr, r3, lsr #8
 	str r3, [r2]
 	bl func_02059468
-	bl ov01_func_0222FB7C
+	bl NewMemberName_ReloadAvatarActor
 	mov r0, #3
 	str r0, [sp]
 	mov r0, #0xa
@@ -10368,7 +10368,7 @@ ov01_data_0222D488: @ 0x0222D488
 	mov r3, r2
 	str r2, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230E98
+	bl NewMemberName_UndimSub
 	ldr r0, ov01_data_0222DB2C
 	add r3, sp, #0x34
 	ldm r0, {r0, r1, r2}
@@ -10450,8 +10450,8 @@ ov01_data_0222D488: @ 0x0222D488
 	orr r3, ip, r3, lsr #8
 	str r3, [r2]
 	bl func_02059468
-	bl ov01_func_0222FB7C
-	bl ov01_func_0222FC3C
+	bl NewMemberName_ReloadAvatarActor
+	bl NewMemberName_BuildSprites
 	mov r2, #0x1c
 	str r2, [sp]
 	mov r0, #6
@@ -10483,7 +10483,7 @@ ov01_data_0222D488: @ 0x0222D488
 	bl MsgPanel_ShowTypedMsg
 	ldr r0, ov01_data_0222D414
 	bl PalAnim_Stop
-	bl ov01_func_02230E84
+	bl NewMemberName_DimSub
 	ldr r0, ov01_data_0222DB30
 	add r3, sp, #0x28
 	ldm r0, {r0, r1, r2}

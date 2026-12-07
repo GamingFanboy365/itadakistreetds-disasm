@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_0223A1CC
-ov01_func_0223A1CC: @ 0x0223A1CC
+	arm_func_start SceneAvatarTradeWl_StaticInit
+SceneAvatarTradeWl_StaticInit: @ 0x0223A1CC
 	push {r3, lr}
 	ldr r2, ov01_data_0223A26C
 	ldr r0, ov01_data_0223A270
@@ -37,13 +37,13 @@ ov01_func_0223A1CC: @ 0x0223A1CC
 	ldr r2, ov01_data_0223A290
 	bl func_0202F928
 	ldr r0, ov01_data_0223A294
-	bl ov01_func_021DC210
+	bl AvatarTradeSaveOp_Construct
 	ldr r0, ov01_data_0223A294
 	ldr r1, ov01_data_0223A298
 	ldr r2, ov01_data_0223A29C
 	bl func_0202F928
 	ldr r0, ov01_data_0223A2A0
-	bl ov01_func_021DCF80
+	bl AvatarTradeObj_Construct
 	ldr r0, ov01_data_0223A2A0
 	ldr r1, ov01_data_0223A2A4
 	ldr r2, ov01_data_0223A2A8
@@ -75,7 +75,7 @@ ov01_data_0223A288: @ 0x0223A288
 	.word 0x02244E90
 	.global ov01_data_0223A28C
 ov01_data_0223A28C: @ 0x0223A28C
-	.word ov01_func_021E3808
+	.word AvatarTradeList_Destruct
 	.global ov01_data_0223A290
 ov01_data_0223A290: @ 0x0223A290
 	.word 0x02244E84
@@ -84,7 +84,7 @@ ov01_data_0223A294: @ 0x0223A294
 	.word 0x02244F28
 	.global ov01_data_0223A298
 ov01_data_0223A298: @ 0x0223A298
-	.word ov01_func_021DC248
+	.word AvatarTradeSaveOp_Destruct
 	.global ov01_data_0223A29C
 ov01_data_0223A29C: @ 0x0223A29C
 	.word 0x02244E9C
@@ -93,13 +93,13 @@ ov01_data_0223A2A0: @ 0x0223A2A0
 	.word 0x02244EE8
 	.global ov01_data_0223A2A4
 ov01_data_0223A2A4: @ 0x0223A2A4
-	.word ov01_func_021DCFA0
+	.word AvatarTradeObj_Destruct
 	.global ov01_data_0223A2A8
 ov01_data_0223A2A8: @ 0x0223A2A8
 	.word 0x02244EB4
 
-	arm_func_start ov01_func_0223A2AC
-ov01_func_0223A2AC: @ 0x0223A2AC
+	arm_func_start SceneLobbyGroup_StaticInit
+SceneLobbyGroup_StaticInit: @ 0x0223A2AC
 	push {r3, lr}
 	ldr r2, ov01_data_0223A354
 	ldr r0, ov01_data_0223A358
@@ -181,7 +181,7 @@ ov01_data_0223A380: @ 0x0223A380
 	.word 0x02245410
 	.global ov01_data_0223A384
 ov01_data_0223A384: @ 0x0223A384
-	.word ov01_func_021DC1E0
+	.word LobbyWalkTask_Destruct
 	.global ov01_data_0223A388
 ov01_data_0223A388: @ 0x0223A388
 	.word 0x022453D4
@@ -193,13 +193,13 @@ ov01_data_0223A390: @ 0x0223A390
 	.word 0x022453F8
 	.global ov01_data_0223A394
 ov01_data_0223A394: @ 0x0223A394
-	.word ov01_func_021DCF9C
+	.word LobbySubObj_Destruct
 	.global ov01_data_0223A398
 ov01_data_0223A398: @ 0x0223A398
 	.word 0x022453EC
 
-	arm_func_start ov01_func_0223A39C
-ov01_func_0223A39C: @ 0x0223A39C
+	arm_func_start SceneAvatarTradeWf_StaticInit
+SceneAvatarTradeWf_StaticInit: @ 0x0223A39C
 	push {r3, lr}
 	ldr r2, ov01_data_0223A458
 	ldr r0, ov01_data_0223A45C
@@ -230,13 +230,13 @@ ov01_func_0223A39C: @ 0x0223A39C
 	ldr r2, ov01_data_0223A47C
 	bl func_0202F928
 	ldr r0, ov01_data_0223A480
-	bl ov01_func_021DC210
+	bl AvatarTradeSaveOp_Construct
 	ldr r0, ov01_data_0223A480
 	ldr r1, ov01_data_0223A484
 	ldr r2, ov01_data_0223A488
 	bl func_0202F928
 	ldr r0, ov01_data_0223A48C
-	bl ov01_func_021DCF80
+	bl AvatarTradeObj_Construct
 	ldr r0, ov01_data_0223A48C
 	ldr r1, ov01_data_0223A490
 	ldr r2, ov01_data_0223A494
@@ -275,7 +275,7 @@ ov01_data_0223A474: @ 0x0223A474
 	.word 0x02246074
 	.global ov01_data_0223A478
 ov01_data_0223A478: @ 0x0223A478
-	.word ov01_func_021E3808
+	.word AvatarTradeList_Destruct
 	.global ov01_data_0223A47C
 ov01_data_0223A47C: @ 0x0223A47C
 	.word 0x02246068
@@ -284,7 +284,7 @@ ov01_data_0223A480: @ 0x0223A480
 	.word 0x022460E8
 	.global ov01_data_0223A484
 ov01_data_0223A484: @ 0x0223A484
-	.word ov01_func_021DC248
+	.word AvatarTradeSaveOp_Destruct
 	.global ov01_data_0223A488
 ov01_data_0223A488: @ 0x0223A488
 	.word 0x02246038
@@ -293,7 +293,7 @@ ov01_data_0223A48C: @ 0x0223A48C
 	.word 0x022460A8
 	.global ov01_data_0223A490
 ov01_data_0223A490: @ 0x0223A490
-	.word ov01_func_021DCFA0
+	.word AvatarTradeObj_Destruct
 	.global ov01_data_0223A494
 ov01_data_0223A494: @ 0x0223A494
 	.word 0x02246044
@@ -308,13 +308,13 @@ ov01_data_0223A4A0: @ 0x0223A4A0
 	.word 0x02246090
 	.global ov01_data_0223A4A4
 ov01_data_0223A4A4: @ 0x0223A4A4
-	.word ov01_func_021DCF9C
+	.word LobbySubObj_Destruct
 	.global ov01_data_0223A4A8
 ov01_data_0223A4A8: @ 0x0223A4A8
 	.word 0x0224605C
 
-	arm_func_start ov01_func_0223A4AC
-ov01_func_0223A4AC: @ 0x0223A4AC
+	arm_func_start SceneWfcConnect_StaticInit
+SceneWfcConnect_StaticInit: @ 0x0223A4AC
 	push {r3, lr}
 	ldr r2, ov01_data_0223A570
 	ldr r0, ov01_data_0223A574
@@ -415,7 +415,7 @@ ov01_data_0223A5AC: @ 0x0223A5AC
 	.word 0x022465CC
 	.global ov01_data_0223A5B0
 ov01_data_0223A5B0: @ 0x0223A5B0
-	.word ov01_func_021DC1E0
+	.word LobbyWalkTask_Destruct
 	.global ov01_data_0223A5B4
 ov01_data_0223A5B4: @ 0x0223A5B4
 	.word 0x0224656C
@@ -427,13 +427,13 @@ ov01_data_0223A5BC: @ 0x0223A5BC
 	.word 0x022465B4
 	.global ov01_data_0223A5C0
 ov01_data_0223A5C0: @ 0x0223A5C0
-	.word ov01_func_021DCF9C
+	.word LobbySubObj_Destruct
 	.global ov01_data_0223A5C4
 ov01_data_0223A5C4: @ 0x0223A5C4
 	.word 0x022465A8
 
-	arm_func_start ov01_func_0223A5C8
-ov01_func_0223A5C8: @ 0x0223A5C8
+	arm_func_start ScenePark_StaticInit
+ScenePark_StaticInit: @ 0x0223A5C8
 	push {r4, lr}
 	ldr r0, ov01_data_0223A674
 	mov r1, #0
@@ -495,7 +495,7 @@ ov01_data_0223A684: @ 0x0223A684
 	.word 0x020BA5E4
 	.global ov01_data_0223A688
 ov01_data_0223A688: @ 0x0223A688
-	.word ov01_func_021F5EC4
+	.word ParkSaveWork_Destruct
 	.global ov01_data_0223A68C
 ov01_data_0223A68C: @ 0x0223A68C
 	.word 0x02246B94
@@ -530,8 +530,8 @@ ov01_data_0223A6B0: @ 0x0223A6B0
 ov01_data_0223A6B4: @ 0x0223A6B4
 	.word 0x02246B70
 
-	arm_func_start ov01_func_0223A6B8
-ov01_func_0223A6B8: @ 0x0223A6B8
+	arm_func_start SceneMapSelect_StaticInit
+SceneMapSelect_StaticInit: @ 0x0223A6B8
 	push {r3, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -664,10 +664,10 @@ ov01_data_0223A87C: @ 0x0223A87C
 	.word 0x0224714C
 	.global ov01_data_0223A880
 ov01_data_0223A880: @ 0x0223A880
-	.word ov01_func_021D2D8C
+	.word TextSprite_ArrayCtor
 
-	arm_func_start ov01_func_0223A884
-ov01_func_0223A884: @ 0x0223A884
+	arm_func_start SceneOpponentSelect_StaticInit
+SceneOpponentSelect_StaticInit: @ 0x0223A884
 	push {r3, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -904,7 +904,7 @@ ov01_data_0223AC10: @ 0x0223AC10
 	.word 0x02248890
 	.global ov01_data_0223AC14
 ov01_data_0223AC14: @ 0x0223AC14
-	.word ov01_func_021D2D8C
+	.word TextSprite_ArrayCtor
 	.global ov01_data_0223AC18
 ov01_data_0223AC18: @ 0x0223AC18
 	.word 0x022489DC
@@ -927,8 +927,8 @@ ov01_data_0223AC2C: @ 0x0223AC2C
 ov01_data_0223AC30: @ 0x0223AC30
 	.word 0x02248824
 
-	arm_func_start ov01_func_0223AC34
-ov01_func_0223AC34: @ 0x0223AC34
+	arm_func_start SceneFreeSlot_StaticInit
+SceneFreeSlot_StaticInit: @ 0x0223AC34
 	push {r3, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -1043,7 +1043,7 @@ ov01_data_0223ADE0: @ 0x0223ADE0
 	.word 0x022491F8
 	.global ov01_data_0223ADE4
 ov01_data_0223ADE4: @ 0x0223ADE4
-	.word ov01_func_02206380
+	.word FreeSlotEntry_Construct
 	.global ov01_data_0223ADE8
 ov01_data_0223ADE8: @ 0x0223ADE8
 	.word 0x02249064
@@ -1063,8 +1063,8 @@ ov01_data_0223ADF8: @ 0x0223ADF8
 ov01_data_0223ADFC: @ 0x0223ADFC
 	.word 0x02248EA8
 
-	arm_func_start ov01_func_0223AE00
-ov01_func_0223AE00: @ 0x0223AE00
+	arm_func_start SceneRuleSettings_StaticInit
+SceneRuleSettings_StaticInit: @ 0x0223AE00
 	push {r3, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -1179,7 +1179,7 @@ ov01_data_0223AFAC: @ 0x0223AFAC
 	.word 0x02249554
 	.global ov01_data_0223AFB0
 ov01_data_0223AFB0: @ 0x0223AFB0
-	.word ov01_func_021D2D8C
+	.word TextSprite_ArrayCtor
 	.global ov01_data_0223AFB4
 ov01_data_0223AFB4: @ 0x0223AFB4
 	.word 0x022497A0
@@ -1199,8 +1199,8 @@ ov01_data_0223AFC4: @ 0x0223AFC4
 ov01_data_0223AFC8: @ 0x0223AFC8
 	.word 0x02249488
 
-	arm_func_start ov01_func_0223AFCC
-ov01_func_0223AFCC: @ 0x0223AFCC
+	arm_func_start SceneScore1_StaticInit
+SceneScore1_StaticInit: @ 0x0223AFCC
 	push {r4, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -1444,7 +1444,7 @@ ov01_data_0223B364: @ 0x0223B364
 	.word 0x0224AFEC
 	.global ov01_data_0223B368
 ov01_data_0223B368: @ 0x0223B368
-	.word ov01_func_02210A78
+	.word Score1Work_Destruct
 	.global ov01_data_0223B36C
 ov01_data_0223B36C: @ 0x0223B36C
 	.word 0x0224AC1C
@@ -1461,8 +1461,8 @@ ov01_data_0223B378: @ 0x0223B378
 ov01_data_0223B37C: @ 0x0223B37C
 	.word 0x021BBC94
 
-	arm_func_start ov01_func_0223B380
-ov01_func_0223B380: @ 0x0223B380
+	arm_func_start SceneScore2_StaticInit
+SceneScore2_StaticInit: @ 0x0223B380
 	push {r4, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -1702,7 +1702,7 @@ ov01_data_0223B708: @ 0x0223B708
 	.word 0x0224B5C4
 	.global ov01_data_0223B70C
 ov01_data_0223B70C: @ 0x0223B70C
-	.word ov01_func_02217318
+	.word Score2Work_Destruct
 	.global ov01_data_0223B710
 ov01_data_0223B710: @ 0x0223B710
 	.word 0x0224B384
@@ -1710,8 +1710,8 @@ ov01_data_0223B710: @ 0x0223B710
 ov01_data_0223B714: @ 0x0223B714
 	.word 0x021BBC94
 
-	arm_func_start ov01_func_0223B718
-ov01_func_0223B718: @ 0x0223B718
+	arm_func_start SceneNameInput_StaticInit
+SceneNameInput_StaticInit: @ 0x0223B718
 	push {r3, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -1888,8 +1888,8 @@ ov01_data_0223B958: @ 0x0223B958
 ov01_data_0223B95C: @ 0x0223B95C
 	.word 0x0224BFF8
 
-	arm_func_start ov01_func_0223B960
-ov01_func_0223B960: @ 0x0223B960
+	arm_func_start SceneFriendCode_StaticInit
+SceneFriendCode_StaticInit: @ 0x0223B960
 	push {r4, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -2006,13 +2006,13 @@ ov01_data_0223BB00: @ 0x0223BB00
 	.word 0x0224C274
 	.global ov01_data_0223BB04
 ov01_data_0223BB04: @ 0x0223BB04
-	.word ov01_func_022218BC
+	.word FriendCodeWork_Destruct
 	.global ov01_data_0223BB08
 ov01_data_0223BB08: @ 0x0223BB08
 	.word 0x0224C088
 
-	arm_func_start ov01_func_0223BB0C
-ov01_func_0223BB0C: @ 0x0223BB0C
+	arm_func_start SceneTourMode_StaticInit
+SceneTourMode_StaticInit: @ 0x0223BB0C
 	push {r3, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -2267,8 +2267,8 @@ ov01_data_0223BE9C: @ 0x0223BE9C
 ov01_data_0223BEA0: @ 0x0223BEA0
 	.word 0x0224C384
 
-	arm_func_start ov01_func_0223BEA4
-ov01_func_0223BEA4: @ 0x0223BEA4
+	arm_func_start SceneParkWelcome_StaticInit
+SceneParkWelcome_StaticInit: @ 0x0223BEA4
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r0, #4
@@ -2445,7 +2445,7 @@ ov01_data_0223C124: @ 0x0223C124
 	.word 0x0224DF98
 	.global ov01_data_0223C128
 ov01_data_0223C128: @ 0x0223C128
-	.word ov01_func_0222C2B4
+	.word ParkWelcomeWork_Destruct
 	.global ov01_data_0223C12C
 ov01_data_0223C12C: @ 0x0223C12C
 	.word 0x0224DB44
@@ -2484,7 +2484,7 @@ ov01_data_0223C158: @ 0x0223C158
 	.word 0x0224DB84
 	.global ov01_data_0223C15C
 ov01_data_0223C15C: @ 0x0223C15C
-	.word ov01_func_021D2D8C
+	.word TextSprite_ArrayCtor
 	.global ov01_data_0223C160
 ov01_data_0223C160: @ 0x0223C160
 	.word 0x0224DE04
@@ -2495,8 +2495,8 @@ ov01_data_0223C164: @ 0x0223C164
 ov01_data_0223C168: @ 0x0223C168
 	.word 0x0224DB50
 
-	arm_func_start ov01_func_0223C16C
-ov01_func_0223C16C: @ 0x0223C16C
+	arm_func_start SceneNewMemberName_StaticInit
+SceneNewMemberName_StaticInit: @ 0x0223C16C
 	push {r4, lr}
 	mov r0, #4
 	bl Chara_GetInfo
@@ -2620,26 +2620,26 @@ ov01_data_0223C324: @ 0x0223C324
 	.word 0x0224E40C
 	.global ov01_data_0223C328
 ov01_data_0223C328: @ 0x0223C328
-	.word ov01_func_02230EC0
+	.word NewMemberNameWork_Destruct
 	.global ov01_data_0223C32C
 ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x0224E1C8
-	.word ov01_func_0223A1CC
-	.word ov01_func_0223A2AC
-	.word ov01_func_0223A39C
-	.word ov01_func_0223A4AC
-	.word ov01_func_0223A5C8
-	.word ov01_func_0223A6B8
-	.word ov01_func_0223A884
-	.word ov01_func_0223AC34
-	.word ov01_func_0223AE00
-	.word ov01_func_0223AFCC
-	.word ov01_func_0223B380
-	.word ov01_func_0223B718
-	.word ov01_func_0223B960
-	.word ov01_func_0223BB0C
-	.word ov01_func_0223BEA4
-	.word ov01_func_0223C16C
+	.word SceneAvatarTradeWl_StaticInit
+	.word SceneLobbyGroup_StaticInit
+	.word SceneAvatarTradeWf_StaticInit
+	.word SceneWfcConnect_StaticInit
+	.word ScenePark_StaticInit
+	.word SceneMapSelect_StaticInit
+	.word SceneOpponentSelect_StaticInit
+	.word SceneFreeSlot_StaticInit
+	.word SceneRuleSettings_StaticInit
+	.word SceneScore1_StaticInit
+	.word SceneScore2_StaticInit
+	.word SceneNameInput_StaticInit
+	.word SceneFriendCode_StaticInit
+	.word SceneTourMode_StaticInit
+	.word SceneParkWelcome_StaticInit
+	.word SceneNewMemberName_StaticInit
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -2936,34 +2936,34 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word ColleChara_Exit
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DC1F8
-	.word ov01_func_021DC1FC
-	.word ov01_func_021DC080
-	.word ov01_func_021DC0D0
-	.word ov01_func_021DC1D4
+	.word LobbyLeaveTask_Destruct
+	.word LobbyLeaveTask_DeletingDestruct
+	.word LobbyLeaveTask_Start
+	.word LobbyLeaveTask_Update
+	.word LobbyLeaveTask_Reset
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DC1E0
-	.word ov01_func_021DC1E4
-	.word ov01_func_021DBD60
-	.word ov01_func_021DBDC4
-	.word ov01_func_021DC070
+	.word LobbyWalkTask_Destruct
+	.word LobbyWalkTask_DeletingDestruct
+	.word LobbyWalkTask_Start
+	.word LobbyWalkTask_Update
+	.word LobbyWalkTask_Reset
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DCFA0
-	.word ov01_func_021DCFA4
+	.word AvatarTradeObj_Destruct
+	.word AvatarTradeObj_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DC248
-	.word ov01_func_021DC284
+	.word AvatarTradeSaveOp_Destruct
+	.word AvatarTradeSaveOp_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02034304
 	.word 0x02034608
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DCF9C
-	.word ov01_func_021DDC58
+	.word LobbySubObj_Destruct
+	.word LobbySubObj_DeletingDestruct
 	.word 0x454C4449
 	.word 0x4C44495F
 	.word 0x00000045
@@ -3162,9 +3162,9 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x000030AA
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021E3804
-	.word ov01_func_021E1844
-	.word ov01_func_021DBDB4
+	.word LobbyTask_Destruct
+	.word LobbyTask_DeletingDestruct
+	.word LobbyTask_Start
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -3696,13 +3696,13 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x0000984D
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DCF9C
-	.word ov01_func_021DDC58
+	.word LobbySubObj_Destruct
+	.word LobbySubObj_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021E3804
-	.word ov01_func_021E1844
-	.word ov01_func_021DBDB4
+	.word LobbyTask_Destruct
+	.word LobbyTask_DeletingDestruct
+	.word LobbyTask_Start
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x68744F2F
@@ -3958,15 +3958,15 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x0000C000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021E3804
-	.word ov01_func_021E1844
-	.word ov01_func_021DBDB4
+	.word LobbyTask_Destruct
+	.word LobbyTask_DeletingDestruct
+	.word LobbyTask_Start
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021DCF9C
-	.word ov01_func_021DDC58
+	.word LobbySubObj_Destruct
+	.word LobbySubObj_DeletingDestruct
 	.word 0x68744F2F
 	.word 0x735F7265
 	.word 0x656E6563
@@ -4608,8 +4608,8 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021EE594
-	.word ov01_func_021F5E80
+	.word Ov01BlockOp_Destruct
+	.word Ov01BlockOp_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02034304
@@ -9425,8 +9425,8 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x02053F64
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021EE594
-	.word ov01_func_021F5E80
+	.word Ov01BlockOp_Destruct
+	.word Ov01BlockOp_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02034304

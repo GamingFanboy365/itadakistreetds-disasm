@@ -42,15 +42,15 @@ obj-scene /sys/obj/trans_menu_2.knce    ov23:SceneCasino3_Init main
 # no sprite or map drawn with them is verified. Message-window colours and
 # palette-animation tasks are traced by tools/gfxrefs.py runtime_writes; these
 # are the direct writes found by reading the board code (ov00):
-#   ov00_func_021D9128   0x20 bytes into OBJ slot 7+player (main and sub)
-#   ov00_func_0220905C / ov00_func_02209244   OBJ main slots 14-15 (caller passes 14)
-#   ov00_func_021D98BC   4 bytes at 0x05000282 (menu_1_4.icl + r4*4),
+#   AvaIcon_LoadPalette   0x20 bytes into OBJ slot 7+player (main and sub)
+#   CasinoGfx_SetupScreen / CasinoGfx_LoadObjPalette   OBJ main slots 14-15 (caller passes 14)
+#   BoardPal_SetObjPlayerColor   4 bytes at 0x05000282 (menu_1_4.icl + r4*4),
 #                        6 bytes at 0x050002A2
 #   BoardMenu_StartPalAnim   palette task, OBJ main slot 5, 6 colours from 1
 #   AssetPanel_StartPalAnims   6 colours at 0x05000622, 10 bytes at 0x050004B6
-#   ov00_func_021D9854 / ov00_func_021D9740   colours 13-15 of BG slot p
+#   BoardPal_ApplyRemovedColor / BoardPal_ApplyPlayerColors   colours 13-15 of BG slot p
 #                        (0x05000000+p*32+0x1A, 0x0500041A+p*32, 0x050005BA)
-#   ov00_func_0220905C   BG main slot 0
+#   CasinoGfx_SetupScreen   BG main slot 0
 #   Chance_LoadCardImage   FS_ReadFile of 0x60 bytes to 0x050001A0 (BG main 13-15)
 runtime-colours ov00 obj_main 7-15 0-15
 runtime-colours ov00 obj_sub  7-15 0-15
@@ -64,9 +64,9 @@ runtime-colours ov00 bg_main  0-0  0-15
 runtime-colours ov00 bg_main  13-15 0-15
 #
 # Other direct writes whose source is computed at run time:
-#   ov01_func_021DA05C  heap buffer obj+0x1e0, 0x60 bytes to sub BG 0x1a0
+#   ColleChanceCard_LoadCardBg  heap buffer obj+0x1e0, 0x60 bytes to sub BG 0x1a0
 #                       (slots 13-15) with GXS_LoadBGPltt
-#   ov01_func_021D93D4  0x14 bytes from a frame table to OBJ main 0x60
+#   ColleOther_AnimateObjPalette  0x14 bytes from a frame table to OBJ main 0x60
 #                       (slot 3, colours 0-9) with GX_LoadOBJPltt
 #   sceneOptMenu_initGraphics  a whole 0x200-byte palette built from ov03's own
 #                       loader (DWCi_ARClReadEx), slots 6-7 copied over 2-3
@@ -98,16 +98,16 @@ obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:SceneCasino4_LoadPalet
 # tables at 0x02244D70/80/90. AvatarEdit_LoadPalette(engine, slot, count) uploads
 # Ava.icl as OBJ extended slot `slot` of that engine, stores `slot` in the
 # halfword 0x02244D64 + 2*(engine != 1) and reserves the avatars' VRAM on that
-# engine (gfxrefs EXT_WRAPPERS). ov01_func_021CFD64 / ov01_func_021CFEB8 set
+# engine (gfxrefs EXT_WRAPPERS). PartIcon_Init / PartIcon_SetPart set
 # up an avatar context with Sprite_InitFromKnce, take the VRAM offset reserved on
 # the context's engine and write that halfword to +0x12 (palette). Every part
 # of every avatar is 8bpp with palette 0, so it uses extended slot `slot`.
 # All five callers pass slot 0 (count 4); engines as traced:
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:AvatarShop_LoadSubGfx sub
 obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:AvatarShopSell_LoadMainGfx main
-obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D354C main
-obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D4380 sub
-obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D78F0 sub
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ItemTrade_InitMainObjects main
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ItemTrade_InitPickIcons sub
+obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ItemColle_InitPartIcon sub
 
 # obj-palette <sprite.knce> <cell palette> <palette.icl> <offset>[,<offset>...]
 # The code loads <palette.icl>[offset:+0x20] into the OBJ slot that cell
@@ -119,7 +119,7 @@ obj-scene /Other_scene/shop/Ava_%d_%02d%c.knce ov01:ov01_func_021D78F0 sub
 # casi_maku.icl[0:0x20] to obj+0x7c and casi_logo.icl[r6:+0x20] to obj+0xc4,
 # where r6 = 0 when flag != 0 (with casi_mark_mario.isc) and 0x20 when
 # flag == 0 (with casi_mark_dq.isc); logo 0-3 picks v64_casi_logo/2/3/4.
-# ov00_func_0220905C(obj, slot, ...) copies obj+0x7c to OBJ main slot `slot`
+# CasinoGfx_SetupScreen(obj, slot, ...) copies obj+0x7c to OBJ main slot `slot`
 # and obj+0xc4 to slot+1, loads the .knch to engine 1 (Knch_CopyToObjVram), and
 # writes `slot` to +0x12 of the six curtain contexts (obj+0x2f4, stride
 # 0x3c) and the two logo contexts (obj+0, obj+0x38). The curtain cells use

@@ -5,8 +5,8 @@
 	.section .ov00, "ax"
 
 
-	arm_func_start ov00_func_021F2490
-ov00_func_021F2490: @ 0x021F2490
+	arm_func_start Exchange_DrawShareTable
+Exchange_DrawShareTable: @ 0x021F2490
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r0, [sl, #0x30c]
@@ -240,8 +240,8 @@ Exchange_CanPayValueDifference: @ 0x021F2770
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_021F27D0
-ov00_func_021F27D0: @ 0x021F27D0
+	arm_func_start Exchange_DrawValueBar
+Exchange_DrawValueBar: @ 0x021F27D0
 	push {r4, lr}
 	ldr ip, [sp, #8]
 	mov lr, #0x28
@@ -291,8 +291,8 @@ ov00_data_021F286C: @ 0x021F286C
 ov00_data_021F2870: @ 0x021F2870
 	.word 0x040002A0
 
-	arm_func_start ov00_func_021F2874
-ov00_func_021F2874: @ 0x021F2874
+	arm_func_start Exchange_StaticDestruct
+Exchange_StaticDestruct: @ 0x021F2874
 	bx lr
 
 	arm_func_start InfoAll_Init
@@ -543,7 +543,7 @@ InfoAll_SetState: @ 0x021F2B04
 	bne .L_021F2B2C
 	mov r0, #0xc
 	mov r1, #0
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 .L_021F2B2C:
 	cmp r4, #6
 	addls pc, pc, r4, lsl #2
@@ -1859,7 +1859,7 @@ InfoMy_Update: @ 0x021F3D30
 	bne .L_021F3DC4
 	mov r0, #0xb
 	mov r1, #0
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	add r0, r4, #0x24
 	add r0, r0, #0x400
 	bl ScrollList_Update
@@ -2350,7 +2350,7 @@ InfoMy_SetPlayerValues: @ 0x021F4314
 	add r0, r0, #0x400
 	bl ScrollList_SetPalette2
 	ldr r0, [r4, #0x188]
-	bl ov00_func_021D98BC
+	bl BoardPal_SetObjPlayerColor
 .L_021F4430:
 	ldr r0, [sl, #0x45c]
 	ldr r6, ov00_data_021F4628
@@ -3182,7 +3182,7 @@ KabuList_ReadKeys: @ 0x021F4EE4
 	ldr r0, [r3, #0x14c]
 	ldr r1, [r6, #0x20]
 	mov r5, r2
-	bl ov00_func_02207210
+	bl BoardLink_IsLocalInputPlayer
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	ldr r0, [r6, #0x18]
@@ -3439,13 +3439,13 @@ ov00_data_021F521C: @ 0x021F521C
 ov00_data_021F5220: @ 0x021F5220
 	.word 0x0222E124
 
-	arm_func_start ov00_func_021F5224
-ov00_func_021F5224: @ 0x021F5224
+	arm_func_start PlayerCtlBase_Ret0VtD0
+PlayerCtlBase_Ret0VtD0: @ 0x021F5224
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_021F522C
-ov00_func_021F522C: @ 0x021F522C
+	arm_func_start PlayerCtlBase_CmdRet0VtD4
+PlayerCtlBase_CmdRet0VtD4: @ 0x021F522C
 	mov r0, #0
 	str r0, [r1, #0x28]
 	bx lr
@@ -3543,7 +3543,7 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 	bl ButtonList_Reset
 	ldr r0, [r6, #0x20]
 	ldr r0, [r0, #0x188]
-	bl ov00_func_021D98BC
+	bl BoardPal_SetObjPlayerColor
 	b .L_021F535C
 .L_021F5344:
 	ldr r0, ov00_data_021F5634
@@ -3587,7 +3587,7 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 	mov r1, #1
 	str r1, [r0]
 	mov r0, #6
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r6, #0x28]
 	mov r0, r6
 	mov r2, #1
@@ -3645,7 +3645,7 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 .L_021F5458:
 	mov r0, #7
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r2, [r6, #0x2c]
 	ldr r1, [r6, #0x28]
 	mov r0, r6
@@ -3698,7 +3698,7 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 .L_021F5524:
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r6, #0x30]
 	ldr r0, [r6, #0x14]
 	ldrh r1, [r1, #0x20]
@@ -3716,7 +3716,7 @@ Bank_NoMoneyForStock: @ 0x021F52D8
 .L_021F5568:
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, [r6, #0x1c]
 	bl Board_SetMainDrawMode
 	bl Snd_StopSubBgm
@@ -4301,7 +4301,7 @@ KabuList_HandleAmountCmd: @ 0x021F5BB8
 	ldr r2, [r4, #0x34]
 	ldrh r1, [r0, #0x20]
 	ldr r0, ov00_data_021F5DA4
-	bl ov00_func_021E315C
+	bl MovePhase_RecordStockBuy
 	b .L_021F5D20
 .L_021F5CF4:
 	mov r0, #0x8f
@@ -5859,8 +5859,8 @@ NotEnoughMoney_Begin: @ 0x021F716C
 	bge .L_021F720C
 	ldr r1, ov00_data_021F7230
 	mov r0, #0
-	bl ov00_func_021D7038
-	bl ov00_func_021D708C
+	bl Game_SetOtherCharasScale
+	bl Game_PlaceCharasOnSquares
 	ldr r0, [r4, #0x18]
 	ldr r2, ov00_data_021F7234
 	mov r1, #1
@@ -5941,7 +5941,7 @@ NotEnoughMoney_ReadKeys: @ 0x021F7238
 	pop {r3, pc}
 .L_021F72C4:
 	mov r0, r1
-	bl ov00_func_021D7464
+	bl ShopGradeSeq_ReadKeys
 	pop {r3, pc}
 .L_021F72D0:
 	cmp r3, #0
@@ -6050,7 +6050,7 @@ NotEnoughMoney_Update: @ 0x021F72FC
 	b .L_021F74B4
 .L_021F7404:
 	mov r0, r1
-	bl ov00_func_021D74D4
+	bl ShopGradeSeq_Update
 	cmp r0, #0
 	beq .L_021F74B4
 	mov r0, r4
@@ -6226,7 +6226,7 @@ Player_NotEnoughMoney: @ 0x021F7558
 	mov r0, r4
 	mov r1, #1
 	mov r5, r4
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r7, #0x18]
 	ldr r0, [r1, #0x190]
 	cmp r0, #0
@@ -6351,7 +6351,7 @@ Player_NotEnoughMoney: @ 0x021F7558
 	mov r0, #0
 	mov r1, #1
 	str r2, [r7, #0x6c]
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	mov r0, #0
 	mov r1, r0
 	bl Snd_FadeBgmVolume
@@ -6367,12 +6367,12 @@ Player_NotEnoughMoney: @ 0x021F7558
 	b .L_021F7894
 .L_021F7800:
 	ldr r0, [r7, #0x18]
-	bl ov00_func_021D7438
+	bl ShopGradeSeq_Begin
 	b .L_021F7894
 .L_021F780C:
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021F7894
 .L_021F781C:
 	ldr r1, [r7, #0x18]
@@ -6382,12 +6382,12 @@ Player_NotEnoughMoney: @ 0x021F7558
 	bl BoardMsg_ShowMsg
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021F7894
 .L_021F7840:
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021F78CC
 	mov r1, #0
 	str r1, [r0, #0x114]
@@ -6777,7 +6777,7 @@ NotEnoughMoney_UpdateRemoval: @ 0x021F7ACC
 	mov r1, #0x1e
 	bl Snd_FadeBgmVolume
 	ldr r0, ov00_data_021F7D38
-	bl ov00_func_021D69D0
+	bl Game_ReachedRemovedPlayerLimit
 	cmp r0, #0
 	movne r1, #9
 	bne .L_021F7D24
@@ -7055,7 +7055,7 @@ BuyShop_Begin: @ 0x021F7FFC
 	bl Board_SetMainDrawMode
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	add r1, r5, #0x14
 	mov r0, #0
 	mov r2, #0x50
@@ -7502,7 +7502,7 @@ Square_AskBuyShop: @ 0x021F8514
 	bl BoardMsg_Close
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021F85E0
 .L_021F8574:
 	ldr r0, ov00_data_021F8834
@@ -7511,14 +7511,14 @@ Square_AskBuyShop: @ 0x021F8514
 	mov r0, #0
 	mov r1, #1
 	str r0, [r2, #0x114]
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021F85E0
 .L_021F8594:
 	ldr r0, ov00_data_021F8834
 	bl BoardMsg_Close
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021F85E0
 .L_021F85AC:
 	ldr r0, ov00_data_021F883C
@@ -7527,14 +7527,14 @@ Square_AskBuyShop: @ 0x021F8514
 	bl BoardMsg_Close
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021F85E0
 .L_021F85CC:
 	ldr r0, ov00_data_021F8834
 	bl BoardMsg_Close
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 .L_021F85E0:
 	mov r2, #0
 	strh r2, [r5, #0x18]
@@ -7632,7 +7632,7 @@ Square_AskBuyShop: @ 0x021F8514
 	mov r1, #1
 	mov r0, r1
 	str r1, [r5, #0x48]
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r5, #0x1c]
 	ldr r0, ov00_data_021F8834
 	ldr r3, ov00_data_021F8854
@@ -7808,7 +7808,7 @@ BuyShop_HandleShopTypeCmd: @ 0x021F88EC
 	popne {r3, r4, r5, pc}
 	mov r0, r1
 	str r1, [r5, #0x48]
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021F8A00
 	mov r1, #0x2a
 	bl ButtonList_FindById
@@ -7820,7 +7820,7 @@ BuyShop_HandleShopTypeCmd: @ 0x021F88EC
 .L_021F8964:
 	mov r0, #2
 	str r0, [r5, #0x48]
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021F8A00
 	mov r1, #0x2b
 	bl ButtonList_FindById
@@ -8005,7 +8005,7 @@ BuyShop_ReadWaitKeys: @ 0x021F8BB0
 	cmp r0, #3
 	popne {r3, r4, r5, pc}
 	ldr r0, [r5, #0x1c]
-	bl ov00_func_021D70E8
+	bl Board_TickAutoAdvance
 	cmp r0, #0
 	bne .L_021F8BEC
 	ldr r2, [r5, #0x1c]
@@ -8418,7 +8418,7 @@ Bank_AskSellShop: @ 0x021F9094
 .L_021F90B8:
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021F90D0
 .L_021F90C8:
 	ldr r0, ov00_data_021F9208
@@ -8443,7 +8443,7 @@ Bank_AskSellShop: @ 0x021F9094
 .L_021F90F8:
 	mov r0, #3
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, [r5, #0x18]
 	cmp r0, #2
 	beq .L_021F9200
@@ -8485,7 +8485,7 @@ Bank_AskSellShop: @ 0x021F9094
 	b .L_021F9200
 .L_021F919C:
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021F921C
 	mov r1, #0
 	bl Smap_SetCurrentSquare
@@ -8550,12 +8550,12 @@ BankSell_ReadPickKeys: @ 0x021F9224
 	mov r1, #1
 	ldr r0, [r2, #0x20]
 	mov r2, r1
-	bl ov00_func_021D7F40
+	bl PickSquare_ReadKeys
 	pop {r3, pc}
 .L_021F9260:
 	mov r0, r1
 	ldr r1, [r2, #0x20]
-	bl ov00_func_021D7954
+	bl PickSquare_ReadAnyKey
 	pop {r3, pc}
 
 	arm_func_start Bank_PickShopToSell
@@ -8583,7 +8583,7 @@ Bank_PickShopToSell: @ 0x021F9270
 .L_021F92BC:
 	ldr r0, [r6, #0x20]
 	mov r1, #1
-	bl ov00_func_021D7FFC
+	bl PickSquare_Update
 	movs r4, r0
 	popeq {r4, r5, r6, pc}
 	ldr r0, ov00_data_021F93FC
@@ -8661,7 +8661,7 @@ Bank_PickShopToSell: @ 0x021F9270
 	pop {r4, r5, r6, pc}
 .L_021F93DC:
 	mov r0, r1
-	bl ov00_func_021D7990
+	bl PickSquare_ConsumeAnyKey
 	cmp r0, #0
 	moveq r0, #0
 	strheq r0, [r6, #0x1c]
@@ -9214,7 +9214,7 @@ Invest_ReadKeys: @ 0x021F99D8
 	bl BoardMsg_ReadKeysKind3
 	pop {r3, r4, r5, pc}
 .L_021F9AAC:
-	bl ov00_func_021FA8B8
+	bl Invest_ReadNotEnoughMoneyKeys
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021F9AB4
 ov00_data_021F9AB4: @ 0x021F9AB4
@@ -9414,7 +9414,7 @@ Invest_Draw: @ 0x021F9C74
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov00_func_021FA498
+	bl Invest_DrawRoomBox
 	pop {r4, pc}
 .L_021F9CF0:
 	ldr r0, ov00_data_021F9D28
@@ -9427,7 +9427,7 @@ Invest_Draw: @ 0x021F9C74
 	ldr r0, ov00_data_021F9D2C
 	bl WinMoneyPanel_Draw
 	mov r0, r4
-	bl ov00_func_021FA790
+	bl Invest_DrawDistrictValueBox
 	ldr r0, ov00_data_021F9D30
 	bl NumInput_Draw
 	pop {r4, pc}
@@ -9472,7 +9472,7 @@ Invest_AskInvest: @ 0x021F9D34
 .L_021F9D78:
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021FA24C
 	bl BoardMsg_Close
 	b .L_021F9E94
@@ -9572,14 +9572,14 @@ Invest_AskInvest: @ 0x021F9D34
 	b .L_021FA1C0
 .L_021F9EC8:
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021FA25C
 	mov r1, #0
 	str r1, [r0, #0x114]
 	b .L_021FA244
 .L_021F9EE0:
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, [r5, #0x18]
 	mov r2, #0x10
 	cmp r0, #1
@@ -9648,7 +9648,7 @@ Invest_AskInvest: @ 0x021F9D34
 .L_021F9FD0:
 	mov r0, #3
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021FA280
 	mov r1, #0
 	bl Smap_SetCurrentDistrict
@@ -9677,7 +9677,7 @@ Invest_AskInvest: @ 0x021F9D34
 .L_021FA040:
 	mov r0, #0xa
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, [r5, #0x28]
 	bl Square_GetInvestRoom
 	ldr r1, ov00_data_021FA284
@@ -9700,7 +9700,7 @@ Invest_AskInvest: @ 0x021F9D34
 	bl Invest_PreviewSquareValue
 	mov r0, r5
 	add r1, r5, #0x34
-	bl ov00_func_021FA6EC
+	bl Invest_SetDistrictValueTexts
 	add r0, r5, #0xf0
 	bl MisePanel_Close
 	add r0, r5, #0xf0
@@ -9745,7 +9745,7 @@ Invest_AskInvest: @ 0x021F9D34
 	b .L_021FA244
 .L_021FA150:
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r1, [r5, #0x20]
 	ldr r0, ov00_data_021FA24C
 	ldr r3, ov00_data_021FA290
@@ -9771,7 +9771,7 @@ Invest_AskInvest: @ 0x021F9D34
 	b .L_021FA244
 .L_021FA1B4:
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	b .L_021FA244
 .L_021FA1C0:
 	mov r0, r5
@@ -9780,7 +9780,7 @@ Invest_AskInvest: @ 0x021F9D34
 	bl MisePanel_FreeFiles
 	mov r0, #0
 	mov r1, #1
-	bl ov00_func_021D9908
+	bl BoardButtons_SetLayout
 	ldr r0, ov00_data_021FA280
 	mov r1, #0
 	bl Smap_SetCurrentDistrict
@@ -9884,12 +9884,12 @@ Invest_ReadPickKeys: @ 0x021FA298
 	mov r1, #1
 	ldr r0, [r2, #0x20]
 	mov r2, r1
-	bl ov00_func_021D7F40
+	bl PickSquare_ReadKeys
 	pop {r3, pc}
 .L_021FA2D4:
 	mov r0, r1
 	ldr r1, [r2, #0x20]
-	bl ov00_func_021D7954
+	bl PickSquare_ReadAnyKey
 	pop {r3, pc}
 
 	arm_func_start Invest_PickShop
@@ -9917,7 +9917,7 @@ Invest_PickShop: @ 0x021FA2E4
 .L_021FA330:
 	ldr r0, [r6, #0x20]
 	mov r1, #1
-	bl ov00_func_021D7FFC
+	bl PickSquare_Update
 	movs r4, r0
 	popeq {r4, r5, r6, pc}
 	ldr r0, ov00_data_021FA488
@@ -10003,7 +10003,7 @@ Invest_PickShop: @ 0x021FA2E4
 	pop {r4, r5, r6, pc}
 .L_021FA468:
 	mov r0, r1
-	bl ov00_func_021D7990
+	bl PickSquare_ConsumeAnyKey
 	cmp r0, #0
 	moveq r0, #0
 	strheq r0, [r6, #0x1c]

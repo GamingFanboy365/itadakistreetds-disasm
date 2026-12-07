@@ -119,8 +119,8 @@ ov01_data_021E24F8: @ 0x021E24F8
 ov01_data_021E24FC: @ 0x021E24FC
 	.word 0x05000600
 
-	arm_func_start ov01_func_021E2500
-ov01_func_021E2500: @ 0x021E2500
+	arm_func_start AvatarTradeWl_InitWork
+AvatarTradeWl_InitWork: @ 0x021E2500
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021E2588
@@ -153,7 +153,7 @@ ov01_func_021E2500: @ 0x021E2500
 	str r1, [r0, #0x30]
 	str r2, [r0, #0x1c]
 	str r2, [r0, #0xc]
-	bl ov01_func_021DDEE8
+	bl AvatarTradeWl_ResetTimeout
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov01_data_021E2588
@@ -575,8 +575,8 @@ ov01_data_021E2AD0: @ 0x021E2AD0
 ov01_data_021E2AD4: @ 0x021E2AD4
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_021E2AD8
-ov01_func_021E2AD8: @ 0x021E2AD8
+	arm_func_start AvatarTradeWl_HandleWaitInput
+AvatarTradeWl_HandleWaitInput: @ 0x021E2AD8
 	push {r3, r4, r5, lr}
 	ldr r0, ov01_data_021E2C3C
 	ldr r1, ov01_data_021E2C40
@@ -627,7 +627,7 @@ ov01_func_021E2AD8: @ 0x021E2AD8
 	mov r0, #0x22
 	mov r1, #0xff
 	mov r5, #1
-	bl ov01_func_021E3574
+	bl AvatarTradeWl_SendCmd
 	cmp r0, #0
 .L_021E2BA0:
 	cmp r5, #0
@@ -637,7 +637,7 @@ ov01_func_021E2AD8: @ 0x021E2AD8
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #4
-	bl ov01_func_021DE524
+	bl AvatarTradeWl_SetState
 .L_021E2BC0:
 	ldr r0, ov01_data_021E2C48
 	ldr r1, [r0, #0x1c]
@@ -658,13 +658,13 @@ ov01_func_021E2AD8: @ 0x021E2AD8
 	cmp r0, #5
 	bne .L_021E2C14
 	mov r0, #0xd
-	bl ov01_func_021DE524
+	bl AvatarTradeWl_SetState
 	pop {r3, r4, r5, pc}
 .L_021E2C14:
 	mov r0, #0x14
 	bl Snd_PlayStrm
 	mov r0, #0x11
-	bl ov01_func_021DE524
+	bl AvatarTradeWl_SetState
 	ldr r0, ov01_data_021E2C48
 	ldr r1, [r0]
 	ldrb r0, [r1, #3]
@@ -687,8 +687,8 @@ ov01_data_021E2C48: @ 0x021E2C48
 ov01_data_021E2C4C: @ 0x021E2C4C
 	.word 0x021BA724
 
-	arm_func_start ov01_func_021E2C50
-ov01_func_021E2C50: @ 0x021E2C50
+	arm_func_start AvatarTradeWl_UpdateTasks
+AvatarTradeWl_UpdateTasks: @ 0x021E2C50
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021E2D24
@@ -867,11 +867,11 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	cmp r0, #0
 	beq .L_021E2EAC
 	and r0, r4, #0xff
-	bl ov01_func_021E36B4
+	bl AvatarTradeWl_HasTaskForMember
 	cmp r0, #0
 	beq .L_021E2E8C
 	and r0, r4, #0xff
-	bl ov01_func_021E3704
+	bl AvatarTradeWl_RemoveTaskForMember
 .L_021E2E8C:
 	mov r0, r8
 	ldr r3, [r0]
@@ -1141,7 +1141,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	b .L_021E3520
 .L_021E3280:
 	mov r0, #0x2b
-	bl ov01_func_021DE524
+	bl AvatarTradeWl_SetState
 	mov sb, #1
 	mov r4, #0x10000
 	ldr r7, ov01_data_021E3560
@@ -1292,7 +1292,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	b .L_021E3520
 .L_021E34C4:
 	mov r0, #6
-	bl ov01_func_021DE524
+	bl AvatarTradeWl_SetState
 	mov r3, #0
 	str r3, [sp]
 	mov r1, #1
@@ -1368,8 +1368,8 @@ ov01_data_021E356C: @ 0x021E356C
 ov01_data_021E3570: @ 0x021E3570
 	.word 0x00009047
 
-	arm_func_start ov01_func_021E3574
-ov01_func_021E3574: @ 0x021E3574
+	arm_func_start AvatarTradeWl_SendCmd
+AvatarTradeWl_SendCmd: @ 0x021E3574
 	push {r4, r5, r6, lr}
 	ldr r2, ov01_data_021E35F4
 	mov r6, r0
@@ -1406,8 +1406,8 @@ ov01_func_021E3574: @ 0x021E3574
 ov01_data_021E35F4: @ 0x021E35F4
 	.word 0x021BF238
 
-	arm_func_start ov01_func_021E35F8
-ov01_func_021E35F8: @ 0x021E35F8
+	arm_func_start AvatarTradeWl_SetMemberText
+AvatarTradeWl_SetMemberText: @ 0x021E35F8
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021E36A8
@@ -1462,8 +1462,8 @@ ov01_data_021E36AC: @ 0x021E36AC
 ov01_data_021E36B0: @ 0x021E36B0
 	.word 0x02245038
 
-	arm_func_start ov01_func_021E36B4
-ov01_func_021E36B4: @ 0x021E36B4
+	arm_func_start AvatarTradeWl_HasTaskForMember
+AvatarTradeWl_HasTaskForMember: @ 0x021E36B4
 	ldr r1, ov01_data_021E36FC
 	ldr r2, ov01_data_021E3700
 	ldr r3, [r1, #0x54]
@@ -1492,8 +1492,8 @@ ov01_data_021E36FC: @ 0x021E36FC
 ov01_data_021E3700: @ 0x021E3700
 	.word 0x02244E94
 
-	arm_func_start ov01_func_021E3704
-ov01_func_021E3704: @ 0x021E3704
+	arm_func_start AvatarTradeWl_RemoveTaskForMember
+AvatarTradeWl_RemoveTaskForMember: @ 0x021E3704
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021E3784
@@ -1538,8 +1538,8 @@ ov01_data_021E3788: @ 0x021E3788
 ov01_data_021E378C: @ 0x021E378C
 	.word 0x02244E94
 
-	arm_func_start ov01_func_021E3790
-ov01_func_021E3790: @ 0x021E3790
+	arm_func_start AvatarTradeWl_ReleaseSubScreen
+AvatarTradeWl_ReleaseSubScreen: @ 0x021E3790
 	push {r4, r5, r6, lr}
 	mov r6, #0
 	ldr r5, ov01_data_021E37EC
@@ -1572,8 +1572,8 @@ ov01_data_021E37EC: @ 0x021E37EC
 ov01_data_021E37F0: @ 0x021E37F0
 	.word 0x02244E44
 
-	arm_func_start ov01_func_021E37F4
-ov01_func_021E37F4: @ 0x021E37F4
+	arm_func_start AvatarTradeWl_RestoreSubScreen
+AvatarTradeWl_RestoreSubScreen: @ 0x021E37F4
 	ldr ip, ov01_data_021E3800
 	mov r0, #0
 	bx ip
@@ -1581,20 +1581,20 @@ ov01_func_021E37F4: @ 0x021E37F4
 ov01_data_021E3800: @ 0x021E3800
 	.word SceneAvatarTradeWl_LoadSubGfx
 
-	arm_func_start ov01_func_021E3804
-ov01_func_021E3804: @ 0x021E3804
+	arm_func_start LobbyTask_Destruct
+LobbyTask_Destruct: @ 0x021E3804
 	bx lr
 
-	arm_func_start ov01_func_021E3808
-ov01_func_021E3808: @ 0x021E3808
+	arm_func_start AvatarTradeList_Destruct
+AvatarTradeList_Destruct: @ 0x021E3808
 	push {r4, lr}
 	mov r4, r0
 	bl func_02047BA0
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_021E381C
-ov01_func_021E381C: @ 0x021E381C
+	arm_func_start LobbyGroup_OnCommError
+LobbyGroup_OnCommError: @ 0x021E381C
 	ldr ip, ov01_data_021E3838
 	mov r3, r1
 	mov r1, #0
@@ -1606,8 +1606,8 @@ ov01_func_021E381C: @ 0x021E381C
 ov01_data_021E3838: @ 0x021E3838
 	.word 0x02033980
 
-	arm_func_start ov01_func_021E383C
-ov01_func_021E383C: @ 0x021E383C
+	arm_func_start LobbyGroup_OnCommMemberLost
+LobbyGroup_OnCommMemberLost: @ 0x021E383C
 	push {r4, lr}
 	ldr r1, ov01_data_021E386C
 	mov r4, r0
@@ -1700,7 +1700,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	mov r1, #1
 	str r1, [r0]
 	bl SceneLobbyGroup_SetupGfx
-	bl ov01_func_021E5B68
+	bl LobbyGroup_ClearTables
 	ldr r2, ov01_data_021E3A2C
 	mov r3, #0
 	mov r0, #3
@@ -1771,10 +1771,10 @@ ov01_data_021E3A30: @ 0x021E3A30
 	.word 0x021BF238
 	.global ov01_data_021E3A34
 ov01_data_021E3A34: @ 0x021E3A34
-	.word ov01_func_021E381C
+	.word LobbyGroup_OnCommError
 	.global ov01_data_021E3A38
 ov01_data_021E3A38: @ 0x021E3A38
-	.word ov01_func_021E383C
+	.word LobbyGroup_OnCommMemberLost
 
 	arm_func_start SceneLobbyGroup_Update
 SceneLobbyGroup_Update: @ 0x021E3A3C
@@ -1818,7 +1818,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	cmp r0, #0
 	bne .L_021E3AE0
 	ldr r0, ov01_data_021E4814
-	bl ov01_func_021DBDC4
+	bl LobbyWalkTask_Update
 .L_021E3AE0:
 	ldr r0, ov01_data_021E4810
 	add sp, sp, #0x18
@@ -2024,7 +2024,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	bl MsgPanel_ShowTypedMsg
 	b .L_021E47E4
 .L_021E3DA4:
-	bl ov01_func_021E5F60
+	bl LobbyGroup_UpdateListSelect
 	cmp r0, #0
 	beq .L_021E47E4
 	ldr r4, ov01_data_021E483C
@@ -2571,14 +2571,14 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	ldr r3, [r0, #0x30]
 	ldr r0, ov01_data_021E4814
 	mov r1, #0
-	bl ov01_func_021DBD60
+	bl LobbyWalkTask_Start
 	ldr r0, ov01_data_021E4810
 	mov r1, #0xe
 	str r1, [r0, #0x5c4]
 	b .L_021E47E4
 .L_021E45C8:
 	ldr r0, ov01_data_021E4814
-	bl ov01_func_021DBDC4
+	bl LobbyWalkTask_Update
 	ldr r3, ov01_data_021E4810
 	ldr r0, [r3, #0x8c]
 	cmp r0, #0
@@ -2765,10 +2765,10 @@ ov01_data_021E4828: @ 0x021E4828
 	.word 0x00009083
 	.global ov01_data_021E482C
 ov01_data_021E482C: @ 0x021E482C
-	.word ov01_func_021E381C
+	.word LobbyGroup_OnCommError
 	.global ov01_data_021E4830
 ov01_data_021E4830: @ 0x021E4830
-	.word ov01_func_021E383C
+	.word LobbyGroup_OnCommMemberLost
 	.global ov01_data_021E4834
 ov01_data_021E4834: @ 0x021E4834
 	.word 0x00009084
@@ -4296,8 +4296,8 @@ ov01_data_021E5B60: @ 0x021E5B60
 ov01_data_021E5B64: @ 0x021E5B64
 	.word 0x022454D0
 
-	arm_func_start ov01_func_021E5B68
-ov01_func_021E5B68: @ 0x021E5B68
+	arm_func_start LobbyGroup_ClearTables
+LobbyGroup_ClearTables: @ 0x021E5B68
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov01_data_021E5BD4
 	mov r3, #0
@@ -4615,8 +4615,8 @@ ov01_data_021E5F58: @ 0x021E5F58
 ov01_data_021E5F5C: @ 0x021E5F5C
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_021E5F60
-ov01_func_021E5F60: @ 0x021E5F60
+	arm_func_start LobbyGroup_UpdateListSelect
+LobbyGroup_UpdateListSelect: @ 0x021E5F60
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021E63C4
@@ -4968,8 +4968,8 @@ ov01_data_021E63FC: @ 0x021E63FC
 ov01_data_021E6400: @ 0x021E6400
 	.word 0x00009076
 
-	arm_func_start ov01_func_021E6404
-ov01_func_021E6404: @ 0x021E6404
+	arm_func_start AvatarTradeWf_SetState
+AvatarTradeWf_SetState: @ 0x021E6404
 	ldr r1, ov01_data_021E6410
 	str r0, [r1, #0x1b8]
 	bx lr
@@ -4977,8 +4977,8 @@ ov01_func_021E6404: @ 0x021E6404
 ov01_data_021E6410: @ 0x021E6410
 	.word 0x02246010
 
-	arm_func_start ov01_func_021E6414
-ov01_func_021E6414: @ 0x021E6414
+	arm_func_start AvatarTradeWf_AllMembersFlagged
+AvatarTradeWf_AllMembersFlagged: @ 0x021E6414
 	push {r3, lr}
 	ldr r0, ov01_data_021E647C
 	ldr r0, [r0]
@@ -5014,8 +5014,8 @@ ov01_data_021E647C: @ 0x021E647C
 ov01_data_021E6480: @ 0x021E6480
 	.word 0x02246080
 
-	arm_func_start ov01_func_021E6484
-ov01_func_021E6484: @ 0x021E6484
+	arm_func_start AvatarTradeWf_IdleStoppedActors
+AvatarTradeWf_IdleStoppedActors: @ 0x021E6484
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r7, ov01_data_021E64E0
 	mov r6, #0
@@ -5060,7 +5060,7 @@ AvatarTradeWf_OnCommError: @ 0x021E64E4
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E6510:
 	mov r0, #0x11
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
@@ -5071,8 +5071,8 @@ AvatarTradeWf_OnCommError: @ 0x021E64E4
 ov01_data_021E6530: @ 0x021E6530
 	.word 0x000186A1
 
-	arm_func_start ov01_func_021E6534
-ov01_func_021E6534: @ 0x021E6534
+	arm_func_start AvatarTradeWf_OnCommHook5C
+AvatarTradeWf_OnCommHook5C: @ 0x021E6534
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r0, ov01_data_021E658C
@@ -5102,8 +5102,8 @@ ov01_data_021E658C: @ 0x021E658C
 ov01_data_021E6590: @ 0x021E6590
 	.word 0x02246010
 
-	arm_func_start ov01_func_021E6594
-ov01_func_021E6594: @ 0x021E6594
+	arm_func_start AvatarTradeWf_OnCommMemberLost
+AvatarTradeWf_OnCommMemberLost: @ 0x021E6594
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	mov sl, r0
@@ -5111,7 +5111,7 @@ ov01_func_021E6594: @ 0x021E6594
 	ldr r0, ov01_data_021E68B0
 	mov r1, sl
 	ldr r8, [r2]
-	bl ov01_func_021DD718
+	bl ItemTradeRequest_ClearMemberSlot
 	mov r0, #0x44
 	mul r5, sl, r0
 	ldr r0, ov01_data_021E68B4
@@ -5178,7 +5178,7 @@ ov01_func_021E6594: @ 0x021E6594
 	cmp sl, #0
 	bne .L_021E66B4
 	mov r0, #0xd
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 .L_021E66B4:
 	ldr r2, ov01_data_021E68D4
 	mov r0, #0
@@ -5453,7 +5453,7 @@ SceneAvatarTradeWf_Init: @ 0x021E6928
 	str r0, [r1], #0x44
 	blo .L_021E6A1C
 	bl SceneAvatarTradeWf_SetupGfx
-	bl ov01_func_021E8878
+	bl AvatarTradeWf_InitWork
 	ldr r0, ov01_data_021E6B24
 	ldr r1, ov01_data_021E6B28
 	ldr r0, [r0]
@@ -5507,7 +5507,7 @@ SceneAvatarTradeWf_Init: @ 0x021E6928
 	blo .L_021E6AE4
 .L_021E6AF8:
 	mov r0, #0
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, #3
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -5532,10 +5532,10 @@ ov01_data_021E6B24: @ 0x021E6B24
 	.word 0x021BF238
 	.global ov01_data_021E6B28
 ov01_data_021E6B28: @ 0x021E6B28
-	.word ov01_func_021E6534
+	.word AvatarTradeWf_OnCommHook5C
 	.global ov01_data_021E6B2C
 ov01_data_021E6B2C: @ 0x021E6B2C
-	.word ov01_func_021E6594
+	.word AvatarTradeWf_OnCommMemberLost
 	.global ov01_data_021E6B30
 ov01_data_021E6B30: @ 0x021E6B30
 	.word AvatarTradeWf_OnCommError
@@ -5544,10 +5544,10 @@ ov01_data_021E6B34: @ 0x021E6B34
 	.word 0x02246010
 	.global ov01_data_021E6B38
 ov01_data_021E6B38: @ 0x021E6B38
-	.word ov01_func_021E997C
+	.word AvatarTradeWf_ReleaseSubScreen
 	.global ov01_data_021E6B3C
 ov01_data_021E6B3C: @ 0x021E6B3C
-	.word ov01_func_021E99E0
+	.word AvatarTradeWf_RestoreSubScreen
 	.global ov01_data_021E6B40
 ov01_data_021E6B40: @ 0x021E6B40
 	.word 0x022460A8
@@ -5643,7 +5643,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	cmp r0, #0
 	bne .L_021E6C60
 	mov r0, #2
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	ldr r0, ov01_data_021E74A4
 	ldr r1, [r0, #0x20]
 	orr r1, r1, #1
@@ -5651,7 +5651,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	b .L_021E7468
 .L_021E6C60:
 	mov r0, #9
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E6C6C:
 	mov r0, #3
@@ -5692,16 +5692,16 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	cmp r0, #0
 	beq .L_021E6D08
 	mov r0, #3
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E6D08:
 	mov r0, #0x15
 	mov r1, #0
-	bl ov01_func_021E98F8
+	bl AvatarTradeWf_SendCmd
 	cmp r0, #0
 	beq .L_021E7468
 	mov r0, #3
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E6D28:
 	ldr r0, [r1, #0x14]
@@ -5744,9 +5744,9 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	mov r1, #0
 	str r1, [r0, #0x14]
 .L_021E6DBC:
-	bl ov01_func_021E6484
+	bl AvatarTradeWf_IdleStoppedActors
 	bl Comm_GatherMembers
-	bl ov01_func_021E8E34
+	bl AvatarTradeWf_HandleWaitInput
 	b .L_021E7468
 .L_021E6DCC:
 	mov r0, r4
@@ -5759,9 +5759,9 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	ldr r0, ov01_data_021E74B8
 	ldr r1, [r1, r2]
 	ldr r2, ov01_data_021E74AC
-	bl ov01_func_021DC2C8
+	bl MemberCards_Init
 	mov r0, #7
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E6E04:
 	ldr r0, ov01_data_021E74B8
@@ -5769,7 +5769,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	cmp r0, #0
 	beq .L_021E7468
 	mov r0, #9
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E6E20:
 	ldr r0, [r1, #0x10]
@@ -5780,7 +5780,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	movne r2, #0
 	bl Comm_PickItemTradePartner
 	mov r0, #0xa
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E6E48:
 	ldr r0, ov01_data_021E74BC
@@ -5788,7 +5788,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	cmp r0, #0
 	beq .L_021E6EB0
 	ldr r0, ov01_data_021E74BC
-	bl ov01_func_021DD6E0
+	bl ItemTradeChoice_IsNextSelectScene
 	cmp r0, #0
 	beq .L_021E6E84
 	ldr r1, ov01_data_021E74A4
@@ -5796,7 +5796,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	ldr r2, [r1, #0x20]
 	bic r2, r2, #1
 	str r2, [r1, #0x20]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E6EB0
 .L_021E6E84:
 	ldr r1, ov01_data_021E74A4
@@ -5805,14 +5805,14 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	str r2, [r1, #0x1c]
 	ldr r2, [r1, #0xd4]
 	str r2, [r1, #0xc]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
 	bl Bright_FadeTo
 .L_021E6EB0:
 	ldr r0, ov01_data_021E74BC
-	bl ov01_func_021DD6A4
+	bl ItemTradeChoice_IsState8_9_13
 	cmp r0, #0
 	beq .L_021E7468
 	ldr r0, ov01_data_021E74A4
@@ -5833,7 +5833,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	mov r2, #0
 	mov r0, #0xc
 	str r2, [r1, #0x1e0]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r3, #0
 	mov r1, #0x7f
 	str r3, [sp]
@@ -5897,7 +5897,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	str r2, [r1, #0x1c]
 	ldr r2, [r1, #0xd4]
 	str r2, [r1, #0xc]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
@@ -5910,12 +5910,12 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	b .L_021E7468
 .L_021E701C:
 	bl Comm_GatherMembers
-	bl ov01_func_021E6484
+	bl AvatarTradeWf_IdleStoppedActors
 	add r0, r4, #0x1000
 	ldr r0, [r0, #0x2c4]
 	cmp r0, #0
 	beq .L_021E7468
-	bl ov01_func_021E6414
+	bl AvatarTradeWf_AllMembersFlagged
 	cmp r0, #0
 	beq .L_021E713C
 	mov r5, #0
@@ -5982,7 +5982,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	mov r2, #0x1e
 	mov r0, #5
 	str r2, [r1, #0x3c8]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E713C:
 	mov r3, #0
@@ -5997,13 +5997,13 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	b .L_021E7468
 .L_021E7164:
 	bl Comm_GatherMembers
-	bl ov01_func_021E6484
+	bl AvatarTradeWf_IdleStoppedActors
 	ldr r0, ov01_data_021E74AC
 	mov r1, #0
 	bl MsgPanel_CheckDone
 	cmp r0, #1
 	bne .L_021E7468
-	bl ov01_func_021E6414
+	bl AvatarTradeWf_AllMembersFlagged
 	cmp r0, #0
 	beq .L_021E7468
 	mov r0, r4
@@ -6031,7 +6031,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	blx r2
 .L_021E71E8:
 	mov r0, #6
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r3, #0
 	str r3, [sp]
 	mov r4, #1
@@ -6081,7 +6081,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	ldr r2, [r2, #0x2c]
 	blx r2
 	mov r0, #0x13
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E72B4:
 	bl Comm_GatherMembers
@@ -6093,7 +6093,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	cmp r0, #0
 	beq .L_021E7468
 	mov r0, #0xe
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, #0x1c
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -6161,7 +6161,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	cmp r5, #0
 	bne .L_021E7468
 	mov r0, #0xf
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	b .L_021E7468
 .L_021E73DC:
 	ldr r0, [r1]
@@ -6177,7 +6177,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	mov r0, #1
 	str r2, [r1, #0x1c]
 	str r0, [r1, #0xc]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
@@ -6196,7 +6196,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	str r0, [r1, #0x1c]
 	mov r0, #1
 	str r2, [r1, #0xc]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
@@ -6205,7 +6205,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	ldr r0, ov01_data_021E74A4
 	ldr r0, [r0, #8]
 	bl func_0209A3F8
-	bl ov01_func_021E8F20
+	bl AvatarTradeWf_UpdateTasks
 	bl AvatarTradeWf_Draw
 	ldr r0, ov01_data_021E74A4
 	ldr r1, [r0, #0x1bc]
@@ -6344,7 +6344,7 @@ AvatarTradeWf_Draw2D: @ 0x021E7570
 	mov r3, #1
 	bl MsgPanel_Draw
 	ldr r0, ov01_data_021E7D78
-	bl ov01_func_021DD6A4
+	bl ItemTradeChoice_IsState8_9_13
 	cmp r0, #0
 	beq .L_021E75EC
 	ldr r0, ov01_data_021E7D6C
@@ -6368,7 +6368,7 @@ AvatarTradeWf_Draw2D: @ 0x021E7570
 	mov r1, r0
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E7D78
-	bl ov01_func_021DD6CC
+	bl ItemTradeChoice_IsState5
 	cmp r0, #0
 	beq .L_021E76F0
 	ldr r1, ov01_data_021E7D6C
@@ -6428,7 +6428,7 @@ AvatarTradeWf_Draw2D: @ 0x021E7570
 	bl Sprite_AddToDrawList
 .L_021E76F0:
 	ldr r0, ov01_data_021E7D78
-	bl ov01_func_021DD6A4
+	bl ItemTradeChoice_IsState8_9_13
 	cmp r0, #0
 	beq .L_021E7A54
 	ldr r0, ov01_data_021E7D64
@@ -7797,8 +7797,8 @@ ov01_data_021E8870: @ 0x021E8870
 ov01_data_021E8874: @ 0x021E8874
 	.word 0x021BA810
 
-	arm_func_start ov01_func_021E8878
-ov01_func_021E8878: @ 0x021E8878
+	arm_func_start AvatarTradeWf_InitWork
+AvatarTradeWf_InitWork: @ 0x021E8878
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021E88F0
@@ -8246,8 +8246,8 @@ ov01_data_021E8E2C: @ 0x021E8E2C
 ov01_data_021E8E30: @ 0x021E8E30
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_021E8E34
-ov01_func_021E8E34: @ 0x021E8E34
+	arm_func_start AvatarTradeWf_HandleWaitInput
+AvatarTradeWf_HandleWaitInput: @ 0x021E8E34
 	push {r4, lr}
 	ldr r0, ov01_data_021E8F14
 	ldr r1, ov01_data_021E8F18
@@ -8269,7 +8269,7 @@ ov01_func_021E8E34: @ 0x021E8E34
 	beq .L_021E8EB4
 	mov r0, #0x22
 	mov r1, #0xff
-	bl ov01_func_021E98F8
+	bl AvatarTradeWf_SendCmd
 	cmp r0, #0
 	beq .L_021E8EB4
 	ldr r0, [r4, #0x1c]
@@ -8277,7 +8277,7 @@ ov01_func_021E8E34: @ 0x021E8E34
 	movne r0, #0xc
 	strne r0, [r4, #0x1c]
 	mov r0, #4
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r0, #0x8f
 	bl Snd_PlaySe
 .L_021E8EB4:
@@ -8298,7 +8298,7 @@ ov01_func_021E8E34: @ 0x021E8E34
 	mov r0, #0x14
 	bl Snd_PlayStrm
 	mov r0, #0xd
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	ldr r0, ov01_data_021E8F1C
 	ldr r1, [r0, #8]
 	ldrb r0, [r1, #3]
@@ -8315,8 +8315,8 @@ ov01_data_021E8F18: @ 0x021E8F18
 ov01_data_021E8F1C: @ 0x021E8F1C
 	.word 0x02246010
 
-	arm_func_start ov01_func_021E8F20
-ov01_func_021E8F20: @ 0x021E8F20
+	arm_func_start AvatarTradeWf_UpdateTasks
+AvatarTradeWf_UpdateTasks: @ 0x021E8F20
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021E8FF4
@@ -8762,7 +8762,7 @@ Comm_GatherMembers: @ 0x021E9004
 	ldr r1, [r4, #8]
 	mov r0, #0x12
 	str r1, [sb, #4]
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov sl, #1
 	mov r4, #0x10000
 	ldr r8, ov01_data_021E98D8
@@ -8956,7 +8956,7 @@ Comm_GatherMembers: @ 0x021E9004
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_021E9828:
 	mov r0, #6
-	bl ov01_func_021E6404
+	bl AvatarTradeWf_SetState
 	mov r3, #0
 	str r3, [sp]
 	mov r4, #1
@@ -9056,8 +9056,8 @@ ov01_data_021E98F0: @ 0x021E98F0
 ov01_data_021E98F4: @ 0x021E98F4
 	.word 0x00009047
 
-	arm_func_start ov01_func_021E98F8
-ov01_func_021E98F8: @ 0x021E98F8
+	arm_func_start AvatarTradeWf_SendCmd
+AvatarTradeWf_SendCmd: @ 0x021E98F8
 	push {r4, r5, r6, lr}
 	ldr r2, ov01_data_021E9978
 	mov r6, r0
@@ -9094,8 +9094,8 @@ ov01_func_021E98F8: @ 0x021E98F8
 ov01_data_021E9978: @ 0x021E9978
 	.word 0x021BF238
 
-	arm_func_start ov01_func_021E997C
-ov01_func_021E997C: @ 0x021E997C
+	arm_func_start AvatarTradeWf_ReleaseSubScreen
+AvatarTradeWf_ReleaseSubScreen: @ 0x021E997C
 	push {r4, r5, r6, lr}
 	mov r6, #0
 	ldr r5, ov01_data_021E99D8
@@ -9128,8 +9128,8 @@ ov01_data_021E99D8: @ 0x021E99D8
 ov01_data_021E99DC: @ 0x021E99DC
 	.word 0x02246010
 
-	arm_func_start ov01_func_021E99E0
-ov01_func_021E99E0: @ 0x021E99E0
+	arm_func_start AvatarTradeWf_RestoreSubScreen
+AvatarTradeWf_RestoreSubScreen: @ 0x021E99E0
 	ldr ip, ov01_data_021E99EC
 	mov r0, #0
 	bx ip
@@ -9137,8 +9137,8 @@ ov01_func_021E99E0: @ 0x021E99E0
 ov01_data_021E99EC: @ 0x021E99EC
 	.word SceneAvatarTradeWf_LoadSubGfx
 
-	arm_func_start ov01_func_021E99F0
-ov01_func_021E99F0: @ 0x021E99F0
+	arm_func_start WfcConnect_SetState
+WfcConnect_SetState: @ 0x021E99F0
 	ldr r1, ov01_data_021E99FC
 	str r0, [r1, #0x188]
 	bx lr
@@ -9146,8 +9146,8 @@ ov01_func_021E99F0: @ 0x021E99F0
 ov01_data_021E99FC: @ 0x021E99FC
 	.word 0x0224654C
 
-	arm_func_start ov01_func_021E9A00
-ov01_func_021E9A00: @ 0x021E9A00
+	arm_func_start WfcConnect_OnCommError
+WfcConnect_OnCommError: @ 0x021E9A00
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r1
 	mov r6, r2
@@ -9161,7 +9161,7 @@ ov01_func_021E9A00: @ 0x021E9A00
 	ldr r1, ov01_data_021E9A68
 	mov r0, #0x13
 	ldr r4, [r1]
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x48]
@@ -9183,14 +9183,14 @@ ov01_data_021E9A68: @ 0x021E9A68
 ov01_data_021E9A6C: @ 0x021E9A6C
 	.word 0x02246614
 
-	arm_func_start ov01_func_021E9A70
-ov01_func_021E9A70: @ 0x021E9A70
+	arm_func_start WfcConnect_Func582B0Callback
+WfcConnect_Func582B0Callback: @ 0x021E9A70
 	push {r3, lr}
 	cmp r0, #1
 	cmpeq r1, #0
 	popne {r3, pc}
 	mov r0, #0x15
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	pop {r3, pc}
 
 	arm_func_start SceneWfcConnect_Enter
@@ -9269,7 +9269,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	mov r1, #1
 	str r1, [r0]
 	bl SceneWfcConnect_SetupGfx
-	bl ov01_func_021EBE70
+	bl WfcConnect_ClearTables
 	ldr r0, ov01_data_021E9BEC
 	ldr r1, ov01_data_021E9BF0
 	ldr r2, ov01_data_021E9BF4
@@ -9290,7 +9290,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	ldr r1, ov01_data_021E9BF8
 	str r0, [r1, #8]
 	mov r0, #0
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #3
 	mov r1, #0x2000
 	bl Bright_FadeToZero
@@ -9455,7 +9455,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	cmp r0, #0
 	bne .L_021E9D60
 	mov r0, #3
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021E9D60:
 	ldr r0, ov01_data_021EABA0
@@ -9551,7 +9551,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	ldrh r1, [r2]
 	ldr r1, [sp, #0xc]
 	strh r1, [r2]
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021E9ECC:
 	mov r0, #3
@@ -9575,11 +9575,11 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	ldr r0, [r0, #0x10]
 	bl Ov01Actor_SetAngleAndIdle
 	mov r0, #4
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021E9F24:
 	mov r0, #5
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021E9F30:
 	bl func_02057410
@@ -9595,7 +9595,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x28
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021E9F6C:
 	ldr r4, ov01_data_021EABBC
@@ -9604,7 +9604,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	cmp r0, #0
 	bne .L_021E9FB0
 	mov r0, #8
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9637,11 +9637,11 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	cmp r0, #0
 	beq .L_021EA004
 	mov r0, #0x1c
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA004:
 	mov r0, #0xa
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9666,7 +9666,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r0, [r1, #0xc]
 	mov r0, #1
 	str r2, [r1, #4]
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
@@ -9681,7 +9681,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #9
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9709,7 +9709,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r4, [sp, #4]
 	bl GridCursor_Init
 	mov r0, #0x1b
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -9729,7 +9729,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #0xb
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9757,7 +9757,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r4, [sp, #4]
 	bl GridCursor_Init
 	mov r0, #0xc
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -9800,7 +9800,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0xd
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA270:
 	cmp r4, #1
@@ -9822,7 +9822,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #6
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA2BC:
 	ldr r0, ov01_data_021EABB4
@@ -9833,7 +9833,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #0x25
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9853,7 +9853,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #0x26
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9873,7 +9873,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #0x27
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9893,7 +9893,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #0xe
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -9921,7 +9921,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r4, [sp, #4]
 	bl GridCursor_Init
 	mov r0, #0xf
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, r4
 	str r0, [sp]
 	mov r3, #1
@@ -9965,7 +9965,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	cmp r0, #0
 	bne .L_021EA4BC
 	mov r0, #0x1c
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA4D8:
 	cmp r4, #1
@@ -9987,7 +9987,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0xa
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA524:
 	ldr r0, ov01_data_021EABD0
@@ -10012,7 +10012,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #0x1c
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA580:
 	cmp r4, #1
@@ -10034,7 +10034,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #6
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA5CC:
 	ldr r0, ov01_data_021EABA0
@@ -10075,7 +10075,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x1d
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA664:
 	mov r0, #0
@@ -10088,7 +10088,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x28
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA694:
 	ldr r0, ov01_data_021EABB4
@@ -10099,7 +10099,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #6
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10130,7 +10130,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x19
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	add r0, r4, #0x1000
 	mov r1, #0
 	str r1, [r0, #0x2c8]
@@ -10148,7 +10148,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x22
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA778:
 	ldr r0, ov01_data_021EABB4
@@ -10166,7 +10166,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r4, [sp, #4]
 	bl GridCursor_Init
 	mov r0, #0x1e
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA7BC:
 	ldr r0, ov01_data_021EABB4
@@ -10186,7 +10186,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x1a
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA808:
 	ldr r0, ov01_data_021EABB4
@@ -10206,7 +10206,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x22
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA854:
 	ldr r0, ov01_data_021EABB4
@@ -10226,7 +10226,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x23
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA8A0:
 	ldr r0, ov01_data_021EABB4
@@ -10246,7 +10246,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x24
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA8EC:
 	ldr r0, ov01_data_021EABB4
@@ -10275,7 +10275,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r4, [sp, #4]
 	bl GridCursor_Init
 	mov r0, #0x1e
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA95C:
 	ldr r0, ov01_data_021EABA0
@@ -10298,11 +10298,11 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	cmp r1, r0
 	bne .L_021EA9B4
 	mov r0, #0x17
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA9B4:
 	mov r0, #0x20
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EA9C0:
 	ldr r0, ov01_data_021EABA0
@@ -10352,7 +10352,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	ldr r2, [r2, #0x2c]
 	blx r2
 	mov r0, #0x16
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EAA84:
 	ldr r0, ov01_data_021EABA0
@@ -10374,7 +10374,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r3, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x17
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EAAD8:
 	mov r0, #0xf
@@ -10383,13 +10383,13 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	ldr r3, [r1, #0x10]
 	ldr r0, ov01_data_021EAC30
 	mov r1, #0
-	bl ov01_func_021DBD60
+	bl LobbyWalkTask_Start
 	mov r0, #0x18
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EAB00:
 	ldr r0, ov01_data_021EAC30
-	bl ov01_func_021DBDC4
+	bl LobbyWalkTask_Update
 	ldr r1, ov01_data_021EABA4
 	ldr r0, [r1, #0x8c]
 	cmp r0, #0
@@ -10399,7 +10399,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	str r0, [r1, #0xc]
 	mov r0, #1
 	str r2, [r1, #4]
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
@@ -10443,10 +10443,10 @@ ov01_data_021EABA4: @ 0x021EABA4
 	.word 0x0224654C
 	.global ov01_data_021EABA8
 ov01_data_021EABA8: @ 0x021EABA8
-	.word ov01_func_021E9A00
+	.word WfcConnect_OnCommError
 	.global ov01_data_021EABAC
 ov01_data_021EABAC: @ 0x021EABAC
-	.word ov01_func_021E9A70
+	.word WfcConnect_Func582B0Callback
 	.global ov01_data_021EABB0
 ov01_data_021EABB0: @ 0x021EABB0
 	.word 0x04000208
@@ -10568,7 +10568,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	mov r1, #0
 	str r1, [r0, #0x1a4]
 	mov r0, #0x10
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	ldr r0, [r5, #0x1c]
 	cmp r0, #0xa
 	movne r0, #0xa
@@ -10605,7 +10605,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	str r4, [sp, #4]
 	bl GridCursor_Init
 	mov r0, #0x1e
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EAD08:
 	ldr r0, ov01_data_021EABA0
@@ -10614,7 +10614,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	cmp r0, #0
 	bne .L_021EAF34
 	mov r0, #0x12
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1
@@ -10656,7 +10656,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	str r0, [r1, #0xc]
 	mov r0, #1
 	str r2, [r1, #4]
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
@@ -10688,11 +10688,11 @@ ov01_data_021EAC38: @ 0x021EAC38
 	str r4, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 	mov r0, #0x14
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EAE44:
 	mov r0, #0x21
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EAE50:
 	ldr r0, ov01_data_021EABA0
@@ -10724,7 +10724,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #0x21
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021EAEC8:
 	ldr r1, ov01_data_021EABA0
@@ -10750,7 +10750,7 @@ ov01_data_021EAC38: @ 0x021EAC38
 	str r0, [r1, #0xc]
 	mov r0, #1
 	str r2, [r1, #4]
-	bl ov01_func_021E99F0
+	bl WfcConnect_SetState
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000

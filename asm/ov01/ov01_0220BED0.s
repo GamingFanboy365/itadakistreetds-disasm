@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_0220BED0
-ov01_func_0220BED0: @ 0x0220BED0
+	arm_func_start ColleBgm_SetupGfx
+ColleBgm_SetupGfx: @ 0x0220BED0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x54
 	mov r2, #1
@@ -30,7 +30,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	ldr r1, [sl, #0x10]
 	mov r0, sl
 	mov r3, #0x28
-	bl ov01_func_021D9394
+	bl ColleOther_CopyBgRect
 	ldr r1, ov01_data_0220C1A4
 	mov r0, #1
 	str r1, [sp]
@@ -45,7 +45,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	mov r0, sl
 	mov r2, #0
 	mov r3, #0x37
-	bl ov01_func_021D9394
+	bl ColleOther_CopyBgRect
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #2
@@ -188,7 +188,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	add r1, sl, #0x400
 	mov r2, #0
 	strh r2, [r1, #0x9c]
-	bl ov01_func_0220C714
+	bl ColleBgm_InitListSprites
 	add sp, sp, #0x54
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_0220C1A0
@@ -233,7 +233,7 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	ldr r0, [sl, #0x2e0]
 	bl MsgWin_Draw
 	mov r0, sl
-	bl ov01_func_0220C804
+	bl ColleBgm_UpdateList
 	ldr r0, ov01_data_0220C410
 	ldrh r0, [r0, #2]
 	tst r0, #1
@@ -250,7 +250,7 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	mov r1, #1
 	bl SpriteObj_SetVisible
 	mov r0, sl
-	bl ov01_func_0220CB28
+	bl ColleBgm_GetScrollEnd
 	cmp r0, #1
 	beq .L_0220C278
 	cmp r0, #2
@@ -366,7 +366,7 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	mov r0, sl
 	mov r1, #0x10000
 	mov r2, #0x40000
-	bl ov01_func_0220C87C
+	bl ColleBgm_DrawList
 	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_0220C408
@@ -388,8 +388,8 @@ ov01_data_0220C418: @ 0x0220C418
 ov01_data_0220C41C: @ 0x0220C41C
 	.word 0x020D3020
 
-	arm_func_start ov01_func_0220C420
-ov01_func_0220C420: @ 0x0220C420
+	arm_func_start ColleBgm_LoadMainBgScreens
+ColleBgm_LoadMainBgScreens: @ 0x0220C420
 	push {r3, lr}
 	ldr r0, ov01_data_0220C464
 	mov r1, #0x4000
@@ -420,11 +420,11 @@ ov01_data_0220C46C: @ 0x0220C46C
 ov01_data_0220C470: @ 0x0220C470
 	.word 0x021A3140
 
-	arm_func_start ov01_func_0220C474
-ov01_func_0220C474: @ 0x0220C474
+	arm_func_start ColleBgm_FreeGfx
+ColleBgm_FreeGfx: @ 0x0220C474
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_0220CA00
+	bl ColleBgm_FreeData
 	ldr r0, [r4, #0x2e0]
 	mov r1, #0
 	str r1, [r0, #0x20]
@@ -437,16 +437,16 @@ ov01_func_0220C474: @ 0x0220C474
 	bl Mem_FreeThunk
 	pop {r4, pc}
 
-	arm_func_start ov01_func_0220C4AC
-ov01_func_0220C4AC: @ 0x0220C4AC
+	arm_func_start ColleBgm_InitTextsTail
+ColleBgm_InitTextsTail: @ 0x0220C4AC
 	ldr ip, ov01_data_0220C4B4
 	bx ip
 	.global ov01_data_0220C4B4
 ov01_data_0220C4B4: @ 0x0220C4B4
-	.word ov01_func_0220C538
+	.word ColleBgm_InitTitleTexts
 
-	arm_func_start ov01_func_0220C4B8
-ov01_func_0220C4B8: @ 0x0220C4B8
+	arm_func_start ColleBgm_DrawSub
+ColleBgm_DrawSub: @ 0x0220C4B8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov01_data_0220C4F4
@@ -459,15 +459,15 @@ ov01_func_0220C4B8: @ 0x0220C4B8
 	mov r0, r4
 	mov r1, #0x10000
 	mov r2, #0x29000
-	bl ov01_func_0220C648
+	bl ColleBgm_DrawSubSprites
 	bl Sprite_WriteOamAllLists
 	pop {r4, pc}
 	.global ov01_data_0220C4F4
 ov01_data_0220C4F4: @ 0x0220C4F4
 	.word 0x020D3420
 
-	arm_func_start ov01_func_0220C4F8
-ov01_func_0220C4F8: @ 0x0220C4F8
+	arm_func_start ColleBgm_LoadSubBgScreens
+ColleBgm_LoadSubBgScreens: @ 0x0220C4F8
 	push {r3, lr}
 	ldr r0, ov01_data_0220C52C
 	mov r1, #0x4000
@@ -492,8 +492,8 @@ ov01_data_0220C530: @ 0x0220C530
 ov01_func_0220C534: @ 0x0220C534
 	bx lr
 
-	arm_func_start ov01_func_0220C538
-ov01_func_0220C538: @ 0x0220C538
+	arm_func_start ColleBgm_InitTitleTexts
+ColleBgm_InitTitleTexts: @ 0x0220C538
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov r8, #0
@@ -530,8 +530,8 @@ ov01_func_0220C538: @ 0x0220C538
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov01_func_0220C5C0
-ov01_func_0220C5C0: @ 0x0220C5C0
+	arm_func_start ColleBgm_SetTitleTexts
+ColleBgm_SetTitleTexts: @ 0x0220C5C0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xb4
 	mov sl, r0
@@ -573,8 +573,8 @@ ov01_data_0220C640: @ 0x0220C640
 ov01_data_0220C644: @ 0x0220C644
 	.word 0x0000C12B
 
-	arm_func_start ov01_func_0220C648
-ov01_func_0220C648: @ 0x0220C648
+	arm_func_start ColleBgm_DrawSubSprites
+ColleBgm_DrawSubSprites: @ 0x0220C648
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r4, [sl, #0x370]
@@ -635,8 +635,8 @@ ov01_data_0220C70C: @ 0x0220C70C
 ov01_data_0220C710: @ 0x0220C710
 	.word 0x0000C12B
 
-	arm_func_start ov01_func_0220C714
-ov01_func_0220C714: @ 0x0220C714
+	arm_func_start ColleBgm_InitListSprites
+ColleBgm_InitListSprites: @ 0x0220C714
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -701,11 +701,11 @@ ov01_func_0220C714: @ 0x0220C714
 ov01_data_0220C800: @ 0x0220C800
 	.word 0x02240298
 
-	arm_func_start ov01_func_0220C804
-ov01_func_0220C804: @ 0x0220C804
+	arm_func_start ColleBgm_UpdateList
+ColleBgm_UpdateList: @ 0x0220C804
 	push {r3, r4, r5, lr}
 	mov r4, r0
-	bl ov01_func_0220CA24
+	bl ColleBgm_MoveCursor
 	mov r5, r0
 	cmp r5, #1
 	cmpne r5, #2
@@ -720,7 +720,7 @@ ov01_func_0220C804: @ 0x0220C804
 	mov r0, r4
 	bic r2, r2, #4
 	strh r2, [r1, #0x9c]
-	bl ov01_func_0220C5C0
+	bl ColleBgm_SetTitleTexts
 .L_0220C848:
 	cmp r5, #2
 	beq .L_0220C860
@@ -734,11 +734,11 @@ ov01_func_0220C804: @ 0x0220C804
 	mov r0, r4
 	bic r2, r2, #2
 	strh r2, [r1, #0x9c]
-	bl ov01_func_0220C964
+	bl ColleBgm_SetListNumbers
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_0220C87C
-ov01_func_0220C87C: @ 0x0220C87C
+	arm_func_start ColleBgm_DrawList
+ColleBgm_DrawList: @ 0x0220C87C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov fp, #0
 	mov sl, r0
@@ -803,8 +803,8 @@ ov01_func_0220C87C: @ 0x0220C87C
 	blt .L_0220C8A0
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov01_func_0220C964
-ov01_func_0220C964: @ 0x0220C964
+	arm_func_start ColleBgm_SetListNumbers
+ColleBgm_SetListNumbers: @ 0x0220C964
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x10
 	mov sb, r0
@@ -849,8 +849,8 @@ ov01_func_0220C964: @ 0x0220C964
 ov01_data_0220C9FC: @ 0x0220C9FC
 	.word 0x022402C8
 
-	arm_func_start ov01_func_0220CA00
-ov01_func_0220CA00: @ 0x0220CA00
+	arm_func_start ColleBgm_FreeData
+ColleBgm_FreeData: @ 0x0220CA00
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x498]
@@ -861,8 +861,8 @@ ov01_func_0220CA00: @ 0x0220CA00
 	str r0, [r4, #0x498]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_0220CA24
-ov01_func_0220CA24: @ 0x0220CA24
+	arm_func_start ColleBgm_MoveCursor
+ColleBgm_MoveCursor: @ 0x0220CA24
 	push {r3, r4, r5, lr}
 	ldr r1, ov01_data_0220CB24
 	mov r2, #0
@@ -936,8 +936,8 @@ ov01_func_0220CA24: @ 0x0220CA24
 ov01_data_0220CB24: @ 0x0220CB24
 	.word 0x0219C6E0
 
-	arm_func_start ov01_func_0220CB28
-ov01_func_0220CB28: @ 0x0220CB28
+	arm_func_start ColleBgm_GetScrollEnd
+ColleBgm_GetScrollEnd: @ 0x0220CB28
 	ldr r0, [r0, #0x374]
 	cmp r0, #0
 	movle r0, #1
@@ -1014,9 +1014,9 @@ ColleBgm_Init: @ 0x0220CBDC
 	mov r0, r4
 	bl ColleOther_LoadSubGfx
 	mov r0, r4
-	bl ov01_func_0220BED0
+	bl ColleBgm_SetupGfx
 	mov r0, r4
-	bl ov01_func_0220C4AC
+	bl ColleBgm_InitTextsTail
 	pop {r4, pc}
 	.global ov01_data_0220CC28
 ov01_data_0220CC28: @ 0x0220CC28
@@ -1034,7 +1034,7 @@ ColleBgm_Update: @ 0x0220CC2C
 	mov r0, r4
 	bl ColleBgm_HandleInput
 	mov r0, r4
-	bl ov01_func_0220C4B8
+	bl ColleBgm_DrawSub
 	ldr r0, ov01_data_0220CC70
 	ldrh r0, [r0, #2]
 	tst r0, #2
@@ -1053,9 +1053,9 @@ ColleBgm_Callback8: @ 0x0220CC74
 	mov r0, r4
 	bl ov01_func_021D92B0
 	mov r0, r4
-	bl ov01_func_0220C420
+	bl ColleBgm_LoadMainBgScreens
 	mov r0, r4
-	bl ov01_func_0220C4F8
+	bl ColleBgm_LoadSubBgScreens
 	pop {r4, pc}
 
 	arm_func_start ColleBgm_Exit
@@ -1068,7 +1068,7 @@ ColleBgm_Exit: @ 0x0220CC9C
 	mov r0, r4
 	bl ColleOther_ReleaseGfx
 	mov r0, r4
-	bl ov01_func_0220C474
+	bl ColleBgm_FreeGfx
 	mov r0, r4
 	bl ov01_func_0220C534
 	mov r0, #0x24
@@ -1350,13 +1350,13 @@ SceneScore1_Update: @ 0x0220CFA8
 .L_0220D024:
 	b .L_0220D040
 .L_0220D028:
-	bl ov01_func_0220F05C
+	bl Score1_UpdateState0
 	b .L_0220D058
 .L_0220D030:
-	bl ov01_func_0220F1F0
+	bl Score1_UpdateState1
 	b .L_0220D058
 .L_0220D038:
-	bl ov01_func_0220F438
+	bl Score1_UpdateState2
 	b .L_0220D058
 .L_0220D040:
 	mov r0, #3
@@ -1381,13 +1381,13 @@ SceneScore1_Update: @ 0x0220CFA8
 .L_0220D078:
 	b .L_0220D07C
 .L_0220D07C:
-	bl ov01_func_0220D3DC
+	bl Score1_DrawState0
 	pop {r3, pc}
 .L_0220D084:
-	bl ov01_func_0220D7FC
+	bl Score1_DrawState1
 	pop {r3, pc}
 .L_0220D08C:
-	bl ov01_func_0220DC9C
+	bl Score1_DrawState2
 	pop {r3, pc}
 	.global ov01_data_0220D094
 ov01_data_0220D094: @ 0x0220D094
@@ -1666,8 +1666,8 @@ ov01_data_0220D3D4: @ 0x0220D3D4
 ov01_data_0220D3D8: @ 0x0220D3D8
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_0220D3DC
-ov01_func_0220D3DC: @ 0x0220D3DC
+	arm_func_start Score1_DrawState0
+Score1_DrawState0: @ 0x0220D3DC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov01_data_0220D7BC
@@ -1987,8 +1987,8 @@ ov01_data_0220D7F4: @ 0x0220D7F4
 ov01_data_0220D7F8: @ 0x0220D7F8
 	.word 0x020D3420
 
-	arm_func_start ov01_func_0220D7FC
-ov01_func_0220D7FC: @ 0x0220D7FC
+	arm_func_start Score1_DrawState1
+Score1_DrawState1: @ 0x0220D7FC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	bl G3X_Reset
@@ -2312,8 +2312,8 @@ ov01_data_0220DC94: @ 0x0220DC94
 ov01_data_0220DC98: @ 0x0220DC98
 	.word 0x0224ADFC
 
-	arm_func_start ov01_func_0220DC9C
-ov01_func_0220DC9C: @ 0x0220DC9C
+	arm_func_start Score1_DrawState2
+Score1_DrawState2: @ 0x0220DC9C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov01_data_0220E0D0
@@ -3337,7 +3337,7 @@ SceneScore1_LoadSubGfx: @ 0x0220E980
 	bl SpritePool_PushMark
 	ldr r1, ov01_data_0220EB78
 	str r0, [r1, #0x234]
-	bl ov01_func_0220F8AC
+	bl Score1_LoadTrophySprite
 	mov r0, #0xc
 	str r0, [sp]
 	mov r0, #6
@@ -3496,8 +3496,8 @@ ov01_data_0220EC80: @ 0x0220EC80
 ov01_data_0220EC84: @ 0x0220EC84
 	.word 0x0224AC0C
 
-	arm_func_start ov01_func_0220EC88
-ov01_func_0220EC88: @ 0x0220EC88
+	arm_func_start Score1_FindNeighbor
+Score1_FindNeighbor: @ 0x0220EC88
 	push {r3, lr}
 	ldr r3, ov01_data_0220F048
 	ldr ip, ov01_data_0220F04C
@@ -3783,8 +3783,8 @@ ov01_data_0220F054: @ 0x0220F054
 ov01_data_0220F058: @ 0x0220F058
 	.word 0x0224AC0C
 
-	arm_func_start ov01_func_0220F05C
-ov01_func_0220F05C: @ 0x0220F05C
+	arm_func_start Score1_UpdateState0
+Score1_UpdateState0: @ 0x0220F05C
 	push {r4, lr}
 	ldr r0, ov01_data_0220F1D4
 	bl TaskList_Update
@@ -3796,7 +3796,7 @@ ov01_func_0220F05C: @ 0x0220F05C
 	beq .L_0220F094
 	mov r1, r4
 	mov r0, #0
-	bl ov01_func_0220EC88
+	bl Score1_FindNeighbor
 	ldr r1, ov01_data_0220F1DC
 	strh r0, [r1, #0xdc]
 .L_0220F094:
@@ -3807,7 +3807,7 @@ ov01_func_0220F05C: @ 0x0220F05C
 	ldr r1, ov01_data_0220F1DC
 	mov r0, #1
 	ldrh r1, [r1, #0xdc]
-	bl ov01_func_0220EC88
+	bl Score1_FindNeighbor
 	ldr r1, ov01_data_0220F1DC
 	strh r0, [r1, #0xdc]
 .L_0220F0BC:
@@ -3818,7 +3818,7 @@ ov01_func_0220F05C: @ 0x0220F05C
 	ldr r1, ov01_data_0220F1DC
 	mov r0, #2
 	ldrh r1, [r1, #0xdc]
-	bl ov01_func_0220EC88
+	bl Score1_FindNeighbor
 	ldr r1, ov01_data_0220F1DC
 	strh r0, [r1, #0xdc]
 .L_0220F0E4:
@@ -3829,7 +3829,7 @@ ov01_func_0220F05C: @ 0x0220F05C
 	ldr r1, ov01_data_0220F1DC
 	mov r0, #3
 	ldrh r1, [r1, #0xdc]
-	bl ov01_func_0220EC88
+	bl Score1_FindNeighbor
 	ldr r1, ov01_data_0220F1DC
 	strh r0, [r1, #0xdc]
 .L_0220F10C:
@@ -3846,7 +3846,7 @@ ov01_func_0220F05C: @ 0x0220F05C
 	lsl r2, r2, #1
 	ldrh r1, [r1, r2]
 	strh r1, [r0, #0x68]
-	bl ov01_func_02210808
+	bl Score1_ReloadActor
 .L_0220F144:
 	ldr r0, ov01_data_0220F1D8
 	ldrh r0, [r0, #2]
@@ -3868,7 +3868,7 @@ ov01_func_0220F05C: @ 0x0220F05C
 	ldr r0, ov01_data_0220F1EC
 	mov r1, #1
 	str r1, [r0, #0x1f0]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	pop {r4, pc}
 .L_0220F19C:
 	mov r0, #0x94
@@ -3908,8 +3908,8 @@ ov01_data_0220F1E8: @ 0x0220F1E8
 ov01_data_0220F1EC: @ 0x0220F1EC
 	.word 0x0224AC0C
 
-	arm_func_start ov01_func_0220F1F0
-ov01_func_0220F1F0: @ 0x0220F1F0
+	arm_func_start Score1_UpdateState1
+Score1_UpdateState1: @ 0x0220F1F0
 	push {r3, lr}
 	ldr r0, ov01_data_0220F420
 	ldrh r1, [r0, #0x6a]
@@ -3950,7 +3950,7 @@ ov01_func_0220F1F0: @ 0x0220F1F0
 	popne {r3, pc}
 	mov r1, #2
 	str r1, [r0, #0x1f0]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	pop {r3, pc}
 .L_0220F290:
 	ldr r0, ov01_data_0220F428
@@ -4006,7 +4006,7 @@ ov01_func_0220F1F0: @ 0x0220F1F0
 	bne .L_0220F32C
 	ldr r0, ov01_data_0220F42C
 	strh r3, [r0, #0xdc]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	ldr r0, ov01_data_0220F42C
 	ldr r1, ov01_data_0220F434
 	ldrh r2, [r0, #0xdc]
@@ -4014,7 +4014,7 @@ ov01_func_0220F1F0: @ 0x0220F1F0
 	lsl r2, r2, #1
 	ldrh r1, [r1, r2]
 	strh r1, [r0, #0x68]
-	bl ov01_func_02210808
+	bl Score1_ReloadActor
 	pop {r3, pc}
 .L_0220F380:
 	tst r0, #0x400
@@ -4039,7 +4039,7 @@ ov01_func_0220F1F0: @ 0x0220F1F0
 	bne .L_0220F3AC
 	ldr r0, ov01_data_0220F42C
 	strh r3, [r0, #0xdc]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	ldr r0, ov01_data_0220F42C
 	ldr r1, ov01_data_0220F434
 	ldrh r2, [r0, #0xdc]
@@ -4047,7 +4047,7 @@ ov01_func_0220F1F0: @ 0x0220F1F0
 	lsl r2, r2, #1
 	ldrh r1, [r1, r2]
 	strh r1, [r0, #0x68]
-	bl ov01_func_02210808
+	bl Score1_ReloadActor
 	pop {r3, pc}
 .L_0220F3FC:
 	tst r0, #2
@@ -4057,7 +4057,7 @@ ov01_func_0220F1F0: @ 0x0220F1F0
 	ldr r0, ov01_data_0220F424
 	mov r1, #0
 	str r1, [r0, #0x1f0]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	pop {r3, pc}
 	.global ov01_data_0220F420
 ov01_data_0220F420: @ 0x0220F420
@@ -4078,8 +4078,8 @@ ov01_data_0220F430: @ 0x0220F430
 ov01_data_0220F434: @ 0x0220F434
 	.word 0x02237242
 
-	arm_func_start ov01_func_0220F438
-ov01_func_0220F438: @ 0x0220F438
+	arm_func_start Score1_UpdateState2
+Score1_UpdateState2: @ 0x0220F438
 	push {r3, r4, r5, lr}
 	ldr r0, ov01_data_0220F870
 	bl TaskList_Update
@@ -4122,7 +4122,7 @@ ov01_func_0220F438: @ 0x0220F438
 	popne {r3, r4, r5, pc}
 	mov r1, #1
 	str r1, [r0, #0x1f0]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	pop {r3, r4, r5, pc}
 .L_0220F4E0:
 	ldr lr, ov01_data_0220F87C
@@ -4215,7 +4215,7 @@ ov01_func_0220F438: @ 0x0220F438
 	beq .L_0220F6E8
 	mov r0, #0x93
 	bl Snd_PlaySe
-	bl ov01_func_0220F8AC
+	bl Score1_LoadTrophySprite
 	ldr r1, ov01_data_0220F880
 	ldr r0, ov01_data_0220F888
 	ldrh r3, [r1, #0xde]
@@ -4316,7 +4316,7 @@ ov01_func_0220F438: @ 0x0220F438
 	bne .L_0220F77C
 	ldr r0, ov01_data_0220F880
 	strh r3, [r0, #0xdc]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	ldr r0, ov01_data_0220F880
 	ldr r1, ov01_data_0220F8A8
 	ldrh r2, [r0, #0xdc]
@@ -4324,7 +4324,7 @@ ov01_func_0220F438: @ 0x0220F438
 	lsl r2, r2, #1
 	ldrh r1, [r1, r2]
 	strh r1, [r0, #0x68]
-	bl ov01_func_02210808
+	bl Score1_ReloadActor
 	pop {r3, r4, r5, pc}
 .L_0220F7D0:
 	tst r0, #0x400
@@ -4349,7 +4349,7 @@ ov01_func_0220F438: @ 0x0220F438
 	bne .L_0220F7FC
 	ldr r0, ov01_data_0220F880
 	strh r3, [r0, #0xdc]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	ldr r0, ov01_data_0220F880
 	ldr r1, ov01_data_0220F8A8
 	ldrh r2, [r0, #0xdc]
@@ -4357,7 +4357,7 @@ ov01_func_0220F438: @ 0x0220F438
 	lsl r2, r2, #1
 	ldrh r1, [r1, r2]
 	strh r1, [r0, #0x68]
-	bl ov01_func_02210808
+	bl Score1_ReloadActor
 	pop {r3, r4, r5, pc}
 .L_0220F84C:
 	tst r0, #2
@@ -4367,7 +4367,7 @@ ov01_func_0220F438: @ 0x0220F438
 	ldr r0, ov01_data_0220F878
 	mov r1, #0
 	str r1, [r0, #0x1f0]
-	bl ov01_func_0220FAA4
+	bl Score1_RebuildScreen
 	pop {r3, r4, r5, pc}
 	.global ov01_data_0220F870
 ov01_data_0220F870: @ 0x0220F870
@@ -4415,8 +4415,8 @@ ov01_data_0220F8A4: @ 0x0220F8A4
 ov01_data_0220F8A8: @ 0x0220F8A8
 	.word 0x02237242
 
-	arm_func_start ov01_func_0220F8AC
-ov01_func_0220F8AC: @ 0x0220F8AC
+	arm_func_start Score1_LoadTrophySprite
+Score1_LoadTrophySprite: @ 0x0220F8AC
 	push {r4, r5, lr}
 	sub sp, sp, #0xfc
 	ldr r0, ov01_data_0220FA78
@@ -4572,8 +4572,8 @@ ov01_data_0220FA9C: @ 0x0220FA9C
 ov01_data_0220FAA0: @ 0x0220FAA0
 	.word 0x02240968
 
-	arm_func_start ov01_func_0220FAA4
-ov01_func_0220FAA4: @ 0x0220FAA4
+	arm_func_start Score1_RebuildScreen
+Score1_RebuildScreen: @ 0x0220FAA4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	ldr r1, ov01_data_02210750
@@ -5212,7 +5212,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #0
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107D8
 	mov r1, #0
@@ -5220,7 +5220,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #1
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107DC
 	mov r1, #0
@@ -5228,7 +5228,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #2
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107E0
 	mov r1, #0
@@ -5236,7 +5236,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #3
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107E4
 	mov r1, #0
@@ -5244,7 +5244,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #4
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107E8
 	mov r1, #0
@@ -5252,7 +5252,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #5
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107EC
 	mov r1, #0
@@ -5260,7 +5260,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #6
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107F0
 	mov r1, #0
@@ -5268,7 +5268,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	ldr r0, ov01_data_022107A8
 	mov r1, #7
 	ldrh r0, [r0, #0xdc]
-	bl ov01_func_02210880
+	bl Score1_GetCharaRank
 	mov r2, r0
 	ldr r0, ov01_data_022107F4
 	mov r1, #0
@@ -5396,7 +5396,7 @@ ov01_func_0220FAA4: @ 0x0220FAA4
 	cmp r7, #0x14
 	add r8, r8, #3
 	blt .L_022106D0
-	bl ov01_func_0220F8AC
+	bl Score1_LoadTrophySprite
 	ldr r1, ov01_data_022107A8
 	ldr r0, ov01_data_02210804
 	ldrh r3, [r1, #0xde]
@@ -5548,8 +5548,8 @@ ov01_data_02210800: @ 0x02210800
 ov01_data_02210804: @ 0x02210804
 	.word 0x0224AC8C
 
-	arm_func_start ov01_func_02210808
-ov01_func_02210808: @ 0x02210808
+	arm_func_start Score1_ReloadActor
+Score1_ReloadActor: @ 0x02210808
 	push {r4, lr}
 	ldr r0, ov01_data_02210878
 	ldr r4, [r0, #0x240]
@@ -5588,8 +5588,8 @@ ov01_data_02210878: @ 0x02210878
 ov01_data_0221087C: @ 0x0221087C
 	.word 0x0224B30C
 
-	arm_func_start ov01_func_02210880
-ov01_func_02210880: @ 0x02210880
+	arm_func_start Score1_GetCharaRank
+Score1_GetCharaRank: @ 0x02210880
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xb8
 	mov r5, r0
@@ -5692,7 +5692,7 @@ ov01_func_02210880: @ 0x02210880
 	blt .L_0221095C
 	add r0, sp, #0
 	add r1, sp, #0x5c
-	bl ov01_func_022109F8
+	bl Score1_AssignRanks
 	mov r3, #0
 	add r1, sp, #0x2e
 .L_022109C4:
@@ -5713,8 +5713,8 @@ ov01_func_02210880: @ 0x02210880
 ov01_data_022109F4: @ 0x022109F4
 	.word 0x021BBE90
 
-	arm_func_start ov01_func_022109F8
-ov01_func_022109F8: @ 0x022109F8
+	arm_func_start Score1_AssignRanks
+Score1_AssignRanks: @ 0x022109F8
 	push {r3, r4, r5, lr}
 	mov r5, #0
 	mov r4, #1
@@ -5752,8 +5752,8 @@ ov01_func_022109F8: @ 0x022109F8
 	blt .L_02210A10
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_02210A78
-ov01_func_02210A78: @ 0x02210A78
+	arm_func_start Score1Work_Destruct
+Score1Work_Destruct: @ 0x02210A78
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x54
@@ -6014,19 +6014,19 @@ SceneScore2_Update: @ 0x02210CE8
 .L_02210D84:
 	b .L_02210DB0
 .L_02210D88:
-	bl ov01_func_02213D88
+	bl Score2_UpdateState0
 	b .L_02210DD0
 .L_02210D90:
-	bl ov01_func_02213F38
+	bl Score2_UpdateStates1_2
 	b .L_02210DD0
 .L_02210D98:
-	bl ov01_func_02214454
+	bl Score2_UpdateStates3_4_7_8
 	b .L_02210DD0
 .L_02210DA0:
-	bl ov01_func_0221461C
+	bl Score2_UpdateStates5_6
 	b .L_02210DD0
 .L_02210DA8:
-	bl ov01_func_02214AE4
+	bl Score2_UpdateStates9_10
 	b .L_02210DD0
 .L_02210DB0:
 	mov r0, #3
@@ -6070,19 +6070,19 @@ SceneScore2_Update: @ 0x02210CE8
 .L_02210E10:
 	b .L_02210E14
 .L_02210E14:
-	bl ov01_func_02211300
+	bl Score2_DrawState0
 	pop {r3, pc}
 .L_02210E1C:
-	bl ov01_func_02211624
+	bl Score2_DrawStates1_2
 	pop {r3, pc}
 .L_02210E24:
-	bl ov01_func_02212274
+	bl Score2_DrawStates3_4_7_8
 	pop {r3, pc}
 .L_02210E2C:
-	bl ov01_func_02212674
+	bl Score2_DrawStates5_6
 	pop {r3, pc}
 .L_02210E34:
-	bl ov01_func_02212F1C
+	bl Score2_DrawStates9_10
 	pop {r3, pc}
 	.global ov01_data_02210E3C
 ov01_data_02210E3C: @ 0x02210E3C
@@ -6465,8 +6465,8 @@ ov01_data_022112F8: @ 0x022112F8
 ov01_data_022112FC: @ 0x022112FC
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_02211300
-ov01_func_02211300: @ 0x02211300
+	arm_func_start Score2_DrawState0
+Score2_DrawState0: @ 0x02211300
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_022115FC
 	bl TaskList_Draw
@@ -6704,8 +6704,8 @@ ov01_data_0221161C: @ 0x0221161C
 ov01_data_02211620: @ 0x02211620
 	.word 0x020D3020
 
-	arm_func_start ov01_func_02211624
-ov01_func_02211624: @ 0x02211624
+	arm_func_start Score2_DrawStates1_2
+Score2_DrawStates1_2: @ 0x02211624
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_0221223C
 	ldr r1, ov01_data_02212240
@@ -7598,8 +7598,8 @@ ov01_data_0221226C: @ 0x0221226C
 ov01_data_02212270: @ 0x02212270
 	.word 0x020D3020
 
-	arm_func_start ov01_func_02212274
-ov01_func_02212274: @ 0x02212274
+	arm_func_start Score2_DrawStates3_4_7_8
+Score2_DrawStates3_4_7_8: @ 0x02212274
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_02212654
 	ldr r1, ov01_data_02212658
@@ -7891,8 +7891,8 @@ ov01_data_0221266C: @ 0x0221266C
 ov01_data_02212670: @ 0x02212670
 	.word 0x020D3020
 
-	arm_func_start ov01_func_02212674
-ov01_func_02212674: @ 0x02212674
+	arm_func_start Score2_DrawStates5_6
+Score2_DrawStates5_6: @ 0x02212674
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_02212EE8
 	ldr r1, ov01_data_02212EEC
@@ -8522,8 +8522,8 @@ ov01_data_02212F14: @ 0x02212F14
 ov01_data_02212F18: @ 0x02212F18
 	.word 0x020D3020
 
-	arm_func_start ov01_func_02212F1C
-ov01_func_02212F1C: @ 0x02212F1C
+	arm_func_start Score2_DrawStates9_10
+Score2_DrawStates9_10: @ 0x02212F1C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_02213604
 	ldr r1, ov01_data_02213608
@@ -9614,8 +9614,8 @@ ov01_data_02213D80: @ 0x02213D80
 ov01_data_02213D84: @ 0x02213D84
 	.word 0x00003073
 
-	arm_func_start ov01_func_02213D88
-ov01_func_02213D88: @ 0x02213D88
+	arm_func_start Score2_UpdateState0
+Score2_UpdateState0: @ 0x02213D88
 	push {r3, lr}
 	ldr r0, ov01_data_02213F20
 	bl TaskList_Update
@@ -9711,7 +9711,7 @@ ov01_func_02213D88: @ 0x02213D88
 	ldr r0, ov01_data_02213F30
 	add r1, r1, #1
 	str r1, [r0, #0x30]
-	bl ov01_func_02214F54
+	bl Score2_RebuildScreen
 	ldr r0, ov01_data_02213F34
 	bl PalAnim_Stop
 	pop {r3, pc}
