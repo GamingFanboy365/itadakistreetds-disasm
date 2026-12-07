@@ -5,8 +5,8 @@
 	.section .ov02, "ax"
 
 
-	arm_func_start ov02_func_021D2998
-ov02_func_021D2998: @ 0x021D2998
+	arm_func_start Result_DrawPage7
+Result_DrawPage7: @ 0x021D2998
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov02_data_021D2D54
 	mov r2, #0x20
@@ -291,8 +291,8 @@ ov02_data_021D2D70: @ 0x021D2D70
 ov02_data_021D2D74: @ 0x021D2D74
 	.word 0x021E741C
 
-	arm_func_start ov02_func_021D2D78
-ov02_func_021D2D78: @ 0x021D2D78
+	arm_func_start Result_BuildPage8
+Result_BuildPage8: @ 0x021D2D78
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r1, ov02_data_021D306C
@@ -438,7 +438,7 @@ ov02_func_021D2D78: @ 0x021D2D78
 	mov r2, #1
 	bl TextSprite_SetString
 	mov r0, sb
-	bl ov02_func_021DA380
+	bl Result_GetPlayerRank
 	mov r2, r0
 	add r0, r8, #0x5c
 	mov r1, #0
@@ -499,8 +499,8 @@ ov02_data_021D3078: @ 0x021D3078
 ov02_data_021D307C: @ 0x021D307C
 	.word 0x021BB40C
 
-	arm_func_start ov02_func_021D3080
-ov02_func_021D3080: @ 0x021D3080
+	arm_func_start Result_DrawPage8
+Result_DrawPage8: @ 0x021D3080
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov02_data_021D32DC
@@ -678,8 +678,8 @@ ov02_data_021D32F0: @ 0x021D32F0
 ov02_data_021D32F4: @ 0x021D32F4
 	.word 0x021E793C
 
-	arm_func_start ov02_func_021D32F8
-ov02_func_021D32F8: @ 0x021D32F8
+	arm_func_start Result_BuildPage9
+Result_BuildPage9: @ 0x021D32F8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r1, ov02_data_021D35EC
@@ -883,8 +883,8 @@ ov02_data_021D35F4: @ 0x021D35F4
 ov02_data_021D35F8: @ 0x021D35F8
 	.word 0x021BB40C
 
-	arm_func_start ov02_func_021D35FC
-ov02_func_021D35FC: @ 0x021D35FC
+	arm_func_start Result_DrawPage9
+Result_DrawPage9: @ 0x021D35FC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r0, ov02_data_021D3870
@@ -1068,8 +1068,8 @@ ov02_data_021D3884: @ 0x021D3884
 ov02_data_021D3888: @ 0x021D3888
 	.word 0x021E793C
 
-	arm_func_start ov02_func_021D388C
-ov02_func_021D388C: @ 0x021D388C
+	arm_func_start Result_BuildPage10
+Result_BuildPage10: @ 0x021D388C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	ldr r4, ov02_data_021D3E08
@@ -1334,7 +1334,7 @@ ov02_func_021D388C: @ 0x021D388C
 	mov r4, #0x2d8
 .L_021D3C94:
 	mov r0, r8
-	bl ov02_func_021DA380
+	bl Result_GetPlayerRank
 	cmp r8, #4
 	str r0, [r7, r8, lsl #2]
 	movlt r1, sb
@@ -1463,8 +1463,8 @@ ov02_data_021D3E2C: @ 0x021D3E2C
 ov02_data_021D3E30: @ 0x021D3E30
 	.word 0x021E7444
 
-	arm_func_start ov02_func_021D3E34
-ov02_func_021D3E34: @ 0x021D3E34
+	arm_func_start Result_DrawPage10
+Result_DrawPage10: @ 0x021D3E34
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov02_data_021D40F8
 	ldr r1, ov02_data_021D40FC
@@ -1673,8 +1673,8 @@ ov02_data_021D410C: @ 0x021D410C
 ov02_data_021D4110: @ 0x021D4110
 	.word 0x021BA624
 
-	arm_func_start ov02_func_021D4114
-ov02_func_021D4114: @ 0x021D4114
+	arm_func_start Result_BuildStageClearInfo
+Result_BuildStageClearInfo: @ 0x021D4114
 	push {r4, lr}
 	sub sp, sp, #0x30
 	ldr r4, ov02_data_021D44F4
@@ -1713,7 +1713,7 @@ ov02_func_021D4114: @ 0x021D4114
 	str r4, [r3, #0x2c]
 	ldr r1, [r1, #0xac4]
 	strb r2, [r1, #0x13]
-	bl ov02_func_021DA380
+	bl Result_GetPlayerRank
 	ldr r1, ov02_data_021D4500
 	ldr r2, ov02_data_021D4504
 	ldrsh r1, [r1, #0xc4]
@@ -1959,8 +1959,8 @@ ov02_data_021D4514: @ 0x021D4514
 ov02_data_021D4518: @ 0x021D4518
 	.word 0x021E7444
 
-	arm_func_start ov02_func_021D451C
-ov02_func_021D451C: @ 0x021D451C
+	arm_func_start Result_DrawTourJudge
+Result_DrawTourJudge: @ 0x021D451C
 	push {r3, lr}
 	sub sp, sp, #0x10
 	mov r0, #8
@@ -1975,7 +1975,7 @@ ov02_func_021D451C: @ 0x021D451C
 	ldr r0, [r0, #0xa80]
 	ldr r1, ov02_data_021D45E8
 	mov r3, #5
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	ldr r0, ov02_data_021D45EC
 	mov r1, #0x80
 	mov r2, #1
@@ -2021,8 +2021,8 @@ ov02_data_021D45E8: @ 0x021D45E8
 ov02_data_021D45EC: @ 0x021D45EC
 	.word 0x020D3020
 
-	arm_func_start ov02_func_021D45F0
-ov02_func_021D45F0: @ 0x021D45F0
+	arm_func_start Result_DrawAskContinue
+Result_DrawAskContinue: @ 0x021D45F0
 	push {r3, lr}
 	sub sp, sp, #0x10
 	mov r0, #9
@@ -2038,7 +2038,7 @@ ov02_func_021D45F0: @ 0x021D45F0
 	ldr r0, [r0, #0xa80]
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	ldr r0, ov02_data_021D474C
 	bl func_02051B38
 	ldr r0, ov02_data_021D4750
@@ -2126,8 +2126,8 @@ ov02_data_021D4750: @ 0x021D4750
 ov02_data_021D4754: @ 0x021D4754
 	.word 0x021E7D80
 
-	arm_func_start ov02_func_021D4758
-ov02_func_021D4758: @ 0x021D4758
+	arm_func_start Result_DrawNewChara
+Result_DrawNewChara: @ 0x021D4758
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D4850
@@ -2146,7 +2146,7 @@ ov02_func_021D4758: @ 0x021D4758
 	ldr r1, ov02_data_021D4858
 	ldr r0, [r0, #0xa80]
 	mov r3, r2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	ldr r0, ov02_data_021D485C
 	bl func_02051B38
 	b .L_021D47EC
@@ -2163,7 +2163,7 @@ ov02_func_021D4758: @ 0x021D4758
 	ldr r1, ov02_data_021D4858
 	ldr r0, [r0, #0xa80]
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	ldr r0, ov02_data_021D485C
 	bl func_02051B38
 .L_021D47EC:
@@ -2209,8 +2209,8 @@ ov02_data_021D485C: @ 0x021D485C
 ov02_data_021D4860: @ 0x021D4860
 	.word 0x020D3020
 
-	arm_func_start ov02_func_021D4864
-ov02_func_021D4864: @ 0x021D4864
+	arm_func_start Result_DrawNewMap
+Result_DrawNewMap: @ 0x021D4864
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D4940
@@ -2233,7 +2233,7 @@ ov02_func_021D4864: @ 0x021D4864
 	ldr r1, ov02_data_021D4948
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	ldr r0, ov02_data_021D494C
 	bl func_02051B38
 	ldr r0, ov02_data_021D4950
@@ -2283,8 +2283,8 @@ ov02_data_021D494C: @ 0x021D494C
 ov02_data_021D4950: @ 0x021D4950
 	.word 0x020D3020
 
-	arm_func_start ov02_func_021D4954
-ov02_func_021D4954: @ 0x021D4954
+	arm_func_start Result_DrawNewAvatarPart
+Result_DrawNewAvatarPart: @ 0x021D4954
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D4A30
@@ -2307,7 +2307,7 @@ ov02_func_021D4954: @ 0x021D4954
 	ldr r1, ov02_data_021D4A38
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	ldr r0, ov02_data_021D4A3C
 	bl func_02051B38
 	ldr r0, ov02_data_021D4A40
@@ -2357,8 +2357,8 @@ ov02_data_021D4A3C: @ 0x021D4A3C
 ov02_data_021D4A40: @ 0x021D4A40
 	.word 0x020D3020
 
-	arm_func_start ov02_func_021D4A44
-ov02_func_021D4A44: @ 0x021D4A44
+	arm_func_start Result_DrawTourUnlock
+Result_DrawTourUnlock: @ 0x021D4A44
 	push {r3, lr}
 	sub sp, sp, #0x10
 	mov r0, #9
@@ -2374,7 +2374,7 @@ ov02_func_021D4A44: @ 0x021D4A44
 	ldr r1, ov02_data_021D4AB8
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	ldr r0, ov02_data_021D4ABC
 	bl func_02051B38
 	ldr r0, ov02_data_021D4AC0
@@ -2400,8 +2400,8 @@ ov02_data_021D4ABC: @ 0x021D4ABC
 ov02_data_021D4AC0: @ 0x021D4AC0
 	.word 0x020D3020
 
-	arm_func_start ov02_func_021D4AC4
-ov02_func_021D4AC4: @ 0x021D4AC4
+	arm_func_start Result_DrawSaveResults
+Result_DrawSaveResults: @ 0x021D4AC4
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D4C94
@@ -2422,7 +2422,7 @@ ov02_func_021D4AC4: @ 0x021D4AC4
 	ldr r1, ov02_data_021D4C9C
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	b .L_021D4B6C
 .L_021D4B1C:
 	add r0, r0, #0xff
@@ -2444,7 +2444,7 @@ ov02_func_021D4AC4: @ 0x021D4AC4
 	ldr r1, ov02_data_021D4C9C
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 .L_021D4B6C:
 	ldr r0, ov02_data_021D4CA0
 	bl func_02051B38
@@ -2542,8 +2542,8 @@ ov02_data_021D4CA4: @ 0x021D4CA4
 ov02_data_021D4CA8: @ 0x021D4CA8
 	.word 0x021E7D80
 
-	arm_func_start ov02_func_021D4CAC
-ov02_func_021D4CAC: @ 0x021D4CAC
+	arm_func_start Result_DrawSaveAndContinue
+Result_DrawSaveAndContinue: @ 0x021D4CAC
 	push {r3, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D4E4C
@@ -2563,7 +2563,7 @@ ov02_func_021D4CAC: @ 0x021D4CAC
 	ldr r0, [r0, #0xa80]
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	b .L_021D4D28
 .L_021D4D00:
 	str r0, [sp, #4]
@@ -2575,7 +2575,7 @@ ov02_func_021D4CAC: @ 0x021D4CAC
 	ldr r0, [r0, #0xa80]
 	mov r2, #4
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 .L_021D4D28:
 	ldr r0, ov02_data_021D4E58
 	bl func_02051B38
@@ -2672,8 +2672,8 @@ ov02_data_021D4E5C: @ 0x021D4E5C
 ov02_data_021D4E60: @ 0x021D4E60
 	.word 0x021E7D80
 
-	arm_func_start ov02_func_021D4E64
-ov02_func_021D4E64: @ 0x021D4E64
+	arm_func_start Result_DrawSaveNextStage
+Result_DrawSaveNextStage: @ 0x021D4E64
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D5130
@@ -2693,7 +2693,7 @@ ov02_func_021D4E64: @ 0x021D4E64
 	ldr r1, ov02_data_021D5138
 	ldr r0, [r0, #0xa80]
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	b .L_021D4F24
 .L_021D4EB8:
 	cmp r0, #5
@@ -2709,7 +2709,7 @@ ov02_func_021D4E64: @ 0x021D4E64
 	ldr r1, ov02_data_021D5138
 	ldr r0, [r0, #0xa80]
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 	b .L_021D4F24
 .L_021D4EF4:
 	mov r0, #9
@@ -2723,7 +2723,7 @@ ov02_func_021D4E64: @ 0x021D4E64
 	ldr r1, ov02_data_021D5138
 	ldr r0, [r0, #0xa80]
 	mov r3, #2
-	bl ov02_func_021DA57C
+	bl Result_DrawBgFrame
 .L_021D4F24:
 	ldr r0, ov02_data_021D513C
 	bl func_02051B38
@@ -2887,8 +2887,8 @@ ov02_data_021D5140: @ 0x021D5140
 ov02_data_021D5144: @ 0x021D5144
 	.word 0x021E7D80
 
-	arm_func_start ov02_func_021D5148
-ov02_func_021D5148: @ 0x021D5148
+	arm_func_start Result_UpdateAwardsIntro
+Result_UpdateAwardsIntro: @ 0x021D5148
 	push {r3, lr}
 	ldr r0, ov02_data_021D5208
 	ldr r1, [r0, #0xad0]
@@ -2911,12 +2911,12 @@ ov02_func_021D5148: @ 0x021D5148
 	mov r1, #7
 	add r0, r0, #0x118
 	bl Sprite_SetCell
-	bl ov02_func_021CD398
+	bl Result_LoadAwardTrophies
 	ldr r0, ov02_data_021D5214
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D51B8
-	bl ov02_func_021CD864
+	bl Result_DarkenSubScreen
 .L_021D51B8:
 	mov r0, #1
 	pop {r3, pc}
@@ -2956,8 +2956,8 @@ ov02_data_021D5214: @ 0x021D5214
 ov02_data_021D5218: @ 0x021D5218
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D521C
-ov02_func_021D521C: @ 0x021D521C
+	arm_func_start Result_StartAwardReveal
+Result_StartAwardReveal: @ 0x021D521C
 	push {r4, lr}
 	ldr r0, ov02_data_021D52C8
 	ldrh r0, [r0, #2]
@@ -2978,7 +2978,7 @@ ov02_func_021D521C: @ 0x021D521C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D5270
-	bl ov02_func_021CD878
+	bl Result_ShowAwardWinnersSub
 .L_021D5270:
 	mov lr, #0
 	ldr ip, ov02_data_021D52D4
@@ -3017,8 +3017,8 @@ ov02_data_021D52D0: @ 0x021D52D0
 ov02_data_021D52D4: @ 0x021D52D4
 	.word 0x021E7DFC
 
-	arm_func_start ov02_func_021D52D8
-ov02_func_021D52D8: @ 0x021D52D8
+	arm_func_start Result_UpdateAwardReveal
+Result_UpdateAwardReveal: @ 0x021D52D8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r4, ov02_data_021D5434
 	ldr r0, [r4, #0xad4]
@@ -3029,7 +3029,7 @@ ov02_func_021D52D8: @ 0x021D52D8
 	bne .L_021D542C
 	mov r0, #3
 	str r0, [r4, #0xa7c]
-	bl ov02_func_021CF354
+	bl Result_ShowAfterAwardsMsg
 	b .L_021D542C
 .L_021D5308:
 	mov sb, #0
@@ -3124,8 +3124,8 @@ ov02_data_021D5438: @ 0x021D5438
 ov02_data_021D543C: @ 0x021D543C
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D5440
-ov02_func_021D5440: @ 0x021D5440
+	arm_func_start Result_UpdateAfterAwards
+Result_UpdateAfterAwards: @ 0x021D5440
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov02_data_021D56D0
 	ldr r1, [r0, #0xad4]
@@ -3143,7 +3143,7 @@ ov02_func_021D5440: @ 0x021D5440
 	beq .L_021D5490
 	beq .L_021D548C
 	mov r0, r7
-	bl ov02_func_021CA230
+	bl Ov02Model_Free
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_021D548C:
@@ -3190,14 +3190,14 @@ ov02_func_021D5440: @ 0x021D5440
 	ldr r1, ov02_data_021D56E0
 	mov r0, #1
 	ldrh r1, [r1, #0x7c]
-	bl ov02_func_021CF52C
+	bl Result_ShowSpecialAward
 	ldr r0, ov02_data_021D56E8
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D569C
 	ldr r0, ov02_data_021D56E0
 	ldrh r0, [r0, #0x7c]
-	bl ov02_func_021CF738
+	bl Result_ShowSpecialAwardSub
 	b .L_021D569C
 .L_021D5550:
 	ldr r2, ov02_data_021D56D0
@@ -3212,7 +3212,7 @@ ov02_func_021D5440: @ 0x021D5440
 .L_021D5574:
 	ldr r0, [r6]
 	mov r1, r4
-	bl ov02_func_021CADC8
+	bl Ov02Actor_SetTint
 	add r5, r5, #1
 	cmp r5, #4
 	add r6, r6, #0x130
@@ -3222,7 +3222,7 @@ ov02_func_021D5440: @ 0x021D5440
 	bl func_02046014
 	mov r0, #0xf
 	mov r1, #0
-	bl ov02_func_021CF31C
+	bl Result_SetSubBrightness
 	ldr r0, ov02_data_021D56D0
 	mov r1, #5
 	ldr r3, [r0, #0xac4]
@@ -3280,12 +3280,12 @@ ov02_func_021D5440: @ 0x021D5440
 	bic r0, r0, #2
 	strb r0, [r1, #0x11]
 	blt .L_021D5664
-	bl ov02_func_021D0288
+	bl Result_BuildPage6
 	ldr r0, ov02_data_021D56E8
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D569C
-	bl ov02_func_021D09B0
+	bl Result_BuildPage6Sub
 .L_021D569C:
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3336,8 +3336,8 @@ ov02_data_021D56F4: @ 0x021D56F4
 ov02_data_021D56F8: @ 0x021D56F8
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D56FC
-ov02_func_021D56FC: @ 0x021D56FC
+	arm_func_start Result_UpdateSpecialAwards
+Result_UpdateSpecialAwards: @ 0x021D56FC
 	push {r3, lr}
 	sub sp, sp, #0x28
 	ldr r0, ov02_data_021D5890
@@ -3376,14 +3376,14 @@ ov02_func_021D56FC: @ 0x021D56FC
 	ldr r1, ov02_data_021D5894
 	mov r0, #0
 	ldrh r1, [r1, #0x7c]
-	bl ov02_func_021CF52C
+	bl Result_ShowSpecialAward
 	ldr r0, ov02_data_021D589C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D57A8
 	ldr r0, ov02_data_021D5894
 	ldrh r0, [r0, #0x7c]
-	bl ov02_func_021CF738
+	bl Result_ShowSpecialAwardSub
 .L_021D57A8:
 	ldr r0, ov02_data_021D5890
 	mov r1, #7
@@ -3469,8 +3469,8 @@ ov02_data_021D58A4: @ 0x021D58A4
 ov02_data_021D58A8: @ 0x021D58A8
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D58AC
-ov02_func_021D58AC: @ 0x021D58AC
+	arm_func_start Result_UpdateAwardsEnd
+Result_UpdateAwardsEnd: @ 0x021D58AC
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov02_data_021D5930
 	ldrh r0, [r0, #2]
@@ -3490,7 +3490,7 @@ ov02_func_021D58AC: @ 0x021D58AC
 	beq .L_021D5904
 	beq .L_021D5900
 	mov r0, r7
-	bl ov02_func_021CA230
+	bl Ov02Model_Free
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_021D5900:
@@ -3499,12 +3499,12 @@ ov02_func_021D58AC: @ 0x021D58AC
 	add r6, r6, #1
 	cmp r6, #3
 	blt .L_021D58E0
-	bl ov02_func_021D0288
+	bl Result_BuildPage6
 	ldr r0, ov02_data_021D593C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D5928
-	bl ov02_func_021D09B0
+	bl Result_BuildPage6Sub
 .L_021D5928:
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3521,8 +3521,8 @@ ov02_data_021D5938: @ 0x021D5938
 ov02_data_021D593C: @ 0x021D593C
 	.word 0x021C7920
 
-	arm_func_start ov02_func_021D5940
-ov02_func_021D5940: @ 0x021D5940
+	arm_func_start Result_UpdatePage6
+Result_UpdatePage6: @ 0x021D5940
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r2, ov02_data_021D5FFC
 	ldr r0, [r2, #0xad4]
@@ -3538,12 +3538,12 @@ ov02_func_021D5940: @ 0x021D5940
 	ldr r0, ov02_data_021D5FFC
 	mov r1, #7
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D1A44
+	bl Result_BuildPage7
 	ldr r0, ov02_data_021D6000
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D5994
-	bl ov02_func_021D1DD8
+	bl Result_BuildPage7Sub
 .L_021D5994:
 	ldr r0, ov02_data_021D6004
 	ldrsh r0, [r0, #0xec]
@@ -4110,8 +4110,8 @@ ov02_data_021D6090: @ 0x021D6090
 ov02_data_021D6094: @ 0x021D6094
 	.word 0x021E75C0
 
-	arm_func_start ov02_func_021D6098
-ov02_func_021D6098: @ 0x021D6098
+	arm_func_start Result_UpdatePage7
+Result_UpdatePage7: @ 0x021D6098
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r1, ov02_data_021D657C
 	ldrsh r0, [r1, #0xec]
@@ -4369,12 +4369,12 @@ ov02_func_021D6098: @ 0x021D6098
 	strh r2, [r1, #0xd8]
 	mov r1, #6
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D0288
+	bl Result_BuildPage6
 	ldr r0, ov02_data_021D65A8
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D64B8
-	bl ov02_func_021D09B0
+	bl Result_BuildPage6Sub
 	b .L_021D64B8
 .L_021D6484:
 	cmp r0, #2
@@ -4389,7 +4389,7 @@ ov02_func_021D6098: @ 0x021D6098
 	strh r2, [r1, #0xd8]
 	mov r1, #8
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D2D78
+	bl Result_BuildPage8
 .L_021D64B8:
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, pc}
@@ -4483,8 +4483,8 @@ ov02_data_021D65A8: @ 0x021D65A8
 ov02_data_021D65AC: @ 0x021D65AC
 	.word 0x0400000E
 
-	arm_func_start ov02_func_021D65B0
-ov02_func_021D65B0: @ 0x021D65B0
+	arm_func_start Result_UpdatePage8
+Result_UpdatePage8: @ 0x021D65B0
 	push {r3, lr}
 	ldr r1, ov02_data_021D66EC
 	ldr r0, [r1, #0xad4]
@@ -4506,12 +4506,12 @@ ov02_func_021D65B0: @ 0x021D65B0
 	strh r2, [r1, #0xd8]
 	mov r1, #7
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D1A44
+	bl Result_BuildPage7
 	ldr r0, ov02_data_021D66F4
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021D6654
-	bl ov02_func_021D1DD8
+	bl Result_BuildPage7Sub
 	b .L_021D6654
 .L_021D6620:
 	cmp r0, #2
@@ -4526,7 +4526,7 @@ ov02_func_021D65B0: @ 0x021D65B0
 	strh r2, [r1, #0xd8]
 	mov r1, #9
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D32F8
+	bl Result_BuildPage9
 .L_021D6654:
 	mov r0, #1
 	pop {r3, pc}
@@ -4581,8 +4581,8 @@ ov02_data_021D66F4: @ 0x021D66F4
 ov02_data_021D66F8: @ 0x021D66F8
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D66FC
-ov02_func_021D66FC: @ 0x021D66FC
+	arm_func_start Result_UpdatePage9
+Result_UpdatePage9: @ 0x021D66FC
 	push {r3, lr}
 	ldr r1, ov02_data_021D6824
 	ldr r0, [r1, #0xad4]
@@ -4604,7 +4604,7 @@ ov02_func_021D66FC: @ 0x021D66FC
 	strh r2, [r1, #0xd8]
 	mov r1, #8
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D2D78
+	bl Result_BuildPage8
 	b .L_021D678C
 .L_021D6758:
 	cmp r0, #2
@@ -4619,7 +4619,7 @@ ov02_func_021D66FC: @ 0x021D66FC
 	strh r2, [r1, #0xd8]
 	mov r1, #0xa
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D388C
+	bl Result_BuildPage10
 .L_021D678C:
 	mov r0, #1
 	pop {r3, pc}
@@ -4671,8 +4671,8 @@ ov02_data_021D6828: @ 0x021D6828
 ov02_data_021D682C: @ 0x021D682C
 	.word 0x0219C6E0
 
-	arm_func_start Comm_AskRematch
-Comm_AskRematch: @ 0x021D6830
+	arm_func_start Result_UpdatePage10
+Result_UpdatePage10: @ 0x021D6830
 	push {r3, lr}
 	sub sp, sp, #0x28
 	ldr r1, ov02_data_021D6A58
@@ -4695,7 +4695,7 @@ Comm_AskRematch: @ 0x021D6830
 	strh r2, [r1, #0xd8]
 	mov r1, #9
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021D32F8
+	bl Result_BuildPage9
 	b .L_021D69B0
 .L_021D6890:
 	cmp r0, #2
@@ -4847,16 +4847,16 @@ ov02_data_021D6A78: @ 0x021D6A78
 ov02_data_021D6A7C: @ 0x021D6A7C
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D6A80
-ov02_func_021D6A80: @ 0x021D6A80
+	arm_func_start Result_EnterJudgeOrSave
+Result_EnterJudgeOrSave: @ 0x021D6A80
 	push {r3, lr}
 	sub sp, sp, #0x10
 	mov r0, #3
 	bl func_02031A5C
 	cmp r0, #0
 	bne .L_021D6B2C
-	bl ov02_func_021DA71C
-	bl ov02_func_021D4114
+	bl Result_ReinitGfx
+	bl Result_BuildStageClearInfo
 	ldr r1, ov02_data_021D6B38
 	mvn r0, #0
 	ldrsh r1, [r1, #0xc4]
@@ -4913,8 +4913,8 @@ ov02_data_021D6B44: @ 0x021D6B44
 ov02_data_021D6B48: @ 0x021D6B48
 	.word 0x0000304D
 
-	arm_func_start ov02_func_021D6B4C
-ov02_func_021D6B4C: @ 0x021D6B4C
+	arm_func_start Result_UpdateTourJudge
+Result_UpdateTourJudge: @ 0x021D6B4C
 	push {r4, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D6D18
@@ -4931,7 +4931,7 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	ldr r1, ov02_data_021D6D1C
 	mov r0, #0
 	ldrsh r4, [r1, #0xc4]
-	bl ov02_func_021DA380
+	bl Result_GetPlayerRank
 	ldr r1, ov02_data_021D6D20
 	lsl r2, r4, #1
 	ldrsh r1, [r1, r2]
@@ -4945,7 +4945,7 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	mov r2, #0
 	lsr r0, r0, #0x10
 	strh r2, [r1, #0x42]
-	bl ov02_func_021DAC94
+	bl Result_IsStageUncleared
 	cmp r0, #0
 	beq .L_021D6C3C
 	ldr r0, ov02_data_021D6D1C
@@ -4955,14 +4955,14 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	ldrh r0, [r1, r2]
 	cmp r0, #0xff
 	beq .L_021D6BF4
-	bl ov02_func_021D9824
+	bl Result_ShowNewCharaComment
 	b .L_021D6CC8
 .L_021D6BF4:
 	ldr r0, ov02_data_021D6D2C
 	ldrh r0, [r0, r2]
 	cmp r0, #0xff
 	beq .L_021D6C0C
-	bl ov02_func_021D9994
+	bl Result_ShowNewMap
 	b .L_021D6CC8
 .L_021D6C0C:
 	ldr r0, ov02_data_021D6D30
@@ -4970,13 +4970,13 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	ldrh r0, [r0, r1]
 	cmp r0, #0xff
 	beq .L_021D6C28
-	bl ov02_func_021D9AD8
+	bl Result_ShowNewAvatarPart
 	b .L_021D6CC8
 .L_021D6C28:
-	bl ov02_func_021D9C44
+	bl Result_ShowTourUnlock
 	cmp r0, #0
 	bne .L_021D6CC8
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 	b .L_021D6CC8
 .L_021D6C3C:
 	ldr r0, ov02_data_021D6D1C
@@ -4986,10 +4986,10 @@ ov02_func_021D6B4C: @ 0x021D6B4C
 	ldrh r0, [r1, r0]
 	cmp r0, #0xff
 	beq .L_021D6C60
-	bl ov02_func_021D9AD8
+	bl Result_ShowNewAvatarPart
 	b .L_021D6CC8
 .L_021D6C60:
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 	b .L_021D6CC8
 .L_021D6C68:
 	ldr r1, ov02_data_021D6D18
@@ -5073,8 +5073,8 @@ ov02_data_021D6D3C: @ 0x021D6D3C
 ov02_data_021D6D40: @ 0x021D6D40
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D6D44
-ov02_func_021D6D44: @ 0x021D6D44
+	arm_func_start Result_UpdateAskContinue
+Result_UpdateAskContinue: @ 0x021D6D44
 	push {r3, lr}
 	ldr r0, ov02_data_021D6E40
 	ldrh r0, [r0, #2]
@@ -5161,8 +5161,8 @@ ov02_data_021D6E50: @ 0x021D6E50
 ov02_data_021D6E54: @ 0x021D6E54
 	.word 0x0000304D
 
-	arm_func_start ov02_func_021D6E58
-ov02_func_021D6E58: @ 0x021D6E58
+	arm_func_start Result_UpdateNewChara
+Result_UpdateNewChara: @ 0x021D6E58
 	push {r4, lr}
 	sub sp, sp, #0x48
 	bl Snd_IsStrmPlaying
@@ -5216,7 +5216,7 @@ ov02_func_021D6E58: @ 0x021D6E58
 	ldr r0, [r2, r0]
 	ldr r1, [r4, r1, lsl #2]
 	mov r2, #0
-	bl ov02_func_021CADBC
+	bl Ov02Actor_SetMotion
 	ldr r0, ov02_data_021D710C
 	ldr r1, ov02_data_021D7110
 	ldrsh r2, [r0, #0xc4]
@@ -5224,7 +5224,7 @@ ov02_func_021D6E58: @ 0x021D6E58
 	ldrh r0, [r1, r0]
 	cmp r0, #0xff
 	beq .L_021D6F50
-	bl ov02_func_021D9994
+	bl Result_ShowNewMap
 	b .L_021D6F70
 .L_021D6F50:
 	ldr r0, ov02_data_021D7114
@@ -5232,10 +5232,10 @@ ov02_func_021D6E58: @ 0x021D6E58
 	ldrh r0, [r0, r1]
 	cmp r0, #0xff
 	beq .L_021D6F6C
-	bl ov02_func_021D9AD8
+	bl Result_ShowNewAvatarPart
 	b .L_021D6F70
 .L_021D6F6C:
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 .L_021D6F70:
 	add sp, sp, #0x48
 	mov r0, #0
@@ -5259,7 +5259,7 @@ ov02_func_021D6E58: @ 0x021D6E58
 	smulbb r0, r2, r0
 	ldr r0, [r1, r0]
 	ldr r1, ov02_data_021D7130
-	bl ov02_func_021CADC8
+	bl Ov02Actor_SetTint
 	ldr r4, ov02_data_021D7134
 	add r3, sp, #0x10
 	mov r2, #0xa
@@ -5390,8 +5390,8 @@ ov02_data_021D713C: @ 0x021D713C
 ov02_data_021D7140: @ 0x021D7140
 	.word 0x021BA7F4
 
-	arm_func_start ov02_func_021D7144
-ov02_func_021D7144: @ 0x021D7144
+	arm_func_start Result_UpdateNewMap
+Result_UpdateNewMap: @ 0x021D7144
 	push {r3, lr}
 	bl Snd_IsStrmPlaying
 	cmp r0, #0
@@ -5431,21 +5431,21 @@ ov02_func_021D7144: @ 0x021D7144
 	ldrh r0, [r1, r0]
 	cmp r0, #0xff
 	beq .L_021D71E4
-	bl ov02_func_021D9AD8
+	bl Result_ShowNewAvatarPart
 	b .L_021D7210
 .L_021D71E4:
 	lsl r0, r2, #0x10
 	lsr r0, r0, #0x10
-	bl ov02_func_021DAC94
+	bl Result_IsStageUncleared
 	cmp r0, #0
 	beq .L_021D720C
-	bl ov02_func_021D9C44
+	bl Result_ShowTourUnlock
 	cmp r0, #0
 	bne .L_021D7210
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 	b .L_021D7210
 .L_021D720C:
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 .L_021D7210:
 	mov r0, #0
 	pop {r3, pc}
@@ -5483,8 +5483,8 @@ ov02_data_021D7264: @ 0x021D7264
 ov02_data_021D7268: @ 0x021D7268
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D726C
-ov02_func_021D726C: @ 0x021D726C
+	arm_func_start Result_UpdateNewAvatarPart
+Result_UpdateNewAvatarPart: @ 0x021D726C
 	push {r3, lr}
 	bl Snd_IsStrmPlaying
 	cmp r0, #0
@@ -5563,21 +5563,21 @@ ov02_func_021D726C: @ 0x021D726C
 	add r0, r0, #0x14
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
-	bl ov02_func_021CD230
+	bl Result_LoadAvatarPartSprite
 	b .L_021D73CC
 .L_021D73A0:
 	ldr r0, ov02_data_021D7420
 	ldrh r0, [r0, #0xc4]
-	bl ov02_func_021DAC94
+	bl Result_IsStageUncleared
 	cmp r0, #0
 	beq .L_021D73C8
-	bl ov02_func_021D9C44
+	bl Result_ShowTourUnlock
 	cmp r0, #0
 	bne .L_021D73CC
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 	b .L_021D73CC
 .L_021D73C8:
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 .L_021D73CC:
 	mov r0, #1
 	pop {r3, pc}
@@ -5624,8 +5624,8 @@ ov02_data_021D742C: @ 0x021D742C
 ov02_data_021D7430: @ 0x021D7430
 	.word 0x0219C6E0
 
-	arm_func_start ov02_func_021D7434
-ov02_func_021D7434: @ 0x021D7434
+	arm_func_start Result_UpdateTourUnlock
+Result_UpdateTourUnlock: @ 0x021D7434
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r0, ov02_data_021D7804
@@ -5900,7 +5900,7 @@ ov02_func_021D7434: @ 0x021D7434
 .L_021D77EC:
 	cmp r4, #0
 	beq .L_021D77F8
-	bl ov02_func_021DAD68
+	bl Result_MarkStageClearedAndAskSave
 .L_021D77F8:
 	mov r0, #0
 	add sp, sp, #4
@@ -5939,8 +5939,8 @@ ov02_data_021D7828: @ 0x021D7828
 ov02_data_021D782C: @ 0x021D782C
 	.word 0x0000C10A
 
-	arm_func_start ov02_func_021D7830
-ov02_func_021D7830: @ 0x021D7830
+	arm_func_start Result_UpdateSaveResults
+Result_UpdateSaveResults: @ 0x021D7830
 	push {r3, lr}
 	ldr r0, ov02_data_021D7B50
 	ldrh r0, [r0, #0x42]
@@ -6026,7 +6026,7 @@ ov02_func_021D7830: @ 0x021D7830
 	bl TextBox_PrintMsg
 	b .L_021D7B48
 .L_021D795C:
-	bl ov02_func_021DE1E0
+	bl Result_SaveStep
 	cmp r0, #0
 	beq .L_021D7B48
 	ldr r0, ov02_data_021D7B50
@@ -6194,8 +6194,8 @@ ov02_data_021D7B74: @ 0x021D7B74
 ov02_data_021D7B78: @ 0x021D7B78
 	.word 0x0000304D
 
-	arm_func_start ov02_func_021D7B7C
-ov02_func_021D7B7C: @ 0x021D7B7C
+	arm_func_start Result_UpdateSaveAndContinue
+Result_UpdateSaveAndContinue: @ 0x021D7B7C
 	push {r3, lr}
 	ldr r0, ov02_data_021D7D80
 	ldrh r0, [r0, #0x42]
@@ -6297,7 +6297,7 @@ ov02_func_021D7B7C: @ 0x021D7B7C
 	bl TextBox_PrintMsg
 	b .L_021D7D78
 .L_021D7CF8:
-	bl ov02_func_021DE1E0
+	bl Result_SaveStep
 	cmp r0, #0
 	beq .L_021D7D78
 	ldr r0, ov02_data_021D7D80
@@ -6361,8 +6361,8 @@ ov02_data_021D7D9C: @ 0x021D7D9C
 ov02_data_021D7DA0: @ 0x021D7DA0
 	.word 0x00003050
 
-	arm_func_start ov02_func_021D7DA4
-ov02_func_021D7DA4: @ 0x021D7DA4
+	arm_func_start Result_UpdateSaveNextStage
+Result_UpdateSaveNextStage: @ 0x021D7DA4
 	push {r3, lr}
 	ldr r0, ov02_data_021D8124
 	ldrh r0, [r0, #0x42]
@@ -6473,7 +6473,7 @@ ov02_func_021D7DA4: @ 0x021D7DA4
 	bl TextBox_PrintMsg
 	b .L_021D811C
 .L_021D7F28:
-	bl ov02_func_021DE1E0
+	bl Result_SaveStep
 	cmp r0, #0
 	beq .L_021D811C
 	ldr r0, ov02_data_021D8124
@@ -6504,7 +6504,7 @@ ov02_func_021D7DA4: @ 0x021D7DA4
 	bl ov02_func_021DBE40
 	b .L_021D811C
 .L_021D7F9C:
-	bl ov02_func_021DE1E0
+	bl Result_SaveStep
 	cmp r0, #0
 	beq .L_021D811C
 	ldr r0, ov02_data_021D8124
@@ -7022,7 +7022,7 @@ Comm_EndSession: @ 0x021D814C
 	bl func_020528FC
 	cmp r0, #0
 	beq .L_021D9810
-	bl ov02_func_021DE1E0
+	bl Result_SaveStep
 	cmp r0, #0
 	beq .L_021D9810
 	ldr r1, ov02_data_021D9098
@@ -7956,7 +7956,7 @@ ov02_data_021D9104: @ 0x021D9104
 	bl func_020528FC
 	cmp r0, #0
 	beq .L_021D9810
-	bl ov02_func_021DE1E0
+	bl Result_SaveStep
 	cmp r0, #0
 	beq .L_021D9810
 	ldr r0, ov02_data_021D9098
@@ -8292,8 +8292,8 @@ ov02_data_021D981C: @ 0x021D981C
 ov02_data_021D9820: @ 0x021D9820
 	.word 0x021E3CF8
 
-	arm_func_start ov02_func_021D9824
-ov02_func_021D9824: @ 0x021D9824
+	arm_func_start Result_ShowNewCharaComment
+Result_ShowNewCharaComment: @ 0x021D9824
 	push {r3, lr}
 	sub sp, sp, #0x38
 	ldr r0, ov02_data_021D9970
@@ -8327,7 +8327,7 @@ ov02_func_021D9824: @ 0x021D9824
 	ldr r1, ov02_data_021D9984
 	smulbb r0, r3, r0
 	ldr r0, [r2, r0]
-	bl ov02_func_021CADC8
+	bl Ov02Actor_SetTint
 	ldr r0, ov02_data_021D9974
 	ldr r1, ov02_data_021D9978
 	ldrsh r3, [r0, #0x40]
@@ -8339,7 +8339,7 @@ ov02_func_021D9824: @ 0x021D9824
 	ldr r1, [r1, r2, lsl #2]
 	ldr r0, [r0, r3]
 	mov r2, #0
-	bl ov02_func_021CADBC
+	bl Ov02Actor_SetMotion
 	ldr ip, ov02_data_021D998C
 	add r3, sp, #0x10
 	mov r2, #0xa
@@ -8408,8 +8408,8 @@ ov02_data_021D998C: @ 0x021D998C
 ov02_data_021D9990: @ 0x021D9990
 	.word 0x021E7638
 
-	arm_func_start ov02_func_021D9994
-ov02_func_021D9994: @ 0x021D9994
+	arm_func_start Result_ShowNewMap
+Result_ShowNewMap: @ 0x021D9994
 	push {r3, r4, lr}
 	sub sp, sp, #0x2c
 	ldr r0, ov02_data_021D9AB8
@@ -8420,7 +8420,7 @@ ov02_func_021D9994: @ 0x021D9994
 	ldr r0, ov02_data_021D9AC0
 	strh r2, [r1, #0x42]
 	ldrh r0, [r0, #0xc4]
-	bl ov02_func_021CD0C8
+	bl Result_LoadMapSprite
 	ldr r4, ov02_data_021D9AC4
 	add r3, sp, #4
 	mov r2, #0xa
@@ -8511,8 +8511,8 @@ ov02_data_021D9AD0: @ 0x021D9AD0
 ov02_data_021D9AD4: @ 0x021D9AD4
 	.word 0x021E63CC
 
-	arm_func_start ov02_func_021D9AD8
-ov02_func_021D9AD8: @ 0x021D9AD8
+	arm_func_start Result_ShowNewAvatarPart
+Result_ShowNewAvatarPart: @ 0x021D9AD8
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov02_data_021D9C24
@@ -8581,7 +8581,7 @@ ov02_func_021D9AD8: @ 0x021D9AD8
 .L_021D9BD8:
 	ldr r0, ov02_data_021D9C2C
 	ldrh r0, [r0, #0xc4]
-	bl ov02_func_021CD230
+	bl Result_LoadAvatarPartSprite
 	ldr r0, ov02_data_021D9C40
 	bl File_LoadToHeap
 	mov r4, r0
@@ -8623,8 +8623,8 @@ ov02_data_021D9C3C: @ 0x021D9C3C
 ov02_data_021D9C40: @ 0x021D9C40
 	.word 0x021E63FC
 
-	arm_func_start ov02_func_021D9C44
-ov02_func_021D9C44: @ 0x021D9C44
+	arm_func_start Result_ShowTourUnlock
+Result_ShowTourUnlock: @ 0x021D9C44
 	push {r3, lr}
 	ldr r1, ov02_data_021D9E94
 	mov r0, #0
@@ -8838,8 +8838,8 @@ ov02_data_021D9EB8: @ 0x021D9EB8
 ov02_data_021D9EBC: @ 0x021D9EBC
 	.word 0x021E8480
 
-	arm_func_start ov02_func_021D9EC0
-ov02_func_021D9EC0: @ 0x021D9EC0
+	arm_func_start Result_PollCommMessages
+Result_PollCommMessages: @ 0x021D9EC0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r0, ov02_data_021D9F88
 	ldr r1, [r0, #0x194]
@@ -8906,8 +8906,8 @@ ov02_data_021D9F90: @ 0x021D9F90
 ov02_data_021D9F94: @ 0x021D9F94
 	.word 0x021E73E4
 
-	arm_func_start ov02_func_021D9F98
-ov02_func_021D9F98: @ 0x021D9F98
+	arm_func_start Result_DrawCommEnd
+Result_DrawCommEnd: @ 0x021D9F98
 	push {r3, lr}
 	ldr r1, ov02_data_021DA1BC
 	ldr r0, ov02_data_021DA1C0
@@ -9070,8 +9070,8 @@ ov02_data_021DA1CC: @ 0x021DA1CC
 ov02_data_021DA1D0: @ 0x021DA1D0
 	.word 0x021E7D80
 
-	arm_func_start ov02_func_021DA1D4
-ov02_func_021DA1D4: @ 0x021DA1D4
+	arm_func_start Result_LoadSpecialTrophy
+Result_LoadSpecialTrophy: @ 0x021DA1D4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc4
 	ldr r3, ov02_data_021DA358
@@ -9083,7 +9083,7 @@ ov02_func_021DA1D4: @ 0x021DA1D4
 	beq .L_021DA218
 	beq .L_021DA20C
 	mov r0, r7
-	bl ov02_func_021CA230
+	bl Ov02Model_Free
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_021DA20C:
@@ -9149,7 +9149,7 @@ ov02_func_021DA1D4: @ 0x021DA1D4
 	beq .L_021DA2FC
 	add r1, sp, #0x24
 	mov r2, #1
-	bl ov02_func_021CA1F8
+	bl Ov02Model_LoadEx
 .L_021DA2FC:
 	ldr r4, ov02_data_021DA358
 	ldr r1, [sp, #0xc]
@@ -9205,8 +9205,8 @@ ov02_data_021DA378: @ 0x021DA378
 ov02_data_021DA37C: @ 0x021DA37C
 	.word 0x021E648C
 
-	arm_func_start ov02_func_021DA380
-ov02_func_021DA380: @ 0x021DA380
+	arm_func_start Result_GetPlayerRank
+Result_GetPlayerRank: @ 0x021DA380
 	push {r4, r5, r6, r7, r8, lr}
 	cmp r0, #4
 	bge .L_021DA39C
@@ -9352,8 +9352,8 @@ ov02_data_021DA574: @ 0x021DA574
 ov02_data_021DA578: @ 0x021DA578
 	.word 0x021BB40C
 
-	arm_func_start ov02_func_021DA57C
-ov02_func_021DA57C: @ 0x021DA57C
+	arm_func_start Result_DrawBgFrame
+Result_DrawBgFrame: @ 0x021DA57C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r4, [sp, #0x30]
 	ldr r5, [sp, #0x28]
@@ -9470,8 +9470,8 @@ ov02_func_021DA57C: @ 0x021DA57C
 ov02_data_021DA718: @ 0x021DA718
 	.word 0x00000FFF
 
-	arm_func_start ov02_func_021DA71C
-ov02_func_021DA71C: @ 0x021DA71C
+	arm_func_start Result_ReinitGfx
+Result_ReinitGfx: @ 0x021DA71C
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r0, ov02_data_021DAAE8
 	ldr r0, [r0, #0xa80]
@@ -9594,7 +9594,7 @@ ov02_func_021DA71C: @ 0x021DA71C
 	beq .L_021DA8EC
 	beq .L_021DA8E0
 	mov r0, r4
-	bl ov02_func_021CA230
+	bl Ov02Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021DA8E0:
@@ -9612,7 +9612,7 @@ ov02_func_021DA71C: @ 0x021DA71C
 	beq .L_021DA920
 	beq .L_021DA91C
 	mov r0, r8
-	bl ov02_func_021CAAE8
+	bl Ov02Actor_Destruct
 	mov r0, r8
 	bl Mem_FreeThunk
 .L_021DA91C:
@@ -9623,7 +9623,7 @@ ov02_func_021DA71C: @ 0x021DA71C
 	beq .L_021DA944
 	beq .L_021DA940
 	mov r0, r8
-	bl ov02_func_021CA230
+	bl Ov02Model_Free
 	mov r0, r8
 	bl Mem_FreeThunk
 .L_021DA940:
@@ -9642,7 +9642,7 @@ ov02_func_021DA71C: @ 0x021DA71C
 	beq .L_021DA984
 	beq .L_021DA980
 	mov r0, r7
-	bl ov02_func_021CA230
+	bl Ov02Model_Free
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_021DA980:
@@ -9720,9 +9720,9 @@ ov02_func_021DA71C: @ 0x021DA71C
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	mov r0, #0
-	bl ov02_func_021CC99C
-	bl ov02_func_021CBF50
-	bl ov02_func_021DAB10
+	bl SceneResult_Load3D
+	bl SceneResult_LoadMainGfx
+	bl Result_LoadSubBgGfx
 	ldr r1, ov02_data_021DAB0C
 	mov r0, #0
 	bl func_0205F504
@@ -9732,7 +9732,7 @@ ov02_func_021DA71C: @ 0x021DA71C
 .L_021DAAC8:
 	ldr r0, [r6]
 	mov r1, r4
-	bl ov02_func_021CADC8
+	bl Ov02Actor_SetTint
 	add r5, r5, #1
 	cmp r5, #4
 	add r6, r6, #0x130

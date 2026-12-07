@@ -1002,7 +1002,7 @@ ov01 02229F9C Park_ExplainMemberCard         # P186/187/189/190
 ov01 0222C4D0 Park_RegisterNameAndGender     # P183/201/176/192
 ov01 0222EB70 Park_AskName                   # P191
 ov01 0222F23C Park_ConfirmFace               # P196
-ov02 021D6830 Comm_AskRematch                # W128 "play again?"
+ov02 021D6830 Result_UpdatePage10            # state 10 (last page): back -> 9 (Result_BuildPage9); A: W128 + state 22 when 0x021BA724+0xA is 2 or 3, else state 11
 ov02 021D814C Comm_EndSession                # W115/118/156
 # --- ov00: more scenes named from their messages (G = GameSysMsg, C = chanceEventMsg).
 ov00 021D0688 ChanceEvt_Income27GPerShop     # C47 "{n} shops x 27G = {total}G income", C12 no shops
@@ -1264,7 +1264,7 @@ ov01 02233358 SceneCardBrowse_Init
 ov01 02233CB8 SceneCardBrowse_Update
 ov01 02234434 SceneCardBrowse_Callback8
 ov01 02234508 SceneCardBrowse_Exit
-ov02 021CAF68 SceneResult_Enter  # /Other_scene/result_prize; WiFiMsg 128 play again?
+ov02 021CAF6C SceneResult_Enter  # Scene_SetNext(3, Init, Update, Callback8, Exit); arm9 scene table entry for ov02; /Other_scene/result_prize
 ov02 021CAFA0 SceneResult_Init
 ov02 021CB67C SceneResult_Update
 ov02 021CB740 SceneResult_Callback8
@@ -3447,3 +3447,184 @@ arm7 0380767C CTRDGi_InitModuleInfo                # [A] pokediamond CTRDG_sp.s,
 arm7 03807764 CTRDG_Init                           # [A] pokediamond CTRDG_sp.s, 43 insns
 arm7 03807810 _ll_udiv                             # [A] pokediamond wram2.s, 3 insns
 arm7 037FE9B8 MI_SwapWord                          # [B] NitroSDK mi_swap.c; same 2 insns (swp r0, r0, [r1]; bx lr) as arm9 MI_SwapWord
+
+# ===== ov02: result / prize screens, ending logo, ending, download play =====
+# ===== ov02: results / prize screens, ending logo, ending (staff roll), download scene =====
+# Message letters used below: P = ThemeParkSysMsg, T = TourMsg, W = WiFiMsg (id = file << 12 | index).
+# --- ov02 3D helpers shared by the result, ending-logo and ending scenes. Camera at 0x021E7320.
+#     Model object: +0x54 file, +0x58/+0x80 saved Gfd tex/pltt frame states, +0x8C anim list,
+#     +0x98 position, +0xA4 Y angle, +0xA8 scale, +0xB4 anim mode, +0xB8 anim-ended flag, +0xBC load flag.
+ov02 021CA160 Ov02Camera_Set                  # (stack args) camera 0x021E7320: +0xC..+0x14, +0x30, +0x34..+0x38 (Camera_UpdateEye fields); Camera_UpdateEye
+ov02 021CA1C0 Ov02Model_Load                  # (mdl, path): func_02047B8C(+0x8C), +0x88 = 0x3F, +0xBC = 0, Ov02Model_LoadFile; called with re_00_hall / end_01 / re_*_tro .nsbmd
+ov02 021CA1F8 Ov02Model_LoadEx                # (mdl, path, flag): as Ov02Model_Load with +0xBC = flag; used by Result_LoadSpecialTrophy
+ov02 021CA230 Ov02Model_Free                  # Ov02Model_Release, func_02047BA0(+0x8C)
+ov02 021CA24C Ov02Model_LoadFile              # saves Gfd frame states; +0xBC ? func_02046518(path, Ov02Model_LoadTexturesCb) : func_02046498(path) -> +0x54; func_0205E8C8; pos 0, scale 0x1000
+ov02 021CA2E8 Ov02Model_Draw                  # func_0205F478(+0x98), MTX_RotY33_ by +0xA4, func_0205F4A0(+0xA8), func_020463A4(0x021E7320), NNS_G3dDraw
+ov02 021CA378 Ov02Model_Release               # frees every anim node of the +0x8C list (func_0205EB28, func_020466D0, func_02046650), func_02046538(+0x54), restores the Gfd frame states
+ov02 021CA458 Ov02Model_StepAnims             # active anims: frame += 0x1000; at the end anim id 4 -> Ov02Model_PlayAnim(5), 5 -> (4), else per +0xB4 hold/loop; +0xB8 = 1
+ov02 021CA540 Ov02Model_AnimEnded             # returns +0xB8; SceneEnding_Update
+ov02 021CA548 Ov02Model_AddAnim               # (mdl, path, id, idx): 0x10-byte node {id, anim, file, active}: func_020465E0(path), func_02046664; func_02047BDC into +0x8C; .nsbta/.nsbca paths
+ov02 021CA5D0 Ov02Model_PlayAnim              # (mdl, id, mode): finds node id, func_0205EB28 if active, func_0205EA3C, active = 1, frame 0, +0xB4 = mode
+ov02 021CA660 Ov02Model_StopAnim              # (mdl, id): func_0205EB28 on the node, active = 0
+ov02 021CA6B4 Ov02Model_DrawFixedView         # func_02004E6C, Gfx_LookAt with the vectors at 0x021E3CE0/0x021E3CEC, rot +0xA4, pos +0x98, scale +0xA8, NNS_G3dDraw; func_020463A4(0x021E7320) after
+ov02 021CA870 Ov02Model_LoadTexturesCb        # file callback: BMD0/BTX0 only; tex/4x4/pltt VRAM via fn ptrs 0x020BF9AC/0x020BF9B4, NNS_G3dTexSetTexKey, func_0203132C/func_02031390
+# --- ov02 actor: 0x178 bytes (Mem_AllocRounded(0x178)), Chara at +0x30 (outer offset = Chara offset + 0x30), list at +0x24
+ov02 021CAAAC Ov02Actor_Construct             # +8..+0x14 = 0xFF, +0x18..+0x20 = 0, Ov02List_Construct(+0x24)
+ov02 021CAAE8 Ov02Actor_Destruct              # Ov02Actor_Unload, Ov02List_Destruct(+0x24)
+ov02 021CAB04 Ov02Actor_Init                  # (actor, flag, slot, chara id): Chara_Init(+0x30), Chara_AllocVramAndLoad(1), draw mode 1, angle 0x021E508E[slot*6] - 0x4000; flag 0: pos from 0x021E5080 +0x5C/+0x68
+ov02 021CABD0 Ov02Actor_UpdateAndDraw         # Chara_Update; held (Chara +0x94) in motion 4/5 -> requests the other; Chara_Draw
+ov02 021CAC20 Ov02Actor_Unload                # +0x1C/+0x20 = 0, Chara_UnloadAndFreeAvatar(+0x30)
+ov02 021CAC3C Ov02Actor_SetPosAndAngle        # (actor, angle, &pos): Chara +0x1C/+0x1E and +0x10..+0x18
+ov02 021CAC64 Ov02Actor_MoveTo                # (actor, x, y, z, frames, motion, direct): motion with end mode 1; Chara_MoveTo if direct else Chara_TurnAndMoveTo
+ov02 021CACD8 Ov02Actor_IsMoving              # Chara +0x28 (move duration, cleared by Chara_Update at the end) > 0
+ov02 021CACEC Ov02Actor_IsMotionHeld          # Chara +0x94
+ov02 021CACF4 Ov02Actor_SetAngleAndIdle       # (actor, angle): Chara id < 0x19: motion 0, else 0xE; end mode 0
+ov02 021CAD2C Ov02Actor_UpdateAndDrawFixedCam  # (actor, &pos, scale): as Ov02Actor_UpdateAndDraw but Chara draw mode 2 with fixed-camera x/y/z (+0xCA..) and scale (+0xD4)
+ov02 021CADBC Ov02Actor_SetMotion             # (actor, motion, end mode) -> Chara +8/+0xC
+ov02 021CADC8 Ov02Actor_SetTint               # Chara_SetTint(+0x30)
+ov02 021CADD8 Ov02Actor_SetAvatarParts        # (actor, head, body, item, [sp] other): Avatar_SetHead/SetBody/SetItem/SetOther on Chara +0x144
+ov02 021CAE20 Ov02Actor_ChangeCharaId         # Chara_ChangeId(+0x30); SceneEnding_Update
+# --- list used by the actor (+0 count, +4 sentinel next/prev)
+ov02 021CAE30 Ov02List_Construct              # Ov02List_InitEmpty
+ov02 021CAE44 Ov02List_Destruct               # Ov02List_EraseRange over every node
+ov02 021CAE80 Ov02List_EraseRange             # (out, list, &first, &last): unlinks the range, Mem_FreeThunk each node, count -= 1 per node
+ov02 021CAF04 Ov02List_InitEmpty              # count +0 = 0, sentinel +4 next/prev point to itself
+# --- result scene (/Other_scene/result_prize). Work at 0x021E7380 (+0xA7C state), award data 0x021E8380,
+#     rankings 0x021E7DFC, per-player 0x130-byte entries 0x021E793C (x4), stage 0x021BA824+0xC4 (-1 = none)
+ov02 021CB848 SceneResult_SetupLights         # func_02004AE0; func_0205F4C8(n, x, y, z) + func_0205F504(n, 0x7FFF) for n = 0-2; clears DISP3DCNT (0x04000060) bits
+ov02 021CB8F0 Result_UpdateState              # jump table on +0xA7C (0-26): award/ranking handlers, 10 Result_UpdatePage10, 22 Comm_EndSession, 25 SceneEdLogo_Enter(0); SceneResult_Update
+ov02 021CBBA8 Result_Draw                     # Result_DrawState, then Result_DrawSub unless [0x021C7920]; SceneResult_Update
+ov02 021CBC04 Result_Draw3D                   # Ov02Model_StepAnims/Draw (hall), Ov02Actor_UpdateAndDrawFixedCam, Ov02Model_DrawFixedView on 0x021E73B0[3]; called by Result_DrawState
+ov02 021CBDF4 SceneResult_SetupGfx            # Vram_DisableAndClearAll, SceneResult_SetVramBanks, OBJ VRAM, SceneResult_Load3D(1), LoadMainGfx, LoadSubGfx; func_0209A3EC(Result_ReleaseSubScreen, Result_RestoreSubScreen)
+ov02 021CBEC0 SceneResult_SetVramBanks        # GX_SetBankFor* main and sub, graphics modes
+ov02 021CBF50 SceneResult_LoadMainGfx         # result_main_bg/bg2/bg3, result_info_all/all2, v128_result_main_obj/_info_memu (G2_GetBG1/BG2CharPtr); MsgPanel P72
+ov02 021CC3DC SceneResult_LoadSubGfx          # result_sub_bg, result_sub_bg_1/_2, v128_result_sub_obj (G2S_GetBG0CharPtr); buffers +0xA94/+0xA98/+0xAA8/+0xACC
+ov02 021CC99C SceneResult_Load3D              # SceneResult_SetupLights, Ov02Camera_Set, re_00_hall .nsbmd/.nsbta, re_00_dai, Ov02Actor_Init for the 4 entries of 0x021E793C
+ov02 021CCD50 Result_SetupPlayerEntry         # (slot, a, b, player): fills the 0x130-byte entry 0x021E793C+slot*0x130 with player +0x188 and name (+0x164, wcslen)
+ov02 021CD0C8 Result_LoadMapSprite            # (stage): free_char_select v128_fr_map_<0x021E4420 entry>.knce/.knch into a sprite; Result_ShowNewMap
+ov02 021CD230 Result_LoadAvatarPartSprite     # v128_result_ava_<name>.knce/.knch into a sprite; Result_ShowNewAvatarPart
+ov02 021CD398 Result_LoadAwardTrophies        # re_<name>_tro.nsbmd (strings 0x021E62D0/0x021E62D8) x3 -> 0x021E73B0 via Ov02Model_Load; entering state 1
+ov02 021CD864 Result_DarkenSubScreen          # Result_SetSubBrightness(0xF, -10)
+ov02 021CD878 Result_ShowAwardWinnersSub      # sub TextSprites for the 3 awards (0x021E7DFC rankings, string 0x021E56A8); states 2/3
+ov02 021CDAA8 Result_RankAwards               # ranks the 4 players for the 3 awards (player +0x1E4, +0x194, +0x208) and the 17 special awards (award 12 ascending) into 0x021E7DFC
+ov02 021CDC50 Result_GetSpecialAwardValues    # (award 0-16, out[4]): per-player value; Player_CountShops/Player_CountShares
+ov02 021CE0B0 Result_SortPlayersByValue       # (descending, idx[4], val[4]): sorts both arrays
+ov02 021CE144 Result_AssignRanks              # (out[4], sorted values[4]): equal values share a rank
+ov02 021CE1A8 Result_StoreSpecialAwardRanking  # (award, a[4], b[4], c[4]) -> 0x021E7DFC + award*0x30 + 0x2AC..
+ov02 021CE1EC Result_DetermineAwards          # per award: tier (+0x60) by thresholds 0x021E3EF8, winners (+0xFC); awards won by player [0x021BA624+0x144]+0x160 / comm vtable +0x4C -> 0x021E8380 +0x58 count, +0x108/+0x10C sums (0x021E3E34)
+ov02 021CF31C Result_SetSubBrightness         # (planes, value): func_0200463C on 0x04001050 (sub BLDCNT); value < 0 darkens
+ov02 021CF354 Result_ShowAfterAwardsMsg       # MsgPanel P73 when 0x021E8380+0x58 > 0, else P74; hides award sprites; darkens sub; entering state 3
+ov02 021CF52C Result_ShowSpecialAward         # (first, award): TextBox P(87+award), Result_LoadSpecialTrophy, sprite cell from 0x021E83DA
+ov02 021CF738 Result_ShowSpecialAwardSub      # sub-screen sprites/TextSprites of a special award; state 4 (Result_RestoreSubScreen)
+ov02 021CFC2C Result_DrawSpecialAward         # state 4 draw: result_main_bg2 rect (BgMap_CopyRect), OAM
+ov02 021D0288 Result_BuildPage6               # main sprites/TextSprites, TextBox P(84+n); entering state 6 (from 3, 5, 7)
+ov02 021D09B0 Result_BuildPage6Sub            # sub-screen part of state 6 (skipped when [0x021C7920])
+ov02 021D10F8 Result_DrawPage6                # state 6 draw: result_main_bg3 rects, OAM
+ov02 021D1A44 Result_BuildPage7               # result_main_bg.icl, sprites/TextSprites; entering state 7 (from 6, 8)
+ov02 021D1DD8 Result_BuildPage7Sub            # sub TextSprites (strings 0x021E57CC, 0x021E57DE, 0x021E57F4, 0x021E585A)
+ov02 021D2998 Result_DrawPage7                # state 7 draw
+ov02 021D2D78 Result_BuildPage8               # result_sys_bg.icl, per-player values, Result_GetPlayerRank, Player_CountShops/Shares; entering state 8 (from 7, 9)
+ov02 021D3080 Result_DrawPage8                # state 8 draw: result_info_all rects
+ov02 021D32F8 Result_BuildPage9               # entering state 9 (from 8, 10)
+ov02 021D35FC Result_DrawPage9                # state 9 draw: result_info_all2 rects
+ov02 021D388C Result_BuildPage10              # func_0205B63C/func_0205B70C, Result_GetPlayerRank; entering state 10 (from 9)
+ov02 021D3E34 Result_DrawPage10               # draw for states 10 and 11
+ov02 021D4114 Result_BuildStageClearInfo      # Result_GetPlayerRank, Utf16_Snprintf of strings 0x021E5928/0x021E5944 with the stage; entering state 11
+ov02 021D451C Result_DrawTourJudge            # state 12 draw (Result_DrawBgFrame)
+ov02 021D45F0 Result_DrawAskContinue          # state 13 draw
+ov02 021D4758 Result_DrawNewChara             # state 14 draw
+ov02 021D4864 Result_DrawNewMap               # state 15 draw
+ov02 021D4954 Result_DrawNewAvatarPart        # state 16 draw
+ov02 021D4A44 Result_DrawTourUnlock           # state 17 draw
+ov02 021D4AC4 Result_DrawSaveResults          # state 18 draw
+ov02 021D4CAC Result_DrawSaveAndContinue      # states 19/20 draw
+ov02 021D4E64 Result_DrawSaveNextStage        # state 21 draw
+ov02 021D9F98 Result_DrawCommEnd              # state 22 draw: MsgPanel 0x021E77A8 (func_0205264C), OAM
+ov02 021DC154 Result_DrawState                # jump table on +0xA7C: the per-state draw functions above
+# --- result scene state handlers (called by Result_UpdateState)
+ov02 021D5148 Result_UpdateAwardsIntro        # state 0: A -> ModelVram_FreeEffResources, state 1, Result_LoadAwardTrophies, Result_DarkenSubScreen
+ov02 021D521C Result_StartAwardReveal         # state 1: A -> state 2, Result_ShowAwardWinnersSub, 3 timers at 0x021E7DFC+0x6D8, SE 0x9D
+ov02 021D52D8 Result_UpdateAwardReveal        # state 2: timers, SE 0x9D/0x9E/0x9F; then state 3 + Result_ShowAfterAwardsMsg
+ov02 021D5440 Result_UpdateAfterAwards        # state 3: frees 0x021E73B0 trophies; special awards -> state 4 + Result_ShowSpecialAward, else state 6 + Result_BuildPage6
+ov02 021D56FC Result_UpdateSpecialAwards      # state 4: next of the 17 special awards on A; after the last state 5 + MsgPanel P74
+ov02 021D58AC Result_UpdateAwardsEnd          # state 5: A -> state 6, frees trophies, Result_BuildPage6/Page6Sub
+ov02 021D5940 Result_UpdatePage6              # state 6: cursor (SE 0x93); forward -> state 7 (Result_BuildPage7)
+ov02 021D6098 Result_UpdatePage7              # state 7: back -> 6 (Result_BuildPage6), forward -> 8 (Result_BuildPage8)
+ov02 021D65B0 Result_UpdatePage8              # state 8: back -> 7, forward -> 9 (Result_BuildPage9)
+ov02 021D66FC Result_UpdatePage9              # state 9: back -> 8, forward -> 10 (Result_BuildPage10)
+ov02 021D6A80 Result_EnterJudgeOrSave         # state 11: Result_ReinitGfx, Result_BuildStageClearInfo; stage != -1 -> state 12, else state 18 + TextBox P77
+ov02 021D6B4C Result_UpdateTourJudge          # state 12: Result_GetPlayerRank vs 0x021E3D16[stage]: rewards (Result_ShowNew*/ShowTourUnlock) or state 13 + P75
+ov02 021D6D44 Result_UpdateAskContinue        # state 13: 2-choice cursor (SE 0x93); A -> state 19 + P81 or state 20 + P77
+ov02 021D6E58 Result_UpdateNewChara           # state 14: T(191+n); then Result_ShowNewMap / ShowNewAvatarPart / MarkStageClearedAndAskSave
+ov02 021D7144 Result_UpdateNewMap             # state 15: then Result_ShowNewAvatarPart / ShowTourUnlock / MarkStageClearedAndAskSave
+ov02 021D726C Result_UpdateNewAvatarPart      # state 16: second part T(215+n)/T(235+n), stream 0x16; then ShowTourUnlock / MarkStageClearedAndAskSave
+ov02 021D7434 Result_UpdateTourUnlock         # state 17: A -> T257/T259/T261/T264-T266 by stage, then Result_MarkStageClearedAndAskSave
+ov02 021D7830 Result_UpdateSaveResults        # state 18: P77 choice; P78, Result_SaveStep, P80; P79; -> state 25 (stage 0x12) or 24
+ov02 021D7B7C Result_UpdateSaveAndContinue    # states 19/20: choice -> P78 + Result_SaveStep + P80, or state 26/24; B -> state 13 + P75
+ov02 021D7DA4 Result_UpdateSaveNextStage      # state 21: P82/P83 choices, P78, Result_SaveStep, P80; -> state 23 or 24
+# --- result scene: tour rewards, ranks, graphics reload, records, comm
+ov02 021D9824 Result_ShowNewCharaComment      # -> state 14: actor of the stage's character, TextBox T(177 + 0x021E47C4[stage])
+ov02 021D9994 Result_ShowNewMap               # -> state 15: Result_LoadMapSprite, TextBox T(205 + 0x021E47EC[stage]), fr_map_256.icl OBJ ext palette, stream 0xF/0xB
+ov02 021D9AD8 Result_ShowNewAvatarPart        # -> state 16: func_0205957C, TextBox T(215+n) or T(235+n), stream 0x16, Result_LoadAvatarPartSprite, result_ava.icl ext palette
+ov02 021D9C44 Result_ShowTourUnlock           # by stage: TextBox T255-T264; -> state 17 and returns 1 when one was shown
+ov02 021D9EC0 Result_PollCommMessages         # 0x021BF238 vtable +0xC/+0x1C per player: types 0x2002/0x2003 -> 0x021E73E4[i], 0x2004 -> 0x021E8380+0x190
+ov02 021DA1D4 Result_LoadSpecialTrophy        # re_<name>_tro.nsbmd (0x021E6484/0x021E648C) via Ov02Model_LoadEx into 0x021E73B0; Result_ShowSpecialAward
+ov02 021DA380 Result_GetPlayerRank            # (player): +0x1BE == 0xFF -> 5 - +0x1CA; +0x1CC bit 1 -> 1; else 1 + winners + players with more +0x19C
+ov02 021DA57C Result_DrawBgFrame              # (?, map, palette, x, y, w, h, ?): writes corner/edge/fill cells of a w x h frame into a 32-wide BG map
+ov02 021DA71C Result_ReinitGfx                # frees like Result_FreeGfx, VRAM banks again (+ GX_SetBankForOBJExtPltt), SceneResult_Load3D(0), SceneResult_LoadMainGfx, Result_LoadSubBgGfx
+ov02 021DAB10 Result_LoadSubBgGfx             # result_sub_bg.icl/.icg, result_sub_bg_1/_2.isc only (G2S_GetBG0CharPtr); states 11-21 (Result_RestoreSubScreen)
+ov02 021DAC94 Result_IsStageUncleared         # (stage): tests the clear bits in 0x021BB624+0x864 (bit stage/2, or +10) and 0x021BA7F4
+ov02 021DAD68 Result_MarkStageClearedAndAskSave  # sets the 0x021BB624+0x864 / 0x021BBE88 bits; -> state 21 + TextBox P82, or state 18 + P77
+ov02 021DAF0C Result_UpdateRecords            # per player: record index (0x021E48D8 table), Result_UpdateRecordBests, Result_CalcRecordRating; records 0x021BBE90 (0x15C bytes)
+ov02 021DB228 Result_UpdateRecordBests        # (record, player, rank): raises +0x7C/+0x8C.. maxima (cap 999999) with map and name (or 0x021E5A14) copies
+ov02 021DBC34 Result_CalcRecordRating         # (record): sums 14 x 4 counters at +0xB2..+0xB8 -> byte +1
+ov02 021DBF30 Ov02BlockOp_Destruct            # vtable 0x021E5A38[0]: Mem_Free(+0xC), base dtor func_02039E64
+ov02 021DBF6C Comm_UpdateFriendRecords        # 0x021BF238 set: for other players whose 0x021BA810 entry +0x28 passes func_020857DC and WifiData_FindSlotForEntry: 0x70-byte record (0x021BE1DC) +0x6C or +0x6E += 1 by comparing entry +0x38
+ov02 021DC0E8 Result_OnWifiCommError          # comm vtable +0x64 when vtable +0x48 == 1 (SceneResult_Init): Comm_DisconnectErrorScreen
+ov02 021DC0F4 Result_OnWirelessCommError      # comm vtable +0x64 otherwise: Comm_DisconnectErrorScreen(a, 0, 0, b)
+ov02 021DCB74 Result_DrawSub                  # sub screen per state: BgMap_CopyRect to 0x021A4140/0x021A5140, OAM 0x020D3420
+ov02 021DDDA4 Result_FlushMainBgMaps          # SceneResult_Callback8: DC_FlushRange, GX_LoadBG1Scr/BG2Scr/BG3Scr from 0x021A1140/0x021A2140/0x021A3140
+ov02 021DDDF8 Result_FlushSubBgMaps           # SceneResult_Callback8: GXS_LoadBG0Scr/BG1Scr/BG3Scr from 0x021A4140/0x021A5140/0x021A7140
+ov02 021DDE48 Result_FreeGfx                  # SceneResult_Exit: buffers +0xA80.., MsgPanel_Destruct(0x021E77A8), models, actors, func_020529FC, func_02042BF4
+ov02 021DE074 Result_FreeSubGfx               # Mem_Free +0xA94/+0xA98/+0xAA8, func_020AE44C + Mem_FreeThunk(+0xACC) (allocated by SceneResult_LoadSubGfx)
+ov02 021DE100 Result_ReleaseSubScreen         # passed to func_0209A3EC by SceneResult_SetupGfx: Result_SetSubBrightness(0xF, 0), Result_FreeSubGfx
+ov02 021DE118 Result_RestoreSubScreen         # passed to func_0209A3EC: SceneResult_LoadSubGfx (states < 11, 22) or Result_LoadSubBgGfx, then the sub content for states 1-7
+ov02 021DE1E0 Result_SaveStep                 # step 0x021E8480+0x74: func_0203A598/func_0203A918 (0x021E84F8), WifiData_StartWrite/PollWrite User, FriendList, FriendRecords; 1 when done
+ov02 021DE334 Ov02BlockOp_DeletingDestruct    # vtable 0x021E5A38[1]: as Ov02BlockOp_Destruct + Mem_FreeThunk
+ov02 021DE3AC ResultData_Destruct             # registered for 0x021E7DFC by SceneResult_StaticInit: op +0x6FC (vtable 0x020BA5E4) Mem_Free(+0x708), func_02039E64
+ov02 021E4DA4 SceneResult_StaticInit          # ov02 sinit[0]: 0x021E7DFC, 0x021E793C (4 x 0x130), MsgPanel 0x021E77A8, TextBox 0x021E7638, 0x021E741C/0x021E750C arrays
+# --- ending logo scene (SceneEdLogo; /Other_scene/ending ED_rogo)
+ov02 021DEECC EdLogo_Draw                     # SceneEdLogo_Update: EdLogo_Draw3D, MsgPanel 0x021E859C, BgMap_CopyRect, Sprite_AdvanceAnim, OAM main/sub
+ov02 021DF154 EdLogo_Draw3D                   # Ov02Model_StepAnims/Draw, Ov02Actor_UpdateAndDraw/UpdateAndDrawFixedCam
+ov02 021DF2E4 SceneEdLogo_SetupGfx            # SceneEdLogo_SetVramBanks, OBJ VRAM, SceneEdLogo_Load3D, SceneEdLogo_LoadMainGfx, SceneEdLogo_SetupSubBgs
+ov02 021DF398 SceneEdLogo_SetVramBanks        # GX_SetBankFor* main and sub, graphics modes
+ov02 021DF428 SceneEdLogo_LoadMainGfx         # result_main_bg (G2_GetBG1CharPtr), ED_rogo.icl, v64_ED_rogo_u/_s sprites; MsgPanel P72
+ov02 021DF6F0 SceneEdLogo_SetupSubBgs         # sub DISPCNT (0x04001000) layers 0x1F00, sub BG0-3 CNT
+ov02 021DF7B8 SceneEdLogo_Load3D              # SceneEdLogo_SetupLights, Ov02Camera_Set, re_00_hall .nsbmd/.nsbta, actors
+ov02 021DFA88 SceneEdLogo_SetupLights         # same calls as SceneResult_SetupLights
+ov02 021DFB30 EdLogo_SpawnChara               # (n): frees actors 1-2, new actor with chara id 0x021E654E[n], Ov02Actor_MoveTo (motion 4)
+ov02 021E4FFC SceneEdLogo_StaticInit          # ov02 sinit[1]: MsgPanel_Construct(0x021E859C)
+# --- ending scene (SceneEnding; /Other_scene/ending end_u_*, staff_roll_*)
+ov02 021E1698 Ending_Draw                     # SceneEnding_Update: Ending_Draw3D, BgMap_CopyRect to 0x021A1140/0x021A4140/0x021A5140, OAM main/sub
+ov02 021E1880 Ending_Draw3D                   # Ov02Model_StepAnims/Draw (two models), Ov02Actor_UpdateAndDraw
+ov02 021E1950 SceneEnding_SetupGfx            # SceneEnding_SetVramBanks, OBJ VRAM, SceneEnding_LoadMainGfx, SceneEnding_LoadSubGfx, SceneEnding_Load3D
+ov02 021E1A04 SceneEnding_SetVramBanks        # GX_SetBankFor* main and sub, graphics modes
+ov02 021E1A94 SceneEnding_LoadMainGfx         # end_u_256.icl to main BG palette, Ending_LoadMapBg
+ov02 021E1B04 SceneEnding_LoadSubGfx          # staff_roll_00.icl/.icg (G2S_GetBG0/BG1CharPtr)
+ov02 021E1BB8 SceneEnding_Load3D              # SceneEnding_SetupLights, Ov02Camera_Set, re_00_hall, end_01.nsbmd + end_01/end_02.nsbca, actors
+ov02 021E1F38 SceneEnding_SetupLights         # same calls as SceneResult_SetupLights
+ov02 021E1FE0 Ending_LoadMapBg                # (n): "/Other_scene/ending/end_u_" + map code (m04, m09, ... table 0x021E4C08) .icg (G2_GetBG1CharPtr) / .isc
+ov02 021E2104 Ending_LoadStaffRollMap         # (n): staff_roll_00_5 / 01_0 .. 05_0 .isc (File_LoadToHeap)
+ov02 021E2238 Ending_SetAvatarOutfit          # (n): Ov02Actor_SetAvatarParts from the 8-byte entries 0x021E49F0[n] (n 0x11 -> 0x17 when 0x021BA624+0x20C == 1), pos, motion 0xE
+# --- download scene (SceneDownload; /Other_scene/download). Work 0x021E87B4 (+0xC state)
+ov02 021E2634 Download_UpdateState            # jump table on 0x021E87B4+0xC (13 states); MsgPanel W128/W139/W140/W159; SceneDownload_Update
+ov02 021E353C Download_Draw                   # SceneDownload_Update: MsgPanel 0x021E87DC (func_0205264C), OAM main/sub
+ov02 021E36B0 Download_SetRules               # board data 0x021BA624: +0x128 target amount 10000 (map +0x158 == 7) or 18000, +0x12C..+0x140
+ov02 021E36FC Download_LoadBoardMap           # func_020461B0, BoardMap_Load(map path 0x020BD770[+0x158]), players packed into 0x021BA76C, func_02046224(0x021E4D9C)
+ov02 021E37EC SceneDownload_SetupGfx          # SceneDownload_SetVramBanks, OBJ VRAM, PalAnim_Start(fr_obj_u_loop.icl), SceneDownload_LoadMainGfx, SceneDownload_LoadSubGfx
+ov02 021E3914 SceneDownload_SetVramBanks      # GX_SetBankForBG/OBJ main and sub, graphics modes
+ov02 021E3994 SceneDownload_LoadMainGfx       # download_bg.icl, download_bg_u (G2_GetBG1CharPtr), download_obj.icl, v64_download_obj_u; MsgPanel 0x021E87DC
+ov02 021E3C54 SceneDownload_LoadSubGfx        # sub DISPCNT (0x04001000) OBJ layer only, File_LoadTo(download_obj.icl, 0x05000600 sub OBJ palette)
+ov02 021E3C88 Download_OnCommError            # comm vtable +0x64 (SceneDownload_Init): Comm_DisconnectErrorScreen(a, 0, 0, b)
+ov02 021E3CC8 DownloadWork_Destruct           # registered for 0x021E87C0 by SceneDownload_StaticInit: MsgPanel_Destruct(+0x1C)
+ov02 021E5028 SceneDownload_StaticInit        # ov02 sinit[2]: MsgPanel_Construct(0x021E87DC), dtor DownloadWork_Destruct for 0x021E87C0

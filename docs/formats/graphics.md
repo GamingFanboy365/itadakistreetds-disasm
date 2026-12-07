@@ -122,7 +122,7 @@ every bank). The extractor accepts:
 
 * **off**: the module never maps a BG extended-palette bank, and the scene
   or a function up to two levels above it calls `Vram_DisableAndClearAll`/
-  `Vram_DisableAllBanks` (e.g. the ending set-up `ov02_func_021E1950`);
+  `Vram_DisableAllBanks` (e.g. the ending set-up `SceneEnding_SetupGfx`);
 * **on**: the scene, a caller up to two levels up, or a function one of those
   calls maps a non-zero bank (the title set-up `SceneTitle_SetVramBanks` maps
   bank `0x10`). BG0/BG1 then use extended slot `bg` (`bg + 2` with BGxCNT
@@ -137,7 +137,7 @@ the palette RAM of the engine its tile set is loaded to.
 
 When the loading function does not load that palette itself, the extractor
 looks at the functions that call it. Palette RAM is shown once the scene's
-set-up ends, so a caller's loads apply (e.g. `ov02_func_021D9AD8` calls the
+set-up ends, so a caller's loads apply (e.g. `Result_ShowNewAvatarPart` calls the
 result-avatar loader, then uploads `result_ava.icl` as the OBJ extended
 palette). It uses them only if all callers that load that region agree. Only
 when no caller loads it, it falls back to another function of the same module

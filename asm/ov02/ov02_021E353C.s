@@ -5,8 +5,8 @@
 	.section .ov02, "ax"
 
 
-	arm_func_start ov02_func_021E353C
-ov02_func_021E353C: @ 0x021E353C
+	arm_func_start Download_Draw
+Download_Draw: @ 0x021E353C
 	push {r3, lr}
 	ldr r0, ov02_data_021E3694
 	bl func_02042CD8
@@ -118,8 +118,8 @@ ov02_data_021E36A8: @ 0x021E36A8
 ov02_data_021E36AC: @ 0x021E36AC
 	.word 0x020D3420
 
-	arm_func_start ov02_func_021E36B0
-ov02_func_021E36B0: @ 0x021E36B0
+	arm_func_start Download_SetRules
+Download_SetRules: @ 0x021E36B0
 	ldr r0, ov02_data_021E36F0
 	mov r2, #1
 	ldr r1, [r0, #0x158]
@@ -146,8 +146,8 @@ ov02_data_021E36F4: @ 0x021E36F4
 ov02_data_021E36F8: @ 0x021E36F8
 	.word 0x00004650
 
-	arm_func_start ov02_func_021E36FC
-ov02_func_021E36FC: @ 0x021E36FC
+	arm_func_start Download_LoadBoardMap
+Download_LoadBoardMap: @ 0x021E36FC
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov02_data_021E37C8
 	ldr r4, [r0, #0x158]
@@ -228,8 +228,8 @@ ov02_data_021E37E4: @ 0x021E37E4
 ov02_data_021E37E8: @ 0x021E37E8
 	.word 0x021E4D9C
 
-	arm_func_start ov02_func_021E37EC
-ov02_func_021E37EC: @ 0x021E37EC
+	arm_func_start SceneDownload_SetupGfx
+SceneDownload_SetupGfx: @ 0x021E37EC
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov02_data_021E38F8
@@ -253,7 +253,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl ov02_func_021E3914
+	bl SceneDownload_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -294,8 +294,8 @@ ov02_func_021E37EC: @ 0x021E37EC
 .L_021E38E0:
 	ldr r1, ov02_data_021E3910
 	str r0, [r1, #0x1c4]
-	bl ov02_func_021E3994
-	bl ov02_func_021E3C54
+	bl SceneDownload_LoadMainGfx
+	bl SceneDownload_LoadSubGfx
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov02_data_021E38F8
@@ -320,8 +320,8 @@ ov02_data_021E390C: @ 0x021E390C
 ov02_data_021E3910: @ 0x021E3910
 	.word 0x021E87B4
 
-	arm_func_start ov02_func_021E3914
-ov02_func_021E3914: @ 0x021E3914
+	arm_func_start SceneDownload_SetVramBanks
+SceneDownload_SetVramBanks: @ 0x021E3914
 	push {r3, lr}
 	mov r0, #0x10
 	bl GX_SetBankForBG
@@ -359,8 +359,8 @@ ov02_data_021E398C: @ 0x021E398C
 ov02_data_021E3990: @ 0x021E3990
 	.word 0x04001000
 
-	arm_func_start ov02_func_021E3994
-ov02_func_021E3994: @ 0x021E3994
+	arm_func_start SceneDownload_LoadMainGfx
+SceneDownload_LoadMainGfx: @ 0x021E3994
 	push {r4, lr}
 	sub sp, sp, #0x28
 	mov r2, #0x4000000
@@ -557,8 +557,8 @@ ov02_data_021E3C4C: @ 0x021E3C4C
 ov02_data_021E3C50: @ 0x021E3C50
 	.word 0x021E87DC
 
-	arm_func_start ov02_func_021E3C54
-ov02_func_021E3C54: @ 0x021E3C54
+	arm_func_start SceneDownload_LoadSubGfx
+SceneDownload_LoadSubGfx: @ 0x021E3C54
 	ldr r3, ov02_data_021E3C78
 	ldr ip, ov02_data_021E3C7C
 	ldr r2, [r3]
@@ -581,8 +581,8 @@ ov02_data_021E3C80: @ 0x021E3C80
 ov02_data_021E3C84: @ 0x021E3C84
 	.word 0x05000600
 
-	arm_func_start ov02_func_021E3C88
-ov02_func_021E3C88: @ 0x021E3C88
+	arm_func_start Download_OnCommError
+Download_OnCommError: @ 0x021E3C88
 	ldr ip, ov02_data_021E3C9C
 	mov r3, r1
 	mov r1, #0
@@ -607,8 +607,8 @@ ov02_func_021E3CA0: @ 0x021E3CA0
 ov02_data_021E3CC4: @ 0x021E3CC4
 	.word 0x021BF238
 
-	arm_func_start ov02_func_021E3CC8
-ov02_func_021E3CC8: @ 0x021E3CC8
+	arm_func_start DownloadWork_Destruct
+DownloadWork_Destruct: @ 0x021E3CC8
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1c
@@ -1689,8 +1689,8 @@ ov02_func_021E3CC8: @ 0x021E3CC8
 	.word 0x00000001
 	.word 0x00000000
 
-	arm_func_start ov02_func_021E4DA4
-ov02_func_021E4DA4: @ 0x021E4DA4
+	arm_func_start SceneResult_StaticInit
+SceneResult_StaticInit: @ 0x021E4DA4
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r0, #4
@@ -1838,7 +1838,7 @@ ov02_data_021E4FC4: @ 0x021E4FC4
 	.word 0x021E7DFC
 	.global ov02_data_021E4FC8
 ov02_data_021E4FC8: @ 0x021E4FC8
-	.word ov02_func_021DE3AC
+	.word ResultData_Destruct
 	.global ov02_data_021E4FCC
 ov02_data_021E4FCC: @ 0x021E4FCC
 	.word 0x021E73A4
@@ -1876,8 +1876,8 @@ ov02_data_021E4FF4: @ 0x021E4FF4
 ov02_data_021E4FF8: @ 0x021E4FF8
 	.word 0x021E750C
 
-	arm_func_start ov02_func_021E4FFC
-ov02_func_021E4FFC: @ 0x021E4FFC
+	arm_func_start SceneEdLogo_StaticInit
+SceneEdLogo_StaticInit: @ 0x021E4FFC
 	push {r3, lr}
 	ldr r0, ov02_data_021E501C
 	bl MsgPanel_Construct
@@ -1896,8 +1896,8 @@ ov02_data_021E5020: @ 0x021E5020
 ov02_data_021E5024: @ 0x021E5024
 	.word 0x021E8538
 
-	arm_func_start ov02_func_021E5028
-ov02_func_021E5028: @ 0x021E5028
+	arm_func_start SceneDownload_StaticInit
+SceneDownload_StaticInit: @ 0x021E5028
 	push {r3, lr}
 	ldr r0, ov02_data_021E5048
 	bl MsgPanel_Construct
@@ -1914,13 +1914,13 @@ ov02_data_021E504C: @ 0x021E504C
 	.word 0x021E87C0
 	.global ov02_data_021E5050
 ov02_data_021E5050: @ 0x021E5050
-	.word ov02_func_021E3CC8
+	.word DownloadWork_Destruct
 	.global ov02_data_021E5054
 ov02_data_021E5054: @ 0x021E5054
 	.word 0x021E87B4
-	.word ov02_func_021E4DA4
-	.word ov02_func_021E4FFC
-	.word ov02_func_021E5028
+	.word SceneResult_StaticInit
+	.word SceneEdLogo_StaticInit
+	.word SceneDownload_StaticInit
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -2550,8 +2550,8 @@ ov02_data_021E5054: @ 0x021E5054
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov02_func_021DBF30
-	.word ov02_func_021DE334
+	.word Ov02BlockOp_Destruct
+	.word Ov02BlockOp_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02034304
