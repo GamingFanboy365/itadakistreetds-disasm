@@ -3967,7 +3967,7 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r0, [r0, #0x1c]
 	bl ov01_func_0221CEA8
 	mov r0, #0
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_0222833C:
 	ldr r0, ov01_data_0222837C
 	bl func_02042C50

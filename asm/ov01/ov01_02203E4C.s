@@ -3937,7 +3937,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	str r1, [r0, #0x104]
 .L_0220718C:
 	mov r0, #2
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_022072F0
 .L_02207198:
 	ldr r0, ov01_data_02207380

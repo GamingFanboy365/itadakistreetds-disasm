@@ -3171,7 +3171,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #0
 	bne .L_0221F624
 	mov r0, #0x15
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_0221F624
 .L_0221F60C:
 	mov r0, #3
@@ -3179,7 +3179,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #0
 	bne .L_0221F624
 	mov r0, #0x22
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_0221F624:
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0x34]
@@ -6931,7 +6931,7 @@ SceneTourMode_Update: @ 0x02221E84
 	cmp r0, #0
 	bne .L_02222CA8
 	mov r0, #1
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_02222CA8
 .L_02222838:
 	ldr r0, ov01_data_02222CE4
@@ -7081,7 +7081,7 @@ SceneTourMode_Update: @ 0x02221E84
 	str r1, [r0, #0x104]
 .L_02222A5C:
 	mov r0, #1
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_02222CA8
 .L_02222A68:
 	ldr r0, ov01_data_02222CE4

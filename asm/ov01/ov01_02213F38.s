@@ -4193,7 +4193,7 @@ SceneNameInput_Update: @ 0x022177BC
 	ldr r0, [r0]
 	bl MIi_CpuCopy16
 	mov r0, #0
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_022178B4:
 	ldr r0, ov01_data_02217964
 	ldr r0, [r0]
@@ -4202,7 +4202,7 @@ SceneNameInput_Update: @ 0x022177BC
 	beq .L_022178D4
 	bl ov01_func_02217BF4
 	mov r0, #0
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_022178D4:
 	ldr r0, ov01_data_02217964
 	ldr r1, ov01_data_02217970

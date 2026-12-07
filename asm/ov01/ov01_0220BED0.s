@@ -1364,7 +1364,7 @@ SceneScore1_Update: @ 0x0220CFA8
 	cmp r0, #0
 	bne .L_0220D058
 	mov r0, #0x16
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_0220D058:
 	ldr r0, ov01_data_0220D0A0
 	ldr r0, [r0, #0x1f0]
@@ -6034,7 +6034,7 @@ SceneScore2_Update: @ 0x02210CE8
 	cmp r0, #0
 	bne .L_02210DC8
 	mov r0, #0x17
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_02210DC8:
 	ldr r0, ov01_data_02210E4C
 	bl func_02042C50

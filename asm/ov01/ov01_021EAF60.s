@@ -1896,8 +1896,8 @@ ov01_func_021EC684: @ 0x021EC684
 ov01_data_021EC798: @ 0x021EC798
 	.word 0x45800000
 
-	arm_func_start SceneShop_Enter
-SceneShop_Enter: @ 0x021EC79C
+	arm_func_start ScenePark_Enter
+ScenePark_Enter: @ 0x021EC79C
 	push {r3, lr}
 	ldr r1, ov01_data_021EC7F0
 	str r0, [r1, #0xc]
@@ -1925,19 +1925,19 @@ ov01_data_021EC7F0: @ 0x021EC7F0
 	.word 0x02246B3C
 	.global ov01_data_021EC7F4
 ov01_data_021EC7F4: @ 0x021EC7F4
-	.word SceneShop_Exit
+	.word ScenePark_Exit
 	.global ov01_data_021EC7F8
 ov01_data_021EC7F8: @ 0x021EC7F8
-	.word SceneShop_Init
+	.word ScenePark_Init
 	.global ov01_data_021EC7FC
 ov01_data_021EC7FC: @ 0x021EC7FC
-	.word Shop_Welcome
+	.word ScenePark_Update
 	.global ov01_data_021EC800
 ov01_data_021EC800: @ 0x021EC800
-	.word SceneShop_Callback8
+	.word ScenePark_Callback8
 
-	arm_func_start SceneShop_Init
-SceneShop_Init: @ 0x021EC804
+	arm_func_start ScenePark_Init
+ScenePark_Init: @ 0x021EC804
 	push {r4, r5, lr}
 	sub sp, sp, #0x2c
 	ldr r0, ov01_data_021ECDA8
@@ -1993,7 +1993,7 @@ SceneShop_Init: @ 0x021EC804
 	add r3, r3, #1
 	cmp r3, #2
 	blt .L_021EC8C0
-	bl SceneShop_SetupGfx
+	bl ScenePark_SetupGfx
 	ldr r0, ov01_data_021ECDBC
 	ldr r1, ov01_data_021ECDA8
 	ldr r0, [r0, #0x864]
@@ -2378,8 +2378,8 @@ ov01_data_021ECDEC: @ 0x021ECDEC
 ov01_data_021ECDF0: @ 0x021ECDF0
 	.word 0x0223E008
 
-	arm_func_start Shop_Welcome
-Shop_Welcome: @ 0x021ECDF4
+	arm_func_start ScenePark_Update
+ScenePark_Update: @ 0x021ECDF4
 	push {r4, lr}
 	sub sp, sp, #0x40
 	ldr r0, ov01_data_021EDDB0
@@ -2990,7 +2990,7 @@ Shop_Welcome: @ 0x021ECDF4
 	strh r1, [r0, #0x1e]
 	b .L_021EE518
 .L_021ED55C:
-	bl Shop_MenuInput
+	bl Park_ShopMenuInput
 	b .L_021EE518
 .L_021ED564:
 	ldr r1, [r3, #0x418]
@@ -4231,8 +4231,8 @@ ov01_func_021EE594: @ 0x021EE594
 ov01_data_021EE5CC: @ 0x021EE5CC
 	.word 0x0223E230
 
-	arm_func_start SceneShop_Callback8
-SceneShop_Callback8: @ 0x021EE5D0
+	arm_func_start ScenePark_Callback8
+ScenePark_Callback8: @ 0x021EE5D0
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -4283,8 +4283,8 @@ ov01_data_021EE65C: @ 0x021EE65C
 ov01_data_021EE660: @ 0x021EE660
 	.word 0x021A5140
 
-	arm_func_start SceneShop_Exit
-SceneShop_Exit: @ 0x021EE664
+	arm_func_start ScenePark_Exit
+ScenePark_Exit: @ 0x021EE664
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov01_data_021EE858
 	ldr r0, [r0, #0x3dc]
@@ -4449,8 +4449,8 @@ ov01_data_021EE870: @ 0x021EE870
 ov01_data_021EE874: @ 0x021EE874
 	.word 0x0219CEA0
 
-	arm_func_start SceneShop_SetupGfx
-SceneShop_SetupGfx: @ 0x021EE878
+	arm_func_start ScenePark_SetupGfx
+ScenePark_SetupGfx: @ 0x021EE878
 	push {r3, lr}
 	ldr r1, ov01_data_021EE928
 	mov r0, #0
@@ -4473,7 +4473,7 @@ SceneShop_SetupGfx: @ 0x021EE878
 	ldr r0, [r1]
 	bic r0, r0, #0x7000000
 	str r0, [r1]
-	bl SceneShop_SetVramBanks
+	bl ScenePark_SetVramBanks
 	mov r0, #3
 	bl func_02033290
 	bl func_0203060C
@@ -4492,8 +4492,8 @@ SceneShop_SetupGfx: @ 0x021EE878
 	ldr r0, ov01_data_021EE934
 	bl func_02042BE4
 	bl ov01_func_021EF550
-	bl SceneShop_LoadMainGfx
-	bl SceneShop_LoadSubGfx
+	bl ScenePark_LoadMainGfx
+	bl ScenePark_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_021EE928
 ov01_data_021EE928: @ 0x021EE928
@@ -4508,8 +4508,8 @@ ov01_data_021EE930: @ 0x021EE930
 ov01_data_021EE934: @ 0x021EE934
 	.word 0x0219F900
 
-	arm_func_start SceneShop_SetVramBanks
-SceneShop_SetVramBanks: @ 0x021EE938
+	arm_func_start ScenePark_SetVramBanks
+ScenePark_SetVramBanks: @ 0x021EE938
 	push {r3, lr}
 	mov r0, #5
 	bl GX_SetBankForTex
@@ -4551,8 +4551,8 @@ ov01_data_021EE9C0: @ 0x021EE9C0
 ov01_data_021EE9C4: @ 0x021EE9C4
 	.word 0x04001000
 
-	arm_func_start SceneShop_LoadMainGfx
-SceneShop_LoadMainGfx: @ 0x021EE9C8
+	arm_func_start ScenePark_LoadMainGfx
+ScenePark_LoadMainGfx: @ 0x021EE9C8
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x28
 	mov ip, #0x4000000
@@ -5052,8 +5052,8 @@ ov01_data_021EF0E8: @ 0x021EF0E8
 ov01_data_021EF0EC: @ 0x021EF0EC
 	.word 0x022470D4
 
-	arm_func_start SceneShop_LoadSubGfx
-SceneShop_LoadSubGfx: @ 0x021EF0F0
+	arm_func_start ScenePark_LoadSubGfx
+ScenePark_LoadSubGfx: @ 0x021EF0F0
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, ov01_data_021EF4F8

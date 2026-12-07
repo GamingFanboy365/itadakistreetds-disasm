@@ -5077,7 +5077,7 @@ SceneItemCollection_Update: @ 0x021D6460
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #0x18
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	mov r0, #0x90
 	bl Snd_PlaySe
 	pop {r3, pc}
@@ -7912,15 +7912,15 @@ SceneCollectionOther_Update: @ 0x021D8A50
 	b .L_021D8AD0
 .L_021D8AB0:
 	mov r0, #0x19
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_021D8AD0
 .L_021D8ABC:
 	mov r0, #0x1a
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_021D8AD0
 .L_021D8AC8:
 	mov r0, #0x1b
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_021D8AD0:
 	mov r0, #0x90
 	bl Snd_PlaySe

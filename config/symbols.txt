@@ -984,7 +984,7 @@ ov01 021DD084 Comm_ItemTradeChoice           # W78/79/93/134
 ov01 021DD82C Comm_ItemTradeRequest          # W134/144/151 request sent / received
 ov01 021E3A3C Comm_JoinOrCreateGroup         # W131/132/133/117
 ov01 021E9BFC Wfc_ShowUserInfoWarnings       # W4/7/8/10 DS / DS-card Wi-Fi user info
-ov01 021ECDF4 Shop_Welcome                   # S0/1/3 dress-up shop greeting, C1
+ov01 021ECDF4 ScenePark_Update                   # park hub update: runs the hub menus (Park_*MenuInput) and starts the sub-scenes; shows the dress-up shop greeting S0/1/3 and C1
 ov01 021F1784 Park_NoSuspendData             # C70 tour mode / C71 free play suspend data missing
 ov01 021F31A4 Friend_RosterFull              # C30/31 cannot register more friends
 ov01 021F4270 Park_SaveAndAskContinue        # C60/61/62/65
@@ -1205,10 +1205,10 @@ ov01 021E9A8C SceneWfcConnect_Enter  # /Other_scene/lobby; WiFiMsg 4-10 Wi-Fi us
 ov01 021E9AD8 SceneWfcConnect_Init
 ov01 021EB534 SceneWfcConnect_Callback8
 ov01 021EB5F0 SceneWfcConnect_Exit
-ov01 021EC79C SceneShop_Enter  # update is Shop_Welcome
-ov01 021EC804 SceneShop_Init
-ov01 021EE5D0 SceneShop_Callback8
-ov01 021EE664 SceneShop_Exit
+ov01 021EC79C ScenePark_Enter  # theme park hub scene (park_main graphics)
+ov01 021EC804 ScenePark_Init
+ov01 021EE5D0 ScenePark_Callback8
+ov01 021EE664 ScenePark_Exit
 ov01 021F9E54 SceneOpponentSelect_Enter  # /Other_scene/free_char_select fr_bg; WiFiMsg 103-106, ThemeParkSysMsg 2 pick 3 opponents
 ov01 021FA490 SceneOpponentSelect_Update
 ov01 021FB6F0 SceneOpponentSelect_Callback8
@@ -2783,10 +2783,10 @@ arm9 02032FE4 Util_AngleBetweenXZ           # (x0, z0, x1, z1): func_02002C90(x1
 # ===== ov01: avatar shop, collections, item trade, map select, park hub menus, scene graphics setup =====
 # --- ov01 avatar (dress-up) shop screens: /Other_scene/shop files; hub menu S6-S9 (ov01_func_021F3EE0 shows S6+cursor)
 #     picks SceneAvatarShop_Enter(0 buy / 1 sell / 2 dress up). Each mode is an object with a 4-entry vtable
-#     (init, update, callback8, exit) called by the scene callbacks; Update returns to SceneShop_Enter(10/11/12).
-ov01 021CA160 SceneAvatarShop_Enter          # (mode) Scene_SetNext; called from Shop_Welcome with mode 0/1/2
+#     (init, update, callback8, exit) called by the scene callbacks; Update returns to ScenePark_Enter(10/11/12).
+ov01 021CA160 SceneAvatarShop_Enter          # (mode) Scene_SetNext; called from ScenePark_Update with mode 0/1/2
 ov01 021CA190 SceneAvatarShop_Init           # mode 0: AvatarShopBuy_Construct, 1: AvatarShopSell_Construct, 2: AvatarShopDressUp_Construct; stored at 0x02244D60; vtable[0]
-ov01 021CA248 SceneAvatarShop_Update         # AvatarShop_CheckDone -> fade, SceneShop_Enter(10/11/12 by mode), SE 0x90; else vtable[1]
+ov01 021CA248 SceneAvatarShop_Update         # AvatarShop_CheckDone -> fade, ScenePark_Enter(10/11/12 by mode), SE 0x90; else vtable[1]
 ov01 021CA2FC SceneAvatarShop_Callback8      # vtable[2]
 ov01 021CA328 SceneAvatarShop_Exit           # vtable[3], Mem_FreeThunk
 ov01 021CA368 AvatarShop_MakeFilePath        # (obj, out, kind 0 obj/1 bg, n, ext idx) sprintf "%s/shop_%s_%02d%s" with "/Other_scene/shop"
@@ -2839,9 +2839,9 @@ ov01 021D5BB8 ItemTrade_SelectItem           # W82 when the picked item is being
 ov01 021D5C70 ItemTrade_EndSelection         # nothing picked: W85 give nothing? (state 6); else +0xC |= 0x20, state 9
 ov01 021D5CEC ItemTrade_AskConfirmGive       # count +0x12 == 0: W85 (state 6), else W86 give these? (state 5)
 # --- items collection (hub data menu entry C14): /Other_scene/collection colle_%s_04_%02d, avatar parts
-ov01 021D63E8 SceneItemCollection_Enter      # Scene_SetNext; called from Shop_Welcome
+ov01 021D63E8 SceneItemCollection_Enter      # Scene_SetNext; called from ScenePark_Update
 ov01 021D641C SceneItemCollection_Init       # ItemColle_Construct (0x538 bytes) at 0x02244E3C, ItemColle_SetupGfx
-ov01 021D6460 SceneItemCollection_Update     # ItemColle_IsDone -> fade, SceneShop_Enter(0x18), SE 0x90; else ItemColle_Update
+ov01 021D6460 SceneItemCollection_Update     # ItemColle_IsDone -> fade, ScenePark_Enter(0x18), SE 0x90; else ItemColle_Update
 ov01 021D64C8 SceneItemCollection_Callback8  # ov01_func_021D67E4
 ov01 021D64E0 SceneItemCollection_Exit       # ov01_func_021D6810, ItemColle_Destruct, Mem_FreeThunk
 ov01 021D6518 ItemColle_Construct            # 6 x 0x4C entries at +0x14, 7 at +0x1DC
@@ -2853,9 +2853,9 @@ ov01 021D6B6C ItemColle_LoadSubGfx           # G2S_GetBG0/BG1/BG2CharPtr
 ov01 021D6D18 ItemColle_LoadMainGfx          # G2_GetBG1CharPtr
 ov01 021D6780 ItemColle_Update               # B sets +0xC bit 0x40
 # --- /Other_scene/colle_other collections (hub collection submenu C19-C21): mode 0 characters, 1 chance cards, 2 BGM
-ov01 021D8974 SceneCollectionOther_Enter     # (mode) Scene_SetNext; Shop_Welcome passes 0/1/2
+ov01 021D8974 SceneCollectionOther_Enter     # (mode) Scene_SetNext; ScenePark_Update passes 0/1/2
 ov01 021D89A4 SceneCollectionOther_Init      # mode 0 ColleChara_Construct, 1 ColleChanceCard_Construct, 2 ColleBgm_Construct; stored at 0x02244E40; vtable[0]
-ov01 021D8A50 SceneCollectionOther_Update    # done -> fade, SceneShop_Enter(0x19/0x1A/0x1B by mode), SE 0x90; else vtable[1]
+ov01 021D8A50 SceneCollectionOther_Update    # done -> fade, ScenePark_Enter(0x19/0x1A/0x1B by mode), SE 0x90; else vtable[1]
 ov01 021D8AF8 SceneCollectionOther_Callback8 # vtable[2]
 ov01 021D8B24 SceneCollectionOther_Exit      # vtable[3], Mem_FreeThunk
 ov01 021D8BC4 ColleOther_SetVramBanks        # Vram_DisableAllBanks, GX_SetBankFor* main and sub
@@ -2900,10 +2900,10 @@ ov01 021E8508 SceneAvatarTradeWf_LoadSubGfx  # atrade_bg_s00 / s01_wf (G2S_GetBG
 ov01 021EB7CC SceneWfcConnect_SetupGfx
 ov01 021EB920 SceneWfcConnect_LoadMainGfx    # lobby_bg_u0/u1, msg frame (G2_GetBG1/BG2CharPtr)
 ov01 021EBC20 SceneWfcConnect_LoadSubGfx     # lobby_bg_s0/s1 (G2S_GetBG0CharPtr); TextBox W142
-ov01 021EE878 SceneShop_SetupGfx             # SceneShop_SetVramBanks, SceneShop_LoadMainGfx, SceneShop_LoadSubGfx
-ov01 021EE938 SceneShop_SetVramBanks
-ov01 021EE9C8 SceneShop_LoadMainGfx          # park_main p_bg_main, p_obj_u, save_free_win (G2_GetBG2CharPtr); P202 low battery
-ov01 021EF0F0 SceneShop_LoadSubGfx           # t_save_bg_00-02, fr_cha (G2S_GetBG0CharPtr, sub OBJ ext palette)
+ov01 021EE878 ScenePark_SetupGfx             # ScenePark_SetVramBanks, ScenePark_LoadMainGfx, ScenePark_LoadSubGfx
+ov01 021EE938 ScenePark_SetVramBanks
+ov01 021EE9C8 ScenePark_LoadMainGfx          # park_main p_bg_main, p_obj_u, save_free_win (G2_GetBG2CharPtr); P202 low battery
+ov01 021EF0F0 ScenePark_LoadSubGfx           # t_save_bg_00-02, fr_cha (G2S_GetBG0CharPtr, sub OBJ ext palette)
 ov01 021F7444 SceneMapSelect_SetupGfx        # SceneMapSelect_SetVramBanks, Comm_PickMap (main), SceneMapSelect_LoadSubGfx
 ov01 021F7520 SceneMapSelect_SetVramBanks
 ov01 021F8004 SceneMapSelect_LoadSubGfx      # fr_bg_map, common_bg, sys_s_obj (G2S_GetBG0/BG1CharPtr); TextBox P27+map (P41 hidden)
@@ -2950,12 +2950,12 @@ ov01 021F6578 SceneMapSelect_Update          # MapSelect_MoveCursor; leaves to S
 ov01 021F6E54 SceneMapSelect_Callback8
 ov01 021F6E94 SceneMapSelect_Exit
 ov01 021F6F80 MapSelect_MoveCursor           # cursor +0xF8 over 14 maps (2 rows of 7), TextBox P27+map (P41 hidden)
-# --- park hub (SceneShop / Shop_Welcome) menus; panel 0x02246D80, hub state 0x02246B3C+0x3D8
+# --- park hub (ScenePark_Update) menus; panel 0x02246D80, hub state 0x02246B3C+0x3D8
 ov01 021F27C0 Park_DataMenuInput             # 6 entries, shows C11+cursor; entry 2 opens the records menu (C17+), entry 4 the collection menu (C19+)
 ov01 021F2AD8 Park_RecordsMenuInput          # 2 entries, C17+cursor; B back to C11+
 ov01 021F2CA4 Park_CollectionMenuInput       # 3 entries, C19+cursor; C22 not selectable yet; B back to C11+
 ov01 021F2F3C Park_CommMenuInput             # 5 entries, C23+cursor / C29; friend code submenu C27+
-ov01 021F3EE0 Shop_MenuInput                 # 4 entries, S6+cursor (buy / sell / dress up / quit)
+ov01 021F3EE0 Park_ShopMenuInput                 # 4 entries, S6+cursor (buy / sell / dress up / quit)
 ov01 021F408C Park_HelpMenuInput             # 6 entries, C54+cursor, C16 back
 ov01 021F4974 Park_ShowMsgAndSetState        # (msg_id, state, now, allow_b): MsgPanel_ShowTypedMsg + hub state at once, or after A (SE 0x8F) / B (SE 0x90)
 ov01 021F5D00 Park_SaveStep                  # step +0xA4 of 0x0224703C: save (func_0203A598/0203A918), WifiData_StartWrite/PollWrite User, FriendList, FriendRecords; 1 when done

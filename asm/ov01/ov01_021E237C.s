@@ -2825,7 +2825,7 @@ ov01_data_021E4878: @ 0x021E4878
 	.word SceneAvatarTradeWl_Enter
 	.global ov01_data_021E487C
 ov01_data_021E487C: @ 0x021E487C
-	.word SceneShop_Enter
+	.word ScenePark_Enter
 
 	arm_func_start ov01_func_021E4880
 ov01_func_021E4880: @ 0x021E4880
@@ -10467,7 +10467,7 @@ ov01_data_021EABC4: @ 0x021EABC4
 	.word 0x0000900A
 	.global ov01_data_021EABC8
 ov01_data_021EABC8: @ 0x021EABC8
-	.word SceneShop_Enter
+	.word ScenePark_Enter
 	.global ov01_data_021EABCC
 ov01_data_021EABCC: @ 0x021EABCC
 	.word 0x00009008

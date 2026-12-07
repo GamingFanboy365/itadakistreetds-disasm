@@ -1010,8 +1010,8 @@ ov01_data_021F3ED8: @ 0x021F3ED8
 ov01_data_021F3EDC: @ 0x021F3EDC
 	.word 0x00004021
 
-	arm_func_start Shop_MenuInput
-Shop_MenuInput: @ 0x021F3EE0
+	arm_func_start Park_ShopMenuInput
+Park_ShopMenuInput: @ 0x021F3EE0
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021F407C
@@ -9634,7 +9634,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	mov r2, fp
 	mov r0, #2
 	strh r2, [r1, #0xa8]
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_021FB648
 .L_021FAF60:
 	mov r0, #3

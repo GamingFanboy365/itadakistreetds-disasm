@@ -7844,7 +7844,7 @@ ov01_func_022342E0: @ 0x022342E0
 	bx ip
 	.global ov01_data_022342EC
 ov01_data_022342EC: @ 0x022342EC
-	.word SceneShop_Enter
+	.word ScenePark_Enter
 
 	arm_func_start ov01_func_022342F0
 ov01_func_022342F0: @ 0x022342F0

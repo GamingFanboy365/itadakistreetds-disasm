@@ -120,15 +120,15 @@ SceneAvatarShop_Update: @ 0x021CA248
 	b .L_021CA2C8
 .L_021CA2A8:
 	mov r0, #0xa
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_021CA2C8
 .L_021CA2B4:
 	mov r0, #0xb
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 	b .L_021CA2C8
 .L_021CA2C0:
 	mov r0, #0xc
-	bl SceneShop_Enter
+	bl ScenePark_Enter
 .L_021CA2C8:
 	mov r0, #0x90
 	bl Snd_PlaySe
