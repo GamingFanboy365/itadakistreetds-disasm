@@ -6467,7 +6467,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	b .L_021DEF18
 .L_021DEE40:
 	ldr r0, ov00_data_021DF858
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021DEF74
 .L_021DEE4C:
 	ldr r1, ov00_data_021DF85C
@@ -10269,7 +10269,7 @@ ov00_func_021E1BA8: @ 0x021E1BA8
 	mov r1, #0
 	bl ov00_func_021CA8F8
 	ldr r0, ov00_data_021E1C74
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	ldr r1, ov00_data_021E1C78
 	mov r2, #0
 	mov r0, #0x1a
@@ -10537,7 +10537,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	ldrb r1, [r2, #0x11]
 	bic r1, r1, #1
 	strb r1, [r2, #0x11]
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	ldr r0, [r6, #0x24]
 	ldr r2, ov00_data_021E2100
 	mov r1, #0

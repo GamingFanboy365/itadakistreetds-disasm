@@ -297,8 +297,8 @@ ov01_data_021F3570: @ 0x021F3570
 ov01_data_021F3574: @ 0x021F3574
 	.word 0x00002108
 
-	arm_func_start ov01_func_021F3578
-ov01_func_021F3578: @ 0x021F3578
+	arm_func_start Park_SaveGame
+Park_SaveGame: @ 0x021F3578
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021F37E4
@@ -491,8 +491,8 @@ ov01_data_021F37FC: @ 0x021F37FC
 ov01_data_021F3800: @ 0x021F3800
 	.word 0x00004034
 
-	arm_func_start ov01_func_021F3804
-ov01_func_021F3804: @ 0x021F3804
+	arm_func_start Park_SaveAndExplainFriendCodes
+Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021F3BE4
@@ -795,8 +795,8 @@ ov01_data_021F3C08: @ 0x021F3C08
 ov01_data_021F3C0C: @ 0x021F3C0C
 	.word 0x00004029
 
-	arm_func_start ov01_func_021F3C10
-ov01_func_021F3C10: @ 0x021F3C10
+	arm_func_start Park_StartSettingsAndSave
+Park_StartSettingsAndSave: @ 0x021F3C10
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021F3EBC

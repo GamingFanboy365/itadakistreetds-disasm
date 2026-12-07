@@ -1771,14 +1771,14 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	bl func_02042CD8
 	b .L_0221F624
 .L_0221E220:
-	bl ov01_func_02220DA8
+	bl Park_AskDiscardCard
 	ldr r0, ov01_data_0221F038
 	bl func_02042C50
 	ldr r0, ov01_data_0221F038
 	bl func_02042CD8
 	b .L_0221F624
 .L_0221E238:
-	bl ov01_func_022210F4
+	bl Park_AskDiscardCard2
 	ldr r0, ov01_data_0221F038
 	bl func_02042C50
 	ldr r0, ov01_data_0221F038
@@ -4964,8 +4964,8 @@ ov01_data_02220DA0: @ 0x02220DA0
 ov01_data_02220DA4: @ 0x02220DA4
 	.word 0x0000306C
 
-	arm_func_start ov01_func_02220DA8
-ov01_func_02220DA8: @ 0x02220DA8
+	arm_func_start Park_AskDiscardCard
+Park_AskDiscardCard: @ 0x02220DA8
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r2, ov01_data_022210C8
@@ -5219,8 +5219,8 @@ ov01_data_022210EC: @ 0x022210EC
 ov01_data_022210F0: @ 0x022210F0
 	.word 0x022422C8
 
-	arm_func_start ov01_func_022210F4
-ov01_func_022210F4: @ 0x022210F4
+	arm_func_start Park_AskDiscardCard2
+Park_AskDiscardCard2: @ 0x022210F4
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r3, ov01_data_02221350

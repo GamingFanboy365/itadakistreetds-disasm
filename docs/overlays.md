@@ -21,5 +21,5 @@ The casino screens were identified by drawing their `.isc` tile maps with
 their `.icg` tiles and `.icl` palettes. `casinoMsg.itms` (202 messages) follows
 the same order: 0–37 slots (30–37 the Goomba version), 38–64 あみだドカン,
 65–114 モンスターコロシアム, 115–201 銀のタロット. Some tarot results are
-shown by ov00 code (`casinoMsg` 172, 187, 194 from `ov00_func_021D36A4` and
-`ov00_func_021D30DC`).
+shown by ov00 code (`casinoMsg` 172, 187, 194 from `CasinoEvt_IncomeAndFeeShare` and
+`CasinoEvt_PaperShopsToStraw`).

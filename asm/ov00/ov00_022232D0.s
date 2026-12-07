@@ -1389,9 +1389,9 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021CF118
 	.word 0x00000000
-	.word ov00_func_021D0824
+	.word ChanceEvt_AreaSlot
 	.word 0x00000000
-	.word ov00_func_021D0824
+	.word ChanceEvt_AreaSlot
 	.word 0x00000000
 	.word ChanceEvt_SellShop
 	.word 0x00000000
@@ -1401,31 +1401,31 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021CFA6C
 	.word 0x00000000
-	.word ov00_func_021D0824
+	.word ChanceEvt_AreaSlot
 	.word 0x00000000
 	.word ChanceEvt_BuyStock
 	.word 0x00000000
 	.word ov00_func_021CF6B0
 	.word 0x00000000
-	.word ov00_func_021D0824
+	.word ChanceEvt_AreaSlot
 	.word 0x00000000
-	.word ov00_func_021D0BAC
+	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
-	.word ov00_func_021D0BAC
+	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
 	.word ChanceEvt_PayPerShare
 	.word 0x00000000
-	.word ov00_func_021D0E60
+	.word ChanceEvt_AreaPriceChange
 	.word 0x00000000
 	.word ChanceEvt_Pay20GPerShop
 	.word 0x00000000
 	.word ChanceEvt_Pay150G
 	.word 0x00000000
-	.word ov00_func_021D123C
+	.word ChanceEvt_ChangeAllOwnedShops
 	.word 0x00000000
-	.word ov00_func_021D0824
+	.word ChanceEvt_AreaSlot
 	.word 0x00000000
-	.word ov00_func_021D0824
+	.word ChanceEvt_AreaSlot
 	.word 0x00000000
 	.word ov00_func_021D138C
 	.word 0x00000000
@@ -1447,15 +1447,15 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_BuyStock
 	.word 0x00000000
-	.word ov00_func_021D0BAC
+	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
 	.word ov00_func_021D1520
 	.word 0x00000000
 	.word ov00_func_021D1520
 	.word 0x00000000
-	.word ov00_func_021D0BAC
+	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
-	.word ov00_func_021D0BAC
+	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
 	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
@@ -1487,15 +1487,15 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
-	.word ov00_func_021D1EF0
+	.word ChanceEvt_ChangeAllOwnedShops2
 	.word 0x00000000
 	.word ChanceEvt_OthersMoveOnly1
 	.word 0x00000000
-	.word ov00_func_021D0E60
+	.word ChanceEvt_AreaPriceChange
 	.word 0x00000000
 	.word ChanceEvt_MovePlayers
 	.word 0x00000000
-	.word ov00_func_021D20A4
+	.word ChanceEvt_ShopPriceDown50
 	.word 0x00000000
 	.word ov00_func_021CF978
 	.word 0x00000000
@@ -1521,7 +1521,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ChanceEvt_MovePlayers
 	.word 0x00000000
-	.word ov00_func_021D0BAC
+	.word ChanceEvt_AreaSlot2
 	.word 0x00000000
 	.word ChanceEvt_BuyVacantShop
 	.word 0x00000000
@@ -1547,7 +1547,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word ov00_func_021D2F58
 	.word 0x00000000
-	.word ov00_func_021D30DC
+	.word CasinoEvt_PaperShopsToStraw
 	.word 0x00000000
 	.word ov00_func_021D3220
 	.word 0x00000000

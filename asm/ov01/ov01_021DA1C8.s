@@ -5806,11 +5806,11 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	mov r1, #0
 	str r1, [r0, #0x30]
 .L_021DED3C:
-	bl ov01_func_021E2D34
+	bl Comm_ConfirmCardExchangeMembers
 	bl ov01_func_021E2AD8
 	b .L_021E0894
 .L_021DED48:
-	bl ov01_func_021E2D34
+	bl Comm_ConfirmCardExchangeMembers
 	bl ov01_func_021DE5A4
 	mov r0, r4
 	bl ext_arm_020470B8
@@ -5960,7 +5960,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl MsgPanel_ShowTypedMsg
 	b .L_021E0894
 .L_021DEF68:
-	bl ov01_func_021E2D34
+	bl Comm_ConfirmCardExchangeMembers
 	bl ov01_func_021DE5A4
 	cmp r0, #0
 	beq .L_021E0894
@@ -6047,7 +6047,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	str r1, [r0, #0x3d8]
 	b .L_021E0894
 .L_021DF0B4:
-	bl ov01_func_021E2D34
+	bl Comm_ConfirmCardExchangeMembers
 	mov r5, #0
 	mov r6, r5
 	mov r1, #1
@@ -6089,7 +6089,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	b .L_021E0894
 .L_021DF14C:
 	bl ov01_func_021DE5A4
-	bl ov01_func_021E2D34
+	bl Comm_ConfirmCardExchangeMembers
 	b .L_021E0894
 .L_021DF158:
 	mov r0, #1

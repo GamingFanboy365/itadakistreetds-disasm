@@ -5081,8 +5081,8 @@ ov00_func_02206A34: @ 0x02206A34
 	str r0, [r4, #0x2c]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_02206A88
-ov00_func_02206A88: @ 0x02206A88
+	arm_func_start Board_AskWhichMark
+Board_AskWhichMark: @ 0x02206A88
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -5138,7 +5138,7 @@ ov00_func_02206A88: @ 0x02206A88
 	ldr r1, ov00_data_02206B88
 	ldr r3, ov00_data_02206B8C
 	mov r2, #0xd
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	pop {r3, r4, r5, pc}
 	.global ov00_data_02206B6C
 ov00_data_02206B6C: @ 0x02206B6C
@@ -5248,7 +5248,7 @@ ov00_func_02206C38: @ 0x02206C38
 	mov r0, #0x8f
 	bl func_0203215C
 	ldr r0, ov00_data_02206CBC
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 .L_02206CB4:

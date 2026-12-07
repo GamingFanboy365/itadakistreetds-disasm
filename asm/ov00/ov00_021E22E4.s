@@ -882,7 +882,7 @@ ov00_func_021E2DCC: @ 0x021E2DCC
 	mov r1, #0
 	bl ov00_func_022029E4
 	ldr r0, ov00_data_021E3130
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	cmp r4, #2
 	bne .L_021E2EEC
 	ldr r0, ov00_data_021E3134
@@ -1650,7 +1650,7 @@ ov00_func_021E3634: @ 0x021E3634
 .L_021E37B4:
 	ldr r2, [sp, #0x20]
 	ldr r0, ov00_data_021E3A84
-	bl ov00_func_021F9AC0
+	bl Invest_Cancelled
 	cmp r0, #0
 	bne .L_021E3A70
 	mov r0, r7
@@ -1932,7 +1932,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	b .L_021E3B6C
 .L_021E3B20:
 	ldr r0, ov00_data_021E41AC
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021E3B74
 .L_021E3B2C:
 	cmp r6, #5
@@ -1951,11 +1951,11 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	mov r1, #0x1e
 	bl func_02032088
 	ldr r0, ov00_data_021E41AC
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021E3B74
 .L_021E3B6C:
 	ldr r0, ov00_data_021E41AC
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 .L_021E3B74:
 	ldr r0, ov00_data_021E41B8
 	mov r1, #0x13
@@ -2065,7 +2065,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41AC
 	mov r3, r4
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E41A4
 .L_021E3C80:
 	mov r0, #6
@@ -2234,7 +2234,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41AC
 	mov r3, r4
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, [r7, #0x10]
 	mov r1, #1
 	bl func_0203EAC8
@@ -2251,7 +2251,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41AC
 	ldr r3, ov00_data_021E41E8
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, r7
 	bl ov00_func_021E45B4
 	b .L_021E41A4
@@ -2303,7 +2303,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41AC
 	ldr r3, ov00_data_021E41F4
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E41A4
 .L_021E3FF0:
 	ldr r1, [r7, #0x10]
@@ -2333,7 +2333,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41AC
 	ldr r3, ov00_data_021E41FC
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E41A4
 .L_021E4060:
 	ldr r1, [r7, #0x10]
@@ -2345,7 +2345,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41AC
 	ldr r3, ov00_data_021E4204
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E41A4
 .L_021E4088:
 	ldr r0, [r7, #0x10]
@@ -2375,7 +2375,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r1, [r7, #0x10]
 	ldr r3, ov00_data_021E4210
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E41A4
 .L_021E40F8:
 	str r5, [r7, #8]
@@ -2383,7 +2383,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41AC
 	ldr r3, ov00_data_021E4214
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r3, r5
 	ldr r4, ov00_data_021E4218
 	ldr r2, ov00_data_021E421C
@@ -2422,7 +2422,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r1, [r7, #0x10]
 	ldr r0, ov00_data_021E41AC
 	rsb r3, r2, #0x2040
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, r7
 	bl ov00_func_021E45B4
 .L_021E41A4:
@@ -3079,7 +3079,7 @@ ov00_func_021E482C: @ 0x021E482C
 	mov r2, #1
 	ldr r0, ov00_data_021E4AA0
 	str r2, [r1]
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	ldr r0, [r4, #4]
 	add r0, r0, #1
 	str r0, [r4, #4]
@@ -3605,7 +3605,7 @@ ov00_func_021E4F10: @ 0x021E4F10
 	pop {r3, r4, pc}
 .L_021E4F60:
 	ldr r0, ov00_data_021E4FE8
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	ldr r0, [r4, #4]
 	add sp, sp, #4
 	add r0, r0, #1
@@ -4382,7 +4382,7 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	ldr r0, ov00_data_021E5A2C
 	ldr r3, ov00_data_021E5A34
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E5A10
 .L_021E5930:
 	mov r0, #6
@@ -4599,7 +4599,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	ldr r0, ov00_data_021E5CA0
 	ldr r3, ov00_data_021E5CA4
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, #4
 	strh r0, [r4, #0xc]
 	pop {r4, pc}
@@ -5029,7 +5029,7 @@ ov00_func_021E5F00: @ 0x021E5F00
 	bl ov00_func_021E0054
 	ldr r1, [r4, #0x14]
 	ldr r0, ov00_data_021E6214
-	bl ov00_func_02206A88
+	bl Board_AskWhichMark
 	ldr r0, ov00_data_021E6208
 	mov r1, #0x12
 	mov r2, #0
@@ -5100,7 +5100,7 @@ ov00_func_021E6218: @ 0x021E6218
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021E626C
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	ldr r0, [r4, #0x38]
 	bl ov00_func_021E0054
 	bl ov00_func_021D9F54
@@ -8238,7 +8238,7 @@ Game_SuspendSave: @ 0x021E8908
 	b .L_021E8970
 .L_021E8948:
 	ldr r0, ov00_data_021E8BE0
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021E8970
 .L_021E8954:
 	ldr r0, ov00_data_021E8BE4
@@ -8316,7 +8316,7 @@ Game_SuspendSave: @ 0x021E8908
 	ldr r0, ov00_data_021E8BE0
 	ldr r3, ov00_data_021E8BF0
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021E8BE0
 	bl ov00_func_021FF50C
 	b .L_021E8BD4
@@ -8343,7 +8343,7 @@ Game_SuspendSave: @ 0x021E8908
 	ldr r0, ov00_data_021E8BE0
 	ldr r3, ov00_data_021E8BF8
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021E8BE8
 	mov r1, #0
 	str r1, [r0]
@@ -8374,7 +8374,7 @@ Game_SuspendSave: @ 0x021E8908
 	ldr r2, [r5, #0x24]
 	ldr r0, ov00_data_021E8BE0
 	ldr r3, ov00_data_021E8BFC
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021E8BE0
 	bl ov00_func_021FF50C
 	mov r0, #1
@@ -8385,7 +8385,7 @@ Game_SuspendSave: @ 0x021E8908
 	ldr r0, ov00_data_021E8BE0
 	ldr r3, ov00_data_021E8C00
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021E8BE0
 	bl ov00_func_021FF50C
 	b .L_021E8BD4
@@ -8394,13 +8394,13 @@ Game_SuspendSave: @ 0x021E8908
 	ldr r0, ov00_data_021E8BE0
 	ldr r3, ov00_data_021E8C04
 	mov r2, #0x11
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021E8BE0
 	bl ov00_func_021FF50C
 	b .L_021E8BD4
 .L_021E8B50:
 	ldr r0, ov00_data_021E8BE0
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	mov r0, #1
 	bl ov00_func_021E0054
 	mov r0, r5
@@ -9635,7 +9635,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	ldr r0, ov00_data_021EA010
 	ldr r3, ov00_data_021EA01C
 	mov r2, #0x12
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E9FF8
 .L_021E9ACC:
 	ldr r0, [r5, #0x18]
@@ -9672,7 +9672,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	mov r2, #0x12
 	str r1, [sp]
 	ldr r1, [r5, #0x38]
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E9B74
 .L_021E9B54:
 	mov r0, r1
@@ -9682,7 +9682,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	ldr r3, ov00_data_021EA020
 	mov r1, #0
 	mov r2, #0x14
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 .L_021E9B74:
 	ldr r0, ov00_data_021EA018
 	mov r1, #0
@@ -9763,7 +9763,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	mov r2, #0x12
 	str r1, [sp]
 	ldr r1, [r5, #0x24]
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	add r0, r5, #0xa4
 	bl ov00_func_021FFDBC
 	add r0, r5, #0xa4
@@ -9814,7 +9814,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	mov r2, #0x12
 	str r1, [sp]
 	ldr r1, [r5, #0x24]
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021E9DC8
 .L_021E9D6C:
 	mov r0, #9
@@ -9893,7 +9893,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	mov r2, #0x12
 	str r1, [sp]
 	ldr r1, [r5, #0x38]
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	add r0, r5, #0xa4
 	bl ov00_func_021FFB44
 	add r0, r5, #0xa4
@@ -9916,7 +9916,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	ldr r0, ov00_data_021EA010
 	ldr r3, ov00_data_021EA03C
 	mov r2, #0x12
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r1, [r5, #0x38]
 	mov r2, #0
 	ldr r0, ov00_data_021EA018
@@ -9938,7 +9938,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	ldr r0, ov00_data_021EA010
 	ldr r3, ov00_data_021EA044
 	mov r2, #0x12
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r1, [r5, #0x38]
 	mov r2, #0
 	ldr r0, ov00_data_021EA018
@@ -9972,7 +9972,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	str r2, [r1, #0x114]
 	bl ov00_func_02201610
 	ldr r0, ov00_data_021EA010
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	add r0, r5, #0xa4
 	bl ov00_func_021FF07C
 	mov r2, #0
@@ -10110,7 +10110,7 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 	ldr r0, ov00_data_021EA264
 	ldr r3, ov00_data_021EA268
 	mvn r2, #0x14
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, [r6, #0x44]
 	add r0, r0, #1
 	str r0, [r6, #0x44]
@@ -10172,7 +10172,7 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 	ldr r0, ov00_data_021EA264
 	ldr r3, ov00_data_021EA274
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, #0x94
 	bl func_0203215C
 	ldr r0, [r6, #0x44]

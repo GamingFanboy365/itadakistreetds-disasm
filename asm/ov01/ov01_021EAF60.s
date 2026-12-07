@@ -1568,8 +1568,8 @@ ov01_data_021EC334: @ 0x021EC334
 ov01_data_021EC338: @ 0x021EC338
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_021EC33C
-ov01_func_021EC33C: @ 0x021EC33C
+	arm_func_start Comm_AskDisconnect
+Comm_AskDisconnect: @ 0x021EC33C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_021EC5E8
@@ -2696,7 +2696,7 @@ Shop_Welcome: @ 0x021ECDF4
 	bl Park_NoSuspendData
 	b .L_021EE518
 .L_021ED10C:
-	bl ov01_func_021F216C
+	bl Park_SayQuitting
 	b .L_021EE518
 .L_021ED114:
 	ldr r1, [r3, #0x418]
@@ -3766,13 +3766,13 @@ ov01_data_021EDE10: @ 0x021EDE10
 	bl Friend_RosterFull
 	b .L_021EE518
 .L_021EDFA0:
-	bl ov01_func_021F3578
+	bl Park_SaveGame
 	b .L_021EE518
 .L_021EDFA8:
-	bl ov01_func_021F3804
+	bl Park_SaveAndExplainFriendCodes
 	b .L_021EE518
 .L_021EDFB0:
-	bl ov01_func_021F3C10
+	bl Park_StartSettingsAndSave
 	b .L_021EE518
 .L_021EDFB8:
 	ldr r1, [r3, #0x418]
@@ -8585,8 +8585,8 @@ ov01_data_021F2164: @ 0x021F2164
 ov01_data_021F2168: @ 0x021F2168
 	.word 0x04000540
 
-	arm_func_start ov01_func_021F216C
-ov01_func_021F216C: @ 0x021F216C
+	arm_func_start Park_SayQuitting
+Park_SayQuitting: @ 0x021F216C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0xc
 	ldr r2, ov01_data_021F2788

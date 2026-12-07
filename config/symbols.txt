@@ -1304,3 +1304,39 @@ ov23 02251154 SceneCasino3_Init
 ov23 02251974 SceneCasino3_Update
 ov23 022533EC SceneCasino3_Callback8
 ov23 022534E8 SceneCasino3_Exit
+
+# --- ov00 board message box: +0 kind, +4 character object or NULL, +8 map cell
+#     in the main BG3 shadow buffer (0x021A3140 + x*2 + y*64), +0x0C x, +0x10 y,
+#     +0x14 width, +0x18 height, +0x20 line count (cells).
+ov00 02200F40 BoardMsg_Open                  # (box, x or -1 = centred, y (< 0 counts from the bottom), min width, text, kind, flag)
+ov00 022010C4 BoardMsg_DrawText              # tile scratch at 0x0219CEA0, cleared to colour 3, like TextBox_DrawText
+ov00 021FF12C BoardMsg_ShowMsg               # (box, character, y, msg_id, ...): Msg_InitAndLoadString + BoardMsg_Open
+ov00 021FF220 BoardMsg_ShowMsgAtBottom       # (box, character, flag, msg_id, ...): y from BoardMsg_BottomRow
+ov00 021FF39C BoardMsg_BottomRow             # (box, lines, flag): 24 - 2*lines - (flag ? 4 : 2)
+ov00 021FF48C BoardMsg_Close                 # clears +0x00/+0x40/+0x48 unless +0x3C is set
+# --- more functions named from their messages (ov00: G = GameSysMsg, C = chanceEventMsg;
+#     ov01: W = WiFiMsg, P = ThemeParkSysMsg, C = ThemeParkCharaMsg)
+ov00 021CCD9C ChanceEvt_PickShopToBuy        # C113 "not enough assets to buy this shop", G108
+ov00 021D0824 ChanceEvt_AreaSlot             # C24 "press A to stop the area slot"
+ov00 021D0BAC ChanceEvt_AreaSlot2            # C24
+ov00 021D0E60 ChanceEvt_AreaPriceChange      # C72 area prices -20%, C127 +10%, C73 no shops around, C129/130 seed of luck
+ov00 021D123C ChanceEvt_ChangeAllOwnedShops  # C76 "every owned {shop} became {shop}", C77 nothing happened
+ov00 021D1EF0 ChanceEvt_ChangeAllOwnedShops2 # C124/125
+ov00 021D20A4 ChanceEvt_ShopPriceDown50      # C132 "{area} {shop} price -50%", C133 "not enough MP"
+ov00 021D30DC CasinoEvt_PaperShopsToStraw    # casinoMsg 187 "every paper shop became a straw shop"
+ov00 021D36A4 CasinoEvt_IncomeAndFeeShare    # casinoMsg 172 "{n} x 10G = {total}G income", 194 fee share for 1 turn
+ov00 021F52D8 Bank_NoMoneyForStock           # G18 "{name} has no money to buy stock"
+ov00 021F9AC0 Invest_Cancelled               # C18 "stopped the capital increase"
+ov00 02206A88 Board_AskWhichMark             # G137 "which mark will you pick?"
+ov01 021E2D34 Comm_ConfirmCardExchangeMembers # W71 "exchange member cards with the members here", W102
+ov01 021E9004 Comm_GatherMembers             # W23 "up to 4 members; A closes entry", W71, W102
+ov01 021EC33C Comm_AskDisconnect             # W70 "disconnect from ..., OK?"
+ov01 021F216C Park_SayQuitting               # C69 "oh, you're quitting?"
+ov01 021F3578 Park_SaveGame                  # C35 overwrite save?, C36 saving, C52 save complete
+ov01 021F3804 Park_SaveAndExplainFriendCodes # C35/36/52, C39-41 play needs registered friend codes
+ov01 021F3C10 Park_StartSettingsAndSave      # C33 "now starting ... settings", C35/36/52
+ov01 022088E0 Comm_AskChangeRules            # P42, W109/110 change the rule settings?
+ov01 02220DA8 Park_AskDiscardCard            # P113 "OK to throw away {name}'s card?"
+ov01 022210F4 Park_AskDiscardCard2           # P113
+arm9 0205AAA0 Comm_ShowDisconnecting         # W57 disconnecting, W58 disconnected
+arm9 0205B364 Comm_WaitForMembers            # W22 "waiting for members to join"

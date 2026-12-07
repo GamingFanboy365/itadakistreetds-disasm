@@ -760,8 +760,8 @@ ov01_data_021E2D2C: @ 0x021E2D2C
 ov01_data_021E2D30: @ 0x021E2D30
 	.word 0x02244E90
 
-	arm_func_start ov01_func_021E2D34
-ov01_func_021E2D34: @ 0x021E2D34
+	arm_func_start Comm_ConfirmCardExchangeMembers
+Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	ldr r0, ov01_data_021E3538
@@ -5745,7 +5745,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	str r1, [r0, #0x14]
 .L_021E6DBC:
 	bl ov01_func_021E6484
-	bl ov01_func_021E9004
+	bl Comm_GatherMembers
 	bl ov01_func_021E8E34
 	b .L_021E7468
 .L_021E6DCC:
@@ -5909,7 +5909,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	str r1, [r0, #0x1e0]
 	b .L_021E7468
 .L_021E701C:
-	bl ov01_func_021E9004
+	bl Comm_GatherMembers
 	bl ov01_func_021E6484
 	add r0, r4, #0x1000
 	ldr r0, [r0, #0x2c4]
@@ -5996,7 +5996,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	bl MsgPanel_ShowTypedMsg
 	b .L_021E7468
 .L_021E7164:
-	bl ov01_func_021E9004
+	bl Comm_GatherMembers
 	bl ov01_func_021E6484
 	ldr r0, ov01_data_021E74AC
 	mov r1, #0
@@ -6046,7 +6046,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	str r1, [r0, #0x3c8]
 	b .L_021E7468
 .L_021E7224:
-	bl ov01_func_021E9004
+	bl Comm_GatherMembers
 	mov r2, #0
 	ldr r5, ov01_data_021E74A8
 	mov r3, r2
@@ -6084,7 +6084,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	bl ov01_func_021E6404
 	b .L_021E7468
 .L_021E72B4:
-	bl ov01_func_021E9004
+	bl Comm_GatherMembers
 	b .L_021E7468
 .L_021E72BC:
 	mov r0, r4
@@ -8388,8 +8388,8 @@ ov01_data_021E8FFC: @ 0x021E8FFC
 ov01_data_021E9000: @ 0x021E9000
 	.word 0x02246074
 
-	arm_func_start ov01_func_021E9004
-ov01_func_021E9004: @ 0x021E9004
+	arm_func_start Comm_GatherMembers
+Comm_GatherMembers: @ 0x021E9004
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	ldr r0, ov01_data_021E989C
@@ -10280,7 +10280,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 .L_021EA95C:
 	ldr r0, ov01_data_021EABA0
 	ldr r5, [r0]
-	bl ov01_func_021EC33C
+	bl Comm_AskDisconnect
 	cmp r0, #0
 	beq .L_021EAF34
 	mov r3, #0

@@ -5599,7 +5599,7 @@ ov01_func_02208774: @ 0x02208774
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl ov01_func_02209A98
-	bl ov01_func_022088E0
+	bl Comm_AskChangeRules
 	bl ov01_func_0220982C
 	mov r0, #6
 	bl func_0209A220
@@ -5671,8 +5671,8 @@ ov01_data_022088D8: @ 0x022088D8
 ov01_data_022088DC: @ 0x022088DC
 	.word 0x04001000
 
-	arm_func_start ov01_func_022088E0
-ov01_func_022088E0: @ 0x022088E0
+	arm_func_start Comm_AskChangeRules
+Comm_AskChangeRules: @ 0x022088E0
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000

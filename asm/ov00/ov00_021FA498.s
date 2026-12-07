@@ -847,14 +847,14 @@ Board_AskMoveAnywhere: @ 0x021FAE84
 	mov r1, #1
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021FAFEC
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021FAEF4
 .L_021FAEC4:
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021FAFEC
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	cmp r5, #1
 	bne .L_021FAEF4
 	ldr r0, ov00_data_021FAFF0
@@ -999,7 +999,7 @@ Board_PickDestinationSquare: @ 0x021FB050
 	ldr r0, ov00_data_021FB190
 	ldr r3, ov00_data_021FB194
 	mvn r2, #0x14
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldrsh r0, [r4, #4]
 	add r0, r0, #1
 	strh r0, [r4, #4]
@@ -1052,7 +1052,7 @@ Board_PickDestinationSquare: @ 0x021FB050
 	ldr r0, ov00_data_021FB190
 	ldr r3, ov00_data_021FB1A0
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, #0x94
 	bl func_0203215C
 	ldrsh r0, [r4, #4]
@@ -2024,21 +2024,21 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 	b .L_021FBDF4
 .L_021FBDB8:
 	ldr r0, ov00_data_021FBFB0
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021FBE20
 .L_021FBDC4:
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021FBFB0
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021FBE20
 .L_021FBDDC:
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
 	ldr r0, ov00_data_021FBFB0
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021FBE20
 .L_021FBDF4:
 	cmp r4, #3
@@ -2077,7 +2077,7 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 	ldr r0, ov00_data_021FBFB0
 	ldr r3, ov00_data_021FBFBC
 	mov r2, #0x12
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	b .L_021FBFA4
 .L_021FBE64:
 	ldr r1, [r5, #0x1c]
@@ -2240,7 +2240,7 @@ Board_PickUnownedShopToBuy: @ 0x021FC024
 	ldr r0, ov00_data_021FC1D0
 	ldr r3, ov00_data_021FC1D4
 	mvn r2, #0x14
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldrsh r0, [r4, #0x18]
 	add r0, r0, #1
 	strh r0, [r4, #0x18]
@@ -2298,7 +2298,7 @@ Board_PickUnownedShopToBuy: @ 0x021FC024
 	ldr r0, ov00_data_021FC1D0
 	ldr r3, ov00_data_021FC1E0
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, #0x94
 	bl func_0203215C
 	ldrsh r0, [r4, #0x18]
@@ -2322,7 +2322,7 @@ Board_PickUnownedShopToBuy: @ 0x021FC024
 	ldr r0, ov00_data_021FC1D0
 	ldr r3, ov00_data_021FC1E4
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, #0x94
 	bl func_0203215C
 	ldrsh r0, [r4, #0x18]
@@ -2698,20 +2698,20 @@ Build_PickShopType: @ 0x021FC598
 	mov r1, #1
 	bl ov00_func_021E636C
 	ldr r0, ov00_data_021FC8B8
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021FC614
 .L_021FC5E0:
 	ldr r0, ov00_data_021FC8BC
 	bl ov00_func_022049AC
 	ldr r0, ov00_data_021FC8B8
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
 	b .L_021FC614
 .L_021FC600:
 	ldr r0, ov00_data_021FC8B8
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	mov r0, #0
 	mov r1, #1
 	bl ov00_func_021D9908
@@ -2781,7 +2781,7 @@ Build_PickShopType: @ 0x021FC598
 	ldr r0, ov00_data_021FC8B8
 	ldr r3, ov00_data_021FC8CC
 	mov r2, #0x12
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, [r6, #0x18]
 	mov r2, #0
 	ldrh r7, [r0, #0x14]
@@ -2979,7 +2979,7 @@ Build_PickVacantLot: @ 0x021FC938
 	ldr r0, ov00_data_021FCAB0
 	ldr r3, ov00_data_021FCAB4
 	mvn r2, #0x14
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldrsh r0, [r6, #0x30]
 	add r0, r0, #1
 	strh r0, [r6, #0x30]
@@ -3038,7 +3038,7 @@ Build_PickVacantLot: @ 0x021FC938
 	ldr r0, ov00_data_021FCAB0
 	ldr r3, ov00_data_021FCAC4
 	mov r2, #0x10
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	mov r0, #0x94
 	bl func_0203215C
 	ldrsh r0, [r6, #0x30]
@@ -3641,11 +3641,11 @@ Menu_AskComputerTakeover: @ 0x021FD104
 	b .L_021FD150
 .L_021FD13C:
 	ldr r0, ov00_data_021FD1F8
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 	b .L_021FD150
 .L_021FD148:
 	ldr r0, ov00_data_021FD1F8
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 .L_021FD150:
 	cmp r4, #4
 	addls pc, pc, r4, lsl #2
@@ -3678,7 +3678,7 @@ Menu_AskComputerTakeover: @ 0x021FD104
 	ldr r1, [r5, #0x18]
 	ldr r0, ov00_data_021FD1F8
 	rsb r3, r2, #0x2080
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021FD1F8
 	bl ov00_func_021FF50C
 	b .L_021FD1EC
@@ -4521,7 +4521,7 @@ Options_ShowSetOrCancelled: @ 0x021FDBD8
 	b .L_021FDC20
 .L_021FDC18:
 	ldr r0, ov00_data_021FDD14
-	bl ov00_func_021FF48C
+	bl BoardMsg_Close
 .L_021FDC20:
 	cmp r4, #4
 	addls pc, pc, r4, lsl #2
@@ -4563,7 +4563,7 @@ Options_ShowSetOrCancelled: @ 0x021FDBD8
 	ldr r0, ov00_data_021FDD14
 	ldr r3, ov00_data_021FDD1C
 	mvn r2, #0x15
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021FDD14
 	bl ov00_func_021FF50C
 	b .L_021FDD0C
@@ -4574,7 +4574,7 @@ Options_ShowSetOrCancelled: @ 0x021FDBD8
 	ldr r0, ov00_data_021FDD14
 	ldr r3, ov00_data_021FDD20
 	mvn r2, #0x15
-	bl ov00_func_021FF12C
+	bl BoardMsg_ShowMsg
 	ldr r0, ov00_data_021FDD14
 	bl ov00_func_021FF50C
 	b .L_021FDD0C
@@ -6103,7 +6103,7 @@ ov00_func_021FF080: @ 0x021FF080
 	mov r1, r5
 	mov r2, r4
 	mov r0, r7
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -6122,12 +6122,12 @@ ov00_func_021FF0FC: @ 0x021FF0FC
 	str r1, [sp, #4]
 	sub r1, r3, #1
 	str r3, [sp, #8]
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
-	arm_func_start ov00_func_021FF12C
-ov00_func_021FF12C: @ 0x021FF12C
+	arm_func_start BoardMsg_ShowMsg
+BoardMsg_ShowMsg: @ 0x021FF12C
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0xc0
@@ -6151,7 +6151,7 @@ ov00_func_021FF12C: @ 0x021FF12C
 	mov r2, r4
 	sub r1, r1, #2
 	mov r3, #0
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -6185,7 +6185,7 @@ ov00_func_021FF1A4: @ 0x021FF1A4
 	mov r2, r4
 	sub r1, r1, #2
 	mov r3, #0
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -6193,8 +6193,8 @@ ov00_func_021FF1A4: @ 0x021FF1A4
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start ov00_func_021FF220
-ov00_func_021FF220: @ 0x021FF220
+	arm_func_start BoardMsg_ShowMsgAtBottom
+BoardMsg_ShowMsgAtBottom: @ 0x021FF220
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc0
@@ -6214,7 +6214,7 @@ ov00_func_021FF220: @ 0x021FF220
 	mov r1, r0
 	mov r0, r4
 	mov r2, r5
-	bl ov00_func_021FF39C
+	bl BoardMsg_BottomRow
 	cmp r5, #0
 	mov r5, r0
 	movne r6, #2
@@ -6229,7 +6229,7 @@ ov00_func_021FF220: @ 0x021FF220
 	sub r1, ip, #2
 	mov r3, #0
 	stmib sp, {r6, ip}
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	add r0, sp, #0xc
 	bl Msg_FreeContext
 	add sp, sp, #0xc0
@@ -6258,7 +6258,7 @@ ov00_func_021FF2C4: @ 0x021FF2C4
 	mov r1, r0
 	mov r2, r6
 	mov r0, r5
-	bl ov00_func_021FF39C
+	bl BoardMsg_BottomRow
 	mov r6, r0
 	str r4, [r5, #4]
 	add r0, sp, #0xc
@@ -6272,7 +6272,7 @@ ov00_func_021FF2C4: @ 0x021FF2C4
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0xe
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x2c000
@@ -6294,8 +6294,8 @@ ov00_func_021FF2C4: @ 0x021FF2C4
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start ov00_func_021FF39C
-ov00_func_021FF39C: @ 0x021FF39C
+	arm_func_start BoardMsg_BottomRow
+BoardMsg_BottomRow: @ 0x021FF39C
 	cmp r2, #0
 	moveq r0, #2
 	movne r0, #4
@@ -6360,8 +6360,8 @@ ov00_func_021FF3B4: @ 0x021FF3B4
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021FF48C
-ov00_func_021FF48C: @ 0x021FF48C
+	arm_func_start BoardMsg_Close
+BoardMsg_Close: @ 0x021FF48C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x3c]
@@ -6908,7 +6908,7 @@ ov00_func_021FFA90: @ 0x021FFA90
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0xe
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x2c000
@@ -7091,7 +7091,7 @@ ov00_func_021FFCF4: @ 0x021FFCF4
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x4c000
@@ -7279,7 +7279,7 @@ ov00_func_021FFF70: @ 0x021FFF70
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x42000
@@ -7327,7 +7327,7 @@ ov00_func_02200024: @ 0x02200024
 	sub r1, r0, #2
 	mov r0, r6
 	mov r3, #0
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r1, [r6, #0x30]
 	mov r0, r6
 	mov r2, #0x47
@@ -7370,7 +7370,7 @@ ov00_func_022000C4: @ 0x022000C4
 	sub r1, r0, #2
 	mov r0, r6
 	mov r3, #0
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r1, [r6, #0x30]
 	mov r0, r6
 	mov r2, #0x48
@@ -7668,7 +7668,7 @@ ov00_func_022004A4: @ 0x022004A4
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x2c000
@@ -7813,7 +7813,7 @@ ov00_func_02200698: @ 0x02200698
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0x1a
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x64000
@@ -7882,7 +7882,7 @@ ov00_func_0220078C: @ 0x0220078C
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0x1a
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x64000
@@ -8110,7 +8110,7 @@ ov00_func_02200A88: @ 0x02200A88
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #0x1a
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r6, [r5, #0x30]
 	mov r0, r5
 	sub r1, r6, #0x64000
@@ -8311,7 +8311,7 @@ ov00_func_02200D24: @ 0x02200D24
 	sub r1, r0, #2
 	mov r0, r6
 	mov r3, #8
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r1, [r6, #0x30]
 	mov r0, r6
 	mov r2, #0x43
@@ -8424,7 +8424,7 @@ ov00_func_02200E94: @ 0x02200E94
 	sub r1, r0, #2
 	mov r0, r5
 	mov r3, #8
-	bl ov00_func_02200F40
+	bl BoardMsg_Open
 	ldr r1, [r5, #0x30]
 	mov r0, r5
 	mov r2, #0x49
@@ -8444,8 +8444,8 @@ ov00_func_02200E94: @ 0x02200E94
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start ov00_func_02200F40
-ov00_func_02200F40: @ 0x02200F40
+	arm_func_start BoardMsg_Open
+BoardMsg_Open: @ 0x02200F40
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #8
 	mov r8, r0
@@ -8534,7 +8534,7 @@ ov00_func_02200F40: @ 0x02200F40
 	mov r2, sb
 	mov r3, r5
 	str r4, [sp, #4]
-	bl ov00_func_022010C4
+	bl BoardMsg_DrawText
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global ov00_data_022010A4
@@ -8551,8 +8551,8 @@ ov00_func_022010A8: @ 0x022010A8
 	str r2, [r0, #0x38]
 	bx lr
 
-	arm_func_start ov00_func_022010C4
-ov00_func_022010C4: @ 0x022010C4
+	arm_func_start BoardMsg_DrawText
+BoardMsg_DrawText: @ 0x022010C4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov r6, r3

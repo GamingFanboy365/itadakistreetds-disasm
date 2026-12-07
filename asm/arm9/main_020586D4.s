@@ -2674,7 +2674,7 @@ data_0205A908: @ 0x0205A908
 	.word func_0205A914
 	.global data_0205A90C
 data_0205A90C: @ 0x0205A90C
-	.word func_0205AAA0
+	.word Comm_ShowDisconnecting
 	.global data_0205A910
 data_0205A910: @ 0x0205A910
 	.word func_0205B064
@@ -2798,8 +2798,8 @@ data_0205AA98: @ 0x0205AA98
 data_0205AA9C: @ 0x0205AA9C
 	.word 0x021BEFEC
 
-	arm_func_start func_0205AAA0
-func_0205AAA0: @ 0x0205AAA0
+	arm_func_start Comm_ShowDisconnecting
+Comm_ShowDisconnecting: @ 0x0205AAA0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x144
 	ldr r0, data_0205AF9C
@@ -3481,7 +3481,7 @@ func_0205B220: @ 0x0205B220
 	mov r2, #0x2b40
 	bl func_0204EEE8
 	bl func_02052A24
-	bl func_0205B364
+	bl Comm_WaitForMembers
 	bl func_0205B500
 	pop {r3, pc}
 	.global data_0205B350
@@ -3500,8 +3500,8 @@ data_0205B35C: @ 0x0205B35C
 data_0205B360: @ 0x0205B360
 	.word 0x00005780
 
-	arm_func_start func_0205B364
-func_0205B364: @ 0x0205B364
+	arm_func_start Comm_WaitForMembers
+Comm_WaitForMembers: @ 0x0205B364
 	push {r3, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000
