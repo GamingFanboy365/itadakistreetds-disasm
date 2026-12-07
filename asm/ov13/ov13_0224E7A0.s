@@ -14,19 +14,19 @@ Map09_OnLoad: @ 0x0224E7A0
 	mov r2, #7
 	mov r7, r0
 	mov r4, r3
-	bl func_0204FFC8
+	bl BoardMapObj_SetSquareBytes
 	ldr r1, ov13_data_0224E7F8
 	mov r0, r7
 	mov r2, r5
 	mov r3, #0x4b
-	bl func_0205001C
+	bl BoardMapObj_CopyNeighbors
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
 	bl MIi_CpuCopy32
 	mov r0, r6
 	mov r1, #1
-	bl func_02037C14
+	bl Map_CalcBounds
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov13_data_0224E7F4
 ov13_data_0224E7F4: @ 0x0224E7F4
@@ -72,14 +72,14 @@ Map09_InitModels: @ 0x0224E7FC
 	add r4, r4, #0x100
 	lsl r4, r4, #0xa
 	str r4, [sl, #0x434]
-	bl func_02050064
+	bl BoardMapObj_LoadModel
 	ldr r0, [sl, #0x38]
 	mov r1, #0
 	bl NNS_G3dMdlGetMdlAmb
 	mov r1, r0
 	mov r0, sl
 	add r2, sl, #0x3f8
-	bl func_0204FFA4
+	bl BoardMapObj_SplitColour
 	ldr r0, [sl, #0x14]
 	add r2, sl, #0x3f4
 	str r0, [sl, #0x37c]
@@ -93,12 +93,12 @@ Map09_InitModels: @ 0x0224E7FC
 	str r2, [sp]
 	mov r2, #0x46
 	add r3, r3, #0x400
-	bl func_02050210
+	bl BoardMapObj_LoadAnim
 	add r2, sl, #0x1a4
 	mov r0, sl
 	mov r1, #0x47
 	add r2, r2, #0x400
-	bl func_02050090
+	bl BoardMapObj_LoadMapDataEntry
 	mov r4, #1
 	add r5, sl, #0x88
 .L_0224E8FC:
@@ -106,7 +106,7 @@ Map09_InitModels: @ 0x0224E7FC
 	mov r0, sl
 	mov r3, r5
 	sub r2, r4, #1
-	bl func_020500AC
+	bl BoardMapObj_InitRenderObj
 	add r4, r4, #1
 	cmp r4, #9
 	add r5, r5, #0x54
@@ -118,7 +118,7 @@ Map09_InitModels: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, sl
 	add r2, r2, #0x400
-	bl func_0204FFA4
+	bl BoardMapObj_SplitColour
 	ldr r8, ov13_data_0224EB80
 	add r6, sp, #0x10
 	ldm r8!, {r0, r1, r2, r3}
@@ -299,7 +299,7 @@ Map09_LoadTextures: @ 0x0224EB8C
 .L_0224EB98:
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x5a0]
-	bl func_02046580
+	bl G3dRes_LoadTexAndPltt
 	add r4, r4, #1
 	cmp r4, #2
 	blo .L_0224EB98
@@ -313,13 +313,13 @@ Map09_FreeModels: @ 0x0224EBB4
 	add r1, r6, #0x34
 	add r2, r6, #0x3f4
 	add r3, r3, #0x400
-	bl func_020501BC
+	bl BoardMapObj_FreeAnim
 	mov r5, #0
 	mov r4, r5
 .L_0224EBD8:
 	add r0, r6, r5, lsl #2
 	ldr r0, [r0, #0x5a0]
-	bl func_02046538
+	bl G3dRes_Free
 	add r0, r6, r5, lsl #2
 	add r5, r5, #1
 	str r4, [r0, #0x5a0]
@@ -333,7 +333,7 @@ Map09_Update: @ 0x0224EBFC
 	mov r4, r0
 	ldr r1, [r4, #0x3f4]
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	add r0, r4, #0x38
 	add r3, r0, #0x400
 	mov r2, #0
@@ -376,7 +376,7 @@ Map09_Draw: @ 0x0224EC50
 	ldr r1, [r6, #0xc]
 	mov r0, r7
 	mov r2, r8
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	add r5, r5, #1
 	cmp r5, #0x12
 	add r6, r6, #0x14
@@ -384,7 +384,7 @@ Map09_Draw: @ 0x0224EC50
 	mov r0, r7
 	add r1, r7, #0x34
 	add r2, r7, #0x37c
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
@@ -400,7 +400,7 @@ Map09_SetTint: @ 0x0224ECD0
 	mov r3, r8
 	str r7, [sp]
 	add r1, sl, #0x3f8
-	bl func_0204FF68
+	bl BoardMapObj_ScaleColour
 	mov r1, r0
 	ldr r0, [sl, #0x38]
 	bl NNS_G3dMdlSetMdlAmbAll
@@ -413,7 +413,7 @@ Map09_SetTint: @ 0x0224ECD0
 	mov r3, r8
 	str r7, [sp]
 	add r1, r4, #0x400
-	bl func_0204FF68
+	bl BoardMapObj_ScaleColour
 	mov r1, r0
 	ldr r0, [r6, #0x38]
 	bl NNS_G3dMdlSetMdlAmbAll

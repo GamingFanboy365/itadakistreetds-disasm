@@ -907,7 +907,7 @@ func_020591D8: @ 0x020591D8
 	streq r0, [sb, #0x184]
 .L_020592B8:
 	ldr r0, [sb, #8]
-	bl func_02034660
+	bl Chara_GetInfo
 	mov r4, r0
 	add r0, r4, #4
 	add r1, sb, #0x164
@@ -1010,12 +1010,12 @@ func_020593F0: @ 0x020593F0
 	mov r0, r5
 	add r1, r4, #4
 	add r2, r4, #0x16
-	bl func_0204F3A8
+	bl ExtraChara_Construct
 	add r1, r4, #4
 	add r0, r5, #0x100
 	strh r1, [r0, #0x8c]
 	ldr r0, [r5, #8]
-	bl func_02034660
+	bl Chara_GetInfo
 	mov r8, r0
 	mov r2, r7
 	add r0, r8, #4
@@ -1484,7 +1484,7 @@ Camera_InitFromPreset: @ 0x020599DC
 	bl Camera_UpdateEye
 	mov r0, r5
 	mov r1, #0x1000
-	bl func_02030058
+	bl Camera_ResetSmoothing
 	mov r0, #0
 	strh r0, [r5, #0x9a]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -1535,7 +1535,7 @@ func_02059B10: @ 0x02059B10
 	mov r4, r0
 	mov r1, r4
 	add r0, r4, #0x60
-	bl func_0202FF90
+	bl Camera_StepToGoal
 	str r0, [r4, #0x80]
 	pop {r4, pc}
 
@@ -1839,7 +1839,7 @@ func_02059DF4: @ 0x02059DF4
 	streq r0, [sb, #0x8c]
 	ldrh r0, [r8, #0x12]
 	ldrh r1, [sb, #0x72]
-	bl func_02033110
+	bl Util_AngleDiff
 	umull r2, r1, r0, r5
 	mla r1, r0, r4, r1
 	mov r0, #0
@@ -2812,7 +2812,7 @@ func_0205A914: @ 0x0205A914
 	mov r0, #3
 	str r2, [r1, #0x34]
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	pop {r3, pc}
 	.global data_0205AA80
 data_0205AA80: @ 0x0205AA80
@@ -2848,7 +2848,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, data_0205AFA0
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -2889,7 +2889,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	b .L_0205AF90
 .L_0205AB34:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_0205AF90
 	ldr r0, data_0205AFA8
@@ -2898,7 +2898,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	b .L_0205AF90
 .L_0205AB54:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_0205AF90
 	ldr r2, data_0205AFA8
@@ -2913,7 +2913,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	str r1, [sp, #0x34]
 	ldr r1, [r2, #4]
 	str r1, [sp, #0x38]
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	b .L_0205AF90
 .L_0205AB9C:
 	ldr r0, data_0205AFB0
@@ -3019,7 +3019,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	add r0, sp, #0x28
 	add r1, sb, #0x150
 	str r4, [sp, #0x2c]
-	bl func_02034570
+	bl List_EraseRange
 	mov sl, #0
 	b .L_0205AD44
 .L_0205AD2C:
@@ -3049,7 +3049,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	str r3, [sp, #0x20]
 	mov r2, r6
 	mov r3, r7
-	bl func_02034570
+	bl List_EraseRange
 	mla r0, sl, r4, sb
 	mov r1, #0
 	b .L_0205ADB4
@@ -3190,7 +3190,7 @@ Comm_ShowDisconnecting: @ 0x0205AAA0
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #4]
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, data_0205AFA8
 	mov r1, #1
 	str r1, [r0, #0x34]
@@ -3261,7 +3261,7 @@ func_0205AFE4: @ 0x0205AFE4
 	ldr r1, [r1, #0x38]
 	ldr r2, data_0205B054
 	mov r3, #1
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, data_0205B04C
 	ldr r1, data_0205B058
 	ldr r0, [r0, #0x3c]
@@ -3304,8 +3304,8 @@ data_0205B060: @ 0x0205B060
 func_0205B064: @ 0x0205B064
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	ldr r0, data_0205B0F0
 	mov r1, #0x4000
 	bl DC_FlushRange
@@ -3411,7 +3411,7 @@ func_0205B108: @ 0x0205B108
 .L_0205B1BC:
 	bl NNS_GfdResetFrmTexVramState
 	bl NNS_GfdResetFrmPlttVramState
-	bl func_020530A4
+	bl ObjFont_Free
 	ldr r0, data_0205B214
 	bl MsgPanel_Destruct
 	ldr r1, data_0205B218
@@ -3507,21 +3507,21 @@ func_0205B220: @ 0x0205B220
 	ldr r1, [r2]
 	bic r1, r1, #0x7000000
 	str r1, [r2]
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, data_0205B360
 	mov r2, #0x2b40
-	bl func_0204EEE8
-	bl func_02052A24
+	bl SpritePool_Init
+	bl ObjFont_Init
 	bl Comm_WaitForMembers
 	bl func_0205B500
 	pop {r3, pc}
@@ -4045,7 +4045,7 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	mov r1, #0x10
 	str r0, [r2]
 	mov r0, #3
-	bl func_02031A8C
+	bl Bright_Set
 	ldr r0, data_0205BACC
 	mov r1, #0x10
 	bl GXx_SetMasterBrightness_
@@ -4067,13 +4067,13 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	bl func_0205BCCC
 	bl func_0205BD10
 	mov r0, #3
-	bl func_02033290
+	bl CopyQueue_Reset
 	mov r0, #3
 	ldr r1, data_0205BAD8
 	mov r2, #0
 	mov r3, #0x4000
 	bl MI_DmaFill32
-	bl func_02052A24
+	bl ObjFont_Init
 	ldr r0, data_0205BADC
 	mov r1, #0x5000000
 	bl File_LoadTo
@@ -4114,7 +4114,7 @@ SceneTradePartnerLost_Init: @ 0x0205B944
 	mov r0, #3
 	mov r1, #0x2000
 	str r3, [r2, #0xc]
-	bl func_020319A0
+	bl Bright_FadeToZero
 	add sp, sp, #0x28
 	pop {r3, pc}
 	.global data_0205BAC8
@@ -4176,7 +4176,7 @@ SceneTradePartnerLost_Update: @ 0x0205BAF8
 	b .L_0205BBD0
 .L_0205BB2C:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_0205BBD4
 	ldr r0, data_0205BC08
@@ -4195,7 +4195,7 @@ SceneTradePartnerLost_Update: @ 0x0205BAF8
 	ldr r0, data_0205BC0C
 	ldr r2, data_0205BC14
 	mov r3, #1
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, data_0205BC0C
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -4204,14 +4204,14 @@ SceneTradePartnerLost_Update: @ 0x0205BAF8
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, data_0205BC08
 	mov r1, #2
 	str r1, [r0, #0xc]
 	b .L_0205BBD4
 .L_0205BBB0:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_0205BBD4
 	ldr r0, data_0205BC08
@@ -4264,7 +4264,7 @@ SceneTradePartnerLost_Callback8: @ 0x0205BC20
 	mov r1, #0
 	mov r2, #0x600
 	bl GX_LoadBG0Scr
-	bl func_02033304
+	bl CopyQueue_Flush
 	pop {r3, pc}
 	.global data_0205BC48
 data_0205BC48: @ 0x0205BC48
@@ -4273,7 +4273,7 @@ data_0205BC48: @ 0x0205BC48
 	arm_func_start SceneTradePartnerLost_Exit
 SceneTradePartnerLost_Exit: @ 0x0205BC4C
 	push {r3, lr}
-	bl func_020530A4
+	bl ObjFont_Free
 	ldr r0, data_0205BCA0
 	ldr r0, [r0, #0x1a4]
 	cmp r0, #0

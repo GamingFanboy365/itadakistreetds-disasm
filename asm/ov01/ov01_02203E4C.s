@@ -265,20 +265,20 @@ SceneFreeSlot_SetupGfx: @ 0x0220419C
 	str r0, [r1]
 	bl SceneFreeSlot_SetVramBanks
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov01_data_02204254
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	bl SceneFreeSlot_Load3D
 	bl SceneFreeSlot_LoadMainGfx
 	bl SceneFreeSlot_LoadSubGfx
@@ -642,7 +642,7 @@ SceneFreeSlot_LoadMainGfx: @ 0x022042F4
 	str r4, [sp, #8]
 	bl MsgPanel_ShowMsg
 .L_02204764:
-	bl func_02052A24
+	bl ObjFont_Init
 	mov r7, #0
 	ldr sb, ov01_data_02204850
 	mov r6, r7
@@ -923,7 +923,7 @@ SceneFreeSlot_Load3D: @ 0x02204A88
 	mov r0, #3
 	mov r1, #0x8000
 	mov r2, #0
-	bl func_02046298
+	bl Gfx3d_Init
 	bl G3X_InitMtxStack
 	ldr r0, ov01_data_02205470
 	ldr r1, ov01_data_02205474
@@ -947,7 +947,7 @@ SceneFreeSlot_Load3D: @ 0x02204A88
 	strh r2, [r0]
 	str r1, [r0, #0x520]
 	bl SceneFreeSlot_SetupLights
-	bl func_020312FC
+	bl TexQueue_Clear
 	add r4, sp, #0xcc
 	mov r2, #0
 	add r1, sp, #8
@@ -1965,7 +1965,7 @@ ov01_func_022057C4: @ 0x022057C4
 	ldr r0, ov01_data_02205B34
 	ldrh r5, [r0, #0x6c]
 	add r0, r5, #0xc
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	ldr r1, ov01_data_02205B38
 	ldr r0, ov01_data_02205B3C
 	ldr r1, [r1, r5, lsl #2]
@@ -2201,7 +2201,7 @@ ov01_func_022057C4: @ 0x022057C4
 	str r2, [r1, #0x4c]
 	ldr r0, ov01_data_02205B58
 	str r2, [r1, #0x50]
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_02205B30
@@ -2244,7 +2244,7 @@ ov01_func_02205B5C: @ 0x02205B5C
 	ldr r0, ov01_data_02205BF0
 	ldrh r4, [r0, #0x6c]
 	add r0, r4, #0xc
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	ldr r1, ov01_data_02205BF4
 	ldr r0, ov01_data_02205BF8
 	ldr r1, [r1, r4, lsl #2]
@@ -2277,7 +2277,7 @@ ov01_func_02205B5C: @ 0x02205B5C
 	str r2, [r1, #0x4c]
 	ldr r0, ov01_data_02205C00
 	str r2, [r1, #0x50]
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	pop {r4, pc}
 	.global ov01_data_02205BF0
 ov01_data_02205BF0: @ 0x02205BF0
@@ -2322,7 +2322,7 @@ FreeSlot_DrawMain: @ 0x02205C04
 	ldr r1, [r1, #0x20]
 	ldr r2, ov01_data_02205F2C
 	mov r3, #4
-	bl func_0205264C
+	bl MsgPanel_Draw
 .L_02205C64:
 	ldr r0, ov01_data_02205F30
 	mov r1, #0x80
@@ -2330,7 +2330,7 @@ FreeSlot_DrawMain: @ 0x02205C04
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r4, ov01_data_02205F20
 	ldr r0, [r4, #0x1c]
 	cmp r0, #7
@@ -2375,7 +2375,7 @@ FreeSlot_DrawMain: @ 0x02205C04
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x90000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r0, sl, #8
 	cmp r0, #0
 	lsl r0, r0, #0xc
@@ -2397,7 +2397,7 @@ FreeSlot_DrawMain: @ 0x02205C04
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x95000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r7, r7, #1
 	add r8, r8, #0x38
 	add sb, sb, #0x9c
@@ -2455,7 +2455,7 @@ FreeSlot_DrawMain: @ 0x02205C04
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x80000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02205E50:
 	add r8, r8, #1
 	cmp r8, #4
@@ -2510,7 +2510,7 @@ FreeSlot_DrawMain: @ 0x02205C04
 	mov r1, #0
 	mov r2, #0x10000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02205F14:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x14
@@ -2557,7 +2557,7 @@ FreeSlot_DrawSub: @ 0x02205F3C
 	mov r3, #6
 	bl BgMap_CopyRect
 	ldr r0, ov01_data_02205FE0
-	bl func_02051B38
+	bl TextBox_Draw
 .L_02205F88:
 	ldr r0, ov01_data_02205FE4
 	mov r1, #0x80
@@ -2565,7 +2565,7 @@ FreeSlot_DrawSub: @ 0x02205F3C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_02205FE8
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -2607,7 +2607,7 @@ FreeSlot_DrawSubReleased: @ 0x02205FEC
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_02206024
 	ldr r0, [r0, #0x4c]
 	bl func_0209A79C
@@ -2718,7 +2718,7 @@ SceneFreeSlot_FreeMainGfx: @ 0x022060E0
 	mov r1, #0
 	str r1, [r0, #0x2c]
 .L_02206144:
-	bl func_020530A4
+	bl ObjFont_Free
 	ldr r0, ov01_data_022062E0
 	bl MsgPanel_Destruct
 	mov r8, #0
@@ -2899,7 +2899,7 @@ ov01_func_02206354: @ 0x02206354
 	ldr r1, ov01_data_0220637C
 	mov r0, #2
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	bl SceneFreeSlot_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_0220637C
@@ -3078,7 +3078,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	ldrh r0, [r0, #0x6c]
 	bl ov01_func_0220B474
 	ldr r0, ov01_data_022066F8
-	bl func_02042BE4
+	bl TaskList_Init
 	ldr r0, ov01_data_022066FC
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -3141,7 +3141,7 @@ SceneRuleSettings_Init: @ 0x022063C0
 	mov r0, #3
 	mov r1, #0x2000
 	str r3, [r2, #0xe8]
-	bl func_020319A0
+	bl Bright_FadeToZero
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 	.global ov01_data_022066CC
@@ -3205,7 +3205,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov01_data_0220732C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -3334,7 +3334,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	b .L_022072F0
 .L_02206898:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_022072F0
 	ldr r0, ov01_data_02207334
@@ -3567,7 +3567,7 @@ SceneRuleSettings_Update: @ 0x02206710
 .L_02206C18:
 	mov r0, #1
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	b .L_022072F0
 .L_02206C28:
 	bl RuleSettings_EditRules
@@ -3580,7 +3580,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	b .L_022072F0
 .L_02206C40:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_022072F0
 	ldr r1, ov01_data_02207340
@@ -3608,18 +3608,18 @@ SceneRuleSettings_Update: @ 0x02206710
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_0203EE18
+	bl PosFx_Create
 	add r7, r7, #1
 	cmp r7, #4
 	add r8, r8, #0xc
 	blt .L_02206CA0
 	mov r0, #1
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	b .L_022072F0
 .L_02206CD4:
 	ldr r0, ov01_data_02207368
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov01_data_02207340
 	ldr r1, [r0, #0x88]
 	subs r1, r1, #1
@@ -3632,7 +3632,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	b .L_022072F0
 .L_02206D04:
 	ldr r0, ov01_data_02207368
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r7, ov01_data_02207340
 	ldr r1, [r7, #0x88]
 	cmp r1, #0
@@ -3706,7 +3706,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	mov r1, #0x10
 	mov r2, #0x800
 	str r3, [r7, #0x3c]
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, ov01_data_02207334
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -3719,7 +3719,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	b .L_022072F0
 .L_02206E4C:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_022072F0
 	ldr r4, ov01_data_02207378
@@ -3744,9 +3744,9 @@ SceneRuleSettings_Update: @ 0x02206710
 	b .L_022072F0
 .L_02206EA8:
 	ldr r0, ov01_data_02207368
-	bl func_02042C50
+	bl TaskList_Update
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_022072F0
 	ldr r0, ov01_data_02207340
@@ -3796,7 +3796,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	b .L_022072F0
 .L_02206F74:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_022072F0
 	ldr r1, ov01_data_02207340
@@ -3894,11 +3894,11 @@ SceneRuleSettings_Update: @ 0x02206710
 .L_022070EC:
 	mov r0, #1
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	b .L_022072F0
 .L_022070FC:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_022072F0
 	ldr r1, ov01_data_02207334
@@ -4138,8 +4138,8 @@ ov01_data_02207398: @ 0x02207398
 SceneRuleSettings_Callback8: @ 0x0220739C
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	bl SceneRuleSettings_LoadMainBgScreens
 	ldr r0, ov01_data_022073D4
 	ldr r0, [r0]
@@ -4245,7 +4245,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	sub sp, sp, #4
 	bl RuleSettings_Draw3D
 	ldr r0, ov01_data_022076F0
-	bl func_02042CD8
+	bl TaskList_Draw
 	ldr r0, ov01_data_022076F4
 	ldr r1, [r0, #0x3c]
 	cmp r1, #2
@@ -4260,7 +4260,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	ldr r1, [r1, #0x40]
 	ldr r2, ov01_data_02207700
 	mov r3, #4
-	bl func_0205264C
+	bl MsgPanel_Draw
 .L_02207518:
 	ldr r0, ov01_data_02207704
 	mov r1, #0x80
@@ -4268,7 +4268,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_022076F4
 	ldr r0, [r0, #0x3c]
 	cmp r0, #2
@@ -4296,7 +4296,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r0, #1
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022076F4
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4305,7 +4305,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0x8a000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_02207600
 .L_022075C8:
 	ldr r1, [r0, #0x7c]
@@ -4313,7 +4313,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	add ip, r1, #0x38
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022076F4
 	mov r0, #1
 	ldr ip, [r1, #0x7c]
@@ -4321,7 +4321,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0x8a000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02207600:
 	ldr r1, ov01_data_022076F4
 	mov r0, #1
@@ -4331,7 +4331,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0x26000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022076F4
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4340,7 +4340,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0x8a000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_02207684
 .L_0220764C:
 	ldr r0, ov01_data_022076F4
@@ -4356,7 +4356,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0xc4000
 	mov r3, #0xb1000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02207684:
 	ldr r1, ov01_data_022076F4
 	mov r0, #1
@@ -4365,7 +4365,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0x44000
 	mov r3, #0xc000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022076F4
 	mov r0, #1
 	ldr ip, [r1, #0x108]
@@ -4373,7 +4373,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0x44000
 	mov r3, #0x1c000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022076F4
 	mov r0, #1
 	ldr ip, [r1, #0x11c]
@@ -4381,7 +4381,7 @@ RuleSettings_DrawMainDefault: @ 0x022074C8
 	mov r2, #0x88000
 	mov r3, #0x16000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_022076E4:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #4
@@ -4412,7 +4412,7 @@ ov01_data_02207708: @ 0x02207708
 RuleSettings_DrawMainState2: @ 0x0220770C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_02207D6C
-	bl func_02042CD8
+	bl TaskList_Draw
 	ldr r0, ov01_data_02207D70
 	ldr r1, ov01_data_02207D74
 	ldr r0, [r0, #0x4c]
@@ -4424,14 +4424,14 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	ldr r1, [r1, #0x40]
 	ldr r2, ov01_data_02207D7C
 	mov r3, #4
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, ov01_data_02207D80
 	mov r1, #0x80
 	mov r2, #1
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4440,7 +4440,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x30000
 	mov r3, r1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4449,7 +4449,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x30000
 	mov r3, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_02207D70
 	mov sl, #7
 	ldr r0, [r0, #0xb8]
@@ -4487,7 +4487,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r1, #0
 	mov r0, fp
 	mov r2, r1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r8, r8, #1
 	cmp r8, sl
 	add sb, sb, #0xf
@@ -4524,7 +4524,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, r1
 	mov r0, #1
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_022078C0:
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
@@ -4534,7 +4534,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x40000
 	mov r3, #0x11000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4543,7 +4543,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x70000
 	mov r3, #0x11000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4552,7 +4552,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x40000
 	mov r3, #0x20000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4561,7 +4561,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x20000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4570,7 +4570,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x40000
 	mov r3, #0x2f000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4580,7 +4580,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x2f000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4589,7 +4589,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0xa0000
 	mov r3, #0x2f000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4599,7 +4599,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x40000
 	mov r3, #0x3e000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4608,7 +4608,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x3e000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4618,7 +4618,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x40000
 	mov r3, #0x4d000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4627,7 +4627,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x70000
 	mov r3, #0x4d000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4637,7 +4637,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x40000
 	mov r3, #0x5c000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4646,7 +4646,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x5c000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4656,7 +4656,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0xa0000
 	mov r3, #0x5c000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4665,7 +4665,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x40000
 	mov r3, #0x6b000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4675,7 +4675,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x6b000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4684,7 +4684,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0xa0000
 	mov r3, #0x6b000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_02207D70
 	ldr r1, [r0, #0xb8]
 	cmp r1, #0
@@ -4697,7 +4697,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x40000
 	mov r3, #0x7a000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4706,7 +4706,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x70000
 	mov r3, #0x7a000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4716,7 +4716,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0xa0000
 	mov r3, #0x7a000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4725,7 +4725,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0xd0000
 	mov r3, #0x7a000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02207BE0:
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
@@ -4735,7 +4735,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x16000
 	mov r3, #0x8e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4745,7 +4745,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x8a000
 	mov r3, #0x8e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4754,7 +4754,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0x16000
 	mov r3, #0x8e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4764,7 +4764,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0x8a000
 	mov r3, #0x8e000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4774,7 +4774,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0xa0000
 	mov r3, #0x20000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_02207D70
 	mov r0, #1
 	ldr r2, [r1, #0x144]
@@ -4782,7 +4782,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	str r2, [sp]
 	mov r2, #0xbe000
 	mov r3, #0x1d000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_02207D70
 	ldrsh r2, [r0, #0x92]
 	cmp r2, #2
@@ -4800,7 +4800,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0xa0000
 	mov r3, #0x20000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02207D08:
 	ldr r0, ov01_data_02207D88
 	ldr r0, [r0]
@@ -4824,7 +4824,7 @@ RuleSettings_DrawMainState2: @ 0x0220770C
 	mov r2, #0xc4000
 	mov r3, #0xb1000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02207D64:
 	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -4857,7 +4857,7 @@ ov01_data_02207D88: @ 0x02207D88
 RuleSettings_DrawMainState3: @ 0x02207D8C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_022082C4
-	bl func_02042CD8
+	bl TaskList_Draw
 	ldr r0, ov01_data_022082C8
 	ldr r1, ov01_data_022082CC
 	ldr r0, [r0, #0x4c]
@@ -4869,14 +4869,14 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	ldr r1, [r1, #0x40]
 	ldr r2, ov01_data_022082D4
 	mov r3, #4
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, ov01_data_022082D8
 	mov r1, #0x80
 	mov r2, #1
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4885,7 +4885,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x30000
 	mov r3, r1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4894,7 +4894,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x30000
 	mov r3, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_022082C8
 	mov sl, #6
 	ldr r0, [r0, #0xb8]
@@ -4932,7 +4932,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r1, #0
 	mov r0, fp
 	mov r2, r1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r8, r8, #1
 	cmp r8, sl
 	add sb, sb, #0xf
@@ -4970,7 +4970,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, r1
 	mov r0, #1
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02207F44:
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
@@ -4980,7 +4980,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x40000
 	mov r3, #0x11000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4989,7 +4989,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x40000
 	mov r3, #0x20000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -4999,7 +4999,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x70000
 	mov r3, #0x20000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5008,7 +5008,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0xa0000
 	mov r3, #0x20000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5018,7 +5018,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x40000
 	mov r3, #0x2f000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5027,7 +5027,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x2f000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5037,7 +5037,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x40000
 	mov r3, #0x3e000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5046,7 +5046,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x3e000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5056,7 +5056,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x40000
 	mov r3, #0x4d000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5065,7 +5065,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x70000
 	mov r3, #0x4d000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5075,7 +5075,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0xa0000
 	mov r3, #0x4d000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5084,7 +5084,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x40000
 	mov r3, #0x5c000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5094,7 +5094,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x70000
 	mov r3, #0x5c000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5103,7 +5103,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0xa0000
 	mov r3, #0x5c000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_022082C8
 	ldr r1, [r0, #0xb8]
 	cmp r1, #0
@@ -5116,7 +5116,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x40000
 	mov r3, #0x6b000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02208188:
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
@@ -5126,7 +5126,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x16000
 	mov r3, #0x8e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5135,7 +5135,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x16000
 	mov r3, #0x8e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5145,7 +5145,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x70000
 	mov r3, #0x11000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022082C8
 	mov r0, #1
 	ldr r2, [r1, #0x144]
@@ -5153,7 +5153,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	str r2, [sp]
 	mov r2, #0x8e000
 	mov r3, #0xe000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_022082C8
 	ldrsh r2, [r0, #0x92]
 	cmp r2, #2
@@ -5171,7 +5171,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0x70000
 	mov r3, #0x11000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02208260:
 	ldr r0, ov01_data_022082E0
 	ldr r0, [r0]
@@ -5195,7 +5195,7 @@ RuleSettings_DrawMainState3: @ 0x02207D8C
 	mov r2, #0xc4000
 	mov r3, #0xb1000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_022082BC:
 	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -5238,7 +5238,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	ldr r1, [r1, #0x40]
 	ldr r2, ov01_data_022086FC
 	mov r3, #4
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, ov01_data_022086F0
 	ldr r1, ov01_data_02208700
 	ldr r0, [r0, #0x48]
@@ -5251,7 +5251,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5260,7 +5260,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	str r2, [sp]
 	mov r2, #0x30000
 	mov r3, #0x18000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5270,7 +5270,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	str r2, [sp]
 	mov r2, #0x47000
 	mov r3, #0x3a000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	mov r7, #0x3f000000
 	ldr r5, ov01_data_022086F0
 	mov sb, #0
@@ -5302,7 +5302,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r0, fp
 	mov r1, fp
 	mov r3, r6
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sb, sb, #1
 	cmp sb, #6
 	add sl, sl, #0x10
@@ -5348,7 +5348,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r1, #2
 	mov r3, #0x3a000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_022086F0
 	ldrsh r0, [r0, #0xa8]
 	lsl r0, r0, #4
@@ -5376,7 +5376,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r1, #2
 	mov r3, #0x2e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_022086F0
 	ldrsh r0, [r0, #0xa8]
 	lsl r0, r0, #4
@@ -5403,7 +5403,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r1, #2
 	mov r3, #0x56000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
 	ldr r4, [r1, #0x158]
@@ -5411,7 +5411,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0x38000
 	mov r3, #0x6c000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_022086F0
 	ldr r1, [r0, #0xc8]
 	cmp r1, #0
@@ -5422,7 +5422,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0xb4000
 	mov r3, #0x6c000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_02208608
 .L_022085D0:
 	ldr r4, [r0, #0x16c]
@@ -5430,7 +5430,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0x8b000
 	mov r3, #0x66000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
 	ldr r4, [r1, #0x180]
@@ -5438,7 +5438,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0xb8000
 	mov r3, #0x6c000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02208608:
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
@@ -5447,7 +5447,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0x17000
 	mov r3, #0x84000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
 	ldr r4, [r1, #0x1a8]
@@ -5455,7 +5455,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0x44000
 	mov r3, #0x84000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
 	ldr r4, [r1, #0x1bc]
@@ -5463,7 +5463,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0xb7000
 	mov r3, #0x84000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_022086F0
 	mov r0, #1
 	ldr r2, [r1, #0x7c]
@@ -5472,7 +5472,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	str r2, [sp]
 	mov r2, #0xc4000
 	mov r3, #0x40000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_02208708
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5495,7 +5495,7 @@ RuleSettings_DrawMainState4: @ 0x022082E4
 	mov r2, #0xc4000
 	mov r3, #0xb1000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_022086E8:
 	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -5584,20 +5584,20 @@ SceneRuleSettings_SetupGfx: @ 0x02208774
 	str r0, [r1]
 	bl SceneRuleSettings_SetVramBanks
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov01_data_02208840
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	bl SceneRuleSettings_Load3D
 	bl SceneRuleSettings_LoadMainGfx
 	bl SceneRuleSettings_LoadSubGfx
@@ -6415,7 +6415,7 @@ SceneRuleSettings_LoadMainGfx: @ 0x022088E0
 	str r4, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 .L_02209460:
-	bl func_02052A24
+	bl ObjFont_Init
 	mov r2, #0
 	str r2, [sp]
 	ldr r0, ov01_data_022097DC
@@ -6959,7 +6959,7 @@ SceneRuleSettings_Load3D: @ 0x02209A98
 	mov r0, #2
 	mov r1, #0x8000
 	mov r2, #0
-	bl func_02046298
+	bl Gfx3d_Init
 	bl G3X_InitMtxStack
 	ldr r0, ov01_data_02209D44
 	ldr r1, ov01_data_02209D48
@@ -6983,7 +6983,7 @@ SceneRuleSettings_Load3D: @ 0x02209A98
 	strh r2, [r0]
 	str r1, [r0, #0x520]
 	bl SceneRuleSettings_SetupLights
-	bl func_020312FC
+	bl TexQueue_Clear
 	ldr r0, ov01_data_02209D54
 	ldr r4, [r0]
 	cmp r4, #0
@@ -7180,7 +7180,7 @@ ov01_func_02209D78: @ 0x02209D78
 	sub sp, sp, #0x30
 	ldr r0, ov01_data_02209F44
 	ldr r1, ov01_data_02209F48
-	bl func_0205287C
+	bl MsgPanel_ReadChoice
 	cmp r0, #2
 	bne .L_02209DAC
 	ldr r0, ov01_data_02209F4C
@@ -7192,7 +7192,7 @@ ov01_func_02209D78: @ 0x02209D78
 .L_02209DAC:
 	ldr r0, ov01_data_02209F44
 	ldr r1, ov01_data_02209F48
-	bl func_0205287C
+	bl MsgPanel_ReadChoice
 	cmp r0, #1
 	bne .L_02209DD8
 	ldr r0, ov01_data_02209F4C
@@ -7246,7 +7246,7 @@ ov01_func_02209D78: @ 0x02209D78
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_0203EE18
+	bl PosFx_Create
 	add r7, r7, #1
 	cmp r7, #4
 	add r8, r8, #0xc
@@ -7258,7 +7258,7 @@ ov01_func_02209D78: @ 0x02209D78
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r0, [r3, #0x3c]
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_02209EB0:
 	ldr r0, ov01_data_02209F44
 	ldr r1, ov01_data_02209F48
@@ -7277,14 +7277,14 @@ ov01_func_02209D78: @ 0x02209D78
 	mov ip, #0x14
 	mov r2, #0x2000
 	str ip, [r3, #0x3c]
-	bl func_020319FC
+	bl Bright_FadeTo
 	b .L_02209F34
 .L_02209EFC:
 	ldr r3, ov01_data_02209F4C
 	mov ip, #9
 	mov r2, #0x2000
 	str ip, [r3, #0x3c]
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, ov01_data_02209F54
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -7296,7 +7296,7 @@ ov01_func_02209D78: @ 0x02209D78
 	strb r0, [r1, #3]
 .L_02209F34:
 	ldr r0, ov01_data_02209F60
-	bl func_02042C50
+	bl TaskList_Update
 	add sp, sp, #0x30
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov01_data_02209F44
@@ -7729,7 +7729,7 @@ RuleSettings_EditRules: @ 0x02209F64
 	bl Sprite_SetCell
 	mov r0, #4
 	sub r1, r0, #0xe
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 	b .L_0220A608
 .L_0220A54C:
 	cmp r2, #9
@@ -7748,7 +7748,7 @@ RuleSettings_EditRules: @ 0x02209F64
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0x3c]
-	bl func_020319FC
+	bl Bright_FadeTo
 	b .L_0220A608
 .L_0220A594:
 	ldr r1, ov01_data_0220A634
@@ -7781,10 +7781,10 @@ RuleSettings_EditRules: @ 0x02209F64
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0x3c]
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_0220A608:
 	ldr r0, ov01_data_0220A654
-	bl func_02042C50
+	bl TaskList_Update
 	add sp, sp, #0x48
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global ov01_data_0220A618
@@ -8229,7 +8229,7 @@ RuleSettings_EditRulesCustomTarget: @ 0x0220A658
 	bl Sprite_SetCell
 	mov r0, #4
 	sub r1, r0, #0xe
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 	b .L_0220AC7C
 .L_0220AC10:
 	cmp r2, #9
@@ -8246,7 +8246,7 @@ RuleSettings_EditRulesCustomTarget: @ 0x0220A658
 	mov r1, #0x10
 	mov r2, #0x2000
 	strh r4, [r3, #0xa4]
-	bl func_020319FC
+	bl Bright_FadeTo
 	b .L_0220AC7C
 .L_0220AC50:
 	tst r0, #2
@@ -8259,10 +8259,10 @@ RuleSettings_EditRulesCustomTarget: @ 0x0220A658
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0x3c]
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_0220AC7C:
 	ldr r0, ov01_data_0220ACC8
-	bl func_02042C50
+	bl TaskList_Update
 	add sp, sp, #0x48
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global ov01_data_0220AC8C
@@ -8588,7 +8588,7 @@ RuleSettings_EnterTargetAmount: @ 0x0220ACCC
 	bl TextSprite_SetValue
 	mov r0, #4
 	mov r1, #0
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 	b .L_0220B1B4
 .L_0220B0DC:
 	cmp r2, r1
@@ -8631,7 +8631,7 @@ RuleSettings_EnterTargetAmount: @ 0x0220ACCC
 	bl TextSprite_SetValue
 	mov r0, #4
 	mov r1, #0
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 	b .L_0220B1B4
 .L_0220B178:
 	tst r0, #2
@@ -8648,7 +8648,7 @@ RuleSettings_EnterTargetAmount: @ 0x0220ACCC
 	str r1, [r0, #0x3c]
 	mov r0, #4
 	mov r1, #0
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 .L_0220B1B4:
 	ldr r0, ov01_data_0220B238
 	ldrh r0, [r0, #0x90]
@@ -8889,7 +8889,7 @@ ov01_func_0220B474: @ 0x0220B474
 	ldr r1, ov01_data_0220B4A0
 	ldr r4, [r1, r0, lsl #2]
 	add r0, r0, #0xc
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	ldr r0, ov01_data_0220B4A4
 	mov r1, r4
 	mov r2, #0x43
@@ -8981,14 +8981,14 @@ RuleSettings_DrawSub: @ 0x0220B538
 	mov r3, #0x13
 	bl BgMap_CopyRect
 	ldr r0, ov01_data_0220B5D4
-	bl func_02051B38
+	bl TextBox_Draw
 	ldr r0, ov01_data_0220B5D8
 	mov r1, #0x80
 	mov r2, #2
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_0220B5DC
 	bl MapPreview_Draw
 	ldr r0, ov01_data_0220B5E0
@@ -9035,7 +9035,7 @@ RuleSettings_DrawSubReleased: @ 0x0220B5E4
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_0220B61C
 	ldr r0, [r0, #0xd0]
 	bl func_0209A79C
@@ -9192,14 +9192,14 @@ SceneRuleSettings_FreeMainGfx: @ 0x0220B6D8
 	str r1, [r0, #0x64]
 .L_0220B7DC:
 	ldr r0, ov01_data_0220B884
-	bl func_020529FC
+	bl PalAnim_Free
 	ldr r0, ov01_data_0220B888
-	bl func_020529FC
+	bl PalAnim_Free
 	ldr r0, ov01_data_0220B88C
 	bl ModelVram_FreeEffResources
 	ldr r0, ov01_data_0220B890
-	bl func_02042BF4
-	bl func_020530A4
+	bl TaskList_DeleteAll
+	bl ObjFont_Free
 	ldr r0, ov01_data_0220B894
 	bl MsgPanel_Destruct
 	ldr r0, ov01_data_0220B880
@@ -9323,7 +9323,7 @@ ov01_func_0220B934: @ 0x0220B934
 	ldr r1, ov01_data_0220B968
 	mov r0, #2
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	bl SceneRuleSettings_LoadSubGfx
 	ldr r0, ov01_data_0220B96C
 	ldrh r0, [r0, #0x6c]
@@ -9378,7 +9378,7 @@ ov01_func_0220B970: @ 0x0220B970
 	pophi {r4, r5, r6, r7, r8, pc}
 .L_0220BA04:
 	ldr r0, ov01_data_0220BEB4
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	addeq sp, sp, #8
 	popeq {r4, r5, r6, r7, r8, pc}

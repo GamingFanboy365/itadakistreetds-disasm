@@ -891,7 +891,7 @@ func_02000C30: @ 0x02000C30
 	ldr r0, [r1]
 	bic r0, r0, #0x10000
 	str r0, [r1]
-	bl func_02030FE8
+	bl Gfx3D_Init
 	mov r0, #1
 	bl OS_EnableIrqMask
 	ldr r2, data_02000E2C
@@ -900,35 +900,35 @@ func_02000C30: @ 0x02000C30
 	strh r0, [r2]
 	bl GX_VBlankIntr
 	bl RTC_Init
-	bl func_02033140
+	bl Util_MakeClockSeed
 	ldr r1, data_02000E30
 	ldr r2, data_02000E34
 	stm r1, {r0, r2}
 	ldr r2, data_02000E38
 	mov r0, #3
 	str r2, [r1, #8]
-	bl func_02033290
+	bl CopyQueue_Reset
 	bl Font_Init
-	bl func_02032294
+	bl Mem_InitHeap
 	mvn r0, #0
-	bl func_02032578
+	bl File_Init
 	mov r0, #0
-	bl func_02032598
+	bl File_LoadTable
 	bl Snd_Init
 	ldr r0, data_02000E3C
-	bl func_0203283C
+	bl Pad_InitThunk
 	ldr r0, data_02000E40
-	bl func_02032B18
+	bl Touch_Init
 	bl Scene_Reset
-	bl func_020318B0
-	bl func_02046194
+	bl Bright_Init
+	bl Overlay_ClearSlots
 	ldr r0, data_02000E44
 	bl CARD_SetPulledOutCallback
-	bl func_02039D04
+	bl Backup_Identify
 	cmp r0, #0
 	bne .L_02000D04
 	mov r0, #1
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 .L_02000D04:
 	ldr r0, data_02000E48
 	bl func_02058F80
@@ -945,20 +945,20 @@ func_02000C30: @ 0x02000C30
 	cmp r0, #0
 	bne .L_02000D48
 	ldr r0, data_02000E58
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	b .L_02000D54
 .L_02000D48:
-	bl func_020340CC
+	bl Game_LoadSaveAtBoot
 	ldr r0, data_02000E5C
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 .L_02000D54:
 	bl Vram_DisableAndClearAll
 	ldr r1, data_02000E60
 	mov r0, #3
-	bl func_020317F4
+	bl Bg_SetBackdropColor
 	mov r0, #3
 	mov r1, #0x10
-	bl func_02031A8C
+	bl Bright_Set
 	bl OS_WaitVBlankIntr
 	bl GX_DispOn
 	ldr r3, data_02000E28
@@ -970,7 +970,7 @@ func_02000C30: @ 0x02000C30
 	bl Pad_Update
 	ldr r0, data_02000E40
 	mov r1, #2
-	bl func_02032B8C
+	bl Touch_Update
 	mov sb, #2
 	ldr sl, data_02000E3C
 	ldr r8, data_02000E40
@@ -980,7 +980,7 @@ func_02000C30: @ 0x02000C30
 	mov r6, #1
 	mov r5, #0
 .L_02000DC0:
-	bl func_02034340
+	bl Lid_Update
 	cmp r0, #0
 	bne .L_02000DE4
 	mov r0, sl
@@ -988,13 +988,13 @@ func_02000C30: @ 0x02000C30
 	bl Pad_Update
 	mov r0, r8
 	mov r1, r7
-	bl func_02032B8C
+	bl Touch_Update
 .L_02000DE4:
 	bl func_0209B234
 	bl Scene_Run
 	bl Snd_Main
 	mov r0, fp
-	bl func_0203190C
+	bl Bright_Update
 	strh r6, [r4]
 	ldrh r0, [r4, #2]
 	cmp r0, #1
@@ -1004,7 +1004,7 @@ func_02000C30: @ 0x02000C30
 	bl OS_WaitVBlankIntr
 	strh r5, [r4, #2]
 	strh r5, [r4]
-	bl func_0203196C
+	bl Bright_Apply
 	bl Scene_CallCallback8
 	b .L_02000DC0
 	.global data_02000E24
@@ -1033,7 +1033,7 @@ data_02000E40: @ 0x02000E40
 	.word 0x0219C6F4
 	.global data_02000E44
 data_02000E44: @ 0x02000E44
-	.word func_020336D0
+	.word CardPulledOut_Callback
 	.global data_02000E48
 data_02000E48: @ 0x02000E48
 	.word 0x021BA624
@@ -1042,7 +1042,7 @@ data_02000E4C: @ 0x02000E4C
 	.word 0x0219CE94
 	.global data_02000E50
 data_02000E50: @ 0x02000E50
-	.word func_02033370
+	.word VBlank_Handler
 	.global data_02000E54
 data_02000E54: @ 0x02000E54
 	.word 0x027FFC20

@@ -829,7 +829,7 @@ ov00_func_0220AFF0: @ 0x0220AFF0
 	ldr r1, [r4, #0x40c]
 	ldr r2, [r4, #0x410]
 	ldr r3, [r4, #0x414]
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0220B07C:
@@ -2356,7 +2356,7 @@ AiPadEnd0F: @ 0x0220C190
 	ldr r1, [r1, #0x60]
 	ldr r0, ov00_data_0220C1AC
 	ldr r1, [r1, #0x160]
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_0220C1AC
@@ -2569,7 +2569,7 @@ AiPadUpdate10_ChanceCard: @ 0x0220C29C
 	ldr r0, ov00_data_0220C4E8
 	ldr r1, [r1, #0x3c]
 	str r1, [r5, #0x94]
-	bl func_0204F660
+	bl Debug_Printf
 .L_0220C3F8:
 	mov r0, r5
 	mov r1, r4
@@ -4176,7 +4176,7 @@ AITalk_PickUnusedSlot: @ 0x0220D5A0
 	beq .L_0220D7A0
 	ldr r0, ov00_data_0220D7DC
 	mov r1, sb
-	bl func_0204F660
+	bl Debug_Printf
 	b .L_0220D7B4
 .L_0220D7A0:
 	cmp r6, r7
@@ -4480,7 +4480,7 @@ ov00_func_0220D8EC: @ 0x0220D8EC
 	ldr r2, [r2, #0x160]
 	ldr r1, [r1]
 	ldr r1, [r3, r1, lsl #2]
-	bl func_0204F660
+	bl Debug_Printf
 .L_0220DBD8:
 	ldr r0, [sp, #8]
 	ldr r1, [r0]
@@ -5028,7 +5028,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	cmp r1, r5
 	beq .L_0220E368
 	ldr r0, ov00_data_0220EE60
-	bl func_0204F660
+	bl Debug_Printf
 .L_0220E368:
 	cmp r4, #4
 	blt .L_0220E404
@@ -5140,7 +5140,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	cmp r1, r2
 	beq .L_0220E50C
 	ldr r0, ov00_data_0220EE68
-	bl func_0204F660
+	bl Debug_Printf
 .L_0220E50C:
 	ldr r0, ov00_data_0220EE64
 	ldr r1, [sl, #0xbc8]
@@ -5172,7 +5172,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	cmp r1, #0xff
 	beq .L_0220E580
 	ldr r0, ov00_data_0220EE70
-	bl func_0204F660
+	bl Debug_Printf
 .L_0220E580:
 	ldr r3, [sl, #0xbcc]
 	cmp r3, #0xff
@@ -5369,7 +5369,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	b .L_0220E86C
 .L_0220E864:
 	ldr r0, ov00_data_0220EE74
-	bl func_0204F660
+	bl Debug_Printf
 .L_0220E86C:
 	ldr r0, [sl, #0x60]
 	add r0, r0, #0x100
@@ -5423,7 +5423,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
 	ldr r4, [r1]
-	bl func_02035614
+	bl Game_IsPlayerLast
 	cmp r0, #0
 	beq .L_0220EA58
 	ldr r0, [sl, #0x878]
@@ -6088,7 +6088,7 @@ ov00_func_0220EEE8: @ 0x0220EEE8
 	ldr r0, [sb, #0x60]
 	add r0, r0, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl func_02035614
+	bl Game_IsPlayerLast
 	cmp r0, #0
 	beq .L_0220F34C
 	cmp r7, #0x46
@@ -6759,7 +6759,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 .L_0220FC00:
 	add r0, r5, #0x100
 	ldrsh r0, [r0, #0x8c]
-	bl func_02035614
+	bl Game_IsPlayerLast
 	cmp r0, #0
 	beq .L_0220FC40
 	cmp r7, #0x46
@@ -6967,7 +6967,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	cmp r8, r1
 	bne .L_0220FF4C
 	ldr r0, ov00_data_022106E0
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [sb, #0x904]
 	cmp r0, #0
 	beq .L_0220FF38
@@ -7028,7 +7028,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	ldr r0, ov00_data_022106EC
 	mov r1, r6
 	mov r2, r8
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_02210690
 	mov r2, #0x38
 	ldr r1, [r0]
@@ -7800,7 +7800,7 @@ ov00_func_02210774: @ 0x02210774
 	add r1, sb, #0x600
 	ldrsh r4, [r1, #0x70]
 	ldr fp, [sb, #0x664]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [sb, #0x2c]
 	cmp r0, #0x37
 	beq .L_022109A0
@@ -8255,7 +8255,7 @@ ov00_func_02210774: @ 0x02210774
 	beq .L_02211190
 	ldrsh r2, [r0, #0x44]
 	ldr r0, ov00_data_022117A8
-	bl func_0204F660
+	bl Debug_Printf
 	add r1, sb, #0x600
 	ldr r2, ov00_data_02211774
 	ldrsh r0, [r1, #0x44]

@@ -413,7 +413,7 @@ Park_SaveGame: @ 0x021F3578
 	ldm sp!, {pc}
 .L_021F3714:
 	ldr r0, ov01_data_021F37E8
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -462,7 +462,7 @@ Park_SaveGame: @ 0x021F3578
 	mov r1, #0x10
 	mov r2, #0x2000
 	strh ip, [r3, #0x1c]
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_021F37DC:
 	add sp, sp, #0xc
 	ldm sp!, {pc}
@@ -613,7 +613,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	ldm sp!, {pc}
 .L_021F39A8:
 	ldr r0, ov01_data_021F3BE8
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -662,7 +662,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	mov r1, #0x10
 	mov r2, #0x2000
 	strh ip, [r3, #0x1c]
-	bl func_020319FC
+	bl Bright_FadeTo
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3A78:
@@ -915,7 +915,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	ldm sp!, {pc}
 .L_021F3DB8:
 	ldr r0, ov01_data_021F3EC0
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -978,7 +978,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	mov r1, #0x10
 	mov r2, #0x2000
 	strh ip, [r3, #0x1c]
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_021F3EB4:
 	add sp, sp, #0xc
 	ldm sp!, {pc}
@@ -1407,7 +1407,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldm sp!, {pc}
 .L_021F43D8:
 	ldr r0, ov01_data_021F48BC
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -1728,7 +1728,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	mov r1, #0x10
 	mov r2, #0x2000
 	str ip, [r3, #0x3d8]
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_021F48B0:
 	add sp, sp, #0xc
 	ldm sp!, {pc}
@@ -2696,14 +2696,14 @@ Park_DrawState40: @ 0x021F5438
 	ldr r1, [r1, #0x3dc]
 	ldr r2, ov01_data_021F55F8
 	mov r3, #1
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, ov01_data_021F55FC
 	mov r1, #0x80
 	mov r2, #1
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021F55EC
 	ldr r0, [r0, #8]
 	cmp r0, #0x18
@@ -2724,7 +2724,7 @@ Park_DrawState40: @ 0x021F5438
 	add ip, r2, #0x400
 	mov r2, #0x49000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021F55EC
 	mov r0, #1
 	ldr r2, [r1, #0x408]
@@ -2733,7 +2733,7 @@ Park_DrawState40: @ 0x021F5438
 	mov r2, #0x8f000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021F554C
 .L_021F5508:
 	ldr r1, ov01_data_021F55EC
@@ -2742,7 +2742,7 @@ Park_DrawState40: @ 0x021F5438
 	add ip, r2, #0x4d0
 	mov r2, #0x49000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021F55EC
 	mov r0, #1
 	ldr r2, [r1, #0x408]
@@ -2752,7 +2752,7 @@ Park_DrawState40: @ 0x021F5438
 	mov r2, #0x8f000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021F554C:
 	ldr r1, ov01_data_021F55EC
 	mov r0, #1
@@ -2763,7 +2763,7 @@ Park_DrawState40: @ 0x021F5438
 	mov r2, #0x49000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021F55EC
 	mov r0, #1
 	ldr r2, [r1, #0x408]
@@ -2772,7 +2772,7 @@ Park_DrawState40: @ 0x021F5438
 	mov r2, #0x8f000
 	mov r3, #0xa7000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021F5598:
 	bl Sprite_WriteOamAllLists
 	ldr r0, ov01_data_021F5604
@@ -2781,7 +2781,7 @@ Park_DrawState40: @ 0x021F5438
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021F55EC
 	ldr r0, [r0, #8]
 	cmp r0, #0x19
@@ -2830,24 +2830,24 @@ ov01_func_021F5608: @ 0x021F5608
 	add r0, sp, #0x1c
 	orr r2, r2, #1
 	str r2, [r1]
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr r3, ov01_data_021F587C
 	mov r2, #0
 	add r0, sp, #0x1c
 	mov r1, r4
 	str r3, [sp, #0x1c]
 	str r2, [sp, #0x28]
-	bl func_0203AA54
+	bl SuspendData_StartRead
 	cmp r0, #0
 	bne .L_021F565C
 	mov r0, #1
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 	b .L_021F5848
 .L_021F565C:
 	add r4, sp, #0x1c
 .L_021F5660:
 	mov r0, r4
-	bl func_0203AABC
+	bl SuspendData_PollRead
 	cmp r0, #0
 	beq .L_021F5660
 	ldr r1, ov01_data_021F5878
@@ -2857,7 +2857,7 @@ ov01_func_021F5608: @ 0x021F5608
 	str r0, [r1]
 	beq .L_021F5694
 	mov r0, #1
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 	b .L_021F5848
 .L_021F5694:
 	ldr r0, [r1, #0x104]
@@ -2869,7 +2869,7 @@ ov01_func_021F5608: @ 0x021F5608
 	str r1, [r0, #0x104]
 .L_021F56B0:
 	add r0, sp, #0x1c
-	bl func_0203AB48
+	bl BlockOp_TakeBuffer
 	mov r5, r0
 	ldr r3, ov01_data_021F5878
 	ldr r1, ov01_data_021F5880
@@ -2983,7 +2983,7 @@ ov01_func_021F5608: @ 0x021F5608
 	str r0, [sp, #0x28]
 .L_021F5868:
 	add r0, sp, #0x1c
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	add sp, sp, #0x30
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global ov01_data_021F5878
@@ -3333,14 +3333,14 @@ Park_ReadYesNoChoice: @ 0x021F5CB8
 	push {r3, lr}
 	ldr r0, ov01_data_021F5CF8
 	mov r1, #0
-	bl func_0205287C
+	bl MsgPanel_ReadChoice
 	cmp r0, #1
 	ldreq r0, ov01_data_021F5CFC
 	mov r1, #0
 	strheq r1, [r0, #0x14]
 	popeq {r3, pc}
 	ldr r0, ov01_data_021F5CF8
-	bl func_0205287C
+	bl MsgPanel_ReadChoice
 	cmp r0, #2
 	ldreq r0, ov01_data_021F5CFC
 	moveq r1, #1
@@ -3379,15 +3379,15 @@ Park_SaveStep: @ 0x021F5D00
 	strh r2, [r1, #0xa4]
 	ldrh r1, [r0, #8]
 	ldr r0, ov01_data_021F5E48
-	bl func_0203A598
+	bl SaveData_StartWrite
 	cmp r0, #0
 	bne .L_021F5E38
 	mov r0, r4
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 	b .L_021F5E38
 .L_021F5D5C:
 	ldr r0, ov01_data_021F5E48
-	bl func_0203A918
+	bl SaveData_PollWrite
 	cmp r0, #0
 	beq .L_021F5E38
 	cmp r0, #4
@@ -3413,7 +3413,7 @@ Park_SaveStep: @ 0x021F5D00
 	b .L_021F5E38
 .L_021F5DA4:
 	mov r0, r4
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 	b .L_021F5E38
 .L_021F5DB0:
 	ldr r5, ov01_data_021F5E4C
@@ -3504,7 +3504,7 @@ ov01_func_021F5E80: @ 0x021F5E80
 	str r0, [r4, #0xc]
 .L_021F5EA8:
 	mov r0, r4
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -3527,7 +3527,7 @@ ov01_func_021F5EC4: @ 0x021F5EC4
 	str r0, [r4, #0x1dc]
 .L_021F5EEC:
 	add r0, r4, #0x1d0
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	pop {r4, pc}
 	.global ov01_data_021F5EFC
@@ -3694,7 +3694,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	add r1, r7, r8, lsl #1
 	mov r0, sb
 	strh r8, [r1, #0x42]
-	bl func_02032848
+	bl Pad_Init
 	mov r0, sb
 	mov r1, r6
 	bl Pad_Update
@@ -3715,7 +3715,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	mov r4, #0xa
 .L_021F616C:
 	add r0, r5, #0x19
-	bl func_02034660
+	bl Chara_GetInfo
 	mov r1, r6
 	mov r2, r4
 	add r0, r0, #4
@@ -3861,7 +3861,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	cmp r3, #4
 	blt .L_021F637C
 	ldr r0, ov01_data_021F648C
-	bl func_02042BE4
+	bl TaskList_Init
 	mov r0, #3
 	mov r2, #0
 	str r0, [sp]
@@ -3875,7 +3875,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	bl PalAnim_Start
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	mov r1, #0
 	ldr r0, ov01_data_021F6498
 	ldr r2, ov01_data_021F642C
@@ -3992,7 +3992,7 @@ MapSelect_ShowMapPreview: @ 0x021F649C
 	ldr r1, ov01_data_021F64D0
 	ldr r4, [r1, r0, lsl #2]
 	add r0, r0, #0xc
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	ldr r1, ov01_data_021F64D4
 	ldr r0, ov01_data_021F64D8
 	ldrsh r2, [r1, #0xfc]
@@ -4023,7 +4023,7 @@ MapSelect_PrintMapValue: @ 0x021F64DC
 	ldr r0, ov01_data_021F6560
 	ldrh r4, [r0, r2]
 	add r0, r4, #0xc
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	ldr r0, ov01_data_021F6564
 	ldr ip, ov01_data_021F6568
 	ldr r1, [r0, r4, lsl #2]
@@ -4077,7 +4077,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov01_data_021F6E0C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -4205,7 +4205,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0xa4]
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, ov01_data_021F6E14
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -4308,7 +4308,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0xa4]
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, ov01_data_021F6E14
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -4321,7 +4321,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	b .L_021F6DC4
 .L_021F68EC:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021F6DC4
 	ldr r0, ov01_data_021F6E20
@@ -4385,7 +4385,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0xa4]
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, ov01_data_021F6E14
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -4398,7 +4398,7 @@ SceneMapSelect_Update: @ 0x021F6578
 	b .L_021F6DC4
 .L_021F6A0C:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021F6DC4
 	ldr r1, ov01_data_021F6E14
@@ -4725,8 +4725,8 @@ ov01_data_021F6E50: @ 0x021F6E50
 SceneMapSelect_Callback8: @ 0x021F6E54
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	bl SceneMapSelect_LoadMainBgScreens
 	ldr r0, ov01_data_021F6E8C
 	ldr r0, [r0]
@@ -4830,7 +4830,7 @@ ov01_data_021F6F7C: @ 0x021F6F7C
 MapSelect_MoveCursor: @ 0x021F6F80
 	push {r3, r4, r5, lr}
 	ldr r0, ov01_data_021F7394
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r4, ov01_data_021F7398
 	ldr r0, ov01_data_021F739C
 	ldrh r2, [r4, #0x94]
@@ -5224,20 +5224,20 @@ SceneMapSelect_SetupGfx: @ 0x021F7444
 	str r0, [r1]
 	bl SceneMapSelect_SetVramBanks
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov01_data_021F7510
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	bl SceneMapSelect_Load3D
 	bl SceneMapSelect_LoadMainGfx
 	bl SceneMapSelect_LoadSubGfx
@@ -5853,7 +5853,7 @@ SceneMapSelect_LoadMainGfx: @ 0x021F75B0
 	str r4, [sp, #8]
 	bl MsgPanel_ShowTypedMsg
 .L_021F7E0C:
-	bl func_02052A24
+	bl ObjFont_Init
 	mov r2, #0
 	str r2, [sp]
 	ldr r0, ov01_data_021F7FE0
@@ -6301,7 +6301,7 @@ SceneMapSelect_Load3D: @ 0x021F82DC
 	mov r0, #2
 	mov r1, #0x10000
 	mov r2, #0
-	bl func_02046298
+	bl Gfx3d_Init
 	bl G3X_InitMtxStack
 	ldr r0, ov01_data_021F858C
 	ldr r1, ov01_data_021F8590
@@ -6325,7 +6325,7 @@ SceneMapSelect_Load3D: @ 0x021F82DC
 	strh r2, [r0]
 	str r1, [r0, #0x520]
 	bl SceneMapSelect_SetupLights
-	bl func_020312FC
+	bl TexQueue_Clear
 	ldr r0, ov01_data_021F859C
 	ldr r4, [r0]
 	cmp r4, #0
@@ -6722,7 +6722,7 @@ ov01_data_021F8854: @ 0x021F8854
 MapSelect_DrawMain: @ 0x021F8858
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_021F9268
-	bl func_02042CD8
+	bl TaskList_Draw
 	bl MapSelect_Draw3D
 	ldr r0, ov01_data_021F926C
 	mov r2, #0x20
@@ -6747,7 +6747,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	ldr r0, ov01_data_021F9274
 	ldr r2, ov01_data_021F9278
 	mov r3, #4
-	bl func_0205264C
+	bl MsgPanel_Draw
 .L_021F88C0:
 	ldr r0, ov01_data_021F927C
 	mov r1, #0x80
@@ -6755,7 +6755,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021F926C
 	ldrsh r0, [r0, #0xfa]
 	cmp r0, #0
@@ -6780,7 +6780,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r1, #0
 	mov r2, #0x30000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021F926C
 	ldrsh r0, [r0, #0xfa]
 	cmp r0, #0
@@ -6805,7 +6805,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r1, r0
 	mov r2, #0x30000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	mov r6, #0
 	ldr r4, ov01_data_021F926C
 	mov r7, r6
@@ -6882,7 +6882,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r2, fp
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021F9284
 	lsl r1, r6, #1
 	ldrh r0, [r0, r1]
@@ -6929,7 +6929,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	str r1, [sp]
 	mov r2, r5
 	mov r1, r0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021F8BF0
 .L_021F8B60:
 	add r0, r0, r5, lsl #5
@@ -6971,7 +6971,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	str r1, [sp]
 	mov r2, r5
 	mov r1, r0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021F8BF0:
 	add r7, r7, #0x38
 	add r6, r6, #1
@@ -7059,7 +7059,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #2
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021F926C
 	ldr r1, ov01_data_021F9280
 	ldrh r4, [r0, #0xf8]
@@ -7121,7 +7121,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #3
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021F928C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -7143,7 +7143,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r2, #0xc4000
 	mov r3, #0xb1000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021F8E78:
 	ldr r0, ov01_data_021F926C
 	ldrsh r0, [r0, #0xfe]
@@ -7191,7 +7191,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #2
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021F926C
 	ldr r1, ov01_data_021F9284
 	ldrh r2, [r0, #0xf8]
@@ -7245,7 +7245,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #0
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021F926C
 	ldrsh r0, [r0, #0xfe]
 	rsb r0, r0, #0x76
@@ -7288,7 +7288,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #0
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021F9128
 .L_021F908C:
 	ldr r0, ov01_data_021F926C
@@ -7333,7 +7333,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #0
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021F9128:
 	ldr r0, ov01_data_021F926C
 	ldrsh r0, [r0, #0xfe]
@@ -7377,7 +7377,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #0
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021F926C
 	ldrsh r0, [r0, #0xfe]
 	rsb r0, r0, #0xa4
@@ -7420,7 +7420,7 @@ MapSelect_DrawMain: @ 0x021F8858
 	mov r0, #1
 	mov r1, #0
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_021F9268
@@ -7473,14 +7473,14 @@ MapSelect_DrawSub: @ 0x021F9294
 	mov r3, #0x13
 	bl BgMap_CopyRect
 	ldr r0, ov01_data_021F9330
-	bl func_02051B38
+	bl TextBox_Draw
 	ldr r0, ov01_data_021F9334
 	mov r1, #0x80
 	mov r2, #2
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021F9338
 	bl MapPreview_Draw
 	ldr r0, ov01_data_021F933C
@@ -7527,7 +7527,7 @@ MapSelect_DrawSubReleased: @ 0x021F9340
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021F9378
 	ldr r0, [r0, #0x100]
 	bl func_0209A79C
@@ -7713,7 +7713,7 @@ SceneMapSelect_FreeMainGfx: @ 0x021F9484
 	mov r1, #0
 	str r1, [r0, #0xcc]
 .L_021F9588:
-	bl func_020530A4
+	bl ObjFont_Free
 	ldr r0, ov01_data_021F9620
 	bl MsgPanel_Destruct
 	ldr r0, ov01_data_021F961C
@@ -7749,9 +7749,9 @@ SceneMapSelect_FreeMainGfx: @ 0x021F9484
 	cmp r6, #4
 	blt .L_021F95D0
 	ldr r0, ov01_data_021F9628
-	bl func_020529FC
+	bl PalAnim_Free
 	ldr r0, ov01_data_021F962C
-	bl func_02042BF4
+	bl TaskList_DeleteAll
 	bl NNS_GfdResetFrmTexVramState
 	bl NNS_GfdResetFrmPlttVramState
 	pop {r3, r4, r5, r6, r7, pc}
@@ -7835,7 +7835,7 @@ ov01_func_021F96C8: @ 0x021F96C8
 	ldr r1, ov01_data_021F9750
 	mov r0, #2
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	bl SceneMapSelect_LoadSubGfx
 	ldr r1, ov01_data_021F9754
 	ldr r0, ov01_data_021F9758
@@ -7917,7 +7917,7 @@ ov01_func_021F976C: @ 0x021F976C
 	cmp r0, #0
 	bne .L_021F998C
 	ldr r0, ov01_data_021F9E34
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	beq .L_021F998C
 	mov r0, r6
@@ -8022,7 +8022,7 @@ ov01_func_021F976C: @ 0x021F976C
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0xa4]
-	bl func_020319FC
+	bl Bright_FadeTo
 	ldr r0, ov01_data_021F9E30
 	add sp, sp, #0xc
 	ldr r1, [r0, #0x100]
@@ -8509,7 +8509,7 @@ SceneOpponentSelect_Init: @ 0x021F9E94
 	mov r8, r7
 .L_021FA01C:
 	mov r0, sb
-	bl func_02032848
+	bl Pad_Init
 	mov r0, sb
 	mov r1, fp
 	bl Pad_Update
@@ -8654,7 +8654,7 @@ SceneOpponentSelect_Init: @ 0x021F9E94
 	add r1, r5, r6, lsl #1
 	mov r0, r7
 	strh r6, [r1, #0x42]
-	bl func_02032848
+	bl Pad_Init
 	mov r0, r7
 	mov r1, r4
 	bl Pad_Update
@@ -8785,7 +8785,7 @@ SceneOpponentSelect_Init: @ 0x021F9E94
 	blt .L_021FA3FC
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	ldr r0, ov01_data_021FA478
 	mov r1, #0xff
 	strh r1, [r0, #0xc6]
@@ -8871,7 +8871,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov01_data_021FB39C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -8951,7 +8951,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	cmpne r0, #8
 	bne .L_021FA748
 	ldr r0, ov01_data_021FB3C0
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	beq .L_021FA748
 	ldr r0, ov01_data_021FB3A8
@@ -9177,7 +9177,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	mov r1, #0x10
 	mov r2, #0x2000
 	strh r4, [r3, #0xa8]
-	bl func_020319FC
+	bl Bright_FadeTo
 	b .L_021FB648
 .L_021FA8B0:
 	ldrsh r0, [r1, #0xb6]
@@ -9623,11 +9623,11 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	mov r1, #0x10
 	mov r2, #0x2000
 	strh r4, [r3, #0xa8]
-	bl func_020319FC
+	bl Bright_FadeTo
 	b .L_021FB648
 .L_021FAF38:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021FB648
 	ldr r1, ov01_data_021FB3BC
@@ -9638,7 +9638,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	b .L_021FB648
 .L_021FAF60:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021FB648
 	ldr r0, ov01_data_021FB3BC
@@ -9650,7 +9650,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	b .L_021FB648
 .L_021FAF88:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021FB648
 	mov r0, fp
@@ -9658,13 +9658,13 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	b .L_021FB648
 .L_021FAFA4:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021FB648
 	bl FreePlay_PickThreeOpponents
 	bl OpponentSelect_ShowCursorProfile
 	ldr r0, ov01_data_021FB3F8
-	bl func_020529D0
+	bl PalAnim_Stop
 	ldr r0, ov01_data_021FB3D4
 	mov r3, fp
 	mvn r2, #0
@@ -9684,7 +9684,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	strhgt r0, [r1, #0xa8]
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	b .L_021FB648
 .L_021FB014:
 	ldr r0, [r4, #0x1a8]
@@ -9695,12 +9695,12 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
-	bl func_020319FC
+	bl Bright_FadeTo
 	b .L_021FB648
 .L_021FB03C:
 	ble .L_021FB648
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021FB648
 	ldr r0, ov01_data_021FB3A4
@@ -9714,10 +9714,10 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	bl Comm_ConfirmMembers
 	bl ov01_func_022000D4
 	ldr r0, ov01_data_021FB3FC
-	bl func_020529D0
+	bl PalAnim_Stop
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	b .L_021FB648
 .L_021FB090:
 	ldr r0, ov01_data_021FB3B4
@@ -10163,7 +10163,7 @@ ov01_data_021FB40C: @ 0x021FB40C
 	strh r1, [r0, #0xa8]
 .L_021FB648:
 	ldr r0, ov01_data_021FB6E8
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov01_data_021FB3AC
 	ldr r0, [r0, #0x1bc]
 	bl func_0209A3F8
@@ -10201,7 +10201,7 @@ ov01_data_021FB40C: @ 0x021FB40C
 	bl OpponentSelect_DrawSubReleased
 .L_021FB6C8:
 	ldr r0, ov01_data_021FB6E8
-	bl func_02042CD8
+	bl TaskList_Draw
 	ldr r0, ov01_data_021FB3C8
 	ldrsh r1, [r0, #0xb2]
 	add r1, r1, #1

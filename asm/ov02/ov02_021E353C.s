@@ -9,20 +9,20 @@
 Download_Draw: @ 0x021E353C
 	push {r3, lr}
 	ldr r0, ov02_data_021E3694
-	bl func_02042CD8
+	bl TaskList_Draw
 	ldr r1, ov02_data_021E3698
 	ldr r0, ov02_data_021E369C
 	ldr r1, [r1, #0x10]
 	ldr r2, ov02_data_021E36A0
 	mov r3, #1
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, ov02_data_021E36A4
 	mov r1, #0x80
 	mov r2, #1
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov02_data_021E3698
 	ldr r0, [r1, #0xc]
 	cmp r0, #2
@@ -37,7 +37,7 @@ Download_Draw: @ 0x021E353C
 	mov r1, #0
 	mov r3, #0x5f000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021E3698
 	mov r0, #1
 	ldr r2, [r1, #0x20]
@@ -46,7 +46,7 @@ Download_Draw: @ 0x021E353C
 	mov r2, #0x88000
 	mov r3, #0x5f000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021E3618
 .L_021E35E0:
 	ldr r1, [r1, #0x20]
@@ -54,7 +54,7 @@ Download_Draw: @ 0x021E353C
 	add ip, r1, #0x38
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021E3698
 	mov r0, #1
 	ldr ip, [r1, #0x20]
@@ -62,7 +62,7 @@ Download_Draw: @ 0x021E353C
 	mov r2, #0x88000
 	mov r3, #0x5f000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E3618:
 	ldr r1, ov02_data_021E3698
 	mov r0, #1
@@ -72,7 +72,7 @@ Download_Draw: @ 0x021E353C
 	mov r2, #0x18000
 	mov r3, #0x5f000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021E3698
 	mov r0, #1
 	ldr r2, [r1, #0x20]
@@ -81,7 +81,7 @@ Download_Draw: @ 0x021E353C
 	mov r2, #0x88000
 	mov r3, #0x5f000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E3660:
 	bl Sprite_WriteOamAllLists
 	ldr r0, ov02_data_021E36AC
@@ -90,7 +90,7 @@ Download_Draw: @ 0x021E353C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov02_data_021E3698
 	ldr r0, [r0, #0x1c4]
 	bl func_020AE474
@@ -152,7 +152,7 @@ Download_LoadBoardMap: @ 0x021E36FC
 	ldr r0, ov02_data_021E37C8
 	ldr r4, [r0, #0x158]
 	add r0, r4, #0xc
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	ldr r1, ov02_data_021E37CC
 	ldr r0, ov02_data_021E37D0
 	ldr r1, [r1, r4, lsl #2]
@@ -198,7 +198,7 @@ Download_LoadBoardMap: @ 0x021E36FC
 	add r3, r3, #4
 	blt .L_021E373C
 	ldr r0, ov02_data_021E37E8
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov02_data_021E37C8
 ov02_data_021E37C8: @ 0x021E37C8
@@ -255,22 +255,22 @@ SceneDownload_SetupGfx: @ 0x021E37EC
 	str r0, [r1]
 	bl SceneDownload_SetVramBanks
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov02_data_021E3900
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	ldr r0, ov02_data_021E3904
-	bl func_02042BE4
+	bl TaskList_Init
 	mov r0, #4
 	str r0, [sp]
 	mov r2, #1
@@ -1694,93 +1694,93 @@ SceneResult_StaticInit: @ 0x021E4DA4
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #2
 	str r2, [r1, #0x3b4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #8
 	str r2, [r1, #0x3b8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #6
 	str r2, [r1, #0x3bc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0xa
 	str r2, [r1, #0x3c0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #1
 	str r2, [r1, #0x3c4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #3
 	str r2, [r1, #0x3c8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #5
 	str r2, [r1, #0x3cc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #7
 	str r2, [r1, #0x3d0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0xb
 	str r2, [r1, #0x3d4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0xd
 	str r2, [r1, #0x3d8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0xf
 	str r2, [r1, #0x3dc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0x14
 	str r2, [r1, #0x3e0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0x11
 	str r2, [r1, #0x3e4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0xc
 	str r2, [r1, #0x3e8]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov02_data_021E4FB8
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x3ec]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, #0x10
 	str r2, [r1, #0x3f0]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r4, ov02_data_021E4FBC
 	add r2, r0, #4
 	ldr r1, ov02_data_021E4FB8
 	mov r0, r4
 	str r2, [r1, #0x3f8]
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr r1, ov02_data_021E4FC0
 	mov r0, #0
 	str r1, [r4]

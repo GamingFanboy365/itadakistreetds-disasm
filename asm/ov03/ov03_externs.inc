@@ -348,10 +348,10 @@
 	.type _s32_div_f, %function
 	.set func_0202D940, 0x0202D940
 	.type func_0202D940, %function
-	.set func_020317F4, 0x020317F4
-	.type func_020317F4, %function
-	.set func_02031A8C, 0x02031A8C
-	.type func_02031A8C, %function
+	.set Bg_SetBackdropColor, 0x020317F4
+	.type Bg_SetBackdropColor, %function
+	.set Bright_Set, 0x02031A8C
+	.type Bright_Set, %function
 	.set Scene_SetNext, 0x02031C68
 	.type Scene_SetNext, %function
 	.set Snd_Init, 0x02031D04
@@ -364,8 +364,8 @@
 	.type Mem_AllocAligned, %function
 	.set Mem_Free, 0x02032364
 	.type Mem_Free, %function
-	.set func_02046224, 0x02046224
-	.type func_02046224, %function
+	.set Scene_EnterOverlayEntry, 0x02046224
+	.type Scene_EnterOverlayEntry, %function
 	.set NNS_FndCreateExpHeapEx, 0x0205C5C0
 	.type NNS_FndCreateExpHeapEx, %function
 	.set func_0205C5F8, 0x0205C5F8

@@ -340,7 +340,7 @@ ChanceEvt_AllGetDokodemoCard: @ 0x021D2644
 	stm r3, {r0, r1, r2}
 	mov r0, r3
 	mov r1, #2
-	bl func_0203F3C8
+	bl EventFx_Create
 	mov r0, #0x2d
 	str r0, [r4, #0x110]
 	ldr r0, [r4, #0xb8]
@@ -939,7 +939,7 @@ Player_GiveDokodemoCard: @ 0x021D2D3C
 	stm r3, {r0, r1, r2}
 	mov r0, r3
 	mov r1, #3
-	bl func_0203F3C8
+	bl EventFx_Create
 	mov r0, #0x2d
 	str r0, [r4, #0x110]
 	ldr r0, [r4, #0xb8]
@@ -1711,7 +1711,7 @@ ov00_func_021D37C0: @ 0x021D37C0
 	str ip, [sp, #0xc]
 	str r3, [sp, #0x14]
 	str r2, [sp, #0x10]
-	bl func_020402EC
+	bl BoardFx_GetMarkAtPos
 	mov r1, #0xf
 	b .L_021D384C
 .L_021D3830:
@@ -1720,7 +1720,7 @@ ov00_func_021D37C0: @ 0x021D37C0
 	bl Player_SetStatusBits
 	mov r0, r4
 	mov r1, #1
-	bl func_0203EAC8
+	bl PlayerStatusFx_Create
 	mov r1, #0x14
 .L_021D384C:
 	mov r0, r1
@@ -2815,7 +2815,7 @@ ChanceEvt_SellShopToBank: @ 0x021D45A8
 	mov r1, r5
 	bl Player_AddCash
 	mov r0, r6
-	bl func_020417A4
+	bl BoardFx_SellShop
 	mov r0, #0x59
 	bl Snd_PlaySe
 	pop {r4, r5, r6, pc}
@@ -2926,7 +2926,7 @@ ChanceEvt_PlaceExtraChara: @ 0x021D4660
 	bl Player_PlaceOnSquare
 	add r0, r4, #0x14
 	mov r1, #1
-	bl func_020409A0
+	bl BoardFx_ExtraChara
 	mov r0, #0x78
 	str r0, [r6, #0xc4]
 	ldr r0, [r6, #0xc0]
@@ -2940,7 +2940,7 @@ ChanceEvt_PlaceExtraChara: @ 0x021D4660
 	cmp r0, #0
 	bgt .L_021D47DC
 	mov r0, r4
-	bl func_0204F66C
+	bl ExtraChara_Remove
 	ldr r0, [r6, #0xc0]
 	add r0, r0, #1
 	str r0, [r6, #0xc0]
@@ -2951,7 +2951,7 @@ ChanceEvt_PlaceExtraChara: @ 0x021D4660
 	add r1, r1, #0x100
 	ldrsh r2, [r1, #0xbe]
 	mov r1, r5
-	bl func_0204F518
+	bl ExtraChara_Place
 	mov r0, r4
 	mov r1, #1
 	bl Player_PlaceOnSquare
@@ -2964,7 +2964,7 @@ ChanceEvt_PlaceExtraChara: @ 0x021D4660
 	add r0, r4, #0x14
 	mov r1, #0
 	str r2, [r4, #0xc8]
-	bl func_020409A0
+	bl BoardFx_ExtraChara
 	mov r0, #0x78
 	str r0, [r6, #0xc4]
 	ldr r1, [r6, #0xc0]
@@ -3493,16 +3493,16 @@ ChanceCardObj_LoadChar: @ 0x021D4D98
 	mov r4, r0
 	mov r1, r4
 	mov r0, #1
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	str r0, [r5, #0x1c]
 	ldr r0, [r5, #0x14]
 	mov r1, #0
-	bl func_020305C4
+	bl Knch_GetData
 	mov r1, r4
 	bl DC_FlushRange
 	ldr r0, [r5, #0x14]
 	mov r1, #0
-	bl func_020305C4
+	bl Knch_GetData
 	mov r2, r4
 	ldr r1, [r5, #0x1c]
 	bl GX_LoadOBJ
@@ -3894,12 +3894,12 @@ ov00_func_021D51C0: @ 0x021D51C0
 	blt .L_021D52E8
 	ldr r0, [r5, #0x14]
 	mov r1, #0
-	bl func_020305C4
+	bl Knch_GetData
 	mov r8, r0
 	ldr r1, [r5, #0x10]
 	add r2, sp, #2
 	add r0, r4, #1
-	bl func_02030F00
+	bl Knce_GetCellParts
 	ldrh r1, [sp, #2]
 	mov sb, r0
 	mov sl, #0
@@ -3914,7 +3914,7 @@ ov00_func_021D51C0: @ 0x021D51C0
 	mov r0, sb
 	mov r1, r6
 	mov r2, r5
-	bl func_02030F60
+	bl Knce_ReadPartTiles
 	ldr r1, [sp, #4]
 	mov r0, r4
 	add r7, r8, r1, lsl #6
@@ -4026,13 +4026,13 @@ ov00_func_021D54AC: @ 0x021D54AC
 	lsl r3, r4, #0xc
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r2, [r7, #0x20]
 	cmp r2, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	ldrsb r1, [r2, #0x24]
 	mov r0, #1
-	bl func_02030990
+	bl Oam_SetAffineMatrix
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_021D5514
 ov00_data_021D5514: @ 0x021D5514
@@ -4678,7 +4678,7 @@ FlyToPlayerFx_Create: @ 0x021D5C4C
 	mov r1, r0
 .L_021D5C78:
 	ldr r0, ov00_data_021D5C84
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021D5C84
 ov00_data_021D5C84: @ 0x021D5C84
@@ -4749,7 +4749,7 @@ FlyToPlayerFx_Init: @ 0x021D5C88
 	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r4, #0xa0]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x48
 	bl NNS_G3dRenderObjInit
@@ -4882,7 +4882,7 @@ FlyToPlayerFx_Update: @ 0x021D5E58
 	mov r1, r6
 	mov r2, r7
 	mov r3, r8
-	bl func_02033038
+	bl Util_Dist2D
 	asr r0, r0, #0xd
 	add r1, r0, #0x16
 	str r1, [r4, #0xe0]
@@ -5013,7 +5013,7 @@ FlyToPlayerFx_Update: @ 0x021D5E58
 .L_021D60E8:
 	ldr r0, [r4, #0x9c]
 	mov r1, #0x1000
-	bl func_0204672C
+	bl AnmObj_StepClamp
 	cmp r0, #0
 	beq .L_021D63B0
 	ldr r0, [r4, #0xa8]
@@ -5084,7 +5084,7 @@ FlyToPlayerFx_Update: @ 0x021D5E58
 	mov r2, #0
 	bl Chara_SetMotion
 	add r0, r4, #0xe4
-	bl func_020422AC
+	bl Eff9FFx_Create
 	ldr r0, ov00_data_021D63D4
 	mov r1, #1
 	ldr r0, [r0, #0x158]
@@ -5159,7 +5159,7 @@ FlyToPlayerFx_Update: @ 0x021D5E58
 	mov r0, r3
 	add r1, r1, #0x4000
 	str r1, [sp, #0x20]
-	bl func_020422AC
+	bl Eff9FFx_Create
 	ldr r3, [r4, #0xb4]
 	mov r0, #1
 	str r0, [r3, #0xc]
@@ -6325,7 +6325,7 @@ ov00_func_021D711C: @ 0x021D711C
 	mov r1, r0
 .L_021D7150:
 	ldr r0, ov00_data_021D715C
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021D715C
 ov00_data_021D715C: @ 0x021D715C
@@ -6418,7 +6418,7 @@ ov00_func_021D71E0: @ 0x021D71E0
 	mov r1, r5
 	mov r2, #0x1000
 	mov r3, #0
-	bl func_0203EE18
+	bl PosFx_Create
 	mov r0, #0x55
 	bl Snd_PlaySe
 	ldr r0, [r4, #0x14]
@@ -6506,7 +6506,7 @@ ov00_func_021D71E0: @ 0x021D71E0
 	ldreq r1, [r0, #0x20]
 	add r0, sp, #0xc
 	movne r1, #0x7f
-	bl func_0203EE18
+	bl PosFx_Create
 	mov r0, #0x55
 	bl Snd_PlaySe
 	mov r0, #0
@@ -6871,7 +6871,7 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	mov r0, r5
 	mov r1, #1
 	mov r2, #0xa
-	bl func_02042A30
+	bl DistrictFx_Create
 	ldr r0, ov00_data_021D7940
 	mov r1, r5
 	bl Smap_SetCurrentDistrict
@@ -6911,7 +6911,7 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 	bl Square_GetDistrict
 	mov r1, #0
 	mov r2, #8
-	bl func_02042A30
+	bl DistrictFx_Create
 	ldr r0, ov00_data_021D7940
 	mov r1, #0
 	bl Smap_SetCurrentDistrict
@@ -7536,35 +7536,35 @@ SceneBoard_InitObjects: @ 0x021D80BC
 	bl File_LoadToHeap
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #4]
 	ldr r0, ov00_data_021D8400
 	bl File_LoadToHeap
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #8]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0xc]
 	ldr r0, ov00_data_021D8404
 	bl File_LoadToHeap
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x10]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x14]
 	ldr r0, ov00_data_021D8408
 	bl File_LoadToHeap
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x18]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x1c]
 	ldr r0, ov00_data_021D840C
 	bl File_LoadToHeap
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x20]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	ldr r1, ov00_data_021D83FC
 	str r0, [r1, #0x24]
 	ldr r0, ov00_data_021D8410
@@ -7644,9 +7644,9 @@ SceneBoard_InitObjects: @ 0x021D80BC
 	str r0, [r1, #0x60]
 	mov r0, #3
 	bl BoardRes_LoadObjChars
-	bl func_02052A24
+	bl ObjFont_Init
 	mov r0, #3
-	bl func_02052F64
+	bl ObjFont_Load
 	ldr r0, ov00_data_021D8454
 	bl SuspendSave_Init
 	ldr r0, ov00_data_021D8458
@@ -8063,7 +8063,7 @@ SceneBoard_LoadObjGfx: @ 0x021D864C
 	mov r4, r0
 	bl BoardRes_LoadObjChars
 	mov r0, r4
-	bl func_0205308C
+	bl ObjFont_ReloadChars
 	tst r4, #1
 	beq .L_021D887C
 	ldr r0, ov00_data_021D889C
@@ -8423,7 +8423,7 @@ SceneBoard_FreeObjects: @ 0x021D89A8
 	bl MarkPanel_FreeFiles
 	ldr r0, ov00_data_021D8DE8
 	bl SquareSelectCam_Free
-	bl func_020530A4
+	bl ObjFont_Free
 	ldr r0, ov00_data_021D8DEC
 	ldr r0, [r0, #0x48]
 	cmp r0, #0
@@ -8862,7 +8862,7 @@ BoardRes_AllocSprite: @ 0x021D8F3C
 	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r6
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	str r0, [r4, #0x2c]
 	mov r0, r4
 	pop {r4, r5, r6, pc}
@@ -8922,7 +8922,7 @@ ov00_func_021D8FA4: @ 0x021D8FA4
 	add r0, sp, #0
 	mov r1, r4
 	mov r2, #4
-	bl func_020324D8
+	bl PackFile_LoadEntry
 	ldr r1, ov00_data_021D9054
 	mov r4, r0
 	add r0, sp, #4
@@ -9057,21 +9057,21 @@ ov00_func_021D91B4: @ 0x021D91B4
 	mov r1, r6
 	mov r0, #2
 	mov r4, r2
-	bl func_02030E4C
+	bl Knce_GetBlock
 	mov r7, r0
 	add r2, sp, #2
 	mov r0, r4
 	mov r1, r6
-	bl func_02030F00
+	bl Knce_GetCellParts
 	mov r8, r0
 	mov r1, r5
 	mov r0, #2
-	bl func_02030E4C
+	bl Knce_GetBlock
 	mov sb, r0
 	mov r1, r5
 	mov r0, #0
 	add r2, sp, #2
-	bl func_02030F00
+	bl Knce_GetCellParts
 	mov sl, r0
 	ldrh r0, [sp, #2]
 	mov r6, #0
@@ -9084,14 +9084,14 @@ ov00_func_021D91B4: @ 0x021D91B4
 	mov r0, r8
 	mov r1, r5
 	mov r2, fp
-	bl func_02030F60
+	bl Knce_ReadPartTiles
 	ldr r1, [sp, #4]
 	mov r0, sl
 	lsl r3, r1, #5
 	mov r1, r5
 	mov r2, fp
 	add r4, r3, #8
-	bl func_02030F60
+	bl Knce_ReadPartTiles
 	ldr r0, [sp, #4]
 	add r1, r7, r4
 	lsl r0, r0, #5
@@ -9142,21 +9142,21 @@ ov00_func_021D92C4: @ 0x021D92C4
 	str r0, [sp]
 	ldr r1, [sp, #4]
 	mov r0, #2
-	bl func_02030E4C
+	bl Knce_GetBlock
 	mov r6, r0
 	ldr r1, [sp, #4]
 	mov r0, #0
 	add r2, sp, #0xa
-	bl func_02030F00
+	bl Knce_GetCellParts
 	mov fp, r0
 	ldr r1, [sp]
 	mov r0, #2
-	bl func_02030E4C
+	bl Knce_GetBlock
 	mov r7, r0
 	ldr r1, [sp]
 	mov r0, #0
 	add r2, sp, #0xa
-	bl func_02030F00
+	bl Knce_GetCellParts
 	mov r8, r0
 	ldrh r0, [sp, #0xa]
 	mov r5, #0
@@ -9166,7 +9166,7 @@ ov00_func_021D92C4: @ 0x021D92C4
 	add r1, sp, #8
 	add r2, sp, #0xc
 	mov r0, fp
-	bl func_02030F60
+	bl Knce_ReadPartTiles
 	ldr r0, [sp, #0xc]
 	add r1, sp, #8
 	lsl r0, r0, #5
@@ -9174,7 +9174,7 @@ ov00_func_021D92C4: @ 0x021D92C4
 	add r2, sp, #0xc
 	mov r0, r8
 	add r4, r6, r3
-	bl func_02030F60
+	bl Knce_ReadPartTiles
 	ldr r1, [sp, #0xc]
 	ldrh r0, [sp, #8]
 	lsl r1, r1, #5
@@ -9286,7 +9286,7 @@ BoardRes_AllocMiseIconSprite: @ 0x021D94B0
 	ldr r1, ov00_data_021D94F0
 	ldr r0, [r1, #0x6c]
 	ldr r1, [r1, #0x68]
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	str r0, [r4, #0x2c]
 	mov r0, r4
 	pop {r4, pc}
@@ -9309,7 +9309,7 @@ BoardRes_AllocMiseNormalSprite: @ 0x021D94F4
 	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r5
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	str r0, [r4, #0x2c]
 	mov r0, r4
 	pop {r3, r4, r5, pc}
@@ -9401,7 +9401,7 @@ BoardRes_AllocWinnerSprite: @ 0x021D95E8
 	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r6
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	str r0, [r4, #0x2c]
 	mov r0, r4
 	pop {r4, r5, r6, pc}
@@ -9618,7 +9618,7 @@ ov00_func_021D9854: @ 0x021D9854
 	mov r0, r5
 	add r1, r1, #0x5000000
 	mov r2, #6
-	bl func_020332B8
+	bl CopyQueue_Add16
 .L_021D9890:
 	tst r6, #2
 	popeq {r4, r5, r6, pc}
@@ -9626,7 +9626,7 @@ ov00_func_021D9854: @ 0x021D9854
 	mov r0, r5
 	add r1, r4, r1
 	mov r2, #6
-	bl func_020332B8
+	bl CopyQueue_Add16
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021D98B0
 ov00_data_021D98B0: @ 0x021D98B0
@@ -9647,13 +9647,13 @@ ov00_func_021D98BC: @ 0x021D98BC
 	ldr r1, ov00_data_021D98FC
 	add r0, r0, r4, lsl #2
 	mov r2, #4
-	bl func_020332B8
+	bl CopyQueue_Add16
 	ldr r1, ov00_data_021D9900
 	mov r0, #0x18
 	mla r0, r4, r0, r1
 	ldr r1, ov00_data_021D9904
 	mov r2, #6
-	bl func_020332B8
+	bl CopyQueue_Add16
 	pop {r4, pc}
 	.global ov00_data_021D98F8
 ov00_data_021D98F8: @ 0x021D98F8
@@ -10355,7 +10355,7 @@ BoardCursor_Draw: @ 0x021DA1E4
 	ldr r2, [r4, #4]
 	mov r3, r5
 	mov r0, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.global ov00_data_021DA27C

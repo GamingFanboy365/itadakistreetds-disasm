@@ -10,7 +10,7 @@ use the same code numbers and `config/charmap.txt`.
 |---|---|---|
 | +0x00 | `0x020C4180` | `gFontGlyphs10x10`: fixed-width font |
 | +0x04 | `0x020C8A10` | `gFontGlyphs12`: variable-width font |
-| +0x08 | `0x020C3940` | `gFontDigitsTiny`: 5×6 digits (no reader found yet) |
+| +0x08 | `0x020C3940` | `gFontDigitsTiny`: 5×6 digits, read by `TextSprite_LoadTinyDigit` |
 | +0x0C | `0x020C3A80` | `gFontNumbers7`: 7-pixel number glyphs |
 | +0x10 | `0x020C3E00` | `gFontNumbers8`: 8-pixel number glyphs |
 
@@ -25,7 +25,10 @@ The three tables after the two main pointers are plain 8×16 4bpp tiles
   tile) and `TextCanvas_BlitNumGlyph8` (`func_020451A0`, 8 columns; its
   mode 2 draws a 2-pixel blank instead).
 * `gFontDigitsTiny`: 5 tiles holding 5×6 digits two to a tile (0 above 1,
-  2 above 3 …). No code reading it through the font table has been found.
+  2 above 3 …). `TextSprite_LoadTinyDigit` (0x02044830) reads it
+  through the font table: it copies the 32-byte half tile at index × 32
+  (one digit) to main (`0x06400000`) or sub (`0x06600000`) OBJ VRAM at
+  the sprite's `+0x2C` offset.
 
 `TextCanvas_DrawNumber8` (`func_020438D0`) and `TextCanvas_DrawNumber7`
 (`func_02043AD8`) print a number. The first argument is
@@ -49,8 +52,8 @@ does not fit). Then the flags apply:
 * Drawn by `TextCanvas_BlitGlyph` (`func_02044EF0`, glyph blit into 8×16 4bpp
   tile columns) from `TextCanvas_PutGlyph` (`func_02044B14`), which advances the
   pen a **fixed 10 px** (9 px when its 4th argument is set).
-* Its only string drawers, `func_020434F8` (UTF-16) and `func_02043594` (text
-  codes), are called from `func_02044318` / `func_02044478`. Those clear a
+* Its only string drawers, `TextCanvas_DrawUtf16Fixed` (UTF-16) and `TextCanvas_DrawCodesFixed` (text
+  codes), are called from `TextSprite_RenderFixedWide` / `TextSprite_RenderFixed`. Those clear a
   0x180-byte buffer, draw into it and copy the result to OBJ VRAM (`0x06400000`
   main / `0x06600000` sub). So this font is used for text drawn into sprites.
 

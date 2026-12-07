@@ -5844,7 +5844,7 @@ func_020AE360: @ 0x020AE360
 	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, r6
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	str r0, [r4, #4]
 .L_020AE404:
 	ldr r1, [r4, #4]
@@ -5925,7 +5925,7 @@ func_020AE474: @ 0x020AE474
 	ldr r3, [r4, #0x48]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, pc}
 	.global data_020AE510
 data_020AE510: @ 0x020AE510
@@ -6123,14 +6123,14 @@ func_020AE6F4: @ 0x020AE6F4
 	ldr r3, [r4, #0x84]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r0, r4, #8
 	str r0, [sp]
 	mov r0, #1
 	ldr r2, [r4, #0x80]
 	ldr r3, [r4, #0x84]
 	mov r1, r0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global data_020AE7AC
@@ -6949,7 +6949,7 @@ data_020AF1BC: @ 0x020AF1BC
 	.word 0x0219F768
 	.global data_020AF1C0
 data_020AF1C0: @ 0x020AF1C0
-	.word func_02042BCC
+	.word ModelVram_Destruct
 	.global data_020AF1C4
 data_020AF1C4: @ 0x020AF1C4
 	.word 0x0219F5F0
@@ -6958,7 +6958,7 @@ data_020AF1C4: @ 0x020AF1C4
 func_020AF1C8: @ 0x020AF1C8
 	push {r3, lr}
 	ldr r0, data_020AF1E8
-	bl func_0204604C
+	bl BgSched_Construct
 	ldr r0, data_020AF1E8
 	ldr r1, data_020AF1EC
 	ldr r2, data_020AF1F0
@@ -6969,7 +6969,7 @@ data_020AF1E8: @ 0x020AF1E8
 	.word 0x021A814C
 	.global data_020AF1EC
 data_020AF1EC: @ 0x020AF1EC
-	.word func_0204606C
+	.word BgSched_Destruct
 	.global data_020AF1F0
 data_020AF1F0: @ 0x020AF1F0
 	.word 0x021A8140
@@ -16454,70 +16454,70 @@ gMsgControlCodeHandlers: @ 0x020B84A4
 	.word MsgCC0E_InsertConstString
 	.word MsgCC0F_InsertDistrictName
 	.word MsgCC10_InsertSquareName
-	.word func_02051064
+	.word MsgCC11_InsertDiceValue
 	.word MsgCC12_InsertOtherPlayerCount
 	.word MsgCC13_InsertNx11xPlayers
 	.word MsgCC14_Insert30xPlayers
 	.word MsgCC15_InsertNx50
 	.word MsgCC16_InsertNx100
 	.word MsgCC17_InsertHalfArg
-	.word func_0205171C
-	.word func_0205171C
+	.word MsgCC18_InsertArgDecimal
+	.word MsgCC18_InsertArgDecimal
 	.word MsgCC1A_InsertPlayerShopCount
 	.word MsgCC1B_InsertShopCountx27
-	.word func_0205171C
+	.word MsgCC18_InsertArgDecimal
 	.word MsgCC1D_InsertShareCount
 	.word MsgCC1E_InsertShareCountx2
 	.word MsgCC1F_InsertShopCountx20
 	.word MsgCC20_InsertStockValue
 	.word MsgCC21_InsertStockValueDiv10
 	.word MsgCC22_InsertStockValueDiv5
-	.word func_02051360
+	.word MsgCC23_InsertArgDecimal
 	.word MsgCC24_InsertTableString
-	.word func_020513BC
-	.word func_020513E4
+	.word MsgCC25_InsertArgDecimal
+	.word MsgCC26_InsertArgDecimal
 	.word MsgCC27_Insert100xPlayers
-	.word func_02051444
-	.word func_0205146C
-	.word func_02051494
-	.word func_020514BC
-	.word func_020514E4
-	.word func_0205150C
-	.word func_02051540
-	.word func_02051558
-	.word func_02051558
-	.word func_02051558
-	.word func_02051558
-	.word func_02051580
-	.word func_020514E4
-	.word func_020515A8
-	.word func_020515C0
+	.word MsgCC28_InsertArgDecimal
+	.word MsgCC29_InsertArgDecimal
+	.word MsgCC2A_InsertArgDecimal
+	.word MsgCC2B_InsertArgDecimal
+	.word MsgCC2C_InsertArgDecimal
+	.word MsgCC2D_InsertSquareKindName
+	.word MsgCC2E_InsertFixedString
+	.word MsgCC2F_InsertArgDecimal
+	.word MsgCC2F_InsertArgDecimal
+	.word MsgCC2F_InsertArgDecimal
+	.word MsgCC2F_InsertArgDecimal
+	.word MsgCC33_InsertArgDecimal
+	.word MsgCC2C_InsertArgDecimal
+	.word MsgCC35_InsertFixedString
+	.word MsgCC36_InsertMapName
 	.word MsgCC37_InsertTargetAmount
-	.word func_020515F4
-	.word func_02051610
+	.word MsgCC38_InsertBoardValue12C
+	.word MsgCC39_InsertString021BBC94
 	.word MsgCC3A_Param
 	.word MsgCC3B_Param
 	.word MsgCC3C_Param
 	.word MsgCC3D_Param
-	.word func_02051638
-	.word func_0205163C
-	.word func_02051664
+	.word MsgCC3E_Param
+	.word MsgCC3F_InsertArgDecimal
+	.word MsgCC40_InsertArgDecimal
 	.word MsgCC41_InsertTableString
-	.word func_020516C0
-	.word func_020516E8
-	.word func_02051744
-	.word func_02051794
-	.word func_020517CC
-	.word func_020517F4
+	.word MsgCC42_InsertArgDecimal
+	.word MsgCC43_InsertTableString
+	.word MsgCC44_InsertMode14CharaName
+	.word MsgCC45_InsertTableString
+	.word MsgCC46_InsertArgDecimal
+	.word MsgCC47_InsertArgString
 	.word MsgCC48_PageBreak
-	.word func_0205185C
-	.word func_02051828
+	.word MsgCC49_Insert12DigitNumber
+	.word MsgCC4A_Keep
 	.word MsgCC_Nop
-	.word func_02051834
-	.word func_02051834
-	.word func_02051834
-	.word func_02051834
-	.word func_02051834
+	.word MsgCC4C_InsertArgDecimal
+	.word MsgCC4C_InsertArgDecimal
+	.word MsgCC4C_InsertArgDecimal
+	.word MsgCC4C_InsertArgDecimal
+	.word MsgCC4C_InsertArgDecimal
 	.global gMsgFilePaths
 gMsgFilePaths: @ 0x020B85E8
 	.word 0x020BE528
@@ -18567,12 +18567,12 @@ gMsgFilePaths: @ 0x020B85E8
 	.word func_0203464C
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02034304
-	.word func_02034608
+	.word SaveBlockOp_Destruct
+	.word SaveBlockOp_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203384C
-	.word func_020345F4
+	.word BuiltinWinFrame_Destruct
+	.word BuiltinWinFrame_DeletingDestruct
 	.word 0x68744F2F
 	.word 0x735F7265
 	.word 0x656E6563
@@ -19425,8 +19425,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02039E1C
-	.word func_02039E3C
+	.word BlockOp_Destruct
+	.word BlockOp_DeletingDestruct
 	.word 0x7379732F
 	.word 0x6A626F2F
 	.word 0x6172742F
@@ -19476,8 +19476,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000400
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203CFEC
-	.word func_0203D600
+	.word PackFile_Destruct
+	.word PackFile_DeletingDestruct
 	.word 0x65666645
 	.word 0x652F7463
 	.word 0x645F6666
@@ -19540,160 +19540,160 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x000000A8
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042570
-	.word func_020425A0
-	.word func_02042864
-	.word func_02042BC4
+	.word TintFade_Destruct
+	.word TintFade_Delete
+	.word TintFade_Update
+	.word Task_DrawNothing
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042388
-	.word func_020423D8
-	.word func_02042430
-	.word func_02042460
+	.word Eff9FFx_Destruct
+	.word Eff9FFx_Delete
+	.word Eff9FFx_Update
+	.word Eff9FFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042100
-	.word func_02042140
-	.word func_02042188
-	.word func_020421A0
+	.word MovePhaseFx_Destruct
+	.word MovePhaseFx_Delete
+	.word MovePhaseFx_Update
+	.word MovePhaseFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02041E2C
-	.word func_02041E70
-	.word func_02041EBC
-	.word func_02041ED4
+	.word Eff70Fx_Destruct
+	.word Eff70Fx_Delete
+	.word Eff70Fx_Update
+	.word Eff70Fx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02041B14
-	.word func_02041B64
-	.word func_02041BBC
-	.word func_02041C1C
+	.word Eff57Fx_Destruct
+	.word Eff57Fx_Delete
+	.word Eff57Fx_Update
+	.word Eff57Fx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_020418B8
-	.word func_02041908
-	.word func_02041960
-	.word func_02041990
+	.word SellShopFx_Destruct
+	.word SellShopFx_Delete
+	.word SellShopFx_Update
+	.word SellShopFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02041390
-	.word func_02041490
-	.word func_02041598
-	.word func_020416EC
+	.word StockPriceFx_Destruct
+	.word StockPriceFx_Delete
+	.word StockPriceFx_Update
+	.word StockPriceFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02040D7C
-	.word func_02040DCC
-	.word func_02040E24
-	.word func_02040E54
+	.word LevelUpFx_Destruct
+	.word LevelUpFx_Delete
+	.word LevelUpFx_Update
+	.word LevelUpFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02040AF0
-	.word func_02040B50
-	.word func_02040BB8
-	.word func_02040BF4
+	.word ExtraCharaFx_Destruct
+	.word ExtraCharaFx_Delete
+	.word ExtraCharaFx_Update
+	.word ExtraCharaFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02040810
-	.word func_02040880
-	.word func_020408F8
-	.word func_02040940
+	.word GetMarksFx_Destruct
+	.word GetMarksFx_Delete
+	.word GetMarksFx_Update
+	.word GetMarksFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0204047C
-	.word func_02040504
-	.word func_02040594
-	.word func_02040610
+	.word GetMarkFx_Destruct
+	.word GetMarkFx_Delete
+	.word GetMarkFx_Update
+	.word GetMarkFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02040080
-	.word func_02040108
-	.word func_02040198
-	.word func_020401DC
+	.word ShopRankFx_Destruct
+	.word ShopRankFx_DeletingDestruct
+	.word ShopRankFx_Update
+	.word ShopRankFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203FD30
-	.word func_0203FDA4
-	.word func_0203FE20
-	.word func_0203FE50
+	.word ShopPriceFx_Destruct
+	.word ShopPriceFx_DeletingDestruct
+	.word ShopPriceFx_Update
+	.word ShopPriceFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203FA34
-	.word func_0203FAA4
-	.word func_0203FB1C
-	.word func_0203FB4C
+	.word SquareFx_Destruct
+	.word SquareFx_DeletingDestruct
+	.word SquareFx_Update
+	.word SquareFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203F5D0
-	.word func_0203F64C
-	.word func_0203F6D0
-	.word func_0203F7B8
+	.word EventFx_Destruct
+	.word EventFx_DeletingDestruct
+	.word EventFx_Update
+	.word EventFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203F208
-	.word func_0203F270
-	.word func_0203F2E0
-	.word func_0203F31C
+	.word BowanFx_Destruct
+	.word BowanFx_DeletingDestruct
+	.word BowanFx_Update
+	.word BowanFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203EF94
-	.word func_0203EFF4
-	.word func_0203F05C
-	.word func_0203F08C
+	.word PosFx_Destruct
+	.word PosFx_DeletingDestruct
+	.word PosFx_Update
+	.word PosFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203EBAC
-	.word func_0203EC10
-	.word func_0203ECDC
-	.word func_0203ED54
+	.word PlayerStatusFx_Destruct
+	.word PlayerStatusFx_DeletingDestruct
+	.word PlayerStatusFx_Update
+	.word PlayerStatusFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203E468
-	.word func_0203E4DC
-	.word func_0203E558
-	.word func_0203E6D0
+	.word PayFx_Destruct
+	.word PayFx_DeletingDestruct
+	.word PayFx_Update
+	.word PayFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203E100
-	.word func_0203E150
-	.word func_0203E1A8
-	.word func_0203E1D8
+	.word BuyShopFx_Destruct
+	.word BuyShopFx_DeletingDestruct
+	.word BuyShopFx_Update
+	.word BuyShopFx_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042AF0
-	.word func_02042B28
-	.word func_02042B68
-	.word func_02042BC4
+	.word DistrictFx_Destruct
+	.word DistrictFx_Delete
+	.word DistrictFx_Update
+	.word Task_DrawNothing
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042BAC
-	.word func_02042BB0
+	.word Task_Destruct
+	.word Task_Delete
 	.word 0x00000000
-	.word func_02042BC4
-	.word 0x00000000
-	.word 0x00000000
-	.word func_0203CFEC
-	.word func_0203D600
+	.word Task_DrawNothing
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042BC8
-	.word func_02042BD0
+	.word PackFile_Destruct
+	.word PackFile_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042EB8
-	.word func_02042EBC
-	.word func_02042ED0
-	.word func_02042BC4
+	.word VramPool_Destruct
+	.word VramPool_Delete
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02042BAC
-	.word func_02042BB0
+	.word PalAnimTask_Destruct
+	.word PalAnimTask_Delete
+	.word PalAnimTask_Update
+	.word Task_DrawNothing
 	.word 0x00000000
-	.word func_02042BC4
+	.word 0x00000000
+	.word Task_Destruct
+	.word Task_Delete
+	.word 0x00000000
+	.word Task_DrawNothing
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0204606C
-	.word func_02046070
+	.word BgSched_Destruct
+	.word BgSched_Delete
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000001
@@ -21726,8 +21726,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x0000000A
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0204F6A4
-	.word func_0204F6D0
+	.word ExtraChara_CenterOnSquare
+	.word ExtraChara_OffsetOnSquare
 	.word 0x70616D2F
 	.word 0x70616D2F
 	.word 0x7461645F
@@ -21758,20 +21758,20 @@ gMsgFilePaths: @ 0x020B85E8
 	.word func_020360B8
 	.word func_0203606C
 	.word func_02035F84
-	.word func_02050B20
-	.word func_02050B24
+	.word BoardMapObj_DefaultVt0C
+	.word BoardMapObj_DefaultVt10
 	.word 0x00000000
-	.word func_0204FB68
-	.word func_0204FBF4
-	.word func_0204FC0C
-	.word func_0204FCB8
-	.word func_0204FBA8
-	.word func_0205031C
-	.word func_02050468
-	.word func_02050610
-	.word func_02050630
-	.word func_020508B4
-	.word func_020505E8
+	.word BoardMapObj_DefaultInitModels
+	.word BoardMapObj_DefaultFreeModels
+	.word BoardMapObj_DefaultUpdate
+	.word BoardMapObj_DefaultDraw
+	.word BoardMapObj_DefaultLoadTextures
+	.word BoardMapObj_BuildStepTables
+	.word BoardMapObj_GetNeighbor
+	.word BoardMapObj_GetNeighborNoClamp
+	.word BoardMapObj_StepsToSquareType
+	.word BoardMapObj_SearchShopPaymentAbove
+	.word BoardMapObj_CheckEnterSquare
 	.word 0x72617453
 	.word 0x6F4E2074
 	.word 0x5D64255B
@@ -22616,8 +22616,8 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x020BEC74
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02050D40
-	.word func_020519A0
+	.word MsgFile_Destruct
+	.word MsgFile_Delete
 	.word 0x67736D2F
 	.word 0x7261432F
 	.word 0x67734D64
@@ -23105,7 +23105,7 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00000000
 	.word 0x00000000
 	.word TextBox_Destruct
-	.word func_020519FC
+	.word TextBox_Delete
 	.word 0x7379732F
 	.word 0x6A626F2F
 	.word 0x3436762F

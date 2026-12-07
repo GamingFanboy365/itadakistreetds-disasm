@@ -216,58 +216,58 @@
 	.type Knce_LoadFile, %function
 	.set Knch_LoadToObjVram, 0x02030534
 	.type Knch_LoadToObjVram, %function
-	.set func_020305E4, 0x020305E4
-	.type func_020305E4, %function
-	.set func_0203060C, 0x0203060C
-	.type func_0203060C, %function
-	.set func_02030660, 0x02030660
-	.type func_02030660, %function
+	.set Sprite_SetAffine, 0x020305E4
+	.type Sprite_SetAffine, %function
+	.set Sprite_ResetDrawLists, 0x0203060C
+	.type Sprite_ResetDrawLists, %function
+	.set Sprite_SetClipRect, 0x02030660
+	.type Sprite_SetClipRect, %function
 	.set Sprite_SetOamTarget, 0x0203068C
 	.type Sprite_SetOamTarget, %function
-	.set func_020306D0, 0x020306D0
-	.type func_020306D0, %function
-	.set func_02030724, 0x02030724
-	.type func_02030724, %function
+	.set Sprite_BeginDrawLists, 0x020306D0
+	.type Sprite_BeginDrawLists, %function
+	.set Sprite_AddToDrawList, 0x02030724
+	.type Sprite_AddToDrawList, %function
 	.set Sprite_WriteOamAllLists, 0x0203087C
 	.type Sprite_WriteOamAllLists, %function
-	.set func_020308E0, 0x020308E0
-	.type func_020308E0, %function
-	.set func_0203093C, 0x0203093C
-	.type func_0203093C, %function
-	.set func_02030990, 0x02030990
-	.type func_02030990, %function
+	.set Oam_LoadBuffers, 0x020308E0
+	.type Oam_LoadBuffers, %function
+	.set Oam_ClearBuffers, 0x0203093C
+	.type Oam_ClearBuffers, %function
+	.set Oam_SetAffineMatrix, 0x02030990
+	.type Oam_SetAffineMatrix, %function
 	.set ObjVram_SetNextOffset, 0x02030D50
 	.type ObjVram_SetNextOffset, %function
 	.set ObjVram_GetNextOffset, 0x02030E24
 	.type ObjVram_GetNextOffset, %function
 	.set Camera_UpdateEye, 0x020310BC
 	.type Camera_UpdateEye, %function
-	.set func_020312FC, 0x020312FC
-	.type func_020312FC, %function
-	.set func_0203132C, 0x0203132C
-	.type func_0203132C, %function
-	.set func_02031390, 0x02031390
-	.type func_02031390, %function
-	.set func_020313F4, 0x020313F4
-	.type func_020313F4, %function
+	.set TexQueue_Clear, 0x020312FC
+	.type TexQueue_Clear, %function
+	.set TexQueue_AddTex, 0x0203132C
+	.type TexQueue_AddTex, %function
+	.set TexQueue_AddPltt, 0x02031390
+	.type TexQueue_AddPltt, %function
+	.set TexQueue_Flush, 0x020313F4
+	.type TexQueue_Flush, %function
 	.set Vram_DisableAllBanks, 0x0203159C
 	.type Vram_DisableAllBanks, %function
 	.set Vram_DisableAndClearAll, 0x020315D0
 	.type Vram_DisableAndClearAll, %function
-	.set func_020317F4, 0x020317F4
-	.type func_020317F4, %function
-	.set func_020318B0, 0x020318B0
-	.type func_020318B0, %function
-	.set func_020319A0, 0x020319A0
-	.type func_020319A0, %function
-	.set func_020319FC, 0x020319FC
-	.type func_020319FC, %function
-	.set func_02031A5C, 0x02031A5C
-	.type func_02031A5C, %function
-	.set func_02031A8C, 0x02031A8C
-	.type func_02031A8C, %function
-	.set func_02031AC4, 0x02031AC4
-	.type func_02031AC4, %function
+	.set Bg_SetBackdropColor, 0x020317F4
+	.type Bg_SetBackdropColor, %function
+	.set Bright_Init, 0x020318B0
+	.type Bright_Init, %function
+	.set Bright_FadeToZero, 0x020319A0
+	.type Bright_FadeToZero, %function
+	.set Bright_FadeTo, 0x020319FC
+	.type Bright_FadeTo, %function
+	.set Bright_IsFading, 0x02031A5C
+	.type Bright_IsFading, %function
+	.set Bright_Set, 0x02031A8C
+	.type Bright_Set, %function
+	.set Bright_Get, 0x02031AC4
+	.type Bright_Get, %function
 	.set Scene_SetNext, 0x02031C68
 	.type Scene_SetNext, %function
 	.set Scene_GetId, 0x02031CC8
@@ -304,8 +304,8 @@
 	.type Mem_FreeThunk, %function
 	.set Mem_FreeThunk2, 0x02032404
 	.type Mem_FreeThunk2, %function
-	.set func_020324C8, 0x020324C8
-	.type func_020324C8, %function
+	.set File_GetLastReadSize, 0x020324C8
+	.type File_GetLastReadSize, %function
 	.set File_LoadToHeap, 0x020325BC
 	.type File_LoadToHeap, %function
 	.set File_LoadToHeapAligned, 0x02032634
@@ -316,66 +316,66 @@
 	.type File_LoadToMax, %function
 	.set File_LoadRangeTo, 0x020327A4
 	.type File_LoadRangeTo, %function
-	.set func_02032848, 0x02032848
-	.type func_02032848, %function
+	.set Pad_Init, 0x02032848
+	.type Pad_Init, %function
 	.set Pad_Update, 0x0203288C
 	.type Pad_Update, %function
-	.set func_02032B4C, 0x02032B4C
-	.type func_02032B4C, %function
+	.set Touch_Reset, 0x02032B4C
+	.type Touch_Reset, %function
 	.set HitRect_Reset, 0x02032CE8
 	.type HitRect_Reset, %function
 	.set HitRect_Add, 0x02032D00
 	.type HitRect_Add, %function
-	.set func_02032DE8, 0x02032DE8
-	.type func_02032DE8, %function
-	.set func_02033140, 0x02033140
-	.type func_02033140, %function
-	.set func_02033290, 0x02033290
-	.type func_02033290, %function
-	.set func_02033304, 0x02033304
-	.type func_02033304, %function
-	.set func_02033850, 0x02033850
-	.type func_02033850, %function
+	.set HitRect_FindTouched, 0x02032DE8
+	.type HitRect_FindTouched, %function
+	.set Util_MakeClockSeed, 0x02033140
+	.type Util_MakeClockSeed, %function
+	.set CopyQueue_Reset, 0x02033290
+	.type CopyQueue_Reset, %function
+	.set CopyQueue_Flush, 0x02033304
+	.type CopyQueue_Flush, %function
+	.set ErrorScreen_ShowAndHalt, 0x02033850
+	.type ErrorScreen_ShowAndHalt, %function
 	.set Comm_DisconnectErrorScreen, 0x02033980
 	.type Comm_DisconnectErrorScreen, %function
-	.set func_02034570, 0x02034570
-	.type func_02034570, %function
-	.set func_02034660, 0x02034660
-	.type func_02034660, %function
+	.set List_EraseRange, 0x02034570
+	.type List_EraseRange, %function
+	.set Chara_GetInfo, 0x02034660
+	.type Chara_GetInfo, %function
 	.set BoardMap_Load, 0x02035764
 	.type BoardMap_Load, %function
-	.set func_02039DF0, 0x02039DF0
-	.type func_02039DF0, %function
-	.set func_02039E64, 0x02039E64
-	.type func_02039E64, %function
-	.set func_0203A1F8, 0x0203A1F8
-	.type func_0203A1F8, %function
-	.set func_0203A2B0, 0x0203A2B0
-	.type func_0203A2B0, %function
-	.set func_0203A30C, 0x0203A30C
-	.type func_0203A30C, %function
-	.set func_0203A598, 0x0203A598
-	.type func_0203A598, %function
-	.set func_0203A918, 0x0203A918
-	.type func_0203A918, %function
-	.set func_0203A95C, 0x0203A95C
-	.type func_0203A95C, %function
-	.set func_0203A990, 0x0203A990
-	.type func_0203A990, %function
-	.set func_0203AA54, 0x0203AA54
-	.type func_0203AA54, %function
-	.set func_0203AABC, 0x0203AABC
-	.type func_0203AABC, %function
-	.set func_0203AB48, 0x0203AB48
-	.type func_0203AB48, %function
-	.set func_0203ADF0, 0x0203ADF0
-	.type func_0203ADF0, %function
-	.set func_0203B060, 0x0203B060
-	.type func_0203B060, %function
-	.set func_0203B280, 0x0203B280
-	.type func_0203B280, %function
-	.set func_0203B4A0, 0x0203B4A0
-	.type func_0203B4A0, %function
+	.set BlockOp_Construct, 0x02039DF0
+	.type BlockOp_Construct, %function
+	.set BlockOp_BaseDestruct, 0x02039E64
+	.type BlockOp_BaseDestruct, %function
+	.set SaveData_ReadHeader, 0x0203A1F8
+	.type SaveData_ReadHeader, %function
+	.set SaveData_StartRead, 0x0203A2B0
+	.type SaveData_StartRead, %function
+	.set SaveData_PollRead, 0x0203A30C
+	.type SaveData_PollRead, %function
+	.set SaveData_StartWrite, 0x0203A598
+	.type SaveData_StartWrite, %function
+	.set SaveData_PollWrite, 0x0203A918
+	.type SaveData_PollWrite, %function
+	.set SaveData_ClearSlot, 0x0203A95C
+	.type SaveData_ClearSlot, %function
+	.set SuspendData_ReadHeader, 0x0203A990
+	.type SuspendData_ReadHeader, %function
+	.set SuspendData_StartRead, 0x0203AA54
+	.type SuspendData_StartRead, %function
+	.set SuspendData_PollRead, 0x0203AABC
+	.type SuspendData_PollRead, %function
+	.set BlockOp_TakeBuffer, 0x0203AB48
+	.type BlockOp_TakeBuffer, %function
+	.set SuspendData_ClearSlot, 0x0203ADF0
+	.type SuspendData_ClearSlot, %function
+	.set WifiUserBlock_ClearSlot, 0x0203B060
+	.type WifiUserBlock_ClearSlot, %function
+	.set WifiFriendListBlock_ClearSlot, 0x0203B280
+	.type WifiFriendListBlock_ClearSlot, %function
+	.set WifiFriendRecordsBlock_ClearSlot, 0x0203B4A0
+	.type WifiFriendRecordsBlock_ClearSlot, %function
 	.set Chara_Init, 0x0203C268
 	.type Chara_Init, %function
 	.set Chara_AllocVramAndLoad, 0x0203C324
@@ -398,48 +398,48 @@
 	.type ModelVram_Init, %function
 	.set ModelVram_FreeEffResources, 0x0203D6F0
 	.type ModelVram_FreeEffResources, %function
-	.set func_0203EE18, 0x0203EE18
-	.type func_0203EE18, %function
-	.set func_02042BE4, 0x02042BE4
-	.type func_02042BE4, %function
-	.set func_02042BF4, 0x02042BF4
-	.type func_02042BF4, %function
-	.set func_02042C50, 0x02042C50
-	.type func_02042C50, %function
-	.set func_02042CD8, 0x02042CD8
-	.type func_02042CD8, %function
-	.set func_02044998, 0x02044998
-	.type func_02044998, %function
+	.set PosFx_Create, 0x0203EE18
+	.type PosFx_Create, %function
+	.set TaskList_Init, 0x02042BE4
+	.type TaskList_Init, %function
+	.set TaskList_DeleteAll, 0x02042BF4
+	.type TaskList_DeleteAll, %function
+	.set TaskList_Update, 0x02042C50
+	.type TaskList_Update, %function
+	.set TaskList_Draw, 0x02042CD8
+	.type TaskList_Draw, %function
+	.set Text_NextLine, 0x02044998
+	.type Text_NextLine, %function
 	.set BgMap_CopyRect, 0x02045B4C
 	.type BgMap_CopyRect, %function
 	.set BgMap_CopyRectStride, 0x02045BFC
 	.type BgMap_CopyRectStride, %function
-	.set func_02046014, 0x02046014
-	.type func_02046014, %function
-	.set func_020461B0, 0x020461B0
-	.type func_020461B0, %function
-	.set func_02046224, 0x02046224
-	.type func_02046224, %function
-	.set func_02046298, 0x02046298
-	.type func_02046298, %function
-	.set func_020463A4, 0x020463A4
-	.type func_020463A4, %function
-	.set func_02046498, 0x02046498
-	.type func_02046498, %function
-	.set func_02046518, 0x02046518
-	.type func_02046518, %function
-	.set func_02046538, 0x02046538
-	.type func_02046538, %function
-	.set func_02046554, 0x02046554
-	.type func_02046554, %function
-	.set func_020465E0, 0x020465E0
-	.type func_020465E0, %function
-	.set func_02046650, 0x02046650
-	.type func_02046650, %function
-	.set func_02046664, 0x02046664
-	.type func_02046664, %function
-	.set func_020466D0, 0x020466D0
-	.type func_020466D0, %function
+	.set Bg_SetBlendBrightness, 0x02046014
+	.type Bg_SetBlendBrightness, %function
+	.set Overlay_LoadEntry, 0x020461B0
+	.type Overlay_LoadEntry, %function
+	.set Scene_EnterOverlayEntry, 0x02046224
+	.type Scene_EnterOverlayEntry, %function
+	.set Gfx3d_Init, 0x02046298
+	.type Gfx3d_Init, %function
+	.set Camera_ApplyPerspective, 0x020463A4
+	.type Camera_ApplyPerspective, %function
+	.set G3dRes_LoadFile, 0x02046498
+	.type G3dRes_LoadFile, %function
+	.set G3dRes_LoadFileWithSetup, 0x02046518
+	.type G3dRes_LoadFileWithSetup, %function
+	.set G3dRes_Free, 0x02046538
+	.type G3dRes_Free, %function
+	.set G3dRes_GetModel, 0x02046554
+	.type G3dRes_GetModel, %function
+	.set File_LoadAligned16, 0x020465E0
+	.type File_LoadAligned16, %function
+	.set Mem_FreeIfNotNull, 0x02046650
+	.type Mem_FreeIfNotNull, %function
+	.set G3dAnm_Create, 0x02046664
+	.type G3dAnm_Create, %function
+	.set G3dAnm_Free, 0x020466D0
+	.type G3dAnm_Free, %function
 	.set func_0204703C, 0x0204703C
 	.type func_0204703C, %function
 	.set func_020470B8, 0x020470B8
@@ -512,12 +512,12 @@
 	.type func_0204ED0C, %function
 	.set func_0204EECC, 0x0204EECC
 	.type func_0204EECC, %function
-	.set func_0204EEE8, 0x0204EEE8
-	.type func_0204EEE8, %function
-	.set func_0204F068, 0x0204F068
-	.type func_0204F068, %function
-	.set func_0204F178, 0x0204F178
-	.type func_0204F178, %function
+	.set SpritePool_Init, 0x0204EEE8
+	.type SpritePool_Init, %function
+	.set SpritePool_PopMark, 0x0204F068
+	.type SpritePool_PopMark, %function
+	.set SpritePool_PushMark, 0x0204F178
+	.type SpritePool_PushMark, %function
 	.set SpritePool_Alloc, 0x0204F298
 	.type SpritePool_Alloc, %function
 	.set Msg_InitAndLoadString, 0x02050B2C
@@ -532,12 +532,12 @@
 	.type TextBox_Destruct, %function
 	.set TextBox_Init, 0x02051A10
 	.type TextBox_Init, %function
-	.set func_02051B38, 0x02051B38
-	.type func_02051B38, %function
+	.set TextBox_Draw, 0x02051B38
+	.type TextBox_Draw, %function
 	.set TextBox_PrintMsg, 0x02051B7C
 	.type TextBox_PrintMsg, %function
-	.set func_02051E8C, 0x02051E8C
-	.type func_02051E8C, %function
+	.set TextBox_PrintUtf16f, 0x02051E8C
+	.type TextBox_PrintUtf16f, %function
 	.set MsgPanel_Construct, 0x02052480
 	.type MsgPanel_Construct, %function
 	.set MsgPanel_Destruct, 0x020524CC
@@ -548,24 +548,24 @@
 	.type MsgPanel_ShowMsg, %function
 	.set MsgPanel_ShowTypedMsg, 0x020525CC
 	.type MsgPanel_ShowTypedMsg, %function
-	.set func_0205264C, 0x0205264C
-	.type func_0205264C, %function
+	.set MsgPanel_Draw, 0x0205264C
+	.type MsgPanel_Draw, %function
 	.set MsgPanel_CheckDone, 0x0205280C
 	.type MsgPanel_CheckDone, %function
-	.set func_0205287C, 0x0205287C
-	.type func_0205287C, %function
-	.set func_020528FC, 0x020528FC
-	.type func_020528FC, %function
+	.set MsgPanel_ReadChoice, 0x0205287C
+	.type MsgPanel_ReadChoice, %function
+	.set MsgPanel_IsTypingDone, 0x020528FC
+	.type MsgPanel_IsTypingDone, %function
 	.set PalAnim_Start, 0x02052910
 	.type PalAnim_Start, %function
-	.set func_020529D0, 0x020529D0
-	.type func_020529D0, %function
-	.set func_020529FC, 0x020529FC
-	.type func_020529FC, %function
-	.set func_02052A24, 0x02052A24
-	.type func_02052A24, %function
-	.set func_020530A4, 0x020530A4
-	.type func_020530A4, %function
+	.set PalAnim_Stop, 0x020529D0
+	.type PalAnim_Stop, %function
+	.set PalAnim_Free, 0x020529FC
+	.type PalAnim_Free, %function
+	.set ObjFont_Init, 0x02052A24
+	.type ObjFont_Init, %function
+	.set ObjFont_Free, 0x020530A4
+	.type ObjFont_Free, %function
 	.set TextSprite_InitString, 0x02053360
 	.type TextSprite_InitString, %function
 	.set TextSprite_InitValue, 0x02053430

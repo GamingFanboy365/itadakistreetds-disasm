@@ -43,7 +43,7 @@ MovePhase_Begin: @ 0x021E22F0
 	ldr r0, [r0, #0x160]
 	cmp r0, #4
 	bge .L_021E2370
-	bl func_0204203C
+	bl MovePhaseFx_Create
 	str r0, [r4, #0x378]
 .L_021E2370:
 	mov r0, r4
@@ -144,7 +144,7 @@ MovePhase_ReadKeys: @ 0x021E23CC
 	popne {r4, r5, r6, r7, r8, pc}
 .L_021E247C:
 	ldrh r0, [r5]
-	bl func_02032974
+	bl Pad_KeysToDir
 	ldrh r1, [r5]
 	mov r5, r0
 	tst r1, #2
@@ -518,7 +518,7 @@ MovePhase_Update: @ 0x021E2654
 	mla r0, r1, r0, r8
 	ldrh r1, [r0, #0x64]
 	mov r0, r5
-	bl func_02039A4C
+	bl Square_SetCount20
 	ldrb r3, [r5, #0x1d]
 	cmp r3, #4
 	bge .L_021E29A0
@@ -594,7 +594,7 @@ MovePhase_Update: @ 0x021E2654
 	cmp r0, #4
 	bge .L_021E2AA0
 	ldr r0, [r8, #0x374]
-	bl func_0203F8F8
+	bl SquareFx_Create
 	mov r0, #0x49
 	bl Snd_PlaySe
 .L_021E2AA0:
@@ -1096,11 +1096,11 @@ MovePhase_SetState: @ 0x021E2DCC
 	cmp r1, #4
 	blt .L_021E3110
 	ldr r1, [r5, #8]
-	bl func_0204F790
+	bl ExtraChara_SubRemaining
 .L_021E3110:
 	ldr r1, [r5, #0x378]
 	ldr r0, ov00_data_021E3158
-	bl func_02042D38
+	bl TaskList_Delete
 	mov r0, #0
 	str r0, [r5, #0x378]
 .L_021E3124:
@@ -1288,7 +1288,7 @@ ov00_func_021E330C: @ 0x021E330C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sl, r0
 	mov r0, r1
-	bl func_02032FD0
+	bl Util_DirToAngle
 	mov r6, #0x8000
 	mov r4, r0
 	mov r5, r6
@@ -1302,7 +1302,7 @@ ov00_func_021E330C: @ 0x021E330C
 	add r0, sl, r8, lsl #2
 	ldrh r0, [r0, #2]
 	mov r1, r4
-	bl func_02033110
+	bl Util_AngleDiff
 	cmp r0, r5
 	bhs .L_021E3368
 	mov r6, r5
@@ -1337,7 +1337,7 @@ ov00_func_021E33A4: @ 0x021E33A4
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, r1
-	bl func_02032FD0
+	bl Util_DirToAngle
 	mov r4, r0
 	mov r0, r5
 	bl Player_GetSquare
@@ -1345,7 +1345,7 @@ ov00_func_021E33A4: @ 0x021E33A4
 	ldrsh r1, [r1, #0xc0]
 	bl Square_GetAngleTo
 	mov r1, r4
-	bl func_02033110
+	bl Util_AngleDiff
 	cmp r0, #0x3000
 	movlo r0, #1
 	movhs r0, #0
@@ -1398,7 +1398,7 @@ Landing_Begin: @ 0x021E33F8
 	mov r2, #0
 	mov r0, #1
 	str r2, [r1, #0x18]
-	bl func_0204EF94
+	bl SpritePool_Reset
 	mov r0, r4
 	bl Landing_PickInitialState
 	mov r1, r0
@@ -2287,7 +2287,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	bl BoardMsg_ShowMsg
 	ldr r0, [r7, #0x10]
 	mov r1, #1
-	bl func_0203EAC8
+	bl PlayerStatusFx_Create
 	ldr r1, [r7, #0x10]
 	mov r0, #0
 	ldr r2, [r1, #0x2c4]
@@ -3397,7 +3397,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	movne ip, #0x7f
 	mov r0, r3
 	mov r1, ip
-	bl func_0203F858
+	bl BowanFx_Create
 	mov r0, #1
 	str r0, [r4, #4]
 	mov r2, #0xa000
@@ -3474,7 +3474,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	str r0, [r4, #4]
 	mov r0, #0x3c
 	str r0, [r4, #8]
-	bl func_0203F8D8
+	bl BowanFx_Remove
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0, #4]
@@ -3496,7 +3496,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	movne ip, #0x7f
 	mov r0, r3
 	mov r1, ip
-	bl func_0203F858
+	bl BowanFx_Create
 	mov r0, #6
 	str r0, [r4, #4]
 	mov r0, #0x3c
@@ -3548,7 +3548,7 @@ ov00_func_021E4B70: @ 0x021E4B70
 	bpl .L_021E4E9C
 	mov r0, #0x2000
 	str r0, [r4, #8]
-	bl func_0203F8D8
+	bl BowanFx_Remove
 	mov r0, #9
 	str r0, [r4, #4]
 	b .L_021E4E9C
@@ -4097,12 +4097,12 @@ ov00_func_021E52DC: @ 0x021E52DC
 	ldr r0, [r7, #0x18]
 	ldrh r1, [r0, #0x20]
 	add r1, r1, #1
-	bl func_02039A4C
+	bl Square_SetCount20
 	cmp r5, #0
 	movne r1, #0x1e
 	ldr r0, [r7, #0x18]
 	moveq r1, #0
-	bl func_020419F0
+	bl Eff57Fx_Create
 .L_021E5534:
 	mov r0, r4
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4123,7 +4123,7 @@ BankPhase_Begin: @ 0x021E5544
 	bl ov00_func_021D9F54
 	str r0, [r4, #0x34]
 	mov r0, #1
-	bl func_0204EF94
+	bl SpritePool_Reset
 	ldr r1, [r4]
 	mov r0, r4
 	bl Bank_OfferStockPurchase
@@ -4620,7 +4620,7 @@ Bank_LevelUpPrize: @ 0x021E5AC0
 	cmp r0, #0
 	popeq {r4, pc}
 	ldr r0, [r4, #0x14]
-	bl func_02040C54
+	bl BoardFx_LevelUp
 	ldr r1, [r4, #0x14]
 	mov r0, #6
 	str r0, [r1, #0xc]
@@ -5012,7 +5012,7 @@ ov00_func_021E5F00: @ 0x021E5F00
 	stm r3, {r0, r1, r2}
 	mov r0, r3
 	mov r1, #0xf
-	bl func_02040680
+	bl BoardFx_GetMarks
 	mov r0, #0x32
 	strh r0, [r4, #0x10]
 	mov r0, #5
@@ -5053,7 +5053,7 @@ ov00_func_021E5F00: @ 0x021E5F00
 	ldr r1, [ip, #0x18]
 	mov r0, lr
 	lsl r1, r3, r1
-	bl func_02040680
+	bl BoardFx_GetMarks
 	ldr r0, ov00_data_021E6214
 	bl MarkPanel_Close
 	mov r0, #0x32
@@ -5319,7 +5319,7 @@ SquareSelectCam_ReadScrollKeys: @ 0x021E63C4
 	ldr r7, [sl, #0x14]
 	ldr r8, [sl, #0x18]
 	orr r4, r4, r1, lsl #20
-	bl func_02032974
+	bl Pad_KeysToDir
 	cmp r0, #8
 	addls pc, pc, r0, lsl #2
 .L_021E6428:
@@ -5932,7 +5932,7 @@ SquareSelectCam_CreateEffect: @ 0x021E6B3C
 	str r0, [r4, #0x20]
 	mov r1, r0
 	ldr r0, ov00_data_021E6B70
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, pc}
 	.global ov00_data_021E6B70
 ov00_data_021E6B70: @ 0x021E6B70
@@ -5946,7 +5946,7 @@ SquareSelectCam_DeleteEffect: @ 0x021E6B74
 	cmp r1, #0
 	popeq {r4, pc}
 	ldr r0, ov00_data_021E6B9C
-	bl func_02042D38
+	bl TaskList_Delete
 	mov r0, #0
 	str r0, [r4, #0x20]
 	pop {r4, pc}
@@ -5974,7 +5974,7 @@ SquareSelectCamFx_Init: @ 0x021E6BA0
 	add r0, r4, #0x74
 	ldr r2, [r2, #8]
 	str r2, [sp, #8]
-	bl func_02033178
+	bl Avg4XY_Init
 	ldr r0, ov00_data_021E6C4C
 	ldr r1, ov00_data_021E6C50
 	ldr r2, [r0, #0x38]
@@ -5984,7 +5984,7 @@ SquareSelectCamFx_Init: @ 0x021E6BA0
 	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r4, #0x6c]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x14
 	bl NNS_G3dRenderObjInit
@@ -6066,7 +6066,7 @@ SquareSelectCamFx_Update: @ 0x021E6CE0
 	mov r4, r0
 	ldr r0, [r4, #0x68]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x10]
 	add r1, sp, #0
 	ldr r2, [r0]
@@ -6075,7 +6075,7 @@ SquareSelectCamFx_Update: @ 0x021E6CE0
 	ldr r2, [r4, #0x10]
 	ldr r2, [r2, #8]
 	str r2, [sp, #4]
-	bl func_020331C0
+	bl Avg4XY_Push
 	mov r0, #1
 	add sp, sp, #8
 	pop {r4, pc}
@@ -6092,7 +6092,7 @@ SquareSelectCamFx_Draw: @ 0x021E6D28
 	popeq {r4, pc}
 	add r1, sp, #0
 	add r0, r4, #0x74
-	bl func_02033244
+	bl Avg4XY_Get
 	ldr r0, [sp]
 	ldr r1, [sp, #4]
 	str r0, [sp, #0x2c]
@@ -6840,7 +6840,7 @@ ov00_data_021E76AC: @ 0x021E76AC
 AssetPanel_Init: @ 0x021E76B0
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204F324
+	bl SpriteMark_Init
 	add r1, r4, #0x14
 	mov r0, #0
 	mov r2, #0x10
@@ -7045,7 +7045,7 @@ AssetPanel_Close: @ 0x021E7918
 	ldr r1, [r4, #8]
 	cmp r1, #0
 	popeq {r4, pc}
-	bl func_0204F378
+	bl SpriteMark_Pop
 	mov r0, r4
 	bl AssetPanel_FreeFiles
 	mov r0, r4
@@ -7082,7 +7082,7 @@ AssetPanel_CreateSprites: @ 0x021E7980
 	sub sp, sp, #0xc
 	mov r1, #2
 	str r0, [sp, #8]
-	bl func_0204F33C
+	bl SpriteMark_Push
 	ldr r6, [sp, #8]
 	mov r4, #2
 	mov r0, r6
@@ -7159,7 +7159,7 @@ AssetPanel_CreateSprites: @ 0x021E7980
 	ldr r1, [r1, #0x20]
 	str r0, [r1, #0x2c]
 	ldr r0, [sp, #8]
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov00_data_021E7ACC
@@ -7357,7 +7357,7 @@ AssetPanel_DrawBgAndMarks: @ 0x021E7C7C
 	mov r1, r6
 	mov r2, r4
 	mov r3, #4
-	bl func_02045CF8
+	bl BgMap_ApplyPaletteToRect
 .L_021E7D84:
 	add sb, sb, #1
 	cmp sb, #4
@@ -7518,35 +7518,35 @@ AssetPanel_DrawBgAndMarks: @ 0x021E7C7C
 	sub r3, r2, #0xa4000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [sl, #0x30]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0x64
 	mov r2, #0x9a000
 	mov r3, #0x16000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [sl, #0x44]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0xf4000
 	mov r3, #0x1a000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [sl, #0x74]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0xa0000
 	mov r3, #0x26000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [sl, #0xa4]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0xcb000
 	mov r3, #0x20000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	mov fp, #1
 	mov r4, #0x2d
 	add r5, sl, #0xb0
@@ -7575,35 +7575,35 @@ AssetPanel_DrawBgAndMarks: @ 0x021E7C7C
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0xa3000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r5, #0x30]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0x64
 	mov r2, #0x9e000
 	lsl r3, r6, #0xc
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r5, #0x44]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0xf4000
 	lsl r3, r7, #0xc
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r5, #0x74]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0xa0000
 	lsl r3, r8, #0xc
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r5, #0xa4]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0xcb000
 	lsl r3, sb, #0xc
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add fp, fp, #1
 	add r4, r4, #0x2c
 	add r5, r5, #0xb0
@@ -7639,7 +7639,7 @@ AssetPanel_DrawBgAndMarks: @ 0x021E7C7C
 	ldr r2, [r6, r7, lsl #2]
 	ldr r3, [r4, r7, lsl #2]
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E81A4:
 	ldr r0, ov00_data_021E8204
 	ldr r4, [r0, #0x44]
@@ -7846,7 +7846,7 @@ AssetPanel_StartPalAnims: @ 0x021E83D0
 	str r1, [sp, #0xc]
 	bl PalAnimTask_Create
 	str r0, [r4, #0x18]
-	bl func_02042F58
+	bl PalAnimTask_LoadFrame
 	ldr ip, ov00_data_021E8460
 	ldr r3, ov00_data_021E8464
 	ldr r2, ov00_data_021E845C
@@ -7858,7 +7858,7 @@ AssetPanel_StartPalAnims: @ 0x021E83D0
 	str r1, [sp, #0xc]
 	bl PalAnimTask_Create
 	str r0, [r4, #0x1c]
-	bl func_02042F58
+	bl PalAnimTask_LoadFrame
 	add sp, sp, #0x10
 	pop {r4, pc}
 	.global ov00_data_021E8454
@@ -7885,12 +7885,12 @@ AssetPanel_StopPalAnims: @ 0x021E8468
 	cmp r1, #0
 	popeq {r4, pc}
 	ldr r0, ov00_data_021E84A4
-	bl func_02042D38
+	bl TaskList_Delete
 	mov r0, #0
 	str r0, [r4, #0x18]
 	ldr r1, [r4, #0x1c]
 	ldr r0, ov00_data_021E84A4
-	bl func_02042D38
+	bl TaskList_Delete
 	mov r0, #0
 	str r0, [r4, #0x1c]
 	pop {r4, pc}
@@ -7902,7 +7902,7 @@ ov00_data_021E84A4: @ 0x021E84A4
 SuspendSave_Init: @ 0x021E84A8
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204F324
+	bl SpriteMark_Init
 	add r1, r4, #0x14c
 	mov r0, #0
 	mov r2, #8
@@ -7967,15 +7967,15 @@ SuspendSave_Begin: @ 0x021E850C
 	str r0, [r4, #0x150]
 	mov r0, r4
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r0, r4
 	bl SuspendSave_CreateSprites
 	mov r0, r4
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	ldr r0, ov00_data_021E85EC
 	ldr r1, ov00_data_021E85F0
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	mov r0, #0x40
 	sub r1, r0, #0x44
 	bl Mem_AllocAligned
@@ -8270,7 +8270,7 @@ SuspendSave_Draw: @ 0x021E887C
 	mov r2, #0x62000
 	mov r3, #0x6b000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_021E88E4:
@@ -8364,7 +8364,7 @@ Game_SuspendSave: @ 0x021E8908
 	ldr r1, [r5, #0x20]
 	ldr r2, [r5, #0x168]
 	add r0, r5, #0x154
-	bl func_0203A990
+	bl SuspendData_ReadHeader
 	str r0, [r5, #0x34]
 	cmp r0, #5
 	addls pc, pc, r0, lsl #2
@@ -8384,7 +8384,7 @@ Game_SuspendSave: @ 0x021E8908
 	b .L_021E8A08
 .L_021E8A08:
 	mov r0, #1
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 	b .L_021E8BD4
 .L_021E8A14:
 	ldr r1, [r5, #0x18]
@@ -8429,7 +8429,7 @@ Game_SuspendSave: @ 0x021E8908
 	cmp r0, #0
 	bne .L_021E8AB4
 	mov r0, #0
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 .L_021E8AB4:
 	mov r0, #0x5a
 	str r0, [r5, #0x1c]
@@ -8479,14 +8479,14 @@ Game_SuspendSave: @ 0x021E8908
 	mov r0, #1
 	bl Board_SetMainDrawMode
 	mov r0, r5
-	bl func_0204F378
+	bl SpriteMark_Pop
 	ldr r0, [r5, #0x30]
 	cmp r0, #0
 	bne .L_021E8B84
 	ldr r0, ov00_data_021E8C08
 	mov r2, #8
 	add r1, r0, #0x7e00
-	bl func_020424C0
+	bl TintFade_Start
 .L_021E8B84:
 	ldr r0, [r5, #0x168]
 	cmp r0, #0
@@ -8556,14 +8556,14 @@ SuspendSave_UpdateSaveStart: @ 0x021E8C0C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x154
-	bl func_0203ADAC
+	bl SuspendData_PollWrite
 	mov r4, r0
 	cmp r4, #1
 	bne .L_021E8C40
 	ldr r1, ov00_data_021E8C70
 	add r0, r5, #0x16c
 	ldrh r1, [r1, #8]
-	bl func_0203A598
+	bl SaveData_StartWrite
 	mov r0, #2
 	str r0, [r5, #0x28]
 .L_021E8C40:
@@ -8593,7 +8593,7 @@ SuspendSave_UpdateSavePoll: @ 0x021E8C74
 	strgt r0, [r4, #0x1c]
 	popgt {r4, pc}
 	add r0, r4, #0x16c
-	bl func_0203A918
+	bl SaveData_PollWrite
 	cmp r0, #0
 	popeq {r4, pc}
 	cmp r0, #1
@@ -8601,7 +8601,7 @@ SuspendSave_UpdateSavePoll: @ 0x021E8C74
 	ldr r1, [r4, #0x20]
 	cmp r0, #2
 	add r0, r4, #0x154
-	bl func_0203ADF0
+	bl SuspendData_ClearSlot
 	mov r0, r4
 	mov r1, #7
 	bl Game_SuspendSave
@@ -8610,7 +8610,7 @@ SuspendSave_UpdateSavePoll: @ 0x021E8C74
 	ldr r1, [r4, #0x20]
 	ldr r2, [r4, #0x168]
 	add r0, r4, #0x154
-	bl func_0203A990
+	bl SuspendData_ReadHeader
 	cmp r0, #1
 	mov r0, r4
 	bne .L_021E8CF0
@@ -8958,7 +8958,7 @@ SuspendSave_DrawWindow: @ 0x021E913C
 	mov r2, #0x62000
 	mov r3, #0x6000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov00_data_021E9244
 	mov r4, #0xa000
 	ldrh r0, [r0, #0xa]
@@ -8970,42 +8970,42 @@ SuspendSave_DrawWindow: @ 0x021E913C
 	str r0, [sp]
 	add r3, r4, #0xf000
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r5, #0x94]
 	add r3, r4, #0x1e000
 	str r0, [sp]
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x12000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r5, #0xbc]
 	add r3, r4, #0x2d000
 	str r0, [sp]
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x12000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r5, #0xe4]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x12000
 	add r3, r4, #0x3c000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r5, #0x10c]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x12000
 	add r3, r4, #0x4b000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r5, #0x134]
 	add r3, r4, #0x5a000
 	str r0, [sp]
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x12000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021E9244
 ov00_data_021E9244: @ 0x021E9244
@@ -9029,7 +9029,7 @@ SuspendSave_DrawSprites: @ 0x021E924C
 	mov r2, #0x10000
 	mov r3, #0x18000
 	str r5, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r4, r4, #0x10000
 .L_021E9288:
 	ldr r0, [r7, #0x6c]
@@ -9038,35 +9038,35 @@ SuspendSave_DrawSprites: @ 0x021E924C
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x76000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r7, #0xa8]
 	add r3, r4, #0x1e000
 	str r0, [sp]
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x76000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r7, #0xd0]
 	add r3, r4, #0x2d000
 	str r0, [sp]
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x76000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r7, #0xf8]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x76000
 	add r3, r4, #0x3c000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r7, #0x120]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x76000
 	add r3, r4, #0x4b000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	mov r6, #0
 	mov r5, #0x71000
 	mov sb, #1
@@ -9079,7 +9079,7 @@ SuspendSave_DrawSprites: @ 0x021E924C
 	mov r2, r5
 	add r3, r4, #0x57000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r6, r6, #1
 	cmp r6, #3
 	add r5, r5, #0x18000
@@ -9103,7 +9103,7 @@ SuspendSave_StaticDestruct: @ 0x021E935C
 	str r0, [r4, #0x178]
 .L_021E9384:
 	add r0, r4, #0x16c
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	ldr r0, ov00_data_021E93C0
 	str r0, [r4, #0x154]
 	ldr r0, [r4, #0x160]
@@ -9114,7 +9114,7 @@ SuspendSave_StaticDestruct: @ 0x021E935C
 	str r0, [r4, #0x160]
 .L_021E93AC:
 	add r0, r4, #0x154
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_021E93BC
@@ -9158,7 +9158,7 @@ TradeSell_Begin: @ 0x021E93D4
 	bl BoardRes_LoadMiseIcon
 	mov r0, r5
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r0, r4
 	add r1, r5, #0x28
 	bl Player_GetCashAndStock
@@ -9203,7 +9203,7 @@ TradeSell_Begin: @ 0x021E93D4
 	mov r2, #0
 	bl TextSprite_SetString
 	mov r0, r5
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	ldr r2, ov00_data_021E9538
 	mov r3, #0
 	ldr r0, ov00_data_021E953C
@@ -10003,7 +10003,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	mov r0, #0x180
 	ldr r1, ov00_data_021EA040
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	b .L_021E9FF8
 .L_021E9F14:
 	mov r0, r1
@@ -10025,7 +10025,7 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	mov r0, #0x180
 	ldr r1, ov00_data_021EA040
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	b .L_021E9FF8
 .L_021E9F68:
 	mov r0, #1
@@ -10056,13 +10056,13 @@ Trade_SellShopNegotiate: @ 0x021E9924
 	str r2, [r1, #0x48]
 	ldr r1, ov00_data_021EA040
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	mov r0, #1
 	bl ov00_func_021D6FE8
 	ldr r0, ov00_data_021EA04C
 	bl KyoubaiNameplatePanel_Close
 	mov r0, r5
-	bl func_0204F378
+	bl SpriteMark_Pop
 	bl BoardRes_FreeMiseIcon
 .L_021E9FF8:
 	str r4, [r5, #0x14]
@@ -10260,7 +10260,7 @@ Trade_PickOwnShopToSell: @ 0x021EA0CC
 	ldr r1, ov00_data_021EA278
 	mov r0, #0x180
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	mov r0, #0
 	bl ov00_func_021D6FE8
 	mov r0, r6
@@ -10364,7 +10364,7 @@ TradeSell_UpdatePickBuyer: @ 0x021EA294
 	ldr r1, ov00_data_021EA374
 	mov r0, #0x180
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	mov r0, #1
 	bl ov00_func_021D6FE8
 	mov r0, r4

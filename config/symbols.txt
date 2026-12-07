@@ -7331,3 +7331,556 @@ ov03 021EF2CC DWCi_TSKlForm   # [B] 1/1 calls match; 48 caller/pointer refs agre
 ov03 021EF2E8 DWCi_TSKlAct   # [B] 2/2 calls match; 3 caller/pointer refs agree; file order (reversed)
 ov03 021EF3B0 DWCi_TSKlEnd   # [B] 3/3 calls match; 1 caller/pointer refs agree; file order (reversed)
 ov03 021EF3FC DWCi_TSKlInit   # [B] 1 caller/pointer refs agree; 126 insns vs 67 (older code); the 7 calls match in order (DWCi_HEAPlAlloc for DWCi_HEAPlAllocEx); file order (reversed)
+
+# ===== arm9 game code: camera smoothing, sprites/OAM, 3D/texture queue, brightness, heap, files, input, save blocks, effect tasks, task list, text, BG, overlay loader, board map object, message control codes =====
+# --- 3D camera smoothing (main_02028238.s): four-sample ring filters at 0x020D2F84..0x020D3004, hardware divider 0x04000280
+arm9 0202FCCC CamSmooth_InitS32          # (filter, value, x): 4 history words = value, +0x10 index 0, +0x18 sum = value*4, +0x14 = x; func_02030058
+arm9 0202FCF8 CamSmooth_InitS16          # (filter, value, x): 4 history halfwords = value, +8 index 0, +0xC sum = value*4, +0xA = x; func_02030058
+arm9 0202FD28 CamSmooth_StepS32          # (filter, goal, &cur, max step): |goal-cur| <= step -> cur = goal, returns 1; else pushes cur + diff/4 +- step, cur = sum/4 (DIV regs), returns 0
+arm9 0202FE54 CamSmooth_StepS16          # s16 version of CamSmooth_StepS32 (filter +8 index, +0xC sum)
+arm9 0202FF90 Camera_StepToGoal          # (goal = cam+0x60, cam): CamSmooth_StepS32 on distance +0x30 and target +0xC/+0x10/+0x14 (step 0x19A), CamSmooth_StepS16 on angles +0x34/+0x36 (step 0x10); 1 when all 6 done; Camera_Update stores it at +0x80
+arm9 02030058 Camera_ResetSmoothing      # (cam, x): CamSmooth_InitS32/S16 for the 6 filters from the camera's current distance, target and angles; Camera_InitFromPreset
+# --- sprites, OAM and draw lists (globals 0x020D4020, lists at 0x020D3820+0x9F4, OAM buffers 0x020D3020 main / 0x020D3420 sub)
+arm9 020305C4 Knch_GetData               # (knch, i): knch+4 + u16 at knch+8+i*4; every caller passes 0 (tile data after the 8-byte header)
+arm9 020305E4 Sprite_SetAffine           # (ctx, matrix index, double size, on): ctx+0x14 = on ? index + (double ? 0xC0 : 0x40) : 0; Sprite_WriteOam puts bits 6-7 in attr0, bits 0-4 in attr1
+arm9 0203060C Sprite_ResetDrawLists      # clears the 3 sorted lists (+0x9F4 head, +0xA00/+0xA08/+0xA0A counts, +0xA04 = 0x020D4210+i*0x1C) and the entry count at 0x020D3820
+arm9 02030660 Sprite_SetClipRect         # (xmin, ymin, xmax, ymax) << 12 -> 0x020D4020 +0x244/+0x24C/+0x248/+0x250
+arm9 020306D0 Sprite_BeginDrawLists      # (x, y): Sprite_ResetDrawLists, +0x264/+0x268 = x/y origin (subtracted by Sprite_WriteOam), clip rect +0x254..+0x260 = +0x244..+0x250 + origin
+arm9 02030724 Sprite_AddToDrawList       # (list 0-2, key, x fx, y fx, [sp] ctx): skipped when 0x7F entries, ctx+0x11 bit 0 clear or outside the clip rect; 0x14-byte entry inserted sorted by key
+arm9 020308E0 Oam_LoadBuffers            # (engines bit 0 main / bit 1 sub): DC_FlushRange + GX_LoadOAM / GXS_LoadOAM of the 0x400-byte buffers 0x020D3020 / 0x020D3420
+arm9 0203093C Oam_ClearBuffers           # (dma no): MI_DmaFill32 0xC0 over both 0x400-byte OAM buffers
+arm9 02030990 Oam_SetAffineMatrix        # (engines, index, fx32[4]): writes the 4 values >> 4 as OAM affine parameters of entry index (main and/or sub buffer)
+arm9 02030E4C Knce_GetBlock              # (i, knce): block i (0 animations, 1 cells, 2 tiles) by the size words from knce+4 (unaligned reads), NULL for i > 2
+arm9 02030EAC Knce_GetOffsetEntry        # (kind, index, knce): address of offset[index] in the animations block (kind 0) or the cells block (kind 1 or 2)
+arm9 02030F00 Knce_GetCellParts          # (cell, knce, &count or NULL): cells block + offset[cell]; stores the u16 part count, returns the first part
+arm9 02030F60 Knce_ReadPartTiles         # (part, &tile count, &tile index): 3 attrs; count = u16 0x020B46B4[(attr0 >> 13) * 4 + (attr1 >> 14)] (shape, 8bpp, size), index = attr2 & 0x3FF
+# --- 3D setup and queued texture uploads (state 0x020D42A8: +0x184 tex count, entries 0x020D42AC; +0x308 pltt count, entries 0x020D4430)
+arm9 02030FE8 Gfx3D_Init                 # clears 0x020D42A8, G3X_Init, DISP3DCNT bits, Gfx3D_SetClearColor, viewport 0x04000580, func_02004C9C(0x800, 0xDDB, 0x1555, ...), TexQueue_Clear; func_02000C30, SceneBoard_Setup3D
+arm9 02031210 Gfx3D_SetClearColor        # (rgb): G3X_SetClearColor(rgb, 0x1F, 0x7FFF, 0x3F, 0)
+arm9 02031234 Camera_CalcRotMtx          # (cam, out 3x3): z = normalize(target - eye), x = normalize(z x (0,1,0) at 0x020B46FC), y = x x z; Camera_UpdateEye passes cam+0x3C
+arm9 020312FC TexQueue_Clear             # with IME off: tex and pltt queue counts (+0x184, +0x308) = 0
+arm9 0203132C TexQueue_AddTex            # (src, dst, size): 12-byte entry at 0x020D42AC (max 0x20), IME off
+arm9 02031390 TexQueue_AddPltt           # (src, dst, size): 12-byte entry at 0x020D4430 (max 0x20), IME off
+arm9 020313F4 TexQueue_Flush             # GX_BeginLoadTex/GX_LoadTex/GX_EndLoadTex per queued tex, the same with GX_*TexPltt; counts back to 0; Scene_Run
+arm9 020314A0 TexQueue_FlushThunk        # bx TexQueue_Flush; the VBlank handler calls it
+arm9 020314AC Tximg_LoadFile             # bx File_LoadToHeap; only caller passes /masu/masu.tximg and /masu/4_col_suji.tximg
+arm9 020314B8 Txplt_LoadFile             # bx File_LoadToHeap; only caller passes the /masu/*.txplt paths
+arm9 020314C4 Tximg_LoadToVram           # (tximg, tex addr, out): out = bytes 0-2 + addr; GX_LoadTex of the u32-sized data at +8; format 5 also loads the index half at 0x20000/0x30000 + (addr & mask) / 2
+arm9 02031560 Txplt_LoadToVram           # (txplt, pltt addr, &out): out = addr; GX_LoadTexPltt of the u32-sized data at +4; returns that size
+# --- VRAM / BG helpers
+arm9 02031644 Bg_LoadScrByIndex          # (i, src, offset, size): i 0-3 GX_LoadBG0-3Scr, 4-7 GXS_LoadBG0-3Scr
+arm9 020317F4 Bg_SetBackdropColor        # (engines, rgb): bit 0 -> 0x05000000, bit 1 -> 0x05000400
+# --- master brightness fades: two 0x18-byte faders at 0x020D45B4 (main, MASTER_BRIGHT 0x0400006C) and 0x020D45CC (sub, 0x0400106C):
+#     +0 active, +4 value << 12, +8 speed, +0xC target, +0x10 value, +0x14 auto-step enabled
+arm9 020318B0 Bright_Init                # clears both, value 0x10, GXx_SetMasterBrightness_(both, 0x10), auto-step on; func_02000C30, SceneTitle_Init
+arm9 0203190C Bright_Update              # (step): Bright_Step on each fader that is active with auto-step on; func_02000C30
+arm9 0203196C Bright_Apply               # GXx_SetMasterBrightness_ of both values; func_02000C30
+arm9 020319A0 Bright_FadeToZero          # (engines, speed): Bright_StartFade(fader, value, 0, speed); BoardCmdStart67_FadeBrightnessToZero
+arm9 020319FC Bright_FadeTo              # (engines, target, speed): Bright_StartFade; BoardCmdStart68_FadeBrightnessTo
+arm9 02031A5C Bright_IsFading            # (engines): OR of the selected +0 active flags; BoardCmdUpdate69_WaitBrightnessFade
+arm9 02031A8C Bright_Set                 # (engines, value): +0x10 = value, active = 0
+arm9 02031AC4 Bright_Get                 # (engines): +0x10 of the main fader (bit 0) or the sub fader (bit 1)
+arm9 02031AEC Bright_SetAutoStep         # (engines, on): +0x14
+arm9 02031B0C Bright_StartFade           # (fader, from, to, speed): speed negated when from > to; active = from != to
+arm9 02031B3C Bright_Step                # (fader, step): value += speed*step, clamped at the target; active = value != target
+# --- memory heap (handle 0x0219C6D0) and files (byte count read 0x0219C6D4)
+arm9 02032294 Mem_InitHeap               # OS arena lo..hi (16-aligned) -> OS_AllocFromArenaLo + NNS_FndCreateExpHeapEx -> 0x0219C6D0; func_02000C30
+arm9 02032398 Mem_Resize                 # (ptr, size): NNS_FndResizeForMBlockExpHeap, IRQs off
+arm9 02032410 Mem_GetHeap                # returns [0x0219C6D0]
+arm9 02032420 Mem_GetTotalFreeSize       # NNS_FndGetTotalFreeSizeForExpHeap, IRQs off; 3rd value of the AiRoute heap debug print "%08x-%08x(...:%06x ...:%06x)"
+arm9 02032450 Mem_GetAllocatableSize     # func_0205C7F8(heap, 4) (largest free block for align 4), IRQs off; 4th value of that print
+arm9 02032484 Mem_GetHeapStart           # [0x0219C6D0] with IRQs off; 1st value of that print
+arm9 020324A4 Mem_GetHeapEnd             # heap header +0x1C with IRQs off; 2nd value of that print
+arm9 020324C8 File_GetLastReadSize       # returns [0x0219C6D4], the byte count stored by the file loaders
+arm9 020324D8 PackFile_LoadEntry         # (pf, index, align): PackFile_SeekEntry, Mem_AllocAligned(size, align), FS_ReadFile(pf+4), pf+0x4C = bytes read, DC_FlushRange
+arm9 02032524 PackFile_SeekEntry         # (pf, index): reads u32 offsets [index], [index+1] at file offset 4+index*4 (into 0x0219C6D8), seeks to the first; returns their difference
+arm9 02032578 File_Init                  # FS_Init, clears 0x0219C6D4; func_02000C30
+arm9 02032598 File_LoadTable             # FS_TryLoadTable(NULL, 0) for the size, Mem_Alloc, FS_TryLoadTable(buf, size); func_02000C30
+arm9 0203CFEC PackFile_Destruct          # vtable 0x020BB418[0]: FS_CloseFile(+4); the object Chara_Load / ModelVram_LoadPackEntryRaw pass to PackFile_LoadEntry
+arm9 0203D600 PackFile_DeletingDestruct  # vtable 0x020BB418[1]: as PackFile_Destruct + Mem_FreeThunk
+# --- input: pad (0x14 bytes, global 0x0219C6E0) and touch (0x1C bytes, global 0x0219C6F4: +0 pressed, +4 held, +8 released, +0xC repeat, +0x10/+0x12 x/y, +0x14 timer, +0x18 enabled)
+arm9 0203283C Pad_InitThunk              # bx Pad_Init; func_02000C30
+arm9 02032848 Pad_Init                   # (pad): clears 0x14 bytes, +6 = 1, +8/+9 = 0
+arm9 02032878 Pad_Clear                  # (pad): held +0, new +2, repeat +4 = 0
+arm9 02032974 Pad_KeysToDir              # (keys): d-pad bits 0x40,0x50,0x10,0x90,0x80,0xA0,0x20,0x60 -> 0-7, else 8 (inverse of Pad_DirToKeys)
+arm9 02032A80 Pad_CursorDec              # (pad, mask, &v, min, [sp] wrap): repeat & mask: v > min -> --v, else on new press v = wrap; 1 when changed
+arm9 02032ACC Pad_CursorInc              # (pad, mask, &v, wrap, [sp] max): repeat & mask: v < max -> ++v, else on new press v = wrap; 1 when changed
+arm9 02032B18 Touch_Init                 # (tp): Touch_Reset, TP_Init, TP_GetUserInfo -> TP_SetCalibrateParam; func_02000C30
+arm9 02032B4C Touch_Reset                # (tp): clears 0x1C bytes, +0x14 = 1, +0x18 enabled = 1
+arm9 02032B74 Touch_Clear                # (tp): +0..+0xC = 0
+arm9 02032B8C Touch_Update               # (tp, step): TP_RequestSamplingAsync/TP_WaitRawResult/TP_GetCalibratedPoint, then Touch_UpdateState; nothing when +0x18 == 0
+arm9 02032C28 Touch_UpdateState          # (tp, step, touching, x, [sp] y): pressed/held/released flags, x/y; +0xC repeat after 0x10 then every 4 (timer -= step)
+arm9 02032D64 Drag_Update                # (s16 obj[4], x, y): +4/+6 += (x, y) - +0/+2, then +0/+2 = (x, y)
+arm9 02032DE8 HitRect_FindTouched        # (mode 0 not held, 1 released, 2 held, 3 repeat, 4 pressed): if that touch flag is set, last enabled rect at 0x0219C710 containing the touch point -> callback +0x10(...) or id +8; else -1
+# --- math helpers
+arm9 02032F8C Util_CountDigits           # (n): decimal digit count, 10 above 999999999
+arm9 02032FD0 Util_DirToAngle            # (dir 0-7): u16 from 0x020B4738 (0x4000, 0x2000, 0, 0xE000, 0xC000, 0xA000, 0x8000, 0x6000)
+arm9 02033000 Util_DistSq2D              # (x0, y0, x1, y1): fx32 (x0-x1)^2 + (y0-y1)^2
+arm9 02033038 Util_Dist2D                # FX_Sqrt of Util_DistSq2D
+arm9 02033110 Util_AngleDiff             # (a, b): min(|a - b|, |(s16)a - (s16)b|) as u16
+arm9 02033140 Util_MakeClockSeed         # RTC_GetTime: (hour << 12 + minute << 6 + second) * (OS_GetTickLo + 1)
+arm9 02033178 Avg4XY_Init                # (avg, xy): 4-entry history = xy, index +0x20 = 0, sums +0x24/+0x28 = 4*x, 4*y; SquareSelectCamFx_Init
+arm9 020331C0 Avg4XY_Push                # (avg, xy): replaces the oldest entry, updates the sums; SquareSelectCamFx_Update
+arm9 02033244 Avg4XY_Get                 # (avg, out): sums >> 2; SquareSelectCamFx_Draw
+# --- deferred CPU copies (0x50 16-byte entries at 0x0219C98C, count +0x500), run from the scenes' Callback8
+arm9 02033290 CopyQueue_Reset            # (x): +0x504 = x, count = 0
+arm9 020332A8 CopyQueue_Add32            # (src, dst, size): CopyQueue_Add mode 0 (MIi_CpuCopy32); Sprite_WriteOam queues embedded tiles with it
+arm9 020332B8 CopyQueue_Add16            # (src, dst, size): CopyQueue_Add mode 1 (MIi_CpuCopy16)
+arm9 020332C8 CopyQueue_Add              # (src, dst, size, mode): appends while count < 0x50
+arm9 02033304 CopyQueue_Flush            # MIi_CpuCopy32 / MIi_CpuCopy16 per entry, count back to 0
+# --- VBlank, fatal error screens and lid handling
+arm9 02033370 VBlank_Handler             # installed by OS_SetIrqFunction(1, ..) in ErrorScreen_SetupGfx: counters at 0x0219CE94, comm object [0x021BF238] vtable +0x10, TexQueue_FlushThunk when [0x0219CE94], sets bit 0 of 0x027E3FF8
+arm9 02033404 ErrorScreen_SetupGfx       # VBlank handler, TexQueue_Clear, CopyQueue_Reset(3), black backdrop, Vram_DisableAndClearAll, BG banks/modes/BGnCNT of both screens, 0x8000-byte frame heap; used by the error screens
+arm9 020336D0 CardPulledOut_Callback     # passed to CARD_SetPulledOutCallback by func_02000C30: CARD_SetThreadPriority(0x10), thread (prio 0xE) running CardPulledOut_ShowError; returns 0
+arm9 02033738 CardPulledOut_ShowError    # ErrorScreen_SetupGfx, Comm_ForceDestroy, Snd_StopAll, BuiltinWinFrame + TextBox with the UTF-16 text at 0x020BA4C8, then CARD_TerminateForPulledOut
+arm9 02033850 ErrorScreen_ShowAndHalt    # (kind 0/1): as CardPulledOut_ShowError with the text pointer 0x020B4748 +0x94/+0x98[kind], then OS_Terminate; WifiData_Poll*/Game_SuspendSave on backup errors
+arm9 0203384C BuiltinWinFrame_Destruct   # bx lr; vtable 0x020BA5F4[0] (stored in the frame object before BuiltinWinFrame_Init by CardPulledOut_ShowError)
+arm9 020345F4 BuiltinWinFrame_DeletingDestruct  # vtable 0x020BA5F4[1]: Mem_FreeThunk(this)
+arm9 020340CC Game_LoadSaveAtBoot        # func_02000C30: clears 0x021BA7F4, 0x021BA724+8 from [0x027FFC20] & 3; SaveData_StartRead/PollRead, WifiData_*ReadUser/FriendList/FriendRecords; ErrorScreen_ShowAndHalt(1) on failure
+arm9 02034340 Lid_Update                 # 0x027FFFA8 bit 15 set: backup idle and 0x021BA624 bits 0-1 clear -> PM_GoSleepMode, else LCD off (bit 2), Pad_Clear/Touch_Clear, returns 1; open: LCD on / Snd_SetMasterVolume(0x7F)
+arm9 02034434 Comm_ForceDestroy          # comm object [0x021BF238]: vtable +0x68, +0x64(null callback), +0x48; waits on func_0204E064 states; clears the pointer, vtable +0x14 and +4; called by the error screens
+arm9 02034570 List_EraseRange            # (&out, &count, &first, &last): unlinks the nodes from first up to last, Mem_FreeThunk each, --count; out = last
+# --- character tables
+arm9 02034660 Chara_GetInfo              # (id): id < 0x19 -> 0x020B47E4 + id*0x20, else 0x021BA810 + (id-0x19)*0x34 (the entries Chara_Load reads for avatars)
+arm9 0203468C Chara_GetModelEntry        # (id): 0x020B4B04 + id*0x90 (the Chara model table); Chara_SetMotion, Chara_Load
+arm9 020347A8 Gfx3D_DrawQuadRotY         # (pos, scale, colour, angle): G3 translate/scale, G3_RotY(sin/cos 0x020AF370[angle >> 4]), polygon attr, textured quad; Exchange_DrawQuadAtSquare
+# --- board helpers
+arm9 02035118 District_ChangePriceFactorFor  # (player, district, n, out): District_ChangePriceFactor(district, n, out); subtracts the negative s32 at out+0xC+i*8 of each other player (by order) from player +0x20C; ChanceSub_CalcStockChange
+arm9 02035614 Game_IsPlayerLast          # (i): Player_CountRicherPlayers(Game_GetPlayer(i)) + board state +0x19C (removed players) == 3
+arm9 02035B68 MasuTex_Reload             # (obj 0x0219CEAC): MasuTex_Load(obj, 0), func_0204FB6C(+0x3C); SceneBoard_Init
+arm9 02035B84 MasuTex_LoadAndAlloc       # MasuTex_Load(obj, 1); SceneBoard_Init
+arm9 02035B94 MasuTex_Load               # (obj, alloc): /masu/masu.tximg, masu.txplt, masu_ue.txplt, mise.txplt, 4_col_suji.tximg/.txplt via Tximg/Txplt_LoadToVram into obj +0..+0x2C; alloc -> VRAM from 0x020BF9AC / NNS_GfdAllocFrmPlttVram
+arm9 02035D90 BoardMap_DrawSquares       # (obj 0x0219CEAC, map 0x021BA77C, ..): when obj +0x38: BoardMap_DrawSquare for each of the map +0x4C squares (0x28 bytes at +0x50); func_0204FC10(obj +0x3C)
+arm9 02036174 BoardMap_DrawSquare        # (obj, square, ..): G3 colour obj +0x34 (0x7FFF when square +0xE bit 0x40), masu texture, jump table on 0x020B72C0[square type]
+arm9 020360F4 Board_FindSquareAtPointBody  # body of Board_FindSquareAtPoint: squares (0x28) of board data +0x1A4/+0x1A8 whose +0x10/+0x12 +-0x18 contain the point
+arm9 02036070 BoardMap_SetSquareColor    # (obj, rgb): +0x34, the G3 colour BoardMap_DrawSquare uses
+arm9 02036078 BoardMap_SetLightColor     # (obj, rgb): +0x36, NNS_G3dGlbLightColor(1, rgb), obj +0x3C vtable[0](r, g, b)
+arm9 02037508 BoardMap_DrawNumberPanel   # (obj, x, y, value, [sp] mtx): quad with the masu texture, then 5 digits (Num_ToDecimalDigits) with the 4_col_suji texture (obj +0x1C..+0x2C)
+arm9 020377F0 BoardMap_DrawNumber        # (obj, x, y, value, [sp] mtx): value clamped to 99999, Num_ToDecimalDigits, digit quads with the 4_col_suji texture
+arm9 02037C14 Map_CalcBounds             # (map, n): min/max of the s8 x/y pairs of the n x +0x4C 12-byte entries at +0x6C -> +0x1E/+0x20 (x0x18), +0x34..+0x40 (x0x6000), +0x24..+0x30 widened; MapNN_OnLoad
+# --- players and squares
+arm9 02037EC4 Player_RunPad              # bx PlayerCtl_RunPad(player +0x2C4); Board_RunPads
+arm9 02038334 Player_SetComputerControlled  # (player, on): +0x184
+arm9 020389F4 Player_BeginComputerTakeover  # +0x1CC |= 4, AiPad_BeginTakeOver(+0x2C4 +0x524), +0x1CC &= ~8, Player_SetComputerControlled(1); ReliefFx_Create when current player, board mode 4, state 3-0x24
+arm9 02038A6C Player_SetEndStat22C       # (player, v): +0x22C; Board_RecordEndStats passes the highest +0x14 of its type 0xB/0xC squares
+arm9 02039A4C Square_SetCount20          # (square, n): +0x20 = min(n, 0xFFFF), payment base +0x18 = +0x20 * 10; callers use lot kind 1 squares
+# --- backup (lock id 0x0219CEEC, -3 = unlocked)
+arm9 02039D04 Backup_Identify            # OS_GetLockID, CARD_LockBackup, CARD_IdentifyBackup(0x1001); success -> unlock, 1; failure keeps the lock, 0; func_02000C30
+arm9 02039D80 Backup_WaitAndUnlock       # when locked: func_02012148 (CARDi_WaitAsync), CARD_UnlockBackup, OS_ReleaseLockID; Comm_DisconnectErrorScreen
+arm9 02039DD0 Backup_IsLocked            # [0x0219CEEC] != -3
+arm9 0203A17C Backup_Lock                # OS_GetLockID -> 0x0219CEEC, CARD_LockBackup
+arm9 0203A1A0 Backup_Unlock              # CARD_UnlockBackup, OS_ReleaseLockID, -3
+arm9 02039E84 Backup_GetSlotPage         # (op, slot, size, first page): first + slot * ((size + 0x7F) >> 7)
+arm9 02039F44 Backup_Checksum            # (op, data, size): ~func_02020684(16-bit ones-complement sum)
+arm9 02039F84 Backup_WaitAsync           # bx func_02012148 (CARDi_WaitAsync)
+# --- BlockOp: backup block reader/writer (+0 vtable 0x020BB34C, +4 state 1 read / 2 write, +8 probe word, +0xC buffer, +0x10 slot);
+#     blocks start with {+0 magic, +4 u16 version, +6 u16 checksum, +8 packed RTC date/time, +0xC size}
+arm9 02039DF0 BlockOp_Construct          # vtable 0x020BB34C, clears +4..+0xB
+arm9 02039E1C BlockOp_Destruct           # vtable 0x020BB34C[0]: BlockOp_Finish
+arm9 02039E3C BlockOp_DeletingDestruct   # vtable 0x020BB34C[1]: BlockOp_Finish, Mem_FreeThunk
+arm9 02039E64 BlockOp_BaseDestruct       # same body as BlockOp_Destruct; called by the derived destructors (UserBlockOp_Destruct ...)
+arm9 02039E94 BlockOp_InitHeader         # (op, hdr, magic, version, [sp] size): +6 = 0, +0xC = size, +8 = RTC_GetDateTime packed
+arm9 02039F6C BlockOp_IsBusy             # 1 while func_02012154 (CARDi_TryWaitAsync) says not done
+arm9 02039F90 BlockOp_Begin              # (op): Backup_Lock, synchronous 4-byte read of backup offset 0 into +8 (CARDi_RequestStreamCommand type 6); Backup_Unlock and 0 on failure
+arm9 02039FEC BlockOp_StartWrite         # (op, page, buf, size): +0xC = size, +6 = Backup_Checksum, async CARDi_RequestStreamCommand(type 8, 10 retries, mode 2) at page * page size; +4 = 2
+arm9 0203A074 BlockOp_StartRead          # (op, page, dst, size): async CARDi_RequestStreamCommand(type 6) from page * page size; +4 = 1
+arm9 0203A0D0 BlockOp_Finish             # when locked: Backup_WaitAsync, CARD_GetResultCode, Backup_Unlock; returns the result (2 when not locked)
+arm9 0203A108 BlockOp_ClearBlock         # (op, page): BlockOp_Begin, writes a zeroed 0x10-byte header (BlockOp_StartWrite + Finish); 1 ok, 2 error, 5 no backup
+arm9 0203AB48 BlockOp_TakeBuffer         # returns +0xC and clears it
+arm9 02034304 SaveBlockOp_Destruct       # vtable 0x020BA5E4[0]: Mem_Free(+0xC), BlockOp_BaseDestruct; the op Game_LoadSaveAtBoot uses for the "SVFi" block
+arm9 02034608 SaveBlockOp_DeletingDestruct  # vtable 0x020BA5E4[1]: as SaveBlockOp_Destruct + Mem_FreeThunk
+# --- main save block: magic 0x69465653 ("SVFi"), version 0xE425, 0x211C bytes from page 0
+arm9 0203A1E0 SaveData_GetSlotPage       # (op, slot): Backup_GetSlotPage(slot, 0x211C, 0)
+arm9 0203A1F8 SaveData_ReadHeader        # (op, slot, buf): sync read of 0x78 bytes; 1 ok, 2 read error, 3 magic/version, 4 checksum (+0x10), 5 no backup; SceneParkWelcome_Init
+arm9 0203A2B0 SaveData_StartRead         # (op, slot): BlockOp_Begin, Mem_AllocAligned(0x211C) -> +0xC, +0x10 = slot, BlockOp_StartRead
+arm9 0203A30C SaveData_PollRead          # 0 busy; checks magic/version/checksum; copies to 0x021BA7F4, 0x021BBC94, 0x021BBE90 (0x17 x 0x15C), 0x0219CE98; frees the buffer; 1 ok
+arm9 0203A598 SaveData_StartWrite        # (op, slot): builds the 0x211C-byte "SVFi" block (BlockOp_InitHeader, header checksum +0x10), BlockOp_StartWrite; Park_SaveStep, Result_SaveStep
+arm9 0203A918 SaveData_PollWrite         # 0 busy; BlockOp_Finish, frees +0xC; 1 ok, 2 error; SuspendSave_UpdateSavePoll, Park_SaveStep
+arm9 0203A95C SaveData_ClearSlot         # (op, slot): BlockOp_ClearBlock(SaveData_GetSlotPage(slot))
+# --- suspend block: magic 0x46534749 ("IGSF"), version 0x406, 0xCF8 bytes from page 0xC9; slot + 2 * [0x021BA724+8]
+arm9 0203A978 SuspendData_GetSlotPage    # (op, slot): Backup_GetSlotPage(slot, 0xCF8, 0xC9)
+arm9 0203A990 SuspendData_ReadHeader     # (op, slot, buf): sync read of 0x40 bytes, checks magic/version/checksum (+0x10); Game_SuspendSave, Park_NoSuspendData
+arm9 0203AA54 SuspendData_StartRead      # (op, slot): Mem_AllocAligned(0xCF8) -> +0xC, BlockOp_StartRead
+arm9 0203AABC SuspendData_PollRead       # 0 busy; checks magic/version/checksum, keeps the buffer (BlockOp_TakeBuffer); 1 ok
+arm9 0203ADAC SuspendData_PollWrite      # 0 busy; BlockOp_Finish, frees +0xC; 1 ok, 2 error; SuspendSave_UpdateSaveStart
+arm9 0203ADF0 SuspendData_ClearSlot      # (op, slot): BlockOp_ClearBlock(SuspendData_GetSlotPage(slot + 2 * [0x021BA724+8]))
+# --- Wi-Fi data blocks: user "USRi" (0x54 bytes, page 0x189), friend list "FRLi" (0x190, page 0x18C), friend records "FRDi" (0xE10, page 0x199); version 0x1204
+arm9 0203AE1C WifiUserBlock_GetSlotPage  # Backup_GetSlotPage(slot, 0x54, 0x189)
+arm9 0203AE34 WifiUserBlock_StartRead    # Mem_AllocAligned(0x54), BlockOp_StartRead; WifiData_StartReadUser
+arm9 0203AE8C WifiUserBlock_PollRead     # checks "USRi"/0x1204/checksum, copies 4 + 0x40 bytes to 0x021BDDD8; WifiData_PollReadUser
+arm9 0203AF58 WifiUserBlock_StartWrite   # builds the "USRi" block from 0x021BDDD8, BlockOp_StartWrite; WifiData_StartWriteUser
+arm9 0203B01C WifiUserBlock_PollWrite    # BlockOp_Finish, frees +0xC; WifiData_PollWriteUser
+arm9 0203B060 WifiUserBlock_ClearSlot    # BlockOp_ClearBlock(WifiUserBlock_GetSlotPage(slot))
+arm9 0203B07C WifiFriendListBlock_GetSlotPage  # Backup_GetSlotPage(slot, 0x190, 0x18C)
+arm9 0203B090 WifiFriendListBlock_StartRead    # WifiData_StartReadFriendList
+arm9 0203B0E8 WifiFriendListBlock_PollRead     # checks "FRLi"/0x1204/checksum, copies to 0x021BDE1C; WifiData_PollReadFriendList
+arm9 0203B19C WifiFriendListBlock_StartWrite   # WifiData_StartWriteFriendList
+arm9 0203B23C WifiFriendListBlock_PollWrite    # WifiData_PollWriteFriendList
+arm9 0203B280 WifiFriendListBlock_ClearSlot  # BlockOp_ClearBlock(op, WifiFriendListBlock_GetSlotPage(...))
+arm9 0203B29C WifiFriendRecordsBlock_GetSlotPage  # Backup_GetSlotPage(slot, 0xE10, 0x199)
+arm9 0203B2B4 WifiFriendRecordsBlock_StartRead    # WifiData_StartReadFriendRecords
+arm9 0203B30C WifiFriendRecordsBlock_PollRead     # checks "FRDi"/0x1204/checksum, copies to 0x021BE1DC; WifiData_PollReadFriendRecords
+arm9 0203B3C0 WifiFriendRecordsBlock_StartWrite   # WifiData_StartWriteFriendRecords
+arm9 0203B45C WifiFriendRecordsBlock_PollWrite    # WifiData_PollWriteFriendRecords
+arm9 0203B4A0 WifiFriendRecordsBlock_ClearSlot  # BlockOp_ClearBlock(op, WifiFriendRecordsBlock_GetSlotPage(...))
+# --- 3D effect tasks (vtables: [0] Destruct, [1] DeletingDestruct, [2] Update, [3] Draw; added to the task list 0x0219F900 with func_02042D18)
+arm9 0203E004 BuyShopFx_Init             # vtable 0x020BB6E0; eff models/anims from tables 0x020B733C/0x020B7330; BoardFx_BuyShop (0x84-byte task)
+arm9 0203E100 BuyShopFx_Destruct         # vtable 0x020BB6E0[0]: ModelAnim_Free, ModelVram_ReleaseModel
+arm9 0203E150 BuyShopFx_DeletingDestruct # vtable 0x020BB6E0[1]
+arm9 0203E1A8 BuyShopFx_Update           # vtable 0x020BB6E0[2]: func_020466FC anim step
+arm9 0203E1D8 BuyShopFx_Draw             # vtable 0x020BB6E0[3]: NNS_G3dGlbSetBaseTrans/Scale, NNS_G3dDraw
+arm9 0203E394 PayFx_Init                 # vtable 0x020BB6C8, 0x1934-byte work; eff model 0x12/anim 0x13 or 0x16/0x17; BoardFx_Pay
+arm9 0203E468 PayFx_Destruct             # vtable 0x020BB6C8[0]
+arm9 0203E4DC PayFx_DeletingDestruct     # vtable 0x020BB6C8[1]
+arm9 0203E558 PayFx_Update               # vtable 0x020BB6C8[2]: PayFx_Spawn while +0x20 > 0 (timer +0x24 -= 2, reset to 0x1E), moves and bounces the pieces (VEC_Add)
+arm9 0203E6D0 PayFx_Draw                 # vtable 0x020BB6C8[3]
+arm9 0203E758 PayFx_Spawn                # (fx, ..): new piece with random direction (RNG 0x0219C980, MTX_RotX33_/RotY33_), render obj + ModelAnim_Create
+arm9 0203EAC8 PlayerStatusFx_Create      # (player, play se): Mem_AllocRounded(0x80), PlayerStatusFx_Init, task list; callers check player +0x1BA bits 0x300
+arm9 0203EB04 PlayerStatusFx_Init        # vtable 0x020BB6B0; eff models 0x1B/0x1D, anims 0x1C/0x1E; SE 0x52 (SE_MASS_LACKY) when play se
+arm9 0203EBAC PlayerStatusFx_Destruct    # vtable 0x020BB6B0[0]
+arm9 0203EC10 PlayerStatusFx_DeletingDestruct  # vtable 0x020BB6B0[1]
+arm9 0203EC7C PlayerStatusFx_SetModel    # (fx, i): render obj from model +0x70[i], ModelAnim_Create with anim +0x78[i]
+arm9 0203ECC4 PlayerStatusFx_RemoveAnim  # bx ModelAnim_Remove
+arm9 0203ECDC PlayerStatusFx_Update      # vtable 0x020BB6B0[2]: model 0 until its anim ends, then model 1 while player +0x1BA & 0x300
+arm9 0203ED54 PlayerStatusFx_Draw        # vtable 0x020BB6B0[3]
+arm9 0203EE18 PosFx_Create               # (pos, kind, scale, &active): Mem_AllocRounded(0x8C), PosFx_Init, task list; ChanceSub_UpdateLiftMove, SceneRuleSettings_Update, SceneTourMode_Update
+arm9 0203EE64 PosFx_Init                 # vtable 0x020BB698; eff model 0x20 (kind 0) / 0x1F (3) / 0x22 (4) / 0x21, anims 0x23/0x24; *active = 1
+arm9 0203EF94 PosFx_Destruct             # vtable 0x020BB698[0]
+arm9 0203EFF4 PosFx_DeletingDestruct     # vtable 0x020BB698[1]
+arm9 0203F05C PosFx_Update               # vtable 0x020BB698[2]: steps both anims, 1 while the second runs
+arm9 0203F08C PosFx_Draw                 # vtable 0x020BB698[3]
+arm9 0203F100 BowanFx_Init               # (fx, pos, kind): vtable 0x020BB680, pointer at 0x0219F5F0+0x2C8; eff model 0x81/0x7F/0x82/0x80 by kind, anim 0x83; SE 0x6E (SE_BOWAN)
+arm9 0203F208 BowanFx_Destruct           # vtable 0x020BB680[0]
+arm9 0203F270 BowanFx_DeletingDestruct   # vtable 0x020BB680[1]
+arm9 0203F2E0 BowanFx_Update             # vtable 0x020BB680[2]: BowanFx_StepAnim
+arm9 0203F31C BowanFx_Draw               # vtable 0x020BB680[3]
+arm9 0203F37C BowanFx_StepAnim           # (fx, anim, &done, loop, [sp] step, end frame): func_020466FC; at the end without loop: done = 1, frame = end
+arm9 0203F858 BowanFx_Create             # (pos, kind): BowanFx (0x88) and EventFx kind 6 (0x9C) at pos + 0x800 y; ChanceSub_UpdateMove0F
+arm9 0203F8D8 BowanFx_Remove             # func_02042D38(0x0219F900, [0x0219F5F0+0x2C8])
+arm9 0203F3C8 EventFx_Create             # (pos, kind): Mem_AllocRounded(0x9C), EventFx_Init; ChanceEvt_AreaPriceChange, Player_GiveDokodemoCard ...
+arm9 0203F404 EventFx_Init               # vtable 0x020BB668; model 0x020BB470[kind], up to 4 anims 0x020BB490[kind] (0xA8 = none); kinds 3/4 stream 0x16 (Snd_PlayStrmDuckSubBgm), 5 stream 0x15, ...
+arm9 0203F5D0 EventFx_Destruct           # vtable 0x020BB668[0]
+arm9 0203F64C EventFx_DeletingDestruct   # vtable 0x020BB668[1]
+arm9 0203F6D0 EventFx_Update             # vtable 0x020BB668[2]: EventFx_StepAnim per anim (speed by kind); kinds 3/4 also wait for Snd_UpdateStrmDuck
+arm9 0203F7B8 EventFx_Draw               # vtable 0x020BB668[3]
+arm9 0203F818 EventFx_StepAnim           # (fx, anim, loop, step, [sp] end frame): func_020466FC; at the end without loop: frame = end
+arm9 0203F8F8 SquareFx_Create            # (square): Mem_AllocRounded(0x78), SquareFx_Init; MovePhase_Update, Map02_Update, Map08_Update
+arm9 0203F92C SquareFx_Init              # vtable 0x020BB650; at square +0x10/+0x12 << 10; ModelVram eff resources (+0x18 model, +0x10/+0x14 anims); 0x0219F5F0+0x2CC += 1
+arm9 0203FA34 SquareFx_Destruct          # vtable 0x020BB650[0]
+arm9 0203FAA4 SquareFx_DeletingDestruct  # vtable 0x020BB650[1]
+arm9 0203FB1C SquareFx_Update            # vtable 0x020BB650[2]
+arm9 0203FB4C SquareFx_Draw              # vtable 0x020BB650[3]
+arm9 0203FBF4 ShopPriceFx_Init           # vtable 0x020BB638; BoardFx_ShopPriceUpDown (0x78-byte task)
+arm9 0203FD30 ShopPriceFx_Destruct       # vtable 0x020BB638[0]
+arm9 0203FDA4 ShopPriceFx_DeletingDestruct  # vtable 0x020BB638[1]
+arm9 0203FE20 ShopPriceFx_Update         # vtable 0x020BB638[2]
+arm9 0203FE50 ShopPriceFx_Draw           # vtable 0x020BB638[3]
+arm9 0203FF00 ShopRankFx_Init            # vtable 0x020BB620; BoardFx_ShopRankUpDown (0x7C-byte task)
+arm9 02040080 ShopRankFx_Destruct        # vtable 0x020BB620[0]
+arm9 02040108 ShopRankFx_DeletingDestruct  # vtable 0x020BB620[1]
+arm9 02040198 ShopRankFx_Update          # vtable 0x020BB620[2]
+arm9 020401DC ShopRankFx_Draw            # vtable 0x020BB620[3]
+# --- task list (0x0219F900, NNS_FndList link +4; vt[0] destruct [1] delete [2] update (0=done) [3] draw; tag u16 +0xC)
+arm9 02042BAC Task_Destruct  # bx lr; slot [0] of base task vtables 0x020BB710/0x020BB760
+arm9 02042BB0 Task_Delete  # Mem_FreeThunk; slot [1] of base task vtables
+arm9 02042BC4 Task_DrawNothing  # bx lr; slot [3] of many task vtables
+arm9 02042BE4 TaskList_Init  # NNS_FndInitList(0x0219F900, 4)
+arm9 02042BF4 TaskList_DeleteAll  # calls vt[1] of every object then re-inits list
+arm9 02042C50 TaskList_Update  # calls vt[2]; on 0 removes object and calls vt[1]
+arm9 02042CD8 TaskList_Draw  # calls vt[3] of every object
+arm9 02042D18 TaskList_Add  # tail-calls func_02042D28 with tag 0; used by all effect Create funcs
+arm9 02042D28 TaskList_AddWithTag  # strh tag +0xC; NNS_FndAppendListObject
+arm9 02042D38 TaskList_Delete  # removes obj from list and calls vt[1]
+arm9 02042DA0 TaskList_DeleteByTag  # deletes every object whose +0xC tag matches
+# --- vram pool / static objects
+arm9 02042BC8 VramPool_Destruct  # vtable 0x020BB738 [0], set by static ctor func_020AF150 for ModelVram +0x20/+0x16C
+arm9 02042BD0 VramPool_Delete  # vtable 0x020BB738 [1]; Mem_Free
+arm9 02042BCC ModelVram_Destruct  # bx lr; registered via func_0202F928 for 0x0219F5FC in static ctor func_020AF150
+# --- board effects (vtable-based tasks)
+arm9 020402EC BoardFx_GetMarkAtPos  # like BoardFx_GetMark with square NULL; (pos, mark bit); SE_GET_MARK (SEQ 0x4C); caller ov00_func_021D37C0
+arm9 02040334 GetMarkFx_Init  # vtable 0x020BB608; eff model chosen by mark bit
+arm9 0204047C GetMarkFx_Destruct  # vtable 0x020BB608 [0]
+arm9 02040504 GetMarkFx_Delete  # vtable 0x020BB608 [1]
+arm9 02040594 GetMarkFx_Update  # vtable 0x020BB608 [2]; Square_SetFlags 0x80 at frame >= 5
+arm9 02040610 GetMarkFx_Draw  # vtable 0x020BB608 [3]
+arm9 02040680 BoardFx_GetMarks  # (pos, mark mask); mask 0xF uses eff model 0x35; SE_GET_MARK; caller ov00_func_021E5F00
+arm9 020406C4 GetMarksFx_Init  # vtable 0x020BB5F0
+arm9 02040810 GetMarksFx_Destruct  # vtable 0x020BB5F0 [0]
+arm9 02040880 GetMarksFx_Delete  # vtable 0x020BB5F0 [1]
+arm9 020408F8 GetMarksFx_Update  # vtable 0x020BB5F0 [2]
+arm9 02040940 GetMarksFx_Draw  # vtable 0x020BB5F0 [3]
+arm9 020409A0 BoardFx_ExtraChara  # (pos, kind) kind 0 SE_GET_MARK, kind 2 Snd_FadeBgmVolume + STRM 7 ME_OJAMA_BYE; callers ChanceEvt_PlaceExtraChara, func_0204F7BC
+arm9 020409DC ExtraCharaFx_Init  # vtable 0x020BB5D8
+arm9 02040AF0 ExtraCharaFx_Destruct  # vtable 0x020BB5D8 [0]
+arm9 02040B50 ExtraCharaFx_Delete  # vtable 0x020BB5D8 [1]
+arm9 02040BB8 ExtraCharaFx_Update  # vtable 0x020BB5D8 [2]
+arm9 02040BF4 ExtraCharaFx_Draw  # vtable 0x020BB5D8 [3]
+arm9 02040C54 BoardFx_LevelUp  # Snd_PlayStrm(ov00_func_021D7B9C = STRM 3/4 ME_DQ_LEVELUP/ME_MR_LEVELUP) at Player_GetSquare; caller Bank_LevelUpPrize
+arm9 02040C9C LevelUpFx_Init  # vtable 0x020BB5C0; eff model 0x18
+arm9 02040D7C LevelUpFx_Destruct  # vtable 0x020BB5C0 [0]
+arm9 02040DCC LevelUpFx_Delete  # vtable 0x020BB5C0 [1]
+arm9 02040E24 LevelUpFx_Update  # vtable 0x020BB5C0 [2]
+arm9 02040E54 LevelUpFx_Draw  # vtable 0x020BB5C0 [3]
+arm9 02040EB4 BoardFx_StockPriceUpDown  # (x, up) SE_STK_PRICE_UP/DOWN (SEQ 0x5B/0x5C); 0x1830 bytes; caller EtcKabukaPanel_Update
+arm9 02040F00 StockPriceFx_Init  # vtable 0x020BB5A8
+arm9 02041390 StockPriceFx_Destruct  # vtable 0x020BB5A8 [0]
+arm9 02041490 StockPriceFx_Delete  # vtable 0x020BB5A8 [1]
+arm9 02041598 StockPriceFx_Update  # vtable 0x020BB5A8 [2]
+arm9 020416EC StockPriceFx_Draw  # vtable 0x020BB5A8 [3]
+arm9 020417A4 BoardFx_SellShop  # (square) eff model 0x4A; callers BankSell_SellSquare, ChanceEvt_SellShopToBank
+arm9 020417D8 SellShopFx_Init  # vtable 0x020BB590
+arm9 020418B8 SellShopFx_Destruct  # vtable 0x020BB590 [0]
+arm9 02041908 SellShopFx_Delete  # vtable 0x020BB590 [1]
+arm9 02041960 SellShopFx_Update  # vtable 0x020BB590 [2]
+arm9 02041990 SellShopFx_Draw  # vtable 0x020BB590 [3]
+arm9 020419F0 Eff57Fx_Create  # (square, delay 0x1E/0); eff model 0x57; caller ov00_func_021E52DC
+arm9 02041A2C Eff57Fx_Init  # vtable 0x020BB578
+arm9 02041B14 Eff57Fx_Destruct  # vtable 0x020BB578 [0]
+arm9 02041B64 Eff57Fx_Delete  # vtable 0x020BB578 [1]
+arm9 02041BBC Eff57Fx_Update  # vtable 0x020BB578 [2]; SE_MASS_BARRIER (SEQ 0x53) after delay
+arm9 02041C1C Eff57Fx_Draw  # vtable 0x020BB578 [3]
+arm9 02041C9C Eff70Fx_Create  # 0x178 bytes; eff model 0x70 anim 0x71; optional RGB555 tint; callers WinnerPhase_UpdateShow, SceneEdLogo_Init, SceneResult_Init
+arm9 02041CE0 Eff70Fx_Init  # vtable 0x020BB560
+arm9 02041E2C Eff70Fx_Destruct  # vtable 0x020BB560 [0]
+arm9 02041E70 Eff70Fx_Delete  # vtable 0x020BB560 [1]
+arm9 02041EBC Eff70Fx_Update  # vtable 0x020BB560 [2]
+arm9 02041ED4 Eff70Fx_Draw  # vtable 0x020BB560 [3]
+arm9 02041F74 Eff70Fx_ApplyTint  # scales each material via NNS_G3dMdlSetMdlDiff/Amb
+arm9 0204203C MovePhaseFx_Create  # caller MovePhase_Begin; model from 0x020B7544[current player +0x188] (0x78-0x7B)
+arm9 02042070 MovePhaseFx_Init  # vtable 0x020BB548
+arm9 02042100 MovePhaseFx_Destruct  # vtable 0x020BB548 [0]
+arm9 02042140 MovePhaseFx_Delete  # vtable 0x020BB548 [1]
+arm9 02042188 MovePhaseFx_Update  # vtable 0x020BB548 [2]
+arm9 020421A0 MovePhaseFx_Draw  # vtable 0x020BB548 [3]; drawn at current player's square
+arm9 020422AC Eff9FFx_Create  # caller FlyToPlayerFx_Update; eff models 0x9F/0xA0/0xA1
+arm9 020422E0 Eff9FFx_Init  # vtable 0x020BB530
+arm9 02042388 Eff9FFx_Destruct  # vtable 0x020BB530 [0]
+arm9 020423D8 Eff9FFx_Delete  # vtable 0x020BB530 [1]
+arm9 02042430 Eff9FFx_Update  # vtable 0x020BB530 [2]
+arm9 02042460 Eff9FFx_Draw  # vtable 0x020BB530 [3]
+# --- tint fade task (vtable 0x020BB518, tag 1)
+arm9 020424C0 TintFade_Start  # calls func_020424D0 with replace=1
+arm9 020424D0 TintFade_StartEx  # (mask, RGB555, frames, replace); replace deletes tag-1 tasks; 0x100 bytes
+arm9 02042538 TintFade_Construct  # sets vtable 0x020BB518; board 0x02228CD8 +0x1AC |= 1
+arm9 02042570 TintFade_Destruct  # vtable 0x020BB518 [0]
+arm9 020425A0 TintFade_Delete  # vtable 0x020BB518 [1]
+arm9 020425E4 TintFade_Setup  # computes per-frame steps with hardware divider 0x04000280
+arm9 02042864 TintFade_Update  # vtable 0x020BB518 [2]; Chara_SetTint
+# --- district highlight task (vtable 0x020BB6F8)
+arm9 02042A30 DistrictFx_Create  # 0x1C bytes; callers Board_ShowAreaMonopoly, EtcKabukaPanel_Update
+arm9 02042A74 DistrictFx_Init  # func_020AEF88 sets square flag 0x40; TintFade_Start(0x180, 0x294A/0x7FFF)
+arm9 02042AF0 DistrictFx_Destruct  # vtable 0x020BB6F8 [0]; clears square flag 0x40
+arm9 02042B28 DistrictFx_Delete  # vtable 0x020BB6F8 [1]
+arm9 02042B68 DistrictFx_Update  # vtable 0x020BB6F8 [2]
+# --- palette animation task (vtable 0x020BB748)
+arm9 02042E48 PalAnimTask_Init  # script bytes; 0xF1 loop, 0xF2 end
+arm9 02042EB8 PalAnimTask_Destruct  # vtable 0x020BB748 [0]
+arm9 02042EBC PalAnimTask_Delete  # vtable 0x020BB748 [1]
+arm9 02042ED0 PalAnimTask_Update  # vtable 0x020BB748 [2]
+arm9 02042F58 PalAnimTask_LoadFrame  # func_020332B8(src + size*frame, dst, size)
+# --- text canvas (0x021A0020)
+arm9 020434F8 TextCanvas_DrawUtf16Fixed  # TextCanvas_PutGlyph per UTF-16 char, stops below 0x20
+arm9 02043594 TextCanvas_DrawCodesFixed  # TextCanvas_PutGlyph(code - 0x80), stops below 0x80
+arm9 02043634 TextCanvas_DrawUtf16PropBg0  # proportional UTF-16; TextCanvas_Begin bg arg 1
+arm9 020436BC TextCanvas_DrawUtf16Prop  # proportional UTF-16; TextCanvas_Begin bg arg 0
+arm9 02043740 TextCanvas_DrawCodesPropBg0  # proportional codes; TextCanvas_Begin bg arg 1
+arm9 020437CC TextCanvas_DrawCodesProp  # proportional codes; TextCanvas_Begin bg arg 0
+arm9 02043854 TextCanvas_BeginResetPen  # TextCanvas_Begin then *[sp+8] = 0
+# --- text sprites
+arm9 02043D68 TextSprite_RenderNumber7Wide  # varargs entry; kind 3, sizes 5-6
+arm9 02043EE0 TextSprite_RenderNumber7  # varargs entry; TextCanvas_DrawNumber7
+arm9 0204403C TextSprite_RenderNumber8Wide  # varargs entry; kind 4
+arm9 020441B8 TextSprite_RenderNumber8  # varargs entry; TextCanvas_DrawNumber8
+arm9 02044318 TextSprite_RenderFixedWide  # TextCanvas_DrawUtf16Fixed
+arm9 02044478 TextSprite_RenderFixed  # TextCanvas_DrawUtf16Fixed
+arm9 020445B4 TextSprite_RenderPropBg0  # TextCanvas_DrawUtf16PropBg0
+arm9 020446F0 TextSprite_RenderProp  # flag 0x20, fill 0x33333333; TextCanvas_DrawUtf16Prop
+arm9 02044830 TextSprite_LoadTinyDigit  # reads font table +8 gFontDigitsTiny; kind 5
+arm9 02044998 Text_NextLine  # skips to after code 1 or to terminator
+# --- scroll list (0x80 bytes; InfoMy/KabuList)
+arm9 020454C0 ScrollList_Init  # 'CURM' cells 0xC/0xE/0xD; SpritePool_Alloc 3
+arm9 020456C4 ScrollList_Update  # per-frame update; caller InfoMy_Update
+arm9 020457B4 ScrollList_Draw  # draws cursor/bar sprites; caller InfoMy_Draw
+arm9 0204583C ScrollList_ScrollUp  # scroll offset -1
+arm9 02045898 ScrollList_ScrollDown  # scroll offset +1
+arm9 020458F8 ScrollList_CursorUp  # cursor -1
+arm9 02045920 ScrollList_CursorDown  # cursor +1
+arm9 0204595C ScrollList_AddHitRect  # registers touch rect
+arm9 020459B0 ScrollList_SetScroll  # sets scroll offset
+arm9 020459E8 ScrollList_CalcBarY  # scroll bar position via divider
+arm9 02045A5C ScrollList_SetCursor  # sets cursor index
+arm9 02045AB4 ScrollList_SetSpriteFlags  # ORs flags into its sprites
+arm9 02045AE8 ScrollList_ClearSpriteFlags  # clears flags on its sprites
+arm9 02045B20 ScrollList_SetPalette2  # sprite +0x12 = 2 or 0
+# --- BG map helpers
+arm9 02045CB4 BgMap_FillRect  # (value, dst, w, h); caller Chance_DrawBoard
+arm9 02045CF8 BgMap_ApplyPaletteToRect  # (palette, map, w, h): cell & 0xFFF | palette << 12, 32-cell rows; same code as ov00 BgMap_SetRectPalette; caller KabuList_DrawDistrict
+arm9 02045D58 BgMap_PutTileColumns  # writes tile n and n+1 one row below; caller KabuList_DrawList
+arm9 02045FD4 BgMap_ReplacePalette  # (map, bytes, old, new)
+arm9 02046014 Bg_SetBlendBrightness  # G2x_SetBlendBrightnessExt_ on 0x04000050, ev1 16 + b
+# --- BG scheduler (0x021A814C, vtable 0x020BB778)
+arm9 0204604C BgSched_Construct  # sets vtable 0x020BB778
+arm9 0204606C BgSched_Destruct  # vtable 0x020BB778 [0]
+arm9 02046070 BgSched_Delete  # vtable 0x020BB778 [1]
+arm9 02046084 BgSched_Clear  # clears pending main/sub entries
+arm9 0204609C BgSched_SetPending  # screen 1 main +4/+8, else sub +0xC/+0x10
+arm9 020460B8 BgSched_SetupNow  # calls setup object vt[0] immediately
+arm9 02046110 BgSched_Update  # caller SceneBoard_Callback8; vt[0] if pending then vt[1]
+# --- overlay / scene entry
+arm9 02046188 Overlay_Load  # FS_LoadOverlay(0, id)
+arm9 02046194 Overlay_ClearSlots  # clears 0x20 bytes at 0x021A8160
+arm9 020461B0 Overlay_LoadEntry  # table 0x020BB780 {slot, 0, overlay id, entry fn}; FS_UnloadOverlay of slot's old id
+arm9 02046224 Scene_EnterOverlayEntry  # stores entry/arg at 0x021A8178/0x021A817C; Scene_SetNext(5, func_02046260)
+arm9 02046260 OverlayScene_Init  # loads entry's overlay then calls entry fn(arg)
+# --- 3D setup / camera
+arm9 02046298 Gfx3d_Init  # NNS_G3dInit, exp heap 0x021A8188, tex manager, NNS_GfdInitFrmPlttVramManager
+arm9 02046338 Gfx3d_AllocTexLinear  # tex alloc fn ptr stored at 0x020BF9AC
+arm9 02046360 Gfx3d_FreeTexNop  # bx lr tex free fn
+arm9 02046368 Gfx3d_SetTexAllocPos  # caller SceneBoard_Init
+arm9 0204637C Gfx3d_ResetTexAlloc  # resets tex alloc position
+arm9 02046390 Gfx3d_GetTexAllocPos  # caller SceneBoard_Exit
+arm9 020463A4 Camera_ApplyPerspective  # Camera_UpdateEye + func_020463BC
+arm9 020463BC Camera_LoadPerspectiveAndLookAt  # func_02004C9C near 0x1000 far 0x190000, then lookAt as Camera_Apply
+# --- G3D resources / animations
+arm9 02046498 G3dRes_LoadFile  # File_LoadToHeapAligned 0x10 + func_02062290
+arm9 020464B4 G3dRes_LoadPackEntry  # pack entry variant of func_02046498
+arm9 02046518 G3dRes_LoadFileWithSetup  # func_02046498 then calls fn
+arm9 02046538 G3dRes_Free  # func_020624B0 + Mem_Free
+arm9 02046554 G3dRes_GetModel  # NNS_G3dGetMdlSet by index
+arm9 02046580 G3dRes_LoadTexAndPltt  # texture + palette VRAM load
+arm9 020465B0 G3dRes_TrimTexData  # func_02032398 resizes block down to TEX0 +0x14
+arm9 020465E0 File_LoadAligned16  # File_LoadToHeapAligned align 0x10
+arm9 020465F0 File_LoadPackEntryAligned16  # pack entry align 0x10
+arm9 02046650 Mem_FreeIfNotNull  # Mem_Free if r0 != 0
+arm9 02046664 G3dAnm_Create  # NNS_G3dAllocAnmObj from 0x021A8188 + AnmObjInit
+arm9 020466D0 G3dAnm_Free  # frees anm obj
+arm9 020466FC AnmObj_StepWrap  # advances frame; returns 1 and resets at end
+arm9 0204672C AnmObj_StepClamp  # advances frame; clamps at end
+# --- sprite pool / VRAM marks (0x021B8120/0x021B9120)
+arm9 0204EEE8 SpritePool_Init  # (engines, main VRAM size, sub VRAM size)
+arm9 0204EF94 SpritePool_Reset  # resets pool state
+arm9 0204F068 SpritePool_PopMark  # restores saved allocation mark
+arm9 0204F178 SpritePool_PushMark  # saves allocation mark
+arm9 0204F218 SpritePool_AddReleaseCallback  # registers callback run on pop
+arm9 0204F2EC SpritePool_AllocVram  # allocates OBJ VRAM offset
+arm9 0204F324 SpriteMark_Init  # callers *_Init
+arm9 0204F33C SpriteMark_Push  # callers *_Begin
+arm9 0204F36C SpriteMark_SetActive  # sets active flag
+arm9 0204F378 SpriteMark_Pop  # callers *_Close
+arm9 0204F39C SpriteMark_OnRelease  # release callback
+# --- extra characters (0x021BB40C, 3 x 0x2D8, vtable 0x020BD740)
+arm9 0204F3A8 ExtraChara_Construct  # Player_Construct; +0x180/+0x184 = 1, +0x188 = 4
+arm9 0204F3DC ExtraChara_Init  # caller Board_InitPlayers; PlayerCtl_Construct 0xE00
+arm9 0204F494 ExtraChara_SaveState  # tag 2; caller SuspendData_StartWrite
+arm9 0204F4D4 ExtraChara_LoadState  # suspend data read counterpart
+arm9 0204F518 ExtraChara_Place  # Game_InsertIntoTurnOrder
+arm9 0204F660 Debug_Printf  # empty varargs; called with format strings like "Start No[%d]\n"
+arm9 0204F66C ExtraChara_Remove  # +0x1BE = 0xFF; Game_RemoveFromTurnOrder
+arm9 0204F6A4 ExtraChara_CenterOnSquare  # vtable 0x020BD740 [0]; Player_CenterOnSquareAndSaveAssets
+arm9 0204F6D0 ExtraChara_OffsetOnSquare  # vtable 0x020BD740 [1]
+arm9 0204F6EC ExtraChara_CheckEnd  # caller Board_ReadStateKeys
+arm9 0204F790 ExtraChara_SubRemaining  # +0x2D0 -= n; caller MovePhase_SetState
+arm9 0204F7BC ExtraChara_BeginExit  # BoardFx_ExtraChara kind 2; motion 0x29
+arm9 0204F810 ExtraChara_UpdateExit  # waits for stream, Snd_FadeBgmVolume, motion 0x28, ExtraChara_Remove
+# --- board map object (base vtable 0x020BD7B4; map overlays override slots)
+arm9 0204F864 BoardMapObj_Create  # vtable per map id 0-14; 0x66C bytes
+arm9 0204FA6C BoardMapObj_Init  # calls vt+0x14 and vt+0x2C
+arm9 0204FAE8 BoardMapObj_InitModels  # light setup, vt+0x18; caller Board_Init
+arm9 0204FB68 BoardMapObj_DefaultInitModels  # base vtable 0x020BD7B4 +0x18
+arm9 0204FB6C BoardMapObj_LoadTextures  # calls vt+0x28
+arm9 0204FBA8 BoardMapObj_DefaultLoadTextures  # base vtable +0x28
+arm9 0204FBAC BoardMapObj_Free  # calls vt+0x1C
+arm9 0204FBF4 BoardMapObj_DefaultFreeModels  # base vtable +0x1C
+arm9 0204FBF8 BoardMapObj_Update  # calls vt+0x20
+arm9 0204FC0C BoardMapObj_DefaultUpdate  # base vtable +0x20
+arm9 0204FC10 BoardMapObj_Draw  # calls vt+0x24
+arm9 0204FCB8 BoardMapObj_DefaultDraw  # base vtable +0x24
+arm9 0204FCBC BoardMapObj_StartSquareMove  # called from ov12 map code
+arm9 0204FDC8 BoardMapObj_UpdateSquareMove  # ov10/12/15; re-places players and extra charas, frees after 0x80 frames
+arm9 0204FF68 BoardMapObj_ScaleColour  # RGB scale helper for SetTint
+arm9 0204FFA4 BoardMapObj_SplitColour  # splits RGB555 into components
+arm9 0204FFC8 BoardMapObj_SetSquareBytes  # 3-byte entries -> square +9/+0x20
+arm9 0205001C BoardMapObj_CopyNeighbors  # copies square neighbor table
+arm9 02050064 BoardMapObj_LoadModel  # loads map model resource
+arm9 02050090 BoardMapObj_LoadMapDataEntry  # "/map/map_data.bin"
+arm9 020500AC BoardMapObj_InitRenderObj  # render obj init for map model
+arm9 020500DC BoardMapObj_DrawModel  # draws map model
+arm9 02050150 BoardMapObj_DrawModelRot  # rotated draw; caller Map04_Draw
+arm9 020501BC BoardMapObj_FreeAnim  # frees anim obj
+arm9 020501DC BoardMapObj_RemoveAnim  # removes anim from render obj
+arm9 02050210 BoardMapObj_LoadAnim  # creates anim obj
+arm9 02050254 BoardMapObj_AddAnim  # adds anim to render obj
+arm9 02050290 BoardMapObj_LoadAnimFile  # index < 0x66
+arm9 020502B4 BoardMapObj_StepAnim  # advances anim frame
+arm9 020502EC BoardMapObj_SetAnimFrame  # sets anim frame
+arm9 0205031C BoardMapObj_BuildStepTables  # vt+0x2C; debug "Start No[%d]\n", "\nbankDis=[%d]"
+arm9 02050468 BoardMapObj_GetNeighbor  # vt+0x30
+arm9 02050490 BoardMapObj_GetExitMask  # returns neighbor exit mask
+arm9 020505E8 BoardMapObj_CheckEnterSquare  # vt+0x40; type 0x12 re-dispatches; ov12 overrides
+arm9 02050610 BoardMapObj_GetNeighborNoClamp  # vt+0x34
+arm9 02050630 BoardMapObj_StepsToSquareType  # vt+0x38; visited table 0x021B9F44; type 0x14 counts as 9
+arm9 020508B4 BoardMapObj_SearchShopPaymentAbove  # vt+0x3C
+arm9 02050A58 BoardMapObj_GetBankSteps  # returns byte +4
+arm9 02050A94 BoardMapObj_GetStepsToType  # returns byte +8+n
+arm9 02050AD8 BoardMapObj_GetSquareByte8Flag  # byte +5; caller Ai_ChooseDestSquare
+arm9 02050B20 BoardMapObj_DefaultVt0C  # bx lr; base vtable +0x0C
+arm9 02050B24 BoardMapObj_DefaultVt10  # returns 0; base vtable +0x10
+# --- message files / control codes (table 0x020B84A4)
+arm9 02050D40 MsgFile_Destruct  # vtable 0x020BE520 [0]; FS_CloseFile(+4); stack object in Msg_LoadString
+arm9 020519A0 MsgFile_Delete  # vtable 0x020BE520 [1]
+arm9 02051064 MsgCC11_InsertDiceValue  # value at 0x022281C0 +0x20
+arm9 02051360 MsgCC23_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020513BC MsgCC25_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020513E4 MsgCC26_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 02051444 MsgCC28_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 0205146C MsgCC29_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 02051494 MsgCC2A_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020514BC MsgCC2B_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020514E4 MsgCC2C_InsertArgDecimal  # codes 0x2C/0x34; next va_arg -> Msg_AppendDecimal
+arm9 0205150C MsgCC2D_InsertSquareKindName  # table 0x020B69B0
+arm9 02051540 MsgCC2E_InsertFixedString  # UTF-16 at 0x020BD822
+arm9 02051558 MsgCC2F_InsertArgDecimal  # codes 0x2F-0x32; next va_arg -> Msg_AppendDecimal
+arm9 02051580 MsgCC33_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020515A8 MsgCC35_InsertFixedString  # UTF-16 at 0x020BD82A
+arm9 020515C0 MsgCC36_InsertMapName  # 0x021BA780 map header +4
+arm9 020515F4 MsgCC38_InsertBoardValue12C  # board value +0x12C
+arm9 02051610 MsgCC39_InsertString021BBC94  # string at 0x021BBC94
+arm9 02051638 MsgCC3E_Param  # handler for code 0x3E
+arm9 0205163C MsgCC3F_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 02051664 MsgCC40_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020516C0 MsgCC42_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020516E8 MsgCC43_InsertTableString  # table 0x020B81B0
+arm9 0205171C MsgCC18_InsertArgDecimal  # codes 0x18/0x19/0x1C; next va_arg -> Msg_AppendDecimal
+arm9 02051744 MsgCC44_InsertMode14CharaName  # 0x0222BEE0 +4 -> player/extra chara +0x164
+arm9 02051794 MsgCC45_InsertTableString  # table 0x020B81BC, arg & ~0x8000
+arm9 020517CC MsgCC46_InsertArgDecimal  # next va_arg -> Msg_AppendDecimal
+arm9 020517F4 MsgCC47_InsertArgString  # next va_arg string
+arm9 02051828 MsgCC4A_Keep  # writes code 0x4A back to output
+arm9 02051834 MsgCC4C_InsertArgDecimal  # codes 0x4C-0x50; next va_arg -> Msg_AppendDecimal
+arm9 0205185C MsgCC49_Insert12DigitNumber  # "%012lld", 3 groups of 4 with separator 0x020BE43A
+arm9 02051948 Msg_CalcExpandedLength  # table 0x020B7F80; Msg_ExpandControlCodes allocs result*2
+# --- text box / message panel / palette anim
+arm9 020519FC TextBox_Delete  # vtable 0x020BECC0 [1]
+arm9 02051B38 TextBox_Draw  # callers include Result_DrawTourUnlock and ov00 panel draws
+arm9 02051E8C TextBox_PrintUtf16f  # varargs; Utf16_Vsnprintf, TextBox_SetPosAndColours, TextCanvas_DrawUtf16PropBg0
+arm9 020520F4 TextBox_UpdateTyping  # 3 chars/frame, SE_MESSAGE (SEQ 0x92), codes 1/0x48/0x4A
+arm9 02052204 TextBox_BeginLine  # starts new line; caller TextBox_UpdateTyping
+arm9 020522E0 TextBox_Close  # caller BoardCmd_CloseTextBox
+arm9 020522F4 TextBox_GetBottomRightFx  # caller BoardCmd_PrintMsg
+arm9 02052330 TextBox_ShowPageMarker  # enables page marker
+arm9 02052354 TextBox_DrawPageMarker  # draws page marker
+arm9 020523C4 TextBox_ShowEndMarker  # enables end marker
+arm9 020523E8 TextBox_DrawEndMarker  # 6-frame cycle, table 0x020B861C
+arm9 0205264C MsgPanel_Draw  # caller MsgWin_Draw
+arm9 0205287C MsgPanel_ReadChoice  # keys 0x20/0x10 set +0x1C 1/2, SE_CURSOR (SEQ 0x93); used by MsgWin_Update
+arm9 020528FC MsgPanel_IsTypingDone  # typing state check
+arm9 020529D0 PalAnim_Stop  # TaskList_Delete of state +0
+arm9 020529FC PalAnim_Free  # PalAnim_Stop + Mem_Free(+4)
+# --- OBJ font (0x021BA1F0)
+arm9 02052A24 ObjFont_Init  # clears 0x5C bytes at 0x021BA1F0; DISPCNT OBJ mapping masks +0x54/+0x58; Knce_CreateSingleCell
+arm9 02052F64 ObjFont_Load  # "/sys/obj/v64_12x16.knce", "/sys/obj/v128_12x16.knce" -> +0x44, "/sys/obj/v64_20x24.knce" -> +0x48
+arm9 02052FD8 ObjFont_LoadChars  # .knch via Knch_LoadToObjVram -> +0x4C/+0x50
+arm9 0205308C ObjFont_ReloadChars  # caller SceneBoard_LoadObjGfx
+arm9 020530A4 ObjFont_Free  # Mem_Free of each 0x021BA1F0 entry, cleared to 0
+arm9 020532F0 ObjFont_GetCellBySize  # '1216' -> +0x44 (12x16 knce), '2024' -> +0x48 (20x24 knce)
+arm9 02053328 ObjFont_GetCharsBySize  # '1216' -> +0x4C, '2024' -> +0x50 (knch from ObjFont_LoadChars)

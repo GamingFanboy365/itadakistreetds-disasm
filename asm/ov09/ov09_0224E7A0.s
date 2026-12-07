@@ -14,19 +14,19 @@ Map05_OnLoad: @ 0x0224E7A0
 	mov r2, #1
 	mov r7, r0
 	mov r4, r3
-	bl func_0204FFC8
+	bl BoardMapObj_SetSquareBytes
 	ldr r1, ov09_data_0224E7F8
 	mov r0, r7
 	mov r2, r5
 	mov r3, #0x28
-	bl func_0205001C
+	bl BoardMapObj_CopyNeighbors
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
 	bl MIi_CpuCopy32
 	mov r0, r6
 	mov r1, #1
-	bl func_02037C14
+	bl Map_CalcBounds
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov09_data_0224E7F4
 ov09_data_0224E7F4: @ 0x0224E7F4
@@ -55,7 +55,7 @@ Map05_InitModels: @ 0x0224E7FC
 	mov r0, r4
 	add r2, r4, #0x21c
 	mov r1, #0x2e
-	bl func_02050090
+	bl BoardMapObj_LoadMapDataEntry
 	add r6, r4, #0x34
 	mov r5, #0
 .L_0224E850:
@@ -63,7 +63,7 @@ Map05_InitModels: @ 0x0224E7FC
 	mov r0, r4
 	mov r2, r5
 	mov r3, r6
-	bl func_020500AC
+	bl BoardMapObj_InitRenderObj
 	add r5, r5, #1
 	cmp r5, #5
 	add r6, r6, #0x54
@@ -74,35 +74,35 @@ Map05_InitModels: @ 0x0224E7FC
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x1e8
-	bl func_0204FFA4
+	bl BoardMapObj_SplitColour
 	add ip, r4, #0x1d8
 	mov r0, r4
 	add r1, r4, #0x88
 	add r3, r4, #0x220
 	mov r2, #0x2f
 	str ip, [sp]
-	bl func_02050210
+	bl BoardMapObj_LoadAnim
 	add r0, r4, #0x1dc
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0xdc
 	mov r2, #0x30
 	add r3, r4, #0x224
-	bl func_02050210
+	bl BoardMapObj_LoadAnim
 	add r0, r4, #0x1e0
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0x130
 	mov r2, #0x31
 	add r3, r4, #0x228
-	bl func_02050210
+	bl BoardMapObj_LoadAnim
 	add r0, r4, #0x1e4
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0x184
 	mov r2, #0x32
 	add r3, r4, #0x22c
-	bl func_02050210
+	bl BoardMapObj_LoadAnim
 	mov r0, r4
 	bl ov09_func_0224EAE8
 	add sp, sp, #4
@@ -122,7 +122,7 @@ Map05_LoadTextures: @ 0x0224E918
 .L_0224E924:
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x21c]
-	bl func_02046580
+	bl G3dRes_LoadTexAndPltt
 	add r4, r4, #1
 	cmp r4, #1
 	blo .L_0224E924
@@ -135,28 +135,28 @@ Map05_FreeModels: @ 0x0224E940
 	add r1, r6, #0x88
 	add r2, r6, #0x1d8
 	add r3, r6, #0x220
-	bl func_020501BC
+	bl BoardMapObj_FreeAnim
 	mov r0, r6
 	add r1, r6, #0xdc
 	add r2, r6, #0x1dc
 	add r3, r6, #0x224
-	bl func_020501BC
+	bl BoardMapObj_FreeAnim
 	mov r0, r6
 	add r1, r6, #0x130
 	add r2, r6, #0x1e0
 	add r3, r6, #0x228
-	bl func_020501BC
+	bl BoardMapObj_FreeAnim
 	mov r0, r6
 	add r1, r6, #0x184
 	add r2, r6, #0x1e4
 	add r3, r6, #0x22c
-	bl func_020501BC
+	bl BoardMapObj_FreeAnim
 	mov r5, #0
 	mov r4, r5
 .L_0224E99C:
 	add r0, r6, r5, lsl #2
 	ldr r0, [r0, #0x21c]
-	bl func_02046538
+	bl G3dRes_Free
 	add r0, r6, r5, lsl #2
 	add r5, r5, #1
 	str r4, [r0, #0x21c]
@@ -170,19 +170,19 @@ Map05_Update: @ 0x0224E9C0
 	mov r4, r0
 	ldr r1, [r4, #0x1d8]
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	ldr r1, [r4, #0x1dc]
 	mov r0, r4
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	ldr r1, [r4, #0x1e0]
 	mov r0, r4
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	ldr r1, [r4, #0x1e4]
 	mov r0, r4
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	mov r0, r4
 	bl ov09_func_0224EB18
 	pop {r4, pc}
@@ -194,19 +194,19 @@ Map05_Draw: @ 0x0224EA10
 	mov r4, r0
 	add r1, r4, #0x34
 	add r2, r4, #0x14
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	mov r0, r4
 	add r1, r4, #0xdc
 	add r2, r4, #0x14
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	mov r0, r4
 	add r1, r4, #0x130
 	add r2, r4, #0x14
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	mov r0, r4
 	add r1, r4, #0x184
 	add r2, r4, #0x14
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	ldr r1, [r4, #0x210]
 	mov r0, r4
 	add r1, r1, #0x23000
@@ -219,7 +219,7 @@ Map05_Draw: @ 0x0224EA10
 	add r2, sp, #0
 	add r3, r3, #0x90000
 	str r3, [sp, #8]
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
@@ -238,7 +238,7 @@ Map05_SetTint: @ 0x0224EA94
 	mov r3, r7
 	str r6, [sp]
 	add r1, sb, #0x1e8
-	bl func_0204FF68
+	bl BoardMapObj_ScaleColour
 	mov r1, r0
 	ldr r0, [r5, #0x38]
 	bl NNS_G3dMdlSetMdlAmbAll
@@ -271,7 +271,7 @@ ov09_func_0224EB18: @ 0x0224EB18
 	ldr r1, [r4, #0x218]
 	ldr r2, [r4, #0x1f4]
 	ldr r3, [r4, #0x1f8]
-	bl func_02033000
+	bl Util_DistSq2D
 	cmp r0, #0x64000
 	bgt .L_0224EB68
 	ldr r0, [r4, #0x1fc]

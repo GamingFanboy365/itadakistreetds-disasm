@@ -15,13 +15,13 @@ The ROM is rebuilt byte-for-byte from the assembly sources in `asm/`.
 ## Progress
 
 <!-- progress:start -->
-### Overall: **73.1%** `███████████████░░░░░`
+### Overall: **75.1%** `███████████████░░░░░`
 
 | Track | Weight | Progress | Detail |
 |---|---:|---|---|
 | Matching build (ROM rebuilt byte-identical from asm) | 20% | `██████████` 100.0% | 26 / 26 modules |
 | Code/data separation (bytes classified as code or labelled data) | 10% | `████████░░` 83.7% | 83.7% of 2338808 code-module bytes decoded as instructions (rest is data/pools) |
-| Functions named / documented | 40% | `███████░░░` 65.8% | 6789 / 10316 functions |
+| Functions named / documented | 40% | `███████░░░` 70.8% | 7299 / 10316 functions |
 | File formats documented | 15% | `███████░░░` 68.4% | 6 / 12 custom formats (+7 standard Nitro formats) |
 | Translation tooling milestones | 15% | `█████░░░░░` 54.5% | 6 / 11 milestones |
 

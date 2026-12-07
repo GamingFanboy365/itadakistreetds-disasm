@@ -21,7 +21,7 @@ ov00_func_021FA498: @ 0x021FA498
 	mov r2, #0x6c000
 	mov r3, #0x32000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov00_data_021FA4DC
@@ -206,7 +206,7 @@ ov00_func_021FA6EC: @ 0x021FA6EC
 	strb ip, [sp, #3]
 	strb r3, [sp, #4]
 	strb r1, [sp, #5]
-	bl func_02032F8C
+	bl Util_CountDigits
 	add r2, sp, #0
 	ldrb r2, [r2, r0]
 	mov r1, #0
@@ -216,7 +216,7 @@ ov00_func_021FA6EC: @ 0x021FA6EC
 	ldr r2, [r4]
 	bl TextSprite_SetValue
 	ldr r0, [r4, #0x2c]
-	bl func_02032F8C
+	bl Util_CountDigits
 	add r1, sp, #0
 	ldrb r3, [r1, r0]
 	sub r2, r0, #5
@@ -250,7 +250,7 @@ ov00_func_021FA790: @ 0x021FA790
 	mov r3, #0x3a000
 	lsl r2, r2, #0xc
 	add r2, r2, #0x54000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0xd8]
 	mov r0, #1
 	str r1, [sp]
@@ -259,7 +259,7 @@ ov00_func_021FA790: @ 0x021FA790
 	mov r3, #0x3a000
 	lsl r2, r2, #0xc
 	add r2, r2, #0x87000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov00_data_021FA800
@@ -416,7 +416,7 @@ Invest_UpdateApply: @ 0x021FA8DC
 	strh r0, [r4, #0x1c]
 	pop {r4, pc}
 .L_021FA9E0:
-	bl func_0204F378
+	bl SpriteMark_Pop
 	ldr r0, ov00_data_021FAA38
 	mov r1, #1
 	bl NotEnoughMoney_Begin
@@ -1144,7 +1144,7 @@ MoveAnywhereFx_Create: @ 0x021FB210
 	mov r1, r0
 .L_021FB23C:
 	ldr r0, ov00_data_021FB248
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FB248
 ov00_data_021FB248: @ 0x021FB248
@@ -1176,7 +1176,7 @@ MoveAnywhereFx_Init: @ 0x021FB24C
 	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r5, #0xd4]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x7c
 	bl NNS_G3dRenderObjInit
@@ -1791,9 +1791,9 @@ BuyUnowned_Begin: @ 0x021FBABC
 	bl Board_SetMainDrawMode
 	mov r0, r5
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r0, r5
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	mov r0, r5
 	bl ov00_func_021FC200
 	cmp r0, #0
@@ -2171,7 +2171,7 @@ Board_OfferBuyUnownedShop: @ 0x021FBD84
 	b .L_021FBFA4
 .L_021FBF74:
 	mov r0, r5
-	bl func_0204F378
+	bl SpriteMark_Pop
 	ldr r0, ov00_data_021FBFB4
 	mov r1, #0
 	bl SquareSelectCam_End
@@ -2464,7 +2464,7 @@ BuildPhase_Begin: @ 0x021FC27C
 	mov r0, r5
 	str r2, [r1, #0x18]
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	bl BoardRes_AllocMiseIconSprite
 	str r0, [r5, #0x3c]
 	add r0, r5, #0x40
@@ -2481,7 +2481,7 @@ BuildPhase_Begin: @ 0x021FC27C
 	mov r3, #0
 	bl WinMoneyPanel_Open
 	mov r0, r5
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	mov r2, #0
 	ldr r1, ov00_data_021FC358
 	ldr r0, ov00_data_021FC35C
@@ -2930,7 +2930,7 @@ Build_PickShopType: @ 0x021FC598
 	str r2, [r1, #0x114]
 	bl WinMoneyPanel_Close
 	mov r0, r6
-	bl func_0204F378
+	bl SpriteMark_Pop
 	bl BoardRes_FreeMiseIcon
 .L_021FC8A8:
 	str r5, [r6, #0x14]
@@ -3264,14 +3264,14 @@ ov00_func_021FCC60: @ 0x021FCC60
 	mov r1, #0
 	mov r2, #0x72000
 	mov r3, #0x32000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr ip, [r4, #0x48]
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x6c000
 	mov r3, #0x52000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov00_data_021FCCC4
@@ -3340,7 +3340,7 @@ ov00_func_021FCD88: @ 0x021FCD88
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
-	bl func_0204F324
+	bl SpriteMark_Init
 	cmp r4, #0
 	bne .L_021FCDAC
 	mov r0, #0
@@ -3409,7 +3409,7 @@ ov00_func_021FCE1C: @ 0x021FCE1C
 	ldr r0, ov00_data_021FCE48
 	ldr r2, ov00_data_021FCE4C
 	mov r1, #2
-	bl func_0204609C
+	bl BgSched_SetPending
 	pop {r3, pc}
 	.global ov00_data_021FCE44
 ov00_data_021FCE44: @ 0x021FCE44
@@ -3430,7 +3430,7 @@ ov00_func_021FCE50: @ 0x021FCE50
 	ldr r1, ov00_data_021FCEAC
 	mov r0, #2
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	mov r0, #2
 	bl BoardRes_LoadObjChars
 	ldr r2, ov00_data_021FCEB0
@@ -3439,7 +3439,7 @@ ov00_func_021FCE50: @ 0x021FCE50
 	mov r1, #2
 	bic r3, r3, #3
 	strh r3, [r2, #4]
-	bl func_0204609C
+	bl BgSched_SetPending
 	ldr r0, ov00_data_021FCEB8
 	bl ov00_func_022081BC
 	ldr r0, ov00_data_021FCEBC
@@ -3489,7 +3489,7 @@ TakeoverMenu_Begin: @ 0x021FCED0
 	mov r0, r5
 	mov r1, #1
 	str r4, [r5, #0x18]
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r0, #0
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -3503,11 +3503,11 @@ TakeoverMenu_Begin: @ 0x021FCED0
 	mov r2, #1
 	bl TextSprite_SetString
 	mov r0, r5
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	ldr r0, ov00_data_021FCF68
 	ldr r1, ov00_data_021FCF6C
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	mov r0, r5
 	mov r1, #1
 	bl Menu_AskComputerTakeover
@@ -3615,7 +3615,7 @@ TakeoverMenu_Update: @ 0x021FCFE0
 	str r2, [r1]
 	ldr r0, [r4, #0x18]
 	mov r1, r2
-	bl func_02038334
+	bl Player_SetComputerControlled
 	ldr r1, [r4, #0x18]
 	ldr r0, [r1, #0x1cc]
 	bic r0, r0, #8
@@ -3654,7 +3654,7 @@ TakeoverMenu_Draw: @ 0x021FD0CC
 	mov r2, #0x60000
 	mov r3, #0x6b000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, pc}
 
 	arm_func_start Menu_AskComputerTakeover
@@ -3725,11 +3725,11 @@ Menu_AskComputerTakeover: @ 0x021FD104
 	ldr r0, ov00_data_021FD1F4
 	bl ButtonList_Reset
 	mov r0, r5
-	bl func_0204F378
+	bl SpriteMark_Pop
 	ldr r0, ov00_data_021FD204
 	mov r2, #8
 	add r1, r0, #0x7e00
-	bl func_020424C0
+	bl TintFade_Start
 .L_021FD1EC:
 	str r4, [r5, #0x14]
 	pop {r3, r4, r5, pc}
@@ -3774,7 +3774,7 @@ ReliefFx_Create: @ 0x021FD208
 	ldr r2, ov00_data_021FD264
 	ldr r0, ov00_data_021FD268
 	str r1, [r2, #0x64]
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, pc}
 	.global ov00_data_021FD264
 ov00_data_021FD264: @ 0x021FD264
@@ -3886,13 +3886,13 @@ ReliefFx_Init: @ 0x021FD2AC
 	str r0, [r4, #0xe4]
 	ldr r0, [r4, #0xe0]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x34
 	bl NNS_G3dRenderObjInit
 	ldr r0, [r4, #0xe4]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x88
 	bl NNS_G3dRenderObjInit
@@ -4019,7 +4019,7 @@ ReliefFx_Reload: @ 0x021FD508
 	bl ModelVram_LoadModelFile
 	mov r1, #0
 	str r0, [r5, #0xe4]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x88
 	bl NNS_G3dRenderObjInit
@@ -4035,7 +4035,7 @@ ReliefFx_Update: @ 0x021FD574
 	mov r4, r0
 	ldr r0, [r4, #0xdc]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x10]
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
@@ -4356,7 +4356,7 @@ Options_Begin: @ 0x021FD954
 	str r0, [r4, #0x88]
 	mov r0, r4
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov ip, #0
 	mov r1, #1
 	str ip, [sp]
@@ -4406,11 +4406,11 @@ Options_Begin: @ 0x021FD954
 	mov r2, #0x10
 	bl TextSprite_SetString
 	mov r0, r4
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	ldr r0, ov00_data_021FDAC4
 	ldr r1, ov00_data_021FDAC8
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	mov r0, r4
 	mov r1, #1
 	bl Options_ShowSetOrCancelled
@@ -4620,13 +4620,13 @@ Options_ShowSetOrCancelled: @ 0x021FDBD8
 	ldr r0, ov00_data_021FDD24
 	bl ButtonList_Reset
 	mov r0, r5
-	bl func_0204F378
+	bl SpriteMark_Pop
 	mov r0, r5
 	bl Options_FreeFile
 	ldr r0, ov00_data_021FDD28
 	mov r2, #8
 	add r1, r0, #0x7e00
-	bl func_020424C0
+	bl TintFade_Start
 .L_021FDD0C:
 	str r4, [r5, #0x14]
 	pop {r3, r4, r5, pc}
@@ -4908,28 +4908,28 @@ Options_DrawWindow: @ 0x021FE068
 	mov r1, #0
 	mov r2, #0x62000
 	mov r3, #0x13000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x54]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x6000
 	mov r3, #0x32000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x68]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x6000
 	mov r3, #0x4a000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x7c]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x6000
 	mov r3, #0x62000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov00_data_021FE100
@@ -5241,13 +5241,13 @@ Mode14Obj_Begin: @ 0x021FE4E0
 	ldr r1, [r7, #0x7c]
 	ldr r2, [r7, #0x84]
 	ldr r3, [r7, #0x88]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r1, [r7, #0x7c]
 	mvn r0, #0
 	cmp r1, r0
 	bne .L_021FE570
 	ldr r0, ov00_data_021FE738
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #7
 	str r0, [r7]
 	b .L_021FE6F8
@@ -5276,7 +5276,7 @@ Mode14Obj_Begin: @ 0x021FE4E0
 	ldr r1, ov00_data_021FE740
 	mov r0, #0x180
 	mov r2, #8
-	bl func_020424C0
+	bl TintFade_Start
 	ldr sb, ov00_data_021FE740
 	mov sl, #1
 	mov r8, #8
@@ -5289,7 +5289,7 @@ Mode14Obj_Begin: @ 0x021FE4E0
 	mov r1, sb
 	mov r2, r8
 	mov r3, r5
-	bl func_020424D0
+	bl TintFade_StartEx
 .L_021FE604:
 	add r4, r4, #1
 	cmp r4, #4
@@ -5308,7 +5308,7 @@ Mode14Obj_Begin: @ 0x021FE4E0
 	mov r1, sl
 	mov r2, sb
 	mov r3, r8
-	bl func_020424D0
+	bl TintFade_StartEx
 .L_021FE648:
 	add r5, r5, #1
 	cmp r5, #3
@@ -5319,7 +5319,7 @@ Mode14Obj_Begin: @ 0x021FE4E0
 	rsb r1, r1, #0x8000
 	mov r2, #8
 	mov r3, #0
-	bl func_020424D0
+	bl TintFade_StartEx
 	ldr r0, [r7]
 	mov r1, #0
 	cmp r0, #0
@@ -5531,14 +5531,14 @@ Mode14Obj_Update: @ 0x021FE83C
 	ldr r1, ov00_data_021FEA10
 	mov r2, #8
 	mov r3, #0
-	bl func_020424D0
+	bl TintFade_StartEx
 	mov r2, #1
 	ldr r0, [r4, #0x88]
 	rsb r1, r2, #0x8000
 	lsl r0, r2, r0
 	mov r2, #8
 	mov r3, #0
-	bl func_020424D0
+	bl TintFade_StartEx
 	mov r0, #5
 	str r0, [r4]
 	b .L_021FEA04
@@ -5575,7 +5575,7 @@ Mode14Obj_Update: @ 0x021FE83C
 	ldr r0, ov00_data_021FEA14
 	mov r2, #8
 	add r1, r0, #0x7e00
-	bl func_020424C0
+	bl TintFade_Start
 	mov r3, r4
 	mov r2, #0
 	mov r0, #0x1000
@@ -5788,7 +5788,7 @@ Mode14Obj_Draw: @ 0x021FEA18
 	bl NNS_G3dGlbFlushP
 	bl NNS_G3dGeFlushBuffer
 	ldr r0, ov00_data_021FED30
-	bl func_02051B38
+	bl TextBox_Draw
 	add sp, sp, #0x114
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov00_data_021FECFC
@@ -5839,7 +5839,7 @@ ov00_func_021FED34: @ 0x021FED34
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, ov00_data_021FED50
-	bl func_020522E0
+	bl TextBox_Close
 	mov r0, r4
 	bl ov00_func_021FE4C0
 	pop {r4, pc}
@@ -5988,7 +5988,7 @@ Mode14Obj_PrintTalkMsg: @ 0x021FEEAC
 	ldr r1, [r6, #0x80]
 	ldr r2, [r6, #0x7c]
 	ldr r0, ov00_data_021FF02C
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r2, [r4, #8]
 	ldr r3, [r4, #0x188]
 	cmp r2, #0xb
@@ -6050,7 +6050,7 @@ Mode14Obj_PrintTalkMsg: @ 0x021FEEAC
 	bl ModelVram_LoadModelEntry
 	mov r1, r5
 	str r0, [r6, #0x8c]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r6, #0xc
 	bl NNS_G3dRenderObjInit
@@ -6365,7 +6365,7 @@ BoardMsg_Draw: @ 0x021FF3B4
 	ldr r2, [r4, #0x14]
 	ldr r3, [r4, #0x20]
 	add r1, r1, #0x42
-	bl func_02045D58
+	bl BgMap_PutTileColumns
 	ldr r0, [r4, #0x40]
 	cmp r0, #0
 	addeq sp, sp, #8
@@ -8606,7 +8606,7 @@ BoardMsg_DrawText: @ 0x022010C4
 	mov r2, r5
 	add r1, r1, #0x100
 	mov r4, r0
-	bl func_020332A8
+	bl CopyQueue_Add32
 	ldr r0, ov00_data_02201248
 	mov r2, r5
 	mov r1, r4
@@ -8631,7 +8631,7 @@ BoardMsg_DrawText: @ 0x022010C4
 	mov r2, r5
 	mov r3, sb
 	str sl, [sp]
-	bl func_020436BC
+	bl TextCanvas_DrawUtf16Prop
 	ldrh r0, [r7]
 	add r4, r4, r6, lsl #6
 	cmp r0, #0x20
@@ -8668,7 +8668,7 @@ BoardMsg_DrawText: @ 0x022010C4
 	mov r2, r5
 	mov r3, sb
 	str sl, [sp]
-	bl func_020437CC
+	bl TextCanvas_DrawCodesProp
 	ldrh r0, [r7]
 	add r4, r4, r6, lsl #6
 	cmp r0, #0x80
@@ -8709,7 +8709,7 @@ BoardMsg_StartBlinkMarker: @ 0x0220124C
 	ldr r0, ov00_data_02201284
 	mov r3, #4
 	str r2, [sp]
-	bl func_020436BC
+	bl TextCanvas_DrawUtf16Prop
 	mov r0, #1
 	str r0, [r4, #0x40]
 	mov r0, #0
@@ -8763,7 +8763,7 @@ ov00_data_022012F8: @ 0x022012F8
 WinMoneyPanel_Init: @ 0x022012FC
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204F324
+	bl SpriteMark_Init
 	add r1, r4, #0x14
 	mov r0, #0
 	mov r2, #0x8c
@@ -8907,14 +8907,14 @@ WinMoneyPanel_Draw: @ 0x02201448
 	add r3, r5, #0x5000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #0x48]
 	add r2, r4, #0x6000
 	add r3, r5, #0xf000
 	str r0, [sp]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_02201570
 .L_02201520:
 	mov r0, #6
@@ -8928,14 +8928,14 @@ WinMoneyPanel_Draw: @ 0x02201448
 	sub r3, r5, #0xa000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r2, [r6, #0x34]
 	mov r0, #1
 	mov r1, r0
 	str r2, [sp]
 	add r2, r4, #0x2000
 	add r3, r5, #0x10000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r4, r4, #0xe000
 .L_02201570:
 	ldr r0, [r6, #0x60]
@@ -8944,28 +8944,28 @@ WinMoneyPanel_Draw: @ 0x02201448
 	add r3, r5, #0x5000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #0x78]
 	add r2, r4, #0x24000
 	str r0, [sp]
 	add r3, r5, #0xf000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #0x90]
 	add r2, r4, #0x19000
 	str r0, [sp]
 	add r3, r5, #0x15000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x54]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	add r2, r4, #0x1f000
 	add r3, r5, #0x5000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #0x54]
 	add r2, r4, #0x1f000
 	add r0, r0, #0x38
@@ -8973,7 +8973,7 @@ WinMoneyPanel_Draw: @ 0x02201448
 	add r3, r5, #0x10000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #0x10
 	pop {r4, r5, r6, pc}
 	.global ov00_data_02201608
@@ -8987,7 +8987,7 @@ ov00_data_0220160C: @ 0x0220160C
 WinMoneyPanel_Close: @ 0x02201610
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204F378
+	bl SpriteMark_Pop
 	mov r0, #0
 	str r0, [r4, #0x18]
 	pop {r4, pc}
@@ -9002,7 +9002,7 @@ WinMoneyPanel_CreateSprites: @ 0x02201628
 	addne sp, sp, #8
 	popne {r4, pc}
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	beq .L_0220167C
@@ -9122,7 +9122,7 @@ WinMoneyPanel_CreateSprites: @ 0x02201628
 	add r0, r0, #0x38
 	bl Sprite_SetCell
 	mov r0, r4
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	add sp, sp, #8
 	pop {r4, pc}
 	.global ov00_data_0220182C
@@ -9166,7 +9166,7 @@ ov00_func_02201894: @ 0x02201894
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_0204F324
+	bl SpriteMark_Init
 	str r6, [r7, #0x14]
 	ldr r1, [sp, #0x18]
 	str r4, [r7, #0x18]
@@ -9224,42 +9224,42 @@ ov00_func_02201914: @ 0x02201914
 	add r3, r5, #0x5000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x3c]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	add r2, r4, #0x6000
 	add r3, r5, #0xf000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x54]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	add r2, r4, #0x24000
 	add r3, r5, #0x5000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x68]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	add r2, r4, #0x24000
 	add r3, r5, #0xf000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x7c]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	add r2, r4, #0x19000
 	add r3, r5, #0x15000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x48]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	add r2, r4, #0x1f000
 	add r3, r5, #0x5000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #0x48]
 	add r2, r4, #0x1f000
 	add r0, r0, #0x38
@@ -9267,7 +9267,7 @@ ov00_func_02201914: @ 0x02201914
 	add r3, r5, #0x10000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.global ov00_data_02201A30
@@ -9297,7 +9297,7 @@ ov00_func_02201A44: @ 0x02201A44
 	mov r1, r2
 	add r2, ip, #0x3000
 	add r3, r3, #0x3000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, pc}
 
 	arm_func_start ov00_func_02201A74
@@ -9312,7 +9312,7 @@ ov00_func_02201A74: @ 0x02201A74
 	mov r1, r2
 	sub r2, ip, #0x1000
 	sub r3, r3, #0x1000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, pc}
 
 	arm_func_start ov00_func_02201AA4
@@ -9320,7 +9320,7 @@ ov00_func_02201AA4: @ 0x02201AA4
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	add r1, r4, #0x20
 	add r2, r4, #0x34
 	mov r0, #1
@@ -9389,7 +9389,7 @@ ov00_func_02201AA4: @ 0x02201AA4
 	strb r2, [r1, #0x13]
 	ldr r1, [r4, #0x48]
 	strb r2, [r1, #0x4b]
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	pop {r4, pc}
 	.global ov00_data_02201BCC
 ov00_data_02201BCC: @ 0x02201BCC
@@ -9454,7 +9454,7 @@ NumInput_Open: @ 0x02201C0C
 	mov r0, r7
 	mov r1, #1
 	str r2, [r7, #0x64]
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r0, #1
 	mov r1, #3
 	bl SpritePool_Alloc
@@ -9549,7 +9549,7 @@ NumInput_Open: @ 0x02201C0C
 	movne r1, #2
 	bl Sprite_StartAnim
 	mov r0, r7
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	mov r0, r7
 	mov r1, #0
 	bl NumInput_SetArrowCells
@@ -9595,7 +9595,7 @@ NumInput_ReadKeys: @ 0x02201E14
 	mov r1, #0x40
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032ACC
+	bl Pad_CursorInc
 	cmp r0, #0
 	movne r0, #2
 	strne r0, [r6]
@@ -9606,7 +9606,7 @@ NumInput_ReadKeys: @ 0x02201E14
 	mov r1, #0x80
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032A80
+	bl Pad_CursorDec
 	cmp r0, #0
 	movne r0, #3
 	strne r0, [r6]
@@ -9790,7 +9790,7 @@ NumInput_Draw: @ 0x022020B4
 	mov r3, r5
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x6c]
 	mov r0, #1
 	add r1, r1, #0x38
@@ -9798,7 +9798,7 @@ NumInput_Draw: @ 0x022020B4
 	mov r1, #0
 	add r2, r4, #0x3000
 	sub r3, r5, #0x9000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #0x6c]
 	add r2, r4, #0x3000
 	add r0, r0, #0x70
@@ -9806,7 +9806,7 @@ NumInput_Draw: @ 0x022020B4
 	add r3, r5, #0x1b000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 .L_02202198:
@@ -9838,7 +9838,7 @@ NumInput_Draw: @ 0x022020B4
 	mov r3, r5
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r6, #0x6c]
 	mov r0, #1
 	add r1, r1, #0x38
@@ -9846,7 +9846,7 @@ NumInput_Draw: @ 0x022020B4
 	mov r1, #0
 	add r2, r4, #0x6000
 	sub r3, r5, #0x9000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #0x6c]
 	add r2, r4, #0x6000
 	add r0, r0, #0x70
@@ -9854,7 +9854,7 @@ NumInput_Draw: @ 0x022020B4
 	add r3, r5, #0x21000
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.global ov00_data_02202254
@@ -10003,7 +10003,7 @@ NumInput_PlaySe: @ 0x022023D8
 EtcItadakiPanel_Init: @ 0x022023F4
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204F324
+	bl SpriteMark_Init
 	add r1, r4, #0x74
 	mov r0, #0
 	mov r2, #4
@@ -10051,7 +10051,7 @@ EtcItadakiPanel_Open: @ 0x02202438
 	str r0, [r4, #0x74]
 	mov r0, r4
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r2, #0
 	str r2, [sp]
 	add r0, r4, #0x20
@@ -10082,7 +10082,7 @@ EtcItadakiPanel_Open: @ 0x02202438
 	str r2, [sp, #4]
 	bl TextSprite_InitString
 	mov r0, r6
-	bl func_02032F8C
+	bl Util_CountDigits
 	mov r5, r0
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
@@ -10152,7 +10152,7 @@ EtcItadakiPanel_Open: @ 0x02202438
 	str r0, [r4, #0x70]
 .L_02202620:
 	mov r0, r4
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_02202630

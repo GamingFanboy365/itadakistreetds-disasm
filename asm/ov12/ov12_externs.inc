@@ -18,8 +18,8 @@
 	.type Mem_FreeThunk, %function
 	.set Util_AngleBetweenXZ, 0x02032FE4
 	.type Util_AngleBetweenXZ, %function
-	.set func_02037C14, 0x02037C14
-	.type func_02037C14, %function
+	.set Map_CalcBounds, 0x02037C14
+	.type Map_CalcBounds, %function
 	.set Player_GetSquare, 0x02038A74
 	.type Player_GetSquare, %function
 	.set Chara_SetMotion, 0x0203CBA0
@@ -36,48 +36,48 @@
 	.type ModelAnim_LoadPackEntry, %function
 	.set ModelAnim_Free, 0x0203DC68
 	.type ModelAnim_Free, %function
-	.set func_0203F8F8, 0x0203F8F8
-	.type func_0203F8F8, %function
-	.set func_02042D18, 0x02042D18
-	.type func_02042D18, %function
-	.set func_02046538, 0x02046538
-	.type func_02046538, %function
-	.set func_02046554, 0x02046554
-	.type func_02046554, %function
-	.set func_02046580, 0x02046580
-	.type func_02046580, %function
-	.set func_02046650, 0x02046650
-	.type func_02046650, %function
-	.set func_02046664, 0x02046664
-	.type func_02046664, %function
-	.set func_020466FC, 0x020466FC
-	.type func_020466FC, %function
-	.set func_0204FCBC, 0x0204FCBC
-	.type func_0204FCBC, %function
-	.set func_0204FDC8, 0x0204FDC8
-	.type func_0204FDC8, %function
-	.set func_0204FF68, 0x0204FF68
-	.type func_0204FF68, %function
-	.set func_0204FFA4, 0x0204FFA4
-	.type func_0204FFA4, %function
-	.set func_0204FFC8, 0x0204FFC8
-	.type func_0204FFC8, %function
-	.set func_0205001C, 0x0205001C
-	.type func_0205001C, %function
-	.set func_02050090, 0x02050090
-	.type func_02050090, %function
-	.set func_020500AC, 0x020500AC
-	.type func_020500AC, %function
-	.set func_020500DC, 0x020500DC
-	.type func_020500DC, %function
-	.set func_020501DC, 0x020501DC
-	.type func_020501DC, %function
-	.set func_02050254, 0x02050254
-	.type func_02050254, %function
-	.set func_02050290, 0x02050290
-	.type func_02050290, %function
-	.set func_020502B4, 0x020502B4
-	.type func_020502B4, %function
+	.set SquareFx_Create, 0x0203F8F8
+	.type SquareFx_Create, %function
+	.set TaskList_Add, 0x02042D18
+	.type TaskList_Add, %function
+	.set G3dRes_Free, 0x02046538
+	.type G3dRes_Free, %function
+	.set G3dRes_GetModel, 0x02046554
+	.type G3dRes_GetModel, %function
+	.set G3dRes_LoadTexAndPltt, 0x02046580
+	.type G3dRes_LoadTexAndPltt, %function
+	.set Mem_FreeIfNotNull, 0x02046650
+	.type Mem_FreeIfNotNull, %function
+	.set G3dAnm_Create, 0x02046664
+	.type G3dAnm_Create, %function
+	.set AnmObj_StepWrap, 0x020466FC
+	.type AnmObj_StepWrap, %function
+	.set BoardMapObj_StartSquareMove, 0x0204FCBC
+	.type BoardMapObj_StartSquareMove, %function
+	.set BoardMapObj_UpdateSquareMove, 0x0204FDC8
+	.type BoardMapObj_UpdateSquareMove, %function
+	.set BoardMapObj_ScaleColour, 0x0204FF68
+	.type BoardMapObj_ScaleColour, %function
+	.set BoardMapObj_SplitColour, 0x0204FFA4
+	.type BoardMapObj_SplitColour, %function
+	.set BoardMapObj_SetSquareBytes, 0x0204FFC8
+	.type BoardMapObj_SetSquareBytes, %function
+	.set BoardMapObj_CopyNeighbors, 0x0205001C
+	.type BoardMapObj_CopyNeighbors, %function
+	.set BoardMapObj_LoadMapDataEntry, 0x02050090
+	.type BoardMapObj_LoadMapDataEntry, %function
+	.set BoardMapObj_InitRenderObj, 0x020500AC
+	.type BoardMapObj_InitRenderObj, %function
+	.set BoardMapObj_DrawModel, 0x020500DC
+	.type BoardMapObj_DrawModel, %function
+	.set BoardMapObj_RemoveAnim, 0x020501DC
+	.type BoardMapObj_RemoveAnim, %function
+	.set BoardMapObj_AddAnim, 0x02050254
+	.type BoardMapObj_AddAnim, %function
+	.set BoardMapObj_LoadAnimFile, 0x02050290
+	.type BoardMapObj_LoadAnimFile, %function
+	.set BoardMapObj_StepAnim, 0x020502B4
+	.type BoardMapObj_StepAnim, %function
 	.set func_02059B10, 0x02059B10
 	.type func_02059B10, %function
 	.set Camera_SetGoal, 0x02059C60

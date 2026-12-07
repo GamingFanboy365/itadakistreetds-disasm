@@ -532,7 +532,7 @@ ColleChara_HandleInput: @ 0x021DA62C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	add r0, r5, #0x34
 	bl SpriteObj_Draw
 	add r6, r5, #0x84
@@ -750,7 +750,7 @@ ov01_func_021DAB28: @ 0x021DAB28
 	mov r2, #0
 	bl MsgWin_PrintMsg
 	mov r0, r4
-	bl func_02034660
+	bl Chara_GetInfo
 	mov r1, r0
 	ldr r0, [r5, #0x178]
 	mov r2, #0
@@ -790,7 +790,7 @@ ov01_func_021DAB28: @ 0x021DAB28
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	add r0, r5, #0xa00
 	ldrh r0, [r0, #0x48]
 	tst r0, #4
@@ -803,7 +803,7 @@ ov01_func_021DAB28: @ 0x021DAB28
 	mov r2, #0x71000
 	mov r3, #0x12000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021DACB0:
 	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, pc}
@@ -1498,7 +1498,7 @@ ov01_func_021DB474: @ 0x021DB474
 	ldr r2, [sp, #0xc]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0xa3c]
 	cmp r5, r1
 	beq .L_021DB614
@@ -1609,7 +1609,7 @@ ov01_func_021DB6E4: @ 0x021DB6E4
 	and r2, r2, #0x1f
 	tst r1, r4, lsl r2
 	beq .L_021DB750
-	bl func_02034660
+	bl Chara_GetInfo
 	add r1, r0, #4
 	mov r0, sb
 	mov r2, #1
@@ -1659,7 +1659,7 @@ ov01_func_021DB788: @ 0x021DB788
 	strh r3, [r1, #0xfa]
 	add r0, r0, #0x800
 	strh r2, [r1, #0xfc]
-	bl func_020463A4
+	bl Camera_ApplyPerspective
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -2362,7 +2362,7 @@ ov01_func_021DC0D0: @ 0x021DC0D0
 	ldr r2, ov01_data_021DC1D0
 	add r3, r4, #0x14
 	mov r1, #1
-	bl func_0203EE18
+	bl PosFx_Create
 	mov r0, #0x14
 	bl Snd_PlayStrm
 	ldr r0, [r4, #4]
@@ -2452,7 +2452,7 @@ ov01_func_021DC210: @ 0x021DC210
 	ldr r1, ov01_data_021DC240
 	add r0, r4, #0x54
 	str r1, [r4]
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr r0, ov01_data_021DC244
 	mov r1, #0
 	str r0, [r4, #0x54]
@@ -2480,7 +2480,7 @@ ov01_func_021DC248: @ 0x021DC248
 	str r0, [r4, #0x60]
 .L_021DC270:
 	add r0, r4, #0x54
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	pop {r4, pc}
 	.global ov01_data_021DC280
@@ -2501,7 +2501,7 @@ ov01_func_021DC284: @ 0x021DC284
 	str r0, [r4, #0x60]
 .L_021DC2AC:
 	add r0, r4, #0x54
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -2895,7 +2895,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	cmp r7, r6
 	bne .L_021DCAAC
 	ldr r0, [r5, #8]
-	bl func_020528FC
+	bl MsgPanel_IsTypingDone
 	cmp r0, #0
 	beq .L_021DCAAC
 	mov r0, #9
@@ -2996,17 +2996,17 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	ldr r1, ov01_data_021DCAEC
 	add r0, r5, #0x54
 	ldrh r1, [r1, #8]
-	bl func_0203A598
+	bl SaveData_StartWrite
 	cmp r0, #0
 	movne r0, #0xd
 	strne r0, [r5, #4]
 	bne .L_021DCAAC
 	mov r0, #0
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 	b .L_021DCAAC
 .L_021DC9AC:
 	add r0, r5, #0x54
-	bl func_0203A918
+	bl SaveData_PollWrite
 	cmp r0, #0
 	beq .L_021DCAAC
 	cmp r0, #4
@@ -3029,7 +3029,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	b .L_021DCAAC
 .L_021DC9E8:
 	mov r0, #0
-	bl func_02033850
+	bl ErrorScreen_ShowAndHalt
 	b .L_021DCAAC
 .L_021DC9F4:
 	ldr r0, [r5, #8]
@@ -4952,7 +4952,7 @@ ov01_func_021DE048: @ 0x021DE048
 	add r0, sp, #0x20
 	add r1, sb, #0x150
 	str r4, [sp, #0x24]
-	bl func_02034570
+	bl List_EraseRange
 	mov sl, #0
 	b .L_021DE34C
 .L_021DE334:
@@ -4981,7 +4981,7 @@ ov01_func_021DE048: @ 0x021DE048
 	str r2, [sp, #0x18]
 	mov r2, fp
 	mov r3, r6
-	bl func_02034570
+	bl List_EraseRange
 	mla r0, sl, r4, sb
 	mov r1, #0
 	b .L_021DE3B8
@@ -5011,7 +5011,7 @@ ov01_func_021DE048: @ 0x021DE048
 	add r2, sp, #0xc
 	add r0, sp, #8
 	str r4, [sp, #0xc]
-	bl func_02034570
+	bl List_EraseRange
 	and r2, r8, #0xff
 	mov r0, #0x28
 	mla r3, r2, r0, sb
@@ -5398,7 +5398,7 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	add r2, sp, #4
 	add r0, sp, #0
 	str ip, [sp, #4]
-	bl func_02034570
+	bl List_EraseRange
 	and r1, r4, #0xff
 	mov r0, #0x28
 	mla r2, r1, r0, r6
@@ -5464,7 +5464,7 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	bl ov01_func_021DE524
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, r7, r8, pc}
 	.global ov01_data_021DE994
@@ -5540,7 +5540,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov01_data_021DF974
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -5679,7 +5679,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	b .L_021DFBC4
 .L_021DEB64:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021E0894
 	ldr r1, ov01_data_021DF980
@@ -5704,7 +5704,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	b .L_021E0894
 .L_021DEBBC:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021E0894
 	ldr r0, ov01_data_021DF980
@@ -6988,7 +6988,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	str r1, [r7, #8]
 	ldr r0, [r0, #0x158]
 	strb r0, [r7, #0xc]
-	bl func_02033140
+	bl Util_MakeClockSeed
 	strb r0, [r7, #0xd]
 	mov r0, #0
 	strb r0, [r7, #0xe]
@@ -7029,7 +7029,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	ldr r0, ov01_data_021DF9B8
 	ldr r0, [r0, #0x158]
 	strb r0, [r1, #0xc]
-	bl func_02033140
+	bl Util_MakeClockSeed
 	mov r1, #0x1c
 	mla r1, sl, r1, r7
 	strb r0, [r1, #0xd]
@@ -7088,7 +7088,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	strb sl, [r1, #0xe]
 	ldr r0, [r0, #0x158]
 	strb r0, [r1, #0xc]
-	bl func_02033140
+	bl Util_MakeClockSeed
 	mov r1, #0x1c
 	mul r1, sl, r1
 	add r3, r7, r1
@@ -7108,7 +7108,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	strb sl, [r1, #0xe]
 	ldr r0, [r0, #0x158]
 	strb r0, [r1, #0xc]
-	bl func_02033140
+	bl Util_MakeClockSeed
 	mov r1, #0x1c
 	mul r1, sl, r1
 	add ip, r7, r1
@@ -7244,7 +7244,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_021E0110:
 	ldr r0, ov01_data_021E08C4
 	bl ov01_func_021DD6A4
@@ -7340,7 +7340,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_021E0274:
 	ldr r0, ov01_data_021DF980
 	ldr r1, [r0, #0x1f0]
@@ -7518,7 +7518,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	add r0, sp, #0x30
 	add r1, r4, #0x150
 	str r5, [sp, #0x34]
-	bl func_02034570
+	bl List_EraseRange
 	mov sl, #0
 	b .L_021E0520
 .L_021E0508:
@@ -7548,7 +7548,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	str r3, [sp, #0x28]
 	mov r2, r7
 	mov r3, r8
-	bl func_02034570
+	bl List_EraseRange
 	mla r0, sl, r5, r4
 	mov r1, #0
 	b .L_021E0590
@@ -7730,7 +7730,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_021E07F0:
 	ldr r0, ov01_data_021DF980
 	ldr r1, [r0, #0x3c]
@@ -7745,7 +7745,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r1, #0x10
 	mov r2, #0x2000
 	str r4, [r3, #0x20]
-	bl func_020319FC
+	bl Bright_FadeTo
 	mov r0, #1
 	bl ov01_func_021DE524
 	b .L_021E0894
@@ -7896,15 +7896,15 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x54
 	ldr r0, ov01_data_021E11D4
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov01_data_021E11D4
-	bl func_02042CD8
+	bl TaskList_Draw
 	ldr r1, ov01_data_021E11D8
 	ldr r0, ov01_data_021E11DC
 	ldr r1, [r1, #0x1cc]
 	ldr r2, ov01_data_021E11E0
 	mov r3, #1
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r1, ov01_data_021E11E4
 	ldr r0, ov01_data_021E11E8
 	ldr r1, [r1]
@@ -7931,7 +7931,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E11E8
 	bl ov01_func_021DD6CC
 	cmp r0, #0
@@ -7944,7 +7944,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r2, #0x28000
 	mov r3, #0xa8000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021E11D8
 	mov r0, #1
 	ldr r2, [r1, #0x1ec]
@@ -7953,7 +7953,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r2, #0x88000
 	mov r3, #0xa8000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov01_data_021E11D8
 	mov r2, #0x28000
 	ldr r1, [r0, #0xc0]
@@ -7965,7 +7965,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r1, #0
 	mov r3, #0xa8000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021E11D8
 	mov r0, #1
 	ldr r2, [r1, #0x1ec]
@@ -7974,14 +7974,14 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r2, #0x88000
 	mov r3, #0xa8000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021E0B1C
 .L_021E0AE4:
 	add r4, r1, #0x2a0
 	mov r1, #0
 	mov r3, #0xa8000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021E11D8
 	mov r0, #1
 	ldr r2, [r1, #0x1ec]
@@ -7990,7 +7990,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r2, #0x88000
 	mov r3, #0xa8000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E0B1C:
 	ldr r0, ov01_data_021E11E8
 	bl ov01_func_021DD6A4
@@ -8079,7 +8079,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	str r1, [sp]
 	mov r1, r0
 	mov r2, #0x54000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021E0C50
 .L_021E0C48:
 	mov r6, r4
@@ -8112,7 +8112,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	str r1, [sp]
 	mov r1, r0
 	mov r2, #0x84000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E0CB8:
 	cmp r7, #0
 	beq .L_021E0D80
@@ -8165,7 +8165,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	add r1, r1, #0x118
 	str r1, [sp]
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E0D80:
 	add sb, sb, #2
 .L_021E0D84:
@@ -8224,7 +8224,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r0, #1
 	mov r1, #2
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021E11D8
 	mov r0, #1
 	ldr r2, [r1, #0x1ec]
@@ -8233,7 +8233,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r2, #0x58000
 	mov r3, #0x63000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E0E80:
 	ldr fp, ov01_data_021E11D8
 	ldr r0, [fp, #0x14]
@@ -8264,7 +8264,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r1, #0
 	add r2, sl, #0xc000
 	add r3, sb, #0x4000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [fp, #0x1ec]
 	mov r2, sl
 	mov r3, sb
@@ -8278,7 +8278,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	add sb, sb, r8
 	mov r1, #0
 	str sb, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E0F2C:
 	add r5, r5, #1
 	cmp r5, #4
@@ -8314,7 +8314,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov01_data_021E11D8
 	mov r0, #1
 	ldr r2, [r1, #0x254]
@@ -8323,7 +8323,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	str r2, [sp]
 	mov r2, #0x5c000
 	mov r3, #0x33000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov01_data_021E11D8
 	mov r0, #1
 	ldr r2, [r1, #0x254]
@@ -8332,7 +8332,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	str r2, [sp]
 	mov r2, r1
 	mov r3, #0xb0000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r8, ov01_data_021E11FC
 	ldr sb, ov01_data_021E1200
 	mov r7, #0
@@ -8415,7 +8415,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	mov r2, r4
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E1134:
 	add r8, r8, #0x44
 	add sb, sb, #0x14
@@ -8438,7 +8438,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E11D8
 	ldr r0, [r0, #4]
 	bl func_020AE474
@@ -8452,7 +8452,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E11D8
 	ldr r0, [r0]
 	bl func_0209A79C
@@ -8541,7 +8541,7 @@ AvatarTradeWl_DrawMode5: @ 0x021E1234
 	ldr r1, [r1, #0x1cc]
 	ldr r2, ov01_data_021E1490
 	mov r3, #1
-	bl func_0205264C
+	bl MsgPanel_Draw
 	ldr r0, ov01_data_021E1494
 	ldr r4, [r0]
 	mov r0, r4
@@ -8566,7 +8566,7 @@ AvatarTradeWl_DrawMode5: @ 0x021E1234
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E1488
 	ldr r0, [r0, #0x1c4]
 	cmp r0, #5
@@ -8601,7 +8601,7 @@ AvatarTradeWl_DrawMode5: @ 0x021E1234
 	str r1, [sp]
 	mov r1, sl
 	mov r2, sb
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r6, r6, #1
 	cmp r6, #4
 	add r7, r7, #3
@@ -8662,7 +8662,7 @@ AvatarTradeWl_DrawMode5: @ 0x021E1234
 	str r1, [sp]
 	mov r1, r0
 	mov r2, #0x78000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021E1418:
 	add sb, sb, #1
 	cmp sb, r8
@@ -8680,14 +8680,14 @@ AvatarTradeWl_DrawMode5: @ 0x021E1234
 	bl BuiltinWinFrame_Draw
 	ldr r0, ov01_data_021E1488
 	ldr r0, [r0, #0x18]
-	bl func_02051B38
+	bl TextBox_Draw
 	ldr r0, ov01_data_021E14A8
 	mov r1, #0x40
 	mov r2, #2
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E1488
 	ldr r0, [r0, #4]
 	bl func_020AE474
@@ -8726,8 +8726,8 @@ ov01_data_021E14A8: @ 0x021E14A8
 SceneAvatarTradeWl_Callback8: @ 0x021E14AC
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	ldr r0, ov01_data_021E1544
 	mov r1, #0x4000
 	bl DC_FlushRange
@@ -8828,7 +8828,7 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 	ldr r0, ov01_data_021E181C
 	bl ModelVram_FreeEffResources
 	ldr r0, ov01_data_021E1820
-	bl func_02042BF4
+	bl TaskList_DeleteAll
 .L_021E15F4:
 	mov r6, #0
 	ldr r5, ov01_data_021E1824
@@ -8956,7 +8956,7 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 .L_021E17A0:
 	bl NNS_GfdResetFrmTexVramState
 	bl NNS_GfdResetFrmPlttVramState
-	bl func_020530A4
+	bl ObjFont_Free
 	ldr r0, ov01_data_021E1834
 	bl MsgPanel_Destruct
 	ldr r1, ov01_data_021E1838
@@ -9096,21 +9096,21 @@ SceneAvatarTradeWl_SetupGfx: @ 0x021E1858
 	ldr r1, [r2]
 	bic r1, r1, #0x7000000
 	str r1, [r2]
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	ldr r1, ov01_data_021E19E8
 	mov r0, #3
 	mov r2, #0x2b40
-	bl func_0204EEE8
-	bl func_02052A24
+	bl SpritePool_Init
+	bl ObjFont_Init
 	ldr r0, ov01_data_021E19EC
 	ldr r0, [r0]
 	cmp r0, #1

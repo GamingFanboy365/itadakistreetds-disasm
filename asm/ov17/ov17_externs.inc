@@ -24,30 +24,30 @@
 	.type _fmul, %function
 	.set _fsub, 0x0202D294
 	.type _fsub, %function
-	.set func_02037C14, 0x02037C14
-	.type func_02037C14, %function
-	.set func_02046538, 0x02046538
-	.type func_02046538, %function
-	.set func_02046580, 0x02046580
-	.type func_02046580, %function
-	.set func_0204FF68, 0x0204FF68
-	.type func_0204FF68, %function
-	.set func_0204FFA4, 0x0204FFA4
-	.type func_0204FFA4, %function
-	.set func_0204FFC8, 0x0204FFC8
-	.type func_0204FFC8, %function
-	.set func_0205001C, 0x0205001C
-	.type func_0205001C, %function
-	.set func_02050090, 0x02050090
-	.type func_02050090, %function
-	.set func_020500AC, 0x020500AC
-	.type func_020500AC, %function
-	.set func_020501BC, 0x020501BC
-	.type func_020501BC, %function
-	.set func_02050210, 0x02050210
-	.type func_02050210, %function
-	.set func_020502B4, 0x020502B4
-	.type func_020502B4, %function
+	.set Map_CalcBounds, 0x02037C14
+	.type Map_CalcBounds, %function
+	.set G3dRes_Free, 0x02046538
+	.type G3dRes_Free, %function
+	.set G3dRes_LoadTexAndPltt, 0x02046580
+	.type G3dRes_LoadTexAndPltt, %function
+	.set BoardMapObj_ScaleColour, 0x0204FF68
+	.type BoardMapObj_ScaleColour, %function
+	.set BoardMapObj_SplitColour, 0x0204FFA4
+	.type BoardMapObj_SplitColour, %function
+	.set BoardMapObj_SetSquareBytes, 0x0204FFC8
+	.type BoardMapObj_SetSquareBytes, %function
+	.set BoardMapObj_CopyNeighbors, 0x0205001C
+	.type BoardMapObj_CopyNeighbors, %function
+	.set BoardMapObj_LoadMapDataEntry, 0x02050090
+	.type BoardMapObj_LoadMapDataEntry, %function
+	.set BoardMapObj_InitRenderObj, 0x020500AC
+	.type BoardMapObj_InitRenderObj, %function
+	.set BoardMapObj_FreeAnim, 0x020501BC
+	.type BoardMapObj_FreeAnim, %function
+	.set BoardMapObj_LoadAnim, 0x02050210
+	.type BoardMapObj_LoadAnim, %function
+	.set BoardMapObj_StepAnim, 0x020502B4
+	.type BoardMapObj_StepAnim, %function
 	.set NNS_G3dRenderObjSetCallBack, 0x0205EB7C
 	.type NNS_G3dRenderObjSetCallBack, %function
 	.set NNS_G3dGlbFlushWVP, 0x0205F398

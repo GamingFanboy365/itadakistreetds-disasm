@@ -542,7 +542,7 @@ Dice_ShowValueAnims: @ 0x021CA808
 	bl ModelAnim_Remove
 	ldr r0, [r4, #0xac]
 	mov r1, #1
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x58
 	bl NNS_G3dRenderObjInit
@@ -1067,7 +1067,7 @@ Dice_SetAnimKind: @ 0x021CAE58
 .L_021CAF10:
 	ldr r0, [r5, #0xac]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x58
 	bl NNS_G3dRenderObjInit
@@ -1087,7 +1087,7 @@ Dice_SetAnimKind: @ 0x021CAE58
 .L_021CAF5C:
 	ldr r0, [r5, #0xac]
 	mov r1, #1
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x58
 	bl NNS_G3dRenderObjInit
@@ -1101,7 +1101,7 @@ Dice_SetAnimKind: @ 0x021CAE58
 .L_021CAF90:
 	ldr r0, [r5, #0xac]
 	mov r1, #1
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x58
 	bl NNS_G3dRenderObjInit
@@ -1126,7 +1126,7 @@ Dice_SetAnimKind: @ 0x021CAE58
 .L_021CAFF0:
 	ldr r0, [r5, #0xac]
 	mov r1, #1
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x58
 	bl NNS_G3dRenderObjInit
@@ -1264,7 +1264,7 @@ Dice_CreatePlayerEffectAnims: @ 0x021CB184
 	mov r4, r0
 	ldr r0, [r4, #0xe0]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0xec
 	bl NNS_G3dRenderObjInit
@@ -1343,10 +1343,10 @@ Dice_AdvancePlayerEffect: @ 0x021CB278
 	popeq {r3, r4, r5, pc}
 	ldr r0, [r5, #0x144]
 	mov r1, r4
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r5, #0x140]
 	mov r1, r4
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -1442,7 +1442,7 @@ Dice_CreateEffInstance: @ 0x021CB3B4
 	ldr r0, [sb, #0x148]
 	add r5, sb, #0x158
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, r4
 	bl NNS_G3dRenderObjInit
@@ -1528,15 +1528,15 @@ Dice_UpdateEffInstances: @ 0x021CB4F4
 	beq .L_021CB55C
 	ldr r0, [r1, #0x6d8]
 	mov r1, r8
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x718]
 	mov r1, r7
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x698]
 	mov r1, r6
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	beq .L_021CB55C
 	mov r0, r5
@@ -1648,10 +1648,10 @@ ov00_func_021CB664: @ 0x021CB664
 .L_021CB698:
 	ldr r0, [r4, #0xb0]
 	mov r1, r5
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0xb4]
 	mov r1, r5
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, r4
@@ -1661,7 +1661,7 @@ ov00_func_021CB664: @ 0x021CB664
 .L_021CB6C8:
 	ldr r0, [r4, #0xb8]
 	mov r1, r5
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	pop {r3, r4, r5, pc}
 .L_021CB6D8:
 	ldr r0, [r4, #0x20]
@@ -1669,11 +1669,11 @@ ov00_func_021CB664: @ 0x021CB664
 	blt .L_021CB6F0
 	ldr r0, [r4, #0xc0]
 	mov r1, r5
-	bl func_020466FC
+	bl AnmObj_StepWrap
 .L_021CB6F0:
 	ldr r0, [r4, #0xbc]
 	mov r1, r5
-	bl func_0204672C
+	bl AnmObj_StepClamp
 	cmp r0, #0
 	movne r0, #1
 	strne r0, [r4, #0x818]
@@ -1681,13 +1681,13 @@ ov00_func_021CB664: @ 0x021CB664
 .L_021CB70C:
 	ldr r0, [r4, #0xc4]
 	mov r1, r5
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x20]
 	cmp r0, #7
 	poplt {r3, r4, r5, pc}
 	ldr r0, [r4, #0xc0]
 	mov r1, r5
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov00_func_021CB734
@@ -2909,7 +2909,7 @@ ChanceSub_UpdateLiftMove: @ 0x021CC460
 	mov r1, #1
 	mov r2, #0x1000
 	mov r3, #0
-	bl func_0203EE18
+	bl PosFx_Create
 	mov r0, #0x55
 	bl Snd_PlaySe
 	ldr r0, [r4, #0x40]
@@ -2981,7 +2981,7 @@ ChanceSub_UpdateLiftMove: @ 0x021CC460
 	mov r1, #1
 	mov r2, #0x1000
 	str r3, [sp, #0x10]
-	bl func_0203EE18
+	bl PosFx_Create
 	mov r0, #0x55
 	bl Snd_PlaySe
 	mov r0, #0
@@ -3108,7 +3108,7 @@ ChanceSub_UpdateMove0F: @ 0x021CC6DC
 	movne r5, #0x7f
 	mov r0, r3
 	mov r1, r5
-	bl func_0203F858
+	bl BowanFx_Create
 	ldr r1, [r4, #0x40]
 	mov r0, #0xa000
 	add r1, r1, #1
@@ -3196,7 +3196,7 @@ ChanceSub_UpdateMove0F: @ 0x021CC6DC
 	add r1, r1, #1
 	str r1, [r4, #0x40]
 	str r0, [r4, #0x44]
-	bl func_0203F8D8
+	bl BowanFx_Remove
 	ldr r0, [r4, #0x3c]
 	mov r1, #0
 	str r1, [r0, #4]
@@ -3222,7 +3222,7 @@ ChanceSub_UpdateMove0F: @ 0x021CC6DC
 	movne r5, #0x7f
 	mov r0, r3
 	mov r1, r5
-	bl func_0203F858
+	bl BowanFx_Create
 	ldr r1, [r4, #0x40]
 	mov r0, #0x3c
 	add r1, r1, #1
@@ -3277,7 +3277,7 @@ ChanceSub_UpdateMove0F: @ 0x021CC6DC
 	bpl .L_021CCA68
 	mov r0, #0x2000
 	str r0, [r4, #0x44]
-	bl func_0203F8D8
+	bl BowanFx_Remove
 	ldr r0, [r4, #0x40]
 	add r0, r0, #1
 	str r0, [r4, #0x40]
@@ -3821,7 +3821,7 @@ ChanceSub_CalcStockChange: @ 0x021CD060
 	mov r2, r3
 	add r3, lr, #0x94
 	str ip, [lr, #0xbc]
-	bl func_02035118
+	bl District_ChangePriceFactorFor
 	pop {r3, pc}
 
 	arm_func_start ChanceSub_ReadAreaSlotKeys
@@ -3905,7 +3905,7 @@ ov00_data_021CD178: @ 0x021CD178
 Chance_Init: @ 0x021CD17C
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204F324
+	bl SpriteMark_Init
 	ldr r2, ov00_data_021CD1B0
 	mov r0, r4
 	ldm r2, {r1, r3, ip}
@@ -3956,7 +3956,7 @@ Chance_Begin: @ 0x021CD1B8
 	ldr r0, ov00_data_021CD434
 	mov r1, r4
 	str r4, [r5, #0x3c]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_021CD438
 	mov r1, #0x10
 	mov r2, #0
@@ -4002,10 +4002,10 @@ Chance_Begin: @ 0x021CD1B8
 	ldr r0, ov00_data_021CD450
 	ldr r2, ov00_data_021CD454
 	mov r1, #1
-	bl func_0204609C
+	bl BgSched_SetPending
 	mov r0, r5
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r0, #1
 	mov r1, r0
 	bl SpritePool_Alloc
@@ -4065,7 +4065,7 @@ Chance_Begin: @ 0x021CD1B8
 .L_021CD3CC:
 	mov r0, r5
 	str r4, [r5, #0x1d0]
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	mov r0, #0x4c
 	mov r1, #0
 	bl Snd_StopSeqBySeqNo
@@ -4079,7 +4079,7 @@ Chance_Begin: @ 0x021CD1B8
 	ldr r0, ov00_data_021CD45C
 	ldr r1, ov00_data_021CD460
 	mov r2, #0x1e
-	bl func_020424C0
+	bl TintFade_Start
 	ldr r0, ov00_data_021CD438
 	mov r1, #0x10
 	mov r2, #0
@@ -4338,7 +4338,7 @@ Chance_Draw: @ 0x021CD640
 	lsl r3, r1, #0xc
 	lsl r2, r2, #0xc
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	mov r0, r4
 	bl Chance_DrawBoard
 	add sp, sp, #4
@@ -4473,13 +4473,13 @@ Chance_PromptPickCard: @ 0x021CD710
 	ldr r0, ov00_data_021CD8E8
 	mov r2, #0x1e
 	add r1, r0, #0x7e00
-	bl func_020424C0
+	bl TintFade_Start
 	mov r0, r5
-	bl func_0204F378
+	bl SpriteMark_Pop
 	ldr r0, ov00_data_021CD8EC
 	ldr r2, ov00_data_021CD8F0
 	mov r1, #1
-	bl func_0204609C
+	bl BgSched_SetPending
 .L_021CD880:
 	ldr r0, [r5, #0x3c]
 	ldr r1, ov00_data_021CD8F4
@@ -4780,7 +4780,7 @@ Chance_ReadPickCardKeys: @ 0x021CDBDC
 	mov r1, #0x40
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032A80
+	bl Pad_CursorDec
 	cmp r0, #0
 	movne r0, #2
 	strne r0, [r6]
@@ -4791,7 +4791,7 @@ Chance_ReadPickCardKeys: @ 0x021CDBDC
 	mov r1, #0x80
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032ACC
+	bl Pad_CursorInc
 	cmp r0, #0
 	movne r0, #2
 	strne r0, [r6]
@@ -4804,7 +4804,7 @@ Chance_ReadPickCardKeys: @ 0x021CDBDC
 	mov r1, #0x20
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032A80
+	bl Pad_CursorDec
 	cmp r0, #0
 	movne r0, #4
 	strne r0, [r6]
@@ -4815,7 +4815,7 @@ Chance_ReadPickCardKeys: @ 0x021CDBDC
 	mov r1, #0x10
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032ACC
+	bl Pad_CursorInc
 	cmp r0, #0
 	movne r0, #5
 	strne r0, [r6]
@@ -5876,7 +5876,7 @@ Chance_LoadCardImage: @ 0x021CE938
 	mov r2, r4
 	bl TextSprite_SetString
 	mov r0, r5
-	bl func_02044998
+	bl Text_NextLine
 	add r6, r6, #1
 	mov r5, r0
 	cmp r6, #3
@@ -5920,7 +5920,7 @@ Chance_DrawCard: @ 0x021CEAD4
 	add r2, r2, #0x16
 	lsl r3, r2, #0xc
 	mov r2, #0x90000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	mov r7, #0
 	mov r8, sl
 	mov sb, r7
@@ -5937,7 +5937,7 @@ Chance_DrawCard: @ 0x021CEAD4
 	add r3, r2, sb
 	mov r2, r4
 	lsl r3, r3, #0xc
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r7, r7, #1
 	cmp r7, #3
 	add r8, r8, #0x14
@@ -6080,7 +6080,7 @@ Chance_DrawBoard: @ 0x021CECB8
 	mov r1, r3
 	mov r0, #0
 	mov r3, r2
-	bl func_02045CB4
+	bl BgMap_FillRect
 	b .L_021CEDC4
 .L_021CED38:
 	lsl r2, r2, #0x12
@@ -8146,7 +8146,7 @@ ChanceEvt_ShopFeeModifier: @ 0x021D0624
 	bl BoardMsg_ShowMsgAtBottom
 	ldr r0, [r4, #0x28]
 	mov r1, #1
-	bl func_0203EAC8
+	bl PlayerStatusFx_Create
 	mov r0, #1
 	pop {r4, pc}
 .L_021D065C:
@@ -8891,7 +8891,7 @@ ChanceEvt_AreaPriceChange: @ 0x021D0E60
 	stm r3, {r0, r1, r2}
 	mov r0, r3
 	mov r1, #1
-	bl func_0203F3C8
+	bl EventFx_Create
 	mov r0, #0x5a
 	str r0, [r4, #0x110]
 	b .L_021D1120
@@ -8947,7 +8947,7 @@ ChanceEvt_AreaPriceChange: @ 0x021D0E60
 	stm r3, {r0, r1, r2}
 	mov r0, r3
 	mov r1, #4
-	bl func_0203F3C8
+	bl EventFx_Create
 	mov r0, #4
 	str r0, [r4, #0xb8]
 	mov r0, #0x2d
@@ -10064,7 +10064,7 @@ ChanceEvt_Income500Or50: @ 0x021D1D24
 	stm r3, {r0, r1, r2}
 	mov r0, r3
 	mov r1, #5
-	bl func_0203F3C8
+	bl EventFx_Create
 	mov r0, #0x3c
 	str r0, [r4, #0x110]
 	ldr r0, [r4, #0xb8]
@@ -10380,7 +10380,7 @@ ChanceEvt_ShopPriceDown50: @ 0x021D20A4
 	stm r3, {r0, r1, r2}
 	mov r0, r3
 	mov r1, ip
-	bl func_0203F3C8
+	bl EventFx_Create
 	mov r0, #0x32
 	str r0, [r4, #0x110]
 	ldr r0, [r4, #0xb8]

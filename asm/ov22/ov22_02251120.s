@@ -78,7 +78,7 @@ SceneCasino4_Init: @ 0x02251154
 	ldr r1, ov22_data_02251424
 	str r0, [r1]
 	mov r0, #3
-	bl func_02033290
+	bl CopyQueue_Reset
 	mov r0, #0x130
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -91,21 +91,21 @@ SceneCasino4_Init: @ 0x02251154
 	bl MI_CpuFill8
 	bl Tarot_CreateCards
 	bl Tarot_ShuffleCards
-	bl func_0203060C
+	bl Sprite_ResetDrawLists
 	mvn r0, #0xc7
 	add r1, r0, #0x96
 	mov r2, #0x1c8
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	mov r1, #0x6000
 	mov r2, #0x8000
-	bl func_0204EEE8
+	bl SpritePool_Init
 	ldr r0, ov22_data_0225142C
-	bl func_02042BE4
+	bl TaskList_Init
 	mov r0, r4
 	bl ext_arm_022091C4
 	mov r0, r4
@@ -1118,7 +1118,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov22_data_0225275C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1593,7 +1593,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, ov22_data_02252774
 	bl ButtonList_Update
 	ldr r0, ov22_data_02252788
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r4, ov22_data_02252768
 	mov r5, #0
 .L_02252674:
@@ -2678,7 +2678,7 @@ Tarot_DrawSprites: @ 0x0225343C
 	bl ext_arm_02208EC8
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov22_data_02253800
 	ldr r1, [r0]
 	ldr r0, [r1, #8]
@@ -2700,7 +2700,7 @@ Tarot_DrawSprites: @ 0x0225343C
 	mov r2, #0x38000
 	mov r3, #0xb0000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov22_data_02253800
 	mov r0, #1
 	ldr r2, [r1]
@@ -2709,7 +2709,7 @@ Tarot_DrawSprites: @ 0x0225343C
 	mov r2, #0xc8000
 	str r3, [sp]
 	mov r3, #0xb0000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov22_data_02253800
 	mov r1, #0x1000
 	ldr r0, [r0]
@@ -2731,7 +2731,7 @@ Tarot_DrawSprites: @ 0x0225343C
 	add r3, r3, #0x38
 	str r3, [sp]
 	mov r3, #0xb0000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	bl ov22_func_02253C54
 	b .L_0225354C
 .L_02253548:
@@ -2795,7 +2795,7 @@ Tarot_DrawSprites: @ 0x0225343C
 	mov r1, #0
 	mov r3, #0x20000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02253624:
 	ldr r0, ov22_data_02253800
 	ldr r0, [r0]
@@ -2826,7 +2826,7 @@ Tarot_DrawSprites: @ 0x0225343C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov22_data_0225380C
 	mov r1, #0x1000
 	bl Sprite_AdvanceAnim
@@ -2905,7 +2905,7 @@ Tarot_DrawSprites: @ 0x0225343C
 	mov r1, r0
 	mov r2, r5
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_022537C4:
 	ldr r0, ov22_data_02253800
 	ldr r0, [r0]
@@ -2947,8 +2947,8 @@ ov22_data_02253810: @ 0x02253810
 SceneCasino4_Callback8: @ 0x02253814
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	ldr r0, ov22_data_022538D8
 	mov r1, #0x4000
 	bl DC_FlushRange
@@ -3078,7 +3078,7 @@ SceneCasino4_Exit: @ 0x0225395C
 	ldr r0, ov22_data_02253BBC
 	bl ButtonList_FreeParts
 	ldr r0, ov22_data_02253BC0
-	bl func_02042BF4
+	bl TaskList_DeleteAll
 	ldr r4, ov22_data_02253BB8
 	mov r5, #3
 .L_022539C0:
@@ -4803,7 +4803,7 @@ ov22_func_02254E90: @ 0x02254E90
 	ldrh r1, [r5, #0x30]
 	mov r2, r6
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, r6, r7, pc}
 .L_02254F48:
 	cmp r0, #0
@@ -4847,7 +4847,7 @@ ov22_func_02254E90: @ 0x02254E90
 	ldrh r1, [r5, #0x30]
 	mov r2, r6
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start ov22_func_02254FE4
@@ -5068,7 +5068,7 @@ ov22_func_0225520C: @ 0x0225520C
 	mov r0, #1
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, pc}
 
 	arm_func_start ov22_func_022552A0
@@ -5185,7 +5185,7 @@ ov22_func_022553B0: @ 0x022553B0
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x14000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	lsl r0, r0, #0xc
@@ -5207,7 +5207,7 @@ ov22_func_022553B0: @ 0x022553B0
 	mov r1, r0
 	mov r3, #0x2c000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
@@ -5525,7 +5525,7 @@ ov22_func_022557D0: @ 0x022557D0
 	mov r0, #1
 	mov r1, #0xa
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -5610,7 +5610,7 @@ ov22_func_0225592C: @ 0x0225592C
 	mov r1, #0xa
 	mov r3, #0x88000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
@@ -5758,7 +5758,7 @@ ov22_func_02255B04: @ 0x02255B04
 	mov r0, #1
 	mov r1, #0xa
 	str r6, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 

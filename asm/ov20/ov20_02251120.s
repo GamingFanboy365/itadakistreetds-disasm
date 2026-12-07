@@ -247,22 +247,22 @@ SceneCasino1_Init: @ 0x022511DC
 	ldr r1, ov20_data_022519C8
 	str r0, [r1]
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0xc7
 	add r1, r0, #0x96
 	mov r2, #0x1c8
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	ldr r1, ov20_data_022519CC
 	mov r0, #3
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	ldr r0, ov20_data_022519D0
-	bl func_02042BE4
+	bl TaskList_Init
 	mov r0, r4
 	bl ext_arm_022091C4
 	mov r0, r4
@@ -692,7 +692,7 @@ SceneCasino1_Update: @ 0x02251A1C
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov20_data_02251C38
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -788,7 +788,7 @@ SceneCasino1_Update: @ 0x02251A1C
 	ldr r0, ov20_data_02251C4C
 	bl ButtonList_Update
 	ldr r0, ov20_data_02251C50
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov20_data_02251C40
 	ldr r1, ov20_data_02251C38
 	ldr r0, [r0, #4]
@@ -884,8 +884,8 @@ ov20_data_02251C60: @ 0x02251C60
 SceneCasino1_Callback8: @ 0x02251C64
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	ldr r0, ov20_data_02251CF0
 	mov r1, #0x4000
 	bl DC_FlushRange
@@ -1005,7 +1005,7 @@ SceneCasino1_Exit: @ 0x02251D08
 	ldr r0, ov20_data_02251E40
 	bl ButtonList_FreeParts
 	ldr r0, ov20_data_02251E44
-	bl func_02042BF4
+	bl TaskList_DeleteAll
 	ldr r0, ov20_data_02251E48
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3277,7 +3277,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	bl ext_arm_02208EC8
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov20_data_022541CC
 	mov r0, #0xc
 	ldrsh r1, [r1, #0xce]
@@ -3304,7 +3304,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r3, r1
 	mov r0, #1
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r6, ov20_data_022541CC
 	ldr r5, ov20_data_022541D8
 	mov sb, #0
@@ -3327,7 +3327,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	ldr r3, [r7, r1, lsl #2]
 	mov r0, sl
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sb, sb, #1
 	cmp sb, #0xa
 	blt .L_02253DDC
@@ -3344,7 +3344,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r2, #0xe0000
 	mov r3, #0x18000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	mov r0, #0
 	ldr r6, ov20_data_022541DC
 	str r0, [sp, #8]
@@ -3400,7 +3400,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mla r4, sb, r4, ip
 	mov r1, #0
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r8, r8, #1
 	add r7, r7, #0x28
 	cmp r8, #3
@@ -3479,7 +3479,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r0, #1
 	mov r1, #3
 	mov r2, #0x38000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r0, sp, #0x18
 	add r0, r0, sb, lsl #2
 	ldr sl, [r0, #4]
@@ -3490,7 +3490,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r1, #3
 	mov r2, r7
 	mov r3, sl
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x20]
 	mov r3, sl
 	add r1, r1, #0x70
@@ -3498,7 +3498,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r0, #1
 	mov r1, #3
 	mov r2, r8
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_02254168
 .L_02254084:
 	ldr r0, [r4, #0x24]
@@ -3512,7 +3512,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r1, #3
 	mov r2, #0x38000
 	mov r3, #0x16000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x20]
 	ldr r3, [sp, #4]
 	add r1, r1, #0x70
@@ -3520,7 +3520,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r0, #1
 	mov r1, #3
 	mov r2, r7
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x20]
 	mov r0, #1
 	add r1, r1, #0x70
@@ -3528,7 +3528,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r1, #3
 	mov r2, r8
 	mov r3, fp
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_02254168
 .L_022540F8:
 	ldr r0, [r4, #0x24]
@@ -3542,7 +3542,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r1, #3
 	mov r2, #0x38000
 	mov r3, #0x16000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x20]
 	mov r0, #1
 	add r1, r1, #0x70
@@ -3550,7 +3550,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r1, #3
 	mov r2, r7
 	mov r3, fp
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x20]
 	ldr r3, [sp, #4]
 	add r1, r1, #0x70
@@ -3558,7 +3558,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	mov r0, #1
 	mov r1, #3
 	mov r2, r8
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02254168:
 	add r5, r5, #6
 	add r6, r6, #0x20
@@ -3574,7 +3574,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov20_data_022541CC
 	ldr r0, [r0, #0x3c]
 	cmp r0, #0

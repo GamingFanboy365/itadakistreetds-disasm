@@ -75,7 +75,7 @@ SceneCasino3_Init: @ 0x02251154
 	ldr r1, ov23_data_0225142C
 	str r0, [r1]
 	mov r0, #3
-	bl func_02033290
+	bl CopyQueue_Reset
 	mov r0, #0xcc
 	bl Mem_AllocRounded
 	ldr r2, ov23_data_02251430
@@ -96,21 +96,21 @@ SceneCasino3_Init: @ 0x02251154
 	str r2, [r1, #0x14]
 	ldr r0, [r0]
 	str r3, [r0, #0x18]
-	bl func_0203060C
+	bl Sprite_ResetDrawLists
 	mvn r0, #0xc7
 	add r1, r0, #0x96
 	mov r2, #0x1c8
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	mov r1, #0x3000
 	mov r2, #0x1000
-	bl func_0204EEE8
+	bl SpritePool_Init
 	ldr r0, ov23_data_02251438
-	bl func_02042BE4
+	bl TaskList_Init
 	mov r0, r4
 	bl ext_arm_022091C4
 	mov r0, r4
@@ -661,7 +661,7 @@ SceneCasino3_Update: @ 0x02251974
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov23_data_02252008
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1062,7 +1062,7 @@ SceneCasino3_Update: @ 0x02251974
 	ldr r0, ov23_data_0225202C
 	bl ButtonList_Update
 	ldr r0, ov23_data_02252030
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov23_data_02252010
 	ldr r1, ov23_data_02252008
 	ldr r0, [r0]
@@ -2513,7 +2513,7 @@ Colosseum_DrawSprites: @ 0x022531A8
 	bl ext_arm_02208EC8
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov23_data_02253318
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
@@ -2578,7 +2578,7 @@ Colosseum_DrawSprites: @ 0x022531A8
 	mov r1, #8
 	mov r2, #0x80000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_022532C4:
 	ldr r0, ov23_data_0225331C
 	bl ButtonList_Draw
@@ -2589,7 +2589,7 @@ Colosseum_DrawSprites: @ 0x022531A8
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov23_data_02253318
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc4]
@@ -2674,8 +2674,8 @@ ov23_func_02253324: @ 0x02253324
 SceneCasino3_Callback8: @ 0x022533EC
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	ldr r0, ov23_data_022534C8
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
@@ -2787,7 +2787,7 @@ SceneCasino3_Exit: @ 0x022534E8
 	ldr r0, ov23_data_02253690
 	bl ButtonList_FreeParts
 	ldr r0, ov23_data_02253694
-	bl func_02042BF4
+	bl TaskList_DeleteAll
 	ldr r0, ov23_data_0225368C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30]
@@ -4638,7 +4638,7 @@ ov23_func_02254D0C: @ 0x02254D0C
 	mov r2, r7
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6]
 	ldr r0, [r0, #0x60]
 	cmp r0, #0x64
@@ -4681,7 +4681,7 @@ ov23_func_02254D0C: @ 0x02254D0C
 	mov r2, r7
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r6, #8]
 	cmp r0, #0
 	addeq sp, sp, #4
@@ -4718,7 +4718,7 @@ ov23_func_02254D0C: @ 0x02254D0C
 	mov r0, #1
 	mov r1, #0
 	str r7, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 .L_02254EC8:
@@ -4751,7 +4751,7 @@ ov23_func_02254D0C: @ 0x02254D0C
 	mov r2, r4
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
@@ -4788,7 +4788,7 @@ ov23_func_02254F40: @ 0x02254F40
 	mov r1, #0
 	mov r3, #0x78000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
@@ -4831,7 +4831,7 @@ ov23_func_02254FC0: @ 0x02254FC0
 	mov r2, r5
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldrsb r1, [r4, #0x10]
 	mov r0, #0x2000
 	lsl r1, r1, #3
@@ -4865,7 +4865,7 @@ ov23_func_02254FC0: @ 0x02254FC0
 	mov r0, #1
 	mov r1, #0
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -5844,7 +5844,7 @@ ov23_func_02255C40: @ 0x02255C40
 	mov r2, r5
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 

@@ -449,7 +449,7 @@ ov01_func_0223A5C8: @ 0x0223A5C8
 	ldr r1, ov01_data_0223A680
 	add r0, r4, #0x1d0
 	str r1, [r4, #0x1c0]
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr ip, ov01_data_0223A684
 	mov r3, #0
 	ldr r0, ov01_data_0223A678
@@ -534,87 +534,87 @@ ov01_data_0223A6B4: @ 0x0223A6B4
 ov01_func_0223A6B8: @ 0x0223A6B8
 	push {r3, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #2
 	str r2, [r1, #0x260]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #8
 	str r2, [r1, #0x264]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #6
 	str r2, [r1, #0x268]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0xa
 	str r2, [r1, #0x26c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #1
 	str r2, [r1, #0x270]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #3
 	str r2, [r1, #0x274]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #5
 	str r2, [r1, #0x278]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #7
 	str r2, [r1, #0x27c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0xb
 	str r2, [r1, #0x280]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0xd
 	str r2, [r1, #0x284]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0xf
 	str r2, [r1, #0x288]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0x14
 	str r2, [r1, #0x28c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0x11
 	str r2, [r1, #0x290]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0xc
 	str r2, [r1, #0x294]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223A860
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x298]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	mov r0, #0x10
 	str r2, [r1, #0x29c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223A860
 	ldr r0, ov01_data_0223A864
@@ -670,197 +670,197 @@ ov01_data_0223A880: @ 0x0223A880
 ov01_func_0223A884: @ 0x0223A884
 	push {r3, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #2
 	str r2, [r1, #0x7c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #8
 	str r2, [r1, #0x80]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #6
 	str r2, [r1, #0x84]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xa
 	str r2, [r1, #0x88]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #1
 	str r2, [r1, #0x8c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #3
 	str r2, [r1, #0x90]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #5
 	str r2, [r1, #0x94]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #7
 	str r2, [r1, #0x98]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xb
 	str r2, [r1, #0x9c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xd
 	str r2, [r1, #0xa0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xf
 	str r2, [r1, #0xa4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x14
 	str r2, [r1, #0xa8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x11
 	str r2, [r1, #0xac]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xc
 	str r2, [r1, #0xb0]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223AC08
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0xb4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x10
 	str r2, [r1, #0xb8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #9
 	str r2, [r1, #0xc0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #4
 	str r2, [r1, #0xd0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #2
 	str r2, [r1, #0xd4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #8
 	str r2, [r1, #0xd8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #6
 	str r2, [r1, #0xdc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xa
 	str r2, [r1, #0xe0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #1
 	str r2, [r1, #0xe4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #3
 	str r2, [r1, #0xe8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #5
 	str r2, [r1, #0xec]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #7
 	str r2, [r1, #0xf0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0
 	str r2, [r1, #0xf4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xb
 	str r2, [r1, #0xf8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xd
 	str r2, [r1, #0xfc]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223AC08
 	add r2, r0, #4
 	mov r0, #0xf
 	str r2, [r1, #0x100]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x14
 	str r2, [r1, #0x104]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x11
 	str r2, [r1, #0x108]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xc
 	str r2, [r1, #0x10c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0xe
 	str r2, [r1, #0x110]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x15
 	str r2, [r1, #0x114]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x12
 	str r2, [r1, #0x118]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x13
 	str r2, [r1, #0x11c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AC08
 	mov r0, #0x10
 	str r2, [r1, #0x120]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r0, ov01_data_0223AC08
 	ldr r1, ov01_data_0223AC0C
@@ -931,87 +931,87 @@ ov01_data_0223AC30: @ 0x0223AC30
 ov01_func_0223AC34: @ 0x0223AC34
 	push {r3, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #2
 	str r2, [r1, #0x84]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #8
 	str r2, [r1, #0x88]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #6
 	str r2, [r1, #0x8c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0xa
 	str r2, [r1, #0x90]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #1
 	str r2, [r1, #0x94]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #3
 	str r2, [r1, #0x98]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #5
 	str r2, [r1, #0x9c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #7
 	str r2, [r1, #0xa0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0xb
 	str r2, [r1, #0xa4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0xd
 	str r2, [r1, #0xa8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0xf
 	str r2, [r1, #0xac]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0x14
 	str r2, [r1, #0xb0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0x11
 	str r2, [r1, #0xb4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0xc
 	str r2, [r1, #0xb8]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223ADDC
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0xbc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	mov r0, #0x10
 	str r2, [r1, #0xc0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223ADDC
 	ldr r0, ov01_data_0223ADE0
@@ -1067,87 +1067,87 @@ ov01_data_0223ADFC: @ 0x0223ADFC
 ov01_func_0223AE00: @ 0x0223AE00
 	push {r3, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #2
 	str r2, [r1, #0x164]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #8
 	str r2, [r1, #0x168]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #6
 	str r2, [r1, #0x16c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0xa
 	str r2, [r1, #0x170]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #1
 	str r2, [r1, #0x174]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #3
 	str r2, [r1, #0x178]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #5
 	str r2, [r1, #0x17c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #7
 	str r2, [r1, #0x180]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0xb
 	str r2, [r1, #0x184]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0xd
 	str r2, [r1, #0x188]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0xf
 	str r2, [r1, #0x18c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0x14
 	str r2, [r1, #0x190]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0x11
 	str r2, [r1, #0x194]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0xc
 	str r2, [r1, #0x198]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223AFA8
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x19c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	mov r0, #0x10
 	str r2, [r1, #0x1a0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223AFA8
 	ldr r0, ov01_data_0223AFAC
@@ -1203,87 +1203,87 @@ ov01_data_0223AFC8: @ 0x0223AFC8
 ov01_func_0223AFCC: @ 0x0223AFCC
 	push {r4, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #2
 	str r2, [r1, #0x1ac]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #8
 	str r2, [r1, #0x1b0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #6
 	str r2, [r1, #0x1b4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xa
 	str r2, [r1, #0x1b8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #1
 	str r2, [r1, #0x1bc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #3
 	str r2, [r1, #0x1c0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #5
 	str r2, [r1, #0x1c4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #7
 	str r2, [r1, #0x1c8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xb
 	str r2, [r1, #0x1cc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xd
 	str r2, [r1, #0x1d0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xf
 	str r2, [r1, #0x1d4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x14
 	str r2, [r1, #0x1d8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x11
 	str r2, [r1, #0x1dc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xc
 	str r2, [r1, #0x1e0]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223B358
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x1e4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x10
 	str r2, [r1, #0x1e8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	ldr r0, ov01_data_0223B35C
@@ -1320,112 +1320,112 @@ ov01_func_0223AFCC: @ 0x0223AFCC
 	ldr r1, ov01_data_0223B358
 	mov r0, #9
 	str r2, [r1, #0x200]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #4
 	str r2, [r1, #0x204]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #2
 	str r2, [r1, #0x208]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #8
 	str r2, [r1, #0x20c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #6
 	str r2, [r1, #0x210]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xa
 	str r2, [r1, #0x214]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #1
 	str r2, [r1, #0x218]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #3
 	str r2, [r1, #0x21c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #5
 	str r2, [r1, #0x220]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #7
 	str r2, [r1, #0x224]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0
 	str r2, [r1, #0x228]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xb
 	str r2, [r1, #0x22c]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223B358
 	add r2, r0, #4
 	mov r0, #0xd
 	str r2, [r1, #0x230]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xf
 	str r2, [r1, #0x234]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x14
 	str r2, [r1, #0x238]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x11
 	str r2, [r1, #0x23c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xc
 	str r2, [r1, #0x240]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0xe
 	str r2, [r1, #0x244]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x15
 	str r2, [r1, #0x248]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x12
 	str r2, [r1, #0x24c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x13
 	str r2, [r1, #0x250]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B358
 	mov r0, #0x10
 	str r2, [r1, #0x254]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223B358
 	add r0, r0, #4
 	str r0, [r1, #0x258]
@@ -1465,87 +1465,87 @@ ov01_data_0223B37C: @ 0x0223B37C
 ov01_func_0223B380: @ 0x0223B380
 	push {r4, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #2
 	str r2, [r1, #0x17c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #8
 	str r2, [r1, #0x180]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #6
 	str r2, [r1, #0x184]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xa
 	str r2, [r1, #0x188]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #1
 	str r2, [r1, #0x18c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #3
 	str r2, [r1, #0x190]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #5
 	str r2, [r1, #0x194]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #7
 	str r2, [r1, #0x198]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xb
 	str r2, [r1, #0x19c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xd
 	str r2, [r1, #0x1a0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xf
 	str r2, [r1, #0x1a4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x14
 	str r2, [r1, #0x1a8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x11
 	str r2, [r1, #0x1ac]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xc
 	str r2, [r1, #0x1b0]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223B6FC
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x1b4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x10
 	str r2, [r1, #0x1b8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	ldr r0, ov01_data_0223B700
@@ -1578,112 +1578,112 @@ ov01_func_0223B380: @ 0x0223B380
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #9
 	str r2, [r1, #0x1d0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #0xe
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #4
 	str r2, [r1, #0x1d4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #2
 	str r2, [r1, #0x1d8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #8
 	str r2, [r1, #0x1dc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #6
 	str r2, [r1, #0x1e0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xa
 	str r2, [r1, #0x1e4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #1
 	str r2, [r1, #0x1e8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #3
 	str r2, [r1, #0x1ec]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #5
 	str r2, [r1, #0x1f0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #7
 	str r2, [r1, #0x1f4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0
 	str r2, [r1, #0x1f8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #0xe
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xb
 	str r2, [r1, #0x1fc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xd
 	str r2, [r1, #0x200]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223B6FC
 	add r2, r0, #4
 	mov r0, #0xf
 	str r2, [r1, #0x204]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x14
 	str r2, [r1, #0x208]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x11
 	str r2, [r1, #0x20c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xc
 	str r2, [r1, #0x210]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0xe
 	str r2, [r1, #0x214]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x15
 	str r2, [r1, #0x218]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #0xe
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x12
 	str r2, [r1, #0x21c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x13
 	str r2, [r1, #0x220]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #0xe
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #0x10
 	str r2, [r1, #0x224]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223B6FC
 	add r0, r0, #4
 	str r0, [r1, #0x228]
@@ -1714,87 +1714,87 @@ ov01_data_0223B714: @ 0x0223B714
 ov01_func_0223B718: @ 0x0223B718
 	push {r3, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #2
 	str r2, [r1, #0x60]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #8
 	str r2, [r1, #0x64]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #6
 	str r2, [r1, #0x68]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0xa
 	str r2, [r1, #0x6c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #1
 	str r2, [r1, #0x70]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #3
 	str r2, [r1, #0x74]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #5
 	str r2, [r1, #0x78]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #7
 	str r2, [r1, #0x7c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0xb
 	str r2, [r1, #0x80]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0xd
 	str r2, [r1, #0x84]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0xf
 	str r2, [r1, #0x88]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0x14
 	str r2, [r1, #0x8c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0x11
 	str r2, [r1, #0x90]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0xc
 	str r2, [r1, #0x94]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223B930
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x98]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223B930
 	mov r0, #0x10
 	str r2, [r1, #0x9c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r3, r0, #4
 	ldr r1, ov01_data_0223B930
 	ldr r0, ov01_data_0223B934
@@ -1892,87 +1892,87 @@ ov01_data_0223B95C: @ 0x0223B95C
 ov01_func_0223B960: @ 0x0223B960
 	push {r4, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #2
 	str r2, [r1, #0x60]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #8
 	str r2, [r1, #0x64]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #6
 	str r2, [r1, #0x68]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0xa
 	str r2, [r1, #0x6c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #1
 	str r2, [r1, #0x70]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #3
 	str r2, [r1, #0x74]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #5
 	str r2, [r1, #0x78]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #7
 	str r2, [r1, #0x7c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0xb
 	str r2, [r1, #0x80]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0xd
 	str r2, [r1, #0x84]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0xf
 	str r2, [r1, #0x88]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0x14
 	str r2, [r1, #0x8c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0x11
 	str r2, [r1, #0x90]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0xc
 	str r2, [r1, #0x94]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223BAF4
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x98]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	mov r0, #0x10
 	str r2, [r1, #0x9c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BAF4
 	ldr r0, ov01_data_0223BAF8
@@ -2015,87 +2015,87 @@ ov01_data_0223BB08: @ 0x0223BB08
 ov01_func_0223BB0C: @ 0x0223BB0C
 	push {r3, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #2
 	str r2, [r1, #0x16c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #8
 	str r2, [r1, #0x170]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #6
 	str r2, [r1, #0x174]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xa
 	str r2, [r1, #0x178]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #1
 	str r2, [r1, #0x17c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #3
 	str r2, [r1, #0x180]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #5
 	str r2, [r1, #0x184]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #7
 	str r2, [r1, #0x188]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xb
 	str r2, [r1, #0x18c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xd
 	str r2, [r1, #0x190]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xf
 	str r2, [r1, #0x194]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x14
 	str r2, [r1, #0x198]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x11
 	str r2, [r1, #0x19c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xc
 	str r2, [r1, #0x1a0]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223BE78
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x1a4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x10
 	str r2, [r1, #0x1a8]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223BE78
 	add r0, r0, #4
 	str r0, [r1, #0x1b0]
@@ -2109,112 +2109,112 @@ ov01_func_0223BB0C: @ 0x0223BB0C
 	blo .L_0223BC70
 	ldr r1, ov01_data_0223BE84
 	str r0, [r1, #0x1d0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #1
 	str r2, [r1, #0x1c0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #2
 	str r2, [r1, #0x1c4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #3
 	str r2, [r1, #0x1c8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #4
 	str r2, [r1, #0x1cc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #5
 	str r2, [r1, #0x1d0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #6
 	str r2, [r1, #0x1d4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #7
 	str r2, [r1, #0x1d8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #8
 	str r2, [r1, #0x1dc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #9
 	str r2, [r1, #0x1e0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xa
 	str r2, [r1, #0x1e4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xb
 	str r2, [r1, #0x1e8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xc
 	str r2, [r1, #0x1ec]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xd
 	str r2, [r1, #0x1f0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0xe
 	str r2, [r1, #0x1f4]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223BE78
 	add r2, r0, #4
 	mov r0, #0xf
 	str r2, [r1, #0x1f8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x10
 	str r2, [r1, #0x1fc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x11
 	str r2, [r1, #0x200]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x12
 	str r2, [r1, #0x204]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x13
 	str r2, [r1, #0x208]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x14
 	str r2, [r1, #0x20c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223BE78
 	mov r0, #0x15
 	str r2, [r1, #0x210]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r0, ov01_data_0223BE78
 	ldr r1, ov01_data_0223BE88
@@ -2272,93 +2272,93 @@ ov01_func_0223BEA4: @ 0x0223BEA4
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #2
 	str r2, [r1, #0x60]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #8
 	str r2, [r1, #0x64]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #6
 	str r2, [r1, #0x68]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0xa
 	str r2, [r1, #0x6c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #1
 	str r2, [r1, #0x70]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #3
 	str r2, [r1, #0x74]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #5
 	str r2, [r1, #0x78]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #7
 	str r2, [r1, #0x7c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0xb
 	str r2, [r1, #0x80]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0xd
 	str r2, [r1, #0x84]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0xf
 	str r2, [r1, #0x88]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0x14
 	str r2, [r1, #0x8c]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0x11
 	str r2, [r1, #0x90]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0xc
 	str r2, [r1, #0x94]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223C118
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x98]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, #0x10
 	str r2, [r1, #0x9c]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r4, ov01_data_0223C11C
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C118
 	mov r0, r4
 	str r2, [r1, #0xa4]
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr r1, ov01_data_0223C120
 	mov r2, #0
 	str r1, [r4]
@@ -2499,87 +2499,87 @@ ov01_data_0223C168: @ 0x0223C168
 ov01_func_0223C16C: @ 0x0223C16C
 	push {r4, lr}
 	mov r0, #4
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #2
 	str r2, [r1, #0x1b4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #8
 	str r2, [r1, #0x1b8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #6
 	str r2, [r1, #0x1bc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0xa
 	str r2, [r1, #0x1c0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #1
 	str r2, [r1, #0x1c4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #3
 	str r2, [r1, #0x1c8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #5
 	str r2, [r1, #0x1cc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #7
 	str r2, [r1, #0x1d0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0xb
 	str r2, [r1, #0x1d4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0xd
 	str r2, [r1, #0x1d8]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0xf
 	str r2, [r1, #0x1dc]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0x14
 	str r2, [r1, #0x1e0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0x11
 	str r2, [r1, #0x1e4]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0xc
 	str r2, [r1, #0x1e8]
-	bl func_02034660
+	bl Chara_GetInfo
 	ldr r1, ov01_data_0223C318
 	add r2, r0, #4
 	mov r0, #0xe
 	str r2, [r1, #0x1ec]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	mov r0, #0x10
 	str r2, [r1, #0x1f0]
-	bl func_02034660
+	bl Chara_GetInfo
 	add r2, r0, #4
 	ldr r1, ov01_data_0223C318
 	ldr r0, ov01_data_0223C31C

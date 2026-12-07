@@ -847,7 +847,7 @@ ov00_data_021DAC58: @ 0x021DAC58
 BoardCmdUpdate69_WaitBrightnessFade: @ 0x021DAC5C
 	push {r3, lr}
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -2000,7 +2000,7 @@ BoardCmdStart67_FadeBrightnessToZero: @ 0x021DB96C
 	mov r1, r0
 	ldrsh r0, [r1, #0x30]
 	ldrsh r1, [r1, #0x32]
-	bl func_020319A0
+	bl Bright_FadeToZero
 	mov r0, #0
 	pop {r3, pc}
 
@@ -2011,7 +2011,7 @@ BoardCmdStart68_FadeBrightnessTo: @ 0x021DB988
 	ldrsh r0, [r2, #0x30]
 	ldrsh r1, [r2, #0x34]
 	ldrsh r2, [r2, #0x32]
-	bl func_020319FC
+	bl Bright_FadeTo
 	mov r0, #0
 	pop {r3, pc}
 
@@ -2922,7 +2922,7 @@ Ov00BlockOp_Destruct: @ 0x021DC338
 	str r0, [r4, #0xc]
 .L_021DC360:
 	mov r0, r4
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	pop {r4, pc}
 	.global ov00_data_021DC370
@@ -2943,7 +2943,7 @@ Ov00BlockOp_DeletingDestruct: @ 0x021DC374
 	str r0, [r4, #0xc]
 .L_021DC39C:
 	mov r0, r4
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -3051,7 +3051,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r2, #0
 	bl ov00_func_0220905C
 	ldr r0, ov00_data_021DC8B8
-	bl func_02046368
+	bl Gfx3d_SetTexAllocPos
 	ldr r0, ov00_data_021DC8BC
 	bl NNS_GfdSetFrmPlttVramState
 .L_021DC508:
@@ -3076,22 +3076,22 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r1, ov00_data_021DC8C0
 	str r0, [r1]
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0xc7
 	add r1, r0, #0x96
 	mov r2, #0x1c8
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	ldr r0, ov00_data_021DC8C4
-	bl func_02042BE4
+	bl TaskList_Init
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov00_data_021DC8C8
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	cmp r4, #0
 	beq .L_021DC5B8
 	ldr r0, ov00_data_021DC8CC
@@ -3148,7 +3148,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	b .L_021DC68C
 .L_021DC66C:
 	ldr r0, ov00_data_021DC8D8
-	bl func_02035B68
+	bl MasuTex_Reload
 	ldr r0, ov00_data_021DC8E4
 	bl Dice_RebindModels
 	ldr r0, ov00_data_021DC8E0
@@ -3187,13 +3187,13 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r0, ov00_data_021DC900
 	ldr r2, ov00_data_021DC8F8
 	mov r1, #1
-	bl func_0204609C
+	bl BgSched_SetPending
 	ldr r0, ov00_data_021DC900
 	ldr r2, ov00_data_021DC8FC
 	mov r1, #2
-	bl func_0204609C
+	bl BgSched_SetPending
 	ldr r0, ov00_data_021DC900
-	bl func_020460B8
+	bl BgSched_SetupNow
 	ldr r0, ov00_data_021DC904
 	bl MovePhase_Init
 	ldr r0, ov00_data_021DC908
@@ -3206,16 +3206,16 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r1, #1
 	bic r3, r3, #1
 	strh r3, [r2, #4]
-	bl func_0204609C
+	bl BgSched_SetPending
 	ldr r2, ov00_data_021DC8FC
 	ldr r0, ov00_data_021DC900
 	ldrh r3, [r2, #4]
 	mov r1, #2
 	bic r3, r3, #3
 	strh r3, [r2, #4]
-	bl func_0204609C
+	bl BgSched_SetPending
 	ldr r0, ov00_data_021DC900
-	bl func_020460B8
+	bl BgSched_SetupNow
 	bl OS_WaitVBlankIntr
 	ldr r0, ov00_data_021DC8F8
 	mov r1, #1
@@ -3227,7 +3227,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r0, #3
 	bl ov00_func_021D9740
 	ldr r0, ov00_data_021DC8D8
-	bl func_02035B84
+	bl MasuTex_LoadAndAlloc
 .L_021DC7A4:
 	cmp r4, #0
 	beq .L_021DC7C0
@@ -3246,10 +3246,10 @@ SceneBoard_Init: @ 0x021DC3F8
 	bl SceneBoard_OpenAssetPanel
 	mov r0, #1
 	mov r1, #0x294
-	bl func_020317F4
+	bl Bg_SetBackdropColor
 	ldr r1, ov00_data_021DC90C
 	mov r0, #2
-	bl func_020317F4
+	bl Bg_SetBackdropColor
 	mov r0, #0
 	bl Snd_LoadGroupLevel1
 	cmp r4, #0
@@ -3283,7 +3283,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	mov r0, #3
 	mov r1, #0x2000
 	str r3, [r2]
-	bl func_020319A0
+	bl Bright_FadeToZero
 	bl BoardStartSeq_Begin
 	b .L_021DC88C
 .L_021DC878:
@@ -3293,7 +3293,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	movne r1, #6
 	strne r1, [r0]
 .L_021DC88C:
-	bl func_02033304
+	bl CopyQueue_Flush
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021DC894
 ov00_data_021DC894: @ 0x021DC894
@@ -3399,7 +3399,7 @@ SceneBoard_Update: @ 0x021DC910
 	bl NNS_FndFreeToFrmHeap
 	bl G3X_Reset
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov00_data_021DCE78
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -3444,7 +3444,7 @@ SceneBoard_Update: @ 0x021DC910
 .L_021DC9B4:
 	bl BoardStartSeq_Update
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021DCB88
 	ldr r0, ov00_data_021DCE80
@@ -3540,7 +3540,7 @@ SceneBoard_Update: @ 0x021DC910
 	b .L_021DCB88
 .L_021DCB0C:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021DCB88
 	ldr r0, ov00_data_021DCE8C
@@ -3548,7 +3548,7 @@ SceneBoard_Update: @ 0x021DC910
 	cmp r2, #5
 	bne .L_021DCB38
 	ldr r0, ov00_data_021DCE90
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	b .L_021DCB88
 .L_021DCB38:
 	ldr r0, ov00_data_021DCE80
@@ -3556,7 +3556,7 @@ SceneBoard_Update: @ 0x021DC910
 	cmp r1, #0
 	beq .L_021DCB60
 	ldr r0, ov00_data_021DCE94
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	ldr r0, ov00_data_021DCE80
 	mov r1, #1
 	str r1, [r0, #0x1b8]
@@ -3571,7 +3571,7 @@ SceneBoard_Update: @ 0x021DC910
 	add r0, sp, #0x14
 	str r2, [sp, #0x18]
 	str r1, [sp, #0x14]
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 .L_021DCB88:
 	bl ov00_func_021DFC80
 	ldr r0, ov00_data_021DCE9C
@@ -3613,7 +3613,7 @@ SceneBoard_Update: @ 0x021DC910
 	ldr r0, ov00_data_021DCEB4
 	bl func_02035D80
 	ldr r0, ov00_data_021DCEB8
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov00_data_021DCEBC
 	add r5, sp, #0x70
 	ldm r0, {r0, r1, r2}
@@ -3696,7 +3696,7 @@ SceneBoard_Update: @ 0x021DC910
 	bl Camera_Apply
 	bl Board_DrawCharas
 	ldr r0, ov00_data_021DCEB8
-	bl func_02042CD8
+	bl TaskList_Draw
 	ldr r6, ov00_data_021DCEDC
 	add r5, sp, #0x34
 	ldm r6!, {r0, r1, r2, r3}
@@ -3742,7 +3742,7 @@ SceneBoard_Update: @ 0x021DC910
 .L_021DCE14:
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	bl SceneBoard_DrawMain
 	bl BoardScript_CallHook58
 	bl Sprite_WriteOamAllLists
@@ -3752,13 +3752,13 @@ SceneBoard_Update: @ 0x021DC910
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	bl SceneBoard_DrawSub
 	bl Sprite_WriteOamAllLists
 	ldr r0, ov00_data_021DCEB4
 	ldr r1, ov00_data_021DCEF4
 	ldr r2, ov00_data_021DCEA4
-	bl func_02035D90
+	bl BoardMap_DrawSquares
 	mov r1, #0
 	ldr r0, ov00_data_021DCEF8
 	str r1, [r0]
@@ -3883,11 +3883,11 @@ SceneBoard_Callback8: @ 0x021DCF04
 	bl ov00_func_021FCE0C
 .L_021DCF20:
 	ldr r0, ov00_data_021DCF58
-	bl func_02046110
+	bl BgSched_Update
 	bl BoardStartSeq_SetBlend
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	ldr r0, ov00_data_021DCF5C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3913,7 +3913,7 @@ SceneBoard_Exit: @ 0x021DCF60
 	ldr r0, ov00_data_021DD04C
 	bl BoardMenu_Free
 	ldr r0, ov00_data_021DD050
-	bl func_02042BF4
+	bl TaskList_DeleteAll
 	mov r0, #2
 	bl Scene_GetId
 	cmp r0, #2
@@ -3944,13 +3944,13 @@ SceneBoard_Exit: @ 0x021DCF60
 	b .L_021DD010
 .L_021DCFE0:
 	ldr r0, ov00_data_021DD078
-	bl func_02046390
+	bl Gfx3d_GetTexAllocPos
 	ldr r0, ov00_data_021DD07C
 	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #3
 	bl SceneBoard_SaveObjGfxFlags
 	mov r0, #3
-	bl func_0204EF94
+	bl SpritePool_Reset
 	ldr r0, ov00_data_021DD064
 	bl Dice_ReleaseModels
 	mov r0, #0
@@ -4393,7 +4393,7 @@ Board_InitPlayers: @ 0x021DD4B8
 	beq .L_021DD518
 	mov r0, sl
 	mov r1, fp
-	bl func_0203EAC8
+	bl PlayerStatusFx_Create
 .L_021DD518:
 	add r8, r8, #1
 	cmp r8, #4
@@ -4405,7 +4405,7 @@ Board_InitPlayers: @ 0x021DD4B8
 .L_021DD534:
 	ldr r1, [r4, #0x104]
 	mov r0, r6
-	bl func_0204F3DC
+	bl ExtraChara_Init
 	add r5, r5, #1
 	cmp r5, #3
 	add r6, r6, #0x2d8
@@ -4442,7 +4442,7 @@ Board_LoadCharas: @ 0x021DD560
 	beq .L_021DD5AC
 	mov r0, r7
 	mov r1, sb
-	bl func_0203EAC8
+	bl PlayerStatusFx_Create
 .L_021DD5AC:
 	add r5, r5, #1
 	cmp r5, #4
@@ -4599,7 +4599,7 @@ Board_RunPads: @ 0x021DD714
 	ldr r2, [r0, #0x78]
 	ldr r3, [r0, #0x94]
 	mov r0, sl
-	bl func_02037EC4
+	bl Player_RunPad
 	ldr r0, [r5, #0x144]
 	add sb, sb, #1
 	cmp sl, r0
@@ -4626,7 +4626,7 @@ Board_RunPads: @ 0x021DD714
 	ldr r2, [r0, #0x78]
 	ldr r3, [r0, #0x94]
 	mov r0, r5
-	bl func_02037EC4
+	bl Player_RunPad
 	add r0, r7, r8, lsl #2
 	str r6, [r0, #0x78]
 .L_021DD800:
@@ -5182,7 +5182,7 @@ Board_ReadStateKeys: @ 0x021DD8BC
 	sub r4, r0, #4
 	mov r0, #0x2d8
 	mla r0, r4, r0, r2
-	bl func_0204F6EC
+	bl ExtraChara_CheckEnd
 	cmp r0, #0
 	add r1, sp, #8
 	mov r2, r4
@@ -5481,7 +5481,7 @@ Board_UpdateState: @ 0x021DE094
 	ldr r0, ov00_data_021DECC0
 	mov r2, #8
 	add r1, r0, #0x7e00
-	bl func_020424C0
+	bl TintFade_Start
 	ldr r0, [r4, #0x20]
 	ldr r1, [r0]
 	ldr r1, [r1]
@@ -5561,7 +5561,7 @@ Board_UpdateState: @ 0x021DE094
 	mov r2, #1
 	mov r1, #0
 	str r2, [sp, #4]
-	bl func_02038334
+	bl Player_SetComputerControlled
 	b .L_021DEC5C
 .L_021DE338:
 	cmp r0, #0x20
@@ -5871,7 +5871,7 @@ Board_UpdateState: @ 0x021DE094
 	mov r0, #3
 	sub r1, r0, #0x13
 	mov r2, #0x800
-	bl func_020319FC
+	bl Bright_FadeTo
 	mov r0, #0x29
 	bl Board_RequestState
 	b .L_021DEC5C
@@ -6122,7 +6122,7 @@ Board_UpdateState: @ 0x021DE094
 	ldr r0, ov00_data_021DED38
 	mov r1, #1
 	str r1, [sp, #4]
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #0x26
 	bl Board_RequestState
 	b .L_021DEC5C
@@ -6130,7 +6130,7 @@ Board_UpdateState: @ 0x021DE094
 	ldr r0, ov00_data_021DED3C
 	mov r1, #1
 	str r1, [sp, #4]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [sp]
 	ldr r1, ov00_data_021DECA4
 	mov r2, #0x26
@@ -6195,7 +6195,7 @@ Board_UpdateState: @ 0x021DE094
 	b .L_021DEC5C
 .L_021DEC04:
 	ldr r0, [r4, #0x20]
-	bl func_0204F810
+	bl ExtraChara_UpdateExit
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0x25
@@ -6473,7 +6473,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r1, ov00_data_021DF85C
 	mov r0, #0x180
 	mov r2, #0x1e
-	bl func_020424C0
+	bl TintFade_Start
 	ldr r0, [r4, #0x20]
 	ldr r1, ov00_data_021DF860
 	bl ov00_func_021D7038
@@ -6491,7 +6491,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r1, ov00_data_021DF85C
 	mov r0, #0x80
 	mov r2, #0x1e
-	bl func_020424C0
+	bl TintFade_Start
 	ldr r0, ov00_data_021DF86C
 	mov r1, #1
 	bl SquareSelectCam_End
@@ -6650,7 +6650,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r0, #1
 	bl Board_SetMainDrawMode
 	mov r0, #1
-	bl func_0204EF94
+	bl SpritePool_Reset
 	ldr r0, ov00_data_021DF878
 	mov r1, #0
 	bl BoardMenu_SetItemTable
@@ -6814,7 +6814,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r0, #0x80
 	mov r2, #0x190
 	mov r3, #0
-	bl func_020424D0
+	bl TintFade_StartEx
 	ldr r0, [r4, #0x20]
 	mov r1, #0x400
 	bl ov00_func_021D7038
@@ -6871,7 +6871,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r1, #0
 	bl ov00_func_021D9908
 	mov r0, #1
-	bl func_0204EF94
+	bl SpritePool_Reset
 	ldr r0, ov00_data_021DF870
 	bl MisePanel_Close
 	ldr r0, ov00_data_021DF870
@@ -6880,7 +6880,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r0, #0x80
 	ldr r1, ov00_data_021DF8BC
 	mov r2, #0x1e
-	bl func_020424C0
+	bl TintFade_Start
 	ldr r0, ov00_data_021DF86C
 	mov r1, #1
 	bl SquareSelectCam_Start
@@ -7017,10 +7017,10 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	mov r1, #0
 	bl BoardMenu_StartSlide
 	mov r0, #1
-	bl func_0204EF94
+	bl SpritePool_Reset
 	mov r0, #1
 	sub r1, r0, #0xb
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 	ldr r0, ov00_data_021DF8DC
 	bl ov00_func_02204030
 	b .L_021DF83C
@@ -7176,7 +7176,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	b .L_021DF83C
 .L_021DF7E4:
 	ldr r0, [r4, #0x20]
-	bl func_0204F7BC
+	bl ExtraChara_BeginExit
 	b .L_021DF83C
 .L_021DF7F0:
 	ldr r0, [r4, #0x20]
@@ -7187,7 +7187,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	cmp r1, #0
 	bne .L_021DF818
 	mov r1, #0
-	bl func_02038334
+	bl Player_SetComputerControlled
 	bl ov00_func_021FD26C
 .L_021DF818:
 	ldr r0, ov00_data_021DF898
@@ -7957,8 +7957,8 @@ SceneBoard_Setup3D: @ 0x021DFF18
 	mov r0, #3
 	mov r1, #0x8000
 	mov r2, #1
-	bl func_02046298
-	bl func_02030FE8
+	bl Gfx3d_Init
+	bl Gfx3D_Init
 	ldr r0, ov00_data_021E0028
 	ldr r2, ov00_data_021E002C
 	lsr r1, r0, #0x10
@@ -8175,25 +8175,25 @@ BoardCasino_EnterScene: @ 0x021E0160
 	b .L_021E01D8
 .L_021E019C:
 	mov r0, #0x1c
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	mov r0, #0
 	bl ext_arm_02251120
 	pop {r3, pc}
 .L_021E01B0:
 	mov r0, #0x1d
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	mov r0, #0
 	bl ext_arm_02251120
 	pop {r3, pc}
 .L_021E01C4:
 	mov r0, #0x1e
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	mov r0, #0
 	bl ext_arm_02251120
 	pop {r3, pc}
 .L_021E01D8:
 	mov r0, #0x1f
-	bl func_020461B0
+	bl Overlay_LoadEntry
 	mov r0, #0
 	bl ext_arm_02251120
 	pop {r3, pc}
@@ -8450,7 +8450,7 @@ BoardMenu_Init: @ 0x021E04D4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_0204F324
+	bl SpriteMark_Init
 	add r1, r5, #0x14
 	mov r0, #0
 	mov r2, #0x54
@@ -8626,7 +8626,7 @@ BoardMenu_DrawHelpSprite: @ 0x021E06A4
 	ldr r2, [r4, #0x5c]
 	ldr r3, [r4, #0x60]
 	mov r1, r0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x64]
 	mvn r0, #0xf
 	cmp r1, r0
@@ -8792,7 +8792,7 @@ BoardMenu_ReadKeys: @ 0x021E08AC
 	mov r1, #0x20
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032A80
+	bl Pad_CursorDec
 	cmp r0, #0
 	beq .L_021E09AC
 	ldr r0, [r6, #0x14]
@@ -8837,7 +8837,7 @@ BoardMenu_ReadKeys: @ 0x021E08AC
 	mov r1, #0x10
 	mov r3, #0
 	str ip, [sp]
-	bl func_02032ACC
+	bl Pad_CursorInc
 	cmp r0, #0
 	beq .L_021E0A54
 	ldr r0, [r6, #0x14]
@@ -9352,7 +9352,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	mov r1, #0x40
 	mov r3, #0
 	str r8, [sp]
-	bl func_02032ACC
+	bl Pad_CursorInc
 	cmp r0, #0
 	beq .L_021E10D4
 	b .L_021E10C8
@@ -9372,7 +9372,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	mov r1, #0x80
 	mov r3, #0
 	str r8, [sp]
-	bl func_02032A80
+	bl Pad_CursorDec
 	cmp r0, #0
 	beq .L_021E1118
 	b .L_021E110C
@@ -9394,7 +9394,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	mov r1, #0x20
 	mov r3, #0
 	str r8, [sp]
-	bl func_02032A80
+	bl Pad_CursorDec
 	cmp r0, #0
 	beq .L_021E11C0
 	ldr r0, [r6, #0x14]
@@ -9439,7 +9439,7 @@ BoardMenu_ReadSubMenuKeys: @ 0x021E104C
 	mov r1, #0x10
 	mov r3, #0
 	str r8, [sp]
-	bl func_02032ACC
+	bl Pad_CursorInc
 	cmp r0, #0
 	beq .L_021E1268
 	ldr r0, [r6, #0x14]
@@ -9949,7 +9949,7 @@ BoardMenu_ShowHelpSprite: @ 0x021E165C
 	bl Sprite_GetMaxCellObjBytes
 	mov r1, r0
 	mov r0, #1
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	ldr r2, [r8, #0x58]
 	ldr r1, ov00_data_021E1874
 	str r0, [r2, #0x2c]
@@ -9959,7 +9959,7 @@ BoardMenu_ShowHelpSprite: @ 0x021E165C
 	mov r2, r8
 	orr r3, r3, #2
 	strb r3, [ip, #0x11]
-	bl func_0204F218
+	bl SpritePool_AddReleaseCallback
 .L_021E1818:
 	lsl r1, r6, #0x10
 	ldr r0, [r8, #0x58]
@@ -10023,7 +10023,7 @@ BoardMenu_StartPalAnim: @ 0x021E188C
 	add r0, sp, #0
 	bl PalAnimTask_Create
 	str r0, [r4, #0x28]
-	bl func_02042F58
+	bl PalAnimTask_LoadFrame
 	add sp, sp, #0x10
 	pop {r4, pc}
 	.global ov00_data_021E18DC
@@ -10044,7 +10044,7 @@ BoardMenu_StopPalAnim: @ 0x021E18E8
 	cmp r1, #0
 	popeq {r4, pc}
 	ldr r0, ov00_data_021E1910
-	bl func_02042D38
+	bl TaskList_Delete
 	mov r0, #0
 	str r0, [r4, #0x28]
 	pop {r4, pc}
@@ -10184,7 +10184,7 @@ BoardMenu_StartSlide: @ 0x021E1A88
 	cmp r1, #0
 	beq .L_021E1AD4
 	ldr r0, ov00_data_021E1B30
-	bl func_02042D38
+	bl TaskList_Delete
 .L_021E1AD4:
 	cmp r5, #0
 	bne .L_021E1AEC
@@ -10207,7 +10207,7 @@ BoardMenu_StartSlide: @ 0x021E1A88
 	bl MenuSlideTask_Init
 	ldr r0, ov00_data_021E1B30
 	mov r1, r5
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, r5, r6, pc}
 	.global ov00_data_021E1B2C
 ov00_data_021E1B2C: @ 0x021E1B2C
@@ -10284,10 +10284,10 @@ WinnerPhase_Begin: @ 0x021E1BA8
 	bl MIi_CpuClear32
 	bl BoardRes_LoadWinnerKnce
 	mov r0, r4
-	bl func_0204F324
+	bl SpriteMark_Init
 	mov r0, r4
 	mov r1, #1
-	bl func_0204F33C
+	bl SpriteMark_Push
 	mov r1, #1
 	ldr r0, ov00_data_021E1C7C
 	ldr r0, [r0, #0x158]
@@ -10309,7 +10309,7 @@ WinnerPhase_Begin: @ 0x021E1BA8
 	mov r0, r4
 	bic r1, r1, #1
 	strb r1, [r2, #0x11]
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	mov r0, r4
 	mov r1, #1
 	bl WinnerPhase_SetState
@@ -10369,7 +10369,7 @@ WinnerPhase_Update: @ 0x021E1CA4
 	mov r0, #3
 	add r1, r1, #2
 	str r1, [r4, #0x1c]
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021E1D28
 	ldr r0, [r4, #0x1c]
@@ -10416,7 +10416,7 @@ WinnerPhase_SetState: @ 0x021E1D4C
 .L_021E1D84:
 	bl Board_RecordEndStats
 	mov r0, r5
-	bl func_0204F378
+	bl SpriteMark_Pop
 	mov r0, r5
 	bl WinnerPhase_FreeKnce
 .L_021E1D98:
@@ -10620,7 +10620,7 @@ WinnerPhase_UpdateShow: @ 0x021E1E04
 	mov r0, r3
 	mov r1, #0
 	mov r2, #0x1000
-	bl func_02041C9C
+	bl Eff70Fx_Create
 	ldr r1, [r6, #0x24]
 	ldr r0, ov00_data_021E211C
 	bl AssetPanel_SetPlayer
@@ -10653,7 +10653,7 @@ WinnerPhase_UpdateShow: @ 0x021E1E04
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x800
-	bl func_020319FC
+	bl Bright_FadeTo
 	mov r0, #6
 	str r0, [r6, #0x18]
 	b .L_021E20E8
@@ -10708,7 +10708,7 @@ WinnerPhase_DrawSprite: @ 0x021E2120
 	mov r2, #0x80000
 	mov r3, #0x4000
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, pc}
 
 	arm_func_start Board_RecordEndStats
@@ -10766,7 +10766,7 @@ Board_RecordEndStats: @ 0x021E2144
 	subge r1, r8, #4
 	mlage r0, r1, r4, r6
 	ldr r1, [r5, r8, lsl #2]
-	bl func_02038A6C
+	bl Player_SetEndStat22C
 	add r8, r8, #1
 	cmp r8, #4
 	add r7, r7, #0x2c8

@@ -97,7 +97,7 @@ count`, then the data.
 These tiles are not loaded up front. `Sprite_WriteOam` builds OAM for a sprite
 with embedded tiles (`ctx+0x30` = 1). Whenever the sprite's dirty flag
 (`ctx+0x34`, set when the cell changes) is set, it copies each part's tiles
-to VRAM with `func_020332A8`:
+to VRAM with `CopyQueue_Add32`:
 
 * source: the embedded data + `(attr2 & 0x3FF) * 32`
 * size: the part's count of 32-byte units × 32. The count comes from the

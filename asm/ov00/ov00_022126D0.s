@@ -68,11 +68,11 @@ AiRoute_Alloc: @ 0x02212710
 	ldr r0, ov00_data_02212B10
 	mov r1, sb
 	mov r2, r5
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_02212B14
 	mov r1, r8
 	mov r2, r6
-	bl func_0204F660
+	bl Debug_Printf
 	add r0, r4, #8
 	bic r0, r0, #1
 	ldr r1, [sp, #0x38]
@@ -90,11 +90,11 @@ AiRoute_Alloc: @ 0x02212710
 	ldr r1, [sp, #0xc]
 	ldr r0, ov00_data_02212B18
 	mov r2, r7
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_02212B1C
 	mov r1, r4
 	mov r2, fp
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #0
 	str r0, [sl, #0x4c]
 	str sb, [sl, #0x50]
@@ -103,7 +103,7 @@ AiRoute_Alloc: @ 0x02212710
 	str r0, [sl, #0x7c]
 	ldr r0, ov00_data_02212B20
 	mov r1, r5
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r1, [sl, #0x44]
 	mov r2, r5
 	mov r0, #0
@@ -159,7 +159,7 @@ AiRoute_Alloc: @ 0x02212710
 	ldr r1, [sl, #0x5c]
 	ldr r0, ov00_data_02212B28
 	lsl r1, r1, #6
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r1, [sl, #0x58]
 	mov r0, #0
 	mov r2, #4
@@ -187,7 +187,7 @@ AiRoute_Alloc: @ 0x02212710
 	sub r2, r2, #0x100
 	mov r3, #0
 	add r8, r6, r4
-	bl func_02050490
+	bl BoardMapObj_GetExitMask
 	ldr r1, [sl, #0x58]
 	mov r7, #0
 	str r8, [r1, fp]
@@ -237,7 +237,7 @@ AiRoute_Alloc: @ 0x02212710
 	sub r2, r2, #0x100
 	mov r3, #1
 	add sb, r6, r4
-	bl func_02050490
+	bl BoardMapObj_GetExitMask
 	ldr r1, [sl, #0x60]
 	mov r8, #0
 	str sb, [r1, fp]
@@ -417,7 +417,7 @@ ov00_func_02212C1C: @ 0x02212C1C
 	cmp r5, r0
 	blt .L_02212CE4
 	ldr r0, ov00_data_02212D38
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [r8, #0x50]
 	mov r6, #0
 	cmp r0, #0
@@ -433,7 +433,7 @@ ov00_func_02212C1C: @ 0x02212C1C
 	str r2, [sp]
 	ldrb r2, [r3, #0x4d]
 	ldrb r3, [r3, #0x4e]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [r8, #0x50]
 	add r6, r6, #1
 	cmp r6, r0
@@ -957,7 +957,7 @@ ov00_func_02213074: @ 0x02213074
 	ldr r3, [r0, #0x64]
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0xc]
-	bl func_02050490
+	bl BoardMapObj_GetExitMask
 	str r0, [sp, #0x18]
 .L_0221339C:
 	ldr r0, [sp, #0x18]
@@ -1633,7 +1633,7 @@ ov00_func_02213B04: @ 0x02213B04
 	movne r2, #1
 	moveq r2, #0
 	mov r0, sb
-	bl func_02050AD8
+	bl BoardMapObj_GetSquareByte8Flag
 	ldr r1, [r7, #0x18]
 	cmp r0, #0
 	ldr r2, ov00_data_02213E5C
@@ -2362,19 +2362,19 @@ AiRoute_FreeSearch: @ 0x022145E4
 	mov r1, #0
 	str r1, [r0, #0xc]
 .L_02214630:
-	bl func_02032484
+	bl Mem_GetHeapStart
 	mov r6, r0
-	bl func_020324A4
+	bl Mem_GetHeapEnd
 	mov r5, r0
-	bl func_02032420
+	bl Mem_GetTotalFreeSize
 	mov r4, r0
-	bl func_02032450
+	bl Mem_GetAllocatableSize
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
 	str r0, [sp]
 	ldr r0, ov00_data_02214684
-	bl func_0204F660
+	bl Debug_Printf
 .L_02214664:
 	ldr r0, ov00_data_02214680
 	ldr r0, [r0, #0xc]
@@ -2698,19 +2698,19 @@ AiRoute_StartSearch: @ 0x02214A5C
 	bl ov00_func_02215760
 	mov r6, r0
 .L_02214AA8:
-	bl func_02032484
+	bl Mem_GetHeapStart
 	mov r5, r0
-	bl func_020324A4
+	bl Mem_GetHeapEnd
 	mov r4, r0
-	bl func_02032420
+	bl Mem_GetTotalFreeSize
 	mov fp, r0
-	bl func_02032450
+	bl Mem_GetAllocatableSize
 	mov r1, r5
 	mov r2, r4
 	mov r3, fp
 	str r0, [sp]
 	ldr r0, ov00_data_02214DC8
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #0xa8
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -2898,7 +2898,7 @@ AiRoute_StartSearch: @ 0x02214A5C
 	add r0, r0, #0x800
 	bl OS_WakeupThreadDirect
 	ldr r0, ov00_data_02214DDC
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov00_data_02214DC4
@@ -3194,9 +3194,9 @@ AiRoute_PollSearch: @ 0x02215158
 	mov r1, #0
 	ldr r0, ov00_data_022151A8
 	str r1, [r4, #0x9d0]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_022151AC
-	bl func_0204F660
+	bl Debug_Printf
 .L_02215194:
 	mov r0, #1
 	pop {r4, pc}
@@ -3217,19 +3217,19 @@ AiRoute_SearchThreadDtor: @ 0x022151B0
 	mov r7, r0
 	mov r0, #0
 	str r0, [r7, #0x9c8]
-	bl func_02032484
+	bl Mem_GetHeapStart
 	mov r6, r0
-	bl func_020324A4
+	bl Mem_GetHeapEnd
 	mov r5, r0
-	bl func_02032420
+	bl Mem_GetTotalFreeSize
 	mov r4, r0
-	bl func_02032450
+	bl Mem_GetAllocatableSize
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
 	str r0, [sp]
 	ldr r0, ov00_data_02215208
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	str r0, [r7, #0x9cc]
 	mov r0, #0
@@ -3278,7 +3278,7 @@ ov00_func_02215224: @ 0x02215224
 	cmp r0, #0xf
 	bne .L_02215284
 	ldr r0, ov00_data_022155E8
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0x4c
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3290,7 +3290,7 @@ ov00_func_02215224: @ 0x02215224
 	cmp r0, #4
 	blt .L_022152B0
 	ldr r0, ov00_data_022155EC
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0x4c
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3389,7 +3389,7 @@ ov00_func_02215224: @ 0x02215224
 	cmpne r0, #0x14
 	bne .L_02215424
 	ldr r0, ov00_data_02215600
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0x4c
 	mov r0, #1
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3405,7 +3405,7 @@ ov00_func_02215224: @ 0x02215224
 	mov r1, fp
 	str r2, [sp]
 	ldr r2, [sp, #0x1c]
-	bl func_02050490
+	bl BoardMapObj_GetExitMask
 	mvn r8, #0
 	ldr r7, ov00_data_022155F8
 	str r0, [sp, #0x20]
@@ -3506,7 +3506,7 @@ ov00_func_02215224: @ 0x02215224
 	blt .L_022153F0
 .L_022155D0:
 	ldr r0, ov00_data_02215604
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #0
 	add sp, sp, #0x4c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -6213,7 +6213,7 @@ Ai_UpdateParamRow: @ 0x02217908
 	ldr r3, [r6, #0x720]
 	ldr r0, ov00_data_02217970
 	mov r1, r4
-	bl func_0204F660
+	bl Debug_Printf
 .L_02217954:
 	mov r0, r6
 	mov r1, r5
@@ -6423,7 +6423,7 @@ ov00_func_02217BA4: @ 0x02217BA4
 	add r6, r1, r7
 	ldr r2, [r6, #0xa4]
 	mov r1, r5
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r1, [r6, #0xa4]
 	ldr r0, [sp, #0xc]
 	cmp r1, r0
@@ -6478,7 +6478,7 @@ ov00_func_02217BA4: @ 0x02217BA4
 	ldr r1, [r6, #0x98]
 	ldr r2, [r6, #0x9c]
 	mov r3, sb
-	bl func_0204F660
+	bl Debug_Printf
 	cmp sb, r4
 	movgt r4, sb
 	strgt r5, [sp, #8]
@@ -6492,7 +6492,7 @@ ov00_func_02217BA4: @ 0x02217BA4
 	ldr r0, ov00_data_02217D30
 	ldr r1, [sp, #8]
 	mov r2, r4
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [sp, #8]
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7045,7 +7045,7 @@ ov00_func_02218210: @ 0x02218210
 	str r6, [sp, #4]
 	str r4, [sp, #8]
 	str r5, [sp, #0xc]
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0x10
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7216,7 +7216,7 @@ Ai_IsAbleToTrade: @ 0x02218480
 	str r1, [sp, #0x28]
 	ldr r1, [sb, #0xc]
 	ldr r2, [sb, #0x20]
-	bl func_0204F660
+	bl Debug_Printf
 .L_022186C0:
 	ldr r2, [sb, #0x28]
 	cmp r2, #0
@@ -7272,7 +7272,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	ldr r3, [sb, #0x18]
 	ldr r0, ov00_data_02218A94
 	ldmib sb, {r1, r2}
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_02218A98
 	ldr r2, [sb, #4]
 	ldr r0, [r0, #4]
@@ -7306,7 +7306,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	mov fp, #2
 .L_022187EC:
 	ldr r0, ov00_data_02218A9C
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_02218A98
 	ldr r2, [sb, #0x18]
 	ldr r0, [r0, #4]
@@ -7324,7 +7324,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	moveq r0, #0
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, ov00_data_02218AA0
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r2, [sb, #0x1c]
 	cmp r2, #0
 	blt .L_02218880
@@ -7344,13 +7344,13 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	mov r6, #2
 .L_02218880:
 	ldr r0, ov00_data_02218AA4
-	bl func_0204F660
+	bl Debug_Printf
 	cmp fp, r6
 	addne sp, sp, #0xc
 	movne r0, #0
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, ov00_data_02218AA8
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r1, [r5, #0x28]
 	ldr r0, [r7, #0x28]
 	cmp r1, r0
@@ -7361,7 +7361,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	moveq r0, #0
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, ov00_data_02218AAC
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [sp, #4]
 	ldr r3, [r8, #8]
 	ldr r2, [r0, #8]
@@ -7373,7 +7373,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	moveq r0, #0
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, ov00_data_02218AB0
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [sp, #8]
 	ldr r1, [sl, #0x3b4]
 	cmp r0, #0
@@ -7383,7 +7383,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	addne r6, r6, r0
 	ldr r0, ov00_data_02218AB4
 	mov r1, r6
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [sl, #0x3b4]
 	cmp r4, #0
 	ldrsh r1, [r0, #0x32]
@@ -7398,9 +7398,9 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	sub r1, r0, r1, asr #8
 	ldr r0, ov00_data_02218AB8
 	str r1, [sb, #0x28]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_02218ABC
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, sl
 	bl PlayerCtl_GetPlayerIndex
 	add r1, r5, r0, lsl #2
@@ -7412,7 +7412,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	ldr r2, [r0, #0x40]
 	bne .L_022189A4
 	ldr r0, ov00_data_02218AC0
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0xc
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7421,7 +7421,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	cmp r2, r1
 	ble .L_022189C4
 	ldr r0, ov00_data_02218AC4
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0xc
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7433,7 +7433,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	cmp r2, r1
 	ble .L_022189F0
 	ldr r0, ov00_data_02218AC8
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0xc
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7454,7 +7454,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	ldr r1, [r0, #0x30]
 	ldr r0, ov00_data_02218ACC
 	mov r2, r4
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0xc
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7815,7 +7815,7 @@ ov00_func_02218DF0: @ 0x02218DF0
 	str r2, [r4, #0x420]
 	mov r3, #0
 	str r3, [r4, #0x42c]
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	str r0, [r4, #0x8e4]
 	pop {r4, pc}
@@ -8016,7 +8016,7 @@ ov00_func_02218EC8: @ 0x02218EC8
 	sub r3, r1, r2
 	ldr r1, [sp, #4]
 	str r3, [r8, #0xa4]
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #8
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8088,7 +8088,7 @@ ov00_func_022191CC: @ 0x022191CC
 	movlt r0, #0
 	poplt {r3, r4, r5, r6, r7, r8, sb, pc}
 	ldr r0, ov00_data_02219348
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, r4
 	ldr r7, [r4, #0x8f0]
 	bl ov00_func_02217A28
@@ -8098,17 +8098,17 @@ ov00_func_022191CC: @ 0x022191CC
 	mov r2, r6
 	ldr r0, ov00_data_0221934C
 	mov r3, sb
-	bl func_0204F660
+	bl Debug_Printf
 	mul r6, r7, r5
 	mov r1, r7
 	mov r2, r5
 	ldr r0, ov00_data_02219350
 	mov r3, r6
-	bl func_0204F660
+	bl Debug_Printf
 	cmp sb, r6
 	bge .L_022192A8
 	ldr r0, ov00_data_02219354
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L_022192A8:
@@ -8144,7 +8144,7 @@ ov00_func_022191CC: @ 0x022191CC
 	str r2, [r4, #0x420]
 	mov r3, #0
 	str r3, [r4, #0x42c]
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	str r0, [r4, #0x8e4]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -8341,7 +8341,7 @@ Ai_MmTradeShop: @ 0x022193BC
 	str r2, [sp, #4]
 	ldr r2, [sp, #0x24]
 	ldr r3, [sp, #0x34]
-	bl func_0204F660
+	bl Debug_Printf
 	add sp, sp, #0x48
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8369,7 +8369,7 @@ Ai_MmTradeShop: @ 0x022193BC
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	ldr r3, [sp, #0x34]
-	bl func_0204F660
+	bl Debug_Printf
 	add r1, sl, #0x28
 	mov r2, #2
 .L_02219640:
@@ -8497,7 +8497,7 @@ Ai_MmRebuild: @ 0x022196E8
 	cmp r0, r1
 	ble .L_02219894
 	ldr r0, ov00_data_022198A4
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, r7
 	bl ov00_func_02217FC0
 	mov r0, r7
@@ -8506,7 +8506,7 @@ Ai_MmRebuild: @ 0x022196E8
 	bmi .L_02219894
 	ldr r0, ov00_data_022198A8
 	mov r1, r4
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r8, ov00_data_0221989C
 	mov r5, #0
 .L_02219820:
@@ -8957,7 +8957,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	ldr r3, [r5, #0x20]
 	str r3, [sp, #4]
 	ldr r3, [r5, #0xc]
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, ov00_data_0221A424
 	ldr r2, [r5, #0xc]
 	ldr r0, [r0, #4]
@@ -8987,7 +8987,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	cmp sb, r0, asr #1
 	ble .L_02219EA4
 	ldr r0, ov00_data_0221A430
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	add sp, sp, #0x34
 	str r0, [r5, #0x28]
@@ -9007,7 +9007,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	cmp r0, r8
 	blt .L_02219EF0
 	ldr r0, ov00_data_0221A43C
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	add sp, sp, #0x34
 	str r0, [r5, #0x28]
@@ -9019,7 +9019,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	cmp r7, r0
 	beq .L_02219F1C
 	ldr r0, ov00_data_0221A440
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	add sp, sp, #0x34
 	str r0, [r5, #0x28]
@@ -9048,7 +9048,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	cmp r1, r0
 	bgt .L_02219F88
 	ldr r0, ov00_data_0221A44C
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	add sp, sp, #0x34
 	str r0, [r5, #0x28]
@@ -9114,7 +9114,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	cmpne r1, r0
 	bne .L_0221A080
 	ldr r0, ov00_data_0221A450
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	add sp, sp, #0x34
 	str r0, [r5, #0x28]
@@ -9135,7 +9135,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	ldr r8, [r4, #4]
 	blt .L_0221A0D0
 	ldr r0, ov00_data_0221A454
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	add sp, sp, #0x34
 	str r0, [r5, #0x28]
@@ -9183,7 +9183,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	ldr r0, ov00_data_0221A458
 	mov r1, r4
 	mov r3, sb
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [r6, #0x3b4]
 	ldrsh r0, [r0, #0x32]
 	add r0, r4, r0
@@ -9240,7 +9240,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	b .L_0221A418
 .L_0221A244:
 	ldr r0, ov00_data_0221A464
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r0, [r5, #0x20]
 	cmp r0, #0
 	ble .L_0221A284
@@ -9250,14 +9250,14 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	cmp r0, r1
 	bge .L_0221A284
 	ldr r0, ov00_data_0221A468
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	add sp, sp, #0x34
 	str r0, [r5, #0x28]
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 .L_0221A284:
 	ldr r0, ov00_data_0221A46C
-	bl func_0204F660
+	bl Debug_Printf
 	str r7, [sp, #8]
 	ldr r0, [r5, #0xc]
 	add r1, sp, #8
@@ -9277,13 +9277,13 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	cmp r0, #0
 	beq .L_0221A408
 	ldr r0, ov00_data_0221A470
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r2, [sp, #0x30]
 	ldr r1, [r5, #0x20]
 	cmp r1, r2
 	bgt .L_0221A300
 	ldr r0, ov00_data_0221A474
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #0
 	str r0, [r5, #0x28]
 	b .L_0221A418
@@ -9337,7 +9337,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	ldr r0, ov00_data_0221A478
 	mov r1, r7
 	mov r2, r4
-	bl func_0204F660
+	bl Debug_Printf
 	ldr r1, [sp, #0x30]
 	mov r0, #2
 	rsb r1, r1, #0
@@ -9354,13 +9354,13 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	asr r6, r2, #8
 	mov r2, r4
 	str r6, [sp]
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	str r0, [r5, #0x28]
 	b .L_0221A418
 .L_0221A408:
 	ldr r0, ov00_data_0221A480
-	bl func_0204F660
+	bl Debug_Printf
 	mov r0, #1
 	str r0, [r5, #0x28]
 .L_0221A418:

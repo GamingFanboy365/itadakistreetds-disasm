@@ -77,7 +77,7 @@ SceneAvatarShop_Init: @ 0x021CA190
 	blx r1
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	pop {r3, pc}
 	.global ov01_data_021CA238
 ov01_data_021CA238: @ 0x021CA238
@@ -106,9 +106,9 @@ SceneAvatarShop_Update: @ 0x021CA248
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
-	bl func_020319FC
+	bl Bright_FadeTo
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	popne {r4, pc}
 	cmp r4, #0
@@ -389,7 +389,7 @@ AvatarShop_Setup3D: @ 0x021CA5F4
 	mov r0, #1
 	mov r1, #0x2000
 	mov r2, #0
-	bl func_02046298
+	bl Gfx3d_Init
 	bl G3X_InitMtxStack
 	ldr r1, ov01_data_021CA674
 	ldr r0, ov01_data_021CA678
@@ -414,7 +414,7 @@ AvatarShop_Setup3D: @ 0x021CA5F4
 	strh r2, [r1]
 	str r3, [r1, #0x520]
 	bl AvatarShop_SetupLights
-	bl func_020312FC
+	bl TexQueue_Clear
 	pop {r4, pc}
 	.global ov01_data_021CA674
 ov01_data_021CA674: @ 0x021CA674
@@ -473,21 +473,21 @@ AvatarShop_SetupGfx: @ 0x021CA684
 	mov r0, r4
 	bl AvatarShop_SetupSubBgs
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov01_data_021CA798
 	mov r2, #0x2b40
-	bl func_0204EEE8
-	bl func_02052A24
+	bl SpritePool_Init
+	bl ObjFont_Init
 	mov r0, #1
 	str r0, [r4, #0x24]
 	mov r0, #0x40
@@ -532,7 +532,7 @@ AvatarShop_UpdateCommon: @ 0x021CA79C
 	strne r0, [r4, #0x1c]
 	popne {r4, pc}
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	popne {r4, pc}
 	ldr r0, [r4, #0x24]
@@ -592,7 +592,7 @@ ov01_data_021CA8A4: @ 0x021CA8A4
 AvatarShop_ReleaseCommon: @ 0x021CA8A8
 	push {r4, lr}
 	mov r4, r0
-	bl func_020530A4
+	bl ObjFont_Free
 	ldr r4, [r4, #8]
 	cmp r4, #0
 	beq .L_021CA8D0
@@ -914,7 +914,7 @@ AvatarShop_DrawSub: @ 0x021CACB0
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, [r5, #0x3c]
 	bl ov01_func_021CFE2C
 	ldr r0, [r5, #0x40]
@@ -1063,28 +1063,28 @@ ov01_func_021CAEF4: @ 0x021CAEF4
 	mov r1, #0
 	mov r2, #0x78000
 	mov r3, #0x32000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x68]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x78000
 	mov r3, #0x52000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x7c]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x78000
 	mov r3, #0x72000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, [r4, #0x90]
 	mov r0, #1
 	str r1, [sp]
 	mov r1, #0
 	mov r2, #0x78000
 	mov r3, #0x92000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
@@ -1292,8 +1292,8 @@ ov01_data_021CB1B4: @ 0x021CB1B4
 ov01_func_021CB1B8: @ 0x021CB1B8
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	pop {r3, pc}
 
 	arm_func_start AvatarShop_CheckDone
@@ -2200,7 +2200,7 @@ ov01_func_021CBD08: @ 0x021CBD08
 	mov r0, #1
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -2284,7 +2284,7 @@ ov01_func_021CBE24: @ 0x021CBE24
 	mov r0, #1
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -2435,7 +2435,7 @@ ov01_func_021CBFC8: @ 0x021CBFC8
 	ldr r2, [sp, #0x1c]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	sub r0, sb, #5
 	cmp r0, #0
 	lsl r0, r0, #0xc
@@ -2475,7 +2475,7 @@ ov01_func_021CBFC8: @ 0x021CBFC8
 	ldr r2, [sp, #0x20]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r0, sb, #1
 	cmp r0, #0
 	lsl r0, r0, #0xc
@@ -3123,7 +3123,7 @@ ov01_func_021CC8A8: @ 0x021CC8A8
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	add r6, r5, #0xb0
 	mov r4, #0
 .L_021CCAA8:
@@ -3478,7 +3478,7 @@ AvatarShopBuy_Init: @ 0x021CCEF4
 	bl AvatarShopBuy_LoadAvatarModel
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	pop {r4, pc}
 
 	arm_func_start AvatarShopBuy_Update
@@ -3782,7 +3782,7 @@ ov01_func_021CD284: @ 0x021CD284
 	mov r0, #1
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -3897,7 +3897,7 @@ ov01_func_021CD3D0: @ 0x021CD3D0
 	mov r2, r4
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021CD4AC:
 	ldr r3, [fp, #8]
 	add r8, r8, #1
@@ -4662,7 +4662,7 @@ ov01_func_021CDD64: @ 0x021CDD64
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	add r6, r5, #0xb0
 	mov r4, #0
 .L_021CDFAC:
@@ -4920,7 +4920,7 @@ AvatarShopDressUp_Init: @ 0x021CE2A0
 	bl AvatarShopDressUp_LoadAvatarModel
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	pop {r4, pc}
 
 	arm_func_start AvatarShopDressUp_Update
@@ -5432,7 +5432,7 @@ ov01_func_021CE900: @ 0x021CE900
 	mov r0, #1
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -5517,7 +5517,7 @@ ov01_func_021CEA20: @ 0x021CEA20
 	mov r0, #1
 	mov r1, #0
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -5668,7 +5668,7 @@ ov01_func_021CEBC4: @ 0x021CEBC4
 	ldr r2, [sp, #0x1c]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	sub r0, sb, #5
 	cmp r0, #0
 	lsl r0, r0, #0xc
@@ -5708,7 +5708,7 @@ ov01_func_021CEBC4: @ 0x021CEBC4
 	ldr r2, [sp, #0x20]
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r0, sb, #1
 	cmp r0, #0
 	lsl r0, r0, #0xc
@@ -6600,7 +6600,7 @@ ov01_func_021CF66C: @ 0x021CF66C
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	add r6, r5, #0xb0
 	mov r4, #0
 .L_021CFA54:
@@ -6811,7 +6811,7 @@ AvatarShopSell_Init: @ 0x021CFCB8
 	bl AvatarShopSell_LoadMainGfx
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	pop {r4, pc}
 
 	arm_func_start AvatarShopSell_Update
@@ -6931,7 +6931,7 @@ ov01_func_021CFE2C: @ 0x021CFE2C
 	ldr r2, [r4, #0x3c]
 	ldr r3, [r4, #0x40]
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
@@ -7652,7 +7652,7 @@ AvatarModel_Update: @ 0x021D0648
 	cmp r0, #0
 	beq .L_021D0764
 	mov r0, #4
-	bl func_02032DE8
+	bl HitRect_FindTouched
 	cmp r0, #0
 	moveq r1, #0
 	streq r1, [r4, #0x18]
@@ -7660,7 +7660,7 @@ AvatarModel_Update: @ 0x021D0648
 	moveq r0, #1
 	streq r0, [r4, #0x18]
 	mov r0, #2
-	bl func_02032DE8
+	bl HitRect_FindTouched
 	cmp r0, #0
 	bne .L_021D071C
 	ldr r0, [r4, #0x18]
@@ -7871,7 +7871,7 @@ AvatarModel_SetZoomRects: @ 0x021D0924
 	addeq sp, sp, #8
 	popeq {r3, r4, r5, pc}
 	ldr r0, ov01_data_021D09AC
-	bl func_02032B4C
+	bl Touch_Reset
 	bl HitRect_Reset
 	mov r3, #0
 	str r3, [sp]
@@ -7916,7 +7916,7 @@ AvatarCamera_Set: @ 0x021D09B0
 	strh r0, [r1, #0x36]
 	ldr r0, ov01_data_021D0A0C
 	strh r2, [r1, #0x38]
-	bl func_020463A4
+	bl Camera_ApplyPerspective
 	pop {r3, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -8458,7 +8458,7 @@ Gfx_LoadObjPaletteFile: @ 0x021D10D4
 	mov r0, r1
 	bl File_LoadToHeap
 	mov r4, r0
-	bl func_020324C8
+	bl File_GetLastReadSize
 	mov r1, r0
 	mov r0, r4
 	bl DC_FlushRange
@@ -8657,7 +8657,7 @@ SpriteObj_SetupAffine: @ 0x021D12D4
 	add r0, r7, #4
 	mov r1, r6
 	mov r3, #1
-	bl func_020305E4
+	bl Sprite_SetAffine
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start SpriteObj_SetAffineScale
@@ -8738,13 +8738,13 @@ SpriteObj_Draw: @ 0x021D13B8
 	mov r2, r4
 	mov r3, r5
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r2, [r6, #0x48]
 	cmp r2, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	ldrsb r1, [r2, #0x24]
 	ldr r0, [r6]
-	bl func_02030990
+	bl Oam_SetAffineMatrix
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start MsgWin_Construct
@@ -8917,7 +8917,7 @@ ov01_func_021D16A0: @ 0x021D16A0
 	asr r1, r1, #3
 	asr r2, r2, #3
 	mov r3, #0x7f
-	bl func_02051E8C
+	bl TextBox_PrintUtf16f
 	add sp, sp, #8
 	pop {r3, pc}
 
@@ -8933,7 +8933,7 @@ MsgWin_Draw: @ 0x021D16CC
 	ldr r2, [r0, #0x14]
 	add r0, r0, #0x15c
 	lsr r3, r3, #0x10
-	bl func_0205264C
+	bl MsgPanel_Draw
 	pop {r3, pc}
 
 	arm_func_start ov01_func_021D16FC
@@ -8943,7 +8943,7 @@ ov01_func_021D16FC: @ 0x021D16FC
 	cmp r1, #0
 	popeq {r3, pc}
 	add r0, r0, #0x2f0
-	bl func_02051B38
+	bl TextBox_Draw
 	pop {r3, pc}
 
 	arm_func_start MsgWin_Update
@@ -8962,7 +8962,7 @@ MsgWin_Update: @ 0x021D1718
 	bne .L_021D179C
 	add r0, r4, #0x15c
 	mov r1, #0
-	bl func_0205287C
+	bl MsgPanel_ReadChoice
 	cmp r0, #1
 	moveq r0, #1
 	streq r0, [r4, #0x24]
@@ -9431,7 +9431,7 @@ SceneItemTrade_Init: @ 0x021D1D80
 	bl ItemTrade_SetupGfx
 	mov r0, #3
 	mov r1, #0x10
-	bl func_02031A8C
+	bl Bright_Set
 	pop {r4, pc}
 	.global ov01_data_021D1DC4
 ov01_data_021D1DC4: @ 0x021D1DC4
@@ -9450,9 +9450,9 @@ SceneItemTrade_Update: @ 0x021D1DC8
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
-	bl func_020319FC
+	bl Bright_FadeTo
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	bne .L_021D1E3C
 	ldr r0, ov01_data_021D1E50
@@ -9520,7 +9520,7 @@ ItemTrade_Construct: @ 0x021D1EA4
 	mov r5, r0
 	add r0, r5, #0xc4
 	mov r4, r1
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr r0, ov01_data_021D1EFC
 	mov r1, r5
 	str r0, [r5, #0xc4]
@@ -9568,7 +9568,7 @@ ov01_func_021D1F04: @ 0x021D1F04
 	str r0, [r4, #0xd0]
 .L_021D1F4C:
 	add r0, r4, #0xc4
-	bl func_02039E64
+	bl BlockOp_BaseDestruct
 	mov r0, r4
 	pop {r4, pc}
 	.global ov01_data_021D1F5C
@@ -9628,20 +9628,20 @@ ItemTrade_SetupGfx: @ 0x021D1F78
 	mov r0, r4
 	bl ov01_func_021D2388
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov01_data_021D2108
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	mov r0, #3
 	ldr r1, ov01_data_021D210C
 	mov r2, #0
@@ -9652,7 +9652,7 @@ ItemTrade_SetupGfx: @ 0x021D1F78
 	mov r2, #0
 	mov r3, #0x4000
 	bl MI_DmaFill32
-	bl func_02052A24
+	bl ObjFont_Init
 	mov r0, r4
 	bl ov01_func_021D4E18
 	mov r0, r4
@@ -9718,7 +9718,7 @@ ItemTrade_Update: @ 0x021D211C
 	cmp r0, #0
 	bne .L_021D2180
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov01_data_021D218C
 	mov r1, #3
 	ldr r0, [r0]

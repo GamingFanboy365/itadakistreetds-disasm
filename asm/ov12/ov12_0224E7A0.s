@@ -14,12 +14,12 @@ Map08_OnLoad: @ 0x0224E7A0
 	mov r2, #0xb
 	mov r7, r0
 	mov r4, r3
-	bl func_0204FFC8
+	bl BoardMapObj_SetSquareBytes
 	ldr r1, ov12_data_0224E80C
 	mov r0, r7
 	mov r2, r5
 	mov r3, #0x3b
-	bl func_0205001C
+	bl BoardMapObj_CopyNeighbors
 	mov r0, r5
 	mov r1, r4
 	ldr r2, [r7, #0x30]
@@ -28,10 +28,10 @@ Map08_OnLoad: @ 0x0224E7A0
 	mov r2, r4
 	ldr r1, ov12_data_0224E810
 	mov r3, #0x3b
-	bl func_0205001C
+	bl BoardMapObj_CopyNeighbors
 	mov r0, r6
 	mov r1, #2
-	bl func_02037C14
+	bl Map_CalcBounds
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov12_data_0224E808
 ov12_data_0224E808: @ 0x0224E808
@@ -191,7 +191,7 @@ Map08_InitModels: @ 0x0224E9B0
 	mov r0, r4
 	mov r1, #0x38
 	add r2, r2, #0x400
-	bl func_02050090
+	bl BoardMapObj_LoadMapDataEntry
 	mov r5, #0
 	add r6, r4, #0x34
 	mov r7, r4
@@ -200,7 +200,7 @@ Map08_InitModels: @ 0x0224E9B0
 	mov r0, r4
 	mov r2, r5
 	mov r3, r6
-	bl func_020500AC
+	bl BoardMapObj_InitRenderObj
 	ldr r0, [r4, #0x14]
 	add r5, r5, #1
 	str r0, [r7, #0x398]
@@ -218,51 +218,51 @@ Map08_InitModels: @ 0x0224E9B0
 	mov r1, r0
 	mov r0, r4
 	add r2, r4, #0x410
-	bl func_0204FFA4
+	bl BoardMapObj_SplitColour
 	mov r0, r4
 	add r2, r4, #0x590
 	mov r1, #0x3a
-	bl func_02050290
+	bl BoardMapObj_LoadAnimFile
 	add r0, r4, #0x37c
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0x88
 	mov r2, #0
 	add r3, r4, #0x590
-	bl func_02050254
+	bl BoardMapObj_AddAnim
 	add r0, r4, #0x380
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0x22c
 	mov r2, #1
 	add r3, r4, #0x590
-	bl func_02050254
+	bl BoardMapObj_AddAnim
 	add r0, r4, #0x384
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0x280
 	mov r2, #2
 	add r3, r4, #0x590
-	bl func_02050254
+	bl BoardMapObj_AddAnim
 	add r0, r4, #0x388
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0x2d4
 	mov r2, #3
 	add r3, r4, #0x590
-	bl func_02050254
+	bl BoardMapObj_AddAnim
 	add r0, r4, #0x38c
 	str r0, [sp]
 	mov r0, r4
 	add r1, r4, #0x328
 	mov r2, #4
 	add r3, r4, #0x590
-	bl func_02050254
+	bl BoardMapObj_AddAnim
 	mov r0, r4
 	mov r1, #0x39
 	add r2, r4, #0x18c
 	add r2, r2, #0x400
-	bl func_02050290
+	bl BoardMapObj_LoadAnimFile
 	add r0, r4, #0x390
 	str r0, [sp]
 	mov r0, r4
@@ -270,7 +270,7 @@ Map08_InitModels: @ 0x0224E9B0
 	mov r2, #0
 	add r3, r4, #0x18c
 	add r3, r3, #0x400
-	bl func_02050254
+	bl BoardMapObj_AddAnim
 	add r0, r4, #0x394
 	str r0, [sp]
 	mov r0, r4
@@ -278,33 +278,33 @@ Map08_InitModels: @ 0x0224E9B0
 	mov r2, #1
 	add r3, r4, #0x18c
 	add r3, r3, #0x400
-	bl func_02050254
+	bl BoardMapObj_AddAnim
 	mov r0, r4
 	mov r1, #0x3b
 	add r2, r4, #0x194
 	add r2, r2, #0x400
-	bl func_02050090
+	bl BoardMapObj_LoadMapDataEntry
 	add r1, r4, #0x198
 	mov r0, r4
 	add r2, r1, #0x400
 	mov r1, #0x3c
-	bl func_02050290
+	bl BoardMapObj_LoadAnimFile
 	add r1, r4, #0x19c
 	mov r0, r4
 	add r2, r1, #0x400
 	mov r1, #0x3d
-	bl func_02050290
+	bl BoardMapObj_LoadAnimFile
 	ldr r1, [r4, #0x594]
 	mov r0, r4
 	add r3, r4, #0x420
 	mov r2, #0
-	bl func_020500AC
+	bl BoardMapObj_InitRenderObj
 	add r0, r4, #0x88
 	add r3, r0, #0x400
 	mov r0, r4
 	ldr r1, [r4, #0x594]
 	mov r2, #0
-	bl func_020500AC
+	bl BoardMapObj_InitRenderObj
 	mov r0, r4
 	add r1, r4, #0x198
 	add r1, r1, #0x400
@@ -372,7 +372,7 @@ Map08_LoadTextures: @ 0x0224EC88
 .L_0224ECAC:
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x588]
-	bl func_02046580
+	bl G3dRes_LoadTexAndPltt
 	add r4, r4, #1
 	cmp r4, #1
 	blo .L_0224ECAC
@@ -387,41 +387,41 @@ Map08_FreeModels: @ 0x0224ECCC
 	mov r4, r0
 	add r1, r4, #0x88
 	add r2, r4, #0x37c
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r0, r4
 	add r1, r4, #0x22c
 	add r2, r4, #0x380
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r0, r4
 	add r1, r4, #0x280
 	add r2, r4, #0x384
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r0, r4
 	add r1, r4, #0x2d4
 	add r2, r4, #0x388
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r0, r4
 	add r1, r4, #0x328
 	add r2, r4, #0x38c
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	ldr r0, [r4, #0x590]
-	bl func_02046650
+	bl Mem_FreeIfNotNull
 	mov r0, #0
 	str r0, [r4, #0x590]
 	mov r0, r4
 	add r1, r4, #0x34
 	add r2, r4, #0x390
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r0, r4
 	add r1, r4, #0x184
 	add r2, r4, #0x394
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r6, #0
 	mov r5, r6
 .L_0224ED58:
 	add r0, r4, r6, lsl #2
 	ldr r0, [r0, #0x588]
-	bl func_02046538
+	bl G3dRes_Free
 	add r0, r4, r6, lsl #2
 	add r6, r6, #1
 	str r5, [r0, #0x588]
@@ -432,22 +432,22 @@ Map08_FreeModels: @ 0x0224ECCC
 	mov r0, r4
 	add r1, r1, #0x400
 	add r2, r2, #0x400
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	add r2, r4, #0x74
 	mov r0, r4
 	add r1, r4, #0x420
 	add r2, r2, #0x400
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	ldr r0, [r4, #0x598]
-	bl func_02046650
+	bl Mem_FreeIfNotNull
 	mov r0, #0
 	str r0, [r4, #0x598]
 	ldr r0, [r4, #0x59c]
-	bl func_02046650
+	bl Mem_FreeIfNotNull
 	mov r0, #0
 	str r0, [r4, #0x59c]
 	ldr r0, [r4, #0x594]
-	bl func_02046538
+	bl G3dRes_Free
 	mov r0, #0
 	str r0, [r4, #0x594]
 	pop {r4, r5, r6, pc}
@@ -463,7 +463,7 @@ Map08_Update: @ 0x0224EDD8
 	ldr r1, [r0, #0x37c]
 	mov r0, r4
 	mov r2, r5
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	add r6, r6, #1
 	cmp r6, #5
 	blt .L_0224EDE8
@@ -474,7 +474,7 @@ Map08_Update: @ 0x0224EDD8
 	ldr r1, [r0, #0x390]
 	mov r0, r4
 	mov r2, r5
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	add r6, r6, #1
 	cmp r6, #2
 	blt .L_0224EE10
@@ -675,7 +675,7 @@ Map08_Update: @ 0x0224EDD8
 	addne r1, r1, #4
 	bl Camera_FollowObject
 	ldr r0, [r4, #0x4fc]
-	bl func_0203F8F8
+	bl SquareFx_Create
 	mov r0, #0xb
 	str r0, [r4, #0x530]
 	pop {r4, r5, r6, pc}
@@ -686,7 +686,7 @@ Map08_Update: @ 0x0224EDD8
 	cmp r0, #0
 	popgt {r4, r5, r6, pc}
 	ldr r0, [r4, #0x500]
-	bl func_0203F8F8
+	bl SquareFx_Create
 	ldr r0, ov12_data_0224F15C
 	mov r2, #0xc000
 	ldr r1, [r0, #0x38]
@@ -731,7 +731,7 @@ Map08_Draw: @ 0x0224F164
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	add r4, r4, #1
 	cmp r4, #0xa
 	add r5, r5, #0xc
@@ -741,12 +741,12 @@ Map08_Draw: @ 0x0224F164
 	mov r0, r7
 	add r1, r7, #0x420
 	add r2, r2, #0x400
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	add r1, r7, #0x88
 	mov r0, r7
 	add r1, r1, #0x400
 	add r2, r7, #0x4e0
-	bl func_020500DC
+	bl BoardMapObj_DrawModel
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start Map08_SetTint
@@ -764,7 +764,7 @@ Map08_SetTint: @ 0x0224F1C8
 	mov r3, r7
 	str r6, [sp]
 	add r1, sb, #0x410
-	bl func_0204FF68
+	bl BoardMapObj_ScaleColour
 	mov r1, r0
 	ldr r0, [r5, #0x38]
 	bl NNS_G3dMdlSetMdlAmbAll
@@ -879,7 +879,7 @@ ov12_func_0224F318: @ 0x0224F318
 	cmp r3, #4
 	add ip, ip, #0x10
 	blt .L_0224F338
-	bl func_0204FCBC
+	bl BoardMapObj_StartSquareMove
 	pop {r3, pc}
 	.global ov12_data_0224F378
 ov12_data_0224F378: @ 0x0224F378
@@ -889,7 +889,7 @@ ov12_data_0224F378: @ 0x0224F378
 ov12_func_0224F37C: @ 0x0224F37C
 	push {r4, lr}
 	mov r4, r0
-	bl func_0204FDC8
+	bl BoardMapObj_UpdateSquareMove
 	mov ip, r4
 	add r3, r4, #0x540
 	mov r2, #0
@@ -1317,12 +1317,12 @@ ov12_func_0224F8F0: @ 0x0224F8F0
 .L_0224F920:
 	ldr r1, [r4, #0x58]
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	pop {r3, r4, r5, pc}
 .L_0224F930:
 	ldr r1, [r4, #0x58]
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	ldr r0, [r5, #0x4f4]
 	sub r1, r0, #0x200
 	str r1, [r5, #0x4f4]
@@ -1334,7 +1334,7 @@ ov12_func_0224F8F0: @ 0x0224F8F0
 	add r1, r4, #4
 	add r2, r5, #0x4f0
 	str ip, [r3, #4]
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r0, #3
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
@@ -1349,7 +1349,7 @@ ov12_func_0224F8F0: @ 0x0224F8F0
 .L_0224F994:
 	ldr r1, [r4, #0x58]
 	mov r2, #1
-	bl func_020502B4
+	bl BoardMapObj_StepAnim
 	cmp r0, #0
 	popeq {r3, r4, r5, pc}
 	ldr r2, [r4, #0x58]
@@ -1389,12 +1389,12 @@ ov12_func_0224FA14: @ 0x0224FA14
 	mov r6, r1
 	mov r1, r5
 	mov r2, r4
-	bl func_020501DC
+	bl BoardMapObj_RemoveAnim
 	mov r1, #0
 	ldr r0, [r6]
 	ldr r2, [r5, #4]
 	mov r3, r1
-	bl func_02046664
+	bl G3dAnm_Create
 	str r0, [r4]
 	mov r1, r0
 	mov r0, r5
@@ -1414,7 +1414,7 @@ ov12_func_0224FA58: @ 0x0224FA58
 	mov r1, #0
 	ldr r2, [r5, #4]
 	mov r3, r1
-	bl func_02046664
+	bl G3dAnm_Create
 	str r0, [r4]
 	mov r1, r0
 	mov r0, r5
@@ -1434,7 +1434,7 @@ ov12_func_0224FA9C: @ 0x0224FA9C
 	mov r1, r0
 .L_0224FAC0:
 	ldr r0, ov12_data_0224FACC
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, pc}
 	.global ov12_data_0224FACC
 ov12_data_0224FACC: @ 0x0224FACC
@@ -1459,7 +1459,7 @@ ov12_func_0224FAD0: @ 0x0224FAD0
 	bl ModelVram_LoadModelEntry
 	mov r1, #0
 	str r0, [r5, #0x70]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x14
 	bl NNS_G3dRenderObjInit
@@ -1562,10 +1562,10 @@ ov12_func_0224FC34: @ 0x0224FC34
 	mov r4, r0
 	ldr r0, [r4, #0x68]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x6c]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -1625,7 +1625,7 @@ ov12_func_0224FCDC: @ 0x0224FCDC
 	mov r1, r0
 .L_0224FD00:
 	ldr r0, ov12_data_0224FD0C
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, pc}
 	.global ov12_data_0224FD0C
 ov12_data_0224FD0C: @ 0x0224FD0C
@@ -1650,7 +1650,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	bl ModelVram_LoadModelEntry
 	mov r1, #0
 	str r0, [r4, #0x74]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x14
 	bl NNS_G3dRenderObjInit
@@ -1773,13 +1773,13 @@ ov12_func_0224FEBC: @ 0x0224FEBC
 	mov r4, r0
 	ldr r0, [r4, #0x68]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x70]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x6c]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0

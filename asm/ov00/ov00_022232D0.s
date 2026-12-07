@@ -135,14 +135,14 @@ ov00_func_022233BC: @ 0x022233BC
 	str r2, [r1, #0x12c]
 	mov r0, r4
 	str r2, [r1, #0x140]
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr r5, ov00_data_0222345C
 	ldr r2, ov00_data_02223460
 	mov r1, #0
 	mov r0, r5
 	str r2, [r4]
 	str r1, [r4, #0xc]
-	bl func_02039DF0
+	bl BlockOp_Construct
 	ldr ip, ov00_data_02223464
 	mov r3, #0
 	ldr r0, ov00_data_02223468

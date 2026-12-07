@@ -100,7 +100,7 @@ SceneWfcSettings_Update: @ 0x021CA248
 	popne {r3, pc}
 	bl WfcSettings_RunUtility
 	ldr r0, ov03_data_021CA270
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	pop {r3, pc}
 	.global ov03_data_021CA26C
 ov03_data_021CA26C: @ 0x021CA26C
@@ -141,10 +141,10 @@ WfcSettings_RunUtility: @ 0x021CA27C
 	rsb r1, r2, #0x8000
 	mov r0, #3
 	strh r2, [r3]
-	bl func_020317F4
+	bl Bg_SetBackdropColor
 	mov r0, #3
 	mov r1, #0x10
-	bl func_02031A8C
+	bl Bright_Set
 	bl GX_DispOn
 	ldr r1, ov03_data_021CA304
 	ldr r0, [r1]

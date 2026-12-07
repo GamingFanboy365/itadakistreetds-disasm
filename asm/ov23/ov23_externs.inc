@@ -64,22 +64,22 @@
 	.type Knce_LoadFile, %function
 	.set Knch_LoadToObjVram, 0x02030534
 	.type Knch_LoadToObjVram, %function
-	.set func_0203060C, 0x0203060C
-	.type func_0203060C, %function
-	.set func_02030660, 0x02030660
-	.type func_02030660, %function
+	.set Sprite_ResetDrawLists, 0x0203060C
+	.type Sprite_ResetDrawLists, %function
+	.set Sprite_SetClipRect, 0x02030660
+	.type Sprite_SetClipRect, %function
 	.set Sprite_SetOamTarget, 0x0203068C
 	.type Sprite_SetOamTarget, %function
-	.set func_020306D0, 0x020306D0
-	.type func_020306D0, %function
-	.set func_02030724, 0x02030724
-	.type func_02030724, %function
+	.set Sprite_BeginDrawLists, 0x020306D0
+	.type Sprite_BeginDrawLists, %function
+	.set Sprite_AddToDrawList, 0x02030724
+	.type Sprite_AddToDrawList, %function
 	.set Sprite_WriteOamAllLists, 0x0203087C
 	.type Sprite_WriteOamAllLists, %function
-	.set func_020308E0, 0x020308E0
-	.type func_020308E0, %function
-	.set func_0203093C, 0x0203093C
-	.type func_0203093C, %function
+	.set Oam_LoadBuffers, 0x020308E0
+	.type Oam_LoadBuffers, %function
+	.set Oam_ClearBuffers, 0x0203093C
+	.type Oam_ClearBuffers, %function
 	.set ObjVram_SetNextOffset, 0x02030D50
 	.type ObjVram_SetNextOffset, %function
 	.set ObjVram_GetNextOffset, 0x02030E24
@@ -110,10 +110,10 @@
 	.type File_LoadTo, %function
 	.set File_LoadRangeTo, 0x020327A4
 	.type File_LoadRangeTo, %function
-	.set func_02033290, 0x02033290
-	.type func_02033290, %function
-	.set func_02033304, 0x02033304
-	.type func_02033304, %function
+	.set CopyQueue_Reset, 0x02033290
+	.type CopyQueue_Reset, %function
+	.set CopyQueue_Flush, 0x02033304
+	.type CopyQueue_Flush, %function
 	.set Player_AddCash, 0x0203833C
 	.type Player_AddCash, %function
 	.set ButtonList_Init, 0x0203B4BC
@@ -126,16 +126,16 @@
 	.type ButtonList_Update, %function
 	.set ButtonList_Draw, 0x0203BBE8
 	.type ButtonList_Draw, %function
-	.set func_02042BE4, 0x02042BE4
-	.type func_02042BE4, %function
-	.set func_02042BF4, 0x02042BF4
-	.type func_02042BF4, %function
-	.set func_02042C50, 0x02042C50
-	.type func_02042C50, %function
+	.set TaskList_Init, 0x02042BE4
+	.type TaskList_Init, %function
+	.set TaskList_DeleteAll, 0x02042BF4
+	.type TaskList_DeleteAll, %function
+	.set TaskList_Update, 0x02042C50
+	.type TaskList_Update, %function
 	.set BgMap_CopyRect, 0x02045B4C
 	.type BgMap_CopyRect, %function
-	.set func_0204EEE8, 0x0204EEE8
-	.type func_0204EEE8, %function
+	.set SpritePool_Init, 0x0204EEE8
+	.type SpritePool_Init, %function
 	.set TextSprite_InitString, 0x02053360
 	.type TextSprite_InitString, %function
 	.set TextSprite_SetString, 0x020535F8

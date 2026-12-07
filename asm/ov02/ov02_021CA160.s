@@ -99,16 +99,16 @@ Ov02Model_LoadFile: @ 0x021CA24C
 	beq .L_021CA298
 	ldr r1, ov02_data_021CA2E4
 	mov r0, r4
-	bl func_02046518
+	bl G3dRes_LoadFileWithSetup
 	b .L_021CA2A0
 .L_021CA298:
 	mov r0, r4
-	bl func_02046498
+	bl G3dRes_LoadFile
 .L_021CA2A0:
 	str r0, [r5, #0x54]
 	ldr r0, [r5, #0x54]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	mov r0, r5
 	bl NNS_G3dRenderObjInit
@@ -154,7 +154,7 @@ Ov02Model_Draw: @ 0x021CA2E8
 	str r2, [r1, #0xfc]
 	bl NNS_G3dGlbSetBaseScale
 	ldr r0, ov02_data_021CA374
-	bl func_020463A4
+	bl Camera_ApplyPerspective
 	bl NNS_G3dGlbFlushP
 	mov r0, r4
 	bl NNS_G3dDraw
@@ -197,10 +197,10 @@ Ov02Model_Release: @ 0x021CA378
 .L_021CA3C0:
 	ldr r0, [r4, #8]
 	ldr r0, [r0, #4]
-	bl func_020466D0
+	bl G3dAnm_Free
 	ldr r0, [r4, #8]
 	ldr r0, [r0, #8]
-	bl func_02046650
+	bl Mem_FreeIfNotNull
 	mov r0, r4
 	mov r7, r4
 	ldr r4, [r4, #4]
@@ -220,13 +220,13 @@ Ov02Model_Release: @ 0x021CA378
 	add r3, sp, #8
 	add r1, r6, #0x8c
 	str r4, [sp, #4]
-	bl func_02034570
+	bl List_EraseRange
 .L_021CA424:
 	ldr r0, [r6, #0x54]
 	cmp r0, #0
 	addeq sp, sp, #0x14
 	popeq {r4, r5, r6, r7, pc}
-	bl func_02046538
+	bl G3dRes_Free
 	mov r1, #0
 	add r0, r6, #0x58
 	str r1, [r6, #0x54]
@@ -324,7 +324,7 @@ Ov02Model_AddAnim: @ 0x021CA548
 	ldr r1, [sp, #8]
 	mov r0, r7
 	str r6, [r1]
-	bl func_020465E0
+	bl File_LoadAligned16
 	ldr r2, [sp, #8]
 	mov r1, r5
 	str r0, [r2, #8]
@@ -332,7 +332,7 @@ Ov02Model_AddAnim: @ 0x021CA548
 	ldr r2, [r4, #4]
 	ldr r0, [r0, #8]
 	mov r3, #0
-	bl func_02046664
+	bl G3dAnm_Create
 	ldr r2, [sp, #8]
 	add r1, r4, #0x90
 	str r0, [r2, #4]
@@ -504,7 +504,7 @@ Ov02Model_DrawFixedView: @ 0x021CA6B4
 	mov r0, r4
 	bl NNS_G3dDraw
 	ldr r0, ov02_data_021CA840
-	bl func_020463A4
+	bl Camera_ApplyPerspective
 	add sp, sp, #0x5c
 	pop {r4, r5, r6, r7, pc}
 	.global ov02_data_021CA824
@@ -669,7 +669,7 @@ Ov02Model_LoadTexturesCb: @ 0x021CA870
 	add r0, r6, r3
 	lsr r1, r1, #0xd
 	lsl r2, r2, #3
-	bl func_0203132C
+	bl TexQueue_AddTex
 	ldrh r0, [r6, #0x10]
 	orr r0, r0, #1
 	strh r0, [r6, #0x10]
@@ -680,7 +680,7 @@ Ov02Model_LoadTexturesCb: @ 0x021CA870
 	add r0, r6, r3
 	lsr r1, r1, #0xd
 	lsl r2, r2, #3
-	bl func_02031390
+	bl TexQueue_AddPltt
 	ldrh r0, [r6, #0x32]
 	orr r0, r0, #1
 	strh r0, [r6, #0x32]
@@ -1529,7 +1529,7 @@ SceneResult_Init: @ 0x021CAFA0
 	cmp r0, #6
 	blt .L_021CB524
 	ldr r0, ov02_data_021CB65C
-	bl func_02042BE4
+	bl TaskList_Init
 	ldr r0, ov02_data_021CB660
 	mov r1, #0x4000
 	mov r2, #0x800
@@ -1541,7 +1541,7 @@ SceneResult_Init: @ 0x021CAFA0
 	ldr r2, ov02_data_021CB668
 	mov r0, r3
 	mov r1, #0
-	bl func_02041C9C
+	bl Eff70Fx_Create
 	bl Result_UpdateRecords
 	ldr r0, ov02_data_021CB66C
 	ldr r4, [r0]
@@ -1572,7 +1572,7 @@ SceneResult_Init: @ 0x021CAFA0
 	bl Comm_UpdateFriendRecords
 	mov r0, #3
 	mov r1, #0x2000
-	bl func_020319A0
+	bl Bright_FadeToZero
 	add sp, sp, #0x24
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	.global ov02_data_021CB60C
@@ -1668,7 +1668,7 @@ SceneResult_Update: @ 0x021CB67C
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov02_data_021CB72C
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1702,9 +1702,9 @@ SceneResult_Update: @ 0x021CB67C
 	popgt {r3, pc}
 .L_021CB714:
 	ldr r0, ov02_data_021CB73C
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov02_data_021CB73C
-	bl func_02042CD8
+	bl TaskList_Draw
 	pop {r3, pc}
 	.global ov02_data_021CB728
 ov02_data_021CB728: @ 0x021CB728
@@ -1729,8 +1729,8 @@ ov02_data_021CB73C: @ 0x021CB73C
 SceneResult_Callback8: @ 0x021CB740
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	bl Result_FlushMainBgMaps
 	ldr r0, ov02_data_021CB778
 	ldr r0, [r0]
@@ -2051,7 +2051,7 @@ Result_UpdateState: @ 0x021CB8F0
 	pop {r3, pc}
 .L_021CBAD4:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	addne sp, sp, #0x10
 	popne {r3, pc}
@@ -2066,12 +2066,12 @@ Result_UpdateState: @ 0x021CB8F0
 	add r1, r1, #0xa
 	str r3, [sp, #8]
 	str r1, [sp, #0xc]
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	add sp, sp, #0x10
 	pop {r3, pc}
 .L_021CBB20:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	addne sp, sp, #0x10
 	popne {r3, pc}
@@ -2081,12 +2081,12 @@ Result_UpdateState: @ 0x021CB8F0
 	ldr r1, [r1, #0x5c4]
 	str r2, [sp, #4]
 	str r1, [sp]
-	bl func_02046224
+	bl Scene_EnterOverlayEntry
 	add sp, sp, #0x10
 	pop {r3, pc}
 .L_021CBB58:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	addne sp, sp, #0x10
 	popne {r3, pc}
@@ -2096,7 +2096,7 @@ Result_UpdateState: @ 0x021CB8F0
 	pop {r3, pc}
 .L_021CBB7C:
 	mov r0, #3
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	addne sp, sp, #0x10
 	popne {r3, pc}
@@ -2131,7 +2131,7 @@ Result_Draw: @ 0x021CBBA8
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov02_data_021CBC00
 	ldr r0, [r0, #0x170]
 	bl func_0209A79C
@@ -2323,20 +2323,20 @@ SceneResult_SetupGfx: @ 0x021CBDF4
 	str r0, [r1]
 	bl SceneResult_SetVramBanks
 	mov r0, #3
-	bl func_02033290
-	bl func_0203060C
+	bl CopyQueue_Reset
+	bl Sprite_ResetDrawLists
 	mvn r0, #0x31
 	mov r1, r0
 	add r2, r0, #0x164
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	mov r0, #3
 	mov r1, #0
 	bl ObjVram_SetNextOffset
 	mov r0, #3
 	ldr r1, ov02_data_021CBEB0
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	mov r0, #1
 	bl SceneResult_Load3D
 	bl SceneResult_LoadMainGfx
@@ -2514,7 +2514,7 @@ SceneResult_LoadMainGfx: @ 0x021CBF50
 	mov r0, #1
 	bl ObjVram_SetNextOffset
 	mov r0, #1
-	bl func_0204F178
+	bl SpritePool_PushMark
 	ldr r2, ov02_data_021CC3A0
 	mov r1, #0xa
 	str r0, [r2, #0xab8]
@@ -2652,9 +2652,9 @@ SceneResult_LoadMainGfx: @ 0x021CBF50
 	mov r2, #0x80
 	mov r3, #4
 	bl TextBox_Init
-	bl func_02052A24
+	bl ObjFont_Init
 	mov r0, #4
-	bl func_02052F64
+	bl ObjFont_Load
 	mov sb, #0
 	mov r7, #1
 	ldr sl, ov02_data_021CC3CC
@@ -2853,7 +2853,7 @@ SceneResult_LoadSubGfx: @ 0x021CC3DC
 	mov r0, #2
 	bl ObjVram_SetNextOffset
 	mov r0, #2
-	bl func_0204F178
+	bl SpritePool_PushMark
 	mov r2, r4
 	str r0, [r2, #0xac0]
 	mov r1, #0xb
@@ -3186,11 +3186,11 @@ SceneResult_Load3D: @ 0x021CC99C
 	mov r2, #0
 	beq .L_021CC9C0
 	mov r1, #0x8000
-	bl func_02046298
+	bl Gfx3d_Init
 	b .L_021CC9C8
 .L_021CC9C0:
 	mov r1, #0x10000
-	bl func_02046298
+	bl Gfx3d_Init
 .L_021CC9C8:
 	bl G3X_InitMtxStack
 	ldr r0, ov02_data_021CCD08
@@ -3215,7 +3215,7 @@ SceneResult_Load3D: @ 0x021CC99C
 	strh r2, [r0]
 	str r1, [r0, #0x520]
 	bl SceneResult_SetupLights
-	bl func_020312FC
+	bl TexQueue_Clear
 	mov r1, #0x20c00
 	str r1, [sp, #4]
 	ldr r0, ov02_data_021CCD18
@@ -6427,7 +6427,7 @@ Result_ShowAfterAwardsMsg: @ 0x021CF354
 	blt .L_021CF4B8
 	mov r0, #1
 	sub r1, r0, #0xb
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 	ldr r0, ov02_data_021CF528
 	ldr r0, [r0]
 	cmp r0, #0
@@ -6486,7 +6486,7 @@ Result_ShowSpecialAward: @ 0x021CF52C
 	blt .L_021CF558
 	mov r0, #1
 	mov r1, #0
-	bl func_02046014
+	bl Bg_SetBlendBrightness
 	ldr r0, ov02_data_021CF724
 	mov r1, #5
 	ldr r3, [r0, #0xac4]
@@ -6626,9 +6626,9 @@ Result_ShowSpecialAwardSub: @ 0x021CF738
 	ldr r1, ov02_data_021CFBE0
 	mov r0, #2
 	ldr r1, [r1, #0xac0]
-	bl func_0204F068
+	bl SpritePool_PopMark
 	mov r0, #2
-	bl func_0204F178
+	bl SpritePool_PushMark
 	ldr r2, ov02_data_021CFBE0
 	mov r1, #8
 	str r0, [r2, #0xac0]
@@ -6995,14 +6995,14 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r3, #9
 	bl BgMap_CopyRect
 	ldr r0, ov02_data_021D0268
-	bl func_02051B38
+	bl TextBox_Draw
 	ldr r0, ov02_data_021D026C
 	mov r1, #0x80
 	mov r2, #1
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov02_data_021D0260
 	mov r0, #1
 	ldr r2, [r1, #0xac4]
@@ -7011,7 +7011,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	str r2, [sp]
 	mov r2, #0xe8000
 	mov r3, #0x14000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D0260
 	mov r0, #1
 	ldr r2, [r1, #0xac4]
@@ -7019,7 +7019,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	str r2, [sp]
 	mov r2, #0x48000
 	mov r3, #0x8000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D0260
 	mov r0, #1
 	ldr r2, [r1, #0xac4]
@@ -7028,7 +7028,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	str r2, [sp]
 	mov r2, #0x48000
 	mov r3, #0x8000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D0260
 	mov r0, #1
 	ldr r2, [r1, #0xac4]
@@ -7037,7 +7037,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	str r2, [sp]
 	mov r2, #0x7c000
 	mov r3, #0x28000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D0260
 	mov r0, #1
 	ldr r2, [r1, #0xa4]
@@ -7045,7 +7045,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	str r2, [sp]
 	mov r2, #0x82000
 	mov r3, #0x2e000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r3, ov02_data_021D0270
 	mov r1, #0
 	ldrh r5, [r3, #0x6e]
@@ -7153,7 +7153,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, r6
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	lsl r0, r7, #1
 	ldrsh r2, [r4, r0]
 	mov r0, #0x130
@@ -7197,7 +7197,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, sb
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r7, r7, #1
 	cmp r7, #4
 	blt .L_021CFDF8
@@ -7257,7 +7257,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, r6
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	lsl r0, r7, #1
 	ldrsh r2, [r4, r0]
 	mov r0, #0x130
@@ -7301,7 +7301,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, sb
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r7, r7, #1
 	cmp r7, #2
 	blt .L_021CFF70
@@ -7313,7 +7313,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, #0x94000
 	mov r3, #0x68000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldrsh r2, [sp, #8]
 	ldr r1, ov02_data_021D027C
 	mov r0, #0x130
@@ -7324,7 +7324,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, #0xa0000
 	mov r3, #0x6b000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021D0254
 .L_021D0120:
 	cmp r1, #2
@@ -7358,7 +7358,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x60000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	lsl r0, r8, #1
 	ldrsh r0, [r5, r0]
 	smlabb r7, r0, fp, r6
@@ -7382,7 +7382,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x63000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r8, r8, #1
 	add sb, sb, #0x40
 	add sl, sl, #0x40
@@ -7398,7 +7398,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, #0x94000
 	mov r3, #0x60000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldrsh r2, [sp, #4]
 	mov r0, #0x130
 	ldr r1, ov02_data_021D0284
@@ -7409,7 +7409,7 @@ Result_DrawSpecialAward: @ 0x021CFC2C
 	mov r2, #0xa0000
 	mov r3, #0x63000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021D0254:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
@@ -7511,9 +7511,9 @@ Result_BuildPage6: @ 0x021D0288
 	ldr r1, ov02_data_021D0980
 	mov r0, #1
 	ldr r1, [r1, #0xab8]
-	bl func_0204F068
+	bl SpritePool_PopMark
 	mov r0, #1
-	bl func_0204F178
+	bl SpritePool_PushMark
 	ldr r2, ov02_data_021D0980
 	mov r1, #0xf
 	str r0, [r2, #0xab8]
@@ -8015,9 +8015,9 @@ Result_BuildPage6Sub: @ 0x021D09B0
 	ldr r1, ov02_data_021D1090
 	mov r0, #2
 	ldr r1, [r1, #0xac0]
-	bl func_0204F068
+	bl SpritePool_PopMark
 	mov r0, #2
-	bl func_0204F178
+	bl SpritePool_PushMark
 	ldr r2, ov02_data_021D1090
 	mov r1, #8
 	str r0, [r2, #0xac0]
@@ -8539,7 +8539,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r3, #9
 	bl BgMap_CopyRect
 	ldr r0, ov02_data_021D1A24
-	bl func_02051B38
+	bl TextBox_Draw
 .L_021D1168:
 	ldr r0, ov02_data_021D1A28
 	mov r1, #0x80
@@ -8547,7 +8547,7 @@ Result_DrawPage6: @ 0x021D10F8
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r1, ov02_data_021D1A10
 	mov r0, #1
 	ldr r5, [r1, #0xac4]
@@ -8555,7 +8555,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0x48000
 	mov r3, #0x8000
 	str r5, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D1A10
 	mov r0, #1
 	ldr r2, [r1, #0xac4]
@@ -8564,7 +8564,7 @@ Result_DrawPage6: @ 0x021D10F8
 	str r2, [sp]
 	mov r2, #0x48000
 	mov r3, #0x8000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D1A10
 	mov r0, #1
 	ldr r2, [r1, #0xac4]
@@ -8573,7 +8573,7 @@ Result_DrawPage6: @ 0x021D10F8
 	str r2, [sp]
 	mov r2, #0xe4000
 	mov r3, #0x14000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov02_data_021D1A1C
 	ldrsh r0, [r0, #0x7e]
 	cmp r0, #0
@@ -8675,7 +8675,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, r6
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	lsl r0, r7, #1
 	ldrsh r2, [r4, r0]
 	mov r0, #0x130
@@ -8719,7 +8719,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, sb
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r7, r7, #1
 	cmp r7, #4
 	blt .L_021D12B0
@@ -8779,7 +8779,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, r6
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	lsl r0, r7, #1
 	ldrsh r2, [r4, r0]
 	mov r0, #0x130
@@ -8823,7 +8823,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, sb
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r7, r7, #1
 	cmp r7, #2
 	blt .L_021D1428
@@ -8835,7 +8835,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0x9e000
 	mov r3, #0x40000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldrsh r2, [sp, #8]
 	ldr r1, ov02_data_021D1A34
 	mov r0, #0x130
@@ -8846,7 +8846,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0xaa000
 	mov r3, #0x43000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021D170C
 .L_021D15D8:
 	cmp r1, #2
@@ -8880,7 +8880,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x38000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	lsl r0, r8, #1
 	ldrsh r0, [r5, r0]
 	smlabb r7, r0, fp, r6
@@ -8904,7 +8904,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r0, #1
 	mov r1, #0
 	mov r3, #0x3b000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r8, r8, #1
 	add sb, sb, #0x40
 	add sl, sl, #0x40
@@ -8920,7 +8920,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0x9e000
 	mov r3, #0x38000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldrsh r2, [sp, #4]
 	mov r0, #0x130
 	ldr r1, ov02_data_021D1A38
@@ -8931,7 +8931,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0xaa000
 	mov r3, #0x3b000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021D170C:
 	ldr r1, ov02_data_021D1A10
 	mov r0, #1
@@ -8941,7 +8941,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0x80000
 	mov r3, #0x98000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D1A10
 	mov r0, #1
 	ldr r4, [r1, #0x130]
@@ -8949,7 +8949,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0x90000
 	mov r3, #0x9e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D1A10
 	mov r0, #1
 	ldr r4, [r1, #0x144]
@@ -8957,7 +8957,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0xc6000
 	mov r3, #0x9e000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r1, ov02_data_021D1A10
 	mov r0, #1
 	ldr r2, [r1, #0x158]
@@ -8965,7 +8965,7 @@ Result_DrawPage6: @ 0x021D10F8
 	str r2, [sp]
 	mov r2, #0xe2000
 	mov r3, #0x9e000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov02_data_021D1A1C
 	mov fp, #7
 	ldrsh r0, [r0, #0x7e]
@@ -9027,7 +9027,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0xc000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, ov02_data_021D1A0C
 	ldrh r0, [r0, #0x50]
 	cmp r0, r5
@@ -9053,7 +9053,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0xc000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	b .L_021D1928
 .L_021D18D8:
 	cmp r6, #0
@@ -9077,7 +9077,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0xc000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021D1928:
 	cmp r7, #0
 	lsl r0, r7, #0xc
@@ -9099,7 +9099,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r0, #1
 	mov r1, #0
 	mov r2, #0x1f000
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r5, r5, #1
 	add r6, r6, #0x10
 	add r7, r7, #0x10
@@ -9119,7 +9119,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0x38000
 	mov r3, #0x2a000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021D19C0:
 	ldr r0, ov02_data_021D1A1C
 	ldr r1, ov02_data_021D1A0C
@@ -9136,7 +9136,7 @@ Result_DrawPage6: @ 0x021D10F8
 	mov r2, #0x38000
 	mov r3, #0xae000
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_021D1A00:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
@@ -9191,9 +9191,9 @@ Result_BuildPage7: @ 0x021D1A44
 	ldr r1, ov02_data_021D1DB4
 	mov r0, #1
 	ldr r1, [r1, #0xab8]
-	bl func_0204F068
+	bl SpritePool_PopMark
 	mov r0, #1
-	bl func_0204F178
+	bl SpritePool_PushMark
 	ldr r2, ov02_data_021D1DB4
 	mov r1, #0x5000000
 	str r0, [r2, #0xab8]
@@ -9443,9 +9443,9 @@ Result_BuildPage7Sub: @ 0x021D1DD8
 	ldr r1, ov02_data_021D28C8
 	mov r0, #2
 	ldr r1, [r1, #0xac0]
-	bl func_0204F068
+	bl SpritePool_PopMark
 	mov r0, #2
-	bl func_0204F178
+	bl SpritePool_PushMark
 	ldr r1, ov02_data_021D28C8
 	mov r4, #0
 	str r0, [r1, #0xac0]

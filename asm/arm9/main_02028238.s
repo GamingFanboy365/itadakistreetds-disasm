@@ -9227,8 +9227,8 @@ func_0202FCC0: @ 0x0202FCC0
 data_0202FCC8: @ 0x0202FCC8
 	.word sys_exit
 
-	arm_func_start func_0202FCCC
-func_0202FCCC: @ 0x0202FCCC
+	arm_func_start CamSmooth_InitS32
+CamSmooth_InitS32: @ 0x0202FCCC
 	mov r3, #0
 .L_0202FCD0:
 	str r1, [r0, r3, lsl #2]
@@ -9242,8 +9242,8 @@ func_0202FCCC: @ 0x0202FCCC
 	str r2, [r0, #0x14]
 	bx lr
 
-	arm_func_start func_0202FCF8
-func_0202FCF8: @ 0x0202FCF8
+	arm_func_start CamSmooth_InitS16
+CamSmooth_InitS16: @ 0x0202FCF8
 	mov ip, #0
 .L_0202FCFC:
 	lsl r3, ip, #1
@@ -9258,8 +9258,8 @@ func_0202FCF8: @ 0x0202FCF8
 	strh r2, [r0, #0xa]
 	bx lr
 
-	arm_func_start func_0202FD28
-func_0202FD28: @ 0x0202FD28
+	arm_func_start CamSmooth_StepS32
+CamSmooth_StepS32: @ 0x0202FD28
 	push {r4, lr}
 	ldr ip, [r2]
 	rsb lr, r3, #0
@@ -9343,8 +9343,8 @@ data_0202FE4C: @ 0x0202FE4C
 data_0202FE50: @ 0x0202FE50
 	.word 0x040002A0
 
-	arm_func_start func_0202FE54
-func_0202FE54: @ 0x0202FE54
+	arm_func_start CamSmooth_StepS16
+CamSmooth_StepS16: @ 0x0202FE54
 	push {r3, r4, r5, lr}
 	ldrsh r4, [r2]
 	rsb r5, r3, #0
@@ -9432,8 +9432,8 @@ data_0202FF88: @ 0x0202FF88
 data_0202FF8C: @ 0x0202FF8C
 	.word 0x040002A0
 
-	arm_func_start func_0202FF90
-func_0202FF90: @ 0x0202FF90
+	arm_func_start Camera_StepToGoal
+Camera_StepToGoal: @ 0x0202FF90
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -9441,37 +9441,37 @@ func_0202FF90: @ 0x0202FF90
 	ldr r0, data_0203003C
 	ldr r3, data_02030040
 	add r2, r5, #0x30
-	bl func_0202FD28
+	bl CamSmooth_StepS32
 	add r4, r0, #0
 	ldr r1, [r6]
 	ldr r0, data_02030044
 	ldr r3, data_02030040
 	add r2, r5, #0xc
-	bl func_0202FD28
+	bl CamSmooth_StepS32
 	add r4, r4, r0
 	ldr r0, data_02030048
 	ldr r1, [r6, #4]
 	ldr r3, data_02030040
 	add r2, r5, #0x10
-	bl func_0202FD28
+	bl CamSmooth_StepS32
 	add r4, r4, r0
 	ldr r0, data_0203004C
 	ldr r1, [r6, #8]
 	ldr r3, data_02030040
 	add r2, r5, #0x14
-	bl func_0202FD28
+	bl CamSmooth_StepS32
 	add r4, r4, r0
 	ldrsh r1, [r6, #0x10]
 	ldr r0, data_02030050
 	add r2, r5, #0x34
 	mov r3, #0x10
-	bl func_0202FE54
+	bl CamSmooth_StepS16
 	add r4, r4, r0
 	ldrsh r1, [r6, #0x12]
 	ldr r0, data_02030054
 	add r2, r5, #0x36
 	mov r3, #0x10
-	bl func_0202FE54
+	bl CamSmooth_StepS16
 	add r0, r4, r0
 	cmp r0, #6
 	moveq r0, #1
@@ -9499,8 +9499,8 @@ data_02030050: @ 0x02030050
 data_02030054: @ 0x02030054
 	.word 0x020D3004
 
-	arm_func_start func_02030058
-func_02030058: @ 0x02030058
+	arm_func_start Camera_ResetSmoothing
+Camera_ResetSmoothing: @ 0x02030058
 	push {r4, r5, r6, lr}
 	mov r4, r1
 	asr r1, r4, #0x1f
@@ -9515,31 +9515,31 @@ func_02030058: @ 0x02030058
 	ldr r1, [r5, #0x30]
 	ldr r0, data_020300F8
 	mov r2, r6
-	bl func_0202FCCC
+	bl CamSmooth_InitS32
 	ldr r1, [r5, #0xc]
 	ldr r0, data_020300FC
 	mov r2, r6
-	bl func_0202FCCC
+	bl CamSmooth_InitS32
 	ldr r1, [r5, #0x10]
 	ldr r0, data_02030100
 	mov r2, r6
-	bl func_0202FCCC
+	bl CamSmooth_InitS32
 	mov r2, r6
 	ldr r0, data_02030104
 	ldr r1, [r5, #0x14]
-	bl func_0202FCCC
+	bl CamSmooth_InitS32
 	lsl r0, r4, #9
 	asr r4, r0, #0xc
 	ldr r0, data_02030108
 	ldrsh r1, [r5, #0x34]
 	lsl r2, r4, #0x10
 	asr r2, r2, #0x10
-	bl func_0202FCF8
+	bl CamSmooth_InitS16
 	ldrsh r1, [r5, #0x36]
 	lsl r0, r4, #0x10
 	asr r2, r0, #0x10
 	ldr r0, data_0203010C
-	bl func_0202FCF8
+	bl CamSmooth_InitS16
 	pop {r4, r5, r6, pc}
 	.global data_020300F8
 data_020300F8: @ 0x020300F8

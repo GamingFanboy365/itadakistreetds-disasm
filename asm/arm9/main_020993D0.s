@@ -1375,7 +1375,7 @@ func_0209A3F8: @ 0x0209A3F8
 	mov r4, r0
 	mov r0, #2
 	mov r1, #1
-	bl func_02031AEC
+	bl Bright_SetAutoStep
 	bl func_0209AB10
 	cmp r0, #0
 	popeq {r4, pc}
@@ -1429,16 +1429,16 @@ func_0209A3F8: @ 0x0209A3F8
 	bl func_0209AA88
 	mov r0, #2
 	mov r1, #0x1800
-	bl func_020319A0
+	bl Bright_FadeToZero
 	mov r0, r4
 	bl func_0209ABAC
 	pop {r4, pc}
 .L_0209A4B8:
 	mov r0, #2
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	popne {r4, pc}
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, r4
@@ -1458,7 +1458,7 @@ func_0209A3F8: @ 0x0209A3F8
 	mov r0, #2
 	sub r1, r0, #0x12
 	mov r2, #0x1800
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_0209A518:
 	mov r0, r4
 	bl func_0209AEC8
@@ -1469,16 +1469,16 @@ func_0209A3F8: @ 0x0209A3F8
 	cmp r0, #0
 	bne .L_0209A544
 	mov r0, #2
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	popne {r4, pc}
 .L_0209A544:
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #2
 	mov r1, #0
-	bl func_02031AEC
+	bl Bright_SetAutoStep
 	ldr r0, [r4, #8]
 	bl func_0209BF70
 	ldr r0, [r4, #0xc]
@@ -1496,12 +1496,12 @@ func_0209A3F8: @ 0x0209A3F8
 	bl func_0209AA88
 	pop {r4, pc}
 .L_0209A59C:
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #2
 	mov r1, #0
-	bl func_02031AEC
+	bl Bright_SetAutoStep
 	ldr r0, [r4, #8]
 	bl func_0209BF94
 	ldr r0, [r4, #8]
@@ -1544,7 +1544,7 @@ func_0209A3F8: @ 0x0209A3F8
 	bl func_0209AEA0
 	mov r0, #2
 	mov r1, #0
-	bl func_02031AEC
+	bl Bright_SetAutoStep
 	pop {r4, pc}
 .L_0209A65C:
 	mov r0, r4
@@ -1552,14 +1552,14 @@ func_0209A3F8: @ 0x0209A3F8
 	bl func_0209AA88
 	mov r0, #2
 	mov r1, #0x1800
-	bl func_020319A0
+	bl Bright_FadeToZero
 	pop {r4, pc}
 .L_0209A678:
 	mov r0, #2
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	popne {r4, pc}
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, r4
@@ -1577,22 +1577,22 @@ func_0209A3F8: @ 0x0209A3F8
 	mov r0, #2
 	sub r1, r0, #0x12
 	mov r2, #0x1800
-	bl func_020319FC
+	bl Bright_FadeTo
 .L_0209A6D0:
 	mov r0, r4
 	bl func_0209AEC8
 	pop {r4, pc}
 .L_0209A6DC:
 	mov r0, #2
-	bl func_02031A5C
+	bl Bright_IsFading
 	cmp r0, #0
 	popne {r4, pc}
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, #2
 	mov r1, #0
-	bl func_02031AEC
+	bl Bright_SetAutoStep
 	mov r0, r4
 	mov r1, #0xa
 	bl func_0209AA88
@@ -1613,8 +1613,8 @@ func_0209A3F8: @ 0x0209A3F8
 .L_0209A744:
 	mov r0, #2
 	mov r1, #0
-	bl func_02031AEC
-	bl func_02039DD0
+	bl Bright_SetAutoStep
+	bl Backup_IsLocked
 	cmp r0, #0
 	popne {r4, pc}
 	mov r0, r4
@@ -1831,20 +1831,20 @@ func_0209A9D4: @ 0x0209A9D4
 	popeq {r4, pc}
 	mov r0, #2
 	mov r1, #1
-	bl func_02031AEC
+	bl Bright_SetAutoStep
 	ldrb r0, [r4, #2]
 	cmp r0, #1
 	mov r0, #2
 	bhi .L_0209AA20
 	sub r1, r0, #0x12
-	bl func_02031A8C
+	bl Bright_Set
 	ldr r0, data_0209AA84
 	mvn r1, #0xf
 	bl GXx_SetMasterBrightness_
 	b .L_0209AA34
 .L_0209AA20:
 	mov r1, #0x10
-	bl func_02031A8C
+	bl Bright_Set
 	ldr r0, data_0209AA84
 	mov r1, #0x10
 	bl GXx_SetMasterBrightness_
@@ -1951,12 +1951,12 @@ data_0209AB5C: @ 0x0209AB5C
 func_0209AB60: @ 0x0209AB60
 	push {r4, lr}
 	mov r4, r0
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, pc}
 	mov r0, #2
-	bl func_02031AC4
+	bl Bright_Get
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, pc}
@@ -1974,7 +1974,7 @@ func_0209ABAC: @ 0x0209ABAC
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r0, data_0209ABF0
-	bl func_02032B4C
+	bl Touch_Reset
 	bl HitRect_Reset
 	mov r0, #4
 	str r0, [sp]
@@ -2000,7 +2000,7 @@ func_0209ABF8: @ 0x0209ABF8
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r0, data_0209ACB0
-	bl func_02032B4C
+	bl Touch_Reset
 	bl HitRect_Reset
 	mov r0, #0
 	str r0, [sp]
@@ -2059,7 +2059,7 @@ func_0209ACB8: @ 0x0209ACB8
 	moveq r0, #2
 	popeq {r4, pc}
 	mov r0, #4
-	bl func_02032DE8
+	bl HitRect_FindTouched
 	cmp r0, #4
 	bne .L_0209ACF4
 	mov r0, #0
@@ -2104,7 +2104,7 @@ func_0209AD20: @ 0x0209AD20
 	moveq r0, #8
 	popeq {r4, pc}
 	mov r0, #4
-	bl func_02032DE8
+	bl HitRect_FindTouched
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
 .L_0209AD7C:
@@ -2157,7 +2157,7 @@ func_0209AD20: @ 0x0209AD20
 	pop {r4, pc}
 .L_0209AE14:
 	mov r0, #2
-	bl func_02032DE8
+	bl HitRect_FindTouched
 	cmp r0, #0
 	bne .L_0209AE44
 	ldr r0, data_0209AE94
@@ -2170,7 +2170,7 @@ func_0209AD20: @ 0x0209AD20
 	pop {r4, pc}
 .L_0209AE44:
 	mov r0, #1
-	bl func_02032DE8
+	bl HitRect_FindTouched
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_0209AE6C
@@ -3256,7 +3256,7 @@ func_0209BC6C: @ 0x0209BC6C
 	mov r2, #0x164
 	bl MIi_CpuClear32
 	mov r0, r5
-	bl func_0204F324
+	bl SpriteMark_Init
 	mov r0, r5
 	strb r4, [r5, #0x174]
 	pop {r3, r4, r5, pc}
@@ -3518,7 +3518,7 @@ func_0209BFFC: @ 0x0209BFFC
 	ldr r0, data_0209C108
 	bl File_LoadToHeap
 	str r0, [r4, #0x1c]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	str r0, [r4, #0x24]
 	ldr r0, data_0209C10C
 	bl File_LoadToHeap
@@ -3526,7 +3526,7 @@ func_0209BFFC: @ 0x0209BFFC
 	ldr r0, data_0209C110
 	bl File_LoadToHeap
 	str r0, [r4, #0x14]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	str r0, [r4, #0x18]
 	ldr r0, data_0209C114
 	bl File_LoadToHeap
@@ -3568,7 +3568,7 @@ func_0209BFFC: @ 0x0209BFFC
 	ldr r0, data_0209C128
 	bl File_LoadToHeap
 	str r0, [r4, #0x60]
-	bl func_020324C8
+	bl File_GetLastReadSize
 	str r0, [r4, #0x64]
 	ldr r0, data_0209C12C
 	bl Knch_LoadFile
@@ -3659,7 +3659,7 @@ func_0209C19C: @ 0x0209C19C
 	ldr r1, data_0209C3F0
 	mov r0, #2
 	mov r2, #0x2b40
-	bl func_0204EEE8
+	bl SpritePool_Init
 	ldr r0, [sl, #0x1c]
 	ldr r2, [sl, #0x24]
 	mov r1, #0
@@ -3681,22 +3681,22 @@ func_0209C19C: @ 0x0209C19C
 	mov r0, sl
 	bl func_0209C3FC
 	mov r0, sl
-	bl func_0204F324
+	bl SpriteMark_Init
 	mov r0, sl
 	mov r1, #2
-	bl func_0204F33C
+	bl SpriteMark_Push
 	ldr r1, [sl, #0x5c]
 	mov r0, #2
-	bl func_0204F2EC
+	bl SpritePool_AllocVram
 	mov r4, r0
 	ldr r0, [sl, #0x58]
 	mov r1, #0
-	bl func_020305C4
+	bl Knch_GetData
 	ldr r1, [sl, #0x5c]
 	bl DC_FlushRange
 	ldr r0, [sl, #0x58]
 	mov r1, #0
-	bl func_020305C4
+	bl Knch_GetData
 	ldr r2, [sl, #0x5c]
 	mov r1, r4
 	bl GXS_LoadOBJ
@@ -3800,7 +3800,7 @@ func_0209C19C: @ 0x0209C19C
 	str r0, [sl, #0xe4]
 .L_0209C3E0:
 	mov r0, sl
-	bl func_0204F36C
+	bl SpriteMark_SetActive
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0209C3F0
@@ -4015,7 +4015,7 @@ func_0209C600: @ 0x0209C600
 	mov r0, #1
 	mov r1, #0
 	str r7, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start func_0209C6A4
@@ -4032,7 +4032,7 @@ func_0209C6A4: @ 0x0209C6A4
 	mov r1, r8
 	mov r3, r2
 	mov sb, r8
-	bl func_020305E4
+	bl Sprite_SetAffine
 	ldr r1, [sp, #0x30]
 	cmp r1, #0
 	beq .L_0209C6F0
@@ -4068,7 +4068,7 @@ func_0209C6A4: @ 0x0209C6A4
 	add r2, sp, #0
 	mov r0, #2
 	mov r1, #0
-	bl func_02030990
+	bl Oam_SetAffineMatrix
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global data_0209C768
@@ -4173,7 +4173,7 @@ func_0209C7EC: @ 0x0209C7EC
 	mov r3, r6
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add r7, r7, #1
 	add sl, sl, #0x14
 	cmp r7, #4
@@ -4426,7 +4426,7 @@ data_0209CBA0: @ 0x0209CBA0
 func_0209CBA4: @ 0x0209CBA4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
-	bl func_0204F378
+	bl SpriteMark_Pop
 	ldr r4, [r5, #0xe4]
 	cmp r4, #0
 	beq .L_0209CBCC

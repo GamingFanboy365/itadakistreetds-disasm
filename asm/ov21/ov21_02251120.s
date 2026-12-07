@@ -75,7 +75,7 @@ SceneCasino2_Init: @ 0x02251154
 	ldr r1, ov21_data_02251498
 	str r0, [r1]
 	mov r0, #3
-	bl func_02033290
+	bl CopyQueue_Reset
 	mov r0, #0x12c
 	bl Mem_AllocRounded
 	ldr r2, ov21_data_0225149C
@@ -105,12 +105,12 @@ SceneCasino2_Init: @ 0x02251154
 	cmp r3, #0xc
 	blo .L_02251258
 	bl Amida_BuildRandomLayout
-	bl func_0203060C
+	bl Sprite_ResetDrawLists
 	mvn r0, #0xc7
 	add r1, r0, #0x96
 	mov r2, #0x1c8
 	mov r3, #0xf2
-	bl func_02030660
+	bl Sprite_SetClipRect
 	ldr r0, ov21_data_0225149C
 	mov r1, #0
 	ldr r0, [r0]
@@ -122,7 +122,7 @@ SceneCasino2_Init: @ 0x02251154
 	mov r0, #1
 	mov r1, #0x3000
 	mov r2, #0
-	bl func_0204EEE8
+	bl SpritePool_Init
 	b .L_022512D8
 .L_022512C0:
 	mov r0, #3
@@ -130,10 +130,10 @@ SceneCasino2_Init: @ 0x02251154
 	mov r1, #0x3000
 	mov r2, r1
 	mov r0, #3
-	bl func_0204EEE8
+	bl SpritePool_Init
 .L_022512D8:
 	ldr r0, ov21_data_022514A0
-	bl func_02042BE4
+	bl TaskList_Init
 	mov r0, r4
 	bl ext_arm_022091C4
 	mov r0, r4
@@ -1417,7 +1417,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, [r0]
 	bl NNS_FndFreeToFrmHeap
 	mov r0, #3
-	bl func_0203093C
+	bl Oam_ClearBuffers
 	ldr r0, ov21_data_02252954
 	mov r1, #0x4000
 	bl DC_InvalidateRange
@@ -1767,7 +1767,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252978
 	bl ButtonList_Update
 	ldr r0, ov21_data_0225297C
-	bl func_02042C50
+	bl TaskList_Update
 	ldr r0, ov21_data_02252960
 	ldr r1, ov21_data_02252954
 	ldr r0, [r0]
@@ -2800,7 +2800,7 @@ Amida_DrawSprites: @ 0x02253568
 	mov r0, #0
 	ldr r1, [r1]
 	ldr r1, [r1, #0x58]
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov21_data_022536AC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x124]
@@ -2841,7 +2841,7 @@ Amida_DrawSprites: @ 0x02253568
 	bl Sprite_SetOamTarget
 	mov r0, #0
 	mov r1, r0
-	bl func_020306D0
+	bl Sprite_BeginDrawLists
 	ldr r0, ov21_data_022536AC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x120]
@@ -2894,8 +2894,8 @@ ov21_data_022536B4: @ 0x022536B4
 SceneCasino2_Callback8: @ 0x022536B8
 	push {r3, lr}
 	mov r0, #3
-	bl func_020308E0
-	bl func_02033304
+	bl Oam_LoadBuffers
+	bl CopyQueue_Flush
 	ldr r3, ov21_data_022537E8
 	ldr r1, ov21_data_022537EC
 	ldr r2, [r3]
@@ -3032,7 +3032,7 @@ SceneCasino2_Exit: @ 0x02253818
 	ldr r0, ov21_data_02253A58
 	bl ButtonList_FreeParts
 	ldr r0, ov21_data_02253A5C
-	bl func_02042BF4
+	bl TaskList_DeleteAll
 	ldr r0, ov21_data_02253A54
 	ldr r0, [r0]
 	ldr r0, [r0, #0x3c]
@@ -4098,7 +4098,7 @@ ov21_func_022545B4: @ 0x022545B4
 	str r2, [r4, #0xb4]
 	ldr r0, [r4, #0x38]
 	mov r1, r2
-	bl func_020305E4
+	bl Sprite_SetAffine
 	mov r0, #2
 	strh r0, [r4, #0x64]
 	mov r0, #1
@@ -5548,12 +5548,12 @@ ov21_func_022558D8: @ 0x022558D8
 	str r3, [sp, #0xc]
 	str r1, [sp, #8]
 	ldr r1, [r4, #0xb4]
-	bl func_02030990
+	bl Oam_SetAffineMatrix
 	ldr r0, [r4, #0x38]
 	ldr r1, [r4, #0xb4]
 	mov r2, #0
 	mov r3, #1
-	bl func_020305E4
+	bl Sprite_SetAffine
 	add sp, sp, #0x10
 	pop {r4, pc}
 	.global ov21_data_0225595C
@@ -5634,7 +5634,7 @@ ov21_func_02255960: @ 0x02255960
 	ldrh r1, [r4, #0x64]
 	mov r2, r5
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r4, #0x60]
 	cmp r0, #0
 	beq .L_02255B9C
@@ -5678,7 +5678,7 @@ ov21_func_02255960: @ 0x02255960
 	mov r2, r5
 	mov r0, #1
 	mov r1, #0
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldr r0, [r4, #0x10]
 	sub r0, r0, #0x26
 	cmp r0, #0
@@ -5718,7 +5718,7 @@ ov21_func_02255960: @ 0x02255960
 	mov r1, r0
 	mov r3, r6
 	str r5, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_02255B9C:
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -5759,7 +5759,7 @@ ov21_func_02255960: @ 0x02255960
 	mov r0, #1
 	mov r1, #2
 	str r4, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 .L_02255C34:
@@ -5813,7 +5813,7 @@ ov21_func_02255960: @ 0x02255960
 	ldrh r1, [r4, #0x64]
 	mov r2, r5
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -6884,7 +6884,7 @@ ov21_func_022569D0: @ 0x022569D0
 	ldrh r1, [r4, #0x30]
 	mov r2, r5
 	mov r0, #1
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 

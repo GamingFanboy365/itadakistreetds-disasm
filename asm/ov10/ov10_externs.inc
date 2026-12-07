@@ -2,32 +2,32 @@
 	.type MIi_CpuClear32, %function
 	.set MIi_CpuCopy32, 0x0200A534
 	.type MIi_CpuCopy32, %function
-	.set func_02031210, 0x02031210
-	.type func_02031210, %function
-	.set func_02037C14, 0x02037C14
-	.type func_02037C14, %function
-	.set func_02046538, 0x02046538
-	.type func_02046538, %function
-	.set func_02046580, 0x02046580
-	.type func_02046580, %function
-	.set func_0204FDC8, 0x0204FDC8
-	.type func_0204FDC8, %function
-	.set func_0204FF68, 0x0204FF68
-	.type func_0204FF68, %function
-	.set func_0204FFA4, 0x0204FFA4
-	.type func_0204FFA4, %function
-	.set func_0204FFC8, 0x0204FFC8
-	.type func_0204FFC8, %function
-	.set func_0205001C, 0x0205001C
-	.type func_0205001C, %function
-	.set func_02050064, 0x02050064
-	.type func_02050064, %function
-	.set func_020501BC, 0x020501BC
-	.type func_020501BC, %function
-	.set func_02050210, 0x02050210
-	.type func_02050210, %function
-	.set func_020502B4, 0x020502B4
-	.type func_020502B4, %function
+	.set Gfx3D_SetClearColor, 0x02031210
+	.type Gfx3D_SetClearColor, %function
+	.set Map_CalcBounds, 0x02037C14
+	.type Map_CalcBounds, %function
+	.set G3dRes_Free, 0x02046538
+	.type G3dRes_Free, %function
+	.set G3dRes_LoadTexAndPltt, 0x02046580
+	.type G3dRes_LoadTexAndPltt, %function
+	.set BoardMapObj_UpdateSquareMove, 0x0204FDC8
+	.type BoardMapObj_UpdateSquareMove, %function
+	.set BoardMapObj_ScaleColour, 0x0204FF68
+	.type BoardMapObj_ScaleColour, %function
+	.set BoardMapObj_SplitColour, 0x0204FFA4
+	.type BoardMapObj_SplitColour, %function
+	.set BoardMapObj_SetSquareBytes, 0x0204FFC8
+	.type BoardMapObj_SetSquareBytes, %function
+	.set BoardMapObj_CopyNeighbors, 0x0205001C
+	.type BoardMapObj_CopyNeighbors, %function
+	.set BoardMapObj_LoadModel, 0x02050064
+	.type BoardMapObj_LoadModel, %function
+	.set BoardMapObj_FreeAnim, 0x020501BC
+	.type BoardMapObj_FreeAnim, %function
+	.set BoardMapObj_LoadAnim, 0x02050210
+	.type BoardMapObj_LoadAnim, %function
+	.set BoardMapObj_StepAnim, 0x020502B4
+	.type BoardMapObj_StepAnim, %function
 	.set Camera_SetGoal, 0x02059C60
 	.type Camera_SetGoal, %function
 	.set Camera_SetGoalXZ, 0x02059CCC

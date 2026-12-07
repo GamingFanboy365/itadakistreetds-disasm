@@ -63,8 +63,8 @@ Player_OwnsSquareType0C: @ 0x020382E4
 data_02038330: @ 0x02038330
 	.word 0x021BA624
 
-	arm_func_start func_02038334
-func_02038334: @ 0x02038334
+	arm_func_start Player_SetComputerControlled
+Player_SetComputerControlled: @ 0x02038334
 	str r1, [r0, #0x184]
 	bx lr
 
@@ -637,8 +637,8 @@ Player_RemoveFromBoard: @ 0x02038980
 data_020389F0: @ 0x020389F0
 	.word 0x02228CD8
 
-	arm_func_start func_020389F4
-func_020389F4: @ 0x020389F4
+	arm_func_start Player_BeginComputerTakeover
+Player_BeginComputerTakeover: @ 0x020389F4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x1cc]
@@ -653,7 +653,7 @@ func_020389F4: @ 0x020389F4
 	bic r2, r1, #8
 	mov r1, #1
 	str r2, [r4, #0x1cc]
-	bl func_02038334
+	bl Player_SetComputerControlled
 	ldr r0, data_02038A68
 	ldr r1, [r0, #0x38]
 	cmp r1, r4
@@ -672,8 +672,8 @@ func_020389F4: @ 0x020389F4
 data_02038A68: @ 0x02038A68
 	.word 0x02228CD8
 
-	arm_func_start func_02038A6C
-func_02038A6C: @ 0x02038A6C
+	arm_func_start Player_SetEndStat22C
+Player_SetEndStat22C: @ 0x02038A6C
 	str r1, [r0, #0x22c]
 	bx lr
 
@@ -1956,8 +1956,8 @@ Square_CycleMark: @ 0x020399B4
 	strh r1, [r0, #0x22]
 	bx lr
 
-	arm_func_start func_02039A4C
-func_02039A4C: @ 0x02039A4C
+	arm_func_start Square_SetCount20
+Square_SetCount20: @ 0x02039A4C
 	ldr r2, data_02039A70
 	cmp r1, r2
 	movgt r1, r2
@@ -2191,8 +2191,8 @@ Square_FindNeighborSlot: @ 0x02039CB4
 data_02039D00: @ 0x02039D00
 	.word 0x021BA624
 
-	arm_func_start func_02039D04
-func_02039D04: @ 0x02039D04
+	arm_func_start Backup_Identify
+Backup_Identify: @ 0x02039D04
 	push {r3, lr}
 	bl OS_GetLockID
 	ldr r2, data_02039D78
@@ -2230,10 +2230,10 @@ data_02039D78: @ 0x02039D78
 data_02039D7C: @ 0x02039D7C
 	.word 0x00001001
 
-	arm_func_start func_02039D80
-func_02039D80: @ 0x02039D80
+	arm_func_start Backup_WaitAndUnlock
+Backup_WaitAndUnlock: @ 0x02039D80
 	push {r3, lr}
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	popeq {r3, pc}
 	bl func_02012148
@@ -2255,8 +2255,8 @@ func_02039D80: @ 0x02039D80
 data_02039DCC: @ 0x02039DCC
 	.word 0x0219CEEC
 
-	arm_func_start func_02039DD0
-func_02039DD0: @ 0x02039DD0
+	arm_func_start Backup_IsLocked
+Backup_IsLocked: @ 0x02039DD0
 	ldr r1, data_02039DEC
 	mvn r0, #2
 	ldr r1, [r1]
@@ -2268,8 +2268,8 @@ func_02039DD0: @ 0x02039DD0
 data_02039DEC: @ 0x02039DEC
 	.word 0x0219CEEC
 
-	arm_func_start func_02039DF0
-func_02039DF0: @ 0x02039DF0
+	arm_func_start BlockOp_Construct
+BlockOp_Construct: @ 0x02039DF0
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_02039E18
@@ -2284,26 +2284,26 @@ func_02039DF0: @ 0x02039DF0
 data_02039E18: @ 0x02039E18
 	.word 0x020BB34C
 
-	arm_func_start func_02039E1C
-func_02039E1C: @ 0x02039E1C
+	arm_func_start BlockOp_Destruct
+BlockOp_Destruct: @ 0x02039E1C
 	push {r4, lr}
 	ldr r1, data_02039E38
 	mov r4, r0
 	str r1, [r4]
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r0, r4
 	pop {r4, pc}
 	.global data_02039E38
 data_02039E38: @ 0x02039E38
 	.word 0x020BB34C
 
-	arm_func_start func_02039E3C
-func_02039E3C: @ 0x02039E3C
+	arm_func_start BlockOp_DeletingDestruct
+BlockOp_DeletingDestruct: @ 0x02039E3C
 	push {r4, lr}
 	ldr r1, data_02039E60
 	mov r4, r0
 	str r1, [r4]
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -2312,28 +2312,28 @@ func_02039E3C: @ 0x02039E3C
 data_02039E60: @ 0x02039E60
 	.word 0x020BB34C
 
-	arm_func_start func_02039E64
-func_02039E64: @ 0x02039E64
+	arm_func_start BlockOp_BaseDestruct
+BlockOp_BaseDestruct: @ 0x02039E64
 	push {r4, lr}
 	ldr r1, data_02039E80
 	mov r4, r0
 	str r1, [r4]
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r0, r4
 	pop {r4, pc}
 	.global data_02039E80
 data_02039E80: @ 0x02039E80
 	.word 0x020BB34C
 
-	arm_func_start func_02039E84
-func_02039E84: @ 0x02039E84
+	arm_func_start Backup_GetSlotPage
+Backup_GetSlotPage: @ 0x02039E84
 	add r0, r2, #0x7f
 	lsr r2, r0, #7
 	mla r0, r2, r1, r3
 	bx lr
 
-	arm_func_start func_02039E94
-func_02039E94: @ 0x02039E94
+	arm_func_start BlockOp_InitHeader
+BlockOp_InitHeader: @ 0x02039E94
 	push {r3, r4, lr}
 	sub sp, sp, #0x1c
 	mov r4, r1
@@ -2379,8 +2379,8 @@ func_02039E94: @ 0x02039E94
 	add sp, sp, #0x1c
 	pop {r3, r4, pc}
 
-	arm_func_start func_02039F44
-func_02039F44: @ 0x02039F44
+	arm_func_start Backup_Checksum
+Backup_Checksum: @ 0x02039F44
 	push {r3, lr}
 	mov r3, #0
 	add r0, sp, #0
@@ -2392,8 +2392,8 @@ func_02039F44: @ 0x02039F44
 	lsr r0, r0, #0x10
 	pop {r3, pc}
 
-	arm_func_start func_02039F6C
-func_02039F6C: @ 0x02039F6C
+	arm_func_start BlockOp_IsBusy
+BlockOp_IsBusy: @ 0x02039F6C
 	push {r3, lr}
 	bl func_02012154
 	cmp r0, #0
@@ -2401,20 +2401,20 @@ func_02039F6C: @ 0x02039F6C
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_02039F84
-func_02039F84: @ 0x02039F84
+	arm_func_start Backup_WaitAsync
+Backup_WaitAsync: @ 0x02039F84
 	ldr ip, data_02039F8C
 	bx ip
 	.global data_02039F8C
 data_02039F8C: @ 0x02039F8C
 	.word func_02012148
 
-	arm_func_start func_02039F90
-func_02039F90: @ 0x02039F90
+	arm_func_start BlockOp_Begin
+BlockOp_Begin: @ 0x02039F90
 	push {r4, r5, lr}
 	sub sp, sp, #0x14
 	mov r5, r0
-	bl func_0203A17C
+	bl Backup_Lock
 	mov r0, #0
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -2430,14 +2430,14 @@ func_02039F90: @ 0x02039F90
 	movs r4, r0
 	bne .L_02039FE0
 	mov r0, r5
-	bl func_0203A1A0
+	bl Backup_Unlock
 .L_02039FE0:
 	mov r0, r4
 	add sp, sp, #0x14
 	pop {r4, r5, pc}
 
-	arm_func_start func_02039FEC
-func_02039FEC: @ 0x02039FEC
+	arm_func_start BlockOp_StartWrite
+BlockOp_StartWrite: @ 0x02039FEC
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x14
 	mov r8, r1
@@ -2452,7 +2452,7 @@ func_02039FEC: @ 0x02039FEC
 	strh r1, [r7, #6]
 	mov r1, r7
 	mov r2, r6
-	bl func_02039F44
+	bl Backup_Checksum
 	mov r1, r5
 	mov r2, r6
 	strh r0, [r7, #6]
@@ -2473,8 +2473,8 @@ func_02039FEC: @ 0x02039FEC
 	add sp, sp, #0x14
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0203A074
-func_0203A074: @ 0x0203A074
+	arm_func_start BlockOp_StartRead
+BlockOp_StartRead: @ 0x0203A074
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x14
 	mov r6, r1
@@ -2499,29 +2499,29 @@ func_0203A074: @ 0x0203A074
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_0203A0D0
-func_0203A0D0: @ 0x0203A0D0
+	arm_func_start BlockOp_Finish
+BlockOp_Finish: @ 0x0203A0D0
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02039DD0
+	bl Backup_IsLocked
 	cmp r0, #0
 	moveq r0, #2
 	popeq {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_02039F84
+	bl Backup_WaitAsync
 	bl CARD_GetResultCode
 	mov r4, r0
 	mov r0, r5
-	bl func_0203A1A0
+	bl Backup_Unlock
 	mov r0, r4
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203A108
-func_0203A108: @ 0x0203A108
+	arm_func_start BlockOp_ClearBlock
+BlockOp_ClearBlock: @ 0x0203A108
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r4, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #5
 	popeq {r4, r5, r6, pc}
@@ -2537,9 +2537,9 @@ func_0203A108: @ 0x0203A108
 	mov r1, r4
 	mov r2, r5
 	mov r3, #0x10
-	bl func_02039FEC
+	bl BlockOp_StartWrite
 	mov r0, r6
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r4, r0
 	mov r0, r5
 	bl Mem_Free
@@ -2548,8 +2548,8 @@ func_0203A108: @ 0x0203A108
 	movne r0, #2
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203A17C
-func_0203A17C: @ 0x0203A17C
+	arm_func_start Backup_Lock
+Backup_Lock: @ 0x0203A17C
 	push {r3, lr}
 	bl OS_GetLockID
 	ldr r2, data_0203A19C
@@ -2562,8 +2562,8 @@ func_0203A17C: @ 0x0203A17C
 data_0203A19C: @ 0x0203A19C
 	.word 0x0219CEEC
 
-	arm_func_start func_0203A1A0
-func_0203A1A0: @ 0x0203A1A0
+	arm_func_start Backup_Unlock
+Backup_Unlock: @ 0x0203A1A0
 	push {r3, lr}
 	ldr r0, data_0203A1DC
 	ldr r0, [r0]
@@ -2583,39 +2583,39 @@ func_0203A1A0: @ 0x0203A1A0
 data_0203A1DC: @ 0x0203A1DC
 	.word 0x0219CEEC
 
-	arm_func_start func_0203A1E0
-func_0203A1E0: @ 0x0203A1E0
+	arm_func_start SaveData_GetSlotPage
+SaveData_GetSlotPage: @ 0x0203A1E0
 	ldr ip, data_0203A1F0
 	ldr r2, data_0203A1F4
 	mov r3, #0
 	bx ip
 	.global data_0203A1F0
 data_0203A1F0: @ 0x0203A1F0
-	.word func_02039E84
+	.word Backup_GetSlotPage
 	.global data_0203A1F4
 data_0203A1F4: @ 0x0203A1F4
 	.word 0x0000211C
 
-	arm_func_start func_0203A1F8
-func_0203A1F8: @ 0x0203A1F8
+	arm_func_start SaveData_ReadHeader
+SaveData_ReadHeader: @ 0x0203A1F8
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	mov r6, r1
 	mov r4, r2
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #5
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
 	mov r1, r6
-	bl func_0203A1E0
+	bl SaveData_GetSlotPage
 	mov r1, r0
 	mov r0, r5
 	mov r2, r4
 	mov r3, #0x78
-	bl func_0203A074
+	bl BlockOp_StartRead
 	mov r0, r5
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	cmp r0, #0
 	movne r0, #2
 	popne {r3, r4, r5, r6, r7, pc}
@@ -2635,7 +2635,7 @@ func_0203A1F8: @ 0x0203A1F8
 	mov r1, r4
 	mov r2, #0x78
 	strh r3, [r4, #0x10]
-	bl func_02039F44
+	bl Backup_Checksum
 	cmp r7, r0
 	movne r0, #4
 	strheq r6, [r4, #6]
@@ -2649,12 +2649,12 @@ data_0203A2A8: @ 0x0203A2A8
 data_0203A2AC: @ 0x0203A2AC
 	.word 0x0000E425
 
-	arm_func_start func_0203A2B0
-func_0203A2B0: @ 0x0203A2B0
+	arm_func_start SaveData_StartRead
+SaveData_StartRead: @ 0x0203A2B0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -2665,28 +2665,28 @@ func_0203A2B0: @ 0x0203A2B0
 	mov r0, r5
 	mov r1, r4
 	str r4, [r5, #0x10]
-	bl func_0203A1E0
+	bl SaveData_GetSlotPage
 	mov r1, r0
 	ldr r2, [r5, #0xc]
 	ldr r3, data_0203A308
 	mov r0, r5
-	bl func_0203A074
+	bl BlockOp_StartRead
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 	.global data_0203A308
 data_0203A308: @ 0x0203A308
 	.word 0x0000211C
 
-	arm_func_start func_0203A30C
-func_0203A30C: @ 0x0203A30C
+	arm_func_start SaveData_PollRead
+SaveData_PollRead: @ 0x0203A30C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r4, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, r4
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	cmp r0, #0
 	ldr r5, [r4, #0xc]
 	movne r0, #2
@@ -2705,7 +2705,7 @@ func_0203A30C: @ 0x0203A30C
 	strh r0, [r5, #6]
 	ldr r1, [r4, #0xc]
 	mov r0, r4
-	bl func_02039F44
+	bl Backup_Checksum
 	cmp r6, r0
 	movne r0, #4
 	popne {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -2862,13 +2862,13 @@ data_0203A590: @ 0x0203A590
 data_0203A594: @ 0x0203A594
 	.word 0x0219CE98
 
-	arm_func_start func_0203A598
-func_0203A598: @ 0x0203A598
+	arm_func_start SaveData_StartWrite
+SaveData_StartWrite: @ 0x0203A598
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov fp, r0
 	str r1, [sp, #4]
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	moveq r0, #0
@@ -2888,7 +2888,7 @@ func_0203A598: @ 0x0203A598
 	ldr r3, data_0203A8EC
 	mov r0, fp
 	mov r1, r4
-	bl func_02039E94
+	bl BlockOp_InitHeader
 	ldr r5, data_0203A8F0
 	add r1, r4, #0x12
 	mov r0, r5
@@ -2924,7 +2924,7 @@ func_0203A598: @ 0x0203A598
 	mov r0, fp
 	mov r1, r4
 	mov r2, #0x78
-	bl func_02039F44
+	bl Backup_Checksum
 	strh r0, [r4, #0x10]
 	ldr r1, [fp, #0xc]
 	ldr r0, data_0203A910
@@ -3069,12 +3069,12 @@ func_0203A598: @ 0x0203A598
 	blo .L_0203A6C4
 	ldr r1, [sp, #4]
 	mov r0, fp
-	bl func_0203A1E0
+	bl SaveData_GetSlotPage
 	mov r1, r0
 	ldr r2, [fp, #0xc]
 	ldr r3, data_0203A8E4
 	mov r0, fp
-	bl func_02039FEC
+	bl BlockOp_StartWrite
 	mov r0, #1
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3118,16 +3118,16 @@ data_0203A910: @ 0x0203A910
 data_0203A914: @ 0x0203A914
 	.word 0x021BBE90
 
-	arm_func_start func_0203A918
-func_0203A918: @ 0x0203A918
+	arm_func_start SaveData_PollWrite
+SaveData_PollWrite: @ 0x0203A918
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r4, r0
 	ldr r0, [r5, #0xc]
 	bl Mem_Free
@@ -3138,51 +3138,51 @@ func_0203A918: @ 0x0203A918
 	movne r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203A95C
-func_0203A95C: @ 0x0203A95C
+	arm_func_start SaveData_ClearSlot
+SaveData_ClearSlot: @ 0x0203A95C
 	push {r4, lr}
 	mov r4, r0
-	bl func_0203A1E0
+	bl SaveData_GetSlotPage
 	mov r1, r0
 	mov r0, r4
-	bl func_0203A108
+	bl BlockOp_ClearBlock
 	pop {r4, pc}
 
-	arm_func_start func_0203A978
-func_0203A978: @ 0x0203A978
+	arm_func_start SuspendData_GetSlotPage
+SuspendData_GetSlotPage: @ 0x0203A978
 	ldr ip, data_0203A988
 	ldr r2, data_0203A98C
 	mov r3, #0xc9
 	bx ip
 	.global data_0203A988
 data_0203A988: @ 0x0203A988
-	.word func_02039E84
+	.word Backup_GetSlotPage
 	.global data_0203A98C
 data_0203A98C: @ 0x0203A98C
 	.word 0x00000CF8
 
-	arm_func_start func_0203A990
-func_0203A990: @ 0x0203A990
+	arm_func_start SuspendData_ReadHeader
+SuspendData_ReadHeader: @ 0x0203A990
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r3, data_0203AA48
 	mov r5, r0
 	ldrh r3, [r3, #8]
 	mov r4, r2
 	add r6, r1, r3, lsl #1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #5
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
 	mov r1, r6
-	bl func_0203A978
+	bl SuspendData_GetSlotPage
 	mov r1, r0
 	mov r0, r5
 	mov r2, r4
 	mov r3, #0x40
-	bl func_0203A074
+	bl BlockOp_StartRead
 	mov r0, r5
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	cmp r0, #0
 	movne r0, #2
 	popne {r3, r4, r5, r6, r7, pc}
@@ -3202,7 +3202,7 @@ func_0203A990: @ 0x0203A990
 	mov r1, r4
 	mov r2, #0x40
 	strh r3, [r4, #0x10]
-	bl func_02039F44
+	bl Backup_Checksum
 	cmp r7, r0
 	movne r0, #4
 	strheq r6, [r4, #6]
@@ -3219,14 +3219,14 @@ data_0203AA4C: @ 0x0203AA4C
 data_0203AA50: @ 0x0203AA50
 	.word 0x00000406
 
-	arm_func_start func_0203AA54
-func_0203AA54: @ 0x0203AA54
+	arm_func_start SuspendData_StartRead
+SuspendData_StartRead: @ 0x0203AA54
 	push {r3, r4, r5, lr}
 	ldr r2, data_0203AAB4
 	mov r5, r0
 	ldrh r2, [r2, #8]
 	add r4, r1, r2, lsl #1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -3237,12 +3237,12 @@ func_0203AA54: @ 0x0203AA54
 	mov r0, r5
 	mov r1, r4
 	str r4, [r5, #0x10]
-	bl func_0203A978
+	bl SuspendData_GetSlotPage
 	mov r1, r0
 	ldr r2, [r5, #0xc]
 	ldr r3, data_0203AAB8
 	mov r0, r5
-	bl func_0203A074
+	bl BlockOp_StartRead
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 	.global data_0203AAB4
@@ -3252,16 +3252,16 @@ data_0203AAB4: @ 0x0203AAB4
 data_0203AAB8: @ 0x0203AAB8
 	.word 0x00000CF8
 
-	arm_func_start func_0203AABC
-func_0203AABC: @ 0x0203AABC
+	arm_func_start SuspendData_PollRead
+SuspendData_PollRead: @ 0x0203AABC
 	push {r4, r5, r6, lr}
 	mov r4, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	cmp r0, #0
 	ldr r5, [r4, #0xc]
 	movne r0, #2
@@ -3280,7 +3280,7 @@ func_0203AABC: @ 0x0203AABC
 	strh r0, [r5, #6]
 	ldr r1, [r4, #0xc]
 	mov r0, r4
-	bl func_02039F44
+	bl Backup_Checksum
 	cmp r6, r0
 	movne r0, #4
 	strheq r6, [r5, #6]
@@ -3296,8 +3296,8 @@ data_0203AB40: @ 0x0203AB40
 data_0203AB44: @ 0x0203AB44
 	.word 0x00000CF8
 
-	arm_func_start func_0203AB48
-func_0203AB48: @ 0x0203AB48
+	arm_func_start BlockOp_TakeBuffer
+BlockOp_TakeBuffer: @ 0x0203AB48
 	ldr r2, [r0, #0xc]
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -3312,7 +3312,7 @@ SuspendData_StartWrite: @ 0x0203AB5C
 	mov r4, r0
 	ldrh r2, [r2, #8]
 	add r8, r1, r2, lsl #1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -3332,7 +3332,7 @@ SuspendData_StartWrite: @ 0x0203AB5C
 	ldr r3, data_0203AD78
 	mov r0, r4
 	mov r1, r6
-	bl func_02039E94
+	bl BlockOp_InitHeader
 	ldr r1, data_0203AD7C
 	ldr r0, data_0203AD80
 	ldr r2, [r1, #0x158]
@@ -3368,7 +3368,7 @@ SuspendData_StartWrite: @ 0x0203AB5C
 	mov r0, r4
 	mov r1, r6
 	mov r2, #0x40
-	bl func_02039F44
+	bl Backup_Checksum
 	strh r0, [r6, #0x10]
 	ldr r1, [r4, #0xc]
 	ldr r0, data_0203AD8C
@@ -3407,7 +3407,7 @@ SuspendData_StartWrite: @ 0x0203AB5C
 	mov r0, r6
 	add r1, r1, #0xb80
 	add r1, r1, r7
-	bl func_0204F494
+	bl ExtraChara_SaveState
 	add r5, r5, #1
 	cmp r5, #3
 	add r6, r6, #0x2d8
@@ -3432,12 +3432,12 @@ SuspendData_StartWrite: @ 0x0203AB5C
 	ldr r3, [r0]
 	mov r0, r4
 	str r3, [r2, #0xcf4]
-	bl func_0203A978
+	bl SuspendData_GetSlotPage
 	mov r1, r0
 	mov r0, r4
 	ldr r2, [r4, #0xc]
 	ldr r3, data_0203AD70
-	bl func_02039FEC
+	bl BlockOp_StartWrite
 	mov r0, #1
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
@@ -3490,16 +3490,16 @@ data_0203ADA4: @ 0x0203ADA4
 data_0203ADA8: @ 0x0203ADA8
 	.word 0x0219C980
 
-	arm_func_start func_0203ADAC
-func_0203ADAC: @ 0x0203ADAC
+	arm_func_start SuspendData_PollWrite
+SuspendData_PollWrite: @ 0x0203ADAC
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r4, r0
 	ldr r0, [r5, #0xc]
 	bl Mem_Free
@@ -3510,41 +3510,41 @@ func_0203ADAC: @ 0x0203ADAC
 	movne r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203ADF0
-func_0203ADF0: @ 0x0203ADF0
+	arm_func_start SuspendData_ClearSlot
+SuspendData_ClearSlot: @ 0x0203ADF0
 	push {r4, lr}
 	ldr r2, data_0203AE18
 	mov r4, r0
 	ldrh r2, [r2, #8]
 	add r1, r1, r2, lsl #1
-	bl func_0203A978
+	bl SuspendData_GetSlotPage
 	mov r1, r0
 	mov r0, r4
-	bl func_0203A108
+	bl BlockOp_ClearBlock
 	pop {r4, pc}
 	.global data_0203AE18
 data_0203AE18: @ 0x0203AE18
 	.word 0x021BA724
 
-	arm_func_start func_0203AE1C
-func_0203AE1C: @ 0x0203AE1C
+	arm_func_start WifiUserBlock_GetSlotPage
+WifiUserBlock_GetSlotPage: @ 0x0203AE1C
 	ldr ip, data_0203AE2C
 	ldr r3, data_0203AE30
 	mov r2, #0x54
 	bx ip
 	.global data_0203AE2C
 data_0203AE2C: @ 0x0203AE2C
-	.word func_02039E84
+	.word Backup_GetSlotPage
 	.global data_0203AE30
 data_0203AE30: @ 0x0203AE30
 	.word 0x00000189
 
-	arm_func_start func_0203AE34
-func_0203AE34: @ 0x0203AE34
+	arm_func_start WifiUserBlock_StartRead
+WifiUserBlock_StartRead: @ 0x0203AE34
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -3555,25 +3555,25 @@ func_0203AE34: @ 0x0203AE34
 	mov r0, r5
 	mov r1, r4
 	str r4, [r5, #0x10]
-	bl func_0203AE1C
+	bl WifiUserBlock_GetSlotPage
 	mov r1, r0
 	ldr r2, [r5, #0xc]
 	mov r0, r5
 	mov r3, #0x54
-	bl func_0203A074
+	bl BlockOp_StartRead
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203AE8C
-func_0203AE8C: @ 0x0203AE8C
+	arm_func_start WifiUserBlock_PollRead
+WifiUserBlock_PollRead: @ 0x0203AE8C
 	push {r4, r5, r6, lr}
 	mov r4, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	cmp r0, #0
 	ldr r5, [r4, #0xc]
 	movne r0, #2
@@ -3592,7 +3592,7 @@ func_0203AE8C: @ 0x0203AE8C
 	strh r1, [r5, #6]
 	ldr r1, [r4, #0xc]
 	mov r2, #0x54
-	bl func_02039F44
+	bl Backup_Checksum
 	cmp r6, r0
 	movne r0, #4
 	popne {r4, r5, r6, pc}
@@ -3624,13 +3624,13 @@ data_0203AF50: @ 0x0203AF50
 data_0203AF54: @ 0x0203AF54
 	.word 0x021BDDD8
 
-	arm_func_start func_0203AF58
-func_0203AF58: @ 0x0203AF58
+	arm_func_start WifiUserBlock_StartWrite
+WifiUserBlock_StartWrite: @ 0x0203AF58
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r6, r0
 	mov r5, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -3649,7 +3649,7 @@ func_0203AF58: @ 0x0203AF58
 	ldr r2, data_0203B010
 	ldr r3, data_0203B014
 	mov r0, r6
-	bl func_02039E94
+	bl BlockOp_InitHeader
 	ldr r4, data_0203B018
 	ldr r1, [r6, #0xc]
 	mov r0, r4
@@ -3663,12 +3663,12 @@ func_0203AF58: @ 0x0203AF58
 	bl MIi_CpuCopy32
 	mov r1, r5
 	mov r0, r6
-	bl func_0203AE1C
+	bl WifiUserBlock_GetSlotPage
 	mov r1, r0
 	ldr r2, [r6, #0xc]
 	mov r0, r6
 	mov r3, #0x54
-	bl func_02039FEC
+	bl BlockOp_StartWrite
 	mov r0, #1
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
@@ -3682,16 +3682,16 @@ data_0203B014: @ 0x0203B014
 data_0203B018: @ 0x0203B018
 	.word 0x021BDDD8
 
-	arm_func_start func_0203B01C
-func_0203B01C: @ 0x0203B01C
+	arm_func_start WifiUserBlock_PollWrite
+WifiUserBlock_PollWrite: @ 0x0203B01C
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r4, r0
 	ldr r0, [r5, #0xc]
 	bl Mem_Free
@@ -3702,32 +3702,32 @@ func_0203B01C: @ 0x0203B01C
 	movne r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203B060
-func_0203B060: @ 0x0203B060
+	arm_func_start WifiUserBlock_ClearSlot
+WifiUserBlock_ClearSlot: @ 0x0203B060
 	push {r4, lr}
 	mov r4, r0
-	bl func_0203AE1C
+	bl WifiUserBlock_GetSlotPage
 	mov r1, r0
 	mov r0, r4
-	bl func_0203A108
+	bl BlockOp_ClearBlock
 	pop {r4, pc}
 
-	arm_func_start func_0203B07C
-func_0203B07C: @ 0x0203B07C
+	arm_func_start WifiFriendListBlock_GetSlotPage
+WifiFriendListBlock_GetSlotPage: @ 0x0203B07C
 	ldr ip, data_0203B08C
 	mov r2, #0x190
 	mov r3, #0x18c
 	bx ip
 	.global data_0203B08C
 data_0203B08C: @ 0x0203B08C
-	.word func_02039E84
+	.word Backup_GetSlotPage
 
-	arm_func_start func_0203B090
-func_0203B090: @ 0x0203B090
+	arm_func_start WifiFriendListBlock_StartRead
+WifiFriendListBlock_StartRead: @ 0x0203B090
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -3738,25 +3738,25 @@ func_0203B090: @ 0x0203B090
 	mov r0, r5
 	mov r1, r4
 	str r4, [r5, #0x10]
-	bl func_0203B07C
+	bl WifiFriendListBlock_GetSlotPage
 	mov r1, r0
 	ldr r2, [r5, #0xc]
 	mov r0, r5
 	mov r3, #0x190
-	bl func_0203A074
+	bl BlockOp_StartRead
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203B0E8
-func_0203B0E8: @ 0x0203B0E8
+	arm_func_start WifiFriendListBlock_PollRead
+WifiFriendListBlock_PollRead: @ 0x0203B0E8
 	push {r4, r5, r6, lr}
 	mov r4, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	cmp r0, #0
 	ldr r5, [r4, #0xc]
 	movne r0, #2
@@ -3775,7 +3775,7 @@ func_0203B0E8: @ 0x0203B0E8
 	strh r1, [r5, #6]
 	ldr r1, [r4, #0xc]
 	mov r2, #0x190
-	bl func_02039F44
+	bl Backup_Checksum
 	cmp r6, r0
 	movne r0, #4
 	popne {r4, r5, r6, pc}
@@ -3801,12 +3801,12 @@ data_0203B194: @ 0x0203B194
 data_0203B198: @ 0x0203B198
 	.word 0x021BDE1C
 
-	arm_func_start func_0203B19C
-func_0203B19C: @ 0x0203B19C
+	arm_func_start WifiFriendListBlock_StartWrite
+WifiFriendListBlock_StartWrite: @ 0x0203B19C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -3824,7 +3824,7 @@ func_0203B19C: @ 0x0203B19C
 	ldr r2, data_0203B230
 	ldr r3, data_0203B234
 	mov r0, r5
-	bl func_02039E94
+	bl BlockOp_InitHeader
 	ldr r1, [r5, #0xc]
 	ldr r0, data_0203B238
 	mov r2, #0x180
@@ -3832,12 +3832,12 @@ func_0203B19C: @ 0x0203B19C
 	bl MIi_CpuCopy32
 	mov r1, r4
 	mov r0, r5
-	bl func_0203B07C
+	bl WifiFriendListBlock_GetSlotPage
 	mov r1, r0
 	ldr r2, [r5, #0xc]
 	mov r0, r5
 	mov r3, #0x190
-	bl func_02039FEC
+	bl BlockOp_StartWrite
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 	.global data_0203B230
@@ -3850,16 +3850,16 @@ data_0203B234: @ 0x0203B234
 data_0203B238: @ 0x0203B238
 	.word 0x021BDE1C
 
-	arm_func_start func_0203B23C
-func_0203B23C: @ 0x0203B23C
+	arm_func_start WifiFriendListBlock_PollWrite
+WifiFriendListBlock_PollWrite: @ 0x0203B23C
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r4, r0
 	ldr r0, [r5, #0xc]
 	bl Mem_Free
@@ -3870,35 +3870,35 @@ func_0203B23C: @ 0x0203B23C
 	movne r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203B280
-func_0203B280: @ 0x0203B280
+	arm_func_start WifiFriendListBlock_ClearSlot
+WifiFriendListBlock_ClearSlot: @ 0x0203B280
 	push {r4, lr}
 	mov r4, r0
-	bl func_0203B07C
+	bl WifiFriendListBlock_GetSlotPage
 	mov r1, r0
 	mov r0, r4
-	bl func_0203A108
+	bl BlockOp_ClearBlock
 	pop {r4, pc}
 
-	arm_func_start func_0203B29C
-func_0203B29C: @ 0x0203B29C
+	arm_func_start WifiFriendRecordsBlock_GetSlotPage
+WifiFriendRecordsBlock_GetSlotPage: @ 0x0203B29C
 	ldr ip, data_0203B2AC
 	ldr r3, data_0203B2B0
 	mov r2, #0xe10
 	bx ip
 	.global data_0203B2AC
 data_0203B2AC: @ 0x0203B2AC
-	.word func_02039E84
+	.word Backup_GetSlotPage
 	.global data_0203B2B0
 data_0203B2B0: @ 0x0203B2B0
 	.word 0x00000199
 
-	arm_func_start func_0203B2B4
-func_0203B2B4: @ 0x0203B2B4
+	arm_func_start WifiFriendRecordsBlock_StartRead
+WifiFriendRecordsBlock_StartRead: @ 0x0203B2B4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -3909,25 +3909,25 @@ func_0203B2B4: @ 0x0203B2B4
 	mov r0, r5
 	mov r1, r4
 	str r4, [r5, #0x10]
-	bl func_0203B29C
+	bl WifiFriendRecordsBlock_GetSlotPage
 	mov r1, r0
 	ldr r2, [r5, #0xc]
 	mov r0, r5
 	mov r3, #0xe10
-	bl func_0203A074
+	bl BlockOp_StartRead
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203B30C
-func_0203B30C: @ 0x0203B30C
+	arm_func_start WifiFriendRecordsBlock_PollRead
+WifiFriendRecordsBlock_PollRead: @ 0x0203B30C
 	push {r4, r5, r6, lr}
 	mov r4, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	cmp r0, #0
 	ldr r5, [r4, #0xc]
 	movne r0, #2
@@ -3946,7 +3946,7 @@ func_0203B30C: @ 0x0203B30C
 	strh r1, [r5, #6]
 	ldr r1, [r4, #0xc]
 	mov r2, #0xe10
-	bl func_02039F44
+	bl Backup_Checksum
 	cmp r6, r0
 	movne r0, #4
 	popne {r4, r5, r6, pc}
@@ -3972,12 +3972,12 @@ data_0203B3B8: @ 0x0203B3B8
 data_0203B3BC: @ 0x0203B3BC
 	.word 0x021BE1DC
 
-	arm_func_start func_0203B3C0
-func_0203B3C0: @ 0x0203B3C0
+	arm_func_start WifiFriendRecordsBlock_StartWrite
+WifiFriendRecordsBlock_StartWrite: @ 0x0203B3C0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02039F90
+	bl BlockOp_Begin
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
@@ -3995,7 +3995,7 @@ func_0203B3C0: @ 0x0203B3C0
 	ldr r2, data_0203B454
 	mov r0, r5
 	add r3, r3, #0x3f4
-	bl func_02039E94
+	bl BlockOp_InitHeader
 	ldr r1, [r5, #0xc]
 	ldr r0, data_0203B458
 	mov r2, #0xe00
@@ -4003,12 +4003,12 @@ func_0203B3C0: @ 0x0203B3C0
 	bl MIi_CpuCopy32
 	mov r1, r4
 	mov r0, r5
-	bl func_0203B29C
+	bl WifiFriendRecordsBlock_GetSlotPage
 	mov r1, r0
 	ldr r2, [r5, #0xc]
 	mov r0, r5
 	mov r3, #0xe10
-	bl func_02039FEC
+	bl BlockOp_StartWrite
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 	.global data_0203B454
@@ -4018,16 +4018,16 @@ data_0203B454: @ 0x0203B454
 data_0203B458: @ 0x0203B458
 	.word 0x021BE1DC
 
-	arm_func_start func_0203B45C
-func_0203B45C: @ 0x0203B45C
+	arm_func_start WifiFriendRecordsBlock_PollWrite
+WifiFriendRecordsBlock_PollWrite: @ 0x0203B45C
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02039F6C
+	bl BlockOp_IsBusy
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, pc}
 	mov r0, r5
-	bl func_0203A0D0
+	bl BlockOp_Finish
 	mov r4, r0
 	ldr r0, [r5, #0xc]
 	bl Mem_Free
@@ -4038,14 +4038,14 @@ func_0203B45C: @ 0x0203B45C
 	movne r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203B4A0
-func_0203B4A0: @ 0x0203B4A0
+	arm_func_start WifiFriendRecordsBlock_ClearSlot
+WifiFriendRecordsBlock_ClearSlot: @ 0x0203B4A0
 	push {r4, lr}
 	mov r4, r0
-	bl func_0203B29C
+	bl WifiFriendRecordsBlock_GetSlotPage
 	mov r1, r0
 	mov r0, r4
-	bl func_0203A108
+	bl BlockOp_ClearBlock
 	pop {r4, pc}
 
 	arm_func_start ButtonList_Init
@@ -4664,7 +4664,7 @@ ButtonList_Draw: @ 0x0203BBE8
 	mov r2, r8
 	mov r3, sb
 	str r7, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 	ldrh r0, [r7, #0x84]
 	tst r0, #0x40
 	beq .L_0203BD04
@@ -4674,7 +4674,7 @@ ButtonList_Draw: @ 0x0203BBE8
 	mov r1, sl
 	mov r2, r8
 	mov r3, sb
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_0203BD04:
 	ldrh r0, [r7, #0x84]
 	tst r0, #0x80
@@ -4685,7 +4685,7 @@ ButtonList_Draw: @ 0x0203BBE8
 	mov r2, r8
 	mov r3, sb
 	str ip, [sp]
-	bl func_02030724
+	bl Sprite_AddToDrawList
 .L_0203BD2C:
 	mov r1, r7
 	add r0, r4, #0x1000
@@ -4850,7 +4850,7 @@ MenuPal_StartAnim: @ 0x0203BEFC
 	bl PalAnimTask_Create
 	ldr r1, data_0203BF54
 	str r0, [r1, #0x6f8]
-	bl func_02042F58
+	bl PalAnimTask_LoadFrame
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global data_0203BF4C
@@ -4871,7 +4871,7 @@ MenuPal_StopAnim: @ 0x0203BF58
 	cmp r1, #0
 	popeq {r3, pc}
 	ldr r0, data_0203BF88
-	bl func_02042D38
+	bl TaskList_Delete
 	ldr r0, data_0203BF84
 	mov r1, #0
 	str r1, [r0, #0x6f8]
@@ -5845,7 +5845,7 @@ Chara_SetMotion: @ 0x0203CBA0
 	b .L_0203CC54
 .L_0203CC24:
 	ldr r0, [r5, #4]
-	bl func_0203468C
+	bl Chara_GetModelEntry
 	mov r6, r0
 	ldr r0, [r5, #0x8c]
 	ldr r1, [r6]
@@ -5898,11 +5898,11 @@ Chara_FreeMotionSlot: @ 0x0203CC84
 	moveq r0, #0
 	streq r0, [r5, #0xa8]
 	ldr r0, [r4]
-	bl func_020466D0
+	bl G3dAnm_Free
 	mov r0, #0
 	str r0, [r4]
 	ldr r0, [r4, #4]
-	bl func_02046650
+	bl Mem_FreeIfNotNull
 	mov r0, #0
 	str r0, [r4, #4]
 	pop {r3, r4, r5, pc}
@@ -5952,12 +5952,12 @@ Chara_LoadMotion: @ 0x0203CD10
 	mov r0, r6
 	mov r1, r5
 	str r2, [r7, #0xb0]
-	bl func_020465F0
+	bl File_LoadPackEntryAligned16
 	str r0, [r7, #0xb0]
 	ldr r2, [r4, #4]
 	ldr r3, [r7, #0x140]
 	mov r1, #0
-	bl func_02046664
+	bl G3dAnm_Create
 	str r0, [r7, #0xac]
 	mov r1, r0
 	mov r0, r4
@@ -6117,7 +6117,7 @@ Chara_LoadFace: @ 0x0203CF88
 	add r0, sp, #0
 	mov r1, r4
 	mov r2, #4
-	bl func_020324D8
+	bl PackFile_LoadEntry
 	str r0, [r6, #0x58]
 	ldr r1, data_0203CFE8
 	add r0, sp, #4
@@ -6129,8 +6129,8 @@ Chara_LoadFace: @ 0x0203CF88
 data_0203CFE8: @ 0x0203CFE8
 	.word 0x020BB418
 
-	arm_func_start func_0203CFEC
-func_0203CFEC: @ 0x0203CFEC
+	arm_func_start PackFile_Destruct
+PackFile_Destruct: @ 0x0203CFEC
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, data_0203D00C
@@ -6167,11 +6167,11 @@ Chara_SetFaceImage: @ 0x0203D034
 	add r0, r0, r5
 	ldr r4, [r2, #4]
 	mov r2, #0x1000
-	bl func_0203132C
+	bl TexQueue_AddTex
 	ldr r1, [r6, #0x60]
 	add r0, r4, r5
 	mov r2, #0x200
-	bl func_02031390
+	bl TexQueue_AddPltt
 	pop {r4, r5, r6, pc}
 
 	arm_func_start Chara_SetTint
@@ -6400,7 +6400,7 @@ Chara_Load: @ 0x0203D314
 	b .L_0203D474
 .L_0203D370:
 	ldr r0, [r5, #4]
-	bl func_0203468C
+	bl Chara_GetModelEntry
 	mov r6, r0
 	ldrb r2, [r6, #0x21]
 	ldr r1, [r6]
@@ -6421,7 +6421,7 @@ Chara_Load: @ 0x0203D314
 	add r0, sp, #0
 	mov r1, r7
 	mov r2, #0x10
-	bl func_020324D8
+	bl PackFile_LoadEntry
 	str r0, [r5, #0x140]
 	mov r1, r0
 	mov r0, r5
@@ -6434,7 +6434,7 @@ Chara_Load: @ 0x0203D314
 	bl Chara_FindFaceTexture
 	ldr r0, [r5, #0x140]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0xec
 	bl NNS_G3dRenderObjInit
@@ -6524,7 +6524,7 @@ Chara_SetupModelTextures: @ 0x0203D4A0
 	add r0, r5, r3
 	lsr r1, r1, #0xd
 	lsl r2, r2, #3
-	bl func_0203132C
+	bl TexQueue_AddTex
 	ldrh r0, [r5, #0x10]
 	orr r0, r0, #1
 	strh r0, [r5, #0x10]
@@ -6535,7 +6535,7 @@ Chara_SetupModelTextures: @ 0x0203D4A0
 	add r0, r5, r3
 	lsr r1, r1, #0xd
 	lsl r2, r2, #3
-	bl func_02031390
+	bl TexQueue_AddPltt
 	ldrh r0, [r5, #0x32]
 	orr r0, r0, #1
 	strh r0, [r5, #0x32]
@@ -6548,7 +6548,7 @@ Chara_SetupModelTextures: @ 0x0203D4A0
 	mov r1, #1
 	bl NNS_G3dPlttLoad
 	mov r0, r8
-	bl func_020465B0
+	bl G3dRes_TrimTexData
 .L_0203D5A4:
 	mov r0, r4
 	mov r1, r5
@@ -6577,8 +6577,8 @@ Chara_ReleaseModelTextures: @ 0x0203D5B4
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203D600
-func_0203D600: @ 0x0203D600
+	arm_func_start PackFile_DeletingDestruct
+PackFile_DeletingDestruct: @ 0x0203D600
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, data_0203D628
@@ -6747,7 +6747,7 @@ ModelVram_LoadPackEntryRaw: @ 0x0203D7C4
 	add r0, sp, #0
 	mov r1, r4
 	mov r2, #0x10
-	bl func_020324D8
+	bl PackFile_LoadEntry
 	ldr r1, data_0203D820
 	mov r4, r0
 	add r0, sp, #4
@@ -6884,7 +6884,7 @@ ModelVram_BindModel: @ 0x0203D914
 	add r0, r5, r3
 	lsr r1, r1, #0xd
 	lsl r2, r2, #3
-	bl func_0203132C
+	bl TexQueue_AddTex
 	ldrh r0, [r5, #0x10]
 	orr r0, r0, #1
 	strh r0, [r5, #0x10]
@@ -6895,7 +6895,7 @@ ModelVram_BindModel: @ 0x0203D914
 	add r0, r5, r3
 	lsr r1, r1, #0xd
 	lsl r2, r2, #3
-	bl func_02031390
+	bl TexQueue_AddPltt
 	ldrh r0, [r5, #0x32]
 	orr r0, r0, #1
 	strh r0, [r5, #0x32]
@@ -7061,7 +7061,7 @@ ModelAnim_Create: @ 0x0203DBD0
 	popeq {r3, r4, r5, pc}
 	ldr r2, [r5, #4]
 	ldr r3, [sp, #0x10]
-	bl func_02046664
+	bl G3dAnm_Create
 	str r0, [r4]
 	mov r1, r0
 	mov r0, r5
@@ -7074,7 +7074,7 @@ ModelAnim_LoadFileTo: @ 0x0203DC08
 	mov r4, r1
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_020465E0
+	bl File_LoadAligned16
 	str r0, [r4]
 	pop {r4, pc}
 
@@ -7084,7 +7084,7 @@ ModelAnim_LoadPackEntryTo: @ 0x0203DC24
 	mov r4, r2
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_020465F0
+	bl File_LoadPackEntryAligned16
 	str r0, [r4]
 	pop {r4, pc}
 
@@ -7121,7 +7121,7 @@ ModelAnim_Remove: @ 0x0203DC80
 	popeq {r4, pc}
 	bl NNS_G3dRenderObjRemoveAnmObj
 	ldr r0, [r4]
-	bl func_020466D0
+	bl G3dAnm_Free
 	mov r0, #0
 	str r0, [r4]
 	pop {r4, pc}
@@ -7131,7 +7131,7 @@ ModelAnim_FreeFile: @ 0x0203DCAC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
-	bl func_02046650
+	bl Mem_FreeIfNotNull
 	mov r0, #0
 	str r0, [r4]
 	pop {r4, pc}
@@ -7379,18 +7379,18 @@ BoardFx_BuyShop: @ 0x0203DFA8
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_0203E004
+	bl BuyShopFx_Init
 	mov r1, r0
 .L_0203DFF4:
 	ldr r0, data_0203E000
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, r5, r6, pc}
 	.global data_0203E000
 data_0203E000: @ 0x0203E000
 	.word 0x0219F900
 
-	arm_func_start func_0203E004
-func_0203E004: @ 0x0203E004
+	arm_func_start BuyShopFx_Init
+BuyShopFx_Init: @ 0x0203E004
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x1c
 	ldr r4, data_0203E0F0
@@ -7429,7 +7429,7 @@ func_0203E004: @ 0x0203E004
 	bl ModelVram_LoadEffModel
 	mov r1, r5
 	str r0, [r6, #0x78]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r6, #0x1c
 	bl NNS_G3dRenderObjInit
@@ -7463,8 +7463,8 @@ data_0203E0F8: @ 0x0203E0F8
 data_0203E0FC: @ 0x0203E0FC
 	.word 0x0219F5FC
 
-	arm_func_start func_0203E100
-func_0203E100: @ 0x0203E100
+	arm_func_start BuyShopFx_Destruct
+BuyShopFx_Destruct: @ 0x0203E100
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_0203E148
@@ -7490,8 +7490,8 @@ data_0203E148: @ 0x0203E148
 data_0203E14C: @ 0x0203E14C
 	.word 0x0219F5FC
 
-	arm_func_start func_0203E150
-func_0203E150: @ 0x0203E150
+	arm_func_start BuyShopFx_DeletingDestruct
+BuyShopFx_DeletingDestruct: @ 0x0203E150
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_0203E1A0
@@ -7519,23 +7519,23 @@ data_0203E1A0: @ 0x0203E1A0
 data_0203E1A4: @ 0x0203E1A4
 	.word 0x0219F5FC
 
-	arm_func_start func_0203E1A8
-func_0203E1A8: @ 0x0203E1A8
+	arm_func_start BuyShopFx_Update
+BuyShopFx_Update: @ 0x0203E1A8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x70]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x74]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0203E1D8
-func_0203E1D8: @ 0x0203E1D8
+	arm_func_start BuyShopFx_Draw
+BuyShopFx_Draw: @ 0x0203E1D8
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -7640,11 +7640,11 @@ BoardFx_Pay: @ 0x0203E238
 	stm sp, {r1, sl}
 	ldr r3, [sp, #0x10]
 	add r1, sp, #0x14
-	bl func_0203E394
+	bl PayFx_Init
 	mov r1, r0
 .L_0203E344:
 	ldr r0, data_0203E390
-	bl func_02042D18
+	bl TaskList_Add
 .L_0203E34C:
 	add r4, r4, #0x10
 	add r5, r5, #0x10
@@ -7681,8 +7681,8 @@ data_0203E38C: @ 0x0203E38C
 data_0203E390: @ 0x0203E390
 	.word 0x0219F900
 
-	arm_func_start func_0203E394
-func_0203E394: @ 0x0203E394
+	arm_func_start PayFx_Init
+PayFx_Init: @ 0x0203E394
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, data_0203E45C
 	mov r7, r0
@@ -7745,8 +7745,8 @@ data_0203E460: @ 0x0203E460
 data_0203E464: @ 0x0203E464
 	.word 0x0219F5FC
 
-	arm_func_start func_0203E468
-func_0203E468: @ 0x0203E468
+	arm_func_start PayFx_Destruct
+PayFx_Destruct: @ 0x0203E468
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0203E4D4
 	mov r4, r0
@@ -7783,8 +7783,8 @@ data_0203E4D4: @ 0x0203E4D4
 data_0203E4D8: @ 0x0203E4D8
 	.word 0x0219F5FC
 
-	arm_func_start func_0203E4DC
-func_0203E4DC: @ 0x0203E4DC
+	arm_func_start PayFx_DeletingDestruct
+PayFx_DeletingDestruct: @ 0x0203E4DC
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0203E550
 	mov r4, r0
@@ -7823,8 +7823,8 @@ data_0203E550: @ 0x0203E550
 data_0203E554: @ 0x0203E554
 	.word 0x0219F5FC
 
-	arm_func_start func_0203E558
-func_0203E558: @ 0x0203E558
+	arm_func_start PayFx_Update
+PayFx_Update: @ 0x0203E558
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r1, [sl, #0x24]
@@ -7837,7 +7837,7 @@ func_0203E558: @ 0x0203E558
 	cmp r1, #0
 	bgt .L_0203E5A0
 	ldr r1, [sl, #0x1c]
-	bl func_0203E758
+	bl PayFx_Spawn
 	ldr r1, [sl, #0x20]
 	mov r0, #0x1e
 	sub r1, r1, #1
@@ -7890,7 +7890,7 @@ func_0203E558: @ 0x0203E558
 .L_0203E648:
 	ldr r0, [sb, #0x9c]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	b .L_0203E6A0
 .L_0203E658:
 	add r0, sb, #0x18
@@ -7910,7 +7910,7 @@ func_0203E558: @ 0x0203E558
 	ble .L_0203E6A4
 	ldr r0, [sb, #0x9c]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 .L_0203E6A0:
 	add r7, r7, #1
 .L_0203E6A4:
@@ -7927,8 +7927,8 @@ func_0203E558: @ 0x0203E558
 	movle r0, #0
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0203E6D0
-func_0203E6D0: @ 0x0203E6D0
+	arm_func_start PayFx_Draw
+PayFx_Draw: @ 0x0203E6D0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	add r8, r0, #0x1000
 	ldr r1, [r8, #0x928]
@@ -7970,8 +7970,8 @@ data_0203E750: @ 0x0203E750
 data_0203E754: @ 0x0203E754
 	.word 0x021BF3F4
 
-	arm_func_start func_0203E758
-func_0203E758: @ 0x0203E758
+	arm_func_start PayFx_Spawn
+PayFx_Spawn: @ 0x0203E758
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x38
 	mov r8, r0
@@ -7979,7 +7979,7 @@ func_0203E758: @ 0x0203E758
 	ldr r0, [r0, #0x93c]
 	str r1, [sp, #4]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	ldr r1, data_0203EAAC
 	ldr r3, data_0203EAB0
 	ldm r1, {r2, r4, r6}
@@ -8211,8 +8211,8 @@ data_0203EAC0: @ 0x0203EAC0
 data_0203EAC4: @ 0x0203EAC4
 	.word 0x020AF370
 
-	arm_func_start func_0203EAC8
-func_0203EAC8: @ 0x0203EAC8
+	arm_func_start PlayerStatusFx_Create
+PlayerStatusFx_Create: @ 0x0203EAC8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x80
@@ -8222,18 +8222,18 @@ func_0203EAC8: @ 0x0203EAC8
 	beq .L_0203EAF4
 	mov r1, r5
 	mov r2, r4
-	bl func_0203EB04
+	bl PlayerStatusFx_Init
 	mov r1, r0
 .L_0203EAF4:
 	ldr r0, data_0203EB00
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r3, r4, r5, pc}
 	.global data_0203EB00
 data_0203EB00: @ 0x0203EB00
 	.word 0x0219F900
 
-	arm_func_start func_0203EB04
-func_0203EB04: @ 0x0203EB04
+	arm_func_start PlayerStatusFx_Init
+PlayerStatusFx_Init: @ 0x0203EB04
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r3, data_0203EBA4
@@ -8265,12 +8265,12 @@ func_0203EB04: @ 0x0203EB04
 	bl Snd_PlaySe
 	mov r0, r6
 	mov r1, #0
-	bl func_0203EC7C
+	bl PlayerStatusFx_SetModel
 	b .L_0203EB9C
 .L_0203EB88:
 	mov r0, r6
 	mov r1, #1
-	bl func_0203EC7C
+	bl PlayerStatusFx_SetModel
 	mov r0, #1
 	str r0, [r6, #0x14]
 .L_0203EB9C:
@@ -8283,13 +8283,13 @@ data_0203EBA4: @ 0x0203EBA4
 data_0203EBA8: @ 0x0203EBA8
 	.word 0x0219F5FC
 
-	arm_func_start func_0203EBAC
-func_0203EBAC: @ 0x0203EBAC
+	arm_func_start PlayerStatusFx_Destruct
+PlayerStatusFx_Destruct: @ 0x0203EBAC
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r1, data_0203EC08
 	mov sb, r0
 	str r1, [sb]
-	bl func_0203ECC4
+	bl PlayerStatusFx_RemoveAnim
 	ldr r5, data_0203EC0C
 	add r7, sb, #0x78
 	add r8, sb, #0x70
@@ -8316,13 +8316,13 @@ data_0203EC08: @ 0x0203EC08
 data_0203EC0C: @ 0x0203EC0C
 	.word 0x0219F5FC
 
-	arm_func_start func_0203EC10
-func_0203EC10: @ 0x0203EC10
+	arm_func_start PlayerStatusFx_DeletingDestruct
+PlayerStatusFx_DeletingDestruct: @ 0x0203EC10
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r1, data_0203EC74
 	mov sb, r0
 	str r1, [sb]
-	bl func_0203ECC4
+	bl PlayerStatusFx_RemoveAnim
 	ldr r5, data_0203EC78
 	add r7, sb, #0x78
 	add r8, sb, #0x70
@@ -8351,15 +8351,15 @@ data_0203EC74: @ 0x0203EC74
 data_0203EC78: @ 0x0203EC78
 	.word 0x0219F5FC
 
-	arm_func_start func_0203EC7C
-func_0203EC7C: @ 0x0203EC7C
+	arm_func_start PlayerStatusFx_SetModel
+PlayerStatusFx_SetModel: @ 0x0203EC7C
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
 	add r0, r5, r4, lsl #2
 	ldr r0, [r0, #0x70]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x18
 	bl NNS_G3dRenderObjInit
@@ -8372,8 +8372,8 @@ func_0203EC7C: @ 0x0203EC7C
 	bl ModelAnim_Create
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203ECC4
-func_0203ECC4: @ 0x0203ECC4
+	arm_func_start PlayerStatusFx_RemoveAnim
+PlayerStatusFx_RemoveAnim: @ 0x0203ECC4
 	ldr ip, data_0203ECD8
 	mov r1, r0
 	add r0, r1, #0x18
@@ -8383,13 +8383,13 @@ func_0203ECC4: @ 0x0203ECC4
 data_0203ECD8: @ 0x0203ECD8
 	.word ModelAnim_Remove
 
-	arm_func_start func_0203ECDC
-func_0203ECDC: @ 0x0203ECDC
+	arm_func_start PlayerStatusFx_Update
+PlayerStatusFx_Update: @ 0x0203ECDC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x6c]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r1, [r4, #0x14]
 	cmp r1, #0
 	beq .L_0203ED08
@@ -8400,10 +8400,10 @@ func_0203ECDC: @ 0x0203ECDC
 	cmp r0, #0
 	beq .L_0203ED4C
 	mov r0, r4
-	bl func_0203ECC4
+	bl PlayerStatusFx_RemoveAnim
 	mov r0, r4
 	mov r1, #1
-	bl func_0203EC7C
+	bl PlayerStatusFx_SetModel
 	ldr r0, [r4, #0x14]
 	add r0, r0, #1
 	str r0, [r4, #0x14]
@@ -8419,8 +8419,8 @@ func_0203ECDC: @ 0x0203ECDC
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_0203ED54
-func_0203ED54: @ 0x0203ED54
+	arm_func_start PlayerStatusFx_Draw
+PlayerStatusFx_Draw: @ 0x0203ED54
 	push {r3, r4, lr}
 	sub sp, sp, #0x3c
 	mov r4, r0
@@ -8481,8 +8481,8 @@ data_0203EE10: @ 0x0203EE10
 data_0203EE14: @ 0x0203EE14
 	.word 0x021BF3F4
 
-	arm_func_start func_0203EE18
-func_0203EE18: @ 0x0203EE18
+	arm_func_start PosFx_Create
+PosFx_Create: @ 0x0203EE18
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r0, #0x8c
@@ -8496,18 +8496,18 @@ func_0203EE18: @ 0x0203EE18
 	mov r2, r6
 	mov r3, r5
 	str r4, [sp]
-	bl func_0203EE64
+	bl PosFx_Init
 	mov r1, r0
 .L_0203EE54:
 	ldr r0, data_0203EE60
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0203EE60
 data_0203EE60: @ 0x0203EE60
 	.word 0x0219F900
 
-	arm_func_start func_0203EE64
-func_0203EE64: @ 0x0203EE64
+	arm_func_start PosFx_Init
+PosFx_Init: @ 0x0203EE64
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, data_0203EF8C
 	mov r6, r0
@@ -8562,7 +8562,7 @@ func_0203EE64: @ 0x0203EE64
 .L_0203EF20:
 	ldr r0, [r6, #0x80]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r6, #0x24
 	bl NNS_G3dRenderObjInit
@@ -8594,8 +8594,8 @@ data_0203EF8C: @ 0x0203EF8C
 data_0203EF90: @ 0x0203EF90
 	.word 0x0219F5FC
 
-	arm_func_start func_0203EF94
-func_0203EF94: @ 0x0203EF94
+	arm_func_start PosFx_Destruct
+PosFx_Destruct: @ 0x0203EF94
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_0203EFEC
@@ -8625,8 +8625,8 @@ data_0203EFEC: @ 0x0203EFEC
 data_0203EFF0: @ 0x0203EFF0
 	.word 0x0219F5FC
 
-	arm_func_start func_0203EFF4
-func_0203EFF4: @ 0x0203EFF4
+	arm_func_start PosFx_DeletingDestruct
+PosFx_DeletingDestruct: @ 0x0203EFF4
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_0203F054
@@ -8658,23 +8658,23 @@ data_0203F054: @ 0x0203F054
 data_0203F058: @ 0x0203F058
 	.word 0x0219F5FC
 
-	arm_func_start func_0203F05C
-func_0203F05C: @ 0x0203F05C
+	arm_func_start PosFx_Update
+PosFx_Update: @ 0x0203F05C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x78]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x7c]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0203F08C
-func_0203F08C: @ 0x0203F08C
+	arm_func_start PosFx_Draw
+PosFx_Draw: @ 0x0203F08C
 	push {r4, lr}
 	sub sp, sp, #0x30
 	mov r4, r0
@@ -8709,8 +8709,8 @@ data_0203F0F8: @ 0x0203F0F8
 data_0203F0FC: @ 0x0203F0FC
 	.word 0x021BF3F4
 
-	arm_func_start func_0203F100
-func_0203F100: @ 0x0203F100
+	arm_func_start BowanFx_Init
+BowanFx_Init: @ 0x0203F100
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r3, data_0203F1FC
@@ -8763,7 +8763,7 @@ func_0203F100: @ 0x0203F100
 .L_0203F1B4:
 	ldr r0, [r4, #0x78]
 	mov r1, #0
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x1c
 	bl NNS_G3dRenderObjInit
@@ -8789,8 +8789,8 @@ data_0203F200: @ 0x0203F200
 data_0203F204: @ 0x0203F204
 	.word 0x0219F5FC
 
-	arm_func_start func_0203F208
-func_0203F208: @ 0x0203F208
+	arm_func_start BowanFx_Destruct
+BowanFx_Destruct: @ 0x0203F208
 	push {r4, lr}
 	ldr r1, data_0203F268
 	mov r4, r0
@@ -8824,8 +8824,8 @@ data_0203F268: @ 0x0203F268
 data_0203F26C: @ 0x0203F26C
 	.word 0x0219F5FC
 
-	arm_func_start func_0203F270
-func_0203F270: @ 0x0203F270
+	arm_func_start BowanFx_DeletingDestruct
+BowanFx_DeletingDestruct: @ 0x0203F270
 	push {r4, lr}
 	ldr r1, data_0203F2D8
 	mov r4, r0
@@ -8861,8 +8861,8 @@ data_0203F2D8: @ 0x0203F2D8
 data_0203F2DC: @ 0x0203F2DC
 	.word 0x0219F5FC
 
-	arm_func_start func_0203F2E0
-func_0203F2E0: @ 0x0203F2E0
+	arm_func_start BowanFx_Update
+BowanFx_Update: @ 0x0203F2E0
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r1, [r0, #0x74]
@@ -8874,13 +8874,13 @@ func_0203F2E0: @ 0x0203F2E0
 	mov r3, #0
 	lsl ip, ip, #0xc
 	str ip, [sp, #4]
-	bl func_0203F37C
+	bl BowanFx_StepAnim
 	mov r0, #1
 	add sp, sp, #8
 	pop {r3, pc}
 
-	arm_func_start func_0203F31C
-func_0203F31C: @ 0x0203F31C
+	arm_func_start BowanFx_Draw
+BowanFx_Draw: @ 0x0203F31C
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -8912,8 +8912,8 @@ data_0203F374: @ 0x0203F374
 data_0203F378: @ 0x0203F378
 	.word 0x020B73F4
 
-	arm_func_start func_0203F37C
-func_0203F37C: @ 0x0203F37C
+	arm_func_start BowanFx_StepAnim
+BowanFx_StepAnim: @ 0x0203F37C
 	push {r4, r5, r6, lr}
 	mov r5, r2
 	ldr r0, [r5]
@@ -8923,7 +8923,7 @@ func_0203F37C: @ 0x0203F37C
 	popne {r4, r5, r6, pc}
 	ldr r1, [sp, #0x10]
 	mov r0, r6
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	cmp r4, #0
@@ -8934,8 +8934,8 @@ func_0203F37C: @ 0x0203F37C
 	str r0, [r6]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0203F3C8
-func_0203F3C8: @ 0x0203F3C8
+	arm_func_start EventFx_Create
+EventFx_Create: @ 0x0203F3C8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x9c
@@ -8945,18 +8945,18 @@ func_0203F3C8: @ 0x0203F3C8
 	beq .L_0203F3F4
 	mov r1, r5
 	mov r2, r4
-	bl func_0203F404
+	bl EventFx_Init
 	mov r1, r0
 .L_0203F3F4:
 	ldr r0, data_0203F400
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r3, r4, r5, pc}
 	.global data_0203F400
 data_0203F400: @ 0x0203F400
 	.word 0x0219F900
 
-	arm_func_start func_0203F404
-func_0203F404: @ 0x0203F404
+	arm_func_start EventFx_Init
+EventFx_Init: @ 0x0203F404
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r3, data_0203F5C0
@@ -8984,7 +8984,7 @@ func_0203F404: @ 0x0203F404
 	bl ModelVram_LoadEffModel
 	mov r1, #0
 	str r0, [r6, #0x80]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r6, #0x1c
 	bl NNS_G3dRenderObjInit
@@ -9101,8 +9101,8 @@ data_0203F5C8: @ 0x0203F5C8
 data_0203F5CC: @ 0x0203F5CC
 	.word 0x020BB490
 
-	arm_func_start func_0203F5D0
-func_0203F5D0: @ 0x0203F5D0
+	arm_func_start EventFx_Destruct
+EventFx_Destruct: @ 0x0203F5D0
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r1, data_0203F640
 	mov r4, r0
@@ -9143,8 +9143,8 @@ data_0203F644: @ 0x0203F644
 data_0203F648: @ 0x0203F648
 	.word 0x0219F5FC
 
-	arm_func_start func_0203F64C
-func_0203F64C: @ 0x0203F64C
+	arm_func_start EventFx_DeletingDestruct
+EventFx_DeletingDestruct: @ 0x0203F64C
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r1, data_0203F6C4
 	mov r4, r0
@@ -9187,8 +9187,8 @@ data_0203F6C8: @ 0x0203F6C8
 data_0203F6CC: @ 0x0203F6CC
 	.word 0x0219F5FC
 
-	arm_func_start func_0203F6D0
-func_0203F6D0: @ 0x0203F6D0
+	arm_func_start EventFx_Update
+EventFx_Update: @ 0x0203F6D0
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -9241,7 +9241,7 @@ func_0203F6D0: @ 0x0203F6D0
 	lsl ip, ip, #0xc
 	sub ip, ip, #0x1000
 	str ip, [sp]
-	bl func_0203F818
+	bl EventFx_StepAnim
 .L_0203F76C:
 	add r6, r6, #1
 	cmp r6, #4
@@ -9266,8 +9266,8 @@ func_0203F6D0: @ 0x0203F6D0
 data_0203F7B4: @ 0x0203F7B4
 	.word 0x020BB490
 
-	arm_func_start func_0203F7B8
-func_0203F7B8: @ 0x0203F7B8
+	arm_func_start EventFx_Draw
+EventFx_Draw: @ 0x0203F7B8
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -9299,14 +9299,14 @@ data_0203F810: @ 0x0203F810
 data_0203F814: @ 0x0203F814
 	.word 0x020B7400
 
-	arm_func_start func_0203F818
-func_0203F818: @ 0x0203F818
+	arm_func_start EventFx_StepAnim
+EventFx_StepAnim: @ 0x0203F818
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	mov r0, r5
 	mov r1, r3
 	mov r4, r2
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	beq .L_0203F850
 	cmp r4, #0
@@ -9319,8 +9319,8 @@ func_0203F818: @ 0x0203F818
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203F858
-func_0203F858: @ 0x0203F858
+	arm_func_start BowanFx_Create
+BowanFx_Create: @ 0x0203F858
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	add r3, sp, #0
@@ -9336,30 +9336,30 @@ func_0203F858: @ 0x0203F858
 	beq .L_0203F89C
 	add r1, sp, #0
 	mov r2, r4
-	bl func_0203F100
+	bl BowanFx_Init
 	mov r1, r0
 .L_0203F89C:
 	ldr r0, data_0203F8D4
-	bl func_02042D18
+	bl TaskList_Add
 	mov r0, #0x9c
 	bl Mem_AllocRounded
 	movs r1, r0
 	beq .L_0203F8C4
 	add r1, sp, #0
 	mov r2, #6
-	bl func_0203F404
+	bl EventFx_Init
 	mov r1, r0
 .L_0203F8C4:
 	ldr r0, data_0203F8D4
-	bl func_02042D18
+	bl TaskList_Add
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 	.global data_0203F8D4
 data_0203F8D4: @ 0x0203F8D4
 	.word 0x0219F900
 
-	arm_func_start func_0203F8D8
-func_0203F8D8: @ 0x0203F8D8
+	arm_func_start BowanFx_Remove
+BowanFx_Remove: @ 0x0203F8D8
 	ldr r1, data_0203F8EC
 	ldr ip, data_0203F8F0
 	ldr r0, data_0203F8F4
@@ -9370,13 +9370,13 @@ data_0203F8EC: @ 0x0203F8EC
 	.word 0x0219F5F0
 	.global data_0203F8F0
 data_0203F8F0: @ 0x0203F8F0
-	.word func_02042D38
+	.word TaskList_Delete
 	.global data_0203F8F4
 data_0203F8F4: @ 0x0203F8F4
 	.word 0x0219F900
 
-	arm_func_start func_0203F8F8
-func_0203F8F8: @ 0x0203F8F8
+	arm_func_start SquareFx_Create
+SquareFx_Create: @ 0x0203F8F8
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x78
@@ -9384,18 +9384,18 @@ func_0203F8F8: @ 0x0203F8F8
 	movs r1, r0
 	beq .L_0203F91C
 	mov r1, r4
-	bl func_0203F92C
+	bl SquareFx_Init
 	mov r1, r0
 .L_0203F91C:
 	ldr r0, data_0203F928
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r4, pc}
 	.global data_0203F928
 data_0203F928: @ 0x0203F928
 	.word 0x0219F900
 
-	arm_func_start func_0203F92C
-func_0203F92C: @ 0x0203F92C
+	arm_func_start SquareFx_Init
+SquareFx_Init: @ 0x0203F92C
 	push {r4, r5, lr}
 	sub sp, sp, #0x1c
 	ldr r2, data_0203FA1C
@@ -9433,7 +9433,7 @@ func_0203F92C: @ 0x0203F92C
 	ldr r0, data_0203FA28
 	mov r1, #0
 	ldr r0, [r0, #0x24]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r4, #0x1c
 	bl NNS_G3dRenderObjInit
@@ -9475,8 +9475,8 @@ data_0203FA2C: @ 0x0203FA2C
 data_0203FA30: @ 0x0203FA30
 	.word 0x0219F610
 
-	arm_func_start func_0203FA34
-func_0203FA34: @ 0x0203FA34
+	arm_func_start SquareFx_Destruct
+SquareFx_Destruct: @ 0x0203FA34
 	push {r4, lr}
 	ldr r1, data_0203FA94
 	mov r4, r0
@@ -9515,8 +9515,8 @@ data_0203FA9C: @ 0x0203FA9C
 data_0203FAA0: @ 0x0203FAA0
 	.word 0x0219F614
 
-	arm_func_start func_0203FAA4
-func_0203FAA4: @ 0x0203FAA4
+	arm_func_start SquareFx_DeletingDestruct
+SquareFx_DeletingDestruct: @ 0x0203FAA4
 	push {r4, lr}
 	ldr r1, data_0203FB0C
 	mov r4, r0
@@ -9557,23 +9557,23 @@ data_0203FB14: @ 0x0203FB14
 data_0203FB18: @ 0x0203FB18
 	.word 0x0219F614
 
-	arm_func_start func_0203FB1C
-func_0203FB1C: @ 0x0203FB1C
+	arm_func_start SquareFx_Update
+SquareFx_Update: @ 0x0203FB1C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x70]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x74]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0203FB4C
-func_0203FB4C: @ 0x0203FB4C
+	arm_func_start SquareFx_Draw
+SquareFx_Draw: @ 0x0203FB4C
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -9619,18 +9619,18 @@ BoardFx_ShopPriceUpDown: @ 0x0203FBAC
 	beq .L_0203FBE4
 	mov r1, r5
 	mov r2, r4
-	bl func_0203FBF4
+	bl ShopPriceFx_Init
 	mov r1, r0
 .L_0203FBE4:
 	ldr r0, data_0203FBF0
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r3, r4, r5, pc}
 	.global data_0203FBF0
 data_0203FBF0: @ 0x0203FBF0
 	.word 0x0219F900
 
-	arm_func_start func_0203FBF4
-func_0203FBF4: @ 0x0203FBF4
+	arm_func_start ShopPriceFx_Init
+ShopPriceFx_Init: @ 0x0203FBF4
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x1c
 	mov r5, r0
@@ -9685,7 +9685,7 @@ func_0203FBF4: @ 0x0203FBF4
 	ldr r0, [sp, #0x18]
 	str r0, [r5, #0x18]
 	ldr r0, [r3, #0x2d0]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r5, #0x1c
 	bl NNS_G3dRenderObjInit
@@ -9726,8 +9726,8 @@ data_0203FD28: @ 0x0203FD28
 data_0203FD2C: @ 0x0203FD2C
 	.word 0x0219F8C8
 
-	arm_func_start func_0203FD30
-func_0203FD30: @ 0x0203FD30
+	arm_func_start ShopPriceFx_Destruct
+ShopPriceFx_Destruct: @ 0x0203FD30
 	push {r4, lr}
 	ldr r1, data_0203FD8C
 	mov r4, r0
@@ -9771,8 +9771,8 @@ data_0203FD9C: @ 0x0203FD9C
 data_0203FDA0: @ 0x0203FDA0
 	.word 0x0219F8C0
 
-	arm_func_start func_0203FDA4
-func_0203FDA4: @ 0x0203FDA4
+	arm_func_start ShopPriceFx_DeletingDestruct
+ShopPriceFx_DeletingDestruct: @ 0x0203FDA4
 	push {r4, lr}
 	ldr r1, data_0203FE08
 	mov r4, r0
@@ -9818,23 +9818,23 @@ data_0203FE18: @ 0x0203FE18
 data_0203FE1C: @ 0x0203FE1C
 	.word 0x0219F8C0
 
-	arm_func_start func_0203FE20
-func_0203FE20: @ 0x0203FE20
+	arm_func_start ShopPriceFx_Update
+ShopPriceFx_Update: @ 0x0203FE20
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x70]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x74]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0203FE50
-func_0203FE50: @ 0x0203FE50
+	arm_func_start ShopPriceFx_Draw
+ShopPriceFx_Draw: @ 0x0203FE50
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -9882,18 +9882,18 @@ BoardFx_ShopRankUpDown: @ 0x0203FEB8
 	beq .L_0203FEF0
 	mov r1, r5
 	mov r2, r4
-	bl func_0203FF00
+	bl ShopRankFx_Init
 	mov r1, r0
 .L_0203FEF0:
 	ldr r0, data_0203FEFC
-	bl func_02042D18
+	bl TaskList_Add
 	pop {r3, r4, r5, pc}
 	.global data_0203FEFC
 data_0203FEFC: @ 0x0203FEFC
 	.word 0x0219F900
 
-	arm_func_start func_0203FF00
-func_0203FF00: @ 0x0203FF00
+	arm_func_start ShopRankFx_Init
+ShopRankFx_Init: @ 0x0203FF00
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x1c
 	mov r6, r0
@@ -9953,7 +9953,7 @@ func_0203FF00: @ 0x0203FF00
 	ldr r0, [sp, #0x18]
 	str r0, [r6, #0x18]
 	ldr r0, [r3, #0x2e0]
-	bl func_02046554
+	bl G3dRes_GetModel
 	mov r1, r0
 	add r0, r6, #0x1c
 	bl NNS_G3dRenderObjInit
@@ -10009,8 +10009,8 @@ data_02040078: @ 0x02040078
 data_0204007C: @ 0x0204007C
 	.word 0x0219F8DC
 
-	arm_func_start func_02040080
-func_02040080: @ 0x02040080
+	arm_func_start ShopRankFx_Destruct
+ShopRankFx_Destruct: @ 0x02040080
 	push {r4, lr}
 	ldr r1, data_020400EC
 	mov r4, r0
@@ -10061,8 +10061,8 @@ data_02040100: @ 0x02040100
 data_02040104: @ 0x02040104
 	.word 0x0219F8D0
 
-	arm_func_start func_02040108
-func_02040108: @ 0x02040108
+	arm_func_start ShopRankFx_DeletingDestruct
+ShopRankFx_DeletingDestruct: @ 0x02040108
 	push {r4, lr}
 	ldr r1, data_0204017C
 	mov r4, r0
@@ -10115,29 +10115,29 @@ data_02040190: @ 0x02040190
 data_02040194: @ 0x02040194
 	.word 0x0219F8D0
 
-	arm_func_start func_02040198
-func_02040198: @ 0x02040198
+	arm_func_start ShopRankFx_Update
+ShopRankFx_Update: @ 0x02040198
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x70]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	beq .L_020401C0
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 .L_020401C0:
 	ldr r0, [r4, #0x74]
 	mov r1, #0x1000
-	bl func_020466FC
+	bl AnmObj_StepWrap
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_020401DC
-func_020401DC: @ 0x020401DC
+	arm_func_start ShopRankFx_Draw
+ShopRankFx_Draw: @ 0x020401DC
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	ldr r1, data_02040238
@@ -10207,12 +10207,12 @@ BoardFx_GetMark: @ 0x02040248
 	add r2, sp, #0x18
 	mov r0, r5
 	mov r1, r4
-	bl func_02040334
+	bl GetMarkFx_Init
 	mov r5, r0
 .L_020402CC:
 	ldr r0, data_020402E8
 	mov r1, r5
-	bl func_02042D18
+	bl TaskList_Add
 	mov r0, #0x4c
 	bl Snd_PlaySe
 	add sp, sp, #0x24
