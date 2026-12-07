@@ -15,7 +15,7 @@ WifiComm_CanSend: @ 0x020586D4
 	mov r5, #1
 	beq .L_02058754
 	mov r0, r4
-	bl func_02096D20
+	bl DWC_IsSendableReliable
 	movs r5, r0
 	beq .L_0205883C
 	cmp r6, #0
@@ -60,7 +60,7 @@ WifiComm_CanSend: @ 0x020586D4
 	cmp sb, r0
 	beq .L_020587A4
 	mov r0, sb
-	bl func_02096D20
+	bl DWC_IsSendableReliable
 	movs r5, r0
 	beq .L_020587B0
 .L_020587A4:

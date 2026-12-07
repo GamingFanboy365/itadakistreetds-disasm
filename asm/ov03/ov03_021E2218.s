@@ -2587,11 +2587,11 @@ sceneSetTest_endScene2: @ 0x021E4120
 	bl DWC_AC_Destroy
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_02096DEC
+	bl DWCi_BACKUPlGetWifi
 	add r1, r4, #0xf0
 	mov r2, #0xe
 	bl MI_CpuCopy8
-	bl func_02096DEC
+	bl DWCi_BACKUPlGetWifi
 	add r1, r4, #0x1f0
 	mov r2, #0xe
 	bl MI_CpuCopy8

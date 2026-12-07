@@ -418,8 +418,8 @@
 	.type DWC_Init, %function
 	.set func_02089EC8, 0x02089EC8
 	.type func_02089EC8, %function
-	.set func_02096DEC, 0x02096DEC
-	.type func_02096DEC, %function
+	.set DWCi_BACKUPlGetWifi, 0x02096DEC
+	.type DWCi_BACKUPlGetWifi, %function
 	.set DWCi_BACKUPlConvWifiInfo, 0x02096DF8
 	.type DWCi_BACKUPlConvWifiInfo, %function
 	.set DWC_BACKUPlCheckAddress, 0x020975A8

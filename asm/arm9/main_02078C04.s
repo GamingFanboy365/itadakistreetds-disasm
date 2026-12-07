@@ -2573,13 +2573,13 @@ gti2CreateSocket: @ 0x0207AD30
 	pop {r4, r5, r6, r7, pc}
 	.global data_0207AF50
 data_0207AF50: @ 0x0207AF50
-	.word func_0207AFA4
+	.word gti2ConnectionCompare
 	.global data_0207AF54
 data_0207AF54: @ 0x0207AF54
-	.word func_0207AFD4
+	.word gti2ConnectionHash
 	.global data_0207AF58
 data_0207AF58: @ 0x0207AF58
-	.word func_0207AF94
+	.word gti2ConnectionFree
 
 	arm_func_start gti2SocketFindConnection
 gti2SocketFindConnection: @ 0x0207AF5C
@@ -2598,8 +2598,8 @@ gti2SocketFindConnection: @ 0x0207AF5C
 	add sp, sp, #0xa4
 	ldm sp!, {pc}
 
-	arm_func_start func_0207AF94
-func_0207AF94: @ 0x0207AF94
+	arm_func_start gti2ConnectionFree
+gti2ConnectionFree: @ 0x0207AF94
 	ldr ip, data_0207AFA0
 	ldr r0, [r0]
 	bx ip
@@ -2607,8 +2607,8 @@ func_0207AF94: @ 0x0207AF94
 data_0207AFA0: @ 0x0207AFA0
 	.word gti2ConnectionCleanup
 
-	arm_func_start func_0207AFA4
-func_0207AFA4: @ 0x0207AFA4
+	arm_func_start gti2ConnectionCompare
+gti2ConnectionCompare: @ 0x0207AFA4
 	ldr r3, [r0]
 	ldr r2, [r1]
 	ldr r0, [r3]
@@ -2622,8 +2622,8 @@ func_0207AFA4: @ 0x0207AFA4
 	asreq r0, r0, #0x10
 	bx lr
 
-	arm_func_start func_0207AFD4
-func_0207AFD4: @ 0x0207AFD4
+	arm_func_start gti2ConnectionHash
+gti2ConnectionHash: @ 0x0207AFD4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, [r0]
@@ -7442,16 +7442,16 @@ data_0207EEA8: @ 0x0207EEA8
 	.word 0x021C6DB0
 	.global data_0207EEAC
 data_0207EEAC: @ 0x0207EEAC
-	.word func_0207EEC8
+	.word RefStringCompare
 	.global data_0207EEB0
 data_0207EEB0: @ 0x0207EEB0
-	.word func_0207EEB8
+	.word RefStringFree
 	.global data_0207EEB4
 data_0207EEB4: @ 0x0207EEB4
-	.word func_0207EEDC
+	.word RefStringHash
 
-	arm_func_start func_0207EEB8
-func_0207EEB8: @ 0x0207EEB8
+	arm_func_start RefStringFree
+RefStringFree: @ 0x0207EEB8
 	ldr ip, data_0207EEC4
 	ldr r0, [r0]
 	bx ip
@@ -7459,8 +7459,8 @@ func_0207EEB8: @ 0x0207EEB8
 data_0207EEC4: @ 0x0207EEC4
 	.word DWCi_GsFree
 
-	arm_func_start func_0207EEC8
-func_0207EEC8: @ 0x0207EEC8
+	arm_func_start RefStringCompare
+RefStringCompare: @ 0x0207EEC8
 	ldr ip, data_0207EED8
 	ldr r0, [r0]
 	ldr r1, [r1]
@@ -7469,8 +7469,8 @@ func_0207EEC8: @ 0x0207EEC8
 data_0207EED8: @ 0x0207EED8
 	.word strcasecmp
 
-	arm_func_start func_0207EEDC
-func_0207EEDC: @ 0x0207EEDC
+	arm_func_start RefStringHash
+RefStringHash: @ 0x0207EEDC
 	ldr ip, data_0207EEE8
 	ldr r0, [r0]
 	bx ip
@@ -7478,13 +7478,13 @@ func_0207EEDC: @ 0x0207EEDC
 data_0207EEE8: @ 0x0207EEE8
 	.word sb_server_StringHash
 
-	arm_func_start func_0207EEEC
-func_0207EEEC: @ 0x0207EEEC
+	arm_func_start ServerBrowserGetMyPublicIPAddr
+ServerBrowserGetMyPublicIPAddr: @ 0x0207EEEC
 	ldr r0, [r0, #0x4ec]
 	bx lr
 
-	arm_func_start func_0207EEF4
-func_0207EEF4: @ 0x0207EEF4
+	arm_func_start ServerBrowserSortA
+ServerBrowserSortA: @ 0x0207EEF4
 	ldr ip, data_0207EF00
 	add r0, r0, #0x4c
 	bx ip
@@ -7492,8 +7492,8 @@ func_0207EEF4: @ 0x0207EEF4
 data_0207EF00: @ 0x0207EF00
 	.word SBServerListSort
 
-	arm_func_start func_0207EF04
-func_0207EF04: @ 0x0207EF04
+	arm_func_start ServerBrowserCount
+ServerBrowserCount: @ 0x0207EF04
 	ldr ip, data_0207EF10
 	add r0, r0, #0x4c
 	bx ip
@@ -7501,8 +7501,8 @@ func_0207EF04: @ 0x0207EF04
 data_0207EF10: @ 0x0207EF10
 	.word SBServerListCount
 
-	arm_func_start func_0207EF14
-func_0207EF14: @ 0x0207EF14
+	arm_func_start ServerBrowserGetServer
+ServerBrowserGetServer: @ 0x0207EF14
 	ldr ip, data_0207EF20
 	add r0, r0, #0x4c
 	bx ip
@@ -7510,8 +7510,8 @@ func_0207EF14: @ 0x0207EF14
 data_0207EF20: @ 0x0207EF20
 	.word SBServerListNth
 
-	arm_func_start func_0207EF24
-func_0207EF24: @ 0x0207EF24
+	arm_func_start ServerBrowserState
+ServerBrowserState: @ 0x0207EF24
 	ldr r1, [r0, #0x10]
 	cmp r1, #0
 	movgt r0, #2

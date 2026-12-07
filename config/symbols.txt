@@ -2465,7 +2465,7 @@ arm9 020A0BF8 dhcp_send_discover                   # [A] pokediamond CPS_network
 arm9 020A0CC0 pad_mem                              # [A] pokediamond CPS_network.s, 16 insns
 arm9 020A0D00 dhcp_setcommon                       # [A] pokediamond CPS_network.s, 104 insns
 arm9 020A130C set_fixed_ip                         # [A] pokediamond CPS_network.s, 53 insns
-arm9 020A13E0 CPS_SocGetChar                       # [A] pokediamond CPS_network.s, 20 insns
+arm9 020A13E0 CPS_SocFlush                         # [B] NitroWiFi network.c: if outbufp (+0x60) != 0, CPSi_SocWrite2(outbuf +0x5C, outbufp, 0, 0) and outbufp = 0; reverse source order puts it before CPS_SocGetLength (CPS_SocFlush is not linked). The pokediamond CPS_network.s name CPS_SocFlush does not fit this body
 arm9 020A1430 CPS_SocGetLength                     # [A] pokediamond CPS_network.s, 37 insns
 arm9 020A14C4 CPS_SocWrite                         # [A] pokediamond CPS_network.s, 46 insns
 arm9 020A157C CPSi_SocWrite2                       # [A] pokediamond CPS_network.s, 59 insns
@@ -2489,7 +2489,7 @@ arm9 020A1F58 CPSi_TcpListenRaw                    # [A] pokediamond CPS_network
 arm9 020A1FA0 CPS_SocDup                           # [A] pokediamond CPS_network.s, 6 insns
 arm9 020A1FB8 CPS_SocRelease                       # [A] pokediamond CPS_network.s, 8 insns
 arm9 020A1FD8 CPS_SocUse                           # [A] pokediamond CPS_network.s, 13 insns
-arm9 020A200C CPS_SocPingMode                      # [A] pokediamond CPS_network.s, 28 insns
+arm9 020A200C CPS_SocBind                          # [B] NitroWiFi network.c: (local port, remote port, remote ip): 0x7F000001 -> CPSMyIp, remote port/ip and their _bound copies, local port or CPS_SocGetEport; between CPS_SocUse and CPS_SocDatagramMode in reverse source order (CPS_SocBind is not linked). The pokediamond CPS_network.s name CPS_SocBind does not fit this body
 arm9 020A207C CPS_SocDatagramMode                  # [A] pokediamond CPS_network.s, 10 insns
 arm9 020A20A4 CPS_SocUnRegister                    # [A] pokediamond CPS_network.s, 6 insns
 arm9 020A20BC CPS_SocRegister                      # [A] pokediamond CPS_network.s, 5 insns
@@ -10330,3 +10330,77 @@ arm9 0201EA2C MB_FakeGetWorkSize         # [B] mb_fake_child.c: returns 0x5F20 (
 arm9 0201EA04 MB_FakeSetCStateCallback   # [B] mb_fake_child.c: stores the callback at work +0x5E0 between OS_DisableInterrupts / OS_RestoreInterrupts
 arm9 0201E930 MB_FakeStartScanParent     # [B] mb_fake_child.c: (callback, ggid): work +0x5DC callback, +0x5E4 ggid, scan channel 0, scan buffer, scanning = 1, then the start-scan state
 arm9 0201E4FC MB_FakeEndScan             # [B] mb_fake_child.c: scanning (work +0x5EF8) = 0, endScanBusy (+0x5EFC) = 1
+
+# ===== arm9: NitroDWC dwc_match.c / dwc_transport.c / ghttp / backup / account / auth / http / netcheck, GameSpy gt2 / sb leftovers =====
+arm9 0209139C DWCi_ChangeToClient   # [B] dwc_match.c, loop i=1..gt2NumConnection(+0xd) DWCi_SendMatchCommand(0xa, sbPidList, qr2IPList, qr2PortList, svDataBak(+0x348), svDataBak[0]+1); clears +0x17/+0x20, closeState +0x1a8=1, gt2CloseAllConnectionsHard; reverse-order slot before DWCi_CancelPreConnectedClientProcess
+arm9 02091480 DWCi_CancelPreConnectedClientProcess   # [B] dwc_match.c, matchType(+0x15)==3 -> CloseAllConnectionsByTimeout + DWCi_StopMatching(6,..); else NNCancel cookie, RestartFromTimeout or SetMatchStatus(4)+DWCi_RetryReserving(0); sits next to DWCi_CancelPreConnectedServerProcess
+arm9 02091768 DWCi_CancelReservation   # [B] dwc_match.c, DWCi_SendMatchCommand(5, pid, qr2IPList[0], qr2PortList[0], NULL, 0) then reqProfileID(+0x204)=0; between CancelPreConnectedServerProcess and RetryReserving
+arm9 02091BB0 DWCi_SendResvCommand   # [B] dwc_match.c, delay/qr2IP==0 -> cmdResendFlag+tick; ANYBODY: ServerBrowserGetServer/SBServerGetIntValueA("dwc_pid")/GetPublicInetAddress/QueryPort; timeout 6000, cmd 0xb (prior) or 1; follows DWCi_SendResvCommandToFriend
+arm9 02091D64 DWCi_HandleMatchCommandError   # [B] dwc_match.c, matchType==ANYBODY -> func_0208F604 (SB error handler, also used after ServerBrowserSendNatNegotiateCookieToServerA) else func_0208F698
+arm9 02091D94 DWCi_MakeBackupServerData   # [B] dwc_match.c, len=data[0]+2; MIi_CpuCopy32(&data[1], svDataBak+2 (+0x350)); svDataBak[0]=len-1, svDataBak[1]=profileID
+arm9 02091DE0 DWCi_ProcessResvOK   # [B] dwc_match.c, sets qr2IsReserved/qr2Reservation, qr2_send_statechanged, fills sbPidList/qr2IPList/qr2PortList[n+1], aidList[n+1]=func_0208FE10, SendMatchCommand(7,...,2) loop, func_0208FB44(1)
+arm9 02091FA0 DWCi_CheckResvCommand   # [B] dwc_match.c, switch qr2MatchType 0/1/2; gpIsBuddy, returns 0xff dummy, qr2_send_statechanged, state checks 3/4; precedes DWCi_ProcessRecvMatchCommand
+arm9 02093194 DWCi_GetGPBuddyAdditionalMsg   # [B] dwc_match.c, strchr(src,0), index loop of strchr('/'), returns -1, MI_CpuCopy8 + terminator, returns len
+arm9 02093240 DWCi_SendGPBuddyMsgCommand   # [B] dwc_match.c, OS_SNPrintf("%s%dv%s","GPCM",3,"MAT") + command byte + message copy, gpSendBuddyMessageA
+arm9 020932E4 DWCi_SendSBMsgCommand   # [B] dwc_match.c, header "SBCM", version 3, qr2Port/qr2IP/profileID, ServerBrowserSendMessageToServerA with gt2AddressToString, retry 5 while sbe_dnserror(2)
+arm9 020933FC DWCi_SendMatchCommand   # [B] dwc_match.c, ANYBODY or (SC_CL/distantFriend && cmd 6) -> DWCi_SendSBMsgCommand, else "%u" + "/%u" list -> DWCi_SendGPBuddyMsgCommand; stores cmdCnt at +0x3cc..+0x460
+arm9 020935BC DWCi_DoNatNegotiationAsync   # [B] dwc_match.c, !isQR2 -> ServerBrowserSendNatNegotiateCookieToServerA + SB error check; NNBeginNegotiationWithSocket(gt2GetSocketSOCKET, .., func_0208E824, DWCi_NNCompletedCallback) retry 5 on ne_dnserror(3)
+arm9 0209367C DWCi_NNStartupAsync   # [B] dwc_match.c, SBServerHasPrivateAddress, ServerBrowserGetMyPublicIPAddr compare, SOC_GetHostID private-range test (0xa8c0, 0xac 0x10-0x1f, 0x0a), DWCi_GetMathRand32(0x10000), TELL_ADDR(6) command, DWCi_DoNatNegotiationAsync / DWCi_NNCompletedCallback
+arm9 0209396C DWCi_GetDefaultMatchFilter   # [B] dwc_match.c, OS_SNPrintf(buf, 0x100, "%s = %d and %s != %u and maxplayers = %d ...", "dwc_mver", .., "dwc_pid", .., "dwc_mtype", "dwc_mresv")
+arm9 020939D4 DWCi_SBUpdateAsync   # [B] dwc_match.c, basicFields {1,10,0x32..0x36} + game keys, state 5 -> func_0209396C + "%s and (%s)", else "%s = %u" and reqProfileID; ServerBrowserClear, ServerBrowserLimitUpdateA retry, update tick +0x174
+arm9 02093BD4 DWCi_CloseMatching   # [B] dwc_match.c, ServerBrowserFree(sbObj +0xe4) unless SB callback level set, NNFreeNegotiateList, SetMatchStatus(0), free stpAddFilter (DWC_Free type 4), func_0208FE80 (clear game match keys)
+arm9 02093C64 DWCi_SetMatchCommonParam   # [B] dwc_match.c, DWCi_ResetMatchParam(0), stores matchType/numEntry/callback/param (+0x15/+0x16/+0x464/+0x468), qr2_register_keyA 0x32..0x36 with "dwc_pid","dwc_mtype","dwc_mresv","dwc_mver","dwc_eval"
+arm9 02093D14 DWCi_ResetMatchParam   # [B] dwc_match.c, clears match counters, nnCookieRand=DWCi_GetMathRand32(0x10000), MIi_CpuClear32(cmdCnt, 0x98), level 2 = CONTINUE branch with SetMatchStatus by matchType
+arm9 020940CC DWCi_IsShutdownMatch   # [B] dwc_match.c, returns func_0208E3A8() == NULL
+arm9 020940EC DWCi_ShutdownMatch   # [B] dwc_match.c, func_0208E3B8(NULL), frees stpAddFilter and stpOptMinComp (DWC_Free type 4), func_0208FE80, clears stOptSCBlock valid/lock
+arm9 02094244 DWCi_GetValidAIDList   # [B] dwc_match.c, clears static 0x20-byte list, copies aidList(+0x2d0) entries while validAidBitmap(+0x2f0) bit set, returns gt2NumValidConn(+0xe)+1
+arm9 020942EC DWCi_GetAllAIDList   # [B] dwc_match.c, *out = aidList (+0x2d0), returns gt2NumConnection(+0xd)+1
+arm9 02094320 DWCi_SetNumValidConnection   # [B] dwc_match.c, counts 32 bits of validAidBitmap from -1, stores gt2NumValidConn (+0xe)
+arm9 02094378 DWCi_GetNumValidConnection   # [B] dwc_match.c, NULL check then +0xe; reverse-order slot between SetNumValidConnection and GetNumAllConnection
+arm9 020943A4 DWCi_GetNumAllConnection   # [B] dwc_match.c, NULL check then gt2NumConnection +0xd
+arm9 020943D0 DWCi_DeleteHostByIndex   # [B] dwc_match.c, clears validAidBitmap bit, DWCi_SetNumValidConnection, shifts qr2IPList/qr2PortList/sbPidList/ipList/portList/aidList, zeroes last, returns pid
+arm9 0209458C DWCi_DeleteHostByProfileID   # [B] dwc_match.c, searches sbPidList for pid, calls DWCi_DeleteHostByIndex, returns TRUE/FALSE
+arm9 020945F0 DWCi_ProcessMatchSCClosing   # [B] dwc_match.c, closeState(+0x1a8) != 2 -> DWCi_CancelPreConnectedServerProcess
+arm9 020947A8 DWCi_ProcessMatchSynPacket   # [B] dwc_match.c, switch type 2/3/4 (SYN/SYN_ACK/ACK), func_0209062C send SYN packet, PostProcessConnection; called from DWCs_RecvSystemDataBody with lastRecvType
+arm9 02094960 DWCi_ClearQR2Key   # [B] dwc_match.c, matchType != SC_SV(2) -> qr2NNFinishCount=0, qr2NumEntry=0, qr2_send_statechanged
+arm9 020949A8 DWCi_StopMatching   # [B] dwc_match.c, CloseAllConnectionsByTimeout, DWCi_SetError, func_0208D9BC(1,"",0) GP status, matchedCallback, close matching
+arm9 02094A6C DWCi_StopResendingMatchCommand   # [B] dwc_match.c, cmdCnt.command(+0x3cc)=0xff, cmdCnt.count(+0x3cd)=0
+arm9 02095004 DWCi_GT2UnrecognizedMessageCallback   # [B] dwc_match.c, sockaddr build, QR magic 0xfe 0xfd or '\\' -> qr2_parse_queryA, memcmp(NN magic at 0x020C1478, 6) -> NNProcessData; next to DWCi_GT2ConnectAttemptCallback
+arm9 02095BD4 DWCi_ConnectToGameServerAsync   # [B] dwc_match.c, DWCi_SetMatchCommonParam(3,0,..), newClientCallback +0x46c/+0x470, qr2IsReserved, ServerBrowserNewA(..,20,1,..), SetMatchStatus(4); between DWCi_SendStateChanged and DWCi_SetupGameServer
+arm9 02095F6C DWCi_MatchInit   # [B] dwc_match.c, func_0208E3B8(matchcnt), stores pGpObj/pGt2Socket/gt2Callbacks, clears qr2Obj/qr2IP/qr2Port/sbObj, friendIdxList MI_CpuFill8 0x40, clears stOptSCBlock, DWCi_ResetMatchParam(0)
+arm9 020961C8 DWCs_RecvSystemDataBody   # [B] dwc_transport.c, recvState=lastRecvState, lastRecvType 2/3/4 -> DWCi_ProcessMatchSynPacket
+arm9 020963E0 DWCs_HandleUnreliableMessage   # [B] dwc_transport.c, aid via func_0208B230 (gt2GetConnectionData), recvBuffer/size check, recvCallback(+0x604), timeout tick; called from DWCi_RecvCallback
+arm9 02096604 DWCi_ShutdownTransport   # [B] dwc_transport.c, sTransInfo (0x021C77A8) = NULL (final ROM build)
+arm9 02096618 DWCi_ClearTransConnection   # [B] dwc_transport.c, zeroes sendingSize/recvingSize/requestSendSize/requestRecvSize/sendState, recvState!=0 -> 1, lastRecvType=0
+arm9 020966A4 DWCi_TransportProcess   # [B] dwc_transport.c, DWC_GetAIDList loop, recv timeout callback (+0x608), split send via DWCs_GetOutgoingBufferFreeSize/DWCs_Send, sendCallback (+0x600)
+arm9 0209685C DWCi_PingCallback   # [B] dwc_transport.c, pingCallback(+0x60c)(latency, aid)
+arm9 0209689C DWCi_RecvCallback   # [B] dwc_transport.c, sTransInfo/message/size checks, reliable -> DWCs_HandleReliableMessage else DWCs_HandleUnreliableMessage
+arm9 020968F4 DWCi_InitTransport   # [B] dwc_transport.c, sTransInfo=info, MI_CpuFill8 0x614 bytes, sendSplitMax(+0x610)=0x5B9
+arm9 02096A78 DWC_SetRecvBuffer   # [B] dwc_transport.c, DWCs_GetRecvState==BODY(2) -> FALSE; sets recvBuffer/recvBufferSize, recvState=1, clears sizes
+arm9 02096B44 DWCi_SendReliable   # [B] dwc_transport.c, DWCi_IsSendableReliable(aid,type), DWCs_EncodeHeader + 8-byte DWCs_Send, split by sendSplitMax, sendCallback only for type 1; sits between DWC_SendReliableBitmap and DWC_SendReliable
+arm9 02096D20 DWC_IsSendableReliable   # [B] dwc_transport.c, tail call DWCi_IsSendableReliable(aid, 1); next to DWCi_IsSendableReliable
+arm9 02096D30 DWCi_RemoveAllDWCGHTTPParamEntry   # [B] dwc_ghttp.c, walks list (next +0x18), frees buf (+0x10) and entry with func_02089E58(4,..), head 0x021C77AC=NULL
+arm9 02096DA0 DWC_ShutdownGHTTP   # [B] dwc_ghttp.c, count 0x021C77B0 <=0 -> TRUE; ghttpCleanup, decrement, 0 -> DWCi_RemoveAllDWCGHTTPParamEntry
+arm9 02096DEC DWCi_BACKUPlGetWifi   # [B] dwc_backup.c, returns Wifi buffer 0x021C77C0 that DWCi_BACKUPlConvWifiInfo fills; last dwc_backup.c function before ConvWifiInfo
+arm9 02084164 DWCi_AC_SearchAP   # [B] libdwcac search.o, DWCi_AC_GetMemPtr(16), phase 2 && WCM phase 3 -> SearchStart, 6 -> SearchEndCheck, then SearchAround/SearchDifferChannel/SearchStealth on 3/4/5; same calls and constants as reference
+arm9 02084DF8 DWC_ReportUserData   # [B] dwc_account.c, DWC_ReportFriendData(userdata, &pseudo +4) and (userdata, &authentic +0x10), prints stripped; between DWC_Init and DWC_ReportFriendData
+arm9 02085654 DWC_FriendKeyToString   # [B] dwc_account.c, OS_SNPrintf(str, 13, "%012llu", key); between DWCi_Acc_U64ToString32 and DWC_Acc_FriendKeyToGsProfileId
+arm9 020864D0 DWC_Auth_Join   # [B] libdwcauth dwc_auth.o, [ctx]+0x1384 != 0 -> OS_JoinThread(ctx+0x1318); same offsets as reference; between DWC_Auth_GetError and DWC_Auth_Destroy
+arm9 02086810 DWC_Auth_SetCustomNas   # [B] libdwcauth dwc_auth.o, stores arg to one data word; reference body identical shape; file-order slot after DWC_Auth_Create
+arm9 02086E2C DWC_Auth_GetCalInfoFromNVRAM   # [B] libdwcauth dwc_cal.o, DWCi_BM_GetWiFiInfo(stack) then DWC_Auth_GetCalInfoFromWiFiInfo(arg, stack); called from Netcheck thread where reference calls it
+arm9 020876B4 DWCi_Http_CPSCallback   # [B] libdwcauth dwc_http.o, clears bit 0x8000 of arg like reference; data-referenced from http code; between AllocBuffer and DWC_Http_Add_Body
+arm9 02087B0C DWCi_Http_Thread   # [B] libdwcauth dwc_http.o, 35 calls in same order as reference (InitCpsSocket, Resolve, CPS_SocUse, CPS_SetRootCa, CPS_TcpConnect, CPS_SocWrite, Yield, CPS_SocRead, CheckHeaderReceived, CPS_TcpClose...); thread entry pointer
+arm9 02087E44 DWCi_Http_CheckHeaderReceived   # [B] libdwcauth dwc_http.o, strstr x2, OS_LockMutex(+0x1a18), +0x1a34 = len, strstr/strlen/ato*, +0x1a30, same offsets as reference
+arm9 02087F44 DWCi_Http_Resolve   # [B] libdwcauth dwc_http.o, tail call CPS_Resolve([r0+0x1124]); identical to reference
+arm9 02088374 DWCi_Netcheck_Thread   # [B] libdwcauth dwc_netcheck.o, 160-call sequence matches reference (atoi->atol only), incl. DWC_Auth_GetCalInfoFromNVRAM and DWC_Auth_Join; thread entry pointer from main_02089324
+arm9 0207AF94 gti2ConnectionFree   # [B] gt2Socket.c, gti2ConnectionCleanup(*elem); data-referenced from gt2 socket creation with the hash/compare pair
+arm9 0207AFA4 gti2ConnectionCompare   # [B] gt2Socket.c, compare ip (+0) then (short)(port +4 difference)
+arm9 0207AFD4 gti2ConnectionHash   # [B] gt2Socket.c, (ip * port) % numBuckets via _u32_div_f
+arm9 0207EEB8 RefStringFree   # [B] sb_server.c, DWCi_GsFree(elem->str); TableNew2 free callback in SBRefStrHash
+arm9 0207EEC8 RefStringCompare   # [B] sb_server.c, strcasecmp(e1->str, e2->str); TableNew2 compare callback in SBRefStrHash
+arm9 0207EEDC RefStringHash   # [B] sb_server.c, sb_server_StringHash(elem->str, n); TableNew2 hash callback in SBRefStrHash
+arm9 0207EEEC ServerBrowserGetMyPublicIPAddr   # [B] sb_serverbrowsing.c, returns sb->list.mypublicip (+0x4ec); used by DWCi_NNStartupAsync to compare with SBServerGetPublicInetAddress
+arm9 0207EEF4 ServerBrowserSortA   # [B] sb_serverbrowsing.c, tail call SBServerListSort(&sb->list (+0x4c), ...)
+arm9 0207EF04 ServerBrowserCount   # [B] sb_serverbrowsing.c, tail call SBServerListCount(&sb->list)
+arm9 0207EF14 ServerBrowserGetServer   # [B] sb_serverbrowsing.c, tail call SBServerListNth(&sb->list, index); DWCi_SendResvCommand calls it with (sbObj, 0)
+arm9 0207EF24 ServerBrowserState   # [B] sb_serverbrowsing.c, querylist.count>0 -> 2; list.state lanbrowse(0)/mainlist(3) -> 1, disconnected(1) -> 0, else 3 (SBState enum)

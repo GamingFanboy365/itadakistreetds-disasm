@@ -8686,7 +8686,7 @@ resolve_sub: @ 0x020A00E8
 	mov r2, r5
 	mov r0, #0
 	mov r1, #0x35
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 	mov r0, r6
 	mov r2, r4
 	mov r3, #0
@@ -8988,7 +8988,7 @@ dhcp_release_server: @ 0x020A0520
 	mov r0, #0x44
 	ldr r2, [r1]
 	mov r1, #0x43
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 	ldr r4, data_020A058C
 	mov r1, #7
 	mov r0, r4
@@ -9028,13 +9028,13 @@ dhcp_request_server: @ 0x020A0590
 	mov r0, #0x44
 	ldr r2, [r1]
 	mov r1, #0x43
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 	b .L_020A05D8
 .L_020A05C8:
 	mov r0, #0x44
 	mov r1, #0x43
 	mvn r2, #0
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 .L_020A05D8:
 	mov r6, #0
 .L_020A05DC:
@@ -9114,7 +9114,7 @@ dhcp_discover_server: @ 0x020A06B8
 	mov r0, #0x44
 	mov r1, #0x43
 	mvn r2, #0
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 	mov r4, #0
 .L_020A06DC:
 	bl dhcp_send_discover

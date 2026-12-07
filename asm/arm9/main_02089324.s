@@ -48,7 +48,7 @@ data_020893A8: @ 0x020893A8
 	.word 0x0000111C
 	.global data_020893AC
 data_020893AC: @ 0x020893AC
-	.word func_02088374
+	.word DWCi_Netcheck_Thread
 
 	arm_func_start DWC_Netcheck_GetReturnCode
 DWC_Netcheck_GetReturnCode: @ 0x020893B0
@@ -1295,17 +1295,17 @@ func_0208A2B0: @ 0x0208A2B0
 	ldm sp!, {pc}
 .L_0208A2D8:
 	ldr r0, data_0208A308
-	bl func_02086810
+	bl DWC_Auth_SetCustomNas
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_0208A2E8:
 	ldr r0, data_0208A30C
-	bl func_02086810
+	bl DWC_Auth_SetCustomNas
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_0208A2F8:
 	ldr r0, data_0208A310
-	bl func_02086810
+	bl DWC_Auth_SetCustomNas
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_0208A308
@@ -1610,7 +1610,7 @@ func_0208A6C0: @ 0x0208A6C0
 	bx ip
 	.global data_0208A6C8
 data_0208A6C8: @ 0x0208A6C8
-	.word func_0209685C
+	.word DWCi_PingCallback
 
 	arm_func_start func_0208A6CC
 func_0208A6CC: @ 0x0208A6CC
@@ -1620,7 +1620,7 @@ func_0208A6CC: @ 0x0208A6CC
 	mov fp, r0
 	mov sb, r1
 	mov sl, r7
-	bl func_020940CC
+	bl DWCi_IsShutdownMatch
 	cmp r0, #0
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -1665,7 +1665,7 @@ func_0208A6CC: @ 0x0208A6CC
 	ands r0, r1, r0
 	mov r0, r8
 	moveq r5, #0
-	bl func_02096618
+	bl DWCi_ClearTransConnection
 	ldr r0, data_0208AA3C
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x369]
@@ -1718,7 +1718,7 @@ func_0208A6CC: @ 0x0208A6CC
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	bl DWCi_GPSetServerStatus
 	mov r0, r7
-	bl func_020945F0
+	bl DWCi_ProcessMatchSCClosing
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0208A840:
@@ -1766,7 +1766,7 @@ func_0208A6CC: @ 0x0208A6CC
 	ldrb r1, [r0, #0x361]
 	add r0, r1, #1
 	add r1, r1, #3
-	bl func_020943D0
+	bl DWCi_DeleteHostByIndex
 .L_0208A8EC:
 	ldr r0, data_0208AA3C
 	ldr r1, [r0]
@@ -1852,7 +1852,7 @@ func_0208A6CC: @ 0x0208A6CC
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	bl NNFreeNegotiateList
-	bl func_02094960
+	bl DWCi_ClearQR2Key
 	mov r0, #3
 	bl func_0208B0B4
 	add sp, sp, #0xc
@@ -1879,7 +1879,7 @@ func_0208AA48: @ 0x0208AA48
 	bx ip
 	.global data_0208AA50
 data_0208AA50: @ 0x0208AA50
-	.word func_0209689C
+	.word DWCi_RecvCallback
 
 	arm_func_start DWCi_GPRecvBuddyMessageCallback
 DWCi_GPRecvBuddyMessageCallback: @ 0x0208AA54
@@ -2028,7 +2028,7 @@ func_0208AC14: @ 0x0208AC14
 	ldr r0, [r0, #0x4f4]
 	cmp r0, #0
 	bne .L_0208ACC0
-	bl func_02094960
+	bl DWCi_ClearQR2Key
 	mov r0, #3
 	bl func_0208B0B4
 	b .L_0208ACC0
@@ -2071,7 +2071,7 @@ func_0208AC14: @ 0x0208AC14
 	ldr r1, data_0208AD94
 	ldr r1, [r1]
 	str r0, [r1, #0x644]
-	bl func_02094320
+	bl DWCi_SetNumValidConnection
 	ldr r0, data_0208AD94
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x369]
@@ -2324,7 +2324,7 @@ func_0208AEFC: @ 0x0208AEFC
 	mov r0, r4
 	add r5, r5, r1
 	mov r1, r5
-	bl func_020949A8
+	bl DWCi_StopMatching
 	b .L_0208AFF0
 .L_0208AFDC:
 	ldr r0, data_0208B010
@@ -2381,7 +2381,7 @@ func_0208B054: @ 0x0208B054
 	sub sp, sp, #8
 	mov r4, r0
 	add r0, sp, #0
-	bl func_020942EC
+	bl DWCi_GetAllAIDList
 	mov r1, r0
 	cmp r1, #0
 	mov r0, #0
@@ -2400,7 +2400,7 @@ func_0208B054: @ 0x0208B054
 	addeq sp, sp, #8
 	moveq r0, #0
 	popeq {r4, pc}
-	bl func_020943D0
+	bl DWCi_DeleteHostByIndex
 	add sp, sp, #8
 	pop {r4, pc}
 
@@ -2649,7 +2649,7 @@ data_0208B36C: @ 0x0208B36C
 	.word DWCi_GT2ConnectAttemptCallback
 	.global data_0208B370
 data_0208B370: @ 0x0208B370
-	.word func_02095004
+	.word DWCi_GT2UnrecognizedMessageCallback
 
 	arm_func_start DWC_GetState
 DWC_GetState: @ 0x0208B374
@@ -2729,11 +2729,11 @@ DWC_GetAIDList: @ 0x0208B41C
 	cmp r1, #3
 	bne .L_0208B470
 .L_0208B464:
-	bl func_02094244
+	bl DWCi_GetValidAIDList
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_0208B470:
-	bl func_020942EC
+	bl DWCi_GetAllAIDList
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_0208B47C
@@ -2772,12 +2772,12 @@ func_0208B4A0: @ 0x0208B4A0
 	cmp r0, #3
 	bne .L_0208B4E8
 .L_0208B4D8:
-	bl func_02094378
+	bl DWCi_GetNumValidConnection
 	add sp, sp, #4
 	add r0, r0, #1
 	ldm sp!, {pc}
 .L_0208B4E8:
-	bl func_020943A4
+	bl DWCi_GetNumAllConnection
 	add r0, r0, #1
 	add sp, sp, #4
 	ldm sp!, {pc}
@@ -2983,7 +2983,7 @@ DWC_ConnectToGameServerAsync: @ 0x0208B648
 	mov r3, r5
 	mov r2, #0
 	str r6, [sp]
-	bl func_02095BD4
+	bl DWCi_ConnectToGameServerAsync
 	add sp, sp, #0x224
 	mov r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -3355,7 +3355,7 @@ DWC_ProcessFriendsMatch: @ 0x0208BA9C
 	bl DWCi_FriendProcess
 	b .L_0208BCBC
 .L_0208BC74:
-	bl func_020966A4
+	bl DWCi_TransportProcess
 	bl DWCi_FriendProcess
 	ldr r0, data_0208BD0C
 	ldr r1, [r0]
@@ -3499,8 +3499,8 @@ func_0208BD28: @ 0x0208BD28
 .L_0208BE4C:
 	bl DWCi_ShutdownLogin
 	bl func_0208D91C
-	bl func_020940EC
-	bl func_02096604
+	bl DWCi_ShutdownMatch
+	bl DWCi_ShutdownTransport
 	ldr r0, data_0208BE98
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -3638,12 +3638,12 @@ DWC_InitFriendsMatch: @ 0x0208BE9C
 	add r0, r2, #0x354
 	add r1, r2, #0x1c
 	add r3, r2, #4
-	bl func_02095F6C
+	bl DWCi_MatchInit
 	ldr r1, data_0208C100
 	ldr r0, data_0208C120
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_020968F4
+	bl DWCi_InitTransport
 	mov r0, r4
 	bl strlen
 	cmp r0, #0x100
@@ -6412,7 +6412,7 @@ func_0208E3C8: @ 0x0208E3C8
 .L_0208E420:
 	ldr r1, data_0208E444
 	mov r0, #6
-	bl func_020949A8
+	bl DWCi_StopMatching
 	add sp, sp, #4
 	mov r0, #0
 	ldm sp!, {pc}
@@ -6610,7 +6610,7 @@ DWCi_NNCompletedCallback: @ 0x0208E448
 	ldrb r0, [r0, #0xd]
 	add r0, r4, r0, lsl #2
 	ldr r0, [r0, #0xf4]
-	bl func_02091480
+	bl DWCi_CancelPreConnectedClientProcess
 	add sp, sp, #0x20
 	cmp r0, #0
 	pop {r4, r5, r6, pc}
@@ -6619,7 +6619,7 @@ DWCi_NNCompletedCallback: @ 0x0208E448
 	mov r0, r4
 	add r1, r1, #1
 	strb r1, [r4, #1]
-	bl func_020935BC
+	bl DWCi_DoNatNegotiationAsync
 	bl func_0208F4C0
 	add sp, sp, #0x20
 	cmp r0, #0
@@ -6816,7 +6816,7 @@ func_0208E93C: @ 0x0208E93C
 	str r2, [r0, #0x188]
 	mov r1, r4
 	mov r0, #1
-	bl func_0209367C
+	bl DWCi_NNStartupAsync
 	bl func_0208F4C0
 	cmp r0, #0
 	popne {r4, pc}
@@ -7025,14 +7025,14 @@ func_0208EC2C: @ 0x0208EC2C
 	mov r7, r8
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #1
 	addle sp, sp, #0x1c
 	pople {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov sb, r8
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	ble .L_0208ECBC
 	ldr r4, data_0208ED9C
@@ -7042,7 +7042,7 @@ func_0208EC2C: @ 0x0208EC2C
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
 	mov r1, sb
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	mov r1, r6
 	mov r2, r5
 	bl SBServerGetIntValueA
@@ -7053,7 +7053,7 @@ func_0208EC2C: @ 0x0208EC2C
 	add r7, r7, r0
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp sb, r0
 	blt .L_0208EC78
 .L_0208ECBC:
@@ -7063,7 +7063,7 @@ func_0208EC2C: @ 0x0208EC2C
 	mov r6, #0
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	ble .L_0208ED54
 	add r5, sp, #0
@@ -7072,7 +7072,7 @@ func_0208EC2C: @ 0x0208EC2C
 .L_0208ECEC:
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	sub r0, r0, #1
 	cmp r6, r0
 	beq .L_0208ED54
@@ -7093,7 +7093,7 @@ func_0208EC2C: @ 0x0208EC2C
 	add r6, r6, #1
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r6, r0
 	blt .L_0208ECEC
 .L_0208ED54:
@@ -7103,7 +7103,7 @@ func_0208EC2C: @ 0x0208EC2C
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
 	mov r1, r6
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	ldr r1, data_0208EDA0
 	mov r2, r8
 	bl SBServerAddIntKeyValue
@@ -7112,7 +7112,7 @@ func_0208EC2C: @ 0x0208EC2C
 	ldr r0, [r0, #0xe4]
 	ldr r2, data_0208EDA0
 	mov r3, r1
-	bl func_0207EEF4
+	bl ServerBrowserSortA
 	add sp, sp, #0x1c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0208ED9C
@@ -7132,7 +7132,7 @@ func_0208EDA4: @ 0x0208EDA4
 	mov r8, r1
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	ble .L_0208EF2C
 	mov r0, #0x80
@@ -7144,7 +7144,7 @@ func_0208EDA4: @ 0x0208EDA4
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
 	mov r1, r8
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	mov r6, r0
 	bl func_0208E3A8
 	ldrb r0, [r0, #0x15]
@@ -7227,7 +7227,7 @@ func_0208EDA4: @ 0x0208EDA4
 	add r8, r8, #1
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r8, r0
 	blt .L_0208EDE4
 .L_0208EF2C:
@@ -7236,7 +7236,7 @@ func_0208EDA4: @ 0x0208EDA4
 	beq .L_0208EF64
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	beq .L_0208EF64
 	bl func_0208E3A8
@@ -7244,14 +7244,14 @@ func_0208EDA4: @ 0x0208EDA4
 	ldr r0, [r0, #0xe4]
 	ldr r2, data_0208EFA0
 	mov r3, r1
-	bl func_0207EEF4
+	bl ServerBrowserSortA
 .L_0208EF64:
 	ldr r0, [sp, #4]
 	cmp r0, #0
 	beq .L_0208EF8C
 	bl func_0208E3A8
 	ldr r0, [r0, #0xe4]
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	moveq r0, #0
@@ -7305,13 +7305,13 @@ func_0208EFA8: @ 0x0208EFA8
 	str r5, [r0, #0x174]
 	str r5, [r0, #0x178]
 	mov r0, r6
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	ble .L_0208F060
 .L_0208F020:
 	mov r0, r6
 	mov r1, r5
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	mov r4, r0
 	bl func_0208FCB4
 	cmp r0, #0
@@ -7323,7 +7323,7 @@ func_0208EFA8: @ 0x0208EFA8
 .L_0208F04C:
 	mov r0, r6
 	add r5, r5, #1
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r5, r0
 	blt .L_0208F020
 .L_0208F060:
@@ -7339,13 +7339,13 @@ func_0208EFA8: @ 0x0208EFA8
 .L_0208F084:
 	mov r0, r6
 	mov r5, #0
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	ble .L_0208F114
 .L_0208F098:
 	mov r0, r6
 	mov r1, r5
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	mov r4, r0
 	bl func_0208E3A8
 	ldr r0, [r0, #0x1c]
@@ -7372,12 +7372,12 @@ func_0208EFA8: @ 0x0208EFA8
 .L_0208F100:
 	mov r0, r6
 	add r5, r5, #1
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r5, r0
 	blt .L_0208F098
 .L_0208F114:
 	mov r0, r6
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r5, r0
 	bge .L_0208F154
 	mov r0, #3
@@ -7387,7 +7387,7 @@ func_0208EFA8: @ 0x0208EFA8
 	str r1, [r0, #0x204]
 	bl func_0208E3A8
 	ldr r0, [r0, #0x204]
-	bl func_020939D4
+	bl DWCi_SBUpdateAsync
 	bl func_0208F604
 	add sp, sp, #4
 	cmp r0, #0
@@ -7408,13 +7408,13 @@ func_0208EFA8: @ 0x0208EFA8
 	bl func_0208EDA4
 	bl func_0208EC2C
 	mov r0, r6
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	beq .L_0208F1D0
 	mov r0, #0
 	mov r1, r0
-	bl func_02091BB0
-	bl func_02091D64
+	bl DWCi_SendResvCommand
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r4, r5, r6, r7, pc}
@@ -7438,14 +7438,14 @@ func_0208EFA8: @ 0x0208EFA8
 	pop {r4, r5, r6, r7, pc}
 .L_0208F1F8:
 	mov r0, r6
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	beq .L_0208F270
 	mov r4, #0
 .L_0208F20C:
 	mov r0, r6
 	mov r1, r4
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	mov r5, r0
 	bl SBServerGetPublicInetAddress
 	mov r7, r0
@@ -7466,17 +7466,17 @@ func_0208EFA8: @ 0x0208EFA8
 	mov r1, r5
 	bl ServerBrowserRemoveServer
 	mov r0, r6
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	bne .L_0208F20C
 .L_0208F270:
 	mov r0, r6
-	bl func_0207EF04
+	bl ServerBrowserCount
 	cmp r0, #0
 	beq .L_0208F374
 	mov r0, r6
 	mov r1, #0
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	ldr r1, data_0208F3C8
 	mov r2, #0
 	bl SBServerGetIntValueA
@@ -7497,8 +7497,8 @@ func_0208EFA8: @ 0x0208EFA8
 	ldrb r0, [r0, #0xd]
 	cmp r0, #0
 	beq .L_0208F340
-	bl func_0209139C
-	bl func_02091D64
+	bl DWCi_ChangeToClient
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	beq .L_0208F340
 	add sp, sp, #4
@@ -7506,8 +7506,8 @@ func_0208EFA8: @ 0x0208EFA8
 .L_0208F2F4:
 	bl func_0208E3A8
 	ldr r0, [r0, #0xf4]
-	bl func_02091768
-	bl func_02091D64
+	bl DWCi_CancelReservation
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r4, r5, r6, r7, pc}
@@ -7519,7 +7519,7 @@ func_0208EFA8: @ 0x0208EFA8
 	ldr r2, [r1, #0xf4]
 	mov r1, r0
 	bl DWCi_SendResvCommandToFriend
-	bl func_02091D64
+	bl DWCi_HandleMatchCommandError
 	add sp, sp, #4
 	cmp r0, #0
 	pop {r4, r5, r6, r7, pc}
@@ -7528,11 +7528,11 @@ func_0208EFA8: @ 0x0208EFA8
 	bl func_0208E394
 	mov r0, r6
 	mov r1, #0
-	bl func_0207EF14
+	bl ServerBrowserGetServer
 	mov r2, r0
 	mov r0, #0
 	mov r1, r0
-	bl func_0209367C
+	bl DWCi_NNStartupAsync
 	bl func_0208F4C0
 	add sp, sp, #4
 	cmp r0, #0
@@ -7621,7 +7621,7 @@ func_0208F3CC: @ 0x0208F3CC
 	beq .L_0208F464
 	ldr r1, data_0208F46C
 	add r1, r2, r1
-	bl func_020949A8
+	bl DWCi_StopMatching
 .L_0208F464:
 	mov r0, r4
 	pop {r4, pc}
@@ -7650,7 +7650,7 @@ func_0208F470: @ 0x0208F470
 	movs r0, #6
 	beq .L_0208F4B4
 	ldr r1, data_0208F4BC
-	bl func_020949A8
+	bl DWCi_StopMatching
 .L_0208F4B4:
 	mov r0, r4
 	pop {r4, pc}
@@ -7682,7 +7682,7 @@ func_0208F4C0: @ 0x0208F4C0
 .L_0208F504:
 	ldr r1, data_0208F518
 	add r1, r2, r1
-	bl func_020949A8
+	bl DWCi_StopMatching
 	mov r0, r4
 	pop {r4, pc}
 	.global data_0208F518
@@ -7754,7 +7754,7 @@ DWCi_HandleQR2Error: @ 0x0208F51C
 	ldr r1, data_0208F5FC
 	mov r0, r4
 	add r1, r5, r1
-	bl func_020949A8
+	bl DWCi_StopMatching
 	b .L_0208F5F0
 .L_0208F5E0:
 	ldr r1, data_0208F600
@@ -7824,7 +7824,7 @@ func_0208F604: @ 0x0208F604
 .L_0208F680:
 	ldr r1, data_0208F694
 	add r1, r2, r1
-	bl func_020949A8
+	bl DWCi_StopMatching
 	mov r0, r4
 	pop {r4, pc}
 	.global data_0208F694
@@ -7869,7 +7869,7 @@ func_0208F698: @ 0x0208F698
 .L_0208F6F4:
 	ldr r1, data_0208F708
 	add r1, r2, r1
-	bl func_020949A8
+	bl DWCi_StopMatching
 	mov r0, r4
 	pop {r4, pc}
 	.global data_0208F708
@@ -8020,8 +8020,8 @@ func_0208F70C: @ 0x0208F70C
 	ldr r1, [r1, #0xf4]
 	ldr r2, [r2, #0x24]
 	mov r0, r4
-	bl func_020933FC
-	bl func_02091D64
+	bl DWCi_SendMatchCommand
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #8
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
@@ -8109,8 +8109,8 @@ func_0208F70C: @ 0x0208F70C
 	beq .L_0208FA90
 	bl func_0208E3A8
 	ldr r0, [r0, #0x204]
-	bl func_02091768
-	bl func_02091D64
+	bl DWCi_CancelReservation
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #8
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
@@ -8139,8 +8139,8 @@ func_0208F70C: @ 0x0208F70C
 	ldr r1, [r1, #0xf4]
 	ldr r2, [r2, #0x24]
 	mov r0, r5
-	bl func_020933FC
-	bl func_02091D64
+	bl DWCi_SendMatchCommand
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #8
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
@@ -8784,8 +8784,8 @@ func_02090320: @ 0x02090320
 	mov r1, r6
 	mov r3, r2
 	str r4, [sp, #4]
-	bl func_020933FC
-	bl func_02091D64
+	bl DWCi_SendMatchCommand
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #0x10
 	movne r0, #0
@@ -8861,7 +8861,7 @@ DWCi_ProcessMatchSynTimeout: @ 0x020903A0
 	blo .L_02090498
 	bl func_0208E3A8
 	ldr r0, [r0, #0xf4]
-	bl func_02091480
+	bl DWCi_CancelPreConnectedClientProcess
 	cmp r0, #0
 	bne .L_02090618
 	add sp, sp, #4
@@ -9041,7 +9041,7 @@ func_0209062C: @ 0x0209062C
 	mov r0, r4
 	mov r1, r5
 	mov r3, #4
-	bl func_02096B44
+	bl DWCi_SendReliable
 	bl func_0208E3A8
 	mov r4, r0
 	bl OS_GetTick
@@ -9105,8 +9105,8 @@ func_0209071C: @ 0x0209071C
 	mov r0, r6
 	mov r2, r4
 	mov r3, r4
-	bl func_020933FC
-	bl func_02091D64
+	bl DWCi_SendMatchCommand
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #0x108
 	movne r0, #0
@@ -9189,7 +9189,7 @@ func_02090894: @ 0x02090894
 	ldrb r1, [r0, #0xd]
 	mov r0, r5
 	add r1, r1, #1
-	bl func_0209458C
+	bl DWCi_DeleteHostByProfileID
 	mov r0, #0
 	add sp, sp, #4
 	pop {r4, r5, pc}
@@ -9217,7 +9217,7 @@ func_02090910: @ 0x02090910
 	mov r0, #3
 	bl func_0208E394
 	mov r0, #0
-	bl func_020939D4
+	bl DWCi_SBUpdateAsync
 	mov r4, r0
 	bl func_0208F604
 	cmp r0, #0
@@ -9234,9 +9234,9 @@ func_02090910: @ 0x02090910
 	bl func_0208E3A8
 	ldr r0, [r0, #0x208]
 	mov r1, #0
-	bl func_02091BB0
+	bl DWCi_SendResvCommand
 	mov r4, r0
-	bl func_02091D64
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	beq .L_020909C8
 	mov r0, r4
@@ -9278,7 +9278,7 @@ func_02090A14: @ 0x02090A14
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 .L_02090A30:
-	bl func_02093D14
+	bl DWCi_ResetMatchParam
 	bl func_0208E3A8
 	ldrb r0, [r0, #0x15]
 	cmp r0, #2
@@ -9320,7 +9320,7 @@ func_02090A14: @ 0x02090A14
 	addne sp, sp, #8
 	popne {r4, r5, r6, pc}
 	mov r0, #0
-	bl func_020939D4
+	bl DWCi_SBUpdateAsync
 	bl func_0208F604
 	add sp, sp, #8
 	cmp r0, #0
@@ -9385,7 +9385,7 @@ func_02090B1C: @ 0x02090B1C
 	ldrh r3, [r3, #0xa4]
 	ldr r2, [r2, #0x24]
 	mov r0, #0xc
-	bl func_020933FC
+	bl DWCi_SendMatchCommand
 	mov r4, r0
 	bl func_0208E3A8
 	mov r1, #0
@@ -9410,7 +9410,7 @@ func_02090BF0: @ 0x02090BF0
 	cmp r0, #0
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
-	bl func_02093BD4
+	bl DWCi_CloseMatching
 	bl func_0208E3A8
 	ldr r0, [r0, #0x20c]
 	cmp r0, #0
@@ -9750,8 +9750,8 @@ func_02090D38: @ 0x02090D38
 	ldr r1, [r5, #0xf4]
 	ldr r2, [r2, #0x24]
 	mov r0, #8
-	bl func_020933FC
-	bl func_02091D64
+	bl DWCi_SendMatchCommand
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	addne sp, sp, #0x20
 	popne {r4, r5, r6, r7, r8, sb, sl, pc}
@@ -9824,8 +9824,8 @@ func_02090D38: @ 0x02090D38
 	ldr r1, [r7, #0xf4]
 	ldr r2, [r6, #0x24]
 	ldrh r3, [r5, #0xa4]
-	bl func_020933FC
-	bl func_02091D64
+	bl DWCi_SendMatchCommand
+	bl DWCi_HandleMatchCommandError
 	cmp r0, #0
 	beq .L_02091360
 	add sp, sp, #0x20
@@ -9879,7 +9879,7 @@ func_02090D38: @ 0x02090D38
 	cmp r0, #1
 	bne .L_020912D0
 .L_020912C8:
-	bl func_02093BD4
+	bl DWCi_CloseMatching
 	b .L_02091354
 .L_020912D0:
 	bl func_0208E3A8

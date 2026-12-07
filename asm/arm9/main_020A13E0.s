@@ -5,8 +5,8 @@
 	.section .main, "ax"
 
 
-	arm_func_start CPS_SocGetChar
-CPS_SocGetChar: @ 0x020A13E0
+	arm_func_start CPS_SocFlush
+CPS_SocFlush: @ 0x020A13E0
 	push {r4, lr}
 	ldr r0, data_020A142C
 	ldr r0, [r0, #4]
@@ -953,8 +953,8 @@ CPS_SocUse: @ 0x020A1FD8
 data_020A2008: @ 0x020A2008
 	.word 0x020CE4B8
 
-	arm_func_start CPS_SocPingMode
-CPS_SocPingMode: @ 0x020A200C
+	arm_func_start CPS_SocBind
+CPS_SocBind: @ 0x020A200C
 	push {r4, lr}
 	ldr r3, data_020A2070
 	ldr r3, [r3, #4]
@@ -5942,7 +5942,7 @@ SOCLi_ListenAcceptCallBack: @ 0x020A6074
 	mov r1, #0
 	ldrh r0, [r6, #0x10]
 	mov r2, r1
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 	bl CPS_TcpListen
 	mov r2, #0
 	add r0, sp, #0
@@ -6161,7 +6161,7 @@ SOCLi_BindCallBack: @ 0x020A6384
 	ldrh r0, [r7, #0x10]
 	ldrh r1, [r7, #0x12]
 	ldr r2, [r7, #0x14]
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 	mov r0, r5
 	str r0, [r6, #0xf8]
 	ldrsb r0, [r7, #0xc]
@@ -7135,7 +7135,7 @@ SOCLi_WriteCallBack: @ 0x020A7084
 	beq .L_020A70E0
 	ldrh r0, [r8, #0x24]
 	ldrh r1, [r8, #0x26]
-	bl CPS_SocPingMode
+	bl CPS_SocBind
 .L_020A70E0:
 	ldrsb r1, [r7, #0x73]
 	mov r0, #1

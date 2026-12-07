@@ -5004,7 +5004,7 @@ WifiData_PollReadUser: @ 0x02054324
 	moveq r1, #3
 	streq r1, [r0, #0x214]
 	add r0, r4, #8
-	bl func_02084DF8
+	bl DWC_ReportUserData
 	add r0, r4, #0x1000
 	ldr r0, [r0, #0x208]
 	cmp r0, #0
@@ -8473,7 +8473,7 @@ WifiComm_HandleDwcError: @ 0x02056FCC
 	str r0, [r5, #0xe18]
 	b .L_02057074
 .L_02057054:
-	bl func_02096DA0
+	bl DWC_ShutdownGHTTP
 	b .L_02057074
 .L_0205705C:
 	bl func_0208BD28
@@ -9813,7 +9813,7 @@ WifiComm_SetupTransport: @ 0x02058098
 	mov r1, r7
 	mov r2, r5
 	and r0, r6, #0xff
-	bl func_02096A78
+	bl DWC_SetRecvBuffer
 	mov r1, r4
 	and r0, r6, #0xff
 	bl DWC_SetRecvTimeoutTime
