@@ -147,7 +147,7 @@ SceneCasino2_Init: @ 0x02251154
 	ldr r0, [r0]
 	add r0, r0, #0x1c
 	bl SceneCasino2_LoadGfx
-	bl ov21_func_022521F0
+	bl Amida_BuildCellMaps
 	mov r0, #1
 	str r0, [sp]
 	ldr r1, ov21_data_022514A8
@@ -596,11 +596,11 @@ SceneCasino2_LoadGfx: @ 0x02251708
 .L_02251940:
 	ldr r0, [r8, #0x20]
 	mov r1, r7
-	bl ov21_func_02251E18
+	bl Amida_CreateRoomItems
 	ldr r0, [r8, #0x1c]
 	mov r1, r5
 	mov r2, r6
-	bl ov21_func_022519E0
+	bl Amida_CreatePlayer
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov21_data_02251960
 ov21_data_02251960: @ 0x02251960
@@ -686,8 +686,8 @@ ov21_data_022519D8: @ 0x022519D8
 ov21_data_022519DC: @ 0x022519DC
 	.word 0x02256F90
 
-	arm_func_start ov21_func_022519E0
-ov21_func_022519E0: @ 0x022519E0
+	arm_func_start Amida_CreatePlayer
+Amida_CreatePlayer: @ 0x022519E0
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x14
 	mov r6, r0
@@ -710,7 +710,7 @@ ov21_func_022519E0: @ 0x022519E0
 	str ip, [sp, #0xc]
 	ldr ip, [lr, #0x128]
 	str ip, [sp, #0x10]
-	bl ov21_func_02253A64
+	bl AmidaPlayer_Create
 	ldr r1, ov21_data_02251A54
 	ldr r1, [r1]
 	str r0, [r1, #0x18]
@@ -723,8 +723,8 @@ ov21_data_02251A50: @ 0x02251A50
 ov21_data_02251A54: @ 0x02251A54
 	.word 0x02256FC0
 
-	arm_func_start ov21_func_02251A58
-ov21_func_02251A58: @ 0x02251A58
+	arm_func_start Amida_CreateCoins
+Amida_CreateCoins: @ 0x02251A58
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r4, ov21_data_02251B14
@@ -760,7 +760,7 @@ ov21_func_02251A58: @ 0x02251A58
 	add r0, r7, r0, lsl #4
 	lsl r1, r1, #3
 	str r8, [sp, #4]
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, ov21_data_02251B14
 	ldr r1, [r1]
 	add r1, r1, sl, lsl #2
@@ -878,7 +878,7 @@ Amida_BuildRandomLayout: @ 0x02251B1C
 	add r2, r2, r2, lsl #1
 	add r2, sb, r2
 	ldrb r2, [sl, r2]
-	bl ov21_func_02251D14
+	bl Amida_SetCell
 	add sl, sl, #1
 	cmp sl, #3
 	blt .L_02251C60
@@ -931,8 +931,8 @@ ov21_data_02251D0C: @ 0x02251D0C
 ov21_data_02251D10: @ 0x02251D10
 	.word 0x02256FC0
 
-	arm_func_start ov21_func_02251D14
-ov21_func_02251D14: @ 0x02251D14
+	arm_func_start Amida_SetCell
+Amida_SetCell: @ 0x02251D14
 	push {r3, r4, r5, r6, r7, lr}
 	cmp r2, #0xf
 	addls pc, pc, r2, lsl #2
@@ -1026,8 +1026,8 @@ ov21_func_02251D14: @ 0x02251D14
 ov21_data_02251E14: @ 0x02251E14
 	.word 0x02256FC0
 
-	arm_func_start ov21_func_02251E18
-ov21_func_02251E18: @ 0x02251E18
+	arm_func_start Amida_CreateRoomItems
+Amida_CreateRoomItems: @ 0x02251E18
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	ldr r2, ov21_data_022521E4
@@ -1120,7 +1120,7 @@ ov21_func_02251E18: @ 0x02251E18
 	lsr r1, r1, #0x10
 	add r1, r1, #1
 	mov r3, sb
-	bl ov21_func_02251A58
+	bl Amida_CreateCoins
 	add r5, r5, r0
 	b .L_022521C8
 .L_02251F6C:
@@ -1130,7 +1130,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0x80
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf0]
@@ -1143,7 +1143,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0xb0
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf0]
@@ -1156,7 +1156,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0x78
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf0]
@@ -1196,7 +1196,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0x78
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf4]
@@ -1208,7 +1208,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0x78
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf4]
@@ -1220,7 +1220,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0x78
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf4]
@@ -1232,7 +1232,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0x78
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf4]
@@ -1240,7 +1240,7 @@ ov21_func_02251E18: @ 0x02251E18
 	add r0, r1, r5, lsl #2
 	ldr r0, [r0, #0xf4]
 	ldr r1, [r1, #0x30]
-	bl ov21_func_022564A8
+	bl AmidaItem_SetMap
 	b .L_02252150
 .L_02252114:
 	mov r0, #8
@@ -1249,7 +1249,7 @@ ov21_func_02251E18: @ 0x02251E18
 	mov r1, #0x78
 	mov r2, sb
 	mov r3, r8
-	bl ov21_func_02255FBC
+	bl AmidaItem_Create
 	ldr r1, [r4]
 	add r1, r1, r5, lsl #2
 	str r0, [r1, #0xf4]
@@ -1257,13 +1257,13 @@ ov21_func_02251E18: @ 0x02251E18
 	add r0, r1, r5, lsl #2
 	ldr r0, [r0, #0xf4]
 	ldr r1, [r1, #0x30]
-	bl ov21_func_022564A8
+	bl AmidaItem_SetMap
 .L_02252150:
 	ldr r0, [r4]
 	add r1, r0, r5, lsl #2
 	ldr r0, [r1, #0xf0]
 	ldr r1, [r1, #0xf4]
-	bl ov21_func_02256448
+	bl AmidaItem_SetBlockContents
 	ldr r0, [r4]
 	add r5, r5, #2
 	ldr r0, [r0, #0x30]
@@ -1307,8 +1307,8 @@ ov21_data_022521E8: @ 0x022521E8
 ov21_data_022521EC: @ 0x022521EC
 	.word 0x0000E020
 
-	arm_func_start ov21_func_022521F0
-ov21_func_022521F0: @ 0x022521F0
+	arm_func_start Amida_BuildCellMaps
+Amida_BuildCellMaps: @ 0x022521F0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	mov r0, #0
@@ -1538,7 +1538,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253DFC
+	bl AmidaPlayer_StartIntro
 	ldr r0, ov21_data_02252960
 	mov r1, #2
 	ldr r0, [r0]
@@ -1549,7 +1549,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253E3C
+	bl AmidaPlayer_IsWaitingForPipe
 	cmp r0, #0
 	beq .L_02252844
 	ldr r0, ov21_data_0225295C
@@ -1585,7 +1585,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253E58
+	bl AmidaPlayer_IsEnteringPipe
 	cmp r0, #0
 	beq .L_02252844
 	ldr r0, ov21_data_02252970
@@ -1622,7 +1622,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253E74
+	bl AmidaPlayer_IsFollowingPath
 	cmp r0, #0
 	beq .L_02252844
 	ldr r0, ov21_data_02252960
@@ -1636,7 +1636,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253EC8
+	bl AmidaPlayer_GetMapSel
 	cmp r0, #0
 	bne .L_02252844
 	ldr r2, ov21_data_02252960
@@ -1690,7 +1690,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, ov21_data_02252960
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253ED0
+	bl AmidaPlayer_IsFinished
 	cmp r0, #0
 	beq .L_02252844
 	ldr r0, ov21_data_02252960
@@ -1881,7 +1881,7 @@ Amida_UpdateObjects: @ 0x02252990
 	ldr r0, ov21_data_02252A78
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_022540AC
+	bl AmidaPlayer_Update
 	cmp r4, #1
 	bne .L_022529DC
 	ldr r5, ov21_data_02252A78
@@ -1892,7 +1892,7 @@ Amida_UpdateObjects: @ 0x02252990
 	ldr r0, [r0, #0xf0]
 	cmp r0, #0
 	beq .L_022529D0
-	bl ov21_func_02256720
+	bl AmidaItem_Update
 .L_022529D0:
 	add r6, r6, #1
 	cmp r6, #0xc
@@ -1901,7 +1901,7 @@ Amida_UpdateObjects: @ 0x02252990
 	ldr r0, ov21_data_02252A78
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253EC8
+	bl AmidaPlayer_GetMapSel
 	cmp r0, #0
 	bne .L_02252A68
 	ldr r5, ov21_data_02252A78
@@ -1913,7 +1913,7 @@ Amida_UpdateObjects: @ 0x02252990
 	cmp r1, #0
 	beq .L_02252A18
 	ldr r0, [r2, #0x18]
-	bl ov21_func_02255DB0
+	bl Amida_CheckItemTouch
 .L_02252A18:
 	add r6, r6, #1
 	cmp r6, #0xc
@@ -1921,7 +1921,7 @@ Amida_UpdateObjects: @ 0x02252990
 	ldr r0, ov21_data_02252A78
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02253E90
+	bl AmidaPlayer_TakeFallStart
 	cmp r0, #0
 	beq .L_02252A68
 	ldr r5, ov21_data_02252A78
@@ -1932,7 +1932,7 @@ Amida_UpdateObjects: @ 0x02252990
 	ldr r0, [r0, #0xf0]
 	cmp r0, #0
 	beq .L_02252A5C
-	bl ov21_func_02256508
+	bl AmidaItem_StopAnim
 .L_02252A5C:
 	add r6, r6, #1
 	cmp r6, #0xc
@@ -2809,7 +2809,7 @@ Amida_DrawSprites: @ 0x02253568
 	mov r1, #1
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02255960
+	bl AmidaPlayer_Draw
 	ldr r4, ov21_data_022536AC
 	ldr r2, [r4]
 	ldr r0, [r2, #0x128]
@@ -2826,7 +2826,7 @@ Amida_DrawSprites: @ 0x02253568
 	ldr r0, [r0, #0xf0]
 	cmp r0, #0
 	beq .L_02253600
-	bl ov21_func_022569D0
+	bl AmidaItem_Draw
 .L_02253600:
 	add r5, r5, #1
 	cmp r5, #0xc
@@ -2861,7 +2861,7 @@ Amida_DrawSprites: @ 0x02253568
 	ldr r0, [r0, #0xf0]
 	cmp r0, #0
 	beq .L_0225367C
-	bl ov21_func_022569D0
+	bl AmidaItem_Draw
 .L_0225367C:
 	add r5, r5, #1
 	cmp r5, #0xc
@@ -2870,7 +2870,7 @@ Amida_DrawSprites: @ 0x02253568
 	mov r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02255960
+	bl AmidaPlayer_Draw
 .L_0225369C:
 	bl Sprite_WriteOamAllLists
 	pop {r3, r4, r5, pc}
@@ -3144,7 +3144,7 @@ SceneCasino2_Exit: @ 0x02253818
 	ldr r0, ov21_data_02253A54
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl ov21_func_02255D9C
+	bl AmidaPlayer_Delete
 	ldr r0, ov21_data_02253A54
 	ldr r0, [r0]
 	bl Mem_FreeThunk
@@ -3177,8 +3177,8 @@ ov21_data_02253A5C: @ 0x02253A5C
 ov21_data_02253A60: @ 0x02253A60
 	.word 0x0219CEA0
 
-	arm_func_start ov21_func_02253A64
-ov21_func_02253A64: @ 0x02253A64
+	arm_func_start AmidaPlayer_Create
+AmidaPlayer_Create: @ 0x02253A64
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r8, r0
@@ -3350,7 +3350,7 @@ ov21_func_02253A64: @ 0x02253A64
 	sub r2, r5, #0xc
 	mov r3, #6
 	str r5, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	mov r1, #0
 	strb r1, [r4, #0x8c]
 	strh r1, [r4, #0x8e]
@@ -3375,15 +3375,15 @@ ov21_func_02253A64: @ 0x02253A64
 ov21_data_02253D60: @ 0x02253D60
 	.word 0x0219C980
 
-	arm_func_start ov21_func_02253D64
-ov21_func_02253D64: @ 0x02253D64
+	arm_func_start AmidaPlayer_PressButton
+AmidaPlayer_PressButton: @ 0x02253D64
 	add r0, r0, r1, lsl #2
 	mov r1, #1
 	str r1, [r0, #0x6c]
 	bx lr
 
-	arm_func_start ov21_func_02253D74
-ov21_func_02253D74: @ 0x02253D74
+	arm_func_start AmidaPlayer_UpdateButtonCounts
+AmidaPlayer_UpdateButtonCounts: @ 0x02253D74
 	push {r3, lr}
 	mov lr, #0
 	mov r3, lr
@@ -3410,8 +3410,8 @@ ov21_func_02253D74: @ 0x02253D74
 	blt .L_02253D84
 	pop {r3, pc}
 
-	arm_func_start ov21_func_02253DCC
-ov21_func_02253DCC: @ 0x02253DCC
+	arm_func_start AmidaPlayer_StartAnim
+AmidaPlayer_StartAnim: @ 0x02253DCC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x38]
@@ -3425,14 +3425,14 @@ ov21_func_02253DCC: @ 0x02253DCC
 	bl Sprite_StartAnim
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov21_func_02253DFC
-ov21_func_02253DFC: @ 0x02253DFC
+	arm_func_start AmidaPlayer_StartIntro
+AmidaPlayer_StartIntro: @ 0x02253DFC
 	push {r4, lr}
 	mov r4, r0
 	mov r2, #0x28
 	mov r1, #2
 	strb r2, [r4, #0x8c]
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	mov r1, #1
 	strb r1, [r4, #0x94]
 	ldr r0, ov21_data_02253E2C
@@ -3441,7 +3441,7 @@ ov21_func_02253DFC: @ 0x02253DFC
 	pop {r4, pc}
 	.global ov21_data_02253E2C
 ov21_data_02253E2C: @ 0x02253E2C
-	.word ov21_func_02254104
+	.word AmidaPlayer_StateRunIn
 
 	arm_func_start Amida_SetChosenPipe
 Amida_SetChosenPipe: @ 0x02253E30
@@ -3449,8 +3449,8 @@ Amida_SetChosenPipe: @ 0x02253E30
 	str r2, [r0, #0x2c]
 	bx lr
 
-	arm_func_start ov21_func_02253E3C
-ov21_func_02253E3C: @ 0x02253E3C
+	arm_func_start AmidaPlayer_IsWaitingForPipe
+AmidaPlayer_IsWaitingForPipe: @ 0x02253E3C
 	ldr r1, [r0]
 	ldr r0, ov21_data_02253E54
 	cmp r1, r0
@@ -3459,10 +3459,10 @@ ov21_func_02253E3C: @ 0x02253E3C
 	bx lr
 	.global ov21_data_02253E54
 ov21_data_02253E54: @ 0x02253E54
-	.word ov21_func_02254208
+	.word AmidaPlayer_StateWaitPipe
 
-	arm_func_start ov21_func_02253E58
-ov21_func_02253E58: @ 0x02253E58
+	arm_func_start AmidaPlayer_IsEnteringPipe
+AmidaPlayer_IsEnteringPipe: @ 0x02253E58
 	ldr r1, [r0]
 	ldr r0, ov21_data_02253E70
 	cmp r1, r0
@@ -3471,10 +3471,10 @@ ov21_func_02253E58: @ 0x02253E58
 	bx lr
 	.global ov21_data_02253E70
 ov21_data_02253E70: @ 0x02253E70
-	.word ov21_func_022544C0
+	.word AmidaPlayer_StateEnterPipe
 
-	arm_func_start ov21_func_02253E74
-ov21_func_02253E74: @ 0x02253E74
+	arm_func_start AmidaPlayer_IsFollowingPath
+AmidaPlayer_IsFollowingPath: @ 0x02253E74
 	ldr r1, [r0]
 	ldr r0, ov21_data_02253E8C
 	cmp r1, r0
@@ -3483,10 +3483,10 @@ ov21_func_02253E74: @ 0x02253E74
 	bx lr
 	.global ov21_data_02253E8C
 ov21_data_02253E8C: @ 0x02253E8C
-	.word ov21_func_02254518
+	.word AmidaPlayer_StateFollowPath
 
-	arm_func_start ov21_func_02253E90
-ov21_func_02253E90: @ 0x02253E90
+	arm_func_start AmidaPlayer_TakeFallStart
+AmidaPlayer_TakeFallStart: @ 0x02253E90
 	ldr r1, [r0, #0x34]
 	cmp r1, #0
 	movne r0, #0
@@ -3502,22 +3502,22 @@ ov21_func_02253E90: @ 0x02253E90
 	bx lr
 	.global ov21_data_02253EC4
 ov21_data_02253EC4: @ 0x02253EC4
-	.word ov21_func_02254970
+	.word AmidaPlayer_StateFallPause
 
-	arm_func_start ov21_func_02253EC8
-ov21_func_02253EC8: @ 0x02253EC8
+	arm_func_start AmidaPlayer_GetMapSel
+AmidaPlayer_GetMapSel: @ 0x02253EC8
 	ldr r0, [r0, #0x5c]
 	bx lr
 
-	arm_func_start ov21_func_02253ED0
-ov21_func_02253ED0: @ 0x02253ED0
+	arm_func_start AmidaPlayer_IsFinished
+AmidaPlayer_IsFinished: @ 0x02253ED0
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xbc]
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
-	bl ov21_func_022564E4
+	bl AmidaItem_IsIdle
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -3561,25 +3561,25 @@ Amida_CalcCoinPrize: @ 0x02253F44
 	mul r0, r3, r0
 	bx lr
 
-	arm_func_start ov21_func_02253F64
-ov21_func_02253F64: @ 0x02253F64
+	arm_func_start AmidaPlayer_GetHitbox
+AmidaPlayer_GetHitbox: @ 0x02253F64
 	add r0, r0, #8
 	bx lr
 
-	arm_func_start ov21_func_02253F6C
-ov21_func_02253F6C: @ 0x02253F6C
+	arm_func_start AmidaPlayer_SetPrizeItem
+AmidaPlayer_SetPrizeItem: @ 0x02253F6C
 	str r1, [r0, #0xbc]
 	bx lr
 
-	arm_func_start ov21_func_02253F74
-ov21_func_02253F74: @ 0x02253F74
+	arm_func_start AmidaPlayer_AddCoin
+AmidaPlayer_AddCoin: @ 0x02253F74
 	ldrsb r1, [r0, #0xc0]
 	add r1, r1, #1
 	strb r1, [r0, #0xc0]
 	bx lr
 
-	arm_func_start ov21_func_02253F84
-ov21_func_02253F84: @ 0x02253F84
+	arm_func_start AmidaPlayer_OnTouchKind3
+AmidaPlayer_OnTouchKind3: @ 0x02253F84
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -3595,7 +3595,7 @@ ov21_func_02253F84: @ 0x02253F84
 	strb r1, [r4, #4]
 	strb r1, [r4, #0x30]
 	mov r1, #6
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	ldr r1, [r4, #0x3c]
 	mov r2, #0
 	ldr r0, ov21_data_02253FE8
@@ -3607,13 +3607,13 @@ ov21_func_02253F84: @ 0x02253F84
 	pop {r4, pc}
 	.global ov21_data_02253FE8
 ov21_data_02253FE8: @ 0x02253FE8
-	.word ov21_func_02254970
+	.word AmidaPlayer_StateFallPause
 	.global ov21_data_02253FEC
 ov21_data_02253FEC: @ 0x02253FEC
-	.word ov21_func_022549A8
+	.word AmidaPlayer_StateFall
 
-	arm_func_start ov21_func_02253FF0
-ov21_func_02253FF0: @ 0x02253FF0
+	arm_func_start AmidaPlayer_OnTouchKind7
+AmidaPlayer_OnTouchKind7: @ 0x02253FF0
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -3621,7 +3621,7 @@ ov21_func_02253FF0: @ 0x02253FF0
 	cmp r2, r1
 	popeq {r4, pc}
 	mov r1, #0xa
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	mov r0, #2
 	ldr r1, ov21_data_0225402C
 	strb r0, [r4, #0x30]
@@ -3631,10 +3631,10 @@ ov21_func_02253FF0: @ 0x02253FF0
 	pop {r4, pc}
 	.global ov21_data_0225402C
 ov21_data_0225402C: @ 0x0225402C
-	.word ov21_func_0225494C
+	.word AmidaPlayer_StateWaitSubAnim
 
-	arm_func_start ov21_func_02254030
-ov21_func_02254030: @ 0x02254030
+	arm_func_start AmidaPlayer_OnTouchKind8
+AmidaPlayer_OnTouchKind8: @ 0x02254030
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -3650,7 +3650,7 @@ ov21_func_02254030: @ 0x02254030
 	strb r1, [r4, #4]
 	strb r1, [r4, #0x30]
 	mov r1, #6
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	ldr r1, [r4, #0x3c]
 	mov r2, #0
 	ldr r0, ov21_data_02254094
@@ -3662,20 +3662,20 @@ ov21_func_02254030: @ 0x02254030
 	pop {r4, pc}
 	.global ov21_data_02254094
 ov21_data_02254094: @ 0x02254094
-	.word ov21_func_02254970
+	.word AmidaPlayer_StateFallPause
 	.global ov21_data_02254098
 ov21_data_02254098: @ 0x02254098
-	.word ov21_func_022549A8
+	.word AmidaPlayer_StateFall
 
-	arm_func_start ov21_func_0225409C
-ov21_func_0225409C: @ 0x0225409C
+	arm_func_start AmidaPlayer_CountBlockHit
+AmidaPlayer_CountBlockHit: @ 0x0225409C
 	ldrsb r1, [r0, #4]
 	add r1, r1, #1
 	strb r1, [r0, #4]
 	bx lr
 
-	arm_func_start ov21_func_022540AC
-ov21_func_022540AC: @ 0x022540AC
+	arm_func_start AmidaPlayer_Update
+AmidaPlayer_Update: @ 0x022540AC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r1, [r5]
@@ -3686,7 +3686,7 @@ ov21_func_022540AC: @ 0x022540AC
 	mov r4, r0
 .L_022540CC:
 	mov r0, r5
-	bl ov21_func_02253D74
+	bl AmidaPlayer_UpdateButtonCounts
 	ldr r1, [r5]
 	ldr r0, ov21_data_022540FC
 	cmp r1, r0
@@ -3694,19 +3694,19 @@ ov21_func_022540AC: @ 0x022540AC
 	cmpne r1, r0
 	beq .L_022540F4
 	mov r0, r5
-	bl ov21_func_02254A08
+	bl AmidaPlayer_UpdatePhysics
 .L_022540F4:
 	mov r0, r4
 	pop {r3, r4, r5, pc}
 	.global ov21_data_022540FC
 ov21_data_022540FC: @ 0x022540FC
-	.word ov21_func_02254518
+	.word AmidaPlayer_StateFollowPath
 	.global ov21_data_02254100
 ov21_data_02254100: @ 0x02254100
-	.word ov21_func_022544C0
+	.word AmidaPlayer_StateEnterPipe
 
-	arm_func_start ov21_func_02254104
-ov21_func_02254104: @ 0x02254104
+	arm_func_start AmidaPlayer_StateRunIn
+AmidaPlayer_StateRunIn: @ 0x02254104
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -3722,25 +3722,25 @@ ov21_func_02254104: @ 0x02254104
 	mov r0, r4
 	beq .L_02254150
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldr r1, ov21_data_0225416C
 	mov r0, #1
 	str r1, [r4]
 	pop {r4, pc}
 .L_02254150:
 	mov r1, #1
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	mov r0, r4
 	mov r1, #4
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	mov r0, #0
 	pop {r4, pc}
 	.global ov21_data_0225416C
 ov21_data_0225416C: @ 0x0225416C
-	.word ov21_func_02254170
+	.word AmidaPlayer_StateBrake
 
-	arm_func_start ov21_func_02254170
-ov21_func_02254170: @ 0x02254170
+	arm_func_start AmidaPlayer_StateBrake
+AmidaPlayer_StateBrake: @ 0x02254170
 	push {r4, lr}
 	mov r4, r0
 	ldrsb r1, [r4, #0x97]
@@ -3750,7 +3750,7 @@ ov21_func_02254170: @ 0x02254170
 	movne r0, #0
 	popne {r4, pc}
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	mov r1, #0xd
 	ldr r0, ov21_data_022541B0
 	strb r1, [r4, #4]
@@ -3759,17 +3759,17 @@ ov21_func_02254170: @ 0x02254170
 	pop {r4, pc}
 	.global ov21_data_022541B0
 ov21_data_022541B0: @ 0x022541B0
-	.word ov21_func_022541B4
+	.word AmidaPlayer_StateTurnLeft
 
-	arm_func_start ov21_func_022541B4
-ov21_func_022541B4: @ 0x022541B4
+	arm_func_start AmidaPlayer_StateTurnLeft
+AmidaPlayer_StateTurnLeft: @ 0x022541B4
 	push {r4, lr}
 	mov r4, r0
 	ldrsb r1, [r4, #4]
 	cmp r1, #0
 	ble .L_022541E0
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldrsb r0, [r4, #4]
 	sub r0, r0, #1
 	strb r0, [r4, #4]
@@ -3787,10 +3787,10 @@ ov21_func_022541B4: @ 0x022541B4
 	pop {r4, pc}
 	.global ov21_data_02254204
 ov21_data_02254204: @ 0x02254204
-	.word ov21_func_02254208
+	.word AmidaPlayer_StateWaitPipe
 
-	arm_func_start ov21_func_02254208
-ov21_func_02254208: @ 0x02254208
+	arm_func_start AmidaPlayer_StateWaitPipe
+AmidaPlayer_StateWaitPipe: @ 0x02254208
 	ldrsb r2, [r0, #0x28]
 	mvn r1, #0
 	cmp r2, r1
@@ -3802,13 +3802,13 @@ ov21_func_02254208: @ 0x02254208
 	bx lr
 	.global ov21_data_0225422C
 ov21_data_0225422C: @ 0x0225422C
-	.word ov21_func_02254230
+	.word AmidaPlayer_StateWalkToPipe
 
-	arm_func_start ov21_func_02254230
-ov21_func_02254230: @ 0x02254230
+	arm_func_start AmidaPlayer_StateWalkToPipe
+AmidaPlayer_StateWalkToPipe: @ 0x02254230
 	push {r4, lr}
 	mov r4, r0
-	bl ov21_func_022544A0
+	bl AmidaPlayer_IsNearPipe
 	cmp r0, #0
 	beq .L_02254254
 	ldr r1, ov21_data_022542BC
@@ -3818,7 +3818,7 @@ ov21_func_02254230: @ 0x02254230
 .L_02254254:
 	mov r0, r4
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldrsb r1, [r4, #0x9e]
 	cmp r1, #0
 	bne .L_02254288
@@ -3840,22 +3840,22 @@ ov21_func_02254230: @ 0x02254230
 	blt .L_022542B4
 	mov r0, r4
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 .L_022542B4:
 	mov r0, #0
 	pop {r4, pc}
 	.global ov21_data_022542BC
 ov21_data_022542BC: @ 0x022542BC
-	.word ov21_func_022543FC
+	.word AmidaPlayer_StateStopAtPipe
 	.global ov21_data_022542C0
 ov21_data_022542C0: @ 0x022542C0
-	.word ov21_func_022542C4
+	.word AmidaPlayer_StateWalkLeft
 
-	arm_func_start ov21_func_022542C4
-ov21_func_022542C4: @ 0x022542C4
+	arm_func_start AmidaPlayer_StateWalkLeft
+AmidaPlayer_StateWalkLeft: @ 0x022542C4
 	push {r4, lr}
 	mov r4, r0
-	bl ov21_func_022544A0
+	bl AmidaPlayer_IsNearPipe
 	cmp r0, #0
 	beq .L_022542E8
 	ldr r1, ov21_data_02254374
@@ -3865,7 +3865,7 @@ ov21_func_022542C4: @ 0x022542C4
 .L_022542E8:
 	mov r0, r4
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldr r2, [r4, #0x20]
 	ldr r1, [r4, #0x10]
 	ldr r0, [r4, #0x18]
@@ -3893,23 +3893,23 @@ ov21_func_022542C4: @ 0x022542C4
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldr r1, ov21_data_02254378
 	mov r0, #1
 	str r1, [r4]
 	pop {r4, pc}
 	.global ov21_data_02254374
 ov21_data_02254374: @ 0x02254374
-	.word ov21_func_022543FC
+	.word AmidaPlayer_StateStopAtPipe
 	.global ov21_data_02254378
 ov21_data_02254378: @ 0x02254378
-	.word ov21_func_0225437C
+	.word AmidaPlayer_StateJumpLeft
 
-	arm_func_start ov21_func_0225437C
-ov21_func_0225437C: @ 0x0225437C
+	arm_func_start AmidaPlayer_StateJumpLeft
+AmidaPlayer_StateJumpLeft: @ 0x0225437C
 	push {r4, lr}
 	mov r4, r0
-	bl ov21_func_022544A0
+	bl AmidaPlayer_IsNearPipe
 	cmp r0, #0
 	beq .L_022543A0
 	ldr r1, ov21_data_022543F4
@@ -3919,7 +3919,7 @@ ov21_func_0225437C: @ 0x0225437C
 .L_022543A0:
 	mov r0, r4
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldrsb r1, [r4, #0x9e]
 	mvn r0, #0
 	cmp r1, r0
@@ -3929,7 +3929,7 @@ ov21_func_0225437C: @ 0x0225437C
 	ble .L_022543D4
 	mov r0, r4
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 .L_022543D4:
 	ldrsb r0, [r4, #0x9e]
 	cmp r0, #0
@@ -3941,13 +3941,13 @@ ov21_func_0225437C: @ 0x0225437C
 	pop {r4, pc}
 	.global ov21_data_022543F4
 ov21_data_022543F4: @ 0x022543F4
-	.word ov21_func_022543FC
+	.word AmidaPlayer_StateStopAtPipe
 	.global ov21_data_022543F8
 ov21_data_022543F8: @ 0x022543F8
-	.word ov21_func_022542C4
+	.word AmidaPlayer_StateWalkLeft
 
-	arm_func_start ov21_func_022543FC
-ov21_func_022543FC: @ 0x022543FC
+	arm_func_start AmidaPlayer_StateStopAtPipe
+AmidaPlayer_StateStopAtPipe: @ 0x022543FC
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldrsb r1, [r4, #0x28]
@@ -3958,14 +3958,14 @@ ov21_func_022543FC: @ 0x022543FC
 	cmp r2, r1
 	ble .L_0225442C
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	b .L_02254440
 .L_0225442C:
 	sub r1, r5, #0xc
 	cmp r2, r1
 	bge .L_02254440
 	mov r1, #1
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 .L_02254440:
 	ldr r1, [r4, #0xc]
 	add r0, r5, #4
@@ -3993,10 +3993,10 @@ ov21_func_022543FC: @ 0x022543FC
 	pop {r3, r4, r5, pc}
 	.global ov21_data_0225449C
 ov21_data_0225449C: @ 0x0225449C
-	.word ov21_func_022544C0
+	.word AmidaPlayer_StateEnterPipe
 
-	arm_func_start ov21_func_022544A0
-ov21_func_022544A0: @ 0x022544A0
+	arm_func_start AmidaPlayer_IsNearPipe
+AmidaPlayer_IsNearPipe: @ 0x022544A0
 	ldrsb r1, [r0, #0x28]
 	ldr r2, [r0, #0xc]
 	lsl r0, r1, #3
@@ -4006,8 +4006,8 @@ ov21_func_022544A0: @ 0x022544A0
 	movge r0, #0
 	bx lr
 
-	arm_func_start ov21_func_022544C0
-ov21_func_022544C0: @ 0x022544C0
+	arm_func_start AmidaPlayer_StateEnterPipe
+AmidaPlayer_StateEnterPipe: @ 0x022544C0
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x10]
@@ -4017,7 +4017,7 @@ ov21_func_022544C0: @ 0x022544C0
 	movle r0, #0
 	pople {r4, pc}
 	mov r1, #6
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	mov r0, #1
 	str r0, [r4, #0x60]
 	ldr r1, [r4, #0x38]
@@ -4031,18 +4031,18 @@ ov21_func_022544C0: @ 0x022544C0
 	pop {r4, pc}
 	.global ov21_data_02254514
 ov21_data_02254514: @ 0x02254514
-	.word ov21_func_02254518
+	.word AmidaPlayer_StateFollowPath
 
-	arm_func_start ov21_func_02254518
-ov21_func_02254518: @ 0x02254518
+	arm_func_start AmidaPlayer_StateFollowPath
+AmidaPlayer_StateFollowPath: @ 0x02254518
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x5c]
 	cmp r1, #0
 	beq .L_022545A8
-	bl ov21_func_02255560
+	bl AmidaPlayer_MoveAlongPath
 	mov r0, r4
-	bl ov21_func_022558D8
+	bl AmidaPlayer_UpdateRotation
 	ldr r0, [r4, #0x10]
 	cmp r0, #0x280
 	ble .L_022545A8
@@ -4064,7 +4064,7 @@ ov21_func_02254518: @ 0x02254518
 	lsl r2, r1, #3
 	mov r1, #4
 	str r2, [r4, #0xc]
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	mov r0, #1
 	strb r0, [r4, #0x94]
 	ldr r1, ov21_data_022545B0
@@ -4076,10 +4076,10 @@ ov21_func_02254518: @ 0x02254518
 	pop {r4, pc}
 	.global ov21_data_022545B0
 ov21_data_022545B0: @ 0x022545B0
-	.word ov21_func_022545B4
+	.word AmidaPlayer_StateExitPipe
 
-	arm_func_start ov21_func_022545B4
-ov21_func_022545B4: @ 0x022545B4
+	arm_func_start AmidaPlayer_StateExitPipe
+AmidaPlayer_StateExitPipe: @ 0x022545B4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x10]
@@ -4111,10 +4111,10 @@ ov21_func_022545B4: @ 0x022545B4
 	pop {r4, pc}
 	.global ov21_data_02254624
 ov21_data_02254624: @ 0x02254624
-	.word ov21_func_02254628
+	.word AmidaPlayer_StateLand
 
-	arm_func_start ov21_func_02254628
-ov21_func_02254628: @ 0x02254628
+	arm_func_start AmidaPlayer_StateLand
+AmidaPlayer_StateLand: @ 0x02254628
 	ldrsb r1, [r0, #0x9e]
 	cmp r1, #0
 	bne .L_02254668
@@ -4137,14 +4137,14 @@ ov21_func_02254628: @ 0x02254628
 	bx lr
 	.global ov21_data_02254670
 ov21_data_02254670: @ 0x02254670
-	.word ov21_func_02254674
+	.word AmidaPlayer_StateStepRight
 
-	arm_func_start ov21_func_02254674
-ov21_func_02254674: @ 0x02254674
+	arm_func_start AmidaPlayer_StateStepRight
+AmidaPlayer_StateStepRight: @ 0x02254674
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #1
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldrsb r0, [r4, #0x9e]
 	cmp r0, #1
 	movne r0, #0
@@ -4155,14 +4155,14 @@ ov21_func_02254674: @ 0x02254674
 	pop {r4, pc}
 	.global ov21_data_022546A4
 ov21_data_022546A4: @ 0x022546A4
-	.word ov21_func_022546A8
+	.word AmidaPlayer_StateStepLeft
 
-	arm_func_start ov21_func_022546A8
-ov21_func_022546A8: @ 0x022546A8
+	arm_func_start AmidaPlayer_StateStepLeft
+AmidaPlayer_StateStepLeft: @ 0x022546A8
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldrsb r0, [r4, #0x9e]
 	cmp r0, #0
 	movne r0, #0
@@ -4173,10 +4173,10 @@ ov21_func_022546A8: @ 0x022546A8
 	pop {r4, pc}
 	.global ov21_data_022546D8
 ov21_data_022546D8: @ 0x022546D8
-	.word ov21_func_022546DC
+	.word AmidaPlayer_StateReturn
 
-	arm_func_start ov21_func_022546DC
-ov21_func_022546DC: @ 0x022546DC
+	arm_func_start AmidaPlayer_StateReturn
+AmidaPlayer_StateReturn: @ 0x022546DC
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0xa0]
@@ -4188,31 +4188,31 @@ ov21_func_022546DC: @ 0x022546DC
 	cmp r1, #0
 	bne .L_0225471C
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldr r1, ov21_data_02254738
 	mov r0, #1
 	str r1, [r4]
 	pop {r4, pc}
 .L_0225471C:
 	mov r1, #1
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	b .L_02254730
 .L_02254728:
 	mov r1, #0
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 .L_02254730:
 	mov r0, #0
 	pop {r4, pc}
 	.global ov21_data_02254738
 ov21_data_02254738: @ 0x02254738
-	.word ov21_func_0225473C
+	.word AmidaPlayer_StateJumpForItem
 
-	arm_func_start ov21_func_0225473C
-ov21_func_0225473C: @ 0x0225473C
+	arm_func_start AmidaPlayer_StateJumpForItem
+AmidaPlayer_StateJumpForItem: @ 0x0225473C
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	ldr r0, [r4, #0xbc]
 	cmp r0, #0
 	moveq r0, #0
@@ -4269,19 +4269,19 @@ ov21_func_0225473C: @ 0x0225473C
 	pop {r4, pc}
 	.global ov21_data_022547E8
 ov21_data_022547E8: @ 0x022547E8
-	.word ov21_func_022547F8
+	.word AmidaPlayer_StateJumpUntilFall
 	.global ov21_data_022547EC
 ov21_data_022547EC: @ 0x022547EC
-	.word ov21_func_02254828
+	.word AmidaPlayer_StateRepeatJumps
 	.global ov21_data_022547F0
 ov21_data_022547F0: @ 0x022547F0
-	.word ov21_func_0225489C
+	.word AmidaPlayer_StateJumpUntilLand
 	.global ov21_data_022547F4
 ov21_data_022547F4: @ 0x022547F4
-	.word ov21_func_022548D8
+	.word AmidaPlayer_StateJumpThenStep
 
-	arm_func_start ov21_func_022547F8
-ov21_func_022547F8: @ 0x022547F8
+	arm_func_start AmidaPlayer_StateJumpUntilFall
+AmidaPlayer_StateJumpUntilFall: @ 0x022547F8
 	push {r3, lr}
 	ldrsb r1, [r0, #0x9e]
 	cmp r1, #1
@@ -4292,12 +4292,12 @@ ov21_func_022547F8: @ 0x022547F8
 	pop {r3, pc}
 .L_02254818:
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov21_func_02254828
-ov21_func_02254828: @ 0x02254828
+	arm_func_start AmidaPlayer_StateRepeatJumps
+AmidaPlayer_StateRepeatJumps: @ 0x02254828
 	push {r4, lr}
 	mov r4, r0
 	ldrsb r1, [r4, #4]
@@ -4310,14 +4310,14 @@ ov21_func_02254828: @ 0x02254828
 	cmp r1, #8
 	bls .L_0225486C
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	mov r0, r4
 	mov r1, #4
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	b .L_02254894
 .L_0225486C:
 	mov r1, #4
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	b .L_02254894
 .L_02254878:
 	ldrsb r0, [r4, #0x9e]
@@ -4331,8 +4331,8 @@ ov21_func_02254828: @ 0x02254828
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov21_func_0225489C
-ov21_func_0225489C: @ 0x0225489C
+	arm_func_start AmidaPlayer_StateJumpUntilLand
+AmidaPlayer_StateJumpUntilLand: @ 0x0225489C
 	push {r3, lr}
 	ldrsb r2, [r0, #0x9e]
 	cmp r2, #0
@@ -4346,13 +4346,13 @@ ov21_func_0225489C: @ 0x0225489C
 	cmp r2, r1
 	bne .L_022548D0
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 .L_022548D0:
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov21_func_022548D8
-ov21_func_022548D8: @ 0x022548D8
+	arm_func_start AmidaPlayer_StateJumpThenStep
+AmidaPlayer_StateJumpThenStep: @ 0x022548D8
 	push {r3, lr}
 	ldrsb r1, [r0, #0x97]
 	cmp r1, #0
@@ -4366,15 +4366,15 @@ ov21_func_022548D8: @ 0x022548D8
 	pop {r3, pc}
 .L_02254904:
 	mov r1, #3
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	mov r0, #0
 	pop {r3, pc}
 	.global ov21_data_02254914
 ov21_data_02254914: @ 0x02254914
-	.word ov21_func_02254918
+	.word AmidaPlayer_StateStepTo
 
-	arm_func_start ov21_func_02254918
-ov21_func_02254918: @ 0x02254918
+	arm_func_start AmidaPlayer_StateStepTo
+AmidaPlayer_StateStepTo: @ 0x02254918
 	push {r3, lr}
 	ldr r2, [r0, #0xc]
 	ldr r1, [r0, #0xa0]
@@ -4386,12 +4386,12 @@ ov21_func_02254918: @ 0x02254918
 	pop {r3, pc}
 .L_0225493C:
 	mov r1, #1
-	bl ov21_func_02253D64
+	bl AmidaPlayer_PressButton
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov21_func_0225494C
-ov21_func_0225494C: @ 0x0225494C
+	arm_func_start AmidaPlayer_StateWaitSubAnim
+AmidaPlayer_StateWaitSubAnim: @ 0x0225494C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x3c]
@@ -4402,8 +4402,8 @@ ov21_func_0225494C: @ 0x0225494C
 	movne r0, #1
 	pop {r4, pc}
 
-	arm_func_start ov21_func_02254970
-ov21_func_02254970: @ 0x02254970
+	arm_func_start AmidaPlayer_StateFallPause
+AmidaPlayer_StateFallPause: @ 0x02254970
 	ldrsb r1, [r0, #4]
 	cmp r1, #0x18
 	addlt r1, r1, #1
@@ -4420,10 +4420,10 @@ ov21_func_02254970: @ 0x02254970
 	bx lr
 	.global ov21_data_022549A4
 ov21_data_022549A4: @ 0x022549A4
-	.word ov21_func_022549A8
+	.word AmidaPlayer_StateFall
 
-	arm_func_start ov21_func_022549A8
-ov21_func_022549A8: @ 0x022549A8
+	arm_func_start AmidaPlayer_StateFall
+AmidaPlayer_StateFall: @ 0x022549A8
 	push {r4, lr}
 	mov r4, r0
 	ldrsb r0, [r4, #4]
@@ -4452,27 +4452,27 @@ ov21_func_022549A8: @ 0x022549A8
 ov21_data_02254A04: @ 0x02254A04
 	.word 0x02256C10
 
-	arm_func_start ov21_func_02254A08
-ov21_func_02254A08: @ 0x02254A08
+	arm_func_start AmidaPlayer_UpdatePhysics
+AmidaPlayer_UpdatePhysics: @ 0x02254A08
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	ldrsb r6, [r5, #0x8c]
 	ldrsb r4, [r5, #0x9e]
-	bl ov21_func_02254CEC
+	bl AmidaPlayer_UpdateWalk
 	mov r0, r5
-	bl ov21_func_02254FB4
+	bl AmidaPlayer_UpdateJump
 	ldrsb r0, [r5, #0x9e]
 	cmp r0, #0
 	mov r0, r5
 	bne .L_02254A44
-	bl ov21_func_02254BF4
+	bl AmidaPlayer_MoveX
 	mov r0, r5
-	bl ov21_func_02254C80
+	bl AmidaPlayer_MoveY
 	b .L_02254A50
 .L_02254A44:
-	bl ov21_func_02254C80
+	bl AmidaPlayer_MoveY
 	mov r0, r5
-	bl ov21_func_02254BF4
+	bl AmidaPlayer_MoveX
 .L_02254A50:
 	ldrsb r2, [r5, #0x8c]
 	cmp r6, #0
@@ -4498,11 +4498,11 @@ ov21_func_02254A08: @ 0x02254A08
 	mov r0, r5
 	bne .L_02254AB8
 	mov r1, #5
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254AB8:
 	mov r1, #4
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254AC4:
 	cmp r4, #0
@@ -4517,11 +4517,11 @@ ov21_func_02254A08: @ 0x02254A08
 	mov r0, r5
 	bne .L_02254AFC
 	mov r1, #1
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254AFC:
 	mov r1, #0
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254B08:
 	ldrsb r1, [r5, #0x95]
@@ -4530,11 +4530,11 @@ ov21_func_02254A08: @ 0x02254A08
 	mov r0, r5
 	bne .L_02254B28
 	mov r1, #3
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254B28:
 	mov r1, #2
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254B34:
 	cmp r1, #0
@@ -4549,11 +4549,11 @@ ov21_func_02254A08: @ 0x02254A08
 	mov r0, r5
 	bne .L_02254B6C
 	mov r1, #3
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254B6C:
 	mov r1, #2
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254B78:
 	cmp r6, #0
@@ -4566,11 +4566,11 @@ ov21_func_02254A08: @ 0x02254A08
 	mov r0, r5
 	bne .L_02254BA8
 	mov r1, #1
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254BA8:
 	mov r1, #0
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254BB4:
 	ldrsb r1, [r5, #0x95]
@@ -4584,15 +4584,15 @@ ov21_func_02254A08: @ 0x02254A08
 	mov r0, r5
 	bne .L_02254BE8
 	mov r1, #0xd
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 .L_02254BE8:
 	mov r1, #0xc
-	bl ov21_func_02253DCC
+	bl AmidaPlayer_StartAnim
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov21_func_02254BF4
-ov21_func_02254BF4: @ 0x02254BF4
+	arm_func_start AmidaPlayer_MoveX
+AmidaPlayer_MoveX: @ 0x02254BF4
 	push {r3, lr}
 	ldrsb r2, [r0, #0x93]
 	ldrsb r1, [r0, #0x8c]
@@ -4630,11 +4630,11 @@ ov21_func_02254BF4: @ 0x02254BF4
 	ldr r1, [r0, #0x88]
 	cmp r1, #0
 	popeq {r3, pc}
-	bl ov21_func_022551A4
+	bl AmidaPlayer_CollideX
 	pop {r3, pc}
 
-	arm_func_start ov21_func_02254C80
-ov21_func_02254C80: @ 0x02254C80
+	arm_func_start AmidaPlayer_MoveY
+AmidaPlayer_MoveY: @ 0x02254C80
 	push {r3, lr}
 	ldrsb r2, [r0, #0x97]
 	ldrsb r1, [r0, #0x9e]
@@ -4661,11 +4661,11 @@ ov21_func_02254C80: @ 0x02254C80
 	ldr r1, [r0, #0x88]
 	cmp r1, #0
 	popeq {r3, pc}
-	bl ov21_func_022552F8
+	bl AmidaPlayer_CollideY
 	pop {r3, pc}
 
-	arm_func_start ov21_func_02254CEC
-ov21_func_02254CEC: @ 0x02254CEC
+	arm_func_start AmidaPlayer_UpdateWalk
+AmidaPlayer_UpdateWalk: @ 0x02254CEC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrb r0, [r5, #0x66]
@@ -4746,7 +4746,7 @@ ov21_func_02254CEC: @ 0x02254CEC
 	strhle r0, [r5, #0x90]
 .L_02254E0C:
 	mov r0, r5
-	bl ov21_func_02254F24
+	bl AmidaPlayer_ApplyAccelX
 	ldrsb r2, [r5, #0x95]
 	cmp r4, r2
 	popne {r3, r4, r5, pc}
@@ -4795,7 +4795,7 @@ ov21_func_02254CEC: @ 0x02254CEC
 	strhle r0, [r5, #0x90]
 .L_02254EC0:
 	mov r0, r5
-	bl ov21_func_02254F24
+	bl AmidaPlayer_ApplyAccelX
 	ldrsb r0, [r5, #0x8c]
 	cmp r0, #0
 	mvnlt r0, #0
@@ -4821,8 +4821,8 @@ ov21_func_02254CEC: @ 0x02254CEC
 	strbeq r0, [r5, #0x8c]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov21_func_02254F24
-ov21_func_02254F24: @ 0x02254F24
+	arm_func_start AmidaPlayer_ApplyAccelX
+AmidaPlayer_ApplyAccelX: @ 0x02254F24
 	ldrsh r3, [r0, #0x8e]
 	ldrsh r2, [r0, #0x90]
 	ldrsb r1, [r0, #0x92]
@@ -4863,8 +4863,8 @@ ov21_func_02254F24: @ 0x02254F24
 	bne .L_02254F40
 	bx lr
 
-	arm_func_start ov21_func_02254FB4
-ov21_func_02254FB4: @ 0x02254FB4
+	arm_func_start AmidaPlayer_UpdateJump
+AmidaPlayer_UpdateJump: @ 0x02254FB4
 	push {r4, lr}
 	mov r4, r0
 	ldrb r2, [r4, #0x69]
@@ -4997,8 +4997,8 @@ ov21_func_02254FB4: @ 0x02254FB4
 	strh r0, [r4, #0x9a]
 	pop {r4, pc}
 
-	arm_func_start ov21_func_022551A4
-ov21_func_022551A4: @ 0x022551A4
+	arm_func_start AmidaPlayer_CollideX
+AmidaPlayer_CollideX: @ 0x022551A4
 	push {r3, r4, r5, lr}
 	ldr r1, [r0, #0x5c]
 	ldr r3, [r0, #0x10]
@@ -5088,8 +5088,8 @@ ov21_func_022551A4: @ 0x022551A4
 	strb r1, [r0, #0x8c]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov21_func_022552F8
-ov21_func_022552F8: @ 0x022552F8
+	arm_func_start AmidaPlayer_CollideY
+AmidaPlayer_CollideY: @ 0x022552F8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, [r0, #0x5c]
 	ldrsb r2, [r0, #0x9e]
@@ -5249,8 +5249,8 @@ ov21_func_022552F8: @ 0x022552F8
 	bl Snd_PlaySe
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov21_func_02255560
-ov21_func_02255560: @ 0x02255560
+	arm_func_start AmidaPlayer_MoveAlongPath
+AmidaPlayer_MoveAlongPath: @ 0x02255560
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	ldr r4, [r5, #0x2c]
@@ -5394,11 +5394,11 @@ ov21_func_02255560: @ 0x02255560
 	cmp r1, r0
 	pople {r4, r5, r6, pc}
 	mov r0, r5
-	bl ov21_func_02255774
+	bl AmidaPlayer_NextPathCell
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov21_func_02255774
-ov21_func_02255774: @ 0x02255774
+	arm_func_start AmidaPlayer_NextPathCell
+AmidaPlayer_NextPathCell: @ 0x02255774
 	ldr r3, [r0, #0x2c]
 	ldrsh r1, [r0, #0xb0]
 	ldrb r2, [r3, #4]
@@ -5521,8 +5521,8 @@ ov21_func_02255774: @ 0x02255774
 	str r1, [r0, #0x2c]
 	bx lr
 
-	arm_func_start ov21_func_022558D8
-ov21_func_022558D8: @ 0x022558D8
+	arm_func_start AmidaPlayer_UpdateRotation
+AmidaPlayer_UpdateRotation: @ 0x022558D8
 	push {r4, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -5560,8 +5560,8 @@ ov21_func_022558D8: @ 0x022558D8
 ov21_data_0225595C: @ 0x0225595C
 	.word 0x020AF370
 
-	arm_func_start ov21_func_02255960
-ov21_func_02255960: @ 0x02255960
+	arm_func_start AmidaPlayer_Draw
+AmidaPlayer_Draw: @ 0x02255960
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -5878,26 +5878,26 @@ Amida_GivePrize: @ 0x02255CF4
 ov21_data_02255D98: @ 0x02255D98
 	.word 0x02228CD8
 
-	arm_func_start ov21_func_02255D9C
-ov21_func_02255D9C: @ 0x02255D9C
+	arm_func_start AmidaPlayer_Delete
+AmidaPlayer_Delete: @ 0x02255D9C
 	push {r3, lr}
 	cmp r0, #0
 	popeq {r3, pc}
 	bl Mem_FreeThunk
 	pop {r3, pc}
 
-	arm_func_start ov21_func_02255DB0
-ov21_func_02255DB0: @ 0x02255DB0
+	arm_func_start Amida_CheckItemTouch
+Amida_CheckItemTouch: @ 0x02255DB0
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	mov r6, r0
-	bl ov21_func_02253F64
+	bl AmidaPlayer_GetHitbox
 	mov r4, r0
 	mov r0, r5
-	bl ov21_func_022564C8
+	bl AmidaItem_GetHitbox
 	mov r1, r0
 	mov r0, r4
-	bl ov21_func_02255F14
+	bl AmidaHitbox_Overlap
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r5
@@ -5927,68 +5927,68 @@ ov21_func_02255DB0: @ 0x02255DB0
 .L_02255E18:
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	mov r0, r6
-	bl ov21_func_02253F74
+	bl AmidaPlayer_AddCoin
 	mov r0, r5
-	bl ov21_func_02256524
+	bl AmidaItem_Hit
 	pop {r4, r5, r6, pc}
 .L_02255E38:
 	mov r0, r5
-	bl ov21_func_022564D8
+	bl AmidaItem_GetBlockContents
 	mov r1, r0
 	mov r0, r6
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	mov r0, r6
-	bl ov21_func_0225409C
+	bl AmidaPlayer_CountBlockHit
 	mov r0, r5
-	bl ov21_func_02256524
+	bl AmidaItem_Hit
 	pop {r4, r5, r6, pc}
 .L_02255E60:
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 .L_02255E6C:
 	mov r0, r5
-	bl ov21_func_02256524
+	bl AmidaItem_Hit
 	pop {r4, r5, r6, pc}
 .L_02255E78:
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	mov r0, r6
-	bl ov21_func_02253F84
+	bl AmidaPlayer_OnTouchKind3
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	pop {r4, r5, r6, pc}
 .L_02255E9C:
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	mov r0, r6
-	bl ov21_func_02253FF0
+	bl AmidaPlayer_OnTouchKind7
 	mov r0, r5
-	bl ov21_func_02256524
+	bl AmidaItem_Hit
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	pop {r4, r5, r6, pc}
 .L_02255EC8:
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	mov r0, r6
-	bl ov21_func_02254030
+	bl AmidaPlayer_OnTouchKind8
 	mov r0, r5
-	bl ov21_func_02256524
+	bl AmidaItem_Hit
 	mov r0, r6
 	mov r1, r5
-	bl ov21_func_02253F6C
+	bl AmidaPlayer_SetPrizeItem
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov21_func_02255EF4
-ov21_func_02255EF4: @ 0x02255EF4
+	arm_func_start AmidaHitbox_Init
+AmidaHitbox_Init: @ 0x02255EF4
 	mov ip, #1
 	str ip, [r0]
 	str r1, [r0, #0xc]
@@ -5998,8 +5998,8 @@ ov21_func_02255EF4: @ 0x02255EF4
 	str r1, [r0, #0x18]
 	bx lr
 
-	arm_func_start ov21_func_02255F14
-ov21_func_02255F14: @ 0x02255F14
+	arm_func_start AmidaHitbox_Overlap
+AmidaHitbox_Overlap: @ 0x02255F14
 	push {r3, r4, r5, lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -6044,8 +6044,8 @@ ov21_func_02255F14: @ 0x02255F14
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov21_func_02255FBC
-ov21_func_02255FBC: @ 0x02255FBC
+	arm_func_start AmidaItem_Create
+AmidaItem_Create: @ 0x02255FBC
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	mov r8, r0
@@ -6115,7 +6115,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	bl MI_CpuFill8
 	mov r0, r4
 	mov r1, #0
-	bl ov21_func_022563E0
+	bl AmidaItem_SetCoinCount
 	ldr r0, ov21_data_022563A8
 	mov r1, #4
 	str r0, [r4, #0x38]
@@ -6126,7 +6126,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	mov r2, r1
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	b .L_02256390
 .L_022560D8:
 	strh r1, [r4, #0x30]
@@ -6139,7 +6139,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	bl MI_CpuFill8
 	mov r0, r4
 	mov r1, #0
-	bl ov21_func_0225641C
+	bl AmidaItem_SetBlockHits
 	ldr r0, ov21_data_022563AC
 	mov r1, #2
 	str r0, [r4, #0x38]
@@ -6150,7 +6150,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	mov r1, #0
 	mov r2, #2
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	b .L_02256390
 .L_02256134:
 	mov r0, #0
@@ -6172,7 +6172,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	mov r2, r1
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	b .L_02256390
 .L_02256188:
 	mov r0, #0
@@ -6186,7 +6186,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	sub r2, r1, #0x38
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	b .L_02256390
 .L_022561BC:
 	mov r0, #0
@@ -6208,7 +6208,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	mov r2, r1
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	b .L_02256390
 .L_02256210:
 	mov r0, #0
@@ -6230,7 +6230,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	mov r2, r1
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	b .L_02256390
 .L_02256264:
 	mov r0, #0
@@ -6253,7 +6253,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	mov r2, r1
 	mov r3, #0xc
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	mov r0, #0
 	str r0, [r4, #8]
 	b .L_02256390
@@ -6269,7 +6269,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	bl MI_CpuFill8
 	mov r0, r4
 	mov r1, #0
-	bl ov21_func_022563E0
+	bl AmidaItem_SetCoinCount
 	ldr r0, ov21_data_022563B8
 	mov r1, #4
 	str r0, [r4, #0x38]
@@ -6280,7 +6280,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	mov r2, r1
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	mov r0, #0
 	str r0, [r4, #8]
 	b .L_02256390
@@ -6296,7 +6296,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	bl MI_CpuFill8
 	mov r0, r4
 	mov r1, #1
-	bl ov21_func_022563E0
+	bl AmidaItem_SetCoinCount
 	ldr r0, ov21_data_022563B8
 	mov r1, #4
 	str r0, [r4, #0x38]
@@ -6307,7 +6307,7 @@ ov21_func_02255FBC: @ 0x02255FBC
 	add r0, r4, #8
 	mov r2, r1
 	str r3, [sp]
-	bl ov21_func_02255EF4
+	bl AmidaHitbox_Init
 	mov r0, #0
 	str r0, [r4, #8]
 .L_02256390:
@@ -6319,22 +6319,22 @@ ov21_func_02255FBC: @ 0x02255FBC
 	pop {r3, r4, r5, r6, r7, r8, pc}
 	.global ov21_data_022563A8
 ov21_data_022563A8: @ 0x022563A8
-	.word ov21_func_02256548
+	.word AmidaCoin_OnHit
 	.global ov21_data_022563AC
 ov21_data_022563AC: @ 0x022563AC
-	.word ov21_func_022565CC
+	.word AmidaBlock_OnHit
 	.global ov21_data_022563B0
 ov21_data_022563B0: @ 0x022563B0
-	.word ov21_func_0225665C
+	.word AmidaRiseItem_OnHit
 	.global ov21_data_022563B4
 ov21_data_022563B4: @ 0x022563B4
-	.word ov21_func_022566C0
+	.word AmidaWalkItem_OnHit
 	.global ov21_data_022563B8
 ov21_data_022563B8: @ 0x022563B8
-	.word ov21_func_02256570
+	.word AmidaBlockCoin_OnHit
 
-	arm_func_start ov21_func_022563BC
-ov21_func_022563BC: @ 0x022563BC
+	arm_func_start AmidaItem_StartAnim
+AmidaItem_StartAnim: @ 0x022563BC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5]
@@ -6345,8 +6345,8 @@ ov21_func_022563BC: @ 0x022563BC
 	bl Sprite_SetEndMode
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov21_func_022563E0
-ov21_func_022563E0: @ 0x022563E0
+	arm_func_start AmidaItem_SetCoinCount
+AmidaItem_SetCoinCount: @ 0x022563E0
 	ldrb r2, [r0, #4]
 	cmp r2, #0
 	cmpne r2, #4
@@ -6363,8 +6363,8 @@ ov21_func_022563E0: @ 0x022563E0
 	str r1, [r2, #4]
 	bx lr
 
-	arm_func_start ov21_func_0225641C
-ov21_func_0225641C: @ 0x0225641C
+	arm_func_start AmidaItem_SetBlockHits
+AmidaItem_SetBlockHits: @ 0x0225641C
 	ldrb r2, [r0, #4]
 	cmp r2, #1
 	movne r0, #0
@@ -6377,8 +6377,8 @@ ov21_func_0225641C: @ 0x0225641C
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov21_func_02256448
-ov21_func_02256448: @ 0x02256448
+	arm_func_start AmidaItem_SetBlockContents
+AmidaItem_SetBlockContents: @ 0x02256448
 	push {r3, r4, r5, lr}
 	ldrb r2, [r0, #4]
 	mov r5, r1
@@ -6391,11 +6391,11 @@ ov21_func_02256448: @ 0x02256448
 	cmp r1, #5
 	bne .L_02256480
 	mov r1, #1
-	bl ov21_func_0225641C
+	bl AmidaItem_SetBlockHits
 	b .L_02256488
 .L_02256480:
 	mov r1, #0
-	bl ov21_func_0225641C
+	bl AmidaItem_SetBlockHits
 .L_02256488:
 	ldrb r0, [r5, #4]
 	add r0, r0, #0xf9
@@ -6406,8 +6406,8 @@ ov21_func_02256448: @ 0x02256448
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov21_func_022564A8
-ov21_func_022564A8: @ 0x022564A8
+	arm_func_start AmidaItem_SetMap
+AmidaItem_SetMap: @ 0x022564A8
 	ldrb r2, [r0, #4]
 	cmp r2, #7
 	cmpne r2, #8
@@ -6417,8 +6417,8 @@ ov21_func_022564A8: @ 0x022564A8
 	streq r1, [r2, #0x14]
 	bx lr
 
-	arm_func_start ov21_func_022564C8
-ov21_func_022564C8: @ 0x022564C8
+	arm_func_start AmidaItem_GetHitbox
+AmidaItem_GetHitbox: @ 0x022564C8
 	add r0, r0, #8
 	bx lr
 
@@ -6427,14 +6427,14 @@ AmidaItem_GetKind: @ 0x022564D0
 	ldrb r0, [r0, #4]
 	bx lr
 
-	arm_func_start ov21_func_022564D8
-ov21_func_022564D8: @ 0x022564D8
+	arm_func_start AmidaItem_GetBlockContents
+AmidaItem_GetBlockContents: @ 0x022564D8
 	ldr r0, [r0, #0x34]
 	ldr r0, [r0, #0xc]
 	bx lr
 
-	arm_func_start ov21_func_022564E4
-ov21_func_022564E4: @ 0x022564E4
+	arm_func_start AmidaItem_IsIdle
+AmidaItem_IsIdle: @ 0x022564E4
 	ldr r1, [r0, #0x3c]
 	cmp r1, #0
 	movne r0, #0
@@ -6445,8 +6445,8 @@ ov21_func_022564E4: @ 0x022564E4
 	movne r0, #0
 	bx lr
 
-	arm_func_start ov21_func_02256508
-ov21_func_02256508: @ 0x02256508
+	arm_func_start AmidaItem_StopAnim
+AmidaItem_StopAnim: @ 0x02256508
 	ldrb r1, [r0, #4]
 	cmp r1, #2
 	cmpne r1, #6
@@ -6455,8 +6455,8 @@ ov21_func_02256508: @ 0x02256508
 	streq r1, [r0, #0x2c]
 	bx lr
 
-	arm_func_start ov21_func_02256524
-ov21_func_02256524: @ 0x02256524
+	arm_func_start AmidaItem_Hit
+AmidaItem_Hit: @ 0x02256524
 	push {r3, lr}
 	ldr r1, [r0, #0x38]
 	cmp r1, #0
@@ -6467,8 +6467,8 @@ ov21_func_02256524: @ 0x02256524
 	blx r1
 	pop {r3, pc}
 
-	arm_func_start ov21_func_02256548
-ov21_func_02256548: @ 0x02256548
+	arm_func_start AmidaCoin_OnHit
+AmidaCoin_OnHit: @ 0x02256548
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
@@ -6480,8 +6480,8 @@ ov21_func_02256548: @ 0x02256548
 	str r0, [r4, #0x38]
 	pop {r4, pc}
 
-	arm_func_start ov21_func_02256570
-ov21_func_02256570: @ 0x02256570
+	arm_func_start AmidaBlockCoin_OnHit
+AmidaBlockCoin_OnHit: @ 0x02256570
 	push {r4, lr}
 	mov r4, r0
 	ldr ip, [r4, #0x34]
@@ -6496,7 +6496,7 @@ ov21_func_02256570: @ 0x02256570
 	mov r2, #1
 	sub r3, r3, #1
 	strb r3, [ip, #8]
-	bl ov21_func_022563BC
+	bl AmidaItem_StartAnim
 	mov r0, #0x99
 	bl Snd_PlaySe
 	mov r1, #0
@@ -6506,10 +6506,10 @@ ov21_func_02256570: @ 0x02256570
 	pop {r4, pc}
 	.global ov21_data_022565C8
 ov21_data_022565C8: @ 0x022565C8
-	.word ov21_func_02256738
+	.word AmidaBlockCoin_UpdatePop
 
-	arm_func_start ov21_func_022565CC
-ov21_func_022565CC: @ 0x022565CC
+	arm_func_start AmidaBlock_OnHit
+AmidaBlock_OnHit: @ 0x022565CC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r1, [r5, #0x10]
@@ -6526,7 +6526,7 @@ ov21_func_022565CC: @ 0x022565CC
 	mov r1, #3
 	sub r3, r3, #1
 	strb r3, [r4, #0x10]
-	bl ov21_func_022563BC
+	bl AmidaItem_StartAnim
 	ldrsb r0, [r4, #0x10]
 	cmp r0, #0
 	movgt r1, #3
@@ -6539,7 +6539,7 @@ ov21_func_022565CC: @ 0x022565CC
 	cmp r0, #0
 	bne .L_02256644
 	ldr r0, [r4, #0xc]
-	bl ov21_func_02256524
+	bl AmidaItem_Hit
 .L_02256644:
 	mov r1, #0
 	ldr r0, ov21_data_02256658
@@ -6548,10 +6548,10 @@ ov21_func_022565CC: @ 0x022565CC
 	pop {r3, r4, r5, pc}
 	.global ov21_data_02256658
 ov21_data_02256658: @ 0x02256658
-	.word ov21_func_022567B4
+	.word AmidaBlock_UpdateBump
 
-	arm_func_start ov21_func_0225665C
-ov21_func_0225665C: @ 0x0225665C
+	arm_func_start AmidaRiseItem_OnHit
+AmidaRiseItem_OnHit: @ 0x0225665C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x10]
@@ -6567,10 +6567,10 @@ ov21_func_0225665C: @ 0x0225665C
 	pop {r4, pc}
 	.global ov21_data_02256690
 ov21_data_02256690: @ 0x02256690
-	.word ov21_func_0225684C
+	.word AmidaRiseItem_UpdateRise
 
-	arm_func_start ov21_func_02256694
-ov21_func_02256694: @ 0x02256694
+	arm_func_start AmidaRiseItem_OnTouch
+AmidaRiseItem_OnTouch: @ 0x02256694
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
@@ -6583,8 +6583,8 @@ ov21_func_02256694: @ 0x02256694
 	str r0, [r4, #0x3c]
 	pop {r4, pc}
 
-	arm_func_start ov21_func_022566C0
-ov21_func_022566C0: @ 0x022566C0
+	arm_func_start AmidaWalkItem_OnHit
+AmidaWalkItem_OnHit: @ 0x022566C0
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, [r4, #0x34]
@@ -6604,10 +6604,10 @@ ov21_func_022566C0: @ 0x022566C0
 	pop {r4, pc}
 	.global ov21_data_02256704
 ov21_data_02256704: @ 0x02256704
-	.word ov21_func_022568A4
+	.word AmidaWalkItem_UpdateEmerge
 
-	arm_func_start ov21_func_02256708
-ov21_func_02256708: @ 0x02256708
+	arm_func_start AmidaWalkItem_OnTouch
+AmidaWalkItem_OnTouch: @ 0x02256708
 	mov r1, #0
 	str r1, [r0, #0x24]
 	str r1, [r0, #8]
@@ -6615,8 +6615,8 @@ ov21_func_02256708: @ 0x02256708
 	str r1, [r0, #0x3c]
 	bx lr
 
-	arm_func_start ov21_func_02256720
-ov21_func_02256720: @ 0x02256720
+	arm_func_start AmidaItem_Update
+AmidaItem_Update: @ 0x02256720
 	push {r3, lr}
 	ldr r1, [r0, #0x3c]
 	cmp r1, #0
@@ -6624,8 +6624,8 @@ ov21_func_02256720: @ 0x02256720
 	blx r1
 	pop {r3, pc}
 
-	arm_func_start ov21_func_02256738
-ov21_func_02256738: @ 0x02256738
+	arm_func_start AmidaBlockCoin_UpdatePop
+AmidaBlockCoin_UpdatePop: @ 0x02256738
 	ldr ip, [r0, #0x34]
 	ldr r1, ov21_data_022567AC
 	ldrsb r2, [ip]
@@ -6660,10 +6660,10 @@ ov21_data_022567AC: @ 0x022567AC
 	.word 0x02256CF0
 	.global ov21_data_022567B0
 ov21_data_022567B0: @ 0x022567B0
-	.word ov21_func_02256570
+	.word AmidaBlockCoin_OnHit
 
-	arm_func_start ov21_func_022567B4
-ov21_func_022567B4: @ 0x022567B4
+	arm_func_start AmidaBlock_UpdateBump
+AmidaBlock_UpdateBump: @ 0x022567B4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r4, [r5, #0x34]
@@ -6683,7 +6683,7 @@ ov21_func_022567B4: @ 0x022567B4
 	cmp r0, #0
 	beq .L_02256804
 	ldr r0, [r4, #0xc]
-	bl ov21_func_02256524
+	bl AmidaItem_Hit
 .L_02256804:
 	ldrsb r0, [r4, #0x10]
 	cmp r0, #0
@@ -6696,7 +6696,7 @@ ov21_func_022567B4: @ 0x022567B4
 	mov r0, r5
 	mov r1, #2
 	str r3, [r5, #0x10]
-	bl ov21_func_022563BC
+	bl AmidaItem_StartAnim
 	ldr r1, ov21_data_02256848
 	mov r0, #0
 	str r1, [r5, #0x38]
@@ -6704,10 +6704,10 @@ ov21_func_022567B4: @ 0x022567B4
 	pop {r3, r4, r5, pc}
 	.global ov21_data_02256848
 ov21_data_02256848: @ 0x02256848
-	.word ov21_func_022565CC
+	.word AmidaBlock_OnHit
 
-	arm_func_start ov21_func_0225684C
-ov21_func_0225684C: @ 0x0225684C
+	arm_func_start AmidaRiseItem_UpdateRise
+AmidaRiseItem_UpdateRise: @ 0x0225684C
 	ldr r1, [r0, #0x10]
 	ldr r3, [r0, #0x34]
 	sub r2, r1, #4
@@ -6726,20 +6726,20 @@ ov21_func_0225684C: @ 0x0225684C
 	bx lr
 	.global ov21_data_0225688C
 ov21_data_0225688C: @ 0x0225688C
-	.word ov21_func_02256694
+	.word AmidaRiseItem_OnTouch
 	.global ov21_data_02256890
 ov21_data_02256890: @ 0x02256890
-	.word ov21_func_02256894
+	.word AmidaRiseItem_UpdateFall
 
-	arm_func_start ov21_func_02256894
-ov21_func_02256894: @ 0x02256894
+	arm_func_start AmidaRiseItem_UpdateFall
+AmidaRiseItem_UpdateFall: @ 0x02256894
 	ldr r1, [r0, #0x10]
 	add r1, r1, #3
 	str r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start ov21_func_022568A4
-ov21_func_022568A4: @ 0x022568A4
+	arm_func_start AmidaWalkItem_UpdateEmerge
+AmidaWalkItem_UpdateEmerge: @ 0x022568A4
 	ldr r3, [r0, #0x34]
 	ldrsb r1, [r3]
 	add r1, r1, #1
@@ -6768,13 +6768,13 @@ ov21_func_022568A4: @ 0x022568A4
 	bx lr
 	.global ov21_data_02256908
 ov21_data_02256908: @ 0x02256908
-	.word ov21_func_02256708
+	.word AmidaWalkItem_OnTouch
 	.global ov21_data_0225690C
 ov21_data_0225690C: @ 0x0225690C
-	.word ov21_func_02256910
+	.word AmidaWalkItem_UpdateWalk
 
-	arm_func_start ov21_func_02256910
-ov21_func_02256910: @ 0x02256910
+	arm_func_start AmidaWalkItem_UpdateWalk
+AmidaWalkItem_UpdateWalk: @ 0x02256910
 	push {r3, r4, r5, lr}
 	ldr r1, [r0, #0xc]
 	ldr lr, [r0, #0x34]
@@ -6826,8 +6826,8 @@ ov21_func_02256910: @ 0x02256910
 ov21_data_022569CC: @ 0x022569CC
 	.word 0x02256D00
 
-	arm_func_start ov21_func_022569D0
-ov21_func_022569D0: @ 0x022569D0
+	arm_func_start AmidaItem_Draw
+AmidaItem_Draw: @ 0x022569D0
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r4, r0

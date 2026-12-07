@@ -176,7 +176,7 @@ SceneAvatarShop_Exit: @ 0x021CA328
 	cmp r4, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov01_func_021CB1A4
+	bl AvatarShop_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r4, pc}
@@ -653,12 +653,12 @@ AvatarShop_LoadMainObjGfx: @ 0x021CA900
 	add sp, sp, #0x44
 	pop {r3, r4, pc}
 
-	arm_func_start ov01_func_021CA988
-ov01_func_021CA988: @ 0x021CA988
+	arm_func_start AvatarShop_UpdateNop
+AvatarShop_UpdateNop: @ 0x021CA988
 	bx lr
 
-	arm_func_start ov01_func_021CA98C
-ov01_func_021CA98C: @ 0x021CA98C
+	arm_func_start AvatarShop_Callback8Nop
+AvatarShop_Callback8Nop: @ 0x021CA98C
 	bx lr
 
 	arm_func_start AvatarShop_FreeMainObjGfx
@@ -993,7 +993,7 @@ AvatarShop_FreeSubGfx: @ 0x021CADCC
 	cmp r4, #0
 	beq .L_021CAE38
 	mov r0, r4
-	bl ov01_func_021CFE28
+	bl PartIcon_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021CAE38:
@@ -1001,7 +1001,7 @@ AvatarShop_FreeSubGfx: @ 0x021CADCC
 	cmp r4, #0
 	beq .L_021CAE54
 	mov r0, r4
-	bl ov01_func_021CFE28
+	bl PartIcon_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021CAE54:
@@ -1009,7 +1009,7 @@ AvatarShop_FreeSubGfx: @ 0x021CADCC
 	cmp r4, #0
 	beq .L_021CAE70
 	mov r0, r4
-	bl ov01_func_021CFE28
+	bl PartIcon_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021CAE70:
@@ -1017,7 +1017,7 @@ AvatarShop_FreeSubGfx: @ 0x021CADCC
 	cmp r4, #0
 	beq .L_021CAE8C
 	mov r0, r4
-	bl ov01_func_021CFE28
+	bl PartIcon_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021CAE8C:
@@ -1169,8 +1169,8 @@ AvatarShop_CopyBgRect: @ 0x021CB040
 	bl BgMap_CopyRect
 	pop {r3, pc}
 
-	arm_func_start ov01_func_021CB070
-ov01_func_021CB070: @ 0x021CB070
+	arm_func_start AvatarShop_ConstructBaseNop
+AvatarShop_ConstructBaseNop: @ 0x021CB070
 	bx lr
 
 	arm_func_start AvatarShop_UpdateButtonTimers
@@ -1268,15 +1268,15 @@ AvatarShop_ConstructBase: @ 0x021CB158
 	mov r2, #0x98
 	bl MIi_CpuClear32
 	mov r0, r4
-	bl ov01_func_021CB070
+	bl AvatarShop_ConstructBaseNop
 	mov r0, r4
 	pop {r4, pc}
 	.global ov01_data_021CB1A0
 ov01_data_021CB1A0: @ 0x021CB1A0
 	.word 0x0223C3E4
 
-	arm_func_start ov01_func_021CB1A4
-ov01_func_021CB1A4: @ 0x021CB1A4
+	arm_func_start AvatarShop_Destruct
+AvatarShop_Destruct: @ 0x021CB1A4
 	bx lr
 
 	arm_func_start AvatarShop_ClearOam
@@ -3391,8 +3391,8 @@ AvatarShopBuy_DrawAvatarModel: @ 0x021CCCA4
 ov01_data_021CCE14: @ 0x021CCE14
 	.word 0x04000540
 
-	arm_func_start ov01_func_021CCE18
-ov01_func_021CCE18: @ 0x021CCE18
+	arm_func_start AvatarShopBuy_Callback8Nop
+AvatarShopBuy_Callback8Nop: @ 0x021CCE18
 	bx lr
 
 	arm_func_start AvatarShopBuy_FreeAvatarModel
@@ -3487,7 +3487,7 @@ AvatarShopBuy_Update: @ 0x021CCF30
 	mov r4, r0
 	bl AvatarShop_UpdateCommon
 	mov r0, r4
-	bl ov01_func_021CA988
+	bl AvatarShop_UpdateNop
 	mov r0, r4
 	bl AvatarShopBuy_DrawMain
 	mov r0, r4
@@ -3502,13 +3502,13 @@ AvatarShopBuy_Update: @ 0x021CCF30
 AvatarShopBuy_Callback8: @ 0x021CCF68
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021CA98C
+	bl AvatarShop_Callback8Nop
 	mov r0, r4
 	bl AvatarShop_LoadSubBgScreens
 	mov r0, r4
 	bl AvatarShopBuy_LoadMainBgScreens
 	mov r0, r4
-	bl ov01_func_021CCE18
+	bl AvatarShopBuy_Callback8Nop
 	pop {r4, pc}
 
 	arm_func_start AvatarShopBuy_Exit
@@ -4884,8 +4884,8 @@ AvatarShopDressUp_DrawAvatarModel: @ 0x021CE15C
 ov01_data_021CE274: @ 0x021CE274
 	.word 0x04000540
 
-	arm_func_start ov01_func_021CE278
-ov01_func_021CE278: @ 0x021CE278
+	arm_func_start AvatarShopDressUp_Callback8Nop
+AvatarShopDressUp_Callback8Nop: @ 0x021CE278
 	bx lr
 
 	arm_func_start AvatarShopDressUp_FreeAvatarModel
@@ -4929,7 +4929,7 @@ AvatarShopDressUp_Update: @ 0x021CE2F0
 	mov r4, r0
 	bl AvatarShop_UpdateCommon
 	mov r0, r4
-	bl ov01_func_021CA988
+	bl AvatarShop_UpdateNop
 	mov r0, r4
 	bl AvatarShopDressUp_DrawMain
 	mov r0, r4
@@ -4952,13 +4952,13 @@ ov01_data_021CE33C: @ 0x021CE33C
 AvatarShopDressUp_Callback8: @ 0x021CE340
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021CA98C
+	bl AvatarShop_Callback8Nop
 	mov r0, r4
 	bl AvatarShop_LoadSubBgScreens
 	mov r0, r4
 	bl AvatarShopDressUp_LoadMainBgScreens
 	mov r0, r4
-	bl ov01_func_021CE278
+	bl AvatarShopDressUp_Callback8Nop
 	pop {r4, pc}
 
 	arm_func_start AvatarShopDressUp_Exit
@@ -6725,7 +6725,7 @@ AvatarShopSell_FreeMainGfx: @ 0x021CFB24
 	cmp r4, #0
 	beq .L_021CFBDC
 	mov r0, r4
-	bl ov01_func_021CFE28
+	bl PartIcon_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021CFBDC:
@@ -6822,7 +6822,7 @@ AvatarShopSell_Update: @ 0x021CFCEC
 	mov r0, r4
 	bl AvatarShopSell_ConfirmSale
 	mov r0, r4
-	bl ov01_func_021CA988
+	bl AvatarShop_UpdateNop
 	mov r0, r4
 	bl AvatarShopSell_DrawMain
 	mov r0, r4
@@ -6833,7 +6833,7 @@ AvatarShopSell_Update: @ 0x021CFCEC
 AvatarShopSell_Callback8: @ 0x021CFD1C
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021CA98C
+	bl AvatarShop_Callback8Nop
 	mov r0, r4
 	bl AvatarShop_LoadSubBgScreens
 	mov r0, r4
@@ -6911,8 +6911,8 @@ ov01_data_021CFE20: @ 0x021CFE20
 ov01_data_021CFE24: @ 0x021CFE24
 	.word 0x02244D64
 
-	arm_func_start ov01_func_021CFE28
-ov01_func_021CFE28: @ 0x021CFE28
+	arm_func_start PartIcon_Destruct
+PartIcon_Destruct: @ 0x021CFE28
 	bx lr
 
 	arm_func_start PartIcon_Draw
@@ -9556,7 +9556,7 @@ ItemTrade_Destruct: @ 0x021D1F04
 	bl ItemTrade_RestoreOwnedItems
 .L_021D1F20:
 	mov r0, r4
-	bl ov01_func_021D5DB8
+	bl ItemTrade_FinishSaveOp
 	bl ItemTrade_FreeOwnedItemsBackup
 	ldr r0, ov01_data_021D1F60
 	str r0, [r4, #0xc4]

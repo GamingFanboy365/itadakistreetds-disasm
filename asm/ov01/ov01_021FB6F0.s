@@ -275,8 +275,8 @@ ov01_data_021FBA48: @ 0x021FBA48
 ov01_data_021FBA4C: @ 0x021FBA4C
 	.word 0x022487FC
 
-	arm_func_start ov01_func_021FBA50
-ov01_func_021FBA50: @ 0x021FBA50
+	arm_func_start OpponentSelect_OnCursorMoved
+OpponentSelect_OnCursorMoved: @ 0x021FBA50
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021FBC80
@@ -669,7 +669,7 @@ OpponentSelect_UpdateState2Local: @ 0x021FBCC4
 	beq .L_021FBFD0
 	mov r0, #0x93
 	bl Snd_PlaySe
-	bl ov01_func_021FBA50
+	bl OpponentSelect_OnCursorMoved
 	ldr r0, ov01_data_021FC77C
 	ldrsh r0, [r0, #0x10]
 	cmp r0, #0
@@ -6989,7 +6989,7 @@ OpponentSelect_UpdateState2Remote: @ 0x02201180
 	strh r1, [r2, #0xc8]
 	strh r1, [r2, #0xc6]
 	bl Snd_PlaySe
-	bl ov01_func_021FBA50
+	bl OpponentSelect_OnCursorMoved
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L_02201350:

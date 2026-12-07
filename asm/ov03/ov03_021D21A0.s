@@ -9209,8 +9209,8 @@ DWCi_SceneOptMovComplete: @ 0x021D9074
 ov03_data_021D9098: @ 0x021D9098
 	.word sceneOptMovComplete_procInit
 
-	arm_func_start ov03_func_021D909C
-ov03_func_021D909C: @ 0x021D909C
+	arm_func_start sceneOptMovConfirm_endScene2
+sceneOptMovConfirm_endScene2: @ 0x021D909C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
@@ -9238,8 +9238,8 @@ ov03_func_021D909C: @ 0x021D909C
 ov03_data_021D90F8: @ 0x021D90F8
 	.word DWCi_SceneOptMovWait
 
-	arm_func_start ov03_func_021D90FC
-ov03_func_021D90FC: @ 0x021D90FC
+	arm_func_start sceneOptMovConfirm_endScene1
+sceneOptMovConfirm_endScene1: @ 0x021D90FC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
@@ -9259,10 +9259,10 @@ ov03_func_021D90FC: @ 0x021D90FC
 	ldm sp!, {pc}
 	.global ov03_data_021D9140
 ov03_data_021D9140: @ 0x021D9140
-	.word ov03_func_021D909C
+	.word sceneOptMovConfirm_endScene2
 
-	arm_func_start ov03_func_021D9144
-ov03_func_021D9144: @ 0x021D9144
+	arm_func_start sceneOptMovConfirm_endScene
+sceneOptMovConfirm_endScene: @ 0x021D9144
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlDisable
@@ -9274,10 +9274,10 @@ ov03_func_021D9144: @ 0x021D9144
 	ldm sp!, {pc}
 	.global ov03_data_021D9168
 ov03_data_021D9168: @ 0x021D9168
-	.word ov03_func_021D90FC
+	.word sceneOptMovConfirm_endScene1
 
-	arm_func_start ov03_func_021D916C
-ov03_func_021D916C: @ 0x021D916C
+	arm_func_start sceneOptMovConfirm_button
+sceneOptMovConfirm_button: @ 0x021D916C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlGet
@@ -9292,14 +9292,14 @@ ov03_func_021D916C: @ 0x021D916C
 	ldm sp!, {pc}
 	.global ov03_data_021D919C
 ov03_data_021D919C: @ 0x021D919C
-	.word ov03_func_021D9144
+	.word sceneOptMovConfirm_endScene
 
-	arm_func_start ov03_func_021D91A0
-ov03_func_021D91A0: @ 0x021D91A0
+	arm_func_start sceneOptMovConfirm_draw
+sceneOptMovConfirm_draw: @ 0x021D91A0
 	bx lr
 
-	arm_func_start ov03_func_021D91A4
-ov03_func_021D91A4: @ 0x021D91A4
+	arm_func_start sceneOptMovConfirm_input
+sceneOptMovConfirm_input: @ 0x021D91A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
@@ -9312,18 +9312,18 @@ ov03_func_021D91A4: @ 0x021D91A4
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D91D0
-ov03_func_021D91D0: @ 0x021D91D0
+	arm_func_start sceneOptMovConfirm_procScene
+sceneOptMovConfirm_procScene: @ 0x021D91D0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D91A4
-	bl ov03_func_021D91A0
-	bl ov03_func_021D916C
+	bl sceneOptMovConfirm_input
+	bl sceneOptMovConfirm_draw
+	bl sceneOptMovConfirm_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021D91EC
-ov03_func_021D91EC: @ 0x021D91EC
+	arm_func_start sceneOptMovConfirm_procInit2
+sceneOptMovConfirm_procInit2: @ 0x021D91EC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlGet
@@ -9338,10 +9338,10 @@ ov03_func_021D91EC: @ 0x021D91EC
 	ldm sp!, {pc}
 	.global ov03_data_021D921C
 ov03_data_021D921C: @ 0x021D921C
-	.word ov03_func_021D91D0
+	.word sceneOptMovConfirm_procScene
 
-	arm_func_start ov03_func_021D9220
-ov03_func_021D9220: @ 0x021D9220
+	arm_func_start sceneOptMovConfirm_procInit1
+sceneOptMovConfirm_procInit1: @ 0x021D9220
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
@@ -9362,10 +9362,10 @@ ov03_func_021D9220: @ 0x021D9220
 	ldm sp!, {pc}
 	.global ov03_data_021D9268
 ov03_data_021D9268: @ 0x021D9268
-	.word ov03_func_021D91EC
+	.word sceneOptMovConfirm_procInit2
 
-	arm_func_start ov03_func_021D926C
-ov03_func_021D926C: @ 0x021D926C
+	arm_func_start sceneOptMovConfirm_procInit
+sceneOptMovConfirm_procInit: @ 0x021D926C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
@@ -9382,10 +9382,10 @@ ov03_func_021D926C: @ 0x021D926C
 	ldm sp!, {pc}
 	.global ov03_data_021D92A4
 ov03_data_021D92A4: @ 0x021D92A4
-	.word ov03_func_021D9220
+	.word sceneOptMovConfirm_procInit1
 
-	arm_func_start ov03_func_021D92A8
-ov03_func_021D92A8: @ 0x021D92A8
+	arm_func_start sceneOptMovConfirm_initGraphics
+sceneOptMovConfirm_initGraphics: @ 0x021D92A8
 	ldr r1, ov03_data_021D9310
 	ldr ip, ov03_data_021D9314
 	ldrh r0, [r1]
@@ -9432,7 +9432,7 @@ ov03_data_021D9320: @ 0x021D9320
 DWCi_SceneOptMovConfirm: @ 0x021D9324
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021D92A8
+	bl sceneOptMovConfirm_initGraphics
 	mov r0, #0x1a
 	bl DWCi_CMNlMsgDraw
 	ldr r0, ov03_data_021D9348
@@ -9441,7 +9441,7 @@ DWCi_SceneOptMovConfirm: @ 0x021D9324
 	ldm sp!, {pc}
 	.global ov03_data_021D9348
 ov03_data_021D9348: @ 0x021D9348
-	.word ov03_func_021D926C
+	.word sceneOptMovConfirm_procInit
 
 	arm_func_start sceneOptMovConfirm1_endScene2
 sceneOptMovConfirm1_endScene2: @ 0x021D934C

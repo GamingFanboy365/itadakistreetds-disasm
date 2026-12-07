@@ -405,7 +405,7 @@ Ov01List_InitEmpty: @ 0x0221D078
 	add r0, r4, #4
 	strb r1, [r2]
 	ldr r1, [r2]
-	bl ov01_func_0221D0D8
+	bl Ov01List_InitEmptyNop
 	add r1, r4, #4
 	str r1, [r1, #4]
 	mov r0, r4
@@ -418,17 +418,17 @@ Ov01ListIter_Construct: @ 0x0221D0BC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl ov01_func_0221D0DC
+	bl Ov01ListIter_ConstructNop
 	mov r0, r5
 	str r4, [r5]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov01_func_0221D0D8
-ov01_func_0221D0D8: @ 0x0221D0D8
+	arm_func_start Ov01List_InitEmptyNop
+Ov01List_InitEmptyNop: @ 0x0221D0D8
 	bx lr
 
-	arm_func_start ov01_func_0221D0DC
-ov01_func_0221D0DC: @ 0x0221D0DC
+	arm_func_start Ov01ListIter_ConstructNop
+Ov01ListIter_ConstructNop: @ 0x0221D0DC
 	bx lr
 
 	arm_func_start Ov01Camera_Set
@@ -1121,8 +1121,8 @@ TradeEntryData_Construct: @ 0x0221D9C8
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_0221D9DC
-ov01_func_0221D9DC: @ 0x0221D9DC
+	arm_func_start TradeEntryData_Destruct
+TradeEntryData_Destruct: @ 0x0221D9DC
 	bx lr
 
 	arm_func_start TradeEntryData_SetDefaults

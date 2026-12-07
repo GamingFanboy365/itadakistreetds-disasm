@@ -43,8 +43,8 @@ ov12_data_0224E80C: @ 0x0224E80C
 ov12_data_0224E810: @ 0x0224E810
 	.word 0x02250694
 
-	arm_func_start ov12_func_0224E814
-ov12_func_0224E814: @ 0x0224E814
+	arm_func_start Map08_BuildStepTables
+Map08_BuildStepTables: @ 0x0224E814
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov sl, r0
@@ -116,8 +116,8 @@ ov12_func_0224E814: @ 0x0224E814
 	add sp, sp, #0x1c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov12_func_0224E91C
-ov12_func_0224E91C: @ 0x0224E91C
+	arm_func_start Map08_CheckEnterSquare
+Map08_CheckEnterSquare: @ 0x0224E91C
 	ldrb r2, [r1, #1]
 	cmp r2, #0x12
 	movne r0, #1
@@ -311,7 +311,7 @@ Map08_InitModels: @ 0x0224E9B0
 	add r2, r4, #0x420
 	add r3, r4, #0x74
 	add r3, r3, #0x400
-	bl ov12_func_0224FA14
+	bl Map08_ReplaceAnim
 	mov r0, r4
 	add r1, r4, #0x198
 	add r1, r1, #0x400
@@ -319,7 +319,7 @@ Map08_InitModels: @ 0x0224E9B0
 	add r2, r2, #0x400
 	add r3, r4, #0xdc
 	add r3, r3, #0x400
-	bl ov12_func_0224FA14
+	bl Map08_ReplaceAnim
 	mov r0, #0xb6000
 	str r0, [r4, #0x478]
 	mov r1, #0
@@ -343,7 +343,7 @@ Map08_InitModels: @ 0x0224E9B0
 	add r2, r2, #0xb800
 	str r2, [r4, #0x52c]
 	str r1, [r4, #0x528]
-	bl ov12_func_0224F2D0
+	bl Map08_InitSlideSteps
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov12_data_0224EC78
 ov12_data_0224EC78: @ 0x0224EC78
@@ -481,11 +481,11 @@ Map08_Update: @ 0x0224EDD8
 	add r1, r4, #0x84
 	mov r0, r4
 	add r1, r1, #0x400
-	bl ov12_func_0224F8F0
+	bl Map08_UpdateMover
 	add r1, r4, #0x1c
 	mov r0, r4
 	add r1, r1, #0x400
-	bl ov12_func_0224F8F0
+	bl Map08_UpdateMover
 	ldr r0, [r4, #0x530]
 	cmp r0, #0xb
 	addls pc, pc, r0, lsl #2
@@ -552,9 +552,9 @@ Map08_Update: @ 0x0224EDD8
 	mov r0, #0x18
 	bl Snd_PlayStrm
 	mov r0, r4
-	bl ov12_func_0224FA9C
+	bl Map08Fx3E_Create
 	mov r0, r4
-	bl ov12_func_0224FCDC
+	bl Map08Fx41_Create
 	mov r0, #0
 	str r0, [r4, #0x534]
 	mov r0, #4
@@ -569,7 +569,7 @@ Map08_Update: @ 0x0224EDD8
 	mov r0, #0x69
 	bl Snd_PlaySe
 	mov r0, r4
-	bl ov12_func_0224F318
+	bl Map08_StartLayoutSwitch
 	ldr r0, ov12_data_0224F14C
 	ldr r1, ov12_data_0224F154
 	mov r2, #0
@@ -589,7 +589,7 @@ Map08_Update: @ 0x0224EDD8
 	pop {r4, r5, r6, pc}
 .L_0224EFA0:
 	mov r0, r4
-	bl ov12_func_0224F37C
+	bl Map08_UpdateLayoutSwitch
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, #0x69
@@ -601,7 +601,7 @@ Map08_Update: @ 0x0224EDD8
 	pop {r4, r5, r6, pc}
 .L_0224EFCC:
 	mov r0, r4
-	bl ov12_func_0224F468
+	bl Map08_RideStart
 	ldr r0, ov12_data_0224F14C
 	ldr r1, ov12_data_0224F158
 	mov r2, #0
@@ -611,11 +611,11 @@ Map08_Update: @ 0x0224EDD8
 	pop {r4, r5, r6, pc}
 .L_0224EFF0:
 	mov r0, r4
-	bl ov12_func_0224F5D4
+	bl Map08_IsMoverIdle
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r4
-	bl ov12_func_0224F5EC
+	bl Map08_RideWalkOn
 	mov r0, #8
 	str r0, [r4, #0x530]
 	pop {r4, r5, r6, pc}
@@ -633,17 +633,17 @@ Map08_Update: @ 0x0224EDD8
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	mov r0, r4
-	bl ov12_func_0224F654
+	bl Map08_RideCalcStep
 	mov r0, #9
 	str r0, [r4, #0x530]
 	pop {r4, r5, r6, pc}
 .L_0224F058:
 	mov r0, r4
-	bl ov12_func_0224F6FC
+	bl Map08_RideStep
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 	mov r0, r4
-	bl ov12_func_0224F7AC
+	bl Map08_RideWalkOff
 	mov r0, #0xa
 	str r0, [r4, #0x530]
 	str r0, [r4, #0x538]
@@ -659,11 +659,11 @@ Map08_Update: @ 0x0224EDD8
 	cmp r0, #0
 	popgt {r4, r5, r6, pc}
 	mov r0, r4
-	bl ov12_func_0224F820
+	bl Map08_RideWalkToNextSquare
 	ldr r1, [r4, #0x4ec]
 	mov r0, r4
 	mov r2, #4
-	bl ov12_func_0224F8A4
+	bl Map08_SetMoverState
 	ldr r0, ov12_data_0224F14C
 	ldr r1, ov12_data_0224F160
 	mov r2, #0
@@ -774,8 +774,8 @@ Map08_SetTint: @ 0x0224F1C8
 	blt .L_0224F1E4
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov12_func_0224F21C
-ov12_func_0224F21C: @ 0x0224F21C
+	arm_func_start Map08_StartEvent
+Map08_StartEvent: @ 0x0224F21C
 	cmp r1, #0
 	beq .L_0224F234
 	cmp r1, #1
@@ -787,8 +787,8 @@ ov12_func_0224F21C: @ 0x0224F21C
 	str r1, [r0, #0x530]
 	bx lr
 
-	arm_func_start ov12_func_0224F240
-ov12_func_0224F240: @ 0x0224F240
+	arm_func_start Map08_SaveState
+Map08_SaveState: @ 0x0224F240
 	ldr r2, [r0, #0x478]
 	ldr r3, [r1, #0x670]
 	cmp r2, #0xb6000
@@ -809,12 +809,12 @@ ov12_func_0224F240: @ 0x0224F240
 	str r0, [r1, #0x670]
 	bx lr
 
-	arm_func_start ov12_func_0224F28C
-ov12_func_0224F28C: @ 0x0224F28C
+	arm_func_start Map08_LoadState
+Map08_LoadState: @ 0x0224F28C
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	mov r4, r0
-	bl ov12_func_0224F3F4
+	bl Map08_ApplyLayoutOffsets
 	ldr r0, [r5, #0x670]
 	lsl r0, r0, #0x1f
 	asrs r0, r0, #0x1f
@@ -829,8 +829,8 @@ ov12_func_0224F28C: @ 0x0224F28C
 	str r0, [r4, #0x4e8]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov12_func_0224F2D0
-ov12_func_0224F2D0: @ 0x0224F2D0
+	arm_func_start Map08_InitSlideSteps
+Map08_InitSlideSteps: @ 0x0224F2D0
 	ldr r2, ov12_data_0224F314
 	add r3, r0, #0x540
 	mov r1, #0
@@ -853,8 +853,8 @@ ov12_func_0224F2D0: @ 0x0224F2D0
 ov12_data_0224F314: @ 0x0224F314
 	.word 0x02250958
 
-	arm_func_start ov12_func_0224F318
-ov12_func_0224F318: @ 0x0224F318
+	arm_func_start Map08_StartLayoutSwitch
+Map08_StartLayoutSwitch: @ 0x0224F318
 	push {r3, lr}
 	ldr r1, ov12_data_0224F378
 	add ip, r0, #0x540
@@ -885,8 +885,8 @@ ov12_func_0224F318: @ 0x0224F318
 ov12_data_0224F378: @ 0x0224F378
 	.word 0x021BA624
 
-	arm_func_start ov12_func_0224F37C
-ov12_func_0224F37C: @ 0x0224F37C
+	arm_func_start Map08_UpdateLayoutSwitch
+Map08_UpdateLayoutSwitch: @ 0x0224F37C
 	push {r4, lr}
 	mov r4, r0
 	bl BoardMapObj_UpdateSquareMove
@@ -919,8 +919,8 @@ ov12_func_0224F37C: @ 0x0224F37C
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov12_func_0224F3F4
-ov12_func_0224F3F4: @ 0x0224F3F4
+	arm_func_start Map08_ApplyLayoutOffsets
+Map08_ApplyLayoutOffsets: @ 0x0224F3F4
 	push {r3, lr}
 	ldr r1, ov12_data_0224F460
 	ldr r1, [r1, #0x1c0]
@@ -956,8 +956,8 @@ ov12_data_0224F460: @ 0x0224F460
 ov12_data_0224F464: @ 0x0224F464
 	.word 0x02250958
 
-	arm_func_start ov12_func_0224F468
-ov12_func_0224F468: @ 0x0224F468
+	arm_func_start Map08_RideStart
+Map08_RideStart: @ 0x0224F468
 	push {r3, r4, r5, lr}
 	ldr r1, ov12_data_0224F5D0
 	mov r4, r0
@@ -1039,7 +1039,7 @@ ov12_func_0224F468: @ 0x0224F468
 	ldr r1, [r4, #0x4ec]
 	mov r0, r4
 	mov r2, #2
-	bl ov12_func_0224F8A4
+	bl Map08_SetMoverState
 	ldr r1, [r4, #0x4ec]
 	ldr r0, ov12_data_0224F5D0
 	ldr lr, [r1, #0x5c]
@@ -1058,8 +1058,8 @@ ov12_func_0224F468: @ 0x0224F468
 ov12_data_0224F5D0: @ 0x0224F5D0
 	.word 0x02228CD8
 
-	arm_func_start ov12_func_0224F5D4
-ov12_func_0224F5D4: @ 0x0224F5D4
+	arm_func_start Map08_IsMoverIdle
+Map08_IsMoverIdle: @ 0x0224F5D4
 	ldr r0, [r0, #0x4ec]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -1067,8 +1067,8 @@ ov12_func_0224F5D4: @ 0x0224F5D4
 	movne r0, #0
 	bx lr
 
-	arm_func_start ov12_func_0224F5EC
-ov12_func_0224F5EC: @ 0x0224F5EC
+	arm_func_start Map08_RideWalkOn
+Map08_RideWalkOn: @ 0x0224F5EC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	ldr r1, ov12_data_0224F650
@@ -1098,8 +1098,8 @@ ov12_func_0224F5EC: @ 0x0224F5EC
 ov12_data_0224F650: @ 0x0224F650
 	.word 0x02228CD8
 
-	arm_func_start ov12_func_0224F654
-ov12_func_0224F654: @ 0x0224F654
+	arm_func_start Map08_RideCalcStep
+Map08_RideCalcStep: @ 0x0224F654
 	push {r4, r5, r6, lr}
 	mov r4, #0x3c
 	str r4, [r0, #0x520]
@@ -1149,8 +1149,8 @@ ov12_data_0224F6F4: @ 0x0224F6F4
 ov12_data_0224F6F8: @ 0x0224F6F8
 	.word 0x040002A0
 
-	arm_func_start ov12_func_0224F6FC
-ov12_func_0224F6FC: @ 0x0224F6FC
+	arm_func_start Map08_RideStep
+Map08_RideStep: @ 0x0224F6FC
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, [r4, #0x4ec]
@@ -1200,8 +1200,8 @@ ov12_data_0224F7A4: @ 0x0224F7A4
 ov12_data_0224F7A8: @ 0x0224F7A8
 	.word 0x02228D88
 
-	arm_func_start ov12_func_0224F7AC
-ov12_func_0224F7AC: @ 0x0224F7AC
+	arm_func_start Map08_RideWalkOff
+Map08_RideWalkOff: @ 0x0224F7AC
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r1, [r0, #0xc]
@@ -1234,8 +1234,8 @@ ov12_func_0224F7AC: @ 0x0224F7AC
 ov12_data_0224F81C: @ 0x0224F81C
 	.word 0x02228CD8
 
-	arm_func_start ov12_func_0224F820
-ov12_func_0224F820: @ 0x0224F820
+	arm_func_start Map08_RideWalkToNextSquare
+Map08_RideWalkToNextSquare: @ 0x0224F820
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -1272,8 +1272,8 @@ ov12_func_0224F820: @ 0x0224F820
 ov12_data_0224F8A0: @ 0x0224F8A0
 	.word 0x02228CD8
 
-	arm_func_start ov12_func_0224F8A4
-ov12_func_0224F8A4: @ 0x0224F8A4
+	arm_func_start Map08_SetMoverState
+Map08_SetMoverState: @ 0x0224F8A4
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -1284,7 +1284,7 @@ ov12_func_0224F8A4: @ 0x0224F8A4
 	add r1, r1, #0x400
 	add r2, r4, #4
 	add r3, r4, #0x58
-	bl ov12_func_0224FA58
+	bl Map08_AddBlendAnim
 	ldr r1, [r5, #0x4f4]
 	ldr r0, [r4, #0x58]
 	rsb r1, r1, #0x1000
@@ -1294,8 +1294,8 @@ ov12_func_0224F8A4: @ 0x0224F8A4
 	str r1, [r0, #4]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov12_func_0224F8F0
-ov12_func_0224F8F0: @ 0x0224F8F0
+	arm_func_start Map08_UpdateMover
+Map08_UpdateMover: @ 0x0224F8F0
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr r1, [r4]
@@ -1376,13 +1376,13 @@ ov12_func_0224F8F0: @ 0x0224F8F0
 	add r2, r4, #4
 	add r3, r4, #0x58
 	str r5, [ip]
-	bl ov12_func_0224FA14
+	bl Map08_ReplaceAnim
 	mov r0, #1
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov12_func_0224FA14
-ov12_func_0224FA14: @ 0x0224FA14
+	arm_func_start Map08_ReplaceAnim
+Map08_ReplaceAnim: @ 0x0224FA14
 	push {r4, r5, r6, lr}
 	mov r5, r2
 	mov r4, r3
@@ -1401,8 +1401,8 @@ ov12_func_0224FA14: @ 0x0224FA14
 	bl NNS_G3dRenderObjAddAnmObj
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov12_func_0224FA58
-ov12_func_0224FA58: @ 0x0224FA58
+	arm_func_start Map08_AddBlendAnim
+Map08_AddBlendAnim: @ 0x0224FA58
 	push {r3, r4, r5, lr}
 	mov r4, r3
 	ldr ip, [r4]
@@ -1421,8 +1421,8 @@ ov12_func_0224FA58: @ 0x0224FA58
 	bl NNS_G3dRenderObjAddAnmObj
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov12_func_0224FA9C
-ov12_func_0224FA9C: @ 0x0224FA9C
+	arm_func_start Map08Fx3E_Create
+Map08Fx3E_Create: @ 0x0224FA9C
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x7c
@@ -1430,7 +1430,7 @@ ov12_func_0224FA9C: @ 0x0224FA9C
 	movs r1, r0
 	beq .L_0224FAC0
 	mov r1, r4
-	bl ov12_func_0224FAD0
+	bl Map08Fx3E_Init
 	mov r1, r0
 .L_0224FAC0:
 	ldr r0, ov12_data_0224FACC
@@ -1440,8 +1440,8 @@ ov12_func_0224FA9C: @ 0x0224FA9C
 ov12_data_0224FACC: @ 0x0224FACC
 	.word 0x0219F900
 
-	arm_func_start ov12_func_0224FAD0
-ov12_func_0224FAD0: @ 0x0224FAD0
+	arm_func_start Map08Fx3E_Init
+Map08Fx3E_Init: @ 0x0224FAD0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -1500,8 +1500,8 @@ ov12_data_0224FB84: @ 0x0224FB84
 ov12_data_0224FB88: @ 0x0224FB88
 	.word 0x02250AFC
 
-	arm_func_start ov12_func_0224FB8C
-ov12_func_0224FB8C: @ 0x0224FB8C
+	arm_func_start Map08Fx3E_Destruct
+Map08Fx3E_Destruct: @ 0x0224FB8C
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov12_data_0224FBD4
@@ -1527,8 +1527,8 @@ ov12_data_0224FBD4: @ 0x0224FBD4
 ov12_data_0224FBD8: @ 0x0224FBD8
 	.word 0x0219F5FC
 
-	arm_func_start ov12_func_0224FBDC
-ov12_func_0224FBDC: @ 0x0224FBDC
+	arm_func_start Map08Fx3E_DeletingDestruct
+Map08Fx3E_DeletingDestruct: @ 0x0224FBDC
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov12_data_0224FC2C
@@ -1556,8 +1556,8 @@ ov12_data_0224FC2C: @ 0x0224FC2C
 ov12_data_0224FC30: @ 0x0224FC30
 	.word 0x0219F5FC
 
-	arm_func_start ov12_func_0224FC34
-ov12_func_0224FC34: @ 0x0224FC34
+	arm_func_start Map08Fx3E_Update
+Map08Fx3E_Update: @ 0x0224FC34
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x68]
@@ -1571,8 +1571,8 @@ ov12_func_0224FC34: @ 0x0224FC34
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov12_func_0224FC64
-ov12_func_0224FC64: @ 0x0224FC64
+	arm_func_start Map08Fx3E_Draw
+Map08Fx3E_Draw: @ 0x0224FC64
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r1, #0x800
@@ -1612,8 +1612,8 @@ ov12_data_0224FCD4: @ 0x0224FCD4
 ov12_data_0224FCD8: @ 0x0224FCD8
 	.word 0x02250978
 
-	arm_func_start ov12_func_0224FCDC
-ov12_func_0224FCDC: @ 0x0224FCDC
+	arm_func_start Map08Fx41_Create
+Map08Fx41_Create: @ 0x0224FCDC
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x84
@@ -1621,7 +1621,7 @@ ov12_func_0224FCDC: @ 0x0224FCDC
 	movs r1, r0
 	beq .L_0224FD00
 	mov r1, r4
-	bl ov12_func_0224FD10
+	bl Map08Fx41_Init
 	mov r1, r0
 .L_0224FD00:
 	ldr r0, ov12_data_0224FD0C
@@ -1631,8 +1631,8 @@ ov12_func_0224FCDC: @ 0x0224FCDC
 ov12_data_0224FD0C: @ 0x0224FD0C
 	.word 0x0219F900
 
-	arm_func_start ov12_func_0224FD10
-ov12_func_0224FD10: @ 0x0224FD10
+	arm_func_start Map08Fx41_Init
+Map08Fx41_Init: @ 0x0224FD10
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -1703,8 +1703,8 @@ ov12_data_0224FDEC: @ 0x0224FDEC
 ov12_data_0224FDF0: @ 0x0224FDF0
 	.word 0x02250B4C
 
-	arm_func_start ov12_func_0224FDF4
-ov12_func_0224FDF4: @ 0x0224FDF4
+	arm_func_start Map08Fx41_Destruct
+Map08Fx41_Destruct: @ 0x0224FDF4
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov12_data_0224FE4C
@@ -1734,8 +1734,8 @@ ov12_data_0224FE4C: @ 0x0224FE4C
 ov12_data_0224FE50: @ 0x0224FE50
 	.word 0x0219F5FC
 
-	arm_func_start ov12_func_0224FE54
-ov12_func_0224FE54: @ 0x0224FE54
+	arm_func_start Map08Fx41_DeletingDestruct
+Map08Fx41_DeletingDestruct: @ 0x0224FE54
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov12_data_0224FEB4
@@ -1767,8 +1767,8 @@ ov12_data_0224FEB4: @ 0x0224FEB4
 ov12_data_0224FEB8: @ 0x0224FEB8
 	.word 0x0219F5FC
 
-	arm_func_start ov12_func_0224FEBC
-ov12_func_0224FEBC: @ 0x0224FEBC
+	arm_func_start Map08Fx41_Update
+Map08Fx41_Update: @ 0x0224FEBC
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x68]
@@ -1785,8 +1785,8 @@ ov12_func_0224FEBC: @ 0x0224FEBC
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov12_func_0224FEF8
-ov12_func_0224FEF8: @ 0x0224FEF8
+	arm_func_start Map08Fx41_Draw
+Map08Fx41_Draw: @ 0x0224FEF8
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r1, #0x800
@@ -1826,8 +1826,8 @@ ov12_data_0224FF68: @ 0x0224FF68
 ov12_data_0224FF6C: @ 0x0224FF6C
 	.word 0x02250984
 
-	arm_func_start ov12_func_0224FF70
-ov12_func_0224FF70: @ 0x0224FF70
+	arm_func_start Map08_IsEventBusy
+Map08_IsEventBusy: @ 0x0224FF70
 	ldr r0, [r0, #0x530]
 	cmp r0, #0
 	movne r0, #1
@@ -2522,16 +2522,16 @@ ov12_func_0224FF70: @ 0x0224FF70
 	.word 0x02250A08
 	.word 0x00000000
 	.word 0x00000000
-	.word ov12_func_0224FDF4
-	.word ov12_func_0224FE54
-	.word ov12_func_0224FEBC
-	.word ov12_func_0224FEF8
+	.word Map08Fx41_Destruct
+	.word Map08Fx41_DeletingDestruct
+	.word Map08Fx41_Update
+	.word Map08Fx41_Draw
 	.word 0x00000000
 	.word 0x00000000
-	.word ov12_func_0224FB8C
-	.word ov12_func_0224FBDC
-	.word ov12_func_0224FC34
-	.word ov12_func_0224FC64
+	.word Map08Fx3E_Destruct
+	.word Map08Fx3E_DeletingDestruct
+	.word Map08Fx3E_Update
+	.word Map08Fx3E_Draw
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x02042BAC
@@ -2541,22 +2541,22 @@ ov12_func_0224FF70: @ 0x0224FF70
 	.word 0x00000000
 	.word 0x00000000
 	.word Map08_SetTint
-	.word ov12_func_0224F28C
-	.word ov12_func_0224F240
-	.word ov12_func_0224F21C
-	.word ov12_func_0224FF70
+	.word Map08_LoadState
+	.word Map08_SaveState
+	.word Map08_StartEvent
+	.word Map08_IsEventBusy
 	.word Map08_OnLoad
 	.word Map08_InitModels
 	.word Map08_FreeModels
 	.word Map08_Update
 	.word Map08_Draw
 	.word Map08_LoadTextures
-	.word ov12_func_0224E814
+	.word Map08_BuildStepTables
 	.word 0x02050468
 	.word 0x02050610
 	.word 0x02050630
 	.word 0x020508B4
-	.word ov12_func_0224E91C
+	.word Map08_CheckEnterSquare
 	.word 0x70616D2F
 	.word 0x70616D2F
 	.word 0x7461645F

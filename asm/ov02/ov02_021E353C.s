@@ -592,8 +592,8 @@ Download_OnCommError: @ 0x021E3C88
 ov02_data_021E3C9C: @ 0x021E3C9C
 	.word 0x02033980
 
-	arm_func_start ov02_func_021E3CA0
-ov02_func_021E3CA0: @ 0x021E3CA0
+	arm_func_start Download_OnCommPlayerEvent
+Download_OnCommPlayerEvent: @ 0x021E3CA0
 	push {r3, lr}
 	ldr r2, ov02_data_021E3CC4
 	mov r1, r0
@@ -1847,7 +1847,7 @@ ov02_data_021E4FD0: @ 0x021E4FD0
 	.word 0x021E793C
 	.global ov02_data_021E4FD4
 ov02_data_021E4FD4: @ 0x021E4FD4
-	.word ov02_func_021DE384
+	.word ResultPlayerEntry_Construct
 	.global ov02_data_021E4FD8
 ov02_data_021E4FD8: @ 0x021E4FD8
 	.word 0x021E77A8
@@ -1871,7 +1871,7 @@ ov02_data_021E4FF0: @ 0x021E4FF0
 	.word 0x021E741C
 	.global ov02_data_021E4FF4
 ov02_data_021E4FF4: @ 0x021E4FF4
-	.word ov02_func_021DE378
+	.word Ov02TextSprite_ArrayCtor
 	.global ov02_data_021E4FF8
 ov02_data_021E4FF8: @ 0x021E4FF8
 	.word 0x021E750C

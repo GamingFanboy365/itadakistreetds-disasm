@@ -106,9 +106,9 @@ ColleChanceCard_Update: @ 0x021DA2F0
 	mov r4, r0
 	bl ColleOther_UpdateGfx
 	mov r0, r4
-	bl ov01_func_021D9100
+	bl ColleOther_UpdateNop1
 	mov r0, r4
-	bl ov01_func_021D92AC
+	bl ColleOther_UpdateNop2
 	mov r0, r4
 	bl ColleChanceCard_HandleInput
 	mov r0, r4
@@ -127,9 +127,9 @@ ov01_data_021DA334: @ 0x021DA334
 ColleChanceCard_Callback8: @ 0x021DA338
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D9104
+	bl ColleOther_Callback8Nop1
 	mov r0, r4
-	bl ov01_func_021D92B0
+	bl ColleOther_Callback8Nop2
 	mov r0, r4
 	bl ColleChanceCard_LoadMainScreen
 	mov r0, r4
@@ -588,7 +588,7 @@ ColleChara_LoadMainScreen: @ 0x021DA978
 	mov r2, #0x600
 	bl GX_LoadBG3Scr
 	mov r0, r4
-	bl ov01_func_021DBAE8
+	bl ColleChara_LoadMainScreenNop
 	pop {r4, pc}
 	.global ov01_data_021DA9CC
 ov01_data_021DA9CC: @ 0x021DA9CC
@@ -1893,8 +1893,8 @@ ov01_data_021DBAE0: @ 0x021DBAE0
 ov01_data_021DBAE4: @ 0x021DBAE4
 	.word 0x04000540
 
-	arm_func_start ov01_func_021DBAE8
-ov01_func_021DBAE8: @ 0x021DBAE8
+	arm_func_start ColleChara_LoadMainScreenNop
+ColleChara_LoadMainScreenNop: @ 0x021DBAE8
 	bx lr
 
 	arm_func_start ColleChara_FreeChara
@@ -2050,9 +2050,9 @@ ColleChara_Update: @ 0x021DBCD8
 	mov r4, r0
 	bl ColleOther_UpdateGfx
 	mov r0, r4
-	bl ov01_func_021D9100
+	bl ColleOther_UpdateNop1
 	mov r0, r4
-	bl ov01_func_021D92AC
+	bl ColleOther_UpdateNop2
 	mov r0, r4
 	bl ColleChara_HandleInput
 	mov r0, r4
@@ -2063,9 +2063,9 @@ ColleChara_Update: @ 0x021DBCD8
 ColleChara_Callback8: @ 0x021DBD08
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D9104
+	bl ColleOther_Callback8Nop1
 	mov r0, r4
-	bl ov01_func_021D92B0
+	bl ColleOther_Callback8Nop2
 	mov r0, r4
 	bl ColleChara_LoadMainScreen
 	mov r0, r4
@@ -7181,7 +7181,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r0, #0x22
 	bl AvatarTradeWl_SetState
 	add r0, sp, #0x74
-	bl ov01_func_0221D9DC
+	bl TradeEntryData_Destruct
 	b .L_021E0894
 .L_021E002C:
 	mov r0, r4

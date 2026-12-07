@@ -104,7 +104,7 @@ Map05_InitModels: @ 0x0224E7FC
 	add r3, r4, #0x22c
 	bl BoardMapObj_LoadAnim
 	mov r0, r4
-	bl ov09_func_0224EAE8
+	bl Map05_InitPathModel
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.global ov09_data_0224E910
@@ -184,7 +184,7 @@ Map05_Update: @ 0x0224E9C0
 	mov r2, #1
 	bl BoardMapObj_StepAnim
 	mov r0, r4
-	bl ov09_func_0224EB18
+	bl Map05_UpdatePathModel
 	pop {r4, pc}
 
 	arm_func_start Map05_Draw
@@ -248,23 +248,23 @@ Map05_SetTint: @ 0x0224EA94
 	blt .L_0224EAB0
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov09_func_0224EAE8
-ov09_func_0224EAE8: @ 0x0224EAE8
+	arm_func_start Map05_InitPathModel
+Map05_InitPathModel: @ 0x0224EAE8
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
 	add r2, r4, #0x200
 	strh r1, [r2]
 	strh r1, [r2, #2]
-	bl ov09_func_0224EC78
+	bl Map05_SetPathTarget
 	ldr r0, [r4, #0x1f4]
 	str r0, [r4, #0x210]
 	ldr r0, [r4, #0x1f8]
 	str r0, [r4, #0x218]
 	pop {r4, pc}
 
-	arm_func_start ov09_func_0224EB18
-ov09_func_0224EB18: @ 0x0224EB18
+	arm_func_start Map05_UpdatePathModel
+Map05_UpdatePathModel: @ 0x0224EB18
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x210]
@@ -282,7 +282,7 @@ ov09_func_0224EB18: @ 0x0224EB18
 	strhs r0, [r4, #0x1fc]
 	ldr r1, [r4, #0x1fc]
 	mov r0, r4
-	bl ov09_func_0224EC78
+	bl Map05_SetPathTarget
 	mov r0, #0
 	str r0, [r4, #0x204]
 .L_0224EB68:
@@ -360,8 +360,8 @@ ov09_func_0224EB18: @ 0x0224EB18
 ov09_data_0224EC74: @ 0x0224EC74
 	.word 0x020AF370
 
-	arm_func_start ov09_func_0224EC78
-ov09_func_0224EC78: @ 0x0224EC78
+	arm_func_start Map05_SetPathTarget
+Map05_SetPathTarget: @ 0x0224EC78
 	mov r2, #0xc
 	mul r2, r1, r2
 	ldr r3, ov09_data_0224ECA4

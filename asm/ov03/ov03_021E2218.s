@@ -3590,8 +3590,8 @@ ov03_data_021E4CD4: @ 0x021E4CD4
 ov03_data_021E4CD8: @ 0x021E4CD8
 	.word sceneSetUsbComplete_procInit
 
-	arm_func_start ov03_func_021E4CDC
-ov03_func_021E4CDC: @ 0x021E4CDC
+	arm_func_start sceneSetUsbReady_endScene2
+sceneSetUsbReady_endScene2: @ 0x021E4CDC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
@@ -3656,8 +3656,8 @@ ov03_data_021E4DAC: @ 0x021E4DAC
 ov03_data_021E4DB0: @ 0x021E4DB0
 	.word DWCi_SceneSetUsbReady1
 
-	arm_func_start ov03_func_021E4DB4
-ov03_func_021E4DB4: @ 0x021E4DB4
+	arm_func_start sceneSetUsbReady_endScene1
+sceneSetUsbReady_endScene1: @ 0x021E4DB4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
@@ -3690,10 +3690,10 @@ ov03_data_021E4E1C: @ 0x021E4E1C
 	.word 0x021F6134
 	.global ov03_data_021E4E20
 ov03_data_021E4E20: @ 0x021E4E20
-	.word ov03_func_021E4CDC
+	.word sceneSetUsbReady_endScene2
 
-	arm_func_start ov03_func_021E4E24
-ov03_func_021E4E24: @ 0x021E4E24
+	arm_func_start sceneSetUsbReady_endScene
+sceneSetUsbReady_endScene: @ 0x021E4E24
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlDisable
@@ -3705,10 +3705,10 @@ ov03_func_021E4E24: @ 0x021E4E24
 	ldm sp!, {pc}
 	.global ov03_data_021E4E48
 ov03_data_021E4E48: @ 0x021E4E48
-	.word ov03_func_021E4DB4
+	.word sceneSetUsbReady_endScene1
 
-	arm_func_start ov03_func_021E4E4C
-ov03_func_021E4E4C: @ 0x021E4E4C
+	arm_func_start sceneSetUsbReady_button
+sceneSetUsbReady_button: @ 0x021E4E4C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlGet
@@ -3738,14 +3738,14 @@ ov03_data_021E4EA0: @ 0x021E4EA0
 	.word 0x021F6134
 	.global ov03_data_021E4EA4
 ov03_data_021E4EA4: @ 0x021E4EA4
-	.word ov03_func_021E4E24
+	.word sceneSetUsbReady_endScene
 
-	arm_func_start ov03_func_021E4EA8
-ov03_func_021E4EA8: @ 0x021E4EA8
+	arm_func_start sceneSetUsbReady_draw
+sceneSetUsbReady_draw: @ 0x021E4EA8
 	bx lr
 
-	arm_func_start ov03_func_021E4EAC
-ov03_func_021E4EAC: @ 0x021E4EAC
+	arm_func_start sceneSetUsbReady_input
+sceneSetUsbReady_input: @ 0x021E4EAC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
@@ -3765,18 +3765,18 @@ ov03_func_021E4EAC: @ 0x021E4EAC
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021E4EF0
-ov03_func_021E4EF0: @ 0x021E4EF0
+	arm_func_start sceneSetUsbReady_procScene
+sceneSetUsbReady_procScene: @ 0x021E4EF0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl ov03_func_021E4EAC
-	bl ov03_func_021E4EA8
-	bl ov03_func_021E4E4C
+	bl sceneSetUsbReady_input
+	bl sceneSetUsbReady_draw
+	bl sceneSetUsbReady_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021E4F0C
-ov03_func_021E4F0C: @ 0x021E4F0C
+	arm_func_start sceneSetUsbReady_procInit2
+sceneSetUsbReady_procInit2: @ 0x021E4F0C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlGet
@@ -3791,10 +3791,10 @@ ov03_func_021E4F0C: @ 0x021E4F0C
 	ldm sp!, {pc}
 	.global ov03_data_021E4F3C
 ov03_data_021E4F3C: @ 0x021E4F3C
-	.word ov03_func_021E4EF0
+	.word sceneSetUsbReady_procScene
 
-	arm_func_start ov03_func_021E4F40
-ov03_func_021E4F40: @ 0x021E4F40
+	arm_func_start sceneSetUsbReady_procInit1
+sceneSetUsbReady_procInit1: @ 0x021E4F40
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
@@ -3815,10 +3815,10 @@ ov03_func_021E4F40: @ 0x021E4F40
 	ldm sp!, {pc}
 	.global ov03_data_021E4F88
 ov03_data_021E4F88: @ 0x021E4F88
-	.word ov03_func_021E4F0C
+	.word sceneSetUsbReady_procInit2
 
-	arm_func_start ov03_func_021E4F8C
-ov03_func_021E4F8C: @ 0x021E4F8C
+	arm_func_start sceneSetUsbReady_procInit
+sceneSetUsbReady_procInit: @ 0x021E4F8C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r1, #1
@@ -3843,10 +3843,10 @@ ov03_func_021E4F8C: @ 0x021E4F8C
 	ldm sp!, {pc}
 	.global ov03_data_021E4FE4
 ov03_data_021E4FE4: @ 0x021E4FE4
-	.word ov03_func_021E4F40
+	.word sceneSetUsbReady_procInit1
 
-	arm_func_start ov03_func_021E4FE8
-ov03_func_021E4FE8: @ 0x021E4FE8
+	arm_func_start sceneSetUsbReady_initGraphics
+sceneSetUsbReady_initGraphics: @ 0x021E4FE8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021E5080
@@ -3926,7 +3926,7 @@ DWCi_SceneSetUsbReady: @ 0x021E50AC
 	ldr r0, ov03_data_021E50FC
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021E4FE8
+	bl sceneSetUsbReady_initGraphics
 	mov r0, #8
 	bl DWCi_HLlLoad
 	mov r0, #0x38
@@ -3946,7 +3946,7 @@ ov03_data_021E50FC: @ 0x021E50FC
 	.word 0x021F6134
 	.global ov03_data_021E5100
 ov03_data_021E5100: @ 0x021E5100
-	.word ov03_func_021E4F8C
+	.word sceneSetUsbReady_procInit
 
 	arm_func_start sceneSetUsbReady1_procBoth1
 sceneSetUsbReady1_procBoth1: @ 0x021E5104

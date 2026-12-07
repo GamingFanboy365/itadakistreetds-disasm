@@ -43,8 +43,8 @@ ov10_data_0224E80C: @ 0x0224E80C
 ov10_data_0224E810: @ 0x0224E810
 	.word 0x0224F384
 
-	arm_func_start ov10_func_0224E814
-ov10_func_0224E814: @ 0x0224E814
+	arm_func_start Map06_BuildStepTables
+Map06_BuildStepTables: @ 0x0224E814
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov sl, r0
@@ -277,13 +277,13 @@ Map06_Update: @ 0x0224EA98
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov10_func_0224EBB0
+	bl Map06_ToggleSquareLayout
 	mov r0, #3
 	str r0, [r4, #0x9c]
 	pop {r4, pc}
 .L_0224EB30:
 	mov r0, r4
-	bl ov10_func_0224EBCC
+	bl Map06_UpdateSquareMove
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4, #0x9c]
@@ -325,15 +325,15 @@ Map06_SetTint: @ 0x0224EB68
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov10_func_0224EBA0
-ov10_func_0224EBA0: @ 0x0224EBA0
+	arm_func_start Map06_StartEvent
+Map06_StartEvent: @ 0x0224EBA0
 	cmp r1, #0
 	moveq r1, #1
 	streq r1, [r0, #0x9c]
 	bx lr
 
-	arm_func_start ov10_func_0224EBB0
-ov10_func_0224EBB0: @ 0x0224EBB0
+	arm_func_start Map06_ToggleSquareLayout
+Map06_ToggleSquareLayout: @ 0x0224EBB0
 	ldr r1, ov10_data_0224EBC4
 	ldr ip, ov10_data_0224EBC8
 	ldr r1, [r1, #0x1c0]
@@ -346,8 +346,8 @@ ov10_data_0224EBC4: @ 0x0224EBC4
 ov10_data_0224EBC8: @ 0x0224EBC8
 	.word 0x0204FCBC
 
-	arm_func_start ov10_func_0224EBCC
-ov10_func_0224EBCC: @ 0x0224EBCC
+	arm_func_start Map06_UpdateSquareMove
+Map06_UpdateSquareMove: @ 0x0224EBCC
 	push {r4, lr}
 	mov r4, r0
 	bl BoardMapObj_UpdateSquareMove
@@ -357,8 +357,8 @@ ov10_func_0224EBCC: @ 0x0224EBCC
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov10_func_0224EBEC
-ov10_func_0224EBEC: @ 0x0224EBEC
+	arm_func_start Map06_IsEventBusy
+Map06_IsEventBusy: @ 0x0224EBEC
 	ldr r0, [r0, #0x9c]
 	cmp r0, #0
 	movne r0, #1
@@ -1070,15 +1070,15 @@ ov10_func_0224EBEC: @ 0x0224EBEC
 	.word Map06_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
-	.word ov10_func_0224EBA0
-	.word ov10_func_0224EBEC
+	.word Map06_StartEvent
+	.word Map06_IsEventBusy
 	.word Map06_OnLoad
 	.word Map06_InitModels
 	.word Map06_FreeModels
 	.word Map06_Update
 	.word Map06_Draw
 	.word Map06_LoadTextures
-	.word ov10_func_0224E814
+	.word Map06_BuildStepTables
 	.word 0x02050468
 	.word 0x02050610
 	.word 0x02050630

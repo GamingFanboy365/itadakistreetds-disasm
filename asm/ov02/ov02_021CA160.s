@@ -532,8 +532,8 @@ ov02_data_021CA83C: @ 0x021CA83C
 ov02_data_021CA840: @ 0x021CA840
 	.word 0x021E7320
 
-	arm_func_start ov02_func_021CA844
-ov02_func_021CA844: @ 0x021CA844
+	arm_func_start Ov02Model_SetLightEnableFlags
+Ov02Model_SetLightEnableFlags: @ 0x021CA844
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #4]
@@ -1072,13 +1072,13 @@ Ov02List_InitEmpty: @ 0x021CAF04
 	sub sp, sp, #4
 	mov r1, #0
 	mov r4, r0
-	bl ov02_func_021CAF48
+	bl Ov02ListIter_Construct
 	ldrb r1, [sp]
 	sub r2, sp, #4
 	add r0, r4, #4
 	strb r1, [r2]
 	ldr r1, [r2]
-	bl ov02_func_021CAF64
+	bl Ov02List_InitEmptyNop
 	add r1, r4, #4
 	str r1, [r1, #4]
 	mov r0, r4
@@ -1086,22 +1086,22 @@ Ov02List_InitEmpty: @ 0x021CAF04
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov02_func_021CAF48
-ov02_func_021CAF48: @ 0x021CAF48
+	arm_func_start Ov02ListIter_Construct
+Ov02ListIter_Construct: @ 0x021CAF48
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl ov02_func_021CAF68
+	bl Ov02ListIter_ConstructNop
 	mov r0, r5
 	str r4, [r5]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov02_func_021CAF64
-ov02_func_021CAF64: @ 0x021CAF64
+	arm_func_start Ov02List_InitEmptyNop
+Ov02List_InitEmptyNop: @ 0x021CAF64
 	bx lr
 
-	arm_func_start ov02_func_021CAF68
-ov02_func_021CAF68: @ 0x021CAF68
+	arm_func_start Ov02ListIter_ConstructNop
+Ov02ListIter_ConstructNop: @ 0x021CAF68
 	bx lr
 
 	arm_func_start SceneResult_Enter
@@ -1652,7 +1652,7 @@ ov02_data_021CB66C: @ 0x021CB66C
 	.word 0x021BF238
 	.global ov02_data_021CB670
 ov02_data_021CB670: @ 0x021CB670
-	.word ov02_func_021DC10C
+	.word Result_OnCommPlayerEvent
 	.global ov02_data_021CB674
 ov02_data_021CB674: @ 0x021CB674
 	.word Result_OnWifiCommError
@@ -2100,7 +2100,7 @@ Result_UpdateState: @ 0x021CB8F0
 	cmp r0, #0
 	addne sp, sp, #0x10
 	popne {r3, pc}
-	bl ov02_func_021DBD74
+	bl Result_PackPlayersAndEnterEntry
 .L_021CBB94:
 	add sp, sp, #0x10
 	pop {r3, pc}
@@ -4088,7 +4088,7 @@ Result_LoadAwardTrophies: @ 0x021CD398
 	ldr r0, [r5, #8]
 	str r0, [r2, #0xa0]
 	ldr r0, [r3, r8, lsl #2]
-	bl ov02_func_021CA844
+	bl Ov02Model_SetLightEnableFlags
 	add r8, r8, #1
 	cmp r8, #3
 	add r5, r5, #0xc

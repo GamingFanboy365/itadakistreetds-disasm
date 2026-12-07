@@ -144,7 +144,7 @@ ov17_data_0224E97C: @ 0x0224E97C
 	.word 0xFFFFF19A
 	.global ov17_data_0224E980
 ov17_data_0224E980: @ 0x0224E980
-	.word ov17_func_0224ED70
+	.word Map13_HontaiNodeCallback
 	.global ov17_data_0224E984
 ov17_data_0224E984: @ 0x0224E984
 	.word 0x0224F2C4
@@ -296,7 +296,7 @@ Map13_Draw: @ 0x0224EAC4
 	asr r1, r1, #5
 	str r1, [r4, #0x150]
 	ldr r2, [r4, #0x154]
-	bl ov17_func_0224EC4C
+	bl Map13_SetFog
 	add r0, r4, #0x34
 	bl NNS_G3dDraw
 	mov r0, #0x1e
@@ -360,8 +360,8 @@ Map13_SetTint: @ 0x0224EBFC
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov17_func_0224EC4C
-ov17_func_0224EC4C: @ 0x0224EC4C
+	arm_func_start Map13_SetFog
+Map13_SetFog: @ 0x0224EC4C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 	ldr r0, ov17_data_0224ED60
@@ -447,8 +447,8 @@ ov17_data_0224ED68: @ 0x0224ED68
 ov17_data_0224ED6C: @ 0x0224ED6C
 	.word 0x45800000
 
-	arm_func_start ov17_func_0224ED70
-ov17_func_0224ED70: @ 0x0224ED70
+	arm_func_start Map13_HontaiNodeCallback
+Map13_HontaiNodeCallback: @ 0x0224ED70
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0

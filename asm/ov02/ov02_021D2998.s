@@ -6047,7 +6047,7 @@ Result_UpdateSaveResults: @ 0x021D7830
 	beq .L_021D7B48
 	mov r0, #0x8f
 	bl Snd_PlaySe
-	bl ov02_func_021DBE40
+	bl Result_ClearSuspendSlot
 	ldr r0, ov02_data_021D7B70
 	mov r2, #0x2000
 	ldrsh r0, [r0, #0xc4]
@@ -6106,7 +6106,7 @@ Result_UpdateSaveResults: @ 0x021D7830
 	ldrh r0, [r1, #0xda]
 	cmp r0, #0
 	bne .L_021D7AD4
-	bl ov02_func_021DBE40
+	bl Result_ClearSuspendSlot
 	ldr r0, ov02_data_021D7B70
 	mov r2, #0x2000
 	ldrsh r0, [r0, #0xc4]
@@ -6274,7 +6274,7 @@ Result_UpdateSaveAndContinue: @ 0x021D7B7C
 	moveq r1, #0x1a
 	movne r1, #0x18
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021DBE40
+	bl Result_ClearSuspendSlot
 .L_021D7CA8:
 	ldr r0, ov02_data_021D7D84
 	ldrh r0, [r0, #2]
@@ -6318,7 +6318,7 @@ Result_UpdateSaveAndContinue: @ 0x021D7B7C
 	beq .L_021D7D78
 	mov r0, #0x8f
 	bl Snd_PlaySe
-	bl ov02_func_021DBE40
+	bl Result_ClearSuspendSlot
 	mov r0, #3
 	mov r1, #0x10
 	mov r2, #0x2000
@@ -6501,7 +6501,7 @@ Result_UpdateSaveNextStage: @ 0x021D7DA4
 	ldr r0, ov02_data_021D8144
 	mov r1, #0x17
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021DBE40
+	bl Result_ClearSuspendSlot
 	b .L_021D811C
 .L_021D7F9C:
 	bl Result_SaveStep
@@ -6532,7 +6532,7 @@ Result_UpdateSaveNextStage: @ 0x021D7DA4
 	ldr r0, ov02_data_021D8144
 	mov r1, #0x18
 	str r1, [r0, #0xa7c]
-	bl ov02_func_021DBE40
+	bl Result_ClearSuspendSlot
 	b .L_021D811C
 .L_021D8010:
 	ldr r0, ov02_data_021D8128
@@ -6569,7 +6569,7 @@ Result_UpdateSaveNextStage: @ 0x021D7DA4
 	beq .L_021D80D4
 	mov r0, #0x8f
 	bl Snd_PlaySe
-	bl ov02_func_021DBE40
+	bl Result_ClearSuspendSlot
 	ldr r0, ov02_data_021D812C
 	mov r1, #0x10
 	ldrh r0, [r0, #0xda]
@@ -9171,7 +9171,7 @@ Result_LoadSpecialTrophy: @ 0x021DA1D4
 	ldr r0, [r4, r6, lsl #2]
 	strh r2, [r0, #0xa4]
 	ldr r0, [r4, r6, lsl #2]
-	bl ov02_func_021CA844
+	bl Ov02Model_SetLightEnableFlags
 	add sp, sp, #0xc4
 	pop {r4, r5, r6, r7, pc}
 	.global ov02_data_021DA358

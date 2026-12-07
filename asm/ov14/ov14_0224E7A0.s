@@ -447,15 +447,15 @@ Map10_SetTint: @ 0x0224ED18
 	bl NNS_G3dMdlSetMdlAmbAll
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov14_func_0224ED98
-ov14_func_0224ED98: @ 0x0224ED98
+	arm_func_start Map10_StartEvent
+Map10_StartEvent: @ 0x0224ED98
 	cmp r1, #2
 	moveq r1, #1
 	streq r1, [r0, #0x154]
 	bx lr
 
-	arm_func_start ov14_func_0224EDA8
-ov14_func_0224EDA8: @ 0x0224EDA8
+	arm_func_start Map10_IsEventBusy
+Map10_IsEventBusy: @ 0x0224EDA8
 	ldr r0, [r0, #0x154]
 	cmp r0, #0
 	movne r0, #1
@@ -982,8 +982,8 @@ ov14_func_0224EDA8: @ 0x0224EDA8
 	.word Map10_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
-	.word ov14_func_0224ED98
-	.word ov14_func_0224EDA8
+	.word Map10_StartEvent
+	.word Map10_IsEventBusy
 	.word Map10_OnLoad
 	.word Map10_InitModels
 	.word Map10_FreeModels

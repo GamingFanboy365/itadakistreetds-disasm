@@ -157,7 +157,7 @@ proves it.
 Sprites with embedded tiles never load a `.knch`. Their engine is the one
 their VRAM is reserved on: `Knce_GetMaxCellObjBytes(knce, engine)` called with the
 `.knce` just loaded from a constant path (`gfxrefs.embedded_reserves`). The first rule covers the Monster Colosseum monsters
-(`ov23_func_022536E0` loads `casi3_obj.icl[N*0x20:+0x20]` into OBJ palette slot
+(`ColosseumMonster_Create` loads `casi3_obj.icl[N*0x20:+0x20]` into OBJ palette slot
 11+player and plays animation N).
 
 ### What "verified" requires

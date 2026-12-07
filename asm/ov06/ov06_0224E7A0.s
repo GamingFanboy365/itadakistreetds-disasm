@@ -547,18 +547,18 @@ Map02_Update: @ 0x0224ED30
 	pop {r4, pc}
 .L_0224EF54:
 	mov r0, r4
-	bl ov06_func_0224F11C
+	bl Map02_DoorEvtStart
 	mov r0, #3
 	str r0, [r4, #0x38c]
 	pop {r4, pc}
 .L_0224EF68:
 	mov r0, r4
 	mov r1, #1
-	bl ov06_func_0224F538
+	bl Map02_IsDoorOpened
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov06_func_0224F1FC
+	bl Map02_DoorEvtWalkIn
 	mov r0, #4
 	str r0, [r4, #0x38c]
 	pop {r4, pc}
@@ -569,18 +569,18 @@ Map02_Update: @ 0x0224ED30
 	cmp r0, #0
 	popgt {r4, pc}
 	mov r0, r4
-	bl ov06_func_0224F2DC
+	bl Map02_DoorEvtPlaceAtExit
 	mov r0, #5
 	str r0, [r4, #0x38c]
 	pop {r4, pc}
 .L_0224EFB8:
 	mov r0, r4
 	mov r1, #0
-	bl ov06_func_0224F538
+	bl Map02_IsDoorOpened
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov06_func_0224F38C
+	bl Map02_DoorEvtWalkOut
 	mov r0, #6
 	str r0, [r4, #0x38c]
 	pop {r4, pc}
@@ -597,7 +597,7 @@ Map02_Update: @ 0x0224ED30
 	bl SquareFx_Create
 .L_0224F008:
 	mov r0, r4
-	bl ov06_func_0224F454
+	bl Map02_DoorEvtWalkToNextSquare
 	mov r0, #7
 	str r0, [r4, #0x38c]
 	pop {r4, pc}
@@ -611,17 +611,17 @@ Map02_Update: @ 0x0224ED30
 	pop {r4, pc}
 .L_0224F038:
 	mov r0, r4
-	bl ov06_func_0224F564
+	bl Map02_CloseDoors
 	mov r0, #9
 	str r0, [r4, #0x38c]
 	pop {r4, pc}
 .L_0224F04C:
 	mov r0, r4
-	bl ov06_func_0224F5CC
+	bl Map02_IsExitDoorFaded
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov06_func_0224F580
+	bl Map02_DeleteDoors
 	mov r0, #0
 	str r0, [r4, #0x38c]
 	pop {r4, pc}
@@ -670,8 +670,8 @@ Map02_SetTint: @ 0x0224F0A8
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov06_func_0224F0F8
-ov06_func_0224F0F8: @ 0x0224F0F8
+	arm_func_start Map02_StartEvent
+Map02_StartEvent: @ 0x0224F0F8
 	cmp r1, #3
 	beq .L_0224F110
 	cmp r1, #4
@@ -683,8 +683,8 @@ ov06_func_0224F0F8: @ 0x0224F0F8
 	str r1, [r0, #0x38c]
 	bx lr
 
-	arm_func_start ov06_func_0224F11C
-ov06_func_0224F11C: @ 0x0224F11C
+	arm_func_start Map02_DoorEvtStart
+Map02_DoorEvtStart: @ 0x0224F11C
 	push {r3, r4, r5, lr}
 	ldr r1, ov06_data_0224F1F0
 	ldr r2, ov06_data_0224F1F4
@@ -737,7 +737,7 @@ ov06_func_0224F11C: @ 0x0224F11C
 	mov r1, r0
 	mov r0, r4
 	mov r2, #0
-	bl ov06_func_0224F5E4
+	bl Map02DoorFx_Create
 	str r0, [r5, #0x3a4]
 	pop {r3, r4, r5, pc}
 	.global ov06_data_0224F1F0
@@ -750,8 +750,8 @@ ov06_data_0224F1F4: @ 0x0224F1F4
 ov06_data_0224F1F8: @ 0x0224F1F8
 	.word 0x021BA624
 
-	arm_func_start ov06_func_0224F1FC
-ov06_func_0224F1FC: @ 0x0224F1FC
+	arm_func_start Map02_DoorEvtWalkIn
+Map02_DoorEvtWalkIn: @ 0x0224F1FC
 	push {r3, r4, lr}
 	sub sp, sp, #0x1c
 	ldr r1, ov06_data_0224F2D8
@@ -812,8 +812,8 @@ ov06_func_0224F1FC: @ 0x0224F1FC
 ov06_data_0224F2D8: @ 0x0224F2D8
 	.word 0x02228CD8
 
-	arm_func_start ov06_func_0224F2DC
-ov06_func_0224F2DC: @ 0x0224F2DC
+	arm_func_start Map02_DoorEvtPlaceAtExit
+Map02_DoorEvtPlaceAtExit: @ 0x0224F2DC
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x18
 	mov r6, r0
@@ -852,7 +852,7 @@ ov06_func_0224F2DC: @ 0x0224F2DC
 	mov r0, r5
 	mov r1, r4
 	mov r2, #1
-	bl ov06_func_0224F5E4
+	bl Map02DoorFx_Create
 	str r0, [r6, #0x3a8]
 	add sp, sp, #0x18
 	pop {r4, r5, r6, pc}
@@ -863,8 +863,8 @@ ov06_data_0224F384: @ 0x0224F384
 ov06_data_0224F388: @ 0x0224F388
 	.word 0x02228D88
 
-	arm_func_start ov06_func_0224F38C
-ov06_func_0224F38C: @ 0x0224F38C
+	arm_func_start Map02_DoorEvtWalkOut
+Map02_DoorEvtWalkOut: @ 0x0224F38C
 	push {r3, r4, lr}
 	sub sp, sp, #0x1c
 	ldr r0, [r0, #0x3a0]
@@ -921,8 +921,8 @@ ov06_data_0224F44C: @ 0x0224F44C
 ov06_data_0224F450: @ 0x0224F450
 	.word 0x00000E66
 
-	arm_func_start ov06_func_0224F454
-ov06_func_0224F454: @ 0x0224F454
+	arm_func_start Map02_DoorEvtWalkToNextSquare
+Map02_DoorEvtWalkToNextSquare: @ 0x0224F454
 	push {r4, r5, lr}
 	sub sp, sp, #0x1c
 	mov r5, r0
@@ -985,8 +985,8 @@ ov06_func_0224F454: @ 0x0224F454
 ov06_data_0224F534: @ 0x0224F534
 	.word 0x02228CD8
 
-	arm_func_start ov06_func_0224F538
-ov06_func_0224F538: @ 0x0224F538
+	arm_func_start Map02_IsDoorOpened
+Map02_IsDoorOpened: @ 0x0224F538
 	cmp r1, #0
 	ldr r1, [r0, #0x398]
 	beq .L_0224F550
@@ -1000,18 +1000,18 @@ ov06_func_0224F538: @ 0x0224F538
 	ldr r0, [r0, #0x84]
 	bx lr
 
-	arm_func_start ov06_func_0224F564
-ov06_func_0224F564: @ 0x0224F564
+	arm_func_start Map02_CloseDoors
+Map02_CloseDoors: @ 0x0224F564
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x3a4]
-	bl ov06_func_0224FAE0
+	bl Map02DoorFx_Close
 	ldr r0, [r4, #0x3a8]
-	bl ov06_func_0224FAE0
+	bl Map02DoorFx_Close
 	pop {r4, pc}
 
-	arm_func_start ov06_func_0224F580
-ov06_func_0224F580: @ 0x0224F580
+	arm_func_start Map02_DeleteDoors
+Map02_DeleteDoors: @ 0x0224F580
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x3a4]
@@ -1036,8 +1036,8 @@ ov06_data_0224F5C4: @ 0x0224F5C4
 ov06_data_0224F5C8: @ 0x0224F5C8
 	.word 0x02228CD8
 
-	arm_func_start ov06_func_0224F5CC
-ov06_func_0224F5CC: @ 0x0224F5CC
+	arm_func_start Map02_IsExitDoorFaded
+Map02_IsExitDoorFaded: @ 0x0224F5CC
 	ldr r0, [r0, #0x3a8]
 	ldr r0, [r0, #0x8c]
 	cmp r0, #0
@@ -1045,8 +1045,8 @@ ov06_func_0224F5CC: @ 0x0224F5CC
 	movne r0, #0
 	bx lr
 
-	arm_func_start ov06_func_0224F5E4
-ov06_func_0224F5E4: @ 0x0224F5E4
+	arm_func_start Map02DoorFx_Create
+Map02DoorFx_Create: @ 0x0224F5E4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r0, #0xa0
@@ -1058,7 +1058,7 @@ ov06_func_0224F5E4: @ 0x0224F5E4
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl ov06_func_0224F630
+	bl Map02DoorFx_Init
 	mov r4, r0
 .L_0224F618:
 	ldr r0, ov06_data_0224F62C
@@ -1070,8 +1070,8 @@ ov06_func_0224F5E4: @ 0x0224F5E4
 ov06_data_0224F62C: @ 0x0224F62C
 	.word 0x0219F900
 
-	arm_func_start ov06_func_0224F630
-ov06_func_0224F630: @ 0x0224F630
+	arm_func_start Map02DoorFx_Init
+Map02DoorFx_Init: @ 0x0224F630
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x18
 	ldr r4, ov06_data_0224F76C
@@ -1132,7 +1132,7 @@ ov06_func_0224F630: @ 0x0224F630
 	mov r1, #0
 	bic r2, r2, #1
 	str r2, [r3, #0x24]
-	bl ov06_func_0224FB10
+	bl Map02DoorFx_SetAnim
 	mov r0, #1
 	str r0, [r5, #0x98]
 	mov r0, #4
@@ -1140,7 +1140,7 @@ ov06_func_0224F630: @ 0x0224F630
 .L_0224F734:
 	mov r0, r5
 	mov r1, #1
-	bl ov06_func_0224FB10
+	bl Map02DoorFx_SetAnim
 	mov r2, #0
 	str r2, [r5, #0x98]
 	ldr r1, [r5, #0x9c]
@@ -1163,8 +1163,8 @@ ov06_data_0224F770: @ 0x0224F770
 ov06_data_0224F774: @ 0x0224F774
 	.word 0x02250404
 
-	arm_func_start ov06_func_0224F778
-ov06_func_0224F778: @ 0x0224F778
+	arm_func_start Map02DoorFx_Destruct
+Map02DoorFx_Destruct: @ 0x0224F778
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov06_data_0224F7DC
@@ -1198,8 +1198,8 @@ ov06_data_0224F7DC: @ 0x0224F7DC
 ov06_data_0224F7E0: @ 0x0224F7E0
 	.word 0x0219F5FC
 
-	arm_func_start ov06_func_0224F7E4
-ov06_func_0224F7E4: @ 0x0224F7E4
+	arm_func_start Map02DoorFx_DeletingDestruct
+Map02DoorFx_DeletingDestruct: @ 0x0224F7E4
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, ov06_data_0224F850
@@ -1235,8 +1235,8 @@ ov06_data_0224F850: @ 0x0224F850
 ov06_data_0224F854: @ 0x0224F854
 	.word 0x0219F5FC
 
-	arm_func_start ov06_func_0224F858
-ov06_func_0224F858: @ 0x0224F858
+	arm_func_start Map02DoorFx_Update
+Map02DoorFx_Update: @ 0x0224F858
 	push {r4, lr}
 	sub sp, sp, #0x18
 	mov r4, r0
@@ -1387,8 +1387,8 @@ ov06_func_0224F858: @ 0x0224F858
 	add sp, sp, #0x18
 	pop {r4, pc}
 
-	arm_func_start ov06_func_0224FA60
-ov06_func_0224FA60: @ 0x0224FA60
+	arm_func_start Map02DoorFx_Draw
+Map02DoorFx_Draw: @ 0x0224FA60
 	push {r3, r4, lr}
 	sub sp, sp, #0x24
 	mov r4, r0
@@ -1432,15 +1432,15 @@ ov06_data_0224FAD8: @ 0x0224FAD8
 ov06_data_0224FADC: @ 0x0224FADC
 	.word 0x02250268
 
-	arm_func_start ov06_func_0224FAE0
-ov06_func_0224FAE0: @ 0x0224FAE0
+	arm_func_start Map02DoorFx_Close
+Map02DoorFx_Close: @ 0x0224FAE0
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0x88]
 	cmp r1, #1
 	bne .L_0224FB04
 	mov r1, #2
-	bl ov06_func_0224FB10
+	bl Map02DoorFx_SetAnim
 	mov r0, #0x10
 	str r0, [r4, #0x90]
 .L_0224FB04:
@@ -1448,8 +1448,8 @@ ov06_func_0224FAE0: @ 0x0224FAE0
 	str r0, [r4, #0x7c]
 	pop {r4, pc}
 
-	arm_func_start ov06_func_0224FB10
-ov06_func_0224FB10: @ 0x0224FB10
+	arm_func_start Map02DoorFx_SetAnim
+Map02DoorFx_SetAnim: @ 0x0224FB10
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x70]
@@ -1469,8 +1469,8 @@ ov06_func_0224FB10: @ 0x0224FB10
 	bl ModelAnim_Create
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov06_func_0224FB54
-ov06_func_0224FB54: @ 0x0224FB54
+	arm_func_start Map02_IsEventBusy
+Map02_IsEventBusy: @ 0x0224FB54
 	ldr r0, [r0, #0x38c]
 	cmp r0, #0
 	movne r0, #1
@@ -1998,17 +1998,17 @@ ov06_func_0224FB54: @ 0x0224FB54
 	.word 0x022502F8
 	.word 0x00000000
 	.word 0x00000000
-	.word ov06_func_0224F778
-	.word ov06_func_0224F7E4
-	.word ov06_func_0224F858
-	.word ov06_func_0224FA60
+	.word Map02DoorFx_Destruct
+	.word Map02DoorFx_DeletingDestruct
+	.word Map02DoorFx_Update
+	.word Map02DoorFx_Draw
 	.word 0x00000000
 	.word 0x00000000
 	.word Map02_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
-	.word ov06_func_0224F0F8
-	.word ov06_func_0224FB54
+	.word Map02_StartEvent
+	.word Map02_IsEventBusy
 	.word Map02_OnLoad
 	.word Map02_InitModels
 	.word Map02_FreeModels

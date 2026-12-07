@@ -470,7 +470,7 @@ Result_UpdateRecords: @ 0x021DAF0C
 	add sb, sb, #1
 	cmp sb, #4
 	blt .L_021DAF58
-	bl ov02_func_021DB594
+	bl Result_UpdateRecordCounters
 	ldr r4, ov02_data_021DB224
 	mov r5, #0
 	mov r6, r4
@@ -515,7 +515,7 @@ Result_UpdateRecords: @ 0x021DAF0C
 	blt .L_021DB178
 	add r0, sp, #0
 	add r1, sp, #0x2e
-	bl ov02_func_021DBCF0
+	bl Result_CalcRecordRanks
 	mov r7, #0
 	add r6, sp, #0
 	add r2, sp, #0x5c
@@ -806,8 +806,8 @@ ov02_data_021DB58C: @ 0x021DB58C
 ov02_data_021DB590: @ 0x021DB590
 	.word 0x000003E7
 
-	arm_func_start ov02_func_021DB594
-ov02_func_021DB594: @ 0x021DB594
+	arm_func_start Result_UpdateRecordCounters
+Result_UpdateRecordCounters: @ 0x021DB594
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	ldr r4, ov02_data_021DBC0C
@@ -1351,8 +1351,8 @@ Result_CalcRecordRating: @ 0x021DBC34
 ov02_data_021DBCEC: @ 0x021DBCEC
 	.word 0x021BBE90
 
-	arm_func_start ov02_func_021DBCF0
-ov02_func_021DBCF0: @ 0x021DBCF0
+	arm_func_start Result_CalcRecordRanks
+Result_CalcRecordRanks: @ 0x021DBCF0
 	push {r4, r5, r6, lr}
 	mov r6, #0
 	mov r5, #1
@@ -1391,8 +1391,8 @@ ov02_func_021DBCF0: @ 0x021DBCF0
 	blt .L_021DBD08
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov02_func_021DBD74
-ov02_func_021DBD74: @ 0x021DBD74
+	arm_func_start Result_PackPlayersAndEnterEntry
+Result_PackPlayersAndEnterEntry: @ 0x021DBD74
 	push {r3, r4, r5, lr}
 	ldr r2, ov02_data_021DBE24
 	ldr r3, ov02_data_021DBE28
@@ -1461,8 +1461,8 @@ ov02_data_021DBE38: @ 0x021DBE38
 ov02_data_021DBE3C: @ 0x021DBE3C
 	.word 0x021E5A28
 
-	arm_func_start ov02_func_021DBE40
-ov02_func_021DBE40: @ 0x021DBE40
+	arm_func_start Result_ClearSuspendSlot
+Result_ClearSuspendSlot: @ 0x021DBE40
 	push {r3, lr}
 	sub sp, sp, #0x28
 	ldr r0, ov02_data_021DBF28
@@ -1689,8 +1689,8 @@ Result_OnWirelessCommError: @ 0x021DC0F4
 ov02_data_021DC108: @ 0x021DC108
 	.word 0x02033980
 
-	arm_func_start ov02_func_021DC10C
-ov02_func_021DC10C: @ 0x021DC10C
+	arm_func_start Result_OnCommPlayerEvent
+Result_OnCommPlayerEvent: @ 0x021DC10C
 	push {r3, r4, r5, lr}
 	ldr r1, ov02_data_021DC150
 	mov r5, r0
@@ -4279,14 +4279,14 @@ Ov02BlockOp_DeletingDestruct: @ 0x021DE334
 ov02_data_021DE374: @ 0x021DE374
 	.word 0x021E5A38
 
-	arm_func_start ov02_func_021DE378
-ov02_func_021DE378: @ 0x021DE378
+	arm_func_start Ov02TextSprite_ArrayCtor
+Ov02TextSprite_ArrayCtor: @ 0x021DE378
 	mov r1, #0
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start ov02_func_021DE384
-ov02_func_021DE384: @ 0x021DE384
+	arm_func_start ResultPlayerEntry_Construct
+ResultPlayerEntry_Construct: @ 0x021DE384
 	mov r1, #0
 	str r1, [r0, #0x50]
 	add r3, r0, #0x5c
@@ -9325,7 +9325,7 @@ ov02_data_021E2458: @ 0x021E2458
 	.word 0x021BF238
 	.global ov02_data_021E245C
 ov02_data_021E245C: @ 0x021E245C
-	.word ov02_func_021E3CA0
+	.word Download_OnCommPlayerEvent
 	.global ov02_data_021E2460
 ov02_data_021E2460: @ 0x021E2460
 	.word Download_OnCommError

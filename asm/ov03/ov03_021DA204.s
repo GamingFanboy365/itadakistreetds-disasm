@@ -9114,8 +9114,8 @@ DWCi_SceneSetListSave: @ 0x021E1240
 ov03_data_021E1264: @ 0x021E1264
 	.word sceneSetListSave_procInit
 
-	arm_func_start ov03_func_021E1268
-ov03_func_021E1268: @ 0x021E1268
+	arm_func_start sceneSetRakuButton_procError1
+sceneSetRakuButton_procError1: @ 0x021E1268
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_WINlIsInit
@@ -9128,10 +9128,10 @@ ov03_func_021E1268: @ 0x021E1268
 	ldm sp!, {pc}
 	.global ov03_data_021E1290
 ov03_data_021E1290: @ 0x021E1290
-	.word ov03_func_021E14C0
+	.word sceneSetRakuButton_endScene
 
-	arm_func_start ov03_func_021E1294
-ov03_func_021E1294: @ 0x021E1294
+	arm_func_start sceneSetRakuButton_procError
+sceneSetRakuButton_procError: @ 0x021E1294
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_WINlGet
@@ -9147,10 +9147,10 @@ ov03_func_021E1294: @ 0x021E1294
 	ldm sp!, {pc}
 	.global ov03_data_021E12C8
 ov03_data_021E12C8: @ 0x021E12C8
-	.word ov03_func_021E1268
+	.word sceneSetRakuButton_procError1
 
-	arm_func_start ov03_func_021E12CC
-ov03_func_021E12CC: @ 0x021E12CC
+	arm_func_start sceneSetRakuButton_checkRaku
+sceneSetRakuButton_checkRaku: @ 0x021E12CC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_RAKUlGetState
@@ -9192,13 +9192,13 @@ ov03_data_021E1354: @ 0x021E1354
 	.word 0x021F60F8
 	.global ov03_data_021E1358
 ov03_data_021E1358: @ 0x021E1358
-	.word ov03_func_021E14C0
+	.word sceneSetRakuButton_endScene
 	.global ov03_data_021E135C
 ov03_data_021E135C: @ 0x021E135C
-	.word ov03_func_021E1294
+	.word sceneSetRakuButton_procError
 
-	arm_func_start ov03_func_021E1360
-ov03_func_021E1360: @ 0x021E1360
+	arm_func_start sceneSetRakuButton_endScene2
+sceneSetRakuButton_endScene2: @ 0x021E1360
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
@@ -9265,8 +9265,8 @@ ov03_data_021E1438: @ 0x021E1438
 ov03_data_021E143C: @ 0x021E143C
 	.word DWCi_SceneSetRakuButton1
 
-	arm_func_start ov03_func_021E1440
-ov03_func_021E1440: @ 0x021E1440
+	arm_func_start sceneSetRakuButton_endScene1
+sceneSetRakuButton_endScene1: @ 0x021E1440
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
@@ -9304,10 +9304,10 @@ ov03_data_021E14B8: @ 0x021E14B8
 	.word 0x021F60F8
 	.global ov03_data_021E14BC
 ov03_data_021E14BC: @ 0x021E14BC
-	.word ov03_func_021E1360
+	.word sceneSetRakuButton_endScene2
 
-	arm_func_start ov03_func_021E14C0
-ov03_func_021E14C0: @ 0x021E14C0
+	arm_func_start sceneSetRakuButton_endScene
+sceneSetRakuButton_endScene: @ 0x021E14C0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlDisable
@@ -9319,10 +9319,10 @@ ov03_func_021E14C0: @ 0x021E14C0
 	ldm sp!, {pc}
 	.global ov03_data_021E14E4
 ov03_data_021E14E4: @ 0x021E14E4
-	.word ov03_func_021E1440
+	.word sceneSetRakuButton_endScene1
 
-	arm_func_start ov03_func_021E14E8
-ov03_func_021E14E8: @ 0x021E14E8
+	arm_func_start sceneSetRakuButton_button
+sceneSetRakuButton_button: @ 0x021E14E8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlGet
@@ -9338,14 +9338,14 @@ ov03_func_021E14E8: @ 0x021E14E8
 	ldm sp!, {pc}
 	.global ov03_data_021E151C
 ov03_data_021E151C: @ 0x021E151C
-	.word ov03_func_021E14C0
+	.word sceneSetRakuButton_endScene
 
-	arm_func_start ov03_func_021E1520
-ov03_func_021E1520: @ 0x021E1520
+	arm_func_start sceneSetRakuButton_draw
+sceneSetRakuButton_draw: @ 0x021E1520
 	bx lr
 
-	arm_func_start ov03_func_021E1524
-ov03_func_021E1524: @ 0x021E1524
+	arm_func_start sceneSetRakuButton_input
+sceneSetRakuButton_input: @ 0x021E1524
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
@@ -9357,7 +9357,7 @@ ov03_func_021E1524: @ 0x021E1524
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_021E154C:
-	bl ov03_func_021E171C
+	bl sceneSetRakuButton_DWCi_IsFold
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
@@ -9366,21 +9366,21 @@ ov03_func_021E1524: @ 0x021E1524
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021E156C
-ov03_func_021E156C: @ 0x021E156C
+	arm_func_start sceneSetRakuButton_procScene
+sceneSetRakuButton_procScene: @ 0x021E156C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0xa
 	bl OS_Sleep
-	bl ov03_func_021E12CC
-	bl ov03_func_021E1524
-	bl ov03_func_021E1520
-	bl ov03_func_021E14E8
+	bl sceneSetRakuButton_checkRaku
+	bl sceneSetRakuButton_input
+	bl sceneSetRakuButton_draw
+	bl sceneSetRakuButton_button
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start ov03_func_021E1594
-ov03_func_021E1594: @ 0x021E1594
+	arm_func_start sceneSetRakuButton_procInit2
+sceneSetRakuButton_procInit2: @ 0x021E1594
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl DWCi_BTNlGet
@@ -9395,10 +9395,10 @@ ov03_func_021E1594: @ 0x021E1594
 	ldm sp!, {pc}
 	.global ov03_data_021E15C4
 ov03_data_021E15C4: @ 0x021E15C4
-	.word ov03_func_021E156C
+	.word sceneSetRakuButton_procScene
 
-	arm_func_start ov03_func_021E15C8
-ov03_func_021E15C8: @ 0x021E15C8
+	arm_func_start sceneSetRakuButton_procInit1
+sceneSetRakuButton_procInit1: @ 0x021E15C8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
@@ -9414,10 +9414,10 @@ ov03_func_021E15C8: @ 0x021E15C8
 	ldm sp!, {pc}
 	.global ov03_data_021E15FC
 ov03_data_021E15FC: @ 0x021E15FC
-	.word ov03_func_021E1594
+	.word sceneSetRakuButton_procInit2
 
-	arm_func_start ov03_func_021E1600
-ov03_func_021E1600: @ 0x021E1600
+	arm_func_start sceneSetRakuButton_procInit
+sceneSetRakuButton_procInit: @ 0x021E1600
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
@@ -9434,10 +9434,10 @@ ov03_func_021E1600: @ 0x021E1600
 	ldm sp!, {pc}
 	.global ov03_data_021E1638
 ov03_data_021E1638: @ 0x021E1638
-	.word ov03_func_021E15C8
+	.word sceneSetRakuButton_procInit1
 
-	arm_func_start ov03_func_021E163C
-ov03_func_021E163C: @ 0x021E163C
+	arm_func_start sceneSetRakuButton_initGraphics
+sceneSetRakuButton_initGraphics: @ 0x021E163C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, ov03_data_021E16BC
@@ -9499,7 +9499,7 @@ DWCi_SceneSetRakuButton: @ 0x021E16D8
 	ldr r0, ov03_data_021E1714
 	mov r1, #0
 	strb r1, [r0]
-	bl ov03_func_021E163C
+	bl sceneSetRakuButton_initGraphics
 	bl DWCi_HLlLoadSet
 	mov r0, #0x25
 	bl DWCi_CMNlMsgDraw
@@ -9514,10 +9514,10 @@ ov03_data_021E1714: @ 0x021E1714
 	.word 0x021F60F8
 	.global ov03_data_021E1718
 ov03_data_021E1718: @ 0x021E1718
-	.word ov03_func_021E1600
+	.word sceneSetRakuButton_procInit
 
-	arm_func_start ov03_func_021E171C
-ov03_func_021E171C: @ 0x021E171C
+	arm_func_start sceneSetRakuButton_DWCi_IsFold
+sceneSetRakuButton_DWCi_IsFold: @ 0x021E171C
 	ldr r0, ov03_data_021E1738
 	ldrh r0, [r0]
 	and r0, r0, #0x8000

@@ -3661,8 +3661,8 @@ ov00 022157AC AiShared_ClearDistrict         # zeroes +0x28/+0x2C, the 4-player 
 ov00 02216AFC AiShared_UpdateShares          # entry d +0x30 + p*4 = player p shares (+0x1A0[d]) for every district (AiShared_SetShares)
 ov00 02215ADC AiShared_SetShares             # (entry, p, n): +0x30 + p*4 = n
 ov00 02216B78 AiShared_UpdateSquares         # per square, +0x7E4 + i*0x38: index, type, +4, +6, Square_GetOwnerIndex, value (+0x14) of type 0xB/0xC
-ov00 022167A4 AiShared_Update                # ov00_func_02215800 per district, AiShared_UpdateSquares, ov00_func_02216964, AiShared_UpdateShares, ov00_func_02216A38
-ov00 0221B77C Ai_SumOwnInvestRoom            # sum over districts of entry +0x50 + own index*4 (Square_GetInvestRoom totals written by ov00_func_02215830)
+ov00 022167A4 AiShared_Update                # ov00_func_02215800 per district, AiShared_UpdateSquares, AiShared_CountSquareKinds, AiShared_UpdateShares, AiShared_UpdateDistrictStats
+ov00 0221B77C Ai_SumOwnInvestRoom            # sum over districts of entry +0x50 + own index*4 (Square_GetInvestRoom totals written by AiShared_UpdateDistrict)
 ov00 022180A0 Ai_CanAffordSquare             # (this, square index): PlayerCtl_GetCashPlusStock >= square +0x14
 ov00 0221A8AC Ai_IsCashStockBelow500         # (this, cmd): cmd +0x28 = PlayerCtl_GetCashPlusStock < 500; returns it
 ov00 022126D0 Ai_CharaMapDistrictMatch       # (chara <= 0x15, map, district): 1 when both equal the 8-byte entry 0x02222ED8[chara]
@@ -3684,7 +3684,7 @@ ov00 0221C274 PlayerCtl_TurnStartReset              # vt+0x2C: clears +0x5C, wai
 ov00 0221C324 PlayerCtl_TurnStartPlan               # vt+0x30: Ai_MmTradeShop, Ai_MmRebuild, Ai_SetTargetSquare; fills the cmd slots
 ov00 0221C654 PlayerCtl_EndTurn                     # vt+0x34: debug "EndTurn:ply:%d"; clears +4, +0x654..+0x660, +0x664/+0x668 = -1; called through the vtable by Turn_ShowStartMessage
 ov00 02217908 Ai_UpdateParamRow              # (this, print): +0x720 = Ai_CalcParamRow, +0x3B4 = PlayerCtl_GetVPParamRow; debug "AI:gs:(%d:%d):%d->%d"
-ov00 02218AD4 Ai_CalcParamRow                # VPParam row index 0-7 from assets, Ai_SumOwnInvestRoom, ov00_func_02216C00/02216C88 (Ai_UpdateParamRow)
+ov00 02218AD4 Ai_CalcParamRow                # VPParam row index 0-7 from assets, Ai_SumOwnInvestRoom, Ai_CountUnownedShopSquares/02216C88 (Ai_UpdateParamRow)
 ov00 0221BCF4 Ai_GetCmdSlot                  # (this, kind): 1 -> +0x404 "get sell stock cmd.", 5 -> +0x44C auction, 4 -> +0x494 trade, 6 -> +0x4DC rebuild, else +0x3BC
 ov00 0221BDB4 Ai_ResetCmd                    # (this, kind): debug "reset sell stock/auction/trade/rebuild/dice cmd": moves that slot to +0x3BC and clears it (kind 0xC)
 ov00 0222172C Ai_ChooseMenuItem              # +0xB74 = 1 (sell stock slot filled by 02218DF0/022191CC/02218EC8/vt+0xD0) or 3 with +0xB78 = 4/1/0 (Ai_GetCmdSlot 5/4/6), else 0; caller Board_ReadStateKeys
@@ -3697,7 +3697,7 @@ ov00 0221DB78 Ai_DecideSquareAction          # (this, kind): 0 unless player +0x
 ov00 0221D348 Ai_DecideUnownedSquareThunk    # vt+0xDC (Ai_DecideSquareAction kind 1): cmd kind 3, tail call Ai_DecideUnownedSquare
 ov00 0221AC80 Ai_DecideUnownedSquare         # Ai_CanAffordSquare, Ai_CharaMapDistrictMatch(chara, map, district); cmd +0x28 = 1 declines; copies cmd to +0x3BC
 ov00 0221D35C Ai_DecideOwnedSquareThunk      # vt+0xE0 (Ai_DecideSquareAction kind 2): cmd kind 3, tail call Ai_DecideOwnedSquare
-ov00 0221ADA0 Ai_DecideOwnedSquare           # ov00_func_02218210 (Square_GetOwnerIndex, Game_GetPlayer); copies cmd to +0x3BC
+ov00 0221ADA0 Ai_DecideOwnedSquare           # Ai_Decide5xBuy (Square_GetOwnerIndex, Game_GetPlayer); copies cmd to +0x3BC
 ov00 0221D370 Ai_RespondBuyBlank             # vt+0xE4 (kind 3, unowned type-0xC square): cmd kind 0xA, +0xC = current square, Ai_BasicBuyBlank -> +0x1C, or +0x28 = 1 and +0x784 = 8
 ov00 0221B4F0 Ai_BasicBuyBlank               # debug "VPBS:[BasicBuyBlank] choose bld <%d %d %d %d %d %d>"; Lot_GetKindValue; returns the chosen kind or < 0
 ov00 0221D188 Ai_DecideInvest                # vt+0xD8 (kind 4, Invest_Begin): Ai_EvalInvest; copies cmd to +0x3BC
@@ -4468,7 +4468,7 @@ ov00 02205CBC EtcAreaSlotPanel_FreeFiles     # Mem_Free of the loaded files; cal
 ov00 02205D18 EtcAreaSlotPanel_Open          # File_LoadToHeap /sys/bg/sys_slot.icg, etc_areaslot.isc, etc_stopbtn.isc; GX_LoadBG2Char, EtcAreaSlotPanel_SetBlend; caller ChanceSub_Start
 ov00 02205EA8 EtcAreaSlotPanel_ReadKeys      # Game_SetPlayerSubmode; caller ChanceSub_ReadAreaSlotKeys
 ov00 02205F38 EtcAreaSlotPanel_Update        # Snd_StopSeqBySeqNo, Snd_PlaySe, EtcAreaSlotPanel_Stop; caller ChanceSub_UpdateAreaSlot
-ov00 02205FF8 EtcAreaSlotPanel_Draw          # BgMap_CopyRect, Sprite_AddToDrawList, ov00_func_021D79D8; caller ChanceSub_Draw
+ov00 02205FF8 EtcAreaSlotPanel_Draw          # BgMap_CopyRect, Sprite_AddToDrawList, AreaSlotSeq_Step; caller ChanceSub_Draw
 ov00 02206130 EtcAreaSlotPanel_Close         # SpriteMark_Pop, EtcAreaSlotPanel_SetBlend, EtcAreaSlotPanel_FreeFiles; caller ChanceSub_UpdateAreaSlot
 ov00 02206210 EtcAreaSlotPanel_SetBlend      # G2x_SetBlendAlpha_; callers EtcAreaSlotPanel_Open, EtcAreaSlotPanel_Close
 ov00 02206358 KyoubaiNameplatePanel_Init     # SpriteMark_Init, clears the file slot; init list SceneBoard_InitObjects with 0x0222CBB8
@@ -5393,7 +5393,7 @@ ov20 02253CEC Slot_DrawSprites  # last call of SceneCasino1_Update: Sprite_SetOa
 ov21 022514B4 SceneCasino2_SetVramBanks  # Vram_DisableAllBanks, GX_SetBankFor*/GX_SetGraphicsMode/GXS_SetGraphicsMode, BG0 CNT 0x8004; caller SceneCasino2_Init
 ov21 02251708 SceneCasino2_LoadGfx  # casi2_bg_s.icg to G2_GetBG0CharPtr and G2S_GetBG1CharPtr, casi2_bg_u0-u4/s0/s1.isc, v64_casi2_obj_0/2 knce/knch, palettes 0x05000400/0x05000600; caller SceneCasino2_Init
 ov21 022519B4 SceneCasino2_LoadPalettes  # casi2_obj.icl -> 0x05000200, casi2_bg_s.icl -> 0x05000000; CasinoGfx callback set by ov00_func_0220923C in SceneCasino2_Init
-ov21 02251B1C Amida_BuildRandomLayout  # SceneCasino2_Init: RNG 0x0219C980 shuffles the 6 two-byte entries at 0x02256B66, takes them until their counts add to 7, ov21_func_02251D14 per row with 0x02256B48
+ov21 02251B1C Amida_BuildRandomLayout  # SceneCasino2_Init: RNG 0x0219C980 shuffles the 6 two-byte entries at 0x02256B66, takes them until their counts add to 7, Amida_SetCell per row with 0x02256B48
 ov21 02252CBC Amida_ShowWelcome  # +0x10 = casinoMsg 38, CasinoWin_ShowMsgSized; SceneCasino2_Update state 0 after CasinoGfx_UpdateEnter
 ov21 02252D34 Amida_ReadMsgKeys  # states 1 and 7: CasinoWin_ReadChoiceKeys at casinoMsg 1, else A (player +0x14E bit 0) -> 0x17, timer -> 0x3B
 ov21 02252ECC Amida_UpdateIntroMsgs  # state 1: CasinoWin_HandleChoiceCmd at casinoMsg 1, next entry of 0x02256BB4 (casinoMsg 38, 1, 39-51, 16); 1 at the end
@@ -5403,7 +5403,7 @@ ov21 02253484 Amida_WrapPipeIndex  # (p, d): *p += d wrapped into 0..2; caller A
 ov21 02253E30 Amida_SetChosenPipe  # (obj, pipe, entry): +0x28 = pipe, +0x2C = entry; Amida_HandlePipeChoice passes +8 and +0x5C + pipe*6
 ov21 022534B0 Amida_BlinkPipeCursor  # while state +4 is 3: the pipe equal to +8 alternates map entry 0xF02D/0xE020 (counter +0xC, 20 frames); SceneCasino2_Update
 ov21 02252A7C Amida_UpdateScroll  # state 5: +0x58 += 6 up to 0x160; above 0xC0 DISPCNT BG bits 0x1C00
-ov21 02252990 Amida_UpdateObjects  # states 1-6: ov21_func_022540AC on +0x18, per item at +0xF0 ov21_func_02256720 / ov21_func_02255DB0 / ov21_func_02256508
+ov21 02252990 Amida_UpdateObjects  # states 1-6: AmidaPlayer_Update on +0x18, per item at +0xF0 AmidaItem_Update / Amida_CheckItemTouch / AmidaItem_StopAnim
 ov21 022530E8 Amida_UpdateResultMsgs  # state 7: on 0x17/0x3B Amida_ShowResultMsg
 ov21 02253160 Amida_ShowResultMsg  # by Amida_GetPrizeKind: casinoMsg 58/59 coins, 55, 52, 53/54, 56/57; CasinoWin_ShowMsg
 ov21 02255CF4 Amida_GivePrize  # by item kind: Player_AddCash(Amida_CalcCoinPrize), Player_AddDokodemoCards(1), or 0x02228CD8+0x218 = 2/3; SceneCasino2_Update
@@ -5413,7 +5413,7 @@ ov21 02253F2C Amida_GetPrizeKind  # AmidaItem_GetKind(+0xBC); switch in Amida_Sh
 ov21 022564D0 AmidaItem_GetKind  # byte +4; Amida_GivePrize, Amida_GetPrizeKind, AmidaItem_FreeData switch on it
 ov21 02256AA8 AmidaItem_Delete  # AmidaItem_FreeData when +0x34, Mem_FreeThunk; caller SceneCasino2_Exit
 ov21 02256AD0 AmidaItem_FreeData  # Mem_FreeThunk(+0x34) for kinds 0-8; caller AmidaItem_Delete
-ov21 02253568 Amida_DrawSprites  # Sprite_SetOamTarget main/sub, ov21_func_02255960, ov21_func_022569D0 per item, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino2_Update
+ov21 02253568 Amida_DrawSprites  # Sprite_SetOamTarget main/sub, AmidaPlayer_Draw, AmidaItem_Draw per item, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino2_Update
 # --- ov22: /casino/casino4 tarot game (state object at [0x02256200]: +0x28 13 cards, +0x118 targets) ---
 ov22 02251440 SceneCasino4_SetVramBanks  # Vram_DisableAllBanks, GX_SetBankFor* incl. OBJ ext palettes, GX/GXS_SetGraphicsMode, G2x_SetBlendAlpha_; caller SceneCasino4_Init
 ov22 022516BC SceneCasino4_LoadGfx  # casi4_bg_u/s.icg (G2_GetBG0/BG1CharPtr, G2S_GetBG0CharPtr), casi4_bg_s0/u0_0/u0_1.isc, v64_casi4_obj_u0/u1/s0, trans_casi4_obj_c%02d.knce; caller SceneCasino4_Init
@@ -5436,15 +5436,15 @@ ov22 02253168 Tarot_ShowIntroMsg  # next entry of 0x02255E64 (casinoMsg 115, 116
 ov22 02253064 Tarot_UpdateIntroMsgs  # CasinoWin_HandleChoiceCmd at casinoMsg 1, then Tarot_ShowIntroMsg
 ov22 02252824 Tarot_ReadCardKeys  # keys +0x14E: left/right -> 0xA/0xB, up/down -> 8/9, A -> 0x15; touch -> Tarot_HitTestCards; timer -> 0x3B
 ov22 02252C04 Tarot_HitTestCards  # TarotCard_HitTest over the 13 cards at the touch point; cmd 0xC, or 0x14 for the card +0x1D already touched
-ov22 02252924 Tarot_HandleCardCmd  # 0xA/0xB -> ov22_func_022529EC(-1/+1), 8/9 -> ov22_func_02252AF8(-1/+1), 0xC/0x14 -> ov22_func_02252C94, 0x15/0x3B -> Tarot_PickCard
-ov22 02252D50 Tarot_PickCard  # card under the cursor (TarotCard_HitTest at +0xC/+0x10) stored at +0x5C[group] and +0x64, ov22_func_02254200, CasinoWin_Close + CasinoWin_Init, +8 = 5
-ov22 022548BC Tarot_ShowCardMsgs  # the picked card's two messages (group 0: 0x02255EA0, group 1: 0x02255EC8, casinoMsg 151 with 0x022281C0+0x24), then the Tarot_Target* function by index or ov22_func_02254CCC
+ov22 02252924 Tarot_HandleCardCmd  # 0xA/0xB -> Tarot_MoveCursorX(-1/+1), 8/9 -> Tarot_MoveCursorY(-1/+1), 0xC/0x14 -> Tarot_HandleTouchCmd, 0x15/0x3B -> Tarot_PickCard
+ov22 02252D50 Tarot_PickCard  # card under the cursor (TarotCard_HitTest at +0xC/+0x10) stored at +0x5C[group] and +0x64, TarotCard_StartPick, CasinoWin_Close + CasinoWin_Init, +8 = 5
+ov22 022548BC Tarot_ShowCardMsgs  # the picked card's two messages (group 0: 0x02255EA0, group 1: 0x02255EC8, casinoMsg 151 with 0x022281C0+0x24), then the Tarot_Target* function by index or Tarot_SetResultCard
 ov22 02254A74 Tarot_TargetCurrentPlayer  # targets[0] = current player (0x02228CD8+0x38 +0x18C), count 1; group 0 index 0 (casinoMsg 134/135)
 ov22 02254A98 Tarot_TargetRandomPlayer  # one of the players with +0x1BE != 0xFF by RNG 0x0219C980; group 0 index 1 (casinoMsg 140/141)
 ov22 02254BF8 Tarot_TargetTopPlayers  # players with Player_CountRicherPlayers == 0; group 0 index 2 (casinoMsg 132/133)
 ov22 02254B28 Tarot_TargetLastPlayers  # players with the highest Player_CountRicherPlayers; group 0 index 3 (casinoMsg 136/137)
 ov22 02254C60 Tarot_TargetAllPlayers  # every player with +0x1BE != 0xFF; group 0 index 4 (casinoMsg 138/139)
-ov22 02254CEC Tarot_ReadRevealKeys  # card in state ov22_func_022544C4 or ov22_func_02254314: A or human touch -> 0x17, timer or 30 frames (+0x20) -> 0x3B
+ov22 02254CEC Tarot_ReadRevealKeys  # card in state TarotCard_StateShowMsgs or TarotCard_StateWaitReveal: A or human touch -> 0x17, timer or 30 frames (+0x20) -> 0x3B
 ov22 02254E14 Tarot_HandleRevealCmd  # same card states: on 0x17/0x3B card +0x24 = 1
 ov22 022533B0 Tarot_ShowEndMsg  # next of 0x02255E88 (casinoMsg 128, 129), CasinoWin_ShowMsg; 1 after both
 ov22 02253330 Tarot_UpdateEndMsgs  # on 0x17/0x3B Tarot_ShowEndMsg
@@ -5455,13 +5455,13 @@ ov22 02253D18 Tarot_BrightenSub  # +0xC4 up to 0, G2x_SetBlendBrightness_(0x0400
 ov22 0225343C Tarot_DrawSprites  # Sprite_SetOamTarget, card/text sprite draws, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino4_Update
 # --- ov23: /casino/casino3 monster colosseum (state object at [0x02256500]: +0x34 the 4 monsters) ---
 ov23 022514E0 SceneCasino3_SetVramBanks  # Vram_DisableAllBanks, GX_SetBankFor*/GX_SetGraphicsMode/GXS_SetGraphicsMode; caller SceneCasino3_Init
-ov23 022516E8 SceneCasino3_LoadGfx  # casi3_bg_u0.icg (G2_GetBG0CharPtr), casi1_bg_s.icg (G2S_GetBG0CharPtr), casi3_bg_u0-u3.isc, casi1_bg_sd.isc, v64_casi3_obj_0, ov23_func_022550E4; caller SceneCasino3_Init
+ov23 022516E8 SceneCasino3_LoadGfx  # casi3_bg_u0.icg (G2_GetBG0CharPtr), casi1_bg_s.icg (G2S_GetBG0CharPtr), casi3_bg_u0-u3.isc, casi1_bg_sd.isc, v64_casi3_obj_0, ColosseumBattle_Create; caller SceneCasino3_Init
 ov23 0225144C SceneCasino3_LoadPalettes  # casi3_obj_a.icl -> 0x05000200, casi3_obj.icl range -> 0x050003E0, casi3_bg_u.icl -> 0x05000000; CasinoGfx callback set by ov00_func_0220923C
 ov23 02252860 Colosseum_ReadMsgKeys  # CasinoWin_ReadChoiceKeys at casinoMsg 1, A (+0x14E bit 0) -> 0x17, timer -> 0x3B; SceneCasino3_Update
 ov23 022529F0 Colosseum_UpdateIntroMsgs  # CasinoWin_HandleChoiceCmd at casinoMsg 1, next of 0x02255DF4 (casinoMsg 65, 66, 1, 67-69, 113, 114, 16)
-ov23 02252040 Colosseum_StartPick  # (player): casinoMsg 71, +0xBC = 0, +0xC0 = ov23_func_0225233C
-ov23 02252400 Colosseum_HandlePickCmd  # 8/9: ov23_func_02255AFC(-1/+1), SE 0x93; 0x15/0x3B: ov23_func_02255B88, casinoMsg 73, SE 0x8F, next +0xBC/+0xC0 = ov23_func_022521F8/Colosseum_NextPicker
-ov23 02252530 Colosseum_NextPicker  # after a pick: next player with casinoMsg 71, or casinoMsg 72 when ov23_func_02255AC8 returns 3
+ov23 02252040 Colosseum_StartPick  # (player): casinoMsg 71, +0xBC = 0, +0xC0 = Colosseum_PickWaitStart
+ov23 02252400 Colosseum_HandlePickCmd  # 8/9: ColosseumBattle_MoveCursor(-1/+1), SE 0x93; 0x15/0x3B: ColosseumBattle_BetOnCursor, casinoMsg 73, SE 0x8F, next +0xBC/+0xC0 = Colosseum_ReadConfirmKeys/Colosseum_NextPicker
+ov23 02252530 Colosseum_NextPicker  # after a pick: next player with casinoMsg 71, or casinoMsg 72 when ColosseumBattle_CountBets returns 3
 ov23 0225554C ColosseumBattle_ShowAppear  # casinoMsg 76-79 by +0x25 (0-3), with ColosseumMonster_GetName of monsters 0..+0x25
 ov23 02255360 ColosseumBattle_Update  # SceneCasino3_Update: ColosseumBattle_ShowAppear, ColosseumBattle_ShowAction, ColosseumBattle_ShowCritical, ColosseumBattle_ShowResult, ColosseumBattle_ShowDefeat
 ov23 02253B5C ColosseumBattle_ShowAction  # casinoMsg 80, 87, 92, 95, 98, 101, 102 (CasinoWin_ShowMsgSized)
@@ -5482,7 +5482,7 @@ ov23 02253B18 ColosseumMonster_GetBettor  # +8 player; Player_AddCash target in 
 ov23 02253AF8 ColosseumMonster_GetName  # data +0; the name argument of casinoMsg 111 in Colosseum_PayWinner
 ov23 02253B20 ColosseumMonster_CalcPrize  # -1 without an active bettor; else Colosseum_CalcPrize(level +0x1B8, data +0x60)
 ov23 02254C8C Colosseum_CalcPrize  # (level, odds): level x 10 x odds / 10
-ov23 022531A8 Colosseum_DrawSprites  # Sprite_SetOamTarget, ov23_func_0225590C/02255C40/02255968, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino3_Update
+ov23 022531A8 Colosseum_DrawSprites  # Sprite_SetOamTarget, ColosseumBattle_DrawMonsters/02255C40/02255968, ButtonList_Draw, Sprite_WriteOamAllLists; SceneCasino3_Update
 # --- ov04: board map 0 (map data 0x020BD770[0], header +0 = 0; vtable 0x0224F8C4 set by BoardMapObj_Create) ---
 ov04 0224EC20 Map00_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Update, beside Chara_SetTint) passes the 5-bit r,g,b after NNS_G3dGlbLightColor; NNS_G3dMdlSetMdlAmbAll
 ov04 0224E7A0 Map00_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
@@ -5682,7 +5682,7 @@ ov00 021DF910 SceneBoard_DrawMain            # switch on board state +0x1A4 (set
 ov00 021DFB9C SceneBoard_DrawSub             # switch on board state +0x1A8 (set by Board_SetSubDrawMode): 2 Smap_Draw + AssetPanel_Draw, 3 ov00_func_021FCDFC; then ButtonList_Draw(0x0219E26C), BoardCursor_Draw(cursor, 2)
 ov00 021DFC28 SceneBoard_OpenAssetPanel      # AssetPanel_Load(0x02229D04, flag) and AssetPanel_SetPlayer(0x02229D04, current player); caller SceneBoard_Init
 ov00 021DFCA0 Board_UpdateTargetBgm          # Player_HasReachedTarget for any of the 4 players selects BGM board state +0x208, else +0x204; Snd_FadeOutBgmThenPlay(0x28, it) when Snd_GetCurrentBgm differs; caller Turn_ShowStartMessage
-ov00 021DFD34 AiCmd_InitDeclined             # (cmd): AiShared_UpdateSquares / ov00_func_02216964 on [0x0222E124], then cmd +0 kind 0xC, +0x28 = 1 (the decline flag of Ai_DecideUnownedSquare), +0x2C = -1, the rest 0; caller Turn_ShowStartMessage
+ov00 021DFD34 AiCmd_InitDeclined             # (cmd): AiShared_UpdateSquares / AiShared_CountSquareKinds on [0x0222E124], then cmd +0 kind 0xC, +0x28 = 1 (the decline flag of Ai_DecideUnownedSquare), +0x2C = -1, the rest 0; caller Turn_ShowStartMessage
 ov00 021DFE20 SceneBoard_SetupGfx            # GX_SetBankForTex/TexPltt/BG/OBJ/SubBG/SubOBJ, GX_SetGraphicsMode/GXS_SetGraphicsMode, MainBg_SetRegisters, SubBg_SetRegisters, SceneBoard_Setup3D; caller SceneBoard_Init
 ov00 021DFF18 SceneBoard_Setup3D             # G3X_SetToonTable, G3X_SetEdgeColorTable (0x022226F0/0x02222730), NNS_G3dGlbLightVector/LightColor; caller SceneBoard_SetupGfx
 ov00 021E0054 Board_SetMainDrawMode          # board state +0x1A4 = r0, returns the old value; selects the case of SceneBoard_DrawMain
@@ -5690,7 +5690,7 @@ ov00 021E006C Board_SetSubDrawMode           # board state +0x1A8 = r0, returns 
 ov00 021E0084 BoardCasino_Begin              # board state +0 = 5, +0x214 = 1, +0x218 = 0, +0x210 = BoardCasino_PickRandom(old) when 0x021BA624+0x130, CasinoGfx_Create, BGM saved to +0x20C, Snd_FadeOutBgm(0x14); caller Turn_ShowStartMessage
 ov00 021E0160 BoardCasino_EnterScene         # once CasinoGfx_UpdateEnter(casino gfx [0x0222E078]) != 0: Overlay_LoadEntry(0x1C + board state +0x210) (overlay load), ext_arm_02251120(0) (02251120 is the scene Enter function in the casino overlays, e.g. SceneCasino1_Enter in ov20); caller SceneBoard_Update
 ov00 021E0204 BoardCasino_Return             # once CasinoGfx_UpdateReturn(casino gfx) != 0: CasinoGfx_Delete, MainBg_LoadPalettes(0), board +0x214 = 0, +0 = 4, Snd_PlayBgm(+0x20C), Snd_FadeBgmVolume(1, 0x3C); caller SceneBoard_Update
-ov00 021E026C BoardCasino_PickRandom         # (excluded id): weighted pick among ids 0-3 except it (weight 7 for id 2, 0x1F otherwise) with func_0202D940(board state +0x20 >> 8); caller BoardCasino_Begin
+ov00 021E026C BoardCasino_PickRandom         # (excluded id): weighted pick among ids 0-3 except it (weight 7 for id 2, 0x1F otherwise) with _u32_div_f(board state +0x20 >> 8); caller BoardCasino_Begin
 ov00 021E0320 BoardCasino_StartResultCard    # board state +0x218 (1-0xB) -> Chance_Begin(chance 0x02228AEC, current player, 1, card 0x65/66/67/68/6B/6C/6E/69/6D/6F/6A); caller Turn_ShowStartMessage
 ov00 021E0464 BoardMenu_SkipDisabledSubItem  # (menu, i, count): from i, Util_IncWrap past sub items (BoardMenu_GetSubItem of item board +0x24) whose +8 has bit 0x10; returns the index
 ov00 021E04D4 BoardMenu_Init                 # (menu, button list): SpriteMark_Init, clears +0x14..+0x67, +0x14 = list, +0x18 = 0x7F, +0x24 = 0xCA, +0x54 = Knce_LoadFile("/sys/obj/trans_help.knce"); caller SceneBoard_Init
@@ -6006,19 +6006,19 @@ ov00 021F6F3C KabuList_SetPriceValues        # (obj, trade): TextSprite_SetValue
 ov00 021F7004 KabuList_DrawPriceBox          # BgMap_CopyRect of kabu_price.isc (+0x374), sprites +0x2E8/+0x2FC
 ov00 021F7088 KabuList_PrevHeldDistrict      # (obj, d): nearest district below d with player (+0x20) shares +0x1A0 > 0, else d
 ov00 021F70BC KabuList_NextHeldDistrict      # (obj, d): nearest district above d (< count) with player shares > 0, else d
-ov00 021F7134 KabuList_GetCursorDistrict     # 0x0222B5C0 +0x2C; caller ov00_func_02221AFC (AI presses up/down until it equals cmd +8)
-# --- number entry 0x0222C078 getters used by the AI (ov00_func_02222024)
+ov00 021F7134 KabuList_GetCursorDistrict     # 0x0222B5C0 +0x2C; caller Ai_MoveKabuListCursorToCmd (AI presses up/down until it equals cmd +8)
+# --- number entry 0x0222C078 getters used by the AI (Ai_EnterNumInputValue)
 ov00 021F7104 NumInput_GetEnteredValue       # 0x0222C078 +0x28 (set by NumInput_SetValue / NumInput_HandleCmd)
 ov00 021F7114 NumInput_GetCursorDigit        # 0x0222C078 +0x20 (digit index changed by cmds 0xA/0xB in NumInput_HandleCmd)
 ov00 021F7124 NumInput_GetDigit              # (i): 0x0222C078 +0x2C + i*4
 # --- not-enough-money object 0x0222B9B8 (Player_NotEnoughMoney is its set-state function; +0x1C state, +0x18 player)
 ov00 021F7144 NotEnoughMoney_Init            # SpriteMark_Init, +0x70 = 0; init list SceneBoard_InitObjects with 0x0222B9B8
-ov00 021F715C NotEnoughMoney_Free            # tail call ov00_func_021F7168 (bx lr); free list SceneBoard_FreeObjects
+ov00 021F715C NotEnoughMoney_Free            # tail call NotEnoughMoney_FreeFiles (bx lr); free list SceneBoard_FreeObjects
 ov00 021F7238 NotEnoughMoney_ReadKeys        # state 1: NotEnoughMoney_ReadMsgKeys; 2: KabuList_ReadKeys; 3: BankSell_ReadKeys; 4: NotEnoughMoney_ReadRemovalKeys; 5: Auction_ReadKeys(0x0222A434); 6: ShopGradeSeq_ReadKeys; 7: kabuka; 8: A
 ov00 021F74D0 NotEnoughMoney_Draw            # state 3: BankSell_Draw; 4: sprite +0x64 at +0x68/+0x6C unless +0x70; 7: EtcKabukaPanel_Draw; caller SceneBoard_DrawMain
 ov00 021F78D4 NotEnoughMoney_ReadMsgKeys     # by +0x2C: BoardMsg_ReadKeysKind5/6/7, or A -> cmd 0x17 else submode 5
 ov00 021F796C NotEnoughMoney_UpdateMsg       # by +0x2C: NotEnoughMoney_HasMoreSoldSquares -> state 5/6; BoardMsg_HandleCmdKind5/6/7 choices -> state 2 or 3; cmd 0x17 -> state 4
-ov00 021F7A50 NotEnoughMoney_ReadRemovalKeys # substate +0x20 == 5: A -> cmd 0x17, ov00_func_02212230(3) -> cmd 0x20; else submode 5
+ov00 021F7A50 NotEnoughMoney_ReadRemovalKeys # substate +0x20 == 5: A -> cmd 0x17, AITalk_BuildConversation(3) -> cmd 0x20; else submode 5
 ov00 021F7ACC NotEnoughMoney_UpdateRemoval   # state 4, substate +0x20: Camera_SetGoal/FollowObject on the player, sprite shake (0x02222A9C..), Snd_IsStrmPlaying, cmd 0x20 -> Board_RequestState(0x22), then NotEnoughMoney_RemovePlayer
 ov00 021F7D48 NotEnoughMoney_RemovePlayer    # (obj, player): Player_RemoveFromBoard(player, 0); board state +0x3C player +0x217 += 1
 ov00 021F7D78 NotEnoughMoney_NextSoldSquare  # +0x60 += 1; the square whose byte +0xD equals it (set in NotEnoughMoney_Update state 3), else NULL; caller Auction_PutShopUp
@@ -6159,7 +6159,7 @@ ov00 021CEC8C Chance_ScrollFromOffset        # (?, v): -v when -0xC0 < v < 0xC0,
 ov00 021CECB8 Chance_DrawBoard               # BgMap_CopyRect, BgMap_FillRect, BgMap_CopyRectStrideWithPalette, ChanceCardObj_Draw (loops over the grid cells itself); caller Chance_Draw
 ov00 021CEE10 ChanceDeck_SaveTo              # (?, out): out[64] = bits 0-6 and 7-9 of the 0x022289E4 entries, out +0x100 = [0x022289E0 +0x108]; caller SuspendData_StartWrite (arm9, bl ext_arm_021CEE10 with 0x02228AEC)
 ov00 021CEE80 ChanceDeck_LoadFrom            # (?, saved): rebuilds the 64 entries (bits 7-9 != 7: taken bit 13 and owner order index in bits 10-12 from Game_GetPlayer +0x18E), counts -> 0x022289E0 +0x104; caller SceneBoard_InitObjects (suspend data)
-ov00 021CEF60 ChanceDeck_GetCellOwner        # (cell 0-63): 7 when bit 13 is clear, else owner id (+0x160) of the player whose order index is in bits 10-12; caller ov00_func_02217228
+ov00 021CEF60 ChanceDeck_GetCellOwner        # (cell 0-63): 7 when bit 13 is clear, else owner id (+0x160) of the player whose order index is in bits 10-12; caller Ai_ChooseChanceCardCell
 ov00 021CEFE4 ChanceBg_SetRegisters          # entry [0] of the table 0x02224468 (stored at 0x022289E0 by a static constructor): BG1/BG2 CNT, BG1 scroll 0
 ov00 021CF038 ChanceBg_LoadScreens           # entry [1] of 0x02224468: DC_FlushRange, GX_LoadBG1Scr/BG2Scr/BG3Scr, BG1 scroll 0x04000014 from 0x02228AE0 +0x60/+0x62 (chance +0x54/+0x56)
 # --- chance card handlers (8-byte entries at 0x0222402C indexed by card id; the card's own text is CardMsg id - 1)
@@ -6213,9 +6213,9 @@ ov03 021CA6B0 aoss_CryptSeqNo   # [B] 8/8 calls match; 5 caller/pointer refs agr
 ov03 021CA73C aoss_make_crc_table   # [B] 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CA778 aoss_update_crc   # [B] 1/1 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CA7B8 aoss_crc   # [B] 1/1 calls match; 2 caller/pointer refs agree; static; file order (reversed)
-ov03 021CA7E4 aoss_arcfour_byte   # [B] 1 caller/pointer refs agree; runtime helper calls differ (func_0202D940 x3 here, _u32_div_f x3 in the library); static; file order (reversed)
+ov03 021CA7E4 aoss_arcfour_byte   # [B] 1 caller/pointer refs agree; runtime helper calls differ (_u32_div_f x3 here, _u32_div_f x3 in the library); static; file order (reversed)
 ov03 021CA82C aoss_RC4encrypt   # [B] 1/1 calls match; 2 caller/pointer refs agree; static; file order (reversed)
-ov03 021CA85C aoss_RC4init   # [B] 2 caller/pointer refs agree; runtime helper calls differ (func_0202D940 x1 here, _u32_div_f x1 in the library); static; file order (reversed)
+ov03 021CA85C aoss_RC4init   # [B] 2 caller/pointer refs agree; runtime helper calls differ (_u32_div_f x1 here, _u32_div_f x1 in the library); static; file order (reversed)
 ov03 021CA8C8 aoss_DecodeRC4   # [B] 10/10 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CA95C aoss_EncodeRC4   # [B] 9/9 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CA9E0 aoss_SendPacketUDP   # [B] 4/4 calls match; 3 caller/pointer refs agree; static; file order (reversed)
@@ -6279,14 +6279,14 @@ ov03 021CD374 apc_APCi_MoveIdleState   # [B] 3/3 calls match; 3 caller/pointer r
 ov03 021CD3F8 apc_APCi_Notify   # [B] 9/9 calls match; 2 caller/pointer refs agree; 445 vs 337 insns; static; file order (reversed)
 # --- NitroDWC libdwcutil: atermset.c
 ov03 021CD7A4 atermset_SendNotify   # [B] 1/1 calls match; 7 caller/pointer refs agree; static; file order (reversed)
-ov03 021CD7C0 ATERMi_ApConfigGetResult   # [B] 2 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; its range likely also covers ATERMi_ApConfigGetVersion (2 insns, no label); file order (reversed)
+ov03 021CD7C0 ATERMi_ApConfigGetResult   # [B] 2 caller/pointer refs agree; unnamed callees: memcpy=memcpy; its range likely also covers ATERMi_ApConfigGetVersion (2 insns, no label); file order (reversed)
 ov03 021CD7D8 ATERMi_ApConfigGetState   # [B] 1/1 calls match; 1 caller/pointer refs agree; file order (reversed)
 ov03 021CD818 ATERMi_ApConfigEnd   # [B] 8/8 calls match; 1 caller/pointer refs agree; file order (reversed)
-ov03 021CD8D0 ATERMi_ApConfigStart   # [B] 5/6 calls match; 1 caller/pointer refs agree; unnamed callees: func_020073CC=OS_IsThreadAvailable; file order (reversed)
+ov03 021CD8D0 ATERMi_ApConfigStart   # [B] 5/6 calls match; 1 caller/pointer refs agree; unnamed callees: OS_IsThreadAvailable=OS_IsThreadAvailable; file order (reversed)
 ov03 021CDA04 atermset_PutMac   # [B] 1/1 calls match; 3 caller/pointer refs agree; static; file order (reversed)
 ov03 021CDA40 atermset_PutHex   # [B] 2 caller/pointer refs agree; static; file order (reversed)
 ov03 021CDA7C atermset_Free   # [B] 2 caller/pointer refs agree; 8 vs 6 insns; static; file order (reversed)
-ov03 021CDA90 atermset_Calloc   # [B] 2 caller/pointer refs agree; unnamed callees: func_02021198=memset; static; file order (reversed)
+ov03 021CDA90 atermset_Calloc   # [B] 2 caller/pointer refs agree; unnamed callees: memset=memset; static; file order (reversed)
 ov03 021CDABC atermset_GetTickCount   # [B] 1/1 calls match; 17 caller/pointer refs agree; 14 vs 10 insns; static; file order (reversed)
 ov03 021CDAE0 atermset_MD5Encode   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CDB0C atermset_MD5_memset   # [B] 2 caller/pointer refs agree; static; file order (reversed)
@@ -6302,28 +6302,28 @@ ov03 021CE92C atermset_rijndaelEncrypt   # [B] 1 caller/pointer refs agree; stat
 ov03 021CED4C atermset_rijndaelKeySetupDec   # [B] 1/1 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CEF10 atermset_rijndaelKeySetupEnc   # [B] 2 caller/pointer refs agree; static; file order (reversed)
 ov03 021CF1F8 atermset_aeskw_xor64   # [B] 2 caller/pointer refs agree; static; file order (reversed)
-ov03 021CF244 atermset_keywrap_decrypt   # [B] 4/5 calls match; 1 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; runtime helper calls differ (_ll_mul x1 here, _ull_mul x1 in the library); static; file order (reversed)
-ov03 021CF438 atermset_keywrap_encrypt   # [B] 3/4 calls match; 1 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; runtime helper calls differ (_ll_mul x1 here, _ull_mul x1 in the library); static; file order (reversed)
+ov03 021CF244 atermset_keywrap_decrypt   # [B] 4/5 calls match; 1 caller/pointer refs agree; unnamed callees: memcpy=memcpy; runtime helper calls differ (_ll_mul x1 here, _ull_mul x1 in the library); static; file order (reversed)
+ov03 021CF438 atermset_keywrap_encrypt   # [B] 3/4 calls match; 1 caller/pointer refs agree; unnamed callees: memcpy=memcpy; runtime helper calls differ (_ll_mul x1 here, _ull_mul x1 in the library); static; file order (reversed)
 ov03 021CF644 atermset_AutoConfigThread   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CF684 atermset_AutoConfigThreadEx   # [B] 39/43 calls match; 1 caller/pointer refs agree; unnamed callees: func_021D0434=SendFrame, func_021D0D6C=APC_GetState; static; file order (reversed)
-ov03 021CFAA0 atermset_StoreNetParam   # [B] 5/6 calls match; 1 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; static; file order (reversed)
+ov03 021CFAA0 atermset_StoreNetParam   # [B] 5/6 calls match; 1 caller/pointer refs agree; unnamed callees: memcpy=memcpy; static; file order (reversed)
 ov03 021CFC34 atermset_AsciiToHex   # [B] 3 caller/pointer refs agree; runtime helper calls differ (_s32_div_f x2 here, none in the library); static; file order (reversed)
-ov03 021CFD04 atermset_GetWLanSetElement   # [B] 3/7 calls match; 1 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy, func_02021198=memset; static; file order (reversed)
+ov03 021CFD04 atermset_GetWLanSetElement   # [B] 3/7 calls match; 1 caller/pointer refs agree; unnamed callees: memcpy=memcpy, memset=memset; static; file order (reversed)
 ov03 021CFED0 atermset_GetMacEncKey   # [B] 4/4 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021CFFEC atermset_GetAdapterMac   # [B] 1/1 calls match; 1 caller/pointer refs agree; 7 vs 4 insns; static; file order (reversed)
 ov03 021CFFFC atermset_SetSearchRes   # [B] 6/6 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021D00A0 atermset_GetCommandElement   # [B] 2/3 calls match; 2 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; static; file order (reversed)
+ov03 021D00A0 atermset_GetCommandElement   # [B] 2/3 calls match; 2 caller/pointer refs agree; unnamed callees: memcpy=memcpy; static; file order (reversed)
 ov03 021D0100 atermset_IsSearchCommand   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D01E0 atermset_SetSingleElement   # [B] 1/1 calls match; 2 caller/pointer refs agree; static; file order (reversed)
-ov03 021D020C atermset_SetElementData   # [B] 6 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy, func_02021198=memset; static; file order (reversed)
-ov03 021D0274 atermset_SetFrameData   # [B] 1/2 calls match; 3 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; static; file order (reversed)
+ov03 021D020C atermset_SetElementData   # [B] 6 caller/pointer refs agree; unnamed callees: memcpy=memcpy, memset=memset; static; file order (reversed)
+ov03 021D0274 atermset_SetFrameData   # [B] 1/2 calls match; 3 caller/pointer refs agree; unnamed callees: memcpy=memcpy; static; file order (reversed)
 ov03 021D0338 atermset_GetFirstElement   # [B] 1/1 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D0370 atermset_GetElementData   # [B] 5 caller/pointer refs agree; static; file order (reversed)
 ov03 021D03C4 atermset_GetFrameData   # [B] 2 caller/pointer refs agree; its range also covers SendFrame at 0x021D0434, which has no label; static; file order (reversed)
 ov03 021D0440 atermset_SendBroadcast   # [B] 3/3 calls match; static; file order (reversed)
 ov03 021D0484 atermset_SendFrameViaInterface   # [B] 1/1 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021D04A4 atermset_ScanAP   # [B] 22/24 calls match; 1 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; static; file order (reversed)
-ov03 021D0790 atermset_CheckAccessPoint   # [B] 9/12 calls match; 1 caller/pointer refs agree; unnamed callees: func_0202112C=memcpy; static; file order (reversed)
+ov03 021D04A4 atermset_ScanAP   # [B] 22/24 calls match; 1 caller/pointer refs agree; unnamed callees: memcpy=memcpy; static; file order (reversed)
+ov03 021D0790 atermset_CheckAccessPoint   # [B] 9/12 calls match; 1 caller/pointer refs agree; unnamed callees: memcpy=memcpy; static; file order (reversed)
 ov03 021D0964 atermset_DisconnectAP   # [B] 5/5 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D09CC atermset_ConnectAP   # [B] 11/11 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D0B20 atermset_FreeAtermApcNetwork   # [B] 4/4 calls match; 1 caller/pointer refs agree; static; file order (reversed)
@@ -6807,7 +6807,7 @@ ov03 021DF818 sceneSetList_drawString   # [B] 5/5 calls match; 2 caller/pointer 
 ov03 021DF974 sceneSetList_dispObj   # [B] 2/2 calls match; 4 caller/pointer refs agree; static; file order (reversed)
 ov03 021DFA98 sceneSetList_isEnablePush   # [A] masked byte match, 1 hit (37 insns); static; file order (reversed)
 ov03 021DFB2C sceneSetList_drawColumnObj   # [B] 5/5 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021DFC80 sceneSetList_drawColumnChar   # [B] 9/10 calls match; 1 caller/pointer refs agree; unnamed callees: func_02021198=memset; static; file order (reversed)
+ov03 021DFC80 sceneSetList_drawColumnChar   # [B] 9/10 calls match; 1 caller/pointer refs agree; unnamed callees: memset=memset; static; file order (reversed)
 ov03 021DFE1C sceneSetList_drawWindow   # [B] 8/8 calls match; 10 caller/pointer refs agree; static; file order (reversed)
 ov03 021DFEE0 sceneSetList_endScene2   # [B] 40/40 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021E01F4 sceneSetList_endScene1   # [B] 4/4 calls match; 1 caller/pointer refs agree; static; file order (reversed)
@@ -6932,8 +6932,8 @@ ov03 021E3F54 DWCi_SceneSetSelectWay   # [B] 13/13 calls match; 5 caller/pointer
 # --- NitroDWC libdwcutil: sceneSetTest.c
 ov03 021E4084 sceneSetTest_acFree   # [A] masked byte match, 1 hit (3 insns); neighbour in sceneSetTest.c also matches; static; file order (reversed)
 ov03 021E4094 sceneSetTest_acAlloc   # [A] masked byte match, 1 hit (4 insns); neighbour in sceneSetTest.c also matches; static; file order (reversed)
-ov03 021E40A8 sceneSetTest_taskAc   # [B] 7/9 calls match; 1 caller/pointer refs agree; unnamed callees: func_020821DC=DWC_AC_GetStatus, func_02082274=DWC_AC_Process; static; file order (reversed)
-ov03 021E4120 sceneSetTest_endScene2   # [B] 10/13 calls match; 1 caller/pointer refs agree; unnamed callees: func_02082148=DWC_AC_Destroy, func_02096DEC=DWCi_BACKUPlGetWifi; static; file order (reversed)
+ov03 021E40A8 sceneSetTest_taskAc   # [B] 7/9 calls match; 1 caller/pointer refs agree; unnamed callees: DWC_AC_GetStatus=DWC_AC_GetStatus, DWC_AC_Process=DWC_AC_Process; static; file order (reversed)
+ov03 021E4120 sceneSetTest_endScene2   # [B] 10/13 calls match; 1 caller/pointer refs agree; unnamed callees: DWC_AC_Destroy=DWC_AC_Destroy, func_02096DEC=DWCi_BACKUPlGetWifi; static; file order (reversed)
 ov03 021E41BC sceneSetTest_endScene1   # [B] 2/2 calls match; 1 caller/pointer refs agree; 11 vs 8 insns; static; file order (reversed)
 ov03 021E41EC sceneSetTest_endScene   # [B] 2/2 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021E421C sceneSetTest_button   # [B] masked byte match but not unique (6 hits); 1 caller/pointer refs agree; static; file order (reversed)
@@ -7119,18 +7119,18 @@ ov03 021E93D8 DWCi_MOV_MBP_GetChildState   # [B] 4/4 calls match; 1 caller/point
 ov03 021E94A4 DWCi_MOV_MBP_GetChildBmp   # [B] 5 caller/pointer refs agree; file order (reversed)
 ov03 021E9500 DWCi_MOV_MBP_GetState   # [A] masked byte match, 1 hit (4 insns); neighbour in dwc_mov_mbp.c also matches; file order (reversed)
 ov03 021E9514 dwc_mov_mbp_DWCi_MOV_MBP_ChangeState   # [A] masked byte match, 1 hit (4 insns); neighbour in dwc_mov_mbp.c also matches; static; file order (reversed)
-ov03 021E9528 dwc_mov_mbp_ParentStateCallback   # [B] 19/20 calls match; 1 caller/pointer refs agree; unnamed callees: func_020190A4=MB_CommGetChildUser; static; file order (reversed)
-ov03 021E9858 dwc_mov_mbp_MBPi_CheckAllReboot   # [B] 2 caller/pointer refs agree; unnamed callees: func_0201BBE0=MB_EndToIdle; 16 vs 11 insns; static; file order (reversed)
-ov03 021E989C DWCi_MOV_MBP_Cancel   # [B] 1/2 calls match; 1 caller/pointer refs agree; unnamed callees: func_0201BBE0=MB_EndToIdle; 7 vs 5 insns; file order (reversed)
-ov03 021E98B8 DWCi_MOV_MBP_StartRebootAll   # [B] 4/6 calls match; 1 caller/pointer refs agree; unnamed callees: func_02018F4C=MB_CommResponseRequest, func_0201BA34=MB_DisconnectChild; file order (reversed)
-ov03 021E99C0 DWCi_MOV_MBP_IsBootableAll   # [B] 1 caller/pointer refs agree; unnamed callees: func_02019048=MB_CommIsBootable; file order (reversed)
-ov03 021E9A2C DWCi_MOV_MBP_StartDownloadAll   # [B] 4/5 calls match; 1 caller/pointer refs agree; unnamed callees: func_0201BA34=MB_DisconnectChild; file order (reversed)
-ov03 021E9B18 DWCi_MOV_MBP_StartDownload   # [B] 4/6 calls match; 2 caller/pointer refs agree; unnamed callees: func_02018F4C=MB_CommResponseRequest, func_0201BA34=MB_DisconnectChild; file order (reversed)
-ov03 021E9BFC DWCi_MOV_MBP_KickChild   # [B] 4/6 calls match; 1 caller/pointer refs agree; unnamed callees: func_02018F4C=MB_CommResponseRequest, func_0201BA34=MB_DisconnectChild; file order (reversed)
-ov03 021E9CE0 DWCi_MOV_MBP_AcceptChild   # [B] 2/4 calls match; 1 caller/pointer refs agree; unnamed callees: func_02018F4C=MB_CommResponseRequest, func_0201BA34=MB_DisconnectChild; file order (reversed)
-ov03 021E9D8C dwc_mov_mbp_DWCi_MOV_MBP_RegistFile   # [B] 3/6 calls match; 1 caller/pointer refs agree; unnamed callees: func_020197C4=MB_RegisterFile, func_02019B30=MB_ReadSegment, func_02019F9C=MB_GetSegmentLength; static; file order (reversed)
-ov03 021E9E60 DWCi_MOV_MBP_Start   # [B] 4/5 calls match; 1 caller/pointer refs agree; unnamed callees: func_0201BCF0=MB_StartParentFromIdle; file order (reversed)
-ov03 021E9EB8 DWCi_MOV_MBP_Init   # [B] 4/7 calls match; 1 caller/pointer refs agree; unnamed callees: func_02019140=MB_CommSetParentStateCallback, func_0201C028=MB_SetParentCommParam, func_0201C13C=MB_Init; file order (reversed)
+ov03 021E9528 dwc_mov_mbp_ParentStateCallback   # [B] 19/20 calls match; 1 caller/pointer refs agree; unnamed callees: MB_CommGetChildUser=MB_CommGetChildUser; static; file order (reversed)
+ov03 021E9858 dwc_mov_mbp_MBPi_CheckAllReboot   # [B] 2 caller/pointer refs agree; unnamed callees: MB_End=MB_EndToIdle; 16 vs 11 insns; static; file order (reversed)
+ov03 021E989C DWCi_MOV_MBP_Cancel   # [B] 1/2 calls match; 1 caller/pointer refs agree; unnamed callees: MB_End=MB_EndToIdle; 7 vs 5 insns; file order (reversed)
+ov03 021E98B8 DWCi_MOV_MBP_StartRebootAll   # [B] 4/6 calls match; 1 caller/pointer refs agree; unnamed callees: MB_CommResponseRequest=MB_CommResponseRequest, MB_DisconnectChild=MB_DisconnectChild; file order (reversed)
+ov03 021E99C0 DWCi_MOV_MBP_IsBootableAll   # [B] 1 caller/pointer refs agree; unnamed callees: MB_CommIsBootable=MB_CommIsBootable; file order (reversed)
+ov03 021E9A2C DWCi_MOV_MBP_StartDownloadAll   # [B] 4/5 calls match; 1 caller/pointer refs agree; unnamed callees: MB_DisconnectChild=MB_DisconnectChild; file order (reversed)
+ov03 021E9B18 DWCi_MOV_MBP_StartDownload   # [B] 4/6 calls match; 2 caller/pointer refs agree; unnamed callees: MB_CommResponseRequest=MB_CommResponseRequest, MB_DisconnectChild=MB_DisconnectChild; file order (reversed)
+ov03 021E9BFC DWCi_MOV_MBP_KickChild   # [B] 4/6 calls match; 1 caller/pointer refs agree; unnamed callees: MB_CommResponseRequest=MB_CommResponseRequest, MB_DisconnectChild=MB_DisconnectChild; file order (reversed)
+ov03 021E9CE0 DWCi_MOV_MBP_AcceptChild   # [B] 2/4 calls match; 1 caller/pointer refs agree; unnamed callees: MB_CommResponseRequest=MB_CommResponseRequest, MB_DisconnectChild=MB_DisconnectChild; file order (reversed)
+ov03 021E9D8C dwc_mov_mbp_DWCi_MOV_MBP_RegistFile   # [B] 3/6 calls match; 1 caller/pointer refs agree; unnamed callees: MB_RegisterFile=MB_RegisterFile, MB_ReadSegment=MB_ReadSegment, MB_GetSegmentLength=MB_GetSegmentLength; static; file order (reversed)
+ov03 021E9E60 DWCi_MOV_MBP_Start   # [B] 4/5 calls match; 1 caller/pointer refs agree; unnamed callees: MB_StartParentFromIdle=MB_StartParentFromIdle; file order (reversed)
+ov03 021E9EB8 DWCi_MOV_MBP_Init   # [B] 4/7 calls match; 1 caller/pointer refs agree; unnamed callees: MB_CommSetParentStateCallback=MB_CommSetParentStateCallback, MB_SetParentCommParam=MB_SetParentCommParam, MB_Init=MB_Init; file order (reversed)
 ov03 021E9FD4 DWCi_MOV_MBP_MemInit   # [B] 1/1 calls match; 1 caller/pointer refs agree; file order (reversed)
 # --- NitroDWC libdwcutil: dwc_mov_wh.c
 ov03 021EA020 DWCi_MOV_WH_End   # [B] 4/4 calls match; 7 caller/pointer refs agree; file order (reversed)
@@ -7160,12 +7160,12 @@ ov03 021EAAB4 dwc_mov_wh_DWCi_MOV_WH_StateOutEndChild   # [B] 2/2 calls match; 1
 ov03 021EAAE4 dwc_mov_wh_DWCi_MOV_WH_StateInEndChild   # [B] 4/4 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021EAB28 dwc_mov_wh_DWCi_MOV_WH_StateOutEndChildMP   # [B] 4/4 calls match; 1 caller/pointer refs agree; 17 vs 13 insns; static; file order (reversed)
 ov03 021EAB6C dwc_mov_wh_DWCi_MOV_WH_StateInEndChildMP   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021EABA8 dwc_mov_wh_DWCi_MOV_WH_StateInEndChildKeyShare   # [B] 2/3 calls match; 1 caller/pointer refs agree; unnamed callees: func_020156C0=WM_EndKeySharing; static; file order (reversed)
+ov03 021EABA8 dwc_mov_wh_DWCi_MOV_WH_StateInEndChildKeyShare   # [B] 2/3 calls match; 1 caller/pointer refs agree; unnamed callees: WM_EndKeySharing=WM_EndKeySharing; static; file order (reversed)
 ov03 021EAC08 dwc_mov_wh_DWCi_MOV_WH_StateOutEndParent   # [B] 2/2 calls match; 1 caller/pointer refs agree; 12 vs 9 insns; static; file order (reversed)
 ov03 021EAC38 dwc_mov_wh_DWCi_MOV_WH_StateInEndParent   # [B] 2/2 calls match; 1 caller/pointer refs agree; 12 vs 9 insns; static; file order (reversed)
 ov03 021EAC6C dwc_mov_wh_DWCi_MOV_WH_StateOutEndParentMP   # [B] 4/4 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021EACD0 dwc_mov_wh_DWCi_MOV_WH_StateInEndParentMP   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021EAD0C dwc_mov_wh_DWCi_MOV_WH_StateInEndParentKeyShare   # [B] 1/2 calls match; 1 caller/pointer refs agree; unnamed callees: func_020156C0=WM_EndKeySharing; static; file order (reversed)
+ov03 021EAD0C dwc_mov_wh_DWCi_MOV_WH_StateInEndParentKeyShare   # [B] 1/2 calls match; 1 caller/pointer refs agree; unnamed callees: WM_EndKeySharing=WM_EndKeySharing; static; file order (reversed)
 ov03 021EAD48 dwc_mov_wh_DWCi_MOV_WH_StateInStartParentKeyShare   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021EAD90 dwc_mov_wh_DWCi_MOV_WH_StateOutStartParentMP   # [B] 9/9 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021EAEEC dwc_mov_wh_DWCi_MOV_WH_StateInStartParentMP   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
@@ -7193,11 +7193,11 @@ ov03 021EBB68 dwc_moveid__DWCi_MOVStartWaitChild   # [A] masked byte match, 1 hi
 ov03 021EBB8C dwc_moveid__DWCi_MOVSearchChannel   # [B] 5/5 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021EBC4C DWCi_GetChildInfo   # [B] masked byte match but not unique (2 hits); 1 caller/pointer refs agree; file order (reversed)
 ov03 021EBC5C DWCi_MOVGetStatus   # [B] 1 caller/pointer refs agree; file order (reversed)
-ov03 021EBCA4 DWCi_MOVFramework   # [B] 25/26 calls match; 1 caller/pointer refs agree; unnamed callees: func_0201BBE0=MB_EndToIdle; file order (reversed)
+ov03 021EBCA4 DWCi_MOVFramework   # [B] 25/26 calls match; 1 caller/pointer refs agree; unnamed callees: MB_End=MB_EndToIdle; file order (reversed)
 ov03 021EC0C0 DWCi_MOVStartDownloadandBootChild   # [B] 1/1 calls match; 1 caller/pointer refs agree; file order (reversed)
 ov03 021EC100 DWCi_MOVStartAdmitChild   # [B] 2/2 calls match; 2 caller/pointer refs agree; 23 vs 17 insns; file order (reversed)
 ov03 021EC160 dwc_moveid__DWCi_MOVPrepare   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021EC1E8 DWCi_MOVFinalize   # [B] 1 caller/pointer refs agree; unnamed callees: func_0201BBE0=MB_EndToIdle; file order (reversed)
+ov03 021EC1E8 DWCi_MOVFinalize   # [B] 1 caller/pointer refs agree; unnamed callees: MB_End=MB_EndToIdle; file order (reversed)
 ov03 021EC300 DWCi_MOVInit   # [B] 6/6 calls match; 1 caller/pointer refs agree; file order (reversed)
 # --- NitroDWC libdwcutil: archive.c
 ov03 021EC3F4 archive_cmpBack   # [B] 3/3 calls match; 1 caller/pointer refs agree; static; file order (reversed)
@@ -7271,7 +7271,7 @@ ov03 021EE074 DWCi_HEAPlFree2   # [B] 3/3 calls match; 3 caller/pointer refs agr
 ov03 021EE0BC DWCi_HEAPlFree_   # [B] 3/3 calls match; 41 caller/pointer refs agree; file order (reversed)
 ov03 021EE10C DWCi_HEAPlAllocEx   # [A] masked byte match, 1 hit (9 insns); file order (reversed)
 ov03 021EE130 DWCi_HEAPlAlloc   # [B] 4/4 calls match; 1 caller/pointer refs agree; callers in ov03 call this where the library callers call DWCi_HEAPlAllocEx (version difference); body matches DWCi_HEAPlAlloc; file order (reversed)
-ov03 021EE17C DWCi_HEAPlEnd   # [B] 1 caller/pointer refs agree; unnamed callees: func_0205C5F8=NNS_FndDestroyExpHeap; file order (reversed)
+ov03 021EE17C DWCi_HEAPlEnd   # [B] 1 caller/pointer refs agree; unnamed callees: NNS_FndDestroyExpHeap=NNS_FndDestroyExpHeap; file order (reversed)
 ov03 021EE1A8 DWCi_HEAPlInit   # [A] masked byte match, 1 hit (15 insns); file order (reversed)
 # --- NitroDWC libdwcutil: input.c
 ov03 021EE1E8 DWCi_IPTlCheckFold   # [B] 2/2 calls match; 1 caller/pointer refs agree; file order (reversed)
@@ -7464,13 +7464,13 @@ arm9 02038A6C Player_SetEndStat22C       # (player, v): +0x22C; Board_RecordEndS
 arm9 02039A4C Square_SetCount20          # (square, n): +0x20 = min(n, 0xFFFF), payment base +0x18 = +0x20 * 10; callers use lot kind 1 squares
 # --- backup (lock id 0x0219CEEC, -3 = unlocked)
 arm9 02039D04 Backup_Identify            # OS_GetLockID, CARD_LockBackup, CARD_IdentifyBackup(0x1001); success -> unlock, 1; failure keeps the lock, 0; func_02000C30
-arm9 02039D80 Backup_WaitAndUnlock       # when locked: func_02012148 (CARDi_WaitAsync), CARD_UnlockBackup, OS_ReleaseLockID; Comm_DisconnectErrorScreen
+arm9 02039D80 Backup_WaitAndUnlock       # when locked: CARD_WaitBackupAsync (CARDi_WaitAsync), CARD_UnlockBackup, OS_ReleaseLockID; Comm_DisconnectErrorScreen
 arm9 02039DD0 Backup_IsLocked            # [0x0219CEEC] != -3
 arm9 0203A17C Backup_Lock                # OS_GetLockID -> 0x0219CEEC, CARD_LockBackup
 arm9 0203A1A0 Backup_Unlock              # CARD_UnlockBackup, OS_ReleaseLockID, -3
 arm9 02039E84 Backup_GetSlotPage         # (op, slot, size, first page): first + slot * ((size + 0x7F) >> 7)
 arm9 02039F44 Backup_Checksum            # (op, data, size): ~func_02020684(16-bit ones-complement sum)
-arm9 02039F84 Backup_WaitAsync           # bx func_02012148 (CARDi_WaitAsync)
+arm9 02039F84 Backup_WaitAsync           # bx CARD_WaitBackupAsync (CARDi_WaitAsync)
 # --- BlockOp: backup block reader/writer (+0 vtable 0x020BB34C, +4 state 1 read / 2 write, +8 probe word, +0xC buffer, +0x10 slot);
 #     blocks start with {+0 magic, +4 u16 version, +6 u16 checksum, +8 packed RTC date/time, +0xC size}
 arm9 02039DF0 BlockOp_Construct          # vtable 0x020BB34C, clears +4..+0xB
@@ -7478,7 +7478,7 @@ arm9 02039E1C BlockOp_Destruct           # vtable 0x020BB34C[0]: BlockOp_Finish
 arm9 02039E3C BlockOp_DeletingDestruct   # vtable 0x020BB34C[1]: BlockOp_Finish, Mem_FreeThunk
 arm9 02039E64 BlockOp_BaseDestruct       # same body as BlockOp_Destruct; called by the derived destructors (UserBlockOp_Destruct ...)
 arm9 02039E94 BlockOp_InitHeader         # (op, hdr, magic, version, [sp] size): +6 = 0, +0xC = size, +8 = RTC_GetDateTime packed
-arm9 02039F6C BlockOp_IsBusy             # 1 while func_02012154 (CARDi_TryWaitAsync) says not done
+arm9 02039F6C BlockOp_IsBusy             # 1 while CARD_TryWaitBackupAsync (CARDi_TryWaitAsync) says not done
 arm9 02039F90 BlockOp_Begin              # (op): Backup_Lock, synchronous 4-byte read of backup offset 0 into +8 (CARDi_RequestStreamCommand type 6); Backup_Unlock and 0 on failure
 arm9 02039FEC BlockOp_StartWrite         # (op, page, buf, size): +0xC = size, +6 = Backup_Checksum, async CARDi_RequestStreamCommand(type 8, 10 retries, mode 2) at page * page size; +4 = 2
 arm9 0203A074 BlockOp_StartRead          # (op, page, dst, size): async CARDi_RequestStreamCommand(type 6) from page * page size; +4 = 1
@@ -7740,10 +7740,10 @@ arm9 02046390 Gfx3d_GetTexAllocPos  # caller SceneBoard_Exit
 arm9 020463A4 Camera_ApplyPerspective  # Camera_UpdateEye + Camera_LoadPerspectiveAndLookAt
 arm9 020463BC Camera_LoadPerspectiveAndLookAt  # func_02004C9C near 0x1000 far 0x190000, then lookAt as Camera_Apply
 # --- G3D resources / animations
-arm9 02046498 G3dRes_LoadFile  # File_LoadToHeapAligned 0x10 + func_02062290
+arm9 02046498 G3dRes_LoadFile  # File_LoadToHeapAligned 0x10 + NNS_G3dResDefaultSetup
 arm9 020464B4 G3dRes_LoadPackEntry  # pack entry variant of G3dRes_LoadFile
 arm9 02046518 G3dRes_LoadFileWithSetup  # G3dRes_LoadFile then calls fn
-arm9 02046538 G3dRes_Free  # func_020624B0 + Mem_Free
+arm9 02046538 G3dRes_Free  # NNS_G3dResDefaultRelease + Mem_Free
 arm9 02046554 G3dRes_GetModel  # NNS_G3dGetMdlSet by index
 arm9 02046580 G3dRes_LoadTexAndPltt  # texture + palette VRAM load
 arm9 020465B0 G3dRes_TrimTexData  # Mem_Resize resizes block down to TEX0 +0x14
@@ -8033,7 +8033,7 @@ ov00 021E5A40 BankPhase_IsItadakiPanelOpen   # returns +0x30 (set to 1 by BankPh
 ov00 021E5A74 BankPhase_ReadState1Keys       # BankPhase_ReadKeys state 1: substate +0xC 4 or 6, pad A -> cmd 0x17, else Game_SetPlayerSubmode(5)
 ov00 021E5CA8 BankPhase_ReadState2Keys       # BankPhase_ReadKeys state 2: substate 0 key release -> cmd 0x17; 1 BoardMsg_ReadKeysKind3(0x0222BF7C); 2 KabuList_ReadKeys(0x0222B5C0)
 ov00 021E5D18 BankPhase_UpdateState2         # BankPhase_Update state 2: cmd 0x17, BoardMsg_HandleCmdKind3 (1 -> KabuList_Begin(0x0222B5C0, 2, player, 1, 0x64)), KabuList_Update, then BankPhase_SetState(9)
-ov00 021E5E08 BankPhase_ReadState5Keys       # BankPhase_ReadKeys state 5: MarkPanel_ReadKeys, Mode14Obj_ReadKeys(0x0222BEE0), ov00_func_02212230
+ov00 021E5E08 BankPhase_ReadState5Keys       # BankPhase_ReadKeys state 5: MarkPanel_ReadKeys, Mode14Obj_ReadKeys(0x0222BEE0), AITalk_BuildConversation
 ov00 021E5F00 BankPhase_UpdateState5         # BankPhase_Update state 5: Mode14Obj_Begin/Update, Player_AddDokodemoCards, MarkPanel_Update/Close, Board_AskWhichMark, Dice_ReleaseModels/RebindModels, BankPhase_PickStateForSquare, BankPhase_SetState
 ov00 021E6274 BankPhase_IsExtraChara5OnSquare # extra character 5 square (0x021BB40C + 0x2D8, +0x1BE, 0xFF = none) == square +0xC index of +0x18; caller BankPhase_PrepareForSquare
 # --- StartCam step helpers (op = StartCam +0 in StartCam_Step; goal params at +0x2C: target xyz, +0x38 distance, +0x3C/+0x3E angles, base copy at +0x40)
@@ -8174,8 +8174,8 @@ ov00 021FA498 Invest_DrawRoomBox             # BgMap_CopyRect (+0xE8 file to 0x0
 ov00 021FA6EC Invest_SetDistrictValueTexts   # (obj, copy): TextSprite_SetValue +0xBC = copy +0 and +0xD0 = copy +0x2C (from Invest_CopySquareState/PreviewSquareValue), x shifts +0xE4/+0xE6 by Util_CountDigits (table 0x02222AAC)
 ov00 021FA790 Invest_DrawDistrictValueBox    # BgMap_CopyRect (+0xEC file to 0x021A3298), sprites +0xC4/+0xD8 shifted by +0xE4/+0xE6; caller Invest_Draw
 ov00 021FA8B8 Invest_ReadNotEnoughMoneyKeys  # substate +0x1C 5: NotEnoughMoney_ReadKeys(0x0222B9B8, ..., 1); caller Invest_ReadKeys
-ov00 021FAC6C NumInput_GetEnteredValueAlt    # same body as NumInput_GetEnteredValue (0x0222C078 +0x28); used by ov00_func_02222024 when its third arg is nonzero
-ov00 021FAC7C NumInput_GetDigitAlt           # same body as NumInput_GetDigit (i): 0x0222C078 +0x2C + i*4; used by ov00_func_02222024 when its third arg is nonzero
+ov00 021FAC6C NumInput_GetEnteredValueAlt    # same body as NumInput_GetEnteredValue (0x0222C078 +0x28); used by Ai_EnterNumInputValue when its third arg is nonzero
+ov00 021FAC7C NumInput_GetDigitAlt           # same body as NumInput_GetDigit (i): 0x0222C078 +0x2C + i*4; used by Ai_EnterNumInputValue when its third arg is nonzero
 # --- BuyUnowned / BuildPhase helpers
 ov00 021FC200 Board_HasUnownedShop           # 1 when a square of board data 0x021BA624 (+0x1A4 count, +0x1A8 array of 0x28) is type 0xB/0xC with owner +0x1D == 0x7F; caller BuyUnowned_Begin (else skips Board_OfferBuyUnownedShop)
 ov00 021FCC60 BuildPhase_DrawState3          # BuildPhase_Draw state 3: BgMap_CopyRect (board sprite res 0x02228F6C +0x38 to 0x021A1298), mise icon sprite +0x3C, sprite +0x48
@@ -8206,8 +8206,8 @@ ov00 02205BF0 LowBatteryPanel_Draw           # BuiltinWinFrame_Draw, text sprite
 ov00 02205C4C LowBatteryPanel_Close          # SpriteMark_Pop, TintFade_Start back, TextBox_Close(0x021BA080), 0x02229030 = +0x28; caller Board_UpdateState (timer +0x34 or pad A)
 ov00 02205C8C LowBatteryPanel_StaticDestruct # bx lr; registered for 0x0222CA48 with func_0202F928 by LowBatteryPanel_StaticInit
 # --- EtcAreaSlotPanel / KyoubaiNameplatePanel helpers
-ov00 02206154 EtcAreaSlotPanel_Stop          # when +0x14 == 0: rounds +0x118 up to a whole cell, +0x116 = (cell + s16 +0x114 - 2) mod +0x114 (divider 0x04000280), Snd_StopSeqBySeqNo(0x97), SE 0x98, ov00_func_021D79B0(+0x130, 0x02222D6C), +0x14 = 1; caller EtcAreaSlotPanel_Update
-ov00 022069E4 KyoubaiNameplatePanel_FindPlayerSlot # (panel, player): index 0-2 of +0x28[i] (the other players stored by KyoubaiNameplatePanel_Open) on the board (+0x1BE != 0xFF) with the same +0x160, else -1; caller ov00_func_0220C574
+ov00 02206154 EtcAreaSlotPanel_Stop          # when +0x14 == 0: rounds +0x118 up to a whole cell, +0x116 = (cell + s16 +0x114 - 2) mod +0x114 (divider 0x04000280), Snd_StopSeqBySeqNo(0x97), SE 0x98, AreaSlotSeq_Start(+0x130, 0x02222D6C), +0x14 = 1; caller EtcAreaSlotPanel_Update
+ov00 022069E4 KyoubaiNameplatePanel_FindPlayerSlot # (panel, player): index 0-2 of +0x28[i] (the other players stored by KyoubaiNameplatePanel_Open) on the board (+0x1BE != 0xFF) with the same +0x160, else -1; caller AiPad_PickNameplatePlayer
 # --- Smap helpers
 ov00 02207FC8 Smap_SetupSquares             # (smap, map 0x021BA77C): +0 = map, +0x1074 = map +0x4C square count, origin +4/+8 from map +0x1E/+0x20, Sprite_InitFromKnce(+0x1274) copied to one 0x38-byte sprite per square at +0xC; caller SceneBoard_Init after Smap_Init
 ov00 022080FC Smap_SetupCharaSprites         # 7 sprites at +0x1078 (0x38 apart) from knce +0x1274 with palette byte = player / extra character +0x188, cursor sprite +0x120C cell 0x1C, +0x126C = +0x1270 = 1; caller SceneBoard_Init
@@ -8267,7 +8267,7 @@ ov00 02223EB4 MarkPanel_StaticInit           # sinit[37]: literals 0x0222CDCC, 0
 ov00 02223ECC BoardCmd_StaticInit            # sinit[38] (last entry): 0x0222E07C (board script command state) +0x20 = 0
 # --- leftovers in earlier files
 ov00 021D37C0 CasinoEvt_ApplyCard6B6D        # (this, player): card +0x3C 0x6B: unless player +0x1BC bit 2, BoardFx_GetMarkAtPos(player pos + 0x6000 y, 2), returns 0xF; 0x6D: Player_SetStatusBits(0x100), PlayerStatusFx_Create(1), returns 0x14; else 0; caller CasinoEvt_Cards6A6B6D
-ov00 021D49AC Board_PickRandomOwnedShop      # squares of map 0x021BA77C (+0x4C count, +0x50 array) of type 0xB, or 0xC with byte +2 == 7, owned (+0x1D != 0x7F): counts them, then returns the index of number (board state +0x20 >> 4) mod count (func_0202D940), -1 if none; caller ChanceEvt_ShopPriceDown50
+ov00 021D49AC Board_PickRandomOwnedShop      # squares of map 0x021BA77C (+0x4C count, +0x50 array) of type 0xB, or 0xC with byte +2 == 7, owned (+0x1D != 0x7F): counts them, then returns the index of number (board state +0x20 >> 4) mod count (_u32_div_f), -1 if none; caller ChanceEvt_ShopPriceDown50
 ov00 021E31F8 MovePhase_BuildDirChoices      # (player, choices[4]): MIi_CpuClear32, per direction Square_GetExit(square, dir, player +0x1C0): bit 0 present, bit 1 back to the previous square, +1 exit, +2 Square_GetAngleTo; map 8 filter via func_02035E14/func_02035DF4; layout read by MovePhase_PickDirChoice
 
 # ===== ov01: shops, collections, item trade, lobby/avatar trade, free play setup, score screens, keyboards, static initializers =====
@@ -9460,7 +9460,7 @@ arm9 020965B4 DWCs_GetRecvState              # [B] dwc_transport.c: sTransInfo->
 arm9 020965D0 DWCs_GetSendState              # [B] dwc_transport.c: sTransInfo->connections[aid].sendState (+0x1C)
 
 # ===== ov00: character talk (AITalk), computer-player helpers, route search, shared AI table =====
-ov00 021D4620 Chance_GetGridCursor   # chance scene 0x02228AEC: returns grid cursor +0x30 | +0x34 << 16 (the cell Chance_ReadPickCardKeys moves); caller ov00_func_022221F8 (Ai_MoveChanceCursorToCell)
+ov00 021D4620 Chance_GetGridCursor   # chance scene 0x02228AEC: returns grid cursor +0x30 | +0x34 << 16 (the cell Chance_ReadPickCardKeys moves); caller Ai_MoveChanceCursorToCell (Ai_MoveChanceCursorToCell)
 ov00 021D79B0 AreaSlotSeq_Start   # (seq, data): +0 data, +4 read index 2, +5/+6 = data[0]/data[1], +7 = 1 (running); callers EtcAreaSlotPanel_Open, EtcAreaSlotPanel_Stop
 ov00 021D79D8 AreaSlotSeq_Step   # (seq): 0 unless +7 running; +6 -= 2, when <= 0 reads the next byte pair (0xF1 restarts at index 0, 0xF2 stops, else +5 value, +6 time); caller EtcAreaSlotPanel_Draw
 ov00 021DFD94 AITalk_BuildExtraCharaConversation   # (out): for the 3 extra characters at 0x021BB40C (stride 0x2D8) with +0x2CC set: AITalk_BuildConversation(5, out, i); 1 on the first hit; caller Board_ReadStateKeys
@@ -9525,3 +9525,411 @@ ov00 022221F8 Ai_MoveChanceCursorToCell   # (ctl): Ai_ChooseChanceCardCell vs Ch
 # ===== arm9: OS thread stack check =====
 arm9 02007624 OS_SetThreadStackWarningOffset   # [B] NitroSDK os_thread.c: +0x98 = offset; if nonzero writes OSi_STACK_CHECKNUM_WARN 0x597DFBD9 at stackTop (+0x90) + offset
 arm9 02007640 OS_GetStackStatus                # [B] NitroSDK os_thread.c: 1 if *stackTop (+0x90) != 0x7BF9DD5B, 2 if the warning word at +0x98 differs, 3 if stackBottom (+0x94)[-1] != 0xFDDB597D, else 0; seeded in config/seeds.txt
+
+# ===== ov01-ov03 leftovers and board maps ov04-ov18: map event/save hooks, map object paths, DWC scene statics =====
+# --- ov01
+ov01 021CA988 AvatarShop_UpdateNop   # bx lr; called by AvatarShopBuy_Update, AvatarShopDressUp_Update and AvatarShopSell_Update (file neighbours AvatarShop_LoadMainObjGfx / AvatarShop_FreeMainObjGfx)
+ov01 021CA98C AvatarShop_Callback8Nop   # bx lr; called first by AvatarShopBuy_Callback8, AvatarShopDressUp_Callback8 and AvatarShopSell_Callback8
+ov01 021CB070 AvatarShop_ConstructBaseNop   # bx lr; called at the end of AvatarShop_ConstructBase after MIi_CpuClear32 of +4..+0x9C
+ov01 021CB1A4 AvatarShop_Destruct   # bx lr; SceneAvatarShop_Exit calls it on the scene object after its vtable exit and before Mem_FreeThunk
+ov01 021CCE18 AvatarShopBuy_Callback8Nop   # bx lr; called by AvatarShopBuy_Callback8 after AvatarShopBuy_LoadMainBgScreens
+ov01 021CE278 AvatarShopDressUp_Callback8Nop   # bx lr; called by AvatarShopDressUp_Callback8 after AvatarShopDressUp_LoadMainBgScreens
+ov01 021CFE28 PartIcon_Destruct   # bx lr; called on each PartIcon (PartIcon_Init objects) right before Mem_FreeThunk by ItemTrade_FreeMainObjects, ItemTrade_FreePickIcons, ItemColle_FreePartIcon, AvatarShop_FreeSubGfx, AvatarShopSell_FreeMainGfx
+ov01 021D4DC0 ItemTrade_CallCommVt0C   # comm object +0xAC (0x021BF238) vtable +0x0C; ItemTrade_RunExchange returns 0 at once when it returns 0
+ov01 021D4DD8 ItemTrade_Callback8Nop   # bx lr; called first by ItemTrade_Callback8
+ov01 021D4DDC ItemTrade_CallCommVt68   # comm object +0xAC (0x021BF238) vtable +0x68; called once ItemTrade_AreRepliesSent, before +0xC |= 0x10
+ov01 021D5DB8 ItemTrade_FinishSaveOp   # tail call BlockOp_Finish(+0xC4), the op used by ItemTrade_StartSave (SaveData_StartWrite(+0xC4)); caller ItemTrade_Destruct
+ov01 021D7D20 ItemColle_Callback8Nop   # bx lr; called first by ItemColle_Callback8
+ov01 021D8970 ItemColle_FreeGfxNop   # bx lr; called by ItemColle_FreeGfx after ItemColle_FreeMainObjects
+ov01 021D9100 ColleOther_UpdateNop1   # bx lr; called after ColleOther_UpdateGfx by ColleOther_BaseUpdate, ColleBgm_Update, ColleChanceCard_Update, ColleChara_Update (file neighbour ColleOther_LoadMainGfx)
+ov01 021D9104 ColleOther_Callback8Nop1   # bx lr; called first by ColleOther_BaseCallback8, ColleBgm_Callback8, ColleChanceCard_Callback8, ColleChara_Callback8
+ov01 021D92AC ColleOther_UpdateNop2   # bx lr; called after ColleOther_UpdateNop1 by the same four Update functions (file neighbour ColleOther_LoadSubGfx)
+ov01 021D92B0 ColleOther_Callback8Nop2   # bx lr; called after ColleOther_Callback8Nop1 by the same four Callback8 functions
+ov01 021D948C ColleOther_Destruct   # bx lr; SceneCollectionOther_Exit calls it on the scene object after its vtable exit and before Mem_FreeThunk
+ov01 021DBAE8 ColleChara_LoadMainScreenNop   # bx lr; called at the end of ColleChara_LoadMainScreen after GX_LoadBG3Scr
+ov01 021FBA50 OpponentSelect_OnCursorMoved   # after SE 0x93 when the cursor chara 0x022488FC+0xB0 changed (OpponentSelect_UpdateState2Local/Remote): Ov01Actor_MoveTo / OpponentSelect_LoadCursorActor for slot +0xE0 + 1, then TextBox P(3 + chara) or P25, name sprite (Chara_GetInfo +0xE) and value sprite, as in OpponentSelect_ShowCursorProfile
+ov01 0220C534 ColleBgm_ExitNop   # bx lr; called by ColleBgm_Exit after ColleBgm_FreeGfx, before Snd_PlayBgm(0x24)
+ov01 0221D0D8 Ov01List_InitEmptyNop   # bx lr; called by Ov01List_InitEmpty on the sentinel (+4)
+ov01 0221D0DC Ov01ListIter_ConstructNop   # bx lr; called first by Ov01ListIter_Construct
+ov01 0221D9DC TradeEntryData_Destruct   # bx lr; SceneAvatarTradeWl_Update calls it on the local TradeEntryData (sp+0x74, built with TradeEntryData_Construct) after AvatarTradeWl_SetState(0x22)
+# --- ov02
+ov02 021CA844 Ov02Model_SetLightEnableFlags   # (mdl, flags): NNSi_G3dModifyPolygonAttrMask(+4 res model, 1, 0xF), NNS_G3dMdlSetMdlLightEnableFlagAll(+4, flags); callers Result_LoadAwardTrophies, Result_LoadSpecialTrophy
+ov02 021CAF48 Ov02ListIter_Construct   # (it, node): Ov02ListIter_ConstructNop, *it = node, returns it; called by Ov02List_InitEmpty; same code as ov01 Ov01ListIter_Construct
+ov02 021CAF64 Ov02List_InitEmptyNop   # bx lr; called by Ov02List_InitEmpty; same position as ov01 Ov01List_InitEmptyNop
+ov02 021CAF68 Ov02ListIter_ConstructNop   # bx lr; called first by Ov02ListIter_Construct
+ov02 021DB594 Result_UpdateRecordCounters   # Result_UpdateRecords: per player, record 0x021BBE90 + index * 0x15C (table 0x021E4920 / comm vt+0x4C); u16 counters capped at 999 raised per award won (0x021E7DFC +0xFC) and per stat reaching thresholds 0x021E3F24 (Player_CountShops, Player_CountShares, player +0x1E0..+0x228)
+ov02 021DBCF0 Result_CalcRecordRanks   # (out u16[23], sorted u16[23]): out[0] = 1, equal neighbours share a rank, next rank skips ties; Result_UpdateRecords stores the result into byte +0 of the 23 records 0x021BBE90
+ov02 021DBD74 Result_PackPlayersAndEnterEntry   # Result_UpdateState: 4 players packed into 0x021BA76C (+8, +0x188, +0x184 bit) as in Download_LoadBoardMap; once (0x021E8380+0x198 bit 0) 0x021E51F0+0x83C = map 0x021BA624+0x158 + 1; Scene_EnterOverlayEntry(0x021E5A28)
+ov02 021DBE40 Result_ClearSuspendSlot   # BlockOp_Construct on the stack, SuspendData_ClearSlot(op, 0) when 0x021BA724+0xA == 1 or (op, 1) when 0, ErrorScreen_ShowAndHalt(0) on failure, BlockOp_BaseDestruct; Result_UpdateSaveResults/SaveAndContinue/SaveNextStage
+ov02 021DC10C Result_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneResult_Init: comm vt+0x48 == 0 -> func_020478C0(comm, arg, 0); as ov00 BoardLink_OnCommPlayerEvent
+ov02 021DE378 Ov02TextSprite_ArrayCtor   # +8 = 0; func_0202F728 element ctor (size 0x14) for 0x021E741C (12) and 0x021E750C (15) in SceneResult_StaticInit; same code as ov01 TextSprite_ArrayCtor
+ov02 021DE384 ResultPlayerEntry_Construct   # func_0202F728 element ctor for the 4 x 0x130 entries 0x021E793C (SceneResult_StaticInit): +0x50 = 0, +8 = 0 in the ten 0x14-byte entries at +0x5C
+ov02 021E3CA0 Download_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneDownload_Init: func_020478C0(comm, arg, 0) when 0x021BF238 is set
+# --- ov03
+ov03 021D909C sceneOptMovConfirm_endScene2   # chained from sceneOptMovConfirm_endScene1; EFFlCheck, BTNlIsEnd, FNTlDeleteBgLcd, GXlInvisible, SetParam_, ChangeScene(DWCi_SceneOptMovWait); same shape as sceneOptMovConfirm1_endScene2; object absent from the prebuilt library, static name by analogy
+ov03 021D90FC sceneOptMovConfirm_endScene1   # chained from sceneOptMovConfirm_endScene; EFFlCheck, BTNlEnd, EFFlFade, ChangeScene; same shape as sceneOptMovConfirm1_endScene1; static name by analogy
+ov03 021D9144 sceneOptMovConfirm_endScene   # BTNlDisable, EFFlWait(8), ChangeScene(sceneOptMovConfirm_endScene1); same shape as sceneOptMovConfirm1_endScene; static name by analogy
+ov03 021D916C sceneOptMovConfirm_button   # BTNlGet, SNDlPlay(6), ChangeScene(sceneOptMovConfirm_endScene); called by sceneOptMovConfirm_procScene; same shape as sceneOptMovConfirm1_button; static name by analogy
+ov03 021D91A0 sceneOptMovConfirm_draw   # bx lr; called by sceneOptMovConfirm_procScene between input and button, as sceneOptMovConfirm1_draw; static name by analogy
+ov03 021D91A4 sceneOptMovConfirm_input   # IPTlCheckTrigger(1) -> BTNlSet(0); called first by sceneOptMovConfirm_procScene; same shape as sceneOptMovConfirm1_input; static name by analogy
+ov03 021D91D0 sceneOptMovConfirm_procScene   # input, draw, button; set by sceneOptMovConfirm_procInit2; same shape as sceneOptMovConfirm1_procScene; static name by analogy
+ov03 021D91EC sceneOptMovConfirm_procInit2   # BTNlGet, BTNlEnable, ChangeScene(sceneOptMovConfirm_procScene); same shape as sceneOptMovConfirm1_procInit2; static name by analogy
+ov03 021D9220 sceneOptMovConfirm_procInit1   # EFFlCheck x2, CMNlButton(4), ChangeScene(sceneOptMovConfirm_procInit2); same shape as sceneOptMovConfirm1_procInit1; static name by analogy
+ov03 021D926C sceneOptMovConfirm_procInit   # EFFlFade, GXlVisible, ChangeScene(sceneOptMovConfirm_procInit1); passed by DWCi_SceneOptMovConfirm; same shape as sceneOptMovConfirm1_procInit; static name by analogy
+ov03 021D92A8 sceneOptMovConfirm_initGraphics   # first call of DWCi_SceneOptMovConfirm: sets bits 0-1 of BG control registers 0x04001008/0x0400100A/0x04000008/0x0400000A/0x0400000C like the tail of sceneOptMovConfirm1_initGraphics (no CMNlLoadResource); static name by analogy
+ov03 021E1268 sceneSetRakuButton_procError1   # WINlIsInit, ChangeScene(sceneSetRakuButton_endScene); same shape as sceneSetRakuButton1_procError1; object of DWCi_SceneSetRakuButton, absent from the prebuilt library, static name by analogy
+ov03 021E1294 sceneSetRakuButton_procError   # WINlGet, SNDlPlay, WINlEnd, ChangeScene(sceneSetRakuButton_procError1); same shape as sceneSetRakuButton1_procError; static name by analogy
+ov03 021E12CC sceneSetRakuButton_checkRaku   # RAKUlGetState, SNDlStop/SNDlPlay, WINlInitEx(0xD), BTNlDisable, ChangeScene(endScene / procError); first call of procScene after OS_Sleep(10); same shape as sceneSetRakuButton1_checkRaku; static name by analogy
+ov03 021E1360 sceneSetRakuButton_endScene2   # EFFlCheck, BTNlIsEnd, ANIMElEnd, FNTlDeleteBgLcd, COMMENTlDelete, GXlInvisible, RAKUlEnd, ChangeScene(DWCi_SceneSetSelectWay / DWCi_SceneSetRakuButton1); same shape as sceneSetRakuButton1_endScene2; static name by analogy
+ov03 021E1440 sceneSetRakuButton_endScene1   # EFFlCheck, BTNlEnd, EFFlFade x2, ChangeScene(sceneSetRakuButton_endScene2); same shape as sceneSetRakuButton1_endScene1; static name by analogy
+ov03 021E14C0 sceneSetRakuButton_endScene   # BTNlDisable, EFFlWait, ChangeScene(sceneSetRakuButton_endScene1); same shape as sceneSetRakuButton1_endScene; static name by analogy
+ov03 021E14E8 sceneSetRakuButton_button   # BTNlGet, SNDlStop, SNDlPlay, ChangeScene(sceneSetRakuButton_endScene); same shape as sceneSetRakuButton1_button; static name by analogy
+ov03 021E1520 sceneSetRakuButton_draw   # bx lr; called by sceneSetRakuButton_procScene between input and button, as sceneSetRakuButton1_draw; static name by analogy
+ov03 021E1524 sceneSetRakuButton_input   # IPTlCheckTrigger, BTNlSet, sceneSetRakuButton_DWCi_IsFold, BTNlSet; same shape as sceneSetRakuButton1_input; static name by analogy
+ov03 021E156C sceneSetRakuButton_procScene   # OS_Sleep(10), checkRaku, input, draw, button; same shape as sceneSetRakuButton1_procScene; static name by analogy
+ov03 021E1594 sceneSetRakuButton_procInit2   # BTNlGet, BTNlEnable, ChangeScene(sceneSetRakuButton_procScene); same shape as sceneSetRakuButton1_procInit2; static name by analogy
+ov03 021E15C8 sceneSetRakuButton_procInit1   # EFFlCheck, CMNlButton, ChangeScene(sceneSetRakuButton_procInit2); same shape as sceneSetRakuButton1_procInit1; static name by analogy
+ov03 021E1600 sceneSetRakuButton_procInit   # EFFlFade, GXlVisible, ChangeScene(sceneSetRakuButton_procInit1); passed by DWCi_SceneSetRakuButton; same shape as sceneSetRakuButton1_procInit; static name by analogy
+ov03 021E163C sceneSetRakuButton_initGraphics   # first call of DWCi_SceneSetRakuButton: CMNlLoadResource, BG control registers 0x04001008..0x0400000C; same shape as sceneSetRakuButton1_initGraphics; static name by analogy
+ov03 021E171C sceneSetRakuButton_DWCi_IsFold   # bit 15 of 0x027FFFA8; called by sceneSetRakuButton_input; same code as sceneSetRakuButton1_DWCi_IsFold; static name by analogy
+ov03 021E4CDC sceneSetUsbReady_endScene2   # EFFlCheck, BTNlIsEnd, FNTlDeleteBgLcd, COMMENTlDelete, GXlInvisible, ChangeScene(DWCi_SceneSetSelectAp / DWCi_SceneSetUsbReady1); same shape as sceneSetUsbReady1_endScene2; object of DWCi_SceneSetUsbReady, absent from the prebuilt library, static name by analogy
+ov03 021E4DB4 sceneSetUsbReady_endScene1   # EFFlCheck, BTNlEnd, EFFlFade x2, ChangeScene(sceneSetUsbReady_endScene2); same shape as sceneSetUsbReady1_endScene1; static name by analogy
+ov03 021E4E24 sceneSetUsbReady_endScene   # BTNlDisable, EFFlWait, ChangeScene(sceneSetUsbReady_endScene1); same shape as sceneSetUsbReady1_endScene; static name by analogy
+ov03 021E4E4C sceneSetUsbReady_button   # BTNlGet, SNDlPlay, ChangeScene(sceneSetUsbReady_endScene); called by sceneSetUsbReady_procScene; same shape as sceneSetUsbReady1_button; static name by analogy
+ov03 021E4EA8 sceneSetUsbReady_draw   # bx lr; called by sceneSetUsbReady_procScene between input and button, as sceneSetUsbReady1_draw; static name by analogy
+ov03 021E4EAC sceneSetUsbReady_input   # IPTlCheckTrigger, BTNlSet x2; called first by sceneSetUsbReady_procScene; static name by analogy
+ov03 021E4EF0 sceneSetUsbReady_procScene   # input, draw, button; set by sceneSetUsbReady_procInit2; same shape as sceneSetUsbReady1_procScene; static name by analogy
+ov03 021E4F0C sceneSetUsbReady_procInit2   # BTNlGet, BTNlEnable, ChangeScene(sceneSetUsbReady_procScene); same shape as sceneSetUsbReady1_procInit2; static name by analogy
+ov03 021E4F40 sceneSetUsbReady_procInit1   # EFFlCheck x2, CMNlButton, ChangeScene(sceneSetUsbReady_procInit2); same shape as sceneSetUsbReady1_procInit1; static name by analogy
+ov03 021E4F8C sceneSetUsbReady_procInit   # EFFlFade x2, GXlVisible x2, ChangeScene(sceneSetUsbReady_procInit1); passed by DWCi_SceneSetUsbReady; same shape as sceneSetUsbReady1_procInit; static name by analogy
+ov03 021E4FE8 sceneSetUsbReady_initGraphics   # first call of DWCi_SceneSetUsbReady: 3 x CMNlLoadResource, BG control registers 0x04001008..0x0400000C; same shape as sceneSetUsbReady1_initGraphics; static name by analogy
+# --- ov04
+ov04 0224EC70 Map00_SetModel5Anim   # (map, n): +0x282 = n, BoardMapObj_RemoveAnim, BoardMapObj_InitRenderObj model 5 (+0x1D8), BoardMapObj_AddAnim n - 1 from +0x2AC, frame 0; Map00_UpdatePathState
+ov04 0224ECD0 Map00_StepModel5Anim   # while +0x282: BoardMapObj_StepAnim(+0x24C), clears +0x282 and rewinds at the end; Map00_Update
+ov04 0224ED10 Map00_DrawModel5   # BoardMapObj_DrawModel(model 5 +0x1D8, map pos +0x14) while +0x282; Map00_Draw
+ov04 0224ED30 Map00_SetModel3Anim   # (map, n): +0x281 = n, model 3 (+0x130) re-initialised with anims n - 1 from +0x29C/+0x2A0 (+0x23C/+0x240), frame 0; Map00_UpdatePathState
+ov04 0224EDD0 Map00_DrawModel3   # BoardMapObj_DrawModel(model 3 +0x130, map pos +0x14) while +0x281; Map00_Draw
+ov04 0224EDF0 Map00_ResetPathState   # +0x27E state = 0, +0x284 timer = 0; end of Map00_InitModels
+ov04 0224EE04 Map00_StartPath   # Map00_SetPathPoint(0, set pos), point +0x27C = 0, +0x283 = RNG (0x0219C980) 0-3, speed +0x278 = 0x1000, +0x280 = 0, +0x281 = 1, +0x282 = 0; state 0 of Map00_UpdatePathState
+ov04 0224EE64 Map00_UpdatePathState   # Map00_Update: states 0-8 at +0x27E with timer +0x284: Map00_MoveTowardPathPoint/Map00_CheckPathPointReached, Map00_SetModel3/4/5Anim by +0x283, speed 0x2000 at point 5
+ov04 0224F104 Map00_SetPathPoint   # (map, i, set pos): pos +0x25C/+0x264 = table 0x0224F808[i] (8-byte x,z), +0x260 = map +0x18; target +0x268/+0x270 = point i + 1 (map data 0x0224F314 +0x4F4/+0x4F8 for i + 1 >= 6)
+ov04 0224F174 Map00_CheckPathPointReached   # Util_DistSq2D(pos, target) <= 0x10000: point +0x27C += 1 (wraps at 6), returns 1
+ov04 0224F1C8 Map00_MoveTowardPathPoint   # +0x274 = Util_AngleBetweenXZ(pos, target); pos += speed +0x278 x sin/cos (table 0x020AF370)
+ov04 0224F254 Map00_SetModel4Anim   # (map, n): +0x280 = n, model 4 (+0x184) re-initialised with anims n - 1 from +0x2A4/+0x2A8 (+0x244/+0x248), frame 0
+ov04 0224F2F4 Map00_DrawModel4   # BoardMapObj_DrawModel(model 4 +0x184, path pos +0x25C) while +0x280; Map00_Draw
+# --- ov05
+ov05 0224EB88 Map01_InitPathModel   # Map01_InitModels: angles +0x238/+0x23A = 0, Map01_SetPathTarget(0), pos +0x24C..+0x254 = target
+ov05 0224EBC0 Map01_UpdatePathModel   # Map01_Update: Util_DistSq2D <= 0x19000 -> next of 14 points (+0x234); every 0x1E/2 frames Util_AngleBetweenXZ/Util_Dist2D toward target, Util_AngleStepToward, speed +0x248 toward +0x244 by 0x14, moves pos +0x24C (drawn for model 4 by Map01_Draw)
+ov05 0224EDC4 Map01_SetPathTarget   # (map, i): 0x14-byte entry 0x0224F29C[i]: target x/y/z -> +0x228..+0x230, speed -> +0x244, turn rate u16 -> +0x240 (old -> +0x242)
+# --- ov06
+ov06 0224F0F8 Map02_StartEvent   # vt+0x0C (kind 3 from BankPhase_SetState, 4 from MovePhase_SetState): 3 -> state +0x38C = 2, 4 -> 8
+ov06 0224F11C Map02_DoorEvtStart   # state 2: squares +0x39C/+0x39D from square byte +9 (0x0222986C+0x36C set) or ov00_func_021E31A4, +0x3A0 = square +0x39C; board state +0x1AC |= 8; Map02DoorFx_Create(current player, its square, 0) -> +0x3A4
+ov06 0224F1FC Map02_DoorEvtWalkIn   # state 3: current player (0x02228CD8+0x38) Chara_SetMotion(4, 2) + Chara_TurnAndMoveTo its square (+0x1BE) pos, z - 0xC000 (Chara_MoveTo for owner id >= 4)
+ov06 0224F2DC Map02_DoorEvtPlaceAtExit   # state 4: player chara pos = square +0x3A0 pos (z - 0xC000), func_02059DA0(0x02228D88) on it; Map02DoorFx_Create(player, square +0x3A0, 1) -> +0x3A8
+ov06 0224F38C Map02_DoorEvtWalkOut   # state 5: Chara_SetMotion(5, 1), Chara_TurnAndMoveTo square +0x3A0 pos (Chara_MoveTo for owner id >= 4)
+ov06 0224F454 Map02_DoorEvtWalkToNextSquare   # state 6: Chara_SetMotion(4, 2) + Chara_TurnAndMoveTo square +0x39D; player +0x1BE = +0x39D, +0x1C0 = +0x39C when +0x398 == 0
+ov06 0224F538 Map02_IsDoorOpened   # (map, which): +0x84 of door fx +0x3A4 or +0x3A8 (chosen by which and +0x398); set by Map02DoorFx_Update when the open anim ends
+ov06 0224F564 Map02_CloseDoors   # state 8: Map02DoorFx_Close on +0x3A4 and +0x3A8
+ov06 0224F580 Map02_DeleteDoors   # state 9: TaskList_Delete(0x0219F900) of both door fx, board state +0x1AC &= ~8
+ov06 0224F5CC Map02_IsExitDoorFaded   # 1 when door fx +0x3A8 counter +0x8C (fade value written to its square +0x20) is 0; state 9
+ov06 0224F5E4 Map02DoorFx_Create   # (player, square, kind): Mem_AllocRounded(0xA0), Map02DoorFx_Init, TaskList_Add(0x0219F900)
+ov06 0224F630 Map02DoorFx_Init   # vtable 0x02250390; ModelVram_LoadEffModel(0xA2), anim 0xA3 from Effect/eff_data.bin; kind 0: square +0x24 bit 0 cleared, anim 0, visible, state 4; else anim 1, hidden, player +4 = 0, state 1
+ov06 0224F778 Map02DoorFx_Destruct   # vtable 0x02250390[0]: ModelAnim_Free, ModelVram_ReleaseModel; kind != 0 clears square +0x20, kind 0 sets square +0x24 bit 0
+ov06 0224F7E4 Map02DoorFx_DeletingDestruct   # vtable 0x02250390[1]: as Map02DoorFx_Destruct, then Mem_FreeThunk
+ov06 0224F858 Map02DoorFx_Update   # vtable 0x02250390[2]: EventFx_Create(kind 6) + SE 0x6E (SE_BOWAN), fade-in +0x8C to 0x1E, SE 0x6F (SE_KUPPA_DOOR) + anim to end (+0x84 = 1), close: fade-out, SE 0x7B (SE_KUPPA_DOOR_CLOSE)
+ov06 0224FA60 Map02DoorFx_Draw   # vtable 0x02250390[3]: MTX_RotX33_, NNS_G3dGlbSetBaseTrans(+0x10)/SetBaseScale, NNS_G3dDraw while +0x98
+ov06 0224FAE0 Map02DoorFx_Close   # state 6; kind 1: Map02DoorFx_SetAnim(2), +0x90 = 0x10
+ov06 0224FB10 Map02DoorFx_SetAnim   # (fx, n): ModelAnim_Remove of +0x70 if set, ModelAnim_Create(anim file +0x78, n)
+ov06 0224FB54 Map02_IsEventBusy   # vt+0x10: state +0x38C != 0; polled by MovePhase_Update, Landing_Update, BankPhase_Update
+# --- ov08
+ov08 0224EBE0 Map04_InitPathModel   # Map04_InitModels: Map04_SetPathPos(0), angle +0x18A = 0, clears target/point/counter, Map04_SetPathTarget(0)
+ov08 0224EC18 Map04_UpdatePathModel   # Map04_Update: Util_DistSq2D <= 0x10000 -> next of 28 points (+0x184, Map04_SetPathTarget); Util_AngleBetweenXZ, Util_AngleStepToward(0x180), pos +0x170/+0x178 += 2 x speed +0x18C x sin/cos (drawn rotated for model 2 by Map04_Draw)
+ov08 0224ED14 Map04_SetPathPos   # (map, i): pos +0x170/+0x178 and speed +0x18C from the 12-byte table 0x0224F3E8[i], +0x174 = map +0x18
+ov08 0224ED58 Map04_SetPathTarget   # (map, i): target +0x17C/+0x180 and speed +0x18C from the 12-byte table 0x0224F3E8[i]
+# --- ov09
+ov09 0224EAE8 Map05_InitPathModel   # Map05_InitModels: angles +0x200/+0x202 = 0, Map05_SetPathTarget(0), pos +0x210/+0x218 = target
+ov09 0224EB18 Map05_UpdatePathModel   # Map05_Update: Util_DistSq2D <= 0x64000 -> next of 22 points (+0x1FC); every 0x1E/2 frames Util_AngleBetweenXZ, Util_AngleStepToward(0x60), speed +0x20C toward +0x208 by 0x14, moves pos +0x210/+0x218 (drawn for model 1 by Map05_Draw)
+ov09 0224EC78 Map05_SetPathTarget   # (map, i): 12-byte entry 0x0224F1A8[i]: target x/z -> +0x1F4/+0x1F8, speed -> +0x208
+# --- ov10
+ov10 0224E814 Map06_BuildStepTables   # vt+0x2C (override of BoardMapObj_BuildStepTables): for layouts 0 and 1 fills the 16-byte square entries at +0x28 / +0x2C with vt+0x38 results (type 9, then 0-3)
+ov10 0224EBA0 Map06_StartEvent   # vt+0x0C: kind 0 -> state +0x9C = 1 (Map06_Update)
+ov10 0224EBB0 Map06_ToggleSquareLayout   # tail call BoardMapObj_StartSquareMove(map, board data 0x021BA624+0x1C0 ^ 1); Map06_Update state 2
+ov10 0224EBCC Map06_UpdateSquareMove   # BoardMapObj_UpdateSquareMove; returns +0x20 != 0; Map06_Update state 3
+ov10 0224EBEC Map06_IsEventBusy   # vt+0x10: state +0x9C != 0
+# --- ov12
+ov12 0224E814 Map08_BuildStepTables   # vt+0x2C; same code as Map06_BuildStepTables (layouts 0 and 1 into +0x28 / +0x2C)
+ov12 0224E91C Map08_CheckEnterSquare   # vt+0x40 override: type 0x12 squares with byte +0xC 1/2 pass only by mover +0x41C x (+0x478) vs 0x78800, 3/0x31 by mover +0x484 z (+0x4E8) vs 0x58800; same tests as func_02035DF4/func_02035E14
+ov12 0224F21C Map08_StartEvent   # vt+0x0C: kind 0 -> state +0x530 = 2, kind 1 -> 6
+ov12 0224F240 Map08_SaveState   # vt+0x08 (Board_SaveState): save +0x670 bit 0 = (+0x478 == 0xB6000), bit 1 = (+0x4E8 == 0x92000)
+ov12 0224F28C Map08_LoadState   # vt+0x04 (Board_LoadState): Map08_ApplyLayoutOffsets; +0x478 = 0xB6000 / 0x3B000 and +0x4E8 = 0x92000 / 0x1F000 from save +0x670 bits 0/1
+ov12 0224F2D0 Map08_InitSlideSteps   # end of Map08_InitModels: the 4 x,z pairs of 0x02250958 / 64 -> +0x540 (16-byte entries)
+ov12 0224F318 Map08_StartLayoutSwitch   # state 4 (after SE 0x69 SE_MAP_KAZAN_MOVE): per-frame deltas +0x548/+0x54C signed by board data 0x021BA624+0x1C0, BoardMapObj_StartSquareMove(map, +0x1C0 == 0)
+ov12 0224F37C Map08_UpdateLayoutSwitch   # state 5: BoardMapObj_UpdateSquareMove, moves model 2-5 positions (+0x3B0, copied to +0x3E0) by the deltas; returns +0x20 != 0
+ov12 0224F3F4 Map08_ApplyLayoutOffsets   # when board data 0x021BA624+0x1C0 == 1: adds the 0x02250958 offsets to the model 2-5 positions (+0x3B0, copied to +0x3E0); Map08_LoadState
+ov12 0224F468 Map08_RideStart   # state 6: mover by current player's square byte +0xC (1/2 -> +0x41C, 3/0x31 -> +0x484), squares +0x4F8/+0x4F9, end pos +0x510/+0x514, offset +0x504..+0x50C, Map08_SetMoverState(2), player angle toward it
+ov12 0224F5D4 Map08_IsMoverIdle   # mover +0x4EC state +0 == 0; state 7
+ov12 0224F5EC Map08_RideWalkOn   # state 7: player Chara_SetMotion(4, 2), Chara_TurnAndMoveTo mover pos (+0x5C..+0x64) + offset +0x504..+0x50C
+ov12 0224F654 Map08_RideCalcStep   # state 8: +0x520 = 0x3C frames; per-frame x/z steps (end - mover pos) / 0x3C via the divider 0x04000280 -> +0x518/+0x51C
+ov12 0224F6FC Map08_RideStep   # state 9: mover pos += steps, player chara pos = mover pos + offset, func_02059DA0(0x02228D88); returns 1 while frames remain, snaps to +0x510/+0x514 at the end
+ov12 0224F7AC Map08_RideWalkOff   # end of state 9: +0x4FC = square +0x4F8, Chara_SetMotion(5, 1), Chara_TurnAndMoveTo its pos
+ov12 0224F820 Map08_RideWalkToNextSquare   # state 10: +0x500 = square +0x4F9, Chara_SetMotion(4, 2), Chara_TurnAndMoveTo; player +0x1C0 = +0x4F8, +0x1BE = +0x4F9
+ov12 0224F8A4 Map08_SetMoverState   # (map, mover, state): mover +0 = state; 2 -> Map08_AddBlendAnim(+0x59C) with weights +0x4F4 / 0x1000 - +0x4F4
+ov12 0224F8F0 Map08_UpdateMover   # (map, mover) from Map08_Update for +0x484 and +0x41C: 1 loop anim, 2 blend weight +0x4F4 -= 0x200 then BoardMapObj_RemoveAnim(+0x4F0), 3 play to the end, 4 play backward then Map08_ReplaceAnim(+0x598), state 1
+ov12 0224FA14 Map08_ReplaceAnim   # (map, &anim file, render obj, &anim): BoardMapObj_RemoveAnim, G3dAnm_Create, NNS_G3dRenderObjAddAnmObj; Map08_InitModels, Map08_UpdateMover
+ov12 0224FA58 Map08_AddBlendAnim   # (map, &anim file, render obj, &anim): old anim -> +0x4F0, weight +0x4F4 = 0x1000, G3dAnm_Create, NNS_G3dRenderObjAddAnmObj
+ov12 0224FA9C Map08Fx3E_Create   # (map): Mem_AllocRounded(0x7C), Map08Fx3E_Init, TaskList_Add(0x0219F900); state 3 after Snd_PlayStrm(0x18) (SE_MAP_KAZAN_EXPL)
+ov12 0224FAD0 Map08Fx3E_Init   # vtable 0x02250A60; ModelVram_LoadModelEntry(/map/map_data.bin 0x3E), ModelAnim_LoadPackEntry 0x3F/0x40; +0x10 = map
+ov12 0224FB8C Map08Fx3E_Destruct   # vtable 0x02250A60[0]: ModelAnim_Free x2, ModelVram_ReleaseModel
+ov12 0224FBDC Map08Fx3E_DeletingDestruct   # vtable 0x02250A60[1]: as Map08Fx3E_Destruct, then Mem_FreeThunk
+ov12 0224FC34 Map08Fx3E_Update   # vtable 0x02250A60[2]: AnmObj_StepWrap on +0x68/+0x6C, 0 once the second wraps
+ov12 0224FC64 Map08Fx3E_Draw   # vtable 0x02250A60[3]: MTX_RotX33_, base trans map +0x524, scale 0x02250978, NNS_G3dDraw
+ov12 0224FCDC Map08Fx41_Create   # (map): Mem_AllocRounded(0x84), Map08Fx41_Init, TaskList_Add(0x0219F900); state 3 after Snd_PlayStrm(0x18) (SE_MAP_KAZAN_EXPL)
+ov12 0224FD10 Map08Fx41_Init   # vtable 0x02250A48; ModelVram_LoadModelEntry(/map/map_data.bin 0x41), ModelAnim_LoadPackEntry 0x42/0x43/0x44; +0x10 = map
+ov12 0224FDF4 Map08Fx41_Destruct   # vtable 0x02250A48[0]: ModelAnim_Free x3, ModelVram_ReleaseModel
+ov12 0224FE54 Map08Fx41_DeletingDestruct   # vtable 0x02250A48[1]: as Map08Fx41_Destruct, then Mem_FreeThunk
+ov12 0224FEBC Map08Fx41_Update   # vtable 0x02250A48[2]: AnmObj_StepWrap on +0x68/+0x70/+0x6C, 0 once +0x6C wraps
+ov12 0224FEF8 Map08Fx41_Draw   # vtable 0x02250A48[3]: MTX_RotX33_, base trans map +0x524, scale 0x02250984, NNS_G3dDraw
+ov12 0224FF70 Map08_IsEventBusy   # vt+0x10: state +0x530 != 0
+# --- ov14
+ov14 0224ED98 Map10_StartEvent   # vt+0x0C: kind 2 (Square_ShowLandingEvent) -> state +0x154 = 1 (Map10_Update: SE 0x4A/0x4B, Player_SetSquare)
+ov14 0224EDA8 Map10_IsEventBusy   # vt+0x10: state +0x154 != 0
+# --- ov15
+ov15 0224E814 Map11_BuildStepTables   # vt+0x2C; same code as Map06_BuildStepTables (layouts 0 and 1 into +0x28 / +0x2C)
+ov15 0224EC74 Map11_StartEvent   # vt+0x0C: kind 0 -> state +0x640 = 1 (Map11_Update)
+ov15 0224EC84 Map11_InitPathObjs   # Map11_InitModels: BoardMapObj_LoadAnimFile 0x54-0x59; 3 objects of model 1 (+0x94), 4 of model 2 (+0x1FC), 5 of model 3 (+0x3DC), 0x78 bytes each, with two anims
+ov15 0224EE6C Map11_StepPathObjAnims   # Map11_Update: BoardMapObj_StepAnim on the two anims (+0x54/+0x58) of the 12 objects
+ov15 0224EF38 Map11_SetPathObjAnim   # (map, group, i, n): BoardMapObj_RemoveAnim x2, BoardMapObj_InitRenderObj model group + 1, BoardMapObj_AddAnim n from anim files +0x648[3/4, 5/6, 7/8]
+ov15 0224F030 Map11_DrawPathObjs   # Map11_Draw: BoardMapObj_DrawModel for the 3 + 4 + 5 objects at their own positions (+0x5C)
+ov15 0224F0D0 Map11_FreePathObjs   # Map11_FreeModels: BoardMapObj_FreeAnim on the two anims of every object
+ov15 0224F1E4 Map11_GetPathPoint   # (group, i, point): 16-byte point at 0x022500F8 / 0x022504E8 / 0x02250A28 + i * 0x150 + point * 0x10 (float x, z, anim, flag)
+ov15 0224F250 Map11_InitPathObjRoutes   # end of Map11_InitModels: Map11_SetPathObjPos(point 0), Map11_SetPathObjTarget(point 1), +0x74 = 1 for all 12 objects
+ov15 0224F35C Map11_UpdatePathObjs   # Map11_Update: Map11_UpdatePathObj for groups 0-2 (3, 4, 5 objects)
+ov15 0224F3D4 Map11_UpdatePathObj   # (map, group, i): pos += speed (0x666 / 0x4CD / 0x800) x sin/cos toward target; Util_DistSq2D <= 0x10000 -> Map11_SetPathObjPos and next point (+0x74, wraps where point +8 == 4, point flag +0xC skips one), Map11_SetPathObjTarget
+ov15 0224F578 Map11_SetPathObjPos   # (map, group, i, point): pos +0x5C/+0x64 = map pos + float point x/z x 4096 (_fmul/_ffix), +0x60 = map +0x18; Map11_SetPathObjAnim(point +8)
+ov15 0224F690 Map11_SetPathObjTarget   # (map, group, i, point): target +0x68/+0x70 = map pos + float point x/z x 4096
+ov15 0224F794 Map11_ToggleSquareLayout   # tail call BoardMapObj_StartSquareMove(map, board data 0x021BA624+0x1C0 ^ 1); Map11_Update state 2
+ov15 0224F7B0 Map11_UpdateSquareMove   # BoardMapObj_UpdateSquareMove; returns +0x20 != 0; Map11_Update state 3
+ov15 0224F7D0 Map11_IsEventBusy   # vt+0x10: state +0x640 != 0
+# --- ov17
+ov17 0224EC4C Map13_SetFog   # (map, offset, float f): G3X_SetFog(1, 0, 9, 0x7F6F - offset), fog colour 0x04000358 = 0x000F7EF7, 32-entry table from f (_fflt/_fmul), G3X_SetFogTable; Map13_Draw
+ov17 0224ED70 Map13_HontaiNodeCallback   # NNS_G3dRenderObjSetCallBack (cmd 6, timing 3) in Map13_InitModels: when rs node +0xAE is the "hontai" index (0x0224F380), NNS_G3dGeBufferOP_N(0x13, 0x1E); clears rs +0x24 and +0x92
+
+# ===== ov21-ov23 casino games: warp pipes (Amida), tarot, monster arena (Colosseum) =====
+# --- ov21
+ov21 022519E0 Amida_CreatePlayer   # AmidaPlayer_Create(-8, 0x10, Game_GetPlayer(0x02228CD8, +4), ...) with maps +0x1C/+0x30 of [0x02256FC0], result to +0x18; caller SceneCasino2_LoadGfx
+ov21 02251A58 Amida_CreateCoins   # (room, pattern, slot, knce, arg): AmidaItem_Create kind 0 for each set bit of byte 0x02256BF4[pattern], x = room*64+0x28+..., stored at +0xF0[slot..]; returns the count; caller Amida_CreateRoomItems
+ov21 02251D14 Amida_SetCell   # (col, row, type): state +0x5C + row*0x12 + col*6 = x (col*8+6)*8, y (row*6+0x1E+dy)*8 with dy 0/2/-1/1/4 by type, byte type; caller Amida_BuildRandomLayout
+ov21 02251E18 Amida_CreateRoomItems   # RNG 0x0219C980 shuffles room types 0-3 over the 3 rooms: 0 Amida_CreateCoins, 1 block (AmidaItem_Create kind 1 + random kind 4-8 inside, AmidaItem_SetBlockContents), 2 kind 2, 3 kind 3; caller SceneCasino2_LoadGfx
+ov21 022521F0 Amida_BuildCellMaps   # for the 7x3 cells (+0x60 type): copies tiles from +0x24 into the BG maps +0x28 and +0x2C using offset/width tables 0x02256B74/0x02256C00; caller SceneCasino2_Init
+ov21 02253A64 AmidaPlayer_Create   # Mem_AllocRounded(0xC8): main/sub sprites +0x38/+0x3C, +0x40/+0x44 sprites, TextSprite of player name (+0x164), player +0x24, x/y +0xC/+0x10, maps +0x80/+0x84, AmidaHitbox_Init(+8); caller Amida_CreatePlayer
+ov21 02253D64 AmidaPlayer_PressButton   # (obj, i): +0x6C[i] = 1; buttons used by the state functions: 0 left, 1 right, 3 jump, 4 dash (see AmidaPlayer_UpdateWalk/UpdateJump)
+ov21 02253D74 AmidaPlayer_UpdateButtonCounts   # for 5 buttons: +0x66[i] counts frames while +0x6C[i] is set (max 0xFF), else 0; clears +0x6C[i]; caller AmidaPlayer_Update
+ov21 02253DCC AmidaPlayer_StartAnim   # Sprite_StartAnim(+0x38, anim) and also (+0x3C) when +0xC4 == 0
+ov21 02253DFC AmidaPlayer_StartIntro   # +0x8C = 0x28, AmidaPlayer_StartAnim(2), state +0 = AmidaPlayer_StateRunIn; SceneCasino2_Update state 1 end
+ov21 02253E3C AmidaPlayer_IsWaitingForPipe   # state +0 == AmidaPlayer_StateWaitPipe; SceneCasino2_Update state 2
+ov21 02253E58 AmidaPlayer_IsEnteringPipe   # state +0 == AmidaPlayer_StateEnterPipe; SceneCasino2_Update state 3
+ov21 02253E74 AmidaPlayer_IsFollowingPath   # state +0 == AmidaPlayer_StateFollowPath; SceneCasino2_Update state 4
+ov21 02253E90 AmidaPlayer_TakeFallStart   # 1 once (+0x34 latch) when state is AmidaPlayer_StateFallPause; Amida_UpdateObjects then AmidaItem_StopAnim on all items
+ov21 02253EC8 AmidaPlayer_GetMapSel   # +0x5C (1 at create, 0 after AmidaPlayer_StateFollowPath; selects map +0x80/+0x84 in AmidaPlayer_CollideX/Y); SceneCasino2_Update state 5 waits for 0
+ov21 02253ED0 AmidaPlayer_IsFinished   # prize item +0xBC set, AmidaItem_IsIdle(it), state +0 NULL, and not falling (+0x9E) when +0x88; SceneCasino2_Update state 6
+ov21 02253F64 AmidaPlayer_GetHitbox   # obj + 8; Amida_CheckItemTouch
+ov21 02253F6C AmidaPlayer_SetPrizeItem   # +0xBC = item (read by Amida_GetPrizeKind); Amida_CheckItemTouch
+ov21 02253F74 AmidaPlayer_AddCoin   # +0xC0 += 1 (Amida_GetCoinCount); Amida_CheckItemTouch kind 0
+ov21 02253F84 AmidaPlayer_OnTouchKind3   # unless already in AmidaPlayer_StateFallPause/StateFall: AmidaPlayer_StartAnim(6), state AmidaPlayer_StateFallPause, Snd_StopBgm, SE 0x8E; Amida_CheckItemTouch kind 3
+ov21 02253FF0 AmidaPlayer_OnTouchKind7   # AmidaPlayer_StartAnim(0xA), +0x30 = 2, state AmidaPlayer_StateWaitSubAnim, SE 0x83; Amida_CheckItemTouch kind 7
+ov21 02254030 AmidaPlayer_OnTouchKind8   # same body as AmidaPlayer_OnTouchKind3; Amida_CheckItemTouch kind 8
+ov21 0225409C AmidaPlayer_CountBlockHit   # +4 += 1; Amida_CheckItemTouch kind 1 (block); AmidaPlayer_StateRepeatJumps runs until it reaches 10
+ov21 022540AC AmidaPlayer_Update   # calls state +0, AmidaPlayer_UpdateButtonCounts, AmidaPlayer_UpdatePhysics except in StateEnterPipe/StateFollowPath; Amida_UpdateObjects
+ov21 02254104 AmidaPlayer_StateRunIn   # presses buttons 1+4 until vertical speed +0x97 != 0, then button 0 and AmidaPlayer_StateBrake; collision +0x88 on past x 0x10
+ov21 02254170 AmidaPlayer_StateBrake   # button 0 until +0x97 and speed +0x8C are 0, then +4 = 13 and AmidaPlayer_StateTurnLeft
+ov21 022541B4 AmidaPlayer_StateTurnLeft   # button 0 for +4 frames, then when +0x8C is 0 AmidaPlayer_StateWaitPipe
+ov21 02254208 AmidaPlayer_StateWaitPipe   # waits for +0x28 != -1 (Amida_SetChosenPipe), then AmidaPlayer_StateWalkToPipe
+ov21 02254230 AmidaPlayer_StateWalkToPipe   # button 0; AmidaPlayer_IsNearPipe -> StateStopAtPipe; on ground with y <= 0x80 -> StateWalkLeft; button 3 in some cases
+ov21 022542C4 AmidaPlayer_StateWalkLeft   # button 0; AmidaPlayer_IsNearPipe -> StateStopAtPipe; map +0x80 tile under the front foot 0 -> button 3, StateJumpLeft
+ov21 0225437C AmidaPlayer_StateJumpLeft   # button 0, button 3 while rising (+0x9E -1) above y 0x68; landed -> StateWalkLeft; AmidaPlayer_IsNearPipe -> StateStopAtPipe
+ov21 022543FC AmidaPlayer_StateStopAtPipe   # buttons 0/1 toward x = pipe(+0x28)*64+0x30; within 4 px and speed <= 1: +0x64 = 1, SE 0x9B, AmidaPlayer_StateEnterPipe
+ov21 022544A0 AmidaPlayer_IsNearPipe   # x +0xC < (pipe +0x28 * 8 + 8) * 8
+ov21 022544C0 AmidaPlayer_StateEnterPipe   # y +0x10 += 1 up to 0x90, then AmidaPlayer_StartAnim(6), +0x60 = 1, sprite priority 3, AmidaPlayer_StateFollowPath
+ov21 02254518 AmidaPlayer_StateFollowPath   # while +0x5C: AmidaPlayer_MoveAlongPath, AmidaPlayer_UpdateRotation; past y 0x280: y 0x30, +0x5C = 0, SE 0x9B, x snapped, AmidaPlayer_StateExitPipe
+ov21 022545B4 AmidaPlayer_StateExitPipe   # y += 1 up to 0x40, Sprite_SetAffine off, +0x64 = 2, collision +0x88 on, AmidaPlayer_StateLand
+ov21 02254628 AmidaPlayer_StateLand   # when +0x9E is 0: y <= 0x90 -> +0xA0 = x, AmidaPlayer_StateStepRight; else state NULL
+ov21 02254674 AmidaPlayer_StateStepRight   # button 1 until falling (+0x9E 1), then AmidaPlayer_StateStepLeft
+ov21 022546A8 AmidaPlayer_StateStepLeft   # button 0 until landed (+0x9E 0), then AmidaPlayer_StateReturn
+ov21 022546DC AmidaPlayer_StateReturn   # button 0 while x > +0xA0+10, button 1 while moving, then button 3 and AmidaPlayer_StateJumpForItem
+ov21 0225473C AmidaPlayer_StateJumpForItem   # button 3 until +0xBC set; by AmidaItem_GetKind: 5 (+0xC0 = 1) StateJumpUntilFall, 6 (+0xC0 = 10, +4 = 1) StateRepeatJumps, 7 StateJumpUntilLand, 8 StateJumpThenStep
+ov21 022547F8 AmidaPlayer_StateJumpUntilFall   # button 3 until +0x9E is 1, then state NULL
+ov21 02254828 AmidaPlayer_StateRepeatJumps   # while +4 < 10: buttons 3/4 (dash held > 8 frames); then on landing state NULL
+ov21 0225489C AmidaPlayer_StateJumpUntilLand   # button 3 while rising, state NULL when +0x9E is 0
+ov21 022548D8 AmidaPlayer_StateJumpThenStep   # button 3 while +0x97 != 0, then +0xA0 = x + 0x12, AmidaPlayer_StateStepTo
+ov21 02254918 AmidaPlayer_StateStepTo   # button 1 until x >= +0xA0, then state NULL
+ov21 0225494C AmidaPlayer_StateWaitSubAnim   # state NULL once Sprite_IsStopped(+0x3C); set by AmidaPlayer_OnTouchKind7
+ov21 02254970 AmidaPlayer_StateFallPause   # +4 counts to 0x18, then AmidaPlayer_StateFall
+ov21 022549A8 AmidaPlayer_StateFall   # Snd_PlayStrm(0xD) at frame 8, y += table 0x02256C10[+4], state NULL past y 0xD0
+ov21 02254A08 AmidaPlayer_UpdatePhysics   # AmidaPlayer_UpdateWalk, AmidaPlayer_UpdateJump, AmidaPlayer_MoveX/MoveY (order by +0x9E), then AmidaPlayer_StartAnim by speed/direction; AmidaPlayer_Update
+ov21 02254BF4 AmidaPlayer_MoveX   # +0x93 += speed +0x8C, x +0xC steps by 16ths, AmidaPlayer_CollideX when +0x88
+ov21 02254C80 AmidaPlayer_MoveY   # y +0x10 += +0x97 * +0x9E, sub-step +0x9C/+0x98, AmidaPlayer_CollideY when +0x88
+ov21 02254CEC AmidaPlayer_UpdateWalk   # button 0/1 hold counts (+0x66/+0x67) give the direction, button 4 (+0x6A) max speed +0x96 0x28 else 0x18; sets accel +0x90/+0x92, AmidaPlayer_ApplyAccelX
+ov21 02254F24 AmidaPlayer_ApplyAccelX   # +0x8E += +0x90 * +0x92, steps speed +0x8C by 0x200
+ov21 02254FB4 AmidaPlayer_UpdateJump   # button 3 (+0x69) first frame on ground: +0x9E = -1, +0x97 4/5 by speed, SE 0x85; release shortens; rising/falling speed +0x97 via +0x98/+0x9A
+ov21 022551A4 AmidaPlayer_CollideX   # map +0x80 (+0x5C) or +0x84 tiles left/right of the box (32-wide, 8 px): x pushed out, speed +0x8C = 0
+ov21 022552F8 AmidaPlayer_CollideY   # same maps: no ground -> falling (+0x9E 1); landing -> +0x9E 0; head tile while rising -> +0x9E 1 and SE 0x84
+ov21 02255560 AmidaPlayer_MoveAlongPath   # moves x/y toward the cell +0x2C (func_02002AD8, FX_CosFx64c/FX_SinFx64c), +0xBA direction; within 4 px AmidaPlayer_NextPathCell
+ov21 02255774 AmidaPlayer_NextPathCell   # by mode +0xB0 and the cell type (+4): +0x2C moves -6/+6 (column) and/or +0x12 (row); caller AmidaPlayer_MoveAlongPath
+ov21 022558D8 AmidaPlayer_UpdateRotation   # +0xB2 += +0xB8 * +0xBA, Oam_SetAffineMatrix(+0xB4) from table 0x020AF370, Sprite_SetAffine(+0x38)
+ov21 02255960 AmidaPlayer_Draw   # (obj, flag): Sprite_AdvanceAnim(+0x38) by speed +0x8C, Sprite_AddToDrawList of +0x38 (and of +0x40 etc. when +0x60); Amida_DrawSprites calls it with 1 and 0
+ov21 02255D9C AmidaPlayer_Delete   # Mem_FreeThunk when not NULL; SceneCasino2_Exit with +0x18
+ov21 02255DB0 Amida_CheckItemTouch   # (player, item): AmidaHitbox_Overlap(player +8, item +8), then by AmidaItem_GetKind: AmidaPlayer_SetPrizeItem, AmidaPlayer_AddCoin, AmidaPlayer_CountBlockHit, AmidaPlayer_OnTouchKind3/7/8, AmidaItem_Hit
+ov21 02255EF4 AmidaHitbox_Init   # (box, ox, oy, hw, hh): +0 = 1, +0xC/+0x10/+0x14/+0x18; +4/+8 are the owner's x/y
+ov21 02255F14 AmidaHitbox_Overlap   # both +0 set and the boxes (x+ox +- hw, y+oy +- hh) overlap; Amida_CheckItemTouch
+ov21 02255FBC AmidaItem_Create   # Mem_AllocRounded(0x40), sprite from knce, kind byte +4, x/y +0xC/+0x10; per kind 0-8: data +0x34, hit callback +0x38 (AmidaCoin_OnHit ...), anim, AmidaHitbox_Init
+ov21 022563BC AmidaItem_StartAnim   # (item, anim, endMode): Sprite_StartAnim, Sprite_SetEndMode on +0
+ov21 022563E0 AmidaItem_SetCoinCount   # kinds 0/4/5: data +8 = 10 or 1, data +4 = y; AmidaItem_Create
+ov21 0225641C AmidaItem_SetBlockHits   # kind 1: data +0x10 = 10 or 1; AmidaItem_Create, AmidaItem_SetBlockContents
+ov21 02256448 AmidaItem_SetBlockContents   # kind 1: data +0xC = item, AmidaItem_SetBlockHits(item kind 5), data +0x14 = 1 for kinds 7/8; Amida_CreateRoomItems
+ov21 022564A8 AmidaItem_SetMap   # kinds 7/8: data +0x14 = map (state +0x30), read by AmidaWalkItem_UpdateWalk; Amida_CreateRoomItems
+ov21 022564C8 AmidaItem_GetHitbox   # item + 8; Amida_CheckItemTouch
+ov21 022564D8 AmidaItem_GetBlockContents   # data +0x34 -> +0xC; Amida_CheckItemTouch kind 1
+ov21 022564E4 AmidaItem_IsIdle   # 1 when the update +0x3C and hit +0x38 callbacks are NULL
+ov21 02256508 AmidaItem_StopAnim   # kinds 2/3/6: +0x2C = 0 (AmidaItem_Draw skips Sprite_AdvanceAnim); Amida_UpdateObjects
+ov21 02256524 AmidaItem_Hit   # +0x24 = 1 and calls the hit callback +0x38 when set
+ov21 02256548 AmidaCoin_OnHit   # kind 0 hit callback: hitbox +8 off, hidden (+0x24 = 0), SE 0x99, callback cleared
+ov21 02256570 AmidaBlockCoin_OnHit   # kinds 4/5 hit callback: y = data +4 - 0x10, data +8 -= 1, AmidaItem_StartAnim(7), SE 0x99, update AmidaBlockCoin_UpdatePop
+ov21 022565CC AmidaBlock_OnHit   # kind 1 hit callback: data +0x10 -= 1, cell 3 or 6 when 0, SE 0x84, AmidaItem_Hit(contents) unless data +0x14, update AmidaBlock_UpdateBump
+ov21 0225665C AmidaRiseItem_OnHit   # kinds 2/6 hit callback: target y - 0x20, SE 0x88, update AmidaRiseItem_UpdateRise
+ov21 02256694 AmidaRiseItem_OnTouch   # hidden, hitbox off, SE 0x52, callbacks cleared; set by AmidaRiseItem_UpdateRise
+ov21 022566C0 AmidaWalkItem_OnHit   # kinds 7/8 hit callback: data = x/y, SE 0x82, hitbox off, update AmidaWalkItem_UpdateEmerge
+ov21 02256708 AmidaWalkItem_OnTouch   # hidden, hitbox off, callbacks cleared; set by AmidaWalkItem_UpdateEmerge
+ov21 02256720 AmidaItem_Update   # calls the update callback +0x3C when set; Amida_UpdateObjects
+ov21 02256738 AmidaBlockCoin_UpdatePop   # y += table 0x02256CF0 for 14 frames; then hidden, or re-armed with AmidaBlockCoin_OnHit while data +8 > 0
+ov21 022567B4 AmidaBlock_UpdateBump   # y moves by data +8 * 4 between data +0/+4; AmidaItem_Hit(contents) when data +0x14; re-arms AmidaBlock_OnHit while hits remain
+ov21 0225684C AmidaRiseItem_UpdateRise   # y -= 4 to the target, then hitbox on, AmidaRiseItem_OnTouch, AmidaRiseItem_UpdateFall
+ov21 02256894 AmidaRiseItem_UpdateFall   # y += 3
+ov21 022568A4 AmidaWalkItem_UpdateEmerge   # y += data +0x10 every second frame to data y - 0x10, then hitbox on, AmidaWalkItem_OnTouch, AmidaWalkItem_UpdateWalk
+ov21 02256910 AmidaWalkItem_UpdateWalk   # x += 2; falls by table 0x02256D00 while the map data +0x14 has no tile under it
+ov21 022569D0 AmidaItem_Draw   # when +0x24: Sprite_AdvanceAnim twice when +0x2C, Sprite_AddToDrawList; Amida_DrawSprites
+# --- ov22
+ov22 02251EC0 Tarot_LayoutTargetLabels   # for each of the +0x11C targets (+0x118 player indices): TarotPlayerLabel_Show(+0xEC[player], x) from 0x80 - count*0x18 in steps of 0x30; +0x114 = 1; SceneCasino4_Update state 7
+ov22 02251F40 Tarot_StoreResult   # 0x02228CD8+0x21C = bit mask of the target players (+0x118, count +0x11C), +0x218 = +0x120 (the BoardCasino_StartResultCard number); SceneCasino4_Update state 11
+ov22 02252794 Tarot_AreAllCardsIdle   # 1 when TarotCard_IsIdle for all 13 cards at +0x28
+ov22 022527D4 Tarot_UpdateEndCountdown   # +0xD8 counts down: at 15 TarotSlotSprite_Show(+0xD4), below 0 +0x124 = 1 (enables Tarot_StepPaletteFade); SceneCasino4_Update state 9
+ov22 022529EC Tarot_MoveCursorX   # (dir): cursor x +0xC += dir*0x28, wrapping 0x30..0xD0, until TarotCard_HitTest finds a card; snaps to it, +0x64 = card, SE 0x93; Tarot_HandleCardCmd 0xA/0xB
+ov22 02252AF8 Tarot_MoveCursorY   # (dir): cursor y +0x10 += dir*0x3C, wrapping (0x4E..0x8A for group 1), until TarotCard_HitTest finds a card; Tarot_HandleCardCmd 8/9
+ov22 02252C94 Tarot_HandleTouchCmd   # (cmd, card): 0x14 -> Tarot_PickCard; 0xC -> cursor onto card (TarotCard_GetX/GetY), +0x64, +0x1C = 0x14, +0x1D = card, SE 0x93
+ov22 022538FC Tarot_ResetTextSpriteFlags   # sprite byte +0x11 = 3 for both captions (TarotCaption_ResetSpriteFlags), the +0x104 text and the 4 player labels; SceneCasino4_Update state 10
+ov22 02253C54 Tarot_BlendAlphaUp   # +0xC8 up to 0x1C, BLDALPHA 0x04000052 = c | (31-c) << 8; Tarot_DrawSprites
+ov22 02253C94 Tarot_BlendAlphaDown   # +0xC8 down to 0, same BLDALPHA write; Tarot_DrawSprites
+ov22 02253D58 Tarot_StepPaletteFade   # when +0x124: each RGB component of the 16 colours at 0x050001E0 steps +1 toward 0x05000180; 1 when nothing changed; SceneCasino4_Update state 9
+ov22 02253EBC Tarot_GetCardPos   # (i): TarotCard_GetX | TarotCard_GetY << 16 of card +0x28[i]
+ov22 02253FB8 Tarot_CountCardsInGroup   # (group): number of the 13 card entries at 0x02255BC0 (0x34 bytes) whose byte 1 equals group
+ov22 02254060 TarotCard_InitFaceSprites   # Sprite_InitFromKnce(knce 0x02256204[data byte 0]) for the sprites 0x022562EC + group*0x38 and 0x022562B4, Sprite_SetCell(byte 0); TarotCard_StartPick
+ov22 02254154 TarotCard_GetCell   # data byte 0 (Sprite_SetCell number in TarotCard_InitFaceSprites; 3 adds an argument in TarotCaption_SetCard)
+ov22 0225416C TarotCard_GetText   # data + 4: UTF-16 format text, formatted by func_0205954C (vswprintf) in TarotCaption_SetCard
+ov22 022541C8 TarotCard_IsRevealed   # +0x34 (set in TarotCard_StateShowFace; TarotCard_HitTest needs 0); SceneCasino4_Update state 5 -> Tarot_DarkenSub
+ov22 022541E4 TarotCard_StartMove   # sprite +0x2C = 0x02256244, state +0xC = TarotCard_StateMove; Tarot_ShuffleCards, SceneCasino4_Update state 2
+ov22 02254200 TarotCard_StartPick   # (card, obj): TarotCard_InitFaceSprites, +0x30 = 1, +0x38 = obj, TarotCard_SetTarget(0x80, 0x60), SE 0x87, state TarotCard_StatePickMove; Tarot_PickCard
+ov22 02254244 TarotCard_StartMoveOff   # when +0x34 is 0: TarotCard_SetTarget(x, -0x18), state TarotCard_StateMoveOff; SceneCasino4_Update state 6 (group 0)
+ov22 0225428C TarotCard_StateMove   # TarotCard_StepMove, state NULL on arrival
+ov22 022542A8 TarotCard_StateMoveOff   # TarotCard_StepMove, on arrival sprite +0x2C and state NULL
+ov22 022542C8 TarotCard_StatePickMove   # on arrival: func_020AE6C4(+0x38, 0x1E, 0), sprite +0x2C = 0x0225627C, +0x24 = 0, state TarotCard_StateWaitReveal
+ov22 02254314 TarotCard_StateWaitReveal   # waits for +0x24 (Tarot_HandleRevealCmd); sprite 0x022562B4 +0x11 |= 8, Snd_FadeBgmVolume(0, 0x1E) for cell 7, state TarotCard_StateFlipWait
+ov22 02254374 TarotCard_StateFlipWait   # +0x20 counts to 10, then TarotCard_PlayRevealStrm, state TarotCard_StateWaitStrm
+ov22 022543C4 TarotCard_StateWaitStrm   # waits while Snd_IsStrmPlaying, then TarotCard_SetTarget(0x80, -0x80), SE 0x88, state TarotCard_StateShowFace
+ov22 02254414 TarotCard_StateShowFace   # TarotCard_StepMove; once y +8 < -0x30: y 0xF0, target (0x80, 0x60), Snd_FadeBgmVolume(1, 0x1E), sprite 0x022562EC + group*0x38, +0x34 = 1; on arrival Tarot_ShowCardMsgs, state TarotCard_StateShowMsgs
+ov22 022544C4 TarotCard_StateShowMsgs   # on +0x24: Tarot_ShowCardMsgs; when it returns 1: TarotCard_SetTarget(0x48 or 0xB8 by group, 0x88), CasinoWin_Close, state TarotCard_StateMoveToSlot
+ov22 02254548 TarotCard_StateMoveToSlot   # on arrival: sprite 0x022562EC + group*0x38 with priority 2, +0x30 = 0, SE 0x89, state NULL
+ov22 0225459C TarotCard_StepMove   # moves +4/+8 toward the target +0x10/+0x14 at TarotCard_GetTargetDistance / 5 (min 1) with func_02002AD8, FX_CosFx64c/FX_SinFx64c; 1 on arrival
+ov22 022547D0 TarotCard_GetTargetDistance   # FX_Sqrt(dx*dx + dy*dy) between +4/+8 and +0x10/+0x14
+ov22 02254890 TarotCard_PlayRevealStrm   # Snd_PlayStrm(5) for the group 1 card with index (data byte 2) 4
+ov22 02254CCC Tarot_SetResultCard   # card +0x3C buffer +8 (state +0x120) = table 0x02255F08[data byte 2] (4-0xB); Tarot_ShowCardMsgs for group 1
+ov22 02254E90 TarotCard_Draw   # (card, pass): Sprite_AddToDrawList of sprite +0x2C at +4/+8, pass 1 when +0x34 is set, pass 2 otherwise; Tarot_DrawSprites
+ov22 02254FE4 TarotCard_Delete   # tail-calls Mem_FreeThunk; SceneCasino4_Exit for the 13 cards +0x28
+ov22 02254FF0 TarotCaption_Create   # Mem_AllocRounded(0x84), TextSprite_InitString/SetString with the text at +0x44; SceneCasino4_LoadGfx -> +0xE4/+0xE8
+ov22 02255074 TarotCaption_GetShownWidth   # Text_MeasureWidth(+0x44), 0 when empty; TarotWriter_StateWrite
+ov22 0225509C TarotCaption_GetFullWidth   # Text_MeasureWidth(+0x14), -1 when empty; TarotCaption_SetCard, TarotWriter_Start
+ov22 022550C4 TarotCaption_GetX   # +0x74; TarotWriter_Start
+ov22 022550CC TarotCaption_GetY   # +0x78; TarotWriter_Start
+ov22 022550D4 TarotCaption_SetCard   # (caption, card): func_0205954C(0x021BA624, TarotCard_GetText, 0x022281C0+0x24 for cell 3), copy into +0x14, y +0x78 = 8 or 0x38 by group, x +0x74 centred on 0x80, +0x7C = 0, +0x80 = 1
+ov22 0225519C TarotCaption_ShowNextChar   # while +0x80: copies char +0x7C of +0x14 to +0x44, +0x7C += 1, TextSprite_SetString; stops at 0x18 or the end
+ov22 022551FC TarotCaption_ResetSpriteFlags   # text sprite +8 byte +0x11 = 3; Tarot_ResetTextSpriteFlags
+ov22 0225520C TarotCaption_Draw   # Sprite_AddToDrawList of the text sprite +8 at (+0x74, +0x78); Tarot_DrawSprites
+ov22 022552A0 TarotCaption_Delete   # tail-calls Mem_FreeThunk; SceneCasino4_Exit with +0xE4/+0xE8
+ov22 022552AC TarotPlayerLabel_Create   # (i): Mem_AllocRounded(0x20), BoardRes_AllocFaceSprite + BoardRes_SetFaceCell(player +0x18E), TextSprite of player name +0x164, x +0x18 = i*0x30+0x10; SceneCasino4_LoadGfx -> +0xEC[i]
+ov22 02255388 TarotPlayerLabel_Show   # (label, x): +0x18 = x, +0x1C = 1; Tarot_LayoutTargetLabels
+ov22 02255398 TarotPlayerLabel_ResetSpriteFlags   # face sprite and name sprite byte +0x11 = 3; Tarot_ResetTextSpriteFlags
+ov22 022553B0 TarotPlayerLabel_Draw   # when +0x1C: Sprite_AddToDrawList face at (x, 0x14) and name at (x, 0x2C); Tarot_DrawSprites
+ov22 02255474 TarotPlayerLabel_Delete   # tail-calls Mem_FreeThunk; SceneCasino4_Exit with +0xEC[i]
+ov22 02255480 TarotWriter_Create   # Mem_AllocRounded(0x54) sprite, Sprite_InitFromKnce, anim 4, callback +0x50 = NULL; SceneCasino4_LoadGfx -> +0xCC
+ov22 022554EC TarotWriter_Start   # (obj, caption): x range +0x38..+0x3C from TarotCaption_GetX/GetFullWidth, y from TarotCaption_GetY + 8, SE 0x9A, +0x4C = caption, callback TarotWriter_StateEnter; SceneCasino4_Update state 5
+ov22 02255558 TarotWriter_Update   # calls the callback +0x50 when set; SceneCasino4_Update
+ov22 02255570 TarotWriter_StateEnter   # x +0x40 along a FX_Sqrt arc over 8 steps (+0x44), then TarotWriter_StateWrite
+ov22 022555F8 TarotWriter_StateWrite   # x += 5; TarotCaption_ShowNextChar(+0x4C) while x passes TarotCaption_GetShownWidth; past +0x3C TarotWriter_StateLeave
+ov22 02255738 TarotWriter_StateLeave   # FX_Sqrt arc over 8 steps after +0x3C, then callback NULL
+ov22 022557BC TarotWriter_IsBusy   # callback +0x50 != NULL; SceneCasino4_Update state 8
+ov22 022557D0 TarotWriter_Draw   # when busy: Sprite_AdvanceAnim x2, Sprite_AddToDrawList at (+0x40, +0x48 + +0x44); Tarot_DrawSprites
+ov22 0225589C TarotWriter_Delete   # tail-calls Mem_FreeThunk; SceneCasino4_Exit with +0xCC
+ov22 022558A8 TarotSlotSprite_Create   # (knce, arg, side): Mem_AllocRounded(0x40) sprite, x +0x38 = 0x48 or 0xB8 (the card slots of TarotCard_StateShowMsgs), hidden; SceneCasino4_LoadGfx -> +0xD0/+0xD4
+ov22 02255920 TarotSlotSprite_Show   # +0x3C = 1; SceneCasino4_Update state 8 (+0xD0), Tarot_UpdateEndCountdown (+0xD4)
+ov22 0225592C TarotSlotSprite_Draw   # when +0x3C: Sprite_AdvanceAnim x2, Sprite_AddToDrawList at (+0x38, 0x88); Tarot_DrawSprites
+ov22 022559B0 TarotSlotSprite_Delete   # tail-calls Mem_FreeThunk; SceneCasino4_Exit with +0xD0/+0xD4
+ov22 022559BC TarotSideSprite_Create   # (knce, arg, side): Mem_AllocRounded(0x4C) sprite, anim 3/2, x +0x38 0x20 or 0xE0, y +0x3C 0x68/0x6A, active +0x44; SceneCasino4_LoadGfx -> +0xDC/+0xE0
+ov22 02255A64 TarotSideSprite_SetCard   # +0x48 = card; Tarot_PickCard with +0xDC[TarotCard_GetGroup]
+ov22 02255A6C TarotSideSprite_Update   # while +0x44: y +0x3C moves by +0x40 every 5 frames between 0x64 and 0x6C (15-frame pause at the ends); stops at 0x6C once TarotCard_IsIdle(+0x48); SceneCasino4_Update
+ov22 02255B04 TarotSideSprite_Draw   # Sprite_AddToDrawList at (+0x38, +0x3C); Tarot_DrawSprites
+ov22 02255BA4 TarotSideSprite_Delete   # tail-calls Mem_FreeThunk; SceneCasino4_Exit with +0xDC/+0xE0
+# --- ov23
+ov23 02251874 Colosseum_InitBounceSprite   # (obj, arg): state +0x40: +0/+8 = -16, +4 = 1, sprite +0xC from knce +0x30 with cell 0xD; caller SceneCasino3_LoadGfx
+ov23 022518D0 Colosseum_CopyBgMapRows   # BG map +0x2C, columns 1-30, i = 0-3: row 0x11+i -> rows 1+i and 9+i, row 0xD+i -> row 5+i; end of SceneCasino3_LoadGfx
+ov23 022520B0 Colosseum_ReadPickKeys   # (player, &cmd): calls the key callback +0xBC when BoardLink_IsLocalInputPlayer; SceneCasino3_Update state 2
+ov23 02252100 Colosseum_ReadMonsterKeys   # key callback: window busy (0x021BA25C+0x178) -> AiPad_ClearQueue, Game_SetPlayerSubmode 0; keys +0x14E up -> 8, down -> 9, A -> 0x15, timer +0xC8 -> 0x3B; else submode 0x14
+ov23 022521F8 Colosseum_ReadConfirmKeys   # key callback: window busy -> AiPad_ClearQueue; A -> 0x15, timer +0xC8 -> 0x3B, else Game_SetPlayerSubmode 5; set by Colosseum_HandlePickCmd/Colosseum_NextPicker
+ov23 022522D0 Colosseum_ReadKeysIdle   # key callback: only AiPad_ClearQueue + Game_SetPlayerSubmode 0 while the window is busy; set by Colosseum_NextPicker
+ov23 02252318 Colosseum_UpdatePick   # (player, &cmd): calls the update callback +0xC0 when set; SceneCasino3_Update state 2
+ov23 0225233C Colosseum_PickWaitStart   # update callback (Colosseum_StartPick): once the window is idle and ColosseumBattle_IsCursorTaken: ColosseumBattle_SetPicking(1), SE 0x91, callbacks Colosseum_ReadMonsterKeys/Colosseum_HandlePickCmd
+ov23 02252778 Colosseum_PickWaitConfirm   # update callback: on 0x15/0x3B: +0x18 = -1, Colosseum_UpdatePickEndMsg, callbacks cleared, scene state 3; set by Colosseum_NextPicker
+ov23 0225281C Colosseum_PickWaitDelay   # update callback: +4 counts down, then callbacks cleared, scene state 3; set by Colosseum_NextPicker
+ov23 02252C14 Colosseum_UpdatePickEndMsg   # once the window is idle: every 60 frames (+4) +0x18 += 1 and CasinoWin_ShowMsgSized of 0x02255E18[+0x18] (casinoMsg 74); 1 once +0x18 reaches 1; SceneCasino3_Update state 3
+ov23 02252D18 Colosseum_ReadWinnerKeys   # state 8: window busy -> AiPad_ClearQueue; A (+0x14E bit 0) -> 0x17, timer +0xC8 -> 0x3B, else Game_SetPlayerSubmode 5
+ov23 02252E04 Colosseum_UpdateWinnerMsgs   # state 8 (after Colosseum_PayWinner): on 0x17/0x3B +0x18 += 1, CasinoWin_ShowMsgSized of 0x02255E1C[+0x18] (casinoMsg 74) while below 1; 1 when done
+ov23 02252F00 Colosseum_ReadTimeUpKeys   # state 9 (Colosseum_UpdateTimeUpMsgs): window busy -> AiPad_ClearQueue; A -> 0x17, timer +0xC8 -> 0x3B, else Game_SetPlayerSubmode 5
+ov23 02253324 Colosseum_UpdateBounceSprite   # state +0x40: y +0 falls to 0x60 in steps of min((y - top)/4 + 1, 8), top +8 rises halfway each bounce, +4 direction 1/-1/0; Colosseum_DrawSprites in state 9 draws it at (8, y)
+ov23 0225369C Colosseum_StepBrightness   # (&v, target): v steps by 1 toward target, G2x_ChangeBlendBrightness_(0x04000050, v); 1 when equal; SceneCasino3_Update states 2-6
+ov23 022536E0 ColosseumMonster_Create   # (data, battle, slot, knce, ...): Mem_AllocRounded(0xAC), sprite +0x24 (anim data +0), casi3_obj.icl palette (File_LoadRangeTo), BoardRes_AllocFaceSprite +0x9C, +0x14 = data +0x14 (damage subtracts from it), x +0x5C, three TextSprites; ColosseumBattle_Create
+ov23 0225387C ColosseumMonster_SetBettor   # (monster, player): +8 = player, TextSprite +0x88 = player +0x16E; off the board (+0x1BE 0xFF): ColosseumMonster_ClearMapColumn; else map column coloured with player +0x188, BoardRes_SetFaceCell(+0x9C, +0x18E)
+ov23 02253998 ColosseumMonster_SetNameAndOdds   # TextSprite +0x60 = data +4, +0x74 = swprintf(0x022564D0 or 0x022564DE, data +0x60 / 10, % 10) (odds used by ColosseumMonster_CalcPrize)
+ov23 02253A7C ColosseumMonster_SetBettorMark   # +0xA0 = sprite drawn instead of the bettor name by ColosseumMonster_DrawPickRow; ColosseumBattle_AssignRemovedPlayers (state +0x84)
+ov23 02253A84 ColosseumMonster_InitBettorText   # when +8: TextSprite_InitString/SetString(+0x88, bettor +0x164); ColosseumBattle_Start
+ov23 02253AEC ColosseumMonster_GetBettorColor   # bettor (+8) +0x188, the colour argument of CasinoWin_ShowMsgSized in the ColosseumBattle_Show* functions
+ov23 02253B04 ColosseumMonster_GetTurnPriority   # data +0x1C; ColosseumBattle_DecideTurnOrder sorts by it x 30 + random 0-29
+ov23 02254B70 ColosseumMonster_NextTarget   # +0x1D to the next slot other than its own (+0x10); at 4: 0 and ColosseumBattle_SetMultiTarget(0); else target +0xC = ColosseumBattle_GetMonster; ColosseumBattle_Update state 6
+ov23 02254BCC ColosseumBattle_RandomSpread   # (battle, base, spread): base * (ColosseumBattle_Random(2*spread) - spread) * 0x29 / 0x1000 (about 1 %); damage functions add it to the base
+ov23 02254CB0 ColosseumMonster_ClearMapColumn   # zeroes the 8x7 tiles of its column (+0x10 * 8) in the maps +0xA4 and +0xA8
+ov23 02254D0C ColosseumMonster_DrawPickRow   # Sprite_AddToDrawList of the name (+0x68) and odds (+0x7C) sprites at row y = slot*16 + 0x26, then the mark +0xA0 or the bettor name +0x90 at x 0xA0; ColosseumBattle_DrawPickList
+ov23 02254F40 ColosseumMonster_Draw   # unless ColosseumMonster_GetDefeated: Sprite_AdvanceAnim(+0x24), Sprite_AddToDrawList at (+0x5C, 0x78); ColosseumBattle_DrawMonsters
+ov23 02254FC0 ColosseumMonster_DrawBettor   # Sprite_AddToDrawList of the bettor name +0x90 at (slot*64 + 0x1C, 0x23) and the face +0x9C at (slot*64 + 0x10, 2); ColosseumBattle_DrawBettors
+ov23 022550D8 ColosseumMonster_Delete   # tail-calls Mem_FreeThunk; ColosseumBattle_Delete
+ov23 022550E4 ColosseumBattle_Create   # (knce, ...): Mem_AllocRounded(0x6C), RNG 0x0219C980 picks one of 3 sets of 4 entries at 0x02255E40 (0x64 bytes), ColosseumMonster_Create x4, +0x4C cursor, +0x54 = game +4, cursor TextSprite +0x58, own LCG +0x3C/+0x40/+0x44; SceneCasino3_LoadGfx -> +0x34
+ov23 02255254 ColosseumBattle_SetMultiTarget   # +0x28 = v; set by ColosseumBattle_ShowAction for actions 3/6/7, cleared by ColosseumMonster_NextTarget; ColosseumBattle_Update repeats the result state while set
+ov23 0225525C ColosseumBattle_SetExtraAction   # +0x2C = v, or 0 when already set; ColosseumBattle_ShowAction passes ColosseumBattle_Random(2) when data +0x58 is 3; ColosseumBattle_Update acts again while set
+ov23 02255270 ColosseumBattle_SetDamage   # +0x34 = n; damage functions after subtracting n from the target +0x14
+ov23 02255278 ColosseumBattle_StartHitBlink   # (battle, slot): +0x39 = slot, +0x38 = 12; ColosseumBattle_DrawMonsters skips that monster on alternate frames while +0x38 counts down
+ov23 02255288 ColosseumBattle_GetMonster   # (battle, i) -> +i*4
+ov23 02255290 ColosseumBattle_GetDamage   # +0x34; ColosseumBattle_ShowDefeat
+ov23 02255298 ColosseumBattle_GetRound   # +0x24 (ColosseumBattle_Update ends after 4); ColosseumBattle_ShowAction picks data +0x48[round]
+ov23 022552FC ColosseumBattle_Random   # (battle, n): +0x3C = +0x3C * +0x40 + +0x44; returns (r >> 16) * n >> 16, or r >> 16 for n = 0
+ov23 02255334 ColosseumBattle_Start   # +0x20 = 1, ColosseumMonster_InitBettorText x4; SceneCasino3_Update state 6
+ov23 02255748 ColosseumBattle_DecideTurnOrder   # per monster ColosseumMonster_GetTurnPriority * 30 + ColosseumBattle_Random(30), sorted high first into +0x10[4], +0x25 = 0; ColosseumBattle_Update
+ov23 022558D8 ColosseumBattle_GetSurvivor   # first monster with ColosseumMonster_GetDefeated != 1, else NULL; Colosseum_PayWinner
+ov23 0225590C ColosseumBattle_DrawMonsters   # ColosseumMonster_Draw for each monster not defeated, skipped on blink frames for slot +0x39; Colosseum_DrawSprites from state 6
+ov23 02255968 ColosseumBattle_DrawBettors   # ColosseumMonster_DrawBettor for monsters not defeated whose bettor +0x1BE != 0xFF; Colosseum_DrawSprites states 7-9
+ov23 022559B8 ColosseumBattle_Delete   # ColosseumMonster_Delete x4, Mem_FreeThunk; SceneCasino3_Exit
+ov23 022559E0 ColosseumBattle_AssignRemovedPlayers   # (battle, mark): each player off the board (+0x1BE 0xFF) gets the first monster without a bettor (ColosseumMonster_SetBettor, ColosseumMonster_SetBettorMark); Colosseum_NextPicker
+ov23 02255A68 ColosseumBattle_GetPicker   # Game_GetPlayer(+0x54) when 0-3, else the current player (0x02228CD8+0x38); SceneCasino3_Update, Colosseum_NextPicker
+ov23 02255A9C ColosseumBattle_SetPicking   # +0x50 = on; when on: cursor +0x4C = -1, ColosseumBattle_MoveCursor(1)
+ov23 02255AC0 ColosseumBattle_IsPicking   # +0x50
+ov23 02255AC8 ColosseumBattle_CountBets   # monsters with ColosseumMonster_GetBettor set; Colosseum_NextPicker (3 -> casinoMsg 72)
+ov23 02255AFC ColosseumBattle_MoveCursor   # (dir): cursor +0x4C wraps 0-3, skipping ColosseumBattle_IsCursorTaken; blink timer +0x55 = 20; Colosseum_HandlePickCmd 8/9
+ov23 02255B50 ColosseumBattle_IsCursorTaken   # 1 when cursor +0x4C is outside 0-3 or its monster has a bettor
+ov23 02255B88 ColosseumBattle_BetOnCursor   # when picking and the cursor monster is free: ColosseumMonster_SetBettor(ColosseumBattle_GetPicker), returns ColosseumMonster_GetName; else -1; Colosseum_HandlePickCmd
+ov23 02255BE0 ColosseumBattle_AdvancePicker   # +0x54 to the next player (wrapping at 4) whose +0x1BE != 0xFF; 1 when it comes back to game +4; Colosseum_NextPicker
+ov23 02255C40 ColosseumBattle_DrawPickList   # ColosseumMonster_DrawPickRow x4; while picking, the cursor sprite +0x60 at (0x20, cursor*16 + 0x26) blinking with +0x55; Colosseum_DrawSprites state 2
+ov23 02255D38 ColosseumBattle_NextDefeatedBettor   # +0x54 += 1 until a monster with ColosseumMonster_GetDefeated == 1 and a bettor with +0x1BE != 0xFF; returns the bettor; Colosseum_UpdateTimeUpMsgs

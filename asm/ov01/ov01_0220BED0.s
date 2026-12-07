@@ -488,8 +488,8 @@ ov01_data_0220C52C: @ 0x0220C52C
 ov01_data_0220C530: @ 0x0220C530
 	.word 0x021A5140
 
-	arm_func_start ov01_func_0220C534
-ov01_func_0220C534: @ 0x0220C534
+	arm_func_start ColleBgm_ExitNop
+ColleBgm_ExitNop: @ 0x0220C534
 	bx lr
 
 	arm_func_start ColleBgm_InitTitleTexts
@@ -1028,9 +1028,9 @@ ColleBgm_Update: @ 0x0220CC2C
 	mov r4, r0
 	bl ColleOther_UpdateGfx
 	mov r0, r4
-	bl ov01_func_021D9100
+	bl ColleOther_UpdateNop1
 	mov r0, r4
-	bl ov01_func_021D92AC
+	bl ColleOther_UpdateNop2
 	mov r0, r4
 	bl ColleBgm_HandleInput
 	mov r0, r4
@@ -1049,9 +1049,9 @@ ov01_data_0220CC70: @ 0x0220CC70
 ColleBgm_Callback8: @ 0x0220CC74
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D9104
+	bl ColleOther_Callback8Nop1
 	mov r0, r4
-	bl ov01_func_021D92B0
+	bl ColleOther_Callback8Nop2
 	mov r0, r4
 	bl ColleBgm_LoadMainBgScreens
 	mov r0, r4
@@ -1070,7 +1070,7 @@ ColleBgm_Exit: @ 0x0220CC9C
 	mov r0, r4
 	bl ColleBgm_FreeGfx
 	mov r0, r4
-	bl ov01_func_0220C534
+	bl ColleBgm_ExitNop
 	mov r0, #0x24
 	bl Snd_PlayBgm
 	pop {r4, pc}

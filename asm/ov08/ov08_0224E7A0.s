@@ -134,7 +134,7 @@ Map04_InitModels: @ 0x0224E7FC
 	add r3, r4, #0x1ac
 	bl BoardMapObj_LoadAnim
 	mov r0, r4
-	bl ov08_func_0224EBE0
+	bl Map04_InitPathModel
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global ov08_data_0224E984
 ov08_data_0224E984: @ 0x0224E984
@@ -245,7 +245,7 @@ Map04_Update: @ 0x0224EA84
 	mov r2, #1
 	bl BoardMapObj_StepAnim
 	mov r0, r4
-	bl ov08_func_0224EC18
+	bl Map04_UpdatePathModel
 	pop {r4, pc}
 
 	arm_func_start Map04_Draw
@@ -312,12 +312,12 @@ Map04_SetTint: @ 0x0224EB7C
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start ov08_func_0224EBE0
-ov08_func_0224EBE0: @ 0x0224EBE0
+	arm_func_start Map04_InitPathModel
+Map04_InitPathModel: @ 0x0224EBE0
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
-	bl ov08_func_0224ED14
+	bl Map04_SetPathPos
 	add r0, r4, #0x100
 	mov r1, #0
 	strh r1, [r0, #0x8a]
@@ -326,11 +326,11 @@ ov08_func_0224EBE0: @ 0x0224EBE0
 	str r1, [r4, #0x184]
 	mov r0, r4
 	str r1, [r4, #0x190]
-	bl ov08_func_0224ED58
+	bl Map04_SetPathTarget
 	pop {r4, pc}
 
-	arm_func_start ov08_func_0224EC18
-ov08_func_0224EC18: @ 0x0224EC18
+	arm_func_start Map04_UpdatePathModel
+Map04_UpdatePathModel: @ 0x0224EC18
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x170]
@@ -348,7 +348,7 @@ ov08_func_0224EC18: @ 0x0224EC18
 	strhs r0, [r4, #0x184]
 	ldr r1, [r4, #0x184]
 	mov r0, r4
-	bl ov08_func_0224ED58
+	bl Map04_SetPathTarget
 .L_0224EC60:
 	ldr r0, [r4, #0x170]
 	ldr r1, [r4, #0x178]
@@ -398,8 +398,8 @@ ov08_func_0224EC18: @ 0x0224EC18
 ov08_data_0224ED10: @ 0x0224ED10
 	.word 0x020AF370
 
-	arm_func_start ov08_func_0224ED14
-ov08_func_0224ED14: @ 0x0224ED14
+	arm_func_start Map04_SetPathPos
+Map04_SetPathPos: @ 0x0224ED14
 	mov r2, #0xc
 	mul ip, r1, r2
 	ldr r1, ov08_data_0224ED4C
@@ -424,8 +424,8 @@ ov08_data_0224ED50: @ 0x0224ED50
 ov08_data_0224ED54: @ 0x0224ED54
 	.word 0x0224F3F0
 
-	arm_func_start ov08_func_0224ED58
-ov08_func_0224ED58: @ 0x0224ED58
+	arm_func_start Map04_SetPathTarget
+Map04_SetPathTarget: @ 0x0224ED58
 	mov r2, #0xc
 	mul ip, r1, r2
 	ldr r1, ov08_data_0224ED88

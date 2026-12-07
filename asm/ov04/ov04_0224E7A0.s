@@ -164,7 +164,7 @@ Map00_InitModels: @ 0x0224E7FC
 	str ip, [sp]
 	bl BoardMapObj_AddAnim
 	mov r0, r4
-	bl ov04_func_0224EDF0
+	bl Map00_ResetPathState
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.global ov04_data_0224EA00
@@ -302,9 +302,9 @@ Map00_Update: @ 0x0224EB38
 	mov r2, #1
 	bl BoardMapObj_StepAnim
 	mov r0, r4
-	bl ov04_func_0224ECD0
+	bl Map00_StepModel5Anim
 	mov r0, r4
-	bl ov04_func_0224EE64
+	bl Map00_UpdatePathState
 	pop {r4, pc}
 
 	arm_func_start Map00_Draw
@@ -323,11 +323,11 @@ Map00_Draw: @ 0x0224EBD0
 	add r2, r4, #0x14
 	bl BoardMapObj_DrawModel
 	mov r0, r4
-	bl ov04_func_0224EDD0
+	bl Map00_DrawModel3
 	mov r0, r4
-	bl ov04_func_0224F2F4
+	bl Map00_DrawModel4
 	mov r0, r4
-	bl ov04_func_0224ED10
+	bl Map00_DrawModel5
 	pop {r4, pc}
 
 	arm_func_start Map00_SetTint
@@ -354,8 +354,8 @@ Map00_SetTint: @ 0x0224EC20
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start ov04_func_0224EC70
-ov04_func_0224EC70: @ 0x0224EC70
+	arm_func_start Map00_SetModel5Anim
+Map00_SetModel5Anim: @ 0x0224EC70
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -381,8 +381,8 @@ ov04_func_0224EC70: @ 0x0224EC70
 	bl BoardMapObj_SetAnimFrame
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov04_func_0224ECD0
-ov04_func_0224ECD0: @ 0x0224ECD0
+	arm_func_start Map00_StepModel5Anim
+Map00_StepModel5Anim: @ 0x0224ECD0
 	push {r4, lr}
 	mov r4, r0
 	ldrb r1, [r4, #0x282]
@@ -400,8 +400,8 @@ ov04_func_0224ECD0: @ 0x0224ECD0
 	bl BoardMapObj_SetAnimFrame
 	pop {r4, pc}
 
-	arm_func_start ov04_func_0224ED10
-ov04_func_0224ED10: @ 0x0224ED10
+	arm_func_start Map00_DrawModel5
+Map00_DrawModel5: @ 0x0224ED10
 	push {r3, lr}
 	ldrb r1, [r0, #0x282]
 	cmp r1, #0
@@ -411,8 +411,8 @@ ov04_func_0224ED10: @ 0x0224ED10
 	bl BoardMapObj_DrawModel
 	pop {r3, pc}
 
-	arm_func_start ov04_func_0224ED30
-ov04_func_0224ED30: @ 0x0224ED30
+	arm_func_start Map00_SetModel3Anim
+Map00_SetModel3Anim: @ 0x0224ED30
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -454,8 +454,8 @@ ov04_func_0224ED30: @ 0x0224ED30
 	bl BoardMapObj_SetAnimFrame
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov04_func_0224EDD0
-ov04_func_0224EDD0: @ 0x0224EDD0
+	arm_func_start Map00_DrawModel3
+Map00_DrawModel3: @ 0x0224EDD0
 	push {r3, lr}
 	ldrb r1, [r0, #0x281]
 	cmp r1, #0
@@ -465,21 +465,21 @@ ov04_func_0224EDD0: @ 0x0224EDD0
 	bl BoardMapObj_DrawModel
 	pop {r3, pc}
 
-	arm_func_start ov04_func_0224EDF0
-ov04_func_0224EDF0: @ 0x0224EDF0
+	arm_func_start Map00_ResetPathState
+Map00_ResetPathState: @ 0x0224EDF0
 	add r1, r0, #0x200
 	mov r2, #0
 	strh r2, [r1, #0x7e]
 	str r2, [r0, #0x284]
 	bx lr
 
-	arm_func_start ov04_func_0224EE04
-ov04_func_0224EE04: @ 0x0224EE04
+	arm_func_start Map00_StartPath
+Map00_StartPath: @ 0x0224EE04
 	push {r4, lr}
 	mov r4, r0
 	mov r1, #0
 	mov r2, #1
-	bl ov04_func_0224F104
+	bl Map00_SetPathPoint
 	add r0, r4, #0x200
 	mov lr, #0
 	strh lr, [r0, #0x7c]
@@ -502,8 +502,8 @@ ov04_func_0224EE04: @ 0x0224EE04
 ov04_data_0224EE60: @ 0x0224EE60
 	.word 0x0219C980
 
-	arm_func_start ov04_func_0224EE64
-ov04_func_0224EE64: @ 0x0224EE64
+	arm_func_start Map00_UpdatePathState
+Map00_UpdatePathState: @ 0x0224EE64
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	add r2, r4, #0x200
@@ -531,7 +531,7 @@ ov04_func_0224EE64: @ 0x0224EE64
 .L_0224EEA0:
 	b .L_0224F0B0
 .L_0224EEA4:
-	bl ov04_func_0224EE04
+	bl Map00_StartPath
 	mov r0, #0x96
 	str r0, [r4, #0x284]
 	add r0, r4, #0x200
@@ -546,26 +546,26 @@ ov04_func_0224EE64: @ 0x0224EE64
 	popgt {r4, r5, r6, pc}
 	mov r1, #2
 	strh r1, [r2, #0x7e]
-	bl ov04_func_0224F254
+	bl Map00_SetModel4Anim
 	pop {r4, r5, r6, pc}
 .L_0224EEE4:
-	bl ov04_func_0224F1C8
+	bl Map00_MoveTowardPathPoint
 	mov r0, r4
-	bl ov04_func_0224F174
+	bl Map00_CheckPathPointReached
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	add r0, r4, #0x200
 	ldrsh r1, [r0, #0x7c]
 	mov r0, r4
 	mov r2, #0
-	bl ov04_func_0224F104
+	bl Map00_SetPathPoint
 	add r2, r4, #0x200
 	mov r1, #3
 	strh r1, [r2, #0x7e]
 	mov r2, #0x78
 	mov r0, r4
 	str r2, [r4, #0x284]
-	bl ov04_func_0224F254
+	bl Map00_SetModel4Anim
 	pop {r4, r5, r6, pc}
 .L_0224EF2C:
 	ldr r1, [r4, #0x284]
@@ -591,22 +591,22 @@ ov04_func_0224EE64: @ 0x0224EE64
 	b .L_0224EF90
 .L_0224EF6C:
 	mov r1, #1
-	bl ov04_func_0224EC70
+	bl Map00_SetModel5Anim
 	b .L_0224EF94
 .L_0224EF78:
 	mov r1, #2
-	bl ov04_func_0224EC70
+	bl Map00_SetModel5Anim
 	b .L_0224EF94
 .L_0224EF84:
 	mov r1, #3
-	bl ov04_func_0224EC70
+	bl Map00_SetModel5Anim
 	b .L_0224EF94
 .L_0224EF90:
-	bl ov04_func_0224EC70
+	bl Map00_SetModel5Anim
 .L_0224EF94:
 	mov r0, r4
 	mov r1, #2
-	bl ov04_func_0224ED30
+	bl Map00_SetModel3Anim
 	pop {r4, r5, r6, pc}
 .L_0224EFA4:
 	ldr r1, [r4, #0x284]
@@ -619,7 +619,7 @@ ov04_func_0224EE64: @ 0x0224EE64
 	mov r2, #0x1e
 	mov r1, #4
 	str r2, [r4, #0x284]
-	bl ov04_func_0224F254
+	bl Map00_SetModel4Anim
 	pop {r4, r5, r6, pc}
 .L_0224EFD4:
 	ldr r1, [r4, #0x284]
@@ -628,7 +628,7 @@ ov04_func_0224EE64: @ 0x0224EE64
 	cmp r1, #0
 	popgt {r4, r5, r6, pc}
 	mov r1, #1
-	bl ov04_func_0224ED30
+	bl Map00_SetModel3Anim
 	ldrb r0, [r4, #0x283]
 	cmp r0, #3
 	add r0, r4, #0x200
@@ -642,26 +642,26 @@ ov04_func_0224EE64: @ 0x0224EE64
 .L_0224F018:
 	mov r0, r4
 	mov r1, #2
-	bl ov04_func_0224F254
+	bl Map00_SetModel4Anim
 	pop {r4, r5, r6, pc}
 .L_0224F028:
-	bl ov04_func_0224F1C8
+	bl Map00_MoveTowardPathPoint
 	mov r0, r4
-	bl ov04_func_0224F174
+	bl Map00_CheckPathPointReached
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	add r0, r4, #0x200
 	ldrsh r1, [r0, #0x7c]
 	mov r0, r4
 	mov r2, #0
-	bl ov04_func_0224F104
+	bl Map00_SetPathPoint
 	add r0, r4, #0x200
 	ldrsh r1, [r0, #0x7c]
 	cmp r1, #3
 	bne .L_0224F070
 	mov r0, r4
 	mov r1, #1
-	bl ov04_func_0224F254
+	bl Map00_SetModel4Anim
 	pop {r4, r5, r6, pc}
 .L_0224F070:
 	cmp r1, #5
@@ -672,9 +672,9 @@ ov04_func_0224EE64: @ 0x0224EE64
 	str r0, [r4, #0x278]
 	pop {r4, r5, r6, pc}
 .L_0224F08C:
-	bl ov04_func_0224F1C8
+	bl Map00_MoveTowardPathPoint
 	mov r0, r4
-	bl ov04_func_0224F174
+	bl Map00_CheckPathPointReached
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	add r0, r4, #0x200
@@ -700,14 +700,14 @@ ov04_func_0224EE64: @ 0x0224EE64
 	mov ip, #0x78
 	strh r1, [r2, #0x7e]
 	str ip, [r4, #0x284]
-	bl ov04_func_0224F254
+	bl Map00_SetModel4Anim
 	pop {r4, r5, r6, pc}
 	.global ov04_data_0224F100
 ov04_data_0224F100: @ 0x0224F100
 	.word 0x0219C980
 
-	arm_func_start ov04_func_0224F104
-ov04_func_0224F104: @ 0x0224F104
+	arm_func_start Map00_SetPathPoint
+Map00_SetPathPoint: @ 0x0224F104
 	cmp r2, #0
 	beq .L_0224F12C
 	ldr r3, ov04_data_0224F168
@@ -744,8 +744,8 @@ ov04_data_0224F16C: @ 0x0224F16C
 ov04_data_0224F170: @ 0x0224F170
 	.word 0x0224F314
 
-	arm_func_start ov04_func_0224F174
-ov04_func_0224F174: @ 0x0224F174
+	arm_func_start Map00_CheckPathPointReached
+Map00_CheckPathPointReached: @ 0x0224F174
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x25c]
@@ -769,8 +769,8 @@ ov04_func_0224F174: @ 0x0224F174
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov04_func_0224F1C8
-ov04_func_0224F1C8: @ 0x0224F1C8
+	arm_func_start Map00_MoveTowardPathPoint
+Map00_MoveTowardPathPoint: @ 0x0224F1C8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x25c]
@@ -809,8 +809,8 @@ ov04_func_0224F1C8: @ 0x0224F1C8
 ov04_data_0224F250: @ 0x0224F250
 	.word 0x020AF370
 
-	arm_func_start ov04_func_0224F254
-ov04_func_0224F254: @ 0x0224F254
+	arm_func_start Map00_SetModel4Anim
+Map00_SetModel4Anim: @ 0x0224F254
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -852,8 +852,8 @@ ov04_func_0224F254: @ 0x0224F254
 	bl BoardMapObj_SetAnimFrame
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov04_func_0224F2F4
-ov04_func_0224F2F4: @ 0x0224F2F4
+	arm_func_start Map00_DrawModel4
+Map00_DrawModel4: @ 0x0224F2F4
 	push {r3, lr}
 	ldrb r1, [r0, #0x280]
 	cmp r1, #0

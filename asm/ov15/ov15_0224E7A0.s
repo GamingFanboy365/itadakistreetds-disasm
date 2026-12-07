@@ -43,8 +43,8 @@ ov15_data_0224E80C: @ 0x0224E80C
 ov15_data_0224E810: @ 0x0224E810
 	.word 0x0224FE0C
 
-	arm_func_start ov15_func_0224E814
-ov15_func_0224E814: @ 0x0224E814
+	arm_func_start Map11_BuildStepTables
+Map11_BuildStepTables: @ 0x0224E814
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov sl, r0
@@ -195,9 +195,9 @@ Map11_InitModels: @ 0x0224E91C
 	add r3, r3, #0x400
 	bl BoardMapObj_AddAnim
 	mov r0, r4
-	bl ov15_func_0224EC84
+	bl Map11_InitPathObjs
 	mov r0, r4
-	bl ov15_func_0224F250
+	bl Map11_InitPathObjRoutes
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov15_data_0224EA64
@@ -248,7 +248,7 @@ ov15_data_0224EABC: @ 0x0224EABC
 Map11_FreeModels: @ 0x0224EAC0
 	push {r4, r5, r6, lr}
 	mov r6, r0
-	bl ov15_func_0224F0D0
+	bl Map11_FreePathObjs
 	mov r0, r6
 	add r1, r6, #0x34
 	add r2, r6, #0x90
@@ -295,9 +295,9 @@ Map11_Update: @ 0x0224EB3C
 	mov r2, #1
 	bl BoardMapObj_StepAnim
 	mov r0, r4
-	bl ov15_func_0224F35C
+	bl Map11_UpdatePathObjs
 	mov r0, r4
-	bl ov15_func_0224EE6C
+	bl Map11_StepPathObjAnims
 	ldr r0, [r4, #0x640]
 	cmp r0, #3
 	addls pc, pc, r0, lsl #2
@@ -330,13 +330,13 @@ Map11_Update: @ 0x0224EB3C
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov15_func_0224F794
+	bl Map11_ToggleSquareLayout
 	mov r0, #3
 	str r0, [r4, #0x640]
 	pop {r4, pc}
 .L_0224EBF4:
 	mov r0, r4
-	bl ov15_func_0224F7B0
+	bl Map11_UpdateSquareMove
 	cmp r0, #0
 	moveq r0, #0
 	streq r0, [r4, #0x640]
@@ -359,7 +359,7 @@ Map11_Draw: @ 0x0224EC18
 	add r2, r4, #0x14
 	bl BoardMapObj_DrawModel
 	mov r0, r4
-	bl ov15_func_0224F030
+	bl Map11_DrawPathObjs
 	pop {r4, pc}
 
 	arm_func_start Map11_SetTint
@@ -380,15 +380,15 @@ Map11_SetTint: @ 0x0224EC38
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start ov15_func_0224EC74
-ov15_func_0224EC74: @ 0x0224EC74
+	arm_func_start Map11_StartEvent
+Map11_StartEvent: @ 0x0224EC74
 	cmp r1, #0
 	moveq r1, #1
 	streq r1, [r0, #0x640]
 	bx lr
 
-	arm_func_start ov15_func_0224EC84
-ov15_func_0224EC84: @ 0x0224EC84
+	arm_func_start Map11_InitPathObjs
+Map11_InitPathObjs: @ 0x0224EC84
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	add r1, sl, #0x254
@@ -515,8 +515,8 @@ ov15_func_0224EC84: @ 0x0224EC84
 	blt .L_0224EE0C
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov15_func_0224EE6C
-ov15_func_0224EE6C: @ 0x0224EE6C
+	arm_func_start Map11_StepPathObjAnims
+Map11_StepPathObjAnims: @ 0x0224EE6C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r4, r0
 	mov r6, #1
@@ -572,8 +572,8 @@ ov15_func_0224EE6C: @ 0x0224EE6C
 	blt .L_0224EF04
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start ov15_func_0224EF38
-ov15_func_0224EF38: @ 0x0224EF38
+	arm_func_start Map11_SetPathObjAnim
+Map11_SetPathObjAnim: @ 0x0224EF38
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
 	mov r7, r3
@@ -641,8 +641,8 @@ ov15_func_0224EF38: @ 0x0224EF38
 	bl BoardMapObj_AddAnim
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov15_func_0224F030
-ov15_func_0224F030: @ 0x0224F030
+	arm_func_start Map11_DrawPathObjs
+Map11_DrawPathObjs: @ 0x0224F030
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	add r6, r4, #0xf0
@@ -687,8 +687,8 @@ ov15_func_0224F030: @ 0x0224F030
 	blt .L_0224F0A8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov15_func_0224F0D0
-ov15_func_0224F0D0: @ 0x0224F0D0
+	arm_func_start Map11_FreePathObjs
+Map11_FreePathObjs: @ 0x0224F0D0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r4, r0
 	add r8, r4, #0xe8
@@ -762,8 +762,8 @@ ov15_func_0224F0D0: @ 0x0224F0D0
 	blt .L_0224F1A0
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start ov15_func_0224F1E4
-ov15_func_0224F1E4: @ 0x0224F1E4
+	arm_func_start Map11_GetPathPoint
+Map11_GetPathPoint: @ 0x0224F1E4
 	cmp r0, #0
 	mov r3, #0
 	beq .L_0224F204
@@ -802,8 +802,8 @@ ov15_data_0224F248: @ 0x0224F248
 ov15_data_0224F24C: @ 0x0224F24C
 	.word 0x02250A28
 
-	arm_func_start ov15_func_0224F250
-ov15_func_0224F250: @ 0x0224F250
+	arm_func_start Map11_InitPathObjRoutes
+Map11_InitPathObjRoutes: @ 0x0224F250
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r8, #0
 	mov sl, r0
@@ -817,12 +817,12 @@ ov15_func_0224F250: @ 0x0224F250
 	mov r1, r7
 	mov r2, r8
 	mov r3, r7
-	bl ov15_func_0224F578
+	bl Map11_SetPathObjPos
 	mov r0, sl
 	mov r1, r6
 	mov r2, r8
 	mov r3, r5
-	bl ov15_func_0224F690
+	bl Map11_SetPathObjTarget
 	add r8, r8, #1
 	str r4, [sb, #0x108]
 	cmp r8, #3
@@ -839,12 +839,12 @@ ov15_func_0224F250: @ 0x0224F250
 	mov r1, r7
 	mov r2, r8
 	mov r3, r6
-	bl ov15_func_0224F578
+	bl Map11_SetPathObjPos
 	mov r0, sl
 	mov r1, r5
 	mov r2, r8
 	mov r3, r5
-	bl ov15_func_0224F690
+	bl Map11_SetPathObjTarget
 	add r8, r8, #1
 	str r4, [sb, #0x270]
 	cmp r8, #4
@@ -862,12 +862,12 @@ ov15_func_0224F250: @ 0x0224F250
 	mov r1, r7
 	mov r2, r8
 	mov r3, r6
-	bl ov15_func_0224F578
+	bl Map11_SetPathObjPos
 	mov r0, sl
 	mov r1, r5
 	mov r2, r8
 	mov r3, fp
-	bl ov15_func_0224F690
+	bl Map11_SetPathObjTarget
 	add r8, r8, #1
 	str r4, [sb, #0x450]
 	cmp r8, #5
@@ -875,8 +875,8 @@ ov15_func_0224F250: @ 0x0224F250
 	blt .L_0224F31C
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start ov15_func_0224F35C
-ov15_func_0224F35C: @ 0x0224F35C
+	arm_func_start Map11_UpdatePathObjs
+Map11_UpdatePathObjs: @ 0x0224F35C
 	push {r4, r5, r6, lr}
 	mov r5, #0
 	mov r6, r0
@@ -885,7 +885,7 @@ ov15_func_0224F35C: @ 0x0224F35C
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl ov15_func_0224F3D4
+	bl Map11_UpdatePathObj
 	add r5, r5, #1
 	cmp r5, #3
 	blt .L_0224F36C
@@ -895,7 +895,7 @@ ov15_func_0224F35C: @ 0x0224F35C
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl ov15_func_0224F3D4
+	bl Map11_UpdatePathObj
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_0224F390
@@ -905,14 +905,14 @@ ov15_func_0224F35C: @ 0x0224F35C
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl ov15_func_0224F3D4
+	bl Map11_UpdatePathObj
 	add r5, r5, #1
 	cmp r5, #5
 	blt .L_0224F3B4
 	pop {r4, r5, r6, pc}
 
-	arm_func_start ov15_func_0224F3D4
-ov15_func_0224F3D4: @ 0x0224F3D4
+	arm_func_start Map11_UpdatePathObj
+Map11_UpdatePathObj: @ 0x0224F3D4
 	push {r4, r5, r6, r7, r8, lr}
 	movs r7, r1
 	mov r8, r0
@@ -980,11 +980,11 @@ ov15_func_0224F3D4: @ 0x0224F3D4
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
-	bl ov15_func_0224F578
+	bl Map11_SetPathObjPos
 	ldr r2, [r4, #0x74]
 	mov r0, r7
 	mov r1, r6
-	bl ov15_func_0224F1E4
+	bl Map11_GetPathPoint
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq .L_0224F52C
@@ -993,7 +993,7 @@ ov15_func_0224F3D4: @ 0x0224F3D4
 	add r2, r1, #1
 	mov r1, r6
 	str r2, [r4, #0x74]
-	bl ov15_func_0224F1E4
+	bl Map11_GetPathPoint
 	ldr r0, [r0, #8]
 	mov r1, r7
 	cmp r0, #4
@@ -1002,14 +1002,14 @@ ov15_func_0224F3D4: @ 0x0224F3D4
 	ldr r3, [r4, #0x74]
 	mov r0, r8
 	mov r2, r6
-	bl ov15_func_0224F578
+	bl Map11_SetPathObjPos
 .L_0224F52C:
 	ldr r1, [r4, #0x74]
 	mov r0, r7
 	add r2, r1, #1
 	mov r1, r6
 	str r2, [r4, #0x74]
-	bl ov15_func_0224F1E4
+	bl Map11_GetPathPoint
 	ldr r0, [r0, #8]
 	mov r1, r7
 	cmp r0, #4
@@ -1018,7 +1018,7 @@ ov15_func_0224F3D4: @ 0x0224F3D4
 	ldr r3, [r4, #0x74]
 	mov r0, r8
 	mov r2, r6
-	bl ov15_func_0224F690
+	bl Map11_SetPathObjTarget
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov15_data_0224F56C
 ov15_data_0224F56C: @ 0x0224F56C
@@ -1030,8 +1030,8 @@ ov15_data_0224F570: @ 0x0224F570
 ov15_data_0224F574: @ 0x0224F574
 	.word 0x020AF370
 
-	arm_func_start ov15_func_0224F578
-ov15_func_0224F578: @ 0x0224F578
+	arm_func_start Map11_SetPathObjPos
+Map11_SetPathObjPos: @ 0x0224F578
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r2
 	mov r7, r1
@@ -1039,7 +1039,7 @@ ov15_func_0224F578: @ 0x0224F578
 	mov r0, r7
 	mov r1, r6
 	mov r2, r3
-	bl ov15_func_0224F1E4
+	bl Map11_GetPathPoint
 	mov r5, r0
 	cmp r7, #0
 	beq .L_0224F5C0
@@ -1106,14 +1106,14 @@ ov15_func_0224F578: @ 0x0224F578
 	ldr r3, [r5, #8]
 	mov r0, r8
 	mov r2, r6
-	bl ov15_func_0224EF38
+	bl Map11_SetPathObjAnim
 	pop {r4, r5, r6, r7, r8, pc}
 	.global ov15_data_0224F68C
 ov15_data_0224F68C: @ 0x0224F68C
 	.word 0x45800000
 
-	arm_func_start ov15_func_0224F690
-ov15_func_0224F690: @ 0x0224F690
+	arm_func_start Map11_SetPathObjTarget
+Map11_SetPathObjTarget: @ 0x0224F690
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r2
 	mov r8, r1
@@ -1121,7 +1121,7 @@ ov15_func_0224F690: @ 0x0224F690
 	mov r0, r8
 	mov r1, r6
 	mov r2, r3
-	bl ov15_func_0224F1E4
+	bl Map11_GetPathPoint
 	mov r5, r0
 	cmp r8, #0
 	beq .L_0224F6D8
@@ -1189,8 +1189,8 @@ ov15_func_0224F690: @ 0x0224F690
 ov15_data_0224F790: @ 0x0224F790
 	.word 0x45800000
 
-	arm_func_start ov15_func_0224F794
-ov15_func_0224F794: @ 0x0224F794
+	arm_func_start Map11_ToggleSquareLayout
+Map11_ToggleSquareLayout: @ 0x0224F794
 	ldr r1, ov15_data_0224F7A8
 	ldr ip, ov15_data_0224F7AC
 	ldr r1, [r1, #0x1c0]
@@ -1203,8 +1203,8 @@ ov15_data_0224F7A8: @ 0x0224F7A8
 ov15_data_0224F7AC: @ 0x0224F7AC
 	.word 0x0204FCBC
 
-	arm_func_start ov15_func_0224F7B0
-ov15_func_0224F7B0: @ 0x0224F7B0
+	arm_func_start Map11_UpdateSquareMove
+Map11_UpdateSquareMove: @ 0x0224F7B0
 	push {r4, lr}
 	mov r4, r0
 	bl BoardMapObj_UpdateSquareMove
@@ -1214,8 +1214,8 @@ ov15_func_0224F7B0: @ 0x0224F7B0
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov15_func_0224F7D0
-ov15_func_0224F7D0: @ 0x0224F7D0
+	arm_func_start Map11_IsEventBusy
+Map11_IsEventBusy: @ 0x0224F7D0
 	ldr r0, [r0, #0x640]
 	cmp r0, #0
 	movne r0, #1
@@ -2815,15 +2815,15 @@ ov15_func_0224F7D0: @ 0x0224F7D0
 	.word Map11_SetTint
 	.word 0x0203606C
 	.word 0x02035F84
-	.word ov15_func_0224EC74
-	.word ov15_func_0224F7D0
+	.word Map11_StartEvent
+	.word Map11_IsEventBusy
 	.word Map11_OnLoad
 	.word Map11_InitModels
 	.word Map11_FreeModels
 	.word Map11_Update
 	.word Map11_Draw
 	.word Map11_LoadTextures
-	.word ov15_func_0224E814
+	.word Map11_BuildStepTables
 	.word 0x02050468
 	.word 0x02050610
 	.word 0x02050630
