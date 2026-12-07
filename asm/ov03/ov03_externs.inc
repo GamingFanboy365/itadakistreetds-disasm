@@ -2,8 +2,8 @@
 	.type FX_DivS32, %function
 	.set FX_ModS32, 0x02002444
 	.type FX_ModS32, %function
-	.set func_02002E38, 0x02002E38
-	.type func_02002E38, %function
+	.set FX_Init, 0x02002E38
+	.type FX_Init, %function
 	.set GX_VBlankIntr, 0x02002FB0
 	.type GX_VBlankIntr, %function
 	.set GX_DispOff, 0x02002FE4

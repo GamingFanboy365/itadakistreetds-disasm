@@ -6627,7 +6627,7 @@ ScrollList_Init: @ 0x020454C0
 	ldr r2, [r6, #0x58]
 	add r0, r6, #0x70
 	mov r1, #0x1000
-	blx func_02000E7C
+	blx MTX_Scale22_
 	mov r0, r6
 	bl ScrollList_AddHitRect
 	pop {r3, r4, r5, r6, r7, pc}
@@ -7725,7 +7725,7 @@ Camera_LoadPerspectiveAndLookAt: @ 0x020463BC
 	ldr r2, data_0204648C
 	mov r0, #0x800
 	str r5, [sp, #0xc]
-	bl func_02004C9C
+	bl G3i_PerspectiveW_
 	ldr ip, data_02046490
 	ldr lr, data_02046494
 	ldr r1, [ip, #0xfc]
@@ -8008,8 +8008,8 @@ AnmObj_StepClamp: @ 0x0204672C
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_02046760
-func_02046760: @ 0x02046760
+	arm_func_start WlComm_DefaultOnError
+WlComm_DefaultOnError: @ 0x02046760
 	ldr ip, data_02046774
 	mov r3, r1
 	mov r1, #0
@@ -8031,24 +8031,24 @@ func_02046778: @ 0x02046778
 	bl func_0204BD28
 	pop {r3, pc}
 
-	arm_func_start func_0204679C
-func_0204679C: @ 0x0204679C
+	arm_func_start List_ArrayDtor
+List_ArrayDtor: @ 0x0204679C
 	push {r4, lr}
 	mov r4, r0
-	bl func_02047BA0
+	bl List_Destruct
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_020467B0
-func_020467B0: @ 0x020467B0
+	arm_func_start List_ArrayCtor
+List_ArrayCtor: @ 0x020467B0
 	push {r4, lr}
 	mov r4, r0
-	bl func_02047B8C
+	bl List_Construct
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_020467C4
-func_020467C4: @ 0x020467C4
+	arm_func_start WlComm_Construct
+WlComm_Construct: @ 0x020467C4
 	push {r3, r4, r5, lr}
 	ldr r1, data_02046884
 	mov r4, r0
@@ -8065,7 +8065,7 @@ func_020467C4: @ 0x020467C4
 	str ip, [sp]
 	bl func_0202F728
 	add r0, r4, #0x150
-	bl func_02047B8C
+	bl List_Construct
 	mov r5, #0
 	mov r2, r5
 	b .L_02046824
@@ -8114,13 +8114,13 @@ data_0204688C: @ 0x0204688C
 	.word 0x020BB98C
 	.global data_02046890
 data_02046890: @ 0x02046890
-	.word func_0204679C
+	.word List_ArrayDtor
 	.global data_02046894
 data_02046894: @ 0x02046894
-	.word func_020467B0
+	.word List_ArrayCtor
 
-	arm_func_start func_02046898
-func_02046898: @ 0x02046898
+	arm_func_start WlComm_Destruct
+WlComm_Destruct: @ 0x02046898
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r1, data_020469D4
 	mov sb, r0
@@ -8206,7 +8206,7 @@ func_02046898: @ 0x02046898
 	cmp r7, #4
 	blo .L_02046968
 	add r0, sb, #0x150
-	bl func_02047BA0
+	bl List_Destruct
 	ldr r3, data_020469DC
 	add r0, sb, #0x120
 	mov r1, #4
@@ -8222,10 +8222,10 @@ data_020469D8: @ 0x020469D8
 	.word 0x021BA624
 	.global data_020469DC
 data_020469DC: @ 0x020469DC
-	.word func_0204679C
+	.word List_ArrayDtor
 
-	arm_func_start func_020469E0
-func_020469E0: @ 0x020469E0
+	arm_func_start WlComm_Delete
+WlComm_Delete: @ 0x020469E0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r1, data_02046B24
 	mov sb, r0
@@ -8311,7 +8311,7 @@ func_020469E0: @ 0x020469E0
 	cmp r7, #4
 	blo .L_02046AB0
 	add r0, sb, #0x150
-	bl func_02047BA0
+	bl List_Destruct
 	ldr r3, data_02046B2C
 	add r0, sb, #0x120
 	mov r1, #4
@@ -8329,10 +8329,10 @@ data_02046B28: @ 0x02046B28
 	.word 0x021BA624
 	.global data_02046B2C
 data_02046B2C: @ 0x02046B2C
-	.word func_0204679C
+	.word List_ArrayDtor
 
-	arm_func_start func_02046B30
-func_02046B30: @ 0x02046B30
+	arm_func_start WlComm_DestructBase
+WlComm_DestructBase: @ 0x02046B30
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r1, data_02046C6C
 	mov sb, r0
@@ -8418,7 +8418,7 @@ func_02046B30: @ 0x02046B30
 	cmp r7, #4
 	blo .L_02046C00
 	add r0, sb, #0x150
-	bl func_02047BA0
+	bl List_Destruct
 	ldr r3, data_02046C74
 	add r0, sb, #0x120
 	mov r1, #4
@@ -8434,7 +8434,7 @@ data_02046C70: @ 0x02046C70
 	.word 0x021BA624
 	.global data_02046C74
 data_02046C74: @ 0x02046C74
-	.word func_0204679C
+	.word List_ArrayDtor
 
 	arm_func_start func_02046C78
 func_02046C78: @ 0x02046C78
@@ -8457,14 +8457,14 @@ func_02046C78: @ 0x02046C78
 	bl func_0204E074
 	mov r1, r0
 	mov r0, #1
-	bl func_02046760
+	bl WlComm_DefaultOnError
 	pop {r4, pc}
 	.global data_02046CC8
 data_02046CC8: @ 0x02046CC8
 	.word 0x021BF238
 
-	arm_func_start func_02046CCC
-func_02046CCC: @ 0x02046CCC
+	arm_func_start WlComm_StartBase
+WlComm_StartBase: @ 0x02046CCC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x18
 	mov r5, r0
@@ -8621,8 +8621,8 @@ data_02046ED0: @ 0x02046ED0
 data_02046ED4: @ 0x02046ED4
 	.word 0x021BA624
 
-	arm_func_start func_02046ED8
-func_02046ED8: @ 0x02046ED8
+	arm_func_start WlComm_UpdateBase
+WlComm_UpdateBase: @ 0x02046ED8
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204E064
@@ -8666,7 +8666,7 @@ func_02046ED8: @ 0x02046ED8
 	bl func_0204E074
 	mov r1, r0
 	mov r0, #0
-	bl func_02046760
+	bl WlComm_DefaultOnError
 .L_02046F50:
 	mov r0, #0
 	pop {r4, pc}
@@ -8716,7 +8716,7 @@ func_02046ED8: @ 0x02046ED8
 	bl func_0204E074
 	mov r1, r0
 	mov r0, #1
-	bl func_02046760
+	bl WlComm_DefaultOnError
 .L_02047004:
 	mov r0, #0
 	pop {r4, pc}
@@ -8725,9 +8725,9 @@ func_02046ED8: @ 0x02046ED8
 	pop {r4, pc}
 .L_02047014:
 	mov r0, r4
-	bl func_02047980
+	bl WlComm_SendMemberEvents
 	mov r0, r4
-	bl func_020477A4
+	bl WlComm_HandleMemberEventPackets
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x7c]
@@ -8737,8 +8737,8 @@ func_02046ED8: @ 0x02046ED8
 data_02047038: @ 0x02047038
 	.word 0x021BA724
 
-	arm_func_start func_0204703C
-func_0204703C: @ 0x0204703C
+	arm_func_start WlComm_CloseEntry
+WlComm_CloseEntry: @ 0x0204703C
 	push {r3, lr}
 	ldr r0, data_02047088
 	mov r1, #0
@@ -8765,10 +8765,10 @@ data_02047088: @ 0x02047088
 	.word 0x021A81A0
 	.global data_0204708C
 data_0204708C: @ 0x0204708C
-	.word func_02047090
+	.word WlComm_OnCloseEntry
 
-	arm_func_start func_02047090
-func_02047090: @ 0x02047090
+	arm_func_start WlComm_OnCloseEntry
+WlComm_OnCloseEntry: @ 0x02047090
 	push {r3, lr}
 	ldrh r0, [r0, #2]
 	cmp r0, #0
@@ -8782,8 +8782,8 @@ func_02047090: @ 0x02047090
 data_020470B4: @ 0x020470B4
 	.word 0x021A81A0
 
-	arm_func_start func_020470B8
-func_020470B8: @ 0x020470B8
+	arm_func_start WlComm_IsEntryClosed
+WlComm_IsEntryClosed: @ 0x020470B8
 	ldr r0, data_020470C4
 	ldr r0, [r0, #8]
 	bx lr
@@ -8791,8 +8791,8 @@ func_020470B8: @ 0x020470B8
 data_020470C4: @ 0x020470C4
 	.word 0x021A81A0
 
-	arm_func_start func_020470C8
-func_020470C8: @ 0x020470C8
+	arm_func_start WlComm_Create
+WlComm_Create: @ 0x020470C8
 	push {r4, r5, r6, lr}
 	ldr r1, data_02047168
 	mov r5, r0
@@ -8826,7 +8826,7 @@ func_020470C8: @ 0x020470C8
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02047148
-	bl func_0204804C
+	bl WlChildComm_Construct
 .L_02047148:
 	ldr r2, data_02047170
 	ldr r1, data_02047168
@@ -8887,8 +8887,8 @@ func_020471A0: @ 0x020471A0
 data_020471DC: @ 0x020471DC
 	.word 0x021BF238
 
-	arm_func_start func_020471E0
-func_020471E0: @ 0x020471E0
+	arm_func_start WlComm_AllocFreeCallback
+WlComm_AllocFreeCallback: @ 0x020471E0
 	push {r3, lr}
 	cmp r2, #0
 	bne .L_020471FC
@@ -8914,8 +8914,8 @@ func_02047210: @ 0x02047210
 data_02047218: @ 0x02047218
 	.word func_0204E9E4
 
-	arm_func_start func_0204721C
-func_0204721C: @ 0x0204721C
+	arm_func_start WlComm_VBlankTransfer
+WlComm_VBlankTransfer: @ 0x0204721C
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x40
 	ldr r1, data_02047574
@@ -9017,7 +9017,7 @@ func_0204721C: @ 0x0204721C
 	add r0, r5, #0x150
 	str r3, [sp, #0x14]
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [r7, #4]
 	bic r0, r0, #0x3f00
 	str r0, [r7, #4]
@@ -9133,7 +9133,7 @@ func_0204721C: @ 0x0204721C
 	add r3, sp, #0x20
 	str r8, [sp, #0x20]
 	str r7, [sp, #0xc]
-	bl func_02047BDC
+	bl List_Insert
 .L_0204754C:
 	add r6, r6, #1
 .L_02047550:
@@ -9163,8 +9163,8 @@ data_02047580: @ 0x02047580
 data_02047584: @ 0x02047584
 	.word 0x04000208
 
-	arm_func_start func_02047588
-func_02047588: @ 0x02047588
+	arm_func_start List_Remove
+List_Remove: @ 0x02047588
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
@@ -9219,16 +9219,16 @@ func_02047588: @ 0x02047588
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_0204764C
-func_0204764C: @ 0x0204764C
+	arm_func_start WlComm_GetMyAid
+WlComm_GetMyAid: @ 0x0204764C
 	ldr ip, data_02047654
 	bx ip
 	.global data_02047654
 data_02047654: @ 0x02047654
 	.word func_0204EB24
 
-	arm_func_start func_02047658
-func_02047658: @ 0x02047658
+	arm_func_start WlComm_HasOtherMembers
+WlComm_HasOtherMembers: @ 0x02047658
 	push {r3, lr}
 	ldr r1, [r0]
 	ldr r1, [r1, #0x54]
@@ -9238,8 +9238,8 @@ func_02047658: @ 0x02047658
 	moveq r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_02047678
-func_02047678: @ 0x02047678
+	arm_func_start WlComm_GetMemberMask
+WlComm_GetMemberMask: @ 0x02047678
 	push {r4, lr}
 	ldr r0, data_020476C4
 	ldr r0, [r0, #4]
@@ -9264,8 +9264,8 @@ func_02047678: @ 0x02047678
 data_020476C4: @ 0x020476C4
 	.word 0x021A81A0
 
-	arm_func_start func_020476C8
-func_020476C8: @ 0x020476C8
+	arm_func_start WlComm_IsReady
+WlComm_IsReady: @ 0x020476C8
 	push {r3, lr}
 	bl func_0204E064
 	cmp r0, #5
@@ -9273,8 +9273,8 @@ func_020476C8: @ 0x020476C8
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_020476E0
-func_020476E0: @ 0x020476E0
+	arm_func_start WlComm_QueueSend
+WlComm_QueueSend: @ 0x020476E0
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov ip, r0
@@ -9311,7 +9311,7 @@ func_020476E0: @ 0x020476E0
 	add r3, sp, #8
 	add r1, ip, #0x150
 	str lr, [sp, #4]
-	bl func_02047BDC
+	bl List_Insert
 	ldr r1, data_0204778C
 	ldrh r0, [r1]
 	strh r4, [r1]
@@ -9331,8 +9331,8 @@ func_02047790: @ 0x02047790
 	ldm sp!, {r3}
 	bx lr
 
-	arm_func_start func_020477A4
-func_020477A4: @ 0x020477A4
+	arm_func_start WlComm_HandleMemberEventPackets
+WlComm_HandleMemberEventPackets: @ 0x020477A4
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	add r6, r0, #0x120
@@ -9399,7 +9399,7 @@ func_020477A4: @ 0x020477A4
 	str r2, [r4, #4]
 	mov r0, r6
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 .L_02047898:
@@ -9417,8 +9417,8 @@ func_020477A4: @ 0x020477A4
 data_020478BC: @ 0x020478BC
 	.word 0x021A81A0
 
-	arm_func_start func_020478C0
-func_020478C0: @ 0x020478C0
+	arm_func_start WlComm_PostMemberEvent
+WlComm_PostMemberEvent: @ 0x020478C0
 	push {r4, r5, r6, lr}
 	ldr r3, [r0]
 	mov r5, r0
@@ -9468,15 +9468,15 @@ func_020478C0: @ 0x020478C0
 data_0204796C: @ 0x0204796C
 	.word 0x021A81A0
 
-	arm_func_start func_02047970
-func_02047970: @ 0x02047970
+	arm_func_start WlComm_IsMemberEventPending
+WlComm_IsMemberEventPending: @ 0x02047970
 	cmp r2, #0
 	ldrne r0, [r0, #0x170]
 	ldreq r0, [r0, #0x178]
 	bx lr
 
-	arm_func_start func_02047980
-func_02047980: @ 0x02047980
+	arm_func_start WlComm_SendMemberEvents
+WlComm_SendMemberEvents: @ 0x02047980
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r1, [r0]
 	mov sl, r0
@@ -9593,8 +9593,8 @@ func_02047980: @ 0x02047980
 data_02047B20: @ 0x02047B20
 	.word 0x021A81A0
 
-	arm_func_start func_02047B24
-func_02047B24: @ 0x02047B24
+	arm_func_start WlComm_GetSendBuffer
+WlComm_GetSendBuffer: @ 0x02047B24
 	ldr r1, [r0, #0x150]
 	cmp r1, #0xa
 	movlo r1, #1
@@ -9625,16 +9625,16 @@ func_02047B24: @ 0x02047B24
 	moveq r0, #0
 	bx lr
 
-	arm_func_start func_02047B8C
-func_02047B8C: @ 0x02047B8C
+	arm_func_start List_Construct
+List_Construct: @ 0x02047B8C
 	push {r4, lr}
 	mov r4, r0
-	bl func_02047CB0
+	bl List_InitEmpty
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_02047BA0
-func_02047BA0: @ 0x02047BA0
+	arm_func_start List_Destruct
+List_Destruct: @ 0x02047BA0
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -9651,8 +9651,8 @@ func_02047BA0: @ 0x02047BA0
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start func_02047BDC
-func_02047BDC: @ 0x02047BDC
+	arm_func_start List_Insert
+List_Insert: @ 0x02047BDC
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	mov r7, r0
@@ -9710,13 +9710,13 @@ func_02047BDC: @ 0x02047BDC
 data_02047CAC: @ 0x02047CAC
 	.word 0x020BBA0C
 
-	arm_func_start func_02047CB0
-func_02047CB0: @ 0x02047CB0
+	arm_func_start List_InitEmpty
+List_InitEmpty: @ 0x02047CB0
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r1, #0
 	mov r4, r0
-	bl func_0204800C
+	bl ListIter_Construct
 	ldrb r1, [sp]
 	sub r2, sp, #4
 	add r0, r4, #4
@@ -9730,24 +9730,24 @@ func_02047CB0: @ 0x02047CB0
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start func_02047CF4
-func_02047CF4: @ 0x02047CF4
+	arm_func_start WlComm_CanQueueSend
+WlComm_CanQueueSend: @ 0x02047CF4
 	ldr r0, [r0, #0x150]
 	cmp r0, #0xa
 	movlo r0, #1
 	movhs r0, #0
 	bx lr
 
-	arm_func_start func_02047D08
-func_02047D08: @ 0x02047D08
+	arm_func_start WlComm_IsSendQueueEmpty
+WlComm_IsSendQueueEmpty: @ 0x02047D08
 	ldr r0, [r0, #0x150]
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_02047D1C
-func_02047D1C: @ 0x02047D1C
+	arm_func_start WlComm_PopRecvType3
+WlComm_PopRecvType3: @ 0x02047D1C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	add r2, r0, #0x120
@@ -9770,7 +9770,7 @@ func_02047D1C: @ 0x02047D1C
 	str r2, [sp, #4]
 	add r4, r5, #8
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [r5, #4]
 	bic r0, r0, #0x3f00
 	str r0, [r5, #4]
@@ -9784,8 +9784,8 @@ func_02047D1C: @ 0x02047D1C
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02047D9C
-func_02047D9C: @ 0x02047D9C
+	arm_func_start WlComm_PushRecv
+WlComm_PushRecv: @ 0x02047D9C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	cmp r2, #0
@@ -9804,12 +9804,12 @@ func_02047D9C: @ 0x02047D9C
 	add r2, sp, #4
 	add r3, sp, #8
 	str ip, [sp, #4]
-	bl func_02047BDC
+	bl List_Insert
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
-	arm_func_start func_02047DF0
-func_02047DF0: @ 0x02047DF0
+	arm_func_start WlComm_PopRecv
+WlComm_PopRecv: @ 0x02047DF0
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r2, #0xc
@@ -9835,7 +9835,7 @@ func_02047DF0: @ 0x02047DF0
 	add r1, sp, #0
 	str r2, [sp, #4]
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r1, [r4, #4]
 	mov r0, r4
 	bic r1, r1, #0x3f00
@@ -9843,8 +9843,8 @@ func_02047DF0: @ 0x02047DF0
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start func_02047E70
-func_02047E70: @ 0x02047E70
+	arm_func_start WlComm_HasRecvFromAllMembers
+WlComm_HasRecvFromAllMembers: @ 0x02047E70
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldr r2, [r0]
@@ -9881,8 +9881,8 @@ func_02047E70: @ 0x02047E70
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02047EF0
-func_02047EF0: @ 0x02047EF0
+	arm_func_start WlComm_GetMemberAids
+WlComm_GetMemberAids: @ 0x02047EF0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r5, #0
 	ldr r7, data_02047F44
@@ -9909,13 +9909,13 @@ func_02047EF0: @ 0x02047EF0
 data_02047F44: @ 0x02047F44
 	.word 0x0219CEA8
 
-	arm_func_start func_02047F48
-func_02047F48: @ 0x02047F48
+	arm_func_start WlComm_IsWifi
+WlComm_IsWifi: @ 0x02047F48
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02047F50
-func_02047F50: @ 0x02047F50
+	arm_func_start WlComm_HasFourMembers
+WlComm_HasFourMembers: @ 0x02047F50
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, #0
@@ -9944,8 +9944,8 @@ func_02047F90: @ 0x02047F90
 	bl func_0204E048
 	pop {r3, pc}
 
-	arm_func_start func_02047FAC
-func_02047FAC: @ 0x02047FAC
+	arm_func_start WlComm_SetHook5C
+WlComm_SetHook5C: @ 0x02047FAC
 	push {r3, lr}
 	ldr r0, data_02047FD4
 	ldr r0, [r0]
@@ -9961,8 +9961,8 @@ func_02047FAC: @ 0x02047FAC
 data_02047FD4: @ 0x02047FD4
 	.word 0x021A81A0
 
-	arm_func_start func_02047FD8
-func_02047FD8: @ 0x02047FD8
+	arm_func_start WlComm_SetMemberLostCallback
+WlComm_SetMemberLostCallback: @ 0x02047FD8
 	push {r3, lr}
 	ldr r0, data_02048000
 	ldr r0, [r0]
@@ -9978,13 +9978,13 @@ func_02047FD8: @ 0x02047FD8
 data_02048000: @ 0x02048000
 	.word 0x021A81A0
 
-	arm_func_start func_02048004
-func_02048004: @ 0x02048004
+	arm_func_start WlComm_SetErrorCallback
+WlComm_SetErrorCallback: @ 0x02048004
 	str r1, [r0, #0xc]
 	bx lr
 
-	arm_func_start func_0204800C
-func_0204800C: @ 0x0204800C
+	arm_func_start ListIter_Construct
+ListIter_Construct: @ 0x0204800C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -10014,11 +10014,11 @@ func_02048034: @ 0x02048034
 func_02048048: @ 0x02048048
 	bx lr
 
-	arm_func_start func_0204804C
-func_0204804C: @ 0x0204804C
+	arm_func_start WlChildComm_Construct
+WlChildComm_Construct: @ 0x0204804C
 	push {r4, lr}
 	mov r4, r0
-	bl func_020467C4
+	bl WlComm_Construct
 	ldr r3, data_02048078
 	ldr r0, data_0204807C
 	mov r1, #0
@@ -10034,8 +10034,8 @@ data_02048078: @ 0x02048078
 data_0204807C: @ 0x0204807C
 	.word 0x021A8280
 
-	arm_func_start func_02048080
-func_02048080: @ 0x02048080
+	arm_func_start WlChildComm_Destruct
+WlChildComm_Destruct: @ 0x02048080
 	push {r4, lr}
 	ldr r1, data_020480C0
 	mov r4, r0
@@ -10050,7 +10050,7 @@ func_02048080: @ 0x02048080
 	str r1, [r0, #0xc]
 .L_020480B0:
 	mov r0, r4
-	bl func_02046B30
+	bl WlComm_DestructBase
 	mov r0, r4
 	pop {r4, pc}
 	.global data_020480C0
@@ -10060,8 +10060,8 @@ data_020480C0: @ 0x020480C0
 data_020480C4: @ 0x020480C4
 	.word 0x021A8240
 
-	arm_func_start func_020480C8
-func_020480C8: @ 0x020480C8
+	arm_func_start WlChildComm_Delete
+WlChildComm_Delete: @ 0x020480C8
 	push {r4, lr}
 	ldr r1, data_02048110
 	mov r4, r0
@@ -10076,7 +10076,7 @@ func_020480C8: @ 0x020480C8
 	str r1, [r0, #0xc]
 .L_020480F8:
 	mov r0, r4
-	bl func_02046B30
+	bl WlComm_DestructBase
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -10193,12 +10193,12 @@ data_02048264: @ 0x02048264
 data_02048268: @ 0x02048268
 	.word 0x021A8240
 
-	arm_func_start func_0204826C
-func_0204826C: @ 0x0204826C
+	arm_func_start WlChildComm_Start
+WlChildComm_Start: @ 0x0204826C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x8c
 	mov sl, r0
-	bl func_02046CCC
+	bl WlComm_StartBase
 	ldr r1, data_02048474
 	str r0, [sp, #4]
 	ldr r0, [r1]
@@ -10346,7 +10346,7 @@ data_02048480: @ 0x02048480
 	.word func_020471A0
 	.global data_02048484
 data_02048484: @ 0x02048484
-	.word func_020471E0
+	.word WlComm_AllocFreeCallback
 	.global data_02048488
 data_02048488: @ 0x02048488
 	.word 0x021A8240

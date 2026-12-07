@@ -4171,7 +4171,7 @@ ReliefFx_Draw: @ 0x021FD69C
 	mov r0, #0
 	mov r2, r0
 	mov r1, #0xc0000
-	bl func_02004E6C
+	bl G3i_OrthoW_
 	ldr r5, ov00_data_021FD908
 	ldr r0, [sp, #0x5c]
 	ldr r1, [r5, #0xfc]
@@ -5661,7 +5661,7 @@ Mode14Obj_Draw: @ 0x021FEA18
 	str r0, [sp, #0x10]
 	mov r0, #0xc0000
 	mov r2, r1
-	bl func_02004E6C
+	bl G3i_OrthoW_
 	ldr r5, ov00_data_021FED14
 	ldr r0, [sp, #0xa4]
 	ldr r1, [r5, #0xfc]

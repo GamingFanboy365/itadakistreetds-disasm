@@ -31,7 +31,7 @@ SceneAvatarTradeWl_StaticInit: @ 0x0223A1CC
 	ldr r2, ov01_data_0223A284
 	bl func_0202F928
 	ldr r0, ov01_data_0223A288
-	bl func_02047B8C
+	bl List_Construct
 	ldr r0, ov01_data_0223A288
 	ldr r1, ov01_data_0223A28C
 	ldr r2, ov01_data_0223A290
@@ -224,7 +224,7 @@ SceneAvatarTradeWf_StaticInit: @ 0x0223A39C
 	ldr r2, ov01_data_0223A470
 	bl func_0202F928
 	ldr r0, ov01_data_0223A474
-	bl func_02047B8C
+	bl List_Construct
 	ldr r0, ov01_data_0223A474
 	ldr r1, ov01_data_0223A478
 	ldr r2, ov01_data_0223A47C

@@ -591,7 +591,7 @@ Result_DrawPage8: @ 0x021D3080
 	ldr r1, [sl, #0x64]
 	add r0, sl, #0x5c
 	add r3, r7, #0x3000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	ldr r1, [sl, #0x50]
 	mov r0, #1
 	str r1, [sp]

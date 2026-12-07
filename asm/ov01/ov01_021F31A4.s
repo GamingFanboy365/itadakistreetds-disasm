@@ -1981,7 +1981,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	bl Mem_AllocRounded
 	movs r4, r0
 	beq .L_021F4B4C
-	bl func_020570E8
+	bl WifiComm_Construct
 	mov r4, r0
 .L_021F4B4C:
 	ldr r0, ov01_data_021F53A8

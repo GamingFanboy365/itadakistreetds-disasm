@@ -4187,7 +4187,7 @@ ChanceCardObj_SetScale: @ 0x021D5690
 	ldr r0, [r7, #0x20]
 	mov r1, r4
 	mov r2, r5
-	blx func_02000E7C
+	blx MTX_Scale22_
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start ChanceCardObj_AllocAffine

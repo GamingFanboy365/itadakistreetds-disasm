@@ -633,7 +633,7 @@ AvatarTradeWl_HandleWaitInput: @ 0x021E2AD8
 	cmp r5, #0
 	beq .L_021E2BC0
 	mov r0, r4
-	bl func_0204703C
+	bl WlComm_CloseEntry
 	mov r0, #0x8f
 	bl Snd_PlaySe
 	mov r0, #4
@@ -650,7 +650,7 @@ AvatarTradeWl_HandleWaitInput: @ 0x021E2AD8
 	tst r0, #2
 	popeq {r3, r4, r5, pc}
 	mov r0, r4
-	bl func_020470B8
+	bl WlComm_IsEntryClosed
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	ldr r0, ov01_data_021E2C4C
@@ -717,7 +717,7 @@ AvatarTradeWl_UpdateTasks: @ 0x021E2C50
 	sub r8, r1, #1
 	ldr sl, [sl, #4]
 	ldm r6, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq .L_021E2CD8
@@ -1121,7 +1121,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	b .L_021E3520
 .L_021E3238:
 	mov r0, r8
-	bl func_0204703C
+	bl WlComm_CloseEntry
 	b .L_021E3520
 .L_021E3244:
 	ldr r1, [r7, #8]
@@ -1512,7 +1512,7 @@ AvatarTradeWl_RemoveTaskForMember: @ 0x021E3704
 	str r2, [sp, #4]
 	str r3, [sp, #8]
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	addeq sp, sp, #0xc
@@ -1589,7 +1589,7 @@ LobbyTask_Destruct: @ 0x021E3804
 AvatarTradeList_Destruct: @ 0x021E3808
 	push {r4, lr}
 	mov r4, r0
-	bl func_02047BA0
+	bl List_Destruct
 	mov r0, r4
 	pop {r4, pc}
 
@@ -1714,7 +1714,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	mov r0, #1
 	mov r1, #5
 	mov r2, #2
-	bl func_020470C8
+	bl WlComm_Create
 	ldr r0, ov01_data_021E3A30
 	ldr r0, [r0]
 	ldr r1, [r0]
@@ -2425,7 +2425,7 @@ SceneLobbyGroup_Update: @ 0x021E3A3C
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0x24]
 	ldr r2, [r2, #4]
-	bl func_020470C8
+	bl WlComm_Create
 	ldr r0, ov01_data_021E480C
 	ldr r0, [r0]
 	ldr r1, [r0]
@@ -5156,7 +5156,7 @@ AvatarTradeWf_OnCommMemberLost: @ 0x021E6594
 	add r2, sp, #0x2c
 	add r3, sp, #0x30
 	str r4, [sp, #0x2c]
-	bl func_02047BDC
+	bl List_Insert
 .L_021E6664:
 	mov r0, r8
 	ldr r1, [r0]
@@ -5880,7 +5880,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	add r2, sp, #0x18
 	add r3, sp, #0x20
 	str fp, [sp, #0x18]
-	bl func_02047BDC
+	bl List_Insert
 .L_021E6FBC:
 	add sb, sb, #0x44
 	add sl, sl, #0xf
@@ -6133,7 +6133,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	ldr r1, ov01_data_021E74CC
 	add r2, sp, #0x10
 	add r3, sp, #0x1c
-	bl func_02047BDC
+	bl List_Insert
 	b .L_021E7468
 .L_021E7378:
 	ldr r7, [r1, #0x6c]
@@ -7031,7 +7031,7 @@ SceneAvatarTradeWf_Exit: @ 0x021E7E78
 	mov r0, r5
 	ldr r8, [r8, #4]
 	ldm r4, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq .L_021E7ED4
@@ -8345,7 +8345,7 @@ AvatarTradeWf_UpdateTasks: @ 0x021E8F20
 	sub r8, r1, #1
 	ldr sl, [sl, #4]
 	ldm r6, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq .L_021E8FA8
@@ -8800,7 +8800,7 @@ Comm_GatherMembers: @ 0x021E9004
 	add r0, sp, #0xc
 	add r2, sp, #0x10
 	add r3, sp, #0x14
-	bl func_02047BDC
+	bl List_Insert
 	b .L_021E9610
 .L_021E95E0:
 	cmp r0, #0
@@ -9467,7 +9467,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	blx r2
 	ldr r1, ov01_data_021EABAC
 	mov r0, r6
-	bl func_020582B0
+	bl WifiComm_SetMatchedCallback
 	ldr r4, ov01_data_021EABB0
 	add r1, r6, #0x2a0
 	ldrh r0, [r4]
@@ -9582,7 +9582,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	bl WfcConnect_SetState
 	b .L_021EAF34
 .L_021E9F30:
-	bl func_02057410
+	bl WifiComm_InitDwc
 	cmp r0, #0
 	bne .L_021E9F6C
 	mov r0, #0
@@ -9617,7 +9617,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	b .L_021EAF34
 .L_021E9FB0:
 	mov r0, r4
-	bl func_02053FA8
+	bl WifiData_ClearFriendStatus
 	mov r0, r4
 	bl func_020548A0
 	cmp r0, #0
@@ -10045,7 +10045,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	bl Mem_AllocRounded
 	movs r4, r0
 	beq .L_021EA5F4
-	bl func_020570E8
+	bl WifiComm_Construct
 	mov r4, r0
 .L_021EA5F4:
 	ldr r0, ov01_data_021EABA0
@@ -10064,7 +10064,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	blx r2
 	ldr r1, ov01_data_021EABAC
 	mov r0, r4
-	bl func_020582B0
+	bl WifiComm_SetMatchedCallback
 	mov r0, #0
 	str r0, [sp]
 	mov r3, #1

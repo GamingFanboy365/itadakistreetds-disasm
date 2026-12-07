@@ -468,7 +468,7 @@ Ov01Model_Load: @ 0x0221D140
 	mov r5, r0
 	add r0, r5, #0x8c
 	mov r4, r1
-	bl func_02047B8C
+	bl List_Construct
 	mov r2, #0x3f
 	mov r0, r5
 	mov r1, r4
@@ -485,7 +485,7 @@ Ov01Model_Free: @ 0x0221D178
 	mov r4, r0
 	bl Ov01Model_Release
 	add r0, r4, #0x8c
-	bl func_02047BA0
+	bl List_Destruct
 	mov r0, r4
 	pop {r4, pc}
 
@@ -750,7 +750,7 @@ Ov01Model_AddAnim: @ 0x0221D490
 	add r0, sp, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl func_02047BDC
+	bl List_Insert
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
@@ -851,7 +851,7 @@ Ov01Model_DrawFixedView: @ 0x0221D5FC
 	mov r1, #0xc0000
 	mov r3, #0x100000
 	str r5, [sp, #0x10]
-	bl func_02004E6C
+	bl G3i_OrthoW_
 	ldr ip, ov01_data_0221D778
 	ldr r0, [sp, #0x50]
 	ldr r1, [ip, #0xfc]

@@ -2983,8 +2983,8 @@ ghiUnlock: @ 0x0206B144
 ghiLock: @ 0x0206B148
 	bx lr
 
-	arm_func_start func_0206B14C
-func_0206B14C: @ 0x0206B14C
+	arm_func_start ghiFreeLock
+ghiFreeLock: @ 0x0206B14C
 	bx lr
 
 	arm_func_start ghiCleanupConnections
@@ -3225,8 +3225,8 @@ data_0206B434: @ 0x0206B434
 data_0206B438: @ 0x0206B438
 	.word 0x021C65E8
 
-	arm_func_start func_0206B43C
-func_0206B43C: @ 0x0206B43C
+	arm_func_start ghttpCleanup
+ghttpCleanup: @ 0x0206B43C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl ghiLock
@@ -3246,7 +3246,7 @@ func_0206B43C: @ 0x0206B43C
 	str r1, [r0]
 .L_0206B480:
 	bl ghiUnlock
-	bl func_0206B14C
+	bl ghiFreeLock
 	add sp, sp, #4
 	ldm sp!, {pc}
 .L_0206B490:
@@ -3349,8 +3349,8 @@ ghiIsPostAutoFree: @ 0x0206B5A4
 	ldr r0, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_0206B5AC
-func_0206B5AC: @ 0x0206B5AC
+	arm_func_start gpSendBuddyMessageA
+gpSendBuddyMessageA: @ 0x0206B5AC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r3, r2
@@ -3397,8 +3397,8 @@ data_0206B638: @ 0x0206B638
 data_0206B63C: @ 0x0206B63C
 	.word 0x020BFB44
 
-	arm_func_start func_0206B640
-func_0206B640: @ 0x0206B640
+	arm_func_start gpSetStatusA
+gpSetStatusA: @ 0x0206B640
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x204
 	movs r7, r0
@@ -3567,8 +3567,8 @@ data_0206B86C: @ 0x0206B86C
 data_0206B870: @ 0x0206B870
 	.word 0x020BFB2C
 
-	arm_func_start func_0206B874
-func_0206B874: @ 0x0206B874
+	arm_func_start gpDeleteBuddy
+gpDeleteBuddy: @ 0x0206B874
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -3604,8 +3604,8 @@ func_0206B874: @ 0x0206B874
 data_0206B8E4: @ 0x0206B8E4
 	.word 0x020BFAF0
 
-	arm_func_start func_0206B8E8
-func_0206B8E8: @ 0x0206B8E8
+	arm_func_start gpIsBuddy
+gpIsBuddy: @ 0x0206B8E8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -3781,8 +3781,8 @@ data_0206BB14: @ 0x0206BB14
 data_0206BB18: @ 0x0206BB18
 	.word 0x000005CF
 
-	arm_func_start func_0206BB1C
-func_0206BB1C: @ 0x0206BB1C
+	arm_func_start gpGetNumBuddies
+gpGetNumBuddies: @ 0x0206BB1C
 	cmp r0, #0
 	beq .L_0206BB30
 	ldr r2, [r0]
@@ -3852,7 +3852,7 @@ gpDenyBuddyRequest: @ 0x0206BB58
 	mov r1, #0
 	str r1, [r0, #0x10]
 	ldr r0, [sp]
-	bl func_020736D4
+	bl gpiCanFreeProfile
 	cmp r0, #0
 	beq .L_0206BC28
 	ldr r1, [sp]
@@ -3866,8 +3866,8 @@ gpDenyBuddyRequest: @ 0x0206BB58
 data_0206BC34: @ 0x0206BC34
 	.word 0x020BFAF0
 
-	arm_func_start func_0206BC38
-func_0206BC38: @ 0x0206BC38
+	arm_func_start gpAuthBuddyRequest
+gpAuthBuddyRequest: @ 0x0206BC38
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -4024,8 +4024,8 @@ data_0206BE1C: @ 0x0206BE1C
 data_0206BE20: @ 0x0206BE20
 	.word 0x020BFB2C
 
-	arm_func_start func_0206BE24
-func_0206BE24: @ 0x0206BE24
+	arm_func_start gpSetInfosA
+gpSetInfosA: @ 0x0206BE24
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -4059,8 +4059,8 @@ func_0206BE24: @ 0x0206BE24
 data_0206BE8C: @ 0x0206BE8C
 	.word 0x020BFAF0
 
-	arm_func_start func_0206BE90
-func_0206BE90: @ 0x0206BE90
+	arm_func_start gpGetInfo
+gpGetInfo: @ 0x0206BE90
 	push {r4, r5, lr}
 	sub sp, sp, #0x20c
 	movs r5, r0
@@ -4210,8 +4210,8 @@ gpDisconnect: @ 0x0206C048
 	bl gpiReset
 	pop {r4, pc}
 
-	arm_func_start func_0206C080
-func_0206C080: @ 0x0206C080
+	arm_func_start gpConnectUniqueNickA
+gpConnectUniqueNickA: @ 0x0206C080
 	push {r4, lr}
 	sub sp, sp, #0x48
 	movs lr, r0
@@ -4298,8 +4298,8 @@ data_0206C19C: @ 0x0206C19C
 data_0206C1A0: @ 0x0206C1A0
 	.word 0x020BFC1C
 
-	arm_func_start func_0206C1A4
-func_0206C1A4: @ 0x0206C1A4
+	arm_func_start gpSetCallback
+gpSetCallback: @ 0x0206C1A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -4333,8 +4333,8 @@ func_0206C1A4: @ 0x0206C1A4
 data_0206C208: @ 0x0206C208
 	.word 0x020BFC20
 
-	arm_func_start func_0206C20C
-func_0206C20C: @ 0x0206C20C
+	arm_func_start gpProcess
+gpProcess: @ 0x0206C20C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -4357,8 +4357,8 @@ func_0206C20C: @ 0x0206C20C
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0206C258
-func_0206C258: @ 0x0206C258
+	arm_func_start gpDestroy
+gpDestroy: @ 0x0206C258
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -4372,8 +4372,8 @@ func_0206C258: @ 0x0206C258
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_0206C288
-func_0206C288: @ 0x0206C288
+	arm_func_start gpInitialize
+gpInitialize: @ 0x0206C288
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r3, data_0206C2C4
@@ -5053,7 +5053,7 @@ gpiDeleteBuddy: @ 0x0206CA98
 	mov r1, #0
 	str r1, [r0, #8]
 	ldr r0, [sp]
-	bl func_020736D4
+	bl gpiCanFreeProfile
 	cmp r0, #0
 	beq .L_0206CBD8
 	ldr r1, [sp]
@@ -5174,7 +5174,7 @@ gpiAuthBuddyRequest: @ 0x0206CC6C
 	mov r1, #0
 	str r1, [r0, #0x10]
 	ldr r0, [sp]
-	bl func_020736D4
+	bl gpiCanFreeProfile
 	cmp r0, #0
 	beq .L_0206CD3C
 	ldr r1, [sp]

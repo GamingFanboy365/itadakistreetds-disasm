@@ -879,7 +879,7 @@ func_02091FA0: @ 0x02091FA0
 	bl func_0208E3A8
 	ldr r0, [r0]
 	mov r1, r7
-	bl func_0206B8E8
+	bl gpIsBuddy
 	cmp r0, #0
 	moveq r4, #0xff
 	beq .L_0209229C
@@ -1025,7 +1025,7 @@ func_02091FA0: @ 0x02091FA0
 	bl func_0208E3A8
 	ldr r0, [r0]
 	mov r1, r7
-	bl func_0206B8E8
+	bl gpIsBuddy
 	cmp r0, #0
 	moveq r4, #0xff
 	beq .L_0209229C
@@ -2226,7 +2226,7 @@ func_02093240: @ 0x02093240
 	add r2, sp, #8
 	mov r0, r7
 	mov r1, r5
-	bl func_0206B5AC
+	bl gpSendBuddyMessageA
 	add sp, sp, #0x208
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_020932D8
@@ -6611,7 +6611,7 @@ func_02096DA0: @ 0x02096DA0
 	addle sp, sp, #4
 	movle r0, #1
 	ldmle sp!, {pc}
-	bl func_0206B43C
+	bl ghttpCleanup
 	ldr r0, data_02096DE8
 	ldr r1, [r0]
 	subs r1, r1, #1

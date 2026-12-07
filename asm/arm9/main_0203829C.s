@@ -2156,7 +2156,7 @@ func_02039C58: @ 0x02039C58
 	movne r0, #1
 	popne {r3, r4, r5, pc}
 	ldr r0, data_02039CB0
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -2385,7 +2385,7 @@ Backup_Checksum: @ 0x02039F44
 	mov r3, #0
 	add r0, sp, #0
 	strh r3, [sp]
-	bl func_02020684
+	bl MATH_Checksum16Update
 	ldrh r0, [sp]
 	mvn r0, r0
 	lsl r0, r0, #0x10
@@ -5628,7 +5628,7 @@ Chara_DrawFixedCamera: @ 0x0203C868
 	str r0, [sp, #0x10]
 	mov r0, #0xc0000
 	mov r2, r1
-	bl func_02004E6C
+	bl G3i_OrthoW_
 	ldr r5, data_0203CB8C
 	ldr r0, [sp, #0x8c]
 	ldr r1, [r5, #0xfc]

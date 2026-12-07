@@ -879,7 +879,7 @@ InfoAll_BuildPageSprites: @ 0x021F2F54
 	bl SpritePool_PushMark
 	str r0, [sl, #0x1c]
 	mov r0, #1
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	str r0, [sp, #0xc]
 	cmp r4, #0
 	beq .L_021F2FA4
@@ -1086,7 +1086,7 @@ InfoAll_BuildPageSprites: @ 0x021F2F54
 	bl func_0205B66C
 .L_021F329C:
 	ldr r0, [sp, #0xc]
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
@@ -1409,7 +1409,7 @@ InfoAll_DrawPage: @ 0x021F369C
 	ldr r1, [sl, #0xcc]
 	mov r0, r8
 	add r3, r5, #0x3000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	ldr r1, [sb, #0x68]
 	mov r0, #1
 	str r1, [sp]
@@ -2565,7 +2565,7 @@ InfoMy_DrawPage: @ 0x021F4640
 	add r0, sl, #0x84
 	ldr r1, [sl, #0x8c]
 	mov r3, #0xa1000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	ldr r1, [sl, #0xa0]
 	mov r0, #1
 	str r1, [sp]

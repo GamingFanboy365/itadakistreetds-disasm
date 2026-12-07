@@ -1142,7 +1142,7 @@ Gfx3D_Init: @ 0x02030FE8
 	ldr r1, data_020310B0
 	mov r0, #0x800
 	ldr r2, data_020310B4
-	bl func_02004C9C
+	bl G3i_PerspectiveW_
 	ldr r0, data_020310B8
 	mov r1, #0
 	str r1, [r0]
@@ -4284,8 +4284,8 @@ data_020333F8: @ 0x020333F8
 data_020333FC: @ 0x020333FC
 	.word 0x027E0000
 
-	arm_func_start func_02033400
-func_02033400: @ 0x02033400
+	arm_func_start Comm_DefaultVt10
+Comm_DefaultVt10: @ 0x02033400
 	bx lr
 
 	arm_func_start ErrorScreen_SetupGfx
@@ -5258,20 +5258,20 @@ data_02034090: @ 0x02034090
 func_02034094: @ 0x02034094
 	bx lr
 
-	arm_func_start func_02034098
-func_02034098: @ 0x02034098
+	arm_func_start Comm_Delete
+Comm_Delete: @ 0x02034098
 	push {r4, lr}
 	mov r4, r0
 	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_020340AC
-func_020340AC: @ 0x020340AC
+	arm_func_start Comm_DefaultVt14
+Comm_DefaultVt14: @ 0x020340AC
 	bx lr
 
-	arm_func_start func_020340B0
-func_020340B0: @ 0x020340B0
+	arm_func_start WlComm_IsParent
+WlComm_IsParent: @ 0x020340B0
 	ldr r0, data_020340C8
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5292,9 +5292,9 @@ Game_LoadSaveAtBoot: @ 0x020340CC
 	bl MIi_CpuClear32
 	ldr r4, data_020342E4
 	mov r0, r4
-	bl func_02053FA8
+	bl WifiData_ClearFriendStatus
 	mov r0, r4
-	bl func_02053FD4
+	bl WifiData_Clear
 	ldr r3, data_020342E8
 	ldr r0, data_020342EC
 	ldr r2, [r3]
@@ -5561,8 +5561,8 @@ data_02034428: @ 0x02034428
 data_0203442C: @ 0x0203442C
 	.word 0x0219C6F4
 
-	arm_func_start func_02034430
-func_02034430: @ 0x02034430
+	arm_func_start Comm_NullErrorCallback
+Comm_NullErrorCallback: @ 0x02034430
 	bx lr
 
 	arm_func_start Comm_ForceDestroy
@@ -5658,7 +5658,7 @@ data_02034568: @ 0x02034568
 	.word 0x021BF238
 	.global data_0203456C
 data_0203456C: @ 0x0203456C
-	.word func_02034430
+	.word Comm_NullErrorCallback
 
 	arm_func_start List_EraseRange
 List_EraseRange: @ 0x02034570
@@ -7605,8 +7605,8 @@ data_02035D78: @ 0x02035D78
 data_02035D7C: @ 0x02035D7C
 	.word 0x020BB314
 
-	arm_func_start func_02035D80
-func_02035D80: @ 0x02035D80
+	arm_func_start BoardMap_UpdateMapObj
+BoardMap_UpdateMapObj: @ 0x02035D80
 	ldr ip, data_02035D8C
 	ldr r0, [r0, #0x3c]
 	bx ip
@@ -7704,8 +7704,8 @@ func_02035E34: @ 0x02035E34
 data_02035E98: @ 0x02035E98
 	.word 0x0219CEAC
 
-	arm_func_start func_02035E9C
-func_02035E9C: @ 0x02035E9C
+	arm_func_start BoardData_Get1C0
+BoardData_Get1C0: @ 0x02035E9C
 	ldr r0, data_02035EA8
 	ldr r0, [r0, #0x1c0]
 	bx lr
@@ -7713,10 +7713,10 @@ func_02035E9C: @ 0x02035E9C
 data_02035EA8: @ 0x02035EA8
 	.word 0x021BA624
 
-	arm_func_start func_02035EAC
-func_02035EAC: @ 0x02035EAC
+	arm_func_start BoardData_Is1C0Zero
+BoardData_Is1C0Zero: @ 0x02035EAC
 	push {r3, lr}
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -7777,8 +7777,8 @@ Board_SaveState: @ 0x02035EC4
 	strb r0, [r4, #2]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02035F84
-func_02035F84: @ 0x02035F84
+	arm_func_start BoardMapObj_DefaultVt08
+BoardMapObj_DefaultVt08: @ 0x02035F84
 	bx lr
 
 	arm_func_start Board_LoadState
@@ -7845,8 +7845,8 @@ Board_LoadState: @ 0x02035F88
 	blx r2
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_0203606C
-func_0203606C: @ 0x0203606C
+	arm_func_start BoardMapObj_DefaultVt04
+BoardMapObj_DefaultVt04: @ 0x0203606C
 	bx lr
 
 	arm_func_start BoardMap_SetSquareColor
@@ -7873,8 +7873,8 @@ BoardMap_SetLightColor: @ 0x02036078
 	blx ip
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020360B8
-func_020360B8: @ 0x020360B8
+	arm_func_start BoardMapObj_DefaultSetTint
+BoardMapObj_DefaultSetTint: @ 0x020360B8
 	bx lr
 
 	arm_func_start Board_FindSquareAtPos

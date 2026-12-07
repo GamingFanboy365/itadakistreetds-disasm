@@ -50,7 +50,7 @@ AiRoute_Alloc: @ 0x02212710
 	mov sb, r1
 	str r4, [sl, #0x78]
 	mov r8, r2
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	str r0, [sl, #0x64]
 	cmp sb, #0
 	movle sb, #0xc8
@@ -2996,7 +2996,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 	b .L_02215120
 .L_02214EB8:
 	mov r0, r5
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	ldr r1, [r8, #0xc]
 	str r0, [r1, #0x64]
 	ldr r0, [r8, #0xc]
@@ -3008,7 +3008,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 	cmp r1, r0
 	beq .L_02214EF8
 	mov r0, r5
-	bl func_02035EAC
+	bl BoardData_Is1C0Zero
 	ldr r1, [r8, #0xc]
 	str r0, [r1, #0x64]
 .L_02214EF8:
@@ -3340,7 +3340,7 @@ ov00_func_02215224: @ 0x02215224
 	ldr r0, ov00_data_022155F0
 	add r1, r1, #0x100
 	ldrsh sb, [r1, #0xbe]
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	stm sp, {r0, r4}
 	mov r0, #0
 	str r0, [sp, #8]
@@ -3395,7 +3395,7 @@ ov00_func_02215224: @ 0x02215224
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_02215424:
 	ldr r0, ov00_data_022155F0
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	ldr r1, [sp, #0x14]
 	mov r3, r0
 	ldr r1, [r1, #0x60]
@@ -6313,7 +6313,7 @@ ov00_func_02217A28: @ 0x02217A28
 	ldr r0, ov00_data_02217AD8
 	add r1, r1, #0x100
 	ldrsh r6, [r1, #0xbe]
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	str r0, [sp]
 	mvn r1, #0
 	str r1, [sp, #4]

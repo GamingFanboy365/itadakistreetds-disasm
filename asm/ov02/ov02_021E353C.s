@@ -601,7 +601,7 @@ Download_OnCommPlayerEvent: @ 0x021E3CA0
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r2, #0
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	pop {r3, pc}
 	.global ov02_data_021E3CC4
 ov02_data_021E3CC4: @ 0x021E3CC4

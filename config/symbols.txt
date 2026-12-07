@@ -1460,7 +1460,7 @@ ov00 021DAEC8 BoardCmdUpdate30_HideSprite      # ends once bit 5 is clear
 #     +0x00 eye, +0x0C target, +0x18 up, +0x24 side, +0x30 distance, +0x34/+0x36/+0x38 angles;
 #     goal: +0x60/+0x64/+0x68 target, +0x6C distance, +0x70/+0x72 angles; +0x74/+0x78 target x/z offset,
 #     +0x7C followed object (x at +0x10, z at +0x18), +0x80 result of the last step, +0x9A step counter
-arm9 02005130 Gfx_LookAt                 # (eye, up, target, load, out or NULL): z = normalise(eye - target), x = normalise(up x z), y = z x x;
+arm9 02005130 Gfx_LookAt                 # (eye, up, target, load, out or NULL): z = normalise(eye - target), x = normalise(up x z), y = z x x; sits right after G3i_OrthoW_ as G3i_LookAt_ does in g3_util.c and has its arguments, but the available SDK references call MTX_LookAt instead of inlining the math, so the SDK name is unconfirmed;
                                          # load != 0 writes 2 to 0x04000440 and the 12 words to 0x0400045C
 arm9 020310BC Camera_UpdateEye           # eye = target + distance along angles +0x34/+0x36 (sin/cos table 0x020AF370); up from the angles; side = normalise(.. x up)
 arm9 02059B2C Camera_Apply               # Camera_UpdateEye, copies eye/target/up to 0x021BF3F4+0x240, Gfx_LookAt(eye, up, target, 0, 0x021BF440)
@@ -1539,7 +1539,7 @@ arm9 02055954 WinFrame_Draw                # (frame, dst, w, h, palette, style):
 arm9 02055998 BuiltinWinFrame_Init         # (frame, bg, tile, palette slot)
 arm9 020559A8 BuiltinWinFrame_Load         # DMA: 6 tiles 0x020CE124 -> char base + tile*32; 4 colours 0x020CE1E4 -> BG palette (main/sub by bg) slot*32+2
 arm9 02055A2C BuiltinWinFrame_Draw         # (frame, dst, h1, w, h2): BgMap_DrawWindow(dst, h1, w, h2, +0xA, +8, cells 0x020B869C)
-#     Wi-Fi data, global at 0x021BDDD4 (ctor func_02053D90): +4 4 bytes, +8 0x40-byte user record,
+#     Wi-Fi data, global at 0x021BDDD4 (ctor WifiData_Construct): +4 4 bytes, +8 0x40-byte user record,
 #     +0x48 32 x 12-byte friend entries, +0x408 32 x 0x70-byte records, +0x1208/+0x120C/+0x1210 pending
 #     0x14-byte block ops for the "USRi"/"FRLi"/"FRDi" blocks, +0x1214 result.
 #     Start* -> 1 when started (write failure: ErrorScreen_ShowAndHalt(0)); Poll* -> 1 while busy, 0 when done.
@@ -3454,18 +3454,18 @@ arm7 037FE9B8 MI_SwapWord                          # [B] NitroSDK mi_swap.c; sam
 #     Model object: +0x54 file, +0x58/+0x80 saved Gfd tex/pltt frame states, +0x8C anim list,
 #     +0x98 position, +0xA4 Y angle, +0xA8 scale, +0xB4 anim mode, +0xB8 anim-ended flag, +0xBC load flag.
 ov02 021CA160 Ov02Camera_Set                  # (stack args) camera 0x021E7320: +0xC..+0x14, +0x30, +0x34..+0x38 (Camera_UpdateEye fields); Camera_UpdateEye
-ov02 021CA1C0 Ov02Model_Load                  # (mdl, path): func_02047B8C(+0x8C), +0x88 = 0x3F, +0xBC = 0, Ov02Model_LoadFile; called with re_00_hall / end_01 / re_*_tro .nsbmd
+ov02 021CA1C0 Ov02Model_Load                  # (mdl, path): List_Construct(+0x8C), +0x88 = 0x3F, +0xBC = 0, Ov02Model_LoadFile; called with re_00_hall / end_01 / re_*_tro .nsbmd
 ov02 021CA1F8 Ov02Model_LoadEx                # (mdl, path, flag): as Ov02Model_Load with +0xBC = flag; used by Result_LoadSpecialTrophy
-ov02 021CA230 Ov02Model_Free                  # Ov02Model_Release, func_02047BA0(+0x8C)
+ov02 021CA230 Ov02Model_Free                  # Ov02Model_Release, List_Destruct(+0x8C)
 ov02 021CA24C Ov02Model_LoadFile              # saves Gfd frame states; +0xBC ? G3dRes_LoadFileWithSetup(path, Ov02Model_LoadTexturesCb) : G3dRes_LoadFile(path) -> +0x54; NNS_G3dRenderObjInit; pos 0, scale 0x1000
 ov02 021CA2E8 Ov02Model_Draw                  # NNS_G3dGlbSetBaseTrans(+0x98), MTX_RotY33_ by +0xA4, NNS_G3dGlbSetBaseScale(+0xA8), Camera_ApplyPerspective(0x021E7320), NNS_G3dDraw
 ov02 021CA378 Ov02Model_Release               # frees every anim node of the +0x8C list (NNS_G3dRenderObjRemoveAnmObj, G3dAnm_Free, Mem_FreeIfNotNull), G3dRes_Free(+0x54), restores the Gfd frame states
 ov02 021CA458 Ov02Model_StepAnims             # active anims: frame += 0x1000; at the end anim id 4 -> Ov02Model_PlayAnim(5), 5 -> (4), else per +0xB4 hold/loop; +0xB8 = 1
 ov02 021CA540 Ov02Model_AnimEnded             # returns +0xB8; SceneEnding_Update
-ov02 021CA548 Ov02Model_AddAnim               # (mdl, path, id, idx): 0x10-byte node {id, anim, file, active}: File_LoadAligned16(path), G3dAnm_Create; func_02047BDC into +0x8C; .nsbta/.nsbca paths
+ov02 021CA548 Ov02Model_AddAnim               # (mdl, path, id, idx): 0x10-byte node {id, anim, file, active}: File_LoadAligned16(path), G3dAnm_Create; List_Insert into +0x8C; .nsbta/.nsbca paths
 ov02 021CA5D0 Ov02Model_PlayAnim              # (mdl, id, mode): finds node id, NNS_G3dRenderObjRemoveAnmObj if active, NNS_G3dRenderObjAddAnmObj, active = 1, frame 0, +0xB4 = mode
 ov02 021CA660 Ov02Model_StopAnim              # (mdl, id): NNS_G3dRenderObjRemoveAnmObj on the node, active = 0
-ov02 021CA6B4 Ov02Model_DrawFixedView         # func_02004E6C, Gfx_LookAt with the vectors at 0x021E3CE0/0x021E3CEC, rot +0xA4, pos +0x98, scale +0xA8, NNS_G3dDraw; Camera_ApplyPerspective(0x021E7320) after
+ov02 021CA6B4 Ov02Model_DrawFixedView         # G3i_OrthoW_, Gfx_LookAt with the vectors at 0x021E3CE0/0x021E3CEC, rot +0xA4, pos +0x98, scale +0xA8, NNS_G3dDraw; Camera_ApplyPerspective(0x021E7320) after
 ov02 021CA870 Ov02Model_LoadTexturesCb        # file callback: BMD0/BTX0 only; tex/4x4/pltt VRAM via fn ptrs 0x020BF9AC/0x020BF9B4, NNS_G3dTexSetTexKey, TexQueue_AddTex/TexQueue_AddPltt
 # --- ov02 actor: 0x178 bytes (Mem_AllocRounded(0x178)), Chara at +0x30 (outer offset = Chara offset + 0x30), list at +0x24
 ov02 021CAAAC Ov02Actor_Construct             # +8..+0x14 = 0xFF, +0x18..+0x20 = 0, Ov02List_Construct(+0x24)
@@ -3840,8 +3840,8 @@ ov00 0220CF5C AiPadTakeOver15                # take-over
 # --- ov01 3D helpers: the same code as the named ov02 helpers (Ov02Model_*, Ov02Actor_*, Ov02List_*, Ov02Camera_Set);
 #     each body matches its ov02 counterpart instruction for instruction. Camera at 0x0224C000.
 ov01 0221D0E0 Ov01Camera_Set                 # (stack args) camera 0x0224C000: +0xC..+0x14, +0x30, +0x34..+0x38; Camera_UpdateEye; same code as Ov02Camera_Set
-ov01 0221D140 Ov01Model_Load                 # (mdl, path): func_02047B8C(+0x8C), +0x88 = 0x3F, +0xBC = 0, Ov01Model_LoadFile; park_01/04/07.nsbmd (Park_Load3DScene); = Ov02Model_Load
-ov01 0221D178 Ov01Model_Free                 # Ov01Model_Release, func_02047BA0(+0x8C); = Ov02Model_Free
+ov01 0221D140 Ov01Model_Load                 # (mdl, path): List_Construct(+0x8C), +0x88 = 0x3F, +0xBC = 0, Ov01Model_LoadFile; park_01/04/07.nsbmd (Park_Load3DScene); = Ov02Model_Load
+ov01 0221D178 Ov01Model_Free                 # Ov01Model_Release, List_Destruct(+0x8C); = Ov02Model_Free
 ov01 0221D194 Ov01Model_LoadFile             # saves Gfd frame states; +0xBC ? G3dRes_LoadFileWithSetup(path, Ov01Model_LoadTexturesCb) : G3dRes_LoadFile(path) -> +0x54; NNS_G3dRenderObjInit; = Ov02Model_LoadFile
 ov01 0221D230 Ov01Model_Draw                 # NNS_G3dGlbSetBaseTrans(+0x98), MTX_RotY33_ by +0xA4, NNS_G3dGlbSetBaseScale(+0xA8), Camera_ApplyPerspective(0x0224C000), NNS_G3dDraw; = Ov02Model_Draw
 ov01 0221D2C0 Ov01Model_Release              # frees every anim node of the +0x8C list (NNS_G3dRenderObjRemoveAnmObj, G3dAnm_Free, Mem_FreeIfNotNull), G3dRes_Free(+0x54), restores the Gfd frame states; = Ov02Model_Release
@@ -3850,7 +3850,7 @@ ov01 0221D488 Ov01Model_AnimEnded            # returns +0xB8; = Ov02Model_AnimEn
 ov01 0221D490 Ov01Model_AddAnim              # (mdl, path, id, idx): 0x10-byte node {id, anim, file, active}: File_LoadAligned16(path), G3dAnm_Create; park_01/07 .nsbta/.nsbma; = Ov02Model_AddAnim
 ov01 0221D518 Ov01Model_PlayAnim             # (mdl, id, mode): finds node id, NNS_G3dRenderObjRemoveAnmObj if active, NNS_G3dRenderObjAddAnmObj, active = 1, frame 0, +0xB4 = mode; = Ov02Model_PlayAnim
 ov01 0221D5A8 Ov01Model_StopAnim             # (mdl, id): NNS_G3dRenderObjRemoveAnmObj on the node, active = 0; = Ov02Model_StopAnim
-ov01 0221D5FC Ov01Model_DrawFixedView        # func_02004E6C, Gfx_LookAt with the vectors at 0x02238B08/0x02238B14, rot +0xA4, pos +0x98, scale +0xA8, NNS_G3dDraw; Camera_ApplyPerspective(0x0224C000) after; = Ov02Model_DrawFixedView
+ov01 0221D5FC Ov01Model_DrawFixedView        # G3i_OrthoW_, Gfx_LookAt with the vectors at 0x02238B08/0x02238B14, rot +0xA4, pos +0x98, scale +0xA8, NNS_G3dDraw; Camera_ApplyPerspective(0x0224C000) after; = Ov02Model_DrawFixedView
 ov01 0221D78C Ov01Model_LoadTexturesCb       # file callback passed by Ov01Model_LoadFile when +0xBC is set; = Ov02Model_LoadTexturesCb
 # --- ov01 actor: 0x178 bytes (Mem_AllocRounded(0x178)), Chara at +0x30, list at +0x24; = the Ov02Actor_* code
 ov01 0221CC30 Ov01Actor_Construct            # +8..+0x14 = 0xFF, +0x18..+0x20 = 0, Ov01List_Construct(+0x24); = Ov02Actor_Construct
@@ -3887,7 +3887,7 @@ ov01 021D12A0 SpriteObj_SetDrawKey           # +0x44 (u16), passed to Sprite_Add
 ov01 021D12A8 SpriteObj_SetVisible           # +0x47; SpriteObj_Draw skips the object when 0
 ov01 021D12B0 SpriteObj_StartAnim            # (obj, anim, end mode): Sprite_StartAnim(+4), Sprite_SetEndMode
 ov01 021D12D4 SpriteObj_SetupAffine          # (obj, index, sx, sy, [sp] w, h, double size): Mem_Alloc(0x28) -> +0x48, SpriteObj_SetAffineScale, Sprite_SetAffine(+4, index, double size)
-ov01 021D134C SpriteObj_SetAffineScale       # (obj, sx, sy): +0x48 +0x18/+0x1C; matrix = MTX_Identity22_ then func_02000E7C with 0x1000/sx, 0x1000/sy (FX_Div)
+ov01 021D134C SpriteObj_SetAffineScale       # (obj, sx, sy): +0x48 +0x18/+0x1C; matrix = MTX_Identity22_ then MTX_Scale22_ with 0x1000/sx, 0x1000/sy (FX_Div)
 ov01 021D13B8 SpriteObj_Draw                 # if +0x47: Sprite_AdvanceAnim(0x1000), Sprite_AddToDrawList(1, +0x44, x, y) (centred for affine), Oam_SetAffineMatrix(+0, affine index, matrix)
 ov01 021D112C ObjGfx_LoadKnce                # tail call to Knce_LoadFile (0x02030494); used by the ItemTrade/ItemColle/ColleOther Load*Gfx
 ov01 021D1138 ObjGfx_LoadKnchAtNextOffset    # (engine, path): Knch_LoadToObjVram at ObjVram_GetNextOffset, advances ObjVram_SetNextOffset; returns the offset
@@ -5488,7 +5488,7 @@ ov04 0224EC20 Map00_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov04 0224E7A0 Map00_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov04 0224E7FC Map00_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov04 0224EA54 Map00_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov04 0224EB38 Map00_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov04 0224EB38 Map00_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov04 0224EBD0 Map00_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov04 0224EA10 Map00_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov05: board map 1 (map data 0x020BD770[1], header +0 = 1; vtable 0x0224F474 set by BoardMapObj_Create) ---
@@ -5496,7 +5496,7 @@ ov05 0224EB24 Map01_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov05 0224E7A0 Map01_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov05 0224E7FC Map01_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov05 0224E9A0 Map01_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov05 0224EA34 Map01_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov05 0224EA34 Map01_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov05 0224EA94 Map01_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov05 0224E95C Map01_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov06: board map 2 (map data 0x020BD770[2], header +0 = 2; vtable 0x022503A8 set by BoardMapObj_Create) ---
@@ -5504,7 +5504,7 @@ ov06 0224F0A8 Map02_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov06 0224E7A0 Map02_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov06 0224E7FC Map02_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov06 0224EBC0 Map02_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov06 0224ED30 Map02_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov06 0224ED30 Map02_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov06 0224F074 Map02_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov06 0224EB7C Map02_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov07: board map 3 (map data 0x020BD770[3], header +0 = 3; vtable 0x0224F2E0 set by BoardMapObj_Create) ---
@@ -5512,7 +5512,7 @@ ov07 0224EA28 Map03_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov07 0224E7A0 Map03_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov07 0224E7FC Map03_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov07 0224E95C Map03_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov07 0224E9C8 Map03_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov07 0224E9C8 Map03_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov07 0224EA00 Map03_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov07 0224E918 Map03_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov08: board map 4 (map data 0x020BD770[4], header +0 = 4; vtable 0x0224F600 set by BoardMapObj_Create) ---
@@ -5520,7 +5520,7 @@ ov08 0224EB7C Map04_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov08 0224E7A0 Map04_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov08 0224E7FC Map04_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov08 0224E9C8 Map04_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov08 0224EA84 Map04_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov08 0224EA84 Map04_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov08 0224EB04 Map04_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov08 0224E98C Map04_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov09: board map 5 (map data 0x020BD770[5], header +0 = 5; vtable 0x0224F354 set by BoardMapObj_Create) ---
@@ -5528,7 +5528,7 @@ ov09 0224EA94 Map05_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov09 0224E7A0 Map05_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov09 0224E7FC Map05_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov09 0224E940 Map05_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov09 0224E9C0 Map05_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov09 0224E9C0 Map05_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov09 0224EA10 Map05_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov09 0224E918 Map05_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov10: board map 6 (map data 0x020BD770[6], header +0 = 6; vtable 0x0224F6FC set by BoardMapObj_Create) ---
@@ -5536,7 +5536,7 @@ ov10 0224EB68 Map06_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov10 0224E7A0 Map06_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov10 0224E91C Map06_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov10 0224EA40 Map06_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov10 0224EA98 Map06_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov10 0224EA98 Map06_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov10 0224EB54 Map06_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov10 0224E9F4 Map06_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov11: board map 7 (map data 0x020BD770[7], header +0 = 7; vtable 0x0224EED4 set by BoardMapObj_Create) ---
@@ -5544,7 +5544,7 @@ ov11 0224E970 Map07_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov11 0224E7A0 Map07_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov11 0224E7FC Map07_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov11 0224E904 Map07_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov11 0224E948 Map07_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov11 0224E948 Map07_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov11 0224E95C Map07_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov11 0224E8C0 Map07_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov12: board map 8 (map data 0x020BD770[8], header +0 = 8; vtable 0x02250A90 set by BoardMapObj_Create) ---
@@ -5552,7 +5552,7 @@ ov12 0224F1C8 Map08_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov12 0224E7A0 Map08_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov12 0224E9B0 Map08_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov12 0224ECCC Map08_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov12 0224EDD8 Map08_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov12 0224EDD8 Map08_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov12 0224F164 Map08_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov12 0224EC88 Map08_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov13: board map 9 (map data 0x020BD770[9], header +0 = 9; vtable 0x0224F738 set by BoardMapObj_Create) ---
@@ -5560,7 +5560,7 @@ ov13 0224ECD0 Map09_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov13 0224E7A0 Map09_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov13 0224E7FC Map09_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov13 0224EBB4 Map09_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov13 0224EBFC Map09_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov13 0224EBFC Map09_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov13 0224EC50 Map09_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov13 0224EB8C Map09_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov14: board map 10 (map data 0x020BD770[10], header +0 = 10; vtable 0x0224F5D4 set by BoardMapObj_Create) ---
@@ -5568,7 +5568,7 @@ ov14 0224ED18 Map10_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov14 0224E7A0 Map10_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov14 0224E7FC Map10_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov14 0224E99C Map10_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov14 0224EA30 Map10_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov14 0224EA30 Map10_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov14 0224ECD4 Map10_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov14 0224E950 Map10_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov15: board map 11 (map data 0x020BD770[11], header +0 = 11; vtable 0x022510C0 set by BoardMapObj_Create) ---
@@ -5576,7 +5576,7 @@ ov15 0224EC38 Map11_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov15 0224E7A0 Map11_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov15 0224E91C Map11_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov15 0224EAC0 Map11_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov15 0224EB3C Map11_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov15 0224EB3C Map11_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov15 0224EC18 Map11_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov15 0224EA78 Map11_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov16: board map 12 (map data 0x020BD770[12], header +0 = 12; vtable 0x0224F2EC set by BoardMapObj_Create) ---
@@ -5584,7 +5584,7 @@ ov16 0224EAAC Map12_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov16 0224E7A0 Map12_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov16 0224E7FC Map12_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov16 0224E98C Map12_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov16 0224EA20 Map12_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov16 0224EA20 Map12_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov16 0224EA78 Map12_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov16 0224E948 Map12_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov17: board map 13 (map data 0x020BD770[13], header +0 = 13; vtable 0x0224F334 set by BoardMapObj_Create) ---
@@ -5592,7 +5592,7 @@ ov17 0224EBFC Map13_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov17 0224E7A0 Map13_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov17 0224E7FC Map13_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov17 0224E9CC Map13_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov17 0224EA60 Map13_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov17 0224EA60 Map13_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov17 0224EAC4 Map13_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); NNS_G3dDraw
 ov17 0224E98C Map13_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 # --- ov18: board map 14 (map data 0x020BD770[14], header +0 = 14; vtable 0x0224EDF4 set by BoardMapObj_Create) ---
@@ -5600,7 +5600,7 @@ ov18 0224E990 Map14_SetTint  # vt+0x00: BoardMap_SetLightColor (from TintFade_Up
 ov18 0224E7A0 Map14_OnLoad  # vt+0x14: called by BoardMapObj_Init once BoardMap_Load has created the map object with BoardMapObj_Create(map id)
 ov18 0224E7FC Map14_InitModels  # vt+0x18: BoardMapObj_InitModels from Board_Init; clears the model area, NNS_G3dMdlGetMdlAmb
 ov18 0224E8FC Map14_FreeModels  # vt+0x1C: BoardMapObj_Free from BoardMap_Free; G3dRes_Free (Mem_Free)
-ov18 0224E954 Map14_Update  # vt+0x20: BoardMapObj_Update via func_02035D80 from SceneBoard_Update
+ov18 0224E954 Map14_Update  # vt+0x20: BoardMapObj_Update via BoardMap_UpdateMapObj from SceneBoard_Update
 ov18 0224E97C Map14_Draw  # vt+0x24: BoardMapObj_Draw from BoardMap_DrawSquares (SceneBoard_Update); BoardMapObj_DrawModel (NNS_G3dDraw)
 ov18 0224E8BC Map14_LoadTextures  # vt+0x28: BoardMapObj_LoadTextures from MasuTex_Reload (SceneBoard_Init); G3dRes_LoadTexAndPltt (NNS_G3dTexLoad/NNS_G3dPlttLoad)
 
@@ -6470,7 +6470,7 @@ ov03 021D601C DWCi_SetParam_   # [B] 65 caller/pointer refs agree; file order (r
 ov03 021D6030 DWCi_ChangeScene   # [B] 337 caller/pointer refs agree; file order (reversed)
 ov03 021D6040 main_procEnd   # [B] 13/13 calls match; 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D6098 main_initGraph   # [B] 17/17 calls match; 1 caller/pointer refs agree; static; file order (reversed)
-ov03 021D63B4 main_initGame   # [B] 20/21 calls match; 1 caller/pointer refs agree; unnamed callees: func_02002E38=FX_Init; calls DWCi_HEAPlAlloc where the library calls DWCi_HEAPlAllocEx; static; file order (reversed)
+ov03 021D63B4 main_initGame   # [B] 20/21 calls match; 1 caller/pointer refs agree; unnamed callees: FX_Init=FX_Init; calls DWCi_HEAPlAlloc where the library calls DWCi_HEAPlAllocEx; static; file order (reversed)
 ov03 021D6484 main_checkParam   # [B] 1 caller/pointer refs agree; static; file order (reversed)
 ov03 021D6528 DWC_StartUtility   # [B] 11/11 calls match; file order (reversed)
 # --- NitroDWC libdwcutil: message.c
@@ -7354,7 +7354,7 @@ arm9 02030EAC Knce_GetOffsetEntry        # (kind, index, knce): address of offse
 arm9 02030F00 Knce_GetCellParts          # (cell, knce, &count or NULL): cells block + offset[cell]; stores the u16 part count, returns the first part
 arm9 02030F60 Knce_ReadPartTiles         # (part, &tile count, &tile index): 3 attrs; count = u16 0x020B46B4[(attr0 >> 13) * 4 + (attr1 >> 14)] (shape, 8bpp, size), index = attr2 & 0x3FF
 # --- 3D setup and queued texture uploads (state 0x020D42A8: +0x184 tex count, entries 0x020D42AC; +0x308 pltt count, entries 0x020D4430)
-arm9 02030FE8 Gfx3D_Init                 # clears 0x020D42A8, G3X_Init, DISP3DCNT bits, Gfx3D_SetClearColor, viewport 0x04000580, func_02004C9C(0x800, 0xDDB, 0x1555, ...), TexQueue_Clear; func_02000C30, SceneBoard_Setup3D
+arm9 02030FE8 Gfx3D_Init                 # clears 0x020D42A8, G3X_Init, DISP3DCNT bits, Gfx3D_SetClearColor, viewport 0x04000580, G3i_PerspectiveW_(0x800, 0xDDB, 0x1555, ...), TexQueue_Clear; NitroMain, SceneBoard_Setup3D
 arm9 02031210 Gfx3D_SetClearColor        # (rgb): G3X_SetClearColor(rgb, 0x1F, 0x7FFF, 0x3F, 0)
 arm9 02031234 Camera_CalcRotMtx          # (cam, out 3x3): z = normalize(target - eye), x = normalize(z x (0,1,0) at 0x020B46FC), y = x x z; Camera_UpdateEye passes cam+0x3C
 arm9 020312FC TexQueue_Clear             # with IME off: tex and pltt queue counts (+0x184, +0x308) = 0
@@ -7371,9 +7371,9 @@ arm9 02031644 Bg_LoadScrByIndex          # (i, src, offset, size): i 0-3 GX_Load
 arm9 020317F4 Bg_SetBackdropColor        # (engines, rgb): bit 0 -> 0x05000000, bit 1 -> 0x05000400
 # --- master brightness fades: two 0x18-byte faders at 0x020D45B4 (main, MASTER_BRIGHT 0x0400006C) and 0x020D45CC (sub, 0x0400106C):
 #     +0 active, +4 value << 12, +8 speed, +0xC target, +0x10 value, +0x14 auto-step enabled
-arm9 020318B0 Bright_Init                # clears both, value 0x10, GXx_SetMasterBrightness_(both, 0x10), auto-step on; func_02000C30, SceneTitle_Init
-arm9 0203190C Bright_Update              # (step): Bright_Step on each fader that is active with auto-step on; func_02000C30
-arm9 0203196C Bright_Apply               # GXx_SetMasterBrightness_ of both values; func_02000C30
+arm9 020318B0 Bright_Init                # clears both, value 0x10, GXx_SetMasterBrightness_(both, 0x10), auto-step on; NitroMain, SceneTitle_Init
+arm9 0203190C Bright_Update              # (step): Bright_Step on each fader that is active with auto-step on; NitroMain
+arm9 0203196C Bright_Apply               # GXx_SetMasterBrightness_ of both values; NitroMain
 arm9 020319A0 Bright_FadeToZero          # (engines, speed): Bright_StartFade(fader, value, 0, speed); BoardCmdStart67_FadeBrightnessToZero
 arm9 020319FC Bright_FadeTo              # (engines, target, speed): Bright_StartFade; BoardCmdStart68_FadeBrightnessTo
 arm9 02031A5C Bright_IsFading            # (engines): OR of the selected +0 active flags; BoardCmdUpdate69_WaitBrightnessFade
@@ -7383,7 +7383,7 @@ arm9 02031AEC Bright_SetAutoStep         # (engines, on): +0x14
 arm9 02031B0C Bright_StartFade           # (fader, from, to, speed): speed negated when from > to; active = from != to
 arm9 02031B3C Bright_Step                # (fader, step): value += speed*step, clamped at the target; active = value != target
 # --- memory heap (handle 0x0219C6D0) and files (byte count read 0x0219C6D4)
-arm9 02032294 Mem_InitHeap               # OS arena lo..hi (16-aligned) -> OS_AllocFromArenaLo + NNS_FndCreateExpHeapEx -> 0x0219C6D0; func_02000C30
+arm9 02032294 Mem_InitHeap               # OS arena lo..hi (16-aligned) -> OS_AllocFromArenaLo + NNS_FndCreateExpHeapEx -> 0x0219C6D0; NitroMain
 arm9 02032398 Mem_Resize                 # (ptr, size): NNS_FndResizeForMBlockExpHeap, IRQs off
 arm9 02032410 Mem_GetHeap                # returns [0x0219C6D0]
 arm9 02032420 Mem_GetTotalFreeSize       # NNS_FndGetTotalFreeSizeForExpHeap, IRQs off; 3rd value of the AiRoute heap debug print "%08x-%08x(...:%06x ...:%06x)"
@@ -7393,18 +7393,18 @@ arm9 020324A4 Mem_GetHeapEnd             # heap header +0x1C with IRQs off; 2nd 
 arm9 020324C8 File_GetLastReadSize       # returns [0x0219C6D4], the byte count stored by the file loaders
 arm9 020324D8 PackFile_LoadEntry         # (pf, index, align): PackFile_SeekEntry, Mem_AllocAligned(size, align), FS_ReadFile(pf+4), pf+0x4C = bytes read, DC_FlushRange
 arm9 02032524 PackFile_SeekEntry         # (pf, index): reads u32 offsets [index], [index+1] at file offset 4+index*4 (into 0x0219C6D8), seeks to the first; returns their difference
-arm9 02032578 File_Init                  # FS_Init, clears 0x0219C6D4; func_02000C30
-arm9 02032598 File_LoadTable             # FS_TryLoadTable(NULL, 0) for the size, Mem_Alloc, FS_TryLoadTable(buf, size); func_02000C30
+arm9 02032578 File_Init                  # FS_Init, clears 0x0219C6D4; NitroMain
+arm9 02032598 File_LoadTable             # FS_TryLoadTable(NULL, 0) for the size, Mem_Alloc, FS_TryLoadTable(buf, size); NitroMain
 arm9 0203CFEC PackFile_Destruct          # vtable 0x020BB418[0]: FS_CloseFile(+4); the object Chara_Load / ModelVram_LoadPackEntryRaw pass to PackFile_LoadEntry
 arm9 0203D600 PackFile_DeletingDestruct  # vtable 0x020BB418[1]: as PackFile_Destruct + Mem_FreeThunk
 # --- input: pad (0x14 bytes, global 0x0219C6E0) and touch (0x1C bytes, global 0x0219C6F4: +0 pressed, +4 held, +8 released, +0xC repeat, +0x10/+0x12 x/y, +0x14 timer, +0x18 enabled)
-arm9 0203283C Pad_InitThunk              # bx Pad_Init; func_02000C30
+arm9 0203283C Pad_InitThunk              # bx Pad_Init; NitroMain
 arm9 02032848 Pad_Init                   # (pad): clears 0x14 bytes, +6 = 1, +8/+9 = 0
 arm9 02032878 Pad_Clear                  # (pad): held +0, new +2, repeat +4 = 0
 arm9 02032974 Pad_KeysToDir              # (keys): d-pad bits 0x40,0x50,0x10,0x90,0x80,0xA0,0x20,0x60 -> 0-7, else 8 (inverse of Pad_DirToKeys)
 arm9 02032A80 Pad_CursorDec              # (pad, mask, &v, min, [sp] wrap): repeat & mask: v > min -> --v, else on new press v = wrap; 1 when changed
 arm9 02032ACC Pad_CursorInc              # (pad, mask, &v, wrap, [sp] max): repeat & mask: v < max -> ++v, else on new press v = wrap; 1 when changed
-arm9 02032B18 Touch_Init                 # (tp): Touch_Reset, TP_Init, TP_GetUserInfo -> TP_SetCalibrateParam; func_02000C30
+arm9 02032B18 Touch_Init                 # (tp): Touch_Reset, TP_Init, TP_GetUserInfo -> TP_SetCalibrateParam; NitroMain
 arm9 02032B4C Touch_Reset                # (tp): clears 0x1C bytes, +0x14 = 1, +0x18 enabled = 1
 arm9 02032B74 Touch_Clear                # (tp): +0..+0xC = 0
 arm9 02032B8C Touch_Update               # (tp, step): TP_RequestSamplingAsync/TP_WaitRawResult/TP_GetCalibratedPoint, then Touch_UpdateState; nothing when +0x18 == 0
@@ -7430,12 +7430,12 @@ arm9 02033304 CopyQueue_Flush            # MIi_CpuCopy32 / MIi_CpuCopy16 per ent
 # --- VBlank, fatal error screens and lid handling
 arm9 02033370 VBlank_Handler             # installed by OS_SetIrqFunction(1, ..) in ErrorScreen_SetupGfx: counters at 0x0219CE94, comm object [0x021BF238] vtable +0x10, TexQueue_FlushThunk when [0x0219CE94], sets bit 0 of 0x027E3FF8
 arm9 02033404 ErrorScreen_SetupGfx       # VBlank handler, TexQueue_Clear, CopyQueue_Reset(3), black backdrop, Vram_DisableAndClearAll, BG banks/modes/BGnCNT of both screens, 0x8000-byte frame heap; used by the error screens
-arm9 020336D0 CardPulledOut_Callback     # passed to CARD_SetPulledOutCallback by func_02000C30: CARD_SetThreadPriority(0x10), thread (prio 0xE) running CardPulledOut_ShowError; returns 0
+arm9 020336D0 CardPulledOut_Callback     # passed to CARD_SetPulledOutCallback by NitroMain: CARD_SetThreadPriority(0x10), thread (prio 0xE) running CardPulledOut_ShowError; returns 0
 arm9 02033738 CardPulledOut_ShowError    # ErrorScreen_SetupGfx, Comm_ForceDestroy, Snd_StopAll, BuiltinWinFrame + TextBox with the UTF-16 text at 0x020BA4C8, then CARD_TerminateForPulledOut
 arm9 02033850 ErrorScreen_ShowAndHalt    # (kind 0/1): as CardPulledOut_ShowError with the text pointer 0x020B4748 +0x94/+0x98[kind], then OS_Terminate; WifiData_Poll*/Game_SuspendSave on backup errors
 arm9 0203384C BuiltinWinFrame_Destruct   # bx lr; vtable 0x020BA5F4[0] (stored in the frame object before BuiltinWinFrame_Init by CardPulledOut_ShowError)
 arm9 020345F4 BuiltinWinFrame_DeletingDestruct  # vtable 0x020BA5F4[1]: Mem_FreeThunk(this)
-arm9 020340CC Game_LoadSaveAtBoot        # func_02000C30: clears 0x021BA7F4, 0x021BA724+8 from [0x027FFC20] & 3; SaveData_StartRead/PollRead, WifiData_*ReadUser/FriendList/FriendRecords; ErrorScreen_ShowAndHalt(1) on failure
+arm9 020340CC Game_LoadSaveAtBoot        # NitroMain: clears 0x021BA7F4, 0x021BA724+8 from [0x027FFC20] & 3; SaveData_StartRead/PollRead, WifiData_*ReadUser/FriendList/FriendRecords; ErrorScreen_ShowAndHalt(1) on failure
 arm9 02034340 Lid_Update                 # 0x027FFFA8 bit 15 set: backup idle and 0x021BA624 bits 0-1 clear -> PM_GoSleepMode, else LCD off (bit 2), Pad_Clear/Touch_Clear, returns 1; open: LCD on / Snd_SetMasterVolume(0x7F)
 arm9 02034434 Comm_ForceDestroy          # comm object [0x021BF238]: vtable +0x68, +0x64(null callback), +0x48; waits on func_0204E064 states; clears the pointer, vtable +0x14 and +4; called by the error screens
 arm9 02034570 List_EraseRange            # (&out, &count, &first, &last): unlinks the nodes from first up to last, Mem_FreeThunk each, --count; out = last
@@ -7463,13 +7463,13 @@ arm9 020389F4 Player_BeginComputerTakeover  # +0x1CC |= 4, AiPad_BeginTakeOver(+
 arm9 02038A6C Player_SetEndStat22C       # (player, v): +0x22C; Board_RecordEndStats passes the highest +0x14 of its type 0xB/0xC squares
 arm9 02039A4C Square_SetCount20          # (square, n): +0x20 = min(n, 0xFFFF), payment base +0x18 = +0x20 * 10; callers use lot kind 1 squares
 # --- backup (lock id 0x0219CEEC, -3 = unlocked)
-arm9 02039D04 Backup_Identify            # OS_GetLockID, CARD_LockBackup, CARD_IdentifyBackup(0x1001); success -> unlock, 1; failure keeps the lock, 0; func_02000C30
+arm9 02039D04 Backup_Identify            # OS_GetLockID, CARD_LockBackup, CARD_IdentifyBackup(0x1001); success -> unlock, 1; failure keeps the lock, 0; NitroMain
 arm9 02039D80 Backup_WaitAndUnlock       # when locked: CARD_WaitBackupAsync (CARDi_WaitAsync), CARD_UnlockBackup, OS_ReleaseLockID; Comm_DisconnectErrorScreen
 arm9 02039DD0 Backup_IsLocked            # [0x0219CEEC] != -3
 arm9 0203A17C Backup_Lock                # OS_GetLockID -> 0x0219CEEC, CARD_LockBackup
 arm9 0203A1A0 Backup_Unlock              # CARD_UnlockBackup, OS_ReleaseLockID, -3
 arm9 02039E84 Backup_GetSlotPage         # (op, slot, size, first page): first + slot * ((size + 0x7F) >> 7)
-arm9 02039F44 Backup_Checksum            # (op, data, size): ~func_02020684(16-bit ones-complement sum)
+arm9 02039F44 Backup_Checksum            # (op, data, size): ~MATH_Checksum16Update(16-bit ones-complement sum)
 arm9 02039F84 Backup_WaitAsync           # bx CARD_WaitBackupAsync (CARDi_WaitAsync)
 # --- BlockOp: backup block reader/writer (+0 vtable 0x020BB34C, +4 state 1 read / 2 write, +8 probe word, +0xC buffer, +0x10 slot);
 #     blocks start with {+0 magic, +4 u16 version, +6 u16 checksum, +8 packed RTC date/time, +0xC size}
@@ -7738,7 +7738,7 @@ arm9 02046368 Gfx3d_SetTexAllocPos  # caller SceneBoard_Init
 arm9 0204637C Gfx3d_ResetTexAlloc  # resets tex alloc position
 arm9 02046390 Gfx3d_GetTexAllocPos  # caller SceneBoard_Exit
 arm9 020463A4 Camera_ApplyPerspective  # Camera_UpdateEye + Camera_LoadPerspectiveAndLookAt
-arm9 020463BC Camera_LoadPerspectiveAndLookAt  # func_02004C9C near 0x1000 far 0x190000, then lookAt as Camera_Apply
+arm9 020463BC Camera_LoadPerspectiveAndLookAt  # G3i_PerspectiveW_ near 0x1000 far 0x190000, then lookAt as Camera_Apply
 # --- G3D resources / animations
 arm9 02046498 G3dRes_LoadFile  # File_LoadToHeapAligned 0x10 + NNS_G3dResDefaultSetup
 arm9 020464B4 G3dRes_LoadPackEntry  # pack entry variant of G3dRes_LoadFile
@@ -7910,7 +7910,7 @@ ov00 021D5518 ChanceCardObj_AdvanceTurn      # (obj, step): angle +0x10C += step
 ov00 021D5550 ChanceCardObj_ResetTurn        # angle +0x10C = 0x8000, tail ChanceCardObj_UpdateTurn
 ov00 021D5564 ChanceCardObj_UpdateTurn       # +0x108 bit 3 = (angle +0x10C & 0xFFFF) >= 0x8000; x scale from the sin/cos table 0x020AF370 (ChanceCardObj_SetScaleXSigned); cells: bit 2 set -> cell 0 palette 5, else entry +4 with palette = player +0x188
 ov00 021D5638 ChanceCardObj_SetScaleXSigned  # (obj, sx): sx > 0 sets +0x108 bit 2, else clears it and uses -sx; ChanceCardObj_SetScale(sx, current y scale +0x20+0x1C)
-ov00 021D5690 ChanceCardObj_SetScale         # (obj, sx, sy): affine block +0x20 +0x18/+0x1C = sx/sy, MTX_Identity22_, func_02000E7C with FX_Div(0x1000, s) of each
+ov00 021D5690 ChanceCardObj_SetScale         # (obj, sx, sy): affine block +0x20 +0x18/+0x1C = sx/sy, MTX_Identity22_, MTX_Scale22_ with FX_Div(0x1000, s) of each
 ov00 021D56FC ChanceCardObj_AllocAffine      # (obj, index, sx, sy, x, y, z): +0x20 = Mem_Alloc(0x28), +0x24 index, +0x10/+0x14 = x/y << 12, +0x20 = z, ChanceCardObj_SetScale; freed by ChanceCardObj_FreeSprites
 ov00 021D5760 ChanceCardObj_ApplyAffine      # (obj, sprite): tail Sprite_SetAffine(sprite, affine +0x24, +0x20, 1) (sprite +0x14 = index + 0x40 or 0xC0)
 # --- game state helpers (board state 0x02228CD8; players 0x021BA8EC + i*0x2C8, extra characters 0x021BB40C + (i-4)*0x2D8)
@@ -7988,7 +7988,7 @@ ov00 02207368 BoardLink_AllocPlayerNode      # (obj, player): takes the head of 
 ov00 022073A4 BoardLink_ReleasePlayerNode    # (obj, player): moves the head of queue +0x598 + player*0xC back to the free queue; returns it; caller BoardLinkComm_Update
 ov00 0220744C BoardLink_ReadConfirmKeys      # (obj, player): state +0x5C8: 0 waits for A of player [0x021BA624+0x144] (or of the player when BoardLink_IsLocalInputPlayer), else submode 0xD; 1/2 BoardLink_PostCmd1004 cmd 0x25 / 0x26 for that player; callers Auction_ReadState3/4/7Keys
 ov00 02207544 BoardLink_WaitAllConfirmed     # state +0x5C8 1: waits for cmd 0x25 (BoardLink_TakeCmd1004) from a slot; 3: collects 0x26 bits in +0x5CA, clears slots; returns 1 when every player of BoardLink_GetCommPlayerMask has sent 0x26; callers Auction_ShowResult/UpdateState3/UpdateState4
-ov00 02206D98 BoardLink_OnCommPlayerEvent    # (player index): comm vt+0x60 callback set by the comm constructors; comm vt+0x3C != 0 -> bit index set in the u16 at 0x02228E28; comm vt+0x48 == 0 -> func_020478C0(comm, index, 0)
+ov00 02206D98 BoardLink_OnCommPlayerEvent    # (player index): comm vt+0x60 callback set by the comm constructors; comm vt+0x3C != 0 -> bit index set in the u16 at 0x02228E28; comm vt+0x48 == 0 -> WlComm_PostMemberEvent(comm, index, 0)
 ov00 02206E2C BoardLink_OnWifiCommError      # comm vt+0x64 callback when comm vt+0x48 == 1: tail Comm_DisconnectErrorScreen (as Result_OnWifiCommError)
 ov00 02206E38 BoardLink_OnWirelessCommError  # comm vt+0x64 callback otherwise: Comm_DisconnectErrorScreen(a, 0, 0, b) (as Result_OnWirelessCommError)
 ov00 02207658 BoardLinkComm_ConstructBase    # BoardLink_ConstructBase, vtable 0x02226220, +4 = 1, +8 = comm vt+0x4C, comm vt+0x60 = BoardLink_OnCommPlayerEvent, vt+0x64 = BoardLink_OnWifiCommError / OnWirelessCommError by vt+0x48; caller BoardLinkCommB_Construct (same code as BoardLinkComm_Construct)
@@ -8537,7 +8537,7 @@ ov01 021DCFA0 AvatarTradeObj_Destruct        # vtable 0x0223C848[0]: empty
 ov01 021DCFA4 AvatarTradeObj_DeletingDestruct # vtable 0x0223C848[1]: Mem_FreeThunk
 ov01 021DCF9C LobbySubObj_Destruct     # vtable 0x0223C878[0]: empty; registered as destructor by the LobbyGroup/WfcConnect static initializers
 ov01 021DDC58 LobbySubObj_DeletingDestruct # vtable 0x0223C878[1]: Mem_FreeThunk
-ov01 021E3808 AvatarTradeList_Destruct       # func_02047BA0 (list destructor); registered for 0x02244E90 by the AvatarTradeWl/Wf static initializers
+ov01 021E3808 AvatarTradeList_Destruct       # List_Destruct (list destructor); registered for 0x02244E90 by the AvatarTradeWl/Wf static initializers
 # --- ov01 member card exchange / item trade request objects (comm vtable 0x021BF238: +0x18 packet, +0x2C send, +0x4C own aid)
 ov01 021DC2C8 MemberCards_Init               # (obj, a, b): +4 = comm vtable +0x3C result == 0, +0xC = a, +8 = b, 4 slots: +0x20 = 3, +0x10/+0x30/+0x40 = 0; called before Comm_ExchangeMemberCards
 ov01 021DCF18 MemberCards_SendCmd            # (obj, cmd, arg): packet low 16 bits = cmd, comm send(arg); returns 1 if no packet; caller Comm_ExchangeMemberCards
@@ -8550,9 +8550,9 @@ ov01 021DD7AC PickPartner_SendCmd21          # (obj, arg): packet cmd 0x21 with 
 ov01 021DDBF0 ItemTradeChoice_SendCmd        # (obj, cmd, arg): packet low 16 bits = cmd, comm send(arg); 0 if no packet; callers Comm_ItemTradeChoice, Comm_ItemTradeRequest
 # --- ov01 avatar trade (local wireless) scene: work 0x02244E44, Update state +0x1C4
 ov01 021DDEE8 AvatarTradeWl_ResetTimeout     # +0x34 = 0 (the AvatarTradeWl_TickTimeout counter)
-ov01 021DDFC4 AvatarTradeWl_OnCommHook5C     # comm vtable +0x5C callback from SceneAvatarTradeWl_Init: member list (+0x50) count 2 -> +0x30 = 1; func_020478C0(comm, aid, 1)
+ov01 021DDFC4 AvatarTradeWl_OnCommHook5C     # comm vtable +0x5C callback from SceneAvatarTradeWl_Init: member list (+0x50) count 2 -> +0x30 = 1; WlComm_PostMemberEvent(comm, aid, 1)
 ov01 021DE038 AvatarTradeWl_HookCB38         # passed to func_0204CB38 by SceneAvatarTradeWl_Init: AvatarTradeWl_OnCommHook5C(aid, 0)
-ov01 021DE048 AvatarTradeWl_ProcessLostMembers # SceneAvatarTradeWl_Update: for aids flagged in +0xC creates a LobbyLeaveTask (vtable 0x0223C810) for the actor, func_02047BDC; clears the flags
+ov01 021DE048 AvatarTradeWl_ProcessLostMembers # SceneAvatarTradeWl_Update: for aids flagged in +0xC creates a LobbyLeaveTask (vtable 0x0223C810) for the actor, List_Insert; clears the flags
 ov01 021DE4E4 AvatarTradeWl_OnCommMemberLost # comm vtable +0x60 callback from SceneAvatarTradeWl_Init: +0xC |= 1 << aid
 ov01 021DE500 AvatarTradeWl_HookCB48         # passed to func_0204CB48: AvatarTradeWl_OnCommMemberLost(aid, 0)
 ov01 021DE510 AvatarTradeWl_HookCB58         # passed to func_0204CB58: AvatarTradeWl_OnCommError(1, 0)
@@ -8561,11 +8561,11 @@ ov01 021DE534 AvatarTradeWl_AllMembersFlagged # every aid of the comm member lis
 ov01 021DE5A4 AvatarTradeWl_IdleStoppedActors # 4 actors of 0x022450EC (stride 0x44): not moving -> Ov01Actor_SetAngleAndIdle(0xE000 / 0xA000); returns 1 if none moving
 ov01 021E2500 AvatarTradeWl_InitWork         # List_EraseRange on the task list 0x02244E90, 0x02244EC0[0] = 1 and [1..3] = 0, clears +8..+0x3C/+0x1C8, AvatarTradeWl_ResetTimeout
 ov01 021E2AD8 AvatarTradeWl_HandleWaitInput  # A (comm +0x3C/+0x40): func_0204C2D4 or SendCmd(0x22), SE 0x8F, state 4; B after 60 frames: state 0xD (mode 5) or Snd_PlayStrm(0x14), state 0x11
-ov01 021E2C50 AvatarTradeWl_UpdateTasks      # task list +0x54: vtable Update, finished tasks removed (func_02047588) and deleted, the member actor (0x022450EC + aid * 0x44) destroyed
+ov01 021E2C50 AvatarTradeWl_UpdateTasks      # task list +0x54: vtable Update, finished tasks removed (List_Remove) and deleted, the member actor (0x022450EC + aid * 0x44) destroyed
 ov01 021E3574 AvatarTradeWl_SendCmd          # (cmd, arg): returns 1 if comm vtable +0x40 is 0; packet low 16 bits = cmd, comm send(arg)
 ov01 021E35F8 AvatarTradeWl_SetMemberText    # passed to func_0204CB68: mode 5 only; func_0204C9AC(aid) record +2 (up to 4 chars) -> TextSprite 0x02245038 + aid * 0x14
 ov01 021E36B4 AvatarTradeWl_HasTaskForMember # task list +0x54: a task with +8 == aid + 1
-ov01 021E3704 AvatarTradeWl_RemoveTaskForMember # func_02047588 + deleting destructor on the task with +8 == aid + 1
+ov01 021E3704 AvatarTradeWl_RemoveTaskForMember # List_Remove + deleting destructor on the task with +8 == aid + 1
 ov01 021E3790 AvatarTradeWl_ReleaseSubScreen # func_0209A3EC release callback: Mem_Free 0x02245008 +0x80/+0x84 and work +0x24C
 ov01 021E37F4 AvatarTradeWl_RestoreSubScreen # func_0209A3EC restore callback: SceneAvatarTradeWl_LoadSubGfx(0)
 # --- ov01 avatar trade (Wi-Fi) scene: work 0x02246010, Update state +0x1B8
@@ -8587,7 +8587,7 @@ ov01 021E5B68 LobbyGroup_ClearTables         # SceneLobbyGroup_Init: 0x02245954 
 ov01 021E5F60 LobbyGroup_UpdateListSelect    # SceneLobbyGroup_Update: copies 32 entries of 0x18, GridCursor_Update, L/R SE 0x93, A SE 0x8F, MsgPanel_ShowTypedMsg; GridCursor_Init + MsgPanel_ShowMsg
 ov01 021E99F0 WfcConnect_SetState            # 0x0224654C +0x188 = r0 (SceneWfcConnect_Update jump table index)
 ov01 021E9A00 WfcConnect_OnCommError         # comm vtable +0x64 callback from SceneWfcConnect_Update: kind 1 -> state 0x13 + func_02059FBC; kind 2 -> Comm_DisconnectErrorScreen
-ov01 021E9A70 WfcConnect_Func582B0Callback   # passed to func_020582B0 by SceneWfcConnect_Update: (1, 0) -> WfcConnect_SetState(0x15)
+ov01 021E9A70 WfcConnect_Func582B0Callback   # passed to WifiComm_SetMatchedCallback by SceneWfcConnect_Update: (1, 0) -> WfcConnect_SetState(0x15)
 ov01 021EBE70 WfcConnect_ClearTables         # SceneWfcConnect_Init: 0x022466D4 +0x28[0..0x20] = -1, 0x0224654C +0x18C = 0
 # --- ov01 theme park hub helpers
 ov01 021EE594 Ov01BlockOp_Destruct           # vtable 0x0223E230[0]: Mem_Free(+0xC), BlockOp_BaseDestruct (same body as Ov02BlockOp_Destruct); used by Park_LoadSuspendInfo
@@ -8607,7 +8607,7 @@ ov01 021F976C MapSelect_SyncCommInput        # SceneMapSelect_Update: A/B on com
 # --- ov01 free play setup scenes (map select, opponent select, turn-order slot, rule settings): shared comm callbacks
 ov01 02201944 FreePlay_OnWifiCommError       # comm vtable +0x64 when vtable +0x48 == 1 (SceneMapSelect/OpponentSelect/FreeSlot/RuleSettings_Init): tail call Comm_DisconnectErrorScreen
 ov01 02201950 FreePlay_OnWirelessCommError   # comm vtable +0x64 otherwise: Comm_DisconnectErrorScreen(a, 0, 0, b)
-ov01 02201968 FreePlay_OnCommMemberLost      # comm vtable +0x60 callback of the same Init functions: not Wi-Fi (+0x48 == 0) -> func_020478C0(comm, aid, 0)
+ov01 02201968 FreePlay_OnCommMemberLost      # comm vtable +0x60 callback of the same Init functions: not Wi-Fi (+0x48 == 0) -> WlComm_PostMemberEvent(comm, aid, 0)
 ov01 02200FF8 FreePlay_PollCmd3001           # each of 4 players: 0x02248AA4 +0x80[i] == 0 and the packet from aid i (comm +0x1C) has command 0x3001 -> +0x80[i] = 1
 # --- ov01 opponent select (work 0x022487FC: +0xB0 cursor chara, +0xE0 pick count)
 ov01 021FB7BC OpponentSelect_FindNeighbor    # (dir, index): steps through the neighbour table 0x02235D18 (8 bytes per index) until 0x02248864[n] != 0; fixed remaps for some index pairs
@@ -8785,7 +8785,7 @@ ov01 0221D0BC Ov01ListIter_Construct         # (it, node): *it = node, returns i
 ov01 0221D9C8 TradeEntryData_Construct       # local object of SceneAvatarTradeWl_Update: TradeEntryData_SetDefaults
 ov01 0221D9E0 TradeEntryData_SetDefaults     # +0 bytes = 1, -, 0x2D, 0x2D; +4 bytes = 0x7F, 0x7F
 ov01 0221DA20 TradeEntryData_Randomize       # fields from the LCG state at 0x0219C980 (state * mul + add); copied to +0x10/+0x14 of a 0x1C-byte entry by SceneAvatarTradeWl_Update
-ov01 02234A60 WlBoardStart_OnCommMemberLost  # comm vtable +0x60 callback from SceneWlBoardStart_Init: func_020478C0(comm, aid, 0)
+ov01 02234A60 WlBoardStart_OnCommMemberLost  # comm vtable +0x60 callback from SceneWlBoardStart_Init: WlComm_PostMemberEvent(comm, aid, 0)
 # --- ov01 static initializers (sinit table after 0x0223C32C; MsgPanel/TextBox constructors, destructors registered with func_0202F928)
 ov01 0223A1CC SceneAvatarTradeWl_StaticInit  # ov01 sinit[0]: MsgPanel 0x022451FC, list 0x02244E90 (AvatarTradeList_Destruct), AvatarTradeSaveOp 0x02244F28, AvatarTradeObj 0x02244EE8
 ov01 0223A2AC SceneLobbyGroup_StaticInit     # ov01 sinit[1]: MsgPanel/TextBox, LobbyWalkTask_Destruct for 0x02245410, LobbySubObj_Destruct for 0x022453F8
@@ -9561,10 +9561,10 @@ ov02 021DB594 Result_UpdateRecordCounters   # Result_UpdateRecords: per player, 
 ov02 021DBCF0 Result_CalcRecordRanks   # (out u16[23], sorted u16[23]): out[0] = 1, equal neighbours share a rank, next rank skips ties; Result_UpdateRecords stores the result into byte +0 of the 23 records 0x021BBE90
 ov02 021DBD74 Result_PackPlayersAndEnterEntry   # Result_UpdateState: 4 players packed into 0x021BA76C (+8, +0x188, +0x184 bit) as in Download_LoadBoardMap; once (0x021E8380+0x198 bit 0) 0x021E51F0+0x83C = map 0x021BA624+0x158 + 1; Scene_EnterOverlayEntry(0x021E5A28)
 ov02 021DBE40 Result_ClearSuspendSlot   # BlockOp_Construct on the stack, SuspendData_ClearSlot(op, 0) when 0x021BA724+0xA == 1 or (op, 1) when 0, ErrorScreen_ShowAndHalt(0) on failure, BlockOp_BaseDestruct; Result_UpdateSaveResults/SaveAndContinue/SaveNextStage
-ov02 021DC10C Result_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneResult_Init: comm vt+0x48 == 0 -> func_020478C0(comm, arg, 0); as ov00 BoardLink_OnCommPlayerEvent
+ov02 021DC10C Result_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneResult_Init: comm vt+0x48 == 0 -> WlComm_PostMemberEvent(comm, arg, 0); as ov00 BoardLink_OnCommPlayerEvent
 ov02 021DE378 Ov02TextSprite_ArrayCtor   # +8 = 0; func_0202F728 element ctor (size 0x14) for 0x021E741C (12) and 0x021E750C (15) in SceneResult_StaticInit; same code as ov01 TextSprite_ArrayCtor
 ov02 021DE384 ResultPlayerEntry_Construct   # func_0202F728 element ctor for the 4 x 0x130 entries 0x021E793C (SceneResult_StaticInit): +0x50 = 0, +8 = 0 in the ten 0x14-byte entries at +0x5C
-ov02 021E3CA0 Download_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneDownload_Init: func_020478C0(comm, arg, 0) when 0x021BF238 is set
+ov02 021E3CA0 Download_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneDownload_Init: WlComm_PostMemberEvent(comm, arg, 0) when 0x021BF238 is set
 # --- ov03
 ov03 021D909C sceneOptMovConfirm_endScene2   # chained from sceneOptMovConfirm_endScene1; EFFlCheck, BTNlIsEnd, FNTlDeleteBgLcd, GXlInvisible, SetParam_, ChangeScene(DWCi_SceneOptMovWait); same shape as sceneOptMovConfirm1_endScene2; object absent from the prebuilt library, static name by analogy
 ov03 021D90FC sceneOptMovConfirm_endScene1   # chained from sceneOptMovConfirm_endScene; EFFlCheck, BTNlEnd, EFFlFade, ChangeScene; same shape as sceneOptMovConfirm1_endScene1; static name by analogy
@@ -9773,7 +9773,7 @@ ov21 02254F24 AmidaPlayer_ApplyAccelX   # +0x8E += +0x90 * +0x92, steps speed +0
 ov21 02254FB4 AmidaPlayer_UpdateJump   # button 3 (+0x69) first frame on ground: +0x9E = -1, +0x97 4/5 by speed, SE 0x85; release shortens; rising/falling speed +0x97 via +0x98/+0x9A
 ov21 022551A4 AmidaPlayer_CollideX   # map +0x80 (+0x5C) or +0x84 tiles left/right of the box (32-wide, 8 px): x pushed out, speed +0x8C = 0
 ov21 022552F8 AmidaPlayer_CollideY   # same maps: no ground -> falling (+0x9E 1); landing -> +0x9E 0; head tile while rising -> +0x9E 1 and SE 0x84
-ov21 02255560 AmidaPlayer_MoveAlongPath   # moves x/y toward the cell +0x2C (func_02002AD8, FX_CosFx64c/FX_SinFx64c), +0xBA direction; within 4 px AmidaPlayer_NextPathCell
+ov21 02255560 AmidaPlayer_MoveAlongPath   # moves x/y toward the cell +0x2C (FX_Atan2, FX_CosFx64c/FX_SinFx64c), +0xBA direction; within 4 px AmidaPlayer_NextPathCell
 ov21 02255774 AmidaPlayer_NextPathCell   # by mode +0xB0 and the cell type (+4): +0x2C moves -6/+6 (column) and/or +0x12 (row); caller AmidaPlayer_MoveAlongPath
 ov21 022558D8 AmidaPlayer_UpdateRotation   # +0xB2 += +0xB8 * +0xBA, Oam_SetAffineMatrix(+0xB4) from table 0x020AF370, Sprite_SetAffine(+0x38)
 ov21 02255960 AmidaPlayer_Draw   # (obj, flag): Sprite_AdvanceAnim(+0x38) by speed +0x8C, Sprite_AddToDrawList of +0x38 (and of +0x40 etc. when +0x60); Amida_DrawSprites calls it with 1 and 0
@@ -9837,7 +9837,7 @@ ov22 022543C4 TarotCard_StateWaitStrm   # waits while Snd_IsStrmPlaying, then Ta
 ov22 02254414 TarotCard_StateShowFace   # TarotCard_StepMove; once y +8 < -0x30: y 0xF0, target (0x80, 0x60), Snd_FadeBgmVolume(1, 0x1E), sprite 0x022562EC + group*0x38, +0x34 = 1; on arrival Tarot_ShowCardMsgs, state TarotCard_StateShowMsgs
 ov22 022544C4 TarotCard_StateShowMsgs   # on +0x24: Tarot_ShowCardMsgs; when it returns 1: TarotCard_SetTarget(0x48 or 0xB8 by group, 0x88), CasinoWin_Close, state TarotCard_StateMoveToSlot
 ov22 02254548 TarotCard_StateMoveToSlot   # on arrival: sprite 0x022562EC + group*0x38 with priority 2, +0x30 = 0, SE 0x89, state NULL
-ov22 0225459C TarotCard_StepMove   # moves +4/+8 toward the target +0x10/+0x14 at TarotCard_GetTargetDistance / 5 (min 1) with func_02002AD8, FX_CosFx64c/FX_SinFx64c; 1 on arrival
+ov22 0225459C TarotCard_StepMove   # moves +4/+8 toward the target +0x10/+0x14 at TarotCard_GetTargetDistance / 5 (min 1) with FX_Atan2, FX_CosFx64c/FX_SinFx64c; 1 on arrival
 ov22 022547D0 TarotCard_GetTargetDistance   # FX_Sqrt(dx*dx + dy*dy) between +4/+8 and +0x10/+0x14
 ov22 02254890 TarotCard_PlayRevealStrm   # Snd_PlayStrm(5) for the group 1 card with index (data byte 2) 4
 ov22 02254CCC Tarot_SetResultCard   # card +0x3C buffer +8 (state +0x120) = table 0x02255F08[data byte 2] (4-0xB); Tarot_ShowCardMsgs for group 1
@@ -9933,3 +9933,155 @@ ov23 02255B88 ColosseumBattle_BetOnCursor   # when picking and the cursor monste
 ov23 02255BE0 ColosseumBattle_AdvancePicker   # +0x54 to the next player (wrapping at 4) whose +0x1BE != 0xFF; 1 when it comes back to game +4; Colosseum_NextPicker
 ov23 02255C40 ColosseumBattle_DrawPickList   # ColosseumMonster_DrawPickRow x4; while picking, the cursor sprite +0x60 at (0x20, cursor*16 + 0x26) blinking with +0x55; Colosseum_DrawSprites state 2
 ov23 02255D38 ColosseumBattle_NextDefeatedBettor   # +0x54 += 1 until a monster with ColosseumMonster_GetDefeated == 1 and a bettor with +0x1BE != 0xFF; returns the bettor; Colosseum_UpdateTimeUpMsgs
+
+# ===== arm9: comm classes (Wi-Fi and wireless), Wi-Fi data, generic list, text sprites, NitroMain, SDK/NitroSystem/GameSpy leftovers =====
+arm9 020539A8 TextSprite_IsDrawEnabled   # (sprite) -> 0 when the 0x021BA1F0+0 mode covers sprite +0 engine (1 = engine 1, 2 = engine 2, 3 = both), else 1; TextSprite_SetString/SetValue return early on 0, TextSprite_AllocVram skips its VRAM clear
+arm9 02053A08 TextSprite_SetSkipEngines  # (mode) -> old: swaps the word at 0x021BA1F0+0 tested by TextSprite_IsDrawEnabled; MisePanel_BuildSprites / InfoAll_BuildPageSprites set 1 and restore the old value
+arm9 02053A20 TextSprite_SelectCell      # (engine, width px, &cell, &vram bytes) -> tiles: ObjFont 0x021BA1F0 cell +0x10 (<= 32 px), +4/+8 (<= 48), else +0x14.. (engine 1) / +0x2C.. by 32-px steps; bytes = tiles << 6 rounded with mask +0x54/+0x58; callers TextSprite_InitString/InitValue
+arm9 02053BC8 TextSprite_AllocVram       # (sprite, bytes): SpritePool_AllocVram(+0 engine, bytes); MI_DmaFill32 0 at 0x06400000 (engine 1) / 0x06600000 + offset when TextSprite_IsDrawEnabled; callers TextSprite_InitString/InitValue
+arm9 02053C1C SpriteArray_DrawRow        # (unused, ctx array, n, x, y, step visible, step hidden): Sprite_AddToDrawList(1, 0, x, y) for n 0x38-byte contexts, x += step by ctx +0x11 bit 0; callers InfoAll_DrawPage, EtcItadakiPanel_Draw, Result_DrawPage8
+arm9 02053C88 TextSprite_SetDigitCells   # (unused, ctx array, n, value): Num_ToDecimalDigits, leading zeros hidden (+0x11 = 0) except the last digit, others Sprite_SetCell(digit) + visible; returns visible count; caller TextSprite_SetValue
+arm9 02053D1C TextSprite_ClampValue      # (obj, value, digits, flags): one digit less per flag 0x200/0x2000/0x4000; value beyond the digits (Util_CountDigits) -> +-(10^n - 1); caller TextSprite_SetValue
+arm9 02053D90 WifiData_Construct         # vtable 0x020BEDAC; MI_CpuFill8 +4 (0x44), +0x48 (0x180), +0x408 (0xE00); ops +0x1208/+0x120C/+0x1210 = 0; static ctor func_020AF268 for 0x021BDDD4
+arm9 02053DF4 WifiData_Destruct          # vtable 0x020BEDAC[0]: deletes the pending ops +0x1208/+0x120C/+0x1210 through their vtable +4
+arm9 02053E64 WifiData_Delete            # vtable 0x020BEDAC[1]: as WifiData_Destruct, then Mem_FreeThunk(this)
+arm9 02053EDC FriendRecordsBlockOp_DeletingDestruct  # vtable 0x020BED7C[1]: Mem_Free(+0xC), BlockOp_BaseDestruct, Mem_FreeThunk (as SaveBlockOp_DeletingDestruct)
+arm9 02053F20 FriendListBlockOp_DeletingDestruct     # vtable 0x020BED8C[1]: Mem_Free(+0xC), BlockOp_BaseDestruct, Mem_FreeThunk
+arm9 02053F64 UserBlockOp_DeletingDestruct           # vtable 0x020BED9C[1]: Mem_Free(+0xC), BlockOp_BaseDestruct, Mem_FreeThunk
+arm9 02053FA8 WifiData_ClearFriendStatus # MI_CpuFill8 +0x1C8 (0x100) and +0x2C8 (0x140): the 32 x 8-byte status / 32 x 10-byte status data written by WifiComm_OnFriendStatus; Game_LoadSaveAtBoot, Park_CreateSaveDataStep
+arm9 02053FD4 WifiData_Clear             # WifiData_Construct without the vtable: clears +4, +0x48 (0x180), +0x408 (0xE00), ops +0x1208..+0x1210 = 0; Game_LoadSaveAtBoot, SceneParkWelcome_Init
+arm9 020550A0 CasinoWin_SetMarker4A      # (win, dst, x, y): +0x17C/+0x180/+0x182, +0x3C = 1, +0x40 = 0; for text code 0x4A in CasinoWin_DrawText/TypeStep (0x48 -> CasinoWin_SetPageBreakMarker, +0x38)
+arm9 02056FA0 WifiComm_SetState          # (state): [0x021BF238] +0x1C = state when different, returns the old one; state handlers of WifiComm_Update
+arm9 02056FC0 WifiComm_DefaultOnError    # tail call Comm_DisconnectErrorScreen(a, b, c, d); used when the error callback +0x14 (WifiComm_SetErrorCallback) is NULL
+arm9 02056FCC WifiComm_HandleDwcError    # DWC_GetLastErrorEx; none -> 0; else DWC_ClearError, by error type: func_0208BD28 / func_02096DA0 / DWC_CleanupInetAsync + state 10; error callback +0x14 or WifiComm_DefaultOnError(1, ..); returns 1
+arm9 020570BC WifiComm_DwcAlloc          # (type, size, align) -> Mem_AllocAligned(size, -align); passed to func_02089EC8 by WifiComm_InitDwc (as ov03 WfcSettings_DwcAlloc)
+arm9 020570D0 WifiComm_DwcFree           # (type, ptr): Mem_Free(ptr) if set; passed to func_02089EC8 by WifiComm_InitDwc (as ov03 WfcSettings_DwcFree)
+arm9 020570E8 WifiComm_Construct         # vtable 0x020BF618 then 0x020BF0B0, [0x021BF238] = this; func_0202F728 4 x List_ArrayCtor at +0x126C, List_Construct(+0x129C), clears the buffer pointers; SceneWfcConnect_Update, Friend_ShowOwnFriendCode
+arm9 020571D8 WifiComm_Destruct          # vtable 0x020BF0B0[0]: vt+0x14, Mem_Free of the 0x24 / 10 / 4 x 0x2E buffers, List_Destruct(+0x129C), func_0202F868 with List_ArrayDtor
+arm9 020572F0 WifiComm_Delete            # vtable 0x020BF0B0[1]: as WifiComm_Destruct, then Mem_FreeThunk(this)
+arm9 02057410 WifiComm_InitDwc           # Mem_AllocAligned(0x700, 0x20), DWC_Init, Mem_Free; DWC_Init result 3 -> 0; else func_02089EC8(WifiComm_DwcAlloc, WifiComm_DwcFree), 1
+arm9 02057464 WifiComm_Start             # vtable 0x020BF0B0[2]: WifiComm_InitDwc, state +0x1C = 1, clears fields, List_EraseRange, 0x80-byte buffers (Mem_AllocAligned), 0x021BA624 bit 1 set
+arm9 0205768C WifiComm_Update            # vtable 0x020BF0B0[3]: WifiComm_HandleDwcError, jump table on state +0x1C (1-14) to the state handlers / DWC_ProcessFriendsMatch, then WifiComm_SendQueued etc. when vt+0x38
+arm9 020577F8 WifiComm_IsReady           # vtable 0x020BF0B0 +0x38: +0xE18 >= 4 (set by WifiComm_SetupTransport); WlComm_IsReady counterpart
+arm9 0205780C WifiComm_ClearCommActiveBit  # vtable 0x020BF0B0 +0x14 (Comm_ForceDestroy): clears bit 1 of 0x021BA624 set by WifiComm_Start (Lid_Update sleeps only with bits 0-1 clear)
+arm9 02057824 WifiComm_StartConnectInet  # state 1: func_0208A314(+0x20, 1, 1, 0x14), func_0208A2B0(2), DWC_ConnectInetAsync, WifiComm_SetState(2)
+arm9 02057854 WifiComm_PollConnectInet   # state 2: func_0208A11C, func_0208A1B0; status func_0208A050() == 4 -> WifiComm_SetState(3)
+arm9 02057888 WifiComm_OnLogin           # (error, ..) callback passed with 0x020BF090 to func_0208B98C by WifiComm_StartLogin: no error -> WifiData_StartWriteUser/Poll when DWC_CheckDirtyFlag, state 4, +0xE18 = 2
+arm9 02057900 WifiComm_StartLogin        # state 3: DWC_InitFriendsMatch(+0x2C, WifiData+8, 0x2B0C, .., friend list WifiData+0x48, 0x20), func_0208B98C(0x020BF090, 0, WifiComm_OnLogin, 0); failure -> state 6
+arm9 020579A0 WifiComm_OnFriendStatus    # (index): status callback of DWC_UpdateServersAsync: DWC_GetFriendStatusDataSC(friend index) -> WifiData +0x1C8 + i*8 (status), +0x1CC, +0x2C8 + i*10 (10 bytes)
+arm9 02057A18 WifiComm_OnUpdateServers   # (error, changed): update callback of DWC_UpdateServersAsync: no error -> +0xE18 = 3, +0x12CC = changed
+arm9 02057A40 WifiComm_OnDeleteFriend    # (deleted, src): delete callback of DWC_UpdateServersAsync: copies the 0x70-byte WifiData record (+0x408) with the larger +0x6C+0x6E sum, clears the deleted one (+0x50 = 3, +0x64 low byte 0x7F)
+arm9 02057AC4 WifiComm_StartUpdateServers  # state 5: func_0208DFC8(func_02057AC0, 0), DWC_UpdateServersAsync(NULL, OnUpdateServers, 0, OnFriendStatus, 0, OnDeleteFriend, 0), DWC_SetOwnStatusData; failure -> state 6
+arm9 02057B58 WifiComm_OnMatched         # (error, cancel, self, server, index): matched callback of WifiComm_StartMatching: calls +0x18, then WifiComm_SetupTransport (state 6 when +0xE18 >= 4); errors -> state 9 / WifiComm_DefaultOnError
+arm9 02057BF4 WifiComm_OnNewClient       # (index): new-client callback of WifiComm_StartMatching: calls the +0xC callback (WifiComm_SetHook5C) when set
+arm9 02057C18 WifiComm_StartMatching     # state 7: +0x12C0 == -1 -> func_0208B840(4, OnMatched, 0, OnNewClient, 0), else DWC_ConnectToGameServerAsync(+0x12C0, OnMatched, 0, OnNewClient, 0)
+arm9 02057CA0 WifiComm_OnUserSend        # bx lr; passed to DWC_SetUserSendCallback by WifiComm_SetupTransport
+arm9 02057CA4 WifiComm_OnUserRecv        # (aid, buffer, size): passed to DWC_SetUserRecvCallback: copies into a free per-aid 0x80 buffer (+0xE1C + aid*0xB8) and List_Insert into +0x126C + aid*0xC, or relays via vt+0x6C/+0x2C
+arm9 02057E18 WifiComm_QueueSend         # vtable 0x020BF0B0 +0x2C: (aid): byte 0 of the pending slot +0x12B8 = aid, List_Insert into the send list +0x129C with IME (0x04000208) off; +0x12B8 = 0
+arm9 02057EA0 WifiComm_AllocSendBuffer   # vtable 0x020BF0B0 +0x6C: parent (vt+0x3C) needs vt+0x40; first free of the 0x24 buffers at +0x1150 marked used, +0x12B8 = slot, returns the buffer
+arm9 02057F44 WifiComm_HasOtherMembers   # vtable 0x020BF0B0 +0x40: (u8)func_0208B4A0() > 1 (DWC_GetNumConnectionHost body: valid/all connections + 1)
+arm9 02057F60 WifiComm_IsParent          # vtable 0x020BF0B0 +0x3C: vt+0x4C (own aid) == 0
+arm9 02057F80 WifiComm_GetMyAid          # vtable 0x020BF0B0 +0x4C: tail call DWC_GetMyAID
+arm9 02057F8C WifiComm_OnConnectionClosed  # (error, local, server, aid): passed with 0 to func_0208B620 by WifiComm_SetupTransport; +0x12A8 + aid*4 = 0, error callback +0x14 / WifiComm_DefaultOnError, member-lost callback +0x10(aid)
+arm9 02058098 WifiComm_SetupTransport    # func_02096A78 0x80-byte recv buffers (0x021BA418) and DWC_SetRecvTimeoutTime(15000) for the other aids, DWC_SetUser{Send,Recv,RecvTimeout}Callback, state 6, +0xE18 = 4
+arm9 02058150 WifiComm_StartCleanupInet  # state 10: func_0208BD28 when +0xE18 >= 2, DWC_CleanupInetAsync -> WifiComm_SetState(0xB), +0xE18 = 0
+arm9 02058190 WifiComm_OnStopMatching    # callback passed to DWC_StopSCMatchingAsync by WifiComm_StopMatching: +0x12C4 = 1, WifiComm_SetOwnStatus(0)
+arm9 020581B8 WifiComm_StopMatching      # (obj, keep): +0x12C4 = 0 unless keep, DWC_StopSCMatchingAsync(WifiComm_OnStopMatching, 0); failure -> state 6; states 12/13 of WifiComm_Update
+arm9 0205826C WifiComm_SetOwnStatus      # (obj, n): DWC_GetOwnStatusData, first word = n, DWC_SetOwnStatusData(0x10 bytes)
+arm9 02058298 WifiComm_SetHook5C         # vtable 0x020BF0B0 +0x5C: +0xC = callback, called by WifiComm_OnNewClient (AvatarTradeWf_OnCommHook5C)
+arm9 020582A0 WifiComm_SetMemberLostCallback  # vtable 0x020BF0B0 +0x60: +0x10 = callback, called with the aid by WifiComm_OnConnectionClosed
+arm9 020582A8 WifiComm_SetErrorCallback  # vtable 0x020BF0B0 +0x64: +0x14 = callback, used by WifiComm_HandleDwcError / OnConnectionClosed / OnMatched
+arm9 020582B0 WifiComm_SetMatchedCallback  # +0x18 = callback (not referenced), called by WifiComm_OnMatched on success
+arm9 020582B8 WifiComm_OnRecvTimeout     # (aid): passed to DWC_SetUserRecvTimeoutCallback; non-parent and aid 0: 0x021BA3F8[0] = 1, 0x021BA3FC[0] = 0
+arm9 02058460 WifiComm_SendQueued        # head of the send list +0x129C: vt+0x30 check, then DWC_SendReliable(aid, ..) or DWC_SendReliableBitmap(DWC_GetAIDBitmap) for aid 0xFF; failure -> state 0xE
+arm9 02033400 Comm_DefaultVt10           # bx lr; base comm vtable 0x020BF618 +0x10 (also WifiComm), called by VBlank_Handler
+arm9 02034098 Comm_Delete                # base comm vtable 0x020BF618[1]: Mem_FreeThunk(this)
+arm9 020340AC Comm_DefaultVt14           # bx lr; base comm vtable 0x020BF618 +0x14, called by Comm_ForceDestroy and WlComm_Create before deleting
+arm9 020340B0 WlComm_IsParent            # vtable 0x020BB98C/0x020BBFEC/0x020BC1AC +0x3C: 0x021A81A0 mode (WlComm_Create arg 0) == 0
+arm9 02034430 Comm_NullErrorCallback     # bx lr; passed to comm vt+0x64 by Comm_ForceDestroy
+arm9 02046760 WlComm_DefaultOnError      # (a, b): Comm_DisconnectErrorScreen(a, 0, 0, b) (as Result_OnWirelessCommError); used when the +0xC error callback is NULL
+arm9 0204679C List_ArrayDtor             # List_Destruct, returns this; element destructor given to func_0202F728/func_0202F868 for the 4 x 0xC lists of WlComm/WifiComm
+arm9 020467B0 List_ArrayCtor             # List_Construct, returns this; element constructor given to func_0202F728 by WlComm_Construct/WifiComm_Construct
+arm9 020467C4 WlComm_Construct           # vtable 0x020BF618 then 0x020BB98C, [0x021BF238] = this; 4 x List_ArrayCtor at +0x120, List_Construct(+0x150), clears buffer pointers; WlChildComm_Construct, func_02049D60
+arm9 02046898 WlComm_Destruct            # vtable 0x020BB98C[0]: func_0204E064 state waits (as Comm_ForceDestroy), clears 0x021BA624 bit 1, Mem_Free buffers, List_Destruct(+0x150), func_0202F868
+arm9 020469E0 WlComm_Delete              # vtable 0x020BB98C[1]: as WlComm_Destruct, then Mem_FreeThunk(this)
+arm9 02046B30 WlComm_DestructBase        # same code as WlComm_Destruct; called by WlChildComm_Destruct/Delete and the 0x020BC1AC destructors
+arm9 02046CCC WlComm_StartBase           # func_0204E40C, func_0204E018(0x352), func_0204EC04(func_02046C78), resets +0x15C..+0x17C, 10 x 0x78 send and 4 x 10 recv buffers (Mem_AllocAligned), sets 0x021BA624 bit 1; vt+8 of both derived classes
+arm9 02046ED8 WlComm_UpdateBase          # jump table on func_0204E064 (0-10): error states call +0xC or WlComm_DefaultOnError; connected: WlComm_SendMemberEvents, WlComm_HandleMemberEventPackets, vt+0x7C
+arm9 0204703C WlComm_CloseEntry          # 0x021A81A0 +8 = 0; mode 0: WM_SetEntry(WlComm_OnCloseEntry, FALSE), other results than 0/2 -> OS_Terminate; mode 1: +8 = 1
+arm9 02047090 WlComm_OnCloseEntry        # WM_SetEntry callback: result +2 == 0 -> 0x021A81A0 +8 = 1, else OS_Terminate
+arm9 020470B8 WlComm_IsEntryClosed       # 0x021A81A0 +8 (set by WlComm_CloseEntry / WlComm_OnCloseEntry); AvatarTradeWl callers
+arm9 020470C8 WlComm_Create              # (mode, unused, arg): deletes the old [0x021BF238] (vt+0x14, vt+4); mode 0: 0x188 bytes + func_02049D60, else 0x48C + WlChildComm_Construct; 0x021A81A0 = mode, +4 = arg
+arm9 020471E0 WlComm_AllocFreeCallback   # (unused, size, ptr): ptr NULL -> Mem_AllocAligned(size, 0x20), else Mem_Free(ptr), 0; passed to func_0204BC48 by WlChildComm_Start and func_02049F4C
+arm9 0204721C WlComm_VBlankTransfer      # vtable 0x020BB98C +0x10 (VBlank_Handler): when vt+0x38 / members: sends the send-list head (func_0204EDEC/func_0204E958), copies other aids' data (func_0204E938) into recv buffers + List_Insert
+arm9 02047588 List_Remove                # (list, iterator pair, &value): List_EraseRange of every node whose value (+8) equals *value
+arm9 0204764C WlComm_GetMyAid            # vtable 0x020BB98C +0x4C: tail call func_0204EB24; WifiComm_GetMyAid counterpart (DWC_GetMyAID)
+arm9 02047658 WlComm_HasOtherMembers     # vtable 0x020BB98C +0x40: vt+0x54 member mask != 1
+arm9 02047678 WlComm_GetMemberMask       # vtable 0x020BB98C +0x54: func_0204E054(), or'd with func_0204C7AC(0) when 0x021A81A0+4 == 1 and func_0204C79C() not 0/5 (BoardLink_GetCommPlayerMask)
+arm9 020476C8 WlComm_IsReady             # vtable 0x020BB98C +0x38: func_0204E064() == 5
+arm9 020476E0 WlComm_QueueSend           # vtable 0x020BB98C +0x2C: (aid): slot +0x15C byte 0 = aid, buffer state 1, header high half = aid, List_Insert into the send list +0x150 with IME off; 0 without a slot
+arm9 020477A4 WlComm_HandleMemberEventPackets  # type 2 packets in the 4 recv lists: +8 == 0 -> func_0204EB54/func_0204EBB4 (by mode), +8 == 1 -> func_0204EB84/func_0204EBE4, with aid +0xC and func_0204EB34(+0x10); List_Remove
+arm9 020478C0 WlComm_PostMemberEvent     # (comm, aid, flag): parent only: flag 1 -> +0x170 = 1, +0x174 = aid (AvatarTradeWl_OnCommHook5C); 0 -> +0x178 = 1, +0x17C = aid, +0x17E = mask without aid (OnCommMemberLost callers)
+arm9 02047970 WlComm_IsMemberEventPending  # (comm, unused, flag): +0x170 when flag, else +0x178; AvatarTradeWl_ProcessLostMembers
+arm9 02047980 WlComm_SendMemberEvents    # parent: for +0x170 / +0x178 pending events, type 2 packets (+8 = 0 / 1, +0xC = aid, +0x10 = func_0204E054()) via vt+0x18 / vt+0x2C
+arm9 02047B24 WlComm_GetSendBuffer       # vtable 0x020BB98C +0x18: send list count < 10: first free of the 10 slots (+0x24 + i*8), +0x15C = slot, returns the buffer; else 0
+arm9 02047B8C List_Construct             # List_InitEmpty; called with +0x8C by Ov02Model_Load / Ov01Model_Load and by WlComm/WifiComm
+arm9 02047BA0 List_Destruct              # List_EraseRange over every node (as Ov02List_Destruct); Ov02Model_Free / Ov01Model_Free
+arm9 02047BDC List_Insert                # (&out, list, &pos, &value): Mem_AllocRounded(0xC) node (printf + abort "Memory allocation failure" at 0x020BBA0C), value at +8, linked before pos, count += 1
+arm9 02047CB0 List_InitEmpty             # count +0 = 0, sentinel +4 next/prev point to itself (as Ov02List_InitEmpty)
+arm9 02047CF4 WlComm_CanQueueSend        # vtable 0x020BB98C +0x28: send list count +0x150 < 10
+arm9 02047D08 WlComm_IsSendQueueEmpty    # vtable 0x020BB98C +0x6C: send list count +0x150 == 0
+arm9 02047D1C WlComm_PopRecvType3        # vtable 0x020BB98C +0x20: (aid): head of recv list +0x120 + aid*0xC with u16 type 3 -> List_Remove, buffer freed, returns its +8; else 0
+arm9 02047D9C WlComm_PushRecv            # vtable 0x020BB98C +0x24: (aid, buffer): state 2, List_Insert at the end of recv list +0x120 + aid*0xC
+arm9 02047DF0 WlComm_PopRecv             # vtable 0x020BB98C +0x1C: (aid): head of recv list aid unless u16 type 2/3 -> List_Remove, buffer state cleared, returned; else 0
+arm9 02047E70 WlComm_HasRecvFromAllMembers  # vtable 0x020BB98C +0x34: every member of vt+0x50 except vt+0x4C has a non-empty recv list
+arm9 02047EF0 WlComm_GetMemberAids       # vtable 0x020BB98C +0x50: (comm, &list) -> count: aids 0-3 set in vt+0x54 written to 0x0219CEA8
+arm9 02047F48 WlComm_IsWifi              # vtable 0x020BB98C +0x48: returns 0 (the Wi-Fi vtable 0x020BF0B0 returns 1; ItemTrade_IsWifiComm)
+arm9 02047F50 WlComm_HasFourMembers      # vtable 0x020BB98C +0x44: bits 0-3 all set in vt+0x54
+arm9 02047FAC WlComm_SetHook5C           # vtable 0x020BB98C +0x5C: (comm, callback) to func_0204EB44 (mode 0) or func_0204EBA4 (AvatarTradeWl_OnCommHook5C)
+arm9 02047FD8 WlComm_SetMemberLostCallback  # vtable 0x020BB98C +0x60: (comm, callback) to func_0204EB74 (mode 0) or func_0204EBD4 (ItemTrade_OnCommMemberLost etc.)
+arm9 02048004 WlComm_SetErrorCallback    # vtable 0x020BB98C +0x64: +0xC = callback, used by WlComm_UpdateBase
+arm9 0204800C ListIter_Construct         # (it, node): *it = node, returns it; called by List_InitEmpty (as Ov01ListIter_Construct)
+arm9 0204804C WlChildComm_Construct      # WlComm_Construct, vtable 0x020BBFEC, clears 0xC0 bytes at 0x021A8280; WlComm_Create mode 1 (0x48C bytes)
+arm9 02048080 WlChildComm_Destruct       # vtable 0x020BBFEC[0]: Mem_Free(0x021A8240+0xC), WlComm_DestructBase
+arm9 020480C8 WlChildComm_Delete         # vtable 0x020BBFEC[1]: as WlChildComm_Destruct, then Mem_FreeThunk(this)
+arm9 0204826C WlChildComm_Start          # vtable 0x020BBFEC +8: WlComm_StartBase; arg 1 needs boot type 0x027FFC40 == 2 (else OS_Terminate), func_0204BC48(5, func_020471A0, WlComm_AllocFreeCallback); 32 x 0x18 entries at +0x180
+arm9 02035D80 BoardMap_UpdateMapObj      # (map obj 0x0219CEAC): BoardMapObj_Update(+0x3C); caller SceneBoard_Update (MapNN_Update path)
+arm9 02035E9C BoardData_Get1C0           # board data 0x021BA624 +0x1C0; BoardMapObj_GetBankSteps picks table +0x28 (non-zero) or +0x2C with it
+arm9 02035EAC BoardData_Is1C0Zero        # BoardData_Get1C0() == 0; caller AiRoute_SearchThread
+arm9 02035F84 BoardMapObj_DefaultVt08    # bx lr; base vtable 0x020BD7B4 +0x08 (kept by the map vtables)
+arm9 0203606C BoardMapObj_DefaultVt04    # bx lr; base vtable 0x020BD7B4 +0x04 (kept by the map vtables)
+arm9 020360B8 BoardMapObj_DefaultSetTint # bx lr; base vtable 0x020BD7B4 +0x00, overridden by MapNN_SetTint (BoardMap_SetLightColor)
+arm9 02000C30 NitroMain                  # entry referenced by _start: OS_Init, OS_InitTick, OS_InitAlarm, FX_Init, GX_Init, Gfx3D_Init, RTC_Init, Font_Init, Mem_InitHeap, File_Init, Snd_Init, Scene_Reset ...
+arm9 02000E7C MTX_Scale22_               # [B] fx_mtx22.c asm body (stmia {x}; str y,[+8]; stmia {0,0}); thumb, between MTX_Identity22_ and MTX_Identity33_; ChanceCardObj_SetScale, SpriteObj_SetAffineScale
+arm9 02002AD8 FX_Atan2                   # [B] fx_atan.c: (y, x) octant constants 6434/3217/12868/9651, FX_Div >> 5 into the atan table 0x020B3370
+arm9 02002E38 FX_Init                    # [B] fx.c: bx lr (asserts only; pokediamond FX_Init is bx lr); called by NitroMain after OS_InitAlarm and ov03 main_initGame; just before gx.c GX_Init
+arm9 02004C9C G3i_PerspectiveW_          # [B] g3_util.c: FX_Div(cos, sin), scaleW 0x1000 check, 0x04000290 divider, load -> 0x04000440, mtx fields zeroed as in pokediamond GX_g3_util.s; Gfx3D_Init, Camera_LoadPerspectiveAndLookAt
+arm9 02004E6C G3i_OrthoW_                # [B] g3_util.c: FX_InvAsync(r - l) first, load -> 0x04000440, FX_GetDivResultFx64c/_ll_sdiv sequence; precedes G3i_LookAt_ (Gfx_LookAt)
+arm9 020202A8 CTRDGi_CallbackForSetPhi   # [B] ctrdg_proc.c: clears the lock word 0x020D2440+4; last PXI callback registered by CTRDG_Init, after CTRDG_TerminateForPulledOut
+arm9 02020684 MATH_Checksum16Update      # [B] checksum.c: odd-address byte, 0x20000-byte blocks, u16 sum folded, byte swap, added to *context; after MATH_CalcCRC32; caller Backup_Checksum
+arm9 02061930 NNSi_G3dFuncSbc_ENVMAP     # [B] sbc.c: rs flag 0x200/1, TGEN bits 0xC0000000 -> 0x80000000 (normal), MTX_MODE 3; follows NNSi_G3dFuncSbc_POSSCALE
+arm9 02061C44 NNSi_G3dFuncSbc_PRJMAP     # [B] sbc.c: NNS_G3dGetCurrentMtx, STORE 0x1E, TGEN -> 0xC0000000 (vertex); follows ENVMAP
+arm9 020666C8 AllocTexVram_              # [B] gfd_TexVramMan.c: returns 0 (error key); stored in NNS_GfdDefaultFuncAllocTexVram 0x020BF9AC
+arm9 020666D0 FreeTexVram_               # [B] gfd_TexVramMan.c: returns -1; 0x020BF9B0
+arm9 020666D8 AllocPlttVram_             # [B] gfd_PlttVramMan.c: returns 0 (error key); stored in NNS_GfdDefaultFuncAllocPlttVram 0x020BF9B4
+arm9 020666E0 FreePlttVram_              # [B] gfd_PlttVramMan.c: returns -1; 0x020BF9B8
+arm9 0206B14C ghiFreeLock                # [B] ghttpCommon.c: empty (non-WIN32); called by ghttpCleanup right after ghiUnlock; next to ghiLock/ghiUnlock
+arm9 0206B43C ghttpCleanup               # [B] ghttpMain.c: ghiLock, refcount -1, ghiCleanupConnections, DWCi_GsFree(proxy address) and NULL, ghiUnlock, ghiFreeLock
+arm9 0206B5AC gpSendBuddyMessageA        # [B] gp.c: simulation +0x108, "The connection has already been disconnected." / "Invalid message.", gpiSendBuddyMessage(conn, profile, 1, msg)
+arm9 0206B640 gpSetStatusA               # [B] gp.c: backslash -> slash copies (strzcpy 0x100), compare with +0x214/+0x218/+0x318, gpiAppendStringToBuffer/IntToBuffer to +0x1F4
+arm9 0206B874 gpDeleteBuddy              # [B] gp.c: disconnected check string, gpiDeleteBuddy
+arm9 0206B8E8 gpIsBuddy                  # [B] gp.c: gpiGetProfile and profile +8 (buddyStatus) -> 1
+arm9 0206BB1C gpGetNumBuddies            # [B] gp.c: simulation -> *n = 0, else *n = +0x430
+arm9 0206BC38 gpAuthBuddyRequest         # [B] gp.c: disconnected check string, gpiAuthBuddyRequest
+arm9 0206BE24 gpSetInfosA                # [B] gp.c: disconnected check string, gpiSetInfos
+arm9 0206BE90 gpGetInfo                  # [B] gp.c: "No callback.", simulation -> callback with a zeroed arg, gpiGetInfo
+arm9 0206C080 gpConnectUniqueNickA       # [B] gp.c: uniquenick/password non-empty, "No callback.", gpiConnect with "" strings (0x020BFC1C)
+arm9 0206C1A4 gpSetCallback              # [B] gp.c: index 0-5 else "Invalid func.", +0x1A4/+0x1A8 + index*8 = callback/param
+arm9 0206C20C gpProcess                  # [B] gp.c: simulation check, gpiProcess(conn, 0)
+arm9 0206C258 gpDestroy                  # [B] gp.c: NULL checks, gpiDestroy
+arm9 0206C288 gpInitialize               # [B] gp.c: __GSIACResult (0x021C7800) == 1 and connection, gpiInitialize
+arm9 02071C70 gpiIsValidDate             # [B] gpiInfo.c: all zero -> 1, negatives -> 0, month jump table 0-12; called twice by gpiIntToDate
+arm9 020736D4 gpiCanFreeProfile          # [B] gpiProfile.c: profile && !+0xC && !+8 && !+0x18 && !+0x10; callers gpDenyBuddyRequest, gpiDeleteBuddy, gpiAuthBuddyRequest
+arm9 02075CD8 gpiInitSearchData          # [B] gpiSearch.c: DWCi_GsMalloc, "Out of memory." errors, memset, 4096-byte output buffer; caller gpiProfileSearch
+arm9 02078A3C gt2CreateSocket            # [B] gt2Main.c: forwards the 5 arguments to gti2CreateSocket; caller DWCi_GT2Startup

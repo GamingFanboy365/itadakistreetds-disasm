@@ -106,7 +106,7 @@ EtcItadakiPanel_Draw: @ 0x02202644
 	ldr r1, [r4, #0x50]
 	add r0, r4, #0x48
 	mov r3, #0x44000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	ldr r1, [r4, #0x64]
 	mov r0, #1
 	str r1, [sp]
@@ -154,7 +154,7 @@ EtcItadakiPanel_Draw: @ 0x02202644
 	ldr r1, [r4, #0x50]
 	ldrsh r2, [r4, #0x56]
 	mov r3, #0x25000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	ldr r1, [r4, #0x64]
 	mov r0, #1
 	str r1, [sp]
@@ -809,7 +809,7 @@ MisePanel_BuildSprites: @ 0x022030BC
 	mov r1, #1
 	bl SpriteMark_Push
 	mov r0, #1
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	cmp r4, #1
 	mov fp, r0
 	cmpne r4, #2
@@ -983,7 +983,7 @@ MisePanel_BuildSprites: @ 0x022030BC
 	str r4, [r5, #0x48]
 	bl SpriteMark_SetActive
 	mov r0, fp
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov00_data_022033F8
@@ -1775,7 +1775,7 @@ EtcLevelPanel_Draw: @ 0x02203DE8
 	ldr r1, [r5, #0x40]
 	add r0, r5, #0x38
 	add r3, r3, #0x58000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	ldr r1, [r5, #0x54]
 	mov r0, #1
 	str r1, [sp]
@@ -1795,7 +1795,7 @@ EtcLevelPanel_Draw: @ 0x02203DE8
 	ldr r1, [r5, #0x68]
 	add r0, r5, #0x60
 	add r3, r3, #0x58000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	ldr r0, [r5, #0x1c]
 	cmp r0, #0
 	addeq sp, sp, #0xc
@@ -3718,7 +3718,7 @@ EtcKabukaPanel_Draw: @ 0x02205774
 	ldr r1, [sl, #0x6c]
 	add r0, sl, #0x64
 	mov r3, #0x3c000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	add r0, r5, #0xc000
 	str r0, [sp]
 	mov r0, #0x11000
@@ -3729,7 +3729,7 @@ EtcKabukaPanel_Draw: @ 0x02205774
 	ldr r1, [sl, #0x80]
 	add r0, sl, #0x78
 	mov r3, #0x86000
-	bl func_02053C1C
+	bl SpriteArray_DrawRow
 	mov r4, #0xa000
 	ldr fp, ov00_data_02205994
 	mov sb, #0
@@ -5371,7 +5371,7 @@ BoardLink_OnCommPlayerEvent: @ 0x02206D98
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	pop {r3, r4, r5, pc}
 	.global ov00_data_02206E24
 ov00_data_02206E24: @ 0x02206E24

@@ -8493,7 +8493,7 @@ WlBoardStart_OnCommMemberLost: @ 0x02234A60
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r2, #0
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	pop {r3, pc}
 	.global ov01_data_02234A84
 ov01_data_02234A84: @ 0x02234A84

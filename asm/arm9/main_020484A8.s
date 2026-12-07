@@ -337,7 +337,7 @@ func_02048854: @ 0x02048854
 	bl Comm_DisconnectErrorScreen
 .L_02048884:
 	mov r0, r4
-	bl func_02046ED8
+	bl WlComm_UpdateBase
 	pop {r4, pc}
 	.global data_02048890
 data_02048890: @ 0x02048890
@@ -1211,7 +1211,7 @@ func_020493B4: @ 0x020493B4
 	str r2, [r1]
 	bl func_0204EC14
 	mov r0, r4
-	bl func_02046CCC
+	bl WlComm_StartBase
 	ldr r0, data_020493F4
 	ldr r1, [r0, #4]
 	cmp r1, #3
@@ -1926,7 +1926,7 @@ data_02049D5C: @ 0x02049D5C
 func_02049D60: @ 0x02049D60
 	push {r4, lr}
 	mov r4, r0
-	bl func_020467C4
+	bl WlComm_Construct
 	ldr r1, data_02049D7C
 	mov r0, r4
 	str r1, [r4]
@@ -1939,7 +1939,7 @@ data_02049D7C: @ 0x02049D7C
 func_02049D80: @ 0x02049D80
 	push {r4, lr}
 	mov r4, r0
-	bl func_02046B30
+	bl WlComm_DestructBase
 	mov r0, r4
 	pop {r4, pc}
 
@@ -1947,7 +1947,7 @@ func_02049D80: @ 0x02049D80
 func_02049D94: @ 0x02049D94
 	push {r4, lr}
 	mov r4, r0
-	bl func_02046B30
+	bl WlComm_DestructBase
 	mov r0, r4
 	bl Mem_FreeThunk
 	mov r0, r4
@@ -1957,7 +1957,7 @@ func_02049D94: @ 0x02049D94
 func_02049DB0: @ 0x02049DB0
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_02046CCC
+	bl WlComm_StartBase
 	mov r4, r0
 	ldr r0, data_02049E08
 	mov r2, #0
@@ -1993,7 +1993,7 @@ func_02049E14: @ 0x02049E14
 	bx ip
 	.global data_02049E1C
 data_02049E1C: @ 0x02049E1C
-	.word func_02046ED8
+	.word WlComm_UpdateBase
 
 	arm_func_start func_02049E20
 func_02049E20: @ 0x02049E20
@@ -2169,7 +2169,7 @@ data_0204A034: @ 0x0204A034
 	.word func_020471A0
 	.global data_0204A038
 data_0204A038: @ 0x0204A038
-	.word func_020471E0
+	.word WlComm_AllocFreeCallback
 
 	arm_func_start func_0204A03C
 func_0204A03C: @ 0x0204A03C
@@ -2190,7 +2190,7 @@ func_0204A03C: @ 0x0204A03C
 	popeq {r4, pc}
 	and r1, r4, #0xff
 	mov r2, #1
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	pop {r4, pc}
 	.global data_0204A084
 data_0204A084: @ 0x0204A084
@@ -2215,7 +2215,7 @@ func_0204A08C: @ 0x0204A08C
 	popeq {r4, pc}
 	and r1, r4, #0xff
 	mov r2, #0
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	pop {r4, pc}
 	.global data_0204A0CC
 data_0204A0CC: @ 0x0204A0CC
@@ -2319,7 +2319,7 @@ func_0204A1BC: @ 0x0204A1BC
 	ldr r1, data_0204A1F0
 	mov r2, #2
 	str r2, [r1]
-	bl func_02046CCC
+	bl WlComm_StartBase
 	mov r0, #0
 	bl func_0204EC14
 	mov r0, #0

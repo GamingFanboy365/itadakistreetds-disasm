@@ -624,7 +624,7 @@ data_02000930: @ 0x02000930
 	.word func_01FF8000
 	.global data_02000934
 data_02000934: @ 0x02000934
-	.word func_02000C30
+	.word NitroMain
 	.global data_02000938
 data_02000938: @ 0x02000938
 	.word 0xFFFF0000
@@ -874,14 +874,14 @@ OSi_ReferSymbol: @ 0x02000B60
 	.word 0x5D4C5353
 	.word 0x00000000
 
-	arm_func_start func_02000C30
-func_02000C30: @ 0x02000C30
+	arm_func_start NitroMain
+NitroMain: @ 0x02000C30
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bl func_0200885C
 	bl OS_Init
 	bl OS_InitTick
 	bl OS_InitAlarm
-	bl func_02002E38
+	bl FX_Init
 	ldr r0, data_02000E24
 	mov r1, #0
 	str r1, [r0]
@@ -1065,8 +1065,8 @@ MTX_Identity22_: @ 0x02000E64
 	stm r0!, {r1, r2}
 	bx lr
 
-	thumb_func_start func_02000E7C
-func_02000E7C: @ 0x02000E7C
+	thumb_func_start MTX_Scale22_
+MTX_Scale22_: @ 0x02000E7C
 	stm r0!, {r1}
 	movs r1, #0
 	str r2, [r0, #8]
@@ -3093,8 +3093,8 @@ FX_CosFx64c: @ 0x02002A44
 data_02002AD4: @ 0x02002AD4
 	.word 0x45F306DD
 
-	arm_func_start func_02002AD8
-func_02002AD8: @ 0x02002AD8
+	arm_func_start FX_Atan2
+FX_Atan2: @ 0x02002AD8
 	push {r4, lr}
 	cmp r0, #0
 	ble .L_02002B6C
@@ -3365,8 +3365,8 @@ FX_Atan2Idx: @ 0x02002C90
 data_02002E34: @ 0x02002E34
 	.word 0x020B3474
 
-	arm_func_start func_02002E38
-func_02002E38: @ 0x02002E38
+	arm_func_start FX_Init
+FX_Init: @ 0x02002E38
 	bx lr
 
 	arm_func_start GX_Init
@@ -6186,8 +6186,8 @@ GXi_NopClearFifo128_: @ 0x02004C08
 	stm r0, {r1, r2, r3, ip}
 	bx lr
 
-	arm_func_start func_02004C9C
-func_02004C9C: @ 0x02004C9C
+	arm_func_start G3i_PerspectiveW_
+G3i_PerspectiveW_: @ 0x02004C9C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r4, r0
 	mov r0, r1
@@ -6312,8 +6312,8 @@ func_02004C9C: @ 0x02004C9C
 data_02004E68: @ 0x02004E68
 	.word 0x04000290
 
-	arm_func_start func_02004E6C
-func_02004E6C: @ 0x02004E6C
+	arm_func_start G3i_OrthoW_
+G3i_OrthoW_: @ 0x02004E6C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	str r2, [sp, #8]

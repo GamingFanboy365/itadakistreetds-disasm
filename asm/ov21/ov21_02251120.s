@@ -5293,7 +5293,7 @@ AmidaPlayer_MoveAlongPath: @ 0x02255560
 	bl _ffix
 	mov r1, r0
 	mov r0, r4
-	bl func_02002AD8
+	bl FX_Atan2
 	mov r4, r0
 	bl FX_CosFx64c
 	lsl r2, r1, #0xe

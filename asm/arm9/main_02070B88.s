@@ -1301,7 +1301,7 @@ gpiIntToDate: @ 0x02071BC0
 	mov r1, r6
 	mov r2, r5
 	mov r8, r3
-	bl func_02071C70
+	bl gpiIsValidDate
 	cmp r0, #0
 	bne .L_02071C18
 	ldr r0, data_02071C64
@@ -1313,7 +1313,7 @@ gpiIntToDate: @ 0x02071BC0
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
-	bl func_02071C70
+	bl gpiIsValidDate
 	cmp r0, #0
 	strne r7, [sb]
 	ldrne r0, [sp, #0x20]
@@ -1341,8 +1341,8 @@ data_02071C68: @ 0x02071C68
 data_02071C6C: @ 0x02071C6C
 	.word 0x020C095C
 
-	arm_func_start func_02071C70
-func_02071C70: @ 0x02071C70
+	arm_func_start gpiIsValidDate
+gpiIsValidDate: @ 0x02071C70
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -3270,7 +3270,7 @@ gpiProcessPeerInitiatingConnection: @ 0x02073370
 	mov r1, #0
 	str r1, [r0, #0x18]
 	ldr r0, [sp, #0x14]
-	bl func_020736D4
+	bl gpiCanFreeProfile
 	cmp r0, #0
 	beq .L_02073534
 	ldr r1, [sp, #0x14]
@@ -3416,8 +3416,8 @@ data_020736CC: @ 0x020736CC
 data_020736D0: @ 0x020736D0
 	.word 0x020C0A44
 
-	arm_func_start func_020736D4
-func_020736D4: @ 0x020736D4
+	arm_func_start gpiCanFreeProfile
+gpiCanFreeProfile: @ 0x020736D4
 	cmp r0, #0
 	beq .L_02073710
 	ldr r1, [r0, #0xc]
@@ -6084,7 +6084,7 @@ gpiProfileSearch: @ 0x02075A58
 	add r1, sp, #4
 	mov r0, sb
 	mov r2, #1
-	bl func_02075CD8
+	bl gpiInitSearchData
 	cmp r0, #0
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, r8, sb, pc}
@@ -6212,8 +6212,8 @@ gpiStartSearch: @ 0x02075C44
 	add sp, sp, #0x14
 	pop {r4, r5, pc}
 
-	arm_func_start func_02075CD8
-func_02075CD8: @ 0x02075CD8
+	arm_func_start gpiInitSearchData
+gpiInitSearchData: @ 0x02075CD8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -9815,8 +9815,8 @@ gt2CloseSocket: @ 0x02078A24
 	bl gti2CloseSocket
 	pop {r4, pc}
 
-	arm_func_start func_02078A3C
-func_02078A3C: @ 0x02078A3C
+	arm_func_start gt2CreateSocket
+gt2CreateSocket: @ 0x02078A3C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr ip, [sp, #8]

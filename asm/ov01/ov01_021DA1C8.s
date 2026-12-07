@@ -4738,7 +4738,7 @@ AvatarTradeWl_OnCommHook5C: @ 0x021DDFC4
 	mov r0, r6
 	and r1, r4, #0xff
 	mov r2, #1
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.global ov01_data_021DE030
@@ -4782,7 +4782,7 @@ AvatarTradeWl_ProcessLostMembers: @ 0x021DE048
 	ldr sb, [r0]
 	mov r2, #0
 	mov r0, sb
-	bl func_02047970
+	bl WlComm_IsMemberEventPending
 	cmp r0, #0
 	bne .L_021DE46C
 	mov r0, sb
@@ -4847,7 +4847,7 @@ AvatarTradeWl_ProcessLostMembers: @ 0x021DE048
 	tst r1, r0, lsl r8
 	bne .L_021DE21C
 	mov r0, sb
-	bl func_020470B8
+	bl WlComm_IsEntryClosed
 	cmp r0, #0
 	bne .L_021DE21C
 	mov r0, #0x1c
@@ -4879,7 +4879,7 @@ AvatarTradeWl_ProcessLostMembers: @ 0x021DE048
 	add r0, sp, #0x2c
 	add r3, sp, #0x34
 	str r4, [sp, #0x30]
-	bl func_02047BDC
+	bl List_Insert
 .L_021DE21C:
 	mov r0, sb
 	ldr r1, [r0]
@@ -4935,7 +4935,7 @@ AvatarTradeWl_ProcessLostMembers: @ 0x021DE048
 	mov r0, sb
 	and r1, r8, #0xff
 	mov r2, #0
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	ldr r1, ov01_data_021DE4B4
 	and r2, r8, #0xff
 	ldrh r0, [r1]
@@ -5033,7 +5033,7 @@ AvatarTradeWl_ProcessLostMembers: @ 0x021DE048
 	ldrh r1, [r2]
 	ldr r1, [sp]
 	strh r1, [r2]
-	bl func_020470B8
+	bl WlComm_IsEntryClosed
 	cmp r0, #0
 	bne .L_021DE46C
 	ldr r1, ov01_data_021DE4E0
@@ -5813,7 +5813,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	bl Comm_ConfirmCardExchangeMembers
 	bl AvatarTradeWl_IdleStoppedActors
 	mov r0, r4
-	bl func_020470B8
+	bl WlComm_IsEntryClosed
 	cmp r0, #0
 	beq .L_021E0894
 	ldr r0, ov01_data_021DF998
@@ -6803,7 +6803,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	cmp r0, #0
 	beq .L_021E0894
 	mov r0, r4
-	bl func_0204703C
+	bl WlComm_CloseEntry
 	mov sb, #0
 	ldr r7, ov01_data_021DF9F0
 	add r6, sp, #0x80
@@ -6888,7 +6888,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	b .L_021E0894
 .L_021DFBC4:
 	mov r0, r4
-	bl func_020470B8
+	bl WlComm_IsEntryClosed
 	cmp r0, #0
 	beq .L_021E0894
 	mov r0, #0x29
@@ -7320,7 +7320,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	add r2, sp, #0x48
 	add r3, sp, #0x70
 	str r4, [sp, #0x48]
-	bl func_02047BDC
+	bl List_Insert
 .L_021E0230:
 	add sl, sl, #1
 .L_021E0234:
@@ -7387,7 +7387,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	add r2, sp, #0x40
 	add r0, sp, #0x3c
 	add r3, sp, #0x6c
-	bl func_02047BDC
+	bl List_Insert
 	mov r0, #0x12
 	bl AvatarTradeWl_SetState
 	b .L_021E0894
@@ -7637,7 +7637,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r0, #1
 	mov r1, #5
 	mov r2, #2
-	bl func_020470C8
+	bl WlComm_Create
 	ldr r0, ov01_data_021DF97C
 	ldr r0, [r0]
 	ldr r1, [r0]
@@ -7705,7 +7705,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r0, #1
 	mov r1, #5
 	mov r2, #2
-	bl func_020470C8
+	bl WlComm_Create
 	ldr r0, ov01_data_021DF97C
 	ldr r0, [r0]
 	ldr r1, [r0]
@@ -8807,7 +8807,7 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 	mov r0, r5
 	ldr r8, [r8, #4]
 	ldm r4, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq .L_021E15C0
@@ -9803,7 +9803,7 @@ SceneAvatarTradeWl_LoadSubGfx: @ 0x021E1FE4
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_021E22AC:
 	mov r0, r4
-	bl func_020470B8
+	bl WlComm_IsEntryClosed
 	cmp r0, #0
 	ldrne sl, [r4, #4]
 	bne .L_021E22D4

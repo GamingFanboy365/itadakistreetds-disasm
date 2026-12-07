@@ -7468,7 +7468,7 @@ FreePlay_OnCommMemberLost: @ 0x02201968
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	pop {r3, r4, r5, pc}
 	.global ov01_data_022019AC
 ov01_data_022019AC: @ 0x022019AC

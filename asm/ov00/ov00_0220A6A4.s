@@ -5008,7 +5008,7 @@ AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	ldrsh r0, [r0, #0xbe]
 	str r0, [sp, #0x14]
 	ldr r0, ov00_data_0220EE5C
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	str r0, [sp]
 	mvn r0, #0
 	str r0, [sp, #4]
@@ -5116,7 +5116,7 @@ AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	ldr r0, ov00_data_0220EE5C
 	add r1, r1, #0x100
 	ldrsh r4, [r1, #0xbe]
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	str r0, [sp]
 	mvn r0, #0
 	str r0, [sp, #4]

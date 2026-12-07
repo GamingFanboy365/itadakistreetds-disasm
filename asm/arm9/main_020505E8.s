@@ -218,7 +218,7 @@ BoardMapObj_SearchShopPaymentAbove: @ 0x020508B4
 	ldr r8, [sp, #0x40]
 	ldr r7, [sp, #0x44]
 	ldr r4, [sp, #0x48]
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	mov fp, r0
 	ldr r0, [sp, #0xc]
 	mvn r1, #0
@@ -330,7 +330,7 @@ BoardMapObj_GetBankSteps: @ 0x02050A58
 	cmp r2, #0
 	bge .L_02050A78
 	ldr r0, data_02050A90
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	mov r2, r0
 .L_02050A78:
 	cmp r2, #0
@@ -352,7 +352,7 @@ BoardMapObj_GetStepsToType: @ 0x02050A94
 	cmp r3, #0
 	bge .L_02050AB8
 	ldr r0, data_02050AD4
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	mov r3, r0
 .L_02050AB8:
 	cmp r3, #0
@@ -374,7 +374,7 @@ BoardMapObj_GetSquareByte8Flag: @ 0x02050AD8
 	cmp r2, #0
 	bge .L_02050AF8
 	ldr r0, data_02050B1C
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	mov r2, r0
 .L_02050AF8:
 	cmp r2, #0
@@ -3791,7 +3791,7 @@ TextSprite_InitString: @ 0x02053360
 	add r2, sp, #0
 	add r3, sp, #4
 	mov r0, r4
-	bl func_02053A20
+	bl TextSprite_SelectCell
 	strh r0, [r5, #0xc]
 	mov r0, r4
 	mov r1, #1
@@ -3801,7 +3801,7 @@ TextSprite_InitString: @ 0x02053360
 	bl Sprite_InitFromKnce
 	ldr r1, [sp, #4]
 	mov r0, r5
-	bl func_02053BC8
+	bl TextSprite_AllocVram
 	ldr r1, [r5, #8]
 	str r0, [r1, #0x2c]
 	add sp, sp, #8
@@ -3927,7 +3927,7 @@ TextSprite_InitValue: @ 0x02053430
 	add r2, sp, #0
 	add r3, sp, #4
 	mov r0, r7
-	bl func_02053A20
+	bl TextSprite_SelectCell
 	strh r0, [r4, #0xc]
 .L_020535C0:
 	mov r0, r7
@@ -3938,7 +3938,7 @@ TextSprite_InitValue: @ 0x02053430
 	bl Sprite_InitFromKnce
 	ldr r1, [sp, #4]
 	mov r0, r4
-	bl func_02053BC8
+	bl TextSprite_AllocVram
 	ldr r1, [r4, #8]
 	str r0, [r1, #0x2c]
 	add sp, sp, #8
@@ -3954,7 +3954,7 @@ TextSprite_SetString: @ 0x020535F8
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_020539A8
+	bl TextSprite_IsDrawEnabled
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r3, r4, r5, r6, pc}
@@ -4060,7 +4060,7 @@ TextSprite_SetValue: @ 0x02053774
 	mov r5, r0
 	mov r6, r1
 	mov r4, r2
-	bl func_020539A8
+	bl TextSprite_IsDrawEnabled
 	cmp r0, #0
 	addeq sp, sp, #0x2c
 	popeq {r3, r4, r5, r6, pc}
@@ -4068,7 +4068,7 @@ TextSprite_SetValue: @ 0x02053774
 	mov r0, r5
 	mov r1, r4
 	mov r3, r6
-	bl func_02053D1C
+	bl TextSprite_ClampValue
 	ldrsh r2, [r5, #0xe]
 	ldr r1, [r5, #4]
 	mov r4, r0
@@ -4179,7 +4179,7 @@ TextSprite_SetValue: @ 0x02053774
 	ldr r1, [r5, #8]
 	mov r0, r5
 	mov r3, r4
-	bl func_02053C88
+	bl TextSprite_SetDigitCells
 	add sp, sp, #0x2c
 	pop {r3, r4, r5, r6, pc}
 .L_02053930:
@@ -4219,8 +4219,8 @@ data_020539A0: @ 0x020539A0
 data_020539A4: @ 0x020539A4
 	.word 0x020BED6A
 
-	arm_func_start func_020539A8
-func_020539A8: @ 0x020539A8
+	arm_func_start TextSprite_IsDrawEnabled
+TextSprite_IsDrawEnabled: @ 0x020539A8
 	ldr r1, data_02053A04
 	ldr r1, [r1]
 	cmp r1, #3
@@ -4257,8 +4257,8 @@ func_020539A8: @ 0x020539A8
 data_02053A04: @ 0x02053A04
 	.word 0x021BA1F0
 
-	arm_func_start func_02053A08
-func_02053A08: @ 0x02053A08
+	arm_func_start TextSprite_SetSkipEngines
+TextSprite_SetSkipEngines: @ 0x02053A08
 	ldr r1, data_02053A1C
 	ldr r2, [r1]
 	str r0, [r1]
@@ -4268,8 +4268,8 @@ func_02053A08: @ 0x02053A08
 data_02053A1C: @ 0x02053A1C
 	.word 0x021BA1F0
 
-	arm_func_start func_02053A20
-func_02053A20: @ 0x02053A20
+	arm_func_start TextSprite_SelectCell
+TextSprite_SelectCell: @ 0x02053A20
 	mov ip, #0
 	str ip, [r2]
 	cmp r1, #0x20
@@ -4403,8 +4403,8 @@ func_02053A20: @ 0x02053A20
 data_02053BC4: @ 0x02053BC4
 	.word 0x021BA1F0
 
-	arm_func_start func_02053BC8
-func_02053BC8: @ 0x02053BC8
+	arm_func_start TextSprite_AllocVram
+TextSprite_AllocVram: @ 0x02053BC8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, [r6]
@@ -4412,7 +4412,7 @@ func_02053BC8: @ 0x02053BC8
 	bl SpritePool_AllocVram
 	mov r4, r0
 	mov r0, r6
-	bl func_020539A8
+	bl TextSprite_IsDrawEnabled
 	cmp r0, #0
 	beq .L_02053C14
 	ldr r0, [r6]
@@ -4428,8 +4428,8 @@ func_02053BC8: @ 0x02053BC8
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02053C1C
-func_02053C1C: @ 0x02053C1C
+	arm_func_start SpriteArray_DrawRow
+SpriteArray_DrawRow: @ 0x02053C1C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r7, [sp, #0x28]
 	mov sb, r2
@@ -4459,8 +4459,8 @@ func_02053C1C: @ 0x02053C1C
 	blt .L_02053C48
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_02053C88
-func_02053C88: @ 0x02053C88
+	arm_func_start TextSprite_SetDigitCells
+TextSprite_SetDigitCells: @ 0x02053C88
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 	mov sl, r1
@@ -4504,8 +4504,8 @@ func_02053C88: @ 0x02053C88
 	add sp, sp, #0x20
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_02053D1C
-func_02053D1C: @ 0x02053D1C
+	arm_func_start TextSprite_ClampValue
+TextSprite_ClampValue: @ 0x02053D1C
 	push {r3, r4, r5, lr}
 	mov r4, r2
 	tst r3, #0x200
@@ -4539,8 +4539,8 @@ func_02053D1C: @ 0x02053D1C
 	mov r0, r5
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02053D90
-func_02053D90: @ 0x02053D90
+	arm_func_start WifiData_Construct
+WifiData_Construct: @ 0x02053D90
 	push {r4, lr}
 	mov r4, r0
 	ldr r3, data_02053DF0
@@ -4569,8 +4569,8 @@ func_02053D90: @ 0x02053D90
 data_02053DF0: @ 0x02053DF0
 	.word 0x020BEDAC
 
-	arm_func_start func_02053DF4
-func_02053DF4: @ 0x02053DF4
+	arm_func_start WifiData_Destruct
+WifiData_Destruct: @ 0x02053DF4
 	push {r4, lr}
 	ldr r1, data_02053E60
 	mov r4, r0
@@ -4605,8 +4605,8 @@ func_02053DF4: @ 0x02053DF4
 data_02053E60: @ 0x02053E60
 	.word 0x020BEDAC
 
-	arm_func_start func_02053E64
-func_02053E64: @ 0x02053E64
+	arm_func_start WifiData_Delete
+WifiData_Delete: @ 0x02053E64
 	push {r4, lr}
 	ldr r1, data_02053ED8
 	mov r4, r0
@@ -4643,8 +4643,8 @@ func_02053E64: @ 0x02053E64
 data_02053ED8: @ 0x02053ED8
 	.word 0x020BEDAC
 
-	arm_func_start func_02053EDC
-func_02053EDC: @ 0x02053EDC
+	arm_func_start FriendRecordsBlockOp_DeletingDestruct
+FriendRecordsBlockOp_DeletingDestruct: @ 0x02053EDC
 	push {r4, lr}
 	ldr r1, data_02053F1C
 	mov r4, r0
@@ -4666,8 +4666,8 @@ func_02053EDC: @ 0x02053EDC
 data_02053F1C: @ 0x02053F1C
 	.word 0x020BED7C
 
-	arm_func_start func_02053F20
-func_02053F20: @ 0x02053F20
+	arm_func_start FriendListBlockOp_DeletingDestruct
+FriendListBlockOp_DeletingDestruct: @ 0x02053F20
 	push {r4, lr}
 	ldr r1, data_02053F60
 	mov r4, r0
@@ -4689,8 +4689,8 @@ func_02053F20: @ 0x02053F20
 data_02053F60: @ 0x02053F60
 	.word 0x020BED8C
 
-	arm_func_start func_02053F64
-func_02053F64: @ 0x02053F64
+	arm_func_start UserBlockOp_DeletingDestruct
+UserBlockOp_DeletingDestruct: @ 0x02053F64
 	push {r4, lr}
 	ldr r1, data_02053FA4
 	mov r4, r0
@@ -4712,8 +4712,8 @@ func_02053F64: @ 0x02053F64
 data_02053FA4: @ 0x02053FA4
 	.word 0x020BED9C
 
-	arm_func_start func_02053FA8
-func_02053FA8: @ 0x02053FA8
+	arm_func_start WifiData_ClearFriendStatus
+WifiData_ClearFriendStatus: @ 0x02053FA8
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1c8
@@ -4726,8 +4726,8 @@ func_02053FA8: @ 0x02053FA8
 	bl MI_CpuFill8
 	pop {r4, pc}
 
-	arm_func_start func_02053FD4
-func_02053FD4: @ 0x02053FD4
+	arm_func_start WifiData_Clear
+WifiData_Clear: @ 0x02053FD4
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #4
@@ -5859,7 +5859,7 @@ CasinoWin_DrawText: @ 0x02054C9C
 	sub r1, r7, r1, lsl #6
 	asr r2, r2, #0x10
 	mov r3, #1
-	bl func_020550A0
+	bl CasinoWin_SetMarker4A
 	b .L_02054DDC
 .L_02054DD4:
 	cmp r2, #0
@@ -5992,7 +5992,7 @@ CasinoWin_TypeStep: @ 0x02054EA8
 	mov r0, sl
 	mov r2, #9
 	mov r3, #1
-	bl func_020550A0
+	bl CasinoWin_SetMarker4A
 	b .L_02054FC0
 .L_02054FA4:
 	ldr r0, [sl, #0x174]
@@ -6073,8 +6073,8 @@ data_02055098: @ 0x02055098
 data_0205509C: @ 0x0205509C
 	.word 0x020BEDB8
 
-	arm_func_start func_020550A0
-func_020550A0: @ 0x020550A0
+	arm_func_start CasinoWin_SetMarker4A
+CasinoWin_SetMarker4A: @ 0x020550A0
 	str r1, [r0, #0x17c]
 	add r1, r0, #0x100
 	strh r2, [r1, #0x80]
@@ -8404,8 +8404,8 @@ Avatar_GetPartPlttAddr: @ 0x02056F80
 data_02056F9C: @ 0x02056F9C
 	.word 0x020B924C
 
-	arm_func_start func_02056FA0
-func_02056FA0: @ 0x02056FA0
+	arm_func_start WifiComm_SetState
+WifiComm_SetState: @ 0x02056FA0
 	ldr r1, data_02056FBC
 	ldr r2, [r1]
 	ldr r1, [r2, #0x1c]
@@ -8417,16 +8417,16 @@ func_02056FA0: @ 0x02056FA0
 data_02056FBC: @ 0x02056FBC
 	.word 0x021BF238
 
-	arm_func_start func_02056FC0
-func_02056FC0: @ 0x02056FC0
+	arm_func_start WifiComm_DefaultOnError
+WifiComm_DefaultOnError: @ 0x02056FC0
 	ldr ip, data_02056FC8
 	bx ip
 	.global data_02056FC8
 data_02056FC8: @ 0x02056FC8
 	.word Comm_DisconnectErrorScreen
 
-	arm_func_start func_02056FCC
-func_02056FCC: @ 0x02056FCC
+	arm_func_start WifiComm_HandleDwcError
+WifiComm_HandleDwcError: @ 0x02056FCC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	add r0, sp, #4
@@ -8479,7 +8479,7 @@ func_02056FCC: @ 0x02056FCC
 	bl func_0208BD28
 	bl DWC_CleanupInetAsync
 	mov r0, #0xa
-	bl func_02056FA0
+	bl WifiComm_SetState
 	mov r0, #0
 	str r0, [r5, #0xe18]
 .L_02057074:
@@ -8497,7 +8497,7 @@ func_02056FCC: @ 0x02056FCC
 .L_020570A0:
 	ldr r3, [sp, #4]
 	mov r1, r4
-	bl func_02056FC0
+	bl WifiComm_DefaultOnError
 .L_020570AC:
 	mov r0, #1
 	add sp, sp, #8
@@ -8506,8 +8506,8 @@ func_02056FCC: @ 0x02056FCC
 data_020570B8: @ 0x020570B8
 	.word 0x021BF238
 
-	arm_func_start func_020570BC
-func_020570BC: @ 0x020570BC
+	arm_func_start WifiComm_DwcAlloc
+WifiComm_DwcAlloc: @ 0x020570BC
 	ldr ip, data_020570CC
 	mov r0, r1
 	rsb r1, r2, #0
@@ -8516,8 +8516,8 @@ func_020570BC: @ 0x020570BC
 data_020570CC: @ 0x020570CC
 	.word Mem_AllocAligned
 
-	arm_func_start func_020570D0
-func_020570D0: @ 0x020570D0
+	arm_func_start WifiComm_DwcFree
+WifiComm_DwcFree: @ 0x020570D0
 	push {r3, lr}
 	cmp r1, #0
 	popeq {r3, pc}
@@ -8525,8 +8525,8 @@ func_020570D0: @ 0x020570D0
 	bl Mem_Free
 	pop {r3, pc}
 
-	arm_func_start func_020570E8
-func_020570E8: @ 0x020570E8
+	arm_func_start WifiComm_Construct
+WifiComm_Construct: @ 0x020570E8
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr r2, data_020571C4
@@ -8546,7 +8546,7 @@ func_020570E8: @ 0x020570E8
 	bl func_0202F728
 	add r0, r4, #0x29c
 	add r0, r0, #0x1000
-	bl func_02047B8C
+	bl List_Construct
 	mov r1, #0
 	mov r2, r1
 .L_02057140:
@@ -8597,13 +8597,13 @@ data_020571CC: @ 0x020571CC
 	.word 0x020BF0B0
 	.global data_020571D0
 data_020571D0: @ 0x020571D0
-	.word func_0204679C
+	.word List_ArrayDtor
 	.global data_020571D4
 data_020571D4: @ 0x020571D4
-	.word func_020467B0
+	.word List_ArrayCtor
 
-	arm_func_start func_020571D8
-func_020571D8: @ 0x020571D8
+	arm_func_start WifiComm_Destruct
+WifiComm_Destruct: @ 0x020571D8
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r1, data_020572E8
 	mov sb, r0
@@ -8670,7 +8670,7 @@ func_020571D8: @ 0x020571D8
 	blo .L_02057278
 	add r0, sb, #0x29c
 	add r0, r0, #0x1000
-	bl func_02047BA0
+	bl List_Destruct
 	add r0, sb, #0x26c
 	ldr r3, data_020572EC
 	add r0, r0, #0x1000
@@ -8684,10 +8684,10 @@ data_020572E8: @ 0x020572E8
 	.word 0x020BF0B0
 	.global data_020572EC
 data_020572EC: @ 0x020572EC
-	.word func_0204679C
+	.word List_ArrayDtor
 
-	arm_func_start func_020572F0
-func_020572F0: @ 0x020572F0
+	arm_func_start WifiComm_Delete
+WifiComm_Delete: @ 0x020572F0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r1, data_02057408
 	mov sb, r0
@@ -8754,7 +8754,7 @@ func_020572F0: @ 0x020572F0
 	blo .L_02057390
 	add r0, sb, #0x29c
 	add r0, r0, #0x1000
-	bl func_02047BA0
+	bl List_Destruct
 	add r0, sb, #0x26c
 	ldr r3, data_0205740C
 	add r0, r0, #0x1000
@@ -8770,10 +8770,10 @@ data_02057408: @ 0x02057408
 	.word 0x020BF0B0
 	.global data_0205740C
 data_0205740C: @ 0x0205740C
-	.word func_0204679C
+	.word List_ArrayDtor
 
-	arm_func_start func_02057410
-func_02057410: @ 0x02057410
+	arm_func_start WifiComm_InitDwc
+WifiComm_InitDwc: @ 0x02057410
 	push {r3, r4, r5, lr}
 	mov r0, #0x700
 	mov r1, #0x20
@@ -8796,17 +8796,17 @@ func_02057410: @ 0x02057410
 	pop {r3, r4, r5, pc}
 	.global data_0205745C
 data_0205745C: @ 0x0205745C
-	.word func_020570BC
+	.word WifiComm_DwcAlloc
 	.global data_02057460
 data_02057460: @ 0x02057460
-	.word func_020570D0
+	.word WifiComm_DwcFree
 
-	arm_func_start func_02057464
-func_02057464: @ 0x02057464
+	arm_func_start WifiComm_Start
+WifiComm_Start: @ 0x02057464
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov sl, r0
-	bl func_02057410
+	bl WifiComm_InitDwc
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	moveq r0, #0
@@ -8955,11 +8955,11 @@ data_02057684: @ 0x02057684
 data_02057688: @ 0x02057688
 	.word 0x021BA624
 
-	arm_func_start func_0205768C
-func_0205768C: @ 0x0205768C
+	arm_func_start WifiComm_Update
+WifiComm_Update: @ 0x0205768C
 	push {r4, lr}
 	mov r4, r0
-	bl func_02056FCC
+	bl WifiComm_HandleDwcError
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, pc}
@@ -9000,15 +9000,15 @@ func_0205768C: @ 0x0205768C
 	b .L_02057778
 .L_020576F0:
 	mov r0, r4
-	bl func_02057824
+	bl WifiComm_StartConnectInet
 	b .L_0205778C
 .L_020576FC:
 	mov r0, r4
-	bl func_02057854
+	bl WifiComm_PollConnectInet
 	b .L_0205778C
 .L_02057708:
 	mov r0, r4
-	bl func_02057900
+	bl WifiComm_StartLogin
 	b .L_0205778C
 .L_02057714:
 	mov r0, r4
@@ -9016,39 +9016,39 @@ func_0205768C: @ 0x0205768C
 	b .L_0205778C
 .L_02057720:
 	mov r0, r4
-	bl func_02057AC4
+	bl WifiComm_StartUpdateServers
 	b .L_0205778C
 .L_0205772C:
 	mov r0, r4
-	bl func_02057C18
+	bl WifiComm_StartMatching
 	b .L_0205778C
 .L_02057738:
 	mov r0, r4
-	bl func_02058098
+	bl WifiComm_SetupTransport
 	b .L_0205778C
 .L_02057744:
 	bl DWC_ProcessFriendsMatch
 	b .L_0205778C
 .L_0205774C:
 	mov r0, r4
-	bl func_02058150
+	bl WifiComm_StartCleanupInet
 	b .L_0205778C
 .L_02057758:
 	mov r0, r4
 	mov r1, #0
-	bl func_020581B8
+	bl WifiComm_StopMatching
 	b .L_0205778C
 .L_02057768:
 	mov r0, r4
 	mov r1, #1
-	bl func_020581B8
+	bl WifiComm_StopMatching
 	b .L_0205778C
 .L_02057778:
 	mov r1, #0
 	ldr r3, data_020577F0
 	mov r2, r1
 	mov r0, #2
-	bl func_02056FC0
+	bl WifiComm_DefaultOnError
 .L_0205778C:
 	mov r0, r4
 	bl func_02058908
@@ -9066,10 +9066,10 @@ func_0205768C: @ 0x0205768C
 	ldr r3, data_020577F4
 	mov r2, r1
 	mov r0, #2
-	bl func_02056FC0
+	bl WifiComm_DefaultOnError
 .L_020577D0:
 	mov r0, r4
-	bl func_02058460
+	bl WifiComm_SendQueued
 	mov r0, r4
 	bl func_02058308
 	mov r0, r4
@@ -9084,16 +9084,16 @@ data_020577F0: @ 0x020577F0
 data_020577F4: @ 0x020577F4
 	.word 0x000186A1
 
-	arm_func_start func_020577F8
-func_020577F8: @ 0x020577F8
+	arm_func_start WifiComm_IsReady
+WifiComm_IsReady: @ 0x020577F8
 	ldr r0, [r0, #0xe18]
 	cmp r0, #4
 	movge r0, #1
 	movlt r0, #0
 	bx lr
 
-	arm_func_start func_0205780C
-func_0205780C: @ 0x0205780C
+	arm_func_start WifiComm_ClearCommActiveBit
+WifiComm_ClearCommActiveBit: @ 0x0205780C
 	ldr r0, data_02057820
 	ldr r1, [r0]
 	bic r1, r1, #2
@@ -9103,8 +9103,8 @@ func_0205780C: @ 0x0205780C
 data_02057820: @ 0x02057820
 	.word 0x021BA624
 
-	arm_func_start func_02057824
-func_02057824: @ 0x02057824
+	arm_func_start WifiComm_StartConnectInet
+WifiComm_StartConnectInet: @ 0x02057824
 	push {r3, lr}
 	mov r1, #1
 	mov r2, r1
@@ -9115,11 +9115,11 @@ func_02057824: @ 0x02057824
 	bl func_0208A2B0
 	bl DWC_ConnectInetAsync
 	mov r0, #2
-	bl func_02056FA0
+	bl WifiComm_SetState
 	pop {r3, pc}
 
-	arm_func_start func_02057854
-func_02057854: @ 0x02057854
+	arm_func_start WifiComm_PollConnectInet
+WifiComm_PollConnectInet: @ 0x02057854
 	push {r3, lr}
 	bl func_0208A11C
 	bl func_0208A1B0
@@ -9129,14 +9129,14 @@ func_02057854: @ 0x02057854
 	cmp r0, #4
 	popne {r3, pc}
 	mov r0, #3
-	bl func_02056FA0
+	bl WifiComm_SetState
 	pop {r3, pc}
 .L_02057880:
 	bl func_0208A050
 	pop {r3, pc}
 
-	arm_func_start func_02057888
-func_02057888: @ 0x02057888
+	arm_func_start WifiComm_OnLogin
+WifiComm_OnLogin: @ 0x02057888
 	push {r3, r4, r5, lr}
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
@@ -9164,7 +9164,7 @@ func_02057888: @ 0x02057888
 	str r1, [r0, #0x2c8]
 .L_020578E4:
 	mov r0, #4
-	bl func_02056FA0
+	bl WifiComm_SetState
 	mov r0, #2
 	str r0, [r4, #0xe18]
 	pop {r3, r4, r5, pc}
@@ -9175,8 +9175,8 @@ data_020578F8: @ 0x020578F8
 data_020578FC: @ 0x020578FC
 	.word 0x021BF238
 
-	arm_func_start func_02057900
-func_02057900: @ 0x02057900
+	arm_func_start WifiComm_StartLogin
+WifiComm_StartLogin: @ 0x02057900
 	stmdb sp!, {lr}
 	sub sp, sp, #0x14
 	ldr r1, data_02057974
@@ -9203,7 +9203,7 @@ func_02057900: @ 0x02057900
 	addeq sp, sp, #0x14
 	ldmeq sp!, {pc}
 	mov r0, #6
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #0x14
 	ldm sp!, {pc}
 	.global data_02057974
@@ -9223,18 +9223,18 @@ data_02057984: @ 0x02057984
 	.word 0x020BF090
 	.global data_02057988
 data_02057988: @ 0x02057988
-	.word func_02057888
+	.word WifiComm_OnLogin
 
 	arm_func_start func_0205798C
 func_0205798C: @ 0x0205798C
 	push {r3, lr}
 	bl func_0208A374
 	mov r0, #5
-	bl func_02056FA0
+	bl WifiComm_SetState
 	pop {r3, pc}
 
-	arm_func_start func_020579A0
-func_020579A0: @ 0x020579A0
+	arm_func_start WifiComm_OnFriendStatus
+WifiComm_OnFriendStatus: @ 0x020579A0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	ldr r4, data_02057A14
@@ -9268,8 +9268,8 @@ func_020579A0: @ 0x020579A0
 data_02057A14: @ 0x02057A14
 	.word 0x021BDDD4
 
-	arm_func_start func_02057A18
-func_02057A18: @ 0x02057A18
+	arm_func_start WifiComm_OnUpdateServers
+WifiComm_OnUpdateServers: @ 0x02057A18
 	cmp r0, #0
 	bxne lr
 	ldr r0, data_02057A3C
@@ -9283,8 +9283,8 @@ func_02057A18: @ 0x02057A18
 data_02057A3C: @ 0x02057A3C
 	.word 0x021BF238
 
-	arm_func_start func_02057A40
-func_02057A40: @ 0x02057A40
+	arm_func_start WifiComm_OnDeleteFriend
+WifiComm_OnDeleteFriend: @ 0x02057A40
 	push {r4, lr}
 	ldr r3, data_02057ABC
 	mov r2, #0x70
@@ -9325,8 +9325,8 @@ data_02057ABC: @ 0x02057ABC
 func_02057AC0: @ 0x02057AC0
 	bx lr
 
-	arm_func_start func_02057AC4
-func_02057AC4: @ 0x02057AC4
+	arm_func_start WifiComm_StartUpdateServers
+WifiComm_StartUpdateServers: @ 0x02057AC4
 	stmdb sp!, {lr}
 	sub sp, sp, #0x1c
 	ldr r0, data_02057B44
@@ -9356,7 +9356,7 @@ func_02057AC4: @ 0x02057AC4
 	addeq sp, sp, #0x1c
 	ldmeq sp!, {pc}
 	mov r0, #6
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #0x1c
 	ldm sp!, {pc}
 	.global data_02057B44
@@ -9364,19 +9364,19 @@ data_02057B44: @ 0x02057B44
 	.word func_02057AC0
 	.global data_02057B48
 data_02057B48: @ 0x02057B48
-	.word func_02057A40
+	.word WifiComm_OnDeleteFriend
 	.global data_02057B4C
 data_02057B4C: @ 0x02057B4C
-	.word func_020579A0
+	.word WifiComm_OnFriendStatus
 	.global data_02057B50
 data_02057B50: @ 0x02057B50
-	.word func_02057A18
+	.word WifiComm_OnUpdateServers
 	.global data_02057B54
 data_02057B54: @ 0x02057B54
 	.word 0x021BBC94
 
-	arm_func_start func_02057B58
-func_02057B58: @ 0x02057B58
+	arm_func_start WifiComm_OnMatched
+WifiComm_OnMatched: @ 0x02057B58
 	push {r3, r4, r5, lr}
 	movs r4, r0
 	mov r5, r3
@@ -9397,25 +9397,25 @@ func_02057B58: @ 0x02057B58
 	cmp r0, #4
 	blt .L_02057BAC
 	mov r0, #6
-	bl func_02056FA0
+	bl WifiComm_SetState
 	pop {r3, r4, r5, pc}
 .L_02057BAC:
 	mov r0, r4
-	bl func_02058098
+	bl WifiComm_SetupTransport
 	pop {r3, r4, r5, pc}
 .L_02057BB8:
 	cmp r2, #0
 	cmpeq r5, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, #9
-	bl func_02056FA0
+	bl WifiComm_SetState
 	cmp r5, #0
 	popne {r3, r4, r5, pc}
 	ldr r3, data_02057BF0
 	mov r1, r4
 	mov r0, #2
 	mov r2, #0
-	bl func_02056FC0
+	bl WifiComm_DefaultOnError
 	pop {r3, r4, r5, pc}
 	.global data_02057BEC
 data_02057BEC: @ 0x02057BEC
@@ -9424,8 +9424,8 @@ data_02057BEC: @ 0x02057BEC
 data_02057BF0: @ 0x02057BF0
 	.word 0x000186A1
 
-	arm_func_start func_02057BF4
-func_02057BF4: @ 0x02057BF4
+	arm_func_start WifiComm_OnNewClient
+WifiComm_OnNewClient: @ 0x02057BF4
 	push {r3, lr}
 	ldr r1, data_02057C14
 	ldr r1, [r1]
@@ -9438,8 +9438,8 @@ func_02057BF4: @ 0x02057BF4
 data_02057C14: @ 0x02057C14
 	.word 0x021BF238
 
-	arm_func_start func_02057C18
-func_02057C18: @ 0x02057C18
+	arm_func_start WifiComm_StartMatching
+WifiComm_StartMatching: @ 0x02057C18
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -9458,7 +9458,7 @@ func_02057C18: @ 0x02057C18
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
 	mov r0, r4
-	bl func_02058098
+	bl WifiComm_SetupTransport
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_02057C6C:
@@ -9470,22 +9470,22 @@ func_02057C18: @ 0x02057C18
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
 	mov r0, #6
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global data_02057C98
 data_02057C98: @ 0x02057C98
-	.word func_02057B58
+	.word WifiComm_OnMatched
 	.global data_02057C9C
 data_02057C9C: @ 0x02057C9C
-	.word func_02057BF4
+	.word WifiComm_OnNewClient
 
-	arm_func_start func_02057CA0
-func_02057CA0: @ 0x02057CA0
+	arm_func_start WifiComm_OnUserSend
+WifiComm_OnUserSend: @ 0x02057CA0
 	bx lr
 
-	arm_func_start func_02057CA4
-func_02057CA4: @ 0x02057CA4
+	arm_func_start WifiComm_OnUserRecv
+WifiComm_OnUserRecv: @ 0x02057CA4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	ldr r4, [r1, #4]
@@ -9552,14 +9552,14 @@ func_02057CA4: @ 0x02057CA4
 	add r3, sp, #8
 	str ip, [sp, #4]
 	str r5, [sp, #8]
-	bl func_02047BDC
+	bl List_Insert
 	b .L_02057DAC
 .L_02057D90:
 	bic r2, r2, #0x3f00
 	orr r2, r2, #0x300
 	mov r0, #0xe
 	str r2, [r1, #4]
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_02057DAC:
@@ -9570,7 +9570,7 @@ func_02057CA4: @ 0x02057CA4
 	movs r1, r0
 	bne .L_02057DD4
 	mov r0, #0xe
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_02057DD4:
@@ -9596,8 +9596,8 @@ func_02057CA4: @ 0x02057CA4
 data_02057E14: @ 0x02057E14
 	.word 0x021BF238
 
-	arm_func_start func_02057E18
-func_02057E18: @ 0x02057E18
+	arm_func_start WifiComm_QueueSend
+WifiComm_QueueSend: @ 0x02057E18
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r5, r0
@@ -9621,7 +9621,7 @@ func_02057E18: @ 0x02057E18
 	add r2, sp, #4
 	add r3, ip, #0x1000
 	str lr, [sp, #4]
-	bl func_02047BDC
+	bl List_Insert
 	mov r3, r6
 	ldrh r0, [r3]
 	add r1, r5, #0x1000
@@ -9635,8 +9635,8 @@ func_02057E18: @ 0x02057E18
 data_02057E9C: @ 0x02057E9C
 	.word 0x04000208
 
-	arm_func_start func_02057EA0
-func_02057EA0: @ 0x02057EA0
+	arm_func_start WifiComm_AllocSendBuffer
+WifiComm_AllocSendBuffer: @ 0x02057EA0
 	push {r4, lr}
 	ldr r1, [r0]
 	mov r4, r0
@@ -9683,8 +9683,8 @@ func_02057EA0: @ 0x02057EA0
 	moveq r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_02057F44
-func_02057F44: @ 0x02057F44
+	arm_func_start WifiComm_HasOtherMembers
+WifiComm_HasOtherMembers: @ 0x02057F44
 	push {r3, lr}
 	bl func_0208B4A0
 	and r0, r0, #0xff
@@ -9693,8 +9693,8 @@ func_02057F44: @ 0x02057F44
 	movls r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_02057F60
-func_02057F60: @ 0x02057F60
+	arm_func_start WifiComm_IsParent
+WifiComm_IsParent: @ 0x02057F60
 	push {r3, lr}
 	ldr r1, [r0]
 	ldr r1, [r1, #0x4c]
@@ -9704,16 +9704,16 @@ func_02057F60: @ 0x02057F60
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_02057F80
-func_02057F80: @ 0x02057F80
+	arm_func_start WifiComm_GetMyAid
+WifiComm_GetMyAid: @ 0x02057F80
 	ldr ip, data_02057F88
 	bx ip
 	.global data_02057F88
 data_02057F88: @ 0x02057F88
 	.word DWC_GetMyAID
 
-	arm_func_start func_02057F8C
-func_02057F8C: @ 0x02057F8C
+	arm_func_start WifiComm_OnConnectionClosed
+WifiComm_OnConnectionClosed: @ 0x02057F8C
 	push {r3, r4, r5, lr}
 	ldr r4, data_02058090
 	mov r5, r3
@@ -9740,7 +9740,7 @@ func_02057F8C: @ 0x02057F8C
 	pop {r3, r4, r5, pc}
 .L_02057FEC:
 	mov r2, ip
-	bl func_02056FC0
+	bl WifiComm_DefaultOnError
 	pop {r3, r4, r5, pc}
 .L_02057FF8:
 	mov r0, r4
@@ -9757,7 +9757,7 @@ func_02057F8C: @ 0x02057F8C
 	popne {r3, r4, r5, pc}
 	mov r0, r4
 	mov r1, #1
-	bl func_0205826C
+	bl WifiComm_SetOwnStatus
 	pop {r3, r4, r5, pc}
 .L_02058038:
 	ldr r1, [r1, #0x3c]
@@ -9791,15 +9791,15 @@ data_02058090: @ 0x02058090
 data_02058094: @ 0x02058094
 	.word 0x000186A1
 
-	arm_func_start func_02058098
-func_02058098: @ 0x02058098
+	arm_func_start WifiComm_SetupTransport
+WifiComm_SetupTransport: @ 0x02058098
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldr r0, [r8, #0xe18]
 	cmp r0, #4
 	blt .L_020580B8
 	mov r0, #6
-	bl func_02056FA0
+	bl WifiComm_SetState
 	pop {r4, r5, r6, r7, r8, pc}
 .L_020580B8:
 	ldr r7, data_02058138
@@ -9832,7 +9832,7 @@ func_02058098: @ 0x02058098
 	ldr r0, data_0205814C
 	bl DWC_SetUserRecvTimeoutCallback
 	mov r0, #6
-	bl func_02056FA0
+	bl WifiComm_SetState
 	mov r0, #4
 	str r0, [r8, #0xe18]
 	pop {r4, r5, r6, r7, r8, pc}
@@ -9844,19 +9844,19 @@ data_0205813C: @ 0x0205813C
 	.word 0x00003A98
 	.global data_02058140
 data_02058140: @ 0x02058140
-	.word func_02057CA0
+	.word WifiComm_OnUserSend
 	.global data_02058144
 data_02058144: @ 0x02058144
-	.word func_02057CA4
+	.word WifiComm_OnUserRecv
 	.global data_02058148
 data_02058148: @ 0x02058148
-	.word func_02057F8C
+	.word WifiComm_OnConnectionClosed
 	.global data_0205814C
 data_0205814C: @ 0x0205814C
-	.word func_020582B8
+	.word WifiComm_OnRecvTimeout
 
-	arm_func_start func_02058150
-func_02058150: @ 0x02058150
+	arm_func_start WifiComm_StartCleanupInet
+WifiComm_StartCleanupInet: @ 0x02058150
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xe18]
@@ -9870,13 +9870,13 @@ func_02058150: @ 0x02058150
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, #0xb
-	bl func_02056FA0
+	bl WifiComm_SetState
 	mov r0, #0
 	str r0, [r4, #0xe18]
 	pop {r4, pc}
 
-	arm_func_start func_02058190
-func_02058190: @ 0x02058190
+	arm_func_start WifiComm_OnStopMatching
+WifiComm_OnStopMatching: @ 0x02058190
 	ldr r0, data_020581B0
 	ldr ip, data_020581B4
 	ldr r0, [r0]
@@ -9890,10 +9890,10 @@ data_020581B0: @ 0x020581B0
 	.word 0x021BF238
 	.global data_020581B4
 data_020581B4: @ 0x020581B4
-	.word func_0205826C
+	.word WifiComm_SetOwnStatus
 
-	arm_func_start func_020581B8
-func_020581B8: @ 0x020581B8
+	arm_func_start WifiComm_StopMatching
+WifiComm_StopMatching: @ 0x020581B8
 	push {r3, lr}
 	cmp r1, #0
 	addeq r0, r0, #0x1000
@@ -9905,11 +9905,11 @@ func_020581B8: @ 0x020581B8
 	cmp r0, #0
 	popeq {r3, pc}
 	mov r0, #6
-	bl func_02056FA0
+	bl WifiComm_SetState
 	pop {r3, pc}
 	.global data_020581EC
 data_020581EC: @ 0x020581EC
-	.word func_02058190
+	.word WifiComm_OnStopMatching
 
 	arm_func_start func_020581F0
 func_020581F0: @ 0x020581F0
@@ -9929,26 +9929,26 @@ func_020581F0: @ 0x020581F0
 	mov r0, r4
 	mov r1, #1
 	str r2, [r4, #0xe18]
-	bl func_0205826C
+	bl WifiComm_SetOwnStatus
 	mov r0, #1
 	pop {r4, pc}
 .L_0205823C:
-	bl func_02056FCC
+	bl WifiComm_HandleDwcError
 	cmp r0, #0
 	bne .L_02058264
 	mov r2, #3
 	mov r0, r4
 	mov r1, #1
 	str r2, [r4, #0xe18]
-	bl func_0205826C
+	bl WifiComm_SetOwnStatus
 	mov r0, #1
 	pop {r4, pc}
 .L_02058264:
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0205826C
-func_0205826C: @ 0x0205826C
+	arm_func_start WifiComm_SetOwnStatus
+WifiComm_SetOwnStatus: @ 0x0205826C
 	push {r4, lr}
 	sub sp, sp, #0x10
 	add r0, sp, #0
@@ -9961,28 +9961,28 @@ func_0205826C: @ 0x0205826C
 	add sp, sp, #0x10
 	pop {r4, pc}
 
-	arm_func_start func_02058298
-func_02058298: @ 0x02058298
+	arm_func_start WifiComm_SetHook5C
+WifiComm_SetHook5C: @ 0x02058298
 	str r1, [r0, #0xc]
 	bx lr
 
-	arm_func_start func_020582A0
-func_020582A0: @ 0x020582A0
+	arm_func_start WifiComm_SetMemberLostCallback
+WifiComm_SetMemberLostCallback: @ 0x020582A0
 	str r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_020582A8
-func_020582A8: @ 0x020582A8
+	arm_func_start WifiComm_SetErrorCallback
+WifiComm_SetErrorCallback: @ 0x020582A8
 	str r1, [r0, #0x14]
 	bx lr
 
-	arm_func_start func_020582B0
-func_020582B0: @ 0x020582B0
+	arm_func_start WifiComm_SetMatchedCallback
+WifiComm_SetMatchedCallback: @ 0x020582B0
 	str r1, [r0, #0x18]
 	bx lr
 
-	arm_func_start func_020582B8
-func_020582B8: @ 0x020582B8
+	arm_func_start WifiComm_OnRecvTimeout
+WifiComm_OnRecvTimeout: @ 0x020582B8
 	push {r4, lr}
 	ldr r1, data_020582FC
 	mov r4, r0
@@ -10081,7 +10081,7 @@ func_02058308: @ 0x02058308
 	mov r1, r0
 	mov r2, r0
 	and r3, r3, #0xff
-	bl func_02057F8C
+	bl WifiComm_OnConnectionClosed
 .L_0205840C:
 	ldr r1, [r6, #4]
 	add r0, r7, #8
@@ -10091,7 +10091,7 @@ func_02058308: @ 0x02058308
 	str r2, [r6, #4]
 	mov r0, r8
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	add sp, sp, #0x10
 	pop {r4, r5, r6, r7, r8, pc}
 .L_02058438:
@@ -10109,8 +10109,8 @@ func_02058308: @ 0x02058308
 data_0205845C: @ 0x0205845C
 	.word 0x021BF238
 
-	arm_func_start func_02058460
-func_02058460: @ 0x02058460
+	arm_func_start WifiComm_SendQueued
+WifiComm_SendQueued: @ 0x02058460
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x10
 	mov r6, r0
@@ -10166,7 +10166,7 @@ func_02058460: @ 0x02058460
 	str r2, [sp, #0xc]
 	add r0, r0, #0x1000
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r1, [r5, #4]
 	ldr r0, [r1, #4]
 	bic r0, r0, #0x3f00
@@ -10205,7 +10205,7 @@ func_02058460: @ 0x02058460
 	cmp r7, r0
 	beq .L_020585F4
 	mov r0, #0xe
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_020585D0:
@@ -10215,7 +10215,7 @@ func_02058460: @ 0x02058460
 	cmp r0, #0
 	bne .L_020585F4
 	mov r0, #0xe
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L_020585F4:
@@ -10259,7 +10259,7 @@ func_02058460: @ 0x02058460
 	str r2, [sp, #4]
 	add r0, r0, #0x1000
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r1, [r5, #4]
 	ldr r0, [r1, #4]
 	bic r0, r0, #0x3f00

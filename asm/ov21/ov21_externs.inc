@@ -2,8 +2,8 @@
 	.type FX_SinFx64c, %function
 	.set FX_CosFx64c, 0x02002A44
 	.type FX_CosFx64c, %function
-	.set func_02002AD8, 0x02002AD8
-	.type func_02002AD8, %function
+	.set FX_Atan2, 0x02002AD8
+	.type FX_Atan2, %function
 	.set GX_SetGraphicsMode, 0x02003068
 	.type GX_SetGraphicsMode, %function
 	.set GXS_SetGraphicsMode, 0x020030D0

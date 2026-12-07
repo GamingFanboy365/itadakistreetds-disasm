@@ -1970,9 +1970,9 @@ SceneParkWelcome_Init: @ 0x02226424
 	mov r2, #0
 	mov r0, sb
 	strh r2, [r1, #8]
-	bl func_02053FA8
+	bl WifiData_ClearFriendStatus
 	mov r0, sb
-	bl func_02053FD4
+	bl WifiData_Clear
 	ldr r1, ov01_data_02226B4C
 	ldr r0, [sp, #0x2c]
 	ldr r3, [r1]
@@ -3650,9 +3650,9 @@ ov01_data_02227C10: @ 0x02227C10
 	bl MIi_CpuClear32
 	ldr r4, ov01_data_02228360
 	mov r0, r4
-	bl func_02053FA8
+	bl WifiData_ClearFriendStatus
 	mov r0, r4
-	bl func_02053FD4
+	bl WifiData_Clear
 	ldr r1, ov01_data_02227BA8
 	add r0, sp, #0x3c
 	ldr r2, [r1]
@@ -8612,9 +8612,9 @@ Park_CreateSaveDataStep: @ 0x0222BDD0
 	bl MIi_CpuClear32
 	ldr r4, ov01_data_0222C2AC
 	mov r0, r4
-	bl func_02053FA8
+	bl WifiData_ClearFriendStatus
 	mov r0, r4
-	bl func_02053FD4
+	bl WifiData_Clear
 	ldr r1, ov01_data_0222C278
 	mov r2, #0
 	mov r0, r4

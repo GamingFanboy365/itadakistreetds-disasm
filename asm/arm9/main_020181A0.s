@@ -9852,7 +9852,7 @@ data_02020010: @ 0x02020010
 	.word 0x020D2520
 	.global data_02020014
 data_02020014: @ 0x02020014
-	.word func_020202A8
+	.word CTRDGi_CallbackForSetPhi
 
 	arm_func_start CTRDGi_InitModuleInfo
 CTRDGi_InitModuleInfo: @ 0x02020018

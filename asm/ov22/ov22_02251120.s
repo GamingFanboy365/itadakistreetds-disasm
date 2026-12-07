@@ -4107,7 +4107,7 @@ TarotCard_StepMove: @ 0x0225459C
 	bl _ffix
 	mov r1, r0
 	mov r0, r4
-	bl func_02002AD8
+	bl FX_Atan2
 	mov r4, r0
 	bl FX_CosFx64c
 	asr r5, r6, #0x1f

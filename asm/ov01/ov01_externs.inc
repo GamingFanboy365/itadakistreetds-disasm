@@ -1,7 +1,7 @@
 	.set MTX_Identity22_, 0x02000E64
 	.type MTX_Identity22_, %function
-	.thumb_set func_02000E7C, 0x02000E7D
-	.type func_02000E7C, %function
+	.thumb_set MTX_Scale22_, 0x02000E7D
+	.type MTX_Scale22_, %function
 	.set MTX_Identity33_, 0x02000E88
 	.type MTX_Identity33_, %function
 	.thumb_set MTX_RotY33_, 0x02000F89
@@ -66,8 +66,8 @@
 	.type G3X_InitMtxStack, %function
 	.set G3X_SetClearColor, 0x02004AE0
 	.type G3X_SetClearColor, %function
-	.set func_02004E6C, 0x02004E6C
-	.type func_02004E6C, %function
+	.set G3i_OrthoW_, 0x02004E6C
+	.type G3i_OrthoW_, %function
 	.set Gfx_LookAt, 0x02005130
 	.type Gfx_LookAt, %function
 	.set GXS_LoadBGPltt, 0x02005388
@@ -440,24 +440,24 @@
 	.type G3dAnm_Create, %function
 	.set G3dAnm_Free, 0x020466D0
 	.type G3dAnm_Free, %function
-	.set func_0204703C, 0x0204703C
-	.type func_0204703C, %function
-	.set func_020470B8, 0x020470B8
-	.type func_020470B8, %function
-	.set func_020470C8, 0x020470C8
-	.type func_020470C8, %function
-	.set func_02047588, 0x02047588
-	.type func_02047588, %function
-	.set func_020478C0, 0x020478C0
-	.type func_020478C0, %function
-	.set func_02047970, 0x02047970
-	.type func_02047970, %function
-	.set func_02047B8C, 0x02047B8C
-	.type func_02047B8C, %function
-	.set func_02047BA0, 0x02047BA0
-	.type func_02047BA0, %function
-	.set func_02047BDC, 0x02047BDC
-	.type func_02047BDC, %function
+	.set WlComm_CloseEntry, 0x0204703C
+	.type WlComm_CloseEntry, %function
+	.set WlComm_IsEntryClosed, 0x020470B8
+	.type WlComm_IsEntryClosed, %function
+	.set WlComm_Create, 0x020470C8
+	.type WlComm_Create, %function
+	.set List_Remove, 0x02047588
+	.type List_Remove, %function
+	.set WlComm_PostMemberEvent, 0x020478C0
+	.type WlComm_PostMemberEvent, %function
+	.set WlComm_IsMemberEventPending, 0x02047970
+	.type WlComm_IsMemberEventPending, %function
+	.set List_Construct, 0x02047B8C
+	.type List_Construct, %function
+	.set List_Destruct, 0x02047BA0
+	.type List_Destruct, %function
+	.set List_Insert, 0x02047BDC
+	.type List_Insert, %function
 	.set func_0204A21C, 0x0204A21C
 	.type func_0204A21C, %function
 	.set func_0204BDA0, 0x0204BDA0
@@ -574,10 +574,10 @@
 	.type TextSprite_SetString, %function
 	.set TextSprite_SetValue, 0x02053774
 	.type TextSprite_SetValue, %function
-	.set func_02053FA8, 0x02053FA8
-	.type func_02053FA8, %function
-	.set func_02053FD4, 0x02053FD4
-	.type func_02053FD4, %function
+	.set WifiData_ClearFriendStatus, 0x02053FA8
+	.type WifiData_ClearFriendStatus, %function
+	.set WifiData_Clear, 0x02053FD4
+	.type WifiData_Clear, %function
 	.set WifiData_GetOwnFriendCode, 0x02054028
 	.type WifiData_GetOwnFriendCode, %function
 	.set WifiData_AddFriendCode, 0x02054038
@@ -632,14 +632,14 @@
 	.type Avatar_SetItem, %function
 	.set Avatar_SetOther, 0x020560FC
 	.type Avatar_SetOther, %function
-	.set func_020570E8, 0x020570E8
-	.type func_020570E8, %function
-	.set func_02057410, 0x02057410
-	.type func_02057410, %function
+	.set WifiComm_Construct, 0x020570E8
+	.type WifiComm_Construct, %function
+	.set WifiComm_InitDwc, 0x02057410
+	.type WifiComm_InitDwc, %function
 	.set func_020581F0, 0x020581F0
 	.type func_020581F0, %function
-	.set func_020582B0, 0x020582B0
-	.type func_020582B0, %function
+	.set WifiComm_SetMatchedCallback, 0x020582B0
+	.type WifiComm_SetMatchedCallback, %function
 	.set func_020591D4, 0x020591D4
 	.type func_020591D4, %function
 	.set func_02059300, 0x02059300

@@ -2618,7 +2618,7 @@ DWCi_GT2Startup: @ 0x0208B2AC
 	ldr r0, [r2]
 	ldr r2, [r4, #0x14]
 	ldr r3, [r4, #0x18]
-	bl func_02078A3C
+	bl gt2CreateSocket
 	mov r4, r0
 	bl func_0208AE58
 	cmp r0, #0
@@ -2929,7 +2929,7 @@ DWC_ConnectToGameServerAsync: @ 0x0208B648
 	mov r1, r4
 	ldr r0, [r0]
 	add r0, r0, #0x1c
-	bl func_0206B8E8
+	bl gpIsBuddy
 	cmp r0, #0
 	bne .L_0208B6E8
 .L_0208B6E0:
@@ -3276,7 +3276,7 @@ DWC_ProcessFriendsMatch: @ 0x0208BA9C
 	ldr r0, [r0]
 	ldr r1, [r0, #0xa0]
 	add r0, r0, #0x1c
-	bl func_0206C288
+	bl gpInitialize
 	bl func_0208AEFC
 	cmp r0, #0
 	addne sp, sp, #4
@@ -3287,7 +3287,7 @@ DWC_ProcessFriendsMatch: @ 0x0208BA9C
 	ldr r2, data_0208BD10
 	mov r3, r1
 	add r0, r0, #0x1c
-	bl func_0206C1A4
+	bl gpSetCallback
 	bl func_0208AEFC
 	cmp r0, #0
 	addne sp, sp, #4
@@ -3298,7 +3298,7 @@ DWC_ProcessFriendsMatch: @ 0x0208BA9C
 	mov r1, #3
 	add r0, r0, #0x1c
 	mov r3, #0
-	bl func_0206C1A4
+	bl gpSetCallback
 	bl func_0208AEFC
 	cmp r0, #0
 	addne sp, sp, #4
@@ -3309,7 +3309,7 @@ DWC_ProcessFriendsMatch: @ 0x0208BA9C
 	mov r1, #1
 	add r0, r0, #0x1c
 	mov r3, #0
-	bl func_0206C1A4
+	bl gpSetCallback
 	bl func_0208AEFC
 	cmp r0, #0
 	addne sp, sp, #4
@@ -3320,7 +3320,7 @@ DWC_ProcessFriendsMatch: @ 0x0208BA9C
 	mov r1, #2
 	add r0, r0, #0x1c
 	mov r3, #0
-	bl func_0206C1A4
+	bl gpSetCallback
 	bl func_0208AEFC
 	cmp r0, #0
 	addne sp, sp, #4
@@ -3462,36 +3462,36 @@ func_0208BD28: @ 0x0208BD28
 	mov r2, r1
 	mov r3, r1
 	add r0, ip, #0x1c
-	bl func_0206C1A4
+	bl gpSetCallback
 	ldr r0, data_0208BE98
 	mov r2, #0
 	ldr r0, [r0]
 	mov r3, r2
 	add r0, r0, #0x1c
 	mov r1, #3
-	bl func_0206C1A4
+	bl gpSetCallback
 	ldr r0, data_0208BE98
 	mov r2, #0
 	ldr r0, [r0]
 	mov r3, r2
 	add r0, r0, #0x1c
 	mov r1, #1
-	bl func_0206C1A4
+	bl gpSetCallback
 	ldr r0, data_0208BE98
 	mov r2, #0
 	ldr r0, [r0]
 	mov r1, #2
 	add r0, r0, #0x1c
 	mov r3, r2
-	bl func_0206C1A4
+	bl gpSetCallback
 	ldr r0, data_0208BE98
 	ldr r0, [r0]
 	add r0, r0, #0x1c
-	bl func_0206C20C
+	bl gpProcess
 	ldr r0, data_0208BE98
 	ldr r0, [r0]
 	add r0, r0, #0x1c
-	bl func_0206C258
+	bl gpDestroy
 	mov r1, #0
 	ldr r0, data_0208BE98
 	ldr r0, [r0]
@@ -3749,7 +3749,7 @@ DWCi_GPGetInfoCallback: @ 0x0208C150
 	ldr r1, data_0208C2F8
 	add r2, sp, #8
 	mov r0, r5
-	bl func_0206BE24
+	bl gpSetInfosA
 	bl func_0208C8D8
 	cmp r0, #0
 	addne sp, sp, #0x4c
@@ -3765,7 +3765,7 @@ DWCi_GPGetInfoCallback: @ 0x0208C150
 	ldr r1, [r4, #4]
 	mov r0, r5
 	mov r3, r2
-	bl func_0206BE90
+	bl gpGetInfo
 	bl func_0208C8D8
 	add sp, sp, #0x4c
 	cmp r0, #0
@@ -3828,7 +3828,7 @@ DWCi_GPGetInfoCallback: @ 0x0208C150
 	ldr r1, [r4, #4]
 	mov r0, r5
 	mov r3, r2
-	bl func_0206BE90
+	bl gpGetInfo
 	bl func_0208C8D8
 	cmp r0, #0
 	add sp, sp, #0x4c
@@ -4192,7 +4192,7 @@ func_0208C708: @ 0x0208C708
 	ldr r0, [r2]
 	add r1, r2, #0x48
 	add r2, r2, #0x148
-	bl func_0206C080
+	bl gpConnectUniqueNickA
 	bl func_0208C8D8
 	cmp r0, #0
 	ldreq r0, data_0208C7A4
@@ -4278,7 +4278,7 @@ func_0208C7C0: @ 0x0208C7C0
 	str r1, [sp]
 	str r2, [sp, #4]
 	ldr r1, [r4, #4]
-	bl func_0206BE90
+	bl gpGetInfo
 	bl func_0208C8D8
 	add sp, sp, #8
 	cmp r0, #0
@@ -4473,7 +4473,7 @@ DWCi_LoginProcess: @ 0x0208CA44
 	ldr r1, [r0]
 	cmp r1, #0
 	beq .L_0208CAC8
-	bl func_0206C20C
+	bl gpProcess
 .L_0208CAC8:
 	ldr r0, data_0208CB4C
 	ldr r0, [r0]
@@ -4753,7 +4753,7 @@ DWCi_GPGetInfoCallback_RecvBuddyRequest: @ 0x0208CDE0
 	bne .L_0208CF54
 	ldr r1, [sb, #4]
 	mov r0, sl
-	bl func_0206BC38
+	bl gpAuthBuddyRequest
 	ldr r0, [r4]
 	ldr r1, [sb, #4]
 	ldr r0, [r0, #0x18]
@@ -4807,7 +4807,7 @@ DWCi_GPGetInfoCallback_RecvBuddyRequest: @ 0x0208CDE0
 	bne .L_0208CF54
 	mov r0, sl
 	mov r1, r6
-	bl func_0206BC38
+	bl gpAuthBuddyRequest
 	mov fp, r5
 .L_0208CF54:
 	ldr r1, [r4]
@@ -5334,7 +5334,7 @@ DWCi_UpdateFriendReq: @ 0x0208D5EC
 	bne .L_0208D718
 	ldr r0, [r2, #4]
 	add r1, sp, #0x18
-	bl func_0206BB1C
+	bl gpGetNumBuddies
 	bl func_0208D204
 	ldr r0, [sp, #0x18]
 	mov fp, #0
@@ -5384,7 +5384,7 @@ DWCi_UpdateFriendReq: @ 0x0208D5EC
 	ldr r0, [r8]
 	ldr r1, [sp, #0x38]
 	ldr r0, [r0, #4]
-	bl func_0206B874
+	bl gpDeleteBuddy
 	bl func_0208D204
 	ldr r1, [sp, #0x18]
 	ldr r0, [sp, #0x1c]
@@ -5537,7 +5537,7 @@ func_0208D888: @ 0x0208D888
 	str r1, [r4, #8]
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_0206C20C
+	bl gpProcess
 	mov r5, r0
 	bl OS_GetTick
 	ldr r2, data_0208D914
@@ -5648,7 +5648,7 @@ func_0208D9BC: @ 0x0208D9BC
 	mov r3, r4
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_0206B640
+	bl gpSetStatusA
 	pop {r4, r5, r6, pc}
 	.global data_0208DA5C
 data_0208DA5C: @ 0x0208DA5C
@@ -5800,7 +5800,7 @@ func_0208DBF4: @ 0x0208DBF4
 	ldr r1, [r4]
 	mov r0, r5
 	mov r3, r2
-	bl func_0206BE90
+	bl gpGetInfo
 	mov r0, #1
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
@@ -5827,7 +5827,7 @@ func_0208DC54: @ 0x0208DC54
 	str r2, [sp, #4]
 	ldr r1, [r1]
 	mov r3, r2
-	bl func_0206BE90
+	bl gpGetInfo
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global data_0208DC98
@@ -6106,14 +6106,14 @@ DWC_DeleteBuddyFriendData: @ 0x0208DFF0
 	mov r1, r5
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_0206B8E8
+	bl gpIsBuddy
 	cmp r0, #0
 	beq .L_0208E074
 	ldr r0, data_0208E08C
 	mov r1, r5
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_0206B874
+	bl gpDeleteBuddy
 .L_0208E074:
 	mov r0, r4
 	mov r1, #0

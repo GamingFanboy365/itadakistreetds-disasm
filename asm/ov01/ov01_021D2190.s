@@ -4819,7 +4819,7 @@ ItemTrade_OnCommMemberLost: @ 0x021D5FDC
 	ldr r0, [sp, #4]
 	strh r0, [r4]
 	ldr r0, [r3]
-	bl func_020478C0
+	bl WlComm_PostMemberEvent
 	b .L_021D633C
 .L_021D6174:
 	ldr r1, ov01_data_021D63B0

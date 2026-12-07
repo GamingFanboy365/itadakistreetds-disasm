@@ -61,8 +61,8 @@ CTRDG_TerminateForPulledOut: @ 0x02020294
 	bl OS_Terminate
 	pop {r3, pc}
 
-	arm_func_start func_020202A8
-func_020202A8: @ 0x020202A8
+	arm_func_start CTRDGi_CallbackForSetPhi
+CTRDGi_CallbackForSetPhi: @ 0x020202A8
 	ldr r0, data_020202B8
 	mov r1, #0
 	str r1, [r0, #4]
@@ -389,8 +389,8 @@ MATH_CalcCRC32: @ 0x02020658
 	mvn r0, r0
 	pop {r3, pc}
 
-	arm_func_start func_02020684
-func_02020684: @ 0x02020684
+	arm_func_start MATH_Checksum16Update
+MATH_Checksum16Update: @ 0x02020684
 	push {r4, r5, r6, lr}
 	mov r3, #0
 	mov ip, r3

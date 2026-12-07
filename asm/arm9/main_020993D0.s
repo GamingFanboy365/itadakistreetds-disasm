@@ -1313,12 +1313,12 @@ func_0209A29C: @ 0x0209A29C
 	cmp r0, #0
 	beq .L_0209A368
 	mov r0, #2
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	mov r0, #3
 	b .L_0209A374
 .L_0209A368:
 	mov r0, #0
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	mov r0, #0
 .L_0209A374:
 	strb r0, [r6, #1]
@@ -1353,7 +1353,7 @@ func_0209A388: @ 0x0209A388
 	bl Mem_FreeThunk
 .L_0209A3CC:
 	mov r0, #0
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	ldr r1, data_0209A3E8
 	mov r2, #0
 	mov r0, r5
@@ -1490,7 +1490,7 @@ func_0209A3F8: @ 0x0209A3F8
 	mov r0, #2
 	orr r1, r1, #0x10
 	strb r1, [r4, #3]
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	mov r0, r4
 	mov r1, #4
 	bl func_0209AA88
@@ -1608,7 +1608,7 @@ func_0209A3F8: @ 0x0209A3F8
 	ldr r1, data_0209A798
 	mov r0, #0
 	str r0, [r1, #4]
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	pop {r4, pc}
 .L_0209A744:
 	mov r0, #2
@@ -3888,7 +3888,7 @@ func_0209C4E0: @ 0x0209C4E0
 	mov r0, #0
 	str r1, [sp]
 	str r2, [sp, #4]
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	add r8, sl, #0x138
 	ldr r7, data_0209C5F0
 	mov sb, r8
@@ -3954,7 +3954,7 @@ func_0209C4E0: @ 0x0209C4E0
 	cmp r6, #4
 	blt .L_0209C514
 	mov r0, #2
-	bl func_02053A08
+	bl TextSprite_SetSkipEngines
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0209C5F0
@@ -4052,7 +4052,7 @@ func_0209C6A4: @ 0x0209C6A4
 	add r0, sp, #0
 	mov r1, r8
 	mov r2, sb
-	blx func_02000E7C
+	blx MTX_Scale22_
 	ldr r1, [sp, #0x30]
 	ldr r0, data_0209C768
 	cmp r1, r0

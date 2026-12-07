@@ -1,7 +1,7 @@
 	.set MTX_Identity22_, 0x02000E64
 	.type MTX_Identity22_, %function
-	.thumb_set func_02000E7C, 0x02000E7D
-	.type func_02000E7C, %function
+	.thumb_set MTX_Scale22_, 0x02000E7D
+	.type MTX_Scale22_, %function
 	.set MTX_Identity33_, 0x02000E88
 	.type MTX_Identity33_, %function
 	.thumb_set MTX_RotX33_, 0x02000F6D
@@ -58,10 +58,10 @@
 	.type G3X_SetEdgeColorTable, %function
 	.set G3X_SetToonTable, 0x02004AC8
 	.type G3X_SetToonTable, %function
-	.set func_02004C9C, 0x02004C9C
-	.type func_02004C9C, %function
-	.set func_02004E6C, 0x02004E6C
-	.type func_02004E6C, %function
+	.set G3i_PerspectiveW_, 0x02004C9C
+	.type G3i_PerspectiveW_, %function
+	.set G3i_OrthoW_, 0x02004E6C
+	.type G3i_OrthoW_, %function
 	.set Gfx_LookAt, 0x02005130
 	.type Gfx_LookAt, %function
 	.set GX_LoadBGPltt, 0x02005334
@@ -442,8 +442,8 @@
 	.type MasuTex_Reload, %function
 	.set MasuTex_LoadAndAlloc, 0x02035B84
 	.type MasuTex_LoadAndAlloc, %function
-	.set func_02035D80, 0x02035D80
-	.type func_02035D80, %function
+	.set BoardMap_UpdateMapObj, 0x02035D80
+	.type BoardMap_UpdateMapObj, %function
 	.set BoardMap_DrawSquares, 0x02035D90
 	.type BoardMap_DrawSquares, %function
 	.set func_02035DF4, 0x02035DF4
@@ -452,10 +452,10 @@
 	.type func_02035E14, %function
 	.set func_02035E34, 0x02035E34
 	.type func_02035E34, %function
-	.set func_02035E9C, 0x02035E9C
-	.type func_02035E9C, %function
-	.set func_02035EAC, 0x02035EAC
-	.type func_02035EAC, %function
+	.set BoardData_Get1C0, 0x02035E9C
+	.type BoardData_Get1C0, %function
+	.set BoardData_Is1C0Zero, 0x02035EAC
+	.type BoardData_Is1C0Zero, %function
 	.set Board_FindSquareAtPos, 0x020360BC
 	.type Board_FindSquareAtPos, %function
 	.set BoardMap_RefreshSquaresForPlayer, 0x02037B78
@@ -834,8 +834,8 @@
 	.type AnmObj_StepWrap, %function
 	.set AnmObj_StepClamp, 0x0204672C
 	.type AnmObj_StepClamp, %function
-	.set func_020478C0, 0x020478C0
-	.type func_020478C0, %function
+	.set WlComm_PostMemberEvent, 0x020478C0
+	.type WlComm_PostMemberEvent, %function
 	.set SpritePool_Init, 0x0204EEE8
 	.type SpritePool_Init, %function
 	.set SpritePool_Reset, 0x0204EF94
@@ -920,10 +920,10 @@
 	.type TextSprite_SetString, %function
 	.set TextSprite_SetValue, 0x02053774
 	.type TextSprite_SetValue, %function
-	.set func_02053A08, 0x02053A08
-	.type func_02053A08, %function
-	.set func_02053C1C, 0x02053C1C
-	.type func_02053C1C, %function
+	.set TextSprite_SetSkipEngines, 0x02053A08
+	.type TextSprite_SetSkipEngines, %function
+	.set SpriteArray_DrawRow, 0x02053C1C
+	.type SpriteArray_DrawRow, %function
 	.set WinFrame_Init, 0x02055924
 	.type WinFrame_Init, %function
 	.set WinFrame_LoadTiles, 0x0205592C

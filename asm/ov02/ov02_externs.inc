@@ -38,8 +38,8 @@
 	.type G3X_InitMtxStack, %function
 	.set G3X_SetClearColor, 0x02004AE0
 	.type G3X_SetClearColor, %function
-	.set func_02004E6C, 0x02004E6C
-	.type func_02004E6C, %function
+	.set G3i_OrthoW_, 0x02004E6C
+	.type G3i_OrthoW_, %function
 	.set Gfx_LookAt, 0x02005130
 	.type Gfx_LookAt, %function
 	.set GXS_LoadBG0Scr, 0x0200564C
@@ -260,14 +260,14 @@
 	.type G3dAnm_Create, %function
 	.set G3dAnm_Free, 0x020466D0
 	.type G3dAnm_Free, %function
-	.set func_020478C0, 0x020478C0
-	.type func_020478C0, %function
-	.set func_02047B8C, 0x02047B8C
-	.type func_02047B8C, %function
-	.set func_02047BA0, 0x02047BA0
-	.type func_02047BA0, %function
-	.set func_02047BDC, 0x02047BDC
-	.type func_02047BDC, %function
+	.set WlComm_PostMemberEvent, 0x020478C0
+	.type WlComm_PostMemberEvent, %function
+	.set List_Construct, 0x02047B8C
+	.type List_Construct, %function
+	.set List_Destruct, 0x02047BA0
+	.type List_Destruct, %function
+	.set List_Insert, 0x02047BDC
+	.type List_Insert, %function
 	.set func_0204C420, 0x0204C420
 	.type func_0204C420, %function
 	.set func_0204C79C, 0x0204C79C
@@ -332,8 +332,8 @@
 	.type TextSprite_SetString, %function
 	.set TextSprite_SetValue, 0x02053774
 	.type TextSprite_SetValue, %function
-	.set func_02053C1C, 0x02053C1C
-	.type func_02053C1C, %function
+	.set SpriteArray_DrawRow, 0x02053C1C
+	.type SpriteArray_DrawRow, %function
 	.set WifiData_FindSlotForEntry, 0x02054198
 	.type WifiData_FindSlotForEntry, %function
 	.set WifiData_StartWriteUser, 0x020543A8

@@ -42,7 +42,7 @@ Ov02Model_Load: @ 0x021CA1C0
 	mov r5, r0
 	add r0, r5, #0x8c
 	mov r4, r1
-	bl func_02047B8C
+	bl List_Construct
 	mov r2, #0x3f
 	mov r0, r5
 	mov r1, r4
@@ -60,7 +60,7 @@ Ov02Model_LoadEx: @ 0x021CA1F8
 	add r0, r6, #0x8c
 	mov r5, r1
 	mov r4, r2
-	bl func_02047B8C
+	bl List_Construct
 	mov r0, #0x3f
 	str r0, [r6, #0x88]
 	mov r0, r6
@@ -76,7 +76,7 @@ Ov02Model_Free: @ 0x021CA230
 	mov r4, r0
 	bl Ov02Model_Release
 	add r0, r4, #0x8c
-	bl func_02047BA0
+	bl List_Destruct
 	mov r0, r4
 	pop {r4, pc}
 
@@ -341,7 +341,7 @@ Ov02Model_AddAnim: @ 0x021CA548
 	add r0, sp, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl func_02047BDC
+	bl List_Insert
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
@@ -442,7 +442,7 @@ Ov02Model_DrawFixedView: @ 0x021CA6B4
 	mov r1, #0xc0000
 	mov r3, #0x100000
 	str r5, [sp, #0x10]
-	bl func_02004E6C
+	bl G3i_OrthoW_
 	ldr ip, ov02_data_021CA830
 	ldr r0, [sp, #0x50]
 	ldr r1, [ip, #0xfc]

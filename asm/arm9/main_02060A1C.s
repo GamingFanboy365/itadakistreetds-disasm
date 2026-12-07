@@ -1078,8 +1078,8 @@ NNSi_G3dFuncSbc_POSSCALE: @ 0x020618C0
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 
-	arm_func_start func_02061930
-func_02061930: @ 0x02061930
+	arm_func_start NNSi_G3dFuncSbc_ENVMAP
+NNSi_G3dFuncSbc_ENVMAP: @ 0x02061930
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x44
 	mov r7, r0
@@ -1300,8 +1300,8 @@ data_02061C3C: @ 0x02061C3C
 data_02061C40: @ 0x02061C40
 	.word 0x021BF4B0
 
-	arm_func_start func_02061C44
-func_02061C44: @ 0x02061C44
+	arm_func_start NNSi_G3dFuncSbc_PRJMAP
+NNSi_G3dFuncSbc_PRJMAP: @ 0x02061C44
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x80
 	mov r5, r0
@@ -6794,23 +6794,23 @@ data_020666C0: @ 0x020666C0
 data_020666C4: @ 0x020666C4
 	.word 0x020BF98C
 
-	arm_func_start func_020666C8
-func_020666C8: @ 0x020666C8
+	arm_func_start AllocTexVram_
+AllocTexVram_: @ 0x020666C8
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_020666D0
-func_020666D0: @ 0x020666D0
+	arm_func_start FreeTexVram_
+FreeTexVram_: @ 0x020666D0
 	mvn r0, #0
 	bx lr
 
-	arm_func_start func_020666D8
-func_020666D8: @ 0x020666D8
+	arm_func_start AllocPlttVram_
+AllocPlttVram_: @ 0x020666D8
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_020666E0
-func_020666E0: @ 0x020666E0
+	arm_func_start FreePlttVram_
+FreePlttVram_: @ 0x020666E0
 	mvn r0, #0
 	bx lr
 

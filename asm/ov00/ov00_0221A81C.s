@@ -9243,7 +9243,7 @@ ov00_func_0222232C: @ 0x0222232C
 	ldr r0, ov00_data_02222480
 	add r1, r1, #0x100
 	ldrsh r8, [r1, #0xbe]
-	bl func_02035E9C
+	bl BoardData_Get1C0
 	stm sp, {r0, r4}
 	mov r0, #0
 	str r0, [sp, #8]

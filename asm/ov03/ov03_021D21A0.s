@@ -5374,7 +5374,7 @@ main_initGame: @ 0x021D63B4
 .L_021D6400:
 	mov r0, #0
 	bl GX_VBlankIntr
-	bl func_02002E38
+	bl FX_Init
 	mvn r0, #0
 	bl FS_Init
 	bl TP_Init

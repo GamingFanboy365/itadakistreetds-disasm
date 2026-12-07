@@ -241,7 +241,7 @@ func_02058950: @ 0x02058950
 	cmp r0, #0
 	bge .L_02058A04
 	mov r0, #0xe
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 .L_02058A04:
@@ -275,7 +275,7 @@ func_02058950: @ 0x02058950
 	addge sp, sp, #4
 	popge {r3, r4, r5, r6, r7, r8, pc}
 	mov r0, #0xe
-	bl func_02056FA0
+	bl WifiComm_SetState
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
@@ -392,7 +392,7 @@ func_02058AB8: @ 0x02058AB8
 	mov r2, r7
 	mov r3, r5
 	str r0, [sp, #4]
-	bl func_02057F8C
+	bl WifiComm_OnConnectionClosed
 	mov r0, r4
 	ldr r1, [r0]
 	ldr r1, [r1, #0x6c]
@@ -472,7 +472,7 @@ func_02058CBC: @ 0x02058CBC
 	str r2, [sp, #4]
 	add r4, r5, #8
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r0, [r5, #4]
 	bic r0, r0, #0x3f00
 	str r0, [r5, #4]
@@ -507,7 +507,7 @@ func_02058D40: @ 0x02058D40
 	add r2, sp, #4
 	add r3, sp, #8
 	str ip, [sp, #4]
-	bl func_02047BDC
+	bl List_Insert
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
@@ -539,7 +539,7 @@ func_02058D98: @ 0x02058D98
 	add r1, sp, #0
 	str r2, [sp, #4]
 	ldm r1, {r1, r2}
-	bl func_02047588
+	bl List_Remove
 	ldr r1, [r4, #4]
 	mov r0, r4
 	bic r1, r1, #0x3f00
@@ -1432,7 +1432,7 @@ func_020599C0: @ 0x020599C0
 	mov r4, r0
 	add r0, r4, #0x7b0
 	add r0, r0, #0x3000
-	bl func_02053DF4
+	bl WifiData_Destruct
 	mov r0, r4
 	pop {r4, pc}
 

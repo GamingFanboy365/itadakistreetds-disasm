@@ -3611,7 +3611,7 @@ SceneBoard_Update: @ 0x021DC910
 	add r5, r5, #0x2d8
 	blt .L_021DCBE8
 	ldr r0, ov00_data_021DCEB4
-	bl func_02035D80
+	bl BoardMap_UpdateMapObj
 	ldr r0, ov00_data_021DCEB8
 	bl TaskList_Update
 	ldr r0, ov00_data_021DCEBC
@@ -3639,7 +3639,7 @@ SceneBoard_Update: @ 0x021DC910
 	mov r2, r4
 	mov r1, #0xc0000
 	mov r3, #0x100000
-	bl func_02004E6C
+	bl G3i_OrthoW_
 	ldr r4, ov00_data_021DCEC8
 	ldr r0, [sp, #0x70]
 	ldr r1, [r4, #0xfc]
@@ -3687,7 +3687,7 @@ SceneBoard_Update: @ 0x021DC910
 	str r1, [sp, #0xc]
 	ldr r1, ov00_data_021DCED8
 	mov r0, #0x800
-	bl func_02004C9C
+	bl G3i_PerspectiveW_
 	mov r1, r4
 	ldr r2, [r1, #0xfc]
 	ldr r0, ov00_data_021DCEA4
