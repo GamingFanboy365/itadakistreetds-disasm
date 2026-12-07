@@ -982,25 +982,25 @@ ov01 021DC338 Comm_ExchangeMemberCards       # W72/74/75/76 member-card exchange
 ov01 021DCFB8 Comm_PickItemTradePartner      # W80
 ov01 021DD084 Comm_ItemTradeChoice           # W78/79/93/134
 ov01 021DD82C Comm_ItemTradeRequest          # W134/144/151 request sent / received
-ov01 021E3A3C Comm_JoinOrCreateGroup         # W131/132/133/117
-ov01 021E9BFC Wfc_ShowUserInfoWarnings       # W4/7/8/10 DS / DS-card Wi-Fi user info
+ov01 021E3A3C SceneLobbyGroup_Update         # W131/132/133/117
+ov01 021E9BFC SceneWfcConnect_Update       # W4/7/8/10 DS / DS-card Wi-Fi user info
 ov01 021ECDF4 ScenePark_Update                   # park hub update: runs the hub menus (Park_*MenuInput) and starts the sub-scenes; shows the dress-up shop greeting S0/1/3 and C1
 ov01 021F1784 Park_NoSuspendData             # C70 tour mode / C71 free play suspend data missing
 ov01 021F31A4 Friend_RosterFull              # C30/31 cannot register more friends
 ov01 021F4270 Park_SaveAndAskContinue        # C60/61/62/65
 ov01 021F4A7C Friend_ShowOwnFriendCode       # W97/99/100
-ov01 021F75B0 Comm_PickMap                   # W107/108, P26
-ov01 021F9E94 Comm_PickRemainingOpponents    # W103/104
+ov01 021F75B0 SceneMapSelect_LoadMainGfx  # main BG files (G2_GetBG1CharPtr), MsgPanel_Init, first message W107/108 or P26; called by SceneMapSelect_SetupGfx
+ov01 021F9E94 SceneOpponentSelect_Init    # W103/104
 ov01 021FE5A0 FreePlay_PickThreeOpponents    # P2 "choose 3 people to play with"
 ov01 021FF990 Comm_ConfirmMembers            # W105/106
-ov01 0221DC1C Friend_EnterFriendCode         # C47
-ov01 0221E0A0 Friend_RegisterNameAndCode     # P183/201/112/119
-ov01 022242A0 Tour_Welcome                   # T0 "welcome to tour mode"
-ov01 02226424 Park_AskPlayerName             # P173/175/176
+ov01 0221DC1C SceneFriendCode_Init         # C47
+ov01 0221E0A0 SceneFriendCode_Update     # P183/201/112/119
+ov01 022242A0 SceneTourMode_LoadMainGfx  # main BG files (G2_GetBG1CharPtr), MsgPanel_Init, first message T0; called by SceneTourMode_SetupGfx
+ov01 02226424 SceneParkWelcome_Init             # P173/175/176
 ov01 02229C48 Park_PickNameToErase           # P179
 ov01 02229F9C Park_ExplainMemberCard         # P186/187/189/190
-ov01 0222C4D0 Park_RegisterNameAndGender     # P183/201/176/192
-ov01 0222EB70 Park_AskName                   # P191
+ov01 0222C4D0 SceneNewMemberName_Update     # P183/201/176/192
+ov01 0222EB70 SceneNewMemberName_LoadSubGfx  # sub OBJ ext palette (GXS_LoadOBJExtPltt), knce/knch sprites, MsgPanel_Init, first message P191; called by SceneNewMemberName_SetupGfx
 ov01 0222F23C Park_ConfirmFace               # P196
 ov02 021D6830 Result_UpdatePage10            # state 10 (last page): back -> 9 (Result_BuildPage9); A: W128 + state 22 when 0x021BA724+0xA is 2 or 3, else state 11
 ov02 021D814C Comm_EndSession                # W115/118/156
@@ -1335,7 +1335,7 @@ ov01 021F216C Park_SayQuitting               # C69 "oh, you're quitting?"
 ov01 021F3578 Park_SaveGame                  # C35 overwrite save?, C36 saving, C52 save complete
 ov01 021F3804 Park_SaveAndExplainFriendCodes # C35/36/52, C39-41 play needs registered friend codes
 ov01 021F3C10 Park_StartSettingsAndSave      # C33 "now starting ... settings", C35/36/52
-ov01 022088E0 Comm_AskChangeRules            # P42, W109/110 change the rule settings?
+ov01 022088E0 SceneRuleSettings_LoadMainGfx  # main BG files (G2_GetBG1CharPtr), MsgPanel_Init, first message P42 or W109/110; called by SceneRuleSettings_SetupGfx
 ov01 02220DA8 Park_AskDiscardCard            # P113 "OK to throw away {name}'s card?"
 ov01 022210F4 Park_AskDiscardCard2           # P113
 arm9 0205AAA0 Comm_ShowDisconnecting         # W57 disconnecting, W58 disconnected
@@ -2904,10 +2904,10 @@ ov01 021EE878 ScenePark_SetupGfx             # ScenePark_SetVramBanks, ScenePark
 ov01 021EE938 ScenePark_SetVramBanks
 ov01 021EE9C8 ScenePark_LoadMainGfx          # park_main p_bg_main, p_obj_u, save_free_win (G2_GetBG2CharPtr); P202 low battery
 ov01 021EF0F0 ScenePark_LoadSubGfx           # t_save_bg_00-02, fr_cha (G2S_GetBG0CharPtr, sub OBJ ext palette)
-ov01 021F7444 SceneMapSelect_SetupGfx        # SceneMapSelect_SetVramBanks, Comm_PickMap (main), SceneMapSelect_LoadSubGfx
+ov01 021F7444 SceneMapSelect_SetupGfx        # SceneMapSelect_SetVramBanks, SceneMapSelect_LoadMainGfx (main), SceneMapSelect_LoadSubGfx
 ov01 021F7520 SceneMapSelect_SetVramBanks
 ov01 021F8004 SceneMapSelect_LoadSubGfx      # fr_bg_map, common_bg, sys_s_obj (G2S_GetBG0/BG1CharPtr); TextBox P27+map (P41 hidden)
-ov01 021FCF34 SceneOpponentSelect_SetupGfx   # called by Comm_PickRemainingOpponents
+ov01 021FCF34 SceneOpponentSelect_SetupGfx   # called by SceneOpponentSelect_Init
 ov01 021FD044 SceneOpponentSelect_SetVramBanks
 ov01 021FD0D4 SceneOpponentSelect_LoadMainGfx  # fr_cha, fr_bg_1, wifi_wait (G2_GetBG1CharPtr, OBJ ext palette)
 ov01 021FD3B8 SceneOpponentSelect_LoadSubGfx # fr_bg_char / fr_bg_total, common_bg (G2S_GetBG0/BG1CharPtr)
@@ -2915,7 +2915,7 @@ ov01 0220419C SceneFreeSlot_SetupGfx
 ov01 02204264 SceneFreeSlot_SetVramBanks
 ov01 022042F4 SceneFreeSlot_LoadMainGfx      # jun_main_bg / jun_main_obj (G2_GetBG1/BG2CharPtr); MsgPanel P66/P69/P71
 ov01 02204868 SceneFreeSlot_LoadSubGfx       # jun_sub_bg (G2S_GetBG0CharPtr); TextBox P70
-ov01 02208774 SceneRuleSettings_SetupGfx     # Comm_AskChangeRules (main), SceneRuleSettings_LoadSubGfx
+ov01 02208774 SceneRuleSettings_SetupGfx     # SceneRuleSettings_LoadMainGfx (main), SceneRuleSettings_LoadSubGfx
 ov01 02208850 SceneRuleSettings_SetVramBanks
 ov01 0220982C SceneRuleSettings_LoadSubGfx   # fr_bg_map_s, common_bg (G2S_GetBG0/BG1CharPtr); TextBox P27+map
 ov01 0220E104 SceneScore1_SetupGfx
@@ -2928,14 +2928,14 @@ ov01 02213764 SceneScore2_LoadMainGfx        # score_bg_2_*s (G2_GetBG0CharPtr)
 ov01 02213914 SceneScore2_LoadSubGfx         # score_bg_2_*u (G2S_GetBG0CharPtr); MsgPanel P115
 ov01 02217680 SceneNameInput_LoadMainGfx     # name_bg_2/3, name_sub_obj (G2_GetBG3CharPtr)
 ov01 02217D04 NameInput_LoadSubGfx           # name_bg / name_main_bg / name_main_obj (G2S_GetBG0/BG1CharPtr); shared by the name entry screens
-ov01 0222415C SceneTourMode_SetupGfx         # Tour_Welcome (main), SceneTourMode_LoadSubGfx
+ov01 0222415C SceneTourMode_SetupGfx         # SceneTourMode_LoadMainGfx (main), SceneTourMode_LoadSubGfx
 ov01 02224210 SceneTourMode_SetVramBanks
 ov01 02224A04 SceneTourMode_LoadSubGfx       # tour_bg_s00-02, fr_map (G2S_GetBG0CharPtr); TextBox T15+tour
-ov01 0222A4A0 SceneParkWelcome_SetupGfx      # called by Park_AskPlayerName
+ov01 0222A4A0 SceneParkWelcome_SetupGfx      # called by SceneParkWelcome_Init
 ov01 0222A560 SceneParkWelcome_SetVramBanks
 ov01 0222A5F0 SceneParkWelcome_LoadMainGfx   # save_data saved_bg_u_* (G2_GetBG1CharPtr)
 ov01 0222AC50 SceneParkWelcome_LoadSubGfx    # member_card kaiin_bg, common_bg (G2S_GetBG0/BG1CharPtr)
-ov01 0222E7A4 SceneNewMemberName_SetupGfx    # Park_AskName, SceneNewMemberName_LoadMainGfx
+ov01 0222E7A4 SceneNewMemberName_SetupGfx    # SceneNewMemberName_LoadSubGfx, SceneNewMemberName_LoadMainGfx
 ov01 0222E85C SceneNewMemberName_SetVramBanks
 ov01 0222E8F4 SceneNewMemberName_LoadMainGfx # shoki_settei shoki_bg / shoki_sub_0-2 (G2_GetBG1CharPtr)
 ov01 02232708 SceneTitle_SetupGfx
@@ -3836,3 +3836,270 @@ ov00 0220CEEC AiPadStart15                   # start; returns 0
 ov00 0220CEF4 AiPadUpdate15                  # update; set by Turn_ShowStartMessage
 ov00 0220CF54 AiPadEnd15                     # end; returns 0
 ov00 0220CF5C AiPadTakeOver15                # take-over
+
+# ===== ov01: 3D helpers, sprite objects, avatar editing, scene draw/3D setup, map preview, rule settings, SceneWlBoardStart =====
+# --- ov01 3D helpers: the same code as the named ov02 helpers (Ov02Model_*, Ov02Actor_*, Ov02List_*, Ov02Camera_Set);
+#     each body matches its ov02 counterpart instruction for instruction. Camera at 0x0224C000.
+ov01 0221D0E0 Ov01Camera_Set                 # (stack args) camera 0x0224C000: +0xC..+0x14, +0x30, +0x34..+0x38; Camera_UpdateEye; same code as Ov02Camera_Set
+ov01 0221D140 Ov01Model_Load                 # (mdl, path): func_02047B8C(+0x8C), +0x88 = 0x3F, +0xBC = 0, Ov01Model_LoadFile; park_01/04/07.nsbmd (ov01_func_021F5950); = Ov02Model_Load
+ov01 0221D178 Ov01Model_Free                 # Ov01Model_Release, func_02047BA0(+0x8C); = Ov02Model_Free
+ov01 0221D194 Ov01Model_LoadFile             # saves Gfd frame states; +0xBC ? func_02046518(path, Ov01Model_LoadTexturesCb) : func_02046498(path) -> +0x54; func_0205E8C8; = Ov02Model_LoadFile
+ov01 0221D230 Ov01Model_Draw                 # func_0205F478(+0x98), MTX_RotY33_ by +0xA4, func_0205F4A0(+0xA8), func_020463A4(0x0224C000), NNS_G3dDraw; = Ov02Model_Draw
+ov01 0221D2C0 Ov01Model_Release              # frees every anim node of the +0x8C list (func_0205EB28, func_020466D0, func_02046650), func_02046538(+0x54), restores the Gfd frame states; = Ov02Model_Release
+ov01 0221D3A0 Ov01Model_StepAnims            # active anims: frame += 0x1000; at the end id 4 -> Ov01Model_PlayAnim(5), 5 -> (4), else per +0xB4 hold/loop; +0xB8 = 1; = Ov02Model_StepAnims
+ov01 0221D488 Ov01Model_AnimEnded            # returns +0xB8; = Ov02Model_AnimEnded
+ov01 0221D490 Ov01Model_AddAnim              # (mdl, path, id, idx): 0x10-byte node {id, anim, file, active}: func_020465E0(path), func_02046664; park_01/07 .nsbta/.nsbma; = Ov02Model_AddAnim
+ov01 0221D518 Ov01Model_PlayAnim             # (mdl, id, mode): finds node id, func_0205EB28 if active, func_0205EA3C, active = 1, frame 0, +0xB4 = mode; = Ov02Model_PlayAnim
+ov01 0221D5A8 Ov01Model_StopAnim             # (mdl, id): func_0205EB28 on the node, active = 0; = Ov02Model_StopAnim
+ov01 0221D5FC Ov01Model_DrawFixedView        # func_02004E6C, Gfx_LookAt with the vectors at 0x02238B08/0x02238B14, rot +0xA4, pos +0x98, scale +0xA8, NNS_G3dDraw; func_020463A4(0x0224C000) after; = Ov02Model_DrawFixedView
+ov01 0221D78C Ov01Model_LoadTexturesCb       # file callback passed by Ov01Model_LoadFile when +0xBC is set; = Ov02Model_LoadTexturesCb
+# --- ov01 actor: 0x178 bytes (Mem_AllocRounded(0x178)), Chara at +0x30, list at +0x24; = the Ov02Actor_* code
+ov01 0221CC30 Ov01Actor_Construct            # +8..+0x14 = 0xFF, +0x18..+0x20 = 0, Ov01List_Construct(+0x24); = Ov02Actor_Construct
+ov01 0221CC6C Ov01Actor_Destruct             # Ov01Actor_Unload, Ov01List_Destruct(+0x24); = Ov02Actor_Destruct
+ov01 0221CC88 Ov01Actor_Init                 # (actor, flag, slot, chara id): Chara_Init(+0x30), Chara_AllocVramAndLoad(1), draw mode 1, angle 0x02241BC6[slot*6] - 0x4000; flag 0: pos from 0x02241BB8; = Ov02Actor_Init
+ov01 0221CD54 Ov01Actor_UpdateAndDraw        # Chara_Update; held in motion 4/5 -> requests the other; Chara_Draw; = Ov02Actor_UpdateAndDraw
+ov01 0221CDA4 Ov01Actor_Unload               # +0x1C/+0x20 = 0, Chara_UnloadAndFreeAvatar(+0x30); = Ov02Actor_Unload
+ov01 0221CDC0 Ov01Actor_SetPosAndAngle       # (actor, angle, &pos): Chara +0x1C/+0x1E and +0x10..+0x18; = Ov02Actor_SetPosAndAngle
+ov01 0221CDE8 Ov01Actor_MoveTo               # (actor, x, y, z, frames, motion, direct): motion with end mode 1; Chara_MoveTo if direct else Chara_TurnAndMoveTo; = Ov02Actor_MoveTo
+ov01 0221CE5C Ov01Actor_MoveDirect           # (actor, x, y, z, frames): Chara_MoveTo(+0x30) only, motion unchanged
+ov01 0221CE8C Ov01Actor_IsMoving             # Chara +0x28 (move duration) > 0; = Ov02Actor_IsMoving
+ov01 0221CEA0 Ov01Actor_IsMotionHeld         # Chara +0x94; = Ov02Actor_IsMotionHeld
+ov01 0221CEA8 Ov01Actor_SetAngleAndIdle      # (actor, angle): Chara id < 0x19: motion 0, else 0xE; end mode 0; = Ov02Actor_SetAngleAndIdle
+ov01 0221CEE0 Ov01Actor_UpdateAndDrawFixedCam # (actor, &pos, scale): Chara draw mode 2 with fixed-camera x/y/z and scale; = Ov02Actor_UpdateAndDrawFixedCam
+ov01 0221CF70 Ov01Actor_SetMotion            # (actor, motion, end mode) -> Chara +8/+0xC; = Ov02Actor_SetMotion
+ov01 0221CF7C Ov01Actor_SetTint              # Chara_SetTint(+0x30); = Ov02Actor_SetTint
+ov01 0221CF8C Ov01Actor_SetAvatarPolyAttr3   # Avatar_SetPartsPolyAttr3 on Chara +0x144 (actor +0x174) when an Avatar is present
+# --- list used by the ov01 actor (+0 count, +4 sentinel next/prev); = the Ov02List_* code
+ov01 0221CFA4 Ov01List_Construct             # Ov01List_InitEmpty; = Ov02List_Construct
+ov01 0221CFB8 Ov01List_Destruct              # Ov01List_EraseRange over every node; = Ov02List_Destruct
+ov01 0221CFF4 Ov01List_EraseRange            # (out, list, &first, &last): unlinks the range, Mem_FreeThunk each node, count -= 1 per node; = Ov02List_EraseRange
+ov01 0221D078 Ov01List_InitEmpty             # count +0 = 0, sentinel +4 next/prev point to itself; = Ov02List_InitEmpty
+# --- ov01 sprite object (0x4C bytes): +0 engine mask, +4 Sprite context (0x38), +0x3C/+0x40 x/y (fx), +0x44 draw-list key,
+#     +0x47 visible, +0x48 heap affine block (0x28: +0 2x2 matrix, +0x10/+0x14 w/h, +0x18/+0x1C scale, +0x20 double size, +0x24 index)
+ov01 021D1178 SpriteObj_Construct            # clears the 0x4C bytes; base of ScrollBar_Construct
+ov01 021D1198 SpriteObj_ArrayCtor            # clears the 0x4C bytes; element ctor passed with size 0x4C to func_0202F728 (MsgWin_Construct, 4 entries at +0x2C)
+ov01 021D11B8 SpriteObj_ArrayDtor            # Mem_Free(+0x48) when set; element dtor passed with size 0x4C to func_0202F728 / func_0202F868 (MsgWin_Construct/Destruct)
+ov01 021D11E0 SpriteObj_Destruct             # Mem_Free(+0x48) when set; called by ScrollBar_Destruct
+ov01 021D1208 SpriteObj_Init                 # (obj, engine, knce, OBJ VRAM offset, [sp] palette, anim, end mode): +0 = engine, Sprite_InitFromKnce(+4), +0x30 offset, +0x16 palette, Sprite_StartAnim, Sprite_SetEndMode
+ov01 021D1254 SpriteObj_Place                # (obj, x, y, bg priority, [sp] list key, visible): SpriteObj_SetPos, SetBgPriority, SetDrawKey, SetVisible
+ov01 021D128C SpriteObj_SetPos               # +0x3C/+0x40 = x/y
+ov01 021D1298 SpriteObj_SetBgPriority        # +0x17 = Sprite +0x13 (Sprite_WriteOam: << 10 into OAM attr 2)
+ov01 021D12A0 SpriteObj_SetDrawKey           # +0x44 (u16), passed to func_02030724 as the draw-list sort key
+ov01 021D12A8 SpriteObj_SetVisible           # +0x47; SpriteObj_Draw skips the object when 0
+ov01 021D12B0 SpriteObj_StartAnim            # (obj, anim, end mode): Sprite_StartAnim(+4), Sprite_SetEndMode
+ov01 021D12D4 SpriteObj_SetupAffine          # (obj, index, sx, sy, [sp] w, h, double size): Mem_Alloc(0x28) -> +0x48, SpriteObj_SetAffineScale, func_020305E4(+4, index, double size)
+ov01 021D134C SpriteObj_SetAffineScale       # (obj, sx, sy): +0x48 +0x18/+0x1C; matrix = MTX_Identity22_ then func_02000E7C with 0x1000/sx, 0x1000/sy (func_020022E4)
+ov01 021D13B8 SpriteObj_Draw                 # if +0x47: Sprite_AdvanceAnim(0x1000), func_02030724(1, +0x44, x, y) (centred for affine), func_02030990(+0, affine index, matrix)
+ov01 021D112C ObjGfx_LoadKnce                # tail call to Knce_LoadFile (0x02030494); used by the ItemTrade/ItemColle/ColleOther Load*Gfx
+ov01 021D1138 ObjGfx_LoadKnchAtNextOffset    # (engine, path): Knch_LoadToObjVram at ObjVram_GetNextOffset, advances ObjVram_SetNextOffset; returns the offset
+# --- scroll bar built on the sprite object (0x78 bytes, Mem_AllocRounded(0x78) in the shop and item screens)
+ov01 021EC610 ScrollBar_Construct            # (bar, rows, sprite h, track h, [sp] x, y): SpriteObj_Construct, +0x5C/+0x60 rows, +0x68/+0x64 heights << 12, +0x70/+0x74 x/y
+ov01 021EC670 ScrollBar_Destruct             # SpriteObj_Destruct
+ov01 021EC684 ScrollBar_SetRange             # (bar, top, count): thumb = track * visible / count, Y scale via SpriteObj_SetAffineScale, SpriteObj_SetPos(x, y + offset)
+# --- avatar editing shared by the shop, item trade and item collection: working copy of the 8 avatar bytes at 0x02244D68
+#     (copied from / to the saved avatar 0x021BBCA4); part kind 0-3 = head/body/item/other (avatar_shop_%s.bin order)
+ov01 021D002C AvatarEdit_Init                # Ava_%d_%02da/b/c.knce (/Other_scene/shop, 4 each) -> 0x02244D70/80/90; copies 0x021BBCA4 to 0x02244D68
+ov01 021D0134 AvatarEdit_LoadPalette         # (engine, slot, count): Ava.icl -> GX/GXS OBJ ext palette slot (0x200 bytes); reserves OBJ VRAM per 0x02244D70 knce -> 0x02244DA0
+ov01 021D025C AvatarEdit_FreeCells           # Mem_Free of the 3 x 4 knce files at 0x02244D70/80/90
+ov01 021D02D4 AvatarPart_IdToListIndex       # (kind, id): 0x7F (none) -> 0, else id + 1
+ov01 021D0338 AvatarEdit_GetPartListIndex    # (kind): AvatarPart_IdToListIndex of the working copy's part
+ov01 021D03B8 AvatarEdit_SetPart             # (kind, id): byte 0x02244D6B / 6A / 6C / 6D of the working copy
+ov01 021D0444 AvatarEdit_GetPart             # (kind): the same bytes, sign-extended; -1 for other kinds
+ov01 021D04B8 AvatarEdit_Commit              # copies the 8 working bytes 0x02244D68 to 0x021BBCA4, func_02059468(0x021BA624, 0) (refreshes chara entry 0 at 0x021BA810 read by Chara_Load); AvatarShop_CheckDone
+ov01 021D04E8 AvatarPart_GetNameMsgBase      # (kind): avaterPartsName (msg file 8) ids 0x8000 / 0x8034 / 0x8068 / 0x8091
+# --- 3D avatar preview (0x28 bytes): +0 Chara (id 0x19, Mem_AllocRounded(0x148)), +4 its Avatar, +8 rotatable, +0xC angle,
+#     +0x10 zoom rects on, +0x18 pressed rect, +0x1C avatar bytes (0x021BBCA4 at first), +0x20 copy
+ov01 021D0530 AvatarModel_Construct          # Chara_Init(0x19), Chara_AllocVramAndLoad, scale 0x800, motion 0xE, AvatarModel_ResetAngle(1), Avatar_SetHead/Body/Item/Other from 0x021BBCA4
+ov01 021D0628 AvatarModel_Destruct           # Chara_UnloadAndFreeAvatar, Mem_FreeThunk(+0)
+ov01 021D0648 AvatarModel_Update             # +8: L/R (0x200/0x100 held) turn +0xC by 0x266; +0x10: hit rects 0/1 move Chara z between 0x1000 and 0xA000; Chara_Update
+ov01 021D0774 AvatarModel_Draw               # tail call to Chara_Draw(+0)
+ov01 021D0784 AvatarModel_ApplyParts         # Avatar_SetHead/Body/Item/Other from +0x1C, Avatar_SetPartsPolyAttr3, copies the 8 bytes to +0x20
+ov01 021D0804 AvatarModel_SetPart            # (mdl, kind, id): byte of the avatar data at +0x1C (head/body/item/other)
+ov01 021D088C AvatarModel_SetPos             # (mdl, x, y, z) -> Chara +0x10..+0x18
+ov01 021D08B4 AvatarModel_SetAngle           # +0xC, Chara +0x1C/+0x1E
+ov01 021D08CC AvatarModel_SetMotion          # (mdl, motion, hold): Chara_SetMotion with end mode 1 (hold 0) or 3
+ov01 021D08F4 AvatarModel_GetMotion          # Chara +0x8C (current motion)
+ov01 021D0900 AvatarModel_SetRotatable       # +8 (L/R turning in AvatarModel_Update)
+ov01 021D0908 AvatarModel_ResetAngle         # (mdl, rotatable): +8, AvatarModel_SetAngle(0xD000)
+ov01 021D0924 AvatarModel_SetZoomRects       # (mdl, on, w, h, [sp] x0, y0, x1, y1): +0x10 = on; HitRect_Reset, HitRect_Add ids 0 and 1
+ov01 021D09B0 AvatarCamera_Set               # (stack args) camera 0x02244DC0 fields as in Ov01Camera_Set, then func_020463A4 (Camera_UpdateEye + apply)
+# --- avatar shop (scene work: +8 list object, +0x28..+0x48 sub-screen files, +0x34/+0x38 main OBJ knce / VRAM offset)
+ov01 021CA3B4 AvatarShop_SetupLights         # func_02004AE0, func_0205F4C8(0, ...), func_0205F504(0, 0x7FFF), clears DISP3DCNT bits; same calls as ScenePark_SetupLights
+ov01 021CA4B4 AvatarShop_SetupMainBgs        # main DISPCNT (0x04000000) layers 0x1F00, BG0-3 CNT, G2x_SetBlendAlpha_
+ov01 021CA564 AvatarShop_SetupSubBgs         # sub DISPCNT (0x04001000) layers 0x1700, sub BG0-2 CNT
+ov01 021CA5F4 AvatarShop_Setup3D             # func_02046298(1, 0x2000, 0), func_020048BC, DISP3DCNT, AvatarShop_SetupLights, func_020312FC
+ov01 021CA79C AvatarShop_UpdateCommon        # each mode's Update: func_0205CA30(0x0219CEA0, 3), frame +4++, A press -> +0x18, Y press -> +0x1C, list input on +8 (ov01_func_021D0B78/021D0A7C)
+ov01 021CA8A8 AvatarShop_ReleaseCommon       # each mode's Exit: func_020530A4, frees the list object +8, func_0205C9F0(0x0219CEA0) + Mem_Free
+ov01 021CA900 AvatarShop_LoadMainObjGfx      # each mode's Init: AvatarShop_MakeFilePath palette -> Gfx_LoadObjPaletteFile(main), knce -> +0x34, knch -> ObjGfx_LoadKnchAtNextOffset(main) -> +0x38
+ov01 021CA990 AvatarShop_FreeMainObjGfx      # Mem_Free(+0x34)
+ov01 021CACB0 AvatarShop_DrawSub             # each mode's Update: BgMap_CopyRect(+0x2C) to 0x021A6140, sub OAM (Sprite_SetOamTarget 0x020D3420), sprites +0x3C..+0x48, Sprite_WriteOamAllLists
+ov01 021CAD7C AvatarShop_LoadSubBgScreens    # Callback8 of each mode: GXS_LoadBG0/BG1/BG2Scr from 0x021A4140/0x021A5140/0x021A6140
+ov01 021CADCC AvatarShop_FreeSubGfx          # Mem_Free of the AvatarShop_LoadSubGfx files +0x28/+0x2C/+0x30 and objects +0x3C..+0x48, AvatarEdit_FreeCells
+ov01 021CB040 AvatarShop_CopyBgRect          # (obj, src, sx, sy, [sp] dst, dx, dy, w, h): BgMap_CopyRect(src + (sy*32+sx)*2, dst + (dy*32+dx)*2, w, h)
+ov01 021CB1EC AvatarShop_BaseInit            # empty; base vtable 0x0223C3E4[0] (AvatarShop_ConstructBase)
+ov01 021CB1F0 AvatarShop_BaseUpdate          # empty; base vtable 0x0223C3E4[1]
+ov01 021CB1F4 AvatarShop_BaseCallback8       # empty; base vtable 0x0223C3E4[2]
+ov01 021CB1F8 AvatarShop_BaseExit            # empty; base vtable 0x0223C3E4[3]
+ov01 021CCF68 AvatarShopBuy_Callback8        # vtable 0x0223C494[2]: AvatarShop_LoadSubBgScreens, main BG screens (ov01_func_021CCB14)
+ov01 021CCF90 AvatarShopBuy_Exit             # vtable 0x0223C494[3]: AvatarShop_FreeMainObjGfx, AvatarShop_FreeSubGfx, AvatarShop_ReleaseCommon, mode cleanup
+ov01 021CE340 AvatarShopDressUp_Callback8    # vtable 0x0223C4AC[2]: AvatarShop_LoadSubBgScreens, mode hooks
+ov01 021CE368 AvatarShopDressUp_Exit         # vtable 0x0223C4AC[3]: AvatarShop_FreeMainObjGfx, AvatarShop_FreeSubGfx, AvatarShop_ReleaseCommon, mode cleanup
+ov01 021CFD1C AvatarShopSell_Callback8       # vtable 0x0223C4C4[2]: AvatarShop_LoadSubBgScreens, mode hook
+ov01 021CFD3C AvatarShopSell_Exit            # vtable 0x0223C4C4[3]: AvatarShop_FreeMainObjGfx, AvatarShop_FreeSubGfx, AvatarShop_ReleaseCommon, mode cleanup
+# --- other collections (ColleOther): base vtable 0x0223C708 and the per-mode slots
+ov01 021D8F60 ColleOther_UpdateGfx           # each mode's Update: func_0203093C(3), func_0205CA30(0x0219CEA0, 3), frame +4++
+ov01 021D8F94 ColleOther_ReleaseGfx          # each mode's Exit: func_020530A4, func_0205C9F0(0x0219CEA0) + Mem_Free
+ov01 021D9108 ColleOther_FreeMainGfx         # Mem_Free of +0xC/+0x10/+0x1C/+0x2C (ColleOther_LoadMainGfx files)
+ov01 021D92B4 ColleOther_FreeSubGfx          # Mem_Free of +0x14/+0x18/+0x20 (ColleOther_LoadSubGfx files)
+ov01 021D94B8 ColleOther_BaseInit            # base vtable 0x0223C708[0]: ColleOther_SetupGfx, ColleOther_LoadMainGfx, ColleOther_LoadSubGfx
+ov01 021D94D8 ColleOther_BaseUpdate          # base vtable 0x0223C708[1]: ColleOther_UpdateGfx and the two empty hooks
+ov01 021D94F8 ColleOther_BaseCallback8       # base vtable 0x0223C708[2]: the two empty hooks
+ov01 021D9510 ColleOther_BaseExit            # base vtable 0x0223C708[3]: ColleOther_FreeMainGfx, ColleOther_FreeSubGfx, ColleOther_ReleaseGfx
+ov01 021DA338 ColleChanceCard_Callback8      # vtable 0x0223C794[2]
+ov01 021DA360 ColleChanceCard_Exit           # vtable 0x0223C794[3]: ColleOther_FreeMainGfx, FreeSubGfx, ReleaseGfx, mode cleanup
+ov01 021DBD08 ColleChara_Callback8           # vtable 0x0223C7F8[2]
+ov01 021DBD30 ColleChara_Exit                # vtable 0x0223C7F8[3]: ColleOther_FreeMainGfx, FreeSubGfx, ReleaseGfx, mode cleanup
+ov01 0220CC74 ColleBgm_Callback8             # vtable 0x022402DC[2]
+ov01 021CB0D0 AvatarShop_FreePartsData       # (obj, data): Mem_Free unless NULL; on the AvatarShop_LoadPartsData results +0xA0..+0xAC
+ov01 021CCB14 AvatarShopBuy_LoadMainBgScreens # AvatarShopBuy_Callback8: GX_LoadBG1/BG2/BG3Scr from 0x021A1140/0x021A2140/0x021A3140
+ov01 021CCB68 AvatarShopBuy_FreeMainGfx      # AvatarShopBuy_Exit: Mem_Free +0x278/+0x27C/+0x280, AvatarShop_FreePartsData(+0xA0..+0xAC), MsgWin_Destruct(+0x598)
+ov01 021CCC08 AvatarShopBuy_LoadAvatarModel  # AvatarShopBuy_Init: AvatarCamera_Set, AvatarModel_Construct -> +0x284, AvatarModel_SetPart, AvatarModel_ApplyParts
+ov01 021CCE1C AvatarShopBuy_FreeAvatarModel  # AvatarShopBuy_Exit: AvatarModel_Destruct(+0x284), Mem_FreeThunk
+ov01 021CE010 AvatarShopDressUp_LoadMainBgScreens # AvatarShopDressUp_Callback8: GX_LoadBG2/BG3Scr from 0x021A2140/0x021A3140
+ov01 021CE050 AvatarShopDressUp_FreeMainGfx  # AvatarShopDressUp_Exit: Mem_Free +0x360/+0x364/+0x368, ScrollBar_Destruct(+0x35C)
+ov01 021CE0C0 AvatarShopDressUp_LoadAvatarModel # AvatarShopDressUp_Init: AvatarCamera_Set, AvatarModel_Construct -> +0x588, AvatarModel_SetPart, AvatarModel_ApplyParts
+ov01 021CE27C AvatarShopDressUp_FreeAvatarModel # AvatarShopDressUp_Exit: AvatarModel_Destruct(+0x588), Mem_FreeThunk
+ov01 021CFAD0 AvatarShopSell_LoadMainBgScreens # AvatarShopSell_Callback8: GX_LoadBG1/BG2/BG3Scr from 0x021A1140/0x021A2140/0x021A3140
+ov01 021CFB24 AvatarShopSell_FreeMainGfx     # AvatarShopSell_Exit: Mem_Free +0x314/+0x318/+0x31C, AvatarShop_FreePartsData(+0xA0..+0xAC), ScrollBar_Destruct(+0x310), MsgWin_Destruct(+0x794)
+# --- theme park hub (work at 0x02246B3C: +4 Ov01Model, +0x20/+0x24 Ov01Actors, +0x3D8 hub state)
+ov01 021EF550 ScenePark_Load3D               # ScenePark_SetupGfx: func_02046298(2, 0x8000, 0), DISP3DCNT, ScenePark_SetupLights, Ov01Camera_Set, player avatar actor (chara 0x19) -> +0x20, Park_Load3DScene(0)
+ov01 021EF778 ScenePark_SetupLights          # func_02004AE0, func_0205F4C8(0, ...), func_0205F504(0, 0x7FFF), clears DISP3DCNT bits
+ov01 021EF7D8 Park_SetLightColor             # (rgb555): func_0205F504(0, c) and Ov01Actor_SetTint on the actors +0x20/+0x24; callers pass 0x7FFF or 0x2108 (menus open)
+ov01 021EF814 Park_Draw                      # ScenePark_Update unless state 0x40: Park_Draw3D, BgMap_CopyRect, MsgPanel (func_0205264C), state 0x67 window; OAM via ov01_func_021F1534 (states 0x65/0x66) or ov01_func_021EF998
+ov01 021F2104 Park_Draw3D                    # Ov01Actor_UpdateAndDraw on +0x20/+0x24, Ov01Model_StepAnims + Ov01Model_Draw(+4), func_0205F35C, func_02061FC4, 2 -> 0x04000540
+ov01 021F5438 Park_DrawState40               # ScenePark_Update for state 0x40 (set with a typed MsgPanel): Park_Draw3D, MsgPanel, two sprites at x 0x49/0x8F swapped by 0x02246F3C+0x14
+ov01 021F5950 Park_Load3DScene               # (n): frees +4/+0x24; n 0: park_01.nsbmd + .nsbta, 1: park_04.nsbmd, 2: park_07.nsbmd + .nsbta + .nsbma; actor chara 0x14/1/3 -> +0x24
+ov01 021F5C70 Park_CheckLowBattery           # state 2 and func_0205998C(0x021BA624) (func_0201054C battery flag, +0x124 not yet set): state 0x67 (Park_Draw shows TextBox 0x02246C10 = P202), +0x124 = 1
+ov01 021F5CB8 Park_ReadYesNoChoice           # func_0205287C(0x02246D80) 1 -> 0x02246F3C+0x14 = 0, 2 -> 1; after the save questions (Park_SaveGame etc.)
+# --- per-scene Callback8 / Exit helpers (GX_ = main, GXS_ = sub; the main free also destroys the MsgPanel and 3D objects)
+ov01 021F937C SceneMapSelect_LoadMainBgScreens # SceneMapSelect_Callback8: DC_FlushRange, GX_LoadBG1/BG2/BG3Scr
+ov01 021F9404 SceneMapSelect_LoadSubBgScreens # SceneMapSelect_Callback8: GXS_LoadBG0/BG1/BG3Scr
+ov01 021F9484 SceneMapSelect_FreeMainGfx     # SceneMapSelect_Exit: Mem_Free, MsgPanel_Destruct, Ov01Model_Free, Ov01Actor_Destruct, func_02066BEC
+ov01 021F9630 SceneMapSelect_FreeSubGfx      # SceneMapSelect_Exit: Mem_Free, func_020AE44C, MapPreview_Free
+ov01 02200D3C SceneOpponentSelect_LoadMainBgScreens # SceneOpponentSelect_Callback8: GX_LoadBG1/BG3Scr
+ov01 02200D7C SceneOpponentSelect_LoadSubBgScreens # SceneOpponentSelect_Callback8: GXS_LoadBG0-BG3Scr
+ov01 02200DE0 SceneOpponentSelect_FreeMainGfx # SceneOpponentSelect_Exit: Mem_Free, MsgPanel_Destruct, Ov01Model_Free, Ov01Actor_Destruct
+ov01 02200F58 SceneOpponentSelect_FreeSubGfx # SceneOpponentSelect_Exit: Mem_Free, func_020AE44C
+ov01 02206028 SceneFreeSlot_LoadMainBgScreens # SceneFreeSlot_Callback8: GX_LoadBG1/BG2/BG3Scr
+ov01 0220607C SceneFreeSlot_LoadSubBgScreens # SceneFreeSlot_Callback8: GXS_LoadBG0-BG3Scr
+ov01 022060E0 SceneFreeSlot_FreeMainGfx      # SceneFreeSlot_Exit: Mem_Free, MsgPanel_Destruct, Ov01Actor_Destruct, Ov01Model_Free
+ov01 022062E8 SceneFreeSlot_FreeSubGfx       # SceneFreeSlot_Exit: Mem_Free, func_020AE44C
+ov01 0220B620 SceneRuleSettings_LoadMainBgScreens # SceneRuleSettings_Callback8: GX_LoadBG1/BG2/BG3Scr
+ov01 0220B674 SceneRuleSettings_LoadSubBgScreens # SceneRuleSettings_Callback8: GXS_LoadBG0-BG3Scr
+ov01 0220B6D8 SceneRuleSettings_FreeMainGfx  # SceneRuleSettings_Exit: Mem_Free, ModelVram_FreeEffResources, MsgPanel_Destruct, Ov01Model_Free, Ov01Actor_Destruct
+ov01 0220B89C SceneRuleSettings_FreeSubGfx   # SceneRuleSettings_Exit: Mem_Free, func_020AE44C, MapPreview_Free
+# --- map preview on the sub screen (/sys/obj/v64_smap): +0 map data, +4/+8 origin, +0xC 0x40-byte square sprites, +0x12CC count, +0x12D0 knce, +0x12D4 OBJ VRAM offset
+ov01 02233008 MapPreview_Init                # clears 0x12D0 bytes, Knce_LoadFile("/sys/obj/v64_smap.knce") -> +0x12D0; Scene{MapSelect,RuleSettings,TourMode}_LoadSubGfx
+ov01 0223303C MapPreview_LoadKnch            # v64_smap.knch via Knch_LoadToObjVram at the sub ObjVram_GetNextOffset -> +0x12D4
+ov01 02233080 MapPreview_Free                # Mem_Free(+0x12D0); SceneTourMode_Exit and the MapSelect/RuleSettings sub frees
+ov01 0223311C MapPreview_Build               # (pv, map, x, y): count = map +0x1F, Sprite_InitFromKnce per entry, positions from the signed byte pairs of map +0x2C (*4 px), cell 0x020BB258[map +0x28 entry +1]
+ov01 022332F0 MapPreview_BuildOverlay1B      # (pv, x, y): func_020461B0(0x1B) (overlay load), MapPreview_Build with the map at 0x0224E7A4
+ov01 021F649C MapSelect_ShowMapPreview       # (n): func_020461B0(n + 0xC), MapPreview_Build(0x02247524, 0x020BD770[n], 0x43 - scroll, 0x54)
+ov01 021F64DC MapSelect_PrintMapValue        # (n): formats the 0x020BD770[n] +0x34 value with a %d format into TextSprite 0x02247188; a fixed placeholder string when 0x02247130[n] != 0
+# --- per-scene 3D setup: *_SetupLights are the same code as ScenePark_SetupLights; their single caller sets up 3D
+#     (func_02046298, func_020048BC, DISP3DCNT, SetupLights, func_020312FC) and loads the scene's models
+ov01 021D6890 ItemColle_SetupLights          # same calls as ScenePark_SetupLights
+ov01 021D6A90 ItemColle_Setup3D              # ItemColle_SetupGfx: func_02046298, func_020048BC, ItemColle_SetupLights, func_020312FC
+ov01 021D8B64 ColleOther_SetupLights         # same calls as ScenePark_SetupLights
+ov01 021D8DE0 ColleOther_Setup3D             # ColleOther_SetupGfx: func_02046298, func_020048BC, ColleOther_SetupLights, func_020312FC
+ov01 021E2A78 SceneAvatarTradeWl_SetupLights # same calls as ScenePark_SetupLights
+ov01 021E2598 SceneAvatarTradeWl_Load3D      # SceneAvatarTradeWl_SetupGfx: lobby/park_06_a.nsbmd + .nsbca/_a2.nsbca/.nsbta, ModelVram_Init, Ov01Camera_Set, actors
+ov01 021E5F00 SceneLobbyGroup_SetupLights    # same calls as ScenePark_SetupLights
+ov01 021E5BE0 SceneLobbyGroup_Load3D         # SceneLobbyGroup_SetupGfx: lobby/park_06.nsbmd + .nsbta, Ov01Camera_Set, actors
+ov01 021E8DD4 SceneAvatarTradeWf_SetupLights # same calls as ScenePark_SetupLights
+ov01 021E8900 SceneAvatarTradeWf_Load3D      # SceneAvatarTradeWf_SetupGfx: lobby/park_05_a.nsbmd + .nsbca/_a2.nsbca/.nsbta, ModelVram_Init, Ov01Camera_Set, actors
+ov01 021EC2DC SceneWfcConnect_SetupLights    # same calls as ScenePark_SetupLights
+ov01 021EBEA8 SceneWfcConnect_Load3D         # SceneWfcConnect_SetupGfx: lobby/park_05, park_05a or park_05b .nsbmd with .nsbta/.nsbca/.nsbma, Ov01Camera_Set, actors
+ov01 021F6F20 SceneMapSelect_SetupLights     # same calls as ScenePark_SetupLights
+ov01 021F82DC SceneMapSelect_Load3D          # SceneMapSelect_SetupGfx: park_main/park_01.nsbmd + .nsbta, Ov01Camera_Set, actors
+ov01 021FC908 SceneOpponentSelect_SetupLights # same calls as ScenePark_SetupLights; used by both OpponentSelect 3D loaders
+ov01 021FD7A8 OpponentSelect_Load3D          # called by FreePlay_PickThreeOpponents: park_01.nsbmd + .nsbta, Ov01Camera_Set, actors
+ov01 021FE13C OpponentSelect_Load3DComm      # called by Comm_ConfirmMembers: park_01.nsbmd + .nsbta, Ov01Camera_Set, actors
+ov01 02202480 SceneFreeSlot_SetupLights      # same calls as ScenePark_SetupLights
+ov01 02204A88 SceneFreeSlot_Load3D           # SceneFreeSlot_SetupGfx: free_slot/free_slot1, free_slot2(_n), free_slot_h, free_spot_n .nsbmd/.nsbta/.nsbca, Ov01Camera_Set
+ov01 02207468 SceneRuleSettings_SetupLights  # same calls as ScenePark_SetupLights
+ov01 02209A98 SceneRuleSettings_Load3D       # SceneRuleSettings_SetupGfx: park_01.nsbmd + .nsbta, Ov01Camera_Set, actors
+ov01 0220D37C SceneScore1_SetupLights        # same calls as ScenePark_SetupLights
+ov01 0220EB98 SceneScore1_Load3D             # SceneScore1_SetupGfx: 3D setup, SceneScore1_SetupLights, Ov01Actor_Construct/Init
+ov01 0221F914 SceneFriendCode_SetupLights    # same calls as ScenePark_SetupLights
+ov01 02220958 SceneFriendCode_Setup3D        # func_02046298, func_020048BC, SceneFriendCode_SetupLights, func_020312FC
+ov01 022202A8 SceneFriendCode_SetupGfx       # SceneFriendCode_Init (scene Init): Vram_DisableAndClearAll, SceneFriendCode_SetVramBanks, OBJ VRAM, Setup3D, SetupMainBgs, LoadSubGfx
+ov01 02220348 SceneFriendCode_SetVramBanks   # GX_SetBankFor* main and sub, graphics modes
+ov01 022203D8 SceneFriendCode_SetupMainBgs   # main DISPCNT (0x04000000) and BG control registers
+ov01 02220484 SceneFriendCode_LoadSubGfx     # card_browse card_main_bg/obj files (G2S_GetBG0/BG1CharPtr), MsgPanel_Init
+ov01 022230C8 SceneTourMode_SetupLights      # same calls as ScenePark_SetupLights
+ov01 02224E7C SceneTourMode_Load3D           # SceneTourMode_SetupGfx: park_main/park_01.nsbmd + .nsbta, Ov01Camera_Set, actors
+ov01 02228674 SceneParkWelcome_SetupLights   # same calls as ScenePark_SetupLights
+ov01 0222B46C SceneParkWelcome_Load3D        # SceneParkWelcome_SetupGfx: park_main/park_00.nsbmd + .nsbca, Ov01Camera_Set, actors
+ov01 0222DF24 SceneNewMemberName_SetupLights # same calls as ScenePark_SetupLights
+ov01 0222EE08 SceneNewMemberName_Load3D      # SceneNewMemberName_SetupGfx: 3D setup, SceneNewMemberName_SetupLights, Ov01Actor_Construct/Init
+# --- draw functions (no input or state handling; Sprite_SetOamTarget 0x020D3020 = main OAM, 0x020D3420 = sub OAM).
+#     "SubReleased": sub-screen draw used while [0x021C7920] is set (Sprite_SetOamTarget sub, func_0209A79C only)
+ov01 021E08F0 AvatarTradeWl_Draw             # SceneAvatarTradeWl_Update: 0x021BA724+0xA == 5 ? AvatarTradeWl_DrawMode5 : AvatarTradeWl_Draw3D + AvatarTradeWl_Draw2D
+ov01 021E091C AvatarTradeWl_Draw3D           # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw, func_0205F35C, func_02061FC4
+ov01 021E099C AvatarTradeWl_Draw2D           # MsgPanel (func_0205264C), main and sub OAM
+ov01 021E1234 AvatarTradeWl_DrawMode5        # used instead of the 3D/2D pair when 0x021BA724+0xA == 5: MsgPanel, TextBox, BgMap_CopyRect, main and sub OAM
+ov01 021E4880 LobbyGroup_Draw                # SceneLobbyGroup_Update (scene update): LobbyGroup_Draw3D, LobbyGroup_Draw2D
+ov01 021E4890 LobbyGroup_Draw3D              # Ov01Actor_UpdateAndDraw, Ov01Model_StepAnims/Draw, func_02061FC4
+ov01 021E490C LobbyGroup_Draw2D              # BgMap_CopyRect, MsgPanel, TextBox, main and sub OAM
+ov01 021E74E8 AvatarTradeWf_Draw             # SceneAvatarTradeWf_Update: AvatarTradeWf_Draw3D, AvatarTradeWf_Draw2D
+ov01 021E74F8 AvatarTradeWf_Draw3D           # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw, func_02061FC4
+ov01 021E7570 AvatarTradeWf_Draw2D           # BgMap_CopyRect, MsgPanel, main and sub OAM
+ov01 021EAF60 WfcConnect_Draw                # SceneWfcConnect_Update (scene update): WfcConnect_Draw3D, WfcConnect_Draw2D
+ov01 021EAF70 WfcConnect_Draw3D              # Ov01Actor_UpdateAndDraw, Ov01Model_StepAnims/Draw, func_02061FC4
+ov01 021EAFEC WfcConnect_Draw2D              # BgMap_CopyRect, MsgPanel, TextBox, main and sub OAM
+ov01 021EF998 Park_DrawOam                   # Park_Draw (states other than 0x65/0x66): main and sub OAM
+ov01 021F1534 Park_DrawOamStates65_66        # Park_Draw for hub states 0x65/0x66: main and sub OAM
+ov01 021F73DC MapSelect_Draw3D               # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw x4, func_02061FC4
+ov01 021F8858 MapSelect_DrawMain             # SceneMapSelect_Update: MapSelect_Draw3D, MsgPanel, main OAM
+ov01 021F9294 MapSelect_DrawSub              # SceneMapSelect_Update: BgMap_CopyRect to 0x021A4140/0x021A5180, TextBox 0x02247220, sub OAM, MapPreview_Draw
+ov01 021F9340 MapSelect_DrawSubReleased      # sub OAM with func_0209A79C(0x022470F8+0x100) only
+ov01 021FC968 OpponentSelect_Draw3D          # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw x4, func_02061FC4
+ov01 021FEDB8 OpponentSelect_DrawMain        # SceneOpponentSelect_Update outside states 7-10/0x28-0x29: OpponentSelect_Draw3D, MsgPanel, main OAM
+ov01 021FF72C OpponentSelect_DrawSub         # with OpponentSelect_DrawMain unless [0x021C7920]: TextBox, BgMap_CopyRect, sub OAM
+ov01 021FF954 OpponentSelect_DrawSubReleased # sub OAM with func_0209A79C(+0x1BC) only
+ov01 02200384 OpponentSelect_DrawMainAlt     # SceneOpponentSelect_Update for states 7-10 and 0x28-0x29: OpponentSelect_Draw3D, MsgPanel, main OAM
+ov01 0220070C OpponentSelect_DrawSubAlt      # with OpponentSelect_DrawMainAlt unless [0x021C7920]: BgMap_CopyRect, sub OAM
+ov01 02200D00 OpponentSelect_DrawSubAltReleased # sub OAM with func_0209A79C(+0x1BC) only
+ov01 02205C04 FreeSlot_DrawMain              # SceneFreeSlot_Update: 3D (ov01_func_02203E4C), BgMap_CopyRect, MsgPanel, main OAM
+ov01 02205F3C FreeSlot_DrawSub               # SceneFreeSlot_Update: BgMap_CopyRect, TextBox, sub OAM
+ov01 02205FEC FreeSlot_DrawSubReleased       # sub OAM with func_0209A79C(+0x4C) only
+ov01 0220870C RuleSettings_Draw3D            # Ov01Actor_UpdateAndDraw x4, Ov01Model_StepAnims/Draw, func_02061FC4
+ov01 0220B4A8 RuleSettings_DrawMain          # by state 0x02249468+0x3C: 2 DrawMainState2, 3 DrawMainState3, 4 DrawMainState4, 5/11 by 0x02248AA4+0x50, else DrawMainDefault
+ov01 022074C8 RuleSettings_DrawMainDefault   # RuleSettings_Draw3D, BgMap_CopyRect, MsgPanel, main OAM
+ov01 0220770C RuleSettings_DrawMainState2    # state 2 (and 5/11 with +0x50 == 0): BgMap_CopyRect, MsgPanel, main OAM
+ov01 02207D8C RuleSettings_DrawMainState3    # state 3 (and 5/11 with +0x50 != 0): BgMap_CopyRect, MsgPanel, main OAM
+ov01 022082E4 RuleSettings_DrawMainState4    # state 4: BgMap_CopyRect, MsgPanel, main OAM
+ov01 0220B538 RuleSettings_DrawSub           # SceneRuleSettings_Update: BgMap_CopyRect, TextBox, sub OAM
+ov01 0220B5E4 RuleSettings_DrawSubReleased   # sub OAM with func_0209A79C(+0xD0) only
+ov01 022330AC MapPreview_Draw                # func_02030724(2, 0, x, y) for each of the +0x12CC square sprites at +0xC
+ov01 02223128 Tour_Draw                      # SceneTourMode_Update: Ov01Actor/Ov01Model draw, BgMap_CopyRect, MsgPanel, TextBox, main and sub OAM
+ov01 022286D4 ParkWelcome_Draw               # SceneParkWelcome_Update: ParkWelcome_Draw3D, BgMap_CopyRect, MsgPanel, ParkWelcome_DrawOam
+ov01 0222883C ParkWelcome_DrawOam            # main and sub OAM
+ov01 0222A41C ParkWelcome_Draw3D             # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw, func_02061FC4
+ov01 0222DF84 NewMemberName_Draw             # SceneNewMemberName_Update (scene update): Ov01Actor_UpdateAndDraw, BgMap_CopyRect, MsgPanel, sub and main OAM
+ov01 0221F974 FriendCode_Draw                # SceneFriendCode_Update (scene update): card 3D (ov01_func_0221BD50), BgMap_CopyRect, MsgPanel, sub OAM; DWC_GetFriendKey for the shown card
+ov01 02231780 Title_Draw                     # SceneTitle_Update: BgMap_CopyRect, main and sub OAM
+# --- scene entered only from SceneAvatarTradeWl_Update (ov01_data_021E08EC): sets the rules, loads the board map, starts the board
+ov01 02234680 SceneWlBoardStart_Enter        # Scene_SetNext(3, Init, Update, Callback8, Exit); referenced only by SceneAvatarTradeWl_Update
+ov01 022346B4 SceneWlBoardStart_Init         # BG banks only; comm vtable +0x60/+0x64 callbacks (WlBoardStart_OnCommError); human flags from chara ids at 0x021BA810 (+0x34 each); 50 random swaps of 0x02244A80
+ov01 02234874 SceneWlBoardStart_Update       # 0x021BA624+0x10C = 3, 0x021BA824+0xC4 = -1, WlBoardStart_SetRules, WlBoardStart_LoadBoardMap
+ov01 022348A4 SceneWlBoardStart_Callback8    # empty
+ov01 022348A8 SceneWlBoardStart_Exit         # comm vtable +0x68 when 0x021BF238 is set
+ov01 022348D0 WlBoardStart_SetRules          # same code as ov02 Download_SetRules: 0x021BA624+0x128 = 10000 (map +0x158 == 7) or 18000, +0x12C..+0x140
+ov01 0223491C WlBoardStart_LoadBoardMap      # func_020461B0(map + 0xC), BoardMap_Load(0x0219CEAC, 0x020BD770[map], 0x021BA77C), players packed into 0x021BA76C, func_02046224 (Scene_SetNext 5)
+ov01 02234A48 WlBoardStart_OnCommError       # comm vtable +0x64 (SceneWlBoardStart_Init); same code as ov02 Download_OnCommError: Comm_DisconnectErrorScreen(a, 0, 0, b)
+# --- rule settings state handlers (SceneRuleSettings_Update jump table on [0x02249468]+0x3C)
+ov01 0220A658 RuleSettings_EditRulesCustomTarget # state 3 handler; rule list from msg-base table 0x02236FC0 (P42/P43/P46/P47/P50/P52/P54/P57/P60/P64), P46 target line instead of P45
+ov01 0220ACCC RuleSettings_EnterTargetAmount # state 4 handler; digit entry with 100000/10000 constants, TextSprite_SetValue, stores +0xBC/+0xC0, returns state 3 or 2
+ov01 02209F64 RuleSettings_EditRules         # state 2 handler; rule list from msg-base table 0x02236F84 (P42/P43/P45/P47/P50/P52/P54/P57/P60/P64)

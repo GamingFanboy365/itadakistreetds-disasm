@@ -254,7 +254,7 @@ SceneNewMemberName_Exit: @ 0x0222DC08
 	beq .L_0222DEA8
 	beq .L_0222DE9C
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0222DE9C:
@@ -308,8 +308,8 @@ ov01_data_0222DF1C: @ 0x0222DF1C
 ov01_data_0222DF20: @ 0x0222DF20
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_0222DF24
-ov01_func_0222DF24: @ 0x0222DF24
+	arm_func_start SceneNewMemberName_SetupLights
+SceneNewMemberName_SetupLights: @ 0x0222DF24
 	push {r3, lr}
 	ldr r2, ov01_data_0222DF78
 	mov r1, #0
@@ -341,8 +341,8 @@ ov01_data_0222DF7C: @ 0x0222DF7C
 ov01_data_0222DF80: @ 0x0222DF80
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_0222DF84
-ov01_func_0222DF84: @ 0x0222DF84
+	arm_func_start NewMemberName_Draw
+NewMemberName_Draw: @ 0x0222DF84
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bl func_02004828
 	ldr r0, ov01_data_0222E76C
@@ -352,7 +352,7 @@ ov01_func_0222DF84: @ 0x0222DF84
 	ldr r0, [r0, #0xac]
 	cmp r0, #0
 	beq .L_0222DFAC
-	bl ov01_func_0221CD54
+	bl Ov01Actor_UpdateAndDraw
 .L_0222DFAC:
 	bl func_0205F35C
 	bl func_02061FC4
@@ -963,9 +963,9 @@ SceneNewMemberName_SetupGfx: @ 0x0222E7A4
 	ldr r1, ov01_data_0222E858
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_0222EE08
+	bl SceneNewMemberName_Load3D
 	bl SceneNewMemberName_LoadMainGfx
-	bl Park_AskName
+	bl SceneNewMemberName_LoadSubGfx
 	pop {r3, pc}
 	.global ov01_data_0222E84C
 ov01_data_0222E84C: @ 0x0222E84C
@@ -1215,8 +1215,8 @@ ov01_data_0222EB68: @ 0x0222EB68
 ov01_data_0222EB6C: @ 0x0222EB6C
 	.word 0x0224E470
 
-	arm_func_start Park_AskName
-Park_AskName: @ 0x0222EB70
+	arm_func_start SceneNewMemberName_LoadSubGfx
+SceneNewMemberName_LoadSubGfx: @ 0x0222EB70
 	push {r4, lr}
 	sub sp, sp, #0x28
 	ldr r2, ov01_data_0222EDD8
@@ -1411,8 +1411,8 @@ ov01_data_0222EE00: @ 0x0222EE00
 ov01_data_0222EE04: @ 0x0222EE04
 	.word 0x0224E260
 
-	arm_func_start ov01_func_0222EE08
-ov01_func_0222EE08: @ 0x0222EE08
+	arm_func_start SceneNewMemberName_Load3D
+SceneNewMemberName_Load3D: @ 0x0222EE08
 	push {r4, lr}
 	sub sp, sp, #0xa8
 	mov r0, #1
@@ -1441,7 +1441,7 @@ ov01_func_0222EE08: @ 0x0222EE08
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_0222DF24
+	bl SceneNewMemberName_SetupLights
 	bl func_020312FC
 	mov r0, #0
 	add ip, sp, #0x3c
@@ -1487,7 +1487,7 @@ ov01_func_0222EE08: @ 0x0222EE08
 	beq .L_0222EF48
 	beq .L_0222EF3C
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0222EF3C:
@@ -1501,19 +1501,19 @@ ov01_func_0222EE08: @ 0x0222EE08
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0222EF64
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0222EF64:
 	ldr ip, ov01_data_0222EFDC
 	mov r1, #0
 	mov r2, r1
 	mov r3, #0x19
 	str r0, [ip, #0xac]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_0222EFDC
 	mov r1, #0xe
 	ldr r0, [r0, #0xac]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_0222EFE0
 	add r3, sp, #0
 	ldm r0, {r0, r1, r2}
@@ -1522,7 +1522,7 @@ ov01_func_0222EE08: @ 0x0222EE08
 	mov r2, r3
 	ldr r0, [r0, #0xac]
 	mov r1, #0xc000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	add sp, sp, #0xa8
 	pop {r4, pc}
 	.global ov01_data_0222EFBC
@@ -2409,7 +2409,7 @@ Park_ConfirmRegistration: @ 0x0222F99C
 	ldr r0, [r0, #0xac]
 	mov r1, #0x11
 	mov r2, #1
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	b .L_0222FB20
 .L_0222FB04:
 	mov r0, #2
@@ -2472,7 +2472,7 @@ ov01_func_0222FB7C: @ 0x0222FB7C
 	beq .L_0222FBB4
 	beq .L_0222FBA8
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0222FBA8:
@@ -2490,27 +2490,27 @@ ov01_func_0222FB7C: @ 0x0222FB7C
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0222FBE0
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0222FBE0:
 	ldr ip, ov01_data_0222FC34
 	mov r1, #0
 	mov r2, r1
 	mov r3, #0x19
 	str r0, [ip, #0xac]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_0222FC34
 	add r2, sp, #0
 	ldr r0, [r0, #0xac]
 	mov r1, #0xc000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_0222FC34
 	mov r1, #0xe
 	ldr r0, [r0, #0xac]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_0222FC34
 	ldr r0, [r0, #0xac]
-	bl ov01_func_0221CF8C
+	bl Ov01Actor_SetAvatarPolyAttr3
 	add sp, sp, #0xc
 	pop {r3, r4, pc}
 	.global ov01_data_0222FC34
@@ -4399,7 +4399,7 @@ SceneTitle_Update: @ 0x02230FC0
 	mov r0, #0
 	bl SceneParkWelcome_Enter
 .L_02231510:
-	bl ov01_func_02231780
+	bl Title_Draw
 	ldr r0, ov01_data_02231534
 	ldr r1, [r0, #0xe0]
 	add r1, r1, #1
@@ -4607,8 +4607,8 @@ ov01_data_02231778: @ 0x02231778
 ov01_data_0223177C: @ 0x0223177C
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_02231780
-ov01_func_02231780: @ 0x02231780
+	arm_func_start Title_Draw
+Title_Draw: @ 0x02231780
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_022326D4
 	mov r2, #0x20
@@ -6378,8 +6378,8 @@ ov01_data_02233000: @ 0x02233000
 ov01_data_02233004: @ 0x02233004
 	.word 0x022447BC
 
-	arm_func_start ov01_func_02233008
-ov01_func_02233008: @ 0x02233008
+	arm_func_start MapPreview_Init
+MapPreview_Init: @ 0x02233008
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, ov01_data_02233034
@@ -6398,8 +6398,8 @@ ov01_data_02233034: @ 0x02233034
 ov01_data_02233038: @ 0x02233038
 	.word 0x022447E4
 
-	arm_func_start ov01_func_0223303C
-ov01_func_0223303C: @ 0x0223303C
+	arm_func_start MapPreview_LoadKnch
+MapPreview_LoadKnch: @ 0x0223303C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #2
@@ -6420,8 +6420,8 @@ ov01_func_0223303C: @ 0x0223303C
 ov01_data_0223307C: @ 0x0223307C
 	.word 0x022447FC
 
-	arm_func_start ov01_func_02233080
-ov01_func_02233080: @ 0x02233080
+	arm_func_start MapPreview_Free
+MapPreview_Free: @ 0x02233080
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -6434,8 +6434,8 @@ ov01_func_02233080: @ 0x02233080
 	str r1, [r0, #0x2d0]
 	pop {r4, pc}
 
-	arm_func_start ov01_func_022330AC
-ov01_func_022330AC: @ 0x022330AC
+	arm_func_start MapPreview_Draw
+MapPreview_Draw: @ 0x022330AC
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldr r1, [r0]
@@ -6466,8 +6466,8 @@ ov01_func_022330AC: @ 0x022330AC
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start ov01_func_0223311C
-ov01_func_0223311C: @ 0x0223311C
+	arm_func_start MapPreview_Build
+MapPreview_Build: @ 0x0223311C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x38
 	mov sl, r0
@@ -6591,8 +6591,8 @@ ov01_data_022332E8: @ 0x022332E8
 ov01_data_022332EC: @ 0x022332EC
 	.word 0x020BB258
 
-	arm_func_start ov01_func_022332F0
-ov01_func_022332F0: @ 0x022332F0
+	arm_func_start MapPreview_BuildOverlay1B
+MapPreview_BuildOverlay1B: @ 0x022332F0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r0, #0x1b
@@ -6603,7 +6603,7 @@ ov01_func_022332F0: @ 0x022332F0
 	mov r0, r6
 	mov r2, r5
 	mov r3, r4
-	bl ov01_func_0223311C
+	bl MapPreview_Build
 	pop {r4, r5, r6, pc}
 	.global ov01_data_02233320
 ov01_data_02233320: @ 0x02233320
@@ -8140,8 +8140,8 @@ ov01_data_02234678: @ 0x02234678
 ov01_data_0223467C: @ 0x0223467C
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_02234680
-ov01_func_02234680: @ 0x02234680
+	arm_func_start SceneWlBoardStart_Enter
+SceneWlBoardStart_Enter: @ 0x02234680
 	push {r3, lr}
 	ldr ip, ov01_data_022346A4
 	ldr r1, ov01_data_022346A8
@@ -8153,19 +8153,19 @@ ov01_func_02234680: @ 0x02234680
 	pop {r3, pc}
 	.global ov01_data_022346A4
 ov01_data_022346A4: @ 0x022346A4
-	.word ov01_func_022348A8
+	.word SceneWlBoardStart_Exit
 	.global ov01_data_022346A8
 ov01_data_022346A8: @ 0x022346A8
-	.word ov01_func_022346B4
+	.word SceneWlBoardStart_Init
 	.global ov01_data_022346AC
 ov01_data_022346AC: @ 0x022346AC
-	.word ov01_func_02234874
+	.word SceneWlBoardStart_Update
 	.global ov01_data_022346B0
 ov01_data_022346B0: @ 0x022346B0
-	.word ov01_func_022348A4
+	.word SceneWlBoardStart_Callback8
 
-	arm_func_start ov01_func_022346B4
-ov01_func_022346B4: @ 0x022346B4
+	arm_func_start SceneWlBoardStart_Init
+SceneWlBoardStart_Init: @ 0x022346B4
 	push {r3, r4, r5, lr}
 	bl Vram_DisableAndClearAll
 	mov r0, #1
@@ -8284,7 +8284,7 @@ ov01_data_02234850: @ 0x02234850
 	.word ov01_func_02234A60
 	.global ov01_data_02234854
 ov01_data_02234854: @ 0x02234854
-	.word ov01_func_02234A48
+	.word WlBoardStart_OnCommError
 	.global ov01_data_02234858
 ov01_data_02234858: @ 0x02234858
 	.word 0x0224E764
@@ -8307,8 +8307,8 @@ ov01_data_0223486C: @ 0x0223486C
 ov01_data_02234870: @ 0x02234870
 	.word 0x0219C980
 
-	arm_func_start ov01_func_02234874
-ov01_func_02234874: @ 0x02234874
+	arm_func_start SceneWlBoardStart_Update
+SceneWlBoardStart_Update: @ 0x02234874
 	push {r3, lr}
 	ldr r1, ov01_data_0223489C
 	mov r2, #3
@@ -8316,8 +8316,8 @@ ov01_func_02234874: @ 0x02234874
 	str r2, [r1, #0x10c]
 	sub r1, r2, #4
 	strh r1, [r0, #0xc4]
-	bl ov01_func_022348D0
-	bl ov01_func_0223491C
+	bl WlBoardStart_SetRules
+	bl WlBoardStart_LoadBoardMap
 	pop {r3, pc}
 	.global ov01_data_0223489C
 ov01_data_0223489C: @ 0x0223489C
@@ -8326,12 +8326,12 @@ ov01_data_0223489C: @ 0x0223489C
 ov01_data_022348A0: @ 0x022348A0
 	.word 0x021BA824
 
-	arm_func_start ov01_func_022348A4
-ov01_func_022348A4: @ 0x022348A4
+	arm_func_start SceneWlBoardStart_Callback8
+SceneWlBoardStart_Callback8: @ 0x022348A4
 	bx lr
 
-	arm_func_start ov01_func_022348A8
-ov01_func_022348A8: @ 0x022348A8
+	arm_func_start SceneWlBoardStart_Exit
+SceneWlBoardStart_Exit: @ 0x022348A8
 	push {r3, lr}
 	ldr r0, ov01_data_022348CC
 	ldr r0, [r0]
@@ -8345,8 +8345,8 @@ ov01_func_022348A8: @ 0x022348A8
 ov01_data_022348CC: @ 0x022348CC
 	.word 0x021BF238
 
-	arm_func_start ov01_func_022348D0
-ov01_func_022348D0: @ 0x022348D0
+	arm_func_start WlBoardStart_SetRules
+WlBoardStart_SetRules: @ 0x022348D0
 	ldr r0, ov01_data_02234910
 	mov r2, #1
 	ldr r1, [r0, #0x158]
@@ -8373,8 +8373,8 @@ ov01_data_02234914: @ 0x02234914
 ov01_data_02234918: @ 0x02234918
 	.word 0x00004650
 
-	arm_func_start ov01_func_0223491C
-ov01_func_0223491C: @ 0x0223491C
+	arm_func_start WlBoardStart_LoadBoardMap
+WlBoardStart_LoadBoardMap: @ 0x0223491C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldr r0, ov01_data_02234A20
@@ -8473,8 +8473,8 @@ ov01_data_02234A40: @ 0x02234A40
 ov01_data_02234A44: @ 0x02234A44
 	.word 0x0223A1C4
 
-	arm_func_start ov01_func_02234A48
-ov01_func_02234A48: @ 0x02234A48
+	arm_func_start WlBoardStart_OnCommError
+WlBoardStart_OnCommError: @ 0x02234A48
 	ldr ip, ov01_data_02234A5C
 	mov r3, r1
 	mov r1, #0

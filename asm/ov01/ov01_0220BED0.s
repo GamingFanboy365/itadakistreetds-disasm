@@ -55,7 +55,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	ldr r2, [sl, #0x1c]
 	ldr r3, [sl, #0x24]
 	add r0, sl, #0x34
-	bl ov01_func_021D1208
+	bl SpriteObj_Init
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #7
@@ -65,7 +65,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	ldr r2, [sl, #0x1c]
 	ldr r3, [sl, #0x24]
 	add r0, sl, #0x80
-	bl ov01_func_021D1208
+	bl SpriteObj_Init
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #9
@@ -75,7 +75,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	ldr r2, [sl, #0x1c]
 	ldr r3, [sl, #0x24]
 	add r0, sl, #0xcc
-	bl ov01_func_021D1208
+	bl SpriteObj_Init
 	mov r0, #0
 	str r0, [sp]
 	mov r0, #6
@@ -85,7 +85,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	ldr r2, [sl, #0x1c]
 	ldr r3, [sl, #0x24]
 	add r0, sl, #0x118
-	bl ov01_func_021D1208
+	bl SpriteObj_Init
 	mov r0, #0
 	str r0, [sp]
 	mov r4, #1
@@ -94,7 +94,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	mov r2, #0x4000
 	mov r3, #2
 	str r4, [sp, #4]
-	bl ov01_func_021D1254
+	bl SpriteObj_Place
 	mov r0, #0
 	str r0, [sp]
 	add r0, sl, #0x80
@@ -102,7 +102,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	mov r2, #0x40000
 	mov r3, #2
 	str r4, [sp, #4]
-	bl ov01_func_021D1254
+	bl SpriteObj_Place
 	mov r0, #0
 	str r0, [sp]
 	add r0, sl, #0xcc
@@ -110,7 +110,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	mov r2, #0x90000
 	mov r3, #2
 	str r4, [sp, #4]
-	bl ov01_func_021D1254
+	bl SpriteObj_Place
 	mov r1, #0
 	str r1, [sp]
 	mov r0, r4
@@ -118,7 +118,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	add r0, sl, #0x118
 	mov r2, r1
 	mov r3, #2
-	bl ov01_func_021D1254
+	bl SpriteObj_Place
 	mov r8, #0
 	mov sb, #0x40
 	add r7, sl, #0x34
@@ -134,7 +134,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	ldr r3, [sl, #0x24]
 	add r0, r7, r6
 	mov r1, r4
-	bl ov01_func_021D1208
+	bl SpriteObj_Init
 	cmp sb, #0
 	lsl r0, sb, #0xc
 	ble .L_0220C0EC
@@ -157,7 +157,7 @@ ov01_func_0220BED0: @ 0x0220BED0
 	add r0, r7, r6
 	mov r1, #0x8000
 	mov r3, #2
-	bl ov01_func_021D1254
+	bl SpriteObj_Place
 	add r8, r8, #1
 	add sb, sb, #0x10
 	cmp r8, #5
@@ -245,10 +245,10 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 .L_0220C244:
 	add r0, sl, #0x80
 	mov r1, #1
-	bl ov01_func_021D12A8
+	bl SpriteObj_SetVisible
 	add r0, sl, #0xcc
 	mov r1, #1
-	bl ov01_func_021D12A8
+	bl SpriteObj_SetVisible
 	mov r0, sl
 	bl ov01_func_0220CB28
 	cmp r0, #1
@@ -259,12 +259,12 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 .L_0220C278:
 	add r0, sl, #0x80
 	mov r1, #0
-	bl ov01_func_021D12A8
+	bl SpriteObj_SetVisible
 	b .L_0220C294
 .L_0220C288:
 	add r0, sl, #0xcc
 	mov r1, #0
-	bl ov01_func_021D12A8
+	bl SpriteObj_SetVisible
 .L_0220C294:
 	ldr r0, ov01_data_0220C410
 	mov r2, #1
@@ -273,11 +273,11 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	add r0, sl, #0x80
 	bne .L_0220C2B8
 	mov r1, #7
-	bl ov01_func_021D12B0
+	bl SpriteObj_StartAnim
 	b .L_0220C2C0
 .L_0220C2B8:
 	mov r1, #8
-	bl ov01_func_021D12B0
+	bl SpriteObj_StartAnim
 .L_0220C2C0:
 	ldr r0, ov01_data_0220C410
 	mov r2, #1
@@ -286,11 +286,11 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	add r0, sl, #0xcc
 	bne .L_0220C2E4
 	mov r1, #9
-	bl ov01_func_021D12B0
+	bl SpriteObj_StartAnim
 	b .L_0220C2EC
 .L_0220C2E4:
 	mov r1, #0xa
-	bl ov01_func_021D12B0
+	bl SpriteObj_StartAnim
 .L_0220C2EC:
 	mov r4, #0x4c
 	mov sb, #0
@@ -307,13 +307,13 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	mla r0, r1, r5, r8
 	mov r1, r7
 	mov r2, r6
-	bl ov01_func_021D12B0
+	bl SpriteObj_StartAnim
 	b .L_0220C33C
 .L_0220C32C:
 	mla r0, r1, r4, r8
 	mov r1, fp
 	mov r2, #1
-	bl ov01_func_021D12B0
+	bl SpriteObj_StartAnim
 .L_0220C33C:
 	add sb, sb, #1
 	cmp sb, #5
@@ -346,7 +346,7 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	add r2, r1, #0x43000
 	add r0, sl, #0x118
 	mov r1, #0xf0000
-	bl ov01_func_021D128C
+	bl SpriteObj_SetPos
 	ldr r0, ov01_data_0220C41C
 	mov r1, #0x80
 	mov r2, #1
@@ -358,7 +358,7 @@ ColleBgm_HandleInput: @ 0x0220C1AC
 	mov r4, #0
 .L_0220C3D8:
 	mov r0, r5
-	bl ov01_func_021D13B8
+	bl SpriteObj_Draw
 	add r4, r4, #1
 	cmp r4, #9
 	add r5, r5, #0x4c
@@ -989,10 +989,10 @@ ov01_data_0220CBCC: @ 0x0220CBCC
 	.word 0x022402DC
 	.global ov01_data_0220CBD0
 ov01_data_0220CBD0: @ 0x0220CBD0
-	.word ov01_func_021D11B8
+	.word SpriteObj_ArrayDtor
 	.global ov01_data_0220CBD4
 ov01_data_0220CBD4: @ 0x0220CBD4
-	.word ov01_func_021D1198
+	.word SpriteObj_ArrayCtor
 	.global ov01_data_0220CBD8
 ov01_data_0220CBD8: @ 0x0220CBD8
 	.word 0x0000046C
@@ -1026,7 +1026,7 @@ ov01_data_0220CC28: @ 0x0220CC28
 ColleBgm_Update: @ 0x0220CC2C
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D8F60
+	bl ColleOther_UpdateGfx
 	mov r0, r4
 	bl ov01_func_021D9100
 	mov r0, r4
@@ -1045,8 +1045,8 @@ ColleBgm_Update: @ 0x0220CC2C
 ov01_data_0220CC70: @ 0x0220CC70
 	.word 0x0219C6E0
 
-	arm_func_start ov01_func_0220CC74
-ov01_func_0220CC74: @ 0x0220CC74
+	arm_func_start ColleBgm_Callback8
+ColleBgm_Callback8: @ 0x0220CC74
 	push {r4, lr}
 	mov r4, r0
 	bl ov01_func_021D9104
@@ -1062,11 +1062,11 @@ ov01_func_0220CC74: @ 0x0220CC74
 ColleBgm_Exit: @ 0x0220CC9C
 	push {r4, lr}
 	mov r4, r0
-	bl ov01_func_021D9108
+	bl ColleOther_FreeMainGfx
 	mov r0, r4
-	bl ov01_func_021D92B4
+	bl ColleOther_FreeSubGfx
 	mov r0, r4
-	bl ov01_func_021D8F94
+	bl ColleOther_ReleaseGfx
 	mov r0, r4
 	bl ov01_func_0220C474
 	mov r0, r4
@@ -1576,7 +1576,7 @@ SceneScore1_Exit: @ 0x0220D14C
 	beq .L_0220D2FC
 	beq .L_0220D2F0
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0220D2F0:
@@ -1633,8 +1633,8 @@ ov01_data_0220D374: @ 0x0220D374
 ov01_data_0220D378: @ 0x0220D378
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_0220D37C
-ov01_func_0220D37C: @ 0x0220D37C
+	arm_func_start SceneScore1_SetupLights
+SceneScore1_SetupLights: @ 0x0220D37C
 	push {r3, lr}
 	ldr r2, ov01_data_0220D3D0
 	mov r1, #0
@@ -1690,7 +1690,7 @@ ov01_func_0220D3DC: @ 0x0220D3DC
 	beq .L_0220D438
 	ldr r2, ov01_data_0220D7D0
 	mov r1, r4
-	bl ov01_func_0221CEE0
+	bl Ov01Actor_UpdateAndDrawFixedCam
 .L_0220D438:
 	bl func_0205F35C
 	bl func_02061FC4
@@ -2002,7 +2002,7 @@ ov01_func_0220D7FC: @ 0x0220D7FC
 	beq .L_0220D834
 	mov r1, r4
 	mov r2, #0x1000
-	bl ov01_func_0221CEE0
+	bl Ov01Actor_UpdateAndDrawFixedCam
 .L_0220D834:
 	bl func_0205F35C
 	bl func_02061FC4
@@ -2329,7 +2329,7 @@ ov01_func_0220DC9C: @ 0x0220DC9C
 	beq .L_0220DCDC
 	mov r1, r4
 	mov r2, #0x1000
-	bl ov01_func_0221CEE0
+	bl Ov01Actor_UpdateAndDrawFixedCam
 .L_0220DCDC:
 	bl func_0205F35C
 	bl func_02061FC4
@@ -2673,7 +2673,7 @@ SceneScore1_SetupGfx: @ 0x0220E104
 	ldr r1, ov01_data_0220E1B4
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_0220EB98
+	bl SceneScore1_Load3D
 	bl SceneScore1_LoadMainGfx
 	bl SceneScore1_LoadSubGfx
 	pop {r3, pc}
@@ -3420,8 +3420,8 @@ ov01_data_0220EB90: @ 0x0220EB90
 ov01_data_0220EB94: @ 0x0220EB94
 	.word 0x00003054
 
-	arm_func_start ov01_func_0220EB98
-ov01_func_0220EB98: @ 0x0220EB98
+	arm_func_start SceneScore1_Load3D
+SceneScore1_Load3D: @ 0x0220EB98
 	push {r4, lr}
 	mov r0, #1
 	mov r1, #0x4000
@@ -3449,7 +3449,7 @@ ov01_func_0220EB98: @ 0x0220EB98
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_0220D37C
+	bl SceneScore1_SetupLights
 	bl func_020312FC
 	ldr r0, ov01_data_0220EC84
 	ldr r4, [r0, #0x240]
@@ -3457,7 +3457,7 @@ ov01_func_0220EB98: @ 0x0220EB98
 	beq .L_0220EC3C
 	beq .L_0220EC30
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0220EC30:
@@ -3471,14 +3471,14 @@ ov01_func_0220EB98: @ 0x0220EB98
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0220EC58
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0220EC58:
 	ldr ip, ov01_data_0220EC84
 	mov r1, #0
 	mov r2, r1
 	mov r3, #0x19
 	str r0, [ip, #0x240]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	pop {r4, pc}
 	.global ov01_data_0220EC74
 ov01_data_0220EC74: @ 0x0220EC74
@@ -5557,7 +5557,7 @@ ov01_func_02210808: @ 0x02210808
 	beq .L_0221083C
 	beq .L_02210830
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02210830:
@@ -5571,7 +5571,7 @@ ov01_func_02210808: @ 0x02210808
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02210858
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_02210858:
 	ldr r2, ov01_data_02210878
 	ldr r1, ov01_data_0221087C
@@ -5579,7 +5579,7 @@ ov01_func_02210808: @ 0x02210808
 	ldrh r3, [r1, #0x68]
 	mov r1, #0
 	mov r2, r1
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	pop {r4, pc}
 	.global ov01_data_02210878
 ov01_data_02210878: @ 0x02210878

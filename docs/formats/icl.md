@@ -38,7 +38,7 @@ DISPCNT, so 8bpp sprites then take their colours from extended slot
 character portraits (`fr_cha.icl`), trophies (`score_trophy.icl`), player
 faces (`shoki_avatar.icl`) and others are coloured.
 `tools/gfxrefs.py --ext` lists the call sites. One wrapper builds its path
-with sprintf: `ov01_func_021D0134(engine, slot, count)` uploads
+with sprintf: `AvatarEdit_LoadPalette(engine, slot, count)` uploads
 `/Other_scene/shop/Ava.icl` as OBJ extended slot `slot` of that engine (shop
 avatars). gfxrefs models it (`EXT_WRAPPERS`) and counts each call with
 constant arguments as an upload in the caller.

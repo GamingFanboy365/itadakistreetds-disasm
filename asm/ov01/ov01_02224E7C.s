@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_02224E7C
-ov01_func_02224E7C: @ 0x02224E7C
+	arm_func_start SceneTourMode_Load3D
+SceneTourMode_Load3D: @ 0x02224E7C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x38
 	mov r0, #2
@@ -35,7 +35,7 @@ ov01_func_02224E7C: @ 0x02224E7C
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_022230C8
+	bl SceneTourMode_SetupLights
 	bl func_020312FC
 	ldr r0, ov01_data_0222517C
 	ldr r4, [r0, #4]
@@ -43,7 +43,7 @@ ov01_func_02224E7C: @ 0x02224E7C
 	beq .L_02224F24
 	beq .L_02224F18
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02224F18:
@@ -60,7 +60,7 @@ ov01_func_02224E7C: @ 0x02224E7C
 	beq .L_02224F54
 	beq .L_02224F50
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_02224F50:
@@ -101,47 +101,47 @@ ov01_func_02224E7C: @ 0x02224E7C
 	strh r0, [ip, #4]
 	ldr r3, [ip]
 	ldm r1, {r0, r1, r2}
-	bl ov01_func_0221D0E0
+	bl Ov01Camera_Set
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02224FFC
 	ldr r1, ov01_data_02225190
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02224FFC:
 	ldr ip, ov01_data_0222517C
 	mov r2, #0
 	ldr r1, ov01_data_02225194
 	mov r3, r2
 	str r0, [ip, #4]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	ldr r0, ov01_data_0222517C
 	mov r1, #0
 	ldr r0, [r0, #4]
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0222503C
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0222503C:
 	ldr ip, ov01_data_0222517C
 	mov r1, #0
 	mov r2, #4
 	mov r3, #0x19
 	str r0, [ip, #0x38]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_0222517C
 	add r2, sp, #0x20
 	ldr r0, [r0, #0x38]
 	mov r1, #0xe000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_0222517C
 	mov r1, #0xe
 	ldr r0, [r0, #0x38]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_02225198
 	bl func_020669A4
 	ldr r0, ov01_data_0222519C
@@ -157,24 +157,24 @@ ov01_func_02224E7C: @ 0x02224E7C
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_022250B8
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_022250B8:
 	ldr ip, ov01_data_0222517C
 	mov r1, #0
 	mov r2, #4
 	mov r3, #0x14
 	str r0, [ip, #0x3c]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_0222517C
 	add r2, sp, #0x2c
 	ldr r0, [r0, #0x3c]
 	mov r1, #0xa000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_0222517C
 	mov r1, #0xc
 	ldr r0, [r0, #0x3c]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 .L_022250F8:
 	bl func_02004828
 	ldr r0, ov01_data_022251A0
@@ -258,7 +258,7 @@ ov01_func_022251A4: @ 0x022251A4
 	beq .L_022251DC
 	beq .L_022251D0
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_022251D0:
@@ -275,7 +275,7 @@ ov01_func_022251A4: @ 0x022251A4
 	beq .L_0222520C
 	beq .L_02225208
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_02225208:
@@ -315,7 +315,7 @@ ov01_func_022251A4: @ 0x022251A4
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_022230C8
+	bl SceneTourMode_SetupLights
 	bl func_020312FC
 	mov r4, #0
 	ldr r1, ov01_data_02225708
@@ -341,25 +341,25 @@ ov01_func_022251A4: @ 0x022251A4
 	strh r0, [r4, #4]
 	ldr r3, [r4]
 	ldm r1, {r0, r1, r2}
-	bl ov01_func_0221D0E0
+	bl Ov01Camera_Set
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02225318
 	ldr r1, ov01_data_02225728
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02225318:
 	ldr r4, ov01_data_02225708
 	mov r2, #0
 	ldr r1, ov01_data_0222572C
 	mov r3, r2
 	str r0, [r4, #4]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	mov r0, r4
 	ldr r0, [r0, #4]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	ldr r8, ov01_data_02225730
 	add r7, sp, #0x38
 	ldm r8!, {r0, r1, r2, r3}
@@ -382,19 +382,19 @@ ov01_func_022251A4: @ 0x022251A4
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_022253A0
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_022253A0:
 	ldr r4, ov01_data_02225708
 	mov r1, #0
 	mov r2, #4
 	mov r3, #0x19
 	str r0, [r4, #0x38]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	mov r0, r4
 	ldrh r1, [sp, #0x18]
 	ldr r0, [r0, #0x38]
 	add r2, sp, #0x38
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	mov fp, #6
 	ldr r7, ov01_data_0222570C
 	ldr r8, ov01_data_0222573C
@@ -421,7 +421,7 @@ ov01_func_022251A4: @ 0x022251A4
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02225430
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_02225430:
 	ldrh r2, [r5, #0x46]
 	ldrh r1, [r5, #0x4c]
@@ -432,12 +432,12 @@ ov01_func_022251A4: @ 0x022251A4
 	ldrh r3, [r1, #-2]
 	mov r1, #0
 	mov r2, #4
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	lsl r1, sl, #1
 	ldrh r1, [r6, r1]
 	ldr r0, [r7, sl, lsl #2]
 	mov r2, sb
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	add sl, sl, #1
 	add sb, sb, #0xc
 	cmp sl, #4
@@ -712,7 +712,7 @@ ov01_func_02225784: @ 0x02225784
 	beq .L_022257BC
 	beq .L_022257B0
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_022257B0:
@@ -729,7 +729,7 @@ ov01_func_02225784: @ 0x02225784
 	beq .L_022257EC
 	beq .L_022257E8
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_022257E8:
@@ -766,7 +766,7 @@ ov01_func_02225784: @ 0x02225784
 	strh r0, [r4, #4]
 	ldr r3, [r4]
 	ldm r1, {r0, r1, r2}
-	bl ov01_func_0221D0E0
+	bl Ov01Camera_Set
 	mov r0, #0x20
 	bl GX_SetBankForOBJExtPltt
 	ldr r0, ov01_data_022259CC
@@ -783,7 +783,7 @@ ov01_func_02225784: @ 0x02225784
 	mov r0, r4
 	bl Mem_Free
 .L_022258A8:
-	bl ov01_func_02224E7C
+	bl SceneTourMode_Load3D
 	ldr r0, ov01_data_022259D0
 	ldr r1, ov01_data_022259D4
 	bl File_LoadTo
@@ -996,7 +996,7 @@ Tour_PickTour: @ 0x022259E8
 	ldr r1, ov01_data_02225E18
 	str r2, [sp, #8]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	b .L_02225BA0
 .L_02225B80:
 	ldr r0, ov01_data_02225E0C
@@ -1218,7 +1218,7 @@ ov01_func_02225E3C: @ 0x02225E3C
 	beq .L_02225E74
 	beq .L_02225E68
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02225E68:
@@ -1242,7 +1242,7 @@ ov01_func_02225E3C: @ 0x02225E3C
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02225EB8
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_02225EB8:
 	ldr r1, ov01_data_02225F44
 	ldr ip, ov01_data_02225F30
@@ -1253,12 +1253,12 @@ ov01_func_02225E3C: @ 0x02225E3C
 	ldrh r3, [r2, r3]
 	mov r2, #4
 	str r0, [ip, #0x3c]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_02225F30
 	add r2, sp, #0xc
 	ldr r0, [r0, #0x3c]
 	mov r1, #0xa000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_02225F44
 	mov r1, #0
 	strh r1, [r0, #0x58]
@@ -1271,7 +1271,7 @@ ov01_func_02225E3C: @ 0x02225E3C
 	add r1, sp, #0x18
 	ldr r0, [r0, #0x3c]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global ov01_data_02225F30
@@ -1440,7 +1440,7 @@ ov01_func_022260F0: @ 0x022260F0
 	mov r1, r4
 	mov r2, #0x43
 	mov r3, #0x60
-	bl ov01_func_0223311C
+	bl MapPreview_Build
 	pop {r4, pc}
 	.global ov01_data_0222611C
 ov01_data_0222611C: @ 0x0222611C
@@ -1665,7 +1665,7 @@ ov01_data_02226414: @ 0x02226414
 	.word SceneParkWelcome_Exit
 	.global ov01_data_02226418
 ov01_data_02226418: @ 0x02226418
-	.word Park_AskPlayerName
+	.word SceneParkWelcome_Init
 	.global ov01_data_0222641C
 ov01_data_0222641C: @ 0x0222641C
 	.word SceneParkWelcome_Update
@@ -1673,8 +1673,8 @@ ov01_data_0222641C: @ 0x0222641C
 ov01_data_02226420: @ 0x02226420
 	.word SceneParkWelcome_Callback8
 
-	arm_func_start Park_AskPlayerName
-Park_AskPlayerName: @ 0x02226424
+	arm_func_start SceneParkWelcome_Init
+SceneParkWelcome_Init: @ 0x02226424
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	ldr r1, ov01_data_02226B30
@@ -2085,7 +2085,7 @@ Park_AskPlayerName: @ 0x02226424
 	ldr r0, ov01_data_02226B38
 	ldr r1, ov01_data_02226B9C
 	ldr r0, [r0, #0x1c]
-	bl ov01_func_0221CF7C
+	bl Ov01Actor_SetTint
 	b .L_02226AF0
 .L_02226A1C:
 	cmp r0, #0x14
@@ -2125,7 +2125,7 @@ Park_AskPlayerName: @ 0x02226424
 	ldr r2, ov01_data_02226BAC
 	ldr r0, [r0, #0x18]
 	mov r1, #0xe000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r1, ov01_data_02226BB0
 	mov r2, #0
 	ldr r0, ov01_data_02226B44
@@ -2442,7 +2442,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	ldr r0, ov01_data_02227B84
 	ldr r1, ov01_data_02227B9C
 	ldr r0, [r0, #0x1c]
-	bl ov01_func_0221CF7C
+	bl Ov01Actor_SetTint
 	ldr r0, ov01_data_02227B84
 	mov r1, #0x3000
 	str r1, [r0, #0x4cc]
@@ -2451,7 +2451,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	beq .L_0222833C
 	ldr r2, ov01_data_02227BA0
 	mov r1, #0xb800
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	b .L_0222833C
 .L_02226E24:
 	mov r2, #2
@@ -2755,7 +2755,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	ldr r0, ov01_data_02227B84
 	ldr r1, ov01_data_02227B9C
 	ldr r0, [r0, #0x1c]
-	bl ov01_func_0221CF7C
+	bl Ov01Actor_SetTint
 	ldr r0, ov01_data_02227B84
 	mov r1, #0x3000
 	str r1, [r0, #0x4cc]
@@ -2764,7 +2764,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	beq .L_022272F8
 	ldr r2, ov01_data_02227BA0
 	mov r1, #0xb800
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	b .L_022272F8
 .L_022272C8:
 	mov r2, #2
@@ -2898,7 +2898,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	ldr r0, ov01_data_02227B84
 	ldr r1, ov01_data_02227B9C
 	ldr r0, [r0, #0x1c]
-	bl ov01_func_0221CF7C
+	bl Ov01Actor_SetTint
 	ldr r0, ov01_data_02227B84
 	mov r1, #0x3000
 	str r1, [r0, #0x4cc]
@@ -2907,7 +2907,7 @@ SceneParkWelcome_Update: @ 0x02226BBC
 	beq .L_0222833C
 	ldr r2, ov01_data_02227BA0
 	mov r1, #0xb800
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	b .L_0222833C
 .L_022274D4:
 	bl Park_PickNameToErase
@@ -3592,7 +3592,7 @@ ov01_data_02227C10: @ 0x02227C10
 	mov r1, #0
 	ldr r0, [r0]
 	mov r2, r1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	ldr r0, ov01_data_02227B90
 	ldrh r0, [r0, #0xbe]
 	bl SceneNewMemberName_Enter
@@ -3782,14 +3782,14 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r1, ov01_data_02228368
 	ldr r0, [r0, #0x18]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	ldr r1, ov01_data_0222836C
 	mov r0, #0
 	bl func_0205F504
 	ldr r0, ov01_data_02227B84
 	ldr r1, ov01_data_0222836C
 	ldr r0, [r0, #0x1c]
-	bl ov01_func_0221CF7C
+	bl Ov01Actor_SetTint
 	ldr r0, ov01_data_02227BA8
 	bl func_020591D4
 	ldr r0, ov01_data_02227BA8
@@ -3816,7 +3816,7 @@ ov01_data_02227C10: @ 0x02227C10
 .L_022280E8:
 	ldr r0, ov01_data_02227B84
 	ldr r0, [r0, #0x18]
-	bl ov01_func_0221CE8C
+	bl Ov01Actor_IsMoving
 	cmp r0, #0
 	bne .L_0222833C
 	ldr r0, ov01_data_02227B84
@@ -3834,7 +3834,7 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r0, ov01_data_02227B84
 	mov r1, #0xe000
 	ldr r0, [r0, #0x18]
-	bl ov01_func_0221CEA8
+	bl Ov01Actor_SetAngleAndIdle
 	b .L_0222833C
 .L_02228140:
 	ldr r0, ov01_data_02227B88
@@ -3859,13 +3859,13 @@ ov01_data_02227C10: @ 0x02227C10
 	str r2, [r0, #0x47c]
 	ldr r0, [r0]
 	mov r2, r1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	mov r0, #0xa3
 	bl Snd_PlaySe
 	b .L_0222833C
 .L_022281A8:
 	ldr r0, [r3]
-	bl ov01_func_0221D488
+	bl Ov01Model_AnimEnded
 	cmp r0, #0
 	beq .L_0222833C
 	ldr r6, ov01_data_02228374
@@ -3886,7 +3886,7 @@ ov01_data_02227C10: @ 0x02227C10
 	stmib sp, {r0, r3}
 	ldr r0, [r2, #0x18]
 	ldm r4, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	mov r0, #0xa000
 	str r0, [sp]
 	mov r0, #4
@@ -3897,11 +3897,11 @@ ov01_data_02227C10: @ 0x02227C10
 	add r1, sp, #0x30
 	ldr r0, [r0, #0x1c]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	b .L_0222833C
 .L_02228234:
 	ldr r0, [r3, #0x18]
-	bl ov01_func_0221CE8C
+	bl Ov01Actor_IsMoving
 	cmp r0, #0
 	bne .L_0222833C
 	ldr r6, ov01_data_02228378
@@ -3922,7 +3922,7 @@ ov01_data_02227C10: @ 0x02227C10
 	stmib sp, {r0, r3}
 	ldr r0, [r2, #0x18]
 	ldm r4, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	mov r0, #0x3c000
 	str r0, [sp]
 	mov r0, #4
@@ -3933,7 +3933,7 @@ ov01_data_02227C10: @ 0x02227C10
 	add r1, sp, #0x18
 	ldr r0, [r0, #0x1c]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	mov r0, #0
 	mov r1, #0x1e
 	bl Snd_FadeBgmVolume
@@ -3961,11 +3961,11 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r0, ov01_data_02227B84
 	mov r1, #0xe000
 	ldr r0, [r0, #0x18]
-	bl ov01_func_0221CEA8
+	bl Ov01Actor_SetAngleAndIdle
 	ldr r0, ov01_data_02227B84
 	mov r1, #0xe000
 	ldr r0, [r0, #0x1c]
-	bl ov01_func_0221CEA8
+	bl Ov01Actor_SetAngleAndIdle
 	mov r0, #0
 	bl ScenePark_Enter
 .L_0222833C:
@@ -3973,7 +3973,7 @@ ov01_data_02227C10: @ 0x02227C10
 	bl func_02042C50
 	ldr r0, ov01_data_0222837C
 	bl func_02042CD8
-	bl ov01_func_022286D4
+	bl ParkWelcome_Draw
 	add sp, sp, #0x118
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_02228358
@@ -4183,7 +4183,7 @@ SceneParkWelcome_Exit: @ 0x02228458
 	beq .L_022285D0
 	beq .L_022285C4
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_022285C4:
@@ -4200,7 +4200,7 @@ SceneParkWelcome_Exit: @ 0x02228458
 	beq .L_02228600
 	beq .L_022285FC
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_022285FC:
@@ -4252,8 +4252,8 @@ ov01_data_0222866C: @ 0x0222866C
 ov01_data_02228670: @ 0x02228670
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_02228674
-ov01_func_02228674: @ 0x02228674
+	arm_func_start SceneParkWelcome_SetupLights
+SceneParkWelcome_SetupLights: @ 0x02228674
 	push {r3, lr}
 	ldr r2, ov01_data_022286C8
 	mov r1, #0
@@ -4285,10 +4285,10 @@ ov01_data_022286CC: @ 0x022286CC
 ov01_data_022286D0: @ 0x022286D0
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_022286D4
-ov01_func_022286D4: @ 0x022286D4
+	arm_func_start ParkWelcome_Draw
+ParkWelcome_Draw: @ 0x022286D4
 	push {r3, lr}
-	bl ov01_func_0222A41C
+	bl ParkWelcome_Draw3D
 	ldr r0, ov01_data_02228818
 	ldr r1, ov01_data_0222881C
 	ldr r0, [r0, #0x48c]
@@ -4372,7 +4372,7 @@ ov01_func_022286D4: @ 0x022286D4
 	mov r3, #0x18
 	bl BgMap_CopyRect
 .L_02228810:
-	bl ov01_func_0222883C
+	bl ParkWelcome_DrawOam
 	pop {r3, pc}
 	.global ov01_data_02228818
 ov01_data_02228818: @ 0x02228818
@@ -4402,8 +4402,8 @@ ov01_data_02228834: @ 0x02228834
 ov01_data_02228838: @ 0x02228838
 	.word 0x0224DF1C
 
-	arm_func_start ov01_func_0222883C
-ov01_func_0222883C: @ 0x0222883C
+	arm_func_start ParkWelcome_DrawOam
+ParkWelcome_DrawOam: @ 0x0222883C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	ldr r0, ov01_data_022297A4
@@ -6405,18 +6405,18 @@ ov01_data_0222A414: @ 0x0222A414
 ov01_data_0222A418: @ 0x0222A418
 	.word 0x000030AE
 
-	arm_func_start ov01_func_0222A41C
-ov01_func_0222A41C: @ 0x0222A41C
+	arm_func_start ParkWelcome_Draw3D
+ParkWelcome_Draw3D: @ 0x0222A41C
 	push {r3, lr}
 	bl func_02004828
 	ldr r0, ov01_data_0222A498
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L_0222A444
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, ov01_data_0222A498
 	ldr r0, [r0]
-	bl ov01_func_0221D230
+	bl Ov01Model_Draw
 .L_0222A444:
 	ldr r0, ov01_data_0222A498
 	ldr r1, [r0, #0x47c]
@@ -6427,13 +6427,13 @@ ov01_func_0222A41C: @ 0x0222A41C
 	ldrne r0, [r0, #0x18]
 	cmpne r0, #0
 	beq .L_0222A46C
-	bl ov01_func_0221CD54
+	bl Ov01Actor_UpdateAndDraw
 .L_0222A46C:
 	ldr r0, ov01_data_0222A498
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
 	beq .L_0222A480
-	bl ov01_func_0221CD54
+	bl Ov01Actor_UpdateAndDraw
 .L_0222A480:
 	bl func_0205F35C
 	bl func_02061FC4
@@ -6490,7 +6490,7 @@ SceneParkWelcome_SetupGfx: @ 0x0222A4A0
 	bl func_0204EEE8
 	ldr r0, ov01_data_0222A55C
 	bl func_02042BE4
-	bl ov01_func_0222B46C
+	bl SceneParkWelcome_Load3D
 	bl SceneParkWelcome_LoadMainGfx
 	bl SceneParkWelcome_LoadSubGfx
 	pop {r3, pc}
@@ -7590,8 +7590,8 @@ ov01_data_0222B464: @ 0x0222B464
 ov01_data_0222B468: @ 0x0222B468
 	.word 0x0224DDF0
 
-	arm_func_start ov01_func_0222B46C
-ov01_func_0222B46C: @ 0x0222B46C
+	arm_func_start SceneParkWelcome_Load3D
+SceneParkWelcome_Load3D: @ 0x0222B46C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x38
 	mov r0, #2
@@ -7620,7 +7620,7 @@ ov01_func_0222B46C: @ 0x0222B46C
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_02228674
+	bl SceneParkWelcome_SetupLights
 	bl func_020312FC
 	ldr r0, ov01_data_0222B734
 	ldr r4, [r0]
@@ -7628,7 +7628,7 @@ ov01_func_0222B46C: @ 0x0222B46C
 	beq .L_0222B514
 	beq .L_0222B508
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0222B508:
@@ -7645,7 +7645,7 @@ ov01_func_0222B46C: @ 0x0222B46C
 	beq .L_0222B544
 	beq .L_0222B540
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_0222B540:
@@ -7669,20 +7669,20 @@ ov01_func_0222B46C: @ 0x0222B46C
 	strh r0, [r4, #4]
 	ldr r3, [r4]
 	ldm r1, {r0, r1, r2}
-	bl ov01_func_0221D0E0
+	bl Ov01Camera_Set
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0222B5A8
 	ldr r1, ov01_data_0222B744
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_0222B5A8:
 	ldr ip, ov01_data_0222B734
 	mov r2, #0
 	ldr r1, ov01_data_0222B748
 	mov r3, r2
 	str r0, [ip]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	ldr r5, ov01_data_0222B74C
 	mov r4, #0x8000
 	add lr, sp, #0x20
@@ -7701,24 +7701,24 @@ ov01_func_0222B46C: @ 0x0222B46C
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0222B60C
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0222B60C:
 	ldr ip, ov01_data_0222B734
 	mov r1, #0
 	mov r2, #4
 	mov r3, #0x14
 	str r0, [ip, #0x1c]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_0222B734
 	add r2, sp, #0x2c
 	ldr r0, [r0, #0x1c]
 	mov r1, #0xa000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_0222B734
 	mov r1, #0xc
 	ldr r0, [r0, #0x1c]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	ldr r0, ov01_data_0222B750
 	bl func_020669A4
 	ldr r0, ov01_data_0222B754
@@ -7727,24 +7727,24 @@ ov01_func_0222B46C: @ 0x0222B46C
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0222B670
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0222B670:
 	ldr ip, ov01_data_0222B734
 	mov r1, #0
 	mov r2, #4
 	mov r3, #0x19
 	str r0, [ip, #0x18]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_0222B734
 	ldr r2, ov01_data_0222B758
 	ldr r0, [r0, #0x18]
 	mov r1, #0xe000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_0222B734
 	mov r1, #0xe
 	ldr r0, [r0, #0x18]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	bl func_02004828
 	ldr ip, ov01_data_0222B734
 	ldr r0, ov01_data_0222B75C
@@ -7829,7 +7829,7 @@ ov01_func_0222B760: @ 0x0222B760
 	beq .L_0222B794
 	beq .L_0222B788
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0222B788:
@@ -7845,24 +7845,24 @@ ov01_func_0222B760: @ 0x0222B760
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0222B7B8
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0222B7B8:
 	ldr ip, ov01_data_0222B7FC
 	mov r1, #0
 	mov r2, r1
 	mov r3, #0x19
 	str r0, [ip, #0x18]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, ov01_data_0222B7FC
 	ldr r2, ov01_data_0222B808
 	ldr r0, [r0, #0x18]
 	mov r1, #0xb800
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	ldr r0, ov01_data_0222B7FC
 	mov r1, #0xe
 	ldr r0, [r0, #0x18]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	pop {r4, pc}
 	.global ov01_data_0222B7FC
 ov01_data_0222B7FC: @ 0x0222B7FC
@@ -8813,7 +8813,7 @@ ov01_data_0222C324: @ 0x0222C324
 	.word SceneNewMemberName_Init
 	.global ov01_data_0222C328
 ov01_data_0222C328: @ 0x0222C328
-	.word Park_RegisterNameAndGender
+	.word SceneNewMemberName_Update
 	.global ov01_data_0222C32C
 ov01_data_0222C32C: @ 0x0222C32C
 	.word SceneNewMemberName_Callback8
@@ -8949,8 +8949,8 @@ ov01_data_0222C4C8: @ 0x0222C4C8
 ov01_data_0222C4CC: @ 0x0222C4CC
 	.word 0x022433BC
 
-	arm_func_start Park_RegisterNameAndGender
-Park_RegisterNameAndGender: @ 0x0222C4D0
+	arm_func_start SceneNewMemberName_Update
+SceneNewMemberName_Update: @ 0x0222C4D0
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x40
 	ldr r0, ov01_data_0222D400
@@ -10377,7 +10377,7 @@ ov01_data_0222D488: @ 0x0222D488
 	mov r2, r3
 	ldr r0, [r0, #0xac]
 	mov r1, #0xc800
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	mov r0, #2
 	mov r1, #0x2000
 	bl func_020319A0
@@ -10387,7 +10387,7 @@ ov01_data_0222D488: @ 0x0222D488
 	b .L_0222DA78
 .L_0222D88C:
 	ldr r0, [r3, #0xac]
-	bl ov01_func_0221CEA0
+	bl Ov01Actor_IsMotionHeld
 	cmp r0, #0
 	beq .L_0222DA78
 	ldr r0, ov01_data_0222D40C
@@ -10492,7 +10492,7 @@ ov01_data_0222D488: @ 0x0222D488
 	mov r2, r3
 	ldr r0, [r0, #0xac]
 	mov r1, #0xc000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	mov r0, #2
 	mov r1, #0x2000
 	bl func_020319A0
@@ -10555,7 +10555,7 @@ ov01_data_0222D488: @ 0x0222D488
 	add sp, sp, #0x40
 	pop {r4, r5, r6, pc}
 .L_0222DB14:
-	bl ov01_func_0222DF84
+	bl NewMemberName_Draw
 	add sp, sp, #0x40
 	pop {r4, r5, r6, pc}
 	.global ov01_data_0222DB20

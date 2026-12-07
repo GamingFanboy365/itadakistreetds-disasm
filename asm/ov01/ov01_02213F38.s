@@ -8865,7 +8865,7 @@ ov01_func_0221B74C: @ 0x0221B74C
 	beq .L_0221B7E0
 	beq .L_0221B7D8
 	mov r0, r5
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r5
 	bl Mem_FreeThunk
 .L_0221B7D8:
@@ -8949,7 +8949,7 @@ ov01_func_0221B7EC: @ 0x0221B7EC
 	beq .L_0221B90C
 	beq .L_0221B904
 	mov r0, r4
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0221B904:
@@ -8973,17 +8973,17 @@ ov01_func_0221B7EC: @ 0x0221B7EC
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0221B950
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0221B950:
 	mov r1, #0
 	str r0, [sl, #0x40]
 	mov r2, r1
 	mov r3, #0x1a
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, [sl, #0x40]
 	mov r1, #0xe
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 .L_0221B974:
 	ldr r1, [sl, #0x14]
 	add r0, sl, #0x44
@@ -9315,7 +9315,7 @@ ov01_func_0221BD50: @ 0x0221BD50
 	beq .L_0221BDF0
 	mov r1, r3
 	mov r2, #0x1000
-	bl ov01_func_0221CEE0
+	bl Ov01Actor_UpdateAndDrawFixedCam
 .L_0221BDF0:
 	bl func_0205F35C
 	bl func_02061FC4

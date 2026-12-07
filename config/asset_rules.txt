@@ -93,9 +93,9 @@ runtime-colours arm9 bg_sub   0-15 13-15
 obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 main
 obj-scene /casino/casino4/trans_casi4_obj_c%02d.knce ov22:ov22_func_02251B94 sub
 
-# Shop avatars (ov01). ov01_func_021D002C sprintf-loads
+# Shop avatars (ov01). AvatarEdit_Init sprintf-loads
 # /Other_scene/shop/Ava_%d_%02d{a,b,c}.knce (d = 0-3, %02d = 0) into the
-# tables at 0x02244D70/80/90. ov01_func_021D0134(engine, slot, count) uploads
+# tables at 0x02244D70/80/90. AvatarEdit_LoadPalette(engine, slot, count) uploads
 # Ava.icl as OBJ extended slot `slot` of that engine, stores `slot` in the
 # halfword 0x02244D64 + 2*(engine != 1) and reserves the avatars' VRAM on that
 # engine (gfxrefs EXT_WRAPPERS). ov01_func_021CFD64 / ov01_func_021CFEB8 set

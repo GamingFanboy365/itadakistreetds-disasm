@@ -97,7 +97,7 @@ Friend_RosterFull: @ 0x021F31A4
 	sub r2, r3, #0x40
 	ldr r0, ov01_data_021F355C
 	strh r2, [r1, #0x1c]
-	bl ov01_func_021EF7D8
+	bl Park_SetLightColor
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021F32FC:
@@ -153,7 +153,7 @@ Friend_RosterFull: @ 0x021F31A4
 	mov r2, #4
 	ldr r0, ov01_data_021F355C
 	strh r2, [r1, #0x1c]
-	bl ov01_func_021EF7D8
+	bl Park_SetLightColor
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021F33B4:
@@ -174,7 +174,7 @@ Friend_RosterFull: @ 0x021F31A4
 	str r0, [r1, #0x3d8]
 	rsb r0, r2, #0x8000
 	str r2, [r1, #0x42c]
-	bl ov01_func_021EF7D8
+	bl Park_SetLightColor
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021F3404:
@@ -215,7 +215,7 @@ Friend_RosterFull: @ 0x021F31A4
 	add r4, r4, #0x38
 	blt .L_021F3474
 	ldr r0, ov01_data_021F355C
-	bl ov01_func_021EF7D8
+	bl Park_SetLightColor
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .L_021F34A0:
@@ -260,7 +260,7 @@ Friend_RosterFull: @ 0x021F31A4
 	str r3, [sp, #8]
 	bl MsgPanel_ShowMsg
 	ldr r0, ov01_data_021F3574
-	bl ov01_func_021EF7D8
+	bl Park_SetLightColor
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.global ov01_data_021F354C
@@ -337,7 +337,7 @@ Park_SaveGame: @ 0x021F3578
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F35F4:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F37E8
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -539,7 +539,7 @@ Park_SaveAndExplainFriendCodes: @ 0x021F3804
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3890:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F3BE8
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -837,7 +837,7 @@ Park_StartSettingsAndSave: @ 0x021F3C10
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F3C90:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F3EC0
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -1331,7 +1331,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 .L_021F42B4:
 	b .L_021F4880
 .L_021F42B8:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -1456,7 +1456,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F4498:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -1546,7 +1546,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	mov r1, #8
 	ldr r0, [r0, #0x24]
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	mov r0, #0xf000
 	str r0, [sp]
 	mov r0, #4
@@ -1557,14 +1557,14 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldr r1, ov01_data_021F48E0
 	ldr r0, [r0, #0x20]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	ldr r0, ov01_data_021F48B8
 	mov r1, #0xa
 	str r1, [r0, #0x42c]
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F4638:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -1653,7 +1653,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 .L_021F478C:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F48BC
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -1718,7 +1718,7 @@ Park_SaveAndAskContinue: @ 0x021F4270
 	ldm sp!, {pc}
 .L_021F4880:
 	ldr r0, [r0, #0x20]
-	bl ov01_func_0221CE8C
+	bl Ov01Actor_IsMoving
 	cmp r0, #0
 	addne sp, sp, #0xc
 	ldmne sp!, {pc}
@@ -2066,7 +2066,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	ldr r0, ov01_data_021F53BC
 	str r4, [r2, #0x3d8]
 	str r3, [r1]
-	bl ov01_func_021EF7D8
+	bl Park_SetLightColor
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4C80:
@@ -2151,7 +2151,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4DA8:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -2233,7 +2233,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4ED0:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -2309,7 +2309,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F4FE4:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -2364,7 +2364,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	add sp, sp, #0x1c
 	pop {r4, r5, pc}
 .L_021F50AC:
-	bl ov01_func_021F5CB8
+	bl Park_ReadYesNoChoice
 	ldr r0, ov01_data_021F53C4
 	mov r1, #0
 	bl MsgPanel_CheckDone
@@ -2681,10 +2681,10 @@ ov01_data_021F5430: @ 0x021F5430
 ov01_data_021F5434: @ 0x021F5434
 	.word 0x02246BC8
 
-	arm_func_start ov01_func_021F5438
-ov01_func_021F5438: @ 0x021F5438
+	arm_func_start Park_DrawState40
+Park_DrawState40: @ 0x021F5438
 	push {r3, lr}
-	bl ov01_func_021F2104
+	bl Park_Draw3D
 	ldr r0, ov01_data_021F55EC
 	ldr r1, ov01_data_021F55F0
 	ldr r0, [r0, #0x3e4]
@@ -3064,8 +3064,8 @@ ov01_data_021F5948: @ 0x021F5948
 ov01_data_021F594C: @ 0x021F594C
 	.word 0x02246B3C
 
-	arm_func_start ov01_func_021F5950
-ov01_func_021F5950: @ 0x021F5950
+	arm_func_start Park_Load3DScene
+Park_Load3DScene: @ 0x021F5950
 	push {r4, r5, lr}
 	sub sp, sp, #0x24
 	ldr r1, ov01_data_021F5C44
@@ -3075,7 +3075,7 @@ ov01_func_021F5950: @ 0x021F5950
 	beq .L_021F598C
 	beq .L_021F5980
 	mov r0, r5
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r5
 	bl Mem_FreeThunk
 .L_021F5980:
@@ -3089,7 +3089,7 @@ ov01_func_021F5950: @ 0x021F5950
 	beq .L_021F59BC
 	beq .L_021F59B0
 	mov r0, r5
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r5
 	bl Mem_FreeThunk
 .L_021F59B0:
@@ -3117,72 +3117,72 @@ ov01_func_021F5950: @ 0x021F5950
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F5A0C
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_021F5A0C:
 	ldr r4, ov01_data_021F5C44
 	mov r1, #0
 	mov r2, #4
 	mov r3, #0x14
 	str r0, [r4, #0x24]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	mov r0, r4
 	ldr r0, [r0, #0x24]
 	add r2, sp, #0x18
 	mov r1, #0xa000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	mov r0, r4
 	ldr r0, [r0, #0x24]
 	mov r1, #0xc
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F5A64
 	ldr r1, ov01_data_021F5C54
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_021F5A64:
 	ldr r4, ov01_data_021F5C44
 	mov r2, #0
 	ldr r1, ov01_data_021F5C58
 	mov r3, r2
 	str r0, [r4, #4]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	mov r0, r4
 	ldr r0, [r0, #4]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	b .L_021F5BD0
 .L_021F5A94:
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F5AA8
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_021F5AA8:
 	ldr r4, ov01_data_021F5C44
 	mov r1, #0
 	mov r2, #4
 	mov r3, #1
 	str r0, [r4, #0x24]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	mov r0, r4
 	ldr r0, [r0, #0x24]
 	add r2, sp, #0x18
 	mov r1, #0xa000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	mov r0, r4
 	ldr r0, [r0, #0x24]
 	mov r1, #0xc
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F5B00
 	ldr r1, ov01_data_021F5C5C
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_021F5B00:
 	ldr r1, ov01_data_021F5C44
 	str r0, [r1, #4]
@@ -3192,53 +3192,53 @@ ov01_func_021F5950: @ 0x021F5950
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F5B20
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_021F5B20:
 	ldr r4, ov01_data_021F5C44
 	mov r1, #0
 	mov r2, #4
 	mov r3, #3
 	str r0, [r4, #0x24]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	mov r0, r4
 	ldr r0, [r0, #0x24]
 	add r2, sp, #0x18
 	mov r1, #0xa000
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	mov r0, r4
 	ldr r0, [r0, #0x24]
 	mov r1, #0xc
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F5B78
 	ldr r1, ov01_data_021F5C60
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_021F5B78:
 	ldr r4, ov01_data_021F5C44
 	mov r2, #0
 	ldr r1, ov01_data_021F5C64
 	mov r3, r2
 	str r0, [r4, #4]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	mov r0, r4
 	ldr r1, ov01_data_021F5C68
 	ldr r0, [r0, #4]
 	mov r2, #1
 	mov r3, #0
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	mov r0, r4
 	ldr r0, [r0, #4]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	mov r0, r4
 	mov r1, #1
 	ldr r0, [r0, #4]
 	mov r2, r1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 .L_021F5BD0:
 	bl func_02004828
 	ldr r0, ov01_data_021F5C6C
@@ -3303,8 +3303,8 @@ ov01_data_021F5C68: @ 0x021F5C68
 ov01_data_021F5C6C: @ 0x021F5C6C
 	.word 0x02235204
 
-	arm_func_start ov01_func_021F5C70
-ov01_func_021F5C70: @ 0x021F5C70
+	arm_func_start Park_CheckLowBattery
+Park_CheckLowBattery: @ 0x021F5C70
 	push {r3, lr}
 	ldr r0, ov01_data_021F5CB0
 	ldr r0, [r0, #0x3d8]
@@ -3328,8 +3328,8 @@ ov01_data_021F5CB0: @ 0x021F5CB0
 ov01_data_021F5CB4: @ 0x021F5CB4
 	.word 0x021BA624
 
-	arm_func_start ov01_func_021F5CB8
-ov01_func_021F5CB8: @ 0x021F5CB8
+	arm_func_start Park_ReadYesNoChoice
+Park_ReadYesNoChoice: @ 0x021F5CB8
 	push {r3, lr}
 	ldr r0, ov01_data_021F5CF8
 	mov r1, #0
@@ -3765,7 +3765,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	bl TextSprite_SetString
 	ldr r0, ov01_data_021F6434
 	ldrh r0, [r0, #0xf8]
-	bl ov01_func_021F64DC
+	bl MapSelect_PrintMapValue
 	ldr r0, ov01_data_021F6434
 	ldr r2, ov01_data_021F6470
 	ldrh r3, [r0, #0xf8]
@@ -3809,7 +3809,7 @@ SceneMapSelect_Init: @ 0x021F5F58
 	bne .L_021F62E0
 	ldr r0, ov01_data_021F6488
 	ldrh r0, [r0, r1]
-	bl ov01_func_021F649C
+	bl MapSelect_ShowMapPreview
 .L_021F62E0:
 	ldr r1, ov01_data_021F6434
 	ldr r0, [r1, #0xa4]
@@ -3986,8 +3986,8 @@ ov01_data_021F6494: @ 0x021F6494
 ov01_data_021F6498: @ 0x021F6498
 	.word 0x022471F8
 
-	arm_func_start ov01_func_021F649C
-ov01_func_021F649C: @ 0x021F649C
+	arm_func_start MapSelect_ShowMapPreview
+MapSelect_ShowMapPreview: @ 0x021F649C
 	push {r4, lr}
 	ldr r1, ov01_data_021F64D0
 	ldr r4, [r1, r0, lsl #2]
@@ -3999,7 +3999,7 @@ ov01_func_021F649C: @ 0x021F649C
 	mov r1, r4
 	mov r3, #0x54
 	rsb r2, r2, #0x43
-	bl ov01_func_0223311C
+	bl MapPreview_Build
 	pop {r4, pc}
 	.global ov01_data_021F64D0
 ov01_data_021F64D0: @ 0x021F64D0
@@ -4011,8 +4011,8 @@ ov01_data_021F64D4: @ 0x021F64D4
 ov01_data_021F64D8: @ 0x021F64D8
 	.word 0x02247524
 
-	arm_func_start ov01_func_021F64DC
-ov01_func_021F64DC: @ 0x021F64DC
+	arm_func_start MapSelect_PrintMapValue
+MapSelect_PrintMapValue: @ 0x021F64DC
 	push {r4, lr}
 	sub sp, sp, #0x28
 	ldr r1, ov01_data_021F655C
@@ -4245,14 +4245,14 @@ SceneMapSelect_Update: @ 0x021F6578
 	bne .L_021F67E8
 	ldr r0, ov01_data_021F6E34
 	ldrh r0, [r0, r2]
-	bl ov01_func_021F649C
+	bl MapSelect_ShowMapPreview
 	b .L_021F67FC
 .L_021F67E8:
 	ldrsh r1, [r0, #0xfc]
 	ldr r0, ov01_data_021F6E38
 	mov r2, #0x54
 	rsb r1, r1, #0x43
-	bl ov01_func_022332F0
+	bl MapPreview_BuildOverlay1B
 .L_021F67FC:
 	ldr r1, ov01_data_021F6E20
 	ldrsh r0, [r1, #0xfc]
@@ -4356,14 +4356,14 @@ SceneMapSelect_Update: @ 0x021F6578
 	bne .L_021F6980
 	ldr r0, ov01_data_021F6E34
 	ldrh r0, [r0, r2]
-	bl ov01_func_021F649C
+	bl MapSelect_ShowMapPreview
 	b .L_021F6994
 .L_021F6980:
 	ldrsh r1, [r0, #0xfc]
 	ldr r0, ov01_data_021F6E38
 	mov r2, #0x54
 	rsb r1, r1, #0x43
-	bl ov01_func_022332F0
+	bl MapPreview_BuildOverlay1B
 .L_021F6994:
 	ldr r1, ov01_data_021F6E20
 	mvn r0, #0xff
@@ -4647,15 +4647,15 @@ SceneMapSelect_Update: @ 0x021F6578
 	ldr r0, ov01_data_021F6E20
 	ldr r0, [r0, #0x100]
 	bl func_0209A3F8
-	bl ov01_func_021F8858
+	bl MapSelect_DrawMain
 	ldr r0, ov01_data_021F6E2C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021F6DEC
-	bl ov01_func_021F9294
+	bl MapSelect_DrawSub
 	b .L_021F6DF0
 .L_021F6DEC:
-	bl ov01_func_021F9340
+	bl MapSelect_DrawSubReleased
 .L_021F6DF0:
 	ldr r0, ov01_data_021F6E20
 	ldr r1, [r0, #0xf4]
@@ -4727,12 +4727,12 @@ SceneMapSelect_Callback8: @ 0x021F6E54
 	mov r0, #3
 	bl func_020308E0
 	bl func_02033304
-	bl ov01_func_021F937C
+	bl SceneMapSelect_LoadMainBgScreens
 	ldr r0, ov01_data_021F6E8C
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021F6E7C
-	bl ov01_func_021F9404
+	bl SceneMapSelect_LoadSubBgScreens
 .L_021F6E7C:
 	ldr r0, ov01_data_021F6E90
 	ldr r0, [r0, #0x100]
@@ -4748,12 +4748,12 @@ ov01_data_021F6E90: @ 0x021F6E90
 	arm_func_start SceneMapSelect_Exit
 SceneMapSelect_Exit: @ 0x021F6E94
 	push {r3, lr}
-	bl ov01_func_021F9484
+	bl SceneMapSelect_FreeMainGfx
 	ldr r0, ov01_data_021F6F10
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021F6EB0
-	bl ov01_func_021F9630
+	bl SceneMapSelect_FreeSubGfx
 .L_021F6EB0:
 	bl func_0209A264
 	ldr r0, ov01_data_021F6F14
@@ -4793,8 +4793,8 @@ ov01_data_021F6F18: @ 0x021F6F18
 ov01_data_021F6F1C: @ 0x021F6F1C
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_021F6F20
-ov01_func_021F6F20: @ 0x021F6F20
+	arm_func_start SceneMapSelect_SetupLights
+SceneMapSelect_SetupLights: @ 0x021F6F20
 	push {r3, lr}
 	ldr r2, ov01_data_021F6F74
 	mov r1, #0
@@ -4959,7 +4959,7 @@ MapSelect_MoveCursor: @ 0x021F6F80
 	bl ov01_func_021F85C0
 	ldr r0, ov01_data_021F739C
 	ldrh r0, [r0, #0xf8]
-	bl ov01_func_021F64DC
+	bl MapSelect_PrintMapValue
 	ldr r0, ov01_data_021F739C
 	ldr r1, ov01_data_021F73A4
 	ldrh r2, [r0, #0xf8]
@@ -5033,14 +5033,14 @@ MapSelect_MoveCursor: @ 0x021F6F80
 	bne .L_021F7294
 	ldr r0, ov01_data_021F73CC
 	ldrh r0, [r0, r2]
-	bl ov01_func_021F649C
+	bl MapSelect_ShowMapPreview
 	b .L_021F72B8
 .L_021F7294:
 	ldrsh r1, [r0, #0xfc]
 	ldr r0, ov01_data_021F73D0
 	mov r2, #0x54
 	rsb r1, r1, #0x43
-	bl ov01_func_022332F0
+	bl MapPreview_BuildOverlay1B
 	ldr r0, ov01_data_021F73D4
 	ldr r1, ov01_data_021F73D8
 	mov r2, #1
@@ -5161,23 +5161,23 @@ ov01_data_021F73D4: @ 0x021F73D4
 ov01_data_021F73D8: @ 0x021F73D8
 	.word 0x0223E81A
 
-	arm_func_start ov01_func_021F73DC
-ov01_func_021F73DC: @ 0x021F73DC
+	arm_func_start MapSelect_Draw3D
+MapSelect_Draw3D: @ 0x021F73DC
 	push {r3, r4, r5, lr}
 	bl func_02004828
 	ldr r0, ov01_data_021F7438
 	ldr r0, [r0]
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, ov01_data_021F7438
 	ldr r0, [r0]
-	bl ov01_func_0221D230
+	bl Ov01Model_Draw
 	ldr r4, ov01_data_021F743C
 	mov r5, #0
 .L_021F7404:
 	ldr r0, [r4, r5, lsl #2]
 	cmp r0, #0
 	beq .L_021F7414
-	bl ov01_func_0221CD54
+	bl Ov01Actor_UpdateAndDraw
 .L_021F7414:
 	add r5, r5, #1
 	cmp r5, #4
@@ -5238,8 +5238,8 @@ SceneMapSelect_SetupGfx: @ 0x021F7444
 	ldr r1, ov01_data_021F7510
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_021F82DC
-	bl Comm_PickMap
+	bl SceneMapSelect_Load3D
+	bl SceneMapSelect_LoadMainGfx
 	bl SceneMapSelect_LoadSubGfx
 	mov r0, #5
 	bl func_0209A220
@@ -5311,8 +5311,8 @@ ov01_data_021F75A8: @ 0x021F75A8
 ov01_data_021F75AC: @ 0x021F75AC
 	.word 0x04001000
 
-	arm_func_start Comm_PickMap
-Comm_PickMap: @ 0x021F75B0
+	arm_func_start SceneMapSelect_LoadMainGfx
+SceneMapSelect_LoadMainGfx: @ 0x021F75B0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x28
 	mov ip, #0x4000000
@@ -5941,7 +5941,7 @@ Comm_PickMap: @ 0x021F75B0
 	ldr r1, [r0, #0x98]
 	strb r2, [r1, #0x13]
 	ldrh r0, [r0, #0xf8]
-	bl ov01_func_021F64DC
+	bl MapSelect_PrintMapValue
 	add sp, sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov01_data_021F7F68
@@ -6127,9 +6127,9 @@ SceneMapSelect_LoadSubGfx: @ 0x021F8004
 	ldr r1, ov01_data_021F82B8
 	bl File_LoadTo
 	ldr r0, ov01_data_021F82BC
-	bl ov01_func_02233008
+	bl MapPreview_Init
 	ldr r0, ov01_data_021F82BC
-	bl ov01_func_0223303C
+	bl MapPreview_LoadKnch
 	mov r0, #0x13
 	str r0, [sp]
 	mov r0, #0x10
@@ -6222,7 +6222,7 @@ SceneMapSelect_LoadSubGfx: @ 0x021F8004
 	bne .L_021F8270
 	ldr r0, ov01_data_021F82D8
 	ldrh r0, [r0, r2]
-	bl ov01_func_021F649C
+	bl MapSelect_ShowMapPreview
 	add sp, sp, #0x10
 	pop {r3, pc}
 .L_021F8270:
@@ -6230,7 +6230,7 @@ SceneMapSelect_LoadSubGfx: @ 0x021F8004
 	ldr r0, ov01_data_021F82BC
 	mov r2, #0x54
 	rsb r1, r1, #0x43
-	bl ov01_func_022332F0
+	bl MapPreview_BuildOverlay1B
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov01_data_021F828C
@@ -6294,8 +6294,8 @@ ov01_data_021F82D4: @ 0x021F82D4
 ov01_data_021F82D8: @ 0x021F82D8
 	.word 0x0223524A
 
-	arm_func_start ov01_func_021F82DC
-ov01_func_021F82DC: @ 0x021F82DC
+	arm_func_start SceneMapSelect_Load3D
+SceneMapSelect_Load3D: @ 0x021F82DC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x58
 	mov r0, #2
@@ -6324,7 +6324,7 @@ ov01_func_021F82DC: @ 0x021F82DC
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_021F6F20
+	bl SceneMapSelect_SetupLights
 	bl func_020312FC
 	ldr r0, ov01_data_021F859C
 	ldr r4, [r0]
@@ -6332,7 +6332,7 @@ ov01_func_021F82DC: @ 0x021F82DC
 	beq .L_021F8384
 	beq .L_021F8378
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021F8378:
@@ -6349,7 +6349,7 @@ ov01_func_021F82DC: @ 0x021F82DC
 	beq .L_021F83B4
 	beq .L_021F83B0
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_021F83B0:
@@ -6373,25 +6373,25 @@ ov01_func_021F82DC: @ 0x021F82DC
 	strh r0, [r4, #4]
 	ldr r3, [r4]
 	ldm r1, {r0, r1, r2}
-	bl ov01_func_0221D0E0
+	bl Ov01Camera_Set
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F8418
 	ldr r1, ov01_data_021F85AC
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_021F8418:
 	ldr r4, ov01_data_021F859C
 	mov r2, #0
 	ldr r1, ov01_data_021F85B0
 	mov r3, r2
 	str r0, [r4]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	mov r0, r4
 	ldr r0, [r0]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	ldr r4, ov01_data_021F85A4
 	ldr fp, ov01_data_021F85B4
 	add r7, sp, #0x28
@@ -6422,19 +6422,19 @@ ov01_func_021F82DC: @ 0x021F82DC
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_021F84BC
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_021F84BC:
 	add r1, r4, sb, lsl #1
 	ldrsh r3, [r1, #0x2a]
 	mov r1, r5
 	mov r2, fp
 	str r0, [r6, sb, lsl #2]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	lsl r1, sb, #1
 	ldrh r1, [r8, r1]
 	ldr r0, [r6, sb, lsl #2]
 	mov r2, sl
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	add r0, r4, sb, lsl #1
 	ldrsh r0, [r0, #0x2a]
 	cmp r0, #0x19
@@ -6442,7 +6442,7 @@ ov01_func_021F82DC: @ 0x021F82DC
 	ldr r0, [r6, sb, lsl #2]
 	mov r1, #0xe
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 .L_021F8508:
 	add sb, sb, #1
 	cmp sb, #4
@@ -6718,12 +6718,12 @@ ov01_data_021F8850: @ 0x021F8850
 ov01_data_021F8854: @ 0x021F8854
 	.word 0x02235890
 
-	arm_func_start ov01_func_021F8858
-ov01_func_021F8858: @ 0x021F8858
+	arm_func_start MapSelect_DrawMain
+MapSelect_DrawMain: @ 0x021F8858
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_021F9268
 	bl func_02042CD8
-	bl ov01_func_021F73DC
+	bl MapSelect_Draw3D
 	ldr r0, ov01_data_021F926C
 	mov r2, #0x20
 	ldrh r1, [r0, #0xf8]
@@ -7457,8 +7457,8 @@ ov01_data_021F928C: @ 0x021F928C
 ov01_data_021F9290: @ 0x021F9290
 	.word 0x022352E0
 
-	arm_func_start ov01_func_021F9294
-ov01_func_021F9294: @ 0x021F9294
+	arm_func_start MapSelect_DrawSub
+MapSelect_DrawSub: @ 0x021F9294
 	push {r3, lr}
 	ldr r0, ov01_data_021F9324
 	ldr r1, ov01_data_021F9328
@@ -7482,7 +7482,7 @@ ov01_func_021F9294: @ 0x021F9294
 	mov r1, r0
 	bl func_020306D0
 	ldr r0, ov01_data_021F9338
-	bl ov01_func_022330AC
+	bl MapPreview_Draw
 	ldr r0, ov01_data_021F933C
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -7518,8 +7518,8 @@ ov01_data_021F9338: @ 0x021F9338
 ov01_data_021F933C: @ 0x021F933C
 	.word 0x02248AA4
 
-	arm_func_start ov01_func_021F9340
-ov01_func_021F9340: @ 0x021F9340
+	arm_func_start MapSelect_DrawSubReleased
+MapSelect_DrawSubReleased: @ 0x021F9340
 	push {r3, lr}
 	ldr r0, ov01_data_021F9374
 	mov r1, #0x40
@@ -7540,8 +7540,8 @@ ov01_data_021F9374: @ 0x021F9374
 ov01_data_021F9378: @ 0x021F9378
 	.word 0x022470F8
 
-	arm_func_start ov01_func_021F937C
-ov01_func_021F937C: @ 0x021F937C
+	arm_func_start SceneMapSelect_LoadMainBgScreens
+SceneMapSelect_LoadMainBgScreens: @ 0x021F937C
 	push {r3, lr}
 	ldr r0, ov01_data_021F93E8
 	mov r1, #0x4000
@@ -7591,8 +7591,8 @@ ov01_data_021F93FC: @ 0x021F93FC
 ov01_data_021F9400: @ 0x021F9400
 	.word 0x04000014
 
-	arm_func_start ov01_func_021F9404
-ov01_func_021F9404: @ 0x021F9404
+	arm_func_start SceneMapSelect_LoadSubBgScreens
+SceneMapSelect_LoadSubBgScreens: @ 0x021F9404
 	push {r3, lr}
 	ldr r0, ov01_data_021F946C
 	mov r1, #0x4000
@@ -7638,8 +7638,8 @@ ov01_data_021F947C: @ 0x021F947C
 ov01_data_021F9480: @ 0x021F9480
 	.word 0x04001014
 
-	arm_func_start ov01_func_021F9484
-ov01_func_021F9484: @ 0x021F9484
+	arm_func_start SceneMapSelect_FreeMainGfx
+SceneMapSelect_FreeMainGfx: @ 0x021F9484
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov01_data_021F961C
 	ldr r0, [r0, #0xa8]
@@ -7722,7 +7722,7 @@ ov01_func_021F9484: @ 0x021F9484
 	beq .L_021F95C4
 	beq .L_021F95B8
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021F95B8:
@@ -7739,7 +7739,7 @@ ov01_func_021F9484: @ 0x021F9484
 	beq .L_021F95F4
 	beq .L_021F95F0
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_021F95F0:
@@ -7771,8 +7771,8 @@ ov01_data_021F9628: @ 0x021F9628
 ov01_data_021F962C: @ 0x021F962C
 	.word 0x0219F900
 
-	arm_func_start ov01_func_021F9630
-ov01_func_021F9630: @ 0x021F9630
+	arm_func_start SceneMapSelect_FreeSubGfx
+SceneMapSelect_FreeSubGfx: @ 0x021F9630
 	push {r4, lr}
 	ldr r0, ov01_data_021F96B0
 	ldr r0, [r0, #0xb4]
@@ -7806,7 +7806,7 @@ ov01_func_021F9630: @ 0x021F9630
 	ldr r1, [r1]
 	blx r1
 	ldr r0, ov01_data_021F96B8
-	bl ov01_func_02233080
+	bl MapPreview_Free
 	pop {r4, pc}
 	.global ov01_data_021F96B0
 ov01_data_021F96B0: @ 0x021F96B0
@@ -7824,7 +7824,7 @@ ov01_func_021F96BC: @ 0x021F96BC
 	bx ip
 	.global ov01_data_021F96C4
 ov01_data_021F96C4: @ 0x021F96C4
-	.word ov01_func_021F9630
+	.word SceneMapSelect_FreeSubGfx
 
 	arm_func_start ov01_func_021F96C8
 ov01_func_021F96C8: @ 0x021F96C8
@@ -7854,14 +7854,14 @@ ov01_func_021F96C8: @ 0x021F96C8
 	bne .L_021F9738
 	ldr r0, ov01_data_021F9764
 	ldrh r0, [r0, r3]
-	bl ov01_func_021F649C
+	bl MapSelect_ShowMapPreview
 	pop {r3, pc}
 .L_021F9738:
 	ldrsh r1, [r1, #0xfc]
 	ldr r0, ov01_data_021F9768
 	mov r2, #0x54
 	rsb r1, r1, #0x43
-	bl ov01_func_022332F0
+	bl MapPreview_BuildOverlay1B
 	pop {r3, pc}
 	.global ov01_data_021F9750
 ov01_data_021F9750: @ 0x021F9750
@@ -8394,7 +8394,7 @@ ov01_data_021F9E84: @ 0x021F9E84
 	.word SceneOpponentSelect_Exit
 	.global ov01_data_021F9E88
 ov01_data_021F9E88: @ 0x021F9E88
-	.word Comm_PickRemainingOpponents
+	.word SceneOpponentSelect_Init
 	.global ov01_data_021F9E8C
 ov01_data_021F9E8C: @ 0x021F9E8C
 	.word SceneOpponentSelect_Update
@@ -8402,8 +8402,8 @@ ov01_data_021F9E8C: @ 0x021F9E8C
 ov01_data_021F9E90: @ 0x021F9E90
 	.word SceneOpponentSelect_Callback8
 
-	arm_func_start Comm_PickRemainingOpponents
-Comm_PickRemainingOpponents: @ 0x021F9E94
+	arm_func_start SceneOpponentSelect_Init
+SceneOpponentSelect_Init: @ 0x021F9E94
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	ldr r1, ov01_data_021FA434
@@ -9255,7 +9255,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r0, [sb, sl, lsl #2]
 	cmp r0, #0
 	beq .L_021FAC0C
-	bl ov01_func_0221CE8C
+	bl Ov01Actor_IsMoving
 	cmp r0, #0
 	bne .L_021FACCC
 	ldr r0, ov01_data_021FB3BC
@@ -9266,7 +9266,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r1, ov01_data_021FB3E0
 	ldr r0, [sb, sl, lsl #2]
 	ldrh r1, [r1, #0x6e]
-	bl ov01_func_0221CEA8
+	bl Ov01Actor_SetAngleAndIdle
 	lsl ip, sl, #1
 	ldrsh r0, [r8, ip]
 	cmp r0, #1
@@ -9351,7 +9351,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r1, ov01_data_021FB3E8
 	ldr r0, [sb, sl, lsl #2]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	b .L_021FACCC
 .L_021FAB3C:
 	strh r6, [r8, ip]
@@ -9408,7 +9408,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	lsl r0, sl, #1
 	strh r6, [r8, r0]
 	ldr r0, [sb, sl, lsl #2]
-	bl ov01_func_0221CEA8
+	bl Ov01Actor_SetAngleAndIdle
 	b .L_021FACCC
 .L_021FAC0C:
 	lsl ip, sl, #1
@@ -9483,7 +9483,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r0, [r8, sl, lsl #2]
 	cmp r0, #0
 	beq .L_021FAE54
-	bl ov01_func_0221CE8C
+	bl Ov01Actor_IsMoving
 	cmp r0, #0
 	bne .L_021FAED0
 	add r0, sp, #0x3c
@@ -9493,7 +9493,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	ldr r0, [r8, sl, lsl #2]
 	lsl r2, sb, #1
 	ldrh r1, [r1, r2]
-	bl ov01_func_0221CEA8
+	bl Ov01Actor_SetAngleAndIdle
 	ldrsh r0, [r4, #0x20]
 	lsl r1, sl, #1
 	cmp r0, r5
@@ -9535,7 +9535,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	str r0, [sp, #8]
 	ldr r0, [r8, sl, lsl #2]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	b .L_021FAED0
 .L_021FADF0:
 	lsl r0, sl, #1
@@ -9555,7 +9555,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	str r0, [sp, #8]
 	ldr r0, [r8, sl, lsl #2]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 	lsl r1, sl, #1
 	mov r0, #2
 	strh r0, [r7, r1]
@@ -9596,7 +9596,7 @@ SceneOpponentSelect_Update: @ 0x021FA490
 	mla r1, r3, r2, r1
 	ldr r0, [r8, sl, lsl #2]
 	ldm r1, {r1, r2, r3}
-	bl ov01_func_0221CDE8
+	bl Ov01Actor_MoveTo
 .L_021FAED0:
 	add sl, sl, #1
 	cmp sl, #4
@@ -10018,12 +10018,12 @@ ov01_data_021FB40C: @ 0x021FB40C
 	ldr r0, [r5, r6, lsl #2]
 	cmp r0, #0
 	beq .L_021FB448
-	bl ov01_func_0221CE8C
+	bl Ov01Actor_IsMoving
 	cmp r0, #0
 	bne .L_021FB448
 	ldrh r1, [r4, #0x6e]
 	ldr r0, [r5, r6, lsl #2]
-	bl ov01_func_0221CEA8
+	bl Ov01Actor_SetAngleAndIdle
 .L_021FB448:
 	add r6, r6, #1
 	cmp r6, #4
@@ -10179,26 +10179,26 @@ ov01_data_021FB40C: @ 0x021FB40C
 	cmp r0, #0x29
 	bgt .L_021FB6A8
 .L_021FB684:
-	bl ov01_func_02200384
+	bl OpponentSelect_DrawMainAlt
 	ldr r0, ov01_data_021FB6EC
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021FB6A0
-	bl ov01_func_0220070C
+	bl OpponentSelect_DrawSubAlt
 	b .L_021FB6C8
 .L_021FB6A0:
-	bl ov01_func_02200D00
+	bl OpponentSelect_DrawSubAltReleased
 	b .L_021FB6C8
 .L_021FB6A8:
-	bl ov01_func_021FEDB8
+	bl OpponentSelect_DrawMain
 	ldr r0, ov01_data_021FB6EC
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_021FB6C4
-	bl ov01_func_021FF72C
+	bl OpponentSelect_DrawSub
 	b .L_021FB6C8
 .L_021FB6C4:
-	bl ov01_func_021FF954
+	bl OpponentSelect_DrawSubReleased
 .L_021FB6C8:
 	ldr r0, ov01_data_021FB6E8
 	bl func_02042CD8

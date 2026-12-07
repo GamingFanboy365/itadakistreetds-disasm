@@ -23,7 +23,7 @@ ov01_func_02203E4C: @ 0x02203E4C
 	beq .L_02203E8C
 	add r1, sl, #4
 	mov r2, #0x1000
-	bl ov01_func_0221CEE0
+	bl Ov01Actor_UpdateAndDrawFixedCam
 .L_02203E8C:
 	ldr r0, [r4, #0x1c]
 	cmp r0, #2
@@ -34,7 +34,7 @@ ov01_func_02203E4C: @ 0x02203E4C
 	cmp r0, #0
 	beq .L_02203EB4
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 .L_02203EB4:
 	ldr r0, [sl, #0x14]
 	cmp r0, #0
@@ -42,11 +42,11 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldr r1, [sl, #0x80]
 	cmp r1, #0
 	beq .L_02203ED0
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 .L_02203ED0:
 	ldr r0, [sl, #0x14]
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 .L_02203EDC:
 	ldr r0, [sl, #0x94]
 	cmp r0, #0
@@ -57,9 +57,9 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldr r1, [sl, #0x84]
 	cmp r1, #0
 	beq .L_02203F50
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, [sl, #0x18]
-	bl ov01_func_0221D488
+	bl Ov01Model_AnimEnded
 	cmp r0, #0
 	beq .L_02203F50
 	ldr r0, [sl, #0x6c]
@@ -76,11 +76,11 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldr r3, [sl, #0x38]
 	str r3, [r0, #0xa0]
 	ldr r0, [sl, #0x20]
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 .L_02203F50:
 	ldr r0, [sl, #0x18]
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 	b .L_02203FF0
 .L_02203F60:
 	ldr r0, [sl, #0x20]
@@ -89,9 +89,9 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldr r1, [sl, #0x84]
 	cmp r1, #0
 	beq .L_02203FE4
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, [sl, #0x20]
-	bl ov01_func_0221D488
+	bl Ov01Model_AnimEnded
 	cmp r0, #0
 	beq .L_02203FE4
 	ldr r0, [sl, #0x6c]
@@ -120,7 +120,7 @@ ov01_func_02203E4C: @ 0x02203E4C
 .L_02203FE4:
 	ldr r0, [sl, #0x20]
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 .L_02203FF0:
 	ldr r0, [sl, #0x98]
 	cmp r0, #0
@@ -131,9 +131,9 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldr r1, [sl, #0x88]
 	cmp r1, #0
 	beq .L_02204068
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, [sl, #0x1c]
-	bl ov01_func_0221D488
+	bl Ov01Model_AnimEnded
 	cmp r0, #0
 	beq .L_02204068
 	ldr r0, [sl, #0x6c]
@@ -151,11 +151,11 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldr r3, [sl, #0x44]
 	str r3, [r0, #0xa0]
 	ldr r0, [sl, #0x24]
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 .L_02204068:
 	ldr r0, [sl, #0x1c]
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 	b .L_022040D4
 .L_02204078:
 	ldr r0, [sl, #0x24]
@@ -164,9 +164,9 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldr r1, [sl, #0x88]
 	cmp r1, #0
 	beq .L_022040C8
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, [sl, #0x24]
-	bl ov01_func_0221D488
+	bl Ov01Model_AnimEnded
 	cmp r0, #0
 	beq .L_022040C8
 	ldr r0, [sl, #0x6c]
@@ -181,7 +181,7 @@ ov01_func_02203E4C: @ 0x02203E4C
 .L_022040C8:
 	ldr r0, [sl, #0x24]
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 .L_022040D4:
 	ldr r2, [r4, #0x1c]
 	cmp r2, #5
@@ -196,9 +196,9 @@ ov01_func_02203E4C: @ 0x02203E4C
 	ldreq r1, [sl, #0x6c]
 	cmpeq r1, #8
 	bne .L_0220413C
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, [sl, #0x28]
-	bl ov01_func_0221D488
+	bl Ov01Model_AnimEnded
 	cmp r0, #0
 	beq .L_0220413C
 	ldr r0, [sl, #0x68]
@@ -212,7 +212,7 @@ ov01_func_02203E4C: @ 0x02203E4C
 .L_0220413C:
 	ldr r0, [sl, #0x28]
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 .L_02204148:
 	ldr r0, [r4, #0x1c]
 	cmp r0, #8
@@ -221,7 +221,7 @@ ov01_func_02203E4C: @ 0x02203E4C
 	cmp r0, #0
 	beq .L_02204168
 	mov r1, #0x400000
-	bl ov01_func_0221D5FC
+	bl Ov01Model_DrawFixedView
 .L_02204168:
 	add sl, sl, #0x9c
 	add sb, sb, #1
@@ -279,7 +279,7 @@ SceneFreeSlot_SetupGfx: @ 0x0220419C
 	ldr r1, ov01_data_02204254
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_02204A88
+	bl SceneFreeSlot_Load3D
 	bl SceneFreeSlot_LoadMainGfx
 	bl SceneFreeSlot_LoadSubGfx
 	mov r0, #7
@@ -916,8 +916,8 @@ ov01_data_02204A80: @ 0x02204A80
 ov01_data_02204A84: @ 0x02204A84
 	.word 0x021BA724
 
-	arm_func_start ov01_func_02204A88
-ov01_func_02204A88: @ 0x02204A88
+	arm_func_start SceneFreeSlot_Load3D
+SceneFreeSlot_Load3D: @ 0x02204A88
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x308
 	mov r0, #3
@@ -946,7 +946,7 @@ ov01_func_02204A88: @ 0x02204A88
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_02202480
+	bl SceneFreeSlot_SetupLights
 	bl func_020312FC
 	add r4, sp, #0xcc
 	mov r2, #0
@@ -968,7 +968,7 @@ ov01_func_02204A88: @ 0x02204A88
 	strh r0, [r2, #4]
 	ldr r3, [r2]
 	ldm r4, {r0, r1, r2}
-	bl ov01_func_0221D0E0
+	bl Ov01Camera_Set
 	bl func_020667B8
 	bl func_02066BEC
 	bl func_02004828
@@ -1056,17 +1056,17 @@ ov01_func_02204A88: @ 0x02204A88
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02204C94
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_02204C94:
 	str r0, [sl]
 	ldr r3, [sl, #0x5c]
 	mov r1, fp
 	mov r2, fp
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, [sl]
 	mov r1, r7
 	mov r2, r6
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 	ldm r5, {r0, r1, r2}
 	mla r0, r1, r0, r2
 	str r0, [r5]
@@ -1089,7 +1089,7 @@ ov01_func_02204A88: @ 0x02204A88
 	cmp r0, #0
 	beq .L_02204D10
 	ldr r1, ov01_data_0220549C
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02204D10:
 	ldr r1, ov01_data_022054A0
 	mov r3, r0
@@ -1112,7 +1112,7 @@ ov01_func_02204A88: @ 0x02204A88
 	cmp r0, #0
 	beq .L_02204D68
 	ldr r1, ov01_data_022054A4
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02204D68:
 	ldr r3, ov01_data_022054A0
 	str r0, [r5, #0x18]
@@ -1133,17 +1133,17 @@ ov01_func_02204A88: @ 0x02204A88
 	ldr r0, [r5, #0x38]
 	str r0, [r6, #0xa0]
 	ldr r0, [r5, #0x18]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	ldr r0, [r5, #0x18]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02204DE0
 	ldr r1, ov01_data_022054AC
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02204DE0:
 	ldr r3, ov01_data_022054A0
 	str r0, [r5, #0x1c]
@@ -1164,17 +1164,17 @@ ov01_func_02204A88: @ 0x02204A88
 	ldr r0, [r5, #0x44]
 	str r0, [r6, #0xa0]
 	ldr r0, [r5, #0x1c]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	ldr r0, [r5, #0x1c]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02204E58
 	ldr r1, ov01_data_022054B4
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02204E58:
 	ldr r3, ov01_data_022054A0
 	str r0, [r5, #0x14]
@@ -1195,11 +1195,11 @@ ov01_func_02204A88: @ 0x02204A88
 	ldr r0, [r5, #0x38]
 	str r0, [r6, #0xa0]
 	ldr r0, [r5, #0x14]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	ldr r0, [r5, #0x14]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	ldr sl, ov01_data_022054BC
 	add sb, sp, #0x74
 	ldm sl!, {r0, r1, r2, r3}
@@ -1261,7 +1261,7 @@ ov01_func_02204A88: @ 0x02204A88
 	cmp r0, #0
 	beq .L_02204FA8
 	add r1, sp, #0x2b8
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02204FA8:
 	ldr r3, ov01_data_022054A0
 	str r0, [r5, #0x20]
@@ -1282,7 +1282,7 @@ ov01_func_02204A88: @ 0x02204A88
 	ldr r0, [r5, #0x38]
 	str r0, [r6, #0xa0]
 	ldr r0, [r5, #0x20]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	ldr r6, ov01_data_022054D4
 	add r3, sp, #0x218
 	mov r2, #0x28
@@ -1342,7 +1342,7 @@ ov01_func_02204A88: @ 0x02204A88
 	cmp r0, #0
 	beq .L_022050E0
 	add r1, sp, #0x218
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_022050E0:
 	ldr r3, ov01_data_022054A0
 	str r0, [r5, #0x24]
@@ -1363,7 +1363,7 @@ ov01_func_02204A88: @ 0x02204A88
 	ldr r0, [r5, #0x44]
 	str r0, [r6, #0xa0]
 	ldr r0, [r5, #0x24]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	ldr r0, ov01_data_022054E4
 	add r6, sp, #0x64
 	ldm r0, {r0, r1, r2, r3}
@@ -1404,7 +1404,7 @@ ov01_func_02204A88: @ 0x02204A88
 	cmp r0, #0
 	beq .L_022051D0
 	add r1, sp, #0x178
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_022051D0:
 	ldr r1, ov01_data_022054A0
 	add r4, r4, #1
@@ -1450,20 +1450,20 @@ ov01_func_02204A88: @ 0x02204A88
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_0220527C
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_0220527C:
 	str r0, [r6]
 	mov r1, #0
 	ldr r3, [r6, #0x5c]
 	mov r2, r1
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	ldr r0, [r6, #0x5c]
 	cmp r0, #0x19
 	blt .L_022052AC
 	ldr r0, [r6]
 	mov r1, #0xe
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 .L_022052AC:
 	ldr r0, ov01_data_022054F4
 	add r7, sp, #0x38
@@ -1509,7 +1509,7 @@ ov01_func_02204A88: @ 0x02204A88
 	cmp r0, #0
 	beq .L_0220535C
 	add r1, sp, #0x128
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_0220535C:
 	ldr r1, ov01_data_022054A0
 	str r0, [r6, #0x28]
@@ -1559,7 +1559,7 @@ ov01_func_02204A88: @ 0x02204A88
 	cmp r0, #0
 	beq .L_0220541C
 	add r1, sp, #0xd8
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_0220541C:
 	ldr r1, ov01_data_022054A0
 	add r4, r4, #1
@@ -2295,8 +2295,8 @@ ov01_data_02205BFC: @ 0x02205BFC
 ov01_data_02205C00: @ 0x02205C00
 	.word 0x02236950
 
-	arm_func_start ov01_func_02205C04
-ov01_func_02205C04: @ 0x02205C04
+	arm_func_start FreeSlot_DrawMain
+FreeSlot_DrawMain: @ 0x02205C04
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	bl ov01_func_02203E4C
@@ -2537,8 +2537,8 @@ ov01_data_02205F34: @ 0x02205F34
 ov01_data_02205F38: @ 0x02205F38
 	.word 0x022491F8
 
-	arm_func_start ov01_func_02205F3C
-ov01_func_02205F3C: @ 0x02205F3C
+	arm_func_start FreeSlot_DrawSub
+FreeSlot_DrawSub: @ 0x02205F3C
 	push {r3, lr}
 	ldr r0, ov01_data_02205FD4
 	ldr r1, ov01_data_02205FD8
@@ -2598,8 +2598,8 @@ ov01_data_02205FE4: @ 0x02205FE4
 ov01_data_02205FE8: @ 0x02205FE8
 	.word 0x02248AA4
 
-	arm_func_start ov01_func_02205FEC
-ov01_func_02205FEC: @ 0x02205FEC
+	arm_func_start FreeSlot_DrawSubReleased
+FreeSlot_DrawSubReleased: @ 0x02205FEC
 	push {r3, lr}
 	ldr r0, ov01_data_02206020
 	mov r1, #0x40
@@ -2620,8 +2620,8 @@ ov01_data_02206020: @ 0x02206020
 ov01_data_02206024: @ 0x02206024
 	.word 0x02248E98
 
-	arm_func_start ov01_func_02206028
-ov01_func_02206028: @ 0x02206028
+	arm_func_start SceneFreeSlot_LoadMainBgScreens
+SceneFreeSlot_LoadMainBgScreens: @ 0x02206028
 	push {r3, lr}
 	ldr r0, ov01_data_0220606C
 	mov r1, #0x4000
@@ -2652,8 +2652,8 @@ ov01_data_02206074: @ 0x02206074
 ov01_data_02206078: @ 0x02206078
 	.word 0x021A3140
 
-	arm_func_start ov01_func_0220607C
-ov01_func_0220607C: @ 0x0220607C
+	arm_func_start SceneFreeSlot_LoadSubBgScreens
+SceneFreeSlot_LoadSubBgScreens: @ 0x0220607C
 	push {r3, lr}
 	ldr r0, ov01_data_022060D0
 	mov r1, #0x4000
@@ -2688,8 +2688,8 @@ ov01_data_022060D8: @ 0x022060D8
 ov01_data_022060DC: @ 0x022060DC
 	.word 0x021A7140
 
-	arm_func_start ov01_func_022060E0
-ov01_func_022060E0: @ 0x022060E0
+	arm_func_start SceneFreeSlot_FreeMainGfx
+SceneFreeSlot_FreeMainGfx: @ 0x022060E0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_022062DC
 	ldr r0, [r0, #0x20]
@@ -2734,7 +2734,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_02206190
 	beq .L_0220618C
 	mov r0, sl
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_0220618C:
@@ -2745,7 +2745,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_022061B4
 	beq .L_022061B0
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_022061B0:
@@ -2756,7 +2756,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_022061D8
 	beq .L_022061D4
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_022061D4:
@@ -2767,7 +2767,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_022061FC
 	beq .L_022061F8
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_022061F8:
@@ -2778,7 +2778,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_02206220
 	beq .L_0220621C
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_0220621C:
@@ -2789,7 +2789,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_02206248
 	beq .L_02206240
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_02206240:
@@ -2801,7 +2801,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_02206270
 	beq .L_02206268
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_02206268:
@@ -2813,7 +2813,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_02206298
 	beq .L_02206290
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_02206290:
@@ -2825,7 +2825,7 @@ ov01_func_022060E0: @ 0x022060E0
 	beq .L_022062C0
 	beq .L_022062B8
 	mov r0, sl
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, sl
 	bl Mem_FreeThunk
 .L_022062B8:
@@ -2849,8 +2849,8 @@ ov01_data_022062E0: @ 0x022062E0
 ov01_data_022062E4: @ 0x022062E4
 	.word 0x022491F8
 
-	arm_func_start ov01_func_022062E8
-ov01_func_022062E8: @ 0x022062E8
+	arm_func_start SceneFreeSlot_FreeSubGfx
+SceneFreeSlot_FreeSubGfx: @ 0x022062E8
 	push {r4, lr}
 	ldr r0, ov01_data_02206340
 	ldr r0, [r0, #0x28]
@@ -2888,7 +2888,7 @@ ov01_func_02206348: @ 0x02206348
 	bx ip
 	.global ov01_data_02206350
 ov01_data_02206350: @ 0x02206350
-	.word ov01_func_022062E8
+	.word SceneFreeSlot_FreeSubGfx
 
 	arm_func_start ov01_func_02206354
 ov01_func_02206354: @ 0x02206354
@@ -3570,13 +3570,13 @@ SceneRuleSettings_Update: @ 0x02206710
 	bl func_020319A0
 	b .L_022072F0
 .L_02206C28:
-	bl ov01_func_02209F64
+	bl RuleSettings_EditRules
 	b .L_022072F0
 .L_02206C30:
-	bl ov01_func_0220A658
+	bl RuleSettings_EditRulesCustomTarget
 	b .L_022072F0
 .L_02206C38:
-	bl ov01_func_0220ACCC
+	bl RuleSettings_EnterTargetAmount
 	b .L_022072F0
 .L_02206C40:
 	mov r0, #3
@@ -3689,7 +3689,7 @@ SceneRuleSettings_Update: @ 0x02206710
 	ldrh r1, [r8, r0]
 	ldr r0, [fp, r4, lsl #2]
 	mov r2, sb
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	add r4, r4, #1
 	cmp r4, #4
 	add r5, r5, #0xc
@@ -4034,16 +4034,16 @@ SceneRuleSettings_Update: @ 0x02206710
 	ldr r0, ov01_data_02207340
 	ldr r0, [r0, #0xd0]
 	bl func_0209A3F8
-	bl ov01_func_0220B4A8
+	bl RuleSettings_DrawMain
 	ldr r0, ov01_data_02207398
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_0220731C
-	bl ov01_func_0220B538
+	bl RuleSettings_DrawSub
 	add sp, sp, #0xc8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0220731C:
-	bl ov01_func_0220B5E4
+	bl RuleSettings_DrawSubReleased
 	add sp, sp, #0xc8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_02207328
@@ -4140,12 +4140,12 @@ SceneRuleSettings_Callback8: @ 0x0220739C
 	mov r0, #3
 	bl func_020308E0
 	bl func_02033304
-	bl ov01_func_0220B620
+	bl SceneRuleSettings_LoadMainBgScreens
 	ldr r0, ov01_data_022073D4
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_022073C4
-	bl ov01_func_0220B674
+	bl SceneRuleSettings_LoadSubBgScreens
 .L_022073C4:
 	ldr r0, ov01_data_022073D8
 	ldr r0, [r0, #0xd0]
@@ -4161,12 +4161,12 @@ ov01_data_022073D8: @ 0x022073D8
 	arm_func_start SceneRuleSettings_Exit
 SceneRuleSettings_Exit: @ 0x022073DC
 	push {r3, lr}
-	bl ov01_func_0220B6D8
+	bl SceneRuleSettings_FreeMainGfx
 	ldr r0, ov01_data_02207458
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L_022073F8
-	bl ov01_func_0220B89C
+	bl SceneRuleSettings_FreeSubGfx
 .L_022073F8:
 	bl func_0209A264
 	ldr r0, ov01_data_0220745C
@@ -4206,8 +4206,8 @@ ov01_data_02207460: @ 0x02207460
 ov01_data_02207464: @ 0x02207464
 	.word 0x0219CEA0
 
-	arm_func_start ov01_func_02207468
-ov01_func_02207468: @ 0x02207468
+	arm_func_start SceneRuleSettings_SetupLights
+SceneRuleSettings_SetupLights: @ 0x02207468
 	push {r3, lr}
 	ldr r2, ov01_data_022074BC
 	mov r1, #0
@@ -4239,11 +4239,11 @@ ov01_data_022074C0: @ 0x022074C0
 ov01_data_022074C4: @ 0x022074C4
 	.word 0x0000CFDF
 
-	arm_func_start ov01_func_022074C8
-ov01_func_022074C8: @ 0x022074C8
+	arm_func_start RuleSettings_DrawMainDefault
+RuleSettings_DrawMainDefault: @ 0x022074C8
 	push {r3, r4, lr}
 	sub sp, sp, #4
-	bl ov01_func_0220870C
+	bl RuleSettings_Draw3D
 	ldr r0, ov01_data_022076F0
 	bl func_02042CD8
 	ldr r0, ov01_data_022076F4
@@ -4408,8 +4408,8 @@ ov01_data_02207704: @ 0x02207704
 ov01_data_02207708: @ 0x02207708
 	.word 0x021BF238
 
-	arm_func_start ov01_func_0220770C
-ov01_func_0220770C: @ 0x0220770C
+	arm_func_start RuleSettings_DrawMainState2
+RuleSettings_DrawMainState2: @ 0x0220770C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_02207D6C
 	bl func_02042CD8
@@ -4853,8 +4853,8 @@ ov01_data_02207D84: @ 0x02207D84
 ov01_data_02207D88: @ 0x02207D88
 	.word 0x021BF238
 
-	arm_func_start ov01_func_02207D8C
-ov01_func_02207D8C: @ 0x02207D8C
+	arm_func_start RuleSettings_DrawMainState3
+RuleSettings_DrawMainState3: @ 0x02207D8C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_022082C4
 	bl func_02042CD8
@@ -5224,8 +5224,8 @@ ov01_data_022082DC: @ 0x022082DC
 ov01_data_022082E0: @ 0x022082E0
 	.word 0x021BF238
 
-	arm_func_start ov01_func_022082E4
-ov01_func_022082E4: @ 0x022082E4
+	arm_func_start RuleSettings_DrawMainState4
+RuleSettings_DrawMainState4: @ 0x022082E4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, ov01_data_022086F0
 	ldr r1, ov01_data_022086F4
@@ -5521,8 +5521,8 @@ ov01_data_02208704: @ 0x02208704
 ov01_data_02208708: @ 0x02208708
 	.word 0x021BF238
 
-	arm_func_start ov01_func_0220870C
-ov01_func_0220870C: @ 0x0220870C
+	arm_func_start RuleSettings_Draw3D
+RuleSettings_Draw3D: @ 0x0220870C
 	push {r3, r4, r5, lr}
 	bl func_02004828
 	ldr r4, ov01_data_02208768
@@ -5531,17 +5531,17 @@ ov01_func_0220870C: @ 0x0220870C
 	ldr r0, [r4, r5, lsl #2]
 	cmp r0, #0
 	beq .L_0220872C
-	bl ov01_func_0221CD54
+	bl Ov01Actor_UpdateAndDraw
 .L_0220872C:
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_0220871C
 	ldr r0, ov01_data_0220876C
 	ldr r0, [r0]
-	bl ov01_func_0221D3A0
+	bl Ov01Model_StepAnims
 	ldr r0, ov01_data_0220876C
 	ldr r0, [r0]
-	bl ov01_func_0221D230
+	bl Ov01Model_Draw
 	bl func_0205F35C
 	bl func_02061FC4
 	ldr r0, ov01_data_02208770
@@ -5598,8 +5598,8 @@ SceneRuleSettings_SetupGfx: @ 0x02208774
 	ldr r1, ov01_data_02208840
 	mov r2, #0x2b40
 	bl func_0204EEE8
-	bl ov01_func_02209A98
-	bl Comm_AskChangeRules
+	bl SceneRuleSettings_Load3D
+	bl SceneRuleSettings_LoadMainGfx
 	bl SceneRuleSettings_LoadSubGfx
 	mov r0, #6
 	bl func_0209A220
@@ -5671,8 +5671,8 @@ ov01_data_022088D8: @ 0x022088D8
 ov01_data_022088DC: @ 0x022088DC
 	.word 0x04001000
 
-	arm_func_start Comm_AskChangeRules
-Comm_AskChangeRules: @ 0x022088E0
+	arm_func_start SceneRuleSettings_LoadMainGfx
+SceneRuleSettings_LoadMainGfx: @ 0x022088E0
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x28
 	mov r3, #0x4000000
@@ -6833,9 +6833,9 @@ SceneRuleSettings_LoadSubGfx: @ 0x0220982C
 	ldr r0, ov01_data_02209A84
 	bl File_LoadTo
 	ldr r0, ov01_data_02209A88
-	bl ov01_func_02233008
+	bl MapPreview_Init
 	ldr r0, ov01_data_02209A88
-	bl ov01_func_0223303C
+	bl MapPreview_LoadKnch
 	mov r0, #0x13
 	str r0, [sp]
 	mov r0, #0x10
@@ -6952,8 +6952,8 @@ ov01_data_02209A90: @ 0x02209A90
 ov01_data_02209A94: @ 0x02209A94
 	.word 0x021BA724
 
-	arm_func_start ov01_func_02209A98
-ov01_func_02209A98: @ 0x02209A98
+	arm_func_start SceneRuleSettings_Load3D
+SceneRuleSettings_Load3D: @ 0x02209A98
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x58
 	mov r0, #2
@@ -6982,7 +6982,7 @@ ov01_func_02209A98: @ 0x02209A98
 	orr r2, r2, #8
 	strh r2, [r0]
 	str r1, [r0, #0x520]
-	bl ov01_func_02207468
+	bl SceneRuleSettings_SetupLights
 	bl func_020312FC
 	ldr r0, ov01_data_02209D54
 	ldr r4, [r0]
@@ -6990,7 +6990,7 @@ ov01_func_02209A98: @ 0x02209A98
 	beq .L_02209B40
 	beq .L_02209B34
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02209B34:
@@ -7007,7 +7007,7 @@ ov01_func_02209A98: @ 0x02209A98
 	beq .L_02209B70
 	beq .L_02209B6C
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_02209B6C:
@@ -7030,25 +7030,25 @@ ov01_func_02209A98: @ 0x02209A98
 	strh r0, [r4, #4]
 	ldr r3, [r4]
 	ldm r1, {r0, r1, r2}
-	bl ov01_func_0221D0E0
+	bl Ov01Camera_Set
 	mov r0, #0xc0
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02209BD0
 	ldr r1, ov01_data_02209D64
-	bl ov01_func_0221D140
+	bl Ov01Model_Load
 .L_02209BD0:
 	ldr r4, ov01_data_02209D54
 	mov r2, #0
 	ldr r1, ov01_data_02209D68
 	mov r3, r2
 	str r0, [r4]
-	bl ov01_func_0221D490
+	bl Ov01Model_AddAnim
 	mov r0, r4
 	ldr r0, [r0]
 	mov r1, #0
 	mov r2, #1
-	bl ov01_func_0221D518
+	bl Ov01Model_PlayAnim
 	ldr r4, ov01_data_02209D5C
 	ldr fp, ov01_data_02209D6C
 	add r7, sp, #0x28
@@ -7079,19 +7079,19 @@ ov01_func_02209A98: @ 0x02209A98
 	bl Mem_AllocRounded
 	cmp r0, #0
 	beq .L_02209C74
-	bl ov01_func_0221CC30
+	bl Ov01Actor_Construct
 .L_02209C74:
 	add r1, r4, sb, lsl #1
 	ldrsh r3, [r1, #0x2a]
 	mov r1, r5
 	mov r2, fp
 	str r0, [r6, sb, lsl #2]
-	bl ov01_func_0221CC88
+	bl Ov01Actor_Init
 	lsl r1, sb, #1
 	ldrh r1, [r8, r1]
 	ldr r0, [r6, sb, lsl #2]
 	mov r2, sl
-	bl ov01_func_0221CDC0
+	bl Ov01Actor_SetPosAndAngle
 	add r0, r4, sb, lsl #1
 	ldrsh r0, [r0, #0x2a]
 	cmp r0, #0x19
@@ -7099,7 +7099,7 @@ ov01_func_02209A98: @ 0x02209A98
 	ldr r0, [r6, sb, lsl #2]
 	mov r1, #0xe
 	mov r2, #0
-	bl ov01_func_0221CF70
+	bl Ov01Actor_SetMotion
 .L_02209CC0:
 	add sb, sb, #1
 	cmp sb, #4
@@ -7324,8 +7324,8 @@ ov01_data_02209F5C: @ 0x02209F5C
 ov01_data_02209F60: @ 0x02209F60
 	.word 0x0219F900
 
-	arm_func_start ov01_func_02209F64
-ov01_func_02209F64: @ 0x02209F64
+	arm_func_start RuleSettings_EditRules
+RuleSettings_EditRules: @ 0x02209F64
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x48
 	ldr r4, ov01_data_0220A618
@@ -7836,8 +7836,8 @@ ov01_data_0220A650: @ 0x0220A650
 ov01_data_0220A654: @ 0x0220A654
 	.word 0x0219F900
 
-	arm_func_start ov01_func_0220A658
-ov01_func_0220A658: @ 0x0220A658
+	arm_func_start RuleSettings_EditRulesCustomTarget
+RuleSettings_EditRulesCustomTarget: @ 0x0220A658
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x48
 	ldr r4, ov01_data_0220AC8C
@@ -8314,8 +8314,8 @@ ov01_data_0220ACC4: @ 0x0220ACC4
 ov01_data_0220ACC8: @ 0x0220ACC8
 	.word 0x0219F900
 
-	arm_func_start ov01_func_0220ACCC
-ov01_func_0220ACCC: @ 0x0220ACCC
+	arm_func_start RuleSettings_EnterTargetAmount
+RuleSettings_EnterTargetAmount: @ 0x0220ACCC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r0, ov01_data_0220B214
 	ldrh r1, [r0, #0xcc]
@@ -8894,7 +8894,7 @@ ov01_func_0220B474: @ 0x0220B474
 	mov r1, r4
 	mov r2, #0x43
 	mov r3, #0x54
-	bl ov01_func_0223311C
+	bl MapPreview_Build
 	pop {r4, pc}
 	.global ov01_data_0220B4A0
 ov01_data_0220B4A0: @ 0x0220B4A0
@@ -8903,8 +8903,8 @@ ov01_data_0220B4A0: @ 0x0220B4A0
 ov01_data_0220B4A4: @ 0x0220B4A4
 	.word 0x02249934
 
-	arm_func_start ov01_func_0220B4A8
-ov01_func_0220B4A8: @ 0x0220B4A8
+	arm_func_start RuleSettings_DrawMain
+RuleSettings_DrawMain: @ 0x0220B4A8
 	push {r3, lr}
 	ldr r0, ov01_data_0220B530
 	ldr r0, [r0, #0x3c]
@@ -8937,26 +8937,26 @@ ov01_func_0220B4A8: @ 0x0220B4A8
 .L_0220B4EC:
 	b .L_0220B508
 .L_0220B4F0:
-	bl ov01_func_0220770C
+	bl RuleSettings_DrawMainState2
 	pop {r3, pc}
 .L_0220B4F8:
-	bl ov01_func_02207D8C
+	bl RuleSettings_DrawMainState3
 	pop {r3, pc}
 .L_0220B500:
-	bl ov01_func_022082E4
+	bl RuleSettings_DrawMainState4
 	pop {r3, pc}
 .L_0220B508:
 	ldr r0, ov01_data_0220B534
 	ldr r0, [r0, #0x50]
 	cmp r0, #0
 	bne .L_0220B520
-	bl ov01_func_0220770C
+	bl RuleSettings_DrawMainState2
 	pop {r3, pc}
 .L_0220B520:
-	bl ov01_func_02207D8C
+	bl RuleSettings_DrawMainState3
 	pop {r3, pc}
 .L_0220B528:
-	bl ov01_func_022074C8
+	bl RuleSettings_DrawMainDefault
 	pop {r3, pc}
 	.global ov01_data_0220B530
 ov01_data_0220B530: @ 0x0220B530
@@ -8965,8 +8965,8 @@ ov01_data_0220B530: @ 0x0220B530
 ov01_data_0220B534: @ 0x0220B534
 	.word 0x02248AA4
 
-	arm_func_start ov01_func_0220B538
-ov01_func_0220B538: @ 0x0220B538
+	arm_func_start RuleSettings_DrawSub
+RuleSettings_DrawSub: @ 0x0220B538
 	push {r3, lr}
 	ldr r0, ov01_data_0220B5C8
 	ldr r1, ov01_data_0220B5CC
@@ -8990,7 +8990,7 @@ ov01_func_0220B538: @ 0x0220B538
 	mov r1, r0
 	bl func_020306D0
 	ldr r0, ov01_data_0220B5DC
-	bl ov01_func_022330AC
+	bl MapPreview_Draw
 	ldr r0, ov01_data_0220B5E0
 	ldrsh r0, [r0, #0x68]
 	cmp r0, #0
@@ -9026,8 +9026,8 @@ ov01_data_0220B5DC: @ 0x0220B5DC
 ov01_data_0220B5E0: @ 0x0220B5E0
 	.word 0x02248AA4
 
-	arm_func_start ov01_func_0220B5E4
-ov01_func_0220B5E4: @ 0x0220B5E4
+	arm_func_start RuleSettings_DrawSubReleased
+RuleSettings_DrawSubReleased: @ 0x0220B5E4
 	push {r3, lr}
 	ldr r0, ov01_data_0220B618
 	mov r1, #0x40
@@ -9048,8 +9048,8 @@ ov01_data_0220B618: @ 0x0220B618
 ov01_data_0220B61C: @ 0x0220B61C
 	.word 0x02249468
 
-	arm_func_start ov01_func_0220B620
-ov01_func_0220B620: @ 0x0220B620
+	arm_func_start SceneRuleSettings_LoadMainBgScreens
+SceneRuleSettings_LoadMainBgScreens: @ 0x0220B620
 	push {r3, lr}
 	ldr r0, ov01_data_0220B664
 	mov r1, #0x4000
@@ -9080,8 +9080,8 @@ ov01_data_0220B66C: @ 0x0220B66C
 ov01_data_0220B670: @ 0x0220B670
 	.word 0x021A3140
 
-	arm_func_start ov01_func_0220B674
-ov01_func_0220B674: @ 0x0220B674
+	arm_func_start SceneRuleSettings_LoadSubBgScreens
+SceneRuleSettings_LoadSubBgScreens: @ 0x0220B674
 	push {r3, lr}
 	ldr r0, ov01_data_0220B6C8
 	mov r1, #0x4000
@@ -9116,8 +9116,8 @@ ov01_data_0220B6D0: @ 0x0220B6D0
 ov01_data_0220B6D4: @ 0x0220B6D4
 	.word 0x021A7140
 
-	arm_func_start ov01_func_0220B6D8
-ov01_func_0220B6D8: @ 0x0220B6D8
+	arm_func_start SceneRuleSettings_FreeMainGfx
+SceneRuleSettings_FreeMainGfx: @ 0x0220B6D8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov01_data_0220B880
 	ldr r0, [r0, #0x40]
@@ -9208,7 +9208,7 @@ ov01_func_0220B6D8: @ 0x0220B6D8
 	beq .L_0220B838
 	beq .L_0220B82C
 	mov r0, r4
-	bl ov01_func_0221D178
+	bl Ov01Model_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0220B82C:
@@ -9225,7 +9225,7 @@ ov01_func_0220B6D8: @ 0x0220B6D8
 	beq .L_0220B868
 	beq .L_0220B864
 	mov r0, r7
-	bl ov01_func_0221CC6C
+	bl Ov01Actor_Destruct
 	mov r0, r7
 	bl Mem_FreeThunk
 .L_0220B864:
@@ -9259,8 +9259,8 @@ ov01_data_0220B894: @ 0x0220B894
 ov01_data_0220B898: @ 0x0220B898
 	.word 0x02249494
 
-	arm_func_start ov01_func_0220B89C
-ov01_func_0220B89C: @ 0x0220B89C
+	arm_func_start SceneRuleSettings_FreeSubGfx
+SceneRuleSettings_FreeSubGfx: @ 0x0220B89C
 	push {r4, lr}
 	ldr r0, ov01_data_0220B91C
 	ldr r0, [r0, #0x50]
@@ -9294,7 +9294,7 @@ ov01_func_0220B89C: @ 0x0220B89C
 	ldr r1, [r1]
 	blx r1
 	ldr r0, ov01_data_0220B924
-	bl ov01_func_02233080
+	bl MapPreview_Free
 	pop {r4, pc}
 	.global ov01_data_0220B91C
 ov01_data_0220B91C: @ 0x0220B91C
@@ -9312,7 +9312,7 @@ ov01_func_0220B928: @ 0x0220B928
 	bx ip
 	.global ov01_data_0220B930
 ov01_data_0220B930: @ 0x0220B930
-	.word ov01_func_0220B89C
+	.word SceneRuleSettings_FreeSubGfx
 
 	arm_func_start ov01_func_0220B934
 ov01_func_0220B934: @ 0x0220B934

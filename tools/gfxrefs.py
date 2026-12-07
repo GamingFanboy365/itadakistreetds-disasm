@@ -118,9 +118,9 @@ def _const(a):
 
 WRAPPERS = {
     # bx to Knce_LoadFile (load a .knce)
-    'ov01_func_021D112C': ('ov01', 'Knce_LoadFile', 0, lambda a: [None, None, None, None, None]),
+    'ObjGfx_LoadKnce': ('ov01', 'Knce_LoadFile', 0, lambda a: [None, None, None, None, None]),
     # Knch_LoadToObjVram(path, engine, ObjVram_GetNextOffset(engine), 0)
-    'ov01_func_021D1138': ('ov01', 'Knch_LoadToObjVram', 1, lambda a: [None, a[0], None, ('const', 0), None]),
+    'ObjGfx_LoadKnchAtNextOffset': ('ov01', 'Knch_LoadToObjVram', 1, lambda a: [None, a[0], None, ('const', 0), None]),
     # buf = File_LoadToHeap(path); copy 0x200 bytes to OBJ palette RAM, main
     # (GX_LoadOBJPltt) if engine == 1, else sub (GXS_LoadOBJPltt)
     'Gfx_LoadObjPaletteFile': ('ov01', 'File_LoadTo', 1, lambda a: None if _const(a[0]) is None else
@@ -253,11 +253,11 @@ def ext_loads(mods=None, found=None):
                 out.append((m, c, 'ext_obj_main' if eng[1] == 1 else 'ext_obj_sub', path, slot[1] << 9, 0x200))
     return out
 
-# ov01_func_021D0134(engine, slot, count): sprintf("%s/%s", "/Other_scene/shop",
+# AvatarEdit_LoadPalette(engine, slot, count): sprintf("%s/%s", "/Other_scene/shop",
 # "Ava.icl"), heap-load it, upload 0x200 bytes at slot << 9 as the main
 # (engine 1, GX_LoadOBJExtPltt) or sub (engine 2, GXS_LoadOBJExtPltt) OBJ extended
 # palette, then reserve VRAM for `count` shop avatars on that engine.
-EXT_WRAPPERS = {'ov01_func_021D0134': ('ov01', '/Other_scene/shop/Ava.icl', 0, 1)}
+EXT_WRAPPERS = {'AvatarEdit_LoadPalette': ('ov01', '/Other_scene/shop/Ava.icl', 0, 1)}
 
 _parsed = {}
 

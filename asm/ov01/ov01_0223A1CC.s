@@ -2669,10 +2669,10 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x0223C434
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021CB1EC
-	.word ov01_func_021CB1F0
-	.word ov01_func_021CB1F4
-	.word ov01_func_021CB1F8
+	.word AvatarShop_BaseInit
+	.word AvatarShop_BaseUpdate
+	.word AvatarShop_BaseCallback8
+	.word AvatarShop_BaseExit
 	.word 0x732F7325
 	.word 0x5F706F68
 	.word 0x255F7325
@@ -2715,20 +2715,20 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000000
 	.word AvatarShopBuy_Init
 	.word AvatarShopBuy_Update
-	.word ov01_func_021CCF68
-	.word ov01_func_021CCF90
+	.word AvatarShopBuy_Callback8
+	.word AvatarShopBuy_Exit
 	.word 0x00000000
 	.word 0x00000000
 	.word AvatarShopDressUp_Init
 	.word AvatarShopDressUp_Update
-	.word ov01_func_021CE340
-	.word ov01_func_021CE368
+	.word AvatarShopDressUp_Callback8
+	.word AvatarShopDressUp_Exit
 	.word 0x00000000
 	.word 0x00000000
 	.word AvatarShopSell_Init
 	.word AvatarShopSell_Update
-	.word ov01_func_021CFD1C
-	.word ov01_func_021CFD3C
+	.word AvatarShopSell_Callback8
+	.word AvatarShopSell_Exit
 	.word 0x412F7325
 	.word 0x255F6176
 	.word 0x30255F64
@@ -2870,10 +2870,10 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x0223C71C
 	.word 0x00000000
 	.word 0x00000000
-	.word ov01_func_021D94B8
-	.word ov01_func_021D94D8
-	.word ov01_func_021D94F8
-	.word ov01_func_021D9510
+	.word ColleOther_BaseInit
+	.word ColleOther_BaseUpdate
+	.word ColleOther_BaseCallback8
+	.word ColleOther_BaseExit
 	.word 0x006A626F
 	.word 0x00006762
 	.word 0x632F7325
@@ -2907,8 +2907,8 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000000
 	.word ColleChanceCard_Init
 	.word ColleChanceCard_Update
-	.word ov01_func_021DA338
-	.word ov01_func_021DA360
+	.word ColleChanceCard_Callback8
+	.word ColleChanceCard_Exit
 	.word 0x68744F2F
 	.word 0x735F7265
 	.word 0x656E6563
@@ -2932,8 +2932,8 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000000
 	.word ColleChara_Init
 	.word ColleChara_Update
-	.word ov01_func_021DBD08
-	.word ov01_func_021DBD30
+	.word ColleChara_Callback8
+	.word ColleChara_Exit
 	.word 0x00000000
 	.word 0x00000000
 	.word ov01_func_021DC1F8
@@ -6701,7 +6701,7 @@ ov01_data_0223C32C: @ 0x0223C32C
 	.word 0x00000000
 	.word ColleBgm_Init
 	.word ColleBgm_Update
-	.word ov01_func_0220CC74
+	.word ColleBgm_Callback8
 	.word ColleBgm_Exit
 	.word 0x0000FF1F
 	.word 0x7D047BC0
