@@ -3779,8 +3779,8 @@ ov01_func_02217318: @ 0x02217318
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_02217330
-ov01_func_02217330: @ 0x02217330
+	arm_func_start SceneNameInput_Enter
+SceneNameInput_Enter: @ 0x02217330
 	push {r3, lr}
 	ldr ip, ov01_data_02217354
 	ldr r1, ov01_data_02217358
@@ -3792,19 +3792,19 @@ ov01_func_02217330: @ 0x02217330
 	pop {r3, pc}
 	.global ov01_data_02217354
 ov01_data_02217354: @ 0x02217354
-	.word ov01_func_02217A64
+	.word SceneNameInput_Exit
 	.global ov01_data_02217358
 ov01_data_02217358: @ 0x02217358
-	.word ov01_func_02217364
+	.word SceneNameInput_Init
 	.global ov01_data_0221735C
 ov01_data_0221735C: @ 0x0221735C
-	.word ov01_func_022177BC
+	.word SceneNameInput_Update
 	.global ov01_data_02217360
 ov01_data_02217360: @ 0x02217360
-	.word ov01_func_0221797C
+	.word SceneNameInput_Callback8
 
-	arm_func_start ov01_func_02217364
-ov01_func_02217364: @ 0x02217364
+	arm_func_start SceneNameInput_Init
+SceneNameInput_Init: @ 0x02217364
 	push {r3, lr}
 	bl ov01_func_02217494
 	ldr r2, ov01_data_02217488
@@ -4129,8 +4129,8 @@ ov01_data_022177B4: @ 0x022177B4
 ov01_data_022177B8: @ 0x022177B8
 	.word 0x02241484
 
-	arm_func_start ov01_func_022177BC
-ov01_func_022177BC: @ 0x022177BC
+	arm_func_start SceneNameInput_Update
+SceneNameInput_Update: @ 0x022177BC
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r0, ov01_data_02217958
@@ -4193,7 +4193,7 @@ ov01_func_022177BC: @ 0x022177BC
 	ldr r0, [r0]
 	bl MIi_CpuCopy16
 	mov r0, #0
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_022178B4:
 	ldr r0, ov01_data_02217964
 	ldr r0, [r0]
@@ -4202,7 +4202,7 @@ ov01_func_022177BC: @ 0x022177BC
 	beq .L_022178D4
 	bl ov01_func_02217BF4
 	mov r0, #0
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_022178D4:
 	ldr r0, ov01_data_02217964
 	ldr r1, ov01_data_02217970
@@ -4265,8 +4265,8 @@ ov01_data_02217974: @ 0x02217974
 ov01_data_02217978: @ 0x02217978
 	.word 0x020D3020
 
-	arm_func_start ov01_func_0221797C
-ov01_func_0221797C: @ 0x0221797C
+	arm_func_start SceneNameInput_Callback8
+SceneNameInput_Callback8: @ 0x0221797C
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -4344,8 +4344,8 @@ ov01_data_02217A5C: @ 0x02217A5C
 ov01_data_02217A60: @ 0x02217A60
 	.word 0x021A7140
 
-	arm_func_start ov01_func_02217A64
-ov01_func_02217A64: @ 0x02217A64
+	arm_func_start SceneNameInput_Exit
+SceneNameInput_Exit: @ 0x02217A64
 	push {r3, lr}
 	bl func_020530A4
 	ldr r0, ov01_data_02217B64

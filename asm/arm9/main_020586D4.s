@@ -3945,8 +3945,8 @@ func_0205B8C4: @ 0x0205B8C4
 	str r0, [ip, r2, lsl #2]
 	pop {r4, pc}
 
-	arm_func_start func_0205B914
-func_0205B914: @ 0x0205B914
+	arm_func_start SceneTradePartnerLost_Enter
+SceneTradePartnerLost_Enter: @ 0x0205B914
 	push {r3, lr}
 	ldr ip, data_0205B934
 	ldr r1, data_0205B938
@@ -3957,19 +3957,19 @@ func_0205B914: @ 0x0205B914
 	pop {r3, pc}
 	.global data_0205B934
 data_0205B934: @ 0x0205B934
-	.word func_0205BC4C
+	.word SceneTradePartnerLost_Exit
 	.global data_0205B938
 data_0205B938: @ 0x0205B938
-	.word func_0205B944
+	.word SceneTradePartnerLost_Init
 	.global data_0205B93C
 data_0205B93C: @ 0x0205B93C
-	.word func_0205BAF8
+	.word SceneTradePartnerLost_Update
 	.global data_0205B940
 data_0205B940: @ 0x0205B940
-	.word func_0205BC20
+	.word SceneTradePartnerLost_Callback8
 
-	arm_func_start func_0205B944
-func_0205B944: @ 0x0205B944
+	arm_func_start SceneTradePartnerLost_Init
+SceneTradePartnerLost_Init: @ 0x0205B944
 	push {r3, lr}
 	sub sp, sp, #0x28
 	mov r0, #0
@@ -4105,8 +4105,8 @@ data_0205BAF0: @ 0x0205BAF0
 data_0205BAF4: @ 0x0205BAF4
 	.word 0x021BF24C
 
-	arm_func_start func_0205BAF8
-func_0205BAF8: @ 0x0205BAF8
+	arm_func_start SceneTradePartnerLost_Update
+SceneTradePartnerLost_Update: @ 0x0205BAF8
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov r0, #0
@@ -4205,8 +4205,8 @@ data_0205BC18: @ 0x0205BC18
 data_0205BC1C: @ 0x0205BC1C
 	.word 0x0219CEA0
 
-	arm_func_start func_0205BC20
-func_0205BC20: @ 0x0205BC20
+	arm_func_start SceneTradePartnerLost_Callback8
+SceneTradePartnerLost_Callback8: @ 0x0205BC20
 	push {r3, lr}
 	ldr r0, data_0205BC48
 	mov r1, #0x4000
@@ -4221,8 +4221,8 @@ func_0205BC20: @ 0x0205BC20
 data_0205BC48: @ 0x0205BC48
 	.word 0x021A0140
 
-	arm_func_start func_0205BC4C
-func_0205BC4C: @ 0x0205BC4C
+	arm_func_start SceneTradePartnerLost_Exit
+SceneTradePartnerLost_Exit: @ 0x0205BC4C
 	push {r3, lr}
 	bl func_020530A4
 	ldr r0, data_0205BCA0

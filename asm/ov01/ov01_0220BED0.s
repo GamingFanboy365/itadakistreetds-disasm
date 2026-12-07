@@ -1075,8 +1075,8 @@ ov01_func_0220CC9C: @ 0x0220CC9C
 	bl func_02031F74
 	pop {r4, pc}
 
-	arm_func_start ov01_func_0220CCD4
-ov01_func_0220CCD4: @ 0x0220CCD4
+	arm_func_start SceneScore1_Enter
+SceneScore1_Enter: @ 0x0220CCD4
 	push {r3, lr}
 	ldr ip, ov01_data_0220CCF8
 	ldr r1, ov01_data_0220CCFC
@@ -1088,19 +1088,19 @@ ov01_func_0220CCD4: @ 0x0220CCD4
 	pop {r3, pc}
 	.global ov01_data_0220CCF8
 ov01_data_0220CCF8: @ 0x0220CCF8
-	.word ov01_func_0220D14C
+	.word SceneScore1_Exit
 	.global ov01_data_0220CCFC
 ov01_data_0220CCFC: @ 0x0220CCFC
-	.word ov01_func_0220CD08
+	.word SceneScore1_Init
 	.global ov01_data_0220CD00
 ov01_data_0220CD00: @ 0x0220CD00
-	.word ov01_func_0220CFA8
+	.word SceneScore1_Update
 	.global ov01_data_0220CD04
 ov01_data_0220CD04: @ 0x0220CD04
-	.word ov01_func_0220D0A4
+	.word SceneScore1_Callback8
 
-	arm_func_start ov01_func_0220CD08
-ov01_func_0220CD08: @ 0x0220CD08
+	arm_func_start SceneScore1_Init
+SceneScore1_Init: @ 0x0220CD08
 	push {r4, r5, lr}
 	sub sp, sp, #0x34
 	ldr r1, ov01_data_0220CF6C
@@ -1310,8 +1310,8 @@ ov01_data_0220CFA0: @ 0x0220CFA0
 ov01_data_0220CFA4: @ 0x0220CFA4
 	.word 0x02240594
 
-	arm_func_start ov01_func_0220CFA8
-ov01_func_0220CFA8: @ 0x0220CFA8
+	arm_func_start SceneScore1_Update
+SceneScore1_Update: @ 0x0220CFA8
 	push {r3, lr}
 	ldr r0, ov01_data_0220D094
 	mov r1, #3
@@ -1364,7 +1364,7 @@ ov01_func_0220CFA8: @ 0x0220CFA8
 	cmp r0, #0
 	bne .L_0220D058
 	mov r0, #0x16
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_0220D058:
 	ldr r0, ov01_data_0220D0A0
 	ldr r0, [r0, #0x1f0]
@@ -1402,8 +1402,8 @@ ov01_data_0220D09C: @ 0x0220D09C
 ov01_data_0220D0A0: @ 0x0220D0A0
 	.word 0x0224AC0C
 
-	arm_func_start ov01_func_0220D0A4
-ov01_func_0220D0A4: @ 0x0220D0A4
+	arm_func_start SceneScore1_Callback8
+SceneScore1_Callback8: @ 0x0220D0A4
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -1461,8 +1461,8 @@ ov01_data_0220D144: @ 0x0220D144
 ov01_data_0220D148: @ 0x0220D148
 	.word 0x021A7140
 
-	arm_func_start ov01_func_0220D14C
-ov01_func_0220D14C: @ 0x0220D14C
+	arm_func_start SceneScore1_Exit
+SceneScore1_Exit: @ 0x0220D14C
 	push {r4, lr}
 	ldr r0, ov01_data_0220D35C
 	ldr r0, [r0, #0x1f4]
@@ -5761,8 +5761,8 @@ ov01_func_02210A78: @ 0x02210A78
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_02210A90
-ov01_func_02210A90: @ 0x02210A90
+	arm_func_start SceneScore2_Enter
+SceneScore2_Enter: @ 0x02210A90
 	push {r3, lr}
 	ldr ip, ov01_data_02210AB4
 	ldr r1, ov01_data_02210AB8
@@ -5774,19 +5774,19 @@ ov01_func_02210A90: @ 0x02210A90
 	pop {r3, pc}
 	.global ov01_data_02210AB4
 ov01_data_02210AB4: @ 0x02210AB4
-	.word ov01_func_02210F7C
+	.word SceneScore2_Exit
 	.global ov01_data_02210AB8
 ov01_data_02210AB8: @ 0x02210AB8
-	.word ov01_func_02210AC4
+	.word SceneScore2_Init
 	.global ov01_data_02210ABC
 ov01_data_02210ABC: @ 0x02210ABC
-	.word ov01_func_02210CE8
+	.word SceneScore2_Update
 	.global ov01_data_02210AC0
 ov01_data_02210AC0: @ 0x02210AC0
-	.word ov01_func_02210E50
+	.word SceneScore2_Callback8
 
-	arm_func_start ov01_func_02210AC4
-ov01_func_02210AC4: @ 0x02210AC4
+	arm_func_start SceneScore2_Init
+SceneScore2_Init: @ 0x02210AC4
 	push {r4, r5, lr}
 	sub sp, sp, #0x34
 	ldr r1, ov01_data_02210CB4
@@ -5958,8 +5958,8 @@ ov01_data_02210CE0: @ 0x02210CE0
 ov01_data_02210CE4: @ 0x02210CE4
 	.word 0x02240DB4
 
-	arm_func_start ov01_func_02210CE8
-ov01_func_02210CE8: @ 0x02210CE8
+	arm_func_start SceneScore2_Update
+SceneScore2_Update: @ 0x02210CE8
 	push {r3, lr}
 	ldr r0, ov01_data_02210E3C
 	mov r1, #3
@@ -6034,7 +6034,7 @@ ov01_func_02210CE8: @ 0x02210CE8
 	cmp r0, #0
 	bne .L_02210DC8
 	mov r0, #0x17
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_02210DC8:
 	ldr r0, ov01_data_02210E4C
 	bl func_02042C50
@@ -6100,8 +6100,8 @@ ov01_data_02210E48: @ 0x02210E48
 ov01_data_02210E4C: @ 0x02210E4C
 	.word 0x0219F900
 
-	arm_func_start ov01_func_02210E50
-ov01_func_02210E50: @ 0x02210E50
+	arm_func_start SceneScore2_Callback8
+SceneScore2_Callback8: @ 0x02210E50
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -6202,8 +6202,8 @@ ov01_data_02210F74: @ 0x02210F74
 ov01_data_02210F78: @ 0x02210F78
 	.word 0x04000018
 
-	arm_func_start ov01_func_02210F7C
-ov01_func_02210F7C: @ 0x02210F7C
+	arm_func_start SceneScore2_Exit
+SceneScore2_Exit: @ 0x02210F7C
 	push {r3, lr}
 	ldr r0, ov01_data_022112E8
 	ldr r0, [r0, #0x34]

@@ -1644,8 +1644,8 @@ ov01_data_022263DC: @ 0x022263DC
 ov01_data_022263E0: @ 0x022263E0
 	.word 0x02239608
 
-	arm_func_start ov01_func_022263E4
-ov01_func_022263E4: @ 0x022263E4
+	arm_func_start SceneParkWelcome_Enter
+SceneParkWelcome_Enter: @ 0x022263E4
 	push {r3, lr}
 	ldr r1, ov01_data_02226410
 	ldr ip, ov01_data_02226414
@@ -1662,16 +1662,16 @@ ov01_data_02226410: @ 0x02226410
 	.word 0x0224DB1C
 	.global ov01_data_02226414
 ov01_data_02226414: @ 0x02226414
-	.word ov01_func_02228458
+	.word SceneParkWelcome_Exit
 	.global ov01_data_02226418
 ov01_data_02226418: @ 0x02226418
 	.word Park_AskPlayerName
 	.global ov01_data_0222641C
 ov01_data_0222641C: @ 0x0222641C
-	.word ov01_func_02226BBC
+	.word SceneParkWelcome_Update
 	.global ov01_data_02226420
 ov01_data_02226420: @ 0x02226420
-	.word ov01_func_02228380
+	.word SceneParkWelcome_Callback8
 
 	arm_func_start Park_AskPlayerName
 Park_AskPlayerName: @ 0x02226424
@@ -2265,8 +2265,8 @@ ov01_data_02226BB4: @ 0x02226BB4
 ov01_data_02226BB8: @ 0x02226BB8
 	.word 0x02242DBC
 
-	arm_func_start ov01_func_02226BBC
-ov01_func_02226BBC: @ 0x02226BBC
+	arm_func_start SceneParkWelcome_Update
+SceneParkWelcome_Update: @ 0x02226BBC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x118
 	ldr r0, ov01_data_02227B78
@@ -3595,7 +3595,7 @@ ov01_data_02227C10: @ 0x02227C10
 	bl ov01_func_0221D518
 	ldr r0, ov01_data_02227B90
 	ldrh r0, [r0, #0xbe]
-	bl ov01_func_0222C2F0
+	bl SceneNewMemberName_Enter
 	b .L_0222833C
 .L_02227DE0:
 	ldr r0, ov01_data_02227B88
@@ -3967,7 +3967,7 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r0, [r0, #0x1c]
 	bl ov01_func_0221CEA8
 	mov r0, #0
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_0222833C:
 	ldr r0, ov01_data_0222837C
 	bl func_02042C50
@@ -4007,8 +4007,8 @@ ov01_data_02228378: @ 0x02228378
 ov01_data_0222837C: @ 0x0222837C
 	.word 0x0219F900
 
-	arm_func_start ov01_func_02228380
-ov01_func_02228380: @ 0x02228380
+	arm_func_start SceneParkWelcome_Callback8
+SceneParkWelcome_Callback8: @ 0x02228380
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -4084,8 +4084,8 @@ ov01_data_02228450: @ 0x02228450
 ov01_data_02228454: @ 0x02228454
 	.word 0x04001014
 
-	arm_func_start ov01_func_02228458
-ov01_func_02228458: @ 0x02228458
+	arm_func_start SceneParkWelcome_Exit
+SceneParkWelcome_Exit: @ 0x02228458
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov01_data_02228654
 	ldr r0, [r0, #0x480]
@@ -8789,8 +8789,8 @@ ov01_func_0222C2B4: @ 0x0222C2B4
 ov01_data_0222C2EC: @ 0x0222C2EC
 	.word 0x020BA5E4
 
-	arm_func_start ov01_func_0222C2F0
-ov01_func_0222C2F0: @ 0x0222C2F0
+	arm_func_start SceneNewMemberName_Enter
+SceneNewMemberName_Enter: @ 0x0222C2F0
 	push {r3, lr}
 	ldr r1, ov01_data_0222C31C
 	ldr ip, ov01_data_0222C320
@@ -8807,19 +8807,19 @@ ov01_data_0222C31C: @ 0x0222C31C
 	.word 0x0224E1B0
 	.global ov01_data_0222C320
 ov01_data_0222C320: @ 0x0222C320
-	.word ov01_func_0222DC08
+	.word SceneNewMemberName_Exit
 	.global ov01_data_0222C324
 ov01_data_0222C324: @ 0x0222C324
-	.word ov01_func_0222C330
+	.word SceneNewMemberName_Init
 	.global ov01_data_0222C328
 ov01_data_0222C328: @ 0x0222C328
 	.word Park_RegisterNameAndGender
 	.global ov01_data_0222C32C
 ov01_data_0222C32C: @ 0x0222C32C
-	.word ov01_func_0222DB4C
+	.word SceneNewMemberName_Callback8
 
-	arm_func_start ov01_func_0222C330
-ov01_func_0222C330: @ 0x0222C330
+	arm_func_start SceneNewMemberName_Init
+SceneNewMemberName_Init: @ 0x0222C330
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x20
 	ldr r1, ov01_data_0222C4A8
@@ -9415,7 +9415,7 @@ Park_RegisterNameAndGender: @ 0x0222C4D0
 	ldr r0, [r0]
 	bl ov01_func_02219918
 	mov r0, #3
-	bl ov01_func_022263E4
+	bl SceneParkWelcome_Enter
 	b .L_0222DA78
 .L_0222CAF8:
 	ldr r0, ov01_data_0222D410
@@ -10511,7 +10511,7 @@ ov01_data_0222D488: @ 0x0222D488
 	ldr r0, ov01_data_0222D40C
 	ldr r0, [r0, #4]
 	add r0, r0, #0x14
-	bl ov01_func_022263E4
+	bl SceneParkWelcome_Enter
 .L_0222DA78:
 	ldr r0, ov01_data_0222DB38
 	bl func_02042C50

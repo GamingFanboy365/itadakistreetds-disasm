@@ -5,8 +5,8 @@
 	.section .ov20, "ax"
 
 
-	arm_func_start ov20_func_02251120
-ov20_func_02251120: @ 0x02251120
+	arm_func_start SceneCasino1_Enter
+SceneCasino1_Enter: @ 0x02251120
 	push {r3, lr}
 	ldr ip, ov20_data_02251144
 	ldr r1, ov20_data_02251148
@@ -18,16 +18,16 @@ ov20_func_02251120: @ 0x02251120
 	pop {r3, pc}
 	.global ov20_data_02251144
 ov20_data_02251144: @ 0x02251144
-	.word ov20_func_02251D08
+	.word SceneCasino1_Exit
 	.global ov20_data_02251148
 ov20_data_02251148: @ 0x02251148
-	.word ov20_func_022511DC
+	.word SceneCasino1_Init
 	.global ov20_data_0225114C
 ov20_data_0225114C: @ 0x0225114C
-	.word ov20_func_02251A1C
+	.word SceneCasino1_Update
 	.global ov20_data_02251150
 ov20_data_02251150: @ 0x02251150
-	.word ov20_func_02251C64
+	.word SceneCasino1_Callback8
 
 	arm_func_start ov20_func_02251154
 ov20_func_02251154: @ 0x02251154
@@ -81,8 +81,8 @@ ov20_data_022511D4: @ 0x022511D4
 ov20_data_022511D8: @ 0x022511D8
 	.word 0x02254880
 
-	arm_func_start ov20_func_022511DC
-ov20_func_022511DC: @ 0x022511DC
+	arm_func_start SceneCasino1_Init
+SceneCasino1_Init: @ 0x022511DC
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	ldr r0, ov20_data_022519A4
@@ -684,8 +684,8 @@ ov20_data_02251A14: @ 0x02251A14
 ov20_data_02251A18: @ 0x02251A18
 	.word 0x021BA724
 
-	arm_func_start ov20_func_02251A1C
-ov20_func_02251A1C: @ 0x02251A1C
+	arm_func_start SceneCasino1_Update
+SceneCasino1_Update: @ 0x02251A1C
 	push {r3, lr}
 	ldr r0, ov20_data_02251C34
 	mov r1, #3
@@ -880,8 +880,8 @@ ov20_data_02251C5C: @ 0x02251C5C
 ov20_data_02251C60: @ 0x02251C60
 	.word 0x021BA25C
 
-	arm_func_start ov20_func_02251C64
-ov20_func_02251C64: @ 0x02251C64
+	arm_func_start SceneCasino1_Callback8
+SceneCasino1_Callback8: @ 0x02251C64
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -936,8 +936,8 @@ ov20_data_02251D00: @ 0x02251D00
 ov20_data_02251D04: @ 0x02251D04
 	.word 0x021A5140
 
-	arm_func_start ov20_func_02251D08
-ov20_func_02251D08: @ 0x02251D08
+	arm_func_start SceneCasino1_Exit
+SceneCasino1_Exit: @ 0x02251D08
 	push {r4, lr}
 	ldr r0, ov20_data_02251E3C
 	ldr r4, [r0, #0x40]

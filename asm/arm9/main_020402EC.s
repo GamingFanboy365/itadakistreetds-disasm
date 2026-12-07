@@ -7979,7 +7979,7 @@ func_02046760: @ 0x02046760
 	bx ip
 	.global data_02046774
 data_02046774: @ 0x02046774
-	.word func_02033980
+	.word Comm_DisconnectErrorScreen
 
 	arm_func_start func_02046778
 func_02046778: @ 0x02046778

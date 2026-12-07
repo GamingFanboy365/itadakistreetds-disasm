@@ -4321,8 +4321,8 @@ ov02_func_021DE3AC: @ 0x021DE3AC
 ov02_data_021DE3E8: @ 0x021DE3E8
 	.word 0x020BA5E4
 
-	arm_func_start ov02_func_021DE3EC
-ov02_func_021DE3EC: @ 0x021DE3EC
+	arm_func_start SceneEdLogo_Enter
+SceneEdLogo_Enter: @ 0x021DE3EC
 	push {r3, lr}
 	ldr r1, ov02_data_021DE418
 	ldr ip, ov02_data_021DE41C
@@ -4339,19 +4339,19 @@ ov02_data_021DE418: @ 0x021DE418
 	.word 0x021E851C
 	.global ov02_data_021DE41C
 ov02_data_021DE41C: @ 0x021DE41C
-	.word ov02_func_021DED88
+	.word SceneEdLogo_Exit
 	.global ov02_data_021DE420
 ov02_data_021DE420: @ 0x021DE420
-	.word ov02_func_021DE42C
+	.word SceneEdLogo_Init
 	.global ov02_data_021DE424
 ov02_data_021DE424: @ 0x021DE424
-	.word ov02_func_021DE51C
+	.word SceneEdLogo_Update
 	.global ov02_data_021DE428
 ov02_data_021DE428: @ 0x021DE428
-	.word ov02_func_021DECE0
+	.word SceneEdLogo_Callback8
 
-	arm_func_start ov02_func_021DE42C
-ov02_func_021DE42C: @ 0x021DE42C
+	arm_func_start SceneEdLogo_Init
+SceneEdLogo_Init: @ 0x021DE42C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr r1, ov02_data_021DE500
@@ -4428,8 +4428,8 @@ ov02_data_021DE514: @ 0x021DE514
 ov02_data_021DE518: @ 0x021DE518
 	.word 0x0000099A
 
-	arm_func_start ov02_func_021DE51C
-ov02_func_021DE51C: @ 0x021DE51C
+	arm_func_start SceneEdLogo_Update
+SceneEdLogo_Update: @ 0x021DE51C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x3c
 	ldr r0, ov02_data_021DEC84
@@ -4927,7 +4927,7 @@ ov02_func_021DE51C: @ 0x021DE51C
 	bne .L_021DEC70
 	mov r0, #0
 	str r0, [r1, #0x70]
-	bl ov02_func_021DFC20
+	bl SceneEnding_Enter
 .L_021DEC70:
 	ldr r0, ov02_data_021DECDC
 	bl func_02042C50
@@ -5004,8 +5004,8 @@ ov02_data_021DECD8: @ 0x021DECD8
 ov02_data_021DECDC: @ 0x021DECDC
 	.word 0x0219F900
 
-	arm_func_start ov02_func_021DECE0
-ov02_func_021DECE0: @ 0x021DECE0
+	arm_func_start SceneEdLogo_Callback8
+SceneEdLogo_Callback8: @ 0x021DECE0
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -5063,8 +5063,8 @@ ov02_data_021DED80: @ 0x021DED80
 ov02_data_021DED84: @ 0x021DED84
 	.word 0x021A7140
 
-	arm_func_start ov02_func_021DED88
-ov02_func_021DED88: @ 0x021DED88
+	arm_func_start SceneEdLogo_Exit
+SceneEdLogo_Exit: @ 0x021DED88
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov02_data_021DEEB0
 	ldr r0, [r0, #0x54]
@@ -6221,8 +6221,8 @@ ov02_data_021DFC18: @ 0x021DFC18
 ov02_data_021DFC1C: @ 0x021DFC1C
 	.word 0x021E65A0
 
-	arm_func_start ov02_func_021DFC20
-ov02_func_021DFC20: @ 0x021DFC20
+	arm_func_start SceneEnding_Enter
+SceneEnding_Enter: @ 0x021DFC20
 	push {r3, lr}
 	ldr r1, ov02_data_021DFC4C
 	ldr ip, ov02_data_021DFC50
@@ -6239,19 +6239,19 @@ ov02_data_021DFC4C: @ 0x021DFC4C
 	.word 0x021E8730
 	.global ov02_data_021DFC50
 ov02_data_021DFC50: @ 0x021DFC50
-	.word ov02_func_021E14E8
+	.word SceneEnding_Exit
 	.global ov02_data_021DFC54
 ov02_data_021DFC54: @ 0x021DFC54
-	.word ov02_func_021DFC60
+	.word SceneEnding_Init
 	.global ov02_data_021DFC58
 ov02_data_021DFC58: @ 0x021DFC58
-	.word ov02_func_021DFD6C
+	.word SceneEnding_Update
 	.global ov02_data_021DFC5C
 ov02_data_021DFC5C: @ 0x021DFC5C
-	.word ov02_func_021E1448
+	.word SceneEnding_Callback8
 
-	arm_func_start ov02_func_021DFC60
-ov02_func_021DFC60: @ 0x021DFC60
+	arm_func_start SceneEnding_Init
+SceneEnding_Init: @ 0x021DFC60
 	push {r3, lr}
 	ldr r1, ov02_data_021DFD58
 	mov r0, #0
@@ -6331,8 +6331,8 @@ ov02_data_021DFD64: @ 0x021DFD64
 ov02_data_021DFD68: @ 0x021DFD68
 	.word 0x00000333
 
-	arm_func_start ov02_func_021DFD6C
-ov02_func_021DFD6C: @ 0x021DFD6C
+	arm_func_start SceneEnding_Update
+SceneEnding_Update: @ 0x021DFD6C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	ldr r0, ov02_data_021E0D08
@@ -8016,8 +8016,8 @@ ov02_data_021E1440: @ 0x021E1440
 ov02_data_021E1444: @ 0x021E1444
 	.word 0x021E49A4
 
-	arm_func_start ov02_func_021E1448
-ov02_func_021E1448: @ 0x021E1448
+	arm_func_start SceneEnding_Callback8
+SceneEnding_Callback8: @ 0x021E1448
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -8073,8 +8073,8 @@ ov02_data_021E14E0: @ 0x021E14E0
 ov02_data_021E14E4: @ 0x021E14E4
 	.word 0x04001010
 
-	arm_func_start ov02_func_021E14E8
-ov02_func_021E14E8: @ 0x021E14E8
+	arm_func_start SceneEnding_Exit
+SceneEnding_Exit: @ 0x021E14E8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov02_data_021E1684
 	ldr r0, [r0, #0x20]
@@ -9203,8 +9203,8 @@ ov02_data_021E22D0: @ 0x021E22D0
 ov02_data_021E22D4: @ 0x021E22D4
 	.word 0x021E6810
 
-	arm_func_start ov02_func_021E22D8
-ov02_func_021E22D8: @ 0x021E22D8
+	arm_func_start SceneDownload_Enter
+SceneDownload_Enter: @ 0x021E22D8
 	push {r3, lr}
 	ldr ip, ov02_data_021E22FC
 	ldr r1, ov02_data_021E2300
@@ -9216,19 +9216,19 @@ ov02_func_021E22D8: @ 0x021E22D8
 	pop {r3, pc}
 	.global ov02_data_021E22FC
 ov02_data_021E22FC: @ 0x021E22FC
-	.word ov02_func_021E2540
+	.word SceneDownload_Exit
 	.global ov02_data_021E2300
 ov02_data_021E2300: @ 0x021E2300
-	.word ov02_func_021E230C
+	.word SceneDownload_Init
 	.global ov02_data_021E2304
 ov02_data_021E2304: @ 0x021E2304
-	.word ov02_func_021E2470
+	.word SceneDownload_Update
 	.global ov02_data_021E2308
 ov02_data_021E2308: @ 0x021E2308
-	.word ov02_func_021E24E4
+	.word SceneDownload_Callback8
 
-	arm_func_start ov02_func_021E230C
-ov02_func_021E230C: @ 0x021E230C
+	arm_func_start SceneDownload_Init
+SceneDownload_Init: @ 0x021E230C
 	push {r3, r4, r5, lr}
 	ldr r1, ov02_data_021E2450
 	mov r0, #0
@@ -9339,8 +9339,8 @@ ov02_data_021E2468: @ 0x021E2468
 ov02_data_021E246C: @ 0x021E246C
 	.word 0x021E88B4
 
-	arm_func_start ov02_func_021E2470
-ov02_func_021E2470: @ 0x021E2470
+	arm_func_start SceneDownload_Update
+SceneDownload_Update: @ 0x021E2470
 	push {r3, lr}
 	ldr r0, ov02_data_021E24D8
 	mov r1, #3
@@ -9377,8 +9377,8 @@ ov02_data_021E24DC: @ 0x021E24DC
 ov02_data_021E24E0: @ 0x021E24E0
 	.word 0x021A4140
 
-	arm_func_start ov02_func_021E24E4
-ov02_func_021E24E4: @ 0x021E24E4
+	arm_func_start SceneDownload_Callback8
+SceneDownload_Callback8: @ 0x021E24E4
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -9411,8 +9411,8 @@ ov02_data_021E2538: @ 0x021E2538
 ov02_data_021E253C: @ 0x021E253C
 	.word 0x021A4140
 
-	arm_func_start ov02_func_021E2540
-ov02_func_021E2540: @ 0x021E2540
+	arm_func_start SceneDownload_Exit
+SceneDownload_Exit: @ 0x021E2540
 	push {r4, lr}
 	ldr r0, ov02_data_021E2618
 	ldr r0, [r0, #0x10]

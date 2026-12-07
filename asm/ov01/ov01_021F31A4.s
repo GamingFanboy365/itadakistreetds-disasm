@@ -4334,7 +4334,7 @@ ov01_func_021F6578: @ 0x021F6578
 	ldrh r1, [r1, r3]
 	strh r2, [r0, #0x6a]
 	strh r1, [r0, #0x6c]
-	bl ov01_func_0220638C
+	bl SceneRuleSettings_Enter
 	b .L_021F6DC4
 .L_021F692C:
 	ldrsh r1, [r3, #0xfc]
@@ -4405,7 +4405,7 @@ ov01_func_021F6578: @ 0x021F6578
 	mov r2, #2
 	mov r0, #0
 	strh r2, [r1]
-	bl ov01_func_021F9E54
+	bl SceneOpponentSelect_Enter
 	b .L_021F6DC4
 .L_021F6A34:
 	ldr r0, ov01_data_021F6E40
@@ -8373,8 +8373,8 @@ ov01_data_021F9E4C: @ 0x021F9E4C
 ov01_data_021F9E50: @ 0x021F9E50
 	.word 0x022471F8
 
-	arm_func_start ov01_func_021F9E54
-ov01_func_021F9E54: @ 0x021F9E54
+	arm_func_start SceneOpponentSelect_Enter
+SceneOpponentSelect_Enter: @ 0x021F9E54
 	push {r3, lr}
 	ldr r1, ov01_data_021F9E80
 	ldr ip, ov01_data_021F9E84
@@ -8391,16 +8391,16 @@ ov01_data_021F9E80: @ 0x021F9E80
 	.word 0x022487FC
 	.global ov01_data_021F9E84
 ov01_data_021F9E84: @ 0x021F9E84
-	.word ov01_func_021FB730
+	.word SceneOpponentSelect_Exit
 	.global ov01_data_021F9E88
 ov01_data_021F9E88: @ 0x021F9E88
 	.word Comm_PickRemainingOpponents
 	.global ov01_data_021F9E8C
 ov01_data_021F9E8C: @ 0x021F9E8C
-	.word ov01_func_021FA490
+	.word SceneOpponentSelect_Update
 	.global ov01_data_021F9E90
 ov01_data_021F9E90: @ 0x021F9E90
-	.word ov01_func_021FB6F0
+	.word SceneOpponentSelect_Callback8
 
 	arm_func_start Comm_PickRemainingOpponents
 Comm_PickRemainingOpponents: @ 0x021F9E94
@@ -8862,8 +8862,8 @@ ov01_data_021FA488: @ 0x021FA488
 ov01_data_021FA48C: @ 0x021FA48C
 	.word 0x00009068
 
-	arm_func_start ov01_func_021FA490
-ov01_func_021FA490: @ 0x021FA490
+	arm_func_start SceneOpponentSelect_Update
+SceneOpponentSelect_Update: @ 0x021FA490
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x48
 	ldr r0, ov01_data_021FB398
@@ -9634,7 +9634,7 @@ ov01_func_021FA490: @ 0x021FA490
 	mov r2, fp
 	mov r0, #2
 	strh r2, [r1, #0xa8]
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_021FB648
 .L_021FAF60:
 	mov r0, #3

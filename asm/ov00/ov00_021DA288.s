@@ -2952,8 +2952,8 @@ ov00_func_021DC374: @ 0x021DC374
 ov00_data_021DC3B4: @ 0x021DC3B4
 	.word 0x02224CD0
 
-	arm_func_start ov00_func_021DC3B8
-ov00_func_021DC3B8: @ 0x021DC3B8
+	arm_func_start SceneBoard_Enter
+SceneBoard_Enter: @ 0x021DC3B8
 	push {r3, lr}
 	ldr r1, ov00_data_021DC3E4
 	ldr ip, ov00_data_021DC3E8
@@ -2970,19 +2970,19 @@ ov00_data_021DC3E4: @ 0x021DC3E4
 	.word 0x022297BC
 	.global ov00_data_021DC3E8
 ov00_data_021DC3E8: @ 0x021DC3E8
-	.word ov00_func_021DCF60
+	.word SceneBoard_Exit
 	.global ov00_data_021DC3EC
 ov00_data_021DC3EC: @ 0x021DC3EC
-	.word ov00_func_021DC3F8
+	.word SceneBoard_Init
 	.global ov00_data_021DC3F0
 ov00_data_021DC3F0: @ 0x021DC3F0
-	.word ov00_func_021DC910
+	.word SceneBoard_Update
 	.global ov00_data_021DC3F4
 ov00_data_021DC3F4: @ 0x021DC3F4
-	.word ov00_func_021DCF04
+	.word SceneBoard_Callback8
 
-	arm_func_start ov00_func_021DC3F8
-ov00_func_021DC3F8: @ 0x021DC3F8
+	arm_func_start SceneBoard_Init
+SceneBoard_Init: @ 0x021DC3F8
 	push {r4, r5, r6, lr}
 	ldr r0, ov00_data_021DC894
 	ldr r0, [r0, #4]
@@ -3389,8 +3389,8 @@ ov00_data_021DC908: @ 0x021DC908
 ov00_data_021DC90C: @ 0x021DC90C
 	.word 0x000030E5
 
-	arm_func_start ov00_func_021DC910
-ov00_func_021DC910: @ 0x021DC910
+	arm_func_start SceneBoard_Update
+SceneBoard_Update: @ 0x021DC910
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x7c
 	ldr r0, ov00_data_021DCE74
@@ -3872,8 +3872,8 @@ ov00_func_021DCEFC: @ 0x021DCEFC
 	mov r0, #1
 	bx lr
 
-	arm_func_start ov00_func_021DCF04
-ov00_func_021DCF04: @ 0x021DCF04
+	arm_func_start SceneBoard_Callback8
+SceneBoard_Callback8: @ 0x021DCF04
 	push {r3, lr}
 	ldr r0, ov00_data_021DCF50
 	ldr r0, [r0]
@@ -3907,8 +3907,8 @@ ov00_data_021DCF58: @ 0x021DCF58
 ov00_data_021DCF5C: @ 0x021DCF5C
 	.word 0x022297BC
 
-	arm_func_start ov00_func_021DCF60
-ov00_func_021DCF60: @ 0x021DCF60
+	arm_func_start SceneBoard_Exit
+SceneBoard_Exit: @ 0x021DCF60
 	push {r3, lr}
 	ldr r0, ov00_data_021DD04C
 	bl ov00_func_021E051C
@@ -8206,7 +8206,7 @@ ov00_data_021E01F0: @ 0x021E01F0
 	.word 0xE59FC004
 	.word 0xE3A00001
 	.word 0xE12FFF1C
-	.word ov00_func_021DC3B8
+	.word SceneBoard_Enter
 
 	arm_func_start ov00_func_021E0204
 ov00_func_021E0204: @ 0x021E0204

@@ -4630,8 +4630,8 @@ data_02033978: @ 0x02033978
 data_0203397C: @ 0x0203397C
 	.word 0x021A3140
 
-	arm_func_start func_02033980
-func_02033980: @ 0x02033980
+	arm_func_start Comm_DisconnectErrorScreen
+Comm_DisconnectErrorScreen: @ 0x02033980
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x338
 	mov sb, r1

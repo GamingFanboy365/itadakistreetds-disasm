@@ -1121,7 +1121,7 @@ arm9 02031B98 Scene_NullCallback         # bx lr
 arm9 02031B9C Scene_Reset                # clears the state; callbacks = Scene_NullCallback
 arm9 02031C68 Scene_SetNext              # (id, init, update, callback8, exit [stack]): switch at the next Scene_Run
 arm9 02031BDC Scene_Run                  # pending: exit(), previous = id, install next, init(); then update()
-arm9 02031C50 Scene_CallCallback8        # calls +8
+arm9 02031C50 Scene_CallCallback8        # calls +8; the main loop calls it after its frame wait (func_02009990)
 arm9 02031CC8 Scene_GetId                # (0 current, 1 previous, 2 next)
 
 # --- text boxes on a BG and palette animations
@@ -1170,3 +1170,137 @@ arm9 02053360 TextSprite_InitString      # (obj, engine, kind 0 digits 10 px eac
 arm9 02053430 TextSprite_InitValue       # (obj, engine, kind 3-8, digit count); kinds 5/6: one context per digit
 arm9 020535F8 TextSprite_SetString       # (obj, text, flags): bit 0 centre, bit 4 right-align, bit 6 digits 9 px apart
 arm9 02053774 TextSprite_SetValue        # (obj, value, flags): drawn per kind; kind 8 via Utf16_Snprintf("%ld")
+
+arm9 02033980 Comm_DisconnectErrorScreen # never returns; WiFiMsg 49 "disconnected by a communication error", 57/58
+# --- scenes: SceneX_Enter(id) passes the callbacks to Scene_SetNext. Init runs
+#     once on the switch, Update every frame (Scene_Run), Callback8 after the
+#     main loop's frame wait (Scene_CallCallback8), Exit before the next scene.
+#     Each scene is named from the files and messages its callbacks use.
+#     Callbacks that already had names (from their messages) keep them.
+arm9 0205B914 SceneTradePartnerLost_Enter  # WiFiMsg 119: the trade partner was disconnected, the item trade ends
+arm9 0205B944 SceneTradePartnerLost_Init
+arm9 0205BAF8 SceneTradePartnerLost_Update
+arm9 0205BC20 SceneTradePartnerLost_Callback8
+arm9 0205BC4C SceneTradePartnerLost_Exit
+ov00 021DC3B8 SceneBoard_Enter  # the board game: /sys/bg board maps, GameSysMsg board messages
+ov00 021DC3F8 SceneBoard_Init
+ov00 021DC910 SceneBoard_Update
+ov00 021DCF04 SceneBoard_Callback8
+ov00 021DCF60 SceneBoard_Exit
+ov01 021DE618 SceneAvatarTradeWl_Enter  # /Other_scene/avatar_trade *_wl maps; member card exchange messages (WiFiMsg 72-76)
+ov01 021DE664 SceneAvatarTradeWl_Init
+ov01 021DE9E8 SceneAvatarTradeWl_Update
+ov01 021E14AC SceneAvatarTradeWl_Callback8
+ov01 021E1564 SceneAvatarTradeWl_Exit
+ov01 021E68DC SceneAvatarTradeWf_Enter  # /Other_scene/avatar_trade *_wf maps; member card exchange messages (WiFiMsg 72-76)
+ov01 021E6928 SceneAvatarTradeWf_Init
+ov01 021E6B48 SceneAvatarTradeWf_Update
+ov01 021E7DC0 SceneAvatarTradeWf_Callback8
+ov01 021E7E78 SceneAvatarTradeWf_Exit
+ov01 021E3870 SceneLobbyGroup_Enter  # /Other_scene/lobby; WiFiMsg 131-133 pick members, join or create a group
+ov01 021E38BC SceneLobbyGroup_Init
+ov01 021E51C4 SceneLobbyGroup_Callback8
+ov01 021E5280 SceneLobbyGroup_Exit
+ov01 021E9A8C SceneWfcConnect_Enter  # /Other_scene/lobby; WiFiMsg 4-10 Wi-Fi user info on the DS and card, connecting
+ov01 021E9AD8 SceneWfcConnect_Init
+ov01 021EB534 SceneWfcConnect_Callback8
+ov01 021EB5F0 SceneWfcConnect_Exit
+ov01 021EC79C SceneShop_Enter  # update is Shop_Welcome
+ov01 021EC804 SceneShop_Init
+ov01 021EE5D0 SceneShop_Callback8
+ov01 021EE664 SceneShop_Exit
+ov01 021F9E54 SceneOpponentSelect_Enter  # /Other_scene/free_char_select fr_bg; WiFiMsg 103-106, ThemeParkSysMsg 2 pick 3 opponents
+ov01 021FA490 SceneOpponentSelect_Update
+ov01 021FB6F0 SceneOpponentSelect_Callback8
+ov01 021FB730 SceneOpponentSelect_Exit
+ov01 02201A08 SceneFreeSlot_Enter  # /Other_scene/free_slot models
+ov01 02201A48 SceneFreeSlot_Init
+ov01 02201EFC SceneFreeSlot_Update
+ov01 02202398 SceneFreeSlot_Callback8
+ov01 022023D8 SceneFreeSlot_Exit
+ov01 0220638C SceneRuleSettings_Enter  # /Other_scene/free_rule; ThemeParkSysMsg 42 change the rule settings?
+ov01 022063C0 SceneRuleSettings_Init
+ov01 02206710 SceneRuleSettings_Update
+ov01 0220739C SceneRuleSettings_Callback8
+ov01 022073DC SceneRuleSettings_Exit
+ov01 0220CCD4 SceneScore1_Enter  # /Other_scene/score score_bg_1_* maps
+ov01 0220CD08 SceneScore1_Init
+ov01 0220CFA8 SceneScore1_Update
+ov01 0220D0A4 SceneScore1_Callback8
+ov01 0220D14C SceneScore1_Exit
+ov01 02210A90 SceneScore2_Enter  # /Other_scene/score score_bg_2_* maps
+ov01 02210AC4 SceneScore2_Init
+ov01 02210CE8 SceneScore2_Update
+ov01 02210E50 SceneScore2_Callback8
+ov01 02210F7C SceneScore2_Exit
+ov01 02217330 SceneNameInput_Enter  # /Other_scene/name_input
+ov01 02217364 SceneNameInput_Init
+ov01 022177BC SceneNameInput_Update
+ov01 0221797C SceneNameInput_Callback8
+ov01 02217A64 SceneNameInput_Exit
+ov01 0221DBDC SceneFriendCode_Enter  # ThemeParkCharaMsg 47 enter the friend code to register
+ov01 0221F6D4 SceneFriendCode_Callback8
+ov01 0221F790 SceneFriendCode_Exit
+ov01 022218D4 SceneTourMode_Enter  # TourMsg 0 welcome to Tour Mode
+ov01 02221914 SceneTourMode_Init
+ov01 02221E84 SceneTourMode_Update
+ov01 02222D40 SceneTourMode_Callback8
+ov01 02222E0C SceneTourMode_Exit
+ov01 022263E4 SceneParkWelcome_Enter  # ThemeParkSysMsg 173 welcome to Itadaki Street, 175 tell me your name
+ov01 02226BBC SceneParkWelcome_Update
+ov01 02228380 SceneParkWelcome_Callback8
+ov01 02228458 SceneParkWelcome_Exit
+ov01 0222C2F0 SceneNewMemberName_Enter  # /Other_scene/name_input; ThemeParkSysMsg 191 tell me your name, 196
+ov01 0222C330 SceneNewMemberName_Init
+ov01 0222DB4C SceneNewMemberName_Callback8
+ov01 0222DC08 SceneNewMemberName_Exit
+ov01 02230ED8 SceneTitle_Enter  # /Other_scene/title
+ov01 02230F18 SceneTitle_Init
+ov01 02230FC0 SceneTitle_Update
+ov01 02231544 SceneTitle_Callback8
+ov01 02231610 SceneTitle_Exit
+ov01 02233324 SceneCardBrowse_Enter  # /Other_scene/card_browse
+ov01 02233358 SceneCardBrowse_Init
+ov01 02233CB8 SceneCardBrowse_Update
+ov01 02234434 SceneCardBrowse_Callback8
+ov01 02234508 SceneCardBrowse_Exit
+ov02 021CAF68 SceneResult_Enter  # /Other_scene/result_prize; WiFiMsg 128 play again?
+ov02 021CAFA0 SceneResult_Init
+ov02 021CB67C SceneResult_Update
+ov02 021CB740 SceneResult_Callback8
+ov02 021CB780 SceneResult_Exit
+ov02 021DE3EC SceneEdLogo_Enter  # /Other_scene/ending ED_rogo sprites
+ov02 021DE42C SceneEdLogo_Init
+ov02 021DE51C SceneEdLogo_Update
+ov02 021DECE0 SceneEdLogo_Callback8
+ov02 021DED88 SceneEdLogo_Exit
+ov02 021DFC20 SceneEnding_Enter  # /Other_scene/ending end_* models and maps
+ov02 021DFC60 SceneEnding_Init
+ov02 021DFD6C SceneEnding_Update
+ov02 021E1448 SceneEnding_Callback8
+ov02 021E14E8 SceneEnding_Exit
+ov02 021E22D8 SceneDownload_Enter  # /Other_scene/download
+ov02 021E230C SceneDownload_Init
+ov02 021E2470 SceneDownload_Update
+ov02 021E24E4 SceneDownload_Callback8
+ov02 021E2540 SceneDownload_Exit
+ov20 02251120 SceneCasino1_Enter  # /casino/casino1
+ov20 022511DC SceneCasino1_Init
+ov20 02251A1C SceneCasino1_Update
+ov20 02251C64 SceneCasino1_Callback8
+ov20 02251D08 SceneCasino1_Exit
+ov21 02251120 SceneCasino2_Enter  # /casino/casino2
+ov21 02251154 SceneCasino2_Init
+ov21 0225234C SceneCasino2_Update
+ov21 022536B8 SceneCasino2_Callback8
+ov21 02253818 SceneCasino2_Exit
+ov22 02251120 SceneCasino4_Enter  # /casino/casino4
+ov22 02251154 SceneCasino4_Init
+ov22 02251FB0 SceneCasino4_Update
+ov22 02253814 SceneCasino4_Callback8
+ov22 0225395C SceneCasino4_Exit
+ov23 02251120 SceneCasino3_Enter  # /casino/casino3 maps (and shared casino1 files)
+ov23 02251154 SceneCasino3_Init
+ov23 02251974 SceneCasino3_Update
+ov23 022533EC SceneCasino3_Callback8
+ov23 022534E8 SceneCasino3_Exit

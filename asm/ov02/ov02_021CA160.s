@@ -1091,7 +1091,7 @@ ov02_func_021CAF48: @ 0x021CAF48
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl ov02_func_021CAF68
+	bl SceneResult_Enter
 	mov r0, r5
 	str r4, [r5]
 	pop {r3, r4, r5, pc}
@@ -1100,8 +1100,8 @@ ov02_func_021CAF48: @ 0x021CAF48
 ov02_func_021CAF64: @ 0x021CAF64
 	bx lr
 
-	arm_func_start ov02_func_021CAF68
-ov02_func_021CAF68: @ 0x021CAF68
+	arm_func_start SceneResult_Enter
+SceneResult_Enter: @ 0x021CAF68
 	bx lr
 
 	arm_func_start ov02_func_021CAF6C
@@ -1117,19 +1117,19 @@ ov02_func_021CAF6C: @ 0x021CAF6C
 	pop {r3, pc}
 	.global ov02_data_021CAF90
 ov02_data_021CAF90: @ 0x021CAF90
-	.word ov02_func_021CB780
+	.word SceneResult_Exit
 	.global ov02_data_021CAF94
 ov02_data_021CAF94: @ 0x021CAF94
-	.word ov02_func_021CAFA0
+	.word SceneResult_Init
 	.global ov02_data_021CAF98
 ov02_data_021CAF98: @ 0x021CAF98
-	.word ov02_func_021CB67C
+	.word SceneResult_Update
 	.global ov02_data_021CAF9C
 ov02_data_021CAF9C: @ 0x021CAF9C
-	.word ov02_func_021CB740
+	.word SceneResult_Callback8
 
-	arm_func_start ov02_func_021CAFA0
-ov02_func_021CAFA0: @ 0x021CAFA0
+	arm_func_start SceneResult_Init
+SceneResult_Init: @ 0x021CAFA0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x24
 	ldr r1, ov02_data_021CB60C
@@ -1660,8 +1660,8 @@ ov02_data_021CB674: @ 0x021CB674
 ov02_data_021CB678: @ 0x021CB678
 	.word ov02_func_021DC0F4
 
-	arm_func_start ov02_func_021CB67C
-ov02_func_021CB67C: @ 0x021CB67C
+	arm_func_start SceneResult_Update
+SceneResult_Update: @ 0x021CB67C
 	push {r3, lr}
 	ldr r0, ov02_data_021CB728
 	mov r1, #3
@@ -1725,8 +1725,8 @@ ov02_data_021CB738: @ 0x021CB738
 ov02_data_021CB73C: @ 0x021CB73C
 	.word 0x0219F900
 
-	arm_func_start ov02_func_021CB740
-ov02_func_021CB740: @ 0x021CB740
+	arm_func_start SceneResult_Callback8
+SceneResult_Callback8: @ 0x021CB740
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -1749,8 +1749,8 @@ ov02_data_021CB778: @ 0x021CB778
 ov02_data_021CB77C: @ 0x021CB77C
 	.word 0x021E8380
 
-	arm_func_start ov02_func_021CB780
-ov02_func_021CB780: @ 0x021CB780
+	arm_func_start SceneResult_Exit
+SceneResult_Exit: @ 0x021CB780
 	push {r3, lr}
 	bl ov02_func_021DDE48
 	ldr r0, ov02_data_021CB828
@@ -2091,7 +2091,7 @@ ov02_func_021CB8F0: @ 0x021CB8F0
 	addne sp, sp, #0x10
 	popne {r3, pc}
 	mov r0, #0
-	bl ov02_func_021DE3EC
+	bl SceneEdLogo_Enter
 	add sp, sp, #0x10
 	pop {r3, pc}
 .L_021CBB7C:

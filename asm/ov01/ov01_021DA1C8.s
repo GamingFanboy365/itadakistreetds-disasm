@@ -3999,7 +3999,7 @@ ov01_data_021DD68C: @ 0x021DD68C
 	.word ov01_func_021F5F00
 	.global ov01_data_021DD690
 ov01_data_021DD690: @ 0x021DD690
-	.word ov01_func_021F9E54
+	.word SceneOpponentSelect_Enter
 	.global ov01_data_021DD694
 ov01_data_021DD694: @ 0x021DD694
 	.word 0x00009086
@@ -4055,7 +4055,7 @@ ov01_data_021DD710: @ 0x021DD710
 	.word ov01_func_021F5F00
 	.global ov01_data_021DD714
 ov01_data_021DD714: @ 0x021DD714
-	.word ov01_func_021F9E54
+	.word SceneOpponentSelect_Enter
 
 	arm_func_start ov01_func_021DD718
 ov01_func_021DD718: @ 0x021DD718
@@ -4619,7 +4619,7 @@ ov01_func_021DDE70: @ 0x021DDE70
 	mov r1, r0
 	mov r2, r0
 	sub r3, r0, #1
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 	b .L_021DDEC8
 .L_021DDEBC:
 	bl func_0204E054
@@ -4683,7 +4683,7 @@ ov01_func_021DDEFC: @ 0x021DDEFC
 	mov r1, r0
 	mov r2, r0
 	mov r3, r5
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 	b .L_021DDF9C
 .L_021DDF7C:
 	ldr r0, ov01_data_021DDFC0
@@ -4702,7 +4702,7 @@ ov01_func_021DDEFC: @ 0x021DDEFC
 	mov r0, r6
 	mov r2, r1
 	mov r3, r5
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov01_data_021DDFBC
 ov01_data_021DDFBC: @ 0x021DDFBC
@@ -5214,8 +5214,8 @@ ov01_func_021DE5A4: @ 0x021DE5A4
 ov01_data_021DE614: @ 0x021DE614
 	.word 0x022450EC
 
-	arm_func_start ov01_func_021DE618
-ov01_func_021DE618: @ 0x021DE618
+	arm_func_start SceneAvatarTradeWl_Enter
+SceneAvatarTradeWl_Enter: @ 0x021DE618
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr ip, ov01_data_021DE650
@@ -5232,22 +5232,22 @@ ov01_func_021DE618: @ 0x021DE618
 	pop {r3, r4, pc}
 	.global ov01_data_021DE650
 ov01_data_021DE650: @ 0x021DE650
-	.word ov01_func_021E1564
+	.word SceneAvatarTradeWl_Exit
 	.global ov01_data_021DE654
 ov01_data_021DE654: @ 0x021DE654
-	.word ov01_func_021DE664
+	.word SceneAvatarTradeWl_Init
 	.global ov01_data_021DE658
 ov01_data_021DE658: @ 0x021DE658
-	.word ov01_func_021DE9E8
+	.word SceneAvatarTradeWl_Update
 	.global ov01_data_021DE65C
 ov01_data_021DE65C: @ 0x021DE65C
-	.word ov01_func_021E14AC
+	.word SceneAvatarTradeWl_Callback8
 	.global ov01_data_021DE660
 ov01_data_021DE660: @ 0x021DE660
 	.word 0x02244E44
 
-	arm_func_start ov01_func_021DE664
-ov01_func_021DE664: @ 0x021DE664
+	arm_func_start SceneAvatarTradeWl_Init
+SceneAvatarTradeWl_Init: @ 0x021DE664
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	bl Vram_DisableAndClearAll
@@ -5531,8 +5531,8 @@ ov01_data_021DE9E0: @ 0x021DE9E0
 ov01_data_021DE9E4: @ 0x021DE9E4
 	.word 0x022451FC
 
-	arm_func_start ov01_func_021DE9E8
-ov01_func_021DE9E8: @ 0x021DE9E8
+	arm_func_start SceneAvatarTradeWl_Update
+SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x21c
 	ldr r0, ov01_data_021DF970
@@ -6305,7 +6305,7 @@ ov01_func_021DE9E8: @ 0x021DE9E8
 	mov r1, r0
 	mov r2, r0
 	sub r3, r0, #1
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 	b .L_021E0894
 .L_021DF45C:
 	mov r0, r4
@@ -6476,7 +6476,7 @@ ov01_func_021DE9E8: @ 0x021DE9E8
 	mov r1, r0
 	mov r2, r0
 	sub r3, r0, #1
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 .L_021DF6E4:
 	bl func_0204C33C
 	cmp r0, #0
@@ -6506,7 +6506,7 @@ ov01_func_021DE9E8: @ 0x021DE9E8
 	mov r1, r0
 	mov r2, r0
 	sub r3, r0, #1
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 .L_021DF754:
 	bl func_0204C79C
 	cmp r0, #5
@@ -6608,7 +6608,7 @@ ov01_func_021DE9E8: @ 0x021DE9E8
 	mov r1, r0
 	mov r2, r0
 	sub r3, r0, #1
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 	b .L_021E0894
 .L_021DF8C8:
 	bl func_0204E054
@@ -6905,7 +6905,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 	mov r2, r1
 	mov r0, #1
 	mov r3, #0x19
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 .L_021DFC0C:
 	mov r0, r4
 	ldr r1, [r0]
@@ -7824,7 +7824,7 @@ ov01_data_021E08E4: @ 0x021E08E4
 	.word 0x04000208
 	.global ov01_data_021E08E8
 ov01_data_021E08E8: @ 0x021E08E8
-	.word ov01_func_021E3870
+	.word SceneLobbyGroup_Enter
 	.global ov01_data_021E08EC
 ov01_data_021E08EC: @ 0x021E08EC
 	.word ov01_func_02234680
@@ -8722,8 +8722,8 @@ ov01_data_021E14A4: @ 0x021E14A4
 ov01_data_021E14A8: @ 0x021E14A8
 	.word 0x020D3420
 
-	arm_func_start ov01_func_021E14AC
-ov01_func_021E14AC: @ 0x021E14AC
+	arm_func_start SceneAvatarTradeWl_Callback8
+SceneAvatarTradeWl_Callback8: @ 0x021E14AC
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -8788,8 +8788,8 @@ ov01_data_021E155C: @ 0x021E155C
 ov01_data_021E1560: @ 0x021E1560
 	.word 0x02244E44
 
-	arm_func_start ov01_func_021E1564
-ov01_func_021E1564: @ 0x021E1564
+	arm_func_start SceneAvatarTradeWl_Exit
+SceneAvatarTradeWl_Exit: @ 0x021E1564
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	ldr r0, ov01_data_021E180C

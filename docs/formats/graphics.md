@@ -257,9 +257,9 @@ BG proven to share the destination's char base. Each candidate is placed
 at its load offset. The map is drawn with the one candidate that holds
 every tile it uses. If another candidate's tiles overlap those, the map
 stays unverified and the manifest names the other loads. Example:
-`func_02033980`, a full-screen arm9 scene, loads `lobby_bg_u.icg` to main BG1, where the
+`Comm_DisconnectErrorScreen`, the full-screen communication-error screen (WiFiMsg 49: disconnected by a communication error), loads `lobby_bg_u.icg` to main BG1, where the
 board keeps `sys_m_bg.icg`. Which one is in VRAM when a board window is
-shown was not provable until `func_02033980` was found never to return
+shown was not provable until `Comm_DisconnectErrorScreen` was found never to return
 (below). Board windows are now paired with `sys_m_bg.icg`/`sys_s_bg.icg`.
 They stay unverified: `info_all.icg` (the info screen) is also loaded over
 the first 256 tiles, and most of their colours are ones the board rewrites
@@ -271,7 +271,7 @@ the first 256 tiles, and most of their colours are ones the board rewrites
 have no `pop`/`ldm` of pc, no `bx`, and no other write to pc except an
 `add pc, pc, rX` jump table. Every branch goes to one of their own labels,
 and the last instruction is an unconditional branch. Seven functions
-qualify. One is `func_02033980`, a full-screen arm9 scene. ov00 reaches it
+qualify. One is `Comm_DisconnectErrorScreen`. ov00 reaches it
 through `ov00_func_02206E2C`/`E38`, two stubs that jump to it; ov00 hands
 them to a method (vtable +0x64) of the object at `0x021BF238`. The scene
 loads `lobby_bg_u.icg` and `atrade_bg_s.icg`, then loops forever. Its frame loop

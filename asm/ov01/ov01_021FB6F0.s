@@ -5,8 +5,8 @@
 	.section .ov01, "ax"
 
 
-	arm_func_start ov01_func_021FB6F0
-ov01_func_021FB6F0: @ 0x021FB6F0
+	arm_func_start SceneOpponentSelect_Callback8
+SceneOpponentSelect_Callback8: @ 0x021FB6F0
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -29,8 +29,8 @@ ov01_data_021FB728: @ 0x021FB728
 ov01_data_021FB72C: @ 0x021FB72C
 	.word 0x022487FC
 
-	arm_func_start ov01_func_021FB730
-ov01_func_021FB730: @ 0x021FB730
+	arm_func_start SceneOpponentSelect_Exit
+SceneOpponentSelect_Exit: @ 0x021FB730
 	push {r3, lr}
 	bl ov01_func_02200DE0
 	ldr r0, ov01_data_021FB7AC
@@ -7509,8 +7509,8 @@ ov01_data_02201A00: @ 0x02201A00
 ov01_data_02201A04: @ 0x02201A04
 	.word 0x022487FC
 
-	arm_func_start ov01_func_02201A08
-ov01_func_02201A08: @ 0x02201A08
+	arm_func_start SceneFreeSlot_Enter
+SceneFreeSlot_Enter: @ 0x02201A08
 	push {r3, lr}
 	ldr r1, ov01_data_02201A34
 	ldr ip, ov01_data_02201A38
@@ -7527,19 +7527,19 @@ ov01_data_02201A34: @ 0x02201A34
 	.word 0x02248E98
 	.global ov01_data_02201A38
 ov01_data_02201A38: @ 0x02201A38
-	.word ov01_func_022023D8
+	.word SceneFreeSlot_Exit
 	.global ov01_data_02201A3C
 ov01_data_02201A3C: @ 0x02201A3C
-	.word ov01_func_02201A48
+	.word SceneFreeSlot_Init
 	.global ov01_data_02201A40
 ov01_data_02201A40: @ 0x02201A40
-	.word ov01_func_02201EFC
+	.word SceneFreeSlot_Update
 	.global ov01_data_02201A44
 ov01_data_02201A44: @ 0x02201A44
-	.word ov01_func_02202398
+	.word SceneFreeSlot_Callback8
 
-	arm_func_start ov01_func_02201A48
-ov01_func_02201A48: @ 0x02201A48
+	arm_func_start SceneFreeSlot_Init
+SceneFreeSlot_Init: @ 0x02201A48
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x20
 	ldr r1, ov01_data_02201EC4
@@ -7888,8 +7888,8 @@ ov01_data_02201EF4: @ 0x02201EF4
 ov01_data_02201EF8: @ 0x02201EF8
 	.word 0x00269EC3
 
-	arm_func_start ov01_func_02201EFC
-ov01_func_02201EFC: @ 0x02201EFC
+	arm_func_start SceneFreeSlot_Update
+SceneFreeSlot_Update: @ 0x02201EFC
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	ldr r0, ov01_data_02202358
@@ -8239,8 +8239,8 @@ ov01_data_02202390: @ 0x02202390
 ov01_data_02202394: @ 0x02202394
 	.word 0x021C7920
 
-	arm_func_start ov01_func_02202398
-ov01_func_02202398: @ 0x02202398
+	arm_func_start SceneFreeSlot_Callback8
+SceneFreeSlot_Callback8: @ 0x02202398
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -8263,8 +8263,8 @@ ov01_data_022023D0: @ 0x022023D0
 ov01_data_022023D4: @ 0x022023D4
 	.word 0x02248E98
 
-	arm_func_start ov01_func_022023D8
-ov01_func_022023D8: @ 0x022023D8
+	arm_func_start SceneFreeSlot_Exit
+SceneFreeSlot_Exit: @ 0x022023D8
 	push {r3, lr}
 	bl ov01_func_022060E0
 	ldr r0, ov01_data_0220246C

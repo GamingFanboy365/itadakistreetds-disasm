@@ -120,15 +120,15 @@ ov01_func_021CA248: @ 0x021CA248
 	b .L_021CA2C8
 .L_021CA2A8:
 	mov r0, #0xa
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_021CA2C8
 .L_021CA2B4:
 	mov r0, #0xb
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_021CA2C8
 .L_021CA2C0:
 	mov r0, #0xc
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_021CA2C8:
 	mov r0, #0x90
 	bl func_0203215C
@@ -9463,10 +9463,10 @@ ov01_func_021D1DC8: @ 0x021D1DC8
 	cmp r0, #1
 	mov r0, #1
 	bne .L_021D1E30
-	bl ov01_func_021E68DC
+	bl SceneAvatarTradeWf_Enter
 	b .L_021D1E34
 .L_021D1E30:
-	bl ov01_func_021DE618
+	bl SceneAvatarTradeWl_Enter
 .L_021D1E34:
 	mov r0, #0x90
 	bl func_0203215C

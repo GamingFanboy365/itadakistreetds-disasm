@@ -4972,12 +4972,12 @@ ov01_func_021D5FDC: @ 0x021D5FDC
 	cmp r0, #1
 	bne .L_021D63A0
 	mov r0, #0
-	bl func_0205B914
+	bl SceneTradePartnerLost_Enter
 	add sp, sp, #0x50
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_021D63A0:
 	mov r0, #1
-	bl func_0205B914
+	bl SceneTradePartnerLost_Enter
 	add sp, sp, #0x50
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global ov01_data_021D63B0
@@ -5077,7 +5077,7 @@ ov01_func_021D6460: @ 0x021D6460
 	cmp r0, #0
 	popne {r3, pc}
 	mov r0, #0x18
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	mov r0, #0x90
 	bl func_0203215C
 	pop {r3, pc}
@@ -7912,15 +7912,15 @@ ov01_func_021D8A50: @ 0x021D8A50
 	b .L_021D8AD0
 .L_021D8AB0:
 	mov r0, #0x19
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_021D8AD0
 .L_021D8ABC:
 	mov r0, #0x1a
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_021D8AD0
 .L_021D8AC8:
 	mov r0, #0x1b
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_021D8AD0:
 	mov r0, #0x90
 	bl func_0203215C

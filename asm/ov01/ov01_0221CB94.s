@@ -1261,8 +1261,8 @@ ov01_func_0221DA20: @ 0x0221DA20
 ov01_data_0221DBD8: @ 0x0221DBD8
 	.word 0x0219C980
 
-	arm_func_start ov01_func_0221DBDC
-ov01_func_0221DBDC: @ 0x0221DBDC
+	arm_func_start SceneFriendCode_Enter
+SceneFriendCode_Enter: @ 0x0221DBDC
 	push {r3, lr}
 	ldr r1, ov01_data_0221DC08
 	ldr ip, ov01_data_0221DC0C
@@ -1279,7 +1279,7 @@ ov01_data_0221DC08: @ 0x0221DC08
 	.word 0x0224C060
 	.global ov01_data_0221DC0C
 ov01_data_0221DC0C: @ 0x0221DC0C
-	.word ov01_func_0221F790
+	.word SceneFriendCode_Exit
 	.global ov01_data_0221DC10
 ov01_data_0221DC10: @ 0x0221DC10
 	.word Friend_EnterFriendCode
@@ -1288,7 +1288,7 @@ ov01_data_0221DC14: @ 0x0221DC14
 	.word Friend_RegisterNameAndCode
 	.global ov01_data_0221DC18
 ov01_data_0221DC18: @ 0x0221DC18
-	.word ov01_func_0221F6D4
+	.word SceneFriendCode_Callback8
 
 	arm_func_start Friend_EnterFriendCode
 Friend_EnterFriendCode: @ 0x0221DC1C
@@ -3171,7 +3171,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #0
 	bne .L_0221F624
 	mov r0, #0x15
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_0221F624
 .L_0221F60C:
 	mov r0, #3
@@ -3179,7 +3179,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	cmp r0, #0
 	bne .L_0221F624
 	mov r0, #0x22
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 .L_0221F624:
 	ldr r0, ov01_data_0221F034
 	ldr r0, [r0, #0x34]
@@ -3249,8 +3249,8 @@ ov01_data_0221F6CC: @ 0x0221F6CC
 ov01_data_0221F6D0: @ 0x0221F6D0
 	.word 0x021A6140
 
-	arm_func_start ov01_func_0221F6D4
-ov01_func_0221F6D4: @ 0x0221F6D4
+	arm_func_start SceneFriendCode_Callback8
+SceneFriendCode_Callback8: @ 0x0221F6D4
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -3315,8 +3315,8 @@ ov01_data_0221F788: @ 0x0221F788
 ov01_data_0221F78C: @ 0x0221F78C
 	.word 0x021A7140
 
-	arm_func_start ov01_func_0221F790
-ov01_func_0221F790: @ 0x0221F790
+	arm_func_start SceneFriendCode_Exit
+SceneFriendCode_Exit: @ 0x0221F790
 	push {r3, lr}
 	ldr r0, ov01_data_0221F8F0
 	ldr r0, [r0, #0x40]
@@ -5816,8 +5816,8 @@ ov01_func_022218BC: @ 0x022218BC
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start ov01_func_022218D4
-ov01_func_022218D4: @ 0x022218D4
+	arm_func_start SceneTourMode_Enter
+SceneTourMode_Enter: @ 0x022218D4
 	push {r3, lr}
 	ldr r1, ov01_data_02221900
 	ldr ip, ov01_data_02221904
@@ -5834,19 +5834,19 @@ ov01_data_02221900: @ 0x02221900
 	.word 0x0224C364
 	.global ov01_data_02221904
 ov01_data_02221904: @ 0x02221904
-	.word ov01_func_02222E0C
+	.word SceneTourMode_Exit
 	.global ov01_data_02221908
 ov01_data_02221908: @ 0x02221908
-	.word ov01_func_02221914
+	.word SceneTourMode_Init
 	.global ov01_data_0222190C
 ov01_data_0222190C: @ 0x0222190C
-	.word ov01_func_02221E84
+	.word SceneTourMode_Update
 	.global ov01_data_02221910
 ov01_data_02221910: @ 0x02221910
-	.word ov01_func_02222D40
+	.word SceneTourMode_Callback8
 
-	arm_func_start ov01_func_02221914
-ov01_func_02221914: @ 0x02221914
+	arm_func_start SceneTourMode_Init
+SceneTourMode_Init: @ 0x02221914
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x18
 	ldr r1, ov01_data_02221E24
@@ -6257,8 +6257,8 @@ ov01_data_02221E7C: @ 0x02221E7C
 ov01_data_02221E80: @ 0x02221E80
 	.word 0x02239094
 
-	arm_func_start ov01_func_02221E84
-ov01_func_02221E84: @ 0x02221E84
+	arm_func_start SceneTourMode_Update
+SceneTourMode_Update: @ 0x02221E84
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x8c
 	ldr r0, ov01_data_02222CC4
@@ -6931,7 +6931,7 @@ ov01_func_02221E84: @ 0x02221E84
 	cmp r0, #0
 	bne .L_02222CA8
 	mov r0, #1
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_02222CA8
 .L_02222838:
 	ldr r0, ov01_data_02222CE4
@@ -7081,7 +7081,7 @@ ov01_func_02221E84: @ 0x02221E84
 	str r1, [r0, #0x104]
 .L_02222A5C:
 	mov r0, #1
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_02222CA8
 .L_02222A68:
 	ldr r0, ov01_data_02222CE4
@@ -7235,7 +7235,7 @@ ov01_func_02221E84: @ 0x02221E84
 	str r2, [r1, #0x140]
 .L_02222CA0:
 	mov r0, #0
-	bl ov01_func_02201A08
+	bl SceneFreeSlot_Enter
 .L_02222CA8:
 	bl ov01_func_02223128
 	ldr r0, ov01_data_02222CD0
@@ -7338,8 +7338,8 @@ ov01_data_02222D38: @ 0x02222D38
 ov01_data_02222D3C: @ 0x02222D3C
 	.word 0x0223906A
 
-	arm_func_start ov01_func_02222D40
-ov01_func_02222D40: @ 0x02222D40
+	arm_func_start SceneTourMode_Callback8
+SceneTourMode_Callback8: @ 0x02222D40
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -7412,8 +7412,8 @@ ov01_data_02222E04: @ 0x02222E04
 ov01_data_02222E08: @ 0x02222E08
 	.word 0x021A7140
 
-	arm_func_start ov01_func_02222E0C
-ov01_func_02222E0C: @ 0x02222E0C
+	arm_func_start SceneTourMode_Exit
+SceneTourMode_Exit: @ 0x02222E0C
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov01_data_022230A0
 	ldr r0, [r0, #0xd8]

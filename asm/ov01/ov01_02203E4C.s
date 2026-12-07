@@ -2912,8 +2912,8 @@ ov01_func_02206380: @ 0x02206380
 	str r1, [r0, #0x50]
 	bx lr
 
-	arm_func_start ov01_func_0220638C
-ov01_func_0220638C: @ 0x0220638C
+	arm_func_start SceneRuleSettings_Enter
+SceneRuleSettings_Enter: @ 0x0220638C
 	push {r3, lr}
 	ldr ip, ov01_data_022063B0
 	ldr r1, ov01_data_022063B4
@@ -2925,19 +2925,19 @@ ov01_func_0220638C: @ 0x0220638C
 	pop {r3, pc}
 	.global ov01_data_022063B0
 ov01_data_022063B0: @ 0x022063B0
-	.word ov01_func_022073DC
+	.word SceneRuleSettings_Exit
 	.global ov01_data_022063B4
 ov01_data_022063B4: @ 0x022063B4
-	.word ov01_func_022063C0
+	.word SceneRuleSettings_Init
 	.global ov01_data_022063B8
 ov01_data_022063B8: @ 0x022063B8
-	.word ov01_func_02206710
+	.word SceneRuleSettings_Update
 	.global ov01_data_022063BC
 ov01_data_022063BC: @ 0x022063BC
-	.word ov01_func_0220739C
+	.word SceneRuleSettings_Callback8
 
-	arm_func_start ov01_func_022063C0
-ov01_func_022063C0: @ 0x022063C0
+	arm_func_start SceneRuleSettings_Init
+SceneRuleSettings_Init: @ 0x022063C0
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r1, ov01_data_022066CC
@@ -3196,8 +3196,8 @@ ov01_data_02206708: @ 0x02206708
 ov01_data_0220670C: @ 0x0220670C
 	.word 0x0223FE4C
 
-	arm_func_start ov01_func_02206710
-ov01_func_02206710: @ 0x02206710
+	arm_func_start SceneRuleSettings_Update
+SceneRuleSettings_Update: @ 0x02206710
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc8
 	ldr r0, ov01_data_02207328
@@ -3792,7 +3792,7 @@ ov01_func_02206710: @ 0x02206710
 	mov r0, #0
 	strb r3, [r1, #0x868]
 	strb r4, [r1, #0x869]
-	bl ov01_func_02201A08
+	bl SceneFreeSlot_Enter
 	b .L_022072F0
 .L_02206F74:
 	mov r0, #3
@@ -3937,7 +3937,7 @@ ov01_func_02206710: @ 0x02206710
 	str r1, [r0, #0x104]
 .L_0220718C:
 	mov r0, #2
-	bl ov01_func_021EC79C
+	bl SceneShop_Enter
 	b .L_022072F0
 .L_02207198:
 	ldr r0, ov01_data_02207380
@@ -4134,8 +4134,8 @@ ov01_data_02207394: @ 0x02207394
 ov01_data_02207398: @ 0x02207398
 	.word 0x021C7920
 
-	arm_func_start ov01_func_0220739C
-ov01_func_0220739C: @ 0x0220739C
+	arm_func_start SceneRuleSettings_Callback8
+SceneRuleSettings_Callback8: @ 0x0220739C
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -4158,8 +4158,8 @@ ov01_data_022073D4: @ 0x022073D4
 ov01_data_022073D8: @ 0x022073D8
 	.word 0x02249468
 
-	arm_func_start ov01_func_022073DC
-ov01_func_022073DC: @ 0x022073DC
+	arm_func_start SceneRuleSettings_Exit
+SceneRuleSettings_Exit: @ 0x022073DC
 	push {r3, lr}
 	bl ov01_func_0220B6D8
 	ldr r0, ov01_data_02207458

@@ -5,8 +5,8 @@
 	.section .ov22, "ax"
 
 
-	arm_func_start ov22_func_02251120
-ov22_func_02251120: @ 0x02251120
+	arm_func_start SceneCasino4_Enter
+SceneCasino4_Enter: @ 0x02251120
 	push {r3, lr}
 	ldr ip, ov22_data_02251144
 	ldr r1, ov22_data_02251148
@@ -18,19 +18,19 @@ ov22_func_02251120: @ 0x02251120
 	pop {r3, pc}
 	.global ov22_data_02251144
 ov22_data_02251144: @ 0x02251144
-	.word ov22_func_0225395C
+	.word SceneCasino4_Exit
 	.global ov22_data_02251148
 ov22_data_02251148: @ 0x02251148
-	.word ov22_func_02251154
+	.word SceneCasino4_Init
 	.global ov22_data_0225114C
 ov22_data_0225114C: @ 0x0225114C
-	.word ov22_func_02251FB0
+	.word SceneCasino4_Update
 	.global ov22_data_02251150
 ov22_data_02251150: @ 0x02251150
-	.word ov22_func_02253814
+	.word SceneCasino4_Callback8
 
-	arm_func_start ov22_func_02251154
-ov22_func_02251154: @ 0x02251154
+	arm_func_start SceneCasino4_Init
+SceneCasino4_Init: @ 0x02251154
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r0, ov22_data_02251410
@@ -1109,8 +1109,8 @@ ov22_data_02251FA8: @ 0x02251FA8
 ov22_data_02251FAC: @ 0x02251FAC
 	.word 0x02256200
 
-	arm_func_start ov22_func_02251FB0
-ov22_func_02251FB0: @ 0x02251FB0
+	arm_func_start SceneCasino4_Update
+SceneCasino4_Update: @ 0x02251FB0
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x1c
 	ldr r0, ov22_data_02252758
@@ -2943,8 +2943,8 @@ ov22_data_0225380C: @ 0x0225380C
 ov22_data_02253810: @ 0x02253810
 	.word 0x0225627C
 
-	arm_func_start ov22_func_02253814
-ov22_func_02253814: @ 0x02253814
+	arm_func_start SceneCasino4_Callback8
+SceneCasino4_Callback8: @ 0x02253814
 	push {r3, lr}
 	mov r0, #3
 	bl func_020308E0
@@ -3052,8 +3052,8 @@ ov22_func_022538FC: @ 0x022538FC
 ov22_data_02253958: @ 0x02253958
 	.word 0x02256200
 
-	arm_func_start ov22_func_0225395C
-ov22_func_0225395C: @ 0x0225395C
+	arm_func_start SceneCasino4_Exit
+SceneCasino4_Exit: @ 0x0225395C
 	push {r4, r5, r6, lr}
 	ldr r0, ov22_data_02253BB8
 	ldr r0, [r0]

@@ -336,8 +336,8 @@
 	.type func_02033304, %function
 	.set func_02033850, 0x02033850
 	.type func_02033850, %function
-	.set func_02033980, 0x02033980
-	.type func_02033980, %function
+	.set Comm_DisconnectErrorScreen, 0x02033980
+	.type Comm_DisconnectErrorScreen, %function
 	.set func_02034570, 0x02034570
 	.type func_02034570, %function
 	.set func_02034660, 0x02034660
@@ -674,8 +674,8 @@
 	.type func_0205A884, %function
 	.set func_0205A8E0, 0x0205A8E0
 	.type func_0205A8E0, %function
-	.set func_0205B914, 0x0205B914
-	.type func_0205B914, %function
+	.set SceneTradePartnerLost_Enter, 0x0205B914
+	.type SceneTradePartnerLost_Enter, %function
 	.set func_0205C9B8, 0x0205C9B8
 	.type func_0205C9B8, %function
 	.set func_0205C9F0, 0x0205C9F0

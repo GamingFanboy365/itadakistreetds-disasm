@@ -309,7 +309,7 @@ func_02048854: @ 0x02048854
 	mov r2, r0
 	mov r3, r0
 	str r0, [ip, #8]
-	bl func_02033980
+	bl Comm_DisconnectErrorScreen
 .L_02048884:
 	mov r0, r4
 	bl func_02046ED8
