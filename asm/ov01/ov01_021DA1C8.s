@@ -2970,24 +2970,24 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	mov r2, #0x1e
 	ldr r0, ov01_data_021DCAE8
 	str r2, [r1, #0x20]
-	bl func_02054798
+	bl WifiData_StartWriteFriendRecords
 	mov r0, #0xa
 	str r0, [r5, #4]
 	b .L_021DCAAC
 .L_021DC940:
 	ldr r4, ov01_data_021DCAE8
 	mov r0, r4
-	bl func_02054814
+	bl WifiData_PollWriteFriendRecords
 	cmp r0, #0
 	bne .L_021DCAAC
 	mov r0, r4
-	bl func_02054580
+	bl WifiData_StartWriteFriendList
 	mov r0, #0xb
 	str r0, [r5, #4]
 	b .L_021DCAAC
 .L_021DC968:
 	ldr r0, ov01_data_021DCAE8
-	bl func_02054630
+	bl WifiData_PollWriteFriendList
 	cmp r0, #0
 	moveq r0, #0xc
 	streq r0, [r5, #4]
@@ -3201,7 +3201,7 @@ ov01_func_021DCAF4: @ 0x021DCAF4
 	add r2, sp, #8
 	add r1, r8, #8
 	str r3, [r5, r4, lsl #2]
-	bl func_02054198
+	bl WifiData_FindSlotForEntry
 	mov r5, r0
 	mov fp, #0
 	mov sb, fp
@@ -3245,7 +3245,7 @@ ov01_func_021DCAF4: @ 0x021DCAF4
 	str r3, [sb, #0x5c]
 	ldrh fp, [sb, #0x6c]
 	ldrh sb, [sb, #0x6e]
-	bl func_020540E0
+	bl WifiData_SetFriendEntry
 .L_021DCC7C:
 	mov r0, r6
 	ldr r1, [r0]
@@ -3298,7 +3298,7 @@ ov01_func_021DCAF4: @ 0x021DCAF4
 	add r2, sp, #4
 	mov r0, sb
 	add r1, r8, #0xc
-	bl func_02054198
+	bl WifiData_FindSlotForEntry
 	mov r7, r0
 	mov r0, r6
 	ldr r1, [r0]
@@ -3368,7 +3368,7 @@ ov01_func_021DCAF4: @ 0x021DCAF4
 	add r2, sp, #0
 	mov r0, r5
 	add r1, r8, #0xc
-	bl func_02054198
+	bl WifiData_FindSlotForEntry
 	add r0, r5, #8
 	add r2, r0, #0x400
 	ldr r1, [sp]
@@ -8677,7 +8677,7 @@ ov01_func_021E1234: @ 0x021E1234
 	ldr r1, ov01_data_021E14A4
 	mov r2, #0
 	mov r3, #0x14
-	bl func_02055A2C
+	bl BuiltinWinFrame_Draw
 	ldr r0, ov01_data_021E1488
 	ldr r0, [r0, #0x18]
 	bl func_02051B38

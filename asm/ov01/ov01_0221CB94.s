@@ -2122,7 +2122,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	mov r1, r6
 	mov r2, r5
 	ldrsh r4, [r4, r7]
-	bl func_020540F8
+	bl WifiData_CheckFriendCode
 	cmp r0, #3
 	bne .L_0221E7B8
 	mov r0, #0x94
@@ -2568,7 +2568,7 @@ Friend_RegisterNameAndCode: @ 0x0221E0A0
 	ldr r1, [r4, #0x2b8]
 	ldr r2, [r4, #0x2bc]
 	ldr r3, ov01_data_0221F0B0
-	bl func_020540F8
+	bl WifiData_CheckFriendCode
 	cmp r0, #3
 	bne .L_0221EE70
 	mov r0, #0x94
@@ -2983,7 +2983,7 @@ ov01_data_0221F0B4: @ 0x0221F0B4
 	ldr r0, [r2, #4]
 	ldr r1, [r2, #0x2b8]
 	ldr r2, [r2, #0x2bc]
-	bl func_02054038
+	bl WifiData_AddFriendCode
 	ldr r2, ov01_data_0221F034
 	mov r1, #0x70
 	ldr r0, [r2, #4]
@@ -5936,7 +5936,7 @@ SceneTourMode_Init: @ 0x02221914
 	bl func_02032848
 	mov r0, r8
 	mov r1, r4
-	bl func_0203288C
+	bl Pad_Update
 	add r7, r7, #1
 	cmp r7, #4
 	add r8, r8, #0x18

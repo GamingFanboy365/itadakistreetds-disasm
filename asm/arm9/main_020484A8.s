@@ -9316,7 +9316,7 @@ func_0204F7BC: @ 0x0204F7BC
 	mov r1, r4
 	ldr r0, data_0204F808
 	addne r1, r4, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	add r0, r4, #0x14
 	mov r1, #2
 	bl func_020409A0

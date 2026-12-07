@@ -1900,7 +1900,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x64323025
 	.word 0x6E69622E
 	.word 0x00000000
-	.word ov00_func_021DAAB0
+	.word BoardCmdUpdate00_Nop
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -1913,7 +1913,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word BoardCmdUpdate0C_Wait
-	.word ov00_func_021DAC94
+	.word BoardCmdUpdate0D_WaitOtherCmds
 	.word BoardCmdUpdate0E_WaitKeys
 	.word 0x00000000
 	.word 0x00000000
@@ -1935,38 +1935,38 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word BoardCmdUpdate24_CloseTextBox
-	.word ov00_func_021DAD74
+	.word BoardCmdUpdate23_CloseTextBoxOnRequest
+	.word BoardCmdUpdate24_WaitTextBoxClosed
 	.word BoardCmdUpdate25_WaitKey
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAE28
-	.word ov00_func_021DAE40
+	.word BoardCmdUpdate28_ShowBars
+	.word BoardCmdUpdate29_HideBars
 	.word BoardCmdUpdate2A_ShowBanner
 	.word BoardCmdUpdate2B_HideBanner
-	.word ov00_func_021DB200
+	.word BoardCmdUpdate2C_WaitTextBoxAndBarsClosed
 	.word 0x00000000
 	.word 0x00000000
 	.word BoardCmdUpdate2F_ShowSprite
 	.word BoardCmdUpdate30_HideSprite
 	.word 0x00000000
-	.word ov00_func_021DAEE8
+	.word BoardCmdUpdate32_WaitBoardState
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DAF08
+	.word BoardCmdUpdate36_InvestInSquare
 	.word 0x00000000
 	.word 0x00000000
-	.word ov00_func_021DB008
+	.word BoardCmdUpdate39_CloseEtcItadakiPanelOnRequest
 	.word 0x00000000
-	.word ov00_func_021DB048
+	.word BoardCmdUpdate3B_CloseEtcHaitouPanelOnRequest
 	.word 0x00000000
-	.word ov00_func_021DB088
-	.word ov00_func_021DB110
+	.word BoardCmdUpdate3D_RunNotEnoughMoney
+	.word BoardCmdUpdate3E_WaitNotEnoughMoneyDone
 	.word 0x00000000
-	.word ov00_func_021DB130
+	.word BoardCmdUpdate40_HoldDpad
 	.word 0x00000000
-	.word ov00_func_021DB1C0
+	.word BoardCmdUpdate42_CloseMiseAreaKabuPanelOnRequest
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -2022,8 +2022,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_021DB4D8
 	.word 0x00000000
 	.word BoardCmdStart0C_Wait
-	.word ov00_func_021DB9E0
-	.word ov00_func_021DB9F8
+	.word BoardCmdStart0D_WaitOtherCmds
+	.word BoardCmdStart0E_WaitKeys
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -2049,34 +2049,34 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word BoardCmdStart25_PrintMsg
 	.word ov00_func_021DBB98
 	.word ov00_func_021DBBE8
-	.word ov00_func_021DBC04
-	.word ov00_func_021DBC30
+	.word BoardCmdStart28_ShowBars
+	.word BoardCmdStart29_HideBars
 	.word BoardCmdStart2A_ShowBanner
 	.word BoardCmdStart2B_HideBanner
-	.word ov00_func_021DC29C
+	.word BoardCmdStart2C_RestoreSavedFlag
 	.word 0x00000000
 	.word 0x00000000
 	.word BoardCmdStart2F_ShowSprite
 	.word BoardCmdStart30_HideSprite
-	.word ov00_func_021DBCF4
-	.word ov00_func_021DBD08
+	.word BoardCmdStart31_RequestBoardState
+	.word BoardCmdStart32_WaitBoardState
 	.word ov00_func_021DBD20
 	.word BoardCmdStart34_BuySquare
 	.word BoardCmdStart35_SetSquareOwner
-	.word ov00_func_021DBE20
+	.word BoardCmdStart36_InvestInSquare
 	.word BoardCmdStart37_BuyShares
 	.word BoardCmdStart38_GiveShares
 	.word BoardCmdStart39_OpenEtcItadakiPanel
-	.word ov00_func_021DBFE0
+	.word BoardCmdStart3A_CloseEtcItadakiPanel
 	.word BoardCmdStart3B_OpenEtcHaitouPanel
-	.word ov00_func_021DC0A0
-	.word ov00_func_021DC0C4
-	.word ov00_func_021DC0F4
+	.word BoardCmdStart3C_CloseEtcHaitouPanel
+	.word BoardCmdStart3D_RunNotEnoughMoney
+	.word BoardCmdStart3E_ForceNotEnoughMoneyInput
 	.word BoardCmdStart3F_AdjustCash
-	.word ov00_func_021DC1D4
+	.word BoardCmdStart40_HoldDpad
 	.word ov00_func_021DC1EC
 	.word BoardCmdStart42_OpenMiseAreaKabuPanel
-	.word ov00_func_021DC278
+	.word BoardCmdStart43_CloseMiseAreaKabuPanel
 	.word BoardCmdStart44_SetPlayerStatusBits
 	.word 0x00000000
 	.word 0x00000000
@@ -2097,8 +2097,8 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word BoardCmdStart55_CameraToOffset
 	.word BoardCmdStart56_CameraToSquare
 	.word BoardCmdStart57_CameraToDistrict
-	.word ov00_func_021DB6CC
-	.word ov00_func_021DB714
+	.word BoardCmdStart58_CameraFollowPlayer
+	.word BoardCmdStart59_CameraSnapToGoal
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000

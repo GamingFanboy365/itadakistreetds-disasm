@@ -1035,7 +1035,7 @@ MAP_COPIERS = {'BgMap_CopyRect': 2, 'BgMap_CopyRectWithPalette': 3, 'BgMap_CopyR
 # argument holding the destination (a BG map shadow buffer, below)
 MAP_COPY_DST = {'BgMap_CopyRect': 1, 'BgMap_CopyRectWithPalette': 2, 'BgMap_CopyRectStride': 2, 'BgMap_CopyRectStrideWithPalette': 3}
 # BG map shadow buffers: 0x021A0140 + 0x1000 * i, i = 0-3 main BG0-3 and
-# 4-7 sub BG0-3 (TextBox_Init and func_020549C4 copy them to the BGs)
+# 4-7 sub BG0-3 (TextBox_Init and CasinoWin_Init copy them to the BGs)
 SHADOW_MAPS = 0x021A0140
 
 def shadow_bg(v):

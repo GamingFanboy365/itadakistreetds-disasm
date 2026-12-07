@@ -1439,7 +1439,7 @@ ov00 022094E8 BoardCmd_CloseTextBox            # func_0203D860 + func_020522E0 o
 ov00 02209514 BoardCmd_PrintMsg                # (cmd, msg_id, scheme): TextBox_PrintMsg(0x021BA080, 5, 0x0222E07C+8 ? 17 : 4, scheme, msg_id); scheme += 5 when 0x021BA624+0x158 >= 7 and != 14
 ov00 021DBAF0 BoardCmdStart23_OpenTextBox      # cmd 35: BoardCmd_OpenTextBox(cmd, arg0, arg1, 4) unless bit 0 is set
 ov00 021DBB24 BoardCmdStart24_CloseTextBox     # cmd 36: if bit 0 is set, sets bit 1 and waits
-ov00 021DAD3C BoardCmdUpdate24_CloseTextBox    # once bit 1 is set: clears bits 0-1, BoardCmd_CloseTextBox
+ov00 021DAD3C BoardCmdUpdate23_CloseTextBoxOnRequest  # cmd 35: once bit 1 is set: clears bits 0-1, BoardCmd_CloseTextBox
 ov00 021DBB5C BoardCmdStart25_PrintMsg         # cmd 37: BoardCmd_PrintMsg(cmd, arg0, 4); waits when arg1 != 0
 ov00 021DAD94 BoardCmdUpdate25_WaitKey         # waits for bit 0 of the halfword at 0x0219C6E0 to clear, then for bit 0 at 0x0219C6E0+2
 ov00 02209718 BoardBanner_Open                 # text sprite of msg_id (cmd arg0) at 0x0222E094 + the sprite tagged 0x54534F4C; sets 0x0222E07C+4 bit 3
@@ -1491,3 +1491,140 @@ arm9 02033278 Util_IncWrap               # (p, min, max): ++*p; above max -> min
 arm9 02038774 Player_GetCashAndStock     # (player, out[3]): cash, stock value, cash + stock value
 arm9 02038798 Player_CashStockPlusShops75  # cash + stock value + shop value * 75 / 100 (hardware divider)
 arm9 020382E4 Player_OwnsSquareType0C    # any square with owner == player +0x160 and type (+1) 0xC
+
+# --- casino message window (arm9; one 0x198-byte global at 0x021BA25C, static ctor func_020AF23C; used by ov20-ov23) ---
+#     +0 vtable 0x020BEDDC, +4 bg, +8 BG map buffer 0x021A0140 + bg*0x1000, +0xC window map position,
+#     +0x10 row, +0x14 w, +0x18/+0x1C h (tiles), +0x20 palette, +0x24 frame style,
+#     +0x28 mode 0 closed / 1 text / 2 two-choice / 3 one-button, +0x2C choice, +0x30/+0x34 button x/y (20.12),
+#     +0x38 page-break marker on, +0x3C code-0x4A flag, +0x40 blink timer, +0x44 text first tile (frame tile + 7),
+#     +0x4C its char data, +0x50 text canvas, +0x164 pen x, +0x168 typing line dst, +0x16C typing timer,
+#     +0x170 text copy, +0x174 text cursor, +0x178 typing, +0x17C/+0x180/+0x182 marker dst/x/y,
+#     +0x184 sprite button list (func_0203B73C/BD84/BDD4/BE98, group 0x12), +0x18C WinFrame.
+#     Commands for Handle*Cmd: 10/11 move to choice 1/2, 0x15 confirm, 0x16 cancel.
+arm9 02054970 CasinoWin_Construct          # vtable 0x020BEDDC, clears +4..+0x18C, WinFrame vtable 0x020BEDEC at +0x18C
+arm9 020549AC CasinoWin_Destruct           # bx lr; vtable 0x020BEDDC[0], registered by the static ctor func_020AF23C
+arm9 020549B0 CasinoWin_Delete             # vtable 0x020BEDDC[1]: Mem_FreeThunk(this)
+arm9 020549C4 CasinoWin_Init               # (win, bg, first tile, n, [sp] load frame, [sp+4] button list): WinFrame_Init(+0x18C, bg, tile), +0x44 = tile+7, +0x48 = n-7
+arm9 02054AD8 CasinoWin_LoadFrameTiles     # WinFrame_LoadTiles(win+0x18C)
+arm9 02054AE8 CasinoWin_Update             # while +0x28 != 0: CasinoWin_TypeStep, WinFrame_Draw, text tile map (func_02045D58), CasinoWin_BlinkMarker
+arm9 02054B58 CasinoWin_Close              # +0x28/+0x38/+0x3C = 0; func_0203BE98(+0x184, group 0x12); func_0203BF58
+arm9 02054B88 CasinoWin_SetChoice          # (win, 1/2): +0x2C; mode 2 highlights button 0x2C/0x2D (func_02055128), other values clear group 0x12
+arm9 02054BE4 CasinoWin_Layout             # (win, row, pal, style, w, h, text) -> text px width; w = max(ceil(px/8), w)+1 rounded to even, h = lines*2 or h, centred at column (30-w)/2
+arm9 02054C9C CasinoWin_DrawText           # (win, row, pal, style, w, h, text): lines into the 0x0219CEA0 scratch (colour 3), queued copy to +0x4C (func_020332A8)
+arm9 02054DF4 CasinoWin_StartTypedText     # (win, row, pal, style, w, h, text, len): clears tiles, Mem_Alloc text copy +0x170, timer +0x16C = 0x6000, +0x178 = 1
+arm9 02054EA8 CasinoWin_TypeStep           # +0x16C -= 0x1000; at <= 0 up to 3 TextCanvas_PutNextChar + func_0203215C(0x92); frees +0x170 at the end
+arm9 0205500C CasinoWin_SetPageBreakMarker # (win, dst, x, y): +0x17C/+0x180/+0x182, +0x38 = 1, +0x40 = 0; for text code 0x48
+arm9 02055030 CasinoWin_BlinkMarker        # if +0x38: +0x40 += 0x19A, bit 12 picks the string at 0x020BEDB4 or 0x020BEDB8, drawn by func_020436BC
+arm9 020550C4 CasinoWin_AddButton          # (win, x, kind, id): func_0203B73C(+0x184, x>>12 | (+0x34>>12)<<16, kind, 0, id, group 0x12)
+arm9 02055128 CasinoWin_HighlightButton    # (win, id): func_0203C044(func_0203BD84(+0x184, id), 1)
+arm9 02055150 CasinoWin_PrintMsg           # (win, row, pal, style, msg_id, ...): push {r0-r3}; auto size, CasinoWin_DrawText, +0x28 = 1
+arm9 020551D0 CasinoWin_ShowMsg            # (win, row, pal, style, typed, msg_id, ...): push {r0-r3}; CasinoWin_ShowText 28 x 4
+arm9 02055250 CasinoWin_ShowMsgSized       # (win, row, pal, style, w, h, typed, msg_id, ...): push {r0-r3}; CasinoWin_ShowText
+arm9 020552D0 CasinoWin_ShowText           # (win, row, pal, style, w, h, typed, msg ctx): DrawText, or StartTypedText with length func_02051948; +0x28 = 1
+arm9 02055380 CasinoWin_ShowChoiceMsg      # (win, row, pal, style, typed, msg_id, ...): push {r0-r3}; CasinoWin_ShowChoiceText 28 x 4
+arm9 02055400 CasinoWin_ShowChoiceMsgSized # (win, row, pal, style, w, h, typed, msg_id, ...): push {r0-r3}; CasinoWin_ShowChoiceText
+arm9 02055480 CasinoWin_ShowChoiceText     # as ShowText, then +0x28 = 2, +0x2C = 0, buttons kind 0x3A id 0x2C at x 84 / kind 0x3B id 0x2D at x 132, func_0203BEFC(pal, 0x9E)
+arm9 020555B0 CasinoWin_ReadChoiceKeys     # (win, scene, &cmd): keys at scene+0x14E -> 10/11 (left/right), 0x15, 0x16; ext_arm_021D6A14
+arm9 0205564C CasinoWin_HandleChoiceCmd    # (win, &cmd): 10/11 SetChoice 1/2 + func_0203215C(0x93); 0x15 -> returns +0x2C; 0x16 SetChoice 2, returns 0xF
+arm9 02055700 CasinoWin_ShowOneButtonMsgSized  # (win, row, pal, style, w, h, typed, msg_id, ...): push {r0-r3}; CasinoWin_ShowOneButtonText
+arm9 02055780 CasinoWin_ShowOneButtonText  # as ShowText, then +0x28 = 3, button kind 0x49 id 0x3B at x 108, highlighted, func_0203BEFC(pal, 0x9E)
+arm9 020558A4 CasinoWin_ReadOneButtonKeys  # (win, scene, &cmd): scene+0x14E bit 0 -> 0x15; ext_arm_021D6A14(0x02228CD8, 0 or 5, scene+0x160, -1)
+arm9 020558F8 CasinoWin_HandleOneButtonCmd # (win, &cmd): 0x15 -> *cmd = 1, func_0203215C(0x8F), returns 1; else 0
+#     Window frame from /casino/casi_win.icg: +0 vtable 0x020BEDEC, +4 bg, +8 first tile (also used by the ov00 BoardMsg at +0x4C).
+arm9 020549A8 WinFrame_Destruct            # bx lr; vtable 0x020BEDEC[0]
+arm9 02055A6C WinFrame_Delete              # vtable 0x020BEDEC[1]: Mem_FreeThunk(this)
+arm9 02055924 WinFrame_Init                # (frame, bg, first tile): +4, +8
+arm9 0205592C WinFrame_LoadTiles           # File_LoadTo("/casino/casi_win.icg", Bg_GetCharPtrByIndex(bg) + tile*32)
+arm9 02055954 WinFrame_Draw                # (frame, dst, w, h, palette, style): BgMap_DrawWindow(dst, 0, w, h, pal, +8, style ? 0x020B8688 : 0x020B8674)
+#     Window frame stored in arm9: +4 bg, +8 s16 first tile, +0xA s16 BG palette slot.
+arm9 02055998 BuiltinWinFrame_Init         # (frame, bg, tile, palette slot)
+arm9 020559A8 BuiltinWinFrame_Load         # DMA: 6 tiles 0x020CE124 -> char base + tile*32; 4 colours 0x020CE1E4 -> BG palette (main/sub by bg) slot*32+2
+arm9 02055A2C BuiltinWinFrame_Draw         # (frame, dst, h1, w, h2): BgMap_DrawWindow(dst, h1, w, h2, +0xA, +8, cells 0x020B869C)
+#     Wi-Fi data, global at 0x021BDDD4 (ctor func_02053D90): +4 4 bytes, +8 0x40-byte user record,
+#     +0x48 32 x 12-byte friend entries, +0x408 32 x 0x70-byte records, +0x1208/+0x120C/+0x1210 pending
+#     0x14-byte block ops for the "USRi"/"FRLi"/"FRDi" blocks, +0x1214 result.
+#     Start* -> 1 when started (write failure: func_02033850(0)); Poll* -> 1 while busy, 0 when done.
+arm9 02054028 WifiData_GetOwnFriendCode    # u64 func_02085098(+8), 0 when +8+0x1C == 0; shown by Friend_ShowOwnFriendCode
+arm9 02054038 WifiData_AddFriendCode       # (obj, code lo, hi, &idx): valid (func_0208570C), not listed, free slot -> 12-byte entry (func_0208505C) at +0x48
+arm9 020540E0 WifiData_SetFriendEntry      # (obj, entry, idx): copies 12 bytes to +0x48 + idx*12
+arm9 020540F8 WifiData_CheckFriendCode     # (obj, lo, hi, &idx) -> 3 invalid, 1 already listed, 0 free slot, 2 full
+arm9 02054198 WifiData_FindSlotForEntry    # (obj, entry, &idx) -> 1 listed, 0 free slot, 2 full
+arm9 020541F0 WifiData_FindFriend          # (obj, entry) -> slot 0-31 or -1; by func_020850D0 value when > 0, else func_02084EA8
+arm9 0205427C WifiData_FindFreeSlot        # first slot where func_020857DC or func_0208533C is 0, else -1
+arm9 020542C8 WifiData_StartReadUser       # new op (vtable 0x020BED9C) at +0x1208, func_0203AE34(op, halfword at 0x021BA72C)
+arm9 02054324 WifiData_PollReadUser        # func_0203AE8C -> +0x1214 ("USRi" into +4/+8); func_020852E0(+8) == 0 -> 3; func_02084DF8(+8); deletes op
+arm9 020543A8 WifiData_StartWriteUser      # 1 without writing when func_020851E4(+8) == 0; func_020851C0(+8); func_0203AF58
+arm9 02054440 WifiData_PollWriteUser       # func_0203B01C; result 2 -> func_02033850(0); 0x021BA624+0x118 = 1
+arm9 020544C4 WifiData_StartReadFriendList # op vtable 0x020BED8C at +0x120C, func_0203B090
+arm9 02054520 WifiData_PollReadFriendList  # func_0203B0E8: "FRLi" 0x180 bytes -> +0x48
+arm9 02054580 WifiData_StartWriteFriendList  # func_0203B19C, then func_02085154 on entries where func_0208533C != 0
+arm9 02054630 WifiData_PollWriteFriendList # func_0203B23C; result 2 -> func_02033850(0); then func_020857DC + func_02085154 on such entries
+arm9 020546DC WifiData_StartReadFriendRecords  # op vtable 0x020BED7C at +0x1210, func_0203B2B4
+arm9 02054738 WifiData_PollReadFriendRecords   # func_0203B30C: "FRDi" 0xE00 bytes -> +0x408
+arm9 02054798 WifiData_StartWriteFriendRecords # func_0203B3C0
+arm9 02054814 WifiData_PollWriteFriendRecords  # func_0203B45C; result 2 -> func_02033850(0)
+arm9 02054888 WifiData_ResetUserData       # func_02085324 (-> func_020854C0)(+8, 0x4145454A = "AEEJ")
+arm9 020548BC UserBlockOp_Destruct         # vtable 0x020BED9C[0]: Mem_Free(+0xC), base dtor func_02039E64
+arm9 020548F8 FriendListBlockOp_Destruct   # vtable 0x020BED8C[0]
+arm9 02054934 FriendRecordsBlockOp_Destruct # vtable 0x020BED7C[0]
+
+# --- ov00 board command queues: 8 slots of 0xD8 bytes per 0x724-byte queue at 0x02229098;
+#     slot +0x50 bit 0 active, bit 1 blocks the script; +0x40/+0x44/+0x48 queue index, slot, queue+0x30;
+#     +0x58/+0x5C per-frame hooks run from SceneBoard_Update ---
+ov00 021DAAB0 BoardCmdUpdate00_Nop              # returns 1; never reached because start 0 returns 0
+ov00 021DB9F8 BoardCmdStart0E_WaitKeys          # cmd 14: BoardCmd_SetStateBits(cmd, 0, 2); BoardCmdUpdate0E_WaitKeys ends it
+ov00 021DB9E0 BoardCmdStart0D_WaitOtherCmds     # cmd 13: BoardCmd_SetStateBits(cmd, 0, 2), returns 1
+ov00 021DAC94 BoardCmdUpdate0D_WaitOtherCmds    # ends when BoardCmdQueue_AnyOtherActive(cmd +0x40, cmd +0x44) == 0
+ov00 021DAA48 BoardCmdQueue_AnyOtherActive      # (queue index, slot): 1 if another of the 8 slots at 0x02229098 + index*0x724 (+0x64) has +0x50 bit 0
+ov00 021DA904 BoardCmdQueue_IsBlocked           # 1 if any slot has +0x50 bits 0 and 1 set
+ov00 021DA93C BoardCmdQueue_FindFreeSlot        # first slot whose +0x50 bit 0 is clear, else -1
+ov00 021DA898 BoardCmdQueue_ReadCmd             # from the script pointer at +0x54: s16 id -> +0x38/+0x60; unless -1: count -> +0x3A/+0x5C, args to +0x3C, pointer advanced
+ov00 021DA820 BoardCmdQueue_StartCmds           # unless blocked: ReadCmd + BoardCmd_Start(free slot, +0x38, +0xC, slot, +0x30) until one blocks (0) or id -1 (1)
+ov00 022093C8 BoardCmd_CallHook58               # calls cmd +0x58 if not NULL
+ov00 022093E0 BoardCmd_CallHook5C               # calls cmd +0x5C if not NULL
+ov00 021DA788 BoardCmdQueue_CallHook58          # BoardCmd_CallHook58 for each active slot
+ov00 021DA7C8 BoardCmdQueue_CallHook5C          # BoardCmd_CallHook5C for each active slot
+ov00 021DAD74 BoardCmdUpdate24_WaitTextBoxClosed  # cmd 36: ends once 0x0222E07C+4 bit 1 is clear (cleared by update 0x23)
+ov00 022095B4 BoardBars_Open                    # (cmd, z): clears 0x0222E07C +0xC..+0x13; +0x10 = 0xC0, +0x13 = z; cmd +0x5C = BoardBars_Draw; sets bit 2
+ov00 02209628 BoardBars_Update                  # state +0xC: 0 = +0xE 0->16, +0x10 0xC0->0xB0, +0x12 -> -16; 2 = back by 4 per frame; 3 = BoardBars_ClearFlag, returns 0
+ov00 02209610 BoardBars_ClearFlag               # clears 0x0222E07C+4 bit 2
+ov00 02209A4C BoardBars_Draw                    # Gfx_DrawBlackQuad at y (+0xE-16)<<12 and +0x10<<12, z +0x13<<12, alpha -2*(+0x12)-1
+arm9 0203471C Gfx_DrawBlackQuad                 # (pos, alpha): alpha 0 skips; 3D commands at 0x04000444+: push, translate pos, scale 0x1000000, attr alpha<<16|0xC0, colour 0, quad (0,0)-(0x100,0x10), pop
+ov00 021DBC04 BoardCmdStart28_ShowBars          # cmd 40: BoardBars_Open(cmd, arg0) unless 0x0222E07C+4 bit 2 is set; returns 1
+ov00 021DAE28 BoardCmdUpdate28_ShowBars         # runs BoardBars_Update until it returns 0
+ov00 021DBC30 BoardCmdStart29_HideBars          # cmd 41: if bit 2 is set, 0x0222E07C+0xC = 2; returns 1
+ov00 021DAE40 BoardCmdUpdate29_HideBars         # ends once bit 2 is clear
+ov00 021DC29C BoardCmdStart2C_RestoreSavedFlag  # cmd 44: word 0x02229030 = bit 6 of 0x0222E07C+4 (saved there by cmd 34); blocks the script
+ov00 021DB200 BoardCmdUpdate2C_WaitTextBoxAndBarsClosed  # ends once 0x0222E07C+4 bits 0 and 2 are both clear
+ov00 021DED4C Board_RequestState                # (state): board state +0x1C = state (applied by 021DEDA8); if +0x18 is 3/8/15/19: 0x022297D4+0x50 = 0, ov00_func_021E18E8
+ov00 021DBCF4 BoardCmdStart31_RequestBoardState # cmd 49: Board_RequestState(arg0), returns 0
+ov00 021DBD08 BoardCmdStart32_WaitBoardState    # cmd 50: BoardCmd_SetStateBits(cmd, 0, 2), returns 1
+ov00 021DAEE8 BoardCmdUpdate32_WaitBoardState   # ends when board state (0x02228CD8) +0x18 == arg0
+ov00 021DBE20 BoardCmdStart36_InvestInSquare    # cmd 54: +0xC4 = square arg0, +0xC0 = player of owner byte +0x1D, +0xC8 = amount arg1; returns 1
+ov00 021DAF08 BoardCmdUpdate36_InvestInSquare   # func_0203FBAC(sq, 1), Player_SubCash(owner, amount), Square_AddValue(sq, amount, 0); counter 0x1E; func_02039AA8 changed -> end, else func_0203FEB8(sq, 1) + counter 0x46
+arm9 020349CC Square_AddValue                   # (square, amount, flag): func_02034920 adds to value +0x14 (recalcs +0x18/+0x1C); district +0x30 and owner shop value += change; flag 0 restores +0x1C
+arm9 02039A74 Square_SetValue                   # +0x14 = value clamped to 10..0xFFFF
+arm9 020382CC Player_AddShopValue               # +0x194 += n, then Player_UpdateTotalAssets
+ov00 021DB008 BoardCmdUpdate39_CloseEtcItadakiPanelOnRequest  # once 0x0222E07C+4 bit 0x1000: clears 0x1000|0x800, EtcItadakiPanel_Close(0x0222C0E8), ends
+ov00 021DBFE0 BoardCmdStart3A_CloseEtcItadakiPanel  # cmd 58: if bit 0x800 is set, sets bit 0x1000; returns 0
+ov00 022028C0 EtcItadakiPanel_Close             # func_0204F378(panel), ov00_func_02202414 frees +0x74
+ov00 021DB048 BoardCmdUpdate3B_CloseEtcHaitouPanelOnRequest  # once bit 0x400: clears 0x400|0x200, EtcHaitouPanel_Close(0x0222C304), ends
+ov00 021DC0A0 BoardCmdStart3C_CloseEtcHaitouPanel   # cmd 60: if bit 0x200 is set, sets bit 0x400; returns 0
+ov00 02203AA0 EtcHaitouPanel_Close              # func_0204F378(panel), ov00_func_0220388C frees +0x104
+ov00 021DB1C0 BoardCmdUpdate42_CloseMiseAreaKabuPanelOnRequest  # once bit 0x10000: clears 0x10000|0x8000, MiseAreaKabuPanel_Close(0x0222C7FC), ends
+ov00 021DC278 BoardCmdStart43_CloseMiseAreaKabuPanel  # cmd 67: if bit 0x8000 is set, sets bit 0x10000; returns 0
+ov00 02205360 MiseAreaKabuPanel_Close           # func_0204F378(panel), +0x14 = 0, ov00_func_022050E0 frees +0xA0
+ov00 021F716C NotEnoughMoney_Begin              # (obj 0x0222B9B8, kind): unless +0x70: clears +0x14..; +0x14 kind, +0x18 current player; kind 0 -> Player_NotEnoughMoney(obj, 1), 1 -> (obj, 6)
+ov00 021F72FC NotEnoughMoney_Update             # per state +0x1C (0-9); state 9 clears +0x70 and returns 0, else returns 1
+ov00 021DC0C4 BoardCmdStart3D_RunNotEnoughMoney # cmd 61: NotEnoughMoney_Begin(0x0222B9B8, 0); sets 0x0222E07C+4 bit 0x2000; returns 1
+ov00 021DB088 BoardCmdUpdate3D_RunNotEnoughMoney  # ov00_func_021F7238 then NotEnoughMoney_Update (input 0x17 while bit 0x4000); when done clears 0x4000|0x2000
+ov00 021DC0F4 BoardCmdStart3E_ForceNotEnoughMoneyInput  # cmd 62: if bit 0x2000: sets bit 0x4000; returns 0
+ov00 021DB110 BoardCmdUpdate3E_WaitNotEnoughMoneyDone  # ends once bit 0x4000 is clear; unreachable since start 0x3E returns 0
+arm9 0203288C Pad_Update                        # (pad, step): keys = +0xC ? +0x10 : ~(0x04000130 | [0x027FFFA8]) & 0x2FFF; +0 held, +2 new, +4 repeat (+6 timer 16 then 4, +8 count)
+arm9 02032A2C Pad_DirToKeys                     # (dir 0-8) -> u16 from 0x020B4724: 0x40,0x50,0x10,0x90,0x80,0xA0,0x20,0x60,0
+ov00 021DC1D4 BoardCmdStart40_HoldDpad          # cmd 64: BoardCmd_SetStateBits(cmd, 0, 2), returns 1
+ov00 021DB130 BoardCmdUpdate40_HoldDpad         # current player: waits for +0x2C <= 0; then pad +0x10 = Pad_DirToKeys(arg0), Pad_Update(+0x14C, 2); > 0: clears, ends
+arm9 02059CF8 Camera_FollowObject               # (cam, obj): +0x7C = obj; goal x/z = obj +0x10/+0x18 - offset; clears +0x80, +0x9A
+arm9 02059DC0 Camera_SnapToGoal                 # target, distance and angles = goal +0x60..+0x72
+ov00 021DB6CC BoardCmdStart58_CameraFollowPlayer  # cmd 88: Camera_FollowObject(board camera, player arg0 + 4)
+ov00 021DB714 BoardCmdStart59_CameraSnapToGoal  # cmd 89: Camera_SnapToGoal(board camera)

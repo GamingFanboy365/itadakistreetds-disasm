@@ -53,10 +53,10 @@ ov01_func_021E237C: @ 0x021E237C
 	ldr r0, [r2, #0x38]
 	mov r2, #1
 	mov r3, #0xe
-	bl func_02055998
+	bl BuiltinWinFrame_Init
 	ldr r0, ov01_data_021E24F0
 	ldr r0, [r0, #0x38]
-	bl func_020559A8
+	bl BuiltinWinFrame_Load
 	mov r0, #0x12
 	str r0, [sp]
 	mov r2, #0x10
@@ -9623,12 +9623,12 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	cmp r0, #0
 	beq .L_021E9FE8
 	mov r0, r4
-	bl func_02054888
+	bl WifiData_ResetUserData
 	mov r0, r4
-	bl func_020543A8
+	bl WifiData_StartWriteUser
 .L_021E9FD8:
 	mov r0, r4
-	bl func_02054440
+	bl WifiData_PollWriteUser
 	cmp r0, #0
 	bne .L_021E9FD8
 .L_021E9FE8:
@@ -9956,12 +9956,12 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	bl func_0203215C
 	ldr r4, ov01_data_021EABBC
 	mov r0, r4
-	bl func_02054888
+	bl WifiData_ResetUserData
 	mov r0, r4
-	bl func_020543A8
+	bl WifiData_StartWriteUser
 .L_021EA4BC:
 	mov r0, r4
-	bl func_02054440
+	bl WifiData_PollWriteUser
 	cmp r0, #0
 	bne .L_021EA4BC
 	mov r0, #0x1c

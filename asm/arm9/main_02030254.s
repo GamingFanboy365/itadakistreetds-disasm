@@ -3330,8 +3330,8 @@ func_02032878: @ 0x02032878
 	strh r1, [r0]
 	bx lr
 
-	arm_func_start func_0203288C
-func_0203288C: @ 0x0203288C
+	arm_func_start Pad_Update
+Pad_Update: @ 0x0203288C
 	ldr r2, [r0, #0xc]
 	cmp r2, #0
 	ldrhne r3, [r0, #0x10]
@@ -3463,8 +3463,8 @@ func_02032974: @ 0x02032974
 	mov r0, #7
 	bx lr
 
-	arm_func_start func_02032A2C
-func_02032A2C: @ 0x02032A2C
+	arm_func_start Pad_DirToKeys
+Pad_DirToKeys: @ 0x02032A2C
 	stmdb sp!, {lr}
 	sub sp, sp, #0x14
 	ldr lr, data_02032A7C
@@ -4539,9 +4539,9 @@ func_02033738: @ 0x02033738
 	add r0, sp, #0x10
 	mov r2, r1
 	mov r3, #0
-	bl func_02055998
+	bl BuiltinWinFrame_Init
 	add r0, sp, #0x10
-	bl func_020559A8
+	bl BuiltinWinFrame_Load
 	mov r0, #0x16
 	str r0, [sp]
 	mov r0, #6
@@ -4561,7 +4561,7 @@ func_02033738: @ 0x02033738
 	add r0, sp, #0x10
 	mov r2, #0
 	mov r3, #0x16
-	bl func_02055A2C
+	bl BuiltinWinFrame_Draw
 	ldr r1, data_02033840
 	ldr r0, data_02033838
 	str r1, [sp]
@@ -4628,9 +4628,9 @@ func_02033850: @ 0x02033850
 	add r0, sp, #0x18
 	mov r2, r1
 	mov r3, #0
-	bl func_02055998
+	bl BuiltinWinFrame_Init
 	add r0, sp, #0x18
-	bl func_020559A8
+	bl BuiltinWinFrame_Load
 	mov r0, #0x16
 	str r0, [sp]
 	mov r0, #6
@@ -4655,7 +4655,7 @@ func_02033850: @ 0x02033850
 	add r0, sp, #0x18
 	mov r2, #0
 	mov r3, #0x16
-	bl func_02055A2C
+	bl BuiltinWinFrame_Draw
 	add r1, sp, #0x10
 	ldr r2, [r1, r4, lsl #2]
 	mov r1, #7
@@ -4958,7 +4958,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	bne .L_02033D50
 	ldr r0, data_02034074
 	mov r1, #2
-	bl func_0203288C
+	bl Pad_Update
 	ldr r0, data_02034078
 	mov r1, #2
 	bl func_02032B8C
@@ -5343,14 +5343,14 @@ func_020340CC: @ 0x020340CC
 	b .L_020342A8
 .L_02034190:
 	mov r0, r4
-	bl func_020542C8
+	bl WifiData_StartReadUser
 	cmp r0, #0
 	bne .L_020341A8
 	mov r0, #1
 	bl func_02033850
 .L_020341A8:
 	mov r0, r4
-	bl func_02054324
+	bl WifiData_PollReadUser
 	cmp r0, #0
 	bne .L_020341A8
 	ldr r5, data_020342F8
@@ -5365,14 +5365,14 @@ func_020340CC: @ 0x020340CC
 	ldr r1, data_020342F0
 	mov r0, r4
 	str r2, [r1, #0x118]
-	bl func_020544C4
+	bl WifiData_StartReadFriendList
 	cmp r0, #0
 	bne .L_020341F8
 	mov r0, #1
 	bl func_02033850
 .L_020341F8:
 	mov r0, r4
-	bl func_02054520
+	bl WifiData_PollReadFriendList
 	cmp r0, #0
 	bne .L_020341F8
 	ldr r0, [r5]
@@ -5386,14 +5386,14 @@ func_020340CC: @ 0x020340CC
 	ldr r1, data_020342F0
 	mov r0, r4
 	str r2, [r1, #0x11c]
-	bl func_020546DC
+	bl WifiData_StartReadFriendRecords
 	cmp r0, #0
 	bne .L_02034244
 	mov r0, #1
 	bl func_02033850
 .L_02034244:
 	mov r0, r4
-	bl func_02054738
+	bl WifiData_PollReadFriendRecords
 	cmp r0, #0
 	bne .L_02034244
 	ldr r0, [r5]
@@ -5505,7 +5505,7 @@ func_02034340: @ 0x02034340
 	bl func_02010264
 	ldr r0, data_02034428
 	mov r1, #2
-	bl func_0203288C
+	bl Pad_Update
 	b .L_02034418
 .L_02034394:
 	ldr r1, data_02034424
@@ -5544,7 +5544,7 @@ func_02034340: @ 0x02034340
 .L_0203440C:
 	ldr r0, data_02034428
 	mov r1, #2
-	bl func_0203288C
+	bl Pad_Update
 .L_02034418:
 	mov r0, #0
 	pop {r3, pc}
@@ -5811,8 +5811,8 @@ func_02034708: @ 0x02034708
 data_02034718: @ 0x02034718
 	.word 0x020B69F0
 
-	arm_func_start func_0203471C
-func_0203471C: @ 0x0203471C
+	arm_func_start Gfx_DrawBlackQuad
+Gfx_DrawBlackQuad: @ 0x0203471C
 	push {r4, lr}
 	cmp r1, #0
 	popeq {r4, pc}
@@ -5984,7 +5984,7 @@ func_02034920: @ 0x02034920
 	add r1, r6, r8
 	smulbb r4, r4, r2
 	ldr r5, [r3, #0x1a0]
-	bl func_02039A74
+	bl Square_SetValue
 	ldrb r0, [sb, #1]
 	ldrh r1, [r7, #0x14]
 	cmp r0, #0xc
@@ -6020,8 +6020,8 @@ func_02034920: @ 0x02034920
 data_020349C8: @ 0x020349C8
 	.word 0x021BA624
 
-	arm_func_start func_020349CC
-func_020349CC: @ 0x020349CC
+	arm_func_start Square_AddValue
+Square_AddValue: @ 0x020349CC
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	ldrb r5, [r4, #0x1c]
@@ -6054,7 +6054,7 @@ func_020349CC: @ 0x020349CC
 	mov r0, #0x2d8
 	mla r0, r2, r0, r3
 .L_02034A44:
-	bl func_020382CC
+	bl Player_AddShopValue
 	pop {r4, r5, r6, pc}
 	.global data_02034A4C
 data_02034A4C: @ 0x02034A4C
@@ -6261,7 +6261,7 @@ func_02034C88: @ 0x02034C88
 	mov r0, r8
 	mov r1, r4
 	str r2, [r5, #0x30]
-	bl func_02039A74
+	bl Square_SetValue
 	strh r4, [r8, #4]
 	strh r4, [r8, #0x16]
 	ldrb r2, [r8, #0xc]
@@ -6376,7 +6376,7 @@ func_02034DC0: @ 0x02034DC0
 	asr r6, r0, #0xc
 	add r0, sp, #0
 	mov r1, r6
-	bl func_02039A74
+	bl Square_SetValue
 	add r4, sp, #0
 .L_02034E6C:
 	mov r0, r7
@@ -6395,7 +6395,7 @@ func_02034DC0: @ 0x02034DC0
 	add r6, r6, #1
 	mov r0, r4
 	mov r1, r6
-	bl func_02039A74
+	bl Square_SetValue
 	b .L_02034E6C
 .L_02034EB4:
 	ldr r0, [sp, #0x18]
@@ -6404,7 +6404,7 @@ func_02034DC0: @ 0x02034DC0
 	sub r6, r6, #1
 	mov r0, r4
 	mov r1, r6
-	bl func_02039A74
+	bl Square_SetValue
 	b .L_02034E6C
 .L_02034ED4:
 	mov r0, r6

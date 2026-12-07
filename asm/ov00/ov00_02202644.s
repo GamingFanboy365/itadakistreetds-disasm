@@ -176,8 +176,8 @@ ov00_data_022028B8: @ 0x022028B8
 ov00_data_022028BC: @ 0x022028BC
 	.word 0x021A1190
 
-	arm_func_start ov00_func_022028C0
-ov00_func_022028C0: @ 0x022028C0
+	arm_func_start EtcItadakiPanel_Close
+EtcItadakiPanel_Close: @ 0x022028C0
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F378
@@ -758,7 +758,7 @@ ov00_func_02203094: @ 0x02203094
 	mov r4, r0
 	bl func_0204F378
 	ldr r0, ov00_data_022030B8
-	bl ov00_func_02205360
+	bl MiseAreaKabuPanel_Close
 	mov r0, #0
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
@@ -804,7 +804,7 @@ ov00_func_022030BC: @ 0x022030BC
 	bl func_0204F378
 .L_02203138:
 	ldr r0, ov00_data_022033F8
-	bl ov00_func_02205360
+	bl MiseAreaKabuPanel_Close
 	mov r0, r5
 	mov r1, #1
 	bl func_0204F33C
@@ -1490,8 +1490,8 @@ ov00_func_022039B8: @ 0x022039B8
 ov00_data_02203A9C: @ 0x02203A9C
 	.word 0x021A1402
 
-	arm_func_start ov00_func_02203AA0
-ov00_func_02203AA0: @ 0x02203AA0
+	arm_func_start EtcHaitouPanel_Close
+EtcHaitouPanel_Close: @ 0x02203AA0
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F378
@@ -3322,8 +3322,8 @@ ov00_func_022052A8: @ 0x022052A8
 ov00_data_0220535C: @ 0x0220535C
 	.word 0x021A1180
 
-	arm_func_start ov00_func_02205360
-ov00_func_02205360: @ 0x02205360
+	arm_func_start MiseAreaKabuPanel_Close
+MiseAreaKabuPanel_Close: @ 0x02205360
 	push {r4, lr}
 	mov r4, r0
 	bl func_0204F378
@@ -3904,9 +3904,9 @@ ov00_func_02205ACC: @ 0x02205ACC
 	mov r1, #1
 	mov r2, #0x300
 	mov r3, #0xd
-	bl func_02055998
+	bl BuiltinWinFrame_Init
 	add r0, r4, #0x2c
-	bl func_020559A8
+	bl BuiltinWinFrame_Load
 	mov r0, #0x18
 	str r0, [sp]
 	mov r2, #8
@@ -3978,7 +3978,7 @@ ov00_func_02205BF0: @ 0x02205BF0
 	add r0, r4, #0x2c
 	mov r2, #2
 	mov r3, #0x1a
-	bl func_02055A2C
+	bl BuiltinWinFrame_Draw
 	ldr ip, [r4, #0x1c]
 	mov r0, #1
 	mov r1, #0
@@ -8370,8 +8370,8 @@ BoardCmd_Update: @ 0x02209398
 ov00_data_022093C4: @ 0x022093C4
 	.word 0x02224920
 
-	arm_func_start ov00_func_022093C8
-ov00_func_022093C8: @ 0x022093C8
+	arm_func_start BoardCmd_CallHook58
+BoardCmd_CallHook58: @ 0x022093C8
 	push {r3, lr}
 	ldr r1, [r0, #0x58]
 	cmp r1, #0
@@ -8379,8 +8379,8 @@ ov00_func_022093C8: @ 0x022093C8
 	blx r1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_022093E0
-ov00_func_022093E0: @ 0x022093E0
+	arm_func_start BoardCmd_CallHook5C
+BoardCmd_CallHook5C: @ 0x022093E0
 	push {r3, lr}
 	ldr r1, [r0, #0x5c]
 	cmp r1, #0
@@ -8538,8 +8538,8 @@ ov00_data_022095AC: @ 0x022095AC
 ov00_data_022095B0: @ 0x022095B0
 	.word 0x02229030
 
-	arm_func_start ov00_func_022095B4
-ov00_func_022095B4: @ 0x022095B4
+	arm_func_start BoardBars_Open
+BoardBars_Open: @ 0x022095B4
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -8568,10 +8568,10 @@ ov00_data_02209608: @ 0x02209608
 	.word 0x0222E07C
 	.global ov00_data_0220960C
 ov00_data_0220960C: @ 0x0220960C
-	.word ov00_func_02209A4C
+	.word BoardBars_Draw
 
-	arm_func_start ov00_func_02209610
-ov00_func_02209610: @ 0x02209610
+	arm_func_start BoardBars_ClearFlag
+BoardBars_ClearFlag: @ 0x02209610
 	ldr r0, ov00_data_02209624
 	ldr r1, [r0, #4]
 	bic r1, r1, #4
@@ -8581,8 +8581,8 @@ ov00_func_02209610: @ 0x02209610
 ov00_data_02209624: @ 0x02209624
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_02209628
-ov00_func_02209628: @ 0x02209628
+	arm_func_start BoardBars_Update
+BoardBars_Update: @ 0x02209628
 	push {r3, lr}
 	ldr r1, ov00_data_02209714
 	ldrsh r2, [r1, #0xc]
@@ -8645,7 +8645,7 @@ ov00_func_02209628: @ 0x02209628
 	strh r1, [r0, #0xc]
 	b .L_0220970C
 .L_02209700:
-	bl ov00_func_02209610
+	bl BoardBars_ClearFlag
 	mov r0, #0
 	pop {r3, pc}
 .L_0220970C:
@@ -8921,8 +8921,8 @@ ov00_data_02209A44: @ 0x02209A44
 ov00_data_02209A48: @ 0x02209A48
 	.word 0x021BA080
 
-	arm_func_start ov00_func_02209A4C
-ov00_func_02209A4C: @ 0x02209A4C
+	arm_func_start BoardBars_Draw
+BoardBars_Draw: @ 0x02209A4C
 	push {r4, lr}
 	sub sp, sp, #0x48
 	ldr r4, ov00_data_02209B40
@@ -8974,14 +8974,14 @@ ov00_func_02209A4C: @ 0x02209A4C
 	mov r1, r4
 	str r3, [sp, #8]
 	str r2, [sp, #4]
-	bl func_0203471C
+	bl Gfx_DrawBlackQuad
 	ldr r1, ov00_data_02209B50
 	add r0, sp, #0
 	ldrsh r2, [r1, #0x10]
 	mov r1, r4
 	lsl r2, r2, #0xc
 	str r2, [sp, #4]
-	bl func_0203471C
+	bl Gfx_DrawBlackQuad
 	add sp, sp, #0x48
 	pop {r4, pc}
 	.global ov00_data_02209B40

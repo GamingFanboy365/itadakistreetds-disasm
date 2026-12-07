@@ -1061,7 +1061,7 @@ ov00_func_021E2DCC: @ 0x021E2DCC
 	ldr r0, ov00_data_021E3134
 	bl ov00_func_021CA5D0
 	mov r0, #3
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021E3124
 .L_021E3094:
 	mov r0, r5
@@ -1162,7 +1162,7 @@ ov00_func_021E316C: @ 0x021E316C
 	ldr r0, ov00_data_021E319C
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	pop {r4, pc}
 	.global ov00_data_021E319C
 ov00_data_021E319C: @ 0x021E319C
@@ -1938,13 +1938,13 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	cmp r6, #5
 	beq .L_021E3B74
 	ldr r0, ov00_data_021E41B0
-	bl ov00_func_022028C0
+	bl EtcItadakiPanel_Close
 	b .L_021E3B74
 .L_021E3B40:
 	ldr r0, ov00_data_021E41B4
-	bl ov00_func_02203AA0
+	bl EtcHaitouPanel_Close
 	ldr r0, ov00_data_021E41B0
-	bl ov00_func_022028C0
+	bl EtcItadakiPanel_Close
 	b .L_021E3B74
 .L_021E3B54:
 	mov r0, #1
@@ -2260,14 +2260,14 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldr r0, ov00_data_021E41CC
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	b .L_021E41A4
 .L_021E3F58:
 	ldr r1, [r7, #0x10]
 	ldr r0, ov00_data_021E41CC
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, ov00_data_021E41EC
 	mov r1, #2
 	ldr r0, [r0, #0x3c]
@@ -3098,7 +3098,7 @@ ov00_func_021E482C: @ 0x021E482C
 	ldr r0, ov00_data_021E4AA4
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, [r4, #4]
 	add r0, r0, #1
 	str r0, [r4, #4]
@@ -3148,7 +3148,7 @@ ov00_func_021E482C: @ 0x021E482C
 	ldr r0, ov00_data_021E4AA4
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, [r4, #4]
 	add r0, r0, #1
 	str r0, [r4, #4]
@@ -4258,7 +4258,7 @@ ov00_func_021E56E8: @ 0x021E56E8
 	mov r1, #9
 	bl Bank_OfferStockPurchase
 	mov r0, #0x27
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021E57E4
 .L_021E57A8:
 	ldr r0, ov00_data_021E57EC
@@ -4301,7 +4301,7 @@ Bank_OfferStockPurchase: @ 0x021E57F0
 	b .L_021E5828
 .L_021E5820:
 	ldr r0, ov00_data_021E5A1C
-	bl ov00_func_022028C0
+	bl EtcItadakiPanel_Close
 .L_021E5828:
 	mov sl, #0
 	ldr r7, ov00_data_021E5A20
@@ -5195,7 +5195,7 @@ ov00_func_021E62D0: @ 0x021E62D0
 	ldr r2, [r2, #0x118]
 	str r2, [r4, #8]
 	str r3, [r4, #4]
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r0, r4
 	bl ov00_func_021E6B3C
 	ldr r0, ov00_data_021E6368
@@ -5585,7 +5585,7 @@ ov00_func_021E6810: @ 0x021E6810
 	mov r4, r0
 	ldr r0, ov00_data_021E6834
 	mov r1, #0
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r0, r4
 	mov r1, #1
 	bl ov00_func_021E677C
@@ -6356,7 +6356,7 @@ ov00_func_021E6F84: @ 0x021E6F84
 	mov r2, #1
 	bl Camera_SetGoal
 	ldr r0, ov00_data_021E710C
-	bl func_02059DC0
+	bl Camera_SnapToGoal
 	pop {r4, pc}
 	.global ov00_data_021E710C
 ov00_data_021E710C: @ 0x021E710C

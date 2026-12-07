@@ -148,28 +148,28 @@
 	.type func_0204EEE8, %function
 	.set SpritePool_Alloc, 0x0204F298
 	.type SpritePool_Alloc, %function
-	.set func_020549C4, 0x020549C4
-	.type func_020549C4, %function
-	.set func_02054AE8, 0x02054AE8
-	.type func_02054AE8, %function
-	.set func_02054B58, 0x02054B58
-	.type func_02054B58, %function
-	.set func_02054B88, 0x02054B88
-	.type func_02054B88, %function
-	.set func_02055250, 0x02055250
-	.type func_02055250, %function
-	.set func_02055400, 0x02055400
-	.type func_02055400, %function
-	.set func_020555B0, 0x020555B0
-	.type func_020555B0, %function
-	.set func_0205564C, 0x0205564C
-	.type func_0205564C, %function
-	.set func_02055700, 0x02055700
-	.type func_02055700, %function
-	.set func_020558A4, 0x020558A4
-	.type func_020558A4, %function
-	.set func_020558F8, 0x020558F8
-	.type func_020558F8, %function
+	.set CasinoWin_Init, 0x020549C4
+	.type CasinoWin_Init, %function
+	.set CasinoWin_Update, 0x02054AE8
+	.type CasinoWin_Update, %function
+	.set CasinoWin_Close, 0x02054B58
+	.type CasinoWin_Close, %function
+	.set CasinoWin_SetChoice, 0x02054B88
+	.type CasinoWin_SetChoice, %function
+	.set CasinoWin_ShowMsgSized, 0x02055250
+	.type CasinoWin_ShowMsgSized, %function
+	.set CasinoWin_ShowChoiceMsgSized, 0x02055400
+	.type CasinoWin_ShowChoiceMsgSized, %function
+	.set CasinoWin_ReadChoiceKeys, 0x020555B0
+	.type CasinoWin_ReadChoiceKeys, %function
+	.set CasinoWin_HandleChoiceCmd, 0x0205564C
+	.type CasinoWin_HandleChoiceCmd, %function
+	.set CasinoWin_ShowOneButtonMsgSized, 0x02055700
+	.type CasinoWin_ShowOneButtonMsgSized, %function
+	.set CasinoWin_ReadOneButtonKeys, 0x020558A4
+	.type CasinoWin_ReadOneButtonKeys, %function
+	.set CasinoWin_HandleOneButtonCmd, 0x020558F8
+	.type CasinoWin_HandleOneButtonCmd, %function
 	.set func_0205C9B8, 0x0205C9B8
 	.type func_0205C9B8, %function
 	.set func_0205C9F0, 0x0205C9F0

@@ -4992,9 +4992,9 @@ ov01_func_021EE9C8: @ 0x021EE9C8
 	mov r1, #1
 	mov r2, #0x300
 	mov r3, #0xd
-	bl func_02055998
+	bl BuiltinWinFrame_Init
 	ldr r0, ov01_data_021EF0EC
-	bl func_020559A8
+	bl BuiltinWinFrame_Load
 	add sp, sp, #0x28
 	pop {r3, r4, r5, pc}
 	.global ov01_data_021EF0A8
@@ -5688,7 +5688,7 @@ ov01_func_021EF814: @ 0x021EF814
 	mov r2, #2
 	mov r3, #0x1a
 	str ip, [sp]
-	bl func_02055A2C
+	bl BuiltinWinFrame_Draw
 	ldr r0, ov01_data_021EF994
 	bl func_02051B38
 .L_021EF950:
@@ -8726,7 +8726,7 @@ Park_SayQuitting: @ 0x021F216C
 	bl func_02032848
 	mov r0, sb
 	mov r1, r6
-	bl func_0203288C
+	bl Pad_Update
 	str r5, [sl, #0x9c]
 	strh r4, [sl, #0xa0]
 	ldrsh r0, [r7, #0x68]
@@ -8796,7 +8796,7 @@ Park_SayQuitting: @ 0x021F216C
 	bl func_02032848
 	mov r0, sb
 	mov r1, r6
-	bl func_0203288C
+	bl Pad_Update
 	str r5, [sl, #0x9c]
 	strh r4, [sl, #0xa0]
 	ldrsh r0, [r7, #0x68]

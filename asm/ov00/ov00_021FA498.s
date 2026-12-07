@@ -280,7 +280,7 @@ ov00_func_021FA804: @ 0x021FA804
 	mov r2, #0x38
 	mla r4, r3, r2, r4
 	mov r2, #0
-	bl func_020349CC
+	bl Square_AddValue
 	ldr r0, [r6, #0x20]
 	mov r1, r5
 	bl Player_SubCash
@@ -419,7 +419,7 @@ ov00_func_021FA8DC: @ 0x021FA8DC
 	bl func_0204F378
 	ldr r0, ov00_data_021FAA38
 	mov r1, #1
-	bl ov00_func_021F716C
+	bl NotEnoughMoney_Begin
 	ldrsh r0, [r4, #0x1c]
 	add r0, r0, #1
 	strh r0, [r4, #0x1c]
@@ -427,7 +427,7 @@ ov00_func_021FA8DC: @ 0x021FA8DC
 .L_021FAA00:
 	ldr r2, [r2]
 	ldr r0, ov00_data_021FAA38
-	bl ov00_func_021F72FC
+	bl NotEnoughMoney_Update
 	cmp r0, #0
 	popne {r4, pc}
 	ldrsh r0, [r4, #0x1c]
@@ -2436,7 +2436,7 @@ ov00_func_021FC27C: @ 0x021FC27C
 	bl ov00_func_021E0054
 	ldr r0, ov00_data_021FC34C
 	mov r1, #0
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r0, #1
 	bl ov00_func_021D944C
 	ldr r0, ov00_data_021FC350
@@ -6068,9 +6068,9 @@ ov00_func_021FF048: @ 0x021FF048
 	add r0, r4, #0x4c
 	mov r1, #3
 	mov r2, #1
-	bl func_02055924
+	bl WinFrame_Init
 	add r0, r4, #0x4c
-	bl func_0205592C
+	bl WinFrame_LoadTiles
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021FF07C
@@ -6324,7 +6324,7 @@ ov00_func_021FF3B4: @ 0x021FF3B4
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0x14]
 	ldr r3, [r4, #0x18]
-	bl func_02055954
+	bl WinFrame_Draw
 	ldr r1, [r4, #8]
 	ldr r0, [r4, #0x2c]
 	ldr r2, [r4, #0x14]

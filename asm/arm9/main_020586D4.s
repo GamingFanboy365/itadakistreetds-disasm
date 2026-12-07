@@ -181,10 +181,10 @@ func_02058908: @ 0x02058908
 	popeq {r3, r4, r5, pc}
 	ldr r4, data_0205894C
 	mov r0, r4
-	bl func_02054580
+	bl WifiData_StartWriteFriendList
 .L_0205892C:
 	mov r0, r4
-	bl func_02054630
+	bl WifiData_PollWriteFriendList
 	cmp r0, #0
 	bne .L_0205892C
 	add r0, r5, #0x1000
@@ -1687,8 +1687,8 @@ Camera_SetGoalXZ: @ 0x02059CCC
 	strh r3, [r0, #0x9a]
 	bx lr
 
-	arm_func_start func_02059CF8
-func_02059CF8: @ 0x02059CF8
+	arm_func_start Camera_FollowObject
+Camera_FollowObject: @ 0x02059CF8
 	str r1, [r0, #0x7c]
 	cmp r1, #0
 	bxeq lr
@@ -1751,8 +1751,8 @@ func_02059DA0: @ 0x02059DA0
 	str r0, [r4, #0x14]
 	pop {r4, pc}
 
-	arm_func_start func_02059DC0
-func_02059DC0: @ 0x02059DC0
+	arm_func_start Camera_SnapToGoal
+Camera_SnapToGoal: @ 0x02059DC0
 	ldr r1, [r0, #0x60]
 	str r1, [r0, #0xc]
 	ldr r1, [r0, #0x64]

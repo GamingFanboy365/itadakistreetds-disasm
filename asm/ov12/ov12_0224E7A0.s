@@ -673,7 +673,7 @@ ov12_func_0224EDD8: @ 0x0224EDD8
 	ldr r0, ov12_data_0224F14C
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, [r4, #0x4fc]
 	bl func_0203F8F8
 	mov r0, #0xb

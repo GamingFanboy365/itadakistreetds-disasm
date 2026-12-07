@@ -967,7 +967,7 @@ func_02000C30: @ 0x02000C30
 	mov r1, #2
 	orr r2, r2, #0x10000
 	str r2, [r3]
-	bl func_0203288C
+	bl Pad_Update
 	ldr r0, data_02000E40
 	mov r1, #2
 	bl func_02032B8C
@@ -985,7 +985,7 @@ func_02000C30: @ 0x02000C30
 	bne .L_02000DE4
 	mov r0, sl
 	mov r1, sb
-	bl func_0203288C
+	bl Pad_Update
 	mov r0, r8
 	mov r1, r7
 	bl func_02032B8C

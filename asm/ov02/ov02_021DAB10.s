@@ -1623,7 +1623,7 @@ ov02_func_021DBF6C: @ 0x021DBF6C
 	add r2, sp, #0
 	mov r0, r7
 	add r1, sl, #0x28
-	bl func_02054198
+	bl WifiData_FindSlotForEntry
 	cmp r0, #1
 	bne .L_021DC0C0
 	ldr r1, ov02_data_021DC0D8
@@ -4194,7 +4194,7 @@ ov02_func_021DE1E0: @ 0x021DE1E0
 	mov r2, #2
 	ldr r0, ov02_data_021DE32C
 	strh r2, [r1, #0x74]
-	bl func_020543A8
+	bl WifiData_StartWriteUser
 	b .L_021DE318
 .L_021DE284:
 	mov r0, r4
@@ -4203,30 +4203,30 @@ ov02_func_021DE1E0: @ 0x021DE1E0
 .L_021DE290:
 	ldr r5, ov02_data_021DE32C
 	mov r0, r5
-	bl func_02054440
+	bl WifiData_PollWriteUser
 	cmp r0, #0
 	bne .L_021DE318
 	ldr r1, ov02_data_021DE320
 	mov r2, #3
 	mov r0, r5
 	strh r2, [r1, #0x74]
-	bl func_02054580
+	bl WifiData_StartWriteFriendList
 	b .L_021DE318
 .L_021DE2BC:
 	ldr r5, ov02_data_021DE32C
 	mov r0, r5
-	bl func_02054630
+	bl WifiData_PollWriteFriendList
 	cmp r0, #0
 	bne .L_021DE318
 	ldr r1, ov02_data_021DE320
 	mov r2, #4
 	mov r0, r5
 	strh r2, [r1, #0x74]
-	bl func_02054798
+	bl WifiData_StartWriteFriendRecords
 	b .L_021DE318
 .L_021DE2E8:
 	ldr r0, ov02_data_021DE32C
-	bl func_02054814
+	bl WifiData_PollWriteFriendRecords
 	cmp r0, #0
 	bne .L_021DE318
 	ldr r1, ov02_data_021DE320

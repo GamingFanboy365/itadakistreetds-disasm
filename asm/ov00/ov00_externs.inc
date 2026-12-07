@@ -332,12 +332,12 @@
 	.type File_LoadToMax, %function
 	.set File_LoadRangeTo, 0x020327A4
 	.type File_LoadRangeTo, %function
-	.set func_0203288C, 0x0203288C
-	.type func_0203288C, %function
+	.set Pad_Update, 0x0203288C
+	.type Pad_Update, %function
 	.set func_02032974, 0x02032974
 	.type func_02032974, %function
-	.set func_02032A2C, 0x02032A2C
-	.type func_02032A2C, %function
+	.set Pad_DirToKeys, 0x02032A2C
+	.type Pad_DirToKeys, %function
 	.set func_02032A80, 0x02032A80
 	.type func_02032A80, %function
 	.set func_02032ACC, 0x02032ACC
@@ -380,14 +380,14 @@
 	.type func_020346A0, %function
 	.set func_02034708, 0x02034708
 	.type func_02034708, %function
-	.set func_0203471C, 0x0203471C
-	.type func_0203471C, %function
+	.set Gfx_DrawBlackQuad, 0x0203471C
+	.type Gfx_DrawBlackQuad, %function
 	.set func_020347A8, 0x020347A8
 	.type func_020347A8, %function
 	.set func_02034920, 0x02034920
 	.type func_02034920, %function
-	.set func_020349CC, 0x020349CC
-	.type func_020349CC, %function
+	.set Square_AddValue, 0x020349CC
+	.type Square_AddValue, %function
 	.set func_02034A58, 0x02034A58
 	.type func_02034A58, %function
 	.set Square_SetOwner, 0x02034B18
@@ -924,18 +924,18 @@
 	.type func_02053A08, %function
 	.set func_02053C1C, 0x02053C1C
 	.type func_02053C1C, %function
-	.set func_02055924, 0x02055924
-	.type func_02055924, %function
-	.set func_0205592C, 0x0205592C
-	.type func_0205592C, %function
-	.set func_02055954, 0x02055954
-	.type func_02055954, %function
-	.set func_02055998, 0x02055998
-	.type func_02055998, %function
-	.set func_020559A8, 0x020559A8
-	.type func_020559A8, %function
-	.set func_02055A2C, 0x02055A2C
-	.type func_02055A2C, %function
+	.set WinFrame_Init, 0x02055924
+	.type WinFrame_Init, %function
+	.set WinFrame_LoadTiles, 0x0205592C
+	.type WinFrame_LoadTiles, %function
+	.set WinFrame_Draw, 0x02055954
+	.type WinFrame_Draw, %function
+	.set BuiltinWinFrame_Init, 0x02055998
+	.type BuiltinWinFrame_Init, %function
+	.set BuiltinWinFrame_Load, 0x020559A8
+	.type BuiltinWinFrame_Load, %function
+	.set BuiltinWinFrame_Draw, 0x02055A2C
+	.type BuiltinWinFrame_Draw, %function
 	.set func_020591D8, 0x020591D8
 	.type func_020591D8, %function
 	.set func_020593F0, 0x020593F0
@@ -968,16 +968,16 @@
 	.type Camera_SetGoalY, %function
 	.set Camera_SetGoalXZ, 0x02059CCC
 	.type Camera_SetGoalXZ, %function
-	.set func_02059CF8, 0x02059CF8
-	.type func_02059CF8, %function
+	.set Camera_FollowObject, 0x02059CF8
+	.type Camera_FollowObject, %function
 	.set Camera_LookAtSquare, 0x02059D34
 	.type Camera_LookAtSquare, %function
 	.set Camera_LookAtDistrict, 0x02059D50
 	.type Camera_LookAtDistrict, %function
 	.set func_02059DA0, 0x02059DA0
 	.type func_02059DA0, %function
-	.set func_02059DC0, 0x02059DC0
-	.type func_02059DC0, %function
+	.set Camera_SnapToGoal, 0x02059DC0
+	.type Camera_SnapToGoal, %function
 	.set func_02059DF4, 0x02059DF4
 	.type func_02059DF4, %function
 	.set func_0205B63C, 0x0205B63C

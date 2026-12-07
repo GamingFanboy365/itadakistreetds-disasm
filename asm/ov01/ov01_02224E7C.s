@@ -1854,10 +1854,10 @@ Park_AskPlayerName: @ 0x02226424
 	str r0, [r6, #0xe8]
 .L_022266B0:
 	mov r0, sb
-	bl func_020544C4
+	bl WifiData_StartReadFriendList
 .L_022266B8:
 	mov r0, sb
-	bl func_02054520
+	bl WifiData_PollReadFriendList
 	cmp r0, #0
 	bne .L_022266B8
 	ldr r0, ov01_data_02226B6C
@@ -1866,10 +1866,10 @@ Park_AskPlayerName: @ 0x02226424
 	moveq r0, #4
 	streq r0, [r6, #0xe8]
 	mov r0, sb
-	bl func_020546DC
+	bl WifiData_StartReadFriendRecords
 .L_022266E4:
 	mov r0, sb
-	bl func_02054738
+	bl WifiData_PollReadFriendRecords
 	cmp r0, #0
 	bne .L_022266E4
 	ldr r0, ov01_data_02226B6C
@@ -1939,10 +1939,10 @@ Park_AskPlayerName: @ 0x02226424
 	bne .L_0222683C
 	mov r0, sb
 	strh r7, [r5, #8]
-	bl func_020542C8
+	bl WifiData_StartReadUser
 .L_022267F0:
 	mov r0, sb
-	bl func_02054324
+	bl WifiData_PollReadUser
 	cmp r0, #0
 	bne .L_022267F0
 	ldr r0, ov01_data_02226B6C
@@ -1957,7 +1957,7 @@ Park_AskPlayerName: @ 0x02226424
 	cmp r0, #0
 	beq .L_0222683C
 	mov r0, sb
-	bl func_02054028
+	bl WifiData_GetOwnFriendCode
 	str r0, [r8, #0xec]
 	str r1, [r8, #0xf0]
 .L_0222683C:
@@ -3696,14 +3696,14 @@ ov01_data_02227C10: @ 0x02227C10
 	b .L_022280B4
 .L_02227F34:
 	mov r0, r4
-	bl func_020542C8
+	bl WifiData_StartReadUser
 	cmp r0, #0
 	bne .L_02227F4C
 	mov r0, #1
 	bl func_02033850
 .L_02227F4C:
 	mov r0, r4
-	bl func_02054324
+	bl WifiData_PollReadUser
 	cmp r0, #0
 	bne .L_02227F4C
 	ldr r5, ov01_data_02228364
@@ -3718,14 +3718,14 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r1, ov01_data_02227BA8
 	mov r0, r4
 	str r2, [r1, #0x118]
-	bl func_020544C4
+	bl WifiData_StartReadFriendList
 	cmp r0, #0
 	bne .L_02227F9C
 	mov r0, #1
 	bl func_02033850
 .L_02227F9C:
 	mov r0, r4
-	bl func_02054520
+	bl WifiData_PollReadFriendList
 	cmp r0, #0
 	bne .L_02227F9C
 	ldr r0, [r5]
@@ -3739,14 +3739,14 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r1, ov01_data_02227BA8
 	mov r0, r4
 	str r2, [r1, #0x11c]
-	bl func_020546DC
+	bl WifiData_StartReadFriendRecords
 	cmp r0, #0
 	bne .L_02227FE8
 	mov r0, #1
 	bl func_02033850
 .L_02227FE8:
 	mov r0, r4
-	bl func_02054738
+	bl WifiData_PollReadFriendRecords
 	cmp r0, #0
 	bne .L_02227FE8
 	ldr r0, [r5]
@@ -8623,7 +8623,7 @@ ov01_func_0222BDD0: @ 0x0222BDD0
 	cmp r0, #0
 	beq .L_0222C13C
 	mov r0, r4
-	bl func_02054888
+	bl WifiData_ResetUserData
 	ldr r0, ov01_data_0222C278
 	mov r1, #0
 	str r1, [r0, #0x118]
@@ -8671,7 +8671,7 @@ ov01_func_0222BDD0: @ 0x0222BDD0
 	mov r2, #3
 	ldr r0, ov01_data_0222C2AC
 	strh r2, [r1, #0x78]
-	bl func_020543A8
+	bl WifiData_StartWriteUser
 	b .L_0222C268
 .L_0222C1D0:
 	mov r0, #0
@@ -8680,30 +8680,30 @@ ov01_func_0222BDD0: @ 0x0222BDD0
 .L_0222C1DC:
 	ldr r4, ov01_data_0222C2AC
 	mov r0, r4
-	bl func_02054440
+	bl WifiData_PollWriteUser
 	cmp r0, #0
 	bne .L_0222C268
 	ldr r1, ov01_data_0222C274
 	mov r2, #4
 	mov r0, r4
 	strh r2, [r1, #0x78]
-	bl func_02054580
+	bl WifiData_StartWriteFriendList
 	b .L_0222C268
 .L_0222C208:
 	ldr r4, ov01_data_0222C2AC
 	mov r0, r4
-	bl func_02054630
+	bl WifiData_PollWriteFriendList
 	cmp r0, #0
 	bne .L_0222C268
 	ldr r1, ov01_data_0222C274
 	mov r2, #5
 	mov r0, r4
 	strh r2, [r1, #0x78]
-	bl func_02054798
+	bl WifiData_StartWriteFriendRecords
 	b .L_0222C268
 .L_0222C234:
 	ldr r0, ov01_data_0222C2AC
-	bl func_02054814
+	bl WifiData_PollWriteFriendRecords
 	cmp r0, #0
 	bne .L_0222C268
 	ldr r0, ov01_data_0222C274

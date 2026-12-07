@@ -318,8 +318,8 @@
 	.type File_LoadRangeTo, %function
 	.set func_02032848, 0x02032848
 	.type func_02032848, %function
-	.set func_0203288C, 0x0203288C
-	.type func_0203288C, %function
+	.set Pad_Update, 0x0203288C
+	.type Pad_Update, %function
 	.set func_02032B4C, 0x02032B4C
 	.type func_02032B4C, %function
 	.set func_02032CE8, 0x02032CE8
@@ -578,50 +578,50 @@
 	.type func_02053FA8, %function
 	.set func_02053FD4, 0x02053FD4
 	.type func_02053FD4, %function
-	.set func_02054028, 0x02054028
-	.type func_02054028, %function
-	.set func_02054038, 0x02054038
-	.type func_02054038, %function
-	.set func_020540E0, 0x020540E0
-	.type func_020540E0, %function
-	.set func_020540F8, 0x020540F8
-	.type func_020540F8, %function
-	.set func_02054198, 0x02054198
-	.type func_02054198, %function
-	.set func_020542C8, 0x020542C8
-	.type func_020542C8, %function
-	.set func_02054324, 0x02054324
-	.type func_02054324, %function
-	.set func_020543A8, 0x020543A8
-	.type func_020543A8, %function
-	.set func_02054440, 0x02054440
-	.type func_02054440, %function
-	.set func_020544C4, 0x020544C4
-	.type func_020544C4, %function
-	.set func_02054520, 0x02054520
-	.type func_02054520, %function
-	.set func_02054580, 0x02054580
-	.type func_02054580, %function
-	.set func_02054630, 0x02054630
-	.type func_02054630, %function
-	.set func_020546DC, 0x020546DC
-	.type func_020546DC, %function
-	.set func_02054738, 0x02054738
-	.type func_02054738, %function
-	.set func_02054798, 0x02054798
-	.type func_02054798, %function
-	.set func_02054814, 0x02054814
-	.type func_02054814, %function
-	.set func_02054888, 0x02054888
-	.type func_02054888, %function
+	.set WifiData_GetOwnFriendCode, 0x02054028
+	.type WifiData_GetOwnFriendCode, %function
+	.set WifiData_AddFriendCode, 0x02054038
+	.type WifiData_AddFriendCode, %function
+	.set WifiData_SetFriendEntry, 0x020540E0
+	.type WifiData_SetFriendEntry, %function
+	.set WifiData_CheckFriendCode, 0x020540F8
+	.type WifiData_CheckFriendCode, %function
+	.set WifiData_FindSlotForEntry, 0x02054198
+	.type WifiData_FindSlotForEntry, %function
+	.set WifiData_StartReadUser, 0x020542C8
+	.type WifiData_StartReadUser, %function
+	.set WifiData_PollReadUser, 0x02054324
+	.type WifiData_PollReadUser, %function
+	.set WifiData_StartWriteUser, 0x020543A8
+	.type WifiData_StartWriteUser, %function
+	.set WifiData_PollWriteUser, 0x02054440
+	.type WifiData_PollWriteUser, %function
+	.set WifiData_StartReadFriendList, 0x020544C4
+	.type WifiData_StartReadFriendList, %function
+	.set WifiData_PollReadFriendList, 0x02054520
+	.type WifiData_PollReadFriendList, %function
+	.set WifiData_StartWriteFriendList, 0x02054580
+	.type WifiData_StartWriteFriendList, %function
+	.set WifiData_PollWriteFriendList, 0x02054630
+	.type WifiData_PollWriteFriendList, %function
+	.set WifiData_StartReadFriendRecords, 0x020546DC
+	.type WifiData_StartReadFriendRecords, %function
+	.set WifiData_PollReadFriendRecords, 0x02054738
+	.type WifiData_PollReadFriendRecords, %function
+	.set WifiData_StartWriteFriendRecords, 0x02054798
+	.type WifiData_StartWriteFriendRecords, %function
+	.set WifiData_PollWriteFriendRecords, 0x02054814
+	.type WifiData_PollWriteFriendRecords, %function
+	.set WifiData_ResetUserData, 0x02054888
+	.type WifiData_ResetUserData, %function
 	.set func_020548A0, 0x020548A0
 	.type func_020548A0, %function
-	.set func_02055998, 0x02055998
-	.type func_02055998, %function
-	.set func_020559A8, 0x020559A8
-	.type func_020559A8, %function
-	.set func_02055A2C, 0x02055A2C
-	.type func_02055A2C, %function
+	.set BuiltinWinFrame_Init, 0x02055998
+	.type BuiltinWinFrame_Init, %function
+	.set BuiltinWinFrame_Load, 0x020559A8
+	.type BuiltinWinFrame_Load, %function
+	.set BuiltinWinFrame_Draw, 0x02055A2C
+	.type BuiltinWinFrame_Draw, %function
 	.set func_02055E48, 0x02055E48
 	.type func_02055E48, %function
 	.set func_02055F50, 0x02055F50

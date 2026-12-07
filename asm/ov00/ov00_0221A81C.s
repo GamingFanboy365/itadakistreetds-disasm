@@ -8497,7 +8497,7 @@ ov00_func_02221930: @ 0x02221930
 	ldrsh r0, [r0, #0xbe]
 	bl func_020395E0
 	str r0, [r5, #0x10]
-	bl func_02032A2C
+	bl Pad_DirToKeys
 	add r2, r6, #0x124
 	mov r1, r0
 	add r0, r2, #0x400

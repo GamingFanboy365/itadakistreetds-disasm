@@ -128,7 +128,7 @@ SceneCasino3_Init: @ 0x02251154
 	str r2, [sp, #4]
 	add r2, r1, #0x2f8
 	rsb r3, r1, #0x108
-	bl func_020549C4
+	bl CasinoWin_Init
 	ldr r0, ov23_data_02251440
 	mov r1, #1
 	mov r2, #0x800
@@ -834,7 +834,7 @@ SceneCasino3_Update: @ 0x02251974
 	str r2, [sp, #0xc]
 	ldr r2, [ip, #0x38]
 	ldr r2, [r2, #0x188]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	ldr r0, ov23_data_02252010
 	mov r1, #0x5a
 	ldr r0, [r0]
@@ -852,7 +852,7 @@ SceneCasino3_Update: @ 0x02251974
 	cmp r0, #0
 	beq .L_02251EF8
 	ldr r0, ov23_data_02252020
-	bl func_02054B58
+	bl CasinoWin_Close
 	mov r0, r4
 	bl ov23_func_02252040
 	ldr r1, ov23_data_02252010
@@ -920,7 +920,7 @@ SceneCasino3_Update: @ 0x02251974
 	strgt r0, [r1, #4]
 	bgt .L_02251EF8
 	ldr r0, ov23_data_02252020
-	bl func_02054B58
+	bl CasinoWin_Close
 	ldr r0, ov23_data_02252010
 	mov r3, #0x10
 	ldr r2, [r0]
@@ -1009,7 +1009,7 @@ SceneCasino3_Update: @ 0x02251974
 	ldr r2, [r1, #0x38]
 	mov r1, #0xe
 	ldr r2, [r2, #0x188]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	ldr r0, ov23_data_02252010
 	mov r1, #9
 	ldr r0, [r0]
@@ -1021,7 +1021,7 @@ SceneCasino3_Update: @ 0x02251974
 	cmp r0, #0
 	beq .L_02251EF8
 	ldr r0, ov23_data_02252020
-	bl func_02054B58
+	bl CasinoWin_Close
 	ldr r0, ov23_data_02252010
 	mov r1, #0xa
 	ldr r0, [r0]
@@ -1033,7 +1033,7 @@ SceneCasino3_Update: @ 0x02251974
 	cmp r0, #0
 	beq .L_02251EF8
 	ldr r0, ov23_data_02252020
-	bl func_02054B58
+	bl CasinoWin_Close
 	ldr r0, ov23_data_02252010
 	ldr r0, [r0]
 	ldr r0, [r0, #0x34]
@@ -1113,7 +1113,7 @@ SceneCasino3_Update: @ 0x02251974
 	mov r3, #0x18
 	bl BgMap_CopyRect
 	ldr r0, ov23_data_02252020
-	bl func_02054AE8
+	bl CasinoWin_Update
 	ldr r0, ov23_data_02252010
 	ldr r1, [r0]
 	ldr r0, [r1]
@@ -1184,7 +1184,7 @@ ov23_func_02252040: @ 0x02252040
 	str r2, [sp, #8]
 	ldr r2, [r3, #0x188]
 	mov r3, #0
-	bl func_020551D0
+	bl CasinoWin_ShowMsg
 	ldr r0, ov23_data_022520A8
 	mov r3, #0
 	ldr r2, [r0]
@@ -1531,7 +1531,7 @@ ov23_func_02252400: @ 0x02252400
 	ldr r0, ov23_data_02252524
 	mov r1, #0x12
 	mov r3, #0
-	bl func_020551D0
+	bl CasinoWin_ShowMsg
 	mov r0, #0x8f
 	bl func_0203215C
 	ldr r0, ov23_data_0225251C
@@ -1668,7 +1668,7 @@ ov23_func_02252530: @ 0x02252530
 	mov r1, #0x12
 	str r2, [sp, #8]
 	ldr r2, [r4, #0x188]
-	bl func_020551D0
+	bl CasinoWin_ShowMsg
 	ldr r0, ov23_data_02252758
 	mov r1, #1
 	ldr r0, [r0]
@@ -1697,7 +1697,7 @@ ov23_func_02252530: @ 0x02252530
 	mov r1, #0x12
 	str r2, [sp, #8]
 	ldr r2, [r4, #0x188]
-	bl func_020551D0
+	bl CasinoWin_ShowMsg
 	ldr r0, ov23_data_02252758
 	mov r3, #0
 	ldr r2, [r0]
@@ -1839,7 +1839,7 @@ ov23_func_02252860: @ 0x02252860
 	bne .L_0225294C
 	mov r2, r5
 	rsb r3, r3, #0x5000
-	bl func_020555B0
+	bl CasinoWin_ReadChoiceKeys
 	ldr r0, [r5]
 	cmp r0, #0x15
 	bne .L_02252904
@@ -1955,7 +1955,7 @@ ov23_func_022529F0: @ 0x022529F0
 	bne .L_02252AA8
 	ldr r0, ov23_data_02252C00
 	mov r1, r5
-	bl func_0205564C
+	bl CasinoWin_HandleChoiceCmd
 	cmp r0, #1
 	beq .L_02252A80
 	cmp r0, #2
@@ -2033,7 +2033,7 @@ ov23_func_022529F0: @ 0x022529F0
 	ldr r2, [r1, #0x38]
 	mov r1, #0x12
 	ldr r2, [r2, #0x188]
-	bl func_02055400
+	bl CasinoWin_ShowChoiceMsgSized
 	ldr r0, ov23_data_02252C04
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -2041,7 +2041,7 @@ ov23_func_022529F0: @ 0x022529F0
 	movne r1, #1
 	ldr r0, ov23_data_02252C00
 	moveq r1, #2
-	bl func_02054B88
+	bl CasinoWin_SetChoice
 	mov r0, #0x91
 	bl func_0203215C
 	b .L_02252BF4
@@ -2058,7 +2058,7 @@ ov23_func_022529F0: @ 0x022529F0
 	ldr r0, ov23_data_02252C00
 	ldr r2, [r1, #0x188]
 	mov r1, #0x12
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_02252BF4:
 	mov r0, #0
 	add sp, sp, #0x10
@@ -2139,7 +2139,7 @@ ov23_func_02252C14: @ 0x02252C14
 	mov r1, #0x12
 	ldr r2, [r2, #0x188]
 	mov r3, #0
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_02252CFC:
 	mov r0, #0
 	add sp, sp, #0x10
@@ -2286,7 +2286,7 @@ ov23_func_02252E04: @ 0x02252E04
 	ldr r0, ov23_data_02252EF0
 	ldr r2, [r2, #0x188]
 	mov r3, #0
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_02252EE4:
 	mov r0, #0
 	add sp, sp, #0x14
@@ -2465,7 +2465,7 @@ ov23_func_02252FB4: @ 0x02252FB4
 	str r4, [sp, #0x10]
 	ldr r2, [r2, #0x38]
 	ldr r2, [r2, #0x188]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_0225318C
 .L_02253150:
 	mov r0, #0x1c
@@ -2482,7 +2482,7 @@ ov23_func_02252FB4: @ 0x02252FB4
 	ldr r2, [r1, #0x188]
 	mov r1, #0xe
 	mov r3, #0
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_0225318C:
 	mov r0, #0
 	add sp, sp, #0x14
@@ -3291,7 +3291,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	ldr r4, [r1]
 	mov r1, #0xe
 	str r4, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_02253C58
 .L_02253C08:
 	mov r0, r4
@@ -3310,7 +3310,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	ldr r5, [r1]
 	mov r1, #0xe
 	str r5, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	ldrsb r0, [r4, #0x1c]
 	add r0, r0, #1
 	strb r0, [r4, #0x1c]
@@ -3435,7 +3435,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	ldr ip, [r1]
 	mov r1, #0xe
 	str ip, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x7f
 	bl func_0203215C
 	b .L_02253FC0
@@ -3457,7 +3457,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	mov r1, #0xe
 	str ip, [sp, #0x10]
 	str r3, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x7d
 	bl func_0203215C
 	b .L_02253FC0
@@ -3480,7 +3480,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	str r1, [sp, #0x10]
 	mov r1, #0xe
 	str ip, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x7d
 	bl func_0203215C
 	b .L_02253FC0
@@ -3501,7 +3501,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	ldr ip, [r1]
 	mov r1, #0xe
 	str ip, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_02253FC0
 .L_02253ECC:
 	mov r0, r4
@@ -3520,7 +3520,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	ldr ip, [r1]
 	mov r1, #0xe
 	str ip, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x7e
 	bl func_0203215C
 	b .L_02253FC0
@@ -3541,7 +3541,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	ldr ip, [r1]
 	mov r1, #0xe
 	str ip, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x7e
 	bl func_0203215C
 	b .L_02253FC0
@@ -3564,7 +3564,7 @@ ov23_func_02253B5C: @ 0x02253B5C
 	str r1, [sp, #0x10]
 	mov r1, #0xe
 	str ip, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x7d
 	bl func_0203215C
 .L_02253FC0:
@@ -3638,7 +3638,7 @@ ov23_func_02254020: @ 0x02254020
 	ldr ip, [r1]
 	mov r1, #0xe
 	str ip, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x80
 	bl func_0203215C
 	mov r0, #1
@@ -3733,7 +3733,7 @@ ov23_func_022540A4: @ 0x022540A4
 	mov r1, #0xe
 	ldr r4, [r4]
 	str r4, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x8d
 	bl func_0203215C
 	add sp, sp, #0x18
@@ -3833,7 +3833,7 @@ ov23_func_022541C8: @ 0x022541C8
 	ldr ip, [ip]
 	str ip, [sp, #0x14]
 	str r4, [sp, #0x18]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_02254364
 .L_02254304:
 	cmp r0, #1
@@ -3859,7 +3859,7 @@ ov23_func_022541C8: @ 0x022541C8
 	ldr ip, [ip]
 	str ip, [sp, #0x14]
 	str r4, [sp, #0x18]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_02254364:
 	mov r0, #0x8c
 	bl func_0203215C
@@ -3889,7 +3889,7 @@ ov23_func_022541C8: @ 0x022541C8
 	ldr r4, [r4]
 	ldr r4, [r4]
 	str r4, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x8d
 	bl func_0203215C
 .L_022543DC:
@@ -4005,7 +4005,7 @@ ov23_func_022543F8: @ 0x022543F8
 	ldr r5, [r5]
 	str r5, [sp, #0x18]
 	str r4, [sp, #0x1c]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x8c
 	bl func_0203215C
 	ldr r0, [r7, #0xc]
@@ -4030,7 +4030,7 @@ ov23_func_022543F8: @ 0x022543F8
 	ldr r4, [r1]
 	mov r1, #0xe
 	str r4, [sp, #0x10]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_022545BC:
 	mov r0, #1
 	add sp, sp, #0x20
@@ -4113,7 +4113,7 @@ ov23_func_022545D8: @ 0x022545D8
 	ldr ip, [ip]
 	str ip, [sp, #0x14]
 	str r4, [sp, #0x18]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_0225472C
 .L_022546CC:
 	cmp r0, #7
@@ -4139,7 +4139,7 @@ ov23_func_022545D8: @ 0x022545D8
 	ldr ip, [ip]
 	str ip, [sp, #0x14]
 	str r4, [sp, #0x18]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_0225472C:
 	mov r0, #0x8c
 	bl func_0203215C
@@ -4169,7 +4169,7 @@ ov23_func_022545D8: @ 0x022545D8
 	ldr r4, [r4]
 	ldr r4, [r4]
 	str r4, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #0x8d
 	bl func_0203215C
 .L_022547A4:
@@ -4228,7 +4228,7 @@ ov23_func_022547C0: @ 0x022547C0
 	ldr r4, [r4]
 	ldr r4, [r4]
 	str r4, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	add sp, sp, #0x18
 	mov r0, #1
 	pop {r3, r4, r5, pc}
@@ -4258,7 +4258,7 @@ ov23_func_022547C0: @ 0x022547C0
 	mov r1, #0xe
 	ldr r4, [r4]
 	str r4, [sp, #0x14]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #1
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
@@ -4309,7 +4309,7 @@ ov23_func_022548E4: @ 0x022548E4
 	mov r1, #0xe
 	ldr r4, [r4]
 	str r4, [sp, #0x18]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, #1
 	add sp, sp, #0x1c
 	pop {r3, r4, pc}
@@ -4416,7 +4416,7 @@ ov23_func_02254988: @ 0x02254988
 	ldr r0, ov23_data_02254B6C
 	ldr r4, [r4]
 	str r4, [sp, #0x20]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_02254B38
 .L_02254AC8:
 	ldr r5, [r7, #0xc]
@@ -4446,7 +4446,7 @@ ov23_func_02254988: @ 0x02254988
 	ldr r0, ov23_data_02254B6C
 	ldr r4, [r4]
 	str r4, [sp, #0x1c]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_02254B38:
 	ldr r0, [r7, #0xc]
 	bl ov23_func_02254CB0
@@ -5270,7 +5270,7 @@ ov23_func_0225554C: @ 0x0225554C
 	ldr r0, ov23_data_02255738
 	mov r2, r4
 	mov r1, #0xe
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_02255708
 .L_022555C8:
 	sub r0, r5, #1
@@ -5292,7 +5292,7 @@ ov23_func_0225554C: @ 0x0225554C
 	ldr r0, ov23_data_02255738
 	mov r2, r4
 	mov r1, #0xe
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_02255708
 .L_0225561C:
 	sub r0, r5, #2
@@ -5320,7 +5320,7 @@ ov23_func_0225554C: @ 0x0225554C
 	str r7, [sp, #0x14]
 	str r0, [sp, #0x18]
 	ldr r0, ov23_data_02255738
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	b .L_02255708
 .L_02255688:
 	sub r0, r5, #3
@@ -5354,7 +5354,7 @@ ov23_func_0225554C: @ 0x0225554C
 	str r7, [sp, #0x18]
 	str r0, [sp, #0x1c]
 	ldr r0, ov23_data_02255738
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 .L_02255708:
 	ldrsb r0, [r6, #0x25]
 	add r0, r0, #1
@@ -5456,7 +5456,7 @@ ov23_func_022557F4: @ 0x022557F4
 	ldr r2, [r5, #0x188]
 	ldr r0, ov23_data_022558D0
 	mov r3, #0
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	add sp, sp, #0x1c
 	pop {r3, r4, r5, r6, pc}
 .L_02255858:
@@ -5483,7 +5483,7 @@ ov23_func_022557F4: @ 0x022557F4
 	mov r1, #0xe
 	mov r3, #0
 	str r4, [sp, #0x18]
-	bl func_02055250
+	bl CasinoWin_ShowMsgSized
 	mov r0, r5
 	mov r1, r4
 	bl Player_AddCash

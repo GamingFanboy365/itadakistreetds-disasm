@@ -7640,7 +7640,7 @@ SceneFreeSlot_Init: @ 0x02201A48
 	bl func_02032848
 	mov r0, sb
 	mov r1, r4
-	bl func_0203288C
+	bl Pad_Update
 	add r7, r7, #1
 	cmp r7, #4
 	add r8, r8, #0xa

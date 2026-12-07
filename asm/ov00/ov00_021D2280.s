@@ -2071,7 +2071,7 @@ ov00_func_021D3C68: @ 0x021D3C68
 	mov r4, r1
 	mov r2, #0
 	mov r5, r0
-	bl func_020349CC
+	bl Square_AddValue
 	cmp r4, #0
 	movgt r1, #1
 	movle r1, #0
@@ -2306,7 +2306,7 @@ ov00_func_021D3E8C: @ 0x021D3E8C
 	mov r2, #0
 	sub r1, r0, r1
 	mov r0, r6
-	bl func_020349CC
+	bl Square_AddValue
 	mov r0, #1
 .L_021D3F60:
 	ldr r1, [fp, #0x4c]
@@ -2919,7 +2919,7 @@ ov00_func_021D4660: @ 0x021D4660
 	cmp r4, #0
 	ldr r0, ov00_data_021D47EC
 	addne r1, r4, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r1, #1
 	mov r0, r4
 	str r1, [r4, #0xc8]
@@ -2959,7 +2959,7 @@ ov00_func_021D4660: @ 0x021D4660
 	cmp r4, #0
 	ldr r0, ov00_data_021D47EC
 	addne r1, r4, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r2, ov00_data_021D47F0
 	add r0, r4, #0x14
 	mov r1, #0
@@ -3343,7 +3343,7 @@ ov00_func_021D4BC8: @ 0x021D4BC8
 	bl ov00_func_021D4B1C
 	ldr r0, [r6, #0x20]
 	mov r1, r4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	pop {r4, r5, r6, pc}
 
 	arm_func_start ov00_func_021D4C00
@@ -4477,7 +4477,7 @@ Board_ConfirmFlyToPlayer: @ 0x021D5984
 	ldr r0, ov00_data_021D5A88
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r0, r5
 	bl ov00_func_021D5BD8
 	b .L_021D5A70
@@ -5968,7 +5968,7 @@ ov00_func_021D6CE8: @ 0x021D6CE8
 	mov r1, #0
 	bl GX_LoadBG1Char
 	ldr r0, ov00_data_021D6D44
-	bl func_0205592C
+	bl WinFrame_LoadTiles
 .L_021D6D24:
 	ldrh r0, [r4, #4]
 	tst r0, #2

@@ -4753,8 +4753,8 @@ func_02053FD4: @ 0x02053FD4
 	str r1, [r0, #0x210]
 	pop {r4, pc}
 
-	arm_func_start func_02054028
-func_02054028: @ 0x02054028
+	arm_func_start WifiData_GetOwnFriendCode
+WifiData_GetOwnFriendCode: @ 0x02054028
 	ldr ip, data_02054034
 	add r0, r0, #8
 	bx ip
@@ -4762,8 +4762,8 @@ func_02054028: @ 0x02054028
 data_02054034: @ 0x02054034
 	.word func_02085098
 
-	arm_func_start func_02054038
-func_02054038: @ 0x02054038
+	arm_func_start WifiData_AddFriendCode
+WifiData_AddFriendCode: @ 0x02054038
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	mov r5, r0
@@ -4782,14 +4782,14 @@ func_02054038: @ 0x02054038
 	bl func_0208505C
 	add r1, sp, #0
 	mov r0, r5
-	bl func_020541F0
+	bl WifiData_FindFriend
 	mvn r1, #0
 	cmp r0, r1
 	addne sp, sp, #0xc
 	movne r0, #0
 	popne {r4, r5, r6, r7, pc}
 	mov r0, r5
-	bl func_0205427C
+	bl WifiData_FindFreeSlot
 	mov ip, r0
 	mvn r0, #0
 	cmp ip, r0
@@ -4807,8 +4807,8 @@ func_02054038: @ 0x02054038
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_020540E0
-func_020540E0: @ 0x020540E0
+	arm_func_start WifiData_SetFriendEntry
+WifiData_SetFriendEntry: @ 0x020540E0
 	mov r3, #0xc
 	mla r0, r2, r3, r0
 	add r3, r0, #0x48
@@ -4816,8 +4816,8 @@ func_020540E0: @ 0x020540E0
 	stm r3, {r0, r1, r2}
 	bx lr
 
-	arm_func_start func_020540F8
-func_020540F8: @ 0x020540F8
+	arm_func_start WifiData_CheckFriendCode
+WifiData_CheckFriendCode: @ 0x020540F8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	mov r7, r0
@@ -4836,7 +4836,7 @@ func_020540F8: @ 0x020540F8
 	popeq {r4, r5, r6, r7, pc}
 	add r1, sp, #0
 	mov r0, r7
-	bl func_020541F0
+	bl WifiData_FindFriend
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_02054164
@@ -4847,7 +4847,7 @@ func_020540F8: @ 0x020540F8
 	pop {r4, r5, r6, r7, pc}
 .L_02054164:
 	mov r0, r7
-	bl func_0205427C
+	bl WifiData_FindFreeSlot
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_0205418C
@@ -4861,12 +4861,12 @@ func_020540F8: @ 0x020540F8
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_02054198
-func_02054198: @ 0x02054198
+	arm_func_start WifiData_FindSlotForEntry
+WifiData_FindSlotForEntry: @ 0x02054198
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r2
-	bl func_020541F0
+	bl WifiData_FindFriend
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_020541C4
@@ -4876,7 +4876,7 @@ func_02054198: @ 0x02054198
 	pop {r3, r4, r5, pc}
 .L_020541C4:
 	mov r0, r5
-	bl func_0205427C
+	bl WifiData_FindFreeSlot
 	mvn r1, #0
 	cmp r0, r1
 	beq .L_020541E8
@@ -4888,8 +4888,8 @@ func_02054198: @ 0x02054198
 	mov r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020541F0
-func_020541F0: @ 0x020541F0
+	arm_func_start WifiData_FindFriend
+WifiData_FindFriend: @ 0x020541F0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	add r0, r7, #8
@@ -4930,8 +4930,8 @@ func_020541F0: @ 0x020541F0
 	mvn r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0205427C
-func_0205427C: @ 0x0205427C
+	arm_func_start WifiData_FindFreeSlot
+WifiData_FindFreeSlot: @ 0x0205427C
 	push {r3, r4, r5, lr}
 	add r5, r0, #0x48
 	mov r4, #0
@@ -4955,8 +4955,8 @@ func_0205427C: @ 0x0205427C
 	mvn r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020542C8
-func_020542C8: @ 0x020542C8
+	arm_func_start WifiData_StartReadUser
+WifiData_StartReadUser: @ 0x020542C8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x14
@@ -4986,8 +4986,8 @@ data_0205431C: @ 0x0205431C
 data_02054320: @ 0x02054320
 	.word 0x021BA724
 
-	arm_func_start func_02054324
-func_02054324: @ 0x02054324
+	arm_func_start WifiData_PollReadUser
+WifiData_PollReadUser: @ 0x02054324
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5024,8 +5024,8 @@ func_02054324: @ 0x02054324
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_020543A8
-func_020543A8: @ 0x020543A8
+	arm_func_start WifiData_StartWriteUser
+WifiData_StartWriteUser: @ 0x020543A8
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #8
@@ -5071,8 +5071,8 @@ data_02054438: @ 0x02054438
 data_0205443C: @ 0x0205443C
 	.word 0x021BA724
 
-	arm_func_start func_02054440
-func_02054440: @ 0x02054440
+	arm_func_start WifiData_PollWriteUser
+WifiData_PollWriteUser: @ 0x02054440
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5112,8 +5112,8 @@ func_02054440: @ 0x02054440
 data_020544C0: @ 0x020544C0
 	.word 0x021BA624
 
-	arm_func_start func_020544C4
-func_020544C4: @ 0x020544C4
+	arm_func_start WifiData_StartReadFriendList
+WifiData_StartReadFriendList: @ 0x020544C4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x14
@@ -5143,8 +5143,8 @@ data_02054518: @ 0x02054518
 data_0205451C: @ 0x0205451C
 	.word 0x021BA724
 
-	arm_func_start func_02054520
-func_02054520: @ 0x02054520
+	arm_func_start WifiData_PollReadFriendList
+WifiData_PollReadFriendList: @ 0x02054520
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5172,8 +5172,8 @@ func_02054520: @ 0x02054520
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_02054580
-func_02054580: @ 0x02054580
+	arm_func_start WifiData_StartWriteFriendList
+WifiData_StartWriteFriendList: @ 0x02054580
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5228,8 +5228,8 @@ data_02054628: @ 0x02054628
 data_0205462C: @ 0x0205462C
 	.word 0x021BA724
 
-	arm_func_start func_02054630
-func_02054630: @ 0x02054630
+	arm_func_start WifiData_PollWriteFriendList
+WifiData_PollWriteFriendList: @ 0x02054630
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5279,8 +5279,8 @@ func_02054630: @ 0x02054630
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020546DC
-func_020546DC: @ 0x020546DC
+	arm_func_start WifiData_StartReadFriendRecords
+WifiData_StartReadFriendRecords: @ 0x020546DC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r0, #0x14
@@ -5310,8 +5310,8 @@ data_02054730: @ 0x02054730
 data_02054734: @ 0x02054734
 	.word 0x021BA724
 
-	arm_func_start func_02054738
-func_02054738: @ 0x02054738
+	arm_func_start WifiData_PollReadFriendRecords
+WifiData_PollReadFriendRecords: @ 0x02054738
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5339,8 +5339,8 @@ func_02054738: @ 0x02054738
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_02054798
-func_02054798: @ 0x02054798
+	arm_func_start WifiData_StartWriteFriendRecords
+WifiData_StartWriteFriendRecords: @ 0x02054798
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5379,8 +5379,8 @@ data_0205480C: @ 0x0205480C
 data_02054810: @ 0x02054810
 	.word 0x021BA724
 
-	arm_func_start func_02054814
-func_02054814: @ 0x02054814
+	arm_func_start WifiData_PollWriteFriendRecords
+WifiData_PollWriteFriendRecords: @ 0x02054814
 	push {r4, lr}
 	mov r4, r0
 	add r0, r4, #0x1000
@@ -5414,8 +5414,8 @@ func_02054814: @ 0x02054814
 	mov r0, #1
 	pop {r4, pc}
 
-	arm_func_start func_02054888
-func_02054888: @ 0x02054888
+	arm_func_start WifiData_ResetUserData
+WifiData_ResetUserData: @ 0x02054888
 	ldr ip, data_02054898
 	ldr r1, data_0205489C
 	add r0, r0, #8
@@ -5439,8 +5439,8 @@ func_020548A0: @ 0x020548A0
 data_020548B8: @ 0x020548B8
 	.word 0x021BA624
 
-	arm_func_start func_020548BC
-func_020548BC: @ 0x020548BC
+	arm_func_start UserBlockOp_Destruct
+UserBlockOp_Destruct: @ 0x020548BC
 	push {r4, lr}
 	ldr r1, data_020548F4
 	mov r4, r0
@@ -5460,8 +5460,8 @@ func_020548BC: @ 0x020548BC
 data_020548F4: @ 0x020548F4
 	.word 0x020BED9C
 
-	arm_func_start func_020548F8
-func_020548F8: @ 0x020548F8
+	arm_func_start FriendListBlockOp_Destruct
+FriendListBlockOp_Destruct: @ 0x020548F8
 	push {r4, lr}
 	ldr r1, data_02054930
 	mov r4, r0
@@ -5481,8 +5481,8 @@ func_020548F8: @ 0x020548F8
 data_02054930: @ 0x02054930
 	.word 0x020BED8C
 
-	arm_func_start func_02054934
-func_02054934: @ 0x02054934
+	arm_func_start FriendRecordsBlockOp_Destruct
+FriendRecordsBlockOp_Destruct: @ 0x02054934
 	push {r4, lr}
 	ldr r1, data_0205496C
 	mov r4, r0
@@ -5502,8 +5502,8 @@ func_02054934: @ 0x02054934
 data_0205496C: @ 0x0205496C
 	.word 0x020BED7C
 
-	arm_func_start func_02054970
-func_02054970: @ 0x02054970
+	arm_func_start CasinoWin_Construct
+CasinoWin_Construct: @ 0x02054970
 	push {r4, lr}
 	ldr r1, data_020549A0
 	mov r4, r0
@@ -5523,31 +5523,31 @@ data_020549A0: @ 0x020549A0
 data_020549A4: @ 0x020549A4
 	.word 0x020BEDEC
 
-	arm_func_start func_020549A8
-func_020549A8: @ 0x020549A8
+	arm_func_start WinFrame_Destruct
+WinFrame_Destruct: @ 0x020549A8
 	bx lr
 
-	arm_func_start func_020549AC
-func_020549AC: @ 0x020549AC
+	arm_func_start CasinoWin_Destruct
+CasinoWin_Destruct: @ 0x020549AC
 	bx lr
 
-	arm_func_start func_020549B0
-func_020549B0: @ 0x020549B0
+	arm_func_start CasinoWin_Delete
+CasinoWin_Delete: @ 0x020549B0
 	push {r4, lr}
 	mov r4, r0
 	bl Mem_FreeThunk
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_020549C4
-func_020549C4: @ 0x020549C4
+	arm_func_start CasinoWin_Init
+CasinoWin_Init: @ 0x020549C4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	add r0, r5, #0x18c
 	mov r4, r1
 	mov r7, r2
 	mov r6, r3
-	bl func_02055924
+	bl WinFrame_Init
 	ldr r0, [sp, #0x1c]
 	str r4, [r5, #4]
 	str r0, [r5, #0x184]
@@ -5618,7 +5618,7 @@ func_020549C4: @ 0x020549C4
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
-	bl func_02054AD8
+	bl CasinoWin_LoadFrameTiles
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_02054AB8
 data_02054AB8: @ 0x02054AB8
@@ -5645,17 +5645,17 @@ data_02054AD0: @ 0x02054AD0
 data_02054AD4: @ 0x02054AD4
 	.word 0x021A7140
 
-	arm_func_start func_02054AD8
-func_02054AD8: @ 0x02054AD8
+	arm_func_start CasinoWin_LoadFrameTiles
+CasinoWin_LoadFrameTiles: @ 0x02054AD8
 	ldr ip, data_02054AE4
 	add r0, r0, #0x18c
 	bx ip
 	.global data_02054AE4
 data_02054AE4: @ 0x02054AE4
-	.word func_0205592C
+	.word WinFrame_LoadTiles
 
-	arm_func_start func_02054AE8
-func_02054AE8: @ 0x02054AE8
+	arm_func_start CasinoWin_Update
+CasinoWin_Update: @ 0x02054AE8
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -5663,7 +5663,7 @@ func_02054AE8: @ 0x02054AE8
 	cmp r1, #0
 	addeq sp, sp, #8
 	popeq {r4, pc}
-	bl func_02054EA8
+	bl CasinoWin_TypeStep
 	ldr r1, [r4, #0x20]
 	add r0, r4, #0x18c
 	str r1, [sp]
@@ -5672,7 +5672,7 @@ func_02054AE8: @ 0x02054AE8
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x14]
 	ldr r3, [r4, #0x18]
-	bl func_02055954
+	bl WinFrame_Draw
 	ldr r1, [r4, #0xc]
 	ldr r3, [r4, #0x1c]
 	ldr r0, [r4, #0x44]
@@ -5681,12 +5681,12 @@ func_02054AE8: @ 0x02054AE8
 	asr r3, r3, #1
 	bl func_02045D58
 	mov r0, r4
-	bl func_02055030
+	bl CasinoWin_BlinkMarker
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start func_02054B58
-func_02054B58: @ 0x02054B58
+	arm_func_start CasinoWin_Close
+CasinoWin_Close: @ 0x02054B58
 	push {r3, lr}
 	mov r1, #0
 	str r1, [r0, #0x28]
@@ -5700,8 +5700,8 @@ func_02054B58: @ 0x02054B58
 	bl func_0203BF58
 	pop {r3, pc}
 
-	arm_func_start func_02054B88
-func_02054B88: @ 0x02054B88
+	arm_func_start CasinoWin_SetChoice
+CasinoWin_SetChoice: @ 0x02054B88
 	push {r3, lr}
 	str r1, [r0, #0x2c]
 	ldr r2, [r0, #0x28]
@@ -5714,11 +5714,11 @@ func_02054B88: @ 0x02054B88
 	b .L_02054BC8
 .L_02054BB0:
 	mov r1, #0x2c
-	bl func_02055128
+	bl CasinoWin_HighlightButton
 	pop {r3, pc}
 .L_02054BBC:
 	mov r1, #0x2d
-	bl func_02055128
+	bl CasinoWin_HighlightButton
 	pop {r3, pc}
 .L_02054BC8:
 	ldr r0, [r0, #0x184]
@@ -5729,8 +5729,8 @@ func_02054B88: @ 0x02054B88
 	bl func_0203BDD4
 	pop {r3, pc}
 
-	arm_func_start func_02054BE4
-func_02054BE4: @ 0x02054BE4
+	arm_func_start CasinoWin_Layout
+CasinoWin_Layout: @ 0x02054BE4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r0, #0
@@ -5779,8 +5779,8 @@ func_02054BE4: @ 0x02054BE4
 	str r6, [sb, #0x24]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02054C9C
-func_02054C9C: @ 0x02054C9C
+	arm_func_start CasinoWin_DrawText
+CasinoWin_DrawText: @ 0x02054C9C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0xc
 	ldr r5, [sp, #0x30]
@@ -5789,7 +5789,7 @@ func_02054C9C: @ 0x02054C9C
 	str r5, [sp]
 	stmib sp, {r4, sb}
 	mov sl, r0
-	bl func_02054BE4
+	bl CasinoWin_Layout
 	ldr r1, [sl, #0x14]
 	ldr r2, [sl, #0x1c]
 	lsl r1, r1, #5
@@ -5851,7 +5851,7 @@ func_02054C9C: @ 0x02054C9C
 	sub r1, r7, r1, lsl #6
 	asr r2, r2, #0x10
 	mov r3, #4
-	bl func_0205500C
+	bl CasinoWin_SetPageBreakMarker
 	b .L_02054DDC
 .L_02054DAC:
 	cmp r2, #0x4a
@@ -5879,8 +5879,8 @@ data_02054DEC: @ 0x02054DEC
 data_02054DF0: @ 0x02054DF0
 	.word 0x33333333
 
-	arm_func_start func_02054DF4
-func_02054DF4: @ 0x02054DF4
+	arm_func_start CasinoWin_StartTypedText
+CasinoWin_StartTypedText: @ 0x02054DF4
 	push {r4, r5, lr}
 	sub sp, sp, #0xc
 	ldr ip, [sp, #0x18]
@@ -5890,7 +5890,7 @@ func_02054DF4: @ 0x02054DF4
 	str r4, [sp, #4]
 	mov r4, r0
 	str ip, [sp, #8]
-	bl func_02054BE4
+	bl CasinoWin_Layout
 	ldr r0, [r4, #0x14]
 	ldr r1, [r4, #0x1c]
 	lsl r0, r0, #5
@@ -5929,8 +5929,8 @@ func_02054DF4: @ 0x02054DF4
 data_02054EA4: @ 0x02054EA4
 	.word 0x33333333
 
-	arm_func_start func_02054EA8
-func_02054EA8: @ 0x02054EA8
+	arm_func_start CasinoWin_TypeStep
+CasinoWin_TypeStep: @ 0x02054EA8
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -5986,7 +5986,7 @@ func_02054EA8: @ 0x02054EA8
 	mov r0, sl
 	mov r2, #9
 	mov r3, #4
-	bl func_0205500C
+	bl CasinoWin_SetPageBreakMarker
 	b .L_02054FC0
 .L_02054F84:
 	cmp r0, #0x4a
@@ -6028,8 +6028,8 @@ func_02054EA8: @ 0x02054EA8
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 
-	arm_func_start func_0205500C
-func_0205500C: @ 0x0205500C
+	arm_func_start CasinoWin_SetPageBreakMarker
+CasinoWin_SetPageBreakMarker: @ 0x0205500C
 	str r1, [r0, #0x17c]
 	add r1, r0, #0x100
 	strh r2, [r1, #0x80]
@@ -6040,8 +6040,8 @@ func_0205500C: @ 0x0205500C
 	str r1, [r0, #0x40]
 	bx lr
 
-	arm_func_start func_02055030
-func_02055030: @ 0x02055030
+	arm_func_start CasinoWin_BlinkMarker
+CasinoWin_BlinkMarker: @ 0x02055030
 	push {r3, lr}
 	ldr r1, [r0, #0x38]
 	cmp r1, #0
@@ -6088,8 +6088,8 @@ func_020550A0: @ 0x020550A0
 	str r1, [r0, #0x40]
 	bx lr
 
-	arm_func_start func_020550C4
-func_020550C4: @ 0x020550C4
+	arm_func_start CasinoWin_AddButton
+CasinoWin_AddButton: @ 0x020550C4
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr ip, [r0, #0x184]
@@ -6116,8 +6116,8 @@ func_020550C4: @ 0x020550C4
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
-	arm_func_start func_02055128
-func_02055128: @ 0x02055128
+	arm_func_start CasinoWin_HighlightButton
+CasinoWin_HighlightButton: @ 0x02055128
 	push {r3, lr}
 	ldr r0, [r0, #0x184]
 	cmp r0, #0
@@ -6129,8 +6129,8 @@ func_02055128: @ 0x02055128
 	bl func_0203C044
 	pop {r3, pc}
 
-	arm_func_start func_02055150
-func_02055150: @ 0x02055150
+	arm_func_start CasinoWin_PrintMsg
+CasinoWin_PrintMsg: @ 0x02055150
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc0
@@ -6154,7 +6154,7 @@ func_02055150: @ 0x02055150
 	mov r2, r6
 	mov r3, r5
 	mov r0, r4
-	bl func_02054C9C
+	bl CasinoWin_DrawText
 	mov r0, #1
 	str r0, [r4, #0x28]
 	add r0, sp, #0xc
@@ -6164,8 +6164,8 @@ func_02055150: @ 0x02055150
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_020551D0
-func_020551D0: @ 0x020551D0
+	arm_func_start CasinoWin_ShowMsg
+CasinoWin_ShowMsg: @ 0x020551D0
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc4
@@ -6191,7 +6191,7 @@ func_020551D0: @ 0x020551D0
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp, #0xc]
-	bl func_020552D0
+	bl CasinoWin_ShowText
 	add r0, sp, #0x10
 	bl Msg_FreeContext
 	add sp, sp, #0xc4
@@ -6199,8 +6199,8 @@ func_020551D0: @ 0x020551D0
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02055250
-func_02055250: @ 0x02055250
+	arm_func_start CasinoWin_ShowMsgSized
+CasinoWin_ShowMsgSized: @ 0x02055250
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc4
@@ -6226,7 +6226,7 @@ func_02055250: @ 0x02055250
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp, #0xc]
-	bl func_020552D0
+	bl CasinoWin_ShowText
 	add r0, sp, #0x10
 	bl Msg_FreeContext
 	add sp, sp, #0xc4
@@ -6234,8 +6234,8 @@ func_02055250: @ 0x02055250
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_020552D0
-func_020552D0: @ 0x020552D0
+	arm_func_start CasinoWin_ShowText
+CasinoWin_ShowText: @ 0x020552D0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x10
 	ldr r8, [sp, #0x38]
@@ -6257,7 +6257,7 @@ func_020552D0: @ 0x020552D0
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_02054C9C
+	bl CasinoWin_DrawText
 	b .L_02055370
 .L_0205532C:
 	bl Msg_GetText
@@ -6276,15 +6276,15 @@ func_020552D0: @ 0x020552D0
 	str r0, [sp, #0xc]
 	mov r1, r6
 	mov r0, r7
-	bl func_02054DF4
+	bl CasinoWin_StartTypedText
 .L_02055370:
 	mov r0, #1
 	str r0, [r7, #0x28]
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02055380
-func_02055380: @ 0x02055380
+	arm_func_start CasinoWin_ShowChoiceMsg
+CasinoWin_ShowChoiceMsg: @ 0x02055380
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc4
@@ -6310,7 +6310,7 @@ func_02055380: @ 0x02055380
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp, #0xc]
-	bl func_02055480
+	bl CasinoWin_ShowChoiceText
 	add r0, sp, #0x10
 	bl Msg_FreeContext
 	add sp, sp, #0xc4
@@ -6318,8 +6318,8 @@ func_02055380: @ 0x02055380
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02055400
-func_02055400: @ 0x02055400
+	arm_func_start CasinoWin_ShowChoiceMsgSized
+CasinoWin_ShowChoiceMsgSized: @ 0x02055400
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc4
@@ -6345,7 +6345,7 @@ func_02055400: @ 0x02055400
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp, #0xc]
-	bl func_02055480
+	bl CasinoWin_ShowChoiceText
 	add r0, sp, #0x10
 	bl Msg_FreeContext
 	add sp, sp, #0xc4
@@ -6353,8 +6353,8 @@ func_02055400: @ 0x02055400
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02055480
-func_02055480: @ 0x02055480
+	arm_func_start CasinoWin_ShowChoiceText
+CasinoWin_ShowChoiceText: @ 0x02055480
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x10
 	ldr r8, [sp, #0x38]
@@ -6376,7 +6376,7 @@ func_02055480: @ 0x02055480
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_02054C9C
+	bl CasinoWin_DrawText
 	b .L_02055520
 .L_020554DC:
 	bl Msg_GetText
@@ -6395,7 +6395,7 @@ func_02055480: @ 0x02055480
 	mov r1, r6
 	mov r0, r7
 	mov r2, r5
-	bl func_02054DF4
+	bl CasinoWin_StartTypedText
 .L_02055520:
 	mov r0, #0
 	str r0, [r7, #0x2c]
@@ -6416,12 +6416,12 @@ func_02055480: @ 0x02055480
 	sub r1, r4, #0x2c000
 	mov r2, #0x3a
 	mov r3, #0x2c
-	bl func_020550C4
+	bl CasinoWin_AddButton
 	mov r0, r7
 	add r1, r4, #0x4000
 	mov r2, #0x3b
 	mov r3, #0x2d
-	bl func_020550C4
+	bl CasinoWin_AddButton
 	mov r0, r5
 	mov r1, #0x9e
 	bl func_0203BEFC
@@ -6438,8 +6438,8 @@ data_020555A8: @ 0x020555A8
 data_020555AC: @ 0x020555AC
 	.word 0x050002BE
 
-	arm_func_start func_020555B0
-func_020555B0: @ 0x020555B0
+	arm_func_start CasinoWin_ReadChoiceKeys
+CasinoWin_ReadChoiceKeys: @ 0x020555B0
 	push {r3, lr}
 	ldr ip, [r0, #0x2c]
 	mov lr, r1
@@ -6485,8 +6485,8 @@ func_020555B0: @ 0x020555B0
 data_02055648: @ 0x02055648
 	.word 0x02228CD8
 
-	arm_func_start func_0205564C
-func_0205564C: @ 0x0205564C
+	arm_func_start CasinoWin_HandleChoiceCmd
+CasinoWin_HandleChoiceCmd: @ 0x0205564C
 	push {r4, lr}
 	ldr r3, [r1]
 	mov r2, #1
@@ -6512,14 +6512,14 @@ func_0205564C: @ 0x0205564C
 	bl func_0203215C
 	mov r0, r4
 	mov r1, #1
-	bl func_02054B88
+	bl CasinoWin_SetChoice
 	b .L_020556F8
 .L_020556B0:
 	mov r0, #0x93
 	bl func_0203215C
 	mov r0, r4
 	mov r1, #2
-	bl func_02054B88
+	bl CasinoWin_SetChoice
 	b .L_020556F8
 .L_020556C8:
 	mov r0, #0x8f
@@ -6531,7 +6531,7 @@ func_0205564C: @ 0x0205564C
 	bl func_0203215C
 	mov r0, r4
 	mov r1, #2
-	bl func_02054B88
+	bl CasinoWin_SetChoice
 	mov r0, #0xf
 	pop {r4, pc}
 .L_020556F4:
@@ -6540,8 +6540,8 @@ func_0205564C: @ 0x0205564C
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_02055700
-func_02055700: @ 0x02055700
+	arm_func_start CasinoWin_ShowOneButtonMsgSized
+CasinoWin_ShowOneButtonMsgSized: @ 0x02055700
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc4
@@ -6567,7 +6567,7 @@ func_02055700: @ 0x02055700
 	mov r2, r5
 	mov r3, r4
 	str ip, [sp, #0xc]
-	bl func_02055780
+	bl CasinoWin_ShowOneButtonText
 	add r0, sp, #0x10
 	bl Msg_FreeContext
 	add sp, sp, #0xc4
@@ -6575,8 +6575,8 @@ func_02055700: @ 0x02055700
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02055780
-func_02055780: @ 0x02055780
+	arm_func_start CasinoWin_ShowOneButtonText
+CasinoWin_ShowOneButtonText: @ 0x02055780
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x10
 	ldr r8, [sp, #0x38]
@@ -6598,7 +6598,7 @@ func_02055780: @ 0x02055780
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_02054C9C
+	bl CasinoWin_DrawText
 	b .L_02055820
 .L_020557DC:
 	bl Msg_GetText
@@ -6617,7 +6617,7 @@ func_02055780: @ 0x02055780
 	mov r1, r6
 	mov r0, r7
 	mov r2, r5
-	bl func_02054DF4
+	bl CasinoWin_StartTypedText
 .L_02055820:
 	mov r0, #0
 	str r0, [r7, #0x2c]
@@ -6637,10 +6637,10 @@ func_02055780: @ 0x02055780
 	mov r0, r7
 	mov r2, #0x49
 	mov r3, #0x3b
-	bl func_020550C4
+	bl CasinoWin_AddButton
 	mov r0, r7
 	mov r1, #0x3b
-	bl func_02055128
+	bl CasinoWin_HighlightButton
 	mov r0, r5
 	mov r1, #0x9e
 	bl func_0203BEFC
@@ -6657,8 +6657,8 @@ data_0205589C: @ 0x0205589C
 data_020558A0: @ 0x020558A0
 	.word 0x050002BE
 
-	arm_func_start func_020558A4
-func_020558A4: @ 0x020558A4
+	arm_func_start CasinoWin_ReadOneButtonKeys
+CasinoWin_ReadOneButtonKeys: @ 0x020558A4
 	push {r3, lr}
 	mov r3, r1
 	add r0, r3, #0x100
@@ -6684,8 +6684,8 @@ func_020558A4: @ 0x020558A4
 data_020558F4: @ 0x020558F4
 	.word 0x02228CD8
 
-	arm_func_start func_020558F8
-func_020558F8: @ 0x020558F8
+	arm_func_start CasinoWin_HandleOneButtonCmd
+CasinoWin_HandleOneButtonCmd: @ 0x020558F8
 	push {r3, lr}
 	ldr r0, [r1]
 	cmp r0, #0x15
@@ -6698,13 +6698,13 @@ func_020558F8: @ 0x020558F8
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start func_02055924
-func_02055924: @ 0x02055924
+	arm_func_start WinFrame_Init
+WinFrame_Init: @ 0x02055924
 	stmib r0, {r1, r2}
 	bx lr
 
-	arm_func_start func_0205592C
-func_0205592C: @ 0x0205592C
+	arm_func_start WinFrame_LoadTiles
+WinFrame_LoadTiles: @ 0x0205592C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
@@ -6718,8 +6718,8 @@ func_0205592C: @ 0x0205592C
 data_02055950: @ 0x02055950
 	.word 0x020BEDF4
 
-	arm_func_start func_02055954
-func_02055954: @ 0x02055954
+	arm_func_start WinFrame_Draw
+WinFrame_Draw: @ 0x02055954
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldr ip, [sp, #0x14]
@@ -6742,15 +6742,15 @@ data_02055990: @ 0x02055990
 data_02055994: @ 0x02055994
 	.word 0x020B8674
 
-	arm_func_start func_02055998
-func_02055998: @ 0x02055998
+	arm_func_start BuiltinWinFrame_Init
+BuiltinWinFrame_Init: @ 0x02055998
 	str r1, [r0, #4]
 	strh r2, [r0, #8]
 	strh r3, [r0, #0xa]
 	bx lr
 
-	arm_func_start func_020559A8
-func_020559A8: @ 0x020559A8
+	arm_func_start BuiltinWinFrame_Load
+BuiltinWinFrame_Load: @ 0x020559A8
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
@@ -6795,8 +6795,8 @@ data_02055A24: @ 0x02055A24
 data_02055A28: @ 0x02055A28
 	.word 0x020CE1EC
 
-	arm_func_start func_02055A2C
-func_02055A2C: @ 0x02055A2C
+	arm_func_start BuiltinWinFrame_Draw
+BuiltinWinFrame_Draw: @ 0x02055A2C
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	ldrsh lr, [r0, #0xa]
@@ -6816,8 +6816,8 @@ func_02055A2C: @ 0x02055A2C
 data_02055A68: @ 0x02055A68
 	.word 0x020B869C
 
-	arm_func_start func_02055A6C
-func_02055A6C: @ 0x02055A6C
+	arm_func_start WinFrame_Delete
+WinFrame_Delete: @ 0x02055A6C
 	push {r4, lr}
 	mov r4, r0
 	bl Mem_FreeThunk
@@ -9151,10 +9151,10 @@ func_02057888: @ 0x02057888
 	cmp r0, #0
 	beq .L_020578D8
 	mov r0, r5
-	bl func_020543A8
+	bl WifiData_StartWriteUser
 .L_020578B8:
 	mov r0, r5
-	bl func_02054440
+	bl WifiData_PollWriteUser
 	cmp r0, #0
 	bne .L_020578B8
 	add r0, r4, #0x1000

@@ -5824,8 +5824,8 @@ ov00_data_021F7164: @ 0x021F7164
 ov00_func_021F7168: @ 0x021F7168
 	bx lr
 
-	arm_func_start ov00_func_021F716C
-ov00_func_021F716C: @ 0x021F716C
+	arm_func_start NotEnoughMoney_Begin
+NotEnoughMoney_Begin: @ 0x021F716C
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x70]
@@ -5963,8 +5963,8 @@ ov00_data_021F72F4: @ 0x021F72F4
 ov00_data_021F72F8: @ 0x021F72F8
 	.word 0x0222A434
 
-	arm_func_start ov00_func_021F72FC
-ov00_func_021F72FC: @ 0x021F72FC
+	arm_func_start NotEnoughMoney_Update
+NotEnoughMoney_Update: @ 0x021F72FC
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	mov r4, r0
@@ -6311,7 +6311,7 @@ Player_NotEnoughMoney: @ 0x021F7558
 	ldr r0, ov00_data_021F78B4
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 .L_021F7740:
 	cmp r5, #0
 	ldrne r1, [r7, #0x18]
@@ -6646,7 +6646,7 @@ ov00_func_021F7ACC: @ 0x021F7ACC
 	ldr r0, ov00_data_021F7D30
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r0, #0
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0x20]
@@ -6734,7 +6734,7 @@ ov00_func_021F7ACC: @ 0x021F7ACC
 	str r2, [r1, #0x1f4]
 	ldr r2, [r1, #0x18]
 	str r2, [r1, #0x1fc]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	mov r0, #1
 	str r0, [r4, #0x70]
 	ldr r0, [r4, #0x18]
@@ -9488,7 +9488,7 @@ Invest_AskInvest: @ 0x021F9D34
 	ldr r0, ov00_data_021FA260
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	b .L_021F9E94
 .L_021F9E40:
 	ldr r0, ov00_data_021FA24C

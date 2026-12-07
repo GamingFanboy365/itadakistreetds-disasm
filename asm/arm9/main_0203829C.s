@@ -25,8 +25,8 @@ func_020382BC: @ 0x020382BC
 	strb r2, [r0, #0x1bd]
 	bx lr
 
-	arm_func_start func_020382CC
-func_020382CC: @ 0x020382CC
+	arm_func_start Player_AddShopValue
+Player_AddShopValue: @ 0x020382CC
 	ldr r2, [r0, #0x194]
 	ldr ip, data_020382E0
 	add r1, r2, r1
@@ -1971,8 +1971,8 @@ func_02039A4C: @ 0x02039A4C
 data_02039A70: @ 0x02039A70
 	.word 0x0000FFFF
 
-	arm_func_start func_02039A74
-func_02039A74: @ 0x02039A74
+	arm_func_start Square_SetValue
+Square_SetValue: @ 0x02039A74
 	ldr r2, data_02039A94
 	cmp r1, r2
 	movgt r1, r2

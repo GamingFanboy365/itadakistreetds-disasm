@@ -2004,7 +2004,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	cmp r0, #0
 	beq .L_021F4B98
 	mov r0, r5
-	bl func_02054888
+	bl WifiData_ResetUserData
 .L_021F4B98:
 	add r0, r5, #8
 	bl func_020852B0
@@ -2087,7 +2087,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r0, #0x8f
 	bl func_0203215C
 	ldr r0, ov01_data_021F53B0
-	bl func_02054028
+	bl WifiData_GetOwnFriendCode
 	str r0, [sp, #0x14]
 	str r1, [sp, #0x18]
 	add r1, sp, #0x14
@@ -2246,7 +2246,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	cmp r0, #0
 	bne .L_021F4F1C
 	ldr r0, ov01_data_021F53B0
-	bl func_02054888
+	bl WifiData_ResetUserData
 	ldr r0, ov01_data_021F53A4
 	mov r1, #0x19
 	str r1, [r0, #8]
@@ -2450,7 +2450,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 	mov r0, #0x8f
 	bl func_0203215C
 	ldr r0, ov01_data_021F53B0
-	bl func_02054028
+	bl WifiData_GetOwnFriendCode
 	str r0, [sp, #0xc]
 	str r1, [sp, #0x10]
 	add r1, sp, #0xc
@@ -3409,7 +3409,7 @@ ov01_func_021F5D00: @ 0x021F5D00
 	mov r2, #2
 	ldr r0, ov01_data_021F5E4C
 	strh r2, [r1, #0xa4]
-	bl func_020543A8
+	bl WifiData_StartWriteUser
 	b .L_021F5E38
 .L_021F5DA4:
 	mov r0, r4
@@ -3418,30 +3418,30 @@ ov01_func_021F5D00: @ 0x021F5D00
 .L_021F5DB0:
 	ldr r5, ov01_data_021F5E4C
 	mov r0, r5
-	bl func_02054440
+	bl WifiData_PollWriteUser
 	cmp r0, #0
 	bne .L_021F5E38
 	ldr r1, ov01_data_021F5E40
 	mov r2, #3
 	mov r0, r5
 	strh r2, [r1, #0xa4]
-	bl func_02054580
+	bl WifiData_StartWriteFriendList
 	b .L_021F5E38
 .L_021F5DDC:
 	ldr r5, ov01_data_021F5E4C
 	mov r0, r5
-	bl func_02054630
+	bl WifiData_PollWriteFriendList
 	cmp r0, #0
 	bne .L_021F5E38
 	ldr r1, ov01_data_021F5E40
 	mov r2, #4
 	mov r0, r5
 	strh r2, [r1, #0xa4]
-	bl func_02054798
+	bl WifiData_StartWriteFriendRecords
 	b .L_021F5E38
 .L_021F5E08:
 	ldr r0, ov01_data_021F5E4C
-	bl func_02054814
+	bl WifiData_PollWriteFriendRecords
 	cmp r0, #0
 	bne .L_021F5E38
 	ldr r1, ov01_data_021F5E40
@@ -3697,7 +3697,7 @@ ov01_func_021F5F58: @ 0x021F5F58
 	bl func_02032848
 	mov r0, sb
 	mov r1, r6
-	bl func_0203288C
+	bl Pad_Update
 	str r5, [sl, #0x9c]
 	strh r4, [sl, #0xa0]
 	ldrsh r0, [r7, #0x68]
@@ -8512,7 +8512,7 @@ Comm_PickRemainingOpponents: @ 0x021F9E94
 	bl func_02032848
 	mov r0, sb
 	mov r1, fp
-	bl func_0203288C
+	bl Pad_Update
 	str r5, [sl, #0x9c]
 	strh r8, [sl, #0xa0]
 	add r0, r4, r7, lsl #2
@@ -8657,7 +8657,7 @@ Comm_PickRemainingOpponents: @ 0x021F9E94
 	bl func_02032848
 	mov r0, r7
 	mov r1, r4
-	bl func_0203288C
+	bl Pad_Update
 	add r6, r6, #1
 	cmp r6, #4
 	add r7, r7, #0x18

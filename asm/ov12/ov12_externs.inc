@@ -86,8 +86,8 @@
 	.type Camera_SetGoalY, %function
 	.set Camera_SetGoalXZ, 0x02059CCC
 	.type Camera_SetGoalXZ, %function
-	.set func_02059CF8, 0x02059CF8
-	.type func_02059CF8, %function
+	.set Camera_FollowObject, 0x02059CF8
+	.type Camera_FollowObject, %function
 	.set func_02059DA0, 0x02059DA0
 	.type func_02059DA0, %function
 	.set func_0205E8C8, 0x0205E8C8

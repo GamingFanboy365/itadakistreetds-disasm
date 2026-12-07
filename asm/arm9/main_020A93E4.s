@@ -7012,7 +7012,7 @@ data_020AF238: @ 0x020AF238
 func_020AF23C: @ 0x020AF23C
 	push {r3, lr}
 	ldr r0, data_020AF25C
-	bl func_02054970
+	bl CasinoWin_Construct
 	ldr r0, data_020AF25C
 	ldr r1, data_020AF260
 	ldr r2, data_020AF264
@@ -7023,7 +7023,7 @@ data_020AF25C: @ 0x020AF25C
 	.word 0x021BA25C
 	.global data_020AF260
 data_020AF260: @ 0x020AF260
-	.word func_020549AC
+	.word CasinoWin_Destruct
 	.global data_020AF264
 data_020AF264: @ 0x020AF264
 	.word 0x021BA250
@@ -23151,15 +23151,15 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02054934
+	.word FriendRecordsBlockOp_Destruct
 	.word func_02053EDC
 	.word 0x00000000
 	.word 0x00000000
-	.word func_020548F8
+	.word FriendListBlockOp_Destruct
 	.word func_02053F20
 	.word 0x00000000
 	.word 0x00000000
-	.word func_020548BC
+	.word UserBlockOp_Destruct
 	.word func_02053F64
 	.word 0x00000000
 	.word 0x00000000
@@ -23175,12 +23175,12 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x000003B4
 	.word 0x00000000
 	.word 0x00000000
-	.word func_020549AC
-	.word func_020549B0
+	.word CasinoWin_Destruct
+	.word CasinoWin_Delete
 	.word 0x00000000
 	.word 0x00000000
-	.word func_020549A8
-	.word func_02055A6C
+	.word WinFrame_Destruct
+	.word WinFrame_Delete
 	.word 0x7361632F
 	.word 0x2F6F6E69
 	.word 0x69736163

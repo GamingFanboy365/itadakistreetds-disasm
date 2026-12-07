@@ -334,20 +334,20 @@
 	.type TextSprite_SetValue, %function
 	.set func_02053C1C, 0x02053C1C
 	.type func_02053C1C, %function
-	.set func_02054198, 0x02054198
-	.type func_02054198, %function
-	.set func_020543A8, 0x020543A8
-	.type func_020543A8, %function
-	.set func_02054440, 0x02054440
-	.type func_02054440, %function
-	.set func_02054580, 0x02054580
-	.type func_02054580, %function
-	.set func_02054630, 0x02054630
-	.type func_02054630, %function
-	.set func_02054798, 0x02054798
-	.type func_02054798, %function
-	.set func_02054814, 0x02054814
-	.type func_02054814, %function
+	.set WifiData_FindSlotForEntry, 0x02054198
+	.type WifiData_FindSlotForEntry, %function
+	.set WifiData_StartWriteUser, 0x020543A8
+	.type WifiData_StartWriteUser, %function
+	.set WifiData_PollWriteUser, 0x02054440
+	.type WifiData_PollWriteUser, %function
+	.set WifiData_StartWriteFriendList, 0x02054580
+	.type WifiData_StartWriteFriendList, %function
+	.set WifiData_PollWriteFriendList, 0x02054630
+	.type WifiData_PollWriteFriendList, %function
+	.set WifiData_StartWriteFriendRecords, 0x02054798
+	.type WifiData_StartWriteFriendRecords, %function
+	.set WifiData_PollWriteFriendRecords, 0x02054814
+	.type WifiData_PollWriteFriendRecords, %function
 	.set func_02055F50, 0x02055F50
 	.type func_02055F50, %function
 	.set func_02055FC4, 0x02055FC4

@@ -365,7 +365,7 @@ ov00_func_021DA6F0: @ 0x021DA6F0
 	tst r1, #1
 	moveq r0, #0
 	popeq {r3, r4, r5, pc}
-	bl ov00_func_021DA820
+	bl BoardCmdQueue_StartCmds
 	cmp r0, #0
 	movne r0, #2
 	popne {r3, r4, r5, pc}
@@ -407,8 +407,8 @@ ov00_data_021DA780: @ 0x021DA780
 ov00_data_021DA784: @ 0x021DA784
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021DA788
-ov00_func_021DA788: @ 0x021DA788
+	arm_func_start BoardCmdQueue_CallHook58
+BoardCmdQueue_CallHook58: @ 0x021DA788
 	push {r3, r4, r5, lr}
 	ldr r1, [r0]
 	cmp r1, #0
@@ -420,7 +420,7 @@ ov00_func_021DA788: @ 0x021DA788
 	tst r0, #1
 	beq .L_021DA7B4
 	mov r0, r5
-	bl ov00_func_022093C8
+	bl BoardCmd_CallHook58
 .L_021DA7B4:
 	add r4, r4, #1
 	cmp r4, #8
@@ -428,8 +428,8 @@ ov00_func_021DA788: @ 0x021DA788
 	blt .L_021DA7A0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DA7C8
-ov00_func_021DA7C8: @ 0x021DA7C8
+	arm_func_start BoardCmdQueue_CallHook5C
+BoardCmdQueue_CallHook5C: @ 0x021DA7C8
 	push {r3, r4, r5, lr}
 	ldr r1, [r0]
 	cmp r1, #0
@@ -441,7 +441,7 @@ ov00_func_021DA7C8: @ 0x021DA7C8
 	tst r0, #1
 	beq .L_021DA7F4
 	mov r0, r5
-	bl ov00_func_022093E0
+	bl BoardCmd_CallHook5C
 .L_021DA7F4:
 	add r4, r4, #1
 	cmp r4, #8
@@ -458,11 +458,11 @@ ov00_func_021DA808: @ 0x021DA808
 	str r1, [r0]
 	bx lr
 
-	arm_func_start ov00_func_021DA820
-ov00_func_021DA820: @ 0x021DA820
+	arm_func_start BoardCmdQueue_StartCmds
+BoardCmdQueue_StartCmds: @ 0x021DA820
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r4, r0
-	bl ov00_func_021DA904
+	bl BoardCmdQueue_IsBlocked
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -472,13 +472,13 @@ ov00_func_021DA820: @ 0x021DA820
 	mvn r6, #0
 .L_021DA848:
 	mov r0, r4
-	bl ov00_func_021DA898
+	bl BoardCmdQueue_ReadCmd
 	ldrsh r0, [r4, #0x60]
 	cmp r0, r6
 	moveq r0, #1
 	popeq {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r4
-	bl ov00_func_021DA93C
+	bl BoardCmdQueue_FindFreeSlot
 	mov r3, r0
 	mla sb, r3, r5, r8
 	str r7, [sp]
@@ -492,8 +492,8 @@ ov00_func_021DA820: @ 0x021DA820
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start ov00_func_021DA898
-ov00_func_021DA898: @ 0x021DA898
+	arm_func_start BoardCmdQueue_ReadCmd
+BoardCmdQueue_ReadCmd: @ 0x021DA898
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r4, [r5, #0x54]
@@ -522,8 +522,8 @@ ov00_func_021DA898: @ 0x021DA898
 	str r0, [r5, #0x54]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DA904
-ov00_func_021DA904: @ 0x021DA904
+	arm_func_start BoardCmdQueue_IsBlocked
+BoardCmdQueue_IsBlocked: @ 0x021DA904
 	add r2, r0, #0x64
 	mov r1, #0
 .L_021DA90C:
@@ -541,8 +541,8 @@ ov00_func_021DA904: @ 0x021DA904
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_021DA93C
-ov00_func_021DA93C: @ 0x021DA93C
+	arm_func_start BoardCmdQueue_FindFreeSlot
+BoardCmdQueue_FindFreeSlot: @ 0x021DA93C
 	mvn r2, #0
 	mov r3, #0
 .L_021DA944:
@@ -617,7 +617,7 @@ ov00_func_021DAA04: @ 0x021DAA04
 	bx ip
 	.global ov00_data_021DAA10
 ov00_data_021DAA10: @ 0x021DAA10
-	.word ov00_func_021DA788
+	.word BoardCmdQueue_CallHook58
 	.global ov00_data_021DAA14
 ov00_data_021DAA14: @ 0x021DAA14
 	.word 0x02229098
@@ -629,7 +629,7 @@ ov00_func_021DAA18: @ 0x021DAA18
 	bx ip
 	.global ov00_data_021DAA24
 ov00_data_021DAA24: @ 0x021DAA24
-	.word ov00_func_021DA7C8
+	.word BoardCmdQueue_CallHook5C
 	.global ov00_data_021DAA28
 ov00_data_021DAA28: @ 0x021DAA28
 	.word 0x02229098
@@ -646,8 +646,8 @@ ov00_func_021DAA2C: @ 0x021DAA2C
 ov00_data_021DAA44: @ 0x021DAA44
 	.word 0x02229094
 
-	arm_func_start ov00_func_021DAA48
-ov00_func_021DAA48: @ 0x021DAA48
+	arm_func_start BoardCmdQueue_AnyOtherActive
+BoardCmdQueue_AnyOtherActive: @ 0x021DAA48
 	ldr r3, ov00_data_021DAA88
 	ldr r2, ov00_data_021DAA8C
 	mov ip, #0
@@ -691,8 +691,8 @@ ov00_func_021DAAA0: @ 0x021DAAA0
 ov00_data_021DAAAC: @ 0x021DAAAC
 	.word 0x02229094
 
-	arm_func_start ov00_func_021DAAB0
-ov00_func_021DAAB0: @ 0x021DAAB0
+	arm_func_start BoardCmdUpdate00_Nop
+BoardCmdUpdate00_Nop: @ 0x021DAAB0
 	mov r0, #1
 	bx lr
 
@@ -863,13 +863,13 @@ BoardCmdUpdate0C_Wait: @ 0x021DAC78
 	movgt r0, #0
 	bx lr
 
-	arm_func_start ov00_func_021DAC94
-ov00_func_021DAC94: @ 0x021DAC94
+	arm_func_start BoardCmdUpdate0D_WaitOtherCmds
+BoardCmdUpdate0D_WaitOtherCmds: @ 0x021DAC94
 	push {r3, lr}
 	mov r1, r0
 	ldr r0, [r1, #0x40]
 	ldr r1, [r1, #0x44]
-	bl ov00_func_021DAA48
+	bl BoardCmdQueue_AnyOtherActive
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -918,8 +918,8 @@ ov00_data_021DAD34: @ 0x021DAD34
 ov00_data_021DAD38: @ 0x021DAD38
 	.word 0x0219C6E0
 
-	arm_func_start BoardCmdUpdate24_CloseTextBox
-BoardCmdUpdate24_CloseTextBox: @ 0x021DAD3C
+	arm_func_start BoardCmdUpdate23_CloseTextBoxOnRequest
+BoardCmdUpdate23_CloseTextBoxOnRequest: @ 0x021DAD3C
 	push {r3, lr}
 	ldr r1, ov00_data_021DAD70
 	ldr r2, [r1, #4]
@@ -937,8 +937,8 @@ BoardCmdUpdate24_CloseTextBox: @ 0x021DAD3C
 ov00_data_021DAD70: @ 0x021DAD70
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DAD74
-ov00_func_021DAD74: @ 0x021DAD74
+	arm_func_start BoardCmdUpdate24_WaitTextBoxClosed
+BoardCmdUpdate24_WaitTextBoxClosed: @ 0x021DAD74
 	ldr r0, ov00_data_021DAD90
 	ldr r0, [r0, #4]
 	lsl r0, r0, #0x1e
@@ -1001,17 +1001,17 @@ ov00_data_021DAE20: @ 0x021DAE20
 ov00_data_021DAE24: @ 0x021DAE24
 	.word 0x02229034
 
-	arm_func_start ov00_func_021DAE28
-ov00_func_021DAE28: @ 0x021DAE28
+	arm_func_start BoardCmdUpdate28_ShowBars
+BoardCmdUpdate28_ShowBars: @ 0x021DAE28
 	push {r3, lr}
-	bl ov00_func_02209628
+	bl BoardBars_Update
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DAE40
-ov00_func_021DAE40: @ 0x021DAE40
+	arm_func_start BoardCmdUpdate29_HideBars
+BoardCmdUpdate29_HideBars: @ 0x021DAE40
 	ldr r0, ov00_data_021DAE5C
 	ldr r0, [r0, #4]
 	lsl r0, r0, #0x1d
@@ -1075,8 +1075,8 @@ BoardCmdUpdate30_HideSprite: @ 0x021DAEC8
 ov00_data_021DAEE4: @ 0x021DAEE4
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DAEE8
-ov00_func_021DAEE8: @ 0x021DAEE8
+	arm_func_start BoardCmdUpdate32_WaitBoardState
+BoardCmdUpdate32_WaitBoardState: @ 0x021DAEE8
 	ldr r1, ov00_data_021DAF04
 	ldrsh r2, [r0, #0x30]
 	ldr r0, [r1, #0x18]
@@ -1088,8 +1088,8 @@ ov00_func_021DAEE8: @ 0x021DAEE8
 ov00_data_021DAF04: @ 0x021DAF04
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DAF08
-ov00_func_021DAF08: @ 0x021DAF08
+	arm_func_start BoardCmdUpdate36_InvestInSquare
+BoardCmdUpdate36_InvestInSquare: @ 0x021DAF08
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xbc]
@@ -1118,7 +1118,7 @@ ov00_func_021DAF08: @ 0x021DAF08
 	ldrh r1, [r4, #0xc8]
 	mov r0, r5
 	mov r2, #0
-	bl func_020349CC
+	bl Square_AddValue
 	ldr r0, [r4, #0xbc]
 	add r0, r0, #1
 	str r0, [r4, #0xbc]
@@ -1167,8 +1167,8 @@ ov00_func_021DAF08: @ 0x021DAF08
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021DB008
-ov00_func_021DB008: @ 0x021DB008
+	arm_func_start BoardCmdUpdate39_CloseEtcItadakiPanelOnRequest
+BoardCmdUpdate39_CloseEtcItadakiPanelOnRequest: @ 0x021DB008
 	push {r3, lr}
 	ldr r1, ov00_data_021DB040
 	ldr r0, [r1, #4]
@@ -1180,7 +1180,7 @@ ov00_func_021DB008: @ 0x021DB008
 	bic r2, r0, #0x800
 	ldr r0, ov00_data_021DB044
 	str r2, [r1, #4]
-	bl ov00_func_022028C0
+	bl EtcItadakiPanel_Close
 	mov r0, #1
 	pop {r3, pc}
 	.global ov00_data_021DB040
@@ -1190,8 +1190,8 @@ ov00_data_021DB040: @ 0x021DB040
 ov00_data_021DB044: @ 0x021DB044
 	.word 0x0222C0E8
 
-	arm_func_start ov00_func_021DB048
-ov00_func_021DB048: @ 0x021DB048
+	arm_func_start BoardCmdUpdate3B_CloseEtcHaitouPanelOnRequest
+BoardCmdUpdate3B_CloseEtcHaitouPanelOnRequest: @ 0x021DB048
 	push {r3, lr}
 	ldr r1, ov00_data_021DB080
 	ldr r0, [r1, #4]
@@ -1203,7 +1203,7 @@ ov00_func_021DB048: @ 0x021DB048
 	bic r2, r0, #0x200
 	ldr r0, ov00_data_021DB084
 	str r2, [r1, #4]
-	bl ov00_func_02203AA0
+	bl EtcHaitouPanel_Close
 	mov r0, #1
 	pop {r3, pc}
 	.global ov00_data_021DB080
@@ -1213,8 +1213,8 @@ ov00_data_021DB080: @ 0x021DB080
 ov00_data_021DB084: @ 0x021DB084
 	.word 0x0222C304
 
-	arm_func_start ov00_func_021DB088
-ov00_func_021DB088: @ 0x021DB088
+	arm_func_start BoardCmdUpdate3D_RunNotEnoughMoney
+BoardCmdUpdate3D_RunNotEnoughMoney: @ 0x021DB088
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r0, ov00_data_021DB108
@@ -1234,7 +1234,7 @@ ov00_func_021DB088: @ 0x021DB088
 	movne r0, #0x17
 	strne r0, [sp, #4]
 	ldr r0, ov00_data_021DB108
-	bl ov00_func_021F72FC
+	bl NotEnoughMoney_Update
 	cmp r0, #0
 	addne sp, sp, #8
 	movne r0, #0
@@ -1254,8 +1254,8 @@ ov00_data_021DB108: @ 0x021DB108
 ov00_data_021DB10C: @ 0x021DB10C
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DB110
-ov00_func_021DB110: @ 0x021DB110
+	arm_func_start BoardCmdUpdate3E_WaitNotEnoughMoneyDone
+BoardCmdUpdate3E_WaitNotEnoughMoneyDone: @ 0x021DB110
 	ldr r0, ov00_data_021DB12C
 	ldr r0, [r0, #4]
 	lsl r0, r0, #0x11
@@ -1267,8 +1267,8 @@ ov00_func_021DB110: @ 0x021DB110
 ov00_data_021DB12C: @ 0x021DB12C
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DB130
-ov00_func_021DB130: @ 0x021DB130
+	arm_func_start BoardCmdUpdate40_HoldDpad
+BoardCmdUpdate40_HoldDpad: @ 0x021DB130
 	push {r4, lr}
 	ldr r2, [r0, #0xbc]
 	ldr r1, ov00_data_021DB1BC
@@ -1294,17 +1294,17 @@ ov00_func_021DB130: @ 0x021DB130
 	add r0, r4, #0x14c
 	mov r1, #2
 	strh r3, [r2, #0x5c]
-	bl func_0203288C
+	bl Pad_Update
 	mov r0, #1
 	pop {r4, pc}
 .L_021DB198:
 	mov r0, r1
-	bl func_02032A2C
+	bl Pad_DirToKeys
 	add r1, r4, #0x100
 	strh r0, [r1, #0x5c]
 	add r0, r4, #0x14c
 	mov r1, #2
-	bl func_0203288C
+	bl Pad_Update
 .L_021DB1B4:
 	mov r0, #0
 	pop {r4, pc}
@@ -1312,8 +1312,8 @@ ov00_func_021DB130: @ 0x021DB130
 ov00_data_021DB1BC: @ 0x021DB1BC
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DB1C0
-ov00_func_021DB1C0: @ 0x021DB1C0
+	arm_func_start BoardCmdUpdate42_CloseMiseAreaKabuPanelOnRequest
+BoardCmdUpdate42_CloseMiseAreaKabuPanelOnRequest: @ 0x021DB1C0
 	push {r3, lr}
 	ldr r1, ov00_data_021DB1F8
 	ldr r0, [r1, #4]
@@ -1325,7 +1325,7 @@ ov00_func_021DB1C0: @ 0x021DB1C0
 	bic r2, r0, #0x8000
 	ldr r0, ov00_data_021DB1FC
 	str r2, [r1, #4]
-	bl ov00_func_02205360
+	bl MiseAreaKabuPanel_Close
 	mov r0, #1
 	pop {r3, pc}
 	.global ov00_data_021DB1F8
@@ -1335,8 +1335,8 @@ ov00_data_021DB1F8: @ 0x021DB1F8
 ov00_data_021DB1FC: @ 0x021DB1FC
 	.word 0x0222C7FC
 
-	arm_func_start ov00_func_021DB200
-ov00_func_021DB200: @ 0x021DB200
+	arm_func_start BoardCmdUpdate2C_WaitTextBoxAndBarsClosed
+BoardCmdUpdate2C_WaitTextBoxAndBarsClosed: @ 0x021DB200
 	ldr r0, ov00_data_021DB230
 	ldr r0, [r0, #4]
 	lsl r1, r0, #0x1f
@@ -1761,8 +1761,8 @@ ov00_data_021DB6C4: @ 0x021DB6C4
 ov00_data_021DB6C8: @ 0x021DB6C8
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021DB6CC
-ov00_func_021DB6CC: @ 0x021DB6CC
+	arm_func_start BoardCmdStart58_CameraFollowPlayer
+BoardCmdStart58_CameraFollowPlayer: @ 0x021DB6CC
 	push {r3, lr}
 	ldrsh r2, [r0, #0x30]
 	cmp r2, #4
@@ -1775,7 +1775,7 @@ ov00_func_021DB6CC: @ 0x021DB6CC
 	cmp r1, #0
 	ldr r0, ov00_data_021DB710
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB708
@@ -1788,11 +1788,11 @@ ov00_data_021DB70C: @ 0x021DB70C
 ov00_data_021DB710: @ 0x021DB710
 	.word 0x02228D88
 
-	arm_func_start ov00_func_021DB714
-ov00_func_021DB714: @ 0x021DB714
+	arm_func_start BoardCmdStart59_CameraSnapToGoal
+BoardCmdStart59_CameraSnapToGoal: @ 0x021DB714
 	push {r3, lr}
 	ldr r0, ov00_data_021DB728
-	bl func_02059DC0
+	bl Camera_SnapToGoal
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DB728
@@ -2035,8 +2035,8 @@ BoardCmdStart0C_Wait: @ 0x021DB9C0
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DB9E0
-ov00_func_021DB9E0: @ 0x021DB9E0
+	arm_func_start BoardCmdStart0D_WaitOtherCmds
+BoardCmdStart0D_WaitOtherCmds: @ 0x021DB9E0
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
@@ -2044,8 +2044,8 @@ ov00_func_021DB9E0: @ 0x021DB9E0
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DB9F8
-ov00_func_021DB9F8: @ 0x021DB9F8
+	arm_func_start BoardCmdStart0E_WaitKeys
+BoardCmdStart0E_WaitKeys: @ 0x021DB9F8
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
@@ -2224,8 +2224,8 @@ ov00_func_021DBBE8: @ 0x021DBBE8
 ov00_data_021DBC00: @ 0x021DBC00
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBC04
-ov00_func_021DBC04: @ 0x021DBC04
+	arm_func_start BoardCmdStart28_ShowBars
+BoardCmdStart28_ShowBars: @ 0x021DBC04
 	push {r3, lr}
 	ldr r2, ov00_data_021DBC2C
 	ldrsh r1, [r0, #0x30]
@@ -2233,7 +2233,7 @@ ov00_func_021DBC04: @ 0x021DBC04
 	lsl r2, r2, #0x1d
 	asrs r2, r2, #0x1f
 	bne .L_021DBC24
-	bl ov00_func_022095B4
+	bl BoardBars_Open
 .L_021DBC24:
 	mov r0, #1
 	pop {r3, pc}
@@ -2241,8 +2241,8 @@ ov00_func_021DBC04: @ 0x021DBC04
 ov00_data_021DBC2C: @ 0x021DBC2C
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBC30
-ov00_func_021DBC30: @ 0x021DBC30
+	arm_func_start BoardCmdStart29_HideBars
+BoardCmdStart29_HideBars: @ 0x021DBC30
 	ldr r0, ov00_data_021DBC50
 	ldr r1, [r0, #4]
 	lsl r1, r1, #0x1d
@@ -2315,16 +2315,16 @@ BoardCmdStart30_HideSprite: @ 0x021DBCBC
 ov00_data_021DBCF0: @ 0x021DBCF0
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DBCF4
-ov00_func_021DBCF4: @ 0x021DBCF4
+	arm_func_start BoardCmdStart31_RequestBoardState
+BoardCmdStart31_RequestBoardState: @ 0x021DBCF4
 	push {r3, lr}
 	ldrsh r0, [r0, #0x30]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_021DBD08
-ov00_func_021DBD08: @ 0x021DBD08
+	arm_func_start BoardCmdStart32_WaitBoardState
+BoardCmdStart32_WaitBoardState: @ 0x021DBD08
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
@@ -2423,8 +2423,8 @@ ov00_data_021DBE18: @ 0x021DBE18
 ov00_data_021DBE1C: @ 0x021DBE1C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021DBE20
-ov00_func_021DBE20: @ 0x021DBE20
+	arm_func_start BoardCmdStart36_InvestInSquare
+BoardCmdStart36_InvestInSquare: @ 0x021DBE20
 	push {r3, lr}
 	ldr r1, ov00_data_021DBE7C
 	ldrsh r2, [r0, #0x30]
@@ -2586,8 +2586,8 @@ ov00_data_021DBFD8: @ 0x021DBFD8
 ov00_data_021DBFDC: @ 0x021DBFDC
 	.word ov00_func_021DBF2C
 
-	arm_func_start ov00_func_021DBFE0
-ov00_func_021DBFE0: @ 0x021DBFE0
+	arm_func_start BoardCmdStart3A_CloseEtcItadakiPanel
+BoardCmdStart3A_CloseEtcItadakiPanel: @ 0x021DBFE0
 	ldr r0, ov00_data_021DC000
 	ldr r1, [r0, #4]
 	lsl r2, r1, #0x14
@@ -2655,8 +2655,8 @@ ov00_data_021DC098: @ 0x021DC098
 ov00_data_021DC09C: @ 0x021DC09C
 	.word ov00_func_021DC004
 
-	arm_func_start ov00_func_021DC0A0
-ov00_func_021DC0A0: @ 0x021DC0A0
+	arm_func_start BoardCmdStart3C_CloseEtcHaitouPanel
+BoardCmdStart3C_CloseEtcHaitouPanel: @ 0x021DC0A0
 	ldr r0, ov00_data_021DC0C0
 	ldr r1, [r0, #4]
 	lsl r2, r1, #0x16
@@ -2669,12 +2669,12 @@ ov00_func_021DC0A0: @ 0x021DC0A0
 ov00_data_021DC0C0: @ 0x021DC0C0
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DC0C4
-ov00_func_021DC0C4: @ 0x021DC0C4
+	arm_func_start BoardCmdStart3D_RunNotEnoughMoney
+BoardCmdStart3D_RunNotEnoughMoney: @ 0x021DC0C4
 	push {r3, lr}
 	ldr r0, ov00_data_021DC0EC
 	mov r1, #0
-	bl ov00_func_021F716C
+	bl NotEnoughMoney_Begin
 	ldr r1, ov00_data_021DC0F0
 	mov r0, #1
 	ldr r2, [r1, #4]
@@ -2688,8 +2688,8 @@ ov00_data_021DC0EC: @ 0x021DC0EC
 ov00_data_021DC0F0: @ 0x021DC0F0
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DC0F4
-ov00_func_021DC0F4: @ 0x021DC0F4
+	arm_func_start BoardCmdStart3E_ForceNotEnoughMoneyInput
+BoardCmdStart3E_ForceNotEnoughMoneyInput: @ 0x021DC0F4
 	push {r3, lr}
 	ldr r3, ov00_data_021DC128
 	ldr r1, [r3, #4]
@@ -2770,8 +2770,8 @@ ov00_data_021DC1CC: @ 0x021DC1CC
 ov00_data_021DC1D0: @ 0x021DC1D0
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DC1D4
-ov00_func_021DC1D4: @ 0x021DC1D4
+	arm_func_start BoardCmdStart40_HoldDpad
+BoardCmdStart40_HoldDpad: @ 0x021DC1D4
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
@@ -2835,8 +2835,8 @@ ov00_data_021DC270: @ 0x021DC270
 ov00_data_021DC274: @ 0x021DC274
 	.word ov00_func_021DC208
 
-	arm_func_start ov00_func_021DC278
-ov00_func_021DC278: @ 0x021DC278
+	arm_func_start BoardCmdStart43_CloseMiseAreaKabuPanel
+BoardCmdStart43_CloseMiseAreaKabuPanel: @ 0x021DC278
 	ldr r0, ov00_data_021DC298
 	ldr r1, [r0, #4]
 	lsl r2, r1, #0x10
@@ -2849,8 +2849,8 @@ ov00_func_021DC278: @ 0x021DC278
 ov00_data_021DC298: @ 0x021DC298
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DC29C
-ov00_func_021DC29C: @ 0x021DC29C
+	arm_func_start BoardCmdStart2C_RestoreSavedFlag
+BoardCmdStart2C_RestoreSavedFlag: @ 0x021DC29C
 	push {r3, lr}
 	ldr r1, ov00_data_021DC2CC
 	ldr r3, ov00_data_021DC2D0
@@ -3158,7 +3158,7 @@ SceneBoard_Init: @ 0x021DC3F8
 .L_021DC68C:
 	ldr r0, ov00_data_021DC8E8
 	mov r1, #0
-	bl func_0203288C
+	bl Pad_Update
 	ldr r0, ov00_data_021DC8EC
 	mov r1, #1
 	mov r2, #0x2800
@@ -3233,7 +3233,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	beq .L_021DC7C0
 	bl ov00_func_021DD4B8
 	mov r0, #0
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	bl Turn_ShowStartMessage
 	b .L_021DC7D0
 .L_021DC7C0:
@@ -4649,7 +4649,7 @@ ov00_func_021DD714: @ 0x021DD714
 	mov r1, r8
 	add r0, sb, #0x14c
 	strh r3, [r2, #0x5c]
-	bl func_0203288C
+	bl Pad_Update
 	add r5, r5, #1
 	cmp r5, #4
 	add r6, r6, #0x2c8
@@ -4666,7 +4666,7 @@ ov00_func_021DD714: @ 0x021DD714
 	mov r1, r4
 	add r0, r6, #0x14c
 	strh r3, [r2, #0x5c]
-	bl func_0203288C
+	bl Pad_Update
 .L_021DD88C:
 	add r5, r5, #1
 	cmp r5, #3
@@ -5477,7 +5477,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r0, ov00_data_021DECB8
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, ov00_data_021DECC0
 	mov r2, #8
 	add r1, r0, #0x7e00
@@ -5512,11 +5512,11 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r3, r0
 	bl ov00_func_021DA96C
 	mov r0, #0x28
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE288:
 	mov r0, #1
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE294:
 	ldr r0, ov00_data_021DECA4
@@ -5575,7 +5575,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r0, #0x22
 	str r2, [r1, #0x1f4]
 	str r5, [r1, #0x1fc]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE36C:
 	cmp r0, #0x17
@@ -5585,7 +5585,7 @@ ov00_func_021DE094: @ 0x021DE094
 	str r1, [sp, #4]
 	bl ov00_func_021DAA90
 	mov r0, r5
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE390:
 	ldr r0, ov00_data_021DECA4
@@ -5612,7 +5612,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r0, #1
 	bl ov00_func_021E0054
 	mov r0, #3
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE3F4:
 	ldr r0, ov00_data_021DECE0
@@ -5630,13 +5630,13 @@ ov00_func_021DE094: @ 0x021DE094
 	b .L_021DE440
 .L_021DE424:
 	mov r0, #5
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DE440
 .L_021DE430:
 	mov r0, #0x90
 	bl func_0203215C
 	mov r0, #3
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 .L_021DE440:
 	mov r0, #1
 	str r0, [sp, #4]
@@ -5653,11 +5653,11 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #4
 	bne .L_021DE480
 	mov r0, #0x28
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE480:
 	mov r0, #0x18
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE48C:
 	ldr r0, ov00_data_021DECE4
@@ -5666,7 +5666,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #3
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE4AC:
 	ldr r0, ov00_data_021DECA4
@@ -5699,7 +5699,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r0, #0x90
 	bl func_0203215C
 	mov r0, #3
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE52C:
 	ldr r0, ov00_data_021DECE0
@@ -5716,7 +5716,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #8
 	mov r0, #0x24
 	str r2, [r1, #0x1f0]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE568:
 	ldr r0, ov00_data_021DECF8
@@ -5730,7 +5730,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #0xe
 	mov r0, #0x24
 	str r2, [r1, #0x1f0]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE59C:
 	ldr r0, ov00_data_021DECFC
@@ -5744,7 +5744,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #0xe
 	mov r0, #0x24
 	str r2, [r1, #0x1f0]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE5D0:
 	ldr r0, ov00_data_021DED00
@@ -5758,7 +5758,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #0xe
 	mov r0, #0x24
 	str r2, [r1, #0x1f0]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE604:
 	ldr r0, ov00_data_021DED04
@@ -5770,7 +5770,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #8
 	mov r0, #0x24
 	str r2, [r1, #0x1f0]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE630:
 	ldr r0, [sp, #4]
@@ -5783,7 +5783,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #8
 	mov r0, #0x22
 	str r2, [r1, #0x1fc]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE660:
 	cmp r0, #0x17
@@ -5791,7 +5791,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r1, #1
 	mov r0, #8
 	str r1, [sp, #4]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE67C:
 	ldr r0, ov00_data_021DECE0
@@ -5805,7 +5805,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0xf
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE6AC:
 	ldr r0, ov00_data_021DED0C
@@ -5814,7 +5814,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0xf
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE6CC:
 	ldr r0, [sp, #4]
@@ -5832,7 +5832,7 @@ ov00_func_021DE094: @ 0x021DE094
 	strh r2, [r1]
 	bl ov00_func_021E0054
 	mov r0, #0xf
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE710:
 	ldr r0, ov00_data_021DECE0
@@ -5846,7 +5846,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0x13
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE740:
 	ldr r0, ov00_data_021DED1C
@@ -5856,7 +5856,7 @@ ov00_func_021DE094: @ 0x021DE094
 	bne .L_021DEC5C
 	ldr r0, ov00_data_021DECA4
 	ldr r0, [r0, #0x30]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE764:
 	ldr r0, ov00_data_021DED20
@@ -5873,11 +5873,11 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #0x800
 	bl func_020319FC
 	mov r0, #0x29
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE7A4:
 	mov r0, #0x13
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE7B0:
 	ldr r0, ov00_data_021DED24
@@ -5890,11 +5890,11 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #4
 	bne .L_021DE7E0
 	mov r0, #0x28
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE7E0:
 	mov r0, #0x1a
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE7EC:
 	ldr r0, ov00_data_021DED28
@@ -5909,7 +5909,7 @@ ov00_func_021DE094: @ 0x021DE094
 	and r1, r1, #0x4000
 	cmp r1, #0x4000
 	moveq r0, #0x20
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE824:
 	ldr r0, ov00_data_021DED2C
@@ -5918,7 +5918,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0x1b
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE844:
 	ldr r0, [sp, #4]
@@ -5966,7 +5966,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r5, #0x22
 .L_021DE8E8:
 	mov r0, r5
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	mov r0, #1
 	str r0, [sp, #4]
 	b .L_021DEC5C
@@ -5996,11 +5996,11 @@ ov00_func_021DE094: @ 0x021DE094
 	b .L_021DE9B8
 .L_021DE940:
 	mov r0, #0x20
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE94C:
 	mov r0, #0x19
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE958:
 	ldr r0, ov00_data_021DECA4
@@ -6012,7 +6012,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldrsh r1, [r1, #0xd2]
 	bl ov00_func_021CA51C
 	mov r0, #4
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE984:
 	ldr r0, ov00_data_021DECB4
@@ -6026,11 +6026,11 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r1, #1
 	bl ov00_func_021CA8F8
 	mov r0, #0x18
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE9B8:
 	mov r0, #0x1d
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DE9C4:
 	ldr r0, [sp, #4]
@@ -6047,22 +6047,22 @@ ov00_func_021DE094: @ 0x021DE094
 	str r0, [r1, #0x1f4]
 	mov r0, #0x22
 	str r2, [r1, #0x1fc]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEA04:
 	mov r1, #1
 	mov r0, #0x20
 	str r1, [sp, #4]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEA18:
 	mov r0, #0x1f
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEA24:
 	ldr r0, ov00_data_021DED34
 	add r1, sp, #4
-	bl ov00_func_021F72FC
+	bl NotEnoughMoney_Update
 	cmp r0, #0
 	bne .L_021DEC5C
 	ldr r0, ov00_data_021DECD0
@@ -6070,7 +6070,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #4
 	bne .L_021DEA54
 	mov r0, #0x28
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEA54:
 	ldr r0, ov00_data_021DECA4
@@ -6079,11 +6079,11 @@ ov00_func_021DE094: @ 0x021DE094
 	beq .L_021DEA74
 	bl ov00_func_021D7AE8
 	mov r0, #0x27
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEA74:
 	mov r0, #0x21
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEA80:
 	ldr r0, [sp, #4]
@@ -6106,7 +6106,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r1, #1
 	mov r0, #0x25
 	str r1, [sp, #4]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEAD0:
 	mov r0, #1
@@ -6116,7 +6116,7 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #0x25
 	mov r0, #0x22
 	str r2, [r1, #0x1fc]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEAF4:
 	ldr r0, ov00_data_021DED38
@@ -6124,7 +6124,7 @@ ov00_func_021DE094: @ 0x021DE094
 	str r1, [sp, #4]
 	bl func_0204F660
 	mov r0, #0x26
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEB10:
 	ldr r0, ov00_data_021DED3C
@@ -6137,7 +6137,7 @@ ov00_func_021DE094: @ 0x021DE094
 	str r0, [r1, #0x1f4]
 	mov r0, #0x22
 	str r2, [r1, #0x1fc]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEB40:
 	ldr r0, ov00_data_021DED40
@@ -6145,7 +6145,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #0
 	beq .L_021DEC5C
 	mov r0, #0x23
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEB5C:
 	ldr r0, [sp, #4]
@@ -6160,14 +6160,14 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r1, ov00_data_021DECA4
 	mov r0, #0x22
 	str r2, [r1, #0x1f4]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEB94:
 	mov r1, #1
 	ldr r0, ov00_data_021DECA4
 	str r1, [sp, #4]
 	ldr r0, [r0, #0x1fc]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	ldr r0, ov00_data_021DECA4
 	ldr r0, [r0, #0x1fc]
 	cmp r0, #8
@@ -6183,7 +6183,7 @@ ov00_func_021DE094: @ 0x021DE094
 	beq .L_021DEC5C
 	ldr r0, ov00_data_021DECA4
 	ldr r0, [r0, #0x1f0]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEBE8:
 	ldr r0, [r4, #0x20]
@@ -6191,7 +6191,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r1, [r1, #4]
 	blx r1
 	mov r0, #0
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEC04:
 	ldr r0, [r4, #0x20]
@@ -6199,7 +6199,7 @@ ov00_func_021DE094: @ 0x021DE094
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0x25
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEC20:
 	ldr r0, ov00_data_021DED48
@@ -6210,14 +6210,14 @@ ov00_func_021DE094: @ 0x021DE094
 	mov r2, #1
 	mov r0, #0x29
 	str r2, [r1, #0x1b0]
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	b .L_021DEC5C
 .L_021DEC48:
 	bl ov00_func_021DAA2C
 	cmp r0, #0
 	bne .L_021DEC5C
 	mov r0, #0x29
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 .L_021DEC5C:
 	ldr r0, [sp, #4]
 	cmp r0, #1
@@ -6367,8 +6367,8 @@ ov00_data_021DED44: @ 0x021DED44
 ov00_data_021DED48: @ 0x021DED48
 	.word 0x02229840
 
-	arm_func_start ov00_func_021DED4C
-ov00_func_021DED4C: @ 0x021DED4C
+	arm_func_start Board_RequestState
+Board_RequestState: @ 0x021DED4C
 	push {r3, lr}
 	ldr r2, ov00_data_021DEDA0
 	ldr r1, [r2]
@@ -6668,7 +6668,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF87C
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, [r4, #0x20]
 	bl func_0203829C
 	cmp r0, #0
@@ -6767,7 +6767,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF87C
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 .L_021DF208:
 	ldr r0, [r4, #0x20]
 	ldr r1, [r0, #0x184]
@@ -6804,7 +6804,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF87C
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, ov00_data_021DF87C
 	ldr r1, ov00_data_021DF8AC
 	mov r2, #0x190
@@ -6921,7 +6921,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF87C
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	b .L_021DF83C
 .L_021DF45C:
 	ldr r0, ov00_data_021DF878
@@ -7148,7 +7148,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 .L_021DF780:
 	ldr r0, ov00_data_021DF8F8
 	mov r1, #0
-	bl ov00_func_021F716C
+	bl NotEnoughMoney_Begin
 	b .L_021DF83C
 .L_021DF790:
 	ldr r2, ov00_data_021DF874
@@ -8986,15 +8986,15 @@ ov00_func_021E0B58: @ 0x021E0B58
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0BD0:
 	mov r0, #8
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0BDC:
 	mov r0, #0xf
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0BE8:
 	mov r0, #0x13
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0BF4:
 	ldr r1, [r6]
@@ -9057,15 +9057,15 @@ ov00_func_021E0B58: @ 0x021E0B58
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0CA0:
 	mov r0, #4
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0CAC:
 	mov r0, #6
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0CB8:
 	mov r0, #7
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0CC4:
 	mov r1, #0
@@ -9080,17 +9080,17 @@ ov00_func_021E0B58: @ 0x021E0B58
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0CEC:
 	mov r0, #0x18
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0CF8:
 	mov r0, #0x15
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0D04:
 	mov r0, #0x8f
 	bl func_0203215C
 	mov r0, #7
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E0D18:
 	str r1, [r6]
@@ -9632,7 +9632,7 @@ ov00_func_021E1364: @ 0x021E1364
 	cmp r2, #0
 	bne .L_021E1448
 	mov r0, #3
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1448:
 	ldr r1, [r4, #0x14]
@@ -9649,15 +9649,15 @@ ov00_func_021E1364: @ 0x021E1364
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1478:
 	mov r0, #8
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1484:
 	mov r0, #0xf
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1490:
 	mov r0, #0x13
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E149C:
 	ldr r0, [r4, #0x10]
@@ -9713,47 +9713,47 @@ ov00_func_021E1364: @ 0x021E1364
 	b .L_021E1594
 .L_021E1534:
 	mov r0, #9
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1540:
 	mov r0, #0xa
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E154C:
 	mov r0, #0xb
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1558:
 	mov r0, #0xc
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1564:
 	mov r0, #0xd
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1570:
 	mov r0, #0x10
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E157C:
 	mov r0, #0x11
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1588:
 	mov r0, #0x12
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1594:
 	mov r0, #0x16
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E15A0:
 	mov r0, #0x15
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E15AC:
 	mov r0, #0x14
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E15B8:
 	mov r1, #0
@@ -9761,7 +9761,7 @@ ov00_func_021E1364: @ 0x021E1364
 	str r1, [r4, #0xc]
 	bl func_0203215C
 	mov r0, #3
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	ldr r0, ov00_data_021E1620
 	cmp r5, r0
 	popne {r3, r4, r5, r6, r7, pc}
@@ -9770,17 +9770,17 @@ ov00_func_021E1364: @ 0x021E1364
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E15E8:
 	mov r0, #0x18
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E15F4:
 	mov r0, #0x15
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1600:
 	mov r0, #0x8f
 	bl func_0203215C
 	mov r0, #7
-	bl ov00_func_021DED4C
+	bl Board_RequestState
 	pop {r3, r4, r5, r6, r7, pc}
 .L_021E1614:
 	str r2, [r6]
@@ -10559,7 +10559,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	ldr r0, ov00_data_021E2108
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	mov r0, #3
 	str r0, [r6, #0x18]
 	b .L_021E20E8
@@ -10611,7 +10611,7 @@ ov00_func_021E1E04: @ 0x021E1E04
 	ldr r0, ov00_data_021E2108
 	cmp r1, #0
 	addne r1, r1, #4
-	bl func_02059CF8
+	bl Camera_FollowObject
 	ldr r0, [r6, #0x24]
 	add r3, sp, #0
 	add r0, r0, #0x14

@@ -182,22 +182,22 @@
 	.type TextSprite_InitString, %function
 	.set TextSprite_SetString, 0x020535F8
 	.type TextSprite_SetString, %function
-	.set func_020549C4, 0x020549C4
-	.type func_020549C4, %function
-	.set func_02054AE8, 0x02054AE8
-	.type func_02054AE8, %function
-	.set func_02054B58, 0x02054B58
-	.type func_02054B58, %function
-	.set func_02054B88, 0x02054B88
-	.type func_02054B88, %function
-	.set func_020551D0, 0x020551D0
-	.type func_020551D0, %function
-	.set func_02055380, 0x02055380
-	.type func_02055380, %function
-	.set func_020555B0, 0x020555B0
-	.type func_020555B0, %function
-	.set func_0205564C, 0x0205564C
-	.type func_0205564C, %function
+	.set CasinoWin_Init, 0x020549C4
+	.type CasinoWin_Init, %function
+	.set CasinoWin_Update, 0x02054AE8
+	.type CasinoWin_Update, %function
+	.set CasinoWin_Close, 0x02054B58
+	.type CasinoWin_Close, %function
+	.set CasinoWin_SetChoice, 0x02054B88
+	.type CasinoWin_SetChoice, %function
+	.set CasinoWin_ShowMsg, 0x020551D0
+	.type CasinoWin_ShowMsg, %function
+	.set CasinoWin_ShowChoiceMsg, 0x02055380
+	.type CasinoWin_ShowChoiceMsg, %function
+	.set CasinoWin_ReadChoiceKeys, 0x020555B0
+	.type CasinoWin_ReadChoiceKeys, %function
+	.set CasinoWin_HandleChoiceCmd, 0x0205564C
+	.type CasinoWin_HandleChoiceCmd, %function
 	.set func_0205954C, 0x0205954C
 	.type func_0205954C, %function
 	.set func_0205C9B8, 0x0205C9B8

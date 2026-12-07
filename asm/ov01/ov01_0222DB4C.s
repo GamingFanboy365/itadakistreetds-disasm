@@ -6748,7 +6748,7 @@ SceneCardBrowse_Init: @ 0x02233358
 	cmp r0, #0
 	beq .L_02233518
 	ldr r0, ov01_data_02233670
-	bl func_02054028
+	bl WifiData_GetOwnFriendCode
 	mov r4, r0
 	mov r6, r1
 .L_02233518:
