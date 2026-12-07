@@ -2709,7 +2709,7 @@ ov20_func_022534E4: @ 0x022534E4
 	mov r1, r4
 	add r3, r3, r3, lsl #2
 	mov r0, #0
-	bl func_020350A0
+	bl Stock_TransferShares
 	ldr r0, ov20_data_022536B8
 	lsl r1, r5, #1
 	mov r2, #2

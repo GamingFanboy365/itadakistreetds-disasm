@@ -6037,8 +6037,8 @@ func_02034A58: @ 0x02034A58
 data_02034B14: @ 0x02034B14
 	.word 0x00001388
 
-	arm_func_start func_02034B18
-func_02034B18: @ 0x02034B18
+	arm_func_start Square_SetOwner
+Square_SetOwner: @ 0x02034B18
 	push {r4, r5, r6, r7, r8, lr}
 	ldrb r4, [r1, #3]
 	ldr r3, data_02034BEC
@@ -6078,13 +6078,13 @@ func_02034B18: @ 0x02034B18
 	mov r1, r6
 	mov r2, r7
 	add r0, r5, r4
-	bl func_020AEE8C
+	bl District_RecalcOwnerShopValues
 	cmp r8, #0
 	beq .L_02034BDC
 	ldr r1, [r8, #0x160]
 	mov r2, r7
 	add r0, r5, r4
-	bl func_020AEE8C
+	bl District_RecalcOwnerShopValues
 	ldr r0, [r8, #0x218]
 	bic r0, r0, #1
 	orr r0, r0, #1
@@ -6134,7 +6134,7 @@ func_02034BF4: @ 0x02034BF4
 	mov r1, r4
 	mov r2, r6
 	str r3, [r5, #0x30]
-	bl func_020AEE8C
+	bl District_RecalcOwnerShopValues
 	ldr r0, data_02034C84
 	ldr r0, [r0, #0x38]
 	bl func_02034EE4
@@ -6231,7 +6231,7 @@ func_02034C88: @ 0x02034C88
 	mov r0, sb
 	mov r1, r8
 	mov r2, r6
-	bl func_02034B18
+	bl Square_SetOwner
 	mov r0, r8
 	bl func_02039AA8
 	cmp r7, #7
@@ -6413,8 +6413,8 @@ func_02034F74: @ 0x02034F74
 data_02034FE0: @ 0x02034FE0
 	.word 0x00000333
 
-	arm_func_start func_02034FE4
-func_02034FE4: @ 0x02034FE4
+	arm_func_start Stock_Buy
+Stock_Buy: @ 0x02034FE4
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, r2
@@ -6429,14 +6429,14 @@ func_02034FE4: @ 0x02034FE4
 	mov r2, r4
 	add r3, r3, r5
 	strh r3, [r0, #0x34]
-	bl func_020AEAD4
+	bl District_ShareCost
 	pop {r4, r5, r6, pc}
 	.global data_02035024
 data_02035024: @ 0x02035024
 	.word 0x021BA624
 
-	arm_func_start func_02035028
-func_02035028: @ 0x02035028
+	arm_func_start Stock_Sell
+Stock_Sell: @ 0x02035028
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, r2
@@ -6451,14 +6451,14 @@ func_02035028: @ 0x02035028
 	mov r2, r4
 	sub r3, r3, r5
 	strh r3, [r0, #0x34]
-	bl func_020AEAD4
+	bl District_ShareCost
 	pop {r4, r5, r6, pc}
 	.global data_02035068
 data_02035068: @ 0x02035068
 	.word 0x021BA624
 
-	arm_func_start func_0203506C
-func_0203506C: @ 0x0203506C
+	arm_func_start Stock_RemoveShares
+Stock_RemoveShares: @ 0x0203506C
 	push {r3, r4, r5, lr}
 	mov r5, r1
 	mov r4, r2
@@ -6475,8 +6475,8 @@ func_0203506C: @ 0x0203506C
 data_0203509C: @ 0x0203509C
 	.word 0x021BA624
 
-	arm_func_start func_020350A0
-func_020350A0: @ 0x020350A0
+	arm_func_start Stock_TransferShares
+Stock_TransferShares: @ 0x020350A0
 	push {r3, r4, r5, r6, r7, lr}
 	movs r4, r2
 	mov r7, r1
@@ -6521,7 +6521,7 @@ func_02035118: @ 0x02035118
 	mov r0, r1
 	mov r1, r2
 	mov r2, r6
-	bl func_020AEBA8
+	bl District_ChangePriceFactor
 	ldr r4, data_02035178
 	mov r5, #0
 .L_0203513C:
@@ -6627,7 +6627,7 @@ func_0203524C: @ 0x0203524C
 	mov r1, r4
 	mla r2, r0, r2, r3
 	ldrh r0, [r2, #0x22]
-	bl func_020AEA8C
+	bl Math_MulPercent
 	ldr r1, [r5, #0x190]
 	cmp r0, r1
 	movle r0, #1
@@ -6658,8 +6658,8 @@ data_0203528C: @ 0x0203528C
 	.word 0x04000280
 	.word 0x040002A0
 
-	arm_func_start func_020352E4
-func_020352E4: @ 0x020352E4
+	arm_func_start District_CalcStockPrice
+District_CalcStockPrice: @ 0x020352E4
 	mov r3, #0xb0
 	mul r3, r0, r3
 	smull r2, r0, r3, r2
@@ -10131,8 +10131,8 @@ func_02038000: @ 0x02038000
 	strb r0, [r4, #0x1bc]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0203804C
-func_0203804C: @ 0x0203804C
+	arm_func_start Player_SetStatusBits
+Player_SetStatusBits: @ 0x0203804C
 	tst r2, #0xff
 	orrne r1, r1, #0xff
 	tst r2, #0xc00

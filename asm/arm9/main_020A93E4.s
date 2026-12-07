@@ -6226,7 +6226,7 @@ func_020AE89C: @ 0x020AE89C
 	str r2, [r5, #0x24]
 	ldrb r1, [r5, #0x1c]
 	mov r0, r4
-	bl func_020352E4
+	bl District_CalcStockPrice
 	strh r0, [r5, #0x22]
 	mov r0, #0
 	str r0, [r5, #0x2c]
@@ -6276,7 +6276,7 @@ func_020AE93C: @ 0x020AE93C
 	str r2, [r6, #0x24]
 	ldrb r1, [r6, #0x1c]
 	ldr r0, [r6, #0x28]
-	bl func_020352E4
+	bl District_CalcStockPrice
 	strh r0, [r6, #0x22]
 	ldrh r0, [r5, #4]
 	str r0, [r6, #0x2c]
@@ -6296,17 +6296,17 @@ func_020AE9C4: @ 0x020AE9C4
 	ldr r1, [r7, #0x24]
 	add r2, ip, r2
 	mov r5, r3
-	bl func_020AECB8
+	bl Stock_AdjustFactorForTrades
 	mov r2, r0
 	ldrb r1, [r7, #0x1c]
 	ldr r0, [r7, #0x28]
-	bl func_020352E4
+	bl District_CalcStockPrice
 	strh r0, [r4, #0xe]
 	ldrh r2, [r4, #0xc]
 	ldr r0, [r4, #4]
 	mov r1, r5
 	mul r0, r2, r0
-	bl func_020AEA8C
+	bl Math_MulPercent
 	str r0, [r4, #0x10]
 	ldr r1, [r6, #0x190]
 	sub r0, r1, r0
@@ -6324,25 +6324,25 @@ func_020AEA28: @ 0x020AEA28
 	ldr r1, [r7, #0x24]
 	sub r2, ip, r2
 	mov r5, r3
-	bl func_020AECB8
+	bl Stock_AdjustFactorForTrades
 	mov r2, r0
 	ldrb r1, [r7, #0x1c]
 	ldr r0, [r7, #0x28]
-	bl func_020352E4
+	bl District_CalcStockPrice
 	strh r0, [r4, #0xe]
 	ldrh r2, [r4, #0xc]
 	ldr r0, [r4, #4]
 	mov r1, r5
 	mul r0, r2, r0
-	bl func_020AEA8C
+	bl Math_MulPercent
 	str r0, [r4, #0x10]
 	ldr r1, [r6, #0x190]
 	add r0, r1, r0
 	str r0, [r4, #0x14]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_020AEA8C
-func_020AEA8C: @ 0x020AEA8C
+	arm_func_start Math_MulPercent
+Math_MulPercent: @ 0x020AEA8C
 	smull r2, r1, r0, r1
 	ldr r3, data_020AEACC
 	mov r0, #1
@@ -6367,8 +6367,8 @@ data_020AEACC: @ 0x020AEACC
 data_020AEAD0: @ 0x020AEAD0
 	.word 0x040002A0
 
-	arm_func_start func_020AEAD4
-func_020AEAD4: @ 0x020AEAD4
+	arm_func_start District_ShareCost
+District_ShareCost: @ 0x020AEAD4
 	ldrh r0, [r0, #0x22]
 	ldr ip, data_020AEAE8
 	mul r0, r1, r0
@@ -6376,7 +6376,7 @@ func_020AEAD4: @ 0x020AEAD4
 	bx ip
 	.global data_020AEAE8
 data_020AEAE8: @ 0x020AEAE8
-	.word func_020AEA8C
+	.word Math_MulPercent
 
 	arm_func_start func_020AEAEC
 func_020AEAEC: @ 0x020AEAEC
@@ -6433,10 +6433,10 @@ data_020AEB84: @ 0x020AEB84
 	.word 0xE5932024
 	.word 0xE5D3101C
 	.word 0xE12FFF1C
-	.word func_020352E4
+	.word District_CalcStockPrice
 
-	arm_func_start func_020AEBA8
-func_020AEBA8: @ 0x020AEBA8
+	arm_func_start District_ChangePriceFactor
+District_ChangePriceFactor: @ 0x020AEBA8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrh r3, [r5, #0x20]
@@ -6446,22 +6446,22 @@ func_020AEBA8: @ 0x020AEBA8
 	ldrh r3, [r5, #0x22]
 	strh r3, [r4, #4]
 	ldr r1, [r5, #0x24]
-	bl func_020AED50
+	bl Stock_ApplyFactorPercent
 	str r0, [r5, #0x24]
 	ldrb r1, [r5, #0x1c]
 	ldr r0, [r5, #0x28]
 	ldr r2, [r5, #0x24]
-	bl func_020352E4
+	bl District_CalcStockPrice
 	strh r0, [r5, #0x22]
 	ldrh r2, [r5, #0x22]
 	mov r0, r5
 	mov r1, r4
 	strh r2, [r4, #6]
-	bl func_020AEDB8
+	bl District_UpdatePlayersStockValue
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020AEC00
-func_020AEC00: @ 0x020AEC00
+	arm_func_start District_ApplyNetTrades
+District_ApplyNetTrades: @ 0x020AEC00
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrh r2, [r6, #0x20]
@@ -6472,12 +6472,12 @@ func_020AEC00: @ 0x020AEC00
 	ldrsh r2, [r6, #0x34]
 	ldr r4, [r6, #0x30]
 	ldr r1, [r6, #0x24]
-	bl func_020AECB8
+	bl Stock_AdjustFactorForTrades
 	str r0, [r6, #0x24]
 	mov r2, r0
 	ldrb r1, [r6, #0x1c]
 	mov r0, r4
-	bl func_020352E4
+	bl District_CalcStockPrice
 	strh r0, [r6, #0x22]
 	str r4, [r6, #0x28]
 	ldrh r2, [r6, #0x22]
@@ -6486,11 +6486,11 @@ func_020AEC00: @ 0x020AEC00
 	strh r2, [r5, #6]
 	mov r2, #0
 	strh r2, [r6, #0x34]
-	bl func_020AEDB8
+	bl District_UpdatePlayersStockValue
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020AEC68
-func_020AEC68: @ 0x020AEC68
+	arm_func_start District_RecalcPrice
+District_RecalcPrice: @ 0x020AEC68
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrh r0, [r6, #0x20]
@@ -6502,18 +6502,18 @@ func_020AEC68: @ 0x020AEC68
 	ldrb r1, [r6, #0x1c]
 	ldr r2, [r6, #0x24]
 	mov r0, r4
-	bl func_020352E4
+	bl District_CalcStockPrice
 	strh r0, [r6, #0x22]
 	str r4, [r6, #0x28]
 	ldrh r2, [r6, #0x22]
 	mov r0, r6
 	mov r1, r5
 	strh r2, [r5, #6]
-	bl func_020AEDB8
+	bl District_UpdatePlayersStockValue
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020AECB8
-func_020AECB8: @ 0x020AECB8
+	arm_func_start Stock_AdjustFactorForTrades
+Stock_AdjustFactorForTrades: @ 0x020AECB8
 	mvn r0, #9
 	cmp r2, r0
 	bgt .L_020AECFC
@@ -6563,8 +6563,8 @@ data_020AED48: @ 0x020AED48
 data_020AED4C: @ 0x020AED4C
 	.word 0x0001745C
 
-	arm_func_start func_020AED50
-func_020AED50: @ 0x020AED50
+	arm_func_start Stock_ApplyFactorPercent
+Stock_ApplyFactorPercent: @ 0x020AED50
 	add r0, r2, #0x64
 	mul r0, r1, r0
 	ldr r1, data_020AEDA8
@@ -6601,8 +6601,8 @@ data_020AEDB0: @ 0x020AEDB0
 data_020AEDB4: @ 0x020AEDB4
 	.word 0x00000173
 
-	arm_func_start func_020AEDB8
-func_020AEDB8: @ 0x020AEDB8
+	arm_func_start District_UpdatePlayersStockValue
+District_UpdatePlayersStockValue: @ 0x020AEDB8
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r5, data_020AEE24
 	mov sb, r0
@@ -6619,7 +6619,7 @@ func_020AEDB8: @ 0x020AEDB8
 	mov r0, r4
 	sub r7, r1, r7
 	mov r1, r7
-	bl func_020384FC
+	bl Player_AddStockChange
 	ldrh r0, [sb, #0x20]
 	add r1, r8, r6, lsl #3
 	add r6, r6, #1
@@ -6667,8 +6667,8 @@ District_CountSquaresOwnedBy: @ 0x020AEE28
 data_020AEE88: @ 0x020AEE88
 	.word 0x021BA624
 
-	arm_func_start func_020AEE8C
-func_020AEE8C: @ 0x020AEE8C
+	arm_func_start District_RecalcOwnerShopValues
+District_RecalcOwnerShopValues: @ 0x020AEE8C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r1
 	mov sl, r0

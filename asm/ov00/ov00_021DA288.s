@@ -344,7 +344,7 @@ ov00_func_021DA694: @ 0x021DA694
 	mov r4, #0
 .L_021DA6CC:
 	mov r0, r5
-	bl ov00_func_022092B0
+	bl BoardCmd_Clear
 	add r4, r4, #1
 	cmp r4, #8
 	add r5, r5, #0xd8
@@ -376,7 +376,7 @@ ov00_func_021DA6F0: @ 0x021DA6F0
 	tst r0, #1
 	beq .L_021DA734
 	mov r0, r5
-	bl ov00_func_02209398
+	bl BoardCmd_Update
 .L_021DA734:
 	add r4, r4, #1
 	cmp r4, #8
@@ -485,7 +485,7 @@ ov00_func_021DA820: @ 0x021DA820
 	ldr r2, [r4, #0xc]
 	mov r0, sb
 	add r1, r4, #0x38
-	bl ov00_func_022092F0
+	bl BoardCmd_Start
 	ldr r0, [sb, #0x50]
 	tst r0, #2
 	beq .L_021DA848
@@ -1569,7 +1569,7 @@ ov00_func_021DB4B8: @ 0x021DB4B8
 	mov r1, #0
 	mov r2, #2
 	str r3, [r0, #0xc0]
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -1607,7 +1607,7 @@ ov00_func_021DB528: @ 0x021DB528
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -1987,7 +1987,7 @@ ov00_func_021DB930: @ 0x021DB930
 	mov r1, #0
 	mov r2, #2
 	str ip, [r3, #4]
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 	.global ov00_data_021DB968
@@ -2020,7 +2020,7 @@ ov00_func_021DB9A8: @ 0x021DB9A8
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -2031,7 +2031,7 @@ ov00_func_021DB9C0: @ 0x021DB9C0
 	mov r1, #0
 	mov r2, #2
 	str r3, [r0, #0xb4]
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -2040,7 +2040,7 @@ ov00_func_021DB9E0: @ 0x021DB9E0
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -2049,7 +2049,7 @@ ov00_func_021DB9F8: @ 0x021DB9F8
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -2161,7 +2161,7 @@ ov00_func_021DBB24: @ 0x021DBB24
 	mov r1, #0
 	mov r2, #2
 	str ip, [r3, #4]
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 .L_021DBB50:
 	mov r0, #1
 	pop {r3, pc}
@@ -2183,7 +2183,7 @@ ov00_func_021DBB5C: @ 0x021DBB5C
 	mov r0, r5
 	mov r1, #0
 	mov r2, #2
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, r4, r5, pc}
 
@@ -2307,7 +2307,7 @@ ov00_func_021DBCBC: @ 0x021DBCBC
 	mov r1, #0
 	mov r2, #2
 	str ip, [r3, #4]
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 .L_021DBCE8:
 	mov r0, #1
 	pop {r3, pc}
@@ -2328,7 +2328,7 @@ ov00_func_021DBD08: @ 0x021DBD08
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -2344,8 +2344,8 @@ ov00_func_021DBD20: @ 0x021DBD20
 ov00_data_021DBD38: @ 0x021DBD38
 	.word 0x022281C0
 
-	arm_func_start ov00_func_021DBD3C
-ov00_func_021DBD3C: @ 0x021DBD3C
+	arm_func_start BoardCmdStart34_BuySquare
+BoardCmdStart34_BuySquare: @ 0x021DBD3C
 	push {r3, r4, r5, lr}
 	ldrsh r3, [r0, #0x30]
 	ldrsh ip, [r0, #0x32]
@@ -2371,7 +2371,7 @@ ov00_func_021DBD3C: @ 0x021DBD3C
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	ldr r2, [r4, #0x188]
 	mov r0, r5
 	mov r1, #0
@@ -2388,8 +2388,8 @@ ov00_data_021DBDB8: @ 0x021DBDB8
 ov00_data_021DBDBC: @ 0x021DBDBC
 	.word 0x021BA624
 
-	arm_func_start ov00_func_021DBDC0
-ov00_func_021DBDC0: @ 0x021DBDC0
+	arm_func_start BoardCmdStart35_SetSquareOwner
+BoardCmdStart35_SetSquareOwner: @ 0x021DBDC0
 	push {r3, lr}
 	ldrsh r3, [r0, #0x30]
 	ldrsh ip, [r0, #0x32]
@@ -2410,7 +2410,7 @@ ov00_func_021DBDC0: @ 0x021DBDC0
 	ldr r3, [r2, #0x1a8]
 	mov r2, #1
 	mla r1, ip, r1, r3
-	bl func_02034B18
+	bl Square_SetOwner
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DBE14
@@ -2460,8 +2460,8 @@ ov00_data_021DBE80: @ 0x021DBE80
 ov00_data_021DBE84: @ 0x021DBE84
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DBE88
-ov00_func_021DBE88: @ 0x021DBE88
+	arm_func_start BoardCmdStart37_BuyShares
+BoardCmdStart37_BuyShares: @ 0x021DBE88
 	push {r4, lr}
 	ldrsh lr, [r0, #0x30]
 	ldrsh r1, [r0, #0x32]
@@ -2480,7 +2480,7 @@ ov00_func_021DBE88: @ 0x021DBE88
 .L_021DBEC0:
 	mov r0, r4
 	mov r3, #0x64
-	bl func_02034FE4
+	bl Stock_Buy
 	mov r1, r0
 	mov r0, r4
 	bl Player_SubCash
@@ -2493,8 +2493,8 @@ ov00_data_021DBEE0: @ 0x021DBEE0
 ov00_data_021DBEE4: @ 0x021DBEE4
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DBEE8
-ov00_func_021DBEE8: @ 0x021DBEE8
+	arm_func_start BoardCmdStart38_GiveShares
+BoardCmdStart38_GiveShares: @ 0x021DBEE8
 	push {r3, lr}
 	ldrsh ip, [r0, #0x30]
 	ldrsh r2, [r0, #0x32]
@@ -2507,7 +2507,7 @@ ov00_func_021DBEE8: @ 0x021DBEE8
 	movge r0, #0x2d8
 	mla r1, ip, r0, r1
 	mov r0, #0
-	bl func_020350A0
+	bl Stock_TransferShares
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DBF24
@@ -2700,7 +2700,7 @@ ov00_func_021DC0F4: @ 0x021DC0F4
 	mov r1, #0
 	mov r2, #2
 	str ip, [r3, #4]
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 .L_021DC120:
 	mov r0, #0
 	pop {r3, pc}
@@ -2708,8 +2708,8 @@ ov00_func_021DC0F4: @ 0x021DC0F4
 ov00_data_021DC128: @ 0x021DC128
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_021DC12C
-ov00_func_021DC12C: @ 0x021DC12C
+	arm_func_start BoardCmdStart3F_AdjustCash
+BoardCmdStart3F_AdjustCash: @ 0x021DC12C
 	push {r3, lr}
 	ldrsh ip, [r0, #0x30]
 	ldrsh r1, [r0, #0x32]
@@ -2742,8 +2742,8 @@ ov00_data_021DC180: @ 0x021DC180
 ov00_data_021DC184: @ 0x021DC184
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DC188
-ov00_func_021DC188: @ 0x021DC188
+	arm_func_start BoardCmdStart44_SetPlayerStatusBits
+BoardCmdStart44_SetPlayerStatusBits: @ 0x021DC188
 	push {r3, lr}
 	ldrsh lr, [r0, #0x30]
 	ldrsh r1, [r0, #0x32]
@@ -2760,7 +2760,7 @@ ov00_func_021DC188: @ 0x021DC188
 	mov r0, #0x2d8
 	mla r0, r3, r0, ip
 .L_021DC1C0:
-	bl func_0203804C
+	bl Player_SetStatusBits
 	mov r0, #0
 	pop {r3, pc}
 	.global ov00_data_021DC1CC
@@ -2775,7 +2775,7 @@ ov00_func_021DC1D4: @ 0x021DC1D4
 	push {r3, lr}
 	mov r1, #0
 	mov r2, #2
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 
@@ -2860,7 +2860,7 @@ ov00_func_021DC29C: @ 0x021DC29C
 	asr ip, r2, #0x1f
 	mov r2, #2
 	str ip, [r3]
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	mov r0, #1
 	pop {r3, pc}
 	.global ov00_data_021DC2CC
@@ -5495,7 +5495,7 @@ ov00_func_021DE094: @ 0x021DE094
 	ldr r0, [r4, #0x20]
 	ldr r1, ov00_data_021DECCC
 	mov r2, #0
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r1, [r4, #0x20]
 	ldr r0, ov00_data_021DECB4
 	add r1, r1, #0x100

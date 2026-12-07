@@ -1123,7 +1123,7 @@ ov00_func_021FB1CC: @ 0x021FB1CC
 	ldr r0, [r4, #8]
 	mov r1, #0
 	mov r2, #0x2000
-	bl func_0203804C
+	bl Player_SetStatusBits
 	mov r0, r4
 	mov r1, #5
 	bl Board_AskMoveAnywhere

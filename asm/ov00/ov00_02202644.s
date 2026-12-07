@@ -8281,8 +8281,8 @@ ov00_func_02209268: @ 0x02209268
 	blt .L_0220927C
 	bx lr
 
-	arm_func_start ov00_func_022092B0
-ov00_func_022092B0: @ 0x022092B0
+	arm_func_start BoardCmd_Clear
+BoardCmd_Clear: @ 0x022092B0
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #0x40
@@ -8297,16 +8297,16 @@ ov00_func_022092B0: @ 0x022092B0
 	str r0, [r4, #0xd4]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_022092E4
-ov00_func_022092E4: @ 0x022092E4
+	arm_func_start BoardCmd_End
+BoardCmd_End: @ 0x022092E4
 	ldr ip, ov00_data_022092EC
 	bx ip
 	.global ov00_data_022092EC
 ov00_data_022092EC: @ 0x022092EC
-	.word ov00_func_022092B0
+	.word BoardCmd_Clear
 
-	arm_func_start ov00_func_022092F0
-ov00_func_022092F0: @ 0x022092F0
+	arm_func_start BoardCmd_Start
+BoardCmd_Start: @ 0x022092F0
 	push {r3, r4, r5, lr}
 	ldrsh ip, [r1]
 	mov r4, r0
@@ -8332,7 +8332,7 @@ ov00_func_022092F0: @ 0x022092F0
 	mov r0, r4
 	mov r1, #0
 	mov r2, #1
-	bl ov00_func_022093F8
+	bl BoardCmd_SetStateBits
 	ldrsh r2, [r4, #0x2c]
 	mov r0, #0
 	ldr r1, ov00_data_02209394
@@ -8347,14 +8347,14 @@ ov00_func_022092F0: @ 0x022092F0
 	strne r0, [r4, #0x4c]
 	popne {r3, r4, r5, pc}
 	mov r0, r4
-	bl ov00_func_022092E4
+	bl BoardCmd_End
 	pop {r3, r4, r5, pc}
 	.global ov00_data_02209394
 ov00_data_02209394: @ 0x02209394
 	.word 0x02224AD4
 
-	arm_func_start ov00_func_02209398
-ov00_func_02209398: @ 0x02209398
+	arm_func_start BoardCmd_Update
+BoardCmd_Update: @ 0x02209398
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4]
@@ -8364,7 +8364,7 @@ ov00_func_02209398: @ 0x02209398
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl ov00_func_022092E4
+	bl BoardCmd_End
 	pop {r4, pc}
 	.global ov00_data_022093C4
 ov00_data_022093C4: @ 0x022093C4
@@ -8388,8 +8388,8 @@ ov00_func_022093E0: @ 0x022093E0
 	blx r1
 	pop {r3, pc}
 
-	arm_func_start ov00_func_022093F8
-ov00_func_022093F8: @ 0x022093F8
+	arm_func_start BoardCmd_SetStateBits
+BoardCmd_SetStateBits: @ 0x022093F8
 	ldr r3, [r0, #0x50]
 	mvn r1, r1
 	and r1, r3, r1

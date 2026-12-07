@@ -116,8 +116,8 @@
 	.type func_02033290, %function
 	.set func_02033304, 0x02033304
 	.type func_02033304, %function
-	.set func_020350A0, 0x020350A0
-	.type func_020350A0, %function
+	.set Stock_TransferShares, 0x020350A0
+	.type Stock_TransferShares, %function
 	.set func_0203517C, 0x0203517C
 	.type func_0203517C, %function
 	.set Player_AddCash, 0x0203833C

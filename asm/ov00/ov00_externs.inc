@@ -390,8 +390,8 @@
 	.type func_020349CC, %function
 	.set func_02034A58, 0x02034A58
 	.type func_02034A58, %function
-	.set func_02034B18, 0x02034B18
-	.type func_02034B18, %function
+	.set Square_SetOwner, 0x02034B18
+	.type Square_SetOwner, %function
 	.set func_02034BF4, 0x02034BF4
 	.type func_02034BF4, %function
 	.set func_02034C88, 0x02034C88
@@ -404,14 +404,14 @@
 	.type func_02034F38, %function
 	.set func_02034F74, 0x02034F74
 	.type func_02034F74, %function
-	.set func_02034FE4, 0x02034FE4
-	.type func_02034FE4, %function
-	.set func_02035028, 0x02035028
-	.type func_02035028, %function
-	.set func_0203506C, 0x0203506C
-	.type func_0203506C, %function
-	.set func_020350A0, 0x020350A0
-	.type func_020350A0, %function
+	.set Stock_Buy, 0x02034FE4
+	.type Stock_Buy, %function
+	.set Stock_Sell, 0x02035028
+	.type Stock_Sell, %function
+	.set Stock_RemoveShares, 0x0203506C
+	.type Stock_RemoveShares, %function
+	.set Stock_TransferShares, 0x020350A0
+	.type Stock_TransferShares, %function
 	.set func_02035118, 0x02035118
 	.type func_02035118, %function
 	.set func_0203517C, 0x0203517C
@@ -476,8 +476,8 @@
 	.type func_02037FD8, %function
 	.set func_02038000, 0x02038000
 	.type func_02038000, %function
-	.set func_0203804C, 0x0203804C
-	.type func_0203804C, %function
+	.set Player_SetStatusBits, 0x0203804C
+	.type Player_SetStatusBits, %function
 	.set func_02038080, 0x02038080
 	.type func_02038080, %function
 	.set func_020380F0, 0x020380F0
@@ -1042,10 +1042,10 @@
 	.type func_020AEAEC, %function
 	.set ext_arm_020AEB88, 0x020AEB88
 	.type ext_arm_020AEB88, %function
-	.set func_020AEC00, 0x020AEC00
-	.type func_020AEC00, %function
-	.set func_020AEC68, 0x020AEC68
-	.type func_020AEC68, %function
+	.set District_ApplyNetTrades, 0x020AEC00
+	.type District_ApplyNetTrades, %function
+	.set District_RecalcPrice, 0x020AEC68
+	.type District_RecalcPrice, %function
 	.set District_CountSquaresOwnedBy, 0x020AEE28
 	.type District_CountSquaresOwnedBy, %function
 	.set func_020AF0C4, 0x020AF0C4

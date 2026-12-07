@@ -1680,7 +1680,7 @@ ov00_func_021D379C: @ 0x021D379C
 	mov r0, r1
 	mov r1, #0x300
 	mov r2, #0
-	bl func_0203804C
+	bl Player_SetStatusBits
 	pop {r3, pc}
 
 	arm_func_start ov00_func_021D37C0
@@ -1717,7 +1717,7 @@ ov00_func_021D37C0: @ 0x021D37C0
 .L_021D3830:
 	mov r0, r4
 	mov r2, #0x100
-	bl func_0203804C
+	bl Player_SetStatusBits
 	mov r0, r4
 	mov r1, #1
 	bl func_0203EAC8
@@ -2230,7 +2230,7 @@ ov00_func_021D3DA4: @ 0x021D3DA4
 	mov r0, r4
 	mov r2, r6
 	mov r1, #0
-	bl func_0203804C
+	bl Player_SetStatusBits
 	mov r0, r5
 	pop {r3, r4, r5, r6, r7, pc}
 	.global ov00_data_021D3E60
@@ -2333,7 +2333,7 @@ ov00_func_021D3F84: @ 0x021D3F84
 	bl Game_GetPlayer
 	mov r2, r4
 	mov r1, #0
-	bl func_0203804C
+	bl Player_SetStatusBits
 	pop {r4, pc}
 	.global ov00_data_021D3FAC
 ov00_data_021D3FAC: @ 0x021D3FAC
@@ -4657,7 +4657,7 @@ ov00_func_021D5C08: @ 0x021D5C08
 	ldr r0, [r4, #4]
 	mov r1, #0
 	mov r2, #0x4000
-	bl func_0203804C
+	bl Player_SetStatusBits
 	mov r0, r4
 	mov r1, #4
 	bl Board_ConfirmFlyToPlayer
@@ -6447,7 +6447,7 @@ ov00_func_021D71E0: @ 0x021D71E0
 	ldr r0, [r4, #0x18]
 	mov r1, #0
 	mov r2, #0x1000
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	str r1, [r0]
@@ -6525,7 +6525,7 @@ ov00_func_021D71E0: @ 0x021D71E0
 	str r2, [r4, #0x20]
 	ldr r0, [r4, #0x18]
 	mov r1, #0x1000
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, [r4, #0x14]
 	add r0, r0, #1
 	str r0, [r4, #0x14]

@@ -8988,7 +8988,7 @@ func_0204F3DC: @ 0x0204F3DC
 	mov r1, #0
 	mov r2, #0x1000
 	strh ip, [r3, #0xc0]
-	bl func_0203804C
+	bl Player_SetStatusBits
 	cmp r5, #0
 	beq .L_0204F45C
 	ldr r0, [r4, #0x160]
@@ -9010,7 +9010,7 @@ func_0204F3DC: @ 0x0204F3DC
 	mov r0, r4
 	mov r1, #0x1000
 	mov r2, #0
-	bl func_0203804C
+	bl Player_SetStatusBits
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_0204F494
@@ -9074,7 +9074,7 @@ func_0204F518: @ 0x0204F518
 	mov r1, #0x1000
 	mov r2, #0
 	str r3, [r6, #4]
-	bl func_0203804C
+	bl Player_SetStatusBits
 	mov r0, #0
 	str r0, [r6, #0x2d4]
 	ldr r1, [r6, #0x160]
@@ -9169,7 +9169,7 @@ func_0204F66C: @ 0x0204F66C
 	mov r1, #0
 	mov r2, #0x1000
 	str r1, [r4, #4]
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, data_0204F6A0
 	mov r1, r4
 	bl ext_arm_021D698C

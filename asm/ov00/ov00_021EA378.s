@@ -665,7 +665,7 @@ ov00_func_021EABA0: @ 0x021EABA0
 	ldr r0, [r4, #0x38]
 	ldr r1, [r4, #0x1c]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021EABD4
@@ -2714,7 +2714,7 @@ ov00_func_021EC558: @ 0x021EC558
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x1c]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021EC58C
@@ -4941,7 +4941,7 @@ ov00_func_021EE124: @ 0x021EE124
 	ldr r0, [r4, #0x1fc]
 	ldr r1, [r4, #0x24]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	pop {r4, pc}
 .L_021EE16C:
 	ldr r0, [r4, #0x24]
@@ -9154,24 +9154,24 @@ ov00_func_021F15BC: @ 0x021F15BC
 	ldr r0, [r4, #0x48]
 	ldr r1, [r4, #0x30]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	ldr r1, [r4, #0x34]
 	cmp r1, #0
 	beq .L_021F161C
 	ldr r0, [r4, #0x48]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 .L_021F161C:
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x54]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	ldr r1, [r4, #0x58]
 	cmp r1, #0
 	popeq {r4, pc}
 	ldr r0, [r4, #0x24]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021F1648

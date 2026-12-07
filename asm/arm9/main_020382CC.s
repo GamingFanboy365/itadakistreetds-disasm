@@ -185,8 +185,8 @@ data_020384E0: @ 0x020384E0
 	.word 0xE5C011BD
 	.word 0xE12FFF1E
 
-	arm_func_start func_020384FC
-func_020384FC: @ 0x020384FC
+	arm_func_start Player_AddStockChange
+Player_AddStockChange: @ 0x020384FC
 	ldr r2, [r0, #0x208]
 	add r1, r2, r1
 	str r1, [r0, #0x208]
@@ -582,7 +582,7 @@ func_02038980: @ 0x02038980
 	add r1, r2, #0xff00
 	mov r2, #0x1000
 	strb r3, [r4, #0x1bc]
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, data_020389F0
 	mov r1, r4
 	bl ext_arm_021D698C

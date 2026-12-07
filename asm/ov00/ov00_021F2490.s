@@ -4293,7 +4293,7 @@ ov00_func_021F5BB8: @ 0x021F5BB8
 	ldrh r1, [r1, #0x20]
 	ldr r2, [r4, #0x34]
 	ldr r3, [r4, #0x48]
-	bl func_02034FE4
+	bl Stock_Buy
 	mov r1, r0
 	ldr r0, [r4, #0x20]
 	bl Player_SubCash
@@ -4311,7 +4311,7 @@ ov00_func_021F5BB8: @ 0x021F5BB8
 	ldrh r1, [r1, #0x20]
 	ldr r2, [r4, #0x34]
 	ldr r3, [r4, #0x48]
-	bl func_02035028
+	bl Stock_Sell
 	mov r1, r0
 	ldr r0, [r4, #0x20]
 	bl Player_AddCash
@@ -6912,12 +6912,12 @@ ov00_func_021F7E08: @ 0x021F7E08
 .L_021F7E98:
 	add r0, r1, r0
 	add r1, r6, #0x34
-	bl func_020AEC00
+	bl District_ApplyNetTrades
 	b .L_021F7EB4
 .L_021F7EA8:
 	add r0, r1, r0
 	add r1, r6, #0x34
-	bl func_020AEC68
+	bl District_RecalcPrice
 .L_021F7EB4:
 	ldr r4, ov00_data_021F7F70
 	mov r5, #0
@@ -7897,7 +7897,7 @@ ov00_func_021F8A04: @ 0x021F8A04
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r4, #0x2c]
 	mov r2, #0
-	bl func_02034B18
+	bl Square_SetOwner
 	mov r0, #1
 	str r0, [r4, #0x38]
 	ldr r1, [r4, #0x1c]
@@ -8690,7 +8690,7 @@ ov00_func_021F940C: @ 0x021F940C
 	mov r0, #0
 	ldr r1, [r4, #0x24]
 	mov r2, r0
-	bl func_02034B18
+	bl Square_SetOwner
 	ldr r0, [r4, #0x24]
 	mov r1, #0xff
 	strb r1, [r0, #0xd]

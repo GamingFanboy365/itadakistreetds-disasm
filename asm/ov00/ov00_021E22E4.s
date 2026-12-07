@@ -468,7 +468,7 @@ ov00_func_021E2654: @ 0x021E2654
 	ble .L_021E28C4
 	ldrsh r1, [r0, #0x7e]
 	ldr r0, [r8]
-	bl func_0203506C
+	bl Stock_RemoveShares
 .L_021E28C4:
 	ldr r1, [r8, #8]
 	ldr r0, ov00_data_021E2DA8
@@ -2229,7 +2229,7 @@ Square_ShowLandingEvent: @ 0x021E3A98
 	ldrne r4, ov00_data_021E41E4
 	movne r2, #0x200
 	mov r1, #0
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r1, [r7, #0x10]
 	ldr r0, ov00_data_021E41AC
 	mov r3, r4
@@ -2852,7 +2852,7 @@ ov00_func_021E45B4: @ 0x021E45B4
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	mov r2, #1
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, [r4, #0x10]
 	mov r1, #0
 	ldr r0, [r0, #0x160]

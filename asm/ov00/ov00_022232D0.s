@@ -2061,23 +2061,23 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word ov00_func_021DBCF4
 	.word ov00_func_021DBD08
 	.word ov00_func_021DBD20
-	.word ov00_func_021DBD3C
-	.word ov00_func_021DBDC0
+	.word BoardCmdStart34_BuySquare
+	.word BoardCmdStart35_SetSquareOwner
 	.word ov00_func_021DBE20
-	.word ov00_func_021DBE88
-	.word ov00_func_021DBEE8
+	.word BoardCmdStart37_BuyShares
+	.word BoardCmdStart38_GiveShares
 	.word ov00_func_021DBF40
 	.word ov00_func_021DBFE0
 	.word ov00_func_021DC018
 	.word ov00_func_021DC0A0
 	.word ov00_func_021DC0C4
 	.word ov00_func_021DC0F4
-	.word ov00_func_021DC12C
+	.word BoardCmdStart3F_AdjustCash
 	.word ov00_func_021DC1D4
 	.word ov00_func_021DC1EC
 	.word ov00_func_021DC224
 	.word ov00_func_021DC278
-	.word ov00_func_021DC188
+	.word BoardCmdStart44_SetPlayerStatusBits
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000

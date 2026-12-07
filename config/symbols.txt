@@ -1387,3 +1387,35 @@ arm9 02051284 MsgCC20_InsertStockValue
 arm9 020512A8 MsgCC21_InsertStockValueDiv10   # hardware divider
 arm9 02051304 MsgCC22_InsertStockValueDiv5
 arm9 0205140C MsgCC27_Insert100xPlayers
+
+# --- stock market / squares (district struct 0x38 bytes at board data 0x021BA624+0x1A0) ---
+arm9 020AEA8C Math_MulPercent                  # (a*b)/100 through the 64-bit hardware divider
+arm9 020AEAD4 District_ShareCost               # shares x district price (+0x22) x percent / 100
+arm9 02034FE4 Stock_Buy                        # Player_BuyShares, district +0x34 += n, returns District_ShareCost
+arm9 02035028 Stock_Sell                       # Player_SellShares, district +0x34 -= n, returns District_ShareCost
+arm9 0203506C Stock_RemoveShares              # Player_SellShares + district +0x34 -= n, no cost
+arm9 020350A0 Stock_TransferShares            # (from or NULL, to, district or -1 = every district, n); used by the ChanceEvt_*Stock* events
+arm9 020352E4 District_CalcStockPrice         # (base +0x28, square count +0x1C, factor +0x24): base*0xB0*factor>>12 / count, clamped 1..0xFFFF
+arm9 020AED50 Stock_ApplyFactorPercent        # factor*(100+percent)/100, clamped 0x173..0x1745C
+arm9 020AECB8 Stock_AdjustFactorForTrades     # net trades <= -10: factor*0xEE1>>12; >= 10: factor*0x111F>>12; same clamps
+arm9 020AEBA8 District_ChangePriceFactor      # factor = Stock_ApplyFactorPercent; price from +0x28; logs index/old/new price; District_UpdatePlayersStockValue
+arm9 020AEC00 District_ApplyNetTrades         # factor = Stock_AdjustFactorForTrades(+0x34); price from +0x30; +0x28 = +0x30; +0x34 = 0
+arm9 020AEC68 District_RecalcPrice            # price from +0x30 with the current factor; logs index/old/new price
+arm9 020AEDB8 District_UpdatePlayersStockValue  # Player_UpdateStockValue for the 4 players; delta -> Player_AddStockChange; writes shares/delta to out
+arm9 020AEE8C District_RecalcOwnerShopValues  # squares of the district owned by the given owner id, then Player_UpdateShopValue
+arm9 020384FC Player_AddStockChange           # player +0x208 += delta
+arm9 02034B18 Square_SetOwner                 # square +0x1D = player +0x160 (NULL player: 0x7F); District_RecalcOwnerShopValues for old and new owner
+arm9 0203804C Player_SetStatusBits            # player +0x1BA = (old & ~clear) | set; set&0xFF also clears the low byte
+
+# --- ov00 board command queue (0xD8-byte slots; id at +0x2C, 8 s16 args at +0x30, state bits at +0x50) ---
+ov00 022092F0 BoardCmd_Start                   # copies id and args, calls the start handler from the table at 0x02224AD4; nonzero return sets +0x4C
+ov00 02209398 BoardCmd_Update                  # calls the per-frame handler from the table at 0x02224920; BoardCmd_End when it returns nonzero
+ov00 022092B0 BoardCmd_Clear                   # zeroes +0x2C..+0xD4 and +0xD4
+ov00 022092E4 BoardCmd_End                     # tail call to BoardCmd_Clear
+ov00 022093F8 BoardCmd_SetStateBits            # +0x50 = (+0x50 & ~clear) | set
+ov00 021DBD3C BoardCmdStart34_BuySquare        # cmd 52: Player_SubCash(square +0x14), Square_SetOwner(player, square, 0)
+ov00 021DBDC0 BoardCmdStart35_SetSquareOwner   # cmd 53: Square_SetOwner(player, square, 1), no payment
+ov00 021DBE88 BoardCmdStart37_BuyShares        # cmd 55: Stock_Buy at 100%, Player_SubCash(cost)
+ov00 021DBEE8 BoardCmdStart38_GiveShares       # cmd 56: Stock_TransferShares(NULL, player, district, n)
+ov00 021DC12C BoardCmdStart3F_AdjustCash       # cmd 63: signed amount -> Player_AddCash / Player_SubCash
+ov00 021DC188 BoardCmdStart44_SetPlayerStatusBits  # cmd 68: Player_SetStatusBits(player, arg1, arg2)

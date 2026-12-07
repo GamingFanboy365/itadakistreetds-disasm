@@ -2882,7 +2882,7 @@ ov00_func_021CC460: @ 0x021CC460
 	ldr r0, [r4, #0x3c]
 	mov r1, #0
 	mov r2, #0x1000
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, [r4, #0x40]
 	add r0, r0, #1
 	str r0, [r4, #0x40]
@@ -2944,7 +2944,7 @@ ov00_func_021CC460: @ 0x021CC460
 	str r2, [r4, #0x44]
 	ldr r0, [r4, #0x3c]
 	mov r1, #0x1000
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, [r4, #0x40]
 	add r0, r0, #1
 	str r0, [r4, #0x40]
@@ -6495,7 +6495,7 @@ ov00_func_021CF118: @ 0x021CF118
 	ldr r0, [r4, #0x28]
 	mov r1, #0xc00
 	mov r2, #0
-	bl func_0203804C
+	bl Player_SetStatusBits
 	ldr r0, [r4, #0x28]
 	ldr r0, [r0, #0x2c4]
 	ldr r1, [r0]
@@ -8052,7 +8052,7 @@ ChanceEvt_GetAreaStock: @ 0x021D0508
 	ldrsh r2, [r0, #0x16]
 	mov r0, #0
 	mov r3, #0x14
-	bl func_020350A0
+	bl Stock_TransferShares
 .L_021D05F8:
 	add sp, sp, #8
 	mov r0, #0x19
@@ -8100,7 +8100,7 @@ ChanceEvt_ShopFeeModifier: @ 0x021D0624
 	ldr r0, [r4, #0x28]
 	mov r1, #0
 	mov r2, #0x200
-	bl func_0203804C
+	bl Player_SetStatusBits
 	mov r0, #0x19
 	pop {r4, pc}
 	.global ov00_data_021D0680
@@ -9752,7 +9752,7 @@ ChanceEvt_Get10AreaStock: @ 0x021D1A28
 	ldr r1, [r4, #0x28]
 	ldr r2, [r4, #0xd8]
 	mov r3, #0xa
-	bl func_020350A0
+	bl Stock_TransferShares
 	mov r0, #0x19
 	add sp, sp, #8
 	pop {r4, pc}
@@ -10101,7 +10101,7 @@ ChanceEvt_Get5StockEveryArea: @ 0x021D1E90
 	ldr r1, [r2, #0x28]
 	sub r2, r0, #1
 	mov r3, #5
-	bl func_020350A0
+	bl Stock_TransferShares
 	mov r0, #0x19
 	pop {r3, pc}
 	.global ov00_data_021D1EE8
