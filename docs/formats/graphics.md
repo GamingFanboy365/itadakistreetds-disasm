@@ -13,9 +13,9 @@ The 2D graphics are split over several headerless files:
 No file says which tiles, map and palette belong together. Each is loaded by
 its own call in the scene code. The pairing, the palette slot and even the
 colour depth live only in the code. The fonts are on [font.md](font.md).
-The 3D models (`.nsbmd` etc.) are standard Nitro formats, and the
-`chara/*.arc`, `AvaMotion/*.arc` and `dl/*.ca` containers (`.ca` =
-Huffman-compressed, header byte 0x28) are not decoded yet.
+The 3D models (`.nsbmd` etc.) are standard Nitro formats. They are stored in
+the `chara/*.arc`, `AvaMotion/*.arc` and `dl/*.ca` containers and in several
+pack `.bin` files, described on [arc.md](arc.md).
 
 ## Extractor: `make assets`
 
@@ -26,7 +26,7 @@ Bring your own ROM: `make extract` first. `make assets` then runs
 ```
 build/assets/verified/     colours, and the layout they are drawn in, proven from the code
 build/assets/unverified/   anything else (see the manifest for why)
-build/assets/arc/          container entries, split but not decoded
+build/assets/arc/          container entries, split (see arc.md)
 build/assets/font/         the 10x10 fixed font and the 12px variable-width font
 build/assets/manifest.txt  one line per file: tier, and where each piece came from
 ```

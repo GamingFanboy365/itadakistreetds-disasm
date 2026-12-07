@@ -10,7 +10,7 @@ ever part of the repository.
   bg    .icg tiles + .icl palette + .isc maps   -> tile sheets and screens
   obj   .knce cells/animations + .knch tiles    -> one PNG per cell (metasprite),
                                                    one GIF per animation
-  arc   .arc / dl/*.ca containers               -> raw entries (contents not decoded)
+  arc   .arc / dl/*.ca / pack .bin containers   -> entries (Nitro 3D files by magic, others .bin)
   font  the two ARM9 message fonts              -> glyph sheets
 
 None of these files says which tiles, palette and map go together. The game
@@ -1213,20 +1213,40 @@ def do_obj(src, out, man, trace):
 # ---------------------------------------------------------------- containers
 
 def split_offsets(d):
-    """u32 count, u32 offsets[count]; entry i runs to the next offset."""
+    """u32 n, u32 offsets[n]; entry i is [offsets[i], offsets[i+1]), so there
+    are n - 1 entries and offsets[n-1] is the end of the data. This is how
+    PackFile_SeekEntry reads entry i: the u32s at file offsets 4 + 4*i and
+    4 + 4*(i+1), seek to the first, size = their difference. The first entry
+    may start after zero padding (the chara/ files pad to 0x20)."""
     if len(d) < 8:
         return None
     n = struct.unpack_from('<I', d, 0)[0]
-    if not (0 < n < 4096) or 4 + 4 * n > len(d):
+    if not (1 < n < 4096) or 4 + 4 * n > len(d):
         return None
     offs = list(struct.unpack_from('<%dI' % n, d, 4))
-    if offs[0] != 4 + 4 * n or offs != sorted(offs) or offs[-1] > len(d):
+    if offs[0] < 4 + 4 * n or d[4 + 4 * n:offs[0]].strip(b'\0') or \
+            offs != sorted(offs) or offs[-1] != len(d):
         return None
-    return [d[a:b] for a, b in zip(offs, offs[1:] + [len(d)])]
+    return [d[a:b] for a, b in zip(offs, offs[1:])]
+
+# Nitro 3D file magics -> the usual extensions
+NITRO_EXT = {b'BMD0': '.nsbmd', b'BCA0': '.nsbca', b'BTX0': '.nsbtx', b'BTP0': '.nsbtp',
+             b'BTA0': '.nsbta', b'BMA0': '.nsbma', b'BVA0': '.nsbva'}
+
+# .bin files the code reads with PackFile_LoadEntry (same layout as .arc), and
+# the function that reads each one.
+PACK_BINS = {
+    'Avatar/avabody.bin': 'Avatar_LoadBody', 'Avatar/avahead.bin': 'Avatar_LoadHead',
+    'Avatar/avaface.bin': 'Chara_LoadFace', 'Avatar/avaitem.bin': 'Avatar_LoadExtraPart',
+    'Avatar/avaother.bin': 'Avatar_LoadExtraPart', 'Effect/eff_data.bin': 'ModelVram_LoadEffEntryRaw',
+    'map/map_data.bin': 'BoardMapObj_LoadMapDataEntry', 'sys/ava_icon/ava_icon.bin': 'AvaIcon_LoadEntry',
+    'sys/msg_win.bin': 'ModelVram_LoadModelEntry (Mode14Obj_PrintTalkMsg, BoardCmd_OpenTextBox)',
+}
 
 def do_arc(src, out, man):
     paths = sorted(glob.glob(os.path.join(src, '**', '*.arc'), recursive=True) +
-                   glob.glob(os.path.join(src, '**', '*.ca'), recursive=True))
+                   glob.glob(os.path.join(src, '**', '*.ca'), recursive=True) +
+                   [os.path.join(src, p) for p in PACK_BINS if os.path.exists(os.path.join(src, p))])
     for path in paths:
         rel = os.path.relpath(path, src)
         d = open(path, 'rb').read()
@@ -1244,9 +1264,15 @@ def do_arc(src, out, man):
             open(os.path.join(od, 'data.bin'), 'wb').write(d)
             man.add('arc', rel, comp + 'not an offset table; written whole')
             continue
+        kinds = []
         for i, p in enumerate(parts):
-            open(os.path.join(od, '%03d.bin' % i), 'wb').write(p)
-        man.add('arc', rel, comp + '%d entries (contents not decoded yet)' % len(parts))
+            ext = NITRO_EXT.get(p[:4], '.bin') if p else '.empty'
+            kinds.append(ext[1:])
+            open(os.path.join(od, '%03d%s' % (i, ext)), 'wb').write(p)
+        summary = ', '.join('%d %s' % (kinds.count(k), k) for k in sorted(set(kinds)))
+        reader = PACK_BINS.get(rel.replace(os.sep, '/'))
+        man.add('arc', rel, comp + '%d entries: %s%s' % (len(parts), summary,
+                '; read by ' + reader if reader else ''))
 
 # ---------------------------------------------------------------- fonts
 
