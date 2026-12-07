@@ -4400,9 +4400,6 @@ TextCanvas_PutNextChar: @ 0x02043874
 	arm_func_start TextCanvas_DrawNumber8
 TextCanvas_DrawNumber8: @ 0x020438D0
 	push {r0, r1, r2, r3}
-
-	arm_func_start func_020438D4
-func_020438D4: @ 0x020438D4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	ldrb sb, [sp, #0x4a]
@@ -4553,9 +4550,6 @@ data_02043AD4: @ 0x02043AD4
 	arm_func_start TextCanvas_DrawNumber7
 TextCanvas_DrawNumber7: @ 0x02043AD8
 	push {r0, r1, r2, r3}
-
-	arm_func_start func_02043ADC
-func_02043ADC: @ 0x02043ADC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x24
 	ldrb r4, [sp, #0x4a]
@@ -4743,9 +4737,6 @@ data_02043D64: @ 0x02043D64
 	arm_func_start TextSprite_RenderNumber7Wide
 TextSprite_RenderNumber7Wide: @ 0x02043D68
 	push {r0, r1, r2, r3}
-
-	arm_func_start func_02043D6C
-func_02043D6C: @ 0x02043D6C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldrh r2, [sp, #0x28]
@@ -4853,9 +4844,6 @@ data_02043EDC: @ 0x02043EDC
 	arm_func_start TextSprite_RenderNumber7
 TextSprite_RenderNumber7: @ 0x02043EE0
 	push {r0, r1, r2, r3}
-
-	arm_func_start func_02043EE4
-func_02043EE4: @ 0x02043EE4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldrh r2, [sp, #0x30]
 	mov r6, r1
@@ -4956,9 +4944,6 @@ data_02044038: @ 0x02044038
 	arm_func_start TextSprite_RenderNumber8Wide
 TextSprite_RenderNumber8Wide: @ 0x0204403C
 	push {r0, r1, r2, r3}
-
-	arm_func_start func_02044040
-func_02044040: @ 0x02044040
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldrh r2, [sp, #0x28]
@@ -5067,9 +5052,6 @@ data_020441B4: @ 0x020441B4
 	arm_func_start TextSprite_RenderNumber8
 TextSprite_RenderNumber8: @ 0x020441B8
 	push {r0, r1, r2, r3}
-
-	arm_func_start func_020441BC
-func_020441BC: @ 0x020441BC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldrh r2, [sp, #0x30]
 	mov r6, r1

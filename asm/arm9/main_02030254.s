@@ -7896,14 +7896,10 @@ Board_FindSquareAtPos: @ 0x020360BC
 	arm_func_start Board_FindSquareAtPoint
 Board_FindSquareAtPoint: @ 0x020360F0
 	push {r0, r1, r2, r3}
-
-	arm_func_start Board_FindSquareAtPointBody
-Board_FindSquareAtPointBody: @ 0x020360F4
 	push {r3, r4, r5, lr}
 	ldr r0, data_02036170
 	ldrsh r4, [sp, #0x12]
 	ldr r5, [r0, #0x1a4]
-.L_02036104:
 	ldr r0, [r0, #0x1a8]
 	cmp r5, #0
 	mov ip, #0
@@ -8100,40 +8096,35 @@ BoardMap_DrawSquare: @ 0x02036174
 	lsr r0, r1, r0
 	str r0, [r3]
 	mov r0, #1
-
-	thumb_func_start func_02036384
-func_02036384: @ 0x02036384
-	push {r1, r2, r3, r4, lr}
-	.inst.n 0xE3A0
-	.word 0xE59F1B30
-	.word 0xE59FAB38
-	.word 0xE5830054
-	.word 0xE2432024
-	.word 0xE582B000
-	.word 0xE2439020
-	.word 0xE5891000
-	.word 0xE1A0082A
-	.word 0xE5890000
-	.word 0xE28B0C02
-	.word 0xE5820000
-	.word 0xE2430014
-	.word 0xE59F9B10
-	.word 0xE580A000
-	.word 0xE5829000
-	.word 0xE28A9603
-	.word 0xE5809000
-	.word 0xE3A09526
-	.word 0xE5829000
-	.word 0xE281180F
-	.word 0xE5801000
-	.word 0xE3A00000
-	.word 0xE5830058
-	.word 0xE1D800B0
-	.word 0xE5971010
-	.word 0xE0810280
-	.word 0xEA00019B
+	mov fp, #0x7800000
+	ldr r1, data_02036EC0
+	ldr sl, data_02036ECC
+	str r0, [r3, #0x54]
+	sub r2, r3, #0x24
+	str fp, [r2]
+	sub sb, r3, #0x20
+	str r1, [sb]
+	lsr r0, sl, #0x10
+	str r0, [sb]
+	add r0, fp, #0x200
+	str r0, [r2]
+	sub r0, r3, #0x14
+	ldr sb, data_02036ED0
+	str sl, [r0]
+	str sb, [r2]
+	add sb, sl, #0x300000
+	str sb, [r0]
+	mov sb, #0x9800000
+	str sb, [r2]
+	add r1, r1, #0xf0000
+	str r1, [r0]
+	mov r0, #0
+	str r0, [r3, #0x58]
+	ldrh r0, [r8]
+	ldr r1, [r7, #0x10]
+	add r0, r1, r0, lsl #5
+	b .L_02036A64
 .L_020363F4:
-	.arm
 	ldr r0, [r7]
 	ldr r3, data_02036EBC
 	cmp r0, #2
@@ -8256,15 +8247,11 @@ func_02036384: @ 0x02036384
 	ldr r3, data_02036EEC
 	mul r2, r1, r0
 	ldrh r0, [r3, r2]
-.L_020365D0:
-	.thumb
-	asrs r0, r2, #0x20
-	b .L_02036104
-	.word 0xE0838002
-	.word 0xE0810280
-	.word 0xEA000120
+	ldr r1, [r7, #0x10]
+	add r8, r3, r2
+	add r0, r1, r0, lsl #5
+	b .L_02036A64
 .L_020365E0:
-	.arm
 	ldr r0, data_02036EF0
 	mov r1, #1
 	ldr r0, [r0, #0x158]
@@ -8906,6 +8893,8 @@ data_02036EC4: @ 0x02036EC4
 	.global data_02036EC8
 data_02036EC8: @ 0x02036EC8
 	.word 0x03800200
+	.global data_02036ECC
+data_02036ECC: @ 0x02036ECC
 	.word 0xFFE00018
 	.global data_02036ED0
 data_02036ED0: @ 0x02036ED0

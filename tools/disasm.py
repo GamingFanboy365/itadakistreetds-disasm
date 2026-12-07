@@ -14,6 +14,9 @@ Analysis:
     followed, ldr-from-pc literals are marked as data
   * literal pools / data words that point at plausible function starts
     (prologues) become new seeds, then gaps that start with a prologue
+  * a function nothing references that the previous instruction runs into
+    (a varargs `push {r0-r3}` entry's body, or ARM code read as Thumb) is
+    banned as a function start and the module is analysed again
   * anything never reached as code is emitted as data
   * ARM9 addresses the overlays call are fed back to ARM9 as seeds and ARM9
     is analysed again
@@ -163,8 +166,9 @@ def is_prologue(mod, a, mode, strict=False):
         return False
 
 class Analyzer:
-    def __init__(self, mod, extra_seeds=(), raw=frozenset()):
+    def __init__(self, mod, extra_seeds=(), raw=frozenset(), banned=frozenset()):
         self.m = mod
+        self.banned = banned     # addresses that must not start a function
         self.insns = {}          # addr -> Insn
         self.funcs = {}          # addr -> mode
         self.labels = {}         # addr -> 'local'|'data'
@@ -225,7 +229,7 @@ class Analyzer:
         self.ext_refs, self.funcs, self.todo = dict(saved[3]), dict(saved[4]), []
         self.funcs[start] = mode
         before = len(self.insns)
-        okay = self.walk(start, mode, strict=True)
+        okay = start not in self.banned and self.walk(start, mode, strict=True)
         if len(self.insns) - before < min_insns: okay = False
         new = (self.insns, self.pool, self.labels, self.ext_refs, self.funcs, self.todo)
         self.insns, self.pool, self.labels, self.ext_refs, self.funcs, self.todo = saved
@@ -315,7 +319,7 @@ class Analyzer:
         return True
 
     def add_func(self, a, mode):
-        if a not in self.funcs and self.m.contains(a):
+        if a not in self.funcs and self.m.contains(a) and a not in self.banned:
             self.funcs[a] = mode
             self.todo.append((a, mode))
 
@@ -337,6 +341,28 @@ class Analyzer:
                 new = self.scan_gaps()
             if not new: break
         self.labels = {a: k for a, k in self.labels.items() if a not in self.funcs}
+
+    def fallthrough_funcs(self):
+        """Functions nothing branches to or points at whose previous
+        instruction runs straight into them: the gap scan found a prologue
+        inside a function before the code leading to it was reached (a
+        varargs `push {r0-r3}` entry, or ARM code read as Thumb)."""
+        refs = {i.target & ~1 for i in self.insns.values()
+                if i.kind in ('bl', 'blx', 'b') and i.target is not None}
+        for s in self.m.sections:
+            for p in range(s.vma, s.end - 3, 4):
+                if p not in self.insns: refs.add(u32(s.data, p - s.vma) & ~1)
+        seeds = {a for a, _ in self.seeds}
+        out = set()
+        for g in self.funcs:
+            if g in refs or g in seeds: continue
+            prev = next((self.insns[g - sz] for sz in (4, 2)
+                         if g - sz in self.insns and self.insns[g - sz].size == sz), None)
+            if prev is None: continue
+            if prev.kind in ('b', 'ret', 'switch', 'tswitch') and prev.cond in (A.ARM_CC_AL, A.ARM_CC_INVALID):
+                continue
+            out.add(g)
+        return out
 
     def covered(self, a):
         return a in self.insns or a in self.pool
@@ -406,6 +432,17 @@ class Analyzer:
 
 # --------------------------------------------------------------------------
 # emission
+
+def analyse(mod, extra_seeds=()):
+    """Analyse mod, then again with any fall-through functions banned as
+    function starts, until none are left."""
+    banned = set()
+    while True:
+        an = Analyzer(mod, extra_seeds, banned=frozenset(banned))
+        an.run()
+        new = an.fallthrough_funcs() - banned
+        if not new: return an
+        banned |= new
 
 def fmt_hex(v): return '0x%08X' % v
 
@@ -646,8 +683,7 @@ def main():
     namer = Namer(user)
     ans = {}
     for m in mods:
-        an = Analyzer(m, extra.get(m.name, ()))
-        an.run()
+        an = analyse(m, extra.get(m.name, ()))
         for (mn, addr), nm in user.items():
             if mn == m.name and m.contains(addr) and addr not in an.funcs:
                 an.labels.setdefault(addr, 'data')
@@ -664,8 +700,7 @@ def main():
                 if a9.m.contains(t) and t not in a9.funcs: back.setdefault(t, md)
         if back:
             m9 = a9.m
-            an = Analyzer(m9, list(extra.get('arm9', ())) + sorted(back.items()))
-            an.run()
+            an = analyse(m9, list(extra.get('arm9', ())) + sorted(back.items()))
             for (mn, addr), nm in user.items():
                 if mn == 'arm9' and m9.contains(addr) and addr not in an.funcs:
                     an.labels.setdefault(addr, 'data')

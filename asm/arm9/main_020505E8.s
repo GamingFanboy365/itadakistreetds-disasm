@@ -1962,9 +1962,6 @@ TextBox_Draw: @ 0x02051B38
 	arm_func_start TextBox_PrintMsg
 TextBox_PrintMsg: @ 0x02051B7C
 	push {r0, r1, r2, r3}
-
-	arm_func_start TextBox_PrintMsgBody
-TextBox_PrintMsgBody: @ 0x02051B80
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xbc
 	add r5, sp, #0xe0
