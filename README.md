@@ -60,10 +60,10 @@ make disasm     # regenerate asm/ from the ROM (overwrites asm/)
 ```
 
 ```bash
-make assets     # extract graphics (BG screens, sprites + animations, fonts) to build/assets
+make assets     # extract graphics (BG screens, sprites + animations, fonts) and board maps to build/assets
 ```
 
-`make assets` reads your own extracted ROM and writes PNG/GIF files to `build/assets/` (git-ignored, never committed). Palettes are taken from the game's code, not guessed from file names. Output whose colours and layout are proven from the code goes to `verified/`; everything else goes to `unverified/`, with the reason in `manifest.txt`. See `docs/formats/graphics.md`.
+`make assets` reads your own extracted ROM and writes PNG/GIF files to `build/assets/` (git-ignored, never committed). Palettes are taken from the game's code, not guessed from file names. Output whose colours and layout are proven from the code goes to `verified/`; everything else goes to `unverified/`, with the reason in `manifest.txt`. See `docs/formats/graphics.md`. The board maps (squares, districts, links, as text plus an SVG schematic) go to `build/assets/boards/`; see `docs/formats/board.md`.
 
 ## Layout
 
@@ -85,6 +85,7 @@ tools/build.py         build all modules and pack the ROM
 tools/progress.py      progress tracker
 tools/gfxrefs.py       list every call that loads a graphics file, with its arguments
 tools/assets.py        graphics extractor (make assets)
+tools/boards.py        board map dumper (make assets)
 config/asset_rules.txt palette choices made at run time, each with the code that proves it
 docs/                  notes on the code and file formats (docs/overlays.md = what each overlay is; docs/notes/ = rough working notes)
 english/               English translation patch, kept separate from the disassembly (see english/README.md)

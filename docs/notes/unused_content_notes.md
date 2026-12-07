@@ -41,8 +41,14 @@ files. The code or other data files may still use it.
 
 ## Code / files
 
-* Overlay 19 (0x420 bytes): the analyser found **no functions** in it. It may be
-  data-only or unreferenced. Check who loads it.
+* Overlay 19 (0x420 bytes): **resolved, used.** It is board-map data (header
+  id 0x7F, no name, districts `Area01`-`Area06` with no squares), see
+  docs/formats/board.md. `MapPreview_BuildOverlay1B` shows it instead of the
+  real map's preview on the map-select screen (`MapSelect_MoveCursor`,
+  `SceneMapSelect_Update`, `SceneMapSelect_LoadSubGfx`) for entries whose flag in
+  0x02247130 is set (`MapSelect_SetMapFlags` sets all 14, then clears those
+  picked by a mask); `MapSelect_PrintMapValue` prints a fixed string for the
+  same entries.
 * `files.narc` duplicates several files that also exist loose in the file
   system (message files, `sys/msg_win.bin`, backgrounds). Which copy is used?
   The other one may be a leftover.

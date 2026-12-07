@@ -34,6 +34,7 @@ progress: $(EXTRACT)/layout.json
 
 assets: $(EXTRACT)/layout.json
 	$(PYTHON) tools/assets.py $(EXTRACT) $(BUILD)/assets
+	$(PYTHON) tools/boards.py $(EXTRACT) $(BUILD)/assets/boards
 
 clean:
 	rm -rf $(BUILD)/obj $(TARGET)
