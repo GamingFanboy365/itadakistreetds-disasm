@@ -152,7 +152,7 @@ SceneCasino3_Init: @ 0x02251154
 	mov r2, #1
 	mov r3, #0x78000
 	str r4, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_02251338:
 	ldr r1, ov23_data_02251430
 	ldr r1, [r1]
@@ -171,7 +171,7 @@ SceneCasino3_Init: @ 0x02251154
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_0225137C:
 	ldr r1, ov23_data_02251430
 	ldr r1, [r1]
@@ -191,7 +191,7 @@ SceneCasino3_Init: @ 0x02251154
 	mov r2, r1
 	mov r3, #0x20
 	str r4, [sp]
-	bl func_020AE548
+	bl CasinoCountdown_Init
 .L_022513C4:
 	ldr r1, ov23_data_02251430
 	ldr r1, [r1]
@@ -203,7 +203,7 @@ SceneCasino3_Init: @ 0x02251154
 	ldr r2, [r1]
 	ldr r1, [r0, #0x188]
 	ldr r0, [r2, #0xc8]
-	bl func_020AE6B0
+	bl CasinoCountdown_SetPalette
 .L_022513F0:
 	ldr r0, ov23_data_02251418
 	mov r1, #0x11
@@ -840,7 +840,7 @@ SceneCasino3_Update: @ 0x02251974
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov23_data_02252010
 	mov r1, r5
 	ldr r0, [r0]
@@ -970,7 +970,7 @@ SceneCasino3_Update: @ 0x02251974
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov23_data_02252010
 	mov r1, #0
 	ldr r0, [r0]
@@ -1271,7 +1271,7 @@ Colosseum_ReadMonsterKeys: @ 0x02252100
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x15
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
@@ -1279,7 +1279,7 @@ Colosseum_ReadMonsterKeys: @ 0x02252100
 	ldr r0, ov23_data_022521F4
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_022521D4
 	ldr r0, ov23_data_022521F4
@@ -1287,7 +1287,7 @@ Colosseum_ReadMonsterKeys: @ 0x02252100
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x3b
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
@@ -1337,7 +1337,7 @@ Colosseum_ReadConfirmKeys: @ 0x022521F8
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x15
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
@@ -1345,7 +1345,7 @@ Colosseum_ReadConfirmKeys: @ 0x022521F8
 	ldr r0, ov23_data_022522CC
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_022522AC
 	ldr r0, ov23_data_022522CC
@@ -1353,7 +1353,7 @@ Colosseum_ReadConfirmKeys: @ 0x022521F8
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x3b
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
@@ -1423,7 +1423,7 @@ Colosseum_PickWaitStart: @ 0x0225233C
 	ldr r0, ov23_data_022523F4
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252384
 	ldr r0, ov23_data_022523F4
@@ -1431,7 +1431,7 @@ Colosseum_PickWaitStart: @ 0x0225233C
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	pop {r3, pc}
 .L_02252384:
 	ldr r0, ov23_data_022523F4
@@ -1452,7 +1452,7 @@ Colosseum_PickWaitStart: @ 0x0225233C
 	ldr r0, [r0]
 	mov r2, #1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov23_data_022523F4
 	ldr r3, ov23_data_022523F8
 	ldr r2, [r0]
@@ -1539,7 +1539,7 @@ Colosseum_HandlePickCmd: @ 0x02252400
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov23_data_0225251C
 	ldr r3, ov23_data_02252528
 	ldr r2, [r0]
@@ -1578,7 +1578,7 @@ Colosseum_NextPicker: @ 0x02252530
 	ldr r0, ov23_data_02252758
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252580
 	ldr r0, ov23_data_02252758
@@ -1586,7 +1586,7 @@ Colosseum_NextPicker: @ 0x02252530
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02252580:
 	ldr r0, [r4]
 	cmp r0, #0x15
@@ -1625,7 +1625,7 @@ Colosseum_NextPicker: @ 0x02252530
 	ldr r2, [r1]
 	ldr r1, [r0, #0x188]
 	ldr r0, [r2, #0xc8]
-	bl func_020AE6B0
+	bl CasinoCountdown_SetPalette
 	ldr r0, ov23_data_02252758
 	ldr r3, ov23_data_0225275C
 	ldr r2, [r0]
@@ -1650,7 +1650,7 @@ Colosseum_NextPicker: @ 0x02252530
 	ldr r0, [r1]
 	ldr r1, [r4, #0x188]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6B0
+	bl CasinoCountdown_SetPalette
 	ldr r0, ov23_data_02252758
 	ldr r0, [r0]
 	ldr r0, [r0, #0x34]
@@ -1746,7 +1746,7 @@ Colosseum_PickWaitConfirm: @ 0x02252778
 	ldr r0, ov23_data_02252818
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_022527C0
 	ldr r0, ov23_data_02252818
@@ -1754,7 +1754,7 @@ Colosseum_PickWaitConfirm: @ 0x02252778
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_022527C0:
 	ldr r0, [r4]
 	cmp r0, #0x15
@@ -1848,13 +1848,13 @@ Colosseum_ReadMsgKeys: @ 0x02252860
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	b .L_0225294C
 .L_02252904:
 	ldr r0, ov23_data_022529E8
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_0225294C
 	ldr r0, ov23_data_022529E8
@@ -1862,7 +1862,7 @@ Colosseum_ReadMsgKeys: @ 0x02252860
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov23_data_022529E8
 	mov r2, #0
 	ldr r1, [r0]
@@ -1881,7 +1881,7 @@ Colosseum_ReadMsgKeys: @ 0x02252860
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x17
 	str r0, [r5]
 	pop {r3, r4, r5, pc}
@@ -1889,7 +1889,7 @@ Colosseum_ReadMsgKeys: @ 0x02252860
 	ldr r0, ov23_data_022529E8
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_022529C4
 	ldr r0, ov23_data_022529E8
@@ -1897,7 +1897,7 @@ Colosseum_ReadMsgKeys: @ 0x02252860
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x3b
 	str r0, [r5]
 	pop {r3, r4, r5, pc}
@@ -1937,7 +1937,7 @@ Colosseum_UpdateIntroMsgs: @ 0x022529F0
 	ldr r0, ov23_data_02252C04
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252A48
 	ldr r0, ov23_data_02252C04
@@ -1945,7 +1945,7 @@ Colosseum_UpdateIntroMsgs: @ 0x022529F0
 	ldr r0, [r0]
 	mov r2, r4
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02252A48:
 	ldr r1, ov23_data_02252C04
 	ldr r0, ov23_data_02252C08
@@ -2092,7 +2092,7 @@ Colosseum_UpdatePickEndMsg: @ 0x02252C14
 	ldr r0, ov23_data_02252D0C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252C64
 	ldr r0, ov23_data_02252D0C
@@ -2100,7 +2100,7 @@ Colosseum_UpdatePickEndMsg: @ 0x02252C14
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02252C64:
 	ldr r0, ov23_data_02252D0C
 	ldr r2, [r0]
@@ -2190,7 +2190,7 @@ Colosseum_ReadWinnerKeys: @ 0x02252D18
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x17
 	str r0, [r4]
 	pop {r4, pc}
@@ -2198,7 +2198,7 @@ Colosseum_ReadWinnerKeys: @ 0x02252D18
 	ldr r0, ov23_data_02252E00
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252DDC
 	ldr r0, ov23_data_02252E00
@@ -2206,7 +2206,7 @@ Colosseum_ReadWinnerKeys: @ 0x02252D18
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x3b
 	str r0, [r4]
 	pop {r4, pc}
@@ -2242,7 +2242,7 @@ Colosseum_UpdateWinnerMsgs: @ 0x02252E04
 	ldr r0, ov23_data_02252EF4
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252E58
 	ldr r0, ov23_data_02252EF4
@@ -2250,7 +2250,7 @@ Colosseum_UpdateWinnerMsgs: @ 0x02252E04
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02252E58:
 	ldr r0, [r4]
 	cmp r0, #0x17
@@ -2337,7 +2337,7 @@ Colosseum_ReadTimeUpKeys: @ 0x02252F00
 	ldr r0, ov23_data_02252FB0
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r4]
@@ -2373,7 +2373,7 @@ Colosseum_UpdateTimeUpMsgs: @ 0x02252FB4
 	ldr r0, ov23_data_0225319C
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02253008
 	ldr r0, ov23_data_0225319C
@@ -2381,7 +2381,7 @@ Colosseum_UpdateTimeUpMsgs: @ 0x02252FB4
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02253008:
 	ldr r0, [r4]
 	cmp r0, #0x17
@@ -2398,7 +2398,7 @@ Colosseum_UpdateTimeUpMsgs: @ 0x02252FB4
 	str r3, [r4, #0x18]
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov23_data_0225319C
 	ldr r1, [r0]
 	ldr r0, [r1, #0x18]
@@ -2517,7 +2517,7 @@ Colosseum_DrawSprites: @ 0x022531A8
 	ldr r0, ov23_data_02253318
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc8]
-	bl func_020AE6F4
+	bl CasinoCountdown_Draw
 	ldr r0, ov23_data_02253318
 	ldr r1, [r0]
 	ldr r0, [r1, #8]
@@ -2595,7 +2595,7 @@ Colosseum_DrawSprites: @ 0x022531A8
 	ldr r0, [r0, #0xc4]
 	cmp r0, #0
 	beq .L_02253304
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_02253304:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #4
@@ -2766,7 +2766,7 @@ SceneCasino3_Exit: @ 0x022534E8
 	cmp r4, #0
 	beq .L_0225351C
 	mov r0, r4
-	bl func_020AE7B4
+	bl CasinoCountdown_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0225351C:
@@ -2776,7 +2776,7 @@ SceneCasino3_Exit: @ 0x022534E8
 	cmp r4, #0
 	beq .L_02253540
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02253540:

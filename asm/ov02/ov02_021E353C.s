@@ -93,7 +93,7 @@ Download_Draw: @ 0x021E353C
 	bl Sprite_BeginDrawLists
 	ldr r0, ov02_data_021E3698
 	ldr r0, [r0, #0x1c4]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov02_data_021E3694
@@ -290,7 +290,7 @@ SceneDownload_SetupGfx: @ 0x021E37EC
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021E38E0:
 	ldr r1, ov02_data_021E3910
 	str r0, [r1, #0x1c4]

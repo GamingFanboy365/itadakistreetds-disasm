@@ -283,12 +283,12 @@ SceneFreeSlot_SetupGfx: @ 0x0220419C
 	bl SceneFreeSlot_LoadMainGfx
 	bl SceneFreeSlot_LoadSubGfx
 	mov r0, #7
-	bl func_0209A220
+	bl Chat_Create
 	ldr r2, ov01_data_02204258
 	ldr r1, ov01_data_0220425C
 	str r0, [r2, #0x4c]
 	ldr r2, ov01_data_02204260
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	pop {r3, pc}
 	.global ov01_data_02204250
 ov01_data_02204250: @ 0x02204250
@@ -847,7 +847,7 @@ SceneFreeSlot_LoadSubGfx: @ 0x02204868
 	mov r2, #1
 	mov r3, #0x78000
 	str ip, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_022049F8:
 	ldr r1, ov01_data_02204A70
 	add sp, sp, #0x10
@@ -867,7 +867,7 @@ SceneFreeSlot_LoadSubGfx: @ 0x02204868
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_02204A40:
 	ldr r1, ov01_data_02204A70
 	str r0, [r1, #0x40]
@@ -2572,10 +2572,10 @@ FreeSlot_DrawSub: @ 0x02205F3C
 	ble .L_02205FCC
 	ldr r0, ov01_data_02205FD4
 	ldr r0, [r0, #0x40]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	ldr r0, ov01_data_02205FD4
 	ldr r0, [r0, #0x4c]
-	bl func_0209A79C
+	bl Chat_Draw
 .L_02205FCC:
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
@@ -2610,7 +2610,7 @@ FreeSlot_DrawSubReleased: @ 0x02205FEC
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_02206024
 	ldr r0, [r0, #0x4c]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov01_data_02206020
@@ -2866,7 +2866,7 @@ SceneFreeSlot_FreeSubGfx: @ 0x022062E8
 	cmp r4, #0
 	beq .L_0220632C
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0220632C:
@@ -4033,7 +4033,7 @@ SceneRuleSettings_Update: @ 0x02206710
 .L_022072F0:
 	ldr r0, ov01_data_02207340
 	ldr r0, [r0, #0xd0]
-	bl func_0209A3F8
+	bl Chat_Update
 	bl RuleSettings_DrawMain
 	ldr r0, ov01_data_02207398
 	ldr r0, [r0]
@@ -4149,7 +4149,7 @@ SceneRuleSettings_Callback8: @ 0x0220739C
 .L_022073C4:
 	ldr r0, ov01_data_022073D8
 	ldr r0, [r0, #0xd0]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	pop {r3, pc}
 	.global ov01_data_022073D4
 ov01_data_022073D4: @ 0x022073D4
@@ -4168,7 +4168,7 @@ SceneRuleSettings_Exit: @ 0x022073DC
 	bne .L_022073F8
 	bl SceneRuleSettings_FreeSubGfx
 .L_022073F8:
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov01_data_0220745C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5602,12 +5602,12 @@ SceneRuleSettings_SetupGfx: @ 0x02208774
 	bl SceneRuleSettings_LoadMainGfx
 	bl SceneRuleSettings_LoadSubGfx
 	mov r0, #6
-	bl func_0209A220
+	bl Chat_Create
 	ldr r2, ov01_data_02208844
 	ldr r1, ov01_data_02208848
 	str r0, [r2, #0xd0]
 	ldr r2, ov01_data_0220884C
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	pop {r3, pc}
 	.global ov01_data_02208838
 ov01_data_02208838: @ 0x02208838
@@ -6874,7 +6874,7 @@ SceneRuleSettings_LoadSubGfx: @ 0x0220982C
 	mov r2, #1
 	mov r3, #0x78000
 	str ip, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_022099FC:
 	ldr r1, ov01_data_02209A78
 	add sp, sp, #0x10
@@ -6894,7 +6894,7 @@ SceneRuleSettings_LoadSubGfx: @ 0x0220982C
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_02209A44:
 	ldr r1, ov01_data_02209A78
 	str r0, [r1, #0x84]
@@ -8997,10 +8997,10 @@ RuleSettings_DrawSub: @ 0x0220B538
 	ble .L_0220B5C0
 	ldr r0, ov01_data_0220B5C8
 	ldr r0, [r0, #0x84]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	ldr r0, ov01_data_0220B5C8
 	ldr r0, [r0, #0xd0]
-	bl func_0209A79C
+	bl Chat_Draw
 .L_0220B5C0:
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
@@ -9038,7 +9038,7 @@ RuleSettings_DrawSubReleased: @ 0x0220B5E4
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_0220B61C
 	ldr r0, [r0, #0xd0]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov01_data_0220B618
@@ -9285,7 +9285,7 @@ SceneRuleSettings_FreeSubGfx: @ 0x0220B89C
 	cmp r4, #0
 	beq .L_0220B900
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0220B900:

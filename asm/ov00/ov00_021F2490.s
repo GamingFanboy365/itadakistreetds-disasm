@@ -4025,7 +4025,7 @@ KabuList_HandleListCmd: @ 0x021F5724
 	strh r1, [r6, #0x3c]
 	ldr r1, [r6, #0x20]
 	ldr r3, [r6, #0x48]
-	bl func_020AE9C4
+	bl Stock_PreviewBuy
 	mov r0, r6
 	mov r1, #4
 	bl Bank_NoMoneyForStock
@@ -4078,7 +4078,7 @@ KabuList_HandleListCmd: @ 0x021F5724
 	ldr r3, [r6, #0x48]
 	mov r0, r5
 	add r2, r6, #0x30
-	bl func_020AEA28
+	bl Stock_PreviewSell
 	mov r0, r6
 	mov r1, #5
 	bl Bank_NoMoneyForStock
@@ -4340,12 +4340,12 @@ KabuList_HandleAmountCmd: @ 0x021F5BB8
 	bne .L_021F5D80
 	ldr r3, [r4, #0x48]
 	add r2, r4, #0x30
-	bl func_020AE9C4
+	bl Stock_PreviewBuy
 	b .L_021F5D8C
 .L_021F5D80:
 	ldr r3, [r4, #0x48]
 	add r2, r4, #0x30
-	bl func_020AEA28
+	bl Stock_PreviewSell
 .L_021F5D8C:
 	mov r0, r4
 	add r1, r4, #0x30

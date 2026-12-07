@@ -20,7 +20,7 @@ SceneOpponentSelect_Callback8: @ 0x021FB6F0
 .L_021FB718:
 	ldr r0, ov01_data_021FB72C
 	ldr r0, [r0, #0x1bc]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	pop {r3, pc}
 	.global ov01_data_021FB728
 ov01_data_021FB728: @ 0x021FB728
@@ -39,7 +39,7 @@ SceneOpponentSelect_Exit: @ 0x021FB730
 	bne .L_021FB74C
 	bl SceneOpponentSelect_FreeSubGfx
 .L_021FB74C:
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov01_data_021FB7B0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -1936,12 +1936,12 @@ SceneOpponentSelect_SetupGfx: @ 0x021FCF34
 	bl SceneOpponentSelect_LoadSubGfx
 	bl OpponentSelect_ShowCursorProfile
 	mov r0, #4
-	bl func_0209A220
+	bl Chat_Create
 	ldr r2, ov01_data_021FD038
 	ldr r1, ov01_data_021FD03C
 	str r0, [r2, #0x1bc]
 	ldr r2, ov01_data_021FD040
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov01_data_021FD024
@@ -2439,7 +2439,7 @@ SceneOpponentSelect_LoadSubGfx: @ 0x021FD3B8
 	mov r2, #1
 	mov r3, #0x78000
 	str r4, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021FD6C4:
 	ldr r1, ov01_data_021FD768
 	str r0, [r1, #0x1a4]
@@ -2457,7 +2457,7 @@ SceneOpponentSelect_LoadSubGfx: @ 0x021FD3B8
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021FD704:
 	ldr r1, ov01_data_021FD768
 	str r0, [r1, #0x1a4]
@@ -5001,10 +5001,10 @@ OpponentSelect_DrawSub: @ 0x021FF72C
 	ble .L_021FF920
 	ldr r0, ov01_data_021FF92C
 	ldr r0, [r0, #0x1a4]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	ldr r0, ov01_data_021FF92C
 	ldr r0, [r0, #0x1bc]
-	bl func_0209A79C
+	bl Chat_Draw
 .L_021FF920:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #4
@@ -5052,7 +5052,7 @@ OpponentSelect_DrawSubReleased: @ 0x021FF954
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021FF98C
 	ldr r0, [r0, #0x1bc]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov01_data_021FF988
@@ -6448,11 +6448,11 @@ OpponentSelect_DrawSubAlt: @ 0x0220070C
 	blt .L_02200A44
 	ldr r0, ov01_data_02200CD8
 	ldr r0, [r0, #0x1a4]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_02200CC0:
 	ldr r0, ov01_data_02200CD8
 	ldr r0, [r0, #0x1bc]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -6499,7 +6499,7 @@ OpponentSelect_DrawSubAltReleased: @ 0x02200D00
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_02200D38
 	ldr r0, [r0, #0x1bc]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov01_data_02200D34
@@ -6725,7 +6725,7 @@ SceneOpponentSelect_FreeSubGfx: @ 0x02200F58
 	cmp r4, #0
 	beq .L_02200FDC
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02200FDC:
@@ -8177,7 +8177,7 @@ SceneFreeSlot_Update: @ 0x02201EFC
 	bl FreeSlot_DecideTurnOrder
 	ldr r0, ov01_data_02202378
 	ldr r0, [r0, #0x4c]
-	bl func_0209A3F8
+	bl Chat_Update
 	bl FreeSlot_DrawMain
 	ldr r0, ov01_data_02202394
 	ldr r0, [r0]
@@ -8254,7 +8254,7 @@ SceneFreeSlot_Callback8: @ 0x02202398
 .L_022023C0:
 	ldr r0, ov01_data_022023D4
 	ldr r0, [r0, #0x4c]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	pop {r3, pc}
 	.global ov01_data_022023D0
 ov01_data_022023D0: @ 0x022023D0
@@ -8273,7 +8273,7 @@ SceneFreeSlot_Exit: @ 0x022023D8
 	bne .L_022023F4
 	bl SceneFreeSlot_FreeSubGfx
 .L_022023F4:
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov01_data_02202470
 	ldr r0, [r0]
 	cmp r0, #0

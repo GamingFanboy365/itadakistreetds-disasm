@@ -1491,7 +1491,7 @@ arm9 02038774 Player_GetCashAndStock     # (player, out[3]): cash, stock value, 
 arm9 02038798 Player_CashStockPlusShops75  # cash + stock value + shop value * 75 / 100 (hardware divider)
 arm9 020382E4 Player_OwnsSquareType0C    # any square with owner == player +0x160 and type (+1) 0xC
 
-# --- casino message window (arm9; one 0x198-byte global at 0x021BA25C, static ctor func_020AF23C; used by ov20-ov23) ---
+# --- casino message window (arm9; one 0x198-byte global at 0x021BA25C, static ctor CasinoWin_StaticInit; used by ov20-ov23) ---
 #     +0 vtable 0x020BEDDC, +4 bg, +8 BG map buffer 0x021A0140 + bg*0x1000, +0xC window map position,
 #     +0x10 row, +0x14 w, +0x18/+0x1C h (tiles), +0x20 palette, +0x24 frame style,
 #     +0x28 mode 0 closed / 1 text / 2 two-choice / 3 one-button, +0x2C choice, +0x30/+0x34 button x/y (20.12),
@@ -1501,7 +1501,7 @@ arm9 020382E4 Player_OwnsSquareType0C    # any square with owner == player +0x16
 #     +0x184 sprite button list (ButtonList_Add/BD84/BDD4/BE98, group 0x12), +0x18C WinFrame.
 #     Commands for Handle*Cmd: 10/11 move to choice 1/2, 0x15 confirm, 0x16 cancel.
 arm9 02054970 CasinoWin_Construct          # vtable 0x020BEDDC, clears +4..+0x18C, WinFrame vtable 0x020BEDEC at +0x18C
-arm9 020549AC CasinoWin_Destruct           # bx lr; vtable 0x020BEDDC[0], registered by the static ctor func_020AF23C
+arm9 020549AC CasinoWin_Destruct           # bx lr; vtable 0x020BEDDC[0], registered by the static ctor CasinoWin_StaticInit
 arm9 020549B0 CasinoWin_Delete             # vtable 0x020BEDDC[1]: Mem_FreeThunk(this)
 arm9 020549C4 CasinoWin_Init               # (win, bg, first tile, n, [sp] load frame, [sp+4] button list): WinFrame_Init(+0x18C, bg, tile), +0x44 = tile+7, +0x48 = n-7
 arm9 02054AD8 CasinoWin_LoadFrameTiles     # WinFrame_LoadTiles(win+0x18C)
@@ -3494,7 +3494,7 @@ ov02 021CB848 SceneResult_SetupLights         # G3X_SetClearColor; NNS_G3dGlbLig
 ov02 021CB8F0 Result_UpdateState              # jump table on +0xA7C (0-26): award/ranking handlers, 10 Result_UpdatePage10, 22 Comm_EndSession, 25 SceneEdLogo_Enter(0); SceneResult_Update
 ov02 021CBBA8 Result_Draw                     # Result_DrawState, then Result_DrawSub unless [0x021C7920]; SceneResult_Update
 ov02 021CBC04 Result_Draw3D                   # Ov02Model_StepAnims/Draw (hall), Ov02Actor_UpdateAndDrawFixedCam, Ov02Model_DrawFixedView on 0x021E73B0[3]; called by Result_DrawState
-ov02 021CBDF4 SceneResult_SetupGfx            # Vram_DisableAndClearAll, SceneResult_SetVramBanks, OBJ VRAM, SceneResult_Load3D(1), LoadMainGfx, LoadSubGfx; func_0209A3EC(Result_ReleaseSubScreen, Result_RestoreSubScreen)
+ov02 021CBDF4 SceneResult_SetupGfx            # Vram_DisableAndClearAll, SceneResult_SetVramBanks, OBJ VRAM, SceneResult_Load3D(1), LoadMainGfx, LoadSubGfx; Chat_SetSubScreenCallbacks(Result_ReleaseSubScreen, Result_RestoreSubScreen)
 ov02 021CBEC0 SceneResult_SetVramBanks        # GX_SetBankFor* main and sub, graphics modes
 ov02 021CBF50 SceneResult_LoadMainGfx         # result_main_bg/bg2/bg3, result_info_all/all2, v128_result_main_obj/_info_memu (G2_GetBG1/BG2CharPtr); MsgPanel P72
 ov02 021CC3DC SceneResult_LoadSubGfx          # result_sub_bg, result_sub_bg_1/_2, v128_result_sub_obj (G2S_GetBG0CharPtr); buffers +0xA94/+0xA98/+0xAA8/+0xACC
@@ -3585,9 +3585,9 @@ ov02 021DCB74 Result_DrawSub                  # sub screen per state: BgMap_Copy
 ov02 021DDDA4 Result_FlushMainBgMaps          # SceneResult_Callback8: DC_FlushRange, GX_LoadBG1Scr/BG2Scr/BG3Scr from 0x021A1140/0x021A2140/0x021A3140
 ov02 021DDDF8 Result_FlushSubBgMaps           # SceneResult_Callback8: GXS_LoadBG0Scr/BG1Scr/BG3Scr from 0x021A4140/0x021A5140/0x021A7140
 ov02 021DDE48 Result_FreeGfx                  # SceneResult_Exit: buffers +0xA80.., MsgPanel_Destruct(0x021E77A8), models, actors, PalAnim_Free, TaskList_DeleteAll
-ov02 021DE074 Result_FreeSubGfx               # Mem_Free +0xA94/+0xA98/+0xAA8, func_020AE44C + Mem_FreeThunk(+0xACC) (allocated by SceneResult_LoadSubGfx)
-ov02 021DE100 Result_ReleaseSubScreen         # passed to func_0209A3EC by SceneResult_SetupGfx: Result_SetSubBrightness(0xF, 0), Result_FreeSubGfx
-ov02 021DE118 Result_RestoreSubScreen         # passed to func_0209A3EC: SceneResult_LoadSubGfx (states < 11, 22) or Result_LoadSubBgGfx, then the sub content for states 1-7
+ov02 021DE074 Result_FreeSubGfx               # Mem_Free +0xA94/+0xA98/+0xAA8, LinkIcon_Free + Mem_FreeThunk(+0xACC) (allocated by SceneResult_LoadSubGfx)
+ov02 021DE100 Result_ReleaseSubScreen         # passed to Chat_SetSubScreenCallbacks by SceneResult_SetupGfx: Result_SetSubBrightness(0xF, 0), Result_FreeSubGfx
+ov02 021DE118 Result_RestoreSubScreen         # passed to Chat_SetSubScreenCallbacks: SceneResult_LoadSubGfx (states < 11, 22) or Result_LoadSubBgGfx, then the sub content for states 1-7
 ov02 021DE1E0 Result_SaveStep                 # step 0x021E8480+0x74: SaveData_StartWrite/SaveData_PollWrite (0x021E84F8), WifiData_StartWrite/PollWrite User, FriendList, FriendRecords; 1 when done
 ov02 021DE334 Ov02BlockOp_DeletingDestruct    # vtable 0x021E5A38[1]: as Ov02BlockOp_Destruct + Mem_FreeThunk
 ov02 021DE3AC ResultData_Destruct             # registered for 0x021E7DFC by SceneResult_StaticInit: op +0x6FC (vtable 0x020BA5E4) Mem_Free(+0x708), BlockOp_BaseDestruct
@@ -3984,19 +3984,19 @@ ov01 021F5CB8 Park_ReadYesNoChoice           # MsgPanel_ReadChoice(0x02246D80) 1
 ov01 021F937C SceneMapSelect_LoadMainBgScreens # SceneMapSelect_Callback8: DC_FlushRange, GX_LoadBG1/BG2/BG3Scr
 ov01 021F9404 SceneMapSelect_LoadSubBgScreens # SceneMapSelect_Callback8: GXS_LoadBG0/BG1/BG3Scr
 ov01 021F9484 SceneMapSelect_FreeMainGfx     # SceneMapSelect_Exit: Mem_Free, MsgPanel_Destruct, Ov01Model_Free, Ov01Actor_Destruct, NNS_GfdResetFrmPlttVramState
-ov01 021F9630 SceneMapSelect_FreeSubGfx      # SceneMapSelect_Exit: Mem_Free, func_020AE44C, MapPreview_Free
+ov01 021F9630 SceneMapSelect_FreeSubGfx      # SceneMapSelect_Exit: Mem_Free, LinkIcon_Free, MapPreview_Free
 ov01 02200D3C SceneOpponentSelect_LoadMainBgScreens # SceneOpponentSelect_Callback8: GX_LoadBG1/BG3Scr
 ov01 02200D7C SceneOpponentSelect_LoadSubBgScreens # SceneOpponentSelect_Callback8: GXS_LoadBG0-BG3Scr
 ov01 02200DE0 SceneOpponentSelect_FreeMainGfx # SceneOpponentSelect_Exit: Mem_Free, MsgPanel_Destruct, Ov01Model_Free, Ov01Actor_Destruct
-ov01 02200F58 SceneOpponentSelect_FreeSubGfx # SceneOpponentSelect_Exit: Mem_Free, func_020AE44C
+ov01 02200F58 SceneOpponentSelect_FreeSubGfx # SceneOpponentSelect_Exit: Mem_Free, LinkIcon_Free
 ov01 02206028 SceneFreeSlot_LoadMainBgScreens # SceneFreeSlot_Callback8: GX_LoadBG1/BG2/BG3Scr
 ov01 0220607C SceneFreeSlot_LoadSubBgScreens # SceneFreeSlot_Callback8: GXS_LoadBG0-BG3Scr
 ov01 022060E0 SceneFreeSlot_FreeMainGfx      # SceneFreeSlot_Exit: Mem_Free, MsgPanel_Destruct, Ov01Actor_Destruct, Ov01Model_Free
-ov01 022062E8 SceneFreeSlot_FreeSubGfx       # SceneFreeSlot_Exit: Mem_Free, func_020AE44C
+ov01 022062E8 SceneFreeSlot_FreeSubGfx       # SceneFreeSlot_Exit: Mem_Free, LinkIcon_Free
 ov01 0220B620 SceneRuleSettings_LoadMainBgScreens # SceneRuleSettings_Callback8: GX_LoadBG1/BG2/BG3Scr
 ov01 0220B674 SceneRuleSettings_LoadSubBgScreens # SceneRuleSettings_Callback8: GXS_LoadBG0-BG3Scr
 ov01 0220B6D8 SceneRuleSettings_FreeMainGfx  # SceneRuleSettings_Exit: Mem_Free, ModelVram_FreeEffResources, MsgPanel_Destruct, Ov01Model_Free, Ov01Actor_Destruct
-ov01 0220B89C SceneRuleSettings_FreeSubGfx   # SceneRuleSettings_Exit: Mem_Free, func_020AE44C, MapPreview_Free
+ov01 0220B89C SceneRuleSettings_FreeSubGfx   # SceneRuleSettings_Exit: Mem_Free, LinkIcon_Free, MapPreview_Free
 # --- map preview on the sub screen (/sys/obj/v64_smap): +0 map data, +4/+8 origin, +0xC 0x40-byte square sprites, +0x12CC count, +0x12D0 knce, +0x12D4 OBJ VRAM offset
 ov01 02233008 MapPreview_Init                # clears 0x12D0 bytes, Knce_LoadFile("/sys/obj/v64_smap.knce") -> +0x12D0; Scene{MapSelect,RuleSettings,TourMode}_LoadSubGfx
 ov01 0223303C MapPreview_LoadKnch            # v64_smap.knch via Knch_LoadToObjVram at the sub ObjVram_GetNextOffset -> +0x12D4
@@ -4043,7 +4043,7 @@ ov01 0222B46C SceneParkWelcome_Load3D        # SceneParkWelcome_SetupGfx: park_m
 ov01 0222DF24 SceneNewMemberName_SetupLights # same calls as ScenePark_SetupLights
 ov01 0222EE08 SceneNewMemberName_Load3D      # SceneNewMemberName_SetupGfx: 3D setup, SceneNewMemberName_SetupLights, Ov01Actor_Construct/Init
 # --- draw functions (no input or state handling; Sprite_SetOamTarget 0x020D3020 = main OAM, 0x020D3420 = sub OAM).
-#     "SubReleased": sub-screen draw used while [0x021C7920] is set (Sprite_SetOamTarget sub, func_0209A79C only)
+#     "SubReleased": sub-screen draw used while [0x021C7920] is set (Sprite_SetOamTarget sub, Chat_Draw only)
 ov01 021E08F0 AvatarTradeWl_Draw             # SceneAvatarTradeWl_Update: 0x021BA724+0xA == 5 ? AvatarTradeWl_DrawMode5 : AvatarTradeWl_Draw3D + AvatarTradeWl_Draw2D
 ov01 021E091C AvatarTradeWl_Draw3D           # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw, NNS_G3dGlbFlushP, NNS_G3dGeFlushBuffer
 ov01 021E099C AvatarTradeWl_Draw2D           # MsgPanel (MsgPanel_Draw), main and sub OAM
@@ -4062,17 +4062,17 @@ ov01 021F1534 Park_DrawOamStates65_66        # Park_Draw for hub states 0x65/0x6
 ov01 021F73DC MapSelect_Draw3D               # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw x4, NNS_G3dGeFlushBuffer
 ov01 021F8858 MapSelect_DrawMain             # SceneMapSelect_Update: MapSelect_Draw3D, MsgPanel, main OAM
 ov01 021F9294 MapSelect_DrawSub              # SceneMapSelect_Update: BgMap_CopyRect to 0x021A4140/0x021A5180, TextBox 0x02247220, sub OAM, MapPreview_Draw
-ov01 021F9340 MapSelect_DrawSubReleased      # sub OAM with func_0209A79C(0x022470F8+0x100) only
+ov01 021F9340 MapSelect_DrawSubReleased      # sub OAM with Chat_Draw(0x022470F8+0x100) only
 ov01 021FC968 OpponentSelect_Draw3D          # Ov01Model_StepAnims/Draw, Ov01Actor_UpdateAndDraw x4, NNS_G3dGeFlushBuffer
 ov01 021FEDB8 OpponentSelect_DrawMain        # SceneOpponentSelect_Update outside states 7-10/0x28-0x29: OpponentSelect_Draw3D, MsgPanel, main OAM
 ov01 021FF72C OpponentSelect_DrawSub         # with OpponentSelect_DrawMain unless [0x021C7920]: TextBox, BgMap_CopyRect, sub OAM
-ov01 021FF954 OpponentSelect_DrawSubReleased # sub OAM with func_0209A79C(+0x1BC) only
+ov01 021FF954 OpponentSelect_DrawSubReleased # sub OAM with Chat_Draw(+0x1BC) only
 ov01 02200384 OpponentSelect_DrawMainAlt     # SceneOpponentSelect_Update for states 7-10 and 0x28-0x29: OpponentSelect_Draw3D, MsgPanel, main OAM
 ov01 0220070C OpponentSelect_DrawSubAlt      # with OpponentSelect_DrawMainAlt unless [0x021C7920]: BgMap_CopyRect, sub OAM
-ov01 02200D00 OpponentSelect_DrawSubAltReleased # sub OAM with func_0209A79C(+0x1BC) only
+ov01 02200D00 OpponentSelect_DrawSubAltReleased # sub OAM with Chat_Draw(+0x1BC) only
 ov01 02205C04 FreeSlot_DrawMain              # SceneFreeSlot_Update: 3D (FreeSlot_Draw3D), BgMap_CopyRect, MsgPanel, main OAM
 ov01 02205F3C FreeSlot_DrawSub               # SceneFreeSlot_Update: BgMap_CopyRect, TextBox, sub OAM
-ov01 02205FEC FreeSlot_DrawSubReleased       # sub OAM with func_0209A79C(+0x4C) only
+ov01 02205FEC FreeSlot_DrawSubReleased       # sub OAM with Chat_Draw(+0x4C) only
 ov01 0220870C RuleSettings_Draw3D            # Ov01Actor_UpdateAndDraw x4, Ov01Model_StepAnims/Draw, NNS_G3dGeFlushBuffer
 ov01 0220B4A8 RuleSettings_DrawMain          # by state 0x02249468+0x3C: 2 DrawMainState2, 3 DrawMainState3, 4 DrawMainState4, 5/11 by 0x02248AA4+0x50, else DrawMainDefault
 ov01 022074C8 RuleSettings_DrawMainDefault   # RuleSettings_Draw3D, BgMap_CopyRect, MsgPanel, main OAM
@@ -4080,7 +4080,7 @@ ov01 0220770C RuleSettings_DrawMainState2    # state 2 (and 5/11 with +0x50 == 0
 ov01 02207D8C RuleSettings_DrawMainState3    # state 3 (and 5/11 with +0x50 != 0): BgMap_CopyRect, MsgPanel, main OAM
 ov01 022082E4 RuleSettings_DrawMainState4    # state 4: BgMap_CopyRect, MsgPanel, main OAM
 ov01 0220B538 RuleSettings_DrawSub           # SceneRuleSettings_Update: BgMap_CopyRect, TextBox, sub OAM
-ov01 0220B5E4 RuleSettings_DrawSubReleased   # sub OAM with func_0209A79C(+0xD0) only
+ov01 0220B5E4 RuleSettings_DrawSubReleased   # sub OAM with Chat_Draw(+0xD0) only
 ov01 022330AC MapPreview_Draw                # Sprite_AddToDrawList(2, 0, x, y) for each of the +0x12CC square sprites at +0xC
 ov01 02223128 Tour_Draw                      # SceneTourMode_Update: Ov01Actor/Ov01Model draw, BgMap_CopyRect, MsgPanel, TextBox, main and sub OAM
 ov01 022286D4 ParkWelcome_Draw               # SceneParkWelcome_Update: ParkWelcome_Draw3D, BgMap_CopyRect, MsgPanel, ParkWelcome_DrawOam
@@ -4203,7 +4203,7 @@ ov00 021D3ABC ChanceEvt_ListNeighbourShops   # (this, square): +0xDC[4] = distin
 ov00 021D3B88 ChanceEvt_ChangeNextListedShop # (this, percent): first +0xDC entry != -1 -> Square_ChangeValuePercent, entry = -1; returns the square
 ov00 021D3BEC Square_ChangeValuePercent      # (square, percent): shops only (type 0xB, or 0xC kind 7): Square_AddValueWithFx(value*percent/100); returns 1 for a shop
 ov00 021D3C68 Square_AddValueWithFx          # (square, delta): Square_AddValue, BoardFx_ShopPriceUpDown(square, delta > 0)
-ov00 021D3C94 District_ChangeShopValuesPercent  # (district, percent): Square_ChangeValuePercent on each of its +0x1C squares (func_020AF0C4); callers ChanceEvt_AreaSlot*
+ov00 021D3C94 District_ChangeShopValuesPercent  # (district, percent): Square_ChangeValuePercent on each of its +0x1C squares (District_GetSquare); callers ChanceEvt_AreaSlot*
 ov00 021D3CEC Game_GiveCashToOthers          # (index, n): Player_AddCash(n) to the other on-board players; returns the total; caller ChanceEvt_Pay30GPerPlayer
 ov00 021D3D48 Game_TakeCashFromOthers        # (index, n): Player_SubCash(n) from the other on-board players; returns the total; caller ChanceEvt_Pay100GPerPlayer
 ov00 021D3DA4 Board_SetPlayerShopFlags       # (index, flags): Board_SetFlagsOfOwnedSquares(owner id, 0x3F, flags); Player_SetStatusBits per value (2->1, 3->4, 5->8, 9->0x10, 0x20); 0 when off the board
@@ -7591,9 +7591,9 @@ arm9 02042D28 TaskList_AddWithTag  # strh tag +0xC; NNS_FndAppendListObject
 arm9 02042D38 TaskList_Delete  # removes obj from list and calls vt[1]
 arm9 02042DA0 TaskList_DeleteByTag  # deletes every object whose +0xC tag matches
 # --- vram pool / static objects
-arm9 02042BC8 VramPool_Destruct  # vtable 0x020BB738 [0], set by static ctor func_020AF150 for ModelVram +0x20/+0x16C
+arm9 02042BC8 VramPool_Destruct  # vtable 0x020BB738 [0], set by static ctor ModelVram_StaticInit for ModelVram +0x20/+0x16C
 arm9 02042BD0 VramPool_Delete  # vtable 0x020BB738 [1]; Mem_Free
-arm9 02042BCC ModelVram_Destruct  # bx lr; registered via func_0202F928 for 0x0219F5FC in static ctor func_020AF150
+arm9 02042BCC ModelVram_Destruct  # bx lr; registered via func_0202F928 for 0x0219F5FC in static ctor ModelVram_StaticInit
 # --- board effects (vtable-based tasks)
 arm9 020402EC BoardFx_GetMarkAtPos  # like BoardFx_GetMark with square NULL; (pos, mark bit); SE_GET_MARK (SEQ 0x4C); caller CasinoEvt_ApplyCard6B6D
 arm9 02040334 GetMarkFx_Init  # vtable 0x020BB608; eff model chosen by mark bit
@@ -7666,7 +7666,7 @@ arm9 020425E4 TintFade_Setup  # computes per-frame steps with hardware divider 0
 arm9 02042864 TintFade_Update  # vtable 0x020BB518 [2]; Chara_SetTint
 # --- district highlight task (vtable 0x020BB6F8)
 arm9 02042A30 DistrictFx_Create  # 0x1C bytes; callers Board_ShowAreaMonopoly, EtcKabukaPanel_Update
-arm9 02042A74 DistrictFx_Init  # func_020AEF88 sets square flag 0x40; TintFade_Start(0x180, 0x294A/0x7FFF)
+arm9 02042A74 DistrictFx_Init  # District_SetSquareFlags sets square flag 0x40; TintFade_Start(0x180, 0x294A/0x7FFF)
 arm9 02042AF0 DistrictFx_Destruct  # vtable 0x020BB6F8 [0]; clears square flag 0x40
 arm9 02042B28 DistrictFx_Delete  # vtable 0x020BB6F8 [1]
 arm9 02042B68 DistrictFx_Update  # vtable 0x020BB6F8 [2]
@@ -8012,7 +8012,7 @@ ov00 021E33A4 MovePhase_IsDirTowardPrevSquare # Square_GetAngleTo(player square 
 # --- Landing state handlers (jump tables of Landing_ReadKeys / Landing_Update)
 ov00 021E4608 Landing_ReadState6Keys         # Landing_ReadKeys state 6: substate 2 -> BuyShop_ReadKeys(0x0222BA2C)
 ov00 021E4628 Landing_UpdateState6           # Landing_Update state 6: square type 0x16 -> Square_ShowLandingEvent(0x1C); else wait 0xC, BuyShop_Begin(0x0222BA2C), BuyShop_Update, then Square_ShowLandingEvent(0x1C)
-ov00 021E470C Landing_CalcPaymentShares      # per player by order: status 0x100 -> amount/5, 0x200 -> amount/2 (hardware divider), plus func_020AEAEC(district, amount, shares); fills out[i][0..1], returns 1 if any nonzero; caller Landing_UpdateState2
+ov00 021E470C Landing_CalcPaymentShares      # per player by order: status 0x100 -> amount/5, 0x200 -> amount/2 (hardware divider), plus District_CalcShareholderAmount(district, amount, shares); fills out[i][0..1], returns 1 if any nonzero; caller Landing_UpdateState2
 ov00 021E47E4 Landing_ReadState24Keys        # Landing_ReadKeys state 24: substate 0, pad A -> cmd 0x17, else Game_SetPlayerSubmode(5)
 ov00 021E482C Landing_UpdateState24          # Landing_Update state 24: 13-step substate switch; BoardMsg_Close on cmd 0x17, Camera_FollowObject per listed player, LiftMoveTask_Start to the player square
 ov00 021E4AAC Landing_UpdateState12          # Landing_Update state 12: LiftMoveTask_Start to square +9, Camera_SetGoal preset 0x020B9418
@@ -8362,7 +8362,7 @@ ov01 021D1ADC MsgWin_DrawChoiceSprites       # when kind +0x1C and shown +0x20: 
 # --- item trade (SceneItemTrade; ItemTrade object 0xDC bytes): own picks +0x20 (4 x {tab, id}, count +0x12), received items +0x28
 #     (count +0x14), send buffer +0x30 (0x10 bytes, flag bits at +0), received buffer +0x40, comm 0x021BF238 at +0xAC, partner aid +0xB0
 ov01 021D1F04 ItemTrade_Destruct             # SceneItemTrade_Exit: ItemTrade_RestoreOwnedItems unless 0x02244E20+0x18, frees the backups, block op +0xC4 (vtable 0x020BA5E4) Mem_Free(+0xD0), BlockOp_BaseDestruct
-ov01 021D2190 ItemTrade_Callback8            # SceneItemTrade_Callback8: ItemTrade_LoadMainBgScreens, ItemTrade_LoadSubBgScreens unless [0x021C7920], func_0209A8A8(+0xD8), Oam_LoadBuffers(3), CopyQueue_Flush
+ov01 021D2190 ItemTrade_Callback8            # SceneItemTrade_Callback8: ItemTrade_LoadMainBgScreens, ItemTrade_LoadSubBgScreens unless [0x021C7920], Chat_Callback8(+0xD8), Oam_LoadBuffers(3), CopyQueue_Flush
 ov01 021D21D8 ItemTrade_FreeGfx              # SceneItemTrade_Exit: ObjFont_Free, ItemTrade_FreeMainGfx/FreeSubGfx/FreeMainObjects, sub objects, ShopList_Release(+8), AvatarEdit_FreeCells, frame heap 0x0219CEA0
 ov01 021D2300 ItemTrade_SetupMainBgs         # ItemTrade_SetupGfx: main DISPCNT layers 0x1700, BG0-2 CNT, BLDCNT 0
 ov01 021D2388 ItemTrade_SetupSubBgs          # sub DISPCNT (0x04001000) layers 0x1300, sub BG0-1 CNT; ItemTrade_SetupGfx, ItemTrade_RestoreSubScreen
@@ -8390,17 +8390,17 @@ ov01 021D39B0 ItemTrade_DrawMain             # ItemTrade_Update: BG maps 0x021A1
 ov01 021D3DFC ItemTrade_DrawMainOam          # ItemTrade_Update every frame: main OAM 0x020D3020 with the +0x18 sprites, PartIcon +0x50, list rows, count text, MsgWin_DrawChoiceSprites(+0x64)
 ov01 021D3E94 ItemTrade_LoadMainBgScreens    # GX_LoadBG0/BG1/BG2Scr from 0x021A0140/0x021A1140/0x021A2140
 ov01 021D3EE4 ItemTrade_FreeMainObjects      # ItemTrade_FreeCountText, ItemTrade_FreeListRows, ScrollBar_Destruct(+0x1C), PartIcon +0x50, MsgWin_Destruct(+0x64), sprite array +0x18
-ov01 021D3F68 ItemTrade_InitSubObjects       # +0xB1 = 2, ItemTrade_InitPickTexts, ItemTrade_InitPickIcons, func_020AE360 object -> +0xA8; ItemTrade_SetupGfx, ItemTrade_RestoreSubScreen
+ov01 021D3F68 ItemTrade_InitSubObjects       # +0xB1 = 2, ItemTrade_InitPickTexts, ItemTrade_InitPickIcons, LinkIcon_Init object -> +0xA8; ItemTrade_SetupGfx, ItemTrade_RestoreSubScreen
 ov01 021D4010 ItemTrade_RefreshSubScreen     # unless [0x021C7920]: on +0xC bit 0x20, BgMap_CopyRect to 0x021A5140 (bit 0x800 -> +0xB1 = 3), ItemTrade_SetPickTexts, ItemTrade_SetPickIcons
-ov01 021D408C ItemTrade_DrawSub              # sub OAM 0x020D3420: pick icons and texts, func_020AE474(+0xA8), func_0209A79C(+0xD8); only func_0209A79C while [0x021C7920]
+ov01 021D408C ItemTrade_DrawSub              # sub OAM 0x020D3420: pick icons and texts, LinkIcon_Draw(+0xA8), Chat_Draw(+0xD8); only Chat_Draw while [0x021C7920]
 ov01 021D4114 ItemTrade_LoadSubBgScreens     # GXS_LoadBG0/BG1Scr from 0x021A4140/0x021A5140
-ov01 021D4150 ItemTrade_FreeSubObjects       # ItemTrade_FreePickTexts, ItemTrade_FreePickIcons, func_020AE44C + Mem_FreeThunk(+0xA8)
+ov01 021D4150 ItemTrade_FreeSubObjects       # ItemTrade_FreePickTexts, ItemTrade_FreePickIcons, LinkIcon_Free + Mem_FreeThunk(+0xA8)
 ov01 021D4380 ItemTrade_InitPickIcons        # AvatarEdit_LoadPalette, 4 x Mem_AllocRounded + PartIcon_Init -> +0x54[4], PartIcon_Place, PartIcon_SetPart
 ov01 021D447C ItemTrade_SetPickIcons         # PartIcon_SetPart/SetVisible of +0x54[i] for the +0x20 picks or +0x28 received entries (+0xC bit 0x800)
 ov01 021D4508 ItemTrade_DrawPickIcons        # PartIcon_Draw of +0x54[0..3]
 ov01 021D4530 ItemTrade_FreePickIcons        # Mem_FreeThunk of +0x54[0..3]
-ov01 021D5DC8 ItemTrade_ReleaseSubScreen     # passed to func_0209A3EC by ItemTrade_SetupGfx: ItemTrade_FreeSubGfx, ItemTrade_FreeSubObjects
-ov01 021D5DF4 ItemTrade_RestoreSubScreen     # passed to func_0209A3EC by ItemTrade_SetupGfx: ItemTrade_SetupSubBgs, sub OBJ VRAM, ItemTrade_LoadSubGfx, ItemTrade_InitSubObjects
+ov01 021D5DC8 ItemTrade_ReleaseSubScreen     # passed to Chat_SetSubScreenCallbacks by ItemTrade_SetupGfx: ItemTrade_FreeSubGfx, ItemTrade_FreeSubObjects
+ov01 021D5DF4 ItemTrade_RestoreSubScreen     # passed to Chat_SetSubScreenCallbacks by ItemTrade_SetupGfx: ItemTrade_SetupSubBgs, sub OBJ VRAM, ItemTrade_LoadSubGfx, ItemTrade_InitSubObjects
 # --- item trade: picks, comm packets and save
 ov01 021D4184 ItemTrade_ClearPicks           # +0x20 = 4 x {4, 0x7F}, +0x12 = 0; ItemTrade_SetupGfx
 ov01 021D41B4 ItemTrade_ClearReceived        # +0x28 = 4 x {4, 0x7F}, +0x14 = +0x16 = 0; ItemTrade_SetupGfx
@@ -8566,8 +8566,8 @@ ov01 021E3574 AvatarTradeWl_SendCmd          # (cmd, arg): returns 1 if comm vta
 ov01 021E35F8 AvatarTradeWl_SetMemberText    # passed to MbParent_SetRequestCallback: mode 5 only; MbParent_GetChildInfo(aid) record +2 (up to 4 chars) -> TextSprite 0x02245038 + aid * 0x14
 ov01 021E36B4 AvatarTradeWl_HasTaskForMember # task list +0x54: a task with +8 == aid + 1
 ov01 021E3704 AvatarTradeWl_RemoveTaskForMember # List_Remove + deleting destructor on the task with +8 == aid + 1
-ov01 021E3790 AvatarTradeWl_ReleaseSubScreen # func_0209A3EC release callback: Mem_Free 0x02245008 +0x80/+0x84 and work +0x24C
-ov01 021E37F4 AvatarTradeWl_RestoreSubScreen # func_0209A3EC restore callback: SceneAvatarTradeWl_LoadSubGfx(0)
+ov01 021E3790 AvatarTradeWl_ReleaseSubScreen # Chat_SetSubScreenCallbacks release callback: Mem_Free 0x02245008 +0x80/+0x84 and work +0x24C
+ov01 021E37F4 AvatarTradeWl_RestoreSubScreen # Chat_SetSubScreenCallbacks restore callback: SceneAvatarTradeWl_LoadSubGfx(0)
 # --- ov01 avatar trade (Wi-Fi) scene: work 0x02246010, Update state +0x1B8
 ov01 021E6404 AvatarTradeWf_SetState         # +0x1B8 = r0; same code as AvatarTradeWl_SetState
 ov01 021E6414 AvatarTradeWf_AllMembersFlagged # same code as AvatarTradeWl_AllMembersFlagged
@@ -8578,8 +8578,8 @@ ov01 021E8878 AvatarTradeWf_InitWork         # same code as AvatarTradeWl_InitWo
 ov01 021E8E34 AvatarTradeWf_HandleWaitInput  # A: AvatarTradeWf_SendCmd(0x22), SE 0x8F, state 4; B after 60 frames: Snd_PlayStrm(0x14), state 0xD
 ov01 021E8F20 AvatarTradeWf_UpdateTasks      # same code as AvatarTradeWl_UpdateTasks with the list at +0x6C
 ov01 021E98F8 AvatarTradeWf_SendCmd          # same code as AvatarTradeWl_SendCmd
-ov01 021E997C AvatarTradeWf_ReleaseSubScreen # func_0209A3EC release callback (same code as AvatarTradeWl_ReleaseSubScreen)
-ov01 021E99E0 AvatarTradeWf_RestoreSubScreen # func_0209A3EC restore callback: SceneAvatarTradeWf_LoadSubGfx(0)
+ov01 021E997C AvatarTradeWf_ReleaseSubScreen # Chat_SetSubScreenCallbacks release callback (same code as AvatarTradeWl_ReleaseSubScreen)
+ov01 021E99E0 AvatarTradeWf_RestoreSubScreen # Chat_SetSubScreenCallbacks restore callback: SceneAvatarTradeWf_LoadSubGfx(0)
 # --- ov01 lobby group / Wi-Fi connect scenes
 ov01 021E381C LobbyGroup_OnCommError         # comm vtable +0x64 callback from SceneLobbyGroup_Init: Comm_DisconnectErrorScreen(kind, 0, 0, kind 1 ? -code : code)
 ov01 021E383C LobbyGroup_OnCommMemberLost    # comm vtable +0x60 callback from SceneLobbyGroup_Init: aid == own aid (+0x4C) -> Wireless_SetFatalError(-1)
@@ -8601,8 +8601,8 @@ ov01 021F5EC4 ParkSaveWork_Destruct          # registered by ScenePark_StaticIni
 # --- ov01 map select
 ov01 021F85C0 MapSelect_LoadMapSprite        # Mem_Free 0x022470F8+0xC4; "/Other_scene/free_char_select/v128_fr_map_" + ".knce"/".knch" for the cursor map (+0xF8): Knce_LoadFile, Knch_LoadToObjVram, Sprite_InitFromKnce
 ov01 021F8754 MapSelect_SetMapFlags          # (mask): 0x02247130[0..13] = 1, entries from table 0x02235890 selected by mask bits -> 0; +0x38/+0x3A/+0x46/+0x48 = 0
-ov01 021F96BC MapSelect_ReleaseSubScreen     # func_0209A3EC release callback: tail call SceneMapSelect_FreeSubGfx
-ov01 021F96C8 MapSelect_RestoreSubScreen     # func_0209A3EC restore callback: SpritePool_Init, SceneMapSelect_LoadSubGfx, MapSelect_ShowMapPreview or MapPreview_BuildOverlay1B
+ov01 021F96BC MapSelect_ReleaseSubScreen     # Chat_SetSubScreenCallbacks release callback: tail call SceneMapSelect_FreeSubGfx
+ov01 021F96C8 MapSelect_RestoreSubScreen     # Chat_SetSubScreenCallbacks restore callback: SpritePool_Init, SceneMapSelect_LoadSubGfx, MapSelect_ShowMapPreview or MapPreview_BuildOverlay1B
 ov01 021F976C MapSelect_SyncCommInput        # SceneMapSelect_Update: A/B on comm send packet 0x3008/0x3009; received 0x3008 -> SE 0x8F, +0xA4 = 1; next id -> SE 0x90, Bright_FadeTo, +0xA4 = 0xA
 # --- ov01 free play setup scenes (map select, opponent select, turn-order slot, rule settings): shared comm callbacks
 ov01 02201944 FreePlay_OnWifiCommError       # comm vtable +0x64 when vtable +0x48 == 1 (SceneMapSelect/OpponentSelect/FreeSlot/RuleSettings_Init): tail call Comm_DisconnectErrorScreen
@@ -8620,21 +8620,21 @@ ov01 021FCDC0 OpponentSelect_AddPick         # stores the cursor chara (+0xB0) a
 ov01 021FE420 OpponentSelect_UpdateState8    # SceneOpponentSelect_Update state 8: MsgPanel_ReadChoice, SE, Bright_FadeTo
 ov01 022000D4 OpponentSelect_ShowPlayersInfo # Chara_GetInfo for the 0x02248AA4 players -> TextSprite_SetString/SetValue; also from OpponentSelect_RestoreSubScreen when +0x1AC != 0
 ov01 02201090 OpponentSelect_SendCmd         # (cmd, arg): packet cmd, +4 low byte 1, +8 = arg (0xFF -> 0); mode 3: +0x1CC = 1, counter 0x022488FC+0xCA (third -> bit 0x80); comm send(0xFF)
-ov01 022019B0 OpponentSelect_ReleaseSubScreen # func_0209A3EC release callback: tail call SceneOpponentSelect_FreeSubGfx
-ov01 022019BC OpponentSelect_RestoreSubScreen # func_0209A3EC restore callback: SpritePool_Init, SceneOpponentSelect_LoadSubGfx, OpponentSelect_ShowCursorProfile or OpponentSelect_ShowPlayersInfo
+ov01 022019B0 OpponentSelect_ReleaseSubScreen # Chat_SetSubScreenCallbacks release callback: tail call SceneOpponentSelect_FreeSubGfx
+ov01 022019BC OpponentSelect_RestoreSubScreen # Chat_SetSubScreenCallbacks restore callback: SpritePool_Init, SceneOpponentSelect_LoadSubGfx, OpponentSelect_ShowCursorProfile or OpponentSelect_ShowPlayersInfo
 # --- ov01 turn-order slot (FreeSlot)
 ov01 02203E4C FreeSlot_Draw3D                # FreeSlot_DrawMain: G3X_Reset, Ov01Actor_UpdateAndDrawFixedCam, Ov01Model_DrawFixedView/StepAnims/AnimEnded/PlayAnim on the slot models (+0x10..), SE
 ov01 0220550C FreeSlot_InitWork              # SceneFreeSlot_Init: stores the initial values of the 0x022491F8 / 0x02249254.. work fields
 ov01 022057C4 FreeSlot_SetupAndEnterBoard    # FreeSlot_DecideTurnOrder (0x02248AA4+0x50 == 0): Overlay_LoadEntry(map + 0xC), BoardMap_Load(0x020BD770[map]), player setup, Scene_EnterOverlayEntry(0x02236948)
 ov01 02205B5C FreeSlot_EnterBoardDirect      # FreeSlot_DecideTurnOrder (+0x50 != 0): Overlay_LoadEntry, BoardMap_Load, clears +0x2A..+0x50 fields, Scene_EnterOverlayEntry(0x02236950)
-ov01 02206348 FreeSlot_ReleaseSubScreen      # func_0209A3EC release callback: tail call SceneFreeSlot_FreeSubGfx
-ov01 02206354 FreeSlot_RestoreSubScreen      # func_0209A3EC restore callback: SpritePool_Init, SceneFreeSlot_LoadSubGfx
+ov01 02206348 FreeSlot_ReleaseSubScreen      # Chat_SetSubScreenCallbacks release callback: tail call SceneFreeSlot_FreeSubGfx
+ov01 02206354 FreeSlot_RestoreSubScreen      # Chat_SetSubScreenCallbacks restore callback: SpritePool_Init, SceneFreeSlot_LoadSubGfx
 # --- ov01 rule settings helpers
 ov01 02209D78 RuleSettings_UpdateState0      # SceneRuleSettings_Update state 0: MsgPanel_ReadChoice choice, MsgPanel_CheckDone, SE, Snd_PlayStrm, PosFx_Create, TaskList_Update
 ov01 0220B24C RuleSettings_SetRuleCells      # Sprite_SetCell on the +0x7C sprites (0x310 + i * 0x38) from the u16 tables 0x02236FE8/0x02237012; callers RuleSettings_EditRules, RuleSettings_EditRulesCustomTarget
 ov01 0220B474 RuleSettings_ShowMapPreview    # (map): Overlay_LoadEntry(map + 0xC), MapPreview_Build(0x02249934, 0x020BD770[map], 0x43, 0x54)
-ov01 0220B928 RuleSettings_ReleaseSubScreen  # func_0209A3EC release callback: tail call SceneRuleSettings_FreeSubGfx
-ov01 0220B934 RuleSettings_RestoreSubScreen  # func_0209A3EC restore callback: SpritePool_Init, SceneRuleSettings_LoadSubGfx, RuleSettings_ShowMapPreview(0x02248AA4+0x6C)
+ov01 0220B928 RuleSettings_ReleaseSubScreen  # Chat_SetSubScreenCallbacks release callback: tail call SceneRuleSettings_FreeSubGfx
+ov01 0220B934 RuleSettings_RestoreSubScreen  # Chat_SetSubScreenCallbacks restore callback: SpritePool_Init, SceneRuleSettings_LoadSubGfx, RuleSettings_ShowMapPreview(0x02248AA4+0x6C)
 ov01 0220B970 RuleSettings_SyncCommInput     # SceneRuleSettings_Update in modes 1/2: clears 0x02248AA4 +0x90..+0x94 per player, comm packet exchange (same structure as MapSelect_SyncCommInput)
 ov01 02206380 FreeSlotEntry_Construct        # element constructor passed to func_0202F728 (4 x 0x9C at 0x022491F8) by SceneFreeSlot_StaticInit: +0x50 = 0
 # --- ov01 collection: BGM list (ColleBgm, vtable 0x022402DC; +0x370 cursor 0..0x1F, +0x374 scroll, +0x37C row)
@@ -9830,7 +9830,7 @@ ov22 02254200 TarotCard_StartPick   # (card, obj): TarotCard_InitFaceSprites, +0
 ov22 02254244 TarotCard_StartMoveOff   # when +0x34 is 0: TarotCard_SetTarget(x, -0x18), state TarotCard_StateMoveOff; SceneCasino4_Update state 6 (group 0)
 ov22 0225428C TarotCard_StateMove   # TarotCard_StepMove, state NULL on arrival
 ov22 022542A8 TarotCard_StateMoveOff   # TarotCard_StepMove, on arrival sprite +0x2C and state NULL
-ov22 022542C8 TarotCard_StatePickMove   # on arrival: func_020AE6C4(+0x38, 0x1E, 0), sprite +0x2C = 0x0225627C, +0x24 = 0, state TarotCard_StateWaitReveal
+ov22 022542C8 TarotCard_StatePickMove   # on arrival: CasinoCountdown_Start(+0x38, 0x1E, 0), sprite +0x2C = 0x0225627C, +0x24 = 0, state TarotCard_StateWaitReveal
 ov22 02254314 TarotCard_StateWaitReveal   # waits for +0x24 (Tarot_HandleRevealCmd); sprite 0x022562B4 +0x11 |= 8, Snd_FadeBgmVolume(0, 0x1E) for cell 7, state TarotCard_StateFlipWait
 ov22 02254374 TarotCard_StateFlipWait   # +0x20 counts to 10, then TarotCard_PlayRevealStrm, state TarotCard_StateWaitStrm
 ov22 022543C4 TarotCard_StateWaitStrm   # waits while Snd_IsStrmPlaying, then TarotCard_SetTarget(0x80, -0x80), SE 0x88, state TarotCard_StateShowFace
@@ -9942,7 +9942,7 @@ arm9 02053BC8 TextSprite_AllocVram       # (sprite, bytes): SpritePool_AllocVram
 arm9 02053C1C SpriteArray_DrawRow        # (unused, ctx array, n, x, y, step visible, step hidden): Sprite_AddToDrawList(1, 0, x, y) for n 0x38-byte contexts, x += step by ctx +0x11 bit 0; callers InfoAll_DrawPage, EtcItadakiPanel_Draw, Result_DrawPage8
 arm9 02053C88 TextSprite_SetDigitCells   # (unused, ctx array, n, value): Num_ToDecimalDigits, leading zeros hidden (+0x11 = 0) except the last digit, others Sprite_SetCell(digit) + visible; returns visible count; caller TextSprite_SetValue
 arm9 02053D1C TextSprite_ClampValue      # (obj, value, digits, flags): one digit less per flag 0x200/0x2000/0x4000; value beyond the digits (Util_CountDigits) -> +-(10^n - 1); caller TextSprite_SetValue
-arm9 02053D90 WifiData_Construct         # vtable 0x020BEDAC; MI_CpuFill8 +4 (0x44), +0x48 (0x180), +0x408 (0xE00); ops +0x1208/+0x120C/+0x1210 = 0; static ctor func_020AF268 for 0x021BDDD4
+arm9 02053D90 WifiData_Construct         # vtable 0x020BEDAC; MI_CpuFill8 +4 (0x44), +0x48 (0x180), +0x408 (0xE00); ops +0x1208/+0x120C/+0x1210 = 0; static ctor GameData_StaticInit for 0x021BDDD4
 arm9 02053DF4 WifiData_Destruct          # vtable 0x020BEDAC[0]: deletes the pending ops +0x1208/+0x120C/+0x1210 through their vtable +4
 arm9 02053E64 WifiData_Delete            # vtable 0x020BEDAC[1]: as WifiData_Destruct, then Mem_FreeThunk(this)
 arm9 02053EDC FriendRecordsBlockOp_DeletingDestruct  # vtable 0x020BED7C[1]: Mem_Free(+0xC), BlockOp_BaseDestruct, Mem_FreeThunk (as SaveBlockOp_DeletingDestruct)
@@ -10287,7 +10287,7 @@ arm9 020598A8 GameData_AddMoney   # +0x167C += n, capped at 999999 (0xF423F, the
 arm9 020598D4 GameData_SubMoney   # +0x167C -= n, floored at 0 (then returns 0); AvatarShopBuy_DoPurchase
 arm9 020598F4 GameData_CountCollectedAvatarItems   # counts bit 0 over the 4 tabs at +0x1688 with sizes from 0x020B9270 (50/50/40/40); ParkWelcome_SetOwnCardTexts, SaveData_StartWrite
 arm9 0205998C GameData_ShouldWarnLowBattery   # 1 when +0x124 == 0 and PM_GetBattery gives PM_BATTERY_LOW (1); Park_CheckLowBattery, Board_UpdateState
-arm9 020599C0 GameData_StaticDestruct   # registered for 0x021BA624 with func_0202F928 by static init func_020AF268; WifiData_Destruct on the Wi-Fi data member +0x37B0 (0x021BDDD4)
+arm9 020599C0 GameData_StaticDestruct   # registered for 0x021BA624 with func_0202F928 by static init GameData_StaticInit; WifiData_Destruct on the Wi-Fi data member +0x37B0 (0x021BDDD4)
 arm9 02059B10 Camera_Step   # +0x80 = Camera_StepToGoal(cam+0x60, cam); Camera_Update, ChanceCam_Update, FlyToPlayerFx_Update
 arm9 02059DA0 Camera_SetGoalXZAndSnap   # Camera_SetGoalXZ, then target x/z +0xC/+0x14 = goal +0x60/+0x68
 arm9 02059DF4 Camera_StartTimedMove   # (cam, goal, frames, move xz): per-step deltas +0x84..+0x98 = (goal - cam+0x60..) * 2/frames (hardware divider, Util_AngleDiff), +0x9A = frames; caller Turn_ShowStartMessage
@@ -10311,7 +10311,7 @@ arm9 0205B064 SceneCommError_Callback8   # Scene_SetNext callback8: Oam_LoadBuff
 arm9 0205B108 SceneCommError_Exit   # Scene_SetNext exit: CommErrMsg_Exit(0x021BF05C), frees the 0x021BF020 buffers and 0x021BEFEC +0x44/+0x64, ObjFont_Free, MsgPanel_Destruct(0x021BF0A4), destroys the frame heap
 arm9 0205B220 SceneCommError_SetupGfx   # caller SceneCommError_Init: clears 0x021BF020, VRAM banks and display modes, SpritePool_Init, ObjFont_Init, Comm_WaitForMembers, SceneCommError_LoadSubBg
 arm9 0205B500 SceneCommError_LoadSubBg   # "/Other_scene/avatar_trade/atrade_bg.icl", "atrade_bg_s.icg", "atrade_bg_s00.isc" (-> 0x021BEFEC +0x60)
-arm9 0205B5B0 SceneCommError_ResetCharaAndSound   # caller SceneCommError_Init: GameData_CopyProfileToChara(0x021BA624, 0), func_0209A1F4, Snd_StopAll
+arm9 0205B5B0 SceneCommError_ResetCharaAndSound   # caller SceneCommError_Init: GameData_CopyProfileToChara(0x021BA624, 0), Chat_ResetGlobals, Snd_StopAll
 arm9 0205B63C LineGraph_Init   # (g, char buf, w tiles, h tiles, tile, palette): +0 buf, +4/+6 tiles, +8/+0xA pixels, +0xC = tile + palette << 12; InfoAll_Init, Result_BuildPage10
 arm9 0205B66C LineGraph_ClearChars   # MIi_CpuClearFast of w*h*0x20 bytes at +0; caller InfoAll_BuildPageSprites
 arm9 0205B690 LineGraph_WriteScreen   # (g, screen): tile numbers from +0xC, column by column (row stride 0x40); InfoAll_DrawPage, Result_DrawPage10
@@ -10322,7 +10322,7 @@ arm9 0205BCA8 SceneTradePartnerLost_SetVramBanks   # caller SceneTradePartnerLos
 arm9 0205BCCC SceneTradePartnerLost_SetupMainBg   # caller SceneTradePartnerLost_Init: DISPCNT layer BG0 only, BG0CNT, BG0 offset 0, BLDCNT 0
 arm9 0205BD10 SceneTradePartnerLost_HideSubBg   # caller SceneTradePartnerLost_Init: sub DISPCNT layers off, sub BLDCNT 0
 arm9 0205BD30 SceneTradePartnerLost_Leave   # (kind) from SceneTradePartnerLost_Update: Snd_PlaySe(0x90); 0 -> SceneAvatarTradeWf_Enter(1), 1 -> SceneAvatarTradeWl_Enter(1)
-arm9 0205BD6C SceneTradePartnerLost_StaticDestruct   # registered for 0x021BF248 with func_0202F928 by static init func_020AF340; MsgPanel_Destruct of +4 (0x021BF24C, the panel SceneTradePartnerLost_Init uses)
+arm9 0205BD6C SceneTradePartnerLost_StaticDestruct   # registered for 0x021BF248 with func_0202F928 by static init SceneTradePartnerLost_StaticInit; MsgPanel_Destruct of +4 (0x021BF24C, the panel SceneTradePartnerLost_Init uses)
 arm9 0201EBA0 MB_FakeInit                # [B] NitroSDK mb_fake_child.c: clears 0x5F20 bytes (= MB_FakeGetWorkSize), work pointer 0x020D2408, copies the 0x16-byte MBUserInfo, then the beacon-status, game-info-status and scan-lock setup calls with MBFi_ScanLock/Unlock (0201E64C/0201E630)
 arm9 0201EA80 MB_FakeEnd                 # [B] mb_fake_child.c: endFlag, switch on c_comm_state to MBFi_EndComplete / MBi_WMReset / MBi_WMDisconnect, default OS_Terminate (OS_TPanic)
 arm9 0201EA38 MBFi_EndComplete           # [B] mb_fake_child.c: called by MB_FakeEnd in the states the source sends to MBFi_EndComplete
@@ -10524,3 +10524,106 @@ arm9 02090B1C DWCi_InvalidateReservation   # [B] dwc_match.c static, qr2IsReserv
 arm9 02090BF0 DWCi_FinishCancelMatching   # [B] dwc_match.c static, DWCi_SetGPStatus, HandleGPError, DWCi_CloseMatching, matchedCallback with DWCi_GetFriendListIndex
 arm9 02090CB0 DWCi_AreAllBuddies   # [B] dwc_match.c static, distantFriend/state checks, DWCi_IsFriendByIdxList over pidList
 arm9 02090D38 DWCi_PostProcessConnection   # [B] dwc_match.c static, qr2_send_statechanged, DWCi_SendMatchSynPacket, SendResvCommandToFriend, GetAIDBitmask, RestartFromTimeout, InitClWaitTimeout, CloseMatching, ServerBrowserFree, GPSetServerStatus, ServerBrowserClear in source order
+
+# ===== arm9: chat drawing pad (Chat_, ChatCanvas_, ChatStroke_, ChatGfx_), link icon, casino countdown, district/stock helpers, arm9 static initializers =====
+arm9 0209A1F4 Chat_ResetGlobals   # clears 0x021C7920 +0..+0x10, tail Chat_ClearAllStrokes; SceneLobbyGroup_Init, SceneWfcConnect_Init, SceneCommError_ResetCharaAndSound, SceneResult_Exit
+arm9 0209A220 Chat_Create   # (kind): Mem_AllocRounded(0x3C), Chat_Construct(obj, sub BG VRAM 0x06200000 + [0x020B993C]*32, kind), stored at 0x021C7920+0xC; kind 0/1 ov00, 2-7 ov01 scenes, 8 SceneResult_SetupGfx
+arm9 0209A264 Chat_Destroy   # Chat_Destruct + Mem_FreeThunk of [0x021C7920+0xC], then clears it; called from the scene Exit functions that call Chat_Create
+arm9 0209A29C Chat_Construct   # clears 0x3C; +0x1C comm [0x021BF238]; own aid comm vt+0x4C when Chat_IsCommReady (0x021C7920+8 = 1); +8 ChatGfx_Construct (0x178), +4 ChatCanvas_Construct (0x18), +0 aid, +2 kind; state 3 when [0x021C7920] set
+arm9 0209A388 Chat_Destruct   # Chat_CleanupOnDestroy, ChatGfx_Destruct + free (+8), ChatCanvas_Destruct + free (+4), TextSprite_SetSkipEngines(0), 0x021C7920+8 = 0
+arm9 0209A3EC Chat_SetSubScreenCallbacks   # (chat, release, restore) -> +0xC/+0x10; the scenes pass their *_ReleaseSubScreen / *_RestoreSubScreen
+arm9 0209A3F8 Chat_Update   # state +1 (0-10): open button, START/touch -> fade, release callback +0xC, ChatGfx_LoadFiles/Init, Chat_UpdateOpenInput, close, restore callback +0x10; called by the scene Update functions
+arm9 0209A79C Chat_Draw   # by state: ChatGfx_DrawOpenButton (2-3) or ChatGfx_DrawScreen (6-9, clear/bell cooldowns +0x14/+0x16 in 8); called by the scene sub-screen draw functions
+arm9 0209A8A8 Chat_Callback8   # states 5-9: ChatGfx_LoadSubBgScreens, ChatCanvas_DrawStrokes / ChatCanvas_ClearPanel per slot, Chat_UpdateFlashPalettes; called by the scene Callback8 functions
+arm9 0209A9D4 Chat_CleanupOnDestroy   # when 0x021C7920+8: Bright_Set(2) and sub master brightness (0x0400106C) to -16 or 16 by kind; chat gfx loaded (+4): ChatGfx_RestoreSubBg0Chars (kind > 1) + ChatGfx_Free, else ChatGfx_FreeOpenButtonKnce
+arm9 0209AA88 Chat_SetState   # +1 = arg
+arm9 0209AA90 Chat_RefreshMembers   # ChatGfx_SaveMemberFlags, all 4 slots off, then ChatGfx_SetMemberPresent(aid, 1) for each aid from comm vt+0x50 (GetAidList)
+arm9 0209AB10 Chat_IsCommReady   # 0 when 0x021BA724+0xA == 5 or no comm [0x021BF238]; else comm vt+0x38 (WifiComm_IsReady / WlComm_IsReady) != 0
+arm9 0209AB60 Chat_CanTakeInput   # !Backup_IsLocked, Bright_Get(2) == 0, flags +3 bits 1 and 2 clear
+arm9 0209ABAC Chat_SetClosedHitRects   # Touch_Reset, HitRect_Reset, HitRect_Add id 4 (0,168,67,24) from the table 0x020B98D8 (the open button)
+arm9 0209ABF8 Chat_SetOpenHitRects   # Touch_Reset, HitRect_Reset, HitRect_Add ids 0-3 from 0x020B98D8: 0 canvas (0,0,256,196), 1 close (0,168), 2 clear (196,168), 3 bell (136,168)
+arm9 0209ACB8 Chat_UpdateClosedInput   # Chat_CanTakeInput; HitRect_FindTouched(4 pressed) == 4 or pad 0x0219C6E0+2 bit 3 -> cooldowns cleared, returns 3 (open); else 2
+arm9 0209AD20 Chat_UpdateOpenInput   # cooldowns +0x14/+0x16 tick; touched id 0 ChatCanvas_AddPenDown, 1/pad bit 3 -> 9 (close), 2 ChatCanvas_AddClear, 3 bell (Chat_StartFlash, SE 0x9C SE_CHAT_SEND2); held canvas AddPenMove, released AddPenUp
+arm9 0209AEA0 Chat_ResetPacket   # +0x18 = 0, +0x22 count = 0, +0x20 = own stroke buffer count, +0x23 bell = 0
+arm9 0209AEC8 Chat_UpdateSend   # copies new own points (canvas +0x14 bits 1/2) into the packet +0x20 (3-byte points from +0x24); every 8 frames, on a clear point or bell: comm vt+0x18 packet, type 3, 0x1C bytes, vt+0x2C(0xFF); skipped with <= 1 member
+arm9 0209B114 Chat_TickFlashTimers   # 4 s16 timers at 0x021C7934 decremented while > 0
+arm9 0209B144 Chat_StartFlash   # (slot): 0x021C7934[slot] = 0x20
+arm9 0209B15C Chat_IsFlashing   # (slot or -1 = any): 0x021C7934 timer > 0
+arm9 0209B1B8 Chat_UpdateFlashPalettes   # per slot with a timer: (timer & 7) == 0 -> ChatGfx_SetPanelLight(1), == 4 -> (0)
+arm9 0209B234 Chat_ReceivePackets   # NitroMain each frame when Chat_IsCommReady: Chat_TickFlashTimers; per aid comm vt+0x20 (type-3 packet): points into stroke buffer 0x021C793C + aid*0x304 at the packet base index; bell byte -> SE 0x95 (SE_CHAT_SEND), Chat_StartFlash, 0x021C7920+0x10 = 1 when closed
+arm9 0209B308 ChatCanvas_Construct   # (canvas, bitmap, own slot): clears 0x18; +0..+0xC = stroke buffers 0x021C793C + i*0x304, +0x10 bitmap, +0x16 own slot
+arm9 0209B358 ChatCanvas_Destruct   # bx lr; called by Chat_Destruct before freeing +4
+arm9 0209B35C ChatCanvas_AddPenDown   # (canvas, slot, x, y): ChatCanvas_AddPoint type 0 unless +0x14 bit 0 (buffer full); touch pressed on the canvas
+arm9 0209B384 ChatCanvas_AddPenMove   # ChatCanvas_AddPoint type 1 unless full; touch held on the canvas
+arm9 0209B3AC ChatCanvas_AddPenUp   # ChatCanvas_AddPoint (0, 0) type 2 unless full; touch released
+arm9 0209B3D4 ChatCanvas_AddClear   # ChatCanvas_AddPoint (0, 0) type 3 (also when full); clear button
+arm9 0209B3F0 ChatCanvas_PlotPixel   # (canvas, slot, x, y, colour): inside 256x192 and ChatCanvas_IsDrawable: 4bpp nibble at bitmap +0x10 + (x>>3)*0x280 + y*4 (column-major tiles)
+arm9 0209B47C ChatCanvas_PlotBrush   # (canvas, slot, x, y, colour, size): ChatCanvas_PlotPixel 1 pixel (0), 2x2 (1) or 3x3 (2)
+arm9 0209B5FC ChatCanvas_DrawLine   # (canvas, slot, x0, y0, x1, y1, colour, size): Bresenham steps with ChatCanvas_PlotBrush
+arm9 0209B710 ChatCanvas_IsDrawable   # (canvas, panel, x, y): inside the 0x7A x 0x4A panel at x 0x020B9948[panel], y 0x020B9944[panel], outside its top-left 0x41 x 0xD corner
+arm9 0209B770 ChatCanvas_DrawPoint   # (canvas, slot, index, colour, size): point type 0 brush, 1 line from the previous point (brush after type 2/0x7F), 3 ChatCanvas_ClearPanel when colour != 0
+arm9 0209B858 ChatCanvas_FillPanel   # (canvas, slot, colour, size): ChatCanvas_PlotBrush over the whole 0x7A x 0x4A panel
+arm9 0209B8F0 ChatCanvas_DrawNewPoints   # ChatCanvas_DrawPoint from buffer +2 (drawn count) to +0 (count), then +2 = count; only the last point once the count reached 0x100
+arm9 0209B9A8 ChatCanvas_DrawAllPoints   # ChatCanvas_DrawPoint for every point of the slot's buffer
+arm9 0209B9FC ChatCanvas_AddPoint   # (canvas, slot, x, y, type): appends {x, y, type} to the slot buffer (max 0x100, bit 0 when full), skips duplicates, replaces the last of consecutive undrawable points (bit 2); +0x14 bit 1 on append
+arm9 0209BBB0 ChatCanvas_DrawStrokes   # (canvas, slot, all): colour slot + 7, size 1; ChatCanvas_DrawAllPoints or ChatCanvas_DrawNewPoints
+arm9 0209BBD4 ChatCanvas_ClearPanel   # ChatCanvas_FillPanel(slot, colour 0), ChatStroke_Clear of the slot buffer, +0x14 bit 0 cleared
+arm9 0209BC04 ChatStroke_Clear   # 0x100 3-byte points = {0, 0, 0x7F}, s16 count +0 = 0
+arm9 0209BC38 Chat_ClearAllStrokes   # ChatStroke_Clear on the 4 buffers 0x021C793C + i*0x304
+arm9 0209BC64 Chat_GetPanelForSlot   # (own slot, slot): returns slot unchanged; used for panel positions and name texts
+arm9 0209BC6C ChatGfx_Construct   # (gfx, own slot): vtable 0x020C35A8, TextSprite +0xE8 (4 x 0x14) +8 = 0, clears +0x14..+0x177, SpriteMark_Init, +0x174 own slot
+arm9 0209BCC0 ChatGfx_Destruct   # bx lr; called by Chat_Destruct before freeing +8
+arm9 0209BCC4 ChatGfx_LoadOpenButton   # "/sys/chat_open.knce" -> +0x54, "/sys/chat_open.knch" to sub OBJ VRAM; sprites +0x74 (anim 0) and +0xAC (anim 1); +0x16C/+0x170 bounce from 0x020B994C
+arm9 0209BDBC ChatGfx_DrawOpenButton   # (gfx, show, notify, flashing): +0xAC bounces (+0x170 += 0xE66) while notify (0x021C7920+0x10), ChatGfx_DrawSprite of +0x74 at 0x020B994C (0, 168)
+arm9 0209BF70 ChatGfx_FreeOpenButtonKnce   # Mem_Free(+0x54) (the chat_open.knce of ChatGfx_LoadOpenButton), +0x54 = 0
+arm9 0209BF94 ChatGfx_SetupSubBgs   # sub DISPCNT (0x04001000) layers 0x1300, sub BG0CNT/BG1CNT, BG0/BG1 offsets 0
+arm9 0209BFFC ChatGfx_LoadFiles   # "/sys/chat_bg.icl" +0x1C, chat_bg_light.icl +0x20, chat_bg.icg +0x14, chat_bg_clr.isc +0x4C, chat_bg_bell.isc +0x50, chat_bg_plane%d/dummy%d.isc +0x2C/+0x3C, chat_bg_cons.isc into +0x28 (0x600), chat_obj.icl/.knch/.knce
+arm9 0209C134 ChatGfx_SaveSubBg0Chars   # Mem_Alloc(0x8000) -> +0x168, copy of G2S_GetBG0CharPtr; Chat_Update state 4 for kinds other than 0/1
+arm9 0209C164 ChatGfx_RestoreSubBg0Chars   # copies +0x168 back to G2S_GetBG0CharPtr, Mem_Free(+0x168)
+arm9 0209C19C ChatGfx_Init   # (gfx, board, wifi): SpritePool_Init(2), sub BG/OBJ palettes, BG0 chars, ChatGfx_BuildPanelMaps, chat_obj gauge sprite +0x68, board: BoardRes 'CURS' sprite +0x70, name TextSprites +0xE8, ChatGfx_UpdateNameTexts, LinkIcon_Init -> +0xE4
+arm9 0209C3FC ChatGfx_BuildPanelMaps   # per slot BgMap_CopyRect 16x10 of chat_bg_plane%d.isc (member present) or chat_bg_dummy%d.isc into the +0x28 map at 0x020B995C/0x020B996C
+arm9 0209C4E0 ChatGfx_UpdateNameTexts   # (gfx, board, force): per slot name: present -> 0x021BA810 entry +4, board -> player 0x021BA8EC + i*0x2C8 +0x164, else empty; TextSprite_SetString when changed (cache +0x138)
+arm9 0209C600 ChatGfx_DrawSprite   # (gfx, sprite, x, y): Sprite_AdvanceAnim(0x1000), Sprite_AddToDrawList(1, 0, x, y, sprite)
+arm9 0209C6A4 ChatGfx_DrawSpriteScaled   # (gfx, sprite, x, y, sx, sy): Sprite_SetAffine, MTX_Scale22_ by 1/sx, 1/sy, ChatGfx_DrawSprite + Oam_SetAffineMatrix when both > 0x19A
+arm9 0209C76C ChatGfx_DrawBoardCursor   # ChatGfx_DrawSprite(+0x70) at the offsets 0x020B997C/0x020B998C of board (0x02228CD8) +0x38 player +0x160 when < 4
+arm9 0209C7EC ChatGfx_DrawNameTexts   # (gfx, dx, dy): Sprite_AddToDrawList of the 4 TextSprites (+0xF0) at 0x020B999C/0x020B99AC
+arm9 0209C8D8 ChatGfx_CalcGaugeScale   # (gfx, used points): (0x100 - n) * FX_Div(0x2000, 0x100000); x scale of the +0x68 sprite in ChatGfx_DrawScreen
+arm9 0209C93C ChatGfx_BuildCanvasScreen   # (gfx, map, first tile, palette): column-major tile numbers for 0x100 x 0xA0 (0x020B9942/0x020B9940)
+arm9 0209C9C0 ChatGfx_NoteMembersChanged   # ChatGfx_HaveMembersChanged -> +0x175 = 1
+arm9 0209C9DC ChatGfx_DrawScreen   # (gfx, clear on, bell on, used points, board): cons map -> 0x021A4140, chat_bg_clr/bell pieces, ChatGfx_BuildCanvasScreen -> 0x021A5140, panels, names, gauge, cursor, LinkIcon_Draw(+0xE4)
+arm9 0209CB20 ChatGfx_LoadSubBgScreens   # DC_FlushRange, GXS_LoadBG0Scr(0x021A4140), GXS_LoadBG1Scr(0x021A5140); Chat_Callback8
+arm9 0209CBA4 ChatGfx_Free   # SpriteMark_Pop, LinkIcon_Free + free (+0xE4), Mem_Free of every ChatGfx_LoadFiles buffer
+arm9 0209CCF8 ChatGfx_SetMemberPresent   # (gfx, slot, on): +0x160[slot]
+arm9 0209CD04 ChatGfx_IsMemberPresent   # +0x160[slot]
+arm9 0209CD10 ChatGfx_SaveMemberFlags   # +0x164[0..3] = +0x160[0..3]
+arm9 0209CD30 ChatGfx_CountMembers   # count of nonzero +0x160[0..3]
+arm9 0209CD5C ChatGfx_HaveMembersChanged   # +0x160[i] != +0x164[i] for any i
+arm9 0209CD94 ChatGfx_SetPanelLight   # (gfx, slot, light): 3 colours from chat_bg.icl (+0x1C) or chat_bg_light.icl (+0x20) entry slot*16+13 -> GXS_LoadBGPltt(slot*32 + 0x1A)
+arm9 0209CE44 ChatGfx_VtNop   # bx lr; word [0] of the ChatGfx vtable 0x020C35A8 (also the word at 0x020C35B4)
+arm9 020AE360 LinkIcon_Init   # (icon, engine, wifi, r3 and first stack arg unused, second stack arg: SpritePool): clears 0x54, "sys/wifi_icon/wifi_on.knce" or "wireless_on.knce", OBJ VRAM (ObjVram or SpritePool_AllocVram), pos (0x78000, 0xB0000)
+arm9 020AE44C LinkIcon_Free   # Mem_Free of the knce (+0), returns icon; scene Exit / FreeSubGfx functions
+arm9 020AE474 LinkIcon_Draw   # cell = comm [0x021BF238] vt+0x58 (link level, 0 without comm), palette +0x1A 1 below level 1 else 2, Sprite_AddToDrawList
+arm9 020AE514 LinkIcon_HasComm   # [0x021BF238] != 0
+arm9 020AE530 LinkIcon_SetCell   # Sprite_SetCell(+8, cell)
+arm9 020AE548 CasinoCountdown_Init   # (obj, engine, enabled, x, [sp] y): clears 0x94; enabled: "sys/obj/v64_20x24.knce"/.knch (+0, sprite +8) and "sys/wifi_icon/wifi_casino.knce" (+0x40, sprite +0x48); +0x80/+0x84 pos, +0x88 enabled; SceneCasino1-4_Init
+arm9 020AE6B0 CasinoCountdown_SetPalette   # (obj, pal): sprite +8 palette byte (+0x1A) when enabled
+arm9 020AE6C4 CasinoCountdown_Start   # (obj, frames, on): +0x90 frames, +0x8C on
+arm9 020AE6D4 CasinoCountdown_IsExpired   # +0x90 <= 0 (0 for NULL); casino ov20-23 key readers
+arm9 020AE6F4 CasinoCountdown_Draw   # +0x90 -= 1 unless CasinoWin 0x021BA25C +0x178; when +0x88 and +0x8C: cell +0x90/30 + 1 on +8, draws +0x48 and +8; casino *_DrawSprites
+arm9 020AE7B4 CasinoCountdown_Free   # Mem_Free +0x40 and +0 when enabled; SceneCasino1-4_Exit
+arm9 020AE9C4 Stock_PreviewBuy   # (district, player, out, percent): factor Stock_AdjustFactorForTrades(+0x24, +0x34 + n), out +0xE District_CalcStockPrice, +0x10 Math_MulPercent(price*n), +0x14 cash +0x190 - cost; KabuList_Handle*Cmd
+arm9 020AEA28 Stock_PreviewSell   # as Stock_PreviewBuy with +0x34 - n and +0x14 = cash + amount; KabuList_Handle*Cmd
+arm9 020AEAEC District_CalcShareholderAmount   # (district, amount, shares): amount*shares / (5 * +0x2C) (hardware divider), times shares/5 when shares < 5; 0 for shares <= 0; Landing_CalcPaymentShares
+arm9 020AEB88 District_CalcPriceWithAddedValue   # (district, add): District_CalcStockPrice(+0x30 + add, +0x1C, +0x24); Invest_PreviewSquareValue, Ai_EvalInvest
+arm9 020AEF88 District_SetSquareFlags   # (district, flags, on): Square_SetFlags on each of the +0x1C squares; DistrictFx_Init/Destruct/Delete
+arm9 020AF0C4 District_GetSquare   # (district, i): board data 0x021BA624 +0x1A8 squares + (s16 +0x10[i]) * 0x28
+arm9 020AF0E4 District_GetSoleOwner   # owner byte (+0x1D) of square 0, 0x7F when any other square of the district differs; Board_ShowAreaMonopoly
+arm9 020AF13C VBlankCounters_StaticInit   # arm9 sinit[0]: 0x0219CE94 +0xC = 0 (the counter block VBlank_Handler and NitroMain update)
+arm9 020AF150 ModelVram_StaticInit   # arm9 sinit[1]: VramPool vtable 0x020BB738 at 0x0219F5F0 +0x2C/+0x178, VramPool_Init(0x0219F61C / 0x0219F768), +0x2B8 = 0, ModelVram_Destruct registered for 0x0219F5FC via func_0202F928
+arm9 020AF1C8 BgSched_StaticInit   # arm9 sinit[2]: BgSched_Construct(0x021A814C), BgSched_Destruct registered via func_0202F928
+arm9 020AF1F4 Wireless_StaticInit   # arm9 sinit[3]: 0x021B5780 +2 = halfword 0x020BC4D4
+arm9 020AF210 TextBox_StaticInit   # arm9 sinit[4]: TextBox_Construct(0x021BA080) (BoardCmd_OpenTextBox's box), TextBox_Destruct registered via func_0202F928
+arm9 020AF23C CasinoWin_StaticInit   # arm9 sinit[5]: CasinoWin_Construct(0x021BA25C), CasinoWin_Destruct registered via func_0202F928
+arm9 020AF268 GameData_StaticInit   # arm9 sinit[6]: vtable 0x020BB334 on the 4 players (0x021BA8EC, 0x2C8), 0x020BD740 on the extra charas (0x2D8), WifiData_Construct(+0x37B0), GameData_StaticDestruct registered
+arm9 020AF2E4 SceneCommError_StaticInit   # arm9 sinit[7]: MsgPanel_Construct(0x021BF0A4) + MsgPanel_Destruct; 0x021BEFEC +0x70 (CommErrMsg 0x021BF05C) vtable 0x020BA5D4, func_02034094 registered
+arm9 020AF340 SceneTradePartnerLost_StaticInit   # arm9 sinit[8]: MsgPanel_Construct(0x021BF24C), SceneTradePartnerLost_StaticDestruct registered for 0x021BF248

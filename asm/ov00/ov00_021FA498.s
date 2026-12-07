@@ -177,7 +177,7 @@ Invest_PreviewSquareValue: @ 0x021FA694
 	ldr r1, [r6, #0x98]
 	mla r0, r8, r7, sb
 	mul r1, r4, r1
-	bl func_020AEB88
+	bl District_CalcPriceWithAddedValue
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	str r0, [r5, #0x2c]
@@ -3344,17 +3344,17 @@ ov00_func_021FCD88: @ 0x021FCD88
 	cmp r4, #0
 	bne .L_021FCDAC
 	mov r0, #0
-	bl func_0209A220
+	bl Chat_Create
 	b .L_021FCDB4
 .L_021FCDAC:
 	mov r0, #1
-	bl func_0209A220
+	bl Chat_Create
 .L_021FCDB4:
 	str r0, [r5, #0x14]
 	ldr r0, [r5, #0x14]
 	ldr r1, ov00_data_021FCDCC
 	ldr r2, ov00_data_021FCDD0
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FCDCC
 ov00_data_021FCDCC: @ 0x021FCDCC
@@ -3367,7 +3367,7 @@ ov00_data_021FCDD0: @ 0x021FCDD0
 ov00_func_021FCDD4: @ 0x021FCDD4
 	push {r4, lr}
 	mov r4, r0
-	bl func_0209A264
+	bl Chat_Destroy
 	mov r0, #0
 	str r0, [r4, #0x14]
 	pop {r4, pc}

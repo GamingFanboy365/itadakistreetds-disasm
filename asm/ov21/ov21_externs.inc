@@ -184,24 +184,24 @@
 	.type NNS_FndDestroyFrmHeap, %function
 	.set NNS_FndFreeToFrmHeap, 0x0205CA30
 	.type NNS_FndFreeToFrmHeap, %function
-	.set func_020AE360, 0x020AE360
-	.type func_020AE360, %function
-	.set func_020AE44C, 0x020AE44C
-	.type func_020AE44C, %function
-	.set func_020AE474, 0x020AE474
-	.type func_020AE474, %function
-	.set func_020AE548, 0x020AE548
-	.type func_020AE548, %function
-	.set func_020AE6B0, 0x020AE6B0
-	.type func_020AE6B0, %function
-	.set func_020AE6C4, 0x020AE6C4
-	.type func_020AE6C4, %function
-	.set func_020AE6D4, 0x020AE6D4
-	.type func_020AE6D4, %function
-	.set func_020AE6F4, 0x020AE6F4
-	.type func_020AE6F4, %function
-	.set func_020AE7B4, 0x020AE7B4
-	.type func_020AE7B4, %function
+	.set LinkIcon_Init, 0x020AE360
+	.type LinkIcon_Init, %function
+	.set LinkIcon_Free, 0x020AE44C
+	.type LinkIcon_Free, %function
+	.set LinkIcon_Draw, 0x020AE474
+	.type LinkIcon_Draw, %function
+	.set CasinoCountdown_Init, 0x020AE548
+	.type CasinoCountdown_Init, %function
+	.set CasinoCountdown_SetPalette, 0x020AE6B0
+	.type CasinoCountdown_SetPalette, %function
+	.set CasinoCountdown_Start, 0x020AE6C4
+	.type CasinoCountdown_Start, %function
+	.set CasinoCountdown_IsExpired, 0x020AE6D4
+	.type CasinoCountdown_IsExpired, %function
+	.set CasinoCountdown_Draw, 0x020AE6F4
+	.type CasinoCountdown_Draw, %function
+	.set CasinoCountdown_Free, 0x020AE7B4
+	.type CasinoCountdown_Free, %function
 	.set ext_arm_021D69B8, 0x021D69B8
 	.type ext_arm_021D69B8, %function
 	.set ext_arm_021D69F0, 0x021D69F0

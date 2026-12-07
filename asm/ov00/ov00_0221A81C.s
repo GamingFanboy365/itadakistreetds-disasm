@@ -248,7 +248,7 @@ Ai_BasicBuyStock: @ 0x0221A998
 .L_0221AB64:
 	ldr r0, [sp, #8]
 	mov r1, r8
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r4, r0
 	bl Square_GetOwnerIndex
 	cmp r5, r0
@@ -603,7 +603,7 @@ Ai_EvalInvest: @ 0x0221AE9C
 	mla r0, r3, r1, r2
 	ldrh r4, [r0, #0x22]
 	mov r1, fp
-	bl func_020AEB88
+	bl District_CalcPriceWithAddedValue
 	sub r0, r0, r4
 	mov r7, #0
 	str r7, [sp, #8]
@@ -2704,7 +2704,7 @@ Ai_PlanStockSwap: @ 0x0221C934
 .L_0221CBBC:
 	mov r0, r8
 	mov r1, r7
-	bl func_020AF0C4
+	bl District_GetSquare
 	ldrb r3, [r0, #1]
 	mov r2, #1
 	cmp r3, #0xb

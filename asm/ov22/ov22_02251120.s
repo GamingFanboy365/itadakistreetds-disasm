@@ -148,7 +148,7 @@ SceneCasino4_Init: @ 0x02251154
 	mov r2, #1
 	mov r3, #0x78000
 	str r4, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_02251328:
 	ldr r1, ov22_data_02251428
 	ldr r1, [r1]
@@ -167,7 +167,7 @@ SceneCasino4_Init: @ 0x02251154
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_0225136C:
 	ldr r1, ov22_data_02251428
 	ldr r1, [r1]
@@ -187,7 +187,7 @@ SceneCasino4_Init: @ 0x02251154
 	mov r2, #1
 	mov r3, #0x20
 	str r4, [sp]
-	bl func_020AE548
+	bl CasinoCountdown_Init
 .L_022513B4:
 	ldr r1, ov22_data_02251428
 	ldr r1, [r1]
@@ -199,7 +199,7 @@ SceneCasino4_Init: @ 0x02251154
 	ldr r2, [r1]
 	ldr r1, [r0, #0x188]
 	ldr r0, [r2, #0x12c]
-	bl func_020AE6B0
+	bl CasinoCountdown_SetPalette
 .L_022513E0:
 	mov r0, #1
 	bl Snd_LoadGroupLevel1
@@ -1299,7 +1299,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov22_data_02252768
 	mov r1, #1
 	ldr r0, [r0]
@@ -1392,7 +1392,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	ldr r0, [r0]
 	mov r2, #1
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov22_data_02252768
 	mov r1, #4
 	ldr r0, [r0]
@@ -1529,7 +1529,7 @@ SceneCasino4_Update: @ 0x02251FB0
 	mov r1, #0x5a
 	ldr r0, [r0, #0x12c]
 	mov r2, #0
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, r4
 	ldr r0, [r0]
 	mov r1, #0xa
@@ -1803,7 +1803,7 @@ Tarot_ReadCardKeys: @ 0x02252824
 	ldr r0, ov22_data_02252918
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r5]
@@ -1876,7 +1876,7 @@ Tarot_HandleCardCmd: @ 0x02252924
 	mov r1, #0
 	ldr r0, [r0, #0x12c]
 	mov r2, r1
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	bl Tarot_PickCard
 	pop {r3, pc}
 	.global ov22_data_022529E8
@@ -2095,7 +2095,7 @@ Tarot_HandleTouchCmd: @ 0x02252C94
 	mov r1, #0
 	ldr r0, [r0, #0x12c]
 	mov r2, r1
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	bl Tarot_PickCard
 	pop {r4, pc}
 .L_02252CD0:
@@ -2254,7 +2254,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	pop {r4, pc}
 .L_02252F00:
 	bl Tarot_IsHumanTouching
@@ -2265,7 +2265,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x15
 	str r0, [r4]
 	pop {r4, pc}
@@ -2273,7 +2273,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	ldr r0, ov22_data_0225305C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252F7C
 	ldr r0, ov22_data_0225305C
@@ -2281,7 +2281,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov22_data_0225305C
 	mov r2, #0
 	ldr r1, [r0]
@@ -2305,7 +2305,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	mov r1, #0
 	ldr r0, [r2, #0x12c]
 	mov r2, r1
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x17
 	str r0, [r4]
 	pop {r4, pc}
@@ -2318,7 +2318,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x17
 	str r0, [r4]
 	pop {r4, pc}
@@ -2326,7 +2326,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	ldr r0, ov22_data_0225305C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02253040
 	ldr r0, ov22_data_0225305C
@@ -2334,7 +2334,7 @@ Tarot_ReadMsgKeys: @ 0x02252E68
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov22_data_0225305C
 	mov r2, #0
 	ldr r1, [r0]
@@ -2374,7 +2374,7 @@ Tarot_UpdateIntroMsgs: @ 0x02253064
 	ldr r0, ov22_data_02253160
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_022530B4
 	ldr r0, ov22_data_02253160
@@ -2382,7 +2382,7 @@ Tarot_UpdateIntroMsgs: @ 0x02253064
 	ldr r0, [r0]
 	mov r2, r4
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_022530B4:
 	ldr r1, ov22_data_02253160
 	ldr r0, ov22_data_02253164
@@ -2559,7 +2559,7 @@ Tarot_ReadAdvanceKeys: @ 0x02253278
 	ldr r0, ov22_data_0225332C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r4]
@@ -2592,7 +2592,7 @@ Tarot_UpdateEndMsgs: @ 0x02253330
 	ldr r0, ov22_data_022533AC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02253380
 	ldr r0, ov22_data_022533AC
@@ -2600,7 +2600,7 @@ Tarot_UpdateEndMsgs: @ 0x02253330
 	ldr r0, [r0]
 	mov r2, r4
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02253380:
 	ldr r0, [r5]
 	cmp r0, #0x17
@@ -2910,13 +2910,13 @@ Tarot_DrawSprites: @ 0x0225343C
 	ldr r0, ov22_data_02253800
 	ldr r0, [r0]
 	ldr r0, [r0, #0x12c]
-	bl func_020AE6F4
+	bl CasinoCountdown_Draw
 	ldr r0, ov22_data_02253800
 	ldr r0, [r0]
 	ldr r0, [r0, #0x128]
 	cmp r0, #0
 	beq .L_022537EC
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_022537EC:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #4
@@ -3061,7 +3061,7 @@ SceneCasino4_Exit: @ 0x0225395C
 	cmp r4, #0
 	beq .L_02253984
 	mov r0, r4
-	bl func_020AE7B4
+	bl CasinoCountdown_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02253984:
@@ -3071,7 +3071,7 @@ SceneCasino4_Exit: @ 0x0225395C
 	cmp r4, #0
 	beq .L_022539A8
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_022539A8:
@@ -3840,7 +3840,7 @@ TarotCard_StatePickMove: @ 0x022542C8
 	str r2, [r4, #0x20]
 	ldr r0, [r4, #0x38]
 	mov r1, #0x1e
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov22_data_0225430C
 	mov r1, #0
 	str r0, [r4, #0x2c]
@@ -3976,7 +3976,7 @@ TarotCard_StateShowFace: @ 0x02254414
 	ldr r0, [r4, #0x38]
 	mov r1, #0x5a
 	mov r2, #0
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, r4
 	bl Tarot_ShowCardMsgs
 	ldr r0, ov22_data_022544C0
@@ -4681,7 +4681,7 @@ Tarot_ReadRevealKeys: @ 0x02254CEC
 	popne {r4, r5, r6, pc}
 .L_02254DC0:
 	mov r0, r4
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r5]
@@ -4728,13 +4728,13 @@ Tarot_HandleRevealCmd: @ 0x02254E14
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	ldr r0, [r5, #0x38]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02254E68
 	ldr r0, [r5, #0x38]
 	mov r1, #0x5a
 	mov r2, #0
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02254E68:
 	ldr r0, [r4]
 	cmp r0, #0x17

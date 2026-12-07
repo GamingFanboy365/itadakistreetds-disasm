@@ -5445,12 +5445,12 @@ SceneAvatarTradeWl_Init: @ 0x021DE664
 	bl MbParent_SetRequestCallback
 .L_021DE93C:
 	mov r0, #2
-	bl func_0209A220
+	bl Chat_Create
 	ldr r3, ov01_data_021DE9BC
 	ldr r1, ov01_data_021DE9D8
 	ldr r2, ov01_data_021DE9DC
 	str r0, [r3]
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	ldr r0, ov01_data_021DE9BC
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
@@ -7783,7 +7783,7 @@ ov01_data_021DF9F0: @ 0x021DF9F0
 .L_021E0894:
 	ldr r0, ov01_data_021DF980
 	ldr r0, [r0]
-	bl func_0209A3F8
+	bl Chat_Update
 	bl AvatarTradeWl_UpdateTasks
 	bl AvatarTradeWl_Draw
 	ldr r0, ov01_data_021DF980
@@ -8424,10 +8424,10 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	blt .L_021E1014
 	ldr r0, ov01_data_021E11D8
 	ldr r0, [r0, #4]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	ldr r0, ov01_data_021E11D8
 	ldr r0, [r0]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x54
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8441,7 +8441,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E11D8
 	ldr r0, [r0, #4]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x54
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8455,7 +8455,7 @@ AvatarTradeWl_Draw2D: @ 0x021E099C
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E11D8
 	ldr r0, [r0]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x54
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8690,7 +8690,7 @@ AvatarTradeWl_DrawMode5: @ 0x021E1234
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E1488
 	ldr r0, [r0, #4]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8761,7 +8761,7 @@ SceneAvatarTradeWl_Callback8: @ 0x021E14AC
 .L_021E1534:
 	ldr r0, ov01_data_021E1560
 	ldr r0, [r0]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	pop {r3, pc}
 	.global ov01_data_021E1544
 ov01_data_021E1544: @ 0x021E1544
@@ -8863,7 +8863,7 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 	cmp r4, #0
 	beq .L_021E1678
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021E1678:
@@ -8967,7 +8967,7 @@ SceneAvatarTradeWl_Exit: @ 0x021E1564
 	ldr r1, [r0]
 	ldr r1, [r1, #0x68]
 	blx r1
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov01_data_021E1840
 	ldr r0, [r0]
 	cmp r0, #0
@@ -9716,7 +9716,7 @@ SceneAvatarTradeWl_LoadSubGfx: @ 0x021E1FE4
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021E2170:
 	ldr r1, ov01_data_021E2350
 	mov sl, #0

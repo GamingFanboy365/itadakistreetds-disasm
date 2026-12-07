@@ -3043,7 +3043,7 @@ Landing_CalcPaymentShares: @ 0x021E470C
 	ldrh r2, [r0, #0xa0]
 	add r0, r6, r5
 	mov r1, sl
-	bl func_020AEAEC
+	bl District_CalcShareholderAmount
 	add r1, sb, r8, lsl #3
 	str r0, [r1, #4]
 	add r7, r7, r0

@@ -20,7 +20,7 @@ ItemTrade_Callback8: @ 0x021D2190
 	bl ItemTrade_LoadSubBgScreens
 .L_021D21BC:
 	ldr r0, [r4, #0xd8]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	mov r0, #3
 	bl Oam_LoadBuffers
 	bl CopyQueue_Flush
@@ -56,7 +56,7 @@ ItemTrade_FreeGfx: @ 0x021D21D8
 	bl Mem_FreeThunk
 .L_021D2230:
 	bl AvatarEdit_FreeCells
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov01_data_021D2268
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2222,7 +2222,7 @@ ItemTrade_InitSubObjects: @ 0x021D3F68
 	mov r2, #1
 	mov r3, #0x78000
 	str ip, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021D3FD0:
 	add sp, sp, #8
 	str r0, [r4, #0xa8]
@@ -2237,7 +2237,7 @@ ItemTrade_InitSubObjects: @ 0x021D3F68
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021D4004:
 	str r0, [r4, #0xa8]
 	add sp, sp, #8
@@ -2303,9 +2303,9 @@ ItemTrade_DrawSub: @ 0x021D408C
 	mov r0, r4
 	bl ItemTrade_DrawPickTexts
 	ldr r0, [r4, #0xa8]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	ldr r0, [r4, #0xd8]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r4, pc}
 .L_021D40E8:
@@ -2315,7 +2315,7 @@ ItemTrade_DrawSub: @ 0x021D408C
 	mov r1, r0
 	bl Sprite_BeginDrawLists
 	ldr r0, [r4, #0xd8]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r4, pc}
 	.global ov01_data_021D410C
@@ -2358,7 +2358,7 @@ ItemTrade_FreeSubObjects: @ 0x021D4150
 	cmp r4, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r4, pc}

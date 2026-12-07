@@ -91,7 +91,7 @@ AvatarTradeWl_ShowDownloadPlayNotice: @ 0x021E237C
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021E24CC:
 	ldr r2, ov01_data_021E24F0
 	mov r1, #0
@@ -1695,7 +1695,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	add r3, r3, #1
 	cmp r3, #2
 	blo .L_021E3934
-	bl func_0209A1F4
+	bl Chat_ResetGlobals
 	ldr r0, ov01_data_021E3A28
 	mov r1, #1
 	str r1, [r0]
@@ -1743,7 +1743,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021E3A04:
 	ldr r1, ov01_data_021E3A2C
 	str r0, [r1, #0x1c]
@@ -3430,7 +3430,7 @@ LobbyGroup_Draw2D: @ 0x021E490C
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E5150
 	ldr r0, [r0, #0x1c]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x44
 	pop {r4, r5, r6, r7, r8, sb, pc}
@@ -3596,7 +3596,7 @@ SceneLobbyGroup_Exit: @ 0x021E5280
 	cmp r4, #0
 	beq .L_021E52A4
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021E52A4:
@@ -5482,12 +5482,12 @@ SceneAvatarTradeWf_Init: @ 0x021E6928
 	str r1, [r0, #4]
 .L_021E6A9C:
 	mov r0, #2
-	bl func_0209A220
+	bl Chat_Create
 	ldr r3, ov01_data_021E6B34
 	ldr r1, ov01_data_021E6B38
 	ldr r2, ov01_data_021E6B3C
 	str r0, [r3, #8]
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	ldr r0, ov01_data_021E6B34
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
@@ -6204,7 +6204,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 .L_021E7468:
 	ldr r0, ov01_data_021E74A4
 	ldr r0, [r0, #8]
-	bl func_0209A3F8
+	bl Chat_Update
 	bl AvatarTradeWf_UpdateTasks
 	bl AvatarTradeWf_Draw
 	ldr r0, ov01_data_021E74A4
@@ -6855,10 +6855,10 @@ AvatarTradeWf_Draw2D: @ 0x021E7570
 	blt .L_021E7BD8
 	ldr r0, ov01_data_021E7D6C
 	ldr r0, [r0, #0x24]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	ldr r0, ov01_data_021E7D6C
 	ldr r0, [r0, #8]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x58
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -6872,7 +6872,7 @@ AvatarTradeWf_Draw2D: @ 0x021E7570
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021E7D6C
 	ldr r0, [r0, #8]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x58
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -6985,7 +6985,7 @@ SceneAvatarTradeWf_Callback8: @ 0x021E7DC0
 .L_021E7E48:
 	ldr r0, ov01_data_021E7E74
 	ldr r0, [r0, #8]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	pop {r3, pc}
 	.global ov01_data_021E7E58
 ov01_data_021E7E58: @ 0x021E7E58
@@ -7079,7 +7079,7 @@ SceneAvatarTradeWf_Exit: @ 0x021E7E78
 	cmp r4, #0
 	beq .L_021E7F70
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021E7F70:
@@ -7157,7 +7157,7 @@ SceneAvatarTradeWf_Exit: @ 0x021E7E78
 	ldr r1, [r0]
 	ldr r1, [r1, #0x68]
 	blx r1
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov01_data_021E80DC
 	ldr r0, [r0]
 	cmp r0, #0
@@ -7633,7 +7633,7 @@ SceneAvatarTradeWf_LoadSubGfx: @ 0x021E8508
 	mov r2, #1
 	mov r3, #0x78000
 	str r5, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021E8698:
 	ldr r1, ov01_data_021E8850
 	mov sl, #0
@@ -9264,7 +9264,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	add r3, r3, #1
 	cmp r3, #2
 	blo .L_021E9B50
-	bl func_0209A1F4
+	bl Chat_ResetGlobals
 	ldr r0, ov01_data_021E9BE8
 	mov r1, #1
 	str r1, [r0]
@@ -9285,7 +9285,7 @@ SceneWfcConnect_Init: @ 0x021E9AD8
 	mov r2, #1
 	mov r3, #0x78000
 	str ip, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021E9BB8:
 	ldr r1, ov01_data_021E9BF8
 	str r0, [r1, #8]

@@ -5800,8 +5800,8 @@ MD5Init: @ 0x020AE354
 data_020AE35C: @ 0x020AE35C
 	.word DGT_Hash1Reset
 
-	arm_func_start func_020AE360
-func_020AE360: @ 0x020AE360
+	arm_func_start LinkIcon_Init
+LinkIcon_Init: @ 0x020AE360
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	mov r6, r1
@@ -5870,8 +5870,8 @@ data_020AE444: @ 0x020AE444
 data_020AE448: @ 0x020AE448
 	.word 0x020C3880
 
-	arm_func_start func_020AE44C
-func_020AE44C: @ 0x020AE44C
+	arm_func_start LinkIcon_Free
+LinkIcon_Free: @ 0x020AE44C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4]
@@ -5884,8 +5884,8 @@ func_020AE44C: @ 0x020AE44C
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_020AE474
-func_020AE474: @ 0x020AE474
+	arm_func_start LinkIcon_Draw
+LinkIcon_Draw: @ 0x020AE474
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x4c]
@@ -5894,7 +5894,7 @@ func_020AE474: @ 0x020AE474
 	ldr r0, data_020AE510
 	ldr r0, [r0]
 	str r0, [r4, #0x50]
-	bl func_020AE514
+	bl LinkIcon_HasComm
 	cmp r0, #0
 	beq .L_020AE4DC
 	ldr r0, [r4, #0x50]
@@ -5905,7 +5905,7 @@ func_020AE474: @ 0x020AE474
 	lsl r1, r5, #0x18
 	mov r0, r4
 	asr r1, r1, #0x18
-	bl func_020AE530
+	bl LinkIcon_SetCell
 	cmp r5, #1
 	movlt r0, #1
 	strblt r0, [r4, #0x1a]
@@ -5915,7 +5915,7 @@ func_020AE474: @ 0x020AE474
 .L_020AE4DC:
 	mov r0, r4
 	mov r1, #0
-	bl func_020AE530
+	bl LinkIcon_SetCell
 	mov r0, #1
 	strb r0, [r4, #0x1a]
 .L_020AE4F0:
@@ -5931,8 +5931,8 @@ func_020AE474: @ 0x020AE474
 data_020AE510: @ 0x020AE510
 	.word 0x021BF238
 
-	arm_func_start func_020AE514
-func_020AE514: @ 0x020AE514
+	arm_func_start LinkIcon_HasComm
+LinkIcon_HasComm: @ 0x020AE514
 	ldr r0, data_020AE52C
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5943,8 +5943,8 @@ func_020AE514: @ 0x020AE514
 data_020AE52C: @ 0x020AE52C
 	.word 0x021BF238
 
-	arm_func_start func_020AE530
-func_020AE530: @ 0x020AE530
+	arm_func_start LinkIcon_SetCell
+LinkIcon_SetCell: @ 0x020AE530
 	ldr ip, data_020AE544
 	lsl r1, r1, #0x10
 	add r0, r0, #8
@@ -5954,8 +5954,8 @@ func_020AE530: @ 0x020AE530
 data_020AE544: @ 0x020AE544
 	.word Sprite_SetCell
 
-	arm_func_start func_020AE548
-func_020AE548: @ 0x020AE548
+	arm_func_start CasinoCountdown_Init
+CasinoCountdown_Init: @ 0x020AE548
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, r0
 	mov r8, r1
@@ -6058,23 +6058,23 @@ data_020AE6A8: @ 0x020AE6A8
 data_020AE6AC: @ 0x020AE6AC
 	.word 0x020C38D8
 
-	arm_func_start func_020AE6B0
-func_020AE6B0: @ 0x020AE6B0
+	arm_func_start CasinoCountdown_SetPalette
+CasinoCountdown_SetPalette: @ 0x020AE6B0
 	cmp r0, #0
 	ldrne r2, [r0, #0x88]
 	cmpne r2, #0
 	strbne r1, [r0, #0x1a]
 	bx lr
 
-	arm_func_start func_020AE6C4
-func_020AE6C4: @ 0x020AE6C4
+	arm_func_start CasinoCountdown_Start
+CasinoCountdown_Start: @ 0x020AE6C4
 	cmp r0, #0
 	strne r1, [r0, #0x90]
 	strne r2, [r0, #0x8c]
 	bx lr
 
-	arm_func_start func_020AE6D4
-func_020AE6D4: @ 0x020AE6D4
+	arm_func_start CasinoCountdown_IsExpired
+CasinoCountdown_IsExpired: @ 0x020AE6D4
 	cmp r0, #0
 	moveq r0, #0
 	bxeq lr
@@ -6084,8 +6084,8 @@ func_020AE6D4: @ 0x020AE6D4
 	movgt r0, #0
 	bx lr
 
-	arm_func_start func_020AE6F4
-func_020AE6F4: @ 0x020AE6F4
+	arm_func_start CasinoCountdown_Draw
+CasinoCountdown_Draw: @ 0x020AE6F4
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	movs r4, r0
@@ -6140,8 +6140,8 @@ data_020AE7AC: @ 0x020AE7AC
 data_020AE7B0: @ 0x020AE7B0
 	.word 0x88888889
 
-	arm_func_start func_020AE7B4
-func_020AE7B4: @ 0x020AE7B4
+	arm_func_start CasinoCountdown_Free
+CasinoCountdown_Free: @ 0x020AE7B4
 	push {r4, lr}
 	movs r4, r0
 	ldrne r0, [r4, #0x88]
@@ -6294,8 +6294,8 @@ District_LoadState: @ 0x020AE93C
 	str r4, [r6, #0x30]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020AE9C4
-func_020AE9C4: @ 0x020AE9C4
+	arm_func_start Stock_PreviewBuy
+Stock_PreviewBuy: @ 0x020AE9C4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r4, r2
@@ -6322,8 +6322,8 @@ func_020AE9C4: @ 0x020AE9C4
 	str r0, [r4, #0x14]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_020AEA28
-func_020AEA28: @ 0x020AEA28
+	arm_func_start Stock_PreviewSell
+Stock_PreviewSell: @ 0x020AEA28
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r4, r2
@@ -6387,8 +6387,8 @@ District_ShareCost: @ 0x020AEAD4
 data_020AEAE8: @ 0x020AEAE8
 	.word Math_MulPercent
 
-	arm_func_start func_020AEAEC
-func_020AEAEC: @ 0x020AEAEC
+	arm_func_start District_CalcShareholderAmount
+District_CalcShareholderAmount: @ 0x020AEAEC
 	push {r3, lr}
 	cmp r2, #0
 	mov ip, #0
@@ -6436,8 +6436,8 @@ data_020AEB80: @ 0x020AEB80
 data_020AEB84: @ 0x020AEB84
 	.word 0x040002A0
 
-	arm_func_start func_020AEB88
-func_020AEB88: @ 0x020AEB88
+	arm_func_start District_CalcPriceWithAddedValue
+District_CalcPriceWithAddedValue: @ 0x020AEB88
 	mov r3, r0
 	ldr r0, [r3, #0x30]
 	ldr ip, data_020AEBA4
@@ -6759,8 +6759,8 @@ data_020AEF80: @ 0x020AEF80
 data_020AEF84: @ 0x020AEF84
 	.word 0x021BB40C
 
-	arm_func_start func_020AEF88
-func_020AEF88: @ 0x020AEF88
+	arm_func_start District_SetSquareFlags
+District_SetSquareFlags: @ 0x020AEF88
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r0
 	ldrb r0, [r7, #0x1c]
@@ -6857,8 +6857,8 @@ data_020AF0BC: @ 0x020AF0BC
 data_020AF0C0: @ 0x020AF0C0
 	.word 0x040002A0
 
-	arm_func_start func_020AF0C4
-func_020AF0C4: @ 0x020AF0C4
+	arm_func_start District_GetSquare
+District_GetSquare: @ 0x020AF0C4
 	add r1, r0, r1, lsl #1
 	ldr r0, data_020AF0E0
 	ldrsh r1, [r1, #0x10]
@@ -6870,12 +6870,12 @@ func_020AF0C4: @ 0x020AF0C4
 data_020AF0E0: @ 0x020AF0E0
 	.word 0x021BA624
 
-	arm_func_start func_020AF0E4
-func_020AF0E4: @ 0x020AF0E4
+	arm_func_start District_GetSoleOwner
+District_GetSoleOwner: @ 0x020AF0E4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r1, #0
-	bl func_020AF0C4
+	bl District_GetSquare
 	ldrb r1, [r6, #0x1c]
 	ldrb r5, [r0, #0x1d]
 	mov r4, #1
@@ -6884,7 +6884,7 @@ func_020AF0E4: @ 0x020AF0E4
 .L_020AF108:
 	mov r0, r6
 	mov r1, r4
-	bl func_020AF0C4
+	bl District_GetSquare
 	ldrb r0, [r0, #0x1d]
 	cmp r5, r0
 	movne r0, #0x7f
@@ -6897,8 +6897,8 @@ func_020AF0E4: @ 0x020AF0E4
 	mov r0, r5
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020AF13C
-func_020AF13C: @ 0x020AF13C
+	arm_func_start VBlankCounters_StaticInit
+VBlankCounters_StaticInit: @ 0x020AF13C
 	ldr r0, data_020AF14C
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -6907,8 +6907,8 @@ func_020AF13C: @ 0x020AF13C
 data_020AF14C: @ 0x020AF14C
 	.word 0x0219CE94
 
-	arm_func_start func_020AF150
-func_020AF150: @ 0x020AF150
+	arm_func_start ModelVram_StaticInit
+ModelVram_StaticInit: @ 0x020AF150
 	push {r4, lr}
 	mov r1, #0
 	ldr ip, data_020AF1AC
@@ -6954,8 +6954,8 @@ data_020AF1C0: @ 0x020AF1C0
 data_020AF1C4: @ 0x020AF1C4
 	.word 0x0219F5F0
 
-	arm_func_start func_020AF1C8
-func_020AF1C8: @ 0x020AF1C8
+	arm_func_start BgSched_StaticInit
+BgSched_StaticInit: @ 0x020AF1C8
 	push {r3, lr}
 	ldr r0, data_020AF1E8
 	bl BgSched_Construct
@@ -6974,8 +6974,8 @@ data_020AF1EC: @ 0x020AF1EC
 data_020AF1F0: @ 0x020AF1F0
 	.word 0x021A8140
 
-	arm_func_start func_020AF1F4
-func_020AF1F4: @ 0x020AF1F4
+	arm_func_start Wireless_StaticInit
+Wireless_StaticInit: @ 0x020AF1F4
 	ldr r1, data_020AF208
 	ldr r0, data_020AF20C
 	ldrh r1, [r1]
@@ -6988,8 +6988,8 @@ data_020AF208: @ 0x020AF208
 data_020AF20C: @ 0x020AF20C
 	.word 0x021B5780
 
-	arm_func_start func_020AF210
-func_020AF210: @ 0x020AF210
+	arm_func_start TextBox_StaticInit
+TextBox_StaticInit: @ 0x020AF210
 	push {r3, lr}
 	ldr r0, data_020AF230
 	bl TextBox_Construct
@@ -7008,8 +7008,8 @@ data_020AF234: @ 0x020AF234
 data_020AF238: @ 0x020AF238
 	.word 0x021BA074
 
-	arm_func_start func_020AF23C
-func_020AF23C: @ 0x020AF23C
+	arm_func_start CasinoWin_StaticInit
+CasinoWin_StaticInit: @ 0x020AF23C
 	push {r3, lr}
 	ldr r0, data_020AF25C
 	bl CasinoWin_Construct
@@ -7028,8 +7028,8 @@ data_020AF260: @ 0x020AF260
 data_020AF264: @ 0x020AF264
 	.word 0x021BA250
 
-	arm_func_start func_020AF268
-func_020AF268: @ 0x020AF268
+	arm_func_start GameData_StaticInit
+GameData_StaticInit: @ 0x020AF268
 	push {r3, lr}
 	ldr r2, data_020AF2CC
 	ldr r1, data_020AF2D0
@@ -7076,8 +7076,8 @@ data_020AF2DC: @ 0x020AF2DC
 data_020AF2E0: @ 0x020AF2E0
 	.word 0x021BA618
 
-	arm_func_start func_020AF2E4
-func_020AF2E4: @ 0x020AF2E4
+	arm_func_start SceneCommError_StaticInit
+SceneCommError_StaticInit: @ 0x020AF2E4
 	push {r3, lr}
 	ldr r0, data_020AF320
 	bl MsgPanel_Construct
@@ -7118,8 +7118,8 @@ data_020AF338: @ 0x020AF338
 data_020AF33C: @ 0x020AF33C
 	.word 0x021BF008
 
-	arm_func_start func_020AF340
-func_020AF340: @ 0x020AF340
+	arm_func_start SceneTradePartnerLost_StaticInit
+SceneTradePartnerLost_StaticInit: @ 0x020AF340
 	push {r3, lr}
 	ldr r0, data_020AF360
 	bl MsgPanel_Construct
@@ -17799,15 +17799,15 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0xFFFFFFFF
 	.word 0xFFFFFFFF
 	.word 0xFFFFFFFF
-	.word func_020AF13C
-	.word func_020AF150
-	.word func_020AF1C8
-	.word func_020AF1F4
-	.word func_020AF210
-	.word func_020AF23C
-	.word func_020AF268
-	.word func_020AF2E4
-	.word func_020AF340
+	.word VBlankCounters_StaticInit
+	.word ModelVram_StaticInit
+	.word BgSched_StaticInit
+	.word Wireless_StaticInit
+	.word TextBox_StaticInit
+	.word CasinoWin_StaticInit
+	.word GameData_StaticInit
+	.word SceneCommError_StaticInit
+	.word SceneTradePartnerLost_StaticInit
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -27770,10 +27770,10 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0209CE44
+	.word ChatGfx_VtNop
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0209CE44
+	.word ChatGfx_VtNop
 	.word 0x00000010
 	.word 0xFFFFFFFF
 	.word 0x0000FFFF

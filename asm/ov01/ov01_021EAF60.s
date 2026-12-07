@@ -393,7 +393,7 @@ WfcConnect_Draw2D: @ 0x021EAFEC
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021EB4F4
 	ldr r0, [r0, #8]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x30
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -520,7 +520,7 @@ SceneWfcConnect_Exit: @ 0x021EB5F0
 	cmp r4, #0
 	beq .L_021EB614
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021EB614:
@@ -4363,7 +4363,7 @@ ScenePark_Exit: @ 0x021EE664
 	cmp r4, #0
 	beq .L_021EE788
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021EE788:
@@ -5309,7 +5309,7 @@ ScenePark_LoadSubGfx: @ 0x021EF0F0
 	mov r2, #1
 	mov r3, #0x78000
 	str ip, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021EF4E8:
 	ldr r1, ov01_data_021EF510
 	str r0, [r1, #0x594]

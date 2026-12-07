@@ -1197,8 +1197,8 @@ data_0209A1EC: @ 0x0209A1EC
 data_0209A1F0: @ 0x0209A1F0
 	.word 0x000082EA
 
-	arm_func_start func_0209A1F4
-func_0209A1F4: @ 0x0209A1F4
+	arm_func_start Chat_ResetGlobals
+Chat_ResetGlobals: @ 0x0209A1F4
 	ldr r0, data_0209A218
 	mov r1, #0
 	str r1, [r0, #0xc]
@@ -1213,10 +1213,10 @@ data_0209A218: @ 0x0209A218
 	.word 0x021C7920
 	.global data_0209A21C
 data_0209A21C: @ 0x0209A21C
-	.word func_0209BC38
+	.word Chat_ClearAllStrokes
 
-	arm_func_start func_0209A220
-func_0209A220: @ 0x0209A220
+	arm_func_start Chat_Create
+Chat_Create: @ 0x0209A220
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x3c
@@ -1228,7 +1228,7 @@ func_0209A220: @ 0x0209A220
 	ldrh r1, [r1]
 	lsl r1, r1, #5
 	add r1, r1, #0x6200000
-	bl func_0209A29C
+	bl Chat_Construct
 .L_0209A250:
 	ldr r1, data_0209A260
 	str r0, [r1, #0xc]
@@ -1240,15 +1240,15 @@ data_0209A25C: @ 0x0209A25C
 data_0209A260: @ 0x0209A260
 	.word 0x021C7920
 
-	arm_func_start func_0209A264
-func_0209A264: @ 0x0209A264
+	arm_func_start Chat_Destroy
+Chat_Destroy: @ 0x0209A264
 	push {r4, lr}
 	ldr r0, data_0209A298
 	ldr r4, [r0, #0xc]
 	cmp r4, #0
 	beq .L_0209A288
 	mov r0, r4
-	bl func_0209A388
+	bl Chat_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0209A288:
@@ -1260,8 +1260,8 @@ func_0209A264: @ 0x0209A264
 data_0209A298: @ 0x0209A298
 	.word 0x021C7920
 
-	arm_func_start func_0209A29C
-func_0209A29C: @ 0x0209A29C
+	arm_func_start Chat_Construct
+Chat_Construct: @ 0x0209A29C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r5, r1
@@ -1273,7 +1273,7 @@ func_0209A29C: @ 0x0209A29C
 	ldr r0, data_0209A380
 	ldr r0, [r0]
 	str r0, [r6, #0x1c]
-	bl func_0209AB10
+	bl Chat_IsCommReady
 	cmp r0, #0
 	ldreq r0, data_0209A384
 	moveq r7, #0
@@ -1294,7 +1294,7 @@ func_0209A29C: @ 0x0209A29C
 	cmp r0, #0
 	beq .L_0209A31C
 	mov r1, r7
-	bl func_0209BC6C
+	bl ChatGfx_Construct
 .L_0209A31C:
 	str r0, [r6, #8]
 	mov r0, #0x18
@@ -1303,7 +1303,7 @@ func_0209A29C: @ 0x0209A29C
 	beq .L_0209A33C
 	mov r1, r5
 	mov r2, r7
-	bl func_0209B308
+	bl ChatCanvas_Construct
 .L_0209A33C:
 	str r0, [r6, #4]
 	strb r7, [r6]
@@ -1331,16 +1331,16 @@ data_0209A380: @ 0x0209A380
 data_0209A384: @ 0x0209A384
 	.word 0x021C7920
 
-	arm_func_start func_0209A388
-func_0209A388: @ 0x0209A388
+	arm_func_start Chat_Destruct
+Chat_Destruct: @ 0x0209A388
 	push {r3, r4, r5, lr}
 	mov r5, r0
-	bl func_0209A9D4
+	bl Chat_CleanupOnDestroy
 	ldr r4, [r5, #8]
 	cmp r4, #0
 	beq .L_0209A3B0
 	mov r0, r4
-	bl func_0209BCC0
+	bl ChatGfx_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0209A3B0:
@@ -1348,7 +1348,7 @@ func_0209A388: @ 0x0209A388
 	cmp r4, #0
 	beq .L_0209A3CC
 	mov r0, r4
-	bl func_0209B358
+	bl ChatCanvas_Destruct
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0209A3CC:
@@ -1363,24 +1363,24 @@ func_0209A388: @ 0x0209A388
 data_0209A3E8: @ 0x0209A3E8
 	.word 0x021C7920
 
-	arm_func_start func_0209A3EC
-func_0209A3EC: @ 0x0209A3EC
+	arm_func_start Chat_SetSubScreenCallbacks
+Chat_SetSubScreenCallbacks: @ 0x0209A3EC
 	str r1, [r0, #0xc]
 	str r2, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_0209A3F8
-func_0209A3F8: @ 0x0209A3F8
+	arm_func_start Chat_Update
+Chat_Update: @ 0x0209A3F8
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #2
 	mov r1, #1
 	bl Bright_SetAutoStep
-	bl func_0209AB10
+	bl Chat_IsCommReady
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl func_0209AA90
+	bl Chat_RefreshMembers
 	ldrb r0, [r4, #3]
 	bic r1, r0, #1
 	and r0, r1, #0xff
@@ -1426,12 +1426,12 @@ func_0209A3F8: @ 0x0209A3F8
 .L_0209A494:
 	mov r0, r4
 	mov r1, #1
-	bl func_0209AA88
+	bl Chat_SetState
 	mov r0, #2
 	mov r1, #0x1800
 	bl Bright_FadeToZero
 	mov r0, r4
-	bl func_0209ABAC
+	bl Chat_SetClosedHitRects
 	pop {r4, pc}
 .L_0209A4B8:
 	mov r0, #2
@@ -1443,25 +1443,25 @@ func_0209A3F8: @ 0x0209A3F8
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #2
-	bl func_0209AA88
+	bl Chat_SetState
 	ldr r0, [r4, #8]
-	bl func_0209BCC4
+	bl ChatGfx_LoadOpenButton
 	pop {r4, pc}
 .L_0209A4EC:
 	mov r0, r4
-	bl func_0209ACB8
+	bl Chat_UpdateClosedInput
 	mov r1, r0
 	cmp r1, #2
 	beq .L_0209A518
 	mov r0, r4
-	bl func_0209AA88
+	bl Chat_SetState
 	mov r0, #2
 	sub r1, r0, #0x12
 	mov r2, #0x1800
 	bl Bright_FadeTo
 .L_0209A518:
 	mov r0, r4
-	bl func_0209AEC8
+	bl Chat_UpdateSend
 	pop {r4, pc}
 .L_0209A524:
 	ldr r0, data_0209A798
@@ -1480,7 +1480,7 @@ func_0209A3F8: @ 0x0209A3F8
 	mov r1, #0
 	bl Bright_SetAutoStep
 	ldr r0, [r4, #8]
-	bl func_0209BF70
+	bl ChatGfx_FreeOpenButtonKnce
 	ldr r0, [r4, #0xc]
 	blx r0
 	ldr r0, data_0209A798
@@ -1493,7 +1493,7 @@ func_0209A3F8: @ 0x0209A3F8
 	bl TextSprite_SetSkipEngines
 	mov r0, r4
 	mov r1, #4
-	bl func_0209AA88
+	bl Chat_SetState
 	pop {r4, pc}
 .L_0209A59C:
 	bl Backup_IsLocked
@@ -1503,15 +1503,15 @@ func_0209A3F8: @ 0x0209A3F8
 	mov r1, #0
 	bl Bright_SetAutoStep
 	ldr r0, [r4, #8]
-	bl func_0209BF94
+	bl ChatGfx_SetupSubBgs
 	ldr r0, [r4, #8]
-	bl func_0209BFFC
+	bl ChatGfx_LoadFiles
 	ldrsb r0, [r4, #2]
 	cmp r0, #0
 	cmpne r0, #1
 	beq .L_0209A5DC
 	ldr r0, [r4, #8]
-	bl func_0209C134
+	bl ChatGfx_SaveSubBg0Chars
 .L_0209A5DC:
 	ldr r0, data_0209A798
 	mov r1, #1
@@ -1529,19 +1529,19 @@ func_0209A3F8: @ 0x0209A3F8
 	cmpne r0, #1
 	ldr r0, [r4, #8]
 	movne r1, #0
-	bl func_0209C19C
+	bl ChatGfx_Init
 	mov r0, r4
 	mov r1, #5
-	bl func_0209AA88
+	bl Chat_SetState
 	pop {r4, pc}
 .L_0209A630:
 	mov r0, r4
 	mov r1, #6
-	bl func_0209AA88
+	bl Chat_SetState
 	mov r0, r4
-	bl func_0209ABF8
+	bl Chat_SetOpenHitRects
 	mov r0, r4
-	bl func_0209AEA0
+	bl Chat_ResetPacket
 	mov r0, #2
 	mov r1, #0
 	bl Bright_SetAutoStep
@@ -1549,7 +1549,7 @@ func_0209A3F8: @ 0x0209A3F8
 .L_0209A65C:
 	mov r0, r4
 	mov r1, #7
-	bl func_0209AA88
+	bl Chat_SetState
 	mov r0, #2
 	mov r1, #0x1800
 	bl Bright_FadeToZero
@@ -1564,23 +1564,23 @@ func_0209A3F8: @ 0x0209A3F8
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #8
-	bl func_0209AA88
+	bl Chat_SetState
 	pop {r4, pc}
 .L_0209A6A4:
 	mov r0, r4
-	bl func_0209AD20
+	bl Chat_UpdateOpenInput
 	mov r1, r0
 	cmp r1, #8
 	beq .L_0209A6D0
 	mov r0, r4
-	bl func_0209AA88
+	bl Chat_SetState
 	mov r0, #2
 	sub r1, r0, #0x12
 	mov r2, #0x1800
 	bl Bright_FadeTo
 .L_0209A6D0:
 	mov r0, r4
-	bl func_0209AEC8
+	bl Chat_UpdateSend
 	pop {r4, pc}
 .L_0209A6DC:
 	mov r0, #2
@@ -1595,16 +1595,16 @@ func_0209A3F8: @ 0x0209A3F8
 	bl Bright_SetAutoStep
 	mov r0, r4
 	mov r1, #0xa
-	bl func_0209AA88
+	bl Chat_SetState
 	ldrsb r0, [r4, #2]
 	cmp r0, #0
 	cmpne r0, #1
 	beq .L_0209A728
 	ldr r0, [r4, #8]
-	bl func_0209C164
+	bl ChatGfx_RestoreSubBg0Chars
 .L_0209A728:
 	ldr r0, [r4, #8]
-	bl func_0209CBA4
+	bl ChatGfx_Free
 	ldr r1, data_0209A798
 	mov r0, #0
 	str r0, [r1, #4]
@@ -1619,7 +1619,7 @@ func_0209A3F8: @ 0x0209A3F8
 	popne {r4, pc}
 	mov r0, r4
 	mov r1, #0
-	bl func_0209AA88
+	bl Chat_SetState
 	ldr r0, [r4, #0x10]
 	blx r0
 	ldrsb r0, [r4, #2]
@@ -1636,17 +1636,17 @@ func_0209A3F8: @ 0x0209A3F8
 data_0209A798: @ 0x0209A798
 	.word 0x021C7920
 
-	arm_func_start func_0209A79C
-func_0209A79C: @ 0x0209A79C
+	arm_func_start Chat_Draw
+Chat_Draw: @ 0x0209A79C
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl func_0209AB10
+	bl Chat_IsCommReady
 	cmp r0, #0
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
 	ldr r0, [r4, #8]
-	bl func_0209C9C0
+	bl ChatGfx_NoteMembersChanged
 	ldrsb r0, [r4, #1]
 	cmp r0, #9
 	addls pc, pc, r0, lsl #2
@@ -1674,13 +1674,13 @@ func_0209A79C: @ 0x0209A79C
 	b .L_0209A820
 .L_0209A7F8:
 	mvn r0, #0
-	bl func_0209B15C
+	bl Chat_IsFlashing
 	ldr r1, data_0209A8A4
 	mov r3, r0
 	ldr r2, [r1, #0x10]
 	ldr r0, [r4, #8]
 	mov r1, #1
-	bl func_0209BDBC
+	bl ChatGfx_DrawOpenButton
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0209A820:
@@ -1692,7 +1692,7 @@ func_0209A79C: @ 0x0209A79C
 	ldr r3, [r3, r2, lsl #2]
 	mov r2, r1
 	ldrsh r3, [r3]
-	bl func_0209C9DC
+	bl ChatGfx_DrawScreen
 	add sp, sp, #4
 	pop {r3, r4, pc}
 .L_0209A84C:
@@ -1715,7 +1715,7 @@ func_0209A79C: @ 0x0209A79C
 	ldrsh r3, [r3]
 	ldr r0, [r4, #8]
 	movle r2, #0
-	bl func_0209C9DC
+	bl ChatGfx_DrawScreen
 .L_0209A89C:
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -1723,11 +1723,11 @@ func_0209A79C: @ 0x0209A79C
 data_0209A8A4: @ 0x0209A8A4
 	.word 0x021C7920
 
-	arm_func_start func_0209A8A8
-func_0209A8A8: @ 0x0209A8A8
+	arm_func_start Chat_Callback8
+Chat_Callback8: @ 0x0209A8A8
 	push {r4, r5, r6, lr}
 	mov r4, r0
-	bl func_0209AB10
+	bl Chat_IsCommReady
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	ldrsb r0, [r4, #1]
@@ -1761,7 +1761,7 @@ func_0209A8A8: @ 0x0209A8A8
 	strb r0, [r4, #3]
 .L_0209A900:
 	ldr r0, [r4, #8]
-	bl func_0209CB20
+	bl ChatGfx_LoadSubBgScreens
 	ldrb r0, [r4, #3]
 	tst r0, #2
 	bne .L_0209A9C8
@@ -1776,7 +1776,7 @@ func_0209A8A8: @ 0x0209A8A8
 	ldr r0, [r4, #4]
 	mov r2, r5
 	asr r1, r1, #0x18
-	bl func_0209BBB0
+	bl ChatCanvas_DrawStrokes
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_0209A92C
@@ -1794,7 +1794,7 @@ func_0209A8A8: @ 0x0209A8A8
 	ldr r0, [r4, #4]
 	mov r2, r5
 	asr r1, r1, #0x18
-	bl func_0209BBB0
+	bl ChatCanvas_DrawStrokes
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_0209A96C
@@ -1805,24 +1805,24 @@ func_0209A8A8: @ 0x0209A8A8
 .L_0209A998:
 	ldr r0, [r4, #8]
 	and r1, r5, #0xff
-	bl func_0209CD04
+	bl ChatGfx_IsMemberPresent
 	cmp r0, #0
 	bne .L_0209A9BC
 	lsl r1, r5, #0x18
 	ldr r0, [r4, #4]
 	asr r1, r1, #0x18
-	bl func_0209BBD4
+	bl ChatCanvas_ClearPanel
 .L_0209A9BC:
 	add r5, r5, #1
 	cmp r5, #4
 	blt .L_0209A998
 .L_0209A9C8:
 	mov r0, r4
-	bl func_0209B1B8
+	bl Chat_UpdateFlashPalettes
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0209A9D4
-func_0209A9D4: @ 0x0209A9D4
+	arm_func_start Chat_CleanupOnDestroy
+Chat_CleanupOnDestroy: @ 0x0209A9D4
 	push {r4, lr}
 	ldr r1, data_0209AA80
 	mov r4, r0
@@ -1858,17 +1858,17 @@ func_0209A9D4: @ 0x0209A9D4
 	cmpne r0, #1
 	beq .L_0209AA5C
 	ldr r0, [r4, #8]
-	bl func_0209C164
+	bl ChatGfx_RestoreSubBg0Chars
 .L_0209AA5C:
 	ldr r0, [r4, #8]
-	bl func_0209CBA4
+	bl ChatGfx_Free
 	ldr r0, data_0209AA80
 	mov r1, #0
 	str r1, [r0, #4]
 	pop {r4, pc}
 .L_0209AA74:
 	ldr r0, [r4, #8]
-	bl func_0209BF70
+	bl ChatGfx_FreeOpenButtonKnce
 	pop {r4, pc}
 	.global data_0209AA80
 data_0209AA80: @ 0x0209AA80
@@ -1877,24 +1877,24 @@ data_0209AA80: @ 0x0209AA80
 data_0209AA84: @ 0x0209AA84
 	.word 0x0400106C
 
-	arm_func_start func_0209AA88
-func_0209AA88: @ 0x0209AA88
+	arm_func_start Chat_SetState
+Chat_SetState: @ 0x0209AA88
 	strb r1, [r0, #1]
 	bx lr
 
-	arm_func_start func_0209AA90
-func_0209AA90: @ 0x0209AA90
+	arm_func_start Chat_RefreshMembers
+Chat_RefreshMembers: @ 0x0209AA90
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
-	bl func_0209CD10
+	bl ChatGfx_SaveMemberFlags
 	mov r6, #0
 	mov r5, r6
 .L_0209AAA8:
 	ldr r0, [r4, #8]
 	mov r2, r5
 	and r1, r6, #0xff
-	bl func_0209CCF8
+	bl ChatGfx_SetMemberPresent
 	add r6, r6, #1
 	cmp r6, #4
 	blt .L_0209AAA8
@@ -1913,14 +1913,14 @@ func_0209AA90: @ 0x0209AA90
 	ldr r0, [r4, #8]
 	ldrb r1, [r1, r7]
 	mov r2, r5
-	bl func_0209CCF8
+	bl ChatGfx_SetMemberPresent
 	add r7, r7, #1
 	cmp r7, r6
 	blt .L_0209AAEC
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0209AB10
-func_0209AB10: @ 0x0209AB10
+	arm_func_start Chat_IsCommReady
+Chat_IsCommReady: @ 0x0209AB10
 	push {r3, lr}
 	ldr r0, data_0209AB58
 	ldrh r0, [r0, #0xa]
@@ -1947,8 +1947,8 @@ data_0209AB58: @ 0x0209AB58
 data_0209AB5C: @ 0x0209AB5C
 	.word 0x021BF238
 
-	arm_func_start func_0209AB60
-func_0209AB60: @ 0x0209AB60
+	arm_func_start Chat_CanTakeInput
+Chat_CanTakeInput: @ 0x0209AB60
 	push {r4, lr}
 	mov r4, r0
 	bl Backup_IsLocked
@@ -1969,8 +1969,8 @@ func_0209AB60: @ 0x0209AB60
 	movne r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0209ABAC
-func_0209ABAC: @ 0x0209ABAC
+	arm_func_start Chat_SetClosedHitRects
+Chat_SetClosedHitRects: @ 0x0209ABAC
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r0, data_0209ABF0
@@ -1995,8 +1995,8 @@ data_0209ABF0: @ 0x0209ABF0
 data_0209ABF4: @ 0x0209ABF4
 	.word 0x020B98D8
 
-	arm_func_start func_0209ABF8
-func_0209ABF8: @ 0x0209ABF8
+	arm_func_start Chat_SetOpenHitRects
+Chat_SetOpenHitRects: @ 0x0209ABF8
 	push {r3, lr}
 	sub sp, sp, #8
 	ldr r0, data_0209ACB0
@@ -2050,11 +2050,11 @@ data_0209ACB0: @ 0x0209ACB0
 data_0209ACB4: @ 0x0209ACB4
 	.word 0x020B98D8
 
-	arm_func_start func_0209ACB8
-func_0209ACB8: @ 0x0209ACB8
+	arm_func_start Chat_UpdateClosedInput
+Chat_UpdateClosedInput: @ 0x0209ACB8
 	push {r4, lr}
 	mov r4, r0
-	bl func_0209AB60
+	bl Chat_CanTakeInput
 	cmp r0, #0
 	moveq r0, #2
 	popeq {r4, pc}
@@ -2082,8 +2082,8 @@ func_0209ACB8: @ 0x0209ACB8
 data_0209AD1C: @ 0x0209AD1C
 	.word 0x0219C6E0
 
-	arm_func_start func_0209AD20
-func_0209AD20: @ 0x0209AD20
+	arm_func_start Chat_UpdateOpenInput
+Chat_UpdateOpenInput: @ 0x0209AD20
 	push {r4, lr}
 	mov r4, r0
 	ldrsh r0, [r4, #0x14]
@@ -2099,7 +2099,7 @@ func_0209AD20: @ 0x0209AD20
 	ldrh r1, [r2, #0x14]
 	bic r1, r1, #6
 	strh r1, [r2, #0x14]
-	bl func_0209AB60
+	bl Chat_CanTakeInput
 	cmp r0, #0
 	moveq r0, #8
 	popeq {r4, pc}
@@ -2123,7 +2123,7 @@ func_0209AD20: @ 0x0209AD20
 	ldrh r2, [r0, #0x10]
 	ldrh r3, [r0, #0x12]
 	ldr r0, [r4, #4]
-	bl func_0209B35C
+	bl ChatCanvas_AddPenDown
 	mov r0, #8
 	pop {r4, pc}
 .L_0209ADB0:
@@ -2137,7 +2137,7 @@ func_0209AD20: @ 0x0209AD20
 	strh r0, [r4, #0x14]
 	ldrsb r1, [r4]
 	ldr r0, [r4, #4]
-	bl func_0209B3D4
+	bl ChatCanvas_AddClear
 	mov r0, #8
 	pop {r4, pc}
 .L_0209ADE0:
@@ -2149,7 +2149,7 @@ func_0209AD20: @ 0x0209AD20
 	mov r0, #1
 	strb r0, [r4, #0x23]
 	ldrsb r0, [r4]
-	bl func_0209B144
+	bl Chat_StartFlash
 	mov r0, #0x9c
 	bl Snd_PlaySe
 .L_0209AE0C:
@@ -2165,7 +2165,7 @@ func_0209AD20: @ 0x0209AD20
 	ldrh r2, [r0, #0x10]
 	ldrh r3, [r0, #0x12]
 	ldr r0, [r4, #4]
-	bl func_0209B384
+	bl ChatCanvas_AddPenMove
 	mov r0, #8
 	pop {r4, pc}
 .L_0209AE44:
@@ -2176,7 +2176,7 @@ func_0209AD20: @ 0x0209AD20
 	beq .L_0209AE6C
 	ldrsb r1, [r4]
 	ldr r0, [r4, #4]
-	bl func_0209B3AC
+	bl ChatCanvas_AddPenUp
 	mov r0, #8
 	pop {r4, pc}
 .L_0209AE6C:
@@ -2200,8 +2200,8 @@ data_0209AE98: @ 0x0209AE98
 data_0209AE9C: @ 0x0209AE9C
 	.word 0x0219C6E0
 
-	arm_func_start func_0209AEA0
-func_0209AEA0: @ 0x0209AEA0
+	arm_func_start Chat_ResetPacket
+Chat_ResetPacket: @ 0x0209AEA0
 	mov r3, #0
 	strh r3, [r0, #0x18]
 	strb r3, [r0, #0x22]
@@ -2213,8 +2213,8 @@ func_0209AEA0: @ 0x0209AEA0
 	strb r3, [r0, #0x23]
 	bx lr
 
-	arm_func_start func_0209AEC8
-func_0209AEC8: @ 0x0209AEC8
+	arm_func_start Chat_UpdateSend
+Chat_UpdateSend: @ 0x0209AEC8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrsb r1, [r5]
@@ -2230,7 +2230,7 @@ func_0209AEC8: @ 0x0209AEC8
 	add r4, r1, r0
 .L_0209AEFC:
 	ldr r0, [r5, #8]
-	bl func_0209CD30
+	bl ChatGfx_CountMembers
 	cmp r0, #1
 	ldrb r0, [r5, #3]
 	bicle r0, r0, #2
@@ -2362,7 +2362,7 @@ func_0209AEC8: @ 0x0209AEC8
 	popne {r3, r4, r5, pc}
 .L_0209B0EC:
 	mov r0, r5
-	bl func_0209AEA0
+	bl Chat_ResetPacket
 	ldrb r0, [r4, #2]
 	cmp r0, #3
 	moveq r0, #0
@@ -2372,8 +2372,8 @@ func_0209AEC8: @ 0x0209AEC8
 	strb r0, [r5, #3]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0209B114
-func_0209B114: @ 0x0209B114
+	arm_func_start Chat_TickFlashTimers
+Chat_TickFlashTimers: @ 0x0209B114
 	ldr r1, data_0209B140
 	mov r3, #0
 .L_0209B11C:
@@ -2390,8 +2390,8 @@ func_0209B114: @ 0x0209B114
 data_0209B140: @ 0x0209B140
 	.word 0x021C7934
 
-	arm_func_start func_0209B144
-func_0209B144: @ 0x0209B144
+	arm_func_start Chat_StartFlash
+Chat_StartFlash: @ 0x0209B144
 	ldr r1, data_0209B158
 	lsl r0, r0, #1
 	mov r2, #0x20
@@ -2401,8 +2401,8 @@ func_0209B144: @ 0x0209B144
 data_0209B158: @ 0x0209B158
 	.word 0x021C7934
 
-	arm_func_start func_0209B15C
-func_0209B15C: @ 0x0209B15C
+	arm_func_start Chat_IsFlashing
+Chat_IsFlashing: @ 0x0209B15C
 	mov r2, #0
 	sub r1, r2, #1
 	cmp r0, r1
@@ -2432,8 +2432,8 @@ func_0209B15C: @ 0x0209B15C
 data_0209B1B4: @ 0x0209B1B4
 	.word 0x021C7934
 
-	arm_func_start func_0209B1B8
-func_0209B1B8: @ 0x0209B1B8
+	arm_func_start Chat_UpdateFlashPalettes
+Chat_UpdateFlashPalettes: @ 0x0209B1B8
 	push {r4, r5, r6, r7, r8, lr}
 	mov r5, #0
 	ldr r4, data_0209B230
@@ -2455,14 +2455,14 @@ func_0209B1B8: @ 0x0209B1B8
 	ldr r0, [r6, #8]
 	mov r2, r8
 	asr r1, r1, #0x18
-	bl func_0209CD94
+	bl ChatGfx_SetPanelLight
 	b .L_0209B220
 .L_0209B20C:
 	lsl r1, r5, #0x18
 	ldr r0, [r6, #8]
 	mov r2, r7
 	asr r1, r1, #0x18
-	bl func_0209CD94
+	bl ChatGfx_SetPanelLight
 .L_0209B220:
 	add r5, r5, #1
 	cmp r5, #4
@@ -2472,15 +2472,15 @@ func_0209B1B8: @ 0x0209B1B8
 data_0209B230: @ 0x0209B230
 	.word 0x021C7934
 
-	arm_func_start func_0209B234
-func_0209B234: @ 0x0209B234
+	arm_func_start Chat_ReceivePackets
+Chat_ReceivePackets: @ 0x0209B234
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r0, data_0209B2FC
 	ldr sb, [r0]
-	bl func_0209AB10
+	bl Chat_IsCommReady
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	bl func_0209B114
+	bl Chat_TickFlashTimers
 	ldr r6, data_0209B300
 	ldr r4, data_0209B304
 	mov sl, #0
@@ -2501,7 +2501,7 @@ func_0209B234: @ 0x0209B234
 	bl Snd_PlaySe
 	lsl r0, sl, #0x18
 	asr r0, r0, #0x18
-	bl func_0209B144
+	bl Chat_StartFlash
 	ldr r0, [r4]
 	cmp r0, #0
 	streq r7, [r4, #0x10]
@@ -2537,8 +2537,8 @@ data_0209B300: @ 0x0209B300
 data_0209B304: @ 0x0209B304
 	.word 0x021C7920
 
-	arm_func_start func_0209B308
-func_0209B308: @ 0x0209B308
+	arm_func_start ChatCanvas_Construct
+ChatCanvas_Construct: @ 0x0209B308
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -2563,12 +2563,12 @@ func_0209B308: @ 0x0209B308
 data_0209B354: @ 0x0209B354
 	.word 0x021C793C
 
-	arm_func_start func_0209B358
-func_0209B358: @ 0x0209B358
+	arm_func_start ChatCanvas_Destruct
+ChatCanvas_Destruct: @ 0x0209B358
 	bx lr
 
-	arm_func_start func_0209B35C
-func_0209B35C: @ 0x0209B35C
+	arm_func_start ChatCanvas_AddPenDown
+ChatCanvas_AddPenDown: @ 0x0209B35C
 	push {r3, lr}
 	ldrh ip, [r0, #0x14]
 	tst ip, #1
@@ -2577,11 +2577,11 @@ func_0209B35C: @ 0x0209B35C
 	and r2, r2, #0xff
 	and r3, r3, #0xff
 	str ip, [sp]
-	bl func_0209B9FC
+	bl ChatCanvas_AddPoint
 	pop {r3, pc}
 
-	arm_func_start func_0209B384
-func_0209B384: @ 0x0209B384
+	arm_func_start ChatCanvas_AddPenMove
+ChatCanvas_AddPenMove: @ 0x0209B384
 	push {r3, lr}
 	ldrh ip, [r0, #0x14]
 	tst ip, #1
@@ -2590,11 +2590,11 @@ func_0209B384: @ 0x0209B384
 	and r2, r2, #0xff
 	and r3, r3, #0xff
 	str ip, [sp]
-	bl func_0209B9FC
+	bl ChatCanvas_AddPoint
 	pop {r3, pc}
 
-	arm_func_start func_0209B3AC
-func_0209B3AC: @ 0x0209B3AC
+	arm_func_start ChatCanvas_AddPenUp
+ChatCanvas_AddPenUp: @ 0x0209B3AC
 	push {r3, lr}
 	ldrh r2, [r0, #0x14]
 	tst r2, #1
@@ -2603,27 +2603,27 @@ func_0209B3AC: @ 0x0209B3AC
 	mov ip, #2
 	mov r3, r2
 	str ip, [sp]
-	bl func_0209B9FC
+	bl ChatCanvas_AddPoint
 	pop {r3, pc}
 
-	arm_func_start func_0209B3D4
-func_0209B3D4: @ 0x0209B3D4
+	arm_func_start ChatCanvas_AddClear
+ChatCanvas_AddClear: @ 0x0209B3D4
 	push {r3, lr}
 	mov r2, #0
 	mov ip, #3
 	mov r3, r2
 	str ip, [sp]
-	bl func_0209B9FC
+	bl ChatCanvas_AddPoint
 	pop {r3, pc}
 
-	arm_func_start func_0209B3F0
-func_0209B3F0: @ 0x0209B3F0
+	arm_func_start ChatCanvas_PlotPixel
+ChatCanvas_PlotPixel: @ 0x0209B3F0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrsb r0, [r6, #0x16]
 	mov r5, r2
 	mov r4, r3
-	bl func_0209BC64
+	bl Chat_GetPanelForSlot
 	mov r1, r0
 	cmp r5, #0
 	poplt {r4, r5, r6, pc}
@@ -2636,7 +2636,7 @@ func_0209B3F0: @ 0x0209B3F0
 	mov r0, r6
 	and r2, r5, #0xff
 	and r3, r4, #0xff
-	bl func_0209B710
+	bl ChatCanvas_IsDrawable
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	ldr r2, [r6, #0x10]
@@ -2654,8 +2654,8 @@ func_0209B3F0: @ 0x0209B3F0
 	str r0, [r3, r4, lsl #2]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0209B47C
-func_0209B47C: @ 0x0209B47C
+	arm_func_start ChatCanvas_PlotBrush
+ChatCanvas_PlotBrush: @ 0x0209B47C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #4
 	ldr ip, [sp, #0x24]
@@ -2674,90 +2674,90 @@ func_0209B47C: @ 0x0209B47C
 	pop {r3, r4, r5, r6, r7, r8, pc}
 .L_0209B4BC:
 	str r4, [sp]
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 .L_0209B4CC:
 	str r4, [sp]
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	mov r0, r8
 	mov r1, r7
 	mov r3, r5
 	add r2, r6, #1
 	str r4, [sp]
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
 	add r3, r5, #1
 	str r4, [sp]
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	mov r0, r8
 	mov r1, r7
 	add r2, r6, #1
 	add r3, r5, #1
 	str r4, [sp]
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 .L_0209B524:
 	sub r2, r6, #1
 	sub r3, r5, #1
 	str r4, [sp]
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
 	sub r3, r5, #1
 	str r4, [sp]
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	mov r0, r8
 	str r4, [sp]
 	mov r1, r7
 	add r2, r6, #1
 	sub r3, r5, #1
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	str r4, [sp]
 	mov r0, r8
 	mov r1, r7
 	sub r2, r6, #1
 	mov r3, r5
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	str r4, [sp]
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	str r4, [sp]
 	mov r0, r8
 	mov r1, r7
 	add r2, r6, #1
 	mov r3, r5
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	str r4, [sp]
 	mov r0, r8
 	mov r1, r7
 	sub r2, r6, #1
 	add r3, r5, #1
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	str r4, [sp]
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
 	add r3, r5, #1
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	str r4, [sp]
 	mov r0, r8
 	mov r1, r7
 	add r2, r6, #1
 	add r3, r5, #1
-	bl func_0209B3F0
+	bl ChatCanvas_PlotPixel
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0209B5FC
-func_0209B5FC: @ 0x0209B5FC
+	arm_func_start ChatCanvas_DrawLine
+ChatCanvas_DrawLine: @ 0x0209B5FC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov r6, r2
@@ -2792,7 +2792,7 @@ func_0209B5FC: @ 0x0209B5FC
 	mov r2, r6
 	mov r3, r5
 	stm sp, {r4, fp}
-	bl func_0209B47C
+	bl ChatCanvas_PlotBrush
 	subs r7, r7, sb
 	ldrmi r0, [sp, #0x18]
 	add r6, r6, sl
@@ -2817,7 +2817,7 @@ func_0209B5FC: @ 0x0209B5FC
 	mov r2, r6
 	mov r3, r5
 	stm sp, {r4, fp}
-	bl func_0209B47C
+	bl ChatCanvas_PlotBrush
 	subs r7, r7, r8
 	ldr r0, [sp, #0x18]
 	addmi r6, r6, sl
@@ -2831,8 +2831,8 @@ func_0209B5FC: @ 0x0209B5FC
 	add sp, sp, #0x1c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0209B710
-func_0209B710: @ 0x0209B710
+	arm_func_start ChatCanvas_IsDrawable
+ChatCanvas_IsDrawable: @ 0x0209B710
 	ldr ip, data_0209B768
 	ldr r0, data_0209B76C
 	ldrb ip, [ip, r1]
@@ -2863,8 +2863,8 @@ data_0209B768: @ 0x0209B768
 data_0209B76C: @ 0x0209B76C
 	.word 0x020B9944
 
-	arm_func_start func_0209B770
-func_0209B770: @ 0x0209B770
+	arm_func_start ChatCanvas_DrawPoint
+ChatCanvas_DrawPoint: @ 0x0209B770
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r5, [r0, r1, lsl #2]
@@ -2890,7 +2890,7 @@ func_0209B770: @ 0x0209B770
 	str r2, [sp, #4]
 	ldrb r2, [ip]
 	ldrb r3, [ip, #1]
-	bl func_0209B47C
+	bl ChatCanvas_PlotBrush
 	add sp, sp, #0x10
 	pop {r3, r4, r5, pc}
 .L_0209B7DC:
@@ -2908,7 +2908,7 @@ func_0209B770: @ 0x0209B770
 	str r2, [sp, #0xc]
 	ldrb r2, [lr]
 	ldrb r3, [lr, #1]
-	bl func_0209B5FC
+	bl ChatCanvas_DrawLine
 	add sp, sp, #0x10
 	pop {r3, r4, r5, pc}
 .L_0209B820:
@@ -2917,19 +2917,19 @@ func_0209B770: @ 0x0209B770
 	str r2, [sp, #4]
 	ldrb r2, [ip]
 	ldrb r3, [ip, #1]
-	bl func_0209B47C
+	bl ChatCanvas_PlotBrush
 	add sp, sp, #0x10
 	pop {r3, r4, r5, pc}
 .L_0209B840:
 	cmp r3, #0
 	addeq sp, sp, #0x10
 	popeq {r3, r4, r5, pc}
-	bl func_0209BBD4
+	bl ChatCanvas_ClearPanel
 	add sp, sp, #0x10
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0209B858
-func_0209B858: @ 0x0209B858
+	arm_func_start ChatCanvas_FillPanel
+ChatCanvas_FillPanel: @ 0x0209B858
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sb, r1
@@ -2956,7 +2956,7 @@ func_0209B858: @ 0x0209B858
 	mov r2, r4
 	mov r3, r6
 	str r7, [sp, #4]
-	bl func_0209B47C
+	bl ChatCanvas_PlotBrush
 	add r4, r4, #1
 	cmp r4, r5
 	blt .L_0209B8A0
@@ -2976,8 +2976,8 @@ data_0209B8E8: @ 0x0209B8E8
 data_0209B8EC: @ 0x0209B8EC
 	.word 0x020B9948
 
-	arm_func_start func_0209B8F0
-func_0209B8F0: @ 0x0209B8F0
+	arm_func_start ChatCanvas_DrawNewPoints
+ChatCanvas_DrawNewPoints: @ 0x0209B8F0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -2996,7 +2996,7 @@ func_0209B8F0: @ 0x0209B8F0
 	mov r2, r5
 	mov r3, r7
 	str r6, [sp]
-	bl func_0209B770
+	bl ChatCanvas_DrawPoint
 	ldrsh r0, [r4]
 	add r5, r5, #1
 	cmp r5, r0
@@ -3009,7 +3009,7 @@ func_0209B8F0: @ 0x0209B8F0
 	mov r3, r7
 	sub r2, r5, #1
 	str r6, [sp]
-	bl func_0209B770
+	bl ChatCanvas_DrawPoint
 	b .L_0209B99C
 .L_0209B96C:
 	cmp r5, r2
@@ -3020,7 +3020,7 @@ func_0209B8F0: @ 0x0209B8F0
 	mov r2, r5
 	mov r3, r7
 	str r6, [sp]
-	bl func_0209B770
+	bl ChatCanvas_DrawPoint
 	ldrsh r0, [r4]
 	add r5, r5, #1
 	cmp r5, r0
@@ -3030,8 +3030,8 @@ func_0209B8F0: @ 0x0209B8F0
 	strh r0, [r4, #2]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0209B9A8
-func_0209B9A8: @ 0x0209B9A8
+	arm_func_start ChatCanvas_DrawAllPoints
+ChatCanvas_DrawAllPoints: @ 0x0209B9A8
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -3048,15 +3048,15 @@ func_0209B9A8: @ 0x0209B9A8
 	mov r2, r5
 	mov r3, r7
 	str r6, [sp]
-	bl func_0209B770
+	bl ChatCanvas_DrawPoint
 	ldrsh r0, [r4]
 	add r5, r5, #1
 	cmp r5, r0
 	blt .L_0209B9D0
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0209B9FC
-func_0209B9FC: @ 0x0209B9FC
+	arm_func_start ChatCanvas_AddPoint
+ChatCanvas_AddPoint: @ 0x0209B9FC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldrsb r0, [sl, #0x16]
@@ -3064,7 +3064,7 @@ func_0209B9FC: @ 0x0209B9FC
 	mov sb, r2
 	mov r8, r3
 	ldr r7, [sp, #0x28]
-	bl func_0209BC64
+	bl Chat_GetPanelForSlot
 	ldrsh r1, [r4]
 	add r2, r4, #4
 	str r0, [sp]
@@ -3114,7 +3114,7 @@ func_0209B9FC: @ 0x0209B9FC
 	mov r0, sl
 	mov r2, sb
 	mov r3, r8
-	bl func_0209B710
+	bl ChatCanvas_IsDrawable
 	cmp r0, #0
 	bne .L_0209BB64
 	cmp r7, #2
@@ -3123,7 +3123,7 @@ func_0209B9FC: @ 0x0209B9FC
 	ldrb r3, [r6, #1]
 	ldr r1, [sp]
 	mov r0, sl
-	bl func_0209B710
+	bl ChatCanvas_IsDrawable
 	cmp r0, #0
 	bne .L_0209BB64
 	ldrb r0, [r6, #2]
@@ -3138,7 +3138,7 @@ func_0209B9FC: @ 0x0209B9FC
 	ldrb r3, [r3, #1]
 	ldr r1, [sp]
 	mov r0, sl
-	bl func_0209B710
+	bl ChatCanvas_IsDrawable
 	cmp r0, #0
 	bne .L_0209BB64
 	strb sb, [r6]
@@ -3170,36 +3170,36 @@ func_0209B9FC: @ 0x0209B9FC
 	strh r1, [sl, #0x14]
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0209BBB0
-func_0209BBB0: @ 0x0209BBB0
+	arm_func_start ChatCanvas_DrawStrokes
+ChatCanvas_DrawStrokes: @ 0x0209BBB0
 	push {r3, lr}
 	cmp r2, #0
 	add r2, r1, #7
 	mov r3, #1
 	bne .L_0209BBCC
-	bl func_0209B8F0
+	bl ChatCanvas_DrawNewPoints
 	pop {r3, pc}
 .L_0209BBCC:
-	bl func_0209B9A8
+	bl ChatCanvas_DrawAllPoints
 	pop {r3, pc}
 
-	arm_func_start func_0209BBD4
-func_0209BBD4: @ 0x0209BBD4
+	arm_func_start ChatCanvas_ClearPanel
+ChatCanvas_ClearPanel: @ 0x0209BBD4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
 	mov r2, #0
 	mov r3, #1
-	bl func_0209B858
+	bl ChatCanvas_FillPanel
 	ldr r0, [r5, r4, lsl #2]
-	bl func_0209BC04
+	bl ChatStroke_Clear
 	ldrh r0, [r5, #0x14]
 	bic r0, r0, #1
 	strh r0, [r5, #0x14]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0209BC04
-func_0209BC04: @ 0x0209BC04
+	arm_func_start ChatStroke_Clear
+ChatStroke_Clear: @ 0x0209BC04
 	mov r3, #0
 	add ip, r0, #4
 	mov r2, r3
@@ -3215,14 +3215,14 @@ func_0209BC04: @ 0x0209BC04
 	strh r2, [r0]
 	bx lr
 
-	arm_func_start func_0209BC38
-func_0209BC38: @ 0x0209BC38
+	arm_func_start Chat_ClearAllStrokes
+Chat_ClearAllStrokes: @ 0x0209BC38
 	push {r3, r4, r5, lr}
 	ldr r5, data_0209BC60
 	mov r4, #0
 .L_0209BC44:
 	mov r0, r5
-	bl func_0209BC04
+	bl ChatStroke_Clear
 	add r4, r4, #1
 	cmp r4, #4
 	add r5, r5, #0x304
@@ -3232,13 +3232,13 @@ func_0209BC38: @ 0x0209BC38
 data_0209BC60: @ 0x0209BC60
 	.word 0x021C793C
 
-	arm_func_start func_0209BC64
-func_0209BC64: @ 0x0209BC64
+	arm_func_start Chat_GetPanelForSlot
+Chat_GetPanelForSlot: @ 0x0209BC64
 	mov r0, r1
 	bx lr
 
-	arm_func_start func_0209BC6C
-func_0209BC6C: @ 0x0209BC6C
+	arm_func_start ChatGfx_Construct
+ChatGfx_Construct: @ 0x0209BC6C
 	push {r3, r4, r5, lr}
 	ldr r2, data_0209BCBC
 	mov r5, r0
@@ -3264,12 +3264,12 @@ func_0209BC6C: @ 0x0209BC6C
 data_0209BCBC: @ 0x0209BCBC
 	.word 0x020C35A8
 
-	arm_func_start func_0209BCC0
-func_0209BCC0: @ 0x0209BCC0
+	arm_func_start ChatGfx_Destruct
+ChatGfx_Destruct: @ 0x0209BCC0
 	bx lr
 
-	arm_func_start func_0209BCC4
-func_0209BCC4: @ 0x0209BCC4
+	arm_func_start ChatGfx_LoadOpenButton
+ChatGfx_LoadOpenButton: @ 0x0209BCC4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, data_0209BDB0
@@ -3341,8 +3341,8 @@ data_0209BDB4: @ 0x0209BDB4
 data_0209BDB8: @ 0x0209BDB8
 	.word 0x020B994C
 
-	arm_func_start func_0209BDBC
-func_0209BDBC: @ 0x0209BDBC
+	arm_func_start ChatGfx_DrawOpenButton
+ChatGfx_DrawOpenButton: @ 0x0209BDBC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	mov r4, r1
@@ -3403,7 +3403,7 @@ func_0209BDBC: @ 0x0209BDBC
 	mov r0, r5
 	add r1, r5, #0xac
 	asr r3, r3, #0xc
-	bl func_0209C600
+	bl ChatGfx_DrawSprite
 	b .L_0209BF4C
 .L_0209BEA0:
 	ldr r0, data_0209BF6C
@@ -3431,7 +3431,7 @@ func_0209BDBC: @ 0x0209BDBC
 	mov r0, r5
 	mov r3, r6
 	add r1, r5, #0xac
-	bl func_0209C600
+	bl ChatGfx_DrawSprite
 	b .L_0209BF4C
 .L_0209BF04:
 	ldr r0, data_0209BF6C
@@ -3461,14 +3461,14 @@ func_0209BDBC: @ 0x0209BDBC
 	mov r0, r5
 	ldm r1, {r2, r3}
 	add r1, r5, #0x74
-	bl func_0209C600
+	bl ChatGfx_DrawSprite
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0209BF6C
 data_0209BF6C: @ 0x0209BF6C
 	.word 0x020B994C
 
-	arm_func_start func_0209BF70
-func_0209BF70: @ 0x0209BF70
+	arm_func_start ChatGfx_FreeOpenButtonKnce
+ChatGfx_FreeOpenButtonKnce: @ 0x0209BF70
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x54]
@@ -3479,8 +3479,8 @@ func_0209BF70: @ 0x0209BF70
 	str r0, [r4, #0x54]
 	pop {r4, pc}
 
-	arm_func_start func_0209BF94
-func_0209BF94: @ 0x0209BF94
+	arm_func_start ChatGfx_SetupSubBgs
+ChatGfx_SetupSubBgs: @ 0x0209BF94
 	ldr r0, data_0209BFF8
 	mov r2, #0
 	ldr r1, [r0]
@@ -3510,8 +3510,8 @@ func_0209BF94: @ 0x0209BF94
 data_0209BFF8: @ 0x0209BFF8
 	.word 0x04001000
 
-	arm_func_start func_0209BFFC
-func_0209BFFC: @ 0x0209BFFC
+	arm_func_start ChatGfx_LoadFiles
+ChatGfx_LoadFiles: @ 0x0209BFFC
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x40
 	mov r4, r0
@@ -3614,8 +3614,8 @@ data_0209C12C: @ 0x0209C12C
 data_0209C130: @ 0x0209C130
 	.word 0x020C3588
 
-	arm_func_start func_0209C134
-func_0209C134: @ 0x0209C134
+	arm_func_start ChatGfx_SaveSubBg0Chars
+ChatGfx_SaveSubBg0Chars: @ 0x0209C134
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	bl G2S_GetBG0CharPtr
@@ -3629,8 +3629,8 @@ func_0209C134: @ 0x0209C134
 	bl MI_CpuCopy8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0209C164
-func_0209C164: @ 0x0209C164
+	arm_func_start ChatGfx_RestoreSubBg0Chars
+ChatGfx_RestoreSubBg0Chars: @ 0x0209C164
 	push {r4, lr}
 	mov r4, r0
 	bl G2S_GetBG0CharPtr
@@ -3646,8 +3646,8 @@ func_0209C164: @ 0x0209C164
 	str r0, [r4, #0x168]
 	pop {r4, pc}
 
-	arm_func_start func_0209C19C
-func_0209C19C: @ 0x0209C19C
+	arm_func_start ChatGfx_Init
+ChatGfx_Init: @ 0x0209C19C
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	mov sl, r0
@@ -3679,7 +3679,7 @@ func_0209C19C: @ 0x0209C19C
 	mov r1, #0
 	bl GXS_LoadBG0Char
 	mov r0, sl
-	bl func_0209C3FC
+	bl ChatGfx_BuildPanelMaps
 	mov r0, sl
 	bl SpriteMark_Init
 	mov r0, sl
@@ -3766,7 +3766,7 @@ func_0209C19C: @ 0x0209C19C
 	ldr r1, [sp, #8]
 	mov r0, sl
 	mov r2, #1
-	bl func_0209C4E0
+	bl ChatGfx_UpdateNameTexts
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
 	mov r0, #0x54
@@ -3780,7 +3780,7 @@ func_0209C19C: @ 0x0209C19C
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_0209C3A8:
 	str r0, [sl, #0xe4]
 	b .L_0209C3E0
@@ -3795,7 +3795,7 @@ func_0209C19C: @ 0x0209C19C
 	mov r2, #0
 	mov r3, #0x78000
 	str r4, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_0209C3DC:
 	str r0, [sl, #0xe4]
 .L_0209C3E0:
@@ -3813,8 +3813,8 @@ data_0209C3F4: @ 0x0209C3F4
 data_0209C3F8: @ 0x0209C3F8
 	.word 0x020C359C
 
-	arm_func_start func_0209C3FC
-func_0209C3FC: @ 0x0209C3FC
+	arm_func_start ChatGfx_BuildPanelMaps
+ChatGfx_BuildPanelMaps: @ 0x0209C3FC
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x20
 	ldr r1, data_0209C4D8
@@ -3834,13 +3834,13 @@ func_0209C3FC: @ 0x0209C3FC
 .L_0209C43C:
 	mov r0, sl
 	and r1, sb, #0xff
-	bl func_0209CD04
+	bl ChatGfx_IsMemberPresent
 	cmp r0, #0
 	ldrsb r0, [r4, #0x74]
 	lsl r1, sb, #0x18
 	bne .L_0209C490
 	asr r1, r1, #0x18
-	bl func_0209BC64
+	bl Chat_GetPanelForSlot
 	mov r2, r0
 	add r0, sl, sb, lsl #2
 	ldr ip, [r8, r2, lsl #2]
@@ -3855,7 +3855,7 @@ func_0209C3FC: @ 0x0209C3FC
 	b .L_0209C4C4
 .L_0209C490:
 	asr r1, r1, #0x18
-	bl func_0209BC64
+	bl Chat_GetPanelForSlot
 	mov r2, r0
 	add r0, sl, sb, lsl #2
 	ldr ip, [r8, r2, lsl #2]
@@ -3880,8 +3880,8 @@ data_0209C4D8: @ 0x0209C4D8
 data_0209C4DC: @ 0x0209C4DC
 	.word 0x020B996C
 
-	arm_func_start func_0209C4E0
-func_0209C4E0: @ 0x0209C4E0
+	arm_func_start ChatGfx_UpdateNameTexts
+ChatGfx_UpdateNameTexts: @ 0x0209C4E0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov sl, r0
@@ -3898,7 +3898,7 @@ func_0209C4E0: @ 0x0209C4E0
 .L_0209C514:
 	mov r0, sl
 	and r1, r6, #0xff
-	bl func_0209CD04
+	bl ChatGfx_IsMemberPresent
 	cmp r0, #0
 	beq .L_0209C544
 	lsl r0, r6, #0x18
@@ -3937,7 +3937,7 @@ func_0209C4E0: @ 0x0209C4E0
 	ldrsb r0, [fp, #0x74]
 	lsl r1, r6, #0x18
 	asr r1, r1, #0x18
-	bl func_0209BC64
+	bl Chat_GetPanelForSlot
 	mov r1, #0x14
 	mla r0, r1, r0, r4
 	mov r1, r5
@@ -3970,8 +3970,8 @@ data_0209C5F8: @ 0x0209C5F8
 data_0209C5FC: @ 0x0209C5FC
 	.word 0x020C359E
 
-	arm_func_start func_0209C600
-func_0209C600: @ 0x0209C600
+	arm_func_start ChatGfx_DrawSprite
+ChatGfx_DrawSprite: @ 0x0209C600
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r1
 	mov r4, r3
@@ -4018,8 +4018,8 @@ func_0209C600: @ 0x0209C600
 	bl Sprite_AddToDrawList
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0209C6A4
-func_0209C6A4: @ 0x0209C6A4
+	arm_func_start ChatGfx_DrawSpriteScaled
+ChatGfx_DrawSpriteScaled: @ 0x0209C6A4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x10
 	mov r5, r2
@@ -4064,7 +4064,7 @@ func_0209C6A4: @ 0x0209C6A4
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_0209C600
+	bl ChatGfx_DrawSprite
 	add r2, sp, #0
 	mov r0, #2
 	mov r1, #0
@@ -4075,8 +4075,8 @@ func_0209C6A4: @ 0x0209C6A4
 data_0209C768: @ 0x0209C768
 	.word 0x0000019A
 
-	arm_func_start func_0209C76C
-func_0209C76C: @ 0x0209C76C
+	arm_func_start ChatGfx_DrawBoardCursor
+ChatGfx_DrawBoardCursor: @ 0x0209C76C
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x20
 	ldr r4, data_0209C7E0
@@ -4103,7 +4103,7 @@ func_0209C76C: @ 0x0209C76C
 	mov r1, r6
 	add r2, r5, r2
 	add r3, r4, r3
-	bl func_0209C600
+	bl ChatGfx_DrawSprite
 	add sp, sp, #0x20
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global data_0209C7E0
@@ -4116,8 +4116,8 @@ data_0209C7E4: @ 0x0209C7E4
 data_0209C7E8: @ 0x0209C7E8
 	.word 0x020B998C
 
-	arm_func_start func_0209C7EC
-func_0209C7EC: @ 0x0209C7EC
+	arm_func_start ChatGfx_DrawNameTexts
+ChatGfx_DrawNameTexts: @ 0x0209C7EC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	ldr r3, data_0209C8D0
@@ -4187,8 +4187,8 @@ data_0209C8D0: @ 0x0209C8D0
 data_0209C8D4: @ 0x0209C8D4
 	.word 0x020B99AC
 
-	arm_func_start func_0209C8D8
-func_0209C8D8: @ 0x0209C8D8
+	arm_func_start ChatGfx_CalcGaugeScale
+ChatGfx_CalcGaugeScale: @ 0x0209C8D8
 	push {r4, lr}
 	mov r4, r1
 	mov r0, #0x2000
@@ -4217,8 +4217,8 @@ func_0209C8D8: @ 0x0209C8D8
 	orr r0, r0, r1, lsl #20
 	pop {r4, pc}
 
-	arm_func_start func_0209C93C
-func_0209C93C: @ 0x0209C93C
+	arm_func_start ChatGfx_BuildCanvasScreen
+ChatGfx_BuildCanvasScreen: @ 0x0209C93C
 	push {r4, r5, r6, lr}
 	ldr r0, data_0209C9B8
 	add r3, r2, r3, lsl #12
@@ -4260,18 +4260,18 @@ data_0209C9B8: @ 0x0209C9B8
 data_0209C9BC: @ 0x0209C9BC
 	.word 0x020B9940
 
-	arm_func_start func_0209C9C0
-func_0209C9C0: @ 0x0209C9C0
+	arm_func_start ChatGfx_NoteMembersChanged
+ChatGfx_NoteMembersChanged: @ 0x0209C9C0
 	push {r4, lr}
 	mov r4, r0
-	bl func_0209CD5C
+	bl ChatGfx_HaveMembersChanged
 	cmp r0, #0
 	movne r0, #1
 	strbne r0, [r4, #0x175]
 	pop {r4, pc}
 
-	arm_func_start func_0209C9DC
-func_0209C9DC: @ 0x0209C9DC
+	arm_func_start ChatGfx_DrawScreen
+ChatGfx_DrawScreen: @ 0x0209C9DC
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	ldr r4, data_0209CB00
@@ -4309,21 +4309,21 @@ func_0209C9DC: @ 0x0209C9DC
 	ldrb r3, [r0]
 	ldr r1, data_0209CB1C
 	mov r0, r4
-	bl func_0209C93C
+	bl ChatGfx_BuildCanvasScreen
 	mov r0, r4
-	bl func_0209CD5C
+	bl ChatGfx_HaveMembersChanged
 	cmp r0, #0
 	beq .L_0209CA84
 	mov r0, r4
-	bl func_0209C3FC
+	bl ChatGfx_BuildPanelMaps
 .L_0209CA84:
 	ldr r1, [sp, #0x20]
 	mov r0, r4
 	mov r2, #0
-	bl func_0209C4E0
+	bl ChatGfx_UpdateNameTexts
 	mov r0, r4
 	mov r1, r5
-	bl func_0209C8D8
+	bl ChatGfx_CalcGaugeScale
 	str r0, [sp]
 	mov r0, #0x1000
 	str r0, [sp, #4]
@@ -4331,7 +4331,7 @@ func_0209C9DC: @ 0x0209C9DC
 	mov r0, r4
 	mov r2, #0x42
 	mov r3, #0xab
-	bl func_0209C6A4
+	bl ChatGfx_DrawSpriteScaled
 	ldr r0, [sp, #0x20]
 	cmp r0, #0
 	beq .L_0209CAE0
@@ -4339,14 +4339,14 @@ func_0209C9DC: @ 0x0209C9DC
 	ldr r1, [r4, #0x70]
 	mov r0, r4
 	mov r3, r2
-	bl func_0209C76C
+	bl ChatGfx_DrawBoardCursor
 .L_0209CAE0:
 	mov r1, #0
 	mov r0, r4
 	mov r2, r1
-	bl func_0209C7EC
+	bl ChatGfx_DrawNameTexts
 	ldr r0, [r4, #0xe4]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_0209CB00
@@ -4374,8 +4374,8 @@ data_0209CB18: @ 0x0209CB18
 data_0209CB1C: @ 0x0209CB1C
 	.word 0x021A5140
 
-	arm_func_start func_0209CB20
-func_0209CB20: @ 0x0209CB20
+	arm_func_start ChatGfx_LoadSubBgScreens
+ChatGfx_LoadSubBgScreens: @ 0x0209CB20
 	push {r3, lr}
 	ldr r0, data_0209CB8C
 	mov r1, #0x4000
@@ -4422,8 +4422,8 @@ data_0209CB9C: @ 0x0209CB9C
 data_0209CBA0: @ 0x0209CBA0
 	.word 0x021A5140
 
-	arm_func_start func_0209CBA4
-func_0209CBA4: @ 0x0209CBA4
+	arm_func_start ChatGfx_Free
+ChatGfx_Free: @ 0x0209CBA4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	bl SpriteMark_Pop
@@ -4431,7 +4431,7 @@ func_0209CBA4: @ 0x0209CBA4
 	cmp r4, #0
 	beq .L_0209CBCC
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_0209CBCC:
@@ -4522,20 +4522,20 @@ func_0209CBA4: @ 0x0209CBA4
 	str r0, [r5, #0x50]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0209CCF8
-func_0209CCF8: @ 0x0209CCF8
+	arm_func_start ChatGfx_SetMemberPresent
+ChatGfx_SetMemberPresent: @ 0x0209CCF8
 	add r0, r0, r1
 	strb r2, [r0, #0x160]
 	bx lr
 
-	arm_func_start func_0209CD04
-func_0209CD04: @ 0x0209CD04
+	arm_func_start ChatGfx_IsMemberPresent
+ChatGfx_IsMemberPresent: @ 0x0209CD04
 	add r0, r0, r1
 	ldrb r0, [r0, #0x160]
 	bx lr
 
-	arm_func_start func_0209CD10
-func_0209CD10: @ 0x0209CD10
+	arm_func_start ChatGfx_SaveMemberFlags
+ChatGfx_SaveMemberFlags: @ 0x0209CD10
 	mov r3, #0
 .L_0209CD14:
 	add r2, r0, r3
@@ -4546,8 +4546,8 @@ func_0209CD10: @ 0x0209CD10
 	blt .L_0209CD14
 	bx lr
 
-	arm_func_start func_0209CD30
-func_0209CD30: @ 0x0209CD30
+	arm_func_start ChatGfx_CountMembers
+ChatGfx_CountMembers: @ 0x0209CD30
 	mov r2, #0
 	mov r3, r2
 .L_0209CD38:
@@ -4561,8 +4561,8 @@ func_0209CD30: @ 0x0209CD30
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_0209CD5C
-func_0209CD5C: @ 0x0209CD5C
+	arm_func_start ChatGfx_HaveMembersChanged
+ChatGfx_HaveMembersChanged: @ 0x0209CD5C
 	push {r3, lr}
 	mov ip, #0
 	mov lr, ip
@@ -4579,8 +4579,8 @@ func_0209CD5C: @ 0x0209CD5C
 	mov r0, ip
 	pop {r3, pc}
 
-	arm_func_start func_0209CD94
-func_0209CD94: @ 0x0209CD94
+	arm_func_start ChatGfx_SetPanelLight
+ChatGfx_SetPanelLight: @ 0x0209CD94
 	push {r3, r4, r5, lr}
 	sub sp, sp, #8
 	mov r4, r1
@@ -4628,8 +4628,8 @@ func_0209CD94: @ 0x0209CD94
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0209CE44
-func_0209CE44: @ 0x0209CE44
+	arm_func_start ChatGfx_VtNop
+ChatGfx_VtNop: @ 0x0209CE44
 	bx lr
 
 	arm_func_start WcmCountBits

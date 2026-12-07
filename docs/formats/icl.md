@@ -57,7 +57,7 @@ four helpers that take `(src, offset, size)`:
 | `GXS_LoadOBJPltt` | sub OBJ palette |
 
 They copy with the CPU when `size` is 0x1C or less, else with DMA
-(`MI_DmaCopy16`). The chat (`func_0209C19C`) and the shop
+(`MI_DmaCopy16`). The chat (`ChatGfx_Init`) and the shop
 (`Gfx_LoadObjPaletteFile`) use them too. `MainBg_LoadPalettes` copies `sys_bg.icl` to main BG and
 `sys_m_obj.icl` to main OBJ; `SubBg_Setup` copies `sys_bg.icl` to sub
 BG and `sys_s_obj.icl` to sub OBJ.

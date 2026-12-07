@@ -990,7 +990,7 @@ NitroMain: @ 0x02000C30
 	mov r1, r7
 	bl Touch_Update
 .L_02000DE4:
-	bl func_0209B234
+	bl Chat_ReceivePackets
 	bl Scene_Run
 	bl Snd_Main
 	mov r0, fp

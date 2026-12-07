@@ -71,7 +71,7 @@ runtime-colours ov00 bg_main  13-15 0-15
 #   sceneOptMenu_initGraphics  a whole 0x200-byte palette built from ov03's own
 #                       loader (DWCi_ARClReadEx), slots 6-7 copied over 2-3
 #                       on one branch, to main BG with GX_LoadBGPltt
-#   func_0209CD94       chat: colours 13-15 of BG slot r1 from chat_bg.icl or
+#   ChatGfx_SetPanelLight       chat: colours 13-15 of BG slot r1 from chat_bg.icl or
 #                       chat_bg_light.icl (picked at run time) to sub BG
 runtime-colours ov01 bg_sub   13-15 0-15
 runtime-colours ov01 obj_main 3-3  0-9

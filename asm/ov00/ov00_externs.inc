@@ -1028,30 +1028,30 @@
 	.type NNS_GfdGetFrmPlttVramState, %function
 	.set NNS_GfdSetFrmPlttVramState, 0x02066BD0
 	.type NNS_GfdSetFrmPlttVramState, %function
-	.set func_0209A220, 0x0209A220
-	.type func_0209A220, %function
-	.set func_0209A264, 0x0209A264
-	.type func_0209A264, %function
-	.set func_0209A3EC, 0x0209A3EC
-	.type func_0209A3EC, %function
-	.set func_020AE9C4, 0x020AE9C4
-	.type func_020AE9C4, %function
-	.set func_020AEA28, 0x020AEA28
-	.type func_020AEA28, %function
-	.set func_020AEAEC, 0x020AEAEC
-	.type func_020AEAEC, %function
-	.set func_020AEB88, 0x020AEB88
-	.type func_020AEB88, %function
+	.set Chat_Create, 0x0209A220
+	.type Chat_Create, %function
+	.set Chat_Destroy, 0x0209A264
+	.type Chat_Destroy, %function
+	.set Chat_SetSubScreenCallbacks, 0x0209A3EC
+	.type Chat_SetSubScreenCallbacks, %function
+	.set Stock_PreviewBuy, 0x020AE9C4
+	.type Stock_PreviewBuy, %function
+	.set Stock_PreviewSell, 0x020AEA28
+	.type Stock_PreviewSell, %function
+	.set District_CalcShareholderAmount, 0x020AEAEC
+	.type District_CalcShareholderAmount, %function
+	.set District_CalcPriceWithAddedValue, 0x020AEB88
+	.type District_CalcPriceWithAddedValue, %function
 	.set District_ApplyNetTrades, 0x020AEC00
 	.type District_ApplyNetTrades, %function
 	.set District_RecalcPrice, 0x020AEC68
 	.type District_RecalcPrice, %function
 	.set District_CountSquaresOwnedBy, 0x020AEE28
 	.type District_CountSquaresOwnedBy, %function
-	.set func_020AF0C4, 0x020AF0C4
-	.type func_020AF0C4, %function
-	.set func_020AF0E4, 0x020AF0E4
-	.type func_020AF0E4, %function
+	.set District_GetSquare, 0x020AF0C4
+	.type District_GetSquare, %function
+	.set District_GetSoleOwner, 0x020AF0E4
+	.type District_GetSoleOwner, %function
 	.set ext_arm_02251120, 0x02251120
 	.type ext_arm_02251120, %function
 	.set ext_arm_02253EB0, 0x02253EB0

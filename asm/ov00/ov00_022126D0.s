@@ -3768,7 +3768,7 @@ AiShared_UpdateDistrict: @ 0x02215830
 .L_022158B8:
 	mov r0, r7
 	mov r1, sb
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r6, r0
 	ldrb r2, [r6, #0xc]
 	add r1, sl, sb, lsl #2

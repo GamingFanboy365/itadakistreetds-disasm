@@ -71,7 +71,7 @@ Result_LoadSubBgGfx: @ 0x021DAB10
 	mov r2, #1
 	mov r3, #0x78000
 	str ip, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021DAC14:
 	ldr r1, ov02_data_021DAC88
 	str r0, [r1, #0xacc]
@@ -89,7 +89,7 @@ Result_LoadSubBgGfx: @ 0x021DAB10
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021DAC54:
 	ldr r1, ov02_data_021DAC88
 	str r0, [r1, #0xacc]
@@ -2648,11 +2648,11 @@ Result_DrawSub: @ 0x021DCB74
 	bhi .L_021DCDF0
 	ldr r0, ov02_data_021DDB30
 	ldr r0, [r0, #0xacc]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_021DCDF0:
 	ldr r0, ov02_data_021DDB4C
 	ldr r0, [r0, #0x170]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -2843,11 +2843,11 @@ Result_DrawSub: @ 0x021DCB74
 	bhi .L_021DD0BC
 	ldr r0, ov02_data_021DDB30
 	ldr r0, [r0, #0xacc]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_021DD0BC:
 	ldr r0, ov02_data_021DDB4C
 	ldr r0, [r0, #0x170]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3059,11 +3059,11 @@ Result_DrawSub: @ 0x021DCB74
 	bhi .L_021DD3DC
 	ldr r0, ov02_data_021DDB30
 	ldr r0, [r0, #0xacc]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_021DD3DC:
 	ldr r0, ov02_data_021DDB4C
 	ldr r0, [r0, #0x170]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3313,11 +3313,11 @@ Result_DrawSub: @ 0x021DCB74
 	bhi .L_021DD780
 	ldr r0, ov02_data_021DDB30
 	ldr r0, [r0, #0xacc]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_021DD780:
 	ldr r0, ov02_data_021DDB4C
 	ldr r0, [r0, #0x170]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3739,11 +3739,11 @@ ov02_data_021DDB70: @ 0x021DDB70
 	bhi .L_021DDD2C
 	ldr r0, ov02_data_021DDB30
 	ldr r0, [r0, #0xacc]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_021DDD2C:
 	ldr r0, ov02_data_021DDB4C
 	ldr r0, [r0, #0x170]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -3765,11 +3765,11 @@ ov02_data_021DDB70: @ 0x021DDB70
 	bhi .L_021DDD8C
 	ldr r0, ov02_data_021DDB30
 	ldr r0, [r0, #0xacc]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_021DDD8C:
 	ldr r0, ov02_data_021DDB4C
 	ldr r0, [r0, #0x170]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -4044,7 +4044,7 @@ Result_FreeSubGfx: @ 0x021DE074
 	cmp r4, #0
 	popeq {r4, pc}
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 	pop {r4, pc}
@@ -9437,7 +9437,7 @@ SceneDownload_Exit: @ 0x021E2540
 	cmp r4, #0
 	beq .L_021E25A4
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021E25A4:

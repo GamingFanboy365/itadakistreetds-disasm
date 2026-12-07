@@ -9165,10 +9165,10 @@ func_0202FBF4: @ 0x0202FBF4
 	bx lr
 	.global data_0202FC0C
 data_0202FC0C: @ 0x0202FC0C
-	.word func_020AF13C
+	.word VBlankCounters_StaticInit
 	.global data_0202FC10
 data_0202FC10: @ 0x0202FC10
-	.word func_020AF13C
+	.word VBlankCounters_StaticInit
 
 	arm_func_start func_0202FC14
 func_0202FC14: @ 0x0202FC14

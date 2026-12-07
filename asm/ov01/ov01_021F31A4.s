@@ -2794,7 +2794,7 @@ Park_DrawState40: @ 0x021F5438
 .L_021F55D8:
 	ldr r0, ov01_data_021F55EC
 	ldr r0, [r0, #0x594]
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_021F55E4:
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
@@ -4646,7 +4646,7 @@ SceneMapSelect_Update: @ 0x021F6578
 .L_021F6DC4:
 	ldr r0, ov01_data_021F6E20
 	ldr r0, [r0, #0x100]
-	bl func_0209A3F8
+	bl Chat_Update
 	bl MapSelect_DrawMain
 	ldr r0, ov01_data_021F6E2C
 	ldr r0, [r0]
@@ -4736,7 +4736,7 @@ SceneMapSelect_Callback8: @ 0x021F6E54
 .L_021F6E7C:
 	ldr r0, ov01_data_021F6E90
 	ldr r0, [r0, #0x100]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	pop {r3, pc}
 	.global ov01_data_021F6E8C
 ov01_data_021F6E8C: @ 0x021F6E8C
@@ -4755,7 +4755,7 @@ SceneMapSelect_Exit: @ 0x021F6E94
 	bne .L_021F6EB0
 	bl SceneMapSelect_FreeSubGfx
 .L_021F6EB0:
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov01_data_021F6F14
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5242,12 +5242,12 @@ SceneMapSelect_SetupGfx: @ 0x021F7444
 	bl SceneMapSelect_LoadMainGfx
 	bl SceneMapSelect_LoadSubGfx
 	mov r0, #5
-	bl func_0209A220
+	bl Chat_Create
 	ldr r2, ov01_data_021F7514
 	ldr r1, ov01_data_021F7518
 	str r0, [r2, #0x100]
 	ldr r2, ov01_data_021F751C
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	pop {r3, pc}
 	.global ov01_data_021F7508
 ov01_data_021F7508: @ 0x021F7508
@@ -6185,7 +6185,7 @@ SceneMapSelect_LoadSubGfx: @ 0x021F8004
 	mov r2, #1
 	mov r3, #0x78000
 	str ip, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021F81E4:
 	ldr r1, ov01_data_021F82AC
 	str r0, [r1, #0xf0]
@@ -6203,7 +6203,7 @@ SceneMapSelect_LoadSubGfx: @ 0x021F8004
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021F8224:
 	ldr r1, ov01_data_021F82AC
 	str r0, [r1, #0xf0]
@@ -7489,10 +7489,10 @@ MapSelect_DrawSub: @ 0x021F9294
 	ble .L_021F931C
 	ldr r0, ov01_data_021F9324
 	ldr r0, [r0, #0xf0]
-	bl func_020AE474
+	bl LinkIcon_Draw
 	ldr r0, ov01_data_021F9324
 	ldr r0, [r0, #0x100]
-	bl func_0209A79C
+	bl Chat_Draw
 .L_021F931C:
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
@@ -7530,7 +7530,7 @@ MapSelect_DrawSubReleased: @ 0x021F9340
 	bl Sprite_BeginDrawLists
 	ldr r0, ov01_data_021F9378
 	ldr r0, [r0, #0x100]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov01_data_021F9374
@@ -7797,7 +7797,7 @@ SceneMapSelect_FreeSubGfx: @ 0x021F9630
 	cmp r4, #0
 	beq .L_021F9694
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_021F9694:
@@ -10166,7 +10166,7 @@ ov01_data_021FB40C: @ 0x021FB40C
 	bl TaskList_Update
 	ldr r0, ov01_data_021FB3AC
 	ldr r0, [r0, #0x1bc]
-	bl func_0209A3F8
+	bl Chat_Update
 	ldr r0, ov01_data_021FB3BC
 	ldrsh r0, [r0, #0xa8]
 	cmp r0, #7

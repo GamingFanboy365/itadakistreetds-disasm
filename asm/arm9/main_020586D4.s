@@ -3728,7 +3728,7 @@ SceneCommError_ResetCharaAndSound: @ 0x0205B5B0
 	ldr r0, data_0205B5CC
 	mov r1, #0
 	bl GameData_CopyProfileToChara
-	bl func_0209A1F4
+	bl Chat_ResetGlobals
 	bl Snd_StopAll
 	pop {r3, pc}
 	.global data_0205B5CC

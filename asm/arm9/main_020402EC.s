@@ -1061,7 +1061,7 @@ StockPriceFx_Init: @ 0x02040F00
 .L_02040FF0:
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #0x14]
-	bl func_020AF0C4
+	bl District_GetSquare
 	ldrsh r1, [r0, #0x10]
 	mov r2, #0
 	ldrsh r0, [r0, #0x12]
@@ -3228,7 +3228,7 @@ DistrictFx_Init: @ 0x02042A74
 	ldr r0, [r5, #0x14]
 	mov r1, #0
 	mov r2, #0x40
-	bl func_020AEF88
+	bl District_SetSquareFlags
 	ldr r0, [r5, #0x18]
 	cmp r0, #0
 	mov r0, #0x180
@@ -3269,7 +3269,7 @@ DistrictFx_Destruct: @ 0x02042AF0
 	ldr r0, [r4, #0x14]
 	mov r1, #0x40
 	mov r2, #0
-	bl func_020AEF88
+	bl District_SetSquareFlags
 .L_02042B1C:
 	mov r0, r4
 	pop {r4, pc}
@@ -3289,7 +3289,7 @@ DistrictFx_Delete: @ 0x02042B28
 	ldr r0, [r4, #0x14]
 	mov r1, #0x40
 	mov r2, #0
-	bl func_020AEF88
+	bl District_SetSquareFlags
 .L_02042B54:
 	mov r0, r4
 	bl Mem_FreeThunk

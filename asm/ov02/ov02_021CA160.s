@@ -1688,7 +1688,7 @@ SceneResult_Update: @ 0x021CB67C
 	bl Result_PollCommMessages
 	ldr r0, ov02_data_021CB734
 	ldr r0, [r0, #0x170]
-	bl func_0209A3F8
+	bl Chat_Update
 	bl Result_UpdateState
 	bl Result_Draw
 	ldr r0, ov02_data_021CB738
@@ -1740,7 +1740,7 @@ SceneResult_Callback8: @ 0x021CB740
 .L_021CB768:
 	ldr r0, ov02_data_021CB77C
 	ldr r0, [r0, #0x170]
-	bl func_0209A8A8
+	bl Chat_Callback8
 	pop {r3, pc}
 	.global ov02_data_021CB778
 ov02_data_021CB778: @ 0x021CB778
@@ -1762,7 +1762,7 @@ SceneResult_Exit: @ 0x021CB780
 	ldr r0, ov02_data_021CB82C
 	ldr r1, ov02_data_021CB830
 	bl BoardMap_Free
-	bl func_0209A264
+	bl Chat_Destroy
 	ldr r0, ov02_data_021CB834
 	ldr r0, [r0, #0x148]
 	cmp r0, #0
@@ -1770,7 +1770,7 @@ SceneResult_Exit: @ 0x021CB780
 	ldr r0, ov02_data_021CB838
 	mov r1, #0
 	bl GameData_CopyProfileToChara
-	bl func_0209A1F4
+	bl Chat_ResetGlobals
 .L_021CB7CC:
 	ldr r0, ov02_data_021CB83C
 	ldr r0, [r0]
@@ -2134,7 +2134,7 @@ Result_Draw: @ 0x021CBBA8
 	bl Sprite_BeginDrawLists
 	ldr r0, ov02_data_021CBC00
 	ldr r0, [r0, #0x170]
-	bl func_0209A79C
+	bl Chat_Draw
 	bl Sprite_WriteOamAllLists
 	pop {r3, pc}
 	.global ov02_data_021CBBF8
@@ -2342,12 +2342,12 @@ SceneResult_SetupGfx: @ 0x021CBDF4
 	bl SceneResult_LoadMainGfx
 	bl SceneResult_LoadSubGfx
 	mov r0, #8
-	bl func_0209A220
+	bl Chat_Create
 	ldr r2, ov02_data_021CBEB4
 	ldr r1, ov02_data_021CBEB8
 	str r0, [r2, #0x170]
 	ldr r2, ov02_data_021CBEBC
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	pop {r3, pc}
 	.global ov02_data_021CBEAC
 ov02_data_021CBEAC: @ 0x021CBEAC
@@ -2816,7 +2816,7 @@ SceneResult_LoadSubGfx: @ 0x021CC3DC
 	mov r2, #1
 	mov r3, #0x78000
 	str r4, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021CC4FC:
 	ldr r1, ov02_data_021CC94C
 	str r0, [r1, #0xacc]
@@ -2834,7 +2834,7 @@ SceneResult_LoadSubGfx: @ 0x021CC3DC
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_021CC53C:
 	ldr r1, ov02_data_021CC94C
 	str r0, [r1, #0xacc]

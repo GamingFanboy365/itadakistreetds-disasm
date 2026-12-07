@@ -550,7 +550,7 @@ SceneCasino1_Init: @ 0x022511DC
 	mov r2, #1
 	mov r3, #0x78000
 	str r4, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_02251910:
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0x3c]
@@ -568,7 +568,7 @@ SceneCasino1_Init: @ 0x022511DC
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_02251950:
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0x3c]
@@ -587,7 +587,7 @@ SceneCasino1_Init: @ 0x022511DC
 	mov r2, #0
 	mov r3, #0x20
 	str r4, [sp]
-	bl func_020AE548
+	bl CasinoCountdown_Init
 .L_02251994:
 	ldr r1, ov20_data_022519A8
 	str r0, [r1, #0x40]
@@ -944,7 +944,7 @@ SceneCasino1_Exit: @ 0x02251D08
 	cmp r4, #0
 	beq .L_02251D2C
 	mov r0, r4
-	bl func_020AE7B4
+	bl CasinoCountdown_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02251D2C:
@@ -953,7 +953,7 @@ SceneCasino1_Exit: @ 0x02251D08
 	cmp r4, #0
 	beq .L_02251D4C
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02251D4C:
@@ -1138,7 +1138,7 @@ Slot_ReadInput: @ 0x02251E50
 	bl CasinoWin_ReadChoiceKeys
 	ldr r0, ov20_data_0225228C
 	ldr r0, [r0, #0x40]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [sp, #4]
@@ -1174,7 +1174,7 @@ Slot_ReadInput: @ 0x02251E50
 	bne .L_022520A4
 	ldr r0, ov20_data_0225228C
 	ldr r0, [r0, #0x40]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [sp, #4]
@@ -1374,7 +1374,7 @@ Slot_UpdatePlay: @ 0x02252294
 	str r2, [r0, #0x114]
 	ldr r0, [r0, #0x40]
 	mov r1, #0x5a
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r1, ov20_data_02252A24
 	mov r3, #0x15
 	ldrsh r4, [r1, #0xd6]
@@ -1571,7 +1571,7 @@ Slot_UpdatePlay: @ 0x02252294
 	mov r1, #0x5a
 	ldr r0, [r0, #0x40]
 	mov r2, #0
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r2, ov20_data_02252A24
 	ldrsh r0, [r2, #0xd0]
 	cmp r0, #0x5000
@@ -1843,7 +1843,7 @@ Slot_UpdatePlay: @ 0x02252294
 	ldr r0, [r0, #0x40]
 	mov r1, #0x96
 	mov r2, #0
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r2, [r5, #0x188]
 	ldr r1, ov20_data_02252A48
 	ldr r0, ov20_data_02252A24
@@ -2094,7 +2094,7 @@ Slot_UpdateReels: @ 0x02252CA4
 	mov r1, #0x5a
 	ldr r0, [r0, #0x40]
 	mov r2, #0
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov20_data_022534C8
 	mov r1, #0x10
 	str r1, [r0, #0x24]
@@ -2425,7 +2425,7 @@ Slot_UpdateReels: @ 0x02252CA4
 	mov r1, #0x5a
 	ldr r0, [r0, #0x40]
 	mov r2, #0
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov20_data_022534C8
 	mov r1, #0x10
 	str r1, [r0, #0x24]
@@ -3266,7 +3266,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	str r7, [sp, #0x14]
 	cmp r0, #0
 	beq .L_02253D34
-	bl func_020AE6F4
+	bl CasinoCountdown_Draw
 .L_02253D34:
 	ldr r0, ov20_data_022541D0
 	mov r1, #0x80
@@ -3579,7 +3579,7 @@ Slot_DrawSprites: @ 0x02253CEC
 	ldr r0, [r0, #0x3c]
 	cmp r0, #0
 	beq .L_022541B8
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_022541B8:
 	bl Sprite_WriteOamAllLists
 	add sp, sp, #0x2c
@@ -3927,7 +3927,7 @@ Slot_UpdateStart: @ 0x022543A0
 	str r1, [r0]
 	ldr r0, [r0, #0x40]
 	mov r1, #0x5a
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov20_data_022546C8
 	mov r1, #0x5000
 	strh r1, [r0, #0xd0]

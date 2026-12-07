@@ -9682,11 +9682,11 @@ ItemTrade_SetupGfx: @ 0x021D1F78
 	mov r0, #3
 	orr r1, r1, #8
 	str r1, [r4, #0xc]
-	bl func_0209A220
+	bl Chat_Create
 	ldr r1, ov01_data_021D2114
 	ldr r2, ov01_data_021D2118
 	str r0, [r4, #0xd8]
-	bl func_0209A3EC
+	bl Chat_SetSubScreenCallbacks
 	pop {r4, pc}
 	.global ov01_data_021D2100
 ov01_data_021D2100: @ 0x021D2100
@@ -9740,7 +9740,7 @@ ItemTrade_Update: @ 0x021D211C
 	bl ItemTrade_DrawSub
 .L_021D2180:
 	ldr r0, [r4, #0xd8]
-	bl func_0209A3F8
+	bl Chat_Update
 	pop {r4, pc}
 	.global ov01_data_021D218C
 ov01_data_021D218C: @ 0x021D218C

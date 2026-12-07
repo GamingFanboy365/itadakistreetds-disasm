@@ -180,7 +180,7 @@ SceneCasino2_Init: @ 0x02251154
 	mov r2, #1
 	mov r3, #0x78000
 	str r4, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_0225139C:
 	ldr r1, ov21_data_0225149C
 	ldr r1, [r1]
@@ -199,7 +199,7 @@ SceneCasino2_Init: @ 0x02251154
 	mov r1, #2
 	mov r3, #0x78000
 	str r2, [sp, #4]
-	bl func_020AE360
+	bl LinkIcon_Init
 .L_022513E0:
 	ldr r1, ov21_data_0225149C
 	ldr r1, [r1]
@@ -219,7 +219,7 @@ SceneCasino2_Init: @ 0x02251154
 	mov r2, r1
 	mov r3, #0x20
 	str r4, [sp]
-	bl func_020AE548
+	bl CasinoCountdown_Init
 .L_02251428:
 	ldr r1, ov21_data_0225149C
 	ldr r1, [r1]
@@ -231,7 +231,7 @@ SceneCasino2_Init: @ 0x02251154
 	ldr r2, [r1]
 	ldr r1, [r0, #0x188]
 	ldr r0, [r2, #0x124]
-	bl func_020AE6B0
+	bl CasinoCountdown_SetPalette
 .L_02251454:
 	ldr r0, ov21_data_02251484
 	mov r1, #0x11
@@ -1521,7 +1521,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov21_data_02252960
 	mov r1, #1
 	ldr r0, [r0]
@@ -1569,7 +1569,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, [r0]
 	mov r2, #1
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov21_data_02252960
 	mov r3, #0
 	ldr r2, [r0]
@@ -1723,7 +1723,7 @@ SceneCasino2_Update: @ 0x0225234C
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov21_data_02252960
 	mov r1, #7
 	ldr r0, [r0]
@@ -2010,7 +2010,7 @@ Amida_ReadPipeKeys: @ 0x02252ADC
 	strne r0, [r4]
 	popne {r3, r4, r5, pc}
 	ldr r0, [r2, #0x124]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	movne r0, #0x3b
 	strne r0, [r4]
@@ -2087,7 +2087,7 @@ Amida_HandlePipeChoice: @ 0x02252BB4
 	mov r1, #0
 	ldr r0, [r0, #0x124]
 	mov r2, r1
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r1, ov21_data_02252CB4
 	mov r0, #6
 	ldr r4, [r1]
@@ -2194,13 +2194,13 @@ Amida_ReadMsgKeys: @ 0x02252D34
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	b .L_02252E14
 .L_02252DCC:
 	ldr r0, ov21_data_02252EC4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x124]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252E14
 	ldr r0, ov21_data_02252EC4
@@ -2208,7 +2208,7 @@ Amida_ReadMsgKeys: @ 0x02252D34
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov21_data_02252EC4
 	mov r2, #1
 	ldr r1, [r0]
@@ -2230,7 +2230,7 @@ Amida_ReadMsgKeys: @ 0x02252D34
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	mov r0, #0x17
 	str r0, [r4]
 	pop {r4, pc}
@@ -2238,7 +2238,7 @@ Amida_ReadMsgKeys: @ 0x02252D34
 	ldr r0, ov21_data_02252EC4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x124]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252EA8
 	ldr r0, ov21_data_02252EC4
@@ -2246,7 +2246,7 @@ Amida_ReadMsgKeys: @ 0x02252D34
 	ldr r0, [r0]
 	mov r2, r1
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 	ldr r0, ov21_data_02252EC4
 	mov r2, #1
 	ldr r1, [r0]
@@ -2288,7 +2288,7 @@ Amida_UpdateIntroMsgs: @ 0x02252ECC
 	ldr r0, ov21_data_022530D8
 	ldr r0, [r0]
 	ldr r0, [r0, #0x124]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02252F24
 	ldr r0, ov21_data_022530D8
@@ -2296,7 +2296,7 @@ Amida_UpdateIntroMsgs: @ 0x02252ECC
 	ldr r0, [r0]
 	mov r2, r4
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02252F24:
 	ldr r1, ov21_data_022530D8
 	ldr r0, ov21_data_022530DC
@@ -2440,7 +2440,7 @@ Amida_UpdateResultMsgs: @ 0x022530E8
 	ldr r0, ov21_data_0225315C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x124]
-	bl func_020AE6D4
+	bl CasinoCountdown_IsExpired
 	cmp r0, #0
 	beq .L_02253134
 	ldr r0, ov21_data_0225315C
@@ -2448,7 +2448,7 @@ Amida_UpdateResultMsgs: @ 0x022530E8
 	ldr r0, [r0]
 	mov r2, #0
 	ldr r0, [r0, #0x124]
-	bl func_020AE6C4
+	bl CasinoCountdown_Start
 .L_02253134:
 	ldr r0, [r4]
 	cmp r0, #0x17
@@ -2804,7 +2804,7 @@ Amida_DrawSprites: @ 0x02253568
 	ldr r0, ov21_data_022536AC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x124]
-	bl func_020AE6F4
+	bl CasinoCountdown_Draw
 	ldr r0, ov21_data_022536AC
 	mov r1, #1
 	ldr r0, [r0]
@@ -2847,7 +2847,7 @@ Amida_DrawSprites: @ 0x02253568
 	ldr r0, [r0, #0x120]
 	cmp r0, #0
 	beq .L_0225364C
-	bl func_020AE474
+	bl LinkIcon_Draw
 .L_0225364C:
 	ldr r4, ov21_data_022536AC
 	ldr r0, [r4]
@@ -3015,7 +3015,7 @@ SceneCasino2_Exit: @ 0x02253818
 	cmp r4, #0
 	beq .L_02253840
 	mov r0, r4
-	bl func_020AE7B4
+	bl CasinoCountdown_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02253840:
@@ -3025,7 +3025,7 @@ SceneCasino2_Exit: @ 0x02253818
 	cmp r4, #0
 	beq .L_02253864
 	mov r0, r4
-	bl func_020AE44C
+	bl LinkIcon_Free
 	mov r0, r4
 	bl Mem_FreeThunk
 .L_02253864:

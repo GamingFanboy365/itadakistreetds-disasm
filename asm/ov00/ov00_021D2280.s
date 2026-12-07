@@ -2094,7 +2094,7 @@ District_ChangeShopValuesPercent: @ 0x021D3C94
 .L_021D3CBC:
 	mov r0, r5
 	mov r1, r4
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r1, r6
 	bl Square_ChangeValuePercent
 	ldrb r0, [r5, #0x1c]
@@ -6837,7 +6837,7 @@ Board_ShowAreaMonopoly: @ 0x021D7784
 .L_021D77C4:
 	bl Square_GetDistrict
 	mov r5, r0
-	bl func_020AF0E4
+	bl District_GetSoleOwner
 	cmp r0, #0x7f
 	movne r0, #1
 	moveq r0, #0
@@ -7247,7 +7247,7 @@ Board_StepShopSquare: @ 0x021D7C3C
 	add r1, r3, #1
 	cmp r1, r2
 	bge .L_021D7D10
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r6, r0
 	b .L_021D7DA0
 .L_021D7D10:
@@ -7259,7 +7259,7 @@ Board_StepShopSquare: @ 0x021D7C3C
 	bge .L_021D7D3C
 	add r0, r0, #0x38
 	mov r1, #0
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r6, r0
 	b .L_021D7DA0
 .L_021D7D3C:
@@ -7272,7 +7272,7 @@ Board_StepShopSquare: @ 0x021D7C3C
 .L_021D7D54:
 	subs r1, r3, #1
 	bmi .L_021D7D68
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r6, r0
 	b .L_021D7DA0
 .L_021D7D68:
@@ -7282,7 +7282,7 @@ Board_StepShopSquare: @ 0x021D7C3C
 	ldrb r1, [r0, #-0x1c]
 	sub r0, r0, #0x38
 	sub r1, r1, #1
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r6, r0
 	b .L_021D7DA0
 .L_021D7D8C:
@@ -7299,7 +7299,7 @@ Board_StepShopSquare: @ 0x021D7C3C
 	ldr r0, ov00_data_021D7DFC
 	mov r1, #0
 	ldr r0, [r0, #0x1a0]
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r6, r0
 	b .L_021D7DF0
 .L_021D7DC8:
@@ -7311,7 +7311,7 @@ Board_StepShopSquare: @ 0x021D7C3C
 	mla r0, r1, r0, r3
 	ldrb r1, [r0, #0x1c]
 	sub r1, r1, #1
-	bl func_020AF0C4
+	bl District_GetSquare
 	mov r6, r0
 .L_021D7DF0:
 	mov r0, r6
