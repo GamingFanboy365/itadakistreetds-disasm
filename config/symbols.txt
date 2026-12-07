@@ -549,7 +549,7 @@ arm7 027E03B8 WMSP_SetAllParams              # match, 81 insns
 arm7 027E05B4 WMSP_CheckMacAddress           # match, 30 insns
 arm7 027E0630 WmspPxiCallback                # match, 24 insns
 arm7 027E0698 WMSP_WlRequest                 # match, 30 insns
-arm7 027E0718 WMSP_Init                      # match, 99 insns
+arm7 027E0718 WM_sp_init                      # match, 99 insns; NitroSDK wmsp_system.c name (calls match: 4x OS_InitMessageQueue, OS_InitMutex, 2 threads, VAlarm, PXI, WL_InitDriver)
 arm7 027E1838 WMSP_RequestResumeMP           # match, 30 insns
 arm7 027E204C WMSP_RequestThread             # match, 39 insns
 arm7 027E2148 WMSP_WL_DevTestSignal          # match, 28 insns
@@ -2971,3 +2971,479 @@ ov01 0222F488 Park_PickHairstyle             # after P197: 3 choices (+0x56), na
 ov01 0222F6D8 Park_PickOutfit                # after P198: 3 choices (+0x58); A shows P199 with the choice
 ov01 0222F99C Park_ConfirmRegistration       # after P185: left/right yes/no (+0x5A); yes copies the name 0x0224E3F8 -> 0x021BBC94, stores gender/face/hair/outfit in 0x021BBCA4 (state 0x34); no / B: state 0x36
 ov01 02233D88 CardBrowse_MenuInput           # 2 entries: P104 edit comment / P105 back; A on 0 opens the comment editor (ov01_func_02219A3C)
+
+# ===== arm7: SDK / driver matches ([A] = pokediamond instruction match, [B] = NitroSDK source calls/constants/order) =====
+arm7 02380000 _start                               # [A] pokediamond crt0.s, 64 insns
+arm7 027E01A4 wmsp_system_WmspError                # [B] NitroSDK wmsp_system.c: src order + calls/consts match
+arm7 027E08E4 WMSP_InitAlarm                       # [B] NitroSDK wmsp_indicate.c: calls OS_CreateAlarm x2 (pd versions disagree: WMSP_InitAlarm/WMSP_CancelAllAlarms)
+arm7 027E0910 WmspIndicateMlmeAuthenticate         # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E0944 WmspIndicateMlmeDeAuthenticate       # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E0C0C WmspIndicateMlmeAssociate            # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E0D94 WmspIndicateMlmeReAssociate          # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E0DC8 WmspIndicateMlmeDisAssociate         # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E0DFC WmspIndicateMaFatalErr               # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E0F34 WmspIndicateMaData                   # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E102C WmspKickMPChild                      # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E10BC WmspMPChildIntervalAlarmCallback     # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E10C8 WmspIndicateMaMultiPollAck           # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1338 WmspMaMultiPollAckAlarmCallback      # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E13D8 WmspIndicateMaMultiPoll              # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E171C WmspSetRssi                          # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E179C WmspKickMPParent                     # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1824 WmspMPParentIntervalAlarmCallback    # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E18B8 WmspIndicateMaMultiPollEnd           # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1C20 WmspIndicateMlmeBeaconLost           # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1C6C WmspIndicateMlmeBeaconRecv           # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1DD0 WmspIndicateMlmeBeaconSend           # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1E1C WmspIndicateFuncDummy                # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1E20 WmspFreeBufOfWL                      # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1E60 WmspIndicate                         # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E1FAC WMSP_IndicateThread                  # [B] NitroSDK wmsp_indicate.c: src order + calls/consts match
+arm7 027E2048 WmspRequestFuncDummy                 # [B] NitroSDK wmsp_request.c: empty fn referenced 3x in request table
+arm7 027E20F8 WMSPi_WL_NoArg                       # [B] NitroSDK wmsp_wl_control.c: builds req hdr+cfm, calls WMSP_WlRequest; target of ParamGet* tail calls
+arm7 027E21BC WMSP_WL_DevGetStationState           # [A] pokediamond ext.s, 5 insns
+arm7 027E2200 WMSP_WL_DevSetInitializeWirelessCounter # [A] pokediamond ext.s, 6 insns
+arm7 027E2218 WMSP_WL_DevRestart                   # [A] pokediamond ext.s, 5 insns
+arm7 027E222C WMSP_WL_DevClass1                    # [A] pokediamond ext.s, 6 insns
+arm7 027E2244 WMSP_WL_DevIdle                      # [A] pokediamond ext.s, 6 insns
+arm7 027E225C WMSP_WL_DevShutdown                  # [A] pokediamond ext.s, 6 insns
+arm7 027E2274 WMSP_WL_ParamGetMode                 # [A] pokediamond ext.s, 5 insns
+arm7 027E2348 WMSP_WL_ParamSetBeaconPeriod         # [A] pokediamond ext.s, 24 insns
+arm7 027E23A8 WMSP_WL_ParamSetNullKeyResponseMode  # [A] pokediamond ext.s, 24 insns
+arm7 027E2408 WMSP_WL_ParamSetBeaconSendRecvInd    # [A] pokediamond ext.s, 24 insns
+arm7 027E2468 WMSP_WL_ParamSetMaxConnectableChild  # [A] pokediamond ext.s, 24 insns
+arm7 027E2534 WMSP_WL_ParamSetPreambleType         # [A] pokediamond ext.s, 24 insns
+arm7 027E2614 WMSP_WL_ParamSetBeaconLostThreshold  # [A] pokediamond ext.s, 24 insns
+arm7 027E2674 WMSP_WL_ParamSetWepKeyId             # [A] pokediamond ext.s, 24 insns
+arm7 027E2EE0 req_Reset_WmspError                  # [B] NitroSDK req_Reset.c: src order + calls/consts match
+arm7 027E3324 req_End_WmspError                    # [B] NitroSDK req_End.c: src order + calls/consts match
+arm7 027E33F8 req_SetParentParam_WmspError         # [B] NitroSDK req_SetParentParam.c: src order + calls/consts match
+arm7 027E34DC req_StartParent_WmspError            # [B] NitroSDK req_StartParent.c: src order + calls/consts match
+arm7 027E37A4 req_EndParent_WmspError              # [B] NitroSDK req_EndParent.c: src order + calls/consts match
+arm7 027E39B4 req_StartScan_WmspError              # [B] NitroSDK req_StartScan.c: src order + calls/consts match
+arm7 027E3A00 WmspGetScanExBufSize4WL              # [B] NitroSDK req_StartScan.c: src order + calls/consts match
+arm7 027E3A24 IsIncludeValidSSID                   # [B] NitroSDK req_StartScan.c: src order + calls/consts match
+arm7 027E4344 req_EndScan_WmspError                # [B] NitroSDK req_EndScan.c: src order + calls/consts match
+arm7 027E4454 req_StartConnect_WmspError           # [B] NitroSDK req_StartConnect.c: src order + calls/consts match
+arm7 027E4A78 WmspIndError                         # [B] NitroSDK req_Disconnect.c: src order + calls/consts match
+arm7 027E4AC4 req_Disconnect_WmspError             # [B] NitroSDK req_Disconnect.c: src order + calls/consts match
+arm7 027E5234 WMSP_StartMP                         # [A] pokediamond ext.s, 177 insns
+arm7 027E5640 req_EndMP_WmspError                  # [B] NitroSDK req_EndMP.c: src order + calls/consts match
+arm7 027E5920 req_EndDCF_WmspError                 # [B] NitroSDK req_EndDCF.c: src order + calls/consts match
+arm7 027E59FC req_SetWEPKey_WmspError              # [B] NitroSDK req_SetWEPKey.c: src order + calls/consts match
+arm7 027E5CC4 req_SetBeaconTxRxInd_WmspError       # [B] NitroSDK req_SetBeaconTxRxInd.c: src order + calls/consts match
+arm7 027E5DB8 req_SetLifeTime_WmspError            # [B] NitroSDK req_SetLifeTime.c: src order + calls/consts match
+arm7 027E5F14 req_MeasureChannel_WmspError         # [B] NitroSDK req_MeasureChannel.c: src order + calls/consts match
+arm7 027E6104 req_InitWirelessCounter_WmspError    # [B] NitroSDK req_InitWirelessCounter.c: src order + calls/consts match
+arm7 027E6190 req_GetWirelessCounter_WmspError     # [B] NitroSDK req_GetWirelessCounter.c: src order + calls/consts match
+arm7 027E681C WMSP_CancelVAlarm                    # [B] NitroSDK wmsp_valarm.c: src order + calls/consts match
+arm7 027E6830 WMSP_InitVAlarm                      # [B] NitroSDK wmsp_valarm.c: src order + calls/consts match
+arm7 027E6844 WMSP_KickNextMP_Resume               # [B] NitroSDK valarm_SetMPData.c: src order + calls/consts match
+arm7 027E68B0 WMSP_KickNextMP_Parent               # [B] NitroSDK valarm_SetMPData.c: src order + calls/consts match
+arm7 027E7494 WmspMakePortPacket                   # [B] NitroSDK wmsp_port.c: src order + calls/consts match
+arm7 027E81CC WmspStabilizeBeacon                  # [B] NitroSDK req_PowerOn.c: writes 200/2000/0x202 to TMPTT/TBTT/RF_WAKEUP regs
+arm7 027E88B4 req_SetBeaconPeriod_WmspError        # [B] NitroSDK req_SetBeaconPeriod.c: src order + calls/consts match
+arm7 027E8950 WMSP_AutoDisconnect                  # [A] pokediamond ext.s, 5 insns
+arm7 027E928C RestoreTxFrame                       # [B] NitroSDK WlNic.c: src order + calls/consts match
+arm7 027E92D8 WaitMacStop                          # [B] NitroSDK WlNic.c: src order + calls/consts match
+arm7 027E931C WCheckTxBufIdBeforeFrame             # [B] NitroSDK WlNic.c: src order + calls/consts match
+arm7 027E9568 DMA_Write                            # [A] pokediamond ext.s, 5 insns
+arm7 027E957C DMA_WriteCore                        # [A] pokediamond ext.s, 7 insns
+arm7 027E961C ClearTimeOut                         # [A] pokediamond ext.s, 9 insns
+arm7 027E9640 SetupUsTimeOut                       # [A] pokediamond ext.s, 36 insns
+arm7 027E97C8 ClearPeriodicTimeOut                 # [A] pokediamond ext.s, 9 insns
+arm7 027E987C WWaitus                              # [B] NitroSDK WlNic.c: src order + calls/consts match
+arm7 027E9890 WWait                                # [A] pokediamond ext.s, 7 insns
+arm7 027E98A8 TimeoutDummy                         # [B] NitroSDK WlNic.c: src order + calls/consts match
+arm7 027EA188 WSetMacAdrs2                         # [B] NitroSDK WlNic.c: src order + calls/consts match
+arm7 027EA204 WSetKSID                             # [A] pokediamond ext.s, 9 insns
+arm7 027EBC08 CheckKeyTxEndMain                    # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 027EBC70 MultiPollRevicedClearSeq             # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 027EBCDC WlIntrRfWakeup                       # [B] NitroSDK WlIntr.c: writes MISR_RF_WAKEUP(0x800) to MREG_ISR; called from WlIntr
+arm7 027EBCF0 CAM_InitElement                      # [B] NitroSDK CAM.c: src order + calls/consts match
+arm7 027EC384 CAM_IsActive                         # [A] pokediamond ext.s, 8 insns
+arm7 027EC9BC CAM_Search                           # [B] NitroSDK CAM.c: src order + calls/consts match
+arm7 027ECAE8 CMD_ReservedReqCmd                   # [B] NitroSDK WlCmdIf.c: src order + calls/consts match
+arm7 027ED0E4 MLME_BeaconLostTask                  # [A] pokediamond ext.s, 9 insns
+arm7 027ED108 MLME_MeasChanTimeOut                 # [B] NitroSDK MLME.c: src order + calls/consts match
+arm7 027ED3BC MLME_ReAssTimeOut                    # [B] NitroSDK MLME.c: src order + calls/consts match
+arm7 027ED4BC MLME_AssTimeOut                      # [B] NitroSDK MLME.c: src order + calls/consts match
+arm7 027ED5C4 MLME_AuthTimeOut                     # [B] NitroSDK MLME.c: src order + calls/consts match
+arm7 027ED6F0 MLME_JoinTimeOut                     # [B] NitroSDK MLME.c: src order + calls/consts match
+arm7 027ED7D4 MLME_ScanTimeOut                     # [B] NitroSDK MLME.c: src order + calls/consts match
+arm7 027EE914 PARAMGET_AuthAlgoReqCmd              # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EED84 PARAMSET_DTIMPeriodReqCmd            # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EEDC8 PARAMSET_BeaconPeriodReqCmd          # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EEE0C PARAMSET_SSIDReqCmd                  # [A] pokediamond ext.s, 8 insns
+arm7 027EEE2C PARAMSET_BSSIDReqCmd                 # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EEE44 PARAMSET_NullKeyModeReqCmd           # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EEE8C PARAMSET_BcnSendRecvIndReqCmd        # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EEF1C PARAMSET_MainAntennaReqCmd           # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF11C PARAMSET_AuthAlgoReqCmd              # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF134 PARAMSET_PreambleTypeReqCmd          # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF14C PARAMSET_SSIDMaskReqCmd              # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF164 PARAMSET_ActiveZoneReqCmd            # [A] pokediamond ext.s, 7 insns
+arm7 027EF180 PARAMSET_BeaconLostThReqCmd          # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF198 PARAMSET_ResBcSsidReqCmd             # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF1F8 PARAMSET_WepKeyReqCmd                # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF210 PARAMSET_WepKeyIdReqCmd              # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF228 PARAMSET_WepModeReqCmd               # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF240 PARAMSET_RateReqCmd                  # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF2FC PARAMSET_RetryReqCmd                 # [B] NitroSDK ParamCmd.c: src order + calls/consts match
+arm7 027EF5A8 CarrierSuppresionSignal              # [B] NitroSDK DevCmd.c: src order + calls/consts match
+arm7 027EFC30 IssueMaDataConfirm                   # [A] pokediamond ext.s, 14 insns
+arm7 027F0210 MA_KeyDataReqCmd                     # [A] pokediamond ext.s, 105 insns
+arm7 027F0598 SetGameInfoElement                   # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F06BC SetDSParamSet                        # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F0704 SetSupRateSet                        # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F07BC SetSSIDElement                       # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F10F0 IsEnableManagement                   # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F15C0 StartBeaconFrame                     # [A] pokediamond ext.s, 19 insns
+arm7 027F1D74 TxqEndBroadCast                      # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F1E94 TxqEndPsPoll                         # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F1F08 TxqEndManCtrl                        # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F2424 TxqEndData                           # [B] NitroSDK TxCtrl.c: src order + calls/consts match
+arm7 027F2978 DefragTimerTask                      # [A] pokediamond ext.s, 30 insns
+arm7 027F29F0 MoreDefragment                       # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F2C30 NewDefragment                        # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F2F9C CheckChallengeText                   # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F3024 SetChallengeText                     # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F33E4 ElementChecker                       # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F3724 RxCfEndFrame                         # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F3728 RxPsPollFrame                        # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F3790 RxDeAuthFrame                        # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F384C RxAuthFrame                          # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F3D90 RxProbeResFrame                      # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F4180 RxProbeReqFrame                      # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F4234 RxReAssResFrame                      # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F4368 RxReAssReqFrame                      # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F4514 RxAssResFrame                        # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F4640 RxAssReqFrame                        # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 027F481C RxDisAssFrame                        # [B] NitroSDK RxCtrl.c: src order + calls/consts match
+arm7 037F8000 VBlankIntr                           # [B] NitroSDK main.c: src order + calls/consts match
+arm7 037F802C CheckCorrectNCDEx                    # [B] NitroSDK main.c: src order + calls/consts match
+arm7 037F81C4 GetRomValidLanguage                  # [B] NitroSDK main.c: src order + calls/consts match
+arm7 037F81E8 IsValidConfigEx                      # [B] NitroSDK main.c: src order + calls/consts match
+arm7 037F8228 ReadUserInfo                         # [B] NitroSDK main.c: src order + calls/consts match
+arm7 037F83B0 InitializeAllocateSystem             # [B] NitroSDK main.c: src order + calls/consts match
+arm7 037F8468 NitroSpMain                          # [B] NitroSDK main.c: _start literal target; calls match ichneumon main.c (CARD instead of FS)
+arm7 037F8538 MainTaskRoutine                      # [B] NitroSDK TaskMan.c: src order + calls/consts match
+arm7 037F94F4 WlIntr                               # [B] NitroSDK WlIntr.c: dispatches to the 12 WlIntr* handlers in source order
+arm7 037F95D8 WlIntrPreTbtt                        # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037F9664 WlIntrTbtt                           # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037F9960 WlIntrActEnd                         # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037F99DC WlIntrCntOvf                         # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037F9A18 WlIntrTxErr                          # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037F9B44 WlIntrRxCntup                        # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037F9D08 WlIntrTxEnd                          # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037F9FB4 WlIntrRxEnd                          # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037FA444 WlIntrMpEnd                          # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037FA554 WlIntrStartTx                        # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037FA68C WlIntrStartRx                        # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037FA900 SetParentTbttTxq                     # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037FAA68 CheckKeyTxEnd                        # [B] NitroSDK WlIntr.c: src order + calls/consts match
+arm7 037FAB08 WlIntrTxEndTask                      # [A] pokediamond ext.s, 130 insns
+arm7 037FB298 TakeoutRxFrame                       # [B] NitroSDK WlIntrTask.c: src order + calls/consts match
+arm7 037FB858 WaitLoop_Waitus                      # [B] NitroSDK WaitLoop.c: src order + calls/consts match
+arm7 037FB96C WaitLoop_BbpAccess                   # [A] pokediamond ext.s, 13 insns
+arm7 037FB9A0 WaitLoop_RfAccess                    # [B] NitroSDK WaitLoop.c: src order + calls/consts match
+arm7 037FBA28 OS_IrqHandler_ThreadSwitch           # [A] pokediamond dtcm.s, 46 insns
+arm7 037FBB4C OSi_IrqVBlank                        # [A] pokediamond OS_irqTable.s, 22 insns
+arm7 037FBBA4 OSi_IrqTimer3                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBBB4 OSi_IrqTimer2                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBBC4 OSi_IrqTimer1                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBBD4 OSi_IrqTimer0                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBBE4 OSi_IrqDma3                          # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBBF4 OSi_IrqDma2                          # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBC04 OSi_IrqDma1                          # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBC14 OSi_IrqDma0                          # [A] pokediamond OS_irqTable.s, 4 insns
+arm7 037FBC24 OSi_IrqCallback                      # [A] pokediamond OS_irqTable.s, 37 insns
+arm7 037FBCBC OS_ResetRequestIrqMask               # [A] pokediamond OS_interrupt.s, 13 insns
+arm7 037FBCF0 OS_DisableIrqMask                    # [A] pokediamond OS_interrupt.s, 15 insns
+arm7 037FBD2C OS_EnableIrqMask                     # [A] pokediamond OS_interrupt.s, 14 insns
+arm7 037FBD64 OS_SetIrqMask                        # [A] pokediamond OS_interrupt.s, 13 insns
+arm7 037FBD98 OSi_EnterTimerCallback               # [A] pokediamond OS_interrupt.s, 19 insns
+arm7 037FBDE4 OS_SetIrqFunction                    # [A] pokediamond OS_interrupt.s, 42 insns
+arm7 037FBE8C OS_InitIrqTable                      # [A] pokediamond OS_interrupt.s, 9 insns
+arm7 037FBEB0 OS_UnLockCartridge                   # [A] pokediamond OS_spinLock.s, 3 insns
+arm7 037FBF84 OS_ReadOwnerOfLockWord               # [B] NitroSDK os_spinLock.c: src order + calls/consts match
+arm7 037FBF8C OSi_FreeCartridgeBus                 # [B] NitroSDK os_spinLock.c: fn ptr passed by OS_UnlockCartridge
+arm7 037FBF90 OSi_AllocateCartridgeBus             # [B] NitroSDK os_spinLock.c: fn ptr passed by OS_LockCartridge/OS_TryLockCartridge
+arm7 037FBF94 OS_TryLockCartridge                  # [B] NitroSDK os_spinLock.c: literal -> OSi_DoTryLockByWord
+arm7 037FBFB4 OS_UnlockCartridge                   # [B] NitroSDK os_spinLock.c: literal -> OSi_DoUnlockByWord
+arm7 037FBFD4 OS_LockCartridge                     # [B] NitroSDK os_spinLock.c: literal -> OSi_DoLockByWord
+arm7 037FBFF4 OSi_DoTryLockByWord                  # [A] pokediamond OS_spinLock.s, 33 insns
+arm7 037FC078 OSi_DoUnlockByWord                   # [A] pokediamond OS_spinLock.s, 35 insns
+arm7 037FC104 OSi_DoLockByWord                     # [A] pokediamond OS_spinLock.s, 18 insns
+arm7 037FC158 OS_InitLock                          # [A] pokediamond OS_spinLock.s, 34 insns
+arm7 037FC1E0 OS_SetThreadDestructor               # [A] pokediamond OS_thread.s, 2 insns
+arm7 037FC1E8 OS_EnableScheduler                   # [A] pokediamond OS_thread.s, 14 insns
+arm7 037FC220 OS_DisableScheduler                  # [A] pokediamond OS_thread.s, 14 insns
+arm7 037FC2AC OS_Sleep                             # [A] pokediamond OS_thread.s, 41 insns
+arm7 037FC350 OS_SetThreadPriority                 # [A] pokediamond OS_thread.s, 44 insns
+arm7 037FC420 OS_SelectThread                      # [A] pokediamond OS_thread.s, 11 insns
+arm7 037FC4FC OS_SleepThread                       # [A] pokediamond OS_thread.s, 21 insns
+arm7 037FC550 OSi_ExitThread_Destroy               # [A] pokediamond OS_thread.s, 24 insns
+arm7 037FC5B0 OSi_ExitThread                       # [A] pokediamond OS_thread.s, 18 insns
+arm7 037FC5F8 OSi_ExitThread_ArgSpecified          # [A] pokediamond OS_thread.s, 26 insns
+arm7 037FC660 OS_ExitThread                        # [A] pokediamond OS_thread.s, 11 insns
+arm7 037FC68C OS_CreateThread                      # [A] pokediamond OS_thread.s, 68 insns
+arm7 037FC79C OS_InitThread                        # [A] pokediamond OS_thread.s, 66 insns
+arm7 037FC8A4 OSi_RescheduleThread                 # [A] pokediamond OS_thread.s, 56 insns
+arm7 037FC984 OSi_RemoveThreadFromList             # [A] pokediamond OS_thread.s, 18 insns
+arm7 037FC9CC OSi_InsertThreadToList               # [A] pokediamond OS_thread.s, 26 insns
+arm7 037FCA64 OSi_RemoveSpecifiedLinkFromQueue     # [A] pokediamond OS_thread.s, 24 insns
+arm7 037FCAC4 OSi_RemoveLinkFromQueue              # [A] pokediamond OS_thread.s, 13 insns
+arm7 037FCAF8 OSi_InsertLinkToQueue                # [A] pokediamond OS_thread.s, 30 insns
+arm7 037FCBF4 OS_SaveContext                       # [A] pokediamond OS_context.s, 13 insns
+arm7 037FCE30 OSi_DequeueItem                      # [A] pokediamond OS_mutex.s, 9 insns
+arm7 037FCE54 OSi_EnqueueTail                      # [A] pokediamond OS_mutex.s, 9 insns
+arm7 037FCE78 OSi_UnlockAllMutex                   # [A] pokediamond OS_mutex.s, 15 insns
+arm7 037FCEB4 OS_UnlockMutex                       # [A] pokediamond OS_mutex.s, 28 insns
+arm7 037FCF24 OS_LockMutex                         # [A] pokediamond OS_mutex.s, 42 insns
+arm7 037FD12C OS_InitArena                         # [A] pokediamond OS_arena.s, 41 insns
+arm7 037FD1D0 OS_CheckHeap                         # [A] pokediamond OS_alloc.s, 108 insns
+arm7 037FD380 OS_CreateHeap                        # [A] pokediamond OS_alloc.s, 42 insns
+arm7 037FD428 OS_InitAlloc                         # [A] pokediamond OS_alloc.s, 42 insns
+arm7 037FD4D0 OS_SetCurrentHeap                    # [A] pokediamond OS_alloc.s, 15 insns
+arm7 037FD50C OS_FreeToHeap                        # [A] pokediamond OS_alloc.s, 29 insns
+arm7 037FD580 OS_AllocFromHeap                     # [A] pokediamond OS_alloc.s, 70 insns
+arm7 037FD698 DLInsert                             # [A] pokediamond OS_alloc.s, 45 insns
+arm7 037FD74C DLExtract                            # [A] pokediamond OS_alloc.s, 10 insns
+arm7 037FD774 DLAddFront                           # [A] pokediamond OS_alloc.s, 7 insns
+arm7 037FD790 OSi_SetTimerReserved                 # [A] pokediamond OS_timer.s, 7 insns
+arm7 037FD7AC OS_GetTick                           # [A] pokediamond OS_tick.s, 44 insns
+arm7 037FD85C OSi_CountUpTick                      # [A] pokediamond OS_tick.s, 34 insns
+arm7 037FD8E4 OS_IsTickAvailable                   # [B] NitroSDK os_tick.c: shares flag 038085B8 with OS_InitTick
+arm7 037FD8F4 OS_InitTick                          # [A] pokediamond OS_tick.s, 37 insns
+arm7 037FDD58 OS_IsAlarmAvailable                  # [B] NitroSDK os_alarm.c: shares flag 038085C8 with OS_InitAlarm
+arm7 037FE418 OS_IsVAlarmAvailable                 # [B] NitroSDK os_valarm.c: shares flag 038085D4 with OS_InitVAlarm
+arm7 037FE4FC OS_GetProcMode                       # [A] pokediamond dtcm.s, 3 insns
+arm7 037FE5AC OSi_CommonCallback                   # [A] pokediamond OS_reset.s, 15 insns
+arm7 037FE5E8 OS_IsResetOccurred                   # [B] NitroSDK os_reset.c: shares flag 038085EC with OSi_CommonCallback; called from NitroSpMain loop
+arm7 037FE5F8 OS_InitReset                         # [A] pokediamond OS_reset.s, 16 insns
+arm7 037FE654 MI_StopDma                           # [A] pokediamond MI_dma.s, 33 insns
+arm7 037FE6D8 MI_WaitDma                           # [A] pokediamond MI_dma.s, 41 insns
+arm7 037FE77C MIi_CpuClear32                       # [A] pokediamond MI_memory.s, 5 insns
+arm7 037FE9CC PXIi_HandlerRecvFifoNotEmpty         # [A] pokediamond PXI_fifo.s, 72 insns
+arm7 037FEAEC PXI_SendWordByFifo                   # [A] pokediamond PXI_fifo.s, 41 insns
+arm7 037FEB90 PXI_IsCallbackReady                  # [A] pokediamond PXI_fifo.s, 10 insns
+arm7 037FEBB8 PXI_SetFifoRecvCallback              # [A] pokediamond PXI_fifo.s, 27 insns
+arm7 037FEC24 PXI_InitFifo                         # [A] pokediamond PXI_fifo.s, 55 insns
+arm7 037FED00 EXIi_SelectRcnt                      # [A] pokediamond EXI_genPort.s, 7 insns
+arm7 037FED1C EXIi_SetBitRcnt0L                    # [A] pokediamond EXI_genPort.s, 8 insns
+arm7 037FED7C PAD_InitXYButton                     # [A] pokediamond PAD_xyButton.s, 40 insns
+arm7 037FEE1C SND_SetOutputSelector                # [A] pokediamond SND.s, 14 insns
+arm7 037FEE54 SND_SetMasterVolume                  # [A] pokediamond SND.s, 4 insns
+arm7 037FEE64 SND_EndSleep                         # [A] pokediamond SND.s, 18 insns
+arm7 037FEEB8 SND_BeginSleep                       # [A] pokediamond SND.s, 17 insns
+arm7 037FEF08 SND_Shutdown                         # [A] pokediamond SND.s, 21 insns
+arm7 037FEF5C SND_Disable                          # [A] pokediamond SND.s, 6 insns
+arm7 037FEF74 SND_Enable                           # [A] pokediamond SND.s, 6 insns
+arm7 037FEF8C CalcSurroundDecay                    # [A] pokediamond SND.s, 27 insns
+arm7 037FEFF8 SNDi_SetSurroundDecay                # [A] pokediamond SND.s, 25 insns
+arm7 037FF05C SND_GetChannelControl                # [A] pokediamond SND.s, 4 insns
+arm7 037FF06C SND_SetMasterPan                     # [A] pokediamond SND.s, 25 insns
+arm7 037FF0D0 SND_IsChannelActive                  # [A] pokediamond SND.s, 7 insns
+arm7 037FF0EC SND_SetChannelPan                    # [A] pokediamond SND.s, 31 insns
+arm7 037FF168 SND_SetChannelTimer                  # [A] pokediamond SND.s, 6 insns
+arm7 037FF180 SND_SetChannelVolume                 # [A] pokediamond SND.s, 33 insns
+arm7 037FF204 SND_StopChannel                      # [A] pokediamond SND.s, 11 insns
+arm7 037FF230 SND_SetupChannelNoise                # [A] pokediamond SND.s, 44 insns
+arm7 037FF2E0 SND_SetupChannelPsg                  # [A] pokediamond SND.s, 46 insns
+arm7 037FF398 SND_SetupChannelPcm                  # [A] pokediamond SND.s, 52 insns
+arm7 037FF468 SND_CalcRandom                       # [A] pokediamond SND_util.s, 13 insns
+arm7 037FF49C SND_SinIdx                           # [A] pokediamond SND_util.s, 27 insns
+arm7 037FF508 SND_CalcChannelVolume                # [A] pokediamond SND_util.s, 30 insns
+arm7 037FF58C SND_CalcTimer                        # [A] pokediamond SND_util.s, 74 insns
+arm7 037FF6C0 SndThread                            # [A] pokediamond SND_main.s, 39 insns
+arm7 037FF764 SND_SendWakeupMessage                # [A] pokediamond SND_main.s, 7 insns
+arm7 037FF780 SND_WaitForIntervalTimer             # [A] pokediamond SND_main.s, 11 insns
+arm7 037FF7AC SND_StopIntervalTimer                # [B] NitroSDK snd_main.c: tail-calls OS_CancelAlarm on SND interval alarm (shared w/ Start/InitIntervalTimer)
+arm7 037FF7C0 SND_StartIntervalTimer               # [A] pokediamond SND_main.s, 22 insns
+arm7 037FF818 SND_InitIntervalTimer                # [A] pokediamond SND_main.s, 14 insns
+arm7 037FF850 SND_CreateThread                     # [A] pokediamond SND_main.s, 18 insns
+arm7 037FF898 SND_Init                             # [A] pokediamond SND_main.s, 14 insns
+arm7 037FF8D0 SND_IsCaptureActive                  # [A] pokediamond SND_capture.s, 6 insns
+arm7 037FF8E8 SND_SetupCapture                     # [A] pokediamond SND_capture.s, 22 insns
+arm7 037FF940 LfoMain                              # [B] NitroSDK snd_exchannel.c: src order + calls/consts match
+arm7 037FF9DC SweepMain                            # [B] NitroSDK snd_exchannel.c: src order + calls/consts match
+arm7 037FFA4C CompareExChannelVolume               # [B] NitroSDK snd_exchannel.c: src order + calls/consts match
+arm7 037FFAAC StartExChannel                       # [B] NitroSDK snd_exchannel.c: src order + calls/consts match
+arm7 037FFAF8 InitAllocExChannel                   # [B] NitroSDK snd_exchannel.c: src order + calls/consts match
+arm7 037FFBA4 CalcRelease                          # [B] NitroSDK snd_exchannel.c: src order + calls/consts match
+arm7 037FFC04 SND_GetLfoValue                      # [A] pokediamond SND_lfo.s, 20 insns
+arm7 037FFC54 SND_UpdateLfo                        # [A] pokediamond SND_lfo.s, 25 insns
+arm7 037FFCB8 SND_StartLfo                         # [A] pokediamond SND_lfo.s, 4 insns
+arm7 037FFCC8 SND_InitLfoParam                     # [A] pokediamond SND_lfo.s, 9 insns
+arm7 037FFCEC SND_InvalidateWave                   # [A] pokediamond SND_wave.s, 34 insns
+arm7 037FFD74 SND_GetLockedChannel                 # [A] pokediamond SND_lockChannel.s, 8 insns
+arm7 037FFD94 SND_UnlockChannel                    # [A] pokediamond SND_lockChannel.s, 15 insns
+arm7 037FFDD0 SND_LockChannel                      # [A] pokediamond SND_lockChannel.s, 62 insns
+arm7 037FFEC8 SND_StopUnlockedChannel              # [A] pokediamond SND_lockChannel.s, 50 insns
+arm7 037FFF90 SND_FreeExChannel                    # [A] pokediamond SND_exChannel.s, 5 insns
+arm7 037FFFA4 SND_AllocExChannel                   # [A] pokediamond SND_exChannel.s, 78 insns
+arm7 038000DC SND_IsExChannelActive                # [A] pokediamond SND_exChannel.s, 4 insns
+arm7 038000EC SND_ReleaseExChannel                 # [A] pokediamond SND_exChannel.s, 3 insns
+arm7 038000F8 SND_SetExChannelRelease              # [A] pokediamond SND_exChannel.s, 7 insns
+arm7 03800114 SND_SetExChannelSustain              # [A] pokediamond SND_exChannel.s, 2 insns
+arm7 0380011C SND_SetExChannelDecay                # [A] pokediamond SND_exChannel.s, 7 insns
+arm7 03800138 SND_SetExChannelAttack               # [A] pokediamond SND_exChannel.s, 9 insns
+arm7 0380015C SND_UpdateExChannelEnvelope          # [A] pokediamond SND_exChannel.s, 45 insns
+arm7 03800210 SND_StartExChannelNoise              # [A] pokediamond SND_exChannel.s, 19 insns
+arm7 0380025C SND_StartExChannelPsg                # [A] pokediamond SND_exChannel.s, 21 insns
+arm7 038002B0 SND_StartExChannelPcm                # [A] pokediamond SND_exChannel.s, 15 insns
+arm7 038002EC SND_ExChannelMain                    # [A] pokediamond SND_exChannel.s, 198 insns
+arm7 03800604 SND_UpdateExChannel                  # [A] pokediamond SND_exChannel.s, 123 insns
+arm7 038007F0 SND_ExChannelInit                    # [A] pokediamond SND_exChannel.s, 24 insns
+arm7 03800850 SetTrackMute                         # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 038008D0 AllocTrack                           # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03800914 GetVariablePtr                       # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03800958 PlayerSeqMain                        # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 038009D8 TrackSeqMain                         # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 038013A4 NoteOnCommandProc                    # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 038015B0 UpdatePlayerChannel                  # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 038015F4 snd_seq_UpdateTrackChannel           # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801754 snd_seq_ChannelCallback              # [A] pokediamond SND_unk_037FD440.s, 26 insns
+arm7 038017BC FinishPlayer                         # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 038017FC ClosePlayerTrack                     # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801850 CloseTrack                           # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801870 GetPlayerTrack                       # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 0380189C PlayerTempoMain                      # [B] NitroSDK snd_seq.c: pd byte match names it PlayerSeqMain, but NitroSDK order+calls show PlayerTempoMain (calls PlayerSeqMain/FinishPlayer)
+arm7 0380195C FreeTrackChannelAll                  # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801998 ReleaseTrackChannelAll               # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801A08 InitPlayer                           # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801AB8 StartTrack                           # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801ACC snd_seq_InitTrack                    # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801BC0 ReadArg                              # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801C88 ReadVar                              # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801CC8 Read24                               # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801D28 Read16                               # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801D78 GetByteCache                         # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801DC8 InitCache                            # [B] NitroSDK snd_seq.c: src order + calls/consts match
+arm7 03801E04 SNDi_SetTrackParam                   # [A] pokediamond SND_seq.s, 41 insns
+arm7 03801EA8 SNDi_SetPlayerParam                  # [A] pokediamond SND_seq.s, 19 insns
+arm7 03801EF4 SND_InvalidateBank                   # [A] pokediamond SND_seq.s, 24 insns
+arm7 03801F54 SND_InvalidateSeq                    # [A] pokediamond SND_seq.s, 39 insns
+arm7 03801FF0 SND_SetTrackAllocatableChannel       # [A] pokediamond SND_seq.s, 30 insns
+arm7 03802068 SND_SetTrackMute                     # [A] pokediamond SND_seq.s, 29 insns
+arm7 038020DC SND_SkipSeq                          # [A] pokediamond SND_seq.s, 51 insns
+arm7 038021A8 SND_PauseSeq                         # [A] pokediamond SND_seq.s, 33 insns
+arm7 0380222C SND_StopSeq                          # [A] pokediamond SND_seq.s, 23 insns
+arm7 03802288 SND_StartSeq                         # [A] pokediamond SND_seq.s, 7 insns
+arm7 038022A4 SND_StartPreparedSeq                 # [A] pokediamond SND_seq.s, 8 insns
+arm7 038022C4 SND_PrepareSeq                       # [A] pokediamond SND_seq.s, 85 insns
+arm7 03802418 SND_SeqMain                          # [A] pokediamond SND_seq.s, 40 insns
+arm7 038024B8 SND_SeqInit                          # [A] pokediamond SND_seq.s, 27 insns
+arm7 03802524 GetWaveData                          # [A] pokediamond SND_bank.s, 16 insns
+arm7 03802564 SND_NoteOn                           # [A] pokediamond SND_bank.s, 74 insns
+arm7 0380268C SND_GetWaveDataAddress               # [A] pokediamond SND_bank.s, 18 insns
+arm7 038026D4 SND_ReadInstData                     # [A] pokediamond SND_bank.s, 97 insns
+arm7 03802858 SND_UpdateSharedWork                 # [A] pokediamond SND_work.s, 40 insns
+arm7 038028F8 SND_SetPlayerGlobalVariable          # [A] pokediamond SND_work.s, 7 insns
+arm7 03802914 SND_SetPlayerLocalVariable           # [A] pokediamond SND_work.s, 8 insns
+arm7 03802934 AlarmHandler                         # [A] pokediamond SND_alarm.s, 12 insns
+arm7 03802964 SND_StopAlarm                        # [A] pokediamond SND_alarm.s, 16 insns
+arm7 038029A4 SND_StartAlarm                       # [A] pokediamond SND_alarm.s, 50 insns
+arm7 03802A6C SND_SetupAlarm                       # [A] pokediamond SND_alarm.s, 23 insns
+arm7 03802AC8 SND_AlarmInit                        # [A] pokediamond SND_alarm.s, 11 insns
+arm7 03802AF4 ReadDriverInfo                       # [A] pokediamond SND_command.s, 27 insns
+arm7 03802B60 StopTimer                            # [A] pokediamond SND_command.s, 49 insns
+arm7 03802C24 StartTimer                           # [A] pokediamond SND_command.s, 61 insns
+arm7 03802D18 SetChannelPan                        # [B] NitroSDK snd_command.c: reloc-verified: calls SND_SetChannelPan
+arm7 03802D60 SetChannelVolume                     # [A] pokediamond SND_command.s, 22 insns
+arm7 03802DB8 SetChannelTimer                      # [B] NitroSDK snd_command.c: reloc-verified: calls SND_SetChannelTimer
+arm7 03802E00 InitPXI                              # [A] pokediamond SND_command.s, 6 insns
+arm7 03802E18 PxiFifoCallback                      # [A] pokediamond SND_command.s, 21 insns
+arm7 03802E6C SND_CommandProc                      # [A] pokediamond SND_command.s, 286 insns
+arm7 038032E4 SND_CommandInit                      # [A] pokediamond SND_command.s, 16 insns
+arm7 03803330 CARD_GetRomHeader                    # [A] pokediamond CARD_common.s, 3 insns
+arm7 0380333C CARD_SetThreadPriority               # [A] pokediamond CARD_common.s, 18 insns
+arm7 03803384 CARD_Enable                          # [B] NitroSDK card_common.c: stores arg to CARDi_EnableFlag; order in card_common
+arm7 03803394 CARDi_InitCommon                     # [A] pokediamond CARD_common.s, 44 insns
+arm7 03803444 CARDi_SetWriteProtectCore            # [A] pokediamond CARD_spi.s, 39 insns
+arm7 038034E0 CARDi_EraseChipCore                  # [A] pokediamond CARD_spi.s, 22 insns
+arm7 03803538 CARDi_EraseBackupSectorCore          # [A] pokediamond CARD_spi.s, 37 insns
+arm7 038035CC CARDi_VerifyBackupCore               # [A] pokediamond CARD_spi.s, 42 insns
+arm7 03803674 CARDi_WriteBackupCore                # [A] pokediamond CARD_spi.s, 49 insns
+arm7 03803738 CARDi_ProgramBackupCore              # [A] pokediamond CARD_spi.s, 49 insns
+arm7 038037FC CARDi_ReadBackupCore                 # [A] pokediamond CARD_spi.s, 28 insns
+arm7 0380386C CARDi_InitStatusRegister             # [A] pokediamond CARD_spi.s, 43 insns
+arm7 03803918 CARDi_SendSpiAddressingCommand       # [A] pokediamond CARD_spi.s, 43 insns
+arm7 038039C4 CARDi_WriteEnable                    # [A] pokediamond CARD_spi.s, 79 insns
+arm7 03803A08 CARDi_CommVerifyCore                 # [A] pokediamond CARD_spi.s, 26 insns
+arm7 03803A70 CARDi_CommWriteCore                  # [A] pokediamond CARD_spi.s, 19 insns
+arm7 03803ABC CARDi_CommReadCore                   # [A] pokediamond CARD_spi.s, 17 insns
+arm7 03803B00 CARDi_CommArray                      # [A] pokediamond CARD_spi.s, 36 insns
+arm7 03803B90 CARDi_WaitPrevCommand                # [A] pokediamond CARD_spi.s, 17 insns
+arm7 03803BD4 CARDi_CommandCheckBusy               # [A] pokediamond CARD_spi.s, 27 insns
+arm7 03803C40 CARDi_CommandEnd                     # [A] pokediamond CARD_spi.s, 33 insns
+arm7 03803CC4 CARDi_CommandBegin                   # [B] NitroSDK card_spi.c: stores len to cardi_param.rest_comm; order in card_spi
+arm7 03803CD4 CARDi_GetRomAccessor                 # [B] NitroSDK card_rom.c: returns CARDi_ReadCard ptr; order in card_rom
+arm7 03803CE0 CARD_Init                            # [A] pokediamond CARD_rom.s, 31 insns
+arm7 03803D5C CARDi_ReadRomID                      # [A] pokediamond CARD_rom.s, 50 insns
+arm7 03803E24 CARDi_ReadRomIDCore                  # [A] pokediamond CARD_rom.s, 27 insns
+arm7 03803E90 CARDi_SetRomOp                       # [A] pokediamond CARD_rom.s, 40 insns
+arm7 03803F30 CARDi_TaskThread                     # [A] pokediamond CARD_thread.s, 131 insns
+arm7 0380413C CARDi_OnFifoRecv                     # [A] pokediamond CARD_fifo.s, 56 insns
+arm7 0380428C CARD_CheckPullOut_Polling            # [A] pokediamond CARD_pullOut.s, 58 insns
+arm7 03804374 CARD_IsCardIreqLo                    # [A] pokediamond CARD_pullOut.s, 11 insns
+arm7 038043A0 CARD_CompareCardID                   # [A] pokediamond CARD_pullOut.s, 26 insns
+arm7 03804408 CARD_IsPulledOut                     # [A] pokediamond CARD_pullOut.s, 20 insns
+arm7 03804484 CARD_InitPulledOutCallback           # [A] pokediamond CARD_pullOut.s, 24 insns
+arm7 03804560 MATH_CountPopulation                 # [A] pokediamond dtcm2.s, 17 insns
+arm7 03804680 SPIi_CheckEntry                      # [A] pokediamond SPI_main.s, 10 insns
+arm7 038046A8 SPIi_SetEntry                        # [A] pokediamond SPI_main.s, 53 insns
+arm7 0380477C SPIi_ReleaseException                # [A] pokediamond SPI_main.s, 17 insns
+arm7 038047C0 SPIi_GetException                    # [A] pokediamond SPI_main.s, 6 insns
+arm7 038047D8 SPIi_CheckException                  # [A] pokediamond SPI_main.s, 7 insns
+arm7 038047F4 SPIi_ReturnResult                    # [A] pokediamond SPI_main.s, 53 insns
+arm7 038048C8 SPI_Unlock                           # [A] pokediamond SPI_main.s, 27 insns
+arm7 03804934 SPI_Lock                             # [A] pokediamond SPI_main.s, 25 insns
+arm7 03804998 SPI_Init                             # [A] pokediamond SPI_main.s, 71 insns
+arm7 03804B74 TP_ExecuteProcess                    # [A] pokediamond SPI_tp.s, 141 insns
+arm7 03804E9C TP_AnalyzeCommand                    # [A] pokediamond SPI_tp.s, 112 insns
+arm7 0380505C TP_Init                              # [A] pokediamond SPI_tp.s, 68 insns
+arm7 0380516C TP_ExecSampling                      # [A] pokediamond SPI_tp.s, 148 insns
+arm7 03805710 PM_ExecuteProcess                    # [A] pokediamond SPI_pm.s, 98 insns
+arm7 03805898 PM_AnalyzeCommand                    # [A] pokediamond SPI_pm.s, 117 insns
+arm7 03805A6C PM_Init                              # [A] pokediamond SPI_pm.s, 15 insns
+arm7 03805AA8 PMi_SendPxiCommand                   # [A] pokediamond SPI_pm.s, 11 insns
+arm7 03805AD4 PMi_SendPxiData                      # [A] pokediamond SPI_pm.s, 12 insns
+arm7 03805B04 PMi_ResetControl                     # [A] pokediamond SPI_pm.s, 11 insns
+arm7 03805B30 PMi_SetControl                       # [A] pokediamond SPI_pm.s, 9 insns
+arm7 03805B54 PMi_GetRegister                      # [A] pokediamond SPI_pm.s, 37 insns
+arm7 03805BE8 PMi_SetRegister                      # [A] pokediamond SPI_pm.s, 29 insns
+arm7 03805C90 PMi_SetLED                           # [A] pokediamond SPI_pm.s, 26 insns
+arm7 03805CF8 PMi_SwitchUtilityProc                # [A] pokediamond SPI_pm.s, 75 insns
+arm7 03805E24 PMi_DoSleep                          # [A] pokediamond SPI_pm.s, 119 insns
+arm7 0380600C PM_GetLEDPattern                     # [A] pokediamond SPI_pm.s, 4 insns
+arm7 0380601C PM_SetLEDPattern                     # [A] pokediamond SPI_pm.s, 9 insns
+arm7 03806040 PM_SelfBlinkProc                     # [A] pokediamond SPI_pm.s, 74 insns
+arm7 0380620C WVR_Shutdown                         # [A] pokediamond dtcm2.s, 14 insns
+arm7 0380643C MIC_ExecuteProcess                   # [A] pokediamond SPI_mic.s, 151 insns
+arm7 0380673C MIC_AnalyzeCommand                   # [A] pokediamond SPI_mic.s, 181 insns
+arm7 03806A10 MIC_Init                             # [A] pokediamond SPI_mic.s, 16 insns
+arm7 03806A50 MIC_ExecSampling12                   # [A] pokediamond SPI_mic.s, 50 insns
+arm7 03806B18 MIC_ExecSampling8                    # [A] pokediamond SPI_mic.s, 147 insns
+arm7 03806D64 MIC_DisableMultipleInterrupt         # [A] pokediamond SPI_mic.s, 19 insns
+arm7 03806DB0 MIC_EnableMultipleInterrupt          # [A] pokediamond SPI_mic.s, 27 insns
+arm7 03806E1C MIC_SetIrqFunction                   # [A] pokediamond SPI_mic.s, 10 insns
+arm7 03806E44 CTRDGi_SendtoPxi                     # [A] pokediamond CTRDG.s, 18 insns
+arm7 03806E8C CTRDGi_UnlockByProcessor             # [A] pokediamond CTRDG.s, 10 insns
+arm7 03806EB4 CTRDGi_LockByProcessor               # [A] pokediamond CTRDG.s, 24 insns
+arm7 03806F14 CTRDGi_RestoreAccessCycle            # [A] pokediamond CTRDG.s, 13 insns
+arm7 03806F48 CTRDGi_ChangeLatestAccessCycle       # [A] pokediamond CTRDG.s, 18 insns
+arm7 03806F90 CTRDG_IsExisting                     # [A] pokediamond CTRDG.s, 73 insns
+arm7 038070B4 CTRDG_IsPulledOut                    # [A] pokediamond CTRDG.s, 22 insns
+arm7 0380710C CTRDGi_InitCommon                    # [A] pokediamond CTRDG.s, 16 insns
+arm7 038071DC CTRDGi_TerminateARM7                 # [B] NitroSDK ctrdg.c: calls VibPulseEdgeUpdate/SND_BeginSleep/WVR_Shutdown/OS_Terminate
+arm7 03807204 CTRDG_CheckPullOut_Polling           # [A] pokediamond CTRDG_sp.s, 69 insns
+arm7 03807318 CTRDGi_IsNinLogoOfAgb                # [A] pokediamond CTRDG_sp.s, 43 insns
+arm7 038073E0 CTRDG_VibPulseEdgeUpdate             # [A] pokediamond CTRDG_sp.s, 142 insns
+arm7 03807618 CTRDGi_CallbackForPulledOut          # [A] pokediamond CTRDG_sp.s, 11 insns
+arm7 03807644 CTRDGi_CallbackForInitModuleInfo     # [A] pokediamond CTRDG_sp.s, 14 insns
+arm7 0380767C CTRDGi_InitModuleInfo                # [A] pokediamond CTRDG_sp.s, 58 insns
+arm7 03807764 CTRDG_Init                           # [A] pokediamond CTRDG_sp.s, 43 insns
+arm7 03807810 _ll_udiv                             # [A] pokediamond wram2.s, 3 insns
+arm7 037FE9B8 MI_SwapWord                          # [B] NitroSDK mi_swap.c; same 2 insns (swp r0, r0, [r1]; bx lr) as arm9 MI_SwapWord

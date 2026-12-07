@@ -5,8 +5,8 @@
 	.section .main, "ax"
 
 
-	arm_func_start arm7_func_02380000
-arm7_func_02380000: @ 0x02380000
+	arm_func_start _start
+_start: @ 0x02380000
 	mov ip, #0x4000000
 	str ip, [ip, #0x208]
 	ldr r1, arm7_data_023800CC
@@ -97,7 +97,7 @@ arm7_data_023800F4: @ 0x023800F4
 	.word OS_IrqHandler
 	.global arm7_data_023800F8
 arm7_data_023800F8: @ 0x023800F8
-	.word arm7_func_037F8468
+	.word NitroSpMain
 	.global arm7_data_023800FC
 arm7_data_023800FC: @ 0x023800FC
 	.word 0xFFFF0000

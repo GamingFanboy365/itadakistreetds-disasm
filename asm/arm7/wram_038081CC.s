@@ -10,7 +10,7 @@ WMSP_GetBuffer4Callback2Wm9: @ 0x038081CC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_0380821C
-	bl arm7_func_037FCF24
+	bl OS_LockMutex
 	mov r5, #0x100
 	ldr r4, arm7_data_03808220
 	b .L_038081F0
@@ -55,11 +55,11 @@ WMSP_ReturnResult2Wm9: @ 0x03808228
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L_03808244
 	ldr r0, arm7_data_03808278
-	bl arm7_func_037FCEB4
+	bl OS_UnlockMutex
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -71,18 +71,18 @@ arm7_data_03808278: @ 0x03808278
 	.word 0x00040003
 	.word 0x00060005
 	.word 0x00000000
-	.word arm7_func_037FBB4C
+	.word OSi_IrqVBlank
 	.word arm7_func_037FBCB8
 	.word arm7_func_037FBCB8
-	.word arm7_func_037FBBD4
-	.word arm7_func_037FBBC4
-	.word arm7_func_037FBBB4
-	.word arm7_func_037FBBA4
+	.word OSi_IrqTimer0
+	.word OSi_IrqTimer1
+	.word OSi_IrqTimer2
+	.word OSi_IrqTimer3
 	.word arm7_func_037FBCB8
-	.word arm7_func_037FBC14
-	.word arm7_func_037FBC04
-	.word arm7_func_037FBBF4
-	.word arm7_func_037FBBE4
+	.word OSi_IrqDma0
+	.word OSi_IrqDma1
+	.word OSi_IrqDma2
+	.word OSi_IrqDma3
 	.word arm7_func_037FBCB8
 	.word arm7_func_037FBCB8
 	.word arm7_func_037FBCB8

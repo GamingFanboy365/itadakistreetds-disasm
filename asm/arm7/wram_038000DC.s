@@ -5,46 +5,46 @@
 	.section .wram, "ax"
 
 
-	arm_func_start arm7_func_038000DC
-arm7_func_038000DC: @ 0x038000DC
+	arm_func_start SND_IsExChannelActive
+SND_IsExChannelActive: @ 0x038000DC
 	ldrb r0, [r0, #3]
 	lsl r0, r0, #0x1f
 	lsr r0, r0, #0x1f
 	bx lr
 
-	arm_func_start arm7_func_038000EC
-arm7_func_038000EC: @ 0x038000EC
+	arm_func_start SND_ReleaseExChannel
+SND_ReleaseExChannel: @ 0x038000EC
 	mov r1, #3
 	strb r1, [r0, #2]
 	bx lr
 
-	arm_func_start arm7_func_038000F8
-arm7_func_038000F8: @ 0x038000F8
+	arm_func_start SND_SetExChannelRelease
+SND_SetExChannelRelease: @ 0x038000F8
 	push {r4, lr}
 	mov r4, r0
 	mov r0, r1
-	bl arm7_func_037FFBA4
+	bl CalcRelease
 	strh r0, [r4, #0x20]
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_03800114
-arm7_func_03800114: @ 0x03800114
+	arm_func_start SND_SetExChannelSustain
+SND_SetExChannelSustain: @ 0x03800114
 	strb r1, [r0, #0x1d]
 	bx lr
 
-	arm_func_start arm7_func_0380011C
-arm7_func_0380011C: @ 0x0380011C
+	arm_func_start SND_SetExChannelDecay
+SND_SetExChannelDecay: @ 0x0380011C
 	push {r4, lr}
 	mov r4, r0
 	mov r0, r1
-	bl arm7_func_037FFBA4
+	bl CalcRelease
 	strh r0, [r4, #0x1e]
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_03800138
-arm7_func_03800138: @ 0x03800138
+	arm_func_start SND_SetExChannelAttack
+SND_SetExChannelAttack: @ 0x03800138
 	cmp r1, #0x6d
 	rsblt r1, r1, #0xff
 	strblt r1, [r0, #0x1c]
@@ -57,8 +57,8 @@ arm7_func_03800138: @ 0x03800138
 arm7_data_03800158: @ 0x03800158
 	.word 0x03807F40
 
-	arm_func_start arm7_func_0380015C
-arm7_func_0380015C: @ 0x0380015C
+	arm_func_start SND_UpdateExChannelEnvelope
+SND_UpdateExChannelEnvelope: @ 0x0380015C
 	cmp r1, #0
 	beq .L_03800200
 	ldrb r1, [r0, #2]
@@ -116,8 +116,8 @@ arm7_func_0380015C: @ 0x0380015C
 arm7_data_0380020C: @ 0x0380020C
 	.word 0x03807E2C
 
-	arm_func_start arm7_func_03800210
-arm7_func_03800210: @ 0x03800210
+	arm_func_start SND_StartExChannelNoise
+SND_StartExChannelNoise: @ 0x03800210
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldrb r2, [r0]
@@ -131,7 +131,7 @@ arm7_func_03800210: @ 0x03800210
 	strb r2, [r0, #1]
 	ldr r2, arm7_data_03800258
 	strh r2, [r0, #0x3c]
-	bl arm7_func_037FFAAC
+	bl StartExChannel
 	mov r0, #1
 .L_0380024C:
 	add sp, sp, #4
@@ -141,8 +141,8 @@ arm7_func_03800210: @ 0x03800210
 arm7_data_03800258: @ 0x03800258
 	.word 0x00001F46
 
-	arm_func_start arm7_func_0380025C
-arm7_func_0380025C: @ 0x0380025C
+	arm_func_start SND_StartExChannelPsg
+SND_StartExChannelPsg: @ 0x0380025C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldrb r3, [r0]
@@ -158,7 +158,7 @@ arm7_func_0380025C: @ 0x0380025C
 	ldr r1, arm7_data_038002AC
 	strh r1, [r0, #0x3c]
 	mov r1, r2
-	bl arm7_func_037FFAAC
+	bl StartExChannel
 	mov r0, #1
 .L_038002A0:
 	add sp, sp, #4
@@ -168,8 +168,8 @@ arm7_func_0380025C: @ 0x0380025C
 arm7_data_038002AC: @ 0x038002AC
 	.word 0x00001F46
 
-	arm_func_start arm7_func_038002B0
-arm7_func_038002B0: @ 0x038002B0
+	arm_func_start SND_StartExChannelPcm
+SND_StartExChannelPcm: @ 0x038002B0
 	push {r4, lr}
 	mov r4, r0
 	mov lr, r2
@@ -181,13 +181,13 @@ arm7_func_038002B0: @ 0x038002B0
 	str lr, [r4, #0x44]
 	mov r0, r4
 	mov r1, r3
-	bl arm7_func_037FFAAC
+	bl StartExChannel
 	mov r0, #1
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_038002EC
-arm7_func_038002EC: @ 0x038002EC
+	arm_func_start SND_ExChannelMain
+SND_ExChannelMain: @ 0x038002EC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov r6, r0
@@ -229,7 +229,7 @@ arm7_func_038002EC: @ 0x038002EC
 	b .L_038003D0
 .L_03800384:
 	mov r0, r4
-	bl arm7_func_037FF0D0
+	bl SND_IsChannelActive
 	cmp r0, #0
 	bne .L_038003D0
 	ldr r3, [r5, #0x48]
@@ -260,11 +260,11 @@ arm7_func_038002EC: @ 0x038002EC
 	add sl, sl, r0, lsl #6
 	mov r0, r5
 	mov r1, r6
-	bl arm7_func_0380015C
+	bl SND_UpdateExChannelEnvelope
 	add r8, r8, r0
 	mov r0, r5
 	mov r1, r6
-	bl arm7_func_037FF9DC
+	bl SweepMain
 	add r2, sl, r0
 	ldrsh r0, [r5, #0xc]
 	add r1, r8, r0
@@ -274,7 +274,7 @@ arm7_func_038002EC: @ 0x038002EC
 	add sl, r2, r0
 	mov r0, r5
 	mov r1, r6
-	bl arm7_func_037FF940
+	bl LfoMain
 	ldrb r1, [r5, #0x28]
 	cmp r1, #0
 	beq .L_0380046C
@@ -330,11 +330,11 @@ arm7_func_038002EC: @ 0x038002EC
 	b .L_038005DC
 .L_038004FC:
 	mov r0, r8
-	bl arm7_func_037FF508
+	bl SND_CalcChannelVolume
 	mov r8, r0
 	ldrh r0, [r5, #0x3c]
 	mov r1, sl
-	bl arm7_func_037FF58C
+	bl SND_CalcTimer
 	ldrb r1, [r5, #1]
 	cmp r1, #1
 	ldreq r1, arm7_data_03800600
@@ -408,8 +408,8 @@ arm7_data_038005FC: @ 0x038005FC
 arm7_data_03800600: @ 0x03800600
 	.word 0x0000FFFC
 
-	arm_func_start arm7_func_03800604
-arm7_func_03800604: @ 0x03800604
+	arm_func_start SND_UpdateExChannel
+SND_UpdateExChannel: @ 0x03800604
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x18
 	mov r8, #0
@@ -428,7 +428,7 @@ arm7_func_03800604: @ 0x03800604
 	beq .L_0380064C
 	mov r0, r8
 	mov r1, r6
-	bl arm7_func_037FF204
+	bl SND_StopChannel
 .L_0380064C:
 	ldrb r0, [sb, #3]
 	lsl r0, r0, #0x18
@@ -464,7 +464,7 @@ arm7_func_03800604: @ 0x03800604
 	mov r0, r8
 	ldr r1, [sb, #0x44]
 	ldrb r2, [sb, #0x38]
-	bl arm7_func_037FF398
+	bl SND_SetupChannelPcm
 	b .L_03800784
 .L_038006D8:
 	ldrh r3, [sb, #0x24]
@@ -476,7 +476,7 @@ arm7_func_03800604: @ 0x03800604
 	ldr r1, [sb, #0x44]
 	and r2, r3, #0xff
 	asr r3, r3, #8
-	bl arm7_func_037FF2E0
+	bl SND_SetupChannelPsg
 	b .L_03800784
 .L_03800704:
 	ldrh r2, [sb, #0x24]
@@ -486,14 +486,14 @@ arm7_func_03800604: @ 0x03800604
 	and r1, r2, #0xff
 	asr r2, r2, #8
 	ldrh r3, [sb, #0x26]
-	bl arm7_func_037FF230
+	bl SND_SetupChannelNoise
 	b .L_03800784
 .L_03800728:
 	ands r0, r1, #4
 	beq .L_0380073C
 	mov r0, r8
 	ldrh r1, [sb, #0x26]
-	bl arm7_func_037FF168
+	bl SND_SetChannelTimer
 .L_0380073C:
 	ldrb r0, [sb, #3]
 	lsl r0, r0, #0x18
@@ -504,7 +504,7 @@ arm7_func_03800604: @ 0x03800604
 	mov r0, r8
 	and r1, r2, #0xff
 	asr r2, r2, #8
-	bl arm7_func_037FF180
+	bl SND_SetChannelVolume
 .L_03800764:
 	ldrb r0, [sb, #3]
 	lsl r0, r0, #0x18
@@ -513,7 +513,7 @@ arm7_func_03800604: @ 0x03800604
 	beq .L_03800784
 	mov r0, r8
 	ldrb r1, [sb, #0x23]
-	bl arm7_func_037FF0EC
+	bl SND_SetChannelPan
 .L_03800784:
 	add r8, r8, #1
 	cmp r8, #0x10
@@ -547,8 +547,8 @@ arm7_func_03800604: @ 0x03800604
 arm7_data_038007EC: @ 0x038007EC
 	.word 0x03808C04
 
-	arm_func_start arm7_func_038007F0
-arm7_func_038007F0: @ 0x038007F0
+	arm_func_start SND_ExChannelInit
+SND_ExChannelInit: @ 0x038007F0
 	mov ip, #0
 	ldr r2, arm7_data_03800844
 	mov r0, #0x54
@@ -581,8 +581,8 @@ arm7_data_03800848: @ 0x03800848
 arm7_data_0380084C: @ 0x0380084C
 	.word 0x03808BDC
 
-	arm_func_start arm7_func_03800850
-arm7_func_03800850: @ 0x03800850
+	arm_func_start SetTrackMute
+SetTrackMute: @ 0x03800850
 	push {r4, lr}
 	mov r4, r0
 	cmp r2, #3
@@ -612,22 +612,22 @@ arm7_func_03800850: @ 0x03800850
 	orr r2, r2, #4
 	strb r2, [r4]
 	mvn r2, #0
-	bl arm7_func_03801998
+	bl ReleaseTrackChannelAll
 	b .L_038008C8
 .L_038008AC:
 	ldrb r2, [r4]
 	orr r2, r2, #4
 	strb r2, [r4]
 	mov r2, #0x7f
-	bl arm7_func_03801998
+	bl ReleaseTrackChannelAll
 	mov r0, r4
-	bl arm7_func_0380195C
+	bl FreeTrackChannelAll
 .L_038008C8:
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_038008D0
-arm7_func_038008D0: @ 0x038008D0
+	arm_func_start AllocTrack
+AllocTrack: @ 0x038008D0
 	mov r0, #0
 	ldr r3, arm7_data_03800910
 	b .L_03800900
@@ -650,8 +650,8 @@ arm7_func_038008D0: @ 0x038008D0
 arm7_data_03800910: @ 0x03800910
 	.word 0x03809384
 
-	arm_func_start arm7_func_03800914
-arm7_func_03800914: @ 0x03800914
+	arm_func_start GetVariablePtr
+GetVariablePtr: @ 0x03800914
 	ldr r2, arm7_data_03800954
 	ldr r2, [r2]
 	cmp r2, #0
@@ -672,8 +672,8 @@ arm7_func_03800914: @ 0x03800914
 arm7_data_03800954: @ 0x03800954
 	.word 0x03808C00
 
-	arm_func_start arm7_func_03800958
-arm7_func_03800958: @ 0x03800958
+	arm_func_start PlayerSeqMain
+PlayerSeqMain: @ 0x03800958
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -683,7 +683,7 @@ arm7_func_03800958: @ 0x03800958
 .L_03800970:
 	mov r0, r8
 	mov r1, r5
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	cmp r0, #0
 	beq .L_038009B8
 	ldr r1, [r0, #0x28]
@@ -692,13 +692,13 @@ arm7_func_03800958: @ 0x03800958
 	mov r1, r8
 	mov r2, r5
 	mov r3, r7
-	bl arm7_func_038009D8
+	bl TrackSeqMain
 	cmp r0, #0
 	moveq r6, r4
 	beq .L_038009B8
 	mov r0, r8
 	mov r1, r5
-	bl arm7_func_038017FC
+	bl ClosePlayerTrack
 .L_038009B8:
 	add r5, r5, #1
 	cmp r5, #0x10
@@ -709,8 +709,8 @@ arm7_func_03800958: @ 0x03800958
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start arm7_func_038009D8
-arm7_func_038009D8: @ 0x038009D8
+	arm_func_start TrackSeqMain
+TrackSeqMain: @ 0x038009D8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	mov sb, r0
@@ -759,7 +759,7 @@ arm7_func_038009D8: @ 0x038009D8
 	bgt .L_03801394
 .L_03800A80:
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801DC8
+	bl InitCache
 	add r0, sb, #0x28
 	str r0, [sp, #0x1c]
 	mov r0, #2
@@ -779,7 +779,7 @@ arm7_func_038009D8: @ 0x038009D8
 	mov r4, fp
 	mov r6, sl
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r7, r0
 	ldr r0, [sb, #0x28]
 	add r0, r0, #1
@@ -787,7 +787,7 @@ arm7_func_038009D8: @ 0x038009D8
 	cmp r7, #0xa2
 	bne .L_03800B10
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r7, r0
 	ldr r0, [sb, #0x28]
 	add r0, r0, #1
@@ -799,7 +799,7 @@ arm7_func_038009D8: @ 0x038009D8
 	cmp r7, #0xa0
 	bne .L_03800B3C
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r7, r0
 	ldr r0, [sb, #0x28]
 	add r0, r0, #1
@@ -811,7 +811,7 @@ arm7_func_038009D8: @ 0x038009D8
 	cmp r7, #0xa1
 	bne .L_03800B68
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r7, r0
 	ldr r0, [sb, #0x28]
 	add r0, r0, #1
@@ -823,7 +823,7 @@ arm7_func_038009D8: @ 0x038009D8
 	ands r0, r7, #0x80
 	bne .L_03800C3C
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	str r0, [sp, #0xc]
 	ldr r0, [sp, #0x1c]
 	ldr r0, [r0]
@@ -835,7 +835,7 @@ arm7_func_038009D8: @ 0x038009D8
 	ldreq r2, [sp, #0x20]
 	mov r0, sb
 	mov r1, r8
-	bl arm7_func_03801BC0
+	bl ReadArg
 	mov r5, r0
 	ldrsb r0, [sb, #0x13]
 	add r4, r7, r0
@@ -862,7 +862,7 @@ arm7_func_038009D8: @ 0x038009D8
 	mov r1, r8
 	mov r2, r4
 	ldr r3, [sp, #0xc]
-	bl arm7_func_038013A4
+	bl NoteOnCommandProc
 .L_03800C10:
 	strb r4, [sb, #0x14]
 	ldrb r0, [sb]
@@ -910,7 +910,7 @@ arm7_func_038009D8: @ 0x038009D8
 	ldreq r2, [sp, #0x20]
 	mov r0, sb
 	mov r1, r8
-	bl arm7_func_03801BC0
+	bl ReadArg
 	cmp r6, #0
 	beq .L_03801374
 	cmp r7, #0x80
@@ -935,33 +935,33 @@ arm7_func_038009D8: @ 0x038009D8
 	b .L_03801374
 .L_03800D04:
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r4, r0
 	ldr r0, [sb, #0x28]
 	add r0, r0, #1
 	str r0, [sb, #0x28]
 	mov r0, sb
-	bl arm7_func_03801CC8
+	bl Read24
 	mov r5, r0
 	cmp r6, #0
 	beq .L_03801374
 	mov r0, r8
 	mov r1, r4
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	movs r4, r0
 	beq .L_03801374
 	cmp r4, sb
 	beq .L_03801374
 	mov r1, r8
-	bl arm7_func_03801850
+	bl CloseTrack
 	mov r0, r4
 	ldr r1, [sb, #0x24]
 	mov r2, r5
-	bl arm7_func_03801AB8
+	bl StartTrack
 	b .L_03801374
 .L_03800D68:
 	mov r0, sb
-	bl arm7_func_03801CC8
+	bl Read24
 	cmp r6, #0
 	ldrne r1, [sb, #0x24]
 	addne r0, r1, r0
@@ -969,7 +969,7 @@ arm7_func_038009D8: @ 0x038009D8
 	b .L_03801374
 .L_03800D84:
 	mov r0, sb
-	bl arm7_func_03801CC8
+	bl Read24
 	cmp r6, #0
 	beq .L_03801374
 	ldrb r1, [sb, #0x3b]
@@ -991,7 +991,7 @@ arm7_func_038009D8: @ 0x038009D8
 	moveq r2, fp
 	mov r0, sb
 	mov r1, r8
-	bl arm7_func_03801BC0
+	bl ReadArg
 	strb r0, [sp, #0x2c]
 	cmp r6, #0
 	beq .L_03801374
@@ -1137,15 +1137,15 @@ arm7_func_038009D8: @ 0x038009D8
 	mov r0, sb
 	mov r1, r8
 	ldr r2, [sp, #0x28]
-	bl arm7_func_03801998
+	bl ReleaseTrackChannelAll
 	mov r0, sb
-	bl arm7_func_0380195C
+	bl FreeTrackChannelAll
 	b .L_03801374
 .L_03800F8C:
 	mov r0, sb
 	mov r1, r8
 	ldrb r2, [sp, #0x2c]
-	bl arm7_func_03800850
+	bl SetTrackMute
 	b .L_03801374
 .L_03800FA0:
 	ldrb r1, [sp, #0x2c]
@@ -1184,7 +1184,7 @@ arm7_func_038009D8: @ 0x038009D8
 	beq .L_03801374
 	mov r0, r8
 	ldrb r1, [sp, #0x2c]
-	bl arm7_func_03800914
+	bl GetVariablePtr
 	b .L_03801374
 .L_03801024:
 	cmp r4, #0
@@ -1192,7 +1192,7 @@ arm7_func_038009D8: @ 0x038009D8
 	moveq r2, sl
 	mov r0, sb
 	mov r1, r8
-	bl arm7_func_03801BC0
+	bl ReadArg
 	lsl r0, r0, #0x10
 	asr r0, r0, #0x10
 	cmp r6, #0
@@ -1212,7 +1212,7 @@ arm7_func_038009D8: @ 0x038009D8
 	b .L_03801374
 .L_03801078:
 	ldr r0, [sb, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	str r0, [sp, #0x10]
 	ldr r0, [sb, #0x28]
 	add r0, r0, #1
@@ -1222,12 +1222,12 @@ arm7_func_038009D8: @ 0x038009D8
 	moveq r2, sl
 	mov r0, sb
 	mov r1, r8
-	bl arm7_func_03801BC0
+	bl ReadArg
 	lsl r0, r0, #0x10
 	asr r5, r0, #0x10
 	mov r0, r8
 	ldr r1, [sp, #0x10]
-	bl arm7_func_03800914
+	bl GetVariablePtr
 	mov r4, r0
 	cmp r6, #0
 	beq .L_03801374
@@ -1309,7 +1309,7 @@ arm7_func_038009D8: @ 0x038009D8
 	rsblt r0, r5, #0
 	lsllt r0, r0, #0x10
 	asrlt r5, r0, #0x10
-	bl arm7_func_037FF468
+	bl SND_CalcRandom
 	add r1, r5, #1
 	mul r1, r0, r1
 	asr r0, r1, #0x10
@@ -1458,8 +1458,8 @@ arm7_func_038009D8: @ 0x038009D8
 arm7_data_038013A0: @ 0x038013A0
 	.word 0x03808BE4
 
-	arm_func_start arm7_func_038013A4
-arm7_func_038013A4: @ 0x038013A4
+	arm_func_start NoteOnCommandProc
+NoteOnCommandProc: @ 0x038013A4
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x18
 	mov r8, r0
@@ -1482,7 +1482,7 @@ arm7_func_038013A4: @ 0x038013A4
 	ldrh r1, [r8, #2]
 	mov r2, r6
 	add r3, sp, #8
-	bl arm7_func_038026D4
+	bl SND_ReadInstData
 	cmp r0, #0
 	beq .L_0380159C
 	ldrb r0, [sp, #8]
@@ -1522,7 +1522,7 @@ arm7_func_038013A4: @ 0x038013A4
 	lsl r2, r2, #0x18
 	lsr r2, r2, #0x1f
 	ldr r3, arm7_data_038015AC
-	bl arm7_func_037FFFA4
+	bl SND_AllocExChannel
 	movs r4, r0
 	beq .L_0380159C
 	ldrb r0, [r8]
@@ -1537,13 +1537,13 @@ arm7_func_038013A4: @ 0x038013A4
 	mov r0, r4
 	mov r1, r6
 	mov r2, r5
-	bl arm7_func_03802564
+	bl SND_NoteOn
 	cmp r0, #0
 	bne .L_038014C8
 	mov r0, #0
 	strb r0, [r4, #0x22]
 	mov r0, r4
-	bl arm7_func_037FFF90
+	bl SND_FreeExChannel
 	b .L_0380159C
 .L_038014C8:
 	ldr r0, [r8, #0x3c]
@@ -1554,25 +1554,25 @@ arm7_func_038013A4: @ 0x038013A4
 	cmp r1, #0xff
 	beq .L_038014E8
 	mov r0, r4
-	bl arm7_func_03800138
+	bl SND_SetExChannelAttack
 .L_038014E8:
 	ldrb r1, [r8, #0xf]
 	cmp r1, #0xff
 	beq .L_038014FC
 	mov r0, r4
-	bl arm7_func_0380011C
+	bl SND_SetExChannelDecay
 .L_038014FC:
 	ldrb r1, [r8, #0x10]
 	cmp r1, #0xff
 	beq .L_03801510
 	mov r0, r4
-	bl arm7_func_03800114
+	bl SND_SetExChannelSustain
 .L_03801510:
 	ldrb r1, [r8, #0x11]
 	cmp r1, #0xff
 	beq .L_03801524
 	mov r0, r4
-	bl arm7_func_038000F8
+	bl SND_SetExChannelRelease
 .L_03801524:
 	ldrsh r0, [r8, #0x16]
 	strh r0, [r4, #0x32]
@@ -1616,10 +1616,10 @@ arm7_data_038015A8: @ 0x038015A8
 	.word 0x0000FFFF
 	.global arm7_data_038015AC
 arm7_data_038015AC: @ 0x038015AC
-	.word arm7_func_03801754
+	.word snd_seq_ChannelCallback
 
-	arm_func_start arm7_func_038015B0
-arm7_func_038015B0: @ 0x038015B0
+	arm_func_start UpdatePlayerChannel
+UpdatePlayerChannel: @ 0x038015B0
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, #0
@@ -1627,12 +1627,12 @@ arm7_func_038015B0: @ 0x038015B0
 .L_038015C0:
 	mov r0, r6
 	mov r1, r5
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	cmp r0, #0
 	beq .L_038015E0
 	mov r1, r6
 	mov r2, r4
-	bl arm7_func_038015F4
+	bl snd_seq_UpdateTrackChannel
 .L_038015E0:
 	add r5, r5, #1
 	cmp r5, #0x10
@@ -1640,8 +1640,8 @@ arm7_func_038015B0: @ 0x038015B0
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_038015F4
-arm7_func_038015F4: @ 0x038015F4
+	arm_func_start snd_seq_UpdateTrackChannel
+snd_seq_UpdateTrackChannel: @ 0x038015F4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -1724,7 +1724,7 @@ arm7_func_038015F4: @ 0x038015F4
 	beq .L_03801738
 	strb r4, [sb, #0x22]
 	mov r0, sb
-	bl arm7_func_038000EC
+	bl SND_ReleaseExChannel
 .L_03801738:
 	ldr sb, [sb, #0x50]
 .L_0380173C:
@@ -1737,8 +1737,8 @@ arm7_func_038015F4: @ 0x038015F4
 arm7_data_03801750: @ 0x03801750
 	.word 0x03807E2C
 
-	arm_func_start arm7_func_03801754
-arm7_func_03801754: @ 0x03801754
+	arm_func_start snd_seq_ChannelCallback
+snd_seq_ChannelCallback: @ 0x03801754
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -1747,7 +1747,7 @@ arm7_func_03801754: @ 0x03801754
 	bne .L_03801778
 	mov r1, #0
 	strb r1, [r5, #0x22]
-	bl arm7_func_037FFF90
+	bl SND_FreeExChannel
 .L_03801778:
 	ldr r1, [r4, #0x3c]
 	cmp r1, r5
@@ -1770,8 +1770,8 @@ arm7_func_03801754: @ 0x03801754
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_038017BC
-arm7_func_038017BC: @ 0x038017BC
+	arm_func_start FinishPlayer
+FinishPlayer: @ 0x038017BC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -1779,7 +1779,7 @@ arm7_func_038017BC: @ 0x038017BC
 .L_038017CC:
 	mov r0, r5
 	mov r1, r4
-	bl arm7_func_038017FC
+	bl ClosePlayerTrack
 	add r4, r4, #1
 	cmp r4, #0x10
 	blt .L_038017CC
@@ -1790,17 +1790,17 @@ arm7_func_038017BC: @ 0x038017BC
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_038017FC
-arm7_func_038017FC: @ 0x038017FC
+	arm_func_start ClosePlayerTrack
+ClosePlayerTrack: @ 0x038017FC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r4, r1
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	cmp r0, #0
 	beq .L_03801840
 	mov r1, r5
-	bl arm7_func_03801850
+	bl CloseTrack
 	add r3, r5, #8
 	ldr r2, arm7_data_0380184C
 	ldrb r1, [r3, r4]
@@ -1817,19 +1817,19 @@ arm7_func_038017FC: @ 0x038017FC
 arm7_data_0380184C: @ 0x0380184C
 	.word 0x03809384
 
-	arm_func_start arm7_func_03801850
-arm7_func_03801850: @ 0x03801850
+	arm_func_start CloseTrack
+CloseTrack: @ 0x03801850
 	push {r4, lr}
 	mov r4, r0
 	mvn r2, #0
-	bl arm7_func_03801998
+	bl ReleaseTrackChannelAll
 	mov r0, r4
-	bl arm7_func_0380195C
+	bl FreeTrackChannelAll
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_03801870
-arm7_func_03801870: @ 0x03801870
+	arm_func_start GetPlayerTrack
+GetPlayerTrack: @ 0x03801870
 	cmp r1, #0xf
 	movgt r0, #0
 	bxgt lr
@@ -1844,8 +1844,8 @@ arm7_func_03801870: @ 0x03801870
 arm7_data_03801898: @ 0x03801898
 	.word 0x03809384
 
-	arm_func_start arm7_func_0380189C
-arm7_func_0380189C: @ 0x0380189C
+	arm_func_start PlayerTempoMain
+PlayerTempoMain: @ 0x0380189C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -1867,11 +1867,11 @@ arm7_func_0380189C: @ 0x0380189C
 .L_038018DC:
 	mov r0, r6
 	mov r1, r7
-	bl arm7_func_03800958
+	bl PlayerSeqMain
 	cmp r0, #0
 	beq .L_038018FC
 	mov r0, r6
-	bl arm7_func_038017BC
+	bl FinishPlayer
 	b .L_03801908
 .L_038018FC:
 	add r4, r4, #1
@@ -1904,8 +1904,8 @@ arm7_func_0380189C: @ 0x0380189C
 arm7_data_03801958: @ 0x03801958
 	.word 0x03808C00
 
-	arm_func_start arm7_func_0380195C
-arm7_func_0380195C: @ 0x0380195C
+	arm_func_start FreeTrackChannelAll
+FreeTrackChannelAll: @ 0x0380195C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -1913,7 +1913,7 @@ arm7_func_0380195C: @ 0x0380195C
 	b .L_0380197C
 .L_03801970:
 	mov r0, r4
-	bl arm7_func_037FFF90
+	bl SND_FreeExChannel
 	ldr r4, [r4, #0x50]
 .L_0380197C:
 	cmp r4, #0
@@ -1924,32 +1924,32 @@ arm7_func_0380195C: @ 0x0380195C
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_03801998
-arm7_func_03801998: @ 0x03801998
+	arm_func_start ReleaseTrackChannelAll
+ReleaseTrackChannelAll: @ 0x03801998
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r4, r0
 	mov r7, r2
 	mov r2, #0
-	bl arm7_func_038015F4
+	bl snd_seq_UpdateTrackChannel
 	ldr r6, [r4, #0x3c]
 	and r5, r7, #0xff
 	mov r4, #1
 	b .L_038019F4
 .L_038019C0:
 	mov r0, r6
-	bl arm7_func_038000DC
+	bl SND_IsExChannelActive
 	cmp r0, #0
 	beq .L_038019F0
 	cmp r7, #0
 	blt .L_038019E4
 	mov r0, r6
 	mov r1, r5
-	bl arm7_func_038000F8
+	bl SND_SetExChannelRelease
 .L_038019E4:
 	strb r4, [r6, #0x22]
 	mov r0, r6
-	bl arm7_func_038000EC
+	bl SND_ReleaseExChannel
 .L_038019F0:
 	ldr r6, [r6, #0x50]
 .L_038019F4:
@@ -1959,8 +1959,8 @@ arm7_func_03801998: @ 0x03801998
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start arm7_func_03801A08
-arm7_func_03801A08: @ 0x03801A08
+	arm_func_start InitPlayer
+InitPlayer: @ 0x03801A08
 	push {r4, lr}
 	ldrb r2, [r0]
 	bic r2, r2, #4
@@ -2011,16 +2011,16 @@ arm7_func_03801A08: @ 0x03801A08
 arm7_data_03801AB4: @ 0x03801AB4
 	.word 0x03808C00
 
-	arm_func_start arm7_func_03801AB8
-arm7_func_03801AB8: @ 0x03801AB8
+	arm_func_start StartTrack
+StartTrack: @ 0x03801AB8
 	str r1, [r0, #0x24]
 	ldr r1, [r0, #0x24]
 	add r1, r1, r2
 	str r1, [r0, #0x28]
 	bx lr
 
-	arm_func_start arm7_func_03801ACC
-arm7_func_03801ACC: @ 0x03801ACC
+	arm_func_start snd_seq_InitTrack
+snd_seq_InitTrack: @ 0x03801ACC
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0
@@ -2075,7 +2075,7 @@ arm7_func_03801ACC: @ 0x03801ACC
 	ldr r0, arm7_data_03801BBC
 	strh r0, [r4, #0x1e]
 	add r0, r4, #0x18
-	bl arm7_func_037FFCC8
+	bl SND_InitLfoParam
 	mov r0, #0
 	str r0, [r4, #0x20]
 	str r0, [r4, #0x3c]
@@ -2085,8 +2085,8 @@ arm7_func_03801ACC: @ 0x03801ACC
 arm7_data_03801BBC: @ 0x03801BBC
 	.word 0x0000FFFF
 
-	arm_func_start arm7_func_03801BC0
-arm7_func_03801BC0: @ 0x03801BC0
+	arm_func_start ReadArg
+ReadArg: @ 0x03801BC0
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	mov r6, r1
@@ -2106,40 +2106,40 @@ arm7_func_03801BC0: @ 0x03801BC0
 	b .L_03801C20
 .L_03801BEC:
 	ldr r0, [r4, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r5, r0
 	ldr r0, [r4, #0x28]
 	add r0, r0, #1
 	str r0, [r4, #0x28]
 	b .L_03801C7C
 .L_03801C08:
-	bl arm7_func_03801D28
+	bl Read16
 	mov r5, r0
 	b .L_03801C7C
 .L_03801C14:
-	bl arm7_func_03801C88
+	bl ReadVar
 	mov r5, r0
 	b .L_03801C7C
 .L_03801C20:
 	ldr r0, [r4, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r1, r0
 	ldr r0, [r4, #0x28]
 	add r0, r0, #1
 	str r0, [r4, #0x28]
 	mov r0, r6
-	bl arm7_func_03800914
+	bl GetVariablePtr
 	cmp r0, #0
 	ldrshne r5, [r0]
 	b .L_03801C7C
 .L_03801C4C:
-	bl arm7_func_03801D28
+	bl Read16
 	lsl r5, r0, #0x10
 	mov r0, r4
-	bl arm7_func_03801D28
+	bl Read16
 	lsl r0, r0, #0x10
 	asr r4, r0, #0x10
-	bl arm7_func_037FF468
+	bl SND_CalcRandom
 	sub r1, r4, r5, asr #16
 	add r1, r1, #1
 	mul r1, r0, r1
@@ -2150,15 +2150,15 @@ arm7_func_03801BC0: @ 0x03801BC0
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_03801C88
-arm7_func_03801C88: @ 0x03801C88
+	arm_func_start ReadVar
+ReadVar: @ 0x03801C88
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, #0
 	add r4, r6, #0x28
 .L_03801C98:
 	ldr r0, [r6, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	ldr r1, [r4]
 	add r1, r1, #1
 	str r1, [r4]
@@ -2170,25 +2170,25 @@ arm7_func_03801C88: @ 0x03801C88
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_03801CC8
-arm7_func_03801CC8: @ 0x03801CC8
+	arm_func_start Read24
+Read24: @ 0x03801CC8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
 	ldr r0, [r4, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r5, r0
 	ldr r0, [r4, #0x28]
 	add r0, r0, #1
 	str r0, [r4, #0x28]
 	ldr r0, [r4, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	ldr r1, [r4, #0x28]
 	add r1, r1, #1
 	str r1, [r4, #0x28]
 	orr r5, r5, r0, lsl #8
 	ldr r0, [r4, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	ldr r1, [r4, #0x28]
 	add r1, r1, #1
 	str r1, [r4, #0x28]
@@ -2197,19 +2197,19 @@ arm7_func_03801CC8: @ 0x03801CC8
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_03801D28
-arm7_func_03801D28: @ 0x03801D28
+	arm_func_start Read16
+Read16: @ 0x03801D28
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	ldr r0, [r5, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	mov r4, r0
 	ldr r0, [r5, #0x28]
 	add r0, r0, #1
 	str r0, [r5, #0x28]
 	ldr r0, [r5, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	ldr r1, [r5, #0x28]
 	add r1, r1, #1
 	str r1, [r5, #0x28]
@@ -2220,8 +2220,8 @@ arm7_func_03801D28: @ 0x03801D28
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_03801D78
-arm7_func_03801D78: @ 0x03801D78
+	arm_func_start GetByteCache
+GetByteCache: @ 0x03801D78
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, arm7_data_03801DC0
@@ -2233,7 +2233,7 @@ arm7_func_03801D78: @ 0x03801D78
 	blo .L_03801DA4
 .L_03801D9C:
 	mov r0, r4
-	bl arm7_func_03801DC8
+	bl InitCache
 .L_03801DA4:
 	ldr r0, arm7_data_03801DC0
 	ldr r0, [r0]
@@ -2249,8 +2249,8 @@ arm7_data_03801DC0: @ 0x03801DC0
 arm7_data_03801DC4: @ 0x03801DC4
 	.word 0x03808BF0
 
-	arm_func_start arm7_func_03801DC8
-arm7_func_03801DC8: @ 0x03801DC8
+	arm_func_start InitCache
+InitCache: @ 0x03801DC8
 	bic r2, r0, #3
 	ldr r0, arm7_data_03801E00
 	str r2, [r0]
@@ -2269,8 +2269,8 @@ arm7_func_03801DC8: @ 0x03801DC8
 arm7_data_03801E00: @ 0x03801E00
 	.word 0x03808BE8
 
-	arm_func_start arm7_func_03801E04
-arm7_func_03801E04: @ 0x03801E04
+	arm_func_start SNDi_SetTrackParam
+SNDi_SetTrackParam: @ 0x03801E04
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r1
@@ -2290,7 +2290,7 @@ arm7_func_03801E04: @ 0x03801E04
 	beq .L_03801E80
 	mov r0, fp
 	mov r1, r6
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	cmp r0, #0
 	beq .L_03801E80
 	cmp r7, #1
@@ -2321,8 +2321,8 @@ arm7_func_03801E04: @ 0x03801E04
 arm7_data_03801EA4: @ 0x03801EA4
 	.word 0x03809144
 
-	arm_func_start arm7_func_03801EA8
-arm7_func_03801EA8: @ 0x03801EA8
+	arm_func_start SNDi_SetPlayerParam
+SNDi_SetPlayerParam: @ 0x03801EA8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr lr, arm7_data_03801EF0
@@ -2348,8 +2348,8 @@ arm7_func_03801EA8: @ 0x03801EA8
 arm7_data_03801EF0: @ 0x03801EF0
 	.word 0x03809144
 
-	arm_func_start arm7_func_03801EF4
-arm7_func_03801EF4: @ 0x03801EF4
+	arm_func_start SND_InvalidateBank
+SND_InvalidateBank: @ 0x03801EF4
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	mov r6, r1
@@ -2368,7 +2368,7 @@ arm7_func_03801EF4: @ 0x03801EF4
 	bhi .L_03801F3C
 	cmp r1, r6
 	bhi .L_03801F3C
-	bl arm7_func_038017BC
+	bl FinishPlayer
 .L_03801F3C:
 	add r5, r5, #1
 	cmp r5, #0x10
@@ -2379,8 +2379,8 @@ arm7_func_03801EF4: @ 0x03801EF4
 arm7_data_03801F50: @ 0x03801F50
 	.word 0x03809144
 
-	arm_func_start arm7_func_03801F54
-arm7_func_03801F54: @ 0x03801F54
+	arm_func_start SND_InvalidateSeq
+SND_InvalidateSeq: @ 0x03801F54
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -2401,7 +2401,7 @@ arm7_func_03801F54: @ 0x03801F54
 .L_03801F94:
 	mov r0, r8
 	mov r1, r6
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	cmp r0, #0
 	beq .L_03801FC8
 	ldr r0, [r0, #0x28]
@@ -2410,7 +2410,7 @@ arm7_func_03801F54: @ 0x03801F54
 	cmp r0, sb
 	bhi .L_03801FC8
 	mov r0, r8
-	bl arm7_func_038017BC
+	bl FinishPlayer
 	b .L_03801FD4
 .L_03801FC8:
 	add r6, r6, #1
@@ -2428,8 +2428,8 @@ arm7_func_03801F54: @ 0x03801F54
 arm7_data_03801FEC: @ 0x03801FEC
 	.word 0x03809144
 
-	arm_func_start arm7_func_03801FF0
-arm7_func_03801FF0: @ 0x03801FF0
+	arm_func_start SND_SetTrackAllocatableChannel
+SND_SetTrackAllocatableChannel: @ 0x03801FF0
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r6, r1
@@ -2445,7 +2445,7 @@ arm7_func_03801FF0: @ 0x03801FF0
 	beq .L_03802040
 	mov r0, r5
 	mov r1, r4
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	cmp r0, #0
 	strhne r7, [r0, #0x1e]
 	ldrbne r1, [r0]
@@ -2467,8 +2467,8 @@ arm7_func_03801FF0: @ 0x03801FF0
 arm7_data_03802064: @ 0x03802064
 	.word 0x03809144
 
-	arm_func_start arm7_func_03802068
-arm7_func_03802068: @ 0x03802068
+	arm_func_start SND_SetTrackMute
+SND_SetTrackMute: @ 0x03802068
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r1
@@ -2483,12 +2483,12 @@ arm7_func_03802068: @ 0x03802068
 	beq .L_038020B4
 	mov r0, r5
 	mov r1, r4
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	cmp r0, #0
 	beq .L_038020B4
 	mov r1, r5
 	mov r2, r6
-	bl arm7_func_03800850
+	bl SetTrackMute
 .L_038020B4:
 	add r4, r4, #1
 	lsr r7, r7, #1
@@ -2505,8 +2505,8 @@ arm7_func_03802068: @ 0x03802068
 arm7_data_038020D8: @ 0x038020D8
 	.word 0x03809144
 
-	arm_func_start arm7_func_038020DC
-arm7_func_038020DC: @ 0x038020DC
+	arm_func_start SND_SkipSeq
+SND_SkipSeq: @ 0x038020DC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r1
 	ldr r2, arm7_data_038021A0
@@ -2517,30 +2517,30 @@ arm7_func_038020DC: @ 0x038020DC
 .L_038020F8:
 	mov r0, r5
 	mov r1, r8
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	movs r7, r0
 	beq .L_03802120
 	mov r1, r5
 	mov r2, r4
-	bl arm7_func_03801998
+	bl ReleaseTrackChannelAll
 	mov r0, r7
-	bl arm7_func_0380195C
+	bl FreeTrackChannelAll
 .L_03802120:
 	add r8, r8, #1
 	cmp r8, #0x10
 	blt .L_038020F8
-	bl arm7_func_037FF7AC
+	bl SND_StopIntervalTimer
 	mov r4, #0
 	mov r7, r4
 	b .L_03802160
 .L_0380213C:
 	mov r0, r5
 	mov r1, r7
-	bl arm7_func_03800958
+	bl PlayerSeqMain
 	cmp r0, #0
 	beq .L_0380215C
 	mov r0, r5
-	bl arm7_func_038017BC
+	bl FinishPlayer
 	b .L_03802168
 .L_0380215C:
 	add r4, r4, #1
@@ -2548,7 +2548,7 @@ arm7_func_038020DC: @ 0x038020DC
 	cmp r4, r6
 	blo .L_0380213C
 .L_03802168:
-	bl arm7_func_037FF7C0
+	bl SND_StartIntervalTimer
 	ldr r0, arm7_data_038021A4
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2570,8 +2570,8 @@ arm7_data_038021A0: @ 0x038021A0
 arm7_data_038021A4: @ 0x038021A4
 	.word 0x03808C00
 
-	arm_func_start arm7_func_038021A8
-arm7_func_038021A8: @ 0x038021A8
+	arm_func_start SND_PauseSeq
+SND_PauseSeq: @ 0x038021A8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr r5, arm7_data_03802228
@@ -2591,14 +2591,14 @@ arm7_func_038021A8: @ 0x038021A8
 .L_038021E8:
 	mov r0, r4
 	mov r1, r7
-	bl arm7_func_03801870
+	bl GetPlayerTrack
 	movs r6, r0
 	beq .L_03802210
 	mov r1, r4
 	mov r2, r5
-	bl arm7_func_03801998
+	bl ReleaseTrackChannelAll
 	mov r0, r6
-	bl arm7_func_0380195C
+	bl FreeTrackChannelAll
 .L_03802210:
 	add r7, r7, #1
 	cmp r7, #0x10
@@ -2611,8 +2611,8 @@ arm7_func_038021A8: @ 0x038021A8
 arm7_data_03802228: @ 0x03802228
 	.word 0x03809144
 
-	arm_func_start arm7_func_0380222C
-arm7_func_0380222C: @ 0x0380222C
+	arm_func_start SND_StopSeq
+SND_StopSeq: @ 0x0380222C
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, arm7_data_03802280
@@ -2623,7 +2623,7 @@ arm7_func_0380222C: @ 0x0380222C
 	lsl r1, r1, #0x1f
 	lsrs r1, r1, #0x1f
 	beq .L_03802278
-	bl arm7_func_038017BC
+	bl FinishPlayer
 	ldr r0, arm7_data_03802284
 	ldr r2, [r0]
 	cmp r2, #0
@@ -2642,18 +2642,18 @@ arm7_data_03802280: @ 0x03802280
 arm7_data_03802284: @ 0x03802284
 	.word 0x03808C00
 
-	arm_func_start arm7_func_03802288
-arm7_func_03802288: @ 0x03802288
+	arm_func_start SND_StartSeq
+SND_StartSeq: @ 0x03802288
 	push {r4, lr}
 	mov r4, r0
-	bl arm7_func_038022C4
+	bl SND_PrepareSeq
 	mov r0, r4
-	bl arm7_func_038022A4
+	bl SND_StartPreparedSeq
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_038022A4
-arm7_func_038022A4: @ 0x038022A4
+	arm_func_start SND_StartPreparedSeq
+SND_StartPreparedSeq: @ 0x038022A4
 	ldr r2, arm7_data_038022C0
 	mov r1, #0x24
 	mul r1, r0, r1
@@ -2665,8 +2665,8 @@ arm7_func_038022A4: @ 0x038022A4
 arm7_data_038022C0: @ 0x038022C0
 	.word 0x03809144
 
-	arm_func_start arm7_func_038022C4
-arm7_func_038022C4: @ 0x038022C4
+	arm_func_start SND_PrepareSeq
+SND_PrepareSeq: @ 0x038022C4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -2682,27 +2682,27 @@ arm7_func_038022C4: @ 0x038022C4
 	lsrs r0, r0, #0x1f
 	beq .L_03802304
 	mov r0, r7
-	bl arm7_func_038017BC
+	bl FinishPlayer
 .L_03802304:
 	mov r0, r7
 	mov r1, r5
-	bl arm7_func_03801A08
-	bl arm7_func_038008D0
+	bl InitPlayer
+	bl AllocTrack
 	movs sb, r0
 	bmi .L_03802400
 	ldr r0, arm7_data_03802410
 	add r5, r0, sb, lsl #6
 	mov r0, r5
-	bl arm7_func_03801ACC
+	bl snd_seq_InitTrack
 	mov r0, r5
 	mov r1, r8
 	mov r2, r6
-	bl arm7_func_03801AB8
+	bl StartTrack
 	strb sb, [r7, #8]
 	ldr r0, [r5, #0x28]
-	bl arm7_func_03801DC8
+	bl InitCache
 	ldr r0, [r5, #0x28]
-	bl arm7_func_03801D78
+	bl GetByteCache
 	add r2, r5, #0x28
 	ldr r1, [r5, #0x28]
 	add r1, r1, #1
@@ -2713,7 +2713,7 @@ arm7_func_038022C4: @ 0x038022C4
 	strne r0, [r2]
 	bne .L_038023C8
 	mov r0, r5
-	bl arm7_func_03801D28
+	bl Read16
 	lsl r0, r0, #0xf
 	lsr r5, r0, #0x10
 	mov r6, #1
@@ -2722,11 +2722,11 @@ arm7_func_038022C4: @ 0x038022C4
 .L_03802390:
 	ands r0, r5, #1
 	beq .L_038023B4
-	bl arm7_func_038008D0
+	bl AllocTrack
 	movs sb, r0
 	bmi .L_038023C8
 	add r0, r8, sb, lsl #6
-	bl arm7_func_03801ACC
+	bl snd_seq_InitTrack
 	add r0, r7, r6
 	strb sb, [r0, #8]
 .L_038023B4:
@@ -2765,8 +2765,8 @@ arm7_data_03802410: @ 0x03802410
 arm7_data_03802414: @ 0x03802414
 	.word 0x03808C00
 
-	arm_func_start arm7_func_03802418
-arm7_func_03802418: @ 0x03802418
+	arm_func_start SND_SeqMain
+SND_SeqMain: @ 0x03802418
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r8, r0
 	mov r5, #0
@@ -2790,10 +2790,10 @@ arm7_func_03802418: @ 0x03802418
 	lsrs r0, r0, #0x1f
 	bne .L_03802474
 	mov r0, r7
-	bl arm7_func_0380189C
+	bl PlayerTempoMain
 .L_03802474:
 	mov r0, r7
-	bl arm7_func_038015B0
+	bl UpdatePlayerChannel
 .L_0380247C:
 	ldrb r0, [r7]
 	lsl r0, r0, #0x1f
@@ -2816,8 +2816,8 @@ arm7_data_038024B0: @ 0x038024B0
 arm7_data_038024B4: @ 0x038024B4
 	.word 0x03808C00
 
-	arm_func_start arm7_func_038024B8
-arm7_func_038024B8: @ 0x038024B8
+	arm_func_start SND_SeqInit
+SND_SeqInit: @ 0x038024B8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov lr, #0
@@ -2852,8 +2852,8 @@ arm7_data_0380251C: @ 0x0380251C
 arm7_data_03802520: @ 0x03802520
 	.word 0x03809384
 
-	arm_func_start arm7_func_03802524
-arm7_func_03802524: @ 0x03802524
+	arm_func_start GetWaveData
+GetWaveData: @ 0x03802524
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	add r0, r0, r1, lsl #3
@@ -2866,14 +2866,14 @@ arm7_func_03802524: @ 0x03802524
 	movhs r0, #0
 	bhs .L_03802558
 	mov r1, r2
-	bl arm7_func_0380268C
+	bl SND_GetWaveDataAddress
 .L_03802558:
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_03802564
-arm7_func_03802564: @ 0x03802564
+	arm_func_start SND_NoteOn
+SND_NoteOn: @ 0x03802564
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov sb, r0
@@ -2909,7 +2909,7 @@ arm7_func_03802564: @ 0x03802564
 	ldr r0, [sp, #0x20]
 	ldrh r1, [r5, #4]
 	ldrh r2, [r5, #2]
-	bl arm7_func_03802524
+	bl GetWaveData
 	mov r1, r0
 .L_038025DC:
 	cmp r1, #0
@@ -2918,18 +2918,18 @@ arm7_func_03802564: @ 0x03802564
 	mov r0, sb
 	add r2, r1, #0xc
 	mov r3, r6
-	bl arm7_func_038002B0
+	bl SND_StartExChannelPcm
 	b .L_03802624
 .L_038025FC:
 	mov r0, sb
 	ldrh r1, [r5, #2]
 	mov r2, r6
-	bl arm7_func_0380025C
+	bl SND_StartExChannelPsg
 	b .L_03802624
 .L_03802610:
 	mov r0, sb
 	mov r1, r6
-	bl arm7_func_03800210
+	bl SND_StartExChannelNoise
 	b .L_03802624
 .L_03802620:
 	mov r0, #0
@@ -2943,16 +2943,16 @@ arm7_func_03802564: @ 0x03802564
 	strb r7, [sb, #9]
 	mov r0, sb
 	ldrb r1, [r5, #7]
-	bl arm7_func_03800138
+	bl SND_SetExChannelAttack
 	mov r0, sb
 	ldrb r1, [r5, #8]
-	bl arm7_func_0380011C
+	bl SND_SetExChannelDecay
 	mov r0, sb
 	ldrb r1, [r5, #9]
-	bl arm7_func_03800114
+	bl SND_SetExChannelSustain
 	mov r0, sb
 	mov r1, r4
-	bl arm7_func_038000F8
+	bl SND_SetExChannelRelease
 	ldrb r0, [r5, #0xb]
 	sub r0, r0, #0x40
 	strb r0, [sb, #0xa]
@@ -2962,8 +2962,8 @@ arm7_func_03802564: @ 0x03802564
 	pop {r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 
-	arm_func_start arm7_func_0380268C
-arm7_func_0380268C: @ 0x0380268C
+	arm_func_start SND_GetWaveDataAddress
+SND_GetWaveDataAddress: @ 0x0380268C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -2985,8 +2985,8 @@ arm7_func_0380268C: @ 0x0380268C
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_038026D4
-arm7_func_038026D4: @ 0x038026D4
+	arm_func_start SND_ReadInstData
+SND_ReadInstData: @ 0x038026D4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r6, r0
@@ -3118,8 +3118,8 @@ arm7_func_038026D4: @ 0x038026D4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start arm7_func_03802858
-arm7_func_03802858: @ 0x03802858
+	arm_func_start SND_UpdateSharedWork
+SND_UpdateSharedWork: @ 0x03802858
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r5, #0
@@ -3132,7 +3132,7 @@ arm7_func_03802858: @ 0x03802858
 	mov r6, #1
 .L_03802880:
 	mov r0, r7
-	bl arm7_func_037FF0D0
+	bl SND_IsChannelActive
 	cmp r0, #0
 	orrne r0, r5, r6, lsl r7
 	lslne r0, r0, #0x10
@@ -3141,13 +3141,13 @@ arm7_func_03802858: @ 0x03802858
 	cmp r7, #0x10
 	blt .L_03802880
 	mov r0, #0
-	bl arm7_func_037FF8D0
+	bl SND_IsCaptureActive
 	cmp r0, #0
 	orrne r0, r4, #1
 	lslne r0, r0, #0x10
 	lsrne r4, r0, #0x10
 	mov r0, #1
-	bl arm7_func_037FF8D0
+	bl SND_IsCaptureActive
 	cmp r0, #0
 	orrne r0, r4, #2
 	lslne r0, r0, #0x10
@@ -3165,8 +3165,8 @@ arm7_func_03802858: @ 0x03802858
 arm7_data_038028F4: @ 0x038028F4
 	.word 0x03808C00
 
-	arm_func_start arm7_func_038028F8
-arm7_func_038028F8: @ 0x038028F8
+	arm_func_start SND_SetPlayerGlobalVariable
+SND_SetPlayerGlobalVariable: @ 0x038028F8
 	ldr r2, arm7_data_03802910
 	ldr r2, [r2]
 	add r0, r2, r0, lsl #1
@@ -3177,8 +3177,8 @@ arm7_func_038028F8: @ 0x038028F8
 arm7_data_03802910: @ 0x03802910
 	.word 0x03808C00
 
-	arm_func_start arm7_func_03802914
-arm7_func_03802914: @ 0x03802914
+	arm_func_start SND_SetPlayerLocalVariable
+SND_SetPlayerLocalVariable: @ 0x03802914
 	ldr r3, arm7_data_03802930
 	ldr ip, [r3]
 	mov r3, #0x24
@@ -3190,8 +3190,8 @@ arm7_func_03802914: @ 0x03802914
 arm7_data_03802930: @ 0x03802930
 	.word 0x03808C00
 
-	arm_func_start arm7_func_03802934
-arm7_func_03802934: @ 0x03802934
+	arm_func_start AlarmHandler
+AlarmHandler: @ 0x03802934
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, #7
@@ -3200,14 +3200,14 @@ arm7_func_03802934: @ 0x03802934
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L_03802944
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_03802964
-arm7_func_03802964: @ 0x03802964
+	arm_func_start SND_StopAlarm
+SND_StopAlarm: @ 0x03802964
 	push {r4, lr}
 	ldr r1, arm7_data_038029A0
 	add r4, r1, r0, lsl #6
@@ -3228,8 +3228,8 @@ arm7_func_03802964: @ 0x03802964
 arm7_data_038029A0: @ 0x038029A0
 	.word 0x03809B84
 
-	arm_func_start arm7_func_038029A4
-arm7_func_038029A4: @ 0x038029A4
+	arm_func_start SND_StartAlarm
+SND_StartAlarm: @ 0x038029A4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -3263,7 +3263,7 @@ arm7_func_038029A4: @ 0x038029A4
 	bl OS_SetAlarm
 	b .L_03802A50
 .L_03802A20:
-	bl arm7_func_037FD7AC
+	bl OS_GetTick
 	mov r2, r0
 	ldr r0, arm7_data_03802A68
 	str r0, [sp, #4]
@@ -3286,10 +3286,10 @@ arm7_data_03802A64: @ 0x03802A64
 	.word 0x03809B84
 	.global arm7_data_03802A68
 arm7_data_03802A68: @ 0x03802A68
-	.word arm7_func_03802934
+	.word AlarmHandler
 
-	arm_func_start arm7_func_03802A6C
-arm7_func_03802A6C: @ 0x03802A6C
+	arm_func_start SND_SetupAlarm
+SND_SetupAlarm: @ 0x03802A6C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r1
 	mov r7, r2
@@ -3317,8 +3317,8 @@ arm7_func_03802A6C: @ 0x03802A6C
 arm7_data_03802AC4: @ 0x03802AC4
 	.word 0x03809B84
 
-	arm_func_start arm7_func_03802AC8
-arm7_func_03802AC8: @ 0x03802AC8
+	arm_func_start SND_AlarmInit
+SND_AlarmInit: @ 0x03802AC8
 	mov r3, #0
 	mov r2, r3
 	ldr r1, arm7_data_03802AF0
@@ -3334,8 +3334,8 @@ arm7_func_03802AC8: @ 0x03802AC8
 arm7_data_03802AF0: @ 0x03802AF0
 	.word 0x03808C04
 
-	arm_func_start arm7_func_03802AF4
-arm7_func_03802AF4: @ 0x03802AF4
+	arm_func_start ReadDriverInfo
+ReadDriverInfo: @ 0x03802AF4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3349,7 +3349,7 @@ arm7_func_03802AF4: @ 0x03802AF4
 	mov r4, #0
 .L_03802B20:
 	mov r0, r4
-	bl arm7_func_037FF05C
+	bl SND_GetChannelControl
 	add r1, r5, r4, lsl #2
 	add r1, r1, #0x1000
 	str r0, [r1, #0x180]
@@ -3357,7 +3357,7 @@ arm7_func_03802AF4: @ 0x03802AF4
 	cmp r4, #0x10
 	blt .L_03802B20
 	mov r0, #0
-	bl arm7_func_037FFD74
+	bl SND_GetLockedChannel
 	add r1, r5, #0x1000
 	str r0, [r1, #0x1c4]
 	add sp, sp, #4
@@ -3367,8 +3367,8 @@ arm7_func_03802AF4: @ 0x03802AF4
 arm7_data_03802B5C: @ 0x03802B5C
 	.word 0x03808C04
 
-	arm_func_start arm7_func_03802B60
-arm7_func_03802B60: @ 0x03802B60
+	arm_func_start StopTimer
+StopTimer: @ 0x03802B60
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -3383,7 +3383,7 @@ arm7_func_03802B60: @ 0x03802B60
 	ands r0, sb, #1
 	beq .L_03802B98
 	mov r0, r8
-	bl arm7_func_03802964
+	bl SND_StopAlarm
 .L_03802B98:
 	add r8, r8, #1
 	lsr sb, sb, #1
@@ -3400,7 +3400,7 @@ arm7_func_03802B60: @ 0x03802B60
 	beq .L_03802BCC
 	mov r0, r8
 	mov r1, r5
-	bl arm7_func_037FF204
+	bl SND_StopChannel
 .L_03802BCC:
 	add r8, r8, #1
 	lsr r7, r7, #1
@@ -3420,7 +3420,7 @@ arm7_func_03802B60: @ 0x03802B60
 	strbne r1, [r0]
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	bl arm7_func_03802858
+	bl SND_UpdateSharedWork
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, lr}
 	bx lr
@@ -3431,8 +3431,8 @@ arm7_data_03802C1C: @ 0x03802C1C
 arm7_data_03802C20: @ 0x03802C20
 	.word 0x04000509
 
-	arm_func_start arm7_func_03802C24
-arm7_func_03802C24: @ 0x03802C24
+	arm_func_start StartTimer
+StartTimer: @ 0x03802C24
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -3484,7 +3484,7 @@ arm7_func_03802C24: @ 0x03802C24
 	ands r0, r5, #1
 	beq .L_03802CDC
 	mov r0, r6
-	bl arm7_func_038029A4
+	bl SND_StartAlarm
 .L_03802CDC:
 	add r6, r6, #1
 	lsr r5, r5, #1
@@ -3496,7 +3496,7 @@ arm7_func_03802C24: @ 0x03802C24
 .L_03802CF4:
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	bl arm7_func_03802858
+	bl SND_UpdateSharedWork
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -3510,8 +3510,8 @@ arm7_data_03802D10: @ 0x03802D10
 arm7_data_03802D14: @ 0x03802D14
 	.word 0x04000509
 
-	arm_func_start arm7_func_03802D18
-arm7_func_03802D18: @ 0x03802D18
+	arm_func_start SetChannelPan
+SetChannelPan: @ 0x03802D18
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -3522,7 +3522,7 @@ arm7_func_03802D18: @ 0x03802D18
 	beq .L_03802D40
 	mov r0, r4
 	mov r1, r5
-	bl arm7_func_037FF0EC
+	bl SND_SetChannelPan
 .L_03802D40:
 	add r4, r4, #1
 	lsr r6, r6, #1
@@ -3535,8 +3535,8 @@ arm7_func_03802D18: @ 0x03802D18
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_03802D60
-arm7_func_03802D60: @ 0x03802D60
+	arm_func_start SetChannelVolume
+SetChannelVolume: @ 0x03802D60
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -3550,7 +3550,7 @@ arm7_func_03802D60: @ 0x03802D60
 	mov r0, r4
 	mov r1, r6
 	mov r2, r5
-	bl arm7_func_037FF180
+	bl SND_SetChannelVolume
 .L_03802D94:
 	add r4, r4, #1
 	lsr r7, r7, #1
@@ -3564,8 +3564,8 @@ arm7_func_03802D60: @ 0x03802D60
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start arm7_func_03802DB8
-arm7_func_03802DB8: @ 0x03802DB8
+	arm_func_start SetChannelTimer
+SetChannelTimer: @ 0x03802DB8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -3576,7 +3576,7 @@ arm7_func_03802DB8: @ 0x03802DB8
 	beq .L_03802DE0
 	mov r0, r4
 	mov r1, r5
-	bl arm7_func_037FF168
+	bl SND_SetChannelTimer
 .L_03802DE0:
 	add r4, r4, #1
 	lsr r6, r6, #1
@@ -3589,21 +3589,21 @@ arm7_func_03802DB8: @ 0x03802DB8
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_03802E00
-arm7_func_03802E00: @ 0x03802E00
+	arm_func_start InitPXI
+InitPXI: @ 0x03802E00
 	mov r0, #7
 	ldr r1, arm7_data_03802E10
 	ldr ip, arm7_data_03802E14
 	bx ip
 	.global arm7_data_03802E10
 arm7_data_03802E10: @ 0x03802E10
-	.word arm7_func_03802E18
+	.word PxiFifoCallback
 	.global arm7_data_03802E14
 arm7_data_03802E14: @ 0x03802E14
-	.word arm7_func_037FEBB8
+	.word PXI_SetFifoRecvCallback
 
-	arm_func_start arm7_func_03802E18
-arm7_func_03802E18: @ 0x03802E18
+	arm_func_start PxiFifoCallback
+PxiFifoCallback: @ 0x03802E18
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r1
@@ -3619,7 +3619,7 @@ arm7_func_03802E18: @ 0x03802E18
 .L_03802E48:
 	cmp r5, #0
 	bne .L_03802E54
-	bl arm7_func_037FF764
+	bl SND_SendWakeupMessage
 .L_03802E54:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -3630,8 +3630,8 @@ arm7_func_03802E18: @ 0x03802E18
 arm7_data_03802E68: @ 0x03802E68
 	.word 0x03809D84
 
-	arm_func_start arm7_func_03802E6C
-arm7_func_03802E6C: @ 0x03802E6C
+	arm_func_start SND_CommandProc
+SND_CommandProc: @ 0x03802E6C
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x34
 	ldr r7, arm7_data_038032D4
@@ -3728,39 +3728,39 @@ arm7_func_03802E6C: @ 0x03802E6C
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x30]
-	bl arm7_func_03802288
+	bl SND_StartSeq
 	b .L_03803294
 .L_03802F5C:
 	ldr r0, [sp, #0x24]
-	bl arm7_func_0380222C
+	bl SND_StopSeq
 	b .L_03803294
 .L_03802F68:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x30]
-	bl arm7_func_038022C4
+	bl SND_PrepareSeq
 	b .L_03803294
 .L_03802F80:
 	ldr r0, [sp, #0x24]
-	bl arm7_func_038022A4
+	bl SND_StartPreparedSeq
 	b .L_03803294
 .L_03802F8C:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_038021A8
+	bl SND_PauseSeq
 	b .L_03803294
 .L_03802F9C:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_038020DC
+	bl SND_SkipSeq
 	b .L_03803294
 .L_03802FAC:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x30]
-	bl arm7_func_03801EA8
+	bl SNDi_SetPlayerParam
 	b .L_03803294
 .L_03802FC4:
 	ldr r1, [sp, #0x24]
@@ -3771,19 +3771,19 @@ arm7_func_03802E6C: @ 0x03802E6C
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x30]
-	bl arm7_func_03801E04
+	bl SNDi_SetTrackParam
 	b .L_03803294
 .L_03802FEC:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
-	bl arm7_func_03802068
+	bl SND_SetTrackMute
 	b .L_03803294
 .L_03803000:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
-	bl arm7_func_03801FF0
+	bl SND_SetTrackAllocatableChannel
 	b .L_03803294
 .L_03803014:
 	ldr r0, [sp, #0x24]
@@ -3791,28 +3791,28 @@ arm7_func_03802E6C: @ 0x03802E6C
 	ldr r2, [sp, #0x2c]
 	lsl r2, r2, #0x10
 	asr r2, r2, #0x10
-	bl arm7_func_03802914
+	bl SND_SetPlayerLocalVariable
 	b .L_03803294
 .L_03803030:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	lsl r1, r1, #0x10
 	asr r1, r1, #0x10
-	bl arm7_func_038028F8
+	bl SND_SetPlayerGlobalVariable
 	b .L_03803294
 .L_03803048:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x30]
-	bl arm7_func_03802C24
+	bl StartTimer
 	b .L_03803294
 .L_03803060:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x30]
-	bl arm7_func_03802B60
+	bl StopTimer
 	b .L_03803294
 .L_03803078:
 	ldr r1, [sp, #0x2c]
@@ -3831,7 +3831,7 @@ arm7_func_03802E6C: @ 0x03802E6C
 	and r1, r1, #1
 	ldr r2, [sp, #0x24]
 	ldr r3, [sp, #0x28]
-	bl arm7_func_037FF8E8
+	bl SND_SetupCapture
 	b .L_03803294
 .L_038030C0:
 	ldr r0, [sp, #0x30]
@@ -3841,23 +3841,23 @@ arm7_func_03802E6C: @ 0x03802E6C
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	mov r2, #0
-	bl arm7_func_03802A6C
+	bl SND_SetupAlarm
 	b .L_03803294
 .L_038030E4:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_03802DB8
+	bl SetChannelTimer
 	b .L_03803294
 .L_038030F4:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
-	bl arm7_func_03802D60
+	bl SetChannelVolume
 	b .L_03803294
 .L_03803108:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_03802D18
+	bl SetChannelPan
 	b .L_03803294
 .L_03803118:
 	ldr r3, [sp, #0x30]
@@ -3885,7 +3885,7 @@ arm7_func_03802E6C: @ 0x03802E6C
 	and r2, r2, #3
 	lsr r3, r3, #0x1a
 	and r3, r3, #3
-	bl arm7_func_037FF398
+	bl SND_SetupChannelPcm
 	b .L_03803294
 .L_03803184:
 	ldr r1, [sp, #0x2c]
@@ -3899,7 +3899,7 @@ arm7_func_03802E6C: @ 0x03802E6C
 	and r2, r3, #0x7f
 	lsr r3, r3, #8
 	and r3, r3, #3
-	bl arm7_func_037FF2E0
+	bl SND_SetupChannelPsg
 	b .L_03803294
 .L_038031B8:
 	ldr r3, [sp, #0x2c]
@@ -3911,56 +3911,56 @@ arm7_func_03802E6C: @ 0x03802E6C
 	lsr r2, r2, #8
 	and r2, r2, #3
 	and r3, r6, r3, lsr #8
-	bl arm7_func_037FF230
+	bl SND_SetupChannelNoise
 	b .L_03803294
 .L_038031E4:
 	ldr r0, [sp, #0x24]
-	bl arm7_func_037FEFF8
+	bl SNDi_SetSurroundDecay
 	b .L_03803294
 .L_038031F0:
 	ldr r0, [sp, #0x24]
-	bl arm7_func_037FEE54
+	bl SND_SetMasterVolume
 	b .L_03803294
 .L_038031FC:
 	ldr r0, [sp, #0x24]
-	bl arm7_func_037FF06C
+	bl SND_SetMasterPan
 	b .L_03803294
 .L_03803208:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x30]
-	bl arm7_func_037FEE1C
+	bl SND_SetOutputSelector
 	b .L_03803294
 .L_03803220:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_037FFDD0
+	bl SND_LockChannel
 	b .L_03803294
 .L_03803230:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_037FFD94
+	bl SND_UnlockChannel
 	b .L_03803294
 .L_03803240:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_037FFEC8
+	bl SND_StopUnlockedChannel
 	b .L_03803294
 .L_03803250:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_03801F54
+	bl SND_InvalidateSeq
 	b .L_03803294
 .L_03803260:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_03801EF4
+	bl SND_InvalidateBank
 	b .L_03803294
 .L_03803270:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
-	bl arm7_func_037FFCEC
+	bl SND_InvalidateWave
 	b .L_03803294
 .L_03803280:
 	ldr r0, [sp, #0x24]
@@ -3968,7 +3968,7 @@ arm7_func_03802E6C: @ 0x03802E6C
 	b .L_03803294
 .L_0380328C:
 	ldr r0, [sp, #0x24]
-	bl arm7_func_03802AF4
+	bl ReadDriverInfo
 .L_03803294:
 	ldr lr, [sp, #0x1c]
 .L_03803298:
@@ -4001,15 +4001,15 @@ arm7_data_038032DC: @ 0x038032DC
 arm7_data_038032E0: @ 0x038032E0
 	.word 0x003FFFFF
 
-	arm_func_start arm7_func_038032E4
-arm7_func_038032E4: @ 0x038032E4
+	arm_func_start SND_CommandInit
+SND_CommandInit: @ 0x038032E4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_03803318
 	ldr r1, arm7_data_0380331C
 	mov r2, #8
 	bl OS_InitMessageQueue
-	bl arm7_func_03802E00
+	bl InitPXI
 	mov r1, #0
 	ldr r0, arm7_data_03803320
 	str r1, [r0]
@@ -4032,18 +4032,18 @@ arm7_func_03803324: @ 0x03803324
 	bx ip
 	.global arm7_data_0380332C
 arm7_data_0380332C: @ 0x0380332C
-	.word arm7_func_03803CE0
+	.word CARD_Init
 
-	arm_func_start arm7_func_03803330
-arm7_func_03803330: @ 0x03803330
+	arm_func_start CARD_GetRomHeader
+CARD_GetRomHeader: @ 0x03803330
 	ldr r0, arm7_data_03803338
 	bx lr
 	.global arm7_data_03803338
 arm7_data_03803338: @ 0x03803338
 	.word 0x027FFA80
 
-	arm_func_start arm7_func_0380333C
-arm7_func_0380333C: @ 0x0380333C
+	arm_func_start CARD_SetThreadPriority
+CARD_SetThreadPriority: @ 0x0380333C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -4054,7 +4054,7 @@ arm7_func_0380333C: @ 0x0380333C
 	str r7, [r6, #0xf0]
 	add r0, r6, #0x48
 	ldr r1, [r6, #0xf0]
-	bl arm7_func_037FC350
+	bl OS_SetThreadPriority
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, r5
@@ -4065,8 +4065,8 @@ arm7_func_0380333C: @ 0x0380333C
 arm7_data_03803380: @ 0x03803380
 	.word 0x03809DE0
 
-	arm_func_start arm7_func_03803384
-arm7_func_03803384: @ 0x03803384
+	arm_func_start CARD_Enable
+CARD_Enable: @ 0x03803384
 	ldr r1, arm7_data_03803390
 	str r0, [r1]
 	bx lr
@@ -4074,8 +4074,8 @@ arm7_func_03803384: @ 0x03803384
 arm7_data_03803390: @ 0x03803390
 	.word 0x03809DC4
 
-	arm_func_start arm7_func_03803394
-arm7_func_03803394: @ 0x03803394
+	arm_func_start CARDi_InitCommon
+CARDi_InitCommon: @ 0x03803394
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mvn r1, #2
@@ -4099,18 +4099,18 @@ arm7_func_03803394: @ 0x03803394
 	ldr r0, arm7_data_03803430
 	ldr r1, arm7_data_03803434
 	ldr r3, arm7_data_03803438
-	bl arm7_func_037FC68C
+	bl OS_CreateThread
 	ldr r0, arm7_data_03803430
 	bl OS_WakeupThreadDirect
 	mov r0, #0xb
 	ldr r1, arm7_data_0380343C
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 	ldr r0, arm7_data_03803440
 	ldrh r0, [r0]
 	cmp r0, #2
 	beq .L_03803420
 	mov r0, #1
-	bl arm7_func_03803384
+	bl CARD_Enable
 .L_03803420:
 	add sp, sp, #0xc
 	ldm sp!, {lr}
@@ -4123,23 +4123,23 @@ arm7_data_03803430: @ 0x03803430
 	.word 0x03809E28
 	.global arm7_data_03803434
 arm7_data_03803434: @ 0x03803434
-	.word arm7_func_03803F30
+	.word CARDi_TaskThread
 	.global arm7_data_03803438
 arm7_data_03803438: @ 0x03803438
 	.word 0x0380A400
 	.global arm7_data_0380343C
 arm7_data_0380343C: @ 0x0380343C
-	.word arm7_func_0380413C
+	.word CARDi_OnFifoRecv
 	.global arm7_data_03803440
 arm7_data_03803440: @ 0x03803440
 	.word 0x027FFC40
 
-	arm_func_start arm7_func_03803444
-arm7_func_03803444: @ 0x03803444
+	arm_func_start CARDi_SetWriteProtectCore
+CARDi_SetWriteProtectCore: @ 0x03803444
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #8
 	mov r4, r0
-	bl arm7_func_03803B90
+	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq .L_038034CC
 	ldr r0, arm7_data_038034D8
@@ -4154,17 +4154,17 @@ arm7_func_03803444: @ 0x03803444
 	ldr r5, arm7_data_038034DC
 	mov r4, #5
 .L_03803488:
-	bl arm7_func_038039C4
+	bl CARDi_WriteEnable
 	mov r0, r8
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	mov r0, r7
 	mov r1, r6
 	mov r2, r8
 	mov r3, r5
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, r4
 	mov r1, r6
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldr r0, [sl]
 	cmp r0, #4
 	bne .L_038034CC
@@ -4180,27 +4180,27 @@ arm7_data_038034D8: @ 0x038034D8
 	.word 0x03809DE0
 	.global arm7_data_038034DC
 arm7_data_038034DC: @ 0x038034DC
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 
-	arm_func_start arm7_func_038034E0
-arm7_func_038034E0: @ 0x038034E0
+	arm_func_start CARDi_EraseChipCore
+CARDi_EraseChipCore: @ 0x038034E0
 	push {r4, lr}
-	bl arm7_func_03803B90
+	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq .L_03803524
 	ldr r0, arm7_data_0380352C
 	ldr r4, [r0]
-	bl arm7_func_038039C4
+	bl CARDi_WriteEnable
 	mov r0, #1
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	ldr r0, arm7_data_03803530
 	mov r1, #0
 	mov r2, #1
 	ldr r3, arm7_data_03803534
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	ldr r0, [r4, #0x34]
 	ldr r1, [r4, #0x38]
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 .L_03803524:
 	pop {r4, lr}
 	bx lr
@@ -4212,10 +4212,10 @@ arm7_data_03803530: @ 0x03803530
 	.word 0x03807F54
 	.global arm7_data_03803534
 arm7_data_03803534: @ 0x03803534
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 
-	arm_func_start arm7_func_03803538
-arm7_func_03803538: @ 0x03803538
+	arm_func_start CARDi_EraseBackupSectorCore
+CARDi_EraseBackupSectorCore: @ 0x03803538
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	mov r6, r1
@@ -4228,22 +4228,22 @@ arm7_func_03803538: @ 0x03803538
 	movne r0, #2
 	strne r0, [r5]
 	bne .L_038035C0
-	bl arm7_func_03803B90
+	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq .L_038035C0
 	mov r8, #0xd8
 	b .L_038035B8
 .L_0380357C:
-	bl arm7_func_038039C4
+	bl CARDi_WriteEnable
 	ldr r0, [r5, #0x24]
 	add r0, r0, #1
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	mov r0, r7
 	mov r1, r8
-	bl arm7_func_03803918
+	bl CARDi_SendSpiAddressingCommand
 	ldr r0, [r5, #0x3c]
 	ldr r1, [r5, #0x40]
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldr r0, [r5]
 	cmp r0, #0
 	bne .L_038035C0
@@ -4259,14 +4259,14 @@ arm7_func_03803538: @ 0x03803538
 arm7_data_038035C8: @ 0x038035C8
 	.word 0x03809DE0
 
-	arm_func_start arm7_func_038035CC
-arm7_func_038035CC: @ 0x038035CC
+	arm_func_start CARDi_VerifyBackupCore
+CARDi_VerifyBackupCore: @ 0x038035CC
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
-	bl arm7_func_03803B90
+	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq .L_0380365C
 	ldr r0, arm7_data_03803668
@@ -4277,18 +4277,18 @@ arm7_func_038035CC: @ 0x038035CC
 	ldr r0, [r4, #0x24]
 	add r0, r0, #1
 	add r0, r0, r5
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	mov r0, r7
 	mov r1, #3
-	bl arm7_func_03803918
+	bl CARDi_SendSpiAddressingCommand
 	mov r0, r6
 	mov r1, #0
 	mov r2, r5
 	ldr r3, arm7_data_03803670
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, #0
 	mov r1, r0
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldr r0, [r4]
 	cmp r0, #0
 	bne .L_0380365C
@@ -4309,16 +4309,16 @@ arm7_data_0380366C: @ 0x0380366C
 	.word 0x0380A404
 	.global arm7_data_03803670
 arm7_data_03803670: @ 0x03803670
-	.word arm7_func_03803A08
+	.word CARDi_CommVerifyCore
 
-	arm_func_start arm7_func_03803674
-arm7_func_03803674: @ 0x03803674
+	arm_func_start CARDi_WriteBackupCore
+CARDi_WriteBackupCore: @ 0x03803674
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
 	mov sb, r1
 	mov r8, r2
-	bl arm7_func_03803B90
+	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq .L_03803724
 	ldr r0, arm7_data_03803730
@@ -4334,22 +4334,22 @@ arm7_func_03803674: @ 0x03803674
 	sub r5, r6, r0
 	cmp r5, r8
 	movhi r5, r8
-	bl arm7_func_038039C4
+	bl CARDi_WriteEnable
 	ldr r0, [r7, #0x24]
 	add r0, r0, #1
 	add r0, r0, r5
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	mov r0, sl
 	mov r1, fp
-	bl arm7_func_03803918
+	bl CARDi_SendSpiAddressingCommand
 	mov r0, sb
 	ldr r1, [sp]
 	mov r2, r5
 	ldr r3, arm7_data_03803734
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	ldr r0, [r7, #0x2c]
 	ldr r1, [r7, #0x30]
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldr r0, [r7]
 	cmp r0, #0
 	bne .L_03803724
@@ -4368,16 +4368,16 @@ arm7_data_03803730: @ 0x03803730
 	.word 0x03809DE0
 	.global arm7_data_03803734
 arm7_data_03803734: @ 0x03803734
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 
-	arm_func_start arm7_func_03803738
-arm7_func_03803738: @ 0x03803738
+	arm_func_start CARDi_ProgramBackupCore
+CARDi_ProgramBackupCore: @ 0x03803738
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
 	mov sb, r1
 	mov r8, r2
-	bl arm7_func_03803B90
+	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq .L_038037E8
 	ldr r0, arm7_data_038037F4
@@ -4393,22 +4393,22 @@ arm7_func_03803738: @ 0x03803738
 	sub r5, r6, r0
 	cmp r5, r8
 	movhi r5, r8
-	bl arm7_func_038039C4
+	bl CARDi_WriteEnable
 	ldr r0, [r7, #0x24]
 	add r0, r0, #1
 	add r0, r0, r5
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	mov r0, sl
 	ldr r1, [sp]
-	bl arm7_func_03803918
+	bl CARDi_SendSpiAddressingCommand
 	mov r0, sb
 	mov r1, fp
 	mov r2, r5
 	ldr r3, arm7_data_038037F8
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	ldr r0, [r7, #0x28]
 	mov r1, fp
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldr r0, [r7]
 	cmp r0, #0
 	bne .L_038037E8
@@ -4427,15 +4427,15 @@ arm7_data_038037F4: @ 0x038037F4
 	.word 0x03809DE0
 	.global arm7_data_038037F8
 arm7_data_038037F8: @ 0x038037F8
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 
-	arm_func_start arm7_func_038037FC
-arm7_func_038037FC: @ 0x038037FC
+	arm_func_start CARDi_ReadBackupCore
+CARDi_ReadBackupCore: @ 0x038037FC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl arm7_func_03803B90
+	bl CARDi_WaitPrevCommand
 	cmp r0, #0
 	beq .L_0380385C
 	ldr r0, arm7_data_03803864
@@ -4443,18 +4443,18 @@ arm7_func_038037FC: @ 0x038037FC
 	ldr r0, [r0, #0x24]
 	add r0, r0, #1
 	add r0, r0, r4
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	mov r0, r6
 	mov r1, #3
-	bl arm7_func_03803918
+	bl CARDi_SendSpiAddressingCommand
 	mov r0, #0
 	mov r1, r5
 	mov r2, r4
 	ldr r3, arm7_data_03803868
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, #0
 	mov r1, r0
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 .L_0380385C:
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -4463,10 +4463,10 @@ arm7_data_03803864: @ 0x03803864
 	.word 0x03809DE0
 	.global arm7_data_03803868
 arm7_data_03803868: @ 0x03803868
-	.word arm7_func_03803ABC
+	.word CARDi_CommReadCore
 
-	arm_func_start arm7_func_0380386C
-arm7_func_0380386C: @ 0x0380386C
+	arm_func_start CARDi_InitStatusRegister
+CARDi_InitStatusRegister: @ 0x0380386C
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r0, arm7_data_03803908
@@ -4481,25 +4481,25 @@ arm7_func_0380386C: @ 0x0380386C
 	mov r0, #5
 	strb r0, [sp]
 	mov r0, #2
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	add r0, sp, #0
 	mov r1, #0
 	mov r2, #1
 	ldr r3, arm7_data_03803910
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, #0
 	add r1, sp, #1
 	mov r2, #1
 	ldr r3, arm7_data_03803914
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, #0
 	mov r1, r0
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldrb r0, [sp, #1]
 	cmp r0, r4
 	beq .L_038038F0
 	mov r0, r4
-	bl arm7_func_03803444
+	bl CARDi_SetWriteProtectCore
 .L_038038F0:
 	mov r1, #1
 	ldr r0, arm7_data_0380390C
@@ -4516,13 +4516,13 @@ arm7_data_0380390C: @ 0x0380390C
 	.word 0x0380A400
 	.global arm7_data_03803910
 arm7_data_03803910: @ 0x03803910
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 	.global arm7_data_03803914
 arm7_data_03803914: @ 0x03803914
-	.word arm7_func_03803ABC
+	.word CARDi_CommReadCore
 
-	arm_func_start arm7_func_03803918
-arm7_func_03803918: @ 0x03803918
+	arm_func_start CARDi_SendSpiAddressingCommand
+CARDi_SendSpiAddressingCommand: @ 0x03803918
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, arm7_data_038039BC
@@ -4564,7 +4564,7 @@ arm7_func_03803918: @ 0x03803918
 	mov r1, #0
 	add r2, r2, #1
 	ldr r3, arm7_data_038039C0
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -4573,22 +4573,22 @@ arm7_data_038039BC: @ 0x038039BC
 	.word 0x03809DE0
 	.global arm7_data_038039C0
 arm7_data_038039C0: @ 0x038039C0
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 
-	arm_func_start arm7_func_038039C4
-arm7_func_038039C4: @ 0x038039C4
+	arm_func_start CARDi_WriteEnable
+CARDi_WriteEnable: @ 0x038039C4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #1
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	ldr r0, arm7_data_03803A00
 	mov r1, #0
 	mov r2, #1
 	ldr r3, arm7_data_03803A04
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, #0
 	mov r1, r0
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -4597,10 +4597,10 @@ arm7_data_03803A00: @ 0x03803A00
 	.word 0x03807F58
 	.global arm7_data_03803A04
 arm7_data_03803A04: @ 0x03803A04
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 
-	arm_func_start arm7_func_03803A08
-arm7_func_03803A08: @ 0x03803A08
+	arm_func_start CARDi_CommVerifyCore
+CARDi_CommVerifyCore: @ 0x03803A08
 	mov r2, #0
 	ldr r1, arm7_data_03803A68
 	strh r2, [r1]
@@ -4634,8 +4634,8 @@ arm7_data_03803A68: @ 0x03803A68
 arm7_data_03803A6C: @ 0x03803A6C
 	.word 0x040001A0
 
-	arm_func_start arm7_func_03803A70
-arm7_func_03803A70: @ 0x03803A70
+	arm_func_start CARDi_CommWriteCore
+CARDi_CommWriteCore: @ 0x03803A70
 	sub sp, sp, #8
 	ldr r1, [r0, #4]
 	ldrb r2, [r1]
@@ -4661,8 +4661,8 @@ arm7_data_03803AB4: @ 0x03803AB4
 arm7_data_03803AB8: @ 0x03803AB8
 	.word 0x040001A0
 
-	arm_func_start arm7_func_03803ABC
-arm7_func_03803ABC: @ 0x03803ABC
+	arm_func_start CARDi_CommReadCore
+CARDi_CommReadCore: @ 0x03803ABC
 	mov r2, #0
 	ldr r1, arm7_data_03803AF8
 	strh r2, [r1]
@@ -4686,8 +4686,8 @@ arm7_data_03803AF8: @ 0x03803AF8
 arm7_data_03803AFC: @ 0x03803AFC
 	.word 0x040001A0
 
-	arm_func_start arm7_func_03803B00
-arm7_func_03803B00: @ 0x03803B00
+	arm_func_start CARDi_CommArray
+CARDi_CommArray: @ 0x03803B00
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r2
 	mov r6, r3
@@ -4734,13 +4734,13 @@ arm7_data_03803B88: @ 0x03803B88
 arm7_data_03803B8C: @ 0x03803B8C
 	.word 0x040001A0
 
-	arm_func_start arm7_func_03803B90
-arm7_func_03803B90: @ 0x03803B90
+	arm_func_start CARDi_WaitPrevCommand
+CARDi_WaitPrevCommand: @ 0x03803B90
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
 	mov r1, #0x32
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldr r0, arm7_data_03803BD0
 	ldr r1, [r0]
 	ldr r0, [r1]
@@ -4756,25 +4756,25 @@ arm7_func_03803B90: @ 0x03803B90
 arm7_data_03803BD0: @ 0x03803BD0
 	.word 0x03809DE0
 
-	arm_func_start arm7_func_03803BD4
-arm7_func_03803BD4: @ 0x03803BD4
+	arm_func_start CARDi_CommandCheckBusy
+CARDi_CommandCheckBusy: @ 0x03803BD4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
-	bl arm7_func_03803CC4
+	bl CARDi_CommandBegin
 	ldr r0, arm7_data_03803C34
 	mov r1, #0
 	mov r2, #1
 	ldr r3, arm7_data_03803C38
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, #0
 	add r1, sp, #0
 	mov r2, #1
 	ldr r3, arm7_data_03803C3C
-	bl arm7_func_03803B00
+	bl CARDi_CommArray
 	mov r0, #0
 	mov r1, r0
-	bl arm7_func_03803C40
+	bl CARDi_CommandEnd
 	ldrb r0, [sp]
 	ands r0, r0, #1
 	moveq r0, #1
@@ -4787,13 +4787,13 @@ arm7_data_03803C34: @ 0x03803C34
 	.word 0x03807F5C
 	.global arm7_data_03803C38
 arm7_data_03803C38: @ 0x03803C38
-	.word arm7_func_03803A70
+	.word CARDi_CommWriteCore
 	.global arm7_data_03803C3C
 arm7_data_03803C3C: @ 0x03803C3C
-	.word arm7_func_03803ABC
+	.word CARDi_CommReadCore
 
-	arm_func_start arm7_func_03803C40
-arm7_func_03803C40: @ 0x03803C40
+	arm_func_start CARDi_CommandEnd
+CARDi_CommandEnd: @ 0x03803C40
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
@@ -4801,7 +4801,7 @@ arm7_func_03803C40: @ 0x03803C40
 	beq .L_03803CB8
 	cmp r5, #0
 	beq .L_03803C60
-	bl arm7_func_037FC2AC
+	bl OS_Sleep
 .L_03803C60:
 	cmp r4, #0
 	beq .L_03803CA0
@@ -4813,16 +4813,16 @@ arm7_func_03803C40: @ 0x03803C40
 	movlt r5, r6
 	movge r5, r4
 	mov r0, r5
-	bl arm7_func_037FC2AC
+	bl OS_Sleep
 	sub r6, r6, r5
 .L_03803C8C:
-	bl arm7_func_03803BD4
+	bl CARDi_CommandCheckBusy
 	cmp r0, #0
 	bne .L_03803CA0
 	cmp r6, #0
 	bgt .L_03803C74
 .L_03803CA0:
-	bl arm7_func_03803BD4
+	bl CARDi_CommandCheckBusy
 	cmp r0, #0
 	moveq r1, #4
 	ldreq r0, arm7_data_03803CC0
@@ -4835,8 +4835,8 @@ arm7_func_03803C40: @ 0x03803C40
 arm7_data_03803CC0: @ 0x03803CC0
 	.word 0x03809DE0
 
-	arm_func_start arm7_func_03803CC4
-arm7_func_03803CC4: @ 0x03803CC4
+	arm_func_start CARDi_CommandBegin
+CARDi_CommandBegin: @ 0x03803CC4
 	ldr r1, arm7_data_03803CD0
 	str r0, [r1]
 	bx lr
@@ -4844,16 +4844,16 @@ arm7_func_03803CC4: @ 0x03803CC4
 arm7_data_03803CD0: @ 0x03803CD0
 	.word 0x0380A404
 
-	arm_func_start arm7_func_03803CD4
-arm7_func_03803CD4: @ 0x03803CD4
+	arm_func_start CARDi_GetRomAccessor
+CARDi_GetRomAccessor: @ 0x03803CD4
 	ldr r0, arm7_data_03803CDC
 	bx lr
 	.global arm7_data_03803CDC
 arm7_data_03803CDC: @ 0x03803CDC
 	.word arm7_func_03803E8C
 
-	arm_func_start arm7_func_03803CE0
-arm7_func_03803CE0: @ 0x03803CE0
+	arm_func_start CARD_Init
+CARD_Init: @ 0x03803CE0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, arm7_data_03803D50
@@ -4874,11 +4874,11 @@ arm7_func_03803CE0: @ 0x03803CE0
 	str r1, [r2, #0x40]
 	ldr r0, arm7_data_03803D54
 	str r1, [r0]
-	bl arm7_func_03803394
-	bl arm7_func_03803CD4
+	bl CARDi_InitCommon
+	bl CARDi_GetRomAccessor
 	ldr r1, arm7_data_03803D58
 	str r0, [r1]
-	bl arm7_func_03804484
+	bl CARD_InitPulledOutCallback
 .L_03803D44:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -4893,8 +4893,8 @@ arm7_data_03803D54: @ 0x03803D54
 arm7_data_03803D58: @ 0x03803D58
 	.word 0x0380A420
 
-	arm_func_start arm7_func_03803D5C
-arm7_func_03803D5C: @ 0x03803D5C
+	arm_func_start CARDi_ReadRomID
+CARDi_ReadRomID: @ 0x03803D5C
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r5, arm7_data_03803E20
 	bl OS_DisableInterrupts
@@ -4903,7 +4903,7 @@ arm7_func_03803D5C: @ 0x03803D5C
 	b .L_03803D7C
 .L_03803D74:
 	mov r0, r6
-	bl arm7_func_037FC4FC
+	bl OS_SleepThread
 .L_03803D7C:
 	ldr r0, [r5, #0xfc]
 	ands r0, r0, #4
@@ -4916,7 +4916,7 @@ arm7_func_03803D5C: @ 0x03803D5C
 	str r0, [r5, #0x40]
 	mov r0, r4
 	bl OS_RestoreInterrupts
-	bl arm7_func_03803E24
+	bl CARDi_ReadRomIDCore
 	mov r8, r0
 	ldr r7, arm7_data_03803E20
 	mov r1, #0
@@ -4952,13 +4952,13 @@ arm7_func_03803D5C: @ 0x03803D5C
 arm7_data_03803E20: @ 0x03803E20
 	.word 0x03809DE0
 
-	arm_func_start arm7_func_03803E24
-arm7_func_03803E24: @ 0x03803E24
+	arm_func_start CARDi_ReadRomIDCore
+CARDi_ReadRomIDCore: @ 0x03803E24
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0xb8000000
 	mov r1, #0
-	bl arm7_func_03803E90
+	bl CARDi_SetRomOp
 	ldr r0, arm7_data_03803E80
 	ldr r0, [r0]
 	ldr r0, [r0, #0x60]
@@ -4992,8 +4992,8 @@ arm7_data_03803E88: @ 0x03803E88
 arm7_func_03803E8C: @ 0x03803E8C
 	bx lr
 
-	arm_func_start arm7_func_03803E90
-arm7_func_03803E90: @ 0x03803E90
+	arm_func_start CARDi_SetRomOp
+CARDi_SetRomOp: @ 0x03803E90
 	ldr r3, arm7_data_03803F08
 .L_03803E94:
 	ldr r2, [r3]
@@ -5056,8 +5056,8 @@ arm7_data_03803F28: @ 0x03803F28
 arm7_data_03803F2C: @ 0x03803F2C
 	.word 0x040001AF
 
-	arm_func_start arm7_func_03803F30
-arm7_func_03803F30: @ 0x03803F30
+	arm_func_start CARDi_TaskThread
+CARDi_TaskThread: @ 0x03803F30
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr sb, arm7_data_03804138
@@ -5093,7 +5093,7 @@ arm7_func_03803F30: @ 0x03803F30
 .L_03803FA4:
 	str r5, [sb, #0xec]
 	mov r0, r8
-	bl arm7_func_037FC4FC
+	bl OS_SleepThread
 	b .L_03803F60
 .L_03803FB4:
 	ldr r0, [sp]
@@ -5140,10 +5140,10 @@ arm7_func_03803F30: @ 0x03803F30
 .L_03804024:
 	b .L_038040C0
 .L_03804028:
-	bl arm7_func_0380386C
+	bl CARDi_InitStatusRegister
 	b .L_038040D0
 .L_03804030:
-	bl arm7_func_03803E24
+	bl CARDi_ReadRomIDCore
 	ldr r1, [sb]
 	str r0, [r1, #8]
 	b .L_038040D0
@@ -5156,37 +5156,37 @@ arm7_func_03803F30: @ 0x03803F30
 	ldr r0, [r2, #0xc]
 	ldr r1, [r2, #0x10]
 	ldr r2, [r2, #0x14]
-	bl arm7_func_038037FC
+	bl CARDi_ReadBackupCore
 	b .L_038040D0
 .L_03804064:
 	ldr r2, [sb]
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0xc]
 	ldr r2, [r2, #0x14]
-	bl arm7_func_03803674
+	bl CARDi_WriteBackupCore
 	b .L_038040D0
 .L_0380407C:
 	ldr r2, [sb]
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0xc]
 	ldr r2, [r2, #0x14]
-	bl arm7_func_03803738
+	bl CARDi_ProgramBackupCore
 	b .L_038040D0
 .L_03804094:
 	ldr r2, [sb]
 	ldr r0, [r2, #0x10]
 	ldr r1, [r2, #0xc]
 	ldr r2, [r2, #0x14]
-	bl arm7_func_038035CC
+	bl CARDi_VerifyBackupCore
 	b .L_038040D0
 .L_038040AC:
 	ldr r1, [sb]
 	ldr r0, [r1, #0x10]
 	ldr r1, [r1, #0x14]
-	bl arm7_func_03803538
+	bl CARDi_EraseBackupSectorCore
 	b .L_038040D0
 .L_038040C0:
-	bl arm7_func_038034E0
+	bl CARDi_EraseChipCore
 	b .L_038040D0
 .L_038040C8:
 	ldr r0, [sb]
@@ -5195,7 +5195,7 @@ arm7_func_03803F30: @ 0x03803F30
 	mov r0, fp
 	mov r1, r6
 	mov r2, r6
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L_038040D0
 	bl OS_DisableInterrupts
@@ -5224,8 +5224,8 @@ arm7_func_03803F30: @ 0x03803F30
 arm7_data_03804138: @ 0x03804138
 	.word 0x03809DE0
 
-	arm_func_start arm7_func_0380413C
-arm7_func_0380413C: @ 0x0380413C
+	arm_func_start CARDi_OnFifoRecv
+CARDi_OnFifoRecv: @ 0x0380413C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0xb
@@ -5319,7 +5319,7 @@ arm7_func_0380421C: @ 0x0380421C
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_03804238
 	add sp, sp, #4
@@ -5331,16 +5331,16 @@ arm7_func_03804264: @ 0x03804264
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl arm7_func_038073E0
-	bl arm7_func_037FEEB8
-	bl arm7_func_0380620C
+	bl CTRDG_VibPulseEdgeUpdate
+	bl SND_BeginSleep
+	bl WVR_Shutdown
 	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_0380428C
-arm7_func_0380428C: @ 0x0380428C
+	arm_func_start CARD_CheckPullOut_Polling
+CARD_CheckPullOut_Polling: @ 0x0380428C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_03804360
@@ -5367,13 +5367,13 @@ arm7_func_0380428C: @ 0x0380428C
 	ldr r0, [r2]
 	add r0, r0, #0xa
 	str r0, [r1]
-	bl arm7_func_03804408
+	bl CARD_IsPulledOut
 	cmp r0, #0
 	beq .L_0380432C
 	mov r1, #1
 	ldr r0, arm7_data_03804360
 	str r1, [r0]
-	bl arm7_func_03803330
+	bl CARD_GetRomHeader
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	bne .L_0380432C
@@ -5412,8 +5412,8 @@ arm7_data_0380436C: @ 0x0380436C
 arm7_data_03804370: @ 0x03804370
 	.word 0x03808304
 
-	arm_func_start arm7_func_03804374
-arm7_func_03804374: @ 0x03804374
+	arm_func_start CARD_IsCardIreqLo
+CARD_IsCardIreqLo: @ 0x03804374
 	mov r2, #1
 	mov r0, r2
 	ldr r1, arm7_data_03804398
@@ -5430,8 +5430,8 @@ arm7_data_03804398: @ 0x03804398
 arm7_data_0380439C: @ 0x0380439C
 	.word 0x0380A648
 
-	arm_func_start arm7_func_038043A0
-arm7_func_038043A0: @ 0x038043A0
+	arm_func_start CARD_CompareCardID
+CARD_CompareCardID: @ 0x038043A0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_038043F8
@@ -5441,7 +5441,7 @@ arm7_func_038043A0: @ 0x038043A0
 	ldrne r0, arm7_data_03804400
 	ldr r0, [r0]
 	str r0, [sp]
-	bl arm7_func_03803D5C
+	bl CARDi_ReadRomID
 	ldr r1, [sp]
 	cmp r0, r1
 	moveq r0, #1
@@ -5467,8 +5467,8 @@ arm7_data_03804400: @ 0x03804400
 arm7_data_03804404: @ 0x03804404
 	.word 0x0380A648
 
-	arm_func_start arm7_func_03804408
-arm7_func_03804408: @ 0x03804408
+	arm_func_start CARD_IsPulledOut
+CARD_IsPulledOut: @ 0x03804408
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_03804450
@@ -5479,10 +5479,10 @@ arm7_func_03804408: @ 0x03804408
 	ldrb r0, [r0]
 	ands r0, r0, #1
 	beq .L_03804438
-	bl arm7_func_038043A0
+	bl CARD_CompareCardID
 	b .L_0380443C
 .L_03804438:
-	bl arm7_func_03804374
+	bl CARD_IsCardIreqLo
 .L_0380443C:
 	ldr r0, arm7_data_03804450
 	ldr r0, [r0]
@@ -5512,8 +5512,8 @@ arm7_func_03804458: @ 0x03804458
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_03804484
-arm7_func_03804484: @ 0x03804484
+	arm_func_start CARD_InitPulledOutCallback
+CARD_InitPulledOutCallback: @ 0x03804484
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_038044DC
@@ -5528,12 +5528,12 @@ arm7_func_03804484: @ 0x03804484
 .L_038044B0:
 	mov r0, r5
 	mov r1, r4
-	bl arm7_func_037FEB90
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L_038044B0
 	mov r0, #0xe
 	ldr r1, arm7_data_038044E0
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 .L_038044D0:
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -5576,8 +5576,8 @@ arm7_data_038044E0: @ 0x038044E0
 	.word 0x4770DF1B
 	.word 0x4770DF1C
 
-	arm_func_start arm7_func_03804560
-arm7_func_03804560: @ 0x03804560
+	arm_func_start MATH_CountPopulation
+MATH_CountPopulation: @ 0x03804560
 	ldr r1, arm7_data_03804598
 	and r1, r1, r0, lsr #1
 	sub r2, r0, r1
@@ -5627,15 +5627,15 @@ arm7_func_038045A4: @ 0x038045A4
 	b .L_038045E8
 .L_038045DC:
 	mov r0, r1
-	bl arm7_func_03804E9C
+	bl TP_AnalyzeCommand
 	b .L_03804608
 .L_038045E8:
 	mov r0, r1
-	bl arm7_func_0380673C
+	bl MIC_AnalyzeCommand
 	b .L_03804608
 .L_038045F4:
 	mov r0, r1
-	bl arm7_func_03805898
+	bl PM_AnalyzeCommand
 	b .L_03804608
 .L_03804600:
 	mov r0, r1
@@ -5672,13 +5672,13 @@ arm7_func_03804614: @ 0x03804614
 .L_03804658:
 	b .L_0380466C
 .L_0380465C:
-	bl arm7_func_03804B74
+	bl TP_ExecuteProcess
 	b .L_03804628
 .L_03804664:
-	bl arm7_func_0380643C
+	bl MIC_ExecuteProcess
 	b .L_03804628
 .L_0380466C:
-	bl arm7_func_03805710
+	bl PM_ExecuteProcess
 	b .L_03804628
 .L_03804674:
 	bl NVRAM_ExecuteProcess
@@ -5687,8 +5687,8 @@ arm7_func_03804614: @ 0x03804614
 arm7_data_0380467C: @ 0x0380467C
 	.word 0x0380A8FC
 
-	arm_func_start arm7_func_03804680
-arm7_func_03804680: @ 0x03804680
+	arm_func_start SPIi_CheckEntry
+SPIi_CheckEntry: @ 0x03804680
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_038046A4
@@ -5702,8 +5702,8 @@ arm7_func_03804680: @ 0x03804680
 arm7_data_038046A4: @ 0x038046A4
 	.word 0x0380A8FC
 
-	arm_func_start arm7_func_038046A8
-arm7_func_038046A8: @ 0x038046A8
+	arm_func_start SPIi_SetEntry
+SPIi_SetEntry: @ 0x038046A8
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, lr}
 	mov r5, r0
@@ -5769,8 +5769,8 @@ arm7_data_03804774: @ 0x03804774
 arm7_data_03804778: @ 0x03804778
 	.word 0x0380A8FC
 
-	arm_func_start arm7_func_0380477C
-arm7_func_0380477C: @ 0x0380477C
+	arm_func_start SPIi_ReleaseException
+SPIi_ReleaseException: @ 0x0380477C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_038047B8
@@ -5794,8 +5794,8 @@ arm7_data_038047B8: @ 0x038047B8
 arm7_data_038047BC: @ 0x038047BC
 	.word 0x0380AAE0
 
-	arm_func_start arm7_func_038047C0
-arm7_func_038047C0: @ 0x038047C0
+	arm_func_start SPIi_GetException
+SPIi_GetException: @ 0x038047C0
 	mov r2, #1
 	ldr r1, arm7_data_038047D4
 	str r2, [r1]
@@ -5805,8 +5805,8 @@ arm7_func_038047C0: @ 0x038047C0
 arm7_data_038047D4: @ 0x038047D4
 	.word 0x0380A650
 
-	arm_func_start arm7_func_038047D8
-arm7_func_038047D8: @ 0x038047D8
+	arm_func_start SPIi_CheckException
+SPIi_CheckException: @ 0x038047D8
 	ldr r0, arm7_data_038047F0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5817,8 +5817,8 @@ arm7_func_038047D8: @ 0x038047D8
 arm7_data_038047F0: @ 0x038047F0
 	.word 0x0380A650
 
-	arm_func_start arm7_func_038047F4
-arm7_func_038047F4: @ 0x038047F4
+	arm_func_start SPIi_ReturnResult
+SPIi_ReturnResult: @ 0x038047F4
 	push {r4, r5, r6, lr}
 	and r2, r0, #0x70
 	cmp r2, #0x30
@@ -5877,14 +5877,14 @@ arm7_func_038047F4: @ 0x038047F4
 	mov r0, r4
 	mov r1, r6
 	mov r2, r5
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L_038048A8
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_038048C8
-arm7_func_038048C8: @ 0x038048C8
+	arm_func_start SPI_Unlock
+SPI_Unlock: @ 0x038048C8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_0380492C
@@ -5918,8 +5918,8 @@ arm7_data_0380492C: @ 0x0380492C
 arm7_data_03804930: @ 0x03804930
 	.word 0x0380AAE0
 
-	arm_func_start arm7_func_03804934
-arm7_func_03804934: @ 0x03804934
+	arm_func_start SPI_Lock
+SPI_Lock: @ 0x03804934
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -5933,11 +5933,11 @@ arm7_func_03804934: @ 0x03804934
 	beq .L_0380496C
 	bl OS_RestoreInterrupts
 	mov r0, r5
-	bl arm7_func_037FC4FC
+	bl OS_SleepThread
 	b .L_03804948
 .L_0380496C:
 	mov r0, #4
-	bl arm7_func_038047C0
+	bl SPIi_GetException
 	ldr r0, arm7_data_03804994
 	str r7, [r0, #0x498]
 	mov r0, r6
@@ -5952,8 +5952,8 @@ arm7_data_03804990: @ 0x03804990
 arm7_data_03804994: @ 0x03804994
 	.word 0x0380A650
 
-	arm_func_start arm7_func_03804998
-arm7_func_03804998: @ 0x03804998
+	arm_func_start SPI_Init
+SPI_Init: @ 0x03804998
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r4, r0
@@ -5968,23 +5968,23 @@ arm7_func_03804998: @ 0x03804998
 	str r1, [r0]
 	mov r1, #5
 	str r1, [r0, #4]
-	bl arm7_func_0380505C
+	bl TP_Init
 	bl NVRAM_Init
-	bl arm7_func_03806A10
-	bl arm7_func_03805A6C
+	bl MIC_Init
+	bl PM_Init
 	bl arm7_func_037FE9C0
 	mov r0, #6
 	ldr r1, arm7_data_03804A9C
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 	mov r0, #9
 	ldr r1, arm7_data_03804A9C
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 	mov r0, #8
 	ldr r1, arm7_data_03804A9C
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 	mov r0, #4
 	ldr r1, arm7_data_03804A9C
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 	ldr r0, arm7_data_03804AA0
 	ldr r1, arm7_data_03804AA4
 	mov r2, #0x10
@@ -6012,7 +6012,7 @@ arm7_func_03804998: @ 0x03804998
 	ldr r0, arm7_data_03804AAC
 	ldr r1, arm7_data_03804AB0
 	ldr r3, arm7_data_03804AA0
-	bl arm7_func_037FC68C
+	bl OS_CreateThread
 	ldr r0, arm7_data_03804AAC
 	bl OS_WakeupThreadDirect
 .L_03804A88:
@@ -6052,7 +6052,7 @@ arm7_func_03804AB4: @ 0x03804AB4
 	bne .L_03804AD4
 	mov r0, #3
 	mov r1, #2
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03804AEC
 .L_03804AD4:
 	ldr r1, arm7_data_03804AF8
@@ -6060,7 +6060,7 @@ arm7_func_03804AB4: @ 0x03804AB4
 	str r0, [r1, #0x28]
 	mov r0, #3
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03804AEC:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -6078,7 +6078,7 @@ arm7_func_03804AFC: @ 0x03804AFC
 	mov r1, #0x10
 	mov r2, #1
 	mov r3, r4
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_03804B60
 	ldr r0, [sp]
@@ -6095,7 +6095,7 @@ arm7_func_03804AFC: @ 0x03804AFC
 	and r1, r4, #0xff
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03804B60:
 	add sp, sp, #8
 	pop {r4, lr}
@@ -6107,8 +6107,8 @@ arm7_data_03804B6C: @ 0x03804B6C
 arm7_data_03804B70: @ 0x03804B70
 	.word 0x027FFFAC
 
-	arm_func_start arm7_func_03804B74
-arm7_func_03804B74: @ 0x03804B74
+	arm_func_start TP_ExecuteProcess
+TP_ExecuteProcess: @ 0x03804B74
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x10
 	mov sl, r0
@@ -6133,7 +6133,7 @@ arm7_func_03804B74: @ 0x03804B74
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0
-	bl arm7_func_038047D8
+	bl SPIi_CheckException
 	cmp r0, #0
 	bne .L_03804BF8
 	mov r0, r4
@@ -6142,18 +6142,18 @@ arm7_func_03804B74: @ 0x03804B74
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03804D80
 .L_03804BF8:
 	mov r0, #0
-	bl arm7_func_038047C0
+	bl SPIi_GetException
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	add r0, sp, #8
 	ldr r1, arm7_data_03804D8C
 	ldr r1, [r1, #0x24]
 	add r2, sp, #4
-	bl arm7_func_0380516C
+	bl TP_ExecSampling
 	add r0, sp, #8
 	ldrh r1, [sp, #4]
 	bl arm7_func_03804DA8
@@ -6169,7 +6169,7 @@ arm7_func_03804B74: @ 0x03804B74
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03804C7C
 .L_03804C60:
 	lsl r0, r0, #0x10
@@ -6178,10 +6178,10 @@ arm7_func_03804B74: @ 0x03804B74
 	and r1, r1, #0xff
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03804C7C:
 	mov r0, #0
-	bl arm7_func_0380477C
+	bl SPIi_ReleaseException
 	b .L_03804D80
 .L_03804C88:
 	ldr r7, arm7_data_03804D8C
@@ -6219,7 +6219,7 @@ arm7_func_03804B74: @ 0x03804B74
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	mov r1, #2
 	ldr r0, arm7_data_03804D8C
 	str r1, [r0, #0x20]
@@ -6228,7 +6228,7 @@ arm7_func_03804B74: @ 0x03804B74
 	lsl r0, r1, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03804D80
 .L_03804D34:
 	ldr r0, arm7_data_03804D8C
@@ -6241,7 +6241,7 @@ arm7_func_03804B74: @ 0x03804B74
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	mov r1, #0
 	ldr r0, arm7_data_03804D8C
 	str r1, [r0, #0x20]
@@ -6250,7 +6250,7 @@ arm7_func_03804B74: @ 0x03804B74
 	lsl r0, r1, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03804D80:
 	add sp, sp, #0x10
 	pop {r4, r5, r6, r7, r8, sb, sl, lr}
@@ -6350,8 +6350,8 @@ arm7_data_03804E94: @ 0x03804E94
 arm7_data_03804E98: @ 0x03804E98
 	.word 0x0380AAF4
 
-	arm_func_start arm7_func_03804E9C
-arm7_func_03804E9C: @ 0x03804E9C
+	arm_func_start TP_AnalyzeCommand
+TP_AnalyzeCommand: @ 0x03804E9C
 	push {r4, lr}
 	sub sp, sp, #8
 	ands r1, r0, #0x2000000
@@ -6399,12 +6399,12 @@ arm7_func_03804E9C: @ 0x03804E9C
 	mov r0, #0
 	mov r1, r4
 	mov r2, r0
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_03805048
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805048
 .L_03804F50:
 	ldr r0, [r2, #0x20]
@@ -6412,7 +6412,7 @@ arm7_func_03804E9C: @ 0x03804E9C
 	beq .L_03804F6C
 	mov r0, r4
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805048
 .L_03804F6C:
 	and r0, r1, #0xff
@@ -6424,7 +6424,7 @@ arm7_func_03804E9C: @ 0x03804E9C
 .L_03804F84:
 	mov r0, r4
 	mov r1, #2
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805048
 .L_03804F94:
 	ldrh r1, [r2, #2]
@@ -6433,14 +6433,14 @@ arm7_func_03804E9C: @ 0x03804E9C
 	blo .L_03804FB4
 	mov r0, r4
 	mov r1, #2
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805048
 .L_03804FB4:
 	str r1, [sp]
 	mov r0, #0
 	mov r1, r4
 	mov r2, #2
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	movne r1, #1
 	ldrne r0, arm7_data_03805054
@@ -6448,7 +6448,7 @@ arm7_func_03804E9C: @ 0x03804E9C
 	bne .L_03805048
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805048
 .L_03804FEC:
 	ldr r0, [r2, #0x20]
@@ -6456,13 +6456,13 @@ arm7_func_03804E9C: @ 0x03804E9C
 	beq .L_03805008
 	mov r0, r4
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805048
 .L_03805008:
 	mov r0, #0
 	mov r1, r4
 	mov r2, r0
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	movne r1, #3
 	ldrne r0, arm7_data_03805054
@@ -6470,12 +6470,12 @@ arm7_func_03804E9C: @ 0x03804E9C
 	bne .L_03805048
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805048
 .L_0380503C:
 	mov r0, r4
 	mov r1, #1
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03805048:
 	add sp, sp, #8
 	pop {r4, lr}
@@ -6487,8 +6487,8 @@ arm7_data_03805054: @ 0x03805054
 arm7_data_03805058: @ 0x03805058
 	.word 0x00000107
 
-	arm_func_start arm7_func_0380505C
-arm7_func_0380505C: @ 0x0380505C
+	arm_func_start TP_Init
+TP_Init: @ 0x0380505C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r3, #0
 	ldr r0, arm7_data_03805150
@@ -6503,7 +6503,7 @@ arm7_func_0380505C: @ 0x0380505C
 	add r3, r3, #1
 	cmp r3, #0x10
 	blt .L_0380507C
-	bl arm7_func_037FE418
+	bl OS_IsVAlarmAvailable
 	cmp r0, #0
 	bne .L_038050A0
 	bl OS_InitVAlarm
@@ -6579,8 +6579,8 @@ arm7_data_03805164: @ 0x03805164
 arm7_data_03805168: @ 0x03805168
 	.word 0x00008201
 
-	arm_func_start arm7_func_0380516C
-arm7_func_0380516C: @ 0x0380516C
+	arm_func_start TP_ExecSampling
+TP_ExecSampling: @ 0x0380516C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	mov r7, r0
@@ -6915,7 +6915,7 @@ arm7_func_038055B4: @ 0x038055B4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0x8000
-	bl arm7_func_037FED00
+	bl EXIi_SelectRcnt
 	ldr r1, arm7_data_038056F8
 .L_038055C8:
 	ldrh r0, [r1]
@@ -7021,15 +7021,15 @@ arm7_data_03805708: @ 0x03805708
 arm7_data_0380570C: @ 0x0380570C
 	.word 0x04000136
 
-	arm_func_start arm7_func_03805710
-arm7_func_03805710: @ 0x03805710
+	arm_func_start PM_ExecuteProcess
+PM_ExecuteProcess: @ 0x03805710
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #3
-	bl arm7_func_038047D8
+	bl SPIi_CheckException
 	cmp r0, #0
 	bne .L_03805754
 	mov r0, r5
@@ -7038,11 +7038,11 @@ arm7_func_03805710: @ 0x03805710
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805880
 .L_03805754:
 	mov r0, #3
-	bl arm7_func_038047C0
+	bl SPIi_GetException
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldr r1, [r4, #4]
@@ -7073,7 +7073,7 @@ arm7_func_03805710: @ 0x03805710
 	ldr r1, [r4, #0xc]
 	ldr r0, arm7_data_03805894
 	strh r1, [r0]
-	bl arm7_func_03805E24
+	bl PMi_DoSleep
 	b .L_03805878
 .L_038057BC:
 	mov r1, #4
@@ -7086,10 +7086,10 @@ arm7_func_03805710: @ 0x03805710
 	lsl r0, r2, #0x10
 	lsr r0, r0, #0x10
 	and r1, r1, #0xff
-	bl arm7_func_03805BE8
+	bl PMi_SetRegister
 	mov r0, #0x64
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805878
 .L_038057F8:
 	mov r1, #3
@@ -7100,12 +7100,12 @@ arm7_func_03805710: @ 0x03805710
 	lsl r0, r1, #0x10
 	lsr r4, r0, #0x10
 	mov r0, r4
-	bl arm7_func_03805B54
+	bl PMi_GetRegister
 	mov r1, r0
 	add r0, r4, #0x70
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805878
 .L_03805834:
 	mov r0, #2
@@ -7113,23 +7113,23 @@ arm7_func_03805710: @ 0x03805710
 	str r0, [r1, #0x20]
 	ldr r0, [r4, #8]
 	str r0, [r1, #0x24]
-	bl arm7_func_03805CF8
+	bl PMi_SwitchUtilityProc
 	mov r0, #0x63
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805878
 .L_0380585C:
 	ldr r0, [r4, #8]
-	bl arm7_func_03805C90
+	bl PMi_SetLED
 	b .L_03805878
 .L_03805868:
 	lsl r0, r1, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #1
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03805878:
 	mov r0, #3
-	bl arm7_func_0380477C
+	bl SPIi_ReleaseException
 .L_03805880:
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -7144,8 +7144,8 @@ arm7_data_03805890: @ 0x03805890
 arm7_data_03805894: @ 0x03805894
 	.word 0x0380ABCC
 
-	arm_func_start arm7_func_03805898
-arm7_func_03805898: @ 0x03805898
+	arm_func_start PM_AnalyzeCommand
+PM_AnalyzeCommand: @ 0x03805898
 	push {r4, lr}
 	sub sp, sp, #8
 	ands r1, r0, #0x2000000
@@ -7195,7 +7195,7 @@ arm7_func_03805898: @ 0x03805898
 .L_03805924:
 	mov r0, #0x60
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805A58
 .L_03805934:
 	ldrh r1, [ip, #2]
@@ -7206,12 +7206,12 @@ arm7_func_03805898: @ 0x03805898
 	mov r1, r4
 	mov r2, #2
 	and r3, r3, #0xff
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_03805A58
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805A58
 .L_03805970:
 	ldrh r1, [ip, #2]
@@ -7222,12 +7222,12 @@ arm7_func_03805898: @ 0x03805898
 	mov r1, r4
 	mov r2, #2
 	and r3, r3, #0xff
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_03805A58
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805A58
 .L_038059AC:
 	mov r0, #3
@@ -7235,12 +7235,12 @@ arm7_func_03805898: @ 0x03805898
 	mov r2, #1
 	ldr ip, arm7_data_03805A68
 	and r3, r3, ip
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_03805A58
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805A58
 .L_038059DC:
 	mov r0, #3
@@ -7251,32 +7251,32 @@ arm7_func_03805898: @ 0x03805898
 	ldr r3, arm7_data_03805A68
 	and r3, ip, r3
 	orr r3, r3, lr, lsl #16
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_03805A58
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805A58
 .L_03805A18:
 	and r0, r3, #0xff
-	bl arm7_func_0380601C
+	bl PM_SetLEDPattern
 	mov r0, #0x66
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805A58
 .L_03805A30:
-	bl arm7_func_0380600C
+	bl PM_GetLEDPattern
 	mov r1, r0
 	mov r0, #0x67
 	lsl r1, r1, #0x10
 	lsr r1, r1, #0x10
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03805A58
 .L_03805A4C:
 	mov r0, r4
 	mov r1, #1
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03805A58:
 	add sp, sp, #8
 	pop {r4, lr}
@@ -7288,8 +7288,8 @@ arm7_data_03805A64: @ 0x03805A64
 arm7_data_03805A68: @ 0x03805A68
 	.word 0x0000FFFF
 
-	arm_func_start arm7_func_03805A6C
-arm7_func_03805A6C: @ 0x03805A6C
+	arm_func_start PM_Init
+PM_Init: @ 0x03805A6C
 	mov r1, #1
 	ldr r0, arm7_data_03805AA0
 	str r1, [r0]
@@ -7311,8 +7311,8 @@ arm7_data_03805AA0: @ 0x03805AA0
 arm7_data_03805AA4: @ 0x03805AA4
 	.word 0x0380ABD8
 
-	arm_func_start arm7_func_03805AA8
-arm7_func_03805AA8: @ 0x03805AA8
+	arm_func_start PMi_SendPxiCommand
+PMi_SendPxiCommand: @ 0x03805AA8
 	ldr r3, arm7_data_03805ACC
 	and r3, r2, r3
 	and r0, r0, #0x3c00000
@@ -7327,10 +7327,10 @@ arm7_data_03805ACC: @ 0x03805ACC
 	.word 0x0000FFFF
 	.global arm7_data_03805AD0
 arm7_data_03805AD0: @ 0x03805AD0
-	.word arm7_func_03805AD4
+	.word PMi_SendPxiData
 
-	arm_func_start arm7_func_03805AD4
-arm7_func_03805AD4: @ 0x03805AD4
+	arm_func_start PMi_SendPxiData
+PMi_SendPxiData: @ 0x03805AD4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, #8
@@ -7339,40 +7339,40 @@ arm7_func_03805AD4: @ 0x03805AD4
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_03805AE4
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_03805B04
-arm7_func_03805B04: @ 0x03805B04
+	arm_func_start PMi_ResetControl
+PMi_ResetControl: @ 0x03805B04
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0
-	bl arm7_func_03805B54
+	bl PMi_GetRegister
 	mvn r1, r4
 	and r0, r0, r1
 	and r1, r0, #0xff
 	mov r0, #0
-	bl arm7_func_03805BE8
+	bl PMi_SetRegister
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_03805B30
-arm7_func_03805B30: @ 0x03805B30
+	arm_func_start PMi_SetControl
+PMi_SetControl: @ 0x03805B30
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0
-	bl arm7_func_03805B54
+	bl PMi_GetRegister
 	orr r1, r0, r4
 	mov r0, #0
-	bl arm7_func_03805BE8
+	bl PMi_SetRegister
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_03805B54
-arm7_func_03805B54: @ 0x03805B54
+	arm_func_start PMi_GetRegister
+PMi_GetRegister: @ 0x03805B54
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, arm7_data_03805BE0
@@ -7418,8 +7418,8 @@ arm7_data_03805BE0: @ 0x03805BE0
 arm7_data_03805BE4: @ 0x03805BE4
 	.word 0x040001C2
 
-	arm_func_start arm7_func_03805BE8
-arm7_func_03805BE8: @ 0x03805BE8
+	arm_func_start PMi_SetRegister
+PMi_SetRegister: @ 0x03805BE8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -7483,8 +7483,8 @@ arm7_data_03805C88: @ 0x03805C88
 arm7_data_03805C8C: @ 0x03805C8C
 	.word 0x040001C0
 
-	arm_func_start arm7_func_03805C90
-arm7_func_03805C90: @ 0x03805C90
+	arm_func_start PMi_SetLED
+PMi_SetLED: @ 0x03805C90
 	push {r4, lr}
 	mov r4, r0
 	cmp r4, #1
@@ -7496,17 +7496,17 @@ arm7_func_03805C90: @ 0x03805C90
 	b .L_03805CE0
 .L_03805CB4:
 	mov r0, #0x10
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	b .L_03805CE4
 .L_03805CC0:
 	mov r0, #0x30
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 	b .L_03805CE4
 .L_03805CCC:
 	mov r0, #0x20
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	mov r0, #0x10
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 	b .L_03805CE4
 .L_03805CE0:
 	bl OS_Terminate
@@ -7519,8 +7519,8 @@ arm7_func_03805C90: @ 0x03805C90
 arm7_data_03805CF4: @ 0x03805CF4
 	.word 0x03808308
 
-	arm_func_start arm7_func_03805CF8
-arm7_func_03805CF8: @ 0x03805CF8
+	arm_func_start PMi_SwitchUtilityProc
+PMi_SwitchUtilityProc: @ 0x03805CF8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0xf
@@ -7561,77 +7561,77 @@ arm7_func_03805CF8: @ 0x03805CF8
 	b .L_03805E00
 .L_03805D4C:
 	mov r0, #1
-	bl arm7_func_0380601C
+	bl PM_SetLEDPattern
 	mov r0, #1
-	bl arm7_func_03805C90
+	bl PMi_SetLED
 	b .L_03805E18
 .L_03805D60:
 	mov r0, #3
-	bl arm7_func_0380601C
+	bl PM_SetLEDPattern
 	mov r0, #3
-	bl arm7_func_03805C90
+	bl PMi_SetLED
 	b .L_03805E18
 .L_03805D74:
 	mov r0, #2
-	bl arm7_func_0380601C
+	bl PM_SetLEDPattern
 	mov r0, #2
-	bl arm7_func_03805C90
+	bl PMi_SetLED
 	b .L_03805E18
 .L_03805D88:
 	mov r0, #4
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 	b .L_03805E18
 .L_03805D94:
 	mov r0, #4
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	b .L_03805E18
 .L_03805DA0:
 	mov r0, #8
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 	b .L_03805E18
 .L_03805DAC:
 	mov r0, #8
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	b .L_03805E18
 .L_03805DB8:
 	mov r0, #0xc
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 	b .L_03805E18
 .L_03805DC4:
 	mov r0, #0xc
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	b .L_03805E18
 .L_03805DD0:
 	mov r0, #1
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 	b .L_03805E18
 .L_03805DDC:
 	mov r0, #1
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	b .L_03805E18
 .L_03805DE8:
 	mov r0, #2
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	b .L_03805E18
 .L_03805DF4:
 	mov r0, #2
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 	b .L_03805E18
 .L_03805E00:
 	mov r0, #0x40
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	b .L_03805E18
 .L_03805E0C:
-	bl arm7_func_037FEEB8
+	bl SND_BeginSleep
 	mov r0, #0x40
-	bl arm7_func_03805B30
+	bl PMi_SetControl
 .L_03805E18:
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_03805E24
-arm7_func_03805E24: @ 0x03805E24
+	arm_func_start PMi_DoSleep
+PMi_DoSleep: @ 0x03805E24
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	mov r5, #0
@@ -7641,20 +7641,20 @@ arm7_func_03805E24: @ 0x03805E24
 	bl OS_DisableInterrupts
 	mov sb, r0
 	mvn r0, #0xfe000000
-	bl arm7_func_037FBCF0
+	bl OS_DisableIrqMask
 	mov r8, r0
 	mov r0, r5
-	bl arm7_func_03805B54
+	bl PMi_GetRegister
 	mov r7, r0
 	mov r0, #2
-	bl arm7_func_0380601C
+	bl PM_SetLEDPattern
 	mov r0, #2
-	bl arm7_func_03805C90
+	bl PMi_SetLED
 	mov r0, #2
-	bl arm7_func_03805C90
-	bl arm7_func_037FEEB8
+	bl PMi_SetLED
+	bl SND_BeginSleep
 	mov r0, #1
-	bl arm7_func_03805B04
+	bl PMi_ResetControl
 	ldr r0, arm7_data_03805FEC
 	ldrh r0, [r0]
 	ands r0, r0, #1
@@ -7665,14 +7665,14 @@ arm7_func_03805E24: @ 0x03805E24
 	ldr r0, arm7_data_03805FF4
 	strh r1, [r0]
 	mov r0, #0x1000
-	bl arm7_func_037FBD2C
+	bl OS_EnableIrqMask
 .L_03805EAC:
 	ldr r0, arm7_data_03805FEC
 	ldrh r0, [r0]
 	ands r0, r0, #4
 	beq .L_03805EC4
 	mov r0, #0x400000
-	bl arm7_func_037FBD2C
+	bl OS_EnableIrqMask
 .L_03805EC4:
 	ldr r0, arm7_data_03805FEC
 	ldrh r0, [r0]
@@ -7682,29 +7682,29 @@ arm7_func_03805E24: @ 0x03805E24
 	ldrh r6, [r0]
 	mov r5, #1
 	mov r0, #0x8000
-	bl arm7_func_037FED00
+	bl EXIi_SelectRcnt
 	mov r0, #0x40
 	mov r1, #0
-	bl arm7_func_037FED1C
+	bl EXIi_SetBitRcnt0L
 	mov r0, #0x100
 	mov r1, r0
-	bl arm7_func_037FED1C
+	bl EXIi_SetBitRcnt0L
 	mov r0, #0x80
-	bl arm7_func_037FBD2C
+	bl OS_EnableIrqMask
 .L_03805F08:
 	ldr r0, arm7_data_03805FEC
 	ldrh r0, [r0]
 	ands r0, r0, #8
 	beq .L_03805F20
 	mov r0, #0x100000
-	bl arm7_func_037FBD2C
+	bl OS_EnableIrqMask
 .L_03805F20:
 	ldr r0, arm7_data_03805FEC
 	ldrh r0, [r0]
 	ands r0, r0, #0x10
 	beq .L_03805F38
 	mov r0, #0x2000
-	bl arm7_func_037FBD2C
+	bl OS_EnableIrqMask
 .L_03805F38:
 	mov r0, sb
 	bl OS_RestoreInterrupts
@@ -7715,7 +7715,7 @@ arm7_func_03805E24: @ 0x03805E24
 	bl arm7_func_03806000
 	mov r0, #0
 	mov r1, r7
-	bl arm7_func_03805BE8
+	bl PMi_SetRegister
 	ldr r0, arm7_data_03805FEC
 	ldrh r1, [r0]
 	ands r0, r1, #0x20
@@ -7724,24 +7724,24 @@ arm7_func_03805E24: @ 0x03805E24
 	ands r1, r1, #0x40
 	movne r7, #4
 	moveq r7, #5
-	bl arm7_func_03805CF8
+	bl PMi_SwitchUtilityProc
 	mov r0, r7
-	bl arm7_func_03805CF8
+	bl PMi_SwitchUtilityProc
 	cmp r5, #0
 	ldrne r0, arm7_data_03805FF8
 	strhne r6, [r0]
 	mov r0, #1
-	bl arm7_func_03805B30
-	bl arm7_func_037FEE64
+	bl PMi_SetControl
+	bl SND_EndSleep
 	mov r1, #0
 	ldr r0, arm7_data_03805FFC
 	str r1, [r0, #0x20]
 	mov r0, #0x62
 	mov r2, r1
-	bl arm7_func_03805AA8
+	bl PMi_SendPxiCommand
 	bl OS_DisableInterrupts
 	mov r0, r8
-	bl arm7_func_037FBD64
+	bl OS_SetIrqMask
 	mov r0, sb
 	bl OS_RestoreInterrupts
 	ldr r1, arm7_data_03805FE8
@@ -7777,8 +7777,8 @@ arm7_func_03806000: @ 0x03806000
 arm7_data_03806008: @ 0x03806008
 	.word 0x03804507
 
-	arm_func_start arm7_func_0380600C
-arm7_func_0380600C: @ 0x0380600C
+	arm_func_start PM_GetLEDPattern
+PM_GetLEDPattern: @ 0x0380600C
 	ldr r0, arm7_data_03806018
 	ldr r0, [r0]
 	bx lr
@@ -7786,8 +7786,8 @@ arm7_func_0380600C: @ 0x0380600C
 arm7_data_03806018: @ 0x03806018
 	.word 0x0380AC08
 
-	arm_func_start arm7_func_0380601C
-arm7_func_0380601C: @ 0x0380601C
+	arm_func_start PM_SetLEDPattern
+PM_SetLEDPattern: @ 0x0380601C
 	cmp r0, #0xf
 	ldrle r1, arm7_data_03806038
 	strle r0, [r1]
@@ -7802,8 +7802,8 @@ arm7_data_03806038: @ 0x03806038
 arm7_data_0380603C: @ 0x0380603C
 	.word 0x0380AC04
 
-	arm_func_start arm7_func_03806040
-arm7_func_03806040: @ 0x03806040
+	arm_func_start PM_SelfBlinkProc
+PM_SelfBlinkProc: @ 0x03806040
 	push {r4, r5, r6, lr}
 	ldr r0, arm7_data_03806158
 	ldr r3, [r0]
@@ -7813,11 +7813,11 @@ arm7_func_03806040: @ 0x03806040
 	mov r1, #0x66
 	mov r2, #1
 	mov r3, r2
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	beq .L_03806150
 	mov r0, #1
-	bl arm7_func_0380601C
+	bl PM_SetLEDPattern
 	b .L_03806150
 .L_0380607C:
 	cmp r3, #4
@@ -7829,7 +7829,7 @@ arm7_func_03806040: @ 0x03806040
 	mov r0, #3
 	mov r1, #0x66
 	mov r2, #1
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	b .L_03806150
 .L_038060A8:
 	ldr r6, arm7_data_03806160
@@ -7873,7 +7873,7 @@ arm7_func_03806040: @ 0x03806040
 	mov r0, #3
 	mov r1, #0x66
 	mov r2, #1
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 .L_03806150:
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -7926,7 +7926,7 @@ arm7_func_03806168: @ 0x03806168
 	str r0, [sp, #0x40]
 	add r0, sp, #0
 	add r1, sp, #0x34
-	bl WMSP_Init
+	bl WM_sp_init
 	add sp, sp, #0x54
 	ldm sp!, {lr}
 	bx lr
@@ -7940,8 +7940,8 @@ arm7_data_03806204: @ 0x03806204
 arm7_data_03806208: @ 0x03806208
 	.word 0x0380ACBC
 
-	arm_func_start arm7_func_0380620C
-arm7_func_0380620C: @ 0x0380620C
+	arm_func_start WVR_Shutdown
+WVR_Shutdown: @ 0x0380620C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_03806240
@@ -7949,9 +7949,9 @@ arm7_func_0380620C: @ 0x0380620C
 	bic r0, r0, #2
 	strh r0, [r1]
 	mov r0, #1
-	bl arm7_func_0380601C
+	bl PM_SetLEDPattern
 	mov r0, #1
-	bl arm7_func_03805C90
+	bl PMi_SetLED
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -8001,23 +8001,23 @@ arm7_func_03806298: @ 0x03806298
 	ldrh r6, [r4, #0x38]
 	ldrhne r7, [r4, #0x3a]
 	ldreq r7, arm7_data_038063F4
-	bl arm7_func_03804680
+	bl SPIi_CheckEntry
 	cmp r0, #0
 	bne .L_03806304
 	mov r0, #2
-	bl arm7_func_038047D8
+	bl SPIi_CheckException
 	cmp r0, #0
 	beq .L_03806304
 	and r0, r5, #1
 	cmp r0, #1
 	bne .L_038062F4
-	bl arm7_func_03806A50
+	bl MIC_ExecSampling12
 	tst r5, #2
 	moveq r7, r0
 	eorne r7, r0, #0x8000
 	b .L_03806304
 .L_038062F4:
-	bl arm7_func_03806B18
+	bl MIC_ExecSampling8
 	tst r5, #2
 	moveq r7, r0
 	eorne r7, r0, #0x80
@@ -8064,18 +8064,18 @@ arm7_func_03806298: @ 0x03806298
 	bne .L_038063A8
 	mov r0, #0x51
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038063E8
 .L_038063A8:
 	mov r0, #2
 	mov r1, #0x42
 	mov r2, #0
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_038063D0
 	mov r0, #0x51
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038063E8
 .L_038063D0:
 	mov r0, #4
@@ -8122,8 +8122,8 @@ arm7_data_03806434: @ 0x03806434
 arm7_data_03806438: @ 0x03806438
 	.word 0x04000214
 
-	arm_func_start arm7_func_0380643C
-arm7_func_0380643C: @ 0x0380643C
+	arm_func_start MIC_ExecuteProcess
+MIC_ExecuteProcess: @ 0x0380643C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -8139,7 +8139,7 @@ arm7_func_0380643C: @ 0x0380643C
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #2
-	bl arm7_func_038047D8
+	bl SPIi_CheckException
 	cmp r0, #0
 	bne .L_038064A0
 	mov r0, r4
@@ -8148,18 +8148,18 @@ arm7_func_0380643C: @ 0x0380643C
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03806674
 .L_038064A0:
 	mov r0, #2
-	bl arm7_func_038047C0
+	bl SPIi_GetException
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldr r0, [r5, #8]
 	and r0, r0, #1
 	cmp r0, #1
 	bne .L_038064EC
-	bl arm7_func_03806A50
+	bl MIC_ExecSampling12
 	ldr r1, [r5, #8]
 	ands r1, r1, #2
 	eorne r0, r0, #0x8000
@@ -8171,7 +8171,7 @@ arm7_func_0380643C: @ 0x0380643C
 	str r1, [r0]
 	b .L_03806514
 .L_038064EC:
-	bl arm7_func_03806B18
+	bl MIC_ExecSampling8
 	ldr r1, [r5, #8]
 	ands r1, r1, #2
 	eorne r0, r0, #0x80
@@ -8186,9 +8186,9 @@ arm7_func_0380643C: @ 0x0380643C
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	mov r0, #2
-	bl arm7_func_0380477C
+	bl SPIi_ReleaseException
 	b .L_03806674
 .L_03806534:
 	ldr r0, arm7_data_03806688
@@ -8201,11 +8201,11 @@ arm7_func_0380643C: @ 0x0380643C
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0x40
-	bl arm7_func_037FBD2C
+	bl OS_EnableIrqMask
 	mov r0, #0x40
 	ldr r1, arm7_data_0380668C
-	bl arm7_func_03806E1C
-	bl arm7_func_03806DB0
+	bl MIC_SetIrqFunction
+	bl MIC_EnableMultipleInterrupt
 	ldr r0, arm7_data_03806688
 	ldrh r2, [r0, #0x34]
 	ldr r1, arm7_data_03806690
@@ -8220,7 +8220,7 @@ arm7_func_0380643C: @ 0x0380643C
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	mov r1, #2
 	ldr r0, arm7_data_03806688
 	str r1, [r0, #0x20]
@@ -8229,7 +8229,7 @@ arm7_func_0380643C: @ 0x0380643C
 	lsl r0, r2, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03806674
 .L_038065D0:
 	ldr r0, arm7_data_03806688
@@ -8245,8 +8245,8 @@ arm7_func_0380643C: @ 0x0380643C
 	mov r4, r0
 	mov r0, #0x40
 	mov r1, #0
-	bl arm7_func_03806E1C
-	bl arm7_func_03806D64
+	bl MIC_SetIrqFunction
+	bl MIC_DisableMultipleInterrupt
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldr r0, arm7_data_03806688
@@ -8255,12 +8255,12 @@ arm7_func_0380643C: @ 0x0380643C
 	bne .L_03806634
 	mov r0, #0x42
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03806640
 .L_03806634:
 	mov r0, #0x51
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03806640:
 	mov r1, #0
 	ldr r0, arm7_data_03806688
@@ -8271,12 +8271,12 @@ arm7_func_0380643C: @ 0x0380643C
 	bne .L_03806668
 	mov r0, #0x42
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_03806674
 .L_03806668:
 	mov r0, #0x51
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_03806674:
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -8349,8 +8349,8 @@ arm7_func_03806698: @ 0x03806698
 arm7_data_03806738: @ 0x03806738
 	.word 0x0380BB7C
 
-	arm_func_start arm7_func_0380673C
-arm7_func_0380673C: @ 0x0380673C
+	arm_func_start MIC_AnalyzeCommand
+MIC_AnalyzeCommand: @ 0x0380673C
 	push {r4, lr}
 	ands r1, r0, #0x2000000
 	beq .L_03806768
@@ -8393,12 +8393,12 @@ arm7_func_0380673C: @ 0x0380673C
 	mov r1, r4
 	mov r2, #1
 	and r3, r3, #0xff
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_038067DC
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_038067DC:
 	mov r1, #0
 	ldr r0, arm7_data_03806A00
@@ -8412,7 +8412,7 @@ arm7_func_0380673C: @ 0x0380673C
 	beq .L_03806810
 	mov r0, r4
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_03806810:
 	and r0, r3, #0xff
@@ -8427,7 +8427,7 @@ arm7_func_0380673C: @ 0x0380673C
 .L_03806834:
 	mov r0, r4
 	mov r1, #2
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_03806844:
 	str r3, [r1, #0x28]
@@ -8439,7 +8439,7 @@ arm7_func_0380673C: @ 0x0380673C
 	bls .L_03806870
 	mov r0, r4
 	mov r1, #2
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_03806870:
 	str r2, [r1, #0x30]
@@ -8451,7 +8451,7 @@ arm7_func_0380673C: @ 0x0380673C
 	bne .L_0380689C
 	mov r0, r4
 	mov r1, #2
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_0380689C:
 	mov r2, #0
@@ -8462,12 +8462,12 @@ arm7_func_0380673C: @ 0x0380673C
 	strh r1, [r0, #0x26]
 	mov r0, #2
 	mov r1, r4
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_038068D8
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_038068D8:
 	mov r1, #0
@@ -8485,18 +8485,18 @@ arm7_func_0380673C: @ 0x0380673C
 	beq .L_03806918
 	mov r0, r4
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_03806918:
 	mov r0, #2
 	mov r1, r4
 	mov r2, #0
-	bl arm7_func_038046A8
+	bl SPIi_SetEntry
 	cmp r0, #0
 	bne .L_03806940
 	mov r0, r4
 	mov r1, #4
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_03806940:
 	mov r1, #3
@@ -8513,7 +8513,7 @@ arm7_func_0380673C: @ 0x0380673C
 	beq .L_0380697C
 	mov r0, r4
 	mov r1, #3
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_0380697C:
 	ldrh r2, [r1, #2]
@@ -8524,7 +8524,7 @@ arm7_func_0380673C: @ 0x0380673C
 	bne .L_038069A4
 	mov r0, r4
 	mov r1, #2
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_038069A4:
 	bl OS_DisableInterrupts
@@ -8542,12 +8542,12 @@ arm7_func_0380673C: @ 0x0380673C
 	bl OS_RestoreInterrupts
 	mov r0, r4
 	mov r1, #0
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 	b .L_038069F4
 .L_038069E8:
 	mov r0, r4
 	mov r1, #1
-	bl arm7_func_038047F4
+	bl SPIi_ReturnResult
 .L_038069F4:
 	pop {r4, lr}
 	bx lr
@@ -8567,8 +8567,8 @@ arm7_data_03806A08: @ 0x03806A08
 arm7_data_03806A0C: @ 0x03806A0C
 	.word 0x0400010C
 
-	arm_func_start arm7_func_03806A10
-arm7_func_03806A10: @ 0x03806A10
+	arm_func_start MIC_Init
+MIC_Init: @ 0x03806A10
 	mov r3, #0
 	ldr r0, arm7_data_03806A48
 	str r3, [r0, #0x20]
@@ -8591,8 +8591,8 @@ arm7_data_03806A48: @ 0x03806A48
 arm7_data_03806A4C: @ 0x03806A4C
 	.word 0x0400010E
 
-	arm_func_start arm7_func_03806A50
-arm7_func_03806A50: @ 0x03806A50
+	arm_func_start MIC_ExecSampling12
+MIC_ExecSampling12: @ 0x03806A50
 	ldr r1, arm7_data_03806B04
 .L_03806A54:
 	ldrh r0, [r1]
@@ -8658,8 +8658,8 @@ arm7_data_03806B10: @ 0x03806B10
 arm7_data_03806B14: @ 0x03806B14
 	.word 0x00007FF8
 
-	arm_func_start arm7_func_03806B18
-arm7_func_03806B18: @ 0x03806B18
+	arm_func_start MIC_ExecSampling8
+MIC_ExecSampling8: @ 0x03806B18
 	ldr r1, arm7_data_03806BCC
 .L_03806B1C:
 	ldrh r0, [r1]
@@ -8835,10 +8835,10 @@ arm7_data_03806D58: @ 0x03806D58
 	.global arm7_data_03806D5C
 arm7_data_03806D5C: @ 0x03806D5C
 	.word 0x03808290
-	.word arm7_func_037FBA28
+	.word OS_IrqHandler_ThreadSwitch
 
-	arm_func_start arm7_func_03806D64
-arm7_func_03806D64: @ 0x03806D64
+	arm_func_start MIC_DisableMultipleInterrupt
+MIC_DisableMultipleInterrupt: @ 0x03806D64
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_03806DA4
@@ -8866,8 +8866,8 @@ arm7_data_03806DA8: @ 0x03806DA8
 arm7_data_03806DAC: @ 0x03806DAC
 	.word 0x0380BBB8
 
-	arm_func_start arm7_func_03806DB0
-arm7_func_03806DB0: @ 0x03806DB0
+	arm_func_start MIC_EnableMultipleInterrupt
+MIC_EnableMultipleInterrupt: @ 0x03806DB0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_03806E0C
@@ -8905,8 +8905,8 @@ arm7_data_03806E14: @ 0x03806E14
 arm7_data_03806E18: @ 0x03806E18
 	.word 0x0380FE80
 
-	arm_func_start arm7_func_03806E1C
-arm7_func_03806E1C: @ 0x03806E1C
+	arm_func_start MIC_SetIrqFunction
+MIC_SetIrqFunction: @ 0x03806E1C
 	mov ip, #0
 	ldr r2, arm7_data_03806E40
 .L_03806E24:
@@ -8921,8 +8921,8 @@ arm7_func_03806E1C: @ 0x03806E1C
 arm7_data_03806E40: @ 0x03806E40
 	.word 0x03808290
 
-	arm_func_start arm7_func_03806E44
-arm7_func_03806E44: @ 0x03806E44
+	arm_func_start CTRDGi_SendtoPxi
+CTRDGi_SendtoPxi: @ 0x03806E44
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -8937,29 +8937,29 @@ arm7_func_03806E44: @ 0x03806E44
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_03806E60
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start arm7_func_03806E8C
-arm7_func_03806E8C: @ 0x03806E8C
+	arm_func_start CTRDGi_UnlockByProcessor
+CTRDGi_UnlockByProcessor: @ 0x03806E8C
 	push {r4, lr}
 	mov r4, r1
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L_03806EA4
-	bl arm7_func_037FBEB0
+	bl OS_UnLockCartridge
 .L_03806EA4:
 	ldr r0, [r4, #4]
 	bl OS_RestoreInterrupts
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_03806EB4
-arm7_func_03806EB4: @ 0x03806EB4
+	arm_func_start CTRDGi_LockByProcessor
+CTRDGi_LockByProcessor: @ 0x03806EB4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -8967,14 +8967,14 @@ arm7_func_03806EB4: @ 0x03806EB4
 	bl OS_DisableInterrupts
 	str r0, [r4, #4]
 	ldr r0, arm7_data_03806F10
-	bl arm7_func_037FBF84
+	bl OS_ReadOwnerOfLockWord
 	and r0, r0, #0x80
 	str r0, [r4]
 	ldr r0, [r4]
 	cmp r0, #0
 	bne .L_03806EF8
 	mov r0, r5
-	bl arm7_func_037FBF94
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne .L_03806F00
 .L_03806EF8:
@@ -8990,8 +8990,8 @@ arm7_func_03806EB4: @ 0x03806EB4
 arm7_data_03806F10: @ 0x03806F10
 	.word 0x027FFFE8
 
-	arm_func_start arm7_func_03806F14
-arm7_func_03806F14: @ 0x03806F14
+	arm_func_start CTRDGi_RestoreAccessCycle
+CTRDGi_RestoreAccessCycle: @ 0x03806F14
 	ldr r3, [r0]
 	ldr r2, arm7_data_03806F44
 	ldrh r1, [r2]
@@ -9008,8 +9008,8 @@ arm7_func_03806F14: @ 0x03806F14
 arm7_data_03806F44: @ 0x03806F44
 	.word 0x04000204
 
-	arm_func_start arm7_func_03806F48
-arm7_func_03806F48: @ 0x03806F48
+	arm_func_start CTRDGi_ChangeLatestAccessCycle
+CTRDGi_ChangeLatestAccessCycle: @ 0x03806F48
 	ldr r2, arm7_data_03806F8C
 	ldrh r1, [r2]
 	and r1, r1, #0xc
@@ -9031,8 +9031,8 @@ arm7_func_03806F48: @ 0x03806F48
 arm7_data_03806F8C: @ 0x03806F8C
 	.word 0x04000204
 
-	arm_func_start arm7_func_03806F90
-arm7_func_03806F90: @ 0x03806F90
+	arm_func_start CTRDG_IsExisting
+CTRDG_IsExisting: @ 0x03806F90
 	push {r4, lr}
 	sub sp, sp, #0x10
 	mov r4, #1
@@ -9051,7 +9051,7 @@ arm7_func_03806F90: @ 0x03806F90
 	ldr r0, arm7_data_038070AC
 	ldrh r0, [r0, #2]
 	add r1, sp, #0
-	bl arm7_func_03806EB4
+	bl CTRDGi_LockByProcessor
 	cmp r0, #0
 	bne .L_03806FF4
 	ldr r0, [sp, #4]
@@ -9060,7 +9060,7 @@ arm7_func_03806F90: @ 0x03806F90
 	b .L_03807098
 .L_03806FF4:
 	add r0, sp, #8
-	bl arm7_func_03806F48
+	bl CTRDGi_ChangeLatestAccessCycle
 	mov r2, #0x8000000
 	ldrb r3, [r2, #0xb2]
 	cmp r3, #0x96
@@ -9098,11 +9098,11 @@ arm7_func_03806F90: @ 0x03806F90
 	mov r4, #0
 .L_0380707C:
 	add r0, sp, #8
-	bl arm7_func_03806F14
+	bl CTRDGi_RestoreAccessCycle
 	ldr r0, arm7_data_038070AC
 	ldrh r0, [r0, #2]
 	add r1, sp, #0
-	bl arm7_func_03806E8C
+	bl CTRDGi_UnlockByProcessor
 	mov r0, r4
 .L_03807098:
 	add sp, sp, #0x10
@@ -9121,8 +9121,8 @@ arm7_data_038070AC: @ 0x038070AC
 arm7_data_038070B0: @ 0x038070B0
 	.word 0x0801FFFE
 
-	arm_func_start arm7_func_038070B4
-arm7_func_038070B4: @ 0x038070B4
+	arm_func_start CTRDG_IsPulledOut
+CTRDG_IsPulledOut: @ 0x038070B4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, arm7_data_03807104
@@ -9135,7 +9135,7 @@ arm7_func_038070B4: @ 0x038070B4
 	lsl r0, r0, #0x1e
 	lsrs r0, r0, #0x1f
 	bne .L_038070E8
-	bl arm7_func_03806F90
+	bl CTRDG_IsExisting
 .L_038070E8:
 	ldr r0, arm7_data_03807104
 	ldrb r0, [r0, #5]
@@ -9152,8 +9152,8 @@ arm7_data_03807104: @ 0x03807104
 arm7_data_03807108: @ 0x03807108
 	.word 0x0000FFFF
 
-	arm_func_start arm7_func_0380710C
-arm7_func_0380710C: @ 0x0380710C
+	arm_func_start CTRDGi_InitCommon
+CTRDGi_InitCommon: @ 0x0380710C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
@@ -9210,7 +9210,7 @@ arm7_func_03807158: @ 0x03807158
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_038071A0
 	b .L_038071C8
@@ -9227,21 +9227,21 @@ arm7_data_038071D4: @ 0x038071D4
 arm7_data_038071D8: @ 0x038071D8
 	.word 0x04000204
 
-	arm_func_start arm7_func_038071DC
-arm7_func_038071DC: @ 0x038071DC
+	arm_func_start CTRDGi_TerminateARM7
+CTRDGi_TerminateARM7: @ 0x038071DC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl arm7_func_038073E0
-	bl arm7_func_037FEEB8
-	bl arm7_func_0380620C
+	bl CTRDG_VibPulseEdgeUpdate
+	bl SND_BeginSleep
+	bl WVR_Shutdown
 	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_03807204
-arm7_func_03807204: @ 0x03807204
+	arm_func_start CTRDG_CheckPullOut_Polling
+CTRDG_CheckPullOut_Polling: @ 0x03807204
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_03807304
@@ -9268,10 +9268,10 @@ arm7_func_03807204: @ 0x03807204
 	ldr r0, [r2]
 	add r0, r0, #0xa
 	str r0, [r1]
-	bl arm7_func_038070B4
+	bl CTRDG_IsPulledOut
 	ldr r1, arm7_data_03807310
 	str r0, [r1]
-	bl arm7_func_03806F90
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	bne .L_038072AC
 	ldr r0, arm7_data_03807314
@@ -9298,12 +9298,12 @@ arm7_func_03807204: @ 0x03807204
 	b .L_038072E0
 .L_038072D8:
 	mov r0, r6
-	bl arm7_func_037FC2AC
+	bl OS_Sleep
 .L_038072E0:
 	mov r0, r5
 	mov r1, r4
 	mov r2, r7
-	bl arm7_func_037FEAEC
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_038072D8
 .L_038072F8:
@@ -9326,8 +9326,8 @@ arm7_data_03807310: @ 0x03807310
 arm7_data_03807314: @ 0x03807314
 	.word 0x0380839C
 
-	arm_func_start arm7_func_03807318
-arm7_func_03807318: @ 0x03807318
+	arm_func_start CTRDGi_IsNinLogoOfAgb
+CTRDGi_IsNinLogoOfAgb: @ 0x03807318
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	mov r0, #0x8000000
@@ -9337,7 +9337,7 @@ arm7_func_03807318: @ 0x03807318
 	lsl r0, r0, #0x10
 	lsr r5, r0, #0x10
 	mov r0, r5
-	bl arm7_func_037FBFD4
+	bl OS_LockCartridge
 	mov r1, #0
 	ldr r0, arm7_data_038073C0
 	eor r2, r0, #3
@@ -9368,7 +9368,7 @@ arm7_func_03807318: @ 0x03807318
 	blt .L_03807364
 .L_038073A4:
 	mov r0, r5
-	bl arm7_func_037FBEB0
+	bl OS_UnLockCartridge
 	mov r0, r5
 	bl OS_ReleaseLockID
 	mov r0, r4
@@ -9392,8 +9392,8 @@ arm7_data_038073D8: @ 0x038073D8
 arm7_data_038073DC: @ 0x038073DC
 	.word 0x08001000
 
-	arm_func_start arm7_func_038073E0
-arm7_func_038073E0: @ 0x038073E0
+	arm_func_start CTRDG_VibPulseEdgeUpdate
+CTRDG_VibPulseEdgeUpdate: @ 0x038073E0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	movs r5, r0
@@ -9432,11 +9432,11 @@ arm7_func_038073E0: @ 0x038073E0
 	b .L_038074B0
 .L_03807468:
 	mov r0, r7
-	bl arm7_func_037FBF84
+	bl OS_ReadOwnerOfLockWord
 	ands sl, r0, #0x80
 	bne .L_03807488
 	ldrh r0, [r4]
-	bl arm7_func_037FBF94
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne .L_038074A8
 .L_03807488:
@@ -9446,7 +9446,7 @@ arm7_func_038073E0: @ 0x038073E0
 	cmp sl, #0
 	bne .L_038074B0
 	ldrh r0, [r4]
-	bl arm7_func_037FBFB4
+	bl OS_UnlockCartridge
 	b .L_038074B0
 .L_038074A8:
 	mov r0, fp
@@ -9464,12 +9464,12 @@ arm7_func_038073E0: @ 0x038073E0
 	cmp r5, #0
 	beq .L_038075E0
 	ldr r0, arm7_data_038075F0
-	bl arm7_func_037FBF84
+	bl OS_ReadOwnerOfLockWord
 	ands r4, r0, #0x80
 	bne .L_038074F8
 	ldr r0, arm7_data_038075F4
 	ldrh r0, [r0]
-	bl arm7_func_037FBF94
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne .L_038075C8
 .L_038074F8:
@@ -9526,7 +9526,7 @@ arm7_func_038073E0: @ 0x038073E0
 	bne .L_038075E0
 	ldr r0, arm7_data_038075F4
 	ldrh r0, [r0]
-	bl arm7_func_037FBFB4
+	bl OS_UnlockCartridge
 	b .L_038075E0
 .L_038075C8:
 	str r5, [sp]
@@ -9556,7 +9556,7 @@ arm7_data_038075FC: @ 0x038075FC
 	.word 0x0380BBFC
 	.global arm7_data_03807600
 arm7_data_03807600: @ 0x03807600
-	.word arm7_func_038073E0
+	.word CTRDG_VibPulseEdgeUpdate
 	.global arm7_data_03807604
 arm7_data_03807604: @ 0x03807604
 	.word 0x0000020B
@@ -9568,16 +9568,16 @@ arm7_func_03807608: @ 0x03807608
 	bx ip
 	.global arm7_data_03807614
 arm7_data_03807614: @ 0x03807614
-	.word arm7_func_038073E0
+	.word CTRDG_VibPulseEdgeUpdate
 
-	arm_func_start arm7_func_03807618
-arm7_func_03807618: @ 0x03807618
+	arm_func_start CTRDGi_CallbackForPulledOut
+CTRDGi_CallbackForPulledOut: @ 0x03807618
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	and r0, r1, #0x3f
 	cmp r0, #2
 	bne .L_03807634
-	bl arm7_func_038071DC
+	bl CTRDGi_TerminateARM7
 	b .L_03807638
 .L_03807634:
 	bl OS_Terminate
@@ -9586,8 +9586,8 @@ arm7_func_03807618: @ 0x03807618
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_03807644
-arm7_func_03807644: @ 0x03807644
+	arm_func_start CTRDGi_CallbackForInitModuleInfo
+CTRDGi_CallbackForInitModuleInfo: @ 0x03807644
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	and r0, r1, #0x3f
@@ -9606,8 +9606,8 @@ arm7_func_03807644: @ 0x03807644
 arm7_data_03807678: @ 0x03807678
 	.word 0x0380BBE4
 
-	arm_func_start arm7_func_0380767C
-arm7_func_0380767C: @ 0x0380767C
+	arm_func_start CTRDGi_InitModuleInfo
+CTRDGi_InitModuleInfo: @ 0x0380767C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_0380774C
@@ -9621,7 +9621,7 @@ arm7_func_0380767C: @ 0x0380767C
 	ands r0, r0, #1
 	beq .L_03807740
 	mov r0, #0x40000
-	bl arm7_func_037FBD64
+	bl OS_SetIrqMask
 	mov r5, r0
 	ldr r1, arm7_data_03807754
 	ldrh r4, [r1]
@@ -9644,7 +9644,7 @@ arm7_func_0380767C: @ 0x0380767C
 	lsl r0, r0, #5
 	add r0, r0, #0x2000000
 	add r0, r0, #4
-	bl arm7_func_03807318
+	bl CTRDGi_IsNinLogoOfAgb
 	ldr r2, arm7_data_03807760
 	ldrb r1, [r2, #5]
 	bic r1, r1, #1
@@ -9653,12 +9653,12 @@ arm7_func_0380767C: @ 0x0380767C
 	orr r0, r1, r0
 	strb r0, [r2, #5]
 	mov r0, #1
-	bl arm7_func_03806E44
+	bl CTRDGi_SendtoPxi
 	ldr r1, arm7_data_03807754
 	ldrh r0, [r1]
 	strh r4, [r1]
 	mov r0, r5
-	bl arm7_func_037FBD64
+	bl OS_SetIrqMask
 .L_03807740:
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
@@ -9682,11 +9682,11 @@ arm7_data_0380775C: @ 0x0380775C
 arm7_data_03807760: @ 0x03807760
 	.word 0x027FFC30
 
-	arm_func_start arm7_func_03807764
-arm7_func_03807764: @ 0x03807764
+	arm_func_start CTRDG_Init
+CTRDG_Init: @ 0x03807764
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl arm7_func_037FD8F4
+	bl OS_InitTick
 	bl OS_InitAlarm
 	ldr r0, arm7_data_038077F4
 	bl OS_CreateAlarm
@@ -9696,7 +9696,7 @@ arm7_func_03807764: @ 0x03807764
 	bne .L_038077E8
 	mov r1, #1
 	str r1, [r0]
-	bl arm7_func_0380710C
+	bl CTRDGi_InitCommon
 	bl OS_GetLockID
 	mvn r1, #2
 	cmp r0, r1
@@ -9706,17 +9706,17 @@ arm7_func_03807764: @ 0x03807764
 	bl arm7_func_037FE9C0
 	mov r0, #0xd
 	ldr r1, arm7_data_03807800
-	bl arm7_func_037FEBB8
-	bl arm7_func_0380767C
+	bl PXI_SetFifoRecvCallback
+	bl CTRDGi_InitModuleInfo
 	mov r0, #0xd
 	ldr r1, arm7_data_03807804
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 	mov r0, #0x10
 	ldr r1, arm7_data_03807808
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 	mov r0, #0x11
 	ldr r1, arm7_data_0380780C
-	bl arm7_func_037FEBB8
+	bl PXI_SetFifoRecvCallback
 .L_038077E8:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -9732,10 +9732,10 @@ arm7_data_038077FC: @ 0x038077FC
 	.word 0x0380BBCC
 	.global arm7_data_03807800
 arm7_data_03807800: @ 0x03807800
-	.word arm7_func_03807644
+	.word CTRDGi_CallbackForInitModuleInfo
 	.global arm7_data_03807804
 arm7_data_03807804: @ 0x03807804
-	.word arm7_func_03807618
+	.word CTRDGi_CallbackForPulledOut
 	.global arm7_data_03807808
 arm7_data_03807808: @ 0x03807808
 	.word arm7_func_03807608
@@ -9743,8 +9743,8 @@ arm7_data_03807808: @ 0x03807808
 arm7_data_0380780C: @ 0x0380780C
 	.word arm7_func_03807158
 
-	arm_func_start arm7_func_03807810
-arm7_func_03807810: @ 0x03807810
+	arm_func_start _ll_udiv
+_ll_udiv: @ 0x03807810
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b .L_03807824

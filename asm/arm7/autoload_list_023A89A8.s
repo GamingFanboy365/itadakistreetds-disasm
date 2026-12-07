@@ -4,7 +4,7 @@
 
 	.section .autoload_list, "a"
 
-	.word arm7_func_037F8000
+	.word VBlankIntr
 	.word 0x000103A4
 	.word 0x00003A4C
 	.word WMSP_SetChildSize
