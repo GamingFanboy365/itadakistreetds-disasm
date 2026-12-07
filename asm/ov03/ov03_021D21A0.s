@@ -33,7 +33,7 @@ ov03_func_021D21E8: @ 0x021D21E8
 	ldr r0, ov03_data_021D2240
 	mov r1, r4
 	mov r2, #0x3f
-	bl func_02024C84
+	bl strncpy
 	ldrb r0, [r4, #5]
 	cmp r0, #0x78
 	ldreq r0, ov03_data_021D2240
@@ -4916,7 +4916,7 @@ ov03_func_021D5E04: @ 0x021D5E04
 	strh r2, [r0, #0xe]
 	ldr r0, [r1]
 	add r0, r0, #0x110
-	bl func_02009B90
+	bl OS_GetMacAddress
 	ldr r0, ov03_data_021D5F0C
 	ldr r1, ov03_data_021D5F10
 	blx ov03_func_021CCD84
@@ -5377,7 +5377,7 @@ ov03_func_021D63B4: @ 0x021D63B4
 	bl func_02002E38
 	mvn r0, #0
 	bl func_0200D488
-	bl func_0200FB94
+	bl TP_Init
 	bl func_02010C7C
 	bl func_02002FE4
 	ldr r1, ov03_data_021D647C
@@ -5397,7 +5397,7 @@ ov03_func_021D63B4: @ 0x021D63B4
 	mov r1, #0x20
 	bl ov03_func_021EE130
 	str r0, [sp]
-	bl func_02097C58
+	bl DWC_BM_Init
 	add r0, sp, #0
 	bl ov03_func_021EE0BC
 	add sp, sp, #4
@@ -5495,7 +5495,7 @@ ov03_func_021D6528: @ 0x021D6528
 	bl ov03_func_021EF2E8
 	bl ov03_func_021EE1E8
 	bl ov03_func_021EEEE8
-	bl func_02009990
+	bl OS_WaitVBlankIntr
 	ldrb r0, [r4]
 	cmp r0, #0
 	beq .L_021D6578
@@ -6144,7 +6144,7 @@ ov03_func_021D6C9C: @ 0x021D6C9C
 	bl OS_Terminate
 .L_021D6CE8:
 	mov r0, #0xa
-	bl func_020074BC
+	bl OS_Sleep
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov03_data_021D6CF8
@@ -7417,8 +7417,8 @@ ov03_func_021D7B64: @ 0x021D7B64
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0x1000000
-	bl func_02009984
-	bl func_020105A4
+	bl OS_SpinWait
+	bl PM_ForceToPowerOff
 	add sp, sp, #4
 	ldm sp!, {pc}
 
@@ -7845,7 +7845,7 @@ ov03_func_021D807C: @ 0x021D807C
 	bl ov03_func_021ED8A8
 	mov fp, r0
 	add r0, sp, #0x14
-	bl func_02009B90
+	bl OS_GetMacAddress
 	ldrb r1, [sp, #0x15]
 	ldr r2, ov03_data_021D8248
 	add r0, sp, #0x40
@@ -7876,7 +7876,7 @@ ov03_func_021D807C: @ 0x021D807C
 	mov r0, fp
 	bl ov03_func_021ED5A8
 	add r0, sp, #0x1c
-	bl func_02097990
+	bl DWCi_BM_GetWiFiInfo
 	ldr sb, [sp, #0x1c]
 	ldr sl, [sp, #0x20]
 	mov r3, #0
@@ -8301,7 +8301,7 @@ ov03_func_021D85E4: @ 0x021D85E4
 	b .L_021D8674
 .L_021D8614:
 	add r0, sp, #0
-	bl func_02097990
+	bl DWCi_BM_GetWiFiInfo
 	ldr r0, ov03_data_021D8684
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -8558,7 +8558,7 @@ ov03_func_021D889C: @ 0x021D889C
 	bl ov03_func_021EC49C
 	mov r5, r0
 	add r0, sp, #0x30
-	bl func_02097990
+	bl DWCi_BM_GetWiFiInfo
 	ldr r1, [sp, #0x30]
 	ldr r0, [sp, #0x34]
 	mov r6, #0
@@ -9000,8 +9000,8 @@ ov03_func_021D8E0C: @ 0x021D8E0C
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #0x1000000
-	bl func_02009984
-	bl func_020105A4
+	bl OS_SpinWait
+	bl PM_ForceToPowerOff
 	add sp, sp, #4
 	ldm sp!, {pc}
 

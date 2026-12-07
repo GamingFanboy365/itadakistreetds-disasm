@@ -17,7 +17,7 @@ func_02089324: @ 0x02089324
 	beq .L_0208935C
 	ldr r0, data_020893A8
 	add r0, r1, r0
-	bl func_020078B0
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	ldmeq sp!, {pc}
@@ -32,7 +32,7 @@ func_02089324: @ 0x02089324
 	add r0, r2, r0
 	add r3, r2, #0x1000
 	str ip, [sp, #4]
-	bl func_02007BD4
+	bl OS_CreateThread
 	ldr r1, data_020893A4
 	ldr r0, data_020893A8
 	ldr r1, [r1]
@@ -68,14 +68,14 @@ func_020893C8: @ 0x020893C8
 	ldr r0, data_02089408
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_02008668
+	bl OS_LockMutex
 	ldr r1, data_02089404
 	ldr r0, data_02089408
 	ldr r2, [r1]
 	add r1, r2, #0x1000
 	add r0, r2, r0
 	ldr r4, [r1]
-	bl func_020085F8
+	bl OS_UnlockMutex
 	mov r0, r4
 	pop {r4, pc}
 	.global data_02089404
@@ -109,7 +109,7 @@ func_0208940C: @ 0x0208940C
 	beq .L_02089464
 	ldr r0, data_02089488
 	add r0, r1, r0
-	bl func_020078C4
+	bl OS_JoinThread
 .L_02089464:
 	ldr r0, data_02089480
 	mvn r1, #6
@@ -350,7 +350,7 @@ func_020896A0: @ 0x020896A0
 	beq .L_020898C4
 	add r0, sp, #0x1c
 	mov r1, r6
-	bl func_02024BBC
+	bl strcpy
 	mov r2, #0
 	ldr r1, data_020898D4
 	add r0, sp, #0x28
@@ -361,7 +361,7 @@ func_020896A0: @ 0x020896A0
 	strb r2, [sp, #0x32]
 	strb r2, [sp, #0x35]
 	str r2, [r1]
-	bl func_02026BC4
+	bl atol
 	ldr r1, data_020898D4
 	str r0, [sp]
 	ldr r1, [r1]
@@ -377,7 +377,7 @@ func_020896A0: @ 0x020896A0
 .L_020897B8:
 	ldr r0, [r7, r8, lsl #2]
 	mov r1, r6
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	addeq r0, r8, #1
 	streq r0, [sp, #4]
@@ -393,7 +393,7 @@ func_020896A0: @ 0x020896A0
 	mov r2, #0
 	add r0, sp, #0x21
 	str r2, [r1]
-	bl func_02026BC4
+	bl atol
 	ldr r1, data_020898D4
 	str r0, [sp, #8]
 	ldr r0, [r1]
@@ -402,7 +402,7 @@ func_020896A0: @ 0x020896A0
 	mov r2, #0
 	add r0, sp, #0x2d
 	str r2, [r1]
-	bl func_02026BC4
+	bl atol
 	ldr r1, data_020898D4
 	str r0, [sp, #0x10]
 	ldr r0, [r1]
@@ -411,7 +411,7 @@ func_020896A0: @ 0x020896A0
 	mov r2, #0
 	add r0, sp, #0x30
 	str r2, [r1]
-	bl func_02026BC4
+	bl atol
 	ldr r1, data_020898D4
 	str r0, [sp, #0x14]
 	ldr r0, [r1]
@@ -420,7 +420,7 @@ func_020896A0: @ 0x020896A0
 	mov r2, #0
 	add r0, sp, #0x33
 	str r2, [r1]
-	bl func_02026BC4
+	bl atol
 	ldr r1, data_020898D4
 	str r0, [sp, #0x18]
 	ldr r0, [r1]
@@ -1014,7 +1014,7 @@ func_02089F3C: @ 0x02089F3C
 	bx ip
 	.global data_02089F44
 data_02089F44: @ 0x02089F44
-	.word func_0209FF24
+	.word WCM_GetLinkLevel
 
 	arm_func_start func_02089F48
 func_02089F48: @ 0x02089F48
@@ -1087,7 +1087,7 @@ func_02089FF0: @ 0x02089FF0
 	mov r4, #0xa
 .L_0208A028:
 	mov r0, r4
-	bl func_020074BC
+	bl OS_Sleep
 	bl func_02082148
 	cmp r0, #0
 	beq .L_0208A028
@@ -1185,7 +1185,7 @@ func_0208A11C: @ 0x0208A11C
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
-	bl func_0209E5F4
+	bl WCM_GetPhase
 	cmp r0, #9
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
@@ -1395,7 +1395,7 @@ func_0208A3B0: @ 0x0208A3B0
 	cmpeq r2, r1
 	bne .L_0208A474
 	add r0, sp, #0
-	bl func_02009B90
+	bl OS_GetMacAddress
 	bl OS_GetTick
 	ldr r2, [sp]
 	ldr r3, [sp, #4]
@@ -1471,7 +1471,7 @@ func_0208A4DC: @ 0x0208A4DC
 	popeq {r4, r5, r6, r7, pc}
 	mov r0, r2
 	mov r1, r6
-	bl func_02024E4C
+	bl strchr
 	movs r5, r0
 	addeq sp, sp, #4
 	mvneq r0, #0
@@ -1482,7 +1482,7 @@ func_0208A4DC: @ 0x0208A4DC
 	mov r2, r0
 	mov r1, r7
 	add r0, r5, #1
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	bne .L_0208A550
 	mov r0, r7
@@ -1494,14 +1494,14 @@ func_0208A4DC: @ 0x0208A4DC
 .L_0208A550:
 	mov r1, r6
 	add r0, r5, #1
-	bl func_02024E4C
+	bl strchr
 	cmp r0, #0
 	addeq sp, sp, #4
 	mvneq r0, #0
 	popeq {r4, r5, r6, r7, pc}
 	mov r1, r6
 	add r0, r0, #1
-	bl func_02024E4C
+	bl strchr
 	movs r5, r0
 	bne .L_0208A518
 	add sp, sp, #4
@@ -1510,14 +1510,14 @@ func_0208A4DC: @ 0x0208A4DC
 .L_0208A58C:
 	mov r1, r6
 	add r0, r5, #1
-	bl func_02024E4C
+	bl strchr
 	movs r5, r0
 	addeq sp, sp, #4
 	mvneq r0, #0
 	popeq {r4, r5, r6, r7, pc}
 	mov r1, r6
 	add r0, r5, #1
-	bl func_02024E4C
+	bl strchr
 	cmp r0, #0
 	addne r1, r5, #1
 	subne r6, r0, r1
@@ -1529,7 +1529,7 @@ func_0208A4DC: @ 0x0208A4DC
 	mov r0, r4
 	mov r2, r6
 	add r1, r5, #1
-	bl func_02024C84
+	bl strncpy
 	mov r1, #0
 	mov r0, r6
 	strb r1, [r4, r6]
@@ -1546,7 +1546,7 @@ func_0208A5F4: @ 0x0208A5F4
 	mov r4, r3
 	mov r0, r5
 	mov r1, #0
-	bl func_02024E4C
+	bl strchr
 	mov r2, r0
 	mov r0, r7
 	mov r1, r6
@@ -1568,7 +1568,7 @@ func_0208A63C: @ 0x0208A63C
 	ldr r2, data_0208A674
 	mov r0, r4
 	mov r1, #0x1000
-	bl func_02007260
+	bl OS_SNPrintf
 	mov r0, r4
 	bl strlen
 	add sp, sp, #0x10
@@ -1911,7 +1911,7 @@ func_0208AA54: @ 0x0208AA54
 	mov r2, r0
 	ldr r1, data_0208ABB0
 	mov r0, r4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
@@ -1920,19 +1920,19 @@ func_0208AA54: @ 0x0208AA54
 	add r4, r4, r0
 	mov r0, r4
 	mov r1, #0x76
-	bl func_02024E4C
+	bl strchr
 	sub r7, r0, r4
 	add r0, sp, #0
 	mov r1, r4
 	mov r2, r7
-	bl func_02024C84
+	bl strncpy
 	cmp r7, #0xa
 	addhi sp, sp, #0xc
 	pophi {r4, r5, r6, r7, pc}
 	add r0, sp, #0
 	mov r1, #0
 	mov r2, #0xa
-	bl func_02026A64
+	bl strtoul
 	cmp r0, #3
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
@@ -1943,7 +1943,7 @@ func_0208AA54: @ 0x0208AA54
 	mov r2, r0
 	ldr r1, data_0208ABB4
 	mov r0, r4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	addne sp, sp, #0xc
 	popne {r4, r5, r6, r7, pc}
@@ -2507,11 +2507,11 @@ func_0208B1B4: @ 0x0208B1B4
 	ldr r1, data_0208B1E4
 	mov r0, #0
 	mov r2, #0x80
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, data_0208B1E8
 	mov r0, #0
 	mov r2, #0x100
-	bl MemFill32
+	bl MIi_CpuClear32
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global data_0208B1E4
@@ -2962,7 +2962,7 @@ func_0208B648: @ 0x0208B648
 	add r0, sp, #0xc
 	mov r1, #0
 	mov r2, #0xa
-	bl func_02026A64
+	bl strtoul
 	and r6, r0, #0xff
 	ldr r0, data_0208B834
 	add r1, sp, #0xc
@@ -2972,7 +2972,7 @@ func_0208B648: @ 0x0208B648
 	add r0, sp, #0xc
 	mov r1, #0
 	mov r2, #0xa
-	bl func_02026A64
+	bl strtoul
 	and r0, r0, #0xff
 	cmp r0, r6
 	moveq r5, #0xd
@@ -3745,7 +3745,7 @@ func_0208C150: @ 0x0208C150
 	ldr r1, [r2, #0xc]
 	add r2, sp, #8
 	add r0, r0, #4
-	bl func_02085548
+	bl DWCi_Acc_LoginIdToUserName
 	ldr r1, data_0208C2F8
 	add r2, sp, #8
 	mov r0, r5
@@ -3789,10 +3789,10 @@ func_0208C150: @ 0x0208C150
 	ldr r1, [r2, #0xc]
 	add r2, sp, #0x1d
 	add r0, r0, #4
-	bl func_02085548
+	bl DWCi_Acc_LoginIdToUserName
 	add r1, sp, #0x1d
 	add r0, r4, #0x8e
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	bne .L_0208C2C4
 	ldr r0, data_0208C2F4
@@ -3800,13 +3800,13 @@ func_0208C150: @ 0x0208C150
 	ldr r0, [r0]
 	ldr r1, [r0, #0xc]
 	add r0, r0, #0x3c
-	bl func_02085548
+	bl DWCi_Acc_LoginIdToUserName
 	ldr r0, data_0208C2F4
 	ldr r2, [r4, #4]
 	ldr r1, [r0]
 	ldr r0, [r1, #0x1c]
 	add r1, r1, #0x3c
-	bl func_020851F0
+	bl DWCi_Acc_SetLoginIdToUserData
 	mov r0, r5
 	bl func_0206C048
 	ldr r0, data_0208C2F4
@@ -3865,13 +3865,13 @@ func_0208C30C: @ 0x0208C30C
 	add r1, sp, #0x4a
 	ldr r0, [r0]
 	add r0, r0, #0x48
-	bl func_02024BBC
+	bl strcpy
 	ldr r0, data_0208C504
 	add r1, sp, #0x100
 	ldr r0, [r0]
 	add r1, r1, #0x77
 	add r0, r0, #0x148
-	bl func_02024BBC
+	bl strcpy
 	bl func_02086510
 	ldr r1, data_0208C504
 	mov r0, #0
@@ -3885,7 +3885,7 @@ func_0208C30C: @ 0x0208C30C
 	str r2, [r1, #0x24]
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
-	bl func_0208535C
+	bl DWCi_Acc_IsAuthentic
 	cmp r0, #0
 	beq .L_0208C3C0
 	ldr r0, data_0208C504
@@ -3971,7 +3971,7 @@ func_0208C30C: @ 0x0208C30C
 	ldr r2, [r0]
 	add r0, sp, #0x3bc
 	add r1, r2, r1
-	bl func_02024BBC
+	bl strcpy
 	ldr r2, data_0208C520
 	ldr r0, data_0208C504
 	str r2, [sp, #0x3c8]
@@ -4028,7 +4028,7 @@ func_0208C528: @ 0x0208C528
 	str r5, [r2]
 	str r4, [r1]
 	ldr r0, [r0, #0x1c]
-	bl func_0208535C
+	bl DWCi_Acc_IsAuthentic
 	cmp r0, #0
 	beq .L_0208C590
 	ldr r0, data_0208C6E0
@@ -4037,20 +4037,20 @@ func_0208C528: @ 0x0208C528
 	add r2, r1, #0x248
 	ldr r1, [r0, #0x24]
 	add r0, r0, #0x10
-	bl func_02085548
+	bl DWCi_Acc_LoginIdToUserName
 	b .L_0208C644
 .L_0208C590:
 	ldr r0, data_0208C6E0
 	ldr r0, [r0]
 	add r0, r0, #0x3c
-	bl func_0208536C
+	bl DWCi_Acc_IsValidLoginId
 	cmp r0, #0
 	bne .L_0208C5F8
 	ldr r0, data_0208C6E0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
 	add r0, r0, #4
-	bl func_0208538C
+	bl DWCi_Acc_CheckConsoleUserId
 	cmp r0, #0
 	beq .L_0208C5E4
 	ldr r0, data_0208C6E0
@@ -4065,7 +4065,7 @@ func_0208C528: @ 0x0208C528
 	ldr r0, data_0208C6E0
 	ldr r0, [r0]
 	add r0, r0, #0x3c
-	bl func_020853FC
+	bl DWCi_Acc_CreateTempLoginId
 	b .L_0208C62C
 .L_0208C5F8:
 	bl OS_GetTick
@@ -4087,7 +4087,7 @@ func_0208C528: @ 0x0208C528
 	ldr r1, [r2, #0xc]
 	add r0, r2, #0x3c
 	add r2, r2, #0x248
-	bl func_02085548
+	bl DWCi_Acc_LoginIdToUserName
 .L_0208C644:
 	ldr r0, data_0208C6E0
 	ldr r0, [r0]
@@ -4105,7 +4105,7 @@ func_0208C528: @ 0x0208C528
 	ldr r2, [r0]
 	add r0, sp, #0x34
 	add r1, r2, r1
-	bl func_02024BBC
+	bl strcpy
 	ldr r4, data_0208C6FC
 	ldr r3, data_0208C700
 	ldr r1, data_0208C704
@@ -4170,12 +4170,12 @@ func_0208C708: @ 0x0208C708
 	add r0, r4, #0x48
 	mov r5, r2
 	mov r4, r3
-	bl func_02024BBC
+	bl strcpy
 	ldr r0, data_0208C7A4
 	mov r1, r6
 	ldr r0, [r0]
 	add r0, r0, #0x148
-	bl func_02024BBC
+	bl strcpy
 	ldr r0, data_0208C7A4
 	ldr r6, [r0]
 	bl OS_GetTick
@@ -4626,21 +4626,21 @@ func_0208CC34: @ 0x0208CC34
 	add r2, sp, #8
 	ldr r1, [r1, #0x18]
 	add r1, r1, r7
-	bl func_02084FA8
+	bl DWC_LoginIdToUserName
 	add r0, sp, #8
 	add r1, sl, #0x8e
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	bne .L_0208CD84
 	ldr r0, [r4]
 	ldr r1, [sl, #4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_02084FC0
+	bl DWC_SetGsProfileId
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_0208576C
+	bl DWCi_SetBuddyFriendData
 	mov r8, r5
 	b .L_0208CD84
 .L_0208CCF0:
@@ -4660,7 +4660,7 @@ func_0208CC34: @ 0x0208CC34
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_020857E8
+	bl DWC_IsBuddyFriendData
 	cmp r0, #1
 	streq fp, [sp]
 	beq .L_0208CD84
@@ -4669,18 +4669,18 @@ func_0208CC34: @ 0x0208CC34
 	ldr r1, [r4]
 	ldr r1, [r1, #0x18]
 	add r1, r1, r7
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	cmp r6, r0
 	bne .L_0208CD84
 	ldr r0, [r4]
 	mov r1, r6
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_02084FC0
+	bl DWC_SetGsProfileId
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_0208576C
+	bl DWCi_SetBuddyFriendData
 	ldr r8, [sp, #4]
 .L_0208CD84:
 	ldr r2, [r4]
@@ -4745,10 +4745,10 @@ func_0208CDE0: @ 0x0208CDE0
 	add r2, sp, #0x19
 	ldr r1, [r1, #0x18]
 	add r1, r1, r7
-	bl func_02084FA8
+	bl DWC_LoginIdToUserName
 	add r0, sp, #0x19
 	add r1, sb, #0x8e
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	bne .L_0208CF54
 	ldr r1, [sb, #4]
@@ -4758,7 +4758,7 @@ func_0208CDE0: @ 0x0208CDE0
 	ldr r1, [sb, #4]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r7
-	bl func_02084FC0
+	bl DWC_SetGsProfileId
 	mov fp, r5
 	b .L_0208CF54
 .L_0208CE9C:
@@ -4790,19 +4790,19 @@ func_0208CDE0: @ 0x0208CDE0
 	and r3, r1, #0xff
 	ldr r1, [sp, #0xc]
 	ldr r2, data_0208CF9C
-	bl func_02007260
+	bl OS_SNPrintf
 	ldr r6, [sb, #4]
 	bl func_0208CA28
 	ldr r1, [r4]
 	ldr r1, [r1, #0x18]
 	add r1, r1, r7
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	cmp r6, r0
 	bne .L_0208CF54
 	ldr r2, [sp, #0x10]
 	add r0, sp, #0x14
 	add r1, sb, #0x97
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_0208CF54
 	mov r0, sl
@@ -4924,12 +4924,12 @@ func_0208CFA0: @ 0x0208CFA0
 	ldr r1, [r1]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl func_02084FC0
+	bl DWC_SetGsProfileId
 	ldr r0, data_0208D1FC
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
 	add r0, r0, r6
-	bl func_0208576C
+	bl DWCi_SetBuddyFriendData
 	mov r0, r8
 	bl func_0208D930
 	ldr r0, data_0208D1FC
@@ -5073,7 +5073,7 @@ func_0208D278: @ 0x0208D278
 .L_0208D2B8:
 	bl func_0208CA28
 	mov r1, r5
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	mov r5, r0
 	cmp r5, #0
 	ble .L_0208D2F8
@@ -5177,14 +5177,14 @@ func_0208D37C: @ 0x0208D37C
 	bne .L_0208D420
 	mov r0, r5
 	mov r1, sb
-	bl func_02084FC0
+	bl DWC_SetGsProfileId
 .L_0208D420:
 	mov r0, r4
-	bl func_020857E8
+	bl DWC_IsBuddyFriendData
 	cmp r0, #0
 	beq .L_0208D438
 	mov r0, r5
-	bl func_0208576C
+	bl DWCi_SetBuddyFriendData
 .L_0208D438:
 	mov r0, fp
 	mov r1, r7
@@ -5232,12 +5232,12 @@ func_0208D48C: @ 0x0208D48C
 	bne .L_0208D528
 	mov r0, #0xc
 	mla r0, r6, r0, r7
-	bl func_020857E8
+	bl DWC_IsBuddyFriendData
 	cmp r0, #0
 	beq .L_0208D500
 	mov r0, #0xc
 	mla r0, r4, r0, r7
-	bl func_020857E8
+	bl DWC_IsBuddyFriendData
 	cmp r0, #0
 	bne .L_0208D500
 	mov r0, r7
@@ -5362,15 +5362,15 @@ func_0208D5EC: @ 0x0208D5EC
 	bne .L_0208D6B0
 	mul sl, r4, r7
 	add r0, r6, sl
-	bl func_020857E8
+	bl DWC_IsBuddyFriendData
 	cmp r0, #0
 	bne .L_0208D6BC
 	add sl, r6, sl
 	ldr r1, [sp, #0x38]
 	mov r0, sl
-	bl func_02084FC0
+	bl DWC_SetGsProfileId
 	mov r0, sl
-	bl func_0208576C
+	bl DWCi_SetBuddyFriendData
 	ldr r0, [r8]
 	strb sb, [r0, #0x1d]
 	b .L_0208D6BC
@@ -5442,7 +5442,7 @@ func_0208D5EC: @ 0x0208D5EC
 	ldr r1, [sl]
 	ldrb r2, [r1, #0x1c]
 	mla r1, r2, r8, r6
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	cmp r0, sb
 	bne .L_0208D828
 	bl func_0208CA28
@@ -5452,7 +5452,7 @@ func_0208D5EC: @ 0x0208D5EC
 	add r2, sp, #0x20
 	ldrb r3, [r3, #0x1c]
 	mla r1, r3, r1, r6
-	bl func_02084FA8
+	bl DWC_LoginIdToUserName
 	ldr r0, data_0208D850
 	mov r1, #0
 	ldr r4, [r0]
@@ -5727,7 +5727,7 @@ func_0208DB10: @ 0x0208DB10
 	bl func_0208CA28
 	mov r1, #0xc
 	mla r1, r5, r1, r4
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	cmp r0, #0
 	beq .L_0208DB60
 	mvn r1, #0
@@ -5788,7 +5788,7 @@ func_0208DBF4: @ 0x0208DBF4
 	mov r5, r0
 	ldr r0, [r4, #8]
 	ldr r1, data_0208DC4C
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	addne sp, sp, #0xc
 	movne r0, #0
@@ -6096,7 +6096,7 @@ func_0208DFF0: @ 0x0208DFF0
 	beq .L_0208E074
 	bl func_0208CA28
 	mov r1, r4
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	movs r5, r0
 	beq .L_0208E074
 	mvn r0, #0
@@ -6290,7 +6290,7 @@ func_0208E260: @ 0x0208E260
 	add r0, sp, #0
 	mov r1, #0
 	mov r2, #0xa
-	bl func_02026A64
+	bl strtoul
 	strb r0, [r6]
 .L_0208E2D0:
 	cmp r4, #0
@@ -6307,7 +6307,7 @@ func_0208E260: @ 0x0208E260
 	add r0, sp, #0
 	mov r1, #0
 	mov r2, #0xa
-	bl func_02026A64
+	bl strtoul
 	strb r0, [r4]
 	b .L_0208E32C
 .L_0208E314:
@@ -6322,7 +6322,7 @@ func_0208E260: @ 0x0208E260
 	beq .L_0208E340
 	add r1, sp, #0x10c
 	mov r0, r5
-	bl func_02024BBC
+	bl strcpy
 .L_0208E340:
 	ldr r0, [sp, #8]
 	add sp, sp, #0x218
@@ -6500,7 +6500,7 @@ func_0208E448: @ 0x0208E448
 	ldr r2, data_0208E81C
 	add r0, sp, #0x10
 	mov r1, #0xc
-	bl func_02007260
+	bl OS_SNPrintf
 	bl func_0208E3A8
 	mov r4, r0
 	bl func_0208E3A8
@@ -6737,7 +6737,7 @@ func_0208E828: @ 0x0208E828
 	ldr r1, data_0208E938
 	mov r0, fp
 	mov r2, r6
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	addne sp, sp, #0x9c
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8448,7 +8448,7 @@ func_0208FE80: @ 0x0208FE80
 	ldr r1, data_0208FED8
 	ldr r2, data_0208FEDC
 	mov r0, #0
-	bl MemFill32
+	bl MIi_CpuClear32
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 	.global data_0208FED8

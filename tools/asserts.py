@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List AssertionFailed call sites per function: condition, file, line.
+"""List __msl_assertion_failed call sites per function: condition, file, line.
 
 Usage: tools/asserts.py [file-substring]
 Reads the generated asm/arm9 sources and the extracted ARM9 binary.
@@ -41,7 +41,7 @@ want = sys.argv[1] if len(sys.argv) > 1 else ''
 for name, addr, body in funcs:
     hits = []
     for i, l in enumerate(body):
-        if l == 'bl AssertionFailed':
+        if l == 'bl __msl_assertion_failed':
             regs = {}
             for p in reversed(body[max(0, i - 12):i]):
                 m = re.match(r'(?:ldr|mov)\w* (r[0-3]), (?:(data_[0-9A-F]+)|#(0x[0-9a-f]+|\d+))$', p)

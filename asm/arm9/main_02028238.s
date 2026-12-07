@@ -22,12 +22,12 @@ Utf16_FormatCore: @ 0x02028238
 .L_02028268:
 	mov r0, fp
 	mov r1, #0x25
-	bl func_02028CF0
+	bl wcschr
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	bne .L_020282BC
 	mov r0, fp
-	bl Utf16_Length
+	bl wcslen
 	movs r2, r0
 	add r4, r4, r2
 	beq .L_02028B08
@@ -417,7 +417,7 @@ Utf16_FormatCore: @ 0x02028238
 	mov r0, r6
 	mov r2, r7
 	mov r1, #0
-	bl func_02026C5C
+	bl wmemchr
 	cmp r0, #0
 	beq .L_020289C0
 	sub r0, r0, r6
@@ -426,7 +426,7 @@ Utf16_FormatCore: @ 0x02028238
 	b .L_020289C0
 .L_020287CC:
 	mov r0, r6
-	bl Utf16_Length
+	bl wcslen
 	mov r7, r0
 	b .L_020289C0
 .L_020287DC:
@@ -456,7 +456,7 @@ Utf16_FormatCore: @ 0x02028238
 	mov r0, r5
 	mov r2, r6
 	mov r1, #0
-	bl func_020211AC
+	bl memchr
 	cmp r0, #0
 	subne r6, r0, r5
 	b .L_0202885C
@@ -468,7 +468,7 @@ Utf16_FormatCore: @ 0x02028238
 	add r0, sp, #0x30
 	mov r1, r5
 	mov r2, r6
-	bl func_0202102C
+	bl mbstowcs
 	movs r7, r0
 	bmi .L_02028974
 	add r6, sp, #0x30
@@ -547,7 +547,7 @@ Utf16_FormatCore: @ 0x02028238
 	mov r0, r6
 	mov r2, #1
 	strb r3, [sp, #0x18]
-	bl func_02020FA8
+	bl mbtowc
 	mov r7, r0
 	b .L_020289C0
 .L_02028960:
@@ -558,7 +558,7 @@ Utf16_FormatCore: @ 0x02028238
 	b .L_020289C0
 .L_02028974:
 	ldr r0, [sp, #0xc]
-	bl Utf16_Length
+	bl wcslen
 	movs r5, r0
 	beq .L_020289AC
 	ldr r1, [sp, #0xc]
@@ -696,7 +696,7 @@ func_02028B28: @ 0x02028B28
 	subhi r5, r2, r3
 	mov r2, r5
 	add r0, r0, r3, lsl #1
-	bl func_02026C4C
+	bl wmemcpy
 	ldr r1, [r4, #8]
 	add r1, r1, r5
 	str r1, [r4, #8]
@@ -749,8 +749,8 @@ Utf16_Vsnprintf: @ 0x02028B90
 data_02028BFC: @ 0x02028BFC
 	.word func_02028B28
 
-	arm_func_start Utf16_Length
-Utf16_Length: @ 0x02028C00
+	arm_func_start wcslen
+wcslen: @ 0x02028C00
 	mvn r2, #0
 .L_02028C04:
 	ldrh r1, [r0], #2
@@ -760,8 +760,8 @@ Utf16_Length: @ 0x02028C00
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_02028C1C
-func_02028C1C: @ 0x02028C1C
+	arm_func_start wcscpy
+wcscpy: @ 0x02028C1C
 	mov r3, r0
 .L_02028C20:
 	ldrh r2, [r1], #2
@@ -833,8 +833,8 @@ func_02028CBC: @ 0x02028CBC
 	sub r0, r2, r3
 	bx lr
 
-	arm_func_start func_02028CF0
-func_02028CF0: @ 0x02028CF0
+	arm_func_start wcschr
+wcschr: @ 0x02028CF0
 	ldrh r2, [r0], #2
 	cmp r2, #0
 	beq .L_02028D14
@@ -851,8 +851,8 @@ func_02028CF0: @ 0x02028CF0
 	subeq r0, r0, #2
 	bx lr
 
-	arm_func_start func_02028D24
-func_02028D24: @ 0x02028D24
+	arm_func_start __ieee754_pow
+__ieee754_pow: @ 0x02028D24
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x80
@@ -887,7 +887,7 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0xac]
 	ldr r2, [sp, #0xb0]
 	ldr r3, [sp, #0xb4]
-	bl func_0202B7DC
+	bl _dadd
 	add sp, sp, #0x80
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
@@ -934,7 +934,7 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0xb4]
 	mov r2, r0
 	mov r3, r1
-	bl func_0202C264
+	bl _dsub
 	add sp, sp, #0x80
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
@@ -963,7 +963,7 @@ func_02028D24: @ 0x02028D24
 	ldr r2, [sp, #0xb0]
 	ldr r3, [sp, #0xb4]
 	mov r1, r0
-	bl func_0202C264
+	bl _dsub
 	add sp, sp, #0x80
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
@@ -983,7 +983,7 @@ func_02028D24: @ 0x02028D24
 	ldr r3, [sp, #0xac]
 	sub r1, r1, #0x40000000
 	mov r0, #0
-	bl func_0202DB3C
+	bl _ddiv
 	add sp, sp, #0x80
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
@@ -1016,7 +1016,7 @@ func_02028D24: @ 0x02028D24
 .L_02028F7C:
 	ldr r0, [sp, #0xa8]
 	ldr r1, [sp, #0xac]
-	bl func_02029ED4
+	bl fabs
 	str r0, [sp, #0x70]
 	str r1, [sp, #0x74]
 	cmp r7, #0
@@ -1035,7 +1035,7 @@ func_02028D24: @ 0x02028D24
 	bge .L_02028FDC
 	ldr r1, data_020292D0
 	mov r0, #0
-	bl func_0202DB3C
+	bl _ddiv
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
 .L_02028FDC:
@@ -1049,19 +1049,19 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0x7c]
 	mov r2, r0
 	mov r3, r1
-	bl func_0202C264
+	bl _dsub
 	mov r4, r0
 	mov r5, r1
 	ldr r0, [sp, #0x78]
 	ldr r1, [sp, #0x7c]
 	mov r2, r0
 	mov r3, r1
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
 	mov r1, r5
-	bl func_0202DB3C
+	bl _ddiv
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
 	b .L_02029068
@@ -1072,7 +1072,7 @@ func_02028D24: @ 0x02028D24
 	ldr r2, [sp, #0x78]
 	ldr r3, [sp, #0x7c]
 	mov r1, r0
-	bl func_0202C264
+	bl _dsub
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
 .L_02029068:
@@ -1156,7 +1156,7 @@ func_02028D24: @ 0x02028D24
 	ldr r1, [sp, #0xac]
 	add r3, r2, #1
 	mov r2, #0
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	str r0, [sp, #0x50]
@@ -1173,7 +1173,7 @@ func_02028D24: @ 0x02028D24
 	mov r3, r1
 	ldr r0, data_020292F8
 	sub r1, r0, #0x15800000
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -1183,7 +1183,7 @@ func_02028D24: @ 0x02028D24
 	mov r3, r1
 	mov r0, #0
 	ldr r1, data_020292E0
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r0, r4
 	mov r3, r1
@@ -1214,25 +1214,25 @@ func_02028D24: @ 0x02028D24
 	mov r3, r1
 	mov r0, fp
 	mov r1, sl
-	bl func_0202C264
+	bl _dsub
 	mov r6, r0
 	mov r8, r1
 	mov r0, r4
 	mov r1, sb
 	mov r2, r6
 	mov r3, r8
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r4
 	mov r3, sb
 	str r1, [sp, #0x5c]
 	mov r0, #0
 	str r0, [sp, #0x58]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r0, r6
 	mov r3, r1
 	mov r1, r8
-	bl func_0202C264
+	bl _dsub
 	mov r4, r0
 	mov r8, r1
 	b .L_02029918
@@ -1451,7 +1451,7 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [r2, r8, lsl #3]
 	mov r1, sb
 	str sb, [sp, #0x74]
-	bl func_0202C264
+	bl _dsub
 	ldr r2, data_02029314
 	mov sl, r0
 	add r3, r2, r8, lsl #3
@@ -1460,12 +1460,12 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]
 	mov r1, sb
-	bl func_0202B7DC
+	bl _dadd
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_020292D0
 	mov r0, #0
-	bl func_0202DB3C
+	bl _ddiv
 	str r1, [sp, #0x24]
 	mov fp, r0
 	ldr r3, [sp, #0x24]
@@ -1488,12 +1488,12 @@ data_020293B8: @ 0x020293B8
 	str r1, [sp, #0x44]
 	str r0, [sp, #0x48]
 	str r0, [sp, #0x40]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x70]
 	ldr r1, [sp, #0x74]
-	bl func_0202C264
+	bl _dsub
 	str r0, [sp, #0x2c]
 	str r1, [sp, #0x1c]
 	ldr r0, [sp, #0x48]
@@ -1505,7 +1505,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, sl
 	mov r1, r4
-	bl func_0202C264
+	bl _dsub
 	mov sl, r0
 	mov r4, r1
 	ldr r2, [sp, #0x2c]
@@ -1517,7 +1517,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, sl
 	mov r1, r4
-	bl func_0202C264
+	bl _dsub
 	mov r3, r1
 	mov r2, r0
 	ldr r1, [sp, #0x24]
@@ -1546,7 +1546,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029320
 	ldr r1, data_02029324
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1556,7 +1556,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029328
 	ldr r1, data_0202932C
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1566,7 +1566,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029330
 	ldr r1, data_02029334
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1576,7 +1576,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029338
 	ldr r1, data_0202933C
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1586,7 +1586,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_02029340
 	ldr r1, data_02029344
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x34]
@@ -1598,7 +1598,7 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [sp, #0x28]
 	mov r1, sb
 	mov r3, sb
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x30]
@@ -1608,7 +1608,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, r4
 	mov r1, sl
-	bl func_0202B7DC
+	bl _dadd
 	mov r4, r0
 	ldr r0, [sp, #0x48]
 	mov sl, r1
@@ -1622,24 +1622,24 @@ data_020293B8: @ 0x020293B8
 	ldr r3, [sp, #0xc]
 	mov r0, #0
 	mov r2, fp
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r4
 	mov r3, sl
-	bl func_0202B7DC
+	bl _dadd
 	mov r0, #0
 	ldr r3, data_02029348
 	mov r2, r0
 	str r1, [sp, #0x44]
 	str r0, [sp, #0x40]
-	bl func_0202C264
+	bl _dsub
 	ldr r3, [sp, #0xc]
 	mov r2, fp
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
 	mov r1, sl
-	bl func_0202C264
+	bl _dsub
 	str r0, [sp, #0x38]
 	str r1, [sp, #4]
 	ldr r0, [sp, #0x48]
@@ -1665,25 +1665,25 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, [sp, #0x3c]
 	mov r1, fp
-	bl func_0202B7DC
+	bl _dadd
 	mov sb, r0
 	mov fp, r1
 	mov r0, r4
 	mov r1, sl
 	mov r2, sb
 	mov r3, fp
-	bl func_0202B7DC
+	bl _dadd
 	mov r0, #0
 	mov r2, r4
 	mov r3, sl
 	str r1, [sp, #0x6c]
 	str r0, [sp, #0x68]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, sb
 	mov r1, fp
-	bl func_0202C264
+	bl _dsub
 	mov sl, r1
 	mov fp, r0
 	ldr r1, data_0202934C
@@ -1709,54 +1709,54 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, fp
 	mov r1, sl
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0202935C
 	add r1, r0, r8, lsl #3
 	ldr r0, [r0, r8, lsl #3]
 	ldr r1, [r1, #4]
-	bl func_0202B7DC
+	bl _dadd
 	mov fp, r0
 	mov sl, r1
 	mov r0, r6
-	bl func_0202BCD0
+	bl _dflt
 	str r0, [sp, #0x50]
 	str r1, [sp, #0x54]
 	mov r0, r4
 	mov r1, sb
 	mov r2, fp
 	mov r3, sl
-	bl func_0202B7DC
+	bl _dadd
 	ldr r2, data_02029360
 	add r3, r2, r8, lsl #3
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
 	ldr r1, [sp, #0x54]
-	bl func_0202B7DC
+	bl _dadd
 	str r1, [sp, #0x5c]
 	mov r0, #0
 	str r0, [sp, #0x58]
 	ldr r2, [sp, #0x50]
 	ldr r3, [sp, #0x54]
-	bl func_0202C264
+	bl _dsub
 	ldr r2, data_02029360
 	add r3, r2, r8, lsl #3
 	ldr r2, [r2, r8, lsl #3]
 	ldr r3, [r3, #4]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r4
 	mov r3, sb
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r0, fp
 	mov r3, r1
 	mov r1, sl
-	bl func_0202C264
+	bl _dsub
 	mov r4, r0
 	mov r8, r1
 .L_02029918:
@@ -1771,7 +1771,7 @@ data_020293B8: @ 0x020293B8
 	subeq r5, r5, #0x80000000
 	str r1, [sp, #0x64]
 	str r2, [sp, #0x60]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x58]
@@ -1788,7 +1788,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	mov r0, r7
 	mov r1, sb
-	bl func_0202B7DC
+	bl _dadd
 	mov r7, r0
 	mov r8, r1
 	ldr r0, [sp, #0x60]
@@ -1802,7 +1802,7 @@ data_020293B8: @ 0x020293B8
 	mov r1, r8
 	str r2, [sp, #0x68]
 	str r3, [sp, #0x6c]
-	bl func_0202B7DC
+	bl _dadd
 	mov sb, r1
 	ldr r2, data_02029364
 	str r0, [sp, #0x78]
@@ -1832,14 +1832,14 @@ data_020293B8: @ 0x020293B8
 	ldr r1, data_02029370
 	mov r2, r7
 	mov r3, r8
-	bl func_0202B7DC
+	bl _dadd
 	mov r4, r0
 	mov sl, r1
 	ldr r0, [sp, #0x78]
 	ldr r2, [sp, #0x68]
 	ldr r3, [sp, #0x6c]
 	mov r1, sb
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
@@ -1886,7 +1886,7 @@ data_020293B8: @ 0x020293B8
 .L_02029AFC:
 	ldr r2, [sp, #0x68]
 	ldr r3, [sp, #0x6c]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, r7
@@ -1936,7 +1936,7 @@ data_020293B8: @ 0x020293B8
 	ldr r2, [sp, #0x50]
 	ldr r3, [sp, #0x54]
 	rsblt r4, r4, #0
-	bl func_0202C264
+	bl _dsub
 	str r0, [sp, #0x68]
 	str r1, [sp, #0x6c]
 .L_02029BD4:
@@ -1944,7 +1944,7 @@ data_020293B8: @ 0x020293B8
 	ldr r3, [sp, #0x6c]
 	mov r0, r7
 	mov r1, r8
-	bl func_0202B7DC
+	bl _dadd
 	mov r3, r1
 	mov r0, #0
 	ldr r1, data_02029380
@@ -1958,12 +1958,12 @@ data_020293B8: @ 0x020293B8
 	ldr r1, [sp, #0x54]
 	ldr r2, [sp, #0x68]
 	ldr r3, [sp, #0x6c]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r0, r7
 	mov r3, r1
 	mov r1, r8
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_02029384
@@ -1980,24 +1980,24 @@ data_020293B8: @ 0x020293B8
 	mov r0, r7
 	mov r3, r1
 	mov r1, r8
-	bl func_0202B7DC
+	bl _dadd
 	mov r7, r0
 	mov r8, r1
 	mov r0, sb
 	mov r1, sl
 	mov r2, r7
 	mov r3, r8
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, sb
 	mov r3, sl
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, r7
 	mov r1, r8
-	bl func_0202C264
+	bl _dsub
 	mov r8, r0
 	mov sb, r1
 	ldr r0, [sp, #0x78]
@@ -2016,7 +2016,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_0202939C
 	ldr r1, data_020293A0
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2026,7 +2026,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_020293A4
 	ldr r1, data_020293A8
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2036,7 +2036,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_020293AC
 	ldr r1, data_020293B0
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2046,7 +2046,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, data_020293B4
 	ldr r1, data_020293B8
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r3, r1
 	ldr r0, [sp, #0x50]
@@ -2056,7 +2056,7 @@ data_020293B8: @ 0x020293B8
 	mov r3, r1
 	ldr r0, [sp, #0x78]
 	ldr r1, [sp, #0x7c]
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	str r2, [sp, #0x58]
 	mov r3, r1
@@ -2070,12 +2070,12 @@ data_020293B8: @ 0x020293B8
 	ldr r1, [sp, #0x5c]
 	mov r2, #0
 	mov r3, #0x40000000
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r0, r7
 	mov r3, r1
 	mov r1, sl
-	bl func_0202DB3C
+	bl _ddiv
 	mov r7, r0
 	mov sl, r1
 	ldr r0, [sp, #0x78]
@@ -2087,20 +2087,20 @@ data_020293B8: @ 0x020293B8
 	mov r0, r8
 	mov r3, r1
 	mov r1, sb
-	bl func_0202B7DC
+	bl _dadd
 	mov r2, r0
 	mov r0, r7
 	mov r3, r1
 	mov r1, sl
-	bl func_0202C264
+	bl _dsub
 	ldr r2, [sp, #0x78]
 	ldr r3, [sp, #0x7c]
-	bl func_0202C264
+	bl _dsub
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_020292D0
 	mov r0, #0
-	bl func_0202C264
+	bl _dsub
 	add r3, r1, r4, lsl #20
 	asr r2, r3, #0x14
 	str r0, [sp, #0x78]
@@ -2110,7 +2110,7 @@ data_020293B8: @ 0x020293B8
 	strgt r3, [r0, #4]
 	bgt .L_02029E88
 	mov r2, r4
-	bl func_0202B73C
+	bl scalbn
 	str r0, [sp, #0x78]
 	str r1, [sp, #0x7c]
 .L_02029E88:
@@ -2124,8 +2124,8 @@ data_020293B8: @ 0x020293B8
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02029EAC
-func_02029EAC: @ 0x02029EAC
+	arm_func_start copysign
+copysign: @ 0x02029EAC
 	push {r0, r1, r2, r3}
 	ldr r1, [sp, #4]
 	ldr r0, [sp, #0xc]
@@ -2137,8 +2137,8 @@ func_02029EAC: @ 0x02029EAC
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02029ED4
-func_02029ED4: @ 0x02029ED4
+	arm_func_start fabs
+fabs: @ 0x02029ED4
 	push {r0, r1, r2, r3}
 	add r2, sp, #0
 	ldr r1, [r2, #4]
@@ -2148,8 +2148,8 @@ func_02029ED4: @ 0x02029ED4
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02029EF4
-func_02029EF4: @ 0x02029EF4
+	arm_func_start frexp
+frexp: @ 0x02029EF4
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	ldr r1, [sp, #0xc]
@@ -2209,14 +2209,14 @@ data_02029FA8: @ 0x02029FA8
 data_02029FAC: @ 0x02029FAC
 	.word 0xFFFFFC02
 
-	arm_func_start func_02029FB0
-func_02029FB0: @ 0x02029FB0
+	arm_func_start ldexp
+ldexp: @ 0x02029FB0
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
 	mov r4, r2
-	bl func_0202B6CC
+	bl __fpclassifyd
 	cmp r0, #2
 	ble .L_02029FE8
 	mov r0, #0
@@ -2275,7 +2275,7 @@ func_02029FB0: @ 0x02029FB0
 	ldr r1, [sp, #0xc]
 	mov r2, r0
 	mov r3, r1
-	bl func_0202B7DC
+	bl _dadd
 	pop {r4, lr}
 	add sp, sp, #0x10
 	bx lr
@@ -2288,7 +2288,7 @@ func_02029FB0: @ 0x02029FB0
 	ldr r3, [sp, #0xc]
 	ldr r0, data_0202A1E8
 	ldr r1, data_0202A1EC
-	bl func_02029EAC
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0202A1E8
@@ -2319,7 +2319,7 @@ func_02029FB0: @ 0x02029FB0
 	ldr r3, [sp, #0xc]
 	ldr r0, data_0202A1E8
 	ldr r1, data_0202A1EC
-	bl func_02029EAC
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0202A1E8
@@ -2333,7 +2333,7 @@ func_02029FB0: @ 0x02029FB0
 	ldr r3, [sp, #0xc]
 	ldr r0, data_0202A1DC
 	ldr r1, data_0202A1E0
-	bl func_02029EAC
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0202A1DC
@@ -2395,10 +2395,10 @@ func_0202A1FC: @ 0x0202A1FC
 	bx ip
 	.global data_0202A204
 data_0202A204: @ 0x0202A204
-	.word func_02028D24
+	.word __ieee754_pow
 
-	arm_func_start func_0202A208
-func_0202A208: @ 0x0202A208
+	arm_func_start __must_round
+__must_round: @ 0x0202A208
 	add r3, r0, #5
 	ldrb r2, [r3, r1]
 	add ip, r3, r1
@@ -2429,8 +2429,8 @@ func_0202A208: @ 0x0202A208
 	mvneq r0, #0
 	bx lr
 
-	arm_func_start func_0202A274
-func_0202A274: @ 0x0202A274
+	arm_func_start __dorounddecup
+__dorounddecup: @ 0x0202A274
 	add r3, r0, #5
 	add r1, r3, r1
 	sub ip, r1, #1
@@ -2454,8 +2454,8 @@ func_0202A274: @ 0x0202A274
 	b .L_0202A284
 	.word 0xE12FFF1E
 
-	arm_func_start func_0202A2C4
-func_0202A2C4: @ 0x0202A2C4
+	arm_func_start __rounddec
+__rounddec: @ 0x0202A2C4
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -2464,17 +2464,17 @@ func_0202A2C4: @ 0x0202A2C4
 	ldrb r2, [r5, #4]
 	cmp r4, r2
 	popge {r3, r4, r5, pc}
-	bl func_0202A208
+	bl __must_round
 	strb r4, [r5, #4]
 	cmp r0, #0
 	poplt {r3, r4, r5, pc}
 	mov r0, r5
 	mov r1, r4
-	bl func_0202A274
+	bl __dorounddecup
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0202A304
-func_0202A304: @ 0x0202A304
+	arm_func_start __ull2dec
+__ull2dec: @ 0x0202A304
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	mov r0, #0
@@ -2531,8 +2531,8 @@ func_0202A304: @ 0x0202A304
 	strh r0, [sl, #2]
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0202A3D0
-func_0202A3D0: @ 0x0202A3D0
+	arm_func_start __timesdec
+__timesdec: @ 0x0202A3D0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x40
 	ldrb r6, [r1, #4]
@@ -2637,15 +2637,15 @@ func_0202A3D0: @ 0x0202A3D0
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0202A540:
 	ldrb r1, [r0, #4]
-	bl func_0202A274
+	bl __dorounddecup
 	add sp, sp, #0x40
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0202A550
 data_0202A550: @ 0x0202A550
 	.word 0xCCCCCCCD
 
-	arm_func_start func_0202A554
-func_0202A554: @ 0x0202A554
+	arm_func_start __str2dec
+__str2dec: @ 0x0202A554
 	push {r3, lr}
 	strh r2, [r0, #2]
 	mov ip, #0
@@ -2689,11 +2689,11 @@ func_0202A554: @ 0x0202A554
 	popeq {r3, pc}
 .L_0202A5E4:
 	ldrb r1, [r0, #4]
-	bl func_0202A274
+	bl __dorounddecup
 	pop {r3, pc}
 
-	arm_func_start func_0202A5F0
-func_0202A5F0: @ 0x0202A5F0
+	arm_func_start __two_exp
+__two_exp: @ 0x0202A5F0
 	push {r4, r5, lr}
 	sub sp, sp, #0x4c
 	mov r4, r1
@@ -2798,127 +2798,127 @@ func_0202A5F0: @ 0x0202A5F0
 	ldr r1, data_0202A920
 	mov r0, r5
 	mvn r2, #0x13
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A6EC:
 	ldr r1, data_0202A924
 	add r2, r2, #0x25
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A700:
 	ldr r1, data_0202A928
 	add r2, r2, #0x2b
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A714:
 	ldr r1, data_0202A92C
 	add r2, r2, #0x30
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A728:
 	ldr r1, data_0202A930
 	add r2, r2, #0x32
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A73C:
 	ldr r1, data_0202A934
 	add r2, r2, #0x32
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A750:
 	ldr r1, data_0202A938
 	add r2, r2, #0x33
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A764:
 	ldr r1, data_0202A93C
 	add r2, r2, #0x33
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A778:
 	ldr r1, data_0202A940
 	add r2, r2, #0x33
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A78C:
 	ldr r1, data_0202A944
 	add r2, r2, #0x34
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A7A0:
 	ldr r1, data_0202A948
 	add r2, r2, #0x34
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A7B4:
 	ldr r1, data_0202A94C
 	add r2, r2, #0x34
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A7C8:
 	ldr r1, data_0202A950
 	mov r2, #0
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A7DC:
 	ldr r1, data_0202A954
 	mov r2, #0
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A7F0:
 	ldr r1, data_0202A958
 	mov r2, #0
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A804:
 	ldr r1, data_0202A95C
 	mov r2, #0
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A818:
 	ldr r1, data_0202A960
 	mov r2, #1
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A82C:
 	ldr r1, data_0202A964
 	mov r2, #1
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A840:
 	ldr r1, data_0202A968
 	mov r2, #1
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A854:
 	ldr r1, data_0202A96C
 	mov r2, #2
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A868:
 	ldr r1, data_0202A970
 	mov r2, #2
-	bl func_0202A554
+	bl __str2dec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 .L_0202A87C:
@@ -2926,11 +2926,11 @@ func_0202A5F0: @ 0x0202A5F0
 	add r1, r4, r0, lsr #31
 	add r0, sp, #0x26
 	asr r1, r1, #1
-	bl func_0202A5F0
+	bl __two_exp
 	add r1, sp, #0x26
 	mov r0, r5
 	mov r2, r1
-	bl func_0202A3D0
+	bl __timesdec
 	tst r4, #1
 	addeq sp, sp, #0x4c
 	popeq {r4, r5, pc}
@@ -2953,17 +2953,17 @@ func_0202A5F0: @ 0x0202A5F0
 	ble .L_0202A8FC
 	ldr r1, data_0202A954
 	mov r2, #0
-	bl func_0202A554
+	bl __str2dec
 	b .L_0202A908
 .L_0202A8FC:
 	ldr r1, data_0202A94C
 	mvn r2, #0
-	bl func_0202A554
+	bl __str2dec
 .L_0202A908:
 	add r1, sp, #0
 	add r2, sp, #0x26
 	mov r0, r5
-	bl func_0202A3D0
+	bl __timesdec
 	add sp, sp, #0x4c
 	pop {r4, r5, pc}
 	.global data_0202A920
@@ -3030,8 +3030,8 @@ data_0202A96C: @ 0x0202A96C
 data_0202A970: @ 0x0202A970
 	.word 0x020BA1B4
 
-	arm_func_start func_0202A974
-func_0202A974: @ 0x0202A974
+	arm_func_start __equals_dec
+__equals_dec: @ 0x0202A974
 	push {r4, lr}
 	ldrb r3, [r0, #5]
 	cmp r3, #0
@@ -3096,8 +3096,8 @@ func_0202A974: @ 0x0202A974
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_0202AA54
-func_0202AA54: @ 0x0202AA54
+	arm_func_start __less_dec
+__less_dec: @ 0x0202AA54
 	push {r3, r4, r5, lr}
 	ldrb r2, [r0, #5]
 	cmp r2, #0
@@ -3161,8 +3161,8 @@ func_0202AA54: @ 0x0202AA54
 	movge r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0202AB34
-func_0202AB34: @ 0x0202AB34
+	arm_func_start __minus_dec
+__minus_dec: @ 0x0202AB34
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r5, #9
@@ -3357,8 +3357,8 @@ func_0202AB34: @ 0x0202AB34
 	strb r1, [r0, #4]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0202ADD8
-func_0202ADD8: @ 0x0202ADD8
+	arm_func_start __num2dec_internal
+__num2dec_internal: @ 0x0202ADD8
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x58
 	mov r8, r1
@@ -3366,7 +3366,7 @@ func_0202ADD8: @ 0x0202ADD8
 	mov r7, r0
 	mov r0, r8
 	mov r1, r6
-	bl func_0202B6B8
+	bl __signbitd
 	cmp r0, #0
 	movne r1, #1
 	moveq r1, #0
@@ -3389,7 +3389,7 @@ func_0202ADD8: @ 0x0202ADD8
 .L_0202AE44:
 	mov r0, r8
 	mov r1, r6
-	bl func_0202B6CC
+	bl __fpclassifyd
 	cmp r0, #2
 	bgt .L_0202AE90
 	strb r5, [r7]
@@ -3399,7 +3399,7 @@ func_0202ADD8: @ 0x0202ADD8
 	mov r0, r8
 	mov r1, r6
 	strb r2, [r7, #4]
-	bl func_0202B6CC
+	bl __fpclassifyd
 	cmp r0, #1
 	moveq r0, #0x4e
 	movne r0, #0x49
@@ -3413,14 +3413,14 @@ func_0202ADD8: @ 0x0202ADD8
 	mov r1, r0
 	mov r2, r8
 	mov r3, r6
-	bl func_0202C264
+	bl _dsub
 	mov r8, r0
 	mov r6, r1
 .L_0202AEB4:
 	add r2, sp, #8
 	mov r0, r8
 	mov r1, r6
-	bl func_02029EF4
+	bl frexp
 	mov r4, r0
 	mov r6, r1
 	orr ip, r4, #0
@@ -3436,36 +3436,36 @@ func_0202ADD8: @ 0x0202ADD8
 	adc r1, r3, r2
 	str r4, [sp]
 	str r6, [sp, #4]
-	bl func_0202B624
+	bl __msl_generic_count_bits64
 	rsb r8, r0, #0x35
 	ldr r1, [sp, #8]
 	add r0, sp, #0xc
 	sub r1, r1, r8
-	bl func_0202A5F0
+	bl __two_exp
 	mov r0, r4
 	mov r1, r6
 	mov r2, r8
-	bl func_02029FB0
+	bl ldexp
 	bl _ll_ufrom_d
 	mov r2, r1
 	mov r1, r0
 	add r0, sp, #0x32
-	bl func_0202A304
+	bl __ull2dec
 	mov r0, r7
 	add r1, sp, #0x32
 	add r2, sp, #0xc
-	bl func_0202A3D0
+	bl __timesdec
 	strb r5, [r7]
 	add sp, sp, #0x58
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0202AF58
-func_0202AF58: @ 0x0202AF58
+	arm_func_start __num2dec
+__num2dec: @ 0x0202AF58
 	push {r3, r4, r5, lr}
 	mov r4, r3
 	ldrsh r5, [r0, #2]
 	mov r0, r4
-	bl func_0202ADD8
+	bl __num2dec_internal
 	ldrb r0, [r4, #5]
 	cmp r0, #9
 	pophi {r3, r4, r5, pc}
@@ -3473,7 +3473,7 @@ func_0202AF58: @ 0x0202AF58
 	movgt r5, #0x20
 	mov r0, r4
 	mov r1, r5
-	bl func_0202A2C4
+	bl __rounddec
 	ldrb r0, [r4, #4]
 	cmp r0, r5
 	bge .L_0202AFBC
@@ -3507,8 +3507,8 @@ func_0202AF58: @ 0x0202AF58
 	blt .L_0202AFDC
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0202B000
-func_0202B000: @ 0x0202B000
+	arm_func_start __dec2num
+__dec2num: @ 0x0202B000
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xfc
 	mov r4, r0
@@ -3522,7 +3522,7 @@ func_0202B000: @ 0x0202B000
 	mov r0, #0
 	ldrne r3, data_0202B608
 	mov r1, r0
-	bl func_02029EAC
+	bl copysign
 	add sp, sp, #0xfc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0202B040:
@@ -3542,7 +3542,7 @@ func_0202B000: @ 0x0202B000
 	mov r0, #0
 	ldrne r3, data_0202B608
 	mov r1, r0
-	bl func_02029EAC
+	bl copysign
 	add sp, sp, #0xfc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0202B088:
@@ -3556,7 +3556,7 @@ func_0202B000: @ 0x0202B000
 	bl _f2d
 	mov r2, r5
 	mov r3, r4
-	bl func_02029EAC
+	bl copysign
 	add sp, sp, #0xfc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0202B0BC:
@@ -3615,10 +3615,10 @@ func_0202B000: @ 0x0202B000
 	ldr r1, data_0202B614
 	mov r2, #0x134
 	ldrsh fp, [sp, #0xd8]
-	bl func_0202A554
+	bl __str2dec
 	add r0, sp, #0xb0
 	add r1, sp, #0xd6
-	bl func_0202AA54
+	bl __less_dec
 	cmp r0, #0
 	beq .L_0202B1D0
 	ldrsb r0, [r4]
@@ -3631,14 +3631,14 @@ func_0202B000: @ 0x0202B000
 	bl _f2d
 	mov r2, r5
 	mov r3, r4
-	bl func_02029EAC
+	bl copysign
 	add sp, sp, #0xfc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0202B1D0:
 	add r1, sp, #0xdb
 	ldrb r0, [r1]
 	add r8, r1, #1
-	bl func_0202BD10
+	bl _dfltu
 	str r0, [sp, #8]
 	str r1, [sp, #0xc]
 	cmp r8, r5
@@ -3671,12 +3671,12 @@ func_0202B000: @ 0x0202B000
 	mov r4, r0
 	mov sb, r1
 	mov r0, r6
-	bl func_0202BD10
+	bl _dfltu
 	mov r2, r0
 	mov r3, r1
 	mov r0, r4
 	mov r1, sb
-	bl func_0202B7DC
+	bl _dadd
 	cmp r6, #0
 	mov r6, r0
 	mov sl, r1
@@ -3697,7 +3697,7 @@ func_0202B000: @ 0x0202B000
 	cmp fp, #0
 	bge .L_0202B2EC
 	rsb r0, fp, #0
-	bl func_0202BCD0
+	bl _dflt
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_0202B61C
@@ -3707,13 +3707,13 @@ func_0202B000: @ 0x0202B000
 	mov r3, r1
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
-	bl func_0202DB3C
+	bl _ddiv
 	str r0, [sp, #8]
 	str r1, [sp, #0xc]
 	b .L_0202B324
 .L_0202B2EC:
 	mov r0, fp
-	bl func_0202BCD0
+	bl _dflt
 	mov r3, r1
 	mov r2, r0
 	ldr r1, data_0202B61C
@@ -3730,10 +3730,10 @@ func_0202B000: @ 0x0202B000
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
 	mov r2, fp
-	bl func_02029FB0
+	bl ldexp
 	str r0, [sp, #8]
 	str r1, [sp, #0xc]
-	bl func_0202B6CC
+	bl __fpclassifyd
 	cmp r0, #2
 	bne .L_0202B358
 	ldr r0, data_0202B620
@@ -3746,15 +3746,15 @@ func_0202B000: @ 0x0202B000
 	add r0, sp, #0x8a
 	add r4, sp, #0
 	mov r5, #0
-	bl func_0202ADD8
+	bl __num2dec_internal
 	add r0, sp, #0x8a
 	add r1, sp, #0xd6
-	bl func_0202A974
+	bl __equals_dec
 	cmp r0, #0
 	bne .L_0202B5CC
 	add r0, sp, #0x8a
 	add r1, sp, #0xd6
-	bl func_0202AA54
+	bl __less_dec
 	cmp r0, #0
 	movne r5, #1
 	ldr r1, [sp, #8]
@@ -3771,7 +3771,7 @@ func_0202B000: @ 0x0202B000
 	adds r0, r0, #1
 	adc r1, r1, #0
 	stm r4, {r0, r1}
-	bl func_0202B6CC
+	bl __fpclassifyd
 	cmp r0, #2
 	beq .L_0202B5CC
 	b .L_0202B3F4
@@ -3786,12 +3786,12 @@ func_0202B000: @ 0x0202B000
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	add r0, sp, #0x64
-	bl func_0202ADD8
+	bl __num2dec_internal
 	cmp r5, #0
 	beq .L_0202B420
 	add r0, sp, #0x64
 	add r1, sp, #0xd6
-	bl func_0202AA54
+	bl __less_dec
 	cmp r0, #0
 	beq .L_0202B544
 .L_0202B420:
@@ -3799,7 +3799,7 @@ func_0202B000: @ 0x0202B000
 	bne .L_0202B4FC
 	add r0, sp, #0xd6
 	add r1, sp, #0x64
-	bl func_0202AA54
+	bl __less_dec
 	cmp r0, #0
 	bne .L_0202B4FC
 	add r3, sp, #0x8a
@@ -3877,14 +3877,14 @@ func_0202B000: @ 0x0202B000
 	add r0, sp, #0x3e
 	add r1, sp, #0xd6
 	add r2, sp, #0x8a
-	bl func_0202AB34
+	bl __minus_dec
 	add r0, sp, #0x18
 	add r1, sp, #0x64
 	add r2, sp, #0xd6
-	bl func_0202AB34
+	bl __minus_dec
 	add r0, sp, #0x3e
 	add r1, sp, #0x18
-	bl func_0202A974
+	bl __equals_dec
 	cmp r0, #0
 	beq .L_0202B5A8
 	ldr r1, [sp, #8]
@@ -3902,7 +3902,7 @@ func_0202B000: @ 0x0202B000
 .L_0202B5A8:
 	add r0, sp, #0x3e
 	add r1, sp, #0x18
-	bl func_0202AA54
+	bl __less_dec
 	cmp r0, #0
 	bne .L_0202B5CC
 	ldr r1, [sp]
@@ -3917,7 +3917,7 @@ func_0202B000: @ 0x0202B000
 	ldr r2, [sp, #8]
 	ldr r3, [sp, #0xc]
 	mov r1, r0
-	bl func_0202C264
+	bl _dsub
 	str r0, [sp, #8]
 	str r1, [sp, #0xc]
 .L_0202B5F4:
@@ -3950,8 +3950,8 @@ data_0202B61C: @ 0x0202B61C
 data_0202B620: @ 0x0202B620
 	.word 0x7FEFFFFF
 
-	arm_func_start func_0202B624
-func_0202B624: @ 0x0202B624
+	arm_func_start __msl_generic_count_bits64
+__msl_generic_count_bits64: @ 0x0202B624
 	lsr r3, r0, #1
 	ldr r2, data_0202B6AC
 	orr r3, r3, r1, lsl #31
@@ -3996,16 +3996,16 @@ data_0202B6B0: @ 0x0202B6B0
 data_0202B6B4: @ 0x0202B6B4
 	.word 0x0F0F0F0F
 
-	arm_func_start func_0202B6B8
-func_0202B6B8: @ 0x0202B6B8
+	arm_func_start __signbitd
+__signbitd: @ 0x0202B6B8
 	push {r0, r1, r2, r3}
 	ldr r0, [sp, #4]
 	and r0, r0, #0x80000000
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_0202B6CC
-func_0202B6CC: @ 0x0202B6CC
+	arm_func_start __fpclassifyd
+__fpclassifyd: @ 0x0202B6CC
 	push {r0, r1, r2, r3}
 	ldr r2, [sp, #4]
 	ldr r0, data_0202B734
@@ -4041,22 +4041,22 @@ data_0202B734: @ 0x0202B734
 data_0202B738: @ 0x0202B738
 	.word 0x000FFFFF
 
-	arm_func_start func_0202B73C
-func_0202B73C: @ 0x0202B73C
+	arm_func_start scalbn
+scalbn: @ 0x0202B73C
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r2
 	add r2, sp, #0
-	bl func_02029EF4
+	bl frexp
 	ldr r2, [sp]
 	add r2, r2, r4
 	str r2, [sp]
-	bl func_02029FB0
+	bl ldexp
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start func_0202B768
-func_0202B768: @ 0x0202B768
+	arm_func_start stricmp
+stricmp: @ 0x0202B768
 	push {r3, lr}
 	ldr r3, data_0202B7CC
 .L_0202B770:
@@ -4095,10 +4095,10 @@ func_0202B7D0: @ 0x0202B7D0
 	bx ip
 	.global data_0202B7D8
 data_0202B7D8: @ 0x0202B7D8
-	.word func_0202B768
+	.word stricmp
 
-	arm_func_start func_0202B7DC
-func_0202B7DC: @ 0x0202B7DC
+	arm_func_start _dadd
+_dadd: @ 0x0202B7DC
 	push {r4, lr}
 	eors ip, r1, r3
 	eormi r3, r3, #0x80000000
@@ -4395,8 +4395,8 @@ _d2f: @ 0x0202BAF4
 	orr r0, r2, r0, lsr #1
 	bx lr
 
-	arm_func_start func_0202BBF8
-func_0202BBF8: @ 0x0202BBF8
+	arm_func_start _dfix
+_dfix: @ 0x0202BBF8
 	bic r3, r1, #0x80000000
 	ldr r2, data_0202BC40
 	subs r2, r2, r3, lsr #20
@@ -4465,8 +4465,8 @@ _ll_ufrom_d: @ 0x0202BC44
 data_0202BCCC: @ 0x0202BCCC
 	.word 0x0000043E
 
-	arm_func_start func_0202BCD0
-func_0202BCD0: @ 0x0202BCD0
+	arm_func_start _dflt
+_dflt: @ 0x0202BCD0
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
@@ -4484,8 +4484,8 @@ func_0202BCD0: @ 0x0202BCD0
 	orr r1, r1, r3, lsl #20
 	bx lr
 
-	arm_func_start func_0202BD10
-func_0202BD10: @ 0x0202BD10
+	arm_func_start _dfltu
+_dfltu: @ 0x0202BD10
 	cmp r0, #0
 	mov r1, #0
 	bxeq lr
@@ -4874,8 +4874,8 @@ data_0202C248: @ 0x0202C248
 	.word 0xE0202002
 	.word 0xE0200002
 
-	arm_func_start func_0202C264
-func_0202C264: @ 0x0202C264
+	arm_func_start _dsub
+_dsub: @ 0x0202C264
 	push {r4, lr}
 	eors ip, r1, r3
 	eormi r3, r3, #0x80000000
@@ -5142,8 +5142,8 @@ func_0202C264: @ 0x0202C264
 data_0202C614: @ 0x0202C614
 	.word 0x7FF00000
 
-	arm_func_start func_0202C618
-func_0202C618: @ 0x0202C618
+	arm_func_start _fadd
+_fadd: @ 0x0202C618
 	eors r2, r0, r1
 	eormi r1, r1, #0x80000000
 	bmi .L_0202D2A0
@@ -5556,8 +5556,8 @@ _fgr: @ 0x0202CB2C
 	msr apsr_nzcvq, ip
 	bx lr
 
-	arm_func_start func_0202CB88
-func_0202CB88: @ 0x0202CB88
+	arm_func_start _fls
+_fls: @ 0x0202CB88
 	mov r3, #0xff000000
 	cmp r3, r0, lsl #1
 	cmphs r3, r1, lsl #1
@@ -5586,8 +5586,8 @@ func_0202CB88: @ 0x0202CB88
 	.word 0xE0201001
 	.word 0xE0200001
 
-	arm_func_start func_0202CBF0
-func_0202CBF0: @ 0x0202CBF0
+	arm_func_start _fdiv
+_fdiv: @ 0x0202CBF0
 	stmdb sp!, {lr}
 	mov ip, #0xff
 	ands r3, ip, r0, lsr #23
@@ -5907,8 +5907,8 @@ _ffix: @ 0x0202D02C
 	add r0, r0, #0x80000000
 	bx lr
 
-	arm_func_start func_0202D060
-func_0202D060: @ 0x0202D060
+	arm_func_start _fflt
+_fflt: @ 0x0202D060
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
@@ -5928,8 +5928,8 @@ func_0202D060: @ 0x0202D060
 	addne r0, r0, #1
 	bx lr
 
-	arm_func_start func_0202D0A8
-func_0202D0A8: @ 0x0202D0A8
+	arm_func_start _fmul
+_fmul: @ 0x0202D0A8
 	eor r2, r0, r1
 	and r2, r2, #0x80000000
 	mov ip, #0xff
@@ -6071,8 +6071,8 @@ func_0202D0A8: @ 0x0202D0A8
 	.word 0xE0201001
 	.word 0xE0200001
 
-	arm_func_start func_0202D294
-func_0202D294: @ 0x0202D294
+	arm_func_start _fsub
+_fsub: @ 0x0202D294
 	eors r2, r0, r1
 	eormi r1, r1, #0x80000000
 	bmi .L_0202C624
@@ -6693,8 +6693,8 @@ _u32_div_not_0_f: @ 0x0202D948
 	.word 0xE0202002
 	.word 0xE0200002
 
-	arm_func_start func_0202DB3C
-func_0202DB3C: @ 0x0202DB3C
+	arm_func_start _ddiv
+_ddiv: @ 0x0202DB3C
 	push {r4, r5, r6, lr}
 	ldr lr, data_0202E07C
 	eor r4, r1, r3
@@ -7065,31 +7065,31 @@ data_0202E07C: @ 0x0202E07C
 func_0202E080: @ 0x0202E080
 	bx lr
 
-	arm_func_start func_0202E084
-func_0202E084: @ 0x0202E084
+	arm_func_start sys_writec
+sys_writec: @ 0x0202E084
 	str lr, [sp, #-4]!
 	mov r1, r0
 	mov r0, #3
 	svc #0x123456
 	pop {pc}
 
-	arm_func_start func_0202E098
-func_0202E098: @ 0x0202E098
+	arm_func_start sys_readc
+sys_readc: @ 0x0202E098
 	str lr, [sp, #-4]!
 	mov r1, #0
 	mov r0, #7
 	svc #0x123456
 	pop {pc}
 
-	arm_func_start func_0202E0AC
-func_0202E0AC: @ 0x0202E0AC
+	arm_func_start sys_exit
+sys_exit: @ 0x0202E0AC
 	mov r1, #0
 	mov r0, #0x18
 	svc #0x123456
 	mov pc, lr
 
-	arm_func_start func_0202E0BC
-func_0202E0BC: @ 0x0202E0BC
+	arm_func_start __read_console
+__read_console: @ 0x0202E0BC
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r2
 	ldr r5, [r6]
@@ -7098,7 +7098,7 @@ func_0202E0BC: @ 0x0202E0BC
 	mov r4, #0
 	bls .L_0202E104
 .L_0202E0D8:
-	bl func_0202E098
+	bl sys_readc
 	and r1, r0, #0xff
 	cmp r1, #0xd
 	strb r0, [r7, r4]
@@ -7113,8 +7113,8 @@ func_0202E0BC: @ 0x0202E0BC
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0202E10C
-func_0202E10C: @ 0x0202E10C
+	arm_func_start __write_console
+__write_console: @ 0x0202E10C
 	push {r4, r5, r6, lr}
 	ldr r5, [r2]
 	mov r6, r1
@@ -7123,7 +7123,7 @@ func_0202E10C: @ 0x0202E10C
 	bls .L_0202E138
 .L_0202E124:
 	add r0, r6, r4
-	bl func_0202E084
+	bl sys_writec
 	add r4, r4, #1
 	cmp r4, r5
 	blo .L_0202E124
@@ -8664,8 +8664,8 @@ func_0202F57C: @ 0x0202F57C
 	blx r2
 	pop {r3, pc}
 
-	arm_func_start func_0202F5A4
-func_0202F5A4: @ 0x0202F5A4
+	arm_func_start __call_static_initializers
+__call_static_initializers: @ 0x0202F5A4
 	push {r4, lr}
 	ldr r4, data_0202F5CC
 	b .L_0202F5B8
@@ -8682,8 +8682,8 @@ func_0202F5A4: @ 0x0202F5A4
 data_0202F5CC: @ 0x0202F5CC
 	.word 0x020B99E4
 
-	arm_func_start func_0202F5D0
-func_0202F5D0: @ 0x0202F5D0
+	arm_func_start __destroy_global_chain
+__destroy_global_chain: @ 0x0202F5D0
 	push {r3, r4, r5, lr}
 	ldr r4, data_0202F610
 	ldr r2, [r4]
@@ -8924,7 +8924,7 @@ func_0202F8F8: @ 0x0202F8F8
 	bx ip
 	.global data_0202F900
 data_0202F900: @ 0x0202F900
-	.word func_02020880
+	.word abort
 
 	arm_func_start func_0202F904
 func_0202F904: @ 0x0202F904
@@ -9225,7 +9225,7 @@ func_0202FCC0: @ 0x0202FCC0
 	bx ip
 	.global data_0202FCC8
 data_0202FCC8: @ 0x0202FCC8
-	.word func_0202E0AC
+	.word sys_exit
 
 	arm_func_start func_0202FCCC
 func_0202FCCC: @ 0x0202FCCC
@@ -9568,7 +9568,7 @@ Sprite_InitFromKnce: @ 0x02030110
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x38
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, [r5, #4]
 	add r2, r5, #4
 	ldr r0, [r2, r1]

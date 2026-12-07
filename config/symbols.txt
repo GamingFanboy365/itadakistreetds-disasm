@@ -70,14 +70,14 @@ arm9 02007E38 OSi_RescheduleThread       # internal core; OS_RescheduleThread (0
 # --- SDK-internal helpers (names descriptive: not in the public reference) ---
 arm9 0200A504 MIi_CpuCopy16              # (src, dst, size) 16-bit copy loop
 arm9 0200A534 MIi_CpuCopy32              # (src, dst, size) 32-bit copy loop
-arm9 0200A520 MemFill32                  # (data, dest, size) stm loop
+arm9 0200A520 MIi_CpuClear32                  # (data, dest, size) stm loop
 arm9 0200A564 MIi_CpuClearFast           # (value, dst, size) 32-byte stm fill
 arm9 0200A604 MI_Copy36B                 # 9-word copy (used by G3_MultMtx33)
 arm9 0200D61C File_ReadCore              # (file, dst, len, async)
 
 # --- C library -------------------------------------------------------------
 arm9 02024BA0 strlen
-arm9 02020AA4 AssertionFailed            # prints "Assertion (%s) failed in ..." then aborts
+arm9 02020AA4 __msl_assertion_failed            # prints "Assertion (%s) failed in ..." then aborts
 
 # --- game memory manager ---------------------------------------------------
 arm9 020322E8 Mem_Alloc                  # (size) from heap at [0x0219C6D0], IRQs off, align 4
@@ -102,10 +102,10 @@ arm9 020022F4 FX_Sqrt                    # x<=0 -> 0; SQRTCNT=1, x<<32, then FX_
 arm9 020023B4 FX_GetSqrtResult           # waits on SQRTCNT busy, (result+0x200)>>10
 
 # --- SDK: OS IRQ / tick (confirmed in NITRO-SDK OS reference) ----------------
-arm9 020062FC OS_SetIrqMask              # IE = mask with IME off; returns old IE
+arm9 020062FC OS_ResetRequestIrqMask     # writes 0x04000214 with IME off; returns the old value
 arm9 02006378 OS_EnableIrqMask           # IE |= mask; returns old IE
 arm9 02006330 OS_DisableIrqMask          # IE &= ~mask; returns old IE
-arm9 020063B0 OS_ResetRequestIrqMask     # writes IF; returns old IF
+arm9 020063B0 OS_SetIrqMask              # writes 0x04000210 with IME off; returns the old value
 arm9 02009210 OS_GetTickLo               # reads TM0CNT_L
 
 # --- SDK: GX / G2 / G3 (confirmed in NITRO-SDK GX reference) ------------------
@@ -177,7 +177,7 @@ arm9 02009D80 MI_SetWramBank             # byte write to WRAMCNT (0x04000247)
 # --- hardware helpers without a documented SDK name ----------------------------
 arm9 02003174 Vram_MapBanksToLcdc        # for each bit 0-8 set, VRAMCNT_A..I = 0x80 (LCDC, enabled)
 arm9 02003114 Vram_ResetAllBanks         # zeroes bank-owner table at 0x020CE3E4 and VRAMCNT_A..I
-arm9 0200BBEC Ipc_SendFifoWord           # (tag, data, err) -> IPCFIFOSEND; -1 FIFO error, -2 full, 0 ok
+arm9 0200BBEC PXI_SendWordByFifo           # (tag, data, err) -> IPCFIFOSEND; -1 FIFO error, -2 full, 0 ok
 
 # --- SDK: VRAM bank control (GX_SetBankFor*/ResetBankFor*/DisableBankFor* exist in the
 #     NITRO-SDK GX reference). Bank-owner table at 0x020CE3E4 (13 u16 bank masks):
@@ -222,20 +222,20 @@ arm9 02004160 GX_DisableBankForSubOBJExtPltt
 # --- SDK: OS tick / IRQ setup (confirmed in NITRO-SDK OS reference) ------------
 arm9 02009368 OS_InitTick                  # timer 0, 0xC1 (enable|IRQ|/1024), IRQ bit 3
 arm9 02006508 OS_SetIrqFunction            # (mask, func); timer/DMA slots go to a 12-byte table
-arm9 020092D0 Tick_Timer0IrqHandler        # 64-bit tick += 1 (overflow count)
-arm9 020091F4 Timer_MarkReserved           # (timer no) sets bit in reserved-timer mask
-arm9 020063E4 Irq_SetTimerCallback         # (timer, func, arg); enables IRQ bit timer+3
-arm9 020097F4 Alarm_ProgramTimer1          # loads TM1 from the next alarm's fire tick
-arm9 02009414 Alarm_Timer1IrqHandler
+arm9 020092D0 OSi_CountUpTick        # 64-bit tick += 1 (overflow count)
+arm9 020091F4 OSi_SetTimerReserved           # (timer no) sets bit in reserved-timer mask
+arm9 020063E4 OSi_EnterTimerCallback         # (timer, func, arg); enables IRQ bit timer+3
+arm9 020097F4 OSi_SetTimer          # loads TM1 from the next alarm's fire tick
+arm9 02009414 OSi_ArrangeTimer
 arm9 02010138 PM_GetLCDPower               # POWCNT bit 0
-arm9 02010174 Pm_SetLcdPowerCore           # (sw, ...) PM_SetLCDPower body; 7-tick guard for ON
+arm9 02010174 PMi_SetLCDPower           # (sw, ...) PM_SetLCDPower body; 7-tick guard for ON
 
 # --- DMA / IPC internals (no documented SDK name) -------------------------------
 arm9 01FF8524 Dma_SetParams                # (ch, src, dst, ctrl) IRQs off; ch 0 gets a dummy re-trigger
 arm9 01FF85B8 Dma_SetParamsNoIrqGuard      # same, without disabling IRQs
 arm9 0200A12C Dma_CheckAutoModeConflict    # OS_Terminate if another channel uses a clashing auto mode
-arm9 0200BA7C Ipc_InitFifo                 # IPC FIFO init, recv IRQ (bit 18) handler
-arm9 0200BC74 Ipc_FifoRecvIrqHandler
+arm9 0200BA7C PXI_InitFifo                 # IPC FIFO init, recv IRQ (bit 18) handler
+arm9 0200BC74 PXIi_HandlerRecvFifoNotEmpty
 
 # --- GameSpy SDK (bundled with Nintendo Wi-Fi Connection). Identified from the
 #     assert(file, line) strings, matched to GameSpy's darray.c / hashtable.c /
@@ -1157,7 +1157,7 @@ arm9 020525CC MsgPanel_ShowTypedMsg      # the same with TextBox_StartTypedMsg
 arm9 0205280C MsgPanel_CheckDone         # (panel, keys or NULL for the halfword at 0x0219C6E0+2): 0 while typing;
                                          # 1 when the timer runs out or key bit 0, 2 for key bit 1
 #     UTF-16 strings (format strings are u16, e.g. "%ld" at 0x020BED6A)
-arm9 02028C00 Utf16_Length               # (str) -> number of u16 before the 0
+arm9 02028C00 wcslen               # (str) -> number of u16 before the 0
 arm9 02028238 Utf16_FormatCore           # (output callback, state, fmt, va_list); handles % conversions
 arm9 02028B90 Utf16_Vsnprintf            # (buf, count, fmt, va_list) -> length, or -1 when it does not fit
 arm9 02028B68 Utf16_Snprintf             # (buf, count, fmt, ...)
@@ -1781,3 +1781,881 @@ arm9 02069B7C NNSi_SndArcStrmMain              # [B]
 arm9 0206B000 NNSi_SndSeqArcGetSeqInfo         # [B]
 arm9 0206B040 NNSi_SndFaderInit                # [B]
 arm9 0206B058 NNSi_SndFaderSet                 # [B] (fader, target, frames)
+
+# --- squares/board (more) ---
+#     "shop" test used throughout: square type (+1) 0xB, or type 0xC with kind (+2) 7. Type 0xC = lot
+#     (Build_PickVacantLot filters type 0xC); +2 = lot kind (0-7). Types 0-3 give mark bits 1/2/4/8, type 4 uses +0x22.
+#     Square: +0 name index (shops: board data +0x1CC table, others: 0x020B69B0[kind]), +3 district, +4 base value,
+#     +6 base for +0x18, +8, +9 (extra link, used for types 0xF/0x10/0x12-0x14), +0xC square index, +0xE flags,
+#     +0x16 = +4 + District_CalcMaxValueBonus, +0x18 payment base (>= 1), +0x1C grade (1-7 / 1-4), +0x1E district +0x1D.
+#     +0x18 is the payment base: Square_ShowLandingEvent passes Square_CalcPayment(square, lander) to
+#     Player_SubCashAndCount(lander) and Player_AddCashAndCount(owner).
+#     Board data: +0x128 target amount (message code 0x37), +0x140 lot setting, +0x158 map struct (0x021BA77C: +0x44/+0x48
+#     districts, +0x4C/+0x50 squares = board data +0x19C..+0x1A8), +0x1AC/+0x1B0 prize money base/step, +0x1C8 links
+#     (12 bytes per square: +4..+7 neighbour index per dir, 0xFF = none; +8..+0xB direction masks).
+#     Player: +0x1B8 level (ChanceEvt_PrizeMoney increments it, max 999), +0x1BC mark bits, +0x1BD dokodemo card count
+#     (Player_GiveDokodemoCard), +0x1BE current square (0xFF = off the board), +0x1CA removal order, +0x2C4 0xE00-byte object.
+#     Player record at +0x1E0 (0xE4 bytes): +0x00..+0x10 income (count, sum, average, max, from), +0x14..+0x24 payments,
+#     +0x48 largest asset gain, +0x50 sample count, +0x54 samples (% of target, 0-240, +1), +0xDC target, +0xE0 saved assets.
+#     Square +0xE flags in Square_CalcPayment: bits 0/4 give 0 unless flag, bit 1 x13/10, bit 2 /2, bit 3 = 100, bit 5 x2;
+#     lander +0x1BA bit 0x400 halves, 0x800 gives 0 unless flag.
+arm9 02034708 Lot_GetKindValue               # (kind): u16 table 0x020B69F0 (200 x7, kind 7 = 1000)
+arm9 020346A0 SquareType_GetLabel            # (type) -> 8-byte entry at 0x020B68F0 {string, msg id}; 0xF/0x11 swapped by map (+0x158) and +0x1C0
+arm9 02034920 Square_AddValueInto            # (src, amount, dst): dst value = src +0x14 + amount (Square_SetValue); recalcs dst +0x18 (kind 2: Square_Kind2BaseForValue, else District_CalcSquarePayment) and grade; returns change
+arm9 02034A58 Square_CalcGrade               # shop: +0x18 >= 50/100/300/1000/3000/5000 -> 2..7; lot kind 2: >= 500/1000/2000 -> 2..4; else 1
+arm9 02034BF4 Square_ResetToUnowned          # (square, flag): district +0x30 adjusted around Square_Reset; District_RecalcOwnerShopValues(old owner); Board_UpdateLotPaymentBases
+arm9 02034C88 Square_BuildOnLot              # (player, square, kind, flag): +2 = kind, value/+4/+0x16 = Lot_GetKindValue, +6/+0x18 per kind, Square_SetOwner, grade (kind 7 -> 3); after Build_PickShopType
+arm9 02034DC0 Square_FindValueForPaymentBase # (square, target): steps a copy's value until District_CalcSquarePayment == target; returns that value
+arm9 02034EE4 Board_UpdateLotPaymentBases    # (player): Square_UpdateLotPaymentBase on every type-0xC square
+arm9 02034F38 Lot_ScaleKindValue             # (kind, factor): Lot_GetKindValue * factor >> 12
+arm9 02034F74 Square_ScaleValue              # (square, factor): lot kind 0 -> Lot_ScaleKindValue; else +0x14 * factor >> 12; used by Board_PickUnownedShopToBuy
+arm9 0203517C District_FindHighestPrice      # index of the max +0x22; ties take the later one when board state +0x20 bit 0; ChanceEvt_Get10AreaStock
+arm9 020351E4 District_FindLowestPrice       # index of the min +0x22, same tie rule
+arm9 0203524C Player_CanAffordCheapestStock  # (player, percent): lowest price * percent / 100 <= cash
+arm9 02035290 Stock_CalcAffordableShares     # (price, cash, percent): (cash*100 + 99) / (price*percent), capped 99
+arm9 02035360 Board_GetPaymentMultiplier     # (square count, owned count): s16 4.12 table 0x020B6A10 [count-1][owned-1]
+arm9 020353BC District_CalcSquarePayment     # (district, square, owned): ((2*value - +4) * mult * +6 >> 12) / +4, min 1
+arm9 02035438 Square_Kind2BaseForValue       # value 200/300/400/500 -> 100/500/1000/2000, else 0 (lot kind 2)
+arm9 0203547C District_CalcMaxValueBonus     # (district, square, owned): square +4 * table 0x020B6A58 [count-1][owned-1] >> 12
+arm9 020354E0 Game_GetPlayerPlace            # (index): 1 + players with more total assets; off-board players after those on board, by +0x1CA
+arm9 020355CC Game_FindPlayerByRicherCount   # (n): first of 4 players with Player_CountRicherPlayers == n, else NULL
+arm9 02035648 Num_NextMultiple               # (a, step, max): (a/step + 1) * step; above max -> a
+arm9 02035694 Num_PrevMultiple               # (a, step): ((a > 0 ? a-1 : a) / step) * step
+arm9 02035764 BoardMap_Load                  # (obj 0x0219CEAC, map data, map 0x021BA77C): header, allocs districts (0x38) + squares (0x28), Square_InitFromMapData, BoardMap_PlaceRandomLots, District_InitFromMapData
+arm9 02035914 BoardMap_PlaceRandomLots       # mode (board data +0x140) 1/2/3 -> 1/2/all lots per district: random squares (RNG 0x0219C980) get Square_SetTypeLot
+arm9 02035A2C Board_Init                     # (board, map, save or NULL): Square_ResetAtCell + District_Reset each, or Board_LoadState(save +0x5C)
+arm9 02035B10 BoardMap_Free                  # frees map +0x48/+0x50 and obj +0x3C (SceneBoard_Exit, SceneResult_Exit)
+arm9 02035EC4 Board_SaveState                # out[0] = 4, map id; District_SaveState x n at +4; Square_SaveState x n at +0x94
+arm9 02035F88 Board_LoadState                # requires byte 4; Square_LoadState, District_LoadState
+arm9 020360BC Board_FindSquareAtPos          # (x, z fx): Board_FindSquareAtPoint(x>>10, z>>10)
+arm9 020360F0 Board_FindSquareAtPoint        # entry stub (push {r0-r3}); packed s16 x/z: square whose position +-0x18 contains it, else NULL
+arm9 02037B78 BoardMap_RefreshSquaresForPlayer  # (map, player): shop/lot squares: Square_UpdateLotPaymentBase; flags 0x3F cleared on the player's, 0xC0 on all
+arm9 02037D70 Player_Init                    # (player, cash, square, save or NULL): clears, allocs +0x2C4 (0xE00), level 1, PlayerRecord_Init, Player_ReadSaveData, place or Player_RemoveFromBoard
+arm9 02037EE4 Player_ClearGameFields         # zeroes +0x190..+0x1D7
+arm9 02037EFC Player_PlaceOnSquare           # (player, centered): +0x14/+0x1C = square +0x10/+0x12 << 10 (+ per-index offset unless centered), +0x18 = 0
+arm9 02037FB0 Player_HasAllMarks             # MATH_CountPopulation(+0x1BC) + cards (+0x1BD) >= 4
+arm9 02037FD8 Player_HasAllMarks2            # as Player_HasAllMarks with Player_GetMarks
+arm9 02038000 Player_UseMarks                # (player, clamp): cards -= 4 - popcount(marks) (clamped when clamp), marks = 0; ChanceEvt_PrizeMoney
+arm9 02038080 Player_CountOwnedType0B0C      # owned squares of type 0xB or 0xC; ChanceEvt_Income27GPerShop
+arm9 020380F0 Player_CountOwnedShopSquares   # owned squares passing the shop test; ChanceEvt_ChangeOwnShopPrices
+arm9 0203816C Player_CountSquaresWithFlags   # (player, mask): owned squares with +0xE & mask
+arm9 020381CC Player_CountOwnedExceptKind6   # owned squares except lots of kind 6
+arm9 02038244 Player_CountRicherPlayers      # other players (of 4) with higher total assets +0x19C
+arm9 0203829C Player_HasReachedTarget        # total assets >= board data +0x128 (target amount); Turn_ShowStartMessage
+arm9 020382BC Player_SetMarksAndCards        # +0x1BC = marks & 0xF, +0x1BD = cards
+arm9 020383DC Player_IncLevel                # +0x1B8 += 1 below 999; ChanceEvt_PrizeMoney before paying
+arm9 020384E4 Player_AddDokodemoCards        # +0x1BD += n, cap 9; Player_GiveDokodemoCard, ChanceEvt_AllGetDokodemoCard
+arm9 020386A0 Player_CalcPrizeMoney          # (player, out[4]): data +0x1AC, +0x1B0 * (level-1), shop value / 10, total; ChanceEvt_PrizeMoney pays total
+arm9 02038724 Player_CalcNextPrizeMoney      # total of Player_CalcPrizeMoney + data +0x1B0 when level < 999
+arm9 020387F0 Player_CalcDistrictInvestPercent  # (player, district): 100 * (sum bonus - sum Square_GetInvestRoom) / sum bonus over owned shops
+arm9 0203890C Player_CenterOnSquareAndSaveAssets  # +0xC8 = 0xE66, Player_PlaceOnSquare(1), PlayerRecord_SaveAssets
+arm9 02038938 Player_OffsetOnSquareAndUpdateGain  # on board: +0xC8 = 0x666, Player_PlaceOnSquare(0); PlayerRecord_UpdateMaxAssetGain
+arm9 02038980 Player_RemoveFromBoard         # (player, keep): unless keep: board state +0x19C++ -> +0x1CA, +0x1BE = 0xFF, marks 0, Player_SetStatusBits(0xFFFF, 0x1000)
+arm9 02038A74 Player_GetSquare               # square at index +0x1BE
+arm9 02038A94 Player_WriteSaveData           # type byte 2, name, cash/values, shares, level, status, marks, square, record; SuspendData_StartWrite
+arm9 02038BCC Player_ReadSaveData            # inverse of Player_WriteSaveData when the type byte is 2; PlayerRecord_SetTarget
+arm9 02038CC0 Player_GetMarks                # +0x1BC, or ov00_func_02221714 when (+0x2C4)+0xD7C == 1
+arm9 02038CE4 Player_SaveState               # cash, stock value, assets, level, marks, cards, squares, record +0x14..+0x24, +0x218 bit 1
+arm9 02038D54 Player_RestoreState            # inverse of Player_SaveState
+arm9 02038DCC Player_SaveCashAndAssets       # cash, total assets, record +0x00..+0x10
+arm9 02038DF0 Player_RestoreCashAndAssets    # inverse of Player_SaveCashAndAssets
+arm9 02038E1C Player_SetSquare               # (player, index, centered): +0x1D4 = +0x1BE = index, Player_PlaceOnSquare, +0x1C0 = 0xFF
+arm9 02038E48 PlayerRecord_Init              # (record, player): zero 0xE4, +0x10/+0x24 = 0x7F, +0xDC = target amount, PlayerRecord_AddAssetSample
+arm9 02038E90 PlayerRecord_SaveAssets        # record +0xE0 = player +0x19C
+arm9 02038E9C PlayerRecord_UpdateMaxAssetGain  # record +0x48 = max(+0x48, assets - +0xE0)
+arm9 02038EB8 PlayerRecord_AddIncome         # (record, amount, from < 4): count, sum, average, max + who (Player_AddCashAndCount)
+arm9 02038F2C PlayerRecord_AddPayment        # same at +0x14..+0x24 (Player_SubCashAndCount)
+arm9 02038FA0 PlayerRecord_AddAssetSample    # accumulates; every 2^+0xD4 calls stores a sample; at 128 halves the list
+arm9 02039068 PlayerRecord_CalcPendingSample # average accumulated assets as % of target, 0-240, +1
+arm9 020390F0 PlayerRecord_GetSampleCount    # +0x50 (+1 while a sample is pending)
+arm9 02039104 PlayerRecord_GetSample         # (record, i): sample i - 1, or the pending one
+arm9 02039128 PlayerRecord_ToPercentOfTarget # (record, value): round(value*100/target), -1 if < 0, cap 240
+arm9 0203919C PlayerRecord_SetTarget         # (record, target): rescales samples when +0xDC changes
+arm9 02039238 PlayerRecord_SavePayments      # copies +0x14..+0x24 out
+arm9 02039264 PlayerRecord_RestorePayments
+arm9 02039290 PlayerRecord_SaveIncome        # copies +0x00..+0x10 out
+arm9 020392BC PlayerRecord_RestoreIncome
+arm9 020392E8 Square_InitFromMapData         # (square, index, src, layout): zero; +0xC index, +0 name, type (0xA -> 5 when 0x021BA724+0xA == 5), district, +4, +6, +9 = 0xFF
+arm9 02039364 Square_ResetAtCell             # (square, cell): position (cell+1)*24, Square_Reset
+arm9 02039394 Square_SetTypeLot              # type = 0xC
+arm9 020393A0 Square_Reset                   # lot: +4 = 200, +6 = 0, kind 0; value/+0x16 = +4, +0x18 = +6, owner 0x7F, flags 0, grade
+arm9 02039434 Square_SaveState               # type, kind, value, +0x16, +0x18, owner, flags, +0x20 -> 0x14 bytes
+arm9 02039478 Square_LoadState               # (square, saved, layout): inverse + position, grade, lot +4
+arm9 02039524 Square_IsTypeF_10_12_13_14     # 1 for types 0xF/0x10/0x12/0x13/0x14
+arm9 02039560 Square_GetMarkBit              # type 0-3 -> 1/2/4/8, type 4 -> +0x22, else 0; BoardFx_GetMark
+arm9 020395B4 Square_GetDirTo                # (square, index): octant 0-7 of Square_GetAngleTo; 0xFF -> 0
+arm9 020395E0 Square_GetDirBetween           # (index a, index b)
+arm9 0203960C Square_GetAngleTo              # (square, index): func_02002C90 (atan2-like, 0x10000 per turn) of dx, -dz
+arm9 02039650 Square_GetAngleBetween         # (index a, index b)
+arm9 02039670 Square_CalcPayment             # (square, lander, flag): +0x18 adjusted by +0xE flags and lander +0x1BA; paid to the owner by Square_ShowLandingEvent
+arm9 02039798 Square_CalcPaymentForPlayerIndex  # (square, index < 4, flag): 0 if the player owns it
+arm9 020397F4 Square_UpdateLotPaymentBase    # (square, player), only when [0x020BB33C]: kind 3 owner next prize / 10, kind 4 player assets / 10, kind 5 owner level * 30
+arm9 02039938 Square_IsLot                   # type == 0xC
+arm9 0203994C Square_GetOwner                # owner byte -> player struct, 0x7F -> NULL
+arm9 02039990 Square_GetOwnerIndex           # owner player +0x18C, or 0x7F
+arm9 020399B4 Square_CycleMark               # (square, forward): +0x20 = (+0x20 +/- 1) & 3, +0x22 = 1 << it
+arm9 02039A98 Square_SetPaymentBase          # +0x18 = max(n, 1)
+arm9 02039AA8 Square_UpdateGrade             # +0x1C = Square_CalcGrade; 1 if changed
+arm9 02039ACC Square_SetFlags                # (square, clear, set): +0xE; non-shops keep only bit 0 of 0x3F (dropped for lot kind 6)
+arm9 02039B34 Square_GetDistrict             # board data +0x1A0 + square +3 * 0x38
+arm9 02039B50 Square_GetInvestRoom           # max(0, +0x16 - +0x14); summed over owned shops by Invest_Begin
+arm9 02039B6C Square_UpdateMaxValue          # +0x16 = +4 + District_CalcMaxValueBonus
+arm9 02039BA4 Square_GetExit                 # (square, dir, previous index): neighbour in dir if the mask for the entry from previous allows it (0xFF = any), else 0xFF
+arm9 02039C34 Square_GetNeighbor             # (square, dir 0-3): links (+0x1C8)[+0xC] byte +4+dir
+arm9 02039CB4 Square_FindNeighborSlot        # (square, index): dir whose neighbour == index, else 0
+arm9 020AE800 District_InitFromMapData       # (district, index, src): zero 0x38, +0x20 index, copies +0..+0x1F
+arm9 020AE89C District_Reset                 # (district, squares): squares +0x1E = +0x1D; +0x28/+0x30 = sum of values; factor 0x1000; price; shares 0
+arm9 020AE918 District_SaveState             # factor, shares, +0x28, +0x34
+arm9 020AE93C District_LoadState             # inverse + recalcs sum and price
+arm9 020AEFE4 District_GetCenter             # average square x/z, packed s16 pair
+arm9 0203AB5C SuspendData_StartWrite         # builds the suspend data (map, target, Board_SaveState, Player_WriteSaveData); Game_SuspendSave
+arm9 0203DFA8 BoardFx_BuyShop                # (square, five_times, ?): stream 8 (ME_5BUY_GAY) or SE_BUY_SHOP; 0x84-byte task; BoardCmdStart34_BuySquare
+arm9 0203E238 BoardFx_Pay                    # (player, amount): SE_PAY_S/M/L/LL by amount; landing payment
+arm9 0203FBAC BoardFx_ShopPriceUpDown        # (square, up): SE_SHOP_PRICE_UP (0x5D) / _DOWN (0x5E); 0x78-byte task at the square
+arm9 0203FEB8 BoardFx_ShopRankUpDown         # (square, up): SE_SHOP_RANK_UP (0x5F) / _DOWN (0x60); 0x7C-byte task
+arm9 02040248 BoardFx_GetMark                # (square): 0x98-byte task with Square_GetMarkBit, SE_GET_MARK (0x4C)
+
+# --- Avatar (0x2A4 bytes): made by func_0203C268 for chara id >= 0x19 (stored at owner +0x144; lower ids load
+#     /chara/cd_XX.arc models instead); files /avatar/avahead|avabody|avaface.bin, avatar/avaitem|avaother.bin, /avaMotion/*.arc ---
+#     +0 type (picks the _00/_01 motion sets), +4 face id, +8 head part (0x8C), +0x94 body part (0x8C), +0x120 item part (0xA8),
+#     +0x1C8 other part (0xA8); part: +0 id, +4 count, table; item/other +0xA0 attach idx, +0xA4 attach node.
+#     +0x270/+0x274 body motion table/entry, +0x278/+0x27C head motion table/entry, +0x284 head motion anim,
+#     +0x290 height offset, +0x294 "Head" node id, +0x298 queue texture uploads, +0x2A0 owner
+arm9 02055A80 Avatar_Init                 # (av, owner): MIi_CpuClear32 0x2A0, +0x2A0 = owner; part tables 0x020B8E2C/8FC4/8CEC/8BAC, counts 0x33/0x28
+arm9 02055B18 Avatar_Load                 # (av, packed8, queue): unpacks ids, LoadFace, LoadHead/LoadBody/LoadExtraPart(2, 3), node callbacks, motion tables
+arm9 02055C2C Avatar_Unload               # frees body/head motions, then head, body, item, other parts
+arm9 02055C84 Avatar_UpdateAnims          # (av, frame): steps head and item/other part anims; frame -> head motion anim (+0x284)
+arm9 02055CC0 Avatar_Draw                 # (av, pos, scale): pos.y += +0x290*scale.y; draws body, then head/item/other at matrices restored from slots 0x1E/0x1D/0x1C; 0x021BA3F4 = av
+arm9 02055E48 Avatar_SetPartsPolyAttr3    # func_020629A0(model, 3) on each loaded part (sets bits 6-7 of material +0xC)
+arm9 02055EB4 Avatar_PlayOtherPartSe      # other id 0x26 -> Snd_PlaySe(0x68), 0x1A -> Snd_PlaySe(0x79)
+arm9 02055EE4 Avatar_SetMotion            # (av, motion): FreeHeadMotion, LoadBodyMotion, LoadHeadMotion
+arm9 02055F28 Avatar_GetFaceSeq           # (av, motion): 0x020B8A74[motion], or 0 for head 0x0B/0x24/0x27/0x32; owner passes it to func_0203CF04
+arm9 02055F50 Avatar_SetBody              # if id != +0x94: free motion, unload, store, LoadBody, reload body motion
+arm9 02055FC4 Avatar_SetHead              # if id != +8: free head motion, unload, store, LoadHead, re-find other attach node, reload head motion + face seq
+arm9 02056070 Avatar_SetItem              # if id != +0x120: unload, store, LoadExtraPart(kind 2), reselect body motion table
+arm9 020560FC Avatar_SetOther             # if id != +0x1C8: unload, store, LoadExtraPart(kind 3), SetNodeCallbacks
+arm9 0205613C Avatar_LoadHead             # LoadPackEntry("/avatar/avahead.bin", entry[0]), textures kind 0, render obj, colours, optional anim
+arm9 02056254 Avatar_LoadBody             # LoadPackEntry("/avatar/avabody.bin"), textures kind 1; re-finds item/other attach nodes; +0x294 = node "Head"
+arm9 0205634C Avatar_LoadExtraPart        # (av, part, kind 2/3): entry from the part table (id >= count -> 0x020B91B4), file from part+8 path, up to 3 anims, FindAttachNode
+arm9 020564F4 Avatar_FindAttachNode       # part+0xA0 idx 1-4 -> body model, >= 5 -> head model, name 0x020B91BC+idx*16 ("Other_hand"...); 0x7F -> -1
+arm9 02056544 Avatar_UnloadHeadOrBody     # removes/frees anim obj +0x68 and file +0x88, ReleasePartTextures, Mem_Free(+0x84)
+arm9 020565B8 Avatar_UnloadExtraPart      # removes/frees anims +0x6C/+0x70/+0x74 and files +0x94/+0x98/+0x9C, ReleasePartTextures, Mem_Free(+0x90)
+arm9 020566A4 Avatar_StepPartAnim         # part+0x68 anim frame += 0x1000, wraps at the frame count
+arm9 020566DC Avatar_StepExtraPartAnims   # same for part+0x6C/+0x70/+0x74
+arm9 0205677C Avatar_SelectBodyMotionTable  # (av, type, has item): +0x270 = 0x020B86EC/8700/8714/8728 (/avaMotion/abXX_0{0,1}{n,s}.arc)
+arm9 020567BC Avatar_SelectHeadMotionTable  # (av, type): +0x278 = 0x020B86DC/86E4 (/avaMotion/ahXX_0{0,1}.arc)
+arm9 020567D8 Avatar_LoadBodyMotion       # (av, motion, &+0x270, body): func_0203CD10(owner, entry path, entry[0xC+motion], body robj); +0x28C = 0x020B8AE0[entry[1]]
+arm9 02056824 Avatar_LoadHeadMotion       # (av, motion, &+0x278, head): +0x280 = entry[8+motion], anim from entry path -> +0x284/+0x288
+arm9 02056884 Avatar_FreeHeadMotion       # +0x280 = 0x7F; removes and frees anim +0x284 and file +0x288
+arm9 020568D0 Avatar_FreeBodyMotion       # func_0203CCF0(owner): frees the owner's body motion anims +0xAC/+0xB4
+arm9 020568E0 Avatar_RemoveBodyAnim       # func_0205EB28(+0xA8, anim); used by owner func_0203CC84 when +0x144 is set
+arm9 020568F0 Avatar_SetNodeCallbacks     # by other attach idx +0x268 (none / 1-4 body / >= 5 head): func_0205EB7C callbacks on body (+0xA8) and head (+0x1C)
+arm9 02056974 Avatar_BodyNodeCb           # node == +0x294 ("Head") -> command 0x13 slot 0x1E; node == item node +0x1C4 -> slot 0x1D
+arm9 020569F4 Avatar_BodyNodeCbWithOther  # as Avatar_BodyNodeCb, plus node == other node +0x26C -> slot 0x1C
+arm9 02056AA0 Avatar_HeadNodeCb           # clears rs+0x24 and rs+0x92
+arm9 02056AB0 Avatar_HeadNodeCbWithOther  # node == other node +0x26C -> command 0x13 slot 0x1C, clears rs+0x24/+0x92
+arm9 02056B14 Avatar_UpdateHeightOffset   # +0x290 = 0x020B8AE0[body id] - +0x28C
+arm9 02056B34 Avatar_SetTint              # (av, c10, c5, c0): saved RGB555 colour parts *c>>5, written back by func_020628A0/func_02062920
+arm9 02056D68 Avatar_LoadFace             # (av, id): func_0203CF88(owner, "/avatar/avaface.bin", id)
+arm9 02056D84 Avatar_LoadPackEntry        # (av, path, index): FS_OpenFile, func_020324D8(file, index, align 0x10), FS_CloseFile
+arm9 02056DE4 Avatar_SetupPartTextures    # (av, file, kind): tex/pltt at GetPartTexAddr/GetPartPlttAddr; +0x298 ? queued (func_0203132C/func_02031390) : direct
+arm9 02056F20 Avatar_ReleasePartTextures  # func_0205F1B4 on the model set, func_0205ED10, func_0205EC74 on the texture
+arm9 02056F60 Avatar_GetPartTexAddr       # owner+0x7C + 0x020B923C[kind] (u16)
+arm9 02056F80 Avatar_GetPartPlttAddr      # owner+0x80 + 0x020B924C[kind] (u16)
+
+# --- NitroSDK / NitroSystem / NitroDWC / NitroWiFi / MSL library code. [A] = byte-identical (relocations and branch
+#     offsets masked, single hit) to asm in the history of [pret/pokediamond]; [B] = calls, command ids, offsets and source
+#     order match pokediamond's SDK C sources and the public ntrtwl NitroSDK sources, not byte-identical ---
+arm9 0200A96C SND_StopSeq                    # [B] snd_interface.c: PushCommand_impl(1=STOP_SEQ, player,0,0,0)
+arm9 0200A98C SND_PrepareSeq                 # [B] snd_interface.c: cmd 2 PREPARE_SEQ (player, base, offset, bank)
+arm9 0200A9B4 SND_StartPreparedSeq           # [B] snd_interface.c: cmd 3
+arm9 0200A9D4 SND_PauseSeq                   # [B] snd_interface.c: cmd 4 (player, flag)
+arm9 0200A9F4 SND_SetPlayerVolume            # [A] pokediamond SND_interface.s, 6 insns (SNDi_SetPlayerParam off 6, size 2)
+arm9 0200AA0C SND_SetPlayerChannelPriority   # [A] pokediamond SND_interface.s, 6 insns (SNDi_SetPlayerParam off 4, size 1)
+arm9 0200AA24 SND_SetTrackPitch              # [B] snd_interface.c: SNDi_SetTrackParam(.., 0xC = SNDTrack.ext_pitch, size 2)
+arm9 0200AA40 SND_SetTrackAllocatableChannel # [B] snd_interface.c: cmd 9
+arm9 0200AA68 SND_StartTimer                 # [B] snd_interface.c: cmd 0xC (4 args)
+arm9 0200AA90 SND_StopTimer                  # [B] snd_interface.c: SNDi_IncAlarmId per alarm bit (<8), cmd 0xD
+arm9 0200AAF4 SND_SetupAlarm                 # [B] snd_interface.c: id = SNDi_SetAlarmHandler(no, handler, arg), cmd 0x12
+arm9 0200AB34 SND_LockChannel                # [B] snd_interface.c: cmd 0x1A
+arm9 0200AB54 SND_UnlockChannel              # [B] snd_interface.c: cmd 0x1B
+arm9 0200AB74 SND_SetChannelVolume           # [B] snd_interface.c: cmd 0x14 (mask, vol, shift)
+arm9 0200AB9C SND_SetChannelPan              # [B] snd_interface.c: cmd 0x15
+arm9 0200ABBC SND_SetupChannelPcm            # [B] snd_interface.c: cmd 0xE, timer<<16|ch, vol<<24|shift<<22|len, loop<<26|fmt<<24|pan<<16|start
+arm9 0200AC08 SND_InvalidateSeqData          # [B] snd_interface.c: cmd 0x1E
+arm9 0200AC28 SND_InvalidateBankData         # [B] snd_interface.c: cmd 0x1F
+arm9 0200AC48 SND_InvalidateWaveData         # [B] snd_interface.c: cmd 0x20
+arm9 0200AC68 SND_SetMasterVolume            # [B] ntrtwl snd_interface.c: cmd 0x17 MASTER_VOLUME (not in pokediamond)
+arm9 0200AC88 SND_SetOutputSelector          # [B] snd_interface.c: cmd 0x19 (4 args)
+arm9 0200ACB0 SNDi_SetPlayerParam            # [B] snd_interface.c: cmd 6 (player, offset, data, size)
+arm9 0200ACD8 SNDi_SetTrackParam             # [B] snd_interface.c: cmd 7 (size<<24|player, mask, offset, data)
+arm9 0200AD00 SNDi_SetSurroundDecay          # [B] ntrtwl snd_interface.c: cmd 0x16 SURROUND_DECAY (not in pokediamond)
+arm9 0200AD20 PushCommand_impl               # [B] snd_interface.c static: SND_AllocCommand(1), id/arg[0..3] at +4..+0x14, SND_PushCommand
+arm9 0200AD64 SND_Init                       # [B] snd_main.c: once flag, OS_InitMutex(&sSndMutex), SND_CommandInit, SND_AlarmInit
+arm9 0200AD9C SNDi_LockMutex                 # [B] snd_main.c: OS_LockMutex(&sSndMutex)
+arm9 0200ADB0 SNDi_UnlockMutex               # [B] snd_main.c: OS_UnlockMutex(&sSndMutex)
+arm9 0200ADC4 SND_CommandInit                # [B] snd_command.c: InitPXI, 256-entry free list (0x18 each), tags, SNDi_InitSharedWork, cmd 0x1D SHARED_WORK, SND_FlushCommand(1)
+arm9 0200AE98 SND_RecvCommandReply           # [B] snd_command.c: SNDi_GetFinishedCommandTag, OS_SpinWait(100), queue wrap > 8
+arm9 0200AFA8 SND_AllocCommand               # [B] snd_command.c: IsCommandAvailable, AllocCommand, SND_CountWaitingCommand, RecvCommandReply, FlushCommand, RequestCommandProc
+arm9 0200B030 SND_PushCommand                # [B] snd_command.c: append to reserve list under OS_DisableInterrupts
+arm9 0200B068 SND_FlushCommand               # [B] pokediamond SND_command.c variant: DC_FlushRange(cmds, 0x1800), PXI_SendWordByFifo(7,..), SpinWait(100) retry, IMMEDIATE -> RequestCommandProc
+arm9 0200B1C8 SND_WaitForCommandProc         # [B] pokediamond SND_command.c (extra IsFinished check after RequestCommandProc)
+arm9 0200B234 SND_GetCurrentCommandTag       # [B] snd_command.c: reserve list empty ? sFinishedTag : sCurrentTag
+arm9 0200B260 SND_IsFinishedCommandTag       # [B] snd_command.c: wrap-around compare with 0x80000000
+arm9 0200B2B0 SND_CountFreeCommand           # [B] snd_command.c: walk sFreeList
+arm9 0200B2EC SND_CountReservedCommand       # [B] snd_command.c: walk sReserveList
+arm9 0200B328 SND_CountWaitingCommand        # [B] snd_command.c: 0x100 - free - reserved
+arm9 0200B344 PxiFifoCallback                # [B] snd_command.c static: OS_DisableInterrupts, SNDi_CallAlarmHandler(data), restore
+arm9 0200B368 InitPXI                        # [B] snd_command.c static: PXI_SetFifoRecvCallback(7, PxiFifoCallback), IsCommandAvailable, PXI_IsCallbackReady(7,1) / OS_SpinWait(100)
+arm9 0200B3C8 RequestCommandProc             # [B] snd_command.c static: while (PXI_SendWordByFifo(7, 0, 0) < 0)
+arm9 0200B3F0 AllocCommand                   # [B] snd_command.c static: pop sFreeList
+arm9 0200B438 IsCommandAvailable             # [B] snd_command.c static: OS_IsRunOnEmulator, *0x04FFF200 = 0x10
+arm9 0200B478 SND_AlarmInit                  # [B] SND_alarm.c: 8 x {cb, data, id} (12 bytes) cleared
+arm9 0200B4A8 SNDi_IncAlarmId                # [A] pokediamond SND_alarm.s, 8 insns
+arm9 0200B4C8 SNDi_SetAlarmHandler           # [B] SND_alarm.c: cb, data, ++id, return id
+arm9 0200B4F8 SNDi_CallAlarmHandler          # [B] SND_alarm.c: idx & 0xFF, (idx >> 8) & 0xFF == id, cb(data)
+arm9 0200B53C SND_GetPlayerStatus            # [B] SND_work.c: DC_InvalidateRange(&SNDi_SharedWork->playerStatus (+4), 4)
+arm9 0200B568 SNDi_GetFinishedCommandTag     # [B] SND_work.c: DC_InvalidateRange(&SNDi_SharedWork->finishedCommandTag (+0), 4)
+arm9 0200B590 SNDi_InitSharedWork            # [B] SND_work.c: 16 players x 16 local vars = -1, 16 global vars = -1, DC_FlushRange(sw, 0x280)
+arm9 0200B60C SND_CalcChannelVolume          # [B] SND_util.c: clamp -723..0, table[x+723], hi = 3/2/1/0 at -240/-120/-60
+arm9 0200B67C SND_AssignWaveArc              # [B] SND_bank.c: SNDi_Lock/UnlockMutex, link list at bank+0x18+8*i, DC_StoreRange 0x3C/8
+arm9 0200B748 SND_DestroyBank                # [B] SND_bank.c: 4 wave-arc links unlinked
+arm9 0200B7E0 SND_DestroyWaveArc             # [B] SND_bank.c: clear every link, DC_StoreRange(link, 8)
+arm9 0200B828 SND_GetFirstInstDataPos        # [B] SND_bank.c: returns {0, 0}
+arm9 0200B848 SND_GetNextInstData            # [B] SND_bank.c: instCount +0x38, offsets +0x3C, types 1-5 / 0x10 drum / 0x11 keysplit (8)
+arm9 0200B9F8 SND_GetWaveDataCount           # [A] pokediamond SND_bank.s, 2 insns (placed among the bank functions)
+arm9 0200BA00 SND_SetWaveDataAddress         # [B] SND_bank.c: lock, waveOffsets[i] (+0x3C) = p, DC_StoreRange 4, unlock
+arm9 0200BA34 SND_GetWaveDataAddress         # [B] SND_bank.c: lock, off < 0x2000000 -> arc + off, unlock
+arm9 0200BA70 PXI_Init                       # [A] pokediamond PXI_init.s, 3 insns (tail jump to the PXI_InitFifo below; 6 hits, placement)
+arm9 0200BB7C PXI_SetFifoRecvCallback        # [B] pxi_fifo.c: table[tag] = cb, pxiHandleChecker (0x027FFC00+0x388) bit set/clear
+arm9 0200BBC8 PXI_IsCallbackReady            # [B] pxi_fifo.c: pxiHandleChecker[proc] & (1 << tag)
+arm9 02000800 _start                               # [A] pokediamond crt0.s, 79 insns
+arm9 02000E64 MTX_Identity22_                      # [A] pokediamond FX_mtx22.s, 6 insns
+arm9 02000E88 MTX_Identity33_                      # [A] pokediamond FX_mtx33.s, 9 insns
+arm9 02001C4C MTX_Copy44To43_                      # [A] pokediamond FX_mtx44.s, 13 insns
+arm9 02002480 VEC_Add                              # [A] pokediamond FX_arm9.s, 13 insns
+arm9 020024B4 VEC_Subtract                         # [A] pokediamond FX_arm9.s, 13 insns
+arm9 020045F8 G2x_SetBlendAlpha_                   # [A] pokediamond GX_g2.s, 7 insns
+arm9 020046C8 G3_LoadMtx43                         # [A] pokediamond GX_g3imm.s, 7 insns
+arm9 020046E4 G3_MultMtx43                         # [A] pokediamond GX_g3imm.s, 7 insns
+arm9 02004A9C G3X_SetEdgeColorTable                # [A] pokediamond GX_g3x.s, 6 insns
+arm9 020052BC G3_RotX                              # [A] pokediamond GX_g3_util.s, 15 insns
+arm9 020052F8 G3_RotY                              # [A] pokediamond GX_g3_util.s, 15 insns
+arm9 02006104 GX_SendFifo48B                       # [A] pokediamond GX_asm.s, 9 insns
+arm9 02006128 OS_WaitIrq                           # [A] pokediamond OS_irqHandler.s, 32 insns
+arm9 020061A8 OSi_IrqTimer3                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm9 020061B8 OSi_IrqTimer2                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm9 020061C8 OSi_IrqTimer1                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm9 020061D8 OSi_IrqTimer0                        # [A] pokediamond OS_irqTable.s, 4 insns
+arm9 020061E8 OSi_IrqDma3                          # [A] pokediamond OS_irqTable.s, 4 insns
+arm9 020061F8 OSi_IrqDma2                          # [A] pokediamond OS_irqTable.s, 4 insns
+arm9 02006208 OSi_IrqDma1                          # [A] pokediamond OS_irqTable.s, 4 insns
+arm9 02006228 OSi_IrqCallback                      # [A] pokediamond OS_irqTable.s, 39 insns
+arm9 02006430 OSi_EnterDmaCallback                 # [A] pokediamond OS_arm9.s, 19 insns
+arm9 0200647C OS_GetIrqFunction                    # [A] pokediamond OS_arm9.s, 35 insns
+arm9 020065B0 OS_UnLockCartridge                   # [A] pokediamond OS_spinLock_asm.s, 3 insns
+arm9 0200664C OSi_FreeCardBus                      # [A] pokediamond OS_spinLock_asm.s, 6 insns
+arm9 02006664 OSi_AllocateCardBus                  # [A] pokediamond OS_spinLock_asm.s, 6 insns
+arm9 020066B4 OSi_FreeCartridgeBus                 # [A] pokediamond OS_arm9.s, 6 insns
+arm9 020066CC OSi_AllocateCartridgeBus             # [A] pokediamond OS_arm9.s, 6 insns
+arm9 02006724 OSi_DoTryLockByWord                  # [A] pokediamond OS_arm9.s, 32 insns
+arm9 020068A8 OS_InitLock                          # [A] pokediamond OS_arm9.s, 60 insns
+arm9 02006998 OS_VSNPrintf                         # [A] pokediamond OS_printf.s, 562 insns
+arm9 02007260 OS_SNPrintf                          # [A] pokediamond OS_printf.s, 12 insns
+arm9 02007290 OS_VSPrintf                          # [A] pokediamond OS_printf.s, 6 insns
+arm9 020072A8 OS_SPrintf                           # [A] pokediamond OS_printf.s, 12 insns
+arm9 020072D8 string_put_string                    # [A] pokediamond OS_printf.s, 24 insns
+arm9 02007338 string_fill_char                     # [A] pokediamond OS_printf.s, 26 insns
+arm9 020073A0 string_put_char                      # [A] pokediamond OS_printf.s, 11 insns
+arm9 020073DC OS_SetThreadDestructor               # [A] pokediamond OS_thread.s, 2 insns
+arm9 020073E4 OS_EnableScheduler                   # [A] pokediamond OS_thread.s, 14 insns
+arm9 0200741C OS_DisableScheduler                  # [A] pokediamond OS_thread.s, 14 insns
+arm9 0200749C OSi_SleepAlarmCallback               # [A] pokediamond OS_thread.s, 8 insns
+arm9 020074BC OS_Sleep                             # [A] pokediamond OS_thread.s, 43 insns
+arm9 02007568 OS_GetThreadPriority                 # [A] pokediamond OS_thread.s, 2 insns
+arm9 02007570 OS_SetThreadPriority                 # [A] pokediamond OS_thread.s, 45 insns
+arm9 020076A0 OS_YieldThread                       # [A] pokediamond OS_thread.s, 47 insns
+arm9 0200777C OS_SelectThread                      # [A] pokediamond OS_thread.s, 11 insns
+arm9 020077DC OS_WakeupThread                      # [A] pokediamond OS_thread.s, 32 insns
+arm9 020078B0 OS_IsThreadTerminated                # [A] pokediamond OS_thread.s, 5 insns
+arm9 020078C4 OS_JoinThread                        # [A] pokediamond OS_thread.s, 15 insns
+arm9 02007900 OSi_CancelThreadAlarmForSleep        # [A] pokediamond OS_thread.s, 11 insns
+arm9 02007A0C OS_DestroyThread                     # [A] pokediamond OS_thread.s, 34 insns
+arm9 02007A94 OSi_ExitThread_Destroy               # [A] pokediamond OS_thread.s, 24 insns
+arm9 02007B38 OSi_ExitThread_ArgSpecified          # [A] pokediamond OS_thread.s, 28 insns
+arm9 02007BA8 OS_ExitThread                        # [A] pokediamond OS_thread.s, 11 insns
+arm9 02007BD4 OS_CreateThread                      # [A] pokediamond OS_thread.s, 66 insns
+arm9 02007CDC OS_InitThread                        # [A] pokediamond OS_thread.s, 87 insns
+arm9 02007F24 OSi_RemoveThreadFromList             # [A] pokediamond OS_thread.s, 18 insns
+arm9 02007F6C OSi_InsertThreadToList               # [A] pokediamond OS_thread.s, 26 insns
+arm9 02008004 OSi_RemoveSpecifiedLinkFromQueue     # [A] pokediamond OS_thread.s, 21 insns
+arm9 02008058 OSi_RemoveLinkFromQueue              # [A] pokediamond OS_thread.s, 13 insns
+arm9 0200808C OSi_InsertLinkToQueue                # [A] pokediamond OS_thread.s, 30 insns
+arm9 02008188 OS_SaveContext                       # [A] pokediamond OS_context.s, 19 insns
+arm9 02008238 OS_ReadMessage                       # [A] pokediamond OS_message.s, 33 insns
+arm9 020082BC OS_JamMessage                        # [A] pokediamond OS_message.s, 45 insns
+arm9 02008370 OS_ReceiveMessage                    # [A] pokediamond OS_message.s, 43 insns
+arm9 0200841C OS_SendMessage                       # [A] pokediamond OS_message.s, 42 insns
+arm9 020084F4 OSi_DequeueItem                      # [A] pokediamond OS_mutex.s, 9 insns
+arm9 02008518 OSi_EnqueueTail                      # [A] pokediamond OS_mutex.s, 9 insns
+arm9 0200853C OS_TryLockMutex                      # [A] pokediamond OS_mutex.s, 29 insns
+arm9 020085B0 OSi_UnlockAllMutex                   # [A] pokediamond OS_mutex.s, 18 insns
+arm9 020085F8 OS_UnlockMutex                       # [A] pokediamond OS_mutex.s, 28 insns
+arm9 02008668 OS_LockMutex                         # [A] pokediamond OS_mutex.s, 35 insns
+arm9 02008710 DC_InvalidateAll                     # [A] pokediamond OS_cache.s, 3 insns
+arm9 020087D8 DC_WaitWriteBufferEmpty              # [A] pokediamond OS_cache.s, 3 insns
+arm9 020087E4 IC_InvalidateAll                     # [A] pokediamond OS_cache.s, 3 insns
+arm9 0200880C OS_Init                              # [A] pokediamond OS_init.s, 20 insns
+arm9 02008870 OS_AllocFromArenaLo                  # [A] pokediamond OS_arena.s, 34 insns
+arm9 02008920 OS_GetInitArenaLo                    # [A] pokediamond OS_arena.s, 59 insns
+arm9 02008B64 OS_InitArenaEx                       # [A] pokediamond OS_arena.s, 32 insns
+arm9 02008BE4 OS_InitArena                         # [A] pokediamond OS_arena.s, 70 insns
+arm9 02008CFC OS_FreeToHeap                        # [A] pokediamond OS_alloc.s, 29 insns
+arm9 02008D70 OS_AllocFromHeap                     # [A] pokediamond OS_alloc.s, 75 insns
+arm9 02008E9C DLInsert                             # [A] pokediamond OS_alloc.s, 50 insns
+arm9 02008F64 DLExtract                            # [A] pokediamond OS_alloc.s, 10 insns
+arm9 02008F8C DLAddFront                           # [A] pokediamond OS_alloc.s, 7 insns
+arm9 02008FF0 OS_SetProtectionRegion1              # [A] pokediamond OS_protectionRegion.s, 2 insns
+arm9 02008FF8 OS_SetProtectionRegion2              # [A] pokediamond OS_protectionRegion.s, 2 insns
+arm9 02009118 OSi_DisplayExContext                 # [A] pokediamond OS_exception.s, 27 insns
+arm9 02009184 OS_InitException                     # [A] pokediamond OS_exception.s, 28 insns
+arm9 0200952C OS_CancelAlarm                       # [A] pokediamond OS_alarm.s, 38 insns
+arm9 020095C4 OS_SetAlarm                          # [A] pokediamond OS_alarm.s, 30 insns
+arm9 0200963C OSi_InsertAlarm                      # [A] pokediamond OS_alarm.s, 80 insns
+arm9 0200979C OS_InitAlarm                         # [A] pokediamond OS_alarm.s, 22 insns
+arm9 02009890 OS_InitVAlarm                        # [A] pokediamond OS_valarm.s, 28 insns
+arm9 0200996C OS_GetCpsrIrq                        # [A] pokediamond OS_system.s, 3 insns
+arm9 02009978 OS_GetProcMode                       # [A] pokediamond OS_system.s, 3 insns
+arm9 02009984 OS_SpinWait                          # [A] pokediamond OS_system.s, 3 insns
+arm9 02009990 OS_WaitVBlankIntr                    # [A] pokediamond OS_system.s, 10 insns
+arm9 020099B8 OS_ResetSystem                       # [A] pokediamond OS_reset.s, 32 insns
+arm9 02009A68 OSi_CommonCallback                   # [A] pokediamond OS_reset.s, 17 insns
+arm9 02009AAC OS_InitReset                         # [A] pokediamond OS_reset.s, 26 insns
+arm9 02009B14 OS_GetOwnerInfo                      # [A] pokediamond OS_ownerInfo.s, 31 insns
+arm9 02009B90 OS_GetMacAddress                     # [A] pokediamond OS_ownerInfo.s, 7 insns
+arm9 02009BB4 OSi_UnlockVram                       # [A] pokediamond OS_vramExclusive.s, 34 insns
+arm9 02009C3C OSi_InitVramExclusive                # [A] pokediamond OS_vramExclusive.s, 13 insns
+arm9 02009C70 OS_GetLowEntropyData                 # [A] pokediamond OS_entropy.s, 60 insns
+arm9 02009D60 OS_Halt                              # [A] pokediamond OS_terminate_proc.s, 3 insns
+arm9 0200A54C MIi_CpuSend32                        # [A] pokediamond MI_memory.s, 6 insns
+arm9 0200A844 MI_SwapWord                          # [A] pokediamond MI_swap.s, 2 insns
+arm9 0200C088 FSi_SeekDirDirect                    # [A] pokediamond libfs.s, 13 insns
+arm9 0200C8E8 FSi_OpenFileDirectCommand            # [A] pokediamond FS_command_default.asm.s, 10 insns
+arm9 0200D3E4 FS_SetArchiveProc                    # [A] pokediamond FS_archive.asm.s, 8 insns
+arm9 0200E32C ProcessBlock                         # [A] pokediamond DGT_hash1.s, 250 insns
+arm9 0200E714 DGT_Hash1GetDigest_R                 # [A] pokediamond DGT_hash1.s, 49 insns
+arm9 0200E7D8 DGT_Hash1SetSource                   # [A] pokediamond DGT_hash1.s, 61 insns
+arm9 0200E8CC DGT_Hash1Reset                       # [A] pokediamond DGT_hash1.s, 16 insns
+arm9 0200E90C DGT_Hash2CalcHmac                    # [A] pokediamond DGT_hash2.s, 38 insns
+arm9 0200EA20 DGT_Hash2GetDigest                   # [A] pokediamond DGT_hash2.s, 127 insns
+arm9 0200EC1C DGT_Hash2SetSource                   # [A] pokediamond DGT_hash2.s, 87 insns
+arm9 0200ED78 DGT_Hash2Reset                       # [A] pokediamond DGT_hash2.s, 20 insns
+arm9 0200F314 TP_CheckError                        # [A] pokediamond SPI_tp.s, 5 insns
+arm9 0200F328 TP_WaitBusy                          # [A] pokediamond SPI_tp.s, 6 insns
+arm9 0200F340 TP_GetCalibratedPoint                # [A] pokediamond SPI_tp.s, 76 insns
+arm9 0200F470 TP_CalcCalibrateParam                # [A] pokediamond SPI_tp.s, 156 insns
+arm9 0200F6E0 TP_GetLatestIndexInAuto              # [A] pokediamond SPI_tp.s, 4 insns
+arm9 0200F6F0 TP_RequestAutoSamplingStopAsync      # [A] pokediamond SPI_tp.s, 41 insns
+arm9 0200F794 TP_RequestAutoSamplingStartAsync     # [A] pokediamond SPI_tp.s, 69 insns
+arm9 0200F8A8 TP_WaitRawResult                     # [A] pokediamond SPI_tp.s, 22 insns
+arm9 0200F900 TP_RequestSamplingAsync              # [A] pokediamond SPI_tp.s, 40 insns
+arm9 0200F9A0 TP_SetCalibrateParam                 # [A] pokediamond SPI_tp.s, 82 insns
+arm9 0200FAE8 TP_GetUserInfo                       # [A] pokediamond SPI_tp.s, 43 insns
+arm9 0200FB94 TP_Init                              # [A] pokediamond SPI_tp.s, 36 insns
+arm9 0200FC24 TPi_TpCallback                       # [A] pokediamond SPI_tp.s, 176 insns
+arm9 0200FF44 PMi_ExecuteList                      # [A] pokediamond SPI_pm.s, 12 insns
+arm9 0200FF74 PMi_DeleteList                       # [A] pokediamond SPI_pm.s, 19 insns
+arm9 0200FFC0 PMi_AppendList                       # [A] pokediamond SPI_pm.s, 18 insns
+arm9 02010008 PMi_PrependList                      # [A] pokediamond SPI_pm.s, 5 insns
+arm9 02010058 PM_GetLEDPatternAsync                # [A] pokediamond SPI_pm.s, 20 insns
+arm9 020100E4 PMi_SendLEDPatternCommandAsync       # [A] pokediamond SPI_pm.s, 21 insns
+arm9 02010154 PM_SetLCDPower                       # [A] pokediamond SPI_pm.s, 8 insns
+arm9 02010264 PM_GoSleepMode                       # [A] pokediamond SPI_pm.s, 144 insns
+arm9 020104A4 PMi_SendPxiData                      # [A] pokediamond SPI_pm.s, 12 insns
+arm9 020104D4 PM_GetBackLight                      # [A] pokediamond SPI_pm.s, 30 insns
+arm9 020105A4 PM_ForceToPowerOff                   # [A] pokediamond SPI_pm.s, 15 insns
+arm9 020105E0 PM_ForceToPowerOffAsync              # [A] pokediamond SPI_pm.s, 44 insns
+arm9 020106CC PM_SetBackLightAsync                 # [A] pokediamond SPI_pm.s, 36 insns
+arm9 02010798 PMi_SetLEDAsync                      # [A] pokediamond SPI_pm.s, 26 insns
+arm9 0201083C PMi_ReadRegisterAsync                # [A] pokediamond SPI_pm.s, 30 insns
+arm9 020108B4 PM_SendUtilityCommandAsync           # [A] pokediamond SPI_pm.s, 29 insns
+arm9 02010928 PMi_SendSleepStart                   # [A] pokediamond SPI_pm.s, 46 insns
+arm9 020109E0 PMi_CommonCallback                   # [A] pokediamond SPI_pm.s, 59 insns
+arm9 02010ACC PM_Init                              # [A] pokediamond SPI_pm.s, 49 insns
+arm9 02010B90 PMi_CallCallbackAndUnlock            # [A] pokediamond SPI_pm.s, 21 insns
+arm9 02010BEC PMi_WaitBusy                         # [A] pokediamond SPI_pm.s, 16 insns
+arm9 02010C2C PMi_Lock                             # [A] pokediamond SPI_pm.s, 20 insns
+arm9 020114D8 RTCi_ReadRawDateTimeAsync            # [A] pokediamond RTC_internal.s, 4 insns
+arm9 020114E8 RTCi_ReadRawDateAsync                # [A] pokediamond RTC_internal.s, 4 insns
+arm9 020114F8 RTCi_ReadRawTimeAsync                # [A] pokediamond RTC_internal.s, 4 insns
+arm9 02011508 RTCi_WriteRawStatus2Async            # [A] pokediamond RTC_internal.s, 4 insns
+arm9 02012FDC WMi_CheckInitialized                 # [A] pokediamond WM_system.s, 7 insns
+arm9 02013F54 WmCheckParentParameter               # [A] pokediamond WM_standard.s, 20 insns
+arm9 0201FCAC CTRDGi_IsAgbCartridgeAtInit          # [A] pokediamond CTRDG.s, 6 insns
+arm9 0201FDD0 CTRDGi_ChangeLatestAccessCycle       # [A] pokediamond CTRDG.s, 18 insns
+arm9 0201FE18 CTRDGi_RestoreAccessCycle            # [A] pokediamond CTRDG.s, 13 insns
+arm9 0202044C MATH_CountPopulation                 # [A] pokediamond MATH.s, 17 insns
+arm9 02020858 STD_GetStringLength                  # [A] pokediamond STD_string.s, 10 insns
+arm9 02020880 abort                                # [A] pokediamond MSL_ARM_abort_exit.s, 9 insns
+arm9 020208A4 exit                                 # [A] pokediamond MSL_ARM_abort_exit.s, 19 insns
+arm9 020208F0 __exit                               # [A] pokediamond MSL_ARM_abort_exit.s, 74 insns
+arm9 02020A18 nan                                  # [A] pokediamond MSL_ARM_math.s, 6 insns
+arm9 02020A30 __flush_all                          # [A] pokediamond MSL_Common_ansi_files.s, 26 insns
+arm9 02020AE4 __prep_buffer                        # [A] pokediamond MSL_Common_buffer_io.s, 12 insns
+arm9 02020B14 __flush_buffer                       # [A] pokediamond MSL_Common_buffer_io.s, 34 insns
+arm9 02020B9C __fwrite                             # [A] pokediamond MSL_Common_direct_io.s, 172 insns
+arm9 02020E4C fclose                               # [A] pokediamond MSL_Common_file_io.s, 29 insns
+arm9 02020EC0 fflush                               # [A] pokediamond MSL_Common_file_io.s, 58 insns
+arm9 02020FA8 mbtowc                               # [A] pokediamond MSL_Common_mbstring.s, 7 insns
+arm9 02020FC4 __mbtowc_noconv                      # [A] pokediamond MSL_Common_mbstring.s, 14 insns
+arm9 02020FFC __wctomb_noconv                      # [A] pokediamond MSL_Common_mbstring.s, 5 insns
+arm9 02021010 wctomb                               # [A] pokediamond MSL_Common_mbstring.s, 7 insns
+arm9 0202102C mbstowcs                             # [A] pokediamond MSL_Common_mbstring.s, 34 insns
+arm9 020210B4 wcstombs                             # [A] pokediamond MSL_Common_mbstring.s, 30 insns
+arm9 0202114C memmove                              # [A] pokediamond MSL_Common_mem.s, 19 insns
+arm9 020211AC memchr                               # [A] pokediamond MSL_Common_mem.s, 11 insns
+arm9 020211D8 __memrchr                            # [A] pokediamond MSL_Common_mem.s, 11 insns
+arm9 02021204 memcmp                               # [A] pokediamond MSL_Common_mem.s, 16 insns
+arm9 02021244 __fill_mem                           # [A] pokediamond MSL_Common_mem_funcs.s, 44 insns
+arm9 020212F4 MSL_Common_printf_parse_format       # [A] pokediamond MSL_Common_printf.s, 356 insns
+arm9 02021884 long2str                             # [A] pokediamond MSL_Common_printf.s, 147 insns
+arm9 02021AD0 longlong2str                         # [A] pokediamond MSL_Common_printf.s, 184 insns
+arm9 02021DB0 double2hex                           # [A] pokediamond MSL_Common_printf.s, 311 insns
+arm9 020223B0 float2str                            # [A] pokediamond MSL_Common_printf.s, 473 insns
+arm9 02022B14 __pformatter                         # [A] pokediamond MSL_Common_printf.s, 521 insns
+arm9 02023338 __FileWrite                          # [A] pokediamond MSL_Common_printf.s, 11 insns
+arm9 02023364 __StringWrite                        # [A] pokediamond MSL_Common_printf.s, 17 insns
+arm9 020233A8 printf                               # [A] pokediamond MSL_Common_printf.s, 70 insns
+arm9 020234C0 vsnprintf                            # [A] pokediamond MSL_Common_printf.s, 26 insns
+arm9 02023550 sprintf                              # [A] pokediamond MSL_Common_printf.s, 11 insns
+arm9 0202357C qsort                                # [A] pokediamond MSL_Common_qsort.s, 89 insns
+arm9 020236E0 rand                                 # [A] pokediamond MSL_Common_rand.s, 13 insns
+arm9 02023724 MSL_Common_scanf_parse_format        # [A] pokediamond MSL_Common_scanf.s, 318 insns
+arm9 02023C1C __sformatter                         # [A] pokediamond MSL_Common_scanf.s, 853 insns
+arm9 02024970 __StringRead                         # [A] pokediamond MSL_Common_scanf.s, 33 insns
+arm9 020249F4 vsscanf                              # [A] pokediamond MSL_Common_scanf.s, 21 insns
+arm9 02024A48 sscanf                               # [A] pokediamond MSL_Common_scanf.s, 10 insns
+arm9 02024A70 raise                                # [A] pokediamond MSL_Common_signal.s, 76 insns
+arm9 02024BBC strcpy                               # [A] pokediamond MSL_Common_string.s, 50 insns
+arm9 02024C84 strncpy                              # [A] pokediamond MSL_Common_string.s, 20 insns
+arm9 02024CD4 strcat                               # [A] pokediamond MSL_Common_string.s, 12 insns
+arm9 02024D04 strcmp                               # [A] pokediamond MSL_Common_string.s, 69 insns
+arm9 02024E18 strncmp                              # [A] pokediamond MSL_Common_string.s, 13 insns
+arm9 02024E4C strchr                               # [A] pokediamond MSL_Common_string.s, 15 insns
+arm9 02024E88 strstr                               # [A] pokediamond MSL_Common_string.s, 27 insns
+arm9 02024EF4 __strtold                            # [A] pokediamond MSL_Common_strtold.s, 1171 insns
+arm9 02026140 strtold                              # [A] pokediamond MSL_Common_strtold.s, 56 insns
+arm9 02026230 __strtoul                            # [A] pokediamond MSL_Common_strtoul.s, 250 insns
+arm9 02026618 __strtoull                           # [A] pokediamond MSL_Common_strtoul.s, 275 insns
+arm9 02026A64 strtoul                              # [A] pokediamond MSL_Common_strtoul.s, 38 insns
+arm9 02026AFC strtol                               # [A] pokediamond MSL_Common_strtoul.s, 50 insns
+arm9 02026BC4 atol                                 # [A] pokediamond MSL_Common_strtoul.s, 5 insns
+arm9 02026BD8 fwide                                # [A] pokediamond MSL_Common_wchar_io.s, 29 insns
+arm9 02026C4C wmemcpy                              # [A] pokediamond MSL_Common_wmem.s, 4 insns
+arm9 02026C5C wmemchr                              # [A] pokediamond MSL_Common_wmem.s, 10 insns
+arm9 02028C1C wcscpy                               # [A] pokediamond MSL_Common_wstring.s, 8 insns
+arm9 02028CF0 wcschr                               # [A] pokediamond MSL_Common_wstring.s, 13 insns
+arm9 02028D24 __ieee754_pow                        # [A] pokediamond MSL_DPMath_e_pow.s, 1122 insns
+arm9 02029EAC copysign                             # [A] pokediamond MSL_DPMath_s_copysign.s, 10 insns
+arm9 02029ED4 fabs                                 # [A] pokediamond MSL_DPMath_s_fabs.s, 8 insns
+arm9 02029EF4 frexp                                # [A] pokediamond MSL_DPMath_s_frexp.s, 47 insns
+arm9 02029FB0 ldexp                                # [A] pokediamond MSL_DPMath_s_ldexp.s, 147 insns
+arm9 0202A208 __must_round                         # [A] pokediamond MSL_fp_ansi.s, 27 insns
+arm9 0202A274 __dorounddecup                       # [A] pokediamond MSL_fp_ansi.s, 20 insns
+arm9 0202A2C4 __rounddec                           # [A] pokediamond MSL_fp_ansi.s, 16 insns
+arm9 0202A304 __ull2dec                            # [A] pokediamond MSL_fp_ansi.s, 51 insns
+arm9 0202A3D0 __timesdec                           # [A] pokediamond MSL_fp_ansi.s, 97 insns
+arm9 0202A554 __str2dec                            # [A] pokediamond MSL_fp_ansi.s, 39 insns
+arm9 0202A5F0 __two_exp                            # [A] pokediamond MSL_fp_ansi.s, 225 insns
+arm9 0202A974 __equals_dec                         # [A] pokediamond MSL_fp_ansi.s, 56 insns
+arm9 0202AA54 __less_dec                           # [A] pokediamond MSL_fp_ansi.s, 56 insns
+arm9 0202AB34 __minus_dec                          # [A] pokediamond MSL_fp_ansi.s, 169 insns
+arm9 0202ADD8 __num2dec_internal                   # [A] pokediamond MSL_fp_ansi.s, 96 insns
+arm9 0202AF58 __num2dec                            # [A] pokediamond MSL_fp_ansi.s, 42 insns
+arm9 0202B000 __dec2num                            # [A] pokediamond MSL_fp_ansi.s, 393 insns
+arm9 0202B624 __msl_generic_count_bits64           # [A] pokediamond MSL_math.s, 37 insns
+arm9 0202B6B8 __signbitd                           # [A] pokediamond MSL_math.s, 5 insns
+arm9 0202B6CC __fpclassifyd                        # [A] pokediamond MSL_math.s, 28 insns
+arm9 0202B73C scalbn                               # [A] pokediamond MSL_math.s, 11 insns
+arm9 0202B768 stricmp                              # [A] pokediamond MSL_string_extras.s, 26 insns
+arm9 0202B7DC _dadd                                # [A] pokediamond RUNTIME_d_add.s, 198 insns
+arm9 0202BBF8 _dfix                                # [A] pokediamond RUNTIME_d_dtoi.s, 19 insns
+arm9 0202BCD0 _dflt                                # [A] pokediamond RUNTIME_d_itod.s, 16 insns
+arm9 0202BD10 _dfltu                               # [A] pokediamond RUNTIME_d_itod.s, 15 insns
+arm9 0202C264 _dsub                                # [A] pokediamond RUNTIME_d_sub.s, 237 insns
+arm9 0202C618 _fadd                                # [A] pokediamond RUNTIME_f_add.s, 137 insns
+arm9 0202CB88 _fls                                 # [A] pokediamond RUNTIME_f_cmp.s, 23 insns
+arm9 0202CBF0 _fdiv                                # [A] pokediamond RUNTIME_f_div.s, 238 insns
+arm9 0202D060 _fflt                                # [A] pokediamond RUNTIME_f_itof.s, 18 insns
+arm9 0202D0A8 _fmul                                # [A] pokediamond RUNTIME_f_mul.s, 120 insns
+arm9 0202D294 _fsub                                # [A] pokediamond RUNTIME_f_sub.s, 158 insns
+arm9 0202DB3C _ddiv                                # [A] pokediamond RUNTIME_d_div.s, 337 insns
+arm9 0202E084 sys_writec                           # [A] pokediamond RUNTIME_ARM_semihosted_console_io.s, 5 insns
+arm9 0202E098 sys_readc                            # [A] pokediamond RUNTIME_ARM_semihosted_console_io.s, 5 insns
+arm9 0202E0AC sys_exit                             # [A] pokediamond RUNTIME_ARM_semihosted_console_io.s, 4 insns
+arm9 0202E0BC __read_console                       # [A] pokediamond RUNTIME_ARM_semihosted_console_io.s, 20 insns
+arm9 0202E10C __write_console                      # [A] pokediamond RUNTIME_ARM_semihosted_console_io.s, 13 insns
+arm9 0202F5A4 __call_static_initializers           # [A] pokediamond RUNTIME_CPLUS_StaticInitializers.s, 11 insns
+arm9 0202F5D0 __destroy_global_chain               # [A] pokediamond RUNTIME_CPLUS_StaticInitializers.s, 17 insns
+arm9 0205BD84 NNS_FndInitList                      # [A] pokediamond NNS_FND_list.s, 6 insns
+arm9 0205BD9C SetFirstObject                       # [A] pokediamond NNS_FND_list.s, 11 insns
+arm9 0205BF30 NNS_FndGetNextListObject             # [A] pokediamond NNS_FND_list.s, 6 insns
+arm9 0205BF48 NNS_FndGetPrevListObject             # [A] pokediamond NNS_FND_list.s, 5 insns
+arm9 0205BFA4 FindContainHeap                      # [A] pokediamond NNS_FND_heapcommon.s, 26 insns
+arm9 0205C00C FindListContainHeap                  # [A] pokediamond NNS_FND_heapcommon.s, 10 insns
+arm9 0205C0B0 NNSi_FndFinalizeHeap                 # [A] pokediamond NNS_FND_heapcommon.s, 6 insns
+arm9 0205C7D0 NNS_FndGetTotalFreeSizeForExpHeap    # [A] pokediamond NNS_FND_expheap_s.s, 10 insns
+arm9 0205CD58 NNS_G2dFontInitUTF16                 # [A] pokediamond NNS_G2D_g2d_font.s, 16 insns
+arm9 0205D0F8 OBJSizeToShape                       # [A] pokediamond NNS_G2D_g2d_charcanvas.s, 7 insns
+arm9 0205DC0C InitCharCanvas                       # [A] pokediamond NNS_G2D_g2d_charcanvas.s, 14 insns
+arm9 0205DD08 NNS_G2dCharCanvasInitForBG           # [A] pokediamond NNS_G2D_g2d_charcanvas.s, 17 insns
+arm9 0205E7E8 NNS_G3dAnmObjCalcSizeRequired        # [A] pokediamond NNS_G3D_kernel.s, 20 insns
+arm9 0205EB90 NNS_G3dTexGetRequiredSize            # [A] pokediamond NNS_G3D_kernel.s, 3 insns
+arm9 0205EB9C NNS_G3dTex4x4GetRequiredSize         # [A] pokediamond NNS_G3D_kernel.s, 3 insns
+arm9 0205EBA8 NNS_G3dTexSetTexKey                  # [A] pokediamond NNS_G3D_kernel.s, 5 insns
+arm9 0205EC74 NNS_G3dTexReleaseTexKey              # [A] pokediamond NNS_G3D_kernel.s, 14 insns
+arm9 0205ECAC NNS_G3dPlttGetRequiredSize           # [A] pokediamond NNS_G3D_kernel.s, 3 insns
+arm9 0205ED10 NNS_G3dPlttReleasePlttKey            # [A] pokediamond NNS_G3D_kernel.s, 8 insns
+arm9 0205F674 blendScaleVec_                       # [A] pokediamond NNS_G3D_anm.s, 28 insns
+arm9 0205FC68 NNS_G3dDraw                          # [A] pokediamond NNS_G3D_sbc.s, 55 insns
+arm9 0205FD44 NNSi_G3dFuncSbc_NOP                  # [A] pokediamond NNS_G3D_sbc.s, 10 insns
+arm9 0205FD6C NNSi_G3dFuncSbc_RET                  # [A] pokediamond NNS_G3D_sbc.s, 10 insns
+arm9 020625F8 NNS_G3dAllocAnmObj                   # [A] pokediamond NNS_G3D_mem.s, 9 insns
+arm9 020626CC NNS_G3dMdlSetMdlAmb                  # [A] pokediamond NNS_G3D_model.s, 17 insns
+arm9 02062710 NNS_G3dMdlSetMdlEmi                  # [A] pokediamond NNS_G3D_model.s, 17 insns
+arm9 02062C3C NNS_G3dGetMdlSet                     # [A] pokediamond NNS_G3D_res_struct_acce.s, 4 insns
+arm9 02062C4C NNS_G3dGetTex                        # [A] pokediamond NNS_G3D_res_struct_acce.s, 16 insns
+arm9 02062C8C NNS_G3dGetAnmByIdx                   # [A] pokediamond NNS_G3D_res_struct_acce.s, 14 insns
+arm9 02062CC4 NNSi_G3dGetTexPatAnmTexNameByIdx     # [A] pokediamond NNS_G3D_res_struct_acce.s, 4 insns
+arm9 02062CD4 NNSi_G3dGetTexPatAnmPlttNameByIdx    # [A] pokediamond NNS_G3D_res_struct_acce.s, 4 insns
+arm9 02062D58 NNSi_G3dGetTexPatAnmDataByIdx        # [A] pokediamond NNS_G3D_res_struct_acce.s, 7 insns
+arm9 02064C98 NNSi_G3dAnmObjInitNsBva              # [A] pokediamond NNS_G3D_nsbva.s, 19 insns
+arm9 0206522C NNS_G3D_maya_texmtxCalc_flagRS_      # [A] pokediamond NNS_G3D_maya.s, 18 insns
+arm9 02065CE0 NNS_G3D_3dsmax_texmtxCalc_flagRS_    # [A] pokediamond NNS_G3D_3dsmax.s, 18 insns
+arm9 02066A24 NNS_GfdInitFrmPlttVramManager        # [A] pokediamond NNS_GFD_gfd_frameplttvr.s, 19 insns
+arm9 02066BB4 NNS_GfdGetFrmPlttVramState           # [A] pokediamond NNS_GFD_gfd_frameplttvr.s, 7 insns
+arm9 02066BD0 NNS_GfdSetFrmPlttVramState           # [A] pokediamond NNS_GFD_gfd_frameplttvr.s, 7 insns
+arm9 02084D94 DWC_Init                             # [A] pokediamond DWC_init.s, 25 insns
+arm9 02084EA8 DWC_IsEqualFriendData                # [A] pokediamond DWC_account.s, 64 insns
+arm9 02084FA8 DWC_LoginIdToUserName                # [A] pokediamond DWC_account.s, 6 insns
+arm9 02084FC0 DWC_SetGsProfileId                   # [A] pokediamond DWC_account.s, 15 insns
+arm9 02084FFC DWC_CreateExchangeToken              # [A] pokediamond DWC_account.s, 24 insns
+arm9 0208505C DWC_CreateFriendKeyToken             # [A] pokediamond DWC_account.s, 15 insns
+arm9 02085098 DWC_CreateFriendKey                  # [A] pokediamond DWC_account.s, 14 insns
+arm9 020850D0 DWC_GetGsProfileId                   # [A] pokediamond DWC_account.s, 33 insns
+arm9 02085154 DWC_GetFriendKey                     # [A] pokediamond DWC_account.s, 10 insns
+arm9 0208517C DWCi_Acc_ClearDirty                  # [A] pokediamond DWC_account.s, 17 insns
+arm9 020851CC DWCi_Acc_IsDirty                     # [A] pokediamond DWC_account.s, 6 insns
+arm9 020851F0 DWCi_Acc_SetLoginIdToUserData        # [A] pokediamond DWC_account.s, 22 insns
+arm9 02085248 DWC_CheckValidConsole                # [A] pokediamond DWC_account.s, 26 insns
+arm9 020852B0 DWC_CheckHasProfile                  # [A] pokediamond DWC_account.s, 12 insns
+arm9 020852E0 DWC_CheckUserData                    # [A] pokediamond DWC_account.s, 17 insns
+arm9 0208533C DWC_IsValidFriendData                # [A] pokediamond DWC_account.s, 8 insns
+arm9 0208535C DWCi_Acc_IsAuthentic                 # [A] pokediamond DWC_account.s, 4 insns
+arm9 0208536C DWCi_Acc_IsValidLoginId              # [A] pokediamond DWC_account.s, 8 insns
+arm9 0208538C DWCi_Acc_CheckConsoleUserId          # [A] pokediamond DWC_account.s, 28 insns
+arm9 020853FC DWCi_Acc_CreateTempLoginId           # [A] pokediamond DWC_account.s, 49 insns
+arm9 020854C0 DWCi_Acc_CreateUserData              # [A] pokediamond DWC_account.s, 34 insns
+arm9 02085548 DWCi_Acc_LoginIdToUserName           # [A] pokediamond DWC_account.s, 36 insns
+arm9 020855D8 DWCi_Acc_U64ToString32               # [A] pokediamond DWC_account.s, 31 insns
+arm9 0208567C DWC_Acc_FriendKeyToGsProfileId       # [A] pokediamond DWC_account.s, 8 insns
+arm9 0208569C DWC_Acc_CheckFriendKey               # [A] pokediamond DWC_account.s, 28 insns
+arm9 0208570C DWC_CheckFriendKey                   # [A] pokediamond DWC_account.s, 7 insns
+arm9 02085728 DWC_Acc_CreateFriendKey              # [A] pokediamond DWC_account.s, 17 insns
+arm9 0208576C DWCi_SetBuddyFriendData              # [A] pokediamond DWC_account.s, 11 insns
+arm9 02085798 DWCi_Acc_SetFlag_DataType            # [A] pokediamond DWC_account.s, 11 insns
+arm9 020857C4 DWCi_Acc_SetFlags                    # [A] pokediamond DWC_account.s, 6 insns
+arm9 020857E8 DWC_IsBuddyFriendData                # [A] pokediamond DWC_account.s, 14 insns
+arm9 02085820 DWCi_Acc_GetFlag_DataType            # [A] pokediamond DWC_account.s, 6 insns
+arm9 02085838 DWCi_Acc_GetFlags                    # [A] pokediamond DWC_account.s, 5 insns
+arm9 02085868 DWCi_Acc_SetUserId                   # [A] pokediamond DWC_account.s, 13 insns
+arm9 020858C0 DWCi_Acc_GetUserId                   # [A] pokediamond DWC_account.s, 8 insns
+arm9 020858E0 DWCi_Acc_SetMaskBits                 # [A] pokediamond DWC_account.s, 11 insns
+arm9 020965EC NNSi_G2dGetCellTransferState         # [A] pokediamond NNS_G2D_g2d_celltransfe.s, 6 insns
+arm9 02096DF8 DWCi_BACKUPlConvWifiInfo             # [A] pokediamond DWC_backup.s, 48 insns
+arm9 02096EB8 Callback_NVRAM                       # [A] pokediamond DWC_backup.s, 14 insns
+arm9 02096F5C verify                               # [A] pokediamond DWC_backup.s, 19 insns
+arm9 020975A8 DWC_BACKUPlCheckAddress              # [A] pokediamond DWC_backup.s, 11 insns
+arm9 020975D4 DWC_BACKUPlCheckIp                   # [A] pokediamond DWC_backup.s, 31 insns
+arm9 02097650 DWC_BACKUPlCheckSsid                 # [A] pokediamond DWC_backup.s, 10 insns
+arm9 02097678 DWCi_BACKUPlConvMaskAddr             # [A] pokediamond DWC_backup.s, 12 insns
+arm9 020976A8 DWCi_BACKUPlConvMaskCidr             # [A] pokediamond DWC_backup.s, 17 insns
+arm9 020976EC DWCi_BACKUPlSetWiFi                  # [A] pokediamond DWC_backup.s, 6 insns
+arm9 02097704 DWCi_BACKUPlWriteAll                 # [A] pokediamond DWC_backup.s, 40 insns
+arm9 020977A4 DWCi_BACKUPlWritePage                # [A] pokediamond DWC_backup.s, 35 insns
+arm9 02097830 DWCi_BACKUPlRead                     # [A] pokediamond DWC_backup.s, 13 insns
+arm9 02097864 DWCi_BACKUPlInit                     # [A] pokediamond DWC_backup.s, 17 insns
+arm9 020978A8 DWCi_BM_SetWiFiInfo                  # [A] pokediamond DWC_backup.s, 58 insns
+arm9 02097990 DWCi_BM_GetWiFiInfo                  # [A] pokediamond DWC_backup.s, 56 insns
+arm9 02097A70 DWCi_BM_GetApInfo                    # [A] pokediamond DWC_backup.s, 13 insns
+arm9 02097AA4 initPage                             # [A] pokediamond DWC_bm_init.s, 13 insns
+arm9 02097AD8 init                                 # [A] pokediamond DWC_bm_init.s, 32 insns
+arm9 02097B58 checkAp                              # [A] pokediamond DWC_bm_init.s, 64 insns
+arm9 02097C58 DWC_BM_Init                          # [A] pokediamond DWC_bm_init.s, 206 insns
+arm9 02097F90 DWC_Auth_CheckWiFiIDNeedCreate       # [A] pokediamond DWC_util_wifiidtool.s, 20 insns
+arm9 02097FE0 DWC_Auth_GetId                       # [A] pokediamond DWC_util_wifiidtool.s, 22 insns
+arm9 02098228 DWCi_AUTH_MakeWiFiID                 # [A] pokediamond DWC_util_wifiidtool.s, 17 insns
+arm9 0209826C DWCi_AUTH_GetNewWiFiInfo             # [A] pokediamond DWC_util_wifiidtool.s, 121 insns
+arm9 0209CE48 WcmCountBits                         # [A] pokediamond WCM_system.s, 9 insns
+arm9 0209D1D8 WcmWmcbEndDCF                        # [A] pokediamond WCM_system.s, 86 insns
+arm9 0209D330 WcmWmcbStartDCF                      # [A] pokediamond WCM_system.s, 73 insns
+arm9 0209D454 WcmWmcbDisconnect                    # [A] pokediamond WCM_system.s, 59 insns
+arm9 0209D540 WcmWmcbConnect                       # [A] pokediamond WCM_system.s, 164 insns
+arm9 0209D7D0 WcmWmcbEndScan                       # [A] pokediamond WCM_system.s, 37 insns
+arm9 0209D864 WcmWmcbScanEx                        # [A] pokediamond WCM_system.s, 192 insns
+arm9 0209DB64 WcmWmcbCommon                        # [A] pokediamond WCM_system.s, 195 insns
+arm9 0209DE70 WcmWmcbIndication                    # [A] pokediamond WCM_system.s, 45 insns
+arm9 0209DF24 WcmWmReset                           # [A] pokediamond WCM_system.s, 30 insns
+arm9 0209DFB8 WCMi_ResetKeepAliveAlarm             # [A] pokediamond WCM_system.s, 31 insns
+arm9 0209E034 WcmSetPhase                          # [A] pokediamond WCM_system.s, 42 insns
+arm9 0209E0DC WcmNotifyEx                          # [A] pokediamond WCM_system.s, 23 insns
+arm9 0209E138 WcmNotify                            # [A] pokediamond WCM_system.s, 20 insns
+arm9 0209E188 WcmGetNextScanChannel                # [A] pokediamond WCM_system.s, 41 insns
+arm9 0209E22C WcmInitOption                        # [A] pokediamond WCM_system.s, 8 insns
+arm9 0209E24C WcmEditScanExParam                   # [A] pokediamond WCM_system.s, 110 insns
+arm9 0209E404 WcmConfigure                         # [A] pokediamond WCM_system.s, 76 insns
+arm9 0209E544 WCM_UpdateOption                     # [A] pokediamond WCM_system.s, 44 insns
+arm9 0209E5F4 WCM_GetPhase                         # [A] pokediamond WCM_system.s, 13 insns
+arm9 0209E628 WCM_TerminateAsync                   # [A] pokediamond WCM_system.s, 151 insns
+arm9 0209E884 WCM_DisconnectAsync                  # [A] pokediamond WCM_system.s, 78 insns
+arm9 0209E9BC WCM_ConnectAsync                     # [A] pokediamond WCM_system.s, 152 insns
+arm9 0209EC1C WCM_EndSearchAsync                   # [A] pokediamond WCM_system.s, 46 insns
+arm9 0209ECD4 WCM_BeginSearchAsync                 # [A] pokediamond WCM_system.s, 110 insns
+arm9 0209EE8C WCM_SearchAsync                      # [A] pokediamond WCM_system.s, 14 insns
+arm9 0209EEC4 WCM_CleanupAsync                     # [A] pokediamond WCM_system.s, 67 insns
+arm9 0209EFD0 WCM_StartupAsync                     # [A] pokediamond WCM_system.s, 142 insns
+arm9 0209F208 WCM_Finish                           # [A] pokediamond WCM_system.s, 29 insns
+arm9 0209F27C WCM_Init                             # [A] pokediamond WCM_system.s, 76 insns
+arm9 0209F3AC WcmAppendApList                      # [A] pokediamond WCM_aplist.s, 53 insns
+arm9 0209F480 WcmSearchIndexedApList               # [A] pokediamond WCM_aplist.s, 26 insns
+arm9 0209F4E8 WcmSearchApList                      # [A] pokediamond WCM_aplist.s, 33 insns
+arm9 0209F56C WcmGetLastApList                     # [A] pokediamond WCM_aplist.s, 17 insns
+arm9 0209F5B0 WcmAllocApList                       # [A] pokediamond WCM_aplist.s, 57 insns
+arm9 0209F694 WCMi_EntryApList                     # [A] pokediamond WCM_aplist.s, 48 insns
+arm9 0209F754 WCM_PointApList                      # [A] pokediamond WCM_aplist.s, 30 insns
+arm9 0209F7CC WCM_LockApList                       # [A] pokediamond WCM_aplist.s, 39 insns
+arm9 0209F868 WCM_CountApList                      # [A] pokediamond WCM_aplist.s, 27 insns
+arm9 0209F8D4 WCM_ClearApList                      # [A] pokediamond WCM_aplist.s, 23 insns
+arm9 0209F930 WcmCpsifUnlockMutexInIRQ             # [A] pokediamond WCM_cpsif.s, 23 insns
+arm9 0209F98C WcmCpsifTryLockMutexInIRQ            # [A] pokediamond WCM_cpsif.s, 19 insns
+arm9 0209F9EC WcmCpsifWmCallback                   # [A] pokediamond WCM_cpsif.s, 21 insns
+arm9 0209FA40 WCM_SendDCFData                      # [A] pokediamond WCM_cpsif.s, 94 insns
+arm9 0209FBB8 WCM_SetRecvDCFCallback               # [A] pokediamond WCM_cpsif.s, 9 insns
+arm9 0209FBDC WCM_GetApEssid                       # [A] pokediamond WCM_cpsif.s, 28 insns
+arm9 0209FC4C WCM_GetApMacAddress                  # [A] pokediamond WCM_cpsif.s, 22 insns
+arm9 0209FCA4 WCMi_CpsifSendNullPacket             # [A] pokediamond WCM_cpsif.s, 35 insns
+arm9 0209FD30 WCMi_CpsifRecvCallback               # [A] pokediamond WCM_cpsif.s, 18 insns
+arm9 0209FD78 WCMi_InitCpsif                       # [A] pokediamond WCM_cpsif.s, 21 insns
+arm9 0209FDCC WCMi_ShelterRssi                     # [A] pokediamond WCM_util.s, 32 insns
+arm9 0209FE4C WcmGetLinkLevel                      # [A] pokediamond WCM_util.s, 16 insns
+arm9 0209FE8C WCMi_GetRssiAverage                  # [A] pokediamond WCM_util.s, 38 insns
+arm9 0209FF24 WCM_GetLinkLevel                     # [A] pokediamond WCM_util.s, 20 insns
+arm9 0209FF74 WCM_CompareBssID                     # [A] pokediamond WCM_util.s, 11 insns
+arm9 0209FFA0 CPS_Resolve                          # [A] pokediamond CPS_network.s, 82 insns
+arm9 020A00E8 resolve_sub                          # [A] pokediamond CPS_network.s, 27 insns
+arm9 020A0154 rawip                                # [A] pokediamond CPS_network.s, 44 insns
+arm9 020A0204 strtol10                             # [A] pokediamond CPS_network.s, 13 insns
+arm9 020A0238 resolve_common                       # [A] pokediamond CPS_network.s, 174 insns
+arm9 020A04F0 dns_skipname                         # [A] pokediamond CPS_network.s, 12 insns
+arm9 020A0520 dhcp_release_server                  # [A] pokediamond CPS_network.s, 28 insns
+arm9 020A0590 dhcp_request_server                  # [A] pokediamond CPS_network.s, 74 insns
+arm9 020A06B8 dhcp_discover_server                 # [A] pokediamond CPS_network.s, 25 insns
+arm9 020A071C dhcp_analyze_response                # [A] pokediamond CPS_network.s, 240 insns
+arm9 020A0ADC dhcp_send_request                    # [A] pokediamond CPS_network.s, 71 insns
+arm9 020A0BF8 dhcp_send_discover                   # [A] pokediamond CPS_network.s, 50 insns
+arm9 020A0CC0 pad_mem                              # [A] pokediamond CPS_network.s, 16 insns
+arm9 020A0D00 dhcp_setcommon                       # [A] pokediamond CPS_network.s, 104 insns
+arm9 020A130C set_fixed_ip                         # [A] pokediamond CPS_network.s, 53 insns
+arm9 020A13E0 CPS_SocGetChar                       # [A] pokediamond CPS_network.s, 20 insns
+arm9 020A1430 CPS_SocGetLength                     # [A] pokediamond CPS_network.s, 37 insns
+arm9 020A14C4 CPS_SocWrite                         # [A] pokediamond CPS_network.s, 46 insns
+arm9 020A157C CPSi_SocWrite2                       # [A] pokediamond CPS_network.s, 59 insns
+arm9 020A1668 CPSi_TcpWrite2Raw                    # [A] pokediamond CPS_network.s, 135 insns
+arm9 020A1884 tcp_write_do2                        # [A] pokediamond CPS_network.s, 23 insns
+arm9 020A18E0 tcp_write_do                         # [A] pokediamond CPS_network.s, 56 insns
+arm9 020A19C0 CPS_SocConsume                       # [A] pokediamond CPS_network.s, 21 insns
+arm9 020A1A14 CPSi_SocConsumeRaw                   # [A] pokediamond CPS_network.s, 46 insns
+arm9 020A1ACC CPS_SocRead                          # [A] pokediamond CPS_network.s, 34 insns
+arm9 020A1B54 CPSi_TcpReadRaw                      # [A] pokediamond CPS_network.s, 35 insns
+arm9 020A1BE0 udp_read_raw                         # [A] pokediamond CPS_network.s, 24 insns
+arm9 020A1C40 CPS_TcpClose                         # [A] pokediamond CPS_network.s, 37 insns
+arm9 020A1CD4 CPS_TcpShutdown                      # [A] pokediamond CPS_network.s, 17 insns
+arm9 020A1D18 CPSi_TcpShutdownRaw                  # [A] pokediamond CPS_network.s, 23 insns
+arm9 020A1D74 CPS_SocWho                           # [A] pokediamond CPS_network.s, 21 insns
+arm9 020A1DC8 CPS_TcpConnect                       # [A] pokediamond CPS_network.s, 23 insns
+arm9 020A1E24 CPSi_TcpConnectRaw                   # [A] pokediamond CPS_network.s, 49 insns
+arm9 020A1EE8 CPS_TcpListen                        # [A] pokediamond CPS_network.s, 21 insns
+arm9 020A1F3C CPS_SetUdpCallback                   # [A] pokediamond CPS_network.s, 7 insns
+arm9 020A1F58 CPSi_TcpListenRaw                    # [A] pokediamond CPS_network.s, 18 insns
+arm9 020A1FA0 CPS_SocDup                           # [A] pokediamond CPS_network.s, 6 insns
+arm9 020A1FB8 CPS_SocRelease                       # [A] pokediamond CPS_network.s, 8 insns
+arm9 020A1FD8 CPS_SocUse                           # [A] pokediamond CPS_network.s, 13 insns
+arm9 020A200C CPS_SocPingMode                      # [A] pokediamond CPS_network.s, 28 insns
+arm9 020A207C CPS_SocDatagramMode                  # [A] pokediamond CPS_network.s, 10 insns
+arm9 020A20A4 CPS_SocUnRegister                    # [A] pokediamond CPS_network.s, 6 insns
+arm9 020A20BC CPS_SocRegister                      # [A] pokediamond CPS_network.s, 5 insns
+arm9 020A20D0 get_seqno                            # [A] pokediamond CPS_network.s, 20 insns
+arm9 020A2120 CPS_SocGetEport                      # [A] pokediamond CPS_network.s, 44 insns
+arm9 020A21D0 tcpip                                # [A] pokediamond CPS_network.s, 29 insns
+arm9 020A2244 dispatch_ip                          # [A] pokediamond CPS_network.s, 127 insns
+arm9 020A2440 check_frag                           # [A] pokediamond CPS_network.s, 196 insns
+arm9 020A2750 dispatch_udp                         # [A] pokediamond CPS_network.s, 135 insns
+arm9 020A296C dispatch_tcp                         # [A] pokediamond CPS_network.s, 85 insns
+arm9 020A2AC0 dt_rst                               # [A] pokediamond CPS_network.s, 18 insns
+arm9 020A2B08 dt_fin                               # [A] pokediamond CPS_network.s, 64 insns
+arm9 020A2C08 dt_ack                               # [A] pokediamond CPS_network.s, 202 insns
+arm9 020A2F30 dt_synack                            # [A] pokediamond CPS_network.s, 69 insns
+arm9 020A3044 dt_syn                               # [A] pokediamond CPS_network.s, 65 insns
+arm9 020A3148 find_specific_socket                 # [A] pokediamond CPS_network.s, 36 insns
+arm9 020A32C8 tcp_send_rst                         # [A] pokediamond CPS_network.s, 79 insns
+arm9 020A342C tcp_send_handshake                   # [A] pokediamond CPS_network.s, 31 insns
+arm9 020A34A8 no_need_inq                          # [A] pokediamond CPS_network.s, 12 insns
+arm9 020A34D8 parse_mss                            # [A] pokediamond CPS_network.s, 33 insns
+arm9 020A355C find_socket                          # [A] pokediamond CPS_network.s, 31 insns
+arm9 020A35D8 check_socket                         # [A] pokediamond CPS_network.s, 47 insns
+arm9 020A3694 check_listener                       # [A] pokediamond CPS_network.s, 56 insns
+arm9 020A3774 dispatch_icmp                        # [A] pokediamond CPS_network.s, 63 insns
+arm9 020A3870 valid_IP                             # [A] pokediamond CPS_network.s, 12 insns
+arm9 020A38A0 process_icmp_reply                   # [A] pokediamond CPS_network.s, 70 insns
+arm9 020A39B8 reply_icmp                           # [A] pokediamond CPS_network.s, 60 insns
+arm9 020A3AA8 dispatch_arp                         # [A] pokediamond CPS_network.s, 110 insns
+arm9 020A3C60 reply_arp                            # [A] pokediamond CPS_network.s, 43 insns
+arm9 020A3D0C send_tcp                             # [A] pokediamond CPS_network.s, 162 insns
+arm9 020A3F94 send_udp                             # [A] pokediamond CPS_network.s, 80 insns
+arm9 020A40D4 send_ping                            # [A] pokediamond CPS_network.s, 47 insns
+arm9 020A4190 send_ip                              # [A] pokediamond CPS_network.s, 135 insns
+arm9 020A43AC send_ip_frag                         # [A] pokediamond CPS_network.s, 78 insns
+arm9 020A44E4 send_ether                           # [A] pokediamond CPS_network.s, 55 insns
+arm9 020A4740 arprequest                           # [A] pokediamond CPS_network.s, 35 insns
+arm9 020A47CC send_arprequest                      # [A] pokediamond CPS_network.s, 64 insns
+arm9 020A48CC inq_arpcache                         # [A] pokediamond CPS_network.s, 57 insns
+arm9 020A49B0 throw_packet                         # [A] pokediamond CPS_network.s, 24 insns
+arm9 020A4A10 receive_packet                       # [A] pokediamond CPS_network.s, 56 insns
+arm9 020A4AF0 CPSi_RecvCallbackFunc                # [A] pokediamond CPS_network.s, 25 insns
+arm9 020A4B54 put_in_buffer                        # [A] pokediamond CPS_network.s, 156 insns
+arm9 020A4DC4 send_packet                          # [A] pokediamond CPS_network.s, 28 insns
+arm9 020A4E34 maccmp                               # [A] pokediamond CPS_network.s, 11 insns
+arm9 020A4E60 ip_isme                              # [A] pokediamond CPS_network.s, 34 insns
+arm9 020A4EE8 is_multicast                         # [A] pokediamond CPS_network.s, 5 insns
+arm9 020A4EFC is_broadcast                         # [A] pokediamond CPS_network.s, 18 insns
+arm9 020A4F44 get_targetip                         # [A] pokediamond CPS_network.s, 10 insns
+arm9 020A4F6C ip_islocal                           # [A] pokediamond CPS_network.s, 20 insns
+arm9 020A4FBC check_tcpudpsum                      # [A] pokediamond CPS_network.s, 23 insns
+arm9 020A5018 calc_checksum                        # [A] pokediamond CPS_network.s, 10 insns
+arm9 020A5040 invert_checksum                      # [A] pokediamond CPS_network.s, 7 insns
+arm9 020A505C calc_checksum_do                     # [A] pokediamond CPS_network.s, 48 insns
+arm9 020A511C CPS_SetThreadPriority                # [A] pokediamond CPS_network.s, 15 insns
+arm9 020A5158 CPS_Cleanup                          # [A] pokediamond CPS_network.s, 24 insns
+arm9 020A51C8 CPS_CalmDown                         # [A] pokediamond CPS_network.s, 24 insns
+arm9 020A5228 CPS_Startup                          # [A] pokediamond CPS_network.s, 175 insns
+arm9 020A552C reset_network_vars                   # [A] pokediamond CPS_network.s, 82 insns
+arm9 020A5674 SOCL_LinkIsOn                        # [A] pokediamond SOC_socl_startup.s, 9 insns
+arm9 020A5698 SOCLi_DhcpTimeout                    # [A] pokediamond SOC_socl_startup.s, 6 insns
+arm9 020A56B0 SOCLi_SetMyIP                        # [A] pokediamond SOC_socl_startup.s, 31 insns
+arm9 020A572C SOCLi_StartupCPS                     # [A] pokediamond SOC_socl_startup.s, 97 insns
+arm9 020A58B0 SOCLi_StartupSOCL                    # [A] pokediamond SOC_socl_startup.s, 17 insns
+arm9 020A58F4 SOCL_Startup                         # [A] pokediamond SOC_socl_startup.s, 17 insns
+arm9 020A5938 SOCLi_CommandPacketHandler           # [A] pokediamond SOC_socl_command.s, 45 insns
+arm9 020A5A08 SOCLi_ExecCommandPacketInSendPipe    # [A] pokediamond SOC_socl_command.s, 4 insns
+arm9 020A5A18 SOCLi_ExecCommandPacketInRecvPipe    # [A] pokediamond SOC_socl_command.s, 4 insns
+arm9 020A5A28 SOCLi_ExecCommandPacket              # [A] pokediamond SOC_socl_command.s, 29 insns
+arm9 020A5AB8 SOCLi_SendCommandPacket              # [A] pokediamond SOC_socl_command.s, 22 insns
+arm9 020A5B10 SOCLi_GetCtrlPipe                    # [A] pokediamond SOC_socl_command.s, 5 insns
+arm9 020A5B24 SOCLi_FreeCommandPacket              # [A] pokediamond SOC_socl_command.s, 13 insns
+arm9 020A5B58 SOCLi_CreateCommandPacket            # [A] pokediamond SOC_socl_command.s, 18 insns
+arm9 020A5BA0 SOCLi_AllocCommandPacket             # [A] pokediamond SOC_socl_command.s, 13 insns
+arm9 020A5BD4 SOCLi_CleanupCommandPacketQueue      # [A] pokediamond SOC_socl_command.s, 25 insns
+arm9 020A5C38 SOCLi_StartupCommandPacketQueue      # [A] pokediamond SOC_socl_command.s, 39 insns
+arm9 020A5CD4 SOCLi_InitCommandPipe                # [A] pokediamond SOC_socl_create.s, 30 insns
+arm9 020A5D4C SOCLi_InitSocketBuffer               # [A] pokediamond SOC_socl_create.s, 11 insns
+arm9 020A5D78 SOCLi_InitSocket                     # [A] pokediamond SOC_socl_create.s, 67 insns
+arm9 020A5E84 SOCLi_GetSizeCommandPipe             # [A] pokediamond SOC_socl_create.s, 13 insns
+arm9 020A5EB8 SOCLi_GetSizeSocket                  # [A] pokediamond SOC_socl_create.s, 35 insns
+arm9 020A5F44 SOCLi_StartupSocket                  # [A] pokediamond SOC_socl_create.s, 29 insns
+arm9 020A5FB8 SOCLi_CreateSocketCallBack           # [A] pokediamond SOC_socl_create.s, 30 insns
+arm9 020A6030 SOCL_CreateSocket                    # [A] pokediamond SOC_socl_create.s, 17 insns
+arm9 020A6074 SOCLi_ListenAcceptCallBack           # [A] pokediamond SOC_socl_create.s, 31 insns
+arm9 020A60F0 SOCL_ListenAccept                    # [A] pokediamond SOC_socl_create.s, 60 insns
+arm9 020A61E0 SOCL_Accept                          # [A] pokediamond SOC_socl_create.s, 67 insns
+arm9 020A62EC SOCL_Listen                          # [A] pokediamond SOC_socl_create.s, 38 insns
+arm9 020A6384 SOCLi_BindCallBack                   # [A] pokediamond SOC_socl_bind.s, 35 insns
+arm9 020A6410 SOCLi_ExecBindCommand                # [A] pokediamond SOC_socl_bind.s, 24 insns
+arm9 020A6470 SOCL_Connect                         # [A] pokediamond SOC_socl_bind.s, 65 insns
+arm9 020A6574 SOCL_Bind                            # [A] pokediamond SOC_socl_bind.s, 39 insns
+arm9 020A6610 SOCLi_UdpRecvCallback                # [A] pokediamond SOC_socl_read.s, 72 insns
+arm9 020A6730 SOCLi_ReadUdpBuffer                  # [A] pokediamond SOC_socl_read.s, 84 insns
+arm9 020A6880 SOCLi_ConsumeCPSBuffer               # [A] pokediamond SOC_socl_read.s, 16 insns
+arm9 020A68D0 SOCLi_ConsumeBuffer                  # [A] pokediamond SOC_socl_read.s, 22 insns
+arm9 020A6928 SOCLi_ReadCallBack                   # [A] pokediamond SOC_socl_read.s, 85 insns
+arm9 020A6A7C SOCLi_ExecReadCommand                # [A] pokediamond SOC_socl_read.s, 22 insns
+arm9 020A6AD4 SOCLi_ReadCPSBuffer                  # [A] pokediamond SOC_socl_read.s, 36 insns
+arm9 020A6B64 SOCLi_CopyCPSBuffer                  # [A] pokediamond SOC_socl_read.s, 68 insns
+arm9 020A6C74 SOCLi_ReadBuffer                     # [A] pokediamond SOC_socl_read.s, 38 insns
+arm9 020A6D0C SOCLi_ReadAndConsumeBuffer           # [A] pokediamond SOC_socl_read.s, 42 insns
+arm9 020A6F24 SOCLi_MemCpy                         # [A] pokediamond SOC_socl_read.s, 41 insns
+arm9 020A6FC8 SOCLi_GetOptimumSendBufLen           # [A] pokediamond SOC_socl_read.s, 47 insns
+arm9 020A7084 SOCLi_WriteCallBack                  # [A] pokediamond SOC_socl_read.s, 80 insns
+arm9 020A71C4 SOCLi_ExecWriteCommand               # [A] pokediamond SOC_socl_read.s, 103 insns
+arm9 020A7360 SOCLi_GetWriteBufferFreeSize         # [A] pokediamond SOC_socl_read.s, 9 insns
+arm9 020A7384 SOCLi_AllocWriteBuffer               # [A] pokediamond SOC_socl_read.s, 37 insns
+arm9 020A7418 SOCLi_WriteBuffer                    # [A] pokediamond SOC_socl_read.s, 70 insns
+arm9 020A7530 SOCL_WriteTo                         # [A] pokediamond SOC_socl_read.s, 75 insns
+arm9 020A765C SOCLi_ShutdownCallBack               # [A] pokediamond SOC_socl_shutdown.s, 16 insns
+arm9 020A769C SOCL_Shutdown                        # [A] pokediamond SOC_socl_shutdown.s, 57 insns
+arm9 020A7780 SOCLi_TrashSocket                    # [A] pokediamond SOC_socl_close.s, 18 insns
+arm9 020A77C8 SOCLi_FreeCommandPipe                # [A] pokediamond SOC_socl_close.s, 44 insns
+arm9 020A7878 SOCLi_CleanupSocket                  # [A] pokediamond SOC_socl_close.s, 67 insns
+arm9 020A7984 SOCLi_CloseCallBack                  # [A] pokediamond SOC_socl_close.s, 42 insns
+arm9 020A7A2C SOCL_Close                           # [A] pokediamond SOC_socl_close.s, 59 insns
+arm9 020A7B18 SOCL_IsClosed                        # [A] pokediamond SOC_socl_close.s, 15 insns
+arm9 020A7B54 SOCL_CalmDown                        # [A] pokediamond SOC_socl_cleanup.s, 32 insns
+arm9 020A7BD4 SOCL_CloseAll                        # [A] pokediamond SOC_socl_cleanup.s, 45 insns
+arm9 020A7C88 SOCL_Cleanup                         # [A] pokediamond SOC_socl_cleanup.s, 44 insns
+arm9 020A7D38 SOCL_GetHostID                       # [A] pokediamond SOC_socl_cleanup.s, 29 insns
+arm9 020A7DAC SOCL_SetResolver                     # [A] pokediamond SOC_socl_cleanup.s, 15 insns
+arm9 020A7DE8 SOCL_InetAtoH                        # [A] pokediamond SOC_socl_cleanup.s, 24 insns
+arm9 020A7E48 SOCL_Resolve                         # [A] pokediamond SOC_socl_cleanup.s, 46 insns
+arm9 020A7F00 SOCLi_GetReadBufferOccpiedSize       # [A] pokediamond SOC_socl_poll.s, 20 insns
+arm9 020A7F50 SOCL_GetStatus                       # [A] pokediamond SOC_socl_poll.s, 55 insns
+arm9 020A8038 SOCL_SocketIsInTrash                 # [A] pokediamond SOC_socl_list.s, 12 insns
+arm9 020A8068 SOCL_SocketIsInvalid                 # [A] pokediamond SOC_socl_list.s, 18 insns
+arm9 020A80C8 SOCLi_SocketGetNextPtr               # [A] pokediamond SOC_socl_list.s, 11 insns
+arm9 020A80F4 SOCLi_SocketUnregisterList           # [A] pokediamond SOC_socl_list.s, 8 insns
+arm9 020A816C SOC_Poll                             # [A] pokediamond SOC_soc.s, 50 insns
+arm9 020A8234 SOC_U32to4U8                         # [A] pokediamond SOC_soc.s, 8 insns
+arm9 020A8254 SOC_InetNtoP                         # [A] pokediamond SOC_soc.s, 36 insns
+arm9 020A82E4 SOC_InetAtoN                         # [A] pokediamond SOC_soc.s, 22 insns
+arm9 020A833C SOC_InetNtoA                         # [A] pokediamond SOC_soc.s, 14 insns
+arm9 020A8380 SOC_Startup                          # [A] pokediamond SOC_soc.s, 97 insns
+arm9 020A8504 FreeFunc_SOCL                        # [A] pokediamond SOC_soc.s, 16 insns
+arm9 020A8544 AllocFunc_SOCL                       # [A] pokediamond SOC_soc.s, 12 insns
+arm9 020A8574 SOC_Fcntl                            # [A] pokediamond SOC_soc.s, 20 insns
+arm9 020A85C4 SOC_Accept                           # [A] pokediamond SOC_soc.s, 33 insns
+arm9 020A8654 SOC_GetResolver                      # [A] pokediamond SOC_soc.s, 30 insns
+arm9 020A86CC SOC_GetHostID                        # [A] pokediamond SOC_soc.s, 17 insns
+arm9 020A8710 SOC_GetSockName                      # [A] pokediamond SOC_soc.s, 39 insns
+arm9 020A87AC SOC_GetHostByAddr                    # [A] pokediamond SOC_soc.s, 51 insns
+arm9 020A8890 SOC_SendTo                           # [A] pokediamond SOC_soc.s, 34 insns
+arm9 020A8940 SOC_RecvFrom                         # [A] pokediamond SOC_soc.s, 39 insns
+arm9 020A8A04 SOC_Connect                          # [A] pokediamond SOC_soc.s, 24 insns
+arm9 020A8A64 SOC_Bind                             # [A] pokediamond SOC_soc.s, 11 insns
+arm9 020A8A90 SOC_Socket                           # [A] pokediamond SOC_soc.s, 16 insns
+arm9 020AC348 CPSi_md5_result                      # [A] pokediamond SSL_md5.s, 29 insns
+arm9 020AC3BC CPSi_md5_calc                        # [A] pokediamond SSL_md5.s, 48 insns
+arm9 020AC47C CPSi_md5_init                        # [A] pokediamond SSL_md5.s, 19 insns
+arm9 020AC94C CPSi_sha1_result_prng                # [A] pokediamond SSL_sha1.s, 15 insns
+arm9 020AC988 CPSi_sha1_result                     # [A] pokediamond SSL_sha1.s, 29 insns
+arm9 020AC9FC CPSi_sha1_calc                       # [A] pokediamond SSL_sha1.s, 48 insns
+arm9 020ACABC CPSi_sha1_init                       # [A] pokediamond SSL_sha1.s, 22 insns
+arm9 020AD2BC CPSi_rc4_crypt                       # [A] pokediamond SSL_rca4.s, 28 insns
+arm9 020AD32C CPSi_rc4_init                        # [A] pokediamond SSL_rca4.s, 32 insns
+arm9 020AD3F8 CPSi_char_from_big                   # [A] pokediamond SSL_biginteger.s, 18 insns
+arm9 020AD440 CPSi_big_from_char                   # [A] pokediamond SSL_biginteger.s, 24 insns
+arm9 020AD4A0 CPSi_big_montpower                   # [A] pokediamond SSL_biginteger.s, 142 insns
+arm9 020AD96C CPSi_big_power                       # [A] pokediamond SSL_biginteger.s, 113 insns
+arm9 020ADB30 CPSi_big_div                         # [A] pokediamond SSL_biginteger.s, 126 insns
+arm9 020ADEF8 CPSi_big_mult                        # [A] pokediamond SSL_biginteger.s, 47 insns
+arm9 020AE0AC CPSi_big_sub                         # [A] pokediamond SSL_biginteger.s, 46 insns
+arm9 020AE164 CPSi_big_negate                      # [A] pokediamond SSL_biginteger.s, 19 insns
+arm9 020AE220 CPSi_big_add                         # [A] pokediamond SSL_biginteger.s, 43 insns
+arm9 020AE2CC CPSi_big_sign                        # [A] pokediamond SSL_biginteger.s, 17 insns

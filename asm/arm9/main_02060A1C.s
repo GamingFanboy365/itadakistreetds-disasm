@@ -132,17 +132,17 @@ func_02060A1C: @ 0x02060A1C
 	ldr r0, data_02060D14
 	mov r2, #8
 	str r3, [r1]
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	bl func_0205F5EC
 	ldr r1, data_02060D04
 	mov r2, #0x30
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	ldr r2, data_02060D18
 	ldr r1, data_02060D04
 	ldr r0, data_02060D1C
 	str r2, [r1]
 	mov r2, #0x3c
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	b .L_02060C78
 .L_02060C24:
 	tst r0, #2
@@ -151,22 +151,22 @@ func_02060A1C: @ 0x02060A1C
 	ldr r0, data_02060D14
 	mov r2, #8
 	str r3, [r1]
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	bl func_0205F518
 	ldr r1, data_02060D04
 	mov r2, #0x30
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	ldr r2, data_02060D18
 	ldr r1, data_02060D04
 	ldr r0, data_02060D1C
 	str r2, [r1]
 	mov r2, #0x3c
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	b .L_02060C78
 .L_02060C6C:
 	ldr r0, data_02060D20
 	mov r2, #0x48
-	bl func_0200A54C
+	bl MIi_CpuSend32
 .L_02060C78:
 	cmp r7, #3
 	movne r0, #0
@@ -388,17 +388,17 @@ func_02060D24: @ 0x02060D24
 	ldr r0, data_0206107C
 	mov r2, #8
 	str r3, [r1]
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	bl func_0205F5EC
 	ldr r1, data_0206106C
 	mov r2, #0x30
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	ldr r2, data_02061080
 	ldr r1, data_0206106C
 	ldr r0, data_02061064
 	str r2, [r1]
 	mov r2, #0x3c
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	b .L_02060FDC
 .L_02060F88:
 	tst r0, #2
@@ -407,22 +407,22 @@ func_02060D24: @ 0x02060D24
 	ldr r0, data_0206107C
 	mov r2, #8
 	str r3, [r1]
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	bl func_0205F518
 	ldr r1, data_0206106C
 	mov r2, #0x30
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	ldr r2, data_02061080
 	ldr r1, data_0206106C
 	ldr r0, data_02061064
 	str r2, [r1]
 	mov r2, #0x3c
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	b .L_02060FDC
 .L_02060FD0:
 	ldr r0, data_02061084
 	mov r2, #0x48
-	bl func_0200A54C
+	bl MIi_CpuSend32
 .L_02060FDC:
 	cmp r8, #3
 	movne r0, #0
@@ -553,7 +553,7 @@ func_02061088: @ 0x02061088
 	ldrb sb, [r6]
 	str sb, [r3]
 	str r2, [r3, #-0x10]
-	bl func_020046E4
+	bl G3_MultMtx43
 .L_02061174:
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
@@ -942,12 +942,12 @@ func_02061088: @ 0x02061088
 	adds r1, r1, r2
 	add r0, sp, #0xe0
 	str r1, [sp, #0x100]
-	bl func_020046C8
+	bl G3_LoadMtx43
 	ldr r1, data_020617D4
 	mov r2, #1
 	add r0, sp, #0xb0
 	str r2, [r1]
-	bl func_020046C8
+	bl G3_LoadMtx43
 	ldr r1, data_020617D4
 	mov r2, #0
 	mov r0, #1
@@ -1575,7 +1575,7 @@ func_02061FC4: @ 0x02061FC4
 	ldr r1, data_0206201C
 	add r0, r0, #4
 	lsl r2, r2, #2
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	ldr r0, data_02062018
 	mov r1, #0
 	ldr r0, [r0]
@@ -1724,7 +1724,7 @@ func_020620F8: @ 0x020620F8
 	mov r0, r5
 	lsl r2, r4, #2
 	str r6, [r1]
-	bl func_0200A54C
+	bl MIi_CpuSend32
 	pop {r4, r5, r6, pc}
 	.global data_020621D4
 data_020621D4: @ 0x020621D4
@@ -1755,7 +1755,7 @@ func_020621DC: @ 0x020621DC
 	bne .L_02062210
 	add r0, sp, #0
 	mov r1, r6
-	bl func_02001C4C
+	bl MTX_Copy44To43_
 .L_0206222C:
 	cmp r5, #0
 	beq .L_02062244
@@ -1834,16 +1834,16 @@ func_02062290: @ 0x02062290
 	mov r0, r4
 	mov sb, fp
 	mov sl, fp
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	movs r6, r0
 	beq .L_02062454
-	bl func_0205EB90
+	bl NNS_G3dTexGetRequiredSize
 	mov r5, r0
 	mov r0, r6
-	bl func_0205EB9C
+	bl NNS_G3dTex4x4GetRequiredSize
 	mov r7, r0
 	mov r0, r6
-	bl func_0205ECAC
+	bl NNS_G3dPlttGetRequiredSize
 	mov r8, r0
 	cmp r5, #0
 	beq .L_02062370
@@ -1910,7 +1910,7 @@ func_02062290: @ 0x02062290
 	mov r0, r6
 	mov r1, r5
 	mov r2, r7
-	bl func_0205EBA8
+	bl NNS_G3dTexSetTexKey
 	mov r0, r6
 	mov r1, r8
 	bl func_0205ECB8
@@ -1926,7 +1926,7 @@ func_02062290: @ 0x02062290
 	cmp r1, r0
 	bne .L_0206247C
 	mov r0, r4
-	bl func_02062C3C
+	bl NNS_G3dGetMdlSet
 	cmp r6, #0
 	beq .L_0206247C
 	mov r1, r6
@@ -2005,26 +2005,26 @@ func_020624B0: @ 0x020624B0
 	add sp, sp, #8
 	pop {r3, r4, r5, pc}
 .L_02062544:
-	bl func_02062C3C
+	bl NNS_G3dGetMdlSet
 	mov r4, r0
 	mov r0, r5
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	cmp r0, #0
 	beq .L_02062564
 	mov r0, r4
 	bl func_0205F1B4
 .L_02062564:
 	mov r0, r5
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	movs r5, r0
 	addeq sp, sp, #8
 	popeq {r3, r4, r5, pc}
-	bl func_0205ED10
+	bl NNS_G3dPlttReleasePlttKey
 	mov r4, r0
 	add r1, sp, #4
 	add r2, sp, #0
 	mov r0, r5
-	bl func_0205EC74
+	bl NNS_G3dTexReleaseTexKey
 	cmp r4, #0
 	beq .L_020625A8
 	ldr r1, data_020625F0
@@ -2064,13 +2064,13 @@ data_020625F0: @ 0x020625F0
 data_020625F4: @ 0x020625F4
 	.word 0x020BF9B0
 
-	arm_func_start func_020625F8
-func_020625F8: @ 0x020625F8
+	arm_func_start NNS_G3dAllocAnmObj
+NNS_G3dAllocAnmObj: @ 0x020625F8
 	push {r4, lr}
 	mov r4, r0
 	mov r0, r1
 	mov r1, r2
-	bl func_0205E7E8
+	bl NNS_G3dAnmObjCalcSizeRequired
 	mov r1, r0
 	mov r0, r4
 	bl func_0205CC08
@@ -2132,8 +2132,8 @@ func_02062688: @ 0x02062688
 	str r0, [r1, #4]
 	pop {r4, pc}
 
-	arm_func_start func_020626CC
-func_020626CC: @ 0x020626CC
+	arm_func_start NNS_G3dMdlSetMdlAmb
+NNS_G3dMdlSetMdlAmb: @ 0x020626CC
 	push {r4, lr}
 	ldr ip, [r0, #8]
 	ldr r3, data_0206270C
@@ -2154,8 +2154,8 @@ func_020626CC: @ 0x020626CC
 data_0206270C: @ 0x0206270C
 	.word 0x8000FFFF
 
-	arm_func_start func_02062710
-func_02062710: @ 0x02062710
+	arm_func_start NNS_G3dMdlSetMdlEmi
+NNS_G3dMdlSetMdlEmi: @ 0x02062710
 	push {r4, lr}
 	ldr ip, [r0, #8]
 	ldr r3, data_02062750
@@ -2313,7 +2313,7 @@ func_020628E0: @ 0x020628E0
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl func_020626CC
+	bl NNS_G3dMdlSetMdlAmb
 	ldrb r0, [r6, #0x18]
 	add r4, r4, #1
 	cmp r4, r0
@@ -2333,7 +2333,7 @@ func_02062920: @ 0x02062920
 	mov r0, r6
 	mov r1, r4
 	mov r2, r5
-	bl func_02062710
+	bl NNS_G3dMdlSetMdlEmi
 	ldrb r0, [r6, #0x18]
 	add r4, r4, #1
 	cmp r4, r0
@@ -2548,15 +2548,15 @@ func_02062B1C: @ 0x02062B1C
 	mvn r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02062C3C
-func_02062C3C: @ 0x02062C3C
+	arm_func_start NNS_G3dGetMdlSet
+NNS_G3dGetMdlSet: @ 0x02062C3C
 	ldrh r1, [r0, #0xc]
 	ldr r1, [r0, r1]
 	add r0, r0, r1
 	bx lr
 
-	arm_func_start func_02062C4C
-func_02062C4C: @ 0x02062C4C
+	arm_func_start NNS_G3dGetTex
+NNS_G3dGetTex: @ 0x02062C4C
 	ldrh r2, [r0, #0xc]
 	ldrh r1, [r0, #0xe]
 	add r3, r0, r2
@@ -2577,8 +2577,8 @@ func_02062C4C: @ 0x02062C4C
 data_02062C88: @ 0x02062C88
 	.word 0x30585442
 
-	arm_func_start func_02062C8C
-func_02062C8C: @ 0x02062C8C
+	arm_func_start NNS_G3dGetAnmByIdx
+NNS_G3dGetAnmByIdx: @ 0x02062C8C
 	ldrh r2, [r0, #0xc]
 	ldr r2, [r0, r2]
 	add ip, r0, r2
@@ -2594,15 +2594,15 @@ func_02062C8C: @ 0x02062C8C
 	moveq r0, #0
 	bx lr
 
-	arm_func_start func_02062CC4
-func_02062CC4: @ 0x02062CC4
+	arm_func_start NNSi_G3dGetTexPatAnmTexNameByIdx
+NNSi_G3dGetTexPatAnmTexNameByIdx: @ 0x02062CC4
 	ldrh r2, [r0, #8]
 	add r0, r0, r2
 	add r0, r0, r1, lsl #4
 	bx lr
 
-	arm_func_start func_02062CD4
-func_02062CD4: @ 0x02062CD4
+	arm_func_start NNSi_G3dGetTexPatAnmPlttNameByIdx
+NNSi_G3dGetTexPatAnmPlttNameByIdx: @ 0x02062CD4
 	ldrh r2, [r0, #0xa]
 	add r0, r0, r2
 	add r0, r0, r1, lsl #4
@@ -2613,7 +2613,7 @@ func_02062CE4: @ 0x02062CE4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r2
-	bl func_02062D58
+	bl NNSi_G3dGetTexPatAnmDataByIdx
 	ldrsh r1, [r0, #4]
 	ldrh r3, [r0, #6]
 	mul r2, r1, r4
@@ -2646,8 +2646,8 @@ func_02062CE4: @ 0x02062CE4
 	add r0, r3, r2, lsl #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02062D58
-func_02062D58: @ 0x02062D58
+	arm_func_start NNSi_G3dGetTexPatAnmDataByIdx
+NNSi_G3dGetTexPatAnmDataByIdx: @ 0x02062D58
 	ldrh r3, [r0, #0x12]
 	add r0, r0, #0xc
 	ldrh r2, [r0, r3]
@@ -4911,7 +4911,7 @@ func_02064C24: @ 0x02064C24
 	mov r4, r0
 	ldrb r1, [r4, #2]
 	mov r0, r5
-	bl func_02062CC4
+	bl NNSi_G3dGetTexPatAnmTexNameByIdx
 	mov r1, r0
 	ldr r0, [r6, #0x14]
 	mov r2, r7
@@ -4920,15 +4920,15 @@ func_02064C24: @ 0x02064C24
 	cmp r1, #0xff
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, r5
-	bl func_02062CD4
+	bl NNSi_G3dGetTexPatAnmPlttNameByIdx
 	mov r1, r0
 	ldr r0, [r6, #0x14]
 	mov r2, r7
 	bl func_02064BD4
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_02064C98
-func_02064C98: @ 0x02064C98
+	arm_func_start NNSi_G3dAnmObjInitNsBva
+NNSi_G3dAnmObjInitNsBva: @ 0x02064C98
 	ldr r3, data_02064CE0
 	mov ip, #0
 	ldr r3, [r3]
@@ -5336,8 +5336,8 @@ func_020651B8: @ 0x020651B8
 	str r2, [r0, #0x10]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0206522C
-func_0206522C: @ 0x0206522C
+	arm_func_start NNS_G3D_maya_texmtxCalc_flagRS_
+NNS_G3D_maya_texmtxCalc_flagRS_: @ 0x0206522C
 	mov r2, #0x1000
 	str r2, [r0]
 	str r2, [r0, #0x14]
@@ -6098,8 +6098,8 @@ func_02065C6C: @ 0x02065C6C
 	str r3, [r0, #0x10]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02065CE0
-func_02065CE0: @ 0x02065CE0
+	arm_func_start NNS_G3D_3dsmax_texmtxCalc_flagRS_
+NNS_G3D_3dsmax_texmtxCalc_flagRS_: @ 0x02065CE0
 	mov r2, #0x1000
 	str r2, [r0]
 	str r2, [r0, #0x14]
@@ -7089,8 +7089,8 @@ func_020669E4: @ 0x020669E4
 data_02066A20: @ 0x02066A20
 	.word 0x020BF9D8
 
-	arm_func_start func_02066A24
-func_02066A24: @ 0x02066A24
+	arm_func_start NNS_GfdInitFrmPlttVramManager
+NNS_GfdInitFrmPlttVramManager: @ 0x02066A24
 	push {r4, lr}
 	ldr r2, data_02066A5C
 	mov r4, r1
@@ -7219,8 +7219,8 @@ func_02066BAC: @ 0x02066BAC
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02066BB4
-func_02066BB4: @ 0x02066BB4
+	arm_func_start NNS_GfdGetFrmPlttVramState
+NNS_GfdGetFrmPlttVramState: @ 0x02066BB4
 	ldr r1, data_02066BCC
 	ldr r2, [r1]
 	str r2, [r0]
@@ -7231,8 +7231,8 @@ func_02066BB4: @ 0x02066BB4
 data_02066BCC: @ 0x02066BCC
 	.word 0x021C236C
 
-	arm_func_start func_02066BD0
-func_02066BD0: @ 0x02066BD0
+	arm_func_start NNS_GfdSetFrmPlttVramState
+NNS_GfdSetFrmPlttVramState: @ 0x02066BD0
 	ldr r2, [r0]
 	ldr r1, data_02066BE8
 	str r2, [r1]
@@ -7264,7 +7264,7 @@ NNS_SndInit: @ 0x02066C08
 	popne {r3, pc}
 	mov r1, #1
 	str r1, [r0, #0xc]
-	bl func_0200AD64
+	bl SND_Init
 	ldr r0, data_02066C80
 	ldr r1, data_02066C7C
 	mov r2, #0
@@ -7308,14 +7308,14 @@ NNS_SndMain: @ 0x02066C90
 	mov r4, #0
 .L_02066C98:
 	mov r0, r4
-	bl func_0200AE98
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne .L_02066C98
 	bl NNSi_SndPlayerMain
 	bl NNSi_SndCaptureMain
 	bl NNSi_SndArcStrmMain
 	mov r0, #0
-	bl func_0200B068
+	bl SND_FlushCommand
 	pop {r4, pc}
 
 	arm_func_start NNS_SndSetMasterVolume
@@ -7324,7 +7324,7 @@ NNS_SndSetMasterVolume: @ 0x02066CC0
 	bx ip
 	.global data_02066CC8
 data_02066CC8: @ 0x02066CC8
-	.word func_0200AC68
+	.word SND_SetMasterVolume
 
 	arm_func_start NNS_SndStopSoundAll
 NNS_SndStopSoundAll: @ 0x02066CCC
@@ -7335,18 +7335,18 @@ NNS_SndStopSoundAll: @ 0x02066CCC
 	bl NNS_SndArcStrmStopAll
 	bl NNSi_SndCaptureStop
 	mov r0, #0
-	bl func_0200AD00
+	bl SNDi_SetSurroundDecay
 	ldr r0, data_02066D1C
 	mov r3, #0
 	mov r1, r0
 	mov r2, r0
-	bl func_0200AA90
-	bl func_0200B234
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl func_0200B068
+	bl SND_FlushCommand
 	mov r0, r4
-	bl func_0200B1C8
+	bl SND_WaitForCommandProc
 	pop {r4, pc}
 	.global data_02066D1C
 data_02066D1C: @ 0x02066D1C
@@ -7360,13 +7360,13 @@ sndmain_BeginSleep: @ 0x02066D20
 	mov r1, r0
 	mov r2, r0
 	mov r3, r0
-	bl func_0200AA90
-	bl func_0200B234
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl func_0200B068
+	bl SND_FlushCommand
 	mov r0, r4
-	bl func_0200B1C8
+	bl SND_WaitForCommandProc
 	pop {r4, pc}
 
 	arm_func_start sndmain_EndSleep
@@ -7389,7 +7389,7 @@ NNS_SndLockChannel: @ 0x02066D64
 	movne r0, #0
 	popne {r4, pc}
 	mov r1, #0
-	bl func_0200AB34
+	bl SND_LockChannel
 	ldr r1, data_02066DA8
 	mov r0, #1
 	ldr r2, [r1, #8]
@@ -7406,7 +7406,7 @@ NNS_SndUnlockChannel: @ 0x02066DAC
 	movs r4, r0
 	popeq {r4, pc}
 	mov r1, #0
-	bl func_0200AB54
+	bl SND_UnlockChannel
 	ldr r0, data_02066DD8
 	mvn r1, r4
 	ldr r2, [r0, #8]
@@ -7666,7 +7666,7 @@ NNS_SndPlayerSetChannelPriority: @ 0x0206706C
 	cmp r0, #0
 	popeq {r3, pc}
 	ldrb r0, [r0, #0x3c]
-	bl func_0200AA0C
+	bl SND_SetPlayerChannelPriority
 	pop {r3, pc}
 
 	arm_func_start NNS_SndPlayerSetTrackPitch
@@ -7676,7 +7676,7 @@ NNS_SndPlayerSetTrackPitch: @ 0x02067088
 	cmp r0, #0
 	popeq {r3, pc}
 	ldrb r0, [r0, #0x3c]
-	bl func_0200AA24
+	bl SND_SetTrackPitch
 	pop {r3, pc}
 
 	arm_func_start NNS_SndPlayerSetSeqNo
@@ -7720,10 +7720,10 @@ NNSi_SndPlayerInit: @ 0x02067110
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r0, data_020671B4
 	mov r1, #0x14
-	bl func_0205BD84
+	bl NNS_FndInitList
 	ldr r0, data_020671B8
 	mov r1, #0x14
-	bl func_0205BD84
+	bl NNS_FndInitList
 	mov r6, #0
 	ldr r7, data_020671BC
 	ldr r4, data_020671B8
@@ -7748,10 +7748,10 @@ NNSi_SndPlayerInit: @ 0x02067110
 .L_0206717C:
 	mov r0, sb
 	mov r1, r8
-	bl func_0205BD84
+	bl NNS_FndInitList
 	mov r1, r7
 	add r0, sb, #0xc
-	bl func_0205BD84
+	bl NNS_FndInitList
 	strb r6, [sb, #0x20]
 	str r5, [sb, #0x18]
 	add sl, sl, #1
@@ -7776,11 +7776,11 @@ data_020671C0: @ 0x020671C0
 	arm_func_start NNSi_SndPlayerMain
 NNSi_SndPlayerMain: @ 0x020671C4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-	bl func_0200B53C
+	bl SND_GetPlayerStatus
 	mov fp, r0
 	ldr r0, data_0206731C
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r6, r0
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r4, #0x8000
@@ -7789,13 +7789,13 @@ NNSi_SndPlayerMain: @ 0x020671C4
 .L_020671F0:
 	ldr r0, data_0206731C
 	mov r1, r6
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	ldrb r1, [r6, #0x2d]
 	mov r7, r0
 	cmp r1, #0
 	bne .L_02067220
 	ldr r0, [r6, #0x30]
-	bl func_0200B260
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	movne r0, #1
 	strbne r0, [r6, #0x2d]
@@ -7843,7 +7843,7 @@ NNSi_SndPlayerMain: @ 0x020671C4
 	beq .L_020672CC
 	ldrb r0, [r6, #0x3c]
 	mov r1, r8
-	bl func_0200A9F4
+	bl SND_SetPlayerVolume
 	strh r8, [r6, #0x3e]
 .L_020672CC:
 	ldrb r0, [r6, #0x2c]
@@ -7860,7 +7860,7 @@ NNSi_SndPlayerMain: @ 0x020671C4
 	cmp r0, #0
 	beq .L_0206730C
 	ldrb r0, [r6, #0x3c]
-	bl func_0200A9B4
+	bl SND_StartPreparedSeq
 	mov r0, #0
 	strb r0, [r6, #0x2f]
 .L_0206730C:
@@ -7897,7 +7897,7 @@ NNSi_SndPlayerAllocSeqPlayer: @ 0x02067328
 	blo .L_0206738C
 	mov r0, r6
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
@@ -7937,17 +7937,17 @@ NNSi_SndPlayerStartSeq: @ 0x020673CC
 	mov r5, r0
 	ldrb r0, [r5, #0x3c]
 	ldr r4, [r5, #4]
-	bl func_0200A98C
+	bl SND_PrepareSeq
 	ldr r2, [r4, #0x1c]
 	cmp r2, #0
 	beq .L_020673F8
 	ldrb r0, [r5, #0x3c]
 	ldr r1, data_02067418
-	bl func_0200AA40
+	bl SND_SetTrackAllocatableChannel
 .L_020673F8:
 	mov r0, r5
 	bl InitPlayer
-	bl func_0200B234
+	bl SND_GetCurrentCommandTag
 	str r0, [r5, #0x30]
 	mov r0, #1
 	strb r0, [r5, #0x2f]
@@ -7989,7 +7989,7 @@ NNSi_SndPlayerPause: @ 0x02067468
 	cmpne r4, r0
 	popeq {r3, r4, r5, pc}
 	ldrb r0, [r5, #0x3c]
-	bl func_0200A9D4
+	bl SND_PauseSeq
 	strb r4, [r5, #0x2e]
 	pop {r3, r4, r5, pc}
 
@@ -8002,7 +8002,7 @@ NNSi_SndPlayerAllocHeap: @ 0x02067490
 	mov r6, r1
 	add r0, r5, #0xc
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	moveq r0, #0
 	popeq {r4, r5, r6, pc}
@@ -8046,7 +8046,7 @@ func_0206752C: @ 0x0206752C
 	mov r4, r1
 	mov r1, #0
 	mov r5, r0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	beq .L_02067568
 .L_02067548:
@@ -8055,7 +8055,7 @@ func_0206752C: @ 0x0206752C
 	cmp r2, r0
 	blo .L_02067568
 	mov r0, r5
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	bne .L_02067548
 .L_02067568:
@@ -8071,7 +8071,7 @@ func_0206757C: @ 0x0206757C
 	mov r5, r0
 	ldr r0, data_020675CC
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	beq .L_020675BC
 	ldr r4, data_020675CC
@@ -8081,7 +8081,7 @@ func_0206757C: @ 0x0206757C
 	cmp r2, r0
 	blo .L_020675BC
 	mov r0, r4
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r1, r0
 	bne .L_0206759C
 .L_020675BC:
@@ -8102,10 +8102,10 @@ ForceStopSeq: @ 0x020675D0
 	bne .L_020675F0
 	ldrb r0, [r4, #0x3c]
 	ldr r1, data_02067604
-	bl func_0200A9F4
+	bl SND_SetPlayerVolume
 .L_020675F0:
 	ldrb r0, [r4, #0x3c]
-	bl func_0200A96C
+	bl SND_StopSeq
 	mov r0, r4
 	bl func_02067670
 	pop {r4, pc}
@@ -8119,12 +8119,12 @@ func_02067608: @ 0x02067608
 	mov r5, r0
 	ldr r0, data_02067668
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	bne .L_02067648
 	ldr r0, data_0206766C
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	mov r4, r0
 	ldrb r1, [r4, #0x3d]
 	cmp r5, r1
@@ -8254,7 +8254,7 @@ NNS_SndStrmInit: @ 0x020677A4
 	bne .L_020677D4
 	ldr r0, data_02067810
 	mov r1, #0
-	bl func_0205BD84
+	bl NNS_FndInitList
 	ldr r0, data_0206780C
 	mov r1, #1
 	str r1, [r0]
@@ -8392,7 +8392,7 @@ NNS_SndStrmSetup: @ 0x020678A0
 	mov r2, #0x40
 	str r2, [sp, #0x14]
 	ldr r2, [r5, r0, lsl #3]
-	bl func_0200ABBC
+	bl SND_SetupChannelPcm
 	ldr r0, [sl, #0x48]
 	add r6, r6, #1
 	cmp r6, r0
@@ -8403,7 +8403,7 @@ NNS_SndStrmSetup: @ 0x020678A0
 	ldr r0, [sl, #0x40]
 	ldr r3, data_02067A38
 	mov r2, r1
-	bl func_0200AAF4
+	bl SND_SetupAlarm
 	ldr r0, data_02067A3C
 	mov r1, sl
 	bl func_0205BDC8
@@ -8453,7 +8453,7 @@ NNS_SndStrmStart: @ 0x02067A40
 	lsl r2, r2, r0
 	ldr r0, [r4, #0x44]
 	mov r3, r1
-	bl func_0200AA68
+	bl SND_StartTimer
 	ldr r0, [r4, #0x24]
 	lsl r0, r0, #0x1e
 	asrs r0, r0, #0x1f
@@ -8495,12 +8495,12 @@ NNS_SndStrmSetVolume: @ 0x02067AB0
 	add r0, r4, r5, lsl #3
 	ldr r0, [r0, #4]
 	add r0, r1, r0
-	bl func_0200B60C
+	bl SND_CalcChannelVolume
 	mov r2, r0
 	lsl r0, r8, r5
 	and r1, r2, #0xff
 	asr r2, r2, #8
-	bl func_0200AB74
+	bl SND_SetChannelVolume
 	ldr r0, [r7, #0x48]
 	add r6, r6, #1
 	cmp r6, r0
@@ -8522,7 +8522,7 @@ NNS_SndStrmSetChannelPan: @ 0x02067B1C
 	mov r3, #1
 	mov r1, r2
 	lsl r0, r3, r0
-	bl func_0200AB9C
+	bl SND_SetChannelPan
 	pop {r3, pc}
 
 	arm_func_start func_02067B4C
@@ -8539,7 +8539,7 @@ func_02067B4C: @ 0x02067B4C
 	lsl r2, r2, r0
 	ldr r0, [r4, #0x44]
 	mov r3, r1
-	bl func_0200AA90
+	bl SND_StopTimer
 	add r0, r4, #8
 	bl func_0200FEFC
 	add r0, r4, #0x14
@@ -8547,12 +8547,12 @@ func_02067B4C: @ 0x02067B4C
 	ldr r0, [r4, #0x24]
 	bic r0, r0, #2
 	str r0, [r4, #0x24]
-	bl func_0200B234
+	bl SND_GetCurrentCommandTag
 	mov r5, r0
 	mov r0, #1
-	bl func_0200B068
+	bl SND_FlushCommand
 	mov r0, r5
-	bl func_0200B1C8
+	bl SND_WaitForCommandProc
 .L_02067BB4:
 	mov r0, r4
 	bl ShutdownStrm
@@ -8650,13 +8650,13 @@ sndstrm_BeginSleep: @ 0x02067CB0
 	lsl r2, r3, r2
 	ldr r0, [r0, #0x44]
 	mov r3, r1
-	bl func_0200AA90
-	bl func_0200B234
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl func_0200B068
+	bl SND_FlushCommand
 	mov r0, r4
-	bl func_0200B1C8
+	bl SND_WaitForCommandProc
 	pop {r4, pc}
 
 	arm_func_start sndstrm_EndSleep
@@ -8689,7 +8689,7 @@ sndstrm_EndSleep: @ 0x02067CFC
 	lsl r2, r2, r0
 	ldr r0, [r4, #0x44]
 	mov r3, r1
-	bl func_0200AA68
+	bl SND_StartTimer
 	pop {r4, r5, r6, pc}
 
 	arm_func_start NNSi_SndCaptureInit
@@ -8735,7 +8735,7 @@ NNSi_SndCaptureMain: @ 0x02067D84
 	ldr r0, [r4, #0x24]
 	mov r1, r5
 	mov r2, #0
-	bl func_0200AB74
+	bl SND_SetChannelVolume
 	str r5, [r4, #0x50]
 	pop {r3, r4, r5, pc}
 	.global data_02067E04
@@ -8764,22 +8764,22 @@ NNSi_SndCaptureStop: @ 0x02067E0C
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x28]
 	moveq r2, #0
-	bl func_0200AA90
+	bl SND_StopTimer
 	cmp r7, #0
 	beq .L_02067E94
-	bl func_0200B234
+	bl SND_GetCurrentCommandTag
 	mov r5, r0
 	mov r0, #1
-	bl func_0200B068
+	bl SND_FlushCommand
 	mov r0, r5
-	bl func_0200B1C8
+	bl SND_WaitForCommandProc
 	ldr r6, data_02067EF8
 	mov r5, #0
 .L_02067E7C:
 	mov r0, r6
 	mov r1, r5
 	mov r2, r5
-	bl func_02008370
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	bne .L_02067E7C
 .L_02067E94:
@@ -8805,7 +8805,7 @@ NNSi_SndCaptureStop: @ 0x02067E0C
 	mov r1, r0
 	mov r2, r0
 	mov r3, r0
-	bl func_0200AC88
+	bl SND_SetOutputSelector
 .L_02067EE4:
 	mov r0, #0
 	str r0, [r4]
@@ -8836,13 +8836,13 @@ NNSi_SndCaptureBeginSleep: @ 0x02067EFC
 	ldr r1, [r3, #0x28]
 	movlt r2, #0
 	mov r3, #0
-	bl func_0200AA90
-	bl func_0200B234
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl func_0200B068
+	bl SND_FlushCommand
 	mov r0, r4
-	bl func_0200B1C8
+	bl SND_WaitForCommandProc
 	pop {r4, pc}
 	.global data_02067F54
 data_02067F54: @ 0x02067F54
@@ -8863,11 +8863,11 @@ NNSi_SndCaptureEndSleep: @ 0x02067F5C
 	mov r0, #0
 	ldr r2, [r4, #0x14]
 	str r0, [r4, #0x1c]
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
 	mov r0, #0
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #0x14]
 	bl DC_FlushRange
@@ -8882,7 +8882,7 @@ NNSi_SndCaptureEndSleep: @ 0x02067F5C
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, #0x28]
 	movlt r2, #0
-	bl func_0200AA68
+	bl SND_StartTimer
 	pop {r4, pc}
 	.global data_02067FD8
 data_02067FD8: @ 0x02067FD8
@@ -9540,7 +9540,7 @@ NNS_SndHeapClear: @ 0x02068814
 	mov r6, #0
 	mov r1, r6
 	add r0, r8, #4
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	movs r5, r0
 	beq .L_020688AC
 	mov sl, #1
@@ -9549,7 +9549,7 @@ NNS_SndHeapClear: @ 0x02068814
 .L_02068840:
 	mov r0, r5
 	mov r1, r4
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	movs r7, r0
 	beq .L_0206888C
 .L_02068854:
@@ -9565,7 +9565,7 @@ NNS_SndHeapClear: @ 0x02068814
 .L_02068878:
 	mov r0, r5
 	mov r1, r7
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	movs r7, r0
 	bne .L_02068854
 .L_0206888C:
@@ -9574,7 +9574,7 @@ NNS_SndHeapClear: @ 0x02068814
 	bl func_0205BED0
 	mov r1, sb
 	add r0, r8, #4
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	movs r5, r0
 	bne .L_02068840
 .L_020688AC:
@@ -9607,7 +9607,7 @@ NNS_SndHeapAlloc: @ 0x020688D0
 	popeq {r4, r5, r6, r7, r8, pc}
 	add r0, r8, #4
 	mov r1, #0
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	str r7, [r4, #8]
 	str r6, [r4, #0xc]
 	ldr r2, [sp, #0x18]
@@ -9659,10 +9659,10 @@ NNS_SndHeapLoadState: @ 0x02068984
 .L_020689B8:
 	mov r1, r5
 	add r0, sl, #4
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	mov r1, r8
 	mov r6, r0
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	movs r8, r0
 	beq .L_02068A10
 .L_020689D8:
@@ -9678,7 +9678,7 @@ NNS_SndHeapLoadState: @ 0x02068984
 .L_020689FC:
 	mov r0, r6
 	mov r1, r8
-	bl func_0205BF48
+	bl NNS_FndGetPrevListObject
 	movs r8, r0
 	bne .L_020689D8
 .L_02068A10:

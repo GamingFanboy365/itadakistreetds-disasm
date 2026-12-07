@@ -47,11 +47,11 @@ ov14_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #0
 	mov r2, #0x150
 	str r3, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, r4, #0x184
 	mov r0, #0
 	mov r2, #0x24
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, ov14_data_0224E948
 	bl func_02031210
 	mov r0, #1
@@ -356,7 +356,7 @@ ov14_func_0224EA30: @ 0x0224EA30
 	ldr r0, [r4, #0x15c]
 	ldr r1, [r4, #0x160]
 	mov r2, #1
-	bl func_02038E1C
+	bl Player_SetSquare
 	mov r0, #0x4b
 	bl Snd_PlaySe
 	mov r0, #4

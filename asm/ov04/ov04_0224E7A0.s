@@ -47,11 +47,11 @@ ov04_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #0
 	mov r2, #0x254
 	str r3, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, r4, #0x288
 	mov r0, #0
 	mov r2, #0x28
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r2, ov04_data_0224EA08
 	ldr r1, ov04_data_0224EA0C
 	sub r3, r2, #0x7a

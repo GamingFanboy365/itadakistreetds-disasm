@@ -157,7 +157,7 @@ ov02_func_021E36FC: @ 0x021E36FC
 	ldr r0, ov02_data_021E37D0
 	ldr r1, [r1, r4, lsl #2]
 	ldr r2, ov02_data_021E37D4
-	bl func_02035764
+	bl BoardMap_Load
 	ldr r2, ov02_data_021E37D8
 	ldr r3, ov02_data_021E37DC
 	ldr r1, ov02_data_021E37E0
@@ -235,7 +235,7 @@ ov02_func_021E37EC: @ 0x021E37EC
 	ldr r1, ov02_data_021E38F8
 	mov r0, #0
 	mov r2, #0x1e0
-	bl MemFill32
+	bl MIi_CpuClear32
 	bl Vram_DisableAndClearAll
 	ldr r1, ov02_data_021E38FC
 	mov r2, #0

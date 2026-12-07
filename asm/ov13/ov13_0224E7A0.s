@@ -47,11 +47,11 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	add r1, sl, #0x34
 	mov r0, #0
 	str r3, [sl, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, sl, #0x5a0
 	mov r0, #0
 	mov r2, #0x10
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #0xfa000
 	rsb r0, r0, #0
 	str r0, [sl, #0x428]
@@ -195,10 +195,10 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	lsr r0, r0, #0x10
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224EA9C
 .L_0224EA7C:
 	lsr r0, r1, #0x10
@@ -206,9 +206,9 @@ ov13_func_0224E7FC: @ 0x0224E7FC
 	lsr r0, r0, #0x10
 	lsl r0, r0, #0x10
 	lsr r0, r0, #4
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224EA9C:
 	bl _ffix
 	ldr r2, [r7, #8]

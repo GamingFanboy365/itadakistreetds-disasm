@@ -14,8 +14,8 @@
 	.type G2S_GetBG0CharPtr, %function
 	.set G2_GetBG1CharPtr, 0x02004474
 	.type G2_GetBG1CharPtr, %function
-	.set func_020045F8, 0x020045F8
-	.type func_020045F8, %function
+	.set G2x_SetBlendAlpha_, 0x020045F8
+	.type G2x_SetBlendAlpha_, %function
 	.set GX_LoadBG0Scr, 0x020055EC
 	.type GX_LoadBG0Scr, %function
 	.set GXS_LoadBG0Scr, 0x0200564C
@@ -34,16 +34,16 @@
 	.type DC_FlushRange, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
-	.set MemFill32, 0x0200A520
-	.type MemFill32, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
+	.set MIi_CpuClear32, 0x0200A520
+	.type MIi_CpuClear32, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
 	.set _ffix, 0x0202D02C
 	.type _ffix, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
 	.set _s32_div_f, 0x0202D734
 	.type _s32_div_f, %function
 	.set Sprite_InitFromKnce, 0x02030110
@@ -118,12 +118,12 @@
 	.type func_02033304, %function
 	.set Stock_TransferShares, 0x020350A0
 	.type Stock_TransferShares, %function
-	.set func_0203517C, 0x0203517C
-	.type func_0203517C, %function
+	.set District_FindHighestPrice, 0x0203517C
+	.type District_FindHighestPrice, %function
 	.set Player_AddCash, 0x0203833C
 	.type Player_AddCash, %function
-	.set func_020384E4, 0x020384E4
-	.type func_020384E4, %function
+	.set Player_AddDokodemoCards, 0x020384E4
+	.type Player_AddDokodemoCards, %function
 	.set func_0203B4BC, 0x0203B4BC
 	.type func_0203B4BC, %function
 	.set func_0203B52C, 0x0203B52C

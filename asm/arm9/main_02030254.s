@@ -1109,7 +1109,7 @@ func_02030FE8: @ 0x02030FE8
 	ldr r1, data_0203109C
 	mov r0, #0
 	mov r2, #4
-	bl MemFill32
+	bl MIi_CpuClear32
 	bl func_0200471C
 	ldr ip, data_020310A0
 	ldr r1, data_020310A4
@@ -1247,7 +1247,7 @@ Camera_UpdateEye: @ 0x020310BC
 	rsb r3, r3, #0
 	add r0, r4, #0xc
 	str r3, [r4, #0x20]
-	bl func_020024B4
+	bl VEC_Subtract
 	add r0, sp, #0
 	add r1, r4, #0x18
 	add r2, r4, #0x24
@@ -1291,7 +1291,7 @@ func_02031234: @ 0x02031234
 	add r2, sp, #0x18
 	mov r1, ip
 	add r0, ip, #0xc
-	bl func_020024B4
+	bl VEC_Subtract
 	add r0, sp, #0x18
 	mov r1, r0
 	bl VEC_Normalize
@@ -1863,7 +1863,7 @@ func_020318B0: @ 0x020318B0
 	ldr r1, data_020318FC
 	mov r0, #0
 	mov r2, #0x30
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r2, data_02031900
 	mov r1, #0x10
 	str r1, [r2, #0x10]
@@ -2132,7 +2132,7 @@ Scene_Reset: @ 0x02031B9C
 	ldr r1, data_02031BD0
 	mov r0, #0
 	mov r2, #0x2c
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r2, data_02031BD4
 	ldr r0, data_02031BD8
 	mov r1, #0
@@ -2256,7 +2256,7 @@ Snd_Init: @ 0x02031D04
 	ldr r1, data_02031DC0
 	ldr r2, data_02031DC4
 	mov r0, #0
-	bl MemFill32
+	bl MIi_CpuClear32
 	bl NNS_SndInit
 	ldr r0, data_02031DC8
 	mov r1, #0xc8000
@@ -2834,7 +2834,7 @@ func_02032294: @ 0x02032294
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x10
-	bl func_02008870
+	bl OS_AllocFromArenaLo
 	mov r1, r4
 	mov r2, #2
 	bl func_0205C5C0
@@ -2975,7 +2975,7 @@ func_02032420: @ 0x02032420
 	ldr r1, data_0203244C
 	mov r5, r0
 	ldr r0, [r1]
-	bl func_0205C7D0
+	bl NNS_FndGetTotalFreeSizeForExpHeap
 	mov r4, r0
 	mov r0, r5
 	bl OS_RestoreInterrupts
@@ -3057,7 +3057,7 @@ func_020324D8: @ 0x020324D8
 	mov r0, r4
 	mov r1, r5
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 
@@ -3096,7 +3096,7 @@ func_02032578: @ 0x02032578
 	ldr r1, data_02032594
 	mov r0, #0
 	mov r2, #4
-	bl MemFill32
+	bl MIi_CpuClear32
 	pop {r3, pc}
 	.global data_02032594
 data_02032594: @ 0x02032594
@@ -3139,7 +3139,7 @@ File_LoadToHeap: @ 0x020325BC
 	str r0, [r2]
 	mov r0, r4
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	add r0, sp, #0
 	bl FS_CloseFile
 	mov r0, r4
@@ -3176,7 +3176,7 @@ File_LoadToHeapAligned: @ 0x02032634
 	str r0, [r2]
 	mov r0, r4
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	add r0, sp, #0
 	bl FS_CloseFile
 	mov r0, r4
@@ -3209,7 +3209,7 @@ File_LoadTo: @ 0x020326B4
 	mov r1, r4
 	str r4, [r2]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	add r0, sp, #0
 	bl FS_CloseFile
 	mov r0, r4
@@ -3246,7 +3246,7 @@ File_LoadToMax: @ 0x02032724
 	mov r1, r4
 	str r4, [r2]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	add r0, sp, #0
 	bl FS_CloseFile
 	mov r0, r4
@@ -3289,7 +3289,7 @@ File_LoadRangeTo: @ 0x020327A4
 	mov r1, r5
 	str r5, [r2]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	add r0, sp, #0
 	bl FS_CloseFile
 	mov r0, r5
@@ -3314,7 +3314,7 @@ func_02032848: @ 0x02032848
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x14
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #1
 	strh r0, [r4, #6]
 	mov r0, #0
@@ -3543,14 +3543,14 @@ func_02032B18: @ 0x02032B18
 	push {r3, lr}
 	sub sp, sp, #8
 	bl func_02032B4C
-	bl func_0200FB94
+	bl TP_Init
 	add r0, sp, #0
-	bl func_0200FAE8
+	bl TP_GetUserInfo
 	cmp r0, #0
 	addeq sp, sp, #8
 	popeq {r3, pc}
 	add r0, sp, #0
-	bl func_0200F9A0
+	bl TP_SetCalibrateParam
 	add sp, sp, #8
 	pop {r3, pc}
 
@@ -3561,7 +3561,7 @@ func_02032B4C: @ 0x02032B4C
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x1c
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #1
 	strh r0, [r4, #0x14]
 	str r0, [r4, #0x18]
@@ -3595,14 +3595,14 @@ func_02032B8C: @ 0x02032B8C
 .L_02032BC4:
 	add r5, sp, #4
 .L_02032BC8:
-	bl func_0200F900
+	bl TP_RequestSamplingAsync
 	mov r0, r5
-	bl func_0200F8A8
+	bl TP_WaitRawResult
 	cmp r0, #0
 	bne .L_02032BC8
 	add r0, sp, #4
 	mov r1, r0
-	bl func_0200F340
+	bl TP_GetCalibratedPoint
 	ldrh r0, [sp, #8]
 	cmp r0, #0
 	beq .L_02032C04
@@ -4301,7 +4301,7 @@ func_02033404: @ 0x02033404
 	mov r0, #6
 	bl OS_DisableIrqMask
 	mov r0, #6
-	bl OS_SetIrqMask
+	bl OS_ResetRequestIrqMask
 	bl func_02003020
 	ldr r1, data_020336B4
 	ldr r0, [r1]
@@ -4511,7 +4511,7 @@ func_020336D0: @ 0x020336D0
 	ldr r1, data_02033734
 	mov r0, r4
 	mov r2, #0
-	bl func_02007BD4
+	bl OS_CreateThread
 	mov r0, r4
 	bl OS_WakeupThreadDirect
 	mov r0, #0
@@ -4963,8 +4963,8 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	mov r1, #2
 	bl func_02032B8C
 .L_02033D50:
-	bl func_02009990
-	bl func_02009990
+	bl OS_WaitVBlankIntr
+	bl OS_WaitVBlankIntr
 	mov r0, #0
 	bl Snd_SetBgmVolume
 	bl Snd_Main
@@ -5121,7 +5121,7 @@ Comm_DisconnectErrorScreen: @ 0x02033980
 	add r1, r1, r2, lsl #3
 	add r0, r0, r1
 	add r0, r0, #1
-	bl func_020099B8
+	bl OS_ResetSystem
 .L_02033F7C:
 	ldr r1, [sp, #0x2c]
 	ldr r2, data_02034088
@@ -5289,7 +5289,7 @@ func_020340CC: @ 0x020340CC
 	ldr r1, data_020342E0
 	mov r0, #0
 	mov r2, #0x1c
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r4, data_020342E4
 	mov r0, r4
 	bl func_02053FA8
@@ -5502,7 +5502,7 @@ func_02034340: @ 0x02034340
 	mov r1, #0
 	mov r2, r1
 	mov r0, #0xc
-	bl func_02010264
+	bl PM_GoSleepMode
 	ldr r0, data_02034428
 	mov r1, #2
 	bl Pad_Update
@@ -5515,7 +5515,7 @@ func_02034340: @ 0x02034340
 	orr r2, r0, #4
 	mov r0, #0
 	str r2, [r1]
-	bl func_02010154
+	bl PM_SetLCDPower
 	ldr r0, data_02034428
 	bl func_02032878
 	ldr r0, data_0203442C
@@ -5532,7 +5532,7 @@ func_02034340: @ 0x02034340
 	cmp r0, #0
 	bne .L_020343F4
 	mov r0, #1
-	bl func_02010154
+	bl PM_SetLCDPower
 	b .L_0203440C
 .L_020343F4:
 	mov r0, #0x7f
@@ -5765,8 +5765,8 @@ func_0203468C: @ 0x0203468C
 data_0203469C: @ 0x0203469C
 	.word 0x020B4B04
 
-	arm_func_start func_020346A0
-func_020346A0: @ 0x020346A0
+	arm_func_start SquareType_GetLabel
+SquareType_GetLabel: @ 0x020346A0
 	cmp r0, #0xf
 	bne .L_020346D0
 	ldr r1, data_02034700
@@ -5801,8 +5801,8 @@ data_02034700: @ 0x02034700
 data_02034704: @ 0x02034704
 	.word 0x020B68F0
 
-	arm_func_start func_02034708
-func_02034708: @ 0x02034708
+	arm_func_start Lot_GetKindValue
+Lot_GetKindValue: @ 0x02034708
 	ldr r1, data_02034718
 	lsl r0, r0, #1
 	ldrh r0, [r1, r0]
@@ -5874,7 +5874,7 @@ func_020347A8: @ 0x020347A8
 	ldrsh r1, [r5, r3]
 	mov r5, r2
 	str r8, [r4, #0x28]
-	bl func_020052F8
+	bl G3_RotY
 	add r8, r4, #0x60
 	ldr r1, data_020348FC
 	mov r0, #0x20000000
@@ -5970,8 +5970,8 @@ data_02034918: @ 0x02034918
 data_0203491C: @ 0x0203491C
 	.word 0x01600016
 
-	arm_func_start func_02034920
-func_02034920: @ 0x02034920
+	arm_func_start Square_AddValueInto
+Square_AddValueInto: @ 0x02034920
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	ldrh r6, [sb, #0x14]
@@ -5993,12 +5993,12 @@ func_02034920: @ 0x02034920
 	cmpeq r0, #2
 	bne .L_02034990
 	mov r0, sb
-	bl func_02035438
+	bl Square_Kind2BaseForValue
 	mov r1, r0
 	mov r0, r7
-	bl func_02039A98
+	bl Square_SetPaymentBase
 	mov r0, r7
-	bl func_02039AA8
+	bl Square_UpdateGrade
 	b .L_020349C0
 .L_02034990:
 	ldrb r1, [sb, #0x1d]
@@ -6007,12 +6007,12 @@ func_02034920: @ 0x02034920
 	mov r2, r0
 	mov r1, r7
 	add r0, r5, r4
-	bl func_020353BC
+	bl District_CalcSquarePayment
 	mov r1, r0
 	mov r0, r7
-	bl func_02039A98
+	bl Square_SetPaymentBase
 	mov r0, r7
-	bl func_02039AA8
+	bl Square_UpdateGrade
 .L_020349C0:
 	mov r0, r8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -6027,7 +6027,7 @@ Square_AddValue: @ 0x020349CC
 	ldrb r5, [r4, #0x1c]
 	mov r6, r2
 	mov r2, r4
-	bl func_02034920
+	bl Square_AddValueInto
 	mov r1, r0
 	cmp r6, #0
 	strbeq r5, [r4, #0x1c]
@@ -6066,8 +6066,8 @@ data_02034A50: @ 0x02034A50
 data_02034A54: @ 0x02034A54
 	.word 0x021BB40C
 
-	arm_func_start func_02034A58
-func_02034A58: @ 0x02034A58
+	arm_func_start Square_CalcGrade
+Square_CalcGrade: @ 0x02034A58
 	push {r3, lr}
 	ldrb lr, [r0, #1]
 	mov r2, #1
@@ -6159,7 +6159,7 @@ Square_SetOwner: @ 0x02034B18
 .L_02034B98:
 	mov r0, r1
 	mov r1, #0x3f
-	bl func_02039ACC
+	bl Square_SetFlags
 	mov r1, r6
 	mov r2, r7
 	add r0, r5, r4
@@ -6177,7 +6177,7 @@ Square_SetOwner: @ 0x02034B18
 .L_02034BDC:
 	ldr r0, data_02034BF0
 	ldr r0, [r0, #0x38]
-	bl func_02034EE4
+	bl Board_UpdateLotPaymentBases
 	pop {r4, r5, r6, r7, r8, pc}
 	.global data_02034BEC
 data_02034BEC: @ 0x02034BEC
@@ -6186,8 +6186,8 @@ data_02034BEC: @ 0x02034BEC
 data_02034BF0: @ 0x02034BF0
 	.word 0x02228CD8
 
-	arm_func_start func_02034BF4
-func_02034BF4: @ 0x02034BF4
+	arm_func_start Square_ResetToUnowned
+Square_ResetToUnowned: @ 0x02034BF4
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	ldr r0, data_02034C80
@@ -6211,7 +6211,7 @@ func_02034BF4: @ 0x02034BF4
 	add r1, r1, r0
 	mov r0, r7
 	str r1, [r5, #0x30]
-	bl func_020393A0
+	bl Square_Reset
 	ldrh r1, [r7, #0x14]
 	ldr r2, [r5, #0x30]
 	mov r0, r5
@@ -6222,7 +6222,7 @@ func_02034BF4: @ 0x02034BF4
 	bl District_RecalcOwnerShopValues
 	ldr r0, data_02034C84
 	ldr r0, [r0, #0x38]
-	bl func_02034EE4
+	bl Board_UpdateLotPaymentBases
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_02034C80
 data_02034C80: @ 0x02034C80
@@ -6231,8 +6231,8 @@ data_02034C80: @ 0x02034C80
 data_02034C84: @ 0x02034C84
 	.word 0x02228CD8
 
-	arm_func_start func_02034C88
-func_02034C88: @ 0x02034C88
+	arm_func_start Square_BuildOnLot
+Square_BuildOnLot: @ 0x02034C88
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r1
 	ldr r1, data_02034DB4
@@ -6312,13 +6312,13 @@ func_02034C88: @ 0x02034C88
 	mov r0, r8
 	mov r1, #0x100
 	str r3, [r8, #0x18]
-	bl func_02039ACC
+	bl Square_SetFlags
 	mov r0, sb
 	mov r1, r8
 	mov r2, r6
 	bl Square_SetOwner
 	mov r0, r8
-	bl func_02039AA8
+	bl Square_UpdateGrade
 	cmp r7, #7
 	moveq r0, #3
 	strbeq r0, [r8, #0x1c]
@@ -6333,8 +6333,8 @@ data_02034DB8: @ 0x02034DB8
 data_02034DBC: @ 0x02034DBC
 	.word 0x020B69F0
 
-	arm_func_start func_02034DC0
-func_02034DC0: @ 0x02034DC0
+	arm_func_start Square_FindValueForPaymentBase
+Square_FindValueForPaymentBase: @ 0x02034DC0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x28
 	mov sb, r0
@@ -6358,7 +6358,7 @@ func_02034DC0: @ 0x02034DC0
 	mov r5, r0
 	ldrb r0, [r7, #0x1c]
 	mov r1, r5
-	bl func_02035360
+	bl Board_GetPaymentMultiplier
 	ldrh r1, [sb, #6]
 	ldrh r2, [sb, #4]
 	lsl r1, r1, #0xd
@@ -6382,10 +6382,10 @@ func_02034DC0: @ 0x02034DC0
 	mov r0, r7
 	mov r1, r4
 	mov r2, r5
-	bl func_020353BC
+	bl District_CalcSquarePayment
 	mov r1, r0
 	mov r0, r4
-	bl func_02039A98
+	bl Square_SetPaymentBase
 	ldr r0, [sb, #0x18]
 	cmp r8, r0
 	blt .L_02034EB4
@@ -6414,8 +6414,8 @@ func_02034DC0: @ 0x02034DC0
 data_02034EE0: @ 0x02034EE0
 	.word 0x021BA624
 
-	arm_func_start func_02034EE4
-func_02034EE4: @ 0x02034EE4
+	arm_func_start Board_UpdateLotPaymentBases
+Board_UpdateLotPaymentBases: @ 0x02034EE4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, data_02034F34
 	mov r7, r0
@@ -6430,7 +6430,7 @@ func_02034EE4: @ 0x02034EE4
 	bne .L_02034F1C
 	mov r0, r5
 	mov r1, r7
-	bl func_020397F4
+	bl Square_UpdateLotPaymentBase
 .L_02034F1C:
 	ldr r0, [r4, #0x1a4]
 	add r6, r6, #1
@@ -6442,8 +6442,8 @@ func_02034EE4: @ 0x02034EE4
 data_02034F34: @ 0x02034F34
 	.word 0x021BA624
 
-	arm_func_start func_02034F38
-func_02034F38: @ 0x02034F38
+	arm_func_start Lot_ScaleKindValue
+Lot_ScaleKindValue: @ 0x02034F38
 	ldr r2, data_02034F6C
 	ldr r3, data_02034F70
 	lsl r0, r0, #1
@@ -6464,8 +6464,8 @@ data_02034F6C: @ 0x02034F6C
 data_02034F70: @ 0x02034F70
 	.word 0x020B69F0
 
-	arm_func_start func_02034F74
-func_02034F74: @ 0x02034F74
+	arm_func_start Square_ScaleValue
+Square_ScaleValue: @ 0x02034F74
 	push {r4, lr}
 	ldrb r2, [r0, #1]
 	mov r4, r1
@@ -6475,7 +6475,7 @@ func_02034F74: @ 0x02034F74
 	bne .L_02034FA0
 	bl ext_arm_021D8080
 	mov r1, r4
-	bl func_02034F38
+	bl Lot_ScaleKindValue
 	pop {r4, pc}
 .L_02034FA0:
 	ldr r1, data_02034FE0
@@ -6630,8 +6630,8 @@ func_02035118: @ 0x02035118
 data_02035178: @ 0x02035178
 	.word 0x02228CD8
 
-	arm_func_start func_0203517C
-func_0203517C: @ 0x0203517C
+	arm_func_start District_FindHighestPrice
+District_FindHighestPrice: @ 0x0203517C
 	push {r4, lr}
 	ldr r2, data_020351DC
 	mvn r3, #0
@@ -6665,8 +6665,8 @@ data_020351DC: @ 0x020351DC
 data_020351E0: @ 0x020351E0
 	.word 0x02228CD8
 
-	arm_func_start func_020351E4
-func_020351E4: @ 0x020351E4
+	arm_func_start District_FindLowestPrice
+District_FindLowestPrice: @ 0x020351E4
 	push {r4, lr}
 	ldr r2, data_02035244
 	mov r3, #0x10000
@@ -6700,12 +6700,12 @@ data_02035244: @ 0x02035244
 data_02035248: @ 0x02035248
 	.word 0x02228CD8
 
-	arm_func_start func_0203524C
-func_0203524C: @ 0x0203524C
+	arm_func_start Player_CanAffordCheapestStock
+Player_CanAffordCheapestStock: @ 0x0203524C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_020351E4
+	bl District_FindLowestPrice
 	ldr r1, data_0203528C
 	mov r2, #0x38
 	ldr r3, [r1, #0x1a0]
@@ -6722,8 +6722,8 @@ func_0203524C: @ 0x0203524C
 data_0203528C: @ 0x0203528C
 	.word 0x021BA624
 
-	arm_func_start func_02035290
-func_02035290: @ 0x02035290
+	arm_func_start Stock_CalcAffordableShares
+Stock_CalcAffordableShares: @ 0x02035290
 	mov r3, #0x64
 	mul r3, r1, r3
 	mul r1, r0, r2
@@ -6792,8 +6792,8 @@ data_02035358: @ 0x02035358
 data_0203535C: @ 0x0203535C
 	.word 0x0000FFFF
 
-	arm_func_start func_02035360
-func_02035360: @ 0x02035360
+	arm_func_start Board_GetPaymentMultiplier
+Board_GetPaymentMultiplier: @ 0x02035360
 	push {r4, lr}
 	sub sp, sp, #0x48
 	ldr r4, data_020353B4
@@ -6823,13 +6823,13 @@ data_020353B4: @ 0x020353B4
 data_020353B8: @ 0x020353B8
 	.word 0xFFFFFFF2
 
-	arm_func_start func_020353BC
-func_020353BC: @ 0x020353BC
+	arm_func_start District_CalcSquarePayment
+District_CalcSquarePayment: @ 0x020353BC
 	push {r4, lr}
 	ldrb r0, [r0, #0x1c]
 	mov r4, r1
 	mov r1, r2
-	bl func_02035360
+	bl Board_GetPaymentMultiplier
 	ldrh r2, [r4, #6]
 	ldrh ip, [r4, #4]
 	ldrh r1, [r4, #0x14]
@@ -6862,8 +6862,8 @@ data_02035430: @ 0x02035430
 data_02035434: @ 0x02035434
 	.word 0x040002A0
 
-	arm_func_start func_02035438
-func_02035438: @ 0x02035438
+	arm_func_start Square_Kind2BaseForValue
+Square_Kind2BaseForValue: @ 0x02035438
 	ldrh r1, [r0, #0x14]
 	mov r0, #0
 	cmp r1, #0x12c
@@ -6885,8 +6885,8 @@ func_02035438: @ 0x02035438
 	mov r0, #0x1f4
 	bx lr
 
-	arm_func_start func_0203547C
-func_0203547C: @ 0x0203547C
+	arm_func_start District_CalcMaxValueBonus
+District_CalcMaxValueBonus: @ 0x0203547C
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x90
 	ldr r4, data_020354D8
@@ -6918,8 +6918,8 @@ data_020354D8: @ 0x020354D8
 data_020354DC: @ 0x020354DC
 	.word 0xFFFFFFE4
 
-	arm_func_start func_020354E0
-func_020354E0: @ 0x020354E0
+	arm_func_start Game_GetPlayerPlace
+Game_GetPlayerPlace: @ 0x020354E0
 	push {r4, r5, r6, lr}
 	cmp r0, #4
 	bge .L_020354FC
@@ -6992,8 +6992,8 @@ data_020355C4: @ 0x020355C4
 data_020355C8: @ 0x020355C8
 	.word 0x021BB40C
 
-	arm_func_start func_020355CC
-func_020355CC: @ 0x020355CC
+	arm_func_start Game_FindPlayerByRicherCount
+Game_FindPlayerByRicherCount: @ 0x020355CC
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, data_02035610
 	mov r7, r0
@@ -7003,7 +7003,7 @@ func_020355CC: @ 0x020355CC
 	mov r1, r6
 	bl ext_arm_021D69B8
 	mov r4, r0
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	cmp r7, r0
 	moveq r0, r4
 	popeq {r3, r4, r5, r6, r7, pc}
@@ -7022,7 +7022,7 @@ func_02035614: @ 0x02035614
 	mov r1, r0
 	ldr r0, data_02035644
 	bl ext_arm_021D69B8
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	ldr r1, data_02035644
 	ldr r1, [r1, #0x19c]
 	add r0, r1, r0
@@ -7034,8 +7034,8 @@ func_02035614: @ 0x02035614
 data_02035644: @ 0x02035644
 	.word 0x02228CD8
 
-	arm_func_start func_02035648
-func_02035648: @ 0x02035648
+	arm_func_start Num_NextMultiple
+Num_NextMultiple: @ 0x02035648
 	ldr ip, data_0203568C
 	mov r3, #0
 	strh r3, [ip]
@@ -7061,8 +7061,8 @@ data_0203568C: @ 0x0203568C
 data_02035690: @ 0x02035690
 	.word 0x040002A0
 
-	arm_func_start func_02035694
-func_02035694: @ 0x02035694
+	arm_func_start Num_PrevMultiple
+Num_PrevMultiple: @ 0x02035694
 	ldr r2, data_020356D4
 	mov r3, #0
 	cmp r0, #0
@@ -7138,8 +7138,8 @@ func_02035748: @ 0x02035748
 data_02035760: @ 0x02035760
 	.word 0x020B6B4A
 
-	arm_func_start func_02035764
-func_02035764: @ 0x02035764
+	arm_func_start BoardMap_Load
+BoardMap_Load: @ 0x02035764
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #4
 	mov r5, r1
@@ -7184,7 +7184,7 @@ func_02035764: @ 0x02035764
 	add r0, r0, sl
 	add r2, r2, sb
 	add r3, r3, r8
-	bl func_020392E8
+	bl Square_InitFromMapData
 	ldrb r0, [r5, #0x1f]
 	add r7, r7, #1
 	add r8, r8, #0xc
@@ -7205,7 +7205,7 @@ func_02035764: @ 0x02035764
 	strh r2, [r4, #0x20]
 	ldr r2, [r4, #0x50]
 	ldr r3, [r3, #0x140]
-	bl func_02035914
+	bl BoardMap_PlaceRandomLots
 	ldrb r0, [r5, #0x1e]
 	mov r7, #0
 	cmp r0, #0
@@ -7218,7 +7218,7 @@ func_02035764: @ 0x02035764
 	mov r1, r7
 	add r0, r0, sb
 	add r2, r2, r8
-	bl func_020AE800
+	bl District_InitFromMapData
 	ldrb r0, [r5, #0x1e]
 	add r7, r7, #1
 	add r8, r8, #0x20
@@ -7255,8 +7255,8 @@ func_02035764: @ 0x02035764
 data_02035910: @ 0x02035910
 	.word 0x021BA624
 
-	arm_func_start func_02035914
-func_02035914: @ 0x02035914
+	arm_func_start BoardMap_PlaceRandomLots
+BoardMap_PlaceRandomLots: @ 0x02035914
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov fp, r1
 	mov r4, r2
@@ -7327,7 +7327,7 @@ func_02035914: @ 0x02035914
 	ldrb r1, [r0, #1]
 	cmp r1, #0xc
 	beq .L_020359B0
-	bl func_02039394
+	bl Square_SetTypeLot
 	add sl, sl, #1
 .L_020359FC:
 	cmp sl, r7
@@ -7347,8 +7347,8 @@ data_02035A24: @ 0x02035A24
 data_02035A28: @ 0x02035A28
 	.word 0x0219C980
 
-	arm_func_start func_02035A2C
-func_02035A2C: @ 0x02035A2C
+	arm_func_start Board_Init
+Board_Init: @ 0x02035A2C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov sb, r0
 	mov r8, r1
@@ -7356,7 +7356,7 @@ func_02035A2C: @ 0x02035A2C
 	mov r1, sb
 	mov r0, #0
 	mov r2, #0x3c
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, data_02035B0C
 	cmp r7, #0
 	strh r0, [sb, #0x34]
@@ -7373,7 +7373,7 @@ func_02035A2C: @ 0x02035A2C
 	ldr r1, [r8, #0x70]
 	add r0, r0, r6
 	add r1, r1, r5
-	bl func_02039364
+	bl Square_ResetAtCell
 	ldr r0, [r8, #0x4c]
 	add r4, r4, #1
 	cmp r4, r0
@@ -7390,7 +7390,7 @@ func_02035A2C: @ 0x02035A2C
 	ldr r0, [r8, #0x48]
 	ldr r1, [r8, #0x50]
 	add r0, r0, r5
-	bl func_020AE89C
+	bl District_Reset
 	ldr r0, [r8, #0x44]
 	add r4, r4, #1
 	cmp r4, r0
@@ -7407,14 +7407,14 @@ func_02035A2C: @ 0x02035A2C
 	mov r0, sb
 	mov r2, r8
 	add r1, r7, #0x5c
-	bl func_02035F88
+	bl Board_LoadState
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global data_02035B0C
 data_02035B0C: @ 0x02035B0C
 	.word 0x00007FFF
 
-	arm_func_start func_02035B10
-func_02035B10: @ 0x02035B10
+	arm_func_start BoardMap_Free
+BoardMap_Free: @ 0x02035B10
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -7722,8 +7722,8 @@ func_02035EAC: @ 0x02035EAC
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_02035EC4
-func_02035EC4: @ 0x02035EC4
+	arm_func_start Board_SaveState
+Board_SaveState: @ 0x02035EC4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r4, r2
 	mov r2, #4
@@ -7742,7 +7742,7 @@ func_02035EC4: @ 0x02035EC4
 	ldr r0, [r5, #0x48]
 	mov r1, r8
 	add r0, r0, sb
-	bl func_020AE918
+	bl District_SaveState
 	ldr r0, [r5, #0x44]
 	add r7, r7, #1
 	cmp r7, r0
@@ -7760,7 +7760,7 @@ func_02035EC4: @ 0x02035EC4
 	ldr r0, [r5, #0x50]
 	mov r1, r8
 	add r0, r0, sb
-	bl func_02039434
+	bl Square_SaveState
 	ldr r0, [r5, #0x4c]
 	add r7, r7, #1
 	cmp r7, r0
@@ -7781,8 +7781,8 @@ func_02035EC4: @ 0x02035EC4
 func_02035F84: @ 0x02035F84
 	bx lr
 
-	arm_func_start func_02035F88
-func_02035F88: @ 0x02035F88
+	arm_func_start Board_LoadState
+Board_LoadState: @ 0x02035F88
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov r5, r1
 	ldrb r1, [r5]
@@ -7810,7 +7810,7 @@ func_02035F88: @ 0x02035F88
 	mov r1, sb
 	mov r2, r7
 	add r0, r0, sl
-	bl func_02039478
+	bl Square_LoadState
 	ldr r0, [r4, #0x4c]
 	add r8, r8, #1
 	cmp r8, r0
@@ -7830,7 +7830,7 @@ func_02035F88: @ 0x02035F88
 	ldr r2, [r4, #0x50]
 	mov r1, r8
 	add r0, r0, sb
-	bl func_020AE93C
+	bl District_LoadState
 	ldr r0, [r4, #0x44]
 	add r7, r7, #1
 	cmp r7, r0
@@ -7877,8 +7877,8 @@ func_02036078: @ 0x02036078
 func_020360B8: @ 0x020360B8
 	bx lr
 
-	arm_func_start func_020360BC
-func_020360BC: @ 0x020360BC
+	arm_func_start Board_FindSquareAtPos
+Board_FindSquareAtPos: @ 0x020360BC
 	push {r3, lr}
 	asr r0, r0, #0xa
 	strh r0, [sp]
@@ -7890,11 +7890,11 @@ func_020360BC: @ 0x020360BC
 	strh r1, [r2]
 	strh r0, [r2, #2]
 	ldr r0, [r2]
-	bl func_020360F0
+	bl Board_FindSquareAtPoint
 	pop {r3, pc}
 
-	arm_func_start func_020360F0
-func_020360F0: @ 0x020360F0
+	arm_func_start Board_FindSquareAtPoint
+Board_FindSquareAtPoint: @ 0x020360F0
 	push {r0, r1, r2, r3}
 
 	arm_func_start func_020360F4
@@ -9055,7 +9055,7 @@ data_02036F44: @ 0x02036F44
 	lsl r1, r0, #1
 	ldrsh r0, [r2, r3]
 	ldrsh r1, [r2, r1]
-	bl func_020052F8
+	bl G3_RotY
 	ldr r3, data_02036F18
 	mov r0, #0x400000
 	str r0, [r3]
@@ -9222,7 +9222,7 @@ data_02036F44: @ 0x02036F44
 	ldr r0, data_02037390
 	ldr r1, data_02037394
 	str r2, [r3, #0x2c]
-	bl func_020052BC
+	bl G3_RotX
 	ldr r3, data_02036F18
 	mov r0, #0x400000
 	str r0, [r3]
@@ -9897,8 +9897,8 @@ data_02037B70: @ 0x02037B70
 data_02037B74: @ 0x02037B74
 	.word 0x04000448
 
-	arm_func_start func_02037B78
-func_02037B78: @ 0x02037B78
+	arm_func_start BoardMap_RefreshSquaresForPlayer
+BoardMap_RefreshSquaresForPlayer: @ 0x02037B78
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	mov sb, r1
@@ -9921,19 +9921,19 @@ func_02037B78: @ 0x02037B78
 	beq .L_02037BFC
 	mov r0, r7
 	mov r1, sb
-	bl func_020397F4
+	bl Square_UpdateLotPaymentBase
 	ldrb r0, [r7, #0x1d]
 	cmp r0, r6
 	bne .L_02037BEC
 	mov r0, r7
 	mov r1, fp
 	mov r2, #0
-	bl func_02039ACC
+	bl Square_SetFlags
 .L_02037BEC:
 	mov r0, r7
 	mov r1, #0xc0
 	mov r2, #0
-	bl func_02039ACC
+	bl Square_SetFlags
 .L_02037BFC:
 	ldr r0, [sl, #0x4c]
 	add r8, r8, #1
@@ -10023,7 +10023,7 @@ func_02037D0C: @ 0x02037D0C
 	add r1, r6, #0x160
 	mov r0, #0
 	mov r2, #0x78
-	bl MemFill32
+	bl MIi_CpuClear32
 	cmp r4, #0x19
 	movlt r1, #1
 	str r5, [r6, #0x160]
@@ -10039,14 +10039,14 @@ func_02037D0C: @ 0x02037D0C
 	str r1, [r6, #0x2c4]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02037D70
-func_02037D70: @ 0x02037D70
+	arm_func_start Player_Init
+Player_Init: @ 0x02037D70
 	push {r3, r4, r5, r6, r7, lr}
 	mov r5, r0
 	mov r7, r1
 	mov r6, r2
 	mov r4, r3
-	bl func_02037EE4
+	bl Player_ClearGameFields
 	add r0, r5, #4
 	mov r1, #0
 	bl func_0203C324
@@ -10079,7 +10079,7 @@ func_02037D70: @ 0x02037D70
 	strh ip, [r2, #0xc6]
 	add r0, r5, #0x1e0
 	strh r3, [r2, #0xc8]
-	bl func_02038E48
+	bl PlayerRecord_Init
 	cmp r4, #0
 	beq .L_02037E28
 	ldr r2, [r5, #0x160]
@@ -10087,7 +10087,7 @@ func_02037D70: @ 0x02037D70
 	mov r0, #0x12c
 	mla r1, r2, r0, r1
 	mov r0, r5
-	bl func_02038BCC
+	bl Player_ReadSaveData
 .L_02037E28:
 	add r0, r5, #0x100
 	ldrsh r0, [r0, #0xbe]
@@ -10095,14 +10095,14 @@ func_02037D70: @ 0x02037D70
 	bne .L_02037E48
 	mov r0, r5
 	mov r1, #1
-	bl func_02038980
+	bl Player_RemoveFromBoard
 	b .L_02037E5C
 .L_02037E48:
 	mov r2, #1
 	mov r0, r5
 	mov r1, #0
 	str r2, [r5, #4]
-	bl func_02037EFC
+	bl Player_PlaceOnSquare
 .L_02037E5C:
 	ldr r0, data_02037E88
 	ldrh r0, [r0, #0xa]
@@ -10160,8 +10160,8 @@ func_02037ED4: @ 0x02037ED4
 data_02037EE0: @ 0x02037EE0
 	.word func_0203C41C
 
-	arm_func_start func_02037EE4
-func_02037EE4: @ 0x02037EE4
+	arm_func_start Player_ClearGameFields
+Player_ClearGameFields: @ 0x02037EE4
 	ldr ip, data_02037EF8
 	add r1, r0, #0x190
 	mov r0, #0
@@ -10169,10 +10169,10 @@ func_02037EE4: @ 0x02037EE4
 	bx ip
 	.global data_02037EF8
 data_02037EF8: @ 0x02037EF8
-	.word MemFill32
+	.word MIi_CpuClear32
 
-	arm_func_start func_02037EFC
-func_02037EFC: @ 0x02037EFC
+	arm_func_start Player_PlaceOnSquare
+Player_PlaceOnSquare: @ 0x02037EFC
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x20
 	mov r4, r0
@@ -10182,7 +10182,7 @@ func_02037EFC: @ 0x02037EFC
 	cmp r2, #0xff
 	addeq sp, sp, #0x20
 	popeq {r4, r5, r6, r7, r8, pc}
-	bl func_02038A74
+	bl Player_GetSquare
 	ldrsh r2, [r0, #0x10]
 	ldrsh r1, [r0, #0x12]
 	cmp r5, #0
@@ -10220,12 +10220,12 @@ func_02037EFC: @ 0x02037EFC
 	add sp, sp, #0x20
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02037FB0
-func_02037FB0: @ 0x02037FB0
+	arm_func_start Player_HasAllMarks
+Player_HasAllMarks: @ 0x02037FB0
 	push {r4, lr}
 	mov r4, r0
 	ldrb r0, [r4, #0x1bc]
-	bl func_0202044C
+	bl MATH_CountPopulation
 	ldrb r1, [r4, #0x1bd]
 	add r0, r0, r1
 	cmp r0, #4
@@ -10233,12 +10233,12 @@ func_02037FB0: @ 0x02037FB0
 	movlt r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_02037FD8
-func_02037FD8: @ 0x02037FD8
+	arm_func_start Player_HasAllMarks2
+Player_HasAllMarks2: @ 0x02037FD8
 	push {r4, lr}
 	mov r4, r0
-	bl func_02038CC0
-	bl func_0202044C
+	bl Player_GetMarks
+	bl MATH_CountPopulation
 	ldrb r1, [r4, #0x1bd]
 	add r0, r0, r1
 	cmp r0, #4
@@ -10246,13 +10246,13 @@ func_02037FD8: @ 0x02037FD8
 	movlt r0, #0
 	pop {r4, pc}
 
-	arm_func_start func_02038000
-func_02038000: @ 0x02038000
+	arm_func_start Player_UseMarks
+Player_UseMarks: @ 0x02038000
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldrb r0, [r4, #0x1bc]
 	mov r5, r1
-	bl func_0202044C
+	bl MATH_CountPopulation
 	cmp r5, #0
 	ldrb r1, [r4, #0x1bd]
 	rsb r0, r0, #4
@@ -10286,8 +10286,8 @@ Player_SetStatusBits: @ 0x0203804C
 	strh r1, [r0, #0xba]
 	bx lr
 
-	arm_func_start func_02038080
-func_02038080: @ 0x02038080
+	arm_func_start Player_CountOwnedType0B0C
+Player_CountOwnedType0B0C: @ 0x02038080
 	push {r4, r5, r6, lr}
 	ldr r1, data_020380EC
 	mov lr, #0
@@ -10322,8 +10322,8 @@ func_02038080: @ 0x02038080
 data_020380EC: @ 0x020380EC
 	.word 0x021BA624
 
-	arm_func_start func_020380F0
-func_020380F0: @ 0x020380F0
+	arm_func_start Player_CountOwnedShopSquares
+Player_CountOwnedShopSquares: @ 0x020380F0
 	push {r4, r5, r6, lr}
 	ldr r1, data_02038168
 	mov lr, #0
@@ -10362,8 +10362,8 @@ func_020380F0: @ 0x020380F0
 data_02038168: @ 0x02038168
 	.word 0x021BA624
 
-	arm_func_start func_0203816C
-func_0203816C: @ 0x0203816C
+	arm_func_start Player_CountSquaresWithFlags
+Player_CountSquaresWithFlags: @ 0x0203816C
 	push {r4, lr}
 	ldr r2, data_020381C8
 	mov r3, #0
@@ -10394,8 +10394,8 @@ func_0203816C: @ 0x0203816C
 data_020381C8: @ 0x020381C8
 	.word 0x021BA624
 
-	arm_func_start func_020381CC
-func_020381CC: @ 0x020381CC
+	arm_func_start Player_CountOwnedExceptKind6
+Player_CountOwnedExceptKind6: @ 0x020381CC
 	push {r3, lr}
 	ldr r1, data_02038240
 	mov r2, #0
@@ -10433,8 +10433,8 @@ func_020381CC: @ 0x020381CC
 data_02038240: @ 0x02038240
 	.word 0x021BA624
 
-	arm_func_start func_02038244
-func_02038244: @ 0x02038244
+	arm_func_start Player_CountRicherPlayers
+Player_CountRicherPlayers: @ 0x02038244
 	push {r4, r5, r6, r7, r8, lr}
 	mov r4, #0
 	mov r6, r0

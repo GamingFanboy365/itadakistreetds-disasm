@@ -94,44 +94,44 @@
 	.type GX_LoadBG0Char, %function
 	.set GXS_LoadBG0Char, 0x0200594C
 	.type GXS_LoadBG0Char, %function
-	.set OS_SetIrqMask, 0x020062FC
-	.type OS_SetIrqMask, %function
+	.set OS_ResetRequestIrqMask, 0x020062FC
+	.type OS_ResetRequestIrqMask, %function
 	.set OS_DisableIrqMask, 0x02006330
 	.type OS_DisableIrqMask, %function
 	.set OS_EnableIrqMask, 0x02006378
 	.type OS_EnableIrqMask, %function
-	.set OS_ResetRequestIrqMask, 0x020063B0
-	.type OS_ResetRequestIrqMask, %function
-	.set func_0200647C, 0x0200647C
-	.type func_0200647C, %function
+	.set OS_SetIrqMask, 0x020063B0
+	.type OS_SetIrqMask, %function
+	.set OS_GetIrqFunction, 0x0200647C
+	.type OS_GetIrqFunction, %function
 	.set OS_SetIrqFunction, 0x02006508
 	.type OS_SetIrqFunction, %function
 	.set OS_GetLockID, 0x020065BC
 	.type OS_GetLockID, %function
 	.set OS_ReleaseLockID, 0x02006614
 	.type OS_ReleaseLockID, %function
-	.set func_020072A8, 0x020072A8
-	.type func_020072A8, %function
+	.set OS_SPrintf, 0x020072A8
+	.type OS_SPrintf, %function
 	.set func_020073CC, 0x020073CC
 	.type func_020073CC, %function
-	.set func_020074BC, 0x020074BC
-	.type func_020074BC, %function
+	.set OS_Sleep, 0x020074BC
+	.type OS_Sleep, %function
 	.set OS_WakeupThreadDirect, 0x020077A8
 	.type OS_WakeupThreadDirect, %function
-	.set func_020078B0, 0x020078B0
-	.type func_020078B0, %function
-	.set func_020078C4, 0x020078C4
-	.type func_020078C4, %function
-	.set func_02007BD4, 0x02007BD4
-	.type func_02007BD4, %function
-	.set func_02008370, 0x02008370
-	.type func_02008370, %function
+	.set OS_IsThreadTerminated, 0x020078B0
+	.type OS_IsThreadTerminated, %function
+	.set OS_JoinThread, 0x020078C4
+	.type OS_JoinThread, %function
+	.set OS_CreateThread, 0x02007BD4
+	.type OS_CreateThread, %function
+	.set OS_ReceiveMessage, 0x02008370
+	.type OS_ReceiveMessage, %function
 	.set OS_InitMessageQueue, 0x020084C4
 	.type OS_InitMessageQueue, %function
-	.set func_020085F8, 0x020085F8
-	.type func_020085F8, %function
-	.set func_02008668, 0x02008668
-	.type func_02008668, %function
+	.set OS_UnlockMutex, 0x020085F8
+	.type OS_UnlockMutex, %function
+	.set OS_LockMutex, 0x02008668
+	.type OS_LockMutex, %function
 	.set DC_InvalidateRange, 0x0200877C
 	.type DC_InvalidateRange, %function
 	.set DC_FlushRange, 0x020087B4
@@ -140,10 +140,10 @@
 	.type OS_GetTick, %function
 	.set OS_IsTickAvailable, 0x02009358
 	.type OS_IsTickAvailable, %function
-	.set func_0200952C, 0x0200952C
-	.type func_0200952C, %function
-	.set func_020095C4, 0x020095C4
-	.type func_020095C4, %function
+	.set OS_CancelAlarm, 0x0200952C
+	.type OS_CancelAlarm, %function
+	.set OS_SetAlarm, 0x020095C4
+	.type OS_SetAlarm, %function
 	.set OS_CreateAlarm, 0x0200977C
 	.type OS_CreateAlarm, %function
 	.set func_0200978C, 0x0200978C
@@ -154,22 +154,22 @@
 	.type OS_DisableInterrupts, %function
 	.set OS_RestoreInterrupts, 0x02009928
 	.type OS_RestoreInterrupts, %function
-	.set func_02009984, 0x02009984
-	.type func_02009984, %function
-	.set func_02009990, 0x02009990
-	.type func_02009990, %function
-	.set func_02009B14, 0x02009B14
-	.type func_02009B14, %function
-	.set func_02009B90, 0x02009B90
-	.type func_02009B90, %function
+	.set OS_SpinWait, 0x02009984
+	.type OS_SpinWait, %function
+	.set OS_WaitVBlankIntr, 0x02009990
+	.type OS_WaitVBlankIntr, %function
+	.set OS_GetOwnerInfo, 0x02009B14
+	.type OS_GetOwnerInfo, %function
+	.set OS_GetMacAddress, 0x02009B90
+	.type OS_GetMacAddress, %function
 	.set OS_Terminate, 0x02009D6C
 	.type OS_Terminate, %function
 	.set MIi_CpuClear16, 0x0200A4EC
 	.type MIi_CpuClear16, %function
 	.set MIi_CpuCopy16, 0x0200A504
 	.type MIi_CpuCopy16, %function
-	.set MemFill32, 0x0200A520
-	.type MemFill32, %function
+	.set MIi_CpuClear32, 0x0200A520
+	.type MIi_CpuClear32, %function
 	.set MIi_CpuCopy32, 0x0200A534
 	.type MIi_CpuCopy32, %function
 	.set MIi_CpuClearFast, 0x0200A564
@@ -196,8 +196,8 @@
 	.type func_0200D128, %function
 	.set func_0200D24C, 0x0200D24C
 	.type func_0200D24C, %function
-	.set func_0200D3E4, 0x0200D3E4
-	.type func_0200D3E4, %function
+	.set FS_SetArchiveProc, 0x0200D3E4
+	.type FS_SetArchiveProc, %function
 	.set func_0200D488, 0x0200D488
 	.type func_0200D488, %function
 	.set FS_InitFile, 0x0200D4B0
@@ -210,32 +210,32 @@
 	.type FS_ReadFile, %function
 	.set func_0200D9A8, 0x0200D9A8
 	.type func_0200D9A8, %function
-	.set func_0200F314, 0x0200F314
-	.type func_0200F314, %function
-	.set func_0200F328, 0x0200F328
-	.type func_0200F328, %function
-	.set func_0200F340, 0x0200F340
-	.type func_0200F340, %function
-	.set func_0200F6E0, 0x0200F6E0
-	.type func_0200F6E0, %function
-	.set func_0200F6F0, 0x0200F6F0
-	.type func_0200F6F0, %function
-	.set func_0200F794, 0x0200F794
-	.type func_0200F794, %function
-	.set func_0200F9A0, 0x0200F9A0
-	.type func_0200F9A0, %function
-	.set func_0200FAE8, 0x0200FAE8
-	.type func_0200FAE8, %function
-	.set func_0200FB94, 0x0200FB94
-	.type func_0200FB94, %function
+	.set TP_CheckError, 0x0200F314
+	.type TP_CheckError, %function
+	.set TP_WaitBusy, 0x0200F328
+	.type TP_WaitBusy, %function
+	.set TP_GetCalibratedPoint, 0x0200F340
+	.type TP_GetCalibratedPoint, %function
+	.set TP_GetLatestIndexInAuto, 0x0200F6E0
+	.type TP_GetLatestIndexInAuto, %function
+	.set TP_RequestAutoSamplingStopAsync, 0x0200F6F0
+	.type TP_RequestAutoSamplingStopAsync, %function
+	.set TP_RequestAutoSamplingStartAsync, 0x0200F794
+	.type TP_RequestAutoSamplingStartAsync, %function
+	.set TP_SetCalibrateParam, 0x0200F9A0
+	.type TP_SetCalibrateParam, %function
+	.set TP_GetUserInfo, 0x0200FAE8
+	.type TP_GetUserInfo, %function
+	.set TP_Init, 0x0200FB94
+	.type TP_Init, %function
 	.set func_0201001C, 0x0201001C
 	.type func_0201001C, %function
 	.set func_020100A8, 0x020100A8
 	.type func_020100A8, %function
-	.set func_02010154, 0x02010154
-	.type func_02010154, %function
-	.set func_020105A4, 0x020105A4
-	.type func_020105A4, %function
+	.set PM_SetLCDPower, 0x02010154
+	.type PM_SetLCDPower, %function
+	.set PM_ForceToPowerOff, 0x020105A4
+	.type PM_ForceToPowerOff, %function
 	.set func_02010C7C, 0x02010C7C
 	.type func_02010C7C, %function
 	.set func_02010E04, 0x02010E04
@@ -326,16 +326,16 @@
 	.type func_0202112C, %function
 	.set func_02021198, 0x02021198
 	.type func_02021198, %function
-	.set func_02021204, 0x02021204
-	.type func_02021204, %function
+	.set memcmp, 0x02021204
+	.type memcmp, %function
 	.set strlen, 0x02024BA0
 	.type strlen, %function
-	.set func_02024BBC, 0x02024BBC
-	.type func_02024BBC, %function
-	.set func_02024C84, 0x02024C84
-	.type func_02024C84, %function
-	.set func_02026BC4, 0x02026BC4
-	.type func_02026BC4, %function
+	.set strcpy, 0x02024BBC
+	.type strcpy, %function
+	.set strncpy, 0x02024C84
+	.type strncpy, %function
+	.set atol, 0x02026BC4
+	.type atol, %function
 	.set Utf16_Snprintf, 0x02028B68
 	.type Utf16_Snprintf, %function
 	.set _ll_udiv, 0x0202D6CC
@@ -374,16 +374,16 @@
 	.type Heap_AllocAligned, %function
 	.set Heap_Free, 0x0205C794
 	.type Heap_Free, %function
-	.set func_0205CD58, 0x0205CD58
-	.type func_0205CD58, %function
+	.set NNS_G2dFontInitUTF16, 0x0205CD58
+	.type NNS_G2dFontInitUTF16, %function
 	.set func_0205CD98, 0x0205CD98
 	.type func_0205CD98, %function
 	.set func_0205CDE0, 0x0205CDE0
 	.type func_0205CDE0, %function
 	.set func_0205DC44, 0x0205DC44
 	.type func_0205DC44, %function
-	.set func_0205DD08, 0x0205DD08
-	.type func_0205DD08, %function
+	.set NNS_G2dCharCanvasInitForBG, 0x0205DD08
+	.type NNS_G2dCharCanvasInitForBG, %function
 	.set func_0205DD4C, 0x0205DD4C
 	.type func_0205DD4C, %function
 	.set func_0205DDEC, 0x0205DDEC
@@ -414,65 +414,65 @@
 	.type func_02082274, %function
 	.set func_02082354, 0x02082354
 	.type func_02082354, %function
-	.set func_02084D94, 0x02084D94
-	.type func_02084D94, %function
+	.set DWC_Init, 0x02084D94
+	.type DWC_Init, %function
 	.set func_02089EC8, 0x02089EC8
 	.type func_02089EC8, %function
 	.set func_02096DEC, 0x02096DEC
 	.type func_02096DEC, %function
-	.set func_02096DF8, 0x02096DF8
-	.type func_02096DF8, %function
-	.set func_020975A8, 0x020975A8
-	.type func_020975A8, %function
-	.set func_020975D4, 0x020975D4
-	.type func_020975D4, %function
-	.set func_02097678, 0x02097678
-	.type func_02097678, %function
-	.set func_020976A8, 0x020976A8
-	.type func_020976A8, %function
-	.set func_020977A4, 0x020977A4
-	.type func_020977A4, %function
-	.set func_02097830, 0x02097830
-	.type func_02097830, %function
-	.set func_02097990, 0x02097990
-	.type func_02097990, %function
-	.set func_02097C58, 0x02097C58
-	.type func_02097C58, %function
-	.set func_0209826C, 0x0209826C
-	.type func_0209826C, %function
-	.set func_0209E884, 0x0209E884
-	.type func_0209E884, %function
-	.set func_0209E9BC, 0x0209E9BC
-	.type func_0209E9BC, %function
-	.set func_0209EE8C, 0x0209EE8C
-	.type func_0209EE8C, %function
-	.set func_0209EEC4, 0x0209EEC4
-	.type func_0209EEC4, %function
-	.set func_0209EFD0, 0x0209EFD0
-	.type func_0209EFD0, %function
-	.set func_0209F27C, 0x0209F27C
-	.type func_0209F27C, %function
-	.set func_0209F754, 0x0209F754
-	.type func_0209F754, %function
-	.set func_0209F7CC, 0x0209F7CC
-	.type func_0209F7CC, %function
-	.set func_0209F868, 0x0209F868
-	.type func_0209F868, %function
-	.set func_0209F8D4, 0x0209F8D4
-	.type func_0209F8D4, %function
-	.set func_020A7D38, 0x020A7D38
-	.type func_020A7D38, %function
-	.set func_020A816C, 0x020A816C
-	.type func_020A816C, %function
-	.set func_020A8234, 0x020A8234
-	.type func_020A8234, %function
+	.set DWCi_BACKUPlConvWifiInfo, 0x02096DF8
+	.type DWCi_BACKUPlConvWifiInfo, %function
+	.set DWC_BACKUPlCheckAddress, 0x020975A8
+	.type DWC_BACKUPlCheckAddress, %function
+	.set DWC_BACKUPlCheckIp, 0x020975D4
+	.type DWC_BACKUPlCheckIp, %function
+	.set DWCi_BACKUPlConvMaskAddr, 0x02097678
+	.type DWCi_BACKUPlConvMaskAddr, %function
+	.set DWCi_BACKUPlConvMaskCidr, 0x020976A8
+	.type DWCi_BACKUPlConvMaskCidr, %function
+	.set DWCi_BACKUPlWritePage, 0x020977A4
+	.type DWCi_BACKUPlWritePage, %function
+	.set DWCi_BACKUPlRead, 0x02097830
+	.type DWCi_BACKUPlRead, %function
+	.set DWCi_BM_GetWiFiInfo, 0x02097990
+	.type DWCi_BM_GetWiFiInfo, %function
+	.set DWC_BM_Init, 0x02097C58
+	.type DWC_BM_Init, %function
+	.set DWCi_AUTH_GetNewWiFiInfo, 0x0209826C
+	.type DWCi_AUTH_GetNewWiFiInfo, %function
+	.set WCM_DisconnectAsync, 0x0209E884
+	.type WCM_DisconnectAsync, %function
+	.set WCM_ConnectAsync, 0x0209E9BC
+	.type WCM_ConnectAsync, %function
+	.set WCM_SearchAsync, 0x0209EE8C
+	.type WCM_SearchAsync, %function
+	.set WCM_CleanupAsync, 0x0209EEC4
+	.type WCM_CleanupAsync, %function
+	.set WCM_StartupAsync, 0x0209EFD0
+	.type WCM_StartupAsync, %function
+	.set WCM_Init, 0x0209F27C
+	.type WCM_Init, %function
+	.set WCM_PointApList, 0x0209F754
+	.type WCM_PointApList, %function
+	.set WCM_LockApList, 0x0209F7CC
+	.type WCM_LockApList, %function
+	.set WCM_CountApList, 0x0209F868
+	.type WCM_CountApList, %function
+	.set WCM_ClearApList, 0x0209F8D4
+	.type WCM_ClearApList, %function
+	.set SOCL_GetHostID, 0x020A7D38
+	.type SOCL_GetHostID, %function
+	.set SOC_Poll, 0x020A816C
+	.type SOC_Poll, %function
+	.set SOC_U32to4U8, 0x020A8234
+	.type SOC_U32to4U8, %function
 	.set func_020A8374, 0x020A8374
 	.type func_020A8374, %function
-	.set func_020A8380, 0x020A8380
-	.type func_020A8380, %function
+	.set SOC_Startup, 0x020A8380
+	.type SOC_Startup, %function
 	.set func_020A8878, 0x020A8878
 	.type func_020A8878, %function
-	.set func_020A8890, 0x020A8890
-	.type func_020A8890, %function
-	.set func_020A8940, 0x020A8940
-	.type func_020A8940, %function
+	.set SOC_SendTo, 0x020A8890
+	.type SOC_SendTo, %function
+	.set SOC_RecvFrom, 0x020A8940
+	.type SOC_RecvFrom, %function

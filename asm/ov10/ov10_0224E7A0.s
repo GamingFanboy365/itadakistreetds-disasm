@@ -128,11 +128,11 @@ ov10_func_0224E91C: @ 0x0224E91C
 	mov r0, #0
 	mov r2, #0x6c
 	str r3, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, r4, #0xa0
 	mov r0, #0
 	mov r2, #0xc
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, ov10_data_0224E9EC
 	bl func_02031210
 	mov r0, #1

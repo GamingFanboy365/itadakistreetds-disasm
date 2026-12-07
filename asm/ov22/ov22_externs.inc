@@ -30,8 +30,8 @@
 	.type G2S_GetBG0CharPtr, %function
 	.set G2_GetBG1CharPtr, 0x02004474
 	.type G2_GetBG1CharPtr, %function
-	.set func_020045F8, 0x020045F8
-	.type func_020045F8, %function
+	.set G2x_SetBlendAlpha_, 0x020045F8
+	.type G2x_SetBlendAlpha_, %function
 	.set func_02004614, 0x02004614
 	.type func_02004614, %function
 	.set GX_LoadBG0Scr, 0x020055EC
@@ -70,16 +70,16 @@
 	.type func_02009D90, %function
 	.set MI_CpuFill8, 0x0200A670
 	.type MI_CpuFill8, %function
-	.set func_02023550, 0x02023550
-	.type func_02023550, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
+	.set sprintf, 0x02023550
+	.type sprintf, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
 	.set _ffix, 0x0202D02C
 	.type _ffix, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
 	.set Sprite_InitFromKnce, 0x02030110
 	.type Sprite_InitFromKnce, %function
 	.set Sprite_StartAnim, 0x02030178
@@ -152,8 +152,8 @@
 	.type func_02033290, %function
 	.set func_02033304, 0x02033304
 	.type func_02033304, %function
-	.set func_02038244, 0x02038244
-	.type func_02038244, %function
+	.set Player_CountRicherPlayers, 0x02038244
+	.type Player_CountRicherPlayers, %function
 	.set func_0203B4BC, 0x0203B4BC
 	.type func_0203B4BC, %function
 	.set func_0203B52C, 0x0203B52C

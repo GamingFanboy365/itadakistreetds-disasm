@@ -4150,7 +4150,7 @@ ov03_func_021DD3DC: @ 0x021DD3DC
 	pop {r4, r5, r6, r7, r8, pc}
 .L_021DD51C:
 	add r0, sp, #8
-	bl func_020975A8
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
@@ -4590,7 +4590,7 @@ ov03_func_021DD9E4: @ 0x021DD9E4
 	blt .L_021DDA44
 .L_021DDA60:
 	add r0, sp, #0
-	bl func_02026BC4
+	bl atol
 	cmp r0, r4
 	movge r0, #1
 	movlt r0, #0
@@ -5065,7 +5065,7 @@ ov03_func_021DDFD8: @ 0x021DDFD8
 	ldr r4, [r0]
 	mov r2, #3
 	add r0, r4, #8
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	movne r0, #3
 	strbne r0, [r4, #0x14]
@@ -5819,11 +5819,11 @@ ov03_func_021DE90C: @ 0x021DE90C
 	cmp r0, #0
 	bne .L_021DE958
 	add r0, r4, #0xc8
-	bl func_020975A8
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .L_021DE958
 	add r0, r4, #0xcc
-	bl func_020975A8
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -5832,18 +5832,18 @@ ov03_func_021DE90C: @ 0x021DE90C
 	cmp r0, #0
 	bne .L_021DE9A4
 	add r0, r4, #0xc0
-	bl func_020975A8
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
 	add r0, r4, #0xc4
-	bl func_020975A8
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
 	add r0, r4, #0xc0
 	add r1, r4, #0xf0
-	bl func_020975D4
+	bl DWC_BACKUPlCheckIp
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -7674,7 +7674,7 @@ ov03_func_021DFEE0: @ 0x021DFEE0
 	bl ov03_func_021E71F4
 	mov r4, r0
 	add r0, r4, #0xf0
-	bl func_020976A8
+	bl DWCi_BACKUPlConvMaskCidr
 	strb r0, [r4, #0xd0]
 	ldrb r0, [r4, #0xf5]
 	cmp r0, #0
@@ -9371,7 +9371,7 @@ ov03_func_021E156C: @ 0x021E156C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0xa
-	bl func_020074BC
+	bl OS_Sleep
 	bl ov03_func_021E12CC
 	bl ov03_func_021E1524
 	bl ov03_func_021E1520
@@ -9801,7 +9801,7 @@ ov03_func_021E1A7C: @ 0x021E1A7C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0xa
-	bl func_020074BC
+	bl OS_Sleep
 	bl ov03_func_021E17A0
 	bl ov03_func_021E1A34
 	bl ov03_func_021E1A30
@@ -10428,7 +10428,7 @@ ov03_func_021E21BC: @ 0x021E21BC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0xa
-	bl func_020074BC
+	bl OS_Sleep
 	bl ov03_func_021E1F1C
 	bl ov03_func_021E2174
 	bl ov03_func_021E2170

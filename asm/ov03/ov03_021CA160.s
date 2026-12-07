@@ -68,7 +68,7 @@ ov03_func_021CA1F4: @ 0x021CA1F4
 	mov r1, #0x20
 	bl Mem_AllocAligned
 	mov r4, r0
-	bl func_02084D94
+	bl DWC_Init
 	cmp r4, #0
 	beq .L_021CA220
 	mov r0, r4
@@ -134,7 +134,7 @@ ov03_func_021CA27C: @ 0x021CA27C
 	bl Mem_Free
 .L_021CA2B0:
 	mov r0, r5
-	bl OS_ResetRequestIrqMask
+	bl OS_SetIrqMask
 	ldr r3, ov03_data_021CA300
 	mov r2, #1
 	ldrh r0, [r3]
@@ -402,7 +402,7 @@ ov03_func_021CA46C: @ 0x021CA46C
 	ldr r4, [sp, #0x10]
 	strb r5, [r4]
 	str r4, [sp]
-	blx func_020A8890
+	blx SOC_SendTo
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -437,7 +437,7 @@ ov03_func_021CA484: @ 0x021CA484
 	add r0, sp, #0
 	movs r1, #1
 	adds r3, r4, #0
-	blx func_020A816C
+	blx SOC_Poll
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r3}
@@ -456,7 +456,7 @@ ov03_func_021CA4D0: @ 0x021CA4D0
 	ldr r4, [sp, #0x10]
 	strb r5, [r4]
 	str r4, [sp]
-	blx func_020A8940
+	blx SOC_RecvFrom
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -555,7 +555,7 @@ ov03_func_021CA55C: @ 0x021CA55C
 	ldr r1, ov03_data_021CA5B8
 	str r0, [r1, #0x18]
 	adds r0, r1, #0
-	blx func_020A8380
+	blx SOC_Startup
 	cmp r0, #0
 	bge .L_021CA596
 	movs r0, #0
@@ -572,7 +572,7 @@ ov03_func_021CA55C: @ 0x021CA55C
 	movs r4, #0x64
 .L_021CA5A0:
 	adds r0, r4, #0
-	blx func_020074BC
+	blx OS_Sleep
 	ldr r0, [r5]
 	cmp r0, #0
 	beq .L_021CA5A0
@@ -5259,7 +5259,7 @@ ov03_func_021CC918: @ 0x021CC918
 	ldr r2, [sp, #4]
 	ldr r2, [r2, #0x28]
 	blx MI_CpuCopy8
-	blx func_0209F8D4
+	blx WCM_ClearApList
 	movs r0, #0
 	ldr r1, [sp, #4]
 	.inst.n 0x1D09 @ adds r1, r1, #4 (imm3 form)
@@ -5281,7 +5281,7 @@ ov03_func_021CC918: @ 0x021CC918
 	ldr r1, ov03_data_021CCAE8
 	movs r2, #0
 	ldr r3, ov03_data_021CCAEC
-	blx func_020095C4
+	blx OS_SetAlarm
 	ldr r0, ov03_data_021CCAF0
 	orrs r6, r0
 	ldr r7, ov03_data_021CCAF4
@@ -5290,7 +5290,7 @@ ov03_func_021CC918: @ 0x021CC918
 	ldr r0, ov03_data_021CCAF8
 	add r1, sp, #0x18
 	movs r2, #1
-	blx func_02008370
+	blx OS_ReceiveMessage
 	ldr r0, [sp, #0x18]
 	cmp r0, #0x13
 	bhi .L_021CCA96
@@ -5350,7 +5350,7 @@ ov03_func_021CC918: @ 0x021CC918
 	cmp r4, #0
 	bne .L_021CC9CA
 	add r0, sp, #0x1c
-	blx func_0200952C
+	blx OS_CancelAlarm
 	ldr r5, ov03_data_021CCAF8
 	add r4, sp, #0x18
 	movs r6, #0
@@ -5358,7 +5358,7 @@ ov03_func_021CC918: @ 0x021CC918
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	blx func_02008370
+	blx OS_ReceiveMessage
 	cmp r0, #1
 	beq .L_021CCAA8
 .L_021CCAB6:
@@ -5467,11 +5467,11 @@ ov03_func_021CCAFC: @ 0x021CCAFC
 	ldr r1, ov03_data_021CCC80
 	movs r2, r6
 	ldr r3, ov03_data_021CCC84
-	blx func_020095C4
+	blx OS_SetAlarm
 	ldr r0, ov03_data_021CCC88
 	add r1, sp, #0x14
 	movs r2, #1
-	blx func_02008370
+	blx OS_ReceiveMessage
 	ldr r0, [sp, #0x14]
 	cmp r0, #0x13
 	bhi .L_021CCC42
@@ -5531,7 +5531,7 @@ ov03_func_021CCAFC: @ 0x021CCAFC
 	.byte 0xF6, 0xDB
 .L_021CCC42:
 	add r0, sp, #0x18
-	blx func_0200952C
+	blx OS_CancelAlarm
 	ldr r5, ov03_data_021CCC88
 	add r4, sp, #0x14
 	movs r6, #0
@@ -5539,7 +5539,7 @@ ov03_func_021CCAFC: @ 0x021CCAFC
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	blx func_02008370
+	blx OS_ReceiveMessage
 	cmp r0, #1
 	beq .L_021CCC4E
 .L_021CCC5C:
@@ -5591,7 +5591,7 @@ ov03_func_021CCC8C: @ 0x021CCC8C
 	adds r0, r6, #0
 	adds r1, r7, #0
 	movs r2, #1
-	blx func_02008370
+	blx OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0xe
 	bne .L_021CCCB4
@@ -5640,7 +5640,7 @@ ov03_func_021CCCC8: @ 0x021CCCC8
 	ldr r0, ov03_data_021CCD78
 	add r1, sp, #0
 	movs r2, #1
-	blx func_02008370
+	blx OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0x14
 	bhi .L_021CCD50
@@ -5755,7 +5755,7 @@ ov03_func_021CCD84: @ 0x021CCD84
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	blx func_02008370
+	blx OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0xf
 	bhi .L_021CCE3A
@@ -6025,7 +6025,7 @@ ov03_func_021CCF80: @ 0x021CCF80
 	ldr r0, ov03_data_021CD05C
 	ldr r0, [r0]
 	ldr r1, ov03_data_021CD070
-	blx func_0209F27C
+	blx WCM_Init
 	cmp r0, #0
 	beq .L_021CD000
 	adds r0, r4, #0
@@ -6047,7 +6047,7 @@ ov03_func_021CCF80: @ 0x021CCF80
 	ldr r0, ov03_data_021CD058
 	ldr r0, [r0]
 	ldr r1, ov03_data_021CD074
-	blx func_0209EFD0
+	blx WCM_StartupAsync
 	cmp r0, #3
 	beq .L_021CD02C
 	adds r0, r4, #0
@@ -6160,7 +6160,7 @@ ov03_func_021CD078: @ 0x021CD078
 	ldr r1, [r1]
 	ldr r2, ov03_data_021CD118
 	ldr r2, [r2]
-	blx func_0209E9BC
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	bne .L_021CD106
 	movs r1, #8
@@ -6204,7 +6204,7 @@ ov03_func_021CD128: @ 0x021CD128
 	ldr r0, [r0]
 	cmp r0, #3
 	bne .L_021CD162
-	blx func_0209EEC4
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq .L_021CD14E
 	adds r0, r4, #0
@@ -6256,7 +6256,7 @@ ov03_func_021CD190: @ 0x021CD190
 	ldr r0, [r0]
 	cmp r0, #7
 	bne .L_021CD1BC
-	blx func_0209E884
+	blx WCM_DisconnectAsync
 	cmp r0, #3
 	bne .L_021CD1BC
 	movs r1, #4
@@ -6292,7 +6292,7 @@ ov03_func_021CD1D0: @ 0x021CD1D0
 	movs r0, #0
 	adds r1, r0, #0
 	adds r2, r0, #0
-	blx func_0209EE8C
+	blx WCM_SearchAsync
 	cmp r0, #3
 	bne .L_021CD202
 	movs r1, #4
@@ -6407,7 +6407,7 @@ ov03_func_021CD214: @ 0x021CD214
 	ldr r1, [r1]
 	ldr r2, ov03_data_021CD308
 	ldr r2, [r2]
-	blx func_0209EE8C
+	blx WCM_SearchAsync
 	cmp r0, #3
 	bne .L_021CD2F8
 	movs r1, #6
@@ -6474,8 +6474,8 @@ ov03_func_021CD328: @ 0x021CD328
 	adds r5, r0, #0
 	adds r7, r1, #0
 	movs r0, #1
-	blx func_0209F7CC
-	blx func_0209F868
+	blx WCM_LockApList
+	blx WCM_CountApList
 	adds r6, r0, #0
 	cmp r6, #0
 	ble .L_021CD362
@@ -6487,7 +6487,7 @@ ov03_func_021CD328: @ 0x021CD328
 	bge .L_021CD362
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	blx func_0209F754
+	blx WCM_PointApList
 	adds r1, r5, #0
 	movs r2, #0xc0
 	blx MIi_CpuCopy32
@@ -6497,7 +6497,7 @@ ov03_func_021CD328: @ 0x021CD328
 	blt .L_021CD346
 .L_021CD362:
 	movs r0, #0
-	blx func_0209F7CC
+	blx WCM_LockApList
 	adds r0, r6, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6899,7 +6899,7 @@ ov03_func_021CD818: @ 0x021CD818
 	b .L_021CD836
 .L_021CD830:
 	adds r0, r5, #0
-	blx func_020074BC
+	blx OS_Sleep
 .L_021CD836:
 	ldr r0, [r4]
 	cmp r0, #1
@@ -6908,9 +6908,9 @@ ov03_func_021CD818: @ 0x021CD818
 	ble .L_021CD830
 .L_021CD840:
 	ldr r0, ov03_data_021CD8BC
-	blx func_020074BC
+	blx OS_Sleep
 	ldr r0, ov03_data_021CD8C0
-	blx func_020078B0
+	blx OS_IsThreadTerminated
 	cmp r0, #0
 	bne .L_021CD868
 	ldr r4, ov03_data_021CD8C0
@@ -6918,9 +6918,9 @@ ov03_func_021CD818: @ 0x021CD818
 	adds r0, r4, #0
 	blx OS_WakeupThreadDirect
 	adds r0, r4, #0
-	blx func_020078C4
+	blx OS_JoinThread
 	adds r0, r4, #0
-	blx func_020078B0
+	blx OS_IsThreadTerminated
 	cmp r0, #0
 	beq .L_021CD852
 .L_021CD868:
@@ -7075,7 +7075,7 @@ ov03_func_021CD8D0: @ 0x021CD8D0
 	movs r4, #7
 	bics r3, r4
 	adds r3, r5, r3
-	blx func_02007BD4
+	blx OS_CreateThread
 	movs r1, #1
 	ldr r0, ov03_data_021CD9C4
 	str r1, [r0]
@@ -10678,7 +10678,7 @@ ov03_func_021CF244: @ 0x021CF244
 	add r0, sp, #0x58
 	add r1, sp, #0x60
 	movs r2, #8
-	blx func_02021204
+	blx memcmp
 	cmp r0, #0
 	beq .L_021CF41E
 	movs r0, #0
@@ -11049,7 +11049,7 @@ ov03_func_021CF684: @ 0x021CF684
 	b .L_021CFA68
 .L_021CF6C0:
 	ldr r0, ov03_data_021CFA10
-	blx func_020074BC
+	blx OS_Sleep
 	ldr r0, [r6]
 	cmp r0, #0xa
 	bls .L_021CF6CE
@@ -11334,7 +11334,7 @@ ov03_func_021CFAA0: @ 0x021CFAA0
 	str r0, [sp]
 	ldr r0, ov03_data_021CFC1C
 	ldr r1, ov03_data_021CFC20
-	blx func_02024BBC
+	blx strcpy
 	ldr r1, ov03_data_021CFC20
 	ldr r0, [r1, #0x2c]
 	cmp r0, #3
@@ -11761,7 +11761,7 @@ ov03_func_021CFED0: @ 0x021CFED0
 	strb r2, [r0, #5]
 	add r0, sp, #0
 	movs r2, #6
-	blx func_02021204
+	blx memcmp
 	cmp r0, #0
 	bgt .L_021CFF7E
 	add r1, sp, #4
@@ -11858,7 +11858,7 @@ ov03_data_021CFFE8: @ 0x021CFFE8
 ov03_func_021CFFEC: @ 0x021CFFEC
 	push {lr}
 	sub sp, #4
-	blx func_02009B90
+	blx OS_GetMacAddress
 	movs r0, #1
 	add sp, #4
 	pop {r3}
@@ -12472,9 +12472,9 @@ ov03_func_021D0440: @ 0x021D0440
 	str r0, [sp, #8]
 	ldr r0, ov03_data_021D0480
 	strh r0, [r1, #2]
-	blx func_020A7D38
+	blx SOCL_GetHostID
 	add r1, sp, #0xc
-	blx func_020A8234
+	blx SOC_U32to4U8
 	str r4, [sp]
 	adds r0, r5, #0
 	add r1, sp, #4
@@ -12498,7 +12498,7 @@ ov03_func_021D0484: @ 0x021D0484
 	adds r1, r3, #0
 	ldr r2, [sp, #8]
 	movs r3, #0
-	blx func_020A8890
+	blx SOC_SendTo
 	cmp r0, #0
 	bge .L_021D049C
 	movs r0, #3
@@ -12581,12 +12581,12 @@ ov03_func_021D04A4: @ 0x021D04A4
 	ldr r1, ov03_data_021D0770
 	ldr r2, [sp, #0x2c]
 	ldr r3, ov03_data_021D0774
-	blx func_020095C4
+	blx OS_SetAlarm
 	movs r5, #1
 	ldr r4, [sp, #0x30]
 .L_021D0538:
 	movs r0, #0xa
-	blx func_020074BC
+	blx OS_Sleep
 	bl ov03_func_021CDABC
 	ldr r1, ov03_data_021D0768
 	ldr r1, [r1]
@@ -12642,7 +12642,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	bne .L_021D0538
 .L_021D05D4:
 	adds r0, r6, #0
-	blx func_0200952C
+	blx OS_CancelAlarm
 .L_021D05DA:
 	bl ov03_func_021D0C90
 	cmp r0, #0
@@ -12765,7 +12765,7 @@ ov03_func_021D04A4: @ 0x021D04A4
 	str r3, [r0]
 	ldr r0, ov03_data_021D0788
 	adds r1, r4, #4
-	blx func_02024BBC
+	blx strcpy
 	ldr r1, ov03_data_021D078C
 	adds r0, r4, #0
 	adds r0, #0x28
@@ -12946,7 +12946,7 @@ ov03_func_021D0790: @ 0x021D0790
 	adds r2, r0, #0
 	add r0, sp, #0x30
 	adds r1, r4, #4
-	blx func_02021204
+	blx memcmp
 	cmp r0, #0
 	bne .L_021D0838
 	adds r0, r5, #0
@@ -12954,7 +12954,7 @@ ov03_func_021D0790: @ 0x021D0790
 	adds r1, r4, #0
 	adds r1, #0x28
 	movs r2, #4
-	blx func_02021204
+	blx memcmp
 	cmp r0, #0
 	bne .L_021D0838
 	ldrh r1, [r5, #0x2e]
@@ -13027,7 +13027,7 @@ ov03_func_021D0790: @ 0x021D0790
 	adds r2, r0, #0
 	adds r0, r7, #0
 	ldr r1, ov03_data_021D0960
-	blx func_02021204
+	blx memcmp
 	cmp r0, #0
 	bne .L_021D08C0
 	ldrh r0, [r4, #0x2e]
@@ -13075,7 +13075,7 @@ ov03_func_021D0790: @ 0x021D0790
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r7, #0
-	blx func_02021204
+	blx memcmp
 	cmp r0, #0
 	bne .L_021D0924
 	ldrh r0, [r5, #0x2e]
@@ -13137,7 +13137,7 @@ ov03_func_021D0964: @ 0x021D0964
 	movs r6, #0xa
 .L_021D097C:
 	adds r0, r6, #0
-	blx func_020074BC
+	blx OS_Sleep
 	bl ov03_func_021D0C90
 	cmp r0, #0
 	beq .L_021D09A4
@@ -13224,7 +13224,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	ldr r1, ov03_data_021D0B04
 	movs r2, #0
 	ldr r3, ov03_data_021D0B08
-	blx func_020095C4
+	blx OS_SetAlarm
 	movs r4, #0
 	movs r0, #7
 	mvns r0, r0
@@ -13248,7 +13248,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	b .L_021D0AC0
 .L_021D0A48:
 	movs r0, #0xa
-	blx func_020074BC
+	blx OS_Sleep
 	bl ov03_func_021D0C90
 	cmp r0, #0
 	beq .L_021D0ABC
@@ -13313,7 +13313,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	bne .L_021D0A28
 .L_021D0AC0:
 	add r0, sp, #8
-	blx func_0200952C
+	blx OS_CancelAlarm
 .L_021D0AC6:
 	bl ov03_func_021D0C90
 	cmp r0, #0
@@ -13324,7 +13324,7 @@ ov03_func_021D09CC: @ 0x021D09CC
 	ldr r0, ov03_data_021D0B14
 	str r1, [r0]
 	ldr r0, ov03_data_021D0B18
-	blx func_020A8380
+	blx SOC_Startup
 	cmp r0, #0
 	bge .L_021D0AE8
 	movs r0, #1
@@ -13382,7 +13382,7 @@ ov03_func_021D0B20: @ 0x021D0B20
 	movs r6, #0xa
 .L_021D0B30:
 	adds r0, r6, #0
-	blx func_020074BC
+	blx OS_Sleep
 	bl ov03_func_021D0C90
 	cmp r0, #0
 	beq .L_021D0B58
@@ -13482,7 +13482,7 @@ ov03_func_021D0B80: @ 0x021D0B80
 	bx r3
 .L_021D0BE8:
 	movs r0, #0xa
-	blx func_020074BC
+	blx OS_Sleep
 	bl ov03_func_021D0C90
 	cmp r0, #0
 	beq .L_021D0C1A
@@ -13664,13 +13664,13 @@ ov03_func_021D0D04: @ 0x021D0D04
 	cmp r2, #0
 	ble .L_021D0D24
 	ldr r0, ov03_data_021D0D2C
-	blx func_02008668
+	blx OS_LockMutex
 	adds r0, r4, #0
 	ldr r1, ov03_data_021D0D30
 	ldr r1, [r1]
 	blx r1
 	ldr r0, ov03_data_021D0D2C
-	blx func_020085F8
+	blx OS_UnlockMutex
 .L_021D0D24:
 	pop {r4}
 	pop {r3}
@@ -13690,14 +13690,14 @@ ov03_func_021D0D34: @ 0x021D0D34
 	cmp r4, #0
 	ble .L_021D0D5A
 	ldr r0, ov03_data_021D0D64
-	blx func_02008668
+	blx OS_LockMutex
 	adds r0, r4, #0
 	ldr r1, ov03_data_021D0D68
 	ldr r1, [r1]
 	blx r1
 	adds r4, r0, #0
 	ldr r0, ov03_data_021D0D64
-	blx func_020085F8
+	blx OS_UnlockMutex
 	adds r0, r4, #0
 	pop {r4}
 	pop {r3}
@@ -13771,7 +13771,7 @@ ov03_func_021D0D78: @ 0x021D0D78
 	ldr r0, ov03_data_021D0E54
 	ldr r0, [r0]
 	ldr r1, ov03_data_021D0E68
-	blx func_0209F27C
+	blx WCM_Init
 	cmp r0, #0
 	beq .L_021D0DF8
 	adds r0, r4, #0
@@ -13793,7 +13793,7 @@ ov03_func_021D0D78: @ 0x021D0D78
 	ldr r0, ov03_data_021D0E50
 	ldr r0, [r0]
 	ldr r1, ov03_data_021D0E6C
-	blx func_0209EFD0
+	blx WCM_StartupAsync
 	cmp r0, #3
 	beq .L_021D0E24
 	adds r0, r4, #0
@@ -13906,7 +13906,7 @@ ov03_func_021D0E70: @ 0x021D0E70
 	ldr r1, [r1]
 	ldr r2, ov03_data_021D0F10
 	ldr r2, [r2]
-	blx func_0209E9BC
+	blx WCM_ConnectAsync
 	cmp r0, #3
 	bne .L_021D0EFE
 	movs r1, #8
@@ -13950,7 +13950,7 @@ ov03_func_021D0F20: @ 0x021D0F20
 	ldr r0, [r0]
 	cmp r0, #3
 	bne .L_021D0F5A
-	blx func_0209EEC4
+	blx WCM_CleanupAsync
 	cmp r0, #3
 	beq .L_021D0F46
 	adds r0, r4, #0
@@ -14002,7 +14002,7 @@ ov03_func_021D0F88: @ 0x021D0F88
 	ldr r0, [r0]
 	cmp r0, #7
 	bne .L_021D0FB4
-	blx func_0209E884
+	blx WCM_DisconnectAsync
 	cmp r0, #3
 	bne .L_021D0FB4
 	movs r1, #4
@@ -14113,7 +14113,7 @@ ov03_func_021D0FC8: @ 0x021D0FC8
 	ldr r1, [r1]
 	ldr r2, ov03_data_021D10B4
 	ldr r2, [r2]
-	blx func_0209EE8C
+	blx WCM_SearchAsync
 	cmp r0, #3
 	bne .L_021D10A4
 	movs r1, #6
@@ -14180,8 +14180,8 @@ ov03_func_021D10D4: @ 0x021D10D4
 	adds r5, r0, #0
 	adds r7, r1, #0
 	movs r0, #1
-	blx func_0209F7CC
-	blx func_0209F868
+	blx WCM_LockApList
+	blx WCM_CountApList
 	adds r6, r0, #0
 	cmp r6, #0
 	ble .L_021D110E
@@ -14193,7 +14193,7 @@ ov03_func_021D10D4: @ 0x021D10D4
 	bge .L_021D110E
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	blx func_0209F754
+	blx WCM_PointApList
 	adds r1, r5, #0
 	movs r2, #0xc0
 	blx MIi_CpuCopy32
@@ -14203,7 +14203,7 @@ ov03_func_021D10D4: @ 0x021D10D4
 	blt .L_021D10F2
 .L_021D110E:
 	movs r0, #0
-	blx func_0209F7CC
+	blx WCM_LockApList
 	adds r0, r6, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}

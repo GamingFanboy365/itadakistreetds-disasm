@@ -107,11 +107,11 @@ ov06_func_0224E7FC: @ 0x0224E7FC
 	str r3, [r5, #0x704]
 	str lr, [r4, #4]
 	str ip, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, r4, #0x3ac
 	mov r0, #0
 	mov r2, #0x44
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #1
 	mov r2, #0x4a0
 	ldr r3, ov06_data_0224EB78
@@ -698,7 +698,7 @@ ov06_func_0224F11C: @ 0x0224F11C
 	str r0, [r5, #0x398]
 	bne .L_0224F178
 	mov r0, r4
-	bl func_02038A74
+	bl Player_GetSquare
 	ldrb r2, [r0, #9]
 	ldr r1, ov06_data_0224F1F8
 	mov r0, #0x28
@@ -733,7 +733,7 @@ ov06_func_0224F11C: @ 0x0224F11C
 	ldr r2, [r1, #0x1ac]
 	orr r2, r2, #8
 	str r2, [r1, #0x1ac]
-	bl func_02038A74
+	bl Player_GetSquare
 	mov r1, r0
 	mov r0, r4
 	mov r2, #0
@@ -1083,7 +1083,7 @@ ov06_func_0224F630: @ 0x0224F630
 	mov r0, #0
 	mov r2, #0x90
 	mov r4, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	str r7, [r5, #0x9c]
 	str r6, [r5, #0x80]
 	ldrsh r1, [r6, #0x10]
@@ -1413,7 +1413,7 @@ ov06_func_0224FA60: @ 0x0224FA60
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global ov06_data_0224FACC

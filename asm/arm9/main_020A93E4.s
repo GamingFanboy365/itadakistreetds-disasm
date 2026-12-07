@@ -87,19 +87,19 @@ func_020A941C: @ 0x020A941C
 	mov r3, r6
 	str r0, [sp, #4]
 	add r7, r8, r6, lsl #1
-	bl func_020AD440
+	bl CPSi_big_from_char
 	ldr r1, data_020A96CC
 	ldr r2, [sl, #0x5a0]
 	mov r0, r8
 	add r1, sl, r1
 	mov r3, r6
-	bl func_020AD440
+	bl CPSi_big_from_char
 	ldr r1, data_020A96D0
 	mov r0, r7
 	mov r2, r4
 	add r1, sl, r1
 	mov r3, r6
-	bl func_020AD440
+	bl CPSi_big_from_char
 	bl func_020ABFDC
 	mov r3, r6
 	mov r6, r0
@@ -107,7 +107,7 @@ func_020A941C: @ 0x020A941C
 	mov r2, r8
 	mov r0, sb
 	str r7, [sp]
-	bl func_020AD96C
+	bl CPSi_big_power
 	mov r0, r6
 	bl func_020ABFA4
 	ldr r1, data_020A96C4
@@ -179,7 +179,7 @@ func_020A941C: @ 0x020A941C
 	mov r3, r2
 	add r1, r4, #9
 	str fp, [sp]
-	bl func_020A1668
+	bl CPSi_TcpWrite2Raw
 	mov r0, sl
 	add r1, r6, #5
 	add r2, r4, #4
@@ -309,7 +309,7 @@ func_020A96D4: @ 0x020A96D4
 	mov r3, r2
 	add r1, r4, #5
 	str r8, [sp]
-	bl func_020A1668
+	bl CPSi_TcpWrite2Raw
 	mov r0, r7
 	mov r2, r4
 	add r1, r6, #5
@@ -411,7 +411,7 @@ func_020A9884: @ 0x020A9884
 	mov r0, r4
 	mov r3, r2
 	str r6, [sp]
-	bl func_020A1668
+	bl CPSi_TcpWrite2Raw
 	ldr r1, data_020A99E0
 	mov r0, r4
 	ldr r1, [r1]
@@ -578,7 +578,7 @@ func_020A99E4: @ 0x020A99E4
 	mov r3, r2
 	add r1, r4, #5
 	str sb, [sp]
-	bl func_020A1668
+	bl CPSi_TcpWrite2Raw
 	ldr r1, data_020A9C58
 	mov r0, r6
 	ldr r1, [r1]
@@ -604,20 +604,20 @@ func_020A9C5C: @ 0x020A9C5C
 	mov r6, r0
 	add r0, sp, #0
 	mov r5, r1
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	bl OS_DisableInterrupts
 	mov r4, r0
 	ldr r1, data_020A9CC8
 	add r0, sp, #0
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r1, r6
 	mov r2, r5
 	add r0, sp, #0
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	ldr r1, data_020A9CC8
 	add r0, sp, #0
-	bl func_020AC988
+	bl CPSi_sha1_result
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	ldr r0, data_020A9CCC
@@ -677,16 +677,16 @@ func_020A9CD0: @ 0x020A9CD0
 	cmp r1, #0x14
 	bne .L_020A9DDC
 	mov r0, r6
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	bl OS_DisableInterrupts
 	mov r8, r0
 	ldr r1, data_020A9E10
 	mov r0, r6
 	mov r2, fp
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r6
 	add r1, sp, #8
-	bl func_020AC94C
+	bl CPSi_sha1_result_prng
 	ldr r2, data_020A9E14
 	mov ip, r5
 	mov lr, r4
@@ -740,7 +740,7 @@ func_020A9E18: @ 0x020A9E18
 .L_020A9E2C:
 	mov r0, r6
 	mov r1, r5
-	bl func_020A1B54
+	bl CPSi_TcpReadRaw
 	ldr r1, [sp]
 	cmp r1, #0
 	moveq r0, #9
@@ -763,7 +763,7 @@ func_020A9E18: @ 0x020A9E18
 	mov r1, r5
 	mov r0, #2
 	str r2, [sp]
-	bl func_020A1A14
+	bl CPSi_SocConsumeRaw
 	ldr r1, data_020A9FCC
 	ldr r0, [sp]
 	ldr r1, [r1]
@@ -1045,11 +1045,11 @@ func_020AA234: @ 0x020AA234
 	mov r5, r1
 	mov r4, r2
 	add r0, r6, #0x2ec
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r1, r5
 	mov r2, r4
 	add r0, r6, #0x3a4
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	pop {r4, r5, r6, lr}
 	bx lr
 
@@ -1064,7 +1064,7 @@ func_020AA264: @ 0x020AA264
 .L_020AA27C:
 	mov r0, r4
 	mov r1, r5
-	bl func_020A1B54
+	bl CPSi_TcpReadRaw
 	ldr r1, [sp]
 	cmp r1, #0
 	addeq sp, sp, #4
@@ -1078,7 +1078,7 @@ func_020AA264: @ 0x020AA264
 	bl MI_CpuCopy8
 	ldr r0, [sp]
 	mov r1, r5
-	bl func_020A1A14
+	bl CPSi_SocConsumeRaw
 	ldr r0, [sp]
 	sub r6, r6, r0
 	cmp r6, #0
@@ -1109,11 +1109,11 @@ func_020AA2E4: @ 0x020AA2E4
 .L_020AA320:
 	add r7, r6, #0x3fc
 	mov r0, r7
-	bl func_020AC47C
+	bl CPSi_md5_init
 	ldr r1, [r6, #0xbc]
 	mov r0, r7
 	mov r2, #0x10
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	add r0, sp, #0
 	mov r1, #0x36
 	mov r2, #0x30
@@ -1121,28 +1121,28 @@ func_020AA2E4: @ 0x020AA2E4
 	mov r0, r7
 	add r1, sp, #0
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r7
 	add r1, r6, #0x1cc
 	mov r2, #8
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r7
 	mov r1, r5
 	mov r2, #1
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r7
 	add r1, r5, #3
 	add r2, r4, #2
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r7
 	mov r1, r8
-	bl func_020AC348
+	bl CPSi_md5_result
 	mov r0, r7
-	bl func_020AC47C
+	bl CPSi_md5_init
 	ldr r1, [r6, #0xbc]
 	mov r0, r7
 	mov r2, #0x10
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	add r0, sp, #0
 	mov r1, #0x5c
 	mov r2, #0x30
@@ -1150,24 +1150,24 @@ func_020AA2E4: @ 0x020AA2E4
 	mov r0, r7
 	add r1, sp, #0
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r7
 	mov r1, r8
 	mov r2, #0x10
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r7
 	mov r1, r8
-	bl func_020AC348
+	bl CPSi_md5_result
 	add r4, r4, #0x10
 	b .L_020AA4C4
 .L_020AA3F4:
 	add r7, r6, #0x348
 	mov r0, r7
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	ldr r1, [r6, #0xbc]
 	mov r0, r7
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	add r0, sp, #0
 	mov r1, #0x36
 	mov r2, #0x28
@@ -1175,28 +1175,28 @@ func_020AA2E4: @ 0x020AA2E4
 	mov r0, r7
 	add r1, sp, #0
 	mov r2, #0x28
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r7
 	add r1, r6, #0x1cc
 	mov r2, #8
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r7
 	mov r1, r5
 	mov r2, #1
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r7
 	add r1, r5, #3
 	add r2, r4, #2
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r7
 	mov r1, r8
-	bl func_020AC988
+	bl CPSi_sha1_result
 	mov r0, r7
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	ldr r1, [r6, #0xbc]
 	mov r0, r7
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	add r0, sp, #0
 	mov r1, #0x5c
 	mov r2, #0x28
@@ -1204,14 +1204,14 @@ func_020AA2E4: @ 0x020AA2E4
 	mov r0, r7
 	add r1, sp, #0
 	mov r2, #0x28
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r7
 	mov r1, r8
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r7
 	mov r1, r8
-	bl func_020AC988
+	bl CPSi_sha1_result
 	add r4, r4, #0x14
 .L_020AA4C4:
 	asr r0, r4, #8
@@ -1220,7 +1220,7 @@ func_020AA2E4: @ 0x020AA2E4
 	add r0, r6, #0xc8
 	add r1, r5, #5
 	strb r4, [r5, #4]
-	bl func_020AD2BC
+	bl CPSi_rc4_crypt
 	add r0, r6, #0x1d4
 	bl func_020AA750
 	add r0, r4, #5
@@ -1253,11 +1253,11 @@ func_020AA4F8: @ 0x020AA4F8
 	add r4, r7, #0x3fc
 	mov r0, r4
 	strb r5, [r6, #4]
-	bl func_020AC47C
+	bl CPSi_md5_init
 	ldr r1, [r7, #0x1d4]
 	mov r0, r4
 	mov r2, #0x10
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	add r0, sp, #0x14
 	mov r1, #0x36
 	mov r2, #0x30
@@ -1265,28 +1265,28 @@ func_020AA4F8: @ 0x020AA4F8
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	add r1, r7, #0x2e4
 	mov r2, #8
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	mov r1, r6
 	mov r2, #1
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	add r1, r6, #3
 	add r2, r5, #2
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	add r1, sp, #0
-	bl func_020AC348
+	bl CPSi_md5_result
 	mov r0, r4
-	bl func_020AC47C
+	bl CPSi_md5_init
 	ldr r1, [r7, #0x1d4]
 	mov r0, r4
 	mov r2, #0x10
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	add r0, sp, #0x14
 	mov r1, #0x5c
 	mov r2, #0x30
@@ -1294,14 +1294,14 @@ func_020AA4F8: @ 0x020AA4F8
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	add r1, sp, #0
 	mov r2, #0x10
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	add r1, sp, #0
-	bl func_020AC348
+	bl CPSi_md5_result
 	mov r4, #0x10
 	b .L_020AA6FC
 .L_020AA61C:
@@ -1311,11 +1311,11 @@ func_020AA4F8: @ 0x020AA4F8
 	add r4, r7, #0x348
 	mov r0, r4
 	strb r5, [r6, #4]
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	ldr r1, [r7, #0x1d4]
 	mov r0, r4
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	add r0, sp, #0x14
 	mov r1, #0x36
 	mov r2, #0x28
@@ -1323,28 +1323,28 @@ func_020AA4F8: @ 0x020AA4F8
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r2, #0x28
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	add r1, r7, #0x2e4
 	mov r2, #8
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	mov r1, r6
 	mov r2, #1
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	add r1, r6, #3
 	add r2, r5, #2
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	add r1, sp, #0
-	bl func_020AC988
+	bl CPSi_sha1_result
 	mov r0, r4
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	ldr r1, [r7, #0x1d4]
 	mov r0, r4
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	add r0, sp, #0x14
 	mov r1, #0x5c
 	mov r2, #0x28
@@ -1352,21 +1352,21 @@ func_020AA4F8: @ 0x020AA4F8
 	mov r0, r4
 	add r1, sp, #0x14
 	mov r2, #0x28
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	add r1, sp, #0
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	add r1, sp, #0
-	bl func_020AC988
+	bl CPSi_sha1_result
 	mov r4, #0x14
 .L_020AA6FC:
 	add r0, r6, #5
 	add r1, sp, #0
 	mov r2, r4
 	add r0, r0, r5
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	movne r0, #9
 	strbne r0, [r7, #0x455]
@@ -1382,7 +1382,7 @@ func_020AA734: @ 0x020AA734
 	push {r4, lr}
 	add r0, r0, #0x1e0
 	mov r4, r2
-	bl func_020AD2BC
+	bl CPSi_rc4_crypt
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
@@ -1421,7 +1421,7 @@ func_020AA774: @ 0x020AA774
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, #0x10
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	movne r0, #9
 	addne sp, sp, #0x14
@@ -1443,7 +1443,7 @@ func_020AA774: @ 0x020AA774
 	add r1, sp, #0
 	add r0, r4, #0x10
 	mov r2, #0x14
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	movne r0, #9
 	strbne r0, [r5, #0x455]
@@ -1466,18 +1466,18 @@ func_020AA83C: @ 0x020AA83C
 	ldr r1, data_020AA91C
 	mov r0, r4
 	mov r2, #4
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	b .L_020AA880
 .L_020AA870:
 	ldr r1, data_020AA920
 	mov r0, r4
 	mov r2, #4
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 .L_020AA880:
 	mov r0, r4
 	mov r1, r6
 	mov r2, #0x30
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	add r0, sp, #0
 	mov r1, #0x36
 	mov r2, #0x28
@@ -1485,16 +1485,16 @@ func_020AA83C: @ 0x020AA83C
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, #0x28
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	mov r1, r5
-	bl func_020AC988
+	bl CPSi_sha1_result
 	mov r0, r4
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	mov r1, r6
 	mov r0, r4
 	mov r2, #0x30
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	add r0, sp, #0
 	mov r1, #0x5c
 	mov r2, #0x28
@@ -1502,14 +1502,14 @@ func_020AA83C: @ 0x020AA83C
 	mov r0, r4
 	add r1, sp, #0
 	mov r2, #0x28
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x14
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	mov r1, r5
-	bl func_020AC988
+	bl CPSi_sha1_result
 	add sp, sp, #0x28
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -1533,18 +1533,18 @@ func_020AA924: @ 0x020AA924
 	ldr r1, data_020AAA04
 	mov r0, r4
 	mov r2, #4
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	b .L_020AA968
 .L_020AA958:
 	ldr r1, data_020AAA08
 	mov r0, r4
 	mov r2, #4
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 .L_020AA968:
 	mov r0, r4
 	mov r1, r6
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	add r0, sp, #0
 	mov r1, #0x36
 	mov r2, #0x30
@@ -1552,16 +1552,16 @@ func_020AA924: @ 0x020AA924
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	mov r1, r5
-	bl func_020AC348
+	bl CPSi_md5_result
 	mov r0, r4
-	bl func_020AC47C
+	bl CPSi_md5_init
 	mov r1, r6
 	mov r0, r4
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	add r0, sp, #0
 	mov r1, #0x5c
 	mov r2, #0x30
@@ -1569,14 +1569,14 @@ func_020AA924: @ 0x020AA924
 	mov r0, r4
 	add r1, sp, #0
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x10
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	mov r1, r5
-	bl func_020AC348
+	bl CPSi_md5_result
 	add sp, sp, #0x30
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -1648,7 +1648,7 @@ func_020AAA4C: @ 0x020AAA4C
 .L_020AAAD8:
 	add r7, sl, #0x348
 	mov r0, r7
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	add r0, sb, #0x41
 	strb r0, [sp, #0x18]
 	add r0, sb, #1
@@ -1659,7 +1659,7 @@ func_020AAA4C: @ 0x020AAA4C
 	mov r0, r7
 	mov r1, r5
 	mov r2, r4
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	add r8, r8, #1
 	add r0, sb, #1
 	cmp r8, r0
@@ -1668,33 +1668,33 @@ func_020AAA4C: @ 0x020AAA4C
 	mov r0, r7
 	mov r1, sl
 	mov r2, fp
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	ldr r2, [sp, #0x10]
 	mov r0, r7
 	add r1, sl, #0x54
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	ldr r2, [sp, #0x10]
 	mov r0, r7
 	add r1, sl, #0x34
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r7
 	add r1, sp, #0x19
-	bl func_020AC988
+	bl CPSi_sha1_result
 	add r7, sl, #0x3fc
 	mov r0, r7
-	bl func_020AC47C
+	bl CPSi_md5_init
 	mov r0, r7
 	mov r1, sl
 	mov r2, fp
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	ldr r2, [sp, #0x14]
 	mov r0, r7
 	add r1, sp, #0x19
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	add r1, sl, #0x74
 	mov r0, r7
 	add r1, r1, r6
-	bl func_020AC348
+	bl CPSi_md5_result
 	ldr r0, [sp, #8]
 	add r6, r6, #0x10
 	cmp r6, r0
@@ -1738,11 +1738,11 @@ func_020AAA4C: @ 0x020AAA4C
 	ldr r1, [sl, #0x1d8]
 	add r0, sl, #0x1e0
 	mov r2, #0x10
-	bl func_020AD32C
+	bl CPSi_rc4_init
 	ldr r1, [sl, #0xc0]
 	add r0, sl, #0xc8
 	mov r2, #0x10
-	bl func_020AD32C
+	bl CPSi_rc4_init
 	add sp, sp, #0x34
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
@@ -1790,38 +1790,38 @@ func_020AACB8: @ 0x020AACB8
 	mov r7, r0
 	mov r6, r1
 	mov r0, r4
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	mov r0, r6
 	bl strlen
 	mov r2, r0
 	mov r1, r6
 	mov r0, r4
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x30
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	add r1, r5, #0x34
 	mov r2, #0x40
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	add r1, sp, #0
-	bl func_020AC988
+	bl CPSi_sha1_result
 	add r4, r5, #0x3fc
 	mov r0, r4
-	bl func_020AC47C
+	bl CPSi_md5_init
 	mov r1, r5
 	mov r0, r4
 	mov r2, #0x30
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	add r1, sp, #0
 	mov r2, #0x14
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	mov r1, r7
-	bl func_020AC348
+	bl CPSi_md5_result
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -1866,17 +1866,17 @@ func_020AAD60: @ 0x020AAD60
 	mov r1, fp
 	mov r3, sb
 	add fp, r4, sb, lsl #1
-	bl func_020AD440
+	bl CPSi_big_from_char
 	ldr r1, [sl, #0x1c]
 	ldr r2, [sl, #0x18]
 	mov r0, r7
 	mov r3, sb
-	bl func_020AD440
+	bl CPSi_big_from_char
 	ldr r1, [sl, #0xc]
 	ldr r2, [sl, #8]
 	mov r0, r5
 	mov r3, sb
-	bl func_020AD440
+	bl CPSi_big_from_char
 	bl func_020ABFDC
 	str r0, [sp, #0x14]
 	ldr r0, [sp, #0xc]
@@ -1884,80 +1884,80 @@ func_020AAD60: @ 0x020AAD60
 	mov r1, r8
 	mov r2, r7
 	mov r3, sb
-	bl func_020AD4A0
+	bl CPSi_big_montpower
 	ldr r1, [sl, #0x24]
 	ldr r2, [sl, #0x20]
 	mov r0, r7
 	mov r3, sb
-	bl func_020AD440
+	bl CPSi_big_from_char
 	ldr r1, [sl, #0x14]
 	ldr r2, [sl, #0x10]
 	mov r0, r5
 	mov r3, sb
-	bl func_020AD440
+	bl CPSi_big_from_char
 	ldr r0, [sp, #0x10]
 	mov r1, r8
 	mov r2, r7
 	mov r3, sb
 	str r5, [sp]
-	bl func_020AD4A0
+	bl CPSi_big_montpower
 	ldr r0, [sp, #0x14]
 	bl func_020ABFA4
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x10]
 	mov r0, r8
 	mov r3, sb
-	bl func_020AE0AC
+	bl CPSi_big_sub
 	ldr r1, [sl, #0x2c]
 	ldr r2, [sl, #0x28]
 	mov r0, r7
 	mov r3, sb
-	bl func_020AD440
+	bl CPSi_big_from_char
 	mov r0, r6
 	mov r1, r8
 	mov r2, r7
 	mov r3, sb
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	ldr r1, [sl, #0x14]
 	ldr r2, [sl, #0x10]
 	mov r0, r7
 	mov r3, sb
-	bl func_020AD440
+	bl CPSi_big_from_char
 	mov r0, r8
 	mov r1, r6
 	mov r2, r7
 	mov r3, sb
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	ldr r2, [sp, #0x10]
 	mov r0, r6
 	mov r1, r8
 	mov r3, sb
-	bl func_020AE220
+	bl CPSi_big_add
 	ldr r1, [sl, #4]
 	ldr r2, [sl]
 	mov r0, r7
 	mov r3, sb
-	bl func_020AD440
+	bl CPSi_big_from_char
 	mov r0, r6
 	mov r1, sb
-	bl func_020AE2CC
+	bl CPSi_big_sign
 	cmp r0, #0
 	bge .L_020AAF6C
 	mov r0, r6
 	mov r1, sb
-	bl func_020AE164
+	bl CPSi_big_negate
 	str sb, [sp]
 	mov r1, r6
 	mov r2, r7
 	mov r3, r4
 	mov r0, #0
 	str fp, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 	mov r0, r4
 	mov r1, r7
 	mov r2, r4
 	mov r3, sb
-	bl func_020AE0AC
+	bl CPSi_big_sub
 	b .L_020AAF88
 .L_020AAF6C:
 	str sb, [sp]
@@ -1966,13 +1966,13 @@ func_020AAD60: @ 0x020AAD60
 	mov r3, r4
 	mov r0, #0
 	str fp, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 .L_020AAF88:
 	ldr r0, [sp, #8]
 	mov r1, r4
 	mov r3, sb
 	mov r2, #0x30
-	bl func_020AD3F8
+	bl CPSi_char_from_big
 	ldr r1, data_020AAFBC
 	mov r0, r8
 	ldr r1, [r1]
@@ -2178,7 +2178,7 @@ func_020AB204: @ 0x020AB204
 	mov r1, r5
 	add r0, r6, #0x74
 	mov r2, #0x20
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	moveq r0, #1
 	strbeq r0, [r6, #0x31]
@@ -2442,32 +2442,32 @@ func_020AB5AC: @ 0x020AB5AC
 .L_020AB5F4:
 	add r6, r5, #0x3fc
 	mov r0, r6
-	bl func_020AC47C
+	bl CPSi_md5_init
 	ldr r1, [r5, #0x460]
 	ldr r2, [r5, #0x464]
 	mov r0, r6
 	sub r2, r2, r1
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	ldr r1, data_020AB6A8
 	mov r0, r6
 	add r1, r5, r1
-	bl func_020AC348
+	bl CPSi_md5_result
 	mov r0, #0x10
 	str r0, [r5, #0x47c]
 	b .L_020AB678
 .L_020AB630:
 	add r6, r5, #0x348
 	mov r0, r6
-	bl func_020ACABC
+	bl CPSi_sha1_init
 	ldr r1, [r5, #0x460]
 	ldr r2, [r5, #0x464]
 	mov r0, r6
 	sub r2, r2, r1
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	ldr r1, data_020AB6A8
 	mov r0, r6
 	add r1, r5, r1
-	bl func_020AC988
+	bl CPSi_sha1_result
 	mov r0, #0x14
 	str r0, [r5, #0x47c]
 	b .L_020AB678
@@ -2541,17 +2541,17 @@ func_020AB6AC: @ 0x020AB6AC
 	mov r0, r5
 	mov r3, r4
 	add sb, sl, r4, lsl #1
-	bl func_020AD440
+	bl CPSi_big_from_char
 	ldr r1, [r7, #0x10]
 	ldr r2, [r7, #0xc]
 	mov r0, sl
 	mov r3, r4
-	bl func_020AD440
+	bl CPSi_big_from_char
 	mov r0, sb
 	ldr r1, [r7, #8]
 	ldr r2, [r7, #4]
 	mov r3, r4
-	bl func_020AD440
+	bl CPSi_big_from_char
 	bl func_020ABFDC
 	str sb, [sp]
 	mov r2, sl
@@ -2559,14 +2559,14 @@ func_020AB6AC: @ 0x020AB6AC
 	mov r0, r6
 	mov r1, r5
 	mov r3, r4
-	bl func_020AD96C
+	bl CPSi_big_power
 	mov r0, sb
 	bl func_020ABFA4
 	mov r0, r5
 	mov r1, r6
 	ldr r2, [r7, #4]
 	mov r3, r4
-	bl func_020AD3F8
+	bl CPSi_char_from_big
 	ldrb r0, [r6, r4, lsl #1]
 	mov r4, #0
 	cmp r0, #0
@@ -2604,7 +2604,7 @@ func_020AB6AC: @ 0x020AB6AC
 	add r1, r5, r3
 	add r0, r8, r0
 	sub r1, r1, r2
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	beq .L_020AB85C
 .L_020AB858:
@@ -2826,7 +2826,7 @@ func_020AB888: @ 0x020AB888
 	mov r2, r0
 	mov r0, r5
 	mov r1, r4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_020ABB48
 	cmp r6, #5
@@ -3160,7 +3160,7 @@ func_020ABF18: @ 0x020ABF18
 	ldr r0, [r5, r6, lsl #2]
 	mov r1, r7
 	ldr r0, [r0]
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	addeq sp, sp, #4
 	ldreq r0, [r5, r6, lsl #2]
@@ -3202,7 +3202,7 @@ func_020ABFA4: @ 0x020ABFA4
 	bxhs lr
 	ldr r0, data_020ABFD8
 	ldr r0, [r0, #4]
-	bl func_02007570
+	bl OS_SetThreadPriority
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -3224,12 +3224,12 @@ func_020ABFDC: @ 0x020ABFDC
 	ldr r0, data_020AC038
 	ldr r5, [r0, #4]
 	mov r0, r5
-	bl func_02007568
+	bl OS_GetThreadPriority
 	ldr r1, data_020AC034
 	mov r4, r0
 	ldr r1, [r1]
 	mov r0, r5
-	bl func_02007570
+	bl OS_SetThreadPriority
 	mov r0, r4
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -3287,7 +3287,7 @@ func_020AC088: @ 0x020AC088
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	moveq r0, #0
 	strbeq r0, [r6, #0x5a]
@@ -3454,7 +3454,7 @@ func_020AC2A0: @ 0x020AC2A0
 	mov r0, r4
 	mov r1, sb
 	mov r2, r8
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_020AC320
 	mov r1, r7
@@ -3479,8 +3479,8 @@ func_020AC2A0: @ 0x020AC2A0
 data_020AC344: @ 0x020AC344
 	.word 0x021C9FE4
 
-	arm_func_start func_020AC348
-func_020AC348: @ 0x020AC348
+	arm_func_start CPSi_md5_result
+CPSi_md5_result: @ 0x020AC348
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3497,11 +3497,11 @@ func_020AC348: @ 0x020AC348
 	rsblt r2, r0, #0x38
 	rsbge r2, r0, #0x78
 	mov r0, r5
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r5
 	mov r1, r4
 	mov r2, #8
-	bl func_020AC3BC
+	bl CPSi_md5_calc
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x10
@@ -3513,8 +3513,8 @@ func_020AC348: @ 0x020AC348
 data_020AC3B8: @ 0x020AC3B8
 	.word 0x020C36E4
 
-	arm_func_start func_020AC3BC
-func_020AC3BC: @ 0x020AC3BC
+	arm_func_start CPSi_md5_calc
+CPSi_md5_calc: @ 0x020AC3BC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldr r3, [r8, #0x10]
@@ -3567,8 +3567,8 @@ func_020AC3BC: @ 0x020AC3BC
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_020AC47C
-func_020AC47C: @ 0x020AC47C
+	arm_func_start CPSi_md5_init
+CPSi_md5_init: @ 0x020AC47C
 	push {r4, lr}
 	mov r1, #0
 	mov r2, #0x58
@@ -3907,15 +3907,15 @@ func_020AC934: @ 0x020AC934
 data_020AC948: @ 0x020AC948
 	.word MI_CpuCopy8
 
-	arm_func_start func_020AC94C
-func_020AC94C: @ 0x020AC94C
+	arm_func_start CPSi_sha1_result_prng
+CPSi_sha1_result_prng: @ 0x020AC94C
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r1
 	ldr r1, data_020AC984
 	mov r5, r0
 	mov r2, #0x2c
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x14
@@ -3927,8 +3927,8 @@ func_020AC94C: @ 0x020AC94C
 data_020AC984: @ 0x020AC984
 	.word 0x020C3825
 
-	arm_func_start func_020AC988
-func_020AC988: @ 0x020AC988
+	arm_func_start CPSi_sha1_result
+CPSi_sha1_result: @ 0x020AC988
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3945,11 +3945,11 @@ func_020AC988: @ 0x020AC988
 	rsblt r2, r0, #0x38
 	rsbge r2, r0, #0x78
 	mov r0, r5
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r5
 	mov r1, r4
 	mov r2, #8
-	bl func_020AC9FC
+	bl CPSi_sha1_calc
 	mov r0, r4
 	mov r1, r5
 	mov r2, #0x14
@@ -3961,8 +3961,8 @@ func_020AC988: @ 0x020AC988
 data_020AC9F8: @ 0x020AC9F8
 	.word 0x020C3824
 
-	arm_func_start func_020AC9FC
-func_020AC9FC: @ 0x020AC9FC
+	arm_func_start CPSi_sha1_calc
+CPSi_sha1_calc: @ 0x020AC9FC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldr r3, [r8, #0x18]
@@ -4015,8 +4015,8 @@ func_020AC9FC: @ 0x020AC9FC
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_020ACABC
-func_020ACABC: @ 0x020ACABC
+	arm_func_start CPSi_sha1_init
+CPSi_sha1_init: @ 0x020ACABC
 	push {r4, lr}
 	mov r1, #0
 	mov r2, #0x5c
@@ -4566,8 +4566,8 @@ func_020AD278: @ 0x020AD278
 	ldr r0, [r1, r0, lsl #2]
 	bx lr
 
-	arm_func_start func_020AD2BC
-func_020AD2BC: @ 0x020AD2BC
+	arm_func_start CPSi_rc4_crypt
+CPSi_rc4_crypt: @ 0x020AD2BC
 	push {r4, r5, r6, lr}
 	cmp r2, #0
 	add r3, r0, #2
@@ -4599,8 +4599,8 @@ func_020AD2BC: @ 0x020AD2BC
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020AD32C
-func_020AD32C: @ 0x020AD32C
+	arm_func_start CPSi_rc4_init
+CPSi_rc4_init: @ 0x020AD32C
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r3, #0
@@ -4667,8 +4667,8 @@ func_020AD3DC: @ 0x020AD3DC
 	orr r0, r3, r2, lsl #16
 	bx lr
 
-	arm_func_start func_020AD3F8
-func_020AD3F8: @ 0x020AD3F8
+	arm_func_start CPSi_char_from_big
+CPSi_char_from_big: @ 0x020AD3F8
 	sub r3, r2, #1
 	cmp r2, #1
 	add r0, r0, r3
@@ -4690,8 +4690,8 @@ func_020AD3F8: @ 0x020AD3F8
 	strbgt r1, [r0]
 	bx lr
 
-	arm_func_start func_020AD440
-func_020AD440: @ 0x020AD440
+	arm_func_start CPSi_big_from_char
+CPSi_big_from_char: @ 0x020AD440
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	mov r5, r2
@@ -4719,8 +4719,8 @@ func_020AD440: @ 0x020AD440
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020AD4A0
-func_020AD4A0: @ 0x020AD4A0
+	arm_func_start CPSi_big_montpower
+CPSi_big_montpower: @ 0x020AD4A0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x34
 	mov sl, r3
@@ -4770,7 +4770,7 @@ func_020AD4A0: @ 0x020AD4A0
 	mov r0, r5
 	mov r2, r6
 	mov r3, sl
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	mov r0, r6
 	mov r1, r5
 	mov r2, #1
@@ -4782,26 +4782,26 @@ func_020AD4A0: @ 0x020AD4A0
 	mov r2, sb
 	mov r3, #0
 	str r7, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 	ldr r1, [sp, #0x14]
 	ldr r0, [sp, #0x20]
 	ldr r2, [sp, #0x1c]
 	mov r3, sl
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	ldr r1, [sp, #0x20]
 	str sl, [sp]
 	mov r0, #0
 	mov r2, sb
 	mov r3, r1
 	str r7, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 	str sl, [sp]
 	ldr r1, [sp, #0x1c]
 	mov r0, #0
 	mov r2, sb
 	mov r3, fp
 	str r7, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 	lsls r0, r8, #4
 	mov r7, #0
 	str r0, [sp, #0x28]
@@ -4897,13 +4897,13 @@ func_020AD6D8: @ 0x020AD6D8
 	mov r1, sb
 	mov r2, r8
 	mov r3, r5
-	bl func_020ADEF8
+	bl CPSi_big_mult
 .L_020AD738:
 	ldr r0, [sp, #0x2c]
 	ldr r2, [sp, #0x28]
 	mov r1, r6
 	mov r3, r4
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	sub r1, r5, r4
 	ldr r0, [sp, #0x2c]
 	lsl r8, r1, #1
@@ -4915,16 +4915,16 @@ func_020AD6D8: @ 0x020AD6D8
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x24]
 	mov r3, r5
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	mov r0, r6
 	mov r1, r6
 	ldr r2, [sp, #0x30]
 	mov r3, r5
-	bl func_020AE220
+	bl CPSi_big_add
 	mov r2, r8
 	mov r0, r6
 	add r1, r6, r4, lsl #1
-	bl func_0202114C
+	bl memmove
 	add r0, r6, r5, lsl #1
 	sub r0, r0, r4, lsl #1
 	lsl r2, r4, #1
@@ -4954,7 +4954,7 @@ func_020AD6D8: @ 0x020AD6D8
 	mov r0, r6
 	mov r1, r6
 	mov r3, r5
-	bl func_020AE0AC
+	bl CPSi_big_sub
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, lr}
 	bx lr
@@ -4987,7 +4987,7 @@ func_020AD81C: @ 0x020AD81C
 	strh r0, [r8, r4]
 	mov r0, sb
 	mov r1, sl
-	bl func_020AE2CC
+	bl CPSi_big_sign
 	cmp r0, #0
 	ble .L_020AD92C
 .L_020AD890:
@@ -4998,7 +4998,7 @@ func_020AD81C: @ 0x020AD81C
 	mov r1, r8
 	mov r2, sb
 	mov r3, r5
-	bl func_020ADB30
+	bl CPSi_big_div
 	mov r0, sb
 	mov r1, r8
 	mov r2, r4
@@ -5011,12 +5011,12 @@ func_020AD81C: @ 0x020AD81C
 	mov r1, fp
 	mov r2, r7
 	mov r3, sl
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	mov r0, r5
 	mov r1, r6
 	mov r2, r5
 	mov r3, sl
-	bl func_020AE0AC
+	bl CPSi_big_sub
 	mov r0, r7
 	mov r1, r6
 	mov r2, r4
@@ -5027,7 +5027,7 @@ func_020AD81C: @ 0x020AD81C
 	bl MI_CpuCopy8
 	mov r0, sb
 	mov r1, sl
-	bl func_020AE2CC
+	bl CPSi_big_sign
 	cmp r0, #0
 	bgt .L_020AD890
 .L_020AD92C:
@@ -5035,7 +5035,7 @@ func_020AD81C: @ 0x020AD81C
 	mov r0, r6
 	mov r1, r6
 	mov r3, sl
-	bl func_020AE220
+	bl CPSi_big_add
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
 	ldr r4, [sp, #0x10]
@@ -5043,13 +5043,13 @@ func_020AD81C: @ 0x020AD81C
 	mov r1, r6
 	mov r0, #0
 	str r4, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 
-	arm_func_start func_020AD96C
-func_020AD96C: @ 0x020AD96C
+	arm_func_start CPSi_big_power
+CPSi_big_power: @ 0x020AD96C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	ldr r4, data_020ADB28
@@ -5127,7 +5127,7 @@ func_020AD96C: @ 0x020AD96C
 	mov r2, r7
 	mov r3, sl
 	str fp, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 .L_020ADA94:
 	sub r0, r8, r5, asr #4
 	sub r0, r0, #1
@@ -5142,7 +5142,7 @@ func_020AD96C: @ 0x020AD96C
 	mov r0, r6
 	mov r1, sl
 	mov r3, r8
-	bl func_020ADEF8
+	bl CPSi_big_mult
 	ldr r2, [sp, #0xc]
 	mov r0, r6
 	mov r1, sl
@@ -5155,7 +5155,7 @@ func_020AD96C: @ 0x020AD96C
 	mov r2, r7
 	mov r3, sl
 	str fp, [sp, #4]
-	bl func_020ADB30
+	bl CPSi_big_div
 .L_020ADB00:
 	add r5, r5, #1
 	cmp r5, r4
@@ -5175,8 +5175,8 @@ data_020ADB28: @ 0x020ADB28
 data_020ADB2C: @ 0x020ADB2C
 	.word 0x021C85DC
 
-	arm_func_start func_020ADB30
-func_020ADB30: @ 0x020ADB30
+	arm_func_start CPSi_big_div
+CPSi_big_div: @ 0x020ADB30
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x24
 	ldr sb, [sp, #0x48]
@@ -5256,7 +5256,7 @@ func_020ADB30: @ 0x020ADB30
 	mov r1, r5
 	add r0, r5, #2
 	mov r2, fp
-	bl func_0202114C
+	bl memmove
 	ldr r0, [sp, #0x1c]
 	bl func_020AD3DC
 	ldr r2, [sp, #0x14]
@@ -5284,7 +5284,7 @@ func_020ADB30: @ 0x020ADB30
 	mov r1, r4
 	mov r2, r6
 	mov r3, sb
-	bl func_020AE0AC
+	bl CPSi_big_sub
 	strh r7, [r5]
 	add r8, r8, #1
 	cmp r8, sb
@@ -5449,8 +5449,8 @@ func_020ADE74: @ 0x020ADE74
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020ADEF8
-func_020ADEF8: @ 0x020ADEF8
+	arm_func_start CPSi_big_mult
+CPSi_big_mult: @ 0x020ADEF8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov r8, r3
@@ -5581,8 +5581,8 @@ func_020AE038: @ 0x020AE038
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020AE0AC
-func_020AE0AC: @ 0x020AE0AC
+	arm_func_start CPSi_big_sub
+CPSi_big_sub: @ 0x020AE0AC
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r1
 	mov r5, r3
@@ -5633,8 +5633,8 @@ func_020AE0AC: @ 0x020AE0AC
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_020AE164
-func_020AE164: @ 0x020AE164
+	arm_func_start CPSi_big_negate
+CPSi_big_negate: @ 0x020AE164
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r3, r1
@@ -5691,8 +5691,8 @@ func_020AE1B0: @ 0x020AE1B0
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020AE220
-func_020AE220: @ 0x020AE220
+	arm_func_start CPSi_big_add
+CPSi_big_add: @ 0x020AE220
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r1
 	mov r5, r3
@@ -5739,8 +5739,8 @@ func_020AE220: @ 0x020AE220
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_020AE2CC
-func_020AE2CC: @ 0x020AE2CC
+	arm_func_start CPSi_big_sign
+CPSi_big_sign: @ 0x020AE2CC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	sub r2, r1, #1
@@ -5782,7 +5782,7 @@ func_020AE33C: @ 0x020AE33C
 	bx ip
 	.global data_020AE344
 data_020AE344: @ 0x020AE344
-	.word func_0200E714
+	.word DGT_Hash1GetDigest_R
 
 	arm_func_start func_020AE348
 func_020AE348: @ 0x020AE348
@@ -5790,7 +5790,7 @@ func_020AE348: @ 0x020AE348
 	bx ip
 	.global data_020AE350
 data_020AE350: @ 0x020AE350
-	.word func_0200E7D8
+	.word DGT_Hash1SetSource
 
 	arm_func_start func_020AE354
 func_020AE354: @ 0x020AE354
@@ -5798,7 +5798,7 @@ func_020AE354: @ 0x020AE354
 	bx ip
 	.global data_020AE35C
 data_020AE35C: @ 0x020AE35C
-	.word func_0200E8CC
+	.word DGT_Hash1Reset
 
 	arm_func_start func_020AE360
 func_020AE360: @ 0x020AE360
@@ -5809,7 +5809,7 @@ func_020AE360: @ 0x020AE360
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x54
-	bl MemFill32
+	bl MIi_CpuClear32
 	cmp r5, #0
 	beq .L_020AE394
 	ldr r0, data_020AE444
@@ -5964,7 +5964,7 @@ func_020AE548: @ 0x020AE548
 	mov r0, #0
 	mov r2, #0x94
 	mov r7, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	cmp r4, #0
 	beq .L_020AE620
 	ldr r0, data_020AE6A4
@@ -6014,15 +6014,15 @@ func_020AE548: @ 0x020AE548
 	cmp r7, #0
 	lsl r0, r7, #0xc
 	ble .L_020AE640
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_020AE64C
 .L_020AE640:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_020AE64C:
 	bl _ffix
 	ldr r1, [sp, #0x18]
@@ -6030,15 +6030,15 @@ func_020AE548: @ 0x020AE548
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_020AE678
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_020AE684
 .L_020AE678:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_020AE684:
 	bl _ffix
 	str r0, [r5, #0x84]
@@ -6164,8 +6164,8 @@ func_020AE7B4: @ 0x020AE7B4
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_020AE800
-func_020AE800: @ 0x020AE800
+	arm_func_start District_InitFromMapData
+District_InitFromMapData: @ 0x020AE800
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r6, r1
@@ -6173,7 +6173,7 @@ func_020AE800: @ 0x020AE800
 	mov r1, r5
 	mov r0, #0
 	mov r2, #0x38
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov ip, r4
 	mov r3, r5
 	strh r6, [r5, #0x20]
@@ -6207,8 +6207,8 @@ func_020AE800: @ 0x020AE800
 	strh r0, [r5, #0x1e]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_020AE89C
-func_020AE89C: @ 0x020AE89C
+	arm_func_start District_Reset
+District_Reset: @ 0x020AE89C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrb r0, [r5, #0x1c]
@@ -6243,8 +6243,8 @@ func_020AE89C: @ 0x020AE89C
 	str r4, [r5, #0x30]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020AE918
-func_020AE918: @ 0x020AE918
+	arm_func_start District_SaveState
+District_SaveState: @ 0x020AE918
 	ldr r2, [r0, #0x24]
 	str r2, [r1]
 	ldr r2, [r0, #0x2c]
@@ -6255,8 +6255,8 @@ func_020AE918: @ 0x020AE918
 	strh r0, [r1, #6]
 	bx lr
 
-	arm_func_start func_020AE93C
-func_020AE93C: @ 0x020AE93C
+	arm_func_start District_LoadState
+District_LoadState: @ 0x020AE93C
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldrb r0, [r6, #0x1c]
@@ -6719,16 +6719,16 @@ District_RecalcOwnerShopValues: @ 0x020AEE8C
 	mov r0, sl
 	mov r1, r7
 	mov r2, r5
-	bl func_020353BC
+	bl District_CalcSquarePayment
 	mov r1, r0
 	mov r0, r7
-	bl func_02039A98
+	bl Square_SetPaymentBase
 	mov r0, r7
-	bl func_02039B6C
+	bl Square_UpdateMaxValue
 	cmp r8, #0
 	beq .L_020AEF3C
 	mov r0, r7
-	bl func_02039AA8
+	bl Square_UpdateGrade
 .L_020AEF3C:
 	ldrb r0, [sl, #0x1c]
 	add r6, r6, #1
@@ -6778,7 +6778,7 @@ func_020AEF88: @ 0x020AEF88
 	mov r1, r6
 	smlabb r0, r0, r8, r2
 	mov r2, r5
-	bl func_02039ACC
+	bl Square_SetFlags
 	ldrb r0, [r7, #0x1c]
 	add r4, r4, #1
 	cmp r4, r0
@@ -6788,8 +6788,8 @@ func_020AEF88: @ 0x020AEF88
 data_020AEFE0: @ 0x020AEFE0
 	.word 0x021BA624
 
-	arm_func_start func_020AEFE4
-func_020AEFE4: @ 0x020AEFE4
+	arm_func_start District_GetCenter
+District_GetCenter: @ 0x020AEFE4
 	push {r3, r4, r5, r6, r7, lr}
 	ldrb r3, [r0, #0x1c]
 	mov r1, #0
@@ -12094,7 +12094,7 @@ data_020AF36C: @ 0x020AF36C
 	.word func_0200C2D8
 	.word func_0200C4BC
 	.word func_0200C868
-	.word func_0200C8E8
+	.word FSi_OpenFileDirectCommand
 	.word func_0200C910
 	.word 0xDEC00621
 	.word 0x3FCE98BA
@@ -17994,8 +17994,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0202E0BC
-	.word func_0202E10C
+	.word __read_console
+	.word __write_console
 	.word func_0202E140
 	.word 0x00000000
 	.word 0x00000001
@@ -18013,8 +18013,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0202E0BC
-	.word func_0202E10C
+	.word __read_console
+	.word __write_console
 	.word func_0202E140
 	.word 0x00000000
 	.word 0x00000002
@@ -18032,8 +18032,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0202E0BC
-	.word func_0202E10C
+	.word __read_console
+	.word __write_console
 	.word func_0202E140
 	.word 0x00000000
 	.word 0x65737341
@@ -18058,8 +18058,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00005425
 	.word 0x507C4D41
 	.word 0x0000004D
-	.word func_02020FC4
-	.word func_02020FFC
+	.word __mbtowc_noconv
+	.word __wctomb_noconv
 	.word 0x00000020
 	.word 0x0000006E
 	.word 0x00000000
@@ -19419,9 +19419,9 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x0000746C
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0203890C
-	.word func_02038938
-	.word func_02039938
+	.word Player_CenterOnSquareAndSaveAssets
+	.word Player_OffsetOnSquareAndUpdateGain
+	.word Square_IsLot
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
@@ -23788,7 +23788,7 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x5441004D
 	.word func_02064990
 	.word 0x56410056
-	.word func_02064C98
+	.word NNSi_G3dAnmObjInitNsBva
 	.word 0x4341004A
 	.word func_02062D74
 	.word 0x00000000
@@ -23875,8 +23875,8 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_0205FD44
-	.word func_0205FD6C
+	.word NNSi_G3dFuncSbc_NOP
+	.word NNSi_G3dFuncSbc_RET
 	.word func_0205FD94
 	.word func_0205FF10
 	.word func_0206042C
@@ -23910,7 +23910,7 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word func_02064FEC
 	.word func_020650F4
 	.word func_020651B8
-	.word func_0206522C
+	.word NNS_G3D_maya_texmtxCalc_flagRS_
 	.word func_02065274
 	.word func_02065354
 	.word func_02065400
@@ -23918,7 +23918,7 @@ gTalkMsgFilePaths: @ 0x020BE440
 	.word func_02065A90
 	.word func_02065B94
 	.word func_02065C6C
-	.word func_02065CE0
+	.word NNS_G3D_3dsmax_texmtxCalc_flagRS_
 	.word func_02065D28
 	.word func_02065E1C
 	.word func_02065EE4

@@ -102,7 +102,7 @@ SceneCasino1_Init: @ 0x022511DC
 	ldr r1, ov20_data_022519AC
 	mov r0, #0
 	mov r2, #0x60
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, ov20_data_022519A8
 	mov r2, #1
 	ldr r0, ov20_data_022519B0
@@ -516,7 +516,7 @@ SceneCasino1_Init: @ 0x022511DC
 	str r3, [sp]
 	ldrsh r3, [r2, #0xca]
 	mov r2, #0x10
-	bl func_020045F8
+	bl G2x_SetBlendAlpha_
 	ldr r0, ov20_data_02251A14
 	mov r1, #0x11
 	mov r2, #0
@@ -1718,7 +1718,7 @@ ov20_func_02252294: @ 0x02252294
 	bl CasinoWin_ShowMsgSized
 	b .L_0225284C
 .L_022527FC:
-	bl func_0203517C
+	bl District_FindHighestPrice
 	mov r1, #0x15
 	str r1, [sp]
 	mov r1, #4
@@ -2702,7 +2702,7 @@ ov20_func_022534E4: @ 0x022534E4
 	strh r3, [r0, r1]
 	b .L_02253618
 .L_02253590:
-	bl func_0203517C
+	bl District_FindHighestPrice
 	add r1, r4, #0x100
 	ldrh r3, [r1, #0xb8]
 	mov r2, r0
@@ -2721,7 +2721,7 @@ ov20_func_022534E4: @ 0x022534E4
 	bge .L_022535DC
 	mov r0, r4
 	mov r1, #1
-	bl func_020384E4
+	bl Player_AddDokodemoCards
 .L_022535DC:
 	ldr r0, ov20_data_022536B8
 	lsl r1, r5, #1
@@ -3286,15 +3286,15 @@ ov20_func_02253CEC: @ 0x02253CEC
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_02253D90
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_02253D9C
 .L_02253D90:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_02253D9C:
 	bl _ffix
 	ldr r2, ov20_data_022541CC
@@ -3361,29 +3361,29 @@ ov20_func_02253CEC: @ 0x02253CEC
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_02253EA8
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_02253EB4
 .L_02253EA8:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_02253EB4:
 	mov sb, r0
 	cmp r7, #0
 	lsl r0, r7, #0xc
 	ble .L_02253ED8
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_02253EE4
 .L_02253ED8:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_02253EE4:
 	bl _ffix
 	mov r4, r0
@@ -3461,15 +3461,15 @@ ov20_func_02253CEC: @ 0x02253CEC
 	cmp r6, #0
 	lsl r0, r6, #0xc
 	ble .L_02254004
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_02254010
 .L_02254004:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_02254010:
 	bl _ffix
 	ldr r1, [r4, #0x20]

@@ -305,7 +305,7 @@ ov00_func_021F2878: @ 0x021F2878
 	add r1, r0, #0x400
 	mov r0, #0
 	mov r2, #0x10
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r0, r4, #0x264
 	mov r2, #0x200
 	ldr r1, ov00_data_021F28CC
@@ -370,7 +370,7 @@ ov00_func_021F2948: @ 0x021F2948
 	add r1, r4, #0x14
 	mov r0, #0
 	mov r2, #0x640
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #0x10
 	bl ov00_func_021E0054
 	ldr r0, ov00_data_021F29FC
@@ -579,15 +579,15 @@ ov00_func_021F2B04: @ 0x021F2B04
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F2BA4
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F2BB0
 .L_021F2BA4:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F2BB0:
 	bl _ffix
 	mov r2, r0
@@ -612,15 +612,15 @@ ov00_func_021F2B04: @ 0x021F2B04
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F2C1C
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F2C28
 .L_021F2C1C:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F2C28:
 	bl _ffix
 	mov r2, r0
@@ -843,7 +843,7 @@ ov00_func_021F2E8C: @ 0x021F2E8C
 	mov r5, r0
 	str r5, [r8]
 	ldr r0, [r5, #0x160]
-	bl func_020354E0
+	bl Game_GetPlayerPlace
 	str r0, [r8, #4]
 	mov r0, r5
 	bl Player_CountShops
@@ -1259,7 +1259,7 @@ ov00_func_021F32AC: @ 0x021F32AC
 	add r0, sl, r8, lsl #4
 	ldr r0, [r0, #0x20]
 	ldr r0, [r0, #0x160]
-	bl func_020354E0
+	bl Game_GetPlayerPlace
 	add r1, sl, r8, lsl #4
 	str r0, [r6, r8, lsl #2]
 	ldr r1, [r1, #0x20]
@@ -1269,15 +1269,15 @@ ov00_func_021F32AC: @ 0x021F32AC
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F356C
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, r5
-	bl func_0202C618
+	bl _fadd
 	b .L_021F3578
 .L_021F356C:
-	bl func_0202D060
+	bl _fflt
 	mov r1, r4
-	bl func_0202D294
+	bl _fsub
 .L_021F3578:
 	bl _ffix
 	add r1, sl, r8, lsl #2
@@ -1390,15 +1390,15 @@ ov00_func_021F369C: @ 0x021F369C
 	cmp r7, #0
 	lsl r0, r7, #0xc
 	ble .L_021F3718
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F3724
 .L_021F3718:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F3724:
 	bl _ffix
 	stm sp, {r4, fp}
@@ -1491,15 +1491,15 @@ ov00_func_021F369C: @ 0x021F369C
 	cmp r8, #0
 	lsl r0, r8, #0xc
 	ble .L_021F389C
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, r6
-	bl func_0202C618
+	bl _fadd
 	b .L_021F38A8
 .L_021F389C:
-	bl func_0202D060
+	bl _fflt
 	mov r1, r5
-	bl func_0202D294
+	bl _fsub
 .L_021F38A8:
 	bl _ffix
 	mov r4, r0
@@ -1682,7 +1682,7 @@ ov00_func_021F3B2C: @ 0x021F3B2C
 	add r1, r4, #0x410
 	mov r0, #0
 	mov r2, #0x14
-	bl MemFill32
+	bl MIi_CpuClear32
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021F3B4C
@@ -1742,7 +1742,7 @@ ov00_func_021F3BDC: @ 0x021F3BDC
 	add r1, r4, #0x14
 	mov r0, #0
 	mov r2, #0x3fc
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #0xf
 	str r5, [r4, #0x18]
 	bl ov00_func_021E0054
@@ -2203,7 +2203,7 @@ ov00_func_021F400C: @ 0x021F400C
 	add r1, sp, #0x10
 	mov r0, #0
 	mov r2, #0x14
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r7, #0
 	ldr fp, ov00_data_021F430C
 	ldr r4, ov00_data_021F4310
@@ -2217,7 +2217,7 @@ ov00_func_021F400C: @ 0x021F400C
 	mov r8, r0
 	str r8, [sb, #0x1c]
 	ldr r0, [r8, #0x160]
-	bl func_020354E0
+	bl Game_GetPlayerPlace
 	str r0, [sb, #0x20]
 	str r8, [r6, r0, lsl #2]
 	ldr r1, [r4, #0x128]
@@ -2226,7 +2226,7 @@ ov00_func_021F400C: @ 0x021F400C
 	str r0, [sb, #0x28]
 	mov r0, r8
 	strmi r5, [sb, #0x28]
-	bl func_02038724
+	bl Player_CalcNextPrizeMoney
 	add r7, r7, #1
 	str r0, [sb, #0x2c]
 	cmp r7, #4
@@ -2456,7 +2456,7 @@ ov00_func_021F4314: @ 0x021F4314
 	bl TextSprite_SetValue
 	mov r0, r4
 	mov r1, r7
-	bl func_020387F0
+	bl Player_CalcDistrictInvestPercent
 	mov r2, r0
 	ldr r0, [sp, #0x14]
 	mov r1, #0
@@ -2641,15 +2641,15 @@ ov00_func_021F4640: @ 0x021F4640
 	ldr r5, [r1]
 	lsl r0, r0, #0xc
 	ble .L_021F4870
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F487C
 .L_021F4870:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F487C:
 	bl _ffix
 	rsb r1, r4, #0x75
@@ -2657,15 +2657,15 @@ ov00_func_021F4640: @ 0x021F4640
 	cmp r1, #0
 	lsl r0, r1, #0xc
 	ble .L_021F48A8
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F48B4
 .L_021F48A8:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F48B4:
 	bl _ffix
 	mov r7, r0
@@ -2911,7 +2911,7 @@ ov00_func_021F4BB8: @ 0x021F4BB8
 	add r1, r4, #0x34c
 	mov r0, #0
 	mov r2, #0x2c
-	bl MemFill32
+	bl MIi_CpuClear32
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021F4BD8
@@ -3014,7 +3014,7 @@ ov00_func_021F4CF8: @ 0x021F4CF8
 	mov r0, #0
 	mov r2, #0x338
 	mov r4, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	str r5, [r6, #0x14]
 	ldr r0, [sp, #0x18]
 	str r7, [r6, #0x20]
@@ -3313,7 +3313,7 @@ ov00_func_021F4FD0: @ 0x021F4FD0
 .L_021F506C:
 	ldr r0, [r6, #0x20]
 	ldr r1, [r6, #0x48]
-	bl func_0203524C
+	bl Player_CanAffordCheapestStock
 	cmp r0, #0
 	movne r1, #3
 	moveq r1, #6
@@ -4002,7 +4002,7 @@ ov00_func_021F5724: @ 0x021F5724
 	ldrh r0, [r5, #0x22]
 	ldr r1, [ip, #0x190]
 	ldr r2, [r6, #0x48]
-	bl func_02035290
+	bl Stock_CalcAffordableShares
 	ldr r1, ov00_data_021F5B50
 	mov r7, r0
 	sub r0, r1, r4
@@ -4620,7 +4620,7 @@ ov00_func_021F602C: @ 0x021F602C
 	mov r0, #0
 	mov r1, r4
 	mov r2, #0x740
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #0
 	mov r2, #2
 	str r0, [sp]
@@ -4872,15 +4872,15 @@ ov00_func_021F62DC: @ 0x021F62DC
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F6504
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F6510
 .L_021F6504:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F6510:
 	bl _ffix
 	mov r4, r0
@@ -4899,15 +4899,15 @@ ov00_func_021F62DC: @ 0x021F62DC
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021F6568
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F6574
 .L_021F6568:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F6574:
 	bl _ffix
 	ldr r1, ov00_data_021F65A0
@@ -5204,7 +5204,7 @@ ov00_func_021F68D8: @ 0x021F68D8
 	mov r1, #0
 	bl TextSprite_SetValue
 	mov r0, r6
-	bl func_02039B50
+	bl Square_GetInvestRoom
 	mov r2, r0
 	mov r0, sb
 	mov r1, #0
@@ -5313,15 +5313,15 @@ ov00_func_021F698C: @ 0x021F698C
 	cmp r6, #0
 	lsl r0, r6, #0xc
 	ble .L_021F6B00
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F6B0C
 .L_021F6B00:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F6B0C:
 	bl _ffix
 	mov r2, r0
@@ -5336,15 +5336,15 @@ ov00_func_021F698C: @ 0x021F698C
 	cmp r7, #0
 	mov r0, r8
 	ble .L_021F6B54
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F6B60
 .L_021F6B54:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F6B60:
 	bl _ffix
 	mov r2, r0
@@ -5358,15 +5358,15 @@ ov00_func_021F698C: @ 0x021F698C
 	cmp r7, #0
 	mov r0, r8
 	ble .L_021F6BA4
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F6BB0
 .L_021F6BA4:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F6BB0:
 	bl _ffix
 	mov r2, r0
@@ -5380,15 +5380,15 @@ ov00_func_021F698C: @ 0x021F698C
 	cmp r7, #0
 	mov r0, r8
 	ble .L_021F6BF4
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021F6C00
 .L_021F6BF4:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021F6C00:
 	bl _ffix
 	mov r2, r0
@@ -5835,7 +5835,7 @@ NotEnoughMoney_Begin: @ 0x021F716C
 	add r1, r4, #0x14
 	mov r0, #0
 	mov r2, #0x5c
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, ov00_data_021F722C
 	str r5, [r4, #0x14]
 	ldr r1, [r0, #0x38]
@@ -5866,7 +5866,7 @@ NotEnoughMoney_Begin: @ 0x021F716C
 	mov r1, #1
 	str r2, [r0, #0xc8]
 	ldr r0, [r4, #0x18]
-	bl func_02037EFC
+	bl Player_PlaceOnSquare
 .L_021F720C:
 	mov r0, r4
 	mov r1, #1
@@ -6073,7 +6073,7 @@ NotEnoughMoney_Update: @ 0x021F72FC
 	lsl r1, r1, #0x1f
 	asrs r1, r1, #0x1f
 	bne .L_021F7478
-	bl func_0203829C
+	bl Player_HasReachedTarget
 	cmp r0, #0
 	beq .L_021F7478
 	mov r0, r4
@@ -6800,7 +6800,7 @@ ov00_func_021F7D48: @ 0x021F7D48
 	push {r3, lr}
 	mov r0, r1
 	mov r1, #0
-	bl func_02038980
+	bl Player_RemoveFromBoard
 	ldr r0, ov00_data_021F7D74
 	ldr r1, [r0, #0x3c]
 	cmp r1, #0
@@ -7045,7 +7045,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	add r1, r5, #0x14
 	mov r0, #0
 	mov r2, #0x50
-	bl MemFill32
+	bl MIi_CpuClear32
 	str r4, [r5, #0x1c]
 	str r7, [r5, #0x2c]
 	ldr r0, [sp, #0x18]
@@ -7061,7 +7061,7 @@ ov00_func_021F7FFC: @ 0x021F7FFC
 	bl Player_GetCashAndStock
 	ldrsh r1, [r5, #0x34]
 	ldr r0, [r5, #0x2c]
-	bl func_02034F74
+	bl Square_ScaleValue
 	str r0, [r5, #0x30]
 	ldr r0, ov00_data_021F822C
 	bl ov00_func_02201610
@@ -7828,7 +7828,7 @@ ov00_func_021F88EC: @ 0x021F88EC
 	bl Snd_PlaySe
 	ldrsh r1, [r5, #0x34]
 	ldr r0, [r5, #0x44]
-	bl func_02034F38
+	bl Lot_ScaleKindValue
 	str r0, [r5, #0x30]
 	mov r0, r5
 	mov r1, #7
@@ -7960,7 +7960,7 @@ ov00_func_021F8B38: @ 0x021F8B38
 	ldr r1, [r4, #0x2c]
 	ldr r2, [r4, #0x44]
 	mov r3, #0
-	bl func_02034C88
+	bl Square_BuildOnLot
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r4, #0x44]
 	ldr r0, [r0, #0x2c4]
@@ -8053,13 +8053,13 @@ ov00_func_021F8C14: @ 0x021F8C14
 	ldr r0, [r4, #0x2c]
 	ldr r2, [r1, #0x188]
 	mov r1, #1
-	bl func_0203DFA8
+	bl BoardFx_BuyShop
 	b .L_021F8C9C
 .L_021F8C8C:
 	ldr r2, [r4, #0x1c]
 	ldr r0, [r4, #0x2c]
 	ldr r2, [r2, #0x188]
-	bl func_0203DFA8
+	bl BoardFx_BuyShop
 .L_021F8C9C:
 	mov r0, #1
 	strh r0, [r4, #0x18]
@@ -8150,7 +8150,7 @@ ov00_func_021F8D58: @ 0x021F8D58
 	ldrb r1, [r0, #0x1d]
 	cmp r1, #0x7f
 	popeq {r3, r4, r5, pc}
-	bl func_02039990
+	bl Square_GetOwnerIndex
 	add r1, r4, #0x600
 	strh r0, [r1, #0x48]
 	ldrsh r0, [r1, #0x48]
@@ -8167,7 +8167,7 @@ ov00_func_021F8DF0: @ 0x021F8DF0
 	add r1, r4, #0x44
 	mov r0, #0
 	mov r2, #4
-	bl MemFill32
+	bl MIi_CpuClear32
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021F8E10
@@ -8200,7 +8200,7 @@ ov00_func_021F8E40: @ 0x021F8E40
 	add r1, r6, #0x14
 	mov r0, #0
 	mov r2, #0x30
-	bl MemFill32
+	bl MIi_CpuClear32
 	str r5, [r6, #0x20]
 	ldr r0, ov00_data_021F8EF0
 	str r4, [r6, #0x14]
@@ -8810,7 +8810,7 @@ ov00_func_021F95A4: @ 0x021F95A4
 	add r1, r4, #0xe8
 	mov r0, #0
 	mov r2, #8
-	bl MemFill32
+	bl MIi_CpuClear32
 	pop {r4, pc}
 
 	arm_func_start ov00_func_021F95C4
@@ -8850,10 +8850,10 @@ Invest_Begin: @ 0x021F960C
 	mov r0, #0
 	mov r2, #0xd4
 	mov r7, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r5
 	str r5, [r6, #0x20]
-	bl func_02038A74
+	bl Player_GetSquare
 	str r0, [r6, #0x24]
 	str r4, [r6, #0x18]
 	str r7, [r6, #0x98]
@@ -9043,7 +9043,7 @@ Invest_Begin: @ 0x021F960C
 	b .L_021F9988
 .L_021F98FC:
 	ldr r0, [r6, #0x24]
-	bl func_02039B50
+	bl Square_GetInvestRoom
 	cmp r0, #0
 	bne .L_021F993C
 	ldr r1, [r6, #0x20]
@@ -9645,7 +9645,7 @@ Invest_AskInvest: @ 0x021F9D34
 	mov r1, #1
 	bl ov00_func_021D9908
 	ldr r0, [r5, #0x28]
-	bl func_02039B50
+	bl Square_GetInvestRoom
 	ldr r1, ov00_data_021FA284
 	str r0, [r5, #0x30]
 	cmp r0, r1
@@ -9942,7 +9942,7 @@ Invest_PickShop: @ 0x021FA2E4
 	ldr r0, [r6, #0x28]
 	cmp r0, #0
 	beq .L_021FA41C
-	bl func_02039B50
+	bl Square_GetInvestRoom
 	cmp r0, #0
 	bne .L_021FA448
 .L_021FA41C:

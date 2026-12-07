@@ -58,10 +58,10 @@ func_02050630: @ 0x02050630
 	ldr r1, [sp, #0x18]
 	ldr fp, [r0, #0x50]
 	add r0, fp, r4
-	bl func_02039C34
+	bl Square_GetNeighbor
 	mov r1, r0
 	add r0, fp, r4
-	bl func_02039CB4
+	bl Square_FindNeighborSlot
 	mov r4, r0
 .L_020506AC:
 	cmp r7, #0
@@ -82,7 +82,7 @@ func_02050630: @ 0x02050630
 	beq .L_020506FC
 	mov r1, r4
 	add r0, r0, r2
-	bl func_02039C34
+	bl Square_GetNeighbor
 	str r0, [sp, #0x14]
 .L_020506FC:
 	mov r3, #0
@@ -231,11 +231,11 @@ func_020508B4: @ 0x020508B4
 	ldr r0, [r0, #0x50]
 	str r0, [sp, #0x14]
 	add r0, r0, r6
-	bl func_02039C34
+	bl Square_GetNeighbor
 	mov r1, r0
 	ldr r0, [sp, #0x14]
 	add r0, r0, r6
-	bl func_02039CB4
+	bl Square_FindNeighborSlot
 .L_02050924:
 	ldr r1, [sl, #0xc]
 	mov r0, #0x28
@@ -408,11 +408,11 @@ Msg_InitAndLoadString: @ 0x02050B2C
 	add r1, r6, #0x34
 	mov r0, #0
 	mov r2, #0x80
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r1, r6
 	mov r0, #0
 	mov r2, #0x34
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
@@ -430,11 +430,11 @@ Msg_InitAndLoadTalkString: @ 0x02050B74
 	mov r0, #0
 	mov r2, #0x80
 	mov r4, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r1, r7
 	mov r0, #0
 	mov r2, #0x34
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
@@ -482,7 +482,7 @@ Msg_LoadString: @ 0x02050BFC
 	mov r0, r8
 	mov r1, r6
 	mov r2, #0x34
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, data_02050D3C
 	cmp r7, r0
 	beq .L_02050C60
@@ -587,7 +587,7 @@ Msg_LoadTalkString: @ 0x02050D64
 	mov r0, r8
 	mov r1, r6
 	mov r2, #0x34
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r8
 	str r0, [r6, #8]
 	mov r1, r7
@@ -1683,11 +1683,11 @@ func_0205185C: @ 0x0205185C
 	add r1, sp, #0x58
 	mov r0, #0
 	mov r2, #0x50
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, sp, #8
 	mov r0, #0
 	mov r2, #0x50
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, data_02051938
 	ldr r2, data_0205193C
 	ldr r3, [r1]
@@ -1807,7 +1807,7 @@ TextBox_Construct: @ 0x020519CC
 	mov r0, #0
 	mov r2, #0x16c
 	str r3, [r4]
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r4
 	pop {r4, pc}
 	.global data_020519F4
@@ -2012,7 +2012,7 @@ TextBox_PrintTalkMsgBody: @ 0x02051C04
 	mov r0, #0
 	mov r2, #8
 	mov r5, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r0, sp, #0xe4
 	bic r0, r0, #3
 	add r3, r0, #4
@@ -3074,7 +3074,7 @@ func_02052A24: @ 0x02052A24
 	ldr r1, data_02052F50
 	mov r0, #0
 	mov r2, #0x5c
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, data_02052F54
 	ldr r2, data_02052F58
 	mov r0, #0x1f
@@ -3769,7 +3769,7 @@ TextSprite_InitString: @ 0x02053360
 	cmp r3, #0
 	bne .L_020533AC
 	ldr r0, [sp, #0x18]
-	bl Utf16_Length
+	bl wcslen
 	mov r1, #0xa
 	mul r3, r0, r1
 .L_020533AC:
@@ -3973,7 +3973,7 @@ TextSprite_SetString: @ 0x020535F8
 	tst r4, #0x11
 	beq .L_02053680
 	mov r0, r5
-	bl Utf16_Length
+	bl wcslen
 	tst r4, #0x40
 	mov r1, #0
 	beq .L_02053670
@@ -4760,7 +4760,7 @@ WifiData_GetOwnFriendCode: @ 0x02054028
 	bx ip
 	.global data_02054034
 data_02054034: @ 0x02054034
-	.word func_02085098
+	.word DWC_CreateFriendKey
 
 	arm_func_start WifiData_AddFriendCode
 WifiData_AddFriendCode: @ 0x02054038
@@ -4771,7 +4771,7 @@ WifiData_AddFriendCode: @ 0x02054038
 	mov r7, r1
 	mov r6, r2
 	mov r4, r3
-	bl func_0208570C
+	bl DWC_CheckFriendKey
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	moveq r0, #0
@@ -4779,7 +4779,7 @@ WifiData_AddFriendCode: @ 0x02054038
 	add r0, sp, #0
 	mov r1, r7
 	mov r2, r6
-	bl func_0208505C
+	bl DWC_CreateFriendKeyToken
 	add r1, sp, #0
 	mov r0, r5
 	bl WifiData_FindFriend
@@ -4825,11 +4825,11 @@ WifiData_CheckFriendCode: @ 0x020540F8
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_0208505C
+	bl DWC_CreateFriendKeyToken
 	mov r1, r6
 	mov r2, r5
 	add r0, r7, #8
-	bl func_0208570C
+	bl DWC_CheckFriendKey
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	moveq r0, #3
@@ -4894,7 +4894,7 @@ WifiData_FindFriend: @ 0x020541F0
 	mov r7, r0
 	add r0, r7, #8
 	mov r6, r1
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	mov r4, r0
 	cmp r4, #0
 	ble .L_02054244
@@ -4903,7 +4903,7 @@ WifiData_FindFriend: @ 0x020541F0
 .L_02054218:
 	mov r1, r6
 	add r0, r7, #8
-	bl func_020850D0
+	bl DWC_GetGsProfileId
 	cmp r4, r0
 	moveq r0, r5
 	popeq {r3, r4, r5, r6, r7, pc}
@@ -4918,7 +4918,7 @@ WifiData_FindFriend: @ 0x020541F0
 .L_0205424C:
 	mov r0, r6
 	mov r1, r5
-	bl func_02084EA8
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	movne r0, r4
 	popne {r3, r4, r5, r6, r7, pc}
@@ -4941,7 +4941,7 @@ WifiData_FindFreeSlot: @ 0x0205427C
 	cmp r0, #0
 	beq .L_020542A8
 	mov r0, r5
-	bl func_0208533C
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	bne .L_020542B0
 .L_020542A8:
@@ -5001,7 +5001,7 @@ WifiData_PollReadUser: @ 0x02054324
 	cmp r0, #0
 	beq .L_020543A0
 	add r0, r4, #8
-	bl func_020852E0
+	bl DWC_CheckUserData
 	cmp r0, #0
 	addeq r0, r4, #0x1000
 	moveq r1, #3
@@ -5209,11 +5209,11 @@ WifiData_StartWriteFriendList: @ 0x02054580
 	mov r4, #0
 .L_020545F8:
 	mov r0, r5
-	bl func_0208533C
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L_02054610
 	mov r0, r5
-	bl func_02085154
+	bl DWC_GetFriendKey
 .L_02054610:
 	add r4, r4, #1
 	cmp r4, #0x20
@@ -5261,13 +5261,13 @@ WifiData_PollWriteFriendList: @ 0x02054630
 	mov r4, #0
 .L_0205469C:
 	mov r0, r5
-	bl func_0208533C
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L_020546BC
 	mov r0, r5
 	bl func_020857DC
 	mov r0, r5
-	bl func_02085154
+	bl DWC_GetFriendKey
 .L_020546BC:
 	add r4, r4, #1
 	cmp r4, #0x20
@@ -5513,7 +5513,7 @@ CasinoWin_Construct: @ 0x02054970
 	mov r0, #0
 	mov r2, #0x188
 	str r3, [r4, #0x18c]
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r4
 	pop {r4, pc}
 	.global data_020549A0
@@ -6824,15 +6824,15 @@ WinFrame_Delete: @ 0x02055A6C
 	mov r0, r4
 	pop {r4, pc}
 
-	arm_func_start func_02055A80
-func_02055A80: @ 0x02055A80
+	arm_func_start Avatar_Init
+Avatar_Init: @ 0x02055A80
 	push {r4, lr}
 	mov r4, r0
 	str r1, [r4, #0x2a0]
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x2a0
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, data_02055B00
 	mov r1, #0x33
 	str r0, [r4, #0x10]
@@ -6877,8 +6877,8 @@ data_02055B10: @ 0x02055B10
 data_02055B14: @ 0x02055B14
 	.word 0x020BF018
 
-	arm_func_start func_02055B18
-func_02055B18: @ 0x02055B18
+	arm_func_start Avatar_Load
+Avatar_Load: @ 0x02055B18
 	push {r4, r5, r6, lr}
 	ldr r3, [r1]
 	mov r5, r0
@@ -6906,36 +6906,36 @@ func_02055B18: @ 0x02055B18
 	asr r1, r1, #0x18
 	str r1, [r5, #0x1c8]
 	ldr r1, [r5, #4]
-	bl func_02056D68
+	bl Avatar_LoadFace
 	ldr r6, [r5, #0x298]
 	mov r0, r5
 	add r1, r5, #8
 	str r4, [r5, #0x298]
-	bl func_0205613C
+	bl Avatar_LoadHead
 	mov r0, r5
 	add r1, r5, #0x94
-	bl func_02056254
+	bl Avatar_LoadBody
 	mov r0, r5
 	add r1, r5, #0x120
 	mov r2, #2
-	bl func_0205634C
+	bl Avatar_LoadExtraPart
 	mov r0, r5
 	add r1, r5, #0x1c8
 	mov r2, #3
-	bl func_0205634C
+	bl Avatar_LoadExtraPart
 	str r6, [r5, #0x298]
 	mov r0, r5
-	bl func_020568F0
+	bl Avatar_SetNodeCallbacks
 	ldrb r0, [r5, #0x130]
 	ldr r1, [r5]
 	cmp r0, #0x7f
 	movne r2, #1
 	moveq r2, #0
 	mov r0, r5
-	bl func_0205677C
+	bl Avatar_SelectBodyMotionTable
 	ldr r1, [r5]
 	mov r0, r5
-	bl func_020567BC
+	bl Avatar_SelectHeadMotionTable
 	ldr r2, [r5, #0x270]
 	ldr r1, [r5, #0xa4]
 	mov r0, #0
@@ -6949,51 +6949,51 @@ func_02055B18: @ 0x02055B18
 	strne r0, [r5, #0x27c]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02055C2C
-func_02055C2C: @ 0x02055C2C
+	arm_func_start Avatar_Unload
+Avatar_Unload: @ 0x02055C2C
 	push {r4, lr}
 	mov r4, r0
 	add r1, r4, #0x270
 	add r2, r4, #0x94
-	bl func_020568D0
+	bl Avatar_FreeBodyMotion
 	mov r0, r4
 	add r1, r4, #0x278
 	add r2, r4, #8
-	bl func_02056884
+	bl Avatar_FreeHeadMotion
 	mov r0, r4
 	add r1, r4, #8
-	bl func_02056544
+	bl Avatar_UnloadHeadOrBody
 	mov r0, r4
 	add r1, r4, #0x94
-	bl func_02056544
+	bl Avatar_UnloadHeadOrBody
 	mov r0, r4
 	add r1, r4, #0x120
-	bl func_020565B8
+	bl Avatar_UnloadExtraPart
 	mov r0, r4
 	add r1, r4, #0x1c8
-	bl func_020565B8
+	bl Avatar_UnloadExtraPart
 	pop {r4, pc}
 
-	arm_func_start func_02055C84
-func_02055C84: @ 0x02055C84
+	arm_func_start Avatar_UpdateAnims
+Avatar_UpdateAnims: @ 0x02055C84
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
 	add r1, r5, #8
-	bl func_020566A4
+	bl Avatar_StepPartAnim
 	mov r0, r5
 	add r1, r5, #0x120
-	bl func_020566DC
+	bl Avatar_StepExtraPartAnims
 	mov r0, r5
 	add r1, r5, #0x1c8
-	bl func_020566DC
+	bl Avatar_StepExtraPartAnims
 	ldr r0, [r5, #0x284]
 	cmp r0, #0
 	strne r4, [r0]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02055CC0
-func_02055CC0: @ 0x02055CC0
+	arm_func_start Avatar_Draw
+Avatar_Draw: @ 0x02055CC0
 	push {r3, r4, lr}
 	sub sp, sp, #0x34
 	add r3, sp, #0x28
@@ -7023,7 +7023,7 @@ func_02055CC0: @ 0x02055CC0
 	ldr r1, data_02055E3C
 	add r0, r4, #0xa8
 	str r4, [r1]
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	mov r0, #0x1e
 	str r0, [sp, #8]
 	mov r0, #0x14
@@ -7031,7 +7031,7 @@ func_02055CC0: @ 0x02055CC0
 	mov r2, #1
 	bl func_020620F8
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	ldr r0, [r4, #0x1b0]
 	cmp r0, #0
 	beq .L_02055D84
@@ -7042,7 +7042,7 @@ func_02055CC0: @ 0x02055CC0
 	str r3, [sp, #4]
 	bl func_020620F8
 	add r0, r4, #0x138
-	bl func_0205FC68
+	bl NNS_G3dDraw
 .L_02055D84:
 	ldr r0, [r4, #0x258]
 	cmp r0, #0
@@ -7086,7 +7086,7 @@ func_02055CC0: @ 0x02055CC0
 	bl func_020620F8
 .L_02055E20:
 	add r0, r4, #0x1e0
-	bl func_0205FC68
+	bl NNS_G3dDraw
 .L_02055E28:
 	ldr r0, data_02055E3C
 	mov r1, #0
@@ -7103,8 +7103,8 @@ data_02055E40: @ 0x02055E40
 data_02055E44: @ 0x02055E44
 	.word 0x020B91A8
 
-	arm_func_start func_02055E48
-func_02055E48: @ 0x02055E48
+	arm_func_start Avatar_SetPartsPolyAttr3
+Avatar_SetPartsPolyAttr3: @ 0x02055E48
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x8c]
@@ -7136,8 +7136,8 @@ func_02055E48: @ 0x02055E48
 	bl func_020629A0
 	pop {r4, pc}
 
-	arm_func_start func_02055EB4
-func_02055EB4: @ 0x02055EB4
+	arm_func_start Avatar_PlayOtherPartSe
+Avatar_PlayOtherPartSe: @ 0x02055EB4
 	push {r3, lr}
 	ldr r0, [r0, #0x1c8]
 	cmp r0, #0x26
@@ -7152,28 +7152,28 @@ func_02055EB4: @ 0x02055EB4
 	bl Snd_PlaySe
 	pop {r3, pc}
 
-	arm_func_start func_02055EE4
-func_02055EE4: @ 0x02055EE4
+	arm_func_start Avatar_SetMotion
+Avatar_SetMotion: @ 0x02055EE4
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
 	add r1, r5, #0x278
 	add r2, r5, #8
-	bl func_02056884
+	bl Avatar_FreeHeadMotion
 	mov r0, r5
 	mov r1, r4
 	add r2, r5, #0x270
 	add r3, r5, #0x94
-	bl func_020567D8
+	bl Avatar_LoadBodyMotion
 	mov r0, r5
 	mov r1, r4
 	add r2, r5, #0x278
 	add r3, r5, #8
-	bl func_02056824
+	bl Avatar_LoadHeadMotion
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02055F28
-func_02055F28: @ 0x02055F28
+	arm_func_start Avatar_GetFaceSeq
+Avatar_GetFaceSeq: @ 0x02055F28
 	ldr r0, [r0, #8]
 	cmp r0, #0x24
 	cmpne r0, #0x27
@@ -7187,8 +7187,8 @@ func_02055F28: @ 0x02055F28
 data_02055F4C: @ 0x02055F4C
 	.word 0x020B8A74
 
-	arm_func_start func_02055F50
-func_02055F50: @ 0x02055F50
+	arm_func_start Avatar_SetBody
+Avatar_SetBody: @ 0x02055F50
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r2, [r5, #0x94]
@@ -7197,16 +7197,16 @@ func_02055F50: @ 0x02055F50
 	popeq {r3, r4, r5, pc}
 	add r1, r5, #0x270
 	add r2, r5, #0x94
-	bl func_020568D0
+	bl Avatar_FreeBodyMotion
 	mov r0, r5
 	add r1, r5, #0x94
-	bl func_02056544
+	bl Avatar_UnloadHeadOrBody
 	mov r0, r5
 	add r1, r5, #0x94
 	str r4, [r5, #0x94]
-	bl func_02056254
+	bl Avatar_LoadBody
 	mov r0, r5
-	bl func_020568F0
+	bl Avatar_SetNodeCallbacks
 	ldr r2, [r5, #0x270]
 	ldr r1, [r5, #0xa4]
 	mov r0, r5
@@ -7216,11 +7216,11 @@ func_02055F50: @ 0x02055F50
 	ldr r1, [r5, #0x2a0]
 	add r3, r5, #0x94
 	ldr r1, [r1, #0x8c]
-	bl func_020567D8
+	bl Avatar_LoadBodyMotion
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02055FC4
-func_02055FC4: @ 0x02055FC4
+	arm_func_start Avatar_SetHead
+Avatar_SetHead: @ 0x02055FC4
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r2, [r4, #8]
@@ -7229,19 +7229,19 @@ func_02055FC4: @ 0x02055FC4
 	popeq {r3, r4, r5, pc}
 	add r1, r4, #0x278
 	add r2, r4, #8
-	bl func_02056884
+	bl Avatar_FreeHeadMotion
 	mov r0, r4
 	add r1, r4, #8
-	bl func_02056544
+	bl Avatar_UnloadHeadOrBody
 	mov r0, r4
 	add r1, r4, #8
 	str r5, [r4, #8]
-	bl func_0205613C
+	bl Avatar_LoadHead
 	mov r0, r4
 	add r1, r4, #0x1c8
-	bl func_020564F4
+	bl Avatar_FindAttachNode
 	mov r0, r4
-	bl func_020568F0
+	bl Avatar_SetNodeCallbacks
 	mov r0, #0
 	str r0, [r4, #0x27c]
 	ldr r1, [r4, #0x18]
@@ -7255,18 +7255,18 @@ func_02055FC4: @ 0x02055FC4
 	mov r0, r4
 	ldr r5, [r1, #0x8c]
 	mov r1, r5
-	bl func_02056824
+	bl Avatar_LoadHeadMotion
 	mov r0, r4
 	mov r1, r5
-	bl func_02055F28
+	bl Avatar_GetFaceSeq
 	mov r1, r0
 	ldr r0, [r4, #0x2a0]
 	mov r2, #1
 	bl func_0203CF04
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02056070
-func_02056070: @ 0x02056070
+	arm_func_start Avatar_SetItem
+Avatar_SetItem: @ 0x02056070
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x120]
@@ -7275,22 +7275,22 @@ func_02056070: @ 0x02056070
 	popeq {r3, r4, r5, pc}
 	add r1, r4, #0x270
 	add r2, r4, #0x94
-	bl func_020568D0
+	bl Avatar_FreeBodyMotion
 	mov r0, r4
 	add r1, r4, #0x120
-	bl func_020565B8
+	bl Avatar_UnloadExtraPart
 	mov r0, r4
 	str r5, [r4, #0x120]
 	add r1, r4, #0x120
 	mov r2, #2
-	bl func_0205634C
+	bl Avatar_LoadExtraPart
 	ldrb r0, [r4, #0x130]
 	ldr r1, [r4]
 	cmp r0, #0x7f
 	movne r2, #1
 	moveq r2, #0
 	mov r0, r4
-	bl func_0205677C
+	bl Avatar_SelectBodyMotionTable
 	ldr r2, [r4, #0x270]
 	ldr r1, [r4, #0xa4]
 	mov r0, r4
@@ -7300,11 +7300,11 @@ func_02056070: @ 0x02056070
 	ldr r1, [r4, #0x2a0]
 	add r3, r4, #0x94
 	ldr r1, [r1, #0x8c]
-	bl func_020567D8
+	bl Avatar_LoadBodyMotion
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020560FC
-func_020560FC: @ 0x020560FC
+	arm_func_start Avatar_SetOther
+Avatar_SetOther: @ 0x020560FC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r2, [r5, #0x1c8]
@@ -7312,18 +7312,18 @@ func_020560FC: @ 0x020560FC
 	cmp r2, r4
 	popeq {r3, r4, r5, pc}
 	add r1, r5, #0x1c8
-	bl func_020565B8
+	bl Avatar_UnloadExtraPart
 	mov r0, r5
 	add r1, r5, #0x1c8
 	mov r2, #3
 	str r4, [r5, #0x1c8]
-	bl func_0205634C
+	bl Avatar_LoadExtraPart
 	mov r0, r5
-	bl func_020568F0
+	bl Avatar_SetNodeCallbacks
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0205613C
-func_0205613C: @ 0x0205613C
+	arm_func_start Avatar_LoadHead
+Avatar_LoadHead: @ 0x0205613C
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr ip, [r4, #8]
@@ -7338,14 +7338,14 @@ func_0205613C: @ 0x0205613C
 	ldr r2, [r3, #4]
 	str r2, [r4, #0x10]
 	ldrb r2, [r4, #0xc]
-	bl func_02056D84
+	bl Avatar_LoadPackEntry
 	str r0, [r4, #0x84]
 	mov r1, r0
 	mov r0, r5
 	mov r2, #0
-	bl func_02056DE4
+	bl Avatar_SetupPartTextures
 	ldr r0, [r4, #0x84]
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	mov r1, r0
 	ldr r0, [r5, #0x2a0]
 	bl func_0203CE90
@@ -7399,8 +7399,8 @@ data_0205624C: @ 0x0205624C
 data_02056250: @ 0x02056250
 	.word 0x020BF040
 
-	arm_func_start func_02056254
-func_02056254: @ 0x02056254
+	arm_func_start Avatar_LoadBody
+Avatar_LoadBody: @ 0x02056254
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr r5, [r4, #8]
@@ -7415,12 +7415,12 @@ func_02056254: @ 0x02056254
 	mov r5, r0
 	str r2, [r4, #0x10]
 	ldrb r2, [r4, #0xc]
-	bl func_02056D84
+	bl Avatar_LoadPackEntry
 	str r0, [r4, #0x84]
 	mov r1, r0
 	mov r0, r5
 	mov r2, #1
-	bl func_02056DE4
+	bl Avatar_SetupPartTextures
 	ldr r0, [r4, #0x84]
 	mov r1, #0
 	bl func_02046554
@@ -7451,10 +7451,10 @@ func_02056254: @ 0x02056254
 	str r0, [r4, #0x80]
 	mov r0, r5
 	add r1, r5, #0x120
-	bl func_020564F4
+	bl Avatar_FindAttachNode
 	mov r0, r5
 	add r1, r5, #0x1c8
-	bl func_020564F4
+	bl Avatar_FindAttachNode
 	ldr r0, [r5, #0xac]
 	ldr r1, data_02056348
 	add r0, r0, #0x40
@@ -7468,8 +7468,8 @@ data_02056344: @ 0x02056344
 data_02056348: @ 0x02056348
 	.word 0x020B925C
 
-	arm_func_start func_0205634C
-func_0205634C: @ 0x0205634C
+	arm_func_start Avatar_LoadExtraPart
+Avatar_LoadExtraPart: @ 0x0205634C
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r1
 	mov r7, r0
@@ -7493,12 +7493,12 @@ func_0205634C: @ 0x0205634C
 	beq .L_020564D8
 	ldr r1, [r6, #8]
 	mov r0, r7
-	bl func_02056D84
+	bl Avatar_LoadPackEntry
 	str r0, [r6, #0x90]
 	mov r1, r0
 	mov r0, r7
 	mov r2, r5
-	bl func_02056DE4
+	bl Avatar_SetupPartTextures
 	ldr r0, [r6, #0x90]
 	mov r1, #0
 	bl func_02046554
@@ -7576,14 +7576,14 @@ func_0205634C: @ 0x0205634C
 	mov r0, r7
 	mov r1, r6
 	str r2, [r6, #0xa0]
-	bl func_020564F4
+	bl Avatar_FindAttachNode
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_020564F0
 data_020564F0: @ 0x020564F0
 	.word 0x020B91B4
 
-	arm_func_start func_020564F4
-func_020564F4: @ 0x020564F4
+	arm_func_start Avatar_FindAttachNode
+Avatar_FindAttachNode: @ 0x020564F4
 	push {r4, lr}
 	mov r4, r1
 	ldr r2, [r4, #0xa0]
@@ -7607,8 +7607,8 @@ func_020564F4: @ 0x020564F4
 data_02056540: @ 0x02056540
 	.word 0x020B91BC
 
-	arm_func_start func_02056544
-func_02056544: @ 0x02056544
+	arm_func_start Avatar_UnloadHeadOrBody
+Avatar_UnloadHeadOrBody: @ 0x02056544
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr r1, [r4, #0x84]
@@ -7634,15 +7634,15 @@ func_02056544: @ 0x02056544
 .L_02056598:
 	ldr r1, [r4, #0x84]
 	mov r0, r5
-	bl func_02056F20
+	bl Avatar_ReleasePartTextures
 	ldr r0, [r4, #0x84]
 	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x84]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020565B8
-func_020565B8: @ 0x020565B8
+	arm_func_start Avatar_UnloadExtraPart
+Avatar_UnloadExtraPart: @ 0x020565B8
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr r1, [r4, #0x90]
@@ -7702,15 +7702,15 @@ func_020565B8: @ 0x020565B8
 .L_02056684:
 	ldr r1, [r4, #0x90]
 	mov r0, r5
-	bl func_02056F20
+	bl Avatar_ReleasePartTextures
 	ldr r0, [r4, #0x90]
 	bl Mem_Free
 	mov r0, #0
 	str r0, [r4, #0x90]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_020566A4
-func_020566A4: @ 0x020566A4
+	arm_func_start Avatar_StepPartAnim
+Avatar_StepPartAnim: @ 0x020566A4
 	ldr r2, [r1, #0x68]
 	cmp r2, #0
 	bxeq lr
@@ -7726,8 +7726,8 @@ func_020566A4: @ 0x020566A4
 	strge r0, [r2]
 	bx lr
 
-	arm_func_start func_020566DC
-func_020566DC: @ 0x020566DC
+	arm_func_start Avatar_StepExtraPartAnims
+Avatar_StepExtraPartAnims: @ 0x020566DC
 	ldr r2, [r1, #0x6c]
 	cmp r2, #0
 	beq .L_02056710
@@ -7771,8 +7771,8 @@ func_020566DC: @ 0x020566DC
 	strge r0, [r2]
 	bx lr
 
-	arm_func_start func_0205677C
-func_0205677C: @ 0x0205677C
+	arm_func_start Avatar_SelectBodyMotionTable
+Avatar_SelectBodyMotionTable: @ 0x0205677C
 	cmp r1, #0
 	bne .L_02056798
 	cmp r2, #0
@@ -7799,8 +7799,8 @@ data_020567B4: @ 0x020567B4
 data_020567B8: @ 0x020567B8
 	.word 0x020B8714
 
-	arm_func_start func_020567BC
-func_020567BC: @ 0x020567BC
+	arm_func_start Avatar_SelectHeadMotionTable
+Avatar_SelectHeadMotionTable: @ 0x020567BC
 	cmp r1, #0
 	ldreq r1, data_020567D0
 	ldrne r1, data_020567D4
@@ -7813,8 +7813,8 @@ data_020567D0: @ 0x020567D0
 data_020567D4: @ 0x020567D4
 	.word 0x020B86E4
 
-	arm_func_start func_020567D8
-func_020567D8: @ 0x020567D8
+	arm_func_start Avatar_LoadBodyMotion
+Avatar_LoadBodyMotion: @ 0x020567D8
 	push {r4, lr}
 	ldr ip, [r2, #4]
 	mov r4, r0
@@ -7831,14 +7831,14 @@ func_020567D8: @ 0x020567D8
 	ldr r2, [r1, r2, lsl #2]
 	add r1, r4, #0x94
 	str r2, [r4, #0x28c]
-	bl func_02056B14
+	bl Avatar_UpdateHeightOffset
 	pop {r4, pc}
 	.global data_02056820
 data_02056820: @ 0x02056820
 	.word 0x020B8AE0
 
-	arm_func_start func_02056824
-func_02056824: @ 0x02056824
+	arm_func_start Avatar_LoadHeadMotion
+Avatar_LoadHeadMotion: @ 0x02056824
 	push {r3, r4, r5, lr}
 	mov r5, r2
 	mov r0, #0x7f
@@ -7864,8 +7864,8 @@ func_02056824: @ 0x02056824
 	bl func_0205EA3C
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02056884
-func_02056884: @ 0x02056884
+	arm_func_start Avatar_FreeHeadMotion
+Avatar_FreeHeadMotion: @ 0x02056884
 	push {r4, lr}
 	mov r4, r1
 	ldr r0, [r4, #0x10]
@@ -7886,8 +7886,8 @@ func_02056884: @ 0x02056884
 	str r0, [r4, #0x10]
 	pop {r4, pc}
 
-	arm_func_start func_020568D0
-func_020568D0: @ 0x020568D0
+	arm_func_start Avatar_FreeBodyMotion
+Avatar_FreeBodyMotion: @ 0x020568D0
 	ldr ip, data_020568DC
 	ldr r0, [r0, #0x2a0]
 	bx ip
@@ -7895,8 +7895,8 @@ func_020568D0: @ 0x020568D0
 data_020568DC: @ 0x020568DC
 	.word func_0203CCF0
 
-	arm_func_start func_020568E0
-func_020568E0: @ 0x020568E0
+	arm_func_start Avatar_RemoveBodyAnim
+Avatar_RemoveBodyAnim: @ 0x020568E0
 	ldr ip, data_020568EC
 	add r0, r0, #0xa8
 	bx ip
@@ -7904,8 +7904,8 @@ func_020568E0: @ 0x020568E0
 data_020568EC: @ 0x020568EC
 	.word func_0205EB28
 
-	arm_func_start func_020568F0
-func_020568F0: @ 0x020568F0
+	arm_func_start Avatar_SetNodeCallbacks
+Avatar_SetNodeCallbacks: @ 0x020568F0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x268]
@@ -7940,19 +7940,19 @@ func_020568F0: @ 0x020568F0
 	pop {r3, r4, r5, pc}
 	.global data_02056964
 data_02056964: @ 0x02056964
-	.word func_02056974
+	.word Avatar_BodyNodeCb
 	.global data_02056968
 data_02056968: @ 0x02056968
-	.word func_02056AA0
+	.word Avatar_HeadNodeCb
 	.global data_0205696C
 data_0205696C: @ 0x0205696C
-	.word func_020569F4
+	.word Avatar_BodyNodeCbWithOther
 	.global data_02056970
 data_02056970: @ 0x02056970
-	.word func_02056AB0
+	.word Avatar_HeadNodeCbWithOther
 
-	arm_func_start func_02056974
-func_02056974: @ 0x02056974
+	arm_func_start Avatar_BodyNodeCb
+Avatar_BodyNodeCb: @ 0x02056974
 	push {r4, lr}
 	sub sp, sp, #8
 	ldr r1, [r0, #8]
@@ -7989,8 +7989,8 @@ func_02056974: @ 0x02056974
 data_020569F0: @ 0x020569F0
 	.word 0x021BA3F4
 
-	arm_func_start func_020569F4
-func_020569F4: @ 0x020569F4
+	arm_func_start Avatar_BodyNodeCbWithOther
+Avatar_BodyNodeCbWithOther: @ 0x020569F4
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	ldr r1, [r0, #8]
@@ -8039,15 +8039,15 @@ func_020569F4: @ 0x020569F4
 data_02056A9C: @ 0x02056A9C
 	.word 0x021BA3F4
 
-	arm_func_start func_02056AA0
-func_02056AA0: @ 0x02056AA0
+	arm_func_start Avatar_HeadNodeCb
+Avatar_HeadNodeCb: @ 0x02056AA0
 	mov r1, #0
 	str r1, [r0, #0x24]
 	strb r1, [r0, #0x92]
 	bx lr
 
-	arm_func_start func_02056AB0
-func_02056AB0: @ 0x02056AB0
+	arm_func_start Avatar_HeadNodeCbWithOther
+Avatar_HeadNodeCbWithOther: @ 0x02056AB0
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -8076,8 +8076,8 @@ func_02056AB0: @ 0x02056AB0
 data_02056B10: @ 0x02056B10
 	.word 0x021BA3F4
 
-	arm_func_start func_02056B14
-func_02056B14: @ 0x02056B14
+	arm_func_start Avatar_UpdateHeightOffset
+Avatar_UpdateHeightOffset: @ 0x02056B14
 	ldr r3, [r1]
 	ldr r2, data_02056B30
 	ldr r1, [r0, #0x28c]
@@ -8089,8 +8089,8 @@ func_02056B14: @ 0x02056B14
 data_02056B30: @ 0x02056B30
 	.word 0x020B8AE0
 
-	arm_func_start func_02056B34
-func_02056B34: @ 0x02056B34
+	arm_func_start Avatar_SetTint
+Avatar_SetTint: @ 0x02056B34
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, lr}
 	mov r6, r0
@@ -8234,8 +8234,8 @@ func_02056B34: @ 0x02056B34
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02056D68
-func_02056D68: @ 0x02056D68
+	arm_func_start Avatar_LoadFace
+Avatar_LoadFace: @ 0x02056D68
 	ldr ip, data_02056D7C
 	mov r2, r1
 	ldr r0, [r0, #0x2a0]
@@ -8248,8 +8248,8 @@ data_02056D7C: @ 0x02056D7C
 data_02056D80: @ 0x02056D80
 	.word 0x020BF068
 
-	arm_func_start func_02056D84
-func_02056D84: @ 0x02056D84
+	arm_func_start Avatar_LoadPackEntry
+Avatar_LoadPackEntry: @ 0x02056D84
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x50
 	ldr r3, data_02056DE0
@@ -8277,22 +8277,22 @@ func_02056D84: @ 0x02056D84
 data_02056DE0: @ 0x02056DE0
 	.word 0x020BB418
 
-	arm_func_start func_02056DE4
-func_02056DE4: @ 0x02056DE4
+	arm_func_start Avatar_SetupPartTextures
+Avatar_SetupPartTextures: @ 0x02056DE4
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r1
 	mov sb, r0
 	mov r5, r2
 	mov r0, r8
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	mov r6, r0
 	mov r0, sb
 	mov r1, r5
-	bl func_02056F60
+	bl Avatar_GetPartTexAddr
 	mov r4, r0
 	mov r0, sb
 	mov r1, r5
-	bl func_02056F80
+	bl Avatar_GetPartPlttAddr
 	mov r7, r0
 	cmp r5, #0
 	bne .L_02056E38
@@ -8302,10 +8302,10 @@ func_02056DE4: @ 0x02056DE4
 	strh r0, [r6, #0x30]
 .L_02056E38:
 	mov r0, r6
-	bl func_0205EB90
+	bl NNS_G3dTexGetRequiredSize
 	mov r5, r0
 	mov r0, r6
-	bl func_0205ECAC
+	bl NNS_G3dPlttGetRequiredSize
 	lsl r1, r4, #0xd
 	mov r4, r0
 	lsr r2, r5, #4
@@ -8313,7 +8313,7 @@ func_02056DE4: @ 0x02056DE4
 	mov r0, r6
 	orr r1, r1, r2, lsl #16
 	mov r2, #0
-	bl func_0205EBA8
+	bl NNS_G3dTexSetTexKey
 	lsl r0, r7, #0xd
 	lsr r2, r4, #3
 	lsr r1, r0, #0x10
@@ -8357,32 +8357,32 @@ func_02056DE4: @ 0x02056DE4
 	bl func_020465B0
 .L_02056F0C:
 	mov r0, r8
-	bl func_02062C3C
+	bl NNS_G3dGetMdlSet
 	mov r1, r6
 	bl func_0205F144
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_02056F20
-func_02056F20: @ 0x02056F20
+	arm_func_start Avatar_ReleasePartTextures
+Avatar_ReleasePartTextures: @ 0x02056F20
 	push {r4, lr}
 	sub sp, sp, #8
 	mov r4, r1
 	mov r0, r4
-	bl func_02062C3C
+	bl NNS_G3dGetMdlSet
 	bl func_0205F1B4
 	mov r0, r4
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	mov r4, r0
-	bl func_0205ED10
+	bl NNS_G3dPlttReleasePlttKey
 	add r1, sp, #4
 	add r2, sp, #0
 	mov r0, r4
-	bl func_0205EC74
+	bl NNS_G3dTexReleaseTexKey
 	add sp, sp, #8
 	pop {r4, pc}
 
-	arm_func_start func_02056F60
-func_02056F60: @ 0x02056F60
+	arm_func_start Avatar_GetPartTexAddr
+Avatar_GetPartTexAddr: @ 0x02056F60
 	ldr r2, data_02056F7C
 	lsl r1, r1, #1
 	ldr r3, [r0, #0x2a0]
@@ -8394,8 +8394,8 @@ func_02056F60: @ 0x02056F60
 data_02056F7C: @ 0x02056F7C
 	.word 0x020B923C
 
-	arm_func_start func_02056F80
-func_02056F80: @ 0x02056F80
+	arm_func_start Avatar_GetPartPlttAddr
+Avatar_GetPartPlttAddr: @ 0x02056F80
 	ldr r2, data_02056F9C
 	lsl r1, r1, #1
 	ldr r3, [r0, #0x2a0]
@@ -8782,7 +8782,7 @@ func_02057410: @ 0x02057410
 	mov r1, #0x20
 	bl Mem_AllocAligned
 	mov r4, r0
-	bl func_02084D94
+	bl DWC_Init
 	mov r5, r0
 	cmp r4, #0
 	beq .L_0205743C

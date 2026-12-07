@@ -1,15 +1,15 @@
-	.set func_02000E64, 0x02000E64
-	.type func_02000E64, %function
+	.set MTX_Identity22_, 0x02000E64
+	.type MTX_Identity22_, %function
 	.thumb_set func_02000E7C, 0x02000E7D
 	.type func_02000E7C, %function
-	.set func_02000E88, 0x02000E88
-	.type func_02000E88, %function
+	.set MTX_Identity33_, 0x02000E88
+	.type MTX_Identity33_, %function
 	.thumb_set MTX_RotY33_, 0x02000F89
 	.type MTX_RotY33_, %function
 	.set func_020022E4, 0x020022E4
 	.type func_020022E4, %function
-	.set func_020024B4, 0x020024B4
-	.type func_020024B4, %function
+	.set VEC_Subtract, 0x020024B4
+	.type VEC_Subtract, %function
 	.set VEC_Normalize, 0x02002608
 	.type VEC_Normalize, %function
 	.set VEC_MultAdd, 0x02002720
@@ -56,8 +56,8 @@
 	.type G2_GetBG3CharPtr, %function
 	.set G2S_GetBG3CharPtr, 0x020045B0
 	.type G2S_GetBG3CharPtr, %function
-	.set func_020045F8, 0x020045F8
-	.type func_020045F8, %function
+	.set G2x_SetBlendAlpha_, 0x020045F8
+	.type G2x_SetBlendAlpha_, %function
 	.set func_0200463C, 0x0200463C
 	.type func_0200463C, %function
 	.set func_02004828, 0x02004828
@@ -116,16 +116,16 @@
 	.type DC_InvalidateRange, %function
 	.set DC_FlushRange, 0x020087B4
 	.type DC_FlushRange, %function
-	.set func_02009B90, 0x02009B90
-	.type func_02009B90, %function
+	.set OS_GetMacAddress, 0x02009B90
+	.type OS_GetMacAddress, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
 	.set MIi_CpuClear16, 0x0200A4EC
 	.type MIi_CpuClear16, %function
 	.set MIi_CpuCopy16, 0x0200A504
 	.type MIi_CpuCopy16, %function
-	.set MemFill32, 0x0200A520
-	.type MemFill32, %function
+	.set MIi_CpuClear32, 0x0200A520
+	.type MIi_CpuClear32, %function
 	.set MIi_CpuCopy32, 0x0200A534
 	.type MIi_CpuCopy32, %function
 	.set MI_Copy36B, 0x0200A604
@@ -148,42 +148,42 @@
 	.type func_02010C7C, %function
 	.set func_02010D58, 0x02010D58
 	.type func_02010D58, %function
-	.set func_02021204, 0x02021204
-	.type func_02021204, %function
-	.set func_02023550, 0x02023550
-	.type func_02023550, %function
-	.set func_02024CD4, 0x02024CD4
-	.type func_02024CD4, %function
+	.set memcmp, 0x02021204
+	.type memcmp, %function
+	.set sprintf, 0x02023550
+	.type sprintf, %function
+	.set strcat, 0x02024CD4
+	.type strcat, %function
 	.set Utf16_Snprintf, 0x02028B68
 	.type Utf16_Snprintf, %function
-	.set Utf16_Length, 0x02028C00
-	.type Utf16_Length, %function
-	.set func_0202B7DC, 0x0202B7DC
-	.type func_0202B7DC, %function
-	.set func_0202BBF8, 0x0202BBF8
-	.type func_0202BBF8, %function
-	.set func_0202BCD0, 0x0202BCD0
-	.type func_0202BCD0, %function
+	.set wcslen, 0x02028C00
+	.type wcslen, %function
+	.set _dadd, 0x0202B7DC
+	.type _dadd, %function
+	.set _dfix, 0x0202BBF8
+	.type _dfix, %function
+	.set _dflt, 0x0202BCD0
+	.type _dflt, %function
 	.set _dmul, 0x0202BD4C
 	.type _dmul, %function
-	.set func_0202C264, 0x0202C264
-	.type func_0202C264, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
+	.set _dsub, 0x0202C264
+	.type _dsub, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
 	.set _dgr, 0x0202C83C
 	.type _dgr, %function
 	.set _fgr, 0x0202CB2C
 	.type _fgr, %function
-	.set func_0202CBF0, 0x0202CBF0
-	.type func_0202CBF0, %function
+	.set _fdiv, 0x0202CBF0
+	.type _fdiv, %function
 	.set _ffix, 0x0202D02C
 	.type _ffix, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
-	.set func_0202D0A8, 0x0202D0A8
-	.type func_0202D0A8, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
+	.set _fmul, 0x0202D0A8
+	.type _fmul, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
 	.set _ll_udiv, 0x0202D6CC
 	.type _ll_udiv, %function
 	.set _ull_mod, 0x0202D6D8
@@ -342,8 +342,8 @@
 	.type func_02034570, %function
 	.set func_02034660, 0x02034660
 	.type func_02034660, %function
-	.set func_02035764, 0x02035764
-	.type func_02035764, %function
+	.set BoardMap_Load, 0x02035764
+	.type BoardMap_Load, %function
 	.set func_02039DF0, 0x02039DF0
 	.type func_02039DF0, %function
 	.set func_02039E64, 0x02039E64
@@ -622,16 +622,16 @@
 	.type BuiltinWinFrame_Load, %function
 	.set BuiltinWinFrame_Draw, 0x02055A2C
 	.type BuiltinWinFrame_Draw, %function
-	.set func_02055E48, 0x02055E48
-	.type func_02055E48, %function
-	.set func_02055F50, 0x02055F50
-	.type func_02055F50, %function
-	.set func_02055FC4, 0x02055FC4
-	.type func_02055FC4, %function
-	.set func_02056070, 0x02056070
-	.type func_02056070, %function
-	.set func_020560FC, 0x020560FC
-	.type func_020560FC, %function
+	.set Avatar_SetPartsPolyAttr3, 0x02055E48
+	.type Avatar_SetPartsPolyAttr3, %function
+	.set Avatar_SetBody, 0x02055F50
+	.type Avatar_SetBody, %function
+	.set Avatar_SetHead, 0x02055FC4
+	.type Avatar_SetHead, %function
+	.set Avatar_SetItem, 0x02056070
+	.type Avatar_SetItem, %function
+	.set Avatar_SetOther, 0x020560FC
+	.type Avatar_SetOther, %function
 	.set func_020570E8, 0x020570E8
 	.type func_020570E8, %function
 	.set func_02057410, 0x02057410
@@ -688,14 +688,14 @@
 	.type func_0205EA3C, %function
 	.set func_0205EB28, 0x0205EB28
 	.type func_0205EB28, %function
-	.set func_0205EB90, 0x0205EB90
-	.type func_0205EB90, %function
-	.set func_0205EB9C, 0x0205EB9C
-	.type func_0205EB9C, %function
-	.set func_0205EBA8, 0x0205EBA8
-	.type func_0205EBA8, %function
-	.set func_0205ECAC, 0x0205ECAC
-	.type func_0205ECAC, %function
+	.set NNS_G3dTexGetRequiredSize, 0x0205EB90
+	.type NNS_G3dTexGetRequiredSize, %function
+	.set NNS_G3dTex4x4GetRequiredSize, 0x0205EB9C
+	.type NNS_G3dTex4x4GetRequiredSize, %function
+	.set NNS_G3dTexSetTexKey, 0x0205EBA8
+	.type NNS_G3dTexSetTexKey, %function
+	.set NNS_G3dPlttGetRequiredSize, 0x0205ECAC
+	.type NNS_G3dPlttGetRequiredSize, %function
 	.set func_0205ECB8, 0x0205ECB8
 	.type func_0205ECB8, %function
 	.set func_0205F144, 0x0205F144
@@ -710,44 +710,44 @@
 	.type func_0205F4C8, %function
 	.set func_0205F504, 0x0205F504
 	.type func_0205F504, %function
-	.set func_0205FC68, 0x0205FC68
-	.type func_0205FC68, %function
+	.set NNS_G3dDraw, 0x0205FC68
+	.type NNS_G3dDraw, %function
 	.set func_02061FC4, 0x02061FC4
 	.type func_02061FC4, %function
-	.set func_02062C3C, 0x02062C3C
-	.type func_02062C3C, %function
-	.set func_02062C4C, 0x02062C4C
-	.type func_02062C4C, %function
+	.set NNS_G3dGetMdlSet, 0x02062C3C
+	.type NNS_G3dGetMdlSet, %function
+	.set NNS_G3dGetTex, 0x02062C4C
+	.type NNS_G3dGetTex, %function
 	.set func_020667B8, 0x020667B8
 	.type func_020667B8, %function
 	.set func_020669A4, 0x020669A4
 	.type func_020669A4, %function
 	.set func_020669E4, 0x020669E4
 	.type func_020669E4, %function
-	.set func_02066BB4, 0x02066BB4
-	.type func_02066BB4, %function
-	.set func_02066BD0, 0x02066BD0
-	.type func_02066BD0, %function
+	.set NNS_GfdGetFrmPlttVramState, 0x02066BB4
+	.type NNS_GfdGetFrmPlttVramState, %function
+	.set NNS_GfdSetFrmPlttVramState, 0x02066BD0
+	.type NNS_GfdSetFrmPlttVramState, %function
 	.set func_02066BEC, 0x02066BEC
 	.type func_02066BEC, %function
-	.set func_02084D94, 0x02084D94
-	.type func_02084D94, %function
-	.set func_02084EA8, 0x02084EA8
-	.type func_02084EA8, %function
-	.set func_02084FFC, 0x02084FFC
-	.type func_02084FFC, %function
-	.set func_0208505C, 0x0208505C
-	.type func_0208505C, %function
-	.set func_02085154, 0x02085154
-	.type func_02085154, %function
-	.set func_02085248, 0x02085248
-	.type func_02085248, %function
-	.set func_020852B0, 0x020852B0
-	.type func_020852B0, %function
-	.set func_0208533C, 0x0208533C
-	.type func_0208533C, %function
-	.set func_0208570C, 0x0208570C
-	.type func_0208570C, %function
+	.set DWC_Init, 0x02084D94
+	.type DWC_Init, %function
+	.set DWC_IsEqualFriendData, 0x02084EA8
+	.type DWC_IsEqualFriendData, %function
+	.set DWC_CreateExchangeToken, 0x02084FFC
+	.type DWC_CreateExchangeToken, %function
+	.set DWC_CreateFriendKeyToken, 0x0208505C
+	.type DWC_CreateFriendKeyToken, %function
+	.set DWC_GetFriendKey, 0x02085154
+	.type DWC_GetFriendKey, %function
+	.set DWC_CheckValidConsole, 0x02085248
+	.type DWC_CheckValidConsole, %function
+	.set DWC_CheckHasProfile, 0x020852B0
+	.type DWC_CheckHasProfile, %function
+	.set DWC_IsValidFriendData, 0x0208533C
+	.type DWC_IsValidFriendData, %function
+	.set DWC_CheckFriendKey, 0x0208570C
+	.type DWC_CheckFriendKey, %function
 	.set func_020857DC, 0x020857DC
 	.type func_020857DC, %function
 	.set func_02089EC8, 0x02089EC8

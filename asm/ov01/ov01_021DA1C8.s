@@ -63,7 +63,7 @@ ov01_func_021DA210: @ 0x021DA210
 	add r1, r4, #0x34
 	mov r2, #0x1b8
 	str r0, [r4, #0x1d4]
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r4
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -480,15 +480,15 @@ ov01_func_021DA62C: @ 0x021DA62C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021DA878
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021DA884
 .L_021DA878:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021DA884:
 	bl _ffix
 	mov r1, r0
@@ -1462,15 +1462,15 @@ ov01_func_021DB474: @ 0x021DB474
 	cmp sb, #0
 	lsl r0, sb, #0xc
 	ble .L_021DB550
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021DB55C
 .L_021DB550:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021DB55C:
 	mov fp, r0
 	ldr r0, [sp, #4]
@@ -1478,15 +1478,15 @@ ov01_func_021DB474: @ 0x021DB474
 	cmp sl, #0
 	lsl r0, sl, #0xc
 	ble .L_021DB588
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021DB594
 .L_021DB588:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021DB594:
 	bl _ffix
 	str r0, [sp, #0xc]
@@ -1534,30 +1534,30 @@ ov01_func_021DB474: @ 0x021DB474
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021DB654
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021DB660
 .L_021DB654:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021DB660:
 	mov sb, r0
 	add r0, sl, #0x14
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021DB688
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021DB694
 .L_021DB688:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021DB694:
 	bl _ffix
 	mov sl, r0
@@ -1918,7 +1918,7 @@ ov01_func_021DBB08: @ 0x021DBB08
 	mov r0, r5
 	add r1, r1, #0x800
 	mov r4, #0
-	bl func_020024B4
+	bl VEC_Subtract
 	add r0, sp, #0
 	mov r1, r0
 	bl VEC_Normalize
@@ -1994,7 +1994,7 @@ ov01_func_021DBBB0: @ 0x021DBBB0
 	ldr r2, ov01_data_021DBC64
 	add r1, r4, #0x34
 	mov r0, #0
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r4
 	add sp, sp, #4
 	pop {r3, r4, pc}
@@ -2168,7 +2168,7 @@ ov01_func_021DBDC4: @ 0x021DBDC4
 	cmp r2, r1
 	bne .L_021DBE6C
 	mov r1, #0x7f
-	bl func_020560FC
+	bl Avatar_SetOther
 	b .L_021DBE78
 .L_021DBE6C:
 	add r7, r7, #1
@@ -2663,7 +2663,7 @@ Comm_ExchangeMemberCards: @ 0x021DC338
 	ldr r0, ov01_data_021DCABC
 	add r1, sp, #0x1c
 	ldr r7, ov01_data_021DCAC0
-	bl func_02084FFC
+	bl DWC_CreateExchangeToken
 	add r0, sp, #0x1c
 	add r3, r6, #8
 	ldm r0, {r0, r1, r2}
@@ -3266,7 +3266,7 @@ ov01_func_021DCAF4: @ 0x021DCAF4
 	ldr r0, ov01_data_021DCF10
 	add r1, sp, #0x1c
 	add r0, r0, #8
-	bl func_02084FFC
+	bl DWC_CreateExchangeToken
 	add r0, sp, #0x1c
 	add r3, r8, #0xc
 	ldm r0, {r0, r1, r2}
@@ -3315,7 +3315,7 @@ ov01_func_021DCAF4: @ 0x021DCAF4
 	add r1, sp, #0x10
 	add r0, sb, #8
 	str r2, [r5]
-	bl func_02084FFC
+	bl DWC_CreateExchangeToken
 	add r0, sp, #0x10
 	add r3, r5, #0xc
 	ldm r0, {r0, r1, r2}
@@ -6335,7 +6335,7 @@ SceneAvatarTradeWl_Update: @ 0x021DE9E8
 	mov r2, #0
 	add r0, sp, #0x84
 	str r2, [r1, #8]
-	bl func_02009B90
+	bl OS_GetMacAddress
 	ldrb r1, [sp, #0x84]
 	mov r0, r4
 	strb r1, [r5, #8]
@@ -8062,15 +8062,15 @@ ov01_func_021E099C: @ 0x021E099C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E0C18
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E0C24
 .L_021E0C18:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E0C24:
 	bl _ffix
 	ldr r1, [sl, #0x38]
@@ -8092,15 +8092,15 @@ ov01_func_021E099C: @ 0x021E099C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E0C80
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E0C8C
 .L_021E0C80:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E0C8C:
 	bl _ffix
 	mov r3, r0
@@ -8118,19 +8118,19 @@ ov01_func_021E099C: @ 0x021E099C
 	beq .L_021E0D80
 	lsl r6, sb, #3
 	mov r0, r6
-	bl func_0202BCD0
+	bl _dflt
 	mov r2, #0
 	mov r3, fp
-	bl func_0202C264
+	bl _dsub
 	mov r2, #0
 	mov r3, r2
 	bl _dgr
 	mov r0, r6
 	bls .L_021E0D28
-	bl func_0202BCD0
+	bl _dflt
 	mov r2, #0
 	mov r3, fp
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, #0
@@ -8140,13 +8140,13 @@ ov01_func_021E099C: @ 0x021E099C
 	mov r2, r0
 	ldr r1, [sp, #8]
 	mov r0, #0
-	bl func_0202B7DC
+	bl _dadd
 	b .L_021E0D58
 .L_021E0D28:
-	bl func_0202BCD0
+	bl _dflt
 	mov r2, #0
 	mov r3, fp
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, #0
@@ -8154,9 +8154,9 @@ ov01_func_021E099C: @ 0x021E099C
 	bl _dmul
 	ldr r3, [sp, #8]
 	mov r2, #0
-	bl func_0202C264
+	bl _dsub
 .L_021E0D58:
-	bl func_0202BBF8
+	bl _dfix
 	mov r3, r0
 	ldr r0, ov01_data_021E11D8
 	ldr r2, ov01_data_021E1204
@@ -8205,15 +8205,15 @@ ov01_func_021E099C: @ 0x021E099C
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E0E28
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E0E34
 .L_021E0E28:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E0E34:
 	bl _ffix
 	ldr r1, ov01_data_021E11D8
@@ -8362,10 +8362,10 @@ ov01_func_021E099C: @ 0x021E099C
 	lsl r0, r0, #3
 	add r0, r0, #0xe
 	lsl r0, r0, #0xc
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E10A4
 .L_021E1080:
 	cmp r7, #2
@@ -8374,9 +8374,9 @@ ov01_func_021E099C: @ 0x021E099C
 	lsl r0, r0, #3
 	add r0, r0, #0xe
 	lsl r0, r0, #0xc
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E10A4:
 	lsr r1, r7, #0x1f
 	mov sl, r0
@@ -8391,19 +8391,19 @@ ov01_func_021E099C: @ 0x021E099C
 	moveq r0, #8
 	movne r0, #0x13
 	lsl r0, r0, #0xf
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E1108
 .L_021E10EC:
 	cmp r1, #0
 	moveq r0, #8
 	movne r0, #0x13
 	lsl r0, r0, #0xf
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E1108:
 	bl _ffix
 	mov r4, r0
@@ -8584,15 +8584,15 @@ ov01_func_021E1234: @ 0x021E1234
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E130C
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, r5
-	bl func_0202C618
+	bl _fadd
 	b .L_021E1318
 .L_021E130C:
-	bl func_0202D060
+	bl _fflt
 	mov r1, r4
-	bl func_0202D294
+	bl _fsub
 .L_021E1318:
 	bl _ffix
 	ldr r1, [r8, #0x38]
@@ -8644,15 +8644,15 @@ ov01_func_021E1234: @ 0x021E1234
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E13E8
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, r6
-	bl func_0202C618
+	bl _fadd
 	b .L_021E13F4
 .L_021E13E8:
-	bl func_0202D060
+	bl _fflt
 	mov r1, fp
-	bl func_0202D294
+	bl _fsub
 .L_021E13F4:
 	bl _ffix
 	mla r1, sl, r4, r5
@@ -9038,7 +9038,7 @@ ov01_func_021E1858: @ 0x021E1858
 	ldr r1, ov01_data_021E19D8
 	mov r0, #0
 	mov r2, #0xe4
-	bl MemFill32
+	bl MIi_CpuClear32
 	bl Vram_DisableAndClearAll
 	ldr r1, ov01_data_021E19DC
 	mov r2, #0

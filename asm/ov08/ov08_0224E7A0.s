@@ -46,11 +46,11 @@ ov08_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #0
 	mov r2, #0x160
 	str r3, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, r4, #0x194
 	mov r0, #0
 	mov r2, #0x20
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r1, #0
 	mov r3, r1
 	sub r2, r1, #0x1000

@@ -2344,7 +2344,7 @@ func_0201A068: @ 0x0201A068
 	mov r0, r4
 	bic r1, r2, #0x1f
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	mov r0, r4
 	mov r1, r6
 	mov r2, r5
@@ -4669,7 +4669,7 @@ func_0201BD14: @ 0x0201BD14
 	bl OS_RestoreInterrupts
 	mov r0, #0xf
 	mov r1, #1
-	bl func_0200BBC8
+	bl PXI_IsCallbackReady
 	ldr r1, data_0201BF00
 	ldr r1, [r1]
 	add r1, r1, #0x7000
@@ -4933,7 +4933,7 @@ func_0201C13C: @ 0x0201C13C
 	mov r2, #0x1e00
 	str r6, [ip]
 	str r5, [r3]
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r1, r5
 	mov r0, #0
 	mov r2, #0x1340
@@ -5058,7 +5058,7 @@ func_0201C374: @ 0x0201C374
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	add r0, sp, #0
-	bl func_02009B90
+	bl OS_GetMacAddress
 	mov r2, #0
 	add r1, sp, #0
 	mov r3, r2
@@ -6174,7 +6174,7 @@ func_0201CD60: @ 0x0201CD60
 	cmp r3, #1
 	bne .L_0201D2A8
 	ldr r0, data_0201D5D4
-	bl func_02009984
+	bl OS_SpinWait
 .L_0201D2A8:
 	ldr r0, data_0201D5C4
 	mov r2, #0
@@ -6672,7 +6672,7 @@ func_0201D8B0: @ 0x0201D8B0
 	cmp r6, #0x1f
 	bls .L_0201D940
 	mov r0, r5
-	bl func_02007568
+	bl OS_GetThreadPriority
 	cmp r6, #0x20
 	bne .L_0201D91C
 	cmp r0, #0
@@ -6823,7 +6823,7 @@ func_0201DA88: @ 0x0201DA88
 	mov r2, r5
 	add r3, r3, ip
 	str lr, [sp, #4]
-	bl func_02007BD4
+	bl OS_CreateThread
 	mov r0, r5
 	bl OS_WakeupThreadDirect
 .L_0201DAF4:
@@ -6855,7 +6855,7 @@ func_0201DB10: @ 0x0201DB10
 .L_0201DB38:
 	mov r0, r8
 	mov r1, r4
-	bl func_02007570
+	bl OS_SetThreadPriority
 	mov r0, r4
 	bl OS_SleepThread
 	ldr r0, [r8, #0xc0]
@@ -6869,7 +6869,7 @@ func_0201DB10: @ 0x0201DB10
 	str r1, [r8, #0xc0]
 	ldr r1, [r7, #4]
 	lsr r1, r1, #1
-	bl func_02007570
+	bl OS_SetThreadPriority
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldr r1, [r7, #8]
@@ -6882,7 +6882,7 @@ func_0201DB10: @ 0x0201DB10
 	mov r6, r0
 	mov r0, r8
 	ldr r5, [r7, #0xc]
-	bl func_02007568
+	bl OS_GetThreadPriority
 	ldr r1, [r8, #0xc0]
 	cmp r1, #0
 	moveq r1, r4
@@ -6898,7 +6898,7 @@ func_0201DB10: @ 0x0201DB10
 	cmp r1, r0
 	beq .L_0201DBE4
 	mov r0, r8
-	bl func_02007570
+	bl OS_SetThreadPriority
 .L_0201DBE4:
 	str r4, [r7]
 	ldr r0, [r7, #4]
@@ -6915,7 +6915,7 @@ func_0201DB10: @ 0x0201DB10
 	bl OS_RestoreInterrupts
 	b .L_0201DB24
 .L_0201DC18:
-	bl func_02007BA8
+	bl OS_ExitThread
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, r8, sb, lr}
 	bx lr
@@ -8352,7 +8352,7 @@ func_0201ED24: @ 0x0201ED24
 	mov r0, r4
 	mov r1, #4
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	bl func_0201EEA0
 	cmp r0, #0
 	addeq sp, sp, #0x10
@@ -9565,7 +9565,7 @@ func_0201FC84: @ 0x0201FC84
 	bl func_0201FCC4
 	cmp r0, #0
 	beq .L_0201FCA4
-	bl func_0201FCAC
+	bl CTRDGi_IsAgbCartridgeAtInit
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r3, pc}
@@ -9573,8 +9573,8 @@ func_0201FC84: @ 0x0201FC84
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_0201FCAC
-func_0201FCAC: @ 0x0201FCAC
+	arm_func_start CTRDGi_IsAgbCartridgeAtInit
+CTRDGi_IsAgbCartridgeAtInit: @ 0x0201FCAC
 	ldr r0, data_0201FCC0
 	ldrb r0, [r0, #5]
 	lsl r0, r0, #0x1f
@@ -9608,7 +9608,7 @@ func_0201FCC4: @ 0x0201FCC4
 	ldrh r0, [r0, #6]
 	bl func_0201FE4C
 	add r0, sp, #0
-	bl func_0201FDD0
+	bl CTRDGi_ChangeLatestAccessCycle
 	mov r0, #0x8000000
 	ldrb r2, [r0, #0xb2]
 	cmp r2, #0x96
@@ -9646,7 +9646,7 @@ func_0201FCC4: @ 0x0201FCC4
 	strb r0, [r1, #5]
 .L_0201FDA0:
 	add r0, sp, #0
-	bl func_0201FE18
+	bl CTRDGi_RestoreAccessCycle
 	ldr r0, data_0201FDC8
 	add r1, sp, #8
 	ldrh r0, [r0, #6]
@@ -9664,8 +9664,8 @@ data_0201FDC8: @ 0x0201FDC8
 data_0201FDCC: @ 0x0201FDCC
 	.word 0x0801FFFE
 
-	arm_func_start func_0201FDD0
-func_0201FDD0: @ 0x0201FDD0
+	arm_func_start CTRDGi_ChangeLatestAccessCycle
+CTRDGi_ChangeLatestAccessCycle: @ 0x0201FDD0
 	ldr r2, data_0201FE14
 	ldrh r1, [r2]
 	and r1, r1, #0xc
@@ -9687,8 +9687,8 @@ func_0201FDD0: @ 0x0201FDD0
 data_0201FE14: @ 0x0201FE14
 	.word 0x04000204
 
-	arm_func_start func_0201FE18
-func_0201FE18: @ 0x0201FE18
+	arm_func_start CTRDGi_RestoreAccessCycle
+CTRDGi_RestoreAccessCycle: @ 0x0201FE18
 	ldr r3, data_0201FE48
 	ldr r2, [r0]
 	ldrh r1, [r3]
@@ -9741,7 +9741,7 @@ func_0201FEA8: @ 0x0201FEA8
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L_0201FEC0
-	bl func_020065B0
+	bl OS_UnLockCartridge
 .L_0201FEC0:
 	ldr r0, [r4, #4]
 	bl OS_RestoreInterrupts
@@ -9754,7 +9754,7 @@ func_0201FECC: @ 0x0201FECC
 	mov r1, r7
 	mov r0, #0xd
 	mov r2, #0
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r6, #1
@@ -9766,7 +9766,7 @@ func_0201FECC: @ 0x0201FECC
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_0201FEF8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -9808,25 +9808,25 @@ func_0201FF64: @ 0x0201FF64
 	ldr r0, data_02020004
 	mov r1, #0
 	str r1, [r0, #0xc]
-	bl func_0200BA70
+	bl PXI_Init
 	mov r5, #0xd
 	mov r4, #1
 .L_0201FF9C:
 	mov r0, r5
 	mov r1, r4
-	bl func_0200BBC8
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L_0201FF9C
 	ldr r1, data_02020008
 	mov r0, #0xd
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	bl func_02020018
 	mov r0, #0xd
 	mov r1, #0
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	ldr r1, data_0202000C
 	mov r0, #0xd
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	ldr r1, data_02020004
 	mov r2, #0
 	ldr r0, data_02020010
@@ -9834,7 +9834,7 @@ func_0201FF64: @ 0x0201FF64
 	bl func_020202BC
 	ldr r1, data_02020014
 	mov r0, #0x11
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	mov r0, #0
 	bl func_0201FF1C
 	pop {r3, r4, r5, pc}
@@ -9871,7 +9871,7 @@ func_02020018: @ 0x02020018
 	addeq sp, sp, #0x10
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r0, #0x40000
-	bl OS_ResetRequestIrqMask
+	bl OS_SetIrqMask
 	ldr r3, data_020201E8
 	mov r2, #1
 	ldrh r5, [r3]
@@ -9886,7 +9886,7 @@ func_02020018: @ 0x02020018
 	ldrh r1, [r1]
 	and r1, r1, #0x8000
 	asr r6, r1, #0xf
-	bl func_0201FDD0
+	bl CTRDGi_ChangeLatestAccessCycle
 	ldr r3, data_020201F0
 	ldr r0, data_020201F4
 	ldrh r2, [r3]
@@ -9907,7 +9907,7 @@ func_02020018: @ 0x02020018
 	bic r1, r1, #0x8000
 	orr r1, r1, r6, lsl #15
 	strh r1, [r2]
-	bl func_0201FE18
+	bl CTRDGi_RestoreAccessCycle
 	ldr r0, data_020201EC
 	add r1, sp, #8
 	ldrh r0, [r0, #2]
@@ -9973,7 +9973,7 @@ func_02020018: @ 0x02020018
 	mov r0, r4
 	ldrh r1, [r2]
 	strh r5, [r2]
-	bl OS_ResetRequestIrqMask
+	bl OS_SetIrqMask
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_020201E0

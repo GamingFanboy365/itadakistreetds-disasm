@@ -45,11 +45,11 @@ ov18_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #0
 	mov r2, #0x68
 	str r3, [r4, #4]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, r4, #0x9c
 	mov r0, #0
 	mov r2, #0xc
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, ov18_data_0224E8B8
 	mov r0, #1
 	rsb r2, r1, #0x800

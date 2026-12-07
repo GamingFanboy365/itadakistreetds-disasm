@@ -1,9 +1,9 @@
-	.set func_02000E64, 0x02000E64
-	.type func_02000E64, %function
+	.set MTX_Identity22_, 0x02000E64
+	.type MTX_Identity22_, %function
 	.thumb_set func_02000E7C, 0x02000E7D
 	.type func_02000E7C, %function
-	.set func_02000E88, 0x02000E88
-	.type func_02000E88, %function
+	.set MTX_Identity33_, 0x02000E88
+	.type MTX_Identity33_, %function
 	.thumb_set MTX_RotX33_, 0x02000F6D
 	.type MTX_RotX33_, %function
 	.thumb_set MTX_RotY33_, 0x02000F89
@@ -16,8 +16,8 @@
 	.type func_020022E4, %function
 	.set FX_Sqrt, 0x020022F4
 	.type FX_Sqrt, %function
-	.set func_02002480, 0x02002480
-	.type func_02002480, %function
+	.set VEC_Add, 0x02002480
+	.type VEC_Add, %function
 	.set VEC_Mag, 0x020025A8
 	.type VEC_Mag, %function
 	.set VEC_Normalize, 0x02002608
@@ -46,16 +46,16 @@
 	.type GX_SetBankForSubOBJ, %function
 	.set G2_GetBG3CharPtr, 0x02004558
 	.type G2_GetBG3CharPtr, %function
-	.set func_020045F8, 0x020045F8
-	.type func_020045F8, %function
+	.set G2x_SetBlendAlpha_, 0x020045F8
+	.type G2x_SetBlendAlpha_, %function
 	.set func_02004614, 0x02004614
 	.type func_02004614, %function
 	.set func_02004684, 0x02004684
 	.type func_02004684, %function
 	.set func_02004828, 0x02004828
 	.type func_02004828, %function
-	.set func_02004A9C, 0x02004A9C
-	.type func_02004A9C, %function
+	.set G3X_SetEdgeColorTable, 0x02004A9C
+	.type G3X_SetEdgeColorTable, %function
 	.set func_02004AC8, 0x02004AC8
 	.type func_02004AC8, %function
 	.set func_02004C9C, 0x02004C9C
@@ -96,34 +96,34 @@
 	.type OS_DisableIrqMask, %function
 	.set OS_EnableIrqMask, 0x02006378
 	.type OS_EnableIrqMask, %function
-	.set func_0200647C, 0x0200647C
-	.type func_0200647C, %function
+	.set OS_GetIrqFunction, 0x0200647C
+	.type OS_GetIrqFunction, %function
 	.set OS_SetIrqFunction, 0x02006508
 	.type OS_SetIrqFunction, %function
 	.set func_020073CC, 0x020073CC
 	.type func_020073CC, %function
-	.set func_020073DC, 0x020073DC
-	.type func_020073DC, %function
+	.set OS_SetThreadDestructor, 0x020073DC
+	.type OS_SetThreadDestructor, %function
 	.set func_02007624, 0x02007624
 	.type func_02007624, %function
-	.set func_020076A0, 0x020076A0
-	.type func_020076A0, %function
+	.set OS_YieldThread, 0x020076A0
+	.type OS_YieldThread, %function
 	.set OS_WakeupThreadDirect, 0x020077A8
 	.type OS_WakeupThreadDirect, %function
 	.set func_020079DC, 0x020079DC
 	.type func_020079DC, %function
-	.set func_02007BD4, 0x02007BD4
-	.type func_02007BD4, %function
+	.set OS_CreateThread, 0x02007BD4
+	.type OS_CreateThread, %function
 	.set DC_InvalidateRange, 0x0200877C
 	.type DC_InvalidateRange, %function
 	.set DC_FlushRange, 0x020087B4
 	.type DC_FlushRange, %function
-	.set func_020087D8, 0x020087D8
-	.type func_020087D8, %function
+	.set DC_WaitWriteBufferEmpty, 0x020087D8
+	.type DC_WaitWriteBufferEmpty, %function
 	.set OS_GetTickLo, 0x02009210
 	.type OS_GetTickLo, %function
-	.set func_02009990, 0x02009990
-	.type func_02009990, %function
+	.set OS_WaitVBlankIntr, 0x02009990
+	.type OS_WaitVBlankIntr, %function
 	.set func_02009D90, 0x02009D90
 	.type func_02009D90, %function
 	.set MI_DmaCopy32, 0x02009E10
@@ -132,8 +132,8 @@
 	.type MIi_CpuClear16, %function
 	.set MIi_CpuCopy16, 0x0200A504
 	.type MIi_CpuCopy16, %function
-	.set MemFill32, 0x0200A520
-	.type MemFill32, %function
+	.set MIi_CpuClear32, 0x0200A520
+	.type MIi_CpuClear32, %function
 	.set MIi_CpuCopy32, 0x0200A534
 	.type MIi_CpuCopy32, %function
 	.set MIi_CpuClearFast, 0x0200A564
@@ -156,26 +156,26 @@
 	.type FS_ReadFile, %function
 	.set FS_SeekFile, 0x0200D93C
 	.type FS_SeekFile, %function
-	.set func_0202044C, 0x0202044C
-	.type func_0202044C, %function
-	.set func_02023550, 0x02023550
-	.type func_02023550, %function
-	.set func_02024CD4, 0x02024CD4
-	.type func_02024CD4, %function
+	.set MATH_CountPopulation, 0x0202044C
+	.type MATH_CountPopulation, %function
+	.set sprintf, 0x02023550
+	.type sprintf, %function
+	.set strcat, 0x02024CD4
+	.type strcat, %function
 	.set Utf16_Snprintf, 0x02028B68
 	.type Utf16_Snprintf, %function
-	.set Utf16_Length, 0x02028C00
-	.type Utf16_Length, %function
-	.set func_0202C618, 0x0202C618
-	.type func_0202C618, %function
+	.set wcslen, 0x02028C00
+	.type wcslen, %function
+	.set _fadd, 0x0202C618
+	.type _fadd, %function
 	.set _ffix, 0x0202D02C
 	.type _ffix, %function
-	.set func_0202D060, 0x0202D060
-	.type func_0202D060, %function
-	.set func_0202D0A8, 0x0202D0A8
-	.type func_0202D0A8, %function
-	.set func_0202D294, 0x0202D294
-	.type func_0202D294, %function
+	.set _fflt, 0x0202D060
+	.type _fflt, %function
+	.set _fmul, 0x0202D0A8
+	.type _fmul, %function
+	.set _fsub, 0x0202D294
+	.type _fsub, %function
 	.set _s32_div_f, 0x0202D734
 	.type _s32_div_f, %function
 	.set func_0202D940, 0x0202D940
@@ -376,34 +376,34 @@
 	.type func_02033304, %function
 	.set func_02033850, 0x02033850
 	.type func_02033850, %function
-	.set func_020346A0, 0x020346A0
-	.type func_020346A0, %function
-	.set func_02034708, 0x02034708
-	.type func_02034708, %function
+	.set SquareType_GetLabel, 0x020346A0
+	.type SquareType_GetLabel, %function
+	.set Lot_GetKindValue, 0x02034708
+	.type Lot_GetKindValue, %function
 	.set Gfx_DrawBlackQuad, 0x0203471C
 	.type Gfx_DrawBlackQuad, %function
 	.set func_020347A8, 0x020347A8
 	.type func_020347A8, %function
-	.set func_02034920, 0x02034920
-	.type func_02034920, %function
+	.set Square_AddValueInto, 0x02034920
+	.type Square_AddValueInto, %function
 	.set Square_AddValue, 0x020349CC
 	.type Square_AddValue, %function
-	.set func_02034A58, 0x02034A58
-	.type func_02034A58, %function
+	.set Square_CalcGrade, 0x02034A58
+	.type Square_CalcGrade, %function
 	.set Square_SetOwner, 0x02034B18
 	.type Square_SetOwner, %function
-	.set func_02034BF4, 0x02034BF4
-	.type func_02034BF4, %function
-	.set func_02034C88, 0x02034C88
-	.type func_02034C88, %function
-	.set func_02034DC0, 0x02034DC0
-	.type func_02034DC0, %function
-	.set func_02034EE4, 0x02034EE4
-	.type func_02034EE4, %function
-	.set func_02034F38, 0x02034F38
-	.type func_02034F38, %function
-	.set func_02034F74, 0x02034F74
-	.type func_02034F74, %function
+	.set Square_ResetToUnowned, 0x02034BF4
+	.type Square_ResetToUnowned, %function
+	.set Square_BuildOnLot, 0x02034C88
+	.type Square_BuildOnLot, %function
+	.set Square_FindValueForPaymentBase, 0x02034DC0
+	.type Square_FindValueForPaymentBase, %function
+	.set Board_UpdateLotPaymentBases, 0x02034EE4
+	.type Board_UpdateLotPaymentBases, %function
+	.set Lot_ScaleKindValue, 0x02034F38
+	.type Lot_ScaleKindValue, %function
+	.set Square_ScaleValue, 0x02034F74
+	.type Square_ScaleValue, %function
 	.set Stock_Buy, 0x02034FE4
 	.type Stock_Buy, %function
 	.set Stock_Sell, 0x02035028
@@ -414,30 +414,30 @@
 	.type Stock_TransferShares, %function
 	.set func_02035118, 0x02035118
 	.type func_02035118, %function
-	.set func_0203517C, 0x0203517C
-	.type func_0203517C, %function
-	.set func_0203524C, 0x0203524C
-	.type func_0203524C, %function
-	.set func_02035290, 0x02035290
-	.type func_02035290, %function
-	.set func_020354E0, 0x020354E0
-	.type func_020354E0, %function
-	.set func_020355CC, 0x020355CC
-	.type func_020355CC, %function
+	.set District_FindHighestPrice, 0x0203517C
+	.type District_FindHighestPrice, %function
+	.set Player_CanAffordCheapestStock, 0x0203524C
+	.type Player_CanAffordCheapestStock, %function
+	.set Stock_CalcAffordableShares, 0x02035290
+	.type Stock_CalcAffordableShares, %function
+	.set Game_GetPlayerPlace, 0x020354E0
+	.type Game_GetPlayerPlace, %function
+	.set Game_FindPlayerByRicherCount, 0x020355CC
+	.type Game_FindPlayerByRicherCount, %function
 	.set func_02035614, 0x02035614
 	.type func_02035614, %function
-	.set func_02035648, 0x02035648
-	.type func_02035648, %function
-	.set func_02035694, 0x02035694
-	.type func_02035694, %function
+	.set Num_NextMultiple, 0x02035648
+	.type Num_NextMultiple, %function
+	.set Num_PrevMultiple, 0x02035694
+	.type Num_PrevMultiple, %function
 	.set func_0203572C, 0x0203572C
 	.type func_0203572C, %function
 	.set func_02035748, 0x02035748
 	.type func_02035748, %function
-	.set func_02035A2C, 0x02035A2C
-	.type func_02035A2C, %function
-	.set func_02035B10, 0x02035B10
-	.type func_02035B10, %function
+	.set Board_Init, 0x02035A2C
+	.type Board_Init, %function
+	.set BoardMap_Free, 0x02035B10
+	.type BoardMap_Free, %function
 	.set func_02035B68, 0x02035B68
 	.type func_02035B68, %function
 	.set func_02035B84, 0x02035B84
@@ -456,42 +456,42 @@
 	.type func_02035E9C, %function
 	.set func_02035EAC, 0x02035EAC
 	.type func_02035EAC, %function
-	.set func_020360BC, 0x020360BC
-	.type func_020360BC, %function
-	.set func_02037B78, 0x02037B78
-	.type func_02037B78, %function
-	.set func_02037D70, 0x02037D70
-	.type func_02037D70, %function
+	.set Board_FindSquareAtPos, 0x020360BC
+	.type Board_FindSquareAtPos, %function
+	.set BoardMap_RefreshSquaresForPlayer, 0x02037B78
+	.type BoardMap_RefreshSquaresForPlayer, %function
+	.set Player_Init, 0x02037D70
+	.type Player_Init, %function
 	.set func_02037E8C, 0x02037E8C
 	.type func_02037E8C, %function
 	.set func_02037EC4, 0x02037EC4
 	.type func_02037EC4, %function
 	.set func_02037ED4, 0x02037ED4
 	.type func_02037ED4, %function
-	.set func_02037EFC, 0x02037EFC
-	.type func_02037EFC, %function
-	.set func_02037FB0, 0x02037FB0
-	.type func_02037FB0, %function
-	.set func_02037FD8, 0x02037FD8
-	.type func_02037FD8, %function
-	.set func_02038000, 0x02038000
-	.type func_02038000, %function
+	.set Player_PlaceOnSquare, 0x02037EFC
+	.type Player_PlaceOnSquare, %function
+	.set Player_HasAllMarks, 0x02037FB0
+	.type Player_HasAllMarks, %function
+	.set Player_HasAllMarks2, 0x02037FD8
+	.type Player_HasAllMarks2, %function
+	.set Player_UseMarks, 0x02038000
+	.type Player_UseMarks, %function
 	.set Player_SetStatusBits, 0x0203804C
 	.type Player_SetStatusBits, %function
-	.set func_02038080, 0x02038080
-	.type func_02038080, %function
-	.set func_020380F0, 0x020380F0
-	.type func_020380F0, %function
-	.set func_0203816C, 0x0203816C
-	.type func_0203816C, %function
-	.set func_020381CC, 0x020381CC
-	.type func_020381CC, %function
-	.set func_02038244, 0x02038244
-	.type func_02038244, %function
-	.set func_0203829C, 0x0203829C
-	.type func_0203829C, %function
-	.set func_020382BC, 0x020382BC
-	.type func_020382BC, %function
+	.set Player_CountOwnedType0B0C, 0x02038080
+	.type Player_CountOwnedType0B0C, %function
+	.set Player_CountOwnedShopSquares, 0x020380F0
+	.type Player_CountOwnedShopSquares, %function
+	.set Player_CountSquaresWithFlags, 0x0203816C
+	.type Player_CountSquaresWithFlags, %function
+	.set Player_CountOwnedExceptKind6, 0x020381CC
+	.type Player_CountOwnedExceptKind6, %function
+	.set Player_CountRicherPlayers, 0x02038244
+	.type Player_CountRicherPlayers, %function
+	.set Player_HasReachedTarget, 0x0203829C
+	.type Player_HasReachedTarget, %function
+	.set Player_SetMarksAndCards, 0x020382BC
+	.type Player_SetMarksAndCards, %function
 	.set Player_OwnsSquareType0C, 0x020382E4
 	.type Player_OwnsSquareType0C, %function
 	.set func_02038334, 0x02038334
@@ -504,88 +504,88 @@
 	.type Player_AddCashAndCount, %function
 	.set Player_SubCashAndCount, 0x020383B4
 	.type Player_SubCashAndCount, %function
-	.set func_020383DC, 0x020383DC
-	.type func_020383DC, %function
-	.set func_020384E4, 0x020384E4
-	.type func_020384E4, %function
+	.set Player_IncLevel, 0x020383DC
+	.type Player_IncLevel, %function
+	.set Player_AddDokodemoCards, 0x020384E4
+	.type Player_AddDokodemoCards, %function
 	.set Player_CalcStockValue, 0x02038560
 	.type Player_CalcStockValue, %function
 	.set Player_CountShares, 0x020385B0
 	.type Player_CountShares, %function
 	.set Player_CountShops, 0x02038648
 	.type Player_CountShops, %function
-	.set func_020386A0, 0x020386A0
-	.type func_020386A0, %function
-	.set func_02038724, 0x02038724
-	.type func_02038724, %function
+	.set Player_CalcPrizeMoney, 0x020386A0
+	.type Player_CalcPrizeMoney, %function
+	.set Player_CalcNextPrizeMoney, 0x02038724
+	.type Player_CalcNextPrizeMoney, %function
 	.set Player_GetCashAndStock, 0x02038774
 	.type Player_GetCashAndStock, %function
 	.set Player_CashStockPlusShops75, 0x02038798
 	.type Player_CashStockPlusShops75, %function
-	.set func_020387F0, 0x020387F0
-	.type func_020387F0, %function
-	.set func_02038980, 0x02038980
-	.type func_02038980, %function
+	.set Player_CalcDistrictInvestPercent, 0x020387F0
+	.type Player_CalcDistrictInvestPercent, %function
+	.set Player_RemoveFromBoard, 0x02038980
+	.type Player_RemoveFromBoard, %function
 	.set func_020389F4, 0x020389F4
 	.type func_020389F4, %function
 	.set func_02038A6C, 0x02038A6C
 	.type func_02038A6C, %function
-	.set func_02038A74, 0x02038A74
-	.type func_02038A74, %function
-	.set func_02038CC0, 0x02038CC0
-	.type func_02038CC0, %function
-	.set func_02038CE4, 0x02038CE4
-	.type func_02038CE4, %function
-	.set func_02038D54, 0x02038D54
-	.type func_02038D54, %function
-	.set func_02038DCC, 0x02038DCC
-	.type func_02038DCC, %function
-	.set func_02038DF0, 0x02038DF0
-	.type func_02038DF0, %function
-	.set func_02038E1C, 0x02038E1C
-	.type func_02038E1C, %function
-	.set func_02038FA0, 0x02038FA0
-	.type func_02038FA0, %function
-	.set func_02039524, 0x02039524
-	.type func_02039524, %function
-	.set func_02039560, 0x02039560
-	.type func_02039560, %function
-	.set func_020395B4, 0x020395B4
-	.type func_020395B4, %function
-	.set func_020395E0, 0x020395E0
-	.type func_020395E0, %function
-	.set func_0203960C, 0x0203960C
-	.type func_0203960C, %function
-	.set func_02039650, 0x02039650
-	.type func_02039650, %function
-	.set func_02039670, 0x02039670
-	.type func_02039670, %function
-	.set func_02039798, 0x02039798
-	.type func_02039798, %function
-	.set func_0203994C, 0x0203994C
-	.type func_0203994C, %function
-	.set func_02039990, 0x02039990
-	.type func_02039990, %function
-	.set func_020399B4, 0x020399B4
-	.type func_020399B4, %function
+	.set Player_GetSquare, 0x02038A74
+	.type Player_GetSquare, %function
+	.set Player_GetMarks, 0x02038CC0
+	.type Player_GetMarks, %function
+	.set Player_SaveState, 0x02038CE4
+	.type Player_SaveState, %function
+	.set Player_RestoreState, 0x02038D54
+	.type Player_RestoreState, %function
+	.set Player_SaveCashAndAssets, 0x02038DCC
+	.type Player_SaveCashAndAssets, %function
+	.set Player_RestoreCashAndAssets, 0x02038DF0
+	.type Player_RestoreCashAndAssets, %function
+	.set Player_SetSquare, 0x02038E1C
+	.type Player_SetSquare, %function
+	.set PlayerRecord_AddAssetSample, 0x02038FA0
+	.type PlayerRecord_AddAssetSample, %function
+	.set Square_IsTypeF_10_12_13_14, 0x02039524
+	.type Square_IsTypeF_10_12_13_14, %function
+	.set Square_GetMarkBit, 0x02039560
+	.type Square_GetMarkBit, %function
+	.set Square_GetDirTo, 0x020395B4
+	.type Square_GetDirTo, %function
+	.set Square_GetDirBetween, 0x020395E0
+	.type Square_GetDirBetween, %function
+	.set Square_GetAngleTo, 0x0203960C
+	.type Square_GetAngleTo, %function
+	.set Square_GetAngleBetween, 0x02039650
+	.type Square_GetAngleBetween, %function
+	.set Square_CalcPayment, 0x02039670
+	.type Square_CalcPayment, %function
+	.set Square_CalcPaymentForPlayerIndex, 0x02039798
+	.type Square_CalcPaymentForPlayerIndex, %function
+	.set Square_GetOwner, 0x0203994C
+	.type Square_GetOwner, %function
+	.set Square_GetOwnerIndex, 0x02039990
+	.type Square_GetOwnerIndex, %function
+	.set Square_CycleMark, 0x020399B4
+	.type Square_CycleMark, %function
 	.set func_02039A4C, 0x02039A4C
 	.type func_02039A4C, %function
-	.set func_02039AA8, 0x02039AA8
-	.type func_02039AA8, %function
-	.set func_02039ACC, 0x02039ACC
-	.type func_02039ACC, %function
-	.set func_02039B34, 0x02039B34
-	.type func_02039B34, %function
-	.set func_02039B50, 0x02039B50
-	.type func_02039B50, %function
-	.set func_02039BA4, 0x02039BA4
-	.type func_02039BA4, %function
-	.set func_02039C34, 0x02039C34
-	.type func_02039C34, %function
+	.set Square_UpdateGrade, 0x02039AA8
+	.type Square_UpdateGrade, %function
+	.set Square_SetFlags, 0x02039ACC
+	.type Square_SetFlags, %function
+	.set Square_GetDistrict, 0x02039B34
+	.type Square_GetDistrict, %function
+	.set Square_GetInvestRoom, 0x02039B50
+	.type Square_GetInvestRoom, %function
+	.set Square_GetExit, 0x02039BA4
+	.type Square_GetExit, %function
+	.set Square_GetNeighbor, 0x02039C34
+	.type Square_GetNeighbor, %function
 	.set func_02039C58, 0x02039C58
 	.type func_02039C58, %function
-	.set func_02039CB4, 0x02039CB4
-	.type func_02039CB4, %function
+	.set Square_FindNeighborSlot, 0x02039CB4
+	.type Square_FindNeighborSlot, %function
 	.set func_02039DF0, 0x02039DF0
 	.type func_02039DF0, %function
 	.set func_02039E64, 0x02039E64
@@ -596,8 +596,8 @@
 	.type func_0203A918, %function
 	.set func_0203A990, 0x0203A990
 	.type func_0203A990, %function
-	.set func_0203AB5C, 0x0203AB5C
-	.type func_0203AB5C, %function
+	.set SuspendData_StartWrite, 0x0203AB5C
+	.type SuspendData_StartWrite, %function
 	.set func_0203ADAC, 0x0203ADAC
 	.type func_0203ADAC, %function
 	.set func_0203ADF0, 0x0203ADF0
@@ -690,10 +690,10 @@
 	.type func_0203DC80, %function
 	.set func_0203DCAC, 0x0203DCAC
 	.type func_0203DCAC, %function
-	.set func_0203DFA8, 0x0203DFA8
-	.type func_0203DFA8, %function
-	.set func_0203E238, 0x0203E238
-	.type func_0203E238, %function
+	.set BoardFx_BuyShop, 0x0203DFA8
+	.type BoardFx_BuyShop, %function
+	.set BoardFx_Pay, 0x0203E238
+	.type BoardFx_Pay, %function
 	.set func_0203EAC8, 0x0203EAC8
 	.type func_0203EAC8, %function
 	.set func_0203EE18, 0x0203EE18
@@ -706,12 +706,12 @@
 	.type func_0203F8D8, %function
 	.set func_0203F8F8, 0x0203F8F8
 	.type func_0203F8F8, %function
-	.set func_0203FBAC, 0x0203FBAC
-	.type func_0203FBAC, %function
-	.set func_0203FEB8, 0x0203FEB8
-	.type func_0203FEB8, %function
-	.set func_02040248, 0x02040248
-	.type func_02040248, %function
+	.set BoardFx_ShopPriceUpDown, 0x0203FBAC
+	.type BoardFx_ShopPriceUpDown, %function
+	.set BoardFx_ShopRankUpDown, 0x0203FEB8
+	.type BoardFx_ShopRankUpDown, %function
+	.set BoardFx_GetMark, 0x02040248
+	.type BoardFx_GetMark, %function
 	.set func_020402EC, 0x020402EC
 	.type func_020402EC, %function
 	.set func_02040680, 0x02040680
@@ -988,16 +988,16 @@
 	.type func_0205B690, %function
 	.set func_0205B70C, 0x0205B70C
 	.type func_0205B70C, %function
-	.set func_0205BD84, 0x0205BD84
-	.type func_0205BD84, %function
+	.set NNS_FndInitList, 0x0205BD84
+	.type NNS_FndInitList, %function
 	.set func_0205BDC8, 0x0205BDC8
 	.type func_0205BDC8, %function
 	.set func_0205BE6C, 0x0205BE6C
 	.type func_0205BE6C, %function
 	.set func_0205BED0, 0x0205BED0
 	.type func_0205BED0, %function
-	.set func_0205BF30, 0x0205BF30
-	.type func_0205BF30, %function
+	.set NNS_FndGetNextListObject, 0x0205BF30
+	.type NNS_FndGetNextListObject, %function
 	.set func_0205BF5C, 0x0205BF5C
 	.type func_0205BF5C, %function
 	.set func_0205C9B8, 0x0205C9B8
@@ -1020,14 +1020,14 @@
 	.type func_0205F4C8, %function
 	.set func_0205F504, 0x0205F504
 	.type func_0205F504, %function
-	.set func_0205FC68, 0x0205FC68
-	.type func_0205FC68, %function
+	.set NNS_G3dDraw, 0x0205FC68
+	.type NNS_G3dDraw, %function
 	.set func_02061FC4, 0x02061FC4
 	.type func_02061FC4, %function
-	.set func_02066BB4, 0x02066BB4
-	.type func_02066BB4, %function
-	.set func_02066BD0, 0x02066BD0
-	.type func_02066BD0, %function
+	.set NNS_GfdGetFrmPlttVramState, 0x02066BB4
+	.type NNS_GfdGetFrmPlttVramState, %function
+	.set NNS_GfdSetFrmPlttVramState, 0x02066BD0
+	.type NNS_GfdSetFrmPlttVramState, %function
 	.set func_0209A220, 0x0209A220
 	.type func_0209A220, %function
 	.set func_0209A264, 0x0209A264

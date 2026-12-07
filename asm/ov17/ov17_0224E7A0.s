@@ -46,11 +46,11 @@ ov17_func_0224E7FC: @ 0x0224E7FC
 	mov r0, #0
 	mov r2, #0x128
 	str r3, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r1, r4, #0x15c
 	mov r0, #0
 	mov r2, #0x18
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r3, ov17_data_0224E97C
 	mov r0, #1
 	mov r1, #0
@@ -249,7 +249,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	sub sp, sp, #0x38
 	mov r4, r0
 	add r0, sp, #0x14
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r1, ov17_data_0224EBE4
 	add r0, sp, #0x14
 	bl MI_Copy36B
@@ -275,12 +275,12 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	ldrsh r0, [r1, r0]
 	add r0, r0, #0x1000
 	asr r0, r0, #1
-	bl func_0202D060
+	bl _fflt
 	ldr r1, ov17_data_0224EBF4
-	bl func_0202CBF0
+	bl _fdiv
 	mov r1, r0
 	ldr r0, ov17_data_0224EBF8
-	bl func_0202D0A8
+	bl _fmul
 	str r0, [r4, #0x154]
 	ldr r0, [r4, #0x158]
 	ldr r1, ov17_data_0224EBF0
@@ -298,7 +298,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	ldr r2, [r4, #0x154]
 	bl ov17_func_0224EC4C
 	add r0, r4, #0x34
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	mov r0, #0x1e
 	str r0, [sp, #4]
 	mov r0, #0x14
@@ -306,7 +306,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	mov r2, #1
 	bl func_020620F8
 	add r0, r4, #0x88
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	mov r0, #0x1e
 	str r0, [sp]
 	mov r0, #0x14
@@ -314,7 +314,7 @@ ov17_func_0224EAC4: @ 0x0224EAC4
 	mov r2, #1
 	bl func_020620F8
 	add r0, r4, #0xdc
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x38
 	pop {r4, pc}
 	.global ov17_data_0224EBE4
@@ -382,47 +382,47 @@ ov17_func_0224EC4C: @ 0x0224EC4C
 	mov r4, r6
 .L_0224EC94:
 	mov r0, r6
-	bl func_0202D060
+	bl _fflt
 	mov sb, r0
 	mov r0, r5
 	mov r1, r8
-	bl func_0202C618
+	bl _fadd
 	mov r1, r0
 	mov r0, sb
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r4
 	bl _fgr
 	mov r0, r6
 	bls .L_0224ED04
-	bl func_0202D060
+	bl _fflt
 	mov sb, r0
 	mov r0, fp
 	mov r1, r8
-	bl func_0202C618
+	bl _fadd
 	mov r1, r0
 	mov r0, sb
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r0
 	mov r0, sl
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224ED38
 .L_0224ED04:
-	bl func_0202D060
+	bl _fflt
 	mov sb, r0
 	mov r0, #0x3f800000
 	mov r1, r8
-	bl func_0202C618
+	bl _fadd
 	mov r1, r0
 	mov r0, sb
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r0
 	mov r0, sl
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224ED38:
 	bl _ffix
 	asr r0, r0, #0xc

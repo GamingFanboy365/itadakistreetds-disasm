@@ -128,12 +128,12 @@ ov15_func_0224E91C: @ 0x0224E91C
 	mov r0, #0
 	mov r2, #0x610
 	str r3, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r0, r4, #0x244
 	add r1, r0, #0x400
 	mov r0, #0
 	mov r2, #0x28
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, ov15_data_0224EA6C
 	ldr r2, ov15_data_0224EA70
 	ldr r3, ov15_data_0224EA74
@@ -1066,15 +1066,15 @@ ov15_func_0224F578: @ 0x0224F578
 	ldr r1, [r5]
 	ldr r0, ov15_data_0224F68C
 	bls .L_0224F608
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224F614
 .L_0224F608:
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224F614:
 	bl _ffix
 	ldr r2, [r8, #0x14]
@@ -1088,15 +1088,15 @@ ov15_func_0224F578: @ 0x0224F578
 	ldr r1, [r5, #4]
 	ldr r0, ov15_data_0224F68C
 	bls .L_0224F658
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224F664
 .L_0224F658:
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224F664:
 	bl _ffix
 	ldr r2, [r8, #0x1c]
@@ -1148,15 +1148,15 @@ ov15_func_0224F690: @ 0x0224F690
 	ldr r1, [r5]
 	ldr r0, ov15_data_0224F790
 	bls .L_0224F720
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224F72C
 .L_0224F720:
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224F72C:
 	bl _ffix
 	ldr r2, [r7, #0x14]
@@ -1170,15 +1170,15 @@ ov15_func_0224F690: @ 0x0224F690
 	ldr r1, [r5, #4]
 	ldr r0, ov15_data_0224F790
 	bls .L_0224F770
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_0224F77C
 .L_0224F770:
-	bl func_0202D0A8
+	bl _fmul
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_0224F77C:
 	bl _ffix
 	ldr r1, [r7, #0x1c]

@@ -521,7 +521,7 @@ ov03_func_021EA8FC: @ 0x021EA8FC
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	add r0, sp, #0
-	bl func_02009B90
+	bl OS_GetMacAddress
 	ldr r1, ov03_data_021EA9C4
 	ldrh r0, [sp]
 	ldr r3, [r1]
@@ -2679,7 +2679,7 @@ ov03_func_021EC300: @ 0x021EC300
 	ldr r0, ov03_data_021EC3F0
 	ldr r1, [r1]
 	add r0, r1, r0
-	bl func_02097830
+	bl DWCi_BACKUPlRead
 	bl OS_GetTick
 	bl ov03_func_021E698C
 	ldr r1, ov03_data_021EC3EC
@@ -2718,7 +2718,7 @@ ov03_func_021EC3F4: @ 0x021EC3F4
 	mov r2, r5
 	add r0, r7, r3
 	add r1, r6, r1
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -2983,7 +2983,7 @@ ov03_func_021EC6F0: @ 0x021EC6F0
 	ldr r0, [r0]
 	ldr r2, ov03_data_021EC890
 	add r0, r0, #0x88
-	bl func_0200D3E4
+	bl FS_SetArchiveProc
 	ldr r0, [sp, #0x10]
 	ldr r1, ov03_data_021EC894
 	str r0, [sp]
@@ -3031,7 +3031,7 @@ ov03_func_021EC6F0: @ 0x021EC6F0
 	ldr r2, ov03_data_021EC888
 	str r0, [r3, #0x84]
 	add r0, sp, #0x68
-	bl func_020072A8
+	bl OS_SPrintf
 	add r0, sp, #0x68
 	bl func_0200D9A8
 	add sp, sp, #0xe8
@@ -3585,7 +3585,7 @@ ov03_func_021ECF44: @ 0x021ECF44
 	mov r0, #0
 	mov r2, #8
 	add sl, r6, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	cmp r4, #0
 	mov sb, #0
 	addle sp, sp, #8
@@ -4383,7 +4383,7 @@ ov03_func_021ED8A8: @ 0x021ED8A8
 	mov r0, r6
 	mov r2, r4
 	mov r3, r5
-	bl func_0205DD08
+	bl NNS_G2dCharCanvasInitForBG
 	ldr r1, ov03_data_021EDA0C
 	mov r0, #0xc
 	ldr r2, [r1]
@@ -4597,7 +4597,7 @@ ov03_func_021EDB88: @ 0x021EDB88
 	add r0, r2, r8, lsl #2
 	ldr r1, [r0, #0x78c]
 	add r0, r2, r7
-	bl func_0205CD58
+	bl NNS_G2dFontInitUTF16
 	add r8, r8, #1
 	cmp r8, #2
 	add r7, r7, #0xc
@@ -4623,7 +4623,7 @@ ov03_func_021EDB88: @ 0x021EDB88
 	add r0, r2, r7, lsl #2
 	ldr r1, [r0, #0x78c]
 	add r0, r2, r8
-	bl func_0205CD58
+	bl NNS_G2dFontInitUTF16
 	add r7, r7, #1
 	cmp r7, #2
 	add r8, r8, #0xc
@@ -5092,7 +5092,7 @@ ov03_func_021EE1E8: @ 0x021EE1E8
 	addne sp, sp, #4
 	ldmne sp!, {pc}
 	mov r0, #1
-	bl func_02010154
+	bl PM_SetLCDPower
 	cmp r0, #0
 	ldrne r0, ov03_data_021EE270
 	movne r1, #0
@@ -5107,7 +5107,7 @@ ov03_func_021EE1E8: @ 0x021EE1E8
 	addeq sp, sp, #4
 	ldmeq sp!, {pc}
 	mov r0, #0
-	bl func_02010154
+	bl PM_SetLCDPower
 	cmp r0, #0
 	ldrne r0, ov03_data_021EE270
 	movne r1, #1
@@ -5347,7 +5347,7 @@ ov03_func_021EE524: @ 0x021EE524
 	lsrs r0, r0, #0x1f
 	movne r6, #1
 	moveq r6, #0
-	bl func_0200F6E0
+	bl TP_GetLatestIndexInAuto
 	ldr r7, ov03_data_021EE6C4
 	mov r5, r4
 	ldr r3, [r7]
@@ -5367,7 +5367,7 @@ ov03_func_021EE524: @ 0x021EE524
 	bne .L_021EE5B8
 	add r0, sp, #0
 	mov r4, #1
-	bl func_0200F340
+	bl TP_GetCalibratedPoint
 	ldr r1, ov03_data_021EE6C4
 	ldrh r0, [sp]
 	ldr r2, [r1]
@@ -5546,11 +5546,11 @@ ov03_func_021EE7EC: @ 0x021EE7EC
 	push {r4, lr}
 	mov r4, #4
 .L_021EE7F4:
-	bl func_0200F6F0
+	bl TP_RequestAutoSamplingStopAsync
 	mov r0, r4
-	bl func_0200F328
+	bl TP_WaitBusy
 	mov r0, r4
-	bl func_0200F314
+	bl TP_CheckError
 	cmp r0, #0
 	bne .L_021EE7F4
 	ldr r0, ov03_data_021EE81C
@@ -5570,23 +5570,23 @@ ov03_func_021EE820: @ 0x021EE820
 	ldr r1, ov03_data_021EE898
 	str r0, [r1]
 	add r0, sp, #0
-	bl func_0200FAE8
+	bl TP_GetUserInfo
 	cmp r0, #0
 	bne .L_021EE850
 	bl OS_Terminate
 .L_021EE850:
 	add r0, sp, #0
-	bl func_0200F9A0
+	bl TP_SetCalibrateParam
 	ldr r1, ov03_data_021EE898
 	mov r0, #0
 	ldr r2, [r1]
 	mov r1, #4
 	mov r3, #5
-	bl func_0200F794
+	bl TP_RequestAutoSamplingStartAsync
 	mov r0, #2
-	bl func_0200F328
+	bl TP_WaitBusy
 	mov r0, #2
-	bl func_0200F314
+	bl TP_CheckError
 	cmp r0, #0
 	beq .L_021EE88C
 	bl OS_Terminate
@@ -5625,7 +5625,7 @@ ov03_func_021EE8CC: @ 0x021EE8CC
 	ldr r0, ov03_data_021EE90C
 	strh r1, [r2]
 	ldr r0, [r0]
-	bl OS_ResetRequestIrqMask
+	bl OS_SetIrqMask
 	ldr r1, ov03_data_021EE910
 	mov r0, #1
 	ldr r1, [r1]
@@ -5651,18 +5651,18 @@ ov03_func_021EE914: @ 0x021EE914
 	ldr r2, [r0]
 	ldr r0, ov03_data_021EE984
 	str r2, [r1]
-	bl OS_ResetRequestIrqMask
+	bl OS_SetIrqMask
 	mov r0, #1
 	bl OS_EnableIrqMask
 	mov r0, #1
-	bl func_0200647C
+	bl OS_GetIrqFunction
 	ldr r2, ov03_data_021EE988
 	ldr r1, ov03_data_021EE98C
 	str r0, [r2]
 	mov r0, #1
 	bl OS_SetIrqFunction
 	mov r0, #1
-	bl OS_SetIrqMask
+	bl OS_ResetRequestIrqMask
 	ldr r2, ov03_data_021EE990
 	mov r0, #1
 	ldrh r1, [r2]
@@ -6258,7 +6258,7 @@ ov03_func_021EEFB0: @ 0x021EEFB0
 	str r2, [r1]
 	str r2, [r0]
 	mov r0, #1
-	bl func_02010154
+	bl PM_SetLCDPower
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021EF0C0

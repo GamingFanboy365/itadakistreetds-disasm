@@ -1673,7 +1673,7 @@ ov00_func_0220BA10: @ 0x0220BA10
 	mov r6, r1
 	mov r4, r0
 	ldr r0, [r6, #0x60]
-	bl func_02038A74
+	bl Player_GetSquare
 	ldr r1, [r4, #0x88]
 	ldrb r5, [r0, #2]
 	cmp r1, #0xf
@@ -3928,7 +3928,7 @@ ov00_func_0220D44C: @ 0x0220D44C
 	mov r1, r4
 	mov r0, #0
 	mov r2, #0x7c
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, r4
 	pop {r4, pc}
 
@@ -4974,7 +4974,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 .L_0220E28C:
 	ldr r0, [sl, #0x60]
 	ldrb r0, [r0, #0x1bc]
-	bl func_0202044C
+	bl MATH_CountPopulation
 	mov r4, r0
 	ldr r0, [sl, #0x60]
 	ldrb r1, [r0, #0x1bd]
@@ -4982,7 +4982,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	ldr r1, ov00_data_0220EE5C
 	movgt r4, #0
 	ldr fp, [r1, #0x3c]
-	bl func_02038A74
+	bl Player_GetSquare
 	ldr r1, [sl, #0x60]
 	mov r2, #0
 	add r1, r1, #0x100
@@ -4998,7 +4998,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	mvneq sb, #0
 	beq .L_0220E2F8
 	ldrb r1, [r2, #0xc]
-	bl func_02039CB4
+	bl Square_FindNeighborSlot
 	mov sb, r0
 .L_0220E2F8:
 	bl ov00_func_02215760
@@ -5192,7 +5192,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	cmp r0, #0x7f
 	mov r0, r5
 	moveq r4, #0
-	bl func_02039990
+	bl Square_GetOwnerIndex
 	ldr r1, [sp, #0x18]
 	cmp r1, r0
 	ldrb r0, [r5, #1]
@@ -5246,7 +5246,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	b .L_0220E6B8
 .L_0220E68C:
 	ldr r0, [sl, #0x60]
-	bl func_020381CC
+	bl Player_CountOwnedExceptKind6
 	cmp r0, #0
 	ble .L_0220E6B8
 	mov r0, sl
@@ -5324,7 +5324,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	ldr r1, [sl, #0x60]
 	mov r0, r6
 	ldr r5, [r1, #0x160]
-	bl func_02039990
+	bl Square_GetOwnerIndex
 	cmp r0, r5
 	beq .L_0220E7F0
 .L_0220E7CC:
@@ -5403,7 +5403,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	blx r4
 .L_0220E8E0:
 	mov r0, #0
-	bl func_020355CC
+	bl Game_FindPlayerByRicherCount
 	ldr r5, [r0, #0x19c]
 	mov r0, #0x64
 	mul r0, r5, r0
@@ -5503,7 +5503,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	blx sb
 .L_0220EA58:
 	ldr r0, [sl, #0x60]
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	cmp r0, #0
 	bne .L_0220EB7C
 	cmp r5, r8
@@ -5518,7 +5518,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	b .L_0220EB7C
 .L_0220EA90:
 	mov r0, #1
-	bl func_020355CC
+	bl Game_FindPlayerByRicherCount
 	cmp r0, #0
 	beq .L_0220EB7C
 	ldr r0, [r0, #0x19c]
@@ -5581,7 +5581,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	blx r4
 .L_0220EB7C:
 	ldr r0, [sl, #0x60]
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	cmp r0, #1
 	bne .L_0220EC34
 	ldr r1, [sl, #0x60]
@@ -5645,11 +5645,11 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	mvn sb, #0
 .L_0220EC68:
 	ldr r0, [sl, #0x60]
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	cmp r6, r0
 	beq .L_0220ECD0
 	mov r0, r6
-	bl func_020355CC
+	bl Game_FindPlayerByRicherCount
 	movs r5, r0
 	beq .L_0220ECD0
 	ldr r1, [r5, #8]
@@ -5737,7 +5737,7 @@ ov00_func_0220DFC8: @ 0x0220DFC8
 	ldr r2, [r0, #0x1a8]
 	mov r0, #0x28
 	mla r0, r1, r0, r2
-	bl func_02039990
+	bl Square_GetOwnerIndex
 	mov r1, r0
 	ldr r0, ov00_data_0220EE54
 	bl Game_GetPlayer
@@ -5881,7 +5881,7 @@ ov00_func_0220EEE8: @ 0x0220EEE8
 	ldr r0, [sb, #0x60]
 	bl Player_GetCashAndStock
 	mov r0, #0
-	bl func_020355CC
+	bl Game_FindPlayerByRicherCount
 	ldr r8, [r0, #0x19c]
 	mov r0, #0x64
 	mul r0, r8, r0
@@ -6140,11 +6140,11 @@ ov00_func_0220EEE8: @ 0x0220EEE8
 	blx r4
 .L_0220F34C:
 	ldr r0, [sb, #0x60]
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	cmp r0, #0
 	bne .L_0220F3F4
 	mov r0, #1
-	bl func_020355CC
+	bl Game_FindPlayerByRicherCount
 	cmp r0, #0
 	beq .L_0220F3F4
 	ldr r0, [r0, #0x19c]
@@ -6184,11 +6184,11 @@ ov00_func_0220EEE8: @ 0x0220EEE8
 	blx r4
 .L_0220F3F4:
 	ldr r0, [sb, #0x60]
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	cmp r0, #1
 	bne .L_0220F4D4
 	mov r0, #0
-	bl func_020355CC
+	bl Game_FindPlayerByRicherCount
 	ldr r2, [sb, #0x60]
 	mov r1, #0x64
 	ldr r4, [r2, #0x19c]
@@ -6487,7 +6487,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	ldr r1, [sb, #0x60]
 	mov r0, r8
 	mov r2, #0
-	bl func_02039670
+	bl Square_CalcPayment
 	ldr r1, [sb, #0x2c]
 	str r0, [sp, #4]
 	cmp r1, #0x37
@@ -6742,7 +6742,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	cmp r0, #0
 	ble .L_0220FC78
 	mov r0, r5
-	bl func_02038244
+	bl Player_CountRicherPlayers
 	cmp r0, #0
 	bne .L_0220FC00
 	cmp r7, #0x46
@@ -7036,7 +7036,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	add r1, r1, #0x3e4
 	add r5, r1, #0x400
 	smulbb sl, r8, r2
-	bl func_02039990
+	bl Square_GetOwnerIndex
 	cmp r6, r0
 	bne .L_02210068
 	add r0, sb, #0x600
@@ -7201,7 +7201,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	bne .L_02210274
 	ldr r0, [sb, #0x60]
 	mov r1, #1
-	bl func_0203816C
+	bl Player_CountSquaresWithFlags
 	cmp r0, #0
 	ble .L_022102A0
 	ldr r0, [sb, #0x720]
@@ -7283,7 +7283,7 @@ ov00_func_0220F6D0: @ 0x0220F6D0
 	cmp r0, #5
 	bne .L_022103BC
 	ldr r0, [sp]
-	bl func_02039990
+	bl Square_GetOwnerIndex
 	cmp r6, r0
 	bne .L_022103BC
 	mov r0, sb
@@ -8617,7 +8617,7 @@ ov00_func_02210774: @ 0x02210774
 .L_02211418:
 	ldr r0, [sb, #0x60]
 	mov r1, #1
-	bl func_0203816C
+	bl Player_CountSquaresWithFlags
 	cmp r0, #0
 	ble .L_02211588
 	mov r0, #4
@@ -8682,7 +8682,7 @@ ov00_func_02210774: @ 0x02210774
 	cmpne r0, #5
 	beq .L_02211588
 	mov r0, sl
-	bl func_02039990
+	bl Square_GetOwnerIndex
 	cmp r8, r0
 	bne .L_02211588
 	mov r0, #4
@@ -9465,7 +9465,7 @@ ov00_func_02211E64: @ 0x02211E64
 	mov r0, r1
 	ldr r4, [r1, #8]
 	mvn r7, #0
-	bl func_02038A74
+	bl Player_GetSquare
 	mov r5, r0
 	ldrb r1, [r5, #1]
 	mov r0, #1
@@ -9487,7 +9487,7 @@ ov00_func_02211E64: @ 0x02211E64
 	mov r0, r5
 	ldr r1, [r1, #0x38]
 	mov r2, #0
-	bl func_02039670
+	bl Square_CalcPayment
 	ldrb r1, [r5, #0x1d]
 	cmp r1, #0x7f
 	cmpne r0, #0

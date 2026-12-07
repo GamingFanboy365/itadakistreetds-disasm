@@ -2,8 +2,8 @@
 	.type func_020022E4, %function
 	.set FX_Sqrt, 0x020022F4
 	.type FX_Sqrt, %function
-	.set MemFill32, 0x0200A520
-	.type MemFill32, %function
+	.set MIi_CpuClear32, 0x0200A520
+	.type MIi_CpuClear32, %function
 	.set MIi_CpuCopy32, 0x0200A534
 	.type MIi_CpuCopy32, %function
 	.set func_02031210, 0x02031210
@@ -12,8 +12,8 @@
 	.type Snd_PlaySe, %function
 	.set func_02037C14, 0x02037C14
 	.type func_02037C14, %function
-	.set func_02038E1C, 0x02038E1C
-	.type func_02038E1C, %function
+	.set Player_SetSquare, 0x02038E1C
+	.type Player_SetSquare, %function
 	.set func_02046538, 0x02046538
 	.type func_02046538, %function
 	.set func_02046580, 0x02046580

@@ -332,7 +332,7 @@ ov01_func_021E2598: @ 0x021E2598
 	add r0, r7, #0x14
 	bl func_020669A4
 	add r0, r7, #0x3c
-	bl func_02066BB4
+	bl NNS_GfdGetFrmPlttVramState
 	mov r0, r6
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -376,7 +376,7 @@ ov01_func_021E2598: @ 0x021E2598
 	add r0, r4, #0x14
 	bl func_020669E4
 	add r0, r4, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E2A68
 	mov r2, #1
 	mov r0, #0x178
@@ -446,7 +446,7 @@ ov01_func_021E2598: @ 0x021E2598
 	add r0, r7, #0x14
 	bl func_020669E4
 	add r0, r7, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	mov r0, r5
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -863,7 +863,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	mla r0, r4, r0, r1
 	add r0, r0, #0x28
 	add r1, r7, #0x1c
-	bl func_02084EA8
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	beq .L_021E2EAC
 	and r0, r4, #0xff
@@ -940,7 +940,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	add r0, r5, #0x14
 	bl func_020669E4
 	add r0, r5, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	mov r1, #1
 	mov r0, #0x178
 	str r1, [r5, #0x10]
@@ -1006,7 +1006,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	bl MI_CpuCopy8
 	ldr r0, ov01_data_021E3558
 	add r1, sp, #0x14
-	bl func_02084FFC
+	bl DWC_CreateExchangeToken
 	add r0, sp, #0x14
 	add r3, r6, #0x1c
 	ldm r0, {r0, r1, r2}
@@ -1029,7 +1029,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	mla r0, r4, r0, r1
 	add r0, r0, #0x28
 	add r1, r7, #0x1c
-	bl func_02084EA8
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	addne sp, sp, #0x2c
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -1089,7 +1089,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	add r0, r6, #0x14
 	bl func_020669E4
 	add r0, r6, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	mov r1, #1
 	mov r0, #0x178
 	str r1, [r6, #0x10]
@@ -1262,7 +1262,7 @@ Comm_ConfirmCardExchangeMembers: @ 0x021E2D34
 	add r0, r5, #0x14
 	bl func_020669E4
 	add r0, r5, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	mov r0, #0
 	str r0, [r5, #0x10]
 	mov r0, #0x178
@@ -1748,7 +1748,7 @@ SceneLobbyGroup_Init: @ 0x021E38BC
 	ldr r1, ov01_data_021E3A2C
 	str r0, [r1, #0x1c]
 	add r0, sp, #8
-	bl func_02009B90
+	bl OS_GetMacAddress
 	add sp, sp, #0x10
 	pop {r3, pc}
 	.global ov01_data_021E3A1C
@@ -2488,7 +2488,7 @@ Comm_JoinOrCreateGroup: @ 0x021E3A3C
 	bl MI_CpuCopy8
 	ldr r0, ov01_data_021E4870
 	add r1, sp, #0xc
-	bl func_02084FFC
+	bl DWC_CreateExchangeToken
 	add r0, sp, #0xc
 	add r3, r4, #0x1c
 	ldm r0, {r0, r1, r2}
@@ -3092,15 +3092,15 @@ ov01_func_021E490C: @ 0x021E490C
 	mov r0, #0xf000
 	mul r0, r1, r0
 	ble .L_021E4C60
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E4C6C
 .L_021E4C60:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E4C6C:
 	mov r5, r0
 	asr r0, r4, #1
@@ -3112,15 +3112,15 @@ ov01_func_021E490C: @ 0x021E490C
 	mov r0, #0x58000
 	mul r0, r1, r0
 	ble .L_021E4CA8
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E4CB4
 .L_021E4CA8:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E4CB4:
 	bl _ffix
 	mov r6, r0
@@ -3195,15 +3195,15 @@ ov01_func_021E490C: @ 0x021E490C
 	mul r0, r2, r0
 	cmp r1, #0
 	ble .L_021E4DE4
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E4DF0
 .L_021E4DE4:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E4DF0:
 	bl _ffix
 	lsr r2, r8, #0x1f
@@ -3215,15 +3215,15 @@ ov01_func_021E490C: @ 0x021E490C
 	mul r0, r2, r0
 	cmp r1, #0
 	ble .L_021E4E2C
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E4E38
 .L_021E4E2C:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E4E38:
 	bl _ffix
 	mvn r1, #0
@@ -3744,7 +3744,7 @@ ov01_func_021E5450: @ 0x021E5450
 	ldr r1, ov01_data_021E5590
 	mov r0, #0
 	mov r2, #0x1bc
-	bl MemFill32
+	bl MIi_CpuClear32
 	bl Vram_DisableAndClearAll
 	ldr r1, ov01_data_021E5594
 	mov r2, #0
@@ -4443,7 +4443,7 @@ ov01_func_021E5BE0: @ 0x021E5BE0
 	ldr r0, ov01_data_021E5EE4
 	bl func_020669A4
 	ldr r0, ov01_data_021E5EE8
-	bl func_02066BB4
+	bl NNS_GfdGetFrmPlttVramState
 	mov r0, #0x178
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -6497,15 +6497,15 @@ ov01_func_021E7570: @ 0x021E7570
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E77EC
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E77F8
 .L_021E77EC:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E77F8:
 	bl _ffix
 	ldr r1, [sb, #0x34]
@@ -6527,15 +6527,15 @@ ov01_func_021E7570: @ 0x021E7570
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E7854
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E7860
 .L_021E7854:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E7860:
 	bl _ffix
 	mov r3, r0
@@ -6553,19 +6553,19 @@ ov01_func_021E7570: @ 0x021E7570
 	beq .L_021E7954
 	lsl r6, r8, #3
 	mov r0, r6
-	bl func_0202BCD0
+	bl _dflt
 	mov r2, #0
 	mov r3, fp
-	bl func_0202C264
+	bl _dsub
 	mov r2, #0
 	mov r3, r2
 	bl _dgr
 	mov r0, r6
 	bls .L_021E78FC
-	bl func_0202BCD0
+	bl _dflt
 	mov r2, #0
 	mov r3, fp
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, #0
@@ -6575,13 +6575,13 @@ ov01_func_021E7570: @ 0x021E7570
 	mov r2, r0
 	ldr r1, [sp, #0xc]
 	mov r0, #0
-	bl func_0202B7DC
+	bl _dadd
 	b .L_021E792C
 .L_021E78FC:
-	bl func_0202BCD0
+	bl _dflt
 	mov r2, #0
 	mov r3, fp
-	bl func_0202C264
+	bl _dsub
 	mov r2, r0
 	mov r3, r1
 	mov r0, #0
@@ -6589,9 +6589,9 @@ ov01_func_021E7570: @ 0x021E7570
 	bl _dmul
 	ldr r3, [sp, #0xc]
 	mov r2, #0
-	bl func_0202C264
+	bl _dsub
 .L_021E792C:
-	bl func_0202BBF8
+	bl _dfix
 	mov r3, r0
 	ldr r0, ov01_data_021E7D6C
 	ldr r2, ov01_data_021E7D94
@@ -6640,15 +6640,15 @@ ov01_func_021E7570: @ 0x021E7570
 	cmp r0, #0
 	lsl r0, r0, #0xc
 	ble .L_021E79FC
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E7A08
 .L_021E79FC:
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E7A08:
 	bl _ffix
 	ldr r1, ov01_data_021E7D6C
@@ -6793,10 +6793,10 @@ ov01_func_021E7570: @ 0x021E7570
 	lsl r0, r0, #3
 	add r0, r0, #0xe
 	lsl r0, r0, #0xc
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E7C68
 .L_021E7C44:
 	cmp r7, #2
@@ -6805,9 +6805,9 @@ ov01_func_021E7570: @ 0x021E7570
 	lsl r0, r0, #3
 	add r0, r0, #0xe
 	lsl r0, r0, #0xc
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E7C68:
 	lsr r1, r7, #0x1f
 	mov sl, r0
@@ -6822,19 +6822,19 @@ ov01_func_021E7570: @ 0x021E7570
 	moveq r0, #8
 	movne r0, #0x13
 	lsl r0, r0, #0xf
-	bl func_0202D060
+	bl _fflt
 	mov r1, r0
 	mov r0, #0x3f000000
-	bl func_0202C618
+	bl _fadd
 	b .L_021E7CCC
 .L_021E7CB0:
 	cmp r1, #0
 	moveq r0, #8
 	movne r0, #0x13
 	lsl r0, r0, #0xf
-	bl func_0202D060
+	bl _fflt
 	mov r1, #0x3f000000
-	bl func_0202D294
+	bl _fsub
 .L_021E7CCC:
 	bl _ffix
 	mov r4, r0
@@ -7217,7 +7217,7 @@ ov01_func_021E80E0: @ 0x021E80E0
 	ldr r1, ov01_data_021E8228
 	mov r0, #0
 	mov r2, #0xe0
-	bl MemFill32
+	bl MIi_CpuClear32
 	bl Vram_DisableAndClearAll
 	ldr r1, ov01_data_021E822C
 	mov r2, #0
@@ -8006,7 +8006,7 @@ ov01_func_021E8900: @ 0x021E8900
 	add r0, r8, #0x14
 	bl func_020669A4
 	add r0, r8, #0x3c
-	bl func_02066BB4
+	bl NNS_GfdGetFrmPlttVramState
 	mov r0, r6
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -8050,7 +8050,7 @@ ov01_func_021E8900: @ 0x021E8900
 	add r0, r4, #0x14
 	bl func_020669E4
 	add r0, r4, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E8DC4
 	mov r2, #1
 	mov r0, #0x178
@@ -8117,7 +8117,7 @@ ov01_func_021E8900: @ 0x021E8900
 	add r0, r7, #0x14
 	bl func_020669E4
 	add r0, r7, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	mov r0, r5
 	bl Mem_AllocRounded
 	cmp r0, #0
@@ -8529,7 +8529,7 @@ Comm_GatherMembers: @ 0x021E9004
 	add r0, r7, #0x14
 	bl func_020669E4
 	add r0, r7, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E98B0
 	mov r2, #1
 	mov r0, #0x178
@@ -8594,7 +8594,7 @@ Comm_GatherMembers: @ 0x021E9004
 	bl MI_CpuCopy8
 	ldr r0, ov01_data_021E98C8
 	add r1, sp, #0x1c
-	bl func_02084FFC
+	bl DWC_CreateExchangeToken
 	add r0, sp, #0x1c
 	add r3, r5, #0x1c
 	ldm r0, {r0, r1, r2}
@@ -8641,7 +8641,7 @@ Comm_GatherMembers: @ 0x021E9004
 	mla r0, r6, r0, r1
 	add r0, r0, #0x28
 	add r1, r4, #0x1c
-	bl func_02084EA8
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	addne sp, sp, #0x34
 	popne {r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8703,7 +8703,7 @@ Comm_GatherMembers: @ 0x021E9004
 	add r0, r8, #0x14
 	bl func_020669E4
 	add r0, r8, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	ldr r1, ov01_data_021E98B0
 	mov r2, #1
 	mov r0, #0x178
@@ -8924,7 +8924,7 @@ Comm_GatherMembers: @ 0x021E9004
 	add r0, r4, #0x14
 	bl func_020669E4
 	add r0, r4, #0x3c
-	bl func_02066BD0
+	bl NNS_GfdSetFrmPlttVramState
 	mov r2, #0
 	ldr r1, ov01_data_021E98B0
 	mov r0, #0x178
@@ -9600,7 +9600,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 .L_021E9F6C:
 	ldr r4, ov01_data_021EABBC
 	add r0, r4, #8
-	bl func_020852B0
+	bl DWC_CheckHasProfile
 	cmp r0, #0
 	bne .L_021E9FB0
 	mov r0, #8
@@ -9633,7 +9633,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	bne .L_021E9FD8
 .L_021E9FE8:
 	add r0, r4, #8
-	bl func_02085248
+	bl DWC_CheckValidConsole
 	cmp r0, #0
 	beq .L_021EA004
 	mov r0, #0x1c
@@ -10341,7 +10341,7 @@ Wfc_ShowUserInfoWarnings: @ 0x021E9BFC
 	bl MI_CpuCopy8
 	ldr r0, ov01_data_021EAC2C
 	add r1, sp, #0x28
-	bl func_02084FFC
+	bl DWC_CreateExchangeToken
 	add r0, sp, #0x28
 	add r3, r4, #0x1c
 	ldm r0, {r0, r1, r2}

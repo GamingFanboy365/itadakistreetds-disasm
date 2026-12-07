@@ -358,11 +358,11 @@ func_01FF83C4: @ 0x01FF83C4
 	bl OS_DisableInterrupts
 	mov fp, r0
 	bl DC_StoreAll
-	bl func_02008710
+	bl DC_InvalidateAll
 	mov r0, fp
 	bl OS_RestoreInterrupts
-	bl func_020087E4
-	bl func_020087D8
+	bl IC_InvalidateAll
+	bl DC_WaitWriteBufferEmpty
 	add sb, sb, sl
 	cmp sb, #0x8000
 	rsblo r0, sb, #0x8000

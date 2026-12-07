@@ -41,7 +41,7 @@ func_02040334: @ 0x02040334
 	mov r0, #0
 	mov r2, #0x88
 	mov r5, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	str r7, [r4, #0x10]
 	ldr r0, [r6]
 	cmp r5, #8
@@ -172,7 +172,7 @@ func_0204047C: @ 0x0204047C
 	beq .L_020404F4
 	mov r1, #0x80
 	mov r2, #0
-	bl func_02039ACC
+	bl Square_SetFlags
 .L_020404F4:
 	mov r0, r4
 	pop {r4, pc}
@@ -214,7 +214,7 @@ func_02040504: @ 0x02040504
 	beq .L_0204057C
 	mov r1, #0x80
 	mov r2, #0
-	bl func_02039ACC
+	bl Square_SetFlags
 .L_0204057C:
 	mov r0, r4
 	bl Mem_FreeThunk
@@ -257,7 +257,7 @@ func_02040594: @ 0x02040594
 	blt .L_02040608
 	mov r1, #0
 	mov r2, #0x80
-	bl func_02039ACC
+	bl Square_SetFlags
 .L_02040608:
 	mov r0, #1
 	pop {r4, pc}
@@ -284,7 +284,7 @@ func_02040610: @ 0x02040610
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x20
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global data_0204066C
@@ -338,7 +338,7 @@ func_020406C4: @ 0x020406C4
 	add r1, r4, #0x10
 	mov r0, #0
 	mov r2, #0x84
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, [r6]
 	cmp r5, #8
 	str r0, [r4, #0x10]
@@ -532,7 +532,7 @@ func_02040940: @ 0x02040940
 	sub sp, sp, #0x24
 	mov r4, r0
 	add r0, sp, #0
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r1, data_02040994
 	add r0, sp, #0
 	bl MI_Copy36B
@@ -546,7 +546,7 @@ func_02040940: @ 0x02040940
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global data_02040994
@@ -592,7 +592,7 @@ func_020409DC: @ 0x020409DC
 	add r1, r5, #0x10
 	mov r0, #0
 	mov r2, #0x7c
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, [r6]
 	cmp r4, #0
 	str r0, [r5, #0x10]
@@ -750,7 +750,7 @@ func_02040BF4: @ 0x02040BF4
 	sub sp, sp, #0x24
 	mov r4, r0
 	add r0, sp, #0
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r1, data_02040C48
 	add r0, sp, #0
 	bl MI_Copy36B
@@ -764,7 +764,7 @@ func_02040BF4: @ 0x02040BF4
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global data_02040C48
@@ -784,7 +784,7 @@ func_02040C54: @ 0x02040C54
 	bl ext_arm_021D7B9C
 	bl Snd_PlayStrm
 	mov r0, r4
-	bl func_02038A74
+	bl Player_GetSquare
 	mov r4, r0
 	mov r0, #0x84
 	bl Mem_AllocRounded
@@ -812,7 +812,7 @@ func_02040C9C: @ 0x02040C9C
 	add r1, r4, #0x10
 	mov r0, #0
 	mov r2, #0x74
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldrsh r1, [r5, #0x10]
 	mov r2, #0
 	ldrsh r0, [r5, #0x12]
@@ -941,7 +941,7 @@ func_02040E54: @ 0x02040E54
 	sub sp, sp, #0x24
 	mov r4, r0
 	add r0, sp, #0
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r1, data_02040EA8
 	add r0, sp, #0
 	bl MI_Copy36B
@@ -955,7 +955,7 @@ func_02040E54: @ 0x02040E54
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global data_02040EA8
@@ -1007,7 +1007,7 @@ func_02040F00: @ 0x02040F00
 	add r1, r4, #0x10
 	mov r0, #0
 	str r3, [r4]
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, [sp, #4]
 	str r0, [r4, #0x10]
 	ldr r0, [sp, #8]
@@ -1604,7 +1604,7 @@ func_020416EC: @ 0x020416EC
 	sub sp, sp, #0x24
 	mov r4, r0
 	add r0, sp, #0
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r0, data_020417A0
 	bl func_0205F4A0
 	ldr r0, [r4, #0xfb8]
@@ -1617,7 +1617,7 @@ func_020416EC: @ 0x020416EC
 	bl func_0205F478
 	bl func_0205F35C
 	add r0, r6, #0xc
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	ldr r0, [r4, #0xfb8]
 	add r5, r5, #1
 	cmp r5, r0
@@ -1640,7 +1640,7 @@ func_020416EC: @ 0x020416EC
 	bl func_0205F478
 	bl func_0205F35C
 	add r0, r4, #0x10
-	bl func_0205FC68
+	bl NNS_G3dDraw
 .L_02041784:
 	ldr r0, [r5, #0x82c]
 	add r6, r6, #1
@@ -1683,7 +1683,7 @@ func_020417D8: @ 0x020417D8
 	add r1, r4, #0x10
 	mov r0, #0
 	mov r2, #0x74
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldrsh r1, [r5, #0x10]
 	mov r2, #0
 	ldrsh r0, [r5, #0x12]
@@ -1812,7 +1812,7 @@ func_02041990: @ 0x02041990
 	sub sp, sp, #0x24
 	mov r4, r0
 	add r0, sp, #0
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r1, data_020419E4
 	add r0, sp, #0
 	bl MI_Copy36B
@@ -1826,7 +1826,7 @@ func_02041990: @ 0x02041990
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global data_020419E4
@@ -1872,7 +1872,7 @@ func_02041A2C: @ 0x02041A2C
 	add r1, r4, #0x10
 	mov r0, #0
 	mov r2, #0x78
-	bl MemFill32
+	bl MIi_CpuClear32
 	strh r5, [r4, #0x84]
 	ldrsh r1, [r6, #0x10]
 	mov r2, #0
@@ -2036,7 +2036,7 @@ func_02041C1C: @ 0x02041C1C
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global data_02041C88
@@ -2090,7 +2090,7 @@ func_02041CE0: @ 0x02041CE0
 	mov r0, #0
 	mov r2, #0x168
 	mov r4, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, [r7]
 	ldr r0, data_02041E28
 	str r1, [r6, #0x10]
@@ -2266,7 +2266,7 @@ func_02041ED4: @ 0x02041ED4
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x30
 	pop {r4, pc}
 	.global data_02041F64
@@ -2327,7 +2327,7 @@ func_02041F74: @ 0x02041F74
 	ldr r0, [sb, #0x20]
 	mov r1, r4
 	lsr r2, r2, #0x10
-	bl func_020626CC
+	bl NNS_G3dMdlSetMdlAmb
 	ldr r0, [sb, #0x20]
 	add r4, r4, #1
 	ldrb r1, [r0, #0x18]
@@ -2365,7 +2365,7 @@ func_02042070: @ 0x02042070
 	mov r0, #0
 	mov r2, #0x60
 	str r3, [r4]
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, data_020420F4
 	ldr r1, data_020420F8
 	ldr r2, [r0, #0x38]
@@ -2470,7 +2470,7 @@ func_020421A0: @ 0x020421A0
 	addeq sp, sp, #0x30
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, [r1, #0x38]
-	bl func_02038A74
+	bl Player_GetSquare
 	ldrsh r2, [r0, #0x12]
 	ldrsh r0, [r0, #0x10]
 	mov r1, #0x8000
@@ -2516,7 +2516,7 @@ func_020421A0: @ 0x020421A0
 	str r0, [r4, #0xfc]
 	bl func_0205F35C
 	add r0, sl, #0x10
-	bl func_0205FC68
+	bl NNS_G3dDraw
 .L_0204227C:
 	add r8, r8, #1
 	cmp r8, #4
@@ -2572,7 +2572,7 @@ func_020422E0: @ 0x020422E0
 	add r1, r4, #0x10
 	mov r0, #0
 	mov r2, #0x74
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, [r5]
 	ldr r0, data_02042384
 	str r1, [r4, #0x10]
@@ -2688,7 +2688,7 @@ func_02042460: @ 0x02042460
 	sub sp, sp, #0x24
 	mov r4, r0
 	add r0, sp, #0
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r1, data_020424B4
 	add r0, sp, #0
 	bl MI_Copy36B
@@ -2702,7 +2702,7 @@ func_02042460: @ 0x02042460
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x1c
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global data_020424B4
@@ -3361,20 +3361,20 @@ func_02042BE4: @ 0x02042BE4
 	bx ip
 	.global data_02042BF0
 data_02042BF0: @ 0x02042BF0
-	.word func_0205BD84
+	.word NNS_FndInitList
 
 	arm_func_start func_02042BF4
 func_02042BF4: @ 0x02042BF4
 	push {r4, r5, r6, lr}
 	mov r1, #0
 	mov r6, r0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	beq .L_02042C40
 .L_02042C0C:
 	mov r0, r6
 	mov r1, r4
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	mov r5, r0
 	cmp r4, #0
 	beq .L_02042C34
@@ -3389,7 +3389,7 @@ func_02042BF4: @ 0x02042BF4
 .L_02042C40:
 	mov r0, r6
 	mov r1, #4
-	bl func_0205BD84
+	bl NNS_FndInitList
 	pop {r4, r5, r6, pc}
 
 	arm_func_start func_02042C50
@@ -3397,7 +3397,7 @@ func_02042C50: @ 0x02042C50
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r1, #0
 	mov r4, r0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r7, r0
 	popeq {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r5, #0
@@ -3412,7 +3412,7 @@ func_02042C50: @ 0x02042C50
 	movne sb, r5
 	mov r0, r4
 	mov r1, r7
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	mov r8, r0
 	cmp sb, #0
 	beq .L_02042CC8
@@ -3436,7 +3436,7 @@ func_02042CD8: @ 0x02042CD8
 	push {r3, r4, r5, lr}
 	mov r1, #0
 	mov r5, r0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	popeq {r3, r4, r5, pc}
 .L_02042CF0:
@@ -3446,7 +3446,7 @@ func_02042CD8: @ 0x02042CD8
 	blx r1
 	mov r0, r5
 	mov r1, r4
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	bne .L_02042CF0
 	pop {r3, r4, r5, pc}
@@ -3476,7 +3476,7 @@ func_02042D38: @ 0x02042D38
 	mov r6, r0
 	popeq {r4, r5, r6, pc}
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	popeq {r4, r5, r6, pc}
 .L_02042D58:
@@ -3495,7 +3495,7 @@ func_02042D38: @ 0x02042D38
 .L_02042D88:
 	mov r0, r6
 	mov r1, r4
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	bne .L_02042D58
 	pop {r4, r5, r6, pc}
@@ -3506,13 +3506,13 @@ func_02042DA0: @ 0x02042DA0
 	mov r6, r1
 	mov r1, #0
 	mov r7, r0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r4, r0
 	popeq {r3, r4, r5, r6, r7, pc}
 .L_02042DBC:
 	mov r0, r7
 	mov r1, r4
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	ldrh r1, [r4, #0xc]
 	mov r5, r0
 	cmp r1, r6
@@ -3563,7 +3563,7 @@ func_02042E48: @ 0x02042E48
 	add r1, r5, #0x10
 	mov r0, #0
 	mov r2, #0x14
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, [r4]
 	mov r1, #2
 	str r0, [r5, #0x10]
@@ -5896,12 +5896,12 @@ TextCanvas_PutGlyphProp: @ 0x02044C44
 	beq .L_02044C8C
 	mov r0, r6
 	add r1, r7, r1, lsl #6
-	bl MemFill32
+	bl MIi_CpuClear32
 	b .L_02044C98
 .L_02044C8C:
 	ldr r0, data_02044D88
 	add r1, r7, r1, lsl #6
-	bl MemFill32
+	bl MIi_CpuClear32
 .L_02044C98:
 	ldr r0, [r7, #0x108]
 	add r6, r6, #1
@@ -6528,7 +6528,7 @@ func_020454C0: @ 0x020454C0
 	mov r1, r6
 	mov r0, #0
 	mov r2, #0x80
-	bl MemFill32
+	bl MIi_CpuClear32
 	str r5, [r6]
 	ldr r0, [r4]
 	str r0, [r6, #0x14]
@@ -6641,7 +6641,7 @@ func_020454C0: @ 0x020454C0
 	mov r3, r2
 	bl func_020305E4
 	add r0, r6, #0x70
-	bl func_02000E64
+	bl MTX_Identity22_
 	ldr r2, [r6, #0x58]
 	add r0, r6, #0x70
 	mov r1, #0x1000
@@ -7526,7 +7526,7 @@ func_02046194: @ 0x02046194
 	bx ip
 	.global data_020461A8
 data_020461A8: @ 0x020461A8
-	.word MemFill32
+	.word MIi_CpuClear32
 	.global data_020461AC
 data_020461AC: @ 0x020461AC
 	.word 0x021A8160
@@ -7647,7 +7647,7 @@ func_02046298: @ 0x02046298
 .L_02046310:
 	mov r0, r4
 	mov r1, #1
-	bl func_02066A24
+	bl NNS_GfdInitFrmPlttVramManager
 	pop {r3, r4, r5, r6, r7, pc}
 	.global data_02046320
 data_02046320: @ 0x02046320
@@ -7860,7 +7860,7 @@ func_02046538: @ 0x02046538
 func_02046554: @ 0x02046554
 	push {r4, lr}
 	mov r4, r1
-	bl func_02062C3C
+	bl NNS_G3dGetMdlSet
 	ldrh r1, [r0, #0xe]
 	add r3, r0, #8
 	ldrh r2, [r3, r1]
@@ -7875,7 +7875,7 @@ func_02046580: @ 0x02046580
 	push {r4, lr}
 	cmp r0, #0
 	popeq {r4, pc}
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	movs r4, r0
 	popeq {r4, pc}
 	mov r1, #1
@@ -7890,7 +7890,7 @@ func_020465B0: @ 0x020465B0
 	push {r4, lr}
 	movs r4, r0
 	popeq {r4, pc}
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	movs r2, r0
 	popeq {r4, pc}
 	ldr r1, [r2, #0x14]
@@ -7951,14 +7951,14 @@ func_02046664: @ 0x02046664
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r2
 	mov r7, r3
-	bl func_02062C8C
+	bl NNS_G3dGetAnmByIdx
 	mov r5, r0
 	bl OS_DisableInterrupts
 	mov r4, r0
 	ldr r0, data_020466CC
 	mov r1, r5
 	mov r2, r8
-	bl func_020625F8
+	bl NNS_G3dAllocAnmObj
 	mov r6, r0
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -7966,7 +7966,7 @@ func_02046664: @ 0x02046664
 	moveq r3, #0
 	beq .L_020466B4
 	mov r0, r7
-	bl func_02062C4C
+	bl NNS_G3dGetTex
 	mov r3, r0
 .L_020466B4:
 	mov r0, r6
@@ -9682,8 +9682,8 @@ func_02047BDC: @ 0x02047BDC
 	movs r8, r0
 	bne .L_02047C10
 	ldr r0, data_02047CAC
-	bl func_020233A8
-	bl func_02020880
+	bl printf
+	bl abort
 .L_02047C10:
 	mov r3, #0
 	strb r3, [sp, #1]

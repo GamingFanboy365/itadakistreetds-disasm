@@ -12,7 +12,7 @@ InitHeapSection: @ 0x02068A58
 	bx ip
 	.global data_02068A64
 data_02068A64: @ 0x02068A64
-	.word func_0205BD84
+	.word NNS_FndInitList
 
 	arm_func_start func_02068A68
 func_02068A68: @ 0x02068A68
@@ -21,7 +21,7 @@ func_02068A68: @ 0x02068A68
 	mov r4, r1
 	add r0, r5, #4
 	mov r1, #0xc
-	bl func_0205BD84
+	bl NNS_FndInitList
 	mov r0, r5
 	str r4, [r5]
 	bl func_02068A9C
@@ -51,12 +51,12 @@ func_02068A9C: @ 0x02068A9C
 	arm_func_start EraseSync
 EraseSync: @ 0x02068AD8
 	push {r4, lr}
-	bl func_0200B234
+	bl SND_GetCurrentCommandTag
 	mov r4, r0
 	mov r0, #1
-	bl func_0200B068
+	bl SND_FlushCommand
 	mov r0, r4
-	bl func_0200B1C8
+	bl SND_WaitForCommandProc
 	pop {r4, pc}
 
 	arm_func_start NNS_SndArcLoadGroup
@@ -304,7 +304,7 @@ NNSi_SndArcLoadBank: @ 0x02068D24
 	beq .L_02068E3C
 	mov r0, r6
 	mov r1, r7
-	bl func_0200B67C
+	bl SND_AssignWaveArc
 .L_02068E3C:
 	add r7, r7, #1
 	cmp r7, #4
@@ -653,7 +653,7 @@ func_020692A0: @ 0x020692A0
 	bl func_02069248
 	mov r0, r5
 	add r1, r5, r4
-	bl func_0200AC08
+	bl SND_InvalidateSeqData
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_020692C8
@@ -666,9 +666,9 @@ func_020692C8: @ 0x020692C8
 	bl func_02069248
 	mov r0, r5
 	add r1, r5, r4
-	bl func_0200AC28
+	bl SND_InvalidateBankData
 	mov r0, r5
-	bl func_0200B748
+	bl SND_DestroyBank
 	pop {r3, r4, r5, pc}
 
 	arm_func_start func_020692F8
@@ -681,9 +681,9 @@ func_020692F8: @ 0x020692F8
 	bl func_02069248
 	mov r0, r5
 	add r1, r5, r4
-	bl func_0200AC48
+	bl SND_InvalidateWaveData
 	mov r0, r5
-	bl func_0200B7E0
+	bl SND_DestroyWaveArc
 	pop {r3, r4, r5, pc}
 
 	arm_func_start WaveArcTableDisposeCallback
@@ -694,7 +694,7 @@ WaveArcTableDisposeCallback: @ 0x02069328
 	mov r2, r3
 	bl func_02069248
 	mov r0, r4
-	bl func_0200B7E0
+	bl SND_DestroyWaveArc
 	pop {r4, pc}
 
 	arm_func_start func_02069348
@@ -706,17 +706,17 @@ func_02069348: @ 0x02069348
 	mov r6, r1
 	mov r0, r5
 	mov r1, r4
-	bl func_0200BA34
+	bl SND_GetWaveDataAddress
 	cmp r7, r0
 	bne .L_02069380
 	mov r0, r5
 	mov r1, r4
 	mov r2, #0
-	bl func_0200BA00
+	bl SND_SetWaveDataAddress
 .L_02069380:
 	mov r0, r7
 	add r1, r7, r6
-	bl func_0200AC48
+	bl SND_InvalidateWaveData
 	pop {r3, r4, r5, r6, r7, pc}
 
 	arm_func_start func_02069390
@@ -726,12 +726,12 @@ func_02069390: @ 0x02069390
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl func_0200BA34
+	bl SND_GetWaveDataAddress
 	cmp r0, #0
 	movne r0, #1
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
 	mov r0, r8
-	bl func_0200B9F8
+	bl SND_GetWaveDataCount
 	ldr r1, [r8, #0x38]
 	sub r0, r0, #1
 	add r1, r1, r7
@@ -767,7 +767,7 @@ func_02069390: @ 0x02069390
 	mov r0, r8
 	mov r1, r7
 	mov r2, r5
-	bl func_0200BA00
+	bl SND_SetWaveDataAddress
 	mov r0, #1
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 	.global data_02069454
@@ -784,7 +784,7 @@ func_02069458: @ 0x02069458
 	mov r6, r2
 	mov r5, r3
 	ldr r4, [sp, #0x40]
-	bl func_0200B828
+	bl SND_GetFirstInstDataPos
 	ldr r1, [sp]
 	ldr r0, [sp, #4]
 	str r1, [sp, #8]
@@ -796,7 +796,7 @@ func_02069458: @ 0x02069458
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 	add r1, sp, #0x10
 	mov r0, r7
-	bl func_0200B848
+	bl SND_GetNextInstData
 	cmp r0, #0
 	beq .L_0206950C
 	add sl, sp, #0x10
@@ -820,7 +820,7 @@ func_02069458: @ 0x02069458
 	mov r0, r7
 	mov r1, sl
 	mov r2, sb
-	bl func_0200B848
+	bl SND_GetNextInstData
 	cmp r0, #0
 	bne .L_020694BC
 .L_0206950C:
@@ -1098,7 +1098,7 @@ NNS_SndArcStrmInit: @ 0x020698AC
 	mov r3, #1
 	mov r1, #0
 	str r3, [r2]
-	bl func_0205BD84
+	bl NNS_FndInitList
 	mov sb, #0
 	ldr r6, data_02069998
 	ldr r5, data_0206999C
@@ -1649,14 +1649,14 @@ func_02069FF4: @ 0x02069FF4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, data_0206A084
-	bl func_02008668
+	bl OS_LockMutex
 	ldr r0, data_0206A088
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L_0206A020
 	add r0, r0, #0xc8
 	add r0, r0, #0x400
-	bl func_02008668
+	bl OS_LockMutex
 .L_0206A020:
 	ldr r0, [r4, #0x110]
 	lsl r0, r0, #0x1e
@@ -1676,14 +1676,14 @@ func_02069FF4: @ 0x02069FF4
 	mov r0, r4
 	bl func_0206A08C
 	ldr r0, data_0206A084
-	bl func_020085F8
+	bl OS_UnlockMutex
 	ldr r0, data_0206A088
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	popeq {r4, pc}
 	add r0, r0, #0xc8
 	add r0, r0, #0x400
-	bl func_020085F8
+	bl OS_UnlockMutex
 	pop {r4, pc}
 	.global data_0206A084
 data_0206A084: @ 0x0206A084
@@ -1766,10 +1766,10 @@ func_0206A14C: @ 0x0206A14C
 	ldr r1, data_0206A1A8
 	mov r2, r4
 	add r3, r4, #0x4c0
-	bl func_02007BD4
+	bl OS_CreateThread
 	add r0, r4, #0x4e0
 	mov r1, #0
-	bl func_0205BD84
+	bl NNS_FndInitList
 	add r0, r4, #0xc8
 	add r0, r0, #0x400
 	bl OS_InitMutex
@@ -1793,13 +1793,13 @@ func_0206A1AC: @ 0x0206A1AC
 	mov r4, r0
 	mov r0, r8
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r5, r0
 	beq .L_0206A210
 .L_0206A1D4:
 	mov r0, r8
 	mov r1, r5
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	ldr r1, [r5, #8]
 	mov r6, r0
 	cmp r1, r7
@@ -1826,7 +1826,7 @@ func_0206A21C: @ 0x0206A21C
 	mov r4, r0
 	mov r0, r6
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r5, r0
 	beq .L_0206A25C
 	mov r0, r6
@@ -1849,7 +1849,7 @@ func_0206A26C: @ 0x0206A26C
 	mov r4, r0
 	ldr r0, data_0206A2A8
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r5, r0
 	beq .L_0206A298
 	ldr r0, data_0206A2A8
@@ -1888,14 +1888,14 @@ func_0206A2D8: @ 0x0206A2D8
 	cmp r0, r1
 	popne {r4, pc}
 	ldr r0, data_0206A36C
-	bl func_02008668
+	bl OS_LockMutex
 	ldr r0, data_0206A370
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L_0206A310
 	add r0, r0, #0xc8
 	add r0, r0, #0x400
-	bl func_02008668
+	bl OS_LockMutex
 .L_0206A310:
 	mov r0, r4
 	bl func_02069FF4
@@ -1912,14 +1912,14 @@ func_0206A2D8: @ 0x0206A2D8
 	str r0, [r4, #0x120]
 .L_0206A344:
 	ldr r0, data_0206A36C
-	bl func_020085F8
+	bl OS_UnlockMutex
 	ldr r0, data_0206A370
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	popeq {r4, pc}
 	add r0, r0, #0xc8
 	add r0, r0, #0x400
-	bl func_020085F8
+	bl OS_UnlockMutex
 	pop {r4, pc}
 	.global data_0206A36C
 data_0206A36C: @ 0x0206A36C
@@ -1941,7 +1941,7 @@ func_0206A374: @ 0x0206A374
 	blt .L_0206A428
 	ldr r0, data_0206A4A0
 	mov r1, #0
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r6, r0
 	beq .L_0206A3D0
 	ldr r4, data_0206A4A0
@@ -1951,7 +1951,7 @@ func_0206A374: @ 0x0206A374
 	beq .L_0206A3D0
 	mov r0, r4
 	mov r1, r6
-	bl func_0205BF30
+	bl NNS_FndGetNextListObject
 	movs r6, r0
 	bne .L_0206A3B0
 .L_0206A3D0:
@@ -2011,7 +2011,7 @@ func_0206A374: @ 0x0206A374
 	str r2, [r5, #0x11c]
 	bl func_0205BDC8
 	add r0, r4, #0x4c0
-	bl func_020077DC
+	bl OS_WakeupThread
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	.global data_0206A4A0
 data_0206A4A0: @ 0x0206A4A0
@@ -2336,7 +2336,7 @@ func_0206A5F0: @ 0x0206A5F0
 	cmp r0, #2
 	bne .L_0206A93C
 	ldr r0, data_0206AE10
-	bl func_02008668
+	bl OS_LockMutex
 	ldr r0, data_0206AE14
 	ldr r1, [r0, #8]
 .L_0206A93C:
@@ -2366,7 +2366,7 @@ func_0206A5F0: @ 0x0206A5F0
 	cmp r1, #2
 	bne .L_0206ACB0
 	ldr r0, data_0206AE10
-	bl func_020085F8
+	bl OS_UnlockMutex
 	b .L_0206ACB0
 .L_0206A9AC:
 	ldr r0, [sp, #0x3c]
@@ -2552,7 +2552,7 @@ func_0206A5F0: @ 0x0206A5F0
 	strh r1, [r4]
 .L_0206AC40:
 	ldr r0, data_0206AE10
-	bl func_020085F8
+	bl OS_UnlockMutex
 	b .L_0206AC8C
 .L_0206AC4C:
 	ldr r0, [sp, #0x3c]
@@ -2851,20 +2851,20 @@ func_0206AFB0: @ 0x0206AFB0
 	bl OS_SleepThread
 .L_0206AFC4:
 	add r0, r4, #0x400
-	bl func_02008668
+	bl OS_LockMutex
 	add r0, r6, #0x4e0
 	bl func_0206A21C
 	movs r5, r0
 	bne .L_0206AFE8
 	add r0, r4, #0x400
-	bl func_020085F8
+	bl OS_UnlockMutex
 	b .L_0206AFBC
 .L_0206AFE8:
 	bl func_0206A5F0
 	mov r0, r5
 	bl func_0206A2AC
 	add r0, r4, #0x400
-	bl func_020085F8
+	bl OS_UnlockMutex
 	b .L_0206AFC4
 
 	arm_func_start NNSi_SndSeqArcGetSeqInfo
@@ -2951,7 +2951,7 @@ func_0206B0E4: @ 0x0206B0E4
 	ldr r1, data_0206B140
 	mov r2, #0
 	mov r3, #0x9b
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206B104:
 	cmp r4, #0
 	popeq {r4, pc}
@@ -3087,7 +3087,7 @@ func_0206B258: @ 0x0206B258
 	ldr r1, data_0206B424
 	mov r2, #0
 	mov r3, #0xb3
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206B278:
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -3096,7 +3096,7 @@ func_0206B258: @ 0x0206B258
 	ldr r1, data_0206B424
 	mov r2, #0
 	mov r3, #0xb4
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206B298:
 	ldr r0, data_0206B42C
 	ldr r1, [r4, #4]
@@ -3107,7 +3107,7 @@ func_0206B258: @ 0x0206B258
 	ldr r1, data_0206B424
 	mov r2, #0
 	mov r3, #0xb5
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206B2C0:
 	ldr r0, [r4]
 	cmp r0, #0
@@ -3116,7 +3116,7 @@ func_0206B258: @ 0x0206B258
 	ldr r1, data_0206B424
 	mov r2, #0
 	mov r3, #0xb6
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206B2E0:
 	cmp r4, #0
 	moveq r0, #0
@@ -3310,7 +3310,7 @@ func_0206B520: @ 0x0206B520
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L_0206B550
-	bl func_02020E4C
+	bl fclose
 .L_0206B550:
 	mov r0, #0
 	str r0, [r4, #8]
@@ -3322,7 +3322,7 @@ func_0206B520: @ 0x0206B520
 	ldr r1, data_0206B580
 	ldr r3, data_0206B584
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 	pop {r4, pc}
 	.global data_0206B57C
 data_0206B57C: @ 0x0206B57C
@@ -3483,12 +3483,12 @@ func_0206B640: @ 0x0206B640
 	bne .L_0206B794
 	add r0, sp, #0
 	add r1, r4, #0x218
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	bne .L_0206B794
 	add r0, sp, #0x100
 	add r1, r4, #0x318
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	addeq sp, sp, #0x204
 	moveq r0, #0
@@ -3735,7 +3735,7 @@ gpGetBuddyStatus: @ 0x0206B9D8
 	ldr r1, data_0206BB14
 	ldr r3, data_0206BB18
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206BAA0:
 	ldr r0, [r6]
 	str r0, [r4]
@@ -4408,7 +4408,7 @@ func_0206C2C8: @ 0x0206C2C8
 	ldr r1, data_0206C474
 	ldr r3, data_0206C478
 	mov r2, r6
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206C300:
 	ldr r0, [r7, #0x1d8]
 	cmp r0, #1
@@ -4452,7 +4452,7 @@ func_0206C2C8: @ 0x0206C2C8
 	ldr r1, data_0206C474
 	mov r2, #0
 	mov r3, #0x1dc
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206C39C:
 	ldr r0, [r7, #0x1d8]
 	sub r0, r0, #2
@@ -4586,7 +4586,7 @@ func_0206C480: @ 0x0206C480
 .L_0206C554:
 	ldr r0, [r4, #0x1dc]
 	ldr r1, data_0206C784
-	bl func_02024E88
+	bl strstr
 	movs r7, r0
 	beq .L_0206C718
 .L_0206C568:
@@ -4635,15 +4635,15 @@ func_0206C480: @ 0x0206C480
 	ldr r2, [r4, #0x1e4]
 	ldr r0, [r4, #0x1dc]
 	add r2, r2, #1
-	bl func_0202114C
+	bl memmove
 	ldr r7, [r4, #0x1ec]
 	ldr r1, data_0206C790
 	mov r0, r7
-	bl func_02024E88
+	bl strstr
 	cmp r0, #0
 	beq .L_0206C688
 	add r0, r0, #4
-	bl func_02026BC4
+	bl atol
 	mov r7, r0
 	mov r0, r5
 	add r1, sp, #0x10
@@ -4678,7 +4678,7 @@ func_0206C480: @ 0x0206C480
 	ldr r1, data_0206C798
 	ldr r2, [sp, #0xc]
 	mov r0, r7
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	bne .L_0206C6E0
 	mov r1, r7
@@ -4692,7 +4692,7 @@ func_0206C480: @ 0x0206C480
 	ldr r1, data_0206C79C
 	mov r0, r7
 	mov r2, r6
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	beq .L_0206C704
 	ldr r1, data_0206C7A0
@@ -4701,7 +4701,7 @@ func_0206C480: @ 0x0206C480
 .L_0206C704:
 	ldr r0, [r4, #0x1dc]
 	ldr r1, data_0206C784
-	bl func_02024E88
+	bl strstr
 	movs r7, r0
 	bne .L_0206C568
 .L_0206C718:
@@ -5028,7 +5028,7 @@ gpiDeleteBuddy: @ 0x0206CA98
 	ldr r1, data_0206CC38
 	ldr r3, data_0206CC3C
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206CB64:
 	ldr r0, [sp]
 	ldr r0, [r0, #8]
@@ -5070,7 +5070,7 @@ gpiDeleteBuddy: @ 0x0206CA98
 	ldr r1, data_0206CC38
 	mov r2, #0
 	mov r3, #0x204
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206CC04:
 	ldr r1, data_0206CC44
 	mov r0, r6
@@ -5362,7 +5362,7 @@ func_0206CF30: @ 0x0206CF30
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0206CF94:
 	add r0, sp, #0x38
-	bl func_02026BC4
+	bl atol
 	mov r5, r0
 	ldr r1, data_0206D90C
 	add r2, sp, #0x38
@@ -5385,7 +5385,7 @@ func_0206CF30: @ 0x0206CF30
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0206CFEC:
 	add r0, sp, #0x38
-	bl func_02026BC4
+	bl atol
 	mov r8, r0
 	ldr r1, data_0206D910
 	add r2, sp, #0x38
@@ -5395,7 +5395,7 @@ func_0206CF30: @ 0x0206CF30
 	cmp r0, #0
 	beq .L_0206D024
 	add r0, sp, #0x38
-	bl func_02026BC4
+	bl atol
 	mov sb, r0
 	b .L_0206D030
 .L_0206D024:
@@ -5482,7 +5482,7 @@ func_0206CF30: @ 0x0206CF30
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0206D154:
 	add r1, sp, #0x38
-	bl func_02024BBC
+	bl strcpy
 	str r8, [r5]
 	str sb, [r5, #4]
 	mov r0, #0
@@ -5535,7 +5535,7 @@ func_0206CF30: @ 0x0206CF30
 .L_0206D218:
 	ldr r1, data_0206D91C
 	add r0, sp, #0x38
-	bl func_02024E88
+	bl strstr
 	movs r4, r0
 	bne .L_0206D25C
 	ldr r2, data_0206D908
@@ -5706,7 +5706,7 @@ func_0206CF30: @ 0x0206CF30
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0206D4A0:
 	add r0, sp, #0x28
-	bl func_02026BC4
+	bl atol
 	str r0, [r7, #4]
 	ldr r0, [r7, #8]
 	bl func_02089D80
@@ -5778,16 +5778,16 @@ func_0206CF30: @ 0x0206CF30
 	streq r0, [r7, #0x10]
 	beq .L_0206D614
 	add r0, sp, #0x28
-	bl func_02026BC4
+	bl atol
 	mov r5, r0
 	add r0, sp, #0x28
-	bl func_02026BC4
+	bl atol
 	mov r4, r0
 	add r0, sp, #0x28
-	bl func_02026BC4
+	bl atol
 	mov fp, r0
 	add r0, sp, #0x28
-	bl func_02026BC4
+	bl atol
 	lsr r1, fp, #0x18
 	lsr r0, r0, #8
 	lsl r2, r4, #8
@@ -5811,7 +5811,7 @@ func_0206CF30: @ 0x0206CF30
 	streq r0, [r7, #0x14]
 	beq .L_0206D668
 	add r0, sp, #0x28
-	bl func_02026BC4
+	bl atol
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	asr r1, r0, #8
@@ -5881,7 +5881,7 @@ func_0206CF30: @ 0x0206CF30
 .L_0206D73C:
 	ldr r1, data_0206D938
 	add r0, sp, #0x38
-	bl func_02024E88
+	bl strstr
 	cmp r0, #0
 	bne .L_0206D780
 	ldr r2, data_0206D908
@@ -5914,11 +5914,11 @@ func_0206CF30: @ 0x0206CF30
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L_0206D7BC:
 	add r0, r0, #3
-	bl func_02026BC4
+	bl atol
 	mov r4, r0
 	ldr r1, data_0206D93C
 	add r0, sp, #0x38
-	bl func_02024E88
+	bl strstr
 	movs r1, r0
 	addeq r0, sp, #0x1000
 	moveq r1, #0
@@ -5954,7 +5954,7 @@ func_0206CF30: @ 0x0206CF30
 	add r1, r1, #0x38
 	add r0, r5, #8
 	str r4, [r5, #4]
-	bl func_02024BBC
+	bl strcpy
 	mov r0, #0
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -6130,7 +6130,7 @@ func_0206D9EC: @ 0x0206D9EC
 	ldr r0, [r4]
 	ldr r1, [r4, #0xc]
 	add r1, r0, r1
-	bl func_0202114C
+	bl memmove
 .L_0206DA40:
 	ldr r2, [r4]
 	ldr r1, [r4, #8]
@@ -6154,13 +6154,13 @@ func_0206DA58: @ 0x0206DA58
 	poplt {r4, r5, r6, r7, pc}
 	ldr r0, [r6]
 	mov r1, #0xa
-	bl func_02024E4C
+	bl strchr
 	movs r4, r0
 	beq .L_0206DB7C
 	ldr r1, data_0206DB88
 	sub r0, r4, #5
 	mov r2, #5
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	addne sp, sp, #0x14
 	movne r0, #3
@@ -6177,7 +6177,7 @@ func_0206DA58: @ 0x0206DA58
 	moveq r0, #3
 	popeq {r4, r5, r6, r7, pc}
 	add r0, sp, #0
-	bl func_02026BC4
+	bl atol
 	str r0, [r7]
 	ldr r0, [r6]
 	ldr r1, data_0206DB90
@@ -6189,7 +6189,7 @@ func_0206DA58: @ 0x0206DA58
 	moveq r0, #3
 	popeq {r4, r5, r6, r7, pc}
 	add r0, sp, #0
-	bl func_02026BC4
+	bl atol
 	ldr r2, [r6]
 	add r1, r0, #1
 	sub r2, r4, r2
@@ -6244,7 +6244,7 @@ gpiSendFromBuffer: @ 0x0206DB94
 	ldr r1, data_0206DCF8
 	ldr r3, data_0206DCFC
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DBCC:
 	ldr r0, [sp, #0xc]
 	mov r7, #0
@@ -6287,7 +6287,7 @@ gpiSendFromBuffer: @ 0x0206DB94
 	mov r0, r5
 	add r1, r5, r7
 	add r2, r6, #1
-	bl func_0202114C
+	bl memmove
 	sub fp, fp, r7
 	b .L_0206DC78
 .L_0206DC74:
@@ -6299,7 +6299,7 @@ gpiSendFromBuffer: @ 0x0206DB94
 	ldr r1, data_0206DCF8
 	ldr r3, data_0206DD04
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DC94:
 	cmp r4, #0
 	bge .L_0206DCB0
@@ -6307,7 +6307,7 @@ gpiSendFromBuffer: @ 0x0206DB94
 	ldr r1, data_0206DCF8
 	ldr r3, data_0206DD0C
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DCB0:
 	cmp r4, fp
 	ble .L_0206DCCC
@@ -6315,7 +6315,7 @@ gpiSendFromBuffer: @ 0x0206DB94
 	ldr r1, data_0206DCF8
 	mov r2, #0
 	mov r3, #0x1e0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DCCC:
 	ldr r0, [sp, #0xc]
 	str fp, [r0, #8]
@@ -6369,7 +6369,7 @@ gpiRecvToBuffer: @ 0x0206DD14
 	ldr r1, data_0206DF14
 	mov r2, #0
 	mov r3, #0x150
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DD54:
 	ldr r0, [sp]
 	cmp r0, #0
@@ -6378,7 +6378,7 @@ gpiRecvToBuffer: @ 0x0206DD14
 	ldr r1, data_0206DF14
 	ldr r3, data_0206DF1C
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DD74:
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -6387,7 +6387,7 @@ gpiRecvToBuffer: @ 0x0206DD14
 	ldr r1, data_0206DF14
 	ldr r3, data_0206DF24
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DD94:
 	ldr r0, [sp, #0x38]
 	cmp r0, #0
@@ -6396,7 +6396,7 @@ gpiRecvToBuffer: @ 0x0206DD14
 	ldr r1, data_0206DF14
 	ldr r3, data_0206DF2C
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DDB4:
 	ldr r0, [sp]
 	mov r5, #0
@@ -6558,7 +6558,7 @@ gpiSendOrBufferStringLen: @ 0x0206DF70
 	ldr r1, data_0206E06C
 	mov r2, #0
 	mov r3, #0xfb
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206DFA8:
 	cmp r7, #0
 	mov r6, #0
@@ -6635,7 +6635,7 @@ gpiSendOrBufferChar: @ 0x0206E074
 	ldr r1, data_0206E148
 	mov r2, #0
 	mov r3, #0xde
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E0A8:
 	ldr r1, [r4, #0x30]
 	ldr r0, [r4, #0x34]
@@ -6769,7 +6769,7 @@ func_0206E24C: @ 0x0206E24C
 	mov r5, r0
 	ldr r1, data_0206E280
 	add r0, sp, #0
-	bl func_02023550
+	bl sprintf
 	add r2, sp, #0
 	mov r0, r5
 	mov r1, r4
@@ -6807,7 +6807,7 @@ gpiAppendStringToBufferLen: @ 0x0206E2B4
 	ldr r1, data_0206E3AC
 	mov r2, #0
 	mov r3, #0x51
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E2E0:
 	cmp r7, #0
 	bge .L_0206E2FC
@@ -6815,7 +6815,7 @@ gpiAppendStringToBufferLen: @ 0x0206E2B4
 	ldr r1, data_0206E3AC
 	mov r2, #0
 	mov r3, #0x52
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E2FC:
 	cmp sb, #0
 	bne .L_0206E318
@@ -6823,7 +6823,7 @@ gpiAppendStringToBufferLen: @ 0x0206E2B4
 	ldr r1, data_0206E3AC
 	mov r2, #0
 	mov r3, #0x53
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E318:
 	cmp r8, #0
 	moveq r0, #0
@@ -6889,7 +6889,7 @@ gpiAppendCharToBuffer: @ 0x0206E3BC
 	ldr r1, data_0206E450
 	mov r2, #0
 	mov r3, #0x25
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E3E4:
 	ldr r6, [r4, #8]
 	ldr r5, [r4, #4]
@@ -7013,7 +7013,7 @@ gpiCallCallback: @ 0x0206E548
 	ldr r1, data_0206E734
 	mov r2, #0
 	mov r3, #0x6e
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E574:
 	ldr r0, [r7, #8]
 	cmp r0, #0
@@ -7022,7 +7022,7 @@ gpiCallCallback: @ 0x0206E548
 	ldr r1, data_0206E734
 	mov r2, #0
 	mov r3, #0x6f
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E594:
 	ldr r1, [r7, #8]
 	ldr r2, [r7, #4]
@@ -7210,7 +7210,7 @@ gpiCallErrorCallback: @ 0x0206E7E8
 	ldr r1, data_0206E8D0
 	mov r2, #0
 	mov r3, #0x23
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E81C:
 	cmp r7, #0
 	bne .L_0206E838
@@ -7218,7 +7218,7 @@ gpiCallErrorCallback: @ 0x0206E7E8
 	ldr r1, data_0206E8D0
 	mov r2, #0
 	mov r3, #0x24
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E838:
 	cmp r6, #1
 	beq .L_0206E85C
@@ -7228,7 +7228,7 @@ gpiCallErrorCallback: @ 0x0206E7E8
 	ldr r1, data_0206E8D0
 	mov r2, #0
 	mov r3, #0x25
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206E85C:
 	cmp r6, #1
 	moveq r0, #1
@@ -7497,7 +7497,7 @@ gpiCheckConnect: @ 0x0206EB68
 	ldr r1, data_0206EC14
 	ldr r3, data_0206EC18
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206EBF4:
 	mov r0, #2
 	str r0, [r4, #0x1d8]
@@ -7558,12 +7558,12 @@ func_0206EC1C: @ 0x0206EC1C
 	cmp r0, #0
 	beq .L_0206ECB0
 	add r0, sp, #0x4e
-	bl func_02026BC4
+	bl atol
 	str r0, [r5, #0x1a0]
 .L_0206ECB0:
 	ldr r1, data_0206F2B4
 	mov r0, r6
-	bl func_02024E88
+	bl strstr
 	cmp r0, #0
 	beq .L_0206ECF0
 	ldr r1, [r5, #0x418]
@@ -7603,7 +7603,7 @@ func_0206EC1C: @ 0x0206EC1C
 	ldr r1, data_0206F2B8
 	mov r0, r6
 	mov r2, #5
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	beq .L_0206ED84
 	ldr r2, data_0206F2BC
@@ -7663,7 +7663,7 @@ func_0206EC1C: @ 0x0206EC1C
 	ldr r1, data_0206F2C4
 	mov r0, r6
 	mov r2, #5
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	beq .L_0206EE64
 	ldr r2, data_0206F2BC
@@ -7698,7 +7698,7 @@ func_0206EC1C: @ 0x0206EC1C
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0206EEAC:
 	add r0, sp, #0x4e
-	bl func_02026BC4
+	bl atol
 	str r0, [r5, #0x19c]
 	ldr r1, data_0206F2D0
 	add r2, sp, #0x4e
@@ -7720,7 +7720,7 @@ func_0206EC1C: @ 0x0206EC1C
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0206EF00:
 	add r0, sp, #0x4e
-	bl func_02026BC4
+	bl atol
 	str r0, [r5, #0x1a0]
 	mov r0, r8
 	mov r1, r4
@@ -7735,7 +7735,7 @@ func_0206EC1C: @ 0x0206EC1C
 	ldr r1, data_0206F2D4
 	mov r0, r6
 	mov r2, #5
-	bl func_02024E18
+	bl strncmp
 	cmp r0, #0
 	beq .L_0206EF74
 	ldr r2, data_0206F2BC
@@ -7770,7 +7770,7 @@ func_0206EC1C: @ 0x0206EC1C
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0206EFBC:
 	add r0, sp, #0x4e
-	bl func_02026BC4
+	bl atol
 	str r0, [r5, #0x198]
 	ldr r1, data_0206F2C8
 	add r2, sp, #0x4e
@@ -7792,7 +7792,7 @@ func_0206EC1C: @ 0x0206EC1C
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0206F010:
 	add r0, sp, #0x4e
-	bl func_02026BC4
+	bl atol
 	str r0, [r5, #0x19c]
 	ldr r1, data_0206F2D0
 	add r2, sp, #0x4e
@@ -7814,7 +7814,7 @@ func_0206EC1C: @ 0x0206EC1C
 	pop {r4, r5, r6, r7, r8, pc}
 .L_0206F064:
 	add r0, sp, #0x4e
-	bl func_02026BC4
+	bl atol
 	str r0, [r5, #0x1a0]
 	ldr r1, data_0206F2DC
 	add r2, sp, #0x39
@@ -7848,7 +7848,7 @@ func_0206EC1C: @ 0x0206EC1C
 	add r0, r0, #0x4e
 	add r2, r5, #0x110
 	add r3, r5, #0x144
-	bl func_02023550
+	bl sprintf
 	add r0, sp, #0x200
 	add r0, r0, #0x4e
 .L_0206F0FC:
@@ -7861,7 +7861,7 @@ func_0206EC1C: @ 0x0206EC1C
 	ldr r3, data_0206F2F4
 	add r0, sp, #0x4e
 	str r2, [sp, #0xc]
-	bl func_02023550
+	bl sprintf
 	add r0, sp, #0x4e
 	bl strlen
 	mov r1, r0
@@ -7890,7 +7890,7 @@ func_0206EC1C: @ 0x0206EC1C
 	add r0, sp, #0x18
 	add r1, sp, #0x4e
 	mov r2, #0x20
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	beq .L_0206F1C8
 	ldr r2, data_0206F2FC
@@ -8280,7 +8280,7 @@ func_0206F5A0: @ 0x0206F5A0
 	add r0, r0, #0x35
 	add r2, r4, #0x110
 	add r3, r4, #0x144
-	bl func_02023550
+	bl sprintf
 	add r0, sp, #0x200
 	add r0, r0, #0x35
 .L_0206F63C:
@@ -8293,7 +8293,7 @@ func_0206F5A0: @ 0x0206F5A0
 	str r5, [sp, #8]
 	add r2, r5, #0xa1
 	str r2, [sp, #0xc]
-	bl func_02023550
+	bl sprintf
 	add r0, sp, #0x35
 	bl strlen
 	mov r1, r0
@@ -8871,7 +8871,7 @@ gpiStartConnect: @ 0x0206FBB0
 	pop {r4, r5, r6, pc}
 .L_0206FDF4:
 	ldr r0, data_0206FF18
-	bl func_020A87AC
+	bl SOC_GetHostByAddr
 	cmp r0, #0
 	bne .L_0206FE30
 	ldr r2, data_0206FF1C
@@ -8901,7 +8901,7 @@ gpiStartConnect: @ 0x0206FBB0
 	ldr r0, data_0206FF20
 	ldr r1, data_0206FF24
 	mov r3, #0x90
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0206FE70:
 	ldr r0, data_0206FF28
 	add r1, sp, #0
@@ -8988,7 +8988,7 @@ func_0206FF30: @ 0x0206FF30
 	ldr r5, data_0206FF9C
 	ldr r4, data_0206FFA0
 .L_0206FF58:
-	bl func_020236E0
+	bl rand
 	umull r1, r2, r0, r5
 	sub r1, r0, r2
 	add r2, r2, r1, lsr #1
@@ -9624,7 +9624,7 @@ func_020703A0: @ 0x020703A0
 	pop {r4, r5, r6, pc}
 .L_020707D4:
 	mov r0, r5
-	bl func_02026BC4
+	bl atol
 	mov r2, r0
 	ldr r1, data_02070B44
 	mov r0, r6
@@ -9635,7 +9635,7 @@ func_020703A0: @ 0x020703A0
 	pop {r4, r5, r6, pc}
 .L_020707FC:
 	mov r0, r5
-	bl func_02026BC4
+	bl atol
 	mov r2, r0
 	ldr r1, data_02070B48
 	mov r0, r6
@@ -9659,7 +9659,7 @@ func_020703A0: @ 0x020703A0
 	pop {r4, r5, r6, pc}
 .L_02070854:
 	mov r0, r5
-	bl func_02026BC4
+	bl atol
 	mov r2, r0
 	mov r0, r6
 	mov r1, #0x710
@@ -9683,7 +9683,7 @@ func_020703A0: @ 0x020703A0
 	pop {r4, r5, r6, pc}
 .L_020708AC:
 	mov r0, r5
-	bl func_02026BC4
+	bl atol
 	mov r2, r0
 	ldr r1, data_02070B54
 	mov r0, r6
@@ -9694,7 +9694,7 @@ func_020703A0: @ 0x020703A0
 	pop {r4, r5, r6, pc}
 .L_020708D4:
 	mov r0, r5
-	bl func_02026BC4
+	bl atol
 	mov r2, r0
 	ldr r1, data_02070B58
 	mov r0, r6
@@ -9705,7 +9705,7 @@ func_020703A0: @ 0x020703A0
 	pop {r4, r5, r6, pc}
 .L_020708FC:
 	mov r0, r5
-	bl func_02026BC4
+	bl atol
 	mov r2, r0
 	ldr r1, data_02070B5C
 	mov r0, r6

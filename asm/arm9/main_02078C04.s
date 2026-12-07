@@ -47,7 +47,7 @@ func_02078C6C: @ 0x02078C6C
 	ldr r1, data_02078D34
 	mov r0, r7
 	mov r2, #2
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	beq .L_02078CBC
 .L_02078C9C:
@@ -356,7 +356,7 @@ gti2EndReliableMessage: @ 0x020790B8
 	ldr r1, data_02079130
 	ldr r3, data_02079134
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_020790EC:
 	ldr r0, [r5, #0x60]
 	sub r1, r4, #1
@@ -681,7 +681,7 @@ func_020794D4: @ 0x020794D4
 	ldr r1, data_02079790
 	mov r0, r8
 	mov r2, #2
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	moveq r4, #1
 	beq .L_0207956C
@@ -788,7 +788,7 @@ func_020794D4: @ 0x020794D4
 	ldr r1, data_02079790
 	add r0, r8, #2
 	mov r2, #2
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	addeq r8, r8, #2
 	subeq r7, r7, #2
@@ -942,7 +942,7 @@ func_020798B0: @ 0x020798B0
 	ldr r1, data_02079958
 	mov r0, r5
 	mov r2, #4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	addne sp, sp, #4
 	movne r0, #1
@@ -2676,7 +2676,7 @@ gt2StringToAddress: @ 0x0207B048
 	b .L_0207B1A4
 .L_0207B078:
 	mov r1, #0x3a
-	bl func_02024E4C
+	bl strchr
 	movs r4, r0
 	moveq r4, #0
 	beq .L_0207B160
@@ -2691,7 +2691,7 @@ gt2StringToAddress: @ 0x0207B048
 	ldr r1, data_0207B1C4
 	mov r2, #0
 	mov r3, #0x81
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0207B0BC:
 	add r0, sp, #0
 	mov r1, r8
@@ -2729,7 +2729,7 @@ gt2StringToAddress: @ 0x0207B048
 	bne .L_0207B0F0
 .L_0207B130:
 	add r0, r4, #1
-	bl func_02026BC4
+	bl atol
 	cmp r0, #0
 	blt .L_0207B14C
 	ldr r1, data_0207B1CC
@@ -2752,7 +2752,7 @@ gt2StringToAddress: @ 0x0207B048
 	cmp r5, r0
 	bne .L_0207B1A4
 	mov r0, r8
-	bl func_020A87AC
+	bl SOC_GetHostByAddr
 	cmp r0, #0
 	addeq sp, sp, #0x104
 	moveq r0, #0
@@ -2803,21 +2803,21 @@ func_0207B1D0: @ 0x0207B1D0
 	beq .L_0207B238
 	add r0, sp, #0
 	ldm r0, {r0}
-	bl func_020A833C
+	bl SOC_InetNtoA
 	mov r2, r0
 	ldr r1, data_0207B28C
 	mov r0, r5
 	mov r3, r4
-	bl func_02023550
+	bl sprintf
 	b .L_0207B278
 .L_0207B238:
 	add r0, sp, #0
 	ldm r0, {r0}
-	bl func_020A833C
+	bl SOC_InetNtoA
 	mov r2, r0
 	ldr r1, data_0207B290
 	mov r0, r5
-	bl func_02023550
+	bl sprintf
 	b .L_0207B278
 .L_0207B258:
 	cmp r4, #0
@@ -2827,7 +2827,7 @@ func_0207B1D0: @ 0x0207B1D0
 	ldr r1, data_0207B294
 	mov r0, r5
 	mov r2, r4
-	bl func_02023550
+	bl sprintf
 .L_0207B278:
 	mov r0, r5
 	add sp, sp, #4
@@ -3535,7 +3535,7 @@ func_0207BBC0: @ 0x0207BBC0
 	cmp r0, r1
 	popne {r4, pc}
 	mov r0, r4
-	bl func_020A87AC
+	bl SOC_GetHostByAddr
 	cmp r0, #0
 	moveq r0, #0
 	ldrne r0, [r0, #0xc]
@@ -3693,7 +3693,7 @@ func_0207BD18: @ 0x0207BD18
 	strb r3, [sp, #0x16]
 	strb r2, [sp, #0x17]
 	strb r2, [sp, #0x18]
-	bl func_02024BBC
+	bl strcpy
 	ldr r0, data_0207BF54
 	bl strlen
 	ldrb r1, [r5, #0xe]
@@ -3866,7 +3866,7 @@ func_0207C060: @ 0x0207C060
 	sub sp, sp, #4
 	ldr r1, data_0207C088
 	mov r2, #6
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	moveq r0, #1
 	movne r0, #0
@@ -4049,13 +4049,13 @@ func_0207C25C: @ 0x0207C25C
 	mov r0, r7
 	mov r1, fp
 	mov r2, r8
-	bl func_02023550
+	bl sprintf
 	mov r0, r6
 	mov r1, r7
 	bl func_0207D4E0
 	add r0, r5, r8, lsl #2
 	ldm r0, {r0}
-	bl func_020A833C
+	bl SOC_InetNtoA
 	mov r1, r0
 	mov r0, r6
 	bl func_0207D4E0
@@ -4687,7 +4687,7 @@ func_0207CA34: @ 0x0207CA34
 	add r0, sp, #0xc
 	mov r2, fp
 	mov r3, r7
-	bl func_02023550
+	bl sprintf
 	mov r0, sb
 	add r1, sp, #0xc
 	bl func_0207D4E0
@@ -5015,7 +5015,7 @@ func_0207CF90: @ 0x0207CF90
 	ldr r1, data_0207D048
 	add r2, sp, #0
 	add r3, sp, #4
-	bl func_02024A48
+	bl sscanf
 	ldr r0, [sp]
 	ldr lr, [sp, #4]
 	lsr r2, r0, #0x18
@@ -5079,7 +5079,7 @@ func_0207D04C: @ 0x0207D04C
 	popne {r4, r5, r6, pc}
 	add r0, sp, #0
 	mov r1, r2
-	bl func_02024BBC
+	bl strcpy
 	add r0, r6, #0x44
 	bl strlen
 	mov r1, r0
@@ -5326,11 +5326,11 @@ func_0207D3A0: @ 0x0207D3A0
 	bne .L_0207D43C
 	ldr r1, data_0207D450
 	mov r0, r7
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	beq .L_0207D43C
 	mov r0, r7
-	bl func_020A87AC
+	bl SOC_GetHostByAddr
 	movs r4, r0
 	addeq sp, sp, #4
 	moveq r0, #0
@@ -5427,7 +5427,7 @@ func_0207D540: @ 0x0207D540
 	mov r4, r0
 	ldr r1, data_0207D570
 	add r0, sp, #0
-	bl func_02023550
+	bl sprintf
 	add r1, sp, #0
 	mov r0, r4
 	bl func_0207D4E0
@@ -5735,10 +5735,10 @@ func_0207D8D0: @ 0x0207D8D0
 	bl func_02023714
 	mov r1, r7
 	add r0, r5, #4
-	bl func_02024BBC
+	bl strcpy
 	ldr r1, [sp, #0x58]
 	add r0, r5, #0x44
-	bl func_02024BBC
+	bl strcpy
 	str r4, [r5, #0xc0]
 	mov r6, #0
 	str r6, [r5, #0xac]
@@ -5776,7 +5776,7 @@ func_0207D8D0: @ 0x0207D8D0
 	ldr r4, data_0207DA84
 	ldr r8, data_0207DA88
 .L_0207D9B0:
-	bl func_020236E0
+	bl rand
 	smull r1, r2, r4, r0
 	add r2, r0, r2
 	add r3, r5, r6
@@ -5815,7 +5815,7 @@ func_0207D8D0: @ 0x0207D8D0
 	ldr r1, data_0207DA94
 	add r0, sp, #0
 	mov r2, r7
-	bl func_02023550
+	bl sprintf
 .L_0207DA48:
 	cmp r4, #0
 	ldrne r0, data_0207DA90
@@ -6334,7 +6334,7 @@ func_0207E0E0: @ 0x0207E0E0
 	mov r5, r0
 	ldr r1, data_0207E184
 	mov r0, r7
-	bl func_02024E88
+	bl strstr
 	cmp r0, #0
 	movne r6, #1
 	moveq r6, #0
@@ -7041,7 +7041,7 @@ func_0207E874: @ 0x0207E874
 	add r0, sp, #0x16
 	mov r2, r5
 	mov r3, r7
-	bl func_02023550
+	bl sprintf
 	mov r0, fp
 	add r1, sp, #0x16
 	mov r2, sl
@@ -7162,7 +7162,7 @@ func_0207EB48: @ 0x0207EB48
 .L_0207EB70:
 	ldr r1, [r4, r5, lsl #2]
 	mov r0, r6
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	addeq sp, sp, #8
 	moveq r0, #0
@@ -7262,7 +7262,7 @@ func_0207EC6C: @ 0x0207EC6C
 	ldr r1, data_0207ECF8
 	mov r0, r5
 	mov r4, r2
-	bl func_02024D04
+	bl strcmp
 	cmp r0, #0
 	bne .L_0207EC9C
 	mov r0, r6
@@ -7295,7 +7295,7 @@ func_0207EC6C: @ 0x0207EC6C
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 .L_0207ECF0:
-	bl func_02026BC4
+	bl atol
 	pop {r4, r5, r6, pc}
 	.global data_0207ECF8
 data_0207ECF8: @ 0x0207ECF8
@@ -7316,7 +7316,7 @@ SBServerGetStringValueA: @ 0x0207ED00
 	ldr r1, data_0207ED64
 	mov r2, #0
 	mov r3, #0x97
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0207ED2C:
 	cmp r6, #0
 	addeq sp, sp, #8
@@ -7346,7 +7346,7 @@ func_0207ED68: @ 0x0207ED68
 	mov r5, r0
 	ldr r1, data_0207ED9C
 	add r0, sp, #0
-	bl func_02023550
+	bl sprintf
 	add r2, sp, #0
 	mov r0, r5
 	mov r1, r4
@@ -7673,7 +7673,7 @@ func_0207F0AC: @ 0x0207F0AC
 	ldr r1, data_0207F1D8
 	mov r2, r5
 	add r0, r0, r7
-	bl func_02023550
+	bl sprintf
 	add r7, r7, r0
 	ldrb r1, [r4]
 	mov r0, sl
@@ -8423,7 +8423,7 @@ func_0207F9A8: @ 0x0207F9A8
 	mov r0, sl
 	mov r1, fp
 	mov r2, r4
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_0207FB24:
 	ldr r2, [sb, #0x80]
 	cmp r2, #0
@@ -8433,7 +8433,7 @@ func_0207F9A8: @ 0x0207F9A8
 	beq .L_0207FB48
 	ldrh r1, [sp]
 	add r1, r0, r1
-	bl func_0202114C
+	bl memmove
 .L_0207FB48:
 	cmp r8, #0
 	bne .L_0207FB5C
@@ -9135,7 +9135,7 @@ ProcessMainListData: @ 0x0208014C
 	ldr r1, data_02080594
 	ldr r3, data_02080598
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 .L_02080548:
 	ldr r0, [r8, #0x7c]
 	cmp r0, #0
@@ -9146,7 +9146,7 @@ ProcessMainListData: @ 0x0208014C
 	beq .L_02080570
 	mov r1, r7
 	mov r2, r6
-	bl func_0202114C
+	bl memmove
 .L_02080570:
 	str r6, [r8, #0x80]
 	mov r0, #0
@@ -9222,7 +9222,7 @@ func_020805A4: @ 0x020805A4
 	ldr r1, data_020806D0
 	add r0, r5, #1
 	mov r2, #4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	addeq sp, sp, #0x10
 	mvneq r0, #0
@@ -9559,7 +9559,7 @@ AllKeysPresent: @ 0x02080A38
 	ldr r1, data_02080B40
 	ldr r3, data_02080B44
 	mov r2, #0
-	bl AssertionFailed
+	bl __msl_assertion_failed
 	add sp, sp, #4
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, sb, pc}

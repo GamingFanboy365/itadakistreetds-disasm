@@ -1,7 +1,7 @@
 	.thumb_set MTX_RotX33_, 0x02000F6D
 	.type MTX_RotX33_, %function
-	.set MemFill32, 0x0200A520
-	.type MemFill32, %function
+	.set MIi_CpuClear32, 0x0200A520
+	.type MIi_CpuClear32, %function
 	.set MIi_CpuCopy32, 0x0200A534
 	.type MIi_CpuCopy32, %function
 	.set MI_Copy36B, 0x0200A604
@@ -20,8 +20,8 @@
 	.type func_02032FE4, %function
 	.set func_02037C14, 0x02037C14
 	.type func_02037C14, %function
-	.set func_02038A74, 0x02038A74
-	.type func_02038A74, %function
+	.set Player_GetSquare, 0x02038A74
+	.type Player_GetSquare, %function
 	.set func_0203CBA0, 0x0203CBA0
 	.type func_0203CBA0, %function
 	.set func_0203CC64, 0x0203CC64
@@ -102,8 +102,8 @@
 	.type func_0205F4A0, %function
 	.set func_0205F4C8, 0x0205F4C8
 	.type func_0205F4C8, %function
-	.set func_0205FC68, 0x0205FC68
-	.type func_0205FC68, %function
+	.set NNS_G3dDraw, 0x0205FC68
+	.type NNS_G3dDraw, %function
 	.set func_02062810, 0x02062810
 	.type func_02062810, %function
 	.set func_020628E0, 0x020628E0

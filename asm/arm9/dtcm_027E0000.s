@@ -7,15 +7,15 @@
 	.word func_020062C4
 	.word func_020062C4
 	.word func_020062C4
-	.word func_020061D8
-	.word func_020061C8
-	.word func_020061B8
-	.word func_020061A8
+	.word OSi_IrqTimer0
+	.word OSi_IrqTimer1
+	.word OSi_IrqTimer2
+	.word OSi_IrqTimer3
 	.word func_020062C4
 	.word func_02006218
-	.word func_02006208
-	.word func_020061F8
-	.word func_020061E8
+	.word OSi_IrqDma1
+	.word OSi_IrqDma2
+	.word OSi_IrqDma3
 	.word func_020062C4
 	.word func_020062C4
 	.word func_020062C4

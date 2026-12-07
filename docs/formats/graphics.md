@@ -38,7 +38,7 @@ its other arguments. With `--dyn` it also lists sprite tiles whose path the
 code builds at run time. Those come from functions that load a `.knch` with a
 computed path to one constant engine and reference a string naming it:
 * a path prefix (`/Other_scene/score/v128_score_tro_big_`, then
-  `func_02024CD4` appends the rest),
+  `strcat` appends the rest),
 * a printf format, or
 * a table of path pointers.
 

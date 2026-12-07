@@ -5,8 +5,8 @@
 	.section .main, "ax"
 
 
-	arm_func_start func_02010008
-func_02010008: @ 0x02010008
+	arm_func_start PMi_PrependList
+PMi_PrependList: @ 0x02010008
 	cmp r0, #0
 	ldrne r2, [r0]
 	strne r2, [r1, #8]
@@ -19,12 +19,12 @@ func_0201001C: @ 0x0201001C
 	sub sp, sp, #4
 	ldr r1, data_02010054
 	add r2, sp, #0
-	bl func_02010058
+	bl PM_GetLEDPatternAsync
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {lr}
 	bxne lr
-	bl func_02010BEC
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -33,13 +33,13 @@ func_0201001C: @ 0x0201001C
 data_02010054: @ 0x02010054
 	.word func_02010BE4
 
-	arm_func_start func_02010058
-func_02010058: @ 0x02010058
+	arm_func_start PM_GetLEDPatternAsync
+PM_GetLEDPatternAsync: @ 0x02010058
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02010C2C
+	bl PMi_Lock
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r4, r5, r6, lr}
@@ -49,7 +49,7 @@ func_02010058: @ 0x02010058
 	str r5, [r1, #4]
 	str r4, [r1, #8]
 	str r6, [r1, #0xc]
-	bl func_020104A4
+	bl PMi_SendPxiData
 	mov r0, #0
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -66,12 +66,12 @@ func_020100A8: @ 0x020100A8
 	sub sp, sp, #4
 	ldr r1, data_020100E0
 	add r2, sp, #0
-	bl func_020100E4
+	bl PMi_SendLEDPatternCommandAsync
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {lr}
 	bxne lr
-	bl func_02010BEC
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -80,13 +80,13 @@ func_020100A8: @ 0x020100A8
 data_020100E0: @ 0x020100E0
 	.word func_02010BE4
 
-	arm_func_start func_020100E4
-func_020100E4: @ 0x020100E4
+	arm_func_start PMi_SendLEDPatternCommandAsync
+PMi_SendLEDPatternCommandAsync: @ 0x020100E4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_02010C2C
+	bl PMi_Lock
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r4, r5, r6, lr}
@@ -97,7 +97,7 @@ func_020100E4: @ 0x020100E4
 	orr r0, r2, r0
 	str r5, [r1, #4]
 	str r4, [r1, #8]
-	bl func_020104A4
+	bl PMi_SendPxiData
 	mov r0, #0
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -120,8 +120,8 @@ PM_GetLCDPower: @ 0x02010138
 data_02010150: @ 0x02010150
 	.word 0x04000304
 
-	arm_func_start func_02010154
-func_02010154: @ 0x02010154
+	arm_func_start PM_SetLCDPower
+PM_SetLCDPower: @ 0x02010154
 	ldr ip, data_02010170
 	mov r1, #0
 	cmp r0, #1
@@ -131,10 +131,10 @@ func_02010154: @ 0x02010154
 	bx ip
 	.global data_02010170
 data_02010170: @ 0x02010170
-	.word Pm_SetLcdPowerCore
+	.word PMi_SetLCDPower
 
-	arm_func_start Pm_SetLcdPowerCore
-Pm_SetLcdPowerCore: @ 0x02010174
+	arm_func_start PMi_SetLCDPower
+PMi_SetLCDPower: @ 0x02010174
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -165,7 +165,7 @@ Pm_SetLcdPowerCore: @ 0x02010174
 	mov r0, r1
 	mov r1, #0
 	mov r2, r1
-	bl func_02010798
+	bl PMi_SetLEDAsync
 .L_020101E8:
 	ldr r1, data_02010260
 	ldrh r0, [r1]
@@ -192,7 +192,7 @@ Pm_SetLcdPowerCore: @ 0x02010174
 	mov r0, r1
 	mov r1, #0
 	mov r2, r1
-	bl func_02010798
+	bl PMi_SetLEDAsync
 .L_02010248:
 	mov r0, #1
 	add sp, sp, #4
@@ -208,8 +208,8 @@ data_0201025C: @ 0x0201025C
 data_02010260: @ 0x02010260
 	.word 0x04000304
 
-	arm_func_start func_02010264
-func_02010264: @ 0x02010264
+	arm_func_start PM_GoSleepMode
+PM_GoSleepMode: @ 0x02010264
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	ldr r3, data_02010480
@@ -218,7 +218,7 @@ func_02010264: @ 0x02010264
 	mov sb, r1
 	mov fp, r2
 	mov r8, #0
-	bl func_0200FF44
+	bl PMi_ExecuteList
 	ldr r1, data_02010484
 	mov r0, r8
 	ldrh r4, [r1]
@@ -229,7 +229,7 @@ func_02010264: @ 0x02010264
 	bl OS_DisableIrqMask
 	str r0, [sp, #4]
 	mov r0, #0x40000
-	bl OS_ResetRequestIrqMask
+	bl OS_SetIrqMask
 	ldr r0, [sp]
 	bl OS_RestoreInterrupts
 	ldr r2, data_02010484
@@ -257,7 +257,7 @@ func_02010264: @ 0x02010264
 	str r0, [sp, #8]
 	add r0, sp, #0xc
 	add r1, sp, #0x10
-	bl func_020104D4
+	bl PM_GetBackLight
 	mov r0, #2
 	mov r1, #0
 	bl func_02010690
@@ -305,12 +305,12 @@ func_02010264: @ 0x02010264
 .L_020103C0:
 	mov r0, r5
 	mov r1, sb
-	bl func_02010928
+	bl PMi_SendSleepStart
 	cmp r0, #0
 	bne .L_020103C0
-	bl func_02009D60
+	bl OS_Halt
 	ldr r0, data_02010498
-	bl func_02009984
+	bl OS_SpinWait
 	ands r0, sl, #8
 	beq .L_020103F8
 	ldr r0, data_0201049C
@@ -327,7 +327,7 @@ func_02010264: @ 0x02010264
 	mov r1, r0
 	mov r2, r0
 	mov r3, #0
-	bl Pm_SetLcdPowerCore
+	bl PMi_SetLCDPower
 	b .L_0201042C
 .L_02010424:
 	mov r0, #1
@@ -340,7 +340,7 @@ func_02010264: @ 0x02010264
 .L_0201043C:
 	bl OS_DisableInterrupts
 	ldr r0, [sp, #4]
-	bl OS_ResetRequestIrqMask
+	bl OS_SetIrqMask
 	ldr r0, [sp]
 	bl OS_RestoreInterrupts
 	ldr r1, data_02010484
@@ -348,11 +348,11 @@ func_02010264: @ 0x02010264
 	ldrh r0, [r1]
 	strh r4, [r1]
 	beq .L_02010468
-	bl func_020105A4
+	bl PM_ForceToPowerOff
 .L_02010468:
 	ldr r0, data_020104A0
 	ldr r0, [r0]
-	bl func_0200FF44
+	bl PMi_ExecuteList
 	add sp, sp, #0x1c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
@@ -384,8 +384,8 @@ data_0201049C: @ 0x0201049C
 data_020104A0: @ 0x020104A0
 	.word 0x020D0504
 
-	arm_func_start func_020104A4
-func_020104A4: @ 0x020104A4
+	arm_func_start PMi_SendPxiData
+PMi_SendPxiData: @ 0x020104A4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, #8
@@ -394,14 +394,14 @@ func_020104A4: @ 0x020104A4
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_020104B4
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_020104D4
-func_020104D4: @ 0x020104D4
+	arm_func_start PM_GetBackLight
+PM_GetBackLight: @ 0x020104D4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r1
@@ -459,18 +459,18 @@ func_0201054C: @ 0x0201054C
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020105A4
-func_020105A4: @ 0x020105A4
+	arm_func_start PM_ForceToPowerOff
+PM_ForceToPowerOff: @ 0x020105A4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_020105DC
 	add r1, sp, #0
-	bl func_020105E0
+	bl PM_ForceToPowerOffAsync
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {lr}
 	bxne lr
-	bl func_02010BEC
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -479,20 +479,20 @@ func_020105A4: @ 0x020105A4
 data_020105DC: @ 0x020105DC
 	.word func_02010BE4
 
-	arm_func_start func_020105E0
-func_020105E0: @ 0x020105E0
+	arm_func_start PM_ForceToPowerOffAsync
+PM_ForceToPowerOffAsync: @ 0x020105E0
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0xc
 	mov r7, r0
 	ldr r0, data_0201068C
 	mov r6, r1
-	bl func_02009984
+	bl OS_SpinWait
 	bl PM_GetLCDPower
 	cmp r0, #1
 	beq .L_02010670
 	add r0, sp, #0
 	add r1, sp, #4
-	bl func_020104D4
+	bl PM_GetBackLight
 	ldr r0, [sp]
 	cmp r0, #0
 	beq .L_02010628
@@ -508,23 +508,23 @@ func_020105E0: @ 0x020105E0
 	bl func_02010690
 .L_02010640:
 	mov r0, #1
-	bl func_02010154
+	bl PM_SetLCDPower
 	cmp r0, #0
 	bne .L_02010670
 	ldr r5, data_0201068C
 	mov r4, #1
 .L_02010658:
 	mov r0, r5
-	bl func_02009984
+	bl OS_SpinWait
 	mov r0, r4
-	bl func_02010154
+	bl PM_SetLCDPower
 	cmp r0, #0
 	beq .L_02010658
 .L_02010670:
 	mov r1, r7
 	mov r2, r6
 	mov r0, #0xe
-	bl func_020108B4
+	bl PM_SendUtilityCommandAsync
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -538,12 +538,12 @@ func_02010690: @ 0x02010690
 	sub sp, sp, #4
 	ldr r2, data_020106C8
 	add r3, sp, #0
-	bl func_020106CC
+	bl PM_SetBackLightAsync
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {lr}
 	bxne lr
-	bl func_02010BEC
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -552,8 +552,8 @@ func_02010690: @ 0x02010690
 data_020106C8: @ 0x020106C8
 	.word func_02010BE4
 
-	arm_func_start func_020106CC
-func_020106CC: @ 0x020106CC
+	arm_func_start PM_SetBackLightAsync
+PM_SetBackLightAsync: @ 0x020106CC
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
@@ -588,7 +588,7 @@ func_020106CC: @ 0x020106CC
 	mov r1, r2
 	mov r0, ip
 	mov r2, r3
-	bl func_020108B4
+	bl PM_SendUtilityCommandAsync
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -602,12 +602,12 @@ func_0201075C: @ 0x0201075C
 	sub sp, sp, #4
 	ldr r1, data_02010794
 	add r2, sp, #0
-	bl func_02010798
+	bl PMi_SetLEDAsync
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {lr}
 	bxne lr
-	bl func_02010BEC
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -616,8 +616,8 @@ func_0201075C: @ 0x0201075C
 data_02010794: @ 0x02010794
 	.word func_02010BE4
 
-	arm_func_start func_02010798
-func_02010798: @ 0x02010798
+	arm_func_start PMi_SetLEDAsync
+PMi_SetLEDAsync: @ 0x02010798
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #1
@@ -644,7 +644,7 @@ func_02010798: @ 0x02010798
 	ldreq r0, data_020107FC
 	ldmeq sp!, {lr}
 	bxeq lr
-	bl func_020108B4
+	bl PM_SendUtilityCommandAsync
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -658,12 +658,12 @@ func_02010800: @ 0x02010800
 	sub sp, sp, #4
 	ldr r2, data_02010838
 	add r3, sp, #0
-	bl func_0201083C
+	bl PMi_ReadRegisterAsync
 	cmp r0, #0
 	addne sp, sp, #4
 	ldmne sp!, {lr}
 	bxne lr
-	bl func_02010BEC
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -672,14 +672,14 @@ func_02010800: @ 0x02010800
 data_02010838: @ 0x02010838
 	.word func_02010BE4
 
-	arm_func_start func_0201083C
-func_0201083C: @ 0x0201083C
+	arm_func_start PMi_ReadRegisterAsync
+PMi_ReadRegisterAsync: @ 0x0201083C
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02010C2C
+	bl PMi_Lock
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r4, r5, r6, r7, r8, lr}
@@ -696,7 +696,7 @@ func_0201083C: @ 0x0201083C
 	str r5, [r1, #4]
 	str r4, [r1, #8]
 	str r6, [r3, r7, lsl #3]
-	bl func_020104A4
+	bl PMi_SendPxiData
 	mov r0, r8
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -713,13 +713,13 @@ data_020108AC: @ 0x020108AC
 data_020108B0: @ 0x020108B0
 	.word 0x020D0534
 
-	arm_func_start func_020108B4
-func_020108B4: @ 0x020108B4
+	arm_func_start PM_SendUtilityCommandAsync
+PM_SendUtilityCommandAsync: @ 0x020108B4
 	push {r4, r5, r6, lr}
 	mov r4, r0
 	mov r6, r1
 	mov r5, r2
-	bl func_02010C2C
+	bl PMi_Lock
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r4, r5, r6, lr}
@@ -731,12 +731,12 @@ func_020108B4: @ 0x020108B4
 	orr r0, r2, r0
 	str r6, [r1, #4]
 	str r5, [r1, #8]
-	bl func_020104A4
+	bl PMi_SendPxiData
 	ldr r0, data_02010920
 	ldr r1, data_02010924
 	and r0, r4, r0
 	orr r0, r0, r1
-	bl func_020104A4
+	bl PMi_SendPxiData
 	mov r0, #0
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -753,13 +753,13 @@ data_02010920: @ 0x02010920
 data_02010924: @ 0x02010924
 	.word 0x01010000
 
-	arm_func_start func_02010928
-func_02010928: @ 0x02010928
+	arm_func_start PMi_SendSleepStart
+PMi_SendSleepStart: @ 0x02010928
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
 	mov r4, r1
-	bl func_02010C2C
+	bl PMi_Lock
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #1
@@ -769,7 +769,7 @@ func_02010928: @ 0x02010928
 	mov r2, #0
 	ldr r0, data_020109CC
 	str r2, [r1]
-	bl func_020104A4
+	bl PMi_SendPxiData
 	ldr r1, data_020109C8
 .L_02010968:
 	ldr r0, [r1]
@@ -782,16 +782,16 @@ func_02010928: @ 0x02010928
 	mov r3, r0
 	mov r1, #2
 	str r0, [ip]
-	bl Pm_SetLcdPowerCore
+	bl PMi_SetLCDPower
 	ldr r0, data_020109D4
 	and r1, r5, #0xff
 	orr r0, r1, r0
-	bl func_020104A4
+	bl PMi_SendPxiData
 	ldr r0, data_020109D8
 	ldr r1, data_020109DC
 	and r0, r4, r0
 	orr r0, r0, r1
-	bl func_020104A4
+	bl PMi_SendPxiData
 	mov r0, #0
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -815,14 +815,14 @@ data_020109D8: @ 0x020109D8
 data_020109DC: @ 0x020109DC
 	.word 0x01010000
 
-	arm_func_start func_020109E0
-func_020109E0: @ 0x020109E0
+	arm_func_start PMi_CommonCallback
+PMi_CommonCallback: @ 0x020109E0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r2, #0
 	beq .L_02010A04
 	mov r0, #2
-	bl func_02010B90
+	bl PMi_CallCallbackAndUnlock
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -870,7 +870,7 @@ func_020109E0: @ 0x020109E0
 	strne r0, [r1]
 	mov r0, #0
 .L_02010AA8:
-	bl func_02010B90
+	bl PMi_CallCallbackAndUnlock
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -890,8 +890,8 @@ data_02010AC4: @ 0x02010AC4
 data_02010AC8: @ 0x02010AC8
 	.word 0x020D0508
 
-	arm_func_start func_02010ACC
-func_02010ACC: @ 0x02010ACC
+	arm_func_start PM_Init
+PM_Init: @ 0x02010ACC
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r1, data_02010B74
@@ -906,18 +906,18 @@ func_02010ACC: @ 0x02010ACC
 	strh r3, [r1]
 	str r2, [r0]
 	str r2, [r0, #4]
-	bl func_0200BA70
+	bl PXI_Init
 	mov r5, #8
 	mov r4, #1
 .L_02010B10:
 	mov r0, r5
 	mov r1, r4
-	bl func_0200BBC8
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L_02010B10
 	ldr r1, data_02010B7C
 	mov r0, #8
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	mov r3, #0
 	ldr r0, data_02010B80
 	mov r2, r3
@@ -944,7 +944,7 @@ data_02010B78: @ 0x02010B78
 	.word 0x020D0508
 	.global data_02010B7C
 data_02010B7C: @ 0x02010B7C
-	.word func_020109E0
+	.word PMi_CommonCallback
 	.global data_02010B80
 data_02010B80: @ 0x02010B80
 	.word 0x020D0530
@@ -958,8 +958,8 @@ data_02010B88: @ 0x02010B88
 data_02010B8C: @ 0x02010B8C
 	.word 0x020D0500
 
-	arm_func_start func_02010B90
-func_02010B90: @ 0x02010B90
+	arm_func_start PMi_CallCallbackAndUnlock
+PMi_CallCallbackAndUnlock: @ 0x02010B90
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, data_02010BE0
@@ -989,8 +989,8 @@ func_02010BE4: @ 0x02010BE4
 	str r0, [r1]
 	bx lr
 
-	arm_func_start func_02010BEC
-func_02010BEC: @ 0x02010BEC
+	arm_func_start PMi_WaitBusy
+PMi_WaitBusy: @ 0x02010BEC
 	push {r4, lr}
 	ldr r4, data_02010C28
 	ldr r0, [r4]
@@ -998,10 +998,10 @@ func_02010BEC: @ 0x02010BEC
 	popeq {r4, lr}
 	bxeq lr
 .L_02010C04:
-	bl func_0200996C
+	bl OS_GetCpsrIrq
 	cmp r0, #0x80
 	bne .L_02010C14
-	bl Ipc_FifoRecvIrqHandler
+	bl PXIi_HandlerRecvFifoNotEmpty
 .L_02010C14:
 	ldr r0, [r4]
 	cmp r0, #0
@@ -1012,8 +1012,8 @@ func_02010BEC: @ 0x02010BEC
 data_02010C28: @ 0x02010C28
 	.word 0x020D0508
 
-	arm_func_start func_02010C2C
-func_02010C2C: @ 0x02010C2C
+	arm_func_start PMi_Lock
+PMi_Lock: @ 0x02010C2C
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl OS_DisableInterrupts
@@ -1053,18 +1053,18 @@ func_02010C7C: @ 0x02010C7C
 	str r1, [r0, #0x20]
 	str r1, [r0, #0xc]
 	str r1, [r0, #0x10]
-	bl func_0200BA70
+	bl PXI_Init
 	mov r5, #5
 	mov r4, #1
 .L_02010CBC:
 	mov r0, r5
 	mov r1, r4
-	bl func_0200BBC8
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L_02010CBC
 	ldr r1, data_02010CE4
 	mov r0, #5
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	pop {r3, r4, r5, pc}
 	.global data_02010CE0
 data_02010CE0: @ 0x02010CE0
@@ -1098,7 +1098,7 @@ func_02010CE8: @ 0x02010CE8
 	str r6, [r0, #0xc]
 	str r5, [r0, #8]
 	str r4, [r0, #0x14]
-	bl func_020114E8
+	bl RTCi_ReadRawDateAsync
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #3
@@ -1155,7 +1155,7 @@ func_02010D90: @ 0x02010D90
 	str r6, [r0, #0xc]
 	str r5, [r0, #8]
 	str r4, [r0, #0x14]
-	bl func_020114F8
+	bl RTCi_ReadRawTimeAsync
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #3
@@ -1214,7 +1214,7 @@ func_02010E3C: @ 0x02010E3C
 	str r6, [r0, #0x10]
 	str r5, [r0, #8]
 	str r4, [r0, #0x14]
-	bl func_020114D8
+	bl RTCi_ReadRawDateTimeAsync
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, #3
@@ -1500,7 +1500,7 @@ func_02010EF0: @ 0x02010EF0
 	bic r0, r0, #0xf
 	orr r0, r0, #4
 	strh r0, [r2]
-	bl func_02011508
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne .L_020113E8
 	ldr r0, data_02011430
@@ -1517,7 +1517,7 @@ func_02010EF0: @ 0x02010EF0
 	ldrh r0, [r2]
 	bic r0, r0, #0xf
 	strh r0, [r2]
-	bl func_02011508
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne .L_020113E8
 	ldr r0, data_02011430
@@ -1546,7 +1546,7 @@ func_02010EF0: @ 0x02010EF0
 	ldrh r0, [r2]
 	orr r0, r0, #0x40
 	strh r0, [r2]
-	bl func_02011508
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne .L_020113E8
 	ldr r0, data_02011430
@@ -1563,7 +1563,7 @@ func_02010EF0: @ 0x02010EF0
 	ldrh r0, [r2]
 	bic r0, r0, #0x40
 	strh r0, [r2]
-	bl func_02011508
+	bl RTCi_WriteRawStatus2Async
 	cmp r0, #0
 	bne .L_020113E8
 	ldr r0, data_02011430
@@ -1695,8 +1695,8 @@ func_020114C0: @ 0x020114C0
 data_020114D4: @ 0x020114D4
 	.word 0x020D055C
 
-	arm_func_start func_020114D8
-func_020114D8: @ 0x020114D8
+	arm_func_start RTCi_ReadRawDateTimeAsync
+RTCi_ReadRawDateTimeAsync: @ 0x020114D8
 	ldr ip, data_020114E4
 	mov r0, #0x10
 	bx ip
@@ -1704,8 +1704,8 @@ func_020114D8: @ 0x020114D8
 data_020114E4: @ 0x020114E4
 	.word func_02011518
 
-	arm_func_start func_020114E8
-func_020114E8: @ 0x020114E8
+	arm_func_start RTCi_ReadRawDateAsync
+RTCi_ReadRawDateAsync: @ 0x020114E8
 	ldr ip, data_020114F4
 	mov r0, #0x11
 	bx ip
@@ -1713,8 +1713,8 @@ func_020114E8: @ 0x020114E8
 data_020114F4: @ 0x020114F4
 	.word func_02011518
 
-	arm_func_start func_020114F8
-func_020114F8: @ 0x020114F8
+	arm_func_start RTCi_ReadRawTimeAsync
+RTCi_ReadRawTimeAsync: @ 0x020114F8
 	ldr ip, data_02011504
 	mov r0, #0x12
 	bx ip
@@ -1722,8 +1722,8 @@ func_020114F8: @ 0x020114F8
 data_02011504: @ 0x02011504
 	.word func_02011518
 
-	arm_func_start func_02011508
-func_02011508: @ 0x02011508
+	arm_func_start RTCi_WriteRawStatus2Async
+RTCi_WriteRawStatus2Async: @ 0x02011508
 	ldr ip, data_02011514
 	mov r0, #0x27
 	bx ip
@@ -1738,7 +1738,7 @@ func_02011518: @ 0x02011518
 	and r1, r0, #0x7f00
 	mov r0, #5
 	mov r2, #0
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	movge r0, #1
 	movlt r0, #0
@@ -1894,7 +1894,7 @@ func_0201170C: @ 0x0201170C
 	mov r5, r0
 	ldr r1, [r4, #0x108]
 	add r0, r4, #0x44
-	bl func_02007570
+	bl OS_SetThreadPriority
 	ldr r1, [r4, #0x114]
 	add r0, r4, #0x44
 	orr r1, r1, #8
@@ -1981,7 +1981,7 @@ func_020117CC: @ 0x020117CC
 	add r0, r4, #0x10
 	str r2, [r4, #8]
 	str r1, [r4, #0x18]
-	bl func_020077DC
+	bl OS_WakeupThread
 .L_0201183C:
 	ldr r1, [r4]
 	mov r2, #0
@@ -2036,12 +2036,12 @@ func_02011858: @ 0x02011858
 	ldr r3, data_02011954
 	add r0, r4, #0x44
 	str ip, [sp, #4]
-	bl func_02007BD4
+	bl OS_CreateThread
 	add r0, r4, #0x44
 	bl OS_WakeupThreadDirect
 	ldr r1, data_02011958
 	mov r0, #0xb
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_02011948
 	ldrh r0, [r0]
 	cmp r0, #2
@@ -2162,7 +2162,7 @@ func_02011A10: @ 0x02011A10
 	mov r1, r7
 	add r0, r5, #0x44
 	str r7, [r5, #0x108]
-	bl func_02007570
+	bl OS_SetThreadPriority
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, r6
@@ -2466,7 +2466,7 @@ func_02011D28: @ 0x02011D28
 	mov r0, r6
 	mov r1, r8
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	ldr r0, [sb]
 	str r6, [r0, #0xc]
 	ldr r1, [sb, #0x20]
@@ -2523,7 +2523,7 @@ func_02011D28: @ 0x02011D28
 	bic r0, r1, #0x4c
 	str r0, [sb, #0x114]
 	add r0, sb, #0x10c
-	bl func_020077DC
+	bl OS_WakeupThread
 	ldr r0, [sb, #0x114]
 	tst r0, #0x10
 	beq .L_02011EE0
@@ -2695,7 +2695,7 @@ func_02012010: @ 0x02012010
 	add r0, r4, #0x10c
 	bic r1, r1, #0x4c
 	str r1, [r4, #0x114]
-	bl func_020077DC
+	bl OS_WakeupThread
 	ldr r0, [r4, #0x114]
 	tst r0, #0x10
 	beq .L_0201210C
@@ -2869,7 +2869,7 @@ func_020122A0: @ 0x020122A0
 	mov r0, #0x80000
 	bl OS_DisableIrqMask
 	mov r0, #0x80000
-	bl OS_SetIrqMask
+	bl OS_ResetRequestIrqMask
 	ldr r4, data_0201236C
 	bl func_020125BC
 	bl func_02012B10
@@ -2884,7 +2884,7 @@ func_020122A0: @ 0x020122A0
 	bic r0, r1, #0x4c
 	str r0, [r4, #0x114]
 	add r0, r4, #0x10c
-	bl func_020077DC
+	bl OS_WakeupThread
 	ldr r0, [r4, #0x114]
 	tst r0, #0x10
 	beq .L_02012348
@@ -2985,12 +2985,12 @@ func_02012370: @ 0x02012370
 	mov r0, r8
 	mov r1, r4
 	bl DC_InvalidateRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	ldr r1, data_020124D0
 	mov r0, #0x80000
 	bl OS_SetIrqFunction
 	mov r0, #0x80000
-	bl OS_SetIrqMask
+	bl OS_ResetRequestIrqMask
 	mov r0, #0x80000
 	bl OS_EnableIrqMask
 	mov r0, r6
@@ -3147,7 +3147,7 @@ func_02012618: @ 0x02012618
 	bic r0, r1, #0x4c
 	str r0, [r4, #0x114]
 	add r0, r4, #0x10c
-	bl func_020077DC
+	bl OS_WakeupThread
 	ldr r0, [r4, #0x114]
 	tst r0, #0x10
 	beq .L_0201268C
@@ -3358,7 +3358,7 @@ func_020128B0: @ 0x020128B0
 	orr r2, r1, #2
 	mov r1, #1
 	str r2, [sl, #0x114]
-	bl func_0200BBC8
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	bne .L_02012914
 	mov r6, #0x64
@@ -3366,10 +3366,10 @@ func_020128B0: @ 0x020128B0
 	mov r4, #1
 .L_020128F8:
 	mov r0, r6
-	bl func_02009984
+	bl OS_SpinWait
 	mov r0, r5
 	mov r1, r4
-	bl func_0200BBC8
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L_020128F8
 .L_02012914:
@@ -3381,7 +3381,7 @@ func_020128B0: @ 0x020128B0
 	ldr r0, [sl]
 	mov r1, #0x60
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	mov r7, #0xb
 	mov r6, #1
 	mov r5, r7
@@ -3396,7 +3396,7 @@ func_020128B0: @ 0x020128B0
 	mov r0, r7
 	mov r1, sb
 	mov r2, r6
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L_02012958
 	cmp sb, #0
@@ -3406,7 +3406,7 @@ func_020128B0: @ 0x020128B0
 	mov r0, r5
 	mov r1, r8
 	mov r2, r4
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L_0201297C
 .L_02012994:
@@ -3445,10 +3445,10 @@ func_020128B0: @ 0x020128B0
 	arm_func_start func_02012A04
 func_02012A04: @ 0x02012A04
 	push {r3, lr}
-	bl func_0200BA70
+	bl PXI_Init
 	ldr r1, data_02012A28
 	mov r0, #0xe
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_02012A2C
 	mov r1, #0
 	str r1, [r0, #4]
@@ -3515,14 +3515,14 @@ func_02012AA4: @ 0x02012AA4
 	and r0, r0, #0x8000
 	asrs r0, r0, #0xf
 	beq .L_02012AEC
-	bl func_020105A4
+	bl PM_ForceToPowerOff
 	cmp r0, #4
 	bne .L_02012AE4
 	ldr r4, data_02012B0C
 .L_02012AD0:
 	mov r0, r4
-	bl func_02009984
-	bl func_020105A4
+	bl OS_SpinWait
+	bl PM_ForceToPowerOff
 	cmp r0, #4
 	beq .L_02012AD0
 .L_02012AE4:
@@ -3581,7 +3581,7 @@ func_02012B70: @ 0x02012B70
 	mov r1, r7
 	mov r0, #0xe
 	mov r2, #0
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
 	mov r5, #0xe
@@ -3592,7 +3592,7 @@ func_02012B70: @ 0x02012B70
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L_02012B9C
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3647,10 +3647,10 @@ func_02012BEC: @ 0x02012BEC
 	mov r0, #6
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 .L_02012C5C:
-	bl func_0200BA70
+	bl PXI_Init
 	mov r0, #0xa
 	mov r1, #1
-	bl func_0200BBC8
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	bne .L_02012C84
 	mov r0, r5
@@ -3725,14 +3725,14 @@ func_02012BEC: @ 0x02012BEC
 	mov r0, r8
 	mov r2, r7
 	add r1, sl, r6, lsl #8
-	bl func_0200841C
+	bl OS_SendMessage
 	add r6, r6, #1
 .L_02012D8C:
 	cmp r6, #0xa
 	blt .L_02012D64
 	ldr r1, data_02012DCC
 	mov r0, #0xa
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	ldr r1, data_02012DBC
 	mov r2, #1
 	mov r0, r5
@@ -3761,7 +3761,7 @@ func_02012DD0: @ 0x02012DD0
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	beq .L_02012DF8
 	mov r0, r4
@@ -3777,7 +3777,7 @@ func_02012DD0: @ 0x02012DD0
 	bl func_02013480
 	mov r0, #0xa
 	mov r1, #0
-	bl func_0200BB7C
+	bl PXI_SetFifoRecvCallback
 	ldr r1, data_02012E3C
 	mov r2, #0
 	str r2, [r1, #4]
@@ -3807,7 +3807,7 @@ func_02012E58: @ 0x02012E58
 	ldr r0, data_02012EAC
 	add r1, sp, #0
 	mov r2, #0
-	bl func_02008370
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, pc}
@@ -3821,7 +3821,7 @@ func_02012E58: @ 0x02012E58
 	popne {r3, pc}
 	ldr r0, data_02012EAC
 	mov r2, #1
-	bl func_020082BC
+	bl OS_JamMessage
 	mov r0, #0
 	pop {r3, pc}
 	.global data_02012EAC
@@ -3862,12 +3862,12 @@ func_02012EB0: @ 0x02012EB0
 	mov r1, r4
 	mov r0, #0xa
 	mov r2, #0
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	mov r5, r0
 	ldr r0, data_02012F58
 	mov r1, r4
 	mov r2, #1
-	bl func_0200841C
+	bl OS_SendMessage
 	cmp r5, #0
 	movlt r0, #8
 	movge r0, #2
@@ -3897,12 +3897,12 @@ func_02012F5C: @ 0x02012F5C
 	mov r1, r5
 	mov r0, #0xa
 	mov r2, #0
-	bl Ipc_SendFifoWord
+	bl PXI_SendWordByFifo
 	mov r4, r0
 	ldr r0, data_02012FC8
 	mov r1, r5
 	mov r2, #1
-	bl func_0200841C
+	bl OS_SendMessage
 	cmp r4, #0
 	movlt r0, #8
 	movge r0, #2
@@ -3920,8 +3920,8 @@ func_02012FCC: @ 0x02012FCC
 data_02012FD8: @ 0x02012FD8
 	.word 0x020D0E80
 
-	arm_func_start func_02012FDC
-func_02012FDC: @ 0x02012FDC
+	arm_func_start WMi_CheckInitialized
+WMi_CheckInitialized: @ 0x02012FDC
 	ldr r0, data_02012FF4
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -3935,7 +3935,7 @@ data_02012FF4: @ 0x02012FF4
 	arm_func_start func_02012FF8
 func_02012FF8: @ 0x02012FF8
 	push {r3, lr}
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	popne {r3, pc}
 	ldr r0, data_0201303C
@@ -3959,7 +3959,7 @@ data_0201303C: @ 0x0201303C
 func_02013040: @ 0x02013040
 	push {r0, r1, r2, r3}
 	push {r3, lr}
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	popne {r3, lr}
 	addne sp, sp, #0x10
@@ -4277,7 +4277,7 @@ data_02013498: @ 0x02013498
 	arm_func_start func_0201349C
 func_0201349C: @ 0x0201349C
 	push {r3, lr}
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	movne r0, #0
 	ldreq r0, data_020134BC
@@ -4352,7 +4352,7 @@ func_02013568: @ 0x02013568
 	mov r6, r0
 	bl OS_DisableInterrupts
 	mov r5, r0
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	movs r4, r0
 	beq .L_02013594
 	mov r0, r5
@@ -4394,11 +4394,11 @@ func_020135AC: @ 0x020135AC
 	strh r1, [sp, #0x1a]
 	str r4, [sp, #0x1c]
 	strh r3, [sp, #0x12]
-	bl func_02009B90
+	bl OS_GetMacAddress
 .L_02013614:
 	bl OS_DisableInterrupts
 	mov r8, r0
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	movs r7, r0
 	beq .L_0201363C
 	mov r0, r8
@@ -4435,7 +4435,7 @@ func_02013684: @ 0x02013684
 	mov r5, r0
 	bl func_02012FCC
 	mov r4, r0
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	popne {r3, r4, r5, pc}
 	cmp r5, #0
@@ -4541,7 +4541,7 @@ func_02013800: @ 0x02013800
 	mov r4, r1
 	bl func_02012FCC
 	mov r6, r0
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	addne sp, sp, #0x3c
 	movne r0, #0
@@ -4599,7 +4599,7 @@ func_02013800: @ 0x02013800
 	arm_func_start func_020138E4
 func_020138E4: @ 0x020138E4
 	push {r3, lr}
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	movne r0, #0x8000
 	ldreq r0, data_02013900
@@ -4614,7 +4614,7 @@ func_02013904: @ 0x02013904
 	push {r4, lr}
 	bl func_02012FCC
 	mov r4, r0
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	movne r0, #0
 	popne {r4, pc}
@@ -4656,7 +4656,7 @@ func_02013994: @ 0x02013994
 	push {r3, lr}
 	sub sp, sp, #8
 	add r0, sp, #0
-	bl func_02009B90
+	bl OS_GetMacAddress
 	mov r2, #0
 	add r3, sp, #0
 	mov r1, r2
@@ -4700,7 +4700,7 @@ func_02013A24: @ 0x02013A24
 	push {r3, lr}
 	sub sp, sp, #8
 	add r0, sp, #0
-	bl func_02009B90
+	bl OS_GetMacAddress
 	mov r1, #0
 	add r3, sp, #0
 	mov r2, r1
@@ -5060,7 +5060,7 @@ func_02013E78: @ 0x02013E78
 	pop {r3, r4, r5, pc}
 .L_02013F04:
 	mov r0, r4
-	bl func_02013F54
+	bl WmCheckParentParameter
 	mov r1, r5
 	mov r0, #7
 	bl func_02012E40
@@ -5081,8 +5081,8 @@ func_02013E78: @ 0x02013E78
 	moveq r0, #2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02013F54
-func_02013F54: @ 0x02013F54
+	arm_func_start WmCheckParentParameter
+WmCheckParentParameter: @ 0x02013F54
 	ldrh r1, [r0, #4]
 	cmp r1, #0x70
 	movhi r0, #0
@@ -5525,7 +5525,7 @@ func_02014480: @ 0x02014480
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x30
-	bl MemFill32
+	bl MIi_CpuClear32
 	lsr r4, r6, #1
 	ldrh r3, [sp, #0x50]
 	mov r6, #0xe
@@ -5557,7 +5557,7 @@ func_020145E0: @ 0x020145E0
 	mov r0, #0
 	mov r2, #0x1c
 	mov r4, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldrh lr, [sp, #0x44]
 	ldr r1, [sp, #0x58]
 	ldrh ip, [sp, #0x48]
@@ -5602,7 +5602,7 @@ func_02014680: @ 0x02014680
 	mov r0, #0
 	mov r2, #0x1c
 	mov r4, r3
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldrh ip, [sp, #0x3c]
 	mov r0, #3
 	str r0, [sp, #8]
@@ -5627,7 +5627,7 @@ func_020146E8: @ 0x020146E8
 	mov r5, r0
 	mov r4, r1
 	bl func_02012FCC
-	bl func_02012FDC
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	addne sp, sp, #0x20
 	popne {r3, r4, r5, pc}
@@ -5637,7 +5637,7 @@ func_020146E8: @ 0x020146E8
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x20
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r3, #0x23
 	add r1, sp, #4
 	mov r0, r4
@@ -5661,7 +5661,7 @@ func_0201475C: @ 0x0201475C
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x1c
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r2, #3
 	add r1, sp, #0
 	mov r0, r5
@@ -5971,7 +5971,7 @@ func_02014B24: @ 0x02014B24
 	strh r2, [r1, #0x18]
 	lsr r0, r0, #0x10
 	strh r0, [r1, #0xe]
-	bl func_0202044C
+	bl MATH_CountPopulation
 	add r3, sl, #0x800
 	mul r1, r5, r0
 	strh r0, [r3, #0x12]
@@ -6730,7 +6730,7 @@ func_02015674: @ 0x02015674
 	mov r5, r0
 	and r0, r1, r3
 	mov r4, r2
-	bl func_0202044C
+	bl MATH_CountPopulation
 	add r1, r5, #0x800
 	ldrh r1, [r1, #0x10]
 	mla r0, r1, r0, r4

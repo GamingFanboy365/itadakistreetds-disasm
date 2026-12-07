@@ -212,7 +212,7 @@ func_020486F4: @ 0x020486F4
 	pop {r3, pc}
 .L_02048758:
 	add r0, sp, #6
-	bl func_02009B14
+	bl OS_GetOwnerInfo
 	ldr r3, data_02048838
 	ldrb r1, [sp, #7]
 	ldrb r2, [r3, #0xf60]
@@ -2490,7 +2490,7 @@ func_0204A408: @ 0x0204A408
 	mov r2, r4
 	mov r3, r0
 	str ip, [sp, #4]
-	bl func_02007BD4
+	bl OS_CreateThread
 	add r0, r4, #0x400
 	bl OS_WakeupThreadDirect
 	add sp, sp, #8
@@ -2511,10 +2511,10 @@ func_0204A45C: @ 0x0204A45C
 	add r0, r4, #0x400
 	bl OS_WakeupThreadDirect
 	add r0, r4, #0x400
-	bl func_020078C4
+	bl OS_JoinThread
 .L_0204A478:
 	add r0, r4, #0x400
-	bl func_020078B0
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	beq .L_0204A468
 	pop {r4, pc}
@@ -2793,7 +2793,7 @@ func_0204A510: @ 0x0204A510
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #4]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	add r0, sp, #0x4c
 	bl FS_CloseFile
 	ldr r1, data_0204A888
@@ -2822,7 +2822,7 @@ func_0204A88C: @ 0x0204A88C
 	ldr r1, data_0204A95C
 	mov r0, r5
 	mvn r2, #0
-	bl func_0200D3E4
+	bl FS_SetArchiveProc
 	ldr r4, [r6], #4
 	mov r3, #0
 	add r2, sp, #0x10
@@ -4145,7 +4145,7 @@ func_0204BA54: @ 0x0204BA54
 	mov r0, sb
 	str r2, [r8]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	add sl, sb, #0xc0
 	add r0, sb, #0x8000
 	add r1, sl, #0x8c0
@@ -4198,7 +4198,7 @@ func_0204BA54: @ 0x0204BA54
 	mov r0, sb
 	str r3, [r2, #0x42c]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	ldr r0, [r8, #0x28]
 	ldr r1, [r8, #0x2c]
 	ldr r2, data_0204BC40
@@ -4285,7 +4285,7 @@ func_0204BC48: @ 0x0204BC48
 	mov r0, r5
 	str r2, [r4]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	mov r1, #0
 	add r3, r5, #0xc0
 	mov r2, r1
@@ -4304,7 +4304,7 @@ func_0204BC48: @ 0x0204BC48
 	mov r1, #0xb10
 	str r2, [r5, #0xb0c]
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	ldr r0, data_0204BD24
 	bl func_02017578
 	mov r0, #1
@@ -4504,7 +4504,7 @@ func_0204BF54: @ 0x0204BF54
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02009B14
+	bl OS_GetOwnerInfo
 	ldrb r1, [sp, #0x14]
 	ldrb r0, [sp, #0x2b]
 	lsl r2, r4, #1
@@ -6632,7 +6632,7 @@ func_0204D8B4: @ 0x0204D8B4
 	mov r0, #3
 	bl Wireless_SetSysState
 	add r0, sp, #4
-	bl func_02009B14
+	bl OS_GetOwnerInfo
 	ldrh r2, [sp, #0x1c]
 	ldr r1, data_0204D9B0
 	add r0, sp, #8
@@ -7286,7 +7286,7 @@ func_0204E088: @ 0x0204E088
 	push {r3, lr}
 	sub sp, sp, #8
 	add r0, sp, #0
-	bl func_02009B90
+	bl OS_GetMacAddress
 	ldr r1, data_0204E13C
 	ldrh r0, [sp]
 	ldr r2, [r1]
@@ -7915,7 +7915,7 @@ func_0204E744: @ 0x0204E744
 	ldr r0, data_0204E8CC
 	mov r1, #0xc0
 	bl DC_FlushRange
-	bl func_020087D8
+	bl DC_WaitWriteBufferEmpty
 	ldr r0, data_0204E8A8
 	ldr r0, [r0, #0x4c]
 	cmp r0, #0
@@ -8569,7 +8569,7 @@ func_0204EEE8: @ 0x0204EEE8
 	ldr r1, data_0204EF7C
 	ldr r2, data_0204EF80
 	mov r0, #0
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r4, data_0204EF84
 	mov r0, #1
 	bl ObjVram_GetNextOffset
@@ -8586,7 +8586,7 @@ func_0204EEE8: @ 0x0204EEE8
 	ldr r1, data_0204EF8C
 	mov r0, #0
 	mov r2, #0xbc0
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #2
 	bl ObjVram_GetNextOffset
 	ldr r2, data_0204EF90
@@ -8993,7 +8993,7 @@ func_0204F3A8: @ 0x0204F3A8
 	add r1, r4, #0x2c8
 	mov r0, #0
 	mov r2, #8
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r0, #1
 	str r0, [r4, #0x180]
 	str r0, [r4, #0x184]
@@ -9006,7 +9006,7 @@ func_0204F3DC: @ 0x0204F3DC
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
-	bl func_02037EE4
+	bl Player_ClearGameFields
 	add r0, r4, #4
 	mov r1, #0
 	bl func_0203C324
@@ -9045,7 +9045,7 @@ func_0204F3DC: @ 0x0204F3DC
 	mov r0, r4
 	mov r1, #0
 	str r2, [r4, #4]
-	bl func_02037EFC
+	bl Player_PlaceOnSquare
 	mov r0, r4
 	mov r1, #0x1000
 	mov r2, #0
@@ -9107,7 +9107,7 @@ func_0204F518: @ 0x0204F518
 	mov r2, #1
 	mov r1, #0
 	str r2, [r6, #0x2cc]
-	bl func_02037EFC
+	bl Player_PlaceOnSquare
 	mov r3, #1
 	mov r0, r6
 	mov r1, #0x1000
@@ -9225,7 +9225,7 @@ func_0204F6A4: @ 0x0204F6A4
 	ldrsh r1, [r1, #0xbe]
 	cmp r1, #0xff
 	popeq {r4, pc}
-	bl func_0203890C
+	bl Player_CenterOnSquareAndSaveAssets
 	ldr r0, [r4, #0x2d4]
 	add r0, r0, #1
 	str r0, [r4, #0x2d4]
@@ -9238,7 +9238,7 @@ func_0204F6D0: @ 0x0204F6D0
 	ldrsh r1, [r1, #0xbe]
 	cmp r1, #0xff
 	popeq {r3, pc}
-	bl func_02038938
+	bl Player_OffsetOnSquareAndUpdateGain
 	pop {r3, pc}
 
 	arm_func_start func_0204F6EC
@@ -9325,7 +9325,7 @@ func_0204F7BC: @ 0x0204F7BC
 	str r1, [r4, #0xc8]
 	mov r2, #0x29
 	str r2, [r4, #0xc0]
-	bl func_02037EFC
+	bl Player_PlaceOnSquare
 	ldr r0, data_0204F80C
 	mov r1, #0
 	strh r1, [r0]
@@ -9581,7 +9581,7 @@ func_0204FA6C: @ 0x0204FA6C
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x30]
 	mov r0, #0
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r1, r4
 	mov r0, r5
 	ldr r2, [r5, #0x28]
@@ -9603,7 +9603,7 @@ func_0204FAE8: @ 0x0204FAE8
 	add r1, r4, #0x10
 	mov r0, #0
 	mov r2, #0x18
-	bl MemFill32
+	bl MIi_CpuClear32
 	mov r1, #0
 	sub r2, r1, #0x1000
 	mov r3, r2
@@ -9893,7 +9893,7 @@ func_0204FDC8: @ 0x0204FDC8
 	cmp r1, r0
 	moveq r1, r6
 	movne r1, fp
-	bl func_02037EFC
+	bl Player_PlaceOnSquare
 .L_0204FECC:
 	add r8, r8, #1
 	cmp r8, #4
@@ -9914,7 +9914,7 @@ func_0204FDC8: @ 0x0204FDC8
 	moveq r1, r8
 	movne r1, r7
 	mov r0, r5
-	bl func_02037EFC
+	bl Player_PlaceOnSquare
 .L_0204FF18:
 	add r4, r4, #1
 	cmp r4, #3
@@ -10072,7 +10072,7 @@ func_020500DC: @ 0x020500DC
 	add r0, sp, #0xc
 	mov r5, r1
 	mov r4, r2
-	bl func_02000E88
+	bl MTX_Identity33_
 	ldr r1, data_02050144
 	add r0, sp, #0xc
 	bl MI_Copy36B
@@ -10090,7 +10090,7 @@ func_020500DC: @ 0x020500DC
 	bl func_0205F4A0
 	bl func_0205F35C
 	mov r0, r5
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x30
 	pop {r3, r4, r5, pc}
 	.global data_02050144
@@ -10126,7 +10126,7 @@ func_02050150: @ 0x02050150
 	bl func_0205F4A0
 	bl func_0205F35C
 	mov r0, r5
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0xc
 	pop {r4, r5, pc}
 	.global data_020501B0

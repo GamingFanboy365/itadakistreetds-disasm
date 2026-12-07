@@ -4492,7 +4492,7 @@ ov03_func_021E572C: @ 0x021E572C
 	mov r0, #2
 	bl ov03_func_021D2150
 	add r0, sp, #0x16
-	bl func_02009B14
+	bl OS_GetOwnerInfo
 	add r1, sp, #0
 	mov r0, #0
 	mov r2, #0x16
@@ -5356,7 +5356,7 @@ ov03_func_021E6128: @ 0x021E6128
 	mov r0, r7
 	add r1, r8, #0x20
 	mov r2, r6
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	beq .L_021E6200
 	add r8, r8, #0x2a
@@ -5372,7 +5372,7 @@ ov03_func_021E6128: @ 0x021E6128
 	add r0, r7, #0x20
 	mov r1, fp
 	mov r2, r6
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	beq .L_021E6238
 	add r7, r7, #0x2a
@@ -5429,7 +5429,7 @@ ov03_func_021E6128: @ 0x021E6128
 	ldr r0, [r1, #8]
 	ldr r1, ov03_data_021E6344
 	mov r2, r4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	ldreq r0, [sp, #0x24]
 	strbeq r0, [r7, #0x28]
@@ -5515,7 +5515,7 @@ ov03_func_021E63CC: @ 0x021E63CC
 	mov r1, r6
 	mov r2, r5
 	add r0, r7, #0x20
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	add r8, r8, #1
 	addne r4, r4, #1
@@ -5770,7 +5770,7 @@ ov03_func_021E6698: @ 0x021E6698
 	blt .L_021E66E8
 .L_021E6704:
 	mov r0, r6
-	bl func_02026BC4
+	bl atol
 	strb r0, [sb, r8]
 	add r8, r8, #1
 	cmp r8, #4
@@ -5870,7 +5870,7 @@ ov03_func_021E6728: @ 0x021E6728
 	add r1, sp, #4
 	ldr r0, [r0]
 	str r2, [sp]
-	bl func_020977A4
+	bl DWCi_BACKUPlWritePage
 	add r0, sp, #0
 	bl ov03_func_021EE0BC
 	add sp, sp, #0x14
@@ -5902,9 +5902,9 @@ ov03_func_021E6898: @ 0x021E6898
 	cmp r3, #3
 	blt .L_021E68C0
 	add r0, sp, #0
-	bl func_0209826C
+	bl DWCi_AUTH_GetNewWiFiInfo
 	add r0, sp, #0
-	bl func_02096DF8
+	bl DWCi_BACKUPlConvWifiInfo
 	mov r6, #0
 	ldr r4, ov03_data_021E6944
 	mov r8, r0
@@ -6164,7 +6164,7 @@ ov03_func_021E6BCC: @ 0x021E6BCC
 	mov r2, #4
 	bl MI_CpuCopy8
 	add r0, r5, #0xf0
-	bl func_020976A8
+	bl DWCi_BACKUPlConvMaskCidr
 	strb r0, [r4, #0xd0]
 .L_021E6C70:
 	ldrb r0, [r5, #0xf6]
@@ -6210,7 +6210,7 @@ ov03_func_021E6CB4: @ 0x021E6CB4
 	strb r0, [r5, #0x4f4]
 	add r0, r4, #0xc0
 	mov r2, #4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	ldrne r0, ov03_data_021E6D94
 	movne r1, #0
@@ -6223,13 +6223,13 @@ ov03_func_021E6CB4: @ 0x021E6CB4
 	strbeq r1, [r0, #0x4f5]
 	ldr r1, ov03_data_021E6D98
 	add r0, r4, #0xc8
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_021E6D54
 	ldr r1, ov03_data_021E6D98
 	add r0, r4, #0xcc
 	mov r2, #4
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	beq .L_021E6D68
 .L_021E6D54:
@@ -6248,7 +6248,7 @@ ov03_func_021E6CB4: @ 0x021E6CB4
 	ldrb r0, [r4, #0xd0]
 	ldr r1, [r1]
 	add r1, r1, #0x4f0
-	bl func_02097678
+	bl DWCi_BACKUPlConvMaskAddr
 	add sp, sp, #4
 	pop {r4, r5, pc}
 	.global ov03_data_021E6D94
@@ -6284,7 +6284,7 @@ ov03_func_021E6DB4: @ 0x021E6DB4
 	str r2, [sp, #4]
 	ldrb r2, [r3, #0x4cc]
 	ldrb r3, [ip, #1]
-	bl func_020072A8
+	bl OS_SPrintf
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov03_data_021E6DF4
@@ -6312,7 +6312,7 @@ ov03_func_021E6E00: @ 0x021E6E00
 	str r2, [sp, #4]
 	ldrb r2, [r3, #0x4c8]
 	ldrb r3, [ip, #1]
-	bl func_020072A8
+	bl OS_SPrintf
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov03_data_021E6E40
@@ -6340,7 +6340,7 @@ ov03_func_021E6E4C: @ 0x021E6E4C
 	str r2, [sp, #4]
 	ldrb r2, [r3, #0x4c4]
 	ldrb r3, [ip, #1]
-	bl func_020072A8
+	bl OS_SPrintf
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov03_data_021E6E8C
@@ -6367,7 +6367,7 @@ ov03_func_021E6E98: @ 0x021E6E98
 	str r2, [sp, #4]
 	ldrb r2, [r3, #0x4f0]
 	ldrb r3, [ip, #1]
-	bl func_020072A8
+	bl OS_SPrintf
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov03_data_021E6ED4
@@ -6391,7 +6391,7 @@ ov03_func_021E6EDC: @ 0x021E6EDC
 	str r2, [sp, #4]
 	ldrb r2, [r3, #0x4c0]
 	ldrb r3, [ip, #1]
-	bl func_020072A8
+	bl OS_SPrintf
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 	.global ov03_data_021E6F18
@@ -6699,7 +6699,7 @@ ov03_func_021E721C: @ 0x021E721C
 	bl func_02020508
 	ldr r0, ov03_data_021E7260
 	ldr r0, [r0]
-	bl func_02097830
+	bl DWCi_BACKUPlRead
 	add sp, sp, #4
 	ldm sp!, {pc}
 	.global ov03_data_021E725C
@@ -7804,7 +7804,7 @@ ov03_func_021E7F68: @ 0x021E7F68
 	ldr r1, ov03_data_021E80B0
 	mov r0, r7
 	mov r2, r5
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	beq .L_021E7FF0
 	add r0, r6, #0x1000
@@ -7911,7 +7911,7 @@ ov03_func_021E80B4: @ 0x021E80B4
 	ldr r1, ov03_data_021E81E8
 	ldr r2, [sp]
 	add r0, r6, #0xc
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_021E81D0
 	ldrb r0, [r6, #0x15]
@@ -7924,7 +7924,7 @@ ov03_func_021E80B4: @ 0x021E80B4
 	mov r0, r6
 	mov r1, r8
 	mov r2, r5
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_021E81C0
 	mov r0, #7
@@ -7993,7 +7993,7 @@ ov03_func_021E81EC: @ 0x021E81EC
 	ldr r1, ov03_data_021E8380
 	ldr r2, [sp, #8]
 	add r0, sl, #0xc
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_021E8360
 	ldr r0, ov03_data_021E8384
@@ -8005,7 +8005,7 @@ ov03_func_021E81EC: @ 0x021E81EC
 	mov r0, r6
 	mov r1, r8
 	mov r2, r5
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_021E82DC
 	mov r0, #7
@@ -8037,7 +8037,7 @@ ov03_func_021E81EC: @ 0x021E81EC
 	mov r0, r8
 	mov r1, r4
 	mov r2, r5
-	bl func_02021204
+	bl memcmp
 	cmp r0, #0
 	bne .L_021E8350
 	mov r0, #7
@@ -8298,7 +8298,7 @@ ov03_func_021E8584: @ 0x021E8584
 	add r1, r1, #0x1300
 	strh r0, [r1, #0x7c]
 	add r0, sp, #0
-	bl func_02009B14
+	bl OS_GetOwnerInfo
 	ldr r0, ov03_data_021E86F0
 	ldr r1, ov03_data_021E8704
 	ldr r2, [r0]
@@ -10197,7 +10197,7 @@ ov03_func_021E9EB8: @ 0x021E9EB8
 	mov r5, r0
 	add r0, sp, #0x28
 	mov r4, r1
-	bl func_02009B14
+	bl OS_GetOwnerInfo
 	ldrb r2, [sp, #4]
 	ldrb r1, [sp, #0x29]
 	ldrh r3, [sp, #0x40]

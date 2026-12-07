@@ -175,12 +175,12 @@ ov12_func_0224E9B0: @ 0x0224E9B0
 	add r1, r4, #0x34
 	mov r0, #0
 	str r3, [r4, #8]
-	bl MemFill32
+	bl MIi_CpuClear32
 	add r0, r4, #0x188
 	add r1, r0, #0x400
 	mov r0, #0
 	mov r2, #0x18
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r1, ov12_data_0224EC84
 	mov r2, #0x1000
 	rsb r2, r2, #0
@@ -962,7 +962,7 @@ ov12_func_0224F468: @ 0x0224F468
 	ldr r1, ov12_data_0224F5D0
 	mov r4, r0
 	ldr r0, [r1, #0x38]
-	bl func_02038A74
+	bl Player_GetSquare
 	ldrb r0, [r0, #0xc]
 	cmp r0, #3
 	bgt .L_0224F4A8
@@ -1451,7 +1451,7 @@ ov12_func_0224FAD0: @ 0x0224FAD0
 	mov r0, #0
 	mov r2, #0x6c
 	str r3, [r5]
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, ov12_data_0224FB7C
 	ldr r1, ov12_data_0224FB80
 	mov r2, #0x3e
@@ -1596,7 +1596,7 @@ ov12_func_0224FC64: @ 0x0224FC64
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x14
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global ov12_data_0224FCCC
@@ -1642,7 +1642,7 @@ ov12_func_0224FD10: @ 0x0224FD10
 	mov r0, #0
 	mov r2, #0x74
 	str r3, [r4]
-	bl MemFill32
+	bl MIi_CpuClear32
 	ldr r0, ov12_data_0224FDE0
 	ldr r1, ov12_data_0224FDE4
 	mov r2, #0x41
@@ -1810,7 +1810,7 @@ ov12_func_0224FEF8: @ 0x0224FEF8
 	bl func_0205F4A0
 	bl func_0205F35C
 	add r0, r4, #0x14
-	bl func_0205FC68
+	bl NNS_G3dDraw
 	add sp, sp, #0x24
 	pop {r3, r4, pc}
 	.global ov12_data_0224FF60
