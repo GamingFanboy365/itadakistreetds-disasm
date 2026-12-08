@@ -25,7 +25,9 @@ at 0x020B69B0), {36} as the widest board name, each in English where it is
 translated and in Japanese where not.
 Also reported: characters the font has no glyph for, and control codes that
 differ from the Japanese message (a missing {48} page break or a lost
-placeholder is a bug; an added or removed {01} newline is fine).
+placeholder is a bug; an added or removed {01} newline is fine).  A message
+file's limits.cfg line may end in lines=<n>, the most lines its window shows
+(a final {01} with nothing after it starts no line).
 
 english/text/strings/<module>.txt (inserted words, english/tools/strings.py)
 are checked the same way; their limits.cfg ranges are RAM addresses in hex,
@@ -60,12 +62,21 @@ SILENT = {0x00, 0x01, 0x48, 0x4A, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E} | set(range(0x02
 
 def load_limits(path):
     """{file: [(lo, hi, px, font)]}; font is None (12-pixel message font), 'fixed10' or 'bg'.
-    The pseudo-file 'board' has (kind, px, font)."""
+    The pseudo-file 'board' has (kind, px, font); 'lines' is {file: [(lo, hi, most lines)]}
+    from the optional lines=<n> word of a message file's line."""
     lim = {}
+    lines = lim.setdefault('lines', {})
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.split('#', 1)[0].split()
         if not line: continue
+        nl = [t for t in line if t.startswith('lines=')]
+        line = [t for t in line if not t.startswith('lines=')]
         f, rng, px = line[0], line[1], line[-1]
+        if nl:
+            if not f.startswith('msg/'): sys.exit('%s:%d: lines= is for message files' % (path, n))
+            lo, _, hi = rng.partition('-')
+            lines.setdefault(f, []).append((0 if lo == '*' else int(lo), 1 << 40 if lo == '*' else int(hi or lo),
+                                            int(nl[0][6:])))
         font = line[2] if len(line) == 4 else None
         if font not in (None, 'fixed10', 'bg'): sys.exit('%s:%d: unknown font %s' % (path, n, font))
         if f == 'board':
@@ -193,6 +204,11 @@ def main():
             lim, pitch = next(((px, p) for lo, hi, px, p in limits.get(rel, []) if lo <= k <= hi), (None, None))
             if lim is None:
                 print('%s #%d: no limit in limits.cfg' % (rel, k)); bad += 1; continue
+            segs = text.rstrip('\n').split('{01}')
+            if len(segs) > 1 and not segs[-1].strip('\n'): segs = segs[:-1]   # a final {01} starts no line
+            most = next((m for lo, hi, m in limits['lines'].get(rel, []) if lo <= k <= hi), None)
+            if most is not None and len(segs) > most:
+                print('%s #%d: %d lines > %d' % (rel, k, len(segs), most)); bad += 1
             for ln in text.split('{01}'):
                 missing = set()
                 w = line_width(ln.strip('\n'), inv, gw, missing, pitch, ph)

@@ -121,8 +121,16 @@ it was checked.
    drops whatever passes the window's right edge. Most board prompts size their
    window to the text. Text drawn with the 10×10 font (`fixed10` in
    `limits.cfg`, e.g. the square descriptions `GameSysMsg` #138–160) takes
-   10 px a character.
+   10 px a character. Where a window has fewer lines than a long text
+   would need, end its `limits.cfg` line with `lines=<n>`; `textcheck.py`
+   then counts the lines too (a window shows no more than it has).
 5. `make english`, and check the screen in an emulator where you can.
+
+Done: `GameSysMsg` (the board's system messages) and `ThemeParkSysMsg` (the
+menus: opponent select and the character profiles, the board descriptions,
+rule help, turn order, results and awards, member cards and friends,
+records, collection, the music titles, the member registration). Message
+#76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words
 

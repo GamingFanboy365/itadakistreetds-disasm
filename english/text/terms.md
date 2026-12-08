@@ -54,11 +54,27 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 木の店 | Wood Shop |
 | 紙 / わら / 木 / 銅 / 銀 / 黄金の店 | Paper / Straw / Wood / Copper / Silver / Gold Shop |
 | グランドクロス | Grand Cross |
+| 会員カード | member card |
+| ともだちコード | friend code |
+| めいぼ | member list |
+| コレクション | Collection |
+| ベストテン | Top 10 |
+| 三賞 / 特別賞 | the three awards / special award |
+| 破産 | go bankrupt |
+| 選択済みです (opponent select) | Taken. |
 
 Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
 Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,
 Kiryl, Alena, Bianca, Carver, Yangus, Jessica, Angelo, Dragonlord; the
 helpers Healslime, Goodybag and Lakitu.
+
+Places, people and things in the character and board descriptions
+(`ThemeParkSysMsg`; the official English names, checked one by one, listed
+in `english/PROCESS.md`): Alefgard, Tantegel Castle, the Sphere of Light,
+Erdrick, Hargon, Moonbrooke, Zamoksva, Roundbeck, Nera, Pickham, Alexandria,
+the Alberts, Maella Abbey, the Templars, Murdaw, the Plob, Slimenia; the
+Mushroom Kingdom, Toadsworth, the Toads, the Koopa Troop, Sarasaland,
+Tatanga, the Piantas.
 
 Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
 Robbin' Hood Ruins, Alefgard; Yoshi's Island, Mario Circuit, Peach's Castle,

@@ -307,3 +307,57 @@ How the work is done, in general:
   the emulator: the wireless lobby (checked by `textcheck.py`). The widest
   name, Robbin' Hood Ruins, is 107 px in the 12-pixel font as `textcheck.py`
   counts it and 99 px in the 10×10 font.
+
+## ThemeParkSysMsg (the menus)
+
+* All 202 messages translated; #76, a row of あ that no screen was seen to
+  show, stays as it is.
+* The room for each message, from the code that opens its window (widths
+  in tiles of 8 px) and, where marked, from the emulator:
+
+  | Messages | Window | Room |
+  |---|---|---|
+  | 0 | opponent select, the small balloon (`MsgPanel_Init`, 10 tiles, one line; emulator: "Already chosen." lost "n.") | 78 px, 1 line |
+  | 1-2, 26, 104-114, 116-120, 172-201 | the hub's message panel (26 tiles) | 206 px |
+  | 3-25 | character profile: opponent select and Collection | 160 px, 5 lines |
+  | 27-41 | board description beside the map preview (text from x 136, rings at x 245) | 106 px, 8 lines |
+  | 42-65 | rule help (emulator: a second line is not shown) | 206 px, 1 line |
+  | 66-69, 71 / 70 | turn-order slots: message panel of 24 tiles / text box of 18 | 190 px / 142 px |
+  | 72, 74 / 73 | award announcement panels of 12 / 20 tiles | 94 px / 158 px |
+  | 75, 77-83 | save prompts after a game (26 tiles), centred by hand as the Japanese is | 206 px |
+  | 84-103 | award descriptions (12 tiles), always three lines | 94 px, 3 lines |
+  | 115 | records, which Top 10 (22 tiles) | 174 px |
+  | 121-149 | music titles: two sprites of 220 px, 12-pixel font, centred | 220 px |
+  | 150-171 | character details (text from x 17, rings at x 235) | 215 px, 8 lines |
+  | 202 | low battery (24 tiles) | 190 px, 4 lines |
+
+* `textcheck.py` now also counts lines: a `limits.cfg` line can end in
+  `lines=<n>`. The profiles, board descriptions and character details are
+  long in Japanese and had to be shortened to fit their lines; the meaning of
+  each is kept, and some details (a second clause, an aside) were dropped
+  where there was no room.
+* The music screen (`ColleBgm_SetTitleTexts`) reads pairs of message ids from
+  a table at `0x022370AC`, one per track: a title and an optional second line
+  (`0xC12B` = none). `TextSprite_SelectCell` gives a text sprite at most 7
+  pieces of 32 px, so 224 px is the most any title could have. Two titles
+  were too wide for 220 px: Young Yangus and the Mystery Dungeon (#132, under
+  "Dragon Quest") is written "Young Yangus & the Mystery Dungeon", and
+  "Super Mario World 2: Yoshi's Island" (#144) has no "(SNES)".
+* Names: each place, person and game title was checked against the official
+  English releases (listed in `text/terms.md`). Games with no English release
+  keep a common English or romanized title: Young Yangus and the Mystery
+  Dungeon, Slime MoriMori Dragon Quest: Shougeki no Shippo Dan. The Japanese
+  スーパーマリオブラザーズ2 (FC) is Super Mario Bros.: The Lost Levels, and
+  スーパーマリオUSA is Super Mario Bros. 2 (NES). Platforms are written NES,
+  SNES, GB, N64, GCN and DS.
+* The 2 px spacer glyph (`[16E]`) centres the save prompts as the Japanese
+  does: spaces (4 px with the gap) and one spacer (3 px) where the rest
+  allows.
+* Tested in an emulator: opponent select (#0-#2, profiles), the map select
+  description, the rule settings and every rule's help line, the character
+  collection (profile and details of Slime, Yangus, Toad), the records
+  screens (#114, #115), the member card (#104, #105), the member list (#175)
+  and a whole new-member registration (#176-#178, #184-#188, #191-#199).
+  Not reached: the music titles (locked on a new save), the results and
+  awards after a game, friends, low battery; these are checked by
+  `textcheck.py`.

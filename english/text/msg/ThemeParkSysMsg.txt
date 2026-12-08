@@ -1,0 +1,982 @@
+#### 0
+Taken.
+
+#### 1
+Play with these members?
+
+#### 2
+Choose three opponents{01}
+to play with.{48}
+
+#### 3
+The monster king, out to{01}
+darken the world. He likes{01}
+to build big shops and lie in{01}
+wait, and has old ties with{01}
+Erdrick's line.
+
+#### 4
+The sole survivor of{01}
+Moonbrooke, destroyed by{01}
+monsters. Once cursed into{01}
+another form, she's here{01}
+to earn gold to rebuild!
+
+#### 5
+Zamoksva's only princess, a{01}
+tomboy who left the castle{01}
+to test her skills. Thinking{01}
+isn't her forte, so how will{01}
+she do here?
+
+#### 6
+A priest of Zamoksva's{01}
+castle, secretly in love with{01}
+Alena. Always backing her{01}
+with healing and guard{01}
+spells, he earns steadily.
+
+#### 7
+A sensible woman of a{01}
+mountain village, once a{01}
+tomboy. She plays a{01}
+steady, balanced game,{01}
+with the odd bold move!
+
+#### 8
+A boy from Pickham, a town{01}
+of rogues, who dreams of{01}
+being a great bandit. A big{01}
+adventure awaits, but for{01}
+now he's a simple kid.
+
+#### 9
+A young lady of the family{01}
+that rules the Alexandria{01}
+region. A natural with{01}
+strong spells, she's a bold,{01}
+aggressive, tough rival.
+
+#### 10
+A Templar guarding the{01}
+abbey, the order's problem{01}
+child for his women and{01}
+gambling. Ever smooth, he{01}
+adapts to anything.
+
+#### 11
+A martial artist trained all{01}
+over the world,{01}
+softhearted despite his{01}
+looks. His first time here:{01}
+will his strength work?
+
+#### 12
+A duck-billed monster of{01}
+the gang that attacked{01}
+the slimes' island. It hates{01}
+slimes, but as monsters go,{01}
+it's simple.
+
+#### 13
+A familiar monster found all{01}
+over the Dragon Quest{01}
+world. It seems to talk, but{01}
+its wobbly body doesn't{01}
+think much.
+
+#### 14
+The superstar in red with{01}
+an M on his cap. Jumping{01}
+and dashing across the{01}
+world, he'll handle this with{01}
+ease too!
+
+#### 15
+Mario's twin brother, in{01}
+green. Easygoing and{01}
+often overlooked, he wants{01}
+the lead role. Modest, but{01}
+how good is he?
+
+#### 16
+The Mushroom Kingdom's{01}
+lovely princess, often{01}
+kidnapped. Graceful but{01}
+tough, she's said to be{01}
+better here than Mario.
+
+#### 17
+Princess of Sarasaland.{01}
+Cheerful and lively, if a bit{01}
+selfish. With her natural{01}
+power, she'll race through{01}
+the game full of energy.
+
+#### 18
+Mario's trusty ride, who{01}
+gobbles enemies. A gentle{01}
+glutton, but if he gets{01}
+serious, he may show{01}
+amazing power!
+
+#### 19
+Mario's eternal rival. A{01}
+troublemaker with a{01}
+gentlemanly side who's kind{01}
+to women. Strong, as befits{01}
+his title.
+
+#### 20
+A crude bad guy who calls{01}
+Mario his rival. Crazy for{01}
+money and treasure, he's{01}
+all about profit. Beware his{01}
+dirty deals.
+
+#### 21
+A kind, strong hero of the{01}
+jungle. His favorite food is{01}
+bananas. With heroic feats{01}
+of strength, he boldly{01}
+takes over shops.
+
+#### 22
+Wario's partner, with long{01}
+limbs and a wicked{01}
+mustache. Sly and mean, he{01}
+goes right for what rivals{01}
+hate most.
+
+#### 23
+Peach's attendant, one of{01}
+the Mushroom Kingdom's{01}
+many Toads. He wishes{01}
+everyone well, so he may{01}
+be soft at business.
+
+#### 24
+A pink dinosaur who thinks{01}
+she's a girl, and spits eggs!{01}
+She'd rather have fun{01}
+than win, so she skips{01}
+clever tricks.
+
+#### 25
+?????{01}
+{01}
+{01}
+{01}
+
+
+#### 26
+Choose a board to play on.{48}
+
+#### 27
+A lovely, peaceful{01}
+castle from DQ{01}
+VIII. Its simple{01}
+but deep route{01}
+makes for a quick{01}
+game.
+
+#### 28
+A hot volcano{01}
+cave from DQ V.{01}
+The Eruption{01}
+Switch, which{01}
+splits the board{01}
+in four and back,{01}
+is key!
+
+#### 29
+The land of DQ{01}
+where Erdrick's{01}
+legend began. One{01}
+of the biggest{01}
+boards, with the{01}
+most districts!
+
+#### 30
+A ship from DQ III,{01}
+sunk in a storm,{01}
+still drifting the{01}
+sea. A small board,{01}
+but your route{01}
+matters.
+
+#### 31
+A giant statue{01}
+from DQ IV, said{01}
+to walk. Using the{01}
+island to collect{01}
+suits may be a{01}
+shortcut!
+
+#### 32
+Ruins where{01}
+Robbin' Hood hid{01}
+his treasure, from{01}
+Young Yangus.{01}
+Switches reshape{01}
+the land!
+
+#### 33
+A monster island{01}
+from Slime{01}
+MoriMori DQ. Get{01}
+suits on the{01}
+slime's outer ring,{01}
+and its eye too.
+
+#### 34
+Yoshi's Island,{01}
+home of all sorts{01}
+of Yoshis. Going{01}
+left or right may{01}
+decide the game!
+
+#### 35
+A beachside{01}
+ballpark from{01}
+Mario Superstar{01}
+Baseball. Get{01}
+suits, then run{01}
+home to the bank!
+
+#### 36
+Bowser's Castle{01}
+from New Super{01}
+Mario Bros. A{01}
+tricky maze,{01}
+where doors and{01}
+forks decide the{01}
+game.
+
+#### 37
+From Super Mario{01}
+Bros., with Koopas{01}
+and Goombas{01}
+about. A big{01}
+M-shaped board: a{01}
+head-on fight!
+
+#### 38
+A resort from{01}
+Super Mario{01}
+Sunshine, home of{01}
+the Piantas.{01}
+Relaxing, but{01}
+Cannons give{01}
+shortcuts!
+
+#### 39
+A kart circuit{01}
+from the Mario{01}
+Kart series. Your{01}
+line through its{01}
+many forks{01}
+decides your{01}
+fate.
+
+#### 40
+Peach's Castle,{01}
+from Super Mario{01}
+64 and more. Warp{01}
+Pipes and{01}
+switches join and{01}
+split squares.
+
+#### 41
+?????
+
+#### 42
+Change the game's rules?
+
+#### 43
+Play in a random turn order.
+
+#### 44
+Play in the order chosen.
+
+#### 45
+Play to the preset target.
+
+#### 46
+Set your own target to play to.
+
+#### 47
+Ends when 1 player goes bankrupt.
+
+#### 48
+Ends when 2 players go bankrupt.
+
+#### 49
+Ends when 3 players go bankrupt.
+
+#### 50
+Arcade squares have every game.
+
+#### 51
+Arcade squares have only slots.
+
+#### 52
+Rivals will offer trades and deals.
+
+#### 53
+Rivals won't offer trades or deals.
+
+#### 54
+COM speed is normal.
+
+#### 55
+COM speed is fast.
+
+#### 56
+COM speed is very fast.
+
+#### 57
+Message speed is normal.
+
+#### 58
+Message speed is fast.
+
+#### 59
+Message speed is very fast.
+
+#### 60
+No shops become vacant plots.
+
+#### 61
+A few shops become vacant plots.
+
+#### 62
+Many shops become vacant plots.
+
+#### 63
+All shops become vacant plots.
+
+#### 64
+Start the game as it is!
+
+#### 65
+Reset the rules to their defaults.
+
+#### 66
+Press A to start the slots!
+
+#### 67
+Your number decides the order!
+
+#### 68
+The turn order is set!
+
+#### 69
+Press A to start the game!
+
+#### 70
+Your slot number sets{01}
+the order of dice rolls!
+
+#### 71
+Press A to resume last game!
+
+#### 72
+The 3 awards!{48}
+
+#### 73
+A special award this time!{48}
+
+#### 74
+That's all!{48}
+
+#### 75
+  [16E]This rank won't clear the stage.{01}
+                  Continue?
+
+#### 77
+   Your results will be saved over{01}
+     your save data. Is that OK?
+
+#### 78
+                   [16E]Saving...{01}
+  Please don't turn off the power.
+
+#### 79
+     [16E]Return to the menu without{01}
+   saving the results. Is that OK?
+
+#### 80
+             [16E]Saving complete!{48}
+
+#### 81
+  Your progress will be saved over{01}
+     your save data. Is that OK?
+
+#### 82
+        Save your progress and{01}
+       go on to the next stage?
+
+#### 83
+        Go on to the next stage{01}
+   without saving your progress?
+
+#### 84
+Collect{01}
+lots of{01}
+shop fees.
+
+#### 85
+Have shops{01}
+worth a lot{01}
+in total.
+
+#### 86
+Make{01}
+a lot from{01}
+stocks.
+
+#### 87
+Own{01}
+lots of{01}
+shops.
+
+#### 88
+Own{01}
+lots of{01}
+stock.
+
+#### 89
+Collect{01}
+big shop fees{01}
+at one time.
+
+#### 90
+Cut others'{01}
+stock value{01}
+by a lot.
+
+#### 91
+Buy out{01}
+lots of{01}
+shops.
+
+#### 92
+Have others{01}
+stop at your{01}
+shops a lot.
+
+#### 93
+Line up 8{01}
+venture cards{01}
+in a row.
+
+#### 94
+Earn a lot{01}
+from others'{01}
+investments.
+
+#### 95
+Win by{01}
+bankrupting{01}
+someone.
+
+#### 96
+Win by{01}
+owning every{01}
+shop.
+
+#### 97
+Win{01}
+without buying{01}
+a single shop.
+
+#### 98
+Win{01}
+without ever{01}
+owning stock.
+
+#### 99
+Pay little{01}
+in shop fees{01}
+to others.
+
+#### 100
+Hit 777{01}
+on the{01}
+arcade slots.
+
+#### 101
+Collect{01}
+lots of{01}
+commission.
+
+#### 102
+Collect{01}
+lots of{01}
+dividends.
+
+#### 103
+Earn lots{01}
+of gold{01}
+at one time.
+
+#### 104
+You can edit the comment{01}
+on your member card.
+
+#### 105
+Go back to the previous screen.
+
+#### 106
+Choose the friend whose{01}
+member card you want to see.
+
+#### 107
+Enter a friend code{01}
+to register a new friend.
+
+#### 108
+Rewrite the name on{01}
+a friend's member card.
+
+#### 109
+Rewrite the friend code on{01}
+a friend's member card.
+
+#### 110
+Throw away a friend's member card.{01}
+
+
+#### 111
+Do nothing.{01}
+
+
+#### 112
+That friend code is wrong,{01}
+so it can't be registered.{48}
+
+#### 113
+Throw away {47}'s card?
+
+#### 114
+Choose the player or character{01}
+whose records you want to see.
+
+#### 115
+Which Top 10 do you want?{01}
+
+
+#### 116
+Press A to see the{01}
+character's details.
+
+#### 117
+Choose a venture card to view.
+
+#### 118
+Press A to play the music.
+
+#### 119
+A friend with that friend code{01}
+is already registered.{48}
+
+#### 120
+That's your own friend code,{01}
+so it can't be registered.{48}
+
+#### 121
+Dragon Quest
+
+#### 122
+Dragon Quest III
+
+#### 123
+The Seeds of Salvation
+
+#### 124
+Dragon Quest IV
+
+#### 125
+Chapters of the Chosen
+
+#### 126
+Dragon Quest V
+
+#### 127
+Hand of the Heavenly Bride
+
+#### 128
+Dragon Quest VII
+
+#### 129
+Fragments of the Forgotten Past
+
+#### 130
+Dragon Quest VIII
+
+#### 131
+Journey of the Cursed King
+
+#### 132
+Young Yangus & the Mystery Dungeon
+
+#### 133
+Slime MoriMori Dragon Quest
+
+#### 134
+Shougeki no Shippo Dan
+
+#### 135
+Ending Theme
+
+#### 136
+(Dragon Quest)
+
+#### 137
+Super Mario Bros. (NES)
+
+#### 138
+Super Mario Bros.: The Lost Levels
+
+#### 139
+Super Mario Bros. 3 (NES)
+
+#### 140
+Super Mario World (SNES)
+
+#### 141
+Super Mario Sunshine (GCN)
+
+#### 142
+New Super Mario Bros. (DS)
+
+#### 143
+Super Mario RPG (SNES)
+
+#### 144
+Super Mario World 2: Yoshi's Island
+
+#### 145
+Super Mario Kart (SNES)
+
+#### 146
+Mario Superstar Baseball
+
+#### 147
+(GCN)
+
+#### 148
+Ending Theme
+
+#### 149
+(Super Mario)
+
+#### 150
+He appeared in Alefgard, the land{01}
+Erdrick had brought peace to, and{01}
+led the monsters to spread fear. He{01}
+stole the Sphere of Light from{01}
+Tantegel Castle to darken the land,{01}
+but in time faces a young heir of{01}
+Erdrick.{01}
+Source: Dragon Quest
+
+#### 151
+Sole survivor of Moonbrooke, a{01}
+kingdom of Erdrick's line razed by{01}
+Hargon, high priest of evil. Cursed{01}
+into another form, she was saved by{01}
+the princes of the sister kingdoms,{01}
+and set out with them to defeat{01}
+Hargon.{01}
+Source: Dragon Quest II
+
+#### 152
+Princess of Zamoksva, who dreams of{01}
+being the world's best martial artist.{01}
+Bored in the castle, she kicked{01}
+through its wall to test herself.{01}
+Strong and fast, with a sense of{01}
+justice, she helps those in need.{01}
+Source: Dragon Quest IV
+
+#### 153
+A young priest of Zamoksva,{01}
+secretly in love with Princess Alena,{01}
+who hurried after her when she ran{01}
+off. Earnest and patient, if{01}
+stubborn, he knows it's a love across{01}
+ranks, yet can't give her up.{01}
+Source: Dragon Quest IV
+
+#### 154
+An innkeeper's daughter from{01}
+Roundbeck who once took her friend{01}
+ghost-busting. Grown up, she lived{01}
+quietly in a mountain village, until{01}
+meeting him again made her rich{01}
+Nera's rival to be his bride.{01}
+Source: Dragon Quest V
+
+#### 155
+Son of a thief boss in Pickham, a{01}
+town of outlaws, he dreams of being{01}
+a great bandit. A strange pot his{01}
+father brought home sucks him into{01}
+a mysterious world. Cheeky, but{01}
+brave and warm.{01}
+Source: Dragon Quest: Young Yangus{01}
+and the Mystery Dungeon
+
+#### 156
+Daughter of the Alberts, the noble{01}
+family ruling the Alexandria region,{01}
+she left her strict home to avenge{01}
+her brother. Bold and curious, she{01}
+casts strong spells, but her figure is{01}
+her greatest weapon.{01}
+Source: Dragon Quest VIII
+
+#### 157
+A Templar knight who guards the{01}
+church. Seeking revenge for the{01}
+abbot of Maella Abbey who raised{01}
+him, he travels with Jessica. A{01}
+gambling ladies' man, he's the{01}
+knights' problem child, and ever cool.{01}
+Source: Dragon Quest VIII
+
+#### 158
+A wandering martial artist who joins{01}
+friends to defeat the demon lord{01}
+Murdaw. Pushy but good-natured,{01}
+and oddly good at carpentry, he{01}
+fights with his sturdy body, though{01}
+he's not the most stylish!{01}
+Source: Dragon Quest VI
+
+#### 159
+A duck- or mole-like monster with{01}
+claws and a beak. Cute round eyes,{01}
+but a master of mischief. A main{01}
+member of the Plob, who attacked{01}
+Slimenia, it slacks off the moment{01}
+you look away.{01}
+Source: Dragon Quest series
+
+#### 160
+The most familiar monster in Dragon{01}
+Quest. Weak and wobbly, it's easy to{01}
+like; some slimes talk, live with people{01}
+or fight evil. Of their many kin, they{01}
+all admire the giant King Slime.{01}
+Source: Dragon Quest series
+
+#### 161
+A versatile superstar who runs, goes{01}
+through pipes, and flies with capes{01}
+and tails, and has tried tennis, golf,{01}
+karts and more. With a strong sense{01}
+of justice, he's everyone's hero,{01}
+and Bowser's rival.{01}
+Source: Super Mario Bros. (NES)
+
+#### 162
+Mario's easygoing younger brother.{01}
+Modesty keeps him in Mario's shadow,{01}
+but he's every bit as good. A bit{01}
+taller, he jumps a bit higher. Known{01}
+for his green cap and shirt; his{01}
+mustache differs too.{01}
+Source: Super Mario Bros.:{01}
+The Lost Levels
+
+#### 163
+The graceful princess of the{01}
+Mushroom Kingdom, in pink dress and{01}
+gold crown, living at Peach's Castle{01}
+with Toadsworth and the Toads.{01}
+Often kidnapped, she's strong{01}
+inside, and helps Mario in a pinch.{01}
+Source: Super Mario Bros. (NES)
+
+#### 164
+Princess of Sarasaland. When the{01}
+alien Tatanga hypnotized and seized{01}
+her land, she met Mario, who came to{01}
+help; they've played sports and{01}
+games together since. She's{01}
+stronger than she looks.{01}
+Source: Super Mario Land (GB)
+
+#### 165
+Mario's partner, living on Yoshi's{01}
+Island. Gentle but fast, he shines as{01}
+Mario's ride. A glutton who eats{01}
+anything, he can turn food into{01}
+eggs. Usually green, but red, blue{01}
+and yellow Yoshis exist too.{01}
+Source: Super Mario World (SNES)
+
+#### 166
+Boss of the Koopa Troop, who blocks{01}
+Mario at every turn, breathing{01}
+scorching fire and using his huge{01}
+body's might. Yet this King of the{01}
+Koopas is kind to his kids, and never{01}
+harms the kidnapped Peach.{01}
+Source: Super Mario Bros. (NES)
+
+#### 167
+A bad-looking guy, as his name{01}
+suggests, who sees Mario as his rival.{01}
+Greedy for money and treasure, he's{01}
+all about profit. He picks his nose{01}
+and passes gas in public.{01}
+Source: Super Mario Land 2:{01}
+6 Golden Coins (GB)
+
+#### 168
+A strong, kind hero of the jungle. He{01}
+sometimes clashes with Mario, but{01}
+they respect each other. He lives a{01}
+laid-back life in the forest, but{01}
+fights with power and agility when{01}
+friends need him.{01}
+Source: Donkey Kong Country
+
+#### 169
+A sly guy who teams up with Wario to{01}
+drag the Mario Bros. down. He's made{01}
+Luigi his rival, and uses his long limbs{01}
+to get in the way. He seems to have{01}
+worked hard, unseen, behind their{01}
+success.{01}
+Source: Mario Tennis (N64)
+
+#### 170
+The Toad who attends Princess{01}
+Peach. A bit hasty and easily{01}
+flustered, he truly wishes for{01}
+everyone's happiness. On Mario's{01}
+adventures, he gives items and{01}
+advice wherever Mario goes.{01}
+Source: Super Mario Bros. (NES)
+
+#### 171
+A pink dinosaur who's sure she's a{01}
+girl. Her big bow is her charm point,{01}
+and she likes being called "Cathy."{01}
+She once fought Mario, spitting eggs{01}
+and fire, but now she just wants{01}
+everyone to have fun.{01}
+Source: Super Mario Bros. 2 (NES)
+
+#### 172
+Unfortunately, save data {4E}{01}
+has been lost.{48}
+
+#### 173
+Welcome to Fortune Street!{48}
+
+#### 174
+Then off we go!{48}
+
+#### 175
+Please tell me your name!{01}
+If you're new, pick a free number.
+
+#### 176
+So you're {47}!{48}
+
+#### 177
+You're registering as new, then!
+
+#### 178
+Then let's start registering!{48}
+
+#### 179
+Choose the name of the person{01}
+to erase from the member list.
+
+#### 180
+Erasing this loses {47}'s{01}
+current game and data for good.{48}
+
+#### 181
+Erase {47}'s data?{01}
+
+
+#### 182
+I erased {47}'s data.{48}
+
+#### 183
+That name is already{01}
+registered...{48}
+
+#### 184
+This is how it'll look!
+
+#### 185
+{47} will be registered.{01}
+Check it on the lower screen.
+
+#### 186
+Now, here's your Fortune Street{01}
+member card!{48}
+
+#### 187
+All sorts of things about you{01}
+get written on this card.{48}
+
+#### 188
+When you want to see it, you can{01}
+view it any time in Collection.{48}
+
+#### 189
+Also, this card is swapped with{01}
+friends automatically on linking up.{48}
+
+#### 190
+Take good care not to lose it!{48}
+
+#### 191
+Now, please tell me your name!{48}
+
+#### 192
+Now, are you a boy or a girl?{48}
+
+#### 193
+A boy, then.{48}
+
+#### 194
+A girl, then.{48}
+
+#### 195
+Now, tell me what{01}
+your face looks like!{48}
+
+#### 196
+So that's your face.{48}
+
+#### 197
+Now, choose a hairstyle!{48}
+
+#### 198
+Now, choose your clothes!{48}
+
+#### 199
+{45}, then.{48}
+
+#### 200
+This is your member card!{48}
+
+#### 201
+Please enter a name.{48}
+
+#### 202
+The battery is running low.{01}
+If you keep playing, the power{01}
+may go off partway through.{01}
+We recommend charging it soon.
