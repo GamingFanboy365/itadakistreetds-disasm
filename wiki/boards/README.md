@@ -28,7 +28,7 @@ square and link data of each board to `build/assets/boards/` from your ROM.
 | 11 | [カンダタ遺跡 (Robbin' Hood Ruins)](11_robbin_hood_ruins.md) | Dragon Quest | 7 | 49 | 16000 G | 1600 G | 300 G + 150 G per level above 1 | 1–6 |
 | 12 | [スラバッカ島 (Slimenia)](12_slimenia.md) | Dragon Quest | 9 | 61 | 20000 G | 2000 G | 300 G + 150 G per level above 1 | 1–7 |
 | 13 | [幽霊船 (Ghost Ship)](13_ghost_ship.md) | Dragon Quest | 6 | 34 | 13000 G | 1300 G | 250 G + 150 G per level above 1 | 1–7 |
-| 14 | [スーパーキノコ](14_tutorial.md) | — | 5 | 30 | 15000 G | 1500 G | 300 G + 300 G per level above 1 | 1–6 |
+| 14 | [スーパーキノコ *(Super Mushroom)*](14_tutorial.md) | — | 5 | 30 | 15000 G | 1500 G | 300 G + 300 G per level above 1 | 1–6 |
 | — | [Overlay 19 map (no name)](ov19_unnamed.md) | — | 6 | 34 | 20000 G | 2000 G | 500 G + 100 G per level above 1 | 1–6 |
 
 ## Fields
@@ -42,7 +42,7 @@ square and link data of each board to `build/assets/boards/` from your ROM.
 - **Dice**: header +0x38; `Dice_SetValue` rolls 1 to this value
   (((LCG >> 16) × max) >> 16) + 1.
 - **Starting cash**: header +0x3C, passed to `Player_Init`.
-- **Districts / squares**: a district's squares include its vacant plots (空き地).
+- **Districts / squares**: a district's squares include its vacant plots (空き地 *(Vacant Plot)*).
 
 ## Sources
 

@@ -8,10 +8,10 @@ file folder. `casinoMsg.itms` holds their messages in this order (see
 
 | Game | Overlay | Files | casinoMsg |
 |---|---|---|---|
-| [いただきスロット](slot.md) | 20 | `/casino/casino1/` | 0–37 |
-| [あみだドカン](amida.md) | 21 | `/casino/casino2/` | 38–64 |
-| [モンスターコロシアム](colosseum.md) | 23 | `/casino/casino3/` | 65–114 |
-| [銀のタロット](tarot.md) | 22 | `/casino/casino4/` | 115–201 |
+| [いただきスロット *(Itadaki Slot)*](slot.md) | 20 | `/casino/casino1/` | 0–37 |
+| [あみだドカン *(Pipe Ladder)*](amida.md) | 21 | `/casino/casino2/` | 38–64 |
+| [モンスターコロシアム *(Monster Colosseum)*](colosseum.md) | 23 | `/casino/casino3/` | 65–114 |
+| [銀のタロット *(Silver Tarot)*](tarot.md) | 22 | `/casino/casino4/` | 115–201 |
 
 ## Results that play as cards
 
@@ -26,13 +26,13 @@ before each game.
 | Result | Card | Handler | Set by |
 |---|---|---|---|
 | 1 | 101 (0x65) | `ChanceEvt_Warp` | slot |
-| 2 | 102 (0x66) | `ChanceEvt_RaiseShopPrice` | あみだドカン |
-| 3 | 103 (0x67) | `ChanceEvt_OwnShopsOneTurnFee` | あみだドカン |
-| 4 | 104 (0x68) | `CasinoEvt_OneTurnEffect` | 銀のタロット |
-| 5 | 107 (0x6B) | `CasinoEvt_Cards6A6B6D` | 銀のタロット |
-| 6 | 108 (0x6C) | `CasinoEvt_OneTurnEffect` | 銀のタロット |
-| 7 | 110 (0x6E) | `CasinoEvt_PaperShopsToStraw` | 銀のタロット |
-| 8 | 105 (0x69) | `CasinoEvt_OneTurnEffect` | 銀のタロット |
-| 9 | 109 (0x6D) | `CasinoEvt_Cards6A6B6D` | 銀のタロット |
-| 10 | 111 (0x6F) | `CasinoEvt_MovePlayersAway` | 銀のタロット |
-| 11 | 106 (0x6A) | `CasinoEvt_Cards6A6B6D` | 銀のタロット |
+| 2 | 102 (0x66) | `ChanceEvt_RaiseShopPrice` | あみだドカン *(Pipe Ladder)* |
+| 3 | 103 (0x67) | `ChanceEvt_OwnShopsOneTurnFee` | あみだドカン *(Pipe Ladder)* |
+| 4 | 104 (0x68) | `CasinoEvt_OneTurnEffect` | 銀のタロット *(Silver Tarot)* |
+| 5 | 107 (0x6B) | `CasinoEvt_Cards6A6B6D` | 銀のタロット *(Silver Tarot)* |
+| 6 | 108 (0x6C) | `CasinoEvt_OneTurnEffect` | 銀のタロット *(Silver Tarot)* |
+| 7 | 110 (0x6E) | `CasinoEvt_PaperShopsToStraw` | 銀のタロット *(Silver Tarot)* |
+| 8 | 105 (0x69) | `CasinoEvt_OneTurnEffect` | 銀のタロット *(Silver Tarot)* |
+| 9 | 109 (0x6D) | `CasinoEvt_Cards6A6B6D` | 銀のタロット *(Silver Tarot)* |
+| 10 | 111 (0x6F) | `CasinoEvt_MovePlayersAway` | 銀のタロット *(Silver Tarot)* |
+| 11 | 106 (0x6A) | `CasinoEvt_Cards6A6B6D` | 銀のタロット *(Silver Tarot)* |

@@ -8,6 +8,12 @@ the code or data address given. Names and labels the game stores are quoted
 as the ROM has them; English names are given only to identify a board or
 character.
 
+Where a page quotes Japanese text from the ROM, the English after it in
+italics and brackets, *(like this)*, is the text the English patch in
+[english/](../english/) puts in its place. It is that patch's translation,
+not text from the ROM. The four character names stored with stand-in
+characters (their character pages say which) are quoted without English.
+
 ## Pages
 
 - [Boards](boards/README.md): the 15 board maps and the unnamed map in

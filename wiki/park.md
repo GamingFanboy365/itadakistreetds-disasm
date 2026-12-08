@@ -18,10 +18,10 @@ Greeting texts (`ScenePark_Update` shows C1 with `MsgPanel_ShowTypedMsg`):
 
 | Id | Text |
 |---|---|
-| 0 | いただきストリートへ　ようこそ！ |
-| 1 | 今日は　何をして　遊びますか？ |
-| 2 | おかえりなさい！ |
-| 3 | こんどは　何をして　遊びますか？ |
+| 0 | いただきストリートへ　ようこそ！ *(Welcome to Fortune Street!)* |
+| 1 | 今日は　何をして　遊びますか？ *(What would you like to play today?)* |
+| 2 | おかえりなさい！ *(Welcome back!)* |
+| 3 | こんどは　何をして　遊びますか？ *(What would you like to play next?)* |
 
 ## Main menu
 
@@ -31,19 +31,19 @@ through `MsgPanel_ShowMsg`.
 
 | Entry | Id | Description |
 |---|---|---|
-| 0 | C4 | かちぬきで　進んでいくひとりで遊ぶ　モードです。 |
-| 1 | C5 | 対戦相手や　マップを　自由に選んでひとりで遊ぶ　モードです。 |
-| 2 | C6 | ゲームでためたコインで　アイテムを買ったり持っているアイテムに　きがえたりできます。 |
-| 3 | C7 | 会員カードの情報や　今までのゲーム成続を見ることが　できます。 |
-| 4 | C8 | 他のDSと通信して　対戦や交換をしたりともだちコードを　登録したりできます。 |
-| 5 | C9 | いただきストリートの　ゲームの説明を開くことが　できます。 |
-| 6 | C10 | ゲームデータを　セーブしたりゲームを終了したり　できます。 |
+| 0 | C4 | かちぬきで　進んでいくひとりで遊ぶ　モードです。 *(A solo mode where you advance by winning.)* |
+| 1 | C5 | 対戦相手や　マップを　自由に選んでひとりで遊ぶ　モードです。 *(A solo mode where you freely choose your rivals and board.)* |
+| 2 | C6 | ゲームでためたコインで　アイテムを買ったり持っているアイテムに　きがえたりできます。 *(Buy items with coins from games, or dress up in items you have.)* |
+| 3 | C7 | 会員カードの情報や　今までのゲーム成績を見ることが　できます。 *(See your member card's info and your game records so far.)* |
+| 4 | C8 | 他のDSと通信して　対戦や交換をしたりともだちコードを　登録したりできます。 *(Link with other DS systems to play or trade, or register friend codes.)* |
+| 5 | C9 | いただきストリートの　ゲームの説明を聞くことが　できます。 *(Hear how to play Fortune Street.)* |
+| 6 | C10 | ゲームデータを　セーブしたりゲームを終了したり　できます。 *(Save your game data or quit the game.)* |
 
 ## Sub-menus
 
 | Menu | Code | Entries | Descriptions |
 |---|---|---|---|
-| Shop (きせかえショップ) | `Park_ShopMenuInput` | 4: buy, sell, dress up, leave | S6–S9 |
+| Shop (きせかえショップ *(Dress-Up Shop)*) | `Park_ShopMenuInput` | 4: buy, sell, dress up, leave | S6–S9 |
 | Data | `Park_DataMenuInput` | 6 | C11–C16 |
 | Data → records | `Park_RecordsMenuInput` | 2 | C17–C18 |
 | Data → collection | `Park_CollectionMenuInput` | 3 | C19–C21; C22 when an entry is not yet open |
@@ -54,48 +54,48 @@ Data menu:
 
 | Id | Text |
 |---|---|
-| 11 | あなたの会員カードの　記録を見たりコメントを編集したり　できます。 |
-| 12 | ともだちの会員カードの　記録を見たり会員カードを　消したりできます。 |
-| 13 | 今までにプレイした　ゲームの成続を見ることが　できます。 |
-| 14 | 今までに手に入れた　アイテムを見ることが　できます。 |
-| 15 | いろいろなコレクションを　見ることができます。 |
-| 16 | メインメニューに　もどります。 |
+| 11 | あなたの会員カードの　記録を見たりコメントを編集したり　できます。 *(See your member card's records or edit its comment.)* |
+| 12 | ともだちの会員カードの　記録を見たり会員カードを　消したりできます。 *(See your friends' card records or erase member cards.)* |
+| 13 | 今までにプレイした　ゲームの成績を見ることが　できます。 *(See the records of the games you've played.)* |
+| 14 | 今までに手に入れた　アイテムを見ることが　できます。 *(See the items you've collected so far.)* |
+| 15 | いろいろなコレクションを　見ることができます。 *(See all sorts of collections.)* |
+| 16 | メインメニューに　もどります。 *(Go back to the main menu.)* |
 
 Records and collection:
 
 | Id | Text |
 |---|---|
-| 17 | キャラクターひとりひとりのゲーム成続を　見ることができます。 |
-| 18 | いろいろな項目の　ベストテンを見ることができます。 |
-| 19 | ゲームに登場している　キャラクターの詳細や表情などを　見ることができます。 |
-| 20 | ゲーム中で引いた　チャンスカードを見ることが　できます。 |
-| 21 | ゲーム中で流れる　BGMを開くことが　できます。 |
-| 22 | ゴメンなさい！まだ　選ぶことが　できないんです。 |
+| 17 | キャラクターひとりひとりのゲーム成績を　見ることができます。 *(See each character's game records.)* |
+| 18 | いろいろな項目の　ベストテンを見ることができます。 *(See the Top 10 in all sorts of categories.)* |
+| 19 | ゲームに登場している　キャラクターの詳細や表情などを　見ることができます。 *(See details, expressions and more for the characters in the game.)* |
+| 20 | ゲーム中で引いた　チャンスカードを見ることが　できます。 *(See the venture cards you've drawn in games.)* |
+| 21 | ゲーム中で流れる　BGMを聞くことが　できます。 *(Listen to the music played in games.)* |
+| 22 | ゴメンなさい！まだ　選ぶことが　できないんです。 *(Sorry! You can't choose that yet.)* |
 
 Help (the rule explanations):
 
 | Id | Text |
 |---|---|
-| 54 | いただきストリートの基本的なルールを　説明します。 |
-| 55 | いただきストリートで売り買いするお店について　説明します。 |
-| 56 | いただきストリートで　お金を増やすために大切な「株」について　説明します。 |
-| 57 | 大きくもうけるための　株を使ったテクニックを　おしえます！ |
-| 58 | お店がないときでも　もうけることができるテクニックを　おしえます！ |
+| 54 | いただきストリートの基本的なルールを　説明します。 *(I'll explain the basic rules of Fortune Street.)* |
+| 55 | いただきストリートで売り買いするお店について　説明します。 *(I'll explain the shops you buy and sell in Fortune Street.)* |
+| 56 | いただきストリートで　お金を増やすために大切な「株」について　説明します。 *(I'll explain stocks, the key to making money in Fortune Street.)* |
+| 57 | 大きくもうけるための　株を使ったテクニックを　おしえます！ *(I'll teach you how to make big money with stocks!)* |
+| 58 | お店がないときでも　もうけることができるテクニックを　おしえます！ *(I'll teach you how to make money even without shops!)* |
 
 Shop:
 
 | Id | Text |
 |---|---|
-| 0 | きせかえショップに　ようこそ！ |
-| 1 | ここでは　ゲームでためたコインでアイテムを買ったり　売ったりできるの。 |
-| 2 | あなたの　持っているアイテムにきがえることも　できるわよ。 |
-| 3 | 今日は　どんな　ご用かしら？ |
-| 4 | 他に　何かご用は　あるかしら？ |
-| 5 | ありがとうございました。また　きてね。 |
-| 6 | ゲーム中にためた　コインでアイテムを　買うことが　できるわ。 |
-| 7 | あなたが持っている　アイテムを売ってコインに　換えることが　できるわ。 |
-| 8 | あなたの持っている　アイテムにきがえることが　できるわ。 |
-| 9 | きせかえショップを　やめてメインメニューに　もどるわ。 |
+| 0 | きせかえショップに　ようこそ！ *(Welcome to the Dress-Up Shop!)* |
+| 1 | ここでは　ゲームでためたコインでアイテムを買ったり　売ったりできるの。 *(Here you can buy and sell items using coins you've saved in games.)* |
+| 2 | あなたの　持っているアイテムにきがえることも　できるわよ。 *(You can also dress up in items you have.)* |
+| 3 | 今日は　どんな　ご用かしら？ *(What can I do for you today?)* |
+| 4 | 他に　何かご用は　あるかしら？ *(Anything else I can do for you?)* |
+| 5 | ありがとうございました。また　きてね。 *(Thank you! Come again!)* |
+| 6 | ゲーム中にためた　コインでアイテムを　買うことが　できるわ。 *(Buy items with the coins you've saved in games.)* |
+| 7 | あなたが持っている　アイテムを売ってコインに　換えることが　できるわ。 *(Sell items you have and turn them into coins.)* |
+| 8 | あなたの持っている　アイテムにきがえることが　できるわ。 *(Dress up in items you have.)* |
+| 9 | きせかえショップを　やめてメインメニューに　もどるわ。 *(Leave the Dress-Up Shop and go back to the main menu.)* |
 
 The collection entry for BGM (C21) is one of the things Tour mode opens
 (TourMsg 266; see [Tour mode](tours/README.md#rewards-and-unlocks)), and so
@@ -108,14 +108,14 @@ The save and quit texts (`Park_SaveAndAskContinue` shows C60–C62 and C65,
 
 | Id | Text |
 |---|---|
-| 59 | セーブデータを上書きします。　よろしいですか？ |
-| 60 | セーブ中です。でんげんを切らずに　お待ちください。 |
-| 61 | セーブが　かんりょうしました！ |
-| 62 | このままゲームを　つづけますか？ |
-| 63 | セーブせずに終了すると　前にセーブしたところまで　もどっちゃいますよ。 |
-| 64 | それでもセーブせずに　終了しますか？ |
-| 65 | おつかれさまでした！また　遊びましょうね！ |
-| 69 | あれ　やめちゃうんですね。 |
+| 59 | セーブデータを上書きします。　よろしいですか？ *(Overwrite your save data. OK?)* |
+| 60 | セーブ中です。でんげんを切らずに　お待ちください。 *(Saving... Please don't turn off the power.)* |
+| 61 | セーブが　かんりょうしました！ *(Save complete!)* |
+| 62 | このままゲームを　つづけますか？ *(Keep playing?)* |
+| 63 | セーブせずに終了すると　前にセーブしたところまで　もどっちゃいますよ。 *(If you quit without saving, you'll return to where you last saved.)* |
+| 64 | それでもセーブせずに　終了しますか？ *(Quit without saving anyway?)* |
+| 65 | おつかれさまでした！また　遊びましょうね！ *(Thanks for playing! Let's play again!)* |
+| 69 | あれ　やめちゃうんですね。 *(Oh, you're stopping?)* |
 
 C66–C68 are the questions about resuming a suspended game.
 `Park_NoSuspendData` shows C70 or C71, which say that the Tour mode or Free
@@ -134,7 +134,9 @@ outfits (`Park_PickOutfit`). `Park_ConfirmRegistration` stores them at
 `Park_CheckLowBattery` shows P202 when `GameData_ShouldWarnLowBattery`
 reports a low battery and `0x021BA624` +0x124 is not yet set, then sets it:
 
-> でんちが　なくなってきました。このまま　ゲームを[2F9]けると　とちゅうででんげんが　切れるかもしれません。はやめのじゅうでんを　おすすめします。
+> でんちが　なくなってきました。このまま　ゲームを続けると　とちゅうででんげんが　切れるかもしれません。はやめのじゅうでんを　おすすめします。
+>
+> *The battery is running low. If you keep playing, the power may go off partway through. We recommend charging it soon.*
 
 ## Sources
 

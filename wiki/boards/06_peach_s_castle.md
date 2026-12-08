@@ -4,13 +4,13 @@
 
 | | |
 |---|---|
-| Name in the ROM | ピーチ城 |
+| Name in the ROM | ピーチ城 *(Peach's Castle)* |
 | English name | Peach's Castle |
 | Series | Super Mario |
 | Map id | 6 |
 | Map data | overlay 10, header at `0x0224ec10` |
 | Map select | slot 10 of 14 (table `0x0223524A` in overlay 1) |
-| Opened in Free Play by | [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 2, first clear |
+| Opened in Free Play by | [Tour 4: にいさんとの思い出　キノコ王国一周ツアー *(Mushroom Kingdom Memories Tour)*](../tours/04_tour.md) stage 2, first clear |
 | Districts | 8 |
 | Squares | 59 |
 | Default target | 20000 G |
@@ -23,38 +23,40 @@
 ThemeParkSysMsg 40, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
 
 > ピーチ姫がすむキノコ王国のお城。スーパーマリオ64などに登場。ドカンがはりめぐらされ　マスはスイッチでくっついたりはなれたりするトリッキーなマップだ。
+>
+> *Peach's Castle, from Super Mario 64 and more. Warp Pipes and switches join and split squares.*
 
 ## Districts
 
 | # | Name in the ROM | Squares |
 |---|---|---|
-| 0 | ピーチのへや | 4 |
-| 1 | かいぎしつ | 4 |
-| 2 | エントランス | 4 |
-| 3 | えっけんの間 | 4 |
-| 4 | しつむしつ | 4 |
-| 5 | ぎょくざ | 4 |
-| 6 | ピーチガーデン | 6 |
-| 7 | じょうもん | 6 |
+| 0 | ピーチのへや *(Peach's Room)* | 4 |
+| 1 | かいぎしつ *(Council Room)* | 4 |
+| 2 | エントランス *(Entrance Hall)* | 4 |
+| 3 | えっけんの間 *(Audience Hall)* | 4 |
+| 4 | しつむしつ *(Office)* | 4 |
+| 5 | ぎょくざ *(Throne Room)* | 4 |
+| 6 | ピーチガーデン *(Peach Gardens)* | 6 |
+| 7 | じょうもん *(Main Gate)* | 6 |
 
 ## Squares by type
 
 | Type | Label in the ROM | Count |
 |---|---|---|
-| 0 | スペード | 2 |
-| 1 | ハート | 2 |
-| 2 | ダイヤ | 2 |
-| 3 | クローバー | 2 |
-| 6 | 超ラッキー | 1 |
-| 7 | チャンスカード | 1 |
-| 8 | 休日 | 2 |
-| 9 | ぎんこう | 1 |
-| 10 | カジノ | 1 |
-| 11 | お店 | 34 |
-| 12 | 空き地 | 2 |
-| 14 | ダイス | 1 |
-| 15 | 土管 | 4 |
-| 17 | 変形スイッチ | 4 |
+| 0 | スペード *(Spade)* | 2 |
+| 1 | ハート *(Heart)* | 2 |
+| 2 | ダイヤ *(Diamond)* | 2 |
+| 3 | クローバー *(Club)* | 2 |
+| 6 | 超ラッキー *(Boom)* | 1 |
+| 7 | チャンスカード *(Venture)* | 1 |
+| 8 | 休日 *(Take-a-break)* | 2 |
+| 9 | ぎんこう *(Bank)* | 1 |
+| 10 | カジノ *(Arcade)* | 1 |
+| 11 | お店 *(Shop)* | 34 |
+| 12 | 空き地 *(Vacant Plot)* | 2 |
+| 14 | ダイス *(Roll-on)* | 1 |
+| 15 | 土管 *(Warp Pipe)* | 4 |
+| 17 | 変形スイッチ *(Switch)* | 4 |
 
 ## Notes
 
@@ -64,4 +66,4 @@ ThemeParkSysMsg 40, shown under the map select screen for this board (`MapSelect
 
 ## Tour mode
 
-- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 2 (target 15000 G)
+- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー *(Mushroom Kingdom Memories Tour)*](../tours/04_tour.md) stage 2 (target 15000 G)

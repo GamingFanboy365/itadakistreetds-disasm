@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Character id | 1 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
-| Name in the ROM | プリン |
-| Reading in the ROM | プリン |
+| Name in the ROM | プリン *(Princessa)* |
+| Reading in the ROM | プリン *(Princessa)* |
 | English name | Pudding |
 | Series | Dragon Quest |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
@@ -20,10 +20,10 @@
 
 Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
 
-- 3: プリンのずきん
-- 55: プリンのローブ
+- 3: プリンのずきん *(Princessa Hood)*
+- 55: プリンのローブ *(Princessa Robe)*
 
 ## Tour mode
 
-- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 2
-- [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 2
+- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー *(Mushroom Kingdom Memories Tour)*](../tours/04_tour.md) stage 2
+- [Tour 5: メロメロ！　美人だらけのいたストツアー *(Smitten! The Beauties' Tour)*](../tours/05_tour.md) stage 2

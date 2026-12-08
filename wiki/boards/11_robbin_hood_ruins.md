@@ -4,13 +4,13 @@
 
 | | |
 |---|---|
-| Name in the ROM | カンダタ遺跡 |
+| Name in the ROM | カンダタ遺跡 *(Robbin' Hood Ruins)* |
 | English name | Robbin' Hood Ruins |
 | Series | Dragon Quest |
 | Map id | 11 |
 | Map data | overlay 15, header at `0x0224f7f0` |
 | Map select | slot 6 of 14 (table `0x0223524A` in overlay 1) |
-| Opened in Free Play by | [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 2, first clear |
+| Opened in Free Play by | [Tour 7: いっしょに　たんけん！　お宝はっくつツアー *(Let's Explore! Treasure Hunt Tour)*](../tours/07_tour.md) stage 2, first clear |
 | Districts | 7 |
 | Squares | 49 |
 | Default target | 16000 G |
@@ -23,36 +23,38 @@
 ThemeParkSysMsg 32, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
 
 > 少年ヤンガスと不思議のダンジョンに登場する　遺跡。大とうぞくカンダタが宝をかくした場所でスイッチで　ちけいがかわる　まさに不思議のダンジョンだ。
+>
+> *Ruins where Robbin' Hood hid his treasure, from Young Yangus. Switches reshape the land!*
 
 ## Districts
 
 | # | Name in the ROM | Squares |
 |---|---|---|
-| 0 | 小さなメダル | 4 |
-| 1 | ドラゴンキラー | 4 |
-| 2 | くさったパン | 4 |
-| 3 | 大きなパン | 4 |
-| 4 | チーズシールド | 4 |
-| 5 | トンネルの杖 | 4 |
-| 6 | そうこのつぼ | 6 |
+| 0 | 小さなメダル *(Mini Medal)* | 4 |
+| 1 | ドラゴンキラー *(Dragonsbane)* | 4 |
+| 2 | くさったパン *(Moldy Bread)* | 4 |
+| 3 | 大きなパン *(Big Bread)* | 4 |
+| 4 | チーズシールド *(Cheese Shield)* | 4 |
+| 5 | トンネルの杖 *(Tunnel Staff)* | 4 |
+| 6 | そうこのつぼ *(Storage Pot)* | 6 |
 
 ## Squares by type
 
 | Type | Label in the ROM | Count |
 |---|---|---|
-| 0 | スペード | 2 |
-| 1 | ハート | 2 |
-| 2 | ダイヤ | 2 |
-| 3 | クローバー | 2 |
-| 7 | チャンスカード | 1 |
-| 8 | 休日 | 1 |
-| 9 | ぎんこう | 1 |
-| 11 | お店 | 28 |
-| 12 | 空き地 | 2 |
-| 14 | ダイス | 1 |
-| 15 | 旅の扉 | 2 |
-| 17 | 変形スイッチ | 3 |
-| 19 | 大砲 | 2 |
+| 0 | スペード *(Spade)* | 2 |
+| 1 | ハート *(Heart)* | 2 |
+| 2 | ダイヤ *(Diamond)* | 2 |
+| 3 | クローバー *(Club)* | 2 |
+| 7 | チャンスカード *(Venture)* | 1 |
+| 8 | 休日 *(Take-a-break)* | 1 |
+| 9 | ぎんこう *(Bank)* | 1 |
+| 11 | お店 *(Shop)* | 28 |
+| 12 | 空き地 *(Vacant Plot)* | 2 |
+| 14 | ダイス *(Roll-on)* | 1 |
+| 15 | 旅の扉 *(Backstreet)* | 2 |
+| 17 | 変形スイッチ *(Switch)* | 3 |
+| 19 | 大砲 *(Cannon)* | 2 |
 
 ## Notes
 
@@ -62,4 +64,4 @@ ThemeParkSysMsg 32, shown under the map select screen for this board (`MapSelect
 
 ## Tour mode
 
-- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 2 (target 22000 G)
+- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー *(Let's Explore! Treasure Hunt Tour)*](../tours/07_tour.md) stage 2 (target 22000 G)

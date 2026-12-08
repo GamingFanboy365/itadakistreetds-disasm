@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Character id | 15 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
-| Name in the ROM | ヨッシー |
-| Reading in the ROM | ヨッシー |
+| Name in the ROM | ヨッシー *(Yoshi)* |
+| Reading in the ROM | ヨッシー *(Yoshi)* |
 | English name | Yoshi |
 | Series | Super Mario |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
@@ -17,12 +17,12 @@
 
 Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
 
-- 25: ヨッシーキャップ
-- 77: ヨッシースーツ
-- 170: ヨッシーのタマゴ
+- 25: ヨッシーキャップ *(Yoshi Cap)*
+- 77: ヨッシースーツ *(Yoshi Suit)*
+- 170: ヨッシーのタマゴ *(Yoshi's Egg)*
 
 ## Tour mode
 
-- [Tour 2: ヨッシーの　ワクワクおさんぽツアー](../tours/02_tour.md) stage 1
-- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 2
-- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 2
+- [Tour 2: ヨッシーの　ワクワクおさんぽツアー *(Yoshi's Exciting Stroll Tour)*](../tours/02_tour.md) stage 1
+- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー *(Genius! Great Wario's Power Tour)*](../tours/06_tour.md) stage 2
+- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー *(Let's Explore! Treasure Hunt Tour)*](../tours/07_tour.md) stage 2

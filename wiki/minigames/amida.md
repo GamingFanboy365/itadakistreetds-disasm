@@ -12,7 +12,7 @@ rooms below get a random arrangement of items (`Amida_CreateRoomItems`).
 | Item kind | Prize |
 |---|---|
 | 0, 4, 5 | coins × 10 × level G (`Amida_CalcCoinPrize`) |
-| 2, 6 | one どこでもカード |
+| 2, 6 | one どこでもカード *(Anywhere Card)* |
 | 7 | result 2 → card 102 (`ChanceEvt_RaiseShopPrice`) |
 | 8 | result 3 → card 103 (`ChanceEvt_OwnShopsOneTurnFee`) |
 | 1, 3 | nothing |

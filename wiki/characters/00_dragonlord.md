@@ -5,11 +5,11 @@
 | | |
 |---|---|
 | Character id | 0 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
-| Name in the ROM | 薔薇おう (shown as りゅうおう) |
-| Reading in the ROM | りゅうおう |
+| Name in the ROM | 薔薇おう (shown as りゅうおう *(Dragonlord)*) |
+| Reading in the ROM | りゅうおう *(Dragonlord)* |
 | English name | Dragonlord |
 | Series | Dragon Quest |
-| Opened in Free Play by | [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー](../tours/09_tour.md) stage 1, first clear |
+| Opened in Free Play by | [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー *(To Legend's Land! Erdrick Tour)*](../tours/09_tour.md) stage 1, first clear |
 | AI rank byte | 0 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkRyuou.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkRyuou.ena` |
 
@@ -21,10 +21,10 @@
 
 Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
 
-- 11: りゅうおうヘッド
-- 63: りゅうおうのローブ
-- 115: りゅうおうのつえ
+- 11: りゅうおうヘッド *(D.lord Head)*
+- 63: りゅうおうのローブ *(D.lord Robe)*
+- 115: りゅうおうのつえ *(D.lord Staff)*
 
 ## Tour mode
 
-- [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー](../tours/09_tour.md) stage 1
+- [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー *(To Legend's Land! Erdrick Tour)*](../tours/09_tour.md) stage 1

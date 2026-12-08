@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Character id | 13 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
-| Name in the ROM | ピーチ |
-| Reading in the ROM | ピーチ |
+| Name in the ROM | ピーチ *(Peach)* |
+| Reading in the ROM | ピーチ *(Peach)* |
 | English name | Peach |
 | Series | Super Mario |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
@@ -17,12 +17,12 @@
 
 Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
 
-- 23: ピーチヘア
-- 33: ピーチスポーツヘア
-- 75: ピーチのドレス
-- 85: ピーチのスポーツ服
-- 127: ピーチのパラソル
+- 23: ピーチヘア *(Peach's Hair)*
+- 33: ピーチスポーツヘア *(Peach Gym Hair)*
+- 75: ピーチのドレス *(Peach's Dress)*
+- 85: ピーチのスポーツ服 *(Peach Gym Wear)*
+- 127: ピーチのパラソル *(Peach's Parasol)*
 
 ## Tour mode
 
-- [Tour 10: 決戦クッパ城！　いたスト王座決定戦](../tours/10_tour.md) stage 1
+- [Tour 10: 決戦クッパ城！　いたスト王座決定戦 *(Bowser's Castle! Title Showdown)*](../tours/10_tour.md) stage 1

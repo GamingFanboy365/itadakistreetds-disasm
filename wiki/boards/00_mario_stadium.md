@@ -4,13 +4,13 @@
 
 | | |
 |---|---|
-| Name in the ROM | マリオスタジアム |
+| Name in the ROM | マリオスタジアム *(Mario Stadium)* |
 | English name | Mario Stadium |
 | Series | Super Mario |
 | Map id | 0 |
 | Map data | overlay 4, header at `0x0224f318` |
 | Map select | slot 11 of 14 (table `0x0223524A` in overlay 1) |
-| Opened in Free Play by | [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1, first clear |
+| Opened in Free Play by | [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー *(Genius! Great Wario's Power Tour)*](../tours/06_tour.md) stage 1, first clear |
 | Districts | 6 |
 | Squares | 38 |
 | Default target | 13000 G |
@@ -23,38 +23,40 @@
 ThemeParkSysMsg 35, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
 
 > スーパーマリオスタジアムに登場するビーチサイドにある球場。マップも　グランドをモチーフにしておりマークを集めたらぎんこうへホームイン。得点ならぬ賞金ゲット！
+>
+> *A beachside ballpark from Mario Superstar Baseball. Get suits, then run home to the bank!*
 
 ## Districts
 
 | # | Name in the ROM | Squares |
 |---|---|---|
-| 0 | キャッチャー | 4 |
-| 1 | サード | 4 |
-| 2 | ファースト | 4 |
-| 3 | レフト | 4 |
-| 4 | センター | 4 |
-| 5 | ライト | 4 |
+| 0 | キャッチャー *(Catcher)* | 4 |
+| 1 | サード *(Third Base)* | 4 |
+| 2 | ファースト *(First Base)* | 4 |
+| 3 | レフト *(Left Field)* | 4 |
+| 4 | センター *(Center Field)* | 4 |
+| 5 | ライト *(Right Field)* | 4 |
 
 ## Squares by type
 
 | Type | Label in the ROM | Count |
 |---|---|---|
-| 0 | スペード | 1 |
-| 1 | ハート | 1 |
-| 2 | ダイヤ | 1 |
-| 3 | クローバー | 1 |
-| 5 | ラッキー | 1 |
-| 7 | チャンスカード | 3 |
-| 8 | 休日 | 1 |
-| 9 | ぎんこう | 1 |
-| 10 | カジノ | 1 |
-| 11 | お店 | 24 |
-| 13 | 株屋 | 1 |
-| 14 | ダイス | 2 |
+| 0 | スペード *(Spade)* | 1 |
+| 1 | ハート *(Heart)* | 1 |
+| 2 | ダイヤ *(Diamond)* | 1 |
+| 3 | クローバー *(Club)* | 1 |
+| 5 | ラッキー *(Boon)* | 1 |
+| 7 | チャンスカード *(Venture)* | 3 |
+| 8 | 休日 *(Take-a-break)* | 1 |
+| 9 | ぎんこう *(Bank)* | 1 |
+| 10 | カジノ *(Arcade)* | 1 |
+| 11 | お店 *(Shop)* | 24 |
+| 13 | 株屋 *(Stockbroker)* | 1 |
+| 14 | ダイス *(Roll-on)* | 2 |
 
 ## Notes
 
 
 ## Tour mode
 
-- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1 (target 15000 G)
+- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー *(Genius! Great Wario's Power Tour)*](../tours/06_tour.md) stage 1 (target 15000 G)

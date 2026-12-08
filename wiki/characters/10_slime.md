@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Character id | 10 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
-| Name in the ROM | スライム |
-| Reading in the ROM | スライム |
+| Name in the ROM | スライム *(Slime)* |
+| Reading in the ROM | スライム *(Slime)* |
 | English name | Slime |
 | Series | Dragon Quest |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
@@ -17,11 +17,11 @@
 
 Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
 
-- 1: スライムマスク
-- 53: スライムスーツ
-- 117: スライムマラカス
+- 1: スライムマスク *(Slime Mask)*
+- 53: スライムスーツ *(Slime Suit)*
+- 117: スライムマラカス *(Slime Maracas)*
 
 ## Tour mode
 
-- [Tour 1: トロデーンで　遊んでーんツアー](../tours/01_tour.md) stage 1
-- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 1
+- [Tour 1: トロデーンで　遊んでーんツアー *(The Trodain Playtime Tour)*](../tours/01_tour.md) stage 1
+- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー *(Mushroom Kingdom Memories Tour)*](../tours/04_tour.md) stage 1

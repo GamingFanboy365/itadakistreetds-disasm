@@ -30,13 +30,13 @@
 
 | Type | Label in the ROM | Count |
 |---|---|---|
-| 12 | 空き地 | 34 |
+| 12 | 空き地 *(Vacant Plot)* | 34 |
 
 ## Notes
 
 - The header's id is 0x7F and its name is an empty string. Its districts are
   named `Area01`–`Area06` and list no squares (their count bytes are 6 or 4, every slot 0xFF); all 34 squares are type 12
-  (空き地), and none has a neighbour.
+  (空き地 *(Vacant Plot)*), and none has a neighbour.
 - The only reader found is `MapPreview_BuildOverlay1B`, which draws a map
   preview from this header (`MapSelect_RestoreSubScreen` calls it). See
   [board format](../../docs/formats/board.md).

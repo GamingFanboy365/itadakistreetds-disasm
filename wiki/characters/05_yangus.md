@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Character id | 5 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
-| Name in the ROM | ヤンガス |
-| Reading in the ROM | ヤンガス |
+| Name in the ROM | ヤンガス *(Yangus)* |
+| Reading in the ROM | ヤンガス *(Yangus)* |
 | English name | Yangus |
 | Series | Dragon Quest |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
@@ -20,10 +20,10 @@
 
 Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
 
-- 7: ヤンガスのぼうし
-- 59: ヤンガスの服
+- 7: ヤンガスのぼうし *(Yangus's Hat)*
+- 59: ヤンガスの服 *(Yangus's Outfit)*
 
 ## Tour mode
 
-- [Tour 2: ヨッシーの　ワクワクおさんぽツアー](../tours/02_tour.md) stage 1
-- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 1
+- [Tour 2: ヨッシーの　ワクワクおさんぽツアー *(Yoshi's Exciting Stroll Tour)*](../tours/02_tour.md) stage 1
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー *(Thrills! Horror Adventure Tour)*](../tours/03_tour.md) stage 1
