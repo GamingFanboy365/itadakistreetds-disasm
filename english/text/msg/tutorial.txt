@@ -1,0 +1,552 @@
+#### 0
+Basic Rules
+
+#### 1
+Welcome to Fortune Street!
+
+#### 2
+I'm Jessica, and I'll be{01}
+your teacher for these rules.{01}
+Nice to meet you!
+
+#### 3
+Now then, Fortune Street{01}
+is a game a bit like{01}
+a board game race.
+
+#### 4
+You roll the die,{01}
+then move that many{01}
+squares along the board...
+
+#### 5
+...buying shops and stocks.{01}
+Your goal is to get richer{01}
+than anyone else!
+
+#### 6
+First, roll the die.{01}
+You can move that many{01}
+squares.
+
+#### 7
+At a fork, arrows show{01}
+the ways you can go.{01}
+Pick whichever you like.
+
+#### 8
+...So that's how you move!{01}
+Next, I'll explain{01}
+your salary.
+
+#### 9
+Collect the 4 suits and{01}
+return to the bank to get it.
+
+#### 10
+Oh, and the bank is the{01}
+square you were just on.
+
+#### 11
+The suits are...
+
+#### 12
+The suits are...{01}
+Spade,
+
+#### 13
+The suits are...{01}
+Spade, Heart,
+
+#### 14
+The suits are...{01}
+Spade, Heart, Diamond
+
+#### 15
+The suits are...{01}
+Spade, Heart, Diamond{01}
+and Club. That's 4 in all!
+
+#### 16
+Collect all 4, go back{01}
+to the bank, and you'll{01}
+get your salary!
+
+#### 17
+Also, stop on a suit square{01}
+or a Venture square to{01}
+draw a venture card.
+
+#### 18
+Some cards say good things,{01}
+and some say bad things.{01}
+It's pretty thrilling!
+
+#### 19
+Now, the lower screen.{01}
+First, look at the left.{01}
+This is the map...
+
+#### 20
+It shows at a glance whose{01}
+shops are where, and where{01}
+everyone is. Very handy!
+
+#### 21
+Next, look at the table{01}
+on the right. This is{01}
+the net worth table...
+
+#### 22
+It shows how much gold{01}
+and how many assets{01}
+everyone has.
+
+#### 23
+The left number is gold,
+
+#### 24
+The left number is gold,{01}
+and the right is net worth.
+
+#### 25
+Net worth is your gold,{01}
+plus the value of your stocks{01}
+and your shops.
+
+#### 26
+At the start, I said the goal{01}
+was to get richer than{01}
+anyone else, but...
+
+#### 27
+To be exact...
+
+#### 28
+...it's to build up a net worth{01}
+over the target amount{01}
+and return to the bank.
+
+#### 29
+But if anyone goes{01}
+bankrupt, the game{01}
+ends right there.
+
+#### 30
+Then whoever has the most{01}
+net worth is the winner.
+
+#### 31
+Just collect the 4 suits{01}
+and go back to the bank.{01}
+Your net worth will grow!
+
+#### 32
+That's the basic rules!{01}
+If anything's unclear,{01}
+just ask me again.
+
+#### 33
+Shops
+
+#### 34
+This time, I'll{01}
+explain shops.
+
+#### 35
+See the squares with{01}
+signboards like this?{01}
+Those are shop squares.
+
+#### 36
+A signboard means the shop{01}
+doesn't have an owner yet.
+
+#### 37
+You can buy a shop with no{01}
+owner by paying the gold{01}
+written on its signboard.
+
+#### 38
+Once someone buys a shop,{01}
+it gets painted in{01}
+that person's color.
+
+#### 39
+A shop's color matches the{01}
+net worth table, so you can{01}
+tell at once who owns it!
+
+#### 40
+The number at the bottom{01}
+of the square is its fee.
+
+#### 41
+When others stop at your{01}
+shop, they pay you the fee!
+
+#### 42
+But when you stop at{01}
+someone else's shop,{01}
+you have to pay the fee.
+
+#### 43
+If you stop at your own shop,{01}
+you can invest in it.
+
+#### 44
+To invest means to put your{01}
+own gold into your shop{01}
+to raise its value.
+
+#### 45
+The higher a shop's value,{01}
+the higher the fee it earns!
+
+#### 46
+Investing is a big part{01}
+of winning Fortune Street.{01}
+So don't forget it!
+
+#### 47
+Next, I'll explain districts!
+
+#### 48
+A group of shops in a row{01}
+is called a district.
+
+#### 49
+See the colored frames{01}
+around the shop squares?
+
+#### 50
+Shops with the same frame{01}
+color are in the same district.
+
+#### 51
+For example, this shop...
+
+#### 52
+For example, this shop...{01}
+this shop...
+
+#### 53
+For example, this shop...{01}
+this shop...{01}
+this shop...
+
+#### 54
+...and this shop are all{01}
+in the same district.
+
+#### 55
+Owning lots of shops in{01}
+the same district is a really{01}
+good deal!
+
+#### 56
+Each shop's fee goes up,{01}
+and you can invest{01}
+more in them, too.
+
+#### 57
+And if you can buy up{01}
+every shop in a district,{01}
+it's a chance to clean up!
+
+#### 58
+See? When you buy shops,{01}
+try to buy ones in the{01}
+same district if you can.
+
+#### 59
+Some boards have shops with{01}
+no price on the signboard.{01}
+These are vacant plots.
+
+#### 60
+On a vacant plot, you can{01}
+build a special kind of shop.
+
+#### 61
+Only the one who buys{01}
+the vacant plot gets{01}
+to decide what to build.
+
+#### 62
+To see what kinds of shops{01}
+you can build, buy one{01}
+and try it yourself!
+
+#### 63
+Making Money
+
+#### 64
+Now I'll teach you about{01}
+stocks, a very important{01}
+part of this game.
+
+#### 65
+By buying stock, anyone can{01}
+own a share of any district.
+
+#### 66
+Anyone means you don't need{01}
+a shop of your own{01}
+in that district.
+
+#### 67
+Owning stock has{01}
+lots of perks!
+
+#### 68
+First, when someone pays{01}
+a fee in your stock's district,{01}
+you get a dividend.
+
+#### 69
+Even if they paid at a shop{01}
+that isn't yours, it counts.{01}
+What a great deal!
+
+#### 70
+What's more, when shops{01}
+grow, that district's{01}
+stock price goes up!
+
+#### 71
+So if you buy up stock{01}
+while its price is low...
+
+#### 72
+...then invest in that{01}
+district's shops while you{01}
+still hold it, you clean up!
+
+#### 73
+And a stock's price doesn't{01}
+only go up when someone{01}
+invests in a shop.
+
+#### 74
+When you buy stock, if you{01}
+buy 10 or more at once...
+
+#### 75
+When you buy stock, if you{01}
+buy 10 or more at once...{01}
+the price goes up a little!
+
+#### 76
+But if you sell{01}
+10 or more at once...
+
+#### 77
+But if you sell{01}
+10 or more at once...{01}
+the price goes down.
+
+#### 78
+You don't want your stock to{01}
+drop, right? So when selling,{01}
+it's best to sell 9 or less.
+
+#### 79
+But if others hold lots of{01}
+stock in a district, selling{01}
+10 to drop the price works.
+
+#### 80
+By the way, where can{01}
+you buy stock? Well...
+
+#### 81
+At a stockbroker...
+
+#### 82
+At a stockbroker...{01}
+or at the bank.
+
+#### 83
+Stop right on a stockbroker,{01}
+or press A as you pass{01}
+the bank. That's all!
+
+#### 84
+That's about it for stocks.{01}
+If you've got all that,{01}
+let's play!
+
+#### 85
+You can read the rest{01}
+after you've played a game.
+
+#### 86
+Stock Tactics
+
+#### 87
+How's it going? Having fun{01}
+with Fortune Street?
+
+#### 88
+This time, I'll teach you{01}
+a special trick for winning{01}
+Fortune Street.
+
+#### 89
+When you own lots of shops{01}
+in one district, it's your{01}
+chance to clean up!
+
+#### 90
+Buy lots of stock in a{01}
+district where you have many{01}
+shops, then invest in them!
+
+#### 91
+For example...
+
+#### 92
+For example... look here.{01}
+You now have 198 shares{01}
+of this district's stock.
+
+#### 93
+Now, if you invest the max{01}
+of 999G in a shop there...
+
+#### 94
+Ready?{01}
+Watch closely!
+
+#### 95
+See?{01}
+The stock price went{01}
+way up!
+
+#### 96
+Buying a district's stock and{01}
+investing in its shops is{01}
+called stock-up investing.
+
+#### 97
+The key to stock-up investing{01}
+is to hold lots of stock,{01}
+then invest to the max.
+
+#### 98
+Lots of shops in a district{01}
+mean high max capital, so{01}
+you can invest many times.
+
+#### 99
+That's why owning lots of{01}
+shops in one district gives{01}
+you a chance!
+
+#### 100
+The more stock you have,{01}
+the more you'll make{01}
+when you invest, but...
+
+#### 101
+Get too greedy, and others{01}
+might get in your way.
+
+#### 102
+You can buy up to 99 shares{01}
+at once, so after 2 buys, or{01}
+198, it's time to invest.
+
+#### 103
+Aim for about 198. If others{01}
+are moving fast, invest{01}
+a bit early...
+
+#### 104
+Or if you're in the lead,{01}
+save up stock slowly, then{01}
+invest all at once!
+
+#### 105
+If you can adapt to{01}
+any situation, you'll be{01}
+unbeatable!
+
+#### 106
+With No Shops
+
+#### 107
+Playing Fortune Street,{01}
+sometimes you just can't{01}
+buy any shops, right?
+
+#### 108
+When that happens, buy stock{01}
+in a district full of{01}
+other people's shops.
+
+#### 109
+Huh?{01}
+Why would you do that?
+
+#### 110
+Let's try it and see.{01}
+Look over there...
+
+#### 111
+That's a district someone else{01}
+dominates. Buy some{01}
+of its stock.
+
+#### 112
+Then, when the shop owner{01}
+invests in that district...
+
+#### 113
+See? You just held stock,{01}
+and you made a lot, too!
+
+#### 114
+This is called piggybacking.{01}
+It's a real technique!
+
+#### 115
+...What if the shop owner{01}
+notices and doesn't invest?
+
+#### 116
+That's fine too!{01}
+It means you're slowing{01}
+your rival down, right?
+
+#### 117
+Piggybacking is less about{01}
+profiting than making{01}
+them hold off investing.
+
+#### 118
+But you can't win just by{01}
+piggybacking. Use that time{01}
+to turn things around!
+
+#### 119
+That's where your skill{01}
+comes in!
+
+#### 120
+I've shown you lots of{01}
+techniques so far, but...
+
+#### 121
+the heart of Fortune Street{01}
+is to have fun playing.
+
+#### 122
+Sure, it's nicer to win, but{01}
+even if you lose, having fun{01}
+is what counts most.
+
+#### 123
+Now, let's go have fun{01}
+with Fortune Street!

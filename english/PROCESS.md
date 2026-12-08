@@ -413,3 +413,37 @@ How the work is done, in general:
   is shown by the DS Download Play child, which runs its own program
   (`files/dl/main.srl`) with its own font; that program is not yet
   disassembled.
+
+## tutorial (the rule lessons)
+
+* All 124 messages translated: the five lessons the hub's ルール説明 menu
+  starts, taught by Jessica on a small board. The lessons are board scripts
+  (`/script/tutorial/rule00.bin`-`rule04.bin`, path from
+  `BoardCmdQueue_FormatScriptPath`); no code holds the message ids, the
+  scripts do.
+* Found in the code: script command 0x25 (`BoardCmdStart25_PrintMsg`,
+  `BoardCmd_PrintMsg`) prints into the TextBox `BoardCmd_OpenTextBox` (ov00
+  0x02209410) opens 22 tiles wide and 6 high: 176 px, 3 lines of 16. Command
+  0x2A (`BoardCmdStart2A_ShowBanner`, `BoardBanner_Open`) shows each lesson's
+  title (#0, #33, #63, #86, #106) in a 96 px text sprite at the top left.
+* Found in the emulator:
+  * Jessica's balloon holds 176 px a line, but the page marker (a quill)
+    is drawn at the right end of the third line, from about 162 px in. "high,
+    so you can invest often." lost "n." under it; "...stock, OK?" (159 px)
+    just touched it. The Japanese third lines are at most 155 px. So
+    `limits.cfg` gives the file 174 px, `lines=3` and `marker=158`, a new
+    `textcheck.py` word: the most the last line may hold.
+  * The title is centred on a pill about 90 px wide; the widest Japanese
+    title is 87 px, so the titles get 86. A 141 px test title (wider than
+    the 96 px sprite) left the screen white: the game hung.
+* Words: the lessons' two named tricks, 株持ち増資 (buying a district's stock,
+  then investing in its shops) and あいのり (buying stock in a rival's
+  district to share in their investments), have no Fortune Street name. They
+  are called stock-up investing and piggybacking. 総資産表 (the table on the
+  lower screen) is the net worth table. いたスト, the series' short name, is
+  written Fortune Street in full; #3, which explains the short name, says
+  instead that the game is like a board game race. マークマス and the ［？］
+  square are the suit squares and the Venture squares, as in Fortune Street.
+* Tested in an emulator: lesson 1 (#0-#15), lesson 4 (#86-#105) and lesson
+  5 (#106-#123, the widest title), each line read in its balloon.
+

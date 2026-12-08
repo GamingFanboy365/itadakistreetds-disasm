@@ -123,7 +123,9 @@ it was checked.
    `limits.cfg`, e.g. the square descriptions `GameSysMsg` #138–160) takes
    10 px a character. Where a window has fewer lines than a long text
    would need, end its `limits.cfg` line with `lines=<n>`; `textcheck.py`
-   then counts the lines too (a window shows no more than it has).
+   then counts the lines too (a window shows no more than it has). Where the
+   window draws its page marker at the end of its last line, add
+   `marker=<px>`: the most that line may hold.
 5. `make english`, and check the screen in an emulator where you can.
 
 Done: `GameSysMsg` (the board's system messages) and `ThemeParkSysMsg` (the
@@ -131,8 +133,8 @@ menus: opponent select and the character profiles, the board descriptions,
 rule help, turn order, results and awards, member cards and friends,
 records, collection, the music titles, the member registration) and
 `ThemeParkCharaMsg` (the hub host's lines and the menu help), `CardMsg`
-(the venture cards), `chanceEventMsg` (what each card does) and `shopMsg`
-(the Dress-Up Shop). Message
+(the venture cards), `chanceEventMsg` (what each card does), `shopMsg`
+(the Dress-Up Shop) and `tutorial` (Jessica's five rule lessons). Message
 #76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words

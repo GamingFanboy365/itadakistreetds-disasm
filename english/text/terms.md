@@ -74,6 +74,12 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 配当 | dividend |
 | 払いもどし | refund (selling a shop back) |
 | 買い取り | buyout |
+| マークマス | suit square |
+| ［？］マークのマス | Venture square |
+| カンバン | signboard (an unowned shop's price sign) |
+| 総資産表 | net worth table |
+| 株持ち増資 | stock-up investing (a lesson's name for a trick; no Fortune Street name) |
+| あいのり | piggybacking (likewise) |
 
 Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
 Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,
