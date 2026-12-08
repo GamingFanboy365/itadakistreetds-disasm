@@ -142,7 +142,7 @@ def write_txt(path, m, oid, hdr, b, labels):
     L.append('header +0x1F squares           %d' % b['ns'])
     L.append('header +0x20/+0x21 extent      %d x %d  (x24 -> map +0x1E/+0x20)' % (b['w'], b['h']))
     v = b['vals']
-    L.append('header +0x34                   %d  (map +0x5C; printed by MapSelect_PrintMapValue)' % v[0])
+    L.append('header +0x34 default target    %d  (map +0x5C = board data +0x1B4 -> target +0x128 in ScenePark_Update; MapSelect_PrintMapValue "%%dG")' % v[0])
     L.append('header +0x38 dice maximum      %d  (board data +0x1B8 -> dice +0x24)' % v[1])
     L.append('header +0x3C starting cash     %d  (board data +0x1BC -> Player_Init)' % v[2])
     L.append('header +0x40 prize money base  %d  (board data +0x1AC, Player_CalcPrizeMoney)' % v[3])

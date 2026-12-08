@@ -1,0 +1,54 @@
+# スラバッカ島 (Slimenia)
+
+[Wiki index](../README.md) · [All boards](README.md)
+
+| | |
+|---|---|
+| Name in the ROM | スラバッカ島 |
+| English name | Slimenia |
+| Series | Dragon Quest |
+| Map id | 12 |
+| Map data | overlay 16, header at `0x0224eb0c` |
+| Map select | slot 5 of 14 (table `0x0223524A` in overlay 1) |
+| Districts | 9 |
+| Squares | 61 |
+| Default target | 20000 G |
+| Starting cash | 2000 G |
+| Salary | 300 G + 150 G per level above 1 (+ a tenth of shop value) |
+| Dice | 1–7 |
+
+## Districts
+
+| # | Name in the ROM | Squares |
+|---|---|---|
+| 0 | スーランの町 | 4 |
+| 1 | カラカラ水源 | 4 |
+| 2 | しっぽ団 | 4 |
+| 3 | スーランビーチ | 4 |
+| 4 | ノッケの森 | 4 |
+| 5 | ニコミスキ鉱山 | 4 |
+| 6 | メラゾマ火山 | 4 |
+| 7 | ミオ・ロシタル | 4 |
+| 8 | ウルオッター川 | 5 |
+
+## Squares by type
+
+| Type | Label in the ROM | Count |
+|---|---|---|
+| 0 | スペード | 2 |
+| 1 | ハート | 2 |
+| 2 | ダイヤ | 2 |
+| 3 | クローバー | 2 |
+| 5 | ラッキー | 1 |
+| 6 | 超ラッキー | 1 |
+| 7 | チャンスカード | 2 |
+| 8 | 休日 | 1 |
+| 9 | ぎんこう | 1 |
+| 10 | カジノ | 1 |
+| 11 | お店 | 36 |
+| 12 | 空き地 | 1 |
+| 13 | 株屋 | 2 |
+| 14 | ダイス | 2 |
+| 15 | 旅の扉 | 4 |
+| 19 | 大砲 | 1 |
+

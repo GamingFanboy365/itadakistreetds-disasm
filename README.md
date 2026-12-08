@@ -87,7 +87,7 @@ tools/gfxrefs.py       list every call that loads a graphics file, with its argu
 tools/assets.py        graphics extractor (make assets)
 tools/boards.py        board map dumper (make assets)
 config/asset_rules.txt palette choices made at run time, each with the code that proves it
-docs/                  notes on the code and file formats (docs/overlays.md = what each overlay is; docs/unused_content.md = unused content found so far; docs/notes/ = rough working notes)
+docs/                  notes on the code and file formats (docs/overlays.md = what each overlay is; docs/unused_content.md = unused content found so far; docs/wiki/ = pages on in-game subjects; docs/notes/ = rough working notes)
 english/               English translation patch, kept separate from the disassembly (see english/README.md)
 ```
 

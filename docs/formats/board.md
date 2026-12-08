@@ -28,7 +28,7 @@ schematic of the squares at their grid positions with a line per link.
 | 0x28 | 4 | → square records | `Square_InitFromMapData`, `MapPreview_Build` |
 | 0x2C | 4 | → link table (map +0x6C and +0x70) | `Square_ResetAtCell`, `Square_GetNeighbor`, `BoardMapObj_GetExitMask` |
 | 0x30 | 4 | → shop-name pointers (map +0x74 = board data +0x1CC) | `MsgCC10_InsertSquareName` |
-| 0x34 | 4 | value → map +0x5C | `MapSelect_PrintMapValue` (`%d`) |
+| 0x34 | 4 | default target amount → map +0x5C (= board data +0x1B4) | `ScenePark_Update` copies board +0x1B4 to the target amount at board +0x128 after `BoardMap_Load`; `MapSelect_PrintMapValue` prints it as `%dG`. Rule settings, tour mode (table 0x0223906A) and `WlBoardStart_SetRules` / `Download_SetRules` set +0x128 their own way |
 | 0x38 | 4 | dice maximum → map +0x60 | board data +0x1B8 → dice +0x24 |
 | 0x3C | 4 | starting cash → map +0x64 | board data +0x1BC → `Player_Init` (`Board_InitPlayers`) |
 | 0x40 | 4 | prize money base → map +0x54 | board data +0x1AC, `Player_CalcPrizeMoney` |

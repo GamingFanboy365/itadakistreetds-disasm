@@ -1,0 +1,17 @@
+# Itadaki Street DS wiki
+
+Pages on in-game subjects, one per subject. They sit apart from the code and
+file-format notes in [docs/](../) and link to them for the details.
+
+Every fact on these pages comes from the ROM (through this disassembly, with
+the code or data address given) or from a named outside source, which is
+linked. Where the two disagree, the page says so and gives both. Names and
+labels the game stores are quoted as the ROM has them.
+
+## Pages
+
+- [Boards](boards/README.md): the 15 board maps and the unnamed map in
+  overlay 19, one page each.
+
+More subjects (characters, tour mode, chance cards, square types, the stock
+system, minigames) will get their own pages as they are written.
