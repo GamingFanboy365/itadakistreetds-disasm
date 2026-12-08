@@ -20,7 +20,6 @@ main_0209139C.s
 main_020993D0.s
 main_020A13E0.s
 main_020A93E4.s
-main_020CAD98.s
 itcm_01FF8000.s
 dtcm_027E0000.s
 autoload_list_020CEB00.s

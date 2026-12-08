@@ -21,7 +21,7 @@ The ROM is rebuilt byte-for-byte from the assembly sources in `asm/`.
 |---|---:|---|---|
 | Matching build (ROM rebuilt byte-identical from asm) | 20% | `██████████` 100.0% | 26 / 26 modules |
 | Code/data separation (bytes classified as code or labelled data) | 10% | `████████░░` 83.7% | 83.7% of 2338808 code-module bytes decoded as instructions (rest is data/pools) |
-| Functions named / documented | 40% | `██████████` 99.8% | 10287 / 10308 functions |
+| Functions named / documented | 40% | `██████████` 99.8% | 10289 / 10307 functions |
 | File formats documented | 15% | `██████████` 100.0% | 12 / 12 custom formats (+7 standard Nitro formats) |
 | Translation tooling milestones | 15% | `█████░░░░░` 54.5% | 6 / 11 milestones |
 
@@ -73,7 +73,7 @@ asm/<module>/          generated assembly, split into ~32 KB files at function b
   ov00 … ov23/         ARM9 overlays (uncompressed)
   arm7/                ARM7 crt0 (0x02380000), WRAM (0x037F8000), main-RAM autoload (0x027E0000)
 config/symbols.txt     user names for functions/data:  <module> <hex addr> <name>
-config/seeds.txt       extra function entry points:     <module> <hex addr> arm|thumb
+config/seeds.txt       extra function entry points:     <module> <hex addr> arm|thumb (data = never a function start)
 config/raw_overrides.txt  instructions forced to raw .inst (rarely needed)
 config/milestones.txt  translation-side checklist
 include/macros.inc     assembler macros

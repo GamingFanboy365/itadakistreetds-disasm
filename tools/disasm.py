@@ -433,10 +433,11 @@ class Analyzer:
 # --------------------------------------------------------------------------
 # emission
 
-def analyse(mod, extra_seeds=()):
+def analyse(mod, extra_seeds=(), not_code=()):
     """Analyse mod, then again with any fall-through functions banned as
-    function starts, until none are left."""
-    banned = set()
+    function starts, until none are left. not_code addresses (seeds.txt
+    mode "data") are never function starts."""
+    banned = set(not_code)
     while True:
         an = Analyzer(mod, extra_seeds, banned=frozenset(banned))
         an.run()
@@ -674,16 +675,19 @@ def main():
     user = load_symbols(a.symbols)
     raw = load_raw(a.raw)
     extra = {}
+    not_code = {}
     if os.path.exists(a.seeds):
         for line in open(a.seeds):
             line = line.split('#')[0].strip()
             if not line: continue
             mn, addr, md = line.split()[:3]
+            if md.lower() == 'data':
+                not_code.setdefault(mn, set()).add(int(addr, 16)); continue
             extra.setdefault(mn, []).append((int(addr, 16), THUMB if md.lower().startswith('t') else ARM))
     namer = Namer(user)
     ans = {}
     for m in mods:
-        an = analyse(m, extra.get(m.name, ()))
+        an = analyse(m, extra.get(m.name, ()), not_code.get(m.name, ()))
         for (mn, addr), nm in user.items():
             if mn == m.name and m.contains(addr) and addr not in an.funcs:
                 an.labels.setdefault(addr, 'data')
@@ -700,7 +704,7 @@ def main():
                 if a9.m.contains(t) and t not in a9.funcs: back.setdefault(t, md)
         if back:
             m9 = a9.m
-            an = analyse(m9, list(extra.get('arm9', ())) + sorted(back.items()))
+            an = analyse(m9, list(extra.get('arm9', ())) + sorted(back.items()), not_code.get('arm9', ()))
             for (mn, addr), nm in user.items():
                 if mn == 'arm9' and m9.contains(addr) and addr not in an.funcs:
                     an.labels.setdefault(addr, 'data')

@@ -3397,6 +3397,7 @@ arm7 03803CD4 CARDi_GetRomAccessor                 # [B] NitroSDK card_rom.c: re
 arm7 03803CE0 CARD_Init                            # [A] pokediamond CARD_rom.s, 31 insns
 arm7 03803D5C CARDi_ReadRomID                      # [A] pokediamond CARD_rom.s, 50 insns
 arm7 03803E24 CARDi_ReadRomIDCore                  # [A] pokediamond CARD_rom.s, 27 insns
+arm7 03803E8C CARDi_ReadCard                       # [B] NitroSDK card_rom.c: the pointer CARDi_GetRomAccessor returns; empty (bx lr) in this ARM7 build; between CARDi_ReadRomIDCore and CARDi_SetRomOp as in the pokediamond ARM9 CARD_rom.s order
 arm7 03803E90 CARDi_SetRomOp                       # [A] pokediamond CARD_rom.s, 40 insns
 arm7 03803F30 CARDi_TaskThread                     # [A] pokediamond CARD_thread.s, 131 insns
 arm7 0380413C CARDi_OnFifoRecv                     # [A] pokediamond CARD_fifo.s, 56 insns
@@ -10462,7 +10463,8 @@ arm9 02058F74 WifiComm_GetLinkLevel   # vtable 0x020BF0B0 slot 0x58: tail DWC_Ge
 arm9 02058908 WifiComm_SaveFriendListIfDirty   # +0x12CC flag: WifiData_StartWriteFriendList(0x021BDDD4) and poll loop; caller 0205768C (slot 0xC)
 arm9 02058950 WifiComm_UpdatePendingCount   # (aid or 0xFF, delta) on the counts +0x12A8[aid]; a negative count calls WifiComm_SetState(0xE)
 arm9 02058F80 GameData_Init   # (0x021BA624) from NitroMain: clears 0x2C8 bytes, +0 bit 1 when [0x027FFC40] == 2, chara ids 0x19-0x1C in the 0x34-byte entries at +0x1EC, player entries +0x148..+0x154 (index 0-3), +0x1D8 |= 0x8000
-arm9 020590AC GameData_ResetProfile   # no direct caller: resets 0x021BBCA4/0x021BBCA8, clears the name 0x021BBC94 (10 u16) and 0x021BBE48 (0x3A), 0x021BBCAC fill 0x190, flag bits of 0x021BA624+0x1D0, GameData_SetAvatarItem(0x7F, 0, 0, 0)
+arm9 020590AC GameData_ResetProfile   # tail-called through a literal by NewMemberName_ResetProfile (ov01): resets 0x021BBCA4/0x021BBCA8, clears the name 0x021BBC94 (10 u16) and 0x021BBE48 (0x3A), 0x021BBCAC fill 0x190, flag bits of 0x021BA624+0x1D0, GameData_SetAvatarItem(0x7F, 0, 0, 0)
+ov01 02230EAC NewMemberName_ResetProfile   # tail call GameData_ResetProfile(0x021BA624) through a literal; SceneNewMemberName_Init after PalAnim_Start
 arm9 020591D8 GameData_SetupPlayers   # (data, own index, comm mask) from SceneBoard_Init: +0x144 = own player; Player_Construct x4 at +0x2C8 (stride 0x2C8) from the entries +0x148; names from Chara_GetInfo to +0x164/+0x16E
 arm9 020591D4 GameData_Nop              # bx lr; called with GameData 0x021BA624 by Game_LoadSaveAtBoot and ov01
 arm9 02059300 GameData_MakeNameCode   # caller SceneNewMemberName_Update: seeds the LCG 0x0219C980 (0x5D588B65, 0x00269EC3) with the sum of the first 4 name chars (+0x1670), packs 4 random 4-bit digits into +0x1818

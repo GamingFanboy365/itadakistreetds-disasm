@@ -4850,7 +4850,7 @@ CARDi_GetRomAccessor: @ 0x03803CD4
 	bx lr
 	.global arm7_data_03803CDC
 arm7_data_03803CDC: @ 0x03803CDC
-	.word arm7_func_03803E8C
+	.word CARDi_ReadCard
 
 	arm_func_start CARD_Init
 CARD_Init: @ 0x03803CE0
@@ -4988,8 +4988,8 @@ arm7_data_03803E84: @ 0x03803E84
 arm7_data_03803E88: @ 0x03803E88
 	.word 0x04100010
 
-	arm_func_start arm7_func_03803E8C
-arm7_func_03803E8C: @ 0x03803E8C
+	arm_func_start CARDi_ReadCard
+CARDi_ReadCard: @ 0x03803E8C
 	bx lr
 
 	arm_func_start CARDi_SetRomOp

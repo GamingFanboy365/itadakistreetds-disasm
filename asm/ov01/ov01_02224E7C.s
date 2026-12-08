@@ -8900,7 +8900,7 @@ SceneNewMemberName_Init: @ 0x0222C330
 	mov r3, #0xf
 	str ip, [sp, #8]
 	bl PalAnim_Start
-	bl ov01_func_02230EAC
+	bl NewMemberName_ResetProfile
 	bl NewMemberName_DimSub
 	mov r0, #3
 	mov r1, #0x2000

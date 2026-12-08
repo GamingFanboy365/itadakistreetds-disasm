@@ -3896,8 +3896,8 @@ NewMemberName_UndimSub: @ 0x02230E98
 ov01_data_02230EA8: @ 0x02230EA8
 	.word NewMemberName_SetSubBrightness
 
-	arm_func_start ov01_func_02230EAC
-ov01_func_02230EAC: @ 0x02230EAC
+	arm_func_start NewMemberName_ResetProfile
+NewMemberName_ResetProfile: @ 0x02230EAC
 	ldr ip, ov01_data_02230EB8
 	ldr r0, ov01_data_02230EBC
 	bx ip
