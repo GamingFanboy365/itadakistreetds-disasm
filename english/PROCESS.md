@@ -671,3 +671,37 @@ How the work is done, in general:
   DLChildMsg #5). Three messages were reworded to keep to them
   (DLChildMsg #2, MultiPlayMsg #13 and #14).
 * Not yet seen in an emulator (it needs two linked systems).
+
+## Board panels and hub notices (strings in overlays 0 and 1)
+
+* Overlay 0 (`strings/ov00.txt`), each width read from the code that makes
+  the sprite (TextSprite_InitString's width; 12-pixel font):
+  * the suspend save panel (`SuspendSave_CreateSprites`): a 60 px title,
+    so 中断セーブ is "Suspend"; 80 px labels (Date Played, Board, Target,
+    Net Worth, Turns, Opponents); the date keeps the year/month/day order of
+    the format string's arguments;
+  * Options (`Options_Begin`): a 60 px title and 80 px items: Game Speed,
+    Dialogue (セリフ設定, the speed of the characters' talk), Help Window;
+  * the promotion panel (`EtcLevelPanel_Open`, `_Draw`): レベル and 賞金 are
+    drawn 32 px before their numbers (x + 0x38 and + 0x58), so 賞金, the
+    salary, is "Pay" ("Salary" is 37 px); the three bonuses and the total
+    have 80 px (x 70 to 150): Base Bonus, Level Bonus, Shop Bonus, Total,
+    as the Japanese names them;
+  * the board's rules (`BoardRulesPanel_Open`): Target, Bankrupt (破産人数,
+    how many bankruptcies end the game; %ld人 loses its counter), Clear
+    Conditions, and ２位以上 / ３位以上 as Top 2 / Top 3 (a 44 px sprite).
+* Overlay 1 (`strings/ov01.txt`): the name keyboard's and the friend code
+  pad's errors (two 224 px lines each), the hub's low-battery notice (140
+  px: "The battery is low."), the board select's Target (40 px), and the
+  opponent select's bonus line: "<name> に勝ったら凸" (凸 draws as "…") is
+  "<name> if beaten...", 勝利ボーナス is "Bonus Coins", and the 12 px 枚
+  (the coins' counter, next to the panel's edge) is left blank.
+* Seen in an emulator: the board's rules panel at the start of a tour game
+  (Castle Trodain: "Target 12000G, Bankrupt 1, Clear Conditions Top 3", all
+  inside the frame) and Options (the labels end before the buttons). Not yet
+  seen: the suspend save panel, the promotion panel and the opponent
+  select's new words (the opponent select itself was seen with the Japanese
+  ones).
+* Left as they are: strings no code draws (file names, the board names and
+  character names overlay 1 keeps as lookup keys, the reserved names), and
+  the ￥ / Ｇ / ％ unit strings.

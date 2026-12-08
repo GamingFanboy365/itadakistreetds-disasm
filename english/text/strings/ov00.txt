@@ -2,3 +2,42 @@
 # Title of the stock price panel (EtcKabukaPanel_UpdateTexts): swprintf into
 # a 17-character buffer, then centred.  The Japanese adds エリア ("district").
 02226050 %ls
+
+# The suspend save's panel (SuspendSave_CreateSprites, SuspendSave_UpdateTexts):
+# a 60 px title sprite and 80 px label sprites (type 1, the 12-pixel font).
+02225376 Suspend  # 中断セーブ
+02225330 Date Played  # プレイした日
+0222533E Board  # マップ名
+02225348 Target  # 目標金額
+02225352 Net Worth  # あなたの総資産
+02225362 Turns  # ターン数
+0222536C Opponents  # 対戦相手
+02225382 20%02ld/%ld/%ld  # ２０%02ld／%ld／%ld (year, month, day)
+022253B6 Turn %ld  # %ldターン目
+
+# Options (Options_Begin): a 60 px title, 80 px items.
+02225BD0 Options  # オプション
+02225BDC Game Speed  # 進行スピード
+02225BEA Dialogue  # セリフ設定 (the characters' talk)
+02225BF6 Help Window  # ヘルプウィンドウ
+
+# Promotion panel (EtcLevelPanel_Open, _Draw): レベル and 賞金 sit 32 px before
+# their numbers; the three bonuses and the total 80 px (x 70 to 150).
+02225E84 Level  # レベル
+02225E8C Pay  # 賞金 (salary: "Salary" is 37 px, the label has 32)
+02225E92 Base Bonus  # きほんボーナス
+02225EA2 Level Bonus  # レベルボーナス
+02225EB2 Shop Bonus  # お店ボーナス
+02225EC0 Total  # 合計
+
+# The board's rules (BoardRulesPanel_Open): a 132 px title; ２位以上 and
+# ３位以上 in a 44 px sprite, %ld人 in 22 px.
+02225F18 Clear Conditions  # ステージクリア条件
+02225EE6 Top 2  # ２位以上
+02225EF0 Top 3  # ３位以上
+02225EFA Target  # 目標金額
+02225F04 Bankrupt  # 破産人数
+02225F0E %ld  # %ld人
+
+# EtcFreeWinPanel_SetTexts
+02225F98 Current value  # 現在のお店の売値

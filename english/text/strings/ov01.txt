@@ -104,3 +104,25 @@
 0224329E Casual Check  # カジュアルチェック
 022432B2 Poppin' Short  # ポップンショートヘア
 022432C8 Jeans Style  # デニムパンツスタイル
+
+# The name keyboard's error (NameKbd_LoadGfx) and the friend code pad's
+# (CodePad_LoadGfx): two lines, each a 224 px sprite (type 1), centred.
+02241498 That name is  # その名前は
+022414A4 already registered.  # すでに　登録されています。
+0224179C The friend code is wrong,  # ともだちコードがまちがっているため
+022417C0 so it can't be registered.  # 登録できません。
+
+# The hub's low-battery notice (ScenePark_LoadMainGfx): a 140 px sprite.
+0223E1B8 The battery is low.  # でんちが　なくなってきました
+
+# Board select (SceneMapSelect_LoadMainGfx): a 40 px sprite.
+0223E828 Target  # 目標金額
+
+# Opponent select, under the profile (SceneOpponentSelect_LoadSubGfx): the
+# name, then a 72 px sprite (に勝ったら, "if you beat them", and 凸, which
+# draws as "…"); then a 72 px label, the number and a 12 px sprite for 枚 (the
+# coins' counter) close to the panel's edge, with no room for a word: the
+# label says "coins" instead and the counter is a blank.
+0223EE9C if beaten...  # に勝ったら凸
+0223EEAA Bonus Coins  # 勝利ボーナス
+0223EEB8   # 枚 (left blank)
