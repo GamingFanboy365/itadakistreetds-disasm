@@ -1143,6 +1143,23 @@ How the work is done, in general:
   outline, teal shadow. The old outline starts at x 11, so that column is
   blanked too.
 
+## Name entry (Other_scene/name_input)
+
+* `name_bg.icg` (`name_bg_1`-`3`): 名前 Name on `name_bg_3`, white with a
+  navy outline and a lilac shadow on pale blue.
+* `name_main_bg.icg`: the keyboards' tabs かな · カナ · 英数 · 記号 · 空白
+  become Hira · Kata · ABC · Sym · Space. They are the same tiles on all
+  four keyboards, so all four maps carry the words. The tab is 28 pixels
+  inside its bevel; Space is 29 in the 12-pixel font, so all five use the
+  10-pixel one. The kana keys stay: they are the characters the player
+  types (`NameKbd_InputChar`).
+* The chosen tab is the same tiles in palette 6 (orange), copied from the
+  pieces in `name_parts.isc` by `NameKbd_Draw` (`BgMap_CopyRect`).
+  bglabels gained `follow <isc>`: in such a map, a cell naming a tile that
+  the rewritten cells all redrew the same way (and that no unrewritten
+  cell of those maps names) gets the new pixels too. 40 cells follow, the
+  five tabs.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use

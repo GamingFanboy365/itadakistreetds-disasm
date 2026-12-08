@@ -154,7 +154,8 @@ board's stock, trade and auction panels and the 株価 UP!!! / DOWN! banners),
 unused chat button; the リリーフ labels are named by no map and stay),
 `sys/chat_bg.icg` (the chat screen's buttons), `Other_scene/tour_mode/tour_bg_s.icg`
 (Board, Difficulty), `Other_scene/member_card/kaiin_bg.icg` (the member card), `Other_scene/shoki_settei/shoki_main.icg`
-and `shoki_sub.icg` (Boy, Girl and Name at first-time setup), `Other_scene/t_save/t_save_bg_00.icg` (the last game's
+and `shoki_sub.icg` (Boy, Girl and Name at first-time setup), `Other_scene/name_input/name_bg.icg` (Name) and `name_main_bg.icg` (the
+keyboards' tabs; the kana keys stay, as they are what the player types), `Other_scene/t_save/t_save_bg_00.icg` (the last game's
 summary) and `sys/bg/info_my.icg` (the
 status panels),
 by `english/tools/bglabels.py` from `bglabels.cfg`. `start_chat` is never

@@ -17,6 +17,11 @@ the boxes to rewrite:
                                    a tile none of them names may be reused)
     keep <tile> <a-b> ...          tiles the game's code names itself (never
                                    reused)
+    follow <isc> ...               users that show the redrawn tiles in
+                                   another place or palette (a highlighted
+                                   tab): their cells naming a tile that the
+                                   rewritten cells all redrew the same way
+                                   get those pixels too
     map <isc> <width in tiles>
     ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
         [top=1] [wipe=<hex digits> fill=N [soft=<hex> near=<hex>]] [bold=1]
@@ -64,7 +69,7 @@ def load_cfg(path):
         if not s.strip() or s.lstrip().startswith('#'): continue
         p = s.split()
         if p[0] == 'tiles':
-            cur = {'icg': p[1], 'icl': [], 'base': 0, 'users': [], 'maps': {}, 'keep': set()}
+            cur = {'icg': p[1], 'icl': [], 'base': 0, 'users': [], 'maps': {}, 'keep': set(), 'follow': []}
             k = 2
             while k < len(p):
                 if p[k] == 'palette': cur['icl'].append(p[k + 1]); k += 2
@@ -75,6 +80,9 @@ def load_cfg(path):
         if cur is None: sys.exit('%s:%d: no "tiles" line yet' % (path, n))
         if p[0] == 'users':
             cur['users'] += p[1:]; continue
+        if p[0] == 'follow':
+            cur['follow'] += p[1:]
+            cur['users'] += [u for u in p[1:] if u not in cur['users']]; continue
         if p[0] == 'keep':
             for t in p[1:]:                     # a tile or a range a-b
                 a, _, b = t.partition('-')
@@ -221,6 +229,18 @@ def rebuild(files, tset, only=None):
             lost = [p for p in q if not (bx <= p[0] + ox < bx + bw and by <= p[1] + oy < by + bh) and q[p] == ink['letter']]
             if lost: sys.exit('%s: %r: letters fall outside the box' % (name, text))
             for (tx, ty), (px, pal) in cells.items(): new[(name, ty * W + tx)] = (px, pal)
+    # followers: a tile every rewritten cell redrew the same way, and that no
+    # other cell of the rewritten maps names, is redrawn where they name it
+    redrawn = {}
+    for (name, i), (px, pal) in new.items():
+        v = maps[name][i]
+        redrawn.setdefault(v & 0x3FF, set()).add(bytes(flip(px, v >> 10 & 1, v >> 11 & 1)))
+    for u in tset['follow']:
+        for i, v in enumerate(maps[u]):
+            t = v & 0x3FF; got = redrawn.get(t)
+            if not got or len(got) > 1 or (u, i) in new: continue
+            if any(m in tset['maps'] and (m, j) not in new for m, j in refs[t]): continue
+            new[(u, i)] = (flip(list(next(iter(got))), v >> 10 & 1, v >> 11 & 1), v >> 12)
     # tiles only rewritten cells name are free; then tiles no map names
     changed = set(new)
     freed = sorted(t for t, r in refs.items() if r <= changed and t < ntiles)
@@ -251,7 +271,7 @@ def rebuild(files, tset, only=None):
         maps[name][i] = t | h << 10 | v << 11 | pal << 12
     for t in pool:
         if t in freed: tiles[t * 32:t * 32 + 32] = bytes(32)
-    return tiles, {n: [shift(v, tset['base']) for v in maps[n]] for n in tset['maps']}, len(freed), used_unnamed
+    return tiles, {n: [shift(v, tset['base']) for v in maps[n]] for n in list(tset['maps']) + tset['follow']}, len(freed), used_unnamed
 
 def main():
     ap = argparse.ArgumentParser()
