@@ -1228,6 +1228,21 @@ How the work is done, in general:
   20-tile prompt bar; 対戦メンバー Players over the waiting list (12 tiles
   wide), bold and outlined like the original.
 
+## The item collection (Other_scene/collection)
+
+* `colle_bg_04_01.icg` (maps `colle_bg_04_02`, `_03`): `_03` is a sheet
+  like the item exchange's `avaex_bg_04`, with the same tabs in the same
+  places, so they take the same entries (ellipses included). `_02` is the
+  screen as first drawn, its tab row 24 pixels higher.
+* 持っている Owned and 持っていない Not owned sit in the 66-pixel column left
+  of the list, beside a check box of their own row. The last band ends a
+  row before the map does, so its box is 11 rows high.
+* The banner アイテムコレクション: Item Collection, drawn as the trade lobby's
+  banner (letters f, outline 1, no bold).
+* The list's No. is on the maps (it reads the same in English). The
+  sample line after it, `9 アバターパーツアアア`, and the rows of ア and 料
+  are in tiles neither map names, and stay.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
