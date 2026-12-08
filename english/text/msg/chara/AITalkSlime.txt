@@ -1,0 +1,1251 @@
+#### 0
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yay! I came to the castle too!{01}
+It's so grand! It's so big!
+
+#### 1
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble wobble... I'm scared.{01}
+I'm going to dry up...
+
+#### 2
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}They say my ancestors{01}
+fought the hero right here.{01}
+They must've been strong!
+
+#### 4
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ghosts and skeletons{01}
+are fellow monsters,{01}
+so I'm not scared one bit!
+
+#### 5
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, did you know? Did you?{01}
+This statue can move!
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I know! This place is a{01}
+mystery dungeon! It changes{01}
+shape each time you go in!
+
+#### 7
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, lots of my friends!{01}
+Huh? If you look closely...{01}
+The island's shaped like me!
+
+#### 9
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, will Yoshi and friends{01}
+be nice to me, I wonder?{01}
+They won't eat me? Wobble.
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You know what? I just love{01}
+rolling around on the grass!
+
+#### 11
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble wobble... I'm scared.{01}
+Something's gonna go WHAM{01}
+and squash me flat!
+
+#### 12
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble! Don't stomp on me!{01}
+I'm not a bad monster!
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So much sun! It feels great!{01}
+I want to bask in it today.
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, they're fast! So fast!{01}
+Boing! I want to ride{01}
+one of those too!
+
+#### 15
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+This castle is so green!{01}
+The king here must be kind!
+
+#### 16
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I like basking in the sun,{01}
+but I love playing with{01}
+everyone too!
+
+#### 17
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble wobble, wobble...{01}
+Oh! I was just imagining{01}
+winning the whole thing!
+
+#### 18
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If I try really, really hard,{01}
+can I win? Can I?
+
+#### 19
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Shops and stocks and gold...{01}
+There's so much. It's hard!
+
+#### 20
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm a slime, so I go{01}
+wobble, streeetch, boing...{01}
+Oh, don't pull on me!
+
+#### 21
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Umm, umm... OK!{01}
+I'll roll the die, then decide!
+
+#### 22
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I get to play with humans!{01}
+I'm so happy! This is fun!
+
+#### 23
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Squee, squee, squeee...{01}
+What next? What should I do?
+
+#### 24
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What? What? Oh, it's my turn!
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm little, but I'm gonna{01}
+try super hard!
+
+#### 26
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Huh? Only a few shops left?
+
+#### 27
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... I wanted{01}
+more shops too...
+
+#### 28
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Here I go! Boing! Hyaah!
+
+#### 29
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble wobble...{01}
+I can't hold the die right...
+
+#### 30
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wobble, roll, roll...{01}
+Here goes the die!
+
+#### 31
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, hmm...{01}
+Maybe I'm bad at this game.
+
+#### 32
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Things aren't going well.{01}
+Maybe this isn't for me?
+
+#### 33
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... I'm last. I'm lonely...
+
+#### 34
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}What do I do? What do I do?{01}
+I don't want to stay last!
+
+#### 35
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Do I have to be{01}
+in last place forever?
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ahem!{01}
+I'm really, really strong!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wow, wow, wow!{01}
+I didn't know I was{01}
+this strong!
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm almost in the lead!{01}
+Wobble wobble, here I go!
+
+#### 39
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right! I'm gonna catch up!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, I bet my next{01}
+stop is a promotion!
+
+#### 41
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If I go back to the bank,{01}
+I get a salary, right? Wow!
+
+#### 42
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! I've got all 4 suits!{01}
+Where's the bank? Where?
+
+#### 43
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I found a suit!
+
+#### 44
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, I found{01}
+two suits!
+
+#### 45
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Um, um, I just need to find{01}
+one more suit, right?
+
+#### 46
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, if I press that switch,{01}
+nobody will get mad, right?
+
+#### 47
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, there aren't many shops.{01}
+I'll wobble off and buy one.
+
+#### 48
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}No more shops left...{01}
+I wanted more. Sniff.
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, I'm getting{01}
+a promotion soon too!
+
+#### 50
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I'm scared! I'm scared!{01}
+That shop is glaring at me!
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... I tried so hard.{01}
+I tried so hard...
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I don't want to say{01}
+goodbye to everyone...
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble wobble...{01}
+I guess it's all over for me.
+
+#### 54
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Huh? Did somebody{01}
+come to my shop?
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I rested so much, I feel{01}
+super full of energy!
+
+#### 56
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm a slime, but{01}
+I can buy stocks too, right?
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Um, would it be weird if I{01}
+said I want stocks too?
+
+#### 58
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My slime friends said to{01}
+invest after buying stocks!
+
+#### 59
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I bought stocks!{01}
+Next I want to try investing.
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}To get that shop...{01}
+Oh, I know! I can buy it out!
+
+#### 61
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble wobble... Will my gold{01}
+shrink like that too?
+
+#### 62
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, amazing!{01}
+All that gold! Good for you!
+
+#### 63
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wah, don't leave me behind!{01}
+I'll try hard to keep up.
+
+#### 64
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm in last, but I'm{01}
+going to try my very best.
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm in the lead now!{01}
+Yay! I'll keep it up!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, before I knew it,{01}
+I'm number one!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wow! I'm gonna win!{01}
+Wobble wobble, hurry!
+
+#### 68
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's the Dragonlord!{01}
+The king of monsters{01}
+is so cool!
+
+#### 77
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What? Platypunk's winning?!{01}
+No fair, no fair!
+
+#### 90
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wobble! Slip, slide!{01}
+Oh, the die's too slippery{01}
+to hold!
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I know this one!{01}
+This is how to get in the way!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! Thanks for selling it!{01}
+Now I have another shop!
+
+#### 118
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ummm, let's see...{01}
+...I don't want it.
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Wobble! I won't buy it!{01}
+When you're up to something,{01}
+I can always tell!
+
+#### 145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}OK, it's yours!
+
+#### 146
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}No way! At that price,{01}
+I can't sell my shop.
+
+#### 147
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Umm, uh, I'm sorry.{01}
+This shop is special to me.
+
+#### 148
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Um, um, will you trade{01}
+shops with me, please?
+
+#### 149
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Dragonlord, if you like,{01}
+would you trade sh... Squee!{01}
+It's OK if you don't want!
+
+#### 158
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll be nice and trade{01}
+shops with Platypunk too!
+
+#### 171
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I want to trade my shop{01}
+for {44}'s shop!
+
+#### 172
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Um, well, uh...{01}
+I'd like to trade{01}
+shops with {44}!
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! Swapsies, swapsies!
+
+#### 174
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, I don't really get it,{01}
+so no trade for me.
+
+#### 175
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I don't want this shop.
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I really don't want to sell...{01}
+Sniff... Bye-bye, my shop.
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Umm... a checkpoint{01}
+should be good, I think.
+
+#### 178
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I have slime friends{01}
+who work at the circus!
+
+#### 179
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee... I always wanted{01}
+to try flying.
+
+#### 180
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Dear god, dear god,{01}
+can I be a strong slime too?
+
+#### 181
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If I invite everyone to{01}
+this bar, will they come?
+
+#### 182
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}An estate agency is where{01}
+you buy shops! I know that!
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahem.{01}
+I know what to do{01}
+with a Wood Shop!
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! Cheap, so cheap!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a cute little shop!
+
+#### 186
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you, Dragonlord...{01}
+Oh! I'm sorry, I'm sorry!
+
+#### 195
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Platypunk, you were a good{01}
+platypunk all along!
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, it's cheap! Thanks!{01}
+{44}, you're{01}
+a cool human!
+
+#### 209
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, it's cheap! Thanks!{01}
+{44}, you're{01}
+a lovely human!
+
+#### 210
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Squee! Squee!{01}
+I hate shops like this!
+
+#### 211
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Waaah! I know this one!{01}
+It's called a rip-off!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{44} is picking on me{01}
+just because I'm a slime!
+
+#### 235
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{44} is picking on me{01}
+just because I'm wobbly!
+
+#### 236
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff, sniff...{01}
+My wallet feels so light...
+
+#### 237
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}My gold is all gone...{01}
+And I saved it up so hard!
+
+#### 238
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... I'm sorry.{01}
+The Dragonlord is mean to me!
+
+#### 247
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Platypunk must really,{01}
+really hate slimes...
+
+#### 260
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}That's so mean!{01}
+What a scary human!
+
+#### 261
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Waaah!{01}
+Humans are scary!
+
+#### 262
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This shop is closed.{01}
+I'll run around inside!
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I only pay half?{01}
+Yay! You're so nice!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, I got invited{01}
+even though I'm a slime!
+
+#### 265
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}That's mean! Charging more{01}
+'cause I'm a monster!
+
+#### 266
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wow, it's 100G!{01}
+...Wait, isn't that weird?
+
+#### 267
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wow, thank you!{01}
+Only 100G!
+
+#### 268
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Waaah, you're in the lead and{01}
+still want gold? Scary!
+
+#### 269
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Go, go!{01}
+I'm cheering for you too!
+
+#### 270
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}What? I can't win now?{01}
+Sniff... Why? Why?
+
+#### 271
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Um, um, oh, right!{01}
+You invest after{01}
+buying stocks.
+
+#### 272
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble wobble... Someone{01}
+is giving this shop{01}
+a scaaary look.
+
+#### 273
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, invest?{01}
+Maybe later!
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! My shop got bigger!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow! Even I can{01}
+make a fortune!
+
+#### 276
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh, I get it!{01}
+The stock went up,{01}
+so I made money.
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahem. I built{01}
+a Gold Shop!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ta-da-daaa!{01}
+It's a Grand Cross!{01}
+Bigger than a King slime!
+
+#### 279
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wow, wow!{01}
+I made {37}G!{01}
+Now off to the bank!
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I bought a shop!
+
+#### 281
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee,{01}
+I bought this shop!
+
+#### 282
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Slime's first shop!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}One, two...{01}
+Wow, my second shop!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I bought{01}
+another shop!
+
+#### 285
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Boing! Two shops{01}
+side by side, like friends!
+
+#### 286
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Look, look! My third!{01}
+Can I dominate this district?
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, this district is{01}
+full of my shops!
+
+#### 288
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm buying up so many shops!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yay, yay!{01}
+Slime Street is complete!
+
+#### 290
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll buy this shop.{01}
+Huh? Why the scary face?
+
+#### 291
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Waaah, I don't have the gold!{01}
+But I want this shop!
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I really wanted this shop!{01}
+So I bought it out! Bam!
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Share one of your shops{01}
+with me!
+
+#### 294
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, this shop is cute!{01}
+Here goes, I'm buying it!
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You know, when you{01}
+can't decide, a checkpoint{01}
+is a good pick.
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wobble, I'm not in the show!{01}
+I'm the circus owner!
+
+#### 297
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hee hee, I wonder what{01}
+flying in the sky feels like.
+
+#### 298
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Dear god, dear god,{01}
+I want to win too!
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I want everyone to{01}
+get together and have fun!
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You know, an estate agency{01}
+lets you buy lots of shops!
+
+#### 301
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Umm, well, let's see...{01}
+OK then... a Wood Shop!
+
+#### 302
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... I wanted a{01}
+vacant plot. Keep it,{01}
+don't sell it to anyone!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay, my salary!{01}
+If I get lots of promotions,{01}
+will I be a strong slime?
+
+#### 304
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble! Night-night!
+
+#### 305
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... There are customers.{01}
+Do I have to take a break?
+
+#### 306
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! I made it to the bank!{01}
+Landing right on it{01}
+feels great!
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lucky, lucky, lucky star!
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I landed on a Boon, so{01}
+am I a lucky slime?
+
+#### 309
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, will you have a party{01}
+with me, even if I'm a slime?
+
+#### 310
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Thank you, magmalice!{01}
+You're big, but you're kind!
+
+#### 311
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Spinning... wobbling...{01}
+I almost got torn apart!
+
+#### 312
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}OK! I'll jump, boing, and go{01}
+whichever way I bounce!
+
+#### 313
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hee hee, moving right away{01}
+feels great!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What? A promotion without{01}
+going to the bank? Yay!
+
+#### 315
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What? But I'm not sleepy yet!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A bonus! A bonus!{01}
+OK! I'll do my best!
+
+#### 317
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I got an Anywhere Card!{01}
+I'd better not lose it.
+
+#### 318
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yay! Thanks for the pocket{01}
+money, everyone!
+
+#### 319
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Aww, is that all?
+
+#### 320
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wow, it's Gumdrops!{01}
+Will you give me jewels too?
+
+#### 321
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hi, Healie!{01}
+Give me a suit too, please!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Wobble! Lakitu!{01}
+I'm not tired yet!
+
+#### 323
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble... 'Cause, 'cause...{01}
+I always wanted{01}
+this place!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop got a little bigger?{01}
+Yay, yay!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... Why? Why?{01}
+My shop got smaller.
+
+#### 326
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I didn't do anything bad,{01}
+so why do I have to pay?
+
+#### 327
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Stocks? I got stocks?{01}
+It's not gold, so{01}
+I don't get it.
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahem! I bought a shop{01}
+without even going there!
+
+#### 329
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You know what? These stocks{01}
+will come in handy, I bet!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yay, yay!{01}
+I'm the king{01}
+of Boingburg now!!
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, this is Boingburg!{01}
+Lots of my friends live here!
+
+#### 332
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My stocks are so heavy,{01}
+so I'll sell some!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sorry, sorry.{01}
+I guess this is goodbye...
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I wanted to play{01}
+with everyone more...
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm Slime!{01}
+Um, um, {0D},{01}
+let's do our best together!
+
+#### 336
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I get to play with{01}
+{0D}! I'm so happy!{01}
+Let's play lots!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you won't{01}
+pick on me, right?
+
+#### 338
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, are you{01}
+good at games?
+
+#### 339
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hang in there!{01}
+I'm sure it's not too late!
+
+#### 340
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Go, {0D}!{01}
+I'm cheering for you!
+
+#### 341
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! Amazing!{01}
+{0D}, you're{01}
+so strong!
+
+#### 342
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, amazing, amazing!{01}
+{0D}'s so rich!
+
+#### 343
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wah, wah! {0D} is{01}
+catching up to me!
+
+#### 344
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! {0D} is about{01}
+to catch up with me!
+
+#### 345
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble wobble...{01}
+I don't want to say{01}
+goodbye to {0D}...
+
+#### 347
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D}!{01}
+How does it feel to win?
+
+#### 348
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D},{01}
+you're about to win!{01}
+Go, go!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow! Amazing, amazing!{01}
+Thank you, {0D}!
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I really, really like{01}
+{0D}!
+
+#### 353
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...Wobble wobble.{01}
+I'm not a bad slime.
+
+#### 354
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Squee! Squee!{01}
+Don't be mad!{01}
+Don't pick on me!
+
+#### 357
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sorry, my shop's closed,{01}
+so I can't play with you...
+
+#### 359
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What? Only half?{01}
+Hmm, oh well, OK!
+
+#### 361
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What? You're not shopping?{01}
+Then what should we play?
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}More than usual for me?{01}
+Yay! Thank you!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! You're giving me 100G!
+
+#### 367
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Was that shop{01}
+100G? Huh?
+
+#### 369
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you{01}
+can't win yet?{01}
+Why? Why?
+
+#### 371
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I won't take{01}
+{0D}'s shop!
+
+#### 373
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wow! So much gold!{01}
+How did you do that?
+
+#### 375
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Amazing! What a huge shop!
+
+#### 377
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wobble wobble...{01}
+{0D}'s shop is scary.
+
+#### 379
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}You earned {37}G!{01}
+Is {0D} going to win?
+
+#### 381
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lucky you, lucky you!{01}
+{0D}, I'm so jealous!
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, that's{01}
+your third! That district's{01}
+a bit scary.
+
+#### 385
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! {0D}{01}
+dominates it?{01}
+So many big shops!
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Squee!{01}
+I had my eye on that one!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Squee! Squee!{01}
+But I'm not a bad slime!
+
+#### 391
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Is a slime with a checkpoint{01}
+too cheeky? Wobble wobble...
+
+#### 393
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... That's mean. I finally{01}
+got to build a circus...
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Mean, so mean! I wanted{01}
+to fly in the sky too!
+
+#### 397
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Dear god, dear god,{01}
+{0D} is picking on me...{01}
+...Sniff.
+
+#### 399
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Waaah! I wanted to have{01}
+a party at the bar too!
+
+#### 401
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Now it'll be even harder{01}
+for me to buy shops...
+
+#### 403
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! So much gold!{01}
+For this much, you can{01}
+have my Wood Shop!
+
+#### 405
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... I finally dominated it.{01}
+That's mean, {0D}...
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}...{0D}, didn't you like{01}
+me dominating it?
+
+#### 409
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, since I'm a slime, can I{01}
+pass for free... No, huh?
+
+#### 411
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble! {0D},{01}
+you're not thinking of{01}
+putting me in the show?
+
+#### 413
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Um, um, {0D}, will you{01}
+let me ride that balloon too?
+
+#### 415
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, will you pray{01}
+for me too?
+
+#### 417
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, when you have a party,{01}
+invite me too! Promise!
+
+#### 419
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, you{01}
+want shops, huh? What will{01}
+you do with so many?
+
+#### 421
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, a Wood Shop right away!{01}
+{0D}, are you{01}
+rich? Are you?
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats on the promotion!{01}
+What will you spend it on?
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wobble!{01}
+Take a nice long rest!
+
+#### 427
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D}!{01}
+Amazing! Right on the bank!
+
+#### 429
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, lucky you!{01}
+I hope you get a big share!
+
+#### 430
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lucky you! A Boon!{01}
+{0D}, I'm so jealous!
+
+#### 433
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm just a little slime, but{01}
+thanks for inviting me!
+
+#### 435
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa!{01}
+Where did {0D} go?{01}
+Oh, there you are!
+
+#### 437
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh? My gold went up?{01}
+Hmm, I don't really get it.
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, I made money too.{01}
+Thanks to {0D}? Wow!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wow, wow, so much gold!{01}
+{0D},{01}
+amazing, amazing!
+
+#### 443
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh? My gold went down.{01}
+{0D}, did you{01}
+do something?
+
+#### 445
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, which way next?{01}
+That way? This way?
+
+#### 447
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa, you scared me!{01}
+Oh, it's a warp card!
+
+#### 449
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}What?!{01}
+{0D}, promoted{01}
+already? That's unfair!
+
+#### 451
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wobble wobble... {0D},{01}
+don't be mad.{01}
+Have a nice rest.
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} worked hard{01}
+and got a bonus!{01}
+I'll work hard too.
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, I know that one!{01}
+That card works as a suit!
+
+#### 457
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you're{01}
+so popular. Lucky!{01}
+I want some too.
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Squee! Squeee!{01}
+{0D} is picking on me!
+
+#### 461
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D} knows{01}
+some good cards!
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Phew, glad I didn't draw{01}
+that... Oh, never mind!
+
+#### 465
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D} didn't do{01}
+anything bad.{01}
+That's so sad!
+
+#### 467
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Um, {0D} knows{01}
+how to use stocks,{01}
+right? Amazing!
+
+#### 469
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh, lucky {0D}!{01}
+I want more{01}
+shops too...
+
+#### 471
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Squeee!{01}
+Waaah, I'm scared!{01}
+Where am I?
+
+#### 473
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, I'm just a little{01}
+slime, but {0D}{01}
+is counting on me!
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}What? What? Am I{01}
+racing {0D}?{01}
+Wow! Hurry, hurry!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome back, {0D}!
+
+#### 505
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D}'s head{01}
+looks so tropical!
+
+#### 513
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wobble! Dragonlord,{01}
+I'm sorry! Huh?{01}
+It's just {0D}.
+
+#### 533
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wow, {0D}, you look{01}
+just like me! Wobble wobble!
+
+#### 534
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wobble! {0D} turned{01}
+into a slime too!
+
+#### 569
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, {0D},{01}
+are the Dragonlord's clothes{01}
+really fancy? Are they?
+
+#### 589
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yay! {0D},{01}
+let's wobble together!{01}
+Wobble, wobble, wobble!
+
+#### 591
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wow, {0D},{01}
+a metal king slime!{01}
+So shiny and strong!
+
+#### 593
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Wow, a bunny girl!{01}
+Huh? Something's a bit off?
+
+#### 594
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, a bunny girl!{01}
+Wobble... So cute!
+
+#### 597
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}If I got in an Alchemy Pot,{01}
+could I become a King slime?
+
+#### 623
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Squee! Turning my friends{01}
+into maracas?!{01}
+That's mean, so mean!
+
+#### 624
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Squee! Dancing around{01}
+with my friends?!{01}
+That's mean, so mean!!
+
+#### 627
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, um, I can see something{01}
+behind {0D}...{01}
+Is it just me?
+
+#### 679
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wobble, wobble!{01}
+Wow! A big heap of slimes!
+
+#### 725
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, wow!{01}
+{0D}, you're the{01}
+legendary hero!
+
+#### 727
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wobble... I'm jealous.{01}
+{0D}'s a metal king,{01}
+shiny all over!
+
+#### 736
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble wobble... But I{01}
+want to be friends{01}
+with {0D}.
+
+#### 737
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble wobble...{01}
+But I'm not sleepy yet.
+
+#### 742
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay! Thank you, Bianca!{01}
+I'm not a bad slime!
+
+#### 745
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Wobble! Roger that!{01}
+...Huh? What are tactics?
+
+#### 747
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Wow, Platypunk,{01}
+you're so confident! Wobble!
+
+#### 838
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D}, amazing!{01}
+The Dragonlord is impressed!
+
+#### 839
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wobble! I'm cheering for you!{01}
+Go, {0D}!
+
+#### 844
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D},{01}
+don't stay in last forever!{01}
+Go, go! Wobble!
+
+#### 847
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wobble... Is that so?{01}
+You keep it up too,{01}
+{0D}.
+
+#### 849
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Squee! Squee!{01}
+Go, go! Wobble wobble!
+
+#### 940
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D},{01}
+amazing! A huge profit!
+
+#### 941
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Princessa, did you see?{01}
+{0D} got rich{01}
+all at once!
+
+#### 946
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}'s gold went up!{01}
+No fair! How? How?
+
+#### 949
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble... I don't know either.{01}
+Is {0D}... a wizard?
+
+#### 951
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wobble! I don't really get it,{01}
+but {0D} is amazing!
+
+#### 1042
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}'s about to win!{01}
+Humans are strong! Wobble.
+
+#### 1043
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wobble... {0D}'s{01}
+winning? Is the game over?
+
+#### 1048
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wobble! {0D},{01}
+you're winning? Winning? Wow!
+
+#### 1051
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wobble! Merge?{01}
+Will we become a King slime?!
+
+#### 1053
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Squee!{01}
+Platypunk is picking on me!
+
+#### 1144
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wow, {0D}, amazing!{01}
+Oh, of course I look up{01}
+to the Dragonlord! Wobble.
+
+#### 1145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats, {0D}!{01}
+Now that you're stronger,{01}
+don't pick on me! Wobble.
+
+#### 1150
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a promotion!{01}
+How much salary? How much?
+
+#### 1153
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wobble! {0D},{01}
+congrats on the salary!
+
+#### 1155
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, a promotion!{01}
+A big salary? Is it big?

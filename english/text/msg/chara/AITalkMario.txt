@@ -1,0 +1,1359 @@
+#### 0
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wow! What a pretty castle!{01}
+But Peach's Castle is every{01}
+bit as nice!
+
+#### 1
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Lava brings back some{01}
+bitter memories for me...
+
+#### 2
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}There's an Erdrick legend{01}
+here? Maybe I'll make a{01}
+Mario legend too!
+
+#### 4
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I don't want to turn into{01}
+a ghost Mario!
+
+#### 5
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wah-ha! It's even bigger{01}
+than my statue!
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I wonder if there are coins{01}
+in these ruins? I'm gonna{01}
+collect lots of them!
+
+#### 7
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So many wobbly slimes!{01}
+If they aren't bad slimes,{01}
+they're very welcome!
+
+#### 9
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The Yoshis are my friends!{01}
+How's everybody doing?
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a big crowd!{01}
+I'm gonna hit a home run{01}
+today!
+
+#### 11
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I wonder how many times{01}
+I've come to Bowser's Castle.
+
+#### 12
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Doo-doo, doo-doo-doo, doo♪{01}
+I just love this rhythm!
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This town is so sparkly{01}
+because I cleaned it up!
+
+#### 14
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If you want a neck-and-neck{01}
+race with me, I'll take{01}
+you on anytime!
+
+#### 15
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! Peach's Castle is{01}
+like a home to me!
+
+#### 16
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All right, here I go!{01}
+The die is on my side!
+
+#### 17
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Now, it's my turn!
+
+#### 18
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Here we go!
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's me, Mario!{01}
+Follow me!
+
+#### 20
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Super Mario is a pro at{01}
+rolling the die, too!
+
+#### 21
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}How's everybody doing?{01}
+I'm feeling great!
+
+#### 22
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmm-hmm, hm-hm-hmm-hmm♪{01}
+Oops, sorry! My turn, right?
+
+#### 23
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll show you what I can do!
+
+#### 24
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm always ready to go!
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey hey!{01}
+It's my turn, right?
+
+#### 26
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}The shops are running out!{01}
+I'd better make a dash!
+
+#### 27
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Mamma mia!{01}
+The shops are all sold out!
+
+#### 28
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Come on, die!{01}
+Give me a good roll!
+
+#### 29
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm a superstar!{01}
+I'm sure to roll a good one!
+
+#### 30
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The die is my friend!
+
+#### 31
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I think I'm in a slump.
+
+#### 32
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Last place? At times like{01}
+this, I just glide along{01}
+on my cape!
+
+#### 33
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Mamma mia!{01}
+Even in last place,{01}
+I won't give up!
+
+#### 34
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}It'll take more than this{01}
+to make me cry!
+
+#### 35
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Is this Mario in a pinch?{01}
+I won't lose!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Bravo!{01}
+I'm number one!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I'm in a really great mood!
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Here we go!{01}
+First place is mine!
+
+#### 39
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Anyone ahead of me{01}
+is fireball fodder!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha!{01}
+The bank is waiting for me!
+
+#### 41
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm dashing to the bank!
+
+#### 42
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}All right, promotion time!{01}
+Jump to the bank!
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All right!{01}
+Three more suits to go!
+
+#### 44
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Two more suits! OK?
+
+#### 45
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wahoo!{01}
+One more and it's a 1-Up!
+
+#### 46
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I wonder if hidden coins{01}
+pop out when you press{01}
+that switch?
+
+#### 47
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}There are hardly any shops{01}
+left! I'd better buy more!
+
+#### 48
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}No more shops I can buy?{01}
+Now the real game begins!
+
+#### 49
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Shoot off lots of fireworks{01}
+for my promotion!
+
+#### 50
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}That's a really big shop.{01}
+I'd better jump over it!
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Uh-oh...{01}
+Is Mario in trouble!?
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I'm not gonna let this{01}
+turn into a Game Over!{01}
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}My title as a hero is on{01}
+the line! I can't lose yet!
+
+#### 54
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Thanks for coming, but sorry!{01}
+My shop was closed.
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wahoo!{01}
+I'm full of energy!
+
+#### 56
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Time for me to make{01}
+a killing on stocks!
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm starting to want some{01}
+stocks too!
+
+#### 58
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My shops need to get{01}
+bigger and bigger.
+
+#### 59
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'd love to land on one{01}
+of my own shops soon!
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I like that shop!{01}
+It's so nice, I want it!
+
+#### 61
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You can't be a hero if{01}
+you mope around!{01}
+
+#### 62
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'd better do my best too!
+
+#### 63
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A Super Star will keep{01}
+me safe!
+
+#### 64
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll be holding down last{01}
+place for a while!
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Come on, everyone!{01}
+Can you catch me?
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa, you're catching up!{01}
+Time to jump higher than{01}
+everyone!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I did it!{01}
+Super Jump all the way{01}
+to the bank!
+
+#### 80
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! Luigi's a real hero{01}
+too!
+
+#### 81
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'd better get a bouquet{01}
+ready for Princess Peach!
+
+#### 82
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Way to go, Princess Daisy!{01}
+Was it exciting?
+
+#### 83
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Hey hey, Yoshi!{01}
+You're leaving me behind?
+
+#### 84
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I won't let Bowser win!{01}
+I'm going all out!
+
+#### 85
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}I can hear coins jingling{01}
+inside Wario!
+
+#### 86
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's Donkey Kong for you!{01}
+He's good at throwing dice,{01}
+not just barrels!
+
+#### 87
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa, Waluigi!{01}
+You beat Luigi!?
+
+#### 88
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Toad!{01}
+You're gonna finish without{01}
+helping me?
+
+#### 89
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Birdo is really shining{01}
+right now!
+
+#### 90
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Uh-oh...{01}
+I can't get my legs to move!
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bye-bye, my stocks!
+
+#### 92
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey! Don't you think my{01}
+shop is really great?
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha!{01}
+I got a great shop!
+
+#### 118
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I'm fine without{01}
+that shop.
+
+#### 119
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Good joke!{01}
+That's way too cheap!
+
+#### 120
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey! I really like{01}
+that shop!
+
+#### 145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop's sure to make{01}
+money!
+
+#### 146
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha!{01}
+My shop is worth more!
+
+#### 147
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Looks like this shop{01}
+likes me.
+
+#### 148
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey! Let's trade{01}
+shops!
+
+#### 171
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hi, {44}!{01}
+Want to trade shops with me?
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha!{01}
+I really like this shop!
+
+#### 174
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That shop doesn't{01}
+appeal to me.
+
+#### 175
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Anybody want{01}
+a Mario shop!?
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Gotta sell a shop.{01}
+Goodbye, my shop...
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}From here to there is{01}
+all my territory!
+
+#### 178
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll juggle fireballs!
+
+#### 179
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}With a balloon, it's{01}
+smooth sailing for Mario!
+
+#### 180
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll make this a{01}
+Star shrine!
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, Mario Party!{01}
+Get ready, everyone!
+
+#### 182
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I want more and more{01}
+shops after all!
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll make it a Wood Shop{01}
+and jump and dash!
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Glad it was cheap.{01}
+I'll come again!
+
+#### 185
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}To be honest, I want to{01}
+shop a lot more.
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Make this shop bigger for{01}
+when I come with Princess{01}
+Peach!
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! My coins went{01}
+flying!
+
+#### 211
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow! What a big shop!{01}
+That surprised me!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}My coins went flying at{01}
+{44}'s shop!
+
+#### 236
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Mamma mia!
+
+#### 237
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Aww, man...
+
+#### 260
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{44}...{01}
+I'm so bummed...
+
+#### 262
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh? Closed, after I came{01}
+all this way? Too bad.
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bravo! Half price!{01}
+Glad I came!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wahoo! The Star sure{01}
+works wonders!
+
+#### 265
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A little pricey, but{01}
+I don't mind.
+
+#### 266
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}That's a bit pricey! Some{01}
+flat-rate days are just{01}
+like that.
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's a flat-rate day!{01}
+I'm gonna shop a lot!
+
+#### 268
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll do my best to reach{01}
+the top too!
+
+#### 269
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll lend you a hand.{01}
+Let's do our best together!
+
+#### 270
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I won't let it get me down!{01}
+Time to try again!
+
+#### 271
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I don't have any stocks.
+
+#### 272
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I left a Piranha Plant to{01}
+guard my shop!
+
+#### 273
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! I'll think about{01}
+investing later!
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A Super Mushroom made my{01}
+shop grow big!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My stocks have gotten{01}
+really big!
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My stocks grew a{01}
+little!
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop is Mario's Castle!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wahoo! My shops finally{01}
+made a Grand Cross!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha! The hero's spot{01}
+is mine!
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, one!{01}
+What kind of shop should{01}
+I make it?
+
+#### 281
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}My shop's nice, huh?
+
+#### 282
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Everyone!{01}
+Come to my shop!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Two shops just isn't{01}
+enough for me.
+
+#### 284
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The mushroom shop is open!
+
+#### 285
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}More, more, more!{01}
+Open up, my shops!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If I dominate this{01}
+district, I'm gonna name it{01}
+Mario Street!
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wahoo!{01}
+Mario Shop number three!
+
+#### 288
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm gonna take this whole{01}
+district!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}My district's complete!{01}
+Come on down to Mario{01}
+Street!
+
+#### 290
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I won't let you dominate!{01}
+I'm on the side of justice!
+
+#### 291
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Huh! My coins{01}
+are gone!
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}This shop is mine!
+
+#### 293
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I can't leave a dangerous{01}
+shop alone!
+
+#### 294
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I'm getting fired up!
+
+#### 295
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll put my cap at the{01}
+checkpoint and make it a{01}
+tourist spot!
+
+#### 296
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My acrobatics will keep{01}
+the audience glued!
+
+#### 297
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll fly off in a balloon!
+
+#### 298
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll pray that my{01}
+mushrooms grow well!
+
+#### 299
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mario Party at the bar!
+
+#### 300
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I can't fall behind.{01}
+I still want more shops!
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wood Shops have endless{01}
+possibilities.
+
+#### 302
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I missed my big{01}
+chance...
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Promotion! Right now, I'm{01}
+New Super Mario!
+
+#### 304
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Closed, huh?{01}
+I'm going on vacation!
+
+#### 305
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Closed? Too bad.{01}
+Want to play some sports?
+
+#### 306
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wahoo!{01}
+Right on the dot!
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The lucky star was{01}
+calling me!
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right! Everyone, make{01}
+sure to land on my shops!
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome, everyone!{01}
+Let's get the Mario Party{01}
+started!
+
+#### 310
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa!{01}
+What a thrill!
+
+#### 311
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}I warped!{01}
+That was fast!
+
+#### 312
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Which way should I go next?{01}
+This way, that way,{01}
+Ma-ri-o!
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That was as quick a{01}
+shortcut as a pipe!
+
+#### 314
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wahoo!{01}
+I've got a lucky star{01}
+on my side!
+
+#### 315
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ha ha! A day-off card?{01}
+Well then, good night!
+
+#### 316
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wahoo!{01}
+Coins fell from the{01}
+sky!
+
+#### 317
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Got an Anywhere Card!{01}
+I'll use it right away!
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks, everyone!{01}
+I'm so happy!
+
+#### 319
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I want a whole lot{01}
+more coins.
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow! Here comes a Boo{01}
+full of coins!
+
+#### 321
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Huh? A floating Goomba!{01}
+Give me a suit too!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lakitu! Get in my way and{01}
+I'll stomp you with a{01}
+Super Jump!
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! I've had my eye on{01}
+this shop for a long time!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop powered up!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Mamma mia!{01}
+My shop's gonna cry!
+
+#### 326
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}This is no big deal{01}
+for me!
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! I got so much!{01}
+I'm really lucky!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I wanted this shop!{01}
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey hey!{01}
+Let me in too!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, World 1 clear!{01}
+I'll keep at it.{01}
+Here we go!
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's me, Mario!{01}
+My adventures always start{01}
+in World 1!
+
+#### 332
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll turn my stocks into{01}
+gold, so nobody can do{01}
+anything nasty with them.
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Aww, man...{01}
+Game over...
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Mamma mia...{01}
+Can I continue...?
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's me, Mario!{01}
+Nice to meet you,{01}
+{0D}!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hi, {0D}.{01}
+How's it going?
+
+#### 339
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}If you give up, it's over!
+
+#### 341
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bravo, {0D}!{01}
+You're strong and fun!
+
+#### 343
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Can you keep up with me?{01}
+Here we go!
+
+#### 345
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}If you stay down now,{01}
+you'll never climb{01}
+out of it!
+
+#### 347
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Today, {0D} is{01}
+the hero.
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha, hi!{01}
+Do you like my shop?
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks for coming!{01}
+I'll do my best!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bravo, amazing, {0D}!{01}
+You're generous like me!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You came to my shop, so{01}
+{0D} will be{01}
+happy too!
+
+#### 357
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Whoa! Too bad!{01}
+I'm closed today.
+
+#### 359
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just half the coins today.{01}
+I'm generous, after all!
+
+#### 361
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, you had an{01}
+invincible Super Star?{01}
+What a surprise!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha!{01}
+Thanks, {0D}!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wahoo! Flat rates make{01}
+everybody happy!
+
+#### 367
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Glad you came, {0D}!{01}
+I don't mind if it's{01}
+a little cheap!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Here we go!{01}
+I'll catch up while I can!
+
+#### 371
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D},{01}
+I won't buy anything out.
+
+#### 373
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Bravo, amazing!{01}
+Nice going, {0D}!{01}
+
+#### 375
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! {0D}, you want{01}
+to build {0D}'s Castle{01}
+too?
+
+#### 377
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}'s shops made a{01}
+Grand Cross! That's as{01}
+scary as Bowser's Castle.
+
+#### 379
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! {0D}, you've{01}
+already got that many{01}
+coins!?
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Luck is part of skill too!
+
+#### 383
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! It's all{01}
+{0D}'s shops!
+
+#### 385
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Letting {0D}{01}
+dominate was a big{01}
+mistake on my part...
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}That was the shop I was{01}
+gonna buy!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}You did it now, {0D}!{01}
+Even I get angry!
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What are you doing to{01}
+my checkpoint!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Didn't you like my{01}
+fireball show?
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}That's my balloon!
+
+#### 397
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, did you want to{01}
+pray for mushrooms to{01}
+grow too?
+
+#### 399
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, you get lonely{01}
+easily, huh?
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, you're greedy!
+
+#### 403
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, how generous!{01}
+But I'm sad...
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I was gonna build Mario's{01}
+Castle there!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Whoa! What are you doing!{01}
+Mario Street fell apart!
+
+#### 409
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm Mario, and I still{01}
+don't get in free?
+
+#### 411
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What are you doing at the{01}
+circus? Leave acrobatics{01}
+to me!
+
+#### 413
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}When I ride a balloon,{01}
+I can't help shouting{01}
+"Wahoo!"
+
+#### 415
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, are you gonna{01}
+wish on a star too?
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, bartender.{01}
+The usual, please!
+
+#### 419
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}An estate agency!{01}
+{0D}, you've got a{01}
+sharp eye.
+
+#### 421
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you're so bold!{01}
+I'm getting serious too!
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha, congratulations!{01}
+You're a real hero too!
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}'s on vacation!
+
+#### 427
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, like banks?{01}
+Maybe I'll build a Mario{01}
+Bank sometime!
+
+#### 429
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} has a star{01}
+too. We're buddies!
+
+#### 430
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If you grab that star, do{01}
+you get invincible too,{01}
+{0D}?
+
+#### 433
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ha ha! I'm here!{01}
+Bartender, the usual!
+
+#### 435
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you went{01}
+through a pipe to get{01}
+there too!
+
+#### 437
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My coins went up a bit!{01}
+Thanks, {0D}!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Coins are raining down!{01}
+Is it thanks to {0D}?{01}
+Thank you!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha!{01}
+{0D}, you're my hero!
+
+#### 443
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}My stocks are a total{01}
+bummer.
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, which way?{01}
+I think that way{01}
+looks good!
+
+#### 447
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I wish I could use my cape{01}
+to go wherever I like too!
+
+#### 449
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Looks like a lucky star{01}
+is with {0D}!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! Want to play some{01}
+basketball with me while{01}
+you're closed?
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Let's have a party with{01}
+that bonus!
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Want to trade that card{01}
+for my Fire Flower?
+
+#### 457
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha!{01}
+Here's a tip from me!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}! Knock it off{01}
+with the jokes!
+
+#### 461
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A Super Mushroom card!{01}
+Lucky you, {0D}!
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, did you eat{01}
+a Mini Mushroom? Watch{01}
+out from now on!
+
+#### 465
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Cards are just luck! Don't{01}
+get bummed over that!
+
+#### 467
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Looks like the stock gods{01}
+are smiling on {0D}!
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Whoa! {0D} has even{01}
+more shops now!
+
+#### 471
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wahoo! Traveling by air{01}
+feels great!
+
+#### 473
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, picking those{01}
+stocks too? Everyone's{01}
+welcome!
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}It's neck and neck with{01}
+{0D}! I won't lose!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome back, {0D}!{01}
+I got tired of waiting!
+
+#### 479
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! That cap's just{01}
+like mine! So you're{01}
+Super {0D}!
+
+#### 481
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, that's Luigi's{01}
+cap. Do you like Luigi{01}
+more than me?
+
+#### 483
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, Peach's hair?{01}
+That's a little odd.
+
+#### 484
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, Peach's hair!{01}
+It looks great!
+
+#### 485
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, Daisy's hair?{01}
+That might be a little odd.
+
+#### 486
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Daisy's hair really{01}
+suits you, {0D}!
+
+#### 487
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}That Yoshi cap is pretty{01}
+cool! Now I want one too!
+
+#### 489
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, a Bowser cap?{01}
+Did you join the{01}
+Koopa Troop!?
+
+#### 491
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, Wario's cap? Do{01}
+you want to be my rival?
+
+#### 493
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}I want to copy {0D}'s{01}
+hairstyle too!
+
+#### 495
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, a Waluigi fan?{01}
+Luigi will be sad!
+
+#### 497
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! With that Toad cap,{01}
+{0D} looks just{01}
+like Toad!
+
+#### 499
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! {0D},{01}
+that head is really funny!
+
+#### 505
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Is dressing like a Pianta{01}
+the latest trend?
+
+#### 509
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}{0D}, are you gonna{01}
+fire that Bullet Bill!?{01}
+It's dangerous, so don't!
+
+#### 535
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you can fly with{01}
+those bunny ears, right?
+
+#### 539
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's the same shirt as{01}
+mine! {0D}, are you{01}
+my fan?
+
+#### 541
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, a Luigi shirt!{01}
+Luigi will be so happy!
+
+#### 544
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That dress matches Princess{01}
+Peach's! It suits you,{01}
+{0D}!
+
+#### 546
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That dress matches Princess{01}
+Daisy's! It suits you,{01}
+{0D}!
+
+#### 567
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, are you sick?{01}
+Let's wipe out the{01}
+viruses together!
+
+#### 593
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! {0D}'s outfit is{01}
+really, really surprising!
+
+#### 594
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, you look lovely{01}
+as a bunny!
+
+#### 599
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}'s full of energy{01}
+with a Super Mushroom too!
+
+#### 601
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! {0D} can use{01}
+fireballs too!
+
+#### 603
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}With a Super Star,{01}
+{0D}'s unstoppable{01}
+too!
+
+#### 605
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}With a Fire Flower,{01}
+{0D} turns into{01}
+Fire {0D} too!
+
+#### 609
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, no cheating{01}
+with a 1-Up Mushroom.
+
+#### 631
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you've got{01}
+a tail on your rear! Want{01}
+to play transform with me?
+
+#### 639
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D} and I have{01}
+matching mustaches!
+
+#### 681
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, we match!{01}
+Do you like my cap{01}
+and shirt?
+
+#### 683
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh? Am I still half asleep?{01}
+{0D} turned into me!
+
+#### 685
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I thought you were Luigi!{01}
+{0D}, you're good at{01}
+copying!
+
+#### 687
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hi, Princess Peach! Oh,{01}
+it's {0D}! You look so{01}
+alike, it surprised me!
+
+#### 689
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hi, Princess Peach! Oh,{01}
+it's {0D}! You look so{01}
+alike, it's cute!
+
+#### 697
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, are you with{01}
+the Koopa Troop? I'm{01}
+going all out!
+
+#### 699
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Isn't Wario's outfit way{01}
+too baggy on {0D}?
+
+#### 709
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}'s a doctor!{01}
+Please help me when{01}
+I'm sick!
+
+#### 711
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha! A Hammer Bro? That{01}
+looks pretty good on you!
+
+#### 748
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! I've never been{01}
+in the Koopa Troop!
+
+#### 749
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, Luigi! Let's do{01}
+our best together today!
+
+#### 750
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Princess Peach is watching.{01}
+I can't lose to {0D}!
+
+#### 751
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Munch, munch... Huh, Yoshi?{01}
+Is something wrong?
+
+#### 752
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}That's right! It's me,{01}
+Mario!
+
+#### 753
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, I'll give {0D}{01}
+a Super Mushroom as{01}
+a present!
+
+#### 800
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha! I can't fall behind{01}
+Luigi either!
+
+#### 850
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bowser's minion talk is{01}
+why {0D} can't{01}
+give it their all!
+
+#### 851
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Don't give up, {0D}!{01}
+Being last is no reason to{01}
+hang your head!
+
+#### 852
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Hang in there, {0D}!{01}
+It's too early to give up!
+
+#### 853
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's cookies are tasty!{01}
+I ate some a while ago,{01}
+and now I'm all pumped!
+
+#### 854
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}Hey, I don't eat garlic{01}
+either!
+
+#### 855
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, this is the time{01}
+for a Super Mushroom!
+
+#### 901
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bowser! Being nice won't{01}
+help you kidnap {0D}!{01}
+Not on my watch!
+
+#### 952
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}No, {0D}! It'll all go{01}
+to Bowser's food bill!
+
+#### 953
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Amazing, {0D}! Luigi{01}
+should learn from you!{01}
+
+#### 954
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Got it, Princess Peach!{01}
+But what should I do?
+
+#### 955
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}That's {0D} for you!{01}
+I'll collect lots of{01}
+coins too!
+
+#### 956
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! {0D} has a{01}
+mountain of coins!
+
+#### 957
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}If you try your very best,{01}
+even Toad can do it!
+
+#### 1003
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow! {0D} is great at{01}
+collecting coins!
+
+#### 1054
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Bowser, you sure hate to{01}
+lose! But I won't lose{01}
+either!
+
+#### 1055
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Wow, nice one, {0D}!{01}
+But we're not giving{01}
+up yet!
+
+#### 1056
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}To me, Princess Peach is{01}
+always number one!
+
+#### 1057
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Got it, Yoshi!{01}
+Let's Yoshi Jump over{01}
+to {0D}!
+
+#### 1058
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wario, not giving up is{01}
+fine, but no dirty tricks!
+
+#### 1059
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}, so strong!{01}
+You surprised all of us!
+
+#### 1105
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}Don't worry! If that{01}
+happens, I'll come to the{01}
+rescue!
+
+#### 1156
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, watch out{01}
+for sweet talk! Bowser's{01}
+just joking!
+
+#### 1157
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha! Congratulations!{01}
+{0D}, you're a{01}
+real hero too!
+
+#### 1158
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Congrats, {0D}!{01}
+The promotion makes you{01}
+a hero too!
+
+#### 1159
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Yoshi's cookies are tasty!{01}
+I want more too. Munch!
+
+#### 1160
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wario gave {0D}{01}
+advice!? When did that{01}
+happen!
+
+#### 1161
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}Ha ha, {0D}.{01}
+How do you feel?
+
+#### 1207
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh? Bowser, what's up?{01}
+You're being unusually{01}
+nice.
