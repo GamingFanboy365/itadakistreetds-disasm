@@ -14,8 +14,10 @@ labels the game stores are quoted as the ROM has them.
   overlay 19, one page each.
 - [Characters](characters/README.md): the 25 entries of the character
   table (22 opponents, 3 support characters), one page each.
+- [Tour mode](tours/README.md): the ten tours, their boards, targets and
+  opponents, one page each.
 - [Square types](square_types.md): the square-type labels and which boards
   use each type.
 
-More subjects (tour mode, chance cards, the stock
+More subjects (chance cards, the stock
 system, minigames) will get their own pages as they are written.

@@ -11,3 +11,8 @@
 | Series | Dragon Quest |
 | AI rank byte | 1 = rank A (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkKukuru.itms` (432 of 1245 entries non-empty), `/msg/chara/AITalkKukuru.ena` |
+
+## Tour mode
+
+- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 2
+- [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー](../tours/09_tour.md) stage 1

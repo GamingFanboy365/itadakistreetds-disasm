@@ -11,3 +11,8 @@
 | Series | Dragon Quest |
 | AI rank byte | 4 = rank D (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkSlime.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkSlime.ena` |
+
+## Tour mode
+
+- [Tour 1: トロデーンで　遊んでーんツアー](../tours/01_tour.md) stage 1
+- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 1

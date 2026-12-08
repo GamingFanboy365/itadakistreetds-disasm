@@ -44,3 +44,7 @@
 | 11 | お店 | 24 |
 | 14 | ダイス | 1 |
 
+## Tour mode
+
+- [Tour 2: ヨッシーの　ワクワクおさんぽツアー](../tours/02_tour.md) stage 1 (target 15000 G)
+- [Tour 8: ふたたびぼうけんへ！　伝説のヒーローツアー](../tours/08_tour.md) stage 1 (target 18000 G)

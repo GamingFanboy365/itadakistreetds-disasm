@@ -11,3 +11,8 @@
 | Series | Dragon Quest |
 | AI rank byte | 4 = rank D (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkYangas.itms` (304 of 1245 entries non-empty), `/msg/chara/AITalkYangas.ena` |
+
+## Tour mode
+
+- [Tour 2: ヨッシーの　ワクワクおさんぽツアー](../tours/02_tour.md) stage 1
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 1

@@ -15,3 +15,8 @@
 ## Notes
 
 - The name field holds DK; the reading is ドンキーコング.
+
+## Tour mode
+
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 1
+- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1

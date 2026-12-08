@@ -11,3 +11,8 @@
 | Series | Super Mario |
 | AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkKinopio.itms` (313 of 1245 entries non-empty), `/msg/chara/AITalkKinopio.ena` |
+
+## Tour mode
+
+- [Tour 1: トロデーンで　遊んでーんツアー](../tours/01_tour.md) stage 1
+- [Tour 8: ふたたびぼうけんへ！　伝説のヒーローツアー](../tours/08_tour.md) stage 1

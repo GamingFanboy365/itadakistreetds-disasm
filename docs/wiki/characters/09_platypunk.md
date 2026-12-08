@@ -15,3 +15,9 @@
 ## Notes
 
 - The name is stored as もも躊躇: 躊躇 stands in for glyphs 0x273–0x274, which draw んじゃ.
+
+## Tour mode
+
+- [Tour 1: トロデーンで　遊んでーんツアー](../tours/01_tour.md) stage 1
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 1
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 2

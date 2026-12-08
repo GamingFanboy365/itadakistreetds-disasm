@@ -12,3 +12,7 @@
 | AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkPurin.itms` (284 of 1245 entries non-empty), `/msg/chara/AITalkPurin.ena` |
 
+## Tour mode
+
+- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 2
+- [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 2

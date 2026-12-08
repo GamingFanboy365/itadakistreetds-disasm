@@ -52,3 +52,7 @@
 - The board has a second set of square links, which the code switches to
   (`BoardMapObj_GetExitMask` keeps its link-set argument only for maps 2, 6,
   8 and 11; see [board format](../../formats/board.md#link-table-12-bytes-per-square)).
+
+## Tour mode
+
+- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 2 (target 22000 G)

@@ -52,3 +52,6 @@
 | 15 | 旅の扉 | 4 |
 | 19 | 大砲 | 1 |
 
+## Tour mode
+
+- [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 2 (target 20000 G)

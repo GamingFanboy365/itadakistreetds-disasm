@@ -11,3 +11,9 @@
 | Series | Dragon Quest |
 | AI rank byte | 2 = rank B (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkArena.itms` (329 of 1245 entries non-empty), `/msg/chara/AITalkArena.ena` |
+
+## Tour mode
+
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 2
+- [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 1
+- [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 2

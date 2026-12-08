@@ -12,3 +12,7 @@
 | AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkHassan.itms` (291 of 1245 entries non-empty), `/msg/chara/AITalkHassan.ena` |
 
+## Tour mode
+
+- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1
+- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 1

@@ -15,3 +15,8 @@
 ## Notes
 
 - The name is stored as 檸檬リン: 檸檬 stands in for glyphs 0x277–0x278, which draw キャサ. キャサリン is Birdo's Japanese name.
+
+## Tour mode
+
+- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 1
+- [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 1

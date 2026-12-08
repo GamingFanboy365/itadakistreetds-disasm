@@ -54,3 +54,7 @@
   8 and 11; see [board format](../../formats/board.md#link-table-12-bytes-per-square)).
 - On this map a square of type 20 (扉) takes its exit mask from square 0's
   link entry (see the board format page).
+
+## Tour mode
+
+- [Tour 10: 決戦クッパ城！　いたスト王座決定戦](../tours/10_tour.md) stage 1 (target 25000 G)

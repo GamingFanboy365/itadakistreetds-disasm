@@ -44,3 +44,6 @@
 | 11 | お店 | 24 |
 | 14 | ダイス | 1 |
 
+## Tour mode
+
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 1 (target 12000 G)

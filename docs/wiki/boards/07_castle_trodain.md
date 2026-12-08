@@ -42,3 +42,7 @@
 | 10 | カジノ | 1 |
 | 11 | お店 | 20 |
 
+## Tour mode
+
+- [Tour 1: トロデーンで　遊んでーんツアー](../tours/01_tour.md) stage 1 (target 12000 G)
+- [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 1 (target 17000 G)

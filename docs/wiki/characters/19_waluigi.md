@@ -15,3 +15,8 @@
 ## Notes
 
 - The name is stored as ワル麒麟: 麒麟 stands in for glyphs 0x275–0x276, which draw イージ.
+
+## Tour mode
+
+- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 2
+- [Tour 8: ふたたびぼうけんへ！　伝説のヒーローツアー](../tours/08_tour.md) stage 2

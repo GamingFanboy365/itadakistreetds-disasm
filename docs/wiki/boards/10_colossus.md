@@ -49,3 +49,6 @@
 | 15 | 旅の扉 | 6 |
 | 19 | 大砲 | 1 |
 
+## Tour mode
+
+- [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 2 (target 15000 G)

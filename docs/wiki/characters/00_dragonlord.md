@@ -15,3 +15,7 @@
 ## Notes
 
 - The name is stored as 薔薇おう: 薔薇 stands in for glyphs 0x271–0x272, which draw りゅう.
+
+## Tour mode
+
+- [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー](../tours/09_tour.md) stage 1

@@ -11,3 +11,9 @@
 | Series | Super Mario |
 | AI rank byte | 2 = rank B (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkWario.itms` (291 of 1245 entries non-empty), `/msg/chara/AITalkWario.ena` |
+
+## Tour mode
+
+- [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 2
+- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1
+- [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 2
