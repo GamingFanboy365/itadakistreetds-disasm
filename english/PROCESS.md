@@ -1168,6 +1168,11 @@ How the work is done, in general:
   the banner's CRC-16 (checked against the original first). The icon is a
   picture and stays.
 
+* The wireless item trade (`SceneAvatarTradeWl_Update`, ov01): when +0xA
+  of its state is 5, it writes スライム into the first empty member slot's
+  name sprite and キノピオ into the others (0x0223CB7C, 0x0223CB86; the
+  sprites are 40 pixels, `TextSprite_InitString`): Slime and Toad, the names
+  the rest of the game uses.
 ## The member card (Other_scene/member_card/kaiin_bg)
 
 * `kaiin_bg.icg` with `kaiin_bg_1` / `_2` (palette `kaiin_bg_jibun.icl` for

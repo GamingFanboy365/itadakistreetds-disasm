@@ -182,3 +182,8 @@
 # a 10 px sprite.
 02241984 W  # 勝
 02241990 W  # 勝
+
+# The wireless item trade (SceneAvatarTradeWl_Update): the name sprites of
+# member slots no one is in (40 px), filled with these when +0xA of its state is 5
+0223CB7C Slime  # スライム
+0223CB86 Toad  # キノピオ
