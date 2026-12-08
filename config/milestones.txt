@@ -7,7 +7,7 @@
 [x] Text inserter (script -> itms) with re-pointering: msgtool.py build (round-trips all files)
 [x] In-game font located and documented (ARM9 0x020C4180, 10x10 2bpp)
 [x] English (Latin) font drawn and inserted: english/font/latin12.txt (12-pixel message font)
-[ ] Variable-width text for the 10x10 sprite font (message windows already draw proportionally)
+[x] Variable-width text for the 10x10 sprite font: english/hacks/vwf10.s (message windows already draw proportionally)
 [x] Graphics with baked-in Japanese text catalogued: english/graphics/catalogue.md
 [x] Graphic editing tools (icg/icl/isc import/export): tools/gfxedit.py
 [x] Patch generator: english/tools/mkpatch.py (BPS, plus IPS when the changes are below 16 MiB); make english

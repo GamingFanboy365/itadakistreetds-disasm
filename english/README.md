@@ -32,7 +32,8 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
    that touch the same tile set build on each other, so tiles one map adds
    are still there for the next;
 3. `english/tools/font12.py` draws `font/latin12.txt` into a copy of the ARM9
-   binary (`build/english/arm9.bin`);
+   binary (`build/english/arm9.bin`), and `font10.py` draws `font/latin10.txt`
+   into its 10×10 font and adds `hacks/vwf10.s`;
 4. `tools/ndsbuild.py` packs `build/english/itadaki_en.nds` with those files.
    A file that grew is moved after the last used byte of the ROM and the FAT
    and header 0x80 (used size) follow it. The patched ARM9 binary
@@ -87,9 +88,15 @@ between windows. In the welcome window (`ThemeParkSysMsg` #173), a 206 px line
 showed whole, and a 237 px line was cut off. Newlines are `{01}`.
 
 Tested in an emulator: two English lines in that window, using every
-punctuation mark above, drew as in the preview. The 10×10 fixed-width font
-used for text drawn into sprites is unchanged; its Latin letters are still the
-original 8-pixel ones.
+punctuation mark above, drew as in the preview.
+
+Text drawn into sprites (e.g. the square descriptions on the board) uses the
+10×10 font instead. `font/latin10.txt` gives it the same characters, and
+`hacks/vwf10.s` makes it advance by each Latin glyph's width instead of a fixed
+10 px (`english/tools/font10.py` applies both; `--preview` measures a line).
+
+[`PROCESS.md`](PROCESS.md) records what was done for the patch, why, and how
+it was checked.
 
 ### Translating
 
@@ -127,9 +134,9 @@ before using it.
 | Path | Contents |
 |---|---|
 | `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `terms.md` (English terms), `limits.cfg` (window widths) |
-| `english/font/` | `latin12.txt` (Latin glyphs for the 12-pixel message font, as text pixel art) and `charmap_en.txt` (ASCII spellings for the text inserter) |
+| `english/font/` | Latin glyphs as text pixel art: `latin12.txt` (12-pixel message font), `latin10.txt` (10×10 sprite font); `charmap_en.txt` (ASCII spellings for the text inserter) |
 | `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
-| `english/hacks/` | ARM9/overlay code changes (variable-width font, etc.) as separate patch sources, never edits to `asm/` |
+| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font) |
 | `english/tools/` | patch-only build scripts |
 | `build/english/` | build output: patched ROM + `.ips` (git-ignored) |
 
@@ -143,9 +150,9 @@ before using it.
   `gFontGlyphs12` with per-glyph widths in `gFontGlyphWidths`
   (`docs/formats/font.md`). The original Latin letters there are all 8 px
   wide; `font/latin12.txt` replaces their pixels and widths.
-* Text drawn into sprites uses the fixed 10 px renderer (`TextCanvas_PutGlyph`)
-  and the 10×10 font. It does show message text (the square descriptions on
-  the board), so it needs a variable-width change for English.
+* Text drawn into sprites uses `TextCanvas_PutGlyph` and the 10×10 font,
+  which advance a fixed 10 px; `hacks/vwf10.s` gives its Latin glyphs their
+  own widths.
 * Font codes 0x189–0x18E are blank in the 10×10 font but present in the
   12-pixel one.
 * Lower-case a–z already exist in both fonts (0x16F–0x188).

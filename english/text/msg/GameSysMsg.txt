@@ -495,123 +495,116 @@ This one? That one??
 
 #### 138
 Bring all{01}
-suits for{01}
-salary.{01}
-Stocks on{01}
-passing.
+suits here{01}
+for salary.{01}
+Buy stocks{01}
+as you pass.
 
 #### 139
-Pass by{01}
-to get a{01}
+Pass by to{01}
+pick up a{01}
 Spade.
 
 #### 140
-Pass by{01}
-to get a{01}
+Pass by to{01}
+pick up a{01}
 Heart.
 
 #### 141
-Pass by{01}
-to get a{01}
+Pass by to{01}
+pick up a{01}
 Diamond.
 
 #### 142
-Pass by{01}
-to get a{01}
+Pass by to{01}
+pick up a{01}
 Club.
 
 #### 143
-The suit{01}
-on offer{01}
+The suit you{01}
+pick up here{01}
 changes{01}
-as you{01}
-pass.
+each time.
 
 #### 144
-Land here{01}
-to get a{01}
-cut of{01}
-fees for{01}
-one turn.
+Land here to{01}
+earn a{01}
+commission{01}
+for one turn.
 
 #### 145
 Land here{01}
 and your{01}
-shops{01}
-close for{01}
-a turn.
+shops close{01}
+until your{01}
+next turn.
 
 #### 146
-Land here{01}
-to draw a{01}
-venture{01}
-card.
+Land here to{01}
+draw a{01}
+venture card.
 
 #### 147
-Land here{01}
-to buy{01}
-stocks.
+Land here to{01}
+buy stocks.
 
 #### 148
-Land here{01}
-to warp{01}
+Land here to{01}
+warp{01}
 somewhere{01}
 else.
 
 #### 149
-Land here{01}
-to roll{01}
+Land here to{01}
+roll the die{01}
 again.
 
 #### 150
-Land here{01}
-to play{01}
-arcade{01}
+Land here to{01}
+play arcade{01}
 games.
 
 #### 151
-Step on{01}
-this{01}
-switch to{01}
-see what{01}
+Step on the{01}
+switch and{01}
+something{01}
 happens.
 
 #### 152
-Land here{01}
-to split{01}
-the board{01}
-in four.
+Land here to{01}
+split the{01}
+board into{01}
+four parts.
 
 #### 153
-Land here{01}
-to move{01}
+Land here to{01}
+move{01}
 somewhere{01}
 else.
 
 #### 154
-Land here{01}
-to fly to{01}
+Land here to{01}
+fly to{01}
 another{01}
 player.
 
 #### 155
-Go in to{01}
-come out{01}
+Go in here{01}
+to come out{01}
 somewhere{01}
 else.
 
 #### 156
-Land here{01}
-to move{01}
+Land here to{01}
+move{01}
 somewhere{01}
 else.
 
 #### 157
-Land here{01}
-for a big{01}
-cut of{01}
-fees for{01}
-one turn.
+Land here to{01}
+earn a huge{01}
+commission{01}
+for one turn.
 
 #### 158
 {0C}{01}
@@ -622,10 +615,9 @@ You don't have the assets to build{01}
 a shop on the vacant plot.
 
 #### 160
-Land here{01}
-to put{01}
-the board{01}
-back{01}
+Land here to{01}
+put the{01}
+board back{01}
 together.
 
 #### 161

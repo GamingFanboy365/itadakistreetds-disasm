@@ -56,6 +56,8 @@ does not fit). Then the flags apply:
   codes), are called from `TextSprite_RenderFixedWide` / `TextSprite_RenderFixed`. Those clear a
   0x180-byte buffer, draw into it and copy the result to OBJ VRAM (`0x06400000`
   main / `0x06600000` sub). So this font is used for text drawn into sprites.
+  The English patch gives its Latin glyphs their own advance
+  (`english/hacks/vwf10.s`).
 
 ## Variable-width 12-pixel font (`gFontGlyphs12`, `gFontGlyphWidths`)
 

@@ -15,7 +15,7 @@ The ROM is rebuilt byte-for-byte from the assembly sources in `asm/`.
 ## Progress
 
 <!-- progress:start -->
-### Overall: **97.0%** `███████████████████░`
+### Overall: **98.4%** `████████████████████`
 
 | Track | Weight | Progress | Detail |
 |---|---:|---|---|
@@ -23,7 +23,7 @@ The ROM is rebuilt byte-for-byte from the assembly sources in `asm/`.
 | Code/data separation (bytes classified as code or labelled data) | 10% | `████████░░` 83.7% | 83.7% of 2338808 code-module bytes decoded as instructions (rest is data/pools) |
 | Functions named / documented | 40% | `██████████` 100.0% | 10307 / 10307 functions |
 | File formats documented | 15% | `██████████` 100.0% | 12 / 12 custom formats (+7 standard Nitro formats) |
-| Translation tooling milestones | 15% | `█████████░` 90.9% | 10 / 11 milestones |
+| Translation tooling milestones | 15% | `██████████` 100.0% | 11 / 11 milestones |
 
 **English translation** (separate from the score above): `░░░░░░░░░░` 1.9% (166 / 8716 messages with text, `english/text/`)
 
@@ -93,7 +93,7 @@ tools/boards.py        board map dumper (make assets)
 config/asset_rules.txt palette choices made at run time, each with the code that proves it
 docs/                  notes on the code and file formats (docs/overlays.md = what each overlay is; docs/unused_content.md = unused content found so far; docs/notes/ = rough working notes)
 wiki/                  pages on in-game subjects (boards, characters, tours, square types), from the ROM and cited outside sources
-english/               English translation patch, kept separate from the disassembly (see english/README.md)
+english/               English translation patch, kept separate from the disassembly (see english/README.md; how it is made and checked: english/PROCESS.md)
 ```
 
 ## How the disassembler works

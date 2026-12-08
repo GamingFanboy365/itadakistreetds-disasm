@@ -9,8 +9,9 @@ measures each line with the English font (english/font/latin12.txt) the way
 a window draws it (one gap column before each glyph) and compares it with the
 limit for that message in english/text/limits.cfg.
 
-A limit written "fixed10 <px>" is for text drawn with the fixed-width 10x10
-font (TextCanvas_PutGlyph): every character takes 10 px there.
+A limit written "fixed10 <px>" is for text drawn with the 10x10 sprite font
+(TextCanvas_PutGlyph): its Latin glyphs advance by their widths from
+english/font/latin10.txt (english/hacks/vwf10.s), every other glyph 10 px.
 
 Inserted text (names, numbers) has no fixed width; each control code that
 inserts some counts as the width in PLACEHOLDER below, a generous guess.
@@ -25,7 +26,7 @@ ENG = os.path.dirname(HERE)
 ROOT = os.path.dirname(ENG)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, HERE)
-import msgtool, font12  # noqa: E402
+import msgtool, font12, font10  # noqa: E402
 
 # px assumed for text that a control code inserts
 PLACEHOLDER = {0x0C: 64, 0x0D: 64, 0x44: 64, 0x0F: 64, 0x10: 72, 0x2D: 72, 0x24: 72,
@@ -39,7 +40,7 @@ def load_limits(path):
         line = line.split('#', 1)[0].split()
         if not line: continue
         f, rng, px = line[0], line[1], line[-1]
-        pitch = int(line[2][5:]) if len(line) == 4 and line[2].startswith('fixed') else 0
+        pitch = len(line) == 4 and line[2] == 'fixed10'
         lo, _, hi = rng.partition('-')
         lim.setdefault(f, []).append((0 if lo == '*' else int(lo), 1 << 30 if lo == '*' else int(hi or lo), int(px), pitch))
     return lim
@@ -47,10 +48,12 @@ def load_limits(path):
 def widths(arm9):
     glyphs = font12.parse(os.path.join(ENG, 'font', 'latin12.txt'))
     d = font12.patch(arm9, glyphs)
-    return lambda code: d[font12.WIDTHS + code - 0x80]
+    g10 = font10.parse(os.path.join(ENG, 'font', 'latin10.txt'))
+    adv10 = {c: g['adv'] for c, g in g10.items()}
+    return (lambda code: d[font12.WIDTHS + code - 0x80]), (lambda code: adv10.get(code, 10))
 
-def line_width(line, inv, gw, missing, pitch=0):
-    w = 0
+def line_width(line, inv, gw, missing, fixed=False):
+    w = 1 if fixed else 0     # 10x10 glyphs: the last one's outline column
     for m in re.finditer(r'\{([0-9A-F]{2})(?::[0-9A-F]{4})?\}|\[([0-9A-F]{3})\]|.', line):
         if m.group(1):
             c = int(m.group(1), 16)
@@ -58,7 +61,7 @@ def line_width(line, inv, gw, missing, pitch=0):
             continue
         code = int(m.group(2), 16) if m.group(2) else inv.get(m.group(0))
         if code is None: missing.add(m.group(0)); continue
-        w += pitch or 1 + gw(code)
+        w += gw[1](code) if fixed else 1 + gw[0](code)
     return w
 
 def codes(text):
@@ -84,7 +87,7 @@ def main():
             jp = msgtool.decode(orig[k], cm)
             if codes(text) != codes(jp):
                 print('%s #%d: control codes %s, Japanese has %s' % (rel, k, codes(text), codes(jp))); bad += 1
-            lim, pitch = next(((px, p) for lo, hi, px, p in limits.get(rel, []) if lo <= k <= hi), (None, 0))
+            lim, pitch = next(((px, p) for lo, hi, px, p in limits.get(rel, []) if lo <= k <= hi), (None, False))
             if lim is None:
                 print('%s #%d: no limit in limits.cfg' % (rel, k)); bad += 1; continue
             for ln in text.split('{01}'):

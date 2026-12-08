@@ -19,7 +19,9 @@ Steps:
      so tiles added for one map stay for the next;
   3. font12.py draws english/font/latin12.txt (the Latin letters, digits and
      punctuation of the 12-pixel message font) into a copy of the ARM9
-     binary -> <out>/arm9.bin;
+     binary -> <out>/arm9.bin; font10.py then draws english/font/latin10.txt
+     into the 10x10 sprite font of that copy and adds english/hacks/vwf10.s,
+     which gives that font variable widths;
   4. ndsbuild.py packs the ROM from the extracted parts with those files
      -> <out>/itadaki_en.nds (files that grew move after the last used byte);
   5. mkpatch.py writes <out>/itadaki_en.bps (and .ips when IPS can express it)
@@ -68,6 +70,7 @@ def main():
 
     arm9 = os.path.join(a.out, 'arm9.bin')
     run(os.path.join(HERE, 'font12.py'), os.path.join(a.extract, 'arm9.bin'), arm9)
+    run(os.path.join(HERE, 'font10.py'), arm9, arm9)
 
     rom = os.path.join(a.out, 'itadaki_en.nds')
     run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out, '--arm9', arm9)
