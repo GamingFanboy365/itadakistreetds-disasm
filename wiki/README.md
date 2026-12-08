@@ -18,8 +18,10 @@ labels the game stores are quoted as the ROM has them.
   opponents, one page each.
 - [Chance cards](chance_cards.md): the 100 cards with their text and the
   code that carries them out.
+- [Casino minigames](minigames/README.md): the four games, their prizes,
+  and the results that play as cards.
 - [Square types](square_types.md): the square-type labels and which boards
   use each type.
 
-More subjects (the stock
-system, minigames) will get their own pages as they are written.
+More subjects (the stock system, shops, the park) will get their own pages
+as they are written.

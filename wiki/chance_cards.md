@@ -120,9 +120,8 @@ The texts are quoted as the ROM has them, with line breaks removed.
 
 ## Entries after 100
 
-The table goes on past card 100. Entries 101–103 reuse chance handlers
-(`ChanceEvt_Warp`, `ChanceEvt_RaiseShopPrice`, `ChanceEvt_OwnShopsOneTurnFee`)
-and 104–111 are casino-event handlers (`CasinoEvt_OneTurnEffect`,
-`CasinoEvt_Cards6A6B6D`, `CasinoEvt_PaperShopsToStraw`, `CasinoEvt_MovePlayersAway`).
-None of them has a CardMsg text or a `chancecard.bin` record. Entry 0 is
-`ChanceEvt_None`.
+Entries 101–111 of the handler table are the casino results that play as
+cards: `BoardCasino_StartResultCard` maps the result number a minigame left
+at `0x02228CD8` +0x218 to cards 0x65–0x6F (see
+[minigames](minigames/README.md#results-that-play-as-cards)). They have no
+CardMsg text and no `chancecard.bin` record. Entry 0 is `ChanceEvt_None`.
