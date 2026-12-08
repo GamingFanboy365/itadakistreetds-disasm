@@ -1093,6 +1093,18 @@ How the work is done, in general:
   ターン目 after the turn number is blanked (the number then reads after
   Turn).
 
+## The results screen's tally (Other_scene/result_prize/result_main_bg)
+
+* `result_main_bg.icg` is BG1's set in `SceneResult_LoadMainGfx` (maps
+  `result_main_bg`, `_bg2`, `_bg3`); `SceneEdLogo_LoadMainGfx` loads it too.
+* The Japanese is antialiased dark lettering on light strips (colour d).
+  The English is the message font in 1 with a light halo (outline b,
+  shadow a). The strips' first two columns, where the old glyphs began, are
+  cleared too.
+* Words (the awards as in `text/terms.md`): 勝利ボーナス Win bonus, 三賞ボーナス
+  Awards bonus, 特別賞ボーナス Special bonus, 目標金額ボーナス Target bonus,
+  合計 Total, 所持コイン Your coins.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
