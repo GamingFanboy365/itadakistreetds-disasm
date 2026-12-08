@@ -23,9 +23,10 @@ the boxes to rewrite:
                                    rewritten cells all redrew the same way
                                    get those pixels too
     map <isc> <width in tiles>
-    ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
+    ink font=10|12|20 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
         [top=1] [wipe=<hex digits> fill=N [soft=<hex> near=<hex>]] [bold=1]
-                                   (bg=-1 draws over the pixels there;
+                                   (font=20: big_words, for titles;
+                                   bg=-1 draws over the pixels there;
                                    left / right: against that side, not
                                    centred; top: the letters' top row on the
                                    box's top, the rows under it for
@@ -134,6 +135,7 @@ def flip(px, h, v):
 def words(text, ink, room=999, gap=1):
     """{(x, y): colour}, width: letters and shadow (and the outline if the ink
     has one); one pixel tighter a letter if it is wider than the room."""
+    if ink['font'] == 20: return big_words(text, ink, room)
     q, w = labels.msg_text(text, ink['font'], gap=gap + ink['bold'], outline=ink['outline'] >= 0 or ink['font'] == 10)
     out = {}
     for (x, y), k in q.items():
@@ -160,6 +162,26 @@ def words(text, ink, room=999, gap=1):
     x0 = min(x for x, _ in out); x1 = max(x for x, _ in out)
     if x1 - x0 + 1 > room and gap: return words(text, ink, room, 0)
     return {(x - x0, y): c for (x, y), c in out.items()}, x1 - x0 + 1
+
+def big_words(text, ink, room):
+    """font=20: the menu labels' bold letters (graphics/labelfont.txt),
+    doubled, with a one-pixel outline; the strokes' right and bottom pixels in
+    the shadow colour"""
+    if 'label' not in FONTS:
+        FONTS['label'] = labels.load_font(os.path.join(ENG, 'graphics', 'labelfont.txt'))
+    font, pts, x = FONTS['label'], set(), 1
+    for ch in text:
+        if ch not in font: sys.exit('labelfont.txt has no %r (in %r)' % (ch, text))
+        pts |= {(x + xx, 1 + y) for y, row in enumerate(font[ch]['rows']) for xx, c in enumerate(row) if c == '#'}
+        x += font[ch]['w'] + 1
+    L = {(2 * a + i, 2 * b + j) for a, b in pts for i in (0, 1) for j in (0, 1)}
+    out = {(a + dx, b + dy): ink['outline'] for a, b in L for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    for a, b in L:
+        out[(a, b)] = ink['shadow'] if (a + 1, b) not in L or (a, b + 1) not in L else ink['letter']
+    x0 = min(a for a, _ in out); x1 = max(a for a, _ in out); y0 = min(b for _, b in out)
+    return {(a - x0, b - y0): c for (a, b), c in out.items()}, x1 - x0 + 1
+
+FONTS = {}
 
 def rebuild(files, tset, only=None):
     tiles = bytearray(open(os.path.join(files, tset['icg']), 'rb').read())
@@ -211,6 +233,7 @@ def rebuild(files, tset, only=None):
             ox = bx if ink['left'] else bx + bw - tw if ink['right'] else bx + (bw - tw) // 2
             th = 7 if ink['font'] == 10 else 9      # 6 rows and the shadow / 8 rows and the shadow
             if ink['outline'] >= 0: th += 2
+            if ink['font'] == 20: th = 22             # 10 rows doubled and the outline
             top = min([y for _, y in q] + [0])
             oy = by + (0 if ink['top'] else max(0, (bh - th) // 2)) - top
             wipe = {int(c, 16) for c in ink['wipe']}

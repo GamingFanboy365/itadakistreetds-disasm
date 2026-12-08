@@ -1160,6 +1160,18 @@ How the work is done, in general:
   cell of those maps names) gets the new pixels too. 40 cells follow, the
   five tabs.
 
+## The character introduction panel (Other_scene/free_char_select/fr_bg)
+
+* `fr_bg.icg` (`fr_bg_1`, `fr_bg_char` 24 tiles wide, `fr_bg_total`):
+  キャラクター紹介, a title in letters about 22 pixels tall, becomes Profile
+  (the panel shows the chosen opponent's profile; Character Introduction
+  is far too long at that size). `fr_bg_1` shows the same panel 5 tiles
+  further right.
+* bglabels gained `font=20`: the main menu labels' bold letters
+  (`graphics/labelfont.txt`) doubled, a one-pixel outline round them, the
+  strokes' right and bottom pixels in the shadow colour. 22 rows tall: the
+  panel's inside exactly. Colours 8 (light blue), a, f (navy) on 4.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
