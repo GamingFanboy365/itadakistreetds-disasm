@@ -93,7 +93,7 @@ own pixels (a balloon, an icon's name) are `=[x,y,w,h]` entries, in the
 message font or the 10x10 font (`ink` lines).
 
 Words drawn in background tiles (the board's stock, trade and auction
-panels: エリア, 株価, お店価格 …) are redrawn by `english/tools/bglabels.py`
+panels, the standings and status screens: エリア, 株価, 総資産 …) are redrawn by `english/tools/bglabels.py`
 from `graphics/bglabels.cfg`, which lists each tile set, every map that uses
 it and the boxes to redraw; the tile set never grows (it reuses the tiles
 the old words held). `python3 english/tools/bglabels.py --preview out.png`

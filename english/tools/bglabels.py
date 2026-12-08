@@ -8,13 +8,21 @@ usage: bglabels.py <files dir of the extracted ROM> <out files dir> [--cfg bglab
 english/graphics/bglabels.cfg lists, per tile set, every map that uses it and
 the boxes to rewrite:
 
-    tiles <icg> palette <icl>
+    tiles <icg> palette <icl> [<icl>@<row> ...] [base <n>]
+                                   the tile set, its palette (for --preview;
+                                   <icl>@<row> loads one more from that row),
+                                   and the tile number its first tile has in
+                                   the maps (where the game loads it)
     users <isc> <isc> ...          the maps drawn with these tiles (all of them:
                                    a tile none of them names may be reused)
     keep <tile> <tile> ...         tiles the game's code names itself (never
                                    reused)
     map <isc> <width in tiles>
-    ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1]
+    ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1] [top=1]
+                                   (bg=-1 draws over the pixels there;
+                                   left: not centred across; top: the
+                                   letters' top row on the box's top, the
+                                   rows under it for descenders)
     =[x,y,w,h] <words>             a box in the map, in pixels: cleared to bg,
                                    the words centred in it
     =[x,y,w,h] @<name>             english/graphics/art/<name>.txt (w x h hex
@@ -39,7 +47,7 @@ ROOT = os.path.dirname(ENG)
 sys.path.insert(0, HERE)
 import labels                                   # msg_text: the message fonts
 
-INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'wipe': ''}
+INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'top': 0, 'wipe': ''}
 
 def load_cfg(path):
     sets, cur, mp, ink = [], None, None, dict(INK)
@@ -48,7 +56,13 @@ def load_cfg(path):
         if not s.strip() or s.lstrip().startswith('#'): continue
         p = s.split()
         if p[0] == 'tiles':
-            cur = {'icg': p[1], 'icl': p[3] if len(p) > 3 and p[2] == 'palette' else None, 'users': [], 'maps': {}, 'keep': set()}
+            cur = {'icg': p[1], 'icl': [], 'base': 0, 'users': [], 'maps': {}, 'keep': set()}
+            k = 2
+            while k < len(p):
+                if p[k] == 'palette': cur['icl'].append(p[k + 1]); k += 2
+                elif p[k] == 'base': cur['base'] = int(p[k + 1], 0); k += 2
+                elif '@' in p[k]: cur['icl'].append(p[k]); k += 1
+                else: sys.exit('%s:%d: cannot read %r' % (path, n, p[k]))
             sets.append(cur); mp = None; continue
         if cur is None: sys.exit('%s:%d: no "tiles" line yet' % (path, n))
         if p[0] == 'users':
@@ -77,6 +91,15 @@ def load_art(name):
     rows = [l.rstrip('\n') for l in open(os.path.join(ENG, 'graphics', 'art', name + '.txt'), encoding='utf-8')
             if l.strip() and not l.startswith('#')]
     return [[None if ch == '.' else int(ch, 16) for ch in r] for r in rows]
+
+def read_map(files, name, base=0):
+    """the map's entries with the tile numbers counted from the set's first
+    tile (base), modulo 1024: a tile below it comes out past the set's end"""
+    d = open(os.path.join(files, name), 'rb').read()
+    return [shift(v, -base) for v in struct.unpack('<%dH' % (len(d) // 2), d)]
+
+def shift(v, n):
+    return v & ~0x3FF | (v + n) & 0x3FF
 
 def tile_px(tiles, t):
     """64 palette indices, row by row."""
@@ -110,8 +133,7 @@ def rebuild(files, tset, only=None):
     ntiles = len(tiles) // 32
     maps = {}
     for u in tset['users']:
-        d = open(os.path.join(files, u), 'rb').read()
-        maps[u] = list(struct.unpack('<%dH' % (len(d) // 2), d))
+        maps[u] = read_map(files, u, tset['base'])
     refs = {}                                   # tile -> {(map, index)}
     for u, e in maps.items():
         for i, v in enumerate(e): refs.setdefault(v & 0x3FF, set()).add((u, i))
@@ -128,7 +150,9 @@ def rebuild(files, tset, only=None):
                     i = ty * W + tx
                     if (name, i) in new: px, pal = new[(name, i)]; px = list(px)
                     else:
-                        v = e[i]; px = flip(tile_px(tiles, v & 0x3FF), v >> 10 & 1, v >> 11 & 1); pal = v >> 12
+                        v = e[i]
+                        if not 0 <= (v & 0x3FF) < ntiles: sys.exit('%s: cell %d names tile %d, not one of %s' % (name, i, shift(v, tset['base']) & 0x3FF, tset['icg']))
+                        px = flip(tile_px(tiles, v & 0x3FF), v >> 10 & 1, v >> 11 & 1); pal = v >> 12
                     orig_pal[(tx, ty)] = pal
                     cells[(tx, ty)] = [px, ink['pal'] if ink['pal'] >= 0 else pal]
             if text.startswith('@'):
@@ -155,11 +179,11 @@ def rebuild(files, tset, only=None):
             th = 7 if ink['font'] == 10 else 9      # 6 rows and the shadow / 8 rows and the shadow
             if ink['outline'] >= 0: th += 2
             top = min([y for _, y in q] + [0])
-            oy = by + max(0, (bh - th) // 2) - top
+            oy = by + (0 if ink['top'] else max(0, (bh - th) // 2)) - top
             for yy in range(by, by + bh):
                 for xx in range(bx, bx + bw):
                     c = q.get((xx - ox, yy - oy), ink['bg'])
-                    cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] = c
+                    if c >= 0: cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] = c
             lost = [p for p in q if not (bx <= p[0] + ox < bx + bw and by <= p[1] + oy < by + bh) and q[p] == ink['letter']]
             if lost: sys.exit('%s: %r: letters fall outside the box' % (name, text))
             for (tx, ty), (px, pal) in cells.items(): new[(name, ty * W + tx)] = (px, pal)
@@ -193,7 +217,7 @@ def rebuild(files, tset, only=None):
         maps[name][i] = t | h << 10 | v << 11 | pal << 12
     for t in pool:
         if t in freed: tiles[t * 32:t * 32 + 32] = bytes(32)
-    return tiles, {n: maps[n] for n in tset['maps']}, len(freed), used_unnamed
+    return tiles, {n: [shift(v, tset['base']) for v in maps[n]] for n in tset['maps']}, len(freed), used_unnamed
 
 def main():
     ap = argparse.ArgumentParser()
@@ -225,13 +249,17 @@ def preview(a, sets):
     for tset in sets:
         if a.only and a.only not in tset['maps']: continue
         tiles, maps, _, _ = rebuild(files, tset)
-        pal = assets.read_palette(open(os.path.join(files, tset['icl']), 'rb').read())
+        raw = bytearray(512)
+        for spec in tset['icl']:
+            f, _, row = spec.partition('@'); d = open(os.path.join(files, f), 'rb').read()
+            o = int(row) * 32 if row else 0; raw[o:o + len(d)] = d
+        pal = assets.read_palette(bytes(raw))
         for n, e in maps.items():
             if a.only and a.only != n: continue
             W = tset['maps'][n]['w']
-            for t, ee in (('before', None), ('after', e)):
+            for t, ee in (('before', None), ('after', [shift(v, -tset['base']) for v in e])):
                 if ee is None:
-                    d = open(os.path.join(files, n), 'rb').read(); ee = list(struct.unpack('<%dH' % (len(d) // 2), d))
+                    ee = read_map(files, n, tset['base'])
                     tl = open(os.path.join(files, tset['icg']), 'rb').read()
                 else: tl = bytes(tiles)
                 im = assets.draw_map(ee, W, len(ee) // W, tl, pal, 4)

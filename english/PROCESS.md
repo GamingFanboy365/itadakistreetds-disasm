@@ -1007,6 +1007,34 @@ How the work is done, in general:
 * Checked in an emulator: the stock list (District, Price, Value, Fees,
   Max cap.).
 
+## The board's standings and status screens (sys/bg/info_all, info_my)
+
+* The standings pages (`info_all_page1`-`3`, 32 x 19, 32 x 19, 25 x 18) use
+  `info_all.icg`, 256 tiles that `InfoAll_Begin` loads over tiles 0-255 of
+  char base 1, with `info_all.icl` in palette row 15 and the rows 0-3 and 6
+  of `sys_bg.icl`. The status panels (`info_my_name`, `_property`,
+  `_other1`, `_other2`, `_area`) use `info_my.icg`, 256 tiles loaded at
+  char base 1 + 0x6000 (tile 768): their maps name tiles 768-1023, so the
+  cfg gives `base 768`. Neither set can grow.
+* New cfg options for these: a palette file may be placed in a row
+  (`sys/bg/info_all.icl@15`); `top=1` puts the words at the top of the box
+  instead of centring them (the words then sit where the Japanese did and
+  descenders stay in the box); `bg=-1` keeps the pixels under the words.
+* 位 after a rank (順位 column, the status panel's rank) is blanked: the
+  number is drawn by the game, and an English ordinal suffix would change
+  with it, so the box shows the number alone.
+* Words: 順位 Rank, 名前 Name, レベル Level, お金 Cash, 株 Stocks, お店資産
+  Shops, 総資産 Net worth, お店の数 No. shops, 株数 Shares, いただき回数
+  Collected, ふりこみ回数 Paid out, そうがく Total, へいきん Average,
+  株もうけ Stock gain, 目標金額 Target, ターン数 Turns; on the status
+  panels 2位との差 Lead on 2nd, トップとの差 Behind 1st, もくひょう金額まで
+  To target, 次の賞金 Next salary, エリア District, お店 Shops, 株 Stock,
+  増資% Invest%. MAX stays.
+* ターン数 sat in a groove; the groove's rows are drawn again in its
+  colours (e, 9, f) before Turns is drawn on it with `bg=-1`.
+* Checked: every map of the three sets not redrawn draws the same as
+  before, and the kept tiles are unchanged.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
