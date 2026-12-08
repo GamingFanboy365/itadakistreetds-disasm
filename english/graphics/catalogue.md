@@ -90,11 +90,6 @@ directory that show the text.
 | `Other_scene/name_input/` | `v64_name_main_obj.knce` + `v64_name_main_obj.knch` | two labels drawn in colours the code never loads; their outlines read 決定 and キャンセル, not confirmed |
 | `Other_scene/park_main/` | `v128_p_obj_u.knce` + `v128_p_obj_u.knch` | the main menu and its sub-menus: メインメニュー · ツアーモード · フリープレイ · きせかえショップ · コレクション · 通信 · ルール説明 · セーブ/終了 and their items (買いにきた, あなたの会員カード, 基本ルール, 前回のつづき, …) · はい · いいえ · 下画面で状況を見られるよ! · 終了する |
 | `Other_scene/park_main/` | `v128_p_obj_u_anm.knce` + `v128_p_obj_u_anm.knch` | the same menu labels, animated |
-
-Done: every text cell of both `park_main` sprite sets (the labels, the
-panel titles, はい · いいえ · 終了する · メニューに戻る and the balloon
-下画面で状況を見られるよ!), by `english/tools/labels.py` from `labels.cfg`.
-
 | `Other_scene/result_prize/` | `v128_result_award_obj.knce` + `v128_result_award_obj.knch` | いただき王 · 証券王 · 不動産王 · いただき賞 (1–17) |
 | `Other_scene/result_prize/` | `v128_result_info_memu.knce` + `v128_result_info_memu.knch` | もどる · つぎへ · まえ |
 | `Other_scene/result_prize/` | `v128_result_main_obj.knce` + `v128_result_main_obj.knch` | はい · いいえ · ゴールド · シルバー · ブロンズ · 特別賞発表 · 三賞発表 · 獲得コイン · 各賞一覧 · セーブしてつづける · セーブしておわる · セーブしない · 次へ進む · メニューに戻る · 対戦する · 通信をやめる (Latin: STAGE CLEAR!!, NOT CLEARED!) |
@@ -142,6 +137,10 @@ panel titles, はい · いいえ · 終了する · メニューに戻る and t
 | `sys/wifi_icon/` | `v128_wifi_wait.knce` + `v128_wifi_wait.knch` | 選択中… |
 | `sys/wifi_icon/` | `v64_wifi_wait.knce` + `v64_wifi_wait.knch` | 選択中… |
 | `sys/wifi_icon/` | `wifi_casino.knce` | あと · 秒 |
+
+Redrawn so far (sprites): every text cell of both `park_main` sprite sets (the labels, the
+panel titles, はい · いいえ · 終了する · メニューに戻る and the balloon
+下画面で状況を見られるよ!), by `english/tools/labels.py` from `labels.cfg`.
 
 ## 3D textures
 
