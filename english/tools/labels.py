@@ -17,7 +17,8 @@ edges; colours are palette indices, so a label keeps the palette row its
 cell had: orange when selected, green or grey otherwise).
 
 english/graphics/labels.cfg names, for each sprite, the cells to rebuild and
-their English:  "<cell> <text>", or "<cell> ~<text>" for the bobbing copy.
+their English:  "<cell> <text>", or "<cell> ~<text>" for the bobbing copy;
+"style title" before cells draws them in the panel titles' colours.
 A new cell is centred where the old one was, on the same line, with the
 first entry's palette row and priority.  The pieces only the rebuilt cells
 used are freed; the letters go to freed tiles, so the tile file keeps its
@@ -37,9 +38,19 @@ OBJ_SIZE = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64)
 # ---------------------------------------------------------------- font
 
 TOP = 3                       # font row 0 is piece row 3, as in the originals
-FILL = {3: 0xf, 4: 0xf, 5: 0xf, 6: 0xe, 7: 0xe, 8: 0xc, 9: 0xc, 10: 0xa, 11: 0xa, 12: 0xa, 13: 0x6, 14: 0x6}
-SHADE = {0xf: 0xd, 0xe: 0xb, 0xc: 0x8, 0xa: 0x6, 0x6: 0x4}
-OUT_TL, OUT_BR = 0x1, 0x9     # outline above/left of the letter, below/right
+# Colour schemes (palette indices) copied from the originals: fill by piece
+# row, the shade a fill pixel takes on the letter's right and bottom edge,
+# and the outline above/left and below/right of the letter.
+STYLES = {
+    # the labels (ツアーモード...): yellow to orange when selected
+    'label': {'fill': {3: 0xf, 4: 0xf, 5: 0xf, 6: 0xe, 7: 0xe, 8: 0xc, 9: 0xc, 10: 0xa, 11: 0xa, 12: 0xa,
+                       13: 0x6, 14: 0x6},
+              'shade': {0xf: 0xd, 0xe: 0xb, 0xc: 0x8, 0xa: 0x6, 0x6: 0x4}, 'out': (0x1, 0x9)},
+    # the panel titles (メインメニュー...): white to beige, dark brown outline
+    'title': {'fill': {3: 0xf, 4: 0xf, 5: 0xf, 6: 0xf, 7: 0xe, 8: 0xe, 9: 0xe, 10: 0xd, 11: 0xd, 12: 0xd,
+                       13: 0xd, 14: 0xd},
+              'shade': {0xf: 0xe, 0xe: 0xd, 0xd: 0xc}, 'out': (0x1, 0x1)},
+}
 
 def load_font(path):
     g, cur = {}, None
@@ -62,18 +73,19 @@ def load_font(path):
             sys.exit('%s: glyph %r larger than a 16x16 piece with its outline' % (path, k))
     return g
 
-def glyph_piece(gl):
+def glyph_piece(gl, style='label'):
     """16x16 palette indices of one letter: the letter from column 1, its outline around it"""
+    st = STYLES[style]
     pts = {(1 + x, TOP + y) for y, r in enumerate(gl['rows']) for x, c in enumerate(r) if c == '#'}
     px = [[0] * 16 for _ in range(16)]
     for x, y in pts:
-        f = FILL[y]
-        px[y][x] = SHADE[f] if (x + 1, y) not in pts or (x, y + 1) not in pts else f
+        f = st['fill'][y]
+        px[y][x] = st['shade'][f] if (x + 1, y) not in pts or (x, y + 1) not in pts else f
     for y in range(16):
         for x in range(16):
             if (x, y) in pts: continue
             if any((x + dx, y + dy) in pts for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
-                px[y][x] = OUT_BR if {(x - 1, y), (x, y - 1), (x - 1, y - 1)} & pts else OUT_TL
+                px[y][x] = st['out'][1] if {(x - 1, y), (x, y - 1), (x - 1, y - 1)} & pts else st['out'][0]
     return px
 
 def piece_bytes(px):
@@ -144,14 +156,18 @@ def load_cfg(path):
         if not s.strip() or s.lstrip().startswith('#'): continue
         if s.startswith('sprite '):
             p = s.split()
-            cur = sprites.setdefault(p[1], {})
+            cur = sprites.setdefault(p[1], {}); style = 'label'
             if len(p) > 3 and p[2] == 'palette': pals[p[1]] = p[3]
             continue
         if cur is None: sys.exit('%s:%d: a cell before any "sprite" line' % (path, n))
+        if s.startswith('style '):
+            style = s.split()[1]
+            if style not in STYLES: sys.exit('%s:%d: no style %r' % (path, n, style))
+            continue
         num, text = s.split(None, 1)
         text = text.split('  #')[0].rstrip()
         wave = text.startswith('~')
-        cur[int(num)] = (text[1:] if wave else text, wave)
+        cur[int(num)] = (text[1:] if wave else text, wave, style)
     return sprites, pals
 
 # ---------------------------------------------------------------- build
@@ -181,16 +197,16 @@ def rebuild(knce, knch, edits, font, name):
         if i >= len(cells): sys.exit('%s: no cell %d' % (name, i))
     free = sorted(u for u, s in users.items() if s <= set(edits))
     free += sorted(set(range(n // unit)) - set(users))          # tiles no cell uses
-    letters = sorted({ch for t, _ in edits.values() for ch in t if ch != ' '})
+    letters = sorted({(st, ch) for t, _, st in edits.values() for ch in t if ch != ' '})
     if len(letters) > len(free):
         sys.exit('%s: %d letters but only %d free 16x16 pieces' % (name, len(letters), len(free)))
     for u in free:                                               # blank what was freed
         c[start + u * unit:start + (u + 1) * unit] = bytes(unit)
     tile = {}
-    for ch, u in zip(letters, free):
-        tile[ch] = u
-        c[start + u * unit:start + (u + 1) * unit] = piece_bytes(glyph_piece(font[ch]))
-    for i, (text, wave) in sorted(edits.items()):
+    for (st, ch), u in zip(letters, free):
+        tile[st, ch] = u
+        c[start + u * unit:start + (u + 1) * unit] = piece_bytes(glyph_piece(font[ch], st))
+    for i, (text, wave, st) in sorted(edits.items()):
         old = cells[i]
         if not old: sys.exit('%s: cell %d is empty' % (name, i))
         x0, x1 = bbox(old)
@@ -203,7 +219,7 @@ def rebuild(knce, knch, edits, font, name):
         new = []
         for k, (ch, px) in enumerate(reversed(pieces)):    # right to left, as the originals
             dy = (1 if k % 2 == 0 else -1) if wave else 0
-            new.append([a0b | ((y + dy) & 0xFF), 0x4000 | ((left + px) & 0x1FF), a2b | tile[ch]])
+            new.append([a0b | ((y + dy) & 0xFF), 0x4000 | ((left + px) & 0x1FF), a2b | tile[st, ch]])
         cells[i] = new
     blk = write_cells(cells)
     d = d[:cb] + blk + d[cb + cn:]

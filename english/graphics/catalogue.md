@@ -91,11 +91,11 @@ directory that show the text.
 | `Other_scene/park_main/` | `v128_p_obj_u.knce` + `v128_p_obj_u.knch` | the main menu and its sub-menus: メインメニュー · ツアーモード · フリープレイ · きせかえショップ · コレクション · 通信 · ルール説明 · セーブ/終了 and their items (買いにきた, あなたの会員カード, 基本ルール, 前回のつづき, …) · はい · いいえ · 下画面で状況を見られるよ! · 終了する |
 | `Other_scene/park_main/` | `v128_p_obj_u_anm.knce` + `v128_p_obj_u_anm.knch` | the same menu labels, animated |
 
-Done so far: the menu labels of both `park_main` sprite sets (cells 9–48, 62
-and 63 of `v128_p_obj_u`, every cell of `v128_p_obj_u_anm`), rebuilt by
-`english/tools/labels.py` from `labels.cfg`. Left in `v128_p_obj_u`: the
-panel titles (メインメニュー and the others, cells 4–8), the bottom-screen
-balloon and the small はい · いいえ · 終了する · メニューに戻る.
+Done so far: the menu labels and panel titles of both `park_main` sprite
+sets (cells 4–48, 62 and 63 of `v128_p_obj_u`, every cell of
+`v128_p_obj_u_anm`), rebuilt by `english/tools/labels.py` from `labels.cfg`.
+Left in `v128_p_obj_u`: the bottom-screen balloon and the small
+はい · いいえ · 終了する · メニューに戻る.
 
 | `Other_scene/result_prize/` | `v128_result_award_obj.knce` + `v128_result_award_obj.knch` | いただき王 · 証券王 · 不動産王 · いただき賞 (1–17) |
 | `Other_scene/result_prize/` | `v128_result_info_memu.knce` + `v128_result_info_memu.knch` | もどる · つぎへ · まえ |

@@ -793,5 +793,12 @@ How the work is done, in general:
   Get My Code, Add Friend; Continue and New Game (the help's "Continue from
   where you left off?" and "Start a new game instead"); Yes, No. The widest,
   Dress-Up Shop, is 90 pixels; the widest Japanese label was 116.
+* The panel titles (メインメニュー, きせかえショップ, 通信, コレクション,
+  ルール説明; cells 4-8 of `v128_p_obj_u`, palette row 10) are drawn the same
+  way in their own colours (`style title`: white to beige, f, e, d from top
+  to bottom, a dark brown outline): Main Menu, Dress-Up Shop, Link,
+  Collection, How to Play. With them that set has 73 letters in 132 freed
+  pieces.
 * Tested in an emulator: the main menu with each label selected (orange,
-  bobbing) and the others green, and the How to Play submenu.
+  bobbing) and the others green, its title, and the How to Play submenu
+  with its title.

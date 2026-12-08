@@ -85,7 +85,7 @@ lists the sprite files, the cells and their English (`~` marks the bobbing
 copy a selected label switches to). `make english` runs it;
 `python3 english/tools/labels.py --preview out.png` draws every label as the
 game will. Done: the main menu and its submenus (the selected, unselected
-and greyed-out labels in `Other_scene/park_main/`).
+and greyed-out labels and the panel titles in `Other_scene/park_main/`).
 
 ### Text and the Latin font
 
