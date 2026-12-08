@@ -22,10 +22,16 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
 1. each `english/text/<path>.txt` (a `msgtool.py dump` script; `<path>` as
    under the ROM's `files/`, e.g. `english/text/msg/GameSysMsg.txt`) is built
    against the original `<path>.itms`;
-2. `tools/ndsbuild.py` packs `build/english/itadaki_en.nds` with those files.
+2. every edited PNG under `english/graphics/` is imported into the file it was
+   exported from (`tools/gfxedit.py`; the `.png.json` sidecar beside it names
+   the files by their path in the ROM). Sheet PNGs (whole `.icg` or `.knch`
+   tile sets) go first, then map PNGs (`.icg` + `.isc`), in path order. PNGs
+   that touch the same tile set build on each other, so tiles one map adds
+   are still there for the next;
+3. `tools/ndsbuild.py` packs `build/english/itadaki_en.nds` with those files.
    A file that grew is moved after the last used byte of the ROM and the FAT
    and header 0x80 (used size) follow it;
-3. `english/tools/mkpatch.py` writes `build/english/itadaki_en.bps`, applies
+4. `english/tools/mkpatch.py` writes `build/english/itadaki_en.bps`, applies
    it again to check it, and writes `itadaki_en.ips` only when IPS can express
    the change. IPS offsets stop at 16 MiB and this ROM's data reaches
    0x2A16888, so any moved file means BPS only.
@@ -34,8 +40,25 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
 The text inserter only accepts characters the font has: there is no ASCII
 space or punctuation yet (use U+3000 until the Latin font milestone).
 A relocated file has been tested in an emulator: a lengthened `ThemeParkSysMsg`
-moved past the old end of the ROM loads and shows its new text. Not yet tested
-on hardware.
+moved past the old end of the ROM loads and shows its new text. So has a
+graphics import: an edited map (one tile added to `saved_bg.icg`) and an
+edited `.knch` sheet on the player-list screen both showed as drawn. Not yet
+tested on hardware.
+
+### Editing a graphic
+
+```
+python3 tools/gfxedit.py export-map build/extract/files/<dir>/<tiles>.icg \
+    build/extract/files/<dir>/<pal>.icl build/extract/files/<dir>/<map>.isc \
+    english/graphics/<dir>/<map>.png --width W
+```
+
+(or `export-sheet <tiles>.icg|.knch <pal>.icl english/graphics/<dir>/<name>.png`),
+redraw the PNG keeping its palette indices, commit the PNG and its
+`.png.json`, and run `make english`. Map width and the tile / palette / map
+pairing are in `build/assets/manifest.txt`; which graphics need redrawing is in
+[`graphics/catalogue.md`](graphics/catalogue.md). A tile set that grows must
+still fit the VRAM the scene gives it; check the screen in an emulator.
 
 ## Layout
 

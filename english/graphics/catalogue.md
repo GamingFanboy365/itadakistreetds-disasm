@@ -16,9 +16,10 @@ windows, names, numbers) is not a graphic and is not listed; it lives in the
 `.itms` message files.
 
 Editing: backgrounds with `tools/gfxedit.py export-map` / `import-map`
-(or `export-sheet` / `import-sheet` for a whole tile set), sprites with
-`export-sheet` / `import-sheet` on the `.knch`. Sprites whose file is only a
-`.knce` carry their tiles inside it. There is no import tool for 3D textures
+(or `export-sheet` for a whole tile set), sprites with `export-sheet` on the
+`.knch`; PNGs saved under `english/graphics/` are imported by `make english`
+(see [the README](../README.md)). Sprites whose file is only a `.knce` carry
+their tiles inside it, and there is no import for those or for 3D textures
 yet.
 
 ## Background tile sets (`.icg`)

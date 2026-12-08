@@ -7,18 +7,26 @@ Steps:
   1. every english/text/<path>.txt (a msgtool.py script, <path> as under the
      ROM's files/ directory, e.g. english/text/msg/GameSysMsg.txt) is built
      against the original <path>.itms into <out>/files/<path>.itms;
-  2. ndsbuild.py packs the ROM from the extracted parts with those files
+  2. every edited PNG under english/graphics/ (exported with tools/gfxedit.py,
+     its .png.json sidecar next to it) is imported into the file it came
+     from: export-sheet PNGs first (whole .icg / .knch tile sets), then
+     export-map PNGs (.icg + .isc), in path order.  Several PNGs of one tile
+     set build on each other: each starts from the result of the one before,
+     so tiles added for one map stay for the next;
+  3. ndsbuild.py packs the ROM from the extracted parts with those files
      -> <out>/itadaki_en.nds (files that grew move after the last used byte);
-  3. mkpatch.py writes <out>/itadaki_en.bps (and .ips when IPS can express it)
+  4. mkpatch.py writes <out>/itadaki_en.bps (and .ips when IPS can express it)
      against the matching Japanese ROM.
 
 asm/, config/ and the Japanese build are never modified.
 """
-import argparse, os, shutil, subprocess, sys
+import argparse, json, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.dirname(HERE)
 ROOT = os.path.dirname(ENG)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import gfxedit  # noqa: E402
 
 def run(*cmd):
     subprocess.check_call([sys.executable] + list(cmd))
@@ -47,11 +55,53 @@ def main():
             run(os.path.join(ROOT, 'tools', 'msgtool.py'), 'build', os.path.join(dp, fn), tmpl, dst)
             n += 1
     print('%d translated message file(s)' % n)
+    graphics(os.path.join(a.extract, 'files'), files_out)
 
     rom = os.path.join(a.out, 'itadaki_en.nds')
     run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out)
     run(os.path.join(HERE, 'mkpatch.py'), a.base, rom, os.path.join(a.out, 'itadaki_en.bps'),
         '--ips', os.path.join(a.out, 'itadaki_en.ips'))
+
+def graphics(rom_files, files_out):
+    gdir = os.path.join(ENG, 'graphics')
+    pngs = []
+    for dp, _, fns in os.walk(gdir):
+        pngs += [os.path.join(dp, f) for f in fns if f.endswith('.png')]
+    jobs = []
+    for png in sorted(pngs):
+        side = png + '.json'
+        if not os.path.exists(side):
+            sys.exit('%s: no %s next to it (export it with tools/gfxedit.py)' % (png, os.path.basename(side)))
+        m = json.load(open(side))
+        if 'rom' not in m:
+            sys.exit('%s: the sidecar has no ROM paths; export it again from build/extract/files' % side)
+        jobs.append((0 if m['kind'] == 'sheet' else 1, png, m))
+    def current(rel):
+        """the file as edited so far in this build, else the original"""
+        p = os.path.join(files_out, rel)
+        return p if os.path.exists(p) else os.path.join(rom_files, rel)
+    def target(rel):
+        p = os.path.join(files_out, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        return p
+    sheets = set()
+    for _, png, m in sorted(jobs, key=lambda j: j[:2]):
+        rel = os.path.relpath(png, ENG)
+        if m['kind'] == 'sheet':
+            t = m['rom']['icg']
+            if t in sheets:
+                sys.exit('%s: a second sheet PNG for %s' % (rel, t))
+            sheets.add(t)
+            print('%s -> %s' % (rel, t))
+            gfxedit.import_sheet(None, png, target(t))
+        elif m['kind'] == 'map':
+            ti, tm = m['rom']['icg'], m['rom']['isc']
+            src_icg, src_isc = current(ti), current(tm)
+            print('%s -> %s, %s: ' % (rel, ti, tm), end='')
+            gfxedit.import_map(None, png, target(ti), target(tm), src_icg=src_icg, src_isc=src_isc)
+        else:
+            sys.exit('%s: unknown kind %r' % (rel, m['kind']))
+    print('%d edited graphic(s)' % len(jobs))
 
 if __name__ == '__main__':
     main()

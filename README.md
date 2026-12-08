@@ -86,7 +86,7 @@ tools/build.py         build all modules and pack the ROM
 tools/progress.py      progress tracker
 tools/gfxrefs.py       list every call that loads a graphics file, with its arguments
 tools/assets.py        graphics extractor (make assets)
-tools/gfxedit.py       BG graphics editing: .icg/.icl/.isc <-> indexed PNG, import rebuilds tiles (round-trips byte for byte)
+tools/gfxedit.py       graphics editing: .icg/.knch tile sets and .isc maps <-> indexed PNG, import rebuilds tiles (round-trips byte for byte); make english imports english/graphics/
 tools/boards.py        board map dumper (make assets)
 config/asset_rules.txt palette choices made at run time, each with the code that proves it
 docs/                  notes on the code and file formats (docs/overlays.md = what each overlay is; docs/unused_content.md = unused content found so far; docs/notes/ = rough working notes)
