@@ -8461,7 +8461,7 @@ AiPad_PressRouteStepDir: @ 0x02221930
 	b .L_02221A94
 .L_022219C0:
 	ldrsb r1, [r5, #0x14]
-	bl ov00_func_02215210
+	bl Ai_GetRouteSquare
 	str r0, [r5, #0xc]
 	ldrsb r2, [r5, #0x14]
 	mov r1, #3

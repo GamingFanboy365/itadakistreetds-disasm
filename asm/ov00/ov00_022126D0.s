@@ -570,8 +570,8 @@ AiRoute_NodeCreateChildren: @ 0x02212D9C
 ov00_data_02212E9C: @ 0x02212E9C
 	.word 0x02223270
 
-	arm_func_start ov00_func_02212EA0
-ov00_func_02212EA0: @ 0x02212EA0
+	arm_func_start AiRoute_SetEndNode
+AiRoute_SetEndNode: @ 0x02212EA0
 	push {r3, lr}
 	ldr r2, [r0, #0x40]
 	ldrsh r3, [r2, #0x12]
@@ -597,8 +597,8 @@ ov00_func_02212EA0: @ 0x02212EA0
 	bne .L_02212ECC
 	pop {r3, pc}
 
-	arm_func_start ov00_func_02212EFC
-ov00_func_02212EFC: @ 0x02212EFC
+	arm_func_start AiRoute_SetLahEndNode
+AiRoute_SetLahEndNode: @ 0x02212EFC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x40]
@@ -611,7 +611,7 @@ ov00_func_02212EFC: @ 0x02212EFC
 	ldr r0, ov00_data_02212F74
 	str r4, [r2, r1, lsl #2]
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212FBC
+	bl AiRoute_GetLast
 	cmp r4, #0
 	popeq {r3, r4, r5, pc}
 	mov r2, #0x100
@@ -634,20 +634,20 @@ ov00_func_02212EFC: @ 0x02212EFC
 ov00_data_02212F74: @ 0x02212F74
 	.word 0x0222E110
 
-	arm_func_start ov00_func_02212F78
-ov00_func_02212F78: @ 0x02212F78
+	arm_func_start AiRoute_SetHead
+AiRoute_SetHead: @ 0x02212F78
 	ldr r0, [r0, #0x40]
 	str r1, [r0]
 	bx lr
 
-	arm_func_start ov00_func_02212F84
-ov00_func_02212F84: @ 0x02212F84
+	arm_func_start AiRoute_GetHead
+AiRoute_GetHead: @ 0x02212F84
 	ldr r0, [r0, #0x40]
 	ldr r0, [r0]
 	bx lr
 
-	arm_func_start ov00_func_02212F90
-ov00_func_02212F90: @ 0x02212F90
+	arm_func_start AiRoute_SetHeadToPoolNode
+AiRoute_SetHeadToPoolNode: @ 0x02212F90
 	ldr r1, [r0, #0x40]
 	ldr r3, [r0, #0x44]
 	ldrsh r2, [r1, #0xc]
@@ -657,47 +657,47 @@ ov00_func_02212F90: @ 0x02212F90
 	bx ip
 	.global ov00_data_02212FAC
 ov00_data_02212FAC: @ 0x02212FAC
-	.word ov00_func_02212F78
+	.word AiRoute_SetHead
 
-	arm_func_start ov00_func_02212FB0
-ov00_func_02212FB0: @ 0x02212FB0
+	arm_func_start AiRoute_SetLast
+AiRoute_SetLast: @ 0x02212FB0
 	ldr r0, [r0, #0x40]
 	str r1, [r0, #4]
 	bx lr
 
-	arm_func_start ov00_func_02212FBC
-ov00_func_02212FBC: @ 0x02212FBC
+	arm_func_start AiRoute_GetLast
+AiRoute_GetLast: @ 0x02212FBC
 	ldr r0, [r0, #0x40]
 	ldr r0, [r0, #4]
 	bx lr
 
-	arm_func_start ov00_func_02212FC8
-ov00_func_02212FC8: @ 0x02212FC8
+	arm_func_start AiRoute_SetFound
+AiRoute_SetFound: @ 0x02212FC8
 	ldr r0, [r0, #0x40]
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start ov00_func_02212FD4
-ov00_func_02212FD4: @ 0x02212FD4
+	arm_func_start AiRoute_GetFound
+AiRoute_GetFound: @ 0x02212FD4
 	ldr r0, [r0, #0x40]
 	ldr r0, [r0, #8]
 	bx lr
 
-	arm_func_start ov00_func_02212FE0
-ov00_func_02212FE0: @ 0x02212FE0
+	arm_func_start AiRoute_GetEndNode
+AiRoute_GetEndNode: @ 0x02212FE0
 	ldr r0, [r0, #0x48]
 	ldr r0, [r0, r1, lsl #2]
 	bx lr
 
-	arm_func_start ov00_func_02212FEC
-ov00_func_02212FEC: @ 0x02212FEC
+	arm_func_start AiRoute_GetLahEndNode
+AiRoute_GetLahEndNode: @ 0x02212FEC
 	ldr r2, [r0, #0x48]
 	add r0, r1, #2
 	ldr r0, [r2, r0, lsl #2]
 	bx lr
 
-	arm_func_start ov00_func_02212FFC
-ov00_func_02212FFC: @ 0x02212FFC
+	arm_func_start AiRoute_FindNodeWithSlot
+AiRoute_FindNodeWithSlot: @ 0x02212FFC
 	push {r4, lr}
 	movs r4, r1
 	beq .L_02213068
@@ -712,7 +712,7 @@ ov00_func_02212FFC: @ 0x02212FFC
 	ldr r0, ov00_data_02213070
 	mov r1, r4
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212FC8
+	bl AiRoute_SetFound
 	mov r0, r4
 	pop {r4, pc}
 .L_02213038:
@@ -736,8 +736,8 @@ ov00_func_02212FFC: @ 0x02212FFC
 ov00_data_02213070: @ 0x02213070
 	.word 0x0222E110
 
-	arm_func_start ov00_func_02213074
-ov00_func_02213074: @ 0x02213074
+	arm_func_start AiRoute_Expand
+AiRoute_Expand: @ 0x02213074
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	ldr r2, ov00_data_022136E0
@@ -747,7 +747,7 @@ ov00_func_02213074: @ 0x02213074
 	ldr r1, [r3, #0x3c]
 	ldr r0, [r2, #0xc]
 	str r1, [sp, #0x10]
-	bl ov00_func_02212F84
+	bl AiRoute_GetHead
 	movs r5, r0
 	beq .L_0221360C
 .L_022130A4:
@@ -916,7 +916,7 @@ ov00_func_02213074: @ 0x02213074
 	ldr r0, ov00_data_022136E0
 	mov r1, r5
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212FB0
+	bl AiRoute_SetLast
 .L_02213308:
 	ldr r0, [sp, #8]
 	cmp r0, #0
@@ -1121,13 +1121,13 @@ ov00_func_02213074: @ 0x02213074
 	ldr r0, ov00_data_022136E0
 	mov r1, r5
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212EA0
+	bl AiRoute_SetEndNode
 	b .L_0221360C
 .L_022135F0:
 	ldr r0, ov00_data_022136E0
 	mov r1, r5
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212EFC
+	bl AiRoute_SetLahEndNode
 	b .L_0221360C
 .L_02213604:
 	cmp r4, #0
@@ -1136,7 +1136,7 @@ ov00_func_02213074: @ 0x02213074
 	ldr r0, ov00_data_022136E0
 	mov r1, r5
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212F78
+	bl AiRoute_SetHead
 	ldr r0, [sp, #8]
 	mov r2, #0
 	cmp r0, #0
@@ -1164,7 +1164,7 @@ ov00_func_02213074: @ 0x02213074
 	ldr r1, [r0, #0xc]
 	str r2, [r1, #0x90]
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212FBC
+	bl AiRoute_GetLast
 	cmp r5, #0
 	beq .L_022136CC
 	ldr r1, ov00_data_022136E0
@@ -1206,8 +1206,8 @@ ov00_data_022136EC: @ 0x022136EC
 ov00_data_022136F0: @ 0x022136F0
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_022136F4
-ov00_func_022136F4: @ 0x022136F4
+	arm_func_start AiRoute_EvalNodeLine
+AiRoute_EvalNodeLine: @ 0x022136F4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r1, ov00_data_02213AE8
 	mov sb, r0
@@ -1526,8 +1526,8 @@ ov00_data_02213AFC: @ 0x02213AFC
 ov00_data_02213B00: @ 0x02213B00
 	.word 0x51EB851F
 
-	arm_func_start ov00_func_02213B04
-ov00_func_02213B04: @ 0x02213B04
+	arm_func_start AiRoute_EvalLahNodeLine
+AiRoute_EvalLahNodeLine: @ 0x02213B04
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r1, ov00_data_02213E54
 	ldr r2, ov00_data_02213E58
@@ -1787,8 +1787,8 @@ ov00_data_02213E58: @ 0x02213E58
 ov00_data_02213E5C: @ 0x02213E5C
 	.word 0x66666667
 
-	arm_func_start ov00_func_02213E60
-ov00_func_02213E60: @ 0x02213E60
+	arm_func_start AiRoute_EvalEndNode
+AiRoute_EvalEndNode: @ 0x02213E60
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x48
 	ldr r1, ov00_data_022145D0
@@ -1800,7 +1800,7 @@ ov00_func_02213E60: @ 0x02213E60
 	ldr r2, [r0, #0x80]
 	sub r5, r3, #2
 	ldr r6, [r2, r5, lsl #2]
-	bl ov00_func_02212FE0
+	bl AiRoute_GetEndNode
 	mov r8, r0
 	cmp r5, #0
 	blt .L_022145BC
@@ -2390,13 +2390,13 @@ ov00_data_02214680: @ 0x02214680
 ov00_data_02214684: @ 0x02214684
 	.word 0x022268A0
 
-	arm_func_start ov00_func_02214688
-ov00_func_02214688: @ 0x02214688
+	arm_func_start AiRoute_FreeEndPath
+AiRoute_FreeEndPath: @ 0x02214688
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r1, [r5, #0x40]
 	ldrsh r1, [r1, #0x12]
-	bl ov00_func_02212FE0
+	bl AiRoute_GetEndNode
 	mov r4, r0
 	b .L_022146C8
 .L_022146A4:
@@ -2414,19 +2414,19 @@ ov00_func_02214688: @ 0x02214688
 	cmp r4, #0
 	popeq {r3, r4, r5, pc}
 	mov r0, r5
-	bl ov00_func_02212FD4
+	bl AiRoute_GetFound
 	cmp r4, r0
 	bne .L_022146A4
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_022146E4
-ov00_func_022146E4: @ 0x022146E4
+	arm_func_start AiRoute_FreeLahPath
+AiRoute_FreeLahPath: @ 0x022146E4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r2, [r6, #0x40]
 	mov r5, r1
 	ldrsh r1, [r2, #0x14]
-	bl ov00_func_02212FEC
+	bl AiRoute_GetLahEndNode
 	mov r1, r0
 	b .L_02214714
 .L_02214704:
@@ -2498,15 +2498,15 @@ AiRoute_ResetNode: @ 0x02214724
 ov00_data_022147EC: @ 0x022147EC
 	.word 0x0222E110
 
-	arm_func_start ov00_func_022147F0
-ov00_func_022147F0: @ 0x022147F0
+	arm_func_start AiRoute_ScoreEndNode
+AiRoute_ScoreEndNode: @ 0x022147F0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	ldr r1, ov00_data_02214994
 	mov r4, r0
 	ldr r0, [r1, #0xc]
 	ldr r1, [r0, #0x40]
 	ldrsh r1, [r1, #0x12]
-	bl ov00_func_02212FE0
+	bl AiRoute_GetEndNode
 	ldr r1, [r4, #0x60]
 	mov r6, r0
 	ldr r0, [r1, #0x160]
@@ -2518,7 +2518,7 @@ ov00_func_022147F0: @ 0x022147F0
 	movne r8, #1
 	ldr r0, [r0, #0xc]
 	moveq r8, #0
-	bl ov00_func_02212FBC
+	bl AiRoute_GetLast
 	mov r5, r0
 	ldr r0, ov00_data_02214998
 	ldr r1, [r5]
@@ -2619,8 +2619,8 @@ ov00_data_02214994: @ 0x02214994
 ov00_data_02214998: @ 0x02214998
 	.word 0x021BA624
 
-	arm_func_start ov00_func_0221499C
-ov00_func_0221499C: @ 0x0221499C
+	arm_func_start AiRoute_StoreBestRoute
+AiRoute_StoreBestRoute: @ 0x0221499C
 	push {r4, lr}
 	ldr r1, ov00_data_02214A58
 	mov r4, r0
@@ -2630,7 +2630,7 @@ ov00_func_0221499C: @ 0x0221499C
 	cmp r1, #0
 	moveq r1, #1
 	movne r1, #0
-	bl ov00_func_02212FE0
+	bl AiRoute_GetEndNode
 	ldr r1, [r0, #0x14]
 	mvn r2, #0
 	str r1, [r4, #0x814]
@@ -2670,7 +2670,7 @@ ov00_func_0221499C: @ 0x0221499C
 	bne .L_02214A28
 .L_02214A4C:
 	mov r0, r4
-	bl ov00_func_02215608
+	bl Ai_ScanRouteSquares
 	pop {r4, pc}
 	.global ov00_data_02214A58
 ov00_data_02214A58: @ 0x02214A58
@@ -2766,11 +2766,11 @@ AiRoute_StartSearch: @ 0x02214A5C
 	strb r7, [r5, #0x51]
 	strb r6, [r5, #0x52]
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212F78
+	bl AiRoute_SetHead
 	ldr r0, ov00_data_02214DC4
 	mov r1, r5
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212FB0
+	bl AiRoute_SetLast
 	cmp r7, #0
 	bne .L_02214D24
 	ldr r0, ov00_data_02214DC4
@@ -2859,7 +2859,7 @@ AiRoute_StartSearch: @ 0x02214A5C
 	str r4, [r5, #4]
 	str r5, [r4]
 	ldr r0, [r0, #0xc]
-	bl ov00_func_02212F78
+	bl AiRoute_SetHead
 .L_02214D24:
 	add r0, sl, #0x108
 	add r1, r0, #0x800
@@ -2971,7 +2971,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 .L_02214E58:
 	mov r0, r6
 	mov r1, #0
-	bl ov00_func_02213074
+	bl AiRoute_Expand
 	cmp r0, #0
 	beq .L_02215120
 	ldr r0, [r6, #0x60]
@@ -2983,7 +2983,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 	b .L_02215120
 .L_02214E88:
 	mov r0, r6
-	bl ov00_func_022136F4
+	bl AiRoute_EvalNodeLine
 	cmp r0, #0
 	beq .L_02215120
 	ldr r1, [r8, #0xc]
@@ -3000,7 +3000,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 	ldr r1, [r8, #0xc]
 	str r0, [r1, #0x64]
 	ldr r0, [r8, #0xc]
-	bl ov00_func_02212FBC
+	bl AiRoute_GetLast
 	mov sb, r0
 	ldrb r1, [sb, #0x69]
 	ldr r0, [r8, #0xc]
@@ -3020,7 +3020,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 	ldr r0, [r8, #0xc]
 	str r4, [r0, #0x9c]
 	ldr r0, [r8, #0xc]
-	bl ov00_func_02212F78
+	bl AiRoute_SetHead
 	ldr r1, [r8, #0xc]
 	mov r0, #4
 	str r0, [r1, #0x70]
@@ -3028,7 +3028,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 .L_02214F2C:
 	mov r0, r6
 	mov r1, #1
-	bl ov00_func_02213074
+	bl AiRoute_Expand
 	cmp r0, #0
 	beq .L_02215120
 	ldr r1, [r8, #0xc]
@@ -3037,7 +3037,7 @@ AiRoute_SearchThread: @ 0x02214DE0
 	b .L_02215120
 .L_02214F50:
 	mov r0, r6
-	bl ov00_func_02213B04
+	bl AiRoute_EvalLahNodeLine
 	cmp r0, #0
 	beq .L_02215120
 	ldr r0, [r8, #0xc]
@@ -3053,21 +3053,21 @@ AiRoute_SearchThread: @ 0x02214DE0
 	ldr r0, [r8, #0xc]
 	ldr r1, [r0, #0x8c]
 	ldr sb, [r1]
-	bl ov00_func_02212FBC
+	bl AiRoute_GetLast
 	mov r2, r0
 	mov r1, sb
 	mov r0, r6
-	bl ov00_func_02212FFC
+	bl AiRoute_FindNodeWithSlot
 	movs sb, r0
 	ldr r0, [r8, #0xc]
 	beq .L_02214FDC
-	bl ov00_func_02212FD4
+	bl AiRoute_GetFound
 	mov r1, r0
 	ldr r0, [r8, #0xc]
-	bl ov00_func_022146E4
+	bl AiRoute_FreeLahPath
 	ldr r0, [r8, #0xc]
 	mov r1, sb
-	bl ov00_func_02212F78
+	bl AiRoute_SetHead
 	ldr r1, [r8, #0xc]
 	mov r0, #4
 	str r0, [r1, #0x70]
@@ -3075,14 +3075,14 @@ AiRoute_SearchThread: @ 0x02214DE0
 .L_02214FDC:
 	ldr r1, [r0, #0x40]
 	ldrsh r1, [r1, #0x12]
-	bl ov00_func_02212FE0
+	bl AiRoute_GetEndNode
 	mov r1, r0
 	ldr r0, [r8, #0xc]
-	bl ov00_func_022146E4
+	bl AiRoute_FreeLahPath
 	ldr r0, [r8, #0xc]
 	ldr r1, [r0, #0x40]
 	ldrsh r1, [r1, #0x12]
-	bl ov00_func_02212FE0
+	bl AiRoute_GetEndNode
 	ldr r1, [r8, #0xc]
 	ldr r1, [r1, #0x94]
 	str r1, [r0, #0x2c]
@@ -3097,19 +3097,19 @@ AiRoute_SearchThread: @ 0x02214DE0
 	str r0, [r1, #0x70]
 	b .L_02215120
 .L_02215038:
-	bl ov00_func_02212F90
+	bl AiRoute_SetHeadToPoolNode
 	ldr r1, [r8, #0xc]
 	mov r0, #8
 	str r0, [r1, #0x70]
 .L_02215048:
 	mov r0, r6
-	bl ov00_func_02213E60
+	bl AiRoute_EvalEndNode
 	cmp r0, #0
 	beq .L_02215120
 	mov r0, r6
-	bl ov00_func_022147F0
+	bl AiRoute_ScoreEndNode
 	mov r0, r6
-	bl ov00_func_02215220
+	bl AiRoute_EmptyAfterScore
 	ldr r1, [r8, #0xc]
 	mov r0, #9
 	str r0, [r1, #0x70]
@@ -3119,30 +3119,30 @@ AiRoute_SearchThread: @ 0x02214DE0
 	mov r0, r6
 	ldr r1, [r1]
 	mov r2, #0
-	bl ov00_func_02212FFC
+	bl AiRoute_FindNodeWithSlot
 	movs sb, r0
 	beq .L_022150C0
 	ldr r0, [r8, #0xc]
-	bl ov00_func_02214688
+	bl AiRoute_FreeEndPath
 	ldr r0, [r8, #0xc]
 	mov r1, sb
-	bl ov00_func_02212F78
+	bl AiRoute_SetHead
 	ldr r2, [r8, #0xc]
 	mov r1, #0
 	mov r0, r6
 	str r1, [r2, #0x70]
-	bl ov00_func_0221520C
+	bl AiRoute_EmptyOnRestart
 	b .L_02215120
 .L_022150C0:
 	mov r0, r6
-	bl ov00_func_0221499C
+	bl AiRoute_StoreBestRoute
 	ldr r0, [r8, #0xc]
 	ldr r1, [r0, #0x40]
 	ldrsh r1, [r1, #0x12]
 	cmp r1, #0
 	moveq r1, #1
 	movne r1, #0
-	bl ov00_func_02212FE0
+	bl AiRoute_GetEndNode
 	ldr r0, [r0, #0x34]
 	str r0, [r6, #0x8f0]
 	ldr r1, [r8, #0xc]
@@ -3239,19 +3239,19 @@ AiRoute_SearchThreadDtor: @ 0x022151B0
 ov00_data_02215208: @ 0x02215208
 	.word 0x02226994
 
-	arm_func_start ov00_func_0221520C
-ov00_func_0221520C: @ 0x0221520C
+	arm_func_start AiRoute_EmptyOnRestart
+AiRoute_EmptyOnRestart: @ 0x0221520C
 	bx lr
 
-	arm_func_start ov00_func_02215210
-ov00_func_02215210: @ 0x02215210
+	arm_func_start Ai_GetRouteSquare
+Ai_GetRouteSquare: @ 0x02215210
 	add r0, r0, r1, lsl #1
 	add r0, r0, #0x700
 	ldrsh r0, [r0, #0x90]
 	bx lr
 
-	arm_func_start ov00_func_02215220
-ov00_func_02215220: @ 0x02215220
+	arm_func_start AiRoute_EmptyAfterScore
+AiRoute_EmptyAfterScore: @ 0x02215220
 	bx lr
 
 	arm_func_start ov00_func_02215224
@@ -3538,8 +3538,8 @@ ov00_data_02215600: @ 0x02215600
 ov00_data_02215604: @ 0x02215604
 	.word 0x02226A68
 
-	arm_func_start ov00_func_02215608
-ov00_func_02215608: @ 0x02215608
+	arm_func_start Ai_ScanRouteSquares
+Ai_ScanRouteSquares: @ 0x02215608
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x60]

@@ -3669,7 +3669,31 @@ ov00 022126D0 Ai_CharaMapDistrictMatch       # (chara <= 0x15, map, district): 1
 # --- route search thread (state at 0x0222E110)
 ov00 02212710 AiRoute_Alloc                  # Mem_AllocRounded2 of the search buffers; debug "nodeMax[%02d]", "endMax", "m_pNodeLine", "m_pLahNodeLine" sizes
 ov00 02212B2C AiRoute_Free                   # Mem_FreeThunk2 of the search buffers (AiRoute_FreeSearch)
+ov00 02212EA0 AiRoute_SetEndNode             # this+0x48 (the "endMax" array)[+0x12] = node when +0x12 <= 1; ORs 1 (index 0) or 2 (index 1) into +0x60 of it and every parent; AiRoute_Expand mode 0
+ov00 02212EFC AiRoute_SetLahEndNode          # this+0x48[+0x14 + 2] = node when +0x14 <= 1; ORs 0x80 or 0x100 into +0x60 of it and its parents up to AiRoute_GetLast; AiRoute_Expand mode 1 (m_pLahNodeLine)
+ov00 02212F78 AiRoute_SetHead                # [+0x40]+0 = node (+0x40 points back at the object, set in AiRoute_Alloc); the node AiRoute_Expand starts from
+ov00 02212F84 AiRoute_GetHead                # [+0x40]+0
+ov00 02212F90 AiRoute_SetHeadToPoolNode      # AiRoute_SetHead(+0x44 node pool + [+0x40]+0xC * 0x6C)
+ov00 02212FB0 AiRoute_SetLast                # [+0x40]+4 = node; set when a node's +0x51 byte is 0, and with AiRoute_SetHead on a new root node
+ov00 02212FBC AiRoute_GetLast                # [+0x40]+4
+ov00 02212FC8 AiRoute_SetFound               # [+0x40]+8 = node; set by AiRoute_FindNodeWithSlot
+ov00 02212FD4 AiRoute_GetFound               # [+0x40]+8
+ov00 02212FE0 AiRoute_GetEndNode             # +0x48[i]
+ov00 02212FEC AiRoute_GetLahEndNode          # +0x48[i + 2]
+ov00 02212FFC AiRoute_FindNodeWithSlot       # walks the parent links from a node for the first whose four 3-byte slots at +0x54 hold a byte other than 0xFF; AiRoute_SetFound(it); stops at r2
+ov00 02213074 AiRoute_Expand                 # (this, mode) search-thread states 0 (mode 0) and 4 (mode 1): from AiRoute_GetHead, AiRoute_NodeCreateChildren/NodeAddBranch over Square_GetExit; +0x68 budget; at the end copies the path into m_pNodeLine +0x80 (count +0x84) or, mode 1, m_pLahNodeLine +0x8C (count +0x90)
+ov00 022136F4 AiRoute_EvalNodeLine           # state 2: walks m_pNodeLine (+0x80) back from count-2, per square: owner, marks collected (+0x53, Square_GetMarkBit), bank; sets node flag 8 in +0x60
+ov00 02213B04 AiRoute_EvalLahNodeLine        # state 5: the same for m_pLahNodeLine (+0x8C); results in +0x94/+0x98/+0x9C, copied to the end node +0x2C/+0x30/+0x34
+ov00 02213E60 AiRoute_EvalEndNode            # state 8: Ai_EvalInvest, PlayerCtl_CalcNextPrizeMoney, Ai_CanAffordSquare, AiShared_SquareCalcPayment on AiRoute_GetEndNode(+0x12)
 ov00 022145E4 AiRoute_FreeSearch             # frees the object at 0x0222E110+0xC (AiRoute_Free + Mem_FreeThunk), prints heap info; 1 once it is NULL
+ov00 02214688 AiRoute_FreeEndPath            # AiRoute_ResetNode on AiRoute_GetEndNode(+0x12) and its parents up to AiRoute_GetFound; stops at a node with flags 1 and 2 (on both end paths)
+ov00 022146E4 AiRoute_FreeLahPath            # (this, stop) AiRoute_ResetNode on AiRoute_GetLahEndNode(+0x14) and its parents up to stop
+ov00 022147F0 AiRoute_ScoreEndNode           # when [+0x60]+0x160 >= 4: end node +0x14 = Square_CalcPayment of the last shop/lot (negated unless [+0x60]+8 is 0x17; summed over the path when it is 0x18), 0x80000000 on a ようがんまじん square; above best +0x7C: +0x7C = it, +0x12 flips 0/1
+ov00 0221499C AiRoute_StoreBestRoute         # best end node (+0x48[+0x12 ^ 1]): +0x14 to PlayerCtl +0x814, +0x44 to +0x654, square indexes (+0x4D) of its path into +0x790; Ai_ScanRouteSquares
+ov00 0221520C AiRoute_EmptyOnRestart         # empty; called when the search thread goes back to state 0
+ov00 02215210 Ai_GetRouteSquare              # (ctl, i) s16 ctl+0x790[i], the route stored by AiRoute_StoreBestRoute
+ov00 02215220 AiRoute_EmptyAfterScore        # empty; called after AiRoute_ScoreEndNode in state 8
+ov00 02215608 Ai_ScanRouteSquares           # (ctl, steps) over ctl+0x790: +0xBC4 = first step on a ぎんこう/扉 square holding 4+ marks, +0xBC8 = a 変形スイッチ step, +0xBCC = byte +0xC of a shop (or kind-7 lot) worth 500+ owned by another player
 ov00 02214A5C AiRoute_StartSearch            # OS_CreateThread(AiRoute_SearchThread) + OS_SetThreadDestructor(AiRoute_SearchThreadDtor); stack at +0x9D0, +0x9CC = 0
 ov00 02214DE0 AiRoute_SearchThread           # thread proc of AiRoute_StartSearch
 ov00 022151B0 AiRoute_SearchThreadDtor       # thread destructor set by AiRoute_StartSearch: +0x9C8 = 0, prints heap info
