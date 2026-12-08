@@ -705,3 +705,39 @@ How the work is done, in general:
 * Left as they are: strings no code draws (file names, the board names and
   character names overlay 1 keeps as lookup keys, the reserved names), and
   the ￥ / Ｇ / ％ unit strings.
+
+## Character talk (msg/chara: AITalk*, OjamaTalk*)
+
+* What it is: each opponent's lines on the board (22 files of 1245 message
+  slots, about 300 of them used each) and the three helpers' (Healie,
+  Gumdrops, Lakitu: 43 slots each). The same number is the same situation for
+  every character: the low numbers comment on each board, others react to a
+  shop, a fee, a promotion, a costume, and the high numbers are the tour
+  mode's exchanges, where one character answers another under the same
+  number. The files were translated one character at a time, each against
+  the others' Japanese lines of the same number to find the situation, and
+  the exchanges against the partner's English.
+* Found in the code: `Mode14Obj_PrintTalkMsg` (ov00 0x021FEEAC) prints the
+  line with `TextBox_PrintTalkMsg` at x 5 into the TextBox at 0x021BA080,
+  which `BoardCmd_OpenTextBox` opens 22 tiles wide and 6 high: the rule
+  lessons' balloon. `limits.cfg` gives the files the lessons' limits (174 px,
+  3 lines, 158 px on the third). The loader (`Msg_LoadTalkString`) reads one
+  message at a time from the file, so the files may grow.
+* Each message starts with `{3A}`-`{3D}`, the speaker's expression and pose;
+  `textcheck.py` now compares the codes' arguments too, so a changed
+  expression is reported. `{0D}` and `{44}` insert a player's name, `{37}` an
+  amount (written `{37}G`), `{36}` a board's name.
+* Voices: each character's register follows the Japanese and the
+  character's official English lines (Fortune Street and their own games):
+  Mario's "Wahoo!", Bowser's "Bwah hah hah!", Waluigi's "Whee hee!", Donkey
+  Kong's "Ook", Yangus's London speech. Yangus is his young self here (the
+  game's profile names Young Yangus and the Mystery Dungeon), so others call
+  him a boy. Puns are kept where English can carry them and otherwise
+  replaced by one that does the same job; no catchphrase the Japanese does
+  not have was added. Names follow `english/text/terms.md`; other proper
+  nouns are the official English ones (e.g. Robbin' Hood for カンダタ, as the
+  board is Robbin' Hood Ruins; Isle Delfino; Fire Claw), checked one by one.
+* `[14B]`, a narrow blank glyph, became an ordinary space or was dropped.
+* Tested in an emulator: Toad's opening lines on Castle Trodain ("Wow! What
+  a big castle! / I'd love to make Peach's / Castle this big too!"), drawn
+  inside the balloon.
