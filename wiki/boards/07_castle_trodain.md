@@ -49,6 +49,10 @@ ThemeParkSysMsg 27, shown under the map select screen for this board (`MapSelect
 | 10 | カジノ | 1 |
 | 11 | お店 | 20 |
 
+## Notes
+
+- One of the two boards offered for Download Play ([Download Play](../download_play.md)).
+
 ## Tour mode
 
 - [Tour 1: トロデーンで　遊んでーんツアー](../tours/01_tour.md) stage 1 (target 12000 G)

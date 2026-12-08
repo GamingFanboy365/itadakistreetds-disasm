@@ -52,6 +52,10 @@ ThemeParkSysMsg 39, shown under the map select screen for this board (`MapSelect
 | 11 | お店 | 28 |
 | 14 | ダイス | 1 |
 
+## Notes
+
+- One of the two boards offered for Download Play ([Download Play](../download_play.md)).
+
 ## Tour mode
 
 - [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 1 (target 12000 G)

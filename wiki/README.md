@@ -23,6 +23,8 @@ labels the game stores are quoted as the ROM has them.
 - [Stocks](stocks.md): stock prices, what moves them, and shareholder
   payouts.
 - [The park](park.md): the main hub, its menus and their messages.
+- [Download Play](download_play.md): the two boards and fixed rules of
+  download matches.
 - [Shops](shops.md): shop fees, monopoly multipliers, investment room,
   grades and vacant plots.
 - [Square types](square_types.md): the square-type labels and which boards
