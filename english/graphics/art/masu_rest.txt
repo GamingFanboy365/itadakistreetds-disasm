@@ -1,0 +1,12 @@
+# masu.tximg, the sign under the bed (休, the take-a-break square): REST, x 64, rows 138-148
+0eeeeeeeeeeeeeeeeeeeeeeeeeeeeee0
+0e8888888888888888888888888888e0
+0e8ccccd88ccccd88ccccd8cccccd8e0
+0e8cccccd8ccccd8cccccd8cccccd8e0
+0e8cd88cd8cd8888ccd888888cd888e0
+0e8ccccd88cccd888cccd88e8cd8eee0
+0e8cccd888cd8888888ccd8e8cd8e000
+0e8cd8cd88ccccd8cccccd8e8cd8e000
+0e8cd88cd8ccccd8ccccd88e8cd8e000
+0e88888888888888888888ee8888e000
+0eeeeeeeeeeeeeeeeeeeeeeeeeeee000

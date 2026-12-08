@@ -19,8 +19,8 @@ Editing: backgrounds with `tools/gfxedit.py export-map` / `import-map`
 (or `export-sheet` for a whole tile set), sprites with `export-sheet` on the
 `.knch`; PNGs saved under `english/graphics/` are imported by `make english`
 (see [the README](../README.md)). Sprites whose file is only a `.knce` carry
-their tiles inside it, and there is no import for those or for 3D textures
-yet.
+their tiles inside it, and there is no import for those. The words in 3D
+textures are redrawn by `english/tools/textures.py` from `textures.cfg`.
 
 ## Background tile sets (`.icg`)
 
@@ -195,6 +195,13 @@ loaded by the game.
 | `masu/masu.tximg (board squares)` | 100G 均一 · 休 (twice: on a sign, and under a bed) (Latin: BANK, SALE, 30% UP, 50% OFF, ×2, CASINO) |
 
 The five `relief_*` sets are four colour versions (a–d) of the same banner.
+
+Redrawn (all of them), by `english/tools/textures.py` from `textures.cfg`:
+the COM banners (`relief_1`: COM; `relief_2` to `_5`: Press SELECT to end
+COM control. · COM control ended. You play next turn. · Now under COM
+control. · Disconnected, so the COM is playing.), the link lobby's sign (Link
+Lobby over WELCOME) and the board squares (FLAT under 100G, the SHUT badge,
+REST on the sign under the bed).
 
 ## Checked: Latin text only
 

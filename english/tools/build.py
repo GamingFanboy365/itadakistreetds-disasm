@@ -21,6 +21,8 @@ Steps:
      the rest: english/graphics/labels.cfg) from english/graphics/labelfont.txt;
   2c. bglabels.py redraws the words in background tile sets and their maps
      (the board's stock, trade and auction panels: english/graphics/bglabels.cfg);
+  2d. textures.py redraws the words in 3D textures (the COM banners, the link
+     lobby's sign, the board squares: english/graphics/textures.cfg);
   3. font12.py draws english/font/latin12.txt (the Latin letters, digits and
      punctuation of the 12-pixel message font) into a copy of the ARM9
      binary -> <out>/arm9.bin; font10.py then draws english/font/latin10.txt
@@ -83,6 +85,7 @@ def main():
     graphics(os.path.join(a.extract, 'files'), files_out)
     run(os.path.join(HERE, 'labels.py'), os.path.join(a.extract, 'files'), files_out)   # sprite menu labels
     run(os.path.join(HERE, 'bglabels.py'), os.path.join(a.extract, 'files'), files_out) # words in BG tile sets
+    run(os.path.join(HERE, 'textures.py'), os.path.join(a.extract, 'files'), files_out) # words in 3D textures
 
     arm9 = os.path.join(a.out, 'arm9.bin')
     run(os.path.join(HERE, 'font12.py'), os.path.join(a.extract, 'arm9.bin'), arm9)

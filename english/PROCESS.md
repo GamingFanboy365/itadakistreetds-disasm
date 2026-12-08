@@ -1704,3 +1704,40 @@ How the work is done, in general:
   pixels: "How much will you sell it for?", "How much will you offer?",
   and "Changing the terms. How much / would you pay for (sell) this shop?".
   `text/limits.cfg` holds both limits.
+
+## Words in 3D textures (english/tools/textures.py)
+
+* A texture is changed in its own pixels (palette indices), so its palette
+  and its model stay. `textures.py` finds a `.nsbmd` texture by name in the
+  TEX0 block's dictionary (offset, size, format); a `masu/*.tximg` has its
+  format and size shifts in bytes 0-2 (as `Tximg_LoadToVram` reads them) and
+  its pixels from byte 8. All of these are format 3 (16 colours, 4 bits a
+  pixel). `english/graphics/textures.cfg` lists the edits: rows cleared to
+  their own colour, a fill, a line of the message font, or art.
+* The COM banners (`sys/relief_1a` to `relief_5d`, リリーフ: a player whose
+  turns the COM plays): each of the five comes in four colours, a to d,
+  with the same pixels and only the palette (`relief_1a_pl` to `_1d_pl`)
+  different, so one drawing goes into all four. Every row of a banner is
+  one colour, so the kana are cleared row by row. The wording is that of
+  GameSysMsg 111-114 (COM control, terms.md's COM for リリーフ): Press
+  SELECT to end COM control. · COM control ended. You play next turn.
+  (次ターンから 操作できます; "has ended" and "You're back in control" do
+  not fit in 240 pixels) · Now under COM control. · Disconnected, so the
+  COM is playing.; the message font in colour 1, shadow 2. The small
+  banner (リリーフ中, 64 x 32) is COM in bold slanted letters, white (f)
+  with a d edge as the kana were (`art/relief_com.txt`).
+* The theme park's link lobby sign (`Other_scene/park_main/park_07.nsbmd`,
+  texture `p_07_29keiji`, palette `p_07_29keiji_pl`): つうしんロビー as Link
+  Lobby (terms.md), the message font in gold (3) with a brown shadow (4) on
+  the panel's dark colour (6); WELCOME under it stays. With the glow ring
+  WELCOME has, the line would be 13 rows, and the sign has 12.
+* The board squares (`masu/masu.tximg`, 256 x 256): 均一 under 100G (every
+  fee 100G, CardMsg's "Flat-Fee Day") is FLAT, in the colours of UP and OFF
+  beside it (rows 2, 2, 3, 4, 4, 5, 5, outline 7, edge 1); the 休 badge (a
+  player's shops shut, as the panel's Shut badge) is SHUT in the 休's colour
+  rows (2, 3, 4, 9, 5, 6) on its plate (7, edge 1); 休 cut out under the bed
+  (the take-a-break square) is REST, cut out the same way (c, right edge d,
+  outline 8, edge e). Drawn as art (`art/masu_flat.txt`, `masu_shut.txt`,
+  `masu_rest.txt`).
+* Tested in an emulator: a board (Castle Trodain) draws its squares from the
+  edited texture as before.

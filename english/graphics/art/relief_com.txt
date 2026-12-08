@@ -1,0 +1,13 @@
+# relief_1a-d (リリーフ中, a player under COM control): COM, 40x12, at 64x32 texture x 12
+,,,,,,ffffd,,,,,,,ffffd,,,,,ffd,,,,,ffd,
+,,,,fffdddfd,,,,fffdddffd,,,fffd,,,fffd,
+,,,ffdd,,,ffd,,ffdd,,,fffd,,ffdfd,dfffd,
+,,ffd,,,,,dd,,ffd,,,,,ffd,,ffd,dfd,ffd,,
+,,ffd,,,,,,,,,ffd,,,,,ffd,,ffd,,d,,ffd,,
+,,ffd,,,,,,,,,ffd,,,,,ffd,,ffd,,,,,ffd,,
+,ffd,,,,,,,,,ffd,,,,,ffd,,ffd,,,,,ffd,,,
+,ffd,,,,,,,,,ffd,,,,,ffd,,ffd,,,,,ffd,,,
+,ffd,,,,,fd,,ffd,,,,,ffd,,ffd,,,,,ffd,,,
+dffd,,,ffd,,dffd,,,fffd,,ffd,,,,,ffd,,,,
+,ddfffffd,,,,ddfffffdd,,,ffd,,,,,ffd,,,,
+,,,ddddd,,,,,,,ddddd,,,,,ddd,,,,,ddd,,,,
