@@ -1,0 +1,2053 @@
+#### 0
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Everyone, keep a good grip{01}
+on your die. This castle's{01}
+king loves the limelight.
+
+#### 1
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Too hot in these clothes?{01}
+Please. I live life cool,{01}
+so I never feel the heat.
+
+#### 2
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Me? I wouldn't be a hero{01}
+even if you begged me.{01}
+Living free is the life.
+
+#### 4
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Honestly... If you're dead,{01}
+just pass on already. Don't{01}
+make me waste a prayer.
+
+#### 5
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Ridiculously big statue.{01}
+Is this some holy place?{01}
+Doesn't feel holy at all.
+
+#### 6
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}The great thief Robbin' Hood,{01}
+eh? Well, me, I'd rather{01}
+steal a beauty's heart.
+
+#### 7
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Come to think of it, how{01}
+do you tell a boy Slime{01}
+from a girl Slime?
+
+#### 9
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Huh. So the dragons here{01}
+let you ride on their backs.{01}
+Like some great sabrecat.
+
+#### 10
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Base-ball? Never heard of it.{01}
+But with beauties cheering{01}
+me on, I won't lose a game.
+
+#### 11
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}What an outrageous dungeon.{01}
+Eerie, and fishy to boot.
+
+#### 12
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Huh, what a strange place.{01}
+Feels like I've wandered{01}
+into a fairy tale.
+
+#### 13
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}What a waste of a setting.{01}
+Forget swimsuit beauties,{01}
+are there any humans...?
+
+#### 14
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, hey, what's this road?{01}
+At this rate, will we ever{01}
+get where we're going?
+
+#### 15
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Mm, what a cute castle.{01}
+Must take after its owner.
+
+#### 16
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Well, then.{01}
+My turn at last.
+
+#### 17
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Let's get a move on, then.{01}
+No point dawdling.
+
+#### 18
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just watch.{01}
+I'll show you a miracle.
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Every beauty in the world{01}
+is cheering me on.{01}
+I can't lose this one.
+
+#### 20
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}However hard you try, a game{01}
+goes the way it's going to.
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}In games like this, whoever{01}
+has the most fun wins.{01}
+Just like me.
+
+#### 22
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Someone with real skill{01}
+doesn't depend on{01}
+the luck of the die.
+
+#### 23
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Now then, next is...{01}
+Right, decided. That one.
+
+#### 24
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Where's the fun if I'm the{01}
+only one trying? Come on,{01}
+everyone, step it up.
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Mulling things over{01}
+gets you nowhere.{01}
+You just have to do it.
+
+#### 26
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Not many shops left to buy?{01}
+No problem. I don't mind{01}
+fighting over them.
+
+#### 27
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}All the shops sold out, huh.{01}
+Well, I'll manage somehow.
+
+#### 28
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All right, I'm counting{01}
+on you, my friend the die.
+
+#### 29
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A die has to be thrown{01}
+with style, like this.
+
+#### 30
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Living swept along by{01}
+the die like this...{01}
+Maybe it's not so bad.
+
+#### 31
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Right, I'm warmed up now.{01}
+Time to get serious.
+
+#### 32
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, hey, what's the rush,{01}
+everyone? We've only{01}
+just started, haven't we?
+
+#### 33
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What, am I dreaming?!{01}
+No way can I be losing!
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This is getting tiring.{01}
+Why is everyone so serious?
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Now this I can't accept.{01}
+Me, losing this badly!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, hey, what's wrong, all?{01}
+Are you really going to{01}
+let me win like this?
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mm, nice.{01}
+The top suits me after all.
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's about enough, right?{01}
+I'll be taking the top now.
+
+#### 39
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}All right, good effort, all.{01}
+I'll take the top spot{01}
+off your hands now.
+
+#### 40
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The bank's coming up soon.{01}
+I've done what I needed to,{01}
+so let's head back quick.
+
+#### 41
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Get paid for collecting suits?{01}
+What kind of idle rake{01}
+does that for fun?
+
+#### 42
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Got all the suits at last,{01}
+and the bank's so far away?{01}
+Sheesh, I'm tired already.
+
+#### 43
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}First suit... check.{01}
+Right, on to the next. Next.
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Half the suits, finally.{01}
+So the shortcut to{01}
+the other half is...
+
+#### 45
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That makes three suits.{01}
+Slow and steady, every time.
+
+#### 46
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What's that huge switch?{01}
+...I've got a bad feeling.
+
+#### 47
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The shops left are just{01}
+waiting for me to come{01}
+and buy them, you see.
+
+#### 48
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Games like this get really{01}
+fun once the shops{01}
+are all sold out.
+
+#### 49
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Promotion's coming up, eh?{01}
+Better strike a dashing pose.
+
+#### 50
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}No thanks to a shop that{01}
+pricey. I'll just breeze{01}
+right on past it.
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...At this point,{01}
+not even the Goddess{01}
+could do a thing.
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh, I can't take this.{01}
+Why's everyone so strong?
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...Sorry.{01}
+Let me think alone for a bit.
+
+#### 54
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Someone always shows up{01}
+right when I'm closed.{01}
+Well, that's life.
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What, nobody came by?{01}
+After I took the day off{01}
+and everything.
+
+#### 56
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, time to buy some{01}
+stocks and make my move.
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Knew something was missing.{01}
+I don't have any stocks.{01}
+Let's go buy some.
+
+#### 58
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This is the moment.{01}
+Time to invest big.
+
+#### 59
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}To invest, first I've got{01}
+to land on one of my shops.
+
+#### 60
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Five times the price buys{01}
+any shop, right?{01}
+...Then why hesitate?
+
+#### 61
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't take it so hard.{01}
+Just win back what you lost.
+
+#### 62
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Well, look at that.{01}
+But others are others,{01}
+and I'm me.
+
+#### 63
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hm? What, I'm in last?{01}
+Then time to get serious.
+
+#### 64
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}From last place, swooping{01}
+to the top in style.{01}
+Pretty cool, right?
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Even on top, I can't relax.{01}
+Let's push even harder.
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The view from the top is nice.{01}
+But while I'm at it, let's{01}
+find an even better view.
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A date with Lady Luck.{01}
+Anyone who gets in the way{01}
+is just plain tacky.
+
+#### 69
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Princessa! Stay!!{01}
+...Hmm, no good, huh...
+
+#### 70
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}With Princess Alena's{01}
+momentum right now,{01}
+no wall could stop her.
+
+#### 72
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ah, if only I could just{01}
+follow Bianca like this!
+
+#### 73
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! Wait up, kiddo!{01}
+...Damn, I don't know why,{01}
+but this really stings!!
+
+#### 74
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mm, that's Jessica for you.{01}
+Showing off because{01}
+I'm watching, huh?
+
+#### 81
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}I chase Princess Peach, yet{01}
+she never once looks back...{01}
+Fate is cruel indeed.
+
+#### 82
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Ah, if Princess Daisy{01}
+wins it like this, when{01}
+will I see her again...!
+
+#### 89
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Ngh...! Birdo threw me{01}
+off my pace, and look{01}
+where it got me...!
+
+#### 90
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, hey, I don't know why,{01}
+but my legs are getting{01}
+all wobbly!
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahh, I'm just itching{01}
+to sell my stocks!
+
+#### 92
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Want to buy my shop?{01}
+Act now and I'll throw in{01}
+one of my prayers, free.
+
+#### 94
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A graceful princess like{01}
+Princessa deserves{01}
+a shop like mine.
+
+#### 95
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop is really sturdy.{01}
+I bet Princess Alena{01}
+will love it.
+
+#### 97
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop's been dying for{01}
+Bianca to buy it.{01}
+What do you say?
+
+#### 98
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A kid like you should be{01}
+happy with a shop like this.
+
+#### 99
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I bought this shop just for{01}
+you, Jessica. Use it{01}
+however you like.
+
+#### 117
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}All right, all right.{01}
+I'll buy it, just this once.
+
+#### 118
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Sorry.{01}
+I'm good for now.
+
+#### 119
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Something smells funny...{01}
+There's a catch to that{01}
+price, isn't there?
+
+#### 120
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Now, no arguments.{01}
+You're selling me your shop.
+
+#### 122
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Won't you let me use{01}
+the shop Princessa used?
+
+#### 123
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just looking at Princess{01}
+Alena's shop perks me up.{01}
+I really must have it.
+
+#### 125
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bianca's shop takes after{01}
+its owner, so bright and{01}
+lovely. Won't you sell?
+
+#### 126
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, that shop's wasted on{01}
+a kid. I'll buy it, so{01}
+hand it over.
+
+#### 127
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You got me. I've fallen for{01}
+Jessica's shop. Sell it{01}
+to me, won't you?
+
+#### 145
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If you put it like that,{01}
+I can't refuse. Take{01}
+good care of my shop.
+
+#### 146
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, hey, wanting my shop{01}
+for that price? Are you{01}
+out of your mind?
+
+#### 147
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Sell this shop to you, and{01}
+I'd be in for a world{01}
+of trouble, I bet.
+
+#### 148
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I've got a great idea.{01}
+How about a shop trade?
+
+#### 150
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This is a great deal for you,{01}
+Princessa. How about it?{01}
+A shop trade with me?
+
+#### 151
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I never thought I could trade{01}
+shops with Princess Alena.{01}
+Not until just now, that is.
+
+#### 153
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop and your shop,{01}
+Bianca. Shall we trade,{01}
+for the two of us?
+
+#### 154
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Nice shop for a kid.{01}
+How about trading it{01}
+for one of mine?
+
+#### 155
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Jessica! I've got a deal{01}
+you'll want to hear.{01}
+Let's trade shops.
+
+#### 162
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop was born to be{01}
+traded for Princess Peach's.
+
+#### 163
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}A romance that begins with{01}
+a shop trade. Why not,{01}
+Princess Daisy?
+
+#### 170
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Just so we're clear, this{01}
+isn't a sign of affection.{01}
+Don't get the wrong idea.
+
+#### 171
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{44}'s a real good guy.{01}
+Trades shops with me{01}
+and everything.
+
+#### 172
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Me for {44}, and{01}
+{44} for me.{01}
+That's what a trade is.
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Not a bad deal.{01}
+Pleasure doing business.
+
+#### 174
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Sorry, I'm not feeling it.{01}
+Try someone else.
+
+#### 175
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It's not just about having{01}
+lots of shops. You've got{01}
+to know which to let go.
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Short on gold...{01}
+It doesn't get more pathetic{01}
+than this...
+
+#### 177
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Where lots of folks pass,{01}
+a checkpoint can't miss.
+
+#### 178
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A man goes for the circus.{01}
+The tightrope's the best.
+
+#### 179
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Can't laze around forever.{01}
+A balloonport it is.
+
+#### 180
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Not that I count on prayers,{01}
+but for now, a shrine.
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahh, suddenly I'm{01}
+missing a good bar!
+
+#### 182
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm a bit short on shops.{01}
+I'll get an estate agency{01}
+and buy more.
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now's the right time.{01}
+Renovate to a Wood Shop{01}
+and go all out.
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My, what a cheap shop.{01}
+I'll drop by again{01}
+if I feel like it.
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I hope this shop stays cheap.{01}
+That's its charm, after all.
+
+#### 187
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So cheap, and it's{01}
+Princessa's shop? I'd come{01}
+every day if I could.
+
+#### 188
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So cheap, you'd never guess{01}
+a princess runs it. That's{01}
+what's great about Alena.
+
+#### 190
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mm, Bianca's shop makes me{01}
+want to come back again{01}
+and again.
+
+#### 191
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Here, pocket money.{01}
+Go buy yourself a toy.
+
+#### 192
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey now, Jessica. You don't{01}
+have to go this cheap{01}
+just because it's me.
+
+#### 199
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What an honor to visit{01}
+the shop of Her Highness,{01}
+Princess Peach.
+
+#### 200
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Princess Daisy's shop really{01}
+is something. It livens up{01}
+all who visit.
+
+#### 207
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ah, uh, Birdo's shop.{01}
+Well, I've paid. Time{01}
+to beat a retreat.
+
+#### 208
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Mmm, cheap! Cheap-looking!{01}
+Just right for {44}!
+
+#### 209
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}A cheap shop? In cases like{01}
+this, we say "homey".{01}
+Right, {44}?
+
+#### 210
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}That's pretty rough of you.{01}
+Even I'm getting heated.
+
+#### 211
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ngh...! You... Looks like{01}
+you've got me fired up!
+
+#### 213
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Acting all innocent, then{01}
+building a shop like this.{01}
+Never underestimate her.
+
+#### 214
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That's Princess Alena's shop.{01}
+Full of class, yet wild{01}
+as can be.
+
+#### 216
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Such a pricey shop, yet{01}
+somehow so welcoming.{01}
+It's Bianca's, after all.
+
+#### 217
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What's with this kid?!{01}
+Playing at being a bandit?!
+
+#### 218
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...How very Jessica.{01}
+Get too close, and{01}
+you'll get hurt.
+
+#### 225
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It's to get closer to{01}
+Princess Peach. I don't{01}
+begrudge a sum like this...!
+
+#### 226
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}It's Princess Daisy's shop.{01}
+That alone is enough{01}
+to forgive everything.
+
+#### 233
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Ngh...! What is this shop?!{01}
+It felt like some unseen{01}
+force pulled me in!
+
+#### 234
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}...Heh, {44} turns out{01}
+to be pretty shrewd.
+
+#### 235
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}I got the best thing this{01}
+shop has to offer.{01}
+...Yes, {44}'s smile.
+
+#### 236
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}...I blew it. Landing on{01}
+a shop that's all price{01}
+and no substance...
+
+#### 237
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}This is as big a shock as{01}
+finding out the beauty you{01}
+met is really a man...
+
+#### 239
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}When I think of your fallen{01}
+kingdom, this much gold{01}
+is a mere trifle...
+
+#### 240
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Now I know how monsters{01}
+feel when Princess Alena{01}
+lands a critical hit...
+
+#### 242
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...I'm not upset at all.{01}
+Not if it makes Bianca{01}
+this happy.
+
+#### 243
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ngh...!{01}
+...You'll make a fine{01}
+thief someday, kid...!
+
+#### 244
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Jessica...{01}
+Even after this, I'm still{01}
+crazy about you!
+
+#### 251
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Princess Peach's Mushroom{01}
+Kingdom... This shop makes{01}
+me even more curious.
+
+#### 252
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If I'm making a big purchase,{01}
+I'd want it at Daisy's shop.{01}
+So it all works out...
+
+#### 259
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Look, I paid all this.{01}
+So please don't come{01}
+near me anymore, okay?
+
+#### 260
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...{44}, you're the type{01}
+who can't read the room{01}
+and ruins the mood, huh?
+
+#### 261
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}It was {44}'s longing{01}
+to see me that drew me here.{01}
+Or so I tell myself.
+
+#### 262
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, what's this? Closed?{01}
+Well, careless of me.
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Half price, but I still paid.{01}
+You'd better be grateful.
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Nice shop. I like it.{01}
+Especially the part where{01}
+I don't have to pay.
+
+#### 265
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Magnificent price gouging.{01}
+I'll take notes.
+
+#### 266
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}You charge 100G for this{01}
+dump? That'd shock{01}
+even the Goddess.
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}At this point, why not make{01}
+it an "Everything 100G,{01}
+all the time!" sale?
+
+#### 268
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Folks raking it in just{01}
+want to rake in more.{01}
+Sad human nature...
+
+#### 269
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I paid you, so use it well{01}
+and climb back up.{01}
+I'll be waiting.
+
+#### 270
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh well.{01}
+I'll just earn it back again.
+
+#### 271
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I've decided to get stocks{01}
+first, then invest big{01}
+all at once.
+
+#### 272
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wouldn't want my shop{01}
+snatched out from under me.
+
+#### 273
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Investing for no reason{01}
+gets you nowhere.
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Right, time to rank up.{01}
+This shop needs to be more{01}
+worthy of me.
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}How about that? Copy me{01}
+if you can. Be my guest.
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Even a tiny profit like this{01}
+piles up into a mountain,{01}
+as they say.
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}While I'm at it, I'll make{01}
+this shop as big{01}
+as it gets.
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}How's that? Impressive, eh?{01}
+Only a shop like this{01}
+can satisfy me!!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Keep Lady Luck waiting{01}
+and you'll regret it.{01}
+So, I'll be going.
+
+#### 280
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Right, this shop first.{01}
+What a plain start.
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}No reason not to buy.{01}
+One shop for me.
+
+#### 282
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}People or shops,{01}
+we always meet by chance.
+
+#### 283
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Going smoothly.{01}
+Not that it needs saying.
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lucky shop, this one.{01}
+Getting bought by me.
+
+#### 285
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm a smooth operator.{01}
+I can cherish this shop{01}
+as much as my first.
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This district is mine now...{01}
+So, thanks in advance.
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You all left this shop{01}
+unbought just for me,{01}
+right? How thoughtful.
+
+#### 288
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's safe for now.{01}
+But naturally... I've got{01}
+to go for it, right?
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A flawless domination.{01}
+I scare myself with how{01}
+perfect I am!
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Behold Angelo's dashing{01}
+swoop! No dominating for{01}
+you that easily.
+
+#### 291
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Buying when you can't afford{01}
+it never ends well.
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You got me. Even I couldn't{01}
+resist this shop's charms.
+
+#### 293
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Don't get so mad.{01}
+I paid five times, after all.
+
+#### 294
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Sorry. I just wanted to{01}
+liven things up a bit more.
+
+#### 295
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Anyone who wants to pass{01}
+here pays up. Keep that{01}
+in mind.
+
+#### 296
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My circus is something else.{01}
+How so? You'll have to{01}
+come and see.
+
+#### 297
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A leisurely cruise in the sky{01}
+is nice once in a while.
+
+#### 298
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Shrines, prayers...{01}
+In the end, it all comes{01}
+down to gold.
+
+#### 299
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'd like to welcome you all{01}
+here. In short, how about{01}
+a game of poker with me?
+
+#### 300
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Can't have too many shops.{01}
+An estate agency it is.
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}For someone like me, a pricey{01}
+Wood Shop like this is{01}
+child's play.
+
+#### 302
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This vacant plot wants{01}
+me to buy it, so{01}
+everyone, leave it be.
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Gold is for spending.{01}
+No penny-pinching for me.{01}
+I'll spend it all.
+
+#### 304
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Better to rest like this{01}
+than rush and slip up.
+
+#### 305
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Right when it got good,{01}
+a break... Is the Goddess{01}
+jealous of my talent?
+
+#### 306
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Bank receptionists are{01}
+usually cute, but what{01}
+about this bank?
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I don't rely on luck.{01}
+Luck relies on{01}
+my strength.
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now then, time to savor{01}
+this luck to the fullest.
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's nice to get together{01}
+like this once in a while.{01}
+Now, let's play poker!
+
+#### 310
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks for the lift, but{01}
+let's keep it cool, okay?
+
+#### 311
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wish they'd put these in{01}
+more places. So easy.
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Whichever way you go,{01}
+fate doesn't change{01}
+that easily.
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wouldn't it be so easy if{01}
+every card was this one?
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Well, the Goddess is keeping{01}
+a close eye on us.
+
+#### 315
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, hey, so the lucky{01}
+break on this card{01}
+is for you lot?
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Born lucky like this?{01}
+Nothing anyone can do{01}
+about that.
+
+#### 317
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Cards want to go to whoever{01}
+will use them best.
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Relax, everyone. I won't{01}
+waste the gold you gave me.
+
+#### 319
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Laugh at 1G, and you'll weep{01}
+over 1G. I'm grateful for{01}
+even a tiny profit.
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If you want to shop happy,{01}
+it's my shop or nothing.{01}
+Even monsters approve.
+
+#### 321
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}A Healslime handing out{01}
+suits? Guess monsters can't{01}
+live on attacking alone...
+
+#### 322
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}!? What? An angel?{01}
+Kind of an ugly one, though.
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Better safe than sorry.{01}
+I paid, so no problem, right?
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}How's that? Drawing cards{01}
+like this is all part{01}
+of skill.
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}My shop's price dropped,{01}
+and my motivation{01}
+went with it...
+
+#### 326
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Yes, yes, I'll pay, okay?{01}
+Honestly, some lucky{01}
+break this is...
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I like stocks better than{01}
+cash. Much more versatile.
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All I did was keep praying{01}
+to the Goddess to let me{01}
+buy this shop.
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}When a juicy offer comes{01}
+along, you jump on it.{01}
+So, I'm counting on you.
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I really did dominate it!{01}
+Not that it's because{01}
+this is Ascantha, I guess.
+
+#### 331
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ascantha... That's where{01}
+that feeble king was.{01}
+I'll dominate it easy.
+
+#### 332
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}These stocks worked hard{01}
+for me. Time to give{01}
+them a rest.
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...I blew it.{01}
+Just this once, I'll gift{01}
+you all the win.
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Looks like I slipped up{01}
+a bit. The impossible{01}
+actually happened.
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So you're {0D}?{01}
+I'm Angelo.{01}
+Pleased to meet you.
+
+#### 336
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}You're {0D}?{01}
+Even better than the{01}
+rumors. Nice to meet you.
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Sorry, {0D}, but{01}
+I'll be taking a{01}
+stylish win.
+
+#### 338
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Since we've finally met,{01}
+let's make this a game{01}
+to remember.
+
+#### 339
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, hey, {0D}.{01}
+Better get serious soon,{01}
+or you're in real trouble.
+
+#### 340
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} right now makes{01}
+me want to protect you.{01}
+Though I can't, I suppose.
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Taking the top is easy.{01}
+Keeping it is the hard part.{01}
+Better watch yourself.
+
+#### 342
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} is really shining{01}
+now. So dazzling I{01}
+can barely look.
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'm not handing the top{01}
+to {0D} yet.{01}
+Kindly stay back.
+
+#### 344
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If {0D} wants the{01}
+top, maybe I'll go after{01}
+{0D}'s love. Joking.
+
+#### 345
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Say, {0D}, if you're{01}
+going bankrupt anyway,{01}
+rest in peace at my shop.
+
+#### 346
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Stay calm at times like this.{01}
+I believe you can do it,{01}
+{0D}.
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Easy going there, scary{01}
+coming back. Can {0D}{01}
+make it to the goal?
+
+#### 348
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll say it now, while I can.{01}
+That was a fun game,{01}
+{0D}. Thanks.
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}How's my shop, {0D}?{01}
+Worth paying for, right?
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}May {0D} come back{01}
+to this shop again.{01}
+There, I prayed hard!{01}
+
+#### 351
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D} came to my shop.{01}
+That makes me happier{01}
+than any profit.
+
+#### 352
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Was everything to your{01}
+satisfaction, Miss{01}
+{0D}?
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, never knew {0D}{01}
+was such a generous guy!{01}
+Come back anytime.
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm starting to feel like{01}
+{0D} and I have been{01}
+best friends forever!
+
+#### 355
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, it's free just{01}
+for {0D}! ...Is what I'd{01}
+love to say, sadly...
+
+#### 356
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll offer {0D}{01}
+love worth what you just{01}
+paid. How's that?
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hitting me on my day off?{01}
+{0D}'s shrewdness{01}
+leaves me in awe.
+
+#### 358
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, I closed up{01}
+just for you. ...Not that{01}
+you have to believe me.
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}For the half I knocked off,{01}
+maybe {0D} should{01}
+work for me. ...Kidding.
+
+#### 360
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}With the other half, I bought{01}
+{0D}'s smile.{01}
+Something like that.
+
+#### 361
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, it's fine. I'll just{01}
+squeeze this time's share{01}
+out of {0D} later.
+
+#### 362
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Getting to invite{01}
+{0D}? I'm one{01}
+lucky guy!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, it was pricier than usual?{01}
+Didn't notice, honestly.
+
+#### 364
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Whatever I got too much of,{01}
+I'll return to you in{01}
+person someday.
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Landing on a shop that just{01}
+went up? That's {0D}{01}
+for you.
+
+#### 366
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}The 100G {0D}{01}
+gave me... I'll never{01}
+waste it.
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Feel free to pay full{01}
+price, you know. What{01}
+do you say, {0D}?
+
+#### 368
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If only {0D} would{01}
+visit, I'd keep it at{01}
+100G all the time.
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Too bad, {0D}.{01}
+Why not play with us{01}
+a little longer, eh?
+
+#### 370
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm a bit relieved {0D}{01}
+couldn't finish. I don't{01}
+want it to end yet.
+
+#### 371
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Me, I buy a shop I want,{01}
+however pricey it gets.
+
+#### 372
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} cares so much{01}
+for that shop, I'm{01}
+a little jealous.
+
+#### 373
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Well, I'm surprised. I think{01}
+I just saw a hidden side{01}
+of {0D}.
+
+#### 374
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Gentle one moment, bold the{01}
+next. Whatever {0D}{01}
+does, it looks good.
+
+#### 375
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Human greed knows no end.{01}
+{0D}'s shop proves it.
+
+#### 376
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ngh...! Part of me wants{01}
+to visit {0D}'s shop,{01}
+part of me knows better!
+
+#### 377
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}H-hey, hey, just looking{01}
+at {0D}'s shop{01}
+gets me down.
+
+#### 378
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ah, so bright! Too bright!{01}
+{0D}, and{01}
+{0D}'s shop!!
+
+#### 379
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}...I took it a bit too easy.{01}
+But I won't let you{01}
+reach the goal yet.
+
+#### 380
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mm, that's {0D}.{01}
+Won't you let me escort{01}
+you to the goal?
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You sure know how to work it.{01}
+I'd like a share{01}
+of that luck.
+
+#### 382
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}When {0D} is lucky,{01}
+it's not just {0D}{01}
+who's happy. I am too.
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Domination's all you can see...{01}
+That's the look on your{01}
+face, {0D}.
+
+#### 384
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} will dominate{01}
+that district in no time,{01}
+I bet.
+
+#### 385
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Domination, huh...{01}
+Well, that's a nuisance.
+
+#### 386
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} must be queen{01}
+of that district, then.
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I see. You want me to buy{01}
+that shop out from you.
+
+#### 388
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}'s shop,{01}
+surrounded by my shops...{01}
+A queen with her retinue.
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0002}...I see. So the target{01}
+for now is {0D}.
+
+#### 390
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Setting your eye on my shop?{01}
+That's {0D}...! Take{01}
+good care of it.
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}My checkpoint won't say it,{01}
+but {0D} buying it{01}
+must've startled it.
+
+#### 392
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}You wanted it because it's{01}
+my checkpoint. Right,{01}
+{0D}?
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}My circus was so amazing{01}
+you couldn't help buying{01}
+it out, huh.
+
+#### 394
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Hmm... Well, I can trust{01}
+{0D} with my circus,{01}
+I suppose.
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Just so you know, if that{01}
+balloon crashes, it's not{01}
+my responsibility.
+
+#### 396
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My balloons ride smoothly.{01}
+Enjoy it, {0D}.
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Praying at a stolen shrine,{01}
+eh? Bet the Goddess{01}
+won't know what to do.
+
+#### 398
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}For buying my shrine,{01}
+{0D} gets{01}
+my prayers as a gift.
+
+#### 399
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I get {0D}'s point.{01}
+If you want a poker match{01}
+with me, call any time.
+
+#### 400
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That bar's chic mood suits{01}
+{0D} perfectly.
+
+#### 401
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Forget the estate agency.{01}
+Use it however you like,{01}
+{0D}.
+
+#### 402
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The estate agency I used.{01}
+I'm sure {0D} will{01}
+like it too.
+
+#### 403
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, hey, {0D}.{01}
+Buying out a Wood Shop?{01}
+Aren't you flat broke now?
+
+#### 404
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Now that surprised me.{01}
+{0D} does bold things{01}
+sometimes. Never boring.
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Figured you'd get me.{01}
+Let's raise a toast to{01}
+{0D}'s courage.
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}When someone does that{01}
+to me, it just gets{01}
+me all excited.
+
+#### 407
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mm, {0D} sure knows{01}
+how to catch my eye.
+
+#### 408
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I know. {0D}{01}
+just wanted my shop{01}
+so badly, right?
+
+#### 409
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Every little bit adds up,{01}
+eh? {0D}'s a real{01}
+patient sort of guy.
+
+#### 410
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Saving up gold bit by bit.{01}
+{0D} would make{01}
+a great wife.
+
+#### 411
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A circus, huh. I'm looking{01}
+forward to {0D}'s{01}
+ball act. Or the tightrope?
+
+#### 412
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}If I could enjoy the circus{01}
+with {0D}, I'd go{01}
+as often as I could.
+
+#### 413
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Balloons make life easy.{01}
+{0D} and I would{01}
+get along, I think.
+
+#### 414
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Someday, I'd love to take{01}
+{0D} on a sky cruise,{01}
+just the two of us.
+
+#### 415
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Pray all you like. It'll{01}
+give you some peace of mind.
+
+#### 416
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Instead of that shrine,{01}
+I'd recommend my prayers{01}
+to {0D}.
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A bar, nice. Maybe I'll show{01}
+{0D} my poker skills.
+
+#### 418
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If {0D} will be my{01}
+hostess at that bar, I'll{01}
+rush over from anywhere!
+
+#### 419
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh, an estate agency.{01}
+{0D}, are you some{01}
+kind of shop maniac?
+
+#### 420
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} will use that{01}
+agency to grow shops{01}
+like flowers in bloom.
+
+#### 421
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, a Wood Shop already?{01}
+What is {0D} after?
+
+#### 422
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A Wood Shop right away?{01}
+{0D}'s quite the{01}
+high roller.
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, let's celebrate{01}
+{0D}'s promotion at{01}
+my shop. You'll come, right?
+
+#### 424
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats on the promotion.{01}
+{0D}'s shine{01}
+just went up a level.
+
+#### 425
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Don't sulk because you're{01}
+closed. Your head and body{01}
+need a rest sometimes.
+
+#### 426
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Well, these things happen.{01}
+Take the chance to{01}
+stretch your wings.
+
+#### 427
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Landing right on the bank{01}
+feels so satisfying.{01}
+Probably just me, though.
+
+#### 428
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} at the bank{01}
+looks like a capable{01}
+receptionist.
+
+#### 429
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The real lucky ones make{01}
+the most of their chances.{01}
+You know what I mean?
+
+#### 430
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Luck is just luck.{01}
+Don't rely on it too much.{01}
+
+#### 431
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}If luck takes {0D}'s{01}
+side too, I don't stand{01}
+a chance.
+
+#### 432
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Somehow, just for now, I feel{01}
+like I wouldn't mind landing{01}
+on a crazy pricey shop!
+
+#### 433
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} and me,{01}
+a poker duel. And a crowd{01}
+around us. Perfect.
+
+#### 434
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}An invitation from{01}
+{0D}? Of course{01}
+I came flying!
+
+#### 435
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What's this? {0D}'s{01}
+next target is{01}
+that district?
+
+#### 436
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If only there were a door{01}
+like that between my heart{01}
+and {0D}'s.
+
+#### 437
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Nice work, {0D}.{01}
+I'll be expecting great{01}
+things from you.
+
+#### 438
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}A modest gift from{01}
+{0D}. Received{01}
+with thanks.
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm starting to think nobody's{01}
+as reliable as {0D}!
+
+#### 440
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}'s become{01}
+someone I can't do without!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I knew I was right to{01}
+trust {0D}!
+
+#### 442
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D} and I are{01}
+one body and soul now.{01}
+At least it feels that way!
+
+#### 443
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Well, I knew this would{01}
+happen the moment I{01}
+relied on {0D}.
+
+#### 444
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Relying on {0D}{01}
+too much isn't good for me.{01}
+That's the lesson, right?
+
+#### 445
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That turn is {0D}'s{01}
+crossroads of fate.
+
+#### 446
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Whichever way you go,{01}
+happiness awaits on the{01}
+path {0D} chooses.
+
+#### 447
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That square, of course.{01}
+{0D}'s a crafty one.
+
+#### 448
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Aw, I was going to draw{01}
+that card and fly{01}
+straight to {0D}.
+
+#### 449
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Promoted just by flipping{01}
+a card. {0D} could be{01}
+a top-class gambler.
+
+#### 450
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D} just happened{01}
+to pick up something{01}
+the Goddess dropped.
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A chance to rest up!{01}
+At times like that, just{01}
+think positive.
+
+#### 452
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Even Lady Luck must be{01}
+jealous of {0D}.
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bonuses are best spent{01}
+all at once. I recommend{01}
+my shops.
+
+#### 454
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}That card wanted{01}
+{0D} to draw it.{01}
+That's how it looks to me.
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now, when to use that card{01}
+is the key,{01}
+{0D}.
+
+#### 456
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} seems to have a{01}
+talent for drawing{01}
+good cards.
+
+#### 457
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eh, this much is fine.{01}
+Call it a loan to {0D}.
+
+#### 458
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It may be the same amount,{01}
+but gold I give {0D}{01}
+is special, you know?
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph, I see. {0D}{01}
+wants to buy my anger{01}
+along with that shop.
+
+#### 460
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If {0D} is taking it,{01}
+then caring for that shop{01}
+was worth it.
+
+#### 461
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}'s luck is{01}
+incredible. Makes me{01}
+wonder if you're cheating.
+
+#### 462
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}'s shop got{01}
+even more charming,{01}
+just like you.
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}How should I put it... Bad{01}
+luck at the key moment is{01}
+so {0D}. I like it.
+
+#### 464
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Your shop's value dropped,{01}
+but {0D}'s charm{01}
+hasn't changed a bit.
+
+#### 465
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tough luck, {0D}.{01}
+Just pretend your wallet{01}
+had a hole in it, right?
+
+#### 466
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Just earn more than you{01}
+lost now, that's all.{01}
+Right, {0D}?
+
+#### 467
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Now {0D} can squeeze{01}
+dividends... I mean, earn{01}
+them in every district.
+
+#### 468
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Even the god of stocks{01}
+can't abandon {0D}.
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Swooping in and grabbing the{01}
+shop I meant to buy...{01}
+So like {0D}.
+
+#### 470
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}'s strong wish{01}
+for that shop must have{01}
+reached the Goddess.
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}That really surprised me...{01}
+{0D} is just like{01}
+an Elysium bird.
+
+#### 472
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ah, {0D}! Is it my fate{01}
+to be blown away the closer{01}
+I get to you...!
+
+#### 473
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Use me all you like.{01}
+I bet I'm more than{01}
+{0D} can handle.
+
+#### 474
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Having {0D} count{01}
+on me doesn't feel{01}
+bad for a man.
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A race to the finish, huh?{01}
+Sorry, {0D}, but I{01}
+won't hold back.
+
+#### 476
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All right! In that case,{01}
+let's reach the goal{01}
+together, {0D}!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, you're late. Glad you{01}
+didn't run off. Now, back{01}
+to the game.
+
+#### 478
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Glad you're back. Without{01}
+{0D}, I can't show{01}
+even half my skill.
+
+#### 597
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Wearing an Alchemy Pot...{01}
+King Trode must be weeping{01}
+in his grave.
+
+#### 598
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mmm...!{01}
+{0D}'s fashion sense{01}
+never fails to wow me!
+
+#### 599
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't worry, {0D}!{01}
+If you eat that and keel{01}
+over, I'll heal you right up!
+
+#### 600
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}! Don't eat that{01}
+mushroom! I've got a feeling{01}
+it'll end in disaster!
+
+#### 601
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh. So {0D} can at{01}
+least cast Frizz. I'm a bit{01}
+impressed.
+
+#### 602
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Well, that's a surprise.{01}
+When did {0D}{01}
+learn Frizz?
+
+#### 605
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What's up, {0D}?{01}
+Holding a flower?{01}
+A present for someone?
+
+#### 606
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Mm. Next to {0D},{01}
+even that flower's just{01}
+a supporting act.
+
+#### 627
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...{0D} looks worn out{01}
+today. In more ways{01}
+than one.
+
+#### 649
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}. I'll cast{01}
+Squelch for 100G a pop{01}
+right now. Interested?
+
+#### 650
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, are you okay?!{01}
+Ngh! My Squelch isn't{01}
+working at all...!
+
+#### 651
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}...Why is it? Just looking{01}
+at {0D}'s scarf makes{01}
+me feel all stuffy.
+
+#### 661
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, shake!{01}
+...Whoops, sorry. You're{01}
+dressed like that, so...
+
+#### 663
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}With {0D} dressed as{01}
+Princess Alena, there's{01}
+double the energy.
+
+#### 665
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, that outfit...{01}
+Have you suddenly found{01}
+the Goddess's love?
+
+#### 667
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} seems as calm as{01}
+Bianca today. Thanks to{01}
+that outfit, I guess.
+
+#### 671
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}H-hey, {0D}. Of all{01}
+people, why would you{01}
+copy Jessica?
+
+#### 673
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}...Look, {0D}.{01}
+Copying my look won't{01}
+make women fall for you.
+
+#### 674
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If I'd been born a woman,{01}
+I'd surely have turned out{01}
+like {0D}.
+
+#### 679
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}......Well, people can wear{01}
+whatever they like.{01}
+But isn't that cramped?
+
+#### 687
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Ah, Princess Peach! Your{01}
+sweet devotion leaves me...!{01}
+Wait, is that {0D}?
+
+#### 691
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Daisy on the outside,{01}
+{0D} on the inside.{01}
+Feels kind of naughty.
+
+#### 707
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}That's not the real Birdo...{01}
+It's {0D}, right?{01}
+You gave me a scare...
+
+#### 713
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Dressed like that so I can't{01}
+read your expression? Won't{01}
+work, I'm afraid.
+
+#### 714
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Um... That's {0D},{01}
+right? Why hide that pretty{01}
+face behind a mask?
+
+#### 719
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I've seen that getup before.{01}
+Ah! The Monster Arena's...!{01}
+...Who was it again?
+
+#### 720
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} is shining{01}
+brighter than usual today.{01}
+In more ways than one.
+
+#### 727
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Hey, hey, {0D}.{01}
+Mighty fine gear there.{01}
+Off to fight monsters?
+
+#### 728
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}If {0D} fights{01}
+monsters in that gear, I'll{01}
+back you up all I can.
+
+#### 729
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...Sorry. I suddenly feel{01}
+sick. Not sure why,{01}
+though.
+
+#### 730
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, Goddess! {0D} has{01}
+taught me the joy{01}
+of living!
+
+#### 731
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}What are you wearing,{01}
+{0D}? Tired of{01}
+life, or something?
+
+#### 732
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Um... {0D}, is that how{01}
+you usually dress? Mm,{01}
+a wild sort of charm.
+
+#### 741
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}No need to get worked up{01}
+against a man. I'll take{01}
+a smart win.
+
+#### 743
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I don't like picking on the{01}
+weak, but I guess I can't{01}
+help it now.
+
+#### 746
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A man who gets Jessica{01}
+fired up, huh? This is{01}
+going to be fun!
+
+#### 792
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}More than any victory,{01}
+meeting {0D} is{01}
+my greatest joy.
+
+#### 794
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Too bad, kiddo. {0D}{01}
+doesn't want to babysit.
+
+#### 797
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}{0D} and Jessica...!{01}
+I could never choose{01}
+between you two!
+
+#### 843
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, Kiryl. Say something{01}
+encouraging to {0D}.{01}
+Like, "Whack."
+
+#### 845
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Say, isn't it about time{01}
+you showed this noisy kid{01}
+what's what?
+
+#### 848
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}My, Jessica, how kind.{01}
+Maybe I'll try being{01}
+in last place sometime.
+
+#### 894
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Though when it comes to love,{01}
+it often doesn't pay off.{01}
+Right, Kiryl?
+
+#### 896
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, forgive me.{01}
+You're in last, and all{01}
+I can do is watch...!
+
+#### 899
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I want to help {0D}{01}
+right now... but this die{01}
+won't listen!
+
+#### 945
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Not bad, {0D}.{01}
+Say, want to double that{01}
+gold? You do, right? Eh?
+
+#### 947
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Don't be surprised by that.{01}
+I'll show you something{01}
+even more surprising.
+
+#### 950
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Huh. Not bad, {0D}.{01}
+And you don't look any good{01}
+at making money, either.
+
+#### 996
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}So you do say sweet things{01}
+sometimes. But isn't there{01}
+someone else to tell?
+
+#### 998
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Well, not bad, kiddo.{01}
+You can tell how great{01}
+{0D} is.
+
+#### 1001
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Look, {0D}! Your{01}
+dazzling profits have{01}
+moved everyone here!
+
+#### 1047
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, Kiryl! I just heard{01}
+a voice from the heavens!{01}
+"Take down {0D}!"
+
+#### 1049
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...Even if we team up, this{01}
+kid would just drag{01}
+me down...
+
+#### 1052
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Jeez, {37}G already?{01}
+I seriously underestimated{01}
+{0D}.
+
+#### 1098
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Then I'd get to enjoy{01}
+meeting {0D} all over{01}
+again. Mm, how exciting!
+
+#### 1100
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Everything was just there{01}
+to make {0D} shine.{01}
+Me included, of course.
+
+#### 1103
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Well done, {0D}!{01}
+All that's left is to watch{01}
+you reach the goal.
+
+#### 1149
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Well, how festive. Kiryl,{01}
+{0D}, why not{01}
+celebrate at my shop?
+
+#### 1151
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}A kid's shop won't have{01}
+anything good. You'll come{01}
+to mine, of course. Right?
+
+#### 1154
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}...Jessica. So you're saying{01}
+you don't want to cheer{01}
+for me...?
+
+#### 1200
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Congrats on the promotion!{01}
+The Goddess was watching{01}
+{0D}'s hard work.
+
+#### 1202
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}The moment {0D} got{01}
+promoted, you started{01}
+to shine dazzlingly!
+
+#### 1205
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ngh...! Promoted{01}
+{0D} is too dazzling!{01}
+I can't keep my eyes open!

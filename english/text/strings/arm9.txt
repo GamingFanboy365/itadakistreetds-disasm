@@ -11,6 +11,7 @@
 020BA98E Boon
 020BA9AE Boom
 020BA9E6 Venture
+020BA974 Vacant Plot  # 空き地 (the square label, SquareType_GetLabel)
 020BA936 Take-a-break
 020BA998 Bank
 020BA954 Arcade
