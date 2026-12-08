@@ -1264,6 +1264,27 @@ How the work is done, in general:
   apart).
 * `0アバターパーツ名` is in tiles no map names; the items' names are text.
 
+## The wireless lobby (Other_scene/lobby)
+
+* `lobby_bg_u.icg` has no palette of its own: the code loads
+  `lobby_bg_s.icl` with it (both in ov01's list and the arm9's).
+* `lobby_bg_u0`: 対戦できる相手 Available Players, on the banner over the
+  list, as the item collection's banner.
+* `lobby_bg_u1` is the connection error screen (the arm9 loads it when the
+  link is lost). 通信エラー! Link Error! (通信 is "link" as in the link
+  lobby, terms.md): bglabels' big letters tripled (`font=30`, two pixels
+  apart so the words fit the 192-pixel panel), orange with the shade 4,
+  the dark 9 as a one-pixel outline and, with `halo=9 halor=2`, two more
+  pixels round it: the original's thick border. The title sits in
+  palette 13; the box's ground-only cells used 12, whose ground d is
+  13's e, so the box sets `pal=13` and grounds them e. "!" was added to
+  labelfont.txt.
+* 通信が　切断されました: Connection lost. (WiFiMsg's "The connection was
+  lost." is too wide for the pill), white with the navy outline.
+* 対戦相手選択 and ロビー選択 (tile rows 12-13) are named by no map, and
+  the lobby's code copies only whole maps (`BgMap_CopyRect` 32 x 24 from
+  `lobby_bg_u1` and `map_select`): they stay.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use

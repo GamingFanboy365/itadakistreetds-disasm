@@ -23,9 +23,12 @@ the boxes to rewrite:
                                    rewritten cells all redrew the same way
                                    get those pixels too
     map <isc> <width in tiles>
-    ink font=10|12|20 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
+    ink font=10|12|20|30 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
         [top=1] [wipe=<hex digits> fill=N [soft=<hex> near=<hex>]] [bold=1]
-                                   (font=20: big_words, for titles;
+        [gap=N] [halo=N halor=R]
+                                   (font=20 / 30: big_words, for titles,
+                                   gap pixels apart, a halo of colour N
+                                   up to R pixels round the outline;
                                    bg=-1 draws over the pixels there;
                                    left / right: against that side, not
                                    centred; top: the letters' top row on the
@@ -66,7 +69,7 @@ ROOT = os.path.dirname(ENG)
 sys.path.insert(0, HERE)
 import labels                                   # msg_text: the message fonts
 
-INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'soft': '', 'near': '', 'oval': '', 'ovalc': 0, 'bold': 0}
+INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'soft': '', 'near': '', 'oval': '', 'ovalc': 0, 'bold': 0, 'gap': -1, 'halo': -1, 'halor': 0}
 
 def load_cfg(path):
     sets, cur, mp, ink = [], None, None, dict(INK)
@@ -140,7 +143,7 @@ def flip(px, h, v):
 def words(text, ink, room=999, gap=1):
     """{(x, y): colour}, width: letters and shadow (and the outline if the ink
     has one); one pixel tighter a letter if it is wider than the room."""
-    if ink['font'] == 20: return big_words(text, ink, room)
+    if ink['font'] in (20, 30): return big_words(text, ink, room)
     q, w = labels.msg_text(text, ink['font'], gap=gap + ink['bold'], outline=ink['outline'] >= 0 or ink['font'] == 10)
     out = {}
     for (x, y), k in q.items():
@@ -169,18 +172,29 @@ def words(text, ink, room=999, gap=1):
     return {(x - x0, y): c for (x, y), c in out.items()}, x1 - x0 + 1
 
 def big_words(text, ink, room):
-    """font=20: the menu labels' bold letters (graphics/labelfont.txt),
-    doubled, with a one-pixel outline; the strokes' right and bottom pixels in
-    the shadow colour"""
+    """font=20 or 30: the menu labels' bold letters (graphics/labelfont.txt),
+    doubled or tripled, with a one-pixel outline; the strokes' right and
+    bottom pixels in the shadow colour. gap: pixels between letters (default
+    one font pixel); halo=N halor=R: a ground of colour N up to R pixels
+    round the outline, as on the lobby's error title"""
     if 'label' not in FONTS:
         FONTS['label'] = labels.load_font(os.path.join(ENG, 'graphics', 'labelfont.txt'))
-    font, pts, x = FONTS['label'], set(), 1
+    font, L, x, s = FONTS['label'], set(), 0, ink['font'] // 10
+    gap = ink['gap'] if ink['gap'] >= 0 else s
     for ch in text:
         if ch not in font: sys.exit('labelfont.txt has no %r (in %r)' % (ch, text))
-        pts |= {(x + xx, 1 + y) for y, row in enumerate(font[ch]['rows']) for xx, c in enumerate(row) if c == '#'}
-        x += font[ch]['w'] + 1
-    L = {(2 * a + i, 2 * b + j) for a, b in pts for i in (0, 1) for j in (0, 1)}
+        L |= {(x + s * xx + i, s * y + j) for y, row in enumerate(font[ch]['rows']) for xx, c in enumerate(row)
+              if c == '#' for i in range(s) for j in range(s)}
+        x += s * font[ch]['w'] + gap
     out = {(a + dx, b + dy): ink['outline'] for a, b in L for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    if ink['halo'] >= 0:
+        r = ink['halor']; edge = list(out)
+        for a, b in edge:
+            for dx in range(-r, r + 1):
+                for dy in range(-r, r + 1):
+                    if dx * dx + dy * dy <= r * r + r and (a + dx, b + dy) not in out:
+                        out[(a + dx, b + dy)] = -2
+        out = {p: (ink['halo'] if c == -2 else c) for p, c in out.items()}
     for a, b in L:
         out[(a, b)] = ink['shadow'] if (a + 1, b) not in L or (a, b + 1) not in L else ink['letter']
     x0 = min(a for a, _ in out); x1 = max(a for a, _ in out); y0 = min(b for _, b in out)
@@ -238,7 +252,8 @@ def rebuild(files, tset, only=None):
             ox = bx if ink['left'] else bx + bw - tw if ink['right'] else bx + (bw - tw) // 2
             th = 7 if ink['font'] == 10 else 9      # 6 rows and the shadow / 8 rows and the shadow
             if ink['outline'] >= 0: th += 2
-            if ink['font'] == 20: th = 22             # 10 rows doubled and the outline
+            if ink['font'] in (20, 30):                 # 10 rows doubled or tripled, the outline
+                th = ink['font'] + 2 + 2 * max(ink['halo'] >= 0 and ink['halor'], 0)   # and the halo
             top = min([y for _, y in q] + [0])
             oy = by + (0 if ink['top'] else max(0, (bh - th) // 2)) - top
             wipe = {int(c, 16) for c in ink['wipe']}
