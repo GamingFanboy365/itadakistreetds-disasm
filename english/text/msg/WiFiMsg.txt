@@ -329,16 +329,16 @@ Please wait.{4A}
 The item trade is done.{48}
 
 #### 89
-You got {45}!{01}
+You got the {45}!{01}
 {48}{01}
 
 #### 90
-You got {45}, but{01}
+You got the {45}, but{01}
 you can't hold any more.{48}
 
 #### 91
 Reluctantly, you{01}
-gave back {45}.{48}
+gave back the {45}.{48}
 
 #### 92
 You got nothing{01}
@@ -427,7 +427,7 @@ You'll trade items with {47}.{01}
 Choose the items to give.{48}
 
 #### 114
-Giving {45}.{48}
+Giving the {45}.{48}
 
 #### 115
 Waiting for the other members.{01}

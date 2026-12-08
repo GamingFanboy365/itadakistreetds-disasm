@@ -560,7 +560,7 @@ How the work is done, in general:
 * Words: the dress-up rewards are named with the official English names
   where there are some (Toughie for あらくれ, Shy Guy for ヘイホー, Bill
   Blaster for ほうだい, Bullet Bill for キラー, Morrie for モリー, Erdrick's
-  Helmet and Erdrick's Armour); `avaterPartsName` is to use the same.
+  Helmet and Erdrick Armour); they are the names of `avaterPartsName`.
   Platypunk's モジャ is kept only as an exclamation ("Mojah!").
 * Tested in an emulator: the tour select talk ("This tour is the one we
   recommend for Fortune Street beginners."), the prompt "Shall we go to
@@ -615,3 +615,54 @@ How the work is done, in general:
   "ty", "To" / "ad", "Sli" / "me" in its 2 x 2 name cells (before the 26 px
   one-line rule; "Toad" is one line now); "Slime got 20 shares in the
   Ascantha district!" shows the full name in a message.
+
+## avaterPartsName (the dress-up items)
+
+* 182 of the 186 names translated; the other 4 are the "　　　　？" shown for
+  an empty slot.
+* Found in the code: the names are in three places.
+  * `avaterPartsName` (message ids 0x8000 + n): the shop, sell, trade and
+    collection lists (`AvatarShopBuy_DrawListRows` and the others), the
+    equipped items and the trade picks.
+  * An ARM9 copy (the pointer table at 0x020B81BC) that only
+    `MsgCC45_InsertTableString` reads: `{45}` in shopMsg, WiFiMsg and
+    ThemeParkSysMsg ("Buy the {45}?"). It is in `strings/arm9.txt`.
+  * Twelve hairstyles and clothes for the member registration in overlay 1
+    (the pointer table at 0x02243328, `NewMemberName_BuildSprites`: a
+    centred 120-pixel sprite). They are in `strings/ov01.txt`; オーバーオール
+    follows a pointer word with no zero before it, so its pointer is set
+    instead.
+* The lists give a name an 88-pixel sprite (a 96-pixel cell), and the coin
+  icon comes 92 px after the name's start; the Japanese longest name is
+  92 px (デイジーのスポーツ服). Measured in an emulator: the shop list starts a
+  name at x 96 and draws the coin at x 188.
+* Names: the official English names where the thing has one (the Dragon
+  Quest and Mario wikis, checked one by one); otherwise translated as
+  written. A character's own hat, hair or clothes take the possessive
+  (Kiryl's Hat, Bianca's Hair, Mario's Outfit); a costume of a creature does
+  not (Slime Mask, Yoshi Suit, Platypunk Cap), as in the Japanese, which
+  writes the first with の or as a character's look. 服 is Outfit. Where 92 px is too little the
+  name is cut down: D.lord (as the character's short name), Zenith for
+  Zenithian, M.King for Metal King, Erdrick Armour, Steel Sword (はがねのつるぎ,
+  its older English name), Godbird Staff, T.worth's Cane, Peach Gym Hair and
+  Gym Wear (スポーツ), Pants Uniform and Skirt Uniform (学生服), and three use
+  the narrow blank [16E] for a space (Hammer Bro Helm, Bill Blaster Head,
+  Mario Soccer Kit). The ARM9 copy has no glyph code for [16E] and keeps the
+  spaces; it is only inserted in messages, which have room.
+* The tour rewards in `TourMsg` use the same names (Shy Guy Outfit, Morrie's
+  Outfit, Erdrick Armour), and the WiFiMsg trade messages say "the" before
+  `{45}` ("You got the {45}!").
+* `textcheck.py` counts `{45}` as the widest name of the ARM9 copy.
+
+## MultiPlayMsg and DLChildMsg (the link lobby and Download Play)
+
+* `MultiPlayMsg` (21 messages): the link lobby's host, who has you pick a
+  pipe and a mode, and the member-card and venture-card trades after a
+  linked game. `DLChildMsg` (7): what the guest's DS shows in DS Download
+  Play; #4 is a count (`{40}/{40}`) and #5 the eight-line note on what a
+  guest cannot do.
+* No window for either was found in the code, so the limits are the
+  Japanese's own: the widest line (170 px) and the line counts (2, and 8 for
+  DLChildMsg #5). Three messages were reworded to keep to them
+  (DLChildMsg #2, MultiPlayMsg #13 and #14).
+* Not yet seen in an emulator (it needs two linked systems).

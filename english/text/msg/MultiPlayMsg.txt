@@ -1,0 +1,76 @@
+#### 0
+Welcome to the link lobby!
+
+#### 1
+Here you can link up{01}
+and play with friends!
+
+#### 2
+Want to link up?
+
+#### 3
+Great!{01}
+Then pick the pipe you want!
+
+#### 4
+I see... That's too bad.{01}
+Come back again, though.
+
+#### 5
+Which pipe will you choose?
+
+#### 6
+Which mode will you play?
+
+#### 7
+Waiting for opponents.{01}
+Hang on a bit.
+
+#### 8
+If these members are OK,{01}
+press START.
+
+#### 9
+You'll trade member cards{01}
+with the friends you play.
+
+#### 10
+You got a member card{01}
+from {47}.
+
+#### 11
+You got a new member card{01}
+from {47}.
+
+#### 12
+You got a member card{01}
+from {47}.
+
+#### 13
+But you can't hold more{01}
+cards, so you gave it up.
+
+#### 14
+The card trade is done.
+
+#### 15
+Trading member cards.{01}
+Hang on a bit.
+
+#### 16
+Was the game fun?{01}
+Come and play again.
+
+#### 17
+The link was cut off.
+
+#### 18
+Press A to go back{01}
+to the pipes.
+
+#### 19
+Hmm, that's too bad.{01}
+The link seems to be cut off.
+
+#### 20
+Come and play again.

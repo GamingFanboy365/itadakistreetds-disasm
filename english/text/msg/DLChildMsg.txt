@@ -1,0 +1,30 @@
+#### 0
+Sending data.{01}
+Please wait.{4A}
+
+#### 1
+The data transfer is done.{4A}
+
+#### 2
+{47} is choosing to{01}
+play again or stop.{4A}
+
+#### 3
+The link was cut off.{01}
+Please turn the power OFF.
+
+#### 4
+{40}/{40}
+
+#### 5
+In DS Download Play, some{01}
+sounds and visuals differ{01}
+depending on whether you{01}
+have the Game Card.{01}
+{01}
+This has no effect on{01}
+the game's progress,{01}
+so don't worry.
+
+#### 6
+Please wait.{4A}

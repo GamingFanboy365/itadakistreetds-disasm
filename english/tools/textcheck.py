@@ -21,7 +21,7 @@ Inserted text (names, numbers) has no fixed width; each control code that
 inserts some counts as the width in PLACEHOLDER below, a generous guess,
 except the board data's names: {0F} counts as the widest district name of
 all the boards, {10} as the widest shop name (or building, the ARM9 table
-at 0x020B69B0), {36} as the widest board name, {44} as the widest short
+at 0x020B69B0), {36} as the widest board name, {45} as the widest dress-up item name (the ARM9 table at 0x020B81BC), {44} as the widest short
 character name and {0C} {0D} as the widest full one (the ARM9 table at
 0x020B47E4; a player's own name, 4 characters, counts as 44 px), each in
 English where it is translated and in Japanese where not.
@@ -69,6 +69,8 @@ MONSTERS, SPELLS = 0x020B8180, 0x020B81B0
 # full name ({0C} {0D}); a player's own name has at most 4 characters, as wide
 # as 4 of the widest glyph
 CHARAS, NCHARAS = 0x020B47E4, 25
+# arm9: the dress-up items' names ({45}; the lists draw avaterPartsName's)
+PARTS, NPARTS = 0x020B81BC, 186
 OWN_NAME = 44
 NUMBER = 40   # any other inserting code: a number of up to 5 digits
 SILENT = {0x00, 0x01, 0x48, 0x4A, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E} | set(range(0x02, 0x0B)) | {0x4B}
@@ -129,7 +131,7 @@ def line_width(line, inv, gw, missing, font=None, ph=None):
     return w
 
 def placeholders(extract, bd, text_dir, inv, gw):
-    """{code: px} for {0F} {10} {36} {41} {43} {44} {0C} {0D}: the widest name each can insert, in a message window"""
+    """{code: px} for {0F} {10} {36} {41} {43} {44} {45} {0C} {0D}: the widest name each can insert, in a message window"""
     tr = {}
     for mod in [*bd, 'arm9']:
         p = os.path.join(text_dir, 'strings', mod + '.txt')
@@ -150,6 +152,10 @@ def placeholders(extract, bd, text_dir, inv, gw):
         out[code] = max(width(name('arm9', a9, 0x02000000,
                                    struct.unpack_from('<I', a9, table - 0x02000000 + 4 * i)[0]))
                         for i in range(n))
+    # {45}: a dress-up item's name (MsgCC45_InsertTableString: the ARM9 table)
+    out[0x45] = max(width(name('arm9', a9, 0x02000000,
+                               struct.unpack_from('<I', a9, PARTS - 0x02000000 + 4 * i)[0]))
+                    for i in range(NPARTS))
     for code, off in ((0x44, 4), (0x0C, 0xE), (0x0D, 0xE)):
         out[code] = max([OWN_NAME] + [width(name('arm9', a9, 0x02000000, CHARAS + 0x20 * i + off))
                                       for i in range(NCHARAS)])

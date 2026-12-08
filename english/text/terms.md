@@ -129,7 +129,8 @@ zombie (ドラゴンゾンビ); Frizz (メラ), Sizz (ギラ), Heal (ホイミ).
 Dress-up rewards in tour mode (official names where there are some):
 Toughie (あらくれ, Dragon Quest), Shy Guy (ヘイホー), Bill Blaster (ほうだい),
 Bullet Bill (キラー), Morrie (モリー, Dragon Quest VIII), Erdrick's Helmet
-(ロトのかぶと), Erdrick's Armour (ロトのよろい). フリープレイ is Free Play,
+(ロトのかぶと), Erdrick Armour (ロトのよろい, Erdrick's Armour cut to fit the
+lists). フリープレイ is Free Play,
 ツアーモード Tour Mode; the tours' own names are in `english/PROCESS.md`.
 
 Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
@@ -155,3 +156,21 @@ with the Japanese beside each; where each comes from is in
 `english/PROCESS.md`.
 
 Player names are not translated. Write numbers with "G" after them (100G).
+
+Dress-up items (`avaterPartsName`; official names where there are some,
+cut down where the 92-pixel lists have no room, see `english/PROCESS.md`):
+Dragon Quest: Princessa (プリン), Toughie (あらくれ), Morrie (モリー),
+Don Clawleone (ドン・モジャ), Zoma, Zenithian (天空の), Metal King, Alchemy Pot,
+Dancer's Costume (here Dancer's Outfit), Cypress Stick, Oaken Staff, Iron
+Claws, Meaty Treat, Hela's Hammer, Astraea's Abacus, Godbird Sceptre (here
+Godbird Staff), Dragonlord's Staff, Warrior Flute, Ra's Mirror, Erdrick's
+Sword, Fluffy (わたぼう), Nevan (チャモロ), Bunicorn, Phantom Mask, Steel
+Strongbox, Munchie (トーポ), Malroth (シドー), Archdemon, Dracky; the status
+effects Asleep, Confused, Beguiled (みりょう), Poisoned. Mario: Raccoon Mario
+(しっぽマリオ), Pianta (モンテ族), Hammer Bro, Shy Guy, Piranha Plant, Bill
+Blaster, Thwomp, Birdo (キャサリン), Dr. Mario, Koopa Troopa, Bullet Bill,
+Warp Pipe, Fireball, Fire Flower, P Switch, Toadsworth (キノじい), Bob-omb,
+Kamek, Capsule, Shine Sprite, Super Star, 1-Up Mushroom, Poltergust
+(オバキューム), Triple Shells, Yoshi's Egg, Wiggler (ハナチャン), Chain Chomp,
+Triple Bananas, Bowser Jr., Virus, Mini Goomba, F.L.U.D.D. (ポンプ), Buzzy
+Beetle (メット), Goomba, Boo; and Wii Remote, DS Lite.

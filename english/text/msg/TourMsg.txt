@@ -715,7 +715,7 @@ You'll play me again!
         You got a Shy Guy Mask!
 
 #### 222
-     [16E][16E][16E]You got Shy Guy Clothes!
+      [16E]You got a Shy Guy Outfit!
 
 #### 223
           [16E]You got Bunny Ears!
@@ -733,7 +733,7 @@ You'll play me again!
          [16E]You got Morrie's Hair!
 
 #### 228
-     [16E][16E][16E]You got Morrie's Clothes!
+      [16E][16E][16E]You got Morrie's Outfit!
 
 #### 229
        [16E]You got a Piranha Plant!
@@ -745,7 +745,7 @@ You'll play me again!
       [16E][16E]You got Erdrick's Helmet!
 
 #### 232
-       You got Erdrick's Armour!
+      [16E][16E][16E]You got Erdrick Armour!
 
 #### 233
        [16E][16E][16E]You got a Bowser Cap!
@@ -782,7 +782,7 @@ You'll play me again!
       [16E]you can't carry any more.
 
 #### 242
-    You got Shy Guy Clothes, but{01}
+   [16E]You got a Shy Guy Outfit, but{01}
       [16E]you can't carry any more.
 
 #### 243
@@ -806,7 +806,7 @@ You'll play me again!
       [16E]you can't carry any more.
 
 #### 248
-  [16E][16E][16E]You got Morrie's Clothes, but{01}
+   [16E][16E][16E]You got Morrie's Outfit, but{01}
       [16E]you can't carry any more.
 
 #### 249
@@ -822,7 +822,7 @@ You'll play me again!
       [16E]you can't carry any more.
 
 #### 252
-    You got Erdrick's Armour, but{01}
+     You got Erdrick Armour, but{01}
       [16E]you can't carry any more.
 
 #### 253

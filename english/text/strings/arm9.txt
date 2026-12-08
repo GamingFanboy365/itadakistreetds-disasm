@@ -212,3 +212,189 @@
 @020B4AD2 Healie  # ホイミン
 @020B4AE8 Lakitu  # ジュゲム
 @020B4AF2 Lakitu  # ジュゲム
+
+# The dress-up items' names for {45} (MsgCC45_InsertTableString: the table at
+# 0x020B81BC, 186 pointers), the same as english/text/msg/avaterPartsName.txt
+# (where three use the narrow blank [16E] for a space to fit the lists).
+020BD8F4 Slime Mask  # スライムマスク
+020BD904 Platypunk Cap  # ももんじゃキャップ
+020BD918 Princessa Hood  # プリンのずきん
+020BD928 Bianca's Hair  # ビアンカヘア
+020BD936 Kiryl's Hat  # クリフトのぼうし
+020BD948 Alena's Hat  # アリーナのぼうし
+020BD95A Yangus's Hat  # ヤンガスのぼうし
+020BD96C Carver's Hair  # ハッサンヘア
+020BD97A Angelo's Hair  # ククールヘア
+020BD988 Jessica's Hair  # ゼシカヘア
+020BD994 D.lord Head  # りゅうおうヘッド
+020BD9A6 Toughie Mask  # あらくれマスク
+020BD9B6 Bunny Ears  # うさみみバンド
+020BD9C6 Morrie's Hair  # モリーヘア
+020BD9D2 Clawleone's Hat  # ドン・モジャハット
+020BD9E6 Zoma's Helm  # ゾーマのかぶと
+020BD9F6 Zenith Helm(M)  # 天空のかぶと（男）
+020BDA0A Zenith Helm(F)  # 天空のかぶと（女）
+020BDA1E Erdrick's Helmet  # ロトのかぶと
+020BDA2C Metal King Helm  # メタルキングヘルム
+020BDA40 Mario's Cap  # マリオのぼうし
+020BDA50 Luigi's Cap  # ルイージのぼうし
+020BDA62 Peach's Hair  # ピーチヘア
+020BDA6E Daisy's Hair  # デイジーヘア
+020BDA7C Yoshi Cap  # ヨッシーキャップ
+020BDA8E Birdo Head  # キャサリンヘッド
+020BDAA0 Toad Head  # キノピオヘッド
+020BDAB0 DK Hair  # ドンキーコングヘア
+020BDAC4 Wario's Cap  # ワリオのぼうし
+020BDAD4 Waluigi's Cap  # ワルイージのぼうし
+020BDAE8 Bowser Cap  # クッパキャップ
+020BDAF8 Dr. Mario's Hair  # Ｄｒ．マリオヘア
+020BDB0A Peach Gym Hair  # ピーチスポーツヘア
+020BDB1E Raccoon Cap  # しっぽマリオのぼうし
+020BDB34 Pianta Hat  # モンテ族のぼうし
+020BDB46 Hammer Bro Helm  # ハンマーブロスヘッド
+020BDB5C Shy Guy Mask  # ヘイホーマスク
+020BDB6C Piranha Plant  # パックンフラワー
+020BDB7E Bill Blaster Head  # ほうだいヘッド
+020BDB8E Thwomp Head  # ドッスンヘッド
+020BDB9E Natural Hair  # ナチュラルヘア
+020BDBAE Hustle Short  # ハッスルショート
+020BDBC0 Spiky Punk Hair  # トゲトゲパンクヘア
+020BDBD4 Silky Straight  # さらさらストレート
+020BDBE8 Very Short Hair  # ベリーショート
+020BDBF8 Flipped Hair  # そとはねヘア
+020BDC06 Poppin' Short  # ポップンショートヘア
+020BDC1C Long Side Hair  # サイドロングヘア
+020BDC2E Ponytail  # ポニーテール
+020BDC3C Twin Tails  # ツインテール
+020BDC4A Mannequin  # マネキン
+020BDC60 Slime Suit  # スライムスーツ
+020BDC70 Platypunk Suit  # ももんじゃスーツ
+020BDC82 Princessa Robe  # プリンのローブ
+020BDC92 Bianca's Outfit  # ビアンカの服
+020BDCA0 Kiryl's Outfit  # クリフトの服
+020BDCAE Alena's Outfit  # アリーナの服
+020BDCBC Yangus's Outfit  # ヤンガスの服
+020BDCCA Carver's Outfit  # ハッサンの服
+020BDCD8 Angelo's Outfit  # ククールの服
+020BDCE6 Jessica's Outfit  # ゼシカの服
+020BDCF2 D.lord Robe  # りゅうおうのローブ
+020BDD06 Toughie Body  # あらくれボディ
+020BDD16 Bunny Suit  # バニースーツ
+020BDD24 Morrie's Outfit  # モリーの服
+020BDD30 Alchemy Pot  # レンキンがま
+020BDD3E Zoma's Robe  # ゾーマのローブ
+020BDD4E Zenith Armour  # 天空のよろい
+020BDD5C Dancer's Outfit  # おどりこのふく
+020BDD6C Erdrick Armour  # ロトのよろい
+020BDD7A M.King Armour  # メタルキングよろい
+020BDD8E Mario's Outfit  # マリオの服
+020BDD9A Luigi's Outfit  # ルイージの服
+020BDDA8 Peach's Dress  # ピーチのドレス
+020BDDB8 Daisy's Dress  # デイジーのドレス
+020BDDCA Yoshi Suit  # ヨッシースーツ
+020BDDDA Birdo Suit  # キャサリンスーツ
+020BDDEC Toad's Outfit  # キノピオの服
+020BDDFA DK Suit  # ドンキーコングスーツ
+020BDE10 Wario's Outfit  # ワリオの服
+020BDE1C Waluigi's Outfit  # ワルイージの服
+020BDE2C Bowser Suit  # クッパスーツ
+020BDE3A Dr. Mario's Coat  # Ｄｒ．マリオの白衣
+020BDE4E Peach Gym Wear  # ピーチのスポーツ服
+020BDE62 Daisy Gym Wear  # デイジーのスポーツ服
+020BDE78 Pianta Skirt  # モンテ族のこしみの
+020BDE8C Koopa Suit  # ノコノコスーツ
+020BDE9C Shy Guy Outfit  # ヘイホーの服
+020BDEAA Warp Pipe Suit  # 土管スーツ
+020BDEB6 Bullet Bill Suit  # キラースーツ
+020BDEC4 Mario Soccer Kit  # マリオのサッカー服
+020BDED8 Jeans Style  # デニムパンツスタイル
+020BDEEE Casual Check  # カジュアルチェック
+020BDF02 Sportswear  # スポーツウェア
+020BDF12 Pants Uniform  # 学生服（ズボン）
+020BDF24 Dandy Suit  # ダンディスーツ
+020BDF34 Cutie Denim  # キューティデニム
+020BDF46 Lovely Punk  # ラブリーパンク
+020BDF56 Overalls  # オーバーオール
+020BDF66 Skirt Uniform  # 学生服（スカート）
+020BDF7A Pretty Maid  # プリティメイド服
+020BDF8C Mannequin  # マネキン
+020BDFA2 Torch  # たいまつ
+020BDFAC Mole's Shovel  # いたずらスコップ
+020BDFBE Cypress Stick  # ひのきのぼう
+020BDFCC Oaken Staff  # かしのつえ
+020BDFD8 Steel Sword  # はがねのつるぎ
+020BDFE8 Iron Claws  # てつのツメ
+020BDFF4 Meaty Treat  # ほねつきにく
+020BE002 Hela's Hammer  # まじんのかなづち
+020BE014 Astraea Abacus  # せいぎのそろばん
+020BE026 Godbird Staff  # しんちょうのつえ
+020BE038 D.lord Staff  # りゅうおうのつえ
+020BE04A Giant's Club  # きょじんのこんぼう
+020BE05E Slime Maracas  # スライムマラカス
+020BE070 Morrie's Pot  # モリーのつぼ
+020BE07E Warrior Flute  # ゆうしゃのふえ
+020BE08E Devil's Fork  # こあくまのフォーク
+020BE0A2 Zenithian Sword  # 天空のつるぎ
+020BE0B0 Ra's Mirror  # ラーのかがみ
+020BE0BE Erdrick's Sword  # ロトのつるぎ
+020BE0CC M.King Sword  # メタルキングのけん
+020BE0E0 Fireball  # ファイアボール
+020BE0F0 Hammer  # ハンマー
+020BE0FA Peach's Parasol  # ピーチのパラソル
+020BE10C Fire Flower  # ファイアフラワー
+020BE11E Mushroom  # キノコ
+020BE126 P Switch  # Ｐスイッチ
+020BE132 T.worth's Cane  # キノじいのつえ
+020BE142 Barrel  # タル
+020BE148 Bat  # バット
+020BE150 Bob-omb  # ボムへい
+020BE15A Kamek's Wand  # カメックのつえ
+020BE16A Capsule  # カプセル
+020BE174 Tennis Racket  # テニスラケット
+020BE184 Driver  # ドライバー
+020BE190 Shine Sprite  # シャイン
+020BE19A Super Star  # スター
+020BE1A2 Banana  # バナナ
+020BE1AA 1-Up Mushroom  # １ＵＰキノコ
+020BE1B8 DS Lite  # ＤＳ　Ｌｉｔｅ
+020BE1C8 Wii Remote  # Ｗｉｉリモコン
+020BE1E4 Fluffy Antenna  # わたぼうの触角
+020BE1F4 Platypunk Tail  # ももんじゃのしっぽ
+020BE208 Status Window  # ステータスウィンドウ
+020BE21E Asleep  # ねむり
+020BE226 Nevan's Glasses  # チャモロのメガネ
+020BE238 Bunicorn Horn  # いっかくうさぎの角
+020BE24C Phantom Mask  # ファントムマスク
+020BE25E Confused  # こんらん
+020BE268 Strongbox  # てつのきんこ
+020BE276 Munchie  # トーポ
+020BE27E Malroth's Tail  # シドーのしっぽ
+020BE28E D.Zombie Wings  # ドラゴンゾンビの翼
+020BE2A2 Beguiled  # みりょう
+020BE2AC Morrie's Scarf  # モリーのマフラー
+020BE2BE Dragon's Tail  # ドラゴンのしっぽ
+020BE2D0 Devil's Tail  # あくまのしっぽ
+020BE2E0 Zenithian Wings  # 天空人の翼
+020BE2EC Archdemon Wing  # アークデーモンの翼
+020BE300 Poisoned  # どく
+020BE306 Dracky  # ドラキー
+020BE310 Mario Mustache  # マリオのひげ
+020BE31E Luigi Mustache  # ルイージのひげ
+020BE32E Poltergust  # オバキューム
+020BE33C Triple Shells  # トリプルこうら
+020BE34C Yoshi's Egg  # ヨッシーのタマゴ
+020BE35E Wiggler's Flower  # ハナチャンのおはな
+020BE372 Chain Chomp  # ワンワン
+020BE37C Triple Bananas  # トリプルバナナ
+020BE38C Wario Mustache  # ワリオのひげ
+020BE39A Waluigi 'Stache  # ワルイージのひげ
+020BE3AC Bowser Jr. Mask  # クッパＪｒ．マスク
+020BE3C0 Virus  # ウイルス
+020BE3CA Mini Goomba  # マメクリボー
+020BE3D8 Raccoon Tail  # しっぽマリオのしっぽ
+020BE3EE F.L.U.D.D.  # ポンプ
+020BE3F6 Koopa Troopa  # ノコノコ
+020BE400 Buzzy Beetle  # メット
+020BE408 Goomba  # クリボー
+020BE412 Boo  # テレサ
+020BE41A Soccer Ball  # サッカーボール

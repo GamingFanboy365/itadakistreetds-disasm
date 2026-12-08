@@ -1,0 +1,545 @@
+#### 1
+Slime Mask
+
+#### 2
+Platypunk Cap
+
+#### 3
+Princessa Hood
+
+#### 4
+Bianca's Hair
+
+#### 5
+Kiryl's Hat
+
+#### 6
+Alena's Hat
+
+#### 7
+Yangus's Hat
+
+#### 8
+Carver's Hair
+
+#### 9
+Angelo's Hair
+
+#### 10
+Jessica's Hair
+
+#### 11
+D.lord Head
+
+#### 12
+Toughie Mask
+
+#### 13
+Bunny Ears
+
+#### 14
+Morrie's Hair
+
+#### 15
+Clawleone's Hat
+
+#### 16
+Zoma's Helm
+
+#### 17
+Zenith Helm(M)
+
+#### 18
+Zenith Helm(F)
+
+#### 19
+Erdrick's Helmet
+
+#### 20
+Metal King Helm
+
+#### 21
+Mario's Cap
+
+#### 22
+Luigi's Cap
+
+#### 23
+Peach's Hair
+
+#### 24
+Daisy's Hair
+
+#### 25
+Yoshi Cap
+
+#### 26
+Birdo Head
+
+#### 27
+Toad Head
+
+#### 28
+DK Hair
+
+#### 29
+Wario's Cap
+
+#### 30
+Waluigi's Cap
+
+#### 31
+Bowser Cap
+
+#### 32
+Dr. Mario's Hair
+
+#### 33
+Peach Gym Hair
+
+#### 34
+Raccoon Cap
+
+#### 35
+Pianta Hat
+
+#### 36
+Hammer[16E]Bro Helm
+
+#### 37
+Shy Guy Mask
+
+#### 38
+Piranha Plant
+
+#### 39
+Bill[16E]Blaster[16E]Head
+
+#### 40
+Thwomp Head
+
+#### 41
+Natural Hair
+
+#### 42
+Hustle Short
+
+#### 43
+Spiky Punk Hair
+
+#### 44
+Silky Straight
+
+#### 45
+Very Short Hair
+
+#### 46
+Flipped Hair
+
+#### 47
+Poppin' Short
+
+#### 48
+Long Side Hair
+
+#### 49
+Ponytail
+
+#### 50
+Twin Tails
+
+#### 51
+Mannequin
+
+#### 53
+Slime Suit
+
+#### 54
+Platypunk Suit
+
+#### 55
+Princessa Robe
+
+#### 56
+Bianca's Outfit
+
+#### 57
+Kiryl's Outfit
+
+#### 58
+Alena's Outfit
+
+#### 59
+Yangus's Outfit
+
+#### 60
+Carver's Outfit
+
+#### 61
+Angelo's Outfit
+
+#### 62
+Jessica's Outfit
+
+#### 63
+D.lord Robe
+
+#### 64
+Toughie Body
+
+#### 65
+Bunny Suit
+
+#### 66
+Morrie's Outfit
+
+#### 67
+Alchemy Pot
+
+#### 68
+Zoma's Robe
+
+#### 69
+Zenith Armour
+
+#### 70
+Dancer's Outfit
+
+#### 71
+Erdrick Armour
+
+#### 72
+M.King Armour
+
+#### 73
+Mario's Outfit
+
+#### 74
+Luigi's Outfit
+
+#### 75
+Peach's Dress
+
+#### 76
+Daisy's Dress
+
+#### 77
+Yoshi Suit
+
+#### 78
+Birdo Suit
+
+#### 79
+Toad's Outfit
+
+#### 80
+DK Suit
+
+#### 81
+Wario's Outfit
+
+#### 82
+Waluigi's Outfit
+
+#### 83
+Bowser Suit
+
+#### 84
+Dr. Mario's Coat
+
+#### 85
+Peach Gym Wear
+
+#### 86
+Daisy Gym Wear
+
+#### 87
+Pianta Skirt
+
+#### 88
+Koopa Suit
+
+#### 89
+Shy Guy Outfit
+
+#### 90
+Warp Pipe Suit
+
+#### 91
+Bullet Bill Suit
+
+#### 92
+Mario[16E]Soccer[16E]Kit
+
+#### 93
+Jeans Style
+
+#### 94
+Casual Check
+
+#### 95
+Sportswear
+
+#### 96
+Pants Uniform
+
+#### 97
+Dandy Suit
+
+#### 98
+Cutie Denim
+
+#### 99
+Lovely Punk
+
+#### 100
+Overalls
+
+#### 101
+Skirt Uniform
+
+#### 102
+Pretty Maid
+
+#### 103
+Mannequin
+
+#### 105
+Torch
+
+#### 106
+Mole's Shovel
+
+#### 107
+Cypress Stick
+
+#### 108
+Oaken Staff
+
+#### 109
+Steel Sword
+
+#### 110
+Iron Claws
+
+#### 111
+Meaty Treat
+
+#### 112
+Hela's Hammer
+
+#### 113
+Astraea Abacus
+
+#### 114
+Godbird Staff
+
+#### 115
+D.lord Staff
+
+#### 116
+Giant's Club
+
+#### 117
+Slime Maracas
+
+#### 118
+Morrie's Pot
+
+#### 119
+Warrior Flute
+
+#### 120
+Devil's Fork
+
+#### 121
+Zenithian Sword
+
+#### 122
+Ra's Mirror
+
+#### 123
+Erdrick's Sword
+
+#### 124
+M.King Sword
+
+#### 125
+Fireball
+
+#### 126
+Hammer
+
+#### 127
+Peach's Parasol
+
+#### 128
+Fire Flower
+
+#### 129
+Mushroom
+
+#### 130
+P Switch
+
+#### 131
+T.worth's Cane
+
+#### 132
+Barrel
+
+#### 133
+Bat
+
+#### 134
+Bob-omb
+
+#### 135
+Kamek's Wand
+
+#### 136
+Capsule
+
+#### 137
+Tennis Racket
+
+#### 138
+Driver
+
+#### 139
+Shine Sprite
+
+#### 140
+Super Star
+
+#### 141
+Banana
+
+#### 142
+1-Up Mushroom
+
+#### 143
+DS Lite
+
+#### 144
+Wii Remote
+
+#### 146
+Fluffy Antenna
+
+#### 147
+Platypunk Tail
+
+#### 148
+Status Window
+
+#### 149
+Asleep
+
+#### 150
+Nevan's Glasses
+
+#### 151
+Bunicorn Horn
+
+#### 152
+Phantom Mask
+
+#### 153
+Confused
+
+#### 154
+Strongbox
+
+#### 155
+Munchie
+
+#### 156
+Malroth's Tail
+
+#### 157
+D.Zombie Wings
+
+#### 158
+Beguiled
+
+#### 159
+Morrie's Scarf
+
+#### 160
+Dragon's Tail
+
+#### 161
+Devil's Tail
+
+#### 162
+Zenithian Wings
+
+#### 163
+Archdemon Wing
+
+#### 164
+Poisoned
+
+#### 165
+Dracky
+
+#### 166
+Mario Mustache
+
+#### 167
+Luigi Mustache
+
+#### 168
+Poltergust
+
+#### 169
+Triple Shells
+
+#### 170
+Yoshi's Egg
+
+#### 171
+Wiggler's Flower
+
+#### 172
+Chain Chomp
+
+#### 173
+Triple Bananas
+
+#### 174
+Wario Mustache
+
+#### 175
+Waluigi 'Stache
+
+#### 176
+Bowser Jr. Mask
+
+#### 177
+Virus
+
+#### 178
+Mini Goomba
+
+#### 179
+Raccoon Tail
+
+#### 180
+F.L.U.D.D.
+
+#### 181
+Koopa Troopa
+
+#### 182
+Buzzy Beetle
+
+#### 183
+Goomba
+
+#### 184
+Boo
+
+#### 185
+Soccer Ball

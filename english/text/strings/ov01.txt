@@ -88,3 +88,19 @@
 # The Japanese writes トロデーン without 城 here.
 *021E519C Trodain   # トロデーン (target 10000)
 *021E51A8 Mario Circuit   # マリオサーキット (target 18000)
+
+# The registration's hairstyles and clothes (the pointer table at
+# 0x02243328, 12 names; NewMemberName_BuildSprites draws one centred in a
+# 120-pixel text sprite).  The names of avaterPartsName.
+022431F4 Flipped Hair  # そとはねヘア
+02243202 Lovely Punk  # ラブリーパンク
+*02243354 Overalls  # オーバーオール (02243224, right after a pointer: the word is set)
+02243234 Sportswear  # スポーツウェア
+02243244 Natural Hair  # ナチュラルヘア
+02243254 Hustle Short  # ハッスルショート
+02243266 Cutie Denim  # キューティデニム
+02243278 Long Side Hair  # サイドロングヘア
+0224328A Spiky Punk Hair  # トゲトゲパンクヘア
+0224329E Casual Check  # カジュアルチェック
+022432B2 Poppin' Short  # ポップンショートヘア
+022432C8 Jeans Style  # デニムパンツスタイル
