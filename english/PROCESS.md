@@ -1348,6 +1348,39 @@ How the work is done, in general:
   which are white and grey-blue in both palettes; the buttons are 4 shaded a
   on 9, as drawn.
 
+## The staff roll (Other_scene/ending/staff_roll_00 – _05)
+
+* Six tile sets with one palette file (`staff_roll_00.icl`): the job titles
+  are palette 1 (cyan), the names and the section lines palette 0 (white),
+  both colour 1 shaded 2 on black (3), in a ten-row kana font. 251 lines in
+  all, found by their rows (`map` boxes 14 rows tall from two rows above
+  each line, so neighbours 16 rows apart never meet).
+* Redrawn in the message font (font=12), which has lower case and keeps the
+  longest title, Dragon Quest Original Character Design, inside the screen.
+  The company lines (TOSE, Think Garage, Nintendo) are underlined on the
+  roll: a single colour-1 row two rows below the letters, a pixel wider than
+  them each side. `under=1` draws that rule under the new words.
+* The names are written in kana on the roll, family name first. They are
+  romanised from that kana, given name first, in Hepburn without long-vowel
+  marks (こう → ko, おお → o, ゆう → yu; えい stays ei): ほりい ゆうじ Yuji
+  Horii, こんどう こうじ Koji Kondo, かねがえ とうむ Tomu Kanegae, おおかわら
+  よしはる Yoshiharu Okawara, り ゆの Yuno Ri. Two readings were checked
+  against the pixels: きくもと たかこ (か, not が: the same glyph as the か
+  of かねがえ) and こうの けいご.
+* Titles: 企画原案・監修 (きかくげんあん・かんしゅう) Original Concept &
+  Supervision; がっきょく・かんしゅう Music & Supervision; ゲームきかく・せいさく
+  Game Planning & Production; かぶしきがいしゃ Co., Ltd.; ゆうげんがいしゃ Ltd.;
+  ～ぶ Division; QAスタッフのみなさん And all the QA staff; しっこうやくいん
+  Executive Officer; りんり・こうせいたんとう Ethics & Review;
+  ドラゴンクエストパートきょうりょく Dragon Quest Team Support; CO,プロデューサー
+  Co-Producer. A role is plural where the roll lists more than one name
+  under it.
+* SQUARE ENIX STAFF and the copyright lines on `staff_roll_05_6` are Latin
+  and stay. The last line, キャラクターイラストレーション：天野シロ, becomes
+  "Character art : SHIRO AMANO" cut from the copyright lines' own letters,
+  as on the title screen: the same font and lines, 3 pixels left and 24
+  rows up, on a black ground (colour 3) where the title's is colour 0.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use

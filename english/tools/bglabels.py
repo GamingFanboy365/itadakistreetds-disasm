@@ -25,7 +25,7 @@ the boxes to rewrite:
     map <isc> <width in tiles>
     ink font=10|12|20|30 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
         [top=1] [wipe=<hex digits> fill=N [soft=<hex> near=<hex>]] [bold=1]
-        [gap=N] [halo=N halor=R]
+        [gap=N] [halo=N halor=R] [under=1]
                                    (font=20 / 30: big_words, for titles,
                                    gap pixels apart, a halo of colour N
                                    up to R pixels round the outline;
@@ -69,7 +69,7 @@ ROOT = os.path.dirname(ENG)
 sys.path.insert(0, HERE)
 import labels                                   # msg_text: the message fonts
 
-INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'soft': '', 'near': '', 'oval': '', 'ovalc': 0, 'bold': 0, 'gap': -1, 'halo': -1, 'halor': 0}
+INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'soft': '', 'near': '', 'oval': '', 'ovalc': 0, 'bold': 0, 'gap': -1, 'halo': -1, 'halor': 0, 'under': 0}
 
 def load_cfg(path):
     sets, cur, mp, ink = [], None, None, dict(INK)
@@ -277,6 +277,9 @@ def rebuild(files, tset, only=None):
             else:
                 q, tw = words(text, ink, bw) if text else ({}, 0)
             if tw > bw: sys.exit('%s: %r is %d pixels wide; the box has %d' % (name, text, tw, bw))
+            if ink['under'] and q:                     # the staff roll's company names
+                xs = [x for x, _ in q]; uy = max(y for _, y in q) + 2
+                for x in range(min(xs) - 1, max(xs) + 2): q[(x, uy)] = ink['letter']
             ox = bx if ink['left'] else bx + bw - tw if ink['right'] else bx + (bw - tw) // 2
             th = 7 if ink['font'] == 10 else 9      # 6 rows and the shadow / 8 rows and the shadow
             if text.startswith('%'): th = max(g[3] for g in mp['glyphs'].values())
