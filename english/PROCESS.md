@@ -466,3 +466,50 @@ How the work is done, in general:
   guests, ダウンロード対戦 a download battle.
 * Tested in an emulator: the lobby's friend code menu (#95-#98) and #7.
 
+
+## casinoMsg (the arcade games)
+
+* All 202 messages translated: the four games a casino square starts, the
+  Itadaki Slot (いただきスロット, the name its logo spells in Latin letters;
+  also the slot that decides the turn order), the Pipe Ladder (あみだドカン, a
+  ladder lottery of Warp Pipes; no official name), the Monster Colosseum
+  and the Silver Tarot. No reference to #61-#64, #70, #75, #117, #123, #124,
+  #126, #130, #131, #142-#145, #174-#176 or #195-#199 was found in the code;
+  they are translated all the same.
+* Found in the code: every game types its text into one window, CasinoWin
+  (arm9; `CasinoWin_Layout` 0x02054BE4). Its width in tiles is set per
+  message, rounded to even, and the text starts at its left edge: 22 tiles
+  for the slots, 24 for the Pipe Ladder's intro, 28 for the rest. A choice
+  prompt shares its second line with the buttons. The tarot's effects
+  (#162-#201) are shown on the board, 236 px. `limits.cfg` has a line per
+  range.
+* Fixed in code (`english/hacks/casino.s`):
+  * `CasinoWin_TypeStep` passed gap 0 to `TextCanvas_PutNextChar`, so the
+    Latin letters touched (the Japanese glyphs carry their own space). It
+    now passes 1, as `TextBox_DrawNextChar` does.
+  * The Colosseum's pick list draws each monster's name in a 96 px text
+    sprite at x 40, its odds at x 112 and the bettor at x 160. The English
+    names ran into the odds; the odds move 24 px right and the bettor 8.
+    A wider name sprite garbled the list (its graphics are laid out for
+    96), so the two names that are still too wide are shortened on the
+    list only: "Liq. metal slime", "Inf. serpent". The messages take the
+    names from another table (arm9 0x020B8180, {41}; spells 0x020B81B0,
+    {43}) and have them in full; `textcheck.py` now measures {41} and {43}
+    as the widest translated name and {42} (damage; attack values are at
+    most 72) as 4 digits.
+  * Learned on the way: `TextSprite_InitString`'s [sp, #4] argument is not
+    a spacing but says the string is already glyph codes. Setting it to 1
+    for the names turned them into garbage in the emulator. A type 1 text
+    sprite already puts a gap between glyphs.
+* The Silver Tarot's parchment (who, their faces, what happens) is text in
+  overlay 22, not in casinoMsg: 24-character fields in 0x34-byte records
+  that `TarotCaption_SetCard` runs through vswprintf into a 216 px sprite.
+  `strings.py` got a new form for such fields, "@<address>/<size>", written
+  in place whatever the Japanese length. The "who" lines end in 凸凸, which
+  the UTF-16 table turns into "……"; the English ends them in "...". The は
+  between the faces and the "what" line is left empty.
+* Words: Dragon Quest monsters and spells take their official English names
+  (listed in `terms.md`); the critical hit is "A terrific blow!"; the Mario
+  items and enemies (Goomba, Warp Pipe, Piranha Plant, ? Block, Super
+  Mushroom, Poison Mushroom) theirs. The tarot cards take their usual English
+  names. ハートマーク is a Heart (the suit).

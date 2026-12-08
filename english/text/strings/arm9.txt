@@ -137,3 +137,22 @@
 020BB152 If others land:
 020BB164 They pay fees.
 
+# Monster Colosseum: the monsters ({41} in casinoMsg, table at 0x020B8180)
+# and the spells they cast ({43}, table at 0x020B81B0). The English Dragon
+# Quest names, as the Dragon Quest Wiki gives them, with a capital first
+# letter (the name starts most of its sentences).
+020BD838 Killerpillar  # キャタピラー
+020BD846 Restless armour  # さまようよろい
+020BD856 Funghoul  # おばけきのこ
+020BD864 Cumaulus  # ギズモ
+020BD86C Chimaera  # キメラ
+020BD874 Golem  # ゴーレム
+020BD87E Skeleton soldier  # しりょうのきし
+020BD88E Liquid metal slime  # はぐれメタル
+020BD89C Green dragon  # ドラゴン
+020BD8A6 Infernal serpent  # サラマンダー
+020BD8B4 Orochi  # やまたのおろち
+020BD8C4 Dragon zombie  # ドラゴンゾンビ
+020BD8D4 Frizz  # メラ
+020BD8DA Sizz  # ギラ
+020BD8E0 Heal  # ホイミ

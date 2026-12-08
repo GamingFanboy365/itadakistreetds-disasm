@@ -1,0 +1,826 @@
+#### 0
+Welcome to the Itadaki Slot!{48}
+
+#### 1
+Want to hear how to play?
+
+#### 2
+Spin the reels. Line up 3 of a{01}
+kind, across or diagonally,{48}
+
+#### 3
+to hit the jackpot!{48}
+
+#### 4
+You'll win great prizes{01}
+or gold!{48}
+
+#### 5
+1 Slime on the left reel{01}
+pays 10G.{48}
+
+#### 6
+2 Slimes in a row{01}
+pay 30G.{48}
+
+#### 7
+3 Slimes in a row{01}
+pay 100G.{48}
+
+#### 8
+Line up stock marks to get{01}
+5 shares of the top stock!{48}
+
+#### 9
+Line up 3 Anywhere Cards{01}
+to get an Anywhere Card!{48}
+
+#### 10
+Line up 3{01}
+Chimaera Wing marks{48}
+
+#### 11
+to warp to any square{01}
+you like!{48}
+
+#### 12
+And if you line up{01}
+lucky sevens...{48}
+
+#### 13
+you win a prize{01}
+of 500G!{48}
+
+#### 14
+What's more,{01}
+the gold and stock you win{48}
+
+#### 15
+are multiplied{01}
+by your level!{48}
+
+#### 16
+Let's begin!{01}
+Press A to start!
+
+#### 17
+Press A to stop!
+
+#### 18
+Too bad! No win.{01}
+Come play again.{48}
+
+#### 19
+1 Slime came up.{01}
+You win {25}G!{48}
+
+#### 20
+2 Slimes came up.{01}
+You win {25}G!{48}
+
+#### 21
+3 Slimes came up.{01}
+You win {25}G!{48}
+
+#### 22
+The stock marks lined up.{48}
+
+#### 23
+You get {0F}{01}
+stock: {26} shares!{48}
+
+#### 24
+The Anywhere Card marks{01}
+lined up.{48}
+
+#### 25
+You get{01}
+1 Anywhere Card!{48}
+
+#### 26
+The Chimaera Wing marks{01}
+lined up.{48}
+
+#### 27
+You can warp to{01}
+any square you like!{48}
+
+#### 28
+Wow! The lucky sevens{01}
+lined up!!{48}
+
+#### 29
+You win a prize{01}
+of {25}G!{48}
+
+#### 30
+1 Goomba on the left reel{01}
+pays 10G.{48}
+
+#### 31
+2 Goombas in a row{01}
+pay 30G.{48}
+
+#### 32
+3 Goombas in a row{01}
+pay 100G.{48}
+
+#### 33
+Line up{01}
+3 Warp Pipe marks{48}
+
+#### 34
+1 Goomba came up.{01}
+You win {25}G!{48}
+
+#### 35
+2 Goombas came up.{01}
+You win {25}G!{48}
+
+#### 36
+3 Goombas came up.{01}
+You win {25}G!{48}
+
+#### 37
+The Warp Pipe marks{01}
+lined up.{48}
+
+#### 38
+Welcome to the Pipe Ladder!{48}
+
+#### 39
+It's easy to play!{48}
+
+#### 40
+Pick 1 of the 3 pipes{01}
+and jump right in!{48}
+
+#### 41
+Go through the ladder of pipes,{01}
+and at the end you'll find...{48}
+
+#### 42
+Coins, an Anywhere Card,{01}
+a Piranha Plant or a ? Block.{48}
+
+#### 43
+Coins pay a prize of{01}
+10G for each coin you got.{48}
+
+#### 44
+What's more,{01}
+that prize is{48}
+
+#### 45
+multiplied{01}
+by your level!{48}
+
+#### 46
+An Anywhere Card gets you{01}
+an Anywhere Card. Simple!{48}
+
+#### 47
+A Piranha Plant is a miss.{01}
+You get nothing.{48}
+
+#### 48
+You can't tell what's in a ? Block{01}
+until you hit it.{48}
+
+#### 49
+Besides 1 coin, 10 coins{01}
+and an Anywhere Card...{48}
+
+#### 50
+a Super Mushroom, which raises{01}
+1 shop's value by 20%...{48}
+
+#### 51
+or a Poison Mushroom, which{01}
+closes your shops for a turn.{48}
+
+#### 52
+Too bad! No win.{01}
+Come play again.{48}
+
+#### 53
+{0C} got{01}
+a Super Mushroom!{48}
+
+#### 54
+You can raise the value{01}
+of 1 shop by 20%!{48}
+
+#### 55
+{0C} got{01}
+1 Anywhere Card!{48}
+
+#### 56
+{0C} took{01}
+a Poison Mushroom!{48}
+
+#### 57
+For 1 turn,{01}
+{0C}'s shops are closed.{48}
+
+#### 58
+{0C} got{01}
+{40} coins!{48}
+
+#### 59
+You win {3F}G!{48}
+
+#### 60
+{0C},{01}
+choose a pipe.
+
+#### 61
+{0C}, who got{01}
+the Super Mushroom...{48}
+
+#### 62
+Choose 1 of your shops{01}
+to raise in value by 20%.{48}
+
+#### 63
+For 1 turn, {0C}, who took{01}
+the Poison Mushroom, has{48}
+
+#### 64
+shops closed.{48}
+
+#### 65
+※"Step right up! The thrilling{01}
+　　Monster Colosseum is right here!{48}
+
+#### 66
+※"Which monster will win?{01}
+　　Guess right and win big!{48}
+
+#### 67
+Here, each of you{01}
+picks a monster.{48}
+
+#### 68
+The monsters you pick fight,{01}
+and if your monster survives...{48}
+
+#### 69
+the player who bet on it wins{01}
+a prize of 10G x its odds.{48}
+
+#### 70
+That's all there is to it.{48}
+
+#### 71
+※"{0C},{01}
+　　pick your monster!
+
+#### 72
+※"{0C}, sorry,{01}
+　　this is all that's left!{48}
+
+#### 73
+※"{41}, is it?{01}
+　　Thanks for your bet!{48}
+
+#### 74
+※"Oh, the match is{01}
+　　about to begin.
+
+#### 75
+※"Oh, the match is{01}
+　　about to begin.{48}
+
+#### 76
+{41} appears!{01}
+
+
+#### 77
+{41} appears!{01}
+{41} appears!
+
+#### 78
+{41} appears!{01}
+{41} appears!{01}
+{41} appears!
+
+#### 79
+{41} appears!{01}
+{41} appears!{01}
+{41} appears!{01}
+{41} appears!
+
+#### 80
+{41} attacks!{01}
+
+
+#### 81
+{41} attacks!{01}
+{41} takes {42} damage!
+
+#### 82
+{41} attacks!{01}
+{41} takes {42} damage!{01}
+{41} is defeated!
+
+#### 83
+{41} attacks!{01}
+A terrific blow!{01}
+
+
+#### 84
+{41} attacks!{01}
+A terrific blow!{01}
+{41} takes {42} damage!
+
+#### 85
+{41} attacks!{01}
+A terrific blow!{01}
+{41} takes {42} damage!{01}
+{41} is defeated!
+
+#### 86
+{41} attacks!{01}
+Miss!{01}
+{41} takes no damage!
+
+#### 87
+{41} casts {43}!
+
+#### 88
+{41} casts {43}!{01}
+{41} takes {42} damage!
+
+#### 89
+{41} casts {43}!{01}
+{41} takes {42} damage!{01}
+{41} is defeated!
+
+#### 90
+{41} casts {43}!{01}
+{41} is unaffected{01}
+by the spell!
+
+#### 91
+{41} casts {43}!{01}
+{41}'s wounds{01}
+are healed!{01}
+
+
+#### 92
+{41} breathes fire!{01}
+
+
+#### 93
+{41} breathes fire!{01}
+{41} takes {42} damage!
+
+#### 94
+{41} breathes fire!{01}
+{41} takes {42} damage!{01}
+{41} is defeated!
+
+#### 95
+{41} breathes a blizzard!{01}
+
+
+#### 96
+{41} breathes a blizzard!{01}
+{41} takes {42} damage!
+
+#### 97
+{41} breathes a blizzard!{01}
+{41} takes {42} damage!{01}
+{41} is defeated!
+
+#### 98
+{41} breathes{01}
+sweet breath!
+
+#### 99
+{41} breathes{01}
+sweet breath!{01}
+{41} falls asleep!{01}
+
+
+#### 100
+{41} breathes{01}
+sweet breath!{01}
+{41} stays awake!
+
+#### 101
+{41} is asleep.{01}
+
+
+#### 102
+{41} wakes up!{01}
+
+
+#### 103
+※"Attention,{01}
+　　everyone in the arena.{48}
+
+#### 104
+※"This match is{01}
+　　called for time.{48}
+
+#### 105
+※"Guests who bet on{01}
+　　a monster still standing...{48}
+
+#### 106
+※"win a prize of 10G x your level.{48}
+
+#### 107
+※"Those who bet on{01}
+　　a monster already beaten...{48}
+
+#### 108
+※"{0C}[14B] and...{48}
+
+#### 109
+※"{0C}, win no prize.{48}
+
+#### 110
+※"We hope to see you{01}
+　　at the next match.{48}
+
+#### 111
+{41} wins the match!{01}
+{0C} gets {3F}G!{48}
+
+#### 112
+※"Nobody guessed right!{48}
+
+#### 113
+What's more,{01}
+that prize is{48}
+
+#### 114
+multiplied{01}
+by your level!{48}
+
+#### 115
+Welcome to the Silver Tarot...{48}
+
+#### 116
+What the tarot cards foretell{01}
+is sure to happen to the one chosen...{48}
+
+#### 117
+Turn over the tarot cards{01}
+lined up on the lower screen.{48}
+
+#### 118
+At the Silver Tarot,{01}
+you draw 2 cards.{48}
+
+#### 119
+First, you draw a card{01}
+that tells WHO.{48}{01}
+
+#### 120
+Next, you draw a card{01}
+that tells WHAT HAPPENS.{48}
+
+#### 121
+Put the WHO and WHAT HAPPENS cards{01}
+together into a SENTENCE, and...{48}
+
+#### 122
+what that SENTENCE says happens.{01}
+The Silver Tarot is never wrong...{48}
+
+#### 123
+The cards for WHO{01}
+are laid out on the lower screen.{48}
+
+#### 124
+Choose 1 of them.{48}
+
+#### 125
+{0C}, choose 1 WHO card{01}
+with the +Control Pad or touch.{48}
+
+#### 126
+The cards for WHAT HAPPENS{01}
+are laid out on the lower screen.{48}
+
+#### 127
+{0C}, choose 1 WHAT HAPPENS{01}
+card with the +Control Pad or touch.{48}
+
+#### 128
+Behold... The cards have{01}
+whispered a prophecy...{48}
+
+#### 129
+The tarot is a mirror of truth...{01}
+If you lose your way, come again...
+
+#### 130
+What is written above will happen...
+
+#### 131
+The Silver Tarot's readings{01}
+always come true...{48}
+
+#### 132
+The Emperor...{01}
+　A ruler hungry for rank and glory.{48}
+
+#### 133
+This...{01}
+must point to the one in the lead.{48}
+
+#### 134
+The Wheel of Fortune...{01}
+　One led here by fate.{48}
+
+#### 135
+This...{01}
+must mean the one who stopped here.{48}
+
+#### 136
+The Hanged Man...{01}
+　One who endures trials, undaunted.{48}
+
+#### 137
+This...{01}
+must point to the one in last place.{48}
+
+#### 138
+The World...{01}
+　You and all those around you.{48}
+
+#### 139
+This...{01}
+must point to everyone playing.{48}
+
+#### 140
+Judgement...{01}
+　One chosen by the gods' judgement.{48}
+
+#### 141
+This...{01}
+will choose one of you at random.{48}
+
+#### 142
+It seems to mean {0C}...{48}
+
+#### 143
+It seems to mean{01}
+{0C} and {0C}...{48}
+
+#### 144
+It seems to mean {0C},{01}
+{0C} and {0C}...{48}
+
+#### 145
+It seems to mean everyone...{48}
+
+#### 146
+The Magician...{01}
+　Wisdom and magic of a dark night.{48}
+
+#### 147
+This... the chosen one's shops{01}
+will charge late-night rates.{48}
+
+#### 148
+The Lovers...{01}
+　Enjoying the fruits born of love.{48}
+
+#### 149
+This...{01}
+the chosen one will get a Heart.{48}
+
+#### 150
+The Chariot...{01}
+　Brave deeds and a path cut open.{48}
+
+#### 151
+This...{01}
+the next roll of the die will be {4D}.{48}
+
+#### 152
+Strength...{01}
+　Power roused by a strong heart.{48}
+
+#### 153
+This... the chosen one's shops{01}
+will have a building boom.{48}
+
+#### 154
+Death... Wh-what is this...{01}
+　The sign of one who brings death!{48}
+
+#### 155
+Heed my words. The chosen one{01}
+should close their shops for 1 turn.{48}
+
+#### 156
+The Star...{01}
+　Stars of luck from the heavens.{48}
+
+#### 157
+This... you will get a{01}
+commission on others' fees.{48}
+
+#### 158
+The Moon...{01}
+　A lost road lit by moonlight.{48}
+
+#### 159
+This...{01}
+the chosen one will be sent far away.{48}
+
+#### 160
+The Sun...{01}
+　The sun's blessings, shining down.{48}
+
+#### 161
+This...{01}
+you will get your level x 10G.{48}
+
+#### 162
+For 1 turn, fees at{01}
+{0C}'s shops go up 30%!{48}
+
+#### 163
+For 1 turn,{01}
+{0C} and {0C}'s...{48}
+
+#### 164
+For 1 turn,{01}
+{0C}, {0C}{01}
+and {0C}'s...{48}
+
+#### 165
+shop fees{01}
+go up 30%!{48}
+
+#### 166
+For 1 turn,{01}
+fees at everyone's shops{01}
+go up 30%!{48}
+
+#### 167
+For 1 turn,{01}
+{0C}'s shops{01}
+are closed.{48}
+
+#### 168
+For 1 turn,{01}
+everyone's shops{01}
+are closed.{48}
+
+#### 169
+For 1 turn,{01}
+{0C} and {0C}'s{01}
+shops are closed.{48}
+
+#### 170
+For 1 turn,{01}
+{0C}, {0C}{01}
+and {0C}'s...{48}
+
+#### 171
+shops are closed.{48}
+
+#### 172
+{0C} earns{01}
+{4C} x 10G{01}
+= {3F}G!{48}
+
+#### 173
+{0C}{01}
+got{01}
+a Heart!{48}
+
+#### 174
+Everyone got{01}
+a Heart!{48}
+
+#### 175
+{0C} and {0C}{01}
+got a Heart!{48}
+
+#### 176
+{0C}, {0C}{01}
+and {0C}{01}
+got a Heart!{48}
+
+#### 177
+For 1 turn,{01}
+{0C}{01}
+moves {4D}!{48}
+
+#### 178
+For 1 turn,{01}
+everyone{01}
+moves {4D}!{48}
+
+#### 179
+For 1 turn,{01}
+{0C} and {0C}{01}
+move {4D}!{48}
+
+#### 180
+For 1 turn,{01}
+{0C}, {0C}{01}
+and {0C} move {4D}!{48}
+
+#### 181
+But none of {0C}'s{01}
+shops are{01}
+Paper Shops!{48}
+
+#### 182
+All of{01}
+{0C}'s Paper Shops{01}
+became Straw Shops!{48}
+
+#### 183
+But there are no{01}
+owned Paper Shops!{48}
+
+#### 184
+All owned{01}
+Paper Shops{01}
+became Straw Shops!{48}
+
+#### 185
+But none of {0C}{01}
+and {0C}'s shops{01}
+are Paper Shops!{48}
+
+#### 186
+{0C} and {0C}'s...{48}
+
+#### 187
+Paper Shops all{01}
+became Straw Shops!{48}
+
+#### 188
+But none of {0C},{01}
+{0C} and {0C}'s{01}
+shops are Paper Shops!{48}
+
+#### 189
+{0C}, {0C}{01}
+and {0C}'s...{48}
+
+#### 190
+{0C} was sent{01}
+far away!{48}
+
+#### 191
+Everyone was sent{01}
+far away!{48}
+
+#### 192
+{0C} and {0C} were sent{01}
+far away!{48}
+
+#### 193
+{0C}, {0C}{01}
+and {0C} were sent{01}
+far away!{48}
+
+#### 194
+For 1 turn,{01}
+{0C} gets a commission{01}
+on shop fees.{48}
+
+#### 195
+For 1 turn,{01}
+everyone gets a commission{01}
+on shop fees.{48}
+
+#### 196
+For 1 turn,{01}
+{0C} and {0C}...{48}
+
+#### 197
+get a commission{01}
+on shop fees.{48}
+
+#### 198
+For 1 turn,{01}
+{0C}, {0C}{01}
+and {0C}...{48}
+
+#### 199
+get a commission{01}
+on shop fees.{48}
+
+#### 200
+Let us begin...{01}
+Press A to start.
+
+#### 201
+But {0C}{01}
+already has{01}
+a Heart!{48}

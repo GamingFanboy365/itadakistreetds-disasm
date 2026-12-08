@@ -1,0 +1,30 @@
+# Inserted words in overlay 22 (the Silver Tarot; english/tools/strings.py).
+# <RAM address of the Japanese string> <English>
+
+# The parchment that sums up a reading: who it is for (a line at y 8), the
+# faces of those players, then what happens (a line at y 56).  Each line is
+# the text of a 0x34-byte record (from 0x02255BC0: a halfword id, a halfword
+# index, then 24 characters), a vswprintf format (the die's number for %d)
+# that TarotCaption_SetCard copies, at most 24 characters with the
+# terminator, into a 216-pixel text sprite centred on x 128.  The Japanese
+# "who" lines end in 凸凸, which Font_Utf16ToGlyph turns into the font's "…"
+# twice; the English has "...".  The "who" lines are singular ("every
+# player"), so each "what" line can follow any of them.
+@02255BC4/24 Whoever landed here...  # 今回　カジノマスに止まった人凸凸
+@02255BF8/24 A random player...  # 全員の中から　誰か　ひとり　選ばれた人凸凸
+@02255C2C/24 The current leader...  # 現在　トップの人凸凸
+@02255C60/24 Whoever is last...  # 現在　最下位の人凸凸
+@02255C94/24 Every player...  # ゲームをしている　全ての人凸凸
+@02255CC8/24 Gets late-night rates.  # 持っているお店が　深夜料金になるでしょう。
+@02255CFC/24 Gets a Heart.  # ハートマークを　もらえるでしょう。
+@02255D30/24 Rolls a %d next time.  # 次にダイスをふる時　%d　の目が出るでしょう。
+@02255D64/24 Gets a building boom.  # 持っているお店が　建設ラッシュになるでしょう。
+@02255D98/24 Closes their shops.  # 持っているお店が　お休みになります。
+@02255DCC/24 Gets a commission.  # 他人の分け前を　もらえるでしょう。
+@02255E00/24 Is sent far away.  # どこかとおくに　飛ばされるでしょう。
+@02255E34/24 Gets level x 10G.  # レベル×１０￥　もらえるでしょう。
+
+# The word between the faces and the "what" line, は (the Japanese topic
+# particle), a 32-pixel text sprite: English needs none there.
+02256124    # は
+02256128    # は

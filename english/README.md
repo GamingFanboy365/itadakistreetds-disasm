@@ -136,7 +136,9 @@ records, collection, the music titles, the member registration) and
 (the venture cards), `chanceEventMsg` (what each card does), `shopMsg`
 (the Dress-Up Shop), `tutorial` (Jessica's five rule lessons) and
 `WiFiMsg` (Nintendo WFC, the wireless lobby, trades and friend codes;
-#126 and #127, two notes left by the developers, stay as they are). Message
+#126 and #127, two notes left by the developers, stay as they are) and
+`casinoMsg` (the arcade games, with the Silver Tarot's parchment in
+`strings/ov22.txt` and the Monster Colosseum's list in `strings/ov23.txt`). Message
 #76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words
@@ -205,7 +207,7 @@ before using it.
 | `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `strings/` (inserted words, by module and address); `terms.md` (English terms), `limits.cfg` (window widths) |
 | `english/font/` | Latin glyphs as text pixel art: `latin12.txt` (12-pixel message font), `latin10.txt` (10×10 sprite font); `charmap_en.txt` (ASCII spellings for the text inserter) |
 | `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
-| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths), `strptr.s` (long names in short fields, short district names), `panels.s` (the shop panels' district header), `mapselect.s` (two-line names on the map select screen); `patch.inc` (macros) |
+| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths), `strptr.s` (long names in short fields, short district names), `panels.s` (the shop panels' district header), `mapselect.s` (two-line names on the map select screen), `casino.s` (a gap between letters in the arcade window, the Monster Colosseum list's columns); `patch.inc` (macros) |
 | `english/tools/` | patch-only build scripts |
 | `build/english/` | build output: patched ROM, `.bps` (and `.ips` when possible) (git-ignored) |
 

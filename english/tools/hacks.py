@@ -24,7 +24,7 @@ import font10  # noqa: E402
 
 ARM9 = 0x02000000
 RESIDENT_AT = 0x02256FE0
-RESIDENT = ['vwf10_measure.s', 'strptr.s', 'panels.s', 'mapselect.s']
+RESIDENT = ['vwf10_measure.s', 'strptr.s', 'panels.s', 'mapselect.s', 'casino.s']
 SYMBOLS = {'Font_Utf16ToGlyph': 0x02042FC8}
 
 def link():

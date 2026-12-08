@@ -1,0 +1,20 @@
+# Inserted words in overlay 23 (the Monster Colosseum; english/tools/strings.py).
+# <RAM address of the Japanese string> <English>
+
+# The monsters' names in their records (0x64 bytes each from 0x02255E40, the
+# name a 20-byte field at +4), drawn on the pick list (ColosseumMonster_
+# SetNameAndOdds, a 96-pixel text sprite). The messages take the names from
+# the ARM9 table instead (strings/arm9.txt), in full; the two names wider
+# than the sprite are shortened here only.
+@02255E44 Killerpillar  # キャタピラー
+@02255EA8 Cumaulus  # ギズモ
+@02255F0C Funghoul  # おばけきのこ
+@02255F70 Restless armour  # さまようよろい
+@02255FD4 Golem  # ゴーレム
+@02256038 Liq. metal slime  # はぐれメタル (Liquid metal slime, too wide)
+@0225609C Chimaera  # キメラ
+@02256100 Skeleton soldier  # しりょうのきし
+@02256164 Orochi  # やまたのおろち
+@022561C8 Inf. serpent  # サラマンダー (Infernal serpent, too wide)
+@0225622C Green dragon  # ドラゴン
+@02256290 Dragon zombie  # ドラゴンゾンビ

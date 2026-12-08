@@ -52,7 +52,10 @@ import msgtool, font12, font10, strings, boardnames as boards  # noqa: E402
 
 # px assumed for text that a control code inserts
 PLACEHOLDER = {0x0C: 64, 0x0D: 64, 0x44: 64, 0x0F: 64, 0x10: 72, 0x2D: 72, 0x24: 72,
-               0x36: 96, 0x39: 96, 0x0B: 96, 0x41: 72, 0x43: 72, 0x45: 72, 0x47: 72}
+               0x36: 96, 0x39: 96, 0x0B: 96, 0x41: 72, 0x43: 72, 0x45: 72, 0x47: 72,
+               # Monster Colosseum damage: the monsters' attack values (the records at
+               # ov23 0x02255E40, +0x18) are at most 72, so 4 digits is ample
+               0x42: 28}
 # a district name reaches a swprintf("%ls") into a 17-character buffer
 # (EtcKabukaPanel_UpdateTexts)
 MAX_DISTRICT = 16
@@ -124,7 +127,7 @@ def placeholders(extract, bd, text_dir, inv, gw):
     for mod in [*bd, 'arm9']:
         p = os.path.join(text_dir, 'strings', mod + '.txt')
         if os.path.exists(p):
-            for addr, text, _, _ in strings.load(p): tr[(mod, addr)] = text.partition('|')[0]
+            for addr, text, *_ in strings.load(p): tr[(mod, addr)] = text.partition('|')[0]
     def name(mod, d, base, addr):
         return tr.get((mod, addr)) or boards.u16z(d, addr - base)
     width = lambda t: line_width(t, inv, gw, set())
@@ -179,7 +182,7 @@ def main():
         if rel.startswith('strings' + os.sep):
             rel = rel.replace(os.sep, '/')
             mod = rel.split('/')[1]
-            for addr, text, n, kind in strings.load(path):
+            for addr, text, n, kind, _ in strings.load(path):
                 field = kind == '@'
                 full, _, short = text.partition('|')
                 k = boards.kind(bd, mod, addr)

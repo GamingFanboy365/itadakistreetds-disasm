@@ -8,6 +8,7 @@ the code modules, found through pointers.  english/text/strings/<module>.txt
 
     <address> <text>
     @<address> <text>      (a field of a structure, see below)
+    @<address>/<size> <text>  (a field of a known size)
     *<address> <text>      (one pointer word, see below)
 
 <address> is the RAM address of the Japanese string (8 hex digits).  The text
@@ -45,6 +46,12 @@ characters, U+E000 full-low full-high short-low short-high 0), and the hooks
 of english/hacks/strptr.s on the tables' text calls draw the short one.
 Pointers are never followed for a field: the board data's pointer to its
 district table holds the same address as the first district's name.
+
+A field whose size is known from the code that reads it is written
+"@<address>/<size>", <size> in characters with the terminator: the text is
+written in place, however long the Japanese, and the rest of the field
+zeroed.  The field must hold one string and zeros (the tarot parchment's
+lines in ov22: 24 characters each, copied by TarotCaption_SetCard).
 
 A pointer word that should name new text, without touching the string it
 names now or any other pointer to that string, is written "*<address>
@@ -97,7 +104,8 @@ def pointers(d, base, addr):
     return [i for i in range(0, len(d) - 3, 4) if struct.unpack_from('<I', d, i)[0] == addr]
 
 def load(path):
-    """[(address, text, line, kind)]: kind is '@' (a field), '*' (a pointer word) or ''"""
+    """[(address, text, line, kind, size)]: kind is '@' (a field), '*' (a pointer word) or '';
+    size is a field's size in characters ("@<address>/<size>"), else None"""
     out = []
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.rstrip('\n')
@@ -105,7 +113,9 @@ def load(path):
         a, _, t = line.partition(' ')
         t = re.split(r'\s{2,}#', t)[0].rstrip()      # "<text>   # <note>"
         kind = a[0] if a[:1] in ('@', '*') else ''
-        try: out.append((int(a[len(kind):], 16), t, n, kind))
+        a, _, size = a[len(kind):].partition('/')
+        if size and kind != '@': sys.exit('%s:%d: only a field (@) has a size' % (path, n))
+        try: out.append((int(a, 16), t, n, kind, int(size) if size else None))
         except ValueError: sys.exit('%s:%d: no address' % (path, n))
     return out
 
@@ -151,7 +161,7 @@ def apply(a):
         mod = fn[:-4]
         if mod not in mods: sys.exit('%s: no module %s' % (fn, mod))
         base = mods[mod][0]; d = data[mod]
-        for addr, text, n, kind in load(os.path.join(tdir, fn)):
+        for addr, text, n, kind, size in load(os.path.join(tdir, fn)):
             where = '%s:%d' % (fn, n)
             off = addr - base
             field = kind == '@'
@@ -165,6 +175,18 @@ def apply(a):
                 except ValueError as e: sys.exit('%s: %s' % (where, e))
                 if new not in shared: shared[new] = put(new)
                 struct.pack_into('<I', d, off, shared[new]); slots += 1
+                continue
+            if size:
+                # a field of a known size: written in place, the rest of it zeroed
+                if not (0 <= off <= len(d) - 2 * size): sys.exit('%s: %08X is not in %s' % (where, addr, mod))
+                old = read_u16z(d, off) + 2
+                if old > 2 * size or any(d[off+old:off+2*size]):
+                    sys.exit('%s: the %d characters at %08X are not one string and zeros' % (where, size, addr))
+                try: new = encode(text)
+                except ValueError as e: sys.exit('%s: %s' % (where, e))
+                if len(new) > 2 * size:
+                    sys.exit('%s: %d characters > %d (with the terminator)' % (where, len(new) // 2, size))
+                d[off:off+2*size] = new + bytes(2 * size - len(new)); inplace += 1
                 continue
             if not (0 <= off < len(d)) or (off and d[off-2:off] != b'\0\0'):
                 sys.exit('%s: %08X is not the start of a string in %s' % (where, addr, mod))

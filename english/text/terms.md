@@ -83,8 +83,8 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 総資産表 | net worth table |
 | 株持ち増資 | stock-up investing (a lesson's name for a trick; no Fortune Street name) |
 | あいのり | piggybacking (likewise) |
-| いただきスロット | Fortune Slots (the arcade's slot machine; no official English name) |
-| あみだドカン | Pipe Ladder (a ladder lottery of warp pipes; likewise) |
+| いただきスロット | Itadaki Slot (the name its own logo spells in Latin letters) |
+| あみだドカン | Pipe Ladder (a ladder lottery of warp pipes; no official English name) |
 | モンスターコロシアム | Monster Colosseum (the game's own katakana name) |
 | 銀のタロット | Silver Tarot |
 | ハートマーク | a Heart (the suit) |
@@ -116,6 +116,13 @@ Super Mushroom (スーパーキノコ), Poison Mushroom (どくキノコ). The t
 take their usual English names (The Emperor, The Wheel of Fortune, The Hanged
 Man, The World, Judgement, The Magician, The Lovers, The Chariot, Strength,
 Death, The Star, The Moon, The Sun).
+
+Monster Colosseum monsters and spells (the official English Dragon Quest
+names): Killerpillar (キャタピラー), Restless armour (さまようよろい), Funghoul
+(おばけきのこ), Cumaulus (ギズモ), Chimaera (キメラ), Golem (ゴーレム), Skeleton
+soldier (しりょうのきし), Liquid metal slime (はぐれメタル), Green dragon
+(ドラゴン), Infernal serpent (サラマンダー), Orochi (やまたのおろち), Dragon
+zombie (ドラゴンゾンビ); Frizz (メラ), Sizz (ギラ), Heal (ホイミ).
 
 Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
 Robbin' Hood Ruins, Alefgard; Yoshi's Island, Mario Circuit, Peach's Castle,
