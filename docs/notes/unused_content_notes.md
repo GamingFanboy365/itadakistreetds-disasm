@@ -1,10 +1,13 @@
 # Notes for a future "unused content" page
 
 Working notes only: these are **candidates**, not confirmed unused content.
+Items checked so far are written up in `docs/unused_content.md`: files.narc,
+msgBranchData*.bin, the demo/message script files, the `/script/NN.bin` path,
+the unused control codes, and the dice, two-kana and second 作 glyphs.
 Each one needs checking (code references, other files, in-game testing) before
 it goes into a proper `docs/unused_content.md`.
 
-"Unused in text" below means: never appears in any of the 39 `.itms` message
+"Unused in text" below means: never appears in any of the 38 `.itms` message
 files. The code or other data files may still use it.
 
 ## Font (ARM9 `0x020C4180`, codes 0x80–0x366)
@@ -39,9 +42,8 @@ files. The code or other data files may still use it.
 
 ## Message control codes
 
-* Codes with handlers but **zero uses** in the shipped text: 0x07–0x0A,
-  0x0B (insert string at 0x021BBC94), 0x0E (insert constant string at
-  0x020BD818), 0x2A, 0x3E. What would they have printed?
+* Done (docs/unused_content.md). Counting now skips the parameter word after
+  0x3A-0x3D, which changed the totals: 0x02-0x0A have no uses at all.
 
 ## Messages
 

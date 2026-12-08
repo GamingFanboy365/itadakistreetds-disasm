@@ -484,7 +484,7 @@
 260 水
 261 板
 262 製
-263 作    # 12px glyph; duplicate of 1C3, follows 製 (製作)
+263 作    # 12px glyph; duplicate of 1C3; code follows 製 (0x262); used by no message (see docs/unused_content.md)
 264 泉
 265 杖
 266 爪

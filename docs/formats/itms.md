@@ -31,15 +31,18 @@ index selects a path from the pointer table at `0x020B85E8`.
   `Font_Utf16ToGlyph`. ASCII letters, digits, space, `+` and `-` are
   supported there, so Latin player names already work.
 
+Counts are over all 38 `.itms` files, skipping the parameter word that
+follows codes 3A–3D (`Msg_ExpandControlCodes` reads it as data, not as a code).
+
 | Code | Uses in data | Meaning |
 |---|---:|---|
 | 00 | – | end of string |
-| 01 | 13244 | new line |
-| 02–0A, 4B | 5939 | no-op during expansion (dropped); purpose TODO |
-| 0B | 0 | insert string at `0x021BBC94` |
+| 01 | 10913 | new line |
+| 02–0A, 4B | 0 (4B: 1, in G1) | `MsgCC_Nop`: dropped during expansion |
+| 0B | 0 | insert string at `0x021BBC94` (same as 39, which is used 12 times) |
 | 0C | 96 | insert name of player *arg* |
 | 0D | 2004 | insert current player's name |
-| 0E | 0 | insert constant string at `0x020BD818` |
+| 0E | 0 | insert the constant UTF-16 string at `0x020BD818` (`ＨＯＮＯ`) |
 | 0F | 26 | insert district name *arg* |
 | 10 | 8 | insert square/shop name *arg* |
 | 24 | 9 | insert string `0x020B69D0[arg]` |
@@ -48,6 +51,8 @@ index selects a path from the pointer table at `0x020B85E8`.
 | 41 | 55 | insert string `0x020B8180[arg]` |
 | 44 | 150 | insert a character's name |
 | 48 | 451 | page break: wait for a button press |
+| 2E, 35 | 1 each | insert the constant strings `ＵＲＩ` (`0x020BD822`) and `ＡＵＣＭＡＸ` (`0x020BD82A`) |
+| 2A, 3E | 0 | 2A: next argument as a number; 3E: no-op (unlike 3A–3D it takes no parameter) |
 | others ≤ 0x50 | few | insert numbers / names; see the handlers in `asm/arm9` |
 
 How the character-talk slots are grouped and chosen is in [talk.md](talk.md).
