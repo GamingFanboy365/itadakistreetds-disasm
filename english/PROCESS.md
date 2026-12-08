@@ -1298,6 +1298,22 @@ How the work is done, in general:
   n, so the words are ones they can spell: Character art : SHIRO AMANO,
   after the screen's "DRAGON QUEST characters :" and its names in capitals.
 
+## The Itadaki Slot's pay table (casino/casino1)
+
+* `casi1_bg_s.icg`, maps `casi1_bg_sd` (Dragon Quest boards) and `_sm`
+  (Mario): the same tiles for the table, palettes that differ only in the
+  background pattern's colours (d-f), so both maps take the same entries.
+* The stock mark 株 (the messages' "stock marks") is redrawn as a rising
+  chart arrow (`art/slot_stock.txt`, 21 x 20), in the mark's own colours:
+  the fill graded 7 (top) to 3 (bottom), the inner outline 1, the outer 2.
+  The small red one before the payout is `art/slot_stock_small.txt` (red a,
+  dark red b, outline 1). The reels' own mark is a sprite, still to do.
+* 株5枚×Lv: 枚 is a counter, so the payout reads 5 × Lv: the row's own
+  5, × and Lv, set closer with `glyph` lines and `%5 × Lv`.
+* 1枚 under it (the Anywhere Card row, which pays one card): the yellow 1
+  stays and 枚 becomes "card", blue as 枚 was. The cells right of x 119 use
+  palette 0, so the box sets `pal=6` (colour 0 is see-through in both).
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
