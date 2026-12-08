@@ -1,0 +1,1333 @@
+#### 0
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Cor! Wot a lovely castle!!{01}
+Bet there's loads o' massive{01}
+treasure stashed in 'ere.
+
+#### 1
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Urgh... so 'ot...{01}
+Even a slim fella like me{01}
+can't 'andle this 'eat!
+
+#### 2
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So the legendary 'ero lived{01}
+'ere, eh? Meself, I'd rather{01}
+meet a legendary thief!
+
+#### 4
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Brrr... Wot's wiv this ship?{01}
+I-I ain't scared or nuffin'!
+
+#### 5
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Whoa! A great big thing{01}
+like that can move!?{01}
+Wicked! Wicked!
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, we're playin' 'ere? Heh,{01}
+a Mystery Dungeon? Leave it{01}
+to me, the Dungeon Master!
+
+#### 7
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! This place is crawlin'{01}
+wiv Slimes! Can I get 'em all{01}
+to join me!?
+
+#### 9
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Islands like this are where{01}
+pirates an' thieves 'ide their{01}
+treasure! Ooh, exciting!
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Blimey, wot a crowd!{01}
+Come to see me in action, eh?
+
+#### 11
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yikes! This dungeon's full o'{01}
+traps! Ow! A fireball!
+
+#### 12
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oi, oi, them Warp Pipes look{01}
+like a Mystery Dungeon door.{01}
+Bet it's packed wiv loot!
+
+#### 13
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooh, that sun looks like{01}
+treasure! Later I'll sneak{01}
+over an'... Never mind.
+
+#### 14
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The ground's dead 'ard 'ere.{01}
+Can't be nice to live on.{01}
+I'll take Pickham, ta.
+
+#### 15
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This castle looks like a toy.{01}
+Got any good treasure 'ere?
+
+#### 16
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh! Take me lightly an'{01}
+you'll be sorry!
+
+#### 17
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I ain't got time fer all this{01}
+thinkin'. Let's just go fer it!
+
+#### 18
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, 'ere we go!{01}
+Let's show 'em wot I've got!
+
+#### 19
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hngh! Hnnngh! Hnngh!{01}
+I'm gettin' meself fired up!
+
+#### 20
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Urgh, me 'ead's in a tangle.{01}
+Wot am I s'posed to do!?
+
+#### 21
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Next is... eh, never mind.{01}
+Just gimme the die, quick!
+
+#### 22
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A real man goes in 'ard an'{01}
+wraps it up sharpish! Right?
+
+#### 23
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Just so ya know, I'm 'uman.{01}
+I ain't a mischievous mole{01}
+or nuffin'.
+
+#### 24
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Raaargh! Tension's goin' up!{01}
+A fight's all about tension!
+
+#### 25
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Huh!? Me turn already!?{01}
+I-I weren't thinkin' about{01}
+Red or nuffin'!
+
+#### 26
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oi, not many shops left!{01}
+I'll leg it over an' buy some!
+
+#### 27
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Blast it!{01}
+I wanted more shops, but{01}
+someone beat me to 'em!
+
+#### 28
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Watch the great thief Yangus{01}
+roll the die! Hup!
+
+#### 29
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oi, die! Quit yer{01}
+moanin' an' get to work!
+
+#### 30
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hmph! Hyah!{01}
+Roll wiv all me might!!
+
+#### 31
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Graaah!{01}
+Why don't nuffin' go right!?
+
+#### 32
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oi, oi, you! Die!{01}
+Yer rollin' duds on purpose!
+
+#### 33
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Blast it!{01}
+Am I last the 'ole time?{01}
+...Ugh, I'm gettin' 'ungry.
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I ain't stayin' in last place!{01}
+I'll turn it round, you'll see!
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nnngh...{01}
+'Ow come I'm in last!?
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha ha!{01}
+Leave it to the great Yangus{01}
+an' this is wot ya get!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Look at that! I'm on top!{01}
+Heh, an' it were a doddle!
+
+#### 38
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh, just watch!{01}
+I'll be on top next go!
+
+#### 39
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Swagger while ya can!{01}
+I'll catch ya up in no time!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yes! Promotion next time!{01}
+Make it a fat salary, eh!
+
+#### 41
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}That's the bank, is it?{01}
+I'm runnin' fer it!
+
+#### 42
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, got all me suits!{01}
+Wot, no salary straight off?{01}
+Bah!
+
+#### 43
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So I just pick up four o'{01}
+these suits? Pfft, easy!
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, two suits down! Can't I{01}
+'ave 'alf me salary, then?
+
+#### 45
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}One more suit to go!{01}
+Where's the last one 'idin'!?
+
+#### 46
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wot's that switch for?{01}
+N-not that I'm scared!
+
+#### 47
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yikes, 'ardly any shops left!{01}
+'Old on! I'm comin' to buy!
+
+#### 48
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}No more shops?{01}
+But this is all I've got!
+
+#### 49
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Why sweat fer a salary when{01}
+I could just nick it...{01}
+Nuffin'! Never mind!
+
+#### 50
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yikes! That shop's 'uge!{01}
+Tiptoe, tiptoe...
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh... ugh...{01}
+I don't wanna go bankrupt!
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Blast it, carry on like this an'{01}
+Red'll laugh at me again...
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Blast! Why'm I bankrupt!?{01}
+I can still keep goin'!
+
+#### 54
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yaaawn... Huh!?{01}
+Oi, you lot! Don't come round{01}
+when a bloke's restin'!
+
+#### 55
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Zzz... so sleepy...{01}
+Huh! Wot was I doin' again?
+
+#### 56
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Stocks make ya rich, right?{01}
+Right, I'll 'ave a go!
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I fancy some stock now!{01}
+...Not the soup kind? I KNOW!
+
+#### 58
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Investin' gets ya more dosh?{01}
+Then maybe I'll 'ave a go.
+
+#### 59
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I wanna make me shop bigger,{01}
+but the die won't listen!
+
+#### 60
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So grabbin' a shop by force is{01}
+called a buy out, eh?{01}
+Right, I'm doin' it!
+
+#### 61
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yikes...{01}
+That's a bit sad, that.
+
+#### 62
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oi, wot was that just now!?{01}
+Blimey, wot a killin'!
+
+#### 63
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! When did I end up{01}
+in last place!?
+
+#### 64
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Uh-oh! Am I last?
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, when I get serious, top{01}
+spot's a piece o' cake!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Nyah nyah nyah!{01}
+I'll leave ya all be'ind an' win!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh!{01}
+The great thief Yangus{01}
+'as got this in the bag!
+
+#### 74
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wha- Yikes! Carry on like this{01}
+an' that busty lass is gonna{01}
+win, ain't she!?
+
+#### 75
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nnngah!{01}
+Gotta stop that smarmy{01}
+pretty boy, or we're done!
+
+#### 90
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ugh, me 'ead's spinnin'.{01}
+Used me brain too much...
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I could do wiv a bit o' pocket{01}
+money. I'll sell these stocks!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Right! Bought it!{01}
+No askin' fer it back later!
+
+#### 118
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hmm...{01}
+Right, decided! Don't want it!
+
+#### 119
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Somethin's fishy 'ere.{01}
+I'll pass, ta.
+
+#### 145
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right! Sold!{01}
+Don't go wreckin' me shop!
+
+#### 146
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oi, don't mug me off!{01}
+This shop's worth more'n that.
+
+#### 147
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This is me precious shop.{01}
+So I don't want yer dosh.
+
+#### 148
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oi, oi!{01}
+Let's swap shops!
+
+#### 155
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oi, you, bombshell!{01}
+Let's swap shops!
+
+#### 156
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oi, pretty boy!{01}
+Let's swap shops!
+
+#### 171
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{44}, that's a nice shop!{01}
+Swap it fer one o' mine!
+
+#### 172
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oi, {44}! Nice shop ya got!{01}
+Swap it fer one o' mine!
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yes! It's a swap!{01}
+Look after me shop! I'll look{01}
+after this one!
+
+#### 174
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Nah, I'm alright. Tell me if{01}
+ya got a better deal later!
+
+#### 175
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Roll up, roll up!{01}
+Pay top dosh fer me shop!
+
+#### 176
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I don't wanna sell, but I need{01}
+the dosh... Fine, take it!
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Can't stand folk just walkin'{01}
+past. I'll build a checkpoint{01}
+an' charge 'em a toll!
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Nah, I'll 'ave a circus!{01}
+'Cos, 'cos, they do proper{01}
+amazin' stunts, right!?
+
+#### 179
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Right, let's fly!{01}
+Off to the skies! Woo-hoo!
+
+#### 180
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}When in doubt, try{01}
+prayin' to the gods. Mumble...
+
+#### 181
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Don't you go sayin' I'm too{01}
+young fer a bar!{01}
+I'm a thief, I am!
+
+#### 182
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Can't buy any shops at all.{01}
+Time to nick some... I mean,{01}
+get an estate agency!
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now fer the secret move{01}
+old Torneko taught me...{01}
+A Wood Shop!
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Pfft, wot a measly little shop!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha! That all ya got?
+
+#### 192
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}She's a flashy lass, but{01}
+'er shop's dead shabby!{01}
+Ow! Don't 'it me!!
+
+#### 193
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Pfft, all them airs an' graces,{01}
+an' yer shop's dead shabby!
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha, {44}'s shop is tiny!{01}
+Better work 'ard to grow it!
+
+#### 209
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Huh, {44}, that's all?{01}
+Easy peasy!
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Yikes, wot a pricey shop!{01}
+G-gimme me dosh back!
+
+#### 211
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Waaargh!{01}
+Give me back me earnin's!
+
+#### 218
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wha-! You're good, lass!{01}
+Wot a bombshell, eh!!
+
+#### 219
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oof!{01}
+Ya look all soft, but ya{01}
+got me good, pretty boy!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Yikes! This is {44}'s shop!?{01}
+Wot's yer game? Blast it!
+
+#### 235
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Argh! {44}, you got me!{01}
+I'll be back to win it back!!
+
+#### 236
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Blast it!!{01}
+I ain't never forgivin' ya!
+
+#### 237
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nnngh...{01}
+You'll pay fer this!!
+
+#### 244
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nnngah!{01}
+Wot's yer game,{01}
+ya busty menace!!
+
+#### 245
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr...{01}
+Ya flash git! You'll pay!
+
+#### 260
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{44}!! I ain't never{01}
+gonna forget this!!
+
+#### 261
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ugh... {44}, I'll get ya!{01}
+I'm scary when I'm angry, I am!
+
+#### 262
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, it's shut.{01}
+I'm gettin' sleepy too... zzz.
+
+#### 263
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Forget 'alf price, make the{01}
+'ole lot free, eh?{01}
+Don't be so stingy.
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}An invite today, eh!{01}
+Me name as a thief's goin' up!!
+
+#### 265
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hm? Ain't that a bit pricey?{01}
+I spotted it, so give it back!
+
+#### 266
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, flat rate!{01}
+Huh? Fer a shabby shop?
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}100G, eh? Bit iffy, but{01}
+it's cheaper, so fair enough!
+
+#### 268
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Yikes! I've landed on the{01}
+leader's shop! 'Ow could I!
+
+#### 269
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The shop o' the one in last.{01}
+Feel sorry fer 'em, so{01}
+I'll just pay up.
+
+#### 270
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Right, straight to the bank{01}
+to win! Wait, I'm skint! 'Ow!?
+
+#### 271
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Dunno 'ow it works, but stocks{01}
+'elp when ya invest, right?
+
+#### 272
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This shop's mine, it is!{01}
+Nobody's takin' it!
+
+#### 273
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Eh, whatever.{01}
+Investin' can wait!
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, it ranked up! Keep this{01}
+up an' I'll make it massive!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha ha! Wot a killin'!!{01}
+See the power o' the great{01}
+thief Yangus? Heh heh!
+
+#### 276
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Huh, more dosh?{01}
+Oh, it's stocks! Wicked!
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yes! A Gold Shop!{01}
+All shiny! Looks dead smart!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yes! A Grand Cross!{01}
+From now on, this 'ere's{01}
+me secret 'ideout!!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yes! Now I'm leggin' it{01}
+straight to the bank!{01}
+Outta me way!
+
+#### 280
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yes, me first shop! It's tiny{01}
+now, but I'll make it big!
+
+#### 281
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, from this shop on{01}
+starts the rise o' the{01}
+great thief Yangus!
+
+#### 282
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Bought it! A shop!{01}
+I'm gonna get loads more!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Two shops ain't nuffin' yet.{01}
+I'll buy up 'eaps of 'em!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now I've got two, I gotta{01}
+make this district mine!
+
+#### 285
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, fer someone like me,{01}
+two shops is a doddle!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yes, number three!{01}
+Dominatin' it would feel great!
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, three shops. This{01}
+district's as good as mine!
+
+#### 288
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's three now!{01}
+Heh, 'ow about that!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha ha!{01}
+This is Yangus's patch!{01}
+Wanna pass? Cough up!
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, like I'm gonna let ya{01}
+dominate that easy!
+
+#### 291
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yikes, I ain't got the dosh to{01}
+buy it! 'Ole in me pocket!?
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, remember this. Wot{01}
+ya want, ya take by force!{01}
+That's wot a thief does!
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You've got loads o' shops,{01}
+so I'll be 'avin' one!
+
+#### 294
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hyah! Buy out!{01}
+Now I'm a proper thief!
+
+#### 295
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, chargin' a toll suits{01}
+me, bein' a thief an' all!
+
+#### 296
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa-ho-ho!{01}
+Circuses are a right laugh!
+
+#### 297
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Once, a night emperor carried{01}
+me off an' I flew through the{01}
+sky! Wicked, eh?
+
+#### 298
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll just pray to the gods!{01}
+Please, please, please...
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Too early fer a bar? I'm a{01}
+bad lad, so I'm buildin' it!{01}
+Heh heh, puff-puff!
+
+#### 300
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A shop that buys shops?{01}
+Wicked! I'll 'ave one o' them!
+
+#### 301
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I've got the dosh right now.{01}
+Let's make it a Wood Shop!
+
+#### 302
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Nnngh...{01}
+This plot's mine, so 'ands{01}
+off! I'll be back to buy it!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! Salary!{01}
+I'll blow the lot in style!
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh, I can 'ave a rest?{01}
+Don't mind if I do... zzz.
+
+#### 305
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Wha-! A day off!?{01}
+A customer's right there!
+
+#### 306
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I bet a bank's got some{01}
+amazin' treasure. One day{01}
+I'll come an' nick it!
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, earnin' wivout liftin' a{01}
+finger! Like bein' a thief boss!
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Work 'ard fer the great thief{01}
+Yangus, me lackeys!
+
+#### 309
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yangus Gang, assemble!{01}
+...Only kiddin', heh heh.
+
+#### 310
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whoa! A massive monster!{01}
+Wanna join me!?
+
+#### 311
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Wot's all this!?{01}
+Where've I ended up!?
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Which way do I go?{01}
+Right, I'll just follow me gut!
+
+#### 313
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Huh? Whoa!{01}
+Blimey, I really did warp!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wha-, I really get a salary!?{01}
+Ha! Get in! Heh heh!!
+
+#### 315
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oi! I ain't tired!{01}
+I can keep goin'! Blast it!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh.{01}
+Top thieves 'ave top luck!
+
+#### 317
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wot's this? Oh, it's fer a suit.{01}
+I-I never fergot or nuffin'!
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha!{01}
+I'm the boss, so o' course!
+
+#### 319
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Huh, that's all?{01}
+Gimme more!
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh! Gumdrops, come to give me{01}
+treasure? Good lad!
+
+#### 321
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oi, Healie!{01}
+Gimme a suit too!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oi, oi, you weird monster!{01}
+Shut me shop fer the day an'{01}
+you'll be sorry!
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha, 'ow's that!{01}
+Bought it wivout even goin'!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wicked! Me shop got bigger!{01}
+This card's a winner!!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh... me tension's droppin'.{01}
+Blast, wot's wiv this card!?
+
+#### 326
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh, I'll just skip payin' this!{01}
+...Can't, can I? Boo.
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Aw, just stocks? Ah well!{01}
+I'll take wot I'm given!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yes! I've wanted this{01}
+place ever so much!
+
+#### 329
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Dunno 'ow it works, but{01}
+I reckon these stocks'll pay.
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh, ain't I amazin'!!{01}
+Now Pickham's the town o'{01}
+the great thief Yangus!
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, so this is Pickham!{01}
+The shops 'ere are mine!
+
+#### 332
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Don't need stocks no more.{01}
+I'll sell 'em, no fuss.
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Sniff, I ain't!{01}
+I ain't cryin'!{01}
+...Sniff. Snrrk.
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I-I only went easy on ya{01}
+today, as a special treat!
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So yer {0D}, mate?{01}
+I'm Yangus!{01}
+The great thief o' Pickham!
+
+#### 336
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}So yer {0D}, eh?{01}
+Oh, I'm Yangus!{01}
+The great thief Yangus!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, {0D}!{01}
+Beat me, an' ya can be{01}
+me lackey!
+
+#### 338
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I-I ain't goin' easy on{01}
+{0D} just 'cos yer{01}
+a girl!
+
+#### 339
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha, look at ya!{01}
+{0D}, 'ow uncool!
+
+#### 340
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, I'm so strong, I've{01}
+put {0D} in last!
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr... oi, {0D}!{01}
+Don't think ya've won yet!!
+
+#### 342
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Blast, I'll catch ya up,{01}
+{0D}, no matter wot!{01}
+You watch!
+
+#### 343
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh? After me, {0D}?{01}
+I ain't givin' up the top!
+
+#### 344
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, top spot ain't{01}
+yours! Catch me if ya can!
+
+#### 345
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oi, oi, no way!{01}
+{0D}, ya ain't that{01}
+weak, are ya!?
+
+#### 346
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Er, um, don't cry,{01}
+{0D}! Ugh, that's why{01}
+girls scare me...
+
+#### 347
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Uh-oh, uh-oh!{01}
+{0D}'s gonna nab{01}
+the win!
+
+#### 348
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}, yer way too{01}
+strong fer a girl! Just{01}
+like Red... Never mind.
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Mine now!{01}
+Heh, see wot I can do?
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh heh, ta very much!{01}
+Lucky ya came to me shop!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Whoa! Wicked!!{01}
+{0D}, yer such an{01}
+easy mark!
+
+#### 354
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ha ha ha! Wot a killin'!{01}
+'Ow d'ya like that!
+
+#### 355
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yikes, {0D}, scary{01}
+face! Whoa! D-don't 'it me!
+
+#### 356
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wah... it was you,{01}
+{0D}? P-please{01}
+don't get mad!!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oi! I'm on me day off!{01}
+Robbin' an empty 'ouse is a{01}
+thief's job!
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Argh, who said it was 'alf{01}
+price!? Pay up proper!
+
+#### 361
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Blast, lettin' folk through{01}
+free? A disgrace fer a thief!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh!{01}
+It's me Big Thank-You Price{01}
+Hike Festival!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha, 100G's nuffin'{01}
+to {0D}, right?
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}That shop's way more'n 100G!{01}
+{0D}, ya cheapskate!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha, 'ow uncool!{01}
+{0D}, ya still got{01}
+a lot to learn!
+
+#### 370
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}So {0D}'s win is off{01}
+fer now, then? Phew...
+
+#### 371
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Beefin' up yer defences won't{01}
+'elp! I'll come an' nick it!
+
+#### 373
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Whoa! Wot's all that!{01}
+Only {0D} is{01}
+makin' a killin'!
+
+#### 375
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Eek! {0D}'s shop is{01}
+gettin' bigger, ain't it!?{01}
+Look away, look away...
+
+#### 377
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oi, {0D}!{01}
+That shop's way too big!{01}
+I ain't ever goin' there!!
+
+#### 379
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Yikes, {0D}, when{01}
+did that 'appen!?{01}
+I won't let ya win!
+
+#### 381
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wicked! Lucky you,{01}
+{0D}!
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That bit's turnin' into{01}
+{0D}'s patch.
+
+#### 385
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Yikes! Before I knew it,{01}
+all them shops are{01}
+{0D}'s!
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oi! I was gonna buy that!!{01}
+Blast, {0D}, you'll{01}
+pay!!
+
+#### 388
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Blast it, {0D}!{01}
+Fun gettin' in me way, is it?
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Raaargh! {0D}!!{01}
+I'll get ya back fer this!{01}
+Mark my words!
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oi, {0D}!{01}
+Nickin' me 'ole checkpoint?{01}
+Wot kind o' villain are ya!!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nnngh... now it's been nicked,{01}
+me lovely circus ain't{01}
+no fun no more!
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Waaah! Me balloonport!{01}
+I ain't done flyin' yet!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}!{01}
+Take someone's shrine an'{01}
+the gods'll get angry!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}So I'm still too young fer a{01}
+bar, am I? Blast, it ain't fair!
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oi, {0D}!{01}
+If ya can afford to grab an{01}
+estate agency, buy a shop!
+
+#### 403
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Whoa, wot a load o' dosh!{01}
+But nah, no way! The dosh an'{01}
+the Wood Shop are all mine!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Aaah! Aaah!{01}
+Give me back me patch!!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}!! I'll pay ya back{01}
+fer this a 'undred times over!
+
+#### 409
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Takin' a toll off everyone{01}
+passin'? {0D}'s a{01}
+right bandit!
+
+#### 411
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}A circus? So, {0D},{01}
+can ya do ball-balancin'?{01}
+Wicked!
+
+#### 413
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A balloonport, nice!{01}
+I can't ride it? Stingy!
+
+#### 415
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh, {0D}'s shrine,{01}
+is it? I'll pray too!{01}
+Amen, amen.
+
+#### 417
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whoa! A bar!{01}
+{0D}, I can go{01}
+too, right?
+
+#### 419
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, I'll buy up all the{01}
+shops before {0D}{01}
+can use that agency!
+
+#### 421
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Phew, just a normal shop.{01}
+...Got a bad feelin' about this.
+
+#### 423
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Don't go showin' off just 'cos{01}
+ya got a salary, {0D}.{01}
+I've got me eye on it!
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, now's me chance!
+
+#### 427
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oi, wot's it like inside{01}
+a bank, eh? Not that I wanna{01}
+break in or nuffin'.
+
+#### 429
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}No fair, it's all {0D}!{01}
+Right, I'll land on cheap{01}
+shops!
+
+#### 430
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Blast, only a thief boss{01}
+gets to take other people's{01}
+earnin's!
+
+#### 433
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ya called, so I came!{01}
+Ya gonna feed me till{01}
+I'm stuffed?
+
+#### 435
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Huh, where'd {0D}{01}
+go? Whoa! When'd ya get{01}
+over there!
+
+#### 437
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, this ain't{01}
+enough to get ya in the{01}
+Yangus Gang.
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! Me dosh went way up!!{01}
+{0D}, nice one,{01}
+nice one!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Blimey! Not bad, {0D}!{01}
+I'll make ya me number one{01}
+lackey!!
+
+#### 443
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Blast, wot ya doin',{01}
+{0D}! Now I've lost{01}
+out too!
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, {0D}!{01}
+Come the way me shops are!
+
+#### 447
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Oh, it's {0D}!{01}
+Don't go poppin' up all over!
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Wot, wot!?{01}
+Ya shoulda saved a card{01}
+like that fer me!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh, take it easy!{01}
+I'll do the work in yer place!
+
+#### 453
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Nnngh... a bonus like that?{01}
+I'll nick every last bit of it!
+
+#### 455
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, wot's that{01}
+paper? The Lazy Card...{01}
+no, the Shortcut Card?
+
+#### 457
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Blast, why do I 'ave to pay!?{01}
+{0D}, ya greedy{01}
+guts!!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Argh, buyin' from far away{01}
+ain't right! Blast it all!!
+
+#### 461
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! So yer shop got{01}
+a bit bigger? It don't{01}
+scare me one bit!
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yikes... that's a bit sad.{01}
+Eh, somethin' good'll{01}
+come along!
+
+#### 465
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha! That's karma!{01}
+I'd never draw one like that!
+
+#### 467
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wot's all that stock for?{01}
+Ya ain't makin' soup{01}
+wiv it, are ya?
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oi! Blast it! No fair!{01}
+I wanted that shop too!
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! {0D}, wot ya{01}
+doin'! Eh? Little 'uns fly{01}
+far? Oi, shut it!
+
+#### 473
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh, so {0D}{01}
+thinks I'm the boss.{01}
+Ya can call me "Guv"!
+
+#### 474
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh, countin' on me?{01}
+{0D}, ya got a{01}
+good eye!
+
+#### 475
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}The win's Yangus's, it is!{01}
+I ain't lettin' {0D}{01}
+catch me up now!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, {0D}, yer back!{01}
+Thought ya got scared o'{01}
+me an' ran off, ha ha!
+
+#### 478
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oi, ya took yer time,{01}
+{0D}! Come on,{01}
+let's get goin'!
+
+#### 507
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Waaah! {0D}!!{01}
+So if ya swallow seeds whole,{01}
+a flower grows? It's true!?
+
+#### 523
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oi, oi, {0D}!{01}
+Quit copyin' me 'at!!
+
+#### 524
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Yikes, {0D}, why{01}
+ya wearin' that 'at!?{01}
+Matchin' 'ats? Creepy!
+
+#### 529
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Right, I get it, {0D}!{01}
+A Platypunk Cap, eh? So{01}
+ya wanna join me crew!
+
+#### 593
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Yikes! {0D}, ya like{01}
+clothes like that!?{01}
+Fer a bloke? Creepy!
+
+#### 594
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oi, {0D}, that's a nice{01}
+outfit ya got on, heh heh!
+
+#### 595
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Oh? That's old Morrie's outfit!{01}
+{0D}, are ya into{01}
+monsters too?
+
+#### 651
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Old Morrie's scarf!{01}
+Wicked!{01}
+The way it flaps is amazin'!!
+
+#### 669
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Dressed in Yangus fashion?{01}
+Ya must look up to me, eh?
+
+#### 670
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Oi, oi, {0D}!{01}
+Why ya dressed as me from{01}
+'ead to toe? A wind-up!?
+
+#### 719
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}! Wot's wiv{01}
+dressin' like old Morrie?{01}
+Ya must love monsters!
+
+#### 729
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Ugh... a bloke in a bunny suit!{01}
+I don't wanna get too close{01}
+to {0D}!
+
+#### 730
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, {0D},{01}
+ya get it! Bunnies are{01}
+the best, eh?
+
+#### 731
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Is that the legendary great{01}
+thief Robbin' Hood!? Wicked!{01}
+{0D}, nice outfit!!
+
+#### 743
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oi, {0D}!{01}
+Let's team up an' take down{01}
+that smarmy pretty boy!
+
+#### 744
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}That lass is a proper{01}
+bombshell!!
+
+#### 745
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Right, Smiles! Our tactic's{01}
+"Fight Wisely"! We won't{01}
+lose to {0D}!
+
+#### 794
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I-I ain't goin' easy on{01}
+{0D} just 'cos yer{01}
+a girl!
+
+#### 795
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh, a girl playin' games?{01}
+{0D}'s a right tomboy!
+
+#### 845
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Pfft,{01}
+{0D} ain't so great!{01}
+Heh, it's a doddle!
+
+#### 846
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr...{01}
+I'm winnin', so why do I feel{01}
+like I'm bein' laughed at?
+
+#### 847
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, it's all 'cos me{01}
+an' Smiles 'ave got such{01}
+great teamwork, innit!
+
+#### 896
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wot, Mr. Show-off! Then why{01}
+don't you go land on all{01}
+{0D}'s shops!
+
+#### 897
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't worry! Yer only last{01}
+'cos I'm way too strong!
+
+#### 947
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Wicked!{01}
+{0D} made a killin'{01}
+in one go!!
+
+#### 948
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Ya made me jump!!{01}
+Wot a scary face, lass!
+
+#### 949
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yikes, wot a killin'!{01}
+Smiles, 'ow'd that 'appen!?
+
+#### 998
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Yikes, {0D}, wot{01}
+was that! A killin' in one{01}
+go ain't fair!
+
+#### 1049
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oi, oi, this is bad, mister!{01}
+We gotta team up now!
+
+#### 1050
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Eek, {0D}, run fer it!{01}
+This lass means business!
+
+#### 1051
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Smiles! Let's stop{01}
+{0D}! Our tactic's{01}
+"Let's Merge"!
+
+#### 1100
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}'Ow soft are ya on girls!?{01}
+Mister, are you a creep!?
+
+#### 1151
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh! I'll grab{01}
+{0D}'s salary right{01}
+back at me shops!
+
+#### 1152
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oi, {0D}, don't get{01}
+cocky! I'll nick that{01}
+salary off ya!
+
+#### 1153
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}An' you'll be spendin' that{01}
+salary at Yangus's shops!
+
+#### 1202
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wot ya on about, mister?{01}
+It's just a salary, ain't it?
