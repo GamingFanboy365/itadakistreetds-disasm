@@ -87,7 +87,7 @@ directory that show the text.
 | `Other_scene/free_slot/` | `v64_jun_sub_obj.knce` + `v64_jun_sub_obj.knch` | 数字 · 順番 · 大きい · 小さい · 1番 · 4番 |
 | `Other_scene/lobby/` | `v64_lobby_obj_s0.knce` + `v64_lobby_obj_s0.knch` | グループを作る · 参加してる人 · Wi-Fi接続をする · やめる · はい · いいえ · ワイヤレス対戦 · ダウンロード対戦, and two four-line panels: いただきストリートDSの / DSカードを / もっている人どうしで / 対戦することができます。 and いただきストリートDSの / DSカードをもっていない / 人もいっしょに / 対戦することができます。 |
 | `Other_scene/member_card/` | `v64_kaiin_obj.knce` + `v64_kaiin_obj.knch` | ともだちコード · 対戦成績 · つぎへ · あなたのともだちコード (Latin: COMPLETED!, Now Printing) |
-| `Other_scene/name_input/` | `v64_name_main_obj.knce` + `v64_name_main_obj.knch` | two labels drawn in colours the code never loads; their outlines read 決定 and キャンセル, not confirmed |
+| `Other_scene/name_input/` | `v64_name_main_obj.knce` + `v64_name_main_obj.knch` | 名前入力 · コメント編集 (titles) · 決定 · キャンセル (buttons; seen at name entry with `name_main_obj.icl`) |
 | `Other_scene/park_main/` | `v128_p_obj_u.knce` + `v128_p_obj_u.knch` | the main menu and its sub-menus: メインメニュー · ツアーモード · フリープレイ · きせかえショップ · コレクション · 通信 · ルール説明 · セーブ/終了 and their items (買いにきた, あなたの会員カード, 基本ルール, 前回のつづき, …) · はい · いいえ · 下画面で状況を見られるよ! · 終了する |
 | `Other_scene/park_main/` | `v128_p_obj_u_anm.knce` + `v128_p_obj_u_anm.knch` | the same menu labels, animated |
 | `Other_scene/result_prize/` | `v128_result_award_obj.knce` + `v128_result_award_obj.knch` | いただき王 · 証券王 · 不動産王 · いただき賞 (1–17) |
@@ -155,7 +155,7 @@ board choice (`free_char_select/v128_fr_obj_u`, `v64_fr_obj_u`, `v128_fr_menu_u`
 buttons, standings and prize screen (`result_prize/v128_result_info_memu`,
 `v128_result_sub_obj`, `v128_result_main_obj`, `v128_result_award_obj`), the save screen's member list
 (`save_data/v64_saved_obj`), the record pages (`score/v128_score_obj`, `v128_score_info_memu`)
-first-time setup (`shoki_settei/v64_shoki_obj`) and the dress-up shop (`shop/shop_obj_01`;
+first-time setup (`shoki_settei/v64_shoki_obj`), name entry (`name_input/v64_name_main_obj`) and the dress-up shop (`shop/shop_obj_01`;
 `shop_obj_00` and `shop_obj_00_anm` are never loaded, see `english/PROCESS.md`), tour select
 (`tour_mode/v128_tour_obj_u0`), the tour names (`v128_tour_font`, `v128_tour_font2`), the
 turn-order slot's title (`free_slot/v64_jun_main_obj`), the ending's titles (`ending/v64_ED_rogo_s`,
@@ -218,4 +218,4 @@ No Japanese, listed so they are not checked again. Translating them is optional.
 ## Not graphics, but also Japanese
 
 The ROM banner (`banner.bin`) has the same title in all six language slots:
-`いただきストリートDS` / `SQUARE ENIX`.
+`いただきストリートDS` / `SQUARE ENIX` (now written by `english/tools/banner.py`).

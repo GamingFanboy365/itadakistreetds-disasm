@@ -1222,6 +1222,16 @@ How the work is done, in general:
   cell of those maps names) gets the new pixels too. 40 cells follow, the
   five tabs.
 
+* Its sprites (`v64_name_main_obj`, `english/graphics/labels.cfg`): the
+  catalogue had them as drawn in colours the code never loads; they are
+  shown with `name_main_obj.icl` (found by reading the sub screen's OAM and
+  OBJ VRAM at name entry in an emulator and matching the title's tiles to
+  the `.knch`). The title plate's 名前入力 Enter Name and コメント編集 Edit
+  Comment (16-pixel pieces over a plate the cells share: 64 and 80 px, the
+  member list's colours), the buttons' 決定 OK and キャンセル Cancel (white
+  over the button cells; ル reached a column past its box, so the piece is
+  cleared first) and the dimmed OK of cell 4. Seen in an emulator.
+
 ## The character introduction panel (Other_scene/free_char_select/fr_bg)
 
 * `fr_bg.icg` (`fr_bg_1`, `fr_bg_char` 24 tiles wide, `fr_bg_total`):
