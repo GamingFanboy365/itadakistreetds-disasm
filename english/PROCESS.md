@@ -1162,6 +1162,11 @@ How the work is done, in general:
   uses; ドラクエ, ちゅうだん (ov00) and the lists of DK, ジュゲム, ホイミン,
   ジュエル (copies in many tables of overlays 1 and 2) are named by no code;
   the board scene's Ｇ is the gold sign.
+* The ROM's banner, the DS menu's text: いただきストリートDS / SQUARE ENIX in
+  all six language slots. `tools/banner.py` (a build step after the ROM is
+  packed) writes Fortune Street DS / SQUARE ENIX into each and recomputes
+  the banner's CRC-16 (checked against the original first). The icon is a
+  picture and stays.
 
 ## The member card (Other_scene/member_card/kaiin_bg)
 

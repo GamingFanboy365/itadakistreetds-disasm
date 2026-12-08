@@ -36,6 +36,7 @@ Steps:
      boot (see strings.py), after resident.bin;
   4. ndsbuild.py packs the ROM from the extracted parts with those files
      -> <out>/itadaki_en.nds (files that grew move after the last used byte);
+     banner.py writes the English title into its banner (the DS menu);
   5. mkpatch.py writes <out>/itadaki_en.bps (and .ips when IPS can express it)
      against the matching Japanese ROM.
 
@@ -96,6 +97,7 @@ def main():
     rom = os.path.join(a.out, 'itadaki_en.nds')
     run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out, '--arm9', arm9,
         '--overlay-dir', ovl)
+    run(os.path.join(HERE, 'banner.py'), rom)   # the DS menu's title
     run(os.path.join(HERE, 'mkpatch.py'), a.base, rom, os.path.join(a.out, 'itadaki_en.bps'),
         '--ips', os.path.join(a.out, 'itadaki_en.ips'))
 
