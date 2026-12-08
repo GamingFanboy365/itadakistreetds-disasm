@@ -257,5 +257,53 @@ How the work is done, in general:
   Yoshi): all whole and inside their boxes. Not reached in the emulator: the
   auction, the stock exchange, the stock price panel, the area panel and the
   board rules panel (checked by `textcheck.py` from the code's widths).
-* Not done yet: overlay 1's own lists of board names (board select,
-  records), and the headings drawn as graphics on these screens.
+* Not done yet: the headings drawn as graphics on these screens.
+
+## Board names in the menus
+
+* Where they are: overlay 1 (the menus) has its own copies of the board
+  names, found by searching it for the Japanese names and then reading the
+  code that uses each copy:
+
+  | Table | Read by | How it is drawn | Room |
+  |---|---|---|---|
+  | `0x0223E78C`, two pointers a board | `SceneMapSelect_LoadMainGfx`, `MapSelect_MoveCursor` | two 70 px sprites, 10×10 font, centred | 70 px a line |
+  | `0x0223FD20` | `SceneRuleSettings_LoadMainGfx` | 120 px sprite, 10×10 font, centred | 120 px |
+  | `0x02240AB4` | `Score2_RebuildScreen` (records, rank per map) | 144 px sprite, 12-pixel font, centred, in a box | 140 px (the box is 144 px, x 56-199) |
+  | `0x02242480` | `SceneTourMode_LoadSubGfx`, `Tour_SetupParkView` | 144 px sprite, 12-pixel font, centred, on a plate | 118 px (the plate's inside, x 67-189, 2 px kept clear) |
+  | `0x021E519C`, `0x021E51A8` (literals) | `LobbyGroup_Draw2D` (wireless lobby: the board and its target, Trodain 10000 or Mario Circuit 18000) | 80 px sprite, 10×10 font, centred | 80 px |
+
+  The 12-pixel sprites are measured by `Text_MeasureWidth`, which adds a
+  column between glyphs, so `textcheck.py` checks them as message-window
+  text. ARM9 also has the names in kana at `0x020B7DDC`-`0x020B7F62`
+  (with ＳＭＢ１－１ and ルールせつめい), in records of 0x1C bytes; no code that
+  reads them was found, so they are left as they are.
+* Found in the code: the first name of each table is also the address that
+  the overlay's StaticInit functions use as a structure base (for example
+  `SceneRuleSettings_StaticInit` stores to `[0x0223FBF4 + 0x164]`), and the
+  map select's empty second lines are shared strings, one of them the base of
+  `SceneMapSelect_LoadMainGfx`'s data. Moving a string and changing every
+  word that holds its address would have broken those. So `strings.py` got a
+  third form, `*<address> <text>`, that changes only the named pointer word
+  and puts the text in the boot-loaded block (identical texts share one
+  copy). All 68 words in `text/strings/ov01.txt` use it.
+* The names are those of the board data. The map select splits them into
+  two lines of at most 70 px: Castle / Trodain, Mt. / Magmageddon, Robbin'
+  Hood / Ruins, Yoshi's / Island, Mario / Circuit, Peach's / Castle, Mario /
+  Stadium, Delfino / Plaza, Super Mario / Bros., Bowser's / Castle; Ghost
+  Ship, Colossus, Slimenia and Alefgard stay on one line. The wireless lobby
+  writes トロデーン without 城, so it says Trodain.
+* Found in the emulator: on the map select only "Castle" showed.
+  `MapSelect_DrawMain` draws the second line only when the board's word in a
+  table at `0x022352E0` is nonzero, and draws a lone first line lower down.
+  Five names that are one line in Japanese are two in English, so
+  [`hacks/mapselect.s`](hacks/mapselect.s) sets their words to 1.
+* Tested in an emulator: the map select (Castle / Trodain, Ghost Ship,
+  Mario / Circuit, a locked board's ？？？？), the rule settings header
+  (Castle Trodain), the tour mode plate (Castle Trodain) and the records
+  screen's rank per map (Castle Trodain, Ghost Ship). The widest
+  map-select lines, Robbin' Hood and Magmageddon, were tried in a test build
+  in an unlocked board's place: whole and inside the panel. Not reached in
+  the emulator: the wireless lobby (checked by `textcheck.py`). The widest
+  name, Robbin' Hood Ruins, is 107 px in the 12-pixel font as `textcheck.py`
+  counts it and 99 px in the 10×10 font.

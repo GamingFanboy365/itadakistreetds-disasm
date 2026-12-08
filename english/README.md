@@ -156,6 +156,10 @@ shops.
   also have a short form, `@<address> <full>|<short>`, for the tables with
   the least room (the stock list and exchange, the player's status list, the
   venture cards' area panel).
+* A single pointer word can be given new text with `*<address> <text>`
+  (the word's address): the text goes to the block and only that word
+  changes. Overlay 1's board-name tables use it, because other words that
+  are not string pointers hold the same address as their first names.
 * Give each range a width in `text/limits.cfg` (addresses in hex) and run
   `textcheck.py`. The board overlays' names are checked by kind (board,
   district, short district, shop) against the room each screen has.
@@ -163,12 +167,12 @@ shops.
 Done: square names, buildings, shop grades and the building descriptions
 (panel and build menu), in `strings/arm9.txt`; the board, district and shop
 names of all 15 boards, in `strings/ov04.txt`–`ov18.txt` (see `PROCESS.md`
-for the sources and the room on each screen). Not done yet:
+for the sources and the room on each screen); the board names in overlay
+1's menus (map select, rule settings, records, tour mode, wireless lobby),
+in `strings/ov01.txt`. Not done yet:
 * the Monster Colosseum monsters (`{41}`, `0x020B8180`), spells (`{43}`,
   `0x020B81B0`) and avatar parts (`{45}`, `0x020B81BC`), to be translated
   with the casino, shop and Wi-Fi messages that use them;
-* the board names in overlay 1's menus (board select, records), which have
-  their own copies and layouts;
 * the headings around these names (エリア, 株価, お店 and so on), which are
   graphics (`graphics/catalogue.md`).
 
@@ -186,7 +190,7 @@ before using it.
 | `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `strings/` (inserted words, by module and address); `terms.md` (English terms), `limits.cfg` (window widths) |
 | `english/font/` | Latin glyphs as text pixel art: `latin12.txt` (12-pixel message font), `latin10.txt` (10×10 sprite font); `charmap_en.txt` (ASCII spellings for the text inserter) |
 | `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
-| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths), `strptr.s` (long names in short fields, short district names), `panels.s` (the shop panels' district header); `patch.inc` (macros) |
+| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths), `strptr.s` (long names in short fields, short district names), `panels.s` (the shop panels' district header), `mapselect.s` (two-line names on the map select screen); `patch.inc` (macros) |
 | `english/tools/` | patch-only build scripts |
 | `build/english/` | build output: patched ROM, `.bps` (and `.ips` when possible) (git-ignored) |
 

@@ -1,0 +1,90 @@
+# Overlay 1 (menus): the board names.  Each line sets one pointer word
+# ("*<address>", english/tools/strings.py), because the tables' first names
+# are also named by structure bases in the StaticInit code.  The names are
+# those of the board data (english/text/strings/ov04.txt-ov17.txt).
+
+# Map select (SceneMapSelect_Init, MapSelect_MoveCursor): two lines per
+# board, each a 70-pixel sprite in the 10x10 font, centred.  The Japanese
+# leaves the second line empty for a one-line name (the empty strings are
+# shared, so only the word changes).  ？？？？ (a locked board) stays.
+*0223E78C Castle   # トロデーン城
+*0223E790 Trodain   # (empty)
+*0223E794 Ghost Ship   # 幽霊船
+*0223E79C Colossus   # 魔神像
+*0223E7A4 Mt.   # 死の火山
+*0223E7A8 Magmageddon   # (empty)
+*0223E7AC Slimenia   # スラバッカ島
+*0223E7B4 Robbin' Hood   # カンダタ遺跡
+*0223E7B8 Ruins   # (empty)
+*0223E7BC Alefgard   # アレフガルド
+*0223E7C4 Yoshi's   # ヨッシー
+*0223E7C8 Island   # アイランド
+*0223E7CC Mario   # マリオ
+*0223E7D0 Circuit   # サーキット
+*0223E7D4 Peach's   # ピーチ城
+*0223E7D8 Castle   # (empty)
+*0223E7DC Mario   # マリオ
+*0223E7E0 Stadium   # スタジアム
+*0223E7E4 Delfino   # ドルピック
+*0223E7E8 Plaza   # タウン
+*0223E7EC Super Mario   # スーパーマリオ
+*0223E7F0 Bros.   # ブラザーズ
+*0223E7F4 Bowser's   # クッパ城
+*0223E7F8 Castle   # (empty)
+
+# Rule settings (SceneRuleSettings_LoadMainGfx): a 120-pixel sprite in the
+# 10x10 font, centred.
+*0223FD20 Castle Trodain   # トロデーン城
+*0223FD24 Mt. Magmageddon   # 死の火山
+*0223FD28 Alefgard   # アレフガルド
+*0223FD2C Ghost Ship   # 幽霊船
+*0223FD30 Colossus   # 魔神像
+*0223FD34 Robbin' Hood Ruins   # カンダタ遺跡
+*0223FD38 Slimenia   # スラバッカ島
+*0223FD3C Yoshi's Island   # ヨッシーアイランド
+*0223FD40 Mario Stadium   # マリオスタジアム
+*0223FD44 Bowser's Castle   # クッパ城
+*0223FD48 Super Mario Bros.   # スーパーマリオブラザーズ
+*0223FD4C Delfino Plaza   # ドルピックタウン
+*0223FD50 Mario Circuit   # マリオサーキット
+*0223FD54 Peach's Castle   # ピーチ城
+
+# Records, rank per map (Score2_RebuildScreen): a 144-pixel sprite in the
+# 12-pixel font, centred in a 144-pixel box.
+*02240AB4 Castle Trodain   # トロデーン城
+*02240AB8 Ghost Ship   # 幽霊船
+*02240ABC Colossus   # 魔神像
+*02240AC0 Mt. Magmageddon   # 死の火山
+*02240AC4 Slimenia   # スラバッカ島
+*02240AC8 Robbin' Hood Ruins   # カンダタ遺跡
+*02240ACC Alefgard   # アレフガルド
+*02240AD0 Yoshi's Island   # ヨッシーアイランド
+*02240AD4 Mario Circuit   # マリオサーキット
+*02240AD8 Peach's Castle   # ピーチ城
+*02240ADC Mario Stadium   # マリオスタジアム
+*02240AE0 Delfino Plaza   # ドルピックタウン
+*02240AE4 Super Mario Bros.   # スーパーマリオブラザーズ
+*02240AE8 Bowser's Castle   # クッパ城
+
+# Tour mode (SceneTourMode_LoadSubGfx, Tour_SetupParkView): a 144-pixel
+# sprite in the 12-pixel font, centred on a plate 122 pixels wide inside.
+*02242480 Castle Trodain   # トロデーン城
+*02242484 Mt. Magmageddon   # 死の火山
+*02242488 Alefgard   # アレフガルド
+*0224248C Ghost Ship   # 幽霊船
+*02242490 Colossus   # 魔神像
+*02242494 Robbin' Hood Ruins   # カンダタ遺跡
+*02242498 Slimenia   # スラバッカ島
+*0224249C Yoshi's Island   # ヨッシーアイランド
+*022424A0 Mario Stadium   # マリオスタジアム
+*022424A4 Bowser's Castle   # クッパ城
+*022424A8 Super Mario Bros.   # スーパーマリオブラザーズ
+*022424AC Delfino Plaza   # ドルピックタウン
+*022424B0 Mario Circuit   # マリオサーキット
+*022424B4 Peach's Castle   # ピーチ城
+
+# Wireless lobby (LobbyGroup_Draw2D): the board and its target amount, an
+# 80-pixel sprite in the 10x10 font (SceneLobbyGroup_LoadMainGfx), centred.
+# The Japanese writes トロデーン without 城 here.
+*021E519C Trodain   # トロデーン (target 10000)
+*021E51A8 Mario Circuit   # マリオサーキット (target 18000)

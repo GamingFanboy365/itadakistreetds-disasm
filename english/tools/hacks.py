@@ -24,7 +24,7 @@ import font10  # noqa: E402
 
 ARM9 = 0x02000000
 RESIDENT_AT = 0x02256FE0
-RESIDENT = ['vwf10_measure.s', 'strptr.s', 'panels.s']
+RESIDENT = ['vwf10_measure.s', 'strptr.s', 'panels.s', 'mapselect.s']
 SYMBOLS = {'Font_Utf16ToGlyph': 0x02042FC8}
 
 def link():
@@ -86,7 +86,7 @@ def main():
     for ov in ovs:
         os.makedirs(a.overlays[1], exist_ok=True)
         open(os.path.join(a.overlays[1], 'overlay_%04d.bin' % ov), 'wb').write(mods[ov][1])
-    print('hacks: %d bytes of code for %08X, %d instructions patched (%d in overlays %s)'
+    print('hacks: %d bytes of code for %08X, %d words patched (%d in overlays %s)'
           % (len(code), RESIDENT_AT, len(patches), sum(1 for *_, k in patches if k >> 8),
              ', '.join(map(str, ovs)) or '-'))
 

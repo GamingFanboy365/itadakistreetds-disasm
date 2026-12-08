@@ -157,7 +157,8 @@ def main():
         if rel.startswith('strings' + os.sep):
             rel = rel.replace(os.sep, '/')
             mod = rel.split('/')[1]
-            for addr, text, n, field in strings.load(path):
+            for addr, text, n, kind in strings.load(path):
+                field = kind == '@'
                 full, _, short = text.partition('|')
                 k = boards.kind(bd, mod, addr)
                 if mod in bd:

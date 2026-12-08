@@ -8,6 +8,7 @@ the code modules, found through pointers.  english/text/strings/<module>.txt
 
     <address> <text>
     @<address> <text>      (a field of a structure, see below)
+    *<address> <text>      (one pointer word, see below)
 
 <address> is the RAM address of the Japanese string (8 hex digits).  The text
 runs to the end of the line, or to two or more spaces and a `#` (a note, such
@@ -44,6 +45,15 @@ characters, U+E000 full-low full-high short-low short-high 0), and the hooks
 of english/hacks/strptr.s on the tables' text calls draw the short one.
 Pointers are never followed for a field: the board data's pointer to its
 district table holds the same address as the first district's name.
+
+A pointer word that should name new text, without touching the string it
+names now or any other pointer to that string, is written "*<address>
+<text>", <address> being the word's.  The text always goes to the block
+(identical texts share one copy).  This is for tables whose strings are
+also named by other words that are not string pointers (a structure's base
+in ov01 holds the address of the first name of a table), for a table entry
+that shares an empty string with other entries (the map select's second
+lines), and for a string with no zero character before it.
 
 --resident puts code linked at 0x02256FE0 (from
 english/tools/font10.py) at the start of the block, before the strings.
@@ -87,15 +97,15 @@ def pointers(d, base, addr):
     return [i for i in range(0, len(d) - 3, 4) if struct.unpack_from('<I', d, i)[0] == addr]
 
 def load(path):
-    """[(address, text, line, field)]: field is True for '@<address>'"""
+    """[(address, text, line, kind)]: kind is '@' (a field), '*' (a pointer word) or ''"""
     out = []
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.rstrip('\n')
         if not line.strip() or line.startswith('#'): continue
         a, _, t = line.partition(' ')
         t = re.split(r'\s{2,}#', t)[0].rstrip()      # "<text>   # <note>"
-        field = a.startswith('@')
-        try: out.append((int(a.lstrip('@'), 16), t, n, field))
+        kind = a[0] if a[:1] in ('@', '*') else ''
+        try: out.append((int(a[len(kind):], 16), t, n, kind))
         except ValueError: sys.exit('%s:%d: no address' % (path, n))
     return out
 
@@ -128,15 +138,34 @@ def apply(a):
         sys.exit('arm9: arena start is %08X, expected %08X' % (arena, ARENA_LO_JP))
     block = bytearray(open(a.resident, 'rb').read() if a.resident else b'')
     block += bytes(-len(block) % 4); code = len(block)
-    moved = inplace = marked = 0
+    moved = inplace = marked = slots = 0
+    shared = {}
+    def put(b):
+        nonlocal block
+        if (ARENA_LO_JP + len(block)) & 0xFFFF == 0: block += bytes(4)   # see MARK
+        at = ARENA_LO_JP + len(block)
+        block += b + bytes(-len(b) % 4)
+        return at
     for fn in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
         if not fn.endswith('.txt'): continue
         mod = fn[:-4]
         if mod not in mods: sys.exit('%s: no module %s' % (fn, mod))
         base = mods[mod][0]; d = data[mod]
-        for addr, text, n, field in load(os.path.join(tdir, fn)):
+        for addr, text, n, kind in load(os.path.join(tdir, fn)):
             where = '%s:%d' % (fn, n)
             off = addr - base
+            field = kind == '@'
+            if kind == '*':
+                if not (0 <= off <= len(d) - 4) or off % 4:
+                    sys.exit('%s: %08X is not a word in %s' % (where, addr, mod))
+                old = struct.unpack_from('<I', d, off)[0]
+                if not base <= old < base + len(d) or old % 2:
+                    sys.exit('%s: the word at %08X (%08X) does not point at a string in %s' % (where, addr, old, mod))
+                try: new = encode(text)
+                except ValueError as e: sys.exit('%s: %s' % (where, e))
+                if new not in shared: shared[new] = put(new)
+                struct.pack_into('<I', d, off, shared[new]); slots += 1
+                continue
             if not (0 <= off < len(d)) or (off and d[off-2:off] != b'\0\0'):
                 sys.exit('%s: %08X is not the start of a string in %s' % (where, addr, mod))
             room = read_u16z(d, off) + 2
@@ -146,12 +175,6 @@ def apply(a):
             if len(new) <= room and not alt:
                 d[off:off+room] = new + bytes(room - len(new)); inplace += 1
                 continue
-            def put(b):
-                nonlocal block
-                if (ARENA_LO_JP + len(block)) & 0xFFFF == 0: block += bytes(4)   # see MARK
-                at = ARENA_LO_JP + len(block)
-                block += b + bytes(-len(b) % 4)
-                return at
             dest = put(new); moved += 1
             if field:
                 # a field of a structure: the marker and the address(es) (strptr.s)
@@ -187,8 +210,9 @@ def apply(a):
     os.makedirs(a.overlay_out, exist_ok=True)
     for k, (_, p) in mods.items():
         if k != 'arm9': open(os.path.join(a.overlay_out, os.path.basename(p)), 'wb').write(data[k])
-    print('strings: %d in place, %d moved (%d of them named by a marker); block of %d bytes (%d of code) at %08X'
-          % (inplace, moved, marked, len(block), code, ARENA_LO_JP))
+    print('strings: %d in place, %d moved (%d of them named by a marker), %d pointer words'
+          ' set (%d texts); block of %d bytes (%d of code) at %08X'
+          % (inplace, moved, marked, slots, len(shared), len(block), code, ARENA_LO_JP))
 
 def main():
     ap = argparse.ArgumentParser()
