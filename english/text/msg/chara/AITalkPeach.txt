@@ -1,0 +1,1404 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, this is a castle too.{01}
+It's quite lovely, but Peach's{01}
+Castle is much, much nicer!
+
+#### 1
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, honestly! I simply can't{01}
+stand places this hot!{01}
+Won't somebody fan me?
+
+#### 2
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If the hero were here,{01}
+he would surely come{01}
+to my rescue, wouldn't he?
+
+#### 4
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, it's full of ghosts.{01}
+Can we be friends, I wonder?
+
+#### 5
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's big and grand, but what{01}
+a scary face it has! I'd have{01}
+given it a much cuter one.
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It just goes on and on!{01}
+I'd love to go exploring too.
+
+#### 7
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What a peaceful, lovely island.{01}
+It reminds me of the{01}
+Mushroom Kingdom.
+
+#### 9
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So this is where Yoshi and{01}
+his friends live.{01}
+It's simply adorable!♪
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}In baseball, I'm the ace{01}
+pitcher, of course! And I{01}
+roll the die just as I like!♪
+
+#### 11
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}It's Bowser's castle, after all.{01}
+There must be nasty traps!
+
+#### 12
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Jump, juuump!♪{01}
+This time, I'm the one off{01}
+on an adventure!
+
+#### 13
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The last time I came here,{01}
+I was kidnapped. How awful!{01}
+Now I can finally relax.
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Can you keep up{01}
+with my kart? It's a miracle{01}
+dash all the way to the win!
+
+#### 15
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome to Peach's Castle!{01}
+I'll never lose here!♪
+
+#### 16
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whatever number I roll,{01}
+I won't lose heart.
+
+#### 17
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's my turn!
+
+#### 18
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Playing shop is such fun!
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Fussy old Toadsworth isn't{01}
+here, so today I can play{01}
+to my heart's content!♪
+
+#### 20
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee, so that's your move.{01}
+Then I'll copy you. Here goes!
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I just have a feeling{01}
+I'm going to win!
+
+#### 22
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Float... float...{01}
+Oh? I'm not allowed to fly{01}
+with my parasol?
+
+#### 23
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It's a bit hard to walk{01}
+in this dress. I should have{01}
+worn my sportswear.
+
+#### 24
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}One fun thing after another!{01}
+I can hardly wait for my turn.
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}For now, I'll just roll the{01}
+die. The rest will work out.
+
+#### 26
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh? Are these the only shops{01}
+left for me to buy?
+
+#### 27
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! I was planning to buy{01}
+lots more shops than this!
+
+#### 28
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This die is so mean!{01}
+Maybe I should give it{01}
+a little smack?
+
+#### 29
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Here, have a Super Mushroom.{01}
+That should help the die{01}
+try its best, shouldn't it?
+
+#### 30
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What a big die! I may never{01}
+have held anything heavier{01}
+than a mushroom!
+
+#### 31
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm not getting good rolls.{01}
+Perhaps this die is unwell.
+
+#### 32
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}If my next roll is bad too,{01}
+this die will be punished.
+
+#### 33
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, goodness, what has{01}
+gotten into me!
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Peach is not one to{01}
+give up now!
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Go, go, Peach!{01}
+I won't give up that easily!
+
+#### 36
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh? Did I leave everyone{01}
+behind?
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! There's no need{01}
+to go easy on me, everyone.
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}First place is right in front{01}
+of me. Here I come!♪
+
+#### 39
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So I'm not in first yet.{01}
+Next time I'll pull ahead.
+
+#### 40
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What shall I do with my{01}
+salary once I'm promoted?{01}
+I'll have to think about it!
+
+#### 41
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Still more walking to the bank.{01}
+No salary until I get the{01}
+suits? How selfish!
+
+#### 42
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I have all four suits, but{01}
+no Toads have come from{01}
+the bank to fetch me.
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}One suit alone won't do.{01}
+Off I go to find the rest!♪
+
+#### 44
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmm, the suits that suit me{01}
+best are surely Hearts{01}
+and Diamonds.
+
+#### 45
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Whew, that makes three.{01}
+Couldn't the last suit just{01}
+come walking to me?
+
+#### 46
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Is that a switch? If I step{01}
+on it, maybe lots of coins{01}
+will come pouring out!!
+
+#### 47
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Only these shops left? I'm{01}
+coming to buy one, so please{01}
+wait just a little longer.
+
+#### 48
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}The shops are sold out? But{01}
+this is the only one I have!
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A princess gathered the suits{01}
+all by herself, so I'm sure{01}
+to get a big salary!♪
+
+#### 50
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a big shop! Times like{01}
+this call for a hop over it{01}
+with my Peach Parasol!
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}N-noooo!{01}
+Me, go bankrupt? I refuse!
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}This is a terrible crisis!{01}
+Mario, help meee!!
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}What a terrible shock!{01}
+Me, bankrupt? Impossible!
+
+#### 54
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, how awful! Coming by{01}
+on my shop's day off!
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, everyone is steering{01}
+clear of Peach's shops.
+
+#### 56
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I feel like putting every{01}
+last coin I have into stocks!
+
+#### 57
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! I have an idea!{01}
+I'm off to buy stocks!♪
+
+#### 58
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I own stocks, so why won't{01}
+anyone land on my shops?
+
+#### 59
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I keep asking the die to land{01}
+them on my shops. How odd!
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So you can buy out someone{01}
+else's shop for five times{01}
+the price? Good to know!♪
+
+#### 61
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Cheer up!{01}
+Here, have a 1-Up Mushroom.{01}
+It'll perk you right up!
+
+#### 62
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}How frustrating!{01}
+If you can do it,{01}
+then so can I!
+
+#### 63
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Why am I in last place? Oh,{01}
+I'm not that far behind.
+
+#### 64
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a relief. I may be last,{01}
+but the others are in reach.
+
+#### 65
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh dear, what shall I do?{01}
+2nd place is right behind me!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! I'm not giving up{01}
+first place!♪
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Just as I expected,{01}
+Peach wins!♪
+
+#### 79
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Mario, you're taking the long{01}
+way so you can wait for me,{01}
+right? Right?
+
+#### 80
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}If Luigi has {37}G,{01}
+then I ought to have won{01}
+ages ago!
+
+#### 84
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Bowser's going to win without{01}
+even a glance at me?{01}
+That's unforgivable!
+
+#### 90
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, I can't roll the die right.{01}
+Was it the wrong mushroom?
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I want gold, you see.{01}
+So I'm selling my stocks!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! I was hoping for{01}
+a shop right there!
+
+#### 118
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}How kind, but I'll be fine{01}
+without that shop.
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You can't fool me.{01}
+Cheating is not allowed!
+
+#### 145
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I didn't need that shop.{01}
+I'm so glad you'll take it.
+
+#### 146
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, you must be joking.{01}
+My shop is worth much more!
+
+#### 147
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I don't need gold.{01}
+I'm fond of this shop.
+
+#### 148
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}How about a shop trade{01}
+with me, right here?
+
+#### 160
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mario! Will you let me have{01}
+your shop? I'll give you this{01}
+one to thank you!♪
+
+#### 161
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Will you trade that shop{01}
+for mine? You don't mind,{01}
+do you, Luigi?
+
+#### 165
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bowser! No kidnapping, but{01}
+I'll give you a shop...{01}
+in a trade, that is!♪
+
+#### 171
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I've fallen for {44}'s{01}
+shop. Will you trade it{01}
+for one of Peach's?
+
+#### 172
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{44}'s shop and Peach's{01}
+are so alike. Shall we trade?
+
+#### 173
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Why, certainly.{01}
+Moving sounds like fun!♪
+
+#### 174
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'd rather not trade.{01}
+Hmm... just because!
+
+#### 175
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll sell this shop. I'd{01}
+rather have gold than shops.
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Selling a shop because I'm{01}
+short on gold... What a poor{01}
+excuse for a princess...
+
+#### 177
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll build a checkpoint and{01}
+make this the Mushroom{01}
+Kingdom too!
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A circus sounds fun! Leaping,{01}
+bouncing, throwing fire...{01}
+Maybe I'll perform too!
+
+#### 179
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Me, flying freely in the sky?{01}
+Toadsworth would be so{01}
+surprised!♪
+
+#### 180
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll ask the gods to make{01}
+me even luckier.
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Do come to my bar, everyone.{01}
+I'll bake a cake for you!♪
+
+#### 182
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Why go out of my way to buy{01}
+shops? I can just build an{01}
+estate agency!♪
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee hee! Behold the{01}
+power of the Mushroom Shop...{01}
+I mean, the Wood Shop!♪
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'd like to do lots{01}
+more shopping!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A shop this small, I could{01}
+take home to my castle.
+
+#### 197
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mario, you still haven't{01}
+made your shop bigger?{01}
+Have a Super Mushroom!
+
+#### 198
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! What a modest shop.{01}
+How very Luigi.
+
+#### 202
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A small shop, for Bowser.{01}
+Is it because the Koopa{01}
+Troop isn't here?
+
+#### 208
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{44}, do you enjoy{01}
+collecting little shops?
+
+#### 209
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{44}, you're not quite{01}
+the princess type, are you?
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}My, that's a bit pricey.{01}
+It gave me quite a start!
+
+#### 211
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}It takes more than this{01}
+to lighten my purse.
+
+#### 223
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh? Isn't Mario paying{01}
+for me today?
+
+#### 224
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A big shop, for Luigi.{01}
+Did he eat a Mega Mushroom?
+
+#### 228
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, honestly! Bowser's even{01}
+built a fortress here!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{44}, your shop is so big!{01}
+I should've gone around!
+
+#### 235
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{44}'s shop is really{01}
+worth shopping at.
+
+#### 236
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, how unlike me!{01}
+I've been overspending.
+
+#### 237
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What a shock!{01}
+But I won't give up yet!
+
+#### 249
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh no, what a shock!{01}
+Mario, do you hate me?!
+
+#### 250
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Making me waste my gold?{01}
+That's not like kind Luigi!
+
+#### 254
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ugh, Bowser, I can't stand{01}
+you! Hmph!
+
+#### 260
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{44}, not bad.{01}
+But I won't lose!
+
+#### 261
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{44}, you may be as close{01}
+to winning as Peach is.
+
+#### 262
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, I can't shop here.{01}
+What a shame, after I came{01}
+all this way!
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, only half price?{01}
+What a nice shop!♪
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So I'm a guest today.{01}
+Shall I go invite everyone?
+
+#### 265
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'm sure it used to be{01}
+a little cheaper.{01}
+What's gotten into it?
+
+#### 266
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Higher than usual, but at{01}
+100G, I can pay it easily.
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Only 100G today!{01}
+How lucky I am!♪
+
+#### 268
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Is this the leader's shop?{01}
+It's a match for Peach's!
+
+#### 269
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, the last-place shop.{01}
+Shall I pay with a Super{01}
+Mushroom instead of gold?
+
+#### 270
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, how careless of me!{01}
+Where did I drop my gold?
+
+#### 271
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Well, I don't own any stocks.{01}
+Investing comes after that!
+
+#### 272
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Let me try investing{01}
+just a little bit.
+
+#### 273
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'd rather play shop than{01}
+invest. Welcome, welcome!{01}
+Thank you kindly!♪
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Pop! It's grown bigger!{01}
+I want to invest more!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek! So much gold!♪{01}
+Stocks are so much fun!
+
+#### 276
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}My stocks earned me gold,{01}
+but only a coin or two.
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! A Gold Shop,{01}
+fit for a princess!♪
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek! A Grand Cross!{01}
+Mario, Luigi, Bowser... I must{01}
+invite everyone over here!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee hee! I've reached{01}
+{37}G. Pardon me for{01}
+going on ahead!♪
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Let's play shop!{01}
+Welcome, welcome!♪
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My first one! I'll grow it{01}
+big so it can't be{01}
+kidnapped so easily.
+
+#### 282
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}"I bought a shop. Come visit!"{01}
+I'm writing to Mario.
+
+#### 283
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I bought two, so the rest{01}
+of this district is mine too,{01}
+isn't it?
+
+#### 284
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This is only my second shop.{01}
+I want more!
+
+#### 285
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I adore this district!♪{01}
+I'll buy the other shops too!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Number three! Now{01}
+playing shop gets serious!♪
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now that I've come this far,{01}
+I'm after every last shop{01}
+in this district!
+
+#### 288
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Three shops are hardly{01}
+enough to satisfy me.
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek! I dominate it!{01}
+My, my, aren't I{01}
+lucky!♪
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This one's Peach's too!{01}
+That's all right, isn't it?
+
+#### 291
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll be back to buy this shop,{01}
+so please save it for me.
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It cost a pretty penny, but{01}
+I got the shop I wanted!♪
+
+#### 293
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hogging it all isn't fair!{01}
+Share some with me, please!
+
+#### 294
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Just watching is so{01}
+frustrating! Time for some{01}
+revenge shopping!
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}First, a checkpoint!{01}
+The gateway to Peach World!♪
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Peach's circus stars{01}
+the Toads' performances.{01}
+Come and see, everyone!
+
+#### 297
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A balloon can take me even{01}
+higher than a jump can,{01}
+can't it?
+
+#### 298
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The gods will surely{01}
+bring Peach happiness!
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I can even play at running{01}
+a bar! I'll serve homemade{01}
+cake to my guests!♪
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If I ask the estate agency,{01}
+every shop will be mine!♪
+
+#### 301
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, what shall I build?{01}
+A regular shop, for now.
+
+#### 302
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I can't buy a vacant plot?{01}
+How unbecoming of a princess!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ta-ra-ri-raaa, boom, boom!♪{01}
+Fireworks to celebrate{01}
+a princess's promotion!♪
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll use this time to{01}
+practice saying "Welcome!"
+
+#### 305
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! I want to decide{01}
+my own days off!
+
+#### 306
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Salaries, stocks... banks{01}
+are so handy! Maybe I'll{01}
+build one at my castle?
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's-a me, Peach!{01}
+My lucky star makes it easy!♪
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Da da da, da da-da-dum!♪{01}
+I got a star too, so now{01}
+I'm invincible!
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tweeet!{01}
+Everyone, gather round!♪
+
+#### 310
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If I'm ever captured in{01}
+Bowser's castle, a magmalice{01}
+could help me escape!
+
+#### 311
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Moving in a flash is so handy!{01}
+I want one at my castle!
+
+#### 312
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Eeny, meeny, miny, moe...{01}
+Princess Peach says so!{01}
+Tee hee! I've decided!
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoosh!♪ Warp complete!{01}
+If I got lots of these cards,{01}
+how handy that would be!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek! A promotion without{01}
+going to the bank?{01}
+How super lucky!!
+
+#### 315
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! I'm tired of taking{01}
+breaks like a proper lady!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Naturally, the cards I draw{01}
+are good ones!♪
+
+#### 317
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This counts as a suit? Then{01}
+don't be stingy, give me four.{01}
+That would make it so easy.
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee♪ Thank you!{01}
+You're welcome to give more.
+
+#### 319
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, is that all?{01}
+I thought I'd get{01}
+much, much more.
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my! Sparkly and jingly!{01}
+Meeting it must bring luck!
+
+#### 321
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh? You're giving me a suit?{01}
+I thought you were with the{01}
+Koopa Troop!
+
+#### 322
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lakitu, oh, Lakitu!{01}
+You'll steer clear of{01}
+my shops, won't you?
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It cost me, but how lucky{01}
+to buy a shop without{01}
+going all the way there!
+
+#### 324
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I did it! That's quicker{01}
+than investing myself!♪
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh my, but why?{01}
+Why are my shops shrinking?
+
+#### 326
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Why should I have to pay?{01}
+All I did was draw a card!
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, so many stocks! With{01}
+these, I'll be rich in{01}
+no time!♪
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I was just about to go buy{01}
+this shop! How lucky!♪
+
+#### 329
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll buy these stocks too.{01}
+Do make them go up!♪
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I didn't need to dominate it.{01}
+This district was Peach's{01}
+all along!♪
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This is my room, you see.{01}
+So all the other shops are{01}
+Peach's too!♪
+
+#### 332
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I've had enough of stocks.{01}
+I want to cash them in and{01}
+jingle my coins!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Boo-hoo... sniff, sniff.{01}
+How did it come to this?
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}There must be some mistake!{01}
+I hate bankruptcy! ...Sniff.
+
+#### 335
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My name is Peach.{01}
+I'm the princess of the{01}
+Mushroom Kingdom.
+
+#### 336
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm Peach of the Mushroom{01}
+Kingdom. Nice to meet{01}
+you, {0D}.
+
+#### 337
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, {0D}!{01}
+Is it true coins pop out{01}
+if you hit the die?
+
+#### 338
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Come now, it's {0D}'s{01}
+turn! Roll the die with all{01}
+your might, I recommend!♪
+
+#### 339
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Go, {0D}, fight!{01}
+If you give up, you lose!
+
+#### 340
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hang in there, {0D}!{01}
+You mustn't stay in last!
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Why is {0D} in first?{01}
+Don't leave me behind!
+
+#### 342
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D} leads all alone?{01}
+Not fair! Peach is coming too!
+
+#### 343
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Is {0D} after me?{01}
+Tee hee! You won't catch me!
+
+#### 345
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}You can't go bankrupt!{01}
+I still want to play with{01}
+{0D}!
+
+#### 346
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}No bankruptcy, please!{01}
+I want to play with{01}
+{0D} more!
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D} always winning?{01}
+Not fair! I'm going to win{01}
+right along with you!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome, {0D}!{01}
+Thank you, come again!♪
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Business at Peach's{01}
+shop is booming!♪
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eeeek! I did it!!{01}
+I'm super rich now!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Tee hee! Tee hee hee!{01}
+I earned sooo much gold{01}
+all at once!!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Visiting on my day off?{01}
+{0D}, you're so mean!
+
+#### 359
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, not just half!{01}
+Feel free to pay it all.
+
+#### 361
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I haven't even sent out the{01}
+invitations, and you're here{01}
+already? How eager!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Prices are specially{01}
+raised today. I'll throw in a{01}
+1-Up Mushroom for free!♪
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, it's only 100G.{01}
+Don't be shy!
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! My shop is worth more{01}
+than a measly 100G!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! You let your guard{01}
+down! Victory is mine!
+
+#### 371
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, I have no interest{01}
+in that shop.
+
+#### 373
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you're tough.{01}
+But I won't lose either!
+
+#### 375
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, what a big shop.{01}
+Perfect for a princess{01}
+like me.
+
+#### 377
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, that shop looks more{01}
+like Bowser's castle than{01}
+mine. It's so scary!
+
+#### 379
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Oh my, {0D}!{01}
+You can finish already?!{01}
+Sneaking ahead isn't fair!
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If {0D} profits,{01}
+then so do I, right?
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}'s third.{01}
+I had my eye on that{01}
+shop too, you know.
+
+#### 385
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Will the district {0D}{01}
+dominates become the{01}
+Kingdom of {0D}?
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's Peach's favorite{01}
+district! You stole it!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}!{01}
+That was Peach's shop!{01}
+Taking it by force? Hmph!
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That checkpoint is Mushroom{01}
+Kingdom land! {0D} is{01}
+just like a Koopaling!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That circus! I was just{01}
+about to perform in it!{01}
+How mean!
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I'd only just learned to fly!{01}
+{0D}, you're as mean{01}
+and stuffy as Toadsworth!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hmph. Fine, then.{01}
+I'll pray to the gods that{01}
+{0D} loses!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}My bar! Hmph, I'll never{01}
+bake a cake for {0D}{01}
+ever again!
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hmph! {0D}, you don't{01}
+want me getting more{01}
+shops, do you!
+
+#### 403
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Eek! So much gold!♪{01}
+But I don't want to give{01}
+up my Wood Shop!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! I was going to{01}
+make that a second{01}
+Mushroom Kingdom!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}After I worked so hard to{01}
+gather them! You're meaner{01}
+than Bowser, {0D}!
+
+#### 409
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}What? In this game, even I{01}
+have to pay at checkpoints?{01}
+That's absurd!
+
+#### 411
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, I bet you could{01}
+perform in the circus{01}
+yourself!
+
+#### 413
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, in a balloon,{01}
+can you fly higher{01}
+than Cape Mario?
+
+#### 415
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, ask the gods{01}
+for mushrooms!♪
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Playing bar, are we?{01}
+{0D}'s the owner,{01}
+and I'm the customer!♪
+
+#### 419
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}More shops for {0D}?{01}
+I want an estate agency too!
+
+#### 421
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D} built a{01}
+Wood Shop! Anything could{01}
+happen! Everyone, duck!
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}'s promotion gets{01}
+a fanfare too! Ta-ra-raaa!♪{01}
+Congratulations!
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Sweet dreams!{01}
+Now's my chance!♪
+
+#### 427
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh? {0D}, have you{01}
+put something in the bank?
+
+#### 429
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Eek! You got a star!{01}
+I can't touch{01}
+{0D} now.
+
+#### 430
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}A lucky star!{01}
+I'd better lie low for a bit.
+
+#### 433
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Nobody invited me!{01}
+And I had somewhere to go!
+
+#### 435
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm so jealous of that warp!{01}
+I'm going to use it too!♪
+
+#### 437
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My gold went up a little{01}
+when I wasn't looking!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, my gold went up.{01}
+I see, it's all thanks{01}
+to {0D}!♪
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek! {0D}, you're{01}
+amazing! Thank you! Mwah!♪
+
+#### 442
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek! How wonderful!{01}
+{0D}, you're such{01}
+a good friend!!
+
+#### 443
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, my gold went down!{01}
+Honestly, {0D},{01}
+get it together!
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Can't decide where to go?{01}
+Let me pick for you!{01}
+Eeny, meeny, miny, moe!♪
+
+#### 447
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'd love to go wherever{01}
+I please like that, too!
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lucky {0D}! Not fair!{01}
+I'd love to skip the walk{01}
+to the bank too!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Once I've passed{01}
+{0D}'s shops, I'll be{01}
+sure to wake you up!
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, I suggest you{01}
+splurge that bonus{01}
+at my shops!♪
+
+#### 455
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, a suit card.{01}
+{0D}, is it a shame{01}
+it wasn't gold?
+
+#### 457
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I can spare this much.{01}
+Do put it to good use.
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}How rude! Snapping up{01}
+my shop out of nowhere!
+
+#### 461
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}All the shops grew bigger!{01}
+Is there such a mushroom?
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}'s shop shrank.{01}
+Did it bump into a Goomba?
+
+#### 465
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, there's no need to{01}
+whimper over so little gold.
+
+#### 467
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Now we'll see what{01}
+super stock master{01}
+{0D} can do!♪
+
+#### 469
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Any shop you like, yours{01}
+for the picking!{01}
+I want to do that too.
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Eek! What's happening?!{01}
+Has Bowser come to kidnap{01}
+me again?!
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, those are my stocks.{01}
+I feel like they've been{01}
+snatched from me!
+
+#### 475
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}No, {0D}! Peach{01}
+earned it first, so the{01}
+victory belongs to Peach!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome back, {0D}!{01}
+I was so bored while{01}
+you were gone.
+
+#### 483
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D},{01}
+how amusing! Are you{01}
+playing princess today?
+
+#### 484
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Blonde hair and a crown{01}
+suit {0D} so well.{01}
+Not as well as me, though!♪
+
+#### 497
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, a Toad too?{01}
+I don't recall seeing you{01}
+at Peach's Castle.
+
+#### 501
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, a crown with a{01}
+ponytail! What a sporty{01}
+look!♪
+
+#### 502
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A ponytail really is best{01}
+for walking around.{01}
+Maybe I'll tie mine up too?
+
+#### 543
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}! That{01}
+looks like fun! I'd love to{01}
+dress up as a boy too!
+
+#### 544
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, how about{01}
+a dress? Being a princess{01}
+is stuffy, isn't it?
+
+#### 567
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So, {0D}, you're{01}
+playing doctor today! Then{01}
+Peach will be the nurse!♪
+
+#### 599
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}With that mushroom,{01}
+{0D} must be strong!{01}
+I'd better be careful!
+
+#### 609
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}A 1-Up Mushroom? No fair!{01}
+If {0D} loses, there's{01}
+always a do-over!
+
+#### 687
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That's my dress and crown!{01}
+Would {0D} rather be{01}
+a princess than a prince?
+
+#### 688
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, it suits you well.{01}
+You could even be a{01}
+princess in my place!
+
+#### 689
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}You already looked comfy.{01}
+{0D}, do you like{01}
+wearing girls' clothes?
+
+#### 690
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}You're copying Peach!{01}
+I wanted to move freely in{01}
+sportswear too!
+
+#### 705
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, if you want to{01}
+be a Toad at Peach's Castle,{01}
+you're always welcome!♪
+
+#### 715
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm sure Isle Delfino had{01}
+folks like {0D}.{01}
+I feel like I'm on vacation!
+
+#### 750
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! You're fired up,{01}
+Mario. But Peach is the one{01}
+who's going to win, hmm?
+
+#### 757
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oh my, Bowser's here?!{01}
+He's sure to make trouble!
+
+#### 758
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, I won't lose!{01}
+Peach is the one who'll win!♪
+
+#### 759
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, no need{01}
+to go easy. Peach will win{01}
+either way, I think!♪
+
+#### 760
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Oh, Birdo, what a{01}
+funny joke. After all, I'm{01}
+the one who'll win!♪
+
+#### 808
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, Bowser, really!{01}
+Peach doesn't like people{01}
+who spoil the game!
+
+#### 811
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, Birdo, you're a{01}
+heroine? I thought you were{01}
+just a dinosaur!
+
+#### 852
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh my, Mario, you're more{01}
+worried about {0D}{01}
+than Peach? Hmph!
+
+#### 859
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh my, if {0D} is last,{01}
+it must be Bowser's fault!
+
+#### 860
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Peach thinks it's boring too!{01}
+{0D}, fight, fight!!
+
+#### 861
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Last place doesn't suit{01}
+{0D}! Climb up to 2nd,{01}
+right behind Peach!!
+
+#### 862
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, do your best!{01}
+Here's a cheer from Peach.{01}
+Mwah!♪
+
+#### 913
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}It's more fun if {0D}{01}
+catches up than if Peach{01}
+keeps on winning!
+
+#### 954
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D} gets all the luck!{01}
+Mario! Go and collect{01}
+coins for Peach!
+
+#### 961
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, careful! Join{01}
+the Koopa Troop and they'll{01}
+make you buy shady vases!
+
+#### 962
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Oh, Princess Daisy.{01}
+In that case, Peach will{01}
+earn much, much more!♪
+
+#### 963
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Toad, don't be so flustered.{01}
+Peach can do that too!
+
+#### 964
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hmph, hmph! If it's talent,{01}
+Peach must have more!
+
+#### 1012
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Then Peach won't get{01}
+kidnapped anymore?{01}
+That might be nice!♪
+
+#### 1056
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}This isn't right! Why is{01}
+{0D} winning and{01}
+not Peach?
+
+#### 1063
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D} is winning?!{01}
+Bowser! Go get in the way!
+
+#### 1064
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Well said, Princess Daisy!{01}
+I won't let anyone win{01}
+all alone!
+
+#### 1065
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, Toad, you'd rather{01}
+see {0D} win{01}
+than me?
+
+#### 1066
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo! {0D} winning{01}
+every time isn't fair!!
+
+#### 1114
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bowser! If it comes to that,{01}
+kidnap {0D} at once!
+
+#### 1158
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, you're a hero now?{01}
+Next time, maybe {0D}{01}
+will rescue me, not Mario!
+
+#### 1165
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, eat a mushroom and{01}
+anyone can be full of pep,{01}
+you know!
+
+#### 1166
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, is Promotion Day{01}
+a holiday in Sarasaland?
+
+#### 1167
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D} was promoted?{01}
+Toad! Get the celebration{01}
+ready!
+
+#### 1168
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Well done, {0D}!{01}
+Do spend your whole salary{01}
+at Peach's shops!♪
+
+#### 1216
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Look out! Bowser's trying{01}
+to kidnap {0D}!
