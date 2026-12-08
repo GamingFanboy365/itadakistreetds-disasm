@@ -2096,7 +2096,7 @@ AiRoute_EvalEndNode: @ 0x02213E60
 	add r1, r2, r1
 	str r1, [r8, #0x44]
 	ldrb r1, [r6, #0x4d]
-	bl ov00_func_0221B7D4
+	bl Ai_EvalSquareForRoute
 	asr r0, r0, #1
 	str r0, [r8, #0x28]
 	b .L_02214328
@@ -4192,8 +4192,8 @@ AiShared_EvalDistrictForInvest: @ 0x02215C20
 ov00_data_02215E70: @ 0x02215E70
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02215E74
-ov00_func_02215E74: @ 0x02215E74
+	arm_func_start AiShared_CheckShareRival
+AiShared_CheckShareRival: @ 0x02215E74
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -4475,8 +4475,8 @@ AiShared_CalcValuePctAfterInvest: @ 0x022161EC
 ov00_data_0221620C: @ 0x0221620C
 	.word 0x0202D734
 
-	arm_func_start ov00_func_02216210
-ov00_func_02216210: @ 0x02216210
+	arm_func_start AiShared_CalcInvestLimit
+AiShared_CalcInvestLimit: @ 0x02216210
 	push {r4, r5, r6, r7, r8, lr}
 	mov r4, r0
 	ldr r0, ov00_data_022162D4
@@ -5335,8 +5335,8 @@ AiShared_CountPlayerShops: @ 0x02216D00
 ov00_data_02216D3C: @ 0x02216D3C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02216D40
-ov00_func_02216D40: @ 0x02216D40
+	arm_func_start Ai_ScoreChanceCell
+Ai_ScoreChanceCell: @ 0x02216D40
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	mov r8, r1
@@ -5814,7 +5814,7 @@ Ai_ChooseChanceCardCell: @ 0x02217228
 	mov r2, sb
 	mov r3, r6
 	stm sp, {r7, r8}
-	bl ov00_func_02216D40
+	bl Ai_ScoreChanceCell
 	str r0, [r4, sl, lsl #6]
 	add sl, sl, #1
 	cmp sl, #8
@@ -6337,8 +6337,8 @@ ov00_data_02217AD8: @ 0x02217AD8
 ov00_data_02217ADC: @ 0x02217ADC
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02217AE0
-ov00_func_02217AE0: @ 0x02217AE0
+	arm_func_start Ai_IsLeaderDistrictStockTarget
+Ai_IsLeaderDistrictStockTarget: @ 0x02217AE0
 	push {r4, r5, r6, lr}
 	ldr r3, ov00_data_02217BA0
 	mov r2, #0xa8
@@ -6433,7 +6433,7 @@ Ai_ChooseStockBuyDistrict: @ 0x02217BA4
 	mov r0, sl
 	str r1, [r6, #0x98]
 	mov r1, r5
-	bl ov00_func_02217AE0
+	bl Ai_IsLeaderDistrictStockTarget
 	cmp r0, #0
 	beq .L_02217CA0
 	ldr r0, [sl, #0x3b4]
@@ -6515,8 +6515,8 @@ ov00_data_02217D2C: @ 0x02217D2C
 ov00_data_02217D30: @ 0x02217D30
 	.word 0x02226B00
 
-	arm_func_start ov00_func_02217D34
-ov00_func_02217D34: @ 0x02217D34
+	arm_func_start Ai_BasicChooseStockDistrict
+Ai_BasicChooseStockDistrict: @ 0x02217D34
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	mov r6, #0
@@ -6568,7 +6568,7 @@ ov00_func_02217D34: @ 0x02217D34
 	mov r0, r4
 	mov r1, r5
 	str r2, [r8, #0x98]
-	bl ov00_func_02217AE0
+	bl Ai_IsLeaderDistrictStockTarget
 	cmp r0, #0
 	beq .L_02217E5C
 	ldr r7, [r8, #0x90]

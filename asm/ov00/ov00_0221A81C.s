@@ -109,7 +109,7 @@ Ai_BasicRespondEstate: @ 0x0221A944
 	mov r1, #0x64
 	mov r2, #0
 	mov r3, #1
-	bl ov00_func_0221DFAC
+	bl Ai_ChooseUnownedShopToBuy
 	str r0, [r4, #0xc]
 	cmp r0, #0
 	movlt r0, #1
@@ -178,7 +178,7 @@ Ai_BasicBuyStock: @ 0x0221A998
 	streq r0, [sb, #0x28]
 	beq .L_0221ABF4
 	mov r0, sl
-	bl ov00_func_02217D34
+	bl Ai_BasicChooseStockDistrict
 	movs r4, r0
 	movmi r0, #1
 	strmi r0, [sb, #0x28]
@@ -574,7 +574,7 @@ Ai_EvalInvest: @ 0x0221AE9C
 	ldr r2, [sl, #0x60]
 	mov r1, #0
 	ldr r2, [r2, #0x190]
-	bl ov00_func_02216210
+	bl AiShared_CalcInvestLimit
 	cmp r0, #0
 	cmpgt fp, r0
 	movgt fp, r0
@@ -1003,7 +1003,7 @@ Ai_BasicBuyBlank: @ 0x0221B4F0
 	ldrsh r3, [r5, #0x28]
 	mov r0, r4
 	mov r2, #0
-	bl ov00_func_02215E74
+	bl AiShared_CheckShareRival
 	cmp r0, #0
 	beq .L_0221B608
 	mov r0, r7
@@ -1188,8 +1188,8 @@ ov00_data_0221B7CC: @ 0x0221B7CC
 ov00_data_0221B7D0: @ 0x0221B7D0
 	.word 0x0222E120
 
-	arm_func_start ov00_func_0221B7D4
-ov00_func_0221B7D4: @ 0x0221B7D4
+	arm_func_start Ai_EvalSquareForRoute
+Ai_EvalSquareForRoute: @ 0x0221B7D4
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r7, r1
@@ -4321,8 +4321,8 @@ ov00_data_0221DFA4: @ 0x0221DFA4
 ov00_data_0221DFA8: @ 0x0221DFA8
 	.word 0x02227D38
 
-	arm_func_start ov00_func_0221DFAC
-ov00_func_0221DFAC: @ 0x0221DFAC
+	arm_func_start Ai_ChooseUnownedShopToBuy
+Ai_ChooseUnownedShopToBuy: @ 0x0221DFAC
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov r6, r0
@@ -4429,8 +4429,8 @@ ov00_data_0221E11C: @ 0x0221E11C
 ov00_data_0221E120: @ 0x0221E120
 	.word 0x51EB851F
 
-	arm_func_start ov00_func_0221E124
-ov00_func_0221E124: @ 0x0221E124
+	arm_func_start Ai_FindAffordableOwnedShop
+Ai_FindAffordableOwnedShop: @ 0x0221E124
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	mov sl, r0
@@ -7408,7 +7408,7 @@ ov00_data_02220808: @ 0x02220808
 	mov r2, r3
 	mov r1, #0x500
 	str r4, [sp, #0x14]
-	bl ov00_func_0221E124
+	bl Ai_FindAffordableOwnedShop
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	movlt r0, #1
@@ -7488,7 +7488,7 @@ ov00_data_02220808: @ 0x02220808
 	mov r2, r3
 	mov r1, #0x600
 	str r4, [sp, #0x14]
-	bl ov00_func_0221E124
+	bl Ai_FindAffordableOwnedShop
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	movlt r0, #1
@@ -7565,7 +7565,7 @@ ov00_data_02220808: @ 0x02220808
 	mov r2, r3
 	mov r1, #0x300
 	str r4, [sp, #0x14]
-	bl ov00_func_0221E124
+	bl Ai_FindAffordableOwnedShop
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	movlt r0, #1
@@ -7642,7 +7642,7 @@ ov00_data_02220808: @ 0x02220808
 	mov r2, r3
 	mov r1, #0x400
 	str r4, [sp, #0x14]
-	bl ov00_func_0221E124
+	bl Ai_FindAffordableOwnedShop
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	movlt r0, #1
@@ -7718,7 +7718,7 @@ ov00_data_02220808: @ 0x02220808
 	mov r0, sl
 	mov r1, #0x64
 	str r4, [sp, #0x14]
-	bl ov00_func_0221DFAC
+	bl Ai_ChooseUnownedShopToBuy
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	movlt r0, #1
@@ -7794,7 +7794,7 @@ ov00_data_02220808: @ 0x02220808
 	mov r0, sl
 	mov r1, #0xc8
 	str r4, [sp, #0x14]
-	bl ov00_func_0221DFAC
+	bl Ai_ChooseUnownedShopToBuy
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	movlt r0, #1
@@ -7871,7 +7871,7 @@ ov00_data_02220808: @ 0x02220808
 	mov r1, #0x64
 	mov r2, #0xc8
 	str r4, [sp, #0x14]
-	bl ov00_func_0221DFAC
+	bl Ai_ChooseUnownedShopToBuy
 	str r0, [sp, #0x20]
 	cmp r0, #0
 	movlt r0, #1

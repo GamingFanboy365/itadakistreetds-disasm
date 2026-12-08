@@ -5346,7 +5346,7 @@ AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	mov r0, sl
 	mov r1, #0x500
 	mov r2, #1
-	bl ov00_func_0221E124
+	bl Ai_FindAffordableOwnedShop
 	cmp r0, #0
 	blt .L_0220E86C
 	ldr r1, ov00_data_0220EE50
