@@ -562,3 +562,6 @@ How the work is done, in general:
   Blaster for ほうだい, Bullet Bill for キラー, Morrie for モリー, Erdrick's
   Helmet and Erdrick's Armour); `avaterPartsName` is to use the same.
   Platypunk's モジャ is kept only as an exclamation ("Mojah!").
+* Not yet tested in an emulator: a new save starts with rule lesson 1 and
+  the rule menu, and the way from there to tour mode was not scripted yet.
+  The widths above come from the code alone.
