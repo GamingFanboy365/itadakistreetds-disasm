@@ -21,7 +21,13 @@ Steps:
      punctuation of the 12-pixel message font) into a copy of the ARM9
      binary -> <out>/arm9.bin; font10.py then draws english/font/latin10.txt
      into the 10x10 sprite font of that copy and adds english/hacks/vwf10.s,
-     which gives that font variable widths;
+     which gives that font variable widths, and links vwf10_measure.s (which
+     centres that font's strings by those widths) -> <out>/resident.bin;
+  3b. strings.py writes the inserted words of english/text/strings/ (square
+     names, buildings and the like, UTF-16 strings in the ARM9 binary and the
+     overlays) into that ARM9 binary and copies of the overlays
+     -> <out>/overlay/; longer ones move to a block the ARM9 binary loads at
+     boot (see strings.py), after resident.bin;
   4. ndsbuild.py packs the ROM from the extracted parts with those files
      -> <out>/itadaki_en.nds (files that grew move after the last used byte);
   5. mkpatch.py writes <out>/itadaki_en.bps (and .ips when IPS can express it)
@@ -54,6 +60,7 @@ def main():
     run(os.path.join(HERE, 'textcheck.py'), '--extract', a.extract)   # stops the build on a line too wide
     n = 0
     for dp, _, fns in os.walk(text_dir):
+        if os.path.relpath(dp, text_dir).split(os.sep)[0] == 'strings': continue   # strings.py's
         for fn in sorted(fns):
             if not fn.endswith('.txt'): continue
             rel = os.path.relpath(os.path.join(dp, fn), text_dir)[:-4] + '.itms'
@@ -70,10 +77,14 @@ def main():
 
     arm9 = os.path.join(a.out, 'arm9.bin')
     run(os.path.join(HERE, 'font12.py'), os.path.join(a.extract, 'arm9.bin'), arm9)
-    run(os.path.join(HERE, 'font10.py'), arm9, arm9)
+    res = os.path.join(a.out, 'resident.bin')
+    run(os.path.join(HERE, 'font10.py'), arm9, arm9, '--resident', res)
+    ovl = os.path.join(a.out, 'overlay')
+    run(os.path.join(HERE, 'strings.py'), 'apply', a.extract, arm9, arm9, ovl, '--resident', res)
 
     rom = os.path.join(a.out, 'itadaki_en.nds')
-    run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out, '--arm9', arm9)
+    run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out, '--arm9', arm9,
+        '--overlay-dir', ovl)
     run(os.path.join(HERE, 'mkpatch.py'), a.base, rom, os.path.join(a.out, 'itadaki_en.bps'),
         '--ips', os.path.join(a.out, 'itadaki_en.ips'))
 

@@ -8,6 +8,8 @@ BPS (byuu's format) has no size limit, so it is always written.  IPS uses
 3-byte offsets and can only describe changes below 16 MiB (and no growth past
 that), so --ips is skipped with a message when the patched ROM needs more.
 Every BPS written is applied again in memory and compared before it is saved.
+A changed run of 256 bytes or more that is found in the original ROM (a file
+the build moved) is copied from there (SourceCopy) instead of stored.
 """
 import argparse, os, struct, sys, zlib
 
@@ -31,6 +33,7 @@ def bps_read_num(p, i):
         data += shift
 
 SOURCE_READ, TARGET_READ, SOURCE_COPY, TARGET_COPY = 0, 1, 2, 3
+COPY_MIN = 256      # a run this long found in the original is copied from there
 
 def diff_runs(src, dst, gap=4, block=0x1000):
     """(start, end) ranges of dst that differ from src at the same offset
@@ -61,10 +64,23 @@ def bps_make(src, dst, meta=b''):
     out = bytearray(b'BPS1')
     out += bps_num(len(src)) + bps_num(len(dst)) + bps_num(len(meta)) + meta
     def cmd(action, length): out.extend(bps_num(action | ((length - 1) << 2)))
-    i = 0
+    i = srel = 0
+    def literal(s, e):
+        if e > s: cmd(TARGET_READ, e - s); out.extend(dst[s:e])
     for s, e in diff_runs(src, dst):
         if s > i: cmd(SOURCE_READ, s - i)
-        cmd(TARGET_READ, e - s); out.extend(dst[s:e]); i = e
+        lit = s
+        while s < e:
+            # data that moved (a file the build relocated) is copied from the original
+            p = src.find(dst[s:s + COPY_MIN]) if e - s >= COPY_MIN else -1
+            if p < 0: s += min(COPY_MIN, e - s); continue
+            n = COPY_MIN
+            while s + n < e and p + n < len(src) and src[p + n] == dst[s + n]: n += 1
+            literal(lit, s)
+            cmd(SOURCE_COPY, n); d = p - srel
+            out.extend(bps_num((abs(d) << 1) | (d < 0))); srel = p + n
+            s += n; lit = s
+        literal(lit, e); i = e
     if len(dst) > i: cmd(SOURCE_READ, len(dst) - i)
     out += struct.pack('<II', zlib.crc32(src), zlib.crc32(dst))
     out += struct.pack('<I', zlib.crc32(out))

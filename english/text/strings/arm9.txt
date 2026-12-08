@@ -1,0 +1,138 @@
+# Inserted words in the ARM9 binary (english/tools/strings.py).
+# <RAM address of the Japanese string> <English>
+
+# Square names: the title of a square's panel (SquareType_GetLabel, table at
+# 0x020B68F0; each name sits next to the message number of its description)
+020BA984 Spade
+020BA95C Heart
+020BA97C Diamond
+020BA9A2 Club
+020BA9BA Change-of-suit
+020BA98E Boon
+020BA9AE Boom
+020BA9E6 Venture
+020BA936 Take-a-break
+020BA998 Bank
+020BA954 Arcade
+020BA93C Shop
+020BA942 Stockbroker
+020BA964 Roll-on
+020BA96C Backstreet
+020BA9C8 Switch
+020BA9D6 Magmalice
+020BA94E Cannon
+020BA948 Warp Pipe
+020BA9F6 Eruption Switch
+020BAA08 Eruption Switch
+
+# Vacant plots and their buildings: {2D} in messages and the panel title
+# (table at 0x020B69B0)
+020BAA1A Vacant Plot
+020BAA22 Checkpoint
+020BAA2C Circus
+020BAA3A Balloonport
+020BAA46 Shrine
+020BAA50 Bar
+020BAA58 Estate Agency
+020BAA60 Wood Shop
+
+# Shop grades: {24} in messages (table at 0x020B69D0)
+020BAA6A Paper Shop
+020BAA72 Straw Shop
+020BAA7C Wood Shop
+020BAA84 Copper Shop
+020BAA8C Silver Shop
+020BAA94 Gold Shop
+020BAA9E Grand Cross
+
+# A building's panel, three lines each: when its owner lands, when someone
+# else lands (or passes) and, for a circus that cannot grow any more, when its
+# owner lands (table at 0x020BAD58).  The second line of the first two goes
+# through swprintf into a 16-character buffer.
+020BAAAE Land here to
+020BAAB8 build all
+020BAACA kinds of shops.
+020BAAD8 Land here to
+020BAAEA invest in any
+020BAAF8 of your shops.
+020BAB06 Passers pay
+020BAB18 10G for each
+020BAB2A time passed.
+020BAB36 Land to expand
+020BAB48 it %ld more
+020BAB5E times for 100G.
+020BAB6E Land here to
+020BAB80 pay %ldG for
+020BAB8C admission.
+020BAB96 It can't be
+020BABA2 expanded any
+020BABAE further.
+020BABC0 Land here to
+020BABCA fly to any
+020BABD8 square.
+020BABE2 Pay 10% of
+020BABF4 the owner's
+020BAC06 next salary.
+020BAC18 Land here to
+020BAC2A gain 5% of your
+020BAC3A net worth.
+020BAC46 Land here to
+020BAC58 pay 10% of your
+020BAC6A net worth.
+020BAC74 Land here and
+020BAC7E everyone meets
+020BAC8E at the bar.
+020BAC9A Land here to
+020BACAC pay 30G x the
+020BACBE owner's level.
+020BACC8 Land here to
+020BACD2 buy an
+020BACE2 unowned shop.
+020BACF2 Land here and
+020BAD04 your shops
+020BAD12 all close.
+020BAD22 If you see
+020BAD34 this message,
+020BAD46 it's a mistake.
+
+# What each building does, in the vacant plot's build menu (EtcFreeWinPanel,
+# seven lines per building, table at 0x020BB178)
+020BAE86 If you land:
+020BAE98 Invest in any
+020BAEAC of your shops.
+020BAEBC If others pass:
+020BAECC They pay 10G for
+020BAEE4 each time passed.
+020BAEF0 If you land:
+020BAF02 Expand it for 100G,
+020BAF1C up to 3 times.
+020BAF34 If others land:
+020BAF46 They pay admission.
+020BAF5E If you land:
+020BAF70 Fly to any square.
+020BAF8C If others land:
+020BAF9E They pay 10% of
+020BAFB4 your next salary.
+020BAFC8 If you land:
+020BAFDA Gain 5% of
+020BAFEA your net worth.
+020BB002 If others land:
+020BB014 They pay you 10%
+020BB026 of their net worth.
+020BB03A If you land:
+020BB04C Everyone meets
+020BB05E here.
+020BB06C If others land:
+020BB07E They pay you 30G
+020BB098 x your level.
+020BB0A4 If you land:
+020BB0B6 Buy any
+020BB0CC unowned shop.
+020BB0E6 If others land:
+020BB0F8 Their shops
+020BB10C all close.
+020BB11E If you land:
+020BB130 Invest in any
+020BB144 of your shops.
+020BB152 If others land:
+020BB164 They pay fees.

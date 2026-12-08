@@ -3,7 +3,9 @@
 
 Files keep their original FAT position when they still fit; anything that grew
 is relocated after the last used byte (header 0x80, which grows with it),
-and the FAT, header sizes and CRC are patched.  With unmodified inputs the output is byte-identical to the original.
+and the FAT, header sizes and CRC are patched.  An ARM9 binary that grew past
+its slot pushes what it now covers (the overlay table, overlay and data files)
+to the end the same way.  With unmodified inputs the output is byte-identical to the original.
 
 usage: ndsbuild.py <extract_dir> <out.nds> [--arm9 f] [--arm7 f] [--overlay-dir d] [--files-dir d]
 """
@@ -37,18 +39,25 @@ def main():
     arm7 = open(a.arm7 or S('arm7.bin'), 'rb').read()
     arm9_off, arm7_off = struct.unpack_from('<I', hdr, 0x20)[0], struct.unpack_from('<I', hdr, 0x30)[0]
     foot = open(S('arm9_footer.bin'), 'rb').read() if L['arm9_footer'] else b''
-    limit9 = min(f['start'] for f in L['files'] if f['start'] > arm9_off)
-    assert arm9_off + len(arm9) + len(foot) <= limit9, 'arm9 grew past next region (%x)' % limit9
+    arm9_end = arm9_off + len(arm9) + len(foot)
+    fixed = [struct.unpack_from('<I', hdr, o)[0] for o in (0x30, 0x40, 0x48, 0x68)]  # arm7, fnt, fat, banner
+    assert all(o <= arm9_off or o >= arm9_end for o in fixed), 'arm9 grew over arm7/fnt/fat/banner'
     put(arm9_off, arm9 + foot); struct.pack_into('<I', hdr, 0x2C, len(arm9))
     assert arm7_off + len(arm7) <= struct.unpack_from('<I', hdr, 0x40)[0], 'arm7 too big'
     put(arm7_off, arm7); struct.pack_into('<I', hdr, 0x3C, len(arm7))
-    for k in ('y9.bin', 'fnt.bin', 'banner.bin'):
-        off = {'y9.bin': 0x50, 'fnt.bin': 0x40, 'banner.bin': 0x68}[k]
-        put(struct.unpack_from('<I', hdr, off)[0], open(S(k), 'rb').read())
 
     fat_off = struct.unpack_from('<I', hdr, 0x48)[0]
     used0 = struct.unpack_from('<I', hdr, 0x80)[0]     # end of used data (the rest is 0xFF padding)
     tail = used0
+    covered = lambda off: arm9_off <= off < arm9_end
+    y9_off = struct.unpack_from('<I', hdr, 0x50)[0]
+    if covered(y9_off):
+        y9_off = (tail + 0x1FF) & ~0x1FF; tail = y9_off + struct.unpack_from('<I', hdr, 0x54)[0]
+        struct.pack_into('<I', hdr, 0x50, y9_off)
+    for k in ('y9.bin', 'fnt.bin', 'banner.bin'):
+        off = {'y9.bin': y9_off, 'fnt.bin': struct.unpack_from('<I', hdr, 0x40)[0],
+               'banner.bin': struct.unpack_from('<I', hdr, 0x68)[0]}[k]
+        put(off, open(S(k), 'rb').read())
     files = L['files']
     by_start = sorted(files, key=lambda f: f['start'])
     nxt = {f['id']: (by_start[i+1]['start'] if i + 1 < len(by_start) else L['rom_size']) for i, f in enumerate(by_start)}
@@ -60,7 +69,7 @@ def main():
         else: path = S(p)
         data = open(path, 'rb').read()
         start = f['start']
-        if start + len(data) > nxt[f['id']]:
+        if start + len(data) > nxt[f['id']] or covered(start):
             start = (tail + 0x1FF) & ~0x1FF; tail = start + len(data)
         put(start, data)
         fat += struct.pack('<2I', start, start + len(data))
@@ -71,7 +80,7 @@ def main():
         for i, o in enumerate(L['overlays']):
             sz = os.path.getsize(os.path.join(a.overlay_dir, 'overlay_%04d.bin' % o['id']))
             struct.pack_into('<I', y9, i*32 + 8, sz)
-        put(struct.unpack_from('<I', hdr, 0x50)[0], y9)
+        put(y9_off, y9)
     struct.pack_into('<I', hdr, 0x80, max(tail, used0))
     if len(rom) > L['rom_size']:
         cap = 1 << (len(rom) - 1).bit_length(); rom.extend(b'\xff' * (cap - len(rom)))

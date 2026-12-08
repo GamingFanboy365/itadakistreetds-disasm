@@ -40,6 +40,20 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 土地屋 | estate agency |
 | しんでん | shrine |
 | さかば | bar |
+| 空き地 | vacant plot (Vacant Plot as a name) |
+| チャンスカード (square) | Venture (square) |
+| 休日 (square) | Take-a-break |
+| ラッキー / 超ラッキー | Boon / Boom |
+| 変わるマーク | Change-of-suit |
+| ダイス (square) | Roll-on |
+| 旅の扉 | Backstreet |
+| 変形スイッチ | Switch |
+| 大砲 | Cannon |
+| 土管 | Warp Pipe |
+| 火山噴火スイッチ | Eruption Switch |
+| 木の店 | Wood Shop |
+| 紙 / わら / 木 / 銅 / 銀 / 黄金の店 | Paper / Straw / Wood / Copper / Silver / Gold Shop |
+| グランドクロス | Grand Cross |
 
 Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
 Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,

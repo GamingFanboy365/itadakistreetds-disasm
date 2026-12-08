@@ -18,6 +18,11 @@ inserts some counts as the width in PLACEHOLDER below, a generous guess.
 Also reported: characters the font has no glyph for, and control codes that
 differ from the Japanese message (a missing {48} page break or a lost
 placeholder is a bug; an added or removed {01} newline is fine).
+
+english/text/strings/<module>.txt (inserted words, english/tools/strings.py)
+are checked the same way; their limits.cfg ranges are RAM addresses in hex,
+and a printf conversion (%ld) counts as four digits (the panels' numbers
+are at most 2000).
 """
 import argparse, os, re, sys
 
@@ -26,7 +31,7 @@ ENG = os.path.dirname(HERE)
 ROOT = os.path.dirname(ENG)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, HERE)
-import msgtool, font12, font10  # noqa: E402
+import msgtool, font12, font10, strings  # noqa: E402
 
 # px assumed for text that a control code inserts
 PLACEHOLDER = {0x0C: 64, 0x0D: 64, 0x44: 64, 0x0F: 64, 0x10: 72, 0x2D: 72, 0x24: 72,
@@ -42,7 +47,9 @@ def load_limits(path):
         f, rng, px = line[0], line[1], line[-1]
         pitch = len(line) == 4 and line[2] == 'fixed10'
         lo, _, hi = rng.partition('-')
-        lim.setdefault(f, []).append((0 if lo == '*' else int(lo), 1 << 30 if lo == '*' else int(hi or lo), int(px), pitch))
+        base = 16 if f.startswith('strings/') else 10
+        lim.setdefault(f, []).append((0 if lo == '*' else int(lo, base),
+                                      1 << 40 if lo == '*' else int(hi or lo, base), int(px), pitch))
     return lim
 
 def widths(arm9):
@@ -54,7 +61,10 @@ def widths(arm9):
 
 def line_width(line, inv, gw, missing, fixed=False):
     w = 1 if fixed else 0     # 10x10 glyphs: the last one's outline column
-    for m in re.finditer(r'\{([0-9A-F]{2})(?::[0-9A-F]{4})?\}|\[([0-9A-F]{3})\]|.', line):
+    for m in re.finditer(r'\{([0-9A-F]{2})(?::[0-9A-F]{4})?\}|\[([0-9A-F]{3})\]|%l?d|.', line):
+        if m.group(0).startswith('%') and len(m.group(0)) > 1:
+            dw = max(gw[1](c) if fixed else 1 + gw[0](c) for c in range(0x140, 0x14A))   # widest of '0'-'9'
+            w += 4 * dw; continue
         if m.group(1):
             c = int(m.group(1), 16)
             if c not in SILENT: w += PLACEHOLDER.get(c, NUMBER)
@@ -82,6 +92,19 @@ def main():
     bad = 0
     for path in files:
         rel = os.path.relpath(path, text_dir)[:-4]
+        if rel.startswith('strings' + os.sep):
+            rel = rel.replace(os.sep, '/')
+            for addr, text, n in strings.load(path):
+                lim, pitch = next(((px, p) for lo, hi, px, p in limits.get(rel, []) if lo <= addr <= hi), (None, False))
+                if lim is None:
+                    print('%s %08X: no limit in limits.cfg' % (rel, addr)); bad += 1; continue
+                missing = set()
+                w = line_width(text, inv, gw, missing, pitch)
+                if missing:
+                    print('%s %08X: no glyph for %s' % (rel, addr, ' '.join(sorted(missing)))); bad += 1
+                if w > lim:
+                    print('%s %08X: %d px > %d: %s' % (rel, addr, w, lim, text)); bad += 1
+            continue
         orig = msgtool.parse(open(os.path.join(a.extract, 'files', rel + '.itms'), 'rb').read())
         for k, text in sorted(msgtool.read_script(path).items()):
             jp = msgtool.decode(orig[k], cm)

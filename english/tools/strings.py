@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Inserted words: the UTF-16 strings kept in the ARM9 binary and the overlays.
+
+Names such as the square titles (ぎんこう), the buildings of a vacant plot and
+the shop grades are not in the .itms message files: they are UTF-16 strings in
+the code modules, found through pointers.  english/text/strings/<module>.txt
+(arm9.txt, ov01.txt, ...) translates them, one per line:
+
+    <address> <text>
+
+<address> is the RAM address of the Japanese string (8 hex digits).  The text
+runs to the end of the line; `#` starts a comment line.  ASCII punctuation is
+turned into the full-width characters the game's UTF-16 to glyph table knows
+(ASCII other than letters, digits, space, + and - would draw as '－').  A
+printf conversion (%ld, %d, %s) stays ASCII: some lines go through swprintf.
+
+usage:
+  strings.py dump <module> [--extract d] [--all]   list the module's strings
+  strings.py apply <extract_dir> <arm9_in> <arm9_out> <overlay_out_dir> [--resident code.bin]
+
+apply writes every translation that fits over the Japanese string (the rest of
+the old string is zeroed).  A longer one is moved to a block that a third
+autoload entry copies to the start of the main arena (0x02256FE0, after the
+largest overlay) when the game boots; every pointer word to the old string is
+pointed at the copy, and the arena start (data_020089F0, returned by
+OS_GetInitArenaLo) moves past the block.  The ARM9 binary grows by the block,
+so ndsbuild.py moves the overlay table and files it now covers.  A string
+moved out of an overlay is looked up in that overlay only (the board overlays
+share one load address).  --resident puts code linked at 0x02256FE0 (from
+english/tools/font10.py) at the start of the block, before the strings.
+"""
+import argparse, json, os, re, struct, sys
+
+ARM9_BASE = 0x02000000
+PARAMS = 0xB64              # module params: autoload list, list end, autoload start, ...
+ARENA_LO = 0x020089F0       # data_020089F0: OS_GetInitArenaLo(main)
+ARENA_LO_JP = 0x02256FE0
+
+# ASCII -> the full-width code points in Font_Utf16ToGlyph's table (0x020B7898)
+FULL = {'!': 0xFF01, '?': 0xFF1F, '.': 0xFF0E, ',': 0xFF0C, "'": 0x2019, '"': 0x201D,
+        ':': 0xFF1A, ';': 0xFF1B, '%': 0xFF05, '&': 0xFF06, '/': 0xFF0F, '(': 0xFF08,
+        ')': 0xFF09, '=': 0xFF1D, '<': 0xFF1C, '>': 0xFF1E, '_': 0xFF3F}
+
+def encode(text):
+    out = []
+    for i, c in enumerate(text):
+        if c == '%' and re.match(r'%l?[ds]', text[i:]): out.append(ord(c))
+        elif c in FULL: out.append(FULL[c])
+        elif c.isascii() and not (c.isalnum() or c in ' +-'):
+            raise ValueError('no glyph for %r' % c)
+        else: out.append(ord(c))
+    return b''.join(struct.pack('<H', u) for u in out) + b'\0\0'
+
+def modules(extract):
+    L = json.load(open(os.path.join(extract, 'layout.json')))
+    m = {'arm9': (ARM9_BASE, os.path.join(extract, 'arm9.bin'))}
+    for o in L['overlays']:
+        m['ov%02d' % o['id']] = (o['ram'], os.path.join(extract, 'overlay', 'overlay_%04d.bin' % o['id']))
+    return m
+
+def read_u16z(d, off):
+    end = off
+    while end + 1 < len(d) and d[end:end+2] != b'\0\0': end += 2
+    return end - off          # bytes, without the terminator
+
+def pointers(d, base, addr):
+    return [i for i in range(0, len(d) - 3, 4) if struct.unpack_from('<I', d, i)[0] == addr]
+
+def load(path):
+    out = []
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
+        line = line.rstrip('\n')
+        if not line.strip() or line.startswith('#'): continue
+        a, _, t = line.partition(' ')
+        try: out.append((int(a, 16), t, n))
+        except ValueError: sys.exit('%s:%d: no address' % (path, n))
+    return out
+
+def dump(a):
+    base, path = modules(a.extract)[a.module]
+    d = open(path, 'rb').read()
+    i = 0
+    while i < len(d) - 2:
+        n = read_u16z(d, i)
+        s = d[i:i+n].decode('utf-16-le', 'replace') if n else ''
+        ok = all(0x20 <= ord(c) < 0x7F or 0x3000 <= ord(c) <= 0x30FF or 0x4E00 <= ord(c) <= 0x9FFF
+                 or 0xFF01 <= ord(c) <= 0xFFE5 or c in '\n×÷’”' for c in s)
+        asc = sum(1 for c in s if not 0x3000 <= ord(c) <= 0x30FF
+                  and all(0x20 <= b < 0x7F for b in c.encode('utf-16-le')))
+        if (n and ok and (i == 0 or d[i-2:i] == b'\0\0') and (asc < len(s) or len(s) <= 3)
+                and any(ord(c) >= 0x3000 for c in s) and (a.all or pointers(d, base, base + i))):
+            print('%08X %s' % (base + i, s)); i += n + 2
+        else: i += 2
+
+def apply(a):
+    mods = modules(a.extract)
+    data = {k: bytearray(open(p, 'rb').read()) for k, (_, p) in mods.items()}
+    data['arm9'] = bytearray(open(a.arm9_in, 'rb').read())
+    tdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'text', 'strings')
+    arena = struct.unpack_from('<I', data['arm9'], ARENA_LO - ARM9_BASE)[0]
+    if arena != ARENA_LO_JP:
+        sys.exit('arm9: arena start is %08X, expected %08X' % (arena, ARENA_LO_JP))
+    block = bytearray(open(a.resident, 'rb').read() if a.resident else b'')
+    block += bytes(-len(block) % 4); code = len(block)
+    moved = inplace = 0
+    for fn in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
+        if not fn.endswith('.txt'): continue
+        mod = fn[:-4]
+        if mod not in mods: sys.exit('%s: no module %s' % (fn, mod))
+        base = mods[mod][0]; d = data[mod]
+        for addr, text, n in load(os.path.join(tdir, fn)):
+            where = '%s:%d' % (fn, n)
+            off = addr - base
+            if not (0 <= off < len(d)) or (off and d[off-2:off] != b'\0\0'):
+                sys.exit('%s: %08X is not the start of a string in %s' % (where, addr, mod))
+            room = read_u16z(d, off) + 2
+            try: new = encode(text)
+            except ValueError as e: sys.exit('%s: %s' % (where, e))
+            if len(new) <= room:
+                d[off:off+room] = new + bytes(room - len(new)); inplace += 1
+                continue
+            dest = ARENA_LO_JP + len(block)
+            # an ARM9 string can be named by any module; an overlay string only by its own
+            scope = list(data) if mod == 'arm9' else [mod]
+            hits = [(m, i) for m in scope for i in pointers(data[m], mods[m][0], addr)]
+            if not hits:
+                sys.exit('%s: %08X is %d characters too long and nothing points at it'
+                         % (where, addr, (len(new) - room) // 2))
+            for m, i in hits: struct.pack_into('<I', data[m], i, dest)
+            block += new + bytes(-len(new) % 4); moved += 1
+    a9 = data['arm9']
+    if block:
+        lst, lst_end, start = struct.unpack_from('<3I', a9, PARAMS)
+        lo, le = lst - ARM9_BASE, lst_end - ARM9_BASE
+        if le != len(a9): sys.exit('arm9: data after the autoload list')
+        entries = a9[lo:le] + struct.pack('<3I', ARENA_LO_JP, len(block), 0)
+        a9[lo:] = block + entries
+        struct.pack_into('<2I', a9, PARAMS, lst + len(block), lst_end + len(block) + 12)
+        struct.pack_into('<I', a9, ARENA_LO - ARM9_BASE, (ARENA_LO_JP + len(block) + 0x1F) & ~0x1F)
+    open(a.arm9_out, 'wb').write(a9)
+    os.makedirs(a.overlay_out, exist_ok=True)
+    for k, (_, p) in mods.items():
+        if k != 'arm9': open(os.path.join(a.overlay_out, os.path.basename(p)), 'wb').write(data[k])
+    print('strings: %d in place, %d moved; block of %d bytes (%d of code) at %08X'
+          % (inplace, moved, len(block), code, ARENA_LO_JP))
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest='cmd', required=True)
+    p = sp.add_parser('dump'); p.add_argument('module'); p.add_argument('--all', action='store_true')
+    p.add_argument('--extract', default='build/extract')
+    p = sp.add_parser('apply')
+    for k in ('extract', 'arm9_in', 'arm9_out', 'overlay_out'): p.add_argument(k)
+    p.add_argument('--resident')
+    a = ap.parse_args()
+    dump(a) if a.cmd == 'dump' else apply(a)
+
+if __name__ == '__main__':
+    main()

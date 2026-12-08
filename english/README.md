@@ -33,15 +33,22 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
    are still there for the next;
 3. `english/tools/font12.py` draws `font/latin12.txt` into a copy of the ARM9
    binary (`build/english/arm9.bin`), and `font10.py` draws `font/latin10.txt`
-   into its 10×10 font and adds `hacks/vwf10.s`;
+   into its 10×10 font and adds `hacks/vwf10.s`. It also links
+   `hacks/vwf10_measure.s` into `build/english/resident.bin`. Then
+   `english/tools/strings.py` writes the inserted words of
+   `english/text/strings/` into that ARM9 binary and into copies of the
+   overlays (`build/english/overlay/`). A word longer than the Japanese moves
+   to a block after `resident.bin` (see *Inserted words* below);
 4. `tools/ndsbuild.py` packs `build/english/itadaki_en.nds` with those files.
    A file that grew is moved after the last used byte of the ROM and the FAT
    and header 0x80 (used size) follow it. The patched ARM9 binary
-   replaces the original;
+   replaces the original. It is longer than the Japanese one, so the overlay
+   table and overlay 0, which came right after it, move to the end too;
 5. `english/tools/mkpatch.py` writes `build/english/itadaki_en.bps`, applies
    it again to check it, and writes `itadaki_en.ips` only when IPS can express
    the change. IPS offsets stop at 16 MiB and this ROM's data reaches
-   0x2A16888, so any moved file means BPS only.
+   0x2A16888, so any moved file means BPS only. Data that moved is copied
+   from the original ROM by the patch rather than stored in it.
 
 `mkpatch.py --apply <original> <patch.bps> <out>` applies a BPS patch.
 A relocated file has been tested in an emulator: a lengthened `ThemeParkSysMsg`
@@ -115,12 +122,38 @@ it was checked.
    10 px a character.
 5. `make english`, and check the screen in an emulator where you can.
 
-Some inserted words do not come from message files: the vacant-plot
-buildings and shop grades (`{2D}`, `{24}`; UTF-16 tables at `0x020B69B0` and
-`0x020B69D0`), the Monster Colosseum monsters (`0x020B8180`), spells
-(`0x020B81B0`) and avatar parts (`0x020B81BC`) are UTF-16 strings in ARM9.
-District, shop and board names come from the board data. None of these are
-translated yet.
+### Inserted words
+
+Some words are not in message files but are UTF-16 strings in the code
+modules, found through pointers. Examples are the square names on the board
+panels, the vacant-plot buildings and the shop grades (`{2D}`, `{24}`).
+`english/text/strings/<module>.txt` (`arm9.txt`, `ov11.txt`, …) translates
+them, one per line: the RAM address of the Japanese string, a space, the
+English. `python3 english/tools/strings.py dump <module>` lists a module's
+strings with their addresses (add `--all` for those with no pointer).
+
+* ASCII punctuation is written as the full-width characters the game's
+  UTF-16-to-glyph table knows (`Font_Utf16ToGlyph`); any other ASCII would
+  draw as '－'. `%ld`, `%d` and `%s` stay ASCII, because some lines go
+  through `swprintf`.
+* A translation that fits over the Japanese string is written in place.
+  A longer one moves to a block that a third autoload entry copies to
+  `0x02256FE0` when the game boots. That is the start of the main arena,
+  just after the largest overlay, and the arena now starts after the block.
+  Every pointer word to the old string is changed. An ARM9 string can be
+  named from any module; an overlay string is looked up in its own overlay
+  only, because the board overlays share one load address.
+* Give each range a width in `text/limits.cfg` (addresses in hex) and run
+  `textcheck.py`.
+
+Done: square names, buildings, shop grades and the building descriptions
+(panel and build menu), in `strings/arm9.txt`. Not done yet:
+* the Monster Colosseum monsters (`{41}`, `0x020B8180`), spells (`{43}`,
+  `0x020B81B0`) and avatar parts (`{45}`, `0x020B81BC`), to be translated
+  with the casino, shop and Wi-Fi messages that use them;
+* board, district and shop names in the board overlays (ov04–ov19). District
+  names are 16-byte fields inside the board data (seven characters and the
+  terminator), not pointers, so a longer English name needs a code change.
 
 ### Names
 
@@ -133,12 +166,12 @@ before using it.
 
 | Path | Contents |
 |---|---|
-| `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `terms.md` (English terms), `limits.cfg` (window widths) |
+| `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `strings/` (inserted words, by module and address); `terms.md` (English terms), `limits.cfg` (window widths) |
 | `english/font/` | Latin glyphs as text pixel art: `latin12.txt` (12-pixel message font), `latin10.txt` (10×10 sprite font); `charmap_en.txt` (ASCII spellings for the text inserter) |
 | `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
-| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font) |
+| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths) |
 | `english/tools/` | patch-only build scripts |
-| `build/english/` | build output: patched ROM + `.ips` (git-ignored) |
+| `build/english/` | build output: patched ROM, `.bps` (and `.ips` when possible) (git-ignored) |
 
 ## Things to remember (from the disassembly so far)
 
@@ -152,7 +185,8 @@ before using it.
   wide; `font/latin12.txt` replaces their pixels and widths.
 * Text drawn into sprites uses `TextCanvas_PutGlyph` and the 10×10 font,
   which advance a fixed 10 px; `hacks/vwf10.s` gives its Latin glyphs their
-  own widths.
+  own widths. `TextSprite_SetString` centres or right-aligns such text from
+  its length; `hacks/vwf10_measure.s` makes it use the same widths.
 * Font codes 0x189–0x18E are blank in the 10×10 font but present in the
   12-pixel one.
 * Lower-case a–z already exist in both fonts (0x16F–0x188).
