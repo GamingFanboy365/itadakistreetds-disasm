@@ -1,0 +1,1267 @@
+#### 0
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Moonbrooke Castle was just{01}
+as lovely as this, you know.
+
+#### 1
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Eek! I'm no good in places{01}
+like this. They scare me.
+
+#### 2
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Alefgard, the land made by{01}
+the great spirit Rubiss.{01}
+I must protect it!
+
+#### 4
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Poor wandering ghosts.{01}
+I hope you can rest{01}
+in peace someday.
+
+#### 5
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If I could control this statue,{01}
+monsters wouldn't stand{01}
+a chance!
+
+#### 6
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}How far do these ruins go?{01}
+Somehow, I'm scared.
+
+#### 7
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Nothing but Slimes?!{01}
+Counting them made me dizzy.
+
+#### 9
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}So the dragons here don't{01}
+attack. If only the whole{01}
+world were this peaceful.
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Baseball?{01}
+So I just hit with my staff?
+
+#### 11
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Would you all go on ahead?{01}
+I'll follow along later!
+
+#### 12
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What a strange land this is.{01}
+I wonder if I can clear it.
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a lovely town! The new{01}
+Moonbrooke should have{01}
+a castle town like this.
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Can someone like me win?{01}
+Everyone, go easy on me!
+
+#### 15
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a cute castle!{01}
+Maybe Moonbrooke could have{01}
+a castle like this. Why not?
+
+#### 16
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}To restore Moonbrooke,{01}
+I can't afford to lose.
+
+#### 17
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Today I'll try hard for the{01}
+two princes back home, too.
+
+#### 18
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Great spirit Rubiss...{01}
+Please protect me...
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Where should I go next?{01}
+Tee hee, I can't wait!♪
+
+#### 20
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I must save much more gold.{01}
+How much more to rebuild{01}
+Moonbrooke Castle...?
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll cast Holy Protection{01}
+to keep the monsters away!♪
+
+#### 22
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The contest has only begun.{01}
+I can't afford to lose, either.
+
+#### 23
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Where should I go next?{01}
+Do you know any good shops?
+
+#### 24
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Father, Mother...{01}
+Please watch over Princessa.
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sniff sniff, sniff sniff! Oh!{01}
+My old dog habits came out!
+
+#### 26
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The only shop I can buy is...{01}
+that one? I'd better hurry.
+
+#### 27
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}The shops are all sold out.{01}
+Next time I must be quicker...
+
+#### 28
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm counting on you, Mr. Die!{01}
+Here goes!
+
+#### 29
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Please, give me that number!
+
+#### 30
+{3A:0001}{3B:0000}{3C:0000}{3D:0002}Lady Rubiss, protect me...
+
+#### 31
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'm not quite at my best...{01}
+Who cast Sap on me?
+
+#### 32
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm still fine!{01}
+I'll catch up with a Kaboom!
+
+#### 33
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm all right. I can keep going.{01}
+I can't afford to lose yet!
+
+#### 34
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}The harder it gets, the more{01}
+I must look ahead. That's{01}
+how it was back then, too.
+
+#### 35
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Arf... Whimper...{01}
+(She seems to have{01}
+lost heart.)
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! I won't let{01}
+anyone call me weak{01}
+anymore!♪
+
+#### 37
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This, too, is Lady Rubiss's{01}
+guidance. Thank you,{01}
+Lady Rubiss...
+
+#### 38
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm close to 1st place?{01}
+For everyone's sake,{01}
+I must take the lead.
+
+#### 39
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I wonder what the secret{01}
+to being 1st is.{01}
+I need to find it, too.
+
+#### 40
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If I get stronger, I can{01}
+protect everyone.{01}
+I must do my best.
+
+#### 41
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm close to a promotion.{01}
+What spell will I learn next?
+
+#### 42
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I've got all four suits.{01}
+To the bank for a promotion!{01}
+I'd better hurry!
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Three suits left to go.{01}
+That way looks promising.{01}
+I smell it. Sniff sniff.
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I have two suits now.{01}
+It reminds me of when{01}
+we collected the sigils.
+
+#### 45
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Arf arf, awooo!{01}
+(She seems to be playing{01}
+with her suits.)
+
+#### 46
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What happens if someone{01}
+presses that switch? I won't{01}
+turn into a dog, will I?
+
+#### 47
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Only a few shops left?{01}
+Everyone's so quick...
+
+#### 48
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}The shops are all sold out...{01}
+Everyone, go a little easy{01}
+on me, okay?
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll keep getting promoted,{01}
+and I'll protect Moonbrooke!
+
+#### 50
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}That shop is very dangerous.{01}
+Could Safe Passage get me{01}
+past it...?
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Lady Rubiss, what should{01}
+I do...?
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Whimper...{01}
+(She looks about to cry.)
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Will I fail to protect{01}
+Moonbrooke all over again...?
+
+#### 54
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Coming on my day off?{01}
+No fair! Now you'll just have{01}
+to come again!
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Princessa is back in action!{01}
+I'll do my best again!
+
+#### 56
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I have gold, so maybe it's{01}
+time to buy stocks and{01}
+put some aside.♪
+
+#### 57
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}So to rebuild Moonbrooke{01}
+Castle, making gold with{01}
+stocks is the way to go?
+
+#### 58
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Lady Rubiss, please guide me{01}
+to one of my own shops...
+
+#### 59
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I can see my shop, but{01}
+I can't stop there.{01}
+What should I do...?
+
+#### 60
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I really want that shop.{01}
+Lady Rubiss, may I buy it?
+
+#### 61
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If I despair, darkness will{01}
+take me. Now's the time{01}
+to try my hardest.
+
+#### 62
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, you look so happy.{01}
+I'd like some happiness, too!
+
+#### 63
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Fullheal, all better!♪{01}
+I won't lose just yet!
+
+#### 64
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm in last place?{01}
+It's all right! I have{01}
+everyone on my side.
+
+#### 65
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I can't relax yet.{01}
+I must stay on my toes!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}To stay in 1st... could I{01}
+cast Kasap on everyone?{01}
+No? No? Nooo?
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I reached my target! With this{01}
+gold, I'll build Moonbrooke{01}
+Castle!
+
+#### 68
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If you win, my ancestors{01}
+will be so cross with me.{01}
+Help me, Lady Rubiss...
+
+#### 77
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Cute face or not, losing to{01}
+a monster is still a shock.
+
+#### 78
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}To think I'd lose{01}
+to a Slime like you...
+
+#### 90
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}What's wrong with me...?{01}
+I feel kind of dizzy.
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Kasaaap!♪
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you! What a nice shop!{01}
+I'll take good care of it!♪
+
+#### 118
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm sorry. I'd like that shop,{01}
+too, but I can't buy it yet.
+
+#### 119
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If I cheated like that,{01}
+my ancestors would scold me.
+
+#### 145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm letting it go to you,{01}
+so take good care of it!
+
+#### 146
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{44}, at that price,{01}
+I'd be losing out...
+
+#### 147
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This shop is very precious{01}
+to Moonbrooke.
+
+#### 148
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I like that shop...{01}
+I know! Let's trade it for{01}
+one of mine, okay?
+
+#### 149
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Dragonlord! Let's forget{01}
+the past and trade shops,{01}
+okay?
+
+#### 171
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Staaare... Oh, you noticed?{01}
+I'd like to trade shops{01}
+with you, {44}.
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you! Let's both make{01}
+them great shops!♪
+
+#### 174
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I'm sorry. That shop is{01}
+Moonbrooke's hope.
+
+#### 175
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Anyone who wants my shop,{01}
+raise your hand!♪
+
+#### 176
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I seem to be short of gold...{01}
+Is there anyone who'll take{01}
+good care of this shop?
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll make this a checkpoint{01}
+to keep the monsters out.
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Do you know any good acts?{01}
+If you do, please tell me.
+
+#### 179
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Balloons are amazing.{01}
+One hop takes you anywhere.
+
+#### 180
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}May everyone receive{01}
+Lady Rubiss's blessing.
+
+#### 181
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I don't like being lonely,{01}
+so please come, everyone.
+
+#### 182
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I need more shops from this{01}
+estate agency, or I can't{01}
+ease life at the castle.
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now's my chance.{01}
+I'll make it a Wood Shop!♪
+
+#### 184
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm glad it was cheap.{01}
+I have work to do, after all.
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Woof woof woof!{01}
+(She seems to mean it's{01}
+amazingly cheap.)
+
+#### 186
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}However cheap it is,{01}
+I don't want to pay a coin{01}
+at the Dragonlord's shop...
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}, your shop is so{01}
+easy to visit. May I{01}
+come again?
+
+#### 210
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Quite a pricey shop.{01}
+Will my purse be all right?
+
+#### 211
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}My Moonbrooke savings{01}
+are running out...{01}
+
+#### 212
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Landing on the Dragonlord's{01}
+shop... What am I doing...?
+
+#### 234
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}So {44}'s shop costs{01}
+this much. {44},{01}
+that's amazing...
+
+#### 236
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If I pay this much,{01}
+my purse will be empty...
+
+#### 237
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Arooo... Whimper...{01}
+(The price seems to be{01}
+too much for her.)
+
+#### 238
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Just like the Dragonlord.{01}
+Maybe I'm no good without{01}
+the two princes to help...
+
+#### 260
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{44}, I'm sure you'll{01}
+change this world one day...
+
+#### 262
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, it's closed today.{01}
+I was looking forward to it.
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Half price today? Then maybe{01}
+I'll buy more than usual.
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You're inviting me?{01}
+I'm so happy!
+
+#### 265
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}It was a bit pricey today...{01}
+Why did I have to come on{01}
+a day like this? Sniffle.
+
+#### 266
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This shop is just 100G?{01}
+Isn't the price a bit off?
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A flat 100G, how nice.{01}
+Anything at all for 100G?{01}
+Isn't that amazing?
+
+#### 268
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Mmph! Me, of all people,{01}
+landing on the leader's shop!
+
+#### 269
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hard times now will pay off.{01}
+I was even turned into a dog,{01}
+but look how well I am now!
+
+#### 270
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I was so close to the goal!{01}
+I won't forgive you! Grrr!
+
+#### 271
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I wanted to invest, but{01}
+I have no stocks...{01}
+I'm hopeless...
+
+#### 272
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I cast Holy Protection so{01}
+no one lays a hand on{01}
+my precious shop!♪
+
+#### 273
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right now, my Moonbrooke{01}
+savings come first!
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My shop has grown so grand!{01}
+It's all thanks to{01}
+Lady Rubiss's blessing.
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! My Moonbrooke{01}
+savings are nearly there!♪
+
+#### 276
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A little at a time is fine.{01}
+Someday it'll grow big.
+
+#### 277
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I have to show I can do this{01}
+much without my friends.
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, a Grand Cross!{01}
+Maybe I should just make this{01}
+place Moonbrooke Castle!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{37}G, done!{01}
+I'll put this gold to use{01}
+for Moonbrooke!
+
+#### 280
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Just one shop in this district.{01}
+I must expand Moonbrooke's{01}
+lands, even a little.
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What should I do with this{01}
+shop? Maybe a sweet shop?
+
+#### 282
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Maybe a pet shop here?{01}
+I'd love to be friends{01}
+with lots of dogs!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}That's my second one.{01}
+While I'm at it, I want them all.
+
+#### 284
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This is my shop, too.{01}
+I must buy more and more.
+
+#### 285
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I have two shops here!{01}
+Tee hee, I'm so happy!♪
+
+#### 286
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My third at last... Father,{01}
+I will dominate this district.
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Pant pant!{01}
+(All these shops have{01}
+her excited.)
+
+#### 288
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My third shop, at last.{01}
+But I can't stop here.
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Awooo!{01}
+(Poised for a howl of joy!)
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}As long as I'm around,{01}
+no one dominates anything!♪
+
+#### 291
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So close to buying a shop.{01}
+I'm hopeless. Must do better.
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Kaboooom!{01}
+This shop is mine now!♪
+
+#### 293
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll buy out the{01}
+dangerous shops myself.
+
+#### 294
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee, surprised?{01}
+I bought it on animal instinct.
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A checkpoint, then{01}
+Safe Passage! Now monsters{01}
+can't get through!
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I wonder if the two princes{01}
+back home could put on{01}
+a good circus act.
+
+#### 297
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The open sky feels wonderful.{01}
+I wish we'd had this, too.
+
+#### 298
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I must offer my prayers{01}
+for Father and Mother.
+
+#### 299
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Maybe I'll cook some{01}
+Moonbrooke dishes{01}
+for everyone?
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I want a few more shops.{01}
+Otherwise, I can't provide{01}
+for everyone.
+
+#### 301
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll make this a Wood Shop.{01}
+After all, now's my chance.
+
+#### 302
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Arf... A great chance, and{01}
+no gold. I'm hopeless.
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Father, I have grown{01}
+a little stronger again.{01}
+I must keep trying hard!
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Resting here won't get{01}
+me cursed, will it?
+
+#### 305
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I don't want a break today!{01}
+Can't I keep my shops{01}
+open...?
+
+#### 306
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If Moonbrooke had a bank,{01}
+would it become a rich land?
+
+#### 307
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Maybe this will make me lucky.{01}
+My life has been so hard...
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Will this change my luck?{01}
+Maybe a dashing prince will{01}
+come for me. Eek!♪
+
+#### 309
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Everyone, gather at my shop!{01}
+Let's have a nice long chat!♪
+
+#### 310
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Thank you, magmalice.{01}
+You gave me quite a fright.
+
+#### 311
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If I warp too much,{01}
+I get queasy...
+
+#### 312
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}I can go either way next?{01}
+I'll go where my staff falls.{01}
+Here goes!
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a lovely card.{01}
+I wish I could always use it.
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Am I lucky?{01}
+Thank you, Lady Rubiss!
+
+#### 315
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}What? A break, just like that?{01}
+Isn't this card rigged?
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A bonus for me?{01}
+Tee hee, when you try hard,{01}
+good things happen!
+
+#### 317
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Sniff sniff, sniff sniff.{01}
+...Oops!{01}
+I sniffed it out by habit!
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you so much! Getting{01}
+something from everyone{01}
+makes me so happy!
+
+#### 319
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I wish more gold had{01}
+come my way, though.
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I don't mind if you're{01}
+a monster, so do lots of{01}
+shopping at my shop.
+
+#### 321
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Healie, if you give me a suit,{01}
+maybe I'll teach you Fullheal?
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Monsters who get in my way{01}
+won't be forgiven. No making{01}
+mischief at my shop, okay?
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I just had to have this shop.{01}
+It was a bit pricey, but{01}
+I'm so happy!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's Lady Rubiss's guidance.{01}
+I must try even harder!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Drawing a card like this...{01}
+I'm so unlucky...{01}
+Arf...
+
+#### 326
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I can pay this much,{01}
+too, you know! Hmph!
+
+#### 327
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Pant pant!{01}
+(She seems to be trying{01}
+to bury her stocks.)
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I wanted this shop!{01}
+What a lovely venture card!♪
+
+#### 329
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I can't wait for these stocks{01}
+to rise. I'm counting on you!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I've dominated the district!{01}
+Thank you, my ancestors!{01}
+Tee hee!
+
+#### 331
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}So this is my ancestor's{01}
+cave... Great Erdrick,{01}
+please protect Princessa.
+
+#### 332
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll let these stocks go now.{01}
+I must make more gold!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I'm sorry, everyone.{01}
+Rebuilding Moonbrooke Castle{01}
+will take a long while yet...
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Father... Mother...{01}
+It seems Princessa's level{01}
+still isn't high enough...
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm Princessa, princess{01}
+of Moonbrooke. Let's have{01}
+a good game, {0D}.
+
+#### 337
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, how would{01}
+you feel if you were{01}
+turned into a dog?
+
+#### 339
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, if you give{01}
+up now, you'll never{01}
+save the world.
+
+#### 341
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}You're amazing, {0D}.{01}
+I should learn from you.
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, I won't lose!{01}
+I'm not giving up 1st place!
+
+#### 345
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, don't give up.{01}
+It's all right! If you fall,{01}
+I'll cast Kazing on you.
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, nearly at{01}
+the goal? Maybe I'll cast{01}
+Snooze to slow you down.
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Thank you,{01}
+{0D}! Come again!{01}
+I'll be waiting!
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, how's my shop?{01}
+Don't you think it's nice?{01}
+You'd better say yes...♪
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Spending that much gold,{01}
+are you sure?{01}
+Don't overdo it.
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you, {0D}!{01}
+Thanks to {0D},{01}
+I'm very rich now!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lucky you, {0D}.{01}
+My shop is closed today.
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What? Only half?{01}
+I wish you'd pay a bit more...
+
+#### 361
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}It's free today.{01}
+But next time, it's double!♪
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's a bit pricey today, but{01}
+the extra is a donation{01}
+to Moonbrooke.
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A flat price, how nice.{01}
+Oh, no, it's nothing!♪
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Somehow, a flat 100G{01}
+is nice, and yet it isn't.
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, don't let your{01}
+guard down. Everyone here{01}
+is a rival, you know.
+
+#### 371
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You made your shop stronger.{01}
+It's {0D}'s precious{01}
+shop, after all.
+
+#### 373
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Impressive, {0D}.{01}
+I need to get stronger, too.
+
+#### 375
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What a big shop! {0D},{01}
+you have a merchant's talent!
+
+#### 377
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}A Grand Cross is amazing.{01}
+Could I do one, too?
+
+#### 379
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}, you've saved{01}
+that much already?{01}
+I'd better hurry!
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Lucky, lucky!{01}
+I want a great deal, too!
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Suddenly that district is{01}
+all {0D}'s shops!{01}
+Will I be all right...?
+
+#### 385
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Today, Lady Rubiss smiled{01}
+on {0D}...
+
+#### 387
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}That's cruel, {0D}...{01}
+But I won't lose.
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr! Woof woof!{01}
+(She seems to be angry.)
+
+#### 391
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, I built that{01}
+checkpoint for everyone...
+
+#### 393
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Don't you like my circus?{01}
+I worked so hard... Sniffle.
+
+#### 395
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}You're taking my balloonport?{01}
+{0D}, you meanie!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, if you keep{01}
+being mean, Lady Rubiss{01}
+will get cross with you!
+
+#### 399
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, if you were{01}
+lonely, you could have{01}
+just told me.
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, so greedy!{01}
+I'll get you back next time!
+
+#### 403
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}That Wood Shop was my{01}
+treasure. {0D},{01}
+I won't forgive you!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's cruel, {0D}.{01}
+Next time, I'm going{01}
+to bite you!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, next time{01}
+I'll have the two princes{01}
+teach you a lesson!
+
+#### 409
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Impressive, {0D}.{01}
+You built a checkpoint to{01}
+protect the town.
+
+#### 411
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, what kind of{01}
+circus will you run? I like{01}
+the safe kind.
+
+#### 413
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, do you like{01}
+balloons? I dream of{01}
+the open sky, too.
+
+#### 415
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, what will{01}
+you pray for? For me, it's{01}
+thanks to Lady Rubiss.
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, {0D},{01}
+you don't like being alone,{01}
+either. Neither do I.
+
+#### 419
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, still want{01}
+more shops? Greedy people{01}
+aren't liked!♪
+
+#### 421
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, a Wood Shop{01}
+there? How clever.{01}
+I'm learning a lot.
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats on the promotion,{01}
+{0D}! Get stronger{01}
+and protect me, please!♪
+
+#### 424
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats, {0D}.{01}
+We girls need to be{01}
+strong, too!♪
+
+#### 425
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Rest well today, and{01}
+start again tomorrow.
+
+#### 427
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Banks are so grand.{01}
+I must try hard, too,{01}
+to restore Moonbrooke.
+
+#### 429
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, I'd love a share{01}
+of your luck!
+
+#### 430
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Luck is something you seize{01}
+with your own hands.{01}
+{0D} already did.
+
+#### 433
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Could it be, {0D},{01}
+you wanted to see me?{01}
+Tee hee, just kidding.
+
+#### 434
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}At last, I get to talk{01}
+with you, {0D}!{01}
+I've waited for this!
+
+#### 435
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I want to warp, too.{01}
+No fair, {0D}.
+
+#### 437
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Thanks to {0D},{01}
+I made a little gold.{01}
+Thank you, {0D}.
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks, {0D}!{01}
+What? Getting shy?{01}
+That's not like you.
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You helped Moonbrooke's{01}
+restoration! Tee hee!{01}
+Thank you, {0D}!♪
+
+#### 443
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}That's cruel, {0D}.{01}
+Next time we're on the same{01}
+square, I'll bite you!
+
+#### 445
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Which way, {0D}?{01}
+I think that way is better.
+
+#### 447
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you wanted{01}
+to go there? I thought{01}
+you'd go that way.
+
+#### 449
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Lucky you, {0D}.{01}
+I'd love a share of that luck.
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, it's closed?{01}
+And I was going to visit{01}
+{0D}'s shop...
+
+#### 453
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm so jealous, {0D}.{01}
+I wish I'd get a bonus, too.
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Anywhere Cards are handy.{01}
+Won't someone give me a few?
+
+#### 457
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}That's everyone's precious{01}
+gold. You have to spend it{01}
+wisely.
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}No fair, {0D}!{01}
+Ugh, just you wait!
+
+#### 461
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}All the shops got bigger!{01}
+Did you cast a spell,{01}
+{0D}?
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you were{01}
+just unlucky. I'll cast{01}
+Fullheal on you later.
+
+#### 465
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Cheer up, {0D}.{01}
+You'll win it back in no time.
+
+#### 467
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Lucky you, {0D}.{01}
+I want lots of stocks, too.
+
+#### 469
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I wanted that shop, too.{01}
+Oh, no, it's fine. Don't worry.
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}What an amazing spell...{01}
+It's like Hocus Pocus!
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, you aren't{01}
+plotting anything sneaky?{01}
+If you are, it's Kaboom!♪
+
+#### 475
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D} hit the{01}
+target, too? Oh no!{01}
+I must hurry!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome back, {0D}.{01}
+I cast Kazing again and{01}
+again, you know.
+
+#### 483
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I do like boys with short,{01}
+neat hair, though.
+
+#### 484
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a lovely hairstyle!{01}
+Maybe I'll take off{01}
+my hood, too.
+
+#### 509
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, what funny{01}
+headgear. Isn't it heavy?
+
+#### 515
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}We match! But that hood{01}
+looks a little odd{01}
+on a boy.
+
+#### 516
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That hood is just like mine!{01}
+Are you of Erdrick's line,{01}
+too, {0D}?
+
+#### 535
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bunny ears, how cute.{01}
+They suit you, {0D}.{01}
+Tee hee.
+
+#### 536
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ooh, {0D}, so cute!{01}
+Would bunny ears suit me?
+
+#### 544
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, what a{01}
+lovely dress! Would one{01}
+like that suit me?
+
+#### 546
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lucky you, {0D}.{01}
+I'd love to try on that dress!
+
+#### 578
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, your outfit{01}
+looks easy to move in. Nice!
+
+#### 582
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, that outfit{01}
+is so snug.{01}
+I wonder if I could wear it.
+
+#### 593
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}...{0D}, what{01}
+interesting tastes you have.
+
+#### 594
+{3A:0006}{3B:0000}{3C:0000}{3D:0002}Is that a bunny suit?{01}
+Would it suit me?
+
+#### 601
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you can{01}
+cast Frizz. I'm not good{01}
+at Frizz.
+
+#### 623
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek, what a cute wand!{01}
+I want that wand, too!
+
+#### 631
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a stylish tail.{01}
+I want one, too!
+
+#### 649
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Are you all right,{01}
+{0D}? I can cast{01}
+Squelch anytime.
+
+#### 659
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, {0D}! I nearly{01}
+cast Kaboom. I took you{01}
+for the Dragonlord!♪
+
+#### 661
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}We match? But {0D},{01}
+you're a boy, aren't you?
+
+#### 662
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, we match!{01}
+I'm so happy! La la la!♪
+
+#### 725
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}You can wear Erdrick's gear?!{01}
+{0D}, could you be...?
+
+#### 729
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, I never{01}
+knew you had tastes{01}
+like that...
+
+#### 730
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, is that the kind{01}
+of outfit you like? Maybe I'll{01}
+try it on... too.
+
+#### 733
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Zoma, whom my ancestor{01}
+defeated?! Has he possessed{01}
+{0D}?!
+
+#### 735
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I won't let that happen!{01}
+{0D}, let's fight{01}
+together!
+
+#### 737
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll cast Snooze on Slime{01}
+and have one less rival!♪
+
+#### 837
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I won't let you do that!{01}
+Take this! Dazzle! Kasap!{01}
+Kaboooom!
+
+#### 839
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, don't{01}
+lose heart. Keep trying,{01}
+and it'll surely pay off.
+
+#### 939
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Watch out, {0D}!{01}
+The Dragonlord is up to{01}
+something!
+
+#### 941
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Truly amazing!{01}
+I should learn from that!
+
+#### 1041
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}For once, the Dragonlord{01}
+is right. Time to get{01}
+my Snooze ready!♪
+
+#### 1043
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Of course it's not over!{01}
+Fall asleep to my Snooze!
+
+#### 1143
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats, {0D}.{01}
+Did you get a little stronger?
+
+#### 1145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Congratulations,{01}
+{0D}! You have to get{01}
+much stronger, okay?
+

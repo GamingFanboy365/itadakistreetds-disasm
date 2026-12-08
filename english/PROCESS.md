@@ -737,6 +737,21 @@ How the work is done, in general:
   not have was added. Names follow `english/text/terms.md`; other proper
   nouns are the official English ones (e.g. Robbin' Hood for カンダタ, as the
   board is Robbin' Hood Ruins; Isle Delfino; Fire Claw), checked one by one.
+* More voices: Alena's lines get a light touch of her Slavic accent
+  ("Nyet?") and call her the Tsarevna; Platypunk talks like a small-time
+  mobster ("see?", "youse"), as in Fortune Street, without its accent
+  spellings; Bianca drops her g's and says "I reckon"; the Dragonlord uses
+  "thou" for one opponent and laughs "Wah ha ha hah!"; Princessa's dog
+  habits from her curse are "Sniff sniff", "Woof", and the Japanese
+  narration in parentheses stays a parenthesis ("(She seems to be
+  angry.)"). Gumdrops speaks the Japanese's Kansai dialect as a brash
+  showman ("Splurgin'!"), Healie as a sweet child, Lakitu politely. Spells
+  and monsters use their official English names (Frizz, Kaboom, Kazing;
+  moosifer, wyrtle, funghoul), checked one by one.
+* Where a line's situation could only be inferred (a costume, a card, an
+  exchange's first speaker), it was read from the other characters' lines
+  of the same number and translated so that it does not claim more than the
+  Japanese.
 * `[14B]`, a narrow blank glyph, became an ordinary space or was dropped.
 * Tested in an emulator: Toad's opening lines on Castle Trodain ("Wow! What
   a big castle! / I'd love to make Peach's / Castle this big too!"), drawn

@@ -143,7 +143,9 @@ and `TourMsg` (tour mode; 41 blank or placeholder messages the game never
 shows stay as they are), the character names (`strings/arm9.txt`) and `avaterPartsName` (the
 dress-up items, with their copies in `strings/arm9.txt` and
 `strings/ov01.txt`), `MultiPlayMsg` (the link lobby) and `DLChildMsg`
-(DS Download Play). Message
+(DS Download Play), and the character talk in `msg/chara` (the
+balloon lines of all 22 characters, `AITalk*`, and the three helpers,
+`OjamaTalk*`). Message
 #76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words
