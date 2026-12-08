@@ -1182,7 +1182,8 @@ How the work is done, in general:
   Name and 表情 Face (the six expression buttons beside it) in the 10-pixel
   font, the 12-pixel one being too wide for the 24-pixel tabs; 残り Left
   (chance cards not yet found, before the count and /100; the old word
-  starts on row 171, so the box takes the whole strip); 曲名 Title over the
+  starts on row 171, so the box takes the whole strip, and at x 171, three
+  pixels in from the border, where Left starts too); 曲名 Title over the
   music list.
 
 ## Prompts that open beside the key hints
