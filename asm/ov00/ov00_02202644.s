@@ -7150,7 +7150,7 @@ Smap_Draw: @ 0x0220826C
 	bne .L_02208484
 	ldrb r1, [r4, #0xc]
 	ldr r0, ov00_data_0220869C
-	bl func_02035E34
+	bl BoardMap_IsRideAtSquare
 	cmp r0, #0
 	movne r0, #0
 	moveq r0, fp

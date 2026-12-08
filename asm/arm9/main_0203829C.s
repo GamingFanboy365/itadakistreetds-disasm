@@ -2136,8 +2136,8 @@ Square_GetNeighbor: @ 0x02039C34
 data_02039C54: @ 0x02039C54
 	.word 0x021BA624
 
-	arm_func_start func_02039C58
-func_02039C58: @ 0x02039C58
+	arm_func_start Square_IsLinked
+Square_IsLinked: @ 0x02039C58
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, #0

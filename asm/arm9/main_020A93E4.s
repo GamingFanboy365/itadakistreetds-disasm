@@ -7113,7 +7113,7 @@ data_020AF334: @ 0x020AF334
 	.word 0x021BF05C
 	.global data_020AF338
 data_020AF338: @ 0x020AF338
-	.word func_02034094
+	.word CommErrMsg_Destruct
 	.global data_020AF33C
 data_020AF33C: @ 0x020AF33C
 	.word 0x021BF008
@@ -18563,8 +18563,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x00000000
 	.word 0x00000000
 	.word 0x00000000
-	.word func_02034094
-	.word func_0203464C
+	.word CommErrMsg_Destruct
+	.word CommErrMsg_DeletingDestruct
 	.word 0x00000000
 	.word 0x00000000
 	.word SaveBlockOp_Destruct

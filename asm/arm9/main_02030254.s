@@ -5254,8 +5254,8 @@ data_0203408C: @ 0x0203408C
 data_02034090: @ 0x02034090
 	.word 0x04001000
 
-	arm_func_start func_02034094
-func_02034094: @ 0x02034094
+	arm_func_start CommErrMsg_Destruct
+CommErrMsg_Destruct: @ 0x02034094
 	bx lr
 
 	arm_func_start Comm_Delete
@@ -5729,8 +5729,8 @@ SaveBlockOp_DeletingDestruct: @ 0x02034608
 data_02034648: @ 0x02034648
 	.word 0x020BA5E4
 
-	arm_func_start func_0203464C
-func_0203464C: @ 0x0203464C
+	arm_func_start CommErrMsg_DeletingDestruct
+CommErrMsg_DeletingDestruct: @ 0x0203464C
 	push {r4, lr}
 	mov r4, r0
 	bl Mem_FreeThunk
@@ -7644,8 +7644,8 @@ BoardMap_DrawSquares: @ 0x02035D90
 	bl BoardMapObj_Draw
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02035DF4
-func_02035DF4: @ 0x02035DF4
+	arm_func_start BoardMap_GetRideAEnd
+BoardMap_GetRideAEnd: @ 0x02035DF4
 	ldr r1, [r0, #0x3c]
 	ldr r0, data_02035E10
 	ldr r1, [r1, #0x478]
@@ -7657,8 +7657,8 @@ func_02035DF4: @ 0x02035DF4
 data_02035E10: @ 0x02035E10
 	.word 0x00078800
 
-	arm_func_start func_02035E14
-func_02035E14: @ 0x02035E14
+	arm_func_start BoardMap_GetRideBEnd
+BoardMap_GetRideBEnd: @ 0x02035E14
 	ldr r1, [r0, #0x3c]
 	ldr r0, data_02035E30
 	ldr r1, [r1, #0x4e8]
@@ -7670,8 +7670,8 @@ func_02035E14: @ 0x02035E14
 data_02035E30: @ 0x02035E30
 	.word 0x00058800
 
-	arm_func_start func_02035E34
-func_02035E34: @ 0x02035E34
+	arm_func_start BoardMap_IsRideAtSquare
+BoardMap_IsRideAtSquare: @ 0x02035E34
 	push {r4, lr}
 	mov r4, r1
 	cmp r4, #3
@@ -7688,14 +7688,14 @@ func_02035E34: @ 0x02035E34
 	popne {r4, pc}
 .L_02035E68:
 	ldr r0, data_02035E98
-	bl func_02035E14
+	bl BoardMap_GetRideBEnd
 	cmp r4, r0
 	moveq r0, #1
 	movne r0, #0
 	pop {r4, pc}
 .L_02035E80:
 	ldr r0, data_02035E98
-	bl func_02035DF4
+	bl BoardMap_GetRideAEnd
 	cmp r4, r0
 	moveq r0, #1
 	movne r0, #0
@@ -8435,7 +8435,7 @@ BoardMap_DrawSquare: @ 0x02036174
 	str r0, [lr, #0x58]
 	ldrb r1, [r6, #0xc]
 	mov r0, r7
-	bl func_02035E34
+	bl BoardMap_IsRideAtSquare
 	cmp r0, #0
 	ldrhne r1, [r8]
 	ldr r0, [r7, #0x10]
@@ -8840,12 +8840,12 @@ BoardMap_DrawSquare: @ 0x02036174
 	beq .L_02036E60
 	mov r0, r7
 	mov r1, r6
-	bl func_02037454
+	bl BoardMap_DrawLotPanel
 	b .L_02036E6C
 .L_02036E60:
 	mov r0, r7
 	mov r1, r6
-	bl func_020373A0
+	bl BoardMap_DrawShopPanel
 .L_02036E6C:
 	ldr r0, data_02036F14
 	mov r1, #1
@@ -8858,7 +8858,7 @@ BoardMap_DrawSquare: @ 0x02036174
 	ldrsh r1, [r6, #0x10]
 	ldrsh r2, [r6, #0x12]
 	mov r0, r7
-	bl func_02037A0C
+	bl BoardMap_DrawSquareFlagIcon
 	b .L_02036F70
 	.global data_02036EA0
 data_02036EA0: @ 0x02036EA0
@@ -9280,8 +9280,8 @@ data_02037398: @ 0x02037398
 data_0203739C: @ 0x0203739C
 	.word 0x0C800400
 
-	arm_func_start func_020373A0
-func_020373A0: @ 0x020373A0
+	arm_func_start BoardMap_DrawShopPanel
+BoardMap_DrawShopPanel: @ 0x020373A0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r4, data_02037440
@@ -9339,8 +9339,8 @@ data_0203744C: @ 0x0203744C
 data_02037450: @ 0x02037450
 	.word 0x040004AC
 
-	arm_func_start func_02037454
-func_02037454: @ 0x02037454
+	arm_func_start BoardMap_DrawLotPanel
+BoardMap_DrawLotPanel: @ 0x02037454
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r4, data_020374F4
@@ -9773,8 +9773,8 @@ data_02037A04: @ 0x02037A04
 data_02037A08: @ 0x02037A08
 	.word 0x04000504
 
-	arm_func_start func_02037A0C
-func_02037A0C: @ 0x02037A0C
+	arm_func_start BoardMap_DrawSquareFlagIcon
+BoardMap_DrawSquareFlagIcon: @ 0x02037A0C
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0xc
 	ldr ip, data_02037B54

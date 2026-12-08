@@ -446,12 +446,12 @@
 	.type BoardMap_UpdateMapObj, %function
 	.set BoardMap_DrawSquares, 0x02035D90
 	.type BoardMap_DrawSquares, %function
-	.set func_02035DF4, 0x02035DF4
-	.type func_02035DF4, %function
-	.set func_02035E14, 0x02035E14
-	.type func_02035E14, %function
-	.set func_02035E34, 0x02035E34
-	.type func_02035E34, %function
+	.set BoardMap_GetRideAEnd, 0x02035DF4
+	.type BoardMap_GetRideAEnd, %function
+	.set BoardMap_GetRideBEnd, 0x02035E14
+	.type BoardMap_GetRideBEnd, %function
+	.set BoardMap_IsRideAtSquare, 0x02035E34
+	.type BoardMap_IsRideAtSquare, %function
 	.set BoardData_Get1C0, 0x02035E9C
 	.type BoardData_Get1C0, %function
 	.set BoardData_Is1C0Zero, 0x02035EAC
@@ -582,8 +582,8 @@
 	.type Square_GetExit, %function
 	.set Square_GetNeighbor, 0x02039C34
 	.type Square_GetNeighbor, %function
-	.set func_02039C58, 0x02039C58
-	.type func_02039C58, %function
+	.set Square_IsLinked, 0x02039C58
+	.type Square_IsLinked, %function
 	.set Square_FindNeighborSlot, 0x02039CB4
 	.type Square_FindNeighborSlot, %function
 	.set BlockOp_Construct, 0x02039DF0

@@ -1904,6 +1904,7 @@ arm9 02039B50 Square_GetInvestRoom           # max(0, +0x16 - +0x14); summed ove
 arm9 02039B6C Square_UpdateMaxValue          # +0x16 = +4 + District_CalcMaxValueBonus
 arm9 02039BA4 Square_GetExit                 # (square, dir, previous index): neighbour in dir if the mask for the entry from previous allows it (0xFF = any), else 0xFF
 arm9 02039C34 Square_GetNeighbor             # (square, dir 0-3): links (+0x1C8)[+0xC] byte +4+dir
+arm9 02039C58 Square_IsLinked             # (square): 1 when a Square_GetNeighbor dir 0-3 is not 0xFF, the type (+1) is not 0x12, or BoardData_Get1C0 != 0; Board_StepShopSquare searches from the square itself when 1, else from board data +0x1A8
 arm9 02039CB4 Square_FindNeighborSlot        # (square, index): dir whose neighbour == index, else 0
 arm9 020AE800 District_InitFromMapData       # (district, index, src): zero 0x38, +0x20 index, copies +0..+0x1F
 arm9 020AE89C District_Reset                 # (district, squares): squares +0x1E = +0x1D; +0x28/+0x30 = sum of values; factor 0x1000; price; shares 0
@@ -7562,12 +7563,18 @@ arm9 02035B68 MasuTex_Reload             # (obj 0x0219CEAC): MasuTex_Load(obj, 0
 arm9 02035B84 MasuTex_LoadAndAlloc       # MasuTex_Load(obj, 1); SceneBoard_Init
 arm9 02035B94 MasuTex_Load               # (obj, alloc): /masu/masu.tximg, masu.txplt, masu_ue.txplt, mise.txplt, 4_col_suji.tximg/.txplt via Tximg/Txplt_LoadToVram into obj +0..+0x2C; alloc -> VRAM from 0x020BF9AC / NNS_GfdAllocFrmPlttVram
 arm9 02035D90 BoardMap_DrawSquares       # (obj 0x0219CEAC, map 0x021BA77C, ..): when obj +0x38: BoardMap_DrawSquare for each of the map +0x4C squares (0x28 bytes at +0x50); BoardMapObj_Draw(obj +0x3C)
+arm9 02035DF4 BoardMap_GetRideAEnd       # (obj 0x0219CEAC): map obj (+0x3C) +0x478 (Map08 mover +0x41C x) < 0x78800 -> 1, else 2: the square byte +0xC value of the end that mover is at; BoardMap_DrawSquares, MovePhase_BuildDirChoices, Map08_CheckEnterSquare does the same test
+arm9 02035E14 BoardMap_GetRideBEnd       # (obj 0x0219CEAC): map obj +0x4E8 (Map08 mover +0x484 z) < 0x58800 -> 3, else 0x31
+arm9 02035E34 BoardMap_IsRideAtSquare    # (obj, square byte +0xC): 1/2 -> == BoardMap_GetRideAEnd, 3/0x31 -> == BoardMap_GetRideBEnd, other values return non-zero; BoardMap_DrawSquare (false -> index 0xF into obj +0x10), Smap_Draw (sprite +0x12)
 arm9 02036174 BoardMap_DrawSquare        # (obj, square, ..): G3 colour obj +0x34 (0x7FFF when square +0xE bit 0x40), masu texture, jump table on 0x020B72C0[square type]
 arm9 02036070 BoardMap_SetSquareColor    # (obj, rgb): +0x34, the G3 colour BoardMap_DrawSquare uses
 arm9 02036078 BoardMap_SetLightColor     # (obj, rgb): +0x36, NNS_G3dGlbLightColor(1, rgb), obj +0x3C vtable[0](r, g, b)
 arm9 02037508 BoardMap_DrawNumberPanel   # (obj, x, y, value, [sp] mtx): quad with the masu texture, then 5 digits (Num_ToDecimalDigits) with the 4_col_suji texture (obj +0x1C..+0x2C)
 arm9 020377F0 BoardMap_DrawNumber        # (obj, x, y, value, [sp] mtx): value clamped to 99999, Num_ToDecimalDigits, digit quads with the 4_col_suji texture
 arm9 02037C14 Map_CalcBounds             # (map, n): min/max of the s8 x/y pairs of the n x +0x4C 12-byte entries at +0x6C -> +0x1E/+0x20 (x0x18), +0x34..+0x40 (x0x6000), +0x24..+0x30 widened; MapNN_OnLoad
+arm9 020373A0 BoardMap_DrawShopPanel      # (obj, square): POLYGON_ATTR 0x001F00C0, TEXPLTT_BASE = (obj +0x18 + 0x020B6C5C[square +0x1C - 1]) >> 4 (>> 3 when obj +0 == 2), MI_SendGXCommand(3, 0x020B6C6C + (square +0x1C - 1) * 0x50); BoardMap_DrawSquare for type 0xB and type 0xC lot kind 7
+arm9 02037454 BoardMap_DrawLotPanel       # (obj, square): same as BoardMap_DrawShopPanel with lot kind (square +2) as the index into 0x020B6E9C / 0x020B6EAC; BoardMap_DrawSquare for type 0xC lots other than kind 7
+arm9 02037A0C BoardMap_DrawSquareFlagIcon # (obj, x, z, flags = square +0xE, [sp] mtx): icon 4/0/1/2/3 for flag bit 0x1/0x2/0x4/0x8/0x20 (none for 0x10), height bobbing by the 0x020AF370 sine table at frame [0x0219CE9C], list 0x020B7124 + icon*0x50; BoardMap_DrawSquare when square +0xE & 0x3F
 # --- players and squares
 arm9 02037EC4 Player_RunPad              # bx PlayerCtl_RunPad(player +0x2C4); Board_RunPads
 arm9 02038334 Player_SetComputerControlled  # (player, on): +0x184
@@ -8386,7 +8393,7 @@ ov00 02223ECC BoardCmd_StaticInit            # sinit[38] (last entry): 0x0222E07
 # --- leftovers in earlier files
 ov00 021D37C0 CasinoEvt_ApplyCard6B6D        # (this, player): card +0x3C 0x6B: unless player +0x1BC bit 2, BoardFx_GetMarkAtPos(player pos + 0x6000 y, 2), returns 0xF; 0x6D: Player_SetStatusBits(0x100), PlayerStatusFx_Create(1), returns 0x14; else 0; caller CasinoEvt_Cards6A6B6D
 ov00 021D49AC Board_PickRandomOwnedShop      # squares of map 0x021BA77C (+0x4C count, +0x50 array) of type 0xB, or 0xC with byte +2 == 7, owned (+0x1D != 0x7F): counts them, then returns the index of number (board state +0x20 >> 4) mod count (_u32_div_f), -1 if none; caller ChanceEvt_ShopPriceDown50
-ov00 021E31F8 MovePhase_BuildDirChoices      # (player, choices[4]): MIi_CpuClear32, per direction Square_GetExit(square, dir, player +0x1C0): bit 0 present, bit 1 back to the previous square, +1 exit, +2 Square_GetAngleTo; map 8 filter via func_02035E14/func_02035DF4; layout read by MovePhase_PickDirChoice
+ov00 021E31F8 MovePhase_BuildDirChoices      # (player, choices[4]): MIi_CpuClear32, per direction Square_GetExit(square, dir, player +0x1C0): bit 0 present, bit 1 back to the previous square, +1 exit, +2 Square_GetAngleTo; map 8 filter via BoardMap_GetRideBEnd/BoardMap_GetRideAEnd; layout read by MovePhase_PickDirChoice
 
 # ===== ov01: shops, collections, item trade, lobby/avatar trade, free play setup, score screens, keyboards, static initializers =====
 # --- ov01 avatar shop (SceneAvatarShop): part list object at mode +8 ("ShopList": +0 tab, +4 cursor row, +8 selected index,
@@ -9800,7 +9807,7 @@ ov10 0224EBCC Map06_UpdateSquareMove   # BoardMapObj_UpdateSquareMove; returns +
 ov10 0224EBEC Map06_IsEventBusy   # vt+0x10: state +0x9C != 0
 # --- ov12
 ov12 0224E814 Map08_BuildStepTables   # vt+0x2C; same code as Map06_BuildStepTables (layouts 0 and 1 into +0x28 / +0x2C)
-ov12 0224E91C Map08_CheckEnterSquare   # vt+0x40 override: type 0x12 squares with byte +0xC 1/2 pass only by mover +0x41C x (+0x478) vs 0x78800, 3/0x31 by mover +0x484 z (+0x4E8) vs 0x58800; same tests as func_02035DF4/func_02035E14
+ov12 0224E91C Map08_CheckEnterSquare   # vt+0x40 override: type 0x12 squares with byte +0xC 1/2 pass only by mover +0x41C x (+0x478) vs 0x78800, 3/0x31 by mover +0x484 z (+0x4E8) vs 0x58800; same tests as BoardMap_GetRideAEnd/BoardMap_GetRideBEnd
 ov12 0224F21C Map08_StartEvent   # vt+0x0C: kind 0 -> state +0x530 = 2, kind 1 -> 6
 ov12 0224F240 Map08_SaveState   # vt+0x08 (Board_SaveState): save +0x670 bit 0 = (+0x478 == 0xB6000), bit 1 = (+0x4E8 == 0x92000)
 ov12 0224F28C Map08_LoadState   # vt+0x04 (Board_LoadState): Map08_ApplyLayoutOffsets; +0x478 = 0xB6000 / 0x3B000 and +0x4E8 = 0x92000 / 0x1F000 from save +0x670 bits 0/1
@@ -10435,6 +10442,8 @@ arm9 02059DA0 Camera_SetGoalXZAndSnap   # Camera_SetGoalXZ, then target x/z +0xC
 arm9 02059DF4 Camera_StartTimedMove   # (cam, goal, frames, move xz): per-step deltas +0x84..+0x98 = (goal - cam+0x60..) * 2/frames (hardware divider, Util_AngleDiff), +0x9A = frames; caller Turn_ShowStartMessage
 arm9 02059F4C Camera_StepTimedMove   # caller Camera_Update while +0x9A > 0: VEC_Add of the deltas +0x84, +0x6C/+0x70 += deltas, Util_AngleStepToward on +0x72, +0x9A -= 2
 arm9 02059FA8 CommErrMsg_Init   # (obj, msg panel, x): +0xC = MsgPanel, +0x10, tail DWC_ClearError; objects 0x021BF05C, 0x02246614 (SceneWfcConnect_Init), 0x02246BC8 (Friend_OnCommError)
+arm9 02034094 CommErrMsg_Destruct       # bx lr; vtable 0x020BA5D4 +0; registered with CxxRt_RegisterGlobalObject for 0x021BF05C (SceneCommError_StaticInit), 0x02246614 and 0x02246BC8 (ov01)
+arm9 0203464C CommErrMsg_DeletingDestruct # vtable 0x020BA5D4 +4: Mem_FreeThunk(this)
 arm9 02059FBC CommErrMsg_Start   # (obj, dwc, a, b, code): +0x14 = 0x7FFFFFFF, clears the 5-entry queue +0x20; dwc == 1 -> CommErrMsg_QueueDwcError, else CommErrMsg_QueueWirelessError
 arm9 0205A03C CommErrMsg_Update   # +0x14 != 0x7FFFFFFF and MsgPanel_CheckDone(+0xC): Snd_PlaySe(0x8F), MsgPanel_ShowTypedMsg of the next queued (id, arg), else +0x14 = 0x7FFFFFFF
 arm9 0205A0C8 CommErrMsg_Exit   # empty; called on the same objects by SceneCommError_Exit, SceneWfcConnect_Exit, ScenePark_Exit
@@ -10767,7 +10776,7 @@ arm9 020AF1F4 Wireless_StaticInit   # arm9 sinit[3]: 0x021B5780 +2 = halfword 0x
 arm9 020AF210 TextBox_StaticInit   # arm9 sinit[4]: TextBox_Construct(0x021BA080) (BoardCmd_OpenTextBox's box), TextBox_Destruct registered via CxxRt_RegisterGlobalObject
 arm9 020AF23C CasinoWin_StaticInit   # arm9 sinit[5]: CasinoWin_Construct(0x021BA25C), CasinoWin_Destruct registered via CxxRt_RegisterGlobalObject
 arm9 020AF268 GameData_StaticInit   # arm9 sinit[6]: vtable 0x020BB334 on the 4 players (0x021BA8EC, 0x2C8), 0x020BD740 on the extra charas (0x2D8), WifiData_Construct(+0x37B0), GameData_StaticDestruct registered
-arm9 020AF2E4 SceneCommError_StaticInit   # arm9 sinit[7]: MsgPanel_Construct(0x021BF0A4) + MsgPanel_Destruct; 0x021BEFEC +0x70 (CommErrMsg 0x021BF05C) vtable 0x020BA5D4, func_02034094 registered
+arm9 020AF2E4 SceneCommError_StaticInit   # arm9 sinit[7]: MsgPanel_Construct(0x021BF0A4) + MsgPanel_Destruct; 0x021BEFEC +0x70 (CommErrMsg 0x021BF05C) vtable 0x020BA5D4, CommErrMsg_Destruct registered
 arm9 020AF340 SceneTradePartnerLost_StaticInit   # arm9 sinit[8]: MsgPanel_Construct(0x021BF24C), SceneTradePartnerLost_StaticDestruct registered for 0x021BF248
 
 # ===== NitroSDK leftovers: arm9 WBT (old single-file version; descriptive names where no source exists), MB game-info/fake-child, OS/FS/MI; arm7 WM valarm/port, flash, RTC, SPI, TP, PM, MIC, CTRDG, SND, OS, syscall veneers =====

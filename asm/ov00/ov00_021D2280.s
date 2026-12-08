@@ -7209,7 +7209,7 @@ Board_StepShopSquare: @ 0x021D7C3C
 	mov r1, #0
 	mov r0, r6
 	str r1, [sp]
-	bl func_02039C58
+	bl Square_IsLinked
 	cmp r0, #0
 	add r2, sp, #0
 	bne .L_021D7CA4

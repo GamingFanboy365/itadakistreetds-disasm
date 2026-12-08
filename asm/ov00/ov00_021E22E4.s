@@ -1245,13 +1245,13 @@ MovePhase_BuildDirChoices: @ 0x021E31F8
 	bne .L_021E32B4
 .L_021E3290:
 	mov r0, fp
-	bl func_02035E14
+	bl BoardMap_GetRideBEnd
 	cmp r6, r0
 	beq .L_021E32B4
 	b .L_021E32F0
 .L_021E32A4:
 	mov r0, fp
-	bl func_02035DF4
+	bl BoardMap_GetRideAEnd
 	cmp r6, r0
 	bne .L_021E32F0
 .L_021E32B4:
