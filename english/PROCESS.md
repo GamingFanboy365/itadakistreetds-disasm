@@ -1120,6 +1120,11 @@ How the work is done, in general:
   from an ellipse fitted to the rows above and below the word (centre
   39.5, 152.5; half-axes 18.7 x 14.26). Comment then goes over it with
   `bg=-1`.
+* The three green labels are bold (`bold=1`) with a solid dark-green
+  outline (6) round them, so they read like the heavy Japanese ones. Bold
+  widens each stroke a pixel to the right, except where that would close a
+  one-pixel gap (the m), and then draws the outline and shadow again round
+  the wider strokes.
 
 ## Prompts that open beside the key hints
 

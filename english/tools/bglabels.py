@@ -131,10 +131,20 @@ def words(text, ink, room=999, gap=1):
             out[(x, y)] = ink['outline']
         else:
             out[(x, y)] = ink[k]
-    if ink['bold']:                             # each stroke (and its shadow) one pixel wider, to the right
-        for want in ('shadow', 'letter'):
-            for (x, y), k in list(q.items()):
-                if k == want and out.get((x + 1, y)) != ink['letter']: out[(x + 1, y)] = ink[k]
+    if ink['bold']:
+        # each stroke a pixel wider to the right, unless that would close a
+        # one-pixel gap (m, w); the outline and shadow drawn again round it
+        thin = {p for p, k in q.items() if k == 'letter'}
+        L = thin | {(x + 1, y) for x, y in thin if (x + 2, y) not in thin}
+        out = {}
+        for x, y in L:
+            if (x + 1, y + 1) not in L: out[(x + 1, y + 1)] = ink['shadow']
+        if ink['outline'] >= 0:
+            for x, y in L:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        if (x + dx, y + dy) not in L: out[(x + dx, y + dy)] = ink['outline']
+        for p in L: out[p] = ink['letter']
     if not out: return {}, 0
     x0 = min(x for x, _ in out); x1 = max(x for x, _ in out)
     if x1 - x0 + 1 > room and gap: return words(text, ink, room, 0)
