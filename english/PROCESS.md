@@ -1243,6 +1243,27 @@ How the work is done, in general:
   sample line after it, `9 アバターパーツアアア`, and the rows of ア and 料
   are in tiles neither map names, and stay.
 
+## The shop (Other_scene/shop)
+
+* `shop_bg_01.icg` serves maps `shop_bg_01`, `_03`, `_05`, `_07`, `_08` and
+  the sheet `_09` (32 x 111). Its tabs and owned bands are the item
+  exchange's pixels index for index (only the palette differs: pink and
+  purple), so they take the item exchange's entries unchanged: the sheet's
+  tab rows sit where `avaex_bg_04`'s do, its bands 448 rows lower; `_03`,
+  `_05` and `_07` show the first tab row 40 rows higher, and Owned at row
+  152.
+* つけているアイテム: Now Wearing (shopMsg already says "You're wearing this
+  item"), on the banner of `_01`. White on the orange bar, the dark
+  outline as its shadow too, as on the trade lobby's banner (a light
+  shadow closed the W). The original's light top row shows between some
+  glyph tops on the row below; `soft=6 near=3` wipes those pixels so the
+  fill does not spread them into a dash.
+* The worn-item list's labels (`_01` blue, `_08` cyan; the same pixels):
+  あたま · からだ · て · そのた → Head · Body · Hands · Other, white
+  with the dark outline, centred in the label's pill (x 66-109, 32 rows
+  apart).
+* `0アバターパーツ名` is in tiles no map names; the items' names are text.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
