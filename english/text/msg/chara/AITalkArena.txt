@@ -1,0 +1,1515 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}In other kingdoms' castles,{01}
+I always wonder how thick{01}
+the walls are.
+
+#### 1
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It feels like this place is{01}
+full of monsters! I'm getting{01}
+all excited!
+
+#### 2
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just once, I'd love to fight{01}
+the legendary hero Erdrick!
+
+#### 4
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ghosts? I'll knock out{01}
+every last one of them!{01}
+Come and get me!
+
+#### 5
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I was so amazed when this{01}
+Colossus moved. Oh, those{01}
+were the days.
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ruins like this always have{01}
+a strong boss, right?{01}
+Hee hee, I can't wait!
+
+#### 7
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Nothing but slimes!{01}
+Somehow it warms my heart!
+
+#### 9
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Are Yoshis strong, I wonder?{01}
+Isn't there anyone here{01}
+who'll spar with me?
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Is there a tournament here?{01}
+I'll take you all on!
+
+#### 11
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Seems strong monsters live{01}
+here! I'm getting excited!
+
+#### 12
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Perfect for my training!{01}
+Could I just stay here{01}
+forever?
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}The sun is so bright!{01}
+It fills me with energy!
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You want a match with me?{01}
+Come at me anytime!
+
+#### 15
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A life surrounded by Toads{01}
+looks like so much fun.
+
+#### 16
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}All right, here I go,{01}
+full power!!
+
+#### 17
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I'm ready anytime!{01}
+Come and get me!!
+
+#### 18
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If only this die were a bit{01}
+heavier, it would make{01}
+good training.
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I sense an amazing aura{01}
+from everyone. I'm getting{01}
+all excited!
+
+#### 20
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Hey, everyone!{01}
+Go easy on me and{01}
+you'll be sorry!
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It feels like I'm off on a{01}
+new adventure! How exciting!
+
+#### 22
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Isn't there a martial arts{01}
+tournament somewhere? I{01}
+want to test my strength!
+
+#### 23
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Even if it's just a game,{01}
+once I'm in, it's victory{01}
+or nothing!!
+
+#### 24
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oy! I don't really get it,{01}
+but what will be, will be!!
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Won't someone be my{01}
+sparring partner? I need{01}
+to move my body more!
+
+#### 26
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, there aren't many shops{01}
+left to buy! I'd better{01}
+pick up the pace.
+
+#### 27
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Aaah!!{01}
+There are no shops left{01}
+to buy!
+
+#### 28
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Hyaaah! Fly!!
+
+#### 29
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Give me a good roll,{01}
+or I'll smash you to bits!!
+
+#### 30
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Where will I land next?{01}
+Here I go!
+
+#### 31
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Everyone's pushing too hard.{01}
+At that pace, you won't last{01}
+to the end of the fight!!
+
+#### 32
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Huh? I'm in last place?{01}
+Not yet! The real fight{01}
+starts now, right?
+
+#### 33
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Me, in last place...?{01}
+Then why not settle it{01}
+with fists? ...Nyet?
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What?! Me, in last place?{01}
+I refuse to accept that!
+
+#### 35
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Hmm... I really should{01}
+live my life as a fighter.
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha ha ha!{01}
+I'll take the win{01}
+just like this!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hey, everyone! Get me{01}
+more and more excited!
+
+#### 38
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You've all done well.{01}
+Leave the rest to me!
+
+#### 39
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hee hee, maybe it's time{01}
+I got serious?
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Almost at my promotion!{01}
+I want to dash straight{01}
+to the bank!
+
+#### 41
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Almost promoted!{01}
+Ooh! I can't wait!
+
+#### 42
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I have all the suits, but{01}
+the bank is so far away.{01}
+Shall I plow right through?
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Got my first suit!{01}
+Now full speed ahead!
+
+#### 44
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Half the suits now?{01}
+Hmm, is there no shortcut?
+
+#### 45
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Three suits at last.{01}
+I'll keep on running!
+
+#### 46
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What is that switch?{01}
+Mmm, I'm itching to{01}
+try it...
+
+#### 47
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Few shops left means...{01}
+could it be a battle royale?!{01}
+All right, come at me!!
+
+#### 48
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The shops are sold out?{01}
+That means the no-holds-{01}
+barred battle begins!
+
+#### 49
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Just hearing the word{01}
+"promotion" makes my heart{01}
+flutter! Sigh...
+
+#### 50
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I refuse to land on such{01}
+a pricey shop! If I do,{01}
+I'll smash it flat!
+
+#### 51
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Tsarevna Alena doesn't give{01}
+up over a thing like this!
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Me, about to go bankrupt?!{01}
+Ugh! I can't stand this!
+
+#### 53
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Climbing back up from here{01}
+is what makes you{01}
+a true fighter!
+
+#### 54
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ahh, a good sleep! I feel{01}
+refreshed! Hm? Did someone{01}
+come by?
+
+#### 55
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I trained all day long,{01}
+so I feel refreshed!{01}
+Here I go!
+
+#### 56
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I want some stocks soon!{01}
+Time to earn big, fast!
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh! I never bought stocks.{01}
+I must dash and buy some!
+
+#### 58
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I want to invest, but...{01}
+Grr, die!{01}
+I'll smash you!
+
+#### 59
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Time to invest and beat{01}
+everyone to a pulp!
+
+#### 60
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hee hee... I'd love to hit{01}
+someone with my special{01}
+move: the buyout.
+
+#### 61
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Don't mope over a little{01}
+thing like that! If you get{01}
+hit, just hit back!
+
+#### 62
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I can't fall behind either!{01}
+Here I go!!
+
+#### 63
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Huh? I'm in last place?{01}
+Ready, everyone? Better{01}
+dodge, or it'll hurt!
+
+#### 64
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Time to go all out!{01}
+I don't plan to stay{01}
+in last forever!
+
+#### 65
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm first, but I can't let{01}
+my guard down yet. Focus!{01}
+Hi-yah!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Being on top feels great.{01}
+I must aim higher still!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I'll charge on to the bank!{01}
+I'll show you all how{01}
+strong I am!!
+
+#### 68
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I don't want to lose to{01}
+the likes of him!{01}
+Can't I just beat him up?
+
+#### 69
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}With Princessa, I can't{01}
+exactly say, "Let's settle{01}
+it with fists"...
+
+#### 71
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}How dare you, Kiryl!!{01}
+You'll be sorry later,{01}
+just you wait!
+
+#### 73
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh! Losing to a kid!{01}
+That's so frustrating!!
+
+#### 76
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Stop right there! Want{01}
+the win? Then first, take{01}
+my Knuckle Sandwich!
+
+#### 78
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Keep going like that and{01}
+I'll turn you into jelly!
+
+#### 79
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}There's more to it than{01}
+just jumping around!
+
+#### 80
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I thought you always hid{01}
+behind your brother, but{01}
+you're pretty crafty!
+
+#### 82
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}I can't lose to a tomboy{01}
+like you!!
+
+#### 90
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Huh... For some reason,{01}
+I can only think about{01}
+Kiryl...
+
+#### 91
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Striking at a rival's weak{01}
+spot is only natural{01}
+for a fighter!
+
+#### 92
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, won't you buy my shop?{01}
+If you don't, I'll punch you!
+
+#### 96
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Kiryl, sorry, but won't you{01}
+buy my shop? You wouldn't{01}
+say no, would you?
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee!{01}
+I bought a nice shop!
+
+#### 118
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sorry, I don't buy{01}
+things I don't need.
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}No going easy, remember?{01}
+We promised!
+
+#### 120
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoo-hoo!!{01}
+Won't you sell me this shop?{01}
+I've fallen for it!
+
+#### 124
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Kiryl! I want you to sell{01}
+me this shop! You wouldn't{01}
+refuse, would you?
+
+#### 145
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Fine, it's yours.{01}
+But if you don't treat it{01}
+well... watch your back!
+
+#### 146
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Listen, you. Keep that up,{01}
+and my fist won't stay{01}
+quiet, you know?
+
+#### 147
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sorry, this one's not for{01}
+sale. If you want it so{01}
+badly, beat me and take it!
+
+#### 148
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, hey! How about a shop{01}
+trade on these terms? It's{01}
+not bad for either of us!
+
+#### 152
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Kiryl! Let's trade shops,{01}
+okay?
+
+#### 171
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Hey, hey, {44}!{01}
+Trade shops with me?
+
+#### 173
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Fine. But take good care of{01}
+it. Oh, and no breaking{01}
+the walls!!
+
+#### 174
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Not this shop.{01}
+I just can't give it up.{01}
+Sorry.
+
+#### 175
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I think I'll sell this shop.{01}
+Anyone want it?
+
+#### 176
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, I'm short on gold...{01}
+Isn't there anyone who'll{01}
+pay a lot for this shop?
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll make this a checkpoint.{01}
+Everyone, pass through lots!
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Could I be in a circus too?{01}
+Then I'd fight bulls{01}
+and tigers!
+
+#### 179
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The sky feels so nice.{01}
+I want to see how far{01}
+a balloon can fly!
+
+#### 180
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Maybe I'll raise lots of{01}
+priests who know{01}
+martial arts?
+
+#### 181
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hee hee, I hope to meet all{01}
+sorts of strong people{01}
+at this bar!
+
+#### 182
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll make this an estate{01}
+agency and buy up more{01}
+and more!
+
+#### 183
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}It's about time.{01}
+I'll make a Wood Shop and{01}
+strike all at once!
+
+#### 184
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, a cheap shop!{01}
+While I'm here, maybe{01}
+I'll buy lots?
+
+#### 185
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So cheap, what a help!{01}
+At this price, maybe{01}
+I'll come again?
+
+#### 186
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You're the king of monsters,{01}
+and this is all the power{01}
+you have? What a letdown.
+
+#### 189
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This is Kiryl's shop?{01}
+Plain, just like Kiryl.
+
+#### 208
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{44}'s shop is so{01}
+cheap, what a help!
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}What?! Isn't this shop a bit{01}
+pricey? Is this normal out{01}
+in the world?
+
+#### 211
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ngh... Quite a blow.{01}
+But this is nothing yet!
+
+#### 215
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ki-ryl!!{01}
+...I'm not speaking to you{01}
+anymore!
+
+#### 234
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{44}'s shop is{01}
+a little pricey...
+
+#### 236
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}T-too expensive!{01}
+I'll kick this shop down!
+
+#### 237
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What?! This is way too much!{01}
+You'll pay for this!{01}
+Grrr!
+
+#### 239
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Use this gold to rebuild{01}
+your kingdom...
+
+#### 241
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}...Kiryl, you big dummy!!
+
+#### 242
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}This price is way too high!{01}
+Bianca, how could you...
+
+#### 243
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}You... are sure to grow up{01}
+to be somebody big.
+
+#### 249
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Oy!! How mean!{01}
+Next time, I'll pull out{01}
+that mustache! Remember!!
+
+#### 262
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh my, closed?{01}
+And I was going to buy{01}
+some new gear! Hee hee.
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What? Half price is fine?{01}
+Hee hee, thank you!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Free entry? Are you sure?{01}
+Come visit my castle{01}
+next time!
+
+#### 265
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I won't stand for a rip-off!{01}
+Manager, come out here!!
+
+#### 266
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What?! This shop for 100G?{01}
+I refuse to accept that!
+
+#### 267
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Buying lots of things while{01}
+they're cheap... I think{01}
+Kiryl does that a lot.
+
+#### 268
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oy! I walked into the{01}
+leader's shop! I still have{01}
+a lot to learn...
+
+#### 269
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Things may be tough now,{01}
+but I hope this gold helps{01}
+you turn it around. Go!
+
+#### 270
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I was one step from the{01}
+goal! You'll pay for this{01}
+later, just you wait!
+
+#### 271
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Seeing the right move to{01}
+make is part of a fighter's{01}
+discipline!
+
+#### 272
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Shoring up your defense is{01}
+also part of a fighter's{01}
+discipline.
+
+#### 273
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Call it a fighter's instinct.{01}
+Seems better to do nothing{01}
+right now.
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Look, look! It keeps getting{01}
+stronger and stronger,{01}
+just like me!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha ha ha!{01}
+This is my true power!
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Even a little rise makes me{01}
+happy. In training too,{01}
+every bit adds up.
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, maybe I'll make it{01}
+bigger than Zamoksva Castle?
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Look, look! Amazing, right?{01}
+Now you all know just{01}
+how strong I am!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}All right, on to victory!{01}
+First place has to be mine!
+
+#### 280
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My first shop!{01}
+Hmm, what kind of shop{01}
+should I make it?
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hmm, I want a Weapon Shop.{01}
+Ah... weapons are so{01}
+wonderful...
+
+#### 282
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}How about a shop that{01}
+teaches martial arts?{01}
+It might be a hit!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All right! Shop number two!{01}
+Let's keep it going!
+
+#### 284
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yay! A second shop in the{01}
+same district! What kind{01}
+would you all make?
+
+#### 285
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Going smoothly!{01}
+I'm always open, everyone,{01}
+so come shop lots!
+
+#### 286
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hee hee, space out and{01}
+I'll dominate this district!!
+
+#### 287
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Almost dominated? Then I{01}
+must snatch it away, no{01}
+matter what!
+
+#### 288
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Almost dominated! From here{01}
+on, my tactic is{01}
+Show No Mercy!!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hee hee, district dominated!!{01}
+This is what I can do when{01}
+I get serious!
+
+#### 290
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}As long as Tsarevna Alena{01}
+still breathes, no one{01}
+dominates anything!
+
+#### 291
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oy! I'm out of gold!!{01}
+Did I spend too much...?
+
+#### 292
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Go!{01}
+A critical hit!
+
+#### 293
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Take this: a terrific blow!
+
+#### 294
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Tsarevna Alena doesn't just{01}
+stand by and watch!
+
+#### 295
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I built it myself, but...{01}
+checkpoints make me want{01}
+to kick them down.
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoo-hoo!! Now beginning:{01}
+Alena versus the Tiger!!
+
+#### 297
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Balloons are so handy, but{01}
+how high can they fly,{01}
+I wonder?
+
+#### 298
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A shrine of fighting priests.{01}
+Doesn't that sound great?
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Lots of strong people will{01}
+come to a bar.{01}
+Isn't that exciting?
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll take every one of{01}
+the remaining shops!
+
+#### 301
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A Wood Shop looks like it'd{01}
+break if I touched it.{01}
+That scares me a little.
+
+#### 302
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oy! I had a chance to get{01}
+a vacant plot!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right! With this salary,{01}
+I'll race all the way{01}
+to the goal!!
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}For me, a day off is a day{01}
+of nothing but training!
+
+#### 305
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Was someone about to come?{01}
+Well, no use complaining.
+
+#### 306
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I like that I can go either{01}
+way, but banks just feel{01}
+so stuffy.
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha! Everyone,{01}
+come and shop lots!
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, may I get{01}
+luckier and luckier!
+
+#### 309
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Everyone's here, so let's{01}
+have a contest of strength!
+
+#### 310
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It's nice of you to carry{01}
+me, but hmm...{01}
+It feels so odd.
+
+#### 311
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}I'm no good with these...{01}
+Ugh, I feel sick...
+
+#### 312
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Next time I can go either{01}
+way! I need to think{01}
+about which one!
+
+#### 313
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Going anywhere you like is{01}
+so handy! Just like Zoom!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, lucky!{01}
+A gift from the god of{01}
+martial arts, maybe?
+
+#### 315
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hmm, an unplanned day off...{01}
+Nice, but complicated.{01}
+Well, no use worrying!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A bonus! I want to spend{01}
+it on something fun!{01}
+Maybe some new weapons!
+
+#### 317
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks to this card, I'm{01}
+much closer to a promotion.
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks, everyone!{01}
+Leave it to me to put{01}
+this gold to good use!
+
+#### 319
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, this little?{01}
+I can't buy much with that.
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey! You there, goodybag!{01}
+Come and stop at my shops{01}
+lots and lots!
+
+#### 321
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Perfect timing, Healie!{01}
+Hand over lots of suits!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, Lakitu! Close my shops{01}
+and you'll be sorry!
+
+#### 323
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ha ha ha ha!{01}
+That's what you get for{01}
+letting your guard down!
+
+#### 324
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hee hee, I'm on a roll.{01}
+Let's keep it going!
+
+#### 325
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Waaah! I don't want a card{01}
+like this!!{01}
+I'll rip it up!
+
+#### 326
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Can't I just rip it up{01}
+without paying?
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha ha!{01}
+I'm so lucky!
+
+#### 328
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I meant to buy that shop{01}
+from the start, so of course{01}
+it's mine now!
+
+#### 329
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hee hee, you think I'd leave{01}
+stocks like these alone?
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha ha! Looking down from{01}
+up high feels absolutely{01}
+fantastic!!
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yes, yes! This spot up by{01}
+the head has the best view!
+
+#### 332
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Better get rid of these{01}
+stocks. A fighter needs{01}
+good judgment!
+
+#### 333
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Me, bankrupt?!{01}
+I refuse to accept it!!
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Me, bankrupt...{01}
+It's so frustrating!
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I'm Alena, Tsarevna of{01}
+Zamoksva! I won't go easy{01}
+on you, {0D}!
+
+#### 336
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}I'm Alena, Tsarevna of{01}
+Zamoksva! Nice to meet you,{01}
+{0D}!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, when you're{01}
+free later, how about a{01}
+spar? I sense an aura.
+
+#### 338
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}I've never had many girl{01}
+friends, so I'm so happy{01}
+to meet you, {0D}!
+
+#### 339
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}...? Isn't it time{01}
+to get serious? You're{01}
+better than this, right?
+
+#### 340
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Are you okay, {0D}?{01}
+You can still do it!{01}
+Fight on!
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, you're better{01}
+than I thought! But I'm not{01}
+giving up yet either!
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Sorry, but I won't let{01}
+{0D} take the top!
+
+#### 344
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Friend or not, I won't let{01}
+{0D} take the top!
+
+#### 345
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Give up, and it's game over{01}
+right there!! Hang in there,{01}
+{0D}!
+
+#### 346
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'd love to help, but{01}
+spoiling you is wrong...{01}
+Keep going, {0D}!
+
+#### 347
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I did my best too...{01}
+This time, {0D} got{01}
+lucky. Next time, fists?
+
+#### 348
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I underestimated{01}
+{0D}. Next time, I'll{01}
+be serious from the start!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha! {0D}, you{01}
+could pay me even more,{01}
+you know?
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}! Since you came{01}
+all this way, buy the most{01}
+expensive thing here!
+
+#### 351
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks for visiting my shop!{01}
+I'll be sure to go to{01}
+{0D}'s shop next!
+
+#### 352
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, thank you,{01}
+{0D}. Since you're{01}
+here, look around more!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}, you're more{01}
+generous than I thought!{01}
+I'll charge more next time!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ha ha ha ha!{01}
+Feel free to come again,{01}
+you know?
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, how mean!{01}
+Come on my day off again{01}
+and I won't forgive you!
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Why come on a day like this?{01}
+Don't blame me if you get{01}
+hurt later!
+
+#### 360
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}No fair, {0D}!{01}
+Didn't you promise not to{01}
+come on days like this?!
+
+#### 361
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'll let it go today. But{01}
+come back to my shop again!{01}
+Got it, {0D}?
+
+#### 362
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Don't worry about it today.{01}
+Take your time, {0D}.
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my? I think I made{01}
+more than usual!{01}
+Thanks, {0D}!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha ha.{01}
+Flat rates are great!{01}
+They feel cheap, right?
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What?! {0D} finally{01}
+came, and it's a flat-rate{01}
+day!
+
+#### 369
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Lack of training is the{01}
+cause! You still need{01}
+more practice!
+
+#### 371
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Doing that makes it so much{01}
+less fun! Don't you think{01}
+so too, {0D}?
+
+#### 373
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow, {0D}, you're{01}
+amazing! Teach me{01}
+sometime too!
+
+#### 375
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}That's a big building now!{01}
+It'll be worth smashing.{01}
+What? I can't smash it?
+
+#### 377
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Even I can't smash a shop{01}
+this big. I'll just have{01}
+to steer clear...
+
+#### 379
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}What?! You hit the target{01}
+already?! I can't lose!{01}
+Game on, {0D}!
+
+#### 380
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}What?! {0D} did?!{01}
+Hmm... Friend or not,{01}
+I can't lose!
+
+#### 381
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, you're pretty{01}
+crafty that way!
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm... I have to stop{01}
+{0D} from dominating{01}
+somehow...
+
+#### 385
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}What?! District dominated?!{01}
+{0D}, you're tougher{01}
+than you look...
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, {0D}!{01}
+You weren't supposed to buy{01}
+that! Ugh! I'm getting mad!!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Why would you do that?!{01}
+Just watch!{01}
+I'll take it back for sure!!
+
+#### 390
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Why would you do that?!{01}
+And I thought we were{01}
+friends, {0D}...
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}A checkpoint? Fine,{01}
+I'll just kick my way{01}
+through!!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You bought my circus, so{01}
+now {0D} fights{01}
+tigers, right? I'll watch!
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}If {0D} falls out of{01}
+that balloon, don't come{01}
+crying to me!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You know buying out a shrine{01}
+makes all the stiff-necked{01}
+folks angry, right?
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What will you do with{01}
+a bar, {0D}?
+
+#### 401
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Buy out an estate agency?{01}
+Hmm, I have no idea what{01}
+{0D} is up to.
+
+#### 403
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! You bought out{01}
+my precious Wood Shop?!{01}
+Unforgivable!!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hee hee... {0D}!{01}
+I'll beat you to a pulp!!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What?! {0D} bought{01}
+that one?!{01}
+You'll pay for this!
+
+#### 409
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoo-hoo!! If I kick down{01}
+the checkpoint, can I get{01}
+through for free?
+
+#### 410
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}When I pass through, there{01}
+may be nothing left of it.{01}
+Forgive me if so.
+
+#### 411
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, hey!{01}
+Can I join that{01}
+circus too?
+
+#### 413
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Balloons are so easy!{01}
+Maybe I'll ride along{01}
+with {0D}!
+
+#### 414
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, anyone you'd{01}
+like to ride with? Me...{01}
+I'd ride with everyone!
+
+#### 415
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}People who want to build{01}
+shrines are often stiff.{01}
+Is {0D} like that?
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'd like a nice long talk{01}
+with {0D} sometime.{01}
+Invite me anytime!
+
+#### 419
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}An estate agency...{01}
+{0D}, you really know{01}
+your stuff!
+
+#### 421
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Straight to a Wood Shop?{01}
+I can't read {0D}...{01}
+I still have a lot to learn.
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats, {0D}.{01}
+Don't go wasting it! So,{01}
+come spend it at my shop!
+
+#### 424
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Congrats, {0D}.{01}
+Did you get a little{01}
+prettier, maybe?
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You got a day off, so rest{01}
+up properly. Otherwise, you{01}
+can't fight for real.
+
+#### 426
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's a day off, so you{01}
+should rest up, {0D}.{01}
+Recharging matters too!
+
+#### 427
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, do you like{01}
+banks? They're so stiff,{01}
+I just can't stand them.
+
+#### 429
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A Boon square, {0D}?{01}
+You're pretty lucky!{01}
+I'm lucky too, you know!
+
+#### 430
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, just know that{01}
+luck alone won't win.{01}
+In the end, effort counts!
+
+#### 433
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Getting together now and{01}
+then isn't bad at all.{01}
+Thanks, {0D}.
+
+#### 435
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Warping makes me feel sick.{01}
+I can't stand it. Are you{01}
+okay, {0D}?
+
+#### 437
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee, thanks,{01}
+{0D}!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks to {0D}, I{01}
+made a profit! I'll pay{01}
+you back next time!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks, {0D}! More{01}
+useful than Kiryl! Well,{01}
+he has his own merits!
+
+#### 442
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks to {0D}, even{01}
+I made a profit!{01}
+Friends are important!
+
+#### 443
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}It's my own fault for{01}
+trusting {0D}.{01}
+...I'm so naive.
+
+#### 445
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Which way you go might{01}
+decide {0D}'s fate.
+
+#### 447
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}No fair, only {0D}!{01}
+I want to use it too!
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lucky {0D}...{01}
+I wanted that card too!
+
+#### 451
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Resting once in a while is{01}
+good. A clear head might{01}
+make you stronger, right?
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, hey! {0D}!{01}
+Won't you buy me some Iron{01}
+Claws with that bonus?
+
+#### 455
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}No fair!{01}
+Why do cards like that{01}
+go to {0D}?!
+
+#### 457
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This much is nothing. But{01}
+make sure you spend it well!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}So that's how you are,{01}
+{0D}. Later, I'll give{01}
+you my special punch!
+
+#### 460
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If you wanted my shop,{01}
+{0D}, you should've{01}
+asked. We're friends!
+
+#### 461
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you're lucky.{01}
+Luck is very important.
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Mope over every little{01}
+thing and you'll get nowhere!{01}
+Cheer up, {0D}!
+
+#### 465
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If this gets you down,{01}
+you'll never save the world,{01}
+you know?
+
+#### 467
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lucky!! Does {0D}{01}
+have the god of stocks{01}
+on their side?
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Aah!!{01}
+I was going to buy{01}
+that shop!!
+
+#### 471
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bazoom feels better than{01}
+I thought.
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}!!{01}
+Using me like that?{01}
+You've got some nerve!
+
+#### 474
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, are you{01}
+planning to use me?
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}First to the goal wins!{01}
+Sorry, but the victory{01}
+is mine!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome back, {0D}!{01}
+Hurry and roll the die!
+
+#### 501
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, that looks easy to move{01}
+in. Maybe I should tie{01}
+my hair back too?
+
+#### 503
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Can I rip that mask off?
+
+#### 511
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What a face you're making.{01}
+Make a face like that and{01}
+you'll wear yourself out.
+
+#### 517
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh! Same hat as mine?
+
+#### 519
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I knew I'd seen it{01}
+somewhere. That's Kiryl's{01}
+hat! It suits you well!
+
+#### 520
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}{0D}! Matching Kiryl?!{01}
+I have mixed feelings...
+
+#### 533
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}That Slime Mask is so cute!{01}
+I kind of want one too!
+
+#### 535
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}If I wore Bunny Ears, what{01}
+would Kiryl say, I wonder?{01}
+Hee hee.
+
+#### 544
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That dress suits you!{01}
+Maybe I'll wear one too{01}
+for a change.
+
+#### 546
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That dress suits you!{01}
+Maybe I'll wear one too{01}
+for a change.
+
+#### 563
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}That won't suddenly{01}
+explode, will it?
+
+#### 573
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Matching me? I'm glad,{01}
+but on {0D}, well...
+
+#### 574
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}We match! Hee hee,{01}
+I'm so happy!
+
+#### 575
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Oh, you match Kiryl.{01}
+A Kiryl fan? How rare.
+
+#### 576
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Oh, matching Kiryl?{01}
+You're a girl, {0D},{01}
+so wear something else!
+
+#### 593
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Hmm, even I think that{01}
+look is a bit much for{01}
+a man like {0D}...
+
+#### 594
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}, so cute!{01}
+Maybe I'll try it on too!
+
+#### 599
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If I ate that Super Mushroom,{01}
+would I get even stronger?
+
+#### 601
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Instead of spells like Frizz,{01}
+train your body!{01}
+Your body!
+
+#### 607
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bananas are good{01}
+for your body, you know!
+
+#### 621
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek! Iron Claws? What a{01}
+great thing to have!{01}
+Let me borrow them!
+
+#### 663
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Matching me? But matching{01}
+{0D} somehow{01}
+feels weird.
+
+#### 664
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh, we match! I'm happy{01}
+to match {0D}!
+
+#### 665
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}, dress as Kiryl{01}
+and I'll know at once!{01}
+Kiryl's never that sharp!
+
+#### 721
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you can wear{01}
+Zenithian gear? Don't tell{01}
+me you're a Zenithian?
+
+#### 723
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, isn't that{01}
+Zenithian gear you're{01}
+wearing? Where did you...
+
+#### 730
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}, it really suits{01}
+you! Maybe I'll try being{01}
+a bunny too?
+
+#### 738
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D} looks pretty{01}
+strong. I'm curious!
+
+#### 739
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh, that sounds fun!{01}
+Count me in too!
+
+#### 740
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, you, Platypunk!{01}
+Get in {0D}'s way{01}
+and you'll answer to me!
+
+#### 789
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...Kiryl, I can hear you.
+
+#### 790
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}! A match with me!{01}
+I won't lose!
+
+#### 840
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, {0D}!{01}
+Get serious!
+
+#### 841
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's right, {0D}!{01}
+Be a man and shape up!
+
+#### 842
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hyah! A critical hit!{01}
+{0D}, don't let it{01}
+get to you!
+
+#### 891
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's right, {0D}!{01}
+I won't stand for you{01}
+ending like this!
+
+#### 892
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}{0D}, are you okay?{01}
+Should I help a little?
+
+#### 942
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, that's amazing!{01}
+Kiryl should learn{01}
+from you.
+
+#### 943
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's right, that's right!{01}
+Give me some too!
+
+#### 944
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}To think {0D} had{01}
+this in mind...{01}
+I'm a bit surprised...!
+
+#### 1044
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}What, {37}G already? Kiryl!{01}
+Make it so {0D}{01}
+can't move!
+
+#### 1045
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's right! We haven't{01}
+fought {0D} yet!
+
+#### 1046
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Argh! Enough of your{01}
+noisy jabbering!
+
+#### 1095
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, you already hit{01}
+the target? But I don't{01}
+want to lose!
+
+#### 1146
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}! Hurry and level{01}
+up so you can come train{01}
+with me!
+
+#### 1147
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Congrats, {0D}!{01}
+Make me your goal,{01}
+not Carver!
+
+#### 1148
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I'm jealous, but I'll make{01}
+it on my own strength!{01}
+I won't lose, {0D}!
+
+#### 1197
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Congrats, {0D}.{01}
+You look more confident!
