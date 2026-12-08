@@ -1494,6 +1494,26 @@ How the work is done, in general:
   at a time: a lowercase letter lifted alone reads as raised. Smitten!
   (メロメロ!) keeps each frame's own position and colour. The ? marks of a
   tour not yet open stay. New letters in `labelfont.txt`: K, x.
+* The big titles are drawn whole, as art files (`english/graphics/art/`),
+  by a new tool, `english/tools/bigart.py`: `labelfont.txt`'s letters scaled
+  (2 wide; 2 or 3 high), then rings of colour around them by distance, as the
+  logos are built (each art file's first line is the command that drew it).
+  * 順番決めスロット (`free_slot/v64_jun_main_obj` cell 3): Turn Order Slot,
+    letters 2x3 in the logo's own layers (row 6): the inside yellow to a white
+    band and back (3, 2, 1, c), a red edge (a, b), a white halo (c), a dark
+    edge (d, e, f).
+  * The ending's おめでとう! and 全ツアー制覇 (`ending/v64_ED_rogo_s`, `_u`):
+    Congratulations! and All Tours Cleared!. Their 14 cells show the same four
+    pieces, each with the next palette row, and the rows hold one gold ramp
+    (index 1 dark to 14 white, 15 the edge) turned round a step at a time: the
+    shine is the palette. So the English face rises from index 6 to 14 from
+    the top left to the bottom right, and the light runs over the words as the
+    rows turn; the block's side (down and right, 3 pixels) is in 5 to 2.
+  * The casino games' titles (`casino/v64_casi_logo` to `_logo4`, two words a
+    sprite, `casino/casi_logo.icl` row 1): Itadaki Slot, Pipe Ladder, Monster
+    Colosseum, Silver Tarot (terms.md), red to yellow and back (7-f) in the
+    dark edge (1). Ladder is 84 pixels at the scale and its cell 80, so its
+    letters are a pixel closer; a word with a descender (Pipe) sits higher.
 
 ## Prompts that open beside the key hints
 

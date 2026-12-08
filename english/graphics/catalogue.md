@@ -157,7 +157,9 @@ buttons, standings and prize screen (`result_prize/v128_result_info_memu`,
 (`save_data/v64_saved_obj`), the record pages (`score/v128_score_obj`, `v128_score_info_memu`)
 first-time setup (`shoki_settei/v64_shoki_obj`) and the dress-up shop (`shop/shop_obj_01`;
 `shop_obj_00` and `shop_obj_00_anm` are never loaded, see `english/PROCESS.md`), tour select
-(`tour_mode/v128_tour_obj_u0`) and the tour names (`v128_tour_font`, `v128_tour_font2`), by `english/tools/labels.py` from
+(`tour_mode/v128_tour_obj_u0`), the tour names (`v128_tour_font`, `v128_tour_font2`), the
+turn-order slot's title (`free_slot/v64_jun_main_obj`), the ending's titles (`ending/v64_ED_rogo_s`,
+`v64_ED_rogo_u`) and the casino games' titles (`casino/v64_casi_logo` to `v64_casi_logo4`), by `english/tools/labels.py` from
 `labels.cfg`.
 
 Redrawn so far (BG tile sets): every word of `sys/bg/sys_m_bg.icg` (the
