@@ -9,7 +9,7 @@ BPS (byuu's format) has no size limit, so it is always written.  IPS uses
 that), so --ips is skipped with a message when the patched ROM needs more.
 Every BPS written is applied again in memory and compared before it is saved.
 """
-import argparse, struct, sys, zlib
+import argparse, os, struct, sys, zlib
 
 # ---------------------------------------------------------------- BPS
 
@@ -136,6 +136,7 @@ def main():
     if a.ips:
         ip, why = ips_make(src, dst)
         if ip is None:
+            if os.path.exists(a.ips): os.remove(a.ips)   # don't leave an older patch behind
             print('%s: skipped (%s; use the BPS patch)' % (a.ips, why))
         else:
             open(a.ips, 'wb').write(ip); print('%s: %d bytes' % (a.ips, len(ip)))

@@ -14,7 +14,7 @@ Steps:
 
 asm/, config/ and the Japanese build are never modified.
 """
-import argparse, os, subprocess, sys
+import argparse, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.dirname(HERE)
@@ -30,7 +30,8 @@ def main():
     ap.add_argument('--out', default=os.path.join(ROOT, 'build', 'english'))
     a = ap.parse_args()
     files_out = os.path.join(a.out, 'files')
-    os.makedirs(files_out, exist_ok=True)
+    shutil.rmtree(files_out, ignore_errors=True)   # no leftovers from removed translations
+    os.makedirs(files_out)
 
     text_dir = os.path.join(ENG, 'text')
     n = 0
