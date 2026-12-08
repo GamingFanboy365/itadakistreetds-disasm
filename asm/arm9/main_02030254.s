@@ -7114,8 +7114,8 @@ Game_CountOtherPlayers: @ 0x020356DC
 data_02035728: @ 0x02035728
 	.word 0x02228CD8
 
-	arm_func_start func_0203572C
-func_0203572C: @ 0x0203572C
+	arm_func_start Board_GetOwnedPct2
+Board_GetOwnedPct2: @ 0x0203572C
 	ldr r3, data_02035744
 	mov r2, #0xe
 	mla r2, r0, r2, r3
@@ -7126,8 +7126,8 @@ func_0203572C: @ 0x0203572C
 data_02035744: @ 0x02035744
 	.word 0x020B6AE8
 
-	arm_func_start func_02035748
-func_02035748: @ 0x02035748
+	arm_func_start Board_GetPaymentPct
+Board_GetPaymentPct: @ 0x02035748
 	ldr r3, data_02035760
 	mov r2, #0xe
 	mla r2, r0, r2, r3

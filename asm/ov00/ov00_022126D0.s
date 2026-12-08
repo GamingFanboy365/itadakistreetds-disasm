@@ -3681,8 +3681,8 @@ ov00_data_0221579C: @ 0x0221579C
 ov00_data_022157A0: @ 0x022157A0
 	.word 0x51EB851F
 
-	arm_func_start ov00_func_022157A4
-ov00_func_022157A4: @ 0x022157A4
+	arm_func_start Ai_SquareSkipFilter
+Ai_SquareSkipFilter: @ 0x022157A4
 	mov r0, #0
 	bx lr
 
@@ -3711,8 +3711,8 @@ AiShared_ClearDistrict: @ 0x022157AC
 	str r2, [r0, #0x8c]
 	bx lr
 
-	arm_func_start ov00_func_02215800
-ov00_func_02215800: @ 0x02215800
+	arm_func_start AiShared_ResetDistrict
+AiShared_ResetDistrict: @ 0x02215800
 	str r1, [r0, #8]
 	mov r3, #0
 	str r3, [r0, #0x28]
@@ -3869,8 +3869,8 @@ AiShared_UpdateDistrict: @ 0x02215830
 ov00_data_02215A2C: @ 0x02215A2C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02215A30
-ov00_func_02215A30: @ 0x02215A30
+	arm_func_start AiShared_ShopCountsSwap
+AiShared_ShopCountsSwap: @ 0x02215A30
 	push {r3, lr}
 	add lr, r0, r2, lsl #2
 	add ip, r1, r3, lsl #2
@@ -3970,8 +3970,8 @@ AiShared_CalcSharesAfterBuy: @ 0x02215B40
 	str r0, [r5, #0x9c]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_02215B6C
-ov00_func_02215B6C: @ 0x02215B6C
+	arm_func_start AiShared_WeightByShares
+AiShared_WeightByShares: @ 0x02215B6C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x98]
@@ -3995,8 +3995,8 @@ ov00_func_02215B6C: @ 0x02215B6C
 ov00_data_02215BB8: @ 0x02215BB8
 	.word 0x3B03126F
 
-	arm_func_start ov00_func_02215BBC
-ov00_func_02215BBC: @ 0x02215BBC
+	arm_func_start AiShared_CalcShareScore
+AiShared_CalcShareScore: @ 0x02215BBC
 	mov ip, #0
 	mov r3, ip
 .L_02215BC4:
@@ -4388,11 +4388,11 @@ ov00_data_0221610C: @ 0x0221610C
 ov00_data_02216110: @ 0x02216110
 	.word 0x51EB851F
 
-	arm_func_start ov00_func_02216114
-ov00_func_02216114: @ 0x02216114
+	arm_func_start AiShared_GetPaymentFactor
+AiShared_GetPaymentFactor: @ 0x02216114
 	push {r3, lr}
 	ldr r0, [r0, #0x28]
-	bl func_02035748
+	bl Board_GetPaymentPct
 	ldr r1, ov00_data_02216158
 	mov r2, #0
 	strh r2, [r1]
@@ -4415,11 +4415,11 @@ ov00_data_02216158: @ 0x02216158
 ov00_data_0221615C: @ 0x0221615C
 	.word 0x040002A0
 
-	arm_func_start ov00_func_02216160
-ov00_func_02216160: @ 0x02216160
+	arm_func_start AiShared_GetOwnedFactor
+AiShared_GetOwnedFactor: @ 0x02216160
 	push {r3, lr}
 	ldr r0, [r0, #0x28]
-	bl func_0203572C
+	bl Board_GetOwnedPct2
 	ldr r1, ov00_data_022161A4
 	mov r2, #0
 	strh r2, [r1]
@@ -4442,8 +4442,8 @@ ov00_data_022161A4: @ 0x022161A4
 ov00_data_022161A8: @ 0x022161A8
 	.word 0x040002A0
 
-	arm_func_start ov00_func_022161AC
-ov00_func_022161AC: @ 0x022161AC
+	arm_func_start AiShared_CalcSharesToSell
+AiShared_CalcSharesToSell: @ 0x022161AC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
@@ -4538,8 +4538,8 @@ AiShared_SquareGetDistrict: @ 0x022162D8
 	ldr r0, [r0, #0x34]
 	bx lr
 
-	arm_func_start ov00_func_022162E0
-ov00_func_022162E0: @ 0x022162E0
+	arm_func_start AiShared_EvalSquareWorth
+AiShared_EvalSquareWorth: @ 0x022162E0
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r0
 	mov r4, #0
@@ -4563,7 +4563,7 @@ ov00_func_022162E0: @ 0x022162E0
 	bl AiShared_SquareGetDistrict
 	add r1, r0, r7, lsl #2
 	ldr r1, [r1, #0x40]
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	mul r1, r0, r5
 	asr r0, r1, #8
 	str r0, [r6, #0x20]
@@ -4573,7 +4573,7 @@ ov00_func_022162E0: @ 0x022162E0
 	add r1, r0, r8, lsl #2
 	ldr r1, [r1, #0x40]
 	add r1, r1, #1
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	mul r1, r0, r5
 	asr r0, r1, #8
 	str r0, [r6, #0x20]
@@ -4585,7 +4585,7 @@ ov00_func_022162E0: @ 0x022162E0
 	bl AiShared_SquareGetDistrict
 	add r1, r0, r7, lsl #2
 	ldr r1, [r1, #0x40]
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	mul r1, r0, r4
 	asr r1, r1, #8
 	cmp r1, #0x140
@@ -4606,7 +4606,7 @@ ov00_func_022162E0: @ 0x022162E0
 	bl AiShared_SquareGetDistrict
 	add r1, r0, r7, lsl #2
 	ldr r1, [r1, #0x40]
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	str r0, [r6, #0x24]
 	b .L_0221640C
 .L_022163E8:
@@ -4617,7 +4617,7 @@ ov00_func_022162E0: @ 0x022162E0
 	add r1, r0, r1, lsl #2
 	ldr r1, [r1, #0x40]
 	add r1, r1, #1
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	str r0, [r6, #0x24]
 .L_0221640C:
 	ldr r0, [r6, #0x24]
@@ -4632,8 +4632,8 @@ ov00_func_022162E0: @ 0x022162E0
 	ldr r0, [r6, #0x24]
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start ov00_func_02216438
-ov00_func_02216438: @ 0x02216438
+	arm_func_start AiShared_EvalSquareWorthBid
+AiShared_EvalSquareWorthBid: @ 0x02216438
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	mov ip, #0
@@ -4656,7 +4656,7 @@ ov00_func_02216438: @ 0x02216438
 	add r1, r0, r7, lsl #2
 	ldr r1, [r1, #0x40]
 	add r1, r1, #1
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	mul r2, r0, r6
 	asr r1, r2, #7
 	add r1, r2, r1, lsr #24
@@ -4672,7 +4672,7 @@ ov00_func_02216438: @ 0x02216438
 	add r1, r0, r1, lsl #2
 	ldr r1, [r1, #0x40]
 	add r1, r1, #1
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	mul r2, r0, r5
 	asr r1, r2, #7
 	add r1, r2, r1, lsr #24
@@ -4696,8 +4696,8 @@ ov00_func_02216438: @ 0x02216438
 	ldr r0, [r4, #0x24]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start ov00_func_02216524
-ov00_func_02216524: @ 0x02216524
+	arm_func_start AiShared_SquareLeaderCode
+AiShared_SquareLeaderCode: @ 0x02216524
 	ldr r2, [r0, #0x34]
 	ldr r2, [r2, #0x90]
 	cmp r2, #0
@@ -4718,15 +4718,15 @@ ov00_func_02216524: @ 0x02216524
 	addne r0, r3, #2
 	bx lr
 
-	arm_func_start ov00_func_02216570
-ov00_func_02216570: @ 0x02216570
+	arm_func_start AiShared_SquareLeaderClass
+AiShared_SquareLeaderClass: @ 0x02216570
 	push {r3, lr}
-	bl ov00_func_02216524
+	bl AiShared_SquareLeaderCode
 	asr r0, r0, #2
 	pop {r3, pc}
 
-	arm_func_start ov00_func_02216580
-ov00_func_02216580: @ 0x02216580
+	arm_func_start AiShared_CompareSquareWorth
+AiShared_CompareSquareWorth: @ 0x02216580
 	ldr r3, [r0, #0x24]
 	ldr r2, [r0, #0x20]
 	cmp r3, r2
@@ -4740,8 +4740,8 @@ ov00_func_02216580: @ 0x02216580
 	movle r0, #0
 	bx lr
 
-	arm_func_start ov00_func_022165B0
-ov00_func_022165B0: @ 0x022165B0
+	arm_func_start AiShared_UpdateSquareWorth
+AiShared_UpdateSquareWorth: @ 0x022165B0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x10]
@@ -4780,7 +4780,7 @@ ov00_func_022165B0: @ 0x022165B0
 	mov r4, r0
 	add r1, r4, r1, lsl #2
 	ldr r1, [r1, #0x40]
-	bl ov00_func_02216114
+	bl AiShared_GetPaymentFactor
 	ldr r3, [r5, #0x10]
 	ldr r2, [r5, #0x14]
 	cmp r3, #0x3e8
@@ -4804,7 +4804,7 @@ ov00_func_022165B0: @ 0x022165B0
 	mov r0, r4
 	add r1, r4, r1, lsl #2
 	ldr r1, [r1, #0x40]
-	bl ov00_func_02216160
+	bl AiShared_GetOwnedFactor
 	ldr r1, [r5, #0x14]
 	mul r2, r1, r0
 	asr r0, r2, #7
@@ -4913,7 +4913,7 @@ AiShared_Update: @ 0x022167A4
 	str r7, [sb, #0x10]
 	add r1, r1, r8
 	ldr r1, [r1, #0x24]
-	bl ov00_func_02215800
+	bl AiShared_ResetDistrict
 	add r7, r7, #1
 	cmp r7, r6
 	add r8, r8, #0x38
@@ -5121,7 +5121,7 @@ AiShared_UpdateDistrictStats: @ 0x02216A38
 	add r4, r0, #0x400
 .L_02216AA4:
 	mov r0, r4
-	bl ov00_func_022165B0
+	bl AiShared_UpdateSquareWorth
 	add r5, r5, #1
 	cmp r5, r6
 	add r4, r4, #0x38
@@ -5131,8 +5131,8 @@ AiShared_UpdateDistrictStats: @ 0x02216A38
 ov00_data_02216AC0: @ 0x02216AC0
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02216AC4
-ov00_func_02216AC4: @ 0x02216AC4
+	arm_func_start AiShared_ClearSquareWorth
+AiShared_ClearSquareWorth: @ 0x02216AC4
 	ldr r1, ov00_data_02216AF8
 	mov r3, #0
 	ldr r2, [r1, #0x1a4]
@@ -5248,7 +5248,7 @@ Ai_CountUnownedShopSquares: @ 0x02216C00
 	ldr r1, [r4, #0x1a8]
 	mov r0, r8
 	add sb, r1, sl
-	bl ov00_func_022157A4
+	bl Ai_SquareSkipFilter
 	cmp r0, #0
 	bne .L_02216C6C
 	ldrb r0, [sb, #1]
@@ -5290,7 +5290,7 @@ Ai_CountShopSquares: @ 0x02216C88
 	ldr r1, [r4, #0x1a8]
 	mov r0, r8
 	add sb, r1, sl
-	bl ov00_func_022157A4
+	bl Ai_SquareSkipFilter
 	cmp r0, #0
 	bne .L_02216CE4
 	ldrb r0, [sb, #1]
@@ -6472,7 +6472,7 @@ Ai_ChooseStockBuyDistrict: @ 0x02217BA4
 	sub r2, sb, r2
 	bl AiShared_CalcSharesAfterBuy
 	mov r0, r6
-	bl ov00_func_02215B6C
+	bl AiShared_WeightByShares
 	mov sb, r0
 	ldr r0, ov00_data_02217D2C
 	ldr r1, [r6, #0x98]
@@ -6601,7 +6601,7 @@ ov00_func_02217D34: @ 0x02217D34
 	mov r3, #0
 	bl AiShared_CalcSharesAfterBuy
 	mov r0, r8
-	bl ov00_func_02215B6C
+	bl AiShared_WeightByShares
 	cmp r0, r6
 	movgt r6, r0
 	strgt r5, [sp, #4]
@@ -6647,7 +6647,7 @@ ov00_func_02217EB0: @ 0x02217EB0
 	cmp r1, #0
 	ble .L_02217F10
 	mov r1, sb
-	bl ov00_func_02215BBC
+	bl AiShared_CalcShareScore
 	cmp r0, r5
 	movlt r5, r0
 	movlt r6, r4
@@ -6684,7 +6684,7 @@ ov00_func_02217F30: @ 0x02217F30
 .L_02217F64:
 	ldr r0, ov00_data_02217FBC
 	ldr r0, [r0, #4]
-	bl ov00_func_02216AC4
+	bl AiShared_ClearSquareWorth
 	mov r4, #0
 	cmp r5, #0
 	pople {r4, r5, r6, r7, r8, sb, sl, pc}
@@ -6721,7 +6721,7 @@ ov00_func_02217FC0: @ 0x02217FC0
 	mov r7, r0
 	ldr r0, [r1, #4]
 	ldr r5, [r2, #0x19c]
-	bl ov00_func_02216AC4
+	bl AiShared_ClearSquareWorth
 	mov r4, #0
 	cmp r5, #0
 	pople {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -6941,7 +6941,7 @@ Ai_Decide5xBuy: @ 0x02218210
 	ldrsh r2, [r4, #0x36]
 	ldrsh r3, [r4, #0x38]
 	mov r0, r7
-	bl ov00_func_022162E0
+	bl AiShared_EvalSquareWorth
 	ldr r1, [sl, #0x3b4]
 	mov r4, r0
 	ldrsh r5, [r1, #0x10]
@@ -7122,7 +7122,7 @@ Ai_IsAbleToTrade: @ 0x02218480
 	mov r1, r6
 	mov r2, r8
 	mov r3, r7
-	bl ov00_func_02215A30
+	bl AiShared_ShopCountsSwap
 	cmp r0, #0
 	addeq sp, sp, #0x5c
 	moveq r0, #0
@@ -7367,7 +7367,7 @@ Ai_IsAbleToTrade2: @ 0x02218748
 	ldr r2, [r0, #8]
 	mov r0, r5
 	mov r1, r7
-	bl ov00_func_02215A30
+	bl AiShared_ShopCountsSwap
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	moveq r0, #0
@@ -7717,7 +7717,7 @@ ov00_func_02218D00: @ 0x02218D00
 	ldr r2, [r0, #0x190]
 	mov r0, r6
 	ldr r4, [r3, #0x30]
-	bl ov00_func_022161AC
+	bl AiShared_CalcSharesToSell
 	ldr r1, [r6, #0xa4]
 	cmp r1, #0
 	ble .L_02218D70
@@ -9063,7 +9063,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	ldrsh r2, [r7, #0x36]
 	ldrsh r3, [r7, #0x38]
 	mov r0, r4
-	bl ov00_func_022162E0
+	bl AiShared_EvalSquareWorth
 	ldr r1, [r6, #0x3b4]
 	ldrsh r1, [r1, #0x32]
 	sub r2, r0, r1
@@ -9173,7 +9173,7 @@ Ai_BasicRespondTrade: @ 0x02219D9C
 	ldrsh r2, [sl, #0x36]
 	ldrsh r3, [sl, #0x38]
 	mov r0, r4
-	bl ov00_func_022162E0
+	bl AiShared_EvalSquareWorth
 	mov r4, r0
 	str r7, [sp]
 	ldr r1, [r6, #0x3b4]
@@ -9551,7 +9551,7 @@ Ai_DecideAuctionBid: @ 0x0221A50C
 	ldrsh r2, [r6, #0x36]
 	ldrsh r3, [r6, #0x38]
 	mov r0, r4
-	bl ov00_func_02216438
+	bl AiShared_EvalSquareWorthBid
 	ldr r1, [r8, #0x3b4]
 	ldrsh r1, [r1, #0x16]
 	mul r1, r0, r1

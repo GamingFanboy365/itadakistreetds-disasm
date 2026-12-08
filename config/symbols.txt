@@ -1816,6 +1816,8 @@ arm9 02035360 Board_GetPaymentMultiplier     # (square count, owned count): s16 
 arm9 020353BC District_CalcSquarePayment     # (district, square, owned): ((2*value - +4) * mult * +6 >> 12) / +4, min 1
 arm9 02035438 Square_Kind2BaseForValue       # value 200/300/400/500 -> 100/500/1000/2000, else 0 (lot kind 2)
 arm9 0203547C District_CalcMaxValueBonus     # (district, square, owned): square +4 * table 0x020B6A58 [count-1][owned-1] >> 12
+arm9 0203572C Board_GetOwnedPct2             # (square count, owned): s16 percent table 0x020B6AE8 [count][owned], 7 per row (150/200/300/400/600/1000/1200/1400); only caller AiShared_GetOwnedFactor
+arm9 02035748 Board_GetPaymentPct            # (square count, owned): s16 percent table 0x020B6B4A [count][owned], 7 per row; the Board_GetPaymentMultiplier values in percent
 arm9 020354E0 Game_GetPlayerPlace            # (index): 1 + players with more total assets; off-board players after those on board, by +0x1CA
 arm9 020355CC Game_FindPlayerByRicherCount   # (n): first of 4 players with Player_CountRicherPlayers == n, else NULL
 arm9 02035648 Num_NextMultiple               # (a, step, max): (a/step + 1) * step; above max -> a
@@ -3658,8 +3660,13 @@ ov00 02217594 Ai_Random                      # (n): LCG at 0x0222E120+8 (state*[
 # --- shared table at [0x0222E120+4] (0x1894 bytes, allocated by PlayerCtl_Init)
 ov00 02216768 AiShared_Init                  # AiShared_ClearDistrict on the 12 0xA8-byte entries at +4, +0x188C = 0
 ov00 022157AC AiShared_ClearDistrict         # zeroes +0x28/+0x2C, the 4-player arrays at +0x30..+0x7C, +0x80..+0xA4
+ov00 02215800 AiShared_ResetDistrict         # (entry, district): +8 = district, +0x28/+0xA0/+0xA4 = 0, the six square indices +0x10..+0x24 = -1; callers AiShared_ClearDistrict, AiShared_Update
 ov00 02216AFC AiShared_UpdateShares          # entry d +0x30 + p*4 = player p shares (+0x1A0[d]) for every district (AiShared_SetShares)
+ov00 02216AC4 AiShared_ClearSquareWorth      # (table): +0x804/+0x808 (square entries +0x7E4: +0x20/+0x24) = 0 for every board square; callers ov00_func_02217F30, ov00_func_02217FC0
 ov00 02215ADC AiShared_SetShares             # (entry, p, n): +0x30 + p*4 = n
+ov00 02215A30 AiShared_ShopCountsSwap        # (entry a, entry b, pa, pb): 1 when a+0x40[pa] == b+0x40[pb] and a+0x40[pb] == b+0x40[pa] (shops owned per player); callers Ai_IsAbleToTrade, Ai_IsAbleToTrade2
+ov00 02215B6C AiShared_WeightByShares        # (entry): +0xA0 = +0x98 * (1 + +0x9C * 0.002) (float 0x3B03126F); +0x9C from AiShared_CalcSharesAfterBuy
+ov00 02215BBC AiShared_CalcShareScore        # (entry, p): others' shares (+0x30) under 10 and p's under 10: stock price +0x88 + p's shares + 1000 + p's invest room +0x50; else +0x50[p] * shares
 ov00 02216B78 AiShared_UpdateSquares         # per square, +0x7E4 + i*0x38: index, type, +4, +6, Square_GetOwnerIndex, value (+0x14) of type 0xB/0xC
 ov00 022167A4 AiShared_Update                # ov00_func_02215800 per district, AiShared_UpdateSquares, AiShared_CountSquareKinds, AiShared_UpdateShares, AiShared_UpdateDistrictStats
 ov00 0221B77C Ai_SumOwnInvestRoom            # sum over districts of entry +0x50 + own index*4 (Square_GetInvestRoom totals written by AiShared_UpdateDistrict)
@@ -3694,6 +3701,7 @@ ov00 0221520C AiRoute_EmptyOnRestart         # empty; called when the search thr
 ov00 02215210 Ai_GetRouteSquare              # (ctl, i) s16 ctl+0x790[i], the route stored by AiRoute_StoreBestRoute
 ov00 02215220 AiRoute_EmptyAfterScore        # empty; called after AiRoute_ScoreEndNode in state 8
 ov00 02215608 Ai_ScanRouteSquares           # (ctl, steps) over ctl+0x790: +0xBC4 = first step on a ぎんこう/扉 square holding 4+ marks, +0xBC8 = a 変形スイッチ step, +0xBCC = byte +0xC of a shop (or kind-7 lot) worth 500+ owned by another player
+ov00 022157A4 Ai_SquareSkipFilter            # returns 0; Ai_CountShopSquares and Ai_CountUnownedShopSquares skip a square when it is nonzero
 ov00 02214A5C AiRoute_StartSearch            # OS_CreateThread(AiRoute_SearchThread) + OS_SetThreadDestructor(AiRoute_SearchThreadDtor); stack at +0x9D0, +0x9CC = 0
 ov00 02214DE0 AiRoute_SearchThread           # thread proc of AiRoute_StartSearch
 ov00 022151B0 AiRoute_SearchThreadDtor       # thread destructor set by AiRoute_StartSearch: +0x9C8 = 0, prints heap info
@@ -9510,7 +9518,16 @@ ov00 02215A70 AiShared_ListDistrictSquaresOwnedBy   # (entry, out[6], owner): ou
 ov00 02215AE8 AiShared_CalcAffordableShares   # (entry, cash, percent 0 = 100): 0 when cash < 0; Stock_CalcAffordableShares(entry +0x88 price, cash, percent), capped so the current player's shares (+0x30) stay <= 999
 ov00 02215B40 AiShared_CalcSharesAfterBuy   # (entry, player, cash, percent): +0x9C = shares of player (+0x30) + AiShared_CalcAffordableShares
 ov00 022161EC AiShared_CalcValuePctAfterInvest   # (entry, player): (value total +0x84 + player's invest room +0x50) * 100 / +0x84; callers Ai_ChooseDestSquare, Ai_CardSellStockAdvance
+ov00 02216114 AiShared_GetPaymentFactor      # (entry, owned): (Board_GetPaymentPct(+0x28 square count, owned) >> 8) / 100 on the divider
+ov00 02216160 AiShared_GetOwnedFactor        # (entry, owned): Board_GetOwnedPct2(+0x28 square count, owned) * 256 / 100 on the divider (x.8 fixed point)
+ov00 022161AC AiShared_CalcSharesToSell      # (entry, p, cash): cash >= 0: p's shares +0x30; else (price +0x88 - 1 - cash) / price, at most p's shares
 ov00 022162D8 AiShared_SquareGetDistrict   # (square entry): +0x34, the district entry AiShared_Update stores there (table +4 + district * 0xA8)
+ov00 022162E0 AiShared_EvalSquareWorth       # (square entry, p, a, b, [sp]): +0x20 and +0x24 from AiShared_GetOwnedFactor of the district shop counts and the leader +0x90; +0x20 = 320 when there is no leader, +0x24 at least 320
+ov00 02216438 AiShared_EvalSquareWorthBid    # the same as AiShared_EvalSquareWorth with other cases; caller Ai_DecideAuctionBid
+ov00 02216524 AiShared_SquareLeaderCode      # (square entry, p): 0 with no district leader (+0x90 < 0); 4 when p leads else 8, +1 owned by p, +3 owned by the leader, +2 another owner, +0 unowned (0x7F)
+ov00 02216570 AiShared_SquareLeaderClass     # AiShared_SquareLeaderCode >> 2: 0 no leader, 1 p leads, 2 another leads; caller AITalk_PickEndMsg
+ov00 02216580 AiShared_CompareSquareWorth    # (square entry, p): 1 when +0x24 > +0x20; else 2 when p holds shares (+0x30) in its district, else 0; caller Ai_DecideInvest
+ov00 022165B0 AiShared_UpdateSquareWorth     # (square entry): +0x18/+0x1C; shops: owner-based fee estimate (AiShared_GetPaymentFactor) and value * AiShared_GetOwnedFactor; lot kind 2 +0x1C = square +0x18, kind 3 = PlayerCtl_CalcNextPrizeMoney / 10; caller AiShared_UpdateDistrictStats
 ov00 02216734 AiShared_SquareCalcPayment   # (square entry, ctl): Square_CalcPaymentForPlayerIndex(board square [entry +0], ctl player +0x18C, 0); callers in the route search
 ov00 022168A8 AiShared_GetKindLimit   # (table, kind): +0x184C[kind] (3, or 999 when board data +0x140 is set; AiShared_CountSquareKinds)
 ov00 022168B8 AiShared_GetKindCount   # (table, kind): +0x186C[kind], squares of type 0xB/0xC with that kind (+2) counted by AiShared_CountSquareKinds

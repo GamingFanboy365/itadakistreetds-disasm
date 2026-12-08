@@ -1235,7 +1235,7 @@ ov00_func_0221B7D4: @ 0x0221B7D4
 	bl AiShared_SquareGetDistrict
 	add r1, r7, r4, lsl #2
 	ldr r1, [r1, #0x40]
-	bl ov00_func_02216114
+	bl AiShared_GetPaymentFactor
 	add r0, r8, r0
 	mul r1, r6, r0
 	asr r0, r1, #7
@@ -3224,7 +3224,7 @@ Ai_DecideInvest: @ 0x0221D188
 	bl PlayerCtl_GetPlayerIndex
 	mov r1, r0
 	mov r0, r5
-	bl ov00_func_02216580
+	bl AiShared_CompareSquareWorth
 	cmp r0, #0
 	beq .L_0221D2D8
 	cmp r0, #1
@@ -4233,7 +4233,7 @@ ov00_func_0221DDEC: @ 0x0221DDEC
 	ldrsh r2, [r3, #0x36]
 	ldrsh r3, [r3, #0x38]
 	mov r1, sl
-	bl ov00_func_022162E0
+	bl AiShared_EvalSquareWorth
 	ldrh r1, [r7, #0x14]
 	cmp r5, r0
 	ble .L_0221DEBC
@@ -4302,7 +4302,7 @@ Ai_EvalShopSaleForCard: @ 0x0221DF04
 	str r2, [sp]
 	ldrsh r2, [r3, #0x36]
 	ldrsh r3, [r3, #0x38]
-	bl ov00_func_022162E0
+	bl AiShared_EvalSquareWorth
 	mov r5, r0
 	ldr r0, ov00_data_0221DFA8
 	mov r1, r4
@@ -4397,7 +4397,7 @@ ov00_func_0221DFAC: @ 0x0221DFAC
 	ldrsh r3, [r3, #0x38]
 	ldr r1, [sp, #0x10]
 	mov r0, r7
-	bl ov00_func_022162E0
+	bl AiShared_EvalSquareWorth
 	mov r7, r0
 	lsl r0, sl, #8
 	mov r1, sb
@@ -4498,7 +4498,7 @@ ov00_func_0221E124: @ 0x0221E124
 	ldrsh r3, [r3, #0x38]
 	mov r0, r5
 	mov r1, r8
-	bl ov00_func_022162E0
+	bl AiShared_EvalSquareWorth
 	cmp sb, r0
 	ldrlt r1, [sp, #0xc]
 	cmplt r1, r0

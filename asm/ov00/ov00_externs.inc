@@ -430,10 +430,10 @@
 	.type Num_NextMultiple, %function
 	.set Num_PrevMultiple, 0x02035694
 	.type Num_PrevMultiple, %function
-	.set func_0203572C, 0x0203572C
-	.type func_0203572C, %function
-	.set func_02035748, 0x02035748
-	.type func_02035748, %function
+	.set Board_GetOwnedPct2, 0x0203572C
+	.type Board_GetOwnedPct2, %function
+	.set Board_GetPaymentPct, 0x02035748
+	.type Board_GetPaymentPct, %function
 	.set Board_Init, 0x02035A2C
 	.type Board_Init, %function
 	.set BoardMap_Free, 0x02035B10

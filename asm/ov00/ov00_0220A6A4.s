@@ -7048,7 +7048,7 @@ AITalk_PickEndMsg: @ 0x0220F6D0
 	bne .L_02210068
 	mov r1, r6
 	add r0, r5, sl
-	bl ov00_func_02216570
+	bl AiShared_SquareLeaderClass
 	cmp r0, #1
 	beq .L_02210050
 	cmp r0, #2
