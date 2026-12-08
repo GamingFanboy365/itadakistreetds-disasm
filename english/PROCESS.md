@@ -1042,6 +1042,26 @@ How the work is done, in general:
 * Checked: every map of these sets not redrawn draws the same as before,
   and the kept tiles are unchanged.
 
+## The board's lower screen (sys/bg/sys_s_bg)
+
+* `SubBg_Setup` loads `sys_s_bg.icg` (512 tiles) into sub BG char base 0,
+  which all four sub BGs use. Its maps: `sys_s_bg_map`, `sys_s_kabe`, the
+  `asset_*` panel maps, and `wifi_icon` / `wireless_icon` (the link
+  strength, copied by `AssetPanel_DrawBgAndMarks`; they were also listed
+  with `sys_m_bg`, which only keeps their tiles there too).
+* 休 is the badge beside a player whose shops are closed (player +0x1BA bit
+  1, set by `Landing_SetStatusBit1AndPlayStrm2`: a shop pays nothing while
+  it is set). `AssetPanel_DrawBgAndMarks` copies the badge from
+  `asset_state` (10 x 6): 2 x 3 tiles per badge, by bit 1 休, 8 50%, 4 30%,
+  0x10 100G, 0x20 x2, with a second row three pixels lower for the bounce.
+  "Closed" does not fit in 16 pixels, so it reads Shut, drawn as art
+  (`english/graphics/art/shut.txt`) in the badge colours: white 6, outline 9.
+* `start_chat` (START / チャットする, Chat) names these tiles, though no
+  binary loads it; it is redrawn so the set stays whole.
+* The two リリーフ labels (tiles 203-207 / 235-239 and 261-265 / 293-297)
+  and tile 72 are named by no map, and no run of their numbers is in the
+  code, so they are `keep` and left as they are (`keep` takes ranges).
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use

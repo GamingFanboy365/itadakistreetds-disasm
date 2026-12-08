@@ -15,7 +15,7 @@ the boxes to rewrite:
                                    the maps (where the game loads it)
     users <isc> <isc> ...          the maps drawn with these tiles (all of them:
                                    a tile none of them names may be reused)
-    keep <tile> <tile> ...         tiles the game's code names itself (never
+    keep <tile> <a-b> ...          tiles the game's code names itself (never
                                    reused)
     map <isc> <width in tiles>
     ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1] [top=1]
@@ -68,7 +68,10 @@ def load_cfg(path):
         if p[0] == 'users':
             cur['users'] += p[1:]; continue
         if p[0] == 'keep':
-            cur['keep'] |= {int(t, 0) for t in p[1:]}; continue
+            for t in p[1:]:                     # a tile or a range a-b
+                a, _, b = t.partition('-')
+                cur['keep'] |= set(range(int(a, 0), int(b or a, 0) + 1))
+            continue
         if p[0] == 'map':
             mp = cur['maps'].setdefault(p[1], {'w': int(p[2]), 'edits': []})
             if p[1] not in cur['users']: cur['users'].append(p[1])
