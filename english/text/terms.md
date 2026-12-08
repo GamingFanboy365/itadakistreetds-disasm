@@ -62,6 +62,12 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 三賞 / 特別賞 | the three awards / special award |
 | 破産 | go bankrupt |
 | 選択済みです (opponent select) | Taken. |
+| Wi-Fi ([315][316][317], the logo glyphs) | Wi-Fi |
+| Wi-Fiコネクション | Nintendo WFC (Nintendo's own short form of Nintendo Wi-Fi Connection) |
+| ともだちの会員カード (Collection) | Friends' Cards |
+| 中断セーブ / 中断データ | suspend save / suspend data |
+| 通信ロビー | link lobby |
+| ダウンロードプレイ | DS Download Play |
 
 Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
 Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,

@@ -1,0 +1,269 @@
+#### 0
+Welcome to Fortune Street!{48}
+
+#### 1
+What would you like to play today?{48}
+
+#### 2
+Welcome back!{48}
+
+#### 3
+What would you like to play next?{48}
+
+#### 4
+A solo mode where you{01}
+advance by winning.
+
+#### 5
+A solo mode where you freely{01}
+choose your rivals and board.
+
+#### 6
+Buy items with coins from games,{01}
+or dress up in items you have.
+
+#### 7
+See your member card's info{01}
+and your game records so far.
+
+#### 8
+Link with other DS systems to play{01}
+or trade, or register friend codes.
+
+#### 9
+Hear how to play{01}
+Fortune Street.
+
+#### 10
+Save your game data{01}
+or quit the game.
+
+#### 11
+See your member card's records{01}
+or edit its comment.
+
+#### 12
+See your friends' card records{01}
+or erase member cards.
+
+#### 13
+See the records of{01}
+the games you've played.
+
+#### 14
+See the items you've{01}
+collected so far.
+
+#### 15
+See all sorts of collections.
+
+#### 16
+Go back to the main menu.{01}
+
+
+#### 17
+See each character's{01}
+game records.
+
+#### 18
+See the Top 10 in{01}
+all sorts of categories.
+
+#### 19
+See details, expressions and more{01}
+for the characters in the game.
+
+#### 20
+See the venture cards{01}
+you've drawn in games.
+
+#### 21
+Listen to the music{01}
+played in games.
+
+#### 22
+Sorry!{01}
+You can't choose that yet.
+
+#### 23
+Play against nearby DS systems,{01}
+or use DS Download Play.
+
+#### 24
+Play against faraway{01}
+friends over Wi-Fi.
+
+#### 25
+Change Nintendo WFC settings.{01}
+
+
+#### 26
+Get your friend code, or{01}
+register friends by their codes.
+
+#### 27
+Get your friend code.
+
+#### 28
+Enter a friend code{01}
+to register a friend.
+
+#### 29
+End the link and go back{01}
+to the main menu.{01}
+
+
+#### 30
+Sorry, you can't register{01}
+any more friends.{48}
+
+#### 31
+You can erase unneeded cards{01}
+in Collection's Friends' Cards.{48}
+
+#### 32
+I'll save your play so far,{01}
+then we'll set up Wi-Fi.{48}
+
+#### 33
+Now, let's set up Wi-Fi.{48}
+
+#### 34
+I'll save your play so far,{01}
+then connect to Nintendo WFC.{48}
+
+#### 35
+Overwrite your save data. OK?
+
+#### 36
+Saving...{01}
+Please don't turn off the power.
+
+#### 37
+Saving complete!
+
+#### 38
+Oh? No friends are registered{01}
+on your member card yet.{48}
+
+#### 39
+Wi-Fi play is only with friends whose{01}
+friend codes you've registered.{48}
+
+#### 40
+Swap member cards in multiplayer,{01}
+or register each other's codes...{48}
+
+#### 41
+...then, once on each other's cards,{01}
+you can play together over Wi-Fi!{48}
+
+#### 42
+Welcome to the link lobby!{48}
+
+#### 43
+Here you can play against other DS{01}
+systems, set up Wi-Fi, and more...{48}
+
+#### 44
+You can get your friend code{01}
+and register friends, too.{48}
+
+#### 45
+How may I help you today?{48}
+
+#### 46
+Is there anything else I can do?{48}
+
+#### 47
+Please enter the friend code{01}
+of the friend to register.{48}
+
+#### 48
+Please enter the name{01}
+of the friend to register.{48}
+
+#### 49
+{47} has been registered.{48}
+
+#### 50
+You can check or change names{01}
+in Collection's Friends' Cards.{48}
+
+#### 51
+Please come again!{48}
+
+#### 52
+Saving complete!{48}
+
+#### 53
+I'll save your play so far,{01}
+then connect.{48}
+
+#### 54
+I'll explain the basic{01}
+rules of Fortune Street.
+
+#### 55
+I'll explain the shops you buy{01}
+and sell in Fortune Street.
+
+#### 56
+I'll explain stocks, the key to{01}
+making money in Fortune Street.
+
+#### 57
+I'll teach you how to make{01}
+big money with stocks!
+
+#### 58
+I'll teach you how to make{01}
+money even without shops!
+
+#### 59
+Overwrite your save data. OK?
+
+#### 60
+Saving...{01}
+Please don't turn off the power.
+
+#### 61
+Saving complete!{48}
+
+#### 62
+Keep playing?
+
+#### 63
+If you quit without saving, you'll{01}
+return to where you last saved.{48}
+
+#### 64
+Quit without saving anyway?{01}
+
+
+#### 65
+Thanks for playing!{01}
+Let's play again!{48}
+
+#### 66
+Continue from where you left off?{01}
+(Starts from your suspend save.)
+
+#### 67
+Start a new game instead{01}
+of continuing from last time?
+
+#### 68
+Starting anew erases your last{01}
+suspend data. Is that OK?
+
+#### 69
+Oh, you're stopping?{48}
+
+#### 70
+I'm sorry, but your Tour Mode{01}
+suspend data has been lost.{48}
+
+#### 71
+I'm sorry, but your Free Play{01}
+suspend data has been lost.{48}

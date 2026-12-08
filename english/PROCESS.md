@@ -361,3 +361,18 @@ How the work is done, in general:
   Not reached: the music titles (locked on a new save), the results and
   awards after a game, friends, low battery; these are checked by
   `textcheck.py`.
+
+## ThemeParkCharaMsg (the hub host and the menu help)
+
+* All 72 messages translated. `tools/msgrefs.py` and the menu functions
+  (`ScenePark_Update`, `Park_*MenuInput`, `SceneFriendCode_*`,
+  `Park_Save*`) show them in the hub's message panel: 26 tiles, two lines,
+  206 px a line, as `ThemeParkSysMsg`'s hub messages. #36 and #37 (saving)
+  are also shown in the item trade window; they are short.
+* The Japanese writes Wi-Fi with three logo glyphs (`[315][316][317]`) and
+  Wi-Fiコネクション with three more (`[318][319][31A]`). The English writes
+  Wi-Fi in the Latin font and Wi-Fiコネクション as Nintendo WFC, the short
+  form Nintendo itself used for Nintendo Wi-Fi Connection.
+* Tested in an emulator: the main menu help (Tour Mode, Free Play), the
+  greeting (#1), the collection menu help (#11, #19). The friend code,
+  Wi-Fi and save messages are checked by `textcheck.py`.
