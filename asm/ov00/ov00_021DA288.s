@@ -3275,7 +3275,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldrb r0, [r0, #0x114]
 	mov r2, #4
 	str r2, [r1]
-	bl ov00_func_02209BE0
+	bl Board_SetTutorialIndex
 	b .L_021DC88C
 .L_021DC858:
 	ldr r2, ov00_data_021DC8AC

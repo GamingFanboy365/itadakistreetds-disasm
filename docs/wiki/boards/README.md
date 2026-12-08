@@ -5,7 +5,8 @@
 Fifteen boards are in the map table at `0x020BD770` (map ids 0–14, data in
 overlays 4–18), and overlay 19 holds a sixteenth, unnamed map. The map
 select screen lists 14 of them, in the order of the table at `0x0223524A`
-in overlay 1: maps 7, 13, 10, 8, 12, 11, 9, 1, 5, 6, 0, 4, 3, 2.
+in overlay 1: maps 7, 13, 10, 8, 12, 11, 9, 1, 5, 6, 0, 4, 3, 2. Map 14 is the board of the rule
+tutorials ([its page](14_tutorial.md)).
 
 Every figure below is read from the map header (field layout in
 [formats/board.md](../../formats/board.md)); `make assets` writes the full
@@ -27,7 +28,7 @@ square and link data of each board to `build/assets/boards/` from your ROM.
 | 11 | [カンダタ遺跡 (Robbin' Hood Ruins)](11_robbin_hood_ruins.md) | Dragon Quest | 7 | 49 | 16000 G | 1600 G | 300 G + 150 G per level above 1 | 1–6 |
 | 12 | [スラバッカ島 (Slimenia)](12_slimenia.md) | Dragon Quest | 9 | 61 | 20000 G | 2000 G | 300 G + 150 G per level above 1 | 1–7 |
 | 13 | [幽霊船 (Ghost Ship)](13_ghost_ship.md) | Dragon Quest | 6 | 34 | 13000 G | 1300 G | 250 G + 150 G per level above 1 | 1–7 |
-| 14 | [スーパーキノコ](14_map14.md) | — | 5 | 30 | 15000 G | 1500 G | 300 G + 300 G per level above 1 | 1–6 |
+| 14 | [スーパーキノコ](14_tutorial.md) | — | 5 | 30 | 15000 G | 1500 G | 300 G + 300 G per level above 1 | 1–6 |
 | — | [Overlay 19 map (no name)](ov19_unnamed.md) | — | 6 | 34 | 20000 G | 2000 G | 500 G + 100 G per level above 1 | 1–6 |
 
 ## Fields

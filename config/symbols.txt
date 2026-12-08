@@ -10800,3 +10800,4 @@ arm7 03807158 CTRDGi_CallbackForSetPhi   # [B] ctrdg.c: command 3 (SET_PHI) -> E
 arm7 038073C4 CTRDGi_VibOnOff   # [B] ctrdg.c: current_vib (0x0380BBD0) = sw, *(u16 *)0x08001000 = sw; called 4 times by CTRDG_VibPulseEdgeUpdate
 arm7 03807608 CTRDGi_CallbackForCTREx   # [B] ctrdg.c: PXI callback, CTRDG_VibPulseEdgeUpdate(data); address used by CTRDG_Init
 arm7 03807C24 _u32_div_f   # [B] MSL runtime (Mathlib): cmp r1,#0 / bxeq lr, then falls into the named _u32_div_not_0_f, same as the reference _u32_div_f (arm9 0202D940 has the same name)
+ov00 02209BE0 Board_SetTutorialIndex          # (n): 0x02228CD8 +0x200 = n, +0x1AC |= 2; SceneBoard_Init passes board data +0x114 when +0x10A == 4; Board_UpdateState starts BoardScript_Start(0, n) = /script/tutorial/ruleNN.bin

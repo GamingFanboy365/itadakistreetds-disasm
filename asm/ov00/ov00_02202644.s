@@ -9059,8 +9059,8 @@ BoardSprite_DrawHook: @ 0x02209BA4
 ov00_data_02209BDC: @ 0x02209BDC
 	.word 0x0222E07C
 
-	arm_func_start ov00_func_02209BE0
-ov00_func_02209BE0: @ 0x02209BE0
+	arm_func_start Board_SetTutorialIndex
+Board_SetTutorialIndex: @ 0x02209BE0
 	ldr r1, ov00_data_02209BF8
 	str r0, [r1, #0x200]
 	ldr r0, [r1, #0x1ac]

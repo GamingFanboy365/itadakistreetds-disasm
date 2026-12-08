@@ -42,9 +42,21 @@
 | 12 | 空き地 | 1 |
 | 13 | 株屋 | 1 |
 
-## Notes
+## Use: the tutorial board
 
-- This is map 14 in the map table (`0x020BD770`), but it is not one of the
-  14 entries in the map select table, and no outside source checked here
-  describes a board by this name. Where the game uses it has not been traced
-  yet.
+The game uses this map for the rule tutorials started from the park:
+
+- `ScenePark_Update` (overlay 1) stores the chosen entry of a five-entry
+  menu (0–4) at board data +0x114, sets the u16 at board data +0x10A to 4,
+  sets the four players to character ids 0x19 (the player's avatar), 13
+  (ピーチ), 10 (スライム) and 15 (ヨッシー), then loads map 14
+  (`Overlay_LoadEntry(0x1A)`, `BoardMap_Load`) and copies its default target
+  into the target amount.
+- With board data +0x10A at 4, `SceneBoard_Init` passes board data +0x114 to
+  `Board_SetTutorialIndex` (stored at `0x02228CD8` +0x200), and
+  `Board_UpdateState` calls `BoardScript_Start(0, that index)`, which loads
+  `/script/tutorial/rule00.bin`–`rule04.bin`
+  ([formats/bin.md](../../formats/bin.md)).
+
+It is not one of the 14 entries in the map select table (`0x0223524A` in
+overlay 1). No outside source checked here describes a board by this name.

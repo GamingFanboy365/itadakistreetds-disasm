@@ -6,6 +6,10 @@ load at 0x0224E7A0. Map `m` (0–14) is overlay-table entry `m` + 0xC
 The pointer to its header is `0x020BD770[m]`. `BoardMap_Load`, `MapPreview_Build`
 and `MapSelect_PrintMapValue` take the header from that table.
 
+Map 14 is the tutorial board: `ScenePark_Update` loads it directly with
+mode 4 at board data +0x10A, and the board then runs
+`/script/tutorial/ruleNN.bin` (see `docs/wiki/boards/14_tutorial.md`).
+
 Overlay 19 (entry 0x1B) holds a sixteenth map, with header id 0x7F, an empty
 name and districts named `Area01`–`Area06` with no squares listed. Its only
 reader found is `MapPreview_BuildOverlay1B`, which builds a preview from the

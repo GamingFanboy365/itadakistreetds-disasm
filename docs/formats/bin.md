@@ -45,7 +45,10 @@ The talk-branch tables, described with [`.ena`](ena.md).
 Board command scripts. `BoardCmdQueue_FormatScriptPath` builds
 `/script/` + `tutorial/rule` + `%02d.bin` when its flag argument is 0, and
 `BoardCmdQueue_LoadScriptFile` loads the file into a 0x1000-byte buffer that
-`BoardCmdQueue_ReadCmd` steps through. With a non-zero flag the path is
+`BoardCmdQueue_ReadCmd` steps through. `Board_UpdateState` starts them with
+`BoardScript_Start(0, n)` on the tutorial board (mode 4 at board data +0x10A),
+`n` being the park menu entry `ScenePark_Update` stored at board data +0x114.
+With a non-zero flag the path is
 `/script/NN.bin`, and no such file is in the ROM.
 
 ## `ai/VPParam.bin`
