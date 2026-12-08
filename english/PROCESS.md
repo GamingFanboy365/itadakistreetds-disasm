@@ -1259,6 +1259,12 @@ How the work is done, in general:
   over the button cells; ル reached a column past its box, so the piece is
   cleared first) and the dimmed OK of cell 4. Seen in an emulator.
 
+* The keyboard opens on ABC (`english/hacks/namekbd.s`): `NameKbd_Reset`
+  chose layout 0 (かな) each time it opened; it now passes 2 (英数), which
+  also draws the ABC tab as the chosen one. The comment editor uses the same
+  keyboard, so it opens on ABC too. Seen in an emulator: a new file's name
+  entry starts on ABC with A under the cursor.
+
 ## The character introduction panel (Other_scene/free_char_select/fr_bg)
 
 * `fr_bg.icg` (`fr_bg_1`, `fr_bg_char` 24 tiles wide, `fr_bg_total`):
