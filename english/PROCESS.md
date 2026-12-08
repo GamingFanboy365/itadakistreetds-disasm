@@ -1106,6 +1106,21 @@ How the work is done, in general:
   合計 Total (bold=1: each stroke a pixel wider, for the bold 合計), 所持コイン
   Your coins.
 
+## The member card (Other_scene/member_card/kaiin_bg)
+
+* `kaiin_bg.icg` with `kaiin_bg_1` / `_2` (palette `kaiin_bg_jibun.icl` for
+  one's own card, `kaiin_bg_tomodati.icl` for a friend's: the same colour
+  numbers). The game writes the values into the white bars.
+* Words: プレイ時間 Play time, 所持コイン Coins, 所持アイテム Items, クリアした
+  ツアー Tours cleared (10x10 font on the blue tab), コメント Comment. The
+  counters 枚 and 種 after the numbers are blanked; they reach the bars'
+  edges, so the edge rows are drawn again in their colours (9, 1, 8).
+* コメント's outline spills past its pink ellipse, so the ellipse is drawn
+  again first: `art/comment_ground.txt`, 5 inside, 6 on the edge, 7 outside,
+  from an ellipse fitted to the rows above and below the word (centre
+  39.5, 152.5; half-axes 18.7 x 14.26). Comment then goes over it with
+  `bg=-1`.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
