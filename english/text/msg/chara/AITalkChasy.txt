@@ -1,0 +1,1416 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, what a pretty castle!{01}
+A dreamy prince must be{01}
+waiting in there for me!!
+
+#### 1
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hmph!{01}
+If I stay here too long,{01}
+my skin will get all rough!
+
+#### 2
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, my heeero!♪{01}
+Come and rescue poor,{01}
+delicate little Birdo!
+
+#### 4
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Oh my, oh my! It's dark and{01}
+falling apart, and there are{01}
+ghosts! Eek, I'm scared!♪
+
+#### 5
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Big, strong men are sooo{01}
+dreamy... Wait, it's a statue!{01}
+Tee hee, silly me.
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, oh my! A deep, deep{01}
+cave? I'm too scared to go in!
+
+#### 7
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooh! Such cute little slimes!{01}
+I'd love to take one home.
+
+#### 9
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So this is the Yoshis' home!{01}
+Tee hee! Could there be a{01}
+Birdo's Island somewhere?
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm an ace at baseball!{01}
+Try to catch my love pitch!♪
+
+#### 11
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hmph! I can't stand such{01}
+a bothersome castle!
+
+#### 12
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Back in the day, I{01}
+got in Mario's way too. Up{01}
+on a block like that... Eek!♪
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, oh my! What a lovely{01}
+beach! I'll go for a swim{01}
+in my bikini!♪
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I wish you could see me{01}
+drive a kart. You'd fall head{01}
+over heels for my skills!♪
+
+#### 15
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh my, it's Peach's castle!{01}
+Today, I'm the princess!♪
+
+#### 16
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, is it my turn already?
+
+#### 17
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Don't stare at me{01}
+like that!!
+
+#### 18
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's all too hard for me!{01}
+Be gentle with me!♪
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Then this, and that, and{01}
+then... Eek! Oh, listen to me!{01}
+Tee hee!♪
+
+#### 20
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmm hmm hmmm♪{01}
+I'm in such a good mood!♪
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Isn't my bow cute?{01}
+I'll put one on you later!♪
+
+#### 22
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}My woman's intuition is{01}
+tingling! Next, I'll try{01}
+that plan!♪
+
+#### 23
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! How dare you keep{01}
+a lady waiting!
+
+#### 24
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A showdown in a game? My{01}
+heart is pounding! Eek!♪
+
+#### 25
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, oh my, what do I do?{01}
+I'm not ready yet!
+
+#### 26
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, there aren't many{01}
+shops left. What do I do?
+
+#### 27
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh no, all sold out?{01}
+Everyone's in such a hurry!
+
+#### 28
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my! This die is too{01}
+heavy for little me to hold!♪
+
+#### 29
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You look lovely rolling too.{01}
+Do your best, little die!
+
+#### 30
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Please, little die! Mwah!
+
+#### 31
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh my, I'm off my game!{01}
+What's gotten into me?
+
+#### 32
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh no, nothing's going right!{01}
+This wasn't how it was{01}
+supposed to go.
+
+#### 33
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}In last place all this time?{01}
+Don't leave me behind!
+
+#### 34
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Not last place! No, no!!{01}
+I'm so lonely...
+
+#### 35
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I can't take it! I hate last{01}
+place! Be nicer to me!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eeek! Aren't I amazing?{01}
+I'm on top! On top!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek! Oh my, oh my, I'm way{01}
+out in front! I'm so moved!♪
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}First place is so close!{01}
+I'm all fired up!
+
+#### 39
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoo-hoo, Mr. First Place!{01}
+Just you wait. I'll catch{01}
+up to you in no time!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bank, darling! Wait for me!{01}
+I'm coming to get promoted!
+
+#### 41
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh, bank, where are you?{01}
+I can hardly wait to get{01}
+promoted!
+
+#### 42
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Eek, eek! I have all four{01}
+suits! Tee hee! Will the bank{01}
+send someone to fetch me?
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! My first little suit.{01}
+I'll take good care of you!♪
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh, my second one already.{01}
+Tee hee, my suits look happy.
+
+#### 45
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}My last little suit!{01}
+Don't be shy, come on out!
+
+#### 46
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That switch is giving me{01}
+such a smoldering look!{01}
+Being beautiful is a crime!
+
+#### 47
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, there aren't many{01}
+shops left. What a bother!
+
+#### 48
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}What? No more shops?{01}
+Oh no, what do I do?
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My promotion is almost here!{01}
+My charm is overflowing!
+
+#### 50
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ah! I can sense it coming{01}
+from that shop! A hot and{01}
+dangerous aroma...
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Sniff, sniff...{01}
+I can't go on.
+
+#### 52
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Noooo! I don't want to{01}
+go bankrupt!
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Sniff... hic... sob...{01}
+Is it all over for me?
+
+#### 54
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, honestly! Coming by{01}
+on a lady's day off?{01}
+How rude!
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! I had a good rest,{01}
+and my skin is all glowing.
+
+#### 56
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Yes, I just know it.{01}
+The stocks are calling me.
+
+#### 57
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wait for me, little stocks!{01}
+I'm coming to buy you!
+
+#### 58
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I've got to hurry! I want to{01}
+help my little shops grow.
+
+#### 59
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My darling little shop!{01}
+I'll invest in you right now.
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That shop is gorgeous!{01}
+I'd happily buy it out at{01}
+five times the price.
+
+#### 61
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Don't lose heart!{01}
+I'm cheering for you!
+
+#### 62
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooh, how nice!{01}
+My heart's all a-flutter!
+
+#### 63
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, oh my, what do I do?{01}
+I hate being last!
+
+#### 64
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh no, last place!{01}
+Somebody save me!
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Can you catch up?{01}
+Come on, catch me, quick!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Come on, catch up to me.{01}
+I'll be waiting! Eek!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh my, am I about to win?{01}
+I want to play with everyone{01}
+some more!
+
+#### 75
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Angelo, you're so dreamy!{01}
+If you win, I'll give you{01}
+my love!
+
+#### 79
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Mario, darling, how amazing!{01}
+That's the man I picked!
+
+#### 80
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh my, oh my! Luigi, what's{01}
+gotten into you?! You make{01}
+me weak at the knees!
+
+#### 90
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, oh my! My head's{01}
+spinning! I feel like an egg{01}
+will pop out of my mouth!
+
+#### 91
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sorry, little stocks. Let me{01}
+sell just a few of you.{01}
+I want gold, you see!♪
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I accept your feelings!{01}
+I'll take good care of{01}
+this shop.
+
+#### 118
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}No... I'm flattered, really.{01}
+But that just won't{01}
+satisfy me.
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, stop joking!{01}
+I'm not that cheap!
+
+#### 145
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Fine, it's yours. Oh, my{01}
+little shop! Be a good girl{01}
+in your new home.
+
+#### 146
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! My little shop is{01}
+not that cheap.
+
+#### 147
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}No amount of gold will do!{01}
+This little shop and I{01}
+are madly in love!
+
+#### 148
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee!{01}
+Your shop and my shop...{01}
+Let's trade, shall we?
+
+#### 171
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{44}'s shop and my shop...{01}
+If we trade, we'll be even{01}
+more in love!♪
+
+#### 172
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{44}'s shop and my shop...{01}
+If we trade, I'll make it{01}
+even prettier!♪
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, all right.{01}
+It's not like I dislike you!
+
+#### 174
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh my! I won't accept{01}
+a deal like that!
+
+#### 175
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Birdo doesn't like this shop!
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff. Sorry, little shop.{01}
+I really don't want to{01}
+sell you.
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm not getting enough love!{01}
+I'll build a checkpoint and{01}
+collect it from everyone!
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The star of the circus is,{01}
+of course, me! Come see{01}
+lots of shows! Tee hee.
+
+#### 179
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Birdo will come flying{01}
+right to you!
+
+#### 180
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I've even won the gods over!{01}
+Oh, what a heartbreaker{01}
+I am.
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Birdo's bar is open!{01}
+I'll give everyone the very{01}
+best hospitality!
+
+#### 182
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The shops are calling out to{01}
+me. They want to be mine.
+
+#### 183
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, you want to be a Wood{01}
+Shop? Is that so? Then...{01}
+there!
+
+#### 184
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooh, what a cheap shop!{01}
+I'll give you a kiss!{01}
+Mwaaah!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! You made it cheap{01}
+because you wanted me to{01}
+come, didn't you?
+
+#### 193
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, Angelo, your shop is{01}
+so cheap! What a letdown!♪
+
+#### 197
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, Mario, darling, you're{01}
+so sweet to me!♪ Tee hee!
+
+#### 198
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, Luigi, you hopeless boy!{01}
+You'll never win with a shop{01}
+this small!♪
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {44}, you're{01}
+still so green.
+
+#### 209
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}, darling, don't worry.{01}
+Even this shop will be pretty{01}
+one day. Just like a woman.
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Eeek! My gold!{01}
+Don't fly away from me!!
+
+#### 211
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Oh my, oh my! Birdo hates{01}
+this shop!
+
+#### 219
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ah, this tingly feeling...{01}
+Angelo, is this love?
+
+#### 236
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh no, how awful, how awful.{01}
+I'm going to cry...
+
+#### 237
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Paying a fortune without a{01}
+second thought... I'm just{01}
+too good-hearted.
+
+#### 245
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh, Angelo, how mean!{01}
+Teasing me just to get{01}
+my attention!
+
+#### 249
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... Mario, darling, is{01}
+this how you show your love?
+
+#### 260
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{44}, picking on a{01}
+young maiden? You're the{01}
+worst! I'm so sad!
+
+#### 261
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff, what a pricey shop.{01}
+I don't like greedy people{01}
+like you, {44}!
+
+#### 262
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I came all this way and{01}
+it's closed? How lonely.{01}
+Sniff.
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, half price just for{01}
+me? How thoughtful!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Of course a celeb{01}
+like me gets in free!♪
+
+#### 265
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Raising the price just for{01}
+me? How mean! Hmph!
+
+#### 266
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}100G is higher than usual!{01}
+How awful! You tricked me!
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't worry, my love for you{01}
+isn't a flat 100G.
+
+#### 268
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You're in first and you still{01}
+want more gold?{01}
+Oh, you greedy thing!
+
+#### 269
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You can shine even brighter.{01}
+Here, a little cheer from me!
+
+#### 270
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Oh no, why? Why can't{01}
+I reach the finish?
+
+#### 271
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Investing? That's a treat{01}
+for after I buy stocks!
+
+#### 272
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My cute little shop,{01}
+don't let anyone take you!
+
+#### 273
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my! I need to fix my{01}
+makeup! Invest? Wait just{01}
+a moment!
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My little shop, you've grown{01}
+so big! My heart's aflutter!♪
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, oh my, I made a profit!{01}
+Good job, little stocks! Mwah!
+
+#### 276
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, did the price go up?{01}
+Sorry I didn't notice,{01}
+little stocks!
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh, a Gold Shop! Gorgeous!{01}
+So sparkly! So glamorous!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}At last, it's become{01}
+a Grand Cross! Sniff...{01}
+I'm so moved!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eeek! {37}G!!{01}
+Off to the bank! Wait for me!
+
+#### 280
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}From now on, you're mine!{01}
+Pleased to meet you,{01}
+little shop!♪
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! My first one!{01}
+I want every shop in{01}
+this district!
+
+#### 282
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This is Birdo's shop!{01}
+Isn't the pink bow chic?
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! My dates with the{01}
+shops are going so well!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek! I bought a second one!{01}
+You were waiting for me,{01}
+weren't you, little shop?♪
+
+#### 285
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}My second little shop is{01}
+just as gorgeous as{01}
+the others!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Three little shops together.{01}
+They're such good friends.{01}
+Tee hee!♪
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I have so many shops! While{01}
+I'm at it, I'd love to{01}
+dominate this district.
+
+#### 288
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Eek! Oh my, oh my, number{01}
+three! Aren't I something!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek! Eeek! I dominate it!!{01}
+It's cute, cute Birdo's{01}
+district now!
+
+#### 290
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What? Birdo wants this{01}
+shop toooo!
+
+#### 291
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff. Silly me! Out of gold{01}
+at a time like this.
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This shop stole my heart!{01}
+I'll buy it out at five{01}
+times the price!
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}There are so many shops.{01}
+Let me join in too!
+
+#### 294
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm not just cute, you know.{01}
+Sometimes I can be bold!
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! With this{01}
+checkpoint, I'll collect{01}
+everyone's love!
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Birdo's Heart-Throb Circus{01}
+is about to begin!
+
+#### 297
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If you're lonely, call me.{01}
+I'll come flying!
+
+#### 298
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Even the gods are crazy{01}
+about my charms! Tee hee!
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Look forward to my{01}
+heartfelt hospitality!♪
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wait for me, little shop!{01}
+I'll buy you right now at{01}
+this estate agency.
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Straight to a Wood{01}
+Shop. Aren't I a high roller!♪
+
+#### 302
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sniff... Looks like I've{01}
+been wasting too much gold...
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek, a promotion! I'm so{01}
+happy! I'll be even more{01}
+beautiful now!♪
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Well then, nighty-night!{01}
+Oh, and no peeking, OK?
+
+#### 305
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Closed while I have{01}
+customers? Tee hee, this{01}
+must be a trial of love!
+
+#### 306
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooh, I landed right on{01}
+the bank! I'm a teeny bit{01}
+happy!♪
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm not just beautiful,{01}
+I'm a lucky girl too!♪
+
+#### 308
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! Do your best,{01}
+everyone! Pretty please.
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm so glad you came!{01}
+Birdo will treat you right!
+
+#### 310
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! They may look{01}
+scary, but magmalices are{01}
+such gentle souls.
+
+#### 311
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, round and round!{01}
+Goodness, how did I{01}
+get here?
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Tee hee! Which way should I{01}
+go? I just can't decide!
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The power of my love{01}
+carried me all the way here!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}No way! Oh my, I'm so happy!{01}
+What a thoughtful card!
+
+#### 315
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! Then I'll fix my{01}
+makeup while I'm closed!♪
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek, how lovely! A reward{01}
+from the gods for cute{01}
+little Birdo!
+
+#### 317
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh, this counts as a suit.{01}
+I'll take good care of this{01}
+one too!♪
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I've received everyone's{01}
+burning feelings! Eek!
+
+#### 319
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ugh, is that all?{01}
+Hmph, how stingy!
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, how gorgeous! I've{01}
+fallen in love! Come and{01}
+shop at my shops!!
+
+#### 321
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Healie is soooo{01}
+cute! Bring me a suit,{01}
+pretty please!♪
+
+#### 322
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lakitu, darling! Close all{01}
+the shops you like, as long{01}
+as they aren't mine!♪
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! That little shop{01}
+kept staring at me, you see!
+
+#### 324
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All my little shops have{01}
+gotten so pretty!
+
+#### 325
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh no, what a shock!{01}
+My little shops!
+
+#### 326
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! That's Birdo's precious,{01}
+precious gold!
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, how nice! So many{01}
+little stocks!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, sorry to keep you{01}
+waiting, little shop! You{01}
+wanted me to buy you!
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I can't win all on my own!{01}
+I'll lean on a wonderful{01}
+someone like you!♪
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eeek! The pink Yoshis are{01}
+all on my side!! I'm so{01}
+happy! Eek!♪
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, oh my! There are pink{01}
+Yoshis in this district!{01}
+Tee hee! They're my pals!♪
+
+#### 332
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Time to say goodbye to{01}
+my little stocks. Tee hee!{01}
+Bye-bye!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Sob... So this is goodbye.{01}
+Don't you forget me.
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I... hic... wanted to play{01}
+with everyone more... sniff...{01}
+Waaah!
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm Birdo.{01}
+Call me Cathy!♪
+
+#### 336
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hiii! It's Birdo!{01}
+Go easy on me!♪
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D},{01}
+now that I look closer,{01}
+you're just my type!
+
+#### 338
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! This is a battle{01}
+between two fine women:{01}
+{0D} and me.
+
+#### 339
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't lose heart,{01}
+{0D}. When times are{01}
+hard, think of me!
+
+#### 340
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't cry, {0D}.{01}
+I'll cheer you on!
+
+#### 341
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooh, how nice, {0D}!{01}
+I just love a strong man!
+
+#### 342
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}, with that{01}
+cute face, you're{01}
+really something!
+
+#### 343
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, {0D}, nice.{01}
+Try and catch me!
+
+#### 344
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't chase me like that!{01}
+You're making me flustered!
+
+#### 345
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Sniff, sniff, no! I don't{01}
+want to say goodbye{01}
+to {0D}!
+
+#### 346
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Sniff. {0D} is my{01}
+worthy rival. Don't let it{01}
+end like this!
+
+#### 347
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Tee hee, {0D},{01}
+not bad! That's what I call{01}
+a man worthy of me!
+
+#### 348
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh, {0D}, about{01}
+to win?! That's my{01}
+rival for you!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! I've received{01}
+{0D}'s feelings!♪
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eek! {0D},{01}
+how generous! It pays{01}
+to be beautiful!♪
+
+#### 351
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D},{01}
+this much?! I'm so happy!
+
+#### 352
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Giving me this much?{01}
+{0D}, you're such{01}
+a softie! Tee hee!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek! Eeek!{01}
+I've received {0D}'s{01}
+overflowing love!!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Amazing, amazing!{01}
+Thanks to {0D},{01}
+I'm super rich!
+
+#### 355
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh my, oh my, amazing!!{01}
+{0D}, I love you!
+
+#### 356
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh, amazing! Thanks to{01}
+{0D}, I'm a glamour{01}
+queen!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh my! Birdo's shop is{01}
+closed todaaay!
+
+#### 358
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! Sneaking in while I'm{01}
+out? How rude!
+
+#### 359
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}The gold may be half,{01}
+but the love is double.{01}
+Tee hee!♪
+
+#### 360
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If you insist, I'll make it{01}
+half price! I'm so kind.
+
+#### 361
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome, {0D}!{01}
+You're my guest today,{01}
+so it's on the house!♪
+
+#### 362
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Sure, you're my guest today!{01}
+Let's have tea, just us{01}
+girls!♪
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D}, your{01}
+feelings are extra strong{01}
+today!
+
+#### 364
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I raised my prices!{01}
+Sorry, {0D}.
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I can feel {0D}'s love{01}
+in this 100G.
+
+#### 366
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I can feel {0D}'s{01}
+cheering in this 100G.
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooh, just a flat 100G?{01}
+How cold, {0D}!
+
+#### 368
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What?! Do I look like a{01}
+100G woman to you?!{01}
+How awful!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}! You got{01}
+so lost gazing at me, you{01}
+let your guard down!
+
+#### 370
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}, you're{01}
+such a scatterbrain!
+
+#### 371
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Don't worry!{01}
+I won't take anything{01}
+by force!♪
+
+#### 372
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, {0D}, silly!{01}
+No need to worry!
+
+#### 373
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Talented men are so{01}
+dreamy... Blush.
+
+#### 374
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, how did{01}
+you do it?! Teach me too!
+
+#### 375
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, your shop is so{01}
+big and strong! Dreamy!
+
+#### 376
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, your shop{01}
+is just too adorable!{01}
+Dreamy!
+
+#### 377
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh my, oh my! {0D},{01}
+your shop is way too big!{01}
+I'm so scared!♪
+
+#### 378
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}No way! {0D}'s shops{01}
+made a Grand Cross?!{01}
+I can't go near them!
+
+#### 379
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Ooh, amazing, {0D}!{01}
+Take me to the bank too!
+
+#### 380
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Oh my, {0D}, you've{01}
+got {37}G! I let my{01}
+guard down!
+
+#### 381
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Good for you, {0D}!{01}
+Share some with me!
+
+#### 382
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Not bad, {0D}!{01}
+I won't lose!
+
+#### 383
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh my, three shops already.{01}
+{0D}, you sly thing!
+
+#### 384
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh my, three shops already.{01}
+{0D}, how thorough!
+
+#### 385
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} dominates?!{01}
+Oh my, I'm all tingly!
+
+#### 386
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh no, {0D}{01}
+dominates! I'm burning{01}
+with jealousy!
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, honestly! You just want{01}
+to be near me that much!♪
+
+#### 388
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh no! I wanted to buy{01}
+that little shop myself!
+
+#### 389
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Nooo! My little shop!{01}
+{0D}, how mean!{01}
+I'm going to cry!
+
+#### 390
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Nooo! My little shop!{01}
+{0D}, how mean!{01}
+I'm so sad...
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo! Don't take Birdo's{01}
+checkpoint of love!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo! Don't take Birdo's{01}
+dazzling circus!
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo! Don't take Birdo's{01}
+darling balloonport!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo! Don't take Birdo's{01}
+shrine of love!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo! Don't take Birdo's{01}
+sweet little bar!
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo! Don't take the agency{01}
+that gets Birdo shops!
+
+#### 403
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh! My, my!!{01}
+Paying so much gold! My{01}
+Wood Shop will be thrilled!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}How mean, {0D}!{01}
+Spoiling it just when it{01}
+got good! You rotten man!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nooo, Birdo's district!{01}
+Do you want to bully me{01}
+that much?!{01}
+
+#### 407
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}How mean, {0D}!{01}
+You're jealous of me!
+
+#### 408
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Nooo, Birdo's district!{01}
+If you don't like me,{01}
+just say so!!
+
+#### 409
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D}{01}
+wants to collect{01}
+everyone's love too!♪
+
+#### 411
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If it's {0D}'s circus,{01}
+I'll come and see it!
+
+#### 413
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I want to go on a date{01}
+with {0D} in that{01}
+balloon.
+
+#### 414
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}, where{01}
+are you off to in that{01}
+balloon?
+
+#### 415
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D}, say a{01}
+prayer for me too!♪
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}'s bar? I want{01}
+an invitation!
+
+#### 419
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D},{01}
+you want shops that badly?{01}
+You greedy thing!♪
+
+#### 421
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, a Wood Shop here?!{01}
+That's {0D} for you.{01}
+So rich!♪
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! You've grown up{01}
+a little more. You're{01}
+dreamy, {0D}!
+
+#### 424
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, even prettier after{01}
+another promotion! I can't{01}
+let my guard down!♪
+
+#### 425
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tee hee! I'll sing you{01}
+a lullaby. La la la♪
+
+#### 426
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You need a rest sometimes,{01}
+{0D}, or it's bad{01}
+for your skin!
+
+#### 427
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} at the bank...{01}
+Don't you look just like{01}
+a celebrity?
+
+#### 428
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Landing right on the bank{01}
+won't make you a celebrity!
+
+#### 429
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, {0D},{01}
+what a lucky boy!
+
+#### 430
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Give me some of{01}
+{0D}'s luck too!
+
+#### 431
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Share {0D}'s luck{01}
+with me!
+
+#### 432
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, {0D},{01}
+what a lucky girl!
+
+#### 433
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmph! Summoning me like{01}
+that? {0D}, you're{01}
+so pushy!♪
+
+#### 434
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, {0D}, were you{01}
+lonely? Well, I suppose{01}
+I can't say no!
+
+#### 435
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}, where?{01}
+Where did you go?!
+
+#### 436
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, {0D}, you got{01}
+sent all the way over there!
+
+#### 437
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh my, is this gold thanks{01}
+to {0D}? Tee hee!{01}
+How nice!
+
+#### 438
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, my gold went up.{01}
+{0D}, how thoughtful!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, {0D}, you raised{01}
+the stock price{01}
+just for me!
+
+#### 440
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Raising this stock?{01}
+{0D}, you really{01}
+get me!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Eek, eek!{01}
+{0D}, I love you!{01}
+Mwaaah!!
+
+#### 442
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh my, oh my, {0D},{01}
+aren't you amazing!{01}
+I'm smitten! Eek!
+
+#### 443
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I was counting on you,{01}
+{0D}! How awful!{01}
+I'm so disappointed!
+
+#### 444
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oh, {0D}, honestly!{01}
+You made me lose out too!
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}! When you pick{01}
+a way, pick the one that{01}
+leads to me!♪
+
+#### 447
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, you went there to get{01}
+close to me, didn't you?
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooh, how nice!{01}
+I'm so jealous!!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, nighty-night!{01}
+Dream of me!♪
+
+#### 453
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! I was saving that{01}
+bonus for me!
+
+#### 455
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}That's a suit card. Too bad{01}
+it's not a photo of me!{01}
+Tee hee!♪
+
+#### 457
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}!{01}
+Accept my feelings!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Eek! Nooo! Buying it out{01}
+all of a sudden? How mean,{01}
+{0D}!
+
+#### 461
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, how nice! All of{01}
+{0D}'s shops grew{01}
+up a little!
+
+#### 463
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Come now, don't mope.{01}
+When times are hard,{01}
+I'm here for you.
+
+#### 465
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a true celeb{01}
+doesn't fret over a little{01}
+thing like that!♪
+
+#### 467
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Can {0D}{01}
+handle all those{01}
+little stocks?
+
+#### 469
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh my, not bad! {0D}'s{01}
+becoming a real shop{01}
+owner!♪
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Eek! Whoa-oh-oh!!{01}
+Oh no, my bow's getting{01}
+all messed up!
+
+#### 473
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D} is{01}
+counting on me?{01}
+I'm so happy!
+
+#### 474
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, {0D}, honestly,{01}
+counting on a rival?{01}
+How cheeky!
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Come on, {0D},{01}
+catch me, quick!
+
+#### 476
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh my, {0D}, I won't{01}
+hand over the win!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome back, {0D}!{01}
+Will it be a bath? Dinner?{01}
+Or maybe...♪
+
+#### 478
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, here you are,{01}
+{0D}! I'm all fired up!
+
+#### 499
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A bow just like mine?{01}
+{0D}, I can feel{01}
+your love!
+
+#### 500
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A bow just like mine?{01}
+{0D}, you're so{01}
+into me!
+
+#### 503
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh! Shy Guy, long time{01}
+no see! Just kidding, it's{01}
+{0D}. I can tell!♪
+
+#### 509
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! You plan to shoot{01}
+my heart with that Bill{01}
+Blaster, don't you?♪
+
+#### 510
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ooh, {0D}! With that{01}
+Bill Blaster, you'll shoot{01}
+down everyone's hearts!♪
+
+#### 559
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh, {0D}, we're{01}
+matching! I'm so happy!!
+
+#### 560
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh, {0D}, what a{01}
+great figure! That's my{01}
+body for you!♪
+
+#### 597
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Tee hee, {0D}!{01}
+You just want to say we're{01}
+pot pals, don't you?♪
+
+#### 598
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grr! {0D}, a pot?!{01}
+Calling me pot-bellied?!{01}
+I'm a maiden at heart!!
+
+#### 625
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! {0D},{01}
+eggs are your weapon too?♪{01}
+Then I'll give it my all!
+
+#### 707
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Tee hee! Dressed as me from{01}
+head to toe? I can feel{01}
+{0D}'s love!♪
+
+#### 708
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, all Birdo, head to toe!{01}
+{0D}, you really{01}
+look up to me!
+
+#### 713
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you dressed{01}
+as a Shy Guy for me?♪{01}
+Shy Guys and I are pals!
+
+#### 760
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee! Watch me,{01}
+{0D}! I'll beat Peach{01}
+and be the heroine!♪
+
+#### 811
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, Peach, and me...{01}
+It's a heroine showdown!{01}
+Eek!♪
+
+#### 862
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll cheer you on too!{01}
+Do your best! Mwaaah!
+
+#### 913
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's right, that's right!{01}
+I'll cheer you on too!♪
+
+#### 964
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Oh my, oh my! Amazing!{01}
+{0D}, you've got{01}
+talent!♪
+
+#### 1066
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Peach, you're such a child!{01}
+At times like this, you{01}
+graciously say congrats!♪
+
+#### 1168
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ooh, Peach, you're so{01}
+greedy! How scary.
