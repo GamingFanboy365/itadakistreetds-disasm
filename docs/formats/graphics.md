@@ -31,6 +31,22 @@ build/assets/font/         the 10x10 fixed font and the 12px variable-width font
 build/assets/manifest.txt  one line per file: tier, and where each piece came from
 ```
 
+`verified/tex/` and `unverified/tex/` hold the textures of every Nitro 3D file,
+loose or inside a container, one PNG per texture (`<file>/<texture>.png`).
+A model's MDL0 material table lists, per material, the texture and the palette
+it uses; a texture paired with exactly one palette that way, or a direct-colour
+texture, is verified. One whose palette is matched by name only (`<name>_pl`),
+is the only palette in the file, or has none (drawn as grey indices) is
+unverified. The board-square textures `masu/masu.tximg` and
+`masu/4_col_suji.tximg` are raw GX textures, not Nitro files. Byte 0 is the GX
+texture format (`Tximg_LoadToVram` tests it for 5, the 4×4-compressed format,
+and then also loads the index half). Bytes 1 and 2 are copied out with it;
+read as GX size codes (8 << n) they give 256×256 and 256×64 at 4 bpp, which
+is exactly the data size stored at +4. The texels follow at +8.
+They are drawn with colours 0–15 of each `.txplt` that `MasuTex_Load` loads,
+in `unverified/tex/masu/`, since which part of each palette a square uses is
+not traced.
+
 ### Palettes come from the code
 
 `tools/gfxrefs.py` finds every call that passes a constant graphics path, with

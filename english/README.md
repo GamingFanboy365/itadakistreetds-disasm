@@ -33,7 +33,9 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
 `mkpatch.py --apply <original> <patch.bps> <out>` applies a BPS patch.
 The text inserter only accepts characters the font has: there is no ASCII
 space or punctuation yet (use U+3000 until the Latin font milestone).
-Relocated files have not been tested on hardware or an emulator yet.
+A relocated file has been tested in an emulator: a lengthened `ThemeParkSysMsg`
+moved past the old end of the ROM loads and shows its new text. Not yet tested
+on hardware.
 
 ## Layout
 
@@ -41,7 +43,7 @@ Relocated files have not been tested on hardware or an emulator yet.
 |---|---|
 | `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`) |
 | `english/font/` | new Latin font (10×10 2bpp, or a replacement), source images + converter |
-| `english/graphics/` | re-drawn graphics that have Japanese text baked in (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
+| `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
 | `english/hacks/` | ARM9/overlay code changes (variable-width font, etc.) as separate patch sources, never edits to `asm/` |
 | `english/tools/` | patch-only build scripts |
 | `build/english/` | build output: patched ROM + `.ips` (git-ignored) |

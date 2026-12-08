@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract Itadaki Street DS graphics from an extracted ROM into PNG files.
 
-usage: assets.py <extract_dir> <out_dir> [--only bg,obj,arc,font]
+usage: assets.py <extract_dir> <out_dir> [--only bg,obj,arc,font,cards,tex]
 
 Bring your own ROM: run `make extract` first. Everything is written under
 <out_dir> (normally build/assets, which git ignores). Nothing extracted is
@@ -12,6 +12,8 @@ ever part of the repository.
                                                    one GIF per animation
   arc   .arc / dl/*.ca / pack .bin containers   -> entries (Nitro 3D files by magic, others .bin)
   font  the two ARM9 message fonts              -> glyph sheets
+  tex   textures of the Nitro 3D files (loose and in containers) and
+        masu/*.tximg                            -> one PNG per texture
 
 None of these files says which tiles, palette and map go together. The game
 loads them with separate calls, so the pairing is taken from the code
@@ -23,7 +25,11 @@ function loads it to. Output goes to
   <out_dir>/unverified/  anything else: palette guessed from file names, or a
                          traced palette with something unproven; colours the
                          code never loads are drawn magenta
-with the source of every palette and the reason for every tier in
+3D textures (tex) are the exception: a Nitro model names the palette of each
+texture in its own material table, so a texture paired with exactly one palette
+there (or a direct-colour one) goes to verified/tex/; a palette matched by name
+only, or none, goes to unverified/tex/ (grey indices when there is none).
+The source of every palette and the reason for every tier are in
 <out_dir>/manifest.txt.
 Tile sheets (*.tiles.png) show raw colour indices in grey.
 Formats: docs/formats/graphics.md, docs/formats/font.md.
@@ -1288,6 +1294,166 @@ def do_arc(src, out, man):
         man.add('arc', rel, comp + '%d entries: %s%s' % (len(parts), summary,
                 '; read by ' + reader if reader else ''))
 
+# ---------------------------------------------------------------- 3D textures
+
+def nitro_dict(d, o):
+    """[(name, entry bytes)] of a Nitro resource dictionary at o."""
+    num = d[o + 1]
+    p = o + struct.unpack_from('<H', d, o + 6)[0]        # tree size -> data section
+    es = struct.unpack_from('<H', d, p)[0]
+    ents = [d[p + 4 + i * es: p + 4 + (i + 1) * es] for i in range(num)]
+    names = p + 4 + num * es
+    return [(d[names + 16 * i: names + 16 * i + 16].split(b'\0')[0].decode('latin1'), e)
+            for i, e in enumerate(ents)]
+
+def nitro_blocks(d):
+    return {d[b:b + 4]: b for b in (struct.unpack_from('<I', d, 0x10 + 4 * i)[0]
+                                    for i in range(struct.unpack_from('<H', d, 0xE)[0]))}
+
+def mdl_pairs(d, b):
+    """texture name -> set of palette names that share a material (MDL0 of one file)."""
+    out = {}
+    for _, e in nitro_dict(d, b + 8):
+        mo = b + struct.unpack_from('<I', e, 0)[0]
+        ma = mo + struct.unpack_from('<I', d, mo + 8)[0]
+        to, po = struct.unpack_from('<HH', d, ma)
+        mats = [n for n, _ in nitro_dict(d, ma + 4)]
+        def by_mat(o):
+            r = collections.defaultdict(set)
+            for n, e2 in nitro_dict(d, ma + o):
+                off, cnt = struct.unpack_from('<HB', e2, 0)
+                for i in range(cnt):
+                    r[mats[d[ma + off + i]]].add(n)
+            return r
+        tm, pm = by_mat(to), by_mat(po)
+        for m, texs in tm.items():
+            for t in texs:
+                out.setdefault(t, set()).update(pm.get(m, ()))
+    return out
+
+def bgr555(c):
+    return ((c & 31) * 255 // 31, ((c >> 5) & 31) * 255 // 31, ((c >> 10) & 31) * 255 // 31)
+
+def draw_texture(d, fmt, w, h, tex, cmp_idx, pal):
+    """GX texture -> RGBA image. pal(i) gives colour i (None: grey index)."""
+    im = Image.new('RGBA', (w, h)); px = im.load()
+    ncol = {1: 32, 2: 4, 3: 16, 4: 256, 6: 8}.get(fmt, 0)
+    def col(i):
+        c = pal(i) if pal else None
+        return c if c else (i * 255 // max(1, ncol - 1),) * 3
+    if fmt == 5:                        # 4x4 compressed
+        for by in range(h // 4):
+            for bx in range(w // 4):
+                k = by * (w // 4) + bx
+                blk = struct.unpack_from('<I', d, tex + 4 * k)[0]
+                pi = struct.unpack_from('<H', d, cmp_idx + 2 * k)[0]
+                base, mode = (pi & 0x3FFF) * 2, pi >> 14
+                cs = [col(base + j) + (255,) for j in range(4)]
+                if mode in (0, 1): cs[3] = (0, 0, 0, 0)
+                if mode == 1: cs[2] = tuple((a + b) // 2 for a, b in zip(cs[0][:3], cs[1][:3])) + (255,)
+                if mode == 3:
+                    cs[2] = tuple((5 * a + 3 * b) // 8 for a, b in zip(cs[0][:3], cs[1][:3])) + (255,)
+                    cs[3] = tuple((3 * a + 5 * b) // 8 for a, b in zip(cs[0][:3], cs[1][:3])) + (255,)
+                for yy in range(4):
+                    for xx in range(4):
+                        px[bx * 4 + xx, by * 4 + yy] = cs[(blk >> (2 * (yy * 4 + xx))) & 3]
+        return im
+    bpp = {1: 8, 2: 2, 3: 4, 4: 8, 6: 8, 7: 16}[fmt]
+    for i in range(w * h):
+        if bpp == 16:
+            c = struct.unpack_from('<H', d, tex + 2 * i)[0]
+            px[i % w, i // w] = bgr555(c) + (255 if c & 0x8000 else 0,)
+            continue
+        v = (d[tex + i * bpp // 8] >> ((i * bpp) % 8)) & ((1 << bpp) - 1)
+        if fmt == 1: px[i % w, i // w] = col(v & 31) + ((v >> 5) * 255 // 7,)
+        elif fmt == 6: px[i % w, i // w] = col(v & 7) + ((v >> 3) * 255 // 31,)
+        else: px[i % w, i // w] = col(v) + (255,)
+    return im
+
+def tex0_textures(d, pairs):
+    """Yield (name, image, tier, note) for every texture of the TEX0 block."""
+    t = nitro_blocks(d)[b'TEX0']
+    tex_base = t + struct.unpack_from('<I', d, t + 0x14)[0]
+    cmp_base = t + struct.unpack_from('<I', d, t + 0x24)[0]
+    idx_base = t + struct.unpack_from('<I', d, t + 0x28)[0]
+    pal_base = t + struct.unpack_from('<I', d, t + 0x38)[0]
+    pals = {n: struct.unpack_from('<H', e, 0)[0] << 3
+            for n, e in nitro_dict(d, t + struct.unpack_from('<I', d, t + 0x34)[0])}
+    for name, e in nitro_dict(d, t + struct.unpack_from('<H', d, t + 0x0E)[0]):
+        prm = struct.unpack_from('<I', e, 0)[0]
+        off, fmt = (prm & 0xFFFF) << 3, (prm >> 26) & 7
+        w, h = 8 << ((prm >> 20) & 7), 8 << ((prm >> 23) & 7)
+        if fmt == 0:
+            continue
+        mat = pairs.get(name, set()) & set(pals)
+        if len(mat) == 1:
+            pn, tier, note = mat.pop(), 'verif', 'palette %s from the model\'s material'
+        elif fmt == 7:
+            pn, tier, note = None, 'verif', 'direct colour%s'
+        elif name + '_pl' in pals:
+            pn, tier, note = name + '_pl', 'guess', 'palette %s by name only'
+        elif len(pals) == 1:
+            pn, tier, note = next(iter(pals)), 'guess', 'palette %s: the only one in the file'
+        else:
+            pn, tier, note = None, 'guess', 'no palette paired%s: grey indices'
+        def pal(i, pn=pn):
+            a = pal_base + pals[pn] + 2 * i
+            return bgr555(struct.unpack_from('<H', d, a)[0]) if a + 2 <= len(d) else None
+        tex = (cmp_base if fmt == 5 else tex_base) + off
+        im = draw_texture(d, fmt, w, h, tex, idx_base + off // 2, pal if pn else None)
+        yield name, im, tier, '%dx%d format %d, ' % (w, h, fmt) + (note % (pn or ''))
+
+def do_tex(src, out, man):
+    """Textures of every Nitro model / texture file, loose or inside a container,
+    and the board-square textures masu/*.tximg (paired with the .txplt files
+    MasuTex_Load loads; drawn with the first 16 colours of each)."""
+    items = []
+    for path in sorted(glob.glob(os.path.join(src, '**', '*.nsb*'), recursive=True)):
+        items.append((os.path.relpath(path, src), open(path, 'rb').read()))
+    for path in sorted(glob.glob(os.path.join(src, '**', '*.arc'), recursive=True) +
+                       glob.glob(os.path.join(src, '**', '*.ca'), recursive=True) +
+                       [os.path.join(src, p) for p in PACK_BINS if os.path.exists(os.path.join(src, p))]):
+        d = open(path, 'rb').read()
+        if path.endswith('.ca'):
+            try:
+                d = ndscomp.decompress(d)
+            except Exception:  # noqa: BLE001
+                continue
+        for i, p in enumerate(split_offsets(d) or []):
+            if p[:4] in (b'BMD0', b'BTX0'):
+                items.append((os.path.join(os.path.relpath(path, src), '%03d%s' % (i, NITRO_EXT[p[:4]])), p))
+    for rel, d in items:
+        if d[:4] not in (b'BMD0', b'BTX0'):
+            continue
+        try:
+            blocks = nitro_blocks(d)
+            if b'TEX0' not in blocks:
+                continue
+            pairs = mdl_pairs(d, blocks[b'MDL0']) if b'MDL0' in blocks else {}
+            for name, im, tier, note in tex0_textures(d, pairs):
+                od = os.path.join(out, 'verified' if tier == 'verif' else 'unverified', 'tex', rel)
+                os.makedirs(od, exist_ok=True)
+                im.save(os.path.join(od, name + '.png'))
+                man.add(tier, rel + ':' + name, note)
+        except (struct.error, IndexError, KeyError) as e:
+            man.add('skip', rel, 'texture data not understood: %s' % e)
+    masu = os.path.join(src, 'masu')
+    for img, pals in (('masu', ('masu', 'masu_ue', 'mise')), ('4_col_suji', ('4_col_suji',))):
+        p = os.path.join(masu, img + '.tximg')
+        if not os.path.exists(p):
+            continue
+        d = open(p, 'rb').read()                    # bytes 0-2: format, size shifts (Tximg_LoadToVram)
+        fmt, w, h = d[0], 8 << d[1], 8 << d[2]
+        for pn in pals:
+            pd = open(os.path.join(masu, pn + '.txplt'), 'rb').read()
+            cols = [bgr555(c) for c in struct.unpack_from('<%dH' % (struct.unpack_from('<I', pd, 0)[0] // 2), pd, 4)]
+            im = draw_texture(d, fmt, w, h, 8, 0, lambda i: cols[i] if i < len(cols) else None)
+            od = os.path.join(out, 'unverified', 'tex', 'masu')
+            os.makedirs(od, exist_ok=True)
+            im.save(os.path.join(od, '%s.%s.png' % (img, pn)))
+            man.add('guess', 'masu/%s.tximg' % img, '%dx%d format %d, palette %s.txplt colours 0-15 (which '
+                    'part of the palette each square uses is not traced)' % (w, h, fmt, pn))
+
 # ---------------------------------------------------------------- fonts
 
 def do_font(src, out, man):
@@ -1381,7 +1547,7 @@ def do_cards(src, out, man):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('extract'); ap.add_argument('out')
-    ap.add_argument('--only', default='bg,obj,arc,font,cards')
+    ap.add_argument('--only', default='bg,obj,arc,font,cards,tex')
     a = ap.parse_args()
     src = os.path.join(a.extract, 'files')
     man = Manifest()
@@ -1394,6 +1560,8 @@ def main():
             do_arc(src, a.out, man)
         elif part == 'cards':
             do_cards(src, a.out, man)
+        elif part == 'tex':
+            do_tex(src, a.out, man)
         else:
             {'bg': do_bg, 'obj': do_obj}[part](src, a.out, man, trace)
     os.makedirs(a.out, exist_ok=True)
