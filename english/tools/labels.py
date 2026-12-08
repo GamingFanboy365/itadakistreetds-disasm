@@ -93,7 +93,7 @@ def load_font(path):
 # letters, shadow and an outline around both), and the palette indices of
 # letter, shadow, outline and the background the box is cleared to (bg=0:
 # transparent).
-INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': '', 'solid': 0, 'words': '', 'glow': '', 'pin': 0, 'keep': 0}
+INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': '', 'solid': 0, 'words': '', 'glow': '', 'pin': 0, 'keep': 0, 'grow': 0}
 FONTS = {}
 
 def glyph_piece(gl, style='label'):
@@ -221,6 +221,21 @@ def units_of(entry, unit):
     nbytes = w * h * (8 if a0 & 0x2000 else 4) // 8
     t = a2 & 0x3FF
     return range(t, t + max(1, (nbytes + unit - 1) // unit))
+
+def grow_cell(cell, w):
+    """one row of 16-high pieces, w wide, from the cell's left edge and top
+    (the first piece's mode, palette row and priority)"""
+    ps = cell_pieces(cell, 32)
+    x, y = min(p[0] for p in ps), min(p[1] for p in ps)
+    if any(p[3] != 16 or p[1] != y for p in ps): sys.exit('grow=: not a row of 16-high pieces')
+    a0b, a2b = cell[0][0] & 0x0C00, cell[0][2] & 0xFC00
+    out = []
+    for pw, shape, size in ((32, 1, 2), (16, 0, 1), (8, 2, 0)):
+        while w >= pw and (pw == 32 or w < 2 * pw):
+            out.append([shape << 14 | a0b | (y & 0xFF), size << 14 | (x & 0x1FF), a2b])
+            x += pw; w -= pw
+    if w: sys.exit('grow=: the width is not a multiple of 8')
+    return out
 
 def cell_pieces(cell, unit):
     """(x, y, w, h, byte offset of the tiles, hflip, vflip, 8bpp) of each piece, top first"""
@@ -527,10 +542,24 @@ def rebuild(knce, knch, edits, font, name):
     # shows the change: a panel whose words another panel lays its own over)
     pinned, moved = {}, []                       # unit -> bytes; (cell, entry, bytes)
     done, changes = {}, {}                       # cell -> (raw, orig); cell -> units it changes
+    grown = set()
     for i, (parts, _, ink) in sorted(inplace.items()):
-        raw = [bytearray(c[start + (e[2] & 0x3FF) * unit:start + (e[2] & 0x3FF) * unit + piece_bytes_of(e)])
-               for e in cells[i]]
-        orig = [bytes(r) for r in raw]
+        if ink.get('grow'):
+            # grow=<w>: the cell becomes one row of blank pieces <w> wide from
+            # its left edge (32x16s, then a 16x16 and an 8x16), for a longer
+            # line; only for tiles in the .knce, which go to VRAM a cell at a
+            # time: the room kept there is the largest cell's, so no wider
+            if knch is not None: sys.exit('%s: cell %d: grow= needs tiles in the .knce' % (name, i))
+            cells[i] = grow_cell(cells[i], ink['grow'])
+            if sum(piece_bytes_of(e) for e in cells[i]) > max(sum(piece_bytes_of(e) for e in cl) for j, cl in enumerate(cells) if j not in grown and j != i):
+                sys.exit('%s: cell %d: grow=%d is larger than the largest cell' % (name, i, ink['grow']))
+            grown.add(i)
+            raw = [bytearray(piece_bytes_of(e)) for e in cells[i]]
+            orig = [None] * len(raw)
+        else:
+            raw = [bytearray(c[start + (e[2] & 0x3FF) * unit:start + (e[2] & 0x3FF) * unit + piece_bytes_of(e)])
+                   for e in cells[i]]
+            orig = [bytes(r) for r in raw]
         if ink.get('wipe'): wipe_cell(raw, cells[i], unit, parts[0][1], ink)
         for text, box, pink in parts:
             try:
@@ -543,6 +572,8 @@ def rebuild(knce, knch, edits, font, name):
     for i, (raw, orig, pin) in sorted(done.items()):
         for k, e in enumerate(cells[i]):
             if bytes(raw[k]) == orig[k]: continue
+            if i in grown:                       # new pieces: their tiles are all new
+                moved.append((i, k, bytes(raw[k]))); continue
             t0 = e[2] & 0x3FF
             others = {j for u in units_of(e, unit) for j in users[u]
                       if j not in edits and (j not in inplace or pin and u not in changes[j])}

@@ -1185,6 +1185,26 @@ How the work is done, in general:
   starts on row 171, so the box takes the whole strip, and at x 171, three
   pixels in from the border, where Left starts too); 曲名 Title over the
   music list.
+* The music list's titles, `colle_other_obj1.knce`: one cell a track,
+  white letters (1) shaded below (2) and outlined (3), 16 pixels high, the
+  tiles inside the `.knce`. `ColleBgm` loads the file once for each of the
+  list's five rows and reserves `Knce_GetMaxCellObjBytes` of VRAM for each,
+  the largest cell's pieces (ワールドクリアファンファーレ→エンディング,
+  184 pixels). So a cell can be made wider, up to that size: `labels.py`'s
+  `grow=` (a cell's first ink) makes the cell again as one row of blank
+  pieces from its left edge, 32 x 16s then a 16 x 16 and an 8 x 16, and
+  refuses a cell larger than the largest. The titles are in the message
+  font's 12-pixel look, from x 2 like the kana:
+  Finale, Going Through the Plains, Battle Theme, Boogie-Woogie, Adventure,
+  Rolling Dice, And Into Legend, Carriage March, Battle for Glory: Life or
+  Death, Fun Casino, Gypsy Dance, Beyond the Horizon, Party Square, Castle
+  Majesty: Royal Gavotte (城の威容～王宮のガヴォット), Kandata Ruins, Slime
+  Goes; Overworld BGM, Underground BGM, World Clear Fanfare > Ending (the
+  font has no arrow), World 7 Map (マップ7ワールド), Toad House, Ending,
+  Bonus Stage BGM, MAP 1: Yo'ster Isle (no brackets in the font), Evil King
+  Bowser BGM, Delfino Plaza, Castle BGM, (Hello, Happy Kingdom, already
+  Latin), Yoshi's Island, Athletic, Mario Circuit, Mario Stadium. The
+  longest, Battle for Glory: Life or Death, is 179 pixels.
 
 ## Item exchange (Other_scene/avatar_select)
 

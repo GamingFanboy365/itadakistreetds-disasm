@@ -146,7 +146,7 @@ the icons' names and the submenu rows) buttons (`sys/obj/trans_menu_2`), key hin
 buyout notice (`v64_icon`), 休 on the mini-map (`v64_smap`) and the slot reels' stock mark
 (`casino/casino1/v64_casi1_obj_0`, as on the pay table); and, in `Other_scene`, item
 exchange (`avatar_select/avaex_obj_00`), the trade lobby (`avatar_trade/v64_atrade_obj`), the
-friends' cards (`card_browse/v64_card_main_obj`), the collection (`colle_other/colle_other_obj`,
+friends' cards (`card_browse/v64_card_main_obj`), the collection (`colle_other/colle_other_obj`, the music list's titles `colle_other_obj1`,
 `collection/colle_obj_04_00`), download play (`download/v64_download_obj_u`), the opponent and
 board choice (`free_char_select/v128_fr_obj_u`, `v64_fr_obj_u`, `v128_fr_menu_u`,
 `v64_fr_menu_u`), the rule screen's buttons and target prompt (`free_rule/v64_rule_main_obj_1`,
