@@ -1,0 +1,1198 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi! A castle, a castle!{01}
+Is it full of yummy food!?
+
+#### 1
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ow! Ow!{01}
+It's so hot, hot here!
+
+#### 2
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Is Erdrick tasty?{01}
+Huh? He's not food?
+
+#### 4
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+All bones and no yummy{01}
+food... Poor things...
+
+#### 5
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...?{01}
+Has this guy been standing{01}
+up this whole time?
+
+#### 6
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Can Yoshi find the way out?
+
+#### 7
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So many wobbly slimes!
+
+#### 9
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi! Yoshi!{01}
+Everyone's a friend here!
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Playing baseball today?{01}
+Nobody beats Yoshi's speed!
+
+#### 11
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+Yoshi will take over{01}
+Bowser's Castle!
+
+#### 12
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's going down pipes{01}
+to look for food!{01}
+Goombas... slurp!
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lots of yummy food!{01}
+Yoshi loves this town!
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's getting fired up!{01}
+Yoshi won't lose!
+
+#### 15
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow! Peach's Castle is{01}
+so pretty!
+
+#### 16
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Everyone, stay calm,{01}
+stay calm.
+
+#### 17
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yoshi's turn already!
+
+#### 18
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Here goes. Yoshi!
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's so excited!
+
+#### 20
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's cookies are yummy!{01}
+Munch munch, gulp!
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi will find souvenirs{01}
+for friends on Yo'ster Isle!
+
+#### 22
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Grumble...{01}
+Yoshi's hungry!
+
+#### 23
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Playing with everyone is fun!{01}
+Yoshi's happy!
+
+#### 24
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Want to ride on Yoshi's back?
+
+#### 25
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, all right, Yoshi!
+
+#### 26
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Whoa!{01}
+There are hardly any shops!
+
+#### 27
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Awww...{01}
+The shops are sold out!?
+
+#### 28
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi!
+
+#### 29
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hnngh! Heave-ho!
+
+#### 30
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Eggs and dice look so alike!
+
+#### 31
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Grumble... Yoshi's so{01}
+hungry, Yoshi has no{01}
+strength left.
+
+#### 32
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi will try even harder!
+
+#### 33
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Whoa!{01}
+Yoshi's in a pinch!
+
+#### 34
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Awww...{01}
+Yoshi's in last place.{01}
+Yoshi feels down.
+
+#### 35
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Gloom! Last place?{01}
+Yoshi will try hard!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yoshi!{01}
+So, so happy!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Is Yoshi strong? Yoshi will{01}
+get stronger and stronger!
+
+#### 38
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Does first place feel good?{01}
+Can Yoshi go for it too?
+
+#### 39
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}First place is so close?{01}
+Woo! Yoshi!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A promotion is coming soon!{01}
+Lucky cookie Yoshi!
+
+#### 41
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}After a promotion, can{01}
+Yoshi buy lots of food?
+
+#### 42
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi has all four suits!{01}
+Go, go to the bank!
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Only one suit so far?{01}
+Yoshi will get lots!
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}That's two suits!{01}
+Yoshi wants more and more!
+
+#### 45
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just one more suit to go!{01}
+Boing! Here Yoshi goes!
+
+#### 46
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a fishy switch!{01}
+Should Yoshi push it?
+
+#### 47
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Whoa! Better buy{01}
+shops before they're gone!
+
+#### 48
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Awww...{01}
+No more shops to buy!
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A promotion makes everyone{01}
+happy-happy too!
+
+#### 50
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! Hey!{01}
+Watch out for that shop!
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+Yoshi can't buy souvenirs{01}
+for Yo'ster Isle friends!
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww!{01}
+Yoshi's in a pinch!
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ouch! The wallet's empty!{01}
+Yoshi will try hard!
+
+#### 54
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi feels so refreshed!{01}
+But did Yoshi miss out{01}
+a little?
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Good mornin', Yoshi!{01}
+A nice rest, and Yoshi's{01}
+full of energy!
+
+#### 56
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Are stocks yummy!?{01}
+Yoshi's so curious.
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, hey!{01}
+Can you eat stocks?
+
+#### 58
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If Yoshi's shop gets bigger,{01}
+will it be as big as{01}
+Yo'ster Isle?
+
+#### 59
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi wants to make Yoshi's{01}
+shop bigger and bigger!
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi wants to buy out{01}
+a shop!
+
+#### 61
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If you mope around,{01}
+happiness runs away!
+
+#### 62
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}More money makes you happy,{01}
+right?
+
+#### 63
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hup! Hup!{01}
+Fight on, Yoshi!
+
+#### 64
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Now it's time for Yoshi{01}
+to show off!
+
+#### 65
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yoshi's in first?{01}
+Yoshi's not satisfied yet!
+
+#### 66
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yoshi's in first!{01}
+Keep it up, keep it up!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yoshi! Yoshi!{01}
+Straight to the goal for{01}
+a happy cookie!
+
+#### 79
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+Mario is really strong!
+
+#### 80
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Luigi, you're on a roll{01}
+today!
+
+#### 81
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}A princess who can do{01}
+anything! Yoshi's amazed!
+
+#### 82
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Princess Daisy, don't rush!
+
+#### 84
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Whoa!{01}
+Bowser's gonna reach the{01}
+goal!
+
+#### 85
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}When it comes to money,{01}
+Wario is really strong!
+
+#### 86
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Donkey Kong, want to go{01}
+eat some yummy bananas{01}
+later?
+
+#### 87
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Waluigi! Can those long{01}
+legs take you to the bank{01}
+in one leap?
+
+#### 88
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Today, Toad's the hero!
+
+#### 89
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Birdo, Yoshi had no idea{01}
+you were so strong!{01}
+Yoshi's amazed!
+
+#### 90
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}These boots are so heavy!{01}
+Yoshi's shocked!
+
+#### 91
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}These stocks are starting{01}
+to taste bitter!
+
+#### 92
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Want this Yoshi-brand{01}
+shop?
+
+#### 104
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Mario!{01}
+Want Yoshi's shop?
+
+#### 105
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Luigi, Yoshi wants you{01}
+to buy a shop!
+
+#### 115
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}! {44}!{01}
+Buy Yoshi's shop!{01}
+Please, please!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a good shop!{01}
+Yoshi's happy!
+
+#### 118
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Yoshi doesn't want{01}
+that shop!
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Yoshi won't be fooled!
+
+#### 120
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi loves, loves that shop!
+
+#### 143
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}! {44}!{01}
+Yoshi loves this shop!{01}
+Sell it, sell it!
+
+#### 145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi sold a shop! Yay!{01}
+Woo! Yoshi!
+
+#### 146
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}That price? Yoshi's fuming!
+
+#### 147
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This shop is Yoshi's{01}
+favorite! So Yoshi won't{01}
+sell it!
+
+#### 148
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Let's trade with Yoshi!{01}
+Trading shops is fun!
+
+#### 160
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mario! Mario!{01}
+Let's trade with Yoshi!
+
+#### 161
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Luigi!{01}
+Trade shops with Yoshi!
+
+#### 171
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}! {44}!{01}
+Let's trade with Yoshi!
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Okay with Yoshi!{01}
+Now we're both happy-happy!
+
+#### 174
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This shop is Yoshi's{01}
+favorite! No trading!
+
+#### 175
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Who wants Yoshi's shop?{01}
+Raise your hand!
+
+#### 176
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's wallet is empty!{01}
+Buy a shop, please, please!
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi works hard, bit by bit!{01}
+Everyone stops at the{01}
+checkpoint!
+
+#### 178
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi will gather Yoshi{01}
+friends for a big festival!
+
+#### 179
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi wants to ride{01}
+a balloon!
+
+#### 180
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Shrine! Dun dun duuun!{01}
+Yoshi will say a prayer!
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Bar, bar, baaar!{01}
+Everyone, gather round!
+
+#### 182
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Change into an estate{01}
+agency! Lots of Yoshi shops!
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wood Shop, Wood Shop!{01}
+Time for a final sprint!
+
+#### 184
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Grumble...{01}
+What food do you recommend?
+
+#### 185
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yoshi's hungry!{01}
+Can Yoshi eat a lot?
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}! {44}!{01}
+What a yummy shop!
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Whoa!{01}
+Yoshi's wallet's in trouble!
+
+#### 211
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+This shop is dangerous...
+
+#### 234
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{44}...{01}
+Yoshi's so sad...
+
+#### 236
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! Whoa!
+
+#### 237
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Yoshi's sad...
+
+#### 249
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+Mario... Yoshi's crushed.
+
+#### 260
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Whoa!{01}
+Landing on {44}'s shop{01}
+empties the wallet...
+
+#### 262
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The shop's closed?{01}
+Can Yoshi take a break too?
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Only half the money?{01}
+Lucky Yoshi!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi!{01}
+It's free! Yay!{01}
+Woo! Yoshi!
+
+#### 265
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A little pricey?{01}
+Yoshi doesn't mind!
+
+#### 266
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A flat-rate sale?{01}
+Is Yoshi losing out a bit?
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Everything's 100G?{01}
+Yoshi can shop so much!{01}
+Yoshi's happy!
+
+#### 268
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Stopped at the leader's{01}
+shop? Grr, Yoshi's so{01}
+annoyed!
+
+#### 269
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Last place is trying hard!{01}
+Yoshi will try hard too!
+
+#### 270
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+Now Yoshi can't reach{01}
+the goal.
+
+#### 271
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yoshi hates wasting money!
+
+#### 272
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's a super shop now!
+
+#### 273
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yoshi wants to take it easy.
+
+#### 274
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+Yoshi's shop is so big!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi is so happy!{01}
+Is everyone happy too?
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay!{01}
+Yoshi's a little happy!
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+Is Yoshi's shop too big?
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Woo-hoo!{01}
+Yoshi's shops are so, so{01}
+happy!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yoshi's going straight to{01}
+the bank!
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's cookie shop!{01}
+Everyone, come on in!
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi's first shop!{01}
+How is it? Looking good?
+
+#### 282
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Gotta make this shop bigger!{01}
+Yoshi will try! Woo! Yoshi!
+
+#### 283
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A second one? A second one?{01}
+Yoshi wants more and more{01}
+shops!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's second shop!{01}
+Everyone, come on in!
+
+#### 285
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi got another shop!{01}
+Lucky Yoshi!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's third shop!{01}
+Yoshi's so, so happy!
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So many Yoshi shops!{01}
+Yoshi's all full now!
+
+#### 288
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So many shops!{01}
+Happy cookie Yoshi!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yoshi!{01}
+Is Yoshi great? Great?
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi got a good shop!{01}
+Lucky, lucky!
+
+#### 291
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Yoshi's wallet is empty!
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yay!{01}
+Yoshi wanted this one!
+
+#### 293
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Yoshi won't leave danger{01}
+alone!
+
+#### 294
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's for everyone!{01}
+Woo! Yoshi!
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi will earn bit by bit{01}
+with a checkpoint!
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The Yoshi Circus!{01}
+Everyone, come on in!
+
+#### 297
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Fly anywhere by balloon!{01}
+So easy for Yoshi!
+
+#### 298
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Shrine! Dun dun duuun!{01}
+Here's Yoshi's prayer!
+
+#### 299
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Everyone!{01}
+Come shake hands with{01}
+Yoshi at the bar!
+
+#### 300
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi wants loads of shops!
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ta-da!{01}
+Surprise, everyone!{01}
+It's a Wood Shop!
+
+#### 302
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...Want to see Yoshi's wallet?
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's happy!{01}
+Yoshi will go shopping a lot!
+
+#### 304
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yoshi's tired, so Yoshi{01}
+will rest a little!
+
+#### 305
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Yoshi's taking a break, so{01}
+don't come to the shops!
+
+#### 306
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}The bank is so grand!{01}
+Yoshi's amazed!
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lucky Yoshi!{01}
+Will happiness come!?
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi wants to share{01}
+Yoshi's luck with everyone!
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi!{01}
+Everyone, gather round!
+
+#### 310
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ow! Ow!{01}
+Hot, hot feet!
+
+#### 311
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Round and round!{01}
+Yoshi's going round...
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Here? There? That way?{01}
+Which way? Yoshi can't{01}
+decide!
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi warp!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+The wallet's nice and warm!
+
+#### 315
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+A day off? Yoshi's shocked...
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A happy bonus!{01}
+Yoshi's so lucky!
+
+#### 317
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Is this card yummy?{01}
+Can Yoshi eat it?
+
+#### 318
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi's happy!{01}
+Is everyone sad?
+
+#### 319
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi's wallet got a little{01}
+warmer!
+
+#### 320
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Instead of jewels, Yoshi{01}
+wants a bag of yummy food!
+
+#### 321
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Healie, you're giving suits?{01}
+Give Yoshi one too!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lakitu, don't come to{01}
+Yoshi's shop! Yoshi doesn't{01}
+want it closed!
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Woo! Yoshi!{01}
+Yoshi wanted this shop!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Happy-happy Yoshi!{01}
+Shop value up-up-up!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww... Shop value's down.{01}
+Yoshi's shocked, but Yoshi{01}
+won't give up!
+
+#### 326
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hang in there, Yoshi's wallet!
+
+#### 327
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+So many yummy stocks!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi got a good shop!{01}
+Lucky Yoshi!
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's happy too!{01}
+Everyone, be happy{01}
+together!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yoshi!{01}
+Green Yoshi dominates!
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Green Yoshis!{01}
+Friends! Friends!
+
+#### 332
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's selling these stocks!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Oh no! Oh no!{01}
+Yoshi's wallet is empty...
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Awww...{01}
+Yoshi can't go on...
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hi! It's Yoshi!{01}
+Nice to meet you,{01}
+{0D}!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}!{01}
+Is it fun being with Yoshi?
+
+#### 338
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}! Off you go!
+
+#### 339
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}!{01}
+Yoshi's cheering for you!{01}
+Go for it! Go for it!
+
+#### 341
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, you're{01}
+so strong! Yoshi's amazed!
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, want first{01}
+place? Yoshi won't give it{01}
+to you!
+
+#### 345
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Go for it, {0D}!{01}
+Yoshi's rooting for you!
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, off to the{01}
+goal? Yoshi won't give up!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Are Yoshi's cookies yummy?
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's happy!{01}
+Thank you, {0D}!
+
+#### 353
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, is your wallet{01}
+okay?
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you're so{01}
+generous! Yoshi's amazed!
+
+#### 357
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's shop is closed!{01}
+Lucky you, {0D}!
+
+#### 359
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, happy it's half{01}
+price? Yoshi's a bit sad.
+
+#### 361
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, happy it's{01}
+free? Yoshi's so down...
+
+#### 363
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Is Yoshi's shop a bit pricey?{01}
+Sorry, {0D}.
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A flat-rate sale makes{01}
+Yoshi happy! Are you sad,{01}
+{0D}?
+
+#### 367
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, are you happy?{01}
+Yoshi's disappointed.
+
+#### 369
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Whoa!{01}
+Never mind, {0D}!
+
+#### 371
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}'s shop{01}
+is so big!{01}
+Yoshi's amazed!
+
+#### 373
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+{0D} has lots and{01}
+lots of money!
+
+#### 375
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Whoa!{01}
+{0D}'s shop{01}
+is amazing!
+
+#### 377
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wow!{01}
+What a big shop!{01}
+{0D}, you're great!
+
+#### 379
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, dashing{01}
+straight to the bank?{01}
+Want a ride on Yoshi?
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Yoshi will try hard to be{01}
+just like {0D}!
+
+#### 383
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey! Hey!{01}
+{0D} might dominate!{01}
+Danger, danger!
+
+#### 385
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+All {0D}'s shops!?{01}
+Yoshi's amazed!
+
+#### 387
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ouch!{01}
+That's the shop Yoshi wanted!
+
+#### 389
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+Yoshi's precious shop...
+
+#### 391
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Did you want Yoshi's{01}
+checkpoint?
+
+#### 393
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, is your circus{01}
+more fun than Yoshi's?
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}The balloon is Yoshi's!{01}
+{0D}, Yoshi's fuming!
+
+#### 397
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Shrine! Dun dun duuun.{01}
+{0D}, will you pray?
+
+#### 399
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, don't you like{01}
+Yoshi's egg dishes?
+
+#### 401
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, are you{01}
+greedy? Do you want lots{01}
+of shops?
+
+#### 403
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww...{01}
+Yoshi loves that shop...
+
+#### 405
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Awww... {0D},{01}
+don't you like Yoshi?
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey! Hey! {0D},{01}
+that's mean, mean!
+
+#### 409
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, earning bit{01}
+by bit too? Bit by bit{01}
+is good!
+
+#### 411
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Circus! Circus!{01}
+Yoshi can't wait!
+
+#### 413
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, like balloons?{01}
+Yoshi loves them!
+
+#### 415
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Shrine! Dun dun duuun.{01}
+{0D}, did you{01}
+make a wish?
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi loves get-togethers!{01}
+Yoshi will bring cookies!
+
+#### 419
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, you want{01}
+lots and lots of shops?
+
+#### 421
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wow! {0D}'s{01}
+Wood Shop is great!
+
+#### 423
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, are you rich?{01}
+Yoshi wants to be rich too!
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, taking it easy?
+
+#### 427
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}!{01}
+Right on the dot at the bank!
+
+#### 429
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's happy even without{01}
+going there!
+
+#### 430
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yoshi!{01}
+{0D}, you're so lucky!
+
+#### 433
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Shaking hands with{01}
+{0D} at the bar!
+
+#### 435
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, didn't you go{01}
+round and round?
+
+#### 437
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks to {0D},{01}
+Yoshi's a little lucky!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi's wallet is{01}
+a little warm!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} has lots of{01}
+money! Yoshi has lots too!
+
+#### 443
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh no! Oh no!{01}
+{0D}, are you being{01}
+mean to Yoshi?
+
+#### 445
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, let's go{01}
+that way!
+
+#### 447
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow! {0D},{01}
+are you a magician?
+
+#### 449
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow! Happiness fell from{01}
+the sky on {0D}!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Have a nice, long rest!
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a lucky bonus!
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Anywhere Cards are yummy!{01}
+Yoshi loves them!
+
+#### 457
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}!{01}
+Yoshi's money is so precious!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, hmph!{01}
+Yoshi's getting angry!
+
+#### 461
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+{0D}, lucky seven!
+
+#### 463
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Never mind, {0D}!{01}
+It's not over yet!
+
+#### 465
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{0D}, so glum...
+
+#### 467
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Only {0D}? No fair!{01}
+Yoshi wants some too!
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! Hey!{01}
+Yoshi wanted that shop too!
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yoshi!{01}
+Yoshi's so surprised!
+
+#### 473
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Is Yoshi helping {0D}?
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Yoshi!{01}
+Yoshi won't lose!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Welcome back, {0D}!{01}
+Woo! Yoshi!
+
+#### 479
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Is that Mario's cap?{01}
+Did he drop it?
+
+#### 487
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a Yoshi cap!{01}
+Yoshi's happy!
+
+#### 509
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Boom! Boom!{01}
+{0D}, are you a{01}
+Bill Blaster?
+
+#### 511
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Thwomp! Thwomp!{01}
+{0D}, what a funny{01}
+face!
+
+#### 535
+{3A:0002}{3B:0000}{3C:0000}{3D:0002}Bunny ears?{01}
+Yoshi wants to wear some.{01}
+Bunny Yoshi!
+
+#### 547
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a Yoshi too?{01}
+Let's Yoshi together!
+
+#### 599
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Is that mushroom yummy?{01}
+Yoshi wants to eat it too!
+
+#### 607
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, like bananas?{01}
+Bananas are yummy too!
+
+#### 609
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Is that a 1-Up Mushroom?{01}
+If Yoshi eats it, will{01}
+there be more Yoshis?
+
+#### 625
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's a Yoshi egg!{01}
+Are you raising it for Yoshi?
+
+#### 627
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Yoshi's scared of Boos!{01}
+Take it somewhere else!
+
+#### 633
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Lots of bananas! Or so Yoshi{01}
+thought... Banana peels!{01}
+Yoshi's so shocked...
+
+#### 677
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a white Yoshi?{01}
+Yoshi's happy to have{01}
+a new friend!
+
+#### 679
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you kind of{01}
+look like food!
+
+#### 681
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Mario? {0D}?{01}
+Yoshi can't tell which!
+
+#### 695
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh? A new Yoshi?{01}
+Huh, huh? Isn't that{01}
+{0D}?
+
+#### 701
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Donkey Kong, have a banana!{01}
+Huh? It was {0D}?{01}
+Want a banana...?
+
+#### 751
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yoshi's cookies{01}
+went missing... {0D},{01}
+do you know where?
+
+#### 754
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi wants to be the star{01}
+too!
+
+#### 805
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi wants to be the star{01}
+too!
+
+#### 853
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, {0D},{01}
+here's a cookie from Yoshi,{01}
+so cheer up.
+
+#### 856
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The Super Mushroom...{01}
+Yoshi ate it a little{01}
+while ago.
+
+#### 907
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The Super Mushroom...{01}
+Yoshi ate it a little{01}
+while ago.
+
+#### 955
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi will learn from{01}
+{0D} too!
+
+#### 958
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi too! Yoshi too!
+
+#### 1009
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Yoshi too! Yoshi too!
+
+#### 1057
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}'s about to{01}
+reach the goal!{01}
+Yoshi has to hurry!
+
+#### 1060
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}'s almost at{01}
+the goal! Luigi,{01}
+do something!
+
+#### 1111
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}'s almost at{01}
+the goal! Luigi,{01}
+do something!
+
+#### 1159
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a promotion!{01}
+Here's a cookie to celebrate!
+
+#### 1162
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a promotion!{01}
+Yoshi's so jealous!
+
+#### 1213
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a promotion!{01}
+Yoshi's so jealous!
+
