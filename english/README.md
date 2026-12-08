@@ -86,7 +86,9 @@ copy a selected label switches to). `make english` runs it;
 `python3 english/tools/labels.py --preview out.png` draws every label as the
 game will. Done: the main menu and its submenus (the selected, unselected
 and greyed-out labels and the panel titles in `Other_scene/park_main/`) and
-the board's command menu (`sys/obj/v64_menu_1`). Words drawn into a cell's
+the board's command menu, buttons, key hints, page arrows and help bubbles
+(`sys/obj/v64_menu_1`, `trans_menu_2`, `trans_short_cut`, `trans_info_memu`,
+`trans_help`). Words drawn into a cell's
 own pixels (a balloon, an icon's name) are `=[x,y,w,h]` entries, in the
 message font or the 10x10 font (`ink` lines).
 

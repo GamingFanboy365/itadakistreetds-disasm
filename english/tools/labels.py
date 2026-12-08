@@ -84,7 +84,7 @@ def load_font(path):
 # letters, shadow and an outline around both), and the palette indices of
 # letter, shadow, outline and the background the box is cleared to (bg=0:
 # transparent).
-INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1}
+INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': ''}
 FONTS = {}
 
 def glyph_piece(gl, style='label'):
@@ -232,6 +232,42 @@ def piece_bytes_of(e):
     w, h = OBJ_SIZE[(a0 >> 14, a1 >> 14)]
     return w * h // 2
 
+def wipe_cell(raw, cell, unit, box, ink):
+    """Clear the old words inside a bubble: flood from the box's middle through
+    the pixels (as seen, the top piece's) whose colour is one of ink['wipe']
+    (hex digits: the inside and the old words' colours) and set each to
+    ink['fill'] in the top piece there. The bubble's outline stops it."""
+    pcs = [p[:4] + (0,) + p[5:] for p in cell_pieces(cell, unit)]
+    x0 = min(p[0] for p in pcs); y0 = min(p[1] for p in pcs)
+    W = max(p[0] + p[2] for p in pcs) - x0; H = max(p[1] + p[3] for p in pcs) - y0
+    if box == (-1, -1, -1, -1): box = (0, 0, W, H)
+    ok = {int(ch, 16) for ch in ink['wipe']}
+    def seen(xx, yy):
+        sx, sy = xx + x0, yy + y0
+        for k, pc in enumerate(pcs):
+            if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
+                b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1])
+                v = raw[k][b] >> 4 if hi else raw[k][b] & 15
+                if v: return v, k, b, hi
+        return 0, None, None, None
+    start = (box[0] + box[2] // 2, box[1] + box[3] // 2)
+    if seen(*start)[0] not in ok: sys.exit('wipe: the box\'s middle %r is not inside' % (start,))
+    todo, done, used = [start], {start}, set()
+    while todo:
+        xx, yy = todo.pop()
+        v, k, b, hi = seen(xx, yy)
+        if v not in ok: continue
+        sx, sy = xx + x0, yy + y0
+        for k2, pc in enumerate(pcs):           # the top piece there, transparent or not
+            if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
+                b2, hi2 = pixel_addr(pc, sx - pc[0], sy - pc[1]); r = raw[k2]; n = ink['fill']
+                r[b2] = (r[b2] & 0x0F) | n << 4 if hi2 else (r[b2] & 0xF0) | n
+                used.add(k2); break
+        for q in ((xx + 1, yy), (xx - 1, yy), (xx, yy + 1), (xx, yy - 1)):
+            if 0 <= q[0] < W and 0 <= q[1] < H and q not in done:
+                done.add(q); todo.append(q)
+    return used
+
 def draw_in_cell(raw, cell, unit, box, text, ink):
     """Clear box (x, y, w, h, from the cell's top-left) to the background colour and
     write text centred in it, into the tiles of the pieces that show each pixel:
@@ -262,12 +298,14 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
     else:
         px, tw = line(text, bw)
         ox = bx + (bw - tw) // 2
-    top = min(y for _, y in px)
-    th = max(y for _, y in px) + 1 - top
-    if ink['font'] == 10: th = 9                # outline, 6 rows, shadow, outline: descenders hang below
+    # lines sit on the capitals' height (y 0 is their top), whatever letters they
+    # have, so that lines and labels line up; descenders hang below
+    top, th = 0, 9                              # 10: outline, 6 rows, shadow, outline; 12: 8 rows, shadow
     oy = by + max(0, (bh - th) // 2) - top      # a descender's outline may run past the box
-    colours = {'letter': ink['letter'], 'shadow': ink['shadow'], 'outline': ink['outline'] or ink['bg'],
-               'bg': ink['bg']}
+    # fill: the colour to clear the box to in the top piece, when that is not
+    # transparent (the inside of a bubble whose pieces lie under the words')
+    bgc = ink.get('fill') or ink['bg']
+    colours = {'letter': ink['letter'], 'shadow': ink['shadow'], 'outline': ink['outline'] or bgc, 'bg': bgc}
     used = set()
     for yy in range(by, by + bh):
         for xx in range(bx, bx + bw):
@@ -281,6 +319,14 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
                     n = colours[px.get((xx - ox, yy - oy), 'bg')]
                     r[b] = (r[b] & 0x0F) | n << 4 if hi else (r[b] & 0xF0) | n
                     used.add(k)
+                    if ink.get('clear'):         # pieces under it would show through where it is clear
+                        for k2 in range(k + 1, len(pcs)):
+                            q = pcs[k2]
+                            if q[0] <= sx < q[0] + q[2] and q[1] <= sy < q[1] + q[3]:
+                                b2, hi2 = pixel_addr(q, sx - q[0], sy - q[1])
+                                r2 = raw[k2]
+                                r2[b2] = r2[b2] & 0x0F if hi2 else r2[b2] & 0xF0
+                                used.add(k2)
                     break
             else:
                 if ink['bg']: sys.exit('the box leaves the cell at %d,%d' % (xx, yy))
@@ -315,7 +361,7 @@ def load_cfg(path):
             for kv in s.split()[1:]:
                 k, v = kv.split('=')
                 if k not in ink: sys.exit('%s:%d: no ink setting %r' % (path, n, k))
-                ink[k] = int(v, 0)
+                ink[k] = v if k == 'wipe' else int(v, 0)
             continue
         if s.startswith('style '):
             style = s.split()[1]
@@ -326,7 +372,10 @@ def load_cfg(path):
         if text.startswith('=['):
             box, text = text[2:].split(']', 1)
             box = (-1, -1, -1, -1) if box == 'all' else tuple(int(v) for v in box.split(','))
-            cur[int(num)] = (text.strip(), box, ink)
+            # a cell may have several boxes (a line each): one line per box
+            prev = cur.get(int(num))
+            parts = prev[0] if prev and prev[1] == 'box' else []
+            cur[int(num)] = (parts + [(text.strip(), box)], 'box', ink)
             continue
         wave = text.startswith('~')
         cur[int(num)] = (text[1:] if wave else text, wave, style)
@@ -367,16 +416,18 @@ def rebuild(knce, knch, edits, font, name):
             for u in units_of(e, unit): users.setdefault(u, set()).add(i)
     for i in edits:
         if i >= len(cells): sys.exit('%s: no cell %d' % (name, i))
-    inplace = {i: e for i, e in edits.items() if isinstance(e[1], tuple)}
+    inplace = {i: e for i, e in edits.items() if e[1] == 'box'}
     edits = {i: e for i, e in edits.items() if i not in inplace}
     # in-place text: each cell's pieces are edited as copies; a piece another
     # (unchanged) cell also shows stays at its tiles, the others are placed again
     pinned, moved = {}, []                       # unit -> bytes; (cell, entry, bytes)
-    for i, (text, box, ink) in sorted(inplace.items()):
+    for i, (parts, _, ink) in sorted(inplace.items()):
         raw = [bytearray(c[start + (e[2] & 0x3FF) * unit:start + (e[2] & 0x3FF) * unit + piece_bytes_of(e)])
                for e in cells[i]]
         orig = [bytes(r) for r in raw]
-        draw_in_cell(raw, cells[i], unit, box, text, ink)
+        if ink.get('wipe'): wipe_cell(raw, cells[i], unit, parts[0][1], ink)
+        for text, box in parts:
+            draw_in_cell(raw, cells[i], unit, box, text, ink)
         for k, e in enumerate(cells[i]):
             if bytes(raw[k]) == orig[k]: continue
             t0 = e[2] & 0x3FF
@@ -476,6 +527,8 @@ def main():
     ap.add_argument('--cfg', default=os.path.join(ENG, 'graphics', 'labels.cfg'))
     ap.add_argument('--font', default=os.path.join(ENG, 'graphics', 'labelfont.txt'))
     ap.add_argument('--preview')
+    ap.add_argument('--only', help='--preview: just this sprite, every cell (shared pieces show their new words)')
+    ap.add_argument('--scale', type=int, default=1, help='--preview: enlarge')
     ap.add_argument('--extract', default=os.path.join(ROOT, 'build', 'extract'))
     a = ap.parse_args()
     font = load_font(a.font)
@@ -530,6 +583,7 @@ def preview(a, font, cfg, pals):
     files = os.path.join(a.extract, 'files')
     shots = []
     for spr, edits in cfg.items():
+        if a.only and a.only != spr: continue
         base = os.path.join(files, spr)
         knch0 = open(base + '.knch', 'rb').read() if os.path.exists(base + '.knch') else None
         knce, knch, _, _ = rebuild(open(base + '.knce', 'rb').read(), knch0, edits, font, spr)
@@ -544,13 +598,14 @@ def preview(a, font, cfg, pals):
             tiles, _ = assets.kn_tiles(base + '.knce', knce, bl)
         else:
             tiles = knch[knch_split(knch)[0]:]
-        for i in sorted(edits):
+        for i in (range(len(cells)) if a.only else sorted(edits)):
             m = re.match(r'v(\d+)_', os.path.basename(spr))
             unit = int(m.group(1)) if m and knch is not None else 32
             im, (x0, y0) = assets.draw_cell(cells[i], tiles, unit, pal)
+            if im and a.scale > 1: im = im.resize((im.width * a.scale, im.height * a.scale), Image.NEAREST)
             shots.append(('%s %d' % (os.path.basename(spr), i), im, x0, y0))
     hs = [max(20, im.height + 4 if im else 0) for _, im, _, _ in shots]
-    out = Image.new('RGB', (260, sum(hs)), (60, 60, 90))
+    out = Image.new('RGB', (max([260] + [154 + im.width for _, im, _, _ in shots if im]), sum(hs)), (60, 60, 90))
     dr = ImageDraw.Draw(out)
     y = 0
     for (t, im, x0, y0), h in zip(shots, hs):

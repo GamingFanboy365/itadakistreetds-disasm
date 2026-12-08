@@ -876,3 +876,60 @@ How the work is done, in general:
   message font and the button has 32. `=[all]` gives a whole cell as the box.
 * Checked in the preview only so far (the trade screens were not reached in
   the emulator).
+
+## The board's key hints, page arrows and help bubbles (sys/obj)
+
+* `trans_short_cut`: a button (Ⓧ Ⓐ Ⓛ Ⓡ Ⓨ) and what it does, along the
+  bottom of the lower screen. `BoardButtons_SetLayout` picks them by layout
+  (kind 0x23 + cell; positions from the table at ov00 0x022225FC). Small
+  letters 4, shadow 5, outline 6 in the 10x10 font, like the command menu.
+  * 株をもっている エリアへ移動 (L and R on the map: the districts where you
+    own stock): "Go to your / stock areas", two lines in the 64 pixels the
+    Japanese had. Cells 2 and 3 show the same word pieces, so cell 2 is drawn
+    and 3 follows.
+  * 9まい · 10まい (layout 7, with MAX): the stock count, in shares, when the
+    game asks "You can buy (sell) up to N. How many?". The words have 32
+    pixels beside the button and "9 shares" is 40, so the hint is the number
+    alone: 9, 10.
+  * 表示切替 "Swap view", 金額を入力 "Enter amount", 説明を表示 "Show info",
+    リストを表示 "Show list".
+  * 対象のマスへ移動 (layout 3: L and R while picking a square): "Go to
+    target". The L hint (cell 8) and the R hint (cell 9) stand at the same
+    place (68, 176): Ⓛ at x 0, Ⓡ at x 14, and one set of words at x 28, so the
+    screen shows "Ⓛ Ⓡ Go to target". Each cell alone looks spaced out; the
+    Japanese is the same.
+  * 倍りつ↑ / 倍りつ↓ (the shop sale: `TradeSell_UpdatePrice` steps the price
+    through multiples of the shop's value, `Num_NextMultiple`): "Ratio", with
+    the arrow pieces kept. The box stops at the arrow, which lies on the word
+    piece.
+  * Two pieces overlap in cell 16, so the Japanese under the top one would
+    show through a clear pixel: `clear=1` clears the pieces under the top one
+    inside the box as well.
+* `trans_info_memu`: もどる · つぎへ under the info screen's page arrows:
+  "Back", "Next" (the arrow's point runs into the word's piece; the box
+  starts under it).
+* `trans_help`: the 15 bubbles that say what each command does. The words'
+  pieces lie on the bubble's (outline pieces every cell shares, the same
+  tile drawn twice, flipped, for the two halves) and cover only as much as
+  the Japanese needed, 40 pixels in the smallest. The English runs past them
+  into the bubble's pieces; as every cell is edited, each gets its own copy
+  of a piece it changes (the tile data grows, the pieces keep their sizes).
+  The inside of a bubble is an ellipse, so a rectangle cannot clear the old
+  words without cutting the outline: `wipe=47bc` floods from the box's
+  middle through the inside's colour (4) and the old words' (7, b, c),
+  stopping at the outline (a, 6), and sets each pixel to `fill=4` in the
+  piece on top there. Then two lines in the message font (letters c, shadow
+  b), within the inside's width on those rows (52, 60 or 68 pixels by the
+  bubble's size):
+  Check / stock info · Roll / the dice · Sell stock / to the bank · View /
+  the map · Auction off / your shop · Sell your shop / to a rival · Buy a
+  rival's / shop · Trade shops / with a rival · Renovate a / vacant plot ·
+  Check your / status · Check the / standings (全体の状況) · Check how / to
+  win (優勝の条件) · Change / settings · Switch to / COM play (リリーフ, as
+  the command's name) · Save and / suspend play.
+* Lines in the message fonts now sit on the capitals' height (y 0 is their
+  top) whatever letters they have, so a line with a descender is not lifted a
+  pixel above one without.
+* `--preview out.png --only <sprite> --scale 2` draws every cell of one
+  sprite, so the cells that show the changed pieces without an entry of their
+  own can be checked too.
