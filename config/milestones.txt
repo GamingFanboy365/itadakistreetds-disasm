@@ -9,5 +9,5 @@
 [ ] English (Latin) font drawn and inserted
 [ ] Variable-width text rendering hack (if needed)
 [ ] Graphics with baked-in Japanese text catalogued
-[ ] Graphic editing tools (icg/icl/isc import/export)
+[x] Graphic editing tools (icg/icl/isc import/export): tools/gfxedit.py
 [x] Patch generator: english/tools/mkpatch.py (BPS, plus IPS when the changes are below 16 MiB); make english

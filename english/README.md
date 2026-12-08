@@ -41,7 +41,7 @@ Relocated files have not been tested on hardware or an emulator yet.
 |---|---|
 | `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`) |
 | `english/font/` | new Latin font (10×10 2bpp, or a replacement), source images + converter |
-| `english/graphics/` | re-drawn graphics that have Japanese text baked in (source PNGs) |
+| `english/graphics/` | re-drawn graphics that have Japanese text baked in (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
 | `english/hacks/` | ARM9/overlay code changes (variable-width font, etc.) as separate patch sources, never edits to `asm/` |
 | `english/tools/` | patch-only build scripts |
 | `build/english/` | build output: patched ROM + `.ips` (git-ignored) |
