@@ -63,30 +63,35 @@ table `0x021E3E34` (s16, three per award) when the player wins it. The three
 main awards (+0x108) and 17 special awards (+0x10C) are described by
 ThemeParkSysMsg 84–86 and 87–103:
 
-| Award | Description (ThemeParkSysMsg) | Coins by tier 0 / 1 / 2 |
-|---|---|---|
-| main 0 | 買い物料をたくさんもらう。 (84) | 15 / 10 / 7 |
-| main 1 | お店の値段の合計が多い。 (85) | 15 / 10 / 7 |
-| main 2 | 株でたくさんもうける。 (86) | 15 / 10 / 7 |
-| special 0 | お店をたくさんもつ。 (87) | 12 / 8 / 5 |
-| special 1 | 株をたくさんもつ。 (88) | 12 / 8 / 5 |
-| special 2 | 1度にもらった買い物料が多い。 (89) | 12 / 8 / 5 |
-| special 3 | ほかの人の株資産をたくさん減らす。 (90) | 12 / 8 / 5 |
-| special 4 | たくさん5倍買いをする。 (91) | 12 / 8 / 5 |
-| special 5 | 自分のお店にたくさん止まってもらう。 (92) | 12 / 8 / 5 |
-| special 6 | チャンスカードを8枚　連続でそろえる。 (93) | 12 / 8 / 5 |
-| special 7 | ほかの人の増資でたくさんもうける。 (94) | 12 / 8 / 5 |
-| special 8 | ほかの人を破産させて優勝する。 (95) | 12 / 8 / 5 |
-| special 9 | すべてのお店を自分のものにして優勝する。 (96) | 20 / 8 / 5 |
-| special 10 | 1軒もお店を買わずに優勝する。 (97) | 20 / 8 / 5 |
-| special 11 | 1度も株をもたずに優勝する。 (98) | 20 / 8 / 5 |
-| special 12 | ほかの人に払った買い物料が少ない。 (99) | 20 / 8 / 5 |
-| special 13 | カジノのスロットで777をそろえる。 (100) | 12 / 8 / 5 |
-| special 14 | 分け前をたくさんもらう。 (101) | 12 / 8 / 5 |
-| special 15 | 配当をたくさんもらう。 (102) | 12 / 8 / 5 |
-| special 16 | お金を1度にたくさんもうける。 (103) | 12 / 8 / 5 |
+| Award | Description (ThemeParkSysMsg) | Thresholds for tier 0 / 1 / 2 | Coins by tier 0 / 1 / 2 |
+|---|---|---|---|
+| main 0 | 買い物料をたくさんもらう。 (84) | ≥ 10000 / ≥ 6000 / ≥ 3000 | 15 / 10 / 7 |
+| main 1 | お店の値段の合計が多い。 (85) | ≥ 10000 / ≥ 7000 / ≥ 4000 | 15 / 10 / 7 |
+| main 2 | 株でたくさんもうける。 (86) | ≥ 10000 / ≥ 7000 / ≥ 4000 | 15 / 10 / 7 |
+| special 0 | お店をたくさんもつ。 (87) | ≥ 18 / ≥ 15 / ≥ 12 | 12 / 8 / 5 |
+| special 1 | 株をたくさんもつ。 (88) | ≥ 800 / ≥ 500 / ≥ 300 | 12 / 8 / 5 |
+| special 2 | 1度にもらった買い物料が多い。 (89) | ≥ 9000 / ≥ 6000 / ≥ 3000 | 12 / 8 / 5 |
+| special 3 | ほかの人の株資産をたくさん減らす。 (90) | ≥ 9000 / ≥ 6000 / ≥ 3000 | 12 / 8 / 5 |
+| special 4 | たくさん5倍買いをする。 (91) | ≥ 5 / ≥ 4 / ≥ 3 | 12 / 8 / 5 |
+| special 5 | 自分のお店にたくさん止まってもらう。 (92) | ≥ 60 / ≥ 40 / ≥ 20 | 12 / 8 / 5 |
+| special 6 | チャンスカードを8枚　連続でそろえる。 (93) | ≥ 3 / ≥ 2 / ≥ 1 | 12 / 8 / 5 |
+| special 7 | ほかの人の増資でたくさんもうける。 (94) | ≥ 9000 / ≥ 6000 / ≥ 3000 | 12 / 8 / 5 |
+| special 8 | ほかの人を破産させて優勝する。 (95) | ≥ 3 / ≥ 2 / ≥ 1 | 12 / 8 / 5 |
+| special 9 | すべてのお店を自分のものにして優勝する。 (96) | — (tier 0 only) | 20 / 8 / 5 |
+| special 10 | 1軒もお店を買わずに優勝する。 (97) | ≥ 6000 / ≥ 4000 / ≥ 2000 | 20 / 8 / 5 |
+| special 11 | 1度も株をもたずに優勝する。 (98) | ≥ 6000 / ≥ 4000 / ≥ 2000 | 20 / 8 / 5 |
+| special 12 | ほかの人に払った買い物料が少ない。 (99) | ≤ 200 / ≤ 400 / ≤ 600 | 20 / 8 / 5 |
+| special 13 | カジノのスロットで777をそろえる。 (100) | ≥ 1 (tier 0 only) | 12 / 8 / 5 |
+| special 14 | 分け前をたくさんもらう。 (101) | ≥ 800 / ≥ 500 / ≥ 300 | 12 / 8 / 5 |
+| special 15 | 配当をたくさんもらう。 (102) | ≥ 4000 / ≥ 3000 / ≥ 2000 | 12 / 8 / 5 |
+| special 16 | お金を1度にたくさんもうける。 (103) | ≥ 12000 / ≥ 10000 / ≥ 8000 | 12 / 8 / 5 |
 
-How the tier is chosen (thresholds at `0x021E3EF8`) is not yet worked out.
+The thresholds are s16 triples at `0x021E3EF8` +0x2C..+0xA2, one per award.
+Each player's value for the award is checked against them in order, and the
+first one it reaches gives the tier; a value that reaches none gives no tier.
+Special award 12 counts down (at or below), special award 13 has one
+threshold, and special award 9 has none and is given only at tier 0. Some
+special awards also test player flags first (+0x1CC, +0x218).
 
 ## Sources
 
