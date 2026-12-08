@@ -1,0 +1,1379 @@
+#### 0
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What?! This castle's treasure{01}
+is a sceptre?! Who makes junk{01}
+like that a treasure?!
+
+#### 1
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hot! Hot! Hot!{01}
+Stay here too long and{01}
+even my poop'll be toast!
+
+#### 2
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What?! An Erdrick legend?!{01}
+Who cares about that!{01}
+Now it's Wario's legend!
+
+#### 4
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh! Dunno why, but it's{01}
+nice and cool in here!{01}
+So cool it gives me chills!
+
+#### 5
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! What's that weird{01}
+statue? Instead of junk like{01}
+that, build a Wario statue!
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! I smell treasure!{01}
+I'll deal with you losers{01}
+between treasure hunts!
+
+#### 7
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Looks like there's not one{01}
+treasure on this island!{01}
+Just a bunch of squishies?
+
+#### 9
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If I catch the Yoshis here{01}
+and sell 'em to a rich weirdo...{01}
+Pff-heh! I'll be loaded!
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh heh!{01}
+My screaming fans are{01}
+cheering me on all over!
+
+#### 11
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What? It's still the same{01}
+tacky castle, like some{01}
+kind of jungle gym!
+
+#### 12
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Even Mario'll be amazed!{01}
+Watch my super moves!{01}
+Swoon, you losers!
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Since I'm here, souvenir{01}
+graffiti! I'll cover this{01}
+island with my autograph!
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Geh heh! A race, huh?!{01}
+I'll show you losers the power{01}
+of my fart engine!!
+
+#### 15
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hm? What a puny castle!{01}
+I'd build one that's way more{01}
+golden and gorgeous!
+
+#### 16
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Geh heh. I'm the star here!
+
+#### 17
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ta-da! Wario has arrived!
+
+#### 18
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, you guys! You haven't{01}
+messed with this die, right?!
+
+#### 19
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hurry up and move, you guys!{01}
+I'm gonna waste away{01}
+waiting for you!!
+
+#### 20
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! I ate some garlic!{01}
+Now I'm 10,000x stronger!!
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Geh heh heh!{01}
+Feast your eyes on the{01}
+genius of Wario!!
+
+#### 22
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Listen up! It's the GREAT{01}
+Wario! Don't you dare call{01}
+me plain old Wario!!
+
+#### 23
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ugh, my butt itches!{01}
+Huh? Is it my turn?!
+
+#### 24
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, I'm bored!{01}
+Maybe I'll pick my nose?
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hm? Only one die?{01}
+I could handle five, easy!!
+
+#### 26
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! There's hardly any shops{01}
+left! The rest are mine!
+
+#### 27
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All the shops are sold out!{01}
+Now I'm getting fired up!!
+
+#### 28
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}My power throw is gonna{01}
+smash this die to bits!
+
+#### 29
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Hey, you big stinkin' die!{01}
+Work your butt off!!
+
+#### 30
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hrrrraaaaagh!!
+
+#### 31
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Die! Quit rolling junk!{01}
+Now I'm in dead last!
+
+#### 32
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hm? That's weird...{01}
+It looks like I'm in last.{01}
+Are my eyes going bad?
+
+#### 33
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Looks like I'm out of luck,{01}
+so I'll grunt and push on!
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, you losers!{01}
+Quit messing with my{01}
+moneymaking!!
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr! Last? The great Wario{01}
+is in DEAD LAST?!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hnnnnnk! Oops!{01}
+I blew my nose on some{01}
+of my spare cash!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}OK, you guys! Write how great{01}
+I am on the bottom screen,{01}
+right now!
+
+#### 38
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! Hand first place to me{01}
+fast, or I'll stick one{01}
+booger on you every turn!
+
+#### 39
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}"First place" is spelled{01}
+W-A-R-I-O! Gimme the lead!!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Mmm-hmm-hmm! I roll the die{01}
+and rake in the salary!
+
+#### 41
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Once you've got all the suits,{01}
+bring me my money, quick!{01}
+I'm a busy man!!
+
+#### 42
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}OK, I'll sell you guys these{01}
+suits for 1000G each! Buy!!
+
+#### 43
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Easy peasy! I could collect{01}
+these suits in my sleep!!
+
+#### 44
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}If I set up a suit stand{01}
+by the bank, I'd make{01}
+a killing!
+
+#### 45
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}One, two, three...{01}
+All right, one suit to go!
+
+#### 46
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}A guy like me can hit the{01}
+switch 16 times a turn!{01}
+Here goes!
+
+#### 47
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Hey, you shops that are left!{01}
+The great Wario's coming to{01}
+buy you, so stay put!!
+
+#### 48
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hey, the shops are sold out!{01}
+You guys! Sell me one for 1G!
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh! Salary time soon!{01}
+Ahh, now THIS is living!
+
+#### 50
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yikes! There's a big stinkin'{01}
+shop right in front of me!
+
+#### 51
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey! Add a zero to my{01}
+net worth, right now!
+
+#### 52
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Going bankrupt doesn't scare{01}
+me one bit! After all,{01}
+I'm invincible!
+
+#### 53
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Hey! I had a great idea!{01}
+How about a new rule: the{01}
+bankrupt guy wins?!
+
+#### 54
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Don't come to my shop on my{01}
+toilet break! I forgot to{01}
+wash my hands!
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Geh heh! Toilet break's over!{01}
+Feeling fresh, so let's go!
+
+#### 56
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Watch me work the stocks!{01}
+Your jaws'll hit the floor!!
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}OK, I'm off to buy stocks!{01}
+And not the soup kind!
+
+#### 58
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, let me invest! Who am I{01}
+talking to? Anybody! Just{01}
+let me invest already!!
+
+#### 59
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I can't invest at all!{01}
+My stocks are gonna rot!
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Pay five times the price,{01}
+and you can buy any shop!{01}
+That's my style!
+
+#### 61
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! Somebody's taking{01}
+a huge loss! Pbbbbbbt!
+
+#### 62
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Profits like that are{01}
+nothing special!{01}
+Watch how Wario does it!!
+
+#### 63
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wha?! I wasn't looking at{01}
+the bottom screen, and now{01}
+I'm in last place!
+
+#### 64
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, I'm dead last! At times{01}
+like this, nothing beats a{01}
+butt scratch! Ahh, scratch!
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh heh! Anyone who{01}
+tries to pass me gets my{01}
+special Wario Whammy!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm a genius AND a babe{01}
+magnet! I'll win this and{01}
+rake in the cash!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Who's gonna win in style?!{01}
+That's right, it's me, Wario!{01}
+Wah-hah-hah-hah!!
+
+#### 79
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This is supposed to be{01}
+MY show! Get outta my way,{01}
+Mario!!
+
+#### 84
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Bowser, you...!{01}
+Trip! Fall on your back!{01}
+Flail your arms and legs!!
+
+#### 86
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You want my special banana?{01}
+Hold it right there,{01}
+Donkey Kong!!
+
+#### 87
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, Waluigi!{01}
+Team up with me!{01}
+Hand over half your gold!!
+
+#### 90
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hm?! My body feels heavy!{01}
+Was it that bread I found{01}
+on the ground?!
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! Take this! The great{01}
+Wario's Power 10-Stock Sell!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I may not look it, but I'm{01}
+a generous guy! I'll buy it,{01}
+just this once!
+
+#### 118
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm... Nope!{01}
+I don't want a shop that{01}
+won't make money!
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'm a man of fine taste!{01}
+I won't buy cheap junk{01}
+like that!!
+
+#### 145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}OK, I'll sell you a shop, just{01}
+this once! Don't forget to be{01}
+grateful to me!!
+
+#### 146
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hm?! Wait a minute! You think{01}
+you can buy my gorgeous{01}
+shop at that price?!
+
+#### 147
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Spin around 3 times and say{01}
+"Pbbbt!" Then maybe I'll sell!!
+
+#### 148
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll trade shops with you!{01}
+What a stand-up guy I am!
+
+#### 160
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Like I'd ever trade shops{01}
+with Mario! Whoa?! My body's{01}
+moving on its own?!
+
+#### 171
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My gorgeous shop for{01}
+{44}'s crummy one!{01}
+It's a trade! Be grateful!!
+
+#### 172
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}, you're a huge{01}
+Wario fan, right? You must be{01}
+dying to trade with me!
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahh, now we both feel better!{01}
+Nothing beats a good{01}
+relief, I always say!
+
+#### 174
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wha? A trade? Who cares!{01}
+Pick, pick...
+
+#### 175
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Owning lots of shops is{01}
+nothing to brag about!{01}
+It's all about money!!
+
+#### 176
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grrr! I'm WAY too broke!{01}
+Forget shops, I need cash!!
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Not that I like making{01}
+money in dribs and drabs!
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hmm, I'm out of shape!{01}
+At times like this, nothing{01}
+beats one of these!!
+
+#### 179
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I've got a great idea!{01}
+How about looking from the{01}
+sky for dropped money?!
+
+#### 180
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}By now you must be dying to{01}
+worship the genius Wario!{01}
+I'll build something nice!!
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm so hungry I can't stand it!{01}
+I'll build a bar and{01}
+eat like crazy!!
+
+#### 182
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, hey! I don't have many{01}
+shops! Estate agency! Go out{01}
+and buy me some!!
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hm? I know!{01}
+If I make it a Wood Shop, it'll{01}
+be amazing! Heh heh!!
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This shop is shockingly tiny!{01}
+My boogers are bigger!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hm? What's this cheap shop?!{01}
+Are you making fun of me?!
+
+#### 197
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah! A small-time{01}
+shop, just like Mario!!
+
+#### 202
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah-hah!{01}
+You act all high and mighty,{01}
+but your shop's a joke!!
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}To celebrate my visit, I'll{01}
+stick a booger on this shop!{01}
+Lucky you, {44}!!
+
+#### 209
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}One fart from me could blow{01}
+{44}'s shop away!
+
+#### 210
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Crap! Crap! Craaaaap!{01}
+...Saying that so much made{01}
+me need the toilet!!
+
+#### 211
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Gaaah! You crappy die!{01}
+This is all your fault!{01}
+YOU pay all the money!!
+
+#### 223
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You'll pay for this, Mario!{01}
+I'll drag you to my shop{01}
+whether you like it or not!
+
+#### 228
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Bowser, you...!{01}
+Talk about shell-fish!{01}
+Get it? That's a pun!!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Listen! Next time we pass,{01}
+I'm sticking a booger{01}
+on {44}!
+
+#### 235
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Craaaap!{01}
+I'm so mad, I'm gonna cover{01}
+this shop in graffiti!!
+
+#### 236
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grr! You'll pay for this!
+
+#### 237
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Taking this much money from{01}
+me must feel real good, huh!
+
+#### 249
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I'd rather throw it in the{01}
+gutter than pay Mario{01}
+this much!!
+
+#### 250
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Luigi!{01}
+That does it! I'm gonna rip{01}
+that mustache right off!!
+
+#### 251
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Peach! Give me a kiss and{01}
+I'll let it slide, just{01}
+this once!
+
+#### 254
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bowser's shop, Schmowser's{01}
+shop, who cares?! This shop{01}
+is way too pricey!!
+
+#### 256
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Donkey Kong!{01}
+I'm sending you to the zoo!
+
+#### 258
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Toad!{01}
+I'm gonna make you into{01}
+stew and eat you!
+
+#### 260
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Gwaaah! I'm so mad, my brain{01}
+is melting!
+
+#### 261
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What is this shop?!{01}
+That does it! I'm changing{01}
+the price to 1G!!
+
+#### 262
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm just too amazing!{01}
+It even makes shops{01}
+take the day off!
+
+#### 263
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Half price?!{01}
+If you wanna get on my good{01}
+side, make it free! FREE!!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah-hah! I accepted your{01}
+invitation! Now rub my feet!{01}
+Bring me some grub!!
+
+#### 265
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ripping off an honest guy{01}
+like me this much?!{01}
+I'll sue!!
+
+#### 266
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I paid you 100G, so you{01}
+owe me ten times that back!{01}
+Obviously!!
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh?! How much did I make?{01}
+......{01}
+Anyway, I made a lot!!
+
+#### 268
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The leader's shop?! For this{01}
+shop, a first-place BURP!{01}
+That's a joke! Laugh!!
+
+#### 269
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A kind-hearted guy like me{01}
+never skips charity work!{01}
+Here! Take it!!
+
+#### 270
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}What? I'm short on money?!{01}
+Who cares!{01}
+Leave it and it'll fix itself!
+
+#### 271
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}No time for investing!{01}
+After all, I don't own{01}
+any stocks!!
+
+#### 272
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}How's that?!{01}
+A powerful guy like me has{01}
+a powerful shop!!
+
+#### 273
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Wha? Invest?{01}
+Who cares!!
+
+#### 274
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}How's that! My shop is in a{01}
+whole other flavor league{01}
+from yours! Lightly salted!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah-hah!{01}
+See my moneymaking skills?!{01}
+Learn from me! No, don't!!
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}When I'm raking in money,{01}
+I'm all shiny and gleaming!
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}How's that! Amazing, huh?!{01}
+My shop shines with gold!{01}
+Even the toilet's gold!!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}It's WarioWare, baby!{01}
+The greatest shop ever,{01}
+made by me! Get in here!!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}All right!{01}
+Saving {37}G this easily...{01}
+I'm a genius!
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! WarioWare, Inc.,{01}
+{36} branch!
+
+#### 281
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Today's recommended shop is{01}
+this one! Come on in and{01}
+shop till you drop!!
+
+#### 282
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll sell this shop I just{01}
+bought for 2000G! Raise{01}
+your hand if you want it!
+
+#### 283
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What? My shop stinks of{01}
+garlic?! Heh heh! Smells{01}
+divine, doesn't it?!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's two! Now you've got{01}
+more chances to visit my{01}
+fantabulous shops!
+
+#### 285
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah! How's that?!{01}
+A handsome shop, just like me!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wow! Number three!{01}
+This is Wario's district now!
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Which shop's left?!{01}
+Ooh, found it! Here I come!!
+
+#### 288
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Domination day is near!{01}
+Start getting ready to{01}
+worship me, you guys!!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh heh heh! How's that?!{01}
+I dominated it with elegance!{01}
+Pretty cool, huh?!!
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wrecking other guys' plans to{01}
+dominate is the best!{01}
+Ahh, I feel great!!
+
+#### 291
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I stuck a booger on this{01}
+shop! Don't you dare buy it!
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I paid big money for it!{01}
+No problem at all!!
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Bet you're mad I got in{01}
+your way! I feel great,{01}
+though!!
+
+#### 294
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hrah! A buyout, just like that!{01}
+Ahh, I could get hooked!!
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This spot's made for a{01}
+checkpoint! Pass through it{01}
+till you're sick of it!
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I can fly through the sky on{01}
+my farts! I'm a shoo-in for{01}
+circus star!!
+
+#### 297
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This balloon is amazing!{01}
+It runs on my fart power!
+
+#### 298
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What? A god?{01}
+The only thing I believe{01}
+in is money!
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The highlight of this bar{01}
+is the great Wario's{01}
+special garlic full course!
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, estate agency! Haggle{01}
+the shops down when you{01}
+buy 'em for me!
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}In places like this, building{01}
+the priciest thing is always{01}
+the right call!
+
+#### 302
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Short? I'll pay you once I hit{01}
+it big! ...What? No, 'cause{01}
+who knows when that'll be?!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah-hah-hah-hah!{01}
+I'll use this prize to make{01}
+more! A money spiral!!
+
+#### 304
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah-hah-hah! Time for my{01}
+elegant toilet break!{01}
+Listen! No peeking!!
+
+#### 305
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}A toilet break at a time like{01}
+this?! But holding it in is{01}
+bad for your health!
+
+#### 306
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Banks have plenty of money.{01}
+Not bad! Someday I'll make it{01}
+all mine!!
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah! Easy money!{01}
+Cough up a fat cut for me,{01}
+you guys!
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I had an amazing idea! Make{01}
+every square a Boon, and I'll{01}
+rake it in just sitting here!
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Time to eat, drink and party!{01}
+Everybody here gets{01}
+my leftovers!!
+
+#### 310
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Hm? Gyaaah!{01}
+My pretty butt's on fire!{01}
+Hot! HOOOT!!
+
+#### 311
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Geh heh! If I took 100G{01}
+every time someone passed{01}
+here, I'd make a killing!
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Doesn't matter which way!{01}
+I just follow the smell{01}
+of money!
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah-hah-hah! I smell money{01}
+coming from this square!
+
+#### 314
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa?!{01}
+Money's raining down!{01}
+Don't touch it, you guys!!
+
+#### 315
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}I gotta use the toilet,{01}
+right now! I'll run there,{01}
+so wait for me!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh heh! Just as planned!{01}
+I could smell money{01}
+all over this place!!
+
+#### 317
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I don't want some scrap of{01}
+paper! Just gimme money!!
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! Good, good!{01}
+Keep the money coming!
+
+#### 319
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}This measly money won't{01}
+even buy me a banana snack!{01}
+Gimme more!!
+
+#### 320
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wow! Treasure, right in front{01}
+of me! It's mine! Hey, wait!{01}
+Don't run away!!
+
+#### 321
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Crap! No spoon, of all times!{01}
+And a tasty-looking jelly{01}
+just showed up!
+
+#### 322
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hm? You're getting bossed{01}
+around again this time?!{01}
+Tough being a lackey, huh!!
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right!{01}
+At this rate, I'll make every{01}
+shop here mine!!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow!{01}
+Me and my shops are{01}
+bursting with power!!
+
+#### 325
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Craaaap!{01}
+Nothing beats garlic when{01}
+I'm this mad! Mmm! Crunch!!
+
+#### 326
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ah! Hey! Don't just take{01}
+my money!!
+
+#### 327
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hm? What's this pile of{01}
+stocks? Well, they'd make{01}
+decent butt wipes!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Buying a shop with a card!{01}
+Only a genius like me could{01}
+pull that off!
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Geh heh heh!{01}
+This district reeks of{01}
+money to be made!!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! Come play at the{01}
+great Wario's beach!
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Geh heh heh!{01}
+If I build a shop on this{01}
+beach, I'll make a bundle!
+
+#### 332
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Forget stocks!{01}
+It's all about money, money!!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Bankrupt...?{01}
+Geh heh, it's my toilet time!{01}
+See ya!!
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}So long!{01}
+I'm off to find some other{01}
+way to make money!!
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Come on, baby!{01}
+Cool and handsome, who is it?{01}
+That's right, it's me, Wario!!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah-hah!{01}
+I could beat {0D}{01}
+while picking my nose!
+
+#### 338
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Hm? {0D}, you're a{01}
+groupie of the great Wario,{01}
+aren't you? I can tell!
+
+#### 339
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, hey, {0D}!{01}
+You don't look so good! If you{01}
+need the toilet, just go!
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Somebody! Hurry up and{01}
+stop {0D}!{01}
+Me? ...I'm thinking about it!!
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}'s not ready for{01}
+first place! You gotta be as{01}
+manly as me for that!
+
+#### 344
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Hm?! {0D}!{01}
+You were staring at me just{01}
+now! It's hard being so hot!
+
+#### 345
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah! {0D}!{01}
+I'll lend you money! The{01}
+interest is 10% per 10 min.!
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wait, {0D}! Trip!{01}
+Fall! Drop your money! Get{01}
+a tummy ache and curl up!!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All according to plan!{01}
+My super moneymaking scheme{01}
+is perfect!!
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! I saw that!{01}
+{0D}, you stopped at{01}
+my shop on purpose!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah-hah!{01}
+I'm squeezing {0D}{01}
+dry! That feels great!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}All right, big profits!{01}
+It's a garlic full course{01}
+tonight!!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}So you're the one ruining my{01}
+elegant toilet break,{01}
+{0D}!
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What?! Half price?!{01}
+{0D}! Stop here{01}
+again right now!
+
+#### 361
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I don't remember inviting{01}
+{0D} to my shop!{01}
+Don't just barge in!!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah-hah-hah! A premium{01}
+price just for {0D}!{01}
+Be grateful!!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Luring {0D} to my{01}
+pricey shop... I really am{01}
+a moneymaking genius!
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! That's not enough!{01}
+...What? A 100G sale? My shop{01}
+is having a 10000G sale!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh! As long as{01}
+I'm around, {0D}{01}
+won't make it to the goal!
+
+#### 371
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Geh heh heh!{01}
+Now I really want{01}
+{0D}'s shop!!
+
+#### 373
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I'll put {0D}'s{01}
+earnings to good use!{01}
+Hand 'em over, now!!
+
+#### 375
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hm? What a shiny shop!{01}
+I could scrape off its walls{01}
+and sell 'em for cash!
+
+#### 377
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! What's with{01}
+that shop?! Even my farts{01}
+couldn't budge it!
+
+#### 379
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey! Wait a sec!{01}
+I haven't made nearly{01}
+enough money yet!
+
+#### 381
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}!{01}
+Where's my share? I do so{01}
+much for you, after all!!
+
+#### 383
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Rejoice, {0D}! I've{01}
+decided to ruin your plan{01}
+to dominate!
+
+#### 385
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Dominating behind my back?{01}
+{0D}, you stinker!{01}
+Hm? Did I mean sneak?
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, {0D}! I stuck{01}
+a booger on that shop!{01}
+Don't you dare buy it!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Whoa! {0D}, you rat!{01}
+I'm coming to take that shop{01}
+back! Just you wait!!
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey! I didn't build that{01}
+checkpoint so {0D}{01}
+could take it!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ah! What are you doing,{01}
+{0D}?! The animals{01}
+were finally obeying me!
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr! Who needs a balloon?{01}
+I'll fly through the sky{01}
+on fart power!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Inside that shrine is a{01}
+super-cool Wario statue!{01}
+Pray to it 3 times a day!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hold it, {0D}!{01}
+Leave all the food here!
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, estate agency!{01}
+You don't have to listen to{01}
+{0D}!!
+
+#### 403
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah-hah! My plan{01}
+to make {0D} buy{01}
+a Wood Shop worked!!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! Kneel there!{01}
+I'm sticking a booger on you!!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Craaap!{01}
+Now I'll get in {0D}'s{01}
+way five times as much!!
+
+#### 409
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}!{01}
+Let me through that{01}
+checkpoint on my mustache!
+
+#### 411
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah-hah-hah! {0D}!{01}
+I'll star in your circus!{01}
+But my fee is crazy high!
+
+#### 413
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, you cheap{01}
+skate! You'll look from the{01}
+sky for dropped money?!
+
+#### 415
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Praying to the gods is dumb!{01}
+Me, I pray to money!
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}!{01}
+I'm a gourmet, you know!{01}
+Get some good grub ready!
+
+#### 419
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}! An estate{01}
+agency is pointless! Every{01}
+shop here'll be mine!
+
+#### 421
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}What? A Wood Shop, just{01}
+like that?! Money to burn?{01}
+Burn it at my shop!
+
+#### 423
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}! When you{01}
+spend that prize, pray:{01}
+"Thanks, great Wario!"
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! {0D}'s on a{01}
+toilet break! Get it all out{01}
+while you can!
+
+#### 427
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ah, {0D}!{01}
+Don't run off to the bank!{01}
+Run to my shop instead!
+
+#### 429
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You wanna mooch a commission{01}
+off me! I'm not buying{01}
+anything, no matter what!
+
+#### 430
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Before I give {0D}{01}
+a commission, I'll spit all{01}
+over my money! Ptoo! Ptoo!!
+
+#### 433
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'm a customer here! All you{01}
+can eat and drink, and a{01}
+souvenir or two, of course!
+
+#### 435
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I just had a brainstorm!{01}
+That square would make a{01}
+toilet in an emergency!
+
+#### 437
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh! {0D} sure knows{01}
+how to butter me up!{01}
+Good, keep it up!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, you've got{01}
+potential! I made a{01}
+stinkin' pile!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah-hah-hah! I'm rolling in it!{01}
+{0D} is a real{01}
+money tree!
+
+#### 443
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! {0D}!{01}
+I just took a huge loss!{01}
+What'll you do about it?!
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}No need to hesitate! Go the{01}
+way with more of my shops!
+
+#### 447
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}! If you{01}
+don't walk on your own feet,{01}
+you won't be slim like me!
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Why does money rain down{01}
+on {0D} only?!{01}
+No fair!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh! {0D} has to{01}
+go all of a sudden! That's{01}
+what you get for snacking!
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}! I'm starving!{01}
+Use that money to buy me{01}
+something tasty!!
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh! Perfect timing! I need to{01}
+blow my nose, so lend me that{01}
+scrap of paper!
+
+#### 457
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Fine! I'll lend {0D}{01}
+some money! Pay me back{01}
+with interest!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, hey! {0D}!{01}
+That's low!{01}
+Give that shop back, now!!
+
+#### 461
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Wha?!{01}
+Knock it off, {0D}!{01}
+Save that stuff for me!
+
+#### 463
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh, you drew a great card!{01}
+That really fires me up!{01}
+Me, of course!!
+
+#### 465
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Getting down over that{01}
+little money? {0D}{01}
+is such a small fry!
+
+#### 467
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Lucky you, {0D}!{01}
+With that much tissue, you're{01}
+set for toilet emergencies!
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! {0D}!{01}
+Buying shops with a card?{01}
+You'll never grow up right!
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}!{01}
+Don't let out a giant{01}
+sneeze out of nowhere!
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr!{01}
+I'm not making money for{01}
+{0D}'s sake!
+
+#### 475
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ah! {0D}, you rat!{01}
+You're trying to ruin my{01}
+slick victory, aren't you?!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh! {0D} is finally{01}
+back from the toilet!{01}
+Hurry up and roll the die!!
+
+#### 561
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}, got nothing to{01}
+wear? I could lend you a shirt{01}
+I've worn for 3 years!
+
+#### 607
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}'s not ready for{01}
+a banana! I'll eat it for{01}
+you, so hand it over!
+
+#### 615
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I'll keep that Meaty Treat{01}
+nice and safe in my{01}
+stomach, so gimme!
+
+#### 619
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's one huge fork!{01}
+{0D}, you must be{01}
+a real glutton, huh?!
+
+#### 625
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hm? What's that egg?{01}
+Is it {0D}'s lunch?
+
+#### 633
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, you ate a{01}
+banana! You could've given{01}
+me some!
+
+#### 639
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh! {0D}'s{01}
+mustache is Mario's, huh?!{01}
+No wonder it's so weak!
+
+#### 655
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}...Hm? I've seen that{01}
+mustache somewhere...{01}
+Hey! That's MY mustache!
+
+#### 677
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hm? I thought some weird{01}
+cat had snuck in... Is that{01}
+you, {0D}?
+
+#### 681
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, hey, {0D}! Why{01}
+are you dressed so lame?!{01}
+Dress cool like me!
+
+#### 683
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ah! Big ears like that won't{01}
+get my moneymaking secrets{01}
+out of me!
+
+#### 699
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}'s outfit{01}
+is no good! To look like me,{01}
+it's gotta be way grubbier!
+
+#### 701
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ah, {0D}!{01}
+You're copying Donkey Kong{01}
+to eat my bananas!
+
+#### 709
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, {0D}!{01}
+What's the idea, dressed like{01}
+that?! I'm not a germ!!
+
+#### 752
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Mmm-hmm-hmm!{01}
+Here comes the mighty me!{01}
+That's right, it's me, Wario!
+
+#### 761
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hm? {0D}?{01}
+Who's that? Pick, pick.
+
+#### 762
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Gah-hah! I could beat{01}
+{0D} and that gorilla{01}
+while picking my nose!
+
+#### 854
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D} is in last place{01}
+from not eating garlic!
+
+#### 863
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hey! {0D}!{01}
+Give me all your money and{01}
+I'll help you out!
+
+#### 864
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh! I'm not even using{01}
+my brain, and I'm still{01}
+beating {0D}!
+
+#### 956
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I don't care about coins!{01}
+I wanna swim in a sea{01}
+of cash!
+
+#### 965
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right! I'll hold on to{01}
+{0D}'s earnings!
+
+#### 966
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}! I'll triple your{01}
+money, so hand it all over!
+
+#### 1058
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Whaaat?! {0D} wins?!{01}
+I'll trip you up if I have to!
+
+#### 1067
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Out of the way, Waluigi!{01}
+Leave the blocking to me!
+
+#### 1068
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey! Munch, munch...{01}
+This is no time to be eating{01}
+bananas! Chomp, gulp...
+
+#### 1160
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooh! You got a salary?!{01}
+That's thanks to my advice!
+
+#### 1169
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}All right! Come to my shop!{01}
+I'll see how much stronger{01}
+you've gotten!
+
+#### 1170
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Getting a salary makes you{01}
+stronger... {0D}! Do{01}
+you eat money?!
