@@ -3,8 +3,8 @@
 @ PATCH_BL / PATCH_B / PATCH_WORD record, in section .patch, an instruction
 @ of the game to replace: its address, the word that must be there now, and
 @ the new instruction (a bl or b to `to`, or the word `new`).  hacks.py
-@ checks the old word before it writes anything.  PATCH_OV_BL / PATCH_OV_WORD
-@ do the same in overlay `ov` (its file, at the address it is loaded at).
+@ checks the old word before it writes anything.  PATCH_OV_BL / PATCH_OV_B /
+@ PATCH_OV_WORD do the same in overlay `ov` (its file, at the address it is loaded at).
 
 	.macro PATCH_BL at, was, to
 	.pushsection .patch, "a"
@@ -27,6 +27,12 @@
 	.macro PATCH_OV_BL ov, at, was, to
 	.pushsection .patch, "a"
 	.word \at, \was, \to, 0 | ((\ov + 1) << 8)
+	.popsection
+	.endm
+
+	.macro PATCH_OV_B ov, at, was, to
+	.pushsection .patch, "a"
+	.word \at, \was, \to, 1 | ((\ov + 1) << 8)
 	.popsection
 	.endm
 

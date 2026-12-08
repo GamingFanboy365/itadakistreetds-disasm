@@ -34,7 +34,7 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
 3. `english/tools/font12.py` draws `font/latin12.txt` into a copy of the ARM9
    binary (`build/english/arm9.bin`), and `font10.py` draws `font/latin10.txt`
    into its 10×10 font and adds `hacks/vwf10.s`. `english/tools/hacks.py`
-   links `hacks/vwf10_measure.s`, `strptr.s` and `panels.s` into
+   links the resident hacks (`hacks/*.s` but `vwf10.s`, listed in `RESIDENT`) into
    `build/english/resident.bin` and writes the instructions they replace, in
    the ARM9 binary and in copies of the overlays they change
    (`build/english/overlay/`). Then `english/tools/strings.py` writes the
@@ -140,7 +140,8 @@ records, collection, the music titles, the member registration) and
 `casinoMsg` (the arcade games, with the Silver Tarot's parchment in
 `strings/ov22.txt` and the Monster Colosseum's list in `strings/ov23.txt`)
 and `TourMsg` (tour mode; 41 blank or placeholder messages the game never
-shows stay as they are). Message
+shows stay as they are), and the character names (`strings/arm9.txt`).
+Message
 #76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words
@@ -209,7 +210,7 @@ before using it.
 | `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `strings/` (inserted words, by module and address); `terms.md` (English terms), `limits.cfg` (window widths) |
 | `english/font/` | Latin glyphs as text pixel art: `latin12.txt` (12-pixel message font), `latin10.txt` (10×10 sprite font); `charmap_en.txt` (ASCII spellings for the text inserter) |
 | `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
-| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths), `strptr.s` (long names in short fields, short district names), `panels.s` (the shop panels' district header), `mapselect.s` (two-line names on the map select screen), `casino.s` (a gap between letters in the arcade window, the Monster Colosseum list's columns); `patch.inc` (macros) |
+| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths), `strptr.s` (long names in short fields, short district names), `panels.s` (the shop panels' district header), `mapselect.s` (two-line names on the map select screen), `casino.s` (a gap between letters in the arcade window, the Monster Colosseum list's columns), `names.s` (names wider than their label keep their first letter; the 2 × 2 name cells cut an English name by width); `patch.inc` (macros) |
 | `english/tools/` | patch-only build scripts |
 | `build/english/` | build output: patched ROM, `.bps` (and `.ips` when possible) (git-ignored) |
 

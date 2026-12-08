@@ -156,3 +156,59 @@
 020BD8D4 Frizz  # メラ
 020BD8DA Sizz  # ギラ
 020BD8E0 Heal  # ホイミ
+
+# The characters (table at 0x020B47E4, 0x20 bytes each, read through
+# Chara_GetInfo): +4 the name most screens show, 4 cells in the Japanese
+# (ドンキーコング is DK there), +0xE the full name (opponent select, records).
+# GameData_SetupPlayers copies the first 5 characters and the other 8 into
+# the player's data; a marker (strptr.s) is 4 characters, so it survives.
+@020B47E8 D.lord  # 薔薇おう (りゅうおう)
+@020B47F2 Dragonlord  # りゅうおう
+@020B4808 Prin.  # プリン
+@020B4812 Princessa  # プリン
+@020B4828 Alena  # アリーナ
+@020B4832 Alena  # アリーナ
+@020B4848 Kiryl  # クリフト
+@020B4852 Kiryl  # クリフト
+@020B4868 Bianca  # ビアンカ
+@020B4872 Bianca  # ビアンカ
+@020B4888 Yangus  # ヤンガス
+@020B4892 Yangus  # ヤンガス
+@020B48A8 Jessica  # ゼシカ
+@020B48B2 Jessica  # ゼシカ
+@020B48C8 Angelo  # ククール
+@020B48D2 Angelo  # ククール
+@020B48E8 Carver  # ハッサン
+@020B48F2 Carver  # ハッサン
+@020B4908 Platy  # もも躊躇 (ももんじゃ)
+@020B4912 Platypunk  # ももんじゃ
+@020B4928 Slime  # スライム
+@020B4932 Slime  # スライム
+@020B4948 Mario  # マリオ
+@020B4952 Mario  # マリオ
+@020B4968 Luigi  # ルイージ
+@020B4972 Luigi  # ルイージ
+@020B4988 Peach  # ピーチ
+@020B4992 Peach  # ピーチ
+@020B49A8 Daisy  # デイジー
+@020B49B2 Daisy  # デイジー
+@020B49C8 Yoshi  # ヨッシー
+@020B49D2 Yoshi  # ヨッシー
+@020B49E8 Bowser  # クッパ
+@020B49F2 Bowser  # クッパ
+@020B4A08 Wario  # ワリオ
+@020B4A12 Wario  # ワリオ
+@020B4A28 DK  # DK
+@020B4A32 Donkey Kong  # ドンキーコング
+@020B4A48 Waluigi  # ワル麒麟 (ワルイージ)
+@020B4A52 Waluigi  # ワルイージ
+@020B4A68 Toad  # キノピオ
+@020B4A72 Toad  # キノピオ
+@020B4A88 Birdo  # 檸檬リン (キャサリン)
+@020B4A92 Birdo  # キャサリン
+@020B4AA8 Gumdr.  # ジュエル
+@020B4AB2 Gumdrops  # ジュエル
+@020B4AC8 Healie  # ホイミン
+@020B4AD2 Healie  # ホイミン
+@020B4AE8 Lakitu  # ジュゲム
+@020B4AF2 Lakitu  # ジュゲム

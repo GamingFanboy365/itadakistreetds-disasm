@@ -10,7 +10,7 @@ goes to <out resident.bin>, which strings.py puts at the start of that block.
 
 Each file lists the game instructions it replaces with PATCH_BL, PATCH_B and
 PATCH_WORD (english/hacks/patch.inc): the address, the word that must be
-there and the new instruction; PATCH_OV_BL and PATCH_OV_WORD name an overlay
+there and the new instruction; PATCH_OV_BL, PATCH_OV_B and PATCH_OV_WORD name an overlay
 too, read from the first --overlays directory and written, patched, to the
 second.  Every old word is checked before anything is written.  Font_Utf16ToGlyph and Vwf10_Widths (english/hacks/vwf10.s, placed
 by font10.py, which must run first) are given to the linker as symbols.
@@ -24,7 +24,7 @@ import font10  # noqa: E402
 
 ARM9 = 0x02000000
 RESIDENT_AT = 0x02256FE0
-RESIDENT = ['vwf10_measure.s', 'strptr.s', 'panels.s', 'mapselect.s', 'casino.s']
+RESIDENT = ['vwf10_measure.s', 'strptr.s', 'panels.s', 'mapselect.s', 'casino.s', 'names.s']
 SYMBOLS = {'Font_Utf16ToGlyph': 0x02042FC8}
 
 def link():

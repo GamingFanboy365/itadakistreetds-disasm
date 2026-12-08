@@ -207,7 +207,7 @@ def apply(a):
                 need = 2 * len(mark)
                 w = room
                 while w < need and off + w + 2 <= len(d) and d[off+w:off+w+2] == b'\0\0': w += 2
-                if mod == 'arm9' or w < need:
+                if w < need:
                     sys.exit('%s: no room for the %d-character marker at %08X' % (where, len(mark), addr))
                 d[off:off+w] = struct.pack('<%dH' % len(mark), *mark) + bytes(w - need)
                 marked += 1

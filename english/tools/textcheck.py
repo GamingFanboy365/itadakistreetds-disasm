@@ -21,8 +21,10 @@ Inserted text (names, numbers) has no fixed width; each control code that
 inserts some counts as the width in PLACEHOLDER below, a generous guess,
 except the board data's names: {0F} counts as the widest district name of
 all the boards, {10} as the widest shop name (or building, the ARM9 table
-at 0x020B69B0), {36} as the widest board name, each in English where it is
-translated and in Japanese where not.
+at 0x020B69B0), {36} as the widest board name, {44} as the widest short
+character name and {0C} {0D} as the widest full one (the ARM9 table at
+0x020B47E4; a player's own name, 4 characters, counts as 44 px), each in
+English where it is translated and in Japanese where not.
 Also reported: characters the font has no glyph for, and control codes that
 differ from the Japanese message (a missing {48} page break or a lost
 placeholder is a bug; an added or removed {01} newline is fine).  A message
@@ -63,6 +65,11 @@ MAX_DISTRICT = 16
 SQUARE_LABELS = 0x020B69B0
 # arm9: the Monster Colosseum's monster names ({41}) and spell names ({43})
 MONSTERS, SPELLS = 0x020B8180, 0x020B81B0
+# arm9: the characters (0x20 bytes each): +4 the short name ({44}), +0xE the
+# full name ({0C} {0D}); a player's own name has at most 4 characters, as wide
+# as 4 of the widest glyph
+CHARAS, NCHARAS = 0x020B47E4, 25
+OWN_NAME = 44
 NUMBER = 40   # any other inserting code: a number of up to 5 digits
 SILENT = {0x00, 0x01, 0x48, 0x4A, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E} | set(range(0x02, 0x0B)) | {0x4B}
 
@@ -122,7 +129,7 @@ def line_width(line, inv, gw, missing, font=None, ph=None):
     return w
 
 def placeholders(extract, bd, text_dir, inv, gw):
-    """{code: px} for {0F} {10} {36} {41} {43}: the widest name each can insert, in a message window"""
+    """{code: px} for {0F} {10} {36} {41} {43} {44} {0C} {0D}: the widest name each can insert, in a message window"""
     tr = {}
     for mod in [*bd, 'arm9']:
         p = os.path.join(text_dir, 'strings', mod + '.txt')
@@ -143,6 +150,9 @@ def placeholders(extract, bd, text_dir, inv, gw):
         out[code] = max(width(name('arm9', a9, 0x02000000,
                                    struct.unpack_from('<I', a9, table - 0x02000000 + 4 * i)[0]))
                         for i in range(n))
+    for code, off in ((0x44, 4), (0x0C, 0xE), (0x0D, 0xE)):
+        out[code] = max([OWN_NAME] + [width(name('arm9', a9, 0x02000000, CHARAS + 0x20 * i + off))
+                                      for i in range(NCHARAS)])
     for i in range(8):
         p = struct.unpack_from('<I', a9, SQUARE_LABELS - 0x02000000 + 4 * i)[0]
         out[0x10] = max(out[0x10], width(name('arm9', a9, 0x02000000, p)))

@@ -92,7 +92,9 @@ same way, but the Japanese text here talks about a shrine and a bar.
 Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
 Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,
 Kiryl, Alena, Bianca, Carver, Yangus, Jessica, Angelo, Dragonlord; the
-helpers Healslime, Goodybag and Lakitu.
+helpers Healie (ホイミン, a Healslime), Gumdrops (ジュエル, a Goodybag; its
+Fortune Street name) and Lakitu. Where only 4 cells fit (the Japanese uses DK
+for Donkey Kong): D.lord, Prin., Platy, Gumdr.
 
 Places, people and things in the character and board descriptions
 (`ThemeParkSysMsg`; the official English names, checked one by one, listed

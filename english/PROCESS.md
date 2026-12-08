@@ -562,6 +562,56 @@ How the work is done, in general:
   Blaster for ほうだい, Bullet Bill for キラー, Morrie for モリー, Erdrick's
   Helmet and Erdrick's Armour); `avaterPartsName` is to use the same.
   Platypunk's モジャ is kept only as an exclamation ("Mojah!").
-* Not yet tested in an emulator: a new save starts with rule lesson 1 and
-  the rule menu, and the way from there to tour mode was not scripted yet.
-  The widths above come from the code alone.
+* Tested in an emulator: the tour select talk ("This tour is the one we
+  recommend for Fortune Street beginners."), the prompt "Shall we go to
+  Castle Trodain?", the course description of the Trodain tour (6 lines in
+  the box) and the turn-order help show whole and inside their windows. Not
+  reached: the other tours, the unlock notices and the guides' talk after a
+  tour (their widths come from the code).
+
+## Character names (ARM9 0x020B47E4)
+
+* Found in the code: the character table (`Chara_GetInfo`, 0x20 bytes a
+  character) has two names. +4 (5 characters) is the name most screens show:
+  `GameData_SetupPlayers` copies it to the player's data (+0x164), and the
+  plates, the stock list, the auction, the turn-order and tour screens, the
+  results and `{44}` read it from there. +0xE (8 characters) is the full
+  name, copied to +0x16E: the opponent select screen and `{0C}` / `{0D}`
+  (a player's name in messages) use it.
+* The short name has 4 cells in the Japanese, and the labels are made for
+  them: text sprites 40 pixels wide, centred. The Japanese fits its long
+  names with glyphs that hold two kana (薔薇おう for りゅうおう, もも躊躇,
+  ワル麒麟, 檸檬リン) and calls Donkey Kong "DK". Measured in an emulator with
+  a test build: "Platypunk" in a tour's player label lost its first letter.
+* The English short names are the names where they fit (40 px in the 10x10
+  font, 42 px in the 12-pixel font; `limits.cfg`), and short forms for the
+  four that do not: D.lord (Dragonlord), Prin. (Princessa), Platy
+  (Platypunk), Gumdr. (Gumdrops). The full names are whole.
+* The helpers have their own names in the Japanese table, not their kinds:
+  ホイミン is Healie (the Healslime of Dragon Quest IV, by that name in
+  Fortune Street too) and ジュエル is Gumdrops (the Goodybag's name in Fortune
+  Street, from the Goodybag of Dragon Quest V). ジュゲム is Lakitu.
+* Long names are stored as markers (`hacks/strptr.s`): the 4-character
+  marker fits both fields, and the copies in the player's data carry it.
+  `strings.py` now allows a marker in an ARM9 field, as it did in the
+  overlays.
+* Code changes, [`hacks/names.s`](hacks/names.s):
+  * `TextSprite_SetString` no longer gives a centred string a negative
+    offset: a string wider than its label starts at the label's left edge
+    instead of losing its first letters (the sprite's cell is wider than the
+    label).
+  * `TextSprite_SetPlayerString164` (the stock list, the money panel, the
+    auction and trade plates) draws a name as 2 x 2 glyphs, two characters a
+    line, read straight from the player's data, so a marker or a 5-letter
+    name came out wrong. A name that starts with a Latin letter is now cut by
+    width: one line up to 26 px, else two lines of about the same width
+    ("Pla" / "ty"). Japanese names take the game's own code.
+* `textcheck.py` counts `{44}` as the widest short name and `{0C}` `{0D}` as
+  the widest full name (Donkey Kong, 73 px), or 44 px for a player's own
+  4-character name if that is wider.
+* Tested in an emulator (Trodain tour): the player labels on the tour and
+  turn-order screens show "Slime", "Toad", "Platy" whole and inside the
+  labels; the board's player panels show them; the stock list shows "Pla" /
+  "ty", "To" / "ad", "Sli" / "me" in its 2 x 2 name cells (before the 26 px
+  one-line rule; "Toad" is one line now); "Slime got 20 shares in the
+  Ascantha district!" shows the full name in a message.
