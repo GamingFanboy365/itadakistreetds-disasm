@@ -26,7 +26,7 @@ character name and {0C} {0D} as the widest full one (the ARM9 table at
 0x020B47E4; a player's own name, 4 characters, counts as 44 px), each in
 English where it is translated and in Japanese where not.
 Also reported: characters the font has no glyph for, and control codes that
-differ from the Japanese message (a missing {48} page break or a lost
+differ from the Japanese message (arguments included) (a missing {48} page break or a lost
 placeholder is a bug; an added or removed {01} newline is fine).  A message
 file's limits.cfg line may end in lines=<n>, the most lines its window shows
 (a final {01} with nothing after it starts no line), and then marker=<px>: the
@@ -165,7 +165,8 @@ def placeholders(extract, bd, text_dir, inv, gw):
     return out
 
 def codes(text):
-    return [c for c in re.findall(r'\{([0-9A-F]{2})', text) if c != '01']
+    """the control codes but {01}, with their arguments ({3A:0005}, a talk balloon's expression)"""
+    return [c for c in re.findall(r'\{([0-9A-F]{2}(?::[0-9A-F]{4})?)\}', text) if c != '01']
 
 def main():
     ap = argparse.ArgumentParser()
