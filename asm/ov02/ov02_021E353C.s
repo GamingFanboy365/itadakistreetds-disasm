@@ -1788,40 +1788,40 @@ SceneResult_StaticInit: @ 0x021E4DA4
 	ldr r0, ov02_data_021E4FC4
 	ldr r1, ov02_data_021E4FC8
 	ldr r2, ov02_data_021E4FCC
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	mov r0, #0
 	str r0, [sp]
 	ldr r0, ov02_data_021E4FD0
 	mov r1, #4
 	mov r2, #0x130
 	ldr r3, ov02_data_021E4FD4
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr r0, ov02_data_021E4FD8
 	bl MsgPanel_Construct
 	ldr r0, ov02_data_021E4FD8
 	ldr r1, ov02_data_021E4FDC
 	ldr r2, ov02_data_021E4FE0
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov02_data_021E4FE4
 	bl TextBox_Construct
 	ldr r0, ov02_data_021E4FE4
 	ldr r1, ov02_data_021E4FE8
 	ldr r2, ov02_data_021E4FEC
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	mov r0, #0
 	str r0, [sp]
 	ldr r0, ov02_data_021E4FF0
 	mov r1, #0xc
 	mov r2, #0x14
 	ldr r3, ov02_data_021E4FF4
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	mov r0, #0
 	str r0, [sp]
 	ldr r0, ov02_data_021E4FF8
 	mov r1, #0xf
 	mov r2, #0x14
 	ldr r3, ov02_data_021E4FF4
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov02_data_021E4FB8
@@ -1884,7 +1884,7 @@ SceneEdLogo_StaticInit: @ 0x021E4FFC
 	ldr r0, ov02_data_021E501C
 	ldr r1, ov02_data_021E5020
 	ldr r2, ov02_data_021E5024
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov02_data_021E501C
 ov02_data_021E501C: @ 0x021E501C
@@ -1904,7 +1904,7 @@ SceneDownload_StaticInit: @ 0x021E5028
 	ldr r0, ov02_data_021E504C
 	ldr r1, ov02_data_021E5050
 	ldr r2, ov02_data_021E5054
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov02_data_021E5048
 ov02_data_021E5048: @ 0x021E5048

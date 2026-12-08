@@ -150,7 +150,7 @@ SuspendSave_StaticInit: @ 0x022233BC
 	ldr r2, ov00_data_02223470
 	str ip, [r5]
 	str r3, [r5, #0xc]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, r4, r5, pc}
 	.global ov00_data_02223450
 ov00_data_02223450: @ 0x02223450
@@ -196,7 +196,7 @@ TradeSell_StaticInit: @ 0x02223474
 	ldr r1, ov00_data_022234C4
 	ldr r2, ov00_data_022234C8
 	str ip, [r3, #0xfc]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov00_data_022234B4
 ov00_data_022234B4: @ 0x022234B4
@@ -247,7 +247,7 @@ TradeBuy_StaticInit: @ 0x022234CC
 	str ip, [lr, #0x108]
 	str ip, [lr, #0x11c]
 	str r3, [lr, #0x174]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov00_data_02223540
 ov00_data_02223540: @ 0x02223540
@@ -389,7 +389,7 @@ Exchange_StaticInit: @ 0x0222360C
 	ldr r1, ov00_data_022236E4
 	ldr r2, ov00_data_022236E8
 	str ip, [r3, #0x35c]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov00_data_022236CC
 ov00_data_022236CC: @ 0x022236CC
@@ -795,7 +795,7 @@ BoardMsg_StaticInit: @ 0x02223A8C
 	ldr r1, ov00_data_02223ABC
 	ldr r2, ov00_data_02223AC0
 	str ip, [r3, #0x58]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov00_data_02223AB0
 ov00_data_02223AB0: @ 0x02223AB0
@@ -1118,7 +1118,7 @@ LowBatteryPanel_StaticInit: @ 0x02223D9C
 	ldr r1, ov00_data_02223DE0
 	ldr r2, ov00_data_02223DE4
 	str ip, [r3, #0x38]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov00_data_02223DD0
 ov00_data_02223DD0: @ 0x02223DD0

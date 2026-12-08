@@ -7623,7 +7623,7 @@ func_0202E770: @ 0x0202E770
 	ldr r0, [r8, #4]
 	cmp r0, #0
 	bne .L_0202E7B4
-	bl func_0202F910
+	bl CxxRt_Terminate
 .L_0202E7B4:
 	mov r0, sb
 	mov r1, r8
@@ -8224,7 +8224,7 @@ func_0202E770: @ 0x0202E770
 	str r0, [r8, #8]
 	b .L_0202F008
 .L_0202F004:
-	bl func_0202F910
+	bl CxxRt_Terminate
 .L_0202F008:
 	tst r7, #0x80
 	movne r0, #0
@@ -8550,7 +8550,7 @@ func_0202F258: @ 0x0202F258
 	bl func_0202F1F8
 	b .L_0202F41C
 .L_0202F414:
-	bl func_0202F910
+	bl CxxRt_Terminate
 	b .L_0202F428
 .L_0202F41C:
 	add r0, sp, #0x1c
@@ -8598,7 +8598,7 @@ func_0202F490: @ 0x0202F490
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
 	bne .L_0202F4B8
-	bl func_0202F910
+	bl CxxRt_Terminate
 .L_0202F4B8:
 	add r1, sp, #0x10
 	mov r0, r5
@@ -8614,7 +8614,7 @@ func_0202F490: @ 0x0202F490
 	str r0, [r5, #0xc]
 	cmp r0, #0
 	bne .L_0202F4F4
-	bl func_0202F910
+	bl CxxRt_Terminate
 .L_0202F4F4:
 	add r1, sp, #0x10
 	add r2, sp, #0
@@ -8705,8 +8705,8 @@ __destroy_global_chain: @ 0x0202F5D0
 data_0202F610: @ 0x0202F610
 	.word 0x020D2F80
 
-	arm_func_start func_0202F614
-func_0202F614: @ 0x0202F614
+	arm_func_start CxxRt_DestroyRange
+CxxRt_DestroyRange: @ 0x0202F614
 	push {r4, r5, r6, r7, fp, lr}
 	sub sp, sp, #0x18
 	mov fp, sp
@@ -8732,8 +8732,8 @@ func_0202F614: @ 0x0202F614
 	.word 0xE28BD018
 	.word 0xE8BD88F0
 
-	arm_func_start func_0202F670
-func_0202F670: @ 0x0202F670
+	arm_func_start CxxRt_NewArray
+CxxRt_NewArray: @ 0x0202F670
 	push {r4, r5, r6, r7, r8, sb, fp, lr}
 	sub sp, sp, #0x18
 	mov fp, sp
@@ -8784,8 +8784,8 @@ func_0202F670: @ 0x0202F670
 	add sp, fp, #0x18
 	pop {r4, r5, r6, r7, r8, sb, fp, pc}
 
-	arm_func_start func_0202F728
-func_0202F728: @ 0x0202F728
+	arm_func_start CxxRt_ConstructArray
+CxxRt_ConstructArray: @ 0x0202F728
 	push {r3, r4, r5, r6, r7, r8, fp, lr}
 	sub sp, sp, #0x18
 	mov fp, sp
@@ -8834,8 +8834,8 @@ func_0202F728: @ 0x0202F728
 	add sp, fp, #0x18
 	pop {r3, r4, r5, r6, r7, r8, fp, pc}
 
-	arm_func_start func_0202F7D8
-func_0202F7D8: @ 0x0202F7D8
+	arm_func_start CxxRt_DestroyArray
+CxxRt_DestroyArray: @ 0x0202F7D8
 	push {r4, r5, r6, r7, fp, lr}
 	sub sp, sp, #0x30
 	mov fp, sp
@@ -8874,8 +8874,8 @@ func_0202F7D8: @ 0x0202F7D8
 	.word 0xE28BD030
 	.word 0xE8BD88F0
 
-	arm_func_start func_0202F868
-func_0202F868: @ 0x0202F868
+	arm_func_start CxxRt_CleanupArray
+CxxRt_CleanupArray: @ 0x0202F868
 	push {r4, r5, r6, r7, fp, lr}
 	sub sp, sp, #0x18
 	mov fp, sp
@@ -8901,8 +8901,8 @@ func_0202F868: @ 0x0202F868
 	.word 0xE28BD018
 	.word 0xE8BD88F0
 
-	arm_func_start func_0202F8C4
-func_0202F8C4: @ 0x0202F8C4
+	arm_func_start CxxRt_DeleteArray
+CxxRt_DeleteArray: @ 0x0202F8C4
 	push {r3, r4, r5, lr}
 	movs r5, r0
 	mov r4, r2
@@ -8912,30 +8912,30 @@ func_0202F8C4: @ 0x0202F8C4
 	beq .L_0202F8EC
 	ldr r1, [r5, #-4]
 	mov r2, ip
-	bl func_0202F7D8
+	bl CxxRt_DestroyArray
 .L_0202F8EC:
 	sub r0, r5, r4
 	bl Mem_FreeThunk2
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0202F8F8
-func_0202F8F8: @ 0x0202F8F8
+	arm_func_start CxxRt_DefaultTerminateHandler
+CxxRt_DefaultTerminateHandler: @ 0x0202F8F8
 	ldr ip, data_0202F900
 	bx ip
 	.global data_0202F900
 data_0202F900: @ 0x0202F900
 	.word abort
 
-	arm_func_start func_0202F904
-func_0202F904: @ 0x0202F904
+	arm_func_start CxxRt_DefaultUnexpectedHandler
+CxxRt_DefaultUnexpectedHandler: @ 0x0202F904
 	ldr ip, data_0202F90C
 	bx ip
 	.global data_0202F90C
 data_0202F90C: @ 0x0202F90C
-	.word func_0202F910
+	.word CxxRt_Terminate
 
-	arm_func_start func_0202F910
-func_0202F910: @ 0x0202F910
+	arm_func_start CxxRt_Terminate
+CxxRt_Terminate: @ 0x0202F910
 	push {r3, lr}
 	ldr r0, data_0202F924
 	ldr r0, [r0]
@@ -8945,8 +8945,8 @@ func_0202F910: @ 0x0202F910
 data_0202F924: @ 0x0202F924
 	.word 0x020BA1E0
 
-	arm_func_start func_0202F928
-func_0202F928: @ 0x0202F928
+	arm_func_start CxxRt_RegisterGlobalObject
+CxxRt_RegisterGlobalObject: @ 0x0202F928
 	ldr r3, data_0202F944
 	ldr ip, [r3]
 	str ip, [r2]

@@ -8543,7 +8543,7 @@ WifiComm_Construct: @ 0x020570E8
 	mov r1, #4
 	mov r2, #0xc
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r0, r4, #0x29c
 	add r0, r0, #0x1000
 	bl List_Construct
@@ -8676,7 +8676,7 @@ WifiComm_Destruct: @ 0x020571D8
 	add r0, r0, #0x1000
 	mov r1, #4
 	mov r2, #0xc
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	mov r0, sb
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global data_020572E8
@@ -8760,7 +8760,7 @@ WifiComm_Delete: @ 0x020572F0
 	add r0, r0, #0x1000
 	mov r1, #4
 	mov r2, #0xc
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	mov r0, sb
 	bl Mem_FreeThunk
 	mov r0, sb

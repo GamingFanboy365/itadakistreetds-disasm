@@ -6930,7 +6930,7 @@ ModelVram_StaticInit: @ 0x020AF150
 	ldr r2, data_020AF1C4
 	mov r0, r4
 	str r3, [r4, #0x2b8]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r4, pc}
 	.global data_020AF1AC
 data_020AF1AC: @ 0x020AF1AC
@@ -6962,7 +6962,7 @@ BgSched_StaticInit: @ 0x020AF1C8
 	ldr r0, data_020AF1E8
 	ldr r1, data_020AF1EC
 	ldr r2, data_020AF1F0
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global data_020AF1E8
 data_020AF1E8: @ 0x020AF1E8
@@ -6996,7 +6996,7 @@ TextBox_StaticInit: @ 0x020AF210
 	ldr r0, data_020AF230
 	ldr r1, data_020AF234
 	ldr r2, data_020AF238
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global data_020AF230
 data_020AF230: @ 0x020AF230
@@ -7016,7 +7016,7 @@ CasinoWin_StaticInit: @ 0x020AF23C
 	ldr r0, data_020AF25C
 	ldr r1, data_020AF260
 	ldr r2, data_020AF264
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global data_020AF25C
 data_020AF25C: @ 0x020AF25C
@@ -7055,7 +7055,7 @@ GameData_StaticInit: @ 0x020AF268
 	ldr r0, data_020AF2CC
 	ldr r1, data_020AF2DC
 	ldr r2, data_020AF2E0
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global data_020AF2CC
 data_020AF2CC: @ 0x020AF2CC
@@ -7084,14 +7084,14 @@ SceneCommError_StaticInit: @ 0x020AF2E4
 	ldr r0, data_020AF320
 	ldr r1, data_020AF324
 	ldr r2, data_020AF328
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr ip, data_020AF32C
 	ldr r3, data_020AF330
 	ldr r0, data_020AF334
 	ldr r1, data_020AF338
 	ldr r2, data_020AF33C
 	str ip, [r3, #0x70]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global data_020AF320
 data_020AF320: @ 0x020AF320
@@ -7126,7 +7126,7 @@ SceneTradePartnerLost_StaticInit: @ 0x020AF340
 	ldr r0, data_020AF364
 	ldr r1, data_020AF368
 	ldr r2, data_020AF36C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global data_020AF360
 data_020AF360: @ 0x020AF360
@@ -18310,8 +18310,8 @@ gMsgFilePaths: @ 0x020B85E8
 	.word 0x33303335
 	.word 0x31353134
 	.word 0x00000000
-	.word func_0202F8F8
-	.word func_0202F904
+	.word CxxRt_DefaultTerminateHandler
+	.word CxxRt_DefaultUnexpectedHandler
 	.word 0x756F732F
 	.word 0x645F646E
 	.word 0x2E617461

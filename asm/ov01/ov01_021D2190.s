@@ -824,14 +824,14 @@ ItemTrade_InitListRows: @ 0x021D2C50
 	mov r0, #6
 	mov r1, #0x14
 	str r2, [sp]
-	bl func_0202F670
+	bl CxxRt_NewArray
 	str r0, [sl, #0x6c]
 	mov r2, #0
 	ldr r3, ov01_data_021D2D80
 	mov r0, #6
 	mov r1, #0x14
 	str r2, [sp]
-	bl func_0202F670
+	bl CxxRt_NewArray
 	str r0, [sl, #0x70]
 	ldr r2, ov01_data_021D2D84
 	ldr r3, ov01_data_021D2D88
@@ -839,7 +839,7 @@ ItemTrade_InitListRows: @ 0x021D2C50
 	mov r0, #6
 	mov r1, #0x4c
 	mov r2, #8
-	bl func_0202F670
+	bl CxxRt_NewArray
 	mov r7, #0
 	mov r8, r7
 	mov sb, r7
@@ -1234,7 +1234,7 @@ ItemTrade_FreeListRows: @ 0x021D31D8
 	ldr r3, ov01_data_021D3208
 	mov r1, #0x4c
 	mov r2, #8
-	bl func_0202F8C4
+	bl CxxRt_DeleteArray
 	pop {r4, pc}
 	.global ov01_data_021D3208
 ov01_data_021D3208: @ 0x021D3208
@@ -1250,7 +1250,7 @@ ItemTrade_InitPickTexts: @ 0x021D320C
 	mov r0, #4
 	mov r1, #0x14
 	str r2, [sp]
-	bl func_0202F670
+	bl CxxRt_NewArray
 	mov r6, #0
 	mov r7, r6
 	str r0, [r8, #0x78]
@@ -1498,7 +1498,7 @@ ItemTrade_InitMainObjects: @ 0x021D354C
 	mov r0, #7
 	mov r1, #0x4c
 	mov r2, #8
-	bl func_0202F670
+	bl CxxRt_NewArray
 	str r0, [r4, #0x18]
 	mov r0, #0
 	str r0, [sp]
@@ -2189,7 +2189,7 @@ ItemTrade_FreeMainObjects: @ 0x021D3EE4
 	ldr r3, ov01_data_021D3F64
 	mov r1, #0x4c
 	mov r2, #8
-	bl func_0202F8C4
+	bl CxxRt_DeleteArray
 	pop {r3, r4, r5, pc}
 	.global ov01_data_021D3F64
 ov01_data_021D3F64: @ 0x021D3F64
@@ -5133,14 +5133,14 @@ ItemColle_Construct: @ 0x021D6518
 	mov r1, #6
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr ip, ov01_data_021D65B4
 	ldr r3, ov01_data_021D65B8
 	add r0, r4, #0x1dc
 	mov r1, #7
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r0, r4, #0x78
 	add r2, r0, #0x400
 	add r1, r4, #0x400
@@ -5183,12 +5183,12 @@ ItemColle_Destruct: @ 0x021D65C0
 	add r0, r4, #0x1dc
 	mov r1, #7
 	mov r2, #0x4c
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	ldr r3, ov01_data_021D65F8
 	add r0, r4, #0x14
 	mov r1, #6
 	mov r2, #0x4c
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	mov r0, r4
 	pop {r4, pc}
 	.global ov01_data_021D65F8

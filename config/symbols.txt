@@ -2299,6 +2299,16 @@ arm9 0202E0BC __read_console                       # [A] pokediamond RUNTIME_ARM
 arm9 0202E10C __write_console                      # [A] pokediamond RUNTIME_ARM_semihosted_console_io.s, 13 insns
 arm9 0202F5A4 __call_static_initializers           # [A] pokediamond RUNTIME_CPLUS_StaticInitializers.s, 11 insns
 arm9 0202F5D0 __destroy_global_chain               # [A] pokediamond RUNTIME_CPLUS_StaticInitializers.s, 17 insns
+arm9 0202F614 CxxRt_DestroyRange           # (begin, end, size, dtor): calls dtor on each element from end-size down to begin; reached only from the handler blocks of CxxRt_NewArray/CxxRt_ConstructArray
+arm9 0202F670 CxxRt_NewArray               # (count, size, padding, ctor, dtor): Mem_AllocRounded2(count*size+padding), stores count at -4 and size at -8 of the returned array, runs ctor per element; same shape as the Itanium-ABI __cxa_vec_new (name not confirmed for this runtime)
+arm9 0202F728 CxxRt_ConstructArray         # (array, count, size, ctor, dtor): runs ctor on each element; on a throw the handler destroys the built ones (CxxRt_DestroyRange)
+arm9 0202F7D8 CxxRt_DestroyArray           # (array, count, size, dtor): calls dtor from the last element back to the first; its handler keeps destroying the rest, then calls CxxRt_Terminate
+arm9 0202F868 CxxRt_CleanupArray           # same loop as CxxRt_DestroyArray (array, count, size, dtor); its handler calls CxxRt_Terminate
+arm9 0202F8C4 CxxRt_DeleteArray            # (array, size, padding, dtor): CxxRt_DestroyArray with count [array-4], then Mem_FreeThunk2(array - padding)
+arm9 0202F8F8 CxxRt_DefaultTerminateHandler  # tail-calls abort; stored at 0x020BA1E0 (handler that CxxRt_Terminate calls)
+arm9 0202F904 CxxRt_DefaultUnexpectedHandler # tail-calls CxxRt_Terminate; stored at 0x020BA1E4
+arm9 0202F910 CxxRt_Terminate              # calls the handler pointer at 0x020BA1E0
+arm9 0202F928 CxxRt_RegisterGlobalObject   # (obj, dtor, node): node+0 = chain head [0x020D2F80], +4 dtor, +8 obj, head = node; the chain __destroy_global_chain walks
 arm9 0205BD84 NNS_FndInitList                      # [A] pokediamond NNS_FND_list.s, 6 insns
 arm9 0205BD9C SetFirstObject                       # [A] pokediamond NNS_FND_list.s, 11 insns
 arm9 0205BF30 NNS_FndGetNextListObject             # [A] pokediamond NNS_FND_list.s, 6 insns
@@ -3966,8 +3976,8 @@ ov01 0221D078 Ov01List_InitEmpty             # count +0 = 0, sentinel +4 next/pr
 # --- ov01 sprite object (0x4C bytes): +0 engine mask, +4 Sprite context (0x38), +0x3C/+0x40 x/y (fx), +0x44 draw-list key,
 #     +0x47 visible, +0x48 heap affine block (0x28: +0 2x2 matrix, +0x10/+0x14 w/h, +0x18/+0x1C scale, +0x20 double size, +0x24 index)
 ov01 021D1178 SpriteObj_Construct            # clears the 0x4C bytes; base of ScrollBar_Construct
-ov01 021D1198 SpriteObj_ArrayCtor            # clears the 0x4C bytes; element ctor passed with size 0x4C to func_0202F728 (MsgWin_Construct, 4 entries at +0x2C)
-ov01 021D11B8 SpriteObj_ArrayDtor            # Mem_Free(+0x48) when set; element dtor passed with size 0x4C to func_0202F728 / func_0202F868 (MsgWin_Construct/Destruct)
+ov01 021D1198 SpriteObj_ArrayCtor            # clears the 0x4C bytes; element ctor passed with size 0x4C to CxxRt_ConstructArray (MsgWin_Construct, 4 entries at +0x2C)
+ov01 021D11B8 SpriteObj_ArrayDtor            # Mem_Free(+0x48) when set; element dtor passed with size 0x4C to CxxRt_ConstructArray / CxxRt_CleanupArray (MsgWin_Construct/Destruct)
 ov01 021D11E0 SpriteObj_Destruct             # Mem_Free(+0x48) when set; called by ScrollBar_Destruct
 ov01 021D1208 SpriteObj_Init                 # (obj, engine, knce, OBJ VRAM offset, [sp] palette, anim, end mode): +0 = engine, Sprite_InitFromKnce(+4), +0x30 offset, +0x16 palette, Sprite_StartAnim, Sprite_SetEndMode
 ov01 021D1254 SpriteObj_Place                # (obj, x, y, bg priority, [sp] list key, visible): SpriteObj_SetPos, SetBgPriority, SetDrawKey, SetVisible
@@ -5920,7 +5930,7 @@ ov00 021E8CFC SuspendSave_CreateSprites      # TextSprite_InitString/SetString, 
 ov00 021E8F8C SuspendSave_UpdateTexts        # Msg_InitAndLoadString, Msg_GetText, TextSprite_SetString; caller Game_SuspendSave
 ov00 021E913C SuspendSave_DrawWindow         # BgMap_CopyRect, Sprite_AddToDrawList; caller SuspendSave_Draw
 ov00 021E924C SuspendSave_DrawSprites        # Sprite_AddToDrawList per sprite; caller SuspendSave_Draw
-ov00 021E935C SuspendSave_StaticDestruct     # destructs +0x16C (vtable 0x020BA5E4) and +0x154 (vtable 0x02224CD0) of 0x0222A020; registered by SuspendSave_StaticInit via func_0202F928
+ov00 021E935C SuspendSave_StaticDestruct     # destructs +0x16C (vtable 0x020BA5E4) and +0x154 (vtable 0x02224CD0) of 0x0222A020; registered by SuspendSave_StaticInit via CxxRt_RegisterGlobalObject
 ov00 021E93C4 TradeSell_Init                 # tail-calls SpriteMark_Init; caller SceneBoard_InitObjects
 ov00 021E93D0 TradeSell_Free                 # bx lr; caller SceneBoard_FreeObjects
 ov00 021E93D4 TradeSell_Begin                # WinMoneyPanel_Close, KyoubaiNameplatePanel_Open, BoardMsg_Init, TextSprite_InitString/InitValue, SquareSelectCam_Start, Game_SetMode, Trade_SellShopNegotiate; caller Turn_ShowStartMessage
@@ -5950,7 +5960,7 @@ ov00 021EAC10 TradeSell_UpdateState8         # state 8: Trade_SellShopNegotiate 
 ov00 021EAC34 TradeSell_SetRatioText         # divides with the hardware divider 0x04000280 (constant 0x2710) and TextSprite_SetValue; callers Trade_SellShopNegotiate, TradeSell_UpdatePrice/UpdatePrice2
 ov00 021EACF8 TradeSell_DrawRatioRow         # BgMap_CopyRect and float math (_fflt/_fadd/_fsub/_ffix); callers TradeSell_DrawPriceWindow/DrawOfferWindow/DrawState6Window
 ov00 021EADE0 TradeSell_SetSmapSquare        # (obj, square): +0x1C = square, Smap_SetCurrentSquare(0x0222CDFC, square or 0); callers Trade_PickOwnShopToSell, Trade_SellShopNegotiate
-ov00 021EAE14 TradeSell_StaticDestruct       # bx lr; registered for 0x0222A1AC with func_0202F928 by TradeSell_StaticInit
+ov00 021EAE14 TradeSell_StaticDestruct       # bx lr; registered for 0x0222A1AC with CxxRt_RegisterGlobalObject by TradeSell_StaticInit
 ov00 021EAE18 TradeBuy_Init                  # tail-calls SpriteMark_Init; caller SceneBoard_InitObjects
 ov00 021EAE24 TradeBuy_Free                  # bx lr; caller SceneBoard_FreeObjects
 ov00 021EAE28 TradeBuy_Begin                 # WinMoneyPanel_Close, BoardRes_LoadMiseIcon, BoardMsg_Init, TextSprite_InitString/InitValue, SquareSelectCam_Start, Game_SetMode, Trade_BuyShopNegotiate; caller Turn_ShowStartMessage
@@ -5977,7 +5987,7 @@ ov00 021EC5C8 TradeBuy_UpdateState7          # state 7: Trade_BuyShopNegotiate o
 ov00 021EC5EC TradeBuy_SetRatioText          # hardware divider 0x04000280 (constant 0x2710) and TextSprite_SetValue; callers Trade_BuyShopNegotiate, TradeBuy_UpdatePrice/UpdatePrice2
 ov00 021EC6B0 TradeBuy_DrawRatioRow          # BgMap_CopyRect and float math; callers TradeBuy_DrawPriceWindow/DrawOfferWindow/DrawState5Window
 ov00 021EC798 TradeBuy_SetSmapSquare         # +0x1C = square, Smap_SetCurrentSquare(0x0222CDFC, square or 0); callers Trade_PickShopToBuy, Trade_BuyShopNegotiate
-ov00 021EC7C8 TradeBuy_StaticDestruct        # bx lr; registered for 0x0222A2B4 with func_0202F928 by TradeBuy_StaticInit
+ov00 021EC7C8 TradeBuy_StaticDestruct        # bx lr; registered for 0x0222A2B4 with CxxRt_RegisterGlobalObject by TradeBuy_StaticInit
 ov00 021EC7CC Auction_Init                   # SpriteMark_Init, clears +0x2E4..+0x2FB; caller SceneBoard_InitObjects
 ov00 021EC7EC Auction_Free                   # tail-calls Auction_FreeFiles; caller SceneBoard_FreeObjects
 ov00 021EC7F8 Auction_FreeFiles              # Mem_Free of the loaded files; callers Auction_Free, Auction_PutShopUp
@@ -7695,7 +7705,7 @@ arm9 02042DA0 TaskList_DeleteByTag  # deletes every object whose +0xC tag matche
 # --- vram pool / static objects
 arm9 02042BC8 VramPool_Destruct  # vtable 0x020BB738 [0], set by static ctor ModelVram_StaticInit for ModelVram +0x20/+0x16C
 arm9 02042BD0 VramPool_Delete  # vtable 0x020BB738 [1]; Mem_Free
-arm9 02042BCC ModelVram_Destruct  # bx lr; registered via func_0202F928 for 0x0219F5FC in static ctor ModelVram_StaticInit
+arm9 02042BCC ModelVram_Destruct  # bx lr; registered via CxxRt_RegisterGlobalObject for 0x0219F5FC in static ctor ModelVram_StaticInit
 # --- board effects (vtable-based tasks)
 arm9 020402EC BoardFx_GetMarkAtPos  # like BoardFx_GetMark with square NULL; (pos, mark bit); SE_GET_MARK (SEQ 0x4C); caller CasinoEvt_ApplyCard6B6D
 arm9 02040334 GetMarkFx_Init  # vtable 0x020BB608; eff model chosen by mark bit
@@ -8150,7 +8160,7 @@ ov00 021E762C StartCam_StepPresetAndWait     # op 11: first call restores the ba
 ov00 021E820C AssetPanel_SetShownMarks       # (panel, byte ptr, marks, flag): stores Player_GetMarks result in the byte when flag is set; caller AssetPanel_RefreshPlayers
 ov00 021E8218 AssetPanel_DrawMarkTiles       # (panel, dst, tile table, marks, state): on a mark change starts timer 0xB000 (-0x333 per call, blinks bit 0x1000); MIi_CpuCopy16 of the 0x14-byte row (marks-1) to dst and dst+0x40; caller AssetPanel_DrawBgAndMarks
 # --- static destructors
-ov00 021EAE10 BoardMsg_StaticDestruct        # bx lr; registered for the BoardMsg object 0x0222BF7C with func_0202F928 by BoardMsg_StaticInit
+ov00 021EAE10 BoardMsg_StaticDestruct        # bx lr; registered for the BoardMsg object 0x0222BF7C with CxxRt_RegisterGlobalObject by BoardMsg_StaticInit
 # --- Auction helpers (bidders: 3 entries of 0x90 bytes, player at +0x38, PlayerPlate at +0x3C, total assets at +0xC4)
 ov00 021ED728 Auction_InitBidderNames        # per bidder: TextSprite_InitString(+0x218 + i*0x14), TextSprite_SetString(player +0x164); caller Auction_Begin
 ov00 021ED798 Auction_DrawBidderNames        # Auction_Draw state 4: per bidder BgMap_CopyRectStrideWithPalette (player +0x18E, table 0x02222A08), name sprite +0x220, mark +0x2BC when +0xC4 < +0x1F8
@@ -8199,7 +8209,7 @@ ov00 021F2118 Exchange_DrawDiffBox           # BgMap_CopyRect (+0x304 to 0x021A1
 ov00 021F21E4 Exchange_DrawDistrictShares    # per picked square (+0x30, +0x54): district (square +3) entry of board state +0x1A0 (0x38 bytes): MI_DmaFill32 + TextCanvas_DrawUtf16PropBg0 + TextCanvas_DrawNumber8(+0x22), each player's shares (player +0x1A0 + 2*district); caller Trade_ExchangeShops
 ov00 021F2490 Exchange_DrawShareTable        # BgMap_CopyRect (+0x30C), 4 sprites +0x278, per picked square sprite +0x130/+0x1CC with BgMap_PutTileColumns of the text tiles, value sprites +0x290; caller Exchange_Draw
 ov00 021F27D0 Exchange_DrawValueBar          # (obj, BG dst, palette, max, value): height = value * 0x28 / max (divider 0x04000280), 5 BG cells from the tiles at +0x308 drawn upward
-ov00 021F2874 Exchange_StaticDestruct        # bx lr; registered for the Exchange object 0x0222A73C with func_0202F928 by Exchange_StaticInit
+ov00 021F2874 Exchange_StaticDestruct        # bx lr; registered for the Exchange object 0x0222A73C with CxxRt_RegisterGlobalObject by Exchange_StaticInit
 # --- PlayerCtlBase vtable 0x02227C34 default slots (derived PlayerCtl vtable 0x02227B28 overrides most)
 ov00 0221B930 PlayerCtlBase_NopVt08          # vtable 0x02227C34 +0x08: bx lr
 ov00 0221B934 PlayerCtlBase_Ret0Vt0C         # vtable 0x02227C34 +0x0C: returns 0
@@ -8311,7 +8321,7 @@ ov00 02204444 BoardRulesPanel_Close          # SpriteMark_Pop, 0x02229030 = +0x1
 ov00 02205ACC LowBatteryPanel_Open           # SpriteMark_Init/Push, TextSprite 0x02226078, BuiltinWinFrame_Init/Load, TextBox_Init + TextBox_PrintMsg(0x021BA080, G136), TintFade_Start(0x1FF, 0x294A), saves 0x02229030 at +0x28; caller Turn_ShowStartMessage
 ov00 02205BF0 LowBatteryPanel_Draw           # BuiltinWinFrame_Draw, text sprite, TextBox_Draw(0x021BA080); caller SceneBoard_DrawMain
 ov00 02205C4C LowBatteryPanel_Close          # SpriteMark_Pop, TintFade_Start back, TextBox_Close(0x021BA080), 0x02229030 = +0x28; caller Board_UpdateState (timer +0x34 or pad A)
-ov00 02205C8C LowBatteryPanel_StaticDestruct # bx lr; registered for 0x0222CA48 with func_0202F928 by LowBatteryPanel_StaticInit
+ov00 02205C8C LowBatteryPanel_StaticDestruct # bx lr; registered for 0x0222CA48 with CxxRt_RegisterGlobalObject by LowBatteryPanel_StaticInit
 # --- EtcAreaSlotPanel / KyoubaiNameplatePanel helpers
 ov00 02206154 EtcAreaSlotPanel_Stop          # when +0x14 == 0: rounds +0x118 up to a whole cell, +0x116 = (cell + s16 +0x114 - 2) mod +0x114 (divider 0x04000280), Snd_StopSeqBySeqNo(0x97), SE 0x98, AreaSlotSeq_Start(+0x130, 0x02222D6C), +0x14 = 1; caller EtcAreaSlotPanel_Update
 ov00 022069E4 KyoubaiNameplatePanel_FindPlayerSlot # (panel, player): index 0-2 of +0x28[i] (the other players stored by KyoubaiNameplatePanel_Open) on the board (+0x1BE != 0xFF) with the same +0x160, else -1; caller AiPad_PickNameplatePlayer
@@ -8339,11 +8349,11 @@ ov00 02223320 BoardBg_StaticInit             # sinit[1]: literals 0x02228F44, 0x
 ov00 02223344 BoardMenu_StaticInit           # sinit[2]: literals 0x022297D4, 0x02225128
 ov00 0222335C WinnerPhase_StaticInit         # sinit[3]: literals 0x02229840, 0x02225164
 ov00 02223374 AssetPanel_StaticInit          # sinit[4]: literals 0x02229D04, 0x022252C4, 0x02229D28, 0x02229FE8
-ov00 022233BC SuspendSave_StaticInit         # sinit[5]: literals 0x0222A014, 0x022253D0, 0x0222A174, 0x0222A18C, 0x02224CD0, 0x020BA5E4, 0x0222A020; registers a destructor with func_0202F928
-ov00 02223474 TradeSell_StaticInit           # sinit[6]: literals 0x0222A1A0, 0x0222540C, 0x020BEDEC, 0x0222A1AC, TradeSell_StaticDestruct; registers a destructor with func_0202F928
-ov00 022234CC TradeBuy_StaticInit            # sinit[7]: literals 0x0222A2A8, 0x02225438, 0x02225454, 0x0222A2B4, 0x0222A374, 0x020BEDEC, TradeBuy_StaticDestruct; registers a destructor with func_0202F928
+ov00 022233BC SuspendSave_StaticInit         # sinit[5]: literals 0x0222A014, 0x022253D0, 0x0222A174, 0x0222A18C, 0x02224CD0, 0x020BA5E4, 0x0222A020; registers a destructor with CxxRt_RegisterGlobalObject
+ov00 02223474 TradeSell_StaticInit           # sinit[6]: literals 0x0222A1A0, 0x0222540C, 0x020BEDEC, 0x0222A1AC, TradeSell_StaticDestruct; registers a destructor with CxxRt_RegisterGlobalObject
+ov00 022234CC TradeBuy_StaticInit            # sinit[7]: literals 0x0222A2A8, 0x02225438, 0x02225454, 0x0222A2B4, 0x0222A374, 0x020BEDEC, TradeBuy_StaticDestruct; registers a destructor with CxxRt_RegisterGlobalObject
 ov00 02223560 Auction_StaticInit             # sinit[8]: literals 0x0222A434, 0x02225524, 0x0222A46C, 0x0222A61C, 0x02225454, 0x0222A64C, 0x0222A688
-ov00 0222360C Exchange_StaticInit            # sinit[9]: literals 0x0222A730, 0x022256FC, 0x02225718, 0x0222A73C, 0x0222A7C8, 0x020BEDEC, Exchange_StaticDestruct; registers a destructor with func_0202F928
+ov00 0222360C Exchange_StaticInit            # sinit[9]: literals 0x0222A730, 0x022256FC, 0x02225718, 0x0222A73C, 0x0222A7C8, 0x020BEDEC, Exchange_StaticDestruct; registers a destructor with CxxRt_RegisterGlobalObject
 ov00 022236EC InfoAll_StaticInit             # sinit[10]: literals 0x0222AAA4, 0x022257D4, 0x0222AB04, 0x0222AB54, 0x0222AB68, 0x0222ADE8, 0x0222B0B8
 ov00 022237B4 InfoMy_StaticInit              # sinit[11]: literals 0x0222B118, 0x02225898, 0x0222B258, 0x0222B528
 ov00 02223830 KabuList_StaticInit            # sinit[12]: literals 0x0222B5BC, 0x022259CC, 0x0222B610, 0x0222B6B0, 0x0222B6C0, 0x0222B720, 0x0222B8A0
@@ -8357,7 +8367,7 @@ ov00 02223A08 BoardChat_StaticInit           # sinit[20] (between BuildPhase_Sta
 ov00 02223A2C TakeoverMenu_StaticInit        # sinit[20]: literals 0x0222BE24, 0x02225B74
 ov00 02223A4C Options_StaticInit             # sinit[21]: literals 0x0222BE54, 0x02225C10
 ov00 02223A78 Mode14Obj_StaticInit           # sinit[22]: literals Mode14Obj_Init, 0x0222BEE0
-ov00 02223A8C BoardMsg_StaticInit            # sinit[23]: literals 0x020BEDEC, 0x0222BF70, 0x0222BF7C, BoardMsg_StaticDestruct; registers a destructor with func_0202F928
+ov00 02223A8C BoardMsg_StaticInit            # sinit[23]: literals 0x020BEDEC, 0x0222BF70, 0x0222BF7C, BoardMsg_StaticDestruct; registers a destructor with CxxRt_RegisterGlobalObject
 ov00 02223AC4 WinMoneyPanel_StaticInit       # sinit[24]: literals 0x0222BFD4, 0x02225718, 0x0222C000, 0x0222C028
 ov00 02223B10 NumInput_StaticInit            # sinit[25]: literals 0x0222C078, 0x02225D38
 ov00 02223B28 EtcItadakiPanel_StaticInit     # sinit[26]: literals 0x0222C0E8, 0x02225D94
@@ -8368,7 +8378,7 @@ ov00 02223C64 BoardRulesPanel_StaticInit     # sinit[30]: literals 0x0222C528, 0
 ov00 02223C9C EtcFreeWinPanel_StaticInit     # sinit[31]: literals 0x0222C5CC, 0x02225FB4, 0x0222C608, 0x0222C73C, 0x0222C764, 0x0222C7F0
 ov00 02223D0C MiseAreaKabuPanel_StaticInit   # sinit[32]: literals 0x0222C7FC, 0x02225FE8, 0x0222C82C, 0x0222C89C
 ov00 02223D4C EtcKabukaPanel_StaticInit      # sinit[33]: literals 0x0222C8A0, 0x02226068, 0x0222C930, 0x0222CA30
-ov00 02223D9C LowBatteryPanel_StaticInit     # sinit[34]: literals 0x0222CA3C, 0x022260A0, 0x020BA5F4, 0x0222CA48, LowBatteryPanel_StaticDestruct; registers a destructor with func_0202F928
+ov00 02223D9C LowBatteryPanel_StaticInit     # sinit[34]: literals 0x0222CA3C, 0x022260A0, 0x020BA5F4, 0x0222CA48, LowBatteryPanel_StaticDestruct; registers a destructor with CxxRt_RegisterGlobalObject
 ov00 02223DE8 EtcAreaSlotPanel_StaticInit    # sinit[35]: literals 0x0222CA80, 0x02226114, 0x0222CAA4, 0x0222CB94
 ov00 02223E24 KyoubaiNameplatePanel_StaticInit # sinit[36]: literals 0x0222CBB8, 0x0222614C, 0x0222CBF4, 0x0222CC30, 0x0222CC34, 0x0222CDCC, 0x02225454
 ov00 02223EB4 MarkPanel_StaticInit           # sinit[37]: literals 0x0222CDCC, 0x022261E8
@@ -8485,11 +8495,11 @@ ov01 021D2AEC ItemTrade_InitCountText        # Mem_AllocRounded(0x14) -> +0x74, 
 ov01 021D2B2C ItemTrade_DrawCountText        # (obj, x, y): Sprite_AddToDrawList of the +0x74 text sprite
 ov01 021D2BEC ItemTrade_SetCountText         # (obj, palette): TextSprite_SetValue(+0x74) = owned count of the selected entry
 ov01 021D2C40 ItemTrade_FreeCountText        # Mem_FreeThunk(+0x74)
-ov01 021D2C50 ItemTrade_InitListRows         # func_0202F670 arrays: 6 text sprites +0x6C and +0x70, 6 SpriteObj +0x68; ItemTrade_SetListRows
+ov01 021D2C50 ItemTrade_InitListRows         # CxxRt_NewArray arrays: 6 text sprites +0x6C and +0x70, 6 SpriteObj +0x68; ItemTrade_SetListRows
 ov01 021D2D98 ItemTrade_DrawListRows         # = AvatarShopSell_DrawListRows on the +0x68/+0x6C/+0x70 arrays
 ov01 021D3028 ItemTrade_SetListRows          # like AvatarShopSell_SetListRows: part names from the scroll top and owned counts
-ov01 021D31D8 ItemTrade_FreeListRows         # Mem_FreeThunk2(+0x6C/+0x70), func_0202F8C4(+0x68, 0x4C, 8, SpriteObj_ArrayDtor)
-ov01 021D320C ItemTrade_InitPickTexts        # func_0202F670 text sprites +0x78, Mem_AllocRounded text sprite +0x7C, ItemTrade_SetPickTexts
+ov01 021D31D8 ItemTrade_FreeListRows         # Mem_FreeThunk2(+0x6C/+0x70), CxxRt_DeleteArray(+0x68, 0x4C, 8, SpriteObj_ArrayDtor)
+ov01 021D320C ItemTrade_InitPickTexts        # CxxRt_NewArray text sprites +0x78, Mem_AllocRounded text sprite +0x7C, ItemTrade_SetPickTexts
 ov01 021D32CC ItemTrade_DrawPickTexts        # Sprite_AddToDrawList of the +0x78/+0x7C text sprites; ItemTrade_DrawSub
 ov01 021D33DC ItemTrade_SetPickTexts         # (obj, palette): names of the 4 entries of +0x20 (picks) or +0x28 (received, +0xC bit 0x800), message 8 bases 0x8000/0x8034/0x8068/0x8091
 ov01 021D3530 ItemTrade_FreePickTexts        # Mem_FreeThunk2(+0x78), Mem_FreeThunk(+0x7C)
@@ -8543,7 +8553,7 @@ ov01 021D5F50 ItemTrade_FreeOwnedItemsBackup # Mem_Free of 0x02244E20 +8..+0x14
 ov01 021D5FDC ItemTrade_OnCommMemberLost     # comm vtable +0x60 callback (aid, 0xFF all): clears the member's comm buffers; aid 0 -> SceneCommError_SetParams(0,0,0,0x14) + SceneCommError_Enter; partner -> SceneTradePartnerLost_Enter
 ov01 021D63BC ItemTrade_OnWifiCommError      # comm vtable +0x64 when vtable +0x48 == 1: tail call Comm_DisconnectErrorScreen
 ov01 021D63C8 ItemTrade_OnWirelessCommError  # comm vtable +0x64 otherwise: SceneCommError_SetParams(a, 0, 0, b), SceneCommError_Enter(0)
-ov01 021D2D8C TextSprite_ArrayCtor           # +8 = 0; element ctor passed to func_0202F670 with size 0x14 (ItemTrade_InitListRows, ItemTrade_InitPickTexts, the ov01 static inits)
+ov01 021D2D8C TextSprite_ArrayCtor           # +8 = 0; element ctor passed to CxxRt_NewArray with size 0x14 (ItemTrade_InitListRows, ItemTrade_InitPickTexts, the ov01 static inits)
 # --- item collection (SceneItemCollection; ItemColle object 0x538 bytes, ShopList at +8)
 ov01 021D67E4 ItemColle_Callback8            # SceneItemCollection_Callback8: ItemColle_LoadSubBgScreens, ItemColle_LoadMainBgScreens, Oam_LoadBuffers(3), CopyQueue_Flush
 ov01 021D6810 ItemColle_FreeGfx              # SceneItemCollection_Exit: ObjFont_Free, ItemColle_FreeMainGfx/FreeSubGfx, ItemColle_FreeAvatarModel, ItemColle_FreeMainObjects, ShopList_Release(+8), frame heap 0x0219CEA0
@@ -8744,7 +8754,7 @@ ov01 0220B474 RuleSettings_ShowMapPreview    # (map): Overlay_LoadEntry(map + 0x
 ov01 0220B928 RuleSettings_ReleaseSubScreen  # Chat_SetSubScreenCallbacks release callback: tail call SceneRuleSettings_FreeSubGfx
 ov01 0220B934 RuleSettings_RestoreSubScreen  # Chat_SetSubScreenCallbacks restore callback: SpritePool_Init, SceneRuleSettings_LoadSubGfx, RuleSettings_ShowMapPreview(0x02248AA4+0x6C)
 ov01 0220B970 RuleSettings_SyncCommInput     # SceneRuleSettings_Update in modes 1/2: clears 0x02248AA4 +0x90..+0x94 per player, comm packet exchange (same structure as MapSelect_SyncCommInput)
-ov01 02206380 FreeSlotEntry_Construct        # element constructor passed to func_0202F728 (4 x 0x9C at 0x022491F8) by SceneFreeSlot_StaticInit: +0x50 = 0
+ov01 02206380 FreeSlotEntry_Construct        # element constructor passed to CxxRt_ConstructArray (4 x 0x9C at 0x022491F8) by SceneFreeSlot_StaticInit: +0x50 = 0
 # --- ov01 collection: BGM list (ColleBgm, vtable 0x022402DC; +0x370 cursor 0..0x1F, +0x374 scroll, +0x37C row)
 ov01 0220BED0 ColleBgm_SetupGfx              # ColleBgm_Init: ColleOther_MakeFilePath + File_LoadToHeap, ColleOther_CopyBgRect, SpriteObj_Init/Place, MsgWin_Construct + MsgWin_InitPanel, ColleBgm_InitListSprites
 ov01 0220C420 ColleBgm_LoadMainBgScreens     # ColleBgm_Callback8: DC_FlushRange, GX_LoadBG1/BG2/BG3Scr
@@ -8795,7 +8805,7 @@ ov01 02217250 Score2_StepMap                 # (dir): +0x2E of 0x0224BD7C += / -
 ov01 02217318 Score2Work_Destruct            # registered by SceneScore2_StaticInit for 0x0224B3AC: MsgPanel_Destruct(+0x78)
 # --- ov01 name keyboard (0x270-byte object; +0 mode, +8 text buffer, +0x14 max length (mode 2: 0x1C, else 4), +0x6C TextSprites, +0x70 column, +0x74 row, +0x78 length)
 ov01 02217494 SceneNameInput_SetupGfx        # SceneNameInput_Init: Vram_DisableAllBanks, GX_SetBankForBG/OBJ/OBJExtPltt/SubBG/SubOBJ, GX/GXS_SetGraphicsMode, ObjFont_Init
-ov01 02217B70 NameKbd_Init                   # (kbd, mode): MI_CpuFill8 0x270, +0x14 max length, Mem_AllocRounded2 buffer, func_0202F670 TextSprite array (TextSprite_ArrayCtor), NameKbd_LoadGfx, NameKbd_Reset
+ov01 02217B70 NameKbd_Init                   # (kbd, mode): MI_CpuFill8 0x270, +0x14 max length, Mem_AllocRounded2 buffer, CxxRt_NewArray TextSprite array (TextSprite_ArrayCtor), NameKbd_LoadGfx, NameKbd_Reset
 ov01 02217BF4 NameKbd_Reset                  # clears the buffer, NameKbd_SetLayout(0), +0x58/+0x5C/+0x60 = 0, TextSprite_SetString, Sprite_SetCell
 ov01 02217D78 NameKbd_LoadGfx                # "/Other_scene/name_input/name_bg_1.isc", name_hiragana/katakana/alphabet/symbol/pitch, name_string_comment/name, name_parts .isc, v64_name_main_obj.knce/.knch
 ov01 02218168 NameKbd_MaskMapTiles           # NameKbd_LoadGfx: ANDs the tiles of the +0x8C map rows 1-8 with the mask at 0x02218458
@@ -8894,22 +8904,22 @@ ov01 0221D9C8 TradeEntryData_Construct       # local object of SceneAvatarTradeW
 ov01 0221D9E0 TradeEntryData_SetDefaults     # +0 bytes = 1, -, 0x2D, 0x2D; +4 bytes = 0x7F, 0x7F
 ov01 0221DA20 TradeEntryData_Randomize       # fields from the LCG state at 0x0219C980 (state * mul + add); copied to +0x10/+0x14 of a 0x1C-byte entry by SceneAvatarTradeWl_Update
 ov01 02234A60 WlBoardStart_OnCommMemberLost  # comm vtable +0x60 callback from SceneWlBoardStart_Init: WlComm_PostMemberEvent(comm, aid, 0)
-# --- ov01 static initializers (sinit table after 0x0223C32C; MsgPanel/TextBox constructors, destructors registered with func_0202F928)
+# --- ov01 static initializers (sinit table after 0x0223C32C; MsgPanel/TextBox constructors, destructors registered with CxxRt_RegisterGlobalObject)
 ov01 0223A1CC SceneAvatarTradeWl_StaticInit  # ov01 sinit[0]: MsgPanel 0x022451FC, list 0x02244E90 (AvatarTradeList_Destruct), AvatarTradeSaveOp 0x02244F28, AvatarTradeObj 0x02244EE8
 ov01 0223A2AC SceneLobbyGroup_StaticInit     # ov01 sinit[1]: MsgPanel/TextBox, LobbyWalkTask_Destruct for 0x02245410, LobbySubObj_Destruct for 0x022453F8
 ov01 0223A39C SceneAvatarTradeWf_StaticInit  # ov01 sinit[2]: MsgPanel, list (AvatarTradeList_Destruct), AvatarTradeSaveOp, AvatarTradeObj
 ov01 0223A4AC SceneWfcConnect_StaticInit     # ov01 sinit[3]: MsgPanel/TextBox, LobbyWalkTask and LobbySubObj destructors
 ov01 0223A5C8 ScenePark_StaticInit           # ov01 sinit[4]: BlockOp_Construct, ParkSaveWork_Destruct for 0x02246F14, MsgPanel/TextBox
-ov01 0223A6B8 SceneMapSelect_StaticInit      # ov01 sinit[5]: Chara_GetInfo table, MsgPanel/TextBox, func_0202F728 array
-ov01 0223A884 SceneOpponentSelect_StaticInit # ov01 sinit[6]: Chara_GetInfo table, func_0202F728 arrays, MsgPanel/TextBox
-ov01 0223AC34 SceneFreeSlot_StaticInit       # ov01 sinit[7]: Chara_GetInfo table 0x0223F6E0, func_0202F728(0x022491F8, 4, 0x9C, FreeSlotEntry_Construct), MsgPanel 0x02249064, TextBox 0x02248EF4
-ov01 0223AE00 SceneRuleSettings_StaticInit   # ov01 sinit[8]: Chara_GetInfo table, func_0202F728 array, MsgPanel/TextBox
+ov01 0223A6B8 SceneMapSelect_StaticInit      # ov01 sinit[5]: Chara_GetInfo table, MsgPanel/TextBox, CxxRt_ConstructArray array
+ov01 0223A884 SceneOpponentSelect_StaticInit # ov01 sinit[6]: Chara_GetInfo table, CxxRt_ConstructArray arrays, MsgPanel/TextBox
+ov01 0223AC34 SceneFreeSlot_StaticInit       # ov01 sinit[7]: Chara_GetInfo table 0x0223F6E0, CxxRt_ConstructArray(0x022491F8, 4, 0x9C, FreeSlotEntry_Construct), MsgPanel 0x02249064, TextBox 0x02248EF4
+ov01 0223AE00 SceneRuleSettings_StaticInit   # ov01 sinit[8]: Chara_GetInfo table, CxxRt_ConstructArray array, MsgPanel/TextBox
 ov01 0223AFCC SceneScore1_StaticInit         # ov01 sinit[9]: Chara_GetInfo table, MsgPanel/TextBox, Score1Work_Destruct for 0x0224ADFC
 ov01 0223B380 SceneScore2_StaticInit         # ov01 sinit[10]: Chara_GetInfo table, MsgPanel, Score2Work_Destruct for 0x0224B3AC
 ov01 0223B718 SceneNameInput_StaticInit      # ov01 sinit[11]: Chara_GetInfo table 0x022418C8 (next to the name_input / card_browse / member_card paths) -> 0x0224BE24..; no destructors
 ov01 0223B960 SceneFriendCode_StaticInit     # ov01 sinit[12]: Chara_GetInfo table, MsgPanel, FriendCodeWork_Destruct for 0x0224C094
 ov01 0223BB0C SceneTourMode_StaticInit       # ov01 sinit[13]: Chara_GetInfo table 0x0224234C, MsgPanel 0x0224C6B0, TextBox 0x0224C540
-ov01 0223BEA4 SceneParkWelcome_StaticInit    # ov01 sinit[14]: Chara_GetInfo table, BlockOp_Construct, ParkWelcomeWork_Destruct for 0x0224DF98, func_0202F728 array, MsgPanel
+ov01 0223BEA4 SceneParkWelcome_StaticInit    # ov01 sinit[14]: Chara_GetInfo table, BlockOp_Construct, ParkWelcomeWork_Destruct for 0x0224DF98, CxxRt_ConstructArray array, MsgPanel
 ov01 0223C16C SceneNewMemberName_StaticInit  # ov01 sinit[15]: Chara_GetInfo table 0x022431A4, MsgPanel, NewMemberNameWork_Destruct for 0x0224E1D4
 
 # ===== ARM9 libraries: NitroSDK MB, NitroSystem, NitroWiFi SSL, NitroDWC, GameSpy, MSL (order, call and source alignment against SDK/DWC/GameSpy references) =====
@@ -9694,8 +9704,8 @@ ov02 021DBCF0 Result_CalcRecordRanks   # (out u16[23], sorted u16[23]): out[0] =
 ov02 021DBD74 Result_PackPlayersAndEnterEntry   # Result_UpdateState: 4 players packed into 0x021BA76C (+8, +0x188, +0x184 bit) as in Download_LoadBoardMap; once (0x021E8380+0x198 bit 0) 0x021E51F0+0x83C = map 0x021BA624+0x158 + 1; Scene_EnterOverlayEntry(0x021E5A28)
 ov02 021DBE40 Result_ClearSuspendSlot   # BlockOp_Construct on the stack, SuspendData_ClearSlot(op, 0) when 0x021BA724+0xA == 1 or (op, 1) when 0, ErrorScreen_ShowAndHalt(0) on failure, BlockOp_BaseDestruct; Result_UpdateSaveResults/SaveAndContinue/SaveNextStage
 ov02 021DC10C Result_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneResult_Init: comm vt+0x48 == 0 -> WlComm_PostMemberEvent(comm, arg, 0); as ov00 BoardLink_OnCommPlayerEvent
-ov02 021DE378 Ov02TextSprite_ArrayCtor   # +8 = 0; func_0202F728 element ctor (size 0x14) for 0x021E741C (12) and 0x021E750C (15) in SceneResult_StaticInit; same code as ov01 TextSprite_ArrayCtor
-ov02 021DE384 ResultPlayerEntry_Construct   # func_0202F728 element ctor for the 4 x 0x130 entries 0x021E793C (SceneResult_StaticInit): +0x50 = 0, +8 = 0 in the ten 0x14-byte entries at +0x5C
+ov02 021DE378 Ov02TextSprite_ArrayCtor   # +8 = 0; CxxRt_ConstructArray element ctor (size 0x14) for 0x021E741C (12) and 0x021E750C (15) in SceneResult_StaticInit; same code as ov01 TextSprite_ArrayCtor
+ov02 021DE384 ResultPlayerEntry_Construct   # CxxRt_ConstructArray element ctor for the 4 x 0x130 entries 0x021E793C (SceneResult_StaticInit): +0x50 = 0, +8 = 0 in the ten 0x14-byte entries at +0x5C
 ov02 021E3CA0 Download_OnCommPlayerEvent   # comm vtable +0x60 callback set by SceneDownload_Init: WlComm_PostMemberEvent(comm, arg, 0) when 0x021BF238 is set
 # --- ov03
 ov03 021D909C sceneOptMovConfirm_endScene2   # chained from sceneOptMovConfirm_endScene1; EFFlCheck, BTNlIsEnd, FNTlDeleteBgLcd, GXlInvisible, SetParam_, ChangeScene(DWCi_SceneOptMovWait); same shape as sceneOptMovConfirm1_endScene2; object absent from the prebuilt library, static name by analogy
@@ -10088,8 +10098,8 @@ arm9 02056FC0 WifiComm_DefaultOnError    # tail call Comm_DisconnectErrorScreen(
 arm9 02056FCC WifiComm_HandleDwcError    # DWC_GetLastErrorEx; none -> 0; else DWC_ClearError, by error type: DWC_ShutdownFriendsMatch / DWC_ShutdownGHTTP / DWC_CleanupInetAsync + state 10; error callback +0x14 or WifiComm_DefaultOnError(1, ..); returns 1
 arm9 020570BC WifiComm_DwcAlloc          # (type, size, align) -> Mem_AllocAligned(size, -align); passed to DWC_SetMemFunc by WifiComm_InitDwc (as ov03 WfcSettings_DwcAlloc)
 arm9 020570D0 WifiComm_DwcFree           # (type, ptr): Mem_Free(ptr) if set; passed to DWC_SetMemFunc by WifiComm_InitDwc (as ov03 WfcSettings_DwcFree)
-arm9 020570E8 WifiComm_Construct         # vtable 0x020BF618 then 0x020BF0B0, [0x021BF238] = this; func_0202F728 4 x List_ArrayCtor at +0x126C, List_Construct(+0x129C), clears the buffer pointers; SceneWfcConnect_Update, Friend_ShowOwnFriendCode
-arm9 020571D8 WifiComm_Destruct          # vtable 0x020BF0B0[0]: vt+0x14, Mem_Free of the 0x24 / 10 / 4 x 0x2E buffers, List_Destruct(+0x129C), func_0202F868 with List_ArrayDtor
+arm9 020570E8 WifiComm_Construct         # vtable 0x020BF618 then 0x020BF0B0, [0x021BF238] = this; CxxRt_ConstructArray 4 x List_ArrayCtor at +0x126C, List_Construct(+0x129C), clears the buffer pointers; SceneWfcConnect_Update, Friend_ShowOwnFriendCode
+arm9 020571D8 WifiComm_Destruct          # vtable 0x020BF0B0[0]: vt+0x14, Mem_Free of the 0x24 / 10 / 4 x 0x2E buffers, List_Destruct(+0x129C), CxxRt_CleanupArray with List_ArrayDtor
 arm9 020572F0 WifiComm_Delete            # vtable 0x020BF0B0[1]: as WifiComm_Destruct, then Mem_FreeThunk(this)
 arm9 02057410 WifiComm_InitDwc           # Mem_AllocAligned(0x700, 0x20), DWC_Init, Mem_Free; DWC_Init result 3 -> 0; else DWC_SetMemFunc(WifiComm_DwcAlloc, WifiComm_DwcFree), 1
 arm9 02057464 WifiComm_Start             # vtable 0x020BF0B0[2]: WifiComm_InitDwc, state +0x1C = 1, clears fields, List_EraseRange, 0x80-byte buffers (Mem_AllocAligned), 0x021BA624 bit 1 set
@@ -10132,10 +10142,10 @@ arm9 020340AC Comm_DefaultVt14           # bx lr; base comm vtable 0x020BF618 +0
 arm9 020340B0 WlComm_IsParent            # vtable 0x020BB98C/0x020BBFEC/0x020BC1AC +0x3C: 0x021A81A0 mode (WlComm_Create arg 0) == 0
 arm9 02034430 Comm_NullErrorCallback     # bx lr; passed to comm vt+0x64 by Comm_ForceDestroy
 arm9 02046760 WlComm_DefaultOnError      # (a, b): Comm_DisconnectErrorScreen(a, 0, 0, b) (as Result_OnWirelessCommError); used when the +0xC error callback is NULL
-arm9 0204679C List_ArrayDtor             # List_Destruct, returns this; element destructor given to func_0202F728/func_0202F868 for the 4 x 0xC lists of WlComm/WifiComm
-arm9 020467B0 List_ArrayCtor             # List_Construct, returns this; element constructor given to func_0202F728 by WlComm_Construct/WifiComm_Construct
+arm9 0204679C List_ArrayDtor             # List_Destruct, returns this; element destructor given to CxxRt_ConstructArray/CxxRt_CleanupArray for the 4 x 0xC lists of WlComm/WifiComm
+arm9 020467B0 List_ArrayCtor             # List_Construct, returns this; element constructor given to CxxRt_ConstructArray by WlComm_Construct/WifiComm_Construct
 arm9 020467C4 WlComm_Construct           # vtable 0x020BF618 then 0x020BB98C, [0x021BF238] = this; 4 x List_ArrayCtor at +0x120, List_Construct(+0x150), clears buffer pointers; MbChildComm_Construct, MbParentComm_Construct
-arm9 02046898 WlComm_Destruct            # vtable 0x020BB98C[0]: Wireless_GetSysState state waits (as Comm_ForceDestroy), clears 0x021BA624 bit 1, Mem_Free buffers, List_Destruct(+0x150), func_0202F868
+arm9 02046898 WlComm_Destruct            # vtable 0x020BB98C[0]: Wireless_GetSysState state waits (as Comm_ForceDestroy), clears 0x021BA624 bit 1, Mem_Free buffers, List_Destruct(+0x150), CxxRt_CleanupArray
 arm9 020469E0 WlComm_Delete              # vtable 0x020BB98C[1]: as WlComm_Destruct, then Mem_FreeThunk(this)
 arm9 02046B30 WlComm_DestructBase        # same code as WlComm_Destruct; called by MbChildComm_Destruct/Delete and the 0x020BC1AC destructors
 arm9 02046CCC WlComm_StartBase           # Wireless_Initialize, Wireless_SetGgid(0x352), Wireless_SetIndCallback(func_02046C78), resets +0x15C..+0x17C, 10 x 0x78 send and 4 x 10 recv buffers (Mem_AllocAligned), sets 0x021BA624 bit 1; vt+8 of both derived classes
@@ -10419,7 +10429,7 @@ arm9 020598A8 GameData_AddMoney   # +0x167C += n, capped at 999999 (0xF423F, the
 arm9 020598D4 GameData_SubMoney   # +0x167C -= n, floored at 0 (then returns 0); AvatarShopBuy_DoPurchase
 arm9 020598F4 GameData_CountCollectedAvatarItems   # counts bit 0 over the 4 tabs at +0x1688 with sizes from 0x020B9270 (50/50/40/40); ParkWelcome_SetOwnCardTexts, SaveData_StartWrite
 arm9 0205998C GameData_ShouldWarnLowBattery   # 1 when +0x124 == 0 and PM_GetBattery gives PM_BATTERY_LOW (1); Park_CheckLowBattery, Board_UpdateState
-arm9 020599C0 GameData_StaticDestruct   # registered for 0x021BA624 with func_0202F928 by static init GameData_StaticInit; WifiData_Destruct on the Wi-Fi data member +0x37B0 (0x021BDDD4)
+arm9 020599C0 GameData_StaticDestruct   # registered for 0x021BA624 with CxxRt_RegisterGlobalObject by static init GameData_StaticInit; WifiData_Destruct on the Wi-Fi data member +0x37B0 (0x021BDDD4)
 arm9 02059B10 Camera_Step   # +0x80 = Camera_StepToGoal(cam+0x60, cam); Camera_Update, ChanceCam_Update, FlyToPlayerFx_Update
 arm9 02059DA0 Camera_SetGoalXZAndSnap   # Camera_SetGoalXZ, then target x/z +0xC/+0x14 = goal +0x60/+0x68
 arm9 02059DF4 Camera_StartTimedMove   # (cam, goal, frames, move xz): per-step deltas +0x84..+0x98 = (goal - cam+0x60..) * 2/frames (hardware divider, Util_AngleDiff), +0x9A = frames; caller Turn_ShowStartMessage
@@ -10454,7 +10464,7 @@ arm9 0205BCA8 SceneTradePartnerLost_SetVramBanks   # caller SceneTradePartnerLos
 arm9 0205BCCC SceneTradePartnerLost_SetupMainBg   # caller SceneTradePartnerLost_Init: DISPCNT layer BG0 only, BG0CNT, BG0 offset 0, BLDCNT 0
 arm9 0205BD10 SceneTradePartnerLost_HideSubBg   # caller SceneTradePartnerLost_Init: sub DISPCNT layers off, sub BLDCNT 0
 arm9 0205BD30 SceneTradePartnerLost_Leave   # (kind) from SceneTradePartnerLost_Update: Snd_PlaySe(0x90); 0 -> SceneAvatarTradeWf_Enter(1), 1 -> SceneAvatarTradeWl_Enter(1)
-arm9 0205BD6C SceneTradePartnerLost_StaticDestruct   # registered for 0x021BF248 with func_0202F928 by static init SceneTradePartnerLost_StaticInit; MsgPanel_Destruct of +4 (0x021BF24C, the panel SceneTradePartnerLost_Init uses)
+arm9 0205BD6C SceneTradePartnerLost_StaticDestruct   # registered for 0x021BF248 with CxxRt_RegisterGlobalObject by static init SceneTradePartnerLost_StaticInit; MsgPanel_Destruct of +4 (0x021BF24C, the panel SceneTradePartnerLost_Init uses)
 arm9 0201EBA0 MB_FakeInit                # [B] NitroSDK mb_fake_child.c: clears 0x5F20 bytes (= MB_FakeGetWorkSize), work pointer 0x020D2408, copies the 0x16-byte MBUserInfo, then the beacon-status, game-info-status and scan-lock setup calls with MBFi_ScanLock/Unlock (0201E64C/0201E630)
 arm9 0201EA80 MB_FakeEnd                 # [B] mb_fake_child.c: endFlag, switch on c_comm_state to MBFi_EndComplete / MBi_WMReset / MBi_WMDisconnect, default OS_Terminate (OS_TPanic)
 arm9 0201EA38 MBFi_EndComplete           # [B] mb_fake_child.c: called by MB_FakeEnd in the states the source sends to MBFi_EndComplete
@@ -10751,11 +10761,11 @@ arm9 020AEF88 District_SetSquareFlags   # (district, flags, on): Square_SetFlags
 arm9 020AF0C4 District_GetSquare   # (district, i): board data 0x021BA624 +0x1A8 squares + (s16 +0x10[i]) * 0x28
 arm9 020AF0E4 District_GetSoleOwner   # owner byte (+0x1D) of square 0, 0x7F when any other square of the district differs; Board_ShowAreaMonopoly
 arm9 020AF13C VBlankCounters_StaticInit   # arm9 sinit[0]: 0x0219CE94 +0xC = 0 (the counter block VBlank_Handler and NitroMain update)
-arm9 020AF150 ModelVram_StaticInit   # arm9 sinit[1]: VramPool vtable 0x020BB738 at 0x0219F5F0 +0x2C/+0x178, VramPool_Init(0x0219F61C / 0x0219F768), +0x2B8 = 0, ModelVram_Destruct registered for 0x0219F5FC via func_0202F928
-arm9 020AF1C8 BgSched_StaticInit   # arm9 sinit[2]: BgSched_Construct(0x021A814C), BgSched_Destruct registered via func_0202F928
+arm9 020AF150 ModelVram_StaticInit   # arm9 sinit[1]: VramPool vtable 0x020BB738 at 0x0219F5F0 +0x2C/+0x178, VramPool_Init(0x0219F61C / 0x0219F768), +0x2B8 = 0, ModelVram_Destruct registered for 0x0219F5FC via CxxRt_RegisterGlobalObject
+arm9 020AF1C8 BgSched_StaticInit   # arm9 sinit[2]: BgSched_Construct(0x021A814C), BgSched_Destruct registered via CxxRt_RegisterGlobalObject
 arm9 020AF1F4 Wireless_StaticInit   # arm9 sinit[3]: 0x021B5780 +2 = halfword 0x020BC4D4
-arm9 020AF210 TextBox_StaticInit   # arm9 sinit[4]: TextBox_Construct(0x021BA080) (BoardCmd_OpenTextBox's box), TextBox_Destruct registered via func_0202F928
-arm9 020AF23C CasinoWin_StaticInit   # arm9 sinit[5]: CasinoWin_Construct(0x021BA25C), CasinoWin_Destruct registered via func_0202F928
+arm9 020AF210 TextBox_StaticInit   # arm9 sinit[4]: TextBox_Construct(0x021BA080) (BoardCmd_OpenTextBox's box), TextBox_Destruct registered via CxxRt_RegisterGlobalObject
+arm9 020AF23C CasinoWin_StaticInit   # arm9 sinit[5]: CasinoWin_Construct(0x021BA25C), CasinoWin_Destruct registered via CxxRt_RegisterGlobalObject
 arm9 020AF268 GameData_StaticInit   # arm9 sinit[6]: vtable 0x020BB334 on the 4 players (0x021BA8EC, 0x2C8), 0x020BD740 on the extra charas (0x2D8), WifiData_Construct(+0x37B0), GameData_StaticDestruct registered
 arm9 020AF2E4 SceneCommError_StaticInit   # arm9 sinit[7]: MsgPanel_Construct(0x021BF0A4) + MsgPanel_Destruct; 0x021BEFEC +0x70 (CommErrMsg 0x021BF05C) vtable 0x020BA5D4, func_02034094 registered
 arm9 020AF340 SceneTradePartnerLost_StaticInit   # arm9 sinit[8]: MsgPanel_Construct(0x021BF24C), SceneTradePartnerLost_StaticDestruct registered for 0x021BF248

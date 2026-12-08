@@ -43,14 +43,14 @@ ColleChanceCard_Construct: @ 0x021DA210
 	mov r1, #2
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr ip, ov01_data_021DA2A0
 	ldr r3, ov01_data_021DA2A4
 	add r0, r4, #0xdc
 	mov r1, #2
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r2, r4, #0x17c
 	add r1, r4, #0x1b8
 	mov r0, #0
@@ -1967,14 +1967,14 @@ ColleChara_Construct: @ 0x021DBBB0
 	mov r1, #1
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr ip, ov01_data_021DBC5C
 	ldr r3, ov01_data_021DBC60
 	add r0, r4, #0x84
 	mov r1, #3
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	mov r0, #0
 	str r0, [r4, #0x178]
 	add r2, r4, #0x184
@@ -1990,7 +1990,7 @@ ColleChara_Construct: @ 0x021DBBB0
 	mov r1, #0x16
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr r2, ov01_data_021DBC64
 	add r1, r4, #0x34
 	mov r0, #0

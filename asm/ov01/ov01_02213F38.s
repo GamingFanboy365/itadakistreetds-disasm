@@ -4452,7 +4452,7 @@ NameKbd_Init: @ 0x02217B70
 	ldr r0, [r4, #0x14]
 	ldr r3, ov01_data_02217BF0
 	mov r1, #0x14
-	bl func_0202F670
+	bl CxxRt_NewArray
 	str r0, [r4, #0x6c]
 	mov r0, r4
 	bl NameKbd_LoadGfx

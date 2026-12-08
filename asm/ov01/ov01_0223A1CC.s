@@ -29,25 +29,25 @@ SceneAvatarTradeWl_StaticInit: @ 0x0223A1CC
 	ldr r0, ov01_data_0223A27C
 	ldr r1, ov01_data_0223A280
 	ldr r2, ov01_data_0223A284
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A288
 	bl List_Construct
 	ldr r0, ov01_data_0223A288
 	ldr r1, ov01_data_0223A28C
 	ldr r2, ov01_data_0223A290
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A294
 	bl AvatarTradeSaveOp_Construct
 	ldr r0, ov01_data_0223A294
 	ldr r1, ov01_data_0223A298
 	ldr r2, ov01_data_0223A29C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A2A0
 	bl AvatarTradeObj_Construct
 	ldr r0, ov01_data_0223A2A0
 	ldr r1, ov01_data_0223A2A4
 	ldr r2, ov01_data_0223A2A8
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223A26C
 ov01_data_0223A26C: @ 0x0223A26C
@@ -114,13 +114,13 @@ SceneLobbyGroup_StaticInit: @ 0x0223A2AC
 	ldr r0, ov01_data_0223A35C
 	ldr r1, ov01_data_0223A360
 	ldr r2, ov01_data_0223A364
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A368
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223A368
 	ldr r1, ov01_data_0223A36C
 	ldr r2, ov01_data_0223A370
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223A374
 	ldr r1, ov01_data_0223A378
 	mov r0, #0
@@ -134,14 +134,14 @@ SceneLobbyGroup_StaticInit: @ 0x0223A2AC
 	str r2, [r1, #0x80]
 	ldr r1, ov01_data_0223A384
 	ldr r2, ov01_data_0223A388
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223A38C
 	ldr r1, ov01_data_0223A378
 	ldr r0, ov01_data_0223A390
 	str r2, [r1, #0x68]
 	ldr r1, ov01_data_0223A394
 	ldr r2, ov01_data_0223A398
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223A354
 ov01_data_0223A354: @ 0x0223A354
@@ -222,32 +222,32 @@ SceneAvatarTradeWf_StaticInit: @ 0x0223A39C
 	ldr r0, ov01_data_0223A468
 	ldr r1, ov01_data_0223A46C
 	ldr r2, ov01_data_0223A470
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A474
 	bl List_Construct
 	ldr r0, ov01_data_0223A474
 	ldr r1, ov01_data_0223A478
 	ldr r2, ov01_data_0223A47C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A480
 	bl AvatarTradeSaveOp_Construct
 	ldr r0, ov01_data_0223A480
 	ldr r1, ov01_data_0223A484
 	ldr r2, ov01_data_0223A488
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A48C
 	bl AvatarTradeObj_Construct
 	ldr r0, ov01_data_0223A48C
 	ldr r1, ov01_data_0223A490
 	ldr r2, ov01_data_0223A494
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223A498
 	ldr r1, ov01_data_0223A49C
 	ldr r0, ov01_data_0223A4A0
 	str r2, [r1, #0x80]
 	ldr r1, ov01_data_0223A4A4
 	ldr r2, ov01_data_0223A4A8
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223A458
 ov01_data_0223A458: @ 0x0223A458
@@ -329,20 +329,20 @@ SceneWfcConnect_StaticInit: @ 0x0223A4AC
 	ldr r0, ov01_data_0223A578
 	ldr r1, ov01_data_0223A57C
 	ldr r2, ov01_data_0223A580
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A584
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223A584
 	ldr r1, ov01_data_0223A588
 	ldr r2, ov01_data_0223A58C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223A590
 	ldr r1, ov01_data_0223A594
 	ldr r0, ov01_data_0223A598
 	str r2, [r1, #0xc8]
 	ldr r1, ov01_data_0223A59C
 	ldr r2, ov01_data_0223A5A0
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223A5A4
 	ldr r1, ov01_data_0223A594
 	mov r0, #0
@@ -356,14 +356,14 @@ SceneWfcConnect_StaticInit: @ 0x0223A4AC
 	str r2, [r1, #0x80]
 	ldr r1, ov01_data_0223A5B0
 	ldr r2, ov01_data_0223A5B4
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223A5B8
 	ldr r1, ov01_data_0223A594
 	ldr r0, ov01_data_0223A5BC
 	str r2, [r1, #0x68]
 	ldr r1, ov01_data_0223A5C0
 	ldr r2, ov01_data_0223A5C4
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223A570
 ov01_data_0223A570: @ 0x0223A570
@@ -457,26 +457,26 @@ ScenePark_StaticInit: @ 0x0223A5C8
 	ldr r2, ov01_data_0223A68C
 	str ip, [r4, #0x1d0]
 	str r3, [r4, #0x1dc]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A690
 	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223A690
 	ldr r1, ov01_data_0223A694
 	ldr r2, ov01_data_0223A698
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A69C
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223A69C
 	ldr r1, ov01_data_0223A6A0
 	ldr r2, ov01_data_0223A6A4
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223A6A8
 	ldr r1, ov01_data_0223A674
 	ldr r0, ov01_data_0223A6AC
 	str r2, [r1, #0x8c]
 	ldr r1, ov01_data_0223A6B0
 	ldr r2, ov01_data_0223A6B4
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r4, pc}
 	.global ov01_data_0223A674
 ov01_data_0223A674: @ 0x0223A674
@@ -623,20 +623,20 @@ SceneMapSelect_StaticInit: @ 0x0223A6B8
 	ldr r0, ov01_data_0223A864
 	ldr r1, ov01_data_0223A868
 	ldr r2, ov01_data_0223A86C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223A870
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223A870
 	ldr r1, ov01_data_0223A874
 	ldr r2, ov01_data_0223A878
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	mov r0, #0
 	str r0, [sp]
 	ldr r0, ov01_data_0223A87C
 	mov r1, #4
 	mov r2, #0x14
 	ldr r3, ov01_data_0223A880
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	pop {r3, pc}
 	.global ov01_data_0223A860
 ov01_data_0223A860: @ 0x0223A860
@@ -872,26 +872,26 @@ SceneOpponentSelect_StaticInit: @ 0x0223A884
 	mov r1, #4
 	mov r2, #0x14
 	ldr r3, ov01_data_0223AC14
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	mov r0, #0
 	str r0, [sp]
 	ldr r0, ov01_data_0223AC18
 	mov r1, #0xa
 	mov r2, #0x14
 	ldr r3, ov01_data_0223AC14
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr r0, ov01_data_0223AC1C
 	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223AC1C
 	ldr r1, ov01_data_0223AC20
 	ldr r2, ov01_data_0223AC24
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223AC28
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223AC28
 	ldr r1, ov01_data_0223AC2C
 	ldr r2, ov01_data_0223AC30
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223AC08
 ov01_data_0223AC08: @ 0x0223AC08
@@ -1021,19 +1021,19 @@ SceneFreeSlot_StaticInit: @ 0x0223AC34
 	mov r1, #4
 	mov r2, #0x9c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr r0, ov01_data_0223ADE8
 	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223ADE8
 	ldr r1, ov01_data_0223ADEC
 	ldr r2, ov01_data_0223ADF0
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223ADF4
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223ADF4
 	ldr r1, ov01_data_0223ADF8
 	ldr r2, ov01_data_0223ADFC
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223ADDC
 ov01_data_0223ADDC: @ 0x0223ADDC
@@ -1157,19 +1157,19 @@ SceneRuleSettings_StaticInit: @ 0x0223AE00
 	mov r1, #0xb
 	mov r2, #0x14
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr r0, ov01_data_0223AFB4
 	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223AFB4
 	ldr r1, ov01_data_0223AFB8
 	ldr r2, ov01_data_0223AFBC
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223AFC0
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223AFC0
 	ldr r1, ov01_data_0223AFC4
 	ldr r2, ov01_data_0223AFC8
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223AFA8
 ov01_data_0223AFA8: @ 0x0223AFA8
@@ -1309,13 +1309,13 @@ SceneScore1_StaticInit: @ 0x0223AFCC
 	ldr r0, ov01_data_0223B360
 	ldr r1, ov01_data_0223B368
 	ldr r2, ov01_data_0223B36C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223B370
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223B370
 	ldr r1, ov01_data_0223B374
 	ldr r2, ov01_data_0223B378
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223B37C
 	ldr r1, ov01_data_0223B358
 	mov r0, #9
@@ -1573,7 +1573,7 @@ SceneScore2_StaticInit: @ 0x0223B380
 	ldr r1, ov01_data_0223B70C
 	ldr r2, ov01_data_0223B710
 	str r3, [r4, #0x9f0]
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r2, ov01_data_0223B714
 	ldr r1, ov01_data_0223B6FC
 	mov r0, #9
@@ -1990,7 +1990,7 @@ SceneFriendCode_StaticInit: @ 0x0223B960
 	ldr r0, ov01_data_0223BAFC
 	ldr r1, ov01_data_0223BB04
 	ldr r2, ov01_data_0223BB08
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r4, pc}
 	.global ov01_data_0223BAF4
 ov01_data_0223BAF4: @ 0x0223BAF4
@@ -2225,13 +2225,13 @@ SceneTourMode_StaticInit: @ 0x0223BB0C
 	ldr r0, ov01_data_0223BE8C
 	ldr r1, ov01_data_0223BE90
 	ldr r2, ov01_data_0223BE94
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223BE98
 	bl TextBox_Construct
 	ldr r0, ov01_data_0223BE98
 	ldr r1, ov01_data_0223BE9C
 	ldr r2, ov01_data_0223BEA0
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r3, pc}
 	.global ov01_data_0223BE78
 ov01_data_0223BE78: @ 0x0223BE78
@@ -2366,7 +2366,7 @@ SceneParkWelcome_StaticInit: @ 0x0223BEA4
 	ldr r0, ov01_data_0223C124
 	ldr r1, ov01_data_0223C128
 	ldr r2, ov01_data_0223C12C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	ldr r0, ov01_data_0223C130
 	mov r1, #0
 	str r1, [r0, #0x160]
@@ -2422,13 +2422,13 @@ SceneParkWelcome_StaticInit: @ 0x0223BEA4
 	mov r1, #0xc
 	mov r2, #0x14
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr r0, ov01_data_0223C160
 	bl MsgPanel_Construct
 	ldr r0, ov01_data_0223C160
 	ldr r1, ov01_data_0223C164
 	ldr r2, ov01_data_0223C168
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	add sp, sp, #4
 	pop {r3, r4, pc}
 	.global ov01_data_0223C118
@@ -2604,7 +2604,7 @@ SceneNewMemberName_StaticInit: @ 0x0223C16C
 	ldr r0, ov01_data_0223C320
 	ldr r1, ov01_data_0223C328
 	ldr r2, ov01_data_0223C32C
-	bl func_0202F928
+	bl CxxRt_RegisterGlobalObject
 	pop {r4, pc}
 	.global ov01_data_0223C318
 ov01_data_0223C318: @ 0x0223C318

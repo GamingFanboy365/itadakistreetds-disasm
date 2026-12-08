@@ -180,8 +180,8 @@
 	.type _s32_div_f, %function
 	.set _u32_div_f, 0x0202D940
 	.type _u32_div_f, %function
-	.set func_0202F928, 0x0202F928
-	.type func_0202F928, %function
+	.set CxxRt_RegisterGlobalObject, 0x0202F928
+	.type CxxRt_RegisterGlobalObject, %function
 	.set Sprite_InitFromKnce, 0x02030110
 	.type Sprite_InitFromKnce, %function
 	.set Sprite_StartAnim, 0x02030178

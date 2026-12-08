@@ -190,16 +190,16 @@
 	.type _ull_mod, %function
 	.set _s32_div_f, 0x0202D734
 	.type _s32_div_f, %function
-	.set func_0202F670, 0x0202F670
-	.type func_0202F670, %function
-	.set func_0202F728, 0x0202F728
-	.type func_0202F728, %function
-	.set func_0202F868, 0x0202F868
-	.type func_0202F868, %function
-	.set func_0202F8C4, 0x0202F8C4
-	.type func_0202F8C4, %function
-	.set func_0202F928, 0x0202F928
-	.type func_0202F928, %function
+	.set CxxRt_NewArray, 0x0202F670
+	.type CxxRt_NewArray, %function
+	.set CxxRt_ConstructArray, 0x0202F728
+	.type CxxRt_ConstructArray, %function
+	.set CxxRt_CleanupArray, 0x0202F868
+	.type CxxRt_CleanupArray, %function
+	.set CxxRt_DeleteArray, 0x0202F8C4
+	.type CxxRt_DeleteArray, %function
+	.set CxxRt_RegisterGlobalObject, 0x0202F928
+	.type CxxRt_RegisterGlobalObject, %function
 	.set Sprite_InitFromKnce, 0x02030110
 	.type Sprite_InitFromKnce, %function
 	.set Sprite_StartAnim, 0x02030178

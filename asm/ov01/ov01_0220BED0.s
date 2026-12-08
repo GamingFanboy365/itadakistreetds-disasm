@@ -962,7 +962,7 @@ ColleBgm_Construct: @ 0x0220CB4C
 	mov r1, #9
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r1, r4, #0x2e4
 	add r2, r4, #0x348
 	mov r0, #0

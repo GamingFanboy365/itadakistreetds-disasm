@@ -3421,14 +3421,14 @@ AvatarShopBuy_Construct: @ 0x021CCE40
 	mov r1, #6
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr ip, ov01_data_021CCEEC
 	ldr r3, ov01_data_021CCEF0
 	add r0, r4, #0x288
 	mov r1, #6
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r0, r4, #0xc8
 	add r2, r0, #0x400
 	add r1, r4, #0x450
@@ -3540,7 +3540,7 @@ AvatarShopDressUp_Construct: @ 0x021CCFC0
 	mov r1, #9
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r2, r4, #0x36c
 	add r1, r4, #0x3e4
 	mov r0, #0
@@ -6752,14 +6752,14 @@ AvatarShopSell_Construct: @ 0x021CFBFC
 	mov r1, #8
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	ldr ip, ov01_data_021CFCAC
 	ldr r3, ov01_data_021CFCB0
 	add r0, r4, #0x320
 	mov r1, #6
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r0, r4, #0xe8
 	add r1, r0, #0x400
 	add r2, r4, #0x560
@@ -8760,7 +8760,7 @@ MsgWin_Construct: @ 0x021D1484
 	mov r1, #4
 	mov r2, #0x4c
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r0, r6, #0x15c
 	bl MsgPanel_Construct
 	add r0, r6, #0x2f0
@@ -8793,7 +8793,7 @@ MsgWin_Destruct: @ 0x021D14F0
 	add r0, r4, #0x2c
 	mov r1, #4
 	mov r2, #0x4c
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	mov r0, r4
 	pop {r4, pc}
 	.global ov01_data_021D1524

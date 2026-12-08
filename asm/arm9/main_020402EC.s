@@ -8063,7 +8063,7 @@ WlComm_Construct: @ 0x020467C4
 	mov r1, #4
 	mov r2, #0xc
 	str ip, [sp]
-	bl func_0202F728
+	bl CxxRt_ConstructArray
 	add r0, r4, #0x150
 	bl List_Construct
 	mov r5, #0
@@ -8211,7 +8211,7 @@ WlComm_Destruct: @ 0x02046898
 	add r0, sb, #0x120
 	mov r1, #4
 	mov r2, #0xc
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	mov r0, sb
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global data_020469D4
@@ -8316,7 +8316,7 @@ WlComm_Delete: @ 0x020469E0
 	add r0, sb, #0x120
 	mov r1, #4
 	mov r2, #0xc
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	mov r0, sb
 	bl Mem_FreeThunk
 	mov r0, sb
@@ -8423,7 +8423,7 @@ WlComm_DestructBase: @ 0x02046B30
 	add r0, sb, #0x120
 	mov r1, #4
 	mov r2, #0xc
-	bl func_0202F868
+	bl CxxRt_CleanupArray
 	mov r0, sb
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
 	.global data_02046C6C

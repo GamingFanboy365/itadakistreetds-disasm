@@ -7160,14 +7160,14 @@ BoardMap_Load: @ 0x02035764
 	str r0, [r4, #0x4c]
 	str r2, [sp]
 	ldrb r0, [r5, #0x1e]
-	bl func_0202F670
+	bl CxxRt_NewArray
 	str r0, [r4, #0x48]
 	mov r2, #0
 	str r2, [sp]
 	ldrb r0, [r5, #0x1f]
 	mov r1, #0x28
 	mov r3, r2
-	bl func_0202F670
+	bl CxxRt_NewArray
 	str r0, [r4, #0x50]
 	mov r7, #0
 	ldrb r0, [r5, #0x1f]
