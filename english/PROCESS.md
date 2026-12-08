@@ -1072,6 +1072,14 @@ How the work is done, in general:
   (letters 4, shadow 5). Words, in the message font as the Japanese is:
   チャット終了 End chat, 送信 Send, 絵を消す Clear (it wipes the drawing).
 
+## Tour mode's panel (Other_scene/tour_mode/tour_bg_s)
+
+* `tour_bg_s.icg` is loaded for both screens: `SceneTourMode_LoadMainGfx`
+  (`mes_bg`, `tour_bg_u00`, `tour_bg_u01`) and `SceneTourMode_LoadSubGfx`
+  (`tour_bg_s00`-`02`), so all six maps are its users.
+* `tour_bg_s01`: 対戦マップ Board, 難易度 Difficulty, in the message font in
+  the label colours (fill d, shade e, outline f), on the box colour 3.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
