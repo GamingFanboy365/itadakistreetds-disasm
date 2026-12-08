@@ -1,0 +1,1160 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oook! Big castle!{01}
+The king here must be strong!{01}
+Ook ook!
+
+#### 1
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook ook...{01}
+My jungle is always hot.{01}
+But here is even hotter.
+
+#### 2
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? A hero lived here?{01}
+I'll become a hero here too!
+
+#### 4
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}O-ook...! I'm not scared{01}
+of ghosts! But the sea is{01}
+a bit scary. Ook.
+
+#### 5
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! This statue looks{01}
+strong! I'll test my strength!
+
+#### 6
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ook? Ook ook?{01}
+It's caves all the way down!
+
+#### 7
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka-ook. A laid-back island.{01}
+What's the king here like?
+
+#### 9
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! Lots of Yoshis!{01}
+Bet they're all big eaters!
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! I threw balls here.{01}
+Today, it's dice! Fastball!
+
+#### 11
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ooka!{01}
+So many amazing traps!{01}
+That's Bowser, Koopa King!
+
+#### 12
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook... I'm getting itchy.{01}
+Can I roll some barrels?
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook, ook-ook!{01}
+These are the tropics!{01}
+Hot sun powers me up!
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oooka-hoo, ooka-ook,{01}
+ook-hoo-hoo-hoo♪{01}
+I'm good at racing!
+
+#### 15
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook. Princess Peach's castle.{01}
+I'll try not to break it.
+
+#### 16
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! Ooka!{01}
+I'm the king of the jungle!
+
+#### 17
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! My turn!
+
+#### 18
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Here comes the die!{01}
+Ookie-hoo!!
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook ook!{01}
+I'll win and get lots{01}
+of bananas!
+
+#### 20
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooka! I thought hard.{01}
+Next, that way! Ooka-ook!
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ook ook ook!{01}
+Everyone's serious!{01}
+I'm serious too!
+
+#### 22
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oooka!{01}
+I'm getting the hang of it!
+
+#### 23
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ook ook, ook-hoo♪{01}
+Things are heating up!
+
+#### 24
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}This game is fun!{01}
+I'll play it in the jungle{01}
+when I get home!
+
+#### 25
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ook ook?{01}
+Ook-ook ook ook{01}
+ook-hoo hooo!
+
+#### 26
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ooka! This is all the shops?{01}
+I'll run and buy one!
+
+#### 27
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ooka! I goofed!{01}
+I wanted more shops.
+
+#### 28
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Ooka-ook!{01}
+This die is light! Hup!
+
+#### 29
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka!{01}
+Whatever I roll, I win!
+
+#### 30
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook!{01}
+If I throw with all my might,{01}
+I'll roll a good number!
+
+#### 31
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? It's not working out!{01}
+But I won't give up!
+
+#### 32
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oooka! It's only beginning!
+
+#### 33
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Ook...{01}
+Last place is embarrassing.{01}
+I'll get out of it fast!
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka! Ooka!!{01}
+I won't give up, even in last!
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka! There's still time!{01}
+I'll catch up for sure!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka-ook!{01}
+I'm number one in the jungle!{01}
+And number one in games!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka! Way out in front!{01}
+Now you know I'm strong!
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Almost there!{01}
+Next, I'll be on top!
+
+#### 39
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook!{01}
+First place is mine!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Ooka!{01}
+My promotion's coming soon!{01}
+I'll get big and buff!
+
+#### 41
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! Suits make me hungry!{01}
+I'd rather get bananas{01}
+than a salary.
+
+#### 42
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Four suits. Is the bank far?{01}
+Ook! I'll run there with{01}
+all my might!
+
+#### 43
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! One suit!{01}
+I'll get the rest fast!
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+Half the suits! And half{01}
+the way there!
+
+#### 45
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! I've walked a lot.{01}
+Just one more suit to get!
+
+#### 46
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A switch? Ook ook?{01}
+Ook! I'll be brave and go{01}
+step on it!
+
+#### 47
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The shops left are my shops!{01}
+Nobody beats me in a race!
+
+#### 48
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka! No shops left!{01}
+I got careless! Ook-hooo!
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Can't wait!{01}
+Next promotion is mine!
+
+#### 50
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ooka! A pricey shop!{01}
+Looks tough! Ooka-hooo!
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Ook-hoo!{01}
+If I lose, I can't go{01}
+back to the jungle!
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Graaah!{01}
+I'm ashamed of myself!
+
+#### 53
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ook ook ook!{01}
+I don't want to give up!
+
+#### 54
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hoo? I goofed!{01}
+No time for sleeping! Ooka!
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oooka! Good sleep!{01}
+Full of energy! Ooka-hoo-hoo!
+
+#### 56
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Time I bought some stocks!{01}
+Ooka hoo-hoo hoo-hoo!
+
+#### 57
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka, ooka, run!{01}
+Right now, I want stocks!
+
+#### 58
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooka! I want to invest!{01}
+Where's my shop? Ook ook?
+
+#### 59
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Next time, I invest!{01}
+Please! Ookie-hoo!
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! I like that shop!{01}
+I'll buy it out with{01}
+my power!
+
+#### 61
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook... Don't feel down!{01}
+Don't lose! Hang in there!{01}
+Ooka-ook!
+
+#### 62
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ooka, not bad! I won't lose!
+
+#### 63
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! Last is OK!{01}
+I'm strong! I won't lose!
+
+#### 64
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm last, but I'm not{01}
+worried. Comeback time!{01}
+Ooka-ook!
+
+#### 65
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! I'm in first, but{01}
+I can't get careless!
+
+#### 66
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm number one!{01}
+But I won't go easy!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ook-hoo, ook-hooo!!{01}
+I reach the bank, I win!{01}
+I'm the game champion!
+
+#### 76
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! Carver!!{01}
+You win the test of strength!
+
+#### 90
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}O-ook?!{01}
+My arms have no strength!
+
+#### 91
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook... I need gold.{01}
+I don't want to, but{01}
+I'll sell stocks!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! I like that shop!{01}
+I'll make it my pal!
+
+#### 118
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook ook? I don't want it.
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ook ook? Fishy!{01}
+You can't fool me!
+
+#### 145
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! That's a strong shop!{01}
+Take good care of it!
+
+#### 146
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! A joke?{01}
+My shop costs more!
+
+#### 147
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This shop is my pal!{01}
+I won't sell, even for gold.
+
+#### 148
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+Trade for my shop!
+
+#### 171
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! {44}!{01}
+Let's trade shops and fight!
+
+#### 172
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! {44}!{01}
+Trade shops! Be friends!
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! I like you!{01}
+It's a deal! Ooka-ook!
+
+#### 174
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hoo hoo... Not in the mood.{01}
+Shop trade next time!
+
+#### 175
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! I'll give this shop{01}
+away! My shops are sturdy!
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I have to sell my precious{01}
+shop? ...I'm sad.
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook ook! A checkpoint!{01}
+I want to earn steady gold!
+
+#### 178
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ookie-hoo!!{01}
+My circus is fun!
+
+#### 179
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Me, flying in the sky!{01}
+Super cool!
+
+#### 180
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooka! If I pray, do we{01}
+all win together?
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! My bar!{01}
+All the bananas you can eat!{01}
+Ooka!
+
+#### 182
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I want more pal shops!{01}
+I'll make an estate agency.
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Ooka!{01}
+A Wood Shop, with all{01}
+my might!!
+
+#### 184
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook ook, a cheap shop!{01}
+Hang in there! Get stronger!
+
+#### 185
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ook ook! That's all?{01}
+You're no match for me!
+
+#### 194
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ook ook! No contest!{01}
+Carver's muscles are just{01}
+for show!
+
+#### 208
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooka, {44}!{01}
+This is no match for me!
+
+#### 209
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{44}'s shop is small.{01}
+A bit cramped for me. Ooka.
+
+#### 210
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ook ook!{01}
+Now you've made me serious!
+
+#### 211
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ook, oh no!{01}
+I shopped too much!
+
+#### 220
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oooka! Carver!{01}
+Finally, a match for my power!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka! I underestimated{01}
+{44}! I'm getting serious!
+
+#### 235
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka! I was wrong about{01}
+{44}! {44} is strong!
+
+#### 236
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ooka! But I won't lose!
+
+#### 237
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I took the wrong road...
+
+#### 246
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ook ook ooook!!{01}
+I don't want to lose{01}
+to Carver!
+
+#### 260
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook...{01}
+I might be weak against{01}
+{44}.
+
+#### 261
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook...{01}
+I helped {44} out.
+
+#### 262
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Closed!{01}
+Don't mind me! Rest up!
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! Half price!{01}
+I can buy bananas with{01}
+what's left!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Invited? Ook ook!{01}
+You and me, friends!
+
+#### 265
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A little pricey?{01}
+Ooka, I don't mind!
+
+#### 266
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooka! 100G!{01}
+Ook, is that weird?
+
+#### 267
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! 100G!{01}
+Nice and even! Easy!
+
+#### 268
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook, ook-hooo.{01}
+The leader's shop is fancy!
+
+#### 269
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook, hoo-hoo-hoo!{01}
+I'm on the side of the weak!
+
+#### 270
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ook? Hoo-hooo!!{01}
+Start over? I was going{01}
+to win!
+
+#### 271
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook-hoo-hoo, hoo-hooo!{01}
+Invest? I'll get ready first!
+
+#### 272
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ook! Nobody gets my shop!
+
+#### 273
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hoo-hooo, ook-ook, hoo-hooo!{01}
+Invest? Maybe later!
+
+#### 274
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This shop is still small.{01}
+I want to make it bigger!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka! Ooka-hooo!{01}
+Stocks are amazing!{01}
+Big profit!
+
+#### 276
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook ook?{01}
+I made a little from stocks!
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka! My Gold Shop!{01}
+Ooka! Just a little more!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ookie-hooo!{01}
+My shop's a Grand Cross!{01}
+My pals are the strongest!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka-ook! See that?{01}
+Profit, then win! Ookie!
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Nice to meet you!{01}
+Now this shop is my pal!
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook! Ooone!!
+
+#### 282
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook! Ook ook!{01}
+It's small, but it's my shop!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook, hoo-hoo, ook-hooo!{01}
+A jungle beat for shop{01}
+number two! Ook ook!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! Twooo!!
+
+#### 285
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! Two shops for me!{01}
+I want more! I want to buy!
+
+#### 286
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! Three!{01}
+The die gave me pals!
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook ook! Threeee!
+
+#### 288
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ookie-hoo! Number three!!{01}
+This is my district now!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka! Ooka!{01}
+I'm the king of this district!!
+
+#### 290
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook ook?{01}
+Is buying this shop bad?
+
+#### 291
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooook, a shop!{01}
+I'm sorry I wasted gold.
+
+#### 292
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Ooka, hooo!{01}
+I buy the shop I want{01}
+with power! No mercy!
+
+#### 293
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka!{01}
+No hogging allowed!
+
+#### 294
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ook ook, I goofed!{01}
+I bought a shop I didn't need!
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook ook! My turf!{01}
+Checkpoint, bit by bit!
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka, a circus!{01}
+Everyone, come and see!
+
+#### 297
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! Me, flying!{01}
+Super Donkey Kong!!
+
+#### 298
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+The gods will give me{01}
+strength for sure!
+
+#### 299
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! Everyone!{01}
+Banana party at my bar!
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! An estate agency!{01}
+A pal that gathers shops!
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-hooo!{01}
+I'm rich! A Wood Shop, hup!
+
+#### 302
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook, a vacant plot...{01}
+I messed up my budget.
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hoo-hoo, ooka-hooo!{01}
+Promoted! Even more power!{01}
+Try to keep up with me!
+
+#### 304
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? Closed?{01}
+Ooka, oh well! Zzz...
+
+#### 305
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oook! Customers coming!{01}
+I want to stay in my shop,{01}
+not sleep!
+
+#### 306
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+Right on the bank!{01}
+Good things will happen!
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! Lucky!{01}
+I get power from everyone!
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+Lucky, funky, Donkey Kong!
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka! Everyone, gather!{01}
+Want bananas? Ook ook!
+
+#### 310
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! Magmalice, strong guy!{01}
+I respect you!
+
+#### 311
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oooka!{01}
+Zoom! I moved! Feels great!
+
+#### 312
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+I picked which way to go!
+
+#### 313
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ookie-hooo!{01}
+Flying to any square I want{01}
+feels great!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! Ook!!{01}
+Promoted, without the bank!{01}
+I'm getting big and strong!
+
+#### 315
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}O-ook?!{01}
+I'm not tired yet! Oooook!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-hooo!{01}
+A bonus for hard-working me!{01}
+Can I buy bananas with it?
+
+#### 317
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooka? This counts as a suit?{01}
+I'll hold on and not drop it!
+
+#### 318
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! Ooka!{01}
+I won't waste what everyone{01}
+gave me!
+
+#### 319
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook, that helps!{01}
+Even a little makes me{01}
+stronger!
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! Sparkly gems!{01}
+You share with everyone!{01}
+You're a good guy!
+
+#### 321
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? You'll give me a suit?{01}
+You're a jellyfish, but{01}
+a good jellyfish!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! Lakitu!{01}
+Do bad stuff, and{01}
+I won't forgive you!
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Got it!{01}
+I never miss a chance!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-hooo! Stronger shop!{01}
+Drawing cards is fun too!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}O-ook?!{01}
+I drew the wrong card.
+
+#### 326
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook... Oh well!{01}
+I'll win lots back later!
+
+#### 327
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? Stocks?{01}
+Look useful. I'll keep them!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Got it!{01}
+One more shop for me!
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! I'll buy stocks!{01}
+Pals work together! Ook!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ookie-hoo!!{01}
+I'm the king of the tropics!!
+
+#### 331
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Ooka! Ooka!{01}
+This is like the jungle!{01}
+I want more shops!
+
+#### 332
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Ooka!{01}
+No more stocks! I travel light!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...Ookie-hooo.{01}
+I'm going back to the jungle...
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ooka...{01}
+I'll get stronger.
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! I'm Donkey Kong!{01}
+I won't lose, {0D}!
+
+#### 336
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! I'm Donkey Kong!{01}
+Let's do our best,{01}
+{0D}!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! {0D}{01}
+looks strong!{01}
+I can't wait!
+
+#### 338
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}!{01}
+If the die is too heavy,{01}
+leave it to me!
+
+#### 339
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ook-hoo, ooka!{01}
+{0D}, you're{01}
+stronger than that!
+
+#### 341
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ook! {0D}'s strong!{01}
+Wait for me! I'll catch up!
+
+#### 343
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! This is fun!{01}
+{0D} is strong,{01}
+but I won't lose either!
+
+#### 345
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...Ook.{01}
+{0D}'s holding back.{01}
+My rival is stronger!
+
+#### 346
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ooka...{01}
+I want to help {0D}.{01}
+But I can't. Ook ook...
+
+#### 347
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka-ook!{01}
+{0D} wins!{01}
+I admit it!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka, ook ook!{01}
+{0D} and me, rivals!{01}
+So we fight! No complaints!
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ook ook! This is my share!{01}
+The share {0D}{01}
+gave me!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oooook! I'm rich!{01}
+...Ook. Don't cry,{01}
+{0D}.
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-hooo! So much gold!{01}
+...Ook. Did I take too much?
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooka! I'm closed!{01}
+{0D}, that's sneaky!{01}
+Oookaaa!!
+
+#### 359
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook ook... Not bad.{01}
+Half price today!{01}
+That's a real chance!
+
+#### 361
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Welcome!{01}
+We're rivals, but sometimes{01}
+I invite you!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook!{01}
+You'll pay extra for me?!{01}
+{0D}'s so nice!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! 100G!{01}
+Nice and even! Feels good!
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooka! 100G!{01}
+...My shop costs more!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! {0D}{01}
+got careless!{01}
+This game isn't over yet!
+
+#### 371
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ooka, oooook!{01}
+I won't take that shop!
+
+#### 373
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooka! Not baaad!{01}
+That stings! I'll try harder!
+
+#### 375
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ook! A Gold Shop!{01}
+Nice, {0D}!{01}
+Almost there!
+
+#### 377
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ookie-hoo! A Grand Cross!{01}
+Ook-hoo! That's {0D}{01}
+for you!
+
+#### 379
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ook?! {0D} has{01}
+{37}G already?!{01}
+Uh-oh! Gotta chase! Ooka!
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hoo hoo, ook. {0D}{01}
+made out well. {0D}{01}
+worked hard for it!
+
+#### 383
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! {0D}'s{01}
+got three! Not bad!{01}
+This is fun! Ook!
+
+#### 385
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka, ooka! {0D}'s{01}
+district! You made one{01}
+strong district!
+
+#### 387
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook! Ook ook...{01}
+I goofed and passed it by.{01}
+Should've bought it first...
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka-ook, oookaaa!{01}
+Is {0D} a monster?{01}
+Are you?
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ook-hooo! My checkpoint!{01}
+Checkpoints can't get{01}
+stronger! No fair!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D} makes the{01}
+circus as fun as I do!
+
+#### 395
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook... Flying {0D}{01}
+is Hyper Super{01}
+{0D}?
+
+#### 397
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}O-oook!{01}
+{0D} isn't scared{01}
+of the gods!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ooka-hoo-hoo, hooo!!{01}
+You took my Banana Paradise{01}
+bar!!
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Oookaaa! Estate agency!!{01}
+{0D} wants{01}
+too many shops!
+
+#### 403
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}O-ook?!{01}
+All this gold for me?!{01}
+Ooka! Take the Wood Shop!
+
+#### 405
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Oook!!{01}
+I loved that district as{01}
+much as the jungle...
+
+#### 406
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}O-oooka!!{01}
+My district is {0D}'s!{01}
+I couldn't protect it...
+
+#### 409
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ook! {0D}'s{01}
+checkpoint! I can't go{01}
+through there carelessly!
+
+#### 411
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! A circus!{01}
+Can I be in the show too?
+
+#### 413
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I like the sky too!{01}
+Where will {0D}{01}
+fly to?
+
+#### 415
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! Praying!{01}
+I'll pray right along{01}
+with {0D}!
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! {0D}!{01}
+If you serve food at the bar,{01}
+bananas are best!
+
+#### 419
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ooka. I want an estate{01}
+agency too. So many shops{01}
+I want to buy!
+
+#### 421
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? A Wood Shop there?{01}
+I smell a scheme!
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! I can tell{01}
+{0D} got{01}
+stronger!
+
+#### 425
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka, ooka. Rest when{01}
+you need rest. I'm watching.{01}
+Don't worry!
+
+#### 427
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka?{01}
+{0D} is at the bank.{01}
+Not sure why, but good!
+
+#### 429
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+{0D} is lucky!{01}
+Lucky forever?
+
+#### 430
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, lucky boy!{01}
+Me, Donkey Kong!
+
+#### 431
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+{0D} is lucky!{01}
+Lucky forever?
+
+#### 432
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, lucky girl!{01}
+Me, Donkey Kong!
+
+#### 433
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Everyone, gather!{01}
+Party with {0D}!
+
+#### 435
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ook ook! How was the trip?{01}
+Feels great, right? Ook-hoo!
+
+#### 437
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? Made some gold?{01}
+{0D} will make{01}
+even more!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! I made gold too!{01}
+{0D} really is strong!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ookie-hooo! What fun!{01}
+Big profit! {0D}{01}
+is my rival and friend!
+
+#### 443
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook...{01}
+Hang in there, {0D}!{01}
+I don't mind!
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook!{01}
+Don't hesitate, {0D}!{01}
+Charge ahead!
+
+#### 447
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}O-ook! A warp, {0D}!{01}
+That surprised me!
+
+#### 449
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook ook! All of a sudden,{01}
+{0D} feels{01}
+stronger!
+
+#### 451
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook-ook, hoo-hoo? It's OK!{01}
+A little rest won't make{01}
+{0D} lose!
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! Hard work gets a prize!{01}
+That's why {0D}{01}
+drew that!
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! That counts as a suit!{01}
+Don't lose it! Keep it safe!{01}
+Ooka-ook!
+
+#### 457
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook! We're rivals, but{01}
+here's a present! Take it!{01}
+Use it! Ook-hooo!
+
+#### 459
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}O-ook?! {0D}!!{01}
+Is this a challenge to me?
+
+#### 461
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! {0D}'s{01}
+lucky! A power-up from{01}
+the card!
+
+#### 463
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook ook... Don't sulk!{01}
+Don't feel down! {0D}{01}
+has a future!
+
+#### 465
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ook? {0D}, did{01}
+you do something bad?
+
+#### 467
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Stocks! Ook-hooo!{01}
+{0D} has stocks!{01}
+How will you use them?
+
+#### 469
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ooka! Luck is skill too!{01}
+{0D} can buy{01}
+that shop!
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Ook-hoo, oook!!{01}
+Where am I?{01}
+A storm blew me here!!
+
+#### 473
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! {0D}{01}
+is counting on me!{01}
+I'll try extra hard!
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ook ook! This is fun!{01}
+A real match with{01}
+{0D}!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka-ook! Welcome back!{01}
+Ooka! Back to our match,{01}
+{0D}!
+
+#### 493
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ooka! Same head as me!{01}
+Ook! {0D} will{01}
+get stronger!
+
+#### 553
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Ook ook?{01}
+{0D} looks like me!{01}
+But needs more training!
+
+#### 607
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooka! Ooka! Bananas!!{01}
+{0D}'s bananas look{01}
+tasty! Ook ook.
+
+#### 633
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook ook! {0D},{01}
+lots of bananas! ...Just{01}
+peels left. Ook.
+
+#### 701
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ook ook! {0D}'s smart!{01}
+Copying me makes{01}
+{0D} stronger!
+
+#### 762
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka! Wario is mean!{01}
+I won't lose to bad guys!
+
+#### 864
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ook ook, Wario's selfish!{01}
+{0D} can beat him!{01}
+Go for it!
+
+#### 966
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ooka! Wario's a bad guy!{01}
+{0D}, don't be fooled!
+
+#### 1068
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ook... {0D} wins?{01}
+That stings. Ook.
+
+#### 1170
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Ook! A promotion!{01}
+{0D} gets big{01}
+and strong!
+
