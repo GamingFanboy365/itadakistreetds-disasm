@@ -78,9 +78,6 @@ Codes are listed in `config/charmap.txt`.
   other glyph codes found only unrelated numbers. The dice value in text is printed in
   digits (`MsgCC11_InsertDiceValue` → `Msg_AppendDecimal`). The UTF-16
   converter `Font_Utf16ToGlyph` maps α β γ ω σ δ to these slots, not dice.
-- **Two-kana glyphs 0x271–0x278.** No message uses them, and the same
-  search found only unrelated numbers. `Font_Utf16ToGlyph` maps 薔 薇 躊 躇 麒 麟 檸 檬 to these
-  slots (table in [formats/font.md](formats/font.md)).
 - **Second 作 at 0x263.** No message uses it (作 0x1C3 is used 36 times),
   `Font_Utf16ToGlyph` never produces it, and the search found no reference
   to it.
@@ -91,3 +88,11 @@ Codes are listed in `config/charmap.txt`.
   shows as the preview for some entries ([formats/board.md](formats/board.md)).
 - **Glyphs 0x189–0x18E** are blank in the 10×10 font but drawn in the
   12-pixel font, and messages use each of them 1–3 times.
+- **Glyphs 0x271–0x278** are in no message, but four character names use
+  them. The name strings in the character table (`0x020B47E4`, read through
+  `Chara_GetInfo`) write 薔薇, 躊躇, 麒麟 and 檸檬 where the glyphs should go,
+  and `Font_Utf16ToGlyph` maps those code points to 0x271–0x278. The
+  entries' kana readings show what each pair stands for: 薔薇おう is
+  りゅうおう, もも躊躇 is ももんじゃ, ワル麒麟 is ワルイージ and 檸檬リン is
+  キャサリン. Each pair squeezes three small kana into two cells, so these
+  names fit in four.

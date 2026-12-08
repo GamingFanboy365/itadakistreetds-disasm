@@ -118,8 +118,10 @@ The 12-pixel glyphs are big enough to read reliably, and were used to check the
 whole charmap (glyph sheet vs. charmap, every code). Kanji codes are assigned in
 order of first use, so neighbouring codes often form words (`価格`, `競売`,
 `鉱山`, `獲得`); this was used as a second check for codes no message uses.
-`0x271`–`0x278` and `0x318`–`0x31A` are two-kana ligatures (e.g. `コネ クシ ョン`
-for "Wi-Fiコネクション").
+`0x318`–`0x31A` are two-kana ligatures (`コネ クシ ョン` for "Wi-Fiコネクション").
+`0x271`–`0x278` are four pairs that each squeeze three small kana into two
+cells: りゅう, んじゃ, イージ, キャサ. Only character names use them, through the
+UTF-16 stand-ins below (see [unused_content.md](../unused_content.md)).
 
 ### UTF-16 → glyph (`Font_Utf16ToGlyph`)
 
@@ -133,7 +135,7 @@ agree with the charmap except where the font has something else in the slot:
 | codes | font glyph | UTF-16 the function maps there |
 |---|---|---|
 | 0x14F, 0x15F | ▼, … | 凹 U+51F9, 凸 U+51F8 |
-| 0x271–0x278 | two-kana ligatures | 薔 薇 躊 躇 麒 麟 檸 檬 (U+8594 U+8587 U+8E8A U+8E87 U+9E92 U+9E9F U+6AB8 U+6AAC) |
+| 0x271–0x278 | kana pairs (りゅう, んじゃ, イージ, キャサ) | 薔 薇 躊 躇 麒 麟 檸 檬 (U+8594 U+8587 U+8E8A U+8E87 U+9E92 U+9E9F U+6AB8 U+6AAC) |
 | 0x315–0x31A | `W i- Fi コネ クシ ョン` | 歪 腐 曖 縁 故 繋 (U+6B6A U+8150 U+66D6 U+7E01 U+6545 U+7E4B) |
 | 0x35B–0x360 | dice faces 1–6 | α β γ ω σ δ |
 

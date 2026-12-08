@@ -3,7 +3,7 @@
 Working notes only: these are **candidates**, not confirmed unused content.
 Items checked so far are written up in `docs/unused_content.md`: files.narc,
 msgBranchData*.bin, the demo/message script files, the `/script/NN.bin` path,
-the unused control codes, and the dice, two-kana and second 作 glyphs.
+the unused control codes, and the dice and second 作 glyphs.
 Each one needs checking (code references, other files, in-game testing) before
 it goes into a proper `docs/unused_content.md`.
 
@@ -12,10 +12,9 @@ files. The code or other data files may still use it.
 
 ## Font (ARM9 `0x020C4180`, codes 0x80–0x366)
 
-* **Name ligature glyphs 0x271–0x278.** Two kana squeezed into one 10 px cell
-  (they look like りゅ, ゅう, ん/, じゃ, イー, ーシ, ャイ, ザ). None appear in
-  the message text. They may have been used for long character names in a
-  fixed-width field. Check the name-display code.
+* **Name ligature glyphs 0x271–0x278.** **Resolved, used.** Four character
+  names in the table at 0x020B47E4 use them through the UTF-16 stand-ins
+  薔薇/躊躇/麒麟/檸檬 (readings りゅうおう, ももんじゃ, ワルイージ, キャサリン).
 * **Dice faces 0x35B–0x360** (1–6 pips). Not used in message text, and no
   UTF-16 input reaches them as dice (the converter maps Greek letters there,
   see below). Still to check: whether the dice UI draws them from the font.

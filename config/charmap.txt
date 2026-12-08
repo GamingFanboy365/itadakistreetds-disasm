@@ -498,14 +498,14 @@
 26E 績  # 12px glyph; Font_Utf16ToGlyph maps U+7E3E here; only used after 成 (成績); 続 is 2F9
 26F 定
 270 登
-271 りゅ ?
-272 ゅう ?
-273 ん/ ?
-274 じゃ ?
-275 イー ?
-276 ーシ ?
-277 ャイ ?
-278 ザ ?
+271 りゅ  # 0x271-0x278 are four pairs, each squeezing 3 small kana into 2 cells: 271+272 りゅう, 273+274 んじゃ, 275+276 イージ, 277+278 キャサ (the names and readings in Chara_GetInfo's table 0x020B47E4); the split between the two cells is not exact
+272 う  # see 271
+273 ん  # see 271
+274 じゃ  # see 271
+275 イー  # see 271
+276 ジ  # see 271
+277 キャ  # see 271
+278 サ  # see 271
 279 清
 27A 算
 27B 決
