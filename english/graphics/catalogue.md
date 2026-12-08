@@ -158,7 +158,7 @@ and `shoki_sub.icg` (Boy, Girl and Name at first-time setup), `Other_scene/name_
 keyboards' tabs; the kana keys stay, as they are what the player types), `Other_scene/free_char_select/fr_bg.icg` (Profile), `Other_scene/colle_other/colle_other_bg.icg` (the collection's
 Profile, Name, Face, Left and Title), `Other_scene/avatar_select/avaex_bg_00.icg` and
 `avaex_bg_01.icg` (item exchange), `Other_scene/avatar_trade/atrade_bg_s.icg` and `atrade_bg_u.icg` (the trade
-lobby), `Other_scene/collection/colle_bg_04_01.icg` (the item collection), `Other_scene/shop/shop_bg_01.icg` (the shop), `Other_scene/lobby/lobby_bg_u.icg` (the lobby's banner and the connection error screen), `Other_scene/t_save/t_save_bg_00.icg` (the last game's
+lobby), `Other_scene/collection/colle_bg_04_01.icg` (the item collection), `Other_scene/shop/shop_bg_01.icg` (the shop), `Other_scene/lobby/lobby_bg_u.icg` (the lobby's banner and the connection error screen), `Other_scene/title/title_bg_sub00.icg` (the illustrator's credit), `Other_scene/t_save/t_save_bg_00.icg` (the last game's
 summary) and `sys/bg/info_my.icg` (the
 status panels),
 by `english/tools/bglabels.py` from `bglabels.cfg`. `start_chat` is never

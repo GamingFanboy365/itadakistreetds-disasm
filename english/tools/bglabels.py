@@ -98,8 +98,13 @@ def load_cfg(path):
                 cur['keep'] |= set(range(int(a, 0), int(b or a, 0) + 1))
             continue
         if p[0] == 'map':
-            mp = cur['maps'].setdefault(p[1], {'w': int(p[2]), 'edits': []})
+            mp = cur['maps'].setdefault(p[1], {'w': int(p[2]), 'edits': [], 'glyphs': {}})
             if p[1] not in cur['users']: cur['users'].append(p[1])
+            continue
+        if p[0] == 'glyph':                     # glyph <char|space> x0 x1 y [h]
+            if mp is None: sys.exit('%s:%d: glyph before map' % (path, n))
+            ch = ' ' if p[1] == 'space' else p[1]
+            mp.setdefault('glyphs', {})[ch] = tuple(int(v, 0) for v in p[2:5]) + (int(p[5], 0) if len(p) > 5 else 10,)
             continue
         if p[0] == 'ink':
             ink = dict(INK)
@@ -112,6 +117,23 @@ def load_cfg(path):
         if not m or mp is None: sys.exit('%s:%d: cannot read %r' % (path, n, s))
         mp['edits'].append((tuple(int(m.group(i)) for i in range(1, 5)), m.group(5).strip(), dict(ink)))
     return sets
+
+def cut_words(text, glyphs, at):
+    """%<words>: the map's own letters (glyph lines: the letter's columns x0-x1
+    on rows y.., its outline the columns either side), set side by side
+    sharing an outline column; a space is one blank column between outlines"""
+    out, x = {}, 0
+    for ch in text:
+        if ch == ' ': x += 2; continue
+        if ch not in glyphs: sys.exit('no glyph %r (in %r)' % (ch, text))
+        x0, x1, y0, h = glyphs[ch]
+        for dx in range(x1 - x0 + 3):
+            for dy in range(h):
+                c = at(x0 - 1 + dx, y0 + dy)
+                if c and (x + dx, dy) not in out or c not in (0, 3) and out.get((x + dx, dy)) == 3:
+                    out[(x + dx, dy)] = c
+        x += x1 - x0 + 2
+    return out, x + 1
 
 def load_art(name):
     """english/graphics/art/<name>.txt as rows of palette indices; '.' (None)
@@ -247,10 +269,17 @@ def rebuild(files, tset, only=None):
                     if ink['pal'] >= 0: v[1] = ink['pal'] if c in inked else orig_pal[c]
                     new[(name, c[1] * W + c[0])] = tuple(v)
                 continue
-            q, tw = words(text, ink, bw) if text else ({}, 0)
+            if text.startswith('%'):
+                def at0(xx, yy, e=e, W=W):
+                    v = e[(yy // 8) * W + xx // 8]
+                    return flip(tile_px(tiles, v & 0x3FF), v >> 10 & 1, v >> 11 & 1)[(yy % 8) * 8 + xx % 8]
+                q, tw = cut_words(text[1:], mp['glyphs'], at0)
+            else:
+                q, tw = words(text, ink, bw) if text else ({}, 0)
             if tw > bw: sys.exit('%s: %r is %d pixels wide; the box has %d' % (name, text, tw, bw))
             ox = bx if ink['left'] else bx + bw - tw if ink['right'] else bx + (bw - tw) // 2
             th = 7 if ink['font'] == 10 else 9      # 6 rows and the shadow / 8 rows and the shadow
+            if text.startswith('%'): th = max(g[3] for g in mp['glyphs'].values())
             if ink['outline'] >= 0: th += 2
             if ink['font'] in (20, 30):                 # 10 rows doubled or tripled, the outline
                 th = ink['font'] + 2 + 2 * max(ink['halo'] >= 0 and ink['halor'], 0)   # and the halo

@@ -1285,6 +1285,19 @@ How the work is done, in general:
   the lobby's code copies only whole maps (`BgMap_CopyRect` 32 x 24 from
   `lobby_bg_u1` and `map_select`): they stay.
 
+## The copyright screen (Other_scene/title)
+
+* `title_bg_sub00_1`: キャラクターイラストレーション：天野シロ, the one
+  Japanese line among Latin ones. 天野シロ is Shiro Amano, the game's
+  character designer. The line is drawn in the screen's own Latin letters:
+  bglabels' `glyph <char> x0 x1 y` names a letter's columns in the map
+  (its outline the columns either side), and a box whose words start with
+  `%` sets those letters side by side, sharing an outline column, a space
+  one blank column. The letters are cut from the ROM at build time, so the
+  patch carries no copy of them. The lines above have no lowercase u, o or
+  n, so the words are ones they can spell: Character art : SHIRO AMANO,
+  after the screen's "DRAGON QUEST characters :" and its names in capitals.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
