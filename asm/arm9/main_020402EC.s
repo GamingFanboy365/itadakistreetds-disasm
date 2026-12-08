@@ -10226,7 +10226,7 @@ MbChildComm_Start: @ 0x0204826C
 	mov r3, #0
 	bl WirelessFs_StartChild
 	mov r0, r4
-	bl func_0204BF44
+	bl WirelessFs_SetWord0
 	ldr r0, data_02048488
 	mov r1, #3
 	str r1, [r0, #4]

@@ -119,8 +119,8 @@ WifiComm_GetAidList: @ 0x02058844
 data_02058850: @ 0x02058850
 	.word DWC_GetAIDList
 
-	arm_func_start func_02058854
-func_02058854: @ 0x02058854
+	arm_func_start WifiComm_PickNextSend
+WifiComm_PickNextSend: @ 0x02058854
 	push {r3, r4, lr}
 	sub sp, sp, #0xc
 	add r1, r0, #0x1000
@@ -279,8 +279,8 @@ WifiComm_UpdatePendingCount: @ 0x02058950
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_02058A80
-func_02058A80: @ 0x02058A80
+	arm_func_start WifiComm_IsHostFriendStatusOk
+WifiComm_IsHostFriendStatusOk: @ 0x02058A80
 	add r0, r0, #0x1000
 	ldr r1, [r0, #0x2c0]
 	mvn r0, #0
@@ -298,8 +298,8 @@ func_02058A80: @ 0x02058A80
 data_02058AB4: @ 0x02058AB4
 	.word 0x021BDF9C
 
-	arm_func_start func_02058AB8
-func_02058AB8: @ 0x02058AB8
+	arm_func_start WifiComm_SendPingOrDrop
+WifiComm_SendPingOrDrop: @ 0x02058AB8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #8
 	ldr r1, data_02058C74
@@ -840,8 +840,8 @@ data_020591CC: @ 0x020591CC
 data_020591D0: @ 0x020591D0
 	.word 0x021BA618
 
-	arm_func_start func_020591D4
-func_020591D4: @ 0x020591D4
+	arm_func_start GameData_Nop
+GameData_Nop: @ 0x020591D4
 	bx lr
 
 	arm_func_start GameData_SetupPlayers

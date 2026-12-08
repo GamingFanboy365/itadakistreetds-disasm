@@ -506,8 +506,8 @@
 	.type Wireless_End, %function
 	.set Wireless_SetMpFrequency, 0x0204EC70
 	.type Wireless_SetMpFrequency, %function
-	.set func_0204ECF8, 0x0204ECF8
-	.type func_0204ECF8, %function
+	.set Wireless_SetUserGameInfo14, 0x0204ECF8
+	.type Wireless_SetUserGameInfo14, %function
 	.set Wireless_FindChildMac, 0x0204ED0C
 	.type Wireless_FindChildMac, %function
 	.set Wireless_SetFatalError, 0x0204EECC
@@ -614,8 +614,8 @@
 	.type WifiData_PollWriteFriendRecords, %function
 	.set WifiData_ResetUserData, 0x02054888
 	.type WifiData_ResetUserData, %function
-	.set func_020548A0, 0x020548A0
-	.type func_020548A0, %function
+	.set WifiData_IsUserReadResult3, 0x020548A0
+	.type WifiData_IsUserReadResult3, %function
 	.set BuiltinWinFrame_Init, 0x02055998
 	.type BuiltinWinFrame_Init, %function
 	.set BuiltinWinFrame_Load, 0x020559A8
@@ -636,12 +636,12 @@
 	.type WifiComm_Construct, %function
 	.set WifiComm_InitDwc, 0x02057410
 	.type WifiComm_InitDwc, %function
-	.set func_020581F0, 0x020581F0
-	.type func_020581F0, %function
+	.set WifiComm_CloseAllConnections, 0x020581F0
+	.type WifiComm_CloseAllConnections, %function
 	.set WifiComm_SetMatchedCallback, 0x020582B0
 	.type WifiComm_SetMatchedCallback, %function
-	.set func_020591D4, 0x020591D4
-	.type func_020591D4, %function
+	.set GameData_Nop, 0x020591D4
+	.type GameData_Nop, %function
 	.set GameData_MakeNameCode, 0x02059300
 	.type GameData_MakeNameCode, %function
 	.set GameData_CopyProfileToChara, 0x02059468

@@ -2000,7 +2000,7 @@ Friend_ShowOwnFriendCode: @ 0x021F4A7C
 .L_021F4B7C:
 	ldr r5, ov01_data_021F53B0
 	mov r0, r5
-	bl func_020548A0
+	bl WifiData_IsUserReadResult3
 	cmp r0, #0
 	beq .L_021F4B98
 	mov r0, r5

@@ -5416,7 +5416,7 @@ Game_LoadSaveAtBoot: @ 0x020340CC
 	ldr r0, data_020342F0
 	str r2, [r3]
 	str r2, [r1, #4]
-	bl func_020591D4
+	bl GameData_Nop
 	b .L_020342B0
 .L_020342A8:
 	mov r0, #1

@@ -616,7 +616,7 @@ AvatarTradeWl_HandleWaitInput: @ 0x021E2AD8
 .L_021E2B68:
 	bl MbParent_StartDownloadAll
 	mov r0, #1
-	bl func_0204ECF8
+	bl Wireless_SetUserGameInfo14
 	mov r5, #1
 	b .L_021E2BA0
 .L_021E2B7C:
@@ -6089,7 +6089,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 .L_021E72BC:
 	mov r0, r4
 	mov r1, #0xff
-	bl func_020581F0
+	bl WifiComm_CloseAllConnections
 	cmp r0, #0
 	beq .L_021E7468
 	mov r0, #0xe
@@ -6169,7 +6169,7 @@ SceneAvatarTradeWf_Update: @ 0x021E6B48
 	bgt .L_021E742C
 	mov r0, r4
 	mov r1, #0xff
-	bl func_020581F0
+	bl WifiComm_CloseAllConnections
 	cmp r0, #0
 	beq .L_021E742C
 	ldr r2, ov01_data_021E74E0
@@ -9619,7 +9619,7 @@ SceneWfcConnect_Update: @ 0x021E9BFC
 	mov r0, r4
 	bl WifiData_ClearFriendStatus
 	mov r0, r4
-	bl func_020548A0
+	bl WifiData_IsUserReadResult3
 	cmp r0, #0
 	beq .L_021E9FE8
 	mov r0, r4

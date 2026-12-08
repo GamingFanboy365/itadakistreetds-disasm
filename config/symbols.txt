@@ -1564,6 +1564,7 @@ arm9 02054738 WifiData_PollReadFriendRecords   # WifiFriendRecordsBlock_PollRead
 arm9 02054798 WifiData_StartWriteFriendRecords # WifiFriendRecordsBlock_StartWrite
 arm9 02054814 WifiData_PollWriteFriendRecords  # WifiFriendRecordsBlock_PollWrite; result 2 -> ErrorScreen_ShowAndHalt(0)
 arm9 02054888 WifiData_ResetUserData       # DWC_CreateUserData (-> DWCi_Acc_CreateUserData)(+8, 0x4145454A = "AEEJ")
+arm9 020548A0 WifiData_IsUserReadResult3 # GameData 0x021BA624 +0x118 == 3 (the user block read result stored at boot, 1 or 3); Friend_ShowOwnFriendCode, Park_CreateSaveDataStep (then WifiData_ResetUserData), SceneWfcConnect_Update
 arm9 020548BC UserBlockOp_Destruct         # vtable 0x020BED9C[0]: Mem_Free(+0xC), base dtor BlockOp_BaseDestruct
 arm9 020548F8 FriendListBlockOp_Destruct   # vtable 0x020BED8C[0]
 arm9 02054934 FriendRecordsBlockOp_Destruct # vtable 0x020BED7C[0]
@@ -10120,7 +10121,9 @@ arm9 02057900 WifiComm_StartLogin        # state 3: DWC_InitFriendsMatch(+0x2C, 
 arm9 020579A0 WifiComm_OnFriendStatus    # (index): status callback of DWC_UpdateServersAsync: DWC_GetFriendStatusDataSC(friend index) -> WifiData +0x1C8 + i*8 (status), +0x1CC, +0x2C8 + i*10 (10 bytes)
 arm9 02057A18 WifiComm_OnUpdateServers   # (error, changed): update callback of DWC_UpdateServersAsync: no error -> +0xE18 = 3, +0x12CC = changed
 arm9 02057A40 WifiComm_OnDeleteFriend    # (deleted, src): delete callback of DWC_UpdateServersAsync: copies the 0x70-byte WifiData record (+0x408) with the larger +0x6C+0x6E sum, clears the deleted one (+0x50 = 3, +0x64 low byte 0x7F)
-arm9 02057AC4 WifiComm_StartUpdateServers  # state 5: DWC_SetBuddyFriendCallback(func_02057AC0, 0), DWC_UpdateServersAsync(NULL, OnUpdateServers, 0, OnFriendStatus, 0, OnDeleteFriend, 0), DWC_SetOwnStatusData; failure -> state 6
+arm9 02057AC4 WifiComm_StartUpdateServers  # state 5: DWC_SetBuddyFriendCallback(WifiComm_OnBuddyFriend, 0), DWC_UpdateServersAsync(NULL, OnUpdateServers, 0, OnFriendStatus, 0, OnDeleteFriend, 0), DWC_SetOwnStatusData; failure -> state 6
+arm9 02057AC0 WifiComm_OnBuddyFriend     # bx lr; passed to DWC_SetBuddyFriendCallback by WifiComm_StartUpdateServers
+arm9 0205798C WifiComm_FinishIngamesnCheck # WifiComm_Update state step: DWC_GetIngamesnCheckResult (result unused), WifiComm_SetState(5)
 arm9 02057B58 WifiComm_OnMatched         # (error, cancel, self, server, index): matched callback of WifiComm_StartMatching: calls +0x18, then WifiComm_SetupTransport (state 6 when +0xE18 >= 4); errors -> state 9 / WifiComm_DefaultOnError
 arm9 02057BF4 WifiComm_OnNewClient       # (index): new-client callback of WifiComm_StartMatching: calls the +0xC callback (WifiComm_SetHook5C) when set
 arm9 02057C18 WifiComm_StartMatching     # state 7: +0x12C0 == -1 -> DWC_SetupGameServer(4, OnMatched, 0, OnNewClient, 0), else DWC_ConnectToGameServerAsync(+0x12C0, OnMatched, 0, OnNewClient, 0)
@@ -10132,6 +10135,11 @@ arm9 02057F44 WifiComm_HasOtherMembers   # vtable 0x020BF0B0 +0x40: (u8)DWC_GetN
 arm9 02057F60 WifiComm_IsParent          # vtable 0x020BF0B0 +0x3C: vt+0x4C (own aid) == 0
 arm9 02057F80 WifiComm_GetMyAid          # vtable 0x020BF0B0 +0x4C: tail call DWC_GetMyAID
 arm9 02057F8C WifiComm_OnConnectionClosed  # (error, local, server, aid): passed with 0 to DWC_SetConnectionClosedCallback by WifiComm_SetupTransport; +0x12A8 + aid*4 = 0, error callback +0x14 / WifiComm_DefaultOnError, member-lost callback +0x10(aid)
+arm9 020581F0 WifiComm_CloseAllConnections # (comm, aid): only aid 0xFF: DWC_CloseAllConnectionsHard; on success (or a WifiComm_HandleDwcError 0) +0x1C = 6 if not already, +0xE18 = 3, WifiComm_SetOwnStatus(1), returns 1; else 0; caller SceneAvatarTradeWf_Update
+arm9 02058308 WifiComm_HandlePingPacket  # WifiComm_Update: first recv packet with header halfword 2 in the aid 0-3 lists (+0x126C, 0xC apart): +8 == 2 and +0xC == 0 -> replies to that aid (vt+0x6C buffer, +8 = 2, +0xC = 1, vt+0x2C); +8 == 2 and +0xC == 1 -> clears aid bit of +0x12F8; +8 == 1 -> WifiComm_OnConnectionClosed(0, 0, 0, +0xC); List_Remove
+arm9 02058854 WifiComm_PickNextSend      # (comm): from the send list (sentinel +0x12A0): first entry whose buffer halfword +0 is 2, else first whose buffer word +4 bits 8-13 are 2, else the head entry; caller WifiComm_SendQueued
+arm9 02058A80 WifiComm_IsHostFriendStatusOk # 1 when +0x12C0 == -1, or the status byte of that friend (WifiData +0x1C8 + i*8 = 0x021BDF9C) is 2 or 6; WifiComm_Update raises WifiComm_DefaultOnError(2, ..) when 0
+arm9 02058AB8 WifiComm_SendPingOrDrop    # IME off: child takes aid 0 when [0x021BA3F8] is set, parent the first set flag of entries 1-3 (8 bytes, aid at +4); flags (set by WifiComm_OnRecvTimeout) cleared; aid bit of +0x12F8 clear -> sends packet type 2 (+8 = 2, +0xC = 0) and sets it; already set -> WifiComm_OnConnectionClosed for that aid and sends +8 = 1, +0xC = aid to 0xFF
 arm9 02058098 WifiComm_SetupTransport    # DWC_SetRecvBuffer 0x80-byte recv buffers (0x021BA418) and DWC_SetRecvTimeoutTime(15000) for the other aids, DWC_SetUser{Send,Recv,RecvTimeout}Callback, state 6, +0xE18 = 4
 arm9 02058150 WifiComm_StartCleanupInet  # state 10: DWC_ShutdownFriendsMatch when +0xE18 >= 2, DWC_CleanupInetAsync -> WifiComm_SetState(0xB), +0xE18 = 0
 arm9 02058190 WifiComm_OnStopMatching    # callback passed to DWC_StopSCMatchingAsync by WifiComm_StopMatching: +0x12C4 = 1, WifiComm_SetOwnStatus(0)
@@ -10291,6 +10299,7 @@ arm9 0204E028 Wireless_SetTraceCallback   # +0x30 with IRQs off; the printf-styl
 arm9 0204E048 Wireless_GetLinkLevel       # tail call WM_GetLinkLevel
 arm9 0204E054 Wireless_GetConnectedBitmap # u16 +6 (own and connected aid bits, set by the StartParent/StartMP callbacks)
 arm9 0204E064 Wireless_GetSysState        # +0x34, the value Wireless_SetSysState stores
+arm9 0204E084 Wireless_Nop              # bx lr; called right after a store to +0x480 in MbChildComm_UpdateState and MbChildComm_UpdateFakeScan
 arm9 0204E074 Wireless_GetLastError       # +0x2C, the value Wireless_SetError stores
 arm9 0204E088 Wireless_StartMeasureChannel  # seeds the random value +0x60 from OS_GetMacAddress and 0x027FFC3C (LCG 0x10DCD, +0x3039), busy ratio +4 = 0x65, state 3, Wireless_MeasureNextChannel(1)
 arm9 0204E148 Wireless_MeasureNextChannel # (channel): next channel allowed by WM_GetAllowedChannel, Wireless_CallWmMeasureChannel(Wireless_OnMeasureChannel); 0x18 when past channel 16
@@ -10327,6 +10336,7 @@ arm9 0204EC24 Wireless_SetRecvCallback    # +0x40: passed to Wireless_SetReceive
 arm9 0204EC34 Wireless_OnSetMpFrequency   # WM_SetMPFrequency callback: error -> state 9; else halfword at 0x020BC4D4 = +2
 arm9 0204EC70 Wireless_SetMpFrequency     # (freq): WM_SetMPFrequency(Wireless_OnSetMpFrequency, freq), +2 = freq; failure -> state 9
 arm9 0204ECA8 Wireless_SetAppEntryFlag    # user game info (+0x100 -> 0x021B5840) +0xC; "App Entry Flg = %s\n" with "TRUE"/"FALSE"
+arm9 0204ECF8 Wireless_SetUserGameInfo14 # (value): user game info (+0x100 -> 0x021B5840) +0x14 = value; ov01 passes 1 after MbParent_StartDownloadAll
 arm9 0204ED0C Wireless_FindChildMac       # (6-byte MAC) -> index 0-3 of the matching entry in the per-aid MAC table 0x021B5814, 0 when none
 arm9 0204EDEC Wireless_IsSharedDataComplete  # own aid != 0 -> 1; parent: connected bitmap +6 == WMDataSet receivedBitmap (0x021B5980+2)
 arm9 0204EE28 Wireless_OnSetLifeTime      # WM_SetLifeTime callback: state 1; apiid 0x1D: Wireless_SetParentParam when bitmap +6 == 1 (parent), else Wireless_StartChild
@@ -10382,6 +10392,7 @@ arm9 0204BA54 WirelessFs_StartParent      # once (0x021B56F0+8): WirelessFs_Init
 arm9 0204BC48 WirelessFs_StartChild       # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 0, 16 slots of 0x28 bytes, WBT_InitChild(func_0204B670), state +0xC = 1; caller MbChildComm_Start
 arm9 0204BDA0 WirelessFs_End              # frees the table +0x20; child FS_NotifyArchiveAsyncEnd(+0x1C, 5 = FS_RESULT_ERROR), parent WirelessFs_StopReadThread; WBT_End, WM_SetPortCallback(port, NULL), frees the work, clears 0x021B56F0+4/+8
 arm9 0204BEFC WirelessFs_GetState         # work (0x021B56F0+4) +0xC, 0 without work; WirelessFs_RomArchiveProc requires 2
+arm9 0204BF44 WirelessFs_SetWord0       # (value): 0x021B56F0 +0 = value; after WirelessFs_StartChild (MbChildComm_Start) and WirelessFs_StartParent (MbParentComm_StartWirelessParent, 1)
 arm9 0204BD28 WirelessFs_OnMpStarted    # work [0x021B56F0+4] +4 = 1; child (+0 == 0): WM_ReadStatus(+0x780), WBT_SetOwnAid(aid), WBT_RequestSync(1, func_0204B670); parent: +0xC = 2, callback +0x10(0); then WirelessFs_SendMpData; caller WlComm_OnDataSharingStarted
 arm9 0204BF18 WirelessFs_SetChildBitmap   # (bitmap): bitmap & ~1 (aid 0 cleared) -> work +0x8850 with IRQs off
 arm9 0205BF5C NNS_FndGetNthListObject   # [B] list.c order: follows NNS_FndGetPrevListObject (0205BF48); (list, index) loop calling NNS_FndGetNextListObject until the index; callers BoardMenu_*
@@ -10438,6 +10449,7 @@ arm9 02058950 WifiComm_UpdatePendingCount   # (aid or 0xFF, delta) on the counts
 arm9 02058F80 GameData_Init   # (0x021BA624) from NitroMain: clears 0x2C8 bytes, +0 bit 1 when [0x027FFC40] == 2, chara ids 0x19-0x1C in the 0x34-byte entries at +0x1EC, player entries +0x148..+0x154 (index 0-3), +0x1D8 |= 0x8000
 arm9 020590AC GameData_ResetProfile   # no direct caller: resets 0x021BBCA4/0x021BBCA8, clears the name 0x021BBC94 (10 u16) and 0x021BBE48 (0x3A), 0x021BBCAC fill 0x190, flag bits of 0x021BA624+0x1D0, GameData_SetAvatarItem(0x7F, 0, 0, 0)
 arm9 020591D8 GameData_SetupPlayers   # (data, own index, comm mask) from SceneBoard_Init: +0x144 = own player; Player_Construct x4 at +0x2C8 (stride 0x2C8) from the entries +0x148; names from Chara_GetInfo to +0x164/+0x16E
+arm9 020591D4 GameData_Nop              # bx lr; called with GameData 0x021BA624 by Game_LoadSaveAtBoot and ov01
 arm9 02059300 GameData_MakeNameCode   # caller SceneNewMemberName_Update: seeds the LCG 0x0219C980 (0x5D588B65, 0x00269EC3) with the sum of the first 4 name chars (+0x1670), packs 4 random 4-bit digits into +0x1818
 arm9 020593F0 GameData_SetupExtraCharas   # caller SceneBoard_Init: ExtraChara_Construct x3 at 0x021BB40C (stride 0x2D8, index 4-6, chara 0x16-0x18); names from Chara_GetInfo to +0x164/+0x16E
 arm9 02059468 GameData_CopyProfileToChara   # (data, idx): name +0x1670 (10 u16) to entry +0x1EC + idx*0x34 +4 and +0xE, +0x1680/+0x1684 to +0x20/+0x24; AvatarEdit_Commit refreshes entry 0

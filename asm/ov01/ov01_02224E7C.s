@@ -3791,7 +3791,7 @@ ov01_data_02227C10: @ 0x02227C10
 	ldr r0, [r0, #0x1c]
 	bl Ov01Actor_SetTint
 	ldr r0, ov01_data_02227BA8
-	bl func_020591D4
+	bl GameData_Nop
 	ldr r0, ov01_data_02227BA8
 	ldr r1, [r0]
 	bic r1, r1, #1
@@ -8619,7 +8619,7 @@ Park_CreateSaveDataStep: @ 0x0222BDD0
 	mov r2, #0
 	mov r0, r4
 	str r2, [r1, #0x124]
-	bl func_020548A0
+	bl WifiData_IsUserReadResult3
 	cmp r0, #0
 	beq .L_0222C13C
 	mov r0, r4

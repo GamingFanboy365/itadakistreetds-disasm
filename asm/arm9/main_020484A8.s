@@ -707,7 +707,7 @@ MbChildComm_UpdateState: @ 0x02048898
 .L_02048D28:
 	ldr r0, data_02049378
 	str r0, [r5, #0x480]
-	bl func_0204E084
+	bl Wireless_Nop
 	ldr r0, data_0204936C
 	ldr r0, [r0, #0x24]
 	ldrh r0, [r0]
@@ -1370,7 +1370,7 @@ MbChildComm_UpdateFakeScan: @ 0x02049424
 	bl func_0201DC28
 	ldr r0, data_02049D00
 	str r0, [r6, #0x480]
-	bl func_0204E084
+	bl Wireless_Nop
 	add r0, sp, #0x500
 	add r0, r0, #0x1c
 	ldr r1, data_02049CDC
@@ -2137,7 +2137,7 @@ MbParentComm_StartWirelessParent: @ 0x02049F4C
 	mov r0, #0
 	bl WirelessFs_SetChildBitmap
 	mov r0, #1
-	bl func_0204BF44
+	bl WirelessFs_SetWord0
 	add r0, sp, #0xc
 	bl FS_CloseFile
 .L_02049FEC:
@@ -4511,8 +4511,8 @@ WirelessFs_SetChildBitmap: @ 0x0204BF18
 data_0204BF40: @ 0x0204BF40
 	.word 0x021B56F0
 
-	arm_func_start func_0204BF44
-func_0204BF44: @ 0x0204BF44
+	arm_func_start WirelessFs_SetWord0
+WirelessFs_SetWord0: @ 0x0204BF44
 	ldr r1, data_0204BF50
 	str r0, [r1]
 	bx lr
@@ -7302,8 +7302,8 @@ Wireless_GetLastError: @ 0x0204E074
 data_0204E080: @ 0x0204E080
 	.word 0x021B5780
 
-	arm_func_start func_0204E084
-func_0204E084: @ 0x0204E084
+	arm_func_start Wireless_Nop
+Wireless_Nop: @ 0x0204E084
 	bx lr
 
 	arm_func_start Wireless_StartMeasureChannel
@@ -8421,8 +8421,8 @@ data_0204ECF0: @ 0x0204ECF0
 data_0204ECF4: @ 0x0204ECF4
 	.word 0x020BD6C0
 
-	arm_func_start func_0204ECF8
-func_0204ECF8: @ 0x0204ECF8
+	arm_func_start Wireless_SetUserGameInfo14
+Wireless_SetUserGameInfo14: @ 0x0204ECF8
 	ldr r1, data_0204ED08
 	ldr r1, [r1, #0x100]
 	str r0, [r1, #0x14]

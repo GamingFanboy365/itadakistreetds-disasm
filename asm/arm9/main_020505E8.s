@@ -5424,8 +5424,8 @@ data_02054898: @ 0x02054898
 data_0205489C: @ 0x0205489C
 	.word 0x4145454A
 
-	arm_func_start func_020548A0
-func_020548A0: @ 0x020548A0
+	arm_func_start WifiData_IsUserReadResult3
+WifiData_IsUserReadResult3: @ 0x020548A0
 	ldr r0, data_020548B8
 	ldr r0, [r0, #0x118]
 	cmp r0, #3
@@ -9012,7 +9012,7 @@ WifiComm_Update: @ 0x0205768C
 	b .L_0205778C
 .L_02057714:
 	mov r0, r4
-	bl func_0205798C
+	bl WifiComm_FinishIngamesnCheck
 	b .L_0205778C
 .L_02057720:
 	mov r0, r4
@@ -9059,7 +9059,7 @@ WifiComm_Update: @ 0x0205768C
 	cmp r0, #0
 	beq .L_020577E8
 	mov r0, r4
-	bl func_02058A80
+	bl WifiComm_IsHostFriendStatusOk
 	cmp r0, #0
 	bne .L_020577D0
 	mov r1, #0
@@ -9071,9 +9071,9 @@ WifiComm_Update: @ 0x0205768C
 	mov r0, r4
 	bl WifiComm_SendQueued
 	mov r0, r4
-	bl func_02058308
+	bl WifiComm_HandlePingPacket
 	mov r0, r4
-	bl func_02058AB8
+	bl WifiComm_SendPingOrDrop
 .L_020577E8:
 	mov r0, #1
 	pop {r4, pc}
@@ -9225,8 +9225,8 @@ data_02057984: @ 0x02057984
 data_02057988: @ 0x02057988
 	.word WifiComm_OnLogin
 
-	arm_func_start func_0205798C
-func_0205798C: @ 0x0205798C
+	arm_func_start WifiComm_FinishIngamesnCheck
+WifiComm_FinishIngamesnCheck: @ 0x0205798C
 	push {r3, lr}
 	bl DWC_GetIngamesnCheckResult
 	mov r0, #5
@@ -9321,8 +9321,8 @@ WifiComm_OnDeleteFriend: @ 0x02057A40
 data_02057ABC: @ 0x02057ABC
 	.word 0x021BDDD4
 
-	arm_func_start func_02057AC0
-func_02057AC0: @ 0x02057AC0
+	arm_func_start WifiComm_OnBuddyFriend
+WifiComm_OnBuddyFriend: @ 0x02057AC0
 	bx lr
 
 	arm_func_start WifiComm_StartUpdateServers
@@ -9361,7 +9361,7 @@ WifiComm_StartUpdateServers: @ 0x02057AC4
 	ldm sp!, {pc}
 	.global data_02057B44
 data_02057B44: @ 0x02057B44
-	.word func_02057AC0
+	.word WifiComm_OnBuddyFriend
 	.global data_02057B48
 data_02057B48: @ 0x02057B48
 	.word WifiComm_OnDeleteFriend
@@ -9911,8 +9911,8 @@ WifiComm_StopMatching: @ 0x020581B8
 data_020581EC: @ 0x020581EC
 	.word WifiComm_OnStopMatching
 
-	arm_func_start func_020581F0
-func_020581F0: @ 0x020581F0
+	arm_func_start WifiComm_CloseAllConnections
+WifiComm_CloseAllConnections: @ 0x020581F0
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #0xff
@@ -10011,8 +10011,8 @@ data_02058300: @ 0x02058300
 data_02058304: @ 0x02058304
 	.word 0x021BA3FC
 
-	arm_func_start func_02058308
-func_02058308: @ 0x02058308
+	arm_func_start WifiComm_HandlePingPacket
+WifiComm_HandlePingPacket: @ 0x02058308
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x10
 	ldr r2, data_0205845C
@@ -10119,7 +10119,7 @@ WifiComm_SendQueued: @ 0x02058460
 	cmp r1, #0
 	addeq sp, sp, #0x10
 	popeq {r3, r4, r5, r6, r7, pc}
-	bl func_02058854
+	bl WifiComm_PickNextSend
 	mov r4, r0
 	mov r0, r6
 	ldr r3, [r0]
