@@ -1307,7 +1307,10 @@ How the work is done, in general:
   chart arrow (`art/slot_stock.txt`, 21 x 20), in the mark's own colours:
   the fill graded 7 (top) to 3 (bottom), the inner outline 1, the outer 2.
   The small red one before the payout is `art/slot_stock_small.txt` (red a,
-  dark red b, outline 1). The reels' own mark is a sprite, still to do.
+  dark red b, outline 1). The reels' own mark is cell 8 of the sprite
+  `v64_casi1_obj_0` (32 x 32, palette row 12, the same colour indices):
+  `art/slot_stock_reel.txt`, the same arrow a third larger, painted by
+  labels.py.
 * 株5枚×Lv: 枚 is a counter, so the payout reads 5 × Lv: the row's own
   5, × and Lv, set closer with `glyph` lines and `%5 × Lv`.
 * 1枚 under it (the Anywhere Card row, which pays one card): the yellow 1
