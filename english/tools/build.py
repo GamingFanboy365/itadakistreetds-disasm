@@ -4,6 +4,8 @@
 usage: build.py [--extract build/extract] [--base build/itadaki.nds] [--out build/english]
 
 Steps:
+  0. textcheck.py checks every translated line against its window's width
+     (english/text/limits.cfg) and stops the build on a problem;
   1. every english/text/<path>.txt (a msgtool.py script, <path> as under the
      ROM's files/ directory, e.g. english/text/msg/GameSysMsg.txt) is built
      against the original <path>.itms into <out>/files/<path>.itms, with the
@@ -47,6 +49,7 @@ def main():
     os.makedirs(files_out)
 
     text_dir = os.path.join(ENG, 'text')
+    run(os.path.join(HERE, 'textcheck.py'), '--extract', a.extract)   # stops the build on a line too wide
     n = 0
     for dp, _, fns in os.walk(text_dir):
         for fn in sorted(fns):

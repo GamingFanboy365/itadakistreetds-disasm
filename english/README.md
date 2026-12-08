@@ -19,6 +19,8 @@ make english
 
 builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
 
+0. `english/tools/textcheck.py` measures every translated line (see
+   *Translating* below) and stops the build if one is too wide for its window;
 1. each `english/text/<path>.txt` (a `msgtool.py dump` script; `<path>` as
    under the ROM's `files/`, e.g. `english/text/msg/GameSysMsg.txt`) is built
    against the original `<path>.itms`, with the ASCII spellings in
@@ -89,6 +91,30 @@ punctuation mark above, drew as in the preview. The 10×10 fixed-width font
 used for text drawn into sprites is unchanged; its Latin letters are still the
 original 8-pixel ones.
 
+### Translating
+
+1. Dump the Japanese file into place:
+   `python3 tools/msgtool.py dump build/extract/files/msg/<name>.itms english/text/msg/<name>.txt`.
+2. Replace each message's text, keeping the `#### <index>` headers. A message
+   left out stays Japanese. Keep every control code except `{01}` (new line):
+   `{48}` (wait for a button) and the codes that insert names and numbers must
+   stay. `textcheck.py` reports a control code that went missing.
+3. Use the words in [`text/terms.md`](text/terms.md).
+4. Give the messages a width in [`text/limits.cfg`](text/limits.cfg) and run
+   `python3 english/tools/textcheck.py`. Windows do not wrap: `TextBox_DrawText`
+   drops whatever passes the window's right edge. Most board prompts size their
+   window to the text. Text drawn with the 10×10 font (`fixed10` in
+   `limits.cfg`, e.g. the square descriptions `GameSysMsg` #138–160) takes
+   10 px a character.
+5. `make english`, and check the screen in an emulator where you can.
+
+Some inserted words do not come from message files: the vacant-plot
+buildings and shop grades (`{2D}`, `{24}`; UTF-16 tables at `0x020B69B0` and
+`0x020B69D0`), the Monster Colosseum monsters (`0x020B8180`), spells
+(`0x020B81B0`) and avatar parts (`0x020B81BC`) are UTF-16 strings in ARM9.
+District, shop and board names come from the board data. None of these are
+translated yet.
+
 ### Names
 
 The series is called **Fortune Street** in the English text: いただきストリート
@@ -100,7 +126,7 @@ before using it.
 
 | Path | Contents |
 |---|---|
-| `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`) |
+| `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `terms.md` (English terms), `limits.cfg` (window widths) |
 | `english/font/` | `latin12.txt` (Latin glyphs for the 12-pixel message font, as text pixel art) and `charmap_en.txt` (ASCII spellings for the text inserter) |
 | `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
 | `english/hacks/` | ARM9/overlay code changes (variable-width font, etc.) as separate patch sources, never edits to `asm/` |
@@ -111,15 +137,15 @@ before using it.
 
 * Text: `msg/*.itms` and `msg/chara/*.itms`; see `docs/formats/itms.md`.
 * `files.narc` (Huffman-compressed NARC) holds second copies of
-  `CardMsg`, `chanceEventMsg`, `DLChildMsg` and `GameSysMsg`. Check which copy
-  the game reads, and patch both if needed.
+  `CardMsg`, `chanceEventMsg`, `DLChildMsg` and `GameSysMsg`. No code opens it
+  (`docs/unused_content.md`), so only the files under `msg/` need translating.
 * Message windows already draw proportionally from the 12-pixel font
   `gFontGlyphs12` with per-glyph widths in `gFontGlyphWidths`
   (`docs/formats/font.md`). The original Latin letters there are all 8 px
   wide; `font/latin12.txt` replaces their pixels and widths.
 * Text drawn into sprites uses the fixed 10 px renderer (`TextCanvas_PutGlyph`)
-  and the 10×10 font; that path would still need a variable-width change if
-  it shows English text.
+  and the 10×10 font. It does show message text (the square descriptions on
+  the board), so it needs a variable-width change for English.
 * Font codes 0x189–0x18E are blank in the 10×10 font but present in the
   12-pixel one.
 * Lower-case a–z already exist in both fonts (0x16F–0x188).

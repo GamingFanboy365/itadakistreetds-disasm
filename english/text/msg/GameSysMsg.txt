@@ -1,0 +1,649 @@
+#### 0
+   Board name{01}
+Target  {37}{01}
+Bankruptcies  {38}
+
+#### 1
+   Board name{01}
+Target  {37}{01}
+Bankruptcies  {38}{01}
+To clear  {4B}
+
+#### 2
+It's {0D}'s turn.
+
+#### 3
+Victory is near! Hurry to the bank!
+
+#### 4
+Stop here?
+
+#### 5
+You landed on your own shop, so you{01}
+can invest. Will you invest?
+
+#### 6
+You have no gold or stocks to invest.
+
+#### 7
+All your shops are at max capital.
+
+#### 8
+You have no shops you can invest in.
+
+#### 9
+Choose a shop to invest in.
+
+#### 10
+You can invest up to {28}G.{01}
+How much will you invest?
+
+#### 11
+Buy out this shop for five times{01}
+its value, {29}G?
+
+#### 12
+Buy this shop for {29}G?
+
+#### 13
+Buying this means selling one of{01}
+your shops. Is that OK?
+
+#### 14
+{0F} district:{01}
+{10} grew from {24}{01}
+to {24}!
+
+#### 15
+Choose a venture card.
+
+#### 16
+Venture card special! A {2B}G bonus!
+
+#### 17
+You can buy stocks at the bank.{01}
+Will you buy stocks?
+
+#### 18
+{0D} doesn't have the gold{01}
+to buy stocks.
+
+#### 19
+Choose a district to buy stocks in.
+
+#### 20
+You can buy up to {2C}. How many?
+
+#### 21
+Promotion!{01}
+The bank pays you your salary.
+
+#### 22
+Lucky!{01}
+You get a commission on others' fees.
+
+#### 23
+Your shops are closed until your{01}
+next turn, so they collect no fees.
+
+#### 24
+You can buy stocks at the stockbroker.{01}
+Will you buy stocks?
+
+#### 25
+You can roll the die again.
+
+#### 26
+What will you build?
+
+#### 27
+Build the {2D}. Is that OK?
+
+#### 28
+Build nothing.
+
+#### 29
+Current shop value: {2E}
+
+#### 30
+You landed on your own checkpoint, so{01}
+you can invest. Will you invest?
+
+#### 31
+Expand your circus{01}
+for 100G?
+
+#### 32
+It can't be expanded any further.
+
+#### 33
+You paid the admission fee.
+
+#### 34
+You can go to any square you like.{01}
+Will you move?
+
+#### 35
+Choose the square to go to.
+
+#### 36
+Fly here by balloon?
+
+#### 37
+Admission fee:{01}
+you pay {2F}G.
+
+#### 38
+This balloon is under maintenance.
+
+#### 39
+Divine blessing! Special income!{01}
+You get {30}G!
+
+#### 40
+Repair costs:{01}
+you pay {31}G.
+
+#### 41
+You landed on your own bar!{01}
+Party time! Everyone gather round!
+
+#### 42
+Food and drinks:{01}
+you pay {32}G.
+
+#### 43
+You can buy a shop with no owner.{01}
+Will you buy a shop?
+
+#### 44
+Choose a shop to buy.
+
+#### 45
+There were no shops you could buy.
+
+#### 46
+Not enough assets to buy this shop.
+
+#### 47
+Your shops close until your next turn.
+
+#### 48
+Not enough gold.
+
+#### 49
+Not enough gold.{01}
+Sell stocks or shops.
+
+#### 50
+Not enough gold.{01}
+Sell stocks.
+
+#### 51
+Not enough gold.{01}
+Sell a shop.
+
+#### 52
+Sell this shop to the bank for {33}G?
+
+#### 53
+This shop is up for sale.
+
+#### 54
+Choose a district to sell stocks in.
+
+#### 55
+You can sell up to {34}. How many?
+
+#### 56
+No selling while moving.
+
+#### 57
+Choose one of your shops to auction.
+
+#### 58
+Put this shop up for auction?
+
+#### 59
+Let the auction begin! {48}
+
+#### 60
+Enter an amount.
+
+#### 61
+You can bid up to {35}G.
+
+#### 62
+Enter more than the current bid.
+
+#### 63
+Sold!{01}
+{0C} wins the auction! {48}
+
+#### 64
+The bank bought it. {48}
+
+#### 65
+Choose one of your shops to sell.
+
+#### 66
+Who will you sell this shop to?{01}
+Choose with left and right.
+
+#### 67
+How much will you sell this shop for?
+
+#### 68
+{0C} is adjusting the terms.{01}
+Please wait a moment.
+
+#### 69
+{0C}, will you buy this shop?
+
+#### 70
+Negotiating with {0C}.{01}
+Please wait a moment.
+
+#### 71
+The deal fell through. {48}
+
+#### 72
+Changing the terms. How much would{01}
+you pay for this shop?
+
+#### 73
+The terms have changed.{01}
+Will you sell on these terms?
+
+#### 74
+Choose a rival's shop to buy.
+
+#### 75
+How much will you offer for this shop?
+
+#### 76
+{0C}, will you sell this shop?
+
+#### 77
+Changing the terms. How much would{01}
+you sell this shop for?
+
+#### 78
+The terms have changed.{01}
+Will you buy on these terms?
+
+#### 79
+You can trade up to two of your shops{01}
+at once. How many will you trade?
+
+#### 80
+Choose one of your shops to trade.
+
+#### 81
+Choose your first shop to trade.
+
+#### 82
+Choose your second shop to trade.
+
+#### 83
+You can get up to two of their shops{01}
+too. How many will you trade for?
+
+#### 84
+Choose a rival's shop to trade for.
+
+#### 85
+Choose the first rival shop to get.
+
+#### 86
+Choose the second rival shop to get.
+
+#### 87
+Proposing a shop trade to {0C}.
+
+#### 88
+{0D} is proposing a shop trade.
+
+#### 89
+Settle the difference.
+
+#### 90
+Enter the gold you'll receive.
+
+#### 91
+Enter the gold you'll pay.
+
+#### 92
+{0C}, trade on these terms?
+
+#### 93
+Changing the terms. Set the difference{01}
+to an amount you'd trade for.
+
+#### 94
+The terms have changed.{01}
+Will you trade on these terms?
+
+#### 95
+Return to the negotiation screen.
+
+#### 96
+The difference is now 0.
+
+#### 97
+Build on the vacant plot?
+
+#### 98
+Choose a vacant plot to renovate.
+
+#### 99
+What will you renovate it into?
+
+#### 100
+The {2D} becomes{01}
+the {2D}. Is that OK?
+
+#### 101
+{0C}{01}
+has passed the target net worth!
+
+#### 102
+{0C}{01}
+{0C}{01}
+have passed the target net worth!
+
+#### 103
+{0C}{01}
+{0C}{01}
+{0C}{01}
+have passed the target net worth!
+
+#### 104
+{0C}{01}
+{0C}{01}
+{0C}{01}
+{0C}{01}
+have passed the target net worth!
+
+#### 105
+Save your progress. Is that OK?
+
+#### 106
+Saved.
+
+#### 107
+Ride the magmalice?
+
+#### 108
+You can't choose this square.
+
+#### 109
+{01}
+Let the COM take over{01}
+your turns?
+
+#### 110
+To take control again,{01}
+press SELECT.
+
+#### 111
+Press SELECT to end COM control.
+
+#### 112
+COM control has ended.{01}
+You're back in control next turn.
+
+#### 113
+{0D} is under COM control.
+
+#### 114
+{0D} was disconnected.{01}
+The COM is playing in their place.
+
+#### 115
+Options set.
+
+#### 116
+Cancel and return to the game.
+
+#### 117
+{0F} district stocks:{01}
+sold {34}.
+
+#### 118
+You haven't sold any stocks yet.{01}
+Stop selling stocks?
+
+#### 119
+{0F} district stocks:{01}
+bought {34}.
+
+#### 120
+You haven't bought any stocks yet.{01}
+Stop buying stocks?
+
+#### 121
+{01}
+Save the game data and{01}
+suspend the game. Is that OK?
+
+#### 122
+Checking for suspend data.{01}
+Please wait a moment.
+
+#### 123
+Suspend data already exists.{01}
+Overwrite it?
+
+#### 124
+Saving. Do not turn off the power{01}
+or remove the Game Card.
+
+#### 125
+Suspend data saved.{01}
+Returning to the main menu.
+
+#### 126
+The suspend data could not be saved.{01}
+Returning to the game.
+
+#### 127
+Suspend save canceled.{01}
+Returning to the game.
+
+#### 128
+The data could not be loaded.{01}
+The Game Card may not be{01}
+making proper contact.
+
+#### 129
+An error occurred{01}
+while loading the data.
+
+#### 130
+Who will you target?
+
+#### 131
+Super lucky! You get 50% of{01}
+everyone's payments as commission.
+
+#### 132
+Fly to {0C}'s location.{01}
+Is that OK?
+
+#### 133
+{0F} district:{01}
+{10} fell from {24}{01}
+to {24}!
+
+#### 134
+{0F} district:{01}
+you bought {10}!
+
+#### 135
+The deal is done!
+
+#### 136
+The battery is running low.{01}
+If you keep playing, the power{01}
+may turn off partway through.{01}
+Please charge it soon.
+
+#### 137
+Hey, hey, which suit will it be?{01}
+This one? That one??
+
+#### 138
+Bring all{01}
+suits for{01}
+salary.{01}
+Stocks on{01}
+passing.
+
+#### 139
+Pass by{01}
+to get a{01}
+Spade.
+
+#### 140
+Pass by{01}
+to get a{01}
+Heart.
+
+#### 141
+Pass by{01}
+to get a{01}
+Diamond.
+
+#### 142
+Pass by{01}
+to get a{01}
+Club.
+
+#### 143
+The suit{01}
+on offer{01}
+changes{01}
+as you{01}
+pass.
+
+#### 144
+Land here{01}
+to get a{01}
+cut of{01}
+fees for{01}
+one turn.
+
+#### 145
+Land here{01}
+and your{01}
+shops{01}
+close for{01}
+a turn.
+
+#### 146
+Land here{01}
+to draw a{01}
+venture{01}
+card.
+
+#### 147
+Land here{01}
+to buy{01}
+stocks.
+
+#### 148
+Land here{01}
+to warp{01}
+somewhere{01}
+else.
+
+#### 149
+Land here{01}
+to roll{01}
+again.
+
+#### 150
+Land here{01}
+to play{01}
+arcade{01}
+games.
+
+#### 151
+Step on{01}
+this{01}
+switch to{01}
+see what{01}
+happens.
+
+#### 152
+Land here{01}
+to split{01}
+the board{01}
+in four.
+
+#### 153
+Land here{01}
+to move{01}
+somewhere{01}
+else.
+
+#### 154
+Land here{01}
+to fly to{01}
+another{01}
+player.
+
+#### 155
+Go in to{01}
+come out{01}
+somewhere{01}
+else.
+
+#### 156
+Land here{01}
+to move{01}
+somewhere{01}
+else.
+
+#### 157
+Land here{01}
+for a big{01}
+cut of{01}
+fees for{01}
+one turn.
+
+#### 158
+{0C}{01}
+dominates the {0F} district!
+
+#### 159
+You don't have the assets to build{01}
+a shop on the vacant plot.
+
+#### 160
+Land here{01}
+to put{01}
+the board{01}
+back{01}
+together.
+
+#### 161
+Building this means selling one of{01}
+your shops. Is that OK?
+
+#### 162
+Who will you target?{01}
+(On landing, you only pick up suits.)
+
+#### 163
+Who will you target?{01}
+(On landing, you can enter the bank.)
+
+#### 164
+Who will you target?{01}
+(Nothing happens on landing.)
+
+#### 165
+{0C} doesn't have the assets,{01}
+so the difference can't be 0.

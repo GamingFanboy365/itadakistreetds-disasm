@@ -1,0 +1,53 @@
+# English terms
+
+The English text follows the terms of **Fortune Street**, the North American
+release of the series' Wii game, wherever that game has the same thing.
+Check any other official English name before using it. The shrine and the
+bar have no Fortune Street name: that game's Tax Office and Home work the
+same way, but the Japanese text here talks about a shrine and a bar.
+
+| Japanese | English |
+|---|---|
+| いただきストリート | Fortune Street |
+| ぎんこう | bank |
+| お店 | shop |
+| 空き地 | vacant plot |
+| 改築 | renovate |
+| エリア | district |
+| 独占 | dominate (a district) |
+| 株 / 株屋 | stocks / stockbroker |
+| 増資 | invest (capital); MAX = max capital |
+| 総資産 | net worth |
+| 目標金額 | target (net worth) |
+| お金 | gold (G) |
+| 買い物料 | fees (what a visitor pays at a shop) |
+| 分け前 | commission |
+| 5倍で買う | buy out (for five times the value) |
+| 競売 | auction |
+| お店交換 | trade (shops) |
+| マーク | suit: Spade, Heart, Diamond, Club |
+| レベルアップ | promotion |
+| 賞金 (at the bank) | salary |
+| チャンスカード | venture card |
+| 休日 | closed (shops) |
+| カジノ | arcade |
+| ダイス | die |
+| リリーフ / コンピュータ | COM |
+| ようがんまじん | magmalice |
+| せきしょ | checkpoint |
+| サーカス小屋 | circus |
+| 気球のりば | balloonport |
+| 土地屋 | estate agency |
+| しんでん | shrine |
+| さかば | bar |
+
+Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
+Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,
+Kiryl, Alena, Bianca, Carver, Yangus, Jessica, Angelo, Dragonlord; the
+helpers Healslime, Goodybag and Lakitu.
+
+Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
+Robbin' Hood Ruins, Alefgard; Yoshi's Island, Mario Circuit, Peach's Castle,
+Mario Stadium, Delfino Plaza, Super Mario Bros., Bowser's Castle.
+
+Player names are not translated. Write numbers with "G" after them (100G).
