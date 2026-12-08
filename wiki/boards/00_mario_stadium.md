@@ -10,12 +10,19 @@
 | Map id | 0 |
 | Map data | overlay 4, header at `0x0224f318` |
 | Map select | slot 11 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1, first clear |
 | Districts | 6 |
 | Squares | 38 |
 | Default target | 13000 G |
 | Starting cash | 1500 G |
 | Salary | 250 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–7 |
+
+## Map select text
+
+ThemeParkSysMsg 35, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> スーパーマリオスタジアムに登場するビーチサイドにある球場。マップも　グランドをモチーフにしておりマークを集めたらぎんこうへホームイン。得点ならぬ賞金ゲット！
 
 ## Districts
 

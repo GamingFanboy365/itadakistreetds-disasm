@@ -10,12 +10,19 @@
 | Map id | 4 |
 | Map data | overlay 8, header at `0x0224ed98` |
 | Map select | slot 12 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 2, first clear |
 | Districts | 8 |
 | Squares | 50 |
 | Default target | 20000 G |
 | Starting cash | 2000 G |
 | Salary | 300 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–7 |
+
+## Map select text
+
+ThemeParkSysMsg 38, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> スーパーマリオサンシャインから登場。ゆうめいなリゾート地であたまに木のはえたモンテ族がすんでいる。のんびりしたムードだがドーンと　うちあげる大砲マスで　ちか道だ！
 
 ## Districts
 

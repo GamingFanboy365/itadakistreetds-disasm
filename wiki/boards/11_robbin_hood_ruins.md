@@ -10,12 +10,19 @@
 | Map id | 11 |
 | Map data | overlay 15, header at `0x0224f7f0` |
 | Map select | slot 6 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 7: いっしょに　たんけん！　お宝はっくつツアー](../tours/07_tour.md) stage 2, first clear |
 | Districts | 7 |
 | Squares | 49 |
 | Default target | 16000 G |
 | Starting cash | 1600 G |
 | Salary | 300 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–6 |
+
+## Map select text
+
+ThemeParkSysMsg 32, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> 少年ヤンガスと不思議のダンジョンに登場する　遺跡。大とうぞくカンダタが宝をかくした場所でスイッチで　ちけいがかわる　まさに不思議のダンジョンだ。
 
 ## Districts
 

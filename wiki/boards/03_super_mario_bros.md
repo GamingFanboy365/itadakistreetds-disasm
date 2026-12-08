@@ -10,12 +10,19 @@
 | Map id | 3 |
 | Map data | overlay 7, header at `0x0224ea88` |
 | Map select | slot 13 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 8: ふたたびぼうけんへ！　伝説のヒーローツアー](../tours/08_tour.md) stage 2, first clear |
 | Districts | 9 |
 | Squares | 48 |
 | Default target | 18000 G |
 | Starting cash | 1800 G |
 | Salary | 250 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–7 |
+
+## Map select text
+
+ThemeParkSysMsg 37, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> 初代スーパーマリオブラザーズから登場。ノコノコやクリボーなどおなじみのかおがうろついている。きょだいな「M」がたのマップはシンプルなのでまっこう勝負になるぞ。
 
 ## Districts
 

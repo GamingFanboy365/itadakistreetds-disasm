@@ -10,12 +10,19 @@
 | Map id | 8 |
 | Map data | overlay 12, header at `0x0224ffa8` |
 | Map select | slot 4 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 1, first clear |
 | Districts | 8 |
 | Squares | 59 |
 | Default target | 20000 G |
 | Starting cash | 2000 G |
 | Salary | 250 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–7 |
+
+## Map select text
+
+ThemeParkSysMsg 28, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> ドラゴンクエストⅤに登場する　火山のなかのとてもあつい　洞くつ。止まるたびに　マップが4つに　分かれたりもとに　もどったりする「火山噴火スイッチ」が勝負の　カギをにぎる。
 
 ## Districts
 

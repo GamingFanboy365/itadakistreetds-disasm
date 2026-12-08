@@ -9,12 +9,21 @@
 | Reading in the ROM | ももんじゃ |
 | English name | Platypunk |
 | Series | Dragon Quest |
+| Opened in Free Play by | [Tour 1: トロデーンで　遊んでーんツアー](../tours/01_tour.md) stage 1, first clear |
 | AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkMojya.itms` (312 of 1245 entries non-empty), `/msg/chara/AITalkMojya.ena` |
 
 ## Notes
 
 - The name is stored as もも躊躇: 躊躇 stands in for glyphs 0x273–0x274, which draw んじゃ.
+
+## Avatar parts
+
+Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
+
+- 2: ももんじゃキャップ
+- 54: ももんじゃスーツ
+- 147: ももんじゃのしっぽ
 
 ## Tour mode
 

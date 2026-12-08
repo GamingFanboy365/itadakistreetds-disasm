@@ -9,8 +9,17 @@
 | Reading in the ROM | ヨッシー |
 | English name | Yoshi |
 | Series | Super Mario |
+| Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
 | AI rank byte | 2 = rank B (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkYoshi.itms` (293 of 1245 entries non-empty), `/msg/chara/AITalkYoshi.ena` |
+
+## Avatar parts
+
+Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
+
+- 25: ヨッシーキャップ
+- 77: ヨッシースーツ
+- 170: ヨッシーのタマゴ
 
 ## Tour mode
 

@@ -10,12 +10,19 @@
 | Map id | 1 |
 | Map data | overlay 5, header at `0x0224ee14` |
 | Map select | slot 8 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | no tour stage (`0x021E548C` in overlay 2 has no entry for it) |
 | Districts | 6 |
 | Squares | 34 |
 | Default target | 12000 G |
 | Starting cash | 1200 G |
 | Salary | 300 G + 100 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–6 |
+
+## Map select text
+
+ThemeParkSysMsg 34, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> ヨッシーアイランドに登場する島で　いろんなヨッシーたちがすむ。マリオも赤ちゃんのころ大ぼうけんをした。左と右　どちら回りで進むかが　勝負の分かれ目になるか！？
 
 ## Districts
 

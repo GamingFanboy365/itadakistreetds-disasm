@@ -9,8 +9,16 @@
 | Reading in the ROM | クッパ |
 | English name | Bowser |
 | Series | Super Mario |
+| Opened in Free Play by | [Tour 10: 決戦クッパ城！　いたスト王座決定戦](../tours/10_tour.md) stage 1, first clear |
 | AI rank byte | 1 = rank A (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkKuppa.itms` (451 of 1245 entries non-empty), `/msg/chara/AITalkKuppa.ena` |
+
+## Avatar parts
+
+Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
+
+- 31: クッパキャップ
+- 83: クッパスーツ
 
 ## Tour mode
 

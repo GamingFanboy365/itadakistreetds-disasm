@@ -9,8 +9,17 @@
 | Reading in the ROM | スライム |
 | English name | Slime |
 | Series | Dragon Quest |
+| Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
 | AI rank byte | 4 = rank D (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkSlime.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkSlime.ena` |
+
+## Avatar parts
+
+Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
+
+- 1: スライムマスク
+- 53: スライムスーツ
+- 117: スライムマラカス
 
 ## Tour mode
 

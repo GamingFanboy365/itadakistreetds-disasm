@@ -10,12 +10,19 @@
 | Map id | 2 |
 | Map data | overlay 6, header at `0x0224fb7c` |
 | Map select | slot 14 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 10: 決戦クッパ城！　いたスト王座決定戦](../tours/10_tour.md) stage 1, first clear |
 | Districts | 8 |
 | Squares | 57 |
 | Default target | 20000 G |
 | Starting cash | 1500 G |
 | Salary | 300 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–6 |
+
+## Map select text
+
+ThemeParkSysMsg 36, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> Newスーパーマリオブラザーズに登場するクッパ城。マリオをくるしめた　ふくざつなこうぞうは「いたスト」でも　おなじ。ドアとぶんきのはんだん力が勝負をきめるマップだ。
 
 ## Districts
 

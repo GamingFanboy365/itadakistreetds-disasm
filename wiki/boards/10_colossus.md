@@ -10,12 +10,19 @@
 | Map id | 10 |
 | Map data | overlay 14, header at `0x0224edd4` |
 | Map select | slot 3 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 2, first clear |
 | Districts | 10 |
 | Squares | 60 |
 | Default target | 20000 G |
 | Starting cash | 2000 G |
 | Salary | 300 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–7 |
+
+## Map select text
+
+ThemeParkSysMsg 31, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> DQⅣに登場する天高く　そびえたつ像。中は　まもののすみかになっているが　この像が歩くというウワサも。はなれ小島を利用してマークを集める事が勝利への　ちか道！？
 
 ## Districts
 

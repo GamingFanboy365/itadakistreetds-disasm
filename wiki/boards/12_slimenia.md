@@ -10,12 +10,19 @@
 | Map id | 12 |
 | Map data | overlay 16, header at `0x0224eb0c` |
 | Map select | slot 5 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 5: メロメロ！　美人だらけのいたストツアー](../tours/05_tour.md) stage 2, first clear |
 | Districts | 9 |
 | Squares | 61 |
 | Default target | 20000 G |
 | Starting cash | 2000 G |
 | Salary | 300 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–7 |
+
+## Map select text
+
+ThemeParkSysMsg 33, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> スライムもりもりドラゴンクエストに登場する　まものたちがくらす島。ここでくらすスライムのかたちをしたマップでは　外周のほかまん中の目のところでもマークを集められる。
 
 ## Districts
 

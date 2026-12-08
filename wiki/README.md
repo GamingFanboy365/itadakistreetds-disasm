@@ -14,8 +14,8 @@ labels the game stores are quoted as the ROM has them.
   overlay 19, one page each.
 - [Characters](characters/README.md): the 25 entries of the character
   table (22 opponents, 3 support characters), one page each.
-- [Tour mode](tours/README.md): the ten tours, their boards, targets and
-  opponents, one page each.
+- [Tour mode](tours/README.md): the ten tours, their boards, targets,
+  placing needed, opponents and rewards, one page each.
 - [Chance cards](chance_cards.md): the 100 cards with their text and the
   code that carries them out.
 - [Casino minigames](minigames/README.md): the four games, their prizes,

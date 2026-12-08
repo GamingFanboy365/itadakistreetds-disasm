@@ -10,12 +10,19 @@
 | Map id | 6 |
 | Map data | overlay 10, header at `0x0224ec10` |
 | Map select | slot 10 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 2, first clear |
 | Districts | 8 |
 | Squares | 59 |
 | Default target | 20000 G |
 | Starting cash | 2000 G |
 | Salary | 300 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–6 |
+
+## Map select text
+
+ThemeParkSysMsg 40, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> ピーチ姫がすむキノコ王国のお城。スーパーマリオ64などに登場。ドカンがはりめぐらされ　マスはスイッチでくっついたりはなれたりするトリッキーなマップだ。
 
 ## Districts
 

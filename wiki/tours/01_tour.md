@@ -10,9 +10,23 @@
 
 ## Stages
 
-| Stage | Board | Target | Opponents |
-|---|---|---|---|
-| 1 | [トロデーン城 (Castle Trodain)](../boards/07_castle_trodain.md) | 12000 G | [スライム (Slime)](../characters/10_slime.md), [キノピオ (Toad)](../characters/20_toad.md), [ももんじゃ (Platypunk)](../characters/09_platypunk.md) |
+| Stage | Board | Target | Placing needed | Opponents |
+|---|---|---|---|---|
+| 1 | [トロデーン城 (Castle Trodain)](../boards/07_castle_trodain.md) | 12000 G | ３位以上 | [スライム (Slime)](../characters/10_slime.md), [キノピオ (Toad)](../characters/20_toad.md), [ももんじゃ (Platypunk)](../characters/09_platypunk.md) |
 
 The target replaces the board's default target (`SceneTourMode_Update`
 writes it to board data +0x128).
+
+## Rewards
+
+The first time a stage is cleared, the result screen gives these
+(`Result_UpdateTourJudge` and the functions it calls; the TourMsg text
+is quoted as the ROM has it, with line breaks removed). Clearing it
+again gives only the avatar parts, if any.
+
+Stage 1:
+
+- opponent [ももんじゃ (Platypunk)](../characters/09_platypunk.md): TourMsg 193 「フリープレイで　ももんじゃが選択できるようになりました！」
+- avatar part: TourMsg 215 「スライムマスクを　入手しました！」
+- avatar part: TourMsg 216 「スライムスーツを　入手しました！」
+- TourMsg 255 「ヨッシーの　ワクワクおさんぽツアーがプレイできるようになりました！」

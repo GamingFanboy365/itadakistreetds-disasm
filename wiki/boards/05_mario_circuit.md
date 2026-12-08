@@ -10,12 +10,19 @@
 | Map id | 5 |
 | Map data | overlay 9, header at `0x0224ecac` |
 | Map select | slot 9 of 14 (table `0x0223524A` in overlay 1) |
+| Opened in Free Play by | no tour stage (`0x021E548C` in overlay 2 has no entry for it) |
 | Districts | 7 |
 | Squares | 40 |
 | Default target | 18000 G |
 | Starting cash | 1800 G |
 | Salary | 250 G + 150 G per level above 1 (+ a tenth of shop value) |
 | Dice | 1–6 |
+
+## Map select text
+
+ThemeParkSysMsg 39, shown under the map select screen for this board (`MapSelect_MoveCursor`: ThemeParkSysMsg 27 + `0x0223522E`[slot] in overlay 1), with line breaks removed:
+
+> マリオカートシリーズに登場する　カート用のサーキットコース。わかれみちが多くコースのとりかたが運命を左右するサーキットさながらの勝負をたのしめる。
 
 ## Districts
 
