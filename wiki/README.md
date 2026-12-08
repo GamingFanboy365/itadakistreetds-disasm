@@ -20,8 +20,10 @@ labels the game stores are quoted as the ROM has them.
   code that carries them out.
 - [Casino minigames](minigames/README.md): the four games, their prizes,
   and the results that play as cards.
+- [Stocks](stocks.md): stock prices, what moves them, and shareholder
+  payouts.
 - [Square types](square_types.md): the square-type labels and which boards
   use each type.
 
-More subjects (the stock system, shops, the park) will get their own pages
+More subjects (shops, the park) will get their own pages
 as they are written.
