@@ -1319,6 +1319,35 @@ How the work is done, in general:
   stays and 枚 becomes "card", blue as 枚 was. The cells right of x 119 use
   palette 0, so the box sets `pal=6` (colour 0 is see-through in both).
 
+## The record screens (Other_scene/score)
+
+* One tile set, `score_bg.icg`, draws every page of the records: 26 maps the
+  code copies whole at the widths given in the manifest. Ten carry
+  Japanese: the column buttons (項目 回数 確率 値 順位 名前 勝ち点 だれが
+  だれに だれから ふりこみ額 いただき額 マップ名 価格, and 1位〜4位 破産
+  over the placings), the row labels of the summary (総合順位 勝ち点, 試合数
+  and 1位〜4位回数) and of the records page (最大いただき額 最大ふりこみ額
+  いただき回数 ふりこみ回数 破産回数 破産させ回数 株もうけ額 最大お店価格),
+  and the 回 / 位 drawn after the numbers.
+* English: Item, Times, Rate, Value (値), Rank, Name, Points, Who, To, From,
+  Paid, Collected, Board, Value (価格, the shop value, as お店価格 is on the
+  board), 1st–4th and Bust.
+  Rows: Overall, Points, Games, 1st–4th; Max collected, Max paid out,
+  Collected, Paid out, Bankruptcies, Rivals bust (破産させ回数, the times the
+  player bankrupted someone), Stock gain, Max shop value. The 回 and 位 after
+  the numbers are blanked (the column headers say Times and Rank), and so is
+  the 回 in the count bar of `score_bg_1_3u`, where there is no room for
+  "times" after the number.
+* The table cells use two palettes: label cells palette 6, value cells
+  palette 5, whose colours a and 4 are 6's e and 3 (the two navy bands) but
+  whose e and 3 are other colours. The row labels wipe the old letters and
+  take the ground from the row beside them, so `bglabels.py` now takes that
+  ground only from a cell of the same palette (else a label cell reached
+  into a value cell and drew its a/4, teal and white, where the band is
+  navy). No other set changes with it. Letters are colour 1 shaded 2,
+  which are white and grey-blue in both palettes; the buttons are 4 shaded a
+  on 9, as drawn.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use

@@ -294,11 +294,13 @@ def rebuild(files, tset, only=None):
                                                     for dx in (-1, 0, 1) for dy in (-1, 0, 1))}
             gone = {(xx, yy) for yy in range(by, by + bh) for xx in range(bx, bx + bw)
                     if at(xx, yy) in wipe or (xx, yy) in smooth}
-            ground = {}                                 # fill=-1: the row's colour beside them
+            ground = {}                                 # fill=-1: the row's colour beside them,
+            pal_at = lambda xx, yy: cells[(xx // 8, yy // 8)][1]   # from a cell of the same palette
             for xx, yy in gone:
                 for d in [d for k in range(1, bw) for d in (-k, k)]:
                     c = at(xx + d, yy)
-                    if c >= 0 and (xx + d, yy) not in gone and not (ink['oval'] and c == ink['ovalc']):
+                    if c >= 0 and (xx + d, yy) not in gone and not (ink['oval'] and c == ink['ovalc']) \
+                            and pal_at(xx + d, yy) == pal_at(xx, yy):
                         ground[(xx, yy)] = c; break
             if ink['oval']: ocx, ocy, orx, ory = map(float, ink['oval'].split(','))
             for yy in range(by, by + bh):
