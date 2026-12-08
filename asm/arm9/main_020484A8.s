@@ -298,7 +298,7 @@ data_02048830: @ 0x02048830
 	.word 0x020B7C9C
 	.global data_02048834
 data_02048834: @ 0x02048834
-	.word func_02048118
+	.word MbChildComm_OnParentFound
 	.global data_02048838
 data_02048838: @ 0x02048838
 	.word 0x021B4240
@@ -1335,7 +1335,7 @@ MbChildComm_UpdateFakeScan: @ 0x02049424
 	add r1, r1, #4
 	mov r0, r6
 	mov r2, #1
-	bl func_02048144
+	bl MbChildComm_HandleFoundParent
 	ldr r0, data_02049CDC
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
@@ -1353,7 +1353,7 @@ MbChildComm_UpdateFakeScan: @ 0x02049424
 	add r1, r1, #4
 	mov r0, r6
 	mov r2, #0
-	bl func_02048144
+	bl MbChildComm_HandleFoundParent
 	bl MbChildComm_EndScanOnce
 .L_020495C4:
 	tst r5, #4
@@ -1367,7 +1367,7 @@ MbChildComm_UpdateFakeScan: @ 0x02049424
 	ldr r1, data_02049D00
 	mov r2, #0x1e4
 	mov r3, #0x78
-	bl func_0201DC28
+	bl MB_FakeReadParentBssDesc
 	ldr r0, data_02049D00
 	str r0, [r6, #0x480]
 	bl Wireless_Nop
@@ -6389,7 +6389,7 @@ Wireless_OnScan: @ 0x0204D550
 	cmp r0, #0
 	beq .L_0204D618
 	ldr r0, data_0204D708
-	bl func_02020750
+	bl CHT_IsPictochatParent
 	cmp r0, #0
 	beq .L_0204D618
 	ldr r0, data_0204D704

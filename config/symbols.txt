@@ -9024,6 +9024,8 @@ arm9 0201D8B0 MBi_SetTask   # [B] mb_task.c, callee of named MBi_CommParentSendB
 arm9 0201DA6C MBi_IsTaskAvailable   # [B] mb_task.c, order gap between MBi_InitTaskThread and MBi_InitTaskInfo vs NitroSDK mb.s (masked sim 1.00, 0/0 calls agree)
 arm9 0201DA88 MBi_InitTaskThread   # [B] mb_task.c, order-aligned to source file function list (call-set score 6.1; calls OS_WakeupThreadDirect,MBi_InitTaskInfo,OS_CreateThread)
 arm9 0201DB10 MBi_TaskThread   # [B] mb_task.c, order-aligned to source file function list (call-set score 8.4; calls OS_GetThreadPriority,OS_SetThreadPriority,OS_SleepThread,OS_ExitThread)
+arm9 0201DC28 MB_FakeReadParentBssDesc   # [B] SDK reference (mb_fake_child.h): (index, pBssDesc, parent_max_size, child_max_size, ks_flag, cs_flag), TRUE when index is valid; MbFake_CopyParentBssDesc, then +0x3C = 0x10, +0x4C/+0x4E sizes, +0x4B = 1 | 4 (ks) | 8 (cs); caller MbChildComm_UpdateFakeScan
+arm9 0201DC98 MbFake_CopyParentBssDesc   # (index < 0x10, out): with IRQs off, MB_GetGameInfoRecvList(index) entry +0x4C0 (0xC0 bytes) -> out; 0 when index >= 0x10 or no entry
 arm9 0201DD04 MBi_CommChildSendData   # [B] mb_child.c, calls MBi_SendRequestDataPiece,MBi_MakeChildSendBuffer,MBi_MPSendToParent; precedes MBi_CommChildRecvData
 arm9 0201DED0 MBi_CommChildRecvData   # [B] mb_child.c, calls MBi_SetRecvBufferFromParent; between MBi_CommChildSendData and MBi_CommChildCallback
 arm9 0201E0A0 MBi_CommChildCallback   # [B] mb_child.c, calls MBi_ChildStartMP,MBi_CommChildSendData,MBi_CommChildRecvData
@@ -9056,6 +9058,7 @@ arm9 0201FBF0 MBi_SetParentPieceBuffer   # [B] mb_block.c, mb_block.c order afte
 arm9 0201FC10 MBi_SetChildMPMaxSize   # [B] mb_block.c, mb_block.c order, first function of file; calls _s32_div_f; called by MBi_WMStartConnect
 arm9 0201FC4C CTRDGi_InitCommon   # [B] ctrdg.c, callee of named CTRDG_Init call #9, same call slot as the reference
 arm9 020207FC STD_CopyLString   # [B] std_string.c, callee of named SOC_GetHostByName call #2, same call slot as the reference
+arm9 02020750 CHT_IsPictochatParent      # [B] SDK reference: BOOL (const WMBssDesc*); NULL or gameInfoLength (+0x3C) 0 -> FALSE; ggid (+0x44) 0, user game info (+0x50) halfword 0 0x2348 or 0xBD8A and halfword 3 == 4 -> TRUE; Wireless_OnScan calls it after DC_InvalidateRange and prints "pictochat parent find\n"
 arm9 0203336C NitroStartUp   # [B] crt0.c, callee of named _start call #7, same call slot as the reference
 # --- NitroSystem
 arm9 0205C5F8 NNS_FndDestroyExpHeap   # [B] expheap.c, order gap between NNS_FndCreateExpHeapEx and NNS_FndAllocFromExpHeapEx vs NitroSystem fnd_expheap.s (masked sim 1.00, 0/0 calls agree)
@@ -10403,7 +10406,9 @@ arm9 0205B5D8 Comm_DefaultCanSend   # returns 1; slot 0x30 of the comm interface
 arm9 0205B5E0 Comm_ClearCallbacks   # slot 0x68 of 0x020BF618: vt+0x5C(0), vt+0x60(0), vt+0x64(0) (connect/disconnect/error callbacks), +8 = vt+0x54() (AID bitmap)
 arm9 020484A8 MbChildComm_OnMbCState   # callback passed to MB_FakeSetCStateCallback: state -> 0x021A8240+0x20; BOOT_READY(11) +0x18 |= 0x40, FAKE_END(20) |= 0x20; CONNECT_FAILED/DISCONNECTED_BY_PARENT/REQ_REFUSED/MEMBER_FULL/ERROR set +8 = 1 and MbChildComm_EndFakeChildOnce
 arm9 02048548 MbChildComm_OnFakeScan   # callback passed to MB_FakeStartScanParent with ggid 0x352; MB_FAKESCAN states 0-3; copies 0x4C0 + 0xC0 bytes to 0x021A8404 / 0x021A88C4
-arm9 020486F4 MbChildComm_StartScan   # 0x021A8240+0x1C set: Wireless_StartScan(func_02048118, broadcast MAC, 0); else the MB fake-child scan setup with MBUserInfo 0x021B4240+0xF60
+arm9 020486F4 MbChildComm_StartScan   # 0x021A8240+0x1C set: Wireless_StartScan(MbChildComm_OnParentFound, broadcast MAC, 0); else the MB fake-child scan setup with MBUserInfo 0x021B4240+0xF60
+arm9 02048118 MbChildComm_OnParentFound  # Wireless_StartScan callback set by MbChildComm_StartScan: 0x021A8240+0x18 |= 8, copies the 0xC0-byte WMBssDesc to 0x021A8340
+arm9 02048144 MbChildComm_HandleFoundParent # (comm, entry, store): only when entry +0x4C8 (bssid of the WMBssDesc at +0x4C4) equals the 6 bytes at 0x021B51B8; store -> first free of the 32 x 0x18 slots at comm +0x180 (from 1): +0 = 2, +0xC/+0xE from entry +0/+2, 0x4C0 bytes from +4 to slot +0x10 buffer, 0xC0 from +0x4C4 to slot +0x14 buffer; then 0x021A8240+0x1C = 1, state +4 0x11 -> 0x12, else 8; MbChildComm_UpdateFakeScan
 arm9 02048854 MbChildComm_Update   # vtable 0x020BBFEC slot 0xC: on error Comm_DisconnectErrorScreen(0,0,0,0), then WlComm_UpdateBase (base update)
 arm9 02048894 MbChildComm_Shutdown   # vtable 0x020BBFEC slot 0x14 (called before delete by WlComm_Create); empty
 arm9 02048898 MbChildComm_UpdateState   # vtable 0x020BBFEC slot 0x7C (called by WlComm_UpdateBase): state 0x021A8240+4, IDLE_* state name table 0x020B7C9C
@@ -10412,7 +10417,7 @@ arm9 0204939C MbChildComm_ConnectToParent   # Wireless_ChildConnect(5, this+0x48
 arm9 020493B4 MbChildComm_Vt74   # vtable 0x020BBFEC slot 0x74
 arm9 020493F8 MbChildComm_Vt70   # vtable 0x020BBFEC slot 0x70
 arm9 02049414 MbChildComm_HasError   # returns this+8 (set by MbChildComm_OnMbCState on failure states)
-arm9 02049424 MbChildComm_UpdateFakeScan   # only caller MbChildComm_UpdateState; func_0201DC28 result stored at this+0x480
+arm9 02049424 MbChildComm_UpdateFakeScan   # only caller MbChildComm_UpdateState; MB_FakeReadParentBssDesc result stored at this+0x480
 arm9 02049D08 MbChildComm_EndScanOnce   # guard flag +0, then MB_FakeEndScan
 arm9 02049D34 MbChildComm_EndFakeChildOnce   # guard flag +0x10, then MB_FakeEnd
 arm9 02049D60 MbParentComm_Construct   # WlComm_Construct (wireless base ctor), vtable 0x020BC1AC; caller WlComm_Create (mode 0, 0x188 bytes)
@@ -10872,7 +10877,7 @@ arm9 02017C28 WbtFindBlock   # old WBT, descriptive: (id) -> block list entry wi
 arm9 02017C5C WBT_SetOwnAid   # [B] wbt_api.c: stores the aid at 0x020B9C78; WBT_InitParent passes 0, InitChild/End -1, the WFS child connect (WirelessFs_OnMpStarted) the aid from WM_ReadStatus before WBT_RequestSync
 arm9 02017C6C WBT_GetOwnAid   # [B] wbt_api.c: returns 0x020B9C78 (read by the WBT packet code to tell parent from child)
 arm9 0201916C MB_ReadMultiBootParentBssDesc   # [B] mb_child.c: copies 0x3C bytes from 0x027FFC40+2 when boot type == 2 (MB_GetMultiBootParentBssDesc inline), gameInfoLength 0x10, magic 1, ggid from ssid, parent/child max size, attribute KS/CS/ENTRY; placed between mb_parent.c and mb_fileinfo.c in this version
-arm9 0201A0A4 MB_GetGameInfoRecvList   # [B] mb_gameinfo.c (reverse source order): usefulGameInfoFlag (mbrsp+2) bit test, &list[index] (0x590 each at +0x10) else NULL; callers MB_FakeEntryToParent, func_0201DC98
+arm9 0201A0A4 MB_GetGameInfoRecvList   # [B] mb_gameinfo.c (reverse source order): usefulGameInfoFlag (mbrsp+2) bit test, &list[index] (0x590 each at +0x10) else NULL; callers MB_FakeEntryToParent, MbFake_CopyParentBssDesc
 arm9 0201A0D4 MB_DeleteRecvGameInfoWithoutBssdesc   # [B] mb_gameinfo.c: clears useful/valid bits, flag fields and MIi_CpuClear16 of the gameInfo; callers MBi_CheckTGID, MBi_CheckSeqNoFixed
 arm9 0201A168 MB_DeleteRecvGameInfo   # [B] mb_gameinfo.c: clears useful/valid bits and MIi_CpuClear16 of the whole list entry; caller MB_CountGameInfoLifetime
 arm9 0201A1C0 MBi_UnlockScanTarget   # [B] mb_gameinfo.c: nowScanTargetFlag != 0 -> sUnlockFunc (0x020D224C), scanCountUnit/flag/count reset

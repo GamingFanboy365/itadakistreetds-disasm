@@ -6920,13 +6920,13 @@ MBi_TaskThread: @ 0x0201DB10
 	pop {r4, r5, r6, r7, r8, sb, lr}
 	bx lr
 
-	arm_func_start func_0201DC28
-func_0201DC28: @ 0x0201DC28
+	arm_func_start MB_FakeReadParentBssDesc
+MB_FakeReadParentBssDesc: @ 0x0201DC28
 	push {r4, r5, r6, lr}
 	mov r4, r1
 	mov r6, r2
 	mov r5, r3
-	bl func_0201DC98
+	bl MbFake_CopyParentBssDesc
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, r5, r6, lr}
@@ -6951,8 +6951,8 @@ func_0201DC28: @ 0x0201DC28
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_0201DC98
-func_0201DC98: @ 0x0201DC98
+	arm_func_start MbFake_CopyParentBssDesc
+MbFake_CopyParentBssDesc: @ 0x0201DC98
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	cmp r6, #0x10

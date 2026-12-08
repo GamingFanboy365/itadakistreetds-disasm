@@ -10088,8 +10088,8 @@ data_02048110: @ 0x02048110
 data_02048114: @ 0x02048114
 	.word 0x021A8240
 
-	arm_func_start func_02048118
-func_02048118: @ 0x02048118
+	arm_func_start MbChildComm_OnParentFound
+MbChildComm_OnParentFound: @ 0x02048118
 	push {r3, lr}
 	ldr r3, data_0204813C
 	ldr r1, data_02048140
@@ -10106,8 +10106,8 @@ data_0204813C: @ 0x0204813C
 data_02048140: @ 0x02048140
 	.word 0x021A8340
 
-	arm_func_start func_02048144
-func_02048144: @ 0x02048144
+	arm_func_start MbChildComm_HandleFoundParent
+MbChildComm_HandleFoundParent: @ 0x02048144
 	push {r4, r5, r6, lr}
 	ldr r0, data_02048260
 	mov r6, r1

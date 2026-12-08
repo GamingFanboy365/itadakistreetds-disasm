@@ -449,8 +449,8 @@ MATH_Checksum16Update: @ 0x02020684
 	strh r1, [r0]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02020750
-func_02020750: @ 0x02020750
+	arm_func_start CHT_IsPictochatParent
+CHT_IsPictochatParent: @ 0x02020750
 	push {r4, lr}
 	sub sp, sp, #8
 	movs r4, r0
