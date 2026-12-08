@@ -1,0 +1,1462 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I see it! Yes, I see it!{01}
+This castle as it once was,{01}
+wrapped in cursed thorns!
+
+#### 1
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah! Is this the{01}
+hot spring humans speak of?{01}
+Tepid! Far too tepid!!
+
+#### 2
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmm, hmm. Today as ever,{01}
+my Alefgard is brimming{01}
+with evil!
+
+#### 4
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}A fine ride! And the air{01}
+aboard is not bad at all!{01}
+I like it! I like this ship!
+
+#### 5
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr... How can this be?!{01}
+That mere humans could build{01}
+so mighty a golem...!
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The great thief Robbin'{01}
+Hood? Hmph. A petty pilferer!{01}
+I stole a whole kingdom!
+
+#### 7
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}A land of only slimes?!{01}
+Impudent! I shall make it{01}
+"Dragonia" instead!
+
+#### 9
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh, an island for dragons!{01}
+Splendid! I shall summon{01}
+my minions here at once!
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}What? A place to play ball?{01}
+Wah ha ha! Too bad! I hold{01}
+the Sphere of Light!
+
+#### 11
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrrr...! This castle has{01}
+the same smell as mine!{01}
+Evil fills every corner!
+
+#### 12
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What is this strange land?{01}
+Why do lumps of stone float{01}
+in midair?! I won't have it!
+
+#### 13
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bah! Accursed sun!{01}
+I shall blot out thy light{01}
+and wrap all in darkness!
+
+#### 14
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Wh-what are those iron lumps{01}
+racing about so fast?!{01}
+...I want them as minions!
+
+#### 15
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What a castle, in such{01}
+tasteless colors! I shall{01}
+repaint it as foul as mine!
+
+#### 16
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Behold the Dragonlord's{01}
+brilliant play, and burn{01}
+it into your memory!
+
+#### 17
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Rejoice! You are{01}
+witnessing a moment{01}
+of legend!
+
+#### 18
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bah! I cannot bear to watch!{01}
+This is how the wise move!!
+
+#### 19
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wah ha ha hah!{01}
+...Hm? My turn, is it?
+
+#### 20
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Count it the pride of your{01}
+lives to battle with me!{01}
+Wah ha ha ha hah!!
+
+#### 21
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Come, hand me the die!{01}
+Make haste! I am waiting!!
+
+#### 22
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh heh...{01}
+Taste terror to your{01}
+heart's content!
+
+#### 23
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmph. Lowly creatures, all.{01}
+This is what I do to you!
+
+#### 24
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You who idle away your{01}
+worthless lives, I shall{01}
+open your eyes in shock!
+
+#### 25
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Slow! Far too slow!!{01}
+Let me roll the die{01}
+for you all as well!
+
+#### 26
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Barely any shops left to buy!{01}
+Greedy, hideous wretches!!
+
+#### 27
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}All those shops, sold out{01}
+already. How fleeting are{01}
+the things of this world.
+
+#### 28
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Roar, O die!{01}
+Thunder as I will it!!
+
+#### 29
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}With this one roll,{01}
+you are all finished!
+
+#### 30
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}In the Dragonlord's hands,{01}
+even the die obeys{01}
+my every whim!
+
+#### 31
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha ha hah!{01}
+Time I got serious!
+
+#### 32
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Heh heh heh... My plan{01}
+to make you drop your{01}
+guard is going well!
+
+#### 33
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I will not end in a place{01}
+like this! Just you wait,{01}
+all of you!!
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrr... Curse you!{01}
+Lowly wretches who know{01}
+not your place!
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}At last, you have angered{01}
+me! Now learn firsthand{01}
+to fear the Dragonlord!!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+Now, bow before me! Bow!{01}
+Bow down, I say!!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+Now I shall dye this map{01}
+in darkness!!
+
+#### 38
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Who are you to get{01}
+ahead of me?!{01}
+Out of my way!!
+
+#### 39
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}None but the Dragonlord{01}
+is fit for the top spot!{01}
+Stand back, all of you!!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh... Burn into{01}
+your eyes the Dragonlord's{01}
+glorious promotion!
+
+#### 41
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My promotion will be so{01}
+splendid, it will knock{01}
+you off your feet.
+
+#### 42
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmph. I already have{01}
+all the suits.{01}
+No need to hurry.
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}For the Dragonlord,{01}
+gathering these paltry{01}
+suits takes 3 minutes!
+
+#### 44
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Behold! My second suit!{01}
+Two means I am halfway there!
+
+#### 45
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Next to the vastness of{01}
+my ambition, how easy this{01}
+suit gathering is.
+
+#### 46
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I shall press that Switch{01}
+and cast you into the{01}
+depths of misery!
+
+#### 47
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hands off the shops left!{01}
+They are all mine,{01}
+and that is final!
+
+#### 48
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What a greedy lot!{01}
+There are no shops{01}
+left to buy!!
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Each time I am promoted,{01}
+the world nears darkness!{01}
+Look forward to it!!
+
+#### 50
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What is that absurdly{01}
+pricey shop?! Bah!{01}
+I shall crush it underfoot!!
+
+#### 51
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}This must be some mistake!{01}
+I demand we start over!
+
+#### 52
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Who decided that evil{01}
+must perish?! I shall{01}
+resist to the very end!
+
+#### 53
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}If it comes to this,{01}
+I shall drag you all{01}
+down with me!!
+
+#### 54
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Even closed, the Dragonlord's{01}
+shop is worth paying for!{01}
+Leave your gold, I say!!
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Fools, to let my day off{01}
+slip by! Wah ha ha!!
+
+#### 56
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Stocks are vital to my{01}
+victory! I shall go buy{01}
+some at once!!
+
+#### 57
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I want stocks, yet I cannot{01}
+buy them here? How utterly{01}
+inconvenient!
+
+#### 58
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Invest! I shall build up{01}
+my minion shops{01}
+with all my might!!
+
+#### 59
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now is the time to invest!{01}
+I shall make my shops{01}
+as big as I please!
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}If I want a shop, I shall{01}
+buy it out! A tactic worthy{01}
+of the Dragonlord!
+
+#### 61
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmph. The misfortune of{01}
+others is my delight!
+
+#### 62
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}So thrilled at such meager{01}
+profits? Lowly creatures,{01}
+after all!
+
+#### 63
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Heh heh heh...!{01}
+The Dragonlord's true{01}
+terror begins here!!
+
+#### 64
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thinking you have beaten me{01}
+already is what makes you{01}
+lowly. I shall show you!
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Give up now, while you{01}
+still can! My victory{01}
+is unshakable!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha ha!{01}
+I shall widen my lead{01}
+even more!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+This world, too, is now{01}
+as good as mine!!
+
+#### 69
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Accursed heir of Erdrick!{01}
+I shall strike thee down{01}
+ere thou reach the bank!!
+
+#### 77
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Thou and thy dopey face!{01}
+If thou wouldst outfox me,{01}
+I have plans of my own!!
+
+#### 78
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bah!{01}
+Slime, my servant!{01}
+Know thy place!!
+
+#### 90
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah! A prophecy!{01}
+My next roll of the die{01}
+shall be a "1"!
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}With my curse, I shall{01}
+drive the stock price down{01}
+as I please!
+
+#### 92
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I shall sell thee my shop!{01}
+Weep with joy at thy{01}
+good fortune!!
+
+#### 94
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heir of Erdrick! I shall{01}
+sell thee my shop. In return,{01}
+swear fealty to me!!
+
+#### 102
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Now, I sell thee my shop!{01}
+Refuse, and... thou knowest{01}
+what will happen, yes?!
+
+#### 103
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}The Dragonlord deigns to{01}
+sell a shop to the likes of{01}
+thee! I forbid refusal!!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Very well! Thy shop, too,{01}
+shall join my minions!!
+
+#### 118
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Come back when thou hast{01}
+a shop more fitting{01}
+for the Dragonlord!
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Do not mock the Dragonlord!{01}
+I want no charity{01}
+from thee!!
+
+#### 120
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Bah! I cannot leave it{01}
+to the likes of thee!{01}
+Hand that shop to me!!
+
+#### 122
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heir of Erdrick, I have not{01}
+forgotten my grudge, but for{01}
+now, I shall buy thy shop.
+
+#### 130
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I merely left that shop{01}
+in thy keeping! I will pay,{01}
+so hand it over, quickly!!
+
+#### 131
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Offer thy shop to me!{01}
+In return, I shall{01}
+grant thee gold!
+
+#### 145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Very well!{01}
+I shall sell thee my shop!{01}
+Weep tears of joy!!
+
+#### 146
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thou wouldst have my shop{01}
+for so little gold?{01}
+Laughable!
+
+#### 147
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Didst thou think gold alone{01}
+could buy my shop?{01}
+Come back another time!
+
+#### 148
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Foolish one! I grant thee{01}
+the honor of trading shops{01}
+with the Dragonlord!
+
+#### 150
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heir of Erdrick! For thee{01}
+to trade shops with me{01}
+is a destiny beyond time!
+
+#### 158
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Platypunk, my servant!{01}
+I give thee this shop, so{01}
+hand that one to me!!
+
+#### 159
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Rejoice, Slime, my servant!{01}
+The Dragonlord himself shall{01}
+trade shops with thee!!
+
+#### 171
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{44}! Weep for joy!{01}
+Thou mayest trade shops{01}
+with the Dragonlord!
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thou hast swayed the{01}
+Dragonlord! A fine dealer!{01}
+I accept thy offer!!
+
+#### 174
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thou knowest not the way{01}
+of things! I would never{01}
+trade shops with thee!
+
+#### 175
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Here is your chance to own{01}
+the Dragonlord's shop!{01}
+Squabble for it, wretches!!
+
+#### 176
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr... It cannot be helped!{01}
+I shall sell you my shop!{01}
+Scramble for it, wretches!!
+
+#### 177
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I shall make this a{01}
+checkpoint and leave you{01}
+all without a coin!
+
+#### 178
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh. My circus{01}
+shall ensnare you, and I{01}
+shall catch you all at once!
+
+#### 179
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I shall make this a{01}
+balloonport and leave{01}
+you all far behind!
+
+#### 180
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}From now on, this land{01}
+is a shrine! Worship me{01}
+all you like!!
+
+#### 181
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I, the Dragonlord, shall{01}
+serve you a cup of curses{01}
+myself!
+
+#### 182
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tremble, you fools! With{01}
+this estate agency, I shall{01}
+add even more shops!!
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I have awaited this moment!{01}
+I shall raise a Wood Shop{01}
+and bring you more pain!
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Small! Too small!{01}
+Is there no shop fit{01}
+for the Dragonlord?!
+
+#### 185
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmph. A shop of this sort{01}
+suits the likes of you.
+
+#### 187
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}For an heir of Erdrick,{01}
+what a puny shop!
+
+#### 195
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What an insolent servant,{01}
+to try to take gold{01}
+from me!
+
+#### 196
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}A lowly monster like thee,{01}
+squeezing gold out of me?{01}
+Thou hast some nerve!
+
+#### 208
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Wah ha ha! {44}!{01}
+Puny shops suit{01}
+puny humans well!
+
+#### 210
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wh-what a fine shop.{01}
+I may even praise it.{01}
+Wah ha ha hah...!
+
+#### 211
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Ugh...! To corner me with{01}
+a sh-shop like this...{01}
+Foolish, truly foolish...!
+
+#### 213
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I see it! I see it!!{01}
+The phantom of Erdrick{01}
+lurks in thy shadow!!
+
+#### 221
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Bah! Why is a shop as{01}
+dopey-faced as thee{01}
+so expensive?!
+
+#### 222
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thou...!{01}
+I shall not forget this...!!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thou hast made me thine{01}
+enemy! I swear I shall{01}
+make thee regret it!
+
+#### 236
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Such treatment, to the{01}
+Dragonlord! I shall repay{01}
+this grudge twice over!!
+
+#### 237
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Urgh...! Then I shall lay{01}
+a curse on this shop{01}
+that will never fade!!
+
+#### 239
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Grrrr...! Heir of Erdrick!{01}
+I shall not be destroyed{01}
+by the likes of thee!!
+
+#### 247
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}N-nonsense! That a dopey{01}
+monster like thee would{01}
+defy me this far...!!
+
+#### 248
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Bah!{01}
+Thou shalt work for me{01}
+unpaid for 100 years!!
+
+#### 260
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Perish! Perish! Let {44}{01}
+and this shop perish, all!!
+
+#### 262
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha!{01}
+Even the shop trembles{01}
+and has shut its doors!!
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmph. Half price is not{01}
+a bad feeling. Make it{01}
+half price forever!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha! Go and tell{01}
+everyone thou hast{01}
+hosted the Dragonlord!!
+
+#### 265
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thou wouldst rip off{01}
+the Dragonlord?!{01}
+Insolent whelp!!
+
+#### 266
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What is this? A shabby{01}
+shop like this, for 100G?!
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha! For this shop,{01}
+even 100G is too much!!
+
+#### 268
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr...!!{01}
+Thy reign will not last long!
+
+#### 269
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thou! Content to sit in{01}
+last place? Hast thou{01}
+no ambition?!
+
+#### 270
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmph. Wasted effort.{01}
+My victory cannot{01}
+be shaken!
+
+#### 271
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Once I hold stocks,{01}
+I shall invest to my{01}
+heart's content. Just wait!
+
+#### 272
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoever takes this shop{01}
+shall be cursed down to{01}
+the last of their line!
+
+#### 273
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmph. Not investing is{01}
+also part of my strategy.
+
+#### 274
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, hmm. This shop is{01}
+growing into one worthy{01}
+of the Dragonlord.
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha hah! Stocks!{01}
+Work harder for me!!
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just like that! Soon they{01}
+shall bring me even{01}
+greater profits!
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This shop shall devour{01}
+all your fortunes!{01}
+Prepare yourselves!!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha ha! One look at{01}
+this shop, and even a hero{01}
+would run for his life!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All is ready! Now I return{01}
+to the bank and conquer{01}
+this map as well!!
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}From this tiny shop, the{01}
+great legend of the{01}
+Dragonlord shall begin!
+
+#### 281
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}One shop alone cannot{01}
+satisfy me! Attack, attack,{01}
+and attack again!!
+
+#### 282
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}The Dragonlord's great shop{01}
+has now given its first cry{01}
+in this land!!
+
+#### 283
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Multiply! Prosper!{01}
+I shall fill this whole{01}
+district with my shops!!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Look forward to it!{01}
+Soon this district shall{01}
+rob you of all hope!!
+
+#### 285
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, hmm. This shop seems{01}
+glad to have become{01}
+my minion!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Soon! Soon this{01}
+district shall be{01}
+mine!!
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}When this district is mine,{01}
+you shall taste{01}
+true terror!
+
+#### 288
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh heh...! That makes{01}
+three! The other shops shall{01}
+soon bow before me too!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}This district is mine!{01}
+Darkness shall slowly{01}
+eat away at your purses!
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I cannot let the likes of{01}
+thee have this district!{01}
+I shall stand in thy way!!
+
+#### 291
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr...! Whoever buys this{01}
+shop shall, without fail,{01}
+suffer my curse!!
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha ha! Against my{01}
+vast ambition, five times{01}
+the price is nothing!!
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+Thou hast too many shops!{01}
+I shall take one!!
+
+#### 294
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah! Bitter?{01}
+That look on thy face{01}
+is my delight!!
+
+#### 295
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My checkpoint!{01}
+Wring the gold out{01}
+of those fools!!
+
+#### 296
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}In this sideshow,{01}
+my monster minions shall{01}
+greet you all!
+
+#### 297
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I shall watch you squabble{01}
+like wretches from high{01}
+in the sky!
+
+#### 298
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Fools! Come often to this{01}
+shrine and offer your{01}
+prayers to me!!
+
+#### 299
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Eat, drink and be merry!{01}
+Ruin is all that awaits{01}
+you at the bottom!!
+
+#### 300
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}An estate agency is born{01}
+here, to expand{01}
+my domain!
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The Dragonlord does nothing{01}
+by halves. I shall build the{01}
+priciest: a Wood Shop!
+
+#### 302
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Heh heh heh... Lucky thee,{01}
+vacant plot! I shall spare{01}
+thee this time!!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Gwoooh! Power surges{01}
+through me! The time for{01}
+promotion is at hand!
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh heh heh heh...{01}
+I shall gather my strength,{01}
+then crush you all at once!
+
+#### 305
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr...! While I rest, I{01}
+shall devise a plot to{01}
+destroy you all!
+
+#### 306
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I shall make even this bank{01}
+mine! ...Hmm?!{01}
+I cannot buy it?!
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now is the time!{01}
+Land on pricey shops{01}
+as much as you like!!
+
+#### 308
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Gold without lifting a{01}
+finger. A square worthy{01}
+of the Dragonlord.
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Welcome, fools!{01}
+Wah ha ha hah!!
+
+#### 310
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hmm, hmm. Magmalice.{01}
+At ease, at ease.
+
+#### 311
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha ha!{01}
+This district is mine too!!
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Whichever way I go,{01}
+you shall taste terror.
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha hah! The{01}
+Dragonlord comes and goes{01}
+like a phantom! Tremble!!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}For one such as I,{01}
+even promotion comes at will!{01}
+You are not in my league!!
+
+#### 315
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I refuse!{01}
+A sudden day off?{01}
+I will not accept it!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Even fate is on my side!{01}
+Victory is as good{01}
+as mine!
+
+#### 317
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This card, too, shall be{01}
+a cornerstone of my{01}
+world conquest!
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha ha!{01}
+I shall take everything{01}
+from you all!!
+
+#### 319
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Such paltry gold would{01}
+not even feed my ambition.
+
+#### 320
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Wah ha ha ha! Goodybag,{01}
+my minion! Go nowhere{01}
+but my shops!
+
+#### 321
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wah ha ha ha! Healslime,{01}
+my servant! Offer me the{01}
+suits thou holdest!
+
+#### 322
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha ha! My agent...{01}
+Who art thou? No matter!{01}
+Go, spread despair!
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha ha!{01}
+Thy guard was down!{01}
+Thy shop is already mine!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My loyal shops!{01}
+Grow bigger still and{01}
+swallow those wretches!!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Hmph...! This does{01}
+nothing at all to{01}
+my minion shops!!
+
+#### 326
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Why must I lose my gold{01}
+in a place like this?!
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wah ha ha ha!{01}
+My web of evil now{01}
+spans every district!!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}For the Dragonlord, taking{01}
+a shop without even going{01}
+there is child's play!
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now, foolish one!{01}
+Live up to the Dragonlord's{01}
+expectations!!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+This district was destined{01}
+to be mine from the start!!
+
+#### 331
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}This district is my castle!{01}
+None but I may buy{01}
+a shop here! Never!!
+
+#### 332
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I cannot rely on stocks{01}
+forever! This is what{01}
+I do with them!!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Y-you wretches!!{01}
+I shall not forget this{01}
+disgrace for all eternity!!
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Aaagh! I see nothing! I hear{01}
+nothing! Can it be that{01}
+I am finished here?!
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I, the Dragonlord, King of{01}
+Kings, shall be thine{01}
+opponent!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Foolish human {0D}!{01}
+Come at me with{01}
+all thy might!!
+
+#### 339
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Now thou knowest firsthand{01}
+the Dragonlord's terror!{01}
+Now, kneel before me!!
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! Enjoy thy{01}
+triumph while it lasts!
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}! The likes{01}
+of thee, aiming for the top?{01}
+A hundred years too soon!
+
+#### 345
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}If thou wilt be my servant,{01}
+I shall give thee half{01}
+my fortune! Wah ha ha!!
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I shall never accept thy{01}
+victory! Wait right there{01}
+until I catch up!!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+I shall spare thy life!{01}
+Be grateful!!
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha ha!{01}
+{0D} is nothing{01}
+but a blundering fool!!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Now, worship me!{01}
+I shall take everything{01}
+thou hast!!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha! It is over!{01}
+{0D}! Bow before me!!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr...! {0D}!{01}
+A sneak attack?{01}
+Cowardly!!
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grrrr...!{01}
+The other half thou{01}
+shalt pay with thy life!!
+
+#### 361
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}All invited to my shop{01}
+are fated to serve me!{01}
+Now obey me, {0D}!!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}How pitiful, {0D}!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Caught thee, {0D}!{01}
+That shop costs more{01}
+than usual!!
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr...{01}
+So that was thy aim!{01}
+{0D}! Never again!!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Too bad, {0D}!{01}
+The likes of thee, win?{01}
+10,000 years too soon!!
+
+#### 371
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thinkest thou that would{01}
+daunt me? Fool, fool,{01}
+foolish {0D}!!
+
+#### 373
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}! First, I shall{01}
+praise thee! But it is{01}
+shallow cunning, after all!
+
+#### 375
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Bah! When didst thou build{01}
+such a shop?! Get not{01}
+so cocky, {0D}!!
+
+#### 377
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, so big a shop{01}
+suits not the likes of thee!{01}
+100G for it. Hand it over!
+
+#### 379
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wait, wait, wait!{01}
+I, the Dragonlord, forbid{01}
+the likes of thee to win!!
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}So overjoyed at so little?{01}
+How sweet of thee,{01}
+{0D}!
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Thou art after a district,{01}
+art thou?! Hmph. It will{01}
+not go so smoothly.
+
+#### 385
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Very well, {0D}!{01}
+Show the Dragonlord what{01}
+thou canst do there!!
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Curse thee, {0D}!{01}
+Blocking my domination?{01}
+What insolence!!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! Forget not that{01}
+with that shop, thou hast{01}
+also bought my wrath!
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Thou fearest my checkpoint{01}
+so much? Feeble indeed,{01}
+{0D}!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That sideshow?{01}
+I give it to thee.{01}
+It is worth nothing to me!
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grr...! I have no use{01}
+for such a sluggish ride!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Blasphemous {0D}!{01}
+Be cursed!!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I am sick of that bar's menu!{01}
+Take it, then!!
+
+#### 401
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I was never told! Never{01}
+told that thou wouldst take{01}
+my estate agency!!
+
+#### 403
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Even my Wood Shop?!{01}
+{0D}, thou art{01}
+the evilest of the evil!!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Very well, {0D}!{01}
+Thou shalt be the first{01}
+to fall!!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrrr...! I shall not{01}
+forget this grudge!{01}
+Never shall I forget it!!
+
+#### 409
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Counting on such paltry{01}
+tolls, {0D}? How{01}
+small-minded thou art!
+
+#### 411
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What dost thou plot with{01}
+such a sideshow?{01}
+Show me, {0D}!
+
+#### 413
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}! To look down{01}
+on the Dragonlord from{01}
+the sky! How insolent!!
+
+#### 415
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}! Pray to{01}
+the gods all thou wilt! None{01}
+escape the Dragonlord!!
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh...! Thou wouldst{01}
+get me roaring drunk?{01}
+Not so easily, {0D}!
+
+#### 419
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Thou wouldst buy still{01}
+more shops? How greedy{01}
+thou art, {0D}!
+
+#### 421
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A mere Wood Shop on a{01}
+fine vacant plot? Truly{01}
+foolish, {0D}!
+
+#### 423
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}However often {0D}{01}
+is promoted, none can{01}
+match the Dragonlord!
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, thou idle human!{01}
+Rest forever,{01}
+then!!
+
+#### 427
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Hiding in the bank for{01}
+fear of me?! Wah ha ha!{01}
+So be it!!
+
+#### 429
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Living off scraps from{01}
+others? What gall,{01}
+{0D}!!
+
+#### 430
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Very well!{01}
+Take a commission from the{01}
+Dragonlord if thou canst!
+
+#### 433
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Was it thou who summoned{01}
+me?! Bring all the food and{01}
+drink in this bar!!
+
+#### 435
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Fleeing there is useless!{01}
+The Dragonlord will{01}
+never let thee escape!!
+
+#### 437
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Thou wouldst win my favor{01}
+with this little gold...?{01}
+Foolish {0D}.
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Well done, {0D}!{01}
+Work even harder{01}
+for me!!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+I shall use {0D}{01}
+down to the bone!!
+
+#### 443
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Going after my stocks?{01}
+{0D}, what a vile{01}
+human thou art!
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hmph. Whichever way{01}
+thou goest, despair{01}
+awaits thee!
+
+#### 447
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wherever thou goest, none{01}
+escape the Dragonlord!{01}
+Wah ha ha ha hah!!
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Outrageous! {0D}{01}
+took the very card{01}
+I was to draw next!!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh. While{01}
+{0D} lazes about,{01}
+I shall charge ahead!
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Very well! Bring that{01}
+bonus to my shop,{01}
+{0D}!!
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}An Anywhere Card, for the{01}
+likes of {0D}? What{01}
+a waste of a treasure!!
+
+#### 457
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}There, take it!{01}
+I care not a whit for{01}
+such a trifling sum!!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grrrr...! To steal my shop{01}
+by such means! {0D}{01}
+is the vilest of all!!
+
+#### 461
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}So the fees went up a bit!{01}
+What is there to fear{01}
+in {0D}'s shop?
+
+#### 463
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah!{01}
+Pitiful! Utterly pitiful,{01}
+{0D}!!
+
+#### 465
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha! And so{01}
+{0D}'s gold vanishes{01}
+into nothingness!!
+
+#### 467
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmph. The likes of thee{01}
+could never make good use{01}
+of so many stocks.
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grrr...! That shop was{01}
+to be mine! Meddlesome{01}
+{0D}!!
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}To blast the Dragonlord{01}
+away so suddenly...{01}
+Art thou kin of Erdrick?!
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}All who use the Dragonlord{01}
+shall suffer thousands upon{01}
+thousands of curses!
+
+#### 475
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Very well, {0D}! Now{01}
+we settle this! Come at me{01}
+with all thy might!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha! {0D}! For{01}
+returning instead of fleeing,{01}
+I praise thee, for now!!
+
+#### 601
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A lowly human after all!{01}
+Is that feeble flame the{01}
+best thou canst do?!
+
+#### 613
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! Whoso{01}
+carelessly takes up my staff{01}
+is doomed to be cursed!
+
+#### 617
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha! {0D}! To{01}
+fight me with that flimsy{01}
+stick? Thou art mad!
+
+#### 625
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I see it! Yes, I see it!{01}
+From {0D}'s egg, an{01}
+evil dragon shall be born!
+
+#### 649
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha! {0D}!{01}
+Poisoned, and thou{01}
+thinkest to beat me?!
+
+#### 653
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}! Thy attempt{01}
+to become a dragon failed!{01}
+What a dolt!
+
+#### 659
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah! Imitating{01}
+me, if only in looks? Humans{01}
+are rather cute!
+
+#### 661
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}What?! {0D}!{01}
+Art thou, too, of{01}
+Erdrick's line after all?!
+
+#### 671
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Thou! What shameless{01}
+attire is that?!{01}
+Have some shame! Shame!
+
+#### 677
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}! Thou canst{01}
+not fool me! Thou art{01}
+no monster, but a human!!
+
+#### 679
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}...To wear such a getup{01}
+by choice... I shall never{01}
+understand humans.
+
+#### 681
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh! Art thou not my minion,{01}
+the moosifer? A mighty{01}
+minion is a fine thing!
+
+#### 685
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thou art...!{01}
+My minion, the walking stick?!{01}
+Very well! Work hard!
+
+#### 687
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}P-Princess Gwaelin?!{01}
+No, that is {0D}'s{01}
+scent. Do not startle me!
+
+#### 691
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Why is Princess Gwaelin{01}
+in a place like this?!{01}
+...What? {0D}?!
+
+#### 695
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Curse thee, human!{01}
+I will never accept such{01}
+a ridiculous dragon!
+
+#### 697
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Very well! From now on,{01}
+{0D} shall serve me{01}
+loyally as my wyrtle!
+
+#### 699
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, now my minion{01}
+the troll! Welcome!{01}
+Put thy skill to my use!
+
+#### 701
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh! Art thou not my{01}
+minion, the jackanape?!{01}
+Work well for me!
+
+#### 703
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}So thou art come, mud{01}
+mannequin {0D}! Go{01}
+and spread my terror!
+
+#### 705
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thou wouldst be my minion?{01}
+Good! {0D} is now my{01}
+minion, a funghoul!
+
+#### 707
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Hmm...! Stop!{01}
+I have no such tastes!{01}
+Keep away from me!
+
+#### 725
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Th-that gear is Erdrick's...!{01}
+Grrr... V-very well!{01}
+Now we settle this!!
+
+#### 729
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wh-wh-what is this?! A man,{01}
+dressed like that?! Humans{01}
+must be destroyed!
+
+#### 730
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Dress how thou wilt,{01}
+thou art but a human!{01}
+I feel no allure at all!
+
+#### 733
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grrrr...!{01}
+I sense a mighty evil{01}
+in {0D} right now!
+
+#### 735
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha! I shall destroy{01}
+you all, along with{01}
+this map!!
+
+#### 736
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Go, Slime, my servant!{01}
+Do away with that{01}
+pesky {0D}!
+
+#### 837
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wah ha ha hah! Thou art{01}
+much weakened, {0D}!{01}
+Now, the final blow!
+
+#### 838
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}, foolish weakling!{01}
+Losing even to a Slime?{01}
+The Dragonlord is in awe!
+
+#### 939
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr...! Curse thee,{01}
+{0D}!{01}
+Thy momentum ends here!
+
+#### 940
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grrr...! Truly an eyesore!{01}
+Slime! Dispose of {0D}!
+
+#### 1041
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I will not yield! Never!{01}
+I will not hand the win to{01}
+the likes of {0D}!
+
+#### 1042
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Speak no such drivel!{01}
+A human, stronger than me?{01}
+That cannot be!!
+
+#### 1143
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}However strong a human{01}
+grows, it is useless!{01}
+Thou art far beneath me!
+
+#### 1144
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What is one promotion?!{01}
+Get not so cocky!
