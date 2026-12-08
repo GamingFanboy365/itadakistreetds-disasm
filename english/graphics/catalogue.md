@@ -56,7 +56,7 @@ directory that show the text.
 | `Other_scene/ending/staff_roll_04.icg` | staff_roll_04_0 | staff roll (as above) |
 | `Other_scene/ending/staff_roll_05.icg` | staff_roll_05_0 – _6 | staff roll (as above) |
 | `casino/casino1/casi1_bg_s.icg` | casi1_bg_sd, casi1_bg_sm (slot pay table) | 株 (slot symbol) · 1枚 · 株5枚×Lv (Latin: 500G×Lv, WARP, DOKO DEMO) |
-| `casino/casino1/casi1_bg_u.icg` | casi1_bg_u0_dq | いただき スロット, small kana on the sign above ITADAKI SLOT |
+| `casino/casino1/casi1_bg_u.icg` | casi1_bg_u0_dq | いただき スロット, small kana on the sign above ITADAKI SLOT (kept as drawn: part of the logo, which reads ITADAKI SLOT under it) |
 | `sys/bg/info_all.icg` | info_all_page1–3 | 順位 · 名前 · レベル · お金 · 株 · お店資産 · 総資産 · お店の数 · 株数 · 目標金額 · いただき回数 · ふりこみ回数 · そうがく · へいきん · 株もうけ · ターン数 · 位 (Latin: MAX) |
 | `sys/bg/info_my.icg` | info_my_* | 位 · 名前 · 順位 · お金 · 株 · お店 · 総資産 · 増資% · エリア · レベル · 2位との差 · トップとの差 · もくひょう金額まで · 次の賞金 |
 | `sys/bg/sys_m_bg.icg` | etc_kabuka_down, etc_kabuka_up, kabu_price, koukan_gap_l/_s, kyoubai_*, sell_price, start_chat, zoushi_amari | お店価格 · 買い物料 · 増資あまり · エリア · 株価 · 取引価格 · 差額 · 現在のお金 · 売り値 · 買い値 · 取引後のお金 · 分け前 · 配当 · 現在の入札価格 · あげる店 · もらう · あと · 秒 · お金 · 合計 · 売り出し価格 · 株価DOWN! (Latin: LEVEL UP!!, UP!!!) |
