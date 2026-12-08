@@ -407,7 +407,7 @@ That's all!{48}
    saving the results. Is that OK?
 
 #### 80
-             [16E]Saving complete!{48}
+               Save complete!{48}
 
 #### 81
   Your progress will be saved over{01}

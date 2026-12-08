@@ -140,7 +140,7 @@ Saving...{01}
 Please don't turn off the power.
 
 #### 37
-Saving complete!
+Save complete!
 
 #### 38
 Oh? No friends are registered{01}
@@ -194,7 +194,7 @@ in Collection's Friends' Cards.{48}
 Please come again!{48}
 
 #### 52
-Saving complete!{48}
+Save complete!{48}
 
 #### 53
 I'll save your play so far,{01}
@@ -228,7 +228,7 @@ Saving...{01}
 Please don't turn off the power.
 
 #### 61
-Saving complete!{48}
+Save complete!{48}
 
 #### 62
 Keep playing?
