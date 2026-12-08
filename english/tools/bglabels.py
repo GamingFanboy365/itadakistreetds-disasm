@@ -31,8 +31,9 @@ the boxes to rewrite:
                                    centred; top: the letters' top row on the
                                    box's top, the rows under it for
                                    descenders; wipe: those colours in the box
-                                   become fill first, for words on a
-                                   patterned ground; soft: those colours
+                                   become fill first (fill=-1: the
+                                   colour left of them on their row), for
+                                   words on a patterned ground; soft: those colours
                                    too, where they touch a colour in near
                                    (the old letters' smoothing, not the
                                    ground's edges); bold: each stroke a
@@ -240,13 +241,15 @@ def rebuild(files, tset, only=None):
             soft = {int(c, 16) for c in ink['soft']}; near = {int(c, 16) for c in ink['near']}
             at = lambda xx, yy: cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] \
                 if bx <= xx < bx + bw and by <= yy < by + bh else -1
-            for xx, yy in [(xx, yy) for yy in range(by, by + bh) for xx in range(bx, bx + bw)
-                           if at(xx, yy) in soft and any(at(xx + dx, yy + dy) in near for dx in (-1, 0, 1) for dy in (-1, 0, 1))]:
-                cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] = ink['fill']   # judged before any pixel changes
+            smooth = {(xx, yy) for yy in range(by, by + bh) for xx in range(bx, bx + bw)       # judged before any
+                      if at(xx, yy) in soft and any(at(xx + dx, yy + dy) in near            # pixel changes
+                                                    for dx in (-1, 0, 1) for dy in (-1, 0, 1))}
             for yy in range(by, by + bh):
                 for xx in range(bx, bx + bw):
                     cell = cells[(xx // 8, yy // 8)][0]; k = (yy % 8) * 8 + xx % 8
-                    if cell[k] in wipe: cell[k] = ink['fill']     # the old letters off a patterned ground
+                    if cell[k] in wipe or (xx, yy) in smooth:   # the old letters off a patterned ground
+                        # fill=-1: the colour the row has to their left
+                        cell[k] = ink['fill'] if ink['fill'] >= 0 else at(xx - 1, yy) if at(xx - 1, yy) >= 0 else ink['bg']
                     c = q.get((xx - ox, yy - oy), ink['bg'])
                     if c >= 0: cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] = c
             lost = [p for p in q if not (bx <= p[0] + ox < bx + bw and by <= p[1] + oy < by + bh) and q[p] == ink['letter']]

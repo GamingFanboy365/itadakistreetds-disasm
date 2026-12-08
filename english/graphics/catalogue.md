@@ -29,8 +29,8 @@ directory that show the text.
 
 | Tile set | Maps | Text |
 |---|---|---|
-| `Other_scene/avatar_select/avaex_bg_00.icg` | avaex_bg_00, 02–06 | 何を　わたしますか？ · あたま · からだ · て · そのた · 持っている · 持っていない |
-| `Other_scene/avatar_select/avaex_bg_01.icg` | avaex_bg_01 | に　わたすアイテム · から　もらう (pieces of two labels) |
+| `Other_scene/avatar_select/avaex_bg_00.icg` | avaex_bg_04 (a sheet the code copies bands of; also avaex_bg_00, 05) | あたま · からだ · て · そのた · 持っている · 持っていない; also 何を　わたしますか？ in tiles no map names |
+| `Other_scene/avatar_select/avaex_bg_01.icg` | avaex_bg_03, avaex_bg_06 (also avaex_bg_01, 02) | にわたすアイテム · からもらうアイテム |
 | `Other_scene/avatar_trade/atrade_bg_s.icg` | atrade_bg_s01_dw / _wf / _wl | ダウンロードプレイ · ワイヤレス通信 · Wi-Fi通信 |
 | `Other_scene/avatar_trade/atrade_bg_u.icg` | atrade_bg_u00_trade1, atrade_bg_u00_wait_member | 交換相手を　選んでね · 対戦メンバー |
 | `Other_scene/collection/colle_bg_04_01.icg` | colle_bg_04_01 | あたま · からだ · て · そのた · アイテムコレクション · 持っている · 持っていない; also `No. 9 アバターパーツアアア` and a row of repeated ア followed by repeated 料 |
@@ -156,7 +156,8 @@ unused chat button; the リリーフ labels are named by no map and stay),
 (Board, Difficulty), `Other_scene/member_card/kaiin_bg.icg` (the member card), `Other_scene/shoki_settei/shoki_main.icg`
 and `shoki_sub.icg` (Boy, Girl and Name at first-time setup), `Other_scene/name_input/name_bg.icg` (Name) and `name_main_bg.icg` (the
 keyboards' tabs; the kana keys stay, as they are what the player types), `Other_scene/free_char_select/fr_bg.icg` (Profile), `Other_scene/colle_other/colle_other_bg.icg` (the collection's
-Profile, Name, Face, Left and Title), `Other_scene/t_save/t_save_bg_00.icg` (the last game's
+Profile, Name, Face, Left and Title), `Other_scene/avatar_select/avaex_bg_00.icg` and
+`avaex_bg_01.icg` (item exchange), `Other_scene/t_save/t_save_bg_00.icg` (the last game's
 summary) and `sys/bg/info_my.icg` (the
 status panels),
 by `english/tools/bglabels.py` from `bglabels.cfg`. `start_chat` is never

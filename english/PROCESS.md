@@ -1186,6 +1186,29 @@ How the work is done, in general:
   pixels in from the border, where Left starts too); 曲名 Title over the
   music list.
 
+## Item exchange (Other_scene/avatar_select)
+
+* Main screen, `avaex_bg_00.icg` (maps `avaex_bg_00`, `_04`, `_05`):
+  `ItemTrade_DrawMain` copies bands of `avaex_bg_04`, a 32 x 55 sheet: 4
+  rows from row 7 + 3 x tab (the tab row with that tab chosen), 14 from row
+  19 or 33 (the list), 2 from row 47-53 (owned or not, by tab parity).
+* Tabs あたま · からだ · て · そのた: Head · Body · Hands · Other. The
+  kana were white in a dark blob shaped round them, and て's blob is 12
+  pixels wide: too narrow for Hands. So the blob is wiped and each word
+  drawn white with a one-pixel dark outline, in a 34-pixel box on the
+  blob's centre, a pixel below the tab's top. bglabels' `fill=-1` gives
+  each wiped pixel the colour left of it on its row, which carries the
+  tab's spot and shading across; `soft=a near=f` takes the blob's
+  smoothing on the unchosen tabs.
+* 持っていない Not owned (centred) and 持っている Owned (after its check box),
+  both bands.
+* 何を　わたしますか？ is in tiles no map names (the message window asks it).
+* Lower screen, `avaex_bg_01.icg`: the partner's name is a text sprite at
+  x 76 on the panel's bar (`ItemTrade_SetPickTexts`, +0x7C, the member
+  record at 0x021BA810; names are at most 4 letters). After it: にわたすアイテム
+  "gets these" (green panel, `avaex_bg_03`) and からもらうアイテム "gives
+  these" (pink, `avaex_bg_06`), from x 118 where に and から began.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
