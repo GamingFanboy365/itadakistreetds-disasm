@@ -1,7 +1,7 @@
 # Itadaki Street DS — Disassembly
 
 A disassembly of **Itadaki Street DS** (いただきストリートDS, Nintendo DS, Square Enix, Japan, 2007),
-with the long-term goal of an **English translation patch (IPS)**.
+with the long-term goal of an **English translation patch (BPS)**.
 
 The ROM is rebuilt byte-for-byte from the assembly sources in `asm/`.
 
