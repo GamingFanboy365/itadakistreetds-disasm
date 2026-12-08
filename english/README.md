@@ -74,6 +74,19 @@ pairing are in `build/assets/manifest.txt`; which graphics need redrawing is in
 [`graphics/catalogue.md`](graphics/catalogue.md). A tile set that grows must
 still fit the VRAM the scene gives it; check the screen in an emulator.
 
+### Menu labels drawn as sprites
+
+The menus' labels (ツアーモード, フリープレイ, …) are sprite cells built from
+16x16 pieces, one character each. `english/tools/labels.py` rebuilds them in
+English the same way, one piece per letter, from the bold letters of
+`graphics/labelfont.txt`, coloured like the originals (outline, gradient,
+shading; each label keeps its cell's palette row). `graphics/labels.cfg`
+lists the sprite files, the cells and their English (`~` marks the bobbing
+copy a selected label switches to). `make english` runs it;
+`python3 english/tools/labels.py --preview out.png` draws every label as the
+game will. Done: the main menu and its submenus (the selected, unselected
+and greyed-out labels in `Other_scene/park_main/`).
+
 ### Text and the Latin font
 
 Write English in `english/text/` as plain ASCII. `font/latin12.txt` redraws

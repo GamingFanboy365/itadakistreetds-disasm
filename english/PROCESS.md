@@ -756,3 +756,42 @@ How the work is done, in general:
 * Tested in an emulator: Toad's opening lines on Castle Trodain ("Wow! What
   a big castle! / I'd love to make Peach's / Castle this big too!"), drawn
   inside the balloon.
+
+## Menu labels drawn as sprites (park_main)
+
+* What it is: the main menu's labels and those of its submenus (Dress-Up
+  Shop, Collection, Link, How to Play, the suspend prompt), drawn as sprites,
+  in two sets in `Other_scene/park_main/`: `v128_p_obj_u` (unselected, green
+  on palette row 11, plus two greyed-out ones on row 13, among the panel's
+  other parts) and `v128_p_obj_u_anm` (selected, orange on row 12).
+* How they are made, found by drawing the cells (`tools/assets.py`'s cell
+  reader): each label is a row of 16x16 pieces, one katakana or kanji each,
+  taken from a shared set (the ー of ツアーモード is one tile used twice), at
+  x positions that overlap by a few pixels, centred on x 56 of the cell.
+  The selected label's animation switches between two cells: the second has
+  every other piece one pixel higher or lower, so the letters bob. The
+  pixels use index 1 and 9 for the outline (above and left, below and right),
+  f, e, c, a, 6 from top to bottom for the fill, and d, b, 8, 6, 4 on its
+  right and bottom edges.
+* What was done: `english/tools/labels.py` rebuilds the cells listed in
+  `english/graphics/labels.cfg` from one piece per letter, drawn from
+  `english/graphics/labelfont.txt` (bold letters with 2-pixel strokes, drawn
+  for this project, capitals 10 pixels high) and coloured by those rules. The
+  pieces only the rebuilt cells used are freed and the letters take their
+  place, so the tile files keep their size (48 letters in the 108 freed
+  pieces of each set) and the other cells keep theirs. A new cell is centred
+  where the old one was, keeps its palette row and priority, and the bobbing
+  copy alternates +1/-1 from the right, as the originals do.
+* Words: Tour Mode, Free Play, Dress-Up Shop, Collection, Link (通信; its
+  help says "Link with other DS systems"), How to Play (ルール説明), Save/Quit;
+  Buy, Sell, Dress Up, Back to Menu; Your Card, Friends' Cards (the help's
+  word), Records, Items, Others; Wireless Play (マルチプレイ: nearby DS
+  systems and Download Play), Wi-Fi Play, Wi-Fi Settings, Friend Codes; Basic
+  Rules, About Shops, Making Money, Stock Tips, Without Shops (お店がないときは,
+  "how to make money even without shops"); By Character (個人成績, "each
+  character's game records"), Top 10, Characters, Venture Cards, Music (BGM);
+  Get My Code, Add Friend; Continue and New Game (the help's "Continue from
+  where you left off?" and "Start a new game instead"); Yes, No. The widest,
+  Dress-Up Shop, is 90 pixels; the widest Japanese label was 116.
+* Tested in an emulator: the main menu with each label selected (orange,
+  bobbing) and the others green, and the How to Play submenu.

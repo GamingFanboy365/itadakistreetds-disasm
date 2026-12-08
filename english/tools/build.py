@@ -17,6 +17,8 @@ Steps:
      export-map PNGs (.icg + .isc), in path order.  Several PNGs of one tile
      set build on each other: each starts from the result of the one before,
      so tiles added for one map stay for the next;
+  2b. labels.py rebuilds the menu labels drawn as sprites (ツアーモード and
+     the rest: english/graphics/labels.cfg) from english/graphics/labelfont.txt;
   3. font12.py draws english/font/latin12.txt (the Latin letters, digits and
      punctuation of the 12-pixel message font) into a copy of the ARM9
      binary -> <out>/arm9.bin; font10.py then draws english/font/latin10.txt
@@ -76,6 +78,7 @@ def main():
             n += 1
     print('%d translated message file(s)' % n)
     graphics(os.path.join(a.extract, 'files'), files_out)
+    run(os.path.join(HERE, 'labels.py'), os.path.join(a.extract, 'files'), files_out)   # sprite menu labels
 
     arm9 = os.path.join(a.out, 'arm9.bin')
     run(os.path.join(HERE, 'font12.py'), os.path.join(a.extract, 'arm9.bin'), arm9)
