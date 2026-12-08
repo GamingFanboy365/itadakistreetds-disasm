@@ -9400,7 +9400,7 @@ AiPad_DispatchUpdate: @ 0x02209FB8
 	bl PlayerCtl_IsCurrentPlayer
 	cmp r0, #0
 	beq .L_02209FF4
-	bl ov00_func_0221DD18
+	bl Ai_ReturnZero
 	cmp r0, #0
 	popne {r4, r5, r6, pc}
 .L_02209FF4:

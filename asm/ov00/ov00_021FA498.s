@@ -3316,12 +3316,12 @@ BuildPhase_ApplyBuild: @ 0x021FCCCC
 	mov r0, r4
 	lsl r1, r1, #0x10
 	asr r1, r1, #0x10
-	bl ov00_func_0221DADC
+	bl PlayerCtl_SetBuiltKind
 	b .L_021FCD64
 .L_021FCD58:
 	mov r0, r4
 	mov r1, #0
-	bl ov00_func_0221DADC
+	bl PlayerCtl_SetBuiltKind
 .L_021FCD64:
 	ldr r1, [r4, #0xbc0]
 	ldr r0, ov00_data_021FCD84

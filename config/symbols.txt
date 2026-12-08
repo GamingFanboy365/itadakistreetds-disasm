@@ -1367,6 +1367,7 @@ arm9 020385F0 Player_SumShopValues            # sum of square +0x14 over squares
 arm9 02038648 Player_CountShops               # sum of District_CountSquaresOwnedBy over districts
 arm9 020AEE28 District_CountSquaresOwnedBy    # (district, owner): squares whose owner byte matches; owner 0x7F -> 1
 ov00 0221B72C PlayerCtl_GetPlayerIndex        # obj+0x60 is the player; its +0x18C
+ov00 0221B748 PlayerCtl_GetAiRank            # +0x1C (s8 0x022232B4[chara id], set by PlayerCtl_Init); callers Ai_PlanStockSwap, Ai_PlanStockSellPayment, Ai_PlanSellStockAfterTarget
 ov00 0221B750 PlayerCtl_GetCashPlusStock      # cash + stock value
 ov00 0221B764 PlayerCtl_GetStockValue
 ov00 0221B770 PlayerCtl_GetTotalAssets
@@ -3660,7 +3661,7 @@ ov00 02217594 Ai_Random                      # (n): LCG at 0x0222E120+8 (state*[
 # --- shared table at [0x0222E120+4] (0x1894 bytes, allocated by PlayerCtl_Init)
 ov00 02216768 AiShared_Init                  # AiShared_ClearDistrict on the 12 0xA8-byte entries at +4, +0x188C = 0
 ov00 022157AC AiShared_ClearDistrict         # zeroes +0x28/+0x2C, the 4-player arrays at +0x30..+0x7C, +0x80..+0xA4
-ov00 02215800 AiShared_ResetDistrict         # (entry, district): +8 = district, +0x28/+0xA0/+0xA4 = 0, the six square indices +0x10..+0x24 = -1; callers AiShared_ClearDistrict, AiShared_Update
+ov00 02215800 AiShared_ResetDistrict         # (entry, n): +8 = n (AiShared_Update passes board district +0x24), +0x28/+0xA0/+0xA4 = 0, the six square indices +0x10..+0x24 = -1; callers AiShared_ClearDistrict, AiShared_Update
 ov00 02216AFC AiShared_UpdateShares          # entry d +0x30 + p*4 = player p shares (+0x1A0[d]) for every district (AiShared_SetShares)
 ov00 02216AC4 AiShared_ClearSquareWorth      # (table): +0x804/+0x808 (square entries +0x7E4: +0x20/+0x24) = 0 for every board square; callers ov00_func_02217F30, ov00_func_02217FC0
 ov00 02215ADC AiShared_SetShares             # (entry, p, n): +0x30 + p*4 = n
@@ -3695,7 +3696,7 @@ ov00 02213E60 AiRoute_EvalEndNode            # state 8: Ai_EvalInvest, PlayerCtl
 ov00 022145E4 AiRoute_FreeSearch             # frees the object at 0x0222E110+0xC (AiRoute_Free + Mem_FreeThunk), prints heap info; 1 once it is NULL
 ov00 02214688 AiRoute_FreeEndPath            # AiRoute_ResetNode on AiRoute_GetEndNode(+0x12) and its parents up to AiRoute_GetFound; stops at a node with flags 1 and 2 (on both end paths)
 ov00 022146E4 AiRoute_FreeLahPath            # (this, stop) AiRoute_ResetNode on AiRoute_GetLahEndNode(+0x14) and its parents up to stop
-ov00 022147F0 AiRoute_ScoreEndNode           # when [+0x60]+0x160 >= 4: end node +0x14 = Square_CalcPayment of the last shop/lot (negated unless [+0x60]+8 is 0x17; summed over the path when it is 0x18), 0x80000000 on a ようがんまじん square; above best +0x7C: +0x7C = it, +0x12 flips 0/1
+ov00 022147F0 AiRoute_ScoreEndNode           # when [+0x60]+0x160 >= 4: end node +0x14 = Square_CalcPayment of the last shop/lot (negated when the player's chara id [+0x60]+8 is 0x17 ホイミン; summed over the path when it is 0x18 ジュゲム), 0x80000000 on a ようがんまじん square; above best +0x7C: +0x7C = it, +0x12 flips 0/1
 ov00 0221499C AiRoute_StoreBestRoute         # best end node (+0x48[+0x12 ^ 1]): +0x14 to PlayerCtl +0x814, +0x44 to +0x654, square indexes (+0x4D) of its path into +0x790; Ai_ScanRouteSquares
 ov00 0221520C AiRoute_EmptyOnRestart         # empty; called when the search thread goes back to state 0
 ov00 02215210 Ai_GetRouteSquare              # (ctl, i) s16 ctl+0x790[i], the route stored by AiRoute_StoreBestRoute
@@ -3741,8 +3742,11 @@ ov00 0221A8D0 Ai_ChooseBuildingForCmd        # cmd +0xC square is type 0xC with 
 ov00 02219D9C Ai_BasicRespondTrade           # debug "VPBS:[BasicRespondTrade] ... trade ok / trade NG"; Ai_IsAbleToTrade2
 ov00 0221D45C Ai_BasicRespondTradeThunk      # vt+0xE8: tail call Ai_BasicRespondTrade
 ov00 02218480 Ai_IsAbleToTrade               # debug "VPBS:[IsAbleToTrade] invalid places ..."; caller Ai_MmTradeShop
+ov00 0221A484 Ai_CheckLossAgainstParam68     # (ctl, square entry): 0 when cash+stock < +0x20; else -(+0x20 + +0x24) >= -(value of 0x0222A73C +0x54 (or mean with +0x58) * param row +0x68 >> 8); caller AiPadUpdate08
 ov00 02218748 Ai_IsAbleToTrade2              # debug "VPBS:[IsAbleToTrade2] --- 1st..6th check ok ---", "priceown", "diffmoney"; caller Ai_BasicRespondTrade
 ov00 022193BC Ai_MmTradeShop                 # debug "MmTradeShop: invalid value p:%d,%d,%d,%d m:%d"; Ai_IsAbleToTrade; caller PlayerCtl_TurnStartPlan
+ov00 0221935C Ai_PlanSellShopLowCash         # cash+stock < param row +0x14, Ai_Random(100) > 70 and Ai_StepsToBank >= 30: Ai_ChooseShopToSell, +0x73C |= 1; else -1; caller PlayerCtl_TurnStartPlan
+ov00 02219A94 Ai_PlanStockSell               # (ctl, cmd): AiShared_UpdateShares/UpdateDistrictStats, cmd +8 = Ai_ChooseStockSellDistrict, cmd +0x1C = ov00_func_02219ADC
 ov00 022196E8 Ai_MmRebuild                   # debug "VPBS:[MmRebuild] Rebuild up:%d"; Lot_GetKindValue; caller PlayerCtl_TurnStartPlan
 ov00 0221E394 Ai_ChooseDestSquare            # (this, ?): returns a square index or -1; callers Ai_RespondDestSquare, Ai_DestSquareThread, Ai_ChanceCardThread
 ov00 0221A81C Ai_RespondDestSquare           # Ai_ChooseDestSquare; -1 or the current square: cmd +0x28 = 1; else [0x0222E120+4]+0x188C = square, Ai_SetTargetSquare
@@ -3760,7 +3764,21 @@ ov00 0221F440 Ai_CardGetMoney                # debug "CardGetMoney: select %d", 
 ov00 0221F4A4 Ai_CardSellStockAdvance        # debug "CardSellStockAdvance:YES a:%d n:%d" / ":NO"
 ov00 0221F570 Ai_CardBuyStockAdvance         # debug "CardBuyStockAdvance: %s a:%d n:%d"
 ov00 0221DAF4 Ai_Set5xBuyMessageFlag         # debug "5baigai message flag set: ply:%d, who:%d, plc:%d"; caller BuyShop_UpdateAiRecords
+ov00 0221D7A8 PlayerCtl_Clear67A             # 64 bytes at +0x67A = 0; callers PlayerCtlBase_Construct, Ai_IsDestSquareThreadDone
+ov00 0221DADC PlayerCtl_SetBuiltKind         # s16 +0x784 = kind; BuyShop_ApplyBuild and BuildPhase_ApplyBuild pass the Square_BuildOnLot kind (BuildPhase: 0 for chara ids below 0x19); Ai_RespondBuyBlank sets 8
+ov00 0221DAE8 PlayerCtl_SetBoughtSquare      # s16 +0x644 = square +0xC; caller BuyShop_UpdateAiRecords when player +0x180 == 0
+ov00 0221DD18 Ai_ReturnZero                  # returns 0; callers AiPad_DispatchUpdate, Ai_ChanceCardThread, PlayerCtlBase_CmdRet0VtDC
+ov00 0221DDEC Ai_ChooseShopToSell            # own shop square with the lowest AiShared_EvalSquareWorth (param row +0x36/+0x38), the cheaper on a tie; -1 when none
 ov00 022179F8 Ai_RecordMaxPayment            # (this, a, amount, b): when amount > +0x664: +0x664 = amount, +0x65C = a, +0x670 = b, +0x66C = square; Square_ShowLandingEvent passes the payment
+ov00 02217A28 Ai_StepsToBank                 # BoardMapObj_StepsToSquareType(map obj [0x0219CEAC+0x3C], current square, 9 = ぎんこう, slot from the previous square +0x1C0); callers Ai_RecordMaxPayment, Ai_PlanStockSellPayment, Ai_PlanSellShopLowCash
+ov00 02217EB0 Ai_ChooseStockSellDistrict     # district with the lowest AiShared_CalcShareScore among those where the player holds shares; -1 when none
+ov00 02217F30 Ai_EvalDistrictsForInvest      # (ctl, flag): AiShared_ClearSquareWorth, AiShared_EvalDistrictForInvest per district with param row +0x26 (at least 0x100 when flag > 0) and +0x28; caller Ai_EvalInvest
+ov00 02217FC0 Ai_EvalDistrictsForRebuild     # AiShared_ClearSquareWorth, AiShared_EvalDistrictForRebuild per district with param row +0x26/+0x22; caller Ai_MmRebuild
+ov00 02218034 AiShared_FindBestWorthSquare   # board square with the largest +0x20 + +0x24 square entry worth; -1 when none is above 0; callers Ai_EvalInvest, Ai_MmRebuild
+ov00 022180D0 Ai_CanAffordWithPrize          # (ctl, square): 0 when cash+stock < value (+0x14); else value * param row +0x2C <= (cash+stock + PlayerCtl_CalcNextPrizeMoney * min(4, Player_HasAllMarks + 4) / 4) << 8
+ov00 02218150 Ai_CanAffordByParam2C          # (ctl, square): 0 when cash+stock < value (+0x14); else (cash+stock) * 256 / value >= param row +0x2C; caller Ai_DecideAuctionBid
+ov00 022181A0 Ai_CanAffordByParam34          # (ctl, square, cost): (cash+stock - cost - Ai_SumOwnInvestRoom when holding stock) * 256 / value >= param row +0x34; caller Ai_Decide5xBuy
+ov00 02218C80 Ai_CountOwnShopSquares         # squares of type 0xB/0xC whose Square_GetOwnerIndex is the player; caller Ai_CalcParamRow
 # --- AiPad: generated key presses (object at PlayerCtl +0x524, owner at +0xF0, keys at +0x86, queue below)
 ov00 0220CFAC AiPad_HasQueuedKeys            # read index +0x20 != write index +0x1C
 ov00 0220CFC4 AiPad_PopKeys                  # 8-entry ring at +0x24 (12 bytes: +0 s16 delay, +2 keys, +0xA hold): delay -= 2; returns the keys when due
@@ -9527,6 +9545,8 @@ ov00 02216438 AiShared_EvalSquareWorthBid    # the same as AiShared_EvalSquareWo
 ov00 02216524 AiShared_SquareLeaderCode      # (square entry, p): 0 with no district leader (+0x90 < 0); 4 when p leads else 8, +1 owned by p, +3 owned by the leader, +2 another owner, +0 unowned (0x7F)
 ov00 02216570 AiShared_SquareLeaderClass     # AiShared_SquareLeaderCode >> 2: 0 no leader, 1 p leads, 2 another leads; caller AITalk_PickEndMsg
 ov00 02216580 AiShared_CompareSquareWorth    # (square entry, p): 1 when +0x24 > +0x20; else 2 when p holds shares (+0x30) in its district, else 0; caller Ai_DecideInvest
+ov00 02215C20 AiShared_EvalDistrictForInvest # (entry, p, factor, param): +0x20/+0x24 of the district's shop square entries from Square_GetInvestRoom and owners; caller Ai_EvalDistrictsForInvest
+ov00 02215F58 AiShared_EvalDistrictForRebuild # (entry, p, a, b): +0x20/+0x24 of the district's square entries; caller Ai_EvalDistrictsForRebuild
 ov00 022165B0 AiShared_UpdateSquareWorth     # (square entry): +0x18/+0x1C; shops: owner-based fee estimate (AiShared_GetPaymentFactor) and value * AiShared_GetOwnedFactor; lot kind 2 +0x1C = square +0x18, kind 3 = PlayerCtl_CalcNextPrizeMoney / 10; caller AiShared_UpdateDistrictStats
 ov00 02216734 AiShared_SquareCalcPayment   # (square entry, ctl): Square_CalcPaymentForPlayerIndex(board square [entry +0], ctl player +0x18C, 0); callers in the route search
 ov00 022168A8 AiShared_GetKindLimit   # (table, kind): +0x184C[kind] (3, or 999 when board data +0x140 is set; AiShared_CountSquareKinds)

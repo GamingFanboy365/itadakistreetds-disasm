@@ -7980,7 +7980,7 @@ BuyShop_ApplyBuild: @ 0x021F8B38
 	ldr r0, [r0, #0x2c4]
 	lsl r1, r1, #0x10
 	asr r1, r1, #0x10
-	bl ov00_func_0221DADC
+	bl PlayerCtl_SetBuiltKind
 	mov r2, #1
 	str r2, [r4, #0x38]
 	ldr r0, ov00_data_021F8BAC
@@ -8143,7 +8143,7 @@ BuyShop_UpdateAiRecords: @ 0x021F8D58
 	ldr r1, [r5, #0x2c]
 	mov r0, r4
 	ldrb r1, [r1, #0xc]
-	bl ov00_func_0221DAE8
+	bl PlayerCtl_SetBoughtSquare
 	ldr r0, [r5, #0x3c]
 	cmp r0, #0
 	beq .L_021F8DA8

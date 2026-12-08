@@ -752,7 +752,7 @@ AiPadUpdate08: @ 0x0220AEC0
 	add r1, r4, #0x94
 	mov r0, r4
 	add r1, r1, #0x400
-	bl ov00_func_0221A484
+	bl Ai_CheckLossAgainstParam68
 	cmp r0, #0
 	movne r1, #1
 	moveq r1, #0

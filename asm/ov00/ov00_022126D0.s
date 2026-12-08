@@ -3259,7 +3259,7 @@ ov00_func_02215224: @ 0x02215224
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x4c
 	str r0, [sp, #0x14]
-	bl ov00_func_02217A28
+	bl Ai_StepsToBank
 	cmp r0, #0
 	beq .L_0221524C
 	ldr r1, ov00_data_022155E4
@@ -4025,8 +4025,8 @@ AiShared_CalcShareScore: @ 0x02215BBC
 	mul r0, r1, r0
 	bx lr
 
-	arm_func_start ov00_func_02215C20
-ov00_func_02215C20: @ 0x02215C20
+	arm_func_start AiShared_EvalDistrictForInvest
+AiShared_EvalDistrictForInvest: @ 0x02215C20
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r5, [sl, #0x28]
@@ -4262,8 +4262,8 @@ ov00_data_02215F50: @ 0x02215F50
 ov00_data_02215F54: @ 0x02215F54
 	.word 0x66666667
 
-	arm_func_start ov00_func_02215F58
-ov00_func_02215F58: @ 0x02215F58
+	arm_func_start AiShared_EvalDistrictForRebuild
+AiShared_EvalDistrictForRebuild: @ 0x02215F58
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r4, [sl, #0x28]
@@ -6059,7 +6059,7 @@ PlayerCtlBase_Construct: @ 0x022175D4
 	cmp r2, #4
 	blt .L_02217738
 	mov r0, r4
-	bl ov00_func_0221D7A8
+	bl PlayerCtl_Clear67A
 	mov r0, #0
 	str r0, [r4, #0x878]
 	str r0, [r4, #0x87c]
@@ -6282,8 +6282,8 @@ Ai_RecordMaxPayment: @ 0x022179F8
 	str r1, [r0, #0x66c]
 	bx lr
 
-	arm_func_start ov00_func_02217A28
-ov00_func_02217A28: @ 0x02217A28
+	arm_func_start Ai_StepsToBank
+Ai_StepsToBank: @ 0x02217A28
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x14
 	mov r6, r0
@@ -6624,8 +6624,8 @@ ov00_data_02217EA8: @ 0x02217EA8
 ov00_data_02217EAC: @ 0x02217EAC
 	.word 0x3A83126F
 
-	arm_func_start ov00_func_02217EB0
-ov00_func_02217EB0: @ 0x02217EB0
+	arm_func_start Ai_ChooseStockSellDistrict
+Ai_ChooseStockSellDistrict: @ 0x02217EB0
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mvn r5, #0x80000000
 	sub r6, r5, #0x80000000
@@ -6666,8 +6666,8 @@ ov00_data_02217F28: @ 0x02217F28
 ov00_data_02217F2C: @ 0x02217F2C
 	.word 0x0222E120
 
-	arm_func_start ov00_func_02217F30
-ov00_func_02217F30: @ 0x02217F30
+	arm_func_start Ai_EvalDistrictsForInvest
+Ai_EvalDistrictsForInvest: @ 0x02217F30
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	mov sb, r0
 	mov r4, r1
@@ -6698,7 +6698,7 @@ ov00_func_02217F30: @ 0x02217F30
 	mov r1, r8
 	mov r2, r7
 	add r0, r0, r6
-	bl ov00_func_02215C20
+	bl AiShared_EvalDistrictForInvest
 	add r4, r4, #1
 	cmp r4, r5
 	add r6, r6, #0xa8
@@ -6711,8 +6711,8 @@ ov00_data_02217FB8: @ 0x02217FB8
 ov00_data_02217FBC: @ 0x02217FBC
 	.word 0x0222E120
 
-	arm_func_start ov00_func_02217FC0
-ov00_func_02217FC0: @ 0x02217FC0
+	arm_func_start Ai_EvalDistrictsForRebuild
+Ai_EvalDistrictsForRebuild: @ 0x02217FC0
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r8, r0
 	bl PlayerCtl_GetPlayerIndex
@@ -6735,7 +6735,7 @@ ov00_func_02217FC0: @ 0x02217FC0
 	ldrsh r3, [r1, #0x22]
 	mov r1, r7
 	add r0, r0, r6
-	bl ov00_func_02215F58
+	bl AiShared_EvalDistrictForRebuild
 	add r4, r4, #1
 	cmp r4, r5
 	add r6, r6, #0xa8
@@ -6748,8 +6748,8 @@ ov00_data_0221802C: @ 0x0221802C
 ov00_data_02218030: @ 0x02218030
 	.word 0x0222E120
 
-	arm_func_start ov00_func_02218034
-ov00_func_02218034: @ 0x02218034
+	arm_func_start AiShared_FindBestWorthSquare
+AiShared_FindBestWorthSquare: @ 0x02218034
 	push {r4, lr}
 	ldr r0, ov00_data_02218098
 	mvn ip, #0
@@ -6801,8 +6801,8 @@ Ai_CanAffordSquare: @ 0x022180A0
 ov00_data_022180CC: @ 0x022180CC
 	.word 0x021BA624
 
-	arm_func_start ov00_func_022180D0
-ov00_func_022180D0: @ 0x022180D0
+	arm_func_start Ai_CanAffordWithPrize
+Ai_CanAffordWithPrize: @ 0x022180D0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r3, ov00_data_0221814C
 	mov r2, #0x28
@@ -6838,8 +6838,8 @@ ov00_func_022180D0: @ 0x022180D0
 ov00_data_0221814C: @ 0x0221814C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02218150
-ov00_func_02218150: @ 0x02218150
+	arm_func_start Ai_CanAffordByParam2C
+Ai_CanAffordByParam2C: @ 0x02218150
 	push {r3, r4, r5, lr}
 	ldr r3, ov00_data_0221819C
 	mov r2, #0x28
@@ -6863,8 +6863,8 @@ ov00_func_02218150: @ 0x02218150
 ov00_data_0221819C: @ 0x0221819C
 	.word 0x021BA624
 
-	arm_func_start ov00_func_022181A0
-ov00_func_022181A0: @ 0x022181A0
+	arm_func_start Ai_CanAffordByParam34
+Ai_CanAffordByParam34: @ 0x022181A0
 	push {r4, r5, r6, lr}
 	ldr ip, ov00_data_0221820C
 	mov r3, #0x28
@@ -6907,7 +6907,7 @@ Ai_Decide5xBuy: @ 0x02218210
 	mov r3, #0x28
 	mla r6, sb, r3, r4
 	mov sl, r0
-	bl ov00_func_022181A0
+	bl Ai_CanAffordByParam34
 	cmp r0, #0
 	beq .L_02218460
 	mov r0, r6
@@ -7571,7 +7571,7 @@ Ai_CalcParamRow: @ 0x02218AD4
 	cmp r0, #0x3e8
 	bge .L_02218B7C
 	mov r0, sl
-	bl ov00_func_02218C80
+	bl Ai_CountOwnShopSquares
 	cmp r0, #2
 	bgt .L_02218C64
 	mov r0, #7
@@ -7625,7 +7625,7 @@ Ai_CalcParamRow: @ 0x02218AD4
 	cmp r0, #0x3e8
 	bge .L_02218C3C
 	mov r0, sl
-	bl ov00_func_02218C80
+	bl Ai_CountOwnShopSquares
 	cmp r0, #2
 	movle r0, #7
 	pople {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -7659,8 +7659,8 @@ ov00_data_02218C78: @ 0x02218C78
 ov00_data_02218C7C: @ 0x02218C7C
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02218C80
-ov00_func_02218C80: @ 0x02218C80
+	arm_func_start Ai_CountOwnShopSquares
+Ai_CountOwnShopSquares: @ 0x02218C80
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r1, ov00_data_02218CFC
 	mov r7, #0
@@ -7777,7 +7777,7 @@ Ai_PlanSellStockAfterTarget: @ 0x02218DF0
 	cmp r1, #1
 	moveq r0, #1
 	popeq {r4, pc}
-	bl ov00_func_0221B748
+	bl PlayerCtl_GetAiRank
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r4, pc}
@@ -8062,7 +8062,7 @@ Ai_PlanStockSellPayment: @ 0x022191CC
 	cmp r1, #1
 	moveq r0, #1
 	popeq {r3, r4, r5, r6, r7, r8, sb, pc}
-	bl ov00_func_0221B748
+	bl PlayerCtl_GetAiRank
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, r6, r7, r8, sb, pc}
@@ -8091,7 +8091,7 @@ Ai_PlanStockSellPayment: @ 0x022191CC
 	bl Debug_Printf
 	mov r0, r4
 	ldr r7, [r4, #0x8f0]
-	bl ov00_func_02217A28
+	bl Ai_StepsToBank
 	mov r5, r0
 	sub sb, r8, r6
 	mov r1, r8
@@ -8174,8 +8174,8 @@ ov00_data_02219354: @ 0x02219354
 ov00_data_02219358: @ 0x02219358
 	.word 0x02226FA0
 
-	arm_func_start ov00_func_0221935C
-ov00_func_0221935C: @ 0x0221935C
+	arm_func_start Ai_PlanSellShopLowCash
+Ai_PlanSellShopLowCash: @ 0x0221935C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mvn r4, #0
@@ -8189,11 +8189,11 @@ ov00_func_0221935C: @ 0x0221935C
 	cmp r0, #0x46
 	ble .L_022193B4
 	mov r0, r5
-	bl ov00_func_02217A28
+	bl Ai_StepsToBank
 	cmp r0, #0x1e
 	blt .L_022193B4
 	mov r0, r5
-	bl ov00_func_0221DDEC
+	bl Ai_ChooseShopToSell
 	ldr r1, [r5, #0x73c]
 	mov r4, r0
 	orr r0, r1, #1
@@ -8499,9 +8499,9 @@ Ai_MmRebuild: @ 0x022196E8
 	ldr r0, ov00_data_022198A4
 	bl Debug_Printf
 	mov r0, r7
-	bl ov00_func_02217FC0
+	bl Ai_EvalDistrictsForRebuild
 	mov r0, r7
-	bl ov00_func_02218034
+	bl AiShared_FindBestWorthSquare
 	movs r4, r0
 	bmi .L_02219894
 	ldr r0, ov00_data_022198A8
@@ -8708,8 +8708,8 @@ Ai_CalcOwnRank: @ 0x022198AC
 ov00_data_02219A90: @ 0x02219A90
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02219A94
-ov00_func_02219A94: @ 0x02219A94
+	arm_func_start Ai_PlanStockSell
+Ai_PlanStockSell: @ 0x02219A94
 	push {r3, r4, r5, lr}
 	ldr r2, ov00_data_02219AD8
 	mov r5, r0
@@ -8720,7 +8720,7 @@ ov00_func_02219A94: @ 0x02219A94
 	ldr r0, [r0, #4]
 	bl AiShared_UpdateDistrictStats
 	mov r0, r5
-	bl ov00_func_02217EB0
+	bl Ai_ChooseStockSellDistrict
 	mov r1, r0
 	mov r0, r5
 	str r1, [r4, #8]
@@ -8805,7 +8805,7 @@ ov00_func_02219B90: @ 0x02219B90
 	mov r0, r5
 	ble .L_02219CAC
 	mov r1, r4
-	bl ov00_func_02219A94
+	bl Ai_PlanStockSell
 	ldr r0, ov00_data_02219D94
 	ldr r1, [r4, #8]
 	ldr r2, [r0, #4]
@@ -8857,7 +8857,7 @@ ov00_func_02219B90: @ 0x02219B90
 	str r0, [r5, #0x400]
 	b .L_02219D8C
 .L_02219CAC:
-	bl ov00_func_0221DDEC
+	bl Ai_ChooseShopToSell
 	str r0, [r4, #0xc]
 	mov r0, #1
 	str r0, [r4, #0x28]
@@ -9440,8 +9440,8 @@ ov00_data_0221A47C: @ 0x0221A47C
 ov00_data_0221A480: @ 0x0221A480
 	.word 0x02227360
 
-	arm_func_start ov00_func_0221A484
-ov00_func_0221A484: @ 0x0221A484
+	arm_func_start Ai_CheckLossAgainstParam68
+Ai_CheckLossAgainstParam68: @ 0x0221A484
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	ldr r2, [r6, #0x20]
@@ -9536,7 +9536,7 @@ Ai_DecideAuctionBid: @ 0x0221A50C
 .L_0221A5D0:
 	ldr r1, [r7, #0xc]
 	mov r0, r8
-	bl ov00_func_02218150
+	bl Ai_CanAffordByParam2C
 	cmp r0, #0
 	moveq r0, #1
 	addeq sp, sp, #4
