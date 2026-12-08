@@ -1173,6 +1173,28 @@ How the work is done, in general:
   name sprite and キノピオ into the others (0x0223CB7C, 0x0223CB86; the
   sprites are 40 pixels, `TextSprite_InitString`): Slime and Toad, the names
   the rest of the game uses.
+* A second scan, for strings in kanji alone too: every place in the built
+  binaries that a word points to, holding text whose characters are all in
+  the message font (`config/charmap.txt`), with no `\0\0` needed before it.
+  It found six more, each drawn by the code, which earlier scans (kana, and
+  strings after `\0\0`) had passed over:
+  * `CardPulledOut_ShowError` (arm9): カードがぬけました。… (the Game Card
+    taken out), worded as the other card errors; its string follows ASCII
+    data, so the pointer word (0x02033840) is set.
+  * 扉, `SquareType_GetLabel`'s label for type 20 (the doors of Bowser's
+    Castle, with GameSysMsg 155 as its help): Door.
+  * `TakeoverMenu_Begin` (ov00): リリーフ, the title sprite (60 px): COM Play.
+  * The placing a tour stage needs on `BoardRulesPanel_Open` (the table at
+    ov00 0x02222D5C): 優勝 beside ２位以上 / ３位以上 (Top 2, Top 3): 1st.
+  * `LowBatteryPanel_Open` (ov00): でんちが　なくなってきました, a title the
+    sprite measures and centres: Battery is running low.
+  * `TradeSell_Begin` and `TradeBuy_Begin` (ov00): 倍 after the price
+    multiple, one 10-pixel glyph: x (so "2x").
+  The rest it found are copies left behind by moved strings, words in data
+  that only happen to equal an address (struct bases, camera tables), and
+  the lists already left as they are (the name checks, the unreferenced
+  table of マリオ / ドラクエ / ちゅうだん at ov00 0x02224CA8, ジュゲム and the
+  others).
 ## The member card (Other_scene/member_card/kaiin_bg)
 
 * `kaiin_bg.icg` with `kaiin_bg_1` / `_2` (palette `kaiin_bg_jibun.icl` for

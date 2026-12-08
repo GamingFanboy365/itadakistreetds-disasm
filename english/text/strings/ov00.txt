@@ -41,3 +41,16 @@
 
 # EtcFreeWinPanel_SetTexts
 02225F98 Current value  # 現在のお店の売値
+
+# Strings that follow other data, so the code's pointer word is set:
+# TakeoverMenu_Begin's title sprite (60 px, the 12-pixel font)
+*021FCF64 COM Play  # リリーフ
+# the placing a tour stage needs, as BoardRulesPanel_Open shows it (the
+# table at 0x02222D5C: 優勝, ２位以上, ３位以上; 44 px)
+*02222D5C 1st  # 優勝
+# LowBatteryPanel_Open's title (measured and centred, the 12-pixel font)
+*02205BD4 Battery is running low.  # でんちが　なくなってきました
+# the 10-pixel sprite after the price multiple in TradeSell_Begin and
+# TradeBuy_Begin (one glyph, 10 px)
+*021E9534 x  # 倍
+*021EAF64 x  # 倍

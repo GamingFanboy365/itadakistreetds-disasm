@@ -412,3 +412,11 @@
 # make it full-width.
 020BC164 Fortune Street DS  # いただきストリートDS
 020BC17C Mario and Dragon Quest\nin a dream crossover  # マリオとドラクエ　ゆめのきょうえん！
+
+# CardPulledOut_ShowError (the Game Card taken out): its string follows ASCII
+# data, so the code's pointer word is set
+*02033840 The Game Card was removed.\nTurn the power off, take out\nthe Game Card and reinsert it.  # カードがぬけました。でんげんをきって　カードをぬき　また　さしてみてください。
+
+# SquareType_GetLabel's entry for type 20 (the doors of Bowser's Castle;
+# GameSysMsg 155 is its help)
+020BA932 Door  # 扉
