@@ -1,0 +1,1422 @@
+#### 0
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}What a splendid castle!{01}
+It's every bit a match for{01}
+our castle in Zamoksva.
+
+#### 1
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Places like this always get{01}
+Tsarevna so excited, you{01}
+know. Phew...
+
+#### 2
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Where the legendary hero{01}
+Erdrick lies at rest. I'd{01}
+have liked to meet him.
+
+#### 4
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}There's no such thing as{01}
+ghosts... is there?{01}
+I-it's not that I'm scared!!
+
+#### 5
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}It makes me miss the days{01}
+when we all went on{01}
+adventures together.
+
+#### 6
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The ruins of the legendary{01}
+thief Robbin' Hood. What{01}
+treasures sleep here?
+
+#### 7
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}An island just for slimes!{01}
+How kind the Goddess is...
+
+#### 9
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}An island full of dragons?{01}
+The world still holds so{01}
+many mysteries.
+
+#### 10
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Somehow, all these people{01}
+remind me of the tournament{01}
+Tsarevna fought in.
+
+#### 11
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It looks just like a demon{01}
+lord's castle. I do hope{01}
+nothing happens...
+
+#### 12
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What a very strange place.{01}
+It feels somehow... full of{01}
+history, I suppose...
+
+#### 13
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}They aren't Zenithians...{01}
+are they? So there are{01}
+people like this, too...
+
+#### 14
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Everyone! Just because this{01}
+is a racecourse, please{01}
+don't get all heated up!
+
+#### 15
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A castle where a sweet{01}
+princess lives among kind{01}
+Toads. How enviable...
+
+#### 16
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}When to cast Whack...{01}
+mutter, mutter...{01}
+Oh, it's my turn.
+
+#### 17
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}It's a miracle to take part{01}
+in this. I must treasure it.
+
+#### 18
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}If I win, I shall tell her{01}
+how I feel... No, no, I could{01}
+never do such a thing! Ahh!
+
+#### 19
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, hmm. In a situation like{01}
+this, what should a priest{01}
+do...?
+
+#### 20
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This hat is heavier than it{01}
+looks, you know.{01}
+...Want to try it on?
+
+#### 21
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If I cast Dazzle on the die,{01}
+it'll roll small numbers!{01}
+...If only, right?
+
+#### 22
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sunscreen, fever medicine...{01}
+Right! I'm all set!
+
+#### 23
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A prayerful heart matters.{01}
+But prayer alone won't win.{01}
+Lately, that's what I think.
+
+#### 24
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Everyone's eyes are shining.{01}
+Is it the magic of the die?
+
+#### 25
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The Goddess speaks. First we{01}
+must to love the die...{01}
+...Mm?
+
+#### 26
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Few shops are left to buy.{01}
+Now the real contest{01}
+begins! How exciting...
+
+#### 27
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Every shop has been sold!{01}
+Surely the Goddess has{01}
+some guidance for me!
+
+#### 28
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}O Goddess...
+
+#### 29
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Now then, die!{01}
+Guide me!
+
+#### 30
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Praying for that number...
+
+#### 31
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I may be a little off form.{01}
+Could this be... a trial{01}
+from the Goddess!?
+
+#### 32
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}The Goddess says: Ask, and{01}
+it shall be given you.{01}
+...Please give me gold.
+
+#### 33
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}A-at this rate, my sweet{01}
+life with Tsarevna will{01}
+never come true...
+
+#### 34
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Hmmm, hmmm...{01}
+Whack them... mutter, mutter.
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}...Not yet! Over my heart,{01}
+I carry a portrait{01}
+of Tsarevna!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm not grinning just because{01}
+I'm in 1st place!{01}
+...Heh heh heh.
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hee hee hee hee!{01}
+Oh! Forgive me, I got{01}
+carried away...
+
+#### 38
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Even I might have a chance?{01}
+Suddenly I'm so nervous!{01}
+...Shiver, shiver.
+
+#### 39
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Step forward with courage,{01}
+and I feel 1st place will{01}
+come all by itself.
+
+#### 40
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}How I'll spend my salary?{01}
+A splurge at the arcade...{01}
+I mean, on the needy!
+
+#### 41
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The suits are all here.{01}
+A promotion is so close!{01}
+Kiryl is deeply moved...
+
+#### 42
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It's about time I thought of{01}
+how to spend my salary.{01}
+A gift for her, perhaps...
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Only one suit so far. There's{01}
+a long way to go, but every{01}
+single step counts.
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Halfway there, then. When{01}
+what you want is in reach,{01}
+doesn't your heart ache?
+
+#### 45
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just one suit left. One step{01}
+closer to my sweet life...
+
+#### 46
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmmm, that switch looks{01}
+rather suspicious.{01}
+...I'm curious.
+
+#### 47
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Some shops are still unsold.{01}
+I'd like one if I can...{01}
+Time to pray for help.
+
+#### 48
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}No more shops to buy!?{01}
+Hmmm, hmmm...{01}
+What shall I do...
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}It's the hardship that makes{01}
+a promotion so sweet.{01}
+...I'm so moved.
+
+#### 50
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Wh-what's that ahead?{01}
+I see a terrible trial{01}
+awaiting me...
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ahh... I see a lovely field{01}
+of flowers...{01}
+Are you... the Goddess?
+
+#### 52
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ahh... I see the word{01}
+"bankrupt"...{01}
+Is this a dream...?
+
+#### 53
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I-is this the end for me...?{01}
+...Sniff, sniff.
+
+#### 54
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}It seems someone came by,{01}
+but I was the one resting.{01}
+No one is to blame.
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A little rest, and I feel{01}
+refreshed! A break like this{01}
+is nice now and then.
+
+#### 56
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I wonder, are priests allowed{01}
+to buy stocks?
+
+#### 57
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmmm...{01}
+I suddenly feel like{01}
+going to the bank.
+
+#### 58
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'd like to invest and live{01}
+the sweet life, but...
+
+#### 59
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I think it's time I turned{01}
+some love toward investing.
+
+#### 60
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I've found a shop I want as{01}
+much as I long for her...{01}
+Oh, I'm blushing.
+
+#### 61
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}You poor thing...{01}
+Please cheer up!
+
+#### 62
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}How nice...{01}
+I must do my best too,{01}
+in my own way!
+
+#### 63
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Me, in last place...{01}
+Only love that overcomes{01}
+suffering is...!
+
+#### 64
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'm last for now, but I have{01}
+her on my side!{01}
+It's far from over yet!
+
+#### 65
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}If I keep 1st place like{01}
+this, will Tsarevna praise{01}
+me...? Ahh...
+
+#### 66
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Is someone right behind me...?{01}
+C-come near me and I'll cast{01}
+you-know-what!!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ah, how refreshing!{01}
+Now, straight to{01}
+the bank!!
+
+#### 70
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Tsarevna is winning!?{01}
+G-goodness! I must prepare{01}
+the celebration!!
+
+#### 75
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I will never accept{01}
+a frivolous priest{01}
+like you!!
+
+#### 79
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Shining on such a big stage...{01}
+Is it because he's{01}
+a superstar...?
+
+#### 90
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Somehow, the Goddess told me{01}
+my next roll will be a 1...
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I was thinking of selling a{01}
+few stocks. Did you notice?
+
+#### 92
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Excuse me, but would you buy{01}
+a shop from Kiryl here?
+
+#### 95
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tsarevna! Take the fruit of{01}
+my love! I-I mean, would you{01}
+buy my shop!?
+
+#### 117
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Thank you. Surely this shop{01}
+too shall receive the{01}
+Goddess's blessing.
+
+#### 118
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I'm terribly sorry, but I{01}
+feel I mustn't buy that{01}
+shop...
+
+#### 119
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{44}, let us keep this{01}
+contest fair.
+
+#### 120
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Somehow, that shop is{01}
+calling to me...{01}
+Would you let me have it?
+
+#### 123
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Tsarevna! Would you part with{01}
+that shop, made of your{01}
+true heart?
+
+#### 145
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}This shop is blessed by the{01}
+Goddess. Please take good{01}
+care of it.
+
+#### 146
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}At a price like that, not{01}
+even Kiryl can let it go.
+
+#### 147
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm sorry, but this shop is{01}
+as dear to me as she is.
+
+#### 148
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Would you trade shops with{01}
+me, if you like? Oh, if you'd{01}
+rather not, that's fine.
+
+#### 151
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}T-Tsarevna! If you like,{01}
+a date with me...! I mean,{01}
+shall we trade shops?
+
+#### 171
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{44}, if you don't mind,{01}
+shall we trade shops?
+
+#### 173
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Thank you. May the Goddess{01}
+protect this shop too...
+
+#### 174
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This shop is full{01}
+of my love!
+
+#### 175
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I feel this shop would be{01}
+happier if someone else{01}
+bought it.
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Excuse me, would anyone take{01}
+Kiryl's dear, dear shop off{01}
+his hands?
+
+#### 177
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The Goddess has told me to{01}
+make it a checkpoint.
+
+#### 178
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I wish to see everyone's{01}
+smiles, so a circus it is.
+
+#### 179
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A balloonport here should{01}
+be of use to everyone. Not{01}
+that I'll ride it, mind you...
+
+#### 180
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}With a shrine built here,{01}
+everyone shall find joy.{01}
+Now, let us pray...
+
+#### 181
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Offering a place to rest{01}
+is also my duty.
+
+#### 182
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Estate agencies seem a bit{01}
+scary, but I'd like to{01}
+change that image.
+
+#### 183
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The Goddess has told me to{01}
+make it a Wood Shop.
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, how very cheap!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}At this price, I feel like{01}
+I got a bargain.
+
+#### 188
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}This is Tsarevna's shop!?{01}
+Then I must pay more,{01}
+much more...
+
+#### 198
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}For some reason, I feel close{01}
+to Luigi. Are we alike{01}
+somehow?
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{44}'s shop was cheap.{01}
+What a help!
+
+#### 210
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}What a pricey shop...{01}
+My purse is lighter now.
+
+#### 211
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Hmmm... From now on, I must{01}
+think about which shops I{01}
+land on...
+
+#### 214
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}What a wonderful shop...{01}
+Why, it's Tsarevna's! Then I{01}
+must pay even more...!!
+
+#### 234
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{44}'s shop is a little{01}
+pricey. My purse...
+
+#### 236
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Has Kiryl done some evil{01}
+deed to deserve this...?
+
+#### 237
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}F-from tomorrow, I'll live{01}
+on water alone for a while...
+
+#### 240
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Even for Tsarevna's shop,{01}
+this sum is very, very hard.{01}
+...Sniff, sniff.
+
+#### 260
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...Sniff, sniff.
+
+#### 262
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Closed? What a pity.{01}
+I'll stop by again.
+
+#### 263
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Half price, you say? I feel a{01}
+little bad, so I'll come{01}
+shopping again.
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you for the free visit.{01}
+In return, please stop by{01}
+my shop next time!
+
+#### 265
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Huh, isn't it pricier than{01}
+usual...? Oh, not that I{01}
+doubt you, of course.
+
+#### 266
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A little pricey today, isn't{01}
+it? Well, it can't be helped.
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}While it's cheap, I might as{01}
+well stock up on things.
+
+#### 268
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}On the leader's shop...{01}
+I must plan my moves better.{01}
+My apologies, everyone.
+
+#### 269
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}In hard times, helping each{01}
+other is what matters.
+
+#### 270
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Hmm! I've fallen below the{01}
+target. Has the Goddess{01}
+forsaken me...?
+
+#### 271
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I forgot to get stocks ready.{01}
+I must get some quickly.
+
+#### 272
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}I must protect this shop no{01}
+matter what. Maybe I should{01}
+cast Buff on it too...?
+
+#### 273
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Investing? Don't go wasting{01}
+gold without thinking.
+
+#### 274
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, it's grown so large!{01}
+Will Tsarevna praise me...?
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahh, forgive Kiryl for{01}
+profiting in such a way.{01}
+...Hee hee hee.
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Rising stocks make me so{01}
+cheerful. Tra-la-la...
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Just one more step! Now no{01}
+one can say Kiryl never{01}
+finishes the job!!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, this shop shall{01}
+bring my sweet life... Oh,{01}
+no, nothing... Heh heh.
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}...The time has come! To the{01}
+goal, straight to Tsarevna...{01}
+I mean, to the bank!
+
+#### 280
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Little by little, step by{01}
+step! That's the way of{01}
+a priest.
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The very first step. From{01}
+here it will grow and grow.{01}
+...I'm so moved.
+
+#### 282
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What shall I name this{01}
+shop...? Have you any{01}
+good ideas?
+
+#### 283
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This district may become a{01}
+precious place to me. I must{01}
+guard it well.
+
+#### 284
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll make this a Weapon Shop.{01}
+Maybe Tsarevna will come{01}
+by... Hee hee.
+
+#### 285
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If I can, I'd like to paint{01}
+this district my color. And{01}
+then Tsarevna... Oh, no...
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Buying this much makes{01}
+my face grin all by itself.{01}
+...Heh heh heh.
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}One step from dominating!{01}
+How exciting... So exciting.
+
+#### 288
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If I dominate this district,{01}
+then I shall tell her...{01}
+Ahh, no! I mustn't!
+
+#### 289
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}So many shops of mine...{01}
+Kiryl is deeply, deeply{01}
+moved! ...Sniffle.
+
+#### 290
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm terribly sorry. I didn't{01}
+mean to get in your way...
+
+#### 291
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Before I knew it, my purse{01}
+had gotten lighter...
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The Goddess has told me to{01}
+take this land.
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}As a priest, I cannot ignore{01}
+a dangerous land, after all.
+
+#### 294
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Sometimes I think one must{01}
+act on a whim.
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A checkpoint is the best use{01}
+of this spot!
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I hope this circus will bring{01}
+smiles to everyone.
+
+#### 297
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll make this a balloonport,{01}
+but don't you think people{01}
+should walk on the ground?
+
+#### 298
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Let us build a shrine here{01}
+and pray for everyone's safe{01}
+travels.
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}It may be a bar, but I hope{01}
+it becomes a place where{01}
+hearts can rest.
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right now, I believe an{01}
+estate agency is best here.
+
+#### 301
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The Goddess has told me this{01}
+should be a Wood Shop!
+
+#### 302
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ahh, no gold to buy a vacant{01}
+plot... Oh, dear me.
+
+#### 303
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}With each promotion, I feel{01}
+one step closer to the{01}
+Goddess.
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You must rest when you can,{01}
+or your body won't hold out.{01}
+Good niiight.
+
+#### 305
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Everyone was lucky.{01}
+Since we have the chance,{01}
+let's rest nice and long.
+
+#### 306
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Landing right on the bank{01}
+brings a small joy, doesn't{01}
+it? ...Ahh, bliss.
+
+#### 307
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Let us pray that good{01}
+fortune visits all of{01}
+you too.
+
+#### 308
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ahh, how blessed I am!{01}
+Sob, sob... The tears...
+
+#### 309
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}How about we all talk until{01}
+morning for once?{01}
+...Hey, no falling asleep!!
+
+#### 310
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...That was a little scary.{01}
+J-just a little, okay?
+
+#### 311
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...My heart's pounding.{01}
+Ahh, that was scary...
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Changing direction lets me{01}
+think up all sorts of plans{01}
+for my next move.
+
+#### 313
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh, good deeds really do pay{01}
+off at times like this.
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A salary out of nowhere...{01}
+All my daily prayers have{01}
+paid off... I'm so moved.
+
+#### 315
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh...! Well, a day like this{01}
+is fine now and then. This,{01}
+too, is a trial from above.
+
+#### 316
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Luck seems to be on my side.{01}
+I hope I haven't used it{01}
+all up...
+
+#### 317
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}To receive such a card...{01}
+Kiryl is so moved!!
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you, everyone.{01}
+I will never waste{01}
+this gold!
+
+#### 319
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Treasuring even a small{01}
+sum is one of a priest's{01}
+duties.
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Why, a goodybag! You simply{01}
+must stop by my shop!
+
+#### 321
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Healie's suits must have{01}
+Heal cast on them!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lakitu, if you keep troubling{01}
+everyone, the Goddess will{01}
+be angry with you.
+
+#### 323
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}This too is the Goddess's{01}
+guidance. It's not my fault.
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Believe, and you shall be{01}
+saved. That's just how I{01}
+feel right now.
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh... Kiryl is not one to{01}
+give up over this much...{01}
+...Sniff, sniff.
+
+#### 326
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I save my gold diligently,{01}
+so this much is no problem{01}
+at aaall.
+
+#### 327
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Is it all right for someone{01}
+like me to draw such{01}
+a card...?
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I can't even cast Zoom, yet{01}
+I can buy any shop I like.{01}
+What a handy card.
+
+#### 329
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}A-a priest using such a sly{01}
+trick... But then again...{01}
+It's strategy... Forgive me.
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Good thing I collected those{01}
+mini medals! Every little{01}
+bit adds up to domination!
+
+#### 331
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}So this is called the Mini{01}
+Medal district. Finding one{01}
+is a little happiness.
+
+#### 332
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Soon I'll need cash for my{01}
+sweet life, so I'll sell{01}
+my stocks.
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Has the Goddess{01}
+forsaken me...?
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}It seems I need much, much{01}
+more devotion... Sniff, sniff.
+
+#### 335
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm Kiryl, priest of{01}
+Zamoksva. I look forward{01}
+to playing with you today.
+
+#### 337
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}May blessings be upon{01}
+beloved {0D}!
+
+#### 339
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}In hard times, a prayerful{01}
+heart matters most. Let us{01}
+do our best, {0D}.
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You're strong, {0D}.{01}
+...You're not cheating or{01}
+anything, are you?
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}A fine contest, {0D}.{01}
+But I, too, have something{01}
+I must protect.
+
+#### 345
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Even if it's hard now, the{01}
+day of reward will come.{01}
+Keep going, {0D}!
+
+#### 347
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...Time for my trusty Whack...{01}
+Oh, no, nothing at all.{01}
+But then again... mutter...
+
+#### 349
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Are you okay, {0D}?{01}
+I understand how you feel,{01}
+but please forgive me.
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, are you sure{01}
+you're all right paying{01}
+me so much?
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thank you, {0D}.{01}
+I'll put this gold toward{01}
+my next plans!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}To receive so much...{01}
+Kiryl is so moved!{01}
+...Sniffle.
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmm! Not bad, {0D}.{01}
+Do come again when my{01}
+shop is open.
+
+#### 359
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, you're careful{01}
+about saving too, I see.
+
+#### 361
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}...Today's a free visit, so{01}
+enjoy yourself to your{01}
+heart's content.
+
+#### 363
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Days like this happen.{01}
+Tomorrow is another day,{01}
+as they say. Chin up.
+
+#### 365
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That shop costs more than{01}
+usual, so I feel a bit bad...{01}
+Thank you, {0D}.
+
+#### 367
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}To draw in customers, flat-{01}
+rate days are needed, I{01}
+suppose... Sob, sob.
+
+#### 369
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Bad luck comes with any{01}
+contest. {0D},{01}
+don't lose heart.
+
+#### 371
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Just like you, {0D}.{01}
+You've thought it through.{01}
+I can't let my guard down.
+
+#### 373
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, amazing...{01}
+So that's the famous{01}
+stock-up investing!
+
+#### 375
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wow... that's amazing.{01}
+I could never climb a{01}
+building so tall.
+
+#### 377
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}When did you build this!?{01}
+Truly, {0D}, you are{01}
+not to be underestimated.
+
+#### 379
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}You're close to winning.{01}
+But don't let your{01}
+guard down!
+
+#### 380
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}So there are strong women in{01}
+this world besides Tsarevna.
+
+#### 381
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Lucky {0D}... Is luck{01}
+passing me by because I{01}
+don't pray enough...?
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm! So close to dominating.{01}
+O Goddess...! Phew. There,{01}
+I prayed for {0D}.
+
+#### 385
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Dominating a district is{01}
+wonderful. Would you leave{01}
+one shop to me?
+
+#### 387
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...{0D}... I had finally{01}
+dominated it... How cruel...{01}
+Sniff, sniff.
+
+#### 389
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Buying my precious shop...{01}
+Whack... Whack...
+
+#### 391
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Buying out the checkpoint!?{01}
+{0D}, you only{01}
+had to ask for it.
+
+#### 393
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Buying out the circus!?{01}
+Have you thought up some{01}
+fun circus act?
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmmm! I-I don't need such{01}
+a thing! I'll walk on the{01}
+ground just fine!!
+
+#### 397
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}May divine punishment{01}
+not fall upon {0D}.
+
+#### 399
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}D-do you plan to hire bunny{01}
+girls? Oh, not that I want{01}
+to see them...
+
+#### 401
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Buying an estate agency...{01}
+Some tremendous scheme...?
+
+#### 403
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Have you no mercy,{01}
+{0D}...?{01}
+...Sniff, sniff.
+
+#### 405
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}{0D}, you have no{01}
+love or pity in your heart,{01}
+do you...
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Keep that up, and one day,{01}
+BOOM! Divine punishment{01}
+will come down on you!
+
+#### 409
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A checkpoint...? Doesn't{01}
+something like that spoil{01}
+the fun of travel?
+
+#### 411
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'd like to come see it with{01}
+Tsarevna next time.
+
+#### 413
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Wow, that looks handy. Eh,{01}
+I may use it too? Umm...{01}
+I'll pass, thank you!
+
+#### 415
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A fine attitude, {0D}.{01}
+Let us pray together.
+
+#### 417
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}...Are there bunny girls?{01}
+Ah! N-nothing, nothing!
+
+#### 419
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}, will you use{01}
+the estate agency to{01}
+flip land?
+
+#### 421
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A Wood Shop...{01}
+Some sort of plan,{01}
+perhaps...?
+
+#### 423
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Congratulations! Shall we{01}
+go to Laissez Fayre with that{01}
+salary, {0D}?
+
+#### 424
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Congratulations!{01}
+{0D}, let's spend that{01}
+salary wisely!
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A day off is rare, so it's{01}
+important to stretch your{01}
+wings. Rest well.
+
+#### 427
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Which way will you go next?{01}
+Thinking it over is half{01}
+the fun.
+
+#### 429
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, let us thank{01}
+the Goddess even for small{01}
+joys. The heart matters.
+
+#### 430
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Would you donate that{01}
+commission to the church?
+
+#### 433
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Talking all together now and{01}
+then isn't so bad.
+
+#### 435
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Warping always surprises me.{01}
+Actually, Tsarevna doesn't{01}
+like it either.
+
+#### 437
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}'s deeds must be{01}
+the Goddess's guidance!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm glad I held stocks here.{01}
+I thank the Goddess{01}
+and {0D}!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}O Goddess! Bless the{01}
+generous heart of{01}
+{0D}!!
+
+#### 443
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}...So {0D} is that{01}
+kind of person.{01}
+...Sigh.
+
+#### 445
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}You can go either way next,{01}
+so it may be good to think{01}
+it over.
+
+#### 447
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If it were me, I'd fly to{01}
+Tsarevna anytime...{01}
+Oh, nothing!
+
+#### 449
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I was going to draw that{01}
+card next...{01}
+...Sniff, sniff.
+
+#### 451
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Resting now and then is{01}
+important in life too,{01}
+{0D}.
+
+#### 453
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A bonus? How enviable. Why{01}
+not visit my shop with it?{01}
+Offerings are welcome too!
+
+#### 455
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'd rather have a portrait{01}
+of Tsarevna than a card{01}
+like that!
+
+#### 457
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}This much doesn't hurt{01}
+one bit... Not at aaall.
+
+#### 459
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Do things like that, and the{01}
+Goddess will scold you.{01}
+...Sniff, sniff.
+
+#### 461
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}A price hike is enviable, but{01}
+this much is nothing to fear.
+
+#### 463
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}If this gets you down,{01}
+victory is far away,{01}
+{0D}.
+
+#### 465
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Times like this happen.{01}
+Don't lose heart!
+
+#### 467
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Just like you, {0D}.{01}
+Luck is with you. A prayerful{01}
+heart is what matters.
+
+#### 469
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I had my eye on that shop{01}
+too... Sniff, sniff.
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}...Pant, pant...{01}
+I-I wasn't scared at all!{01}
+...Gulp.
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}O Goddess! Punish the{01}
+wicked heart of{01}
+{0D}!!
+
+#### 475
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}The Goddess is with me. Those{01}
+who believe shall be saved.{01}
+I won't lose!!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Blessings upon {0D},{01}
+returned safe and sound!{01}
+Welcome back, {0D}!
+
+#### 499
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}! There's a face{01}
+coming out of your mouth!
+
+#### 503
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That mask... Doesn't it make{01}
+you want to chant, "Turn{01}
+back! Turn back"?
+
+#### 509
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}You won't shoot anything,{01}
+will you? ...Gulp.
+
+#### 511
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, what a face!{01}
+It's so scary, I can't{01}
+look you in the eye...
+
+#### 517
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Oh! That hat!{01}
+Wh-where do they sell it!?
+
+#### 518
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That hat's the same as{01}
+Tsarevna's, isn't it? It{01}
+suits {0D} too.
+
+#### 519
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Could you be a member of my{01}
+fan club!? Well, well,{01}
+Kiryl is so moved!
+
+#### 520
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmmm! Even in that hat, my{01}
+heart already belongs to{01}
+Tsarevna Alena...!
+
+#### 535
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh! Bunny ears!{01}
+But on you... well,{01}
+you know?
+
+#### 536
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, those bunny{01}
+ears suit you sooo well!
+
+#### 563
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}It looks a bit like{01}
+a Rockbomb. I'm a little{01}
+scared...
+
+#### 564
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}{0D}, perhaps you{01}
+should change into something{01}
+more girly...
+
+#### 573
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}{0D}... That's{01}
+Tsarevna's outfit,{01}
+you know...
+
+#### 574
+{3A:0006}{3B:0000}{3C:0000}{3D:0002}Huh, Tsarevna...?{01}
+Oh, it's just {0D}!
+
+#### 575
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Just because you're wearing{01}
+my outfit, don't go lying{01}
+that you're Kiryl.
+
+#### 589
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}, that outfit...!{01}
+C-can you even move?
+
+#### 593
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}{0D}, that outfit is{01}
+a bit much...
+
+#### 594
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}! A bunny suit?{01}
+What a treat for us all!
+
+#### 601
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}, when did you{01}
+learn Frizz!?
+
+#### 602
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, casting Frizz all{01}
+over the place is dangerous.
+
+#### 605
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}If I eat that flower, will{01}
+I be able to cast Frizz too?
+
+#### 621
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}! Never, ever{01}
+show those Iron Claws{01}
+to Tsarevna!
+
+#### 627
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, something's{01}
+behind you. My imagination?{01}
+Don't tell me... a ghost!?
+
+#### 649
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Poison? How terrible!{01}
+I must cast Squelch{01}
+on you!
+
+#### 663
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}It's {0D}, right?{01}
+As if I'd ever mistake{01}
+{0D} for Tsarevna!
+
+#### 665
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, we match!{01}
+Team Kiryl, let's do our best!{01}
+Hip, hip, hooray!
+
+#### 721
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}{0D}, that gear...{01}
+Could you be a descendant{01}
+of the Zenithians!?
+
+#### 723
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Don't tell me {0D} was{01}
+the hero all along!{01}
+I never had any idea!
+
+#### 729
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, a man in a{01}
+bunny suit just isn't very{01}
+charming!
+
+#### 730
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Your bunny look is lovely,{01}
+{0D}, but I'd love to{01}
+see Tsarevna as a bunny.
+
+#### 738
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Is Tsarevna drawn to people{01}
+like {0D}...?{01}
+Sniff, sniff.
+
+#### 741
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}May the Goddess bless both{01}
+{0D} and Angelo.
+
+#### 789
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}If only Tsarevna were as{01}
+graceful as {0D}...{01}
+Sigh.
+
+#### 792
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Watching Angelo, I fear{01}
+people will think priests{01}
+are all gadabouts...
+
+#### 840
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}If {0D} gets on a roll,{01}
+I might lose... Oh, no,{01}
+do your best, of course!
+
+#### 843
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}A-Angelo! Even I will{01}
+get angry, you know!
+
+#### 891
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, are you okay?{01}
+We're rooting for you with{01}
+all our hearts.
+
+#### 894
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, now is the{01}
+time to endure. Hard work{01}
+always pays off.
+
+#### 942
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Tsarevna, am I really{01}
+that hopeless...?{01}
+Sniff, sniff.
+
+#### 945
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}...Angelo. Let us give up{01}
+gambling. The Goddess will{01}
+be angry.
+
+#### 996
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D}, how radiant!{01}
+Just like a red rose.
+
+#### 1044
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Wh... Ahem. Tsarevna, I have{01}
+never learned any such{01}
+spell.
+
+#### 1047
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Very well, my trusty spell...!{01}
+...Angelo, was that truly{01}
+a voice from heaven?
+
+#### 1095
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Tsarevna, let's plan how to{01}
+defeat... I mean, stop{01}
+{0D} together!
+
+#### 1098
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}{0D} is nearly at{01}
+the goal! Then I'll use the{01}
+sands of time to undo it!
+
+#### 1146
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Congratulations,{01}
+{0D}. I await your{01}
+further devotion.
+
+#### 1149
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Congratulations,{01}
+{0D}. Little by little,{01}
+step by step, you advance.
+
+#### 1197
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Congratulations. Just{01}
+because you were promoted,{01}
+don't kick down any walls.
+
+#### 1200
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}The Goddess surely sees{01}
+right through Angelo's{01}
+ulterior motives too.
+
