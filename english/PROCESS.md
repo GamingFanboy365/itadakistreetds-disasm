@@ -1172,6 +1172,19 @@ How the work is done, in general:
   strokes' right and bottom pixels in the shadow colour. 22 rows tall: the
   panel's inside exactly. Colours 8 (light blue), a, f (navy) on 4.
 
+## The collection's character, card and music pages (Other_scene/colle_other)
+
+* `colle_other_bg.icg`, all six maps loaded through `ColleOther_MakeFilePath`.
+  `colle_other_bg` and `_bg_1` are 64 tiles wide, stored as two 32x32
+  screen blocks one after the other: bglabels reads them 32 wide and 64
+  tall, the right half under the left.
+* キャラクター紹介 Profile (the same panel as free play's, `font=20`); 名前
+  Name and 表情 Face (the six expression buttons beside it) in the 10-pixel
+  font, the 12-pixel one being too wide for the 24-pixel tabs; 残り Left
+  (chance cards not yet found, before the count and /100; the old word
+  starts on row 171, so the box takes the whole strip); 曲名 Title over the
+  music list.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
