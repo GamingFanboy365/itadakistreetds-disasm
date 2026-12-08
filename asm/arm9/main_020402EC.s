@@ -8019,8 +8019,8 @@ WlComm_DefaultOnError: @ 0x02046760
 data_02046774: @ 0x02046774
 	.word Comm_DisconnectErrorScreen
 
-	arm_func_start func_02046778
-func_02046778: @ 0x02046778
+	arm_func_start WlComm_OnDataSharingStarted
+WlComm_OnDataSharingStarted: @ 0x02046778
 	push {r3, lr}
 	ldrh r1, [r0]
 	cmp r1, #0xe
@@ -8028,7 +8028,7 @@ func_02046778: @ 0x02046778
 	ldrh r0, [r0, #4]
 	cmp r0, #0xa
 	popne {r3, pc}
-	bl func_0204BD28
+	bl WirelessFs_OnMpStarted
 	pop {r3, pc}
 
 	arm_func_start List_ArrayDtor
@@ -8436,8 +8436,8 @@ data_02046C70: @ 0x02046C70
 data_02046C74: @ 0x02046C74
 	.word List_ArrayDtor
 
-	arm_func_start func_02046C78
-func_02046C78: @ 0x02046C78
+	arm_func_start WlComm_OnWmIndication
+WlComm_OnWmIndication: @ 0x02046C78
 	push {r4, lr}
 	ldrh r0, [r0, #4]
 	cmp r0, #0x16
@@ -8607,13 +8607,13 @@ data_02046EC0: @ 0x02046EC0
 	.word 0x00000352
 	.global data_02046EC4
 data_02046EC4: @ 0x02046EC4
-	.word func_02046C78
+	.word WlComm_OnWmIndication
 	.global data_02046EC8
 data_02046EC8: @ 0x02046EC8
 	.word 0x021A81A0
 	.global data_02046ECC
 data_02046ECC: @ 0x02046ECC
-	.word func_02046778
+	.word WlComm_OnDataSharingStarted
 	.global data_02046ED0
 data_02046ED0: @ 0x02046ED0
 	.word 0x020BB980
@@ -8847,17 +8847,17 @@ data_02047170: @ 0x02047170
 	.word 0x021A81A0
 	.global data_02047174
 data_02047174: @ 0x02047174
-	.word func_02047790
+	.word WlComm_RecvCallbackNop
 
-	arm_func_start func_02047178
-func_02047178: @ 0x02047178
+	arm_func_start WlComm_FinalizeWireless
+WlComm_FinalizeWireless: @ 0x02047178
 	push {r3, lr}
 	bl Wireless_Finalize
 	mov r0, #1
 	pop {r3, pc}
 
-	arm_func_start func_02047188
-func_02047188: @ 0x02047188
+	arm_func_start WlComm_IsWirelessState0
+WlComm_IsWirelessState0: @ 0x02047188
 	push {r3, lr}
 	bl Wireless_GetSysState
 	cmp r0, #0
@@ -8865,8 +8865,8 @@ func_02047188: @ 0x02047188
 	movne r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_020471A0
-func_020471A0: @ 0x020471A0
+	arm_func_start WlComm_WirelessFsCallback
+WlComm_WirelessFsCallback: @ 0x020471A0
 	push {r3, lr}
 	cmp r0, #0
 	beq .L_020471D4
@@ -8902,12 +8902,12 @@ WlComm_AllocFreeCallback: @ 0x020471E0
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_0204720C
-func_0204720C: @ 0x0204720C
+	arm_func_start WlComm_Vt74
+WlComm_Vt74: @ 0x0204720C
 	bx lr
 
-	arm_func_start func_02047210
-func_02047210: @ 0x02047210
+	arm_func_start WlComm_Vt78Finalize
+WlComm_Vt78Finalize: @ 0x02047210
 	ldr ip, data_02047218
 	bx ip
 	.global data_02047218
@@ -9323,8 +9323,8 @@ WlComm_QueueSend: @ 0x020476E0
 data_0204778C: @ 0x0204778C
 	.word 0x04000208
 
-	arm_func_start func_02047790
-func_02047790: @ 0x02047790
+	arm_func_start WlComm_RecvCallbackNop
+WlComm_RecvCallbackNop: @ 0x02047790
 	stmdb sp!, {r3}
 	sub sp, sp, #0x84
 	add sp, sp, #0x84
@@ -9675,12 +9675,12 @@ List_Insert: @ 0x02047BDC
 	add r0, sp, #4
 	mov r2, r8
 	strb r3, [sp]
-	bl func_0204802C
+	bl ListNodePtr_Construct
 	add r1, sp, #4
 	ldr r2, [r1]
 	add r0, sp, #8
 	add r1, r6, #4
-	bl func_02048034
+	bl ListNodeHolder_Construct
 	ldr r0, [sp, #0xc]
 	adds r1, r0, #8
 	ldrne r0, [r4]
@@ -9722,7 +9722,7 @@ List_InitEmpty: @ 0x02047CB0
 	add r0, r4, #4
 	strb r1, [r2]
 	ldr r1, [r2]
-	bl func_02048028
+	bl List_InitEmptyNop
 	add r1, r4, #4
 	str r1, [r1, #4]
 	mov r0, r4
@@ -9934,8 +9934,8 @@ WlComm_HasFourMembers: @ 0x02047F50
 	mov r0, r4
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02047F90
-func_02047F90: @ 0x02047F90
+	arm_func_start WlComm_GetLinkLevel
+WlComm_GetLinkLevel: @ 0x02047F90
 	push {r3, lr}
 	bl Wireless_GetSysState
 	cmp r0, #0
@@ -9988,30 +9988,30 @@ ListIter_Construct: @ 0x0204800C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02048048
+	bl ListIter_ConstructNop
 	mov r0, r5
 	str r4, [r5]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02048028
-func_02048028: @ 0x02048028
+	arm_func_start List_InitEmptyNop
+List_InitEmptyNop: @ 0x02048028
 	bx lr
 
-	arm_func_start func_0204802C
-func_0204802C: @ 0x0204802C
+	arm_func_start ListNodePtr_Construct
+ListNodePtr_Construct: @ 0x0204802C
 	str r2, [r0]
 	bx lr
 
-	arm_func_start func_02048034
-func_02048034: @ 0x02048034
+	arm_func_start ListNodeHolder_Construct
+ListNodeHolder_Construct: @ 0x02048034
 	push {r0, r1, r2, r3}
 	ldr r2, [sp, #8]
 	stm r0, {r1, r2}
 	add sp, sp, #0x10
 	bx lr
 
-	arm_func_start func_02048048
-func_02048048: @ 0x02048048
+	arm_func_start ListIter_ConstructNop
+ListIter_ConstructNop: @ 0x02048048
 	bx lr
 
 	arm_func_start MbChildComm_Construct
@@ -10343,7 +10343,7 @@ data_0204847C: @ 0x0204847C
 	.word 0x021A8280
 	.global data_02048480
 data_02048480: @ 0x02048480
-	.word func_020471A0
+	.word WlComm_WirelessFsCallback
 	.global data_02048484
 data_02048484: @ 0x02048484
 	.word WlComm_AllocFreeCallback

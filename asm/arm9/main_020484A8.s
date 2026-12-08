@@ -624,7 +624,7 @@ MbChildComm_UpdateState: @ 0x02048898
 	bl Wireless_Reset
 	b .L_02049354
 .L_02048C08:
-	bl func_02047178
+	bl WlComm_FinalizeWireless
 	cmp r0, #0
 	beq .L_02049354
 	ldr r0, data_0204936C
@@ -2077,7 +2077,7 @@ MbParentComm_UpdateState: @ 0x02049E24
 	b .L_02049F3C
 .L_02049F14:
 	mov r0, r4
-	bl func_02047178
+	bl WlComm_FinalizeWireless
 	cmp r0, #0
 	beq .L_02049F3C
 	ldr r0, data_02049F44
@@ -2086,7 +2086,7 @@ MbParentComm_UpdateState: @ 0x02049E24
 	b .L_02049F3C
 .L_02049F34:
 	mov r0, r4
-	bl func_02047188
+	bl WlComm_IsWirelessState0
 .L_02049F3C:
 	mov r0, #1
 	pop {r4, pc}
@@ -2166,7 +2166,7 @@ data_0204A030: @ 0x0204A030
 	.word 0x020B7D28
 	.global data_0204A034
 data_0204A034: @ 0x0204A034
-	.word func_020471A0
+	.word WlComm_WirelessFsCallback
 	.global data_0204A038
 data_0204A038: @ 0x0204A038
 	.word WlComm_AllocFreeCallback
@@ -4345,8 +4345,8 @@ data_0204BD20: @ 0x0204BD20
 data_0204BD24: @ 0x0204BD24
 	.word func_0204B670
 
-	arm_func_start func_0204BD28
-func_0204BD28: @ 0x0204BD28
+	arm_func_start WirelessFs_OnMpStarted
+WirelessFs_OnMpStarted: @ 0x0204BD28
 	push {r4, lr}
 	ldr r0, data_0204BD98
 	mov r2, #1

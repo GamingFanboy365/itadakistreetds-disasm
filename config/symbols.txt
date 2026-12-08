@@ -10155,19 +10155,28 @@ arm9 020467C4 WlComm_Construct           # vtable 0x020BF618 then 0x020BB98C, [0
 arm9 02046898 WlComm_Destruct            # vtable 0x020BB98C[0]: Wireless_GetSysState state waits (as Comm_ForceDestroy), clears 0x021BA624 bit 1, Mem_Free buffers, List_Destruct(+0x150), CxxRt_CleanupArray
 arm9 020469E0 WlComm_Delete              # vtable 0x020BB98C[1]: as WlComm_Destruct, then Mem_FreeThunk(this)
 arm9 02046B30 WlComm_DestructBase        # same code as WlComm_Destruct; called by MbChildComm_Destruct/Delete and the 0x020BC1AC destructors
-arm9 02046CCC WlComm_StartBase           # Wireless_Initialize, Wireless_SetGgid(0x352), Wireless_SetIndCallback(func_02046C78), resets +0x15C..+0x17C, 10 x 0x78 send and 4 x 10 recv buffers (Mem_AllocAligned), sets 0x021BA624 bit 1; vt+8 of both derived classes
+arm9 02046CCC WlComm_StartBase           # Wireless_Initialize, Wireless_SetGgid(0x352), Wireless_SetIndCallback(WlComm_OnWmIndication), resets +0x15C..+0x17C, 10 x 0x78 send and 4 x 10 recv buffers (Mem_AllocAligned), sets 0x021BA624 bit 1; vt+8 of both derived classes
 arm9 02046ED8 WlComm_UpdateBase          # jump table on Wireless_GetSysState (0-10): error states call +0xC or WlComm_DefaultOnError; connected: WlComm_SendMemberEvents, WlComm_HandleMemberEventPackets, vt+0x7C
 arm9 0204703C WlComm_CloseEntry          # 0x021A81A0 +8 = 0; mode 0: WM_SetEntry(WlComm_OnCloseEntry, FALSE), other results than 0/2 -> OS_Terminate; mode 1: +8 = 1
 arm9 02047090 WlComm_OnCloseEntry        # WM_SetEntry callback: result +2 == 0 -> 0x021A81A0 +8 = 1, else OS_Terminate
 arm9 020470B8 WlComm_IsEntryClosed       # 0x021A81A0 +8 (set by WlComm_CloseEntry / WlComm_OnCloseEntry); AvatarTradeWl callers
 arm9 020470C8 WlComm_Create              # (mode, unused, arg): deletes the old [0x021BF238] (vt+0x14, vt+4); mode 0: 0x188 bytes + MbParentComm_Construct, else 0x48C + MbChildComm_Construct; 0x021A81A0 = mode, +4 = arg
 arm9 020471E0 WlComm_AllocFreeCallback   # (unused, size, ptr): ptr NULL -> Mem_AllocAligned(size, 0x20), else Mem_Free(ptr), 0; passed to WirelessFs_StartChild by MbChildComm_Start and MbParentComm_StartWirelessParent
+arm9 02046778 WlComm_OnDataSharingStarted # passed to Wireless_SetDataSharingStartedCb by WlComm_StartBase when 0x021A81A0+4 == 1: arg +0 == 0xE and +4 == 0xA -> WirelessFs_OnMpStarted
+arm9 02046C78 WlComm_OnWmIndication      # passed to Wireless_SetIndCallback by WlComm_StartBase: arg +4 == 0x16 -> comm [0x021BF238] +0xC(1, Wireless_GetLastError()), or WlComm_DefaultOnError(1, ..) when +0xC is NULL
+arm9 02047178 WlComm_FinalizeWireless   # (comm): Wireless_Finalize, returns 1; MbChildComm_UpdateState, MbParentComm_UpdateState
+arm9 02047188 WlComm_IsWirelessState0   # (comm): 1 when Wireless_GetSysState() == 0; MbParentComm_UpdateState
+arm9 020471A0 WlComm_WirelessFsCallback # (arg): NULL -> WirelessFs_GetState(); *arg == 1 -> Wireless_SetMpFrequency(1), comm [0x021BF238] +0x164 = 1; passed to WirelessFs_StartChild (MbChildComm_Start) and WirelessFs_StartParent (MbParentComm_StartWirelessParent)
+arm9 0204720C WlComm_Vt74               # bx lr; vtable 0x020BB98C slot 0x74 (MbChildComm/MbParentComm override it)
+arm9 02047210 WlComm_Vt78Finalize       # tail-calls Wireless_Finalize; slot 0x78 of the WlComm, MbChildComm and MbParentComm vtables
+arm9 02047790 WlComm_RecvCallbackNop    # empty (0x84-byte frame only); passed to Wireless_SetRecvCallback when the comm object is created
 arm9 0204721C WlComm_VBlankTransfer      # vtable 0x020BB98C +0x10 (VBlank_Handler): when vt+0x38 / members: sends the send-list head (Wireless_IsSharedDataComplete/Wireless_StepDataSharing), copies other aids' data (Wireless_GetSharedData) into recv buffers + List_Insert
 arm9 02047588 List_Remove                # (list, iterator pair, &value): List_EraseRange of every node whose value (+8) equals *value
 arm9 0204764C WlComm_GetMyAid            # vtable 0x020BB98C +0x4C: tail call Wireless_GetOwnAid; WifiComm_GetMyAid counterpart (DWC_GetMyAID)
 arm9 02047658 WlComm_HasOtherMembers     # vtable 0x020BB98C +0x40: vt+0x54 member mask != 1
 arm9 02047678 WlComm_GetMemberMask       # vtable 0x020BB98C +0x54: Wireless_GetConnectedBitmap(), or'd with MbParent_GetChildBitmap(0) when 0x021A81A0+4 == 1 and MbParent_GetState() not 0/5 (BoardLink_GetCommPlayerMask)
 arm9 020476C8 WlComm_IsReady             # vtable 0x020BB98C +0x38: Wireless_GetSysState() == 5
+arm9 02047F90 WlComm_GetLinkLevel       # vtable 0x020BB98C +0x58: 0 when Wireless_GetSysState() == 0, else Wireless_GetLinkLevel()
 arm9 020476E0 WlComm_QueueSend           # vtable 0x020BB98C +0x2C: (aid): slot +0x15C byte 0 = aid, buffer state 1, header high half = aid, List_Insert into the send list +0x150 with IME off; 0 without a slot
 arm9 020477A4 WlComm_HandleMemberEventPackets  # type 2 packets in the 4 recv lists: +8 == 0 -> Wireless_CallChildConnectedCb/Wireless_CallParentConnectedCb (by mode), +8 == 1 -> Wireless_CallChildDisconnectedCb/Wireless_CallParentDisconnectedCb, with aid +0xC and Wireless_SetConnectedBitmap(+0x10); List_Remove
 arm9 020478C0 WlComm_PostMemberEvent     # (comm, aid, flag): parent only: flag 1 -> +0x170 = 1, +0x174 = aid (AvatarTradeWl_OnCommHook5C); 0 -> +0x178 = 1, +0x17C = aid, +0x17E = mask without aid (OnCommMemberLost callers)
@@ -10191,10 +10200,14 @@ arm9 02047FAC WlComm_SetHook5C           # vtable 0x020BB98C +0x5C: (comm, callb
 arm9 02047FD8 WlComm_SetMemberLostCallback  # vtable 0x020BB98C +0x60: (comm, callback) to Wireless_SetChildDisconnectedCb (mode 0) or Wireless_SetParentDisconnectedCb (ItemTrade_OnCommMemberLost etc.)
 arm9 02048004 WlComm_SetErrorCallback    # vtable 0x020BB98C +0x64: +0xC = callback, used by WlComm_UpdateBase
 arm9 0204800C ListIter_Construct         # (it, node): *it = node, returns it; called by List_InitEmpty (as Ov01ListIter_Construct)
+arm9 02048028 List_InitEmptyNop          # bx lr; called by List_InitEmpty on the sentinel (+4); same position as Ov01List_InitEmptyNop
+arm9 0204802C ListNodePtr_Construct      # (out, unused, node): *out = node; List_Insert on the new 0xC-byte node
+arm9 02048034 ListNodeHolder_Construct   # varargs (out, a, b): out +0 = a, +4 = b; List_Insert with (list +4, node)
+arm9 02048048 ListIter_ConstructNop      # bx lr; called first by ListIter_Construct (as Ov01ListIter_ConstructNop)
 arm9 0204804C MbChildComm_Construct      # WlComm_Construct, vtable 0x020BBFEC, clears 0xC0 bytes at 0x021A8280; WlComm_Create mode 1 (0x48C bytes)
 arm9 02048080 MbChildComm_Destruct       # vtable 0x020BBFEC[0]: Mem_Free(0x021A8240+0xC), WlComm_DestructBase
 arm9 020480C8 MbChildComm_Delete         # vtable 0x020BBFEC[1]: as MbChildComm_Destruct, then Mem_FreeThunk(this)
-arm9 0204826C MbChildComm_Start          # vtable 0x020BBFEC +8: WlComm_StartBase; arg 1 needs boot type 0x027FFC40 == 2 (else OS_Terminate), WirelessFs_StartChild(5, func_020471A0, WlComm_AllocFreeCallback); 32 x 0x18 entries at +0x180
+arm9 0204826C MbChildComm_Start          # vtable 0x020BBFEC +8: WlComm_StartBase; arg 1 needs boot type 0x027FFC40 == 2 (else OS_Terminate), WirelessFs_StartChild(5, WlComm_WirelessFsCallback, WlComm_AllocFreeCallback); 32 x 0x18 entries at +0x180
 arm9 02035D80 BoardMap_UpdateMapObj      # (map obj 0x0219CEAC): BoardMapObj_Update(+0x3C); caller SceneBoard_Update (MapNN_Update path)
 arm9 02035E9C BoardData_Get1C0           # board data 0x021BA624 +0x1C0; BoardMapObj_GetBankSteps picks table +0x28 (non-zero) or +0x2C with it
 arm9 02035EAC BoardData_Is1C0Zero        # BoardData_Get1C0() == 0; caller AiRoute_SearchThread
@@ -10369,6 +10382,7 @@ arm9 0204BA54 WirelessFs_StartParent      # once (0x021B56F0+8): WirelessFs_Init
 arm9 0204BC48 WirelessFs_StartChild       # once (0x021B56F0+8): WirelessFs_InitWork, work +0 = 0, 16 slots of 0x28 bytes, WBT_InitChild(func_0204B670), state +0xC = 1; caller MbChildComm_Start
 arm9 0204BDA0 WirelessFs_End              # frees the table +0x20; child FS_NotifyArchiveAsyncEnd(+0x1C, 5 = FS_RESULT_ERROR), parent WirelessFs_StopReadThread; WBT_End, WM_SetPortCallback(port, NULL), frees the work, clears 0x021B56F0+4/+8
 arm9 0204BEFC WirelessFs_GetState         # work (0x021B56F0+4) +0xC, 0 without work; WirelessFs_RomArchiveProc requires 2
+arm9 0204BD28 WirelessFs_OnMpStarted    # work [0x021B56F0+4] +4 = 1; child (+0 == 0): WM_ReadStatus(+0x780), WBT_SetOwnAid(aid), WBT_RequestSync(1, func_0204B670); parent: +0xC = 2, callback +0x10(0); then WirelessFs_SendMpData; caller WlComm_OnDataSharingStarted
 arm9 0204BF18 WirelessFs_SetChildBitmap   # (bitmap): bitmap & ~1 (aid 0 cleared) -> work +0x8850 with IRQs off
 arm9 0205BF5C NNS_FndGetNthListObject   # [B] list.c order: follows NNS_FndGetPrevListObject (0205BF48); (list, index) loop calling NNS_FndGetNextListObject until the index; callers BoardMenu_*
 arm9 0205C7F8 NNS_FndGetAllocatableSizeForExpHeapEx   # [B] expheap.c order: follows NNS_FndGetTotalFreeSizeForExpHeap (0205C7D0); abs(alignment), walks the free list at +0x24 keeping the largest aligned size (lowest offset on ties); caller Mem_GetAllocatableSize
@@ -10826,7 +10840,7 @@ arm9 02017814 WBT_SetPacketSize   # [B] wbt_api.c: (send, recv): FALSE while the
 arm9 02017850 WBT_NumOfRegisteredBlock   # [B] wbt_api.c: counts the block list (next at +0x28); caller WbtSendResSync
 arm9 0201787C WBT_RegisterBlock   # [B] wbt_api.c: (list, id, user_id, data, size, permission): appends to the block list under OS_DisableInterrupts, copies 32 bytes of user id (WBT_USER_ID_LEN), returns TRUE; caller WirelessFs_StartParent
 arm9 02017938 WBT_UnregisterBlock   # [B] wbt_api.c: (id): unlinks the matching entry from the block list and returns it, NULL if absent
-arm9 020179D8 WBT_RequestSync   # [B] wbt_api.c: (target, callback): posts command 2 (WBT_CMD_REQ_SYNC) via WbtPostCommand; caller func_0204BD28 (WFS child connect)
+arm9 020179D8 WBT_RequestSync   # [B] wbt_api.c: (target, callback): posts command 2 (WBT_CMD_REQ_SYNC) via WbtPostCommand; caller WirelessFs_OnMpStarted (WFS child connect)
 arm9 02017A00 WBT_GetBlockInfo   # [B] wbt_api.c: (target, block_info_no, table, callback): command 6 (WBT_CMD_REQ_GET_BLOCKINFO), copies the 16-pointer table
 arm9 02017A44 WBT_GetBlock   # [B] wbt_api.c: (target, id, recv_buf_table, recv_size, bmp_table, callback): command 4 (WBT_CMD_REQ_GET_BLOCK), copies both 16-pointer tables
 arm9 02017A98 WBT_PutUserData   # [B] wbt_api.c: (target, data, size, callback): size 0..9 (WBT_SIZE_USER_DATA), command 10 (WBT_CMD_REQ_USER_DATA)
@@ -10843,7 +10857,7 @@ arm9 02017B8C WbtPostCommand   # old WBT, descriptive: under OS_DisableInterrupt
 arm9 02017C08 WbtGetBlockList   # old WBT, descriptive: block list head 0x020D19A4+8
 arm9 02017C18 WbtSetBlockList   # old WBT, descriptive: stores the block list head 0x020D19A4+8
 arm9 02017C28 WbtFindBlock   # old WBT, descriptive: (id) -> block list entry with that id, NULL if none
-arm9 02017C5C WBT_SetOwnAid   # [B] wbt_api.c: stores the aid at 0x020B9C78; WBT_InitParent passes 0, InitChild/End -1, the WFS child connect (func_0204BD28) the aid from WM_ReadStatus before WBT_RequestSync
+arm9 02017C5C WBT_SetOwnAid   # [B] wbt_api.c: stores the aid at 0x020B9C78; WBT_InitParent passes 0, InitChild/End -1, the WFS child connect (WirelessFs_OnMpStarted) the aid from WM_ReadStatus before WBT_RequestSync
 arm9 02017C6C WBT_GetOwnAid   # [B] wbt_api.c: returns 0x020B9C78 (read by the WBT packet code to tell parent from child)
 arm9 0201916C MB_ReadMultiBootParentBssDesc   # [B] mb_child.c: copies 0x3C bytes from 0x027FFC40+2 when boot type == 2 (MB_GetMultiBootParentBssDesc inline), gameInfoLength 0x10, magic 1, ggid from ssid, parent/child max size, attribute KS/CS/ENTRY; placed between mb_parent.c and mb_fileinfo.c in this version
 arm9 0201A0A4 MB_GetGameInfoRecvList   # [B] mb_gameinfo.c (reverse source order): usefulGameInfoFlag (mbrsp+2) bit test, &list[index] (0x590 each at +0x10) else NULL; callers MB_FakeEntryToParent, func_0201DC98

@@ -19847,15 +19847,15 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_GetMyAid
 	.word WlComm_GetMemberAids
 	.word WlComm_GetMemberMask
-	.word func_02047F90
+	.word WlComm_GetLinkLevel
 	.word WlComm_SetHook5C
 	.word WlComm_SetMemberLostCallback
 	.word WlComm_SetErrorCallback
 	.word Comm_ClearCallbacks
 	.word WlComm_IsSendQueueEmpty
 	.word 0x00000000
-	.word func_0204720C
-	.word func_02047210
+	.word WlComm_Vt74
+	.word WlComm_Vt78Finalize
 	.word 0x00000000
 	.word 0x6F6D654D
 	.word 0x61207972
@@ -20255,7 +20255,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_GetMyAid
 	.word WlComm_GetMemberAids
 	.word WlComm_GetMemberMask
-	.word func_02047F90
+	.word WlComm_GetLinkLevel
 	.word WlComm_SetHook5C
 	.word WlComm_SetMemberLostCallback
 	.word WlComm_SetErrorCallback
@@ -20263,7 +20263,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_IsSendQueueEmpty
 	.word MbChildComm_Vt70
 	.word MbChildComm_Vt74
-	.word func_02047210
+	.word WlComm_Vt78Finalize
 	.word MbChildComm_UpdateState
 	.word 0x465F424D
 	.word 0x53454B41
@@ -20367,7 +20367,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_GetMyAid
 	.word WlComm_GetMemberAids
 	.word WlComm_GetMemberMask
-	.word func_02047F90
+	.word WlComm_GetLinkLevel
 	.word WlComm_SetHook5C
 	.word WlComm_SetMemberLostCallback
 	.word WlComm_SetErrorCallback
@@ -20375,7 +20375,7 @@ gMsgFilePaths: @ 0x020B85E8
 	.word WlComm_IsSendQueueEmpty
 	.word MbParentComm_Vt70
 	.word MbParentComm_Vt74
-	.word func_02047210
+	.word WlComm_Vt78Finalize
 	.word MbParentComm_UpdateState
 	.word 0x006D6F72
 	.word 0x435F424D
