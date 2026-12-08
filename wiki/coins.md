@@ -93,6 +93,38 @@ Special award 12 counts down (at or below), special award 13 has one
 threshold, and special award 9 has none and is given only at tier 0. Some
 special awards also test player flags first (+0x1CC, +0x218).
 
+## Award names
+
+The result screen names each award from the word table at `0x021E5504`
+and labels the number it compares from the table at `0x021E54B4`
+(`Result_UpdatePage6`), one entry per award in the order above:
+
+| Award | Name | What is compared |
+|---|---|---|
+| main 0 | いただき王 *(Collector)* | いただき総額 *(Total fees)* |
+| main 1 | 不動産王 *(Landlord)* | お店資産 *(Shop value)* |
+| main 2 | 証券王 *(Investor)* | 株もうけ額 *(Stock gains)* |
+| special 0 | お店持ち賞 *(Shop Owner)* | お店の数 *(Shops owned)* |
+| special 1 | 株持ち賞 *(Stockholder)* | 株数 *(Shares owned)* |
+| special 2 | 最大いただき賞 *(Biggest Fee)* | 最大いただき額 *(Biggest fee)* |
+| special 3 | 株下げ名人賞 *(Stock Cutter)* | 株下げ額 *(Stock value cut)* |
+| special 4 | ５倍買い賞 *(Buyout Award)* | ５倍買い回数 *(Buyouts)* |
+| special 5 | いただき回数賞 *(Fee Count)* | いただき回数 *(Fees collected)* |
+| special 6 | ビンゴ賞 *(Bingo Award)* | そろえた列 *(Rows lined up)* |
+| special 7 | あいのり賞 *(Ride-Along)* | もうけ額 *(Earnings)* |
+| special 8 | 破産させ賞 *(Bankrupter)* | 破産させた人数 *(Bankrupted)* |
+| special 9 | 世界制覇賞 *(Conqueror)* | お店の数 *(Shops owned)* |
+| special 10 | 株の花道賞 *(Stocks Only)* | 株もうけ額 *(Stock gains)* |
+| special 11 | お店道一直線賞 *(Shops Only)* | お店資産 *(Shop value)* |
+| special 12 | 節約賞 *(Thrift Award)* | 支払い額 *(Fees paid)* |
+| special 13 | ７７７賞 *(777 Award)* | ７７７を出した回数 *(Times hit 777)* |
+| special 14 | 分け前マスター賞 *(Commissioner)* | 分け前額 *(Commission)* |
+| special 15 | 配当マスター賞 *(Dividend Pro)* | 配当額 *(Dividends)* |
+| special 16 | 一発千金賞 *(Jackpot)* | もうけ額 *(Earnings)* |
+
+The list of the three main awards' winners (`Result_ShowAwardWinnersSub`) shows
+該当者なし *(No winner)* (`0x021E56A8`) for an award no player won.
+
 ## Sources
 
 - The ROM, through the functions and tables named above.

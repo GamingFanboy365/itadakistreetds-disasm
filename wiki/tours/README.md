@@ -16,6 +16,12 @@ indexed by tour (0–9) and stage (0–1):
 Overlay 2 (the result screen) has its own copy of the placing table at
 `0x021E3D16`; `Result_UpdateTourJudge` clears the stage when
 `Result_GetPlayerRank` − 1 is no more than the entry.
+`Result_BuildStageClearInfo` shows the condition on that screen: for entry
+0 the string at `0x021E5928`, ステージクリア条件　　優勝 *(To clear: 1st place)*,
+otherwise the string at `0x021E5944`, ステージクリア条件　%d位以上
+*(To clear: top %d)*, with %d the entry + 1.
+The sprite whose pointer is at `0x021E7380` +0xAC4 takes cell 0x14 when the
+stage is cleared and 0x15 when it is not.
 
 The tour names are TourMsg 267–276, in tour order. For a missing second
 stage the tables hold target 0 and three スライム *(Slime)*.
