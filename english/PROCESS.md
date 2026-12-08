@@ -1514,6 +1514,22 @@ How the work is done, in general:
     Colosseum, Silver Tarot (terms.md), red to yellow and back (7-f) in the
     dark edge (1). Ladder is 84 pixels at the scale and its cell 80, so its
     letters are a pixel closer; a word with a descender (Pipe) sits higher.
+* The Silver Tarot's cards (`casino/casino4/trans_casi4_obj_c00` to `c12`,
+  file NN showing its card in cell NN) are 8bpp pieces, each card in its own
+  256 colours; `labels.py` now writes 8bpp pieces too (a pixel is a byte).
+  The name bar is the same indices on every card (ground 03, letters ff,
+  shadow 55) and holds 58 pixels: the names as terms.md gives them without
+  "The" (the kanji have none), and 運命の輪 as Wheel, the card's short name
+  (Wheel of Fortune is 98 pixels). Hanged Man and Judgement close up a pixel.
+* Its top screen (`v64_casi4_obj_u0`): Choose a card below! (下画面で
+  カードを選んでね), the card slots' buttons Who? and What? (だれ, どうなる: 36
+  pixels, What Happens does not fit even in two lines) and the words the two
+  drawn cards make, Who and What Happens (WHO and WHAT HAPPENS in casinoMsg;
+  font 10, a pixel closer, in the kana's orange).
+* `sys/chat_open`: Chat (チャットする, under its START tab). `sys/wifi_icon`:
+  the link-play wait sign 選択中… as Picking… (Choosing is 43 pixels at the
+  closest, the box 37; the … has its own box and stays), and the casino's
+  countdown あと [number] 秒 as Time [number] s.
 
 ## Prompts that open beside the key hints
 

@@ -223,29 +223,39 @@ def units_of(entry, unit):
     return range(t, t + max(1, (nbytes + unit - 1) // unit))
 
 def cell_pieces(cell, unit):
-    """(x, y, w, h, byte offset of the tiles, hflip, vflip) of each 4bpp piece, top first"""
+    """(x, y, w, h, byte offset of the tiles, hflip, vflip, 8bpp) of each piece, top first"""
     out = []
     for a0, a1, a2 in cell:
-        if a0 & 0x2100: sys.exit('8bpp or affine piece: not supported')
+        if a0 & 0x0100: sys.exit('affine piece: not supported')
         w, h = OBJ_SIZE[(a0 >> 14, a1 >> 14)]
         y = a0 & 0xFF; y -= 256 if y >= 128 else 0
         x = a1 & 0x1FF; x -= 512 if x >= 256 else 0
-        out.append((x, y, w, h, (a2 & 0x3FF) * unit, bool(a1 & 0x1000), bool(a1 & 0x2000)))
+        out.append((x, y, w, h, (a2 & 0x3FF) * unit, bool(a1 & 0x1000), bool(a1 & 0x2000), bool(a0 & 0x2000)))
     return out
 
 def pixel_addr(pc, sx, sy):
-    """(byte, high nibble?) of the pixel at (sx, sy) inside piece pc"""
-    x, y, w, h, off, hf, vf = pc
+    """(byte, high nibble? or None for an 8bpp piece's whole byte) of the pixel
+    at (sx, sy) inside piece pc"""
+    x, y, w, h, off, hf, vf, b8 = pc
     if hf: sx = w - 1 - sx
     if vf: sy = h - 1 - sy
     t = (sy // 8) * (w // 8) + sx // 8
     k = (sy % 8) * 8 + sx % 8
+    if b8: return off + t * 64 + k, None
     return off + t * 32 + k // 2, k & 1
+
+def get_px(r, b, hi):
+    return r[b] if hi is None else r[b] >> 4 if hi else r[b] & 15
+
+def set_px(r, b, hi, n):
+    if hi is None: r[b] = n
+    elif hi: r[b] = (r[b] & 0x0F) | n << 4
+    else: r[b] = (r[b] & 0xF0) | n
 
 def piece_bytes_of(e):
     a0, a1, _ = e
     w, h = OBJ_SIZE[(a0 >> 14, a1 >> 14)]
-    return w * h // 2
+    return w * h if a0 & 0x2000 else w * h // 2
 
 def load_art(name):
     """english/graphics/art/<name>.txt: a cell drawn as rows of hex digits (the
@@ -270,7 +280,7 @@ def paint_art(raw, cell, unit, art, name):
                 if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
                     b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1]); r = raw[k]
                     n = art[yy][xx] if top else 0
-                    r[b] = (r[b] & 0x0F) | n << 4 if hi else (r[b] & 0xF0) | n
+                    set_px(r, b, hi, n)
                     top = False
             if top and art[yy][xx]: sys.exit('art %s: no piece at %d,%d' % (name, xx, yy))
 
@@ -289,7 +299,7 @@ def wipe_cell(raw, cell, unit, box, ink):
         for k, pc in enumerate(pcs):
             if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
                 b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1])
-                v = raw[k][b] >> 4 if hi else raw[k][b] & 15
+                v = get_px(raw[k], b, hi)
                 if v: return v, k, b, hi
         return 0, None, None, None
     start = (box[0] + box[2] // 2, box[1] + box[3] // 2)
@@ -303,7 +313,7 @@ def wipe_cell(raw, cell, unit, box, ink):
         for k2, pc in enumerate(pcs):           # the top piece there, transparent or not
             if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
                 b2, hi2 = pixel_addr(pc, sx - pc[0], sy - pc[1]); r = raw[k2]; n = ink['fill']
-                r[b2] = (r[b2] & 0x0F) | n << 4 if hi2 else (r[b2] & 0xF0) | n
+                set_px(r, b2, hi2, n)
                 used.add(k2); break
         for q in ((xx + 1, yy), (xx - 1, yy), (xx, yy + 1), (xx, yy - 1)):
             if 0 <= q[0] < W and 0 <= q[1] < H and q not in done:
@@ -368,7 +378,7 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
                 if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
                     b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1])
                     r = raw[k]
-                    v = r[b] >> 4 if hi else r[b] & 15
+                    v = get_px(r, b, hi)
                     what = px.get((xx - ox, yy - oy), 'bg')
                     if ink.get('words') and k not in ink['words']:
                         # words=: only those pieces are written; the others stay as they are
@@ -377,7 +387,7 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
                     if ink['bg'] and not v and not ink.get('solid'): continue   # solid: holes in the box too
                     if what == 'bg' and ink.get('keep'): break   # keep=1: only the letters are written
                     n = glow[(xx, yy)] if what == 'bg' and glow else colours[what]
-                    r[b] = (r[b] & 0x0F) | n << 4 if hi else (r[b] & 0xF0) | n
+                    set_px(r, b, hi, n)
                     used.add(k)
                     if ink.get('clear'):         # pieces under it would show through where it is clear
                         for k2 in range(k + 1, len(pcs)):
@@ -385,7 +395,7 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
                             if q[0] <= sx < q[0] + q[2] and q[1] <= sy < q[1] + q[3]:
                                 b2, hi2 = pixel_addr(q, sx - q[0], sy - q[1])
                                 r2 = raw[k2]
-                                r2[b2] = r2[b2] & 0x0F if hi2 else r2[b2] & 0xF0
+                                set_px(r2, b2, hi2, 0)
                                 used.add(k2)
                     break
             else:                                # no piece shows this pixel: a corner the box
