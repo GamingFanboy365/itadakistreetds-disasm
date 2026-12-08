@@ -1032,8 +1032,15 @@ How the work is done, in general:
   増資% Invest%. MAX stays.
 * ターン数 sat in a groove; the groove's rows are drawn again in its
   colours (e, 9, f) before Turns is drawn on it with `bg=-1`.
-* Checked: every map of the three sets not redrawn draws the same as
-  before, and the kept tiles are unchanged.
+* The results screen shows the same pages from its own set
+  (`Other_scene/result_prize/result_info_all.icg` on BG2, palette
+  `result_sys_bg.icl`): `result_info_all` is page 1 with page 3 under it
+  (from tile row 19), `result_info_all2` is page 2. Some tiles have their
+  colours moved up one, but the word cells use the same colours, except
+  the turn bar (palette row 7), where white is colour 3. The words are the
+  board's.
+* Checked: every map of these sets not redrawn draws the same as before,
+  and the kept tiles are unchanged.
 
 ## Prompts that open beside the key hints
 
