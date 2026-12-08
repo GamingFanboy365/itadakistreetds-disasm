@@ -245,6 +245,27 @@ for Fortune Street beginners.{48}
 #### 58
 Let's have fun playing together!{48}
 
+#### 59
+ {48}
+
+#### 60
+ {48}
+
+#### 61
+Tour 1, map 2: talk 1{48}
+
+#### 62
+Tour 1, map 2: talk 2{48}
+
+#### 63
+Tour 1, map 2: talk 3{48}
+
+#### 64
+Tour 1, map 2: talk 4{48}
+
+#### 65
+Tour 1, map 2: talk 5{48}
+
 #### 66
 Yoshi! Yoshi will take everyone{01}
 to Yoshi's Island!{48}
@@ -255,6 +276,27 @@ And lots of yummy food!{48}
 
 #### 68
 Let's all have a fun game! Yoshi!{48}
+
+#### 69
+ {48}
+
+#### 70
+ {48}
+
+#### 71
+Tour 2, map 2: talk 1{48}
+
+#### 72
+Tour 2, map 2: talk 2{48}
+
+#### 73
+Tour 2, map 2: talk 3{48}
+
+#### 74
+Tour 2, map 2: talk 4{48}
+
+#### 75
+Tour 2, map 2: talk 5{48}
 
 #### 76
 Mojah! A visitor came!{01}
@@ -267,6 +309,12 @@ It's swarming with sea ghosts...{48}
 #### 78
 ...Brr. I-I'm not scared, OK!?{01}
 Let's get going! Mojah...{48}
+
+#### 79
+ {48}
+
+#### 80
+ {48}
 
 #### 81
 The Ghost Ship went fine.{01}
@@ -284,6 +332,9 @@ It's just big. It's not scary.{48}
 Just watch out for "warp squares"!{01}
 Let's go!{48}
 
+#### 85
+ {48}
+
 #### 86
 Hi-hi! Welcome to the{01}
 Mushroom Kingdom Tour!{48}
@@ -299,6 +350,9 @@ It's where we race in karts.{48}
 #### 89
 Mario and I were the fastest of all!{01}
 Want to have a race here too?{48}
+
+#### 90
+ {48}
 
 #### 91
 You're pretty strong yourself.{01}
@@ -316,6 +370,9 @@ went to play there a lot.{48}
 Odd switches are dotted around.{01}
 Press them and fun things happen!{48}
 
+#### 95
+Tour 4, map 2: talk 5{48}
+
 #### 96
 Ah! You're on the tour, aren't you!{01}
 I was just coming to get you!{48}
@@ -328,6 +385,12 @@ to Mt. Magmageddon!{48}
 What for? A battle, of course!{01}
 I can't wait! Let's go!{48}
 
+#### 99
+ {48}
+
+#### 100
+ {48}
+
 #### 101
 Not bad!{01}
 Show me that strength next time!{48}
@@ -339,6 +402,12 @@ an island full of slimes.{48}
 #### 103
 Shame it's not slime-hunting, but{01}
 I won't lose at Fortune Street!{48}
+
+#### 104
+ {48}
+
+#### 105
+Tour 5, map 2: talk 5{48}
 
 #### 106
 Hmm? What?{01}
@@ -376,6 +445,9 @@ show you what I can really do!{48}
 I'll shine in the dazzling sunlight!{01}
 Look at me and swoon!{48}
 
+#### 115
+Tour 6, map 2: talk 5{48}
+
 #### 116
 You're joining my tour?{01}
 Hee hee! Thank you!{48}
@@ -412,6 +484,9 @@ by a legendary great thief.{48}
 There's sure to be some odd tricks.{01}
 Let's keep our wits about us!{48}
 
+#### 125
+Tour 7, map 2: talk 5{48}
+
 #### 126
 Hey, welcome!{01}
 So you're joining my tour!{48}
@@ -428,6 +503,9 @@ when I was a baby, too!{48}
 Ha ha! Not that I remember{01}
 any of it!{48}
 
+#### 130
+ {48}
+
 #### 131
 Bravo! Looks like you've got what{01}
 it takes to be a hero!{48}
@@ -439,6 +517,12 @@ Super Mario Bros.!{48}
 #### 133
 Dashing into Goombas... good times!{01}
 Here we go!{48}
+
+#### 134
+ {48}
+
+#### 135
+ {48}
 
 #### 136
 Well, this is all part of the job.{01}
@@ -456,6 +540,24 @@ princess than play some game.{48}
 Anyway, we won't know till we go.{01}
 It's a big map, so don't get lost.{48}
 
+#### 140
+ {48}
+
+#### 141
+Tour 9, map 2: talk 1{48}
+
+#### 142
+Tour 9, map 2: talk 2{48}
+
+#### 143
+Tour 9, map 2: talk 3{48}
+
+#### 144
+Tour 9, map 2: talk 4{48}
+
+#### 145
+Tour 9, map 2: talk 5{48}
+
 #### 146
 Oh, you must be a visitor!{01}
 I was just looking for a partner!{48}
@@ -471,6 +573,27 @@ sure to be nasty tricks.{48}
 #### 149
 But Peach won't give up!{01}
 And neither will you, will you?{48}
+
+#### 150
+ {48}
+
+#### 151
+ {48}
+
+#### 152
+Tour 10, map 2: talk 1{48}
+
+#### 153
+Tour 10, map 2: talk 2{48}
+
+#### 154
+Tour 10, map 2: talk 3{48}
+
+#### 155
+Tour 10, map 2: talk 4{48}
+
+#### 156
+Tour 10, map 2: talk 5{48}
 
 #### 157
 Shall we go to Castle Trodain?

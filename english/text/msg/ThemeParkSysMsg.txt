@@ -394,6 +394,9 @@ That's all!{48}
   [16E]This rank won't clear the stage.{01}
                   Continue?
 
+#### 76
+AAAAAAAAAAA
+
 #### 77
    Your results will be saved over{01}
      your save data. Is that OK?

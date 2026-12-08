@@ -310,8 +310,8 @@ How the work is done, in general:
 
 ## ThemeParkSysMsg (the menus)
 
-* All 202 messages translated; #76, a row of あ that no screen was seen to
-  show, stays as it is.
+* All 203 messages translated; #76, a row of あ that no screen was seen to
+  show, is a row of A.
 * The room for each message, from the code that opens its window (widths
   in tiles of 8 px) and, where marked, from the emulator:
 
@@ -449,9 +449,9 @@ How the work is done, in general:
 
 ## WiFiMsg (Wi-Fi, the wireless lobby, trades)
 
-* 158 of the 160 messages translated. #126 and #127 are the developers'
-  notes for a message not yet written ("the warning when the host / a guest
-  disconnects on purpose") and stay in Japanese, like `ThemeParkSysMsg` #76.
+* All 160 messages translated. #126 and #127 are the developers' notes for
+  a message not yet written ("the warning when the host / a guest
+  disconnects on purpose"), translated as the notes they are.
 * Found in the code: these messages go through `MsgPanel_ShowTypedMsg`.
   `MsgPanel_Init` passes its width and height in tiles to `TextBox_Init`,
   and `MsgPanel_ShowTypedMsg` starts the text one tile inside the frame, so
@@ -525,10 +525,10 @@ How the work is done, in general:
 
 ## TourMsg (tour mode)
 
-* 258 of the 299 messages translated. The other 41 are never shown and stay
-  as they are: 17 are blank (a full-width space), 24 are the developers'
-  placeholders for talk not written ("ツアー1 2番目のマップの説明1", tour 1,
-  second map, line 1). Found in the code: a guide's talk before a map is
+* All 299 messages translated. 41 are never shown: 17 are blank (a
+  full-width space, now a space), 24 are the developers' placeholders for
+  talk not written ("ツアー1 2番目のマップの説明1", tour 1, second map, line
+  1), translated as such ("Tour 1, map 2: talk 1"). Found in the code: a guide's talk before a map is
   `Tour_ShowGuideTalk` (ov01), message 0xC038 + 10 × tour + 5 × map + line;
   how many lines are shown comes from a table of the guide's motions per
   tour and map (ov01 0x0223931C, six words, 0x7F ending the talk), and no
@@ -618,8 +618,8 @@ How the work is done, in general:
 
 ## avaterPartsName (the dress-up items)
 
-* 182 of the 186 names translated; the other 4 are the "　　　　？" shown for
-  an empty slot.
+* All 186 names translated; 4 are the "　　　　？" shown for an empty slot,
+  kept as they are (no word in them) and listed so the file is whole.
 * Found in the code: the names are in three places.
   * `avaterPartsName` (message ids 0x8000 + n): the shop, sell, trade and
     collection lists (`AvatarShopBuy_DrawListRows` and the others), the

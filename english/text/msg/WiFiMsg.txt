@@ -472,6 +472,14 @@ Disconnecting.{01}
 #### 125
 Disconnected.{48}
 
+#### 126
+Warning for when the host{01}
+disconnects on purpose
+
+#### 127
+Warning for when a guest{01}
+disconnects on purpose
+
 #### 128
 Battle again?
 

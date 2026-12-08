@@ -1,3 +1,6 @@
+#### 0
+　　　　？
+
 #### 1
 Slime Mask
 
@@ -150,6 +153,9 @@ Twin Tails
 
 #### 51
 Mannequin
+
+#### 52
+　　　　？
 
 #### 53
 Slime Suit
@@ -304,6 +310,9 @@ Pretty Maid
 #### 103
 Mannequin
 
+#### 104
+　　　　？
+
 #### 105
 Torch
 
@@ -423,6 +432,9 @@ DS Lite
 
 #### 144
 Wii Remote
+
+#### 145
+　　　　？
 
 #### 146
 Fluffy Antenna
