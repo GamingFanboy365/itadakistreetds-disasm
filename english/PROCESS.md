@@ -653,6 +653,11 @@ How the work is done, in general:
   Outfit, Erdrick Armour), and the WiFiMsg trade messages say "the" before
   `{45}` ("You got the {45}!").
 * `textcheck.py` counts `{45}` as the widest name of the ARM9 copy.
+* Tested in an emulator: the shop's buy list at the start (Princessa Hood,
+  Luigi's Cap, Waluigi's Cap, each clear of its coin icon), the equipped
+  items on the lower screen (Natural Hair, Jeans Style) and the member
+  registration's hair and clothes (Natural Hair, Jeans Style; "Jeans Style,
+  then."). The longest names (92 px) are not in the shop at the start.
 
 ## MultiPlayMsg and DLChildMsg (the link lobby and Download Play)
 
