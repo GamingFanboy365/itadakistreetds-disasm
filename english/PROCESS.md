@@ -1103,7 +1103,8 @@ How the work is done, in general:
   cleared too.
 * Words (the awards as in `text/terms.md`): 勝利ボーナス Win bonus, 三賞ボーナス
   Awards bonus, 特別賞ボーナス Special bonus, 目標金額ボーナス Target bonus,
-  合計 Total, 所持コイン Your coins.
+  合計 Total (bold=1: each stroke a pixel wider, for the bold 合計), 所持コイン
+  Your coins.
 
 ## Prompts that open beside the key hints
 

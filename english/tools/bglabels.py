@@ -19,14 +19,15 @@ the boxes to rewrite:
                                    reused)
     map <isc> <width in tiles>
     ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
-        [top=1] [wipe=<hex digits> fill=N]
+        [top=1] [wipe=<hex digits> fill=N] [bold=1]
                                    (bg=-1 draws over the pixels there;
                                    left / right: against that side, not
                                    centred; top: the letters' top row on the
                                    box's top, the rows under it for
                                    descenders; wipe: those colours in the box
                                    become fill first, for words on a
-                                   patterned ground)
+                                   patterned ground; bold: each stroke a
+                                   pixel wider)
     =[x,y,w,h] <words>             a box in the map, in pixels: cleared to bg,
                                    the words centred in it
     =[x,y,w,h] @<name>             english/graphics/art/<name>.txt (w x h hex
@@ -51,7 +52,7 @@ ROOT = os.path.dirname(ENG)
 sys.path.insert(0, HERE)
 import labels                                   # msg_text: the message fonts
 
-INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0}
+INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'bold': 0}
 
 def load_cfg(path):
     sets, cur, mp, ink = [], None, None, dict(INK)
@@ -122,7 +123,7 @@ def flip(px, h, v):
 def words(text, ink, room=999, gap=1):
     """{(x, y): colour}, width: letters and shadow (and the outline if the ink
     has one); one pixel tighter a letter if it is wider than the room."""
-    q, w = labels.msg_text(text, ink['font'], gap=gap, outline=ink['outline'] >= 0 or ink['font'] == 10)
+    q, w = labels.msg_text(text, ink['font'], gap=gap + ink['bold'], outline=ink['outline'] >= 0 or ink['font'] == 10)
     out = {}
     for (x, y), k in q.items():
         if k == 'outline':
@@ -130,6 +131,10 @@ def words(text, ink, room=999, gap=1):
             out[(x, y)] = ink['outline']
         else:
             out[(x, y)] = ink[k]
+    if ink['bold']:                             # each stroke (and its shadow) one pixel wider, to the right
+        for want in ('shadow', 'letter'):
+            for (x, y), k in list(q.items()):
+                if k == want and out.get((x + 1, y)) != ink['letter']: out[(x + 1, y)] = ink[k]
     if not out: return {}, 0
     x0 = min(x for x, _ in out); x1 = max(x for x, _ in out)
     if x1 - x0 + 1 > room and gap: return words(text, ink, room, 0)
