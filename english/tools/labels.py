@@ -19,7 +19,7 @@ cell had: orange when selected, green or grey otherwise).
 english/graphics/labels.cfg names, for each sprite, the cells to rebuild and
 their English:  "<cell> <text>", or "<cell> ~<text>" for the bobbing copy;
 "style title" before cells draws them in the panel titles' colours.
-"<cell> =[x,y,w,h] <text>" instead writes the text, in the message font's
+"<cell> =[x,y,w,h] <text>" (or =[all], the whole cell) instead writes the text, in the message font's
 letters, into the cell's own pixels: the box (from the cell's top-left) is
 cleared to the background and the text centred in it (a balloon's words).
 A new cell is centred where the old one was, on the same line, with the
@@ -135,7 +135,7 @@ def msgfont(size):
         FONTS[size] = load_msgfont(os.path.join(ENG, 'font', 'latin%d.txt' % size), size)
     return FONTS[size]
 
-def msg_text(text, size, gap=1):
+def msg_text(text, size, gap=1, outline=False):
     """{(x, y): 'letter' | 'shadow' | 'outline'} of a line, and its width.
     12: the message font's look, a gap after each glyph; 10: the sprite
     font's, each glyph from column 1 after its outline column, the next one's
@@ -156,7 +156,9 @@ def msg_text(text, size, gap=1):
                     q = (x + xx + 1, y + 1 + (0 if size == 12 else 1))
                     if c == '#' and px.get(q) != 'letter': px[q] = 'shadow'
         x += gl['w'] + (gap if size == 12 else gap - 1)
-    if size == 10:
+    if size == 10 or outline:
+        if size == 12:                           # room for the outline on the left and top
+            px = {(a + 1, b + 1): k for (a, b), k in px.items()}
         for (a, b) in [q for q in px]:
             for dx in (-1, 0, 1):
                 for dy in (-1, 0, 1):
@@ -237,10 +239,13 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
     there, so a transparent corner of a piece on top does not take it)."""
     pcs = [p[:4] + (0,) + p[5:] for p in cell_pieces(cell, unit)]   # offsets into raw[k]
     x0 = min(p[0] for p in pcs); y0 = min(p[1] for p in pcs)
+    if box == (-1, -1, -1, -1):                  # [all]: the whole cell
+        box = (0, 0, max(p[0] + p[2] for p in pcs) - x0, max(p[1] + p[3] for p in pcs) - y0)
     bx, by, bw, bh = box
     def line(t, room):
-        q, w = msg_text(t, ink['font'])
-        if w > room: q, w = msg_text(t, ink['font'], gap=0)     # one pixel tighter per letter
+        ol = bool(ink['outline'])
+        q, w = msg_text(t, ink['font'], outline=ol)
+        if w > room: q, w = msg_text(t, ink['font'], gap=0, outline=ol)     # one pixel tighter per letter
         if w > room: sys.exit('%r is %d pixels wide; it has %d' % (t, w, room))
         return q, w
     if '|' in text:
@@ -320,7 +325,8 @@ def load_cfg(path):
         text = text.split('  #')[0].rstrip()
         if text.startswith('=['):
             box, text = text[2:].split(']', 1)
-            cur[int(num)] = (text.strip(), tuple(int(v) for v in box.split(',')), ink)
+            box = (-1, -1, -1, -1) if box == 'all' else tuple(int(v) for v in box.split(','))
+            cur[int(num)] = (text.strip(), box, ink)
             continue
         wave = text.startswith('~')
         cur[int(num)] = (text[1:] if wave else text, wave, style)
@@ -338,15 +344,23 @@ def layout(text, font):
     return out, x
 
 def rebuild(knce, knch, edits, font, name):
-    d, c = bytearray(knce), bytearray(knch)
+    d, c = bytearray(knce), bytearray(knch) if knch is not None else None
     bl = blocks(d)
     if len(bl) < 2: sys.exit('%s: no cells block' % name)
     cb, cn = bl[1]
     cells = read_cells(d, cb)
-    start, n = knch_split(c)
-    m = re.match(r'v(\d+)_', os.path.basename(name))
-    if not m: sys.exit('%s: no vNN_ in the name to give the tile unit' % name)
-    unit = int(m.group(1))                       # bytes per OAM tile number (see tools/assets.py)
+    if knch is None:                             # tiles in the .knce's third block
+        if len(bl) < 3: sys.exit('%s: no .knch and no tiles in the .knce' % name)
+        tb, tn = bl[2]
+        hs, n = struct.unpack_from('<HH', d, tb + 4)
+        tstart = tb + 4 + hs - 4
+        c, start, unit = bytearray(d[tstart:tstart + n]), 0, 32   # Sprite_WriteOam: 32-byte units
+        n0 = n
+    else:
+        start, n = knch_split(c)
+        m = re.match(r'v(\d+)_', os.path.basename(name))
+        if not m: sys.exit('%s: no vNN_ in the name to give the tile unit' % name)
+        unit = int(m.group(1))                   # bytes per OAM tile number (see tools/assets.py)
     users = {}
     for i, cell in enumerate(cells):
         for e in cell:
@@ -387,10 +401,20 @@ def rebuild(knce, knch, edits, font, name):
     pool = sorted(set(range(n // unit)) - keep)  # freed by moved pieces and rebuilt cells, or unused
     taken = set()
     def alloc(nunits):
+        nonlocal n
         for j, u in enumerate(pool):
             run = list(range(u, u + nunits))
             if all(x in pool and x not in taken for x in run):
                 taken.update(run); return u
+        if knch is None:
+            # embedded tiles are copied to VRAM only for the cell on screen (the
+            # VRAM reserved is the largest cell's pieces, which keep their sizes),
+            # so the tile data may grow
+            u = n // unit
+            c.extend(bytes(nunits * unit)); n += nunits * unit
+            pool.extend(range(u, u + nunits)); taken.update(range(u, u + nunits))
+            if u + nunits > 0x400: sys.exit('%s: more than 1024 tile units' % name)
+            return u
         sys.exit('%s: no room for a %d-unit piece' % (name, nunits))
     placed = {}
     for i, k, data in moved:
@@ -435,6 +459,13 @@ def rebuild(knce, knch, edits, font, name):
             new.append([a0b | ((y + dy) & 0xFF), 0x4000 | ((left + px) & 0x1FF), a2b | tile[st, ch]])
         cells[i] = new
     blk = write_cells(cells)
+    if knch is None:
+        tail = d[tstart + n0:]
+        d = d[:tstart] + c + tail
+        struct.pack_into('<I', d, tb, tstart - tb + len(c))      # the block's size, then its byte count
+        struct.pack_into('<H', d, tb + 6, len(c))
+        if len(c) > 0xFFFF: sys.exit('%s: tile data over 64 KiB' % name)
+        return bytes(d[:cb] + blk + d[cb + cn:]), None, len(letters), len(free)
     d = d[:cb] + blk + d[cb + cn:]
     return bytes(d), bytes(c), len(letters), len(free)
 
@@ -454,9 +485,11 @@ def main():
     for spr, edits in cfg.items():
         src = lambda ext: (os.path.join(a.out_files, spr + ext) if os.path.exists(os.path.join(a.out_files, spr + ext))
                            else os.path.join(a.rom_files, spr + ext))
-        knce, knch, nl, nf = rebuild(open(src('.knce'), 'rb').read(), open(src('.knch'), 'rb').read(),
-                                     edits, font, spr)
+        ch = src('.knch')
+        knce, knch, nl, nf = rebuild(open(src('.knce'), 'rb').read(),
+                                     open(ch, 'rb').read() if os.path.exists(ch) else None, edits, font, spr)
         for ext, data in (('.knce', knce), ('.knch', knch)):
+            if data is None: continue
             p = os.path.join(a.out_files, spr + ext)
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, 'wb').write(data)
@@ -466,9 +499,13 @@ def learned_palette(assets, base, spr):
     """The colours `make assets` drew the original cells in (the palette the game
     loads at run time, traced by tools/assets.py), read back index by index."""
     from PIL import Image
-    d = open(base + '.knce', 'rb').read(); ch = open(base + '.knch', 'rb').read()
-    cells = assets.kn_cells(d, assets.kn_blocks(d)); tiles = ch[knch_split(ch)[0]:]
-    unit = int(re.match(r'v(\d+)_', os.path.basename(spr)).group(1))
+    d = open(base + '.knce', 'rb').read()
+    cells = assets.kn_cells(d, assets.kn_blocks(d))
+    if os.path.exists(base + '.knch'):
+        ch = open(base + '.knch', 'rb').read(); tiles = ch[knch_split(ch)[0]:]
+        unit = int(re.match(r'v(\d+)_', os.path.basename(spr)).group(1))
+    else:
+        tiles, _ = assets.kn_tiles(base + '.knce', d, assets.kn_blocks(d)); unit = 32
     ddir = os.path.join(ROOT, 'build', 'assets', 'verified', 'obj', spr)
     if not os.path.isdir(ddir): ddir = ddir.replace('verified', 'unverified')
     if not os.path.isdir(ddir): sys.exit('%s: run `make assets` first (palette assets)' % spr)
@@ -494,8 +531,8 @@ def preview(a, font, cfg, pals):
     shots = []
     for spr, edits in cfg.items():
         base = os.path.join(files, spr)
-        knce, knch, _, _ = rebuild(open(base + '.knce', 'rb').read(), open(base + '.knch', 'rb').read(),
-                                   edits, font, spr)
+        knch0 = open(base + '.knch', 'rb').read() if os.path.exists(base + '.knch') else None
+        knce, knch, _, _ = rebuild(open(base + '.knce', 'rb').read(), knch0, edits, font, spr)
         if spr not in pals: sys.exit('%s: give its palette on the sprite line for --preview' % spr)
         if pals[spr] == 'assets':
             pal = learned_palette(assets, base, spr)
@@ -503,9 +540,13 @@ def preview(a, font, cfg, pals):
             pal = assets.read_palette(open(os.path.join(files, pals[spr]), 'rb').read())
         bl = assets.kn_blocks(knce)
         cells = assets.kn_cells(knce, bl)
-        tiles = knch[knch_split(knch)[0]:]
+        if knch is None:
+            tiles, _ = assets.kn_tiles(base + '.knce', knce, bl)
+        else:
+            tiles = knch[knch_split(knch)[0]:]
         for i in sorted(edits):
-            unit = int(re.match(r'v(\d+)_', os.path.basename(spr)).group(1))
+            m = re.match(r'v(\d+)_', os.path.basename(spr))
+            unit = int(m.group(1)) if m and knch is not None else 32
             im, (x0, y0) = assets.draw_cell(cells[i], tiles, unit, pal)
             shots.append(('%s %d' % (os.path.basename(spr), i), im, x0, y0))
     hs = [max(20, im.height + 4 if im else 0) for _, im, _, _ in shots]

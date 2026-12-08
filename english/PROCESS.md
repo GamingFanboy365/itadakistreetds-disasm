@@ -850,3 +850,29 @@ How the work is done, in general:
 * Tested in an emulator: the icons at the start of a turn on Castle Trodain
   (Dice, Stock, Map, Shops, Data, Other). The submenu rows were checked in
   the preview only.
+
+## The board's buttons (sys/obj/trans_menu_2)
+
+* What it is: the words on the board's buttons: はい, いいえ, the shop
+  trade's negotiation (条件を変更, 1軒, 2軒, 交渉, 差額を調整, 株情報, 中止,
+  もどる, お金をもらう, お金を払う, 差額を0に), 株を売る, お店を売る, ストップ,
+  おまかせ, the game speed (ふつう, はやい, 超はやい), 表示する / 表示しない,
+  決定, キャンセル. White letters (1), a shadow (2) and an outline (3), 11
+  pixels high: the message font's look with an outline.
+* The tiles are inside the `.knce` (no `.knch`). `Sprite_WriteOam` copies a
+  cell's pieces to VRAM only while it is shown, and the VRAM reserved is the
+  largest cell's (`Knce_GetMaxCellObjBytes`), so the tile data may grow as
+  long as no cell's pieces do: the English no longer shares the pieces the
+  Japanese shared (株, を売る, 表示, お店を), and `labels.py` appends the 40
+  units (1280 bytes) more that this takes, updating the block's size and byte
+  count. Every piece keeps its size.
+* Words, with the messages they match: New Terms ("Changing the terms"),
+  One / Two (how many shops to trade), Offer, Difference ("Settle the
+  difference"), Stocks, Quit, Back, Get Gold / Pay Gold ("Enter the gold
+  you'll receive / pay"), Set to 0 ("The difference is now 0"), Sell Stock,
+  Sell Shop, Stop, Auto, Normal / Fast / Fastest (the speed messages say
+  normal, fast, very fast; Very Fast does not fit 40 pixels), Show, Hide, OK,
+  Cancel. The speed row uses the 10x10 font: Normal is 33 pixels in the
+  message font and the button has 32. `=[all]` gives a whole cell as the box.
+* Checked in the preview only so far (the trade screens were not reached in
+  the emulator).
