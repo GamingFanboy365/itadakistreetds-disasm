@@ -45,6 +45,11 @@ support characters.
 `/msg/chara/*.itms` file (see [formats/talk.md](../../docs/formats/talk.md) and
 [formats/ena.md](../../docs/formats/ena.md)).
 
+Tour mode opens 14 of the 22 opponents for Free Play (see
+[Tour mode § Rewards and unlocks](../tours/README.md#rewards-and-unlocks)). No
+stage opens the other eight, four from each series: プリン, クリフト, ヤンガス,
+スライム, マリオ, ピーチ, ヨッシー and キノピオ.
+
 ## Sources
 
 - The ROM, at the addresses given.
