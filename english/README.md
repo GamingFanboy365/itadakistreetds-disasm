@@ -138,7 +138,9 @@ records, collection, the music titles, the member registration) and
 `WiFiMsg` (Nintendo WFC, the wireless lobby, trades and friend codes;
 #126 and #127, two notes left by the developers, stay as they are) and
 `casinoMsg` (the arcade games, with the Silver Tarot's parchment in
-`strings/ov22.txt` and the Monster Colosseum's list in `strings/ov23.txt`). Message
+`strings/ov22.txt` and the Monster Colosseum's list in `strings/ov23.txt`)
+and `TourMsg` (tour mode; 41 blank or placeholder messages the game never
+shows stay as they are). Message
 #76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words

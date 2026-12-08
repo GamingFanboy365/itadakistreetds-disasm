@@ -522,3 +522,43 @@ How the work is done, in general:
   10G."). The tarot cards' names and the parchment's だれ / どうなる tabs
   are drawn into graphics (`graphics/catalogue.md`). The players' names are
   still Japanese: the characters' names are not translated yet.
+
+## TourMsg (tour mode)
+
+* 258 of the 299 messages translated. The other 41 are never shown and stay
+  as they are: 17 are blank (a full-width space), 24 are the developers'
+  placeholders for talk not written ("ツアー1 2番目のマップの説明1", tour 1,
+  second map, line 1). Found in the code: a guide's talk before a map is
+  `Tour_ShowGuideTalk` (ov01), message 0xC038 + 10 × tour + 5 × map + line;
+  how many lines are shown comes from a table of the guide's motions per
+  tour and map (ov01 0x0223931C, six words, 0x7F ending the talk), and no
+  placeholder or blank line is ever reached.
+* Windows, found in the code (`limits.cfg` has the details):
+  * tour select, the guides' talk and the prompts: a MsgPanel 26 tiles by
+    4 (`SceneTourMode_LoadMainGfx`): 206 px, 2 lines;
+  * the course descriptions (#15-#25): a TextBox 26 tiles by 12, printed
+    from x 3: 205 px, 6 lines;
+  * after a tour (overlay 2): a new opponent's comment (#177-#190), a
+    TextBox 24 tiles by 6 from x 5 (187 px, 3 lines); the unlock notices
+    (#191-#266), a TextBox 26 by 4 from x 3 (205 px, 2 lines); the guide's
+    congratulations (#277-#298), a MsgPanel 24 by 6 (`SceneEdLogo_Update`,
+    190 px, 3 lines);
+  * a tour's name (#267-#276): a 220-pixel text sprite on the suspend
+    screen (`Park_NoSuspendData`'s caller in ov01).
+* The Japanese centres the unlock notices with full-width spaces and two
+  narrow blank glyphs ([14B], [16E]). The English does the same with spaces
+  (4 px) and [16E] (3 px), worked out from the English widths, so each line's
+  middle sits at x 104.
+* The tours (DS only; no official English names) are named after the
+  Japanese: the Trodain Playtime Tour (a pun in the Japanese, 遊んでーん),
+  Yoshi's Exciting Stroll Tour, Thrills! Horror Adventure Tour, Mushroom
+  Kingdom Memories Tour (Luigi's "memories with my brother"), Smitten! The
+  Beauties' Tour, Genius! Great Wario's Power Tour, Let's Explore! Treasure
+  Hunt Tour, Off Again! Legendary Hero Tour, To Legend's Land! Erdrick Tour
+  (ロトの勇者 is the hero Erdrick) and Bowser's Castle! Title Showdown. They
+  are shortened to fit the 205 px of the unlock notice they are put in.
+* Words: the dress-up rewards are named with the official English names
+  where there are some (Toughie for あらくれ, Shy Guy for ヘイホー, Bill
+  Blaster for ほうだい, Bullet Bill for キラー, Morrie for モリー, Erdrick's
+  Helmet and Erdrick's Armour); `avaterPartsName` is to use the same.
+  Platypunk's モジャ is kept only as an exclamation ("Mojah!").

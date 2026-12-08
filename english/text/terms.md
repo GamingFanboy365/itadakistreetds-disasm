@@ -124,6 +124,12 @@ soldier (しりょうのきし), Liquid metal slime (はぐれメタル), Green 
 (ドラゴン), Infernal serpent (サラマンダー), Orochi (やまたのおろち), Dragon
 zombie (ドラゴンゾンビ); Frizz (メラ), Sizz (ギラ), Heal (ホイミ).
 
+Dress-up rewards in tour mode (official names where there are some):
+Toughie (あらくれ, Dragon Quest), Shy Guy (ヘイホー), Bill Blaster (ほうだい),
+Bullet Bill (キラー), Morrie (モリー, Dragon Quest VIII), Erdrick's Helmet
+(ロトのかぶと), Erdrick's Armour (ロトのよろい). フリープレイ is Free Play,
+ツアーモード Tour Mode; the tours' own names are in `english/PROCESS.md`.
+
 Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
 Robbin' Hood Ruins, Alefgard; Yoshi's Island, Mario Circuit, Peach's Castle,
 Mario Stadium, Delfino Plaza, Super Mario Bros., Bowser's Castle; Super

@@ -1,0 +1,1021 @@
+#### 0
+Welcome to Tour Mode!{48}
+
+#### 1
+Here you join all sorts of tours{01}
+the characters recommend...{48}
+
+#### 2
+...and win your way through a set{01}
+course, tournament style.{48}
+
+#### 3
+Choose the tour you want to play!{48}
+
+#### 4
+This tour is fun for beginners too.{01}
+Come and play with me!
+
+#### 5
+Yoshi! Yoshi is so excited!{01}
+Come on, come to Yoshi's Island!
+
+#### 6
+Mojah! I hate scary things!{01}
+Won't somebody come with me?
+
+#### 7
+Hi-hi! Come see the Mushroom{01}
+Kingdom Mario and I explored!
+
+#### 8
+You made it here? You're strong!{01}
+I won't lose! Let's have a match!
+
+#### 9
+I'll show you how big I can win{01}
+on a stage fit for me! Wah ha ha!
+
+#### 10
+They say there's treasure ahead.{01}
+Want to go look for it with me?
+
+#### 11
+It's-a me, Mario! Live my adventure{01}
+and you'll be a hero too!
+
+#### 12
+They say a great hero walked here.{01}
+Well? Want to see for yourself?
+
+#### 13
+Bowser wants a match with me.{01}
+Won't you come along too?
+
+#### 14
+You can't choose that yet.
+
+#### 15
+A course that's easy to play,{01}
+even for beginners.{01}
+{01}
+The opponents are weak, and you{01}
+only need to clear 1 map.{01}
+The target is low, too.
+
+#### 16
+A course that players who know{01}
+the game a little can take on.{01}
+{01}
+The opponents are a bit tough,{01}
+but you only need to clear 1 map.{01}
+The target is low, too.
+
+#### 17
+A course made of{01}
+Dragon Quest maps.{01}
+{01}
+The opponents are a bit tough,{01}
+and you need to clear 2 maps.{01}
+The target is a bit high.
+
+#### 18
+A course made of{01}
+Mario series maps.{01}
+{01}
+The opponents are a bit tough,{01}
+and you need to clear 2 maps.{01}
+The target is a bit high.
+
+#### 19
+A course made of{01}
+Dragon Quest maps.{01}
+{01}
+The opponents are tough,{01}
+and you need to clear 2 maps.{01}
+The target is high.
+
+#### 20
+A course made of{01}
+Mario series maps.{01}
+{01}
+The opponents are tough,{01}
+and you need to clear 2 maps.{01}
+The target is high.
+
+#### 21
+A course made of{01}
+Dragon Quest maps.{01}
+{01}
+The opponents are very tough,{01}
+and you need to clear 2 maps.{01}
+You need to win.
+
+#### 22
+A course made of{01}
+Mario series maps.{01}
+{01}
+The opponents are very tough,{01}
+and you need to clear 2 maps.{01}
+You need to win.
+
+#### 23
+A course in the legendary land{01}
+of Alefgard.{01}
+{01}
+The opponents are all{01}
+seasoned fighters.{01}
+You need to win.{01}
+
+#### 24
+Last of all, a course in{01}
+Bowser's Castle.{01}
+{01}
+The opponents are all among{01}
+the very strongest.{01}
+You need to win.{01}
+
+#### 25
+?????
+
+#### 26
+You've cleared Tour 1 to Map 1.{48}
+
+#### 27
+Start Tour 1 from Map 2?
+
+#### 28
+Start Tour 1 over from Map 1?
+
+#### 29
+You've cleared Tour 2 to Map 1.{48}
+
+#### 30
+Start Tour 2 from Map 2?
+
+#### 31
+Start Tour 2 over from Map 1?
+
+#### 32
+We beat the Ghost Ship last time.{01}
+I-I wasn't scared one bit!{48}
+
+#### 33
+Off to the next map!
+
+#### 34
+Mojah? Start the tour over?
+
+#### 35
+Last time we cleared{01}
+Mario Circuit, didn't we?{48}
+
+#### 36
+Let's jump to the next map!
+
+#### 37
+Start the whole tour over again?
+
+#### 38
+We beat Mt. Magmageddon last time.{01}
+That was a hot battle!{48}
+
+#### 39
+Then let's go to the next map!
+
+#### 40
+Oh? Starting the tour over again?
+
+#### 41
+At Mario Stadium, I showed off my{01}
+super technique last time, eh!{48}
+
+#### 42
+Watch me shine on the next map!
+
+#### 43
+What? Start the tour over?
+
+#### 44
+Last time we cleared{01}
+Castle Trodain, didn't we?{48}
+
+#### 45
+Shall we keep this up and go on?
+
+#### 46
+Oh, starting the tour over?
+
+#### 47
+Ha ha! We cleared Yoshi's Island{01}
+in no time at all!{48}
+
+#### 48
+Keep it up! On to the next map!
+
+#### 49
+Start the whole tour over again?
+
+#### 50
+You've cleared Tour 9 to Map 1.
+
+#### 51
+Start Tour 9 from Map 2?
+
+#### 52
+Start Tour 9 over from Map 1?
+
+#### 53
+You've cleared Tour 10 to Map 1.
+
+#### 54
+Start Tour 10 from Map 2?
+
+#### 55
+Start Tour 10 over from Map 1?
+
+#### 56
+Wow, a visitor! Welcome to the{01}
+Trodain Playtime Tour!{48}
+
+#### 57
+This tour is the one we recommend{01}
+for Fortune Street beginners.{48}
+
+#### 58
+Let's have fun playing together!{48}
+
+#### 66
+Yoshi! Yoshi will take everyone{01}
+to Yoshi's Island!{48}
+
+#### 67
+Here there are lots of Yoshis!{01}
+And lots of yummy food!{48}
+
+#### 68
+Let's all have a fun game! Yoshi!{48}
+
+#### 76
+Mojah! A visitor came!{01}
+This is a s-scary tour!!{48}
+
+#### 77
+The tour starts on the Ghost Ship.{01}
+It's swarming with sea ghosts...{48}
+
+#### 78
+...Brr. I-I'm not scared, OK!?{01}
+Let's get going! Mojah...{48}
+
+#### 81
+The Ghost Ship went fine.{01}
+What a relief...{48}
+
+#### 82
+But the tour isn't over yet!{01}
+There's another map!{48}
+
+#### 83
+Next we're going to the Colossus.{01}
+It's just big. It's not scary.{48}
+
+#### 84
+Just watch out for "warp squares"!{01}
+Let's go!{48}
+
+#### 86
+Hi-hi! Welcome to the{01}
+Mushroom Kingdom Tour!{48}
+
+#### 87
+This tour goes round the Mushroom{01}
+Kingdom, full of memories of Mario!{48}
+
+#### 88
+First we go to Mario Circuit.{01}
+It's where we race in karts.{48}
+
+#### 89
+Mario and I were the fastest of all!{01}
+Want to have a race here too?{48}
+
+#### 91
+You're pretty strong yourself.{01}
+Who's stronger, you or Mario?{48}
+
+#### 92
+The next place we remember{01}
+is Peach's Castle!{48}
+
+#### 93
+When we were little, Mario and I{01}
+went to play there a lot.{48}
+
+#### 94
+Odd switches are dotted around.{01}
+Press them and fun things happen!{48}
+
+#### 96
+Ah! You're on the tour, aren't you!{01}
+I was just coming to get you!{48}
+
+#### 97
+Right away, we're heading{01}
+to Mt. Magmageddon!{48}
+
+#### 98
+What for? A battle, of course!{01}
+I can't wait! Let's go!{48}
+
+#### 101
+Not bad!{01}
+Show me that strength next time!{48}
+
+#### 102
+Now we're going to Slimenia,{01}
+an island full of slimes.{48}
+
+#### 103
+Shame it's not slime-hunting, but{01}
+I won't lose at Fortune Street!{48}
+
+#### 106
+Hmm? What?{01}
+Why are you staring at me...?{48}
+
+#### 107
+...Hee hee hee...{01}
+You must be a fan of mine, huh!?{48}
+
+#### 108
+Oh, all right! Just for you, I'll show{01}
+you the great Wario's money tricks!{48}
+
+#### 109
+First, watch my fantastic play{01}
+at Mario Stadium!{48}
+
+#### 110
+And whatever you do,{01}
+don't drag me down!{48}
+
+#### 111
+Well!? My play was the best,{01}
+wasn't it!{48}
+
+#### 112
+What? It was nothing special!?{01}
+Why, you cheeky...!{48}
+
+#### 113
+Next is Delfino Plaza! There I'll{01}
+show you what I can really do!{48}
+
+#### 114
+I'll shine in the dazzling sunlight!{01}
+Look at me and swoon!{48}
+
+#### 116
+You're joining my tour?{01}
+Hee hee! Thank you!{48}
+
+#### 117
+Now our adventure,{01}
+yours and mine, begins.{48}
+
+#### 118
+First is Castle Trodain.{01}
+Have you been there before?{48}
+
+#### 119
+They say a very precious treasure{01}
+sleeps in that castle.{48}
+
+#### 120
+Hee hee, this reminds me of when{01}
+I was little. Let's do our best.{48}
+
+#### 121
+Well done.{01}
+Was that a bit too easy?{48}
+
+#### 122
+Next is a strange place called{01}
+the Robbin' Hood Ruins.{48}
+
+#### 123
+They say these ruins were built{01}
+by a legendary great thief.{48}
+
+#### 124
+There's sure to be some odd tricks.{01}
+Let's keep our wits about us!{48}
+
+#### 126
+Hey, welcome!{01}
+So you're joining my tour!{48}
+
+#### 127
+OK! First of all, I'm inviting you{01}
+to Yoshi's Island!{48}
+
+#### 128
+It seems I came to this island{01}
+when I was a baby, too!{48}
+
+#### 129
+Ha ha! Not that I remember{01}
+any of it!{48}
+
+#### 131
+Bravo! Looks like you've got what{01}
+it takes to be a hero!{48}
+
+#### 132
+The next map is one I remember:{01}
+Super Mario Bros.!{48}
+
+#### 133
+Dashing into Goombas... good times!{01}
+Here we go!{48}
+
+#### 136
+Well, this is all part of the job.{01}
+I'm taking you to Alefgard.{48}
+
+#### 137
+Where the legendary hero fought,{01}
+you'll face strong opponents.{48}
+
+#### 138
+...Myself, I'd rather meet a lovely{01}
+princess than play some game.{48}
+
+#### 139
+Anyway, we won't know till we go.{01}
+It's a big map, so don't get lost.{48}
+
+#### 146
+Oh, you must be a visitor!{01}
+I was just looking for a partner!{48}
+
+#### 147
+I'm about to play Fortune Street{01}
+with Bowser. Won't you join us?{48}
+
+#### 148
+It's Bowser's castle, so there are{01}
+sure to be nasty tricks.{48}
+
+#### 149
+But Peach won't give up!{01}
+And neither will you, will you?{48}
+
+#### 157
+Shall we go to Castle Trodain?
+
+#### 158
+Set off for Tour 1, Map 2?
+
+#### 159
+Yoshi's Island, go go!
+
+#### 160
+Set off for Tour 2, Map 2?
+
+#### 161
+We're going to the Ghost Ship...?
+
+#### 162
+Then let's go to the Colossus!
+
+#### 163
+Let's go to Mario Circuit!
+
+#### 164
+All right! Off to Peach's Castle!
+
+#### 165
+Come on, to Mt. Magmageddon!
+
+#### 166
+Then let's set off for Slimenia!
+
+#### 167
+Yeah! We set off for Mario Stadium!
+
+#### 168
+Wah ha ha! Off to Delfino Plaza!
+
+#### 169
+Shall we head for Castle Trodain?
+
+#### 170
+To the Robbin' Hood Ruins! Ready?
+
+#### 171
+We set off for Yoshi's Island!
+
+#### 172
+We set off for Super Mario Bros.!
+
+#### 173
+Well, shall we set off for Alefgard?
+
+#### 174
+Set off for Tour 9, Map 2?
+
+#### 175
+Shall we go to Bowser's Castle?
+
+#### 176
+Set off for Tour 10, Map 2?
+
+#### 177
+Ooh ooh! I like you!{01}
+Now you my friend!{01}
+Pleased to meet you! Ooh!
+
+#### 178
+Ooh, not bad at all!{01}
+For you, I'll keep playing{01}
+with you from now on. Tee hee!
+
+#### 179
+That was really fun!{01}
+I want to play more and more!
+
+#### 180
+You show some promise!{01}
+From now on, I'll play with you{01}
+once in a while!
+
+#### 181
+Heh, that was fun!{01}
+Let's have another match!
+
+#### 182
+Wow! Nice going!{01}
+Play with me again too, OK!
+
+#### 183
+You're strong. How interesting!{01}
+Let's fight together again!
+
+#### 184
+Hey, are you trying to steal{01}
+my spotlight?{01}
+It won't go that way next time!
+
+#### 185
+Hmph. You're stronger than{01}
+you look. Be my opponent again!
+
+#### 186
+Hee hee, playing with you{01}
+was a lot of fun.{01}
+Let's play together again!
+
+#### 187
+Well, well. After a show like that,{01}
+I can't just walk away now.{01}
+Let's keep at it from now on.
+
+#### 188
+Hmm, not bad at all!{01}
+With you, I think we can{01}
+have some good matches!
+
+#### 189
+That I should lose to a mere{01}
+human such as thee...!{01}
+I refuse! I refuse to accept it!
+
+#### 190
+Graaah!{01}
+I was just off my game today!{01}
+You'll play me again!
+
+#### 191
+       [16E]Donkey Kong can now be{01}
+          [16E]chosen in Free Play!
+
+#### 192
+           [16E][16E][16E]Birdo can now be{01}
+          [16E]chosen in Free Play!
+
+#### 193
+         [16E]Platypunk can now be{01}
+          [16E]chosen in Free Play!
+
+#### 194
+           [16E][16E][16E]Wario can now be{01}
+          [16E]chosen in Free Play!
+
+#### 195
+            Carver can now be{01}
+          [16E]chosen in Free Play!
+
+#### 196
+            [16E][16E]Luigi can now be{01}
+          [16E]chosen in Free Play!
+
+#### 197
+             Alena can now be{01}
+          [16E]chosen in Free Play!
+
+#### 198
+          [16E][16E][16E]Waluigi can now be{01}
+          [16E]chosen in Free Play!
+
+#### 199
+           [16E][16E][16E]Daisy can now be{01}
+          [16E]chosen in Free Play!
+
+#### 200
+          [16E][16E][16E]Bianca can now be{01}
+          [16E]chosen in Free Play!
+
+#### 201
+          [16E][16E][16E]Angelo can now be{01}
+          [16E]chosen in Free Play!
+
+#### 202
+           [16E]Jessica can now be{01}
+          [16E]chosen in Free Play!
+
+#### 203
+     [16E]The Dragonlord can now be{01}
+          [16E]chosen in Free Play!
+
+#### 204
+            Bowser can now be{01}
+          [16E]chosen in Free Play!
+
+#### 205
+     [16E][16E]Peach's Castle can now be{01}
+          [16E]chosen in Free Play!
+
+#### 206
+     [16E][16E][16E]Mario Stadium can now be{01}
+          [16E]chosen in Free Play!
+
+#### 207
+          [16E]Colossus can now be{01}
+          [16E]chosen in Free Play!
+
+#### 208
+          [16E][16E]Slimenia can now be{01}
+          [16E]chosen in Free Play!
+
+#### 209
+      [16E][16E]Delfino Plaza can now be{01}
+          [16E]chosen in Free Play!
+
+#### 210
+    [16E]Mt. Magmageddon can now be{01}
+          [16E]chosen in Free Play!
+
+#### 211
+  [16E][16E]Robbin' Hood Ruins can now be{01}
+          [16E]chosen in Free Play!
+
+#### 212
+  [16E][16E][16E]Super Mario Bros. can now be{01}
+          [16E]chosen in Free Play!
+
+#### 213
+          [16E]Alefgard can now be{01}
+          [16E]chosen in Free Play!
+
+#### 214
+     [16E]Bowser's Castle can now be{01}
+          [16E]chosen in Free Play!
+
+#### 215
+        [16E][16E][16E]You got a Slime Mask!
+
+#### 216
+          [16E]You got a Slime Suit!
+
+#### 217
+         [16E][16E]You got a Yoshi Cap!
+
+#### 218
+        [16E][16E][16E]You got a Yoshi Suit!
+
+#### 219
+        You got a Toughie Mask!
+
+#### 220
+       [16E]You got a Toughie Body!
+
+#### 221
+        You got a Shy Guy Mask!
+
+#### 222
+     [16E][16E][16E]You got Shy Guy Clothes!
+
+#### 223
+          [16E]You got Bunny Ears!
+
+#### 224
+         [16E]You got a Bunny Suit!
+
+#### 225
+     [16E]You got a Bill Blaster Head!
+
+#### 226
+      [16E][16E]You got a Bullet Bill Suit!
+
+#### 227
+         [16E]You got Morrie's Hair!
+
+#### 228
+     [16E][16E][16E]You got Morrie's Clothes!
+
+#### 229
+       [16E]You got a Piranha Plant!
+
+#### 230
+     [16E][16E][16E]You got a Warp Pipe Suit!
+
+#### 231
+      [16E][16E]You got Erdrick's Helmet!
+
+#### 232
+       You got Erdrick's Armour!
+
+#### 233
+       [16E][16E][16E]You got a Bowser Cap!
+
+#### 234
+         You got a Bowser Suit!
+
+#### 235
+     [16E][16E][16E]You got a Slime Mask, but{01}
+      [16E]you can't carry any more.
+
+#### 236
+      [16E][16E]You got a Slime Suit, but{01}
+      [16E]you can't carry any more.
+
+#### 237
+      [16E][16E]You got a Yoshi Cap, but{01}
+      [16E]you can't carry any more.
+
+#### 238
+     [16E][16E][16E]You got a Yoshi Suit, but{01}
+      [16E]you can't carry any more.
+
+#### 239
+     You got a Toughie Mask, but{01}
+      [16E]you can't carry any more.
+
+#### 240
+    [16E]You got a Toughie Body, but{01}
+      [16E]you can't carry any more.
+
+#### 241
+    [16E]You got a Shy Guy Mask, but{01}
+      [16E]you can't carry any more.
+
+#### 242
+    You got Shy Guy Clothes, but{01}
+      [16E]you can't carry any more.
+
+#### 243
+      [16E][16E]You got Bunny Ears, but{01}
+      [16E]you can't carry any more.
+
+#### 244
+     [16E][16E]You got a Bunny Suit, but{01}
+      [16E]you can't carry any more.
+
+#### 245
+ [16E][16E]You got a Bill Blaster Head, but{01}
+      [16E]you can't carry any more.
+
+#### 246
+  [16E][16E][16E]You got a Bullet Bill Suit, but{01}
+      [16E]you can't carry any more.
+
+#### 247
+      [16E]You got Morrie's Hair, but{01}
+      [16E]you can't carry any more.
+
+#### 248
+  [16E][16E][16E]You got Morrie's Clothes, but{01}
+      [16E]you can't carry any more.
+
+#### 249
+   [16E][16E]You got a Piranha Plant, but{01}
+      [16E]you can't carry any more.
+
+#### 250
+    You got a Warp Pipe Suit, but{01}
+      [16E]you can't carry any more.
+
+#### 251
+  [16E][16E][16E]You got Erdrick's Helmet, but{01}
+      [16E]you can't carry any more.
+
+#### 252
+    You got Erdrick's Armour, but{01}
+      [16E]you can't carry any more.
+
+#### 253
+    [16E][16E][16E]You got a Bowser Cap, but{01}
+      [16E]you can't carry any more.
+
+#### 254
+      You got a Bowser Suit, but{01}
+      [16E]you can't carry any more.
+
+#### 255
+     [16E]Yoshi's Exciting Stroll Tour{01}
+           [16E]can now be played!{48}
+
+#### 256
+ [16E][16E][16E]Thrills! Horror Adventure Tour{01}
+           [16E]can now be played!{48}
+
+#### 257
+ [16E]Mushroom Kingdom Memories Tour{01}
+           [16E]can now be played!{48}
+
+#### 258
+    [16E][16E]Smitten! The Beauties' Tour{01}
+           [16E]can now be played!{48}
+
+#### 259
+ [16E]Genius! Great Wario's Power Tour{01}
+           [16E]can now be played!{48}
+
+#### 260
+Let's Explore! Treasure Hunt Tour{01}
+           [16E]can now be played!{48}
+
+#### 261
+[16E][16E][16E]Off Again! Legendary Hero Tour{01}
+           [16E]can now be played!{48}
+
+#### 262
+  [16E]To Legend's Land! Erdrick Tour{01}
+           [16E]can now be played!{48}
+
+#### 263
+ [16E][16E]Bowser's Castle! Title Showdown{01}
+           [16E]can now be played!{48}
+
+#### 264
+        [16E]The Dress-Up Shop has{01}
+            new items in stock!{48}
+
+#### 265
+   [16E][16E]A vacant plot mode has been{01}
+    [16E][16E]added to the rule settings!{48}
+
+#### 266
+         [16E]Music has been added{01}
+            [16E]to the Collection!{48}
+
+#### 267
+The Trodain Playtime Tour
+
+#### 268
+Yoshi's Exciting Stroll Tour
+
+#### 269
+Thrills! Horror Adventure Tour
+
+#### 270
+Mushroom Kingdom Memories Tour
+
+#### 271
+Smitten! The Beauties' Tour
+
+#### 272
+Genius! Great Wario's Power Tour
+
+#### 273
+Let's Explore! Treasure Hunt Tour
+
+#### 274
+Off Again! Legendary Hero Tour
+
+#### 275
+To Legend's Land! Erdrick Tour
+
+#### 276
+Bowser's Castle! Title Showdown
+
+#### 277
+Wow, amazing, amazing!{01}
+{39}, you're a{01}
+Fortune Street master! Wobble!
+
+#### 278
+Yahoo! That's amazing!{01}
+{39} is a true hero!
+
+#### 279
+Mojah!!{01}
+I never knew {39}{01}
+was so amazing! I'm so moved!
+
+#### 280
+Hi-hi! Congratulations!{01}
+This time the star{01}
+is {39}!
+
+#### 281
+Congratulations!{01}
+With {39} around,{01}
+Moonbrooke may soon rise again.
+
+#### 282
+Congratulations!{01}
+I want to play more and more{01}
+with {39}!
+
+#### 283
+Congratulations!{01}
+Somehow I feel happy too.{01}
+Let's play together again!
+
+#### 284
+Wow, not bad at all!{01}
+And you didn't look{01}
+amazing one bit!
+
+#### 285
+Congratulations! Surely this too{01}
+is the gods' guidance. You are{01}
+the Fortune Street champion!
+
+#### 286
+Yoshi!{01}
+{39} is very strong!{01}
+Yoshi will keep having fun!
+
+#### 287
+Congratulations!{01}
+Your aura was the real thing.{01}
+I can't lose to you either!
+
+#### 288
+Oh my, how wonderful!{01}
+You're simply glowing right now!{01}
+So very lovely! Tee hee!
+
+#### 289
+Whoa! You conquered it!{01}
+So {39} was a{01}
+seriously great guy all along!!
+
+#### 290
+Congratulations!{01}
+I believed in {39}!{01}
+I'm so proud of you!
+
+#### 291
+Heh heh, not bad at all!{01}
+But don't rest on this.{01}
+Don't slack off on training!
+
+#### 292
+Ooh ooh!{01}
+{39} is{01}
+the emperor of Fortune Street!
+
+#### 293
+Just this once, I'll give{01}
+{39} the credit...{01}
+Kidding. You did well, I'd say.
+
+#### 294
+Hey! While I was in the bathroom,{01}
+you made money behind my back!{01}
+Give me half of it!
+
+#### 295
+Congratulations!{01}
+I knew you could do it!{01}
+Let's keep having hot matches!
+
+#### 296
+Curses! You're standing out{01}
+more than me!{01}
+This must be some mistake!
+
+#### 297
+Wah ha ha ha!{01}
+Conquering a tour! Splendid!{01}
+From now on, thou servest me!
+
+#### 298
+Bwah ha ha ha ha!!{01}
+{39} is so capable!{01}
+I welcome you to Bowser's army!!
