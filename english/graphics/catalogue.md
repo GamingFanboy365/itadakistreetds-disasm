@@ -142,7 +142,8 @@ Redrawn so far (sprites): every text cell of both `park_main` sprite sets (the l
 panel titles, はい · いいえ · 終了する · メニューに戻る and the balloon
 下画面で状況を見られるよ!), and the board's command menu (`sys/obj/v64_menu_1`:
 the icons' names and the submenu rows) buttons (`sys/obj/trans_menu_2`), key hints (`trans_short_cut`), page arrows
-(`trans_info_memu`) and help bubbles (`trans_help`), by `english/tools/labels.py` from
+(`trans_info_memu`), help bubbles (`trans_help`), 終了! (`v64_20x24`), 破産 (`trans_winner`), the
+buyout notice (`v64_icon`) and 休 on the mini-map (`v64_smap`), by `english/tools/labels.py` from
 `labels.cfg`.
 
 ## 3D textures

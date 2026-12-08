@@ -232,6 +232,33 @@ def piece_bytes_of(e):
     w, h = OBJ_SIZE[(a0 >> 14, a1 >> 14)]
     return w * h // 2
 
+def load_art(name):
+    """english/graphics/art/<name>.txt: a cell drawn as rows of hex digits (the
+    palette indices; '.' is 0, transparent), every row as wide as the cell."""
+    rows = [l.rstrip('\n') for l in open(os.path.join(ENG, 'graphics', 'art', name + '.txt'), encoding='utf-8')
+            if l.strip() and not l.startswith('#')]
+    return [[0 if ch == '.' else int(ch, 16) for ch in r] for r in rows]
+
+def paint_art(raw, cell, unit, art, name):
+    """Every pixel of the cell from the art: into the top piece there, the
+    pieces under it cleared."""
+    pcs = [p[:4] + (0,) + p[5:] for p in cell_pieces(cell, unit)]
+    x0 = min(p[0] for p in pcs); y0 = min(p[1] for p in pcs)
+    W = max(p[0] + p[2] for p in pcs) - x0; H = max(p[1] + p[3] for p in pcs) - y0
+    if len(art) != H or any(len(r) != W for r in art):
+        sys.exit('art %s: the cell is %dx%d, the art %dx%d' % (name, W, H, max(map(len, art)), len(art)))
+    for yy in range(H):
+        for xx in range(W):
+            top = True
+            for k, pc in enumerate(pcs):
+                sx, sy = xx + x0, yy + y0
+                if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
+                    b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1]); r = raw[k]
+                    n = art[yy][xx] if top else 0
+                    r[b] = (r[b] & 0x0F) | n << 4 if hi else (r[b] & 0xF0) | n
+                    top = False
+            if top and art[yy][xx]: sys.exit('art %s: no piece at %d,%d' % (name, xx, yy))
+
 def wipe_cell(raw, cell, unit, box, ink):
     """Clear the old words inside a bubble: flood from the box's middle through
     the pixels (as seen, the top piece's) whose colour is one of ink['wipe']
@@ -284,7 +311,9 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
         if w > room: q, w = msg_text(t, ink['font'], gap=0, outline=ol)     # one pixel tighter per letter
         if w > room: sys.exit('%r is %d pixels wide; it has %d' % (t, w, room))
         return q, w
-    if '|' in text:
+    if not text:                                # a box that only clears
+        px, ox = {}, bx
+    elif '|' in text:
         # two words meeting at the box's middle, so that a word can be one piece
         # several labels share (Sell|Shop, Buy|Shop): the first ends a pixel
         # before the middle, the second starts a pixel after it
@@ -377,6 +406,9 @@ def load_cfg(path):
             parts = prev[0] if prev and prev[1] == 'box' else []
             cur[int(num)] = (parts + [(text.strip(), box)], 'box', ink)
             continue
+        if text.startswith('@'):                 # a drawing: english/graphics/art/<name>.txt
+            cur[int(num)] = ([(text[1:].strip(), None)], 'box', ink)
+            continue
         wave = text.startswith('~')
         cur[int(num)] = (text[1:] if wave else text, wave, style)
     return sprites, pals
@@ -427,7 +459,8 @@ def rebuild(knce, knch, edits, font, name):
         orig = [bytes(r) for r in raw]
         if ink.get('wipe'): wipe_cell(raw, cells[i], unit, parts[0][1], ink)
         for text, box in parts:
-            draw_in_cell(raw, cells[i], unit, box, text, ink)
+            if box is None: paint_art(raw, cells[i], unit, load_art(text), text)
+            else: draw_in_cell(raw, cells[i], unit, box, text, ink)
         for k, e in enumerate(cells[i]):
             if bytes(raw[k]) == orig[k]: continue
             t0 = e[2] & 0x3FF

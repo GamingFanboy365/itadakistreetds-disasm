@@ -933,3 +933,31 @@ How the work is done, in general:
 * `--preview out.png --only <sprite> --scale 2` draws every cell of one
   sprite, so the cells that show the changed pieces without an entry of their
   own can be checked too.
+
+## Drawn words: END!, BANKRUPT, the buyout notice, the closed-shop icon
+
+* `labels.cfg` entries `<cell> @<name>` paint a whole cell from
+  `english/graphics/art/<name>.txt`: rows of hex digits (the palette
+  indices, `.` for transparent), as wide and high as the cell. Each pixel goes
+  into the piece on top there; the pieces under it are cleared.
+* `sys/obj/v64_20x24` cell 10, 終了!: the casino's Wi-Fi countdown
+  (`CasinoCountdown_Init` loads this file with `wifi_casino`'s あと…秒) shows
+  it when the time runs out. Drawn as END! in the letters of PAUSE, the cell
+  beside it: a 2-pixel fill (4), a 2-pixel outline (6) with square corners
+  that also fills the counters, 7 where a stroke turns a corner. The E is
+  PAUSE's.
+* `sys/obj/trans_winner` cell 2, 破産: the bankruptcy banner, beside the
+  WINNER logos. Its palette row runs dark to light (4 is the darkest grey, 6
+  mid, 9 b e lighter), so the letters are dark stone with light edges. Drawn
+  as BANKRUPT, 144 x 48 like the cell: the menu labels' letters
+  (`labelfont.txt`, plus a K drawn to match) at 2 x 3, a pixel thicker, then
+  the 破産 shading: the bottom two rows of a stroke b, its right edge e, a
+  short crack (9 7 7 7) in each letter, and a 2-pixel outline (6).
+* `sys/obj/v64_icon` cell 15, このお店は / 5倍買いできます!!: the notice over a
+  shop that may be bought out: "5x buyout / available!!" (the messages call
+  it buying out, for five times the value). The pieces right of line 1 start
+  lower down, so line 1 has 48 pixels and both lines centre on 48; an entry
+  with no words (`=[48,14,32,10]`) clears the rest of the old line 2.
+* `sys/obj/v64_smap` cell 9, 休: a shop closed for a turn, on the mini-map,
+  8 pixels high. No word fits, so it is Zz ("resting", as 休 is), in the
+  white strokes and dark right edge of the ? beside it.
