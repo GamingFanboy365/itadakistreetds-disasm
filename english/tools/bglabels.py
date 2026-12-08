@@ -19,14 +19,17 @@ the boxes to rewrite:
                                    reused)
     map <isc> <width in tiles>
     ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
-        [top=1] [wipe=<hex digits> fill=N] [bold=1]
+        [top=1] [wipe=<hex digits> fill=N [soft=<hex> near=<hex>]] [bold=1]
                                    (bg=-1 draws over the pixels there;
                                    left / right: against that side, not
                                    centred; top: the letters' top row on the
                                    box's top, the rows under it for
                                    descenders; wipe: those colours in the box
                                    become fill first, for words on a
-                                   patterned ground; bold: each stroke a
+                                   patterned ground; soft: those colours
+                                   too, where they touch a colour in near
+                                   (the old letters' smoothing, not the
+                                   ground's edges); bold: each stroke a
                                    pixel wider)
     =[x,y,w,h] <words>             a box in the map, in pixels: cleared to bg,
                                    the words centred in it
@@ -52,7 +55,7 @@ ROOT = os.path.dirname(ENG)
 sys.path.insert(0, HERE)
 import labels                                   # msg_text: the message fonts
 
-INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'bold': 0}
+INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'soft': '', 'near': '', 'bold': 0}
 
 def load_cfg(path):
     sets, cur, mp, ink = [], None, None, dict(INK)
@@ -86,7 +89,7 @@ def load_cfg(path):
             for kv in p[1:]:
                 k, v = kv.split('=')
                 if k not in ink: sys.exit('%s:%d: no ink setting %r' % (path, n, k))
-                ink[k] = v if k == 'wipe' else int(v, 0)
+                ink[k] = v if k in ('wipe', 'soft', 'near') else int(v, 0)
             continue
         m = re.match(r'=\[(\d+),(\d+),(\d+),(\d+)\]\s*(.*)$', s.strip())
         if not m or mp is None: sys.exit('%s:%d: cannot read %r' % (path, n, s))
@@ -203,6 +206,12 @@ def rebuild(files, tset, only=None):
             top = min([y for _, y in q] + [0])
             oy = by + (0 if ink['top'] else max(0, (bh - th) // 2)) - top
             wipe = {int(c, 16) for c in ink['wipe']}
+            soft = {int(c, 16) for c in ink['soft']}; near = {int(c, 16) for c in ink['near']}
+            at = lambda xx, yy: cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] \
+                if bx <= xx < bx + bw and by <= yy < by + bh else -1
+            for xx, yy in [(xx, yy) for yy in range(by, by + bh) for xx in range(bx, bx + bw)
+                           if at(xx, yy) in soft and any(at(xx + dx, yy + dy) in near for dx in (-1, 0, 1) for dy in (-1, 0, 1))]:
+                cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] = ink['fill']   # judged before any pixel changes
             for yy in range(by, by + bh):
                 for xx in range(bx, bx + bw):
                     cell = cells[(xx // 8, yy // 8)][0]; k = (yy % 8) * 8 + xx % 8

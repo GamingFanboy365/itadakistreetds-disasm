@@ -1126,6 +1126,23 @@ How the work is done, in general:
   one-pixel gap (the m), and then draws the outline and shadow again round
   the wider strokes.
 
+## First-time setup (Other_scene/shoki_settei)
+
+* `shoki_main.icg` (maps `shoki_main_0`-`4`, loaded twice by ov01) and
+  `shoki_sub.icg` (`shoki_sub_0`-`2`, loaded by
+  `SceneNewMemberName_LoadMainGfx`), palette `shoki_bg.icl`.
+* おとこ Boy, おんな Girl (as ThemeParkSysMsg asks: "are you a boy or a
+  girl?"): white, bold, on a dark pill; the blue panel uses colours 1-7 and
+  the pink 8-f of the same palette row. The old words' outline reaches a row
+  above the pill, wiped back to the panel's colour; inside the pill the old
+  letters are wiped to its colour. Their smoothing uses the pill's and the
+  panel's colours too, so bglabels gained `soft=` / `near=`: those colours
+  are wiped only where they touch the old letters, and the pill's own edges
+  stay. Each word is centred on its pill (blue x 40-103, pink x 152-215).
+* 名前 Name on the name bar (`shoki_sub_1`, 16 tiles wide): white, navy
+  outline, teal shadow. The old outline starts at x 11, so that column is
+  blanked too.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
