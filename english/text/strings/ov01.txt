@@ -126,3 +126,29 @@
 0223EE9C if beaten...  # に勝ったら凸
 0223EEAA Bonus Coins  # 勝利ボーナス
 0223EEB8   # 枚 (left blank)
+
+# The rule screen's top banner and the custom target's bonus panel
+# (SceneRuleSettings_LoadMainGfx): 目標金額 a 40 px sprite, Ｇ 10 px; the
+# panel's label 80 px, its counter 枚 20 px, which shows 無し (no bonus) in
+# place of the number and counter (RuleSettings_EditRules,
+# _EditRulesCustomTarget, _EnterTargetAmount: a pair each); and the line
+# under it, three sprites side by side, 40, 110 and 50 px. The label as on
+# the opponent select (Bonus Coins, the counter blank); None is 27 px, so
+# no bonus reads 0. Seen in an emulator.
+*022097E8 Target  # 目標金額 (0223FDAC follows a pointer table: its one pointer word is set)
+0223FDB6 G  # Ｇ
+0223FDBA Bonus Coins  # 目標金額ボーナス
+0223FDCC   # 枚 (left blank)
+0223FDD0 Paid  # 総資産が
+0223FDDA if net worth tops  # 目標金額をこえていると
+0223FDF2 target.  # もらえるよ
+0223FDFE 0  # 無し
+0223FE04   # 枚 (left blank)
+0223FE08 0  # 無し
+0223FE0E   # 枚 (left blank)
+0223FE12 0  # 無し (RuleSettings_EnterTargetAmount)
+0223FE18   # 枚 (left blank)
+
+# The wireless lobby's 目標金額 (LobbyGroup_Draw2D, beside the board names
+# above): a 40 px sprite.
+0223D3DE Target  # 目標金額

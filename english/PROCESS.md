@@ -1456,6 +1456,15 @@ How the work is done, in general:
   tiles. Letters white (1) with shade 5, no outline (the kana had none).
 * The two buttons: Play These Rules (この設定であそぶ) and Default Rules
   (デフォルトに戻す; Reset to Default is 83 pixels, the cell 80).
+* The screen's text sprites, from strings in overlay 1
+  (`strings/ov01.txt`): the top banner's 目標金額 Target, and the custom
+  target's bonus panel: Bonus Coins, the number, and the line Paid / if net
+  worth tops / target. (総資産が / 目標金額をこえていると / もらえるよ,
+  three sprites of 40, 110 and 50 pixels). No bonus showed 無し in the 20
+  pixels of the counter 枚 (blank in English, as on the opponent select):
+  None is 27 pixels, so it reads 0. Three functions each have their own
+  無し and 枚. The banner's 目標金額 follows a table of pointers, so it is
+  written elsewhere and its one pointer word set.
 
 ## The other screens' sprite words (Other_scene, labels.cfg)
 
