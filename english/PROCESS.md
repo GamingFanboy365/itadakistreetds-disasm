@@ -1080,6 +1080,19 @@ How the work is done, in general:
 * `tour_bg_s01`: 対戦マップ Board, 難易度 Difficulty, in the message font in
   the label colours (fill d, shade e, outline f), on the box colour 3.
 
+## The last game's summary (Other_scene/t_save)
+
+* `ScenePark_LoadSubGfx` loads `t_save_bg_00.icg` at sub char base 0 with
+  `t_save_bg_00`-`02`. `_01` and `_02` are the same summary at two heights.
+  The game draws the values over it; the labels stand right against them,
+  as the Japanese do (new ink option `right=1`).
+* プレイした日 sits on a dithered band: `wipe=36f fill=8` turns only the old
+  letters' colours to the band's main colour, and `bg=-1` keeps the rest.
+* Words: 前回のデータ Last game, プレイした日 Played on, マップ名 Board, 目標金額
+  Target, あなたの総資産 Your net worth, ターン数 Turn, 対戦相手 Opponents.
+  ターン目 after the turn number is blanked (the number then reads after
+  Turn).
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use

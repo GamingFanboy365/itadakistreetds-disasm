@@ -18,11 +18,15 @@ the boxes to rewrite:
     keep <tile> <a-b> ...          tiles the game's code names itself (never
                                    reused)
     map <isc> <width in tiles>
-    ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1] [top=1]
+    ink font=10|12 letter=N shadow=N bg=N [outline=N] [pal=N] [left=1|right=1]
+        [top=1] [wipe=<hex digits> fill=N]
                                    (bg=-1 draws over the pixels there;
-                                   left: not centred across; top: the
-                                   letters' top row on the box's top, the
-                                   rows under it for descenders)
+                                   left / right: against that side, not
+                                   centred; top: the letters' top row on the
+                                   box's top, the rows under it for
+                                   descenders; wipe: those colours in the box
+                                   become fill first, for words on a
+                                   patterned ground)
     =[x,y,w,h] <words>             a box in the map, in pixels: cleared to bg,
                                    the words centred in it
     =[x,y,w,h] @<name>             english/graphics/art/<name>.txt (w x h hex
@@ -47,7 +51,7 @@ ROOT = os.path.dirname(ENG)
 sys.path.insert(0, HERE)
 import labels                                   # msg_text: the message fonts
 
-INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'top': 0, 'wipe': ''}
+INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0}
 
 def load_cfg(path):
     sets, cur, mp, ink = [], None, None, dict(INK)
@@ -178,13 +182,16 @@ def rebuild(files, tset, only=None):
                 continue
             q, tw = words(text, ink, bw) if text else ({}, 0)
             if tw > bw: sys.exit('%s: %r is %d pixels wide; the box has %d' % (name, text, tw, bw))
-            ox = bx if ink['left'] else bx + (bw - tw) // 2
+            ox = bx if ink['left'] else bx + bw - tw if ink['right'] else bx + (bw - tw) // 2
             th = 7 if ink['font'] == 10 else 9      # 6 rows and the shadow / 8 rows and the shadow
             if ink['outline'] >= 0: th += 2
             top = min([y for _, y in q] + [0])
             oy = by + (0 if ink['top'] else max(0, (bh - th) // 2)) - top
+            wipe = {int(c, 16) for c in ink['wipe']}
             for yy in range(by, by + bh):
                 for xx in range(bx, bx + bw):
+                    cell = cells[(xx // 8, yy // 8)][0]; k = (yy % 8) * 8 + xx % 8
+                    if cell[k] in wipe: cell[k] = ink['fill']     # the old letters off a patterned ground
                     c = q.get((xx - ox, yy - oy), ink['bg'])
                     if c >= 0: cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] = c
             lost = [p for p in q if not (bx <= p[0] + ox < bx + bw and by <= p[1] + oy < by + bh) and q[p] == ink['letter']]

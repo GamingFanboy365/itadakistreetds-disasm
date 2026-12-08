@@ -152,7 +152,8 @@ board's stock, trade and auction panels and the 株価 UP!!! / DOWN! banners),
 (the same pages on the results screen), `sys/bg/sys_s_bg.icg` (休 and the
 unused chat button; the リリーフ labels are named by no map and stay),
 `sys/chat_bg.icg` (the chat screen's buttons), `Other_scene/tour_mode/tour_bg_s.icg`
-(Board, Difficulty) and `sys/bg/info_my.icg` (the
+(Board, Difficulty), `Other_scene/t_save/t_save_bg_00.icg` (the last game's
+summary) and `sys/bg/info_my.icg` (the
 status panels),
 by `english/tools/bglabels.py` from `bglabels.cfg`. `start_chat` is never
 loaded by the game.
