@@ -94,3 +94,9 @@
 021E5916 defeated  # に勝ったボーナス
 # The row when the player beat no one (60 px, in the name's place).
 021E585A Too bad  # ざんねん賞
+
+# Tour mode: a stage's clear condition (Result_BuildStageClearInfo, a 216 px
+# sprite).  swprintf writes it into 20 characters, so each line has at most
+# 19 (%d is the rank, 2 or more).
+021E5928 To clear: 1st place  # ステージクリア条件　　優勝
+021E5944 To clear: top %d  # ステージクリア条件　%d位以上

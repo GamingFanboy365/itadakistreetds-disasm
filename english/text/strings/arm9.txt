@@ -399,3 +399,16 @@
 020BE408 Goomba  # クリボー
 020BE412 Boo  # テレサ
 020BE41A Soccer Ball  # サッカーボール
+
+# Two card errors (backup write and read failures), three lines each.  No
+# code names them by address; they sit after the boot scene entries
+# (0x020B47CC, 0x020B47D4).
+020BA51A The data could not be saved.\nTurn the power off, take out\nthe Game Card and reinsert it.  # データをかけませんでした。
+020BA572 The data could not be loaded.\nTurn the power off, take out\nthe Game Card and reinsert it.  # データをよめませんでした。
+
+# DS Download Play (the MBGameRegistry at 0x020BC158, with the icon files
+# /mb/dl_banner.icg and .icl): the game's name and its line in a guest
+# DS's list, drawn by that DS's own menu.  No punctuation: strings.py would
+# make it full-width.
+020BC164 Fortune Street DS  # いただきストリートDS
+020BC17C Mario and Dragon Quest\nin a dream crossover  # マリオとドラクエ　ゆめのきょうえん！

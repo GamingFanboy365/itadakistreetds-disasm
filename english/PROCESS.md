@@ -1134,9 +1134,34 @@ How the work is done, in general:
   per opponent beaten, "Mario defeated 25" (Xに勝ったボーナス: the name,
   then a 96 px sprite, then the coins). When the player beat no one the
   name's place says ざんねん賞, here Too bad (60 px).
+* Tour mode's clear condition (`Result_BuildStageClearInfo`): swprintf
+  into 20 characters, so at most 19: "To clear: 1st place" and "To clear:
+  top %d" (the rank is 2 or more there). Not seen: it needs a tour.
 * Left as they are: the name checks for 薔薇おう, もも躊躇, ワル麒麟 and
   檸檬リン, which swap in the long kana names; the English short names
   never match them, and they are shown as they are.
+
+## Other strings found the same way
+
+* Overlay 1: the record screens' award titles (`Score1_UpdateState2`,
+  `Score1_RebuildScreen`, table at 0x02240448, 108 px), named as on the
+  results; there お店道一直線賞 is お店一直線賞, the same award. A friend's
+  member card (`MemberCard_SetCard`) has 勝, wins, after a number in a 10
+  px sprite: W.
+* ARM9: DS Download Play's name and line in a guest's list (the
+  MBGameRegistry at 0x020BC158): Fortune Street DS, and "Mario and Dragon
+  Quest / in a dream crossover" (ゆめのきょうえん), without punctuation, which
+  `strings.py` would make full-width for this game's fonts; the guest DS
+  draws them. Two card errors (data could not be saved / loaded, turn the
+  power off and reinsert the card), three lines each: `strings.py` and
+  `textcheck.py` now take `\n` as a line break (each line measured).
+  No code names them by address.
+* Left as they are, after a look at the code: にしじま (ov01 0x02241488) is
+  compared with the name typed at name entry and never shown; ＨＯＮＯ,
+  ＵＲＩ, ＡＵＣＭＡＸ are the string of message code {0E}, which no message
+  uses; ドラクエ, ちゅうだん (ov00) and the lists of DK, ジュゲム, ホイミン,
+  ジュエル (copies in many tables of overlays 1 and 2) are named by no code;
+  the board scene's Ｇ is the gold sign.
 
 ## The member card (Other_scene/member_card/kaiin_bg)
 

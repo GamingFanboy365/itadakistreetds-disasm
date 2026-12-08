@@ -13,9 +13,9 @@ the code modules, found through pointers.  english/text/strings/<module>.txt
 
 <address> is the RAM address of the Japanese string (8 hex digits).  The text
 runs to the end of the line, or to two or more spaces and a `#` (a note, such
-as the Japanese); `#` starts a comment line.  ASCII punctuation is
-turned into the full-width characters the game's UTF-16 to glyph table knows
-(ASCII other than letters, digits, space, + and - would draw as '－').  A
+as the Japanese); `#` starts a comment line; `\\n` is a line break.  ASCII
+punctuation is turned into the full-width characters the game's UTF-16 to
+glyph table knows (ASCII other than letters, digits, space, + and - would draw as '－').  A
 printf conversion (%ld, %d, %s) stays ASCII: some lines go through swprintf.
 
 usage:
@@ -80,8 +80,10 @@ FULL = {'!': 0xFF01, '?': 0xFF1F, '.': 0xFF0E, ',': 0xFF0C, "'": 0x2019, '"': 0x
 
 def encode(text):
     out = []
+    text = text.replace('\\n', '\n')         # "\n" in a line: a line break
     for i, c in enumerate(text):
         if c == '%' and re.match(r'%l?[ds]', text[i:]): out.append(ord(c))
+        elif c == '\n': out.append(0x0A)
         elif c in FULL: out.append(FULL[c])
         elif c.isascii() and not (c.isalnum() or c in ' +-'):
             raise ValueError('no glyph for %r' % c)

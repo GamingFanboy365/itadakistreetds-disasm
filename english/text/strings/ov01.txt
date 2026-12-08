@@ -152,3 +152,33 @@
 # The wireless lobby's 目標金額 (LobbyGroup_Draw2D, beside the board names
 # above): a 40 px sprite.
 0223D3DE Target  # 目標金額
+
+# The record screens' award list (Score1_UpdateState2, Score1_RebuildScreen;
+# table at 0x02240448, in ThemeParkSysMsg 84-103's order): a 108 px title
+# over the award's description.  The names are those of the results
+# (strings/ov02.txt).
+02240390 Collector  # いただき王
+02240328 Landlord  # 不動産王
+022402F8 Investor  # 証券王
+022403A8 Shop Owner  # お店持ち賞
+0224035A Stockholder  # 株持ち賞
+*0224045C Biggest Fee  # 最大いただき賞 (no zero before it: its table word is set)
+022403D8 Stock Cutter  # 株下げ名人賞
+02240378 Buyout Award  # ５倍買い賞
+02240404 Fee Count  # いただき回数賞
+02240332 Bingo Award  # ビンゴ賞
+02240384 Ride-Along  # あいのり賞
+0224039C Bankrupter  # 破産させ賞
+022403B4 Conqueror  # 世界制覇賞
+022403C0 Stocks Only  # 株の花道賞
+022403E6 Shops Only  # お店一直線賞
+022402F0 Thrift Award  # 節約賞
+02240346 777 Award  # ７７７賞
+02240434 Commissioner  # 分け前マスター賞
+022403F4 Dividend Pro  # 配当マスター賞
+022403CC Jackpot  # 一発千金賞
+
+# A friend's member card (MemberCard_SetCard): 勝, wins, after a number, in
+# a 10 px sprite.
+02241984 W  # 勝
+02241990 W  # 勝

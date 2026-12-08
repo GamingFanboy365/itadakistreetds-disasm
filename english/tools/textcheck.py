@@ -188,7 +188,7 @@ def main():
         nonlocal bad
         for lim, font in lims:
             missing = set()
-            w = line_width(text, inv, gw, missing, font)
+            w = max(line_width(t, inv, gw, missing, font) for t in text.split('\\n'))   # strings.py's line break
             if missing:
                 print('%s %08X: no glyph for %s' % (rel, addr, ' '.join(sorted(missing)))); bad += 1
             if w > lim:
