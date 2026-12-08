@@ -19,6 +19,9 @@ cell had: orange when selected, green or grey otherwise).
 english/graphics/labels.cfg names, for each sprite, the cells to rebuild and
 their English:  "<cell> <text>", or "<cell> ~<text>" for the bobbing copy;
 "style title" before cells draws them in the panel titles' colours.
+"<cell> =[x,y,w,h] <text>" instead writes the text, in the message font's
+letters, into the cell's own pixels: the box (from the cell's top-left) is
+cleared to the background and the text centred in it (a balloon's words).
 A new cell is centred where the old one was, on the same line, with the
 first entry's palette row and priority.  The pieces only the rebuilt cells
 used are freed; the letters go to freed tiles, so the tile file keeps its
@@ -46,6 +49,8 @@ STYLES = {
     'label': {'fill': {3: 0xf, 4: 0xf, 5: 0xf, 6: 0xe, 7: 0xe, 8: 0xc, 9: 0xc, 10: 0xa, 11: 0xa, 12: 0xa,
                        13: 0x6, 14: 0x6},
               'shade': {0xf: 0xd, 0xe: 0xb, 0xc: 0x8, 0xa: 0x6, 0x6: 0x4}, 'out': (0x1, 0x9)},
+    # small words on the bottom screen (はい, いいえ, 終了する): white, navy outline
+    'small': {'fill': {y: 0x1 for y in range(3, 15)}, 'shade': {0x1: 0x2}, 'out': (0x3, 0x3)},
     # the panel titles (メインメニュー...): white to beige, dark brown outline
     'title': {'fill': {3: 0xf, 4: 0xf, 5: 0xf, 6: 0xf, 7: 0xe, 8: 0xe, 9: 0xe, 10: 0xd, 11: 0xd, 12: 0xd,
                        13: 0xd, 14: 0xd},
@@ -73,6 +78,14 @@ def load_font(path):
             sys.exit('%s: glyph %r larger than a 16x16 piece with its outline' % (path, k))
     return g
 
+# text written into a cell's own pixels ("<cell> =[x,y,w,h] <text>"): the
+# message font's letters and shadow, and the colour the box is cleared to
+INPLACE = {
+    # the bottom-screen balloon (下画面で状況を見られるよ!): navy, blue-grey shadow, white
+    'label': {'letter': 0x3, 'shadow': 0x2, 'bg': 0x1},
+}
+MSGFONT = None
+
 def glyph_piece(gl, style='label'):
     """16x16 palette indices of one letter: the letter from column 1, its outline around it"""
     st = STYLES[style]
@@ -97,6 +110,40 @@ def piece_bytes(px):
                 row = px[ty * 8 + y][tx * 8:tx * 8 + 8]
                 out += bytes(row[i] | row[i + 1] << 4 for i in range(0, 8, 2))
     return out
+
+def load_msgfont(path):
+    """english/font/latin12.txt: rows of '#' (letter), 'o' (shadow drawn by hand), '.'"""
+    g, cur = {}, None
+    for line in open(path, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if line.startswith('== '):
+            p = line.split()
+            cur = g[' ' if p[2] == 'space' else p[2]] = {'rows': [], 'w': None}
+            for x in p[3:]:
+                if x.startswith('width='): cur['w'] = int(x[6:])
+        elif cur is not None and line and set(line) <= set('#.o'):
+            cur['rows'].append(line)
+    for v in g.values():
+        if v['w'] is None: v['w'] = max(len(r) for r in v['rows']) + 1     # + the shadow column
+    return g
+
+def msg_text(text, mfont):
+    """{(x, y): 'letter' | 'shadow'} of a line in the message font's look (a gap after each glyph)"""
+    px, x = {}, 0
+    for ch in text:
+        if ch not in mfont: sys.exit('latin12.txt has no %r (in %r)' % (ch, text))
+        gl = mfont[ch]
+        hand = any('o' in r for r in gl['rows'])
+        for y, r in enumerate(gl['rows']):
+            for xx, c in enumerate(r):
+                if c == '#': px[x + xx, y] = 'letter'
+                elif c == 'o': px[x + xx, y] = 'shadow'
+        if not hand:
+            for y, r in enumerate(gl['rows']):
+                for xx, c in enumerate(r):
+                    if c == '#' and px.get((x + xx + 1, y + 1)) != 'letter': px[x + xx + 1, y + 1] = 'shadow'
+        x += gl['w'] + 1
+    return px, x - 1
 
 # ---------------------------------------------------------------- sprite files
 
@@ -139,6 +186,51 @@ def units_of(entry, unit):
     t = a2 & 0x3FF
     return range(t, t + max(1, (nbytes + unit - 1) // unit))
 
+def cell_pieces(cell, unit):
+    """(x, y, w, h, byte offset of the tiles, hflip, vflip) of each 4bpp piece, top first"""
+    out = []
+    for a0, a1, a2 in cell:
+        if a0 & 0x2100: sys.exit('8bpp or affine piece: not supported')
+        w, h = OBJ_SIZE[(a0 >> 14, a1 >> 14)]
+        y = a0 & 0xFF; y -= 256 if y >= 128 else 0
+        x = a1 & 0x1FF; x -= 512 if x >= 256 else 0
+        out.append((x, y, w, h, (a2 & 0x3FF) * unit, bool(a1 & 0x1000), bool(a1 & 0x2000)))
+    return out
+
+def pixel_addr(pc, sx, sy):
+    """(byte, high nibble?) of the pixel at (sx, sy) inside piece pc"""
+    x, y, w, h, off, hf, vf = pc
+    if hf: sx = w - 1 - sx
+    if vf: sy = h - 1 - sy
+    t = (sy // 8) * (w // 8) + sx // 8
+    k = (sy % 8) * 8 + sx % 8
+    return off + t * 32 + k // 2, k & 1
+
+def draw_in_cell(c, start, cell, unit, box, text, mfont, colours):
+    """Clear box (x, y, w, h, from the cell's top-left) to the background colour and
+    write text centred in it, into the tiles of the pieces that show each pixel."""
+    pcs = cell_pieces(cell, unit)
+    x0 = min(p[0] for p in pcs); y0 = min(p[1] for p in pcs)
+    bx, by, bw, bh = box
+    px, tw = msg_text(text, mfont)
+    if tw > bw: sys.exit('%r is %d pixels wide; the box has %d' % (text, tw, bw))
+    th = max(y for _, y in px) + 1
+    ox, oy = bx + (bw - tw) // 2, by + (bh - th) // 2
+    for yy in range(by, by + bh):
+        for xx in range(bx, bx + bw):
+            sx, sy = xx + x0, yy + y0
+            for pc in pcs:                       # the topmost piece with a pixel there
+                if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
+                    b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1])
+                    v = c[start + b] >> 4 if hi else c[start + b] & 15
+                    if not v: continue
+                    kind = px.get((xx - ox, yy - oy), 'bg')
+                    n = colours[kind]
+                    c[start + b] = (c[start + b] & 0x0F) | n << 4 if hi else (c[start + b] & 0xF0) | n
+                    break
+            else:
+                sys.exit('the box leaves the cell at %d,%d' % (xx, yy))
+
 def bbox(cell):
     xs = []
     for a0, a1, a2 in cell:
@@ -166,6 +258,10 @@ def load_cfg(path):
             continue
         num, text = s.split(None, 1)
         text = text.split('  #')[0].rstrip()
+        if text.startswith('=['):
+            box, text = text[2:].split(']', 1)
+            cur[int(num)] = (text.strip(), tuple(int(v) for v in box.split(',')), style)
+            continue
         wave = text.startswith('~')
         cur[int(num)] = (text[1:] if wave else text, wave, style)
     return sprites, pals
@@ -195,6 +291,14 @@ def rebuild(knce, knch, edits, font, name):
             for u in units_of(e, unit): users.setdefault(u, set()).add(i)
     for i in edits:
         if i >= len(cells): sys.exit('%s: no cell %d' % (name, i))
+    inplace = {i: e for i, e in edits.items() if isinstance(e[1], tuple)}
+    edits = {i: e for i, e in edits.items() if i not in inplace}
+    for i, (text, box, st) in sorted(inplace.items()):
+        for e in cells[i]:                       # its tiles must be its own (or a copy's that is drawn the same)
+            for u in units_of(e, unit):
+                others = users[u] - set(inplace)
+                if others: sys.exit('%s: cell %d shares tiles with cell %d' % (name, i, min(others)))
+        draw_in_cell(c, start, cells[i], unit, box, text, MSGFONT, INPLACE[st])
     free = sorted(u for u, s in users.items() if s <= set(edits))
     free += sorted(set(range(n // unit)) - set(users))          # tiles no cell uses
     letters = sorted({(st, ch) for t, _, st in edits.values() for ch in t if ch != ' '})
@@ -234,7 +338,9 @@ def main():
     ap.add_argument('--preview')
     ap.add_argument('--extract', default=os.path.join(ROOT, 'build', 'extract'))
     a = ap.parse_args()
+    global MSGFONT
     font = load_font(a.font)
+    MSGFONT = load_msgfont(os.path.join(ENG, 'font', 'latin12.txt'))
     cfg, pals = load_cfg(a.cfg)
     if a.preview:
         return preview(a, font, cfg, pals)

@@ -799,6 +799,16 @@ How the work is done, in general:
   to bottom, a dark brown outline): Main Menu, Dress-Up Shop, Link,
   Collection, How to Play. With them that set has 73 letters in 132 freed
   pieces.
+* The small words of the choices (はい, いいえ, 終了する, メニューに戻る;
+  cells 54, 55, 58, 59, palette row 0) are drawn the same way in white with a
+  navy outline (`style small`): Yes, No, Quit, Main Menu. The balloon
+  下画面で状況を見られるよ! (cells 50 and 51, which share their tiles) has its
+  words inside the balloon's own pieces, so they are written into those
+  pixels instead (`=[x,y,w,h] text`): the box is cleared to white and "See
+  the lower screen!" (125 pixels of the 128) is drawn with the message font's
+  letters (`english/font/latin12.txt`) in the balloon's navy with its
+  blue-grey shadow.
 * Tested in an emulator: the main menu with each label selected (orange,
-  bobbing) and the others green, its title, and the How to Play submenu
-  with its title.
+  bobbing) and the others green, its title, the How to Play submenu with its
+  title, and Yes / No under "Overwrite your save data. OK?" and "Keep
+  playing?". The balloon was checked in the tool's preview only.
