@@ -399,3 +399,17 @@ How the work is done, in general:
   Trodain, No. 100 ("Get 1 / Anywhere Card!") and No. 81 ("You cast /
   Fuddle!"). The other cards and the effect messages are checked by
   `textcheck.py`.
+
+## shopMsg (the Dress-Up Shop)
+
+* All 20 messages translated. #0-#9 are shown in the hub's panel; #10-#19
+  in the shop, in a panel `MsgWin_InitPanel` opens with the same size (26
+  tiles, two lines), so 206 px a line.
+* Tested in an emulator: the hub's help line, the greeting (#0-#3), the
+  menu help (#6, #7) and #18 on the sell screen.
+* Not translated, and why: `MultiPlayMsg` (a lobby with warp pipes) is in
+  the message file table, but no code was found that loads its messages
+  (the `0xA000` values near it in overlay 1 are actor angles). `DLChildMsg`
+  is shown by the DS Download Play child, which runs its own program
+  (`files/dl/main.srl`) with its own font; that program is not yet
+  disassembled.

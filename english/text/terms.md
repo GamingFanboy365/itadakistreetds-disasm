@@ -67,6 +67,7 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | ともだちの会員カード (Collection) | Friends' Cards |
 | 中断セーブ / 中断データ | suspend save / suspend data |
 | 通信ロビー | link lobby |
+| きせかえショップ | Dress-Up Shop |
 | ダウンロードプレイ | DS Download Play |
 | どこでもカード | Anywhere Card (a literal name: Fortune Street has no such card) |
 | エリアスロット | district slot |

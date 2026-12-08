@@ -1,0 +1,71 @@
+#### 0
+Welcome to the Dress-Up Shop!{48}
+
+#### 1
+Here you can buy and sell items{01}
+using coins you've saved in games.{48}
+
+#### 2
+You can also dress up{01}
+in items you have.{48}
+
+#### 3
+What can I do for you today?{48}
+
+#### 4
+Anything else I can do for you?{48}
+
+#### 5
+Thank you!{01}
+Come again!{48}
+
+#### 6
+Buy items with the{01}
+coins you've saved in games.
+
+#### 7
+Sell items you have{01}
+and turn them into coins.
+
+#### 8
+Dress up in{01}
+items you have.
+
+#### 9
+Leave the Dress-Up Shop and{01}
+go back to the main menu.
+
+#### 10
+Buy the {45}?
+
+#### 11
+Sorry, but it seems you can't{01}
+hold any more of this item...{48}
+
+#### 12
+Sorry, but it seems you{01}
+don't have enough coins...{48}
+
+#### 13
+Thank you for your purchase!{48}
+
+#### 14
+Want to wear it right away?
+
+#### 15
+Sell the {45}?
+
+#### 16
+You're wearing this item now,{01}
+so selling it will take it off.{48}
+
+#### 17
+Sell it anyway?
+
+#### 18
+Aren't you wearing{01}
+this item right now?{48}
+
+#### 19
+If you want to sell it, change into{01}
+some other item first.{48}
