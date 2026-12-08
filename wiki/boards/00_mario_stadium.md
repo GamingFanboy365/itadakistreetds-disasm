@@ -52,6 +52,9 @@ ThemeParkSysMsg 35, shown under the map select screen for this board (`MapSelect
 | 13 | 株屋 | 1 |
 | 14 | ダイス | 2 |
 
+## Notes
+
+
 ## Tour mode
 
 - [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1 (target 15000 G)

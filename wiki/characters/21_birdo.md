@@ -10,7 +10,7 @@
 | English name | Birdo |
 | Series | Super Mario |
 | Opened in Free Play by | [Tour 4: にいさんとの思い出　キノコ王国一周ツアー](../tours/04_tour.md) stage 1, first clear |
-| AI rank byte | 4 = rank D (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| AI rank byte | 4 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkChasy.itms` (317 of 1245 entries non-empty), `/msg/chara/AITalkChasy.ena` |
 
 ## Notes

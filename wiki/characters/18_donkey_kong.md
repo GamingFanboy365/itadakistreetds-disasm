@@ -10,7 +10,7 @@
 | English name | Donkey Kong |
 | Series | Super Mario |
 | Opened in Free Play by | [Tour 3: どきどき！　ホラーアドベンチャーツアー](../tours/03_tour.md) stage 1, first clear |
-| AI rank byte | 4 = rank D (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| AI rank byte | 4 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkDonkey.itms` (264 of 1245 entries non-empty), `/msg/chara/AITalkDonkey.ena` |
 
 ## Notes

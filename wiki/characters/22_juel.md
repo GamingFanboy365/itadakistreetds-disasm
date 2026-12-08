@@ -11,3 +11,6 @@
 | AI rank byte | 5 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/OjamaTalkJuel.itms` (31 of 43 entries non-empty), `/msg/chara/OjamaTalkJuel.ena` |
 
+## Notes
+
+- The ROM gives only the short name; this page gives no English name.

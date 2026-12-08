@@ -10,8 +10,11 @@
 | English name | Yangus |
 | Series | Dragon Quest |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
-| AI rank byte | 4 = rank D (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| AI rank byte | 4 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkYangas.itms` (304 of 1245 entries non-empty), `/msg/chara/AITalkYangas.ena` |
+
+## Notes
+
 
 ## Avatar parts
 

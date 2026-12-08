@@ -10,8 +10,11 @@
 | English name | Hassan |
 | Series | Dragon Quest |
 | Opened in Free Play by | [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー](../tours/06_tour.md) stage 1, first clear |
-| AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| AI rank byte | 3 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkHassan.itms` (291 of 1245 entries non-empty), `/msg/chara/AITalkHassan.ena` |
+
+## Notes
+
 
 ## Avatar parts
 

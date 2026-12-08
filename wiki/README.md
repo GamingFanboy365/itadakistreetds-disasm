@@ -3,10 +3,10 @@
 Pages on in-game subjects, one per subject. They sit apart from the code and
 file-format notes in [docs/](../docs/) and link to them for the details.
 
-Every fact on these pages comes from the ROM (through this disassembly, with
-the code or data address given) or from a named outside source, which is
-linked. Where the two disagree, the page says so and gives both. Names and
-labels the game stores are quoted as the ROM has them.
+Every fact on these pages comes from the ROM, through this disassembly, with
+the code or data address given. Names and labels the game stores are quoted
+as the ROM has them; English names are given only to identify a board or
+character.
 
 ## Pages
 
@@ -25,6 +25,7 @@ labels the game stores are quoted as the ROM has them.
 - [The park](park.md): the main hub, its menus and their messages.
 - [Download Play](download_play.md): the two boards and fixed rules of
   download matches.
+- [Coins](coins.md): the coins paid after a game.
 - [Shops](shops.md): shop fees, monopoly multipliers, investment room,
   grades and vacant plots.
 - [Square types](square_types.md): the square-type labels and which boards

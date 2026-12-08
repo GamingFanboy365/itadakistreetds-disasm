@@ -10,7 +10,7 @@
 | English name | Jessica |
 | Series | Dragon Quest |
 | Opened in Free Play by | [Tour 8: ふたたびぼうけんへ！　伝説のヒーローツアー](../tours/08_tour.md) stage 2, first clear |
-| AI rank byte | 0 = rank S (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| AI rank byte | 0 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkZeshika.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkZeshika.ena` |
 
 ## Avatar parts

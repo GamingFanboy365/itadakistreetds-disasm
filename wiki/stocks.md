@@ -32,7 +32,7 @@ the district's shop values, its square count (+0x1C) and a price factor
 
 The factor is kept between 0x173 and 0x1745C in both cases.
 
-The multipliers are 0x111F and 0xEE1 of 0x1000, which is about 7.0% either way.
+The multipliers are 0x111F and 0xEE1 of 0x1000, about 7.0% either way.
 
 ## Buying and selling
 

@@ -10,7 +10,7 @@
 | English name | Dragonlord |
 | Series | Dragon Quest |
 | Opened in Free Play by | [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー](../tours/09_tour.md) stage 1, first clear |
-| AI rank byte | 0 = rank S (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| AI rank byte | 0 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkRyuou.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkRyuou.ena` |
 
 ## Notes

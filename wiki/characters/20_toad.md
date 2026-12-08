@@ -10,7 +10,7 @@
 | English name | Toad |
 | Series | Super Mario |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
-| AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| AI rank byte | 3 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
 | Talk messages | `/msg/chara/AITalkKinopio.itms` (313 of 1245 entries non-empty), `/msg/chara/AITalkKinopio.ena` |
 
 ## Avatar parts
