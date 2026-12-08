@@ -150,7 +150,8 @@ Redrawn so far (BG tile sets): every word of `sys/bg/sys_m_bg.icg` (the
 board's stock, trade and auction panels and the 株価 UP!!! / DOWN! banners),
 `sys/bg/info_all.icg` (the standings pages), `Other_scene/result_prize/result_info_all.icg`
 (the same pages on the results screen), `sys/bg/sys_s_bg.icg` (休 and the
-unused chat button; the リリーフ labels are named by no map and stay) and `sys/bg/info_my.icg` (the
+unused chat button; the リリーフ labels are named by no map and stay),
+`sys/chat_bg.icg` (the chat screen's buttons) and `sys/bg/info_my.icg` (the
 status panels),
 by `english/tools/bglabels.py` from `bglabels.cfg`. `start_chat` is never
 loaded by the game.

@@ -1062,6 +1062,16 @@ How the work is done, in general:
   and tile 72 are named by no map, and no run of their numbers is in the
   code, so they are `keep` and left as they are (`keep` takes ranges).
 
+## The chat screen (sys/chat_bg)
+
+* `ChatGfx_LoadFiles` loads `chat_bg.icg` (224 tiles) at sub char base 0;
+  `ChatGfx_BuildCanvasScreen` numbers the drawing canvas's tiles from 224
+  on (palette 15), so the set cannot grow and no code names its tiles.
+* `chat_bg_cons` (32 x 4) is the button bar; `chat_bg_bell` and
+  `chat_bg_clr` (8 x 3) are the Send and Clear buttons while pressed
+  (letters 4, shadow 5). Words, in the message font as the Japanese is:
+  チャット終了 End chat, 送信 Send, 絵を消す Clear (it wipes the drawing).
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
