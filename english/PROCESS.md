@@ -1216,6 +1216,18 @@ How the work is done, in general:
   "gets these" (green panel, `avaex_bg_03`) and からもらうアイテム "gives
   these" (pink, `avaex_bg_06`), from x 118 where に and から began.
 
+## The item trade lobby (Other_scene/avatar_trade)
+
+* `atrade_bg_s.icg`, the lower screen's banner: ワイヤレス通信 Wireless,
+  Wi-Fi通信 Wi-Fi, ダウンロードプレイ DS Download Play (terms.md;
+  `atrade_bg_s01_dw` is loaded by no code, drawn all the same). Letters f
+  with the dark outline 1 as their shadow too: the original's d is a shade
+  inside the letters, and as a shadow it filled the W's gaps (and bold
+  made W read as N).
+* `atrade_bg_u.icg`: 交換相手を　選んでね Choose a trade partner on the
+  20-tile prompt bar; 対戦メンバー Players over the waiting list (12 tiles
+  wide), bold and outlined like the original.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use
