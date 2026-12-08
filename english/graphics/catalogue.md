@@ -140,7 +140,9 @@ directory that show the text.
 
 Redrawn so far (sprites): every text cell of both `park_main` sprite sets (the labels, the
 panel titles, はい · いいえ · 終了する · メニューに戻る and the balloon
-下画面で状況を見られるよ!), by `english/tools/labels.py` from `labels.cfg`.
+下画面で状況を見られるよ!), and the board's command menu (`sys/obj/v64_menu_1`:
+the icons' names and the submenu rows), by `english/tools/labels.py` from
+`labels.cfg`.
 
 ## 3D textures
 

@@ -812,3 +812,41 @@ How the work is done, in general:
   bobbing) and the others green, its title, the How to Play submenu with its
   title, and Yes / No under "Overwrite your save data. OK?" and "Keep
   playing?". The balloon was checked in the tool's preview only.
+
+## The board's command menu (sys/obj/v64_menu_1)
+
+* What it is: the seven icons the player picks from at the start of a turn,
+  with their names under them (ダイス, かぶ, マップ, おみせ, データ, そのた,
+  つうしん), and the rows of their submenus (競売に出す … 中断セーブ).
+* How the names are drawn, from the cells' pixels: white letters (4), a grey
+  shadow one pixel right and down (5) and a navy outline (6; 3 for the last
+  three rows), the look of the 10x10 sprite font, 8 pixels high in 10 rows.
+  The names of ダイス, かぶ, マップ are in the icon's own 32x32 piece; the other
+  icons put a 32x16 name piece over the icon, and cells 7-10 show those name
+  pieces alone. The submenu rows are two 32x16 pieces (32 + 16 for the last
+  three), and the Japanese shares pieces between rows: お店を in お店を売る,
+  お店を買う and お店を交換, の状況 in 自分の状況 and 全体の状況. Every tile of
+  the file is used.
+* What was done: `labels.py` writes the English into the cells' own pixels
+  (`=[x,y,w,h]` entries after an `ink font=10 …` line) with the letters of
+  `english/font/latin10.txt`, the patch's 10x10 font, drawn the same way:
+  letter, shadow, outline. A word too wide for its box is set one pixel
+  tighter per letter. Each cell's pieces are edited as copies: a piece an
+  unchanged cell also shows (the name pieces of cells 3-6) stays where it is,
+  the others are placed again among the tiles they free, identical pieces
+  once. To fit in the same tiles, the rows share pieces as the Japanese does:
+  `Sell|Shop`, `Buy|Shop`, `Trade|Shop` share Shop, `My|Status` and
+  `All|Status` share Status (`|` puts the two words either side of the
+  middle).
+* Words: Dice, Stock, Map, Shops, Data, Other, Link; Auction, Sell Shop, Buy
+  Shop, Trade Shop, Renovate (the messages' words: "Choose one of your shops
+  to auction", "Choose a vacant plot to renovate"); My Status, All Status,
+  Target (目標の確認; the rules panel's word for 目標金額); Options, COM Play
+  (リリーフ: the messages say "Let the COM take over your turns?" and "COM
+  control"), Suspend (中断セーブ).
+* `--preview` takes this file's colours from `make assets`' drawing of the
+  original cells (`palette assets`), as the game builds the palette at run
+  time.
+* Tested in an emulator: the icons at the start of a turn on Castle Trodain
+  (Dice, Stock, Map, Shops, Data, Other). The submenu rows were checked in
+  the preview only.
