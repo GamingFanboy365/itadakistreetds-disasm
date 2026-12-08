@@ -1198,7 +1198,7 @@ How the work is done, in general:
   Finale, Going Through the Plains, Battle Theme, Boogie-Woogie, Adventure,
   Rolling Dice, And Into Legend, Carriage March, Battle for Glory: Life or
   Death, Fun Casino, Gypsy Dance, Beyond the Horizon, Party Square, Castle
-  Majesty: Royal Gavotte (城の威容～王宮のガヴォット), Kandata Ruins, Slime
+  Majesty: Royal Gavotte (城の威容～王宮のガヴォット), Robbin' Hood Ruins (カンダタ遺跡, as the board is named), Slime
   Goes; Overworld BGM, Underground BGM, World Clear Fanfare > Ending (the
   font has no arrow), World 7 Map (マップ7ワールド), Toad House, Ending,
   Bonus Stage BGM, MAP 1: Yo'ster Isle (no brackets in the font), Evil King
@@ -1424,6 +1424,38 @@ How the work is done, in general:
   "Character art : SHIRO AMANO" cut from the copyright lines' own letters,
   as on the title screen: the same font and lines, 3 pixels left and 24
   rows up, on a black ground (colour 3) where the title's is colour 0.
+
+## Free play's rule settings (Other_scene/free_rule/v64_rule_main_obj_2)
+
+* Seen in an emulator (free play, three opponents, a board, Change Rules).
+  The title ルール設定 Rule Settings, in the banner's browns (palette row
+  3: letters 1, shade 2, outline 3).
+* The eight settings are green buttons (palette row 8; the chosen one row
+  9, yellow): one button drawn by two pieces every setting shares (tiles 28
+  and 32), and the word in two pieces laid over it, a pixel higher. The
+  word pieces' ground is the button's own gradient, copied; the English
+  makes it transparent so the button shows, and the word goes on it in
+  white (8) with a grey shade (a) and a black outline (c), orange on the
+  yellow row. 取り引き設定, 進行スピード and 空き地モード's word pieces
+  run 64 pixels from x 1 or 2, past the button's right end (58): their
+  whole width is cleared first, then the word drawn in the 47 pixels from
+  x 9 that the others use. So the names are short, as ThemeParkSysMsg
+  42-63 explain them: Order (順番決定: random, or the order chosen),
+  Target (目標金額: preset or your own), Bankrupt (破産人数: one, two or
+  three players), Arcade (カジノ設定: every game or only slots, the
+  arcade being the casino, terms.md), Trading (取り引き設定: rivals offer
+  trades and deals, on or off), Speed (進行スピード: the computer
+  players'), Text (セリフ設定: the message speed), Vacant (空き地モード:
+  how many shops start as vacant plots).
+* The choices are pills, grey (row 6), red when chosen (row 4) and dim
+  when not offered (row 10), every colour the same pieces: Random,
+  Chosen (そのまま), Preset (オススメ), Custom (じぶんで), One, Two, Three,
+  All, Slots (スロットだけ), On (あり), Off (なし), Normal, Fast, Fastest
+  (超はやい), A Few (すこし), Many (かなり). ひとり and ふたり share their
+  り piece, so One and Two each get a piece of their own from the freed
+  tiles. Letters white (1) with shade 5, no outline (the kana had none).
+* The two buttons: Play These Rules (この設定であそぶ) and Default Rules
+  (デフォルトに戻す; Reset to Default is 83 pixels, the cell 80).
 
 ## The other screens' sprite words (Other_scene, labels.cfg)
 

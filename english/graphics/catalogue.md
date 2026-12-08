@@ -149,8 +149,8 @@ exchange (`avatar_select/avaex_obj_00`), the trade lobby (`avatar_trade/v64_atra
 friends' cards (`card_browse/v64_card_main_obj`), the title logo (`title/v128_title_obj_00`, FORTUNE STREET), the collection (`colle_other/colle_other_obj`, the music list's titles `colle_other_obj1`,
 `collection/colle_obj_04_00`), download play (`download/v64_download_obj_u`), the opponent and
 board choice (`free_char_select/v128_fr_obj_u`, `v64_fr_obj_u`, `v128_fr_menu_u`,
-`v64_fr_menu_u`), the rule screen's buttons and target prompt (`free_rule/v64_rule_main_obj_1`,
-`_3`), the turn-order slot's signs (`free_slot/v64_jun_sub_obj`), the link lobby
+`v64_fr_menu_u`), the rule screen's buttons, settings and target prompt (`free_rule/v64_rule_main_obj_1`,
+`_2`, `_3`), the turn-order slot's signs (`free_slot/v64_jun_sub_obj`), the link lobby
 (`lobby/v64_lobby_obj_s0`), the member card (`member_card/v64_kaiin_obj`), the results'
 buttons, standings and prize screen (`result_prize/v128_result_info_memu`,
 `v128_result_sub_obj`, `v128_result_main_obj`, `v128_result_award_obj`), the save screen's member list
