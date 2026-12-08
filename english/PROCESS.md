@@ -1204,7 +1204,9 @@ How the work is done, in general:
   leaves showing (it matches all but a pixel or two at the edges). With
   `oval=cx,cy,rx,ry ovalc=N` a wiped pixel inside it becomes the spot's
   colour (2 green, 7 blue), any other the nearest colour on its row that is
-  not the spot's. `soft=9a near=f` takes the blob's smoothing.
+  not the spot's. `soft=9a near=f` takes the blob's smoothing. The word's
+  box runs a row lower than the blob (`top=1`, the blob's top row wiped
+  on its own) so that Body's y has its outline under the descender.
 * 持っていない Not owned (centred) and 持っている Owned (after its check box),
   both bands.
 * 何を　わたしますか？ is in tiles no map names (the message window asks it).
