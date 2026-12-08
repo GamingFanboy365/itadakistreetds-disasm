@@ -1,7 +1,7 @@
 # Itadaki Street DS wiki
 
 Pages on in-game subjects, one per subject. They sit apart from the code and
-file-format notes in [docs/](../) and link to them for the details.
+file-format notes in [docs/](../docs/) and link to them for the details.
 
 Every fact on these pages comes from the ROM (through this disassembly, with
 the code or data address given) or from a named outside source, which is

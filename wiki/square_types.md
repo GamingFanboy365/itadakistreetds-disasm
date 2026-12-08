@@ -2,7 +2,7 @@
 
 [Wiki index](../README.md)
 
-Each square record holds a type byte (see [formats/board.md](../formats/board.md)).
+Each square record holds a type byte (see [formats/board.md](../docs/formats/board.md)).
 `SquareType_GetLabel` (`0x020346A0`) returns the 8-byte entry for a type from
 the table at `0x020B68F0`: a UTF-16 label and a second word whose use has not
 been traced. Two types get a different label depending on the board:

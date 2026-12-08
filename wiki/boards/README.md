@@ -9,7 +9,7 @@ in overlay 1: maps 7, 13, 10, 8, 12, 11, 9, 1, 5, 6, 0, 4, 3, 2. Map 14 is the b
 tutorials ([its page](14_tutorial.md)).
 
 Every figure below is read from the map header (field layout in
-[formats/board.md](../../formats/board.md)); `make assets` writes the full
+[formats/board.md](../../docs/formats/board.md)); `make assets` writes the full
 square and link data of each board to `build/assets/boards/` from your ROM.
 
 | Map | Board | Series | Districts | Squares | Default target | Starting cash | Salary | Dice |

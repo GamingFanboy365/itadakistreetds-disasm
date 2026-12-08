@@ -8,7 +8,7 @@ and `MapSelect_PrintMapValue` take the header from that table.
 
 Map 14 is the tutorial board: `ScenePark_Update` loads it directly with
 mode 4 at board data +0x10A, and the board then runs
-`/script/tutorial/ruleNN.bin` (see `docs/wiki/boards/14_tutorial.md`).
+`/script/tutorial/ruleNN.bin` (see [wiki/boards/14_tutorial.md](../../wiki/boards/14_tutorial.md)).
 
 Overlay 19 (entry 0x1B) holds a sixteenth map, with header id 0x7F, an empty
 name and districts named `Area01`–`Area06` with no squares listed. Its only

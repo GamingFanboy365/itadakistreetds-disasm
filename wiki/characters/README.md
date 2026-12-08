@@ -42,8 +42,8 @@ support characters.
 | 24 | [Lakitu](24_lakitu.md) | ジュゲム | ジュゲム | support | 5 | 17 |
 
 "Talk messages" counts the non-empty entries of the character's
-`/msg/chara/*.itms` file (see [formats/talk.md](../../formats/talk.md) and
-[formats/ena.md](../../formats/ena.md)).
+`/msg/chara/*.itms` file (see [formats/talk.md](../../docs/formats/talk.md) and
+[formats/ena.md](../../docs/formats/ena.md)).
 
 ## Sources
 

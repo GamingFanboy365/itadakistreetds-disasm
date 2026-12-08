@@ -10,5 +10,5 @@ Ordered roughly by when they come up.
    stock/district system, venture cards, game modes, items, ...). Only once the
    disassembly and patch work above is mostly done. Facts in those pages must come
    from the code/data here or be checked against outside sources, not from memory.
-   Location: `docs/wiki/` (separate from the format/code docs). Started with the
+   Location: `wiki/` (at the repository root) (separate from the format/code docs). Started with the
    board pages.

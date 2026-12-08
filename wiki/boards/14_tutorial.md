@@ -56,7 +56,7 @@ The game uses this map for the rule tutorials started from the park:
   `Board_SetTutorialIndex` (stored at `0x02228CD8` +0x200), and
   `Board_UpdateState` calls `BoardScript_Start(0, that index)`, which loads
   `/script/tutorial/rule00.bin`–`rule04.bin`
-  ([formats/bin.md](../../formats/bin.md)).
+  ([formats/bin.md](../../docs/formats/bin.md)).
 
 It is not one of the 14 entries in the map select table (`0x0223524A` in
 overlay 1). No outside source checked here describes a board by this name.

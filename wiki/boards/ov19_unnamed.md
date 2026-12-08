@@ -39,4 +39,4 @@
   (空き地), and none has a neighbour.
 - The only reader found is `MapPreview_BuildOverlay1B`, which draws a map
   preview from this header (`MapSelect_RestoreSubScreen` calls it). See
-  [board format](../../formats/board.md).
+  [board format](../../docs/formats/board.md).
