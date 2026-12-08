@@ -19,6 +19,9 @@ cell had: orange when selected, green or grey otherwise).
 english/graphics/labels.cfg names, for each sprite, the cells to rebuild and
 their English:  "<cell> <text>", or "<cell> ~<text>" for the bobbing copy;
 "style title" before cells draws them in the panel titles' colours.
+A label may have lines ("|"), colours by palette row ("{N}") and lifted
+letters ("^"); "centre x y" and "keepunits" (labels.cfg's header) are for the
+tour names, logos whose colours are palette rows.
 "<cell> =[x,y,w,h] <text>" (or =[all], the whole cell) instead writes the text, in the message font's
 letters, into the cell's own pixels: the box (from the cell's top-left) is
 cleared to the background and the text centred in it (a balloon's words).
@@ -55,6 +58,12 @@ STYLES = {
     'title': {'fill': {3: 0xf, 4: 0xf, 5: 0xf, 6: 0xf, 7: 0xe, 8: 0xe, 9: 0xe, 10: 0xd, 11: 0xd, 12: 0xd,
                        13: 0xd, 14: 0xd},
               'shade': {0xf: 0xe, 0xe: 0xd, 0xd: 0xc}, 'out': (0x1, 0x1)},
+    # the tour names (tour_mode/v128_tour_font, _font2): every palette row 8-15
+    # is one colour from light (1) to dark (5), outlined in 6, so a letter takes
+    # its colour from the palette row it is shown with ({N} in the text); a
+    # second ring of outline on the right and bottom, as the kana's thick edge
+    'tour': {'fill': {3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 2, 10: 2, 11: 3, 12: 3, 13: 3, 14: 3},
+             'shade': {1: 3, 2: 4, 3: 4}, 'out': (6, 6), 'thick': True},
 }
 
 def load_font(path):
@@ -100,6 +109,12 @@ def glyph_piece(gl, style='label'):
             if (x, y) in pts: continue
             if any((x + dx, y + dy) in pts for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
                 px[y][x] = st['out'][1] if {(x - 1, y), (x, y - 1), (x - 1, y - 1)} & pts else st['out'][0]
+    if st.get('thick'):
+        ring = {(x, y) for y in range(16) for x in range(16) if px[y][x] and (x, y) not in pts}
+        for y in range(16):
+            for x in range(16):
+                if not px[y][x] and {(x - 1, y), (x, y - 1), (x - 1, y - 1)} & ring:
+                    px[y][x] = st['out'][1]
     return px
 
 def piece_bytes(px):
@@ -400,7 +415,7 @@ def load_cfg(path):
         if not s.strip() or s.lstrip().startswith('#'): continue
         if s.startswith('sprite '):
             p = s.split()
-            cur = sprites.setdefault(p[1], {}); style = 'label'; ink = dict(INK)
+            cur = sprites.setdefault(p[1], {}); style = 'label'; ink = dict(INK); opts = {}
             if len(p) > 3 and p[2] == 'palette': pals[p[1]] = p[3]
             if 'unit' in p: UNITS[p[1]] = int(p[p.index('unit') + 1])   # a name without vNN_
             continue
@@ -411,6 +426,17 @@ def load_cfg(path):
                 k, v = kv.split('=')
                 if k not in ink: sys.exit('%s:%d: no ink setting %r' % (path, n, k))
                 ink[k] = v if k in ('wipe', 'glow') else {int(x) for x in v.split(',')} if k == 'words' else int(v, 0)
+            continue
+        if s.startswith('centre '):                # centre x y: the text's middle (cell coordinates)
+            v = s.split()[1:]
+            opts = {k: w for k, w in opts.items() if k != 'centre'}
+            if v != ['off']: opts['centre'] = (int(v[0]), int(v[1]))
+            continue
+        if s.startswith('keepunits '):             # pieces at these tiles stay in the rebuilt cells (or off), [dx]
+            v = s.split()[1]
+            opts = {k: w for k, w in opts.items() if k != 'keepunits'}
+            if v != 'off': opts['keepunits'] = {int(u) for u in v.split(',')}
+            opts['keepdx'] = int(s.split()[2]) if len(s.split()) > 2 else 0   # moved this far right
             continue
         if s.startswith('style '):
             style = s.split()[1]
@@ -432,10 +458,23 @@ def load_cfg(path):
             cur[int(num)] = ([(text[1:].strip(), None, ink)], 'box', ink)
             continue
         wave = text.startswith('~')
-        cur[int(num)] = (text[1:] if wave else text, wave, style)
+        cur[int(num)] = (text[1:] if wave else text, wave, style, dict(opts))
     return sprites, pals
 
 # ---------------------------------------------------------------- build
+
+def marked_lines(text):
+    """'|' starts a line, {N} shows the letters after it with palette row N (hex),
+    {} with the cell's own row, ^ lifts the next letter 2 pixels (a hop):
+    [[(char, row or None, lift)...] per line]"""
+    lines, row, lift = [[]], None, 0
+    for m in re.finditer(r'\{([0-9a-fA-F]?)\}|\||\^|.', text):
+        t = m.group(0)
+        if t == '|': lines.append([])
+        elif t == '^': lift = 2
+        elif t.startswith('{'): row = int(m.group(1), 16) if m.group(1) else None
+        else: lines[-1].append((t, row, lift)); lift = 0
+    return lines
 
 def layout(text, font):
     """(char, x of its piece) for every letter, and the label's width with its outline"""
@@ -508,7 +547,10 @@ def rebuild(knce, knch, edits, font, name):
                 moved.append((i, k, bytes(raw[k])))
     keep = set()                                 # units that stay as they are
     for i, cell in enumerate(cells):
-        if i in edits: continue
+        if i in edits:
+            for e in cell:
+                if (e[2] & 0x3FF) in edits[i][3].get('keepunits', ()): keep.update(units_of(e, unit))
+            continue
         for k, e in enumerate(cell):
             if any(m[0] == i and m[1] == k for m in moved): continue
             keep.update(units_of(e, unit))
@@ -543,7 +585,7 @@ def rebuild(knce, knch, edits, font, name):
     for data, u in placed.items():
         c[start + u * unit:start + u * unit + len(data)] = data
     freed = sorted(u for u in pool if u in users)
-    letters = sorted({(st, ch) for t, _, st in edits.values() for ch in t if ch != ' '})
+    letters = sorted({(e[2], ch) for e in edits.values() for ln in marked_lines(e[0]) for ch, _, _ in ln if ch != ' '})
     k = max(1, 128 // unit)                      # units per 16x16 letter piece, consecutive
     pool, runs = sorted(set(pool) - taken), []
     i = 0
@@ -559,7 +601,7 @@ def rebuild(knce, knch, edits, font, name):
         tile[st, ch] = u
         c[start + u * unit:start + u * unit + 128] = piece_bytes(glyph_piece(font[ch], st))
     free = freed
-    for i, (text, wave, st) in sorted(edits.items()):
+    for i, (text, wave, st, op) in sorted(edits.items()):
         old = cells[i]
         if not old: sys.exit('%s: cell %d is empty' % (name, i))
         x0, x1 = bbox(old)
@@ -567,12 +609,25 @@ def rebuild(knce, knch, edits, font, name):
         y = round(sum(ys) / len(ys))               # the line (the bobbing copy's pieces are +-1 around it)
         a0b = old[0][0] & 0x0C00                   # keep mode bits (semi-transparent / window)
         a2b = old[0][2] & 0xFC00                   # palette row and priority
-        pieces, w = layout(text, font)
-        left = round((x0 + x1) / 2 - w / 2)
-        new = []
-        for k, (ch, px) in enumerate(reversed(pieces)):    # right to left, as the originals
-            dy = (1 if k % 2 == 0 else -1) if wave else 0
-            new.append([a0b | ((y + dy) & 0xFF), 0x4000 | ((left + px) & 0x1FF), a2b | tile[st, ch]])
+        lines = marked_lines(text)
+        if 'centre' in op: cx, cy = op['centre']
+        else:
+            cx = (x0 + x1) / 2
+            ps = cell_pieces(old, unit)
+            cy = (min(p[1] for p in ps) + max(p[1] + p[3] for p in ps)) / 2
+        pitch = 16
+        top = cy - ((len(lines) - 1) * pitch + 16) / 2
+        new = [[e[0], (e[1] & 0xFE00) | ((e[1] + op.get('keepdx', 0)) & 0x1FF), e[2]]
+               for e in old if (e[2] & 0x3FF) in op.get('keepunits', ())]   # on top, as before
+        for li, line in enumerate(lines):
+            pieces, w = layout(''.join(ch for ch, _, _ in line), font)
+            rows = [(r, lf) for ch, r, lf in line if ch != ' ']
+            left = round(cx - w / 2)
+            ly = y if len(lines) == 1 and 'centre' not in op else round(top + li * pitch)
+            for k, ((ch, px), (r, lf)) in enumerate(reversed(list(zip(pieces, rows)))):   # right to left, as the originals
+                dy = ((1 if k % 2 == 0 else -1) if wave else 0) - lf
+                pal = a2b if r is None else (a2b & 0x0FFF) | r << 12
+                new.append([a0b | ((ly + dy) & 0xFF), 0x4000 | ((left + px) & 0x1FF), pal | tile[st, ch]])
         cells[i] = new
     blk = write_cells(cells)
     if knch is None:

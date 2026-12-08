@@ -1469,6 +1469,31 @@ How the work is done, in general:
   `shop_obj_00_anm` are not redrawn: the shop builds its sprite path as
   `%s/shop_%s_%02d%s` (`AvatarShop_MakeFilePath`) and every sprite load
   passes number 1, and no other code names them.
+* Tour select (`v128_tour_obj_u0`): Choose Tour (ツアー選択, as the free-play
+  titles), Players (参加者), Yes, No; CLEAR! is Latin already.
+* The tour names (`v128_tour_font`, `v128_tour_font2`) are logos: one piece
+  per kana, moved and recoloured frame by frame (a light running over a line,
+  letters hopping, a long vowel stretching). Their colours are palette rows:
+  rows 8-15 each hold one colour from light (index 1) to dark (5) with a dark
+  edge (6): cyan, yellow, pink, orange, red, purple, green, white. Both tile
+  files are full, so the English cells are built anew from `labelfont.txt`'s
+  letters (the main menu's), in a new style `tour` drawn in indices 1-6 with
+  a second edge on the right and bottom, like the kana's thick edge; one piece
+  per letter serves every colour, as the colour is the row the piece is shown
+  with. New in `labels.py` for them: `|` starts a second line, `{N}` shows
+  the letters after it in palette row N, `^` lifts a letter 2 pixels,
+  `centre x y` fixes the middle (the animated frames' own extents differ by a
+  few pixels, so the words would shake), and `keepunits` keeps the pieces at
+  the given tiles (the Beauties tour's sparkles, moved 40 pixels right over
+  the shorter English). The names are TourMsg's (#267-#276), split over two
+  lines as the Japanese is; the frames are generated (colours by word, as on
+  the Japanese first frame, and the animations followed: どきどき flashing
+  red, the light over ホラーアドベンチャー leaving it cyan, the light over
+  思い出, the rainbow over ふたたび ぼうけんへ!, ロトの勇者 turning cyan from the
+  left). Where the Japanese hops one kana at a time, the English hops a word
+  at a time: a lowercase letter lifted alone reads as raised. Smitten!
+  (メロメロ!) keeps each frame's own position and colour. The ? marks of a
+  tour not yet open stay. New letters in `labelfont.txt`: K, x.
 
 ## Prompts that open beside the key hints
 
