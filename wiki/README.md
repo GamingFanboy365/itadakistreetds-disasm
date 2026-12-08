@@ -22,8 +22,9 @@ labels the game stores are quoted as the ROM has them.
   and the results that play as cards.
 - [Stocks](stocks.md): stock prices, what moves them, and shareholder
   payouts.
+- [Shops](shops.md): shop fees, monopoly multipliers, investment room,
+  grades and vacant plots.
 - [Square types](square_types.md): the square-type labels and which boards
   use each type.
 
-More subjects (shops, the park) will get their own pages
-as they are written.
+More subjects (the park) will get their own pages as they are written.
