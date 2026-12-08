@@ -150,9 +150,11 @@ friends' cards (`card_browse/v64_card_main_obj`), the collection (`colle_other/c
 `collection/colle_obj_04_00`), download play (`download/v64_download_obj_u`), the opponent and
 board choice (`free_char_select/v128_fr_obj_u`, `v64_fr_obj_u`, `v128_fr_menu_u`,
 `v64_fr_menu_u`), the rule screen's buttons and target prompt (`free_rule/v64_rule_main_obj_1`,
-`_3`), the turn-order slot's signs (`free_slot/v64_jun_sub_obj`), the results' buttons and
-standings (`result_prize/v128_result_info_memu`, `v128_result_sub_obj`), the save screen's
-roster (`save_data/v64_saved_obj`), the record pages' buttons (`score/v128_score_info_memu`)
+`_3`), the turn-order slot's signs (`free_slot/v64_jun_sub_obj`), the link lobby
+(`lobby/v64_lobby_obj_s0`), the member card (`member_card/v64_kaiin_obj`), the results'
+buttons, standings and prize screen (`result_prize/v128_result_info_memu`,
+`v128_result_sub_obj`, `v128_result_main_obj`), the save screen's member list
+(`save_data/v64_saved_obj`), the record pages (`score/v128_score_obj`, `v128_score_info_memu`)
 and first-time setup (`shoki_settei/v64_shoki_obj`), by `english/tools/labels.py` from
 `labels.cfg`.
 

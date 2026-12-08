@@ -1418,13 +1418,40 @@ How the work is done, in general:
   banner reads Pick N (あと becomes Pick, 人 is cleared; the number is its
   own piece and stays). Pick Again (選びなおす; Choose Again does not fit).
   Download play: Play, Quit Link.
-* Rules: Start Game, Change Rules, Set the target amount. Save: Player
-  Roster (プレイヤーめいぼ), Remove (めいぼから消す). Results and records:
-  Back, Next, Prev. Setup: Gender, Face, Item, Confirm, Like this?.
+* Rules: Start Game, Change Rules, Set the target amount. Save: Member
+  List (プレイヤーめいぼ; めいぼ is "member list" in terms.md), Remove
+  (めいぼから消す). Results and records: Back, Next, Prev. Setup: Gender,
+  Face, Item, Confirm, Like this?.
 * Standings: 1位〜4位 keep their big numerals and 位 becomes st / nd / rd /
   th (the 4 is wider, so its suffix sits further right). Headings Rank,
   Name, Net Worth. Turn-order slot: Roll (数字; Number does not fit), Order,
   High, Low, and 1番 / 4番 as 1st / 4th.
+* Prize screen (`v128_result_main_obj`): Yes, No, Save & Continue, Save &
+  Quit, Don't Save, Next, Back to Menu, Play, Quit Link; headings Special
+  Award, 3 Awards (三賞発表; terms.md's "the three awards", The Three Awards
+  does not fit), Coins Won, All Awards. The medal plates' ゴールド シルバー
+  ブロンズ are pieces over the plate, all in palette 8 but each in its own
+  indices (gold: 1 outlined 5; silver: c shaded e, outlined f; bronze: 6
+  shaded 8, outlined a). The wide plates show the same pieces.
+* Record banners (`v128_score_obj`), worded as the pages' rows: Stats
+  Table, Awards, Top 10, Overall Rank, Rank by Board, Bankruptcy
+  (Bankruptcies is a pixel too wide), Rivals Bust, Max Collected, Max Paid
+  Out, Collected, Paid Out, Max Shop Value, Stock Gain. 個人成績 and
+  成績一覧 share the piece 成績, and the file has no free tile for a second
+  copy, so that piece reads Stats in both: My Stats, Stats Table. The list
+  under them has the same words; キャラ変更 Change Char.
+* Member card (`v64_kaiin_obj`): Friend Code, Your Friend Code, Record
+  (対戦成績), Next.
+* Link lobby (`v64_lobby_obj_s0`): Make a Group, Joined, Connect via Wi-Fi,
+  Quit, Yes, No, and the two panels, Wireless Battle and Download Battle
+  (terms.md): "Battle friends / who each have a / Fortune Street DS / Game
+  Card." and "... who don't have a ...", the red words where もっている /
+  もっていない were. The panels' lines are one set of pieces; the download
+  panel lays its lines 2–3 over them. New in `labels.py` for it: `pin=1`
+  (a piece another edited cell leaves as it is stays at its tiles and that
+  cell shows the change; without it such a cell keeps the original, which
+  the help bubbles need) and an ink per box (each box takes the ink set
+  before it, for a red word in a line).
 
 ## Prompts that open beside the key hints
 

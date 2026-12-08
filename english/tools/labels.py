@@ -84,7 +84,7 @@ def load_font(path):
 # letters, shadow and an outline around both), and the palette indices of
 # letter, shadow, outline and the background the box is cleared to (bg=0:
 # transparent).
-INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': '', 'solid': 0, 'words': '', 'glow': ''}
+INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': '', 'solid': 0, 'words': '', 'glow': '', 'pin': 0}
 FONTS = {}
 
 def glyph_piece(gl, style='label'):
@@ -421,11 +421,13 @@ def load_cfg(path):
             box = (-1, -1, -1, -1) if box == 'all' else tuple(int(v) for v in box.split(','))
             # a cell may have several boxes (a line each): one line per box
             prev = cur.get(int(num))
+            # each box is drawn in the ink set before it (a word in another colour);
+            # the cell's first ink gives wipe= and pin=
             parts = prev[0] if prev and prev[1] == 'box' else []
-            cur[int(num)] = (parts + [(text.strip(), box)], 'box', ink)
+            cur[int(num)] = (parts + [(text.strip(), box, ink)], 'box', prev[2] if parts else ink)
             continue
         if text.startswith('@'):                 # a drawing: english/graphics/art/<name>.txt
-            cur[int(num)] = ([(text[1:].strip(), None)], 'box', ink)
+            cur[int(num)] = ([(text[1:].strip(), None, ink)], 'box', ink)
             continue
         wave = text.startswith('~')
         cur[int(num)] = (text[1:] if wave else text, wave, style)
@@ -469,20 +471,27 @@ def rebuild(knce, knch, edits, font, name):
     inplace = {i: e for i, e in edits.items() if e[1] == 'box'}
     edits = {i: e for i, e in edits.items() if i not in inplace}
     # in-place text: each cell's pieces are edited as copies; a piece another
-    # (unchanged) cell also shows stays at its tiles, the others are placed again
+    # unedited cell also shows stays at its tiles, the others are placed again.
+    # pin=1: so does a piece an edited cell shows and leaves as it is (it
+    # shows the change: a panel whose words another panel lays its own over)
     pinned, moved = {}, []                       # unit -> bytes; (cell, entry, bytes)
+    done, changes = {}, {}                       # cell -> (raw, orig); cell -> units it changes
     for i, (parts, _, ink) in sorted(inplace.items()):
         raw = [bytearray(c[start + (e[2] & 0x3FF) * unit:start + (e[2] & 0x3FF) * unit + piece_bytes_of(e)])
                for e in cells[i]]
         orig = [bytes(r) for r in raw]
         if ink.get('wipe'): wipe_cell(raw, cells[i], unit, parts[0][1], ink)
-        for text, box in parts:
+        for text, box, pink in parts:
             if box is None: paint_art(raw, cells[i], unit, load_art(text), text)
-            else: draw_in_cell(raw, cells[i], unit, box, text, ink)
+            else: draw_in_cell(raw, cells[i], unit, box, text, pink)
+        done[i] = (raw, orig, ink.get('pin'))
+        changes[i] = {u for k, e in enumerate(cells[i]) if bytes(raw[k]) != orig[k] for u in units_of(e, unit)}
+    for i, (raw, orig, pin) in sorted(done.items()):
         for k, e in enumerate(cells[i]):
             if bytes(raw[k]) == orig[k]: continue
             t0 = e[2] & 0x3FF
-            others = {j for u in units_of(e, unit) for j in users[u]} - set(inplace) - set(edits)
+            others = {j for u in units_of(e, unit) for j in users[u]
+                      if j not in edits and (j not in inplace or pin and u not in changes[j])}
             if others:
                 for j in others:                 # it must show the same piece whole
                     if not any((f[2] & 0x3FF) == t0 and piece_bytes_of(f) == piece_bytes_of(e) for f in cells[j]):
