@@ -513,3 +513,12 @@ How the work is done, in general:
   items and enemies (Goomba, Warp Pipe, Piranha Plant, ? Block, Super
   Mushroom, Poison Mushroom) theirs. The tarot cards take their usual English
   names. ハートマーク is a Heart (the suit).
+* Tested in an emulator (a test copy that starts an arcade game where a
+  player lands): the Itadaki Slot (#0, #1, #16-#18), the Pipe Ladder's
+  intro, the Monster Colosseum (#65, #66, #71, #73, #1, #16 and the pick
+  list: "Liq. metal slime 10.0", "Restless armour 4.0", the bettor beside
+  them, all inside the frame) and the Silver Tarot (a reading, The Sun and
+  Judgement, and the parchment "A random player..." / face / "Gets level x
+  10G."). The tarot cards' names and the parchment's だれ / どうなる tabs
+  are drawn into graphics (`graphics/catalogue.md`). The players' names are
+  still Japanese: the characters' names are not translated yet.
