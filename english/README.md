@@ -92,6 +92,13 @@ the board's command menu, buttons, key hints, page arrows and help bubbles
 own pixels (a balloon, an icon's name) are `=[x,y,w,h]` entries, in the
 message font or the 10x10 font (`ink` lines).
 
+Words drawn in background tiles (the board's stock, trade and auction
+panels: エリア, 株価, お店価格 …) are redrawn by `english/tools/bglabels.py`
+from `graphics/bglabels.cfg`, which lists each tile set, every map that uses
+it and the boxes to redraw; the tile set never grows (it reuses the tiles
+the old words held). `python3 english/tools/bglabels.py --preview out.png`
+draws every redrawn map before and after.
+
 ### Text and the Latin font
 
 Write English in `english/text/` as plain ASCII. `font/latin12.txt` redraws
@@ -215,8 +222,8 @@ in `strings/ov01.txt`. Not done yet:
 * the Monster Colosseum monsters (`{41}`, `0x020B8180`), spells (`{43}`,
   `0x020B81B0`) and avatar parts (`{45}`, `0x020B81BC`), to be translated
   with the casino, shop and Wi-Fi messages that use them;
-* the headings around these names (エリア, 株価, お店 and so on), which are
-  graphics (`graphics/catalogue.md`).
+* the headings around these names drawn in other background sets than the
+  board's (`graphics/catalogue.md`).
 
 ### Names
 

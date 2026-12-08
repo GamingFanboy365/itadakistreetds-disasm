@@ -589,7 +589,7 @@ Everyone gathered{01}
 at {0C}'s square.
 
 #### 147
-Which district's stock will you raise?
+Raise which stock price?
 
 #### 148
 You can buy out any shop or vacant{01}

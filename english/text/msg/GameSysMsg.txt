@@ -69,7 +69,7 @@ Will you buy stocks?
 to buy stocks.
 
 #### 19
-Choose a district to buy stocks in.
+Pick a district to buy in.
 
 #### 20
 You can buy up to {2C}. How many?
@@ -190,7 +190,7 @@ Sell this shop to the bank for {33}G?
 This shop is up for sale.
 
 #### 54
-Choose a district to sell stocks in.
+Pick a district to sell in.
 
 #### 55
 You can sell up to {34}. How many?
@@ -231,7 +231,7 @@ Who will you sell this shop to?{01}
 Choose with left and right.
 
 #### 67
-How much will you sell this shop for?
+How much will you sell it for?
 
 #### 68
 {0C} is adjusting the terms.{01}
@@ -248,8 +248,8 @@ Please wait a moment.
 The deal fell through. {48}
 
 #### 72
-Changing the terms. How much would{01}
-you pay for this shop?
+Changing the terms. How much{01}
+would you pay for this shop?
 
 #### 73
 The terms have changed.{01}
@@ -259,14 +259,14 @@ Will you sell on these terms?
 Choose a rival's shop to buy.
 
 #### 75
-How much will you offer for this shop?
+How much will you offer?
 
 #### 76
 {0C}, will you sell this shop?
 
 #### 77
-Changing the terms. How much would{01}
-you sell this shop for?
+Changing the terms. How much{01}
+would you sell this shop for?
 
 #### 78
 The terms have changed.{01}

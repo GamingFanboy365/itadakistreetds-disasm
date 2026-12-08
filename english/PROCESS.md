@@ -961,3 +961,65 @@ How the work is done, in general:
 * `sys/obj/v64_smap` cell 9, 休: a shop closed for a turn, on the mini-map,
   8 pixels high. No word fits, so it is Zz ("resting", as 休 is), in the
   white strokes and dark right edge of the ? beside it.
+
+## Words in the board's background panels (sys/bg/sys_m_bg)
+
+* The board's stock, trade and auction panels are BG maps (`sys/bg/*.isc`)
+  over one tile set, `sys_m_bg.icg` (768 tiles at char base 1, loaded once
+  by `MainBg_Setup`). `EtcAreaSlotPanel_Open` loads its own tiles right
+  after it, so the set cannot grow: new words must reuse tiles.
+* `english/tools/bglabels.py` (run by `make english` after `labels.py`)
+  reads `english/graphics/bglabels.cfg`: the tile set, every map drawn with
+  it (`users`), the tiles the code names itself (`keep`), and per map the
+  boxes to redraw. It clears a box to the panel colour, draws the words
+  (the 10x10 font, with the outline only on the pink panels, as the
+  Japanese is), and turns the cells back into tiles. A cell the same as a
+  tile that stays (flipped or not) names that tile; any other gets a tile
+  that only the rewritten cells named, then a blank tile no map names,
+  then any tile no map names. Freed tiles nothing takes are blanked.
+* Free tiles: `start_chat.isc` is left out of the users (no binary names
+  it, so the game never loads it). The rules panel's frame
+  (`BoardRulesPanel_Draw` -> `Board_DrawBgWindow`) is drawn from two cell
+  tables in overlay 0 (0x022225FC, 0x02222610), tiles 131 132 195 196 and
+  37 69 198 230; 131 and 132 are named by no map, so they are `keep`.
+  Every map not redrawn is checked to draw the same as before.
+* `kyoubai_miniinfo3.isc` is 4 x 2 (`Auction_DrawShopBox` copies it with
+  `BgMap_CopyRect(.., 4, 2)` to BG2 tile 10, 0), not 8 x 1: the エリア tab
+  over the auctioned shop. 26 pixels wide: Dist.
+* Words (the Fortune Street terms of `text/terms.md`): エリア District,
+  株価 Price, お店価格 Value, 買い物料 Fees, 増資あまり Max cap. (what may
+  still be invested), 分け前 Comm. and 配当 Div. (28 pixels beside the
+  icons), 現在のお金 Gold now, 買い値 Cost, 売り値 Proceeds (selling
+  stock) or Price (the shop sale box), 取引後のお金 Balance, あげる店 You
+  give, もらう店 You get, お店 Shops, お金 Gold, 合計 Total, 差額
+  Difference, 現在の入札価格 Current bid, 売り出し価格 Opening bid,
+  取引価格 Sale price, あと N 秒 Time N sec.
+* 株価 UP!!! / 株価 DOWN! (`etc_kabuka_up` / `_down`): "STOCK UP!!!" would
+  be 115 pixels in a banner 116 pixels wide inside, so STOCK has its own
+  line and the original UP!!! / DOWN! move down. STOCK is drawn in their
+  letters' style: 3-pixel strokes 16 rows high in colour 1, outlined in 2
+  where a side touches and 3 where only a corner does (that rule gives the
+  original D and O exactly). Art entries (`=[x,y,w,h] @name`,
+  `english/graphics/art/stock_up.txt`, `stock_down.txt`) turn the old
+  letters' colours (`wipe=123`) to the background and paint the art. The
+  letter cells take the text's palette row (a or 9); the frame's purple is
+  only in row 0, so STOCK starts on a tile row the frame does not reach.
+* Checked in an emulator: the stock list (District, Price, Value, Fees,
+  Max cap.).
+
+## Prompts that open beside the key hints
+
+* Most board prompts open centred and are sized to the text. Four use
+  `BoardMsg_ShowMsgAt` at a fixed x instead, and their window wraps round
+  to the left edge if it passes x 256 (seen with "Choose a district to sell
+  stocks in."). The window ends about 14 pixels after the text (the
+  Japanese 移動中は株を売れません。, 117 pixels, has a frame from x 90 to
+  221).
+* x 88 (`Bank_NoMoneyForStock`, beside the L/R hints of the stock list):
+  GameSysMsg 19, 54, 56 and chanceEventMsg 147, 150 pixels: "Pick a
+  district to buy in.", "Pick a district to sell in.", "No selling while
+  moving." (seen in an emulator), "Raise which stock price?".
+* x 64 (the shop sale and trade offers): GameSysMsg 67, 72, 75, 77, 172
+  pixels: "How much will you sell it for?", "How much will you offer?",
+  and "Changing the terms. How much / would you pay for (sell) this shop?".
+  `text/limits.cfg` holds both limits.
