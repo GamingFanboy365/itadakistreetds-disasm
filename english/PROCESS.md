@@ -1304,7 +1304,9 @@ How the work is done, in general:
   (Mario): the same tiles for the table, palettes that differ only in the
   background pattern's colours (d-f), so both maps take the same entries.
 * The stock mark 株 (the messages' "stock marks") is redrawn as a rising
-  chart arrow (`art/slot_stock.txt`, 21 x 20), in the mark's own colours:
+  chart arrow (`art/slot_stock.txt`, 21 x 20) on 45-degree lines (up,
+  down, up into a right-angled head whose base is square to the last
+  stroke, so the steps stay crisp), in the mark's own colours:
   the fill graded 7 (top) to 3 (bottom), the inner outline 1, the outer 2.
   The small red one before the payout is `art/slot_stock_small.txt` (red a,
   dark red b, outline 1). The reels' own mark is cell 8 of the sprite
