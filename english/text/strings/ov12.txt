@@ -1,0 +1,19 @@
+# Mt. Magmageddon (board data, overlay 12; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224FFAC Mt. Magmageddon   # 死の火山
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@02250080 Fire Claw   # 炎の爪
+@022500A0 Magma Staff   # マグマの杖
+@022500C0 Flame Shield   # 炎のたて
+@022500E0 Holy Embers   # 聖なる種火
+@02250100 Circle of Fire|Circle   # 炎のリング
+@02250120 Flame Boomerang|Boomerang   # 炎のブーメラン
+@02250140 Flame Armour|Armour   # 炎のよろい
+@02250160 Fire Blade   # 炎の剣
+# Shop names (the table at +0x30 of the board data)
+022509E2 Weapon Shop   # ぶき屋
+022509EA Armor Shop   # ぼうぐ屋
+022509F4 General Store   # よろず屋
+022509FE Item Shop   # どうぐ屋
+02250A08 Power Plant   # 火力発電所
+02250A14 Magma Store   # マグマストア

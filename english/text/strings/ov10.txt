@@ -1,0 +1,19 @@
+# Peach's Castle (board data, overlay 10; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224EC14 Peach's Castle   # ピーチ城
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EC58 Peach's Room|Peach's Rm.   # ピーチのへや
+@0224EC78 Council Room   # かいぎしつ
+@0224EC98 Entrance Hall|Entrance   # エントランス
+@0224ECB8 Audience Hall|Audience   # えっけんの間
+@0224ECD8 Office   # しつむしつ
+@0224ECF8 Throne Room|Throne   # ぎょくざ
+@0224ED18 Peach Gardens|Gardens   # ピーチガーデン
+@0224ED38 Main Gate   # じょうもん
+# Shop names (the table at +0x30 of the board data)
+0224F6A2 Smithy   # かじ屋
+0224F6AA Weapon Shop   # ぶき屋
+0224F6B2 Inn   # やど屋
+0224F6BA Armor Shop   # ぼうぐ屋
+0224F6C4 Item Shop   # どうぐ屋
+0224F6CE General Store   # よろず屋

@@ -1,0 +1,17 @@
+# Mario Circuit (board data, overlay 9; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224ECB0 Mario Circuit   # マリオサーキット
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224ED58 Curve   # カーブ
+@0224ED78 Straight   # ストレート
+@0224ED98 Pit   # ピット
+@0224EDB8 Stands   # スタンド
+@0224EDD8 Banking   # バンク
+@0224EDF8 Chicane   # シケイン
+@0224EE18 Hairpin Turn   # ヘアピンカーブ
+# Shop names (the table at +0x30 of the board data)
+0224F302 Weapon Shop   # ぶき屋
+0224F30A Armor Shop   # ぼうぐ屋
+0224F314 Item Shop   # どうぐ屋
+0224F31E General Store   # よろず屋
+0224F328 Tire Shop   # タイヤ屋

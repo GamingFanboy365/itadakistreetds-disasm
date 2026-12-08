@@ -1,0 +1,15 @@
+# Super Mushroom (board data, overlay 18; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224E9D0 Super Mushroom   # スーパーキノコ
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EA14 Shiitake   # しいたけ
+@0224EA34 Matsutake   # まつたけ
+@0224EA54 Eringi   # エリンギ
+@0224EA74 Enoki   # えのき
+@0224EA94 Shimeji   # しめじ
+# Shop names (the table at +0x30 of the board data)
+0224EDA2 Weapon Shop   # ぶき屋
+0224EDAA Armor Shop   # ぼうぐ屋
+0224EDB4 Item Shop   # どうぐ屋
+0224EDBE General Store   # よろず屋
+0224EDC8 Matsutake   # まつたけ屋

@@ -17,19 +17,26 @@
 @ the caller's flags), plus 1 for the last glyph in that mode.  A string with
 @ no Latin glyphs measures exactly what the old code computed.
 @
-@ The vwf10.s hook area has no room left, so this goes at the start of the
-@ block a third autoload entry copies to 0x02256FE0 at boot
-@ (english/tools/strings.py).  english/tools/font10.py links it there, with
-@ Font_Utf16ToGlyph and Vwf10_Widths given as absolute symbols, and writes
-@ the three instructions above.
+@ The vwf10.s hook area has no room left, so this goes in the block a third
+@ autoload entry copies to 0x02256FE0 at boot (english/tools/strings.py).
+@ english/tools/hacks.py links it there, with Font_Utf16ToGlyph and
+@ Vwf10_Widths given as absolute symbols, and writes the three instructions
+@ above.  A long name (english/hacks/strptr.s) is followed first.
 
+	.include "patch.inc"
 	.arm
 	.syntax unified
 	.text
+
+	PATCH_BL   0x02053648, 0xEBFF556C, Vwf10_Measure   @ bl wcslen
+	PATCH_WORD 0x0205364C, 0xE3140040, 0xE1A01000      @ tst r4, #0x40 -> mov r1, r0
+	PATCH_B    0x02053650, 0xE3A01000, 0x02053678      @ mov r1, #0 -> b
+
 	.global Vwf10_Measure
 Vwf10_Measure:
 	push  {r4, r5, r6, r7, r8, lr}
 	mov   r5, r0
+	STRPTR_RESOLVE r5
 	tst   r4, #0x40
 	movne r7, #9              @ r7: advance of a glyph with no entry
 	moveq r7, #10

@@ -1,0 +1,4 @@
+# Board overlay 0 (the board game itself)
+# Title of the stock price panel (EtcKabukaPanel_UpdateTexts): swprintf into
+# a 17-character buffer, then centred.  The Japanese adds エリア ("district").
+02226050 %ls

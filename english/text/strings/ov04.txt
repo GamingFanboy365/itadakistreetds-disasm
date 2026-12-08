@@ -1,0 +1,15 @@
+# Mario Stadium (board data, overlay 4; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224F31C Mario Stadium   # マリオスタジアム
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224F404 Catcher   # キャッチャー
+@0224F424 Third Base   # サード
+@0224F444 First Base   # ファースト
+@0224F464 Left Field   # レフト
+@0224F484 Center Field   # センター
+@0224F4A4 Right Field   # ライト
+# Shop names (the table at +0x30 of the board data)
+0224F882 Weapon Shop   # ぶき屋
+0224F88A General Store   # よろず屋
+0224F894 Item Shop   # どうぐ屋
+0224F89E Armor Shop   # ぼうぐ屋

@@ -33,12 +33,14 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
    are still there for the next;
 3. `english/tools/font12.py` draws `font/latin12.txt` into a copy of the ARM9
    binary (`build/english/arm9.bin`), and `font10.py` draws `font/latin10.txt`
-   into its 10×10 font and adds `hacks/vwf10.s`. It also links
-   `hacks/vwf10_measure.s` into `build/english/resident.bin`. Then
-   `english/tools/strings.py` writes the inserted words of
-   `english/text/strings/` into that ARM9 binary and into copies of the
-   overlays (`build/english/overlay/`). A word longer than the Japanese moves
-   to a block after `resident.bin` (see *Inserted words* below);
+   into its 10×10 font and adds `hacks/vwf10.s`. `english/tools/hacks.py`
+   links `hacks/vwf10_measure.s`, `strptr.s` and `panels.s` into
+   `build/english/resident.bin` and writes the instructions they replace, in
+   the ARM9 binary and in copies of the overlays they change
+   (`build/english/overlay/`). Then `english/tools/strings.py` writes the
+   inserted words of `english/text/strings/` into that ARM9 binary and the
+   overlays. A word longer than the Japanese moves to a block after
+   `resident.bin` (see *Inserted words* below);
 4. `tools/ndsbuild.py` packs `build/english/itadaki_en.nds` with those files.
    A file that grew is moved after the last used byte of the ROM and the FAT
    and header 0x80 (used size) follow it. The patched ARM9 binary
@@ -129,8 +131,11 @@ modules, found through pointers. Examples are the square names on the board
 panels, the vacant-plot buildings and the shop grades (`{2D}`, `{24}`).
 `english/text/strings/<module>.txt` (`arm9.txt`, `ov11.txt`, …) translates
 them, one per line: the RAM address of the Japanese string, a space, the
-English. `python3 english/tools/strings.py dump <module>` lists a module's
-strings with their addresses (add `--all` for those with no pointer).
+English (then, optionally, two or more spaces, `#` and a note such as the
+Japanese). `python3 english/tools/strings.py dump <module>` lists a module's
+strings with their addresses (add `--all` for those with no pointer);
+`python3 english/tools/boardnames.py` lists each board's name, districts and
+shops.
 
 * ASCII punctuation is written as the full-width characters the game's
   UTF-16-to-glyph table knows (`Font_Utf16ToGlyph`); any other ASCII would
@@ -143,17 +148,29 @@ strings with their addresses (add `--all` for those with no pointer).
   Every pointer word to the old string is changed. An ARM9 string can be
   named from any module; an overlay string is looked up in its own overlay
   only, because the board overlays share one load address.
+* A string that is a field of a structure is written `@<address> <text>`:
+  the board's name (26 bytes) and the district names (16 bytes: seven
+  characters) in the board data. A longer English name goes to the block, and
+  the field gets the character U+E000 and the name's address
+  (`hacks/strptr.s` makes every text routine follow it). A district name can
+  also have a short form, `@<address> <full>|<short>`, for the tables with
+  the least room (the stock list and exchange, the player's status list, the
+  venture cards' area panel).
 * Give each range a width in `text/limits.cfg` (addresses in hex) and run
-  `textcheck.py`.
+  `textcheck.py`. The board overlays' names are checked by kind (board,
+  district, short district, shop) against the room each screen has.
 
 Done: square names, buildings, shop grades and the building descriptions
-(panel and build menu), in `strings/arm9.txt`. Not done yet:
+(panel and build menu), in `strings/arm9.txt`; the board, district and shop
+names of all 15 boards, in `strings/ov04.txt`–`ov18.txt` (see `PROCESS.md`
+for the sources and the room on each screen). Not done yet:
 * the Monster Colosseum monsters (`{41}`, `0x020B8180`), spells (`{43}`,
   `0x020B81B0`) and avatar parts (`{45}`, `0x020B81BC`), to be translated
   with the casino, shop and Wi-Fi messages that use them;
-* board, district and shop names in the board overlays (ov04–ov19). District
-  names are 16-byte fields inside the board data (seven characters and the
-  terminator), not pointers, so a longer English name needs a code change.
+* the board names in overlay 1's menus (board select, records), which have
+  their own copies and layouts;
+* the headings around these names (エリア, 株価, お店 and so on), which are
+  graphics (`graphics/catalogue.md`).
 
 ### Names
 
@@ -169,7 +186,7 @@ before using it.
 | `english/text/` | translated message scripts, one `.txt` per `.itms` (same format as `msgtool.py dump`); `strings/` (inserted words, by module and address); `terms.md` (English terms), `limits.cfg` (window widths) |
 | `english/font/` | Latin glyphs as text pixel art: `latin12.txt` (12-pixel message font), `latin10.txt` (10×10 sprite font); `charmap_en.txt` (ASCII spellings for the text inserter) |
 | `english/graphics/` | [`catalogue.md`](graphics/catalogue.md): every graphic with Japanese text drawn in; re-drawn graphics (source PNGs, made with `tools/gfxedit.py export-map` / `export-sheet` and imported back with `import-map` / `import-sheet`) |
-| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths) |
+| `english/hacks/` | code changes as assembly sources, never edits to `asm/`: `vwf10.s` (variable widths for the 10×10 sprite font), `vwf10_measure.s` (centres that font's strings by those widths), `strptr.s` (long names in short fields, short district names), `panels.s` (the shop panels' district header); `patch.inc` (macros) |
 | `english/tools/` | patch-only build scripts |
 | `build/english/` | build output: patched ROM, `.bps` (and `.ips` when possible) (git-ignored) |
 

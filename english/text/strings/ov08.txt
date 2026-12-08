@@ -1,0 +1,19 @@
+# Delfino Plaza (board data, overlay 8; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224ED9C Delfino Plaza   # ドルピックタウン
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EE9C Delfino Airstrip|Airstrip   # エアポート
+@0224EEBC Ricco Harbor|Ricco   # リコハーバー
+@0224EEDC Pinna Park   # ピンナパーク
+@0224EEFC Sirena Beach|Sirena   # シレナビーチ
+@0224EF1C Noki Bay   # マーレのいりえ
+@0224EF3C Pianta Village|Pianta   # モンテのむら
+@0224EF5C Gelato Beach|Gelato   # マンマビーチ
+@0224EF7C Bianco Hills   # ビアンコヒルズ
+# Shop names (the table at +0x30 of the board data)
+0224F5A2 Inn   # やど屋
+0224F5AA Weapon Shop   # ぶき屋
+0224F5B2 Item Shop   # どうぐ屋
+0224F5BC General Store   # よろず屋
+0224F5C6 Armor Shop   # ぼうぐ屋
+0224F5D0 Fruit Shop   # フルーツ屋

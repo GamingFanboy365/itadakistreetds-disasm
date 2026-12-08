@@ -1,0 +1,20 @@
+# Colossus (board data, overlay 14; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224EDD8 Colossus   # 魔神像
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EEB8 Belly   # はら
+@0224EED8 Right Hand   # みぎて
+@0224EEF8 Right Arm   # みぎうで
+@0224EF18 Right Chest   # みぎむね
+@0224EF38 Head   # あたま
+@0224EF58 Left Chest   # ひだりむね
+@0224EF78 Left Arm   # ひだりうで
+@0224EF98 Left Hand   # ひだりて
+@0224EFB8 Right Leg   # みぎあし
+@0224EFD8 Left Leg   # ひだりあし
+# Shop names (the table at +0x30 of the board data)
+0224F582 Weapon Shop   # ぶき屋
+0224F58A General Store   # よろず屋
+0224F594 Item Shop   # どうぐ屋
+0224F59E Armor Shop   # ぼうぐ屋
+0224F5A8 Beauty Salon   # びようしつ

@@ -21,12 +21,14 @@ Steps:
      punctuation of the 12-pixel message font) into a copy of the ARM9
      binary -> <out>/arm9.bin; font10.py then draws english/font/latin10.txt
      into the 10x10 sprite font of that copy and adds english/hacks/vwf10.s,
-     which gives that font variable widths, and links vwf10_measure.s (which
-     centres that font's strings by those widths) -> <out>/resident.bin;
+     which gives that font variable widths; hacks.py links the hacks that
+     live in the boot-loaded block (vwf10_measure.s, strptr.s, panels.s) ->
+     <out>/resident.bin and writes their branches into that ARM9 binary
+     and into copies of the overlays they change -> <out>/overlay/;
   3b. strings.py writes the inserted words of english/text/strings/ (square
      names, buildings and the like, UTF-16 strings in the ARM9 binary and the
-     overlays) into that ARM9 binary and copies of the overlays
-     -> <out>/overlay/; longer ones move to a block the ARM9 binary loads at
+     overlays) into that ARM9 binary and the overlays (those copies, else
+     the original) -> <out>/overlay/; longer ones move to a block the ARM9 binary loads at
      boot (see strings.py), after resident.bin;
   4. ndsbuild.py packs the ROM from the extracted parts with those files
      -> <out>/itadaki_en.nds (files that grew move after the last used byte);
@@ -78,9 +80,12 @@ def main():
     arm9 = os.path.join(a.out, 'arm9.bin')
     run(os.path.join(HERE, 'font12.py'), os.path.join(a.extract, 'arm9.bin'), arm9)
     res = os.path.join(a.out, 'resident.bin')
-    run(os.path.join(HERE, 'font10.py'), arm9, arm9, '--resident', res)
+    run(os.path.join(HERE, 'font10.py'), arm9, arm9)
     ovl = os.path.join(a.out, 'overlay')
-    run(os.path.join(HERE, 'strings.py'), 'apply', a.extract, arm9, arm9, ovl, '--resident', res)
+    shutil.rmtree(ovl, ignore_errors=True)
+    run(os.path.join(HERE, 'hacks.py'), arm9, arm9, res, '--overlays', os.path.join(a.extract, 'overlay'), ovl,
+        '--layout', os.path.join(a.extract, 'layout.json'))
+    run(os.path.join(HERE, 'strings.py'), 'apply', a.extract, arm9, arm9, ovl, '--resident', res, '--overlays', ovl)
 
     rom = os.path.join(a.out, 'itadaki_en.nds')
     run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out, '--arm9', arm9,

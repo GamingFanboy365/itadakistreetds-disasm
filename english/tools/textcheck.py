@@ -12,44 +12,68 @@ limit for that message in english/text/limits.cfg.
 A limit written "fixed10 <px>" is for text drawn with the 10x10 sprite font
 (TextCanvas_PutGlyph): its Latin glyphs advance by their widths from
 english/font/latin10.txt (english/hacks/vwf10.s), every other glyph 10 px.
+One written "bg <px>" is for 12-pixel glyphs drawn into a background row by
+TextCanvas_DrawUtf16PropBg0 (TextCanvas_PutGlyphProp), which advances by the
+glyph's width alone, with no gap column (the stock list, measured in an
+emulator: "Port Prospe" covers x 10-68).
 
 Inserted text (names, numbers) has no fixed width; each control code that
-inserts some counts as the width in PLACEHOLDER below, a generous guess.
+inserts some counts as the width in PLACEHOLDER below, a generous guess,
+except the board data's names: {0F} counts as the widest district name of
+all the boards, {10} as the widest shop name (or building, the ARM9 table
+at 0x020B69B0), {36} as the widest board name, each in English where it is
+translated and in Japanese where not.
 Also reported: characters the font has no glyph for, and control codes that
 differ from the Japanese message (a missing {48} page break or a lost
 placeholder is a bug; an added or removed {01} newline is fine).
 
 english/text/strings/<module>.txt (inserted words, english/tools/strings.py)
 are checked the same way; their limits.cfg ranges are RAM addresses in hex,
+the first matching line for each font applies (a name may be checked against
+several).  The board overlays' names (english/tools/boardnames.py) are checked
+by kind instead, against the "board <kind>" lines: name, district (the full
+form), district-short (the form the narrow tables draw: the short form of
+"<full>|<short>", else the full one) and shop.  A district name may have at
+most 16 characters,
 and a printf conversion (%ld) counts as four digits (the panels' numbers
 are at most 2000).
 """
-import argparse, os, re, sys
+import argparse, os, re, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.dirname(HERE)
 ROOT = os.path.dirname(ENG)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, HERE)
-import msgtool, font12, font10, strings  # noqa: E402
+import msgtool, font12, font10, strings, boardnames as boards  # noqa: E402
 
 # px assumed for text that a control code inserts
 PLACEHOLDER = {0x0C: 64, 0x0D: 64, 0x44: 64, 0x0F: 64, 0x10: 72, 0x2D: 72, 0x24: 72,
                0x36: 96, 0x39: 96, 0x0B: 96, 0x41: 72, 0x43: 72, 0x45: 72, 0x47: 72}
+# a district name reaches a swprintf("%ls") into a 17-character buffer
+# (EtcKabukaPanel_UpdateTexts)
+MAX_DISTRICT = 16
+# arm9: the square names {10} inserts for a square that is not a shop
+SQUARE_LABELS = 0x020B69B0
 NUMBER = 40   # any other inserting code: a number of up to 5 digits
 SILENT = {0x00, 0x01, 0x48, 0x4A, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E} | set(range(0x02, 0x0B)) | {0x4B}
 
 def load_limits(path):
+    """{file: [(lo, hi, px, font)]}; font is None (12-pixel message font), 'fixed10' or 'bg'.
+    The pseudo-file 'board' has (kind, px, font)."""
     lim = {}
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.split('#', 1)[0].split()
         if not line: continue
         f, rng, px = line[0], line[1], line[-1]
-        pitch = len(line) == 4 and line[2] == 'fixed10'
+        font = line[2] if len(line) == 4 else None
+        if font not in (None, 'fixed10', 'bg'): sys.exit('%s:%d: unknown font %s' % (path, n, font))
+        if f == 'board':
+            lim.setdefault(f, []).append((rng, int(px), font)); continue
         lo, _, hi = rng.partition('-')
         base = 16 if f.startswith('strings/') else 10
         lim.setdefault(f, []).append((0 if lo == '*' else int(lo, base),
-                                      1 << 40 if lo == '*' else int(hi or lo, base), int(px), pitch))
+                                      1 << 40 if lo == '*' else int(hi or lo, base), int(px), font))
     return lim
 
 def widths(arm9):
@@ -59,20 +83,45 @@ def widths(arm9):
     adv10 = {c: g['adv'] for c, g in g10.items()}
     return (lambda code: d[font12.WIDTHS + code - 0x80]), (lambda code: adv10.get(code, 10))
 
-def line_width(line, inv, gw, missing, fixed=False):
-    w = 1 if fixed else 0     # 10x10 glyphs: the last one's outline column
+def line_width(line, inv, gw, missing, font=None, ph=None):
+    """font: None (message windows: a gap column before each glyph), 'fixed10' or 'bg'"""
+    w = 1 if font == 'fixed10' else 0     # 10x10 glyphs: the last one's outline column
+    def glyph(code):
+        if font == 'fixed10': return gw[1](code)
+        return gw[0](code) + (0 if font == 'bg' else 1)
     for m in re.finditer(r'\{([0-9A-F]{2})(?::[0-9A-F]{4})?\}|\[([0-9A-F]{3})\]|%l?d|.', line):
         if m.group(0).startswith('%') and len(m.group(0)) > 1:
-            dw = max(gw[1](c) if fixed else 1 + gw[0](c) for c in range(0x140, 0x14A))   # widest of '0'-'9'
-            w += 4 * dw; continue
+            w += 4 * max(glyph(c) for c in range(0x140, 0x14A)); continue   # widest of '0'-'9'
         if m.group(1):
             c = int(m.group(1), 16)
-            if c not in SILENT: w += PLACEHOLDER.get(c, NUMBER)
+            if c not in SILENT: w += (ph or {}).get(c, PLACEHOLDER.get(c, NUMBER))
             continue
         code = int(m.group(2), 16) if m.group(2) else inv.get(m.group(0))
         if code is None: missing.add(m.group(0)); continue
-        w += gw[1](code) if fixed else 1 + gw[0](code)
+        w += glyph(code)
     return w
+
+def placeholders(extract, bd, text_dir, inv, gw):
+    """{code: px} for {0F} {10} {36}: the widest name each can insert, in a message window"""
+    tr = {}
+    for mod in [*bd, 'arm9']:
+        p = os.path.join(text_dir, 'strings', mod + '.txt')
+        if os.path.exists(p):
+            for addr, text, _, _ in strings.load(p): tr[(mod, addr)] = text.partition('|')[0]
+    def name(mod, d, base, addr):
+        return tr.get((mod, addr)) or boards.u16z(d, addr - base)
+    width = lambda t: line_width(t, inv, gw, set())
+    out = {0x0F: 0, 0x10: 0, 0x36: 0}
+    for mod, b in bd.items():
+        nm = lambda addr: name(mod, b['data'], b['base'], addr)
+        out[0x36] = max(out[0x36], width(nm(b['name'])))
+        out[0x0F] = max([out[0x0F]] + [width(nm(p)) for p in b['districts']])
+        out[0x10] = max([out[0x10]] + [width(nm(p)) for p in b['shops']])
+    a9 = open(os.path.join(extract, 'arm9.bin'), 'rb').read()
+    for i in range(8):
+        p = struct.unpack_from('<I', a9, SQUARE_LABELS - 0x02000000 + 4 * i)[0]
+        out[0x10] = max(out[0x10], width(name('arm9', a9, 0x02000000, p)))
+    return out
 
 def codes(text):
     return [c for c in re.findall(r'\{([0-9A-F]{2})', text) if c != '01']
@@ -89,33 +138,63 @@ def main():
     limits = load_limits(os.path.join(ENG, 'text', 'limits.cfg'))
     text_dir = os.path.join(ENG, 'text')
     files = a.files or sorted(os.path.join(dp, f) for dp, _, fs in os.walk(text_dir) for f in fs if f.endswith('.txt'))
+    bd = boards.load(a.extract)
+    ph = placeholders(a.extract, bd, text_dir, inv, gw)
     bad = 0
+    def check(rel, addr, text, lims):
+        """lims: [(px, font)]"""
+        nonlocal bad
+        for lim, font in lims:
+            missing = set()
+            w = line_width(text, inv, gw, missing, font)
+            if missing:
+                print('%s %08X: no glyph for %s' % (rel, addr, ' '.join(sorted(missing)))); bad += 1
+            if w > lim:
+                print('%s %08X: %d px > %d%s: %s' % (rel, addr, w, lim, {'fixed10': ' (10x10)', 'bg': ' (bg)'}.get(font, ''), text))
+                bad += 1
     for path in files:
         rel = os.path.relpath(path, text_dir)[:-4]
         if rel.startswith('strings' + os.sep):
             rel = rel.replace(os.sep, '/')
-            for addr, text, n in strings.load(path):
-                lim, pitch = next(((px, p) for lo, hi, px, p in limits.get(rel, []) if lo <= addr <= hi), (None, False))
-                if lim is None:
+            mod = rel.split('/')[1]
+            for addr, text, n, field in strings.load(path):
+                full, _, short = text.partition('|')
+                k = boards.kind(bd, mod, addr)
+                if mod in bd:
+                    if not k:
+                        print('%s %08X: not a board, district or shop name in the board data' % (rel, addr)); bad += 1; continue
+                    if field != (k in ('name', 'district')):
+                        print('%s %08X: a %s name is %s' % (rel, addr, k, 'a field: write @%08X' % addr if not field
+                                                              else 'found through pointers: write %08X' % addr)); bad += 1
+                    if short and k != 'district':
+                        print('%s %08X: only a district name has a short form' % (rel, addr)); bad += 1
+                    if k == 'district' and len(full) > MAX_DISTRICT:
+                        print('%s %08X: %d characters > %d: %s' % (rel, addr, len(full), MAX_DISTRICT, full)); bad += 1
+                    sel = lambda kk: [(px, f) for kd, px, f in limits.get('board', []) if kd == kk]
+                    check(rel, addr, full, sel(k))
+                    if k == 'district': check(rel, addr, short or full, sel('district-short'))
+                    continue
+                if short:
+                    print('%s %08X: only a district name has a short form' % (rel, addr)); bad += 1
+                # a name can be drawn with several fonts: the first matching line of each applies
+                found = {}
+                for lo, hi, px, f in limits.get(rel, []):
+                    if lo <= addr <= hi and f not in found: found[f] = px
+                if not found:
                     print('%s %08X: no limit in limits.cfg' % (rel, addr)); bad += 1; continue
-                missing = set()
-                w = line_width(text, inv, gw, missing, pitch)
-                if missing:
-                    print('%s %08X: no glyph for %s' % (rel, addr, ' '.join(sorted(missing)))); bad += 1
-                if w > lim:
-                    print('%s %08X: %d px > %d: %s' % (rel, addr, w, lim, text)); bad += 1
+                check(rel, addr, text, [(px, f) for f, px in found.items()])
             continue
         orig = msgtool.parse(open(os.path.join(a.extract, 'files', rel + '.itms'), 'rb').read())
         for k, text in sorted(msgtool.read_script(path).items()):
             jp = msgtool.decode(orig[k], cm)
             if codes(text) != codes(jp):
                 print('%s #%d: control codes %s, Japanese has %s' % (rel, k, codes(text), codes(jp))); bad += 1
-            lim, pitch = next(((px, p) for lo, hi, px, p in limits.get(rel, []) if lo <= k <= hi), (None, False))
+            lim, pitch = next(((px, p) for lo, hi, px, p in limits.get(rel, []) if lo <= k <= hi), (None, None))
             if lim is None:
                 print('%s #%d: no limit in limits.cfg' % (rel, k)); bad += 1; continue
             for ln in text.split('{01}'):
                 missing = set()
-                w = line_width(ln.strip('\n'), inv, gw, missing, pitch)
+                w = line_width(ln.strip('\n'), inv, gw, missing, pitch, ph)
                 if missing:
                     print('%s #%d: no glyph for %s' % (rel, k, ' '.join(sorted(missing)))); bad += 1
                 if w > lim:

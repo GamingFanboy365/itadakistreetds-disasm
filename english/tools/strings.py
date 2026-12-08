@@ -7,9 +7,11 @@ the code modules, found through pointers.  english/text/strings/<module>.txt
 (arm9.txt, ov01.txt, ...) translates them, one per line:
 
     <address> <text>
+    @<address> <text>      (a field of a structure, see below)
 
 <address> is the RAM address of the Japanese string (8 hex digits).  The text
-runs to the end of the line; `#` starts a comment line.  ASCII punctuation is
+runs to the end of the line, or to two or more spaces and a `#` (a note, such
+as the Japanese); `#` starts a comment line.  ASCII punctuation is
 turned into the full-width characters the game's UTF-16 to glyph table knows
 (ASCII other than letters, digits, space, + and - would draw as '－').  A
 printf conversion (%ld, %d, %s) stays ASCII: some lines go through swprintf.
@@ -17,6 +19,8 @@ printf conversion (%ld, %d, %s) stays ASCII: some lines go through swprintf.
 usage:
   strings.py dump <module> [--extract d] [--all]   list the module's strings
   strings.py apply <extract_dir> <arm9_in> <arm9_out> <overlay_out_dir> [--resident code.bin]
+                    [--overlays <dir>]   (overlays already patched, e.g. by hacks.py;
+                                          the others are read from <extract_dir>)
 
 apply writes every translation that fits over the Japanese string (the rest of
 the old string is zeroed).  A longer one is moved to a block that a third
@@ -26,7 +30,22 @@ pointed at the copy, and the arena start (data_020089F0, returned by
 OS_GetInitArenaLo) moves past the block.  The ARM9 binary grows by the block,
 so ndsbuild.py moves the overlay table and files it now covers.  A string
 moved out of an overlay is looked up in that overlay only (the board overlays
-share one load address).  --resident puts code linked at 0x02256FE0 (from
+share one load address).
+
+A string that is a field of a structure, read where it is (a district's or
+a board's name in the board data), is written "@<address> <text>".  When the
+English does not fit, the field gets U+E000 and the address of the English
+in the block (4 characters; zero bytes padding the field may be used), and
+english/hacks/strptr.s makes the text routines follow it.  The address's
+low half is kept from being 0, which would end the field's string early.
+A district name can have a short form for the narrow tables, written
+"@<address> <full>|<short>": the marker then holds both addresses (6
+characters, U+E000 full-low full-high short-low short-high 0), and the hooks
+of english/hacks/strptr.s on the tables' text calls draw the short one.
+Pointers are never followed for a field: the board data's pointer to its
+district table holds the same address as the first district's name.
+
+--resident puts code linked at 0x02256FE0 (from
 english/tools/font10.py) at the start of the block, before the strings.
 """
 import argparse, json, os, re, struct, sys
@@ -35,6 +54,7 @@ ARM9_BASE = 0x02000000
 PARAMS = 0xB64              # module params: autoload list, list end, autoload start, ...
 ARENA_LO = 0x020089F0       # data_020089F0: OS_GetInitArenaLo(main)
 ARENA_LO_JP = 0x02256FE0
+MARK = 0xE000               # U+E000 + address: a long name in a short field (english/hacks/strptr.s)
 
 # ASCII -> the full-width code points in Font_Utf16ToGlyph's table (0x020B7898)
 FULL = {'!': 0xFF01, '?': 0xFF1F, '.': 0xFF0E, ',': 0xFF0C, "'": 0x2019, '"': 0x201D,
@@ -67,12 +87,15 @@ def pointers(d, base, addr):
     return [i for i in range(0, len(d) - 3, 4) if struct.unpack_from('<I', d, i)[0] == addr]
 
 def load(path):
+    """[(address, text, line, field)]: field is True for '@<address>'"""
     out = []
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.rstrip('\n')
         if not line.strip() or line.startswith('#'): continue
         a, _, t = line.partition(' ')
-        try: out.append((int(a, 16), t, n))
+        t = re.split(r'\s{2,}#', t)[0].rstrip()      # "<text>   # <note>"
+        field = a.startswith('@')
+        try: out.append((int(a.lstrip('@'), 16), t, n, field))
         except ValueError: sys.exit('%s:%d: no address' % (path, n))
     return out
 
@@ -94,7 +117,10 @@ def dump(a):
 
 def apply(a):
     mods = modules(a.extract)
-    data = {k: bytearray(open(p, 'rb').read()) for k, (_, p) in mods.items()}
+    def src(p):
+        q = os.path.join(a.overlays, os.path.basename(p)) if a.overlays else None
+        return q if q and os.path.exists(q) else p
+    data = {k: bytearray(open(src(p), 'rb').read()) for k, (_, p) in mods.items()}
     data['arm9'] = bytearray(open(a.arm9_in, 'rb').read())
     tdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'text', 'strings')
     arena = struct.unpack_from('<I', data['arm9'], ARENA_LO - ARM9_BASE)[0]
@@ -102,32 +128,52 @@ def apply(a):
         sys.exit('arm9: arena start is %08X, expected %08X' % (arena, ARENA_LO_JP))
     block = bytearray(open(a.resident, 'rb').read() if a.resident else b'')
     block += bytes(-len(block) % 4); code = len(block)
-    moved = inplace = 0
+    moved = inplace = marked = 0
     for fn in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
         if not fn.endswith('.txt'): continue
         mod = fn[:-4]
         if mod not in mods: sys.exit('%s: no module %s' % (fn, mod))
         base = mods[mod][0]; d = data[mod]
-        for addr, text, n in load(os.path.join(tdir, fn)):
+        for addr, text, n, field in load(os.path.join(tdir, fn)):
             where = '%s:%d' % (fn, n)
             off = addr - base
             if not (0 <= off < len(d)) or (off and d[off-2:off] != b'\0\0'):
                 sys.exit('%s: %08X is not the start of a string in %s' % (where, addr, mod))
             room = read_u16z(d, off) + 2
-            try: new = encode(text)
+            full, _, short = text.partition('|') if field else (text, '', '')
+            try: new, alt = encode(full), encode(short) if short else None
             except ValueError as e: sys.exit('%s: %s' % (where, e))
-            if len(new) <= room:
+            if len(new) <= room and not alt:
                 d[off:off+room] = new + bytes(room - len(new)); inplace += 1
                 continue
-            dest = ARENA_LO_JP + len(block)
-            # an ARM9 string can be named by any module; an overlay string only by its own
-            scope = list(data) if mod == 'arm9' else [mod]
-            hits = [(m, i) for m in scope for i in pointers(data[m], mods[m][0], addr)]
-            if not hits:
-                sys.exit('%s: %08X is %d characters too long and nothing points at it'
-                         % (where, addr, (len(new) - room) // 2))
-            for m, i in hits: struct.pack_into('<I', data[m], i, dest)
-            block += new + bytes(-len(new) % 4); moved += 1
+            def put(b):
+                nonlocal block
+                if (ARENA_LO_JP + len(block)) & 0xFFFF == 0: block += bytes(4)   # see MARK
+                at = ARENA_LO_JP + len(block)
+                block += b + bytes(-len(b) % 4)
+                return at
+            dest = put(new); moved += 1
+            if field:
+                # a field of a structure: the marker and the address(es) (strptr.s)
+                mark = [MARK, dest & 0xFFFF, dest >> 16]
+                if alt:
+                    sa = put(alt); mark += [sa & 0xFFFF, sa >> 16]
+                mark.append(0)
+                need = 2 * len(mark)
+                w = room
+                while w < need and off + w + 2 <= len(d) and d[off+w:off+w+2] == b'\0\0': w += 2
+                if mod == 'arm9' or w < need:
+                    sys.exit('%s: no room for the %d-character marker at %08X' % (where, len(mark), addr))
+                d[off:off+w] = struct.pack('<%dH' % len(mark), *mark) + bytes(w - need)
+                marked += 1
+            else:
+                # an ARM9 string can be named by any module; an overlay string only by its own
+                scope = list(data) if mod == 'arm9' else [mod]
+                hits = [(m, i) for m in scope for i in pointers(data[m], mods[m][0], addr)]
+                if not hits:
+                    sys.exit('%s: %08X is %d characters too long and nothing points at it'
+                             ' (write @%08X if it is a field)' % (where, addr, (len(new) - room) // 2, addr))
+                for m, i in hits: struct.pack_into('<I', data[m], i, dest)
     a9 = data['arm9']
     if block:
         lst, lst_end, start = struct.unpack_from('<3I', a9, PARAMS)
@@ -141,8 +187,8 @@ def apply(a):
     os.makedirs(a.overlay_out, exist_ok=True)
     for k, (_, p) in mods.items():
         if k != 'arm9': open(os.path.join(a.overlay_out, os.path.basename(p)), 'wb').write(data[k])
-    print('strings: %d in place, %d moved; block of %d bytes (%d of code) at %08X'
-          % (inplace, moved, len(block), code, ARENA_LO_JP))
+    print('strings: %d in place, %d moved (%d of them named by a marker); block of %d bytes (%d of code) at %08X'
+          % (inplace, moved, marked, len(block), code, ARENA_LO_JP))
 
 def main():
     ap = argparse.ArgumentParser()
@@ -152,6 +198,7 @@ def main():
     p = sp.add_parser('apply')
     for k in ('extract', 'arm9_in', 'arm9_out', 'overlay_out'): p.add_argument(k)
     p.add_argument('--resident')
+    p.add_argument('--overlays')
     a = ap.parse_args()
     dump(a) if a.cmd == 'dump' else apply(a)
 

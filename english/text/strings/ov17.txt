@@ -1,0 +1,16 @@
+# Ghost Ship (board data, overlay 17; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224EDD8 Ghost Ship   # 幽霊船
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EECC Figurehead   # フィギアヘッド
+@0224EEEC Deck   # デッキ
+@0224EF0C Mast   # マスト
+@0224EF2C Sail   # セイル
+@0224EF4C Captain's Cabin|Cabin   # 船長しつ
+@0224EF6C Wheelhouse   # そうだしつ
+# Shop names (the table at +0x30 of the board data)
+0224F2E2 Weapon Shop   # ぶき屋
+0224F2EA Item Shop   # どうぐ屋
+0224F2F4 General Store   # よろず屋
+0224F2FE Armor Shop   # ぼうぐ屋
+0224F308 Treasury   # ほうもつこ

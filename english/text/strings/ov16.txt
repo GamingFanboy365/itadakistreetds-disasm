@@ -1,0 +1,21 @@
+# Slimenia (board data, overlay 16; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224EB10 Slimenia   # スラバッカ島
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EBD4 Boingburg   # スーランの町
+@0224EBF4 Karakara Spring|Karakara   # カラカラ水源
+@0224EC14 Plob   # しっぽ団
+@0224EC34 Boingburg Beach|Beach   # スーランビーチ
+@0224EC54 Nokke Woods   # ノッケの森
+@0224EC74 Nikomisky Mine|Nikomisky   # ニコミスキ鉱山
+@0224EC94 Mt. Merazoma|Merazoma   # メラゾマ火山
+@0224ECB4 Mio Roshtal   # ミオ・ロシタル
+@0224ECD4 Ul Otter River|Ul Otter   # ウルオッター川
+# Shop names (the table at +0x30 of the board data)
+0224F282 Weapon Shop   # ぶき屋
+0224F28A Inn   # やど屋
+0224F292 Street Stall   # テキ屋
+0224F29A Monster Shop   # まもの堂
+0224F2A4 General Store   # よろず屋
+0224F2AE Armor Shop   # ぼうぐ屋
+0224F2B8 Item Shop   # どうぐ屋

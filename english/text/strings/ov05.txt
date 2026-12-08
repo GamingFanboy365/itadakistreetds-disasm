@@ -1,0 +1,16 @@
+# Yoshi's Island (board data, overlay 5; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224EE18 Yoshi's Island   # ヨッシーアイランド
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EEF0 Red Yoshi   # あかヨッシー
+@0224EF10 Light-Blue Yoshi|Light-Blue   # みず色ヨッシー
+@0224EF30 Yellow Yoshi   # きいろヨッシー
+@0224EF50 Green Yoshi   # みどりヨッシー
+@0224EF70 Blue Yoshi   # あおヨッシー
+@0224EF90 Pink Yoshi   # ピンクヨッシー
+# Shop names (the table at +0x30 of the board data)
+0224F422 Weapon Shop   # ぶき屋
+0224F42A Armor Shop   # ぼうぐ屋
+0224F434 Item Shop   # どうぐ屋
+0224F43E General Store   # よろず屋
+0224F448 Egg Shop   # タマゴ屋

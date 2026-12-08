@@ -1,0 +1,18 @@
+# Robbin' Hood Ruins (board data, overlay 15; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224F7F4 Robbin' Hood Ruins   # カンダタ遺跡
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224F8F4 Mini Medal   # 小さなメダル
+@0224F914 Dragonsbane|Dragonsb.   # ドラゴンキラー
+@0224F934 Moldy Bread   # くさったパン
+@0224F954 Big Bread   # 大きなパン
+@0224F974 Cheese Shield|Cheese   # チーズシールド
+@0224F994 Tunnel Staff|Tunnel   # トンネルの杖
+@0224F9B4 Storage Pot   # そうこのつぼ
+# Shop names (the table at +0x30 of the board data)
+022500A2 Smithy   # かじ屋
+022500AA Weapon Shop   # ぶき屋
+022500B2 General Store   # よろず屋
+022500BC Armor Shop   # ぼうぐ屋
+022500C6 Item Shop   # どうぐ屋
+022500D0 Magic Shop   # まほう屋

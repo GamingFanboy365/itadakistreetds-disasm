@@ -1,0 +1,26 @@
+# Bowser's Castle (board data, overlay 6; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224FB80 Bowser's Castle   # クッパ城
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224FC80 Goomba   # クリボー
+@0224FCA0 Koopa Troopa|Koopa   # ノコノコ
+@0224FCC0 Buzzy Beetle|Buzzy   # メット
+@0224FCE0 Paratroopa   # パタパタ
+@0224FD00 Cheep Cheep|Cheep   # プクプク
+@0224FD20 Hammer Bro   # ハンマーブロス
+@0224FD40 Spiny   # トゲゾー
+@0224FD60 Blooper   # ゲッソー
+# Shop names (the table at +0x30 of the board data)
+022502C2 Weapon Shop   # ぶき屋
+022502CA Smithy   # かじ屋
+022502D2 Inn   # やど屋
+022502DA Item Shop   # どうぐ屋
+022502E4 General Store   # よろず屋
+022502EE Hat Shop   # ぼうし屋
+022502F8 Shell Shop   # こうら屋
+02250302 Armor Shop   # ぼうぐ屋
+0225030C Takoyaki Shop   # たこやき屋
+02250318 Post Office   # ゆうびん屋
+02250324 Hammer Shop   # ハンマー屋
+02250330 Aquarium   # すいぞくかん
+0225033E Shroom Farm   # キノコさいえん

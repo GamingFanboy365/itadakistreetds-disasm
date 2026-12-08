@@ -156,6 +156,106 @@ How the work is done, in general:
   the emulator: the vacant-plot build menu and the building panels (their
   lines are checked by `textcheck.py`: 84 px on the panel, 120 px in the
   menu, which is the width of the Japanese's longest line there).
-* Not done yet: board, district and shop names (board overlays; district
-  names are fixed 16-byte fields, so longer English needs a code change), and
-  the casino monsters, spells and avatar parts.
+* Not done yet: the casino monsters, spells and avatar parts.
+
+## Board, district and shop names
+
+* Where they are: the ARM9 table at `0x020BD770` points at the board data of
+  overlays 4-18 (`english/tools/boardnames.py` reads it). The board's name is a
+  26-byte field and each district's name a 16-byte field (seven characters),
+  both copied as fixed fields at run time. The shop names are a table of
+  pointers.
+* Every screen that draws them was found by its code: the readers of the
+  district records (`state+0x1A0`), the shop table (`state+0x1CC`) and the
+  board name (`0x021BA780`). Each one's room came from the code (the width of
+  its text sprite) and was then measured in an emulator:
+
+  | Where | Name | Room |
+  |---|---|---|
+  | shop panel and the auction's copy, header | district | 70 px sprite, then the label エリア (now 90 px, see below) |
+  | shop panel, grey box | shop | right-aligned at x 86; the box's inside starts at x 8 (77 px with 2 px kept clear) |
+  | stock price panel, title | district | 113 px, and a 17-character `swprintf` buffer |
+  | player status list, venture cards' area panel | district | 77 px sprites (75 px kept, the status list's column line is 1 px after) |
+  | stock list, stock exchange | district | 12-pixel glyphs from x 2; the 5-digit price clears from x 62 (60 px) |
+  | board rules panel | board | 132 px, centred |
+  | messages ({0F}, {10}, {36}) | all | the message window |
+
+  The stock list was the surprise: "Port Prospect" lost its last letters
+  there. The price field is 5 digits because a stock price can reach 65535
+  (`District_CalcStockPrice` caps it there), so it was not narrowed.
+* Code changes:
+  * [`hacks/strptr.s`](hacks/strptr.s): a name too long for its field is
+    written to the boot-loaded block, and the field gets U+E000 and the
+    name's address. Every routine that reads the characters of a string
+    (drawing, measuring, inserting into a message, `wcslen`, `%ls`) follows
+    it. Copying the field copies the address too. The suspend save stores
+    the board's name, but nothing reads it back (the continue screen uses
+    the board number), so an address there does no harm.
+  * The same file adds a short form for the narrow tables: a district written
+    `full|short` stores both addresses, and the stock list, the exchange, the
+    status list and the area panel draw the short one. Short forms used:
+    Light-Blue, Koopa, Buzzy, Cheep, Airstrip, Ricco, Sirena, Pianta, Gelato,
+    Peach's Rm., Entrance, Audience, Throne, Gardens, Pt. Prospect, Circle,
+    Boomerang, Armour, Quagmire, Rain Shrine, Charlock, Erdrick's, Dragonsb.,
+    Cheese, Tunnel, Karakara, Beach, Nikomisky, Merazoma, Ul Otter, Cabin.
+  * [`hacks/panels.s`](hacks/panels.s): the shop panel and the auction's
+    shop panel no longer draw the label エリア ("district") after the name,
+    and the name's sprite is 90 px instead of 70, centred in the header.
+  * `english/tools/hacks.py` now also patches overlays (`PATCH_OV_BL`,
+    `PATCH_OV_WORD`).
+* `textcheck.py` knows each board string's kind and checks it against every
+  screen above: the full name (90 px; 16 characters), the short or full name
+  in the tables (75 px, and 60 px in the 12-pixel glyphs), shops (77 px) and
+  board names (132 px). {0F}, {10} and {36} in messages now count as the
+  widest name they can insert.
+* Sources of the names (official English where one exists; checked on
+  wikis of the series):
+  * Castle Trodain (Dragon Quest VIII): Farebury, Alexandria, Port Prospect,
+    Pickham, Ascantha.
+  * Alefgard (Dragon Quest I, the current English names): Quagmire Cave, Kol,
+    Sanctum, Shrine of Rain, Rimuldar, Tantegel, Galenholm, Erdrick's Hollow,
+    Damdara, Cantlin. りゅうおうの城 is now Dragonlord's Castle, but that is too
+    long for every screen (19 characters, 105 px), so it is Charlock Castle,
+    the castle's name in the first English release.
+  * Mt. Magmageddon: Dragon Quest items in their current English names: Fire
+    Claw, Magma Staff, Flame Shield, Holy Embers (from Dragon Quest IV),
+    Circle of Fire, Flame Armour, Fire Blade. 炎のブーメラン is now the
+    Flametang boomerang, too long for the fields; it is Flame Boomerang, an
+    earlier English name of the same item.
+  * Robbin' Hood Ruins: Mini Medal and Dragonsbane; Moldy Bread, Big Bread
+    and Storage Pot (after the English item names "Moldy", "Big" and
+    "Storage" in Torneko: The Last Hope); Cheese Shield and Tunnel Staff, for
+    which no English release was found, are plain translations.
+  * Slimenia: the board's places come from the first Slime MoriMori game,
+    released only in Japan. スーランの町 is Boingburg and しっぽ団 the Plob (their
+    names in Rocket Slime); the rest are spelled from the Japanese: Karakara
+    Spring, Boingburg Beach, Nokke Woods, Nikomisky Mine, Mt. Merazoma, Mio
+    Roshtal, Ul Otter River. Shops テキ屋 Street Stall, まもの堂 Monster Shop.
+  * Delfino Plaza (Super Mario Sunshine): Delfino Airstrip, Ricco Harbor,
+    Pinna Park, Sirena Beach, Noki Bay, Pianta Village, Gelato Beach, Bianco
+    Hills.
+  * Bowser's Castle: Goomba, Koopa Troopa, Buzzy Beetle, Paratroopa (Koopa
+    Paratroopa does not fit), Cheep Cheep, Hammer Bro, Spiny, Blooper.
+  * Yoshi's Island: Red, Light-Blue, Yellow, Green, Blue and Pink Yoshi.
+  * Peach's Castle: Peach's Room, Council Room, Entrance Hall, Audience Hall,
+    Office, Throne Room, Peach Gardens (ピーチガーデン, as the Mario Kart DS
+    course), Main Gate.
+  * Plain translations: Mario Stadium (Catcher, Third Base, First Base, Left
+    Field, Center Field, Right Field), Mario Circuit (Curve, Straight, Pit,
+    Stands, Banking, Chicane, Hairpin Turn), Colossus (the statue's belly,
+    hands, arms, chest, head and legs), Ghost Ship (Figurehead, Deck, Mast,
+    Sail, Captain's Cabin, Wheelhouse), Super Mushroom (Shiitake, Matsutake,
+    Eringi, Enoki, Shimeji). Super Mario Bros. keeps its WORLD and level
+    names, which are already in Latin letters.
+  * Shops: see `text/terms.md`. Four were shortened to fit the 77 px:
+    Takoyaki Shop, Shroom Farm (キノコさいえん), Holy Water (聖水屋), Matsutake
+    (まつたけ屋).
+* Tested in an emulator (Castle Trodain): the shop panel's header and shop
+  names, the stock list and the player status list. The widest names of the
+  other boards were tried on the same screens in a test build (Flame
+  Boomerang, Takoyaki Shop, Hero Memorial, Erdrick's Hollow, Light-blue
+  Yoshi): all whole and inside their boxes. Not reached in the emulator: the
+  auction, the stock exchange, the stock price panel, the area panel and the
+  board rules panel (checked by `textcheck.py` from the code's widths).
+* Not done yet: overlay 1's own lists of board names (board select,
+  records), and the headings drawn as graphics on these screens.

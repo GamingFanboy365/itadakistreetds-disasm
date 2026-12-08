@@ -62,6 +62,24 @@ helpers Healslime, Goodybag and Lakitu.
 
 Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
 Robbin' Hood Ruins, Alefgard; Yoshi's Island, Mario Circuit, Peach's Castle,
-Mario Stadium, Delfino Plaza, Super Mario Bros., Bowser's Castle.
+Mario Stadium, Delfino Plaza, Super Mario Bros., Bowser's Castle; Super
+Mushroom.
+
+Shops on the boards (generic words in US spelling; an official name keeps
+its own spelling, e.g. the item Flame Armour):
+
+| Japanese | English |
+|---|---|
+| ぶき屋 | Weapon Shop |
+| ぼうぐ屋 | Armor Shop |
+| どうぐ屋 | Item Shop |
+| よろず屋 | General Store |
+| やど屋 | Inn |
+| かじ屋 | Smithy |
+| ほうもつこ | Treasury |
+
+District names and the other shops are in `strings/ov04.txt`-`ov18.txt`,
+with the Japanese beside each; where each comes from is in
+`english/PROCESS.md`.
 
 Player names are not translated. Write numbers with "G" after them (100G).

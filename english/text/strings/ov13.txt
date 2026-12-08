@@ -1,0 +1,24 @@
+# Alefgard (board data, overlay 13; english/tools/boardnames.py)
+# Board name (a 26-byte field)
+@0224ED6C Alefgard   # アレフガルド
+# Districts (16-byte fields); "full|short": the short form is for the narrow tables
+@0224EE6C Quagmire Cave|Quagmire   # 沼地の洞くつ
+@0224EE8C Kol   # マイラの村
+@0224EEAC Sanctum   # 聖なるほこら
+@0224EECC Shrine of Rain|Rain Shrine   # あめのほこら
+@0224EEEC Rimuldar   # リムルダール
+@0224EF0C Tantegel   # ラダトーム
+@0224EF2C Charlock Castle|Charlock   # りゅうおうの城
+@0224EF4C Galenholm   # ガライ
+@0224EF6C Erdrick's Hollow|Erdrick's   # ロトの洞くつ
+@0224EF8C Damdara   # ドムドーラ
+@0224EFAC Cantlin   # メルキド
+# Shop names (the table at +0x30 of the board data)
+0224F6C2 Inn   # やど屋
+0224F6CA Key Shop   # かぎ屋
+0224F6D2 Holy Water   # 聖水屋
+0224F6DA Weapon Shop   # ぶき屋
+0224F6E2 Item Shop   # どうぐ屋
+0224F6EC General Store   # よろず屋
+0224F6F6 Armor Shop   # ぼうぐ屋
+0224F700 Hero Memorial   # 勇者記念館
