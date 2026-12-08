@@ -33,7 +33,11 @@ the boxes to rewrite:
                                    descenders; wipe: those colours in the box
                                    become fill first (fill=-1: the
                                    colour left of them on their row), for
-                                   words on a patterned ground; soft: those colours
+                                   words on a patterned ground;
+                                   oval=cx,cy,rx,ry ovalc=N: wiped
+                                   pixels inside that ellipse become N,
+                                   the rest the row's colour beside them
+                                   (other than N); soft: those colours
                                    too, where they touch a colour in near
                                    (the old letters' smoothing, not the
                                    ground's edges); bold: each stroke a
@@ -62,7 +66,7 @@ ROOT = os.path.dirname(ENG)
 sys.path.insert(0, HERE)
 import labels                                   # msg_text: the message fonts
 
-INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'soft': '', 'near': '', 'bold': 0}
+INK = {'font': 10, 'letter': 6, 'shadow': 8, 'bg': 9, 'outline': -1, 'pal': -1, 'left': 0, 'right': 0, 'top': 0, 'wipe': '', 'fill': 0, 'soft': '', 'near': '', 'oval': '', 'ovalc': 0, 'bold': 0}
 
 def load_cfg(path):
     sets, cur, mp, ink = [], None, None, dict(INK)
@@ -99,7 +103,7 @@ def load_cfg(path):
             for kv in p[1:]:
                 k, v = kv.split('=')
                 if k not in ink: sys.exit('%s:%d: no ink setting %r' % (path, n, k))
-                ink[k] = v if k in ('wipe', 'soft', 'near') else int(v, 0)
+                ink[k] = v if k in ('wipe', 'soft', 'near', 'oval') else int(v, 0)
             continue
         m = re.match(r'=\[(\d+),(\d+),(\d+),(\d+)\]\s*(.*)$', s.strip())
         if not m or mp is None: sys.exit('%s:%d: cannot read %r' % (path, n, s))
@@ -244,12 +248,23 @@ def rebuild(files, tset, only=None):
             smooth = {(xx, yy) for yy in range(by, by + bh) for xx in range(bx, bx + bw)       # judged before any
                       if at(xx, yy) in soft and any(at(xx + dx, yy + dy) in near            # pixel changes
                                                     for dx in (-1, 0, 1) for dy in (-1, 0, 1))}
+            gone = {(xx, yy) for yy in range(by, by + bh) for xx in range(bx, bx + bw)
+                    if at(xx, yy) in wipe or (xx, yy) in smooth}
+            ground = {}                                 # fill=-1: the row's colour beside them
+            for xx, yy in gone:
+                for d in [d for k in range(1, bw) for d in (-k, k)]:
+                    c = at(xx + d, yy)
+                    if c >= 0 and (xx + d, yy) not in gone and not (ink['oval'] and c == ink['ovalc']):
+                        ground[(xx, yy)] = c; break
+            if ink['oval']: ocx, ocy, orx, ory = map(float, ink['oval'].split(','))
             for yy in range(by, by + bh):
                 for xx in range(bx, bx + bw):
                     cell = cells[(xx // 8, yy // 8)][0]; k = (yy % 8) * 8 + xx % 8
-                    if cell[k] in wipe or (xx, yy) in smooth:   # the old letters off a patterned ground
-                        # fill=-1: the colour the row has to their left
-                        cell[k] = ink['fill'] if ink['fill'] >= 0 else at(xx - 1, yy) if at(xx - 1, yy) >= 0 else ink['bg']
+                    if (xx, yy) in gone:                      # the old letters off a patterned ground
+                        if ink['oval'] and ((xx + .5 - ocx) / orx) ** 2 + ((yy + .5 - ocy) / ory) ** 2 <= 1:
+                            cell[k] = ink['ovalc']            # the spot under them, an ellipse
+                        else:
+                            cell[k] = ink['fill'] if ink['fill'] >= 0 else ground.get((xx, yy), ink['bg'])
                     c = q.get((xx - ox, yy - oy), ink['bg'])
                     if c >= 0: cells[(xx // 8, yy // 8)][0][(yy % 8) * 8 + xx % 8] = c
             lost = [p for p in q if not (bx <= p[0] + ox < bx + bw and by <= p[1] + oy < by + bh) and q[p] == ink['letter']]
