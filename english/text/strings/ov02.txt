@@ -1,0 +1,96 @@
+# Overlay 2 (the results after a game).  Widths are those the code gives
+# each text sprite (TextSprite_InitString), all in the 12-pixel font; every
+# page was seen in an emulator with the Japanese first.
+
+# The units after a stat's number (a 12 px sprite, table at 0x021E544C, one
+# per award through 0x021E3D8E): G stays; 軒 (shops), 人 (players), 列
+# (rows), 回 (times) and 枚 (shares) are left blank, as the label before
+# the number names what it counts (as the dress-up shop's coin count).
+021E51F4    # 軒
+021E51F8    # 人
+021E51FC    # 列
+021E5200    # 回
+021E5204    # 枚
+
+# What each award counts (table at 0x021E54B4, a 108 px plate above the
+# four players' numbers: Result_BuildPage6Sub, Result_ShowSpecialAward).
+021E53A6 Total fees  # いただき総額 (いただき王)
+021E526C Shop value  # お店資産 (不動産王)
+021E5358 Stock gains  # 株もうけ額 (証券王)
+021E5226 Shops owned  # お店の数
+021E5208 Shares owned  # 株数
+021E53B4 Biggest fee  # 最大いただき額
+021E528A Stock value cut  # 株下げ額
+021E537C Buyouts  # ５倍買い回数
+021E538A Fees collected  # いただき回数
+021E534C Rows lined up  # そろえた列
+021E5258 Earnings  # もうけ額 (あいのり賞)
+021E53F4 Bankrupted  # 破産させた人数
+021E52B2 Shops owned  # お店の数
+021E5310 Stock gains  # 株もうけ額
+021E52D0 Shop value  # お店資産
+021E52BC Fees paid  # 支払い額
+021E5436 Times hit 777  # ７７７を出した回数
+021E5262 Commission  # 分け前額
+021E520E Dividends  # 配当額
+021E5294 Earnings  # もうけ額 (一発千金賞)
+
+# The awards (table at 0x021E5504): the three awards on their plates
+# (60 px, Result_LoadAwardTrophies), a special award's title (96 px) and
+# the All Awards list (80 px).  The names of the three awards are those of
+# their result plates (v128_result_award_obj); the special awards follow
+# what ThemeParkSysMsg 87-103 says each is for.
+021E52F8 Collector  # いただき王
+021E52DA Landlord  # 不動産王
+021E521E Investor  # 証券王
+021E5364 Shop Owner  # お店持ち賞
+021E52E4 Stockholder  # 株持ち賞
+*021E5518 Biggest Fee  # 最大いただき賞 (the string has no zero before it: its table word is set)
+021E5398 Stock Cutter  # 株下げ名人賞
+021E531C Buyout Award  # ５倍買い賞
+021E53E4 Fee Count  # いただき回数賞
+021E52EE Bingo Award  # ビンゴ賞
+021E5328 Ride-Along  # あいのり賞
+021E5334 Bankrupter  # 破産させ賞
+021E5340 Conqueror  # 世界制覇賞
+021E5370 Stocks Only  # 株の花道賞
+021E5404 Shops Only  # お店道一直線賞
+021E5216 Thrift Award  # 節約賞
+021E52A8 777 Award  # ７７７賞
+021E5424 Commissioner  # 分け前マスター賞
+021E5414 Dividend Pro  # 配当マスター賞
+021E5304 Jackpot  # 一発千金賞
+
+# The three awards' trophies (Result_LoadAwardTrophies): two 50 px lines on
+# a trophy no one won.
+021E5650 No  # 該　当　者
+021E565C winner  # 　な　し
+
+# The three awards' winners (Result_ShowAwardWinnersSub, table at
+# 0x021E472C): each award's name and what it counts, then the winner or
+# 該当者なし, all 60 px.
+021E5668 Collector  # いただき王
+021E5674 Fees  # いただき額
+021E5680 Landlord  # 不動産王
+021E568A Assets  # お店資産
+021E5694 Investor  # 証券王
+021E569C Stock gain  # 株もうけ額
+021E56A8 No winner  # 該当者なし
+
+# All Awards (Result_BuildPage6): the coins the awards gave, a 36 px label
+# and a 12 px unit.
+021E570C Coins  # コイン
+021E5714    # 枚
+
+# Coins Won (Result_BuildPage7, _Sub).  The top panel's coin counts end in
+# a 12 px 枚, left blank as its labels say they are coins.
+021E57C8    # 枚
+021E57CC Win Bonus  # 勝利ボーナス情報 (96 px tab)
+021E57DE Target Bonus  # 目標金額ボーナス情報 (120 px tab)
+021E57F4 Target  # 設定金額 (48 px)
+021E57FE    # 枚
+# A row per opponent the player finished ahead of: their name, then this
+# 96 px sprite, then the coins: "Mario defeated  25".
+021E5916 defeated  # に勝ったボーナス
+# The row when the player beat no one (60 px, in the name's place).
+021E585A Too bad  # ざんねん賞

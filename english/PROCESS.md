@@ -1106,6 +1106,38 @@ How the work is done, in general:
   合計 Total (bold=1: each stroke a pixel wider, for the bold 合計), 所持コイン
   Your coins.
 
+## The results screen's words (strings in overlay 2)
+
+* Found by listing the UTF-16 strings that a word in the built overlay
+  still points to: overlay 2 had no strings file, and every results page
+  after a game showed Japanese. Now `strings/ov02.txt`, each width from
+  the `TextSprite_InitString` that makes the sprite (12-pixel font).
+* Seen in an emulator by ending a free-play game at once: the board
+  scene's state (0x02228CD8) set to 7, its end, and the flag at +0x1B0
+  set, which sends `SceneBoard_Update` to the results (scene table entry
+  4 at 0x020BB780 + 4·16, `SceneResult_Enter`) instead of the hub. With
+  the first player's cash and net worth (0x021BAA7C, +0xC; 0x2C8 a player)
+  raised, the Coins Won page lists the opponents beaten.
+* The three awards' names are those of their plates (Collector, Landlord,
+  Investor); the special awards are named after what ThemeParkSysMsg
+  87–103 says each is for (節約賞 Thrift Award, 株の花道賞 Stocks Only,
+  お店道一直線賞 Shops Only, 世界制覇賞 Conqueror, …): 96 px as a title, 80
+  px in the All Awards list.
+* What each award counts (108 px over the four players' numbers): Total
+  fees, Shop value, Stock gains, Shops owned, Fees paid, Times hit 777, …
+  The units after the numbers are 12 px sprites: G stays, 軒 人 列 回 枚
+  are blank, as the label names what is counted.
+* The trophy no one won: 該　当　者 / 　な　し　 as No / winner; the winners'
+  list's 該当者なし No winner and its labels at 60 px (Fees, Assets, Stock
+  gain: Shop value and Stock gains do not fit there).
+* Coins Won: Win Bonus and Target Bonus tabs, Target (設定金額), and a row
+  per opponent beaten, "Mario defeated 25" (Xに勝ったボーナス: the name,
+  then a 96 px sprite, then the coins). When the player beat no one the
+  name's place says ざんねん賞, here Too bad (60 px).
+* Left as they are: the name checks for 薔薇おう, もも躊躇, ワル麒麟 and
+  檸檬リン, which swap in the long kana names; the English short names
+  never match them, and they are shown as they are.
+
 ## The member card (Other_scene/member_card/kaiin_bg)
 
 * `kaiin_bg.icg` with `kaiin_bg_1` / `_2` (palette `kaiin_bg_jibun.icl` for
