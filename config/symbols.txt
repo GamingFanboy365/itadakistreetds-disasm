@@ -5573,17 +5573,17 @@ ov23 022529F0 Colosseum_UpdateIntroMsgs  # CasinoWin_HandleChoiceCmd at casinoMs
 ov23 02252040 Colosseum_StartPick  # (player): casinoMsg 71, +0xBC = 0, +0xC0 = Colosseum_PickWaitStart
 ov23 02252400 Colosseum_HandlePickCmd  # 8/9: ColosseumBattle_MoveCursor(-1/+1), SE 0x93; 0x15/0x3B: ColosseumBattle_BetOnCursor, casinoMsg 73, SE 0x8F, next +0xBC/+0xC0 = Colosseum_ReadConfirmKeys/Colosseum_NextPicker
 ov23 02252530 Colosseum_NextPicker  # after a pick: next player with casinoMsg 71, or casinoMsg 72 when ColosseumBattle_CountBets returns 3
-ov23 0225554C ColosseumBattle_ShowAppear  # casinoMsg 76-79 by +0x25 (0-3), with ColosseumMonster_GetName of monsters 0..+0x25
-ov23 02255360 ColosseumBattle_Update  # SceneCasino3_Update: ColosseumBattle_ShowAppear, ColosseumBattle_ShowAction, ColosseumBattle_ShowCritical, ColosseumBattle_ShowResult, ColosseumBattle_ShowDefeat
+ov23 0225554C ColosseumBattle_ShowState1Msg  # battle state 1 (+0x20) of ColosseumBattle_Update: casinoMsg 76-79 by +0x25 (0-3), with ColosseumMonster_GetName of monsters 0..+0x25
+ov23 02255360 ColosseumBattle_Update  # SceneCasino3_Update: ColosseumBattle_ShowState1Msg, ColosseumBattle_ShowAction, ColosseumBattle_ShowState4Msg, ColosseumBattle_ShowResult, ColosseumBattle_ShowState6Msg
 ov23 02253B5C ColosseumBattle_ShowAction  # casinoMsg 80, 87, 92, 95, 98, 101, 102 (CasinoWin_ShowMsgSized)
-ov23 02254020 ColosseumBattle_ShowCritical  # casinoMsg 83
-ov23 022540A4 ColosseumBattle_ShowResult  # casinoMsg 86, or ColosseumBattle_ShowAttackDamage / ShowSpellDamage / ShowBreathDamage / ShowSleepResult / ShowHeal
-ov23 022541C8 ColosseumBattle_ShowAttackDamage  # casinoMsg 81, 84, 86
-ov23 022543F8 ColosseumBattle_ShowSpellDamage  # casinoMsg 88, 90
-ov23 022545D8 ColosseumBattle_ShowBreathDamage  # casinoMsg 93, 96, 86
-ov23 022547C0 ColosseumBattle_ShowSleepResult  # casinoMsg 99, 100
-ov23 022548E4 ColosseumBattle_ShowHeal  # casinoMsg 91
-ov23 02254988 ColosseumBattle_ShowDefeat  # casinoMsg 82, 85, 89, 94, 97
+ov23 02254020 ColosseumBattle_ShowState4Msg  # battle state 4 of ColosseumBattle_Update: casinoMsg 83
+ov23 022540A4 ColosseumBattle_ShowResult  # casinoMsg 86, or by action kind +0x18: 0-1 ColosseumBattle_ShowKind01Result, 2 nothing, 3 ColosseumBattle_ShowKind3Result, 4-5 ColosseumBattle_ShowKind45Result, 6-7 ColosseumBattle_ShowKind67Result, 8 ColosseumBattle_ShowKind8Result
+ov23 022541C8 ColosseumBattle_ShowKind01Result  # casinoMsg 81, 84, 86
+ov23 022543F8 ColosseumBattle_ShowKind45Result  # casinoMsg 88, 90
+ov23 022545D8 ColosseumBattle_ShowKind67Result  # casinoMsg 93, 96, 86
+ov23 022547C0 ColosseumBattle_ShowKind3Result  # casinoMsg 99, 100
+ov23 022548E4 ColosseumBattle_ShowKind8Result  # casinoMsg 91
+ov23 02254988 ColosseumBattle_ShowState6Msg  # battle state 6 of ColosseumBattle_Update: casinoMsg 82, 85, 89, 94, 97
 ov23 022557F4 Colosseum_PayWinner  # bettor +0x1BE == 0xFF: casinoMsg 112; else casinoMsg 111 and Player_AddCash(ColosseumMonster_CalcPrize)
 ov23 02255D88 Colosseum_PayTimeUp  # each monster with ColosseumMonster_GetDefeated != 1 and an active bettor: Player_AddCash(10 x level +0x1B8) (casinoMsg 105/106)
 ov23 02252FB4 Colosseum_UpdateTimeUpMsgs  # 0x17/0x3B steps +0x18 through 0x02255E20 (casinoMsg 103-110), Colosseum_CountDefeated
@@ -10085,7 +10085,7 @@ ov23 0225525C ColosseumBattle_SetExtraAction   # +0x2C = v, or 0 when already se
 ov23 02255270 ColosseumBattle_SetDamage   # +0x34 = n; damage functions after subtracting n from the target +0x14
 ov23 02255278 ColosseumBattle_StartHitBlink   # (battle, slot): +0x39 = slot, +0x38 = 12; ColosseumBattle_DrawMonsters skips that monster on alternate frames while +0x38 counts down
 ov23 02255288 ColosseumBattle_GetMonster   # (battle, i) -> +i*4
-ov23 02255290 ColosseumBattle_GetDamage   # +0x34; ColosseumBattle_ShowDefeat
+ov23 02255290 ColosseumBattle_GetDamage   # +0x34; ColosseumBattle_ShowState6Msg
 ov23 02255298 ColosseumBattle_GetRound   # +0x24 (ColosseumBattle_Update ends after 4); ColosseumBattle_ShowAction picks data +0x48[round]
 ov23 022552FC ColosseumBattle_Random   # (battle, n): +0x3C = +0x3C * +0x40 + +0x44; returns (r >> 16) * n >> 16, or r >> 16 for n = 0
 ov23 02255334 ColosseumBattle_Start   # +0x20 = 1, ColosseumMonster_InitBettorText x4; SceneCasino3_Update state 6

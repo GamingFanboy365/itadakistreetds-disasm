@@ -3611,8 +3611,8 @@ ov23_data_02254018: @ 0x02254018
 ov23_data_0225401C: @ 0x0225401C
 	.word 0x0000505F
 
-	arm_func_start ColosseumBattle_ShowCritical
-ColosseumBattle_ShowCritical: @ 0x02254020
+	arm_func_start ColosseumBattle_ShowState4Msg
+ColosseumBattle_ShowState4Msg: @ 0x02254020
 	push {r3, r4, lr}
 	sub sp, sp, #0x14
 	mov r4, r0
@@ -3695,23 +3695,23 @@ ColosseumBattle_ShowResult: @ 0x022540A4
 .L_02254114:
 	b .L_02254148
 .L_02254118:
-	bl ColosseumBattle_ShowAttackDamage
+	bl ColosseumBattle_ShowKind01Result
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254124:
-	bl ColosseumBattle_ShowSpellDamage
+	bl ColosseumBattle_ShowKind45Result
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254130:
-	bl ColosseumBattle_ShowBreathDamage
+	bl ColosseumBattle_ShowKind67Result
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_0225413C:
-	bl ColosseumBattle_ShowSleepResult
+	bl ColosseumBattle_ShowKind3Result
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254148:
-	bl ColosseumBattle_ShowHeal
+	bl ColosseumBattle_ShowKind8Result
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 .L_02254154:
@@ -3750,8 +3750,8 @@ ov23_data_022541C0: @ 0x022541C0
 ov23_data_022541C4: @ 0x022541C4
 	.word 0x021BA25C
 
-	arm_func_start ColosseumBattle_ShowAttackDamage
-ColosseumBattle_ShowAttackDamage: @ 0x022541C8
+	arm_func_start ColosseumBattle_ShowKind01Result
+ColosseumBattle_ShowKind01Result: @ 0x022541C8
 	push {r4, r5, lr}
 	sub sp, sp, #0x1c
 	mov r5, r0
@@ -3909,8 +3909,8 @@ ov23_data_022543F0: @ 0x022543F0
 ov23_data_022543F4: @ 0x022543F4
 	.word 0x00005056
 
-	arm_func_start ColosseumBattle_ShowSpellDamage
-ColosseumBattle_ShowSpellDamage: @ 0x022543F8
+	arm_func_start ColosseumBattle_ShowKind45Result
+ColosseumBattle_ShowKind45Result: @ 0x022543F8
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x20
 	mov r7, r0
@@ -4048,8 +4048,8 @@ ov23_data_022545D0: @ 0x022545D0
 ov23_data_022545D4: @ 0x022545D4
 	.word 0x0000505A
 
-	arm_func_start ColosseumBattle_ShowBreathDamage
-ColosseumBattle_ShowBreathDamage: @ 0x022545D8
+	arm_func_start ColosseumBattle_ShowKind67Result
+ColosseumBattle_ShowKind67Result: @ 0x022545D8
 	push {r4, r5, lr}
 	sub sp, sp, #0x1c
 	mov r5, r0
@@ -4189,8 +4189,8 @@ ov23_data_022547B8: @ 0x022547B8
 ov23_data_022547BC: @ 0x022547BC
 	.word 0x00005056
 
-	arm_func_start ColosseumBattle_ShowSleepResult
-ColosseumBattle_ShowSleepResult: @ 0x022547C0
+	arm_func_start ColosseumBattle_ShowKind3Result
+ColosseumBattle_ShowKind3Result: @ 0x022547C0
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x18
 	mov r5, r0
@@ -4272,8 +4272,8 @@ ov23_data_022548DC: @ 0x022548DC
 ov23_data_022548E0: @ 0x022548E0
 	.word 0x00005064
 
-	arm_func_start ColosseumBattle_ShowHeal
-ColosseumBattle_ShowHeal: @ 0x022548E4
+	arm_func_start ColosseumBattle_ShowKind8Result
+ColosseumBattle_ShowKind8Result: @ 0x022548E4
 	push {r3, r4, lr}
 	sub sp, sp, #0x1c
 	mov r4, r0
@@ -4320,8 +4320,8 @@ ov23_data_02254980: @ 0x02254980
 ov23_data_02254984: @ 0x02254984
 	.word 0x021BA25C
 
-	arm_func_start ColosseumBattle_ShowDefeat
-ColosseumBattle_ShowDefeat: @ 0x02254988
+	arm_func_start ColosseumBattle_ShowState6Msg
+ColosseumBattle_ShowState6Msg: @ 0x02254988
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x24
 	mov r7, r0
@@ -5132,7 +5132,7 @@ ColosseumBattle_Update: @ 0x02255360
 	pop {r3, r4, r5, pc}
 .L_022553D8:
 	mov r0, r5
-	bl ColosseumBattle_ShowAppear
+	bl ColosseumBattle_ShowState1Msg
 	b .L_02255538
 .L_022553E4:
 	mov r0, r5
@@ -5152,7 +5152,7 @@ ColosseumBattle_Update: @ 0x02255360
 	ldrsb r0, [r5, #0x25]
 	add r0, r5, r0, lsl #2
 	ldr r0, [r0, #0x10]
-	bl ColosseumBattle_ShowCritical
+	bl ColosseumBattle_ShowState4Msg
 	mov r1, #5
 	mov r4, r0
 	str r1, [r5, #0x20]
@@ -5170,7 +5170,7 @@ ColosseumBattle_Update: @ 0x02255360
 	ldrsb r0, [r5, #0x25]
 	add r0, r5, r0, lsl #2
 	ldr r0, [r0, #0x10]
-	bl ColosseumBattle_ShowDefeat
+	bl ColosseumBattle_ShowState6Msg
 	mov r4, r0
 	mov r0, r5
 	mov r1, #0
@@ -5233,8 +5233,8 @@ ColosseumBattle_Update: @ 0x02255360
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ColosseumBattle_ShowAppear
-ColosseumBattle_ShowAppear: @ 0x0225554C
+	arm_func_start ColosseumBattle_ShowState1Msg
+ColosseumBattle_ShowState1Msg: @ 0x0225554C
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x20
 	mov r6, r0
