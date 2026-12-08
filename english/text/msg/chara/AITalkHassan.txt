@@ -1,0 +1,1309 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What a whoppin' big castle!{01}
+I'd love to work in a castle{01}
+like this one!
+
+#### 1
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Fall in there, and it's{01}
+a one-way trip to the{01}
+afterlife...
+
+#### 2
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ooh! Now that's more like it!{01}
+A land with legends like this{01}
+is full of dreams, eh?
+
+#### 4
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}What's this? Scared, are ya?{01}
+Then follow me, fellas!
+
+#### 5
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Now that's one fine statue.{01}
+Who on earth built a thing{01}
+like this?
+
+#### 6
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}These ruins are built pretty{01}
+well! Let's see how they{01}
+put 'em together!
+
+#### 7
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}What the...!{01}
+An island full of nothin'{01}
+but slimes!
+
+#### 9
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! There's dragons{01}
+everywhere! Hm?{01}
+They don't look hostile.
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh! Watch me{01}
+swing a bat!
+
+#### 11
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, this castle sure{01}
+looks evil. Right, time to{01}
+stay sharp!
+
+#### 12
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Feels like an obstacle course!{01}
+Right, I'll give it a go too!
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The Shine Sprites are{01}
+so dazzlin'! With all this{01}
+sparkle, I feel great!
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh! Ya wanna take{01}
+me on? Come back in ten{01}
+years, pal!
+
+#### 15
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Nice castle! Though if it{01}
+were me, I'd add a bit...{01}
+Nah, never mind.
+
+#### 16
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hm, my turn?{01}
+Here goes! Hup!
+
+#### 17
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ahh, I'm starvin'.{01}
+Any good grub around here?
+
+#### 18
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}When it counts, I deliver,{01}
+ya know?
+
+#### 19
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, decided! Next,{01}
+I'm goin' for that square!
+
+#### 20
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sorry, but this is one{01}
+match I can't lose.
+
+#### 21
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Sit still in a place like this,{01}
+and my muscles'll go soft.
+
+#### 22
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Right then.{01}
+Where'll I land next?
+
+#### 23
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What'll I have for dinner...?{01}
+Just thinkin' about it makes{01}
+me hungry.
+
+#### 24
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, I know, I know.{01}
+Don't rush me.
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right then! Let's give it{01}
+everything we've got!
+
+#### 26
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey, hey,{01}
+leave a few shops for me, eh?
+
+#### 27
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, come on!{01}
+There's no shops left!
+
+#### 28
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh!{01}
+That square's next! Hyah!
+
+#### 29
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Let's get movin'!{01}
+Hup!
+
+#### 30
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, on to the next!{01}
+Hyah!
+
+#### 31
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Can't get fired up...{01}
+Maybe it was that thing{01}
+I ate earlier...
+
+#### 32
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh. Go all out from the{01}
+start like that, and you won't{01}
+last till the end, ya know?
+
+#### 33
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Dang, this is no good.{01}
+Hmm, what to do...
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Gimme a break!{01}
+How come I'm in last place?!
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What?! I'm in last?!{01}
+Time to get serious!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh heh! Bein' on top{01}
+feels pretty darn good!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh.{01}
+That's real skill for ya.
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Right then. Time for me{01}
+to grab first place!
+
+#### 39
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh. Maybe it's{01}
+about time I took the lead,{01}
+eh?
+
+#### 40
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}With a promotion this close,{01}
+I'm itchin' to get movin'!
+
+#### 41
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Just a bit more to a{01}
+promotion. Gotta hurry!!
+
+#### 42
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}4 suits already.{01}
+That means a dash to the{01}
+bank, right?!
+
+#### 43
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, suit number one.{01}
+Let's keep it up, full blast!!
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Suit number two, at last.{01}
+Gotta collect 'em quick.
+
+#### 45
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I still need one more suit?{01}
+Argh! This is killin' me!!
+
+#### 46
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa, whoa! Now that's{01}
+a suspicious-lookin' switch!
+
+#### 47
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Shops are gettin' scarce.{01}
+Heh heh heh,{01}
+I'll take the rest!
+
+#### 48
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Aw, no!{01}
+No shops left to buy?!
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, my power-up's{01}
+almost here. Can't wait!
+
+#### 50
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That's one whoppin' big shop...{01}
+Better watch my step{01}
+goin' past it.
+
+#### 51
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Dang! At a time like this...{01}
+What the heck happened{01}
+to my wallet?!!
+
+#### 52
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Don't think a little thing{01}
+like this is gonna finish{01}
+me off!
+
+#### 53
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}It'll take more than this{01}
+for Carver to give up!
+
+#### 54
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Landin' here while{01}
+I'm closed?{01}
+Nice footwork, pal.
+
+#### 55
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Yaaawn. Rested so much,{01}
+I'm kinda worn out.
+
+#### 56
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh. Maybe it's time I{01}
+tried my hand at stocks.
+
+#### 57
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Time I bought up a whole{01}
+load of stocks.
+
+#### 58
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll invest in that shop and{01}
+leave 'em all in the dust!
+
+#### 59
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I wanna make a big move, but{01}
+first I gotta land on one{01}
+of my shops.
+
+#### 60
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Heh heh heh. I can just see{01}
+their face when I buy 'em out.
+
+#### 61
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Quit grumblin' over that{01}
+little bit. All that matters{01}
+is winnin' in the end!
+
+#### 62
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, not bad!{01}
+Can't let ya beat me! Hyah!
+
+#### 63
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm in last?{01}
+Then time to get serious!
+
+#### 64
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}That's enough of a head{01}
+start for ya, right? OK,{01}
+the game starts now!
+
+#### 65
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I may be first now, but if I{01}
+slack off, I'm done for.{01}
+Gotta stay sharp!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, I'm in first!{01}
+I'll ride this all the way!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh, sorry!{01}
+I'm goin' straight on{01}
+to the finish!
+
+#### 68
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, Dragonlord!{01}
+With that little gold, ya'll{01}
+never conquer the world!
+
+#### 70
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, little lady Alena!{01}
+Wanna win? Then ya gotta{01}
+beat me to get past!
+
+#### 77
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}You shaggy little punk!{01}
+I ain't losin' to youse, see?!{01}
+...!? Now I'm talkin' like him!
+
+#### 78
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Can't I just chuck it{01}
+somewhere so it can't win?
+
+#### 79
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, Mario!{01}
+I ain't lettin' you just{01}
+waltz in and win!
+
+#### 80
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, Luigi! Thought you{01}
+always hid in the shadows,{01}
+but you're pretty crafty!
+
+#### 86
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Dang it!{01}
+Can't lose to a gorilla!
+
+#### 88
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Grr!{01}
+Win now and I'll eat ya up!
+
+#### 90
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Wh-what?!{01}
+I can't stop shakin'!{01}
+I-is this Fuddle's power?!
+
+#### 91
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}In a fight, hittin' your foe's{01}
+weak spot is just common{01}
+sense.
+
+#### 92
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sorry!{01}
+Would ya buy this shop?{01}
+Please, pal!
+
+#### 115
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, {44}, would{01}
+ya buy my shop?{01}
+Please, pal!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right!{01}
+Thanks a bunch, pal!
+
+#### 118
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Can't spare the time to look{01}
+after that shop right now.{01}
+Sorry.
+
+#### 119
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Whoa, whoa, whoa!{01}
+Handouts like that ain't{01}
+my style, ya know?
+
+#### 120
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I want this shop.{01}
+You'll let me have it, right?{01}
+C'mon, whaddaya say?
+
+#### 143
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, {44}. I'll make it{01}
+up to ya later, so would ya{01}
+let me have this shop?
+
+#### 144
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Uh, {44}. Sorry to ask,{01}
+but would ya let me{01}
+have this shop?
+
+#### 145
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All right, I'm a man of my{01}
+word. I'll sell it, no hard{01}
+feelings!
+
+#### 146
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Can't sell it at this price.{01}
+It's gotta be a fair one,{01}
+at least.
+
+#### 147
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Sellin' this shop to you{01}
+looks like trouble.{01}
+I'll pass.
+
+#### 148
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}How 'bout it? Wanna make a{01}
+deal with me? This shop's{01}
+a real winner, trust me!
+
+#### 171
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, {44}, how 'bout{01}
+you and me make a deal?
+
+#### 172
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I know, {44}! How{01}
+'bout we swap shops,{01}
+mine for yours?
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right! Gotta look{01}
+out for each other, eh!
+
+#### 174
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sorry, can't hand this one{01}
+over. My bad!
+
+#### 175
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Time to dump the shops{01}
+I don't need. Anybody{01}
+want a shop?
+
+#### 176
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}No gold... How pathetic...{01}
+Anybody wanna buy at a{01}
+good price?
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Gotta build a checkpoint so{01}
+sturdy it'll knock everyone's{01}
+socks off!
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}When you say circus, it's{01}
+gotta be the trapeze,{01}
+don't ya think?
+
+#### 179
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I ain't big on the sky,{01}
+but a balloonport sure{01}
+is handy.
+
+#### 180
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Ya know, a shrine'd make{01}
+a decent training ground!
+
+#### 181
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Don't ya ever wanna cut{01}
+loose and go wild?
+
+#### 182
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll build an estate agency{01}
+and buy a whole lot{01}
+more shops.
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa!{01}
+I'm just dyin' to build{01}
+a Wood Shop!!
+
+#### 184
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This much is no big deal!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, at this price,{01}
+I don't mind comin' anytime.
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, pal!{01}
+A price like this really helps!
+
+#### 209
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, {44}'s{01}
+shop is nice and cheap.{01}
+Thanks a lot!
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Ugh, this shop{01}
+packs a real punch!
+
+#### 211
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Yikes.{01}
+This price kinda stings.
+
+#### 234
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}{44}'s shop packs{01}
+a real punch...
+
+#### 235
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Ugh, this one hurts.{01}
+Not bad, {44}.
+
+#### 236
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Dang it!{01}
+They got me good!
+
+#### 237
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Tch, I blew it.{01}
+You're pretty good, pal.
+
+#### 260
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Gah!{01}
+That one really hurt,{01}
+{44}...
+
+#### 261
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Whoa!{01}
+This is rough, {44}.
+
+#### 262
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Woo-hoo! Saved!{01}
+Luck's part of skill too,{01}
+right?
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh? Half price is fine?{01}
+You're a generous one!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh. With a free{01}
+invite I can stay anywhere,{01}
+so it was tough to pick.
+
+#### 265
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Rippin' me off, are ya?{01}
+You've got guts!
+
+#### 266
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, 100G for a shop this{01}
+puny? That don't sit right.
+
+#### 267
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, a 100G sale's a{01}
+blessing for a wanderin'{01}
+martial artist.
+
+#### 268
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Helpin' out the leader?{01}
+I blew it!
+
+#### 269
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Helpin' the weak is just{01}
+good manners for the strong.
+
+#### 270
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What the...!!{01}
+Now I'm gettin' serious!{01}
+No more mercy!
+
+#### 271
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Timin' an investment is{01}
+like readin' a fight.
+
+#### 272
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Shorin' up your defenses{01}
+is just like training.
+
+#### 273
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Investin' can wait!
+
+#### 274
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, when my shop{01}
+goes up a level, I feel{01}
+stronger too!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I can feel the power{01}
+surgin' up inside me!
+
+#### 276
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Like with training,{01}
+steady effort's what counts.
+
+#### 277
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'd love to build somethin'{01}
+this size myself.{01}
+Argh, I'm itchin' to!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh!{01}
+My body moved on its own{01}
+and made this shop huge!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right!!{01}
+From here, it's straight{01}
+to the bank!!
+
+#### 280
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Right, shop number one!{01}
+This is where my winnin'{01}
+streak starts!
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh heh!{01}
+Gotta use this as a foothold!
+
+#### 282
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, this one's mine!{01}
+Ain't givin' it to anybody!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh!{01}
+Shop number two, mine!
+
+#### 284
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Things are goin' real smooth.{01}
+Hope nothin' goes wrong...
+
+#### 285
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, that's shop number{01}
+two. I'm just gettin' started!
+
+#### 286
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Looks like I've just{01}
+gotta dominate this{01}
+district, eh!
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Space out, and I'll{01}
+dominate the place, ya know?
+
+#### 288
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right, the plan for this{01}
+district is: leave it to me!!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This district's now{01}
+Peggy Sue Street!{01}
+Great name, eh?
+
+#### 290
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Nobody dominates anything{01}
+right under Carver's nose!
+
+#### 291
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}No gold...{01}
+How pathetic can I get...
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh!{01}
+My special Knuckle Sandwich!!
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My Flying Knee packs a{01}
+punch, eh?
+
+#### 294
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ha ha ha ha!{01}
+Don't think you'll win{01}
+that easy.
+
+#### 295
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'll make this a checkpoint.{01}
+Feel free to come through{01}
+as often as ya like!
+
+#### 296
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The circus's main event{01}
+should be me on the trapeze.{01}
+Don't ya think?
+
+#### 297
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I ain't big on heights,{01}
+but this thing sure is handy.
+
+#### 298
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A shrine's just the right{01}
+size for training!
+
+#### 299
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Everybody needs a place to{01}
+raise a ruckus now and then,{01}
+right?
+
+#### 300
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm still short on shops.{01}
+Gotta make good use of this.
+
+#### 301
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'll build the shop myself,{01}
+so couldn't ya knock a bit{01}
+off the price?
+
+#### 302
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Dang it!{01}
+No gold at a time like this!!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa!{01}
+I can feel the power surgin'{01}
+through me!
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}On my days off, I train, and{01}
+before I know it, the day's{01}
+over.
+
+#### 305
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Looks like someone nearly{01}
+dropped by, but it's my day{01}
+off. Time to go train!
+
+#### 306
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Look close, and this bank's{01}
+pretty run-down too.{01}
+Shouldn't they rebuild it?
+
+#### 307
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh. While you're at it,{01}
+shop as much as ya like!
+
+#### 308
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I don't count on luck, but{01}
+I'll take what's comin' to me.
+
+#### 309
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Gettin' together now and{01}
+then ain't bad, right? Eh?
+
+#### 310
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hey, hey, magmalice!{01}
+You've got some fine{01}
+muscles too!
+
+#### 311
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}There oughta be more handy{01}
+stuff like this. Can't{01}
+somebody do somethin'?
+
+#### 312
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Next, that way...{01}
+No, this way...{01}
+Heh heh, tough call.
+
+#### 313
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Sure would help if this card{01}
+showed up every time!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Now that's lucky.{01}
+But I can't get carried{01}
+away over this.
+
+#### 315
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Tch, just when it was gettin'{01}
+good! I'll have to work off{01}
+all this energy training!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh!{01}
+I'll take that bonus.
+
+#### 317
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! Thanks to this card,{01}
+I'm way closer to a promotion!
+
+#### 318
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh. Might as well give{01}
+me more while you're at it.
+
+#### 319
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Every little bit counts,{01}
+they say. Gotta keep savin'!
+
+#### 320
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, here comes the rich{01}
+monster! Visit my shops{01}
+lots, eh!
+
+#### 321
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, gotta go see{01}
+Healie and get lots of suits!
+
+#### 322
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Aw, man! I can't believe I{01}
+called up that little pest.
+
+#### 323
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh heh heh. Let your guard{01}
+down, and this is what{01}
+happens, ya know?
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Finally hittin' my stride.{01}
+Gotta nail it from here on!
+
+#### 325
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oh, no!{01}
+Drawin' a card like this...{01}
+I've got no luck at all!
+
+#### 326
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Heh, this much I'll pay{01}
+anytime!!
+
+#### 327
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa!{01}
+Gettin' somethin' like this...{01}
+I'm on a roll!
+
+#### 328
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Sorry.{01}
+I wanted that shop too.
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh!{01}
+It's all strategy, ya know.{01}
+No hard feelings, eh!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right!{01}
+Now I've got Fire Claw,{01}
+I must be pretty skilled!
+
+#### 331
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! Fire Claw!{01}
+This district's made for a{01}
+martial artist like me!
+
+#### 332
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Right!{01}
+Don't need these stocks{01}
+no more!
+
+#### 333
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}I never wanted folks sayin'{01}
+"Carver got carved up"!!
+
+#### 334
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Dang it!{01}
+I should've gotten serious{01}
+from the start!
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I'm Carver, wanderin' martial{01}
+artist. Good to meet ya!!
+
+#### 337
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} has some{01}
+kinda strange aura.{01}
+Let's spar later, eh?
+
+#### 339
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}You're last 'cause you ain't{01}
+got any fire! Train harder!
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Not bad, {0D}.{01}
+But I can't lose either!
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Sorry, but I ain't givin'{01}
+{0D} first place.{01}
+Not that anyone gets it.
+
+#### 345
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey now, that ain't all{01}
+you've got, {0D}.{01}
+Time to show some fire!
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, {0D}!{01}
+Ya ain't thinkin' of just{01}
+waltzin' in to win, are ya?
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh, sorry.{01}
+Feel free to pay more,{01}
+ya know?
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}How 'bout it, {0D}?{01}
+My shop's cool, right?
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Generous, eh?{01}
+Keep it comin' next time too!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Didn't know {0D} was{01}
+so generous. Come anytime,{01}
+you're always welcome!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Showin' up on my day off?{01}
+No fair! Dang, I won't{01}
+forget this, {0D}!
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Grr! Next time {0D}'s{01}
+closed, I'm comin' by!{01}
+Watch out, {0D}!!
+
+#### 361
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Can't be helped today. But{01}
+next time, no mercy! Brace{01}
+yourself, {0D}!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}, generous!{01}
+Payin' more than usual{01}
+without a peep!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, thanks,{01}
+{0D}. It's flat rate{01}
+today, so no hard feelings!
+
+#### 367
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Flat rate's not enough,{01}
+is it, {0D}? Let's{01}
+pay the full price, eh?
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Sloppy finish, {0D}.{01}
+Play with me a bit more,{01}
+so it won't happen again!
+
+#### 371
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey now, {0D}, any{01}
+tougher, and I won't be{01}
+able to lay a finger on it.
+
+#### 373
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh, {0D}.{01}
+You're pretty smooth{01}
+yourself, huh.
+
+#### 375
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Now that's some buildin'.{01}
+But with a little more work,{01}
+it'd be even better.
+
+#### 377
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}Whoa, amazing, {0D}!{01}
+Next time ya rebuild, just{01}
+say the word and I'll help!
+
+#### 379
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, {0D}!!{01}
+Ya won't see the real finish{01}
+till you beat me, ya know?
+
+#### 381
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}{0D}'s so crafty{01}
+about that stuff.{01}
+I oughta learn from ya.
+
+#### 383
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Heh heh heh. Ya think I'd sit{01}
+by while {0D}{01}
+dominates a district?
+
+#### 385
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}That's a real pain...{01}
+Well, it's still anyone's{01}
+game, ya know?
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Whoa!{01}
+That's my shop, you rascal!!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ah! Hey! What have{01}
+you done?! {0D},{01}
+I won't forgive this!!
+
+#### 391
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Never thought {0D}{01}
+would buy my checkpoint.
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}My circus ain't{01}
+good enough for ya?!
+
+#### 395
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hmph! {0D}, hop on a{01}
+balloon and fly far,{01}
+far away!!
+
+#### 397
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa!{01}
+My precious training ground!!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hmm?{01}
+My bar ain't good{01}
+enough for ya?!
+
+#### 401
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Buyin' an estate agency?{01}
+You're an odd one.
+
+#### 403
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Ya bought out my precious{01}
+shop!! {0D}!{01}
+You'll pay for this!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Argh!!{01}
+Breakin' up my district?{01}
+Nice one, {0D}!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}My precious{01}
+Peggy Sue Street!
+
+#### 409
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Somebody else's checkpoint{01}
+is a real pain.
+
+#### 411
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}What's {0D}'s circus{01}
+put on? Somethin' fun,{01}
+I hope.
+
+#### 413
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A balloonport's handy and{01}
+all, but ain't you scared,{01}
+{0D}?
+
+#### 415
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You gonna use the shrine as{01}
+a training ground too?
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A bar! Nice!{01}
+Let's party till dawn{01}
+for once!
+
+#### 419
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, an estate agency, eh?{01}
+You've got promise.
+
+#### 421
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Goin' straight for a Wood{01}
+Shop? Pretty slick,{01}
+{0D}.
+
+#### 423
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll throw ya a party at my{01}
+shop for your promotion, so{01}
+hurry and get over there!!
+
+#### 425
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Takin' it easy now and then{01}
+is important too, ya know?
+
+#### 427
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ya can go either way next,{01}
+huh. This way or that...{01}
+I always get stuck too.
+
+#### 429
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A Boon, eh?{01}
+Looks like you're a pretty{01}
+lucky one too.
+
+#### 430
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I don't count on luck!!
+
+#### 433
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What's this, {0D}?{01}
+Ya wanted a chat with{01}
+me that bad?!
+
+#### 435
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Jumpin' over there just{01}
+like that? No fair,{01}
+{0D}!
+
+#### 437
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, that's thanks{01}
+to {0D}. Thanks!
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Thanks a bunch, {0D}.{01}
+Count on ya again, pal!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I had my eye on ya from the{01}
+start. Knew your shop was{01}
+special. Countin' on ya!
+
+#### 443
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, hey, ain't you got{01}
+any consideration?{01}
+Eh, {0D}?
+
+#### 445
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}, ya better{01}
+think that change of{01}
+direction through.
+
+#### 447
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hmm, that square after all.{01}
+Can't let my guard down{01}
+either.
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Why you lucky so-and-so!{01}
+Ya got it made!{01}
+Share some with me!!
+
+#### 451
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Take it easy now and then.{01}
+Once you're rested, you'll{01}
+move a lot easier.
+
+#### 453
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}, why not{01}
+blow that bonus at{01}
+my shop, eh?
+
+#### 455
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}No fair, {0D}.{01}
+Gimme half, at least!
+
+#### 457
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Jeez, can't be helped.{01}
+This much I'll pay anytime.
+
+#### 459
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Not bad, {0D}.{01}
+But don't get mad if I do{01}
+the same to you later.
+
+#### 461
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Your shop's gotten{01}
+pretty big too.{01}
+Better watch out for that.
+
+#### 463
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Don't be so down.{01}
+Smile and cheer up,{01}
+{0D}!
+
+#### 465
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That little bit won't{01}
+hurt you one bit, right?
+
+#### 467
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Waaaaah!!{01}
+I'm so jealous!!{01}
+Ain't there any for me?!!
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I've had my eye on that spot{01}
+forever!! I was gonna buy it!!
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Sendin' me flyin'? Impressive.{01}
+That felt great!
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}!{01}
+You ain't plannin' to use{01}
+me, are ya?
+
+#### 475
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Oops, sorry, but I'm the one{01}
+who's finishin' first!{01}
+Sorry, {0D}!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh! Finally back!{01}
+Let's get started, pal!!
+
+#### 478
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}You're back, {0D}!{01}
+Let's get started!
+
+#### 493
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Oh! That hairstyle's{01}
+lookin' pretty good!
+
+#### 509
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Your head looks like{01}
+somethin's gonna fly out...{01}
+Nothin' will, right?
+
+#### 511
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's a tough-lookin' face!{01}
+I won't lose to ya!
+
+#### 531
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Matchin' me, eh!{01}
+Right, I'll make ya my sidekick!
+
+#### 532
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}! You care that{01}
+much about me...! All right!{01}
+I'll treat ya right!
+
+#### 533
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'd love to try that mask on{01}
+too. Lend it to me a sec?
+
+#### 535
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}You in bunny ears cuts their{01}
+charm in half, ya know!
+
+#### 536
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Bunny ears make {0D}{01}
+look real cute all of a sudden!
+
+#### 543
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}You like clothes like that?{01}
+Not that it's bad... ya know?
+
+#### 544
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I don't know much about{01}
+that stuff, but that dress{01}
+suits ya!
+
+#### 545
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}You like clothes like that?{01}
+Not that it's bad... ya know?
+
+#### 546
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I don't know much about{01}
+that stuff, but that dress{01}
+suits ya!
+
+#### 561
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Quit hidin' in there and come{01}
+out! Ya can hardly move!
+
+#### 563
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}You're wearin' somethin'{01}
+scary... Stay away from me!
+
+#### 593
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}You, wearin' that...{01}
+I really gotta wonder,{01}
+ya know?
+
+#### 594
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Whoa! I didn't see nothin'!{01}
+I didn't see no bunny suit!
+
+#### 601
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Oh! {0D}, when'd ya{01}
+learn Frizz?
+
+#### 603
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Rely on a Super Star, and{01}
+you'll be stuck when it{01}
+counts, ya know?
+
+#### 609
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Heh heh heh, a 1-Up Mushroom{01}
+for an instant level-up?{01}
+{0D}, you sly dog.
+
+#### 619
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}.{01}
+Gonna eat somethin' with{01}
+that fork?
+
+#### 621
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That's a nice thing ya got.{01}
+I've wanted Iron Claws myself.
+
+#### 675
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Matchin' me, eh? You've got{01}
+pretty good taste!
+
+#### 727
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D}, where'd ya get{01}
+such rare gear...?{01}
+Lucky. I want some too!
+
+#### 729
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whoa! I didn't see nothin'!{01}
+{0D}, a bunny?{01}
+I don't know nothin'!
+
+#### 731
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}{0D}, don't go pullin'{01}
+anything funny in town in{01}
+that! You'll get hauled in!
+
+#### 739
+{3A:0000}{3B:0000}{3C:0000}{3D:0001}Hey! {0D}!{01}
+How 'bout a match with me?
+
+#### 790
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Heh heh! Let me in on it too!
+
+#### 841
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey now, {0D}.{01}
+Shape up a little!
+
+#### 892
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey now, little lady.{01}
+Winnin' with help ain't{01}
+any fun at all, ya know?
+
+#### 943
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Not bad, {0D}!{01}
+Share some with me!
+
+#### 1045
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}! Ya ain't thinkin'{01}
+of winnin' without beatin'{01}
+us, are ya?
+
+#### 1147
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Promoted at last,{01}
+{0D}! Keep it up{01}
+and follow me!

@@ -1,0 +1,1350 @@
+#### 0
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whee hee hee!{01}
+Someday, I'll be the lord{01}
+of my own castle too!
+
+#### 1
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hot, hot, hot, so hot!{01}
+A game in a sweatbox like{01}
+this? Are you all nuts?
+
+#### 2
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If there's a legendary hero,{01}
+then I'm the legendary{01}
+superstar! Whee hee hee!
+
+#### 4
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What's with this rust bucket?{01}
+I'm aboard, so don't you{01}
+dare go sinking on me!
+
+#### 5
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Rats! What's with that statue!{01}
+Don't you go upstaging me!
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Underground ruins, you say!?{01}
+Whee hee! The perfect place{01}
+for shady types like you!
+
+#### 7
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}An island full of Slimes?{01}
+Gang up all the weaklings{01}
+you like, they're useless!
+
+#### 9
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Hey! What are all these{01}
+Yoshis plotting, huh!?
+
+#### 10
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Baseball? Leave it to me!{01}
+Today, instead of a ball,{01}
+I'll pitch the die!
+
+#### 11
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Huge, and zero taste!{01}
+Just what you'd expect{01}
+from Bowser's Castle!
+
+#### 12
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whaaat!? Mario and Luigi{01}
+got famous starting here?{01}
+...Rats! I'll get famous too!!
+
+#### 13
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The sun's way too bright!{01}
+Is it jealous of the dazzle{01}
+of a superstar like me?
+
+#### 14
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Lucky for you this isn't a{01}
+kart race! I'd beat every{01}
+one of you! Whee hee!
+
+#### 15
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What? A castle? THIS is a{01}
+castle!? Whee hee! Sure is{01}
+a puny little castle!
+
+#### 16
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You've got some nerve,{01}
+making an enemy of{01}
+the great Waluigi.
+
+#### 17
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hm? My turn, is it?
+
+#### 18
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whee hee.{01}
+When it comes to making{01}
+money, leave it to Waluigi!
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee! You lot have a lot{01}
+to learn! Let me show you{01}
+how it's done!
+
+#### 20
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! Who's next? Hurry up!{01}
+...It's MY turn?{01}
+Say so sooner!
+
+#### 21
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Who am I? I'm the superstar,{01}
+the great Waluigi!
+
+#### 22
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee! Every last{01}
+one of you looks like a wimp!
+
+#### 23
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I can see right through{01}
+whatever you're planning!
+
+#### 24
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh? You think you can beat{01}
+me with a cheap trick{01}
+like that?
+
+#### 25
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whee hee! Knew you'd do that!{01}
+All according to plan!{01}
+All according to plaaan!!
+
+#### 26
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Gimme, gimme! The shops{01}
+that are left are all mine!
+
+#### 27
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee hee! Sold out!{01}
+Now it's buyout time...{01}
+the time of terror!!
+
+#### 28
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You know the deal, die!{01}
+That number! I mean{01}
+THAT number!!
+
+#### 29
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Roll a lousy number and{01}
+I'll file your corners down{01}
+till you're round!
+
+#### 30
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheeeee hee hee hee!{01}
+Theeere you go!!
+
+#### 31
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Something's fishy here...{01}
+You lot aren't cheating,{01}
+are you?
+
+#### 32
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, you're leaving me{01}
+behind!? How heartless!!
+
+#### 33
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I'm one stubborn guy!{01}
+I'm not admitting{01}
+defeat yet!!
+
+#### 34
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Rats! No matter how hard{01}
+I get beaten, I'll claw{01}
+my way back up!!
+
+#### 35
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Just watch! The great{01}
+Waluigi is scariest{01}
+when he's cornered!
+
+#### 36
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wheee hee hee hee!{01}
+I'm way out in front!{01}
+Waluigi is number one!!
+
+#### 37
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}You lot just keep quiet!{01}
+I'm the only one who{01}
+gets to shine!
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Hand over first place!{01}
+Or else keep quiet!!
+
+#### 39
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee! I'm on top!{01}
+Why? Because I said so!!
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee! Watch this!{01}
+I'll get a flashy promotion!!
+
+#### 41
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll rack up so many{01}
+promotions, you'll never{01}
+catch me!
+
+#### 42
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll take so much salary,{01}
+the bank goes bankrupt!{01}
+Whee hee!
+
+#### 43
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}One suit!{01}
+Put them all in the{01}
+same place, will ya!
+
+#### 44
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Two suits!{01}
+How far are you gonna{01}
+make me walk!?
+
+#### 45
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Three suits!{01}
+Where's the last one{01}
+hiding!?
+
+#### 46
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A Switch? My long legs{01}
+will press it with{01}
+one little poke!
+
+#### 47
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You can have the shops.{01}
+I'll just steal 'em later,{01}
+as many as I like!
+
+#### 48
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Shops aren't for buying,{01}
+they're for stealing!{01}
+Way more fun that way!
+
+#### 49
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Promotion coming right up!{01}
+Now, can you lot keep up?
+
+#### 50
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}That shop thinks it's gonna{01}
+take my gold?{01}
+Just let it try!
+
+#### 51
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Bankrupt! Busted! I'm going{01}
+bust! Rats! I'm not{01}
+finished yet!!
+
+#### 52
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wait, wait! Do you all{01}
+hate me that much!?
+
+#### 53
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}After a beating like this,{01}
+I can't just sit tight!{01}
+Payback time!!
+
+#### 54
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Thank you for visiting{01}
+on our day off...{01}
+Like I mean it! Rats!!
+
+#### 55
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee! It was my day{01}
+off, so you should've{01}
+come to my shop!
+
+#### 56
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Having this much gold{01}
+makes me twitchy! Better{01}
+turn it into stocks!
+
+#### 57
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh? I don't own any stocks?{01}
+I know, I know!
+
+#### 58
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Just let me invest already!{01}
+My stocks are going to{01}
+waste like this!!
+
+#### 59
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What? You want me to invest?{01}
+Whee hee hee!{01}
+Leave it to me!!
+
+#### 60
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What fun, what fun, buyouts!{01}
+Everyone's waiting for{01}
+buyouts! Whee hee!!
+
+#### 61
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee hee! Serves you{01}
+right! Just keep on sinking{01}
+down and down!
+
+#### 62
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You got lucky, huh!?{01}
+I'll show you! Just you{01}
+waaait and seee!!
+
+#### 63
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Me? In last place? Shocking!{01}
+I'll turn it around{01}
+no matter what!!
+
+#### 64
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Just watch closely!{01}
+I'll overtake every{01}
+last one of you!
+
+#### 65
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Got it, got it!{01}
+I got the top spot!!
+
+#### 66
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll grab the win just{01}
+like this and become a{01}
+superstar in one go!!
+
+#### 67
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm totally unstoppable!{01}
+Stop me if you can!
+
+#### 80
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I can't lose to Luigi,{01}
+of all people! I'll show{01}
+him Waluigi's pride!
+
+#### 85
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Rats! Letting Wario get{01}
+cocky was the biggest{01}
+mistake of my life!
+
+#### 90
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What's with this die?{01}
+Quit being so fussy{01}
+and get to work!
+
+#### 91
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Sell-off alert: I'm selling{01}
+10 stocks! Better watch{01}
+out! Whee hee!!
+
+#### 117
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You didn't have to sell it{01}
+at that price! I'd have{01}
+bought it out anyway!
+
+#### 118
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Don't want it, don't want it!{01}
+I don't want a lousy{01}
+shop like that!!
+
+#### 119
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Trying to dump a shop{01}
+you don't want on me?{01}
+I'm not falling for that!!
+
+#### 145
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Was it really okay to pay{01}
+that much for a shop like{01}
+this? Whee hee hee!!
+
+#### 146
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}You made a mistake just{01}
+now, right? My shop can't{01}
+be bought for that price!!
+
+#### 147
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}My shop is only worth{01}
+something because I'm{01}
+the one using it!
+
+#### 148
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}You know the drill! "Yes"!{01}
+Just say "Yes" and{01}
+be done with it!!
+
+#### 161
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Luigi! If you want to top{01}
+the great Waluigi,{01}
+trade shops with me!!
+
+#### 171
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I'm going out of my way{01}
+to ask! You don't get{01}
+to say no!!
+
+#### 172
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If you're trading shops,{01}
+it's with me, right?{01}
+Right, {44}!?
+
+#### 173
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee! You brought a{01}
+sweet deal, for someone{01}
+who doesn't look it!
+
+#### 174
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Seeing your desperate{01}
+face makes me not want{01}
+to trade anymore!
+
+#### 175
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Something about this bugs{01}
+me! And here's what I do{01}
+to shops that bug me!!
+
+#### 176
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Argh! No gold, no gold!{01}
+No gold means I don't{01}
+need any shops!!
+
+#### 177
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Decided, decided!{01}
+I'll put a checkpoint here{01}
+and block the way!!
+
+#### 178
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Who wants to join a circus?{01}
+Hands up! I'll work you{01}
+to the bone!!
+
+#### 179
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Time for a balloonport!{01}
+You lot can crawl around{01}
+on the ground all you like!
+
+#### 180
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}All right, you lot, just{01}
+shut up and pay a visit{01}
+to my shrine!
+
+#### 181
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Build a bar, and you'll all{01}
+get hungry and come{01}
+running right in!
+
+#### 182
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Not enough shops, not{01}
+enough! Hey, estate agency!{01}
+Get to work!
+
+#### 183
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee hee!{01}
+Time to plop a Wood Shop{01}
+right here...! Wheee hee!!
+
+#### 184
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa, a shop this cheap?{01}
+I'm shocked! What a{01}
+surprise!!
+
+#### 185
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh? This was a shop?{01}
+It's so tiny, I didn't{01}
+even notice!
+
+#### 198
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa! Whose shop is this?{01}
+Luigi's? I knew it!!
+
+#### 203
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's Wario for you!{01}
+Nobody beats him at{01}
+building cheap shops!!
+
+#### 208
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wow! This is {44}'s shop!?{01}
+This shabby little{01}
+pipsqueak of a shop?
+
+#### 209
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A shop this tiny might{01}
+as well not be here!
+
+#### 210
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Way too expeeensive!!{01}
+What's with this{01}
+outrageous shop!?
+
+#### 211
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Thinking you can corner{01}
+me with a shop like this?{01}
+Wrong! Totally wrong!!
+
+#### 224
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Whaaat!? Who does Luigi{01}
+think he is, building{01}
+a shop like this!!
+
+#### 229
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I knew it! That Wario{01}
+can't be trusted for{01}
+a second! Rats!
+
+#### 234
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Making me pay this much{01}
+means you're ready for{01}
+what's coming, {44}!!
+
+#### 235
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}When did this shop pop up!?{01}
+{44}!{01}
+Explain yourself!!
+
+#### 236
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Building a pricey shop{01}
+like this without my{01}
+permission! Dang it!
+
+#### 237
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Fine, I'll pay!{01}
+That's what you want, right!?
+
+#### 250
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey, Luigi!{01}
+No matter how hard you hit{01}
+me, I'll still beat you!!
+
+#### 255
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Waaario! I don't think{01}
+we can be pals{01}
+anymore!
+
+#### 260
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Rrrrrrats! {44}, I bet{01}
+you're having a ball{01}
+making me mad!!
+
+#### 261
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Are you an idiot, {44}?{01}
+You are, right? Building an{01}
+idiotically pricey shop!
+
+#### 262
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I came at a great time!{01}
+Closed at a time like this?{01}
+Whee hee hee!!
+
+#### 263
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whoa-ho! Half price is fine?{01}
+What a pushover!
+
+#### 264
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee! Inviting me?{01}
+Being this popular{01}
+is so tough!!
+
+#### 265
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What? A price-hike sale!?{01}
+That's just wrong!!
+
+#### 266
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}This shop's about to{01}
+fall over, and it's 100G!?{01}
+It's not even worth that!
+
+#### 267
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}100G is fine!?{01}
+How very modest of you.{01}
+Whee hee!!
+
+#### 268
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Rats! It's the leader's{01}
+shop! I should've bought{01}
+it out!!
+
+#### 269
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The last-place guy's shop?{01}
+Gotta get away quick, or{01}
+the bad luck'll rub off!
+
+#### 270
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee! The little{01}
+weakling's getting{01}
+desperate now, huh!!
+
+#### 271
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Investing without owning{01}
+stocks is pointless,{01}
+pointless, so pointless!!
+
+#### 272
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee hee!{01}
+Nobody gets to snatch{01}
+my shop from me!!
+
+#### 273
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}I can invest anytime!{01}
+No wasting money now!!
+
+#### 274
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Grow big, grow big!{01}
+All the way up to the{01}
+end of the sky!!
+
+#### 275
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh boy, oh boy! Look at me!{01}
+I'm making a crazy{01}
+fortune!!
+
+#### 276
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whee hee! This is how I'll{01}
+rake it in, bit by bit,{01}
+bit by little bit!
+
+#### 277
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whee hee hee! A sparkly{01}
+Gold Shop! That's me,{01}
+the superstar!!
+
+#### 278
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee hee hee!{01}
+High style, high price!{01}
+That's Waluigi's shop!!
+
+#### 279
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee hee!{01}
+Victory awaits me!{01}
+Full speed to the goal!!
+
+#### 280
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}All right, I got a shop!{01}
+Work, work, work hard{01}
+for me!!
+
+#### 281
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}My first shop in this{01}
+district is... this one!{01}
+Whee hee hee!!
+
+#### 282
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Roll up, roll up!{01}
+Come on in, all of you,{01}
+need or not! Whee hee!!
+
+#### 283
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Why go to those other{01}
+crummy shops? Come to{01}
+the great Waluigi's!
+
+#### 284
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}This shop and that shop,{01}
+they're all mine!
+
+#### 285
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}If you want the superstar{01}
+Waluigi's autograph,{01}
+come to this shop!
+
+#### 286
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh? Is it okay if I{01}
+dominate this district?
+
+#### 287
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee!{01}
+While you lot space out,{01}
+I'm about to dominate!!
+
+#### 288
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Whee hee! I've come this{01}
+far, so I'll grab the rest{01}
+even if it bankrupts me!!
+
+#### 289
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wheee hee hee hee!{01}
+Dominated! I dominate!{01}
+Waluigi Wooorld!!
+
+#### 290
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Not gonna happen, nope!{01}
+No dominating for you!{01}
+Too baaad, so sad!!
+
+#### 291
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}However many times I look,{01}
+I'm short of gold! Rats!{01}
+Nobody buy it!!
+
+#### 292
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Jealous, huh? Too bad!{01}
+This shop is{01}
+miiine now!!
+
+#### 293
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}As long as Waluigi's{01}
+around, no shop you own{01}
+is ever safe!
+
+#### 294
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Sharing a shop or two with{01}
+me won't hurt you!{01}
+Whee hee!!
+
+#### 295
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}No paupers allowed through!{01}
+Do come back with{01}
+plenty of gold!
+
+#### 296
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Even in a circus, the star{01}
+is always me, and{01}
+only me!
+
+#### 297
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Looking down on you all{01}
+from a balloon has gotta{01}
+feel great! Whee hee!!
+
+#### 298
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}A shrine? Nooope!{01}
+This is Waluigi Mansion!!
+
+#### 299
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee!{01}
+Can't resist coming, right?{01}
+That's Waluigi's bar!
+
+#### 300
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Hey, estate agency!{01}
+While you're at it,{01}
+go buy something out!!
+
+#### 301
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Surprised, huh?{01}
+A Wood Shop, out of{01}
+nowhere!
+
+#### 302
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Somehow I've got no gold!{01}
+No gold means I can't buy{01}
+the plot! Rats!!
+
+#### 303
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Here it comes, promotion!{01}
+Now I'll pull way ahead{01}
+in one go!!
+
+#### 304
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Time to sit back and{01}
+take a good look at{01}
+what you lot can do!
+
+#### 305
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey! When did this square{01}
+turn into a Take-a-break{01}
+square!? Rats!
+
+#### 306
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Anybody home at this bank!?{01}
+The great Waluigi{01}
+has arrived!!
+
+#### 307
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Just standing on this{01}
+square, I watch my gold{01}
+grow and grow!
+
+#### 308
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Land, land! Land on my{01}
+pricey shops again{01}
+and again!!
+
+#### 309
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Gather round! Praise the{01}
+superstar, the great{01}
+Waluigi, all you like!!
+
+#### 310
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Well, well, thanks for{01}
+coming all this way!{01}
+Now work hard!
+
+#### 311
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Good, good, this way next!{01}
+Any shops that want me to{01}
+buy 'em, come on out!!
+
+#### 312
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Eeny, meeny, miny, moe!{01}
+Whee hee! I pick{01}
+that way!!
+
+#### 313
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}The great Waluigi's{01}
+Super Jump! Way higher{01}
+than Luigi's!
+
+#### 314
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee hee!{01}
+Now nobody can stop me!!
+
+#### 315
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Rats! You lot! Don't you{01}
+ever come to my shop!{01}
+I mean ever!!
+
+#### 316
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee! With this bonus,{01}
+I'll wipe the floor with{01}
+all of you!!
+
+#### 317
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee hee! Just what I{01}
+wanted! Now collecting{01}
+suits is a breeze!
+
+#### 318
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Being a superstar{01}
+sure pays off!{01}
+Whee hee!!
+
+#### 319
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What am I supposed to do{01}
+with this chump change?{01}
+I'm not a kid!!
+
+#### 320
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, you funny-looking freak!{01}
+Come to my shop!{01}
+I'll nab you! Whee hee!!
+
+#### 321
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Acting like an idol won't{01}
+work! The great Waluigi{01}
+is the real idol!
+
+#### 322
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Don't look down on me{01}
+like you're so great!{01}
+Get down here now!!
+
+#### 323
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee hee hee!{01}
+Whaaat a fabulous card!{01}
+All your shops are mine!!
+
+#### 324
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Happy day, happy day!{01}
+My shop got bigger!{01}
+Whee hee!!
+
+#### 325
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Wait just a minute!{01}
+That was a teeny slip!{01}
+Let me draw again!
+
+#### 326
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I'm not paying a thing!{01}
+...Hey, stop!{01}
+Don't just take it!!
+
+#### 327
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Whee hee! Stocks galore!{01}
+Watch my stock-trading{01}
+skills!!
+
+#### 328
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Buy any shop I want!{01}
+Wherever it is!{01}
+Whee hee!!
+
+#### 329
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}These stocks will make{01}
+me rich quick!{01}
+You'd better invest!!
+
+#### 330
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wheee hee hee hee!{01}
+Now that I dominate it,{01}
+it's no plain district!
+
+#### 331
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I've got no interest in{01}
+a plain district like{01}
+Catcher!
+
+#### 332
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Don't need stocks anymore!{01}
+Toss 'em, toss 'em,{01}
+toss 'em away!!
+
+#### 333
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Dang it!{01}
+I'll never forget your{01}
+faces and names! Ever!
+
+#### 334
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}That's it for me!{01}
+Ah, what a relief...{01}
+...Rats! You'll pay for this!!
+
+#### 335
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Who dares challenge me?{01}
+Step right up! The great{01}
+Waluigi will take you on!!
+
+#### 337
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}You? Beat me? {0D},{01}
+you've got a great sense{01}
+of humor! Whee hee!!
+
+#### 338
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}So you're the famous{01}
+{0D}? Just like they{01}
+said... Oops! Nothing!
+
+#### 339
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh? {0D} is in last?{01}
+Maybe my eyesight's{01}
+going bad? Whee hee!
+
+#### 341
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hold it right there,{01}
+{0D}! You cheat,{01}
+don't you? Teach me how!
+
+#### 343
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}{0D}, take the top{01}
+spot from me? Can't, can't,{01}
+no way you can!
+
+#### 345
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh? {0D}, still trying?{01}
+Give up already!{01}
+Whee hee hee!!
+
+#### 347
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}I won't let {0D}{01}
+reach the goal! I'll drag{01}
+you down, even now!
+
+#### 349
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Coming all the way to my{01}
+shop... {0D}, you've{01}
+got great taste! Whee hee!
+
+#### 350
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Paying this much!{01}
+{0D}'s generosity{01}
+is way beyond me!
+
+#### 353
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wheee hee hee!{01}
+Customers like {0D}{01}
+don't come along often!!
+
+#### 354
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}{0D}, my customer♪{01}
+I get the dough, {0D}{01}
+gets the woe! Whee hee!!
+
+#### 357
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hey! {0D}!{01}
+You picked my day off!?{01}
+Cheap, way too cheap!!
+
+#### 359
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Why do I only get half!{01}
+And from {0D},{01}
+of all people!
+
+#### 361
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}A special invitation{01}
+for {0D} to the{01}
+superstar's shop! ...Rats!
+
+#### 363
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Higher than usual? Nonsense!{01}
+It was always that price!{01}
+Whee hee!
+
+#### 365
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I made it 100G so even{01}
+{0D} could get it!{01}
+Whee hee!!
+
+#### 367
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hey, {0D}! Enjoying{01}
+my shop at that price?{01}
+That's asking a lot!!
+
+#### 369
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Can't reach the goal?{01}
+Sure, {0D}'s only goal{01}
+is "bankruptcy"! Whee hee!
+
+#### 371
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}I see!{01}
+So you want me to buy{01}
+that shop! Whee hee hee!!
+
+#### 373
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wait, wait! {0D}!{01}
+That's way too much{01}
+profit just now!
+
+#### 375
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What's with that glitzy shop!?{01}
+Stop standing out more{01}
+than me! Rats!!
+
+#### 377
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Not allowed! Not allowed!{01}
+I don't allow a shop{01}
+like that! I'll crush it!!
+
+#### 379
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}Whee hee! Now, next...{01}
+Wh-wh-whaaat!? {0D}{01}
+can reach the goal!?
+
+#### 381
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Getting a sweet deal all{01}
+to yourself! Just watch,{01}
+I'll get mine too!!
+
+#### 383
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} wants to{01}
+dominate? While I'm here,{01}
+it's a pipe dreeeam!!
+
+#### 385
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Not happening, nope!{01}
+{0D} won't dominate!{01}
+...Wait, you already did!?
+
+#### 387
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Nobody but me gets to own{01}
+a shop in that district!{01}
+Hand over that shop!!
+
+#### 389
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}How could you! How could you!!{01}
+Give my shop back{01}
+right now!
+
+#### 391
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I haven't even made any{01}
+easy money off that{01}
+checkpoint yet!
+
+#### 393
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Got so excited by my circus{01}
+you went and bought it out?{01}
+What a kid!
+
+#### 395
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I hope the balloon{01}
+{0D} rides falls out{01}
+of the sky! Whee hee hee!!
+
+#### 397
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}My Waluigi Mansion!{01}
+You'll pay for this,{01}
+{0D}!!
+
+#### 399
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Hold it, {0D}!{01}
+It was just turning into{01}
+a bar I like!!
+
+#### 401
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee!{01}
+That estate agency's{01}
+useless now! Take it!!
+
+#### 403
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Buying out a shop this{01}
+pricey!? R-rats! Fine!{01}
+I'll do it too!!
+
+#### 405
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}You made me mad!{01}
+{0D} made me mad!{01}
+Nyaaagh!!
+
+#### 406
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Thanks to that pest{01}
+{0D}, it's all ruined!{01}
+I'll never forgive you!
+
+#### 409
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}That's right! A cheap,{01}
+petty life suits {0D}{01}
+just fine!
+
+#### 411
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A sideshow?{01}
+{0D}'s whole act is{01}
+one already! Whee hee!!
+
+#### 413
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}They say fools and smoke{01}
+love high places!{01}
+Whee hee hee!!
+
+#### 415
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh? Ready to repent,{01}
+{0D}? Bit late{01}
+now! Whee hee!
+
+#### 417
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}What, a bar?{01}
+{0D} belongs behind{01}
+bars! Whee hee!!
+
+#### 419
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Can't you buy a shop{01}
+on your own two feet?{01}
+Honestly!!
+
+#### 421
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}A Wood Shop right away?{01}
+{0D} is either a{01}
+genius or a total idiot!
+
+#### 423
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}It's no use {0D}{01}
+having any gold!{01}
+Drop it all at my shop!
+
+#### 425
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee!{01}
+Did {0D} think too{01}
+hard and conk out?
+
+#### 427
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} is back to{01}
+square one. Shame your{01}
+net worth isn't! Whee hee!
+
+#### 429
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee! Thinking you{01}
+can get by on luck alone?{01}
+How naive!
+
+#### 430
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Lucky? Wrong!{01}
+What {0D} deserves{01}
+is bad luck!!
+
+#### 433
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}I came all this way!{01}
+Wine and dine me,{01}
+and don't hold back!!
+
+#### 435
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh? Is there something{01}
+fun over there?{01}
+Whee hee!!
+
+#### 437
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What's this? Trying to make{01}
+me happy so I let my{01}
+guard down!?
+
+#### 439
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I knew it, {0D}'s{01}
+a sucker! Thanks to you,{01}
+I'm raking it in!!
+
+#### 441
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Wheee hee hee hee!{01}
+Pure profit, pure profit!{01}
+All thanks to {0D}!!
+
+#### 443
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Was it {0D} who just{01}
+dropped the stock price!?{01}
+Outrageous! Outrageous!!
+
+#### 445
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Changing direction now?{01}
+It's doom ahead and doom{01}
+behind! Whee hee hee!!
+
+#### 447
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Uh-oh, you did it now!{01}
+You went somewhere weird!!
+
+#### 449
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Whaaat!?{01}
+A promotion out of{01}
+nowhere? No fair!!
+
+#### 451
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee!{01}
+{0D}, you really have{01}
+no luck at all!
+
+#### 453
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Rats! Does {0D}{01}
+get a bonus for being{01}
+a bonehead!?
+
+#### 455
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}However many cards like{01}
+that you get, {0D},{01}
+you'll never beat me!
+
+#### 457
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}A greedy card for a{01}
+greedy {0D}!{01}
+Perfect! Whee hee!!
+
+#### 459
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}{0D}, you want to see{01}
+me get serious that{01}
+badly!?
+
+#### 461
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D}'s shop got{01}
+pricier! Now it's worth{01}
+stealing! Whee hee!!
+
+#### 463
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee hee!{01}
+Every shop's nice and cheap!{01}
+Which one shall I piiick♪
+
+#### 465
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Down, down it goes!{01}
+{0D}'s gold goes{01}
+down! Whee hee!!
+
+#### 467
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Rats! Why does {0D}{01}
+get all the good{01}
+cards!
+
+#### 469
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Seeing you buy shops like{01}
+that makes me itch to{01}
+do it too!
+
+#### 471
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Owww!{01}
+I held my ground and still{01}
+got blown away!!
+
+#### 473
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Whaaat? {0D},{01}
+are you scheming to{01}
+use me!?
+
+#### 475
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Trying to outfox me?{01}
+Nonsense!{01}
+It can't be done!
+
+#### 477
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee hee!{01}
+{0D} ran off and{01}
+came back! Wheee hee hee!!
+
+#### 561
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee!{01}
+Finally ran out of gold{01}
+and moved into a pipe?
+
+#### 603
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}What, a Star!?{01}
+The only superstar is the{01}
+great Waluigi, nobody else!
+
+#### 613
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee hee!{01}
+A staff? Has {0D}{01}
+turned into an old man?
+
+#### 614
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee hee!{01}
+A staff? Has {0D}{01}
+turned into an old lady?
+
+#### 641
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Luigi's mustache? Nonsense!{01}
+Waluigi's mustache is{01}
+number one!
+
+#### 649
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee! You look sick,{01}
+{0D}! Eat something{01}
+off the floor?
+
+#### 657
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee! Like I thought,{01}
+nobody but me can pull{01}
+off my mustache!
+
+#### 679
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee! If I squash{01}
+{0D} by mistake,{01}
+no hard feelings!
+
+#### 685
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Whoa! Luigi's outfit!{01}
+I thought you'd gone{01}
+moldy! Whee hee!
+
+#### 699
+{3A:0003}{3B:0000}{3C:0000}{3D:0000}Wario, {0D}...{01}
+Do all the grubby types{01}
+love dressing like that?
+
+#### 703
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh?{01}
+Who's that dressed so drab?{01}
+...Wait, that's my outfit!
+
+#### 755
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Luigi, {0D}...{01}
+All the drab ones are{01}
+here together!
+
+#### 761
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Wheee hee!{01}
+{0D} is no match{01}
+for us! Right, Wario?
+
+#### 857
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}{0D} in last place,{01}
+looking so miserable!{01}
+It really suits you!
+
+#### 863
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Hold it! Rather than give{01}
+it to Wario, you'd give it{01}
+to me, right? Right?
+
+#### 959
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Making a killing with stocks?{01}
+Petty, petty,{01}
+way too petty!
+
+#### 965
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Wait, wait! The one who{01}
+looks after {0D}'s{01}
+gold is the great Waluigi!
+
+#### 1061
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Hey! Look, Luigi!{01}
+{0D} can already{01}
+reach the goal!?
+
+#### 1067
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Blocked, blocked!{01}
+I'm blocking {0D}'s{01}
+way to the goal!
+
+#### 1163
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Whee hee! {0D}!{01}
+Spend all that salary{01}
+at my shops!
+
+#### 1169
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}{0D} got a{01}
+promotion? Let's see how{01}
+much stronger you got!
