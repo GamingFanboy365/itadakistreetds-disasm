@@ -1,0 +1,17 @@
+# りゅうおう (Dragonlord)
+
+[Wiki index](../README.md) · [All characters](README.md)
+
+| | |
+|---|---|
+| Character id | 0 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
+| Name in the ROM | 薔薇おう (shown as りゅうおう) |
+| Reading in the ROM | りゅうおう |
+| English name | Dragonlord |
+| Series | Dragon Quest |
+| AI rank byte | 0 = rank S (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Talk messages | `/msg/chara/AITalkRyuou.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkRyuou.ena` |
+
+## Notes
+
+- The name is stored as 薔薇おう: 薔薇 stands in for glyphs 0x271–0x272, which draw りゅう.

@@ -1,0 +1,17 @@
+# ワルイージ (Waluigi)
+
+[Wiki index](../README.md) · [All characters](README.md)
+
+| | |
+|---|---|
+| Character id | 19 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
+| Name in the ROM | ワル麒麟 (shown as ワルイージ) |
+| Reading in the ROM | ワルイージ |
+| English name | Waluigi |
+| Series | Super Mario |
+| AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Talk messages | `/msg/chara/AITalkWaruiji.itms` (276 of 1245 entries non-empty), `/msg/chara/AITalkWaruiji.ena` |
+
+## Notes
+
+- The name is stored as ワル麒麟: 麒麟 stands in for glyphs 0x275–0x276, which draw イージ.

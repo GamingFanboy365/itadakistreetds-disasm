@@ -1,0 +1,17 @@
+# ももんじゃ (Platypunk)
+
+[Wiki index](../README.md) · [All characters](README.md)
+
+| | |
+|---|---|
+| Character id | 9 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
+| Name in the ROM | もも躊躇 (shown as ももんじゃ) |
+| Reading in the ROM | ももんじゃ |
+| English name | Platypunk |
+| Series | Dragon Quest |
+| AI rank byte | 3 = rank C (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Talk messages | `/msg/chara/AITalkMojya.itms` (312 of 1245 entries non-empty), `/msg/chara/AITalkMojya.ena` |
+
+## Notes
+
+- The name is stored as もも躊躇: 躊躇 stands in for glyphs 0x273–0x274, which draw んじゃ.

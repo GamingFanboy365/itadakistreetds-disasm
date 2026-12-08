@@ -1,0 +1,13 @@
+# ククール (Angelo)
+
+[Wiki index](../README.md) · [All characters](README.md)
+
+| | |
+|---|---|
+| Character id | 7 (`Chara_GetInfo`, table `0x020B47E4` + id × 0x20) |
+| Name in the ROM | ククール |
+| Reading in the ROM | ククール |
+| English name | Angelo |
+| Series | Dragon Quest |
+| AI rank byte | 1 = rank A (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Talk messages | `/msg/chara/AITalkKukuru.itms` (432 of 1245 entries non-empty), `/msg/chara/AITalkKukuru.ena` |
