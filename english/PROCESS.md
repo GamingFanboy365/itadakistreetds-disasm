@@ -1745,7 +1745,8 @@ How the work is done, in general:
   outline 8, edge e). Drawn as art (`art/masu_flat.txt`, `masu_shut.txt`,
   `masu_rest.txt`).
 * Tested in an emulator: a board (Castle Trodain) draws its squares from the
-  edited texture as before.
+  edited texture as before, and the link lobby (main menu, Link) shows the
+  sign as Link Lobby over WELCOME.
 
 ## The opponent choice's stamp (free_char_select/v128_fr_obj_u, v64_fr_obj_u)
 
