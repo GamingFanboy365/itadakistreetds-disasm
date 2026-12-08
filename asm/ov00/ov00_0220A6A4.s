@@ -172,7 +172,7 @@ AiPadUpdate03_Move: @ 0x0220A80C
 	ldrh r2, [r2, #0xa]
 	cmp r2, #1
 	bhi .L_0220A898
-	bl ov00_func_0220A8A4
+	bl AiPad_PlaySameSquareMotion
 .L_0220A898:
 	mov r0, #0
 	pop {r3, pc}
@@ -180,8 +180,8 @@ AiPadUpdate03_Move: @ 0x0220A80C
 ov00_data_0220A8A0: @ 0x0220A8A0
 	.word 0x021BA724
 
-	arm_func_start ov00_func_0220A8A4
-ov00_func_0220A8A4: @ 0x0220A8A4
+	arm_func_start AiPad_PlaySameSquareMotion
+AiPad_PlaySameSquareMotion: @ 0x0220A8A4
 	ldr r0, ov00_data_0220A8F4
 	ldr r3, [r1, #0x60]
 	ldr r0, [r0, #0x38]
@@ -1638,7 +1638,7 @@ AiPadUpdate0B: @ 0x0220B998
 	beq .L_0220B9D0
 	b .L_0220BA04
 .L_0220B9BC:
-	bl ov00_func_0220BA10
+	bl AiPad_AnswerBuyShop
 	b .L_0220BA04
 .L_0220B9C4:
 	mov r1, #1
@@ -1666,8 +1666,8 @@ AiPadUpdate0B: @ 0x0220B998
 ov00_data_0220BA0C: @ 0x0220BA0C
 	.word 0x0222C5CC
 
-	arm_func_start ov00_func_0220BA10
-ov00_func_0220BA10: @ 0x0220BA10
+	arm_func_start AiPad_AnswerBuyShop
+AiPad_AnswerBuyShop: @ 0x0220BA10
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r6, r1
@@ -2170,7 +2170,7 @@ AiPadUpdate0E: @ 0x0220BF84
 .L_0220BFB4:
 	b .L_0220BFB8
 .L_0220BFB8:
-	bl ov00_func_0220C084
+	bl AiPad_AnswerInvest
 	b .L_0220BFFC
 .L_0220BFC0:
 	mov r0, r1
@@ -2246,8 +2246,8 @@ AiPadTakeOver0E: @ 0x0220C00C
 ov00_data_0220C080: @ 0x0220C080
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_0220C084
-ov00_func_0220C084: @ 0x0220C084
+	arm_func_start AiPad_AnswerInvest
+AiPad_AnswerInvest: @ 0x0220C084
 	push {r4, lr}
 	mov r4, r1
 	ldr r1, [r4, #0x3e4]
@@ -2338,7 +2338,7 @@ AiPadUpdate0F: @ 0x0220C0D8
 	bl AiPad_QueueA
 	b .L_0220C188
 .L_0220C170:
-	bl ov00_func_0220C240
+	bl AiPad_AnswerNotEnoughMoney
 	b .L_0220C188
 .L_0220C178:
 	mov r1, #1
@@ -2425,8 +2425,8 @@ AiPadTakeOver0F: @ 0x0220C1B0
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_0220C240
-ov00_func_0220C240: @ 0x0220C240
+	arm_func_start AiPad_AnswerNotEnoughMoney
+AiPad_AnswerNotEnoughMoney: @ 0x0220C240
 	push {r3, lr}
 	ldrsh r2, [r0, #0x84]
 	cmp r2, #0
@@ -2573,7 +2573,7 @@ AiPadUpdate10_ChanceCard: @ 0x0220C29C
 .L_0220C3F8:
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_0220C4F4
+	bl AiPad_ChanceExtraSteps
 	b .L_0220C4DC
 .L_0220C408:
 	mov r0, r4
@@ -2649,8 +2649,8 @@ ov00_data_0220C4EC: @ 0x0220C4EC
 ov00_data_0220C4F0: @ 0x0220C4F0
 	.word 0x021BA624
 
-	arm_func_start ov00_func_0220C4F4
-ov00_func_0220C4F4: @ 0x0220C4F4
+	arm_func_start AiPad_ChanceExtraSteps
+AiPad_ChanceExtraSteps: @ 0x0220C4F4
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x94]
@@ -2871,22 +2871,22 @@ AiPadUpdate11: @ 0x0220C754
 .L_0220C774:
 	b .L_0220C790
 .L_0220C778:
-	bl ov00_func_0220C79C
+	bl AiPad_CasinoSlot
 	b .L_0220C794
 .L_0220C780:
-	bl ov00_func_0220C7F4
+	bl AiPad_CasinoAmida
 	b .L_0220C794
 .L_0220C788:
-	bl ov00_func_0220C88C
+	bl AiPad_CasinoColosseum
 	b .L_0220C794
 .L_0220C790:
-	bl ov00_func_0220C920
+	bl AiPad_CasinoTarot
 .L_0220C794:
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_0220C79C
-ov00_func_0220C79C: @ 0x0220C79C
+	arm_func_start AiPad_CasinoSlot
+AiPad_CasinoSlot: @ 0x0220C79C
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0xc]
@@ -2912,8 +2912,8 @@ ov00_func_0220C79C: @ 0x0220C79C
 	bl AiPad_QueueA
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220C7F4
-ov00_func_0220C7F4: @ 0x0220C7F4
+	arm_func_start AiPad_CasinoAmida
+AiPad_CasinoAmida: @ 0x0220C7F4
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0xc]
@@ -2957,8 +2957,8 @@ ov00_func_0220C7F4: @ 0x0220C7F4
 	bl AiPad_QueueA
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220C88C
-ov00_func_0220C88C: @ 0x0220C88C
+	arm_func_start AiPad_CasinoColosseum
+AiPad_CasinoColosseum: @ 0x0220C88C
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, [r4, #0xc]
@@ -3000,8 +3000,8 @@ ov00_func_0220C88C: @ 0x0220C88C
 	bl AiPad_QueueA
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220C920
-ov00_func_0220C920: @ 0x0220C920
+	arm_func_start AiPad_CasinoTarot
+AiPad_CasinoTarot: @ 0x0220C920
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	mov r5, r0
@@ -3215,7 +3215,7 @@ AiPadUpdate13_DestSquare: @ 0x0220CB68
 	bl AiPad_QueueA
 	b .L_0220CC1C
 .L_0220CBCC:
-	bl ov00_func_0220CD78
+	bl AiPad_AnswerLotSquare
 	b .L_0220CC1C
 .L_0220CBD4:
 	ldr r2, [r1, #0x3e4]
@@ -3360,8 +3360,8 @@ ov00_data_0220CD70: @ 0x0220CD70
 PlayerCtlBase_NopVtF4: @ 0x0220CD74
 	bx lr
 
-	arm_func_start ov00_func_0220CD78
-ov00_func_0220CD78: @ 0x0220CD78
+	arm_func_start AiPad_AnswerLotSquare
+AiPad_AnswerLotSquare: @ 0x0220CD78
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	ldr r1, [r4, #0x60]

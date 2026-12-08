@@ -723,8 +723,8 @@ ov00_data_02223A00: @ 0x02223A00
 ov00_data_02223A04: @ 0x02223A04
 	.word 0x02225AF8
 
-	arm_func_start ov00_func_02223A08
-ov00_func_02223A08: @ 0x02223A08
+	arm_func_start BoardChat_StaticInit
+BoardChat_StaticInit: @ 0x02223A08
 	ldr r2, ov00_data_02223A20
 	ldr r0, ov00_data_02223A24
 	ldr r1, ov00_data_02223A28
@@ -1263,7 +1263,7 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word Invest_StaticInit
 	.word BuyUnowned_StaticInit
 	.word BuildPhase_StaticInit
-	.word ov00_func_02223A08
+	.word BoardChat_StaticInit
 	.word TakeoverMenu_StaticInit
 	.word Options_StaticInit
 	.word Mode14Obj_StaticInit

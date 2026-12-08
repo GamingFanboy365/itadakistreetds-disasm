@@ -3832,6 +3832,7 @@ ov00 0220A7DC AiPadTakeOver04                # take-over; returns 1
 ov00 0220A7E4 AiPadStart03                   # start
 ov00 0222192C AiPad_NopStart03               # bx lr; AiPadStart03 calls it for the current player
 ov00 0220A80C AiPadUpdate03_Move             # update; submode 2: AiPad_PressRouteStepDir; others queue A/B; set by MovePhase_Begin/021E2388/021E6218
+ov00 0220A8A4 AiPad_PlaySameSquareMotion    # (pad, ctl): when the current player (0x02228CD8 +0x38) stands on this player's square (+0x1BE), owner id < 4 and Chara motion +0x90 is 0: requested motion (player +0xC) 6, end mode (+0x10) 2
 ov00 0220A8F8 AiPadEnd03                     # end; returns 0
 ov00 0220A900 AiPadTakeOver03                # take-over
 ov00 0220A9A0 AiPadStart05                   # start
@@ -3867,6 +3868,7 @@ ov00 0220B904 AiPadEnd0A                     # end; returns 0
 ov00 0220B90C AiPadTakeOver0A                # take-over
 ov00 0220B990 AiPadStart0B                   # start; returns 0
 ov00 0220B998 AiPadUpdate0B                  # update; set by BuyShop_Begin
+ov00 0220BA10 AiPad_AnswerBuyShop            # AiPadUpdate0B (BuyShop_Begin): pad +0x88 == 0xF -> AiPad_QueueLeftA; else AiPad_QueueChoice(cmd +0x3E4 == 0)
 ov00 0220BAE0 AiPadEnd0B                     # end; returns 0
 ov00 0220BAE8 AiPadTakeOver0B                # take-over
 ov00 0220BB80 AiPadStart0C                   # start
@@ -3880,18 +3882,25 @@ ov00 0220BDFC AiPadEnd0D                     # end; returns 0
 ov00 0220BE04 AiPadTakeOver0D                # take-over
 ov00 0220BF7C AiPadStart0E                   # start; returns 0
 ov00 0220BF84 AiPadUpdate0E                  # update; set by Invest_Begin
+ov00 0220C084 AiPad_AnswerInvest             # AiPadUpdate0E (Invest_Begin): AiPad_QueueChoice(cmd +0x3E4 == 0); when yes, Ai_SetTargetSquare(cmd square +0x3C8)
 ov00 0220C004 AiPadEnd0E                     # end; returns 0
 ov00 0220C00C AiPadTakeOver0E                # take-over
 ov00 0220C0D0 AiPadStart0F                   # start; returns 0
 ov00 0220C0D8 AiPadUpdate0F                  # update; set by Player_NotEnoughMoney
+ov00 0220C240 AiPad_AnswerNotEnoughMoney     # AiPadUpdate0F / AiPadTakeOver0F (Player_NotEnoughMoney): step +0x84 0: +0x90 = (cmd +0x3E4 == 0); 1: AiPad_QueueChoice(+0x90)
 ov00 0220C190 AiPadEnd0F                     # end
 ov00 0220C1B0 AiPadTakeOver0F                # take-over
 ov00 0220C28C AiPadStart10                   # start
 ov00 0220C29C AiPadUpdate10_ChanceCard       # update; Ai_PollChanceCardThread, AiPad_QueueChoice; debug print of the card id; set by ChanceSub_Update/021CD1B8 (chance cards)
+ov00 0220C4F4 AiPad_ChanceExtraSteps         # AiPadUpdate10_ChanceCard for cards 0x32-0x34 (ChanceEvt_MoveExtraSteps): first ctl vt+0x20 with MovePhase (0x0222986C) +8 for 0x32, 1 for 0x33, 2 for 0x34, then vt+0x24
 ov00 0220C604 AiPadEnd10                     # end; returns 0
 ov00 0220C60C AiPadTakeOver10_ChanceCard     # take-over; Ai_PollChanceCardThread, AiPad_QueueChoice
 ov00 0220C70C AiPadStart11                   # start
-ov00 0220C754 AiPadUpdate11                  # update; runs ov00_func_0220C79C/C7F4/C88C/C920 in turn
+ov00 0220C754 AiPadUpdate11                  # update; runs AiPad_CasinoSlot/C7F4/C88C/C920 in turn
+ov00 0220C79C AiPad_CasinoSlot              # AiPadUpdate11 for board state +0x210 == 0 (overlay entry 0x1C = ov20, いただきスロット): pad +0xC 5 -> A (0xD frames when +0x14 is 1, else 8); 6 -> B then A
+ov00 0220C7F4 AiPad_CasinoAmida             # AiPadUpdate11 for +0x210 == 1 (entry 0x1D = ov21, あみだドカン): +0xC 0x19 -> key 0x10, up to 2 more by Ai_Random(3), then A; 5/6 as AiPad_CasinoSlot
+ov00 0220C88C AiPad_CasinoColosseum         # AiPadUpdate11 for +0x210 == 2 (entry 0x1E = ov23, モンスターコロシアム): +0xC 0x14 -> key 0x80, up to 3 more by Ai_Random(4), then A; 5/6 as AiPad_CasinoSlot
+ov00 0220C920 AiPad_CasinoTarot             # AiPadUpdate11 for +0x210 == 3 (entry 0x1F = ov22, 銀のタロット): picks a card by Ai_Random and the ov22 card positions (Tarot_GetCardPos 0x02253EBC), keys toward it, A
 ov00 0220CACC AiPadEnd11                     # end; returns 0
 ov00 0220CAD4 AiPadTakeOver11                # take-over; returns 1
 ov00 0220CADC AiPadStart12                   # start
@@ -3899,7 +3908,8 @@ ov00 0220CAF0 AiPadUpdate12                  # update; AiPad_QueueA, AiPad_OrHar
 ov00 0220CB38 AiPadEnd12                     # end; returns 0
 ov00 0220CB40 AiPadTakeOver12                # take-over
 ov00 0220CB60 AiPadStart13                   # start; returns 0
-ov00 0220CB68 AiPadUpdate13_DestSquare       # update; calls ov00_func_0220CD78 (vt+0xF4/F8/FC = dest-square thread, Ai_FreeDestSquareThread); set by Board_OfferBuyUnownedShop, Square_ShowLandingEvent
+ov00 0220CB68 AiPadUpdate13_DestSquare       # update; calls AiPad_AnswerLotSquare (vt+0xF4/F8/FC = dest-square thread, Ai_FreeDestSquareThread); set by Board_OfferBuyUnownedShop, Square_ShowLandingEvent
+ov00 0220CD78 AiPad_AnswerLotSquare          # AiPadUpdate13_DestSquare: lot kind (square +2) 3 (気球のりば): when +0x14 is 1, vt+0xF4 then vt+0xF8 (dest-square thread), Ai_FreeDestSquareThread, AiPad_QueueChoice, else AiPad_QueueLeftA; 6 (土地屋): vt+0xFC on +0x3BC, choice, +0x88 = 0xF on yes; else A
 ov00 0220CC28 AiPadEnd13                     # end; returns 0
 ov00 0220CC30 AiPadTakeOver13_DestSquare     # take-over; vt+0xF4/F8/FC (dest-square thread), Ai_FreeDestSquareThread
 ov00 0220CE8C AiPadStart14                   # start
@@ -7700,7 +7710,7 @@ arm9 02040AF0 ExtraCharaFx_Destruct  # vtable 0x020BB5D8 [0]
 arm9 02040B50 ExtraCharaFx_Delete  # vtable 0x020BB5D8 [1]
 arm9 02040BB8 ExtraCharaFx_Update  # vtable 0x020BB5D8 [2]
 arm9 02040BF4 ExtraCharaFx_Draw  # vtable 0x020BB5D8 [3]
-arm9 02040C54 BoardFx_LevelUp  # Snd_PlayStrm(ov00_func_021D7B9C = STRM 3/4 ME_DQ_LEVELUP/ME_MR_LEVELUP) at Player_GetSquare; caller Bank_LevelUpPrize
+arm9 02040C54 BoardFx_LevelUp  # Snd_PlayStrm(Chance_GetSeriesStrm = STRM 3/4 ME_DQ_LEVELUP/ME_MR_LEVELUP) at Player_GetSquare; caller Bank_LevelUpPrize
 arm9 02040C9C LevelUpFx_Init  # vtable 0x020BB5C0; eff model 0x18
 arm9 02040D7C LevelUpFx_Destruct  # vtable 0x020BB5C0 [0]
 arm9 02040DCC LevelUpFx_Delete  # vtable 0x020BB5C0 [1]
@@ -8338,6 +8348,7 @@ ov00 02223914 BankSell_StaticInit            # sinit[15]: literals 0x0222BA90, 0
 ov00 02223934 Invest_StaticInit              # sinit[16]: literals 0x0222BAD8, 0x02225A8C, 0x02225A98, 0x0222BC9C, 0x0222BCD8, 0x0222BCF4, 0x0222BD58
 ov00 022239D0 BuyUnowned_StaticInit          # sinit[17]: literals 0x0222BD84, 0x02225AE0
 ov00 022239E8 BuildPhase_StaticInit          # sinit[18]: literals 0x0222BDB4, 0x02225AF8
+ov00 02223A08 BoardChat_StaticInit           # sinit[20] (between BuildPhase_StaticInit and TakeoverMenu_StaticInit): 0x0222BE08 = 0x022244A0, +4 = 0x02225B10
 ov00 02223A2C TakeoverMenu_StaticInit        # sinit[20]: literals 0x0222BE24, 0x02225B74
 ov00 02223A4C Options_StaticInit             # sinit[21]: literals 0x0222BE54, 0x02225C10
 ov00 02223A78 Mode14Obj_StaticInit           # sinit[22]: literals Mode14Obj_Init, 0x0222BEE0
