@@ -8405,8 +8405,8 @@ Ai_MoveMenuCursor: @ 0x0222182C
 ov00_data_02221928: @ 0x02221928
 	.word 0x02228CF0
 
-	arm_func_start ov00_func_0222192C
-ov00_func_0222192C: @ 0x0222192C
+	arm_func_start AiPad_NopStart03
+AiPad_NopStart03: @ 0x0222192C
 	bx lr
 
 	arm_func_start AiPad_PressRouteStepDir
@@ -8504,7 +8504,7 @@ AiPad_PressRouteStepDir: @ 0x02221930
 	bl AiPad_OrKeys
 	b .L_02221A94
 .L_02221A64:
-	bl ov00_func_02221AC0
+	bl MovePhase_IsState1
 	cmp r0, #0
 	beq .L_02221A94
 	ldrsb r1, [r5, #0x14]
@@ -8535,8 +8535,8 @@ ov00_data_02221AB8: @ 0x02221AB8
 ov00_data_02221ABC: @ 0x02221ABC
 	.word 0x0000FFFF
 
-	arm_func_start ov00_func_02221AC0
-ov00_func_02221AC0: @ 0x02221AC0
+	arm_func_start MovePhase_IsState1
+MovePhase_IsState1: @ 0x02221AC0
 	ldr r0, ov00_data_02221AD8
 	ldr r0, [r0, #4]
 	cmp r0, #1

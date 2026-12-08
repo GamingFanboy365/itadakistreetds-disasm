@@ -7139,8 +7139,8 @@ ov00_data_021D7B94: @ 0x021D7B94
 ov00_data_021D7B98: @ 0x021D7B98
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021D7B9C
-ov00_func_021D7B9C: @ 0x021D7B9C
+	arm_func_start Chance_GetSeriesStrm
+Chance_GetSeriesStrm: @ 0x021D7B9C
 	ldr r1, ov00_data_021D7C38
 	mov r2, #1
 	ldr r1, [r1, #0x158]

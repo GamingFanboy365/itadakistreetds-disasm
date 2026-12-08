@@ -3783,8 +3783,8 @@ ov00_data_021FD264: @ 0x021FD264
 ov00_data_021FD268: @ 0x021FD268
 	.word 0x0219F900
 
-	arm_func_start ov00_func_021FD26C
-ov00_func_021FD26C: @ 0x021FD26C
+	arm_func_start ReliefFx_SetState3
+ReliefFx_SetState3: @ 0x021FD26C
 	ldr r0, ov00_data_021FD284
 	ldr r1, [r0, #0x64]
 	cmp r1, #0

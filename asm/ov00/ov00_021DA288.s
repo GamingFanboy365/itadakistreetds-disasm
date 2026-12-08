@@ -7172,7 +7172,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	ldr r0, ov00_data_021DF898
 	mov r1, #0
 	bl Smap_SetHighlightPlayer
-	bl ov00_func_021FD26C
+	bl ReliefFx_SetState3
 	b .L_021DF83C
 .L_021DF7E4:
 	ldr r0, [r4, #0x20]
@@ -7188,7 +7188,7 @@ Turn_ShowStartMessage: @ 0x021DEDA8
 	bne .L_021DF818
 	mov r1, #0
 	bl Player_SetComputerControlled
-	bl ov00_func_021FD26C
+	bl ReliefFx_SetState3
 .L_021DF818:
 	ldr r0, ov00_data_021DF898
 	mov r1, #0

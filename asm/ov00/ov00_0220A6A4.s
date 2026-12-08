@@ -125,7 +125,7 @@ AiPadStart03: @ 0x0220A7E4
 	cmp r0, #0
 	beq .L_0220A804
 	mov r0, r4
-	bl ov00_func_0222192C
+	bl AiPad_NopStart03
 .L_0220A804:
 	mov r0, #0
 	pop {r4, pc}
@@ -5219,7 +5219,7 @@ AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	ldr r1, [sl, #0x60]
 	ldr r0, [r1, #0x160]
 	ldr r4, [r1, #0x19c]
-	bl ov00_func_022125DC
+	bl AITalk_AvgOtherShopFee
 	cmp r0, r4
 	ble .L_0220E654
 	mov r0, sl
@@ -5658,7 +5658,7 @@ AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	ldr r1, [r5, #0x19c]
 	cmp r1, r8
 	blt .L_0220ECD0
-	bl ov00_func_0221268C
+	bl AITalk_GetTalkCharaId
 	mov r1, r0
 	mov r0, sl
 	ldr fp, [r0]
@@ -5742,7 +5742,7 @@ AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	ldr r0, ov00_data_0220EE54
 	bl Game_GetPlayer
 	mov r5, r0
-	bl ov00_func_0221268C
+	bl AITalk_GetTalkCharaId
 	add r2, r0, #0x95
 	mov r0, sl
 	ldr r4, [r0]
@@ -6245,7 +6245,7 @@ AITalk_PickVsTurnMsg: @ 0x0220EEE8
 	ldr r1, [sb, #0x60]
 	ldr r0, [r1, #0x160]
 	ldr r4, [r1, #0x19c]
-	bl ov00_func_022125DC
+	bl AITalk_AvgOtherShopFee
 	cmp r0, r4
 	ble .L_0220F518
 	mov r0, #4
@@ -6508,7 +6508,7 @@ AITalk_PickEndMsg: @ 0x0220F6D0
 	cmp r7, r3
 	bge .L_0220F8B0
 	mov r0, r5
-	bl ov00_func_0221268C
+	bl AITalk_GetTalkCharaId
 	add r2, r0, #0xba
 	mov r0, sb
 	ldr r7, [r0]
@@ -6559,7 +6559,7 @@ AITalk_PickEndMsg: @ 0x0220F6D0
 	cmp r7, r3
 	blt .L_0220F974
 	mov r0, r5
-	bl ov00_func_0221268C
+	bl AITalk_GetTalkCharaId
 	add r2, r0, #0xd4
 	mov r0, sb
 	ldr r7, [r0]
@@ -6596,7 +6596,7 @@ AITalk_PickEndMsg: @ 0x0220F6D0
 	cmp r1, r3
 	blt .L_0220FA00
 	mov r0, r5
-	bl ov00_func_0221268C
+	bl AITalk_GetTalkCharaId
 	add r2, r0, #0xee
 	mov r0, sb
 	ldr r7, [r0]
@@ -10094,8 +10094,8 @@ AITalk_CountUnownedShops: @ 0x02212574
 ov00_data_022125D8: @ 0x022125D8
 	.word 0x021BA624
 
-	arm_func_start ov00_func_022125DC
-ov00_func_022125DC: @ 0x022125DC
+	arm_func_start AITalk_AvgOtherShopFee
+AITalk_AvgOtherShopFee: @ 0x022125DC
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov00_data_02212680
 	mov ip, #0
@@ -10150,8 +10150,8 @@ ov00_data_02212684: @ 0x02212684
 ov00_data_02212688: @ 0x02212688
 	.word 0x040002A0
 
-	arm_func_start ov00_func_0221268C
-ov00_func_0221268C: @ 0x0221268C
+	arm_func_start AITalk_GetTalkCharaId
+AITalk_GetTalkCharaId: @ 0x0221268C
 	ldr r2, [r0, #8]
 	sub r1, r2, #0x19
 	cmp r1, #3

@@ -4463,7 +4463,7 @@ Chance_PromptPickCard: @ 0x021CD710
 	mov r1, #8
 	bl Snd_FadeSubBgmVolume
 	ldr r0, [r5, #0x28]
-	bl ov00_func_021D7B9C
+	bl Chance_GetSeriesStrm
 	bl Snd_PlayStrm
 	b .L_021CD8D8
 .L_021CD84C:

@@ -3807,6 +3807,7 @@ ov00 0220D3F0 AiPad_QueueLeftOrRightA        # (pad, n): 1 -> AiPad_QueueLeftA, 
 ov00 0220BF6C AiPad_ResetSubState            # pad +0x8C = +0x90 = 0; Auction_PutShopUp calls it on every player's ctl +0x524
 ov00 0220D444 Board_Return4                  # returns 4; callers ChanceSub_Start, EtcKabukaPanel_Update, ShopGradeSeq_Update (x2 into a timer), AiPad_QueueLeftOrRightA
 ov00 02221930 AiPad_PressRouteStepDir        # Square_GetDirBetween to the next route square -> Pad_DirToKeys -> AiPad_OrKeys; recursive; caller AiPadUpdate03_Move
+ov00 02221AC0 MovePhase_IsState1              # MovePhase (0x0222986C) state +4 == 1 (MovePhase_SetState stores it); caller AiPad_PressRouteStepDir
 # --- AITalk per-player message-slot state (PlayerCtl vtable 0x02227B28 slots; bitmap +0xBEC, picked slot +0xD04, player flags +0xD64)
 ov00 0220D44C AITalk_ClearState              # MIi_CpuClear32 of 0x7C bytes at r0; only caller PlayerCtlBase_Construct passes ctl+0xD00
 ov00 0220D474 AITalk_MarkSlotUsed            # vt+0x40; divides slot by 32 via divider 0x04000280 and ORs the bit into word array +0xBEC
@@ -3829,6 +3830,7 @@ ov00 0220A750 AiPadUpdate04_Dice             # update; submode 0x15: vt+0x20 (Ai
 ov00 0220A7D4 AiPadEnd04                     # end; returns 0
 ov00 0220A7DC AiPadTakeOver04                # take-over; returns 1
 ov00 0220A7E4 AiPadStart03                   # start
+ov00 0222192C AiPad_NopStart03               # bx lr; AiPadStart03 calls it for the current player
 ov00 0220A80C AiPadUpdate03_Move             # update; submode 2: AiPad_PressRouteStepDir; others queue A/B; set by MovePhase_Begin/021E2388/021E6218
 ov00 0220A8F8 AiPadEnd03                     # end; returns 0
 ov00 0220A900 AiPadTakeOver03                # take-over
@@ -4444,6 +4446,7 @@ ov00 021FCB60 BuildPhase_HandleShopTypeCmd   # 0x0222C5CC panel cmd helpers, Boa
 ov00 021FCCCC BuildPhase_ApplyBuild          # Player_AddCash, Player_SubCash, Square_BuildOnLot, MisePanel_SetSquare; caller BuildPhase_Update
 # --- relief model effect (vtable 0x02225B44, /sys/relief_%d%c.nsbmd)
 ov00 021FD208 ReliefFx_Create                # Mem_AllocRounded, ReliefFx_Init, TaskList_Add adds the task; callers Turn_ShowStartMessage, TakeoverMenu_Update
+ov00 021FD26C ReliefFx_SetState3             # game (0x02228CD8) +0x64 ReliefFx (set by ReliefFx_Create): +0x10 = 3 when present; caller Turn_ShowStartMessage
 ov00 021FD288 ReliefFx_FormatPath            # sprintf of the relief_%d%c.nsbmd path; callers ReliefFx_Init, ReliefFx_Reload
 ov00 021FD2AC ReliefFx_Init                  # vtable 0x02225B44; ReliefFx_FormatPath, ModelVram_LoadModelFile, ModelAnim_LoadFile
 ov00 021FD430 ReliefFx_Destruct              # vtable 0x02225B44 [0]
@@ -8009,6 +8012,7 @@ ov00 021D6FE8 Game_SetCharaDrawModes         # (mode): Chara draw mode (player +
 ov00 021D7038 Game_SetOtherCharasScale       # (player, scale): player +0xC8 (Chara +0xC4 scale target) of every other on-board player / extra character; callers NotEnoughMoney_Begin, Turn_ShowStartMessage
 ov00 021D708C Game_PlaceCharasOnSquares      # Player_PlaceOnSquare(p, 0) for every on-board player and extra character; caller NotEnoughMoney_Begin
 ov00 021D7AE8 Game_MarkRichestAsWinners      # +0x1CC |= 2 for the on-board players whose total assets +0x19C equal the maximum (Result_GetPlayerRank: bit 1 -> rank 1); caller Board_UpdateState
+ov00 021D7B9C Chance_GetSeriesStrm           # (player): stream id 3 for chara ids 0-10 and 0x16/0x17, 4 for 11-21 and 0x18; other ids 4 on boards (board data +0x158) 0-6 and 14, else 3; caller Chance_PromptPickCard (Snd_PlayStrm)
 ov00 021D70E8 Board_TickAutoAdvance          # (player): 0 for computer players (+0x184); else the s16 at 0x02228F54 (set to 0x78/0xF0 by Square_ShowLandingEvent, BuyShop_UpdateBuyFx ...) -= 2, returns 1 once <= 0; callers then act as if A (cmd 0x17) was pressed
 # --- shop grade change sequence (0x02228F58: +0 player, +4 square, +8 state, +0xA timer, +0xC old / +0xE new grade)
 ov00 021D7438 ShopGradeSeq_Begin             # (player): clears 0x02228F58..+0xF, +0 = player; callers ChanceSub_Start, Player_NotEnoughMoney, Turn_ShowStartMessage
@@ -9566,6 +9570,8 @@ ov00 02210758 PlayerCtl_SaveSquareForTalk    # vtable 0x02227B28 +0xA0 (base Nop
 ov00 0220DFC8 AITalk_PickRouteAheadMsg   # vtable 0x02227B28 +0x88 (base RetM1); debug "銀行まで[%d]歩で着きます", "この先にスイッチマス有ります。[%d]歩先です", "この先に高い店があります[%d]番の店です"; sets +0xD08/+0xD78; AITalk_BuildConversation kind 0 (chara id < 0x19, owner < 4)
 ov00 0220F6D0 AITalk_PickEndMsg   # vtable 0x02227B28 +0x90 (base RetM1); debug "AREA MAX MESSAGE %d", "END MSG:ply:%d,5baigai_plc:%d"; AITalk_BuildConversation kind 1 (chara id < 0x19, owner < 4)
 ov00 02210774 AITalk_PickVsEndMsg   # vtable 0x02227B28 +0x94 (base RetM1); debug "Check VS End Message", "END vs MSG:ply:%d,5baigai_plc:%d"; AITalk_BuildConversation kind 1 for chara id >= 0x19
+ov00 022125DC AITalk_AvgOtherShopFee         # (owner): mean fee (+0x18) over the type 0xB/0xC squares of map 0x021BA77C (+0x4C count, +0x50 squares) owned (+0x1D) by someone other than owner; 0 when none; callers AITalk_PickRouteAheadMsg, AITalk_PickVsTurnMsg
+ov00 0221268C AITalk_GetTalkCharaId          # (player): chara id +8, but 0x19-0x1C give 0x16 when the avatar (+0x148) word +0 is 0, else 0x17; callers AITalk_PickEndMsg, AITalk_PickRouteAheadMsg
 ov00 02211D00 AITalk_PickExtraCharaMsg   # vtable 0x02227B28 +0xB0 (base RetM1); (ctl, kind 0-4, flag): extra character 0x021BB40C + (owner - 4) * 0x2D8 -> +0xD08, +0xD78 = own player; kind 2 -> vt+0xB4; used by AITalk_BuildConversation for owner >= 4 and kinds 4-7
 ov00 02211AEC AITalk_PickTradeReplyMsg       # vtable 0x02227B28 +0xA8 (base RetM1): AITalk_BuildConversation kind 2 (Board_ReadStateKeys after cmd 0x17): speaker player [current ctl +0x650], by the reply s16 +0x64C and n: vt+0x60 with message 0x91/0x93/0x92, 0x75/0x76/0x77 or 0xAD/0xAE
 ov00 02211CC0 AITalk_PickRemovalMsg          # vtable 0x02227B28 +0xAC (base RetM1): AITalk_BuildConversation kind 3 (caller NotEnoughMoney_ReadRemovalKeys): +0xD78 = player, vt+0x60(chara id, 0x14D, 1), vt+0x58
