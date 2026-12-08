@@ -1984,7 +1984,7 @@ AiPadUpdate0D: @ 0x0220BCB4
 	b .L_0220BDF0
 .L_0220BDC8:
 	mov r0, sb
-	bl ov00_func_0220BEA4
+	bl AiPad_AuctionStep
 	b .L_0220BDF0
 .L_0220BDD4:
 	mov r0, r1
@@ -2067,8 +2067,8 @@ ov00_data_0220BE9C: @ 0x0220BE9C
 ov00_data_0220BEA0: @ 0x0220BEA0
 	.word 0x0222A434
 
-	arm_func_start ov00_func_0220BEA4
-ov00_func_0220BEA4: @ 0x0220BEA4
+	arm_func_start AiPad_AuctionStep
+AiPad_AuctionStep: @ 0x0220BEA4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x90]
@@ -2128,7 +2128,7 @@ ov00_func_0220BEA4: @ 0x0220BEA4
 	add r2, r1, #0x4c
 	mov r0, r1
 	add r1, r2, #0x400
-	bl ov00_func_02221F84
+	bl AiPad_AuctionRaiseBid
 	pop {r4, pc}
 	.global ov00_data_0220BF68
 ov00_data_0220BF68: @ 0x0220BF68
@@ -3156,7 +3156,7 @@ AiPadUpdate12: @ 0x0220CAF0
 	b .L_0220CB30
 .L_0220CB28:
 	mov r0, r1
-	bl ov00_func_0222232C
+	bl AiPad_PickFarthestMissingMark
 .L_0220CB30:
 	mov r0, #0
 	pop {r3, pc}
@@ -4500,8 +4500,8 @@ PlayerCtlBase_Ret0Vt60: @ 0x0220DBF8
 	mov r0, #0
 	bx lr
 
-	arm_func_start ov00_func_0220DC00
-ov00_func_0220DC00: @ 0x0220DC00
+	arm_func_start AITalk_PickVsTableMsg
+AITalk_PickVsTableMsg: @ 0x0220DC00
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x58
 	ldr r4, [sp, #0x80]
@@ -5809,8 +5809,8 @@ ov00_data_0220EE78: @ 0x0220EE78
 ov00_data_0220EE7C: @ 0x0220EE7C
 	.word 0x040002A0
 
-	arm_func_start ov00_func_0220EE80
-ov00_func_0220EE80: @ 0x0220EE80
+	arm_func_start PlayerCtl_TurnStartTalkReset
+PlayerCtl_TurnStartTalkReset: @ 0x0220EE80
 	push {r4, r5, r6, lr}
 	mov r6, #0
 	str r6, [r0, #0x10]
@@ -5843,8 +5843,8 @@ ov00_data_0220EEE0: @ 0x0220EEE0
 ov00_data_0220EEE4: @ 0x0220EEE4
 	.word 0x0222E134
 
-	arm_func_start ov00_func_0220EEE8
-ov00_func_0220EEE8: @ 0x0220EEE8
+	arm_func_start AITalk_PickVsTurnMsg
+AITalk_PickVsTurnMsg: @ 0x0220EEE8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x44
 	mov sb, r0
@@ -6317,8 +6317,8 @@ ov00_data_0220F594: @ 0x0220F594
 ov00_data_0220F598: @ 0x0220F598
 	.word 0x0000015A
 
-	arm_func_start ov00_func_0220F59C
-ov00_func_0220F59C: @ 0x0220F59C
+	arm_func_start PlayerCtl_TurnStartUpdate
+PlayerCtl_TurnStartUpdate: @ 0x0220F59C
 	push {r4, r5, r6, lr}
 	ldr r1, ov00_data_0220F6C4
 	mov r5, r0
@@ -7713,8 +7713,8 @@ ov00_data_02210750: @ 0x02210750
 ov00_data_02210754: @ 0x02210754
 	.word 0x00000149
 
-	arm_func_start ov00_func_02210758
-ov00_func_02210758: @ 0x02210758
+	arm_func_start PlayerCtl_SaveSquareForTalk
+PlayerCtl_SaveSquareForTalk: @ 0x02210758
 	ldr r1, [r0, #0x60]
 	mov r2, #0
 	add r1, r1, #0x100
@@ -9195,8 +9195,8 @@ ov00_data_02211AE4: @ 0x02211AE4
 PlayerCtl_NopVtA4: @ 0x02211AE8
 	bx lr
 
-	arm_func_start ov00_func_02211AEC
-ov00_func_02211AEC: @ 0x02211AEC
+	arm_func_start AITalk_PickTradeReplyMsg
+AITalk_PickTradeReplyMsg: @ 0x02211AEC
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r2, [r6, #0x60]
@@ -9326,8 +9326,8 @@ ov00_func_02211AEC: @ 0x02211AEC
 ov00_data_02211CBC: @ 0x02211CBC
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_02211CC0
-ov00_func_02211CC0: @ 0x02211CC0
+	arm_func_start AITalk_PickRemovalMsg
+AITalk_PickRemovalMsg: @ 0x02211CC0
 	push {r4, lr}
 	mov r4, r0
 	ldr ip, [r4, #0x60]

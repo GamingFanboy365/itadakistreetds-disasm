@@ -3254,8 +3254,8 @@ Ai_GetRouteSquare: @ 0x02215210
 AiRoute_EmptyAfterScore: @ 0x02215220
 	bx lr
 
-	arm_func_start ov00_func_02215224
-ov00_func_02215224: @ 0x02215224
+	arm_func_start Ai_PredictGoesToBank
+Ai_PredictGoesToBank: @ 0x02215224
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x4c
 	str r0, [sp, #0x14]
@@ -7699,8 +7699,8 @@ Ai_CountOwnShopSquares: @ 0x02218C80
 ov00_data_02218CFC: @ 0x02218CFC
 	.word 0x021BA624
 
-	arm_func_start ov00_func_02218D00
-ov00_func_02218D00: @ 0x02218D00
+	arm_func_start Ai_CalcStockSellCountWithParams
+Ai_CalcStockSellCountWithParams: @ 0x02218D00
 	push {r4, r5, r6, r7, r8, lr}
 	ldr r5, ov00_data_02218DE8
 	mov r4, #0xa8
@@ -8724,15 +8724,15 @@ Ai_PlanStockSell: @ 0x02219A94
 	mov r1, r0
 	mov r0, r5
 	str r1, [r4, #8]
-	bl ov00_func_02219ADC
+	bl Ai_CalcStockSellCount
 	str r0, [r4, #0x1c]
 	pop {r3, r4, r5, pc}
 	.global ov00_data_02219AD8
 ov00_data_02219AD8: @ 0x02219AD8
 	.word 0x0222E120
 
-	arm_func_start ov00_func_02219ADC
-ov00_func_02219ADC: @ 0x02219ADC
+	arm_func_start Ai_CalcStockSellCount
+Ai_CalcStockSellCount: @ 0x02219ADC
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	mov r2, #0xa8
@@ -8765,7 +8765,7 @@ ov00_func_02219ADC: @ 0x02219ADC
 	str r2, [sp, #4]
 	ldrsh r2, [r3, #0x3c]
 	ldrsh r3, [r3, #0x3e]
-	bl ov00_func_02218D00
+	bl Ai_CalcStockSellCountWithParams
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 .L_02219B64:
@@ -8776,15 +8776,15 @@ ov00_func_02219ADC: @ 0x02219ADC
 	str r2, [sp, #4]
 	ldrsh r2, [r3, #0x44]
 	ldrsh r3, [r3, #0x46]
-	bl ov00_func_02218D00
+	bl Ai_CalcStockSellCountWithParams
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 	.global ov00_data_02219B8C
 ov00_data_02219B8C: @ 0x02219B8C
 	.word 0x0222E120
 
-	arm_func_start ov00_func_02219B90
-ov00_func_02219B90: @ 0x02219B90
+	arm_func_start Ai_DecideRaiseMoney
+Ai_DecideRaiseMoney: @ 0x02219B90
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r2, #2

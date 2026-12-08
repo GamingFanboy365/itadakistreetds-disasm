@@ -2558,7 +2558,7 @@ Ai_PlanStockSwap: @ 0x0221C934
 	movlt r0, #0
 	poplt {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, [sp, #0xc]
-	bl ov00_func_02215224
+	bl Ai_PredictGoesToBank
 	cmp r0, #0
 	addeq sp, sp, #0x9c
 	moveq r0, #0
@@ -3105,8 +3105,8 @@ ov00_data_0221D0F8: @ 0x0221D0F8
 ov00_data_0221D0FC: @ 0x0221D0FC
 	.word 0x022279A0
 
-	arm_func_start ov00_func_0221D100
-ov00_func_0221D100: @ 0x0221D100
+	arm_func_start Ai_RespondNotEnoughMoney
+Ai_RespondNotEnoughMoney: @ 0x0221D100
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	ldr r2, [r6, #0x60]
@@ -3115,7 +3115,7 @@ ov00_func_0221D100: @ 0x0221D100
 	cmp r2, #0
 	moveq r0, #0
 	popeq {r3, r4, r5, r6, r7, pc}
-	bl ov00_func_02219B90
+	bl Ai_DecideRaiseMoney
 	movs r4, r0
 	bne .L_0221D17C
 	ldr r0, [r5, #0x1c]
@@ -8915,8 +8915,8 @@ Ai_TickAuctionWait: @ 0x02221F68
 	movle r0, #0
 	bx lr
 
-	arm_func_start ov00_func_02221F84
-ov00_func_02221F84: @ 0x02221F84
+	arm_func_start AiPad_AuctionRaiseBid
+AiPad_AuctionRaiseBid: @ 0x02221F84
 	push {r3, r4, r5, lr}
 	ldr r2, ov00_data_0222201C
 	mov r5, r0
@@ -9199,8 +9199,8 @@ ov00_data_02222324: @ 0x02222324
 ov00_data_02222328: @ 0x02222328
 	.word 0x040002A0
 
-	arm_func_start ov00_func_0222232C
-ov00_func_0222232C: @ 0x0222232C
+	arm_func_start AiPad_PickFarthestMissingMark
+AiPad_PickFarthestMissingMark: @ 0x0222232C
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x1c
 	mov sl, r0
