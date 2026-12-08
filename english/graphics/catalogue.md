@@ -144,7 +144,16 @@ panel titles, はい · いいえ · 終了する · メニューに戻る and t
 the icons' names and the submenu rows) buttons (`sys/obj/trans_menu_2`), key hints (`trans_short_cut`), page arrows
 (`trans_info_memu`), help bubbles (`trans_help`), 終了! (`v64_20x24`), 破産 (`trans_winner`), the
 buyout notice (`v64_icon`), 休 on the mini-map (`v64_smap`) and the slot reels' stock mark
-(`casino/casino1/v64_casi1_obj_0`, as on the pay table), by `english/tools/labels.py` from
+(`casino/casino1/v64_casi1_obj_0`, as on the pay table); and, in `Other_scene`, item
+exchange (`avatar_select/avaex_obj_00`), the trade lobby (`avatar_trade/v64_atrade_obj`), the
+friends' cards (`card_browse/v64_card_main_obj`), the collection (`colle_other/colle_other_obj`,
+`collection/colle_obj_04_00`), download play (`download/v64_download_obj_u`), the opponent and
+board choice (`free_char_select/v128_fr_obj_u`, `v64_fr_obj_u`, `v128_fr_menu_u`,
+`v64_fr_menu_u`), the rule screen's buttons and target prompt (`free_rule/v64_rule_main_obj_1`,
+`_3`), the turn-order slot's signs (`free_slot/v64_jun_sub_obj`), the results' buttons and
+standings (`result_prize/v128_result_info_memu`, `v128_result_sub_obj`), the save screen's
+roster (`save_data/v64_saved_obj`), the record pages' buttons (`score/v128_score_info_memu`)
+and first-time setup (`shoki_settei/v64_shoki_obj`), by `english/tools/labels.py` from
 `labels.cfg`.
 
 Redrawn so far (BG tile sets): every word of `sys/bg/sys_m_bg.icg` (the

@@ -1381,6 +1381,51 @@ How the work is done, in general:
   as on the title screen: the same font and lines, 3 pixels left and 24
   rows up, on a black ground (colour 3) where the title's is colour 0.
 
+## The other screens' sprite words (Other_scene, labels.cfg)
+
+* Written into the cells' own pixels (`=[x,y,w,h]`) in each cell's own
+  palette indices, read from the pixels of the kana they replace (letter,
+  shading, outline, ground). Boxes count from the cell image's top-left,
+  which is the leftmost piece's edge, not the cell's origin.
+* New in `labels.py` for these:
+  * `unit N` on the sprite line, for the files with no vNN_ in the name
+    (`avaex_obj_00`, `colle_other_obj`, `colle_obj_04_00`: 128 bytes, as the
+    manifest gives).
+  * `solid=1`: transparent holes in the box are filled with the ground too.
+    Buttons whose kana are drawn as outlines over holes (the results'
+    もどる / つぎへ) need it, or the letters fall through to the frame piece
+    under them.
+  * `words=0,1,..`: only those pieces are written. The title banners of the
+    opponent choice lay the words (pieces 0–2) over a banner piece both
+    titles share; the results' buttons lay theirs over a frame piece every
+    button shares. A letter that would land in another piece is an error.
+  * `glow=<digits>`: the ground by distance from the new letters. The
+    results' table headings (順位 名前 総資産) are white on a plate with a
+    glow round the letters (7, 9, a, b, then c).
+  * Moved pieces are placed largest first, so a big piece finds a whole run
+    of free tiles before the small ones split them.
+* Cells that share pieces at different offsets (a bobbing copy, a pressed
+  button drawn 4 pixels left) are fine when the edit is the same in each;
+  cells that stack the pieces differently are left to show the edited one.
+* Item exchange: 装備中 Worn; Select item, Trade this; Yes, No. Trade lobby:
+  Trading, End Trading, Joined, Play a Game, Item Trade, Waiting. Friends'
+  cards: Friends' Cards, Enter Friend Code, Your Card, Add by Friend Code,
+  Edit Name, Edit Code, Discard Card (Throw Away Card does not fit), Quit,
+  Edit Comment, Back, OK, Cancel, Yes, No. Collection: Characters, Venture
+  Cards, Prev, Next; Zoom, In, Out, Turn, Off (Remove does
+  not fit), Wear, Touch, Yes, No.
+* Opponent choice: Choose Opponents, Choose Board, Rank; the winged あと N 人
+  banner reads Pick N (あと becomes Pick, 人 is cleared; the number is its
+  own piece and stays). Pick Again (選びなおす; Choose Again does not fit).
+  Download play: Play, Quit Link.
+* Rules: Start Game, Change Rules, Set the target amount. Save: Player
+  Roster (プレイヤーめいぼ), Remove (めいぼから消す). Results and records:
+  Back, Next, Prev. Setup: Gender, Face, Item, Confirm, Like this?.
+* Standings: 1位〜4位 keep their big numerals and 位 becomes st / nd / rd /
+  th (the 4 is wider, so its suffix sits further right). Headings Rank,
+  Name, Net Worth. Turn-order slot: Roll (数字; Number does not fit), Order,
+  High, Low, and 1番 / 4番 as 1st / 4th.
+
 ## Prompts that open beside the key hints
 
 * Most board prompts open centred and are sized to the text. Four use

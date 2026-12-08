@@ -84,7 +84,7 @@ def load_font(path):
 # letters, shadow and an outline around both), and the palette indices of
 # letter, shadow, outline and the background the box is cleared to (bg=0:
 # transparent).
-INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': ''}
+INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': '', 'solid': 0, 'words': '', 'glow': ''}
 FONTS = {}
 
 def glyph_piece(gl, style='label'):
@@ -335,6 +335,16 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
     # transparent (the inside of a bubble whose pieces lie under the words')
     bgc = ink.get('fill') or ink['bg']
     colours = {'letter': ink['letter'], 'shadow': ink['shadow'], 'outline': ink['outline'] or bgc, 'bg': bgc}
+    glow = {}
+    if ink.get('glow'):
+        # glow=<hex digits>: the ground by distance from the words, the first
+        # digit a pixel off a letter or its outline, the last for the rest
+        gl = [int(ch, 16) for ch in ink['glow']]
+        ink_px = [q for q, w in px.items() if w != 'bg']
+        for yy in range(by, by + bh):
+            for xx in range(bx, bx + bw):
+                d = min((max(abs(xx - ox - qx), abs(yy - oy - qy)) for qx, qy in ink_px), default=99)
+                glow[(xx, yy)] = gl[min(d, len(gl)) - 1]
     used = set()
     for yy in range(by, by + bh):
         for xx in range(bx, bx + bw):
@@ -344,8 +354,13 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
                     b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1])
                     r = raw[k]
                     v = r[b] >> 4 if hi else r[b] & 15
-                    if ink['bg'] and not v: continue
-                    n = colours[px.get((xx - ox, yy - oy), 'bg')]
+                    what = px.get((xx - ox, yy - oy), 'bg')
+                    if ink.get('words') and k not in ink['words']:
+                        # words=: only those pieces are written; the others stay as they are
+                        if what == 'letter': sys.exit('%r: a letter at %d,%d is in none of the word pieces' % (text, xx, yy))
+                        break
+                    if ink['bg'] and not v and not ink.get('solid'): continue   # solid: holes in the box too
+                    n = glow[(xx, yy)] if what == 'bg' and glow else colours[what]
                     r[b] = (r[b] & 0x0F) | n << 4 if hi else (r[b] & 0xF0) | n
                     used.add(k)
                     if ink.get('clear'):         # pieces under it would show through where it is clear
@@ -374,6 +389,8 @@ def bbox(cell):
 
 # ---------------------------------------------------------------- config
 
+UNITS = {}                                       # sprite -> tile unit, from "unit N"
+
 def load_cfg(path):
     sprites, pals, cur = {}, {}, None
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
@@ -383,6 +400,7 @@ def load_cfg(path):
             p = s.split()
             cur = sprites.setdefault(p[1], {}); style = 'label'; ink = dict(INK)
             if len(p) > 3 and p[2] == 'palette': pals[p[1]] = p[3]
+            if 'unit' in p: UNITS[p[1]] = int(p[p.index('unit') + 1])   # a name without vNN_
             continue
         if cur is None: sys.exit('%s:%d: a cell before any "sprite" line' % (path, n))
         if s.startswith('ink '):
@@ -390,7 +408,7 @@ def load_cfg(path):
             for kv in s.split()[1:]:
                 k, v = kv.split('=')
                 if k not in ink: sys.exit('%s:%d: no ink setting %r' % (path, n, k))
-                ink[k] = v if k == 'wipe' else int(v, 0)
+                ink[k] = v if k in ('wipe', 'glow') else {int(x) for x in v.split(',')} if k == 'words' else int(v, 0)
             continue
         if s.startswith('style '):
             style = s.split()[1]
@@ -440,8 +458,8 @@ def rebuild(knce, knch, edits, font, name):
     else:
         start, n = knch_split(c)
         m = re.match(r'v(\d+)_', os.path.basename(name))
-        if not m: sys.exit('%s: no vNN_ in the name to give the tile unit' % name)
-        unit = int(m.group(1))                   # bytes per OAM tile number (see tools/assets.py)
+        if not m and name not in UNITS: sys.exit('%s: no vNN_ in the name to give the tile unit (or unit N)' % name)
+        unit = UNITS[name] if name in UNITS else int(m.group(1))   # bytes per OAM tile number (see tools/assets.py)
     users = {}
     for i, cell in enumerate(cells):
         for e in cell:
@@ -501,7 +519,7 @@ def rebuild(knce, knch, edits, font, name):
             return u
         sys.exit('%s: no room for a %d-unit piece' % (name, nunits))
     placed = {}
-    for i, k, data in moved:
+    for i, k, data in sorted(moved, key=lambda m: -len(m[2])):   # largest first: runs stay whole
         if data not in placed:
             placed[data] = alloc(max(1, (len(data) + unit - 1) // unit))
         u = placed[data]
@@ -633,7 +651,7 @@ def preview(a, font, cfg, pals):
             tiles = knch[knch_split(knch)[0]:]
         for i in (range(len(cells)) if a.only else sorted(edits)):
             m = re.match(r'v(\d+)_', os.path.basename(spr))
-            unit = int(m.group(1)) if m and knch is not None else 32
+            unit = (UNITS.get(spr) or int(m.group(1))) if (m or spr in UNITS) and knch is not None else 32
             im, (x0, y0) = assets.draw_cell(cells[i], tiles, unit, pal)
             if im and a.scale > 1: im = im.resize((im.width * a.scale, im.height * a.scale), Image.NEAREST)
             shots.append(('%s %d' % (os.path.basename(spr), i), im, x0, y0))
