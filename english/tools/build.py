@@ -6,16 +6,21 @@ usage: build.py [--extract build/extract] [--base build/itadaki.nds] [--out buil
 Steps:
   1. every english/text/<path>.txt (a msgtool.py script, <path> as under the
      ROM's files/ directory, e.g. english/text/msg/GameSysMsg.txt) is built
-     against the original <path>.itms into <out>/files/<path>.itms;
+     against the original <path>.itms into <out>/files/<path>.itms, with the
+     ASCII spellings of english/font/charmap_en.txt (space, ! ? , . and so on)
+     added to the character map;
   2. every edited PNG under english/graphics/ (exported with tools/gfxedit.py,
      its .png.json sidecar next to it) is imported into the file it came
      from: export-sheet PNGs first (whole .icg / .knch tile sets), then
      export-map PNGs (.icg + .isc), in path order.  Several PNGs of one tile
      set build on each other: each starts from the result of the one before,
      so tiles added for one map stay for the next;
-  3. ndsbuild.py packs the ROM from the extracted parts with those files
+  3. font12.py draws english/font/latin12.txt (the Latin letters, digits and
+     punctuation of the 12-pixel message font) into a copy of the ARM9
+     binary -> <out>/arm9.bin;
+  4. ndsbuild.py packs the ROM from the extracted parts with those files
      -> <out>/itadaki_en.nds (files that grew move after the last used byte);
-  4. mkpatch.py writes <out>/itadaki_en.bps (and .ips when IPS can express it)
+  5. mkpatch.py writes <out>/itadaki_en.bps (and .ips when IPS can express it)
      against the matching Japanese ROM.
 
 asm/, config/ and the Japanese build are never modified.
@@ -52,13 +57,17 @@ def main():
                 sys.exit('%s: no original %s in the ROM' % (os.path.join(dp, fn), rel))
             dst = os.path.join(files_out, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            run(os.path.join(ROOT, 'tools', 'msgtool.py'), 'build', os.path.join(dp, fn), tmpl, dst)
+            run(os.path.join(ROOT, 'tools', 'msgtool.py'), 'build', os.path.join(dp, fn), tmpl, dst,
+                '--alias', os.path.join(ENG, 'font', 'charmap_en.txt'))
             n += 1
     print('%d translated message file(s)' % n)
     graphics(os.path.join(a.extract, 'files'), files_out)
 
+    arm9 = os.path.join(a.out, 'arm9.bin')
+    run(os.path.join(HERE, 'font12.py'), os.path.join(a.extract, 'arm9.bin'), arm9)
+
     rom = os.path.join(a.out, 'itadaki_en.nds')
-    run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out)
+    run(os.path.join(ROOT, 'tools', 'ndsbuild.py'), a.extract, rom, '--files-dir', files_out, '--arm9', arm9)
     run(os.path.join(HERE, 'mkpatch.py'), a.base, rom, os.path.join(a.out, 'itadaki_en.bps'),
         '--ips', os.path.join(a.out, 'itadaki_en.ips'))
 

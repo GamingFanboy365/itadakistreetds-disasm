@@ -3,8 +3,12 @@
 
 usage: msgtool.py dump <file.itms> [<out.txt>]
        msgtool.py dumpall <files_dir> <out_dir>
-       msgtool.py build <in.txt> <template.itms> <out.itms>
+       msgtool.py build <in.txt> <template.itms> <out.itms> [--alias <file>]
        msgtool.py roundtrip <files_dir>          (self-test)
+
+--alias reads extra "<code> <character>" lines (hex code, one character,
+same format as config/charmap.txt) that build also accepts, e.g. the English
+patch's ASCII space and punctuation (english/font/charmap_en.txt).
 
 Text format: one message per block, "#### <index>" header line, then the text.
 Control codes are written {XX} (hex) or {XX:YYYY} for codes with an argument;
@@ -23,6 +27,17 @@ def load_charmap(path=os.path.join(ROOT, 'config', 'charmap.txt')):
         parts = line.rstrip('\n').split(' ')   # not split(): U+3000 is a character here
         cm[int(parts[0], 16)] = parts[1]
     return cm
+
+def load_alias(path):
+    """code -> character; the character is everything after the first space."""
+    al = {}
+    for line in open(path, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if line.startswith('#') or not line.strip(): continue
+        code, ch = line.split(' ', 1)
+        if len(ch) != 1: sys.exit('%s: %r: one character expected' % (path, line))
+        al[int(code, 16)] = ch
+    return al
 
 def table_width(d):
     """2 for system message files, 4 for the character-talk files.
@@ -128,6 +143,10 @@ if __name__ == '__main__':
         if len(sys.argv) > 3: open(sys.argv[3], 'w', encoding='utf-8').write(t)
         else: sys.stdout.write(t)
     elif sys.argv[1] == 'build':
+        if '--alias' in sys.argv:
+            k = sys.argv.index('--alias'); alias = load_alias(sys.argv[k + 1]); del sys.argv[k:k + 2]
+            inv = dict(_canon(cm)); inv.update({ch: c for c, ch in alias.items()})
+            _CANON[id(cm)] = inv
         msgs = read_script(sys.argv[2])
         tmpl = open(sys.argv[3], 'rb').read()
         orig = parse(tmpl)

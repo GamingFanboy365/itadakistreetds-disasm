@@ -95,6 +95,8 @@ Consequence for an English patch: Latin letters (`0x120`–`0x139`,
 font. Proportional Latin text in message windows needs only new glyph pixels
 and new width bytes, not a new renderer. Text drawn into sprites still goes
 through the fixed 10-pixel renderer.
+`english/font/latin12.txt` and `english/tools/font12.py` do this for the
+English patch.
 
 Layout (`tools/font.py png build/extract/arm9.bin out.png` renders it):
 

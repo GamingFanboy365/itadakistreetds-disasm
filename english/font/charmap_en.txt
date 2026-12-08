@@ -1,0 +1,20 @@
+# ASCII characters the English text may use, mapped to the font codes whose
+# glyphs english/font/latin12.txt redraws (tools/msgtool.py build --alias).
+# Letters and digits are already in config/charmap.txt.
+# Format: <code> <character>   (the character is everything after one space)
+014B  
+0154 !
+0155 ?
+0156 %
+0158 +
+0159 -
+015B /
+0162 ,
+0163 .
+0166 &
+0168 <
+0169 >
+016A "
+016B '
+016C :
+016D ;
