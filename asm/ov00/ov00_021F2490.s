@@ -8294,7 +8294,7 @@ BankSell_ReadKeys: @ 0x021F8EFC
 	bl BoardMsg_ReadKeysKind3
 	pop {r3, r4, r5, pc}
 .L_021F8F70:
-	bl ov00_func_021F9464
+	bl BankSell_Nop
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021F8F78
 ov00_data_021F8F78: @ 0x021F8F78
@@ -8710,8 +8710,8 @@ BankSell_SellSquare: @ 0x021F940C
 	strb r1, [r0, #0xd]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021F9464
-ov00_func_021F9464: @ 0x021F9464
+	arm_func_start BankSell_Nop
+BankSell_Nop: @ 0x021F9464
 	bx lr
 
 	arm_func_start BankSell_UpdateSale

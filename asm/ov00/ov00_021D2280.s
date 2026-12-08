@@ -7651,7 +7651,7 @@ SceneBoard_InitObjects: @ 0x021D80BC
 	bl SuspendSave_Init
 	ldr r0, ov00_data_021D8458
 	mov r1, #0
-	bl ov00_func_021FCD88
+	bl BoardChat_Init
 	ldr r0, ov00_data_021D845C
 	bl MoveAnywhere_Init
 	ldr r0, ov00_data_021D8460
@@ -7989,7 +7989,7 @@ SceneBoard_SaveObjGfxFlags: @ 0x021D84E8
 	tst r0, #2
 	popeq {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	ldr r0, ov00_data_021D8644
-	bl ov00_func_021FCDD4
+	bl BoardChat_Free
 	ldr r0, ov00_data_021D8648
 	bl AssetPanel_Free
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
@@ -8222,7 +8222,7 @@ SceneBoard_LoadObjGfx: @ 0x021D864C
 	popeq {r4, pc}
 	ldr r0, ov00_data_021D88E8
 	mov r1, #1
-	bl ov00_func_021FCD88
+	bl BoardChat_Init
 	ldr r0, ov00_data_021D88EC
 	bl AssetPanel_Init
 	pop {r4, pc}
@@ -8354,7 +8354,7 @@ SceneBoard_FreeObjects: @ 0x021D89A8
 	ldr r0, ov00_data_021D8D5C
 	bl SuspendSave_Free
 	ldr r0, ov00_data_021D8D60
-	bl ov00_func_021FCDD4
+	bl BoardChat_Free
 	ldr r0, ov00_data_021D8D64
 	bl BuildPhase_Free
 	ldr r0, ov00_data_021D8D68

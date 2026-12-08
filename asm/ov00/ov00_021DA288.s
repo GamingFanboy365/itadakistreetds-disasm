@@ -3141,7 +3141,7 @@ SceneBoard_Init: @ 0x021DC3F8
 	ldr r1, ov00_data_021DC8A8
 	ldr r0, ov00_data_021DC8E4
 	ldr r1, [r1, #0x104]
-	bl ov00_func_021CB734
+	bl Dice_ReturnArg0
 	ldr r0, ov00_data_021DC8A8
 	ldr r0, [r0, #0x104]
 	bl SceneBoard_InitObjects
@@ -3573,7 +3573,7 @@ SceneBoard_Update: @ 0x021DC910
 	str r1, [sp, #0x14]
 	bl Scene_EnterOverlayEntry
 .L_021DCB88:
-	bl ov00_func_021DFC80
+	bl SceneBoard_UpdatePanelAndChat
 	ldr r0, ov00_data_021DCE9C
 	bl ButtonList_Update
 	ldr r0, ov00_data_021DCEA0
@@ -3880,7 +3880,7 @@ SceneBoard_Callback8: @ 0x021DCF04
 	cmp r0, #0
 	beq .L_021DCF20
 	ldr r0, ov00_data_021DCF54
-	bl ov00_func_021FCE0C
+	bl BoardChat_Callback8
 .L_021DCF20:
 	ldr r0, ov00_data_021DCF58
 	bl BgSched_Update
@@ -6040,7 +6040,7 @@ Board_UpdateState: @ 0x021DE094
 	bne .L_021DEC5C
 	mov r0, #1
 	str r0, [sp, #4]
-	bl ov00_func_021DFDEC
+	bl AITalk_ClearExtraCharaConversation
 	ldr r0, [sp]
 	ldr r1, ov00_data_021DECA4
 	mov r2, #0x20
@@ -6155,7 +6155,7 @@ Board_UpdateState: @ 0x021DE094
 	bne .L_021DEC5C
 	mov r0, #1
 	str r0, [sp, #4]
-	bl ov00_func_021DFDEC
+	bl AITalk_ClearExtraCharaConversation
 	ldr r2, [sp]
 	ldr r1, ov00_data_021DECA4
 	mov r0, #0x22
@@ -7665,11 +7665,11 @@ SceneBoard_DrawSub: @ 0x021DFB9C
 	mov r2, #0
 	ldr r0, ov00_data_021DFC1C
 	strh r2, [r1, #0xca]
-	bl ov00_func_021FCDFC
+	bl BoardChat_Draw
 	b .L_021DFBF4
 .L_021DFBEC:
 	ldr r0, ov00_data_021DFC1C
-	bl ov00_func_021FCDFC
+	bl BoardChat_Draw
 .L_021DFBF4:
 	ldr r0, ov00_data_021DFC20
 	bl ButtonList_Draw
@@ -7732,13 +7732,13 @@ ov00_data_021DFC78: @ 0x021DFC78
 ov00_data_021DFC7C: @ 0x021DFC7C
 	.word 0x02228CD8
 
-	arm_func_start ov00_func_021DFC80
-ov00_func_021DFC80: @ 0x021DFC80
+	arm_func_start SceneBoard_UpdatePanelAndChat
+SceneBoard_UpdatePanelAndChat: @ 0x021DFC80
 	push {r3, lr}
 	ldr r0, ov00_data_021DFC98
 	bl AssetPanel_UpdateStub
 	ldr r0, ov00_data_021DFC9C
-	bl ov00_func_021FCDEC
+	bl BoardChat_Update
 	pop {r3, pc}
 	.global ov00_data_021DFC98
 ov00_data_021DFC98: @ 0x021DFC98
@@ -7854,8 +7854,8 @@ AITalk_BuildExtraCharaConversation: @ 0x021DFD94
 ov00_data_021DFDE8: @ 0x021DFDE8
 	.word 0x021BB40C
 
-	arm_func_start ov00_func_021DFDEC
-ov00_func_021DFDEC: @ 0x021DFDEC
+	arm_func_start AITalk_ClearExtraCharaConversation
+AITalk_ClearExtraCharaConversation: @ 0x021DFDEC
 	ldr r2, ov00_data_021DFE1C
 	mov r1, #0
 .L_021DFDF4:

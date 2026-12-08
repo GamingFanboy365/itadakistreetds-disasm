@@ -3335,8 +3335,8 @@ BuildPhase_ApplyBuild: @ 0x021FCCCC
 ov00_data_021FCD84: @ 0x021FCD84
 	.word 0x0222C160
 
-	arm_func_start ov00_func_021FCD88
-ov00_func_021FCD88: @ 0x021FCD88
+	arm_func_start BoardChat_Init
+BoardChat_Init: @ 0x021FCD88
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
@@ -3358,13 +3358,13 @@ ov00_func_021FCD88: @ 0x021FCD88
 	pop {r3, r4, r5, pc}
 	.global ov00_data_021FCDCC
 ov00_data_021FCDCC: @ 0x021FCDCC
-	.word ov00_func_021FCE1C
+	.word BoardChat_ReleaseSubScreen
 	.global ov00_data_021FCDD0
 ov00_data_021FCDD0: @ 0x021FCDD0
-	.word ov00_func_021FCE50
+	.word BoardChat_RestoreSubScreen
 
-	arm_func_start ov00_func_021FCDD4
-ov00_func_021FCDD4: @ 0x021FCDD4
+	arm_func_start BoardChat_Free
+BoardChat_Free: @ 0x021FCDD4
 	push {r4, lr}
 	mov r4, r0
 	bl Chat_Destroy
@@ -3372,8 +3372,8 @@ ov00_func_021FCDD4: @ 0x021FCDD4
 	str r0, [r4, #0x14]
 	pop {r4, pc}
 
-	arm_func_start ov00_func_021FCDEC
-ov00_func_021FCDEC: @ 0x021FCDEC
+	arm_func_start BoardChat_Update
+BoardChat_Update: @ 0x021FCDEC
 	ldr ip, ov00_data_021FCDF8
 	ldr r0, [r0, #0x14]
 	bx ip
@@ -3381,8 +3381,8 @@ ov00_func_021FCDEC: @ 0x021FCDEC
 ov00_data_021FCDF8: @ 0x021FCDF8
 	.word 0x0209A3F8
 
-	arm_func_start ov00_func_021FCDFC
-ov00_func_021FCDFC: @ 0x021FCDFC
+	arm_func_start BoardChat_Draw
+BoardChat_Draw: @ 0x021FCDFC
 	ldr ip, ov00_data_021FCE08
 	ldr r0, [r0, #0x14]
 	bx ip
@@ -3390,8 +3390,8 @@ ov00_func_021FCDFC: @ 0x021FCDFC
 ov00_data_021FCE08: @ 0x021FCE08
 	.word 0x0209A79C
 
-	arm_func_start ov00_func_021FCE0C
-ov00_func_021FCE0C: @ 0x021FCE0C
+	arm_func_start BoardChat_Callback8
+BoardChat_Callback8: @ 0x021FCE0C
 	ldr ip, ov00_data_021FCE18
 	ldr r0, [r0, #0x14]
 	bx ip
@@ -3399,8 +3399,8 @@ ov00_func_021FCE0C: @ 0x021FCE0C
 ov00_data_021FCE18: @ 0x021FCE18
 	.word 0x0209A8A8
 
-	arm_func_start ov00_func_021FCE1C
-ov00_func_021FCE1C: @ 0x021FCE1C
+	arm_func_start BoardChat_ReleaseSubScreen
+BoardChat_ReleaseSubScreen: @ 0x021FCE1C
 	push {r3, lr}
 	ldr r0, ov00_data_021FCE44
 	bl AssetPanel_Close
@@ -3421,8 +3421,8 @@ ov00_data_021FCE48: @ 0x021FCE48
 ov00_data_021FCE4C: @ 0x021FCE4C
 	.word 0x0222BE08
 
-	arm_func_start ov00_func_021FCE50
-ov00_func_021FCE50: @ 0x021FCE50
+	arm_func_start BoardChat_RestoreSubScreen
+BoardChat_RestoreSubScreen: @ 0x021FCE50
 	push {r3, lr}
 	mov r0, #2
 	mov r1, #0

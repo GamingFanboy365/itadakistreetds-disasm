@@ -1690,8 +1690,8 @@ Dice_AdvanceAnimsByKind: @ 0x021CB664
 	bl AnmObj_StepWrap
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_021CB734
-ov00_func_021CB734: @ 0x021CB734
+	arm_func_start Dice_ReturnArg0
+Dice_ReturnArg0: @ 0x021CB734
 	cmp r1, #0
 	bx lr
 	.word 0xE5900000

@@ -3663,13 +3663,13 @@ ov00 02216768 AiShared_Init                  # AiShared_ClearDistrict on the 12 
 ov00 022157AC AiShared_ClearDistrict         # zeroes +0x28/+0x2C, the 4-player arrays at +0x30..+0x7C, +0x80..+0xA4
 ov00 02215800 AiShared_ResetDistrict         # (entry, n): +8 = n (AiShared_Update passes board district +0x24), +0x28/+0xA0/+0xA4 = 0, the six square indices +0x10..+0x24 = -1; callers AiShared_ClearDistrict, AiShared_Update
 ov00 02216AFC AiShared_UpdateShares          # entry d +0x30 + p*4 = player p shares (+0x1A0[d]) for every district (AiShared_SetShares)
-ov00 02216AC4 AiShared_ClearSquareWorth      # (table): +0x804/+0x808 (square entries +0x7E4: +0x20/+0x24) = 0 for every board square; callers ov00_func_02217F30, ov00_func_02217FC0
+ov00 02216AC4 AiShared_ClearSquareWorth      # (table): +0x804/+0x808 (square entries +0x7E4: +0x20/+0x24) = 0 for every board square; callers Ai_EvalDistrictsForInvest, Ai_EvalDistrictsForRebuild
 ov00 02215ADC AiShared_SetShares             # (entry, p, n): +0x30 + p*4 = n
 ov00 02215A30 AiShared_ShopCountsSwap        # (entry a, entry b, pa, pb): 1 when a+0x40[pa] == b+0x40[pb] and a+0x40[pb] == b+0x40[pa] (shops owned per player); callers Ai_IsAbleToTrade, Ai_IsAbleToTrade2
 ov00 02215B6C AiShared_WeightByShares        # (entry): +0xA0 = +0x98 * (1 + +0x9C * 0.002) (float 0x3B03126F); +0x9C from AiShared_CalcSharesAfterBuy
 ov00 02215BBC AiShared_CalcShareScore        # (entry, p): others' shares (+0x30) under 10 and p's under 10: stock price +0x88 + p's shares + 1000 + p's invest room +0x50; else +0x50[p] * shares
 ov00 02216B78 AiShared_UpdateSquares         # per square, +0x7E4 + i*0x38: index, type, +4, +6, Square_GetOwnerIndex, value (+0x14) of type 0xB/0xC
-ov00 022167A4 AiShared_Update                # ov00_func_02215800 per district, AiShared_UpdateSquares, AiShared_CountSquareKinds, AiShared_UpdateShares, AiShared_UpdateDistrictStats
+ov00 022167A4 AiShared_Update                # AiShared_ResetDistrict per district, AiShared_UpdateSquares, AiShared_CountSquareKinds, AiShared_UpdateShares, AiShared_UpdateDistrictStats
 ov00 0221B77C Ai_SumOwnInvestRoom            # sum over districts of entry +0x50 + own index*4 (Square_GetInvestRoom totals written by AiShared_UpdateDistrict)
 ov00 022180A0 Ai_CanAffordSquare             # (this, square index): PlayerCtl_GetCashPlusStock >= square +0x14
 ov00 0221A8AC Ai_IsCashStockBelow500         # (this, cmd): cmd +0x28 = PlayerCtl_GetCashPlusStock < 500; returns it
@@ -4386,6 +4386,13 @@ ov00 021FC424 BuildPhase_Update              # Build_PickVacantLot, Build_PickSh
 ov00 021FC528 BuildPhase_Draw                # MisePanel_Draw, WinMoneyPanel_SetValues, WinMoneyPanel_Draw; caller SceneBoard_DrawMain
 # --- computer-takeover menu object 0x0222BE24 (Menu_AskComputerTakeover)
 ov00 021FCEC0 TakeoverMenu_Init              # init list SceneBoard_InitObjects, 0x0222BE24
+ov00 021FCD88 BoardChat_Init                 # (obj 0x0222BE0C, kind): SpriteMark_Init, +0x14 = Chat_Create(kind != 0), Chat_SetSubScreenCallbacks(BoardChat_ReleaseSubScreen, BoardChat_RestoreSubScreen)
+ov00 021FCDD4 BoardChat_Free                 # Chat_Destroy, +0x14 = 0; callers SceneBoard_FreeObjects, SceneBoard_SaveObjGfxFlags
+ov00 021FCDEC BoardChat_Update               # tail call Chat_Update(+0x14)
+ov00 021FCDFC BoardChat_Draw                 # tail call Chat_Draw(+0x14); caller SceneBoard_DrawSub
+ov00 021FCE0C BoardChat_Callback8            # tail call Chat_Callback8(+0x14); caller SceneBoard_Callback8
+ov00 021FCE1C BoardChat_ReleaseSubScreen     # Chat_SetSubScreenCallbacks release callback: AssetPanel_Close(0x02229D04), Board_SetSubDrawMode(2), BgSched_SetPending(2)
+ov00 021FCE50 BoardChat_RestoreSubScreen     # Chat_SetSubScreenCallbacks restore callback: sub OBJ VRAM, SpritePool_Init(2), BoardRes_LoadObjChars(2), BgSched_SetPending, Smap_ReloadGfx, AssetPanel_Load(0x02229D04, 1)
 ov00 021FCECC TakeoverMenu_Free              # free list SceneBoard_FreeObjects
 ov00 021FCED0 TakeoverMenu_Begin             # Board_SetMainDrawMode, TextSprite_InitString/SetString, Menu_AskComputerTakeover; caller Turn_ShowStartMessage
 ov00 021FCF70 TakeoverMenu_ReadKeys          # BoardMsg_ReadKeysKind3, Game_SetPlayerSubmode; caller Board_ReadStateKeys
@@ -4553,7 +4560,7 @@ ov00 02208FBC CasinoGfx_Delete               # Mem_Free of the loaded files, Mem
 ov00 021D80BC SceneBoard_InitObjects         # File_LoadToHeap / Knce_LoadFile of shared files, BoardRes_LoadObjChars, then every *_Init (MoveAnywhere, BuyUnowned, BuildPhase, panels ...); caller SceneBoard_Init
 ov00 021D89A8 SceneBoard_FreeObjects         # every *_Free / *_FreeFile(s), Mem_Free, BoardRes_FreeMiseIcon, BoardRes_FreeWinnerKnce; caller SceneBoard_Exit
 ov00 021D864C SceneBoard_LoadObjGfx          # (screens): BoardRes_LoadObjChars(screens), ObjFont_ReloadChars, for bit 1 calls vtable [0] of each loaded object; SceneBoard_Init passes 3
-ov00 021D84E8 SceneBoard_SaveObjGfxFlags      # (screens): bit 1 copies +8 to +0xC of each object (read back by SceneBoard_LoadObjGfx), ov00_func_021FCDD4, AssetPanel_Free; SceneBoard_Exit passes 3
+ov00 021D84E8 SceneBoard_SaveObjGfxFlags      # (screens): bit 1 copies +8 to +0xC of each object (read back by SceneBoard_LoadObjGfx), BoardChat_Free, AssetPanel_Free; SceneBoard_Exit passes 3
 
 # ===== arm9: NitroSDK / NitroSystem / NitroDWC / NitroWiFi matches ([A] = byte match against pret asm or prebuilt libraries, [B] = source calls/constants/order) =====
 # --- NitroSDK card
@@ -5729,8 +5736,9 @@ ov00 021DE094 Board_UpdateState              # switch on board state +0x18 (0x02
 ov00 021DF908 PlayerCtlBase_NopVt9C          # vtable 0x02227C34 +0x9C: bx lr
 ov00 021DF90C PlayerCtlBase_NopVt98          # vtable 0x02227C34 +0x98: bx lr
 ov00 021DF910 SceneBoard_DrawMain            # switch on board state +0x1A4 (set by Board_SetMainDrawMode): MisePanel/WinMoneyPanel and the phase *_Draw functions; then BoardMsg_Draw, ButtonList_Draw(0x0219CEF0), BoardCursor_Draw(cursor, 1)
-ov00 021DFB9C SceneBoard_DrawSub             # switch on board state +0x1A8 (set by Board_SetSubDrawMode): 2 Smap_Draw + AssetPanel_Draw, 3 ov00_func_021FCDFC; then ButtonList_Draw(0x0219E26C), BoardCursor_Draw(cursor, 2)
+ov00 021DFB9C SceneBoard_DrawSub             # switch on board state +0x1A8 (set by Board_SetSubDrawMode): 2 Smap_Draw + AssetPanel_Draw, 3 BoardChat_Draw; then ButtonList_Draw(0x0219E26C), BoardCursor_Draw(cursor, 2)
 ov00 021DFC28 SceneBoard_OpenAssetPanel      # AssetPanel_Load(0x02229D04, flag) and AssetPanel_SetPlayer(0x02229D04, current player); caller SceneBoard_Init
+ov00 021DFC80 SceneBoard_UpdatePanelAndChat  # AssetPanel_UpdateStub(0x02229D04), BoardChat_Update(0x0222BE0C); caller SceneBoard_Update
 ov00 021DFCA0 Board_UpdateTargetBgm          # Player_HasReachedTarget for any of the 4 players selects BGM board state +0x208, else +0x204; Snd_FadeOutBgmThenPlay(0x28, it) when Snd_GetCurrentBgm differs; caller Turn_ShowStartMessage
 ov00 021DFD34 AiCmd_InitDeclined             # (cmd): AiShared_UpdateSquares / AiShared_CountSquareKinds on [0x0222E124], then cmd +0 kind 0xC, +0x28 = 1 (the decline flag of Ai_DecideUnownedSquare), +0x2C = -1, the rest 0; caller Turn_ShowStartMessage
 ov00 021DFE20 SceneBoard_SetupGfx            # GX_SetBankForTex/TexPltt/BG/OBJ/SubBG/SubOBJ, GX_SetGraphicsMode/GXS_SetGraphicsMode, MainBg_SetRegisters, SubBg_SetRegisters, SceneBoard_Setup3D; caller SceneBoard_Init
@@ -5845,7 +5853,7 @@ ov00 021E76B0 AssetPanel_Init                # 0x02229D04: SpriteMark_Init, clea
 ov00 021E76E8 AssetPanel_Free                # tail-calls AssetPanel_FreeFiles; callers SceneBoard_FreeObjects, SceneBoard_SaveObjGfxFlags
 ov00 021E76F4 AssetPanel_FreeFiles           # Mem_Free of +0x2E4..+0x308, AssetPanel_StopPalAnims
 ov00 021E77F8 AssetPanel_Load                # File_LoadToHeap of the asset_* isc files (0x022251A4..), ButtonList_Reset(0x0219E26C), AssetPanel_CreateSprites, AssetPanel_RefreshPlayers, AssetPanel_StartPalAnims, AssetPanel_SetMode
-ov00 021E7918 AssetPanel_Close               # SpriteMark_Pop, AssetPanel_FreeFiles, AssetPanel_SetMode(0); caller ov00_func_021FCE1C
+ov00 021E7918 AssetPanel_Close               # SpriteMark_Pop, AssetPanel_FreeFiles, AssetPanel_SetMode(0); caller BoardChat_ReleaseSubScreen
 ov00 021E794C AssetPanel_Draw                # when +0x14 == 1: AssetPanel_UpdateValueRows, AssetPanel_DrawBgAndMarks; caller SceneBoard_DrawSub
 ov00 021E7978 AssetPanel_SetMode             # +0x14 = mode; callers AssetPanel_Load/Close
 ov00 021E7980 AssetPanel_CreateSprites       # per player: BoardRes_AllocFaceSprite, TextSprite_InitString/InitValue, SpritePool_Alloc, Sprite_InitFromKnce with BoardRes_GetKnceByTag tag 0x43555253
@@ -6088,10 +6096,10 @@ ov00 021F8860 BuyShop_ReadShopTypeKeys       # EtcFreeWinPanel_ReadKeys(0x0222C5
 ov00 021F88EC BuyShop_HandleShopTypeCmd      # EtcFreeWinPanel_HandleCmd/SetKind/GetChoice, ButtonList_FindById/Button_Press, Lot_ScaleKindValue, Square_AskBuyShop
 ov00 021F8A04 BuyShop_ApplyPurchase          # Player_SubCash(+0x30); owned square: player +0x214 += 1, old owner (0x021BA8EC + i*0x2C8 / 0x021BB40C + (i-4)*0x2D8) gets value x3 or +0x30; BuyShop_UpdateAiRecords, Square_SetOwner
 ov00 021F8ACC BuyShop_DrawIconBox            # BgMap_CopyRect from 0x02228F6C +0x38, sprites +0x4C (mise icon) and +0x58; caller BuyShop_Draw
-ov00 021F8B38 BuyShop_ApplyBuild             # Player_SubCash(+0x30), BuyShop_UpdateAiRecords, Square_BuildOnLot(player, square, +0x44), ov00_func_0221DADC, MisePanel_SetSquare
+ov00 021F8B38 BuyShop_ApplyBuild             # Player_SubCash(+0x30), BuyShop_UpdateAiRecords, Square_BuildOnLot(player, square, +0x44), PlayerCtl_SetBuiltKind, MisePanel_SetSquare
 ov00 021F8BB0 BuyShop_ReadWaitKeys           # when +0x18 == 3: Board_TickAutoAdvance(player) or A -> cmd 0x17, else submode 5
 ov00 021F8C14 BuyShop_UpdateBuyFx            # Snd_FadeSubBgmVolume/FadeBgmVolume, BoardFx_BuyShop, Snd_IsStrmPlaying, Board_ShowAreaMonopoly, Square_AskBuyShop
-ov00 021F8D58 BuyShop_UpdateAiRecords        # PlayerCtl (+0x2C4): ov00_func_0221DAE8(square +0xC) when player +0x180 == 0; owned: Ai_Set5xBuyMessageFlag; flag +0x40: ctl +0x646 = 1, +0x648 = Square_GetOwnerIndex
+ov00 021F8D58 BuyShop_UpdateAiRecords        # PlayerCtl (+0x2C4): PlayerCtl_SetBoughtSquare(square +0xC) when player +0x180 == 0; owned: Ai_Set5xBuyMessageFlag; flag +0x40: ctl +0x646 = 1, +0x648 = Square_GetOwnerIndex
 # --- sell-to-bank object 0x0222BA90 (/sys/bg/sell_price.isc at +0x44; Bank_AskSellShop is its set-state function); +0x20 player, +0x24 square, +0x28 price
 ov00 021F8DF0 BankSell_Init                  # SpriteMark_Init, clears +0x44..+0x4B; init list SceneBoard_InitObjects with 0x0222BA90
 ov00 021F8E10 BankSell_Free                  # tail call BankSell_FreeFile; free list SceneBoard_FreeObjects
@@ -6102,6 +6110,7 @@ ov00 021F8F84 BankSell_Update                # Bank_PickShopToSell, BoardMsg_Han
 ov00 021F9044 BankSell_Draw                  # MisePanel_Draw, WinMoneyPanel_Draw, BankSell_DrawPriceBox; caller NotEnoughMoney_Draw
 ov00 021F9224 BankSell_ReadPickKeys          # PickSquare_ReadKeys / PickSquare_ReadAnyKey square-pick key helpers
 ov00 021F940C BankSell_SellSquare            # BoardFx_SellShop(square), SE 0x59, Player_AddCash(+0x28), +0x2C = 1; kind 0: Square_SetOwner(NULL), square +0xD = 0xFF
+ov00 021F9464 BankSell_Nop                   # bx lr; callers BankSell_ReadKeys, BankSell_SellSquare
 ov00 021F9468 BankSell_UpdateSale            # substate +0x1C: BankSell_SellSquare, waits 0x1E, Bank_AskSellShop(obj, 4)
 ov00 021F94F0 BankSell_SetSquare             # (obj, square or NULL): +0x24 = square, +0x28 = value (+0x14) * 0xC00 >> 12, TextSprite_SetValue(+0x30), Smap_SetCurrentSquare; callers Bank_AskSellShop, Bank_PickShopToSell
 ov00 021F955C BankSell_DrawPriceBox          # BgMap_CopyRect at 0x021A129A, Sprite_AddToDrawList; caller BankSell_Draw
@@ -6152,6 +6161,7 @@ ov00 021CB56C Dice_FreeExtraEffect           # ModelAnim_FreeFile +0x14C/+0x150/
 ov00 021CB5A4 Dice_DrawEffInstances          # NNS_G3dGlbSetBaseTrans/Scale, NNS_G3dDraw of the active instances
 # --- chance card scene 0x02228AEC (Chance_PromptPickCard is its set-state function; +0x14 state, +0x28 player, +0x3C card id; sub-action object at +0x108)
 ov00 021CB748 ChanceSub_Init                 # clears the fields, +0x7C = ChanceCam_Construct(Mem_AllocRounded(0x28)); caller Chance_Begin
+ov00 021CB734 Dice_ReturnArg0                # cmp r1, #0; bx lr (returns r0); callers Dice_AdvanceAnimsByKind, SceneBoard_Init
 ov00 021CB7C4 ChanceSub_Free                 # ChanceCam_Destruct + Mem_FreeThunk of +0x7C; caller Chance_End
 ov00 021CB7E8 ChanceSub_Begin                # (sub, player -> +0xC, code, card): clears 0x20 bytes, ChanceSub_Start(code, card); callers Chance_RunCardHandler, Chance_PromptPickCard
 ov00 021CB824 ChanceSub_ReadKeys             # by code +0: BoardMsg_ReadKeysKind3, ChanceSub_ReadPickSquareKeys, KyoubaiNameplatePanel_ReadKeys, ChanceSub_ReadAreaSlotKeys, Invest_ReadKeys, KabuList_ReadKeys, EtcKabukaPanel_ReadKeys, Auction_ReadKeys, BuyShop_ReadKeys
@@ -8261,7 +8271,7 @@ ov00 022069E4 KyoubaiNameplatePanel_FindPlayerSlot # (panel, player): index 0-2 
 # --- Smap helpers
 ov00 02207FC8 Smap_SetupSquares             # (smap, map 0x021BA77C): +0 = map, +0x1074 = map +0x4C square count, origin +4/+8 from map +0x1E/+0x20, Sprite_InitFromKnce(+0x1274) copied to one 0x38-byte sprite per square at +0xC; caller SceneBoard_Init after Smap_Init
 ov00 022080FC Smap_SetupCharaSprites         # 7 sprites at +0x1078 (0x38 apart) from knce +0x1274 with palette byte = player / extra character +0x188, cursor sprite +0x120C cell 0x1C, +0x126C = +0x1270 = 1; caller SceneBoard_Init
-ov00 022081BC Smap_ReloadGfx                 # Smap_LoadKnch, then stores the char base +0x1278 into every square sprite (+0x38 per +0x1074) and, when +0x126C, the 7 chara sprites and +0x1238; callers SceneBoard_Init, ov00_func_021FCE50
+ov00 022081BC Smap_ReloadGfx                 # Smap_LoadKnch, then stores the char base +0x1278 into every square sprite (+0x38 per +0x1074) and, when +0x126C, the 7 chara sprites and +0x1238; callers SceneBoard_Init, BoardChat_RestoreSubScreen
 ov00 022086B0 Smap_SetHighlightPlayer        # (smap, player or 0): +0x1208 = player (Smap_Draw draws that player's marker differently); Turn_ShowStartMessage sets the turn player and clears it
 # --- CasinoGfx (board-to-casino transition object, [0x0222E078])
 ov00 02208AEC CasinoGfx_UpdateEnter          # step machine with CasinoGfx_SetPartOffsets, Bright_FadeTo/FadeToZero, CasinoGfx_LoadObjPalette, OS_WaitVBlankIntr; nonzero when done; caller BoardCasino_EnterScene
@@ -9514,7 +9524,8 @@ ov00 021D4620 Chance_GetGridCursor   # chance scene 0x02228AEC: returns grid cur
 ov00 021D79B0 AreaSlotSeq_Start   # (seq, data): +0 data, +4 read index 2, +5/+6 = data[0]/data[1], +7 = 1 (running); callers EtcAreaSlotPanel_Open, EtcAreaSlotPanel_Stop
 ov00 021D79D8 AreaSlotSeq_Step   # (seq): 0 unless +7 running; +6 -= 2, when <= 0 reads the next byte pair (0xF1 restarts at index 0, 0xF2 stops, else +5 value, +6 time); caller EtcAreaSlotPanel_Draw
 ov00 021DFD94 AITalk_BuildExtraCharaConversation   # (out): for the 3 extra characters at 0x021BB40C (stride 0x2D8) with +0x2CC set: AITalk_BuildConversation(5, out, i); 1 on the first hit; caller Board_ReadStateKeys
-ov00 021E7948 AssetPanel_UpdateStub   # bx lr; called on the AssetPanel object 0x02229D04 by ov00_func_021DFC80 (caller SceneBoard_Update); sits between AssetPanel_Close and AssetPanel_Draw
+ov00 021DFDEC AITalk_ClearExtraCharaConversation # clears +0x2CC of the first of the 3 extra characters (0x021BB40C, stride 0x2D8) that has it set; caller Board_UpdateState
+ov00 021E7948 AssetPanel_UpdateStub   # bx lr; called on the AssetPanel object 0x02229D04 by SceneBoard_UpdatePanelAndChat (caller SceneBoard_Update); sits between AssetPanel_Close and AssetPanel_Draw
 ov00 021F7168 NotEnoughMoney_FreeFiles   # bx lr; NotEnoughMoney_Free tail-calls it, Player_NotEnoughMoney calls it after SpriteMark_Pop/BoardRes_FreeWinnerKnce (same pattern as Auction_Free -> Auction_FreeFiles)
 ov00 0220402C BoardRulesPanel_Free   # bx lr; SceneBoard_FreeObjects calls it on 0x0222C528, the object BoardRulesPanel_Init/Open use
 ov00 0220C574 AiPad_PickNameplatePlayer   # (pad, ctl): KyoubaiNameplatePanel_FindPlayerSlot(0x0222CBB8, Game_GetPlayer(ctl +0x3E8)); key right/left (AiPad_QueueKey 0x10/0x20) until it equals panel +0x24, then AiPad_QueueA; callers AiPadUpdate10_ChanceCard, AiPadUpdate13_DestSquare
@@ -9553,9 +9564,9 @@ ov00 022168A8 AiShared_GetKindLimit   # (table, kind): +0x184C[kind] (3, or 999 
 ov00 022168B8 AiShared_GetKindCount   # (table, kind): +0x186C[kind], squares of type 0xB/0xC with that kind (+2) counted by AiShared_CountSquareKinds
 ov00 022168C8 AiShared_SumKindRoom   # (table, k): sum of AiShared_GetKindLimit - AiShared_GetKindCount over kind k, or -1 kinds 1-7, -2 kinds 1-6, -3 kind 7; callers Ai_MmRebuild, Ai_BasicBuyBlank
 ov00 02216964 AiShared_CountSquareKinds   # +0x184C[0..7] = 3 when board data +0x140 is 0 else 999, +0x186C[k] = count of type 0xB/0xC squares with kind (+2) k != 0; caller AiShared_Update
-ov00 02216A38 AiShared_UpdateDistrictStats   # per district: entry +0/+4 from the table, AiShared_UpdateDistrict; per square ov00_func_022165B0 on the 0x38-byte entries at +0x7E4; caller AiShared_Update
-ov00 02216C00 Ai_CountUnownedShopSquares   # squares of type 0xB/0xC with Square_GetOwnerIndex 0x7F (skipping those ov00_func_022157A4 flags; it returns 0); caller Ai_CalcParamRow
-ov00 02216C88 Ai_CountShopSquares   # squares of type 0xB/0xC (same ov00_func_022157A4 filter); callers Ai_CalcParamRow, Ai_BasicRespondTrade
+ov00 02216A38 AiShared_UpdateDistrictStats   # per district: entry +0/+4 from the table, AiShared_UpdateDistrict; per square AiShared_UpdateSquareWorth on the 0x38-byte entries at +0x7E4; caller AiShared_Update
+ov00 02216C00 Ai_CountUnownedShopSquares   # squares of type 0xB/0xC with Square_GetOwnerIndex 0x7F (skipping those Ai_SquareSkipFilter flags; it returns 0); caller Ai_CalcParamRow
+ov00 02216C88 Ai_CountShopSquares   # squares of type 0xB/0xC (same Ai_SquareSkipFilter filter); callers Ai_CalcParamRow, Ai_BasicRespondTrade
 ov00 02216D00 AiShared_CountPlayerShops   # (table, player): sum over districts of entry +0x40 + player*4 (shops owned, AiShared_UpdateDistrict); callers Ai_BasicRespondTrade, PlayerCtl_TurnStartPlan, vt+0x94/+0x9C
 ov00 02217228 Ai_ChooseChanceCardCell   # (table): returns table +0x1890 when >= 0 and ChanceDeck_GetCellOwner of it is 7 (AiShared_Update sets it to -1); else reads all 64 cells with ChanceDeck_GetCellOwner and returns a cell index (y*8+x); caller Ai_MoveChanceCursorToCell
 ov00 02217518 AiTradeMemo_Clear   # (memo): +0/+4/+8 = -1, +0xC/+0x10 = 0; PlayerCtl_Init clears the 3 0x14-byte memos at ctl +0x838
@@ -9567,13 +9578,13 @@ ov00 02218DF0 Ai_PlanSellStockAfterTarget   # sell-stock slot +0x404: needs tota
 ov00 02218EC8 Ai_PlanSell10Shares   # sell-stock slot +0x404 while total assets < board data +0x128; debug "１０株売り：エリア %d, 株数 %d"; callers Ai_ChooseMenuItem, KabuList_Update
 ov00 022191CC Ai_PlanStockSellPayment   # sell-stock slot; debug "目標突破後の株売り支払い思考"; callers Ai_ChooseMenuItem, KabuList_Update
 ov00 022198AC Ai_CalcOwnRank   # (ctl, stat 0-7): sorts the 4 players by a stat (0 total assets +0x19C, 2 +0x198 + +0x208 + +0x210, 3 +0x1F4 ...), returns own place; stat 0 also stores the order at +0x72C and the place at +0x728
-ov00 0221A50C Ai_DecideAuctionBid   # body of vt+0xEC (Ai_DecideAuctionBidThunk) for the auction command built by Ai_RunAuctionDecision; Ai_UpdateParamRow, ov00_func_02216438, ov00_func_02218150
+ov00 0221A50C Ai_DecideAuctionBid   # body of vt+0xEC (Ai_DecideAuctionBidThunk) for the auction command built by Ai_RunAuctionDecision; Ai_UpdateParamRow, AiShared_EvalSquareWorthBid, Ai_CanAffordByParam2C
 ov00 0221C888 PlayerCtl_Ret0VtC8   # vtable 0x02227B28 +0xC8: returns 0 (base PlayerCtlBase_CmdRet0VtC8)
 ov00 0221C934 Ai_PlanStockSwap   # vtable 0x02227B28 +0xD0 (base PlayerCtlBase_Ret0VtD0); debug "ＡＩ株買い替え思考開始", "買おうとしているエリアなので除外", "１０株売りしたエリアは除外", "エリアリーダーがいないエリアは除外"; Ai_ChooseStockBuyDistrict
 ov00 0221D468 Ai_DecideAuctionBidThunk   # vtable 0x02227B28 +0xEC: tail call Ai_DecideAuctionBid; called by Ai_RunAuctionDecision
 ov00 0221D578 Ai_RespondInvestKind5   # vtable 0x02227B28 +0x100 (Ai_DecideSquareAction kind 5, from Invest_Begin): cmd kind 0xB; unless Ai_IsCashStockBelow500, +0xC = current square, +0x20 = 500; copies cmd to +0x3BC
 ov00 0221D7C8 Ai_ClassifyInvestMsg   # (ctl, square, a, b): +0x774 square, +0x768/+0x76C a/b; debug "-- Zoushi MSG on mass:%d,stockdiff:%d", "-- profit:%d,ply:%d,ldr:%d,ret:%s"; caller Invest_HandleAmountCmd
-ov00 0221DF04 Ai_EvalShopSaleForCard   # debug "チャンスカード：店売っていいかどうかの評価店番号[%d]：評価値[%d]"; ov00_func_022162E0, ov00_func_0221DDEC; caller Ai_ChanceCardThread
+ov00 0221DF04 Ai_EvalShopSaleForCard   # debug "チャンスカード：店売っていいかどうかの評価店番号[%d]：評価値[%d]"; AiShared_EvalSquareWorth, Ai_ChooseShopToSell; caller Ai_ChanceCardThread
 ov00 022216F4 Ai_SetMarkBitsOverride   # ctl +0xD80 = bits, +0xD7C = 1 (the getter after Ai_ClearMarkBitsOverride returns +0xD80 instead of player +0x1BC mark bits); caller Ai_ChooseDestSquare
 ov00 02221704 Ai_ClearMarkBitsOverride   # ctl +0xD7C = +0xD80 = 0; callers PlayerCtlBase_Construct, PlayerCtl_TurnStartPlan, Ai_ChooseDestSquare
 ov00 02221AFC Ai_MoveKabuListCursorToCmd   # (ctl, cmd): +0x3B8 = cmd; KabuList_GetCursorDistrict vs cmd +8: AiPad_QueueKey down/up (0x80/0x40), on it key 1 (A) and returns 1; caller AiPadUpdate05_06
