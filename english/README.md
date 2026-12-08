@@ -11,7 +11,31 @@ into the main disassembly**:
 * Shared tools in `tools/` (e.g. `msgtool.py`, `font.py`) may be used from here.
   Patch-only tools go in `english/tools/`.
 
-## Layout (planned)
+## Building
+
+```
+make english
+```
+
+builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
+
+1. each `english/text/<path>.txt` (a `msgtool.py dump` script; `<path>` as
+   under the ROM's `files/`, e.g. `english/text/msg/GameSysMsg.txt`) is built
+   against the original `<path>.itms`;
+2. `tools/ndsbuild.py` packs `build/english/itadaki_en.nds` with those files.
+   A file that grew is moved after the last used byte of the ROM and the FAT
+   and header 0x80 (used size) follow it;
+3. `english/tools/mkpatch.py` writes `build/english/itadaki_en.bps`, applies
+   it again to check it, and writes `itadaki_en.ips` only when IPS can express
+   the change. IPS offsets stop at 16 MiB and this ROM's data reaches
+   0x2A16888, so any moved file means BPS only.
+
+`mkpatch.py --apply <original> <patch.bps> <out>` applies a BPS patch.
+The text inserter only accepts characters the font has: there is no ASCII
+space or punctuation yet (use U+3000 until the Latin font milestone).
+Relocated files have not been tested on hardware or an emulator yet.
+
+## Layout
 
 | Path | Contents |
 |---|---|

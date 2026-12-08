@@ -10,4 +10,4 @@
 [ ] Variable-width text rendering hack (if needed)
 [ ] Graphics with baked-in Japanese text catalogued
 [ ] Graphic editing tools (icg/icl/isc import/export)
-[ ] IPS/xdelta patch generator
+[x] Patch generator: english/tools/mkpatch.py (BPS, plus IPS when the changes are below 16 MiB); make english

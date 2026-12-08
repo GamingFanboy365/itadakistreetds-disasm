@@ -2,8 +2,8 @@
 """Reassemble an NDS ROM from the parts produced by ndsextract.py.
 
 Files keep their original FAT position when they still fit; anything that grew
-is relocated to the end of the ROM, and the FAT, header sizes and CRC are
-patched.  With unmodified inputs the output is byte-identical to the original.
+is relocated after the last used byte (header 0x80, which grows with it),
+and the FAT, header sizes and CRC are patched.  With unmodified inputs the output is byte-identical to the original.
 
 usage: ndsbuild.py <extract_dir> <out.nds> [--arm9 f] [--arm7 f] [--overlay-dir d] [--files-dir d]
 """
@@ -47,7 +47,8 @@ def main():
         put(struct.unpack_from('<I', hdr, off)[0], open(S(k), 'rb').read())
 
     fat_off = struct.unpack_from('<I', hdr, 0x48)[0]
-    tail = L['rom_size']
+    used0 = struct.unpack_from('<I', hdr, 0x80)[0]     # end of used data (the rest is 0xFF padding)
+    tail = used0
     files = L['files']
     by_start = sorted(files, key=lambda f: f['start'])
     nxt = {f['id']: (by_start[i+1]['start'] if i + 1 < len(by_start) else L['rom_size']) for i, f in enumerate(by_start)}
@@ -71,8 +72,7 @@ def main():
             sz = os.path.getsize(os.path.join(a.overlay_dir, 'overlay_%04d.bin' % o['id']))
             struct.pack_into('<I', y9, i*32 + 8, sz)
         put(struct.unpack_from('<I', hdr, 0x50)[0], y9)
-    used = max(tail, L['rom_size'])
-    struct.pack_into('<I', hdr, 0x80, struct.unpack_from('<I', hdr, 0x80)[0] if used == L['rom_size'] else used)
+    struct.pack_into('<I', hdr, 0x80, max(tail, used0))
     if len(rom) > L['rom_size']:
         cap = 1 << (len(rom) - 1).bit_length(); rom.extend(b'\xff' * (cap - len(rom)))
     struct.pack_into('<H', hdr, 0x15E, crc16(hdr[:0x15E]))
