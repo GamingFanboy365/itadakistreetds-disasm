@@ -273,28 +273,41 @@ def piece_bytes_of(e):
     return w * h if a0 & 0x2000 else w * h // 2
 
 def load_art(name):
-    """english/graphics/art/<name>.txt: a cell drawn as rows of hex digits (the
-    palette indices; '.' is 0, transparent), every row as wide as the cell."""
-    rows = [l.rstrip('\n') for l in open(os.path.join(ENG, 'graphics', 'art', name + '.txt'), encoding='utf-8')
+    """english/graphics/art/<name>.txt: a cell drawn as rows of palette indices,
+    every row as wide as the cell: a hex digit a pixel ('.' is 0, transparent),
+    or for an 8bpp cell two ('..' is 0); ',' (',,') keeps the ROM's pixel, so
+    a drawing may change only part of a picture."""
+    return [l.rstrip('\n') for l in open(os.path.join(ENG, 'graphics', 'art', name + '.txt'), encoding='utf-8')
             if l.strip() and not l.startswith('#')]
-    return [[0 if ch == '.' else int(ch, 16) for ch in r] for r in rows]
+
+def art_rows(rows, W):
+    n = 2 if rows and len(rows[0]) == 2 * W else 1
+    out = []
+    for r in rows:
+        t = [r[i:i + n] for i in range(0, len(r), n)]
+        out.append([None if v == ',' * n else 0 if v == '.' * n else int(v, 16) for v in t])
+    return out
 
 def paint_art(raw, cell, unit, art, name):
     """Every pixel of the cell from the art: into the top piece there, the
-    pieces under it cleared."""
+    pieces under it cleared (a kept pixel stays as it is)."""
     pcs = [p[:4] + (0,) + p[5:] for p in cell_pieces(cell, unit)]
     x0 = min(p[0] for p in pcs); y0 = min(p[1] for p in pcs)
     W = max(p[0] + p[2] for p in pcs) - x0; H = max(p[1] + p[3] for p in pcs) - y0
+    art = art_rows(art, W)
     if len(art) != H or any(len(r) != W for r in art):
         sys.exit('art %s: the cell is %dx%d, the art %dx%d' % (name, W, H, max(map(len, art)), len(art)))
     for yy in range(H):
         for xx in range(W):
+            if art[yy][xx] is None: continue
             top = True
             for k, pc in enumerate(pcs):
                 sx, sy = xx + x0, yy + y0
                 if pc[0] <= sx < pc[0] + pc[2] and pc[1] <= sy < pc[1] + pc[3]:
                     b, hi = pixel_addr(pc, sx - pc[0], sy - pc[1]); r = raw[k]
                     n = art[yy][xx] if top else 0
+                    if hi is None and n > 255 or hi is not None and n > 15:
+                        sys.exit('art %s: %x at %d,%d is not a colour of this piece' % (name, n, xx, yy))
                     set_px(r, b, hi, n)
                     top = False
             if top and art[yy][xx]: sys.exit('art %s: no piece at %d,%d' % (name, xx, yy))
@@ -614,11 +627,34 @@ def rebuild(knce, knch, edits, font, name):
             pool.extend(range(u, u + nunits)); taken.update(range(u, u + nunits))
             if u + nunits > 0x400: sys.exit('%s: more than 1024 tile units' % name)
             return u
-        sys.exit('%s: no room for a %d-unit piece' % (name, nunits))
-    placed = {}
-    for i, k, data in sorted(moved, key=lambda m: -len(m[2])):   # largest first: runs stay whole
-        if data not in placed:
-            placed[data] = alloc(max(1, (len(data) + unit - 1) // unit))
+        return None
+    def stay(t0, data):
+        # no run free: the piece keeps its own tiles, if those another piece
+        # still shows (a blank corner two pieces share) keep their bytes
+        run = range(t0, t0 + max(1, (len(data) + unit - 1) // unit))
+        for u in run:
+            if u in pool and u not in taken: continue
+            if u in keep and bytes(c[start + u * unit:start + (u + 1) * unit]) == data[(u - t0) * unit:(u - t0 + 1) * unit]: continue
+            return None
+        taken.update(u for u in run if u in pool)
+        return t0
+    def place(stay_first):
+        placed = {}
+        for i, k, data in sorted(moved, key=lambda m: -len(m[2])):   # largest first: runs stay whole
+            if data not in placed:
+                t0 = cells[i][k][2] & 0x3FF
+                u = stay(t0, data) if stay_first else None
+                if u is None: u = alloc(max(1, (len(data) + unit - 1) // unit))
+                if u is None: return None, (len(data) + unit - 1) // unit
+                placed[data] = u
+        return placed, 0
+    n_was, pool_was = n, list(pool)
+    placed, need = place(False)
+    if placed is None:                           # again, each piece first at its own tiles
+        taken.clear(); n = n_was; pool[:] = pool_was
+        placed, need = place(True)
+    if placed is None: sys.exit('%s: no room for a %d-unit piece' % (name, need))
+    for i, k, data in moved:
         u = placed[data]
         cells[i][k][2] = (cells[i][k][2] & 0xFC00) | u
     for u in pool:                               # blank what is no longer used, then write

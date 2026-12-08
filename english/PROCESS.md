@@ -1317,6 +1317,30 @@ How the work is done, in general:
   patch carries no copy of them. The lines above have no lowercase u, o or
   n, so the words are ones they can spell: Character art : SHIRO AMANO,
   after the screen's "DRAGON QUEST characters :" and its names in capitals.
+* The title logo, `v128_title_obj_00`: one 240 x 128 cell of twelve 8bpp
+  pieces, its own 255 colours. いただきストリート becomes FORTUNE / STREET
+  (the series' English name; DS, the banner's DRAGON QUEST and SUPER MARIO
+  stay). `english/tools/titleart.py` draws the words in the kana's look,
+  measured from the ROM: an inside white for its top 38% and then a row
+  each of the kana's pinks (249, 41, 34, ... 65) down to magenta 69, a navy
+  outline (128) about three pixels wide and a one-pixel white rim (254).
+  It draws them at four times the size, and each pixel takes the nearest of
+  the kana's own colours to the average of its 16, so the edges are
+  smoothed with the original's in-between shades. The words sit behind the
+  Slime and Mario as the kana did: the art (`art/title_logo.txt`, two hex
+  digits a pixel) has `,,`, keep the ROM's pixel, for the Slime (to its
+  rightmost dark outline pixel), Mario (from his leftmost), the (R) and the
+  DS plate, so the file holds only the new words. Where the Slime's or
+  Mario's outline now meets nothing, it gets the white rim the logo has
+  elsewhere. Inter Black (SIL OFL) gave the letters' shapes; it is needed
+  only to draw the art again.
+* The cell's top-right 16 x 32 piece shows the first 512 bytes of the
+  top-left 64 x 64 (a blank row of tiles both share), and the tile file has
+  no room for a 64 x 64 more. So when the changed pieces do not all fit in
+  free tiles, `labels.py` places them again each at its own tiles, which
+  works if the tiles another piece still shows keep their bytes: FORTUNE's
+  top is at y 8, below that shared blank row. Seen in an emulator: the
+  title screen, its fade-in and PUSH START.
 
 ## The Itadaki Slot's pay table (casino/casino1)
 
