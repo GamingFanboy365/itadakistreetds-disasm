@@ -78,7 +78,7 @@ directory that show the text.
 | `Other_scene/ending/` | `v64_ED_rogo_u.knce` + `v64_ED_rogo_u.knch` | 全ツアー制覇 |
 | `Other_scene/free_char_select/` | `v128_fr_menu_u.knce` + `v128_fr_menu_u.knch` | はい · いいえ · 選びなおす |
 | `Other_scene/free_char_select/` | `v64_fr_menu_u.knce` + `v64_fr_menu_u.knch` | はい · いいえ · 選びなおす |
-| `Other_scene/free_char_select/` | `v128_fr_obj_u.knce` + `v128_fr_obj_u.knch` | 対戦相手選択 · マップ選択 · ランク · あと1人 · あと2人 · あと3人 · one kanji in a round stamp, drawn in colours the code never loads, not read for certain |
+| `Other_scene/free_char_select/` | `v128_fr_obj_u.knce` + `v128_fr_obj_u.knch` | 対戦相手選択 · マップ選択 · ランク · あと1人 · あと2人 · あと3人 · one kanji in a round stamp (cell 15, most likely 決: animation 16, shown on each opponent already chosen) |
 | `Other_scene/free_char_select/` | `v64_fr_obj_u.knce` + `v64_fr_obj_u.knch` | as v128_fr_obj_u |
 | `Other_scene/free_rule/` | `v64_rule_main_obj_1.knce` + `v64_rule_main_obj_1.knch` | ゲームを始める · 設定を変える |
 | `Other_scene/free_rule/` | `v64_rule_main_obj_2.knce` + `v64_rule_main_obj_2.knch` | ルール設定 · 順番決定 · 目標金額 · 破産人数 · カジノ設定 · 取り引き設定 · 進行スピード · セリフ設定 · 空き地モード · ランダム · そのまま · オススメ · じぶんで · ひとり · ふたり · さんにん · ぜんぶ · スロットだけ · あり · なし · ふつう · はやい · 超はやい · すこし · かなり · この設定であそぶ · デフォルトに戻す |

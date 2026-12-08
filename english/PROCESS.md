@@ -1741,3 +1741,14 @@ How the work is done, in general:
   `masu_rest.txt`).
 * Tested in an emulator: a board (Castle Trodain) draws its squares from the
   edited texture as before.
+
+## The opponent choice's stamp (free_char_select/v128_fr_obj_u, v64_fr_obj_u)
+
+* Cell 15 (animation 16) is a round red stamp with one kanji, most likely 決
+  (decided). `FreePlay_PickThreeOpponents` starts the banner sprite on
+  animation 19 minus the number picked (19-17 are あと3人 to あと1人), and
+  the screen shows the stamp over each opponent already chosen, beside the
+  message "Taken." (seen in an emulator). Only a short word fits in its 19
+  pixels, so it reads OK: the ring stays, the inside is cleared to its
+  ground (e) and the letters are in the ring's red (a)
+  (`english/graphics/art/fr_stamp.txt`; both copies have the same cell).
