@@ -3742,7 +3742,7 @@ ov00 0221A8D0 Ai_ChooseBuildingForCmd        # cmd +0xC square is type 0xC with 
 ov00 02219D9C Ai_BasicRespondTrade           # debug "VPBS:[BasicRespondTrade] ... trade ok / trade NG"; Ai_IsAbleToTrade2
 ov00 0221D45C Ai_BasicRespondTradeThunk      # vt+0xE8: tail call Ai_BasicRespondTrade
 ov00 02218480 Ai_IsAbleToTrade               # debug "VPBS:[IsAbleToTrade] invalid places ..."; caller Ai_MmTradeShop
-ov00 0221A484 Ai_CheckLossAgainstParam68     # (ctl, square entry): 0 when cash+stock < +0x20; else -(+0x20 + +0x24) >= -(value of 0x0222A73C +0x54 (or mean with +0x58) * param row +0x68 >> 8); caller AiPadUpdate08
+ov00 0221A484 Ai_IsExchangeAcceptable        # (ctl, ctl+0x494 cmd): 0 when cash+stock < cmd +0x20; else -(+0x20 + +0x24) >= -(value +0x14 of the Exchange (0x0222A73C) other-side square +0x54, the mean with +0x58 unless +0x5C is 1, * param row +0x68 >> 8); AiPadUpdate08 state 7 answers with it (AiPad_QueueChoice)
 ov00 02218748 Ai_IsAbleToTrade2              # debug "VPBS:[IsAbleToTrade2] --- 1st..6th check ok ---", "priceown", "diffmoney"; caller Ai_BasicRespondTrade
 ov00 022193BC Ai_MmTradeShop                 # debug "MmTradeShop: invalid value p:%d,%d,%d,%d m:%d"; Ai_IsAbleToTrade; caller PlayerCtl_TurnStartPlan
 ov00 0221935C Ai_PlanSellShopLowCash         # cash+stock < param row +0x14, Ai_Random(100) > 70 and Ai_StepsToBank >= 30: Ai_ChooseShopToSell, +0x73C |= 1; else -1; caller PlayerCtl_TurnStartPlan
@@ -3756,6 +3756,9 @@ ov00 0221D6DC Ai_DestSquareThread            # as Ai_RespondDestSquare with the 
 ov00 0221D7A0 Ai_IsDestSquareThreadDone      # vt+0xF8: returns +0xB64
 ov00 0221D774 Ai_FreeDestSquareThread        # Mem_Free(+0xB68), +0xB6C = 0
 ov00 02221B64 Ai_SetTargetSquare             # (this, square): +0xB84/+0xB8C = square +0x10/+0x12 << 10, +0xB7C = square +0xC
+ov00 02221CB0 AiPad_EnterExchangeAmount      # AiPadUpdate08 state 5: NumInput (0x0222C078): |ctl +0x4B4| == +0x28 -> 1; else picks the digit for the cursor +0x20 on the divider and AiPad_StepDigitTo, key 0x20 to move on
+ov00 02221D9C AiPad_StepDigitTo              # (ctl, have, want): 1 when equal; else key 0x80 (want-have mod 10 > 5) or 0x40 on ctl +0x524
+ov00 02221DE8 Ai_RespondExchange             # (ctl): vt+0xE8 (Ai_BasicRespondTradeThunk) on cmd +0x494: 0 -> 0, 1 -> 1, 2 -> 2; s16 +0x64C = 0/1/3 (1: own square +0x4A0 owner and value vs +0x4B4 on the divider -> 1 or 2)
 ov00 0221F73C Ai_StartChanceCardThread       # (this, card): waits Ai_PollChanceCardThread, +0xBB8 = card, OS_CreateThread(Ai_ChanceCardThread) + destructor Ai_ChanceCardThreadDtor; Chance_PromptPickCard
 ov00 0221F870 Ai_ChanceCardThread            # debug "chance(%d) sell %d", "chance(65) buy x5 %d" ...; Ai_CardGetMoney, Ai_CardSellStockAdvance, Ai_CardBuyStockAdvance
 ov00 0221F810 Ai_ChanceCardThreadDtor        # +0xA98 = 1, +0xB6C = 0
@@ -3794,6 +3797,8 @@ ov00 0220D330 AiPad_QueueB                   # (pad, timing): key 2 unless B que
 ov00 0220D364 AiPad_OrHardwareA              # unless A queued: AiPad_OrKeys(1) when bit 0 of 0x0219C6E0+2 is set
 ov00 0220D3A0 AiPad_QueueChoice              # (pad, n): 1 -> AiPad_QueueLeftA, 2 -> AiPad_QueueA, else AiPad_QueueBA
 ov00 0220D3F0 AiPad_QueueLeftOrRightA        # (pad, n): 1 -> AiPad_QueueLeftA, else key 0x10 (right), then AiPad_QueueA
+ov00 0220BF6C AiPad_ResetSubState            # pad +0x8C = +0x90 = 0; Auction_PutShopUp calls it on every player's ctl +0x524
+ov00 0220D444 Board_Return4                  # returns 4; callers ChanceSub_Start, EtcKabukaPanel_Update, ShopGradeSeq_Update (x2 into a timer), AiPad_QueueLeftOrRightA
 ov00 02221930 AiPad_PressRouteStepDir        # Square_GetDirBetween to the next route square -> Pad_DirToKeys -> AiPad_OrKeys; recursive; caller AiPadUpdate03_Move
 # --- AITalk per-player message-slot state (PlayerCtl vtable 0x02227B28 slots; bitmap +0xBEC, picked slot +0xD04, player flags +0xD64)
 ov00 0220D44C AITalk_ClearState              # MIi_CpuClear32 of 0x7C bytes at r0; only caller PlayerCtlBase_Construct passes ctl+0xD00
@@ -3831,6 +3836,14 @@ ov00 0220AE38 AiPadEnd07                     # end; returns 0
 ov00 0220AE40 AiPadTakeOver07                # take-over
 ov00 0220AEB8 AiPadStart08                   # start; returns 0
 ov00 0220AEC0 AiPadUpdate08                  # update; set by Trade_PickOwnShopsToExchange
+ov00 0220AFF0 AiPad_ExchangePickSide         # AiPadUpdate08 state 9: step +0x90; on the second pass AiPad_QueueLeftOrRightA by ctl +0x4A4 (or +0x4AC) == 0xFF; debug "交換するマス my[%d][%d] : your[%d][%d]"
+ov00 0220B09C AiPad_ExchangeMoveToSquare     # AiPadUpdate08 state 4: Ai_SetTargetSquare on ctl +0x4A0/+0x4A4 (own, by Exchange +0x38) or +0x4A8/+0x4AC (other, by +0x5C), then Ai_MoveCursorToTargetSquare; 1 when there
+ov00 0220B19C AiPad_ExchangeProposeChoice    # AiPadUpdate08 state 0xE for the current player: Ai_ExchangeProposeKind -> choice 1 (ctl +0x4B8 = +0x4B4) or 2, then AiPad_PickMsgChoice
+ov00 0220B1F8 AiPad_ExchangeReplyChoice      # AiPadUpdate08 state 0xE for the other player (also AiPadUpdate09/0A): Ai_LoadTradeSquares(.., 1), Ai_RespondExchange 0 -> choice 1, 1 -> 4, else 2; then AiPad_PickMsgChoice
+ov00 0220B26C Ai_LoadTradeSquares            # (pad, ctl, kind, flag): from the Exchange (0x0222A73C), TradeBuy (0x0222A2B4) or TradeSell (0x0222A1AC) object by kind: square indices (+0xC) to ctl +0x4A0..+0x4AC, money to +0x4B4 (Exchange +0x104, sign by flag), the other player (+0x160) to +0x4C0
+ov00 0220B42C Ai_ExchangeProposeKind         # (pad, ctl): by ctl +0x4B4 (0, > 0, < 0) and Exchange +0x104 / +0x3C: 1 or 0
+ov00 0220B49C AiPad_ExchangeConfirmChoice    # AiPadUpdate08 state 0xF: Ai_IsExchangeBalanced -> choice 7, else 5 (ctl +0x4B4 > 0) or 6; AiPad_PickChoiceRightA
+ov00 0220B4D8 Ai_IsExchangeBalanced          # (pad, ctl): ctl +0x4B4 + values (+0x14) of the own squares (+0x4A0/+0x4A4) - values of the other squares (+0x4A8/+0x4AC) == 0
 ov00 0220B584 AiPadEnd08                     # end; returns 0
 ov00 0220B58C AiPadTakeOver08                # take-over
 ov00 0220B62C AiPadStart09                   # start; returns 0
@@ -3839,6 +3852,8 @@ ov00 0220B6A8 AiPadEnd09                     # end; returns 0
 ov00 0220B6B0 AiPadTakeOver09                # take-over
 ov00 0220B720 AiPadStart0A                   # start; returns 0
 ov00 0220B728 AiPadUpdate0A                  # update; set by TradeSell_Begin
+ov00 0220B7AC AiPad_PickMsgChoice            # (pad, want 1/2/4): BoardMsg_GetChoice(0x0222BF7C); 1: A on choice 1/8, else key 0x20; 2: A on 3/9, key 0x10 from 1/8, else 0x20; 4: A on choice 2, else B
+ov00 0220B898 AiPad_PickChoiceRightA         # (pad, n): n 6 -> key 0x10 once, 7 -> twice, then AiPad_QueueA
 ov00 0220B904 AiPadEnd0A                     # end; returns 0
 ov00 0220B90C AiPadTakeOver0A                # take-over
 ov00 0220B990 AiPadStart0B                   # start; returns 0
@@ -5795,6 +5810,7 @@ ov00 021E2144 Board_RecordEndStats           # 0x021BA624 +0x2BC = board state +
 ov00 021E2234 Board_GetSoleShopOwner         # owner byte (+0x1D) shared by every type 0xB/0xC square of 0x021BA624+0x1A8, else 0x7F
 # --- asm/ov00/ov00_021E22E4.s: move/landing/bank phases, square-select camera, start camera, asset panel, suspend save, TradeSell
 ov00 021E22E4 MovePhase_Init                 # 0x0222986C +0x384 = 0; caller SceneBoard_Init
+ov00 021E31A4 MovePhase_GetStepSquares       # (obj, out a, out b): *a = +0x380, *b = byte +0x11 of the 0x60-byte entry +0x1C + [+8] * 0x60; used by Map02_DoorEvtStart
 ov00 021E22F0 MovePhase_Begin                # clears the object, Board_SetMainDrawMode, Game_SetMode(3), MovePhase_SetState; caller Turn_ShowStartMessage
 ov00 021E2388 MovePhase_BeginAtState7        # Board_SetMainDrawMode(3), BoardMenu_StartSlide(0x022297D4, 0), Game_SetMode(3, 0), MovePhase_SetState(obj, 7); caller Turn_ShowStartMessage
 ov00 021E23CC MovePhase_ReadKeys             # switch on board state +0x18; BoardMsg_ReadKeysKind3, BankPhase_ReadKeys, SquareSelectCam_ReadKeys; caller Board_ReadStateKeys
@@ -8223,6 +8239,10 @@ ov00 0221BB38 PlayerCtl_Ret100Vt0C           # vtable 0x02227B28 +0x0C: returns 
 ov00 0221BB40 PlayerCtl_Ret100Vt10           # vtable 0x02227B28 +0x10: returns 0x100 (base PlayerCtlBase_Ret0Vt10)
 ov00 0221BB48 PlayerCtl_HasField811Vt14      # vtable 0x02227B28 +0x14: returns s8 +0x811 >= 0
 ov00 02212170 PlayerCtl_ClearField8DCVt48    # vtable 0x02227B28 +0x48: +0x8DC = +0x8E0 = 0
+ov00 022120CC AITalk_FindAvatarPartSet       # vtable 0x02227B28 +0x44: the avatar (player +0x148, Chara +0x144) part ids +8/+0x94/+0x120/+0x1C8 against the 38 rows of 4 s8 at 0x02222E40 (-1 = any); the last row that matches, else -1
+ov00 02212180 AITalk_FindAvatarPartTalkIds   # vtable 0x02227B28 +0x4C: (out[4], ctl): out[k] = index in the 90 bytes at 0x02223214 of avatar part k (+8, +0x94 + 0x33, +0x120 + 0x66, +0x1C8 + 0x8E), -1 when absent
+ov00 02212080 AITalk_FlagFewUnownedShops     # vtable 0x02227B28 +0x50: +0xCFC = 1 when AITalk_CountUnownedShops is 0, 1 or 2
+ov00 02212574 AITalk_CountUnownedShops       # squares of type 0xB/0xC whose owner byte +0x1D is 0x7F; callers AITalk_FlagFewUnownedShops, AITalk_PickRouteAheadMsg, PlayerCtlBase_NopVtBC
 ov00 0220D588 PlayerCtl_RetM1Vt5C            # vtable 0x02227B28 +0x5C: returns -1
 ov00 0220DFC0 PlayerCtl_SetFieldD10Vt7C      # vtable 0x02227B28 +0x7C: +0xD10 = arg
 ov00 0220D590 PlayerCtl_GetFieldD10Vt80      # vtable 0x02227B28 +0x80: returns +0xD10
@@ -9695,7 +9715,7 @@ ov05 0224EBC0 Map01_UpdatePathModel   # Map01_Update: Util_DistSq2D <= 0x19000 -
 ov05 0224EDC4 Map01_SetPathTarget   # (map, i): 0x14-byte entry 0x0224F29C[i]: target x/y/z -> +0x228..+0x230, speed -> +0x244, turn rate u16 -> +0x240 (old -> +0x242)
 # --- ov06
 ov06 0224F0F8 Map02_StartEvent   # vt+0x0C (kind 3 from BankPhase_SetState, 4 from MovePhase_SetState): 3 -> state +0x38C = 2, 4 -> 8
-ov06 0224F11C Map02_DoorEvtStart   # state 2: squares +0x39C/+0x39D from square byte +9 (0x0222986C+0x36C set) or ov00_func_021E31A4, +0x3A0 = square +0x39C; board state +0x1AC |= 8; Map02DoorFx_Create(current player, its square, 0) -> +0x3A4
+ov06 0224F11C Map02_DoorEvtStart   # state 2: squares +0x39C/+0x39D from square byte +9 (0x0222986C+0x36C set) or MovePhase_GetStepSquares, +0x3A0 = square +0x39C; board state +0x1AC |= 8; Map02DoorFx_Create(current player, its square, 0) -> +0x3A4
 ov06 0224F1FC Map02_DoorEvtWalkIn   # state 3: current player (0x02228CD8+0x38) Chara_SetMotion(4, 2) + Chara_TurnAndMoveTo its square (+0x1BE) pos, z - 0xC000 (Chara_MoveTo for owner id >= 4)
 ov06 0224F2DC Map02_DoorEvtPlaceAtExit   # state 4: player chara pos = square +0x3A0 pos (z - 0xC000), Camera_SetGoalXZAndSnap(0x02228D88) on it; Map02DoorFx_Create(player, square +0x3A0, 1) -> +0x3A8
 ov06 0224F38C Map02_DoorEvtWalkOut   # state 5: Chara_SetMotion(5, 1), Chara_TurnAndMoveTo square +0x3A0 pos (Chara_MoveTo for owner id >= 4)

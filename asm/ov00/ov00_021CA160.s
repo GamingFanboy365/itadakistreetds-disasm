@@ -2413,7 +2413,7 @@ ChanceSub_Start: @ 0x021CBEA4
 .L_021CBF30:
 	pop {r3, r4, r5, pc}
 .L_021CBF34:
-	bl ov00_func_0220D444
+	bl Board_Return4
 	str r0, [r5, #8]
 	pop {r3, r4, r5, pc}
 .L_021CBF40:

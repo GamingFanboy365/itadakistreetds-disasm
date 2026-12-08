@@ -3595,7 +3595,7 @@ EtcKabukaPanel_Update: @ 0x02205610
 	ldr r1, [r4, #0x3c]
 	add r2, r4, #0x14
 	bl EtcKabukaPanel_UpdateTexts
-	bl ov00_func_0220D444
+	bl Board_Return4
 	lsl r0, r0, #1
 	strh r0, [r4, #0x44]
 	mov r0, #3

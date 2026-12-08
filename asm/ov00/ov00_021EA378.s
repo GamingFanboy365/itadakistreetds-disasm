@@ -3672,7 +3672,7 @@ Auction_PutShopUp: @ 0x021ECD68
 	ldr r0, [r0, #0x2c4]
 	add r0, r0, #0x124
 	add r0, r0, #0x400
-	bl ov00_func_0220BF6C
+	bl AiPad_ResetSubState
 .L_021ED150:
 	add r4, r4, #1
 	cmp r4, #4

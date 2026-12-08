@@ -9440,8 +9440,8 @@ ov00_data_0221A47C: @ 0x0221A47C
 ov00_data_0221A480: @ 0x0221A480
 	.word 0x02227360
 
-	arm_func_start Ai_CheckLossAgainstParam68
-Ai_CheckLossAgainstParam68: @ 0x0221A484
+	arm_func_start Ai_IsExchangeAcceptable
+Ai_IsExchangeAcceptable: @ 0x0221A484
 	push {r4, r5, r6, lr}
 	mov r6, r1
 	ldr r2, [r6, #0x20]

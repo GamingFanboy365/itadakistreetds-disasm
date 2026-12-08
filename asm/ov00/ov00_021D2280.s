@@ -6704,7 +6704,7 @@ ShopGradeSeq_Update: @ 0x021D74D4
 	mvn r2, #0x16
 	bl BoardMsg_ShowMsg
 .L_021D763C:
-	bl ov00_func_0220D444
+	bl Board_Return4
 	ldr r1, ov00_data_021D76BC
 	lsl r0, r0, #1
 	strh r0, [r1, #0x1e]

@@ -5119,10 +5119,10 @@ ov00_data_02223EDC: @ 0x02223EDC
 	.word PlayerCtlBase_LatchFlag5C
 	.word AITalk_GetBranchMessageCount
 	.word AITalk_MarkSlotUsed
-	.word ov00_func_022120CC
+	.word AITalk_FindAvatarPartSet
 	.word PlayerCtl_ClearField8DCVt48
-	.word ov00_func_02212180
-	.word ov00_func_02212080
+	.word AITalk_FindAvatarPartTalkIds
+	.word AITalk_FlagFewUnownedShops
 	.word PlayerCtl_Random
 	.word AITalk_GetPickedSlot
 	.word PlayerCtl_RetM1Vt5C

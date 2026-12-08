@@ -1171,8 +1171,8 @@ ov00_data_021E319C: @ 0x021E319C
 ov00_data_021E31A0: @ 0x021E31A0
 	.word 0x020B9314
 
-	arm_func_start ov00_func_021E31A4
-ov00_func_021E31A4: @ 0x021E31A4
+	arm_func_start MovePhase_GetStepSquares
+MovePhase_GetStepSquares: @ 0x021E31A4
 	push {r3, lr}
 	ldr ip, [r0, #8]
 	add lr, r0, #0x1c

@@ -8691,8 +8691,8 @@ ov00_data_02221CA8: @ 0x02221CA8
 ov00_data_02221CAC: @ 0x02221CAC
 	.word 0x02229C9C
 
-	arm_func_start ov00_func_02221CB0
-ov00_func_02221CB0: @ 0x02221CB0
+	arm_func_start AiPad_EnterExchangeAmount
+AiPad_EnterExchangeAmount: @ 0x02221CB0
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r0, ov00_data_02221D8C
@@ -8741,7 +8741,7 @@ ov00_func_02221CB0: @ 0x02221CB0
 	ldr r1, [r1, r0, lsl #2]
 	ldr r2, [r2]
 	mov r0, r4
-	bl ov00_func_02221D9C
+	bl AiPad_StepDigitTo
 	cmp r0, #0
 	beq .L_02221D84
 	add r0, r4, #0x124
@@ -8766,8 +8766,8 @@ ov00_data_02221D94: @ 0x02221D94
 ov00_data_02221D98: @ 0x02221D98
 	.word 0x040002A8
 
-	arm_func_start ov00_func_02221D9C
-ov00_func_02221D9C: @ 0x02221D9C
+	arm_func_start AiPad_StepDigitTo
+AiPad_StepDigitTo: @ 0x02221D9C
 	push {r3, lr}
 	cmp r1, r2
 	moveq r0, #1
@@ -8790,8 +8790,8 @@ ov00_func_02221D9C: @ 0x02221D9C
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start ov00_func_02221DE8
-ov00_func_02221DE8: @ 0x02221DE8
+	arm_func_start Ai_RespondExchange
+Ai_RespondExchange: @ 0x02221DE8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r2, [r0]
 	mov r5, r0

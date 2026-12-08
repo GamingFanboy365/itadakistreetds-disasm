@@ -735,10 +735,10 @@ AiPadUpdate08: @ 0x0220AEC0
 .L_0220AF28:
 	b .L_0220AF84
 .L_0220AF2C:
-	bl ov00_func_0220AFF0
+	bl AiPad_ExchangePickSide
 	b .L_0220AFE8
 .L_0220AF34:
-	bl ov00_func_0220B09C
+	bl AiPad_ExchangeMoveToSquare
 	cmp r0, #0
 	beq .L_0220AFE8
 	mov r0, r5
@@ -748,11 +748,11 @@ AiPadUpdate08: @ 0x0220AEC0
 .L_0220AF50:
 	ldr r2, [r5, #4]
 	mov r3, #0
-	bl ov00_func_0220B26C
+	bl Ai_LoadTradeSquares
 	add r1, r4, #0x94
 	mov r0, r4
 	add r1, r1, #0x400
-	bl Ai_CheckLossAgainstParam68
+	bl Ai_IsExchangeAcceptable
 	cmp r0, #0
 	movne r1, #1
 	moveq r1, #0
@@ -770,20 +770,20 @@ AiPadUpdate08: @ 0x0220AEC0
 	beq .L_0220AFB0
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_0220B19C
+	bl AiPad_ExchangeProposeChoice
 	b .L_0220AFE8
 .L_0220AFB0:
 	ldr r2, [r5, #4]
 	mov r0, r5
 	mov r1, r4
-	bl ov00_func_0220B1F8
+	bl AiPad_ExchangeReplyChoice
 	b .L_0220AFE8
 .L_0220AFC4:
-	bl ov00_func_0220B49C
+	bl AiPad_ExchangeConfirmChoice
 	b .L_0220AFE8
 .L_0220AFCC:
 	mov r0, r4
-	bl ov00_func_02221CB0
+	bl AiPad_EnterExchangeAmount
 	cmp r0, #0
 	beq .L_0220AFE8
 	mov r0, r5
@@ -793,8 +793,8 @@ AiPadUpdate08: @ 0x0220AEC0
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_0220AFF0
-ov00_func_0220AFF0: @ 0x0220AFF0
+	arm_func_start AiPad_ExchangePickSide
+AiPad_ExchangePickSide: @ 0x0220AFF0
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r2, [r0, #0x90]
@@ -844,8 +844,8 @@ ov00_func_0220AFF0: @ 0x0220AFF0
 ov00_data_0220B098: @ 0x0220B098
 	.word 0x022265A0
 
-	arm_func_start ov00_func_0220B09C
-ov00_func_0220B09C: @ 0x0220B09C
+	arm_func_start AiPad_ExchangeMoveToSquare
+AiPad_ExchangeMoveToSquare: @ 0x0220B09C
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0x90]
@@ -922,8 +922,8 @@ ov00_data_0220B194: @ 0x0220B194
 ov00_data_0220B198: @ 0x0220B198
 	.word 0x021BA624
 
-	arm_func_start ov00_func_0220B19C
-ov00_func_0220B19C: @ 0x0220B19C
+	arm_func_start AiPad_ExchangeProposeChoice
+AiPad_ExchangeProposeChoice: @ 0x0220B19C
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x90]
@@ -934,7 +934,7 @@ ov00_func_0220B19C: @ 0x0220B19C
 	beq .L_0220B1EC
 	pop {r3, r4, r5, pc}
 .L_0220B1C0:
-	bl ov00_func_0220B42C
+	bl Ai_ExchangeProposeKind
 	cmp r0, #0
 	ldrne r1, [r5, #0x4b4]
 	moveq r0, #2
@@ -947,11 +947,11 @@ ov00_func_0220B19C: @ 0x0220B19C
 	pop {r3, r4, r5, pc}
 .L_0220B1EC:
 	ldrsh r1, [r4, #0x84]
-	bl ov00_func_0220B7AC
+	bl AiPad_PickMsgChoice
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_0220B1F8
-ov00_func_0220B1F8: @ 0x0220B1F8
+	arm_func_start AiPad_ExchangeReplyChoice
+AiPad_ExchangeReplyChoice: @ 0x0220B1F8
 	push {r3, r4, r5, lr}
 	mov r4, r0
 	ldr r3, [r4, #0x8c]
@@ -963,9 +963,9 @@ ov00_func_0220B1F8: @ 0x0220B1F8
 	pop {r3, r4, r5, pc}
 .L_0220B21C:
 	mov r3, #1
-	bl ov00_func_0220B26C
+	bl Ai_LoadTradeSquares
 	mov r0, r5
-	bl ov00_func_02221DE8
+	bl Ai_RespondExchange
 	cmp r0, #0
 	moveq r0, #1
 	strheq r0, [r4, #0x84]
@@ -982,11 +982,11 @@ ov00_func_0220B1F8: @ 0x0220B1F8
 	pop {r3, r4, r5, pc}
 .L_0220B260:
 	ldrsh r1, [r4, #0x84]
-	bl ov00_func_0220B7AC
+	bl AiPad_PickMsgChoice
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_0220B26C
-ov00_func_0220B26C: @ 0x0220B26C
+	arm_func_start Ai_LoadTradeSquares
+Ai_LoadTradeSquares: @ 0x0220B26C
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x10
 	ldr r0, ov00_data_0220B41C
@@ -1114,8 +1114,8 @@ ov00_data_0220B424: @ 0x0220B424
 ov00_data_0220B428: @ 0x0220B428
 	.word 0x0222A1AC
 
-	arm_func_start ov00_func_0220B42C
-ov00_func_0220B42C: @ 0x0220B42C
+	arm_func_start Ai_ExchangeProposeKind
+Ai_ExchangeProposeKind: @ 0x0220B42C
 	ldr r0, [r1, #0x4b4]
 	cmp r0, #0
 	bne .L_0220B460
@@ -1150,12 +1150,12 @@ ov00_func_0220B42C: @ 0x0220B42C
 ov00_data_0220B498: @ 0x0220B498
 	.word 0x0222A73C
 
-	arm_func_start ov00_func_0220B49C
-ov00_func_0220B49C: @ 0x0220B49C
+	arm_func_start AiPad_ExchangeConfirmChoice
+AiPad_ExchangeConfirmChoice: @ 0x0220B49C
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r1
-	bl ov00_func_0220B4D8
+	bl Ai_IsExchangeBalanced
 	cmp r0, #0
 	movne r1, #7
 	bne .L_0220B4C8
@@ -1165,12 +1165,12 @@ ov00_func_0220B49C: @ 0x0220B49C
 	movle r1, #6
 .L_0220B4C8:
 	mov r0, r5
-	bl ov00_func_0220B898
+	bl AiPad_PickChoiceRightA
 	mov r0, #0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_0220B4D8
-ov00_func_0220B4D8: @ 0x0220B4D8
+	arm_func_start Ai_IsExchangeBalanced
+Ai_IsExchangeBalanced: @ 0x0220B4D8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov00_data_0220B580
 	mov r5, #0
@@ -1340,11 +1340,11 @@ AiPadUpdate09: @ 0x0220B634
 	b .L_0220B6A0
 .L_0220B678:
 	ldr r2, [r4, #4]
-	bl ov00_func_0220B1F8
+	bl AiPad_ExchangeReplyChoice
 	b .L_0220B6A0
 .L_0220B684:
 	mov r0, r1
-	bl ov00_func_02221CB0
+	bl AiPad_EnterExchangeAmount
 	cmp r0, #0
 	beq .L_0220B6A0
 	mov r0, r4
@@ -1446,11 +1446,11 @@ AiPadUpdate0A: @ 0x0220B728
 	b .L_0220B7A4
 .L_0220B77C:
 	ldr r2, [r4, #4]
-	bl ov00_func_0220B1F8
+	bl AiPad_ExchangeReplyChoice
 	b .L_0220B7A4
 .L_0220B788:
 	mov r0, r1
-	bl ov00_func_02221CB0
+	bl AiPad_EnterExchangeAmount
 	cmp r0, #0
 	beq .L_0220B7A4
 	mov r0, r4
@@ -1460,8 +1460,8 @@ AiPadUpdate0A: @ 0x0220B728
 	mov r0, #0
 	pop {r4, pc}
 
-	arm_func_start ov00_func_0220B7AC
-ov00_func_0220B7AC: @ 0x0220B7AC
+	arm_func_start AiPad_PickMsgChoice
+AiPad_PickMsgChoice: @ 0x0220B7AC
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, ov00_data_0220B894
@@ -1531,8 +1531,8 @@ ov00_func_0220B7AC: @ 0x0220B7AC
 ov00_data_0220B894: @ 0x0220B894
 	.word 0x0222BF7C
 
-	arm_func_start ov00_func_0220B898
-ov00_func_0220B898: @ 0x0220B898
+	arm_func_start AiPad_PickChoiceRightA
+AiPad_PickChoiceRightA: @ 0x0220B898
 	push {r4, lr}
 	mov r4, r0
 	cmp r1, #5
@@ -1988,7 +1988,7 @@ AiPadUpdate0D: @ 0x0220BCB4
 	b .L_0220BDF0
 .L_0220BDD4:
 	mov r0, r1
-	bl ov00_func_02221CB0
+	bl AiPad_EnterExchangeAmount
 	cmp r0, #0
 	beq .L_0220BDF0
 	mov r0, sb
@@ -2134,8 +2134,8 @@ ov00_func_0220BEA4: @ 0x0220BEA4
 ov00_data_0220BF68: @ 0x0220BF68
 	.word 0x0222A434
 
-	arm_func_start ov00_func_0220BF6C
-ov00_func_0220BF6C: @ 0x0220BF6C
+	arm_func_start AiPad_ResetSubState
+AiPad_ResetSubState: @ 0x0220BF6C
 	mov r1, #0
 	str r1, [r0, #0x8c]
 	str r1, [r0, #0x90]
@@ -3916,8 +3916,8 @@ AiPad_QueueLeftOrRightA: @ 0x0220D3F0
 	bl AiPad_QueueA
 	pop {r3, r4, r5, pc}
 
-	arm_func_start ov00_func_0220D444
-ov00_func_0220D444: @ 0x0220D444
+	arm_func_start Board_Return4
+Board_Return4: @ 0x0220D444
 	mov r0, #4
 	bx lr
 
@@ -4877,7 +4877,7 @@ AITalk_PickRouteAheadMsg: @ 0x0220DFC8
 	ldr r0, [sl, #0xcfc]
 	cmp r0, #0
 	beq .L_0220E254
-	bl ov00_func_02212574
+	bl AITalk_CountUnownedShops
 	cmp r0, #0
 	mvn r5, #0
 	bne .L_0220E184
@@ -9642,11 +9642,11 @@ PlayerCtl_ClearFieldBC4VtB8: @ 0x02212064
 ov00_data_0221207C: @ 0x0221207C
 	.word 0x0200A520
 
-	arm_func_start ov00_func_02212080
-ov00_func_02212080: @ 0x02212080
+	arm_func_start AITalk_FlagFewUnownedShops
+AITalk_FlagFewUnownedShops: @ 0x02212080
 	push {r4, lr}
 	mov r4, r0
-	bl ov00_func_02212574
+	bl AITalk_CountUnownedShops
 	cmp r0, #0
 	beq .L_0221209C
 	cmp r0, #2
@@ -9671,8 +9671,8 @@ AITalk_ClearPickedSlot: @ 0x022120C0
 	str r1, [r0, #0xd04]
 	bx lr
 
-	arm_func_start ov00_func_022120CC
-ov00_func_022120CC: @ 0x022120CC
+	arm_func_start AITalk_FindAvatarPartSet
+AITalk_FindAvatarPartSet: @ 0x022120CC
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x10
 	ldr r1, [r0, #0x60]
@@ -9727,8 +9727,8 @@ PlayerCtl_ClearField8DCVt48: @ 0x02212170
 	str r1, [r0, #0x8e0]
 	bx lr
 
-	arm_func_start ov00_func_02212180
-ov00_func_02212180: @ 0x02212180
+	arm_func_start AITalk_FindAvatarPartTalkIds
+AITalk_FindAvatarPartTalkIds: @ 0x02212180
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x20
 	ldr r2, [r1, #0x60]
@@ -10061,8 +10061,8 @@ PlayerCtlBase_RetM1Vt88: @ 0x02212568
 PlayerCtlBase_NopVtBC: @ 0x02212570
 	bx lr
 
-	arm_func_start ov00_func_02212574
-ov00_func_02212574: @ 0x02212574
+	arm_func_start AITalk_CountUnownedShops
+AITalk_CountUnownedShops: @ 0x02212574
 	push {r3, r4, r5, lr}
 	ldr r1, ov00_data_022125D8
 	mov r0, #0
