@@ -1,0 +1,75 @@
+#### 0
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Hello there, I've arrived.{01}
+I'm Lakitu, the Day-Off Angel.
+
+#### 1
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}A holiday for weary you!{01}
+Pardon me, it's Lakitu.
+
+#### 2
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Gold, gold, gold... You{01}
+mustn't be so greedy. Keep{01}
+some room in your heart.
+
+#### 3
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Getting heated does no good.{01}
+Let's take a little break here.
+
+#### 4
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Oh, come now, don't hate me.{01}
+You're secretly glad for{01}
+the day off, aren't you?
+
+#### 5
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Break time, break time.{01}
+Please get ready for{01}
+beddy-bye.
+
+#### 25
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Now, this shop's closed for{01}
+the day too. There, I think{01}
+the sign looks about right.
+
+#### 26
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Okay, it's a day off!{01}
+No ifs, ands or buts.{01}
+Just take a rest, please.
+
+#### 27
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}See? This shop's tired too.{01}
+It needs a rest now and then.
+
+#### 29
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Oh? I get a day off?{01}
+Well then, without delay...{01}
+Snore... snore... zzz.
+
+#### 32
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Is my turn over already?{01}
+I haven't given enough rest.
+
+#### 33
+{3A:0003}{3B:0000}{3C:0000}{3D:0002}I'd like to give a day off{01}
+to lots more people.
+
+#### 34
+{3A:0002}{3B:0000}{3C:0000}{3D:0002}Mmm, bringing others comfort{01}
+is such a pleasant job.
+
+#### 35
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Well, I think I'll head home{01}
+and take a little rest myself.
+
+#### 36
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Oh, my. Up I get.{01}
+Now that everyone's relaxed,{01}
+I'll be heading home too.
+
+#### 37
+{3A:0005}{3B:0000}{3C:0000}{3D:0002}Phew, plenty of rest given.{01}
+Good day, and do your best!
+
+#### 38
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Hmm, I must be going home.{01}
+Sadly, it's goodbye for now!
+

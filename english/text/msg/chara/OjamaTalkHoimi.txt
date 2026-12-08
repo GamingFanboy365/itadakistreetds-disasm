@@ -1,0 +1,89 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, here it is, here it is!{01}
+I'm Healie.{01}
+I came to hand out suits!
+
+#### 1
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Uh-oh, did I get lost?{01}
+Is this where everyone's{01}
+looking for suits?
+
+#### 2
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Thump, thump...{01}
+I hope I can hand out{01}
+the suits okay.
+
+#### 3
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee.{01}
+I wonder who I'll meet next?
+
+#### 4
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Who wants a suit from Healie?{01}
+I'll go to whoever puts{01}
+their hand up first!
+
+#### 5
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}You know, my tentacles are{01}
+super handy for lifting{01}
+suits and stuff.
+
+#### 28
+{3A:0006}{3B:0000}{3C:0000}{3D:0002}I'm not a human yet...{01}
+Is it okay for me{01}
+to come to the bank?
+
+#### 31
+{3A:0001}{3B:0000}{3C:0000}{3D:0000}Oh, there's a suit lying here.{01}
+It's hard for you all to get{01}
+this far. I'll bring it to you!
+
+#### 32
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'll be waiting here,{01}
+so come and see me!
+
+#### 33
+{3A:0002}{3B:0000}{3C:0000}{3D:0002}Tee hee. If I do lots of good{01}
+deeds, I feel like I'll get{01}
+closer to being human.
+
+#### 34
+{3A:0004}{3B:0000}{3C:0000}{3D:0002}Hmm, I can't seem to meet{01}
+anyone. Hey, everybody,{01}
+come this way!
+
+#### 35
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, Ragnar's calling me!{01}
+I'm going home. Bye-byeee!
+
+#### 36
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}I have to go home...{01}
+Was I a little bit of help?
+
+#### 37
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Oof, I'm all tired out.{01}
+I don't want to go,{01}
+but I'll head home now.
+
+#### 38
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I have to go home for today.{01}
+If you ever want a suit,{01}
+just call me anytime!
+
+#### 39
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Tee hee, thanks for coming!{01}
+Will you take my suit?
+
+#### 40
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Oh, you have every suit.{01}
+Then I'll give you an{01}
+Anywhere Card instead!
+
+#### 41
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}You don't have all the suits{01}
+yet, right? I'll give you{01}
+just one. Pick any you like!
+
+#### 42
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Hey, hey, which suit'll it be?{01}
+This one? That one??
+

@@ -1,0 +1,148 @@
+#### 0
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Sparkle, sparkle, twinkle!♪{01}
+The gorgeous Shopping King,{01}
+Gumdrops, has ar-ri-ved!
+
+#### 1
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Shiny! Jingle-jangle!{01}
+Sorry to keep ya waitin'!{01}
+Gumdrops came to splurge!
+
+#### 2
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Sparkle, shine...{01}
+Heh heh, if ya want my jewels,{01}
+put yer hand up!
+
+#### 3
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}My jewels just keep comin'!{01}
+So I can splurge all I like{01}
+and it's no problem at all!
+
+#### 4
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Aw, I can't wait for my turn!{01}
+...Huh? It's my turn already?{01}
+Why didn't ya say so!
+
+#### 5
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Gorgeous, gorgeous, bling!♪{01}
+Ooh, it's my shopping time!
+
+#### 6
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Gettin' bored quick is part{01}
+of my charm, too!♪{01}
+So anyway, see ya!
+
+#### 7
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Forgive me, won'tcha?♪{01}
+I gotta go home now!
+
+#### 8
+{3A:0006}{3B:0000}{3C:0000}{3D:0000}Aw, shoot! Today it's{01}
+my turn to make dinner!{01}
+Shame, but I'm off home!
+
+#### 9
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}I'm bored of the shops{01}
+round here. See ya!♪
+
+#### 10
+{3A:0004}{3B:0000}{3C:0000}{3D:0000}Phew, all this dancin's{01}
+wearin' me out.{01}
+Guess I'll head on home!
+
+#### 11
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Ahh, that was a real blast!{01}
+Enjoy a fun life of splurgin',{01}
+everybody! Later!♪
+
+#### 12
+{3A:0001}{3B:0000}{3C:0000}{3D:0001}No good! I bought so much{01}
+I'm all weighed down!{01}
+I'll take it easy today!
+
+#### 13
+{3A:0005}{3B:0000}{3C:0000}{3D:0001}Waaah, oh no!{01}
+I danced so much I'm dizzy!{01}
+So long...!
+
+#### 14
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}What!? I can't spend money!?{01}
+What a drag! Jingle-jangle!!
+
+#### 15
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Splurgin'! Splurgin'!{01}
+Ya happy? 'Cause I sure am!
+
+#### 16
+{3A:0004}{3B:0000}{3C:0000}{3D:0001}Sheesh, what a cheap shop!{01}
+Boo, boo. That ain't enough!
+
+#### 17
+{3A:0000}{3B:0000}{3C:0000}{3D:0000}Yay, I bought somethin'!{01}
+But y'know, I'd rather have{01}
+a way pricier shop.
+
+#### 18
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Woo-hoo-hoo!{01}
+What a spree! My bag feels{01}
+light, and so's my heart!
+
+#### 19
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}I'm a monster, but don't stop{01}
+me at the checkpoint, okay?{01}
+Gumdrops, comin' through!
+
+#### 20
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}The weird and wonderful{01}
+dance show starts now!{01}
+See my fancy steps!♪
+
+#### 21
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}One adult monster, please!{01}
+...Whaddaya mean I can't{01}
+ride!? Discrimination!!
+
+#### 22
+{3A:0002}{3B:0000}{3C:0000}{3D:0001}Please, I'm beggin' ya, gods!{01}
+Take me to way, way{01}
+pricier shops!!
+
+#### 23
+{3A:0006}{3B:0000}{3C:0000}{3D:0001}No way! I can't handle booze!{01}
+My bag'll go all sloshy!
+
+#### 24
+{3A:0003}{3B:0000}{3C:0000}{3D:0001}Land? I ain't interested!{01}
+Long as I can splurge,{01}
+that's all I need!
+
+#### 28
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}What a measly buildin'.{01}
+Well, I'm richer than{01}
+some bank anyway!
+
+#### 29
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}Ugh, I'm gettin' tired.{01}
+Wake me when my turn{01}
+comes around, 'kay?
+
+#### 30
+{3A:0005}{3B:0000}{3C:0000}{3D:0000}The arcade's no fun.{01}
+I wanna blow my money,{01}
+but it just keeps growin'!
+
+#### 32
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Plenty of good shops,{01}
+plenty of good folks.{01}
+I'm real glad I came today!
+
+#### 33
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Splurgin' soothes the heart.{01}
+Huh? What're ya sayin'?{01}
+Monsters got hearts too!
+
+#### 34
+{3A:0002}{3B:0000}{3C:0000}{3D:0000}Me, I'm a dan-cin' goodybag!{01}
+My Weird Dance wows 'em all!{01}
+Tra-la-la, ta-ta, ta-dah!♪
+
