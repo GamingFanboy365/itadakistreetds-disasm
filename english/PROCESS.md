@@ -1452,6 +1452,23 @@ How the work is done, in general:
   cell shows the change; without it such a cell keeps the original, which
   the help bubbles need) and an ink per box (each box takes the ink set
   before it, for a red word in a line).
+* Award plates (`v128_result_award_obj`): いただき王 Collector, 証券王
+  Investor, 不動産王 Landlord (the three awards, for shop fees, stocks and
+  shop value: `wiki/coins.md`), and the seventeen いただき賞 1–17 plates as
+  "Prize" before the number (the number is its own piece and stays; the
+  end of 賞 that shares that piece is cleared).
+* Dress-up shop (`shop_obj_01`): 装備中 Worn (the badge's old outline
+  bumps above the word are cleared), the bars What to buy?, What to
+  sell?, What to wear?, Yes, No, the buttons Buy, Sell, Wear, Off (はずす;
+  Remove does not fit), the coin bar's Coins (its 枚 is cleared, as the
+  count reads alone), and 回転 Spin under the L R buttons. The bars' line
+  is eight rows high, too low for the descender of y in the 10-pixel font
+  with its shadow, so the bar is cleared first and the words drawn a row
+  higher with `keep=1`, new in `labels.py`: only the letters' own pixels
+  are written and the bar keeps its edges. `shop_obj_00` and
+  `shop_obj_00_anm` are not redrawn: the shop builds its sprite path as
+  `%s/shop_%s_%02d%s` (`AvatarShop_MakeFilePath`) and every sprite load
+  passes number 1, and no other code names them.
 
 ## Prompts that open beside the key hints
 

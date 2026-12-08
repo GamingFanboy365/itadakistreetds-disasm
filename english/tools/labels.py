@@ -84,7 +84,7 @@ def load_font(path):
 # letters, shadow and an outline around both), and the palette indices of
 # letter, shadow, outline and the background the box is cleared to (bg=0:
 # transparent).
-INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': '', 'solid': 0, 'words': '', 'glow': '', 'pin': 0}
+INK = {'font': 12, 'letter': 0x3, 'shadow': 0x2, 'outline': None, 'bg': 0x1, 'clear': 0, 'fill': 0, 'wipe': '', 'solid': 0, 'words': '', 'glow': '', 'pin': 0, 'keep': 0}
 FONTS = {}
 
 def glyph_piece(gl, style='label'):
@@ -360,6 +360,7 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
                         if what == 'letter': sys.exit('%r: a letter at %d,%d is in none of the word pieces' % (text, xx, yy))
                         break
                     if ink['bg'] and not v and not ink.get('solid'): continue   # solid: holes in the box too
+                    if what == 'bg' and ink.get('keep'): break   # keep=1: only the letters are written
                     n = glow[(xx, yy)] if what == 'bg' and glow else colours[what]
                     r[b] = (r[b] & 0x0F) | n << 4 if hi else (r[b] & 0xF0) | n
                     used.add(k)
@@ -372,8 +373,9 @@ def draw_in_cell(raw, cell, unit, box, text, ink):
                                 r2[b2] = r2[b2] & 0x0F if hi2 else r2[b2] & 0xF0
                                 used.add(k2)
                     break
-            else:
-                if ink['bg']: sys.exit('the box leaves the cell at %d,%d' % (xx, yy))
+            else:                                # no piece shows this pixel: a corner the box
+                if ink['bg'] and px.get((xx - ox, yy - oy), 'bg') != 'bg':   # takes in is
+                    sys.exit('the box leaves the cell at %d,%d' % (xx, yy))   # fine, a letter not
     lost = [q for q in px if not (bx <= q[0] + ox < bx + bw and by <= q[1] + oy < by + bh)]
     if any(px[q] == 'letter' for q in lost):
         sys.exit('%r: letters fall outside the box' % text)
@@ -482,8 +484,11 @@ def rebuild(knce, knch, edits, font, name):
         orig = [bytes(r) for r in raw]
         if ink.get('wipe'): wipe_cell(raw, cells[i], unit, parts[0][1], ink)
         for text, box, pink in parts:
-            if box is None: paint_art(raw, cells[i], unit, load_art(text), text)
-            else: draw_in_cell(raw, cells[i], unit, box, text, pink)
+            try:
+                if box is None: paint_art(raw, cells[i], unit, load_art(text), text)
+                else: draw_in_cell(raw, cells[i], unit, box, text, pink)
+            except SystemExit as err:
+                sys.exit('%s: cell %d: %s' % (name, i, err))
         done[i] = (raw, orig, ink.get('pin'))
         changes[i] = {u for k, e in enumerate(cells[i]) if bytes(raw[k]) != orig[k] for u in units_of(e, unit)}
     for i, (raw, orig, pin) in sorted(done.items()):
@@ -616,7 +621,7 @@ def learned_palette(assets, base, spr):
     cells = assets.kn_cells(d, assets.kn_blocks(d))
     if os.path.exists(base + '.knch'):
         ch = open(base + '.knch', 'rb').read(); tiles = ch[knch_split(ch)[0]:]
-        unit = int(re.match(r'v(\d+)_', os.path.basename(spr)).group(1))
+        unit = UNITS[spr] if spr in UNITS else int(re.match(r'v(\d+)_', os.path.basename(spr)).group(1))
     else:
         tiles, _ = assets.kn_tiles(base + '.knce', d, assets.kn_blocks(d)); unit = 32
     ddir = os.path.join(ROOT, 'build', 'assets', 'verified', 'obj', spr)

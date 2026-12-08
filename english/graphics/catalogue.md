@@ -153,9 +153,10 @@ board choice (`free_char_select/v128_fr_obj_u`, `v64_fr_obj_u`, `v128_fr_menu_u`
 `_3`), the turn-order slot's signs (`free_slot/v64_jun_sub_obj`), the link lobby
 (`lobby/v64_lobby_obj_s0`), the member card (`member_card/v64_kaiin_obj`), the results'
 buttons, standings and prize screen (`result_prize/v128_result_info_memu`,
-`v128_result_sub_obj`, `v128_result_main_obj`), the save screen's member list
+`v128_result_sub_obj`, `v128_result_main_obj`, `v128_result_award_obj`), the save screen's member list
 (`save_data/v64_saved_obj`), the record pages (`score/v128_score_obj`, `v128_score_info_memu`)
-and first-time setup (`shoki_settei/v64_shoki_obj`), by `english/tools/labels.py` from
+first-time setup (`shoki_settei/v64_shoki_obj`) and the dress-up shop (`shop/shop_obj_01`;
+`shop_obj_00` and `shop_obj_00_anm` are never loaded, see `english/PROCESS.md`), by `english/tools/labels.py` from
 `labels.cfg`.
 
 Redrawn so far (BG tile sets): every word of `sys/bg/sys_m_bg.icg` (the
