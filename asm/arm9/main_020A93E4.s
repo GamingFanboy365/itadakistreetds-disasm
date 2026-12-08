@@ -10294,7 +10294,7 @@ data_020AF36C: @ 0x020AF36C
 	.word 0x01EFF01E
 	.word 0x01F5F01F
 	.word 0x01FCF020
-	.word func_0202F020
+	.word CxxEh_FindRethrowException
 	.word 0x0208F021
 	.word 0x020EF022
 	.word 0x0215F023

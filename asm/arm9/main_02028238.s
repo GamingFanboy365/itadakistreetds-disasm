@@ -7136,8 +7136,8 @@ __close_console: @ 0x0202E140
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_0202E148
-func_0202E148: @ 0x0202E148
+	arm_func_start CxxEh_ReadSignedVarint
+CxxEh_ReadSignedVarint: @ 0x0202E148
 	push {r4, lr}
 	ldrsb r2, [r0]
 	tst r2, #1
@@ -7177,8 +7177,8 @@ func_0202E148: @ 0x0202E148
 	add r0, r0, #4
 	pop {r4, pc}
 
-	arm_func_start func_0202E1D4
-func_0202E1D4: @ 0x0202E1D4
+	arm_func_start CxxEh_ReadUnsignedVarint
+CxxEh_ReadUnsignedVarint: @ 0x0202E1D4
 	push {r4, lr}
 	ldrb r2, [r0]
 	tst r2, #1
@@ -7218,8 +7218,8 @@ func_0202E1D4: @ 0x0202E1D4
 	add r0, r0, #4
 	pop {r4, pc}
 
-	arm_func_start func_0202E260
-func_0202E260: @ 0x0202E260
+	arm_func_start CxxEh_FindIndexEntry
+CxxEh_FindIndexEntry: @ 0x0202E260
 	push {r4, r5, r6, lr}
 	subs r6, r1, #1
 	mov r5, #0
@@ -7249,8 +7249,8 @@ func_0202E260: @ 0x0202E260
 	mov r0, #0
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0202E2C4
-func_0202E2C4: @ 0x0202E2C4
+	arm_func_start CxxEh_FindExceptionRecord
+CxxEh_FindExceptionRecord: @ 0x0202E2C4
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0xc
 	mov r4, r0
@@ -7260,7 +7260,7 @@ func_0202E2C4: @ 0x0202E2C4
 	mov r0, sb
 	mov r1, r4
 	str r2, [sb, #8]
-	bl func_0202FBF4
+	bl CxxEh_GetIndexBounds
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, r8, sb, pc}
@@ -7272,7 +7272,7 @@ func_0202E2C4: @ 0x0202E2C4
 	lsr r3, r5, #0x1f
 	mov r2, r4
 	add r1, r3, r1, asr #1
-	bl func_0202E260
+	bl CxxEh_FindIndexEntry
 	cmp r0, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, r8, sb, pc}
@@ -7286,22 +7286,22 @@ func_0202E2C4: @ 0x0202E2C4
 	ldr r1, [r0]
 	ldr r0, [sb, #4]
 	sub r7, r4, r1
-	bl func_0202FC14
+	bl CxxEh_SkipRecordHeader
 	mov r8, #0
 	add r5, sp, #4
 	add r4, sp, #0
 	add r6, sp, #8
 .L_0202E364:
 	mov r1, r6
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	ldr r1, [sp, #8]
 	cmp r1, #0
 	addeq sp, sp, #0xc
 	popeq {r4, r5, r6, r7, r8, sb, pc}
 	mov r1, r5
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	mov r1, r4
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	ldr r1, [sp, #8]
 	add r2, r8, r1
 	cmp r7, r2
@@ -7321,8 +7321,8 @@ func_0202E2C4: @ 0x0202E2C4
 data_0202E3C8: @ 0x0202E3C8
 	.word 0x2AAAAAAB
 
-	arm_func_start func_0202E3CC
-func_0202E3CC: @ 0x0202E3CC
+	arm_func_start CxxEh_GetActionType
+CxxEh_GetActionType: @ 0x0202E3CC
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	ldrbne r0, [r0]
@@ -7331,8 +7331,8 @@ func_0202E3CC: @ 0x0202E3CC
 	and r0, r0, #0xff
 	bx lr
 
-	arm_func_start func_0202E3E8
-func_0202E3E8: @ 0x0202E3E8
+	arm_func_start CxxEh_NextAction
+CxxEh_NextAction: @ 0x0202E3E8
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0xa0
 	mov r4, r0
@@ -7346,9 +7346,9 @@ func_0202E3E8: @ 0x0202E3E8
 .L_0202E40C:
 	mov r1, r4
 	add r0, r4, #0x18
-	bl func_0202FAF8
+	bl CxxEh_UnwindFrame
 	mov r1, r4
-	bl func_0202E2C4
+	bl CxxEh_FindExceptionRecord
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	addeq sp, sp, #0xa0
@@ -7356,7 +7356,7 @@ func_0202E3E8: @ 0x0202E3E8
 	popeq {r3, r4, r5, pc}
 	mov r1, r4
 	add r0, r4, #0x18
-	bl func_0202FB54
+	bl CxxEh_ReadFrameInfo
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L_0202E3F4
@@ -7410,117 +7410,117 @@ func_0202E3E8: @ 0x0202E3E8
 .L_0202E4B0:
 	add r1, sp, #0x9c
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E4C8:
 	add r1, sp, #0x94
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x98
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E4E8:
 	add r1, sp, #0x90
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E500:
 	add r1, sp, #0x84
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x88
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x8c
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E528:
 	add r1, sp, #0x7c
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x80
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E548:
 	add r1, sp, #0x74
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x78
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E568:
 	add r1, sp, #0x68
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x6c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x70
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E590:
 	add r1, sp, #0x58
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x5c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x60
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x64
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E5C0:
 	add r1, sp, #0x54
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E5D8:
 	add r1, sp, #0x4c
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x50
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E5F8:
 	add r1, sp, #0x44
 	add r0, r2, #5
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x48
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E614:
 	add r1, sp, #0x40
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E628:
 	add r1, sp, #0x34
 	add r0, r2, #1
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x38
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x3c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldr r1, [sp, #0x34]
 	add r0, r0, r1, lsl #2
 	str r0, [r4, #8]
@@ -7528,9 +7528,9 @@ func_0202E3E8: @ 0x0202E3E8
 .L_0202E654:
 	add r1, sp, #0x24
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x28
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7541,40 +7541,40 @@ func_0202E3E8: @ 0x0202E3E8
 	add r1, sp, #0x2c
 	add r0, r0, #4
 	str r2, [sp, #0x30]
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E6A0:
 	add r1, sp, #0x14
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x1c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x18
 	add r0, r0, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E6D4:
 	add r1, sp, #8
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0xc
 	add r0, r0, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x10
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r0, r0, #4
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E700:
 	add r1, sp, #4
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	str r0, [r4, #8]
 	b .L_0202E720
 .L_0202E714:
@@ -7592,7 +7592,7 @@ func_0202E3E8: @ 0x0202E3E8
 .L_0202E73C:
 	mov r1, r5
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldr r1, [r4, #8]
 	ldr r0, [sp]
 	add r2, r1, r0
@@ -7604,8 +7604,8 @@ func_0202E3E8: @ 0x0202E3E8
 	add sp, sp, #0xa0
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_0202E770
-func_0202E770: @ 0x0202E770
+	arm_func_start CxxEh_UnwindToAction
+CxxEh_UnwindToAction: @ 0x0202E770
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xa4
 	mov sb, r0
@@ -7617,9 +7617,9 @@ func_0202E770: @ 0x0202E770
 	bne .L_0202E7CC
 	mov r0, sb
 	mov r1, r8
-	bl func_0202FAF8
+	bl CxxEh_UnwindFrame
 	mov r1, r8
-	bl func_0202E2C4
+	bl CxxEh_FindExceptionRecord
 	ldr r0, [r8, #4]
 	cmp r0, #0
 	bne .L_0202E7B4
@@ -7627,7 +7627,7 @@ func_0202E770: @ 0x0202E770
 .L_0202E7B4:
 	mov r0, sb
 	mov r1, r8
-	bl func_0202FB54
+	bl CxxEh_ReadFrameInfo
 	ldr r2, [r8, #8]
 	cmp r2, #0
 	beq .L_0202E784
@@ -7681,7 +7681,7 @@ func_0202E770: @ 0x0202E770
 .L_0202E830:
 	add r1, sp, #0xa0
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldr r1, [r8, #8]
 	ldr r0, [sp, #0xa0]
 	add r0, r1, r0
@@ -7690,7 +7690,7 @@ func_0202E770: @ 0x0202E770
 .L_0202E850:
 	add r1, sp, #0x9c
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	mov r4, r0
 	ldrb r1, [r4]
 	ldrb r0, [r4, #1]
@@ -7711,9 +7711,9 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x94
 	add r0, r2, #1
 	and r4, r7, #0x40
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x98
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7746,7 +7746,7 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x90
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7771,11 +7771,11 @@ func_0202E770: @ 0x0202E770
 .L_0202E97C:
 	add r1, sp, #0x84
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x88
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x8c
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	ldr r3, [sb, #0x18]
 	ldr r2, [sp, #0x84]
 	ldr r6, [sp, #0x88]
@@ -7808,9 +7808,9 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x7c
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x80
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7838,9 +7838,9 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x74
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x78
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7868,11 +7868,11 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x68
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x6c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x70
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7914,13 +7914,13 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x58
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x5c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x60
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x64
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7964,7 +7964,7 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x54
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -7989,9 +7989,9 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x4c
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x50
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -8032,15 +8032,15 @@ func_0202E770: @ 0x0202E770
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r1, sp, #0x44
 	add r0, r2, #5
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x48
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	str r0, [r8, #8]
 	b .L_0202F008
 .L_0202ED54:
 	add r1, sp, #0x40
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldr r2, [sb, #0x18]
 	ldr r1, [sp, #0x40]
 	mov r4, r0
@@ -8065,11 +8065,11 @@ func_0202E770: @ 0x0202E770
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r1, sp, #0x34
 	add r0, r2, #1
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x38
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0x3c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldr r1, [sp, #0x34]
 	add r0, r0, r1, lsl #2
 	str r0, [r8, #8]
@@ -8078,9 +8078,9 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x24
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x28
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -8091,7 +8091,7 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x2c
 	add r0, r0, #4
 	str r2, [sp, #0x30]
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -8121,15 +8121,15 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #0x14
 	add r0, r2, #1
 	and r5, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x1c
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0], #1
 	add r1, sp, #0x18
 	and r4, r2, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -8167,13 +8167,13 @@ func_0202E770: @ 0x0202E770
 	add r1, sp, #8
 	add r0, r2, #1
 	and r4, r7, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldrb r2, [r0], #1
 	add r1, sp, #0xc
 	and r6, r2, #0x20
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x10
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	ldrb r2, [r0]
 	ldrb r1, [r0, #1]
 	ldrb r3, [r0, #2]
@@ -8220,7 +8220,7 @@ func_0202E770: @ 0x0202E770
 .L_0202EFF0:
 	add r1, sp, #4
 	add r0, r2, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	str r0, [r8, #8]
 	b .L_0202F008
 .L_0202F004:
@@ -8233,8 +8233,8 @@ func_0202E770: @ 0x0202E770
 	.word 0xE28DD0A4
 	.word 0xE8BD8FF0
 
-	arm_func_start func_0202F020
-func_0202F020: @ 0x0202F020
+	arm_func_start CxxEh_FindRethrowException
+CxxEh_FindRethrowException: @ 0x0202F020
 	push {r4, r5, lr}
 	sub sp, sp, #0x8c
 	ldr r2, [r1]
@@ -8275,7 +8275,7 @@ func_0202F020: @ 0x0202F020
 	ldr r1, [lr]
 	add r0, sp, #4
 	str r1, [ip]
-	bl func_0202E3CC
+	bl CxxEh_GetActionType
 	add r5, sp, #4
 .L_0202F0C4:
 	cmp r0, #0x12
@@ -8326,13 +8326,13 @@ func_0202F020: @ 0x0202F020
 	pop {r4, r5, pc}
 .L_0202F128:
 	mov r0, r5
-	bl func_0202E3E8
+	bl CxxEh_NextAction
 	b .L_0202F0C4
 .L_0202F134:
 	ldr r0, [sp, #0xc]
 	add r1, sp, #0
 	add r0, r0, #1
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldr ip, [sp, #0x34]
 	ldr r3, [sp]
 	mov r1, #0
@@ -8346,8 +8346,8 @@ func_0202F020: @ 0x0202F020
 	add sp, sp, #0x8c
 	pop {r4, r5, pc}
 
-	arm_func_start func_0202F174
-func_0202F174: @ 0x0202F174
+	arm_func_start CxxEh_IsInExceptionSpec
+CxxEh_IsInExceptionSpec: @ 0x0202F174
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	mov r6, r1
@@ -8384,15 +8384,15 @@ func_0202F174: @ 0x0202F174
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0202F1F8
-func_0202F1F8: @ 0x0202F1F8
+	arm_func_start CxxEh_JumpToSpecHandler
+CxxEh_JumpToSpecHandler: @ 0x0202F1F8
 	push {r3, r4, r5, r6, r7, lr}
 	mov r4, r3
 	mov r5, r2
 	mov r2, r4
 	mov r7, r0
 	mov r6, r1
-	bl func_0202E770
+	bl CxxEh_UnwindToAction
 	ldr r2, [r7, #0x18]
 	ldr r1, [r5, #8]
 	ldr r0, [r7, #4]
@@ -8408,11 +8408,11 @@ func_0202F1F8: @ 0x0202F1F8
 	ldr r3, [r6]
 	ldr r2, [r5, #4]
 	add r2, r3, r2
-	bl func_0202FC44
+	bl CxxEh_JumpToHandler
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_0202F258
-func_0202F258: @ 0x0202F258
+	arm_func_start CxxEh_FindCatchHandler
+CxxEh_FindCatchHandler: @ 0x0202F258
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xa4
 	mov r5, r1
@@ -8455,7 +8455,7 @@ func_0202F258: @ 0x0202F258
 	ldr r1, [sb]
 	add r0, sp, #0x1c
 	str r1, [r8]
-	bl func_0202E3CC
+	bl CxxEh_GetActionType
 	add r7, sp, #0
 	add sl, sp, #4
 	add fp, sp, #8
@@ -8518,9 +8518,9 @@ func_0202F258: @ 0x0202F258
 	orr r2, r0, ip, lsl #24
 	add r0, lr, #5
 	str r2, [sp, #0x10]
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	mov r1, r8
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	ldr r0, [r6]
 	ldr r1, [sp, #0x10]
 	mov r2, r4
@@ -8532,37 +8532,37 @@ func_0202F258: @ 0x0202F258
 	ldr r0, [sp, #0x24]
 	mov r1, r7
 	add r0, r0, #1
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	mov r1, sl
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	mov r1, fp
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	str r0, [sp, #0xc]
 	ldr r0, [r6]
 	mov r1, r7
-	bl func_0202F174
+	bl CxxEh_IsInExceptionSpec
 	cmp r0, #0
 	bne .L_0202F41C
 	ldr r3, [sp, #0x24]
 	mov r0, r6
 	mov r1, r5
 	mov r2, r7
-	bl func_0202F1F8
+	bl CxxEh_JumpToSpecHandler
 	b .L_0202F41C
 .L_0202F414:
 	bl CxxRt_Terminate
 	b .L_0202F428
 .L_0202F41C:
 	add r0, sp, #0x1c
-	bl func_0202E3E8
+	bl CxxEh_NextAction
 	b .L_0202F314
 .L_0202F428:
 	ldr r0, [sp, #0x24]
 	add sp, sp, #0xa4
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0202F434
-func_0202F434: @ 0x0202F434
+	arm_func_start CxxEh_SetupCatchInfo
+CxxEh_SetupCatchInfo: @ 0x0202F434
 	push {r3, lr}
 	ldr lr, [r0, #0x18]
 	ldr ip, [r0, #4]
@@ -8587,14 +8587,14 @@ func_0202F434: @ 0x0202F434
 	str r0, [r3, #0x10]
 	pop {r3, pc}
 
-	arm_func_start func_0202F490
-func_0202F490: @ 0x0202F490
+	arm_func_start CxxEh_HandleThrow
+CxxEh_HandleThrow: @ 0x0202F490
 	push {r3, r4, r5, lr}
 	sub sp, sp, #0x28
 	mov r5, r0
 	ldr r0, [r5, #0x10]
 	add r1, sp, #0x10
-	bl func_0202E2C4
+	bl CxxEh_FindExceptionRecord
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
 	bne .L_0202F4B8
@@ -8602,7 +8602,7 @@ func_0202F490: @ 0x0202F490
 .L_0202F4B8:
 	add r1, sp, #0x10
 	mov r0, r5
-	bl func_0202FB54
+	bl CxxEh_ReadFrameInfo
 	ldr r0, [r5]
 	cmp r0, #0
 	movne r0, #0
@@ -8610,7 +8610,7 @@ func_0202F490: @ 0x0202F490
 	bne .L_0202F4F4
 	add r1, sp, #0x10
 	mov r0, r5
-	bl func_0202F020
+	bl CxxEh_FindRethrowException
 	str r0, [r5, #0xc]
 	cmp r0, #0
 	bne .L_0202F4F4
@@ -8619,7 +8619,7 @@ func_0202F490: @ 0x0202F490
 	add r1, sp, #0x10
 	add r2, sp, #0
 	mov r0, r5
-	bl func_0202F258
+	bl CxxEh_FindCatchHandler
 	mov r4, r0
 	ldrb r1, [r4, #1]
 	ldrb r0, [r4, #2]
@@ -8631,23 +8631,23 @@ func_0202F490: @ 0x0202F490
 	add r1, sp, #8
 	add r0, r4, #5
 	str r2, [sp, #4]
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add r1, sp, #0xc
-	bl func_0202E148
+	bl CxxEh_ReadSignedVarint
 	add r1, sp, #0x10
 	mov r0, r5
 	mov r2, r4
-	bl func_0202E770
+	bl CxxEh_UnwindToAction
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp]
 	mov r0, r5
-	bl func_0202F434
+	bl CxxEh_SetupCatchInfo
 	ldr r3, [sp, #0x10]
 	ldr r2, [sp, #8]
 	mov r0, r5
 	add r1, sp, #0x10
 	add r2, r3, r2
-	bl func_0202FC44
+	bl CxxEh_JumpToHandler
 	add sp, sp, #0x28
 	pop {r3, r4, r5, pc}
 
@@ -9083,8 +9083,8 @@ __throw_catch_compare: @ 0x0202F948
 	mov r0, #0
 	pop {r3, pc}
 
-	arm_func_start func_0202FAF8
-func_0202FAF8: @ 0x0202FAF8
+	arm_func_start CxxEh_UnwindFrame
+CxxEh_UnwindFrame: @ 0x0202FAF8
 	push {r4, lr}
 	ldrb r1, [r0, #0x6a]
 	ldr ip, [r0, #0x60]
@@ -9110,8 +9110,8 @@ func_0202FAF8: @ 0x0202FAF8
 	ldr r0, [r0, #0x54]
 	pop {r4, pc}
 
-	arm_func_start func_0202FB54
-func_0202FB54: @ 0x0202FB54
+	arm_func_start CxxEh_ReadFrameInfo
+CxxEh_ReadFrameInfo: @ 0x0202FB54
 	push {r4, r5, r6, lr}
 	ldr r1, [r1, #4]
 	mov r6, r0
@@ -9136,11 +9136,11 @@ func_0202FB54: @ 0x0202FB54
 	ldrh r2, [r6, #0x68]
 	orr r2, r2, #0x4000
 	strh r2, [r6, #0x68]
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	cmp r4, #0
 	beq .L_0202FBC8
 	add r1, r6, #0x64
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 .L_0202FBC8:
 	cmp r4, #0
 	beq .L_0202FBE8
@@ -9155,8 +9155,8 @@ func_0202FB54: @ 0x0202FB54
 	str r0, [r6, #0x18]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_0202FBF4
-func_0202FBF4: @ 0x0202FBF4
+	arm_func_start CxxEh_GetIndexBounds
+CxxEh_GetIndexBounds: @ 0x0202FBF4
 	ldr r2, data_0202FC0C
 	ldr r1, data_0202FC10
 	str r2, [r0, #0xc]
@@ -9170,23 +9170,23 @@ data_0202FC0C: @ 0x0202FC0C
 data_0202FC10: @ 0x0202FC10
 	.word VBlankCounters_StaticInit
 
-	arm_func_start func_0202FC14
-func_0202FC14: @ 0x0202FC14
+	arm_func_start CxxEh_SkipRecordHeader
+CxxEh_SkipRecordHeader: @ 0x0202FC14
 	push {r3, r4, lr}
 	sub sp, sp, #4
 	ldrb r4, [r0], #2
 	add r1, sp, #0
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	tst r4, #0x40
 	addeq sp, sp, #4
 	popeq {r3, r4, pc}
 	add r1, sp, #0
-	bl func_0202E1D4
+	bl CxxEh_ReadUnsignedVarint
 	add sp, sp, #4
 	pop {r3, r4, pc}
 
-	arm_func_start func_0202FC44
-func_0202FC44: @ 0x0202FC44
+	arm_func_start CxxEh_JumpToHandler
+CxxEh_JumpToHandler: @ 0x0202FC44
 	ldr r4, [r0, #0x2c]
 	ldr r5, [r0, #0x30]
 	ldr r6, [r0, #0x34]
