@@ -134,7 +134,9 @@ rule help, turn order, results and awards, member cards and friends,
 records, collection, the music titles, the member registration) and
 `ThemeParkCharaMsg` (the hub host's lines and the menu help), `CardMsg`
 (the venture cards), `chanceEventMsg` (what each card does), `shopMsg`
-(the Dress-Up Shop) and `tutorial` (Jessica's five rule lessons). Message
+(the Dress-Up Shop), `tutorial` (Jessica's five rule lessons) and
+`WiFiMsg` (Nintendo WFC, the wireless lobby, trades and friend codes;
+#126 and #127, two notes left by the developers, stay as they are). Message
 #76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words

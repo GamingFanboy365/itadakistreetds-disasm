@@ -58,6 +58,8 @@ PLACEHOLDER = {0x0C: 64, 0x0D: 64, 0x44: 64, 0x0F: 64, 0x10: 72, 0x2D: 72, 0x24:
 MAX_DISTRICT = 16
 # arm9: the square names {10} inserts for a square that is not a shop
 SQUARE_LABELS = 0x020B69B0
+# arm9: the Monster Colosseum's monster names ({41}) and spell names ({43})
+MONSTERS, SPELLS = 0x020B8180, 0x020B81B0
 NUMBER = 40   # any other inserting code: a number of up to 5 digits
 SILENT = {0x00, 0x01, 0x48, 0x4A, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E} | set(range(0x02, 0x0B)) | {0x4B}
 
@@ -117,7 +119,7 @@ def line_width(line, inv, gw, missing, font=None, ph=None):
     return w
 
 def placeholders(extract, bd, text_dir, inv, gw):
-    """{code: px} for {0F} {10} {36}: the widest name each can insert, in a message window"""
+    """{code: px} for {0F} {10} {36} {41} {43}: the widest name each can insert, in a message window"""
     tr = {}
     for mod in [*bd, 'arm9']:
         p = os.path.join(text_dir, 'strings', mod + '.txt')
@@ -133,6 +135,11 @@ def placeholders(extract, bd, text_dir, inv, gw):
         out[0x0F] = max([out[0x0F]] + [width(nm(p)) for p in b['districts']])
         out[0x10] = max([out[0x10]] + [width(nm(p)) for p in b['shops']])
     a9 = open(os.path.join(extract, 'arm9.bin'), 'rb').read()
+    # {41} {43}: the Monster Colosseum's monsters and spells (pointer tables)
+    for code, table, n in ((0x41, MONSTERS, 12), (0x43, SPELLS, 3)):
+        out[code] = max(width(name('arm9', a9, 0x02000000,
+                                   struct.unpack_from('<I', a9, table - 0x02000000 + 4 * i)[0]))
+                        for i in range(n))
     for i in range(8):
         p = struct.unpack_from('<I', a9, SQUARE_LABELS - 0x02000000 + 4 * i)[0]
         out[0x10] = max(out[0x10], width(name('arm9', a9, 0x02000000, p)))

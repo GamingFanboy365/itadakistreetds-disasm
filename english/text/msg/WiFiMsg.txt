@@ -1,0 +1,610 @@
+#### 0
+Welcome!{01}
+This is the Wi-Fi attraction!
+
+#### 1
+Here you can battle friends{01}
+over Nintendo WFC.
+
+#### 2
+Welcome!{01}
+This is the Wi-Fi attraction!
+
+#### 3
+Thank you very much.{01}
+Please come again.
+
+#### 4
+The Wi-Fi user information on your{01}
+DS system may have been erased.{48}
+
+#### 5
+Check your connection settings{01}
+in Nintendo WFC Settings.{48}
+
+#### 6
+Connect to Nintendo WFC?
+
+#### 7
+Nintendo WFC treats your{01}
+Game Card and DS system as a pair.{48}
+
+#### 8
+Save your DS system's Wi-Fi{01}
+user information to the Game Card{48}
+
+#### 9
+and connect to Nintendo WFC?
+
+#### 10
+The Wi-Fi user information on your{01}
+DS system and Game Card differ,{48}
+
+#### 11
+so you can't connect to Nintendo{01}
+WFC. Update the Wi-Fi user info{48}
+
+#### 12
+saved on the Game Card?
+
+#### 13
+If you update the Wi-Fi user info,{01}
+the data you have used{48}
+
+#### 14
+on Nintendo WFC so far{01}
+will be lost.{48}
+
+#### 15
+Are you sure you want to update?
+
+#### 16
+Connecting to Nintendo WFC.{01}
+Please wait.{4A}
+
+#### 17
+Hm? You haven't set up a{01}
+connection in Wi-Fi settings.
+
+#### 18
+This DS system's Wi-Fi user info{01}
+was saved to the Game Card.{48}
+
+#### 19
+From now on, use this DS system{01}
+to connect to Nintendo WFC.{48}
+
+#### 20
+Saving data.{01}
+Just a moment.
+
+#### 21
+Choose a group to battle,{01}
+or make a new group.
+
+#### 22
+Waiting for members to join.{01}
+Please wait.{4A}
+
+#### 23
+Up to 4 members can join.{01}
+Press A to close entries.
+
+#### 24
+Waiting for opponents.{01}
+Just a moment.
+
+#### 25
+Unable to connect to Nintendo WFC.{48}
+
+#### 26
+For details, see the guidebook.{01}
+<{46}>{48}
+
+#### 27
+Nintendo WFC is busy, or the{01}
+service has been suspended, so{48}
+
+#### 28
+you can't connect.{01}
+Please wait a while and try again.{48}
+
+#### 29
+Your Nintendo WFC ID has not been{01}
+used for a long time, so{48}
+
+#### 30
+it has been deleted.{01}
+For details, see the guidebook.{48}
+
+#### 31
+Nintendo WFC service for this{01}
+software has ended.{48}
+
+#### 32
+Thank you for playing.{01}
+<{46}>{48}
+
+#### 33
+The access point is busy,{01}
+so you can't connect.{48}
+
+#### 34
+Please wait a while and try again.{01}
+<{46}>{48}
+
+#### 35
+No access point found.{01}
+Move closer to an access point{48}
+
+#### 36
+and try again.{01}
+<{46}>{48}
+
+#### 37
+No access point you can{01}
+connect to was found.{48}
+
+#### 38
+Check your connection settings{01}
+in Nintendo WFC Settings.{48}
+
+#### 39
+<{46}>{48}
+
+#### 40
+Unable to connect to the{01}
+Nintendo Wi-Fi USB Connector.{48}
+
+#### 41
+Check the Wi-Fi USB Connector{01}
+in Nintendo WFC Settings.{48}
+
+#### 42
+<{46}>{48}
+
+#### 43
+Unable to connect to Nintendo WFC.{48}
+
+#### 44
+Check your connection settings{01}
+in Nintendo WFC Settings.{48}
+
+#### 45
+<{46}>{48}
+
+#### 46
+There is no response. The other{01}
+player may have left Nintendo WFC,{48}
+
+#### 47
+or may have removed you{01}
+from their member card.{48}
+
+#### 48
+<{46}>{48}
+
+#### 49
+A communication error ended{01}
+your Nintendo WFC connection.{48}
+
+#### 50
+<{46}>{48}
+
+#### 51
+Disconnecting from Nintendo WFC.{4A}
+
+#### 52
+Disconnected from Nintendo WFC.{48}
+
+#### 53
+Saving data.{01}
+Just a moment.
+
+#### 54
+Good work!{01}
+Did you have fun?
+
+#### 55
+Please come again!
+
+#### 56
+A communication error{01}
+ended the connection.{48}
+
+#### 57
+Disconnecting from Nintendo WFC.{4A}
+
+#### 58
+Disconnected from Nintendo WFC.{48}
+
+#### 59
+Saving data.{01}
+Just a moment.
+
+#### 60
+Oh?{01}
+Did you lose the connection...?
+
+#### 61
+Connect again?
+
+#### 62
+That's too bad.{01}
+Please come again.
+
+#### 63
+<{46}>{48}
+
+#### 64
+<{46}>{48}
+
+#### 65
+Set up a connection,{01}
+then come back again.
+
+#### 66
+Disconnecting from Nintendo WFC.{4A}
+
+#### 67
+Disconnected from Nintendo WFC.{48}
+
+#### 68
+Sorry.{01}
+It looks like you can't connect.
+
+#### 69
+Come play again!
+
+#### 70
+Disconnect from Nintendo WFC?
+
+#### 71
+You'll trade member cards with{01}
+the members here.
+
+#### 72
+You're now friends{01}
+with {47}!{01}
+
+
+#### 73
+You can erase cards you don't{01}
+need in Collection's Friends' Cards.
+
+#### 74
+Sorry, but you couldn't get{01}
+{47}'s member card.
+
+#### 75
+The member card trade is done.
+
+#### 76
+Trading member cards.{01}
+Please wait.{4A}
+
+#### 77
+Connecting now.
+
+#### 78
+{47}, choose to trade{01}
+items or start a battle now.{48}
+
+#### 79
+Which will it be?{01}
+
+
+#### 80
+Choose who to trade items with.{01}
+Pick "End Item Trade" to finish.
+
+#### 81
+The trade is over.
+
+#### 82
+You're wearing this item,{01}
+so you can't give it away.{48}
+
+#### 83
+{47} can't hold any more,{01}
+so you can't give this item.{48}
+
+#### 84
+Give anything else?{01}
+
+
+#### 85
+Give nothing at all?{01}
+
+
+#### 86
+Give these items?{01}
+
+
+#### 87
+{47} is choosing items.{01}
+Please wait.{4A}
+
+#### 88
+The item trade is done.{48}
+
+#### 89
+You got {45}!{01}
+{48}{01}
+
+#### 90
+You got {45}, but{01}
+you can't hold any more.{48}
+
+#### 91
+Reluctantly, you{01}
+gave back {45}.{48}
+
+#### 92
+You got nothing{01}
+from {47}...{48}
+
+#### 93
+{47} is choosing whether{01}
+to trade items. Please wait.
+
+#### 94
+Waiting for the other members.{01}
+Please wait.{4A}
+
+#### 95
+It looks like you don't{01}
+have a friend code yet.{48}
+
+#### 96
+A friend code is a number that{01}
+identifies you in Wi-Fi play.{48}
+
+#### 97
+Register each other's numbers,{01}
+and you can play over Wi-Fi.{48}
+
+#### 98
+Get a friend code?{01}
+
+
+#### 99
+Oh? It looks like you{01}
+already have a friend code.{48}
+
+#### 100
+Your friend code is{01}
+{49}.{48}
+
+#### 101
+Oh? Stopping, then?{48}
+
+#### 102
+These are the members!
+
+#### 103
+{47}, choose{01}
+the rest of the opponents.{48}
+
+#### 104
+{47} is choosing the rest{01}
+of the opponents. Please wait.
+
+#### 105
+{47},{01}
+are these members OK?{01}
+
+
+#### 106
+Checking with {47}.{01}
+Please wait.
+
+#### 107
+{47}, choose{01}
+the board you want to play.{48}
+
+#### 108
+{47} is choosing a board{01}
+to play. Please wait.
+
+#### 109
+{47}, change the rules?
+
+#### 110
+{47} is choosing whether{01}
+to change the rules. Please wait.
+
+#### 111
+Waiting for the other members{01}
+to finish. Please wait.{4A}
+
+#### 112
+Entries are closed.{01}
+You can't join this group.{48}
+
+#### 113
+You'll trade items with {47}.{01}
+Choose the items to give.{48}
+
+#### 114
+Giving {45}.{48}
+
+#### 115
+Waiting for the other members.{01}
+Please wait.{4A}
+
+#### 116
+No members are connected,{01}
+so the connection will end.{48}
+
+#### 117
+Choose how to battle,{01}
+depending on who you're playing.
+
+#### 118
+End the connection?{01}
+
+
+#### 119
+Your trade partner disconnected.{01}
+The item trade will end.{48}
+
+#### 120
+You can connect again and{01}
+return to the current battle.{48}
+
+#### 121
+Connect and return to the battle?{01}
+
+
+#### 122
+Returning to the battle.{01}
+Please wait.{4A}
+
+#### 123
+You couldn't return{01}
+to the battle.{48}
+
+#### 124
+Disconnecting.{01}
+
+
+#### 125
+Disconnected.{48}
+
+#### 128
+Battle again?
+
+#### 129
+Sending data.{01}
+Please wait.{4A}
+
+#### 130
+Data sent.{4A}
+
+#### 131
+Now, choose the members to battle{01}
+from the players connected.{48}
+
+#### 132
+Choose a name to join{01}
+that person's group...{48}
+
+#### 133
+To make a new group,{01}
+choose "Make Group".{48}
+
+#### 134
+Trading items.{01}
+Each member, please choose.
+
+#### 135
+Download battles keep the rules{01}
+and non-friend opponents fixed.{48}
+
+#### 136
+Battle records and friend info{01}
+aren't saved either, so take care.{48}
+
+#### 137
+Choose a board{01}
+from these 2.{48}
+
+#### 138
+Which board will you play?
+
+#### 139
+{47} is choosing to battle{01}
+again or end the connection.{4A}
+
+#### 140
+The connection was lost.{01}
+Returning to the main menu.{48}
+
+#### 141
+The connection was lost.{01}
+Press B to turn the power off.
+
+#### 142
+The host should choose{01}
+"Make Group".{01}
+{01}
+Guests should choose{01}
+the name of the host.
+
+#### 143
+In wireless battles, your{01}
+battle records and your{01}
+opponents' member cards{01}
+are updated.{01}
+{01}
+In download battles, records{01}
+and member cards aren't updated,{01}
+even with a Game Card.{01}
+You can't change the rules either.
+
+#### 144
+{47} asked to trade.{01}
+The item trade will begin.
+
+#### 145
+You can see the items {47}{01}
+chose on the lower screen.{48}
+
+#### 146
+Trade these items?
+
+#### 147
+Waiting for {47} to confirm.{01}
+Please wait.{4A}
+
+#### 148
+The item trade will begin.{48}
+
+#### 149
+The item trade was declined.{01}
+The trade with {47} ends.
+
+#### 150
+You declined the item trade.{01}
+The trade with {47} ends.
+
+#### 151
+You asked {47} to trade.{01}
+The item trade will begin.
+
+#### 152
+In this game, you can keep using{01}
+your friends' member cards, but...{48}
+
+#### 153
+to play Wi-Fi with faraway friends,{01}
+you'll need them...{48}
+
+#### 154
+to register you{01}
+once more.{48}
+
+#### 155
+The host was disconnected,{01}
+so the connection will end.{48}
+
+#### 156
+The host is quitting,{01}
+so the connection will end.{48}
+
+#### 157
+{47} is checking the items.{01}
+Please wait.{4A}
+
+#### 158
+In DS Download Play, some sounds{01}
+and visuals differ depending on{01}
+whether you have the Game Card.{01}
+{01}
+This has no effect on{01}
+the game's progress,{01}
+so don't worry.
+
+#### 159
+Please wait.{4A}

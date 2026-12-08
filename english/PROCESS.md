@@ -447,3 +447,22 @@ How the work is done, in general:
 * Tested in an emulator: lesson 1 (#0-#15), lesson 4 (#86-#105) and lesson
   5 (#106-#123, the widest title), each line read in its balloon.
 
+## WiFiMsg (Wi-Fi, the wireless lobby, trades)
+
+* 158 of the 160 messages translated. #126 and #127 are the developers'
+  notes for a message not yet written ("the warning when the host / a guest
+  disconnects on purpose") and stay in Japanese, like `ThemeParkSysMsg` #76.
+* Found in the code: these messages go through `MsgPanel_ShowTypedMsg`.
+  `MsgPanel_Init` passes its width and height in tiles to `TextBox_Init`,
+  and `MsgPanel_ShowTypedMsg` starts the text one tile inside the frame, so
+  the text gets the whole width: 26 tiles (208 px) or 28 (224 px), 4 tiles
+  high (2 lines). The lobby, Wi-Fi and trade scenes use 28; the member
+  confirmation, the lost-partner screen, the friend code and the download
+  screen use 26. `limits.cfg` gives every message the narrower 206 px.
+  #142, #143 and #158 are longer help texts of up to 9 lines; their window
+  was not found, so they keep to 206 px and 9 lines, the Japanese's own.
+* Words: Wi-Fiコネクション is Nintendo WFC (see `ThemeParkCharaMsg`), Wi-Fi
+  コネクタ the Nintendo Wi-Fi USB Connector, おやき / こき the host / the
+  guests, ダウンロード対戦 a download battle.
+* Tested in an emulator: the lobby's friend code menu (#95-#98) and #7.
+

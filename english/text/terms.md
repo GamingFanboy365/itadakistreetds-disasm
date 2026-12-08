@@ -69,6 +69,9 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 通信ロビー | link lobby |
 | きせかえショップ | Dress-Up Shop |
 | ダウンロードプレイ | DS Download Play |
+| ダウンロード対戦 | download battle |
+| おやき / こき | host / guest |
+| Wi-Fiコネクタ | Nintendo Wi-Fi USB Connector |
 | どこでもカード | Anywhere Card (a literal name: Fortune Street has no such card) |
 | エリアスロット | district slot |
 | 配当 | dividend |
@@ -80,6 +83,11 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 総資産表 | net worth table |
 | 株持ち増資 | stock-up investing (a lesson's name for a trick; no Fortune Street name) |
 | あいのり | piggybacking (likewise) |
+| いただきスロット | Fortune Slots (the arcade's slot machine; no official English name) |
+| あみだドカン | Pipe Ladder (a ladder lottery of warp pipes; likewise) |
+| モンスターコロシアム | Monster Colosseum (the game's own katakana name) |
+| 銀のタロット | Silver Tarot |
+| ハートマーク | a Heart (the suit) |
 
 Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
 Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,
@@ -99,8 +107,15 @@ English names): Kaboom (イオナズン), Hocus Pocus (パルプンテ), Fuddle
 (メダパニ), Bazoom (バシルーラ), Kafrizzle (メラゾーマ), Snooze (ラリホー),
 Zoom (ルーラ), Sweet Breath (あまいいき), Hustle Dance (ハッスルダンス),
 Super High Tension (スーパーハイテンション), seed of luck (ラックのたね),
-goodybag (おどる宝石), Healslime (ホイミスライム). Mario: Mega Mushroom
-(巨大キノコ), Lakitu (ジュゲム), B Dash (Bダッシュ, holding B to run).
+goodybag (おどる宝石), Healslime (ホイミスライム), Chimaera Wing
+(キメラのつばさ); a monster's critical hit (つうこんのいちげき) is "A
+terrific blow!", one of the renderings the English games use. Mario: Mega Mushroom (巨大キノコ),
+Lakitu (ジュゲム), B Dash (Bダッシュ, holding B to run), Goomba (クリボー),
+Warp Pipe (ドカン), Piranha Plant (パックンフラワー), ? Block (ハテナブロック),
+Super Mushroom (スーパーキノコ), Poison Mushroom (どくキノコ). The tarot cards
+take their usual English names (The Emperor, The Wheel of Fortune, The Hanged
+Man, The World, Judgement, The Magician, The Lovers, The Chariot, Strength,
+Death, The Star, The Moon, The Sun).
 
 Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
 Robbin' Hood Ruins, Alefgard; Yoshi's Island, Mario Circuit, Peach's Castle,
