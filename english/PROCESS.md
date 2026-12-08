@@ -376,3 +376,26 @@ How the work is done, in general:
 * Tested in an emulator: the main menu help (Tour Mode, Free Play), the
   greeting (#1), the collection menu help (#11, #19). The friend code,
   Wi-Fi and save messages are checked by `textcheck.py`.
+
+## CardMsg and chanceEventMsg (venture cards)
+
+* All 100 card faces and all 163 effect messages translated.
+* Found in the code: a card's text is three text sprites, one per line,
+  100 px each, in the 12-pixel font (`Chance_LoadCardImage` on the board,
+  `ColleChanceCard_InitTexts` in the collection); the card's message is its
+  id minus 1. Found in the emulator: the sprites start at x 84 in a dark box
+  whose inside ends at x 175, so the box, not the sprite, is the limit.
+  "Anywhere Card!" (89 px as `textcheck.py` counts it) ran from x 84 to x
+  170, so 92 px keeps 2 px clear. The Japanese is at most 86 px.
+* The effect messages are shown by `ChanceEvt_*` through
+  `BoardMsg_ShowMsgAtBottom` and its kin, the windows `GameSysMsg` uses
+  (236 px), and no English message has more lines than its Japanese one.
+* Names: the Dragon Quest spells, items and monsters and the Mario items take
+  their official English names (listed in `text/terms.md`). Bashiruura
+  (バシルーラ) is Bazoom in most English releases (Blasto in Dragon Quest
+  III and VIII). どこでもカード, a card the game lets a player keep, has
+  no Fortune Street counterpart and is called the Anywhere Card.
+* Tested in an emulator: two cards drawn in a free-play game on Castle
+  Trodain, No. 100 ("Get 1 / Anywhere Card!") and No. 81 ("You cast /
+  Fuddle!"). The other cards and the effect messages are checked by
+  `textcheck.py`.

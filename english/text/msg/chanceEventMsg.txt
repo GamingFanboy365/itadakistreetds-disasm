@@ -1,0 +1,656 @@
+#### 0
+Press A to stop{01}
+the district slot.
+
+#### 1
+You can't choose this square.
+
+#### 2
+You can't move to this square.
+
+#### 3
+Next time, {0D} can move{01}
+in either direction.
+
+#### 4
+Roll the die{01}
+and move again!
+
+#### 5
+Choose a destination{01}
+other than a Venture square.
+
+#### 6
+Warp to this square?
+
+#### 7
+Choose who to give 100G to.
+
+#### 8
+Gave {0C}{01}
+100G.
+
+#### 9
+Choose any shop or{01}
+vacant plot to go to.
+
+#### 10
+Choose any Venture{01}
+square to go to.
+
+#### 11
+Every shop {0D} owns{01}
+rose 7% in value.
+
+#### 12
+But {0D} doesn't own{01}
+a single shop.
+
+#### 13
+For 1 turn, fees at everyone's{01}
+shops go up 30%!
+
+#### 14
+For 1 turn, everyone's{01}
+shops are closed!
+
+#### 15
+For 1 turn, fees at everyone's{01}
+shops are half price!
+
+#### 16
+{0D} earns{01}
+{11} x 11G x {12} = {13}G!
+
+#### 17
+Invest?
+
+#### 18
+You chose not to invest.
+
+#### 19
+But {0D} has no shop{01}
+to invest in.
+
+#### 20
+Too bad! You don't have{01}
+the gold to invest.
+
+#### 21
+Every shop {0D} owns{01}
+fell 13% in value!
+
+#### 22
+{0D} pays{01}
+30G x {12} = {14}G!
+
+#### 23
+{0D} earns{01}
+{11} x 50G = {15}G!
+
+#### 24
+Press A to stop{01}
+the district slot.
+
+#### 25
+{0F} district: every shop{01}
+rose 10% in value!
+
+#### 26
+{0D} earns{01}
+{17}G!
+
+#### 27
+Choose a shop to sell{01}
+for twice its value.
+
+#### 28
+Sell this shop.{01}
+OK?
+
+#### 29
+{0D}'s shop{01}
+sold for {18}G.
+
+#### 30
+For 1 turn, fees at {0D}'s{01}
+shops go up 30%!
+
+#### 31
+Choose a shop{01}
+to raise in value.
+
+#### 32
+{0F} district:{01}
+{10}'s value{01}
+rose 20%.
+
+#### 33
+{0D} stopped{01}
+choosing a shop.
+
+#### 34
+Raise this shop's value.{01}
+OK?
+
+#### 35
+Stop choosing a shop?
+
+#### 36
+{0D} got 10 shares{01}
+in the {0F}{01}
+district!
+
+#### 37
+You can sell back a shop for twice{01}
+its value. Sell a shop?
+
+#### 38
+Stop selling a shop{01}
+for twice its value?
+
+#### 39
+You chose not to sell a shop.
+
+#### 40
+Sell this shop for twice its{01}
+value, {18}G?
+
+#### 41
+{0F} district:{01}
+{10}'s value{01}
+rose 50%.
+
+#### 42
+Choose a shop to sell{01}
+for its value + 200G.
+
+#### 43
+Sell this shop for its value{01}
++ 200G, {19}G?
+
+#### 44
+{0D}'s shop{01}
+sold for {19}G.
+
+#### 45
+For 1 turn,{01}
+fees at {0D}'s{01}
+shops are half price!
+
+#### 46
+For 1 turn,{01}
+{0D} gets a commission{01}
+on shop fees.
+
+#### 47
+{0D} earns{01}
+{1A} shops x 27G = {1B}G!
+
+#### 48
+Choose a square with another player.
+
+#### 49
+For 1 turn, fees at everyone's{01}
+shops become 100G!
+
+#### 50
+{0F} district: every shop{01}
+rose 20% in value!
+
+#### 51
+You can sell back a shop for three{01}
+times its value. Sell a shop?
+
+#### 52
+Choose a shop to sell{01}
+for three times its value.
+
+#### 53
+Stop selling a shop for{01}
+three times its value?
+
+#### 54
+Sell this shop for three times{01}
+its value, {1C}G?
+
+#### 55
+{0D}'s shop{01}
+sold for {1C}G.
+
+#### 56
+For 1 turn,{01}
+{0D}'s shops{01}
+are closed.
+
+#### 57
+{0D} can sell stock{01}
+for 35% more. Sell?
+
+#### 58
+You chose not to sell stock.
+
+#### 59
+But {0D}{01}
+doesn't own any stock.
+
+#### 60
+Pay 100G{01}
+to invest?
+
+#### 61
+Too bad! You don't{01}
+have 100G.
+
+#### 62
+Too bad! After paying 100G, you{01}
+wouldn't have the gold to invest.
+
+#### 63
+Every shop in{01}
+the {0F} district{01}
+rose 30% in value!
+
+#### 64
+{0D} can buy any stock{01}
+for 10% more. Buy?
+
+#### 65
+Choose who to give 50G to.
+
+#### 66
+Gave {0C}{01}
+50G.
+
+#### 67
+Every shop in{01}
+the {0F} district{01}
+fell 20% in value!
+
+#### 68
+{0F} district stocks{01}
+fell 10%.
+
+#### 69
+{0F} district stocks{01}
+fell 20%.
+
+#### 70
+{0D} pays{01}
+{1D} shares x 2G = {1E}G!
+
+#### 71
+But {0D}{01}
+doesn't own any stock.
+
+#### 72
+{0F} district:{01}
+{10}'s value{01}
+fell 20%.
+
+#### 73
+But there were no shops{01}
+nearby.
+
+#### 74
+{0D} pays{01}
+{1A} shops x 20G = {1F}G!
+
+#### 75
+{0D} pays{01}
+150G!
+
+#### 76
+Every owned{01}
+{24}{01}
+became a {24}!
+
+#### 77
+But nothing{01}
+happened.
+
+#### 78
+Every shop in{01}
+the {0F} district{01}
+fell 10% in value!
+
+#### 79
+Every shop in{01}
+the {0F} district{01}
+fell 20% in value!
+
+#### 80
+Pay 100G{01}
+to go to the bank?
+
+#### 81
+Choose any square{01}
+to go to.
+
+#### 82
+Pay 100G{01}
+to warp?
+
+#### 83
+Stop warping?
+
+#### 84
+You chose not to warp.
+
+#### 85
+{0D} can buy any stock{01}
+for 10% less. Buy?
+
+#### 86
+{0F} district stocks{01}
+rose 10%.
+
+#### 87
+Get a dividend of 10%{01}
+of the stock you own.
+
+#### 88
+{0D} earns{01}
+{20}G x 10%{01}
+= {21}G!
+
+#### 89
+Get gold worth 20%{01}
+of the stock you own.
+
+#### 90
+{0D} earns{01}
+{20}G x 20% ={01}
+{22}G![14B]
+
+#### 91
+But {0D}{01}
+doesn't own any stock.
+
+#### 92
+{0F} district stocks{01}
+rose 20%.
+
+#### 93
+{0F} district stocks{01}
+rose 30%.
+
+#### 94
+You can buy out any shop or vacant{01}
+plot for five times its value. Buy?
+
+#### 95
+Choose a shop or vacant plot{01}
+to buy for five times its value.
+
+#### 96
+{0D} got 10 shares{01}
+in the {0F}{01}
+district!
+
+#### 97
+Will {0D}{01}
+buy stock?
+
+#### 98
+You chose not to buy stock.
+
+#### 99
+Too bad! You don't have{01}
+the gold to buy stock.
+
+#### 100
+You can buy out any shop or vacant{01}
+plot for six times its value. Buy?
+
+#### 101
+Choose a shop or vacant plot{01}
+to buy for six times its value.
+
+#### 102
+{0D} can sell stock{01}
+for 20% more. Sell?
+
+#### 103
+Got {23}G{01}
+as a salary!
+
+#### 104
+{0D} earns{01}
+{1A} shops x 20G = {1F}G!
+
+#### 105
+You can buy a shop or vacant{01}
+plot no one owns. Buy?
+
+#### 106
+Choose a shop or{01}
+vacant plot to buy.
+
+#### 107
+Buying this shop means selling your{01}
+own. Buy it anyway?
+
+#### 108
+Buy this shop.{01}
+OK?
+
+#### 109
+Stop buying a shop?
+
+#### 110
+You chose not to buy a shop.
+
+#### 111
+But there were no shops{01}
+left unowned.
+
+#### 112
+Too bad! You don't have{01}
+the gold to buy a shop.
+
+#### 113
+You don't have enough{01}
+net worth to buy this shop.
+
+#### 114
+Choose a shop to auction{01}
+for twice its value.
+
+#### 115
+Auction this shop for twice its{01}
+value, {18}G. OK?
+
+#### 116
+You can buy an unowned shop or vacant{01}
+plot for twice its value. Buy?
+
+#### 117
+Choose a shop or vacant plot{01}
+to buy for twice its value.
+
+#### 118
+{0D} earns{01}
+500G!
+
+#### 119
+Got 5 shares in{01}
+every district!
+
+#### 120
+You can buy an unowned shop or vacant{01}
+plot for its value + 200G. Buy?
+
+#### 121
+Choose a shop or vacant plot{01}
+to buy for its value + 200G.
+
+#### 122
+You can buy out any shop or vacant{01}
+plot for three times its value. Buy?
+
+#### 123
+Choose a shop or vacant plot{01}
+to buy for three times its value.
+
+#### 124
+Every owned{01}
+{24}{01}
+became a {24}!
+
+#### 125
+But there was no{01}
+owned {24}!
+
+#### 126
+For 1 turn, everyone else{01}
+can only move 1 square!
+
+#### 127
+{0F} district:{01}
+{10}'s value{01}
+rose 10%.
+
+#### 128
+{0D} clutched the seed of{01}
+luck! A little joy wells{01}
+up...
+
+#### 129
+{0D} clutched{01}
+the seed of luck!
+
+#### 130
+A little joy{01}
+wells up...
+
+#### 131
+Everyone but {0D}{01}
+was blown far away!
+
+#### 132
+{0F}:{01}
+{10}'s value{01}
+fell 50%.
+
+#### 133
+But there isn't enough MP!
+
+#### 134
+{0D} earns{01}
+{11} x 100G = {16}G!
+
+#### 135
+{0D} earns{01}
+100G x {12} = {27}G!
+
+#### 136
+You can invest up to 999G for free.{01}
+Invest?
+
+#### 137
+Choose a shop to invest in.{01}
+(It costs you nothing.)
+
+#### 138
+Everyone else{01}
+swapped places.
+
+#### 139
+{0C} and {0C}{01}
+swapped places.
+
+#### 140
+Too bad! There was only{01}
+one other player.
+
+#### 141
+Too bad!{01}
+Everyone was on the same square.
+
+#### 142
+Everyone got{01}
+an Anywhere Card!
+
+#### 143
+For 1 turn, fees at everyone's{01}
+shops go up 30%!
+
+#### 144
+You can invest with double effect.{01}
+Invest?
+
+#### 145
+Choose a shop to invest in.{01}
+(The effect is doubled.)
+
+#### 146
+Everyone gathered{01}
+at {0C}'s square.
+
+#### 147
+Which district's stock will you raise?
+
+#### 148
+You can buy out any shop or vacant{01}
+plot for four times its value. Buy?
+
+#### 149
+Choose a shop or vacant plot{01}
+to buy for four times its value.
+
+#### 150
+The present was{01}
+an Anywhere Card!
+
+#### 151
+{0D} got{01}
+an Anywhere Card!
+
+#### 152
+The present was{01}
+4 suits!
+
+#### 153
+{0D} now has{01}
+all 4 suits!
+
+#### 154
+Too bad! You can't hold{01}
+any more Anywhere Cards!
+
+#### 155
+{0D} got 20 shares{01}
+in the {0F}{01}
+district!
+
+#### 156
+For 1 turn,{01}
+{0D} gets a big commission{01}
+on shop fees.
+
+#### 157
+For 1 turn,{01}
+fees at {0D}'s shops{01}
+are doubled!
+
+#### 158
+{0D} earns{01}
+50G!
+
+#### 159
+Every shop {0D} owns{01}
+rose 10G in value!
+
+#### 160
+Get gold worth 10% of{01}
+your shops' value.
+
+#### 161
+{0D} earns{01}
+{4F}G x 10%{01}
+= {50}G!
+
+#### 162
+But there were no shops{01}
+left to buy.

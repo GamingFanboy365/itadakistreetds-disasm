@@ -1,0 +1,494 @@
+#### 0
+{01}
+Change course!{01}
+
+
+#### 1
+B Dash!{01}
+Move again!{01}
+
+
+#### 2
+Warp anywhere{01}
+but a Venture{01}
+square!
+
+#### 3
+Give someone{01}
+100G!{01}
+
+
+#### 4
+Go to any shop{01}
+or vacant plot!{01}
+
+
+#### 5
+Go to any{01}
+Venture{01}
+square!
+
+#### 6
+Big luck!{01}
+Shop values{01}
+up 7%!
+
+#### 7
+National{01}
+30%-Up Day!{01}
+Move again!
+
+#### 8
+Snooze on{01}
+every shop!{01}
+Move again!
+
+#### 9
+National{01}
+Half-Price Day!{01}
+Move again!
+
+#### 10
+Cash-in chance!{01}
+Your roll x 11G{01}
+from everyone!
+
+#### 11
+Invest chance!{01}
+Invest in any{01}
+shop you like!
+
+#### 12
+Awful luck!{01}
+Shop values{01}
+down 13%!
+
+#### 13
+Bad luck!{01}
+Give everyone{01}
+30G each!
+
+#### 14
+Cash-in chance!{01}
+Get your roll{01}
+x 50G!
+
+#### 15
+Recovery!{01}
+3 districts'{01}
+prices recover!
+
+#### 16
+Bonus!{01}
+Get half your{01}
+salary!
+
+#### 17
+Sell a shop to{01}
+the bank for{01}
+twice its value!
+
+#### 18
+Late-night{01}
+rates!{01}
+
+
+#### 19
+Raise any{01}
+shop's value{01}
+by 20%!
+
+#### 20
+Get 20 shares{01}
+in a district!{01}
+
+
+#### 21
+Refund at{01}
+double value{01}
+chance!
+
+#### 22
+Mega Mushroom!{01}
+Raise a shop's{01}
+value 50%!
+
+#### 23
+Sell a shop to{01}
+the bank for{01}
+value + 200G!
+
+#### 24
+Half-Price{01}
+Service Day!{01}
+
+
+#### 25
+Super lucky!{01}
+Get lots of{01}
+commission!
+
+#### 26
+Special income!{01}
+Get 27G per{01}
+shop you own!
+
+#### 27
+A goodybag{01}
+appeared!{01}
+
+
+#### 28
+Warp to where{01}
+another player{01}
+is!
+
+#### 29
+National 100G{01}
+Flat-Fee Day!{01}
+Move again!
+
+#### 30
+A district's{01}
+shop values{01}
+rise 10%!
+
+#### 31
+A district's{01}
+shop values{01}
+rise 20%!
+
+#### 32
+Refund at{01}
+triple value{01}
+chance!
+
+#### 33
+Sweet Breath!{01}
+Shops closed!{01}
+
+
+#### 34
+Sell any{01}
+stock for{01}
+35% more!
+
+#### 35
+Invest chance!{01}
+Pay 100G to{01}
+invest!
+
+#### 36
+A district's{01}
+shop values{01}
+rise 30%!
+
+#### 37
+Buy any{01}
+stock for{01}
+10% more!
+
+#### 38
+Give someone{01}
+50G!{01}
+
+
+#### 39
+Huge flood!{01}
+
+
+#### 40
+A district's{01}
+stock falls 10%!{01}
+
+
+#### 41
+A district's{01}
+stock falls 20%!{01}
+
+
+#### 42
+Asset tax!{01}
+Pay 2G per{01}
+share!
+
+#### 43
+You cast{01}
+Kaboom!{01}
+
+
+#### 44
+Business tax!{01}
+Pay 20G{01}
+per shop!
+
+#### 45
+Surprise cost!{01}
+Speeding fine:{01}
+pay 150G!
+
+#### 46
+You cast{01}
+Hocus Pocus!{01}
+
+
+#### 47
+A district's{01}
+shop values{01}
+fall 10%!
+
+#### 48
+A district's{01}
+shop values{01}
+fall 20%!
+
+#### 49
+Move again as{01}
+far as you{01}
+just moved!
+
+#### 50
+Move 1 more!{01}
+{01}
+
+
+#### 51
+Move 2 more!{01}
+{01}
+
+
+#### 52
+Cast Zoom and{01}
+warp to{01}
+the bank!
+
+#### 53
+Pay 100G to{01}
+go to{01}
+the bank!
+
+#### 54
+Move again with{01}
+free-visit{01}
+service!
+
+#### 55
+Move again with{01}
+half-price{01}
+service!
+
+#### 56
+Warp anywhere{01}
+you like!{01}
+
+
+#### 57
+Pay 100G to{01}
+warp anywhere{01}
+but a Venture!
+
+#### 58
+Buy any{01}
+stock for{01}
+10% less!
+
+#### 59
+A district's{01}
+stock rises 10%!{01}
+
+
+#### 60
+Get a 10%{01}
+stock dividend!{01}
+
+
+#### 61
+Get a 20%{01}
+stock dividend!{01}
+
+
+#### 62
+A district's{01}
+stock rises 20%!{01}
+
+
+#### 63
+A district's{01}
+stock rises 30%!{01}
+
+
+#### 64
+5x buyout{01}
+chance!{01}
+
+
+#### 65
+Get 10 shares{01}
+of the priciest{01}
+stock!
+
+#### 66
+Buy any{01}
+stock you like!{01}
+
+
+#### 67
+Super High{01}
+Tension!
+
+#### 68
+Sell any{01}
+stock for{01}
+20% more!
+
+#### 69
+Sudden{01}
+promotion!{01}
+Get a salary!
+
+#### 70
+Windfall!{01}
+{01}
+
+
+#### 71
+Subsidy!{01}
+Get 20G{01}
+per shop!
+
+#### 72
+Shop buyout{01}
+chance!{01}
+
+
+#### 73
+Auction a shop{01}
+of yours at{01}
+twice its value!
+
+#### 74
+Buy a shop{01}
+for twice{01}
+its value!
+
+#### 75
+Got treasure!{01}
+It sold for{01}
+500G!
+
+#### 76
+Get 5 shares{01}
+in every{01}
+district!
+
+#### 77
+Buy a shop{01}
+for its value{01}
++ 200G!
+
+#### 78
+3x buyout{01}
+chance!{01}
+
+
+#### 79
+Building boom!{01}
+{01}
+
+
+#### 80
+You cast{01}
+Fuddle!{01}
+
+
+#### 81
+A seed of luck{01}
+brought joy to{01}
+shops nearby!
+
+#### 82
+You cast{01}
+Bazoom!{01}
+
+
+#### 83
+You cast{01}
+Kafrizzle!
+
+#### 84
+Cash-in chance!{01}
+Get your roll{01}
+x 100G!
+
+#### 85
+Forced gift!{01}
+Take 100G from{01}
+everyone!
+
+#### 86
+A gift from{01}
+the bank!{01}
+Get 50G!
+
+#### 87
+Shuffle!{01}
+{01}
+
+
+#### 88
+Anywhere Card{01}
+typhoon!{01}
+
+
+#### 89
+Late-night{01}
+rates at{01}
+every shop!
+
+#### 90
+A Healslime{01}
+appeared!{01}
+
+
+#### 91
+Lakitu{01}
+appears!{01}
+
+
+#### 92
+Hustle Dance!{01}
+The shops{01}
+perk up!
+
+#### 93
+Master Builder!
+
+#### 94
+Party time!{01}
+Everyone{01}
+gather!
+
+#### 95
+All rush to{01}
+someone else's{01}
+square!
+
+#### 96
+Raise any{01}
+district's stock{01}
+by 20%!
+
+#### 97
+4x buyout{01}
+chance!{01}
+
+
+#### 98
+Lucky present!{01}
+What's{01}
+inside?
+
+#### 99
+Get 1{01}
+Anywhere Card!{01}
+

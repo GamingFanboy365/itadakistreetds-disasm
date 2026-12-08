@@ -130,7 +130,8 @@ Done: `GameSysMsg` (the board's system messages) and `ThemeParkSysMsg` (the
 menus: opponent select and the character profiles, the board descriptions,
 rule help, turn order, results and awards, member cards and friends,
 records, collection, the music titles, the member registration) and
-`ThemeParkCharaMsg` (the hub host's lines and the menu help). Message
+`ThemeParkCharaMsg` (the hub host's lines and the menu help), `CardMsg`
+(the venture cards) and `chanceEventMsg` (what each card does). Message
 #76 of `ThemeParkSysMsg`, a row of あ, is a test string and stays as it is.
 
 ### Inserted words

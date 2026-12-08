@@ -68,6 +68,11 @@ same way, but the Japanese text here talks about a shrine and a bar.
 | 中断セーブ / 中断データ | suspend save / suspend data |
 | 通信ロビー | link lobby |
 | ダウンロードプレイ | DS Download Play |
+| どこでもカード | Anywhere Card (a literal name: Fortune Street has no such card) |
+| エリアスロット | district slot |
+| 配当 | dividend |
+| 払いもどし | refund (selling a shop back) |
+| 買い取り | buyout |
 
 Character names: Mario, Luigi, Princess Peach, Princess Daisy, Yoshi, Birdo,
 Toad, Donkey Kong, Wario, Waluigi, Bowser; Slime, Platypunk, Princessa,
@@ -81,6 +86,14 @@ Erdrick, Hargon, Moonbrooke, Zamoksva, Roundbeck, Nera, Pickham, Alexandria,
 the Alberts, Maella Abbey, the Templars, Murdaw, the Plob, Slimenia; the
 Mushroom Kingdom, Toadsworth, the Toads, the Koopa Troop, Sarasaland,
 Tatanga, the Piantas.
+
+Dragon Quest spells, items and monsters on the venture cards (the official
+English names): Kaboom (イオナズン), Hocus Pocus (パルプンテ), Fuddle
+(メダパニ), Bazoom (バシルーラ), Kafrizzle (メラゾーマ), Snooze (ラリホー),
+Zoom (ルーラ), Sweet Breath (あまいいき), Hustle Dance (ハッスルダンス),
+Super High Tension (スーパーハイテンション), seed of luck (ラックのたね),
+goodybag (おどる宝石), Healslime (ホイミスライム). Mario: Mega Mushroom
+(巨大キノコ), Lakitu (ジュゲム), B Dash (Bダッシュ, holding B to run).
 
 Boards: Castle Trodain, Ghost Ship, Colossus, Mt. Magmageddon, Slimenia,
 Robbin' Hood Ruins, Alefgard; Yoshi's Island, Mario Circuit, Peach's Castle,
