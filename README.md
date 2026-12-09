@@ -124,3 +124,12 @@ english/               English translation patch, kept separate from the disasse
 ## Legal
 
 The ROM, its file system and any extracted graphics/audio/text are never committed: you need your own dump. `asm/` contains the disassembled program code generated from that ROM by the tools here.
+
+The CC0 dedication in `LICENSE` covers only what this project's contributors wrote themselves and are able to give away: the tools and the documentation and wiki. It cannot cover, and does not grant any rights in:
+
+* the game itself and anything taken from it: its code (including the disassembly in `asm/`), graphics, music and text;
+* the names, titles and logos of the game and of the series and characters in it (Itadaki Street, Fortune Street, Super Mario, Dragon Quest and others), which belong to their owners;
+* the English patch's redrawn graphics, such as the FORTUNE STREET title logo: they are drawn into the game's own images, in their palettes and style, and the title logo is built around the original logo's art, so they remain based on the owners' work;
+* the English text, which is a translation of the game's script.
+
+This is an unofficial fan project with no connection to the game's publishers.
