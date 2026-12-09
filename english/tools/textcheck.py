@@ -30,7 +30,9 @@ differ from the Japanese message (arguments included) (a missing {48} page break
 placeholder is a bug; an added or removed {01} newline is fine).  A message
 file's limits.cfg line may end in lines=<n>, the most lines its window shows
 (a final {01} with nothing after it starts no line), and then marker=<px>: the
-most the window's last line may hold, where the page marker is drawn.
+most the window's last line may hold, where the page marker is drawn.  It
+may also end in arrow=<px>: the most a line that waits for a button ({48})
+may hold, where the window draws its arrow after the line's text.
 
 english/text/strings/<module>.txt (inserted words, english/tools/strings.py)
 are checked the same way; their limits.cfg ranges are RAM addresses in hex,
@@ -79,15 +81,18 @@ def load_limits(path):
     """{file: [(lo, hi, px, font)]}; font is None (12-pixel message font), 'fixed10' or 'bg'.
     The pseudo-file 'board' has (kind, px, font); 'lines' is {file: [(lo, hi, most lines)]}
     and the marker=<px> limit of the last line (or None), from the optional
-    lines=<n> and marker=<px> words of a message file's line."""
+    lines=<n> and marker=<px> words of a message file's line; 'arrow' is
+    {file: [(lo, hi, px)]}, from the optional arrow=<px> word."""
     lim = {}
     lines = lim.setdefault('lines', {})
+    arrows = lim.setdefault('arrow', {})
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.split('#', 1)[0].split()
         if not line: continue
         nl = [t for t in line if t.startswith('lines=')]
         mk = [t for t in line if t.startswith('marker=')]
-        line = [t for t in line if not t.startswith(('lines=', 'marker='))]
+        ar = [t for t in line if t.startswith('arrow=')]
+        line = [t for t in line if not t.startswith(('lines=', 'marker=', 'arrow='))]
         if mk and not nl: sys.exit('%s:%d: marker= needs lines=' % (path, n))
         f, rng, px = line[0], line[1], line[-1]
         if nl:
@@ -95,6 +100,11 @@ def load_limits(path):
             lo, _, hi = rng.partition('-')
             lines.setdefault(f, []).append((0 if lo == '*' else int(lo), 1 << 40 if lo == '*' else int(hi or lo),
                                             int(nl[0][6:]), int(mk[0][7:]) if mk else None))
+        if ar:
+            if not f.startswith('msg/'): sys.exit('%s:%d: arrow= is for message files' % (path, n))
+            lo, _, hi = rng.partition('-')
+            arrows.setdefault(f, []).append((0 if lo == '*' else int(lo), 1 << 40 if lo == '*' else int(hi or lo),
+                                             int(ar[0][6:])))
         font = line[2] if len(line) == 4 else None
         if font not in (None, 'fixed10', 'bg'): sys.exit('%s:%d: unknown font %s' % (path, n, font))
         if f == 'board':
@@ -244,6 +254,12 @@ def main():
                 w = line_width(segs[most - 1].strip('\n'), inv, gw, set(), pitch, ph)
                 if w > mark:
                     print('%s #%d: line %d is %d px > %d (the page marker): %s' % (rel, k, most, w, mark, segs[most - 1].strip())); bad += 1
+            arrow = next((px for lo, hi, px in limits['arrow'].get(rel, []) if lo <= k <= hi), None)
+            for i, sg in enumerate(segs):
+                if arrow is None or '{48}' not in sg: continue
+                w = line_width(sg.strip('\n'), inv, gw, set(), pitch, ph)
+                if w > arrow:
+                    print('%s #%d: line %d is %d px > %d (the arrow): %s' % (rel, k, i + 1, w, arrow, sg.strip())); bad += 1
             for ln in text.split('{01}'):
                 missing = set()
                 w = line_width(ln.strip('\n'), inv, gw, missing, pitch, ph)

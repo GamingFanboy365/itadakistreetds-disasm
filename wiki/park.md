@@ -19,7 +19,7 @@ Greeting texts (`ScenePark_Update` shows C1 with `MsgPanel_ShowTypedMsg`):
 | Id | Text |
 |---|---|
 | 0 | いただきストリートへ　ようこそ！ *(Welcome to Fortune Street!)* |
-| 1 | 今日は　何をして　遊びますか？ *(What would you like to play today?)* |
+| 1 | 今日は　何をして　遊びますか？ *(What do you want to play today?)* |
 | 2 | おかえりなさい！ *(Welcome back!)* |
 | 3 | こんどは　何をして　遊びますか？ *(What would you like to play next?)* |
 
@@ -87,7 +87,7 @@ Shop:
 | Id | Text |
 |---|---|
 | 0 | きせかえショップに　ようこそ！ *(Welcome to the Dress-Up Shop!)* |
-| 1 | ここでは　ゲームでためたコインでアイテムを買ったり　売ったりできるの。 *(Here you can buy and sell items using coins you've saved in games.)* |
+| 1 | ここでは　ゲームでためたコインでアイテムを買ったり　売ったりできるの。 *(Here you can buy and sell items using coins you saved in games.)* |
 | 2 | あなたの　持っているアイテムにきがえることも　できるわよ。 *(You can also dress up in items you have.)* |
 | 3 | 今日は　どんな　ご用かしら？ *(What can I do for you today?)* |
 | 4 | 他に　何かご用は　あるかしら？ *(Anything else I can do for you?)* |

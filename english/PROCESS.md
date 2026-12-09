@@ -373,6 +373,10 @@ How the work is done, in general:
   Wi-Fiコネクション with three more (`[318][319][31A]`). The English writes
   Wi-Fi in the Latin font and Wi-Fiコネクション as Nintendo WFC, the short
   form Nintendo itself used for Nintendo Wi-Fi Connection.
+* A line that waits for A ({48}) has the panel's arrow after it, 3 px past
+  the text and 7 px wide (seen in an emulator), so `limits.cfg`'s
+  `arrow=196` holds such a line to 196 px: #1 is "What do you want to
+  play today?" and #49 "{47} is now registered.".
 * Tested in an emulator: the main menu help (Tour Mode, Free Play), the
   greeting (#1), the collection menu help (#11, #19). The friend code,
   Wi-Fi and save messages are checked by `textcheck.py`.
@@ -405,6 +409,9 @@ How the work is done, in general:
 * All 20 messages translated. #0-#9 are shown in the hub's panel; #10-#19
   in the shop, in a panel `MsgWin_InitPanel` opens with the same size (26
   tiles, two lines), so 206 px a line.
+* The arrow after a {48} line holds those lines to 196 px (`arrow=196`,
+  as `ThemeParkCharaMsg`): #1's second line is "using coins you saved in
+  games.", whose arrow now stays inside the panel (seen in an emulator).
 * Tested in an emulator: the hub's help line, the greeting (#0-#3), the
   menu help (#6, #7) and #18 on the sell screen.
 * Not translated, and why: `MultiPlayMsg` (a lobby with warp pipes) is in
@@ -1006,6 +1013,21 @@ How the work is done, in general:
   only in row 0, so STOCK starts on a tile row the frame does not reach.
 * Checked in an emulator: the stock list (District, Price, Value, Fees,
   Max cap.).
+* The shop panel at the top right of the board, shown when a player lands
+  on a shop, is `mise.isc` (12 wide: お店価格, 買い物料, 増資あまり) with
+  `mise_area_kabu.isc` (the 株価 tab) and `mise_area_moji.isc` (the エリア
+  tab, the same cells as `kyoubai_miniinfo3.isc`). These maps, and
+  `mise_owner`, `mise_mass`, `mark_mark`, `mark_win` and the `chance_*`
+  maps, were missing from the users, so the tool gave their tiles to new
+  words and the panel drew other panels' letters. With every map listed,
+  the words need more tiles than are free, so the tileset is marked
+  `merge`: a tile that draws the same as an earlier one (flipped or not)
+  is dropped and its maps name the earlier tile (only the maps that change
+  are written). `mise.isc` draws Value, Fees and Max cap. at the same place
+  in their tiles as `kabu_area0.isc`, so the two panels share those tiles.
+  The 株価 tab over the panel's top edge is drawn art (`tab_price.txt`,
+  Price outlined as the Japanese, on the edge's own colours), and
+  `mise_area_moji.isc` follows `kyoubai_miniinfo3.isc` (Dist.).
 
 ## The board's standings and status screens (sys/bg/info_all, info_my)
 

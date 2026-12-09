@@ -17,6 +17,10 @@ the boxes to rewrite:
                                    a tile none of them names may be reused)
     keep <tile> <a-b> ...          tiles the game's code names itself (never
                                    reused)
+    merge                          a tile the same as an earlier one (as it is
+                                   or flipped) is named by that one in every
+                                   user, so it is free (only for a set whose
+                                   tiles the code names only through `keep`)
     follow <isc> ...               users that show the redrawn tiles in
                                    another place or palette (a highlighted
                                    tab): their cells naming a tile that the
@@ -78,7 +82,7 @@ def load_cfg(path):
         if not s.strip() or s.lstrip().startswith('#'): continue
         p = s.split()
         if p[0] == 'tiles':
-            cur = {'icg': p[1], 'icl': [], 'base': 0, 'users': [], 'maps': {}, 'keep': set(), 'follow': []}
+            cur = {'icg': p[1], 'icl': [], 'base': 0, 'users': [], 'maps': {}, 'keep': set(), 'follow': [], 'merge': False}
             k = 2
             while k < len(p):
                 if p[k] == 'palette': cur['icl'].append(p[k + 1]); k += 2
@@ -89,6 +93,8 @@ def load_cfg(path):
         if cur is None: sys.exit('%s:%d: no "tiles" line yet' % (path, n))
         if p[0] == 'users':
             cur['users'] += p[1:]; continue
+        if p[0] == 'merge':
+            cur['merge'] = True; continue
         if p[0] == 'follow':
             cur['follow'] += p[1:]
             cur['users'] += [u for u in p[1:] if u not in cur['users']]; continue
@@ -230,6 +236,22 @@ def rebuild(files, tset, only=None):
     maps = {}
     for u in tset['users']:
         maps[u] = read_map(files, u, tset['base'])
+    merged = set()
+    if tset['merge']:                           # a tile the same as an earlier one (flipped or
+        first = {}                              # not) is named by that one instead, and is free
+        named = {v & 0x3FF for e in maps.values() for v in e} | tset['keep']
+        for t in range(ntiles):
+            if t not in named: continue
+            px = tile_px(tiles, t)
+            hit = None if t in tset['keep'] else next(((t0, h, v) for h in (0, 1) for v in (0, 1)
+                                                       for t0 in [first.get(bytes(flip(px, h, v)))] if t0 is not None), None)
+            if hit is None: first.setdefault(bytes(px), t); continue
+            t0, h, v = hit                      # px is t0's pixels flipped by h, v
+            for u, e in maps.items():
+                for i, x in enumerate(e):
+                    if x & 0x3FF == t:
+                        e[i] = x & 0xF000 | t0 | ((x >> 10 & 1) ^ h) << 10 | ((x >> 11 & 1) ^ v) << 11
+                        merged.add(u)
     refs = {}                                   # tile -> {(map, index)}
     for u, e in maps.items():
         for i, v in enumerate(e): refs.setdefault(v & 0x3FF, set()).add((u, i))
@@ -361,7 +383,8 @@ def rebuild(files, tset, only=None):
         maps[name][i] = t | h << 10 | v << 11 | pal << 12
     for t in pool:
         if t in freed: tiles[t * 32:t * 32 + 32] = bytes(32)
-    return tiles, {n: [shift(v, tset['base']) for v in maps[n]] for n in list(tset['maps']) + tset['follow']}, len(freed), used_unnamed
+    out = list(tset['maps']) + tset['follow'] + sorted(merged)
+    return tiles, {n: [shift(v, tset['base']) for v in maps[n]] for n in out}, len(freed), used_unnamed
 
 def main():
     ap = argparse.ArgumentParser()

@@ -3,7 +3,7 @@ Welcome to the Dress-Up Shop!{48}
 
 #### 1
 Here you can buy and sell items{01}
-using coins you've saved in games.{48}
+using coins you saved in games.{48}
 
 #### 2
 You can also dress up{01}

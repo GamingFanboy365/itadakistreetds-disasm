@@ -2,7 +2,7 @@
 Welcome to Fortune Street!{48}
 
 #### 1
-What would you like to play today?{48}
+What do you want to play today?{48}
 
 #### 2
 Welcome back!{48}
@@ -184,7 +184,7 @@ Please enter the name{01}
 of the friend to register.{48}
 
 #### 49
-{47} has been registered.{48}
+{47} is now registered.{48}
 
 #### 50
 You can check or change names{01}
