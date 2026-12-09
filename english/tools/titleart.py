@@ -21,7 +21,7 @@ import labels as L
 
 SPR, PAL = 'Other_scene/title/v128_title_obj_00', 'Other_scene/title/title_obj_00.icl'
 SS = 4                                          # drawn at 4x, then averaged
-LINES = [(48, 12, 171, 45), (48, 50, 181, 83)]   # each line's inside: x0, y0, x1, y1
+LINES = [(48, 12, 181, 45), (48, 50, 181, 83)]   # each line's inside: x0, y0, x1, y1 (the same width)
 GRAD = [249, 41, 34, 39, 47, 42, 37, 46, 54, 44, 56, 60, 64, 65]   # the kana's, a row each
 WHITE, NAVY, MAGENTA, RIM = 255, 128, 69, 254
 

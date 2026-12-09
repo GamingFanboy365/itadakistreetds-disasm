@@ -1231,6 +1231,14 @@ How the work is done, in general:
   from an ellipse fitted to the rows above and below the word (centre
   39.5, 152.5; half-axes 18.7 x 14.26). Comment then goes over it with
   `bg=-1`.
+* The play time's colons (`hacks/timecolon.s`): each is a text sprite of
+  ： (0xFF1A), right-aligned, between the hours, minutes and seconds. The
+  English 10x10 font's colon is 1 px wide with a 3 px advance, where the
+  Japanese one is 2 px wide in a 10 px cell, so the colon moved right
+  until it touched the next number. The sprites' x positions in
+  `MemberCard_Draw` and `ParkWelcome_DrawOam` (the member list's card, still
+  and sliding in) are 4 px less, which puts each colon in the middle of its
+  gap, 2 px from either number (seen in an emulator on the member list).
 * The three green labels are bold (`bold=1`) with a solid dark-green
   outline (6) round them, so they read like the heavy Japanese ones. Bold
   widens each stroke a pixel to the right, except where that would close a
@@ -1447,7 +1455,8 @@ How the work is done, in general:
 * The title logo, `v128_title_obj_00`: one 240 x 128 cell of twelve 8bpp
   pieces, its own 255 colours. いただきストリート becomes FORTUNE / STREET
   (the series' English name; DS, the banner's DRAGON QUEST and SUPER MARIO
-  stay). `english/tools/titleart.py` draws the words in the kana's look,
+  stay). Both words are drawn 133 px wide (x 48 to 181), as the kana's two
+  lines reach about as far right; the ® and Mario stay clear. `english/tools/titleart.py` draws the words in the kana's look,
   measured from the ROM: an inside white for its top 38% and then a row
   each of the kana's pinks (249, 41, 34, ... 65) down to magenta 69, a navy
   outline (128) about three pixels wide and a one-pixel white rim (254).
