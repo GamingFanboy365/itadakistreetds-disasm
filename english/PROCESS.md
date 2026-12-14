@@ -133,6 +133,12 @@ How the work is done, in general:
   The second line of a building panel goes through `swprintf` (a
   16-character buffer), so `%ld` stays ASCII and `%` elsewhere becomes the
   full-width ％.
+* Later: the rule above also caught the `%02ld` of the suspend panel's date
+  (ov00 `0x02225382`, `20%02ld/%ld/%ld`), which showed as "20%02ld/8/1".
+  The tool now keeps any printf conversion (`%ld`, `%02ld`, `%ls`, ...)
+  ASCII, and stops if a string's conversions differ from the Japanese
+  string's, since `swprintf` reads its arguments by them. Checked in an
+  emulator: the panel reads "Date Played 2008/1/1".
 * Names follow Fortune Street where that game has the same square: Bank,
   Shop, Vacant Plot, Spade, Heart, Diamond, Club, Change-of-suit, Venture,
   Take-a-break, Boon (ラッキー), Boom (超ラッキー), Arcade, Stockbroker,
@@ -157,6 +163,35 @@ How the work is done, in general:
   lines are checked by `textcheck.py`: 84 px on the panel, 120 px in the
   menu, which is the width of the Japanese's longest line there).
 * Not done yet: the casino monsters, spells and avatar parts.
+
+## Message buffers and the board crash (hacks/msgbudget.s)
+
+* Reported: random crashes while playing a board, on a DS through
+  TWiLightMenu++ and on a DSPico. Not seen in an emulator.
+* Found in the code: `Msg_LoadString` and `Msg_LoadTalkString` expand every
+  message's control codes (`Msg_ExpandControlCodes`, `0x02050E88`) into a
+  heap buffer sized by `Msg_CalcExpandedLength` (`0x02051948`): one
+  character per plain character, and per control code the number in a table
+  at `0x020B7F80`. For a code that inserts a word that number is the longest
+  Japanese word: 7 for a district (`{0F}`), square or shop (`{10}`),
+  building (`{2D}`), shop grade (`{24}`) or player name, 12 for the board
+  (`{36}`), 10 for a dress-up item (`{45}`), 3 for a spell (`{43}`).
+  `Msg_AppendUtf16String` copies the word without a limit. "General Store",
+  "Estate Agency", "Port Prospect" or "Castle Trodain" ran past the buffer
+  into the next block's header in the heap (`NNS_FndCreateExpHeapEx`, one heap
+  for the whole arena).
+* Why only on hardware: the header's pointers became letters (glyph codes
+  such as `0x00C1`). The heap later followed them. On a DS the MPU leaves
+  `0x00000000`–`0x00FFFFFF` unmapped, so the read aborts. DeSmuME maps the
+  ITCM there and does not emulate the MPU, so it read on.
+* Shown in an emulator: a 13-letter player name before "It's …'s turn."
+  broke the heap (a block's size became `0x0392D61C`; the lists of free and
+  used blocks no longer tiled the arena). The same run without the long name
+  stayed whole.
+* Fix: every code that inserts a word now counts 48 characters (the longest
+  English word is 25, a dress-up item). That costs a few hundred bytes per
+  message while it is shown. The same test now leaves the heap whole, and
+  the message reads "It's ABCDEFGHIJKLM's turn."
 
 ## Board, district and shop names
 

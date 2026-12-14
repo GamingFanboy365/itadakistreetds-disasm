@@ -16,7 +16,8 @@ runs to the end of the line, or to two or more spaces and a `#` (a note, such
 as the Japanese); `#` starts a comment line; `\\n` is a line break.  ASCII
 punctuation is turned into the full-width characters the game's UTF-16 to
 glyph table knows (ASCII other than letters, digits, space, + and - would draw as '－').  A
-printf conversion (%ld, %d, %s) stays ASCII: some lines go through swprintf.
+printf conversion (%ld, %d, %ls, %02ld) stays ASCII: some lines go through
+swprintf, and each line must have the conversions its Japanese has, in order.
 
 usage:
   strings.py dump <module> [--extract d] [--all]   list the module's strings
@@ -78,11 +79,20 @@ FULL = {'!': 0xFF01, '?': 0xFF1F, '.': 0xFF0E, ',': 0xFF0C, "'": 0x2019, '"': 0x
         ':': 0xFF1A, ';': 0xFF1B, '%': 0xFF05, '&': 0xFF06, '/': 0xFF0F, '(': 0xFF08,
         ')': 0xFF09, '=': 0xFF1D, '<': 0xFF1C, '>': 0xFF1E, '_': 0xFF3F}
 
+# A printf conversion: % [flags] [width] [l] d/s (the game's swprintf formats
+# use %ld, %d, %ls and %02ld).
+CONV = re.compile(r'%[-+ 0#]*[0-9]*l?[ds]')
+
+def convs(b):
+    """The ASCII printf conversions of a UTF-16LE string (to its terminator)."""
+    t = b.decode('utf-16-le', 'replace').split('\0', 1)[0]
+    return CONV.findall(t)
+
 def encode(text):
     out = []
     text = text.replace('\\n', '\n')         # "\n" in a line: a line break
     for i, c in enumerate(text):
-        if c == '%' and re.match(r'%l?[ds]', text[i:]): out.append(ord(c))
+        if c == '%' and CONV.match(text, i): out.append(ord(c))
         elif c == '\n': out.append(0x0A)
         elif c in FULL: out.append(FULL[c])
         elif c.isascii() and not (c.isalnum() or c in ' +-'):
@@ -175,6 +185,9 @@ def apply(a):
                     sys.exit('%s: the word at %08X (%08X) does not point at a string in %s' % (where, addr, old, mod))
                 try: new = encode(text)
                 except ValueError as e: sys.exit('%s: %s' % (where, e))
+                jp = bytes(d[old - base:old - base + read_u16z(d, old - base) + 2])
+                if convs(new) != convs(jp):
+                    sys.exit('%s: conversions %s, the Japanese has %s' % (where, convs(new), convs(jp)))
                 if new not in shared: shared[new] = put(new)
                 struct.pack_into('<I', d, off, shared[new]); slots += 1
                 continue
@@ -186,6 +199,8 @@ def apply(a):
                     sys.exit('%s: the %d characters at %08X are not one string and zeros' % (where, size, addr))
                 try: new = encode(text)
                 except ValueError as e: sys.exit('%s: %s' % (where, e))
+                if convs(new) != convs(bytes(d[off:off+old])):
+                    sys.exit('%s: conversions %s, the Japanese has %s' % (where, convs(new), convs(bytes(d[off:off+old]))))
                 if len(new) > 2 * size:
                     sys.exit('%s: %d characters > %d (with the terminator)' % (where, len(new) // 2, size))
                 d[off:off+2*size] = new + bytes(2 * size - len(new)); inplace += 1
@@ -196,6 +211,8 @@ def apply(a):
             full, _, short = text.partition('|') if field else (text, '', '')
             try: new, alt = encode(full), encode(short) if short else None
             except ValueError as e: sys.exit('%s: %s' % (where, e))
+            if convs(new) != convs(bytes(d[off:off+room])):
+                sys.exit('%s: conversions %s, the Japanese has %s' % (where, convs(new), convs(bytes(d[off:off+room]))))
             if len(new) <= room and not alt:
                 d[off:off+room] = new + bytes(room - len(new)); inplace += 1
                 continue
