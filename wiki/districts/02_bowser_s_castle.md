@@ -12,6 +12,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
+The little brown walkers that are usually the first thing to get in Mario's way.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 39 | ぶき屋 *(Weapon Shop)* | 120 | 16 | 96 | 1440 |
@@ -26,6 +28,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 7 G
 - **Home district of:** [Bowser](../characters/16_bowser.md) ([what that means](../home_districts.md))
+
+Turtles who fight on foot for Bowser. That makes this his home district: he says he posted them here himself.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -49,6 +53,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 10 G
 
+A Koopa with a dark, very hard shell. It has turned up in caves and tunnels ever since the first Super Mario Bros.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 22 | ぶき屋 *(Weapon Shop)* | 390 | 75 | 375 | 3900 |
@@ -62,6 +68,8 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 7 G
 
+The same turtle as the Koopa Troopa, but with wings.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 38 | ぶき屋 *(Weapon Shop)* | 130 | 18 | 90 | 1300 |
@@ -74,6 +82,8 @@ And on owning every square:
 - **Name in the ROM:** プクプク, read *Pukupuku*
 - **Size:** 6 squares, one of them a vacant plot
 - **Stock price at the start:** 11 G
+
+Puffy fish that have been swimming at Mario since the water levels of the first game.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -90,6 +100,8 @@ And on owning every square:
 - **Size:** 6 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
+A Koopa on two legs with a helmet and an endless supply of hammers.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 9 | ぶき屋 *(Weapon Shop)* | 70 | 7 | 47 | 980 |
@@ -105,6 +117,8 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 7 G
 
+A small Koopa whose shell is all spikes.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 31 | 空き地 *(Vacant Plot)* | 200 | – | – | – |
@@ -117,6 +131,8 @@ And on owning every square:
 - **Name in the ROM:** ゲッソー, read *Gessoo*
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 14 G
+
+A white squid, and one more enemy from the first Super Mario Bros.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|

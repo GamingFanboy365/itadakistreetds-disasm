@@ -12,6 +12,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 13 G
 
+The first town of the story.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 13 | ぶき屋 *(Weapon Shop)* | 200 | 33 | 165 | 2000 |
@@ -25,6 +27,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
 - **Home district of:** [Jessica](../characters/06_jessica.md) ([what that means](../home_districts.md))
+
+The village Jessica comes from, and so her home district.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -47,6 +51,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 8 G
 
+A harbour town. The heroes come here to catch a ferry.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 4 | ぶき屋 *(Weapon Shop)* | 130 | 18 | 90 | 1300 |
@@ -60,6 +66,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 14 G
 - **Home district of:** [Yangus](../characters/05_yangus.md) ([what that means](../home_districts.md))
+
+The town Yangus comes from, and so his home district.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -82,6 +90,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 11 G
 - **Home district of:** [Angelo](../characters/07_angelo.md) ([what that means](../home_districts.md))
+
+A castle town that the heroes find in mourning. It is Angelo's home district here.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|

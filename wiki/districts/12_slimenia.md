@@ -2,7 +2,7 @@
 
 [Wiki index](../README.md) · [All districts](README.md) · [This board](../boards/12_slimenia.md)
 
-The districts are places and one gang from スライムもりもりドラゴンクエスト.
+The districts are places and one gang from スライムもりもりドラゴンクエスト, a 2003 Game Boy Advance game about the slimes.
 
 What the columns mean is explained on the [index](README.md#reading-the-tables).
 
@@ -12,6 +12,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
 - **Home district of:** [Slime](../characters/10_slime.md) ([what that means](../home_districts.md))
+
+The town where the slimes live. The story starts when it is raided and everyone but the hero is carried off.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -34,6 +36,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 9 G
 
+A joke name: カラカラ is the Japanese word for bone-dry, and 水源 is a source of water.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 14 | ぶき屋 *(Weapon Shop)* | 220 | 38 | 190 | 2200 |
@@ -47,6 +51,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
 - **Home district of:** [Platypunk](../characters/09_platypunk.md) ([what that means](../home_districts.md))
+
+The gang behind that raid, made up of platypunks and led by Don Clawleone. Its Japanese name means "tail gang". No wonder it is the Platypunk's home district.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -69,6 +75,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 11 G
 
+The shore by the slimes' town.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 50 | ぶき屋 *(Weapon Shop)* | 210 | 36 | 180 | 2100 |
@@ -81,6 +89,8 @@ And on owning every square:
 - **Name in the ROM:** ノッケの森, read *Nokke no mori*
 - **Size:** 4 squares
 - **Stock price at the start:** 8 G
+
+The forest where the rescue begins.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -95,6 +105,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
 
+A mine with lava running through it, where a vampire is the boss.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 37 | ぶき屋 *(Weapon Shop)* | 180 | 29 | 145 | 1800 |
@@ -107,6 +119,8 @@ And on owning every square:
 - **Name in the ROM:** メラゾマ火山, read *Merazoma kazan*
 - **Size:** 4 squares
 - **Stock price at the start:** 10 G
+
+A volcano. The name begins with メラ, the fire spell that the Colosseum's Cumaulus casts as Frizz.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -121,6 +135,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 13 G
 
+A garden floating in the sky.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 4 | ぶき屋 *(Weapon Shop)* | 320 | 59 | 295 | 3200 |
@@ -133,6 +149,8 @@ And on owning every square:
 - **Name in the ROM:** ウルオッター川, read *Uruottaa-gawa*
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
+
+The river that comes right after the woods.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|

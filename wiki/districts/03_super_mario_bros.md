@@ -13,6 +13,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Stock price at the start:** 6 G
 - **Home district of:** [Mario](../characters/11_mario.md) ([what that means](../home_districts.md))
 
+Where every game of Super Mario Bros. starts, as Mario points out when he buys here.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 21 | １－１ | 190 | 31 | 155 | 1900 |
@@ -125,6 +127,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
 - **Home district of:** [Luigi](../characters/12_luigi.md) ([what that means](../home_districts.md))
+
+The first Super Mario Bros. has only eight worlds. The ninth is a bonus hidden in its Japanese sequel, known in English as The Lost Levels. Luigi, whose home district it is, is not sure he can clear it.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|

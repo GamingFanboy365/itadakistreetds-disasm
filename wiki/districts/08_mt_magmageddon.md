@@ -13,6 +13,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Stock price at the start:** 8 G
 - **Home district of:** [Carver](../characters/08_hassan.md) ([what that means](../home_districts.md))
 
+A set of claws for fighters who would otherwise use their fists, which is why Carver feels so at home here. Several Dragon Quest games have it.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 4 | ぶき屋 *(Weapon Shop)* | 170 | 26 | 130 | 1700 |
@@ -34,6 +36,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 15 G
 
+A fiery staff that has been in the series since Dragon Quest IV.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 19 | マグマストア *(Magma Store)* | 760 | 150 | 750 | 7600 |
@@ -46,6 +50,8 @@ And on owning every square:
 - **Name in the ROM:** 炎のたて, read *Honoo no tate*
 - **Size:** 4 squares
 - **Stock price at the start:** 9 G
+
+One of three things on this board, with the ring and the armour, that go back to Dragon Quest V, where the volcano itself is from.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -60,6 +66,8 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
 
+The odd one out. The embers belong to Dragon Quest IV, where they are needed to put a lighthouse's corrupted fire right.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 46 | 空き地 *(Vacant Plot)* | 200 | – | – | – |
@@ -73,6 +81,8 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 10 G
 - **Home district of:** [Bianca](../characters/04_bianca.md) ([what that means](../home_districts.md))
+
+The one with a real tie to this volcano. In Dragon Quest V the hero has to bring back two rings before he may marry, and this one lies deep inside. Bianca is one of the brides he can choose, so her lines here are about weddings.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -95,6 +105,8 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
+A metal boomerang with fire in it. Later English releases call it the flametang boomerang.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 50 | ぶき屋 *(Weapon Shop)* | 310 | 56 | 280 | 3100 |
@@ -108,6 +120,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
 
+Armour that first appeared in Dragon Quest V, the game with the volcano.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 21 | ぶき屋 *(Weapon Shop)* | 180 | 28 | 140 | 1800 |
@@ -120,6 +134,8 @@ And on owning every square:
 - **Name in the ROM:** 炎の剣, read *Honoo no tsurugi*
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
+
+A red sword with a wavy blade, found in game after game. Its best-known trick is that it can also be used like an item in battle, to throw fire at the enemy. Fire is what it shares with the volcano.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|

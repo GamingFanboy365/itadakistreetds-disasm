@@ -13,6 +13,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Stock price at the start:** 4 G
 - **Home district of:** [Kiryl](../characters/03_kiryl.md) ([what that means](../home_districts.md))
 
+Tiny medals tucked away in pots, drawers and chests all over the series, starting with Dragon Quest IV. Collectors swap them for prizes. The Kiryl of this game calls the district home, and Dragon Quest IV is his game too.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 45 | ぶき屋 *(Weapon Shop)* | 140 | 21 | 105 | 1400 |
@@ -34,6 +36,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
 
+A sword with a bonus against dragons. The Japanese name is the English words "dragon killer".
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 38 | ぶき屋 *(Weapon Shop)* | 180 | 29 | 145 | 1800 |
@@ -46,6 +50,8 @@ And on owning every square:
 - **Name in the ROM:** くさったパン, read *Kusatta pan*
 - **Size:** 4 squares
 - **Stock price at the start:** 11 G
+
+Food that has gone off, a familiar find in the Mystery Dungeon games.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -60,6 +66,8 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
+The better kind of dungeon food.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 20 | ぶき屋 *(Weapon Shop)* | 290 | 52 | 260 | 2900 |
@@ -72,6 +80,8 @@ And on owning every square:
 - **Name in the ROM:** チーズシールド, read *Chiizu shiirudo*
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
+
+One of the shields found in Yangus's dungeons.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -86,6 +96,8 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 9 G
 
+Waved at a wall, it digs a straight tunnel ten squares long.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 13 | ぶき屋 *(Weapon Shop)* | 280 | 50 | 250 | 2800 |
@@ -98,6 +110,8 @@ And on owning every square:
 - **Name in the ROM:** そうこのつぼ, read *Souko no tsubo*
 - **Size:** 6 squares
 - **Stock price at the start:** 7 G
+
+Anything put into it goes to the player's storehouse.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|

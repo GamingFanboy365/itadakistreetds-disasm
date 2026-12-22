@@ -12,6 +12,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
 
+Where Mario's plane lands at the start of the game. It is also where he picks up F.L.U.D.D., the water pump sold as a prop in the [Dress-Up Shop](../dress_up_shop.md).
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 40 | ぶき屋 *(Weapon Shop)* | 200 | 33 | 165 | 2000 |
@@ -25,6 +27,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
 
+The island's port, and the second big level of the game.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 36 | ぶき屋 *(Weapon Shop)* | 310 | 57 | 285 | 3100 |
@@ -37,6 +41,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Name in the ROM:** ピンナパーク, read *Pinna paaku*
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
+
+An amusement park with a small island to itself. In the game, Mario gets there by cannon, and this board has Cannon squares as well.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -52,6 +58,8 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 10 G
 - **Home district of:** [Wario](../characters/17_wario.md) ([what that means](../home_districts.md))
+
+The beach in front of the Hotel Delfino, the island's grand hotel. Wario makes it his home district and sees a tourist trade in it.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -75,6 +83,8 @@ And on owning every square:
 - **Stock price at the start:** 11 G
 - **Home district of:** [Donkey Kong](../characters/18_donkey_kong.md) ([what that means](../home_districts.md))
 
+A deep bay on the far side of the island, shut in by tall cliffs. The Nokis live there; the Japanese name, マーレのいりえ, means "inlet of the Mare", Mare being what the Nokis are called in Japanese. It is Donkey Kong's home district: he says the place looks like the jungle.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 35 | ぶき屋 *(Weapon Shop)* | 280 | 50 | 250 | 2800 |
@@ -96,6 +106,8 @@ And on owning every square:
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 13 G
 
+The Piantas are the big islanders with a palm tree on their heads, and this is their home village, high up on a giant tree. The Japanese name uses their Japanese name, モンテ (Monte).
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 9 | 空き地 *(Vacant Plot)* | 200 | – | – | – |
@@ -110,6 +122,8 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 8 G
 
+A wide, sunny beach where a huge egg is kept warm until the Sand Bird hatches.
+
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 37 | ぶき屋 *(Weapon Shop)* | 250 | 44 | 220 | 2500 |
@@ -122,6 +136,8 @@ And on owning every square:
 - **Name in the ROM:** ビアンコヒルズ, read *Bianko hiruzu*
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
+
+The first big level of the game: green hills, a lake and windmills.
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|

@@ -3,8 +3,10 @@
 Pages on in-game subjects, one per subject. They sit apart from the code and
 file-format notes in [docs/](../docs/) and link to them for the details.
 
-Every fact on these pages comes from the ROM, through this disassembly, with
-the code or data address given. Names and labels the game stores are quoted
+The facts on these pages come from the ROM, through this disassembly, with
+the code or data address given. The one exception is the short notes on what
+a district's name means in other games. Those are general facts about those
+games, in our own words. Names and labels the game stores are quoted
 as the ROM has them; English names are given only to identify a board or
 character.
 
@@ -18,8 +20,8 @@ characters (their character pages say which) are quoted without English.
 
 - [Boards](boards/README.md): the 15 board maps and the unnamed map in
   overlay 19, one page each.
-- [Districts](districts/README.md): all 113 districts, with their shops
-  and prices.
+- [Districts](districts/README.md): all 113 districts, with their shops,
+  prices and a word on where the name comes from.
 - [Characters](characters/README.md): the 25 entries of the character
   table (22 opponents, 3 support characters), one page each.
 - [Home districts](home_districts.md): the one district each opponent has
