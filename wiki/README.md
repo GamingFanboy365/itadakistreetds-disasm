@@ -36,5 +36,7 @@ characters (their character pages say which) are quoted without English.
   grades and vacant plots.
 - [Square types](square_types.md): the square-type labels and which boards
   use each type.
+- [Learn Japanese](learn_japanese/README.md): Japanese lessons from the
+  game's own messages, labels and file names.
 
 More subjects will get their own pages as they are written.

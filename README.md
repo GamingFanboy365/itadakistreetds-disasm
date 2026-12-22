@@ -63,6 +63,7 @@ make disasm     # regenerate asm/ from the ROM (overwrites asm/)
 
 ```bash
 make assets     # extract graphics (BG screens, sprites + animations, fonts, 3D textures) and board maps to build/assets
+make phrasebook # every message, Japanese beside the patch's English, in build/phrasebook (see wiki/learn_japanese/README.md)
 make english    # English ROM + BPS (and IPS when possible) patch in build/english (see english/README.md)
 ```
 
@@ -90,6 +91,7 @@ tools/gfxrefs.py       list every call that loads a graphics file, with its argu
 tools/assets.py        graphics extractor (make assets)
 tools/gfxedit.py       graphics editing: .icg/.knch tile sets and .isc maps <-> indexed PNG, import rebuilds tiles (round-trips byte for byte); make english imports english/graphics/
 tools/boards.py        board map dumper (make assets)
+tools/phrasebook.py    Japanese-English phrase book of every message, from your own ROM (make phrasebook; never committed)
 config/asset_rules.txt palette choices made at run time, each with the code that proves it
 docs/                  notes on the code and file formats (docs/overlays.md = what each overlay is; docs/unused_content.md = unused content found so far; docs/notes/ = rough working notes)
 wiki/                  pages on in-game subjects (boards, characters, tours, square types), from the ROM and cited outside sources

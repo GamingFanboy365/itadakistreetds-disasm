@@ -3,6 +3,7 @@
 #   make extract    split baserom.nds into build/extract (needed once)
 #   make disasm     regenerate asm/ from the ROM (overwrites asm/)
 #   make assets     extract graphics to build/assets (never committed)
+#   make phrasebook Japanese-English pages of every message in build/phrasebook (never committed)
 #   make english    build the English ROM + BPS/IPS patch in build/english
 
 BASEROM := baserom.nds
@@ -13,7 +14,7 @@ PYTHON  ?= python3
 
 ASM_FILES := $(shell find asm -name '*.s' -o -name '*.inc' -o -name '*.ld' -o -name files.txt 2>/dev/null)
 
-.PHONY: all extract disasm compare clean progress assets english
+.PHONY: all extract disasm compare clean progress assets english phrasebook
 all: compare
 
 $(EXTRACT)/layout.json: $(BASEROM)
@@ -39,6 +40,9 @@ assets: $(EXTRACT)/layout.json
 
 english: compare
 	$(PYTHON) english/tools/build.py --extract $(EXTRACT) --base $(TARGET) --out $(BUILD)/english
+
+phrasebook: $(EXTRACT)/layout.json
+	$(PYTHON) tools/phrasebook.py $(EXTRACT)/files $(BUILD)/phrasebook
 
 clean:
 	rm -rf $(BUILD)/obj $(TARGET)
