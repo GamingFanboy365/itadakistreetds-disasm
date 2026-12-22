@@ -51,4 +51,4 @@ It needs your own ROM, set up as the [main README](../../README.md) explains. Th
 
 All the Japanese is from the game: its messages, its labels, and the names of its files, sounds and models. Three things are not. The tables of kana and numbers are ordinary Japanese, a few words are there to explain others, and some example words in the kanji lists do not appear in the game.
 
-The meanings of the words are our own wording. We checked readings and meanings against two free dictionaries, [JMdict and KANJIDIC2](https://www.edrdg.org/), and the origins of some Mario names against the [Super Mario Wiki](https://www.mariowiki.com/). The readings of whole sentences were made with a program and then proofread, so a slip is possible. If you find one, tell us.
+The meanings of the words are our own wording. We checked readings and meanings against two free dictionaries, [JMdict and KANJIDIC2](https://www.edrdg.org/). The readings of whole sentences were made with a program and then proofread, so a slip is possible. If you find one, tell us.

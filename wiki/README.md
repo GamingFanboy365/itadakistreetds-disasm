@@ -20,8 +20,8 @@ characters (their character pages say which) are quoted without English.
 
 - [Boards](boards/README.md): the 15 board maps and the unnamed map in
   overlay 19, one page each.
-- [Districts](districts/README.md): all 113 districts, with their shops,
-  prices and where the names come from.
+- [Districts](districts/README.md): all 113 districts, with their shops
+  and prices, and the origins of most of the Dragon Quest names.
 - [Characters](characters/README.md): the 25 entries of the character
   table (22 opponents, 3 support characters), one page each.
 - [Home districts](home_districts.md): the one district each opponent has

@@ -12,8 +12,6 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
 
-The small landing strip near Delfino Plaza where Super Mario Sunshine begins. ([Super Mario Wiki](https://www.mariowiki.com/Delfino_Airstrip))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 40 | ぶき屋 *(Weapon Shop)* | 200 | 33 | 165 | 2000 |
@@ -27,8 +25,6 @@ The small landing strip near Delfino Plaza where Super Mario Sunshine begins. ([
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
 
-The game's second course, a trading port. ([Super Mario Wiki](https://www.mariowiki.com/Ricco_Harbor))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 36 | ぶき屋 *(Weapon Shop)* | 310 | 57 | 285 | 3100 |
@@ -41,8 +37,6 @@ The game's second course, a trading port. ([Super Mario Wiki](https://www.mariow
 - **Name in the ROM:** ピンナパーク, read *Pinna paaku*
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
-
-The fourth course, an amusement park on its own island. ([Super Mario Wiki](https://www.mariowiki.com/Pinna_Park))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -58,8 +52,6 @@ The fourth course, an amusement park on its own island. ([Super Mario Wiki](http
 - **Size:** 4 squares
 - **Stock price at the start:** 10 G
 - **Home district of:** [Wario](../characters/17_wario.md) ([what that means](../home_districts.md))
-
-The fifth course, a seaside resort and home of the Hotel Delfino. ([Super Mario Wiki](https://www.mariowiki.com/Sirena_Beach))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -83,8 +75,6 @@ And on owning every square:
 - **Stock price at the start:** 11 G
 - **Home district of:** [Donkey Kong](../characters/18_donkey_kong.md) ([what that means](../home_districts.md))
 
-The sixth course, home of the Nokis. ([Super Mario Wiki](https://www.mariowiki.com/Noki_Bay))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 35 | ぶき屋 *(Weapon Shop)* | 280 | 50 | 250 | 2800 |
@@ -106,8 +96,6 @@ And on owning every square:
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 13 G
 
-The Piantas' ancestral village, built on what looks like a giant tree. ([Super Mario Wiki](https://www.mariowiki.com/Pianta_Village))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 9 | 空き地 *(Vacant Plot)* | 200 | – | – | – |
@@ -122,8 +110,6 @@ The Piantas' ancestral village, built on what looks like a giant tree. ([Super M
 - **Size:** 4 squares
 - **Stock price at the start:** 8 G
 
-The third course, a big sandy beach with the Sand Bird's egg. ([Super Mario Wiki](https://www.mariowiki.com/Gelato_Beach))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 37 | ぶき屋 *(Weapon Shop)* | 250 | 44 | 220 | 2500 |
@@ -137,8 +123,6 @@ The third course, a big sandy beach with the Sand Bird's egg. ([Super Mario Wiki
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
 
-The first full course, hilly country with a windmill village. ([Super Mario Wiki](https://www.mariowiki.com/Bianco_Hills))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 49 | ぶき屋 *(Weapon Shop)* | 90 | 10 | 50 | 900 |
@@ -149,4 +133,3 @@ The first full course, hilly country with a windmill village. ([Super Mario Wiki
 ## Sources
 
 - The ROM: [board map 4](../boards/04_delfino_plaza.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

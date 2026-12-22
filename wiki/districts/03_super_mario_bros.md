@@ -2,7 +2,7 @@
 
 [Wiki index](../README.md) · [All districts](README.md) · [This board](../boards/03_super_mario_bros.md)
 
-The districts are worlds, and the shops are its levels: １－１, １－２ and so on. World 9 is a secret world of [The Lost Levels](https://www.mariowiki.com/World_9_(Super_Mario_Bros.:_The_Lost_Levels)).
+The districts are worlds, and the shops are its levels: １－１, １－２ and so on.
 
 What the columns mean is explained on the [index](README.md#reading-the-tables).
 
@@ -144,4 +144,3 @@ And on owning every square:
 ## Sources
 
 - The ROM: [board map 3](../boards/03_super_mario_bros.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

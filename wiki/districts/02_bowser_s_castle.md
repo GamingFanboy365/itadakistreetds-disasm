@@ -12,8 +12,6 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
-One of the best-known enemies in the series, from Super Mario Bros. ([Super Mario Wiki](https://www.mariowiki.com/Goomba))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 39 | ぶき屋 *(Weapon Shop)* | 120 | 16 | 96 | 1440 |
@@ -28,8 +26,6 @@ One of the best-known enemies in the series, from Super Mario Bros. ([Super Mari
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 7 G
 - **Home district of:** [Bowser](../characters/16_bowser.md) ([what that means](../home_districts.md))
-
-The turtle foot soldiers of Bowser's army. ([Super Mario Wiki](https://www.mariowiki.com/Koopa_Troopa))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -53,8 +49,6 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 10 G
 
-Shelled Koopas that first appeared in the underground levels of Super Mario Bros. ([Super Mario Wiki](https://www.mariowiki.com/Buzzy_Beetle))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 22 | ぶき屋 *(Weapon Shop)* | 390 | 75 | 375 | 3900 |
@@ -68,8 +62,6 @@ Shelled Koopas that first appeared in the underground levels of Super Mario Bros
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 7 G
 
-A Koopa Troopa with wings. ([Super Mario Wiki](https://www.mariowiki.com/Koopa_Paratroopa))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 38 | ぶき屋 *(Weapon Shop)* | 130 | 18 | 90 | 1300 |
@@ -82,8 +74,6 @@ A Koopa Troopa with wings. ([Super Mario Wiki](https://www.mariowiki.com/Koopa_P
 - **Name in the ROM:** プクプク, read *Pukupuku*
 - **Size:** 6 squares, one of them a vacant plot
 - **Stock price at the start:** 11 G
-
-A round fish that first appeared in the underwater levels of Super Mario Bros. ([Super Mario Wiki](https://www.mariowiki.com/Cheep_Cheep))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -100,8 +90,6 @@ A round fish that first appeared in the underwater levels of Super Mario Bros. (
 - **Size:** 6 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
-Koopas in helmets that stand upright and throw hammers. ([Super Mario Wiki](https://www.mariowiki.com/Hammer_Bro))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 9 | ぶき屋 *(Weapon Shop)* | 70 | 7 | 47 | 980 |
@@ -117,8 +105,6 @@ Koopas in helmets that stand upright and throw hammers. ([Super Mario Wiki](http
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 7 G
 
-A small enemy covered in spines, from Super Mario Bros. ([Super Mario Wiki](https://www.mariowiki.com/Spiny))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 31 | 空き地 *(Vacant Plot)* | 200 | – | – | – |
@@ -132,8 +118,6 @@ A small enemy covered in spines, from Super Mario Bros. ([Super Mario Wiki](http
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 14 G
 
-A small squid, from Super Mario Bros. ([Super Mario Wiki](https://www.mariowiki.com/Blooper))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 13 | ぶき屋 *(Weapon Shop)* | 240 | 41 | 205 | 2400 |
@@ -144,4 +128,3 @@ A small squid, from Super Mario Bros. ([Super Mario Wiki](https://www.mariowiki.
 ## Sources
 
 - The ROM: [board map 2](../boards/02_bowser_s_castle.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.
