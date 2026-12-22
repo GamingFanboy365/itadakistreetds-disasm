@@ -12,8 +12,6 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
 
-An undersea tunnel joining the north and south of eastern Alefgard, with poisonous swamp at both ends. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Quagmire_Cave))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 48 | ぶき屋 *(Weapon Shop)* | 140 | 21 | 105 | 1400 |
@@ -26,8 +24,6 @@ An undersea tunnel joining the north and south of eastern Alefgard, with poisono
 - **Name in the ROM:** マイラの村, read *Maira no mura*
 - **Size:** 4 squares
 - **Stock price at the start:** 14 G
-
-A village in a forest in the northeast of Alefgard, known for its hot spring and the Faerie Flute. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Kol))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -42,8 +38,6 @@ A village in a forest in the northeast of Alefgard, known for its hot spring and
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
 
-A shrine south of Rimuldar, where an old man makes the Rainbow Drop for whoever can prove descent from Erdrick. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Sanctum))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 68 | ぶき屋 *(Weapon Shop)* | 130 | 19 | 95 | 1300 |
@@ -56,8 +50,6 @@ A shrine south of Rimuldar, where an old man makes the Rainbow Drop for whoever 
 - **Name in the ROM:** あめのほこら, read *Ame no hokora*
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
-
-A shrine west of the village of Kol. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Shrine_of_Rain))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -72,8 +64,6 @@ A shrine west of the village of Kol. ([Dragon Quest Wiki](https://dragon-quest.o
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
 
-A town on a lake in the southeast, the closest town to the Dragonlord's castle. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Rimuldar))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 62 | ぶき屋 *(Weapon Shop)* | 190 | 31 | 155 | 1900 |
@@ -86,8 +76,6 @@ A town on a lake in the southeast, the closest town to the Dragonlord's castle. 
 - **Name in the ROM:** ラダトーム, read *Radatoomu*
 - **Size:** 4 squares
 - **Stock price at the start:** 9 G
-
-The castle and town that serve as the capital of Alefgard. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Tantegel))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -102,8 +90,6 @@ The castle and town that serve as the capital of Alefgard. ([Dragon Quest Wiki](
 - **Size:** 4 squares
 - **Stock price at the start:** 10 G
 - **Home district of:** [Dragonlord](../characters/00_dragonlord.md) ([what that means](../home_districts.md))
-
-The Dragonlord's castle. The Japanese name just means that; "Charlock" was made up for the 1989 English version of the first game. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Charlock_Castle))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -126,8 +112,6 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 10 G
 
-A town in the northwest corner of Alefgard, named after the bard who founded it. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Galenholm))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 15 | ぶき屋 *(Weapon Shop)* | 130 | 19 | 95 | 1300 |
@@ -141,8 +125,6 @@ A town in the northwest corner of Alefgard, named after the bard who founded it.
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 11 G
 - **Home district of:** [Princessa](../characters/01_pudding.md) ([what that means](../home_districts.md))
-
-A desert cave northwest of Tantegel holding Erdrick's Tablet. In the original game no monsters live there. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Erdrick%27s_Hollow))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -165,8 +147,6 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 8 G
 
-A desert town in the southwest, destroyed by the Dragonlord's minions in the first game. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Damdara))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 43 | ぶき屋 *(Weapon Shop)* | 130 | 19 | 95 | 1300 |
@@ -180,8 +160,6 @@ A desert town in the southwest, destroyed by the Dragonlord's minions in the fir
 - **Size:** 4 squares, 2 of them vacant plots
 - **Stock price at the start:** 7 G
 
-A walled town in the south, guarded by a golem in the first game. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Cantlin))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 59 | 空き地 *(Vacant Plot)* | 200 | – | – | – |
@@ -192,4 +170,3 @@ A walled town in the south, guarded by a golem in the first game. ([Dragon Quest
 ## Sources
 
 - The ROM: [board map 9](../boards/09_alefgard.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

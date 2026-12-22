@@ -13,8 +13,6 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Stock price at the start:** 4 G
 - **Home district of:** [Kiryl](../characters/03_kiryl.md) ([what that means](../home_districts.md))
 
-Little medals hidden all over Dragon Quest games, to be swapped for prizes. They first appeared in Dragon Quest IV. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Mini_medal))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 45 | ぶき屋 *(Weapon Shop)* | 140 | 21 | 105 | 1400 |
@@ -36,8 +34,6 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
 
-A sword in Young Yangus's game that does 1.5 times the damage to dragons. ([weapon list](https://w.atwiki.jp/boy-yangasu/pages/18.html))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 38 | ぶき屋 *(Weapon Shop)* | 180 | 29 | 145 | 1800 |
@@ -50,8 +46,6 @@ A sword in Young Yangus's game that does 1.5 times the damage to dragons. ([weap
 - **Name in the ROM:** くさったパン, read *Kusatta pan*
 - **Size:** 4 squares
 - **Stock price at the start:** 11 G
-
-Food in the Mystery Dungeon games, and not the good kind. ([Mystery Dungeon Wiki](https://mysterydungeonwiki.com/wiki/Dragon_Quest:List_of_Food))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -66,8 +60,6 @@ Food in the Mystery Dungeon games, and not the good kind. ([Mystery Dungeon Wiki
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
-Food in the Mystery Dungeon games. ([Mystery Dungeon Wiki](https://mysterydungeonwiki.com/wiki/Dragon_Quest:List_of_Food))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 20 | ぶき屋 *(Weapon Shop)* | 290 | 52 | 260 | 2900 |
@@ -80,8 +72,6 @@ Food in the Mystery Dungeon games. ([Mystery Dungeon Wiki](https://mysterydungeo
 - **Name in the ROM:** チーズシールド, read *Chiizu shiirudo*
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
-
-A shield found in Young Yangus's dungeons. ([dungeon list](https://haru33.sakura.ne.jp/kamonet/game2/yangas/map_0100.html))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -96,8 +86,6 @@ A shield found in Young Yangus's dungeons. ([dungeon list](https://haru33.sakura
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 9 G
 
-A staff in Young Yangus's game that digs a tunnel ten squares long through the walls. ([staff list](http://miya.s16.xrea.com/yangus/item/tue.html))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 13 | ぶき屋 *(Weapon Shop)* | 280 | 50 | 250 | 2800 |
@@ -111,8 +99,6 @@ A staff in Young Yangus's game that digs a tunnel ten squares long through the w
 - **Size:** 6 squares
 - **Stock price at the start:** 7 G
 
-A pot in Young Yangus's game that sends whatever you put in it to the storehouse. ([pot list](http://miya.s16.xrea.com/yangus/item/tubo.html))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 6 | ぶき屋 *(Weapon Shop)* | 250 | 44 | 297 | 3500 |
@@ -125,4 +111,3 @@ A pot in Young Yangus's game that sends whatever you put in it to the storehouse
 ## Sources
 
 - The ROM: [board map 11](../boards/11_robbin_hood_ruins.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

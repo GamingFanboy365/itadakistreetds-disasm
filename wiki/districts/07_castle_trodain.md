@@ -12,8 +12,6 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 13 G
 
-The town in the opening scene of Dragon Quest VIII. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Farebury))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 13 | ぶき屋 *(Weapon Shop)* | 200 | 33 | 165 | 2000 |
@@ -27,8 +25,6 @@ The town in the opening scene of Dragon Quest VIII. ([Dragon Quest Wiki](https:/
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
 - **Home district of:** [Jessica](../characters/06_jessica.md) ([what that means](../home_districts.md))
-
-Jessica's home village. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Alexandria))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -51,8 +47,6 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 8 G
 
-The harbour where the party takes the ferry. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Port_Prospect))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 4 | ぶき屋 *(Weapon Shop)* | 130 | 18 | 90 | 1300 |
@@ -66,8 +60,6 @@ The harbour where the party takes the ferry. ([Dragon Quest Wiki](https://dragon
 - **Size:** 4 squares
 - **Stock price at the start:** 14 G
 - **Home district of:** [Yangus](../characters/05_yangus.md) ([what that means](../home_districts.md))
-
-Yangus's home town. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Pickham))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -91,8 +83,6 @@ And on owning every square:
 - **Stock price at the start:** 11 G
 - **Home district of:** [Angelo](../characters/07_angelo.md) ([what that means](../home_districts.md))
 
-A castle town that is in mourning when the party arrives. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Ascantha))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 18 | ぶき屋 *(Weapon Shop)* | 420 | 79 | 395 | 4200 |
@@ -111,4 +101,3 @@ And on owning every square:
 ## Sources
 
 - The ROM: [board map 7](../boards/07_castle_trodain.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

@@ -2,7 +2,7 @@
 
 [Wiki index](../README.md) · [All districts](README.md) · [This board](../boards/10_colossus.md)
 
-The districts are parts of the giant statue, which in Dragon Quest IV is [a tower in the shape of a person, which can be moved to cross a lake](https://dragon-quest.org/wiki/Colossus).
+The districts are parts of the giant statue, which comes from Dragon Quest IV.
 
 What the columns mean is explained on the [index](README.md#reading-the-tables).
 
@@ -148,4 +148,3 @@ And on owning every square:
 ## Sources
 
 - The ROM: [board map 10](../boards/10_colossus.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

@@ -13,8 +13,6 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Stock price at the start:** 8 G
 - **Home district of:** [Carver](../characters/08_hassan.md) ([what that means](../home_districts.md))
 
-A claw weapon that turns up in several Dragon Quest games. It is made for martial artists, and using it as an item in battle burns the enemy. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Fire_claw))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 4 | ぶき屋 *(Weapon Shop)* | 170 | 26 | 130 | 1700 |
@@ -36,8 +34,6 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 15 G
 
-A staff found in several Dragon Quest games. Used as an item in battle, it makes an explosion or a wave of fire. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Magma_staff))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 19 | マグマストア *(Magma Store)* | 760 | 150 | 750 | 7600 |
@@ -50,8 +46,6 @@ A staff found in several Dragon Quest games. Used as an item in battle, it makes
 - **Name in the ROM:** 炎のたて, read *Honoo no tate*
 - **Size:** 4 squares
 - **Stock price at the start:** 9 G
-
-A shield that first appeared in Dragon Quest V, the game this board comes from. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Flame_shield))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -66,8 +60,6 @@ A shield that first appeared in Dragon Quest V, the game this board comes from. 
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
 
-Not from Dragon Quest V but from IV, where the embers are a key item needed for a lighthouse whose fire has been corrupted. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Holy_embers))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 46 | 空き地 *(Vacant Plot)* | 200 | – | – | – |
@@ -81,8 +73,6 @@ Not from Dragon Quest V but from IV, where the embers are a key item needed for 
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 10 G
 - **Home district of:** [Bianca](../characters/04_bianca.md) ([what that means](../home_districts.md))
-
-This ring really does lie in the volcano: in Dragon Quest V the hero has to fetch the ring from the depths of Mount Magmageddon to win the hand of Rodrigo Briscoletti's daughter. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Circle_of_Fire))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -105,8 +95,6 @@ And on owning every square:
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 8 G
 
-A metal boomerang with the power of fire, called the flametang boomerang in the official English games. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Flametang_boomerang))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 50 | ぶき屋 *(Weapon Shop)* | 310 | 56 | 280 | 3100 |
@@ -119,8 +107,6 @@ A metal boomerang with the power of fire, called the flametang boomerang in the 
 - **Name in the ROM:** 炎のよろい, read *Honoo no yoroi*
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
-
-Armour that first appeared in Dragon Quest V, the game this board comes from. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Flame_armour))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -135,8 +121,6 @@ Armour that first appeared in Dragon Quest V, the game this board comes from. ([
 - **Size:** 4 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
 
-A recurring sword, red and wavy like a flame. Used as an item in battle, it sends out fire. Other games write the name in kana, ほのおのつるぎ, which gives the reading. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Fire_blade))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 10 | ぶき屋 *(Weapon Shop)* | 100 | 12 | 60 | 1000 |
@@ -147,4 +131,3 @@ A recurring sword, red and wavy like a flame. Used as an item in battle, it send
 ## Sources
 
 - The ROM: [board map 8](../boards/08_mt_magmageddon.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

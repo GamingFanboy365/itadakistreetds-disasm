@@ -94,7 +94,7 @@ tools/boards.py        board map dumper (make assets)
 tools/phrasebook.py    Japanese-English phrase book of every message, from your own ROM (make phrasebook; never committed)
 config/asset_rules.txt palette choices made at run time, each with the code that proves it
 docs/                  notes on the code and file formats (docs/overlays.md = what each overlay is; docs/unused_content.md = unused content found so far; docs/notes/ = rough working notes)
-wiki/                  pages on in-game subjects (boards, characters, tours, square types), from the ROM and cited outside sources
+wiki/                  pages on in-game subjects (boards, characters, tours, square types), from the ROM
 english/               English translation patch, kept separate from the disassembly (see english/README.md; how it is made and checked: english/PROCESS.md)
 ```
 

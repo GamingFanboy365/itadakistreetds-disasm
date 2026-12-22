@@ -2,7 +2,7 @@
 
 [Wiki index](../README.md) · [All districts](README.md) · [This board](../boards/14_tutorial.md)
 
-The districts are [mushrooms people eat in Japan](https://furunavi.jp/discovery/?p=7900). This is the board of the rule tutorials.
+The districts are kinds of mushroom. This is the board of the rule tutorials.
 
 What the columns mean is explained on the [index](README.md#reading-the-tables).
 
@@ -74,4 +74,3 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 ## Sources
 
 - The ROM: [board map 14](../boards/14_tutorial.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.

@@ -3,10 +3,8 @@
 Pages on in-game subjects, one per subject. They sit apart from the code and
 file-format notes in [docs/](../docs/) and link to them for the details.
 
-Facts about the game on these pages come from the ROM, through this
-disassembly, with the code or data address given. Where a page also says what
-a name means in other games or in real life, it links the outside page it
-took that from. Names and labels the game stores are quoted
+Every fact on these pages comes from the ROM, through this disassembly, with
+the code or data address given. Names and labels the game stores are quoted
 as the ROM has them; English names are given only to identify a board or
 character.
 
@@ -21,7 +19,7 @@ characters (their character pages say which) are quoted without English.
 - [Boards](boards/README.md): the 15 board maps and the unnamed map in
   overlay 19, one page each.
 - [Districts](districts/README.md): all 113 districts, with their shops
-  and prices, and the origins of most of the Dragon Quest names.
+  and prices.
 - [Characters](characters/README.md): the 25 entries of the character
   table (22 opponents, 3 support characters), one page each.
 - [Home districts](home_districts.md): the one district each opponent has

@@ -2,7 +2,7 @@
 
 [Wiki index](../README.md) · [All districts](README.md) · [This board](../boards/12_slimenia.md)
 
-The districts are places and one gang from スライムもりもりドラゴンクエスト, the first game of the series that later gave us Rocket Slime.
+The districts are places and one gang from スライムもりもりドラゴンクエスト.
 
 What the columns mean is explained on the [index](README.md#reading-the-tables).
 
@@ -12,8 +12,6 @@ What the columns mean is explained on the [index](README.md#reading-the-tables).
 - **Size:** 4 squares
 - **Stock price at the start:** 5 G
 - **Home district of:** [Slime](../characters/10_slime.md) ([what that means](../home_districts.md))
-
-The slimes' home town and capital, attacked by the Plob at the start of the games. The island's Japanese name, スラバッカ島, is *Surabakka-tō*. ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Slimenia))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -36,8 +34,6 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 9 G
 
-A stage of the first game, reached while looking for the second stone tablet. ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%82%82%E3%82%8A%E3%82%82%E3%82%8A%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 14 | ぶき屋 *(Weapon Shop)* | 220 | 38 | 190 | 2200 |
@@ -51,8 +47,6 @@ A stage of the first game, reached while looking for the second stone tablet. ([
 - **Size:** 4 squares
 - **Stock price at the start:** 6 G
 - **Home district of:** [Platypunk](../characters/09_platypunk.md) ([what that means](../home_districts.md))
-
-The gang of platypunks that kidnaps the slimes, led by Don Clawleone. The Japanese name means "Tail Gang"; the English one joins "platypunk" and "mob". ([Dragon Quest Wiki](https://dragon-quest.org/wiki/Plob))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -75,8 +69,6 @@ And on owning every square:
 - **Size:** 4 squares
 - **Stock price at the start:** 11 G
 
-The beach in the first game with a whirlpool that leads to a lighthouse. ([walkthrough chart](https://suramori1.xn--1-td6bm19b.com/surachart.html))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 50 | ぶき屋 *(Weapon Shop)* | 210 | 36 | 180 | 2100 |
@@ -89,8 +81,6 @@ The beach in the first game with a whirlpool that leads to a lighthouse. ([walkt
 - **Name in the ROM:** ノッケの森, read *Nokke no mori*
 - **Size:** 4 squares
 - **Stock price at the start:** 8 G
-
-The first stage, where the hero sets out to rescue friends. ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%82%82%E3%82%8A%E3%82%82%E3%82%8A%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -105,8 +95,6 @@ The first stage, where the hero sets out to rescue friends. ([Japanese Wikipedia
 - **Size:** 4 squares
 - **Stock price at the start:** 7 G
 
-The mine where the hero beats a vampire. The page linked here spells it ニコミスキー, with a long final vowel; this ROM has ニコミスキ. ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%82%82%E3%82%8A%E3%82%82%E3%82%8A%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 37 | ぶき屋 *(Weapon Shop)* | 180 | 29 | 145 | 1800 |
@@ -119,8 +107,6 @@ The mine where the hero beats a vampire. The page linked here spells it ニコ�
 - **Name in the ROM:** メラゾマ火山, read *Merazoma kazan*
 - **Size:** 4 squares
 - **Stock price at the start:** 10 G
-
-A volcano, the stage with the last stone tablet. ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%82%82%E3%82%8A%E3%82%82%E3%82%8A%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88))
 
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
@@ -135,8 +121,6 @@ A volcano, the stage with the last stone tablet. ([Japanese Wikipedia](https://j
 - **Size:** 4 squares
 - **Stock price at the start:** 13 G
 
-A garden in the sky. ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%82%82%E3%82%8A%E3%82%82%E3%82%8A%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 4 | ぶき屋 *(Weapon Shop)* | 320 | 59 | 295 | 3200 |
@@ -150,8 +134,6 @@ A garden in the sky. ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%
 - **Size:** 5 squares, one of them a vacant plot
 - **Stock price at the start:** 12 G
 
-The second stage, where a former Plob member joins the slimes. ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%82%82%E3%82%8A%E3%82%82%E3%82%8A%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88))
-
 | Square | Shop | Value | Fee | Fee, all owned | Most value, all owned |
 |---|---|---|---|---|---|
 | 29 | ぶき屋 *(Weapon Shop)* | 260 | 46 | 276 | 3120 |
@@ -163,4 +145,3 @@ The second stage, where a former Plob member joins the slimes. ([Japanese Wikipe
 ## Sources
 
 - The ROM: [board map 12](../boards/12_slimenia.md), with the fee, value and stock formulas of [shops](../shops.md) and [stocks](../stocks.md).
-- Where the names come from: the pages linked above.
