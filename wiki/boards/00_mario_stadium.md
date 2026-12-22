@@ -56,9 +56,6 @@ Each district's shops, prices and name are covered in [the districts of this boa
 | 13 | 株屋 *(Stockbroker)* | 1 |
 | 14 | ダイス *(Roll-on)* | 2 |
 
-## Notes
-
-
 ## Tour mode
 
 - [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー *(Genius! Great Wario's Power Tour)*](../tours/06_tour.md) stage 1 (target 15000 G)

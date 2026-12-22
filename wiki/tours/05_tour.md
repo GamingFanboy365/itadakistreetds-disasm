@@ -13,7 +13,7 @@
 | Stage | Board | Target | Placing needed | Opponents |
 |---|---|---|---|---|
 | 1 | [死の火山 (Mt. Magmageddon)](../boards/08_mt_magmageddon.md) | 15000 G | ２位以上 *(Top 2)* | [アリーナ (Alena)](../characters/02_alena.md), [キャサリン (Birdo)](../characters/21_birdo.md), [デイジー (Daisy)](../characters/14_daisy.md) |
-| 2 | [スラバッカ島 (Slimenia)](../boards/12_slimenia.md) | 20000 G | 優勝 *(1st)* | [アリーナ (Alena)](../characters/02_alena.md), [プリン (Pudding)](../characters/01_pudding.md), [ビアンカ (Bianca)](../characters/04_bianca.md) |
+| 2 | [スラバッカ島 (Slimenia)](../boards/12_slimenia.md) | 20000 G | 優勝 *(1st)* | [アリーナ (Alena)](../characters/02_alena.md), [プリン (Princessa)](../characters/01_pudding.md), [ビアンカ (Bianca)](../characters/04_bianca.md) |
 
 The target replaces the board's default target (`SceneTourMode_Update`
 writes it to board data +0x128).

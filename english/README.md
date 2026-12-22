@@ -56,8 +56,8 @@ builds the Japanese ROM first (and checks it), then `english/tools/build.py`:
 A relocated file has been tested in an emulator: a lengthened `ThemeParkSysMsg`
 moved past the old end of the ROM loads and shows its new text. So has a
 graphics import: an edited map (one tile added to `saved_bg.icg`) and an
-edited `.knch` sheet on the player-list screen both showed as drawn. Not yet
-tested on hardware.
+edited `.knch` sheet on the player-list screen both showed as drawn. On real
+hardware, a player reports that the current patch runs without problems.
 
 ### Editing a graphic
 

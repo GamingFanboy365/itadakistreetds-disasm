@@ -12,7 +12,7 @@
 
 | Stage | Board | Target | Placing needed | Opponents |
 |---|---|---|---|---|
-| 1 | [トロデーン城 (Castle Trodain)](../boards/07_castle_trodain.md) | 17000 G | 優勝 *(1st)* | [ビアンカ (Bianca)](../characters/04_bianca.md), [デイジー (Daisy)](../characters/14_daisy.md), [ハッサン (Hassan)](../characters/08_hassan.md) |
+| 1 | [トロデーン城 (Castle Trodain)](../boards/07_castle_trodain.md) | 17000 G | 優勝 *(1st)* | [ビアンカ (Bianca)](../characters/04_bianca.md), [デイジー (Daisy)](../characters/14_daisy.md), [ハッサン (Carver)](../characters/08_hassan.md) |
 | 2 | [カンダタ遺跡 (Robbin' Hood Ruins)](../boards/11_robbin_hood_ruins.md) | 22000 G | 優勝 *(1st)* | [ビアンカ (Bianca)](../characters/04_bianca.md), [ヨッシー (Yoshi)](../characters/15_yoshi.md), [ククール (Angelo)](../characters/07_angelo.md) |
 
 The target replaces the board's default target (`SceneTourMode_Update`

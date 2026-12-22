@@ -17,14 +17,14 @@ for finishing above a rank-0 opponent ([coins](../coins.md)).
 | Id | Character | Name in the ROM | Reading | Series | AI rank | Talk messages |
 |---|---|---|---|---|---|---|
 | 0 | [Dragonlord](00_dragonlord.md) | りゅうおう *(Dragonlord)* | りゅうおう *(Dragonlord)* | Dragon Quest | 0 | 300 |
-| 1 | [Pudding](01_pudding.md) | プリン *(Princessa)* | プリン *(Princessa)* | Dragon Quest | 3 | 284 |
+| 1 | [Princessa](01_pudding.md) | プリン *(Princessa)* | プリン *(Princessa)* | Dragon Quest | 3 | 284 |
 | 2 | [Alena](02_alena.md) | アリーナ *(Alena)* | アリーナ *(Alena)* | Dragon Quest | 2 | 329 |
 | 3 | [Kiryl](03_kiryl.md) | クリフト *(Kiryl)* | クリフト *(Kiryl)* | Dragon Quest | 3 | 304 |
 | 4 | [Bianca](04_bianca.md) | ビアンカ *(Bianca)* | ビアンカ *(Bianca)* | Dragon Quest | 2 | 288 |
 | 5 | [Yangus](05_yangus.md) | ヤンガス *(Yangus)* | ヤンガス *(Yangus)* | Dragon Quest | 4 | 304 |
 | 6 | [Jessica](06_jessica.md) | ゼシカ *(Jessica)* | ゼシカ *(Jessica)* | Dragon Quest | 0 | 300 |
 | 7 | [Angelo](07_angelo.md) | ククール *(Angelo)* | ククール *(Angelo)* | Dragon Quest | 1 | 432 |
-| 8 | [Hassan](08_hassan.md) | ハッサン *(Carver)* | ハッサン *(Carver)* | Dragon Quest | 3 | 291 |
+| 8 | [Carver](08_hassan.md) | ハッサン *(Carver)* | ハッサン *(Carver)* | Dragon Quest | 3 | 291 |
 | 9 | [Platypunk](09_platypunk.md) | ももんじゃ *(Platypunk)* | ももんじゃ *(Platypunk)* | Dragon Quest | 3 | 312 |
 | 10 | [Slime](10_slime.md) | スライム *(Slime)* | スライム *(Slime)* | Dragon Quest | 4 | 300 |
 | 11 | [Mario](11_mario.md) | マリオ *(Mario)* | マリオ *(Mario)* | Super Mario | 1 | 327 |

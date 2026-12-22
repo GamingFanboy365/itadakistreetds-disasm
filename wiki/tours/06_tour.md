@@ -12,7 +12,7 @@
 
 | Stage | Board | Target | Placing needed | Opponents |
 |---|---|---|---|---|
-| 1 | [マリオスタジアム (Mario Stadium)](../boards/00_mario_stadium.md) | 15000 G | ２位以上 *(Top 2)* | [ワリオ (Wario)](../characters/17_wario.md), [ドンキーコング (Donkey Kong)](../characters/18_donkey_kong.md), [ハッサン (Hassan)](../characters/08_hassan.md) |
+| 1 | [マリオスタジアム (Mario Stadium)](../boards/00_mario_stadium.md) | 15000 G | ２位以上 *(Top 2)* | [ワリオ (Wario)](../characters/17_wario.md), [ドンキーコング (Donkey Kong)](../characters/18_donkey_kong.md), [ハッサン (Carver)](../characters/08_hassan.md) |
 | 2 | [ドルピックタウン (Delfino Plaza)](../boards/04_delfino_plaza.md) | 20000 G | 優勝 *(1st)* | [ワリオ (Wario)](../characters/17_wario.md), [ヨッシー (Yoshi)](../characters/15_yoshi.md), [ワルイージ (Waluigi)](../characters/19_waluigi.md) |
 
 The target replaces the board's default target (`SceneTourMode_Update`
@@ -27,7 +27,7 @@ again gives only the avatar parts, if any.
 
 Stage 1:
 
-- opponent [ハッサン (Hassan)](../characters/08_hassan.md): TourMsg 195 「フリープレイで　ハッサンが選択できるようになりました！ *(Carver can now be chosen in Free Play!)*」
+- opponent [ハッサン (Carver)](../characters/08_hassan.md): TourMsg 195 「フリープレイで　ハッサンが選択できるようになりました！ *(Carver can now be chosen in Free Play!)*」
 - board [マリオスタジアム (Mario Stadium)](../boards/00_mario_stadium.md): TourMsg 206 「フリープレイで　マリオスタジアムが選択できるようになりました！ *(Mario Stadium can now be chosen in Free Play!)*」
 
 Stage 2:

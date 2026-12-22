@@ -61,7 +61,7 @@ gives only its avatar parts.
 | 4 | 2 | [ワリオ (Wario)](../characters/17_wario.md) | [ピーチ城 (Peach's Castle)](../boards/06_peach_s_castle.md) | ヘイホーマスク *(Shy Guy Mask)*, ヘイホーの服 *(Shy Guy Outfit)* | with [Tour 3](03_tour.md) cleared: [Tour 5](05_tour.md), [Tour 6](06_tour.md), costume shop lineup (TourMsg 264) |
 | 5 | 1 | [デイジー (Daisy)](../characters/14_daisy.md) | [死の火山 (Mt. Magmageddon)](../boards/08_mt_magmageddon.md) |  |  |
 | 5 | 2 | [ビアンカ (Bianca)](../characters/04_bianca.md) | [スラバッカ島 (Slimenia)](../boards/12_slimenia.md) | うさみみバンド *(Bunny Ears)*, バニースーツ *(Bunny Suit)* | with [Tour 6](06_tour.md) cleared: [Tour 7](07_tour.md), [Tour 8](08_tour.md), 空き地モード *(Vacant)* rule (TourMsg 265) |
-| 6 | 1 | [ハッサン (Hassan)](../characters/08_hassan.md) | [マリオスタジアム (Mario Stadium)](../boards/00_mario_stadium.md) |  |  |
+| 6 | 1 | [ハッサン (Carver)](../characters/08_hassan.md) | [マリオスタジアム (Mario Stadium)](../boards/00_mario_stadium.md) |  |  |
 | 6 | 2 | [ワルイージ (Waluigi)](../characters/19_waluigi.md) | [ドルピックタウン (Delfino Plaza)](../boards/04_delfino_plaza.md) | ほうだいヘッド *(Bill Blaster Head)*, キラースーツ *(Bullet Bill Suit)* | with [Tour 5](05_tour.md) cleared: [Tour 7](07_tour.md), [Tour 8](08_tour.md), 空き地モード *(Vacant)* rule (TourMsg 265) |
 | 7 | 1 |  |  |  |  |
 | 7 | 2 | [ククール (Angelo)](../characters/07_angelo.md) | [カンダタ遺跡 (Robbin' Hood Ruins)](../boards/11_robbin_hood_ruins.md) | モリーヘア *(Morrie's Hair)*, モリーの服 *(Morrie's Outfit)* | with [Tour 8](08_tour.md) cleared: [Tour 9](09_tour.md), costume shop lineup (TourMsg 264) |
@@ -72,7 +72,7 @@ gives only its avatar parts.
 
 No stage opens these boards: [ヨッシーアイランド (Yoshi's Island)](../boards/01_yoshi_s_island.md), [マリオサーキット (Mario Circuit)](../boards/05_mario_circuit.md), [トロデーン城 (Castle Trodain)](../boards/07_castle_trodain.md), [幽霊船 (Ghost Ship)](../boards/13_ghost_ship.md).
 
-No stage opens these characters: [プリン (Pudding)](../characters/01_pudding.md), [クリフト (Kiryl)](../characters/03_kiryl.md), [ヤンガス (Yangus)](../characters/05_yangus.md), [スライム (Slime)](../characters/10_slime.md), [マリオ (Mario)](../characters/11_mario.md), [ピーチ (Peach)](../characters/13_peach.md), [ヨッシー (Yoshi)](../characters/15_yoshi.md), [キノピオ (Toad)](../characters/20_toad.md).
+No stage opens these characters: [プリン (Princessa)](../characters/01_pudding.md), [クリフト (Kiryl)](../characters/03_kiryl.md), [ヤンガス (Yangus)](../characters/05_yangus.md), [スライム (Slime)](../characters/10_slime.md), [マリオ (Mario)](../characters/11_mario.md), [ピーチ (Peach)](../characters/13_peach.md), [ヨッシー (Yoshi)](../characters/15_yoshi.md), [キノピオ (Toad)](../characters/20_toad.md).
 
 ## Sources
 

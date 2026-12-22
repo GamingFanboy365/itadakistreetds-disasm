@@ -167,7 +167,8 @@ How the work is done, in general:
 ## Message buffers and the board crash (hacks/msgbudget.s)
 
 * Reported: random crashes while playing a board, on a DS through
-  TWiLightMenu++ and on a DSPico. Not seen in an emulator.
+  TWiLightMenu++ and on a DSPico. Not seen in an emulator. The player who
+  reported them says the game runs without them since the fix.
 * Found in the code: `Msg_LoadString` and `Msg_LoadTalkString` expand every
   message's control codes (`Msg_ExpandControlCodes`, `0x02050E88`) into a
   heap buffer sized by `Msg_CalcExpandedLength` (`0x02051948`): one
@@ -1247,6 +1248,10 @@ How the work is done, in general:
     sprite measures and centres: Battery is running low.
   * `TradeSell_Begin` and `TradeBuy_Begin` (ov00): 倍 after the price
     multiple, one 10-pixel glyph: x (so "2x").
+  Seen in an emulator, all inside their boxes: COM Play, 1st, the low-battery
+  title, the price multiple (buying and selling) and Door. They were opened
+  by setting the board's next state (0x02228CF0 +4), the placing or a label
+  in memory, not by playing up to them. Not seen: the card error.
   The rest it found are copies left behind by moved strings, words in data
   that only happen to equal an address (struct bases, camera tables), and
   the lists already left as they are (the name checks, the unreferenced
@@ -1327,7 +1332,7 @@ How the work is done, in general:
 * The keyboard opens on ABC (`english/hacks/namekbd.s`): `NameKbd_Reset`
   chose layout 0 (かな) each time it opened; it now passes 2 (英数), which
   also draws the ABC tab as the chosen one. The comment editor uses the same
-  keyboard, so it opens on ABC too. Seen in an emulator: a new file's name
+  keyboard, so it opens on ABC too. Seen in an emulator: both, and a new file's name
   entry starts on ABC with A under the cursor.
 
 ## The character introduction panel (Other_scene/free_char_select/fr_bg)

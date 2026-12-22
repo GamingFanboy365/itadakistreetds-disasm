@@ -14,9 +14,6 @@
 | Home district | パルミド [Pickham](../districts/07_castle_trodain.md#パルミド-pickham) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkYangas.itms` (304 of 1245 entries non-empty), `/msg/chara/AITalkYangas.ena` |
 
-## Notes
-
-
 ## Avatar parts
 
 Entries of `/msg/avaterPartsName.itms` whose names begin with the character's name:
