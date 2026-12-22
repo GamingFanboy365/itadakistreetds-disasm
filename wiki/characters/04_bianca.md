@@ -11,6 +11,7 @@
 | Series | Dragon Quest |
 | Opened in Free Play by | [Tour 5: メロメロ！　美人だらけのいたストツアー *(Smitten! The Beauties' Tour)*](../tours/05_tour.md) stage 2, first clear |
 | AI rank byte | 2 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | 炎のリング [Circle of Fire](../districts/08_mt_magmageddon.md#炎のリング-circle-of-fire) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkBeanka.itms` (288 of 1245 entries non-empty), `/msg/chara/AITalkBeanka.ena` |
 
 ## Avatar parts

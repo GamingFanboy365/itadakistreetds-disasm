@@ -3,8 +3,10 @@
 Pages on in-game subjects, one per subject. They sit apart from the code and
 file-format notes in [docs/](../docs/) and link to them for the details.
 
-Every fact on these pages comes from the ROM, through this disassembly, with
-the code or data address given. Names and labels the game stores are quoted
+Facts about the game on these pages come from the ROM, through this
+disassembly, with the code or data address given. Where a page also says what
+a name means in other games or in real life, it links the outside page it
+took that from. Names and labels the game stores are quoted
 as the ROM has them; English names are given only to identify a board or
 character.
 
@@ -18,8 +20,14 @@ characters (their character pages say which) are quoted without English.
 
 - [Boards](boards/README.md): the 15 board maps and the unnamed map in
   overlay 19, one page each.
+- [Districts](districts/README.md): all 113 districts, with their shops,
+  prices and where the names come from.
 - [Characters](characters/README.md): the 25 entries of the character
   table (22 opponents, 3 support characters), one page each.
+- [Home districts](home_districts.md): the one district each opponent has
+  something special to say about.
+- [Two-way conversations](conversations.md): the 28 pairs of opponents who
+  talk to each other about you.
 - [Tour mode](tours/README.md): the ten tours, their boards, targets,
   placing needed, opponents and rewards, one page each.
 - [Chance cards](chance_cards.md): the 100 cards with their text and the
@@ -32,10 +40,15 @@ characters (their character pages say which) are quoted without English.
 - [Download Play](download_play.md): the two boards and fixed rules of
   download matches.
 - [Coins](coins.md): the coins paid after a game.
+- [The Dress-Up Shop](dress_up_shop.md): all 180 items, their prices, what
+  decides the stock, and who remarks on your clothes.
+- [The BGM collection](bgm_collection.md): the 32 tracks and their games.
 - [Shops](shops.md): shop fees, monopoly multipliers, investment room,
   grades and vacant plots.
 - [Square types](square_types.md): the square-type labels and which boards
   use each type.
+- [A–Z](a_to_z.md): every board, district, opponent, dress-up item and
+  Colosseum monster by name.
 - [Learn Japanese](learn_japanese/README.md): Japanese lessons from the
   game's own messages, labels and file names.
 

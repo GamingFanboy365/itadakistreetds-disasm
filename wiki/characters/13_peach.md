@@ -11,6 +11,7 @@
 | Series | Super Mario |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
 | AI rank byte | 0 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | ピーチのへや [Peach's Room](../districts/06_peach_s_castle.md#ピーチのへや-peachs-room) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkPeach.itms` (313 of 1245 entries non-empty), `/msg/chara/AITalkPeach.ena` |
 
 ## Avatar parts

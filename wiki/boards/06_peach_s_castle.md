@@ -28,6 +28,8 @@ ThemeParkSysMsg 40, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/06_peach_s_castle.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | ピーチのへや *(Peach's Room)* | 4 |

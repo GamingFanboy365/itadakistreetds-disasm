@@ -83,3 +83,19 @@ Both functions sit in the same vtable (slots 15 and 30) in ov00.
   of all 22 (or 3) characters, `msgBranchData*.bin`, `msgBranchOfsData*.bin`
   and every `.ena` together. Keeping the slot layout and editing only the text
   avoids that.
+
+## What some slots are for
+
+Slots of the 1245-slot files whose use has been traced in ov00:
+
+| Slots | Said when | Picked by |
+|---|---|---|
+| 0–2, 4–7, 9–15 | a turn in the first round, one slot per board (s8 table `0x02222E20`, by map) | `AITalk_PickRouteAheadMsg` |
+| 330 / 331 | the character owns all of / buys the first shop in their home district (`0x02222ED8`) | `AITalk_PickEndMsg` |
+| 479–658 | remarks on single dress-up items: 479 + 2n, and 480 + 2n for a girl (n = index in the u8 table `0x02223214`) | `AITalk_PickVsTurnMsg` |
+| 659–734 | remarks on matching head and outfit: 659 + 2n, and 660 + 2n for a girl (n = row of the s8[4] table `0x02222E40`) | `AITalk_PickVsTurnMsg` |
+| 735–1244 | conversations between two characters: 735 + 102 × moment + 51 for a girl + pair (table `0x02222F88`) | `AITalk_PickVsTableMsg` |
+
+The wiki has pages on the [home districts](../../wiki/home_districts.md), the
+[clothes](../../wiki/dress_up_shop.md) and the
+[conversations](../../wiki/conversations.md).

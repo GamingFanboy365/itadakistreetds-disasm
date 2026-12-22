@@ -17,6 +17,8 @@
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/14_tutorial.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | しいたけ *(Shiitake)* | 4 |

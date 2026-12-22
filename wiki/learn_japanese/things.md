@@ -109,7 +109,7 @@ Look out for these on the way round:
 | 炎のリング | Honoo no ringu | Circle of Fire |
 | 炎のブーメラン | Honoo no buumeran | Flame Boomerang |
 | 炎のよろい | Honoo no yoroi | Flame Armour |
-| 炎の剣 | Honoo no tsurugi (?) | Fire Blade |
+| 炎の剣 | Honoo no tsurugi | Fire Blade |
 
 **アレフガルド** Arefugarudo: Alefgard
 
@@ -154,7 +154,7 @@ Look out for these on the way round:
 | トンネルの杖 | Tonneru no tsue | Tunnel Staff |
 | そうこのつぼ | Souko no tsubo | Storage Pot |
 
-**スラバッカ島** Surabakka-tou (?): Slimenia
+**スラバッカ島** Surabakka-tou: Slimenia
 
 | Japanese | Say it | English |
 |---|---|---|

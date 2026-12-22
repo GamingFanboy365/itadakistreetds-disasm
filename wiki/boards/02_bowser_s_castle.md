@@ -28,6 +28,8 @@ ThemeParkSysMsg 36, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/02_bowser_s_castle.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | クリボー *(Goomba)* | 5 |

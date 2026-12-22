@@ -11,6 +11,7 @@
 | Series | Dragon Quest |
 | Opened in Free Play by | [Tour 9: いざ伝説の地へ…　ロトの勇者たいけんツアー *(To Legend's Land! Erdrick Tour)*](../tours/09_tour.md) stage 1, first clear |
 | AI rank byte | 0 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | りゅうおうの城 [Charlock Castle](../districts/09_alefgard.md#りゅうおうの城-charlock-castle) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkRyuou.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkRyuou.ena` |
 
 ## Notes

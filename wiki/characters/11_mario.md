@@ -11,6 +11,7 @@
 | Series | Super Mario |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
 | AI rank byte | 1 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | ＷＯＲＬＤ１ [World 1](../districts/03_super_mario_bros.md#world-1) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkMario.itms` (327 of 1245 entries non-empty), `/msg/chara/AITalkMario.ena` |
 
 ## Avatar parts

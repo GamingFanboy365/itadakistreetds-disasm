@@ -68,7 +68,21 @@ not described here.
 
 Read whole by `AvatarShop_LoadPartsData` (`avatar_shop_%s.bin`, head / body /
 item / other) and `AvatarShop_LoadLineup` (`shop_lineup%d_%d.bin`) in ov01.
-Their layout is not worked out yet.
+The wiki's
+[Dress-Up Shop page](../../wiki/dress_up_shop.md) lists the contents.
+
+`avatar_shop_*.bin` starts with three u16: the number of u32 in a row (3 for
+head and body, 2 for item and other), 0, and the number of rows (52, 52, 41,
+41). Rows start at 0x10. `AvatarShop_GetPrices` takes the buying price from
+word 0 and the selling price from word 1; the use of word 2 is not known. Row 0
+is the unknown item 「？」, and row 51 of head and body the mannequin.
+
+`shop_lineup{123,4,5,6}_{1..4}.bin` holds one block for each of head, body,
+item and other: u32 2, u32 n, two u32 0, then n pairs of u32 (row, chance in
+percent). The first pair is (0, 0) and the last (−1, 100).
+`AvatarShop_PickLineupItem` adds up the chances until they reach the day's
+number from `AvatarShop_DateRandom`. The first number in the file name is the
+shelf, the second one of four stock lists (`AvatarShop_GetTabNibble`).
 
 ## `script/demo/demoData00.bin`, `01.bin`, `script/message/messageData{Solo,Pair,Trio}.bin`
 

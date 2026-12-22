@@ -11,6 +11,7 @@
 | Series | Super Mario |
 | Opened in Free Play by | [Tour 6: 大天才！　ワリオ様のパワフルいただきツアー *(Genius! Great Wario's Power Tour)*](../tours/06_tour.md) stage 2, first clear |
 | AI rank byte | 3 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | キャッチャー [Catcher](../districts/00_mario_stadium.md#キャッチャー-catcher) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkWaruiji.itms` (276 of 1245 entries non-empty), `/msg/chara/AITalkWaruiji.ena` |
 
 ## Notes

@@ -28,6 +28,8 @@ ThemeParkSysMsg 28, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/08_mt_magmageddon.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | 炎の爪 *(Fire Claw)* | 4 |

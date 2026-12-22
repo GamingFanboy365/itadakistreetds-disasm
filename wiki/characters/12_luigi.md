@@ -11,6 +11,7 @@
 | Series | Super Mario |
 | Opened in Free Play by | [Tour 2: ヨッシーの　ワクワクおさんぽツアー *(Yoshi's Exciting Stroll Tour)*](../tours/02_tour.md) stage 1, first clear |
 | AI rank byte | 3 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | ＷＯＲＬＤ９ [World 9](../districts/03_super_mario_bros.md#world-9) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkLuiji.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkLuiji.ena` |
 
 ## Avatar parts

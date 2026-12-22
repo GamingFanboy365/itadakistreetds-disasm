@@ -28,6 +28,8 @@ ThemeParkSysMsg 33, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/12_slimenia.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | スーランの町 *(Boingburg)* | 4 |

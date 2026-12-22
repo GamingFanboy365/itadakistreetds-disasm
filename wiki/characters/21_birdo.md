@@ -11,6 +11,7 @@
 | Series | Super Mario |
 | Opened in Free Play by | [Tour 4: にいさんとの思い出　キノコ王国一周ツアー *(Mushroom Kingdom Memories Tour)*](../tours/04_tour.md) stage 1, first clear |
 | AI rank byte | 4 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | ピンクヨッシー [Pink Yoshi](../districts/01_yoshi_s_island.md#ピンクヨッシー-pink-yoshi) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkChasy.itms` (317 of 1245 entries non-empty), `/msg/chara/AITalkChasy.ena` |
 
 ## Notes

@@ -11,6 +11,7 @@
 | Series | Super Mario |
 | Opened in Free Play by | [Tour 10: 決戦クッパ城！　いたスト王座決定戦 *(Bowser's Castle! Title Showdown)*](../tours/10_tour.md) stage 1, first clear |
 | AI rank byte | 1 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | ノコノコ [Koopa Troopa](../districts/02_bowser_s_castle.md#ノコノコ-koopa-troopa) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkKuppa.itms` (451 of 1245 entries non-empty), `/msg/chara/AITalkKuppa.ena` |
 
 ## Avatar parts

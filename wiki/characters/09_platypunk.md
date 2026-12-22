@@ -11,6 +11,7 @@
 | Series | Dragon Quest |
 | Opened in Free Play by | [Tour 1: トロデーンで　遊んでーんツアー *(The Trodain Playtime Tour)*](../tours/01_tour.md) stage 1, first clear |
 | AI rank byte | 3 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | しっぽ団 [Plob](../districts/12_slimenia.md#しっぽ団-plob) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkMojya.itms` (312 of 1245 entries non-empty), `/msg/chara/AITalkMojya.ena` |
 
 ## Notes

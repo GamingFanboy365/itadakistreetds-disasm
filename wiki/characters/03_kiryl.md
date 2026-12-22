@@ -11,6 +11,7 @@
 | Series | Dragon Quest |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
 | AI rank byte | 3 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | 小さなメダル [Mini Medal](../districts/11_robbin_hood_ruins.md#小さなメダル-mini-medal) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkKlift.itms` (304 of 1245 entries non-empty), `/msg/chara/AITalkKlift.ena` |
 
 ## Avatar parts

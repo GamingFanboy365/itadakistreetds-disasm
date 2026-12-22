@@ -28,6 +28,8 @@ ThemeParkSysMsg 37, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/03_super_mario_bros.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | ＷＯＲＬＤ１ | 4 |

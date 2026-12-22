@@ -11,6 +11,7 @@
 | Series | Dragon Quest |
 | Opened in Free Play by | no tour stage (`0x021E5464` in overlay 2 has no entry for it) |
 | AI rank byte | 4 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | スーランの町 [Boingburg](../districts/12_slimenia.md#スーランの町-boingburg) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkSlime.itms` (300 of 1245 entries non-empty), `/msg/chara/AITalkSlime.ena` |
 
 ## Avatar parts

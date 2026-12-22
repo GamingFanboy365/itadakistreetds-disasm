@@ -28,6 +28,8 @@ ThemeParkSysMsg 38, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/04_delfino_plaza.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | エアポート *(Delfino Airstrip)* | 4 |

@@ -28,6 +28,8 @@ ThemeParkSysMsg 29, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/09_alefgard.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | 沼地の洞くつ *(Quagmire Cave)* | 4 |

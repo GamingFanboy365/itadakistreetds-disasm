@@ -11,6 +11,7 @@
 | Series | Dragon Quest |
 | Opened in Free Play by | [Tour 7: いっしょに　たんけん！　お宝はっくつツアー *(Let's Explore! Treasure Hunt Tour)*](../tours/07_tour.md) stage 2, first clear |
 | AI rank byte | 1 (`0x022232B4` in overlay 0, read by `PlayerCtl_Init`) |
+| Home district | アスカンタ [Ascantha](../districts/07_castle_trodain.md#アスカンタ-ascantha) ([what that means](../home_districts.md)) |
 | Talk messages | `/msg/chara/AITalkKukuru.itms` (432 of 1245 entries non-empty), `/msg/chara/AITalkKukuru.ena` |
 
 ## Avatar parts

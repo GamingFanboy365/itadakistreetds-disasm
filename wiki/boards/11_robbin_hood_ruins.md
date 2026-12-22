@@ -28,6 +28,8 @@ ThemeParkSysMsg 32, shown under the map select screen for this board (`MapSelect
 
 ## Districts
 
+Each district's shops, prices and name are covered in [the districts of this board](../districts/11_robbin_hood_ruins.md).
+
 | # | Name in the ROM | Squares |
 |---|---|---|
 | 0 | 小さなメダル *(Mini Medal)* | 4 |
